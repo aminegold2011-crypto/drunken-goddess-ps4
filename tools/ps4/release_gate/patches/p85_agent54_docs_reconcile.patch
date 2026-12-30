@@ -1,0 +1,1862 @@
+diff --git a/README.md b/README.md
+index a79a9f2d..a9db9def 100644
+--- a/README.md
++++ b/README.md
+@@ -7,13 +7,15 @@ logic. Everything is derived from the original PC release, the committed
+ derived evidence, and public/open tooling. The earlier iOS port and all of its
+ code, reports, artifacts, and memory are out of scope and must never be used.
+ 
+-> **Truthful status snapshot: 2026-12-30T13:52Z**, `origin/main` at
+-> `b4cdd43c996259a14821763893b747446bc8d85f`. See
+-> [`docs/project_status.md`](docs/project_status.md) for the canonical status,
+-> [`docs/RELEASE_NOTES.md`](docs/RELEASE_NOTES.md) for exact published artifact
+-> paths/sizes/SHA-256 values and reproduction commands, and
+-> [`docs/ps4/release_signoff.md`](docs/ps4/release_signoff.md) for the hardware
+-> gates (all 12 are **PENDING**).
++> **Truthful status snapshot: 2026-12-30T15:55Z**, owner gate branch
++> `agent-2/p85` at `f32138b4` (final verdict), `origin/main` at `4d32e970`.
++> **Release verdict: BLOCKED (exit 2) — not release ready.** See
++> [`docs/ps4/final_release_gate_status.md`](docs/ps4/final_release_gate_status.md)
++> for the post-v2 truth, [`docs/project_status.md`](docs/project_status.md)
++> for the canonical status, [`docs/RELEASE_NOTES.md`](docs/RELEASE_NOTES.md)
++> for exact published artifact paths/sizes/SHA-256 values and reproduction
++> commands, and [`docs/ps4/release_signoff.md`](docs/ps4/release_signoff.md)
++> for the hardware gates (all 12 are **PENDING**: 0 PASS / 12 PENDING / 0 FAIL).
+ 
+ ## Current status (read this before using any artifact)
+ 
+@@ -23,19 +25,21 @@ original logic, original assets, and real GNM rendering. At this snapshot:
+ 
+ | Area | Verified state |
+ | --- | --- |
+-| `origin/main` | Contains the wave 1-4 prototype/tooling and 139 task reports. **No wave-5 task has been merged to `main`; no `reports/tasks/p*.md` exists on `main`.** |
+-| Board | 232 tasks: 215 done (141 waves 1-4 + **74 wave-5 p-task branches**), 17 claimed (11 wave-5 p tasks + `tam01`-`tam06`), 0 open. A done task means its branch passed the board gate, **not** that it is merged, integrated, or console-validated. |
+-| Wave-5 branches | 74 done `p*` tasks exist as origin task branches with reports (`reports/tasks/pXX.md` on each branch). Claimed tasks with pushed owner branches: `p16` (`agent-60/p16`, not done, no task report), `p31` (`agent-7/p31`, pushed blocked hardware-validation report `reports/tasks/p31.md`, still claimed/not done), and this `p33` docs branch. See `analysis/release/wave5_branch_inventory.json` for branch SHAs and report hashes. |
+-| Real progress on branches | Recovered RE indexes/captures (p01, p02, p49, p50); recovered rules, EventScript, UI, localization, save, A/V cue data (p03-p13, p35, p53-p59); host UI/boot/EventScript/save/AV harnesses (p17-p19, p69-p75); GNM shaders/build/sample ELFs/smoke payloads (p21-p27, p60-p67); no-placeholder scanner, evidence ledger, CI gates, device-marker contract, packaging tooling and bundle-v2 plan (p66, p76-p78, p81-p84). These are **branch-only** at snapshot. |
+-| Not delivered | No wave-5 runtime wired into the PS4 entry (`p28`), no v2 bundle or PKG release (`p30`), no successful hardware run (`p31` has only a blocked attempt: no console reachable, 0 PASS / 12 PENDING), no completed independent wave-5 audit (`p32`), no final gate (`p85`). The wave-5 placeholder scanner baseline still has **716 genuine findings** (137 blocker / 525 high / 54 medium) across 520 files on `agent-9/p77`; its gate prevents new findings and does not mean the tree is clean. |
+-| Published releases | Historical only: `originals` (original UE5 core), `bundle-uniform720-v1` (historical converted bundle), `ps4-fake-pkg-v1.0` (historical unsigned fake PKG whose packaged ELF is the old clean-room service shell). **No `bundle-uniform720-v2` or `ps4-fake-pkg-v2.0` release exists.** |
+-| Hardware | No PS4 console/GoldHEN run has been performed. All 12 hardware sign-off gates are **PENDING** (0 PASS); the GPU-less RDP emulator attempts logged by p68/p31 failed to provide a usable console-equivalent run (fpPS4 `madvise` hang / abort with no RESULT markers, shadPS4 swapchain `ErrorMemoryMapFailed` on lavapipe). p31's LAN reachability scan found 0 open console endpoints across 8,186 hosts x 4 ports. |
+-
+-The historical releases are **not** the final faithful port and must not be
+-presented as one. Wave-5 work cannot be claimed playable until `p28` (real PS4
+-entry wiring), `p29` (markers/telemetry), `p30` (v2 bundle + PKG + split
+-release), `p31` (hardware evidence), `p32` (independent parity/no-placeholder
+-audit), and `p85` (final gate) complete, with all 12 gates recorded honestly.
++| `origin/main` | `4d32e970` (fleet docs only). Contains the historical wave 1-4 prototype/tooling; **no wave-5 port branch or `reports/tasks/p*.md` is merged to `main`**. Wave-5 deliverables are integrated on the owner gate branch `agent-2/p85` (`f32138b4`). |
++| Board | Wave-5 `p01`-`p85`: **82 of 85 p tasks done**, 3 in progress (`p16`, `p20`, `p28`), 0 open; six separate `tam*` tasks are on the same board outside PS4 scope. A done task means its branch/report passed the board gate, not that it is release-ready. |
++| Integrated gate tree | `agent-2/p85` @ `f32138b4` (clean gate tree `df88f5dd`): p29/p30/p31/p32/p33/p34/p36/p85 outputs integrated and verified host-side; clean Release build **CTest 144/144**. |
++| Published v2 releases | `ps4-fake-pkg-v2.0` (7 assets, 2,574,936,406 B; joined PKG 2,574,843,904 B SHA-256 `9fa31ab5…`) and `bundle-uniform720-v2` (102 assets, 2,564,463,802 B; 2,681 entries, 2,563,189,791 B payload) published 2026-12-30. **109/109 assets live re-downloaded and SHA-256 verified** (agent-51 88/88 checks; agent-56 bundle 102/102). |
++| Final gate verdict | **BLOCKED (exit 2)**, 15 blockers, 14 components = **8 PASS / 5 BLOCKED / 1 FAIL**, `evidence_integrity` PASS; verdict JSON `analysis/release_gate/final_verdict.json` SHA-256 `8f615b4d…`. |
++| Release blockers | Published PKG v2.0 embeds the **p21** GNM-ON ELF (`796913c1…`), not the p29 marker-wired runtime or p28 runtime → **v2.1 repack required**. `p28` real runtime is WIP (`agent-13/p28` @ `20ad5406`, no report). Strict wave-5 no-placeholder scan **FAIL: 85 findings** (44 blockers / 41 warnings). Parity vs original: **0 original goldens** / 0 real frame pairs (synthetic only). `p16`/`p20` still in progress. |
++| Hardware | **No PS4 console/GoldHEN run has been performed.** All 12 hardware sign-off gates are **PENDING** (0 PASS / 12 PENDING / 0 FAIL). `p31`'s reachability scan found 0 open endpoints across 8,186 hosts × 4 ports (32,744 attempts); its attempt run evaluated PENDING. Emulator attempts produced no hardware evidence. |
++
++The historical `ps4-fake-pkg-v1.0` (clean-room prototype service shell) and
++`bundle-uniform720-v1` are **not** the final faithful port and must not be
++presented as one. Wave-5 work cannot be called playable or release-ready until
++`p28` lands, a **v2.1** repack packages the final runtime, the no-placeholder
++and parity gates pass, and the 12 hardware gates are recorded honestly from
++real console evidence. The 13:52Z pre-v2 claims in old revisions are superseded
++by [`docs/ps4/final_release_gate_status.md`](docs/ps4/final_release_gate_status.md).
+ 
+ ## Fleet layout
+ 
+@@ -72,43 +76,42 @@ A watchdog starts OpenCode sessions, writes `TASK.md`, validates
+ branches/reports, records `done`, checkpoints work, replaces limited runs, and
+ asks the board for the next task or a HELP request when idle.
+ 
+-## Reproducing the host verification (works on `main` / this docs branch)
++## Reproducing the host verification (on the gate tree `agent-2/p85`)
+ 
+-Run from the repository root on Windows (observed 2026-12-30 on agent-30,
+-Python 3.12.10, CMake 3.31.6, MinGW g++ 14.2.0, C++20):
++Run from the repository root on Windows (observed 2026-12-30 on agent-2/agent-54,
++Python 3.12.10, CMake 3.31.6, MinGW g++ 14.2.0, C++20, Ninja 1.13.2):
+ 
+ ```powershell
+-powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build_host.ps1 -Clean -Config Release -CxxStandard 20
++powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build_host.ps1 -Clean -Config Release -CxxStandard 20 -Generator Ninja
+ python scripts\ps4\device\selftest.py
+-python tools\ps4\selftest_validate_asset_manifest.py
+-python tools\assets\make_fixture.py --check tests\fixtures\dgpack
++python scripts\ps4\device\probe_run.py selftest
+ python tools\ci\check_release_gaps.py
+-python tools\ci\validate_repo.py --quick
++python tools\ps4\release_gate\release_gate.py --root . --evidence-dir analysis\release_gate\final --tree-label "agent-2/p85 final candidate" --json-out <tmp>\verdict.json
+ ```
+ 
+-Observed on 2026-12-30: host build CTest `141/141` passed (exit 0); device
+-helper selftest `90/90`; asset-manifest selftest `RESULT: ALL PASS`; dgpack
+-fixture check `FIXTURE CHECK OK`; the historical q08 gap-register checker
+-`RESULT: PASS`. `validate_repo.py --quick` covers static/Python checks and is
+-recorded in [`docs/project_status.md`](docs/project_status.md) and the p33
+-report; check there for any tree-wide hygiene result before treating it as a
++Observed on the gate tree: host build + CTest **144/144 passed** (exit 0);
++device selftest **116/116**; `probe_run.py selftest` **18/18**; historical q08
++gap-register checker PASS 6/6; `release_gate.py` verdict **BLOCKED (exit 2)**.
++Full commands, counts and hashes are in
++[`reports/tasks/p85.md`](reports/tasks/p85.md) and
++[`docs/ps4/final_release_gate_status.md`](docs/ps4/final_release_gate_status.md).
++`validate_repo.py --quick` still reports pre-existing out-of-scope
++repo-hygiene failures (board `tam*` schema entries and historical
++forbidden-reference hits); check `reports/tasks/p85.md` before treating it as a
+ gate.
+ 
+-Wave-5 commands live on their task branches until integrated. Examples (exact
+-branches/SHAs and full commands are in
+-[`docs/RELEASE_NOTES.md`](docs/RELEASE_NOTES.md) and
+-[`docs/project_status.md`](docs/project_status.md)):
++Wave-5 branch commands (run on the named branch or the gate tree):
+ 
+ ```powershell
+-# p77 placeholder gate (branch agent-9/p77, SHA 19a454afdb91...)
+-python tools\qa\placeholder_scan.py --gate --strict-stale --baseline analysis\placeholder_scan.json
++# strict wave-5 no-placeholder scan (currently FAIL 85 findings on the gate tree)
++python tools\ci\check_wave5_no_placeholders.py --root . --strict
+ 
+-# p82 device marker contract (branch agent-32/p82, SHA 26ee996267f1...)
++# p82 device marker contract (branch agent-32/p82; synthetic fixtures only)
+ python scripts\ps4\device\device_markers.py validate-spec
+ python scripts\ps4\device\marker_selftest.py
+ 
+-# p84 bundle-v2 plan (branch agent-46/p84, SHA 9d7bd1046979...)
+-python tools\assets\bundle_v2_plan.py --check
++# p30 release verification
++python tools\ps4\release_gate\verify_p30_release.py --reference-dir analysis\bundle_v2
+ ```
+ 
+ Do not run branch-only commands from `main` and assume they exist there; merge
+@@ -141,9 +144,11 @@ python bin\fleet-board.py stats
+ - `.github/workflows/` - PS4 build/verification CI (Linux), plus thin caller docs.
+ - `docs/` - project architecture, format notes, PS4 plans; task reports land in `reports/tasks/`.
+ - `docs/project_status.md` - canonical status: verified findings, integrated work, wave-5 branch inventory, open blockers and next tasks.
+-- `docs/RELEASE_NOTES.md` - release inventory, exact hashes, v2-not-published status and reproduction commands.
+-- `analysis/release/wave5_branch_inventory.json` - machine-readable snapshot of the 74 done wave-5 branch heads and reports.
+-- `analysis/release/release_snapshot.json` - machine-readable GitHub Releases snapshot used by the docs.
++- `docs/RELEASE_NOTES.md` - release inventory, exact hashes, v2 artifact facts and reproduction commands.
++- `docs/ps4/final_release_gate_status.md` - post-v2 final gate status and blockers (current truth).
++- `analysis/release/wave5_branch_inventory.json` - machine-readable historical snapshot of the wave-5 branch heads and reports.
++- `analysis/release/release_snapshot.json` - machine-readable historical GitHub Releases snapshot.
++- `analysis/release_gate/final_verdict.json` - final release-gate verdict on the gate tree (BLOCKED, exit 2).
+ 
+ ## Ground rules
+ 
+diff --git a/docs/RELEASE_NOTES.md b/docs/RELEASE_NOTES.md
+index 6dbdcde2..7433fed1 100644
+--- a/docs/RELEASE_NOTES.md
++++ b/docs/RELEASE_NOTES.md
+@@ -1,305 +1,196 @@
+ # Release notes and artifact reconciliation
+ 
+-**Snapshot:** 2026-12-30T13:52Z, `origin/main` at
+-`b4cdd43c996259a14821763893b747446bc8d85f`.
++**Snapshot:** 2026-12-30T15:55Z, owner gate branch `agent-2/p85` at
++`f32138b4` (clean gate tree `df88f5dd`), `origin/main` at `4d32e970`.
++**Current status:** [`docs/ps4/final_release_gate_status.md`](ps4/final_release_gate_status.md).
+ **Canonical status:** [`docs/project_status.md`](project_status.md).
+ **Hardware sign-off:** [`docs/ps4/release_signoff.md`](ps4/release_signoff.md)
+-(all 12 gates **PENDING**).
+-**Machine-readable evidence:** [`analysis/release/release_snapshot.json`](../analysis/release/release_snapshot.json)
++(all 12 gates **PENDING**: 0 PASS / 12 PENDING / 0 FAIL).
++**Machine-readable evidence:** `analysis/release_gate/final_verdict.json`
++(BLOCKED, exit 2), `analysis/release_gate/final/live_release_verification_agent51.json`
++(109/109 live assets verified), `analysis/release_gate/final/bundle_release_verification_agent56.json`
++(102/102 bundle assets verified), plus historical
++[`analysis/release/release_snapshot.json`](../analysis/release/release_snapshot.json)
+ and [`analysis/release/wave5_branch_inventory.json`](../analysis/release/wave5_branch_inventory.json).
+ 
+-## 0. Bottom line: no wave-5 final release exists yet
++## 0. Bottom line: v2 artifacts are published and host-verified; the final release is BLOCKED
+ 
+-At this snapshot the GitHub Releases API reports exactly four releases:
+-`originals`, `bundle-uniform720-v1`, `ps4-fake-pkg-v1.0`, and the internal
+-fleet-checkpoint release `agent-state`. **There is no `bundle-uniform720-v2`
+-and no `ps4-fake-pkg-v2.0` (or equivalent wave-5 final release).** No v2
+-bundle, v2 PKG, v2 split part, or v2 release hash is asserted here.
++GitHub Releases reports four historical/internal entries (`originals`,
++`bundle-uniform720-v1`, `ps4-fake-pkg-v1.0`, internal `agent-state`) **plus
++two wave-5 v2 prereleases published on 2026-12-30**:
+ 
+-The published game artifacts are **historical wave-4 artifacts**:
++- **`ps4-fake-pkg-v2.0`** (published 2026-12-30T14:24:03Z, prerelease, 7
++  assets, 2,574,936,406 B): full-mode unsigned fake PKG v2, joined PKG
++  2,574,843,904 B SHA-256 `9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866`.
++- **`bundle-uniform720-v2`** (published 2026-12-30T14:44:14Z, prerelease, 102
++  assets, 2,564,463,802 B): deterministic asset bundle v2, 2,681 entries,
++  2,563,189,791 B payload.
+ 
+-- `ps4-fake-pkg-v1.0` packages the old clean-room prototype service shell that
+-  steps black frames; it is **not** the final faithful port and was **never
+-  validated on PS4 hardware**.
+-- `bundle-uniform720-v1` is the historical converted x12 payload bundle that
+-  v1 packages. It is real converted original content, but it predates the
+-  wave-5 bundle-v2 delta (font atlas pages, config updates, audio loop metadata
+-  patches) and predates the wave-5 runtime/GNM entry wiring.
+-- Wave-5 tasks are branch-only at snapshot (74 done `p*` task branches, none
+-  merged to `main`), and the final gates `p28`/`p29`/`p30`/`p31`/`p32`/`p85`
+-  are still in progress. See section 4 for exact blockers.
+-
+-## 1. Published releases (verified via GitHub Releases API)
+-
+-API query performed 2026-12-30T13:51:50Z with repository auth (token not stored
+-in this repo or in the snapshot). Full per-asset lists for all 102
+-`bundle-uniform720-v1` assets and all other release assets are recorded in
+-[`analysis/release/release_snapshot.json`](../analysis/release/release_snapshot.json).
++Both releases were independently re-downloaded and re-hashed in full
++(**109/109 assets**, 5,139,400,208 B, **88/88 checks** by agent-51; bundle
++102/102 and 24/24 checks by agent-56).
+ 
+-### 1.1 `originals` (2026-12-29T09:35:22Z)
++**Release verdict: BLOCKED (exit 2) — NOT RELEASE READY.** The final gate
++(`tools/ps4/release_gate/release_gate.py`) evaluated the clean gate tree and
++reported 14 components = **8 PASS / 5 BLOCKED / 1 FAIL**, 15 blockers, and
++**0 PASS / 12 PENDING / 0 FAIL** hardware gates. The published PKG v2.0
++embeds the **p21** GNM-ON ELF (`796913c1…`), which has no p29 device markers
++and no p28 runtime; **a v2.1 repack with the final p28+p29 runtime is
++required**. `p28` is WIP (`agent-13/p28` @ `20ad5406`, no report), `p16` and
++`p20` are in progress, the strict no-placeholder scan fails with 85 findings,
++parity has 0 original goldens, and no PS4 hardware run exists.
+ 
+-Original UE5 core input archive; not a port binary.
+-
+-| Asset | Bytes | SHA-256 |
+-| --- | ---: | --- |
+-| `original-ue5-core.zip` | 1,195,412,703 | `221beba263d4e536aeb30370ffc223acfed48029625b41662aa327bf555700f7` |
++The historical wave-4 artifacts are **not** the final faithful port:
+ 
+-Release: <https://github.com/aminegold2011-crypto/drunken-goddess-ps4/releases/tag/originals>.
+-Contents: 107 original PC files excluding `_Bonus`; cache fetch command is
+-`python bin\ps4-fetch.py ensure`.
++- `ps4-fake-pkg-v1.0` packages the old clean-room prototype service shell that
++  steps black frames; never validated on PS4 hardware.
++- `bundle-uniform720-v1` is the historical converted x12 payload bundle; it
++  predates the v2 delta (font atlas pages, config updates, audio loop
++  metadata patches) and the wave-5 runtime/GNM wiring.
+ 
+-### 1.2 `bundle-uniform720-v1` (2026-12-29T22:31:25Z)
++## 1. Wave-5 v2 releases (live-verified)
+ 
+-Historical wave-4 converted bundle: **102 assets** = 10 `*.dgpack` packs + 85
+-loose `movie_00.mp4`..`movie_84.mp4` + 7 metadata files. Total asset bytes
+-**2,544,510,426** (payload 2,543,275,823 B = 2,424,889,454 pack + 118,386,369
+-loose video; metadata 1,234,603 B). Release:
+-<https://github.com/aminegold2011-crypto/drunken-goddess-ps4/releases/tag/bundle-uniform720-v1>.
++### 1.1 `ps4-fake-pkg-v2.0` (7 assets; joined PKG 2,574,843,904 B)
+ 
+-Packs (payload bytes; listed `*.dgpack` assets sit flat at the release root):
++Joined PKG: `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg` **2,574,843,904 B**,
++SHA-256 `9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866`,
++magic `7f434e54`; `pkg_validate` 28 OK / 0 FAIL; `pkg_extract` 106/106
++staged file hashes matched; 2 split parts (< 2 GiB each).
+ 
+ | Asset | Bytes | SHA-256 |
+ | --- | ---: | --- |
+-| `audio.dgpack` | 5,059,540 | `cb812ca77c894fc3525578a0a7b2d17a96c6a6a5e5135c81b88bbdd3c6240fc6` |
+-| `audio_bgm.dgpack` | 566,989,288 | `c3efdc891d4a4c15148b5487419d802f7d66fe2dba69840fd67f4dc3a4d8c378` |
+-| `audio_se.dgpack` | 59,436,256 | `c742602eee4fd0e4bc6a0420fbaf94dafe388a83200af3d543b3e5186c9d2b48` |
+-| `audio_voice.dgpack` | 358,782,048 | `fa7deddff917ab4554c27e6ef12089dfa5fca0b8acf1e8151772e3777296f3db` |
+-| `core.dgpack` | 915,955 | `135f795c2a424ddd481f0112b17ff8bbb12eba48b8952f9dde9684c41a872f69` |
+-| `data.dgpack` | 2,321,633 | `781c47e4fd890ecb09d5dae7c3986fc3d180277cdf7dbffe47d50d16f1a25cde` |
+-| `fonts.dgpack` | 41,789,450 | `fe50a97bad93d036ef6a0a1578c653825cd39edf2fbe916aeab3ca36016d600e` |
+-| `misc.dgpack` | 251,166,996 | `a898b9b9a1f837555318dadc9edb94b3657593e9fcc5445219194b3f48d4893a` |
+-| `textures.dgpack` | 1,064,824,576 | `7806707ccba4a0076285041f707e539558ae687fa253d006a15d9fd16035de94` |
+-| `ui.dgpack` | 73,603,712 | `cd13831cfc9902cf9383c89086c4ef50b50a8d3c1a2666efcef4783916fc9aab` |
+-
+-Metadata assets:
+-
+-| Asset | Bytes | SHA-256 |
+-| --- | ---: | --- |
+-| `manifest.json` | 1,111,625 | `2e4720f653ec92861d2d9f07afed606812882a5b48cb08c47b95482b79afd4c8` |
+-| `bundle_lock.json` | 21,241 | `21a572d85ce42754ca03328aee855e018250392806a11a723e7b18469e4a64a5` |
+-| `sha256_index.json` | 15,061 | `7a8e888e32fcfda8e15de4906a3c4cee6f203943efa65d64083d2d8cb1f64d8a` |
+-| `SHA256SUMS` | 8,165 | `25e61b00f802a3c49f21b3b5e66f3f05cde853cdaff8b311952ac5df61a5271e` |
+-| `budget_report.json` | 22,405 | `e229e323ef39deda68d12e86ded0f22a62fd41dd00ab76b5147434e5b56858db` |
+-| `budget_report.md` | 12,939 | `1d54afa8cd36f13a70783ec2f3b2e612288c587d2279a54f110a5d321525e2f0` |
+-| `bundle_report.json` | 43,167 | `fcc753ec3bdbd3a6f73a711d13dd5c985423c5aa02761725b748311752e9a35a` |
+-
+-The 85 loose MP4 assets (`movie_00.mp4`..`movie_84.mp4`, 118,386,369 B total)
+-are enumerated with sizes and SHA-256 in `release_snapshot.json` and in the
+-release's `SHA256SUMS`. Reconstruct a local bundle by matching release basenames
+-to `manifest.json`, `packs/`, and `video/` as documented in the release body,
+-then verify every file against `SHA256SUMS`.
+-
+-### 1.3 `ps4-fake-pkg-v1.0` (2026-12-29T22:36:33Z)
+-
+-Historical full-mode unsigned fake PKG release (**5 assets**, **5 total
+-assets bytes 2,554,215,341**). Release:
+-<https://github.com/aminegold2011-crypto/drunken-goddess-ps4/releases/tag/ps4-fake-pkg-v1.0>.
+-
+-| Asset | Bytes | SHA-256 |
++| `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-aa` | 1,992,294,400 | `56a2f7d0763aee9d23638ea67e7a0f578b08d30b49daef9b38709e74d1685a74` |
++| `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-ab` | 582,549,504 | `350c8e502de3b97ac7fa7afdcfa03963dc60fd993e03d5a49d05733a715f1aa7` |
++| `package-report.json` | 82,266 | `948fb418ab2d6b4c3d71688d4cf99a7bf9fa4ada912dc8185298f9799029b996` |
++| `build-info.txt` | 2,614 | `be70f050a2b2e36d831d43dc3ab23559642fb3327057abe48584dd5db5fd793c` |
++| `reproduce.sh` | 5,064 | `38c18d39a33616eb1bcb8e341b0b7341922d6253d25673aa694239a2591a5f33` |
++| `release-manifest.json` | 1,758 | `c1408dc7a789063d19b47a0977a3c145a8404d2e8b4e8977640359aff2358203` |
++| `SHA256SUMS.txt` | 800 | `2f583690f22cd24525cc0c0f60b66e6cd889c9dc385aaca33ddb24109196d6ab` |
++
++**Packaged runtime ELF (p21):** 4,212,768 B, SHA-256
++`796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c`
++(eboot fSELF 3,142,016 B
++`b4efa12f3dc7eddf13aa18c9a9916a840e7425069c28c1559339455fba41353f`); 5 `.sb`
++shaders staged under `/app0/assets/shaders`. It predates the p29
++marker/telemetry wiring and the p28 runtime; **the v2.1 repack is required**.
++
++### 1.2 `bundle-uniform720-v2` (102 assets; payload 2,563,189,791 B)
++
++`build_id=game-bundle-v2`, **2,681 entries** (2,596 packed + 85 loose
++`movie_*.mp4`), **10 packs**, pack bytes 2,444,803,422 B + loose
++118,386,369 B = **2,563,189,791 B** (budget 2,684,354,560 B, headroom
++121,164,769 B). Delta vs v1: +47 regenerated font-atlas pages, 4 updated
++configs, audio loop overlay, 0 removals. All 96 `SHA256SUMS` entries (10 packs
+++ 85 movies + manifest) re-hashed and matched; canonical layout materialized;
++`validate_asset_manifest.py --verify-payloads` OK; `bundle_reference.py verify`
++OK. **Bundle v2 is verified and reusable for the v2.1 repack.**
++
++| Metadata asset | Bytes | SHA-256 |
+ | --- | ---: | --- |
+-| `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-aa` | 1,992,294,400 | `5e4c492b8fc1825a054a94c7119ccb220260c1bbef39c79fdbbafca32ac2b58a` |
+-| `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-ab` | 561,840,128 | `1402f61f7eb8dcfdd8910d27bbd87dbea814f2a767b9197cb41149ce4c093ef1` |
+-| `SHA256SUMS.txt` | 509 | `9460805fbc5ef81cceff4c6ddae18112498e0911e8407339430979c8669f369a` |
+-| `package-report.json` | 78,199 | `7fc720a6e945f2bd2d09f494d073f4e7946b938187b7b34ae20004449749f2aa` |
+-| `build-info.txt` | 2,105 | `d855422e76711f2fc5f4b6faddb8d1c33ff239e3434d8f36e343fe85c08f59e4` |
+-
+-Full PKG reconstructed by joining the two parts: 2,554,134,528 bytes, SHA-256
+-`976f30c696a20faef6b45b78d9b17e6c00834aa4af8c2b644b5bab8095bd0467` (the
+-full-PKG hash is recorded in the release's `SHA256SUMS.txt`). The release body
+-records `pkg_validate` 28 `[OK]` / 0 `[FAIL]` and `pkg_extract` all staged
+-inner-PFS file hashes verified on the host, but **no PS4 hardware install or
+-launch was performed**. This v1 PKG is historical and must not be described as
+-a wave-5 real-port release.
+-
+-To verify the published v1 assets:
+-
+-```powershell
+-$tag = "https://github.com/aminegold2011-crypto/drunken-goddess-ps4/releases/download/ps4-fake-pkg-v1.0"
+-Invoke-WebRequest "$tag/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-aa" -OutFile part-aa
+-Invoke-WebRequest "$tag/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-ab" -OutFile part-ab
+-Invoke-WebRequest "$tag/SHA256SUMS.txt" -OutFile SHA256SUMS.txt
+-cmd /c copy /b part-aa+part-ab IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg
+-Get-FileHash IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg -Algorithm SHA256
+-# Expected: 976f30c696a20faef6b45b78d9b17e6c00834aa4af8c2b644b5bab8095bd0467
+-```
+-
+-### 1.4 Internal release `agent-state`
+-
+-`agent-state` contains 617 fleet checkpoint assets (9,715,397,804 bytes) at the
+-13:51:50Z snapshot (internal checkpoints change continuously; it was 613 assets /
+-9,393,569,061 bytes at 13:45:31Z). It is internal fleet state, **not** a game
+-release, and is not part of the port's release artifacts.
+-
+-## 2. Wave-5 final release: NOT PUBLISHED
+-
+-The planned wave-5 release is owned by `p30` (claimed by agent-4 at snapshot;
+-no owner branch pushed on origin) and depends on `p28` (PS4 entry wiring) and
+-`p29` (markers/telemetry wiring), both also claimed with no pushed owner branch
+-at snapshot.
+-Expected release labels such as `bundle-uniform720-v2` and
+-`ps4-fake-pkg-v2.0` are planning names only; **no such tag, asset, size, hash,
+-or part count exists today**.
+-
+-### 2.1 Bundle v2 plan (projection only, from branch `agent-46/p84`)
+-
+-Verified on branch `agent-46/p84` at
+-`9d7bd1046979198cdb2e4686ef6be3710148953b` (not merged to `main`):
+-
+-- Plan tool: `tools/assets/bundle_v2_plan.py`; plan JSON
+-  `analysis/bundle/bundle_v2_plan.json` (117,860 B, SHA-256
+-  `06f64f63963a9d0bfd77cb6f24a0fc4b9fefc2c0acc018b3b79ea8ba17089023`);
+-  human plan `docs/assets/bundle_v2_plan.md` (40,642 B, SHA-256
+-  `2f5ebcd50a40b5a8f457936c5f5df53108f0c363f7bb4d94abda50a2c7bcdef1`).
+-- Projected v2 manifest: **2,681 entries** (2,596 packed + 85 loose), 10 packs;
+-  delta from v1: 48 font-atlas additions (47 R8 texture pages + 1 metrics data
+-  entry), 4 config updates, 4 audio loop metadata patches, 0 removals.
+-- Anchored total projection: **2,563,189,791 B** (pack 2,444,803,422 B +
+-  loose 118,386,369 B; +19,913,968 B over v1), with rule-only bounds
+-  **[2,544,399,391, 2,588,753,951] B** against the 2,684,354,560 B (2.5 GiB)
+-  budget. Anchored headroom is 121,164,769 B. These are projections, **not**
+-  built-artifact hashes.
+-- Excluded/blocked from v1 delta at plan time: MediaTexture
+-  `MP_MainGame_Runskill_Video`, 32 non-widget packages without converted
+-  payloads, 4 MediaPlayer runtime bindings, 235 DataAssets (analysis JSON only),
+-  and no new 3D payloads beyond the v1 inventory; do not synthesize entries.
+-- `p84` has no payload cache on its VM (`status:
+-  PLAN_ONLY_NO_PAYLOAD_BUILD_ON_THIS_VM`); the real bundle build requires a
+-  cache VM with the original files plus `C:\dgps4-cache\analysis` payloads.
+-
+-### 2.2 Packaging tooling pre-v2 verification (branch `agent-31/p66`)
+-
+-Verified on branch `agent-31/p66` at
+-`3cef87212ba3789496efa2f8ed0afff81c927991` (not merged to `main`):
+-
+-- Added `scripts/ps4/bundle_reference.py` and `scripts/ps4/release_split.py`
+-  (splits any verified PKG into parts strictly `< 2 GiB`, default chunk
+-  1,992,294,400 B = 1,900 MiB; verify/join support) plus versioned-reference
+-  support in `scripts/ps4/package_full.py` and docs section 9.6 in
+-  `docs/ps4/packaging.md`.
+-- Unit tests: `test_release_split.py` 17/17 OK; `test_bundle_reference.py`
+-  15/15 OK; workflow validator OK.
+-- Full-mode **tooling validation with the real v1 bundle and a fixture ELF**
+-  (explicitly not a v2 release): PKG
+-  `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg` 2,554,134,528 B, SHA-256
+-  `a0ce314e32255980152813a228645da619176614c3a12f7070d8673d0b3e3dc7`;
+-  `pkg_validate` 28 `[OK]` / 0 `[FAIL]`; `pkg_extract` verified 100/100 staged
+-  files; 2 release parts (`part-aa` 1,992,294,400 B SHA-256
+-  `566cf77ac93075736099ea6bc99e61dce39a42e87a8cbc43fcfa9b74c1132b2f`,
+-  `part-ab` 561,840,128 B SHA-256
+-  `1402f61f7eb8dcfdd8910d27bbd87dbea814f2a767b9197cb41149ce4c093ef1`);
+-  independent verify/join reproduced the original PKG SHA-256 exactly.
+-- Synthetic fixture pipeline test also passed (synthetic 9-pack/18-entry
+-  fixture, PKG 6,619,136 B, 28/0 validate, 19/19 extract, 3 test split parts,
+-  reproduce replay OK, tamper rejected) and is test evidence only, not a release.
+-
+-### 2.3 Wave-5 final build and reproduction commands (pending `p30`)
+-
+-These commands are the handoff recorded by p84/p66; they require the original
+-and analysis caches, a merged/integrated wave-5 tree, and merging or checking
+-out `agent-46/p84` + `agent-31/p66` (the plan tool, bundle reference and split
+-tool are not on `main` at snapshot). They are **not** a published release and
+-have not produced v2 artifacts yet.
++| `manifest.json` | 1,131,680 | `e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953` |
++| `bundle_lock.json` | 21,630 | `f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43` |
++| `sha256_index.json` | 15,061 | `aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6` |
++| `SHA256SUMS` | 8,165 | `294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8` |
++| `budget_report.json` | 22,906 | `63cbb2a7abc58c3bd3e38dbf0fad709f2145c66943a79553cb8ed73643aa5455` |
++| `budget_report.md` | 13,139 | `7613f77d9a6d2c1c4ebbf0faad2bd646ff8fffbde75172662053692aabb7c3ac` |
++| `bundle_report.json` | 61,430 | `38900fe2af66813999752c09156ec50c975768052b0d5065de7cd7d24c21c665` |
++
++Reference metadata committed at `analysis/bundle_v2/reference.json` (1,259 B,
++SHA-256 `11333767ea300b7153ba3d2e4272a03c6361a99ac2940fad1591114e7036c85c`).
++The 10 packs and 85 loose videos are enumerated with sizes and SHA-256 in the
++release `SHA256SUMS` and in `analysis/release_gate/final/live_release_verification_agent51.json`.
++
++### 1.3 Historical wave-4 releases (not the final deliverable)
++
++| Tag | Published (UTC) | Assets | Total bytes | Meaning |
++| --- | --- | ---: | ---: | --- |
++| `originals` | 2026-12-29T09:35:22Z | 1 | 1,195,412,703 | Original UE5 core input archive (`original-ue5-core.zip`, SHA-256 `221beba263d4e536aeb30370ffc223acfed48029625b41662aa327bf555700f7`); not a port binary |
++| `bundle-uniform720-v1` | 2026-12-29T22:31:25Z | 102 | 2,544,510,426 | Historical wave-4 x12 converted bundle (10 packs + 85 movies + 7 metadata) |
++| `ps4-fake-pkg-v1.0` | 2026-12-29T22:36:33Z | 5 | 2,554,215,341 | Historical clean-room service-shell fake PKG; joined 2,554,134,528 B SHA-256 `976f30c696a20faef6b45b78d9b17e6c00834aa4af8c2b644b5bab8095bd0467`; never hardware-validated |
++| `agent-state` | internal | ~617 | ~9.7 GB | Internal fleet checkpoints, not a game release |
++
++## 2. Final gate evidence and verification (gate tree `df88f5dd` / `f32138b4`)
++
++### 2.1 Release gate verdict
++
++- Command: `python tools\ps4\release_gate\release_gate.py --root . --evidence-dir analysis\release_gate\final --tree-label "agent-2/p85 final candidate" --json-out <tmp>\verdict.json`
++- Result: **BLOCKED (exit 2)**, `release_ready=false`, `host_checks_passed=false`,
++  **15 blockers**, console gates 12 `PENDING` (0 PASS / 0 FAIL),
++  `evidence_integrity` PASS (36 files anchored, no tampering).
++- Components: **8 PASS** (`evidence_integrity`, `host_build_tests`,
++  `device_evaluator_machinery`, `signoff_truth`, `release_pipeline`,
++  `p29_device_markers`, `p31_hardware_attempt`, `p34_performance`),
++  **5 BLOCKED** (`release_artifacts`, `parity_original`, `p28_runtime`,
++  `p30_release`, `docs_claims`), **1 FAIL** (`no_placeholder`).
++- Verdict JSON: `analysis/release_gate/final_verdict.json`, 25,856 B, SHA-256
++  `8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304`.
++- Evidence bundle `analysis/release_gate/final/`: 37 files,
++  `evidence_manifest.json` SHA-256 `e50cc314…`, `components.json` SHA-256
++  `274edaa3…`.
++
++### 2.2 Host tests and device tooling (host-side only)
++
++- Clean Release build (MinGW g++ 14.2.0, CMake 3.31.6, Ninja 1.13.2, C++20):
++  **CTest 144/144 passed**, 0 failed. Independent helper rebuild of the merged
++  candidate (agent-54) also passed 144/144.
++- `python scripts\ps4\device\selftest.py`: **SELFTEST 116/116**.
++- `python scripts\ps4\device\probe_run.py selftest`: **18/18**.
++- `python tools\ci\release_truth_gate.py --root . --with-device-selftest`:
++  exit 3 PENDING, 12 rows present, 12 PENDING / 0 verified PASS / 0 doc FAIL,
++  `truth_errors=0`.
++- Release-gate selftest 27/27; independent gate audits 51/51 contract,
++  0 open hardening gaps; device evaluator negatives clean.
++- `python tools\ci\check_wave5_no_placeholders.py --root . --strict`: **FAIL**
++  exit 1, 44 blockers + 41 warnings = **85 findings**, 10/10 rules, 213 files.
++- `python tools\ci\check_release_gaps.py`: PASS 6/6 (historical q08 register
++  consistency only; wave-5 register is `analysis/release_gaps_wave5.json`:
++  15/15 subsystems `partial`, 927 remaining items).
++
++### 2.3 Hardware sign-off
++
++`docs/ps4/release_signoff.md` keeps all **12 numbered gates PENDING**
++(**0 PASS / 12 PENDING / 0 FAIL**). No PS4 console/GoldHEN run exists.
++`p31` scanned 8,186 hosts × 4 ports = 32,744 connect attempts with 0 open
++endpoints; its offline attempt run evaluated exit 3 / PENDING; emulator
++attempts produced no hardware evidence. Synthetic fixtures, historical
++`agent-state` checkpoints and host tests are never hardware proof.
++
++## 3. Reproduce the release checks
+ 
+ ```powershell
+-# 1. Build/verify bundle v2 on a cache VM (p84 plan; 2,681 entries projected)
+-python tools\assets\bake_font_atlas.py --check --json
+-python tools\assets\bundle_v2_plan.py --emit-overlay build\assets\v2_overlay
+-python tools\assets\build_game_bundle.py --out build\assets\bundle_uniform720 `
+-  --build-id game-bundle-v2 --generated-utc 2026-01-01T00:00:00Z `
+-  --video-variant uniform720 --fragment-overlay build\assets\v2_overlay `
+-  --extra-fragment analysis\fonts\font_atlas_fragment.json --check-determinism --json
+-python tools\ps4\validate_asset_manifest.py build\assets\bundle_uniform720\manifest.json `
+-  --root build\assets\bundle_uniform720 --verify-payloads
+-
+-# 2. Record a versioned metadata reference (p66 tool; never commit payloads)
+-python scripts\ps4\bundle_reference.py create --bundle-dir build\assets\bundle_uniform720 `
+-  --out analysis\bundle_v2 --label bundle-uniform720-v2 --generated-utc 2026-01-01T00:00:00Z
+-python scripts\ps4\bundle_reference.py verify --reference-dir analysis\bundle_v2
+-
+-# 3. Build the full-mode wave-5 fake PKG with the final runtime ELF and GNM shaders
+-python scripts\ps4\package_full.py --mode full --bundle-dir build\assets\bundle_uniform720 `
+-  --reference-dir analysis\bundle_v2 --elf out\drunken_goddess.elf --out out `
+-  --shader-dir build\assets\shaders --prepared-movies-manifest build\assets\prepared_movies_manifest.json
+-
+-# 4. Split and independently verify/join (parts must be < 2 GiB)
+-python scripts\ps4\release_split.py split --pkg out\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg `
+-  --report out\package-report.json --build-info out\build-info.txt `
+-  --reproduce out\reproduce.sh --out out\release
+-python scripts\ps4\release_split.py verify --release-dir out\release `
+-  --full-pkg out\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg --json
+-python scripts\ps4\release_split.py join --release-dir out\release --out scratch\joined.pkg --json
+-```
++# 1. Host build + CTest (expect 144/144 on the gate tree)
++powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build_host.ps1 -Clean -Config Release -CxxStandard 20
+ 
+-Checks required before publishing `p30`: built candidate totals match the plan
+-(2,681 entries, 2,596 packed, 85 loose, 10 packs; anchored 2,563,189,791 B
+-within rule bounds); `package-report.json` confirms `status=ok`,
+-`reference_verified=true` (`reference_kind=versioned-reference-json`, expected
+-label), `pkg_validate` 28/0, and `pkg_extract` matched == checked;
+-independent `release_split.py verify` and `join` reproduce every size/hash;
+-only then publish `<2 GiB` parts + `SHA256SUMS` + report/build-info/reproduce
+-and record exact hashes in the p30 report.
++# 2. Offline device checks
++python scripts\ps4\device\selftest.py              # 116/116
++python scripts\ps4\device\probe_run.py selftest    # 18/18
++python tools\ci\check_release_gaps.py              # PASS 6/6
+ 
+-## 3. Verification commands that work on the current branch
++# 3. Final release gate (expect BLOCKED, exit 2, 15 blockers on df88f5dd)
++python tools\ps4\release_gate\release_gate.py --root . --evidence-dir analysis\release_gate\final --tree-label "agent-2/p85 final candidate" --json-out out\verdict.json
+ 
+-Observed on 2026-12-30 on agent-30 (Windows Server 2022 RDP, Python 3.12.10,
+-CMake 3.31.6, MinGW g++ 14.2.0, C++20):
++# 4. Live release verification (needs GitHub auth via env; token never printed)
++python tools\ps4\release_gate\verify_live_release_agent51.py --repo-root . --staging-dir <dir>
++python tools\ps4\release_gate\verify_bundle_release_agent56.py --repo-root . --staging-dir <dir>
+ 
+-```powershell
+-powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build_host.ps1 -Clean -Config Release -CxxStandard 20
+-python scripts\ps4\device\selftest.py
+-python tools\ps4\selftest_validate_asset_manifest.py
+-python tools\assets\make_fixture.py --check tests\fixtures\dgpack
+-python tools\ci\check_release_gaps.py
++# 5. Strict no-placeholder wave-5 scan (currently FAIL 85 findings)
++python tools\ci\check_wave5_no_placeholders.py --root . --strict
+ ```
+ 
+-Results: host build and CTest **141/141 passed** (`EXIT=0`); device helper
+-selftest **90/90**; asset manifest selftest **RESULT: ALL PASS**; dgpack
+-fixture check **FIXTURE CHECK OK**; historical q08 gap checker **RESULT: PASS**
+-(6/6 checks). These validate the existing host code/helpers only. They do not
+-validate a wave-5 PS4 release, GNM rendering, or any hardware gate.
+-
+-### 3.1 Wave-5 branch-only verification pointers
+-
+-Every command below must be run on the named task branch (or a merge that
+-includes it), not on `main` at snapshot:
++## 4. Remaining blockers and next steps
+ 
+-| Task | Branch head | Key verified result / command |
++| Blocker | Evidence | Next action |
+ | --- | --- | --- |
+-| p01 | `agent-5/p01` | Ghidra pipeline; indexes 292,539 functions, 106,930 strings/xrefs, 13,801 reflection rows, 132 decompiled targets; `python tools\rev\verify_indexes.py` per report. |
+-| p02 | `agent-6/p02` | WARP capture: 32 curated 960x540 screenshots, 1,292 trace records; 8 golden categories captured. |
+-| p09/p17 | `agent-4/p09`, `agent-3/p17` | EventScript recovery 126/126 scripts, 481 vectors, 134/134 checks; p17 173 command classes + 53 condition classes (branch-only). |
+-| p21 | `agent-4/p21` | 5 GNM `.sb` valid (manifest SHA-256 `604c4ca8...`); deterministic PSBC binary; 3 sample ELFs + 3 fake PKGs (28/0 each), runtime ELF with GNM on; `hardware_run=pending`. |
+-| p66 | `agent-31/p66` | `python tests\ps4\test_release_split.py` 17/17; `python tests\ps4\test_bundle_reference.py` 15/15; full-mode tooling run at v1 scale (section 2.2). |
+-| p67 | `agent-56/p67` | 37 GNM `.sb` validated, manifest SHA-256 `3a1a8564...`; console execution PENDING. |
+-| p68 | `agent-57/p68` | `python scripts\ps4\device\selftest.py` 90/90; `harness_selftest.py` 31/31; emulator probe 16/16; fpPS4/shadPS4 attempts logged and failed as documented; hardware harness offline-only. |
+-| p31 | `agent-7/p31` | `python tools\ps4\p31_console_reachability.py --out . --json` exit 0 (`hosts=8186 attempts=32744 open=0`); 4/4 unit tests; attempt run manifest verify exit 0, evaluate/signoff exit 3 PENDING; 0 PASS / 12 PENDING / 0 FAIL. |
+-| p77 | `agent-9/p77` | `python tools\qa\placeholder_scan.py --gate --strict-stale --baseline analysis\placeholder_scan.json` PASS (no new/stale) with baseline still **716 genuine findings** (137 blocker/525 high/54 medium) + 136 suppressed benign. |
+-| p78 | `agent-53/p78` | `python tools\ci\wave5_gates.py run --root .` on branch: `PASS gates=6 passed=5 failed=0 skipped=1` (placeholder scan SKIP); on merged branch worktree report records `6/6 PASS`. |
+-| p82 | `agent-32/p82` | `python scripts\ps4\device\device_markers.py validate-spec` 16/16; `marker_selftest.py` 118/118; `selftest.py` 90/90; 12 gates / 48 markers contract, **all 12 hardware gates PENDING**. |
+-| p84 | `agent-46/p84` | `python tools\assets\bundle_v2_plan.py --check` OK; projected 2,681 entries / 2,563,189,791 B; plan-only, no payload build. |
+-
+-## 4. Exact blockers for the final release
+-
+-| Task | Owner at snapshot | State at snapshot | What blocks final completion |
+-| --- | --- | --- | --- |
+-| p16 | agent-60 | Claimed, progress 86; owner branch `agent-60/p16` at `cebe54f9...`; no task report | Final host search/scoring/Fam recovered-logic integration; wave-5 host flow still not complete/merged. |
+-| p20 | agent-44 | Claimed, progress 10; no pushed owner branch | Full host playthrough parity without placeholders must consume p15/p16/p17/p18/p19; p18 branch itself reports PS4/console PENDING and pipeline parity residuals. |
+-| p28 | agent-13 | Claimed, progress 10; no pushed owner branch | Wire real runtime into PS4 entry replacing service shell; no wave-5 entry ELF/PKG exists. |
+-| p29 | agent-18 | Claimed, progress 10; no pushed owner branch | Wire device markers/telemetry/evaluator to wave-5 real ELF; p82 contract documents stale wave-4 marker namespaces/missing emitters. |
+-| p30 | agent-4 | Claimed, progress 0; no pushed owner branch | Build validated real bundle v2 + full-mode PKG v2 + split release and publish exact hashes; depends on p28/p29. |
+-| p31 | agent-7 | Claimed, progress 0; owner branch `agent-7/p31` at `58e74e59...` with blocked report (`reports/tasks/p31.md`, 19,262 B, SHA-256 `0fdf631c...`) | PS4 hardware validation attempt on GoldHEN console: **no console reachable** (8,186 hosts x 4 ports = 32,744 connect attempts, 0 open), attempt run evaluated exit 3 / `overall=pending` (0 pass / 0 fail / 10 pending), strict signoff exit 3 / PENDING. 0 PASS / 12 PENDING / 0 FAIL; fpPS4 host-only attempts are not hardware evidence. |
+-| p32 | agent-51 | Claimed, progress 0; no pushed owner branch | Independent parity + no-placeholder audit (q08 successor) has not delivered a register; `docs/RELEASE_GAPS.md` is the historical q08 wave-4 audit only. |
+-| p34 | agent-5 | Claimed, progress 10; no pushed owner branch | PS4 performance/memory tuning; p81 harness exists branch-only and has 3/18 host software-renderer budget failures; console budgets unmeasured. |
+-| p36 | agent-54 | Claimed, progress 0; no pushed owner branch | Hardware bugfix follow-up wave; depends on p31 hardware findings. |
+-| p85 | agent-2 | Claimed, progress 0; no pushed owner branch | Final wave-5 release gate/signoff verifier; no hardware => hardware gates must stay PENDING, never faked. |
+-| p33 | agent-30 | This branch `agent-30/p33` | Documentation/release-notes/signoff reconciliation; records the above truthfully and does not assert a release. |
+-
+-The separate `tam01`-`tam06` workstream (Taming Massage Parlor recompile:
+-tam01=agent-33, tam02=agent-59, tam03=agent-36, tam04=agent-56, tam05=agent-52,
+-tam06=agent-9) is claimed on the same board but is outside the Drunken Goddess
+-wave-5 release gate at snapshot.
+-
+-**Sign-off conclusion:** this documentation pass is complete for the current
+-snapshot, but the final wave-5 faithful port release is **BLOCKED**. Publishing
+-v2, passing hardware gates, or claiming no placeholders remain would contradict
+-the evidence above.
++| Published PKG v2.0 embeds p21 ELF, not final runtime | ELF `796913c1…` (no p29 markers, no p28 runtime) | Build the p28+p29 runtime ELF, run full-mode package with verified bundle v2, verify/split, publish **v2.1** tag and record hashes. |
++| `p28` real runtime WIP | `agent-13/p28` @ `20ad5406`, no report; entry audit source 2/10; no `RuntimeEngine` wiring | Finish p28, merge into gate tree, produce report/final ELF. |
++| 0/12 hardware gates PASS | No PS4 console; `p31` reachability 0 endpoints, attempt run PENDING | Execute [`docs/ps4/device_testing.md`](ps4/device_testing.md) on the v2.1 PKG; capture evidence outside git; run manifest verify + `device_run.py evaluate/signoff`. Never fake PASS. |
++| `p16`, `p20` in progress | 86% and 25% claimed; no task reports | Finish recovered logic and host playthrough parity; ingest real original goldens (currently 0 original / 6 synthetic). |
++| No-placeholder gate FAIL | 85 findings (44 blockers / 41 warnings), 10/10 rules | Resolve findings in ported paths; re-run strict scan. |
++| Parity vs original BLOCKED | 0 original golden traces, 0 real frame pairs; p14 not merged | Ingest original captures and run the parity gate (`--require-original`). |
++| `origin/main` has no wave-5 integration | `origin/main` `4d32e970` fleet docs only | Integrator merges the gate branch + reconciled docs through the authorized path. |
++
++**Sign-off conclusion:** the v2 artifacts are real, published and
++independently verified, but the wave-5 final release is **BLOCKED** (exit 2,
++15 blockers): v2.1 repack pending, p28 runtime incomplete, no-placeholder
++FAIL, parity not demonstrated, and **0 PASS / 12 PENDING / 0 FAIL** hardware
++gates. This reconciliation asserts no release sign-off.
+diff --git a/docs/project_status.md b/docs/project_status.md
+index 7f60109a..c5094f8e 100644
+--- a/docs/project_status.md
++++ b/docs/project_status.md
+@@ -1,26 +1,31 @@
+ # Drunken Goddess Reflux PS4 port - canonical project status (wave 5)
+ 
+-**Snapshot:** 2026-12-30T13:52Z, based on `origin/main` at
+-`b4cdd43c996259a14821763893b747446bc8d85f` (2026-12-30 13:39:59 UTC), a board
+-listing (`fleet-board.py list --json`) and a GitHub Releases API query taken at
+-the same time. This document is the single source of truth for what is
+-verified, what is on `main`, what exists only on wave-5 task branches, what is
+-released, and what remains open.
++**Snapshot:** 2026-12-30T15:55Z, based on the owner gate branch
++`agent-2/p85` at `f32138b4` (clean gate tree `df88f5dd`; board `done/p85`
++registered 15:45:15Z at `a0d5775a`), `origin/main` at `4d32e970`, the final
++verdict `analysis/release_gate/final_verdict.json`, and the independently
++live-verified v2 release evidence. This document is the single source of truth
++for what is verified, what is on `main`, what wave-5 branches delivered, what
++is published, and what remains blocked.
+ 
+ Related documents:
+ 
+ - [README](../README.md) - project overview, quick start, ground rules.
++- [Final wave-5 release gate status](ps4/final_release_gate_status.md) - post-v2
++  release verdict, v2.1 repack blocker, board/branch state and next actions.
+ - [Release notes and artifact reconciliation](RELEASE_NOTES.md) - exact
+-  published assets/sizes/SHA-256 values, v2-not-published status, build and
+-  verification commands.
++  published v2 assets/sizes/SHA-256 values and reproduction commands.
+ - [PS4 hardware release sign-off](ps4/release_signoff.md) - all 12 hardware
+-  gates **PENDING**.
++  gates **PENDING** (`0 PASS / 12 PENDING / 0 FAIL`).
+ - [Wave-5 real port plan](ps4/real_port_plan.md) - the definition of done.
+-- Machine-readable snapshots:
++- Machine-readable evidence: `analysis/release_gate/final_verdict.json`
++  (BLOCKED, exit 2, 15 blockers),
++  `analysis/release_gate/final/live_release_verification_agent51.json`
++  (109/109 live assets verified), and historical snapshots
+   [`analysis/release/wave5_branch_inventory.json`](../analysis/release/wave5_branch_inventory.json)
+-  (74 done branch heads + reports + 11 claimed tasks) and
++  (pre-v2 branch inventory, superseded for current task state) and
+   [`analysis/release/release_snapshot.json`](../analysis/release/release_snapshot.json)
+-  (GitHub Releases API capture).
++  (pre-v2 GitHub Releases capture).
+ 
+ ## 0. Bottom line at this snapshot
+ 
+@@ -29,16 +34,16 @@ the original Windows UE 5.8 shipping build, using the same original assets and
+ recovered original logic. Wave 1-4 was a clean-room prototype and is
+ **superseded** by wave 5.
+ 
+-At 2026-12-30T13:52Z:
++At 2026-12-30T15:55Z:
+ 
+ | Question | Answer / evidence |
+ | --- | --- |
+-| Is the wave-5 real port integrated on `main`? | **NO.** `origin/main` (`b4cdd43c...`) still contains the wave 1-4 prototype plus tooling. It has **139 task reports and zero `reports/tasks/p*.md`**. All 74 board-done wave-5 task branches are **unmerged task branches**. |
+-| Is the wave-5 runtime playable on PS4? | **NO / NOT DEMONSTRATED.** No wave-5 runtime is wired into the PS4 entry (`p28`, claimed, no pushed branch), no wave-5 release exists (`p30`, claimed, no pushed branch), and no hardware run exists (`p31` pushed only a blocked validation attempt: no console reachable, 0 PASS / 12 PENDING / 0 FAIL). |
+-| Are the placeholders gone? | **NO.** On branch `agent-9/p77` (not on `main`), the committed scanner baseline records **716 genuine findings** (137 blocker, 525 high, 54 medium) across 520 files, plus 136 suppressed benign matches. Its gate rejects new/stale findings against that baseline; it does not claim zero. Historical q08 audit `docs/RELEASE_GAPS.md` records 66 open placeholder/unknown items for the prototype tree. |
+-| Has a final wave-5 release been published? | **NO.** GitHub Releases has only `originals`, `bundle-uniform720-v1`, `ps4-fake-pkg-v1.0`, and internal `agent-state`. **No `bundle-uniform720-v2` or `ps4-fake-pkg-v2.0` tag/asset exists.** v1 is historical and not the final deliverable. |
+-| Have any PS4 hardware gates passed? | **NO.** All **12/12** gates in [release_signoff.md](ps4/release_signoff.md) are **PENDING**; no physical PS4 console/GoldHEN run has been performed. Emulator attempts are logged as failed/not evidence. |
+-| Is the final release complete? | **NO - BLOCKED.** p16, p20, p28, p29, p30, p31, p32, p34, p36, p85 and this docs task p33 were claimed/in progress at snapshot; `p31`'s pushed branch is a blocked attempt (no console), and the final gate `p85` and independent audit `p32` had no delivered owner branch. This documentation pass signs off the reconciliation truthfully and **does not** sign off a release. |
++| Is the wave-5 real port integrated on `main`? | **NO.** `origin/main` (`4d32e970`) still carries only the wave 1-4 prototype/tooling plus fleet docs; it has zero `reports/tasks/p*.md` and no wave-5 port code. Wave-5 outputs are integrated on the owner gate branch `agent-2/p85` at `f32138b4` (clean gate tree `df88f5dd`), not on `main`. |
++| Is the wave-5 runtime playable on PS4? | **NO / NOT DEMONSTRATED.** The real runtime wiring `p28` is still WIP (`agent-13/p28` @ `20ad5406`, 541 files, no report, no final runtime ELF; `ps4_entry.cpp` does not wire `RuntimeEngine`). The published `ps4-fake-pkg-v2.0` embeds the earlier `p21` GNM-ON ELF (`796913c1…`), not the p29-marker/p28 runtime, so a **v2.1 repack** is required. No PS4 console run exists. |
++| Are the placeholders gone? | **NO - GATE FAIL.** Strict wave-5 scan `tools/ci/check_wave5_no_placeholders.py --root . --strict` on the gate tree: exit 1, **44 blockers + 41 warnings = 85 findings**, 10/10 rules triggered, across 213 files. The `p77` branch baseline records 716 genuine findings (137 blocker / 525 high / 54 medium) in 520 files + 136 suppressed benign; its gate only prevents new/stale findings. Historical q08 register has 66 open placeholder/unknown items for the prototype tree. |
++| Has a final wave-5 release been published? | **v2 artifacts are published and live-verified; the final release is BLOCKED.** Two v2 prereleases exist: `ps4-fake-pkg-v2.0` (2026-12-30T14:24:03Z, 7 assets, 2,574,936,406 B; joined PKG 2,574,843,904 B SHA-256 `9fa31ab5…`) and `bundle-uniform720-v2` (2026-12-30T14:44:14Z, 102 assets, 2,564,463,802 B; 2,681 entries, 2,563,189,791 B payload). **109/109 assets** were independently re-downloaded and re-hashed (5,139,400,208 B, 88/88 checks). Final verdict: **BLOCKED (exit 2)**, 14 components = 8 PASS / 5 BLOCKED / 1 FAIL, **15 blockers**; published PKG v2 does not contain the final runtime (`v2.1 repack required`). |
++| Have any PS4 hardware gates passed? | **NO.** All **12/12** gates in [release_signoff.md](ps4/release_signoff.md) are **PENDING** (`0 PASS / 12 PENDING / 0 FAIL`); no physical PS4 console/GoldHEN run has been performed. `p31` scanned 8,186 hosts × 4 ports = 32,744 connect attempts with **0 open endpoints**; its attempt run evaluated PENDING. Emulator attempts produced no hardware evidence. |
++| Is the final release complete? | **NO - BLOCKED.** Board: **82 of 85 wave-5 p tasks done**, 3 in progress (`p16` 86%, `p20` 25%, `p28` 25%), 0 open. `p29`/`p30`/`p31`/`p32`/`p33`/`p34`/`p36` completed after the pre-v2 snapshot and are integrated on the owner gate tree; `p85` final verdict is BLOCKED (exit 2, 15 blockers). A done task means its branch/report passed the board gate, **not** release readiness. |
+ 
+ `done` on the fleet board means a task branch and report passed the board gate.
+ It does **not** mean merged to `main`, integrated with peers, or validated on
+@@ -65,8 +70,7 @@ committed derived evidence and wave 1-4 reports on `main`.
+ | Movies | 85 MP4 files in the legacy `.pak`, 484,012,981 bytes, 354.183 s; all H.264 (`avc1`) yuv420p; 66 are 2560x1440 Main@L5.0 and need 1080p/L4.2 transcoding, 18 can be copied, 1 needs faststart remux | [e04](../reports/tasks/e04.md), [analysis/video/extracted_manifest.json](../analysis/video/extracted_manifest.json) |
+ | Original file hashes | Shipping exe `9c657b78...`; pak `5ce71aed...`; ucas `03a5b87e...`; utoc `6a4290fe...`; global.ucas `40c9c3bb...`; global.utoc `df13f8e8...` | [tools/ue5/README.md](../tools/ue5/README.md), [a06](../reports/tasks/a06.md) |
+ 
+-Wave-5 branch-only evidence adds (not rerun by p33; see the named branch
+-reports and section 3):
++Wave-5 branch evidence adds (verified on the named branches; see section 3):
+ 
+ - `p01` (branch `agent-5/p01`, report `reports/tasks/p01.md`): Ghidra 12.2
+   pipeline and compact indexes covering **292,539 functions**, **106,930 strings
+@@ -88,145 +92,64 @@ reports and section 3):
+ 
+ ### 2.1 `origin/main`
+ 
+-- HEAD: `b4cdd43c996259a14821763893b747446bc8d85f` ("fleet: enforce 1 helper
+-  cap per DG task even with explicit help; Taming tamXX cap 10"). The only
+-  change from the previous snapshot `1a767a9f...` was two lines in
+-  `agent-kit/bin/fleet-board.py`.
+-- **139 task reports** under `reports/tasks/` (all wave 1-4); **zero**
+-  `reports/tasks/p*.md`; no wave-5 `p*` code, analysis or report is merged.
+-- `README.md`, this status file, `docs/ps4/real_port_plan.md`,
+-  `docs/ps4/release_signoff.md`, `docs/RELEASE_NOTES.md`,
+-  `analysis/release/*.json` and historical banners are updated on the
+-  `agent-30/p33` branch (this reconciliation).
++- HEAD `4d32e970` (fleet docs only). The historical wave 1-4 prototype,
++  tooling, and `agent-kit` fleet scripts remain; **no wave-5 `p*` code,
++  analysis, or `reports/tasks/p*.md` is merged to `main`**.
++- Canonical docs and wave-5 outputs are reconciled on `agent-2/p85` @
++  `f32138b4`; this docs update is delivered on the helper branch
++  `agent-54/help-p85` (documentation truth audit + reconciliation patch), not
++  on `main`.
+ - `docs/RELEASE_GAPS.md` + `analysis/release_gaps.json` remain the **historical
+   q08 audit** (2026-12-29, base `c8edad6d...`), retained because
+   `tools/ci/check_release_gaps.py` validates them and because the register is
+-  evidence provenance. It is not a wave-5 audit. See its banner.
++  evidence provenance. It is not the wave-5 audit; `p32`'s
++  `analysis/release_gaps_wave5.json` + `docs/RELEASE_GAPS.md` rewrite are on
++  `agent-51/p32` and integrated on `agent-2/p85`.
+ 
+-### 2.2 Board totals (`fleet-board.py list --json`, 2026-12-30T13:52Z)
++### 2.2 Board totals (owner gate snapshot, 2026-12-30T15:55Z)
+ 
+-| Category | Total | Done | Claimed | Open |
++| Category | Total | Done | In progress | Open |
+ | --- | ---: | ---: | ---: | ---: |
+ | Wave 1-4 tasks | 141 | 141 | 0 | 0 |
+-| Wave-5 `p01`-`p85` tasks | 85 | **74** | **11** | 0 |
++| Wave-5 `p01`-`p85` tasks | 85 | **82** | **3** | 0 |
+ | Separate `tam01`-`tam06` workstream | 6 | 0 | 6 | 0 |
+-| **All board tasks** | **232** | **215** | **17** | **0** |
+ 
+ The six `tam*` tasks are a separate Taming Unity workstream listed on the same
+ board; they are not part of the Drunken Goddess wave-5 release and are not
+ counted in the wave-5 inventories below.
+ 
+-### 2.3 Wave-5 tasks still claimed at snapshot (11)
+-
+-Owner branches exist on origin for `p16`, `p31` and `p33` (this docs branch,
+-pushed on delivery). No `reports/tasks/p16.md` exists at the p16 branch head;
+-`p31` has a blocked-attempt report and remains claimed/not done on the board.
++### 2.3 Wave-5 tasks still in progress (3)
+ 
+ | Task | Title | Owner | Progress | Owner branch on origin | State / note |
+ | --- | --- | ---: | ---: | --- | --- |
+-| p16 | Replace clean-room search/scoring/Fam modules with exact recovered logic | 60 | 86 | `agent-60/p16` @ `cebe54f99f5107be6cadd51d646b57df5cbe5ad1` | Not done; no `reports/tasks/p16.md` at branch head |
+-| p20 | Full host playthrough parity vs goldens | 44 | 10 | - | No pushed owner branch |
+-| p28 | Wire real runtime into PS4 entry (replace service shell) | 13 | 10 | - | No pushed owner branch |
+-| p29 | Device markers + telemetry + 12-gate signoff evaluator wiring | 18 | 10 | - | No pushed owner branch |
+-| p30 | Rebuild real bundle + full-mode fake PKG v2 + split release | 4 | 0 | - | No pushed owner branch; no v2 release |
+-| p31 | PS4 hardware validation run (GoldHEN; evidence archive) | 7 | 0 | `agent-7/p31` @ `58e74e593261ee232b434716f025b18799656b57` | Claimed/not done; pushed blocked report `reports/tasks/p31.md` (19,262 B, SHA-256 `0fdf631cfac6f5160a4ccc894a1f146e44bdaeebac75f3ee189bbb0818d93db1`): 0 PASS / 12 PENDING / 0 FAIL, no console reachable |
+-| p32 | Independent parity + no-placeholder audit (q08 successor) | 51 | 0 | - | No pushed owner branch/report |
+-| p33 | Final truthful docs, release notes and signoff reconciliation | 30 | 10 | `agent-30/p33` | This docs branch |
+-| p34 | PS4 performance/memory tuning | 5 | 10 | - | No pushed owner branch; hardware budgets unmeasured |
+-| p36 | Hardware bugfix follow-up wave | 54 | 0 | - | No pushed owner branch; depends on hardware findings |
+-| p85 | Final wave-5 release gate/signoff verifier | 2 | 0 | - | No pushed owner branch; no final signoff |
+-
+-### 2.4 Board-done wave-5 task branches (74, none merged)
+-
+-All 74 done `p*` tasks have an origin branch and a `reports/tasks/pXX.md` at its
+-head (checked via `git ls-remote` and `git show <branch>:reports/tasks/pXX.md`;
+-zero missing branches, zero missing reports). Full 40-hex SHAs, report sizes and
+-SHA-256 values are in
+-[`analysis/release/wave5_branch_inventory.json`](../analysis/release/wave5_branch_inventory.json).
+-
+-| Task | Title | Branch | Head | Report bytes | Report SHA-256 (prefix) |
+-| --- | --- | --- | --- | ---: | --- |
+-| p01 | Exe decompilation pipeline, derived indexes and key-function map | `agent-5/p01` | `3fff1582230b` | 17842 | `1ee7c0ad6500` |
+-| p02 | Original game reference capture harness (golden traces and screenshots) | `agent-6/p02` | `cd65c4ac595b` | 10889 | `7b3cc73c4f8a` |
+-| p03 | Recover exact boot/title/screen flow from the shipping exe | `agent-10/p03` | `ad71cb200fab` | 17203 | `1ebfa545a8a3` |
+-| p04 | Recover exact bar, drink and skill-item rules from the shipping exe | `agent-3/p04` | `15651517bdc0` | 17596 | `d7759fbd31b1` |
+-| p05 | Recover exact bar state machine (T01–T29, Q1–Q8, b16 answers) | `agent-15/p05` | `03f6fa4b60d6` | 11395 | `4da56fc36923` |
+-| p06 | Recover exact search/collection rules and missing-event behavior | `agent-1/p06` | `160112abbacf` | 26701 | `c3e356d4cee1` |
+-| p07 | Recover exact scoring, difficulty, rank and result-screen logic | `agent-25/p07` | `ec3fbebea0ce` | 17029 | `da03eeebbc33` |
+-| p08 | Recover exact Fam/skill runtime and cut-in/trick flow | `agent-23/p08` | `81eb9d0f6563` | 12600 | `d3d95fdeba17` |
+-| p09 | Recover exact EventScript VM and all command handler semantics | `agent-4/p09` | `66965d51a37f` | 11549 | `ec81c59ea476` |
+-| p10 | Recover real UI/UMG screen flow, widgets and asset references | `agent-12/p10` | `2fc56ff88268` | 19328 | `97cae7f87483` |
+-| p11 | Recover exact input mapping, navigation and replay behavior | `agent-45/p11` | `d2e5d4133356` | 15610 | `a806cf5f060c` |
+-| p12 | Recover exact save/profile/settings format and behavior | `agent-52/p12` | `44d88732056e` | 15098 | `b28e9eb846a8` |
+-| p13 | Recover exact audio/video cue semantics and trigger tables | `agent-2/p13` | `e96359cb0e87` | 20499 | `903f7c24f180` |
+-| p14 | Golden trace parity harness (original vs port) | `agent-17/p14` | `99ff3779f671` | 13421 | `391b152bfad4` |
+-| p15 | Replace clean-room bar rules/state machine with exact recovered logic | `agent-20/p15` | `8deae2f60de1` | 12806 | `085e9a386ff5` |
+-| p17 | Implement exact EventScript VM handlers and execute all 126 scripts | `agent-3/p17` | `620561e21642` | 13786 | `d247472aea57` |
+-| p18 | Implement real UI screen/widget flow with real layouts, textures and fonts | `agent-32/p18` | `afb9a2426c07` | 31239 | `ee3a15d15af7` |
+-| p19 | Wire exact save, input, audio and video cue runtime behavior | `agent-12/p19` | `0c0719e0f1e9` | 16368 | `cd3b66115d49` |
+-| p21 | Activate real GNM shader pipeline (.sb) and first-light ELF/PKG | `agent-4/p21` | `b86008d68224` | 15719 | `6d7d11a94ce0` |
+-| p22 | GNM 2D renderer with real UI textures, atlases and fonts | `agent-24/p22` | `9cd942365f38` | 17342 | `ccdc26acf6ed` |
+-| p23 | GNM 3D renderer: models, skeletal animation, materials, flipbooks, cut-ins | `agent-18/p23` | `e308b64c5c88` | 20598 | `607ce09ff955` |
+-| p24 | PS4 texture format and GPU upload pipeline | `agent-34/p24` | `20ddf2c14138` | 13066 | `0eeb048d89e6` |
+-| p25 | Real PS4 video playback (decoder + VideoOut + A/V sync) | `agent-11/p25` | `661f7b8c8f0e` | 12048 | `732c3fd24de0` |
+-| p26 | Real PS4 audio output and mixing | `agent-55/p26` | `c937c2d83a9b` | 12123 | `c8f4ac3dc2cd` |
+-| p27 | Real PS4 input, save and persistence paths | `agent-49/p27` | `24aa9d0dd16b` | 12129 | `7854cb1b7aaf` |
+-| p35 | Recover and verify localization, text formatting and font stack parity | `agent-57/p35` | `42561c05be7b` | 16648 | `2ddbb6e386c5` |
+-| p37 | RE squad: UE5.8 runtime and reflection anchor map (ProcessEvent, FName, UObject, UMG) | `agent-8/p37` | `a9ae0a0bf7a7` | 15137 | `f74c792cf161` |
+-| p38 | RE squad: EventScript VM and command dispatch decompilation dossier | `agent-7/p38` | `8210cc07e1f8` | 12108 | `ad3fb2016a9d` |
+-| p39 | RE squad: bar, drink and skill-item rule functions dossier | `agent-9/p39` | `f58d43e4339d` | 13759 | `4c1065f1c633` |
+-| p40 | RE squad: bar state machine (T01-T29, Q1-Q8) function dossier | `agent-16/p40` | `28f0cb1ea516` | 17232 | `ea6f8751025c` |
+-| p41 | RE squad: search and collection function dossier | `agent-28/p41` | `9ec5ee7748d9` | 19474 | `2fc3e8128f64` |
+-| p42 | RE squad: scoring, rank and result-screen function dossier | `agent-26/p42` | `a774b9d3da29` | 11456 | `fbef1ebc56e5` |
+-| p43 | RE squad: Fam, skill runtime and cut-in/trick flow dossier | `agent-20/p43` | `960ec710bbee` | 22647 | `823033a2aabe` |
+-| p44 | RE squad: UMG/UI screen-flow and widget behavior dossier | `agent-22/p44` | `45d439261683` | 25164 | `46a907d0a9c6` |
+-| p45 | RE squad: save, profile and settings serialization dossier | `agent-54/p45` | `96de3f3438f0` | 21698 | `eadd0430d3d9` |
+-| p46 | RE squad: input, navigation and replay dossier | `agent-47/p46` | `bc80fc097082` | 12617 | `51b7fe811840` |
+-| p47 | RE squad: audio and video cue/playback function dossier | `agent-36/p47` | `d2e0ffae296c` | 14471 | `0fc9c0c891ec` |
+-| p48 | RE squad: boot, title and startup sequence dossier | `agent-21/p48` | `a12b6a99c443` | 15813 | `c399b818c2fa` |
+-| p49 | Original runtime capture automation for menus, bar, search, result, settings | `agent-37/p49` | `16c13798c16e` | 11784 | `298401e654ae` |
+-| p50 | Original runtime live introspection tooling (reflection/UObject/log/memory dumps) | `agent-27/p50` | `b49079f18ecb` | 13370 | `d611e9a009e8` |
+-| p51 | Parity: host input replay runner and JSONL trace emitter | `agent-35/p51` | `72a234d92114` | 12678 | `416f638df61d` |
+-| p52 | Parity: screenshot capture and perceptual/layout diff comparator | `agent-29/p52` | `6095b02fd751` | 19894 | `a88bcc12b8fa` |
+-| p53 | Cooked UMG/UI widget tree, slots, animations and real asset map | `agent-41/p53` | `9dc0cd988774` | 12817 | `f65ed18bb2fe` |
+-| p54 | EventScript opcode/handler catalog and 126-script decoded reference | `agent-33/p54` | `3f1dbb8b328a` | 16216 | `47b39cfa7a10` |
+-| p55 | Localization, text formatting and font-stack parity data | `agent-50/p55` | `dcd7a121c5b2` | 17614 | `1b10d97524b8` |
+-| p56 | Audio/video asset inventory and cue map from scripts/data | `agent-14/p56` | `7a94c9beb3af` | 11904 | `67f302a437fb` |
+-| p57 | 3D content inventory: meshes, skeletons, animations, materials, flipbooks, cut-ins, scene composition | `agent-30/p57` | `4f64772be188` | 15940 | `f71c8e219018` |
+-| p58 | DataAsset field catalog and cross-links (bar, scoring, fam, deck, key items) | `agent-13/p58` | `483f654031c4` | 14925 | `f75ea76d7394` |
+-| p59 | Asset gap audit: CS_EVENT_060_00, T_SRS_G_NoGradient, 20 Fam manifest gaps | `agent-40/p59` | `a00be0fe7c7c` | 19896 | `43e2856748b8` |
+-| p60 | PS4 GNM spike: textured 2D quad and font atlas sample ELF | `agent-32/p60` | `9ae4dac360c0` | 18096 | `c1e464f0b4ba` |
+-| p61 | PS4 GNM spike: textured 3D mesh and skeletal skinning sample ELF | `agent-38/p61` | `ba63888f68c7` | 18829 | `6cd1a5f7e3b9` |
+-| p62 | PS4 texture pipeline: validate all converted BCn formats and GNM upload metadata | `agent-43/p62` | `ce2e0e848129` | 19546 | `e48ac227f90e` |
+-| p63 | PS4 video smoke: software H.264 decoder + VideoOut build/run harness | `agent-44/p63` | `745232c745a3` | 14886 | `4dfbf18740c8` |
+-| p64 | PS4 audio smoke: sceAudioOut backend, mixing and cue playback sample | `agent-39/p64` | `99974f3d35e1` | 15556 | `ecbd3d15d213` |
+-| p65 | PS4 input/save smoke: scePad mapping and save-root persistence sample | `agent-46/p65` | `b4dfab63b871` | 12783 | `e3b06d253df2` |
+-| p66 | PKG v2 packaging tooling: build, validate, extract and split-release harness | `agent-31/p66` | `3cef87212ba3` | 20364 | `60adb7a08297` |
+-| p67 | GNM shader bank: compile .sb for UI, text, 3D, skinning, flipbook and postprocess | `agent-56/p67` | `44725e048ef6` | 15306 | `53d8408a1790` |
+-| p68 | fpPS4/emulator feasibility and hardware validation harness prep | `agent-57/p68` | `49ae64b50a86` | 13625 | `6c612e792f43` |
+-| p69 | Host UI screen harness with real layouts, textures and fonts (no placeholders) | `agent-48/p69` | `de9ee5d9474d` | 16803 | `51b461ffcd87` |
+-| p70 | Host EventScript VM interpreter scaffold and 126-script execution harness | `agent-53/p70` | `95300e01d01b` | 16100 | `87e87a0a680e` |
+-| p71 | Host bar rules refactor: remove RuleHooks for proven rules | `agent-19/p71` | `58b146c440c8` | 10749 | `4b0bbfb82654` |
+-| p72 | Host search/scoring/Fam module refactor and vector harness | `agent-42/p72` | `90a13236d5dc` | 12692 | `83e7e9385742` |
+-| p73 | Host save format loader/serializer tests and fixtures | `agent-51/p73` | `eb2366b15ef2` | 13960 | `beb2b7f1f2d2` |
+-| p74 | Host real audio/video playback path with tests | `agent-58/p74` | `016f9797b78e` | 20560 | `4af77f9697c3` |
+-| p75 | Host boot/title/menu state-flow harness driven by real data | `agent-59/p75` | `a5fe1a2b1508` | 15402 | `a8c52c928ca1` |
+-| p76 | Evidence validator: citation schema and report evidence checker | `agent-60/p76` | `b19aac20fdd2` | 12356 | `23a0840751d8` |
+-| p77 | Placeholder/stub/hypothesis scanner and no-placeholder gate | `agent-9/p77` | `19a454afdb91` | 16845 | `84cf974f7ce2` |
+-| p78 | CI integration: wave-5 host/RE validation workflow wiring | `agent-53/p78` | `5aac8940662d` | 12276 | `b1fd4eece194` |
+-| p79 | Research: UE5.8 material/shader to GNM mapping study | `agent-13/p79` | `3eeae39fba90` | 21554 | `e84d224004c4` |
+-| p80 | Research: OpenGNM/PS4 API patterns for 2D, 3D, texture, video, audio, input, save | `agent-17/p80` | `c54b950342ff` | 13178 | `004f7d2fc6d4` |
+-| p81 | Performance and memory harness baselines for host and PS4 build paths | `agent-60/p81` | `20aea92fff9a` | 17999 | `76a0f10c89a6` |
+-| p82 | Device markers and telemetry spec reconciliation with device_run.py | `agent-32/p82` | `26ee996267f1` | 13036 | `7996a875941c` |
+-| p83 | RDP tool doctor: verify and report installed RE/build tools per agent | `agent-44/p83` | `a27cd4b42a84` | 9763 | `5c3453482052` |
+-| p84 | Asset bundle v2 planning: manifest delta, verification script and size budget | `agent-46/p84` | `9d7bd1046979` | 19054 | `695de1bf70f9` |
+-
+-## 3. What wave-5 work actually delivered (branch-only)
+-
+-Everything in this section is **on the named task branches only**, is **not
+-merged to `main`**, and has **no PS4 console validation** unless explicitly
+-stated. Results are as reported and verified on each branch; p33 did not rerun
+-branch suites (except where noted in section 6).
++| p16 | Replace clean-room search/scoring/Fam modules with exact recovered logic | 60 | 86 | `agent-60/p16` @ `b6fd9a2f` | In progress; no `reports/tasks/p16.md` at branch head yet |
++| p20 | Full host playthrough parity vs goldens | 44 | 25 | `agent-44/p20` @ `486a7c44` | In progress; no report yet; parity still 0 original goldens |
++| p28 | Wire real runtime into PS4 entry (replace service shell) | 13 | 25 | `agent-13/p28` @ `20ad5406` (WIP) | In progress; 541 files, no report, no final runtime ELF; `RuntimeEngine` not wired into `ps4_entry.cpp`; helper branches `agent-9/help-p28` etc. exist |
++
++### 2.4 Tasks completed since the pre-v2 snapshot
++
++| Task | State | Owner branch | Evidence |
++| --- | --- | --- | --- |
++| p29 | done | `agent-18/p29` @ `719e5cba` | Merged on gate tree; device markers/telemetry/12-gate wiring (`device_markers.{h,cpp}`); `verify_p29.py` PASS_WITH_PENDING (5 PASS / 0 FAIL / 1 PENDING, exit 0); host CTest 142/142 branch, 144/144 merged; console PENDING |
++| p30 | done | `agent-4/p30` @ `75e58829` | Bundle v2 + full-mode fake PKG v2 + split release built, validated, published; report `reports/tasks/p30.md`; packages p21 ELF `796913c1…`; v2.1 repack required |
++| p31 | done (blocked attempt) | `agent-7/p31` @ `58e74e59` | Hardware validation blocked: no console reachable; 8,186 hosts × 4 ports = 32,744 attempts, 0 open endpoints; report `reports/tasks/p31.md` (0 PASS / 12 PENDING / 0 FAIL) |
++| p32 | done | `agent-51/p32` @ `e9b7f2d0` | Independent wave-5 gap/parity audit `NOT_RELEASE_READY`: 15/15 subsystems partial, 927 remaining items, 79 branch gaps, 17 rejected claims; `analysis/release_gaps_wave5.json` 621,220 B SHA-256 `e6d4163e…`; `docs/RELEASE_GAPS.md` rewritten |
++| p33 | done (snapshot superseded) | `agent-30/p33` @ `b1cedfce` | Pre-v2 docs reconciliation; its release-state claims are superseded by this snapshot and `docs/ps4/final_release_gate_status.md` |
++| p34 | done | `agent-5/p34` @ `238474f6` | Host performance evidence + PS4 cross-build; 47/47 host tests; console metrics PENDING-HARDWARE |
++| p36 | done | `agent-54/p36` @ `3a01b23e` | Device evaluator hardening HARDEN-1/2/3; selftest 116/116, probe_run 18/18; residual advisory media-validator patch not merged |
++| p82 | done (branch-only, not in gate tree) | `agent-32/p82` @ `26ee9962` | Device marker contract 12 gates / 48 markers; marker_selftest 118/118; synthetic fixtures labelled non-evidence |
++| p85 | done | `agent-2/p85` @ `f32138b4` | Final release gate: verdict **BLOCKED (exit 2)**, 15 blockers, 14 components 8 PASS / 5 BLOCKED / 1 FAIL, 12/12 console gates PENDING; report `reports/tasks/p85.md`; `origin/done/p85` = `a0d5775a` (15:45:15Z) |
++
++Full branch heads and report hashes for the pre-v2 done set are preserved in
++[`analysis/release/wave5_branch_inventory.json`](../analysis/release/wave5_branch_inventory.json)
++(historical snapshot; superseded for current state by this section).
++
++## 3. What wave-5 work actually delivered
++
++Everything in this section was delivered on the named task branches; outputs
++for `p29`/`p30`/`p31`/`p32`/`p33`/`p34`/`p36`/`p85` are integrated on
++`agent-2/p85` @ `f32138b4`, **not on `main`**, and have **no PS4 console
++validation** unless explicitly stated.
+ 
+ ### 3.1 Reverse engineering, captures and recovered logic
+ 
+@@ -249,12 +172,12 @@ branch suites (except where noted in section 6).
+   5x7 fallback and recovers `BCS_FitTextBlock`), save/input/AV cue formats,
+   audio/video asset inventory (1,057 AV assets: 898 WAVs + 85 MP4s + 74
+   flipbooks), 3D content inventory (`p57`), DataAsset field catalog (`p58`),
+-  and asset-gap audit (`p59`). All of these contain explicitly listed partial
+-  or blocked items in their branch reports; none is a clean bill of health.
++  and asset-gap audit (`p59`). All contain explicitly listed partial or blocked
++  items in their branch reports; none is a clean bill of health.
+ - **Host flow/runtime integration on branches:**
+   - `p15` host bar rules/state controller consume p04/p05; partial and blocked
+     units remain explicit hooks/blockers, not resolved formulas.
+-  - `p16` (still claimed, branch pushed, no report) is replacing
++  - `p16` (still in progress, 86%, branch pushed, no report) is replacing
+     search/scoring/Fam modules; not finished.
+   - `p17` EventScript VM (173 command classes, 53 condition classes, all 126
+     scripts deterministic host execution).
+@@ -269,11 +192,13 @@ branch suites (except where noted in section 6).
+   - `p14` golden trace parity harness: committed corpus is **6 synthetic unit
+     vectors (130 records), 0 original captures ingested**; the gate reports
+     `sources={'original': 0, 'synthetic': 6}` and `--require-original` fails
+-    until a real capture is ingested.
++    until a real capture is ingested. p14 is not merged into the p85 gate tree.
++  - `p20` (in progress, 25%, no report) is the full host playthrough parity
++    task; 0 original goldens ingested.
+   - Host harness tasks `p69`-`p75` provide UI-screen, EventScript, save/input/
+     AV and related host harnesses; they are host-side only.
+ 
+-### 3.2 PS4 rendering, media, shaders and payloads (branch-only, console PENDING)
++### 3.2 PS4 rendering, media, shaders and payloads
+ 
+ - `p21` (branch `agent-4/p21`): built `opengnm-psbc.exe` 91,384,437 B SHA-256
+   `2f4bd85a6daee572ce91558842abbcddd79db151629e8213e5b7c26c453217ed`;
+@@ -281,8 +206,9 @@ branch suites (except where noted in section 6).
+   `604c4ca89e5b971cc2f485aea58580ab4a712ac14f82412fb706db6766322da2`);
+   built first-light/UI2D/video-smoke ELFs and fake PKGs with GNM ON (28/0
+   `pkg_validate` each, 6,619,136 B fixture PKGs), plus runtime ELF with GNM ON
+-  (4,212,768 B, SHA-256 `796913c1...`) and fixture full package. **Hardware
+-  run PENDING.**
++  (4,212,768 B, SHA-256 `796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c`)
++  and fixture full package. This ELF is what `ps4-fake-pkg-v2.0` embeds; it has
++  no p29 device-marker emitters and no p28 runtime. **Hardware run PENDING.**
+ - `p22` real-asset GNM 2D renderer (29 host captures; PS4 cross-compile/link);
+   `p23` real-asset 3D renderer/skinning/flipbooks (host software rasterizer +
+   cross-compile); `p24` texture upload formats/mips/swizzle (49 host golden
+@@ -298,145 +224,171 @@ branch suites (except where noted in section 6).
+   SHA-256 `3a1a85646234679b7045c646c27e283c8d6c242cd307cf9dfaca038dfc5d20a0`;
+   host validation complete, **PS4 console execution PENDING**.
+ 
+-### 3.3 Packaging, bundle planning, gates and device telemetry (branch-only)
++### 3.3 Packaging, release, gates and device telemetry
+ 
+-- `p66` (branch `agent-31/p66`, head
+-  `3cef87212ba3789496efa2f8ed0afff81c927991`): `bundle_reference.py` +
++- `p66` (branch `agent-31/p66`): `bundle_reference.py` +
+   `release_split.py` and packaging integration. Host verification: 17/17
+-  release-split tests, 15/15 bundle-reference tests; full-mode tooling trial
+-  with the **real v1 bundle + fixture ELF** produced a 2,554,134,528 B PKG
+-  SHA-256 `a0ce314e32255980152813a228645da619176614c3a12f7070d8673d0b3e3dc7`,
+-  28/0 `pkg_validate`, 100/100 `pkg_extract`, 2 split parts; independent
+-  verify/join reproduced the PKG hash. Synthetic fixture pipeline test also
+-  passed. **No v2 release was built or published.**
+-- `p84` (branch `agent-46/p84`, head
+-  `9d7bd1046979198cdb2e4686ef6be3710148953b`): bundle-v2 plan/verifier/delta
+-  only, explicitly `PLAN_ONLY_NO_PAYLOAD_BUILD_ON_THIS_VM`. Projection: 2,681
+-  entries (2,596 packed + 85 loose), 10 packs, **2,563,189,791 B** anchored
+-  total (+19,913,968 B over v1), 95.4863% of the 2.5 GiB budget, headroom
+-  121,164,769 B, rule-only total bounds [2,544,399,391, 2,588,753,951] B; 48
+-  font-atlas additions, 4 config updates, 4 audio loop-metadata patches, 0
+-  removals. Excludes MediaTexture, 32 non-widget packages, 4 MediaPlayer
+-  bindings and 235 DataAssets pending real converted payloads. These are
+-  **projections, not built artifacts**; no v2 pack/PKG hashes or part count
+-  exist yet. (`p84`'s handoff text calling p57 pending is stale; p57 is
+-  board-done as a 3D inventory task, but no new 3D payloads are included in
+-  the v2 plan.)
+-- `p76` evidence ledger/schema validator: 39 tests; p14/p76/p77/p78 integrated
+-  on merge worktrees. `p77` placeholder scanner: 35 tests, 15 rules, 520 files,
+-  **716 genuine findings** (137 blocker / 525 high / 54 medium) + 136 suppressed
+-  benign; baseline `analysis/placeholder_scan.json` 364,089 B SHA-256
+-  `2118ddf349e6cf4e31ab351165406d51511bcea89c28b81afb2b1d4d7cc45214`,
+-  `config_sha256` `117014065a6779ae8b27f00a111c41b72c79ed67fdb01d94570413649597320e`;
+-  `--gate --strict-stale` PASS with 0 new/0 stale against that non-empty
+-  baseline.
+-- `p78` wave-5 CI wiring: `tools/ci/wave5_gates.py`, 61 tests; on its branch 5
+-  gates PASS + placeholder-scan SKIP; on a local detached merge with
+-  p76+p14+p77 it reports `WAVE5-CI: PASS gates=6 passed=6 failed=0 skipped=0`.
+-  Not on `main` at snapshot.
+-- `p82` device-marker contract: `analysis/ps4/device_markers.json` (12 gates, 48
+-  markers, 16 anchored stale wave 1-4 expectations), validator 16/16,
+-  `marker_selftest.py` 118/118, `selftest.py` 90/90, `probe_run.py selftest`
+-  18/18. Reports current wave-4 emitter mismatches: `ui2d:` vs `ui_2d`,
+-  `video-smoke:` vs `video`, missing `saves`/`console_commands` emitters, no
+-  memory snapshot schedule, no PS4 ELF fatal path; all 12 gates remain PENDING.
+-- `p81` performance harness: host 6 workloads x 3 repeats = 18 runs, 15/18
+-  within budget; 3 software-runtime runs have 2-4 frame budget failures; PS4
+-  cross-build/link 7/7, ELF 2,063,024 B; **no hardware run** (console frame/
+-  memory numbers PENDING-HARDWARE).
+-- `p68` emulator feasibility/hardware harness prep: offline tests 90/90,
+-  emulator probe 16/16, harness 31/31. On the GPU-less VM, fpPS4 v0.0.1/trunk
+-  hangs at `madvise` (`libkernel:25A86C9E1E0A2A48`) with `/temp0` EACCES; a
+-  diagnostic no-op madvise build reaches old v1 shell interactive frames but
+-  produces **no `RESULT PASS` markers and no console evidence**; shadPS4 on
+-  lavapipe fails with `Present: Swapchain presentation failed:
+-  ErrorMemoryMapFailed`; GoldHEN `hw_run.py` is offline-tested only. All
+-  console gates remain PENDING.
+-- `p31` (branch `agent-7/p31`, head
+-  `58e74e593261ee232b434716f025b18799656b57`, pushed 13:50Z; still claimed/not
+-  done on the board): blocked hardware-validation attempt. Console
+-  reachability scan covered 8,186 hosts x 4 runbook ports = 32,744 connect
++  release-split tests, 15/15 bundle-reference tests; tooling merged on the gate
++  tree. The pre-v2 trial used the real v1 bundle + fixture ELF; `p30` then
++  produced the real v2 bundle and PKG (below).
++- `p84` (branch `agent-46/p84`): bundle-v2 planner/verifier (`bundle_v2_plan.py`,
++  `analysis/bundle_v2/` reference metadata `11333767…`); merged on the gate
++  tree. Its projection (2,681 entries, 2,596 packed + 85 loose, 10 packs,
++  2,563,189,791 B payload) matches the built and published
++  `bundle-uniform720-v2`. Excludes MediaTexture, 32 non-widget packages, 4
++  MediaPlayer bindings and 235 DataAssets pending real converted payloads; 0
++  new 3D payloads in v2.
++- `p30` (branch `agent-4/p30` @ `75e58829`, merged on gate tree; report
++  `reports/tasks/p30.md`): built deterministic `game-bundle-v2` (2,681 entries,
++  10 packs, 2,563,189,791 B payload) and full-mode unsigned fake PKG
++  `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg` 2,574,843,904 B SHA-256
++  `9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866`
++  (`pkg_validate` 28 OK / 0 FAIL, `pkg_extract` 106/106, split into 2 parts);
++  published prereleases `ps4-fake-pkg-v2.0` (7 assets, 2,574,936,406 B) and
++  `bundle-uniform720-v2` (102 assets, 2,564,463,802 B). Independent live
++  verification (agent-51) re-downloaded and re-hashed all **109/109 assets**
++  (5,139,400,208 B, 88/88 checks). The packaged ELF is the p21 build
++  `796913c1…` (no p29 markers, no p28 runtime) -> **v2.1 repack required**.
++- `p31` (branch `agent-7/p31` @ `58e74e59`, done, merged on gate tree; report
++  `reports/tasks/p31.md`): blocked hardware-validation attempt. Console
++  reachability scan covered 8,186 hosts × 4 runbook ports = 32,744 connect
+   attempts with **0 open endpoints** (`console_reachable=false`). An attempt
+   run dir outside git (`run-p31-20261230`) verified its 3-file manifest
+-  (23,845 B, SHA-256 `8dc8e561...`), `device_run.py evaluate --full-startup
++  (23,845 B, SHA-256 `8dc8e561...`); `device_run.py evaluate --full-startup
+   --strict-frames --require-manifest` returned exit 3 / `overall=pending` /
+-  0 pass / 0 fail / 10 pending, and `signoff --strict` returned exit 3 /
+-  `overall=PENDING`. Host-only fpPS4 attempts are logged in
+-  `analysis/ps4/p31/host_attempts_summary.json` with no RESULT markers and are
+-  **not** hardware evidence. **0 PASS / 12 PENDING / 0 FAIL.**
++  0 pass / 0 fail / 10 pending; `signoff --strict` returned exit 3 /
++  `overall=PENDING`. Host-only fpPS4/shadPS4 attempts are **not** hardware
++  evidence. **0 PASS / 12 PENDING / 0 FAIL.**
++- `p32` (branch `agent-51/p32` @ `e9b7f2d0`, done, merged on gate tree; report
++  `reports/tasks/p32.md`): independent wave-5 gap/parity audit,
++  `NOT_RELEASE_READY`: 15/15 subsystems `partial`, 927 remaining items, 79
++  branch gaps, 17 rejected inflated claims, 12 gates `0 PASS / 12 PENDING`;
++  `analysis/release_gaps_wave5.json` 621,220 B SHA-256 `e6d4163e...`;
++  `docs/RELEASE_GAPS.md` rewritten for wave 5 with q08 appendix preserved
++  (`check_release_gaps.py` 6/6 PASS).
++- `p33` (branch `agent-30/p33`, done): pre-v2 documentation reconciliation;
++  its release state is superseded by this snapshot, `RELEASE_NOTES.md` and
++  `docs/ps4/final_release_gate_status.md`.
++- `p34` (branch `agent-5/p34` @ `238474f6`, done, merged on gate tree; report
++  `reports/tasks/p34.md`): host performance evidence (software rasterizer fast
++  paths, trace parity, 720p/1080p speedups), 47/47 host tests, PS4
++  cross-build; console frame/memory metrics PENDING-HARDWARE.
++- `p36` (branch `agent-54/p36` @ `3a01b23e`, done, merged on gate tree; report
++  `reports/tasks/p36.md`): device tooling hardening HARDEN-1/2/3;
++  `selftest.py` 116/116, `probe_run.py selftest` 18/18; a residual advisory
++  media-validator patch is not merged.
++- `p82` (branch `agent-32/p82` @ `26ee9962`, done, branch-only; report
++  `reports/tasks/p82.md`): device-marker contract `analysis/ps4/device_markers.json`
++  (12 gates, 48 markers); `device_markers.py validate-spec` 16/16,
++  `marker_selftest.py` 118/118; synthetic fixtures labelled non-evidence; all
++  12 gates remain PENDING. Not integrated in the p85 gate tree.
++- `p81` performance harness: host 6 workloads × 3 repeats = 18 runs, 15/18
++  within budget; 3 software-runtime runs have 2-4 frame budget failures; PS4
++  cross-build/link 7/7, ELF 2,063,024 B; **no hardware run**.
++- `p68` emulator feasibility/hardware harness prep: offline tests 90/90,
++  emulator probe 16/16, harness 31/31. fpPS4 hangs at `madvise` (`/temp0`
++  EACCES); diagnostic no-op build reaches only old v1 shell frames with **no
++  `RESULT PASS` markers and no console evidence**; shadPS4 on lavapipe fails
++  with `Present: Swapchain presentation failed: ErrorMemoryMapFailed`; GoldHEN
++  `hw_run.py` is offline-tested only.
++- `p76`/`p77`/`p78` tooling: evidence ledger/schema validator (39 tests);
++  placeholder scanner (35 tests, 15 rules; branch baseline **716 genuine
++  findings** in 520 files, 136 suppressed; `--gate --strict-stale` PASS against
++  that non-empty baseline); wave-5 CI wiring (`wave5_gates.py`, 61 tests).
++  p77/p78 are branch-only; the strict wave-5 scanner on the gate tree is
++  `tools/ci/check_wave5_no_placeholders.py`, which reports **FAIL: 85 findings**.
++- `p85` (branch `agent-2/p85` @ `f32138b4`, done; report `reports/tasks/p85.md`):
++  fail-closed release gate (`tools/ps4/release_gate/release_gate.py`) on clean
++  tree `df88f5dd`. Verdict `analysis/release_gate/final_verdict.json`
++  (25,856 B SHA-256
++  `8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304`):
++  **BLOCKED (exit 2)**, 15 blockers, 14 components = **8 PASS / 5 BLOCKED /
++  1 FAIL**, hardware gates `0 PASS / 12 PENDING / 0 FAIL`. PASS:
++  `evidence_integrity`, `host_build_tests` (144/144), `device_evaluator_machinery`,
++  `signoff_truth`, `release_pipeline`, `p29_device_markers`,
++  `p31_hardware_attempt`, `p34_performance`. BLOCKED: `release_artifacts`,
++  `parity_original`, `p28_runtime`, `p30_release`, `docs_claims`. FAIL:
++  `no_placeholder`. Full blocker list in
++  [`docs/ps4/final_release_gate_status.md`](ps4/final_release_gate_status.md)
++  and `reports/tasks/p85.md`.
+ 
+ ## 4. Releases and artifacts
+ 
+-Full per-asset tables, exact hashes, verification steps and v2 commands are in
++Full per-asset tables, exact hashes, verification steps and commands are in
+ [RELEASE_NOTES.md](RELEASE_NOTES.md). Summary at snapshot:
+ 
+ | Release tag | Published (UTC) | Assets | Total asset bytes | Status / meaning |
+ | --- | --- | ---: | ---: | --- |
+ | `originals` | 2026-12-29T09:35:22Z | 1 | 1,195,412,703 | Original UE5 core input archive (`original-ue5-core.zip`, SHA-256 `221beba263d4e536aeb30370ffc223acfed48029625b41662aa327bf555700f7`); not a port binary |
+-| `bundle-uniform720-v1` | 2026-12-29T22:31:25Z | 102 | 2,544,510,426 | Historical wave-4 converted bundle: 10 dgpack packs + 85 loose movies + 7 metadata files; precursor of v2, not final port |
+-| `ps4-fake-pkg-v1.0` | 2026-12-29T22:36:33Z | 5 | 2,554,215,341 | Historical wave-4 unsigned fake PKG (2 split parts) packaging the clean-room prototype service shell; full joined PKG 2,554,134,528 B SHA-256 `976f30c696a20faef6b45b78d9b17e6c00834aa4af8c2b644b5bab8095bd0467`; **never hardware-validated** |
+-| `agent-state` | 2026-12-29T10:18:58Z | 617 | 9,715,397,804 | Internal fleet checkpoints, not a game release |
+-| `bundle-uniform720-v2` | - | - | - | **NOT PUBLISHED** (planned name from p30/p84; no tag/assets) |
+-| `ps4-fake-pkg-v2.0` (or equivalent) | - | - | - | **NOT PUBLISHED** (planned name only; no tag/assets/PKG/part count) |
++| `bundle-uniform720-v1` | 2026-12-29T22:31:25Z | 102 | 2,544,510,426 | Historical wave-4 converted bundle: 10 dgpack packs + 85 loose movies + 7 metadata files; precursor of v2, not the final port |
++| `ps4-fake-pkg-v1.0` | 2026-12-29T22:36:33Z | 5 | 2,554,215,341 | Historical wave-4 unsigned fake PKG (2 split parts) packaging the clean-room prototype service shell; joined 2,554,134,528 B SHA-256 `976f30c696a20faef6b45b78d9b17e6c00834aa4af8c2b644b5bab8095bd0467`; never hardware-validated |
++| `agent-state` | internal | ~617 | ~9.7 GB | Internal fleet checkpoints, not a game release |
++| `bundle-uniform720-v2` | 2026-12-30T14:44:14Z | 102 | 2,564,463,802 | **Published v2 prerelease**: deterministic `game-bundle-v2`, 2,681 entries (2,596 packed + 85 loose), 10 packs, payload 2,563,189,791 B; manifest `e74af7a2…`, lock `f5ca5af2…`, index `aa97b981…`, SHA256SUMS `294a0307…`; live-verified 102/102 (agent-56 24/24 PASS; included in agent-51 109/109) |
++| `ps4-fake-pkg-v2.0` | 2026-12-30T14:24:03Z | 7 | 2,574,936,406 | **Published v2 prerelease**: full-mode unsigned fake PKG; joined `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg` 2,574,843,904 B SHA-256 `9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866`, magic `7f434e54`, split into 2 parts (`part-aa` `56a2f7d0…` 1,992,294,400 B + `part-ab` `350c8e50…` 582,549,504 B), `pkg_validate` 28/0, `pkg_extract` 106/106. Embeds **p21** ELF `796913c1…` (eboot `b4efa12f…`), not the final p29+p28 runtime -> **v2.1 repack required** |
+ 
+-`ps4-fake-pkg-v1.0` is the only published fake-PKG artifact and it is the old
+-prototype service shell, not the wave-5 real port. Do not present v1 as the
+-final deliverable.
++`ps4-fake-pkg-v1.0` packages the old prototype service shell and is not the
++wave-5 port. Both v2 releases are real, published and independently verified,
++but they **do not constitute a release-ready final build** (BLOCKED verdict,
++v2.1 repack, p28 WIP, 0/12 hardware gates).
+ 
+ ## 5. Hardware sign-off
+ 
+ [`docs/ps4/release_signoff.md`](ps4/release_signoff.md) has 12 numbered gates
+-and all are **PENDING** at this snapshot (`0 PASS`, `0 FAIL` recorded, `12
+-PENDING`). No PS4 console or GoldHEN session is available; p31's pushed branch
+-records a blocked attempt (scan found 0 open console endpoints; run evaluated
+-PENDING with 0 pass; report says 0 PASS / 12 PENDING / 0 FAIL) and remains claimed.
+-p68's and p31's emulator attempts are explicitly not console evidence. p82's
++and all are **PENDING** (`0 PASS / 12 PENDING / 0 FAIL`; sign-off record fields
++unfilled). No PS4 console or GoldHEN session is available; `p31`'s completed
++branch records the blocked attempt (32,744 connect attempts / 0 open endpoints;
++attempt run exit 3 PENDING; report 0 PASS / 12 PENDING / 0 FAIL). `p68`'s and
++`p31`'s emulator attempts are explicitly not console evidence. `p82`'s
+ synthetic marker fixtures are labelled `SYNTHETIC_FIXTURE` and must never be
+-used as evidence. p85 (final gate) has not delivered an owner branch. Never
+-mark a gate PASS from host/offline/emulator runs.
++used as evidence. `p85`'s final gate verifies `signoff_truth` PASS
++(`truth_errors=0`) with 12/12 rows PENDING. Never mark a gate PASS from
++host/offline/emulator runs.
+ 
+ ## 6. Verification performed for this reconciliation
+ 
+-All commands below were run on agent-30 in `C:\dgps4-a30\repo` (Windows Server
+-2022 RDP, Python 3.12.10, CMake 3.31.6, MinGW g++ 14.2.0, C++20) unless stated.
++Gate-tree results are from the owner `p85` final verdict (`f32138b4`,
++`analysis/release_gate/final_verdict.json`) and the committed evidence bundle
++`analysis/release_gate/final/` (37 files, manifest SHA-256 `e50cc314…`,
++components SHA-256 `274edaa3…`); the independent live-release evidence is from
++agent-51 on the gate tree; host tooling was observed on Windows RDP VMs.
+ 
+-| Command | Observed result |
++| Command / check | Observed result |
+ | --- | --- |
+-| `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build_host.ps1 -Clean -Config Release -CxxStandard 20` | Host C++ build + CTest **141/141 passed** (0 failed, 49.48 s test time), exit 0 |
+-| `python scripts\ps4\device\selftest.py` | `SELFTEST 90/90 checks passed` |
+-| `python tools\ps4\selftest_validate_asset_manifest.py` | `RESULT: ALL PASS` |
+-| `python tools\assets\make_fixture.py --check tests\fixtures\dgpack` | `FIXTURE CHECK OK dir=tests\fixtures\dgpack entries=13 semantic_match=True exact_pack_bytes_equal=True` |
+-| `python tools\ci\check_release_gaps.py` | `Summary: 6 passed, 0 failed ... RESULT: PASS` (historical q08 register/signoff consistency only) |
+-| `python tools\ci\validate_repo.py --quick` (final tree incl. p33 report) | `markdown-reports`: 139 task reports + 1 helper report passed; `Summary: 23 passed, 2 failed, 10 skipped (35 checks, 187.0 s)` - both failures (`repo-hygiene-tests`, `repo-hygiene-audit`) are the pre-existing base-tree audit findings verified by `audit_repo.py --json`: 21 tree violations = 18 board schema violations for the separate `tam01`-`tam06` tasks (invalid id/unknown area `taming`/report path) + 3 iOS-reference matches in `board/tasks.json` (1) and `docs/taming/RDP_RECOMPILE.md` (2), all untouched by p33 and outside editable scope; details in report `p33` |
+-| GitHub Releases API query via `PROJECT_TOKEN` at 2026-12-30T13:51:50Z (token not persisted/logged) | 4 releases observed (`originals`, `bundle-uniform720-v1`, `ps4-fake-pkg-v1.0`, `agent-state` 617 assets); no v2 release; saved to `analysis/release/release_snapshot.json` |
+-| `python bin\fleet-board.py list --json` + `git ls-remote --heads origin` + `git show` report check at 2026-12-30T13:51Z | 232 tasks (215 done / 17 claimed / 0 open); 74 done p-task branches all present with reports; claimed p tasks with pushed owner branches: `p16` (head `cebe54f9...`, no report), `p31` (head `58e74e59...`, blocked report 19,262 B SHA-256 `0fdf631c...`), `p33` (this branch); saved to `analysis/release/wave5_branch_inventory.json` |
+-| `git show origin/agent-46/p84:analysis/bundle/bundle_v2_plan.json` SHA-256 recompute | 117,860 B, SHA-256 `06f64f63963a9d0bfd77cb6f24a0fc4b9fefc2c0acc018b3b79ea8ba17089023`; docs plan 40,642 B SHA-256 `2f5ebcd50a40b5a8f457936c5f5df53108f0c363f7bb4d94abda50a2c7bcdef1` |
+-
+-These checks validate the existing `main` host code, helper selftests, the
+-historical q08 register and this documentation snapshot only. They **do not**
+-validate wave-5 branch code, a v2 bundle/PKG, GNM PS4 rendering, or any hardware
+-gate. `validate_repo --quick` is not fully green on the base tree because
+-`tools/ci/audit_repo.py` reports 21 pre-existing tree violations (18 `board`
+-violations for the separate `tam01`-`tam06` tasks in `board/tasks.json`, and 3
+-`ios-reference` matches in `board/tasks.json` and
+-`docs/taming/RDP_RECOMPILE.md`); all are outside p33's editable scope and
+-should be fixed by the integrator/board owner.
++| Release gate: `python tools\ps4\release_gate\release_gate.py --root . --evidence-dir analysis\release_gate\final --tree-label "agent-2/p85 final candidate" --json-out <tmp>\verdict.json` | **BLOCKED, exit 2**, `release_ready=false`, `host_checks_passed=false`, 15 blockers; 14 components 8 PASS / 5 BLOCKED / 1 FAIL; console gates 0 PASS / 12 PENDING / 0 FAIL; `evidence_integrity` PASS (36 files anchored) |
++| `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build_host.ps1 -Clean -Config Release -CxxStandard 20` on merged gate tree | Clean Release build (g++ 14.2.0 MinGW-w64, CMake 3.31.6, Ninja 1.13.2, C++20), 467 build steps exit 0; **CTest 144/144 passed**, 0 failed |
++| `python scripts\ps4\device\selftest.py` | `SELFTEST 116/116` |
++| `python scripts\ps4\device\probe_run.py selftest` | 18/18 |
++| `python tools\ps4\release_gate\release_gate_selftest.py` | 27/27 |
++| `python tools\ci\release_truth_gate.py --root . --with-device-selftest` | exit 3 PENDING; 12 rows, 12 PENDING / 0 PASS / 0 FAIL, `truth_errors=0` |
++| `python tools\ci\check_wave5_no_placeholders.py --root . --strict` | **FAIL, exit 1**; 44 blockers + 41 warnings = 85 findings, 10/10 rules, 213 files |
++| `python tools\ci\check_release_gaps.py` | `Summary: 6 passed, 0 failed ... RESULT: PASS` (historical q08 register consistency only) |
++| Live release verification (agent-51, `verify_live_release_agent51.py`) | **109/109 assets** (ps4-fake-pkg-v2.0 7 + bundle-uniform720-v2 102), 5,139,400,208 B, **88/88 checks**, exit 3 `ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING` (`published_pkg_contains_final_runtime=false`, `repack_required=true`) |
++| Bundle release verification (agent-56) | 102/102 assets, 24/24 checks PASS, 11/11 tests; payload 2,563,189,791 B, 2,681 entries |
++| `python tools\ps4\validate_asset_manifest.py --verify-payloads` on materialized v2 bundle | OK; 96 `SHA256SUMS` entries re-hashed and matched; `bundle_reference.py verify` OK |
++| `python tools\ci\validate_repo.py --quick` (gate tree) | Summary 22 passed, 2 failed, 13 skipped (37 checks); both failures are pre-existing base-tree hygiene issues (`repo-hygiene-tests`, `repo-hygiene-audit`: 18 board schema entries for the separate `tam01`-`tam06` tasks + 3 iOS-reference matches in `board/tasks.json`/`docs/taming/RDP_RECOMPILE.md`), outside p85 scope |
++| Helper agent-54 docs truth audit (`tools\ps4\release_gate\final_docs_truth_agent54.py`) | Owner tree `f32138b4`: stale pre-v2 claims found (baseline evidence); reconciled tree: **0 stale claims, all invariants PASS**; evidence `analysis/release_gate/final_docs_audit_agent54.json` |
++
++These checks validate the gate-tree host code, offline device tooling,
++published artifacts, and documentation truth only. They **do not** validate
++PS4 hardware execution, GNM rendering on console, or a release-ready final
++runtime.
+ 
+ ## 7. Exact blockers and next steps for final completion
+ 
+-| Blocker | Owner task at snapshot | Evidence / next action |
++Source: `analysis/release_gate/final_verdict.json` blockers (15) plus board
++state.
++
++| Blocker | Owner task | Evidence / next action |
+ | --- | --- | --- |
+-| Search/scoring/Fam recovered logic not complete/merged | `p16` (agent-60, claimed 86%, branch `agent-60/p16` @ `cebe54f9...`, no report) | Finish p16, push branch + final report, merge into integration tree. |
+-| Full host playthrough parity not delivered | `p20` (agent-44, claimed 10%, no pushed branch) | Wire p15-p19 into full host flow, ingest real original captures (p02/p49/p50) into p14 (currently 0 original, 6 synthetic), pass parity and produce playthrough evidence. |
+-| Real runtime not wired into PS4 entry | `p28` (agent-13, claimed 10%, no pushed branch) | Replace `src/ps4_app` service shell/black frames with wave-5 boot/UI/gameplay/renderer/audio/video runtime. |
+-| Device markers/telemetry/fatal path stale or missing | `p29` (agent-18, claimed 10%, no pushed branch) | Consume p82 contract: fix namespaces, add `saves`/`console_commands` emitters, schedule memory snapshots, add PS4 ELF fatal injection path; wire evaluator. |
+-| No v2 bundle/PKG/split release | `p30` (agent-4, claimed 0%, no pushed branch) | On cache VM run p84 plan commands + p66 packaging (section 3.3 and RELEASE_NOTES 2.3); verify determinism, `pkg_validate` 28/0, `pkg_extract`, split/join hashes; publish verified `<2 GiB` parts and record exact hashes. |
+-| No PS4 hardware validation | `p31` (agent-7, claimed, branch `agent-7/p31` @ `58e74e59...` with blocked report; 0 PASS / 12 PENDING / 0 FAIL) - requires a physical GoldHEN PS4 | Pushed branch contains the reachability probe (32,744 connect attempts, 0 open endpoints), the attempt run evaluated PENDING and a full console runbook. Connect a jailbroken GoldHEN PS4, merge p28/p29/p82 fixes and execute the runbook; archive evidence outside git; record truthfully in signoff. Until then all gates stay PENDING. |
+-| No independent wave-5 audit | `p32` (agent-51, claimed 0%, no pushed branch) | Independent parity + no-placeholder audit; no q08 successor register exists yet. |
+-| Performance/memory not tuned or measured on console | `p34` (agent-5, claimed 10%, no pushed branch) | p81 host harness has 3/18 software-render budget failures; hardware budgets unmeasured. |
+-| Hardware bugfixes and final gate not done | `p36` (agent-54, 0%), `p85` (agent-2, 0%), no pushed owner branches | Run after hardware evidence; `p85` must sign off with all gates truthful. |
+-| Pre-existing repo hygiene failures | Integrator / board owner | `tools/ci/audit_repo.py --json` reports 21 base-tree violations: 18 `board` schema issues for `tam01`-`tam06` in `board/tasks.json` and 3 `ios-reference` matches (1 in `board/tasks.json`, 2 in `docs/taming/RDP_RECOMPILE.md`); these fail `validate_repo.py` `repo-hygiene-tests` and `repo-hygiene-audit`; untouched by p33 (outside editable scope). |
+-| Historical q08 register not wave-5 | p32/p33 | `docs/RELEASE_GAPS.md` is wave-4 historical; p77 baseline reports 716 genuine findings on its branch tree. Do not treat q08 66-item register as wave-5 closure. |
++| Real runtime not wired into PS4 entry | `p28` (agent-13, in progress 25%, WIP branch `agent-13/p28` @ `20ad5406`, no report) | `ps4_entry.cpp` does not wire `RuntimeEngine` / real-flow host driver (entry audit 2/10 source); p28 recovered modules (`RuntimeStateTelemetry`, `bcs_runtime`, `scene3d`, `bcs_save`) are on the owner branch only; no `runtime_engine.*` or `docs/ps4/runtime_entry_v2.md` on the gate tree. Finish p28, push report + final ELF, integrate in gate tree. |
++| Published PKG v2 embeds p21 ELF; v2.1 repack required | `p30` (done) + `p28` | `ps4-fake-pkg-v2.0` contains ELF `796913c1…` (4,212,768 B) with zero p29 device-marker emitters and no p28 runtime. Build final p29+p28(+p21 GNM-ON) runtime ELF, run full-mode package with verified bundle v2, validate (`pkg_validate`/`pkg_extract`), split/reproduce, publish a **v2.1** tag and record exact hashes. |
++| 0/12 hardware gates PASS | `p31` (done, blocked attempt) + console operator | No physical PS4 console/GoldHEN; 32,744 connect attempts / 0 open endpoints. After v2.1 repack, execute [`docs/ps4/device_testing.md`](ps4/device_testing.md) on console, capture evidence outside git, verify manifest, run `device_run.py evaluate --full-startup --strict-frames --require-manifest` and `signoff --strict`. Never fake PASS. |
++| No-placeholder gate FAIL | `p16`/port owners | 85 strict findings (44 blockers / 41 warnings), 10/10 rules, 213 files. Resolve findings in ported paths and re-run `check_wave5_no_placeholders.py --strict`. |
++| Parity vs original BLOCKED | `p20` (agent-44, in progress 25%, no report) + `p14` | 0 original golden traces / 0 real original-vs-port frame pairs (synthetic vectors only); p14 parity tool not merged; original cache absent on gate host. Finish p16/p20, ingest real original captures into p14, pass parity gate. |
++| Search/scoring/Fam recovered logic incomplete | `p16` (agent-60, in progress 86%, branch `agent-60/p16` @ `b6fd9a2f`, no report) | Finish p16, push report, integrate into gate tree. |
++| Docs/claims reconciliation branch-local; `main` has no wave-5 integration | integrator / p85 | `origin/main` @ `4d32e970` has no wave-5 code or `reports/tasks/p*.md`; canonical docs and gate branch live on `agent-2/p85` @ `f32138b4`. Integrate through authorized path after p28/p16/p20 and v2.1 release. Agent-54 helper provides the post-verdict docs reconciliation patch + audit for this tree. |
++| 66-item gap dispositions / register not closed | `p32` (done) + owners | 37 partially addressed, 7 still open, 9 resolved branch-only, 6 hardware pending; 15/15 subsystems `partial`, 927 remaining items. Address open items and re-audit. |
++| Pre-existing repo hygiene failures | integrator / board owner | 18 `board` schema issues for the separate `tam01`-`tam06` tasks in `board/tasks.json` and 3 `ios-reference` matches (1 in `board/tasks.json`, 2 in `docs/taming/RDP_RECOMPILE.md`) fail `validate_repo.py` `repo-hygiene-tests`/`repo-hygiene-audit`; untouched by p85/agent-54 (outside editable scope). |
+ 
+ ## 8. Canonical formats, tools and commands
+ 
+@@ -486,9 +438,11 @@ python tools\ue5\extract_original.py verify
+   manifest contract defined in [docs/ps4/asset_pipeline.md](ps4/asset_pipeline.md)
+   and [docs/ps4/asset_manifest.schema.json](ps4/asset_manifest.schema.json).
+ - Historical v1 bundle is published as `bundle-uniform720-v1` (2,633 entries /
+-  2,543,275,823 B payload). Wave-5 v2 is **not built**; branch p84's plan
+-  projects 2,681 entries / 2,563,189,791 B. v2 plan and packaging commands are
+-  in [RELEASE_NOTES.md](RELEASE_NOTES.md) section 2.3.
++  2,543,275,823 B payload). The wave-5 **`bundle-uniform720-v2`** is built,
++  published and live-verified (2,681 entries / 2,563,189,791 B payload);
++  reference metadata `analysis/bundle_v2/reference.json` SHA-256
++  `11333767...` and `ps4-fake-pkg-v2.0` joined PKG `9fa31ab5...` are recorded
++  in [RELEASE_NOTES.md](RELEASE_NOTES.md).
+ 
+ ```powershell
+ python tools\assets\make_fixture.py --check tests\fixtures\dgpack
+@@ -508,8 +462,10 @@ python tools\ci\check_release_gaps.py
+ python tools\ci\validate_repo.py --quick
+ ```
+ 
+-At snapshot the root build covers the `main` host modules and **141 CTest
+-cases** (confirmed on agent-30). Standalone module test entry points remain:
++On `main` the root build covers the wave 1-4 host modules and **141 CTest
++cases**; on the merged gate tree `agent-2/p85` it covers wave-5 modules and
++**144 CTest cases** (confirmed by the final verdict host build). Standalone
++module test entry points remain:
+ 
+ ```powershell
+ python tools\input\run_tests.py
+@@ -519,7 +475,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build_core_state.ps1
+ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build_video_host.ps1
+ ```
+ 
+-### 8.4 PS4 CI, packaging and device helpers on `main`
++### 8.4 PS4 CI, packaging and device helpers
+ 
+ - PS4 CI uses **OpenOrbis v0.5.4** (`OPENORBIS_VERSION: "v0.5.4"`, archive SHA-256
+   `3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526`) in
+@@ -532,6 +488,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build_video_host.ps1
+   `scripts/ps4/device/` (`ps4_probe.py`, `ps4_payload.py`, `ps4_ftp.py`,
+   `ps4_log_capture.py`, `ps4debug_probe.py`, `evidence_manifest.py`);
+   offline selftest: `python scripts\ps4\device\selftest.py`.
++- Release gate: `tools/ps4/release_gate/release_gate.py` and docs truth audit
++  `tools/ps4/release_gate/final_docs_truth_agent54.py`.
+ - Renderer plan: [docs/ps4/renderer_plan.md](ps4/renderer_plan.md) (wave-4 plan;
+   wave-5 GNM direction is in `real_port_plan.md`).
+ - Audio plan: [docs/ps4/audio_backend.md](ps4/audio_backend.md) and
+@@ -542,22 +500,26 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build_video_host.ps1
+ - Persistence: [docs/architecture/persistence.md](architecture/persistence.md).
+ - Platform: [docs/architecture/platform.md](architecture/platform.md).
+ 
+-### 8.5 Wave-5 branch-only verification pointers (not on `main`)
++### 8.5 Wave-5 branch evidence pointers (not on `main`)
+ 
+-Checkout or merge the named branch first; these commands/paths do not exist on
+-`main` at snapshot.
++Checkout the named branch or `agent-2/p85` (gate tree) first; the listed tools
++do not exist on `main`.
+ 
+ | Task | Branch | Representative command / evidence |
+ | --- | --- | --- |
+ | p21 | `agent-4/p21` | `bash scripts/ps4/ci/build-ps4-gnm.sh`; 5 `.sb`, 3 sample ELFs/PKGs, runtime ELF GNM ON; `hardware_run=pending` |
+-| p66 | `agent-31/p66` | `python tests\ps4\test_release_split.py` (17/17); `python tests\ps4\test_bundle_reference.py` (15/15) |
++| p30 | `agent-4/p30` (merged on `agent-2/p85`) | `python tools\ps4\release_gate\verify_p30_release.py --reference-dir analysis\bundle_v2`; report `reports/tasks/p30.md` |
++| p31 | `agent-7/p31` (merged on `agent-2/p85`) | `python tools\ps4\p31_console_reachability.py`; report `reports/tasks/p31.md`; blocked attempt, 0 endpoints |
++| p32 | `agent-51/p32` (merged on `agent-2/p85`) | `analysis/release_gaps_wave5.json`, `docs/RELEASE_GAPS.md`; `check_release_gaps.py` 6/6 |
++| p66 | `agent-31/p66` (merged on `agent-2/p85`) | `python tests\ps4\test_release_split.py` (17/17); `python tests\ps4\test_bundle_reference.py` (15/15) |
+ | p67 | `agent-56/p67` | GNM shader bank 37 `.sb`, manifest SHA-256 `3a1a8564...`; console PENDING |
+-| p68 | `agent-57/p68` | `python scripts\ps4\device\selftest.py` 90/90; `harness_selftest.py` 31/31; emulator probe 16/16; no hardware pass |
++| p68 | `agent-57/p68` | `selftest.py` 90/90; `harness_selftest.py` 31/31; emulator probe 16/16; no hardware pass |
+ | p76 | `agent-60/p76` | `python tools\rev\validate_evidence.py check` |
+ | p77 | `agent-9/p77` | `python tools\qa\placeholder_scan.py --gate --strict-stale --baseline analysis\placeholder_scan.json` (passes against 716-finding baseline, 0 new/stale) |
+ | p78 | `agent-53/p78` | `python tools\ci\wave5_gates.py run --root .` (branch: 5 PASS + 1 SKIP; merged worktree: 6/6 PASS) |
+ | p82 | `agent-32/p82` | `python scripts\ps4\device\device_markers.py validate-spec` (16/16); `marker_selftest.py` 118/118; all 12 gates PENDING |
+-| p84 | `agent-46/p84` | `python tools\assets\bundle_v2_plan.py --check`; projection only |
++| p84 | `agent-46/p84` (merged on `agent-2/p85`) | `python tools\assets\bundle_v2_plan.py --check`; `analysis/bundle_v2/` reference metadata; built v2 payload published as `bundle-uniform720-v2` |
++| p85 | `agent-2/p85` (owner gate) | `python tools\ps4\release_gate\release_gate.py --root . --evidence-dir analysis\release_gate\final --tree-label "agent-2/p85 final candidate" --json-out <tmp>\verdict.json`; BLOCKED exit 2; docs truth audit helper: `python tools\ps4\release_gate\final_docs_truth_agent54.py --self-test` |
+ 
+ ## 9. Historical wave 1-4 status and superseded docs
+ 
+diff --git a/docs/ps4/final_release_gate_status.md b/docs/ps4/final_release_gate_status.md
+new file mode 100644
+index 00000000..00c033a4
+--- /dev/null
++++ b/docs/ps4/final_release_gate_status.md
+@@ -0,0 +1,193 @@
++# Final wave-5 release gate status (post-v2 reconciliation)
++
++**Snapshot:** 2026-12-30T15:55Z (task `p85`, owner final verdict @
++`f32138b4`, helper agent-54 docs truth reconciliation).
++**Supersedes as current status:** the earlier pre-v2 snapshots in
++[`docs/project_status.md`](../project_status.md),
++[`docs/RELEASE_NOTES.md`](../RELEASE_NOTES.md), `README.md`,
++[`docs/ps4/real_port_plan.md`](real_port_plan.md) and the status header of
++[`docs/ps4/release_signoff.md`](release_signoff.md). This addendum and those
++reconciled documents state the current truth; historical wave 1-4 material in
++the docs remains provenance only.
++
++> **Release verdict: BLOCKED (exit 2) — NOT RELEASE READY.**
++> The fail-closed release gate (`tools/ps4/release_gate/release_gate.py`)
++> evaluated the clean candidate tree `df88f5dd` on `agent-2/p85` and produced
++> **8 PASS / 5 BLOCKED / 1 FAIL** across 14 components, **15 blockers**,
++> **evidence_integrity PASS**, and **0 PASS / 12 PENDING / 0 FAIL** hardware
++> sign-off gates. No hardware gate is claimed PASS from host-side evidence.
++> Verdict JSON: `analysis/release_gate/final_verdict.json` (25,856 B, SHA-256
++> `8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304`,
++> schema `dgps4.p85.release-gate-verdict.v1`).
++
++## 1. Board and branch state (2026-12-30T15:55Z)
++
++- **Wave-5 `p01`-`p85`: 82 of 85 p tasks done, 3 in progress, 0 open.**
++  - Done since the pre-v2 snapshot: `p29`, `p30`, `p31`, `p32`, `p33`,
++    `p34`, `p36`; `p85` registered done at 15:45:15Z (`origin/done/p85`
++    `a0d5775a`, branch `agent-2/p85` @ `f32138b4`).
++  - Still in progress: `p16` (agent-60, progress 86, branch `agent-60/p16`
++    @ `b6fd9a2f`, no `reports/tasks/p16.md`), `p20` (agent-44, progress 25,
++    branch `agent-44/p20` @ `486a7c44`, no report), `p28` (agent-13,
++    progress 25, WIP branch `agent-13/p28` @ `20ad5406`, 541 files, no
++    report and no final runtime ELF).
++- Six separate `tam*` Taming Unity tasks remain on the same board and are
++  **not** part of the PS4 wave-5 release scope.
++- `origin/main` is `4d32e970` (fleet docs only): **no wave-5 port code or
++  report is integrated on `main`**. Wave-5 deliverables live on task branches
++  and are integrated only on the owner gate branch `agent-2/p85` @ `f32138b4`.
++
++| Task | State | Owner branch | Evidence |
++| --- | --- | --- | --- |
++| `p16` | in progress (86%) | `agent-60/p16` @ `b6fd9a2f` | No report yet; search/scoring/Fam recovered-logic integration unfinished. |
++| `p20` | in progress (25%) | `agent-44/p20` @ `486a7c44` | Full host playthrough parity pending; 0 original goldens ingested. |
++| `p28` | in progress (25%) | `agent-13/p28` @ `20ad5406` (WIP) | No report; independent audit: no `RuntimeEngine` wiring in `ps4_entry.cpp`, strict entry source 2/10. Not release-complete. |
++| `p29` | done | `agent-18/p29` @ `719e5cba` | Device markers/telemetry/12-gate wiring in real PS4 ELF paths (`device_markers.{h,cpp}`); `verify_p29.py` PASS_WITH_PENDING (5 PASS / 0 FAIL / 1 PENDING); host CTest 142/142 on branch, 144/144 merged; console PENDING. |
++| `p30` | done | `agent-4/p30` @ `75e58829` | Bundle v2 + full-mode fake PKG v2.0 + split release built, validated and published; packages p21 ELF `796913c1…` (not final runtime). |
++| `p31` | done (blocked attempt) | `agent-7/p31` @ `58e74e59` | Hardware validation blocked: no console reachable. 8,186 hosts × 4 ports = 32,744 attempts, 0 open endpoints. Report totals 0 PASS / 12 PENDING / 0 FAIL. |
++| `p32` | done | `agent-51/p32` @ `e9b7f2d0` | Independent audit `NOT_RELEASE_READY`; 15/15 subsystems `partial`; `analysis/release_gaps_wave5.json` 927 remaining items (`e6d4163e…`). |
++| `p33` | done (snapshot superseded) | `agent-30/p33` @ `b1cedfce` | Pre-v2 docs reconciliation; its release-state claims are superseded by this addendum. |
++| `p34` | done | `agent-5/p34` @ `238474f6` | Host performance evidence: software rasterizer fast paths, trace parity, 720p/1080p speedups; console metrics PENDING-HARDWARE. |
++| `p36` | done | `agent-54/p36` @ `3a01b23e` | Device tooling hardening HARDEN-1/2/3; selftest 116/116, probe_run 18/18. Residual advisory media-validator patch not merged. |
++| `p82` | done | `agent-32/p82` @ `26ee9962` | Marker contract 12 gates / 48 markers; marker_selftest 118/118; synthetic fixtures are non-evidence. |
++| `p85` | done | `agent-2/p85` @ `f32138b4` | Final gate verdict BLOCKED (exit 2), 15 blockers, 12/12 console gates PENDING; report `reports/tasks/p85.md`. |
++
++## 2. Published v2 releases (independently live-verified)
++
++The GitHub Releases API reports four entries: historical `originals`,
++`bundle-uniform720-v1`, `ps4-fake-pkg-v1.0`, internal `agent-state` — plus two
++wave-5 v2 prereleases published on 2026-12-30:
++
++- **`ps4-fake-pkg-v2.0`** (published 2026-12-30T14:24:03Z, prerelease, **7
++  assets**, 2,574,936,406 B).
++- **`bundle-uniform720-v2`** (published 2026-12-30T14:44:14Z, prerelease,
++  **102 assets**, 2,564,463,802 B).
++
++Independent live re-download verification (`agent-51`, evidence
++`analysis/release_gate/final/live_release_verification_agent51.json`):
++**109/109 assets** (5,139,400,208 B) match GitHub sizes and SHA-256 digests,
++**88/88 checks** pass; verifier exit 3 with status
++`ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING` because
++`published_pkg_contains_final_runtime=false`. `agent-56` independently
++verified bundle v2 102/102 assets, 24/24 checks PASS
++(`bundle_release_verification_agent56.json`).
++
++### 2.1 `ps4-fake-pkg-v2.0` (joined PKG 2,574,843,904 B)
++
++- Joined PKG `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg`: **2,574,843,904 B**,
++  SHA-256 `9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866`,
++  magic `7f434e54`; `pkg_validate` 28 OK / 0 FAIL; `pkg_extract` 106/106
++  staged file hashes matched; 2 split parts (`part-aa` 1,992,294,400 B
++  `56a2f7d0…`, `part-ab` 582,549,504 B `350c8e50…`).
++- Packaged runtime ELF is the **p21** GNM-ON build: 4,212,768 B, SHA-256
++  `796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c`
++  (eboot fSELF 3,142,016 B
++  `b4efa12f3dc7eddf13aa18c9a9916a840e7425069c28c1559339455fba41353f`), 5
++  `.sb` shaders staged under `/app0/assets/shaders`. It contains **no p29
++  device-marker emitters and no p28 runtime**.
++- **Blocker: a v2.1 repack is required** with the final p29+p28(+p21 GNM-ON)
++  runtime ELF before a console run can exercise the full 12-gate set.
++
++### 2.2 `bundle-uniform720-v2` (payload 2,563,189,791 B)
++
++- `build_id=game-bundle-v2`: **2,681 entries** (2,596 packed + 85 loose
++  `movie_*.mp4`), **10 packs**, pack bytes 2,444,803,422 B + loose
++  118,386,369 B = 2,563,189,791 B (budget 2,684,354,560 B, headroom
++  121,164,769 B). All 85 loose videos and 10 packs verified; canonical layout
++  materialized; `validate_asset_manifest.py --verify-payloads` OK.
++- Metadata SHA-256: `manifest.json`
++  `e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953`,
++  `bundle_lock.json`
++  `f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43`,
++  `sha256_index.json`
++  `aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6`,
++  `SHA256SUMS` `294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8`,
++  `analysis/bundle_v2/reference.json`
++  `11333767ea300b7153ba3d2e4272a03c6361a99ac2940fad1591114e7036c85c`.
++- Bundle v2 is verified and reusable for the v2.1 repack.
++
++## 3. Final release-gate verdict (14 components)
++
++Source: `analysis/release_gate/final_verdict.json` (commit `f32138b4`,
++generated 2026-12-30T15:41:38Z on clean tree `df88f5dd`, branch
++`agent-2/p85`, `tree.dirty=false`).
++
++- **Verdict BLOCKED (exit 2)**: `release_ready=false`,
++  `host_checks_passed=false`, **15 blockers**, 12 console gates `PENDING`.
++- **8 PASS:** `evidence_integrity`, `host_build_tests`,
++  `device_evaluator_machinery`, `signoff_truth`, `release_pipeline`,
++  `p29_device_markers`, `p31_hardware_attempt`, `p34_performance`.
++- **5 BLOCKED:** `release_artifacts`, `parity_original`, `p28_runtime`,
++  `p30_release`, `docs_claims`.
++- **1 FAIL:** `no_placeholder` — strict scan `check_wave5_no_placeholders.py
++  --strict`: 44 blockers + 41 warnings = **85 findings**, 10/10 rules
++  triggered, 213 files; wave-5 no-placeholder criterion **not met**.
++- Host build on the candidate tree: clean Release build (MinGW g++ 14.2.0,
++  CMake 3.31.6, Ninja 1.13.2, C++20), **CTest 144/144 passed**.
++- Device machinery: `scripts/ps4/device/selftest.py` 116/116,
++  `probe_run.py selftest` 18/18, release-gate selftest 27/27, independent
++  gate audits 0 open hardening gaps. Sign-off remains 0 PASS / 12 PENDING /
++  0 FAIL (`truth_errors=0`).
++- Parity vs original not demonstrated: 0 original golden traces, 0 real
++  original-vs-port frame pairs, 6 synthetic vectors only; `p20` still in
++  progress.
++- **The 15 blockers in one list:** published PKG embeds p21 ELF (v2.1 repack
++  required); 0/12 console gates PASS; 0 original goldens / 0 real frame
++  pairs; p14 parity tool not merged and original cache absent; 85
++  no-placeholder findings remain; p28 WIP with no report; `ps4_entry.cpp`
++  does not wire `RuntimeEngine`; p28 recovered runtime modules absent from
++  the candidate tree; no `runtime_engine.*` / `runtime_entry_v2.md`; v2.1
++  repack required (p30 release); p30 branch not merged to `main`; 0/12
++  console gates PASS (docs_claims); canonical docs reconciliation remains
++  branch-local (`origin/main` keeps pre-v2 status); 66-item gap
++  dispositions (37 partially addressed, 7 still open, 9 branch-only
++  resolved, 6 hardware pending); parity and no-placeholder criteria unmet.
++
++## 4. Hardware sign-off: 12 gates, 0 PASS / 12 PENDING / 0 FAIL
++
++[`docs/ps4/release_signoff.md`](release_signoff.md) keeps all 12 numbered
++gate rows **PENDING** with the sign-off record fields unfilled. No PS4
++hardware run has been executed.
++
++- `p31` reachability scan: 8,186 hosts × 4 ports = 32,744 connect attempts,
++  0 open endpoints, `console_reachable=false`.
++- `p31` attempt run (`run-p31-20261230`, outside git): 3-file manifest
++  verifies (23,845 B, SHA-256 `8dc8e561…`); `device_run.py evaluate
++  --full-startup --strict-frames --require-manifest` exit 3 / overall
++  pending (0 pass / 0 fail / 10 pending); `signoff --strict` exit 3 /
++  PENDING.
++- Host-only emulator attempts produced no `RESULT PASS` markers and are not
++  hardware evidence. Synthetic fixtures and historical `agent-state`
++  checkpoints are not evidence.
++- Next step: after the v2.1 repack, run the user console runbook in
++  [`docs/ps4/device_testing.md`](device_testing.md), then
++  `evidence_manifest.py --verify`, `device_run.py evaluate <run-dir>
++  --full-startup --strict-frames --require-manifest --json` and
++  `device_run.py signoff <run-dir> --strict`. Only real console evidence
++  may flip a gate to PASS.
++
++## 5. Documentation truth audit (helper agent-54)
++
++`tools/ps4/release_gate/final_docs_truth_agent54.py` deterministically audits
++the canonical docs against the pinned post-v2 facts: stale pre-v2 claims,
++the 12-gate all-PENDING invariant, required v2 facts/hashes, and consistency
++with `final_verdict.json`. The reconciled tree passes with 0 stale claims and
++all invariants; the unreconciled owner tree `f32138b4` reports its stale
++claims as baseline evidence (`analysis/release_gate/final_docs_audit_agent54.json`).
++
++## 6. Remaining blockers and next actions
++
++1. **p28 runtime** — finish `agent-13/p28` (wire `RuntimeEngine` into
++   `ps4_entry.cpp`, push report/final ELF, merge into the gate tree).
++2. **v2.1 repack** — build the full-mode fake PKG from the p28+p29 runtime
++   ELF (GNM ON) with verified bundle v2, re-run split/join, PkgTool
++   validate/extract, publish a new tag and record hashes.
++3. **12/12 hardware gates** — execute the console runbook on the v2.1 PKG
++   and capture evidence outside git; do not mark PASS without console
++   evidence.
++4. **p16 / p20** — finish search/scoring/Fam recovered logic and full host
++   playthrough parity with original goldens (currently 0 original captures).
++5. **No-placeholder / parity** — resolve the 85 strict findings and ingest
++   real original goldens; current status is FAIL / BLOCKED.
++6. **Integration** — merge the reconciled docs and the gate branch through
++   the authorized integrator path; `origin/main` still has no wave-5 code.
+diff --git a/docs/ps4/real_port_plan.md b/docs/ps4/real_port_plan.md
+index f3d60b9f..8bfc923a 100644
+--- a/docs/ps4/real_port_plan.md
++++ b/docs/ps4/real_port_plan.md
+@@ -1,39 +1,60 @@
+ # Drunken Goddess Reflux PS4 — real reverse-engineered port plan (wave 5)
+ 
+-Date: 2026-12-29 (plan); reconciled 2026-12-30T13:52Z against `origin/main`
+-`b4cdd43c996259a14821763893b747446bc8d85f`.
+-Status: ACTIVE — **wave-5 final release NOT COMPLETE**: 74 board-done wave-5
+-tasks are branch-only/unmerged, 11 tasks are still claimed, no v2 bundle/PKG is
+-published, and all 12 hardware gates are **PENDING**. This plan supersedes the
+-wave 1-4 "clean-room port" as the definition of done.
+-
+-Canonical snapshot: [project_status.md](../project_status.md). Release artifact
+-reconciliation and commands: [RELEASE_NOTES.md](../RELEASE_NOTES.md). Hardware
+-gates: [release_signoff.md](release_signoff.md).
+-
+-## 0. Reconciliation snapshot (2026-12-30T13:52Z)
+-
+-- `origin/main` has **no wave-5 work merged**: 139 task reports and zero
+-  `reports/tasks/p*.md`; it still contains the wave 1-4 prototype plus tooling.
+-- Board: 232 tasks = 215 done (141 wave 1-4 + **74 wave-5 p-task branches**) +
+-  17 claimed (**11 wave-5 p tasks** + 6 separate `tam*` tasks) + 0 open. A
+-  board `done` means the branch/report passed the board gate, **not** merge,
+-  integration or console validation.
+-- All 74 done p-task branches contain their `reports/tasks/pXX.md`; branch
+-  heads, report sizes and SHA-256 values are in
+-  [`analysis/release/wave5_branch_inventory.json`](../../analysis/release/wave5_branch_inventory.json).
+-  Claimed p tasks with pushed owner branches at snapshot: `p16`
+-  (`agent-60/p16` @ `cebe54f9...`, no report yet), `p31` (`agent-7/p31` @
+-  `58e74e59...`, blocked hardware-validation report, board still not done),
+-  and `p33` (this docs branch).
+-- No final release: GitHub Releases has only `originals`, historical
+-  `bundle-uniform720-v1`, historical `ps4-fake-pkg-v1.0`, and internal
+-  `agent-state`. **No `bundle-uniform720-v2` or `ps4-fake-pkg-v2.0` exists.**
+-- Placeholder status is not clean: `p77` (branch-only) baseline records **716
+-  genuine findings** (137 blocker / 525 high / 54 medium) across 520 files;
+-  its gate blocks new/stale findings only. Historical `q08` register (wave-4)
+-  remains in `docs/RELEASE_GAPS.md` as provenance.
+-- **No PS4 console/GoldHEN run exists; 0/12 hardware gates PASS, 12/12 PENDING.**
++Date: 2026-12-29 (plan); reconciled 2026-12-30T15:55Z against owner gate branch
++`agent-2/p85` @ `f32138b4` (clean gate tree `df88f5dd`) and `origin/main`
++`4d32e970`.
++Status: ACTIVE - **wave-5 final release BLOCKED (exit 2)**: 82 of 85 wave-5
++p tasks are board-done, 3 are in progress (`p16`, `p20`, `p28`), `p85`'s final
++gate verdict is **BLOCKED** with 15 blockers (p28 runtime WIP, published PKG
++v2.0 embeds p21 ELF -> **v2.1 repack required**, no-placeholder FAIL, parity
++BLOCKED, docs claims), and all 12 hardware gates are **PENDING** (`0 PASS /
++12 PENDING / 0 FAIL`). This plan supersedes the wave 1-4 "clean-room port" as
++the definition of done.
++
++Canonical snapshot: [project_status.md](../project_status.md). Current gate
++status and addendum: [final_release_gate_status.md](final_release_gate_status.md).
++Release artifact reconciliation and commands: [RELEASE_NOTES.md](../RELEASE_NOTES.md).
++Hardware gates: [release_signoff.md](release_signoff.md).
++
++## 0. Reconciliation snapshot (2026-12-30T15:55Z)
++
++- `origin/main` @ `4d32e970` has **no wave-5 code or `reports/tasks/p*.md`
++  merged**: it still carries the wave 1-4 prototype plus tooling and fleet
++  docs. Wave-5 outputs are integrated on owner gate branch `agent-2/p85` @
++  `f32138b4` (clean gate tree `df88f5dd`).
++- Board: **82 of 85 wave-5 p tasks done**, 3 in progress (`p16` 86%, `p20`
++  25%, `p28` 25%), 0 open; six separate `tam*` tasks are on the same board
++  outside PS4 scope. A board `done` means the branch/report passed the board
++  gate, **not** merge, integration, release readiness or console validation.
++- Tasks completed after the pre-v2 snapshot: `p29` (`agent-18/p29` @
++  `719e5cba`), `p30` (`agent-4/p30` @ `75e58829`), `p31` (`agent-7/p31` @
++  `58e74e59`), `p32` (`agent-51/p32` @ `e9b7f2d0`), `p33` (`agent-30/p33` @
++  `b1cedfce`, snapshot superseded), `p34` (`agent-5/p34` @ `238474f6`), `p36`
++  (`agent-54/p36` @ `3a01b23e`), `p85` (`agent-2/p85` @ `f32138b4`, `done/p85`
++  `a0d5775a`). `p29`/`p30`/`p31`/`p32`/`p33`/`p34`/`p36` are integrated on the
++  owner gate tree; `p82` remains branch-only (`agent-32/p82` @ `26ee9962`).
++- In progress: `p16` (agent-60, 86%, `agent-60/p16` @ `b6fd9a2f`, no report),
++  `p20` (agent-44, 25%, `agent-44/p20` @ `486a7c44`, no report), `p28`
++  (agent-13, 25%, WIP `agent-13/p28` @ `20ad5406`, 541 files, no report, no
++  final runtime ELF).
++- GitHub Releases now has two **published, live-verified v2 prereleases**:
++  **`bundle-uniform720-v2`** (2026-12-30T14:44:14Z, 102 assets,
++  2,564,463,802 B; 2,681 entries, 2,563,189,791 B payload) and
++  **`ps4-fake-pkg-v2.0`** (2026-12-30T14:24:03Z, 7 assets, 2,574,936,406 B;
++  joined PKG 2,574,843,904 B SHA-256 `9fa31ab5…`). Independent live
++  re-download verified **109/109 assets** (5,139,400,208 B, 88/88 checks).
++  Published PKG embeds the p21 ELF `796913c1…` (no p29 markers, no p28
++  runtime) -> **v2.1 repack required**.
++- Final verdict (`analysis/release_gate/final_verdict.json`, 25,856 B SHA-256
++  `8f615b4d…`): **BLOCKED (exit 2)**, 14 components = **8 PASS / 5 BLOCKED /
++  1 FAIL**, **15 blockers**, hardware gates **0 PASS / 12 PENDING / 0 FAIL**.
++- Placeholder status is not clean: strict gate-tree scan FAIL, **85 findings**
++  (44 blockers + 41 warnings, 10/10 rules, 213 files); `p77` branch baseline
++  records 716 genuine findings; historical q08 register retained as provenance.
++- Parity vs original is BLOCKED: **0 original goldens** / 0 real frame pairs
++  (6 synthetic vectors only); p14 tool not merged; `p20` in progress.
++- **No PS4 console/GoldHEN run exists; 0/12 hardware gates PASS, 12/12
++  PENDING** (`p31` reachability: 32,744 connect attempts, 0 open endpoints).
+ 
+ ## 0b. Why this plan exists
+ 
+@@ -189,24 +210,28 @@ enforced by `fleet-board.py next`.
+ | p33 | 5 | p32 | Final truthful docs/release notes/signoff reconciliation |
+ | p36 | 5 | p31 | Hardware bugfix follow-up wave (as failures require) |
+ 
+-### 2b. Current status by task (snapshot 2026-12-30T13:52Z)
++### 2b. Current status by task (snapshot 2026-12-30T15:55Z)
+ 
+ This is the original plan catalog, expanded after the plan date with `p37`-`p85`.
+ Current status:
+ 
+-- **74 done as origin task branches only (not merged):** `p01`-`p15`,
+-  `p17`-`p19`, `p21`-`p27`, `p35`, `p37`-`p84`.
+-- **11 still claimed:** `p16` (owner 60, progress 86, branch `agent-60/p16` @
+-  `cebe54f9...`, no report), `p20` (44), `p28` (13), `p29` (18), `p30` (4),
+-  `p31` (7, branch `agent-7/p31` @ `58e74e59...` with a blocked attempt report,
+-  not done), `p32` (51), `p33` (30, this docs reconciliation), `p34` (5),
+-  `p36` (54), `p85` (2).
+-- **0 open.** The final gates `p28`/`p29`/`p30`/`p31`/`p32`/`p85` have no
+-  delivered/completed gate; `p31`'s pushed branch records 0 PASS / 12 PENDING
+-  with no console reachable. The final release is blocked (section 5).
+-- `p33`'s predecessor plan said it depends on p32, but p33 delivered this
+-  truthful snapshot while p32 is still absent/claimed; p32's independent audit
+-  remains a blocker before final completion.
++- **82 of 85 p tasks are board-done as origin task branches** (integrated on
++  `agent-2/p85` @ `f32138b4` where noted above; `main` has no wave-5 merge).
++- **3 in progress:** `p16` (owner 60, progress 86, `agent-60/p16` @ `b6fd9a2f`,
++  no report), `p20` (owner 44, progress 25, `agent-44/p20` @ `486a7c44`, no
++  report; 0 original goldens), `p28` (owner 13, progress 25, WIP
++  `agent-13/p28` @ `20ad5406`, 541 files, no report, no final runtime ELF;
++  `RuntimeEngine` not wired into `ps4_entry.cpp`).
++- **0 open.** Completed since the pre-v2 snapshot: `p29` (`719e5cba`), `p30`
++  (`75e58829`, v2 bundle/PKG built and published), `p31` (`58e74e59`, blocked
++  hardware attempt, 0 open endpoints), `p32` (`e9b7f2d0`, independent audit
++  `NOT_RELEASE_READY`), `p33` (`b1cedfce`, superseded), `p34` (`238474f6`,
++  host performance + PS4 cross-build), `p36` (`3a01b23e`, device evaluator
++  hardening), `p85` (`f32138b4`, final verdict BLOCKED).
++- `p85`'s final gate is delivered and truthful: **BLOCKED (exit 2), 15
++  blockers, 8 PASS / 5 BLOCKED / 1 FAIL, 12/12 hardware gates PENDING**. The
++  published `ps4-fake-pkg-v2.0` embeds the p21 ELF, so **v2.1 repack with the
++  final p28+p29 runtime is the next release step**.
+ 
+ ## 3. Risks and hard problems
+ 
+@@ -233,30 +258,33 @@ Current status:
+    tasks; p04/p05/p09/p21 are the critical path. Expect days, not hours, for a real
+    playable port, with a hard tail for 3D/hardware.
+ 
+-**Risk status at the 2026-12-30 snapshot (branch-only unless stated):**
++**Risk status at the 2026-12-30T15:55Z snapshot:**
+ 
+ - Risk 1 (Ghidra): `p01` delivered indexes (292,539 functions, 106,930
+-  strings/xrefs, 13,801 reflection rows, 132 decompiled targets); not merged.
++  strings/xrefs, 13,801 reflection rows, 132 decompiled targets); branch-only.
+ - Risk 2 (original exe under WARP): `p02` confirmed launch under D3D11 WARP and
+   captured 32 curated screenshots / 1,292 trace records; limits recorded (no
+   audio capture, deeper Search states not reached, no single fresh-launch
+   replay). Real original captures are still not ingested into p14 (0 original /
+-  6 synthetic).
++  6 synthetic), and `p20` is in progress.
+ - Risk 3 (PSBC/`.sb`): `p21` emitted and validated 5 `.sb` files and `p67`
+-  emitted 37 `.sb` files on branches; console execution has never been observed
+-  and remains PENDING.
++  emitted 37 `.sb` files on branches; `ps4-fake-pkg-v2.0` packages the p21
++  GNM-ON ELF with 5 staged `.sb` shaders; console execution has never been
++  observed and remains PENDING.
+ - Risk 4 (3D fidelity): host renderers/cross-compiles exist (`p22`/`p23`/`p24`);
+-  no console frames, no 3D/material payload delta in the v2 plan, no performance
++  no console frames, no 3D/material payload delta in v2, no performance
+   measurement on PS4.
+ - Risk 5 (hardware): still the hardest blocker - no physical PS4 console is
+-  available; p31's pushed branch `agent-7/p31` records a blocked validation
+-  attempt (8,186 hosts x 4 ports = 32,744 connect attempts, 0 open endpoints;
+-  attempt run exit 3 / pending / 0 pass; strict signoff exit 3; report 0 PASS /
+-  12 PENDING / 0 FAIL). All 12 hardware gates stay PENDING and must never be
+-  signed off from host/emulator/synthetic runs.
+-- Risk 6 (integration): 74 branches are unmerged and the PS4 entry (`p28`),
+-  markers/telemetry (`p29`), v2 release (`p30`), independent audit (`p32`),
+-  tuning (`p34`), bugfixes (`p36`) and final gate (`p85`) are not delivered.
++  available; `p31` (done) records the blocked validation attempt (8,186 hosts ×
++  4 ports = 32,744 connect attempts, 0 open endpoints; attempt run exit 3 /
++  pending / 0 pass; strict signoff exit 3; report 0 PASS / 12 PENDING / 0 FAIL).
++  All 12 hardware gates stay PENDING and must never be signed off from
++  host/emulator/synthetic runs.
++- Risk 6 (integration/release): 82 p-task branches are integrated on the owner
++  gate tree `agent-2/p85` but not on `main`; `p28` runtime is WIP, v2.0 PKG
++  embeds the p21 ELF (v2.1 repack needed), `no_placeholder` is FAIL (85
++  findings), parity is BLOCKED (0 original goldens), and docs/claims are
++  branch-local. The final release is **BLOCKED (exit 2)**.
+ 
+ ## 4. Agent workflow notes
+ 
+@@ -266,8 +294,10 @@ Current status:
+ - Wave 1–4 tasks are all done; do not reopen them. New findings/new tasks go through
+   `proposals/<id>` + board update (wave 5 ids continue `p37`+ if needed).
+ - All release artifacts come from the final main tree: old `ps4-fake-pkg-v1.0` and
+-  `bundle-uniform720-v1` remain as historical pre-wave5 artifacts and are not the
+-  final deliverable.
++  `bundle-uniform720-v1` remain historical pre-wave5 artifacts and are not the
++  final deliverable. `ps4-fake-pkg-v2.0` and `bundle-uniform720-v2` are published
++  and verified but not release-ready; the final runtime needs a **v2.1 repack**
++  after `p28` lands.
+ 
+ ## 4b. 60-agent self-organized squads (2026-12-30)
+ 
+@@ -278,7 +308,7 @@ control of their Windows RDP and may install/use any tool or app, pick roles fro
+ `ssh agent-<M>`, and request/offer help through the board. Details:
+ `docs/ps4/FLEET_OPERATING_MODEL.md`.
+ 
+-Board wave 5 now spans `p01`-`p84`:
++Board wave 5 now spans `p01`-`p85`:
+ 
+ - `p01`-`p36`: the original plan tasks. Dependencies on `p01`/`p02`/`p10`/`p11`/
+   `p12`/`p13`/`p03` were released (`p03`-`p14`, `p22`, `p26`, `p27`, `p35`) so
+@@ -292,28 +322,32 @@ Board wave 5 now spans `p01`-`p84`:
+   spikes for 2D, 3D, textures, video, audio, input/save, packaging, shader bank,
+   emulator/hardware prep and performance (`p60`-`p68`, `p80`-`p81`, `p79`),
+   evidence/no-placeholder/CI tooling and docs (`p76`-`p78`, `p82`-`p84`).
+-- As of the 2026-12-30 snapshot, `p01`-`p85` are on the board: 74 done as
+-  unmerged task branches, 11 claimed (`p16`, `p20`, `p28`-`p34`, `p36`, `p85`),
+-  0 open; six separate `tam*` tasks are also claimed. Agents must still
+-  cross-check with the paired owner, post findings in chat task threads, and
+-  preserve the real-port bar: exe/data/runtime evidence, original assets, no
+-  clean-room guesses/placeholders presented as done.
++- `p85`: final release gate/signoff verifier (owner agent-2; done, verdict
++  BLOCKED).
++- As of this snapshot, `p01`-`p85` are on the board: **82 done as task
++  branches (integrated on `agent-2/p85` where applicable), 3 in progress
++  (`p16`, `p20`, `p28`), 0 open**; six separate `tam*` tasks are also claimed.
++  Agents must still cross-check with the paired owner, post findings in chat
++  task threads, and preserve the real-port bar: exe/data/runtime evidence,
++  original assets, no clean-room guesses/placeholders presented as done.
+ 
+ ## 5. Validation gates (must all be true before "complete")
+ 
+-Status at 2026-12-30T13:52Z; none of these is presently satisfied as a final
+-release gate.
++Status at 2026-12-30T15:55Z; the final verdict is **BLOCKED** (exit 2) and none
++of the release gates below is fully satisfied.
+ 
+ | # | Gate | Status | Evidence / blocker |
+ | ---: | --- | --- | --- |
+-| 1 | No declared placeholders/stubs/fallbacks in gameplay, UI, video, renderer, save, input, audio paths; gap register shows 0 open items for ported paths or only hardware-PENDING items | **NOT MET** | p77 branch baseline has **716 genuine findings** (137 blocker / 525 high / 54 medium) in 520 files with 136 benign suppressed; historical q08 register has 66 open placeholder/unknown items; p77 gate only prevents new/stale findings. |
+-| 2 | Golden trace parity PASS for boot/title/menu/bar round/search/result/save | **NOT MET** | p14 branch has 6 synthetic unit vectors, **0 original captures ingested**; `--require-original` fails. p20 claimed, no pushed branch. p02/p49/p50 captures exist on their branches but are not ingested into the default gate. |
+-| 3 | Host full playthrough without placeholders; real UI screenshots match original | **NOT MET** | p18 host flow renders 28 scenarios clean, but p02 parity is 0/15 full-frame PASS, 2/15 UI-only `UI_NEAR_MATCH`, 13/15 `UI_RESIDUAL` (missing live 3D/movie background); p20 claimed, no pushed branch; p16 still claimed. |
+-| 4 | PS4 GNM build produces `.sb` + ELF + full PKG; no default-off GNM path | **PARTIAL / BRANCH-ONLY** | p21 built PSBC, 5 valid `.sb`, GNM-ON ELFs/PKGs and runtime ELF on branch; p67 built 37 `.sb`; no hardware run, and `p28` real PS4 entry wiring is claimed with no pushed branch. |
+-| 5 | Updated full-mode fake PKG published (split <2 GiB) with verified reference bundle + join hashes | **NOT MET** | No v2 bundle/PKG release exists. p84 has a plan-only projection (2,681 entries, anchored 2,563,189,791 B); p66 validated packaging/split tooling on the historical v1 bundle + fixture ELF, not a v2 release. p30 claimed, no pushed owner branch. |
+-| 6 | 12/12 hardware sign-off gates PASS on console (or explicit PENDING with documented blocker if no console exists; never faked) | **PENDING: 0/12 PASS** | No physical PS4 console/GoldHEN run; p31 branch pushed a blocked attempt (0 PASS / 12 PENDING / 0 FAIL, no console reachable); p82 contract all 12 gates PENDING; p68/p31 emulator attempts produced no hardware evidence. p85 final gate not delivered. |
+-
+-**Sign-off conclusion:** the wave-5 plan is active and partially executed on
+-branches, but the final release is **BLOCKED** at this snapshot. The truthful
+-disposition is 12/12 hardware gates PENDING, no v2 release, and no claim that
+-the real port is complete.
++| 1 | No declared placeholders/stubs/fallbacks in gameplay, UI, video, renderer, save, input, audio paths; gap register shows 0 open items for ported paths or only hardware-PENDING items | **NOT MET** | Strict gate-tree scan `check_wave5_no_placeholders.py --strict`: **FAIL**, 44 blockers + 41 warnings = 85 findings, 10/10 rules, 213 files. `p77` branch baseline has 716 genuine findings in 520 files (non-empty baseline, 0 new/stale only); wave-5 register `analysis/release_gaps_wave5.json` has 15/15 subsystems `partial`, 927 remaining items; q08 register is historical provenance. |
++| 2 | Golden trace parity PASS for boot/title/menu/bar round/search/result/save | **NOT MET (BLOCKED)** | p14 branch has 6 synthetic unit vectors, **0 original captures ingested**; `--require-original` fails; p14 tool not merged into the gate tree; original cache absent on gate host. `p20` in progress (25%, no report). `p02`/`p49`/`p50` captures exist on their branches but are not ingested into the default gate. |
++| 3 | Host full playthrough without placeholders; real UI screenshots match original | **NOT MET** | p18 host flow renders 28 scenarios clean, but p02 parity is 0/15 full-frame PASS, 2/15 UI-only `UI_NEAR_MATCH`, 13/15 `UI_RESIDUAL` (missing live 3D/movie background); `p20` in progress (25%, no report); `p16` in progress (86%, no report). |
++| 4 | PS4 GNM build produces `.sb` + ELF + full PKG; no default-off GNM path | **PARTIAL (v2.0 GNM-ON artifacts published; p28 wiring missing)** | `p21` built PSBC, 5 valid `.sb`, GNM-ON ELFs/PKGs and runtime ELF `796913c1…`; `p67` built 37 `.sb`; `ps4-fake-pkg-v2.0` packages the p21 GNM-ON ELF + 5 `.sb`; `p28` real PS4 entry wiring is WIP (`agent-13/p28` @ `20ad5406`) and `RuntimeEngine` is not wired; no console run. |
++| 5 | Updated full-mode fake PKG published (split <2 GiB) with verified reference bundle + join hashes | **MET for v2.0** (v2.1 repack required for final runtime) | `ps4-fake-pkg-v2.0`: 7 assets, 2,574,936,406 B; joined PKG 2,574,843,904 B SHA-256 `9fa31ab5…` (+ 2 split parts), `pkg_validate` 28/0, `pkg_extract` 106/106; `bundle-uniform720-v2`: 102 assets, 2,564,463,802 B, 2,681 entries / 2,563,189,791 B payload; **109/109 assets live re-downloaded and verified** (88/88 checks). Published PKG embeds p21 ELF `796913c1…`, not the final p28+p29 runtime -> **v2.1 repack required**. |
++| 6 | 12/12 hardware sign-off gates PASS on console (or explicit PENDING with documented blocker if no console exists; never faked) | **PENDING: 0/12 PASS, 12 PENDING, 0 FAIL** | No physical PS4 console/GoldHEN run; `p31` done blocked attempt (0 PASS / 12 PENDING / 0 FAIL, 32,744 connect attempts / 0 open endpoints); `p82` contract all 12 gates PENDING; `p85` `signoff_truth` PASS with 12 rows PENDING; emulator attempts produced no hardware evidence. |
++
++**Sign-off conclusion:** the v2 bundle and PKG are published and independently
++verified, but the wave-5 final release is **BLOCKED (exit 2, 15 blockers)**:
++`p28` runtime WIP, **v2.1 repack required** (published PKG embeds p21 ELF),
++no-placeholder FAIL (85 findings), parity BLOCKED (0 original goldens),
++`p16`/`p20` in progress, and **0 PASS / 12 PENDING / 0 FAIL** hardware gates
++with no console run. The real port is **not complete**.
+diff --git a/docs/ps4/release_signoff.md b/docs/ps4/release_signoff.md
+index 58d871ae..7af22047 100644
+--- a/docs/ps4/release_signoff.md
++++ b/docs/ps4/release_signoff.md
+@@ -4,8 +4,10 @@ This table is the release gate for on-console PS4 validation of Drunken Goddess
+ (wave-5 real faithful port: original UE 5.8 shipping logic/assets + recovered game logic,
+ OpenOrbis/OpenGNM GNM rendering). It is filled from a verified `device_run.py` run record and
+ evidence manifest; raw logs/captures remain outside git. Canonical snapshot:
+-[project_status.md](../project_status.md); release reconciliation:
+-[RELEASE_NOTES.md](../RELEASE_NOTES.md); ports status: [real_port_plan.md](real_port_plan.md).
++[project_status.md](../project_status.md); current gate status:
++[final_release_gate_status.md](final_release_gate_status.md); release
++reconciliation: [RELEASE_NOTES.md](../RELEASE_NOTES.md); ports status:
++[real_port_plan.md](real_port_plan.md).
+ 
+ * Runbook: [`docs/ps4/device_testing.md`](device_testing.md)
+ * Run checklist template: [`docs/ps4/device_run_checklist.md`](device_run_checklist.md)
+@@ -26,10 +28,16 @@ synthetic marker fixtures.
+ 
+ ### p85 final release-gate verdict (branch `agent-2/p85`, 2026-12-30)
+ 
+-The fail-closed orchestrator `tools/ps4/release_gate/release_gate.py` evaluated the gate
+-tree with evidence bundle `analysis/release_gate/final/` (verdict JSON
+-`analysis/release_gate/final/release_gate_verdict.json`, schema
+-`dgps4.p85.release-gate-verdict.v1`):
++The fail-closed orchestrator `tools/ps4/release_gate/release_gate.py` evaluated the clean
++candidate gate tree `df88f5dd` on `agent-2/p85` @ `f32138b4` with evidence bundle
++`analysis/release_gate/final/` (verdict JSON `analysis/release_gate/final_verdict.json`,
++25,856 B, SHA-256 `8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304`,
++schema `dgps4.p85.release-gate-verdict.v1`, generated 2026-12-30T15:41:38Z): **8 PASS /
++5 BLOCKED / 1 FAIL** across 14 components, **15 blockers**, `evidence_integrity` PASS
++(36 files anchored). PASS: `evidence_integrity`, `host_build_tests` (CTest 144/144),
++`device_evaluator_machinery`, `signoff_truth`, `release_pipeline`, `p29_device_markers`,
++`p31_hardware_attempt`, `p34_performance`. BLOCKED: `release_artifacts`,
++`parity_original`, `p28_runtime`, `p30_release`, `docs_claims`. FAIL: `no_placeholder`.
+ 
+ * **Verdict: BLOCKED (exit 2)** — not release-ready, `host_checks_passed=false`.
+ * **Hardware gates: 0 PASS / 12 PENDING / 0 FAIL**; the sign-off record below remains
+@@ -38,20 +46,28 @@ tree with evidence bundle `analysis/release_gate/final/` (verdict JSON
+ * Integrated on the gate branch: `p29` marker/telemetry/12-gate wiring (independently
+   verified `PASS_WITH_PENDING`, 5 PASS / 0 FAIL / 1 PENDING, exit 0), `p30` real bundle v2
+   + full-mode fake PKG v2 + published `ps4-fake-pkg-v2.0` / `bundle-uniform720-v2` release
+-  evidence (`origin/agent-4/p30` @ `75e58829`), `p32` wave-5 gap/parity register (927
+-  remaining items, 15/15 subsystems `partial`, 17 rejected inflated claims), `p33` docs
+-  reconciliation, `p36` device-evaluator hardening (HARDEN-1/2/3 fixed, selftest 116/116,
+-  hardening gaps 0), `p34` perf/memory branch (host + PS4 cross-build only; console
+-  performance PENDING), and independent S1-S7 helper evidence (agent-11 S4 reconciliation,
+-  agent-35/41 gate audits, agent-37 p30 release verification).
+-* Host blockers: `p28` real runtime WIP not complete/merged and no final ELF built from the
+-  merged tree; the published p30 full-mode PKG v2 was built with the earlier p21 GNM-ON
+-  runtime (not the p29-wired runtime), so a follow-up v2.1 repack is required; no-placeholder
+-  gate FAIL (44 blockers / 41 warnings / 85 findings across 211 files, 10/10 rules); parity
+-  not demonstrated (0 original goldens / 0 real frame pairs; synthetic/calibration only);
+-  docs audit 9 stale claims; 2 pre-existing main board-hygiene failures in
+-  `validate_repo --quick`.
+-* Full commands, exact hashes, counts and next steps: `reports/tasks/p85.md`.
++  evidence (`origin/agent-4/p30` @ `75e58829`; **109/109 live assets re-downloaded and
++  SHA-256 verified**, 88/88 checks by agent-51, bundle 102/102 + 24/24 checks by
++  agent-56), `p31` hardware attempt (`reports/tasks/p31.md`, 0 open endpoints), `p32`
++  wave-5 gap/parity register (927 remaining items, 15/15 subsystems `partial`, 17
++  rejected inflated claims), `p33` docs reconciliation (snapshot superseded), `p36`
++  device-evaluator hardening (HARDEN-1/2/3 fixed, selftest 116/116, hardening gaps 0),
++  `p34` perf/memory branch (host + PS4 cross-build only; console performance PENDING),
++  and independent S1-S7 helper evidence (agent-11 S4 reconciliation, agent-35/41 gate
++  audits, agent-37 p30 release verification).
++* Host blockers (15): `p28` real runtime WIP (`agent-13/p28` @ `20ad5406`, no report) and
++  no final p28 runtime ELF built/merged; the published p30 full-mode PKG v2 was built
++  with the earlier p21 GNM-ON runtime (`796913c1…`, no p29 markers / no p28 runtime), so
++  a follow-up **v2.1 repack** is required; no-placeholder gate FAIL (44 blockers / 41
++  warnings / 85 findings across 213 files, 10/10 rules); parity not demonstrated (0
++  original goldens / 0 real frame pairs; synthetic/calibration only); docs/claims
++  reconciliation is branch-local on `agent-2/p85` (`origin/main` @ `4d32e970` has no
++  wave-5 merge; agent-8 doc audit found 9 stale claims on the older gate snapshot, and
++  agent-54's post-verdict audit found stale pre-v2 claims in the four canonical docs with
++  a reconciliation patch delivered on `agent-54/help-p85`); 2 pre-existing main
++  board-hygiene failures in `validate_repo --quick` (22 passed / 2 failed / 13 skipped).
++* Full commands, exact hashes, counts and next steps: `reports/tasks/p85.md` and
++  [final_release_gate_status.md](final_release_gate_status.md).
+ 
+ ### Wave-5 gate prerequisites (offline evidence only; console PENDING)
+ 
+@@ -60,11 +76,12 @@ tree with evidence bundle `analysis/release_gate/final/` (verdict JSON
+ | `p28` real runtime wired into PS4 entry | WIP branch `agent-13/p28` @ `20ad5406` pushed (541 files, no report/ELF); helpers `agent-24`, `agent-6`, `agent-16` | Gate branch has p29 wiring but not the full p28 RuntimeEngine/ports integration; no final ELF built from p28. |
+ | `p29` markers/telemetry/evaluator wiring | DONE, branch `agent-18/p29` @ `719e5cba` merged into `agent-2/p85`; report `reports/tasks/p29.md` | Independent `verify_p29.py` on `719e5cba`: `PASS_WITH_PENDING` (5 PASS / 0 FAIL / 1 PENDING, exit 0); 12 gates wired to real PS4 ELF paths, host ctest 142/142 (144/144 on the merged p85 tree), selftest 116/116; on-console capture still PENDING. |
+ | `p32` wave-5 gap/parity audit | DONE, branch `agent-51/p32` @ `e9b7f2d0` merged into `agent-2/p85`; report `reports/tasks/p32.md` | `analysis/release_gaps_wave5.json` (621,220 B SHA-256 `e6d4163e...`): 15/15 subsystems `partial`, 927 remaining items, 79 branch gaps, 17 rejected claims, 12 gates 0 PASS / 12 PENDING; `docs/RELEASE_GAPS.md` rewritten for wave 5 with q08 appendix preserved (`check_release_gaps.py` 6/6 PASS); p85 adds a post-snapshot reconciliation block. |
+-| `p31` hardware validation | Claimed (agent-7); branch `agent-7/p31` @ `58e74e593261ee232b434716f025b18799656b57` pushed with blocked report `reports/tasks/p31.md` (19,262 B, SHA-256 `0fdf631cfac6f5160a4ccc894a1f146e44bdaeebac75f3ee189bbb0818d93db1`); board not done | **No PS4 console/GoldHEN available.** Reachability probe: 8,186 hosts x 4 ports = 32,744 connect attempts, **0 open endpoints**, `console_reachable=false`. Attempt run outside git (`run-p31-20261230`): 3-file manifest verifies (23,845 B, SHA-256 `8dc8e561...`); `device_run.py evaluate --full-startup --strict-frames --require-manifest` exit 3 / `overall=pending` / 0 pass / 0 fail / 10 pending; `signoff --strict` exit 3 / `overall=PENDING`. Report totals: **0 PASS / 12 PENDING / 0 FAIL**. Host-only fpPS4/shadPS4 attempts are not hardware evidence: p68 fpPS4 hangs at `madvise` (`/temp0` EACCES; no-op diagnostic reaches only old v1 shell frames with no `RESULT PASS`), p31 fpPS4 exits `0xE0465043`/`0xC0000005`/`0xD9` with no RESULT markers; shadPS4/lavapipe fails `Present: Swapchain presentation failed: ErrorMemoryMapFailed`. |
++| `p31` hardware validation | DONE, branch `agent-7/p31` @ `58e74e59` merged into `agent-2/p85`; report `reports/tasks/p31.md` (19,262 B, SHA-256 `0fdf631cfac6f5160a4ccc894a1f146e44bdaeebac75f3ee189bbb0818d93db1`) | **No PS4 console/GoldHEN available.** Reachability probe: 8,186 hosts x 4 ports = 32,744 connect attempts, **0 open endpoints**, `console_reachable=false`. Attempt run outside git (`run-p31-20261230`): 3-file manifest verifies (23,845 B, SHA-256 `8dc8e561...`); `device_run.py evaluate --full-startup --strict-frames --require-manifest` exit 3 / `overall=pending` / 0 pass / 0 fail / 10 pending; `signoff --strict` exit 3 / `overall=PENDING`. Report totals: **0 PASS / 12 PENDING / 0 FAIL**. Host-only fpPS4/shadPS4 attempts are not hardware evidence: p68 fpPS4 hangs at `madvise` (`/temp0` EACCES; no-op diagnostic reaches only old v1 shell frames with no `RESULT PASS`), p31 fpPS4 exits `0xE0465043`/`0xC0000005`/`0xD9` with no RESULT markers; shadPS4/lavapipe fails `Present: Swapchain presentation failed: ErrorMemoryMapFailed`. |
+ | `p82` device-marker contract | Branch `agent-32/p82` only | 12 gates / 48 markers; `validate-spec` 16/16 (stale docs anchors cleared by p29 leave only STALE-16 p30/p31), `marker_selftest.py`, `selftest.py`, `probe_run.py selftest`; synthetic fixtures labelled non-evidence; all 12 gates PENDING. |
+ | `p21` / `p67` GNM artifacts | Branches `agent-4/p21`, `agent-56/p67` | 5 + 37 `.sb` host-validated, GNM-ON ELFs/PKGs built; **console execution never observed**. |
+-| `p84` / `p66` / `p30` v2 release | DONE, `agent-4/p30` @ `75e58829` merged into `agent-2/p85`; report `reports/tasks/p30.md`; helper `agent-37` independently verified local final artifacts (`reports/helpers/p30-agent-37.md`) | Bundle v2 deterministic: 10 packs / 2,681 entries / 2,563,189,791 B (`analysis/bundle_v2` reference `11333767...`). Full PKG v2 `2,574,843,904 B` SHA-256 `9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866` (`part-aa` `56a2f7d0...` + `part-ab` `350c8e50...`), `pkg_validate` 28 OK / 0 FAIL, `pkg_extract` 106/106, `verify_p30_release.py` PASS 124/124 release mode + 173/173 with reference dir (agent-37 independent local copy). GitHub releases `ps4-fake-pkg-v2.0` (7 assets, 2,574,936,406 B) and `bundle-uniform720-v2` (102 assets, 2,564,463,802 B) uploaded and digest-verified by owner agent-4 (all 109 assets `state=uploaded`, remote size + `sha256:` digest match local 1:1; 12 small metadata assets re-downloaded and byte-matched), independent full remote binary re-download still pending. Runtime ELF `796913c1...` is the earlier p21 GNM-ON build, not the p29-wired runtime -> follow-up v2.1 repack required. |
+-| `p85` final gate | Owner agent-2, branch `agent-2/p85`; report `reports/tasks/p85.md` | Fail-closed orchestrator hardened against all agent-35/41 fail-open probes; evidence bundle in `analysis/release_gate/final/`; verdict BLOCKED (exit 2), 0 PASS / 12 PENDING hardware gates. |
++| `p84` / `p66` / `p30` v2 release | DONE, `agent-4/p30` @ `75e58829` merged into `agent-2/p85`; report `reports/tasks/p30.md`; helper `agent-37` independently verified local final artifacts (`reports/helpers/p30-agent-37.md`) | Bundle v2 deterministic: 10 packs / 2,681 entries / 2,563,189,791 B (`analysis/bundle_v2` reference `11333767...`). Full PKG v2 `2,574,843,904 B` SHA-256 `9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866` (`part-aa` `56a2f7d0...` + `part-ab` `350c8e50...`), `pkg_validate` 28 OK / 0 FAIL, `pkg_extract` 106/106, `verify_p30_release.py` PASS 124/124 release mode + 173/173 with reference dir (agent-37 independent local copy). GitHub releases `ps4-fake-pkg-v2.0` (7 assets, 2,574,936,406 B) and `bundle-uniform720-v2` (102 assets, 2,564,463,802 B) uploaded and digest-verified; independent full remote re-download of **109/109 assets** (5,139,400,208 B, 88/88 checks, agent-51) and bundle 102/102 + 24/24 checks (agent-56) PASS. Runtime ELF `796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c` is the earlier p21 GNM-ON build, not the p29-wired/p28 runtime -> follow-up v2.1 repack required. |
++| `p85` final gate | DONE, owner agent-2, branch `agent-2/p85` @ `f32138b4` (`done/p85` `a0d5775a`); report `reports/tasks/p85.md` | Fail-closed orchestrator hardened against all agent-35/41 fail-open probes; evidence bundle in `analysis/release_gate/final/` (37 files); verdict BLOCKED (exit 2), 15 blockers, 8 PASS / 5 BLOCKED / 1 FAIL, 0 PASS / 12 PENDING hardware gates; host CTest 144/144. |
++| `p85` docs truth audit | Helper agent-54, branch `agent-54/help-p85` | Deterministic post-verdict docs auditor (`tools/ps4/release_gate/final_docs_truth_agent54.py`) + reconciliation patch for `README.md`, `docs/project_status.md`, `docs/RELEASE_NOTES.md`, `docs/ps4/real_port_plan.md`, `docs/ps4/release_signoff.md` and addendum [final_release_gate_status.md](final_release_gate_status.md); evidence `analysis/release_gate/final_docs_audit_agent54.json`. |
+ | `q08` gap register | Historical 2026-12-29 (wave-4), retained as appendix of wave-5 [RELEASE_GAPS.md](../RELEASE_GAPS.md) | q08's 15 subsystems / 66 placeholder-unknown items / 12 PENDING gates are provenance only; current wave-5 register is `analysis/release_gaps_wave5.json` + agent-11 S4 reconciliation (`docs/ps4/release_gaps_wave5_reconciliation.md`, 66/66 items mapped, 8/8 blockers, docs_claims BLOCKED). |
+ 
+ | # | Gate | Status | Required evidence | Verified run / manifest SHA-256 |
+@@ -142,4 +159,5 @@ tree with evidence bundle `analysis/release_gate/final/` (verdict JSON
+ | 2026-12-30 | `p29` (helper agent-11) | Reconciled wave-5 release rules: `--full-startup` only, real PS4 ELF entry, canonical marker emitters, `--strict-frames --require-manifest` evaluation; all gates remain PENDING. |
+ | 2026-12-30 | `p29` (owner agent-18) | Wired `device_markers.{h,cpp}` into the PS4 ELF: runtime `audio:`/`pad:`/`video:`/`saves:`/`cleanup:` emitters, `--console-commands-check`, `--simulate-fatal`, measured executable `MEMORY` snapshots, `--max-frames`; host tests + docs reconciled. On-console execution still PENDING; all 12 gates remain PENDING. |
+ | 2026-12-30 | `p33` | Reconciled for wave-5 real port: 0 PASS / 12 PENDING / 0 FAIL, no physical console, wave-5 task branches unmerged; documented prerequisite status (p28/p29/p82/p21/p67/p84/p66/p85) and p31's pushed blocked hardware attempt (no console reachable, evaluate/signoff exit 3 PENDING); confirmed q08 gap register is historical only. |
+-| 2026-12-30 | `p85` | Final gate run (`release_gate.py` hardened against agent-35/41 fail-open probes): verdict BLOCKED (exit 2), host_checks_passed=false; 0 PASS / 12 PENDING / 0 FAIL unchanged; integrated p29/p30/p32/p33/p34/p36 + agent-11 S4 + helper evidence; documented remaining ELF/PKG-runtime (v2.1 repack), no-placeholder, parity, docs and board-hygiene blockers in `reports/tasks/p85.md` and `analysis/release_gate/final/release_gate_verdict.json`. |
++| 2026-12-30 | `p85` | Final gate run (`release_gate.py` hardened against agent-35/41 fail-open probes): verdict BLOCKED (exit 2), host_checks_passed=false, 15 blockers, 8 PASS / 5 BLOCKED / 1 FAIL; 0 PASS / 12 PENDING / 0 FAIL unchanged; integrated p29/p30/p31/p32/p33/p34/p36 + agent-11 S4 + helper evidence; documented remaining ELF/PKG-runtime (v2.1 repack), no-placeholder (85 findings / 213 files), parity, docs and board-hygiene blockers in `reports/tasks/p85.md` and `analysis/release_gate/final_verdict.json`. |
++| 2026-12-30 | `p85` (helper agent-54) | Post-verdict docs reconciliation: corrected verdict path/component counts, p31 prerequisite row (done/merged), 109/109 live release verification, added final gate status addendum and deterministic docs truth audit + patch (`agent-54/help-p85`); all 12 gate rows remain PENDING. |

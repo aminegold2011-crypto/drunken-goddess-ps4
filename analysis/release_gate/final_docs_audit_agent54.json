@@ -1,0 +1,1593 @@
+{
+  "facts": {
+    "board": {
+      "done_branch_heads": {
+        "p29": {
+          "branch": "agent-18/p29",
+          "head": "719e5cba"
+        },
+        "p30": {
+          "branch": "agent-4/p30",
+          "head": "75e58829"
+        },
+        "p31": {
+          "branch": "agent-7/p31",
+          "head": "58e74e59"
+        },
+        "p32": {
+          "branch": "agent-51/p32",
+          "head": "e9b7f2d0"
+        },
+        "p33": {
+          "branch": "agent-30/p33",
+          "head": "b1cedfce"
+        },
+        "p34": {
+          "branch": "agent-5/p34",
+          "head": "238474f6"
+        },
+        "p36": {
+          "branch": "agent-54/p36",
+          "head": "3a01b23e"
+        },
+        "p82": {
+          "branch": "agent-32/p82",
+          "head": "26ee9962"
+        },
+        "p85": {
+          "branch": "agent-2/p85",
+          "head": "f32138b4"
+        }
+      },
+      "done_since_1352z": [
+        "p29",
+        "p30",
+        "p31",
+        "p32",
+        "p33",
+        "p34",
+        "p36"
+      ],
+      "in_progress": {
+        "p16": {
+          "branch": "agent-60/p16",
+          "head": "b6fd9a2f",
+          "owner": "agent-60",
+          "progress": 86,
+          "report": false
+        },
+        "p20": {
+          "branch": "agent-44/p20",
+          "head": "486a7c44",
+          "owner": "agent-44",
+          "progress": 25,
+          "report": false
+        },
+        "p28": {
+          "branch": "agent-13/p28",
+          "head": "20ad5406",
+          "owner": "agent-13",
+          "progress": 25,
+          "report": false
+        }
+      },
+      "p_tasks_done": 82,
+      "p_tasks_in_progress": 3,
+      "p_tasks_total": 85
+    },
+    "final_verdict": {
+      "blockers": 15,
+      "component_ids": {
+        "BLOCKED": [
+          "release_artifacts",
+          "parity_original",
+          "p28_runtime",
+          "p30_release",
+          "docs_claims"
+        ],
+        "FAIL": [
+          "no_placeholder"
+        ],
+        "PASS": [
+          "evidence_integrity",
+          "host_build_tests",
+          "device_evaluator_machinery",
+          "signoff_truth",
+          "release_pipeline",
+          "p29_device_markers",
+          "p31_hardware_attempt",
+          "p34_performance"
+        ]
+      },
+      "components": {
+        "BLOCKED": 5,
+        "FAIL": 1,
+        "PASS": 8
+      },
+      "components_total": 14,
+      "console_gates": {
+        "FAIL": 0,
+        "PASS": 0,
+        "PENDING": 12
+      },
+      "exit_code": 2,
+      "file_bytes": 25856,
+      "file_sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304",
+      "generated_utc": "2026-12-30T15:41:38Z",
+      "host_build_tests": {
+        "passed": 144,
+        "total": 144
+      },
+      "host_checks_passed": false,
+      "no_placeholder": {
+        "blockers": 44,
+        "files": 213,
+        "findings": 85,
+        "rules": "10/10",
+        "warnings": 41
+      },
+      "p28": {
+        "branch": "agent-13/p28",
+        "head": "20ad5406",
+        "report": false,
+        "state": "WIP"
+      },
+      "parity_original": {
+        "original_goldens": 0,
+        "synthetic_vectors": 6
+      },
+      "release_ready": false,
+      "schema": "dgps4.p85.release-gate-verdict.v1",
+      "status": "BLOCKED"
+    },
+    "gate_tree": "df88f5dd",
+    "live_verification": {
+      "assets_total": 109,
+      "assets_verified": 109,
+      "bytes_verified": 5139400208,
+      "checks_passed": 88,
+      "checks_total": 88,
+      "pkg_contains_final_runtime": false,
+      "repack_required": "v2.1",
+      "status": "ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING",
+      "verifier_exit_code": 3
+    },
+    "origin_main": {
+      "head": "4d32e970",
+      "wave5_port_merged": false
+    },
+    "owner_branch": {
+      "head": "f32138b4",
+      "ref": "origin/agent-2/p85"
+    },
+    "releases": {
+      "bundle-uniform720-v2": {
+        "assets": 102,
+        "metadata_sha256": {
+          "SHA256SUMS": "294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8",
+          "analysis/bundle_v2/reference.json": "11333767ea300b7153ba3d2e4272a03c6361a99ac2940fad1591114e7036c85c",
+          "bundle_lock.json": "f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43",
+          "manifest.json": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+          "sha256_index.json": "aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6"
+        },
+        "payload": {
+          "budget_bytes": 2684354560,
+          "entries": 2681,
+          "headroom_bytes": 121164769,
+          "loose_bytes": 118386369,
+          "loose_entries": 85,
+          "pack_bytes": 2444803422,
+          "packed_entries": 2596,
+          "packs": 10,
+          "total_bytes": 2563189791
+        },
+        "prerelease": true,
+        "published_utc": "2026-12-30T14:44:14Z",
+        "total_bytes": 2564463802
+      },
+      "historical_tags": [
+        "originals",
+        "bundle-uniform720-v1",
+        "ps4-fake-pkg-v1.0",
+        "agent-state"
+      ],
+      "ps4-fake-pkg-v2.0": {
+        "assets": 7,
+        "embedded_elf": {
+          "bytes": 4212768,
+          "eboot_sha256": "b4efa12f3dc7eddf13aa18c9a9916a840e7425069c28c1559339455fba41353f",
+          "has_p28_runtime": false,
+          "has_p29_markers": false,
+          "origin_task": "p21",
+          "sha256": "796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c"
+        },
+        "joined_pkg": {
+          "bytes": 2574843904,
+          "magic": "7f434e54",
+          "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+          "sha256": "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866"
+        },
+        "pkg_extract": {
+          "checked": 106,
+          "matched": 106
+        },
+        "pkg_validate": {
+          "fail": 0,
+          "ok": 28
+        },
+        "prerelease": true,
+        "published_utc": "2026-12-30T14:24:03Z",
+        "total_bytes": 2574936406
+      }
+    },
+    "snapshot_utc": "2026-12-30T15:55Z"
+  },
+  "helper": "agent-54",
+  "schema": "dgps4.p85.final-docs-truth-audit.v1",
+  "stale_rules": [
+    {
+      "description": "Claims no wave-5 v2 release exists (contradicted by published ps4-fake-pkg-v2.0 / bundle-uniform720-v2).",
+      "id": "S01-no-v2-release",
+      "severity": "high"
+    },
+    {
+      "description": "Marks the v2 bundle/PKG or wave-5 final release as NOT PUBLISHED (both v2 tags were published at 14:24Z/14:44Z).",
+      "id": "S02-not-published",
+      "severity": "high"
+    },
+    {
+      "description": "Describes a completed final task (p29/p30/p31/p32/p33/p34/p36/p85) as claimed, not done, not delivered, or without a pushed owner branch.",
+      "id": "S03-final-task-claimed",
+      "severity": "high"
+    },
+    {
+      "description": "Uses pre-v2 board counts (74 done wave-5 branches / 11 claimed p tasks / 17 claimed) instead of 82 done + 3 in progress.",
+      "id": "S04-stale-counts",
+      "severity": "medium"
+    },
+    {
+      "description": "Presents the 2026-12-30T13:52Z / b4cdd43c pre-v2 snapshot as the current status header.",
+      "id": "S05-stale-snapshot-1352z",
+      "severity": "medium"
+    },
+    {
+      "description": "Claims a task has no pushed owner branch (all wave-5 tasks now have pushed branches, including p16/p20/p28).",
+      "id": "S06-no-pushed-branch",
+      "severity": "medium"
+    },
+    {
+      "description": "Describes p28 as having no pushed branch or pre-push progress 10 (p28 WIP is pushed at 20ad5406, progress 25, no report).",
+      "id": "S07-p28-pre-push",
+      "severity": "medium"
+    },
+    {
+      "description": "Says origin/main has 139 reports or zero wave-5 reports as a current snapshot while contradicting the final docs baseline.",
+      "id": "S08-stale-main-claim",
+      "severity": "medium"
+    }
+  ],
+  "summary": {
+    "all_ok": true,
+    "clean_trees": [
+      "reconciled"
+    ],
+    "expected_unclean": [
+      "baseline"
+    ],
+    "tree_count": 2,
+    "unclean_trees": [
+      "baseline"
+    ],
+    "unexpected_failures": []
+  },
+  "task": "p85",
+  "tool": "tools/ps4/release_gate/final_docs_truth_agent54.py",
+  "trees": {
+    "baseline": {
+      "clean": false,
+      "documents": {
+        "README.md": {
+          "bytes": 10401,
+          "exists": true,
+          "lines": 160,
+          "sha256": "2571223c434737dc0110b67c372ec1c8565e908f609e27999bb8c3680e8c1c89"
+        },
+        "docs/RELEASE_NOTES.md": {
+          "bytes": 20385,
+          "exists": true,
+          "lines": 305,
+          "sha256": "da1649b7f0bb3c8e3f308acb8f26129649072bbe876591c6d5c6eafb147afbd3"
+        },
+        "docs/project_status.md": {
+          "bytes": 49123,
+          "exists": true,
+          "lines": 576,
+          "sha256": "cee15335c04c0747b1251836cd37e7a647f9b994eb6b5214ece3442bd04f8154"
+        },
+        "docs/ps4/final_release_gate_status.md": {
+          "exists": false
+        },
+        "docs/ps4/real_port_plan.md": {
+          "bytes": 20640,
+          "exists": true,
+          "lines": 319,
+          "sha256": "6a3daf847fd2fade5a0eb6e132d3315ac884d455fc8b0bd75bbb9567a8a45661"
+        },
+        "docs/ps4/release_signoff.md": {
+          "bytes": 16466,
+          "exists": true,
+          "lines": 145,
+          "sha256": "636bcce186ca60465957b5d26ac7b2044d6bbf090ec7e0251bb3a199c23ced3b"
+        }
+      },
+      "expected_unclean": true,
+      "final_verdict_crosscheck": {
+        "blockers": 15,
+        "checked": true,
+        "component_counts": {
+          "BLOCKED": 5,
+          "FAIL": 1,
+          "PASS": 8
+        },
+        "component_ids": {
+          "BLOCKED": [
+            "docs_claims",
+            "p28_runtime",
+            "p30_release",
+            "parity_original",
+            "release_artifacts"
+          ],
+          "FAIL": [
+            "no_placeholder"
+          ],
+          "PASS": [
+            "device_evaluator_machinery",
+            "evidence_integrity",
+            "host_build_tests",
+            "p29_device_markers",
+            "p31_hardware_attempt",
+            "p34_performance",
+            "release_pipeline",
+            "signoff_truth"
+          ]
+        },
+        "components": {
+          "BLOCKED": 5,
+          "FAIL": 1,
+          "PASS": 8
+        },
+        "console_gates": {
+          "fail": 0,
+          "pass": 0,
+          "pending": 12,
+          "rows": 12
+        },
+        "exit_code": 2,
+        "matches_pinned_facts": true,
+        "path": "analysis/release_gate/final_verdict.json",
+        "release_ready": false,
+        "status": "BLOCKED",
+        "verdict_file_sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304"
+      },
+      "invariants": [
+        {
+          "detail": "missing: docs/ps4/final_release_gate_status.md",
+          "id": "I1-docs-present",
+          "passed": false
+        },
+        {
+          "detail": [
+            {
+              "file": "README.md",
+              "missing": [
+                "2026-12-30T15:55Z",
+                "BLOCKED",
+                "v2.1",
+                "final_release_gate_status.md"
+              ],
+              "ok": false
+            },
+            {
+              "file": "docs/project_status.md",
+              "missing": [
+                "2026-12-30T15:55Z",
+                "v2.1",
+                "final_release_gate_status.md"
+              ],
+              "ok": false
+            },
+            {
+              "file": "docs/RELEASE_NOTES.md",
+              "missing": [
+                "2026-12-30T15:55Z",
+                "v2.1",
+                "final_release_gate_status.md",
+                "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866"
+              ],
+              "ok": false
+            },
+            {
+              "file": "docs/ps4/real_port_plan.md",
+              "missing": [
+                "2026-12-30T15:55Z",
+                "v2.1",
+                "final_release_gate_status.md"
+              ],
+              "ok": false
+            },
+            {
+              "file": "docs/ps4/release_signoff.md",
+              "missing": [
+                "final_release_gate_status.md"
+              ],
+              "ok": false
+            }
+          ],
+          "id": "I2-core-doc-required-facts",
+          "passed": false
+        },
+        {
+          "detail": {
+            "file": "docs/ps4/final_release_gate_status.md",
+            "missing": [
+              "2026-12-30T15:55Z",
+              "BLOCKED",
+              "exit 2",
+              "8 PASS / 5 BLOCKED / 1 FAIL",
+              "15 blockers",
+              "0 PASS / 12 PENDING",
+              "v2.1",
+              "144/144",
+              "109/109",
+              "bundle-uniform720-v2",
+              "ps4-fake-pkg-v2.0",
+              "82",
+              "p16",
+              "p20",
+              "p28",
+              "20ad5406",
+              "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866",
+              "796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c",
+              "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+              "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304"
+            ]
+          },
+          "id": "I3-addendum-required-facts",
+          "passed": false
+        },
+        {
+          "detail": {
+            "mentions_zero_pass": true,
+            "non_pending_rows": [],
+            "numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "row_count": 12,
+            "statuses": [
+              "PENDING"
+            ]
+          },
+          "id": "I4-signoff-12-gates-pending",
+          "passed": true
+        },
+        {
+          "detail": "verdict BLOCKED/exit 2, 8 PASS / 5 BLOCKED / 1 FAIL, 15 blockers, 12/12 PENDING",
+          "id": "I5-final-verdict-consistency",
+          "passed": true
+        }
+      ],
+      "invariants_passed": false,
+      "label": "baseline",
+      "stale_findings": [
+        {
+          "excerpt": "> **Truthful status snapshot: 2026-12-30T13:52Z**, `origin/main` at",
+          "file": "README.md",
+          "line": 10,
+          "match": "snapshot: 2026-12-30T13:52Z",
+          "rule": "S05-stale-snapshot-1352z",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| `origin/main` | Contains the wave 1-4 prototype/tooling and 139 task reports. **No wave-5 task has been merged to `main`; no `reports/tasks/p*.md` exists on `main`.** |",
+          "file": "README.md",
+          "line": 26,
+          "match": "139 task reports",
+          "rule": "S08-stale-main-claim",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| Board | 232 tasks: 215 done (141 waves 1-4 + **74 wave-5 p-task branches**), 17 claimed (11 wave-5 p tasks + `tam01`-`tam06`), 0 open. A done task means its branch passed the board gate, **not** that it is merged, i...",
+          "file": "README.md",
+          "line": 27,
+          "match": "74 wave-5",
+          "rule": "S04-stale-counts",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| Wave-5 branches | 74 done `p*` tasks exist as origin task branches with reports (`reports/tasks/pXX.md` on each branch). Claimed tasks with pushed owner branches: `p16` (`agent-60/p16`, not done, no task report), `p...",
+          "file": "README.md",
+          "line": 28,
+          "match": "p31` (`agent-7/p31`, pushed blocked hardware-validation report `reports/tasks/p31.md`, still claimed/not done",
+          "rule": "S03-final-task-claimed",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| Wave-5 branches | 74 done `p*` tasks exist as origin task branches with reports (`reports/tasks/pXX.md` on each branch). Claimed tasks with pushed owner branches: `p16` (`agent-60/p16`, not done, no task report), `p...",
+          "file": "README.md",
+          "line": 28,
+          "match": "74 done",
+          "rule": "S04-stale-counts",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| Not delivered | No wave-5 runtime wired into the PS4 entry (`p28`), no v2 bundle or PKG release (`p30`), no successful hardware run (`p31` has only a blocked attempt: no console reachable, 0 PASS / 12 PENDING), no c...",
+          "file": "README.md",
+          "line": 30,
+          "match": "no v2 bundle",
+          "rule": "S01-no-v2-release",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| Published releases | Historical only: `originals` (original UE5 core), `bundle-uniform720-v1` (historical converted bundle), `ps4-fake-pkg-v1.0` (historical unsigned fake PKG whose packaged ELF is the old clean-room...",
+          "file": "README.md",
+          "line": 31,
+          "match": "No `bundle-uniform720-v2",
+          "rule": "S01-no-v2-release",
+          "severity": "high"
+        },
+        {
+          "excerpt": "- `analysis/release/wave5_branch_inventory.json` - machine-readable snapshot of the 74 done wave-5 branch heads and reports.",
+          "file": "README.md",
+          "line": 145,
+          "match": "74 done",
+          "rule": "S04-stale-counts",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "**Snapshot:** 2026-12-30T13:52Z, based on `origin/main` at",
+          "file": "docs/project_status.md",
+          "line": 3,
+          "match": "Snapshot:** 2026-12-30T13:52Z",
+          "rule": "S05-stale-snapshot-1352z",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "(74 done branch heads + reports + 11 claimed tasks) and",
+          "file": "docs/project_status.md",
+          "line": 21,
+          "match": "74 done",
+          "rule": "S04-stale-counts",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "At 2026-12-30T13:52Z:",
+          "file": "docs/project_status.md",
+          "line": 32,
+          "match": "At 2026-12-30T13:52Z",
+          "rule": "S05-stale-snapshot-1352z",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| Is the wave-5 real port integrated on `main`? | **NO.** `origin/main` (`b4cdd43c...`) still contains the wave 1-4 prototype plus tooling. It has **139 task reports and zero `reports/tasks/p*.md`**. All 74 board-done...",
+          "file": "docs/project_status.md",
+          "line": 36,
+          "match": "74 board-done",
+          "rule": "S04-stale-counts",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| Is the wave-5 real port integrated on `main`? | **NO.** `origin/main` (`b4cdd43c...`) still contains the wave 1-4 prototype plus tooling. It has **139 task reports and zero `reports/tasks/p*.md`**. All 74 board-done...",
+          "file": "docs/project_status.md",
+          "line": 36,
+          "match": "139 task reports and zero `reports/tasks/p",
+          "rule": "S08-stale-main-claim",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| Is the wave-5 runtime playable on PS4? | **NO / NOT DEMONSTRATED.** No wave-5 runtime is wired into the PS4 entry (`p28`, claimed, no pushed branch), no wave-5 release exists (`p30`, claimed, no pushed branch), and ...",
+          "file": "docs/project_status.md",
+          "line": 37,
+          "match": "no wave-5 release exists",
+          "rule": "S01-no-v2-release",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| Is the wave-5 runtime playable on PS4? | **NO / NOT DEMONSTRATED.** No wave-5 runtime is wired into the PS4 entry (`p28`, claimed, no pushed branch), no wave-5 release exists (`p30`, claimed, no pushed branch), and ...",
+          "file": "docs/project_status.md",
+          "line": 37,
+          "match": "p30`, claimed, no pushed branch",
+          "rule": "S03-final-task-claimed",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| Is the wave-5 runtime playable on PS4? | **NO / NOT DEMONSTRATED.** No wave-5 runtime is wired into the PS4 entry (`p28`, claimed, no pushed branch), no wave-5 release exists (`p30`, claimed, no pushed branch), and ...",
+          "file": "docs/project_status.md",
+          "line": 37,
+          "match": "no pushed branch",
+          "rule": "S06-no-pushed-branch",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| Is the wave-5 runtime playable on PS4? | **NO / NOT DEMONSTRATED.** No wave-5 runtime is wired into the PS4 entry (`p28`, claimed, no pushed branch), no wave-5 release exists (`p30`, claimed, no pushed branch), and ...",
+          "file": "docs/project_status.md",
+          "line": 37,
+          "match": "p28`, claimed, no pushed branch), no wave-5 release exists (`p30`, claimed, no pushed",
+          "rule": "S07-p28-pre-push",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| Has a final wave-5 release been published? | **NO.** GitHub Releases has only `originals`, `bundle-uniform720-v1`, `ps4-fake-pkg-v1.0`, and internal `agent-state`. **No `bundle-uniform720-v2` or `ps4-fake-pkg-v2.0` ...",
+          "file": "docs/project_status.md",
+          "line": 39,
+          "match": "No `bundle-uniform720-v2",
+          "rule": "S01-no-v2-release",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| Is the final release complete? | **NO - BLOCKED.** p16, p20, p28, p29, p30, p31, p32, p34, p36, p85 and this docs task p33 were claimed/in progress at snapshot; `p31`'s pushed branch is a blocked attempt (no console...",
+          "file": "docs/project_status.md",
+          "line": 41,
+          "match": "p29, p30, p31, p32, p34, p36, p85 and this docs task p33 were claimed",
+          "rule": "S03-final-task-claimed",
+          "severity": "high"
+        },
+        {
+          "excerpt": "- **139 task reports** under `reports/tasks/` (all wave 1-4); **zero**",
+          "file": "docs/project_status.md",
+          "line": 95,
+          "match": "139 task reports",
+          "rule": "S08-stale-main-claim",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "`p31` has a blocked-attempt report and remains claimed/not done on the board.",
+          "file": "docs/project_status.md",
+          "line": 123,
+          "match": "p31` has a blocked-attempt report and remains claimed/not done",
+          "rule": "S03-final-task-claimed",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| p20 | Full host playthrough parity vs goldens | 44 | 10 | - | No pushed owner branch |",
+          "file": "docs/project_status.md",
+          "line": 128,
+          "match": "No pushed owner branch",
+          "rule": "S06-no-pushed-branch",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| p28 | Wire real runtime into PS4 entry (replace service shell) | 13 | 10 | - | No pushed owner branch |",
+          "file": "docs/project_status.md",
+          "line": 129,
+          "match": "No pushed owner branch",
+          "rule": "S06-no-pushed-branch",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| p28 | Wire real runtime into PS4 entry (replace service shell) | 13 | 10 | - | No pushed owner branch |",
+          "file": "docs/project_status.md",
+          "line": 129,
+          "match": "p28 | Wire real runtime into PS4 entry (replace service shell) | 13 | 10 | - | No pushed",
+          "rule": "S07-p28-pre-push",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| p29 | Device markers + telemetry + 12-gate signoff evaluator wiring | 18 | 10 | - | No pushed owner branch |",
+          "file": "docs/project_status.md",
+          "line": 130,
+          "match": "p29 | Device markers + telemetry + 12-gate signoff evaluator wiring | 18 | 10 | - | No pushed owner branch",
+          "rule": "S03-final-task-claimed",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| p29 | Device markers + telemetry + 12-gate signoff evaluator wiring | 18 | 10 | - | No pushed owner branch |",
+          "file": "docs/project_status.md",
+          "line": 130,
+          "match": "No pushed owner branch",
+          "rule": "S06-no-pushed-branch",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| p30 | Rebuild real bundle + full-mode fake PKG v2 + split release | 4 | 0 | - | No pushed owner branch; no v2 release |",
+          "file": "docs/project_status.md",
+          "line": 131,
+          "match": "no v2 release",
+          "rule": "S01-no-v2-release",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| p30 | Rebuild real bundle + full-mode fake PKG v2 + split release | 4 | 0 | - | No pushed owner branch; no v2 release |",
+          "file": "docs/project_status.md",
+          "line": 131,
+          "match": "p30 | Rebuild real bundle + full-mode fake PKG v2 + split release | 4 | 0 | - | No pushed owner branch",
+          "rule": "S03-final-task-claimed",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| p30 | Rebuild real bundle + full-mode fake PKG v2 + split release | 4 | 0 | - | No pushed owner branch; no v2 release |",
+          "file": "docs/project_status.md",
+          "line": 131,
+          "match": "No pushed owner branch",
+          "rule": "S06-no-pushed-branch",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| p31 | PS4 hardware validation run (GoldHEN; evidence archive) | 7 | 0 | `agent-7/p31` @ `58e74e593261ee232b434716f025b18799656b57` | Claimed/not done; pushed blocked report `reports/tasks/p31.md` (19,262 B, SHA-256 ...",
+          "file": "docs/project_status.md",
+          "line": 132,
+          "match": "p31` @ `58e74e593261ee232b434716f025b18799656b57` | Claimed/not done",
+          "rule": "S03-final-task-claimed",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| p32 | Independent parity + no-placeholder audit (q08 successor) | 51 | 0 | - | No pushed owner branch/report |",
+          "file": "docs/project_status.md",
+          "line": 133,
+          "match": "p32 | Independent parity + no-placeholder audit (q08 successor) | 51 | 0 | - | No pushed owner branch",
+          "rule": "S03-final-task-claimed",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| p32 | Independent parity + no-placeholder audit (q08 successor) | 51 | 0 | - | No pushed owner branch/report |",
+          "file": "docs/project_status.md",
+          "line": 133,
+          "match": "No pushed owner branch",
+          "rule": "S06-no-pushed-branch",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| p34 | PS4 performance/memory tuning | 5 | 10 | - | No pushed owner branch; hardware budgets unmeasured |",
+          "file": "docs/project_status.md",
+          "line": 135,
+          "match": "p34 | PS4 performance/memory tuning | 5 | 10 | - | No pushed owner branch",
+          "rule": "S03-final-task-claimed",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| p34 | PS4 performance/memory tuning | 5 | 10 | - | No pushed owner branch; hardware budgets unmeasured |",
+          "file": "docs/project_status.md",
+          "line": 135,
+          "match": "No pushed owner branch",
+          "rule": "S06-no-pushed-branch",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| p36 | Hardware bugfix follow-up wave | 54 | 0 | - | No pushed owner branch; depends on hardware findings |",
+          "file": "docs/project_status.md",
+          "line": 136,
+          "match": "p36 | Hardware bugfix follow-up wave | 54 | 0 | - | No pushed owner branch",
+          "rule": "S03-final-task-claimed",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| p36 | Hardware bugfix follow-up wave | 54 | 0 | - | No pushed owner branch; depends on hardware findings |",
+          "file": "docs/project_status.md",
+          "line": 136,
+          "match": "No pushed owner branch",
+          "rule": "S06-no-pushed-branch",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| p85 | Final wave-5 release gate/signoff verifier | 2 | 0 | - | No pushed owner branch; no final signoff |",
+          "file": "docs/project_status.md",
+          "line": 137,
+          "match": "p85 | Final wave-5 release gate/signoff verifier | 2 | 0 | - | No pushed owner branch",
+          "rule": "S03-final-task-claimed",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| p85 | Final wave-5 release gate/signoff verifier | 2 | 0 | - | No pushed owner branch; no final signoff |",
+          "file": "docs/project_status.md",
+          "line": 137,
+          "match": "No pushed owner branch",
+          "rule": "S06-no-pushed-branch",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "All 74 done `p*` tasks have an origin branch and a `reports/tasks/pXX.md` at its",
+          "file": "docs/project_status.md",
+          "line": 141,
+          "match": "74 done",
+          "rule": "S04-stale-counts",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "passed. **No v2 release was built or published.**",
+          "file": "docs/project_status.md",
+          "line": 311,
+          "match": "No v2 release",
+          "rule": "S01-no-v2-release",
+          "severity": "high"
+        },
+        {
+          "excerpt": "passed. **No v2 release was built or published.**",
+          "file": "docs/project_status.md",
+          "line": 311,
+          "match": "No v2 release was built or published",
+          "rule": "S02-not-published",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| `bundle-uniform720-v2` | - | - | - | **NOT PUBLISHED** (planned name from p30/p84; no tag/assets) |",
+          "file": "docs/project_status.md",
+          "line": 379,
+          "match": "**NOT PUBLISHED**",
+          "rule": "S02-not-published",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| `ps4-fake-pkg-v2.0` (or equivalent) | - | - | - | **NOT PUBLISHED** (planned name only; no tag/assets/PKG/part count) |",
+          "file": "docs/project_status.md",
+          "line": 380,
+          "match": "**NOT PUBLISHED**",
+          "rule": "S02-not-published",
+          "severity": "high"
+        },
+        {
+          "excerpt": "used as evidence. p85 (final gate) has not delivered an owner branch. Never",
+          "file": "docs/project_status.md",
+          "line": 395,
+          "match": "p85 (final gate) has not delivered",
+          "rule": "S03-final-task-claimed",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| `python tools\\ci\\validate_repo.py --quick` (final tree incl. p33 report) | `markdown-reports`: 139 task reports + 1 helper report passed; `Summary: 23 passed, 2 failed, 10 skipped (35 checks, 187.0 s)` - both failur...",
+          "file": "docs/project_status.md",
+          "line": 410,
+          "match": "139 task reports",
+          "rule": "S08-stale-main-claim",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| GitHub Releases API query via `PROJECT_TOKEN` at 2026-12-30T13:51:50Z (token not persisted/logged) | 4 releases observed (`originals`, `bundle-uniform720-v1`, `ps4-fake-pkg-v1.0`, `agent-state` 617 assets); no v2 re...",
+          "file": "docs/project_status.md",
+          "line": 411,
+          "match": "no v2 release",
+          "rule": "S01-no-v2-release",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| `python bin\\fleet-board.py list --json` + `git ls-remote --heads origin` + `git show` report check at 2026-12-30T13:51Z | 232 tasks (215 done / 17 claimed / 0 open); 74 done p-task branches all present with reports;...",
+          "file": "docs/project_status.md",
+          "line": 412,
+          "match": "17 claimed",
+          "rule": "S04-stale-counts",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| Full host playthrough parity not delivered | `p20` (agent-44, claimed 10%, no pushed branch) | Wire p15-p19 into full host flow, ingest real original captures (p02/p49/p50) into p14 (currently 0 original, 6 syntheti...",
+          "file": "docs/project_status.md",
+          "line": 430,
+          "match": "no pushed branch",
+          "rule": "S06-no-pushed-branch",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| Real runtime not wired into PS4 entry | `p28` (agent-13, claimed 10%, no pushed branch) | Replace `src/ps4_app` service shell/black frames with wave-5 boot/UI/gameplay/renderer/audio/video runtime. |",
+          "file": "docs/project_status.md",
+          "line": 431,
+          "match": "no pushed branch",
+          "rule": "S06-no-pushed-branch",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| Real runtime not wired into PS4 entry | `p28` (agent-13, claimed 10%, no pushed branch) | Replace `src/ps4_app` service shell/black frames with wave-5 boot/UI/gameplay/renderer/audio/video runtime. |",
+          "file": "docs/project_status.md",
+          "line": 431,
+          "match": "p28` (agent-13, claimed 10%, no pushed",
+          "rule": "S07-p28-pre-push",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| Device markers/telemetry/fatal path stale or missing | `p29` (agent-18, claimed 10%, no pushed branch) | Consume p82 contract: fix namespaces, add `saves`/`console_commands` emitters, schedule memory snapshots, add ...",
+          "file": "docs/project_status.md",
+          "line": 432,
+          "match": "p29` (agent-18, claimed 10%, no pushed branch",
+          "rule": "S03-final-task-claimed",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| Device markers/telemetry/fatal path stale or missing | `p29` (agent-18, claimed 10%, no pushed branch) | Consume p82 contract: fix namespaces, add `saves`/`console_commands` emitters, schedule memory snapshots, add ...",
+          "file": "docs/project_status.md",
+          "line": 432,
+          "match": "no pushed branch",
+          "rule": "S06-no-pushed-branch",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| No v2 bundle/PKG/split release | `p30` (agent-4, claimed 0%, no pushed branch) | On cache VM run p84 plan commands + p66 packaging (section 3.3 and RELEASE_NOTES 2.3); verify determinism, `pkg_validate` 28/0, `pkg_e...",
+          "file": "docs/project_status.md",
+          "line": 433,
+          "match": "No v2 bundle",
+          "rule": "S01-no-v2-release",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| No v2 bundle/PKG/split release | `p30` (agent-4, claimed 0%, no pushed branch) | On cache VM run p84 plan commands + p66 packaging (section 3.3 and RELEASE_NOTES 2.3); verify determinism, `pkg_validate` 28/0, `pkg_e...",
+          "file": "docs/project_status.md",
+          "line": 433,
+          "match": "p30` (agent-4, claimed 0%, no pushed branch",
+          "rule": "S03-final-task-claimed",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| No v2 bundle/PKG/split release | `p30` (agent-4, claimed 0%, no pushed branch) | On cache VM run p84 plan commands + p66 packaging (section 3.3 and RELEASE_NOTES 2.3); verify determinism, `pkg_validate` 28/0, `pkg_e...",
+          "file": "docs/project_status.md",
+          "line": 433,
+          "match": "no pushed branch",
+          "rule": "S06-no-pushed-branch",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| No PS4 hardware validation | `p31` (agent-7, claimed, branch `agent-7/p31` @ `58e74e59...` with blocked report; 0 PASS / 12 PENDING / 0 FAIL) - requires a physical GoldHEN PS4 | Pushed branch contains the reachabili...",
+          "file": "docs/project_status.md",
+          "line": 434,
+          "match": "p31` (agent-7, claimed",
+          "rule": "S03-final-task-claimed",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| No independent wave-5 audit | `p32` (agent-51, claimed 0%, no pushed branch) | Independent parity + no-placeholder audit; no q08 successor register exists yet. |",
+          "file": "docs/project_status.md",
+          "line": 435,
+          "match": "p32` (agent-51, claimed 0%, no pushed branch",
+          "rule": "S03-final-task-claimed",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| No independent wave-5 audit | `p32` (agent-51, claimed 0%, no pushed branch) | Independent parity + no-placeholder audit; no q08 successor register exists yet. |",
+          "file": "docs/project_status.md",
+          "line": 435,
+          "match": "no pushed branch",
+          "rule": "S06-no-pushed-branch",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| Performance/memory not tuned or measured on console | `p34` (agent-5, claimed 10%, no pushed branch) | p81 host harness has 3/18 software-render budget failures; hardware budgets unmeasured. |",
+          "file": "docs/project_status.md",
+          "line": 436,
+          "match": "p34` (agent-5, claimed 10%, no pushed branch",
+          "rule": "S03-final-task-claimed",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| Performance/memory not tuned or measured on console | `p34` (agent-5, claimed 10%, no pushed branch) | p81 host harness has 3/18 software-render budget failures; hardware budgets unmeasured. |",
+          "file": "docs/project_status.md",
+          "line": 436,
+          "match": "no pushed branch",
+          "rule": "S06-no-pushed-branch",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| Hardware bugfixes and final gate not done | `p36` (agent-54, 0%), `p85` (agent-2, 0%), no pushed owner branches | Run after hardware evidence; `p85` must sign off with all gates truthful. |",
+          "file": "docs/project_status.md",
+          "line": 437,
+          "match": "no pushed owner branch",
+          "rule": "S06-no-pushed-branch",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "**Snapshot:** 2026-12-30T13:52Z, `origin/main` at",
+          "file": "docs/RELEASE_NOTES.md",
+          "line": 3,
+          "match": "Snapshot:** 2026-12-30T13:52Z",
+          "rule": "S05-stale-snapshot-1352z",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "## 0. Bottom line: no wave-5 final release exists yet",
+          "file": "docs/RELEASE_NOTES.md",
+          "line": 11,
+          "match": "no wave-5 final release exists",
+          "rule": "S01-no-v2-release",
+          "severity": "high"
+        },
+        {
+          "excerpt": "fleet-checkpoint release `agent-state`. **There is no `bundle-uniform720-v2`",
+          "file": "docs/RELEASE_NOTES.md",
+          "line": 15,
+          "match": "There is no `bundle-uniform720-v2",
+          "rule": "S01-no-v2-release",
+          "severity": "high"
+        },
+        {
+          "excerpt": "and no `ps4-fake-pkg-v2.0` (or equivalent wave-5 final release).** No v2",
+          "file": "docs/RELEASE_NOTES.md",
+          "line": 16,
+          "match": "no `ps4-fake-pkg-v2.0",
+          "rule": "S01-no-v2-release",
+          "severity": "high"
+        },
+        {
+          "excerpt": "- Wave-5 tasks are branch-only at snapshot (74 done `p*` task branches, none",
+          "file": "docs/RELEASE_NOTES.md",
+          "line": 28,
+          "match": "74 done",
+          "rule": "S04-stale-counts",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "## 2. Wave-5 final release: NOT PUBLISHED",
+          "file": "docs/RELEASE_NOTES.md",
+          "line": 133,
+          "match": "Wave-5 final release: NOT PUBLISHED",
+          "rule": "S02-not-published",
+          "severity": "high"
+        },
+        {
+          "excerpt": "The planned wave-5 release is owned by `p30` (claimed by agent-4 at snapshot;",
+          "file": "docs/RELEASE_NOTES.md",
+          "line": 135,
+          "match": "p30` (claimed",
+          "rule": "S03-final-task-claimed",
+          "severity": "high"
+        },
+        {
+          "excerpt": "no owner branch pushed on origin) and depends on `p28` (PS4 entry wiring) and",
+          "file": "docs/RELEASE_NOTES.md",
+          "line": 136,
+          "match": "no owner branch pushed",
+          "rule": "S06-no-pushed-branch",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "`p29` (markers/telemetry wiring), both also claimed with no pushed owner branch",
+          "file": "docs/RELEASE_NOTES.md",
+          "line": 137,
+          "match": "p29` (markers/telemetry wiring), both also claimed with no pushed owner branch",
+          "rule": "S03-final-task-claimed",
+          "severity": "high"
+        },
+        {
+          "excerpt": "`p29` (markers/telemetry wiring), both also claimed with no pushed owner branch",
+          "file": "docs/RELEASE_NOTES.md",
+          "line": 137,
+          "match": "no pushed owner branch",
+          "rule": "S06-no-pushed-branch",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "`ps4-fake-pkg-v2.0` are planning names only; **no such tag, asset, size, hash,",
+          "file": "docs/RELEASE_NOTES.md",
+          "line": 140,
+          "match": "no such tag, asset, size, hash",
+          "rule": "S01-no-v2-release",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| p20 | agent-44 | Claimed, progress 10; no pushed owner branch | Full host playthrough parity without placeholders must consume p15/p16/p17/p18/p19; p18 branch itself reports PS4/console PENDING and pipeline parity r...",
+          "file": "docs/RELEASE_NOTES.md",
+          "line": 286,
+          "match": "no pushed owner branch",
+          "rule": "S06-no-pushed-branch",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| p28 | agent-13 | Claimed, progress 10; no pushed owner branch | Wire real runtime into PS4 entry replacing service shell; no wave-5 entry ELF/PKG exists. |",
+          "file": "docs/RELEASE_NOTES.md",
+          "line": 287,
+          "match": "no pushed owner branch",
+          "rule": "S06-no-pushed-branch",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| p28 | agent-13 | Claimed, progress 10; no pushed owner branch | Wire real runtime into PS4 entry replacing service shell; no wave-5 entry ELF/PKG exists. |",
+          "file": "docs/RELEASE_NOTES.md",
+          "line": 287,
+          "match": "p28 | agent-13 | Claimed, progress 10; no pushed",
+          "rule": "S07-p28-pre-push",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| p29 | agent-18 | Claimed, progress 10; no pushed owner branch | Wire device markers/telemetry/evaluator to wave-5 real ELF; p82 contract documents stale wave-4 marker namespaces/missing emitters. |",
+          "file": "docs/RELEASE_NOTES.md",
+          "line": 288,
+          "match": "p29 | agent-18 | Claimed, progress 10; no pushed owner branch",
+          "rule": "S03-final-task-claimed",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| p29 | agent-18 | Claimed, progress 10; no pushed owner branch | Wire device markers/telemetry/evaluator to wave-5 real ELF; p82 contract documents stale wave-4 marker namespaces/missing emitters. |",
+          "file": "docs/RELEASE_NOTES.md",
+          "line": 288,
+          "match": "no pushed owner branch",
+          "rule": "S06-no-pushed-branch",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| p30 | agent-4 | Claimed, progress 0; no pushed owner branch | Build validated real bundle v2 + full-mode PKG v2 + split release and publish exact hashes; depends on p28/p29. |",
+          "file": "docs/RELEASE_NOTES.md",
+          "line": 289,
+          "match": "p30 | agent-4 | Claimed, progress 0; no pushed owner branch",
+          "rule": "S03-final-task-claimed",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| p30 | agent-4 | Claimed, progress 0; no pushed owner branch | Build validated real bundle v2 + full-mode PKG v2 + split release and publish exact hashes; depends on p28/p29. |",
+          "file": "docs/RELEASE_NOTES.md",
+          "line": 289,
+          "match": "no pushed owner branch",
+          "rule": "S06-no-pushed-branch",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| p31 | agent-7 | Claimed, progress 0; owner branch `agent-7/p31` at `58e74e59...` with blocked report (`reports/tasks/p31.md`, 19,262 B, SHA-256 `0fdf631c...`) | PS4 hardware validation attempt on GoldHEN console: **...",
+          "file": "docs/RELEASE_NOTES.md",
+          "line": 290,
+          "match": "p31 | agent-7 | Claimed",
+          "rule": "S03-final-task-claimed",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| p32 | agent-51 | Claimed, progress 0; no pushed owner branch | Independent parity + no-placeholder audit (q08 successor) has not delivered a register; `docs/RELEASE_GAPS.md` is the historical q08 wave-4 audit only. |",
+          "file": "docs/RELEASE_NOTES.md",
+          "line": 291,
+          "match": "p32 | agent-51 | Claimed, progress 0; no pushed owner branch",
+          "rule": "S03-final-task-claimed",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| p32 | agent-51 | Claimed, progress 0; no pushed owner branch | Independent parity + no-placeholder audit (q08 successor) has not delivered a register; `docs/RELEASE_GAPS.md` is the historical q08 wave-4 audit only. |",
+          "file": "docs/RELEASE_NOTES.md",
+          "line": 291,
+          "match": "no pushed owner branch",
+          "rule": "S06-no-pushed-branch",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| p34 | agent-5 | Claimed, progress 10; no pushed owner branch | PS4 performance/memory tuning; p81 harness exists branch-only and has 3/18 host software-renderer budget failures; console budgets unmeasured. |",
+          "file": "docs/RELEASE_NOTES.md",
+          "line": 292,
+          "match": "p34 | agent-5 | Claimed, progress 10; no pushed owner branch",
+          "rule": "S03-final-task-claimed",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| p34 | agent-5 | Claimed, progress 10; no pushed owner branch | PS4 performance/memory tuning; p81 harness exists branch-only and has 3/18 host software-renderer budget failures; console budgets unmeasured. |",
+          "file": "docs/RELEASE_NOTES.md",
+          "line": 292,
+          "match": "no pushed owner branch",
+          "rule": "S06-no-pushed-branch",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| p36 | agent-54 | Claimed, progress 0; no pushed owner branch | Hardware bugfix follow-up wave; depends on p31 hardware findings. |",
+          "file": "docs/RELEASE_NOTES.md",
+          "line": 293,
+          "match": "p36 | agent-54 | Claimed, progress 0; no pushed owner branch",
+          "rule": "S03-final-task-claimed",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| p36 | agent-54 | Claimed, progress 0; no pushed owner branch | Hardware bugfix follow-up wave; depends on p31 hardware findings. |",
+          "file": "docs/RELEASE_NOTES.md",
+          "line": 293,
+          "match": "no pushed owner branch",
+          "rule": "S06-no-pushed-branch",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| p85 | agent-2 | Claimed, progress 0; no pushed owner branch | Final wave-5 release gate/signoff verifier; no hardware => hardware gates must stay PENDING, never faked. |",
+          "file": "docs/RELEASE_NOTES.md",
+          "line": 294,
+          "match": "p85 | agent-2 | Claimed, progress 0; no pushed owner branch",
+          "rule": "S03-final-task-claimed",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| p85 | agent-2 | Claimed, progress 0; no pushed owner branch | Final wave-5 release gate/signoff verifier; no hardware => hardware gates must stay PENDING, never faked. |",
+          "file": "docs/RELEASE_NOTES.md",
+          "line": 294,
+          "match": "no pushed owner branch",
+          "rule": "S06-no-pushed-branch",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "Date: 2026-12-29 (plan); reconciled 2026-12-30T13:52Z against `origin/main`",
+          "file": "docs/ps4/real_port_plan.md",
+          "line": 3,
+          "match": "reconciled 2026-12-30T13:52Z",
+          "rule": "S05-stale-snapshot-1352z",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "Status: ACTIVE \u2014 **wave-5 final release NOT COMPLETE**: 74 board-done wave-5",
+          "file": "docs/ps4/real_port_plan.md",
+          "line": 5,
+          "match": "74 board-done",
+          "rule": "S04-stale-counts",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "tasks are branch-only/unmerged, 11 tasks are still claimed, no v2 bundle/PKG is",
+          "file": "docs/ps4/real_port_plan.md",
+          "line": 6,
+          "match": "no v2 bundle",
+          "rule": "S01-no-v2-release",
+          "severity": "high"
+        },
+        {
+          "excerpt": "tasks are branch-only/unmerged, 11 tasks are still claimed, no v2 bundle/PKG is",
+          "file": "docs/ps4/real_port_plan.md",
+          "line": 6,
+          "match": "11 tasks are still claimed",
+          "rule": "S04-stale-counts",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "## 0. Reconciliation snapshot (2026-12-30T13:52Z)",
+          "file": "docs/ps4/real_port_plan.md",
+          "line": 14,
+          "match": "snapshot (2026-12-30T13:52Z",
+          "rule": "S05-stale-snapshot-1352z",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "- `origin/main` has **no wave-5 work merged**: 139 task reports and zero",
+          "file": "docs/ps4/real_port_plan.md",
+          "line": 16,
+          "match": "139 task reports",
+          "rule": "S08-stale-main-claim",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "- Board: 232 tasks = 215 done (141 wave 1-4 + **74 wave-5 p-task branches**) +",
+          "file": "docs/ps4/real_port_plan.md",
+          "line": 18,
+          "match": "74 wave-5",
+          "rule": "S04-stale-counts",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "17 claimed (**11 wave-5 p tasks** + 6 separate `tam*` tasks) + 0 open. A",
+          "file": "docs/ps4/real_port_plan.md",
+          "line": 19,
+          "match": "17 claimed",
+          "rule": "S04-stale-counts",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "- All 74 done p-task branches contain their `reports/tasks/pXX.md`; branch",
+          "file": "docs/ps4/real_port_plan.md",
+          "line": 22,
+          "match": "74 done",
+          "rule": "S04-stale-counts",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "`agent-state`. **No `bundle-uniform720-v2` or `ps4-fake-pkg-v2.0` exists.**",
+          "file": "docs/ps4/real_port_plan.md",
+          "line": 31,
+          "match": "No `bundle-uniform720-v2",
+          "rule": "S01-no-v2-release",
+          "severity": "high"
+        },
+        {
+          "excerpt": "### 2b. Current status by task (snapshot 2026-12-30T13:52Z)",
+          "file": "docs/ps4/real_port_plan.md",
+          "line": 192,
+          "match": "snapshot 2026-12-30T13:52Z",
+          "rule": "S05-stale-snapshot-1352z",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "- **74 done as origin task branches only (not merged):** `p01`-`p15`,",
+          "file": "docs/ps4/real_port_plan.md",
+          "line": 197,
+          "match": "74 done",
+          "rule": "S04-stale-counts",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "- **11 still claimed:** `p16` (owner 60, progress 86, branch `agent-60/p16` @",
+          "file": "docs/ps4/real_port_plan.md",
+          "line": 199,
+          "match": "11 still claimed",
+          "rule": "S04-stale-counts",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "truthful snapshot while p32 is still absent/claimed; p32's independent audit",
+          "file": "docs/ps4/real_port_plan.md",
+          "line": 208,
+          "match": "p32 is still absent/claimed",
+          "rule": "S03-final-task-claimed",
+          "severity": "high"
+        },
+        {
+          "excerpt": "tuning (`p34`), bugfixes (`p36`) and final gate (`p85`) are not delivered.",
+          "file": "docs/ps4/real_port_plan.md",
+          "line": 259,
+          "match": "p34`), bugfixes (`p36`) and final gate (`p85`) are not delivered",
+          "rule": "S03-final-task-claimed",
+          "severity": "high"
+        },
+        {
+          "excerpt": "- As of the 2026-12-30 snapshot, `p01`-`p85` are on the board: 74 done as",
+          "file": "docs/ps4/real_port_plan.md",
+          "line": 295,
+          "match": "74 done",
+          "rule": "S04-stale-counts",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "Status at 2026-12-30T13:52Z; none of these is presently satisfied as a final",
+          "file": "docs/ps4/real_port_plan.md",
+          "line": 304,
+          "match": "at 2026-12-30T13:52Z",
+          "rule": "S05-stale-snapshot-1352z",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| 2 | Golden trace parity PASS for boot/title/menu/bar round/search/result/save | **NOT MET** | p14 branch has 6 synthetic unit vectors, **0 original captures ingested**; `--require-original` fails. p20 claimed, no pu...",
+          "file": "docs/ps4/real_port_plan.md",
+          "line": 310,
+          "match": "no pushed branch",
+          "rule": "S06-no-pushed-branch",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| 3 | Host full playthrough without placeholders; real UI screenshots match original | **NOT MET** | p18 host flow renders 28 scenarios clean, but p02 parity is 0/15 full-frame PASS, 2/15 UI-only `UI_NEAR_MATCH`, 13/1...",
+          "file": "docs/ps4/real_port_plan.md",
+          "line": 311,
+          "match": "no pushed branch",
+          "rule": "S06-no-pushed-branch",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| 4 | PS4 GNM build produces `.sb` + ELF + full PKG; no default-off GNM path | **PARTIAL / BRANCH-ONLY** | p21 built PSBC, 5 valid `.sb`, GNM-ON ELFs/PKGs and runtime ELF on branch; p67 built 37 `.sb`; no hardware run...",
+          "file": "docs/ps4/real_port_plan.md",
+          "line": 312,
+          "match": "no pushed branch",
+          "rule": "S06-no-pushed-branch",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| 4 | PS4 GNM build produces `.sb` + ELF + full PKG; no default-off GNM path | **PARTIAL / BRANCH-ONLY** | p21 built PSBC, 5 valid `.sb`, GNM-ON ELFs/PKGs and runtime ELF on branch; p67 built 37 `.sb`; no hardware run...",
+          "file": "docs/ps4/real_port_plan.md",
+          "line": 312,
+          "match": "p28` real PS4 entry wiring is claimed with no pushed",
+          "rule": "S07-p28-pre-push",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| 5 | Updated full-mode fake PKG published (split <2 GiB) with verified reference bundle + join hashes | **NOT MET** | No v2 bundle/PKG release exists. p84 has a plan-only projection (2,681 entries, anchored 2,563,189...",
+          "file": "docs/ps4/real_port_plan.md",
+          "line": 313,
+          "match": "No v2 bundle",
+          "rule": "S01-no-v2-release",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| 5 | Updated full-mode fake PKG published (split <2 GiB) with verified reference bundle + join hashes | **NOT MET** | No v2 bundle/PKG release exists. p84 has a plan-only projection (2,681 entries, anchored 2,563,189...",
+          "file": "docs/ps4/real_port_plan.md",
+          "line": 313,
+          "match": "p30 claimed, no pushed owner branch",
+          "rule": "S03-final-task-claimed",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| 5 | Updated full-mode fake PKG published (split <2 GiB) with verified reference bundle + join hashes | **NOT MET** | No v2 bundle/PKG release exists. p84 has a plan-only projection (2,681 entries, anchored 2,563,189...",
+          "file": "docs/ps4/real_port_plan.md",
+          "line": 313,
+          "match": "no pushed owner branch",
+          "rule": "S06-no-pushed-branch",
+          "severity": "medium"
+        },
+        {
+          "excerpt": "| 6 | 12/12 hardware sign-off gates PASS on console (or explicit PENDING with documented blocker if no console exists; never faked) | **PENDING: 0/12 PASS** | No physical PS4 console/GoldHEN run; p31 branch pushed a b...",
+          "file": "docs/ps4/real_port_plan.md",
+          "line": 314,
+          "match": "p31 emulator attempts produced no hardware evidence. p85 final gate not delivered",
+          "rule": "S03-final-task-claimed",
+          "severity": "high"
+        },
+        {
+          "excerpt": "disposition is 12/12 hardware gates PENDING, no v2 release, and no claim that",
+          "file": "docs/ps4/real_port_plan.md",
+          "line": 318,
+          "match": "no v2 release",
+          "rule": "S01-no-v2-release",
+          "severity": "high"
+        },
+        {
+          "excerpt": "| `p31` hardware validation | Claimed (agent-7); branch `agent-7/p31` @ `58e74e593261ee232b434716f025b18799656b57` pushed with blocked report `reports/tasks/p31.md` (19,262 B, SHA-256 `0fdf631cfac6f5160a4ccc894a1f146e...",
+          "file": "docs/ps4/release_signoff.md",
+          "line": 63,
+          "match": "p31` hardware validation | Claimed",
+          "rule": "S03-final-task-claimed",
+          "severity": "high"
+        }
+      ],
+      "stale_findings_by_severity": {
+        "high": 51,
+        "medium": 64
+      },
+      "stale_findings_count": 115
+    },
+    "reconciled": {
+      "clean": true,
+      "documents": {
+        "README.md": {
+          "bytes": 10566,
+          "exists": true,
+          "lines": 165,
+          "sha256": "d6037945699439d40aa04e97ababb457d62db5438da711d61d712231202cd604"
+        },
+        "docs/RELEASE_NOTES.md": {
+          "bytes": 12716,
+          "exists": true,
+          "lines": 196,
+          "sha256": "55209d9cd0575f9e4cf57fffd2f4c692dbeb39f017e1fc8abd6f2945a855847f"
+        },
+        "docs/project_status.md": {
+          "bytes": 44995,
+          "exists": true,
+          "lines": 538,
+          "sha256": "088ca83cd566ed211d7e1ed1586a2ada29b5f2ff0d0152bc72b69304b14b4eb2"
+        },
+        "docs/ps4/final_release_gate_status.md": {
+          "bytes": 12204,
+          "exists": true,
+          "lines": 193,
+          "sha256": "50f8af823715c36444d89ca9e85f8eeb8da6ab5161be8e7afec8c0ff6998bb56"
+        },
+        "docs/ps4/real_port_plan.md": {
+          "bytes": 23840,
+          "exists": true,
+          "lines": 353,
+          "sha256": "bc84f5610a5156e90fb28f834f44922b682af2b6f9556d3f8ae73762baf164e6"
+        },
+        "docs/ps4/release_signoff.md": {
+          "bytes": 18722,
+          "exists": true,
+          "lines": 163,
+          "sha256": "2d32966f451b826b61124e7571630aa0843fbc351576afa066cb3ffeb28a5390"
+        }
+      },
+      "expected_unclean": false,
+      "final_verdict_crosscheck": {
+        "blockers": 15,
+        "checked": true,
+        "component_counts": {
+          "BLOCKED": 5,
+          "FAIL": 1,
+          "PASS": 8
+        },
+        "component_ids": {
+          "BLOCKED": [
+            "docs_claims",
+            "p28_runtime",
+            "p30_release",
+            "parity_original",
+            "release_artifacts"
+          ],
+          "FAIL": [
+            "no_placeholder"
+          ],
+          "PASS": [
+            "device_evaluator_machinery",
+            "evidence_integrity",
+            "host_build_tests",
+            "p29_device_markers",
+            "p31_hardware_attempt",
+            "p34_performance",
+            "release_pipeline",
+            "signoff_truth"
+          ]
+        },
+        "components": {
+          "BLOCKED": 5,
+          "FAIL": 1,
+          "PASS": 8
+        },
+        "console_gates": {
+          "fail": 0,
+          "pass": 0,
+          "pending": 12,
+          "rows": 12
+        },
+        "exit_code": 2,
+        "matches_pinned_facts": true,
+        "path": "analysis/release_gate/final_verdict.json",
+        "release_ready": false,
+        "status": "BLOCKED",
+        "verdict_file_sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304"
+      },
+      "invariants": [
+        {
+          "detail": "all audited docs present",
+          "id": "I1-docs-present",
+          "passed": true
+        },
+        {
+          "detail": [
+            {
+              "file": "README.md",
+              "missing": [],
+              "ok": true
+            },
+            {
+              "file": "docs/project_status.md",
+              "missing": [],
+              "ok": true
+            },
+            {
+              "file": "docs/RELEASE_NOTES.md",
+              "missing": [],
+              "ok": true
+            },
+            {
+              "file": "docs/ps4/real_port_plan.md",
+              "missing": [],
+              "ok": true
+            },
+            {
+              "file": "docs/ps4/release_signoff.md",
+              "missing": [],
+              "ok": true
+            }
+          ],
+          "id": "I2-core-doc-required-facts",
+          "passed": true
+        },
+        {
+          "detail": {
+            "file": "docs/ps4/final_release_gate_status.md",
+            "missing": []
+          },
+          "id": "I3-addendum-required-facts",
+          "passed": true
+        },
+        {
+          "detail": {
+            "mentions_zero_pass": true,
+            "non_pending_rows": [],
+            "numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "row_count": 12,
+            "statuses": [
+              "PENDING"
+            ]
+          },
+          "id": "I4-signoff-12-gates-pending",
+          "passed": true
+        },
+        {
+          "detail": "verdict BLOCKED/exit 2, 8 PASS / 5 BLOCKED / 1 FAIL, 15 blockers, 12/12 PENDING",
+          "id": "I5-final-verdict-consistency",
+          "passed": true
+        }
+      ],
+      "invariants_passed": true,
+      "label": "reconciled",
+      "stale_findings": [],
+      "stale_findings_by_severity": {},
+      "stale_findings_count": 0
+    }
+  }
+}
