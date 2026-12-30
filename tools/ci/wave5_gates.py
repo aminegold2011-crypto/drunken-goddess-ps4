@@ -112,6 +112,17 @@ PLACEHOLDER_SCANNER_CANDIDATES: Tuple[str, ...] = (
 )
 PLACEHOLDER_SCANNER_ENV = "DG_WAVE5_PLACEHOLDER_SCANNER"
 PLACEHOLDER_SCANNER_ARGS_ENV = "DG_WAVE5_PLACEHOLDER_SCANNER_ARGS"
+# p77 shipped its scanner as tools/qa/placeholder_scan.py with a committed
+# baseline (analysis/placeholder_scan.json); its gate invocation is
+# `--gate --strict-stale --baseline analysis/placeholder_scan.json`.
+P77_SCANNER_REL = "tools/qa/placeholder_scan.py"
+P77_BASELINE_REL = "analysis/placeholder_scan.json"
+P77_GATE_ARGS: Tuple[str, ...] = (
+    "--gate",
+    "--strict-stale",
+    "--baseline",
+    P77_BASELINE_REL,
+)
 
 # Registered deterministic, offline wave-5 probe scripts.  Each entry is
 # (probe_id, script_rel_path, argv_after_script, timeout_seconds).  Probes are
@@ -678,8 +689,22 @@ def gate_placeholder_scan(ctx: GateContext) -> GateResult:
         cmd = [sys.executable, str(scanner), *override_args.split()]
         rc, output = _run(cmd, cwd=ctx.root, timeout=180)
         return _placeholder_scan_result(rel, rc, output)
+    if rel == P77_SCANNER_REL:
+        baseline = ctx.root / P77_BASELINE_REL
+        if not baseline.is_file():
+            return GateResult(
+                "placeholder-scan",
+                "FAIL",
+                f"{rel} present but committed baseline {P77_BASELINE_REL} is missing "
+                "(the p77 gate requires the baseline; do not silently pass)",
+                [f"{P77_BASELINE_REL}: missing"],
+            )
+        cmd = [sys.executable, str(scanner), *P77_GATE_ARGS]
+        rc, output = _run(cmd, cwd=ctx.root, timeout=180)
+        return _placeholder_scan_result(rel, rc, output)
     attempts = [
         [sys.executable, str(scanner), "--gate", "--root", str(ctx.root)],
+        [sys.executable, str(scanner), "--gate"],
         [sys.executable, str(scanner)],
     ]
     last_rc = 0

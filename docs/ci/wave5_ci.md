@@ -44,7 +44,7 @@ Runtime bounds inside `wave5_gates.py`:
   CI-safe without `C:\dgps4-cache\original`); running it without
   `--skip-artifacts` locally adds the shipping-exe hash/offset checks (1,200
   checks total).
-- Unit tests (`tools/ci/test_wave5_gates.py`): 58 tests, ~2.3 s.
+- Unit tests (`tools/ci/test_wave5_gates.py`): 61 tests, ~2.0 s.
 
 `build-host.yml` only runs the fast `host` profile (`host-modules` +
 `artifact-budget`), so it adds well under 2 s to each build leg and does not
@@ -58,7 +58,7 @@ Profiles: `full` = all six gates; `host` = `host-modules`, `artifact-budget`;
 | Gate | Enforces | Absent dependency | Failure behaviour |
 | --- | --- | --- | --- |
 | `evidence` | Delegates to `tools/rev/validate_evidence.py check --root . --json-out <tmp> --quiet` when present (p76). Until then, built-in fallback validates every `*.evidence.json` / `analysis/evidence/*.json` against `dgps4.evidence-ledger.v1` rules (ledger_id, non-empty claims, unique ids, confidence enum, source type enum, verification.command + sha256, `next_probe` for hypothesis/unresolved) and checks every wave-5 report (`reports/tasks/p{37..84}*.md`, `reports/helpers/p{37..84}-agent-*.md`) has a concrete `## Verification` section (command/output/address/hash/code fence marker, or an explicit blocker/hypothesis note). `[ev:...]` citations are resolved when used. | `PASS` on the fallback contract (0 ledgers/0 reports on a clean tree) | `FAIL` if the validator exits non-zero or any contract problem is found |
-| `placeholder-scan` | Runs the p77 no-placeholder scanner when it exists (candidates `tools/qa|ci|rev/*placeholder*.py`, then deterministic glob `tools/*/*placeholder*.py` excluding `test_*`). Calls `<scanner> --gate --root <root>`, retrying once with no arguments if `--gate` is unrecognised; `DG_WAVE5_PLACEHOLDER_SCANNER_ARGS` pins an exact argv. | `SKIP` with explicit "p77 pending" detail | `FAIL` on non-zero exit or unrecognised CLI contract |
+| `placeholder-scan` | Runs the p77 no-placeholder scanner when it exists (candidates `tools/qa|ci|rev/*placeholder*.py`, then deterministic glob `tools/*/*placeholder*.py` excluding `test_*`). For p77's `tools/qa/placeholder_scan.py` it requires the committed baseline `analysis/placeholder_scan.json` (missing baseline = FAIL, no silent pass) and runs `--gate --strict-stale --baseline analysis/placeholder_scan.json` (exit 0 pass, 1 gate failure, 2 usage/baseline error; `--fail-on-any` is deliberately not used because 716 baselined findings remain). Other scanner paths are called with `--gate --root <root>`, retrying `--gate` and then no args if `--gate --root` is unrecognised; `DG_WAVE5_PLACEHOLDER_SCANNER_ARGS` pins an exact argv. | `SKIP` with explicit "p77 pending" detail | `FAIL` on non-zero exit, missing p77 baseline, or unrecognised CLI contract |
 | `deterministic-probes` | Runs every registered offline probe script that exists: `tools/parity/run_parity.py gate --manifest tools/parity/goldens/manifest.json` (p14), `tools/rev/check_bar_rules_vectors.py` (p39), `tools/gameplay/verify_b20_token_evidence.py --skip-artifacts` (b20 token evidence, 1141 checks, no original exe needed). | `SKIP` with the registry listed | `FAIL` on any non-zero exit (last 6 output lines attached as problems) |
 | `host-modules` | Walks `add_subdirectory(...)` transitively from the root `CMakeLists.txt` (handles quotes, comments, `${CMAKE_CURRENT_SOURCE_DIR}`, `${CMAKE_SOURCE_DIR}`, `${PROJECT_SOURCE_DIR}`) and requires every `src/*/CMakeLists.txt` and `tests/*/CMakeLists.txt` module to be reachable, so host tests for new wave-5 modules are actually built. Also imports `tools/ci/host_test_inventory.py` and requires `REQUIRED_MODULE_TESTS` (>= 20 modules, each with a module dir and tests) and `REQUIRED_CTEST_TESTS` (>= 100 CTests; currently 22 modules / 131 tests). | Always active | `FAIL` listing unwired `src/` or `tests/` modules, or a broken/shrunk inventory |
 | `artifact-budget` | Compact-artifact limits for committed `analysis/`: <= 400 files, <= 120 MiB total, <= 5 MiB per file (matches `audit_repo.py`'s hard cap; current tree 269 files / 86.90 MiB / max 4.66 MiB `analysis/gameplay/event_scripts.json`). Wave-5 artifact directories (`analysis/evidence`, `analysis/rev`, `analysis/qa`, `analysis/parity`, `analysis/ci`): <= 2 MiB per file, suffix whitelist `{.json, .jsonl, .md, .txt}`, valid UTF-8, LF-only (no CR bytes), `.json` parses as JSON, `.jsonl` parses per non-empty line. | Always active | `FAIL` listing each violating path/reason |
@@ -127,10 +127,15 @@ land on `main`:
   `dgps4.evidence-check.v1` summary (`ledgers`, `claims`, `reports_scanned`,
   `errors`, `warnings`). Verified locally on a merge worktree with p76 + p14:
   `PASS ledgers=1 claims=3 reports=141 errors=0 warnings=10339`.
-- **p77** (agent-9): any `*placeholder*.py` under `tools/*/` is picked up; send
-  agent-53 the exact path/flags if the CLI differs from `--gate --root <dir>`,
-  or set `DG_WAVE5_PLACEHOLDER_SCANNER` / `DG_WAVE5_PLACEHOLDER_SCANNER_ARGS`
-  in the `wave5-gates` job. The gate remains an explicit `SKIP` until then.
+- **p77** (`agent-9/p77`): `tools/qa/placeholder_scan.py` +
+  `analysis/placeholder_scan.json` (716 genuine baselined findings, 136
+  suppressed benign, config sha256
+  `117014065a6779ae8b27f00a111c41b72c79ed67fdb01d94570413649597320e`). The
+  gate presence-guards **both** files, fails if the scanner is present without
+  its baseline, and invokes `--gate --strict-stale --baseline
+  analysis/placeholder_scan.json`. Verified locally on a merge worktree with
+  p76 + p14 + p77 + p78: all 6 gates PASS
+  (`WAVE5-CI: PASS gates=6 passed=6 failed=0 skipped=0`).
 - **p14** (`agent-17/p14`): `tools/parity/run_parity.py gate --manifest
   tools/parity/goldens/manifest.json` — verified locally on the merge worktree:
   `PASS p14-parity-gate`, 6 synthetic golden entries replayed, mismatches=0.

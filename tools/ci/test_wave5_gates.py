@@ -314,7 +314,7 @@ class PlaceholderGateTests(unittest.TestCase):
                 "print('SCAN OK')\n"
                 "sys.exit(0)\n"
             )
-            _write(root, "tools/qa/placeholder_scan.py", scanner)
+            _write(root, "tools/qa/placeholder_gate.py", scanner)
             res = wg.gate_placeholder_scan(wg.GateContext(root))
             self.assertEqual(res.status, "PASS", res.problems)
 
@@ -342,6 +342,52 @@ class PlaceholderGateTests(unittest.TestCase):
             _write(root, "tools/qa/test_placeholder_scan.py", "raise SystemExit(1)\n")
             res = wg.gate_placeholder_scan(wg.GateContext(root))
             self.assertEqual(res.status, "SKIP")
+
+    def test_p77_scanner_uses_documented_gate_args_and_baseline(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            scanner = (
+                "import sys\n"
+                "args = sys.argv[1:]\n"
+                "expected = ['--gate', '--strict-stale', '--baseline', 'analysis/placeholder_scan.json']\n"
+                "if args != expected:\n"
+                "    print('unexpected args: ' + ' '.join(args))\n"
+                "    sys.exit(2)\n"
+                "print('PLACEHOLDER-SCAN: PASS new=0 stale=0 baseline=716')\n"
+                "sys.exit(0)\n"
+            )
+            _write(root, wg.P77_SCANNER_REL, scanner)
+            _write(root, wg.P77_BASELINE_REL, '{"schema": "dgps4.placeholder-baseline.v1"}\n')
+            res = wg.gate_placeholder_scan(wg.GateContext(root))
+            self.assertEqual(res.status, "PASS", res.problems)
+            self.assertIn("PLACEHOLDER-SCAN: PASS", res.detail)
+            self.assertIn("stale=0", res.detail)
+
+    def test_p77_scanner_without_baseline_fails(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            scanner = "print('SHOULD NOT RUN')\n"
+            _write(root, wg.P77_SCANNER_REL, scanner)
+            res = wg.gate_placeholder_scan(wg.GateContext(root))
+            self.assertEqual(res.status, "FAIL")
+            self.assertIn("baseline", res.detail)
+            self.assertTrue(any("analysis/placeholder_scan.json" in p for p in res.problems))
+
+    def test_p77_scanner_gate_failure(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            scanner = (
+                "import sys\n"
+                "print('PLACEHOLDER-SCAN: FAIL new=2 stale=1')\n"
+                "print('  src/ui/fake.cpp:14: new finding')\n"
+                "sys.exit(1)\n"
+            )
+            _write(root, wg.P77_SCANNER_REL, scanner)
+            _write(root, wg.P77_BASELINE_REL, "{}\n")
+            res = wg.gate_placeholder_scan(wg.GateContext(root))
+            self.assertEqual(res.status, "FAIL")
+            self.assertIn("exited 1", res.detail)
+            self.assertTrue(any("new=2" in p for p in res.problems))
 
     def test_env_args_override(self):
         with tempfile.TemporaryDirectory() as td:
