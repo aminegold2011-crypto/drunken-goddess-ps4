@@ -298,15 +298,17 @@ struct TargetingPresetDef {
 };
 
 struct PlayerSearchDefaults {
-  double max_walk_speed = 0.0;
+  double max_walk_speed = 0.0; // BP CharacterMovement CDO base = 105
+  double move_speed = 0.0;     // Data_PlayerSearch MoveSpeed = 280.0f (0x438c0000, U13)
+  double camera_rotation_speed_rate = 0.0; // Data_PlayerSearch = 1.5f (0x3fc00000, U13)
   double capsule_half_height = 0.0;
   double camera_relative_z = 0.0;
   double spotlight_outer_cone_angle = 0.0;
   double spotlight_attenuation_radius = 0.0;
   double spotlight_intensity = 0.0;
   bool is_won_cdo = true; // BP_Player_Search CDO "Is Won"
-  bool data_move_speed_known = false;              // Data_PlayerSearch float not decoded
-  bool data_camera_rotation_speed_rate_known = false;
+  bool data_move_speed_known = false;              // recovered: true (U13)
+  bool data_camera_rotation_speed_rate_known = false; // recovered: true (U13)
   std::string_view ui_class;
   std::string_view data_asset;
 };
@@ -359,8 +361,8 @@ struct SearchState {
   bool demo_build = false;  // DemoBuild()
 
   // Room / conversation context.
-  bool fam_in_room = false;           // FamInRoom()
-  bool player_in_fam_room = false;    // SetPlayerInFamRoom / inside LV_Sandbox_SearchMode_Fam
+  bool fam_in_room = false;           // FamInRoom() progress+0x25c (SetFamInRoom, U06)
+  bool player_in_fam_room = false;    // SetPlayerInFamRoom writes sm+0x210 (U06)
   bool fam_room_morning_talk = false; // FamRoomMorningTalk()
   bool bar_drink_used = false;        // BarDrinkUsed()
   int bar_drink_count = 0;
@@ -817,6 +819,91 @@ bool native_can_resume_from_save(bool save_present, int save_version, bool in_pr
 // ApproveLevelAdvance 0x144e29b80: sets soul+0x31a approval flag.
 void approve_level_advance(SearchState& state, int level);
 
+// U13 search character speed (Data_PlayerSearch values 280.0f / 1.5f).
+// QuantizeSearchSpeed 0x144db7d20: clamp to [min, min+steps*I], round-half-even
+// grid step /2, cap steps. Defaults min=50, max=130, interval=10.
+int native_quantize_search_speed(double q, int min_value = 50, int max_value = 130,
+                                 int interval = 10);
+struct NativeSearchSpeedOutcome {
+  float value = 0.0f;
+  std::uint32_t bits = 0;
+};
+// 0x144dc229d form: MaxWalkSpeed = 1.0f * base * (float32(pct) * 0.01f), all f32.
+NativeSearchSpeedOutcome native_search_speed(double base, int pct);
+
+// U17/U16 condition comparisons (0x14448d300 compare helper and ctor defaults).
+// Op 0..5 = ==, !=, <, <=, >, >=; invalid op returns false.
+bool native_compare_op(int op, int a, int b);
+// Propertyless condition defaults: Op=0 (Equal), Value=1.
+bool native_cond_default_compare(int current, int op = 0, int value = 1);
+bool native_cond_game_level(int current_level, int op = 0, int value = 1);
+bool native_cond_remain_life(int current, int op = 0, int value = 1);
+bool native_cond_result_index(int current_index, int op = 0, int value = 1);
+bool native_cond_challenge_bgm_level(int current, int op = 0, int value = 1);
+
+// U06 argument semantics for SetFamInRoom / SetPlayerInFamRoom.
+bool native_propertyless_bool_default(); // ctor default false
+struct NativeBoolWriteOutcome {
+  bool value = false;
+  bool mark_dirty = false;
+  bool broadcast = false;
+};
+// 0x144e12aa0: writes progress+0x25c, marks +0x41a=1, broadcasts +0xb0 only on change.
+NativeBoolWriteOutcome native_set_fam_in_room(bool prev, bool new_value);
+struct NativePlayerInFamRoomOutcome {
+  bool value = false;
+};
+// 0x144e200d0: writes byte[sm+0x210] directly.
+NativePlayerInFamRoomOutcome native_set_player_in_fam_room(bool new_value);
+
+// U10 challenge skip/advance (BCS_GameLevelDataAsset ctor 0x144de6870).
+struct NativeSkipOption {
+  int rounds = 0;
+  int cost = 0;
+};
+struct NativeChallengeRecord {
+  bool enabled = false;
+  int required_wins = 0;
+  bool has_skip_options = false; // false -> ctor-injected (5,400),(10,800)
+  std::vector<NativeSkipOption> skip_options;
+};
+struct NativeChallengeData {
+  int max_level = 0;
+  bool has_cur_level = false;
+  int cur_level = 0;
+  std::map<int, NativeChallengeRecord> records;
+};
+struct NativeChallengePlayer {
+  int level = 0;
+  int win_count = 0;
+  int coins = 0;
+};
+// 0x144e0a690 GetSkipCost: pair scan, -1 when missing.
+int native_get_skip_cost(const NativeChallengeRecord& record, int rounds);
+// Lookup uses cur_level when present, else max_level.
+int native_challenge_lookup_cost(const NativeChallengeData* data, int rounds);
+// 0x144e08170 CanAdvanceChallenge gates.
+bool native_can_advance_challenge(const NativeChallengePlayer& player,
+                                  const NativeChallengeData* data, int rounds);
+struct NativeAdvanceRoundsOutcome {
+  bool ok = false;
+  std::string_view reason; // "" / "cost_mismatch"
+  int coins = 0;
+  int win_count = 0;
+  int level = 0;
+  int cleared_1dc = 0;
+  int cleared_1e0 = 0;
+  int touched_41a = 0;
+};
+// 0x144e13590 AdvanceChallengeRounds: verify GetSkipCost(N) == cost_arg then
+// deduct cost, add N wins, clear +0x1dc/+0x1e0 and mark +0x41a=1.
+NativeAdvanceRoundsOutcome native_advance_challenge_rounds(NativeChallengePlayer& player,
+                                                            const NativeChallengeData* data,
+                                                            int rounds, int cost_arg);
+// Map the generated DA_GameLevel_* catalog / SearchState onto the native view.
+NativeChallengeData make_native_challenge_data(const Catalog& catalog);
+NativeChallengePlayer make_native_challenge_player(const SearchState& state);
+
 // ---------------------------------------------------------------------------
 // Script references / UI message tokens
 // ---------------------------------------------------------------------------
@@ -1001,8 +1088,9 @@ struct RuleHooks {
   // U01/U03: CanResumeSearch() reference = state.suspended_search || state.search_active.
   std::function<bool(const SearchState& state, bool reference)> can_resume_search;
 
-  // U10: AdvanceChallengeRounds policy. rounds_requested is 0 for "next round",
-  // 5 for the 5-ahead branch and 10 for the 10-ahead branch.
+  // U10: AdvanceChallengeRounds policy override. rounds_requested is 0 for
+  // "next round", 5/10 for the advance branches; the default policy uses the
+  // recovered ctor skip table (5 -> 400, 10 -> 800) and native mutation.
   std::function<ChallengeAdvancePolicy(const SearchState& state, int rounds_requested,
                                        const ChallengeAdvancePolicy& reference)>
       challenge_advance;
@@ -1270,7 +1358,7 @@ struct BarDrinkResult {
   int glass_drink_id = 10;
   bool already_used_before = false;
   int bar_drink_count = 0;
-  std::string_view unresolved_glass_label; // Base FText placeholder token from b10
+  std::string_view glass_label; // U16: literal "1" (sole Base FText source_string)
   std::vector<SearchEvent> events;
 };
 BarDrinkResult perform_bar_drink(const Catalog& catalog, SearchState& state);
@@ -1381,7 +1469,7 @@ ItemGetResult resolve_key_spot(const Catalog& catalog, const SearchState& state,
 
 struct DoorToBarResult {
   bool ok = false;
-  int remain_life_case = 0; // 0: ==0, 1: inferred ==1, 2: >=2
+  int remain_life_case = 0; // 0: ==0, 1: propertyless default ==1, 2: >=2 (U17)
   bool end05_script = false;
   std::string_view end05_script_name;
   double camera_offset_x = 90.0;

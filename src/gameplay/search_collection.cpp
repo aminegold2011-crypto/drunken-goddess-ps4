@@ -383,10 +383,10 @@ const std::vector<EvidenceRef>& evidence_table() {
        "Dispatches spot script to reconstructed flow; no-DA reward actors fall to BlueprintOnly."},
       {kRuleStool, "b10 search_mode.md", "§8.5 CS_Serach_ConfirmFinishSearch tree", Confidence::Confirmed,
        "FamInRoom block message and 5-branch switch (DemoBuild+Gold missing asset, Silver L1, Gold L2, L3 both keys, default)."},
-      {kRuleFamRoomDoor, "b10 search_mode.md", "§8.5 CS_Search_FamRoomDoor tree", Confidence::High,
-       "Locked message vs prompt + 3 choice cases; SetFamInRoom has no serialized argument (U06)."},
-      {kRuleFamRoomExit, "b10 search_mode.md", "§8.5 CS_Search_FamRoomExit tree", Confidence::High,
-       "Choice 1 exits and runs EVENT_090_01 when FamRoomMorningTalk(); no branch serialized for choice 2."},
+      {kRuleFamRoomDoor, "analysis/gameplay/event_scripts_decoded.json", "CS_Search_FamRoomDoor (U06/U17)", Confidence::Confirmed,
+       "FamInRoom (negated) gates locked message vs prompt; ResultIndex default=1/2/3 cases; case 1 calls propertyless SetFamInRoom -> false (U06)."},
+      {kRuleFamRoomExit, "analysis/gameplay/event_scripts_decoded.json", "CS_Search_FamRoomExit (U06/U17)", Confidence::Confirmed,
+       "Choice 1 exits, calls propertyless SetPlayerInFamRoom -> false and runs EVENT_090_01 (propertyless SetFamInRoom -> false) when FamRoomMorningTalk(); no branch for choice 2."},
       {kRuleFamRoomMemo, "b10 search_mode.md", "§8.5 CS_Search_FamRoomMemo tree", Confidence::Confirmed,
        "ShowTutorial SYS_MEMO_130_TITLE/SYS_MEMO_130_TEXT."},
       {kRuleFamRoomDocs, "b10 search_mode.md", "§8.5 CS_Search_FamRoomDocuments tree", Confidence::Confirmed,
@@ -397,16 +397,16 @@ const std::vector<EvidenceRef>& evidence_table() {
        "Book_Open SE then ShowTipsList(WB_TipsList); 17 DA_Tips entries."},
       {kRuleKeySpot, "b10 search_mode.md", "§8.3 CS_Search_KeyItem_* trees", Confidence::Confirmed,
        "ShowItemGet title/text/image for Silver, Gold, Goddess Fragment."},
-      {kRuleDoorToBar, "b10 search_mode.md", "§8.9 CS_Search_DoorToBar tree", Confidence::Confirmed,
-       "EVENT_END05 when NOT DemoBuild AND TripDeath; camera Z 50 if LoseSearch else 10; RemainLife 3-branch Femme dialogue."},
+      {kRuleDoorToBar, "analysis/gameplay/event_scripts_decoded.json", "CS_Search_DoorToBar (U17)", Confidence::Confirmed,
+       "EVENT_END05 when NOT DemoBuild AND TripDeath; camera Z 50 if LoseSearch else 10; RemainLife cases ==0, propertyless default ==1, >=2 (U17)."},
       {kRuleRabbit, "b10 search_mode.md", "§8.8 CS_Search_Rabbit tree", Confidence::High,
        "TROPHY_32, +50 coins, memo only when NOT ChallengeMode AND RabbitHasMemo(); per-rabbit gating unresolved (U05)."},
       {kRulePainting, "b10 search_mode.md", "§8.7 CS_Search_Painting_* trees", Confidence::Confirmed,
        "Comic lines, tip/seen/tutorial branches, per-painting BGM and Bar-only EVENT_END07_01."},
       {kRuleKeyAcquire, "b10 search_mode.md", "§8.3 CS_Search_GetKey_Gold/Silver trees", Confidence::Confirmed,
        "Gold DemoBuild branch selects CRIME vs PUNISHMENT; Silver always CRIME; texture and follow script."},
-      {kRuleBarDrink, "b10 search_mode.md", "§8.4 CS_Search_BarDrink tree", Confidence::Confirmed,
-       "AddGlass(10), SetGlassLabel(10, unresolved Base hash), WaitSelectGlass, restores camera (90,-60,10)."},
+      {kRuleBarDrink, "analysis/gameplay/event_scripts_decoded.json", "CS_Search_BarDrink export 31 (U16)", Confidence::Confirmed,
+       "AddGlass(10), SetGlassLabel(10, literal \"1\" from sole Base FText source_string), WaitSelectGlass, restores camera (90,-60,10)."},
       {kRuleBarTalk, "b10 search_mode.md", "§8.4 CS_Search_BarDrinkTalk 12-case switch", Confidence::Confirmed,
        "Cases keyed on ChallengeMode/FamTableLevel/TipAcquired/GameLevel/EverAcquiredKey; case 12 empty fallback."},
       {kRuleBarVoice, "b10 search_mode.md", "§8.4 CheersVoice/DrinkVoice trees", Confidence::Confirmed,
@@ -415,8 +415,8 @@ const std::vector<EvidenceRef>& evidence_table() {
        "5 cases: ChallengeBGMLevel 4 -> bgm180, 1..3 -> bgm150_2, ChallengeMode -> bgm120, GameLevel 4 -> bgm180, default bgm150_2."},
       {kRuleFamTalkChoices, "b10 search_mode.md", "§8.6 mode-choice switch", Confidence::Confirmed,
        "5 branches; One Drink, One Chat omitted when BarDrinkUsed(); help kind BarDrink only for that option."},
-      {kRuleFamTalkChoice, "b10 search_mode.md", "§8.6 result switch + §5.1 AdvanceChallengeRounds", Confidence::High,
-       "Choice to action mapping verified; AdvanceChallengeRounds coin cost 400/800 and rounds count inferred (U10)."},
+      {kRuleFamTalkChoice, "analysis/gameplay/search_rules_recovered.json", "U10 / CS_Search_FamTalk_Normal + 0x144e08170/0x144e13590", Confidence::Confirmed,
+       "Choice mapping verified; skipped challenge rounds use ctor skip table (5,400)/(10,800), CanAdvanceChallenge gates and cost-checked AdvanceChallengeRounds mutation (U10)."},
       {kRuleMood, "b10 search_mode.md", "§8.6 Change the Mood label", Confidence::Confirmed,
        "SYS_05BTN_CHO_99_LEVEL1..5 -> SetChallengeBGMLevel(1..5)."},
       {kRuleSoulAvail, "analysis/gameplay/extracted/data/souls.json", "AppearOn/AppearCondition/fixed spots/RequiredCoin", Confidence::High,
@@ -475,10 +475,10 @@ const std::vector<UnresolvedMechanic>& unresolved_mechanics() {
        "Every execution follows the script literal (+50) unless hooks rabbit_reward_allowed denies; memo default false via hook rabbit_has_memo.",
        "Disassemble BP_InteractObject_Rabbit and RabbitHasMemo; test map interactions twice.",
        {kRuleRabbit}},
-      {"U06", "SetFamInRoom/SetPlayerInFamRoom argumentless commands",
-       "Cooked commands serialize no argument; SetFamInRoom on entry and SetPlayerInFamRoom on exit are inferred.",
-       "Entry sets player_in_fam_room=true and leaves fam_in_room unchanged (door requires fam_in_room already true); exit clears player_in_fam_room.",
-       "Disassemble the native Chobi command implementations or inspect Blueprint call sites with arguments.",
+      {"U06", "SetFamInRoom/SetPlayerInFamRoom argument semantics",
+       "Resolved by p06 (U06): both commands read byte[cmd+0x98] (default false when propertyless); SetFamInRoom 0x144e12aa0 writes progress+0x25c, marks +0x41a=1 and broadcasts +0xb0 only on change; SetPlayerInFamRoom 0x144e200d0 writes byte[sm+0x210] directly. Propertyless SetFamInRoom in CS_Search_FamRoomDoor #9 / CS_EVENT_090_01 #17 => false; propertyless SetPlayerInFamRoom in CS_Search_FamRoomExit #4 / CS_EVENT_END07_01 #35 => false; explicit true only in CS_EVENT_090_00 #32 (SetPlayerInFamRoom) and CS_EVENT_080_00 #5 / CS_EVENT_110_01 #19 (SetFamInRoom).",
+       "native_propertyless_bool_default/native_set_fam_in_room/native_set_player_in_fam_room implement recovered semantics; door choice 1 applies SetFamInRoom(false) via native, exit choice 1 clears player, morning event CS_EVENT_090_01 clears fam, door choice 3 runs CS_EVENT_090_00 and sets player true via native. Flow projects physical entry on door choice 1 through player_in_fam_room/entered_room (script itself only ShowSubLevel+move).",
+       "None for command semantics; residual flow projection documented (door choice 1 physical entry flag vs script SetPlayerInFamRoom only in CS_EVENT_090_00).",
        {kRuleFamRoomDoor, kRuleFamRoomExit, kRuleInteractAvail}},
       {"U07", "IMC input modifier parameters",
        "DeadZone/Scalar/LookSettings modifiers carry no serialized parameters in the export.",
@@ -496,10 +496,10 @@ const std::vector<UnresolvedMechanic>& unresolved_mechanics() {
        "native_on_update_alcohol/native_reduce_search_count/native_clear_search_count/native_can_resume_from_save implement the recovered formulas; catalog seeds MaxSearchAvailableCount=4 and denominator=5.",
        "Residual: broadcast listeners (OnSearchCountChanged/OnMaxSearchCountChanged/OnSearchExhausted) are event hooks outside this dependency-free module.",
        {kRuleSoulPool, kRuleSoulAvail}},
-      {"U10", "AdvanceChallengeRounds count and coin cost",
-       "5-ahead case calls AdvanceChallengeRounds with no serialized count; labels mention 400/800 coins but no coin deduction command exists.",
-       "Reference policy advances 5/10 rounds, deducts 400/800 coins and fails when coins are insufficient; RuleHooks::challenge_advance replaces it.",
-       "Disassemble GA_MainGameState/native AdvanceChallengeRounds and observe coin balance change.",
+      {"U10", "Challenge skip/advance rounds, coin costs, and gates",
+       "Resolved by p06 (U10): BCS_GameLevelDataAsset ctor 0x144de6870 hard-codes skip pairs (5,400),(10,800) at +0x40; GetSkipCost 0x144e0a690 scans pairs (-1 missing); CanAdvanceChallenge 0x144e08170 gates on max_level>1, player level==max_level, record present/enabled, cost>=0, win_count+1>=1, N>0, coins>=cost, required_wins>0, (win+1)+N<=required_wins; AdvanceChallengeRounds 0x144e13590 verifies GetSkipCost(N)==costArg then deducts cost, adds N wins, clears +0x1dc/+0x1e0 and marks +0x41a=1. Command default Count=5 at cmd+0x98; cooked ChallengeSkipOptions has 0 entries (ctor-injected table).",
+       "native_get_skip_cost/native_challenge_lookup_cost/native_can_advance_challenge/native_advance_challenge_rounds implement the recovered native logic; make_native_challenge_data maps DA_GameLevel_* (level 5 required win count 99) with defaults. execute_fam_talk_choice default advance uses the recovered skip table, 5/10 mutation and coin gate; build_fam_talk_choices consumes recovered condition flags challenge_can_advance5/10; RuleHooks::challenge_advance still overrides.",
+       "Residual documented native side effect: SetLevelWinCount also writes record+0x1a0 = (CurrentRound % 10 == 0) and broadcasts progress+0x40/+0xb0; this module tracks coins/level_win_count/challenge_rounds_advanced only. RuleHooks can inject the gate flags from a full session.",
        {kRuleFamTalkChoice, kRuleFamTalkChoices}},
       {"U11", "SelfDestructTrick, EscapeSpecialSouls, CheckSkillItem and effect combination",
        "MainGameRule fields (SelfDestructTrick=3 uses, EscapeSpecialSouls=Ice01-03, CheckSkillItem=1) and Passive/NextRound effect aggregation "
@@ -512,10 +512,10 @@ const std::vector<UnresolvedMechanic>& unresolved_mechanics() {
        "Module implements only serialized EventScript flows plus data-driven availability; accept/reject visuals and ability logic are event outputs.",
        "Disassemble Kismet bytecode or instrument the original game; extend hooks for verified predicates.",
        {kRuleInteractAvail, kRuleInteractDispatch, kRuleSoulReject, kRuleRabbit, kRuleContinue}},
-      {"U13", "Data_PlayerSearch float payload",
-       "PropertyBag MoveSpeed and CameraRotationSpeedRate values (SerialSize 10) are not decoded in the JSON export.",
-       "Catalog marks *_known=false and exposes component defaults (max_walk_speed=105, camera_relative_z=65).",
-       "Decode the PropertyBag serialized payload from the cooked asset or read values at runtime.",
+      {"U13", "Data_PlayerSearch values and search movement speed quantization",
+       "Resolved by p06 (U13): Data_PlayerSearch is a 502-byte BCS_SearchModeCharacterDataAsset with MoveSpeed=280.0f (0x438c0000) and CameraRotationSpeedRate=1.5f (0x3fc00000); native ctor 0x144dc2450 defaults 150/1.0. Quantizer 0x144db7d20 clamps [min, min+steps*I], rounds half-even on the grid, caps steps; defaults min 50/max 130/I 10. Form 0x144dc229d: MaxWalkSpeed = 1.0f * base * (float32(pct) * 0.01f) in f32. BP CharacterMovement CDO MaxWalkSpeed=105 and BP_Player_Search camera Z=65 remain separate fields.",
+       "Catalog emits player.move_speed=280.0, camera_rotation_speed_rate=1.5, *_known=true while preserving max_walk_speed=105/camera_relative_z=65. native_quantize_search_speed and native_search_speed implement the recovered formulas with f32-exact bits; SearchState remains free to supply the +0x1e4 percent (default 100).",
+       "None; residual integration: caller applies the user percent (+0x1e4) when calling native_search_speed.",
        {kRuleTargeting}},
       {"U14", "CS_EVENT_060_00 dead branch and T_SRS_G_NoGradient texture",
        "Resolved by p06/agent-50 (P07/D11): DemoBuild 0x144480680 bytes 32 c0 c3 cc return false; stool case 0 targets CS_EVENT_060_00 which is absent from all shipped data, so the branch is unreachable as shipped. T_SRS_G_NoGradient exists: IoStore package ac42cb88106d1c54 holds a 99-byte 512x1 RGBA8 opaque white PNG sha256 11d671d5d086cae69529b514cf18059b3986ce21e9cc0e1b23d977989b2d424e, bound in 16 slots of MI_PP_SRSOutline/_Search.",
@@ -527,16 +527,15 @@ const std::vector<UnresolvedMechanic>& unresolved_mechanics() {
        "approve_level_advance()/check_level_advance()/advance_level() implement approval-skip-threshold, key stripping and approval clearing; RuleHooks::level_script_approved still overrides the approval source.",
        "Trace the EVENT_120/EVENT_200 call site that invokes ApproveLevelAdvance to confirm script ordering (not needed for gate semantics).",
        {kRuleLevel}},
-      {"U16", "Unresolved Base FText placeholders",
-       "Bar glass label Base:c4ca4238a0b923820dcc509a6f75849b and BP_InteractObjectReward CDO action text are placeholders without text-table entries.",
-       "Stored verbatim as unresolved tokens (@text:Base:...) in results/catalog; never treated as localized text.",
-       "Check original localization tables at runtime; supply clean-room fallback labels if placeholders are intentional.",
+      {"U16", "Base FText placeholders resolved",
+       "Resolved by p06 (U16): across 126 decoded scripts / 6547 exports there is exactly one Base-history FText: CS_Search_BarDrink export 31 SetGlassLabel key c4ca4238a0b923820dcc509a6f75849b (MD5 of \"1\") with source_string \"1\".",
+       "Preserved verbatim as the literal glass label \"1\" in BarDrinkResult::glass_label; no @text:Base:* token is emitted and catalog limitation text records the sole Base FText.",
+       "None; preserve literal \"1\" verbatim.",
        {kRuleBarDrink, kRuleInteractAvail}},
-      {"U17", "ResultIndex and propertyless condition defaults",
-       "CBS_Condition_ResultIndex serializes without properties and GameLevel()/RemainLife() cases omit Value; serialization order implies "
-       "1-based result index, level 1, and RemainLife==1.",
-       "Implemented inferred 1-based indices and default values; documented in each flow function.",
-       "Inspect condition class defaults in the cooked export or confirm with runtime traces.",
+      {"U17", "ResultIndex condition and propertyless condition defaults",
+       "Resolved by p06 (U17) with C03 caveat: compare helper 0x14448d300 implements ops 0..5 ==,!=,<,<=,>,>= (invalid false); GameLevel 0x144d91930, RemainLife 0x144d92740 and ChallengeBGMLevel 0x144d90a20 ctors default Op=0 (Equal), Value=1; ResultIndex Execute 0x14448f730 compares the 1-based result/choice index and explicit Value 2/3 is proven from assets. Propertyless ResultIndex default Value=1 is high-confidence inference pending ctor 0x144479600 disassembly.",
+       "native_compare_op/native_cond_default_compare and the four condition wrappers implement recovered defaults; DoorToBar switch uses ==0, propertyless ==1, >=2; choice flows use default/first result index 1.",
+       "Residual C03: disassemble CBS_Condition_ResultIndex ctor 0x144479600 to confirm default Value=1 (agent-39/level-data follow-up).",
        {kRuleFamRoomDoor, kRuleFamRoomExit, kRuleFamRoomDocs, kRuleStool, kRuleBarTalk, kRuleDoorToBar}},
       {"U18", "No-DataAsset Reward actors and shared Rabbit behavior",
        "9 Reward map actors (Gramophone, GramophoneBox, WallMirror, PaintingLeft, PaintingRight, Armor, CounterShelf, FamWallet, ToiletMirror) "
@@ -1381,6 +1380,217 @@ void approve_level_advance(SearchState& state, int level) {
   if (!contains_value(state.script_approved_levels, level)) {
     state.script_approved_levels.push_back(level);
   }
+}
+
+// ---------------------------------------------------------------------------
+// Recovered native slices (U06/U10/U13/U16/U17)
+// ---------------------------------------------------------------------------
+
+int native_quantize_search_speed(double q, int min_value, int max_value, int interval) {
+  // 0x144db7d20: clamp q to [min, min+steps*I]; x = 2*(c-min)/I + 0.5;
+  // n = round_half_even(x); step = min(n >> 1, steps); result = min + step*I.
+  const int I = std::max(1, interval);
+  const int steps = std::max(1, (max_value - min_value) / I);
+  const int upper = min_value + steps * I;
+  const double clamped =
+      std::min(std::max(q, static_cast<double>(min_value)), static_cast<double>(upper));
+  const double x = 2.0 * (clamped - static_cast<double>(min_value)) / static_cast<double>(I) + 0.5;
+  const long long n = static_cast<long long>(std::nearbyint(x));
+  long long step = n >> 1;
+  if (step > steps) step = steps;
+  if (step < 0) step = 0;
+  return min_value + static_cast<int>(step) * I;
+}
+
+NativeSearchSpeedOutcome native_search_speed(double base, int pct) {
+  // 0x144dc229d: MaxWalkSpeed = 1.0f * base * (float32(pct) * 0.01f), all f32 ops.
+  NativeSearchSpeedOutcome out;
+  const float base_f = static_cast<float>(base);
+  const float pct_f = static_cast<float>(pct);
+  const float mult = static_cast<float>(pct_f * 0.01f);
+  const float scaled = static_cast<float>(1.0f * base_f);
+  out.value = static_cast<float>(scaled * mult);
+  std::memcpy(&out.bits, &out.value, sizeof(out.bits));
+  return out;
+}
+
+bool native_compare_op(int op, int a, int b) {
+  // 0x14448d300 dispatch ops 0..5; invalid ops return false.
+  switch (op) {
+    case 0: return a == b;
+    case 1: return a != b;
+    case 2: return a < b;
+    case 3: return a <= b;
+    case 4: return a > b;
+    case 5: return a >= b;
+    default: return false;
+  }
+}
+
+bool native_cond_default_compare(int current, int op, int value) {
+  // Propertyless conditions use ctor defaults Op=0 (Equal), Value=1.
+  return native_compare_op(op, current, value);
+}
+
+bool native_cond_game_level(int current_level, int op, int value) {
+  // 0x144d91930 ctor writes Op=0, Value=1.
+  return native_cond_default_compare(current_level, op, value);
+}
+
+bool native_cond_remain_life(int current, int op, int value) {
+  // 0x144d92740 ctor writes Op=0, Value=1.
+  return native_cond_default_compare(current, op, value);
+}
+
+bool native_cond_result_index(int current_index, int op, int value) {
+  // 0x14448f730 Execute compares 1-based index via 0x14448d300; default Value=1
+  // is the open C03 item (ctor 0x144479600 pending; explicit 2/3 proven).
+  return native_cond_default_compare(current_index, op, value);
+}
+
+bool native_cond_challenge_bgm_level(int current, int op, int value) {
+  // 0x144d90a20 ctor writes Op=0, Value=1.
+  return native_cond_default_compare(current, op, value);
+}
+
+bool native_propertyless_bool_default() {
+  // 0x144d73c80/0x144d74720 read byte[cmd+0x98]; propertyless instance uses ctor 0/false.
+  return false;
+}
+
+NativeBoolWriteOutcome native_set_fam_in_room(bool prev, bool new_value) {
+  // 0x144e12aa0: write progress+0x25c, mark +0x41a=1, broadcast +0xb0 only on change.
+  NativeBoolWriteOutcome out;
+  out.value = new_value;
+  out.mark_dirty = true;
+  out.broadcast = prev != new_value;
+  return out;
+}
+
+NativePlayerInFamRoomOutcome native_set_player_in_fam_room(bool new_value) {
+  // 0x144e200d0: writes byte[sm+0x210] directly.
+  NativePlayerInFamRoomOutcome out;
+  out.value = new_value;
+  return out;
+}
+
+namespace {
+
+bool find_skip_cost_impl(const NativeChallengeRecord& record, int rounds, int& cost) {
+  if (!record.has_skip_options) {
+    // 0x144de6870 ctor hard-codes (5,400),(10,800) at record+0x40.
+    if (rounds == 5) {
+      cost = 400;
+      return true;
+    }
+    if (rounds == 10) {
+      cost = 800;
+      return true;
+    }
+    return false;
+  }
+  for (const auto& option : record.skip_options) {
+    if (option.rounds == rounds) {
+      cost = option.cost;
+      return true;
+    }
+  }
+  return false;
+}
+
+}  // namespace
+
+int native_get_skip_cost(const NativeChallengeRecord& record, int rounds) {
+  int cost = 0;
+  return find_skip_cost_impl(record, rounds, cost) ? cost : -1;
+}
+
+int native_challenge_lookup_cost(const NativeChallengeData* data, int rounds) {
+  if (data == nullptr || data->max_level <= 0) return -1;
+  const int key = data->has_cur_level ? data->cur_level : data->max_level;
+  const auto it = data->records.find(key);
+  if (it == data->records.end()) return -1;
+  int cost = 0;
+  return find_skip_cost_impl(it->second, rounds, cost) ? cost : -1;
+}
+
+bool native_can_advance_challenge(const NativeChallengePlayer& player,
+                                  const NativeChallengeData* data, int rounds) {
+  // 0x144e08170 gates: max_level>1, level==max_level, record exists, skip cost
+  // exists and >=0, record enabled, win+1>=1, N>0, coins>=cost, required_wins>0,
+  // (win+1)+N <= required_wins.
+  if (data == nullptr) return false;
+  if (data->max_level <= 1) return false;
+  if (player.level != data->max_level) return false;
+  const auto it = data->records.find(data->max_level);
+  if (it == data->records.end()) return false;
+  int cost = 0;
+  if (!find_skip_cost_impl(it->second, rounds, cost)) return false;
+  if (cost < 0) return false;
+  if (!it->second.enabled) return false;
+  const int win = player.win_count;
+  if (win + 1 < 1) return false;
+  if (rounds <= 0) return false;
+  if (player.coins < cost) return false;
+  if (it->second.required_wins <= 0) return false;
+  if ((win + 1) + rounds > it->second.required_wins) return false;
+  return true;
+}
+
+NativeAdvanceRoundsOutcome native_advance_challenge_rounds(NativeChallengePlayer& player,
+                                                            const NativeChallengeData* data,
+                                                            int rounds, int cost_arg) {
+  // 0x144e13590: verify GetSkipCost(N) == costArg, then deduct cost, add N wins,
+  // clear +0x1dc/+0x1e0 and mark +0x41a=1. Does not call CanAdvanceChallenge.
+  NativeAdvanceRoundsOutcome out;
+  out.coins = player.coins;
+  out.win_count = player.win_count;
+  out.level = player.level;
+  int cost = 0;
+  bool cost_found = false;
+  if (data != nullptr) {
+    const auto it = data->records.find(data->max_level);
+    if (it != data->records.end()) {
+      cost_found = find_skip_cost_impl(it->second, rounds, cost);
+    }
+  }
+  if (!cost_found || cost != cost_arg) {
+    out.ok = false;
+    out.reason = "cost_mismatch";
+    return out;
+  }
+  player.coins -= cost;
+  player.win_count += rounds;
+  out.ok = true;
+  out.reason = "";
+  out.coins = player.coins;
+  out.win_count = player.win_count;
+  out.level = player.level;
+  out.cleared_1dc = 0;
+  out.cleared_1e0 = 0;
+  out.touched_41a = 1;
+  return out;
+}
+
+NativeChallengeData make_native_challenge_data(const Catalog& catalog) {
+  NativeChallengeData data;
+  for (const auto& level : catalog.levels) {
+    if (level.level_index > data.max_level) data.max_level = level.level_index;
+    NativeChallengeRecord record;
+    record.enabled = level.advance.enabled;
+    record.required_wins = level.advance.required_level_win_count;
+    record.has_skip_options = false; // ctor-injected default (5,400),(10,800)
+    data.records[level.level_index] = record;
+  }
+  return data;
+}
+
+NativeChallengePlayer make_native_challenge_player(const SearchState& state) {
+  NativeChallengePlayer player;
+  player.level = state.game_level;
+  player.win_count = state.level_win_count;
+  player.coins = state.coins;
+  return player;
 }
 
 // ---------------------------------------------------------------------------
@@ -2573,15 +2783,21 @@ FamTalkChoiceResult execute_fam_talk_choice(const Catalog& catalog, SearchState&
       return result;
   }
 
+  const NativeChallengeData challenge_data = make_native_challenge_data(catalog);
   ChallengeAdvancePolicy policy;
   if (use_advance_policy) {
-    // U10: labels advertise 400/800 coins and AdvanceChallengeRounds has no
-    // serialized count; the reference policy advances 5/10 and deducts the
-    // advertised coins, replaceable through RuleHooks::challenge_advance.
+    // U10: the recovered BCS_GameLevelDataAsset ctor skip table (5 -> 400,
+    // 10 -> 800) supplies the reference cost; AdvanceChallengeRounds verifies
+    // GetSkipCost(N) == costArg and performs the mutation. RuleHooks::
+    // challenge_advance hook still overrides the default policy when set.
     ChallengeAdvancePolicy reference;
     reference.rounds = requested_rounds;  // 0 for next-round hand-off
-    reference.coin_cost =
-        requested_rounds == 5 ? 400 : (requested_rounds == 10 ? 800 : 0);
+    if (requested_rounds == 5 || requested_rounds == 10) {
+      const int lookup = native_challenge_lookup_cost(&challenge_data, requested_rounds);
+      reference.coin_cost = lookup >= 0 ? lookup : 0;
+    } else {
+      reference.coin_cost = 0;
+    }
     policy = hooks.challenge_advance
                  ? hooks.challenge_advance(state, requested_rounds, reference)
                  : reference;
@@ -2623,21 +2839,48 @@ FamTalkChoiceResult execute_fam_talk_choice(const Catalog& catalog, SearchState&
       break;
     }
     case FlowAction::AdvanceRounds: {
-      if (policy.coin_cost > 0) {
-        state.coins -= policy.coin_cost;
-        result.coins_spent = policy.coin_cost;
-        add_event(result.events, EventType::CoinSpent, kRuleFamTalkChoice,
-                  policy.coin_cost, state.coins, 0);
+      if (use_advance_policy && requested_rounds > 0 && !hooks.challenge_advance) {
+        // Recovered 0x144e13590 body: verify GetSkipCost(N)==costArg, deduct
+        // cost, add N wins, clear +0x1dc/+0x1e0 and mark +0x41a=1.
+        NativeChallengePlayer player = make_native_challenge_player(state);
+        NativeAdvanceRoundsOutcome outcome = native_advance_challenge_rounds(
+            player, &challenge_data, requested_rounds, policy.coin_cost);
+        if (!outcome.ok) {
+          result.ok = false;
+          result.events.clear();
+          result.error = "challenge advance cost mismatch";
+          return result;
+        }
+        const int spent = state.coins - outcome.coins;
+        state.coins = outcome.coins;
+        state.level_win_count = outcome.win_count;
+        if (spent > 0) {
+          result.coins_spent = spent;
+          add_event(result.events, EventType::CoinSpent, kRuleFamTalkChoice,
+                    spent, state.coins, 0);
+        }
+        state.challenge_rounds_advanced += requested_rounds;
+        result.rounds_advanced = requested_rounds;
+        add_event(result.events, EventType::ChallengeRoundsAdvanced, kRuleFamTalkChoice,
+                  requested_rounds, state.challenge_rounds_advanced, spent);
+      } else {
+        // Host hook override (or next-round hand-off with zero policy).
+        if (policy.coin_cost > 0) {
+          state.coins -= policy.coin_cost;
+          result.coins_spent = policy.coin_cost;
+          add_event(result.events, EventType::CoinSpent, kRuleFamTalkChoice,
+                    policy.coin_cost, state.coins, 0);
+        }
+        state.challenge_rounds_advanced += policy.rounds;
+        result.rounds_advanced = policy.rounds;
+        add_event(result.events, EventType::ChallengeRoundsAdvanced, kRuleFamTalkChoice,
+                  policy.rounds, state.challenge_rounds_advanced, policy.coin_cost);
       }
-      state.challenge_rounds_advanced += policy.rounds;
-      result.rounds_advanced = policy.rounds;
-      add_event(result.events, EventType::ChallengeRoundsAdvanced, kRuleFamTalkChoice,
-                policy.rounds, state.challenge_rounds_advanced, policy.coin_cost);
       state.search_active = false;
       state.suspended_search = false;
       state.search_resumed = false;
       add_event(result.events, EventType::StartMainGameRequested, kRuleFamTalkChoice,
-                static_cast<int>(choice), policy.rounds, 0);
+                static_cast<int>(choice), result.rounds_advanced, 0);
       break;
     }
     case FlowAction::ContinueExploring:
@@ -2676,7 +2919,9 @@ BarDrinkResult perform_bar_drink(const Catalog& catalog, SearchState& state) {
   state.bar_drink_used = true;
   state.bar_drink_count += 1;
   result.bar_drink_count = state.bar_drink_count;
-  result.unresolved_glass_label = "@text:Base:c4ca4238a0b923820dcc509a6f75849b";
+  // U16: CS_Search_BarDrink export 31 SetGlassLabel Text is the sole Base-history
+  // FText (key c4ca... = MD5("1")) with source_string "1"; preserve verbatim.
+  result.glass_label = "1";
 
   add_event(result.events, EventType::BarDrinkConsumed, kRuleBarDrink,
             result.glass_drink_id, result.already_used_before ? 1 : 0,
@@ -2963,26 +3208,37 @@ FamRoomDoorResult interact_back_room_door(const Catalog& catalog,
 
 FamRoomDoorResult choose_fam_room_door(const Catalog& catalog, SearchState& state,
                                        int choice) {
+  // Validate the selected switch case first (default ResultIndex 1, explicit 2/3).
+  if (choice < 1 || choice > 3) {
+    FamRoomDoorResult result;
+    result.ok = false;
+    result.error = "invalid fam room door choice";
+    return result;
+  }
   if (!state.fam_in_room) {
     return interact_back_room_door(catalog, state);
   }
   FamRoomDoorResult result;
   result.prompted = true;
-  if (choice < 1 || choice > 3) {
-    result.ok = false;
-    result.error = "invalid fam room door choice";
-    return result;
-  }
   result.ok = true;
   if (choice == 1) {
-    // U06: SetFamInRoom has no serialized argument; entry sets
-    // player_in_fam_room and leaves fam_in_room unchanged (it was the gate).
+    // U06: CS_Search_FamRoomDoor case 1 calls propertyless SetFamInRoom, which
+    // resolves to false (progress+0x25c cleared, dirty marked, broadcast on
+    // change). Flow projection: the case also shows LV_Sandbox_SearchMode_Fam
+    // and moves the player inside, so player_in_fam_room is projected true for
+    // the physical entry (the SetPlayerInFamRoom command itself is only
+    // explicit in CS_EVENT_090_00).
+    const NativeBoolWriteOutcome write = native_set_fam_in_room(state.fam_in_room, false);
+    state.fam_in_room = write.value;
     state.player_in_fam_room = true;
     result.entered_room = true;
     add_event(result.events, EventType::FamRoomDoorChoice, kRuleFamRoomDoor, 1, 1, 0);
   } else if (choice == 2) {
     add_event(result.events, EventType::FamRoomDoorChoice, kRuleFamRoomDoor, 2, 0, 0);
   } else {
+    // U06: case 3 runs CS_EVENT_090_00, whose explicit SetPlayerInFamRoom
+    // bInRoom=true writes sm+0x210.
+    state.player_in_fam_room = native_set_player_in_fam_room(true).value;
     result.ran_event = true;
     result.event_script = "CS_EVENT_090_00";
     add_event(result.events, EventType::FamRoomDoorChoice, kRuleFamRoomDoor, 3, 2, 0);
@@ -2999,9 +3255,11 @@ FamRoomExitResult choose_fam_room_exit(const Catalog& catalog, SearchState& stat
   if (choice == 1) {
     result.ok = true;
     result.exited = true;
-    // U06: SetPlayerInFamRoom with no serialized arg is inferred to clear it.
-    state.player_in_fam_room = false;
+    // U06: CS_Search_FamRoomExit calls propertyless SetPlayerInFamRoom -> false.
+    state.player_in_fam_room = native_set_player_in_fam_room(false).value;
     if (state.fam_room_morning_talk) {
+      // CS_EVENT_090_01 calls propertyless SetFamInRoom -> false as well.
+      state.fam_in_room = native_set_fam_in_room(state.fam_in_room, false).value;
       result.ran_morning_event = true;
       result.event_script = "CS_EVENT_090_01";
       add_event(result.events, EventType::FamRoomExitResolved, kRuleFamRoomExit, 1, 1, 1);
@@ -3011,7 +3269,8 @@ FamRoomExitResult choose_fam_room_exit(const Catalog& catalog, SearchState& stat
       add_event(result.events, EventType::FamRoomExitResolved, kRuleFamRoomExit, 1, 1, 0);
     }
   } else if (choice == 2) {
-    // No branch is serialized for the second choice (U17).
+    // The exit branch is guarded by ResultIndex == 1 (propertyless condition
+    // defaults to Op=0 Equal, Value=1, U17); the second choice has no branch.
     result.ok = true;
     add_event(result.events, EventType::FamRoomExitIgnored, kRuleFamRoomExit, 2, 0, 0);
   } else {
@@ -3037,7 +3296,8 @@ std::vector<SearchEvent> resolve_fam_room_documents(const Catalog& catalog,
   (void)catalog;
   (void)state;
   std::vector<SearchEvent> events;
-  const bool read = choice == 1;
+  // Read branch is ResultIndex == 1 (propertyless default Value=1, U17).
+  const bool read = native_cond_result_index(choice);
   add_event(events, EventType::FamRoomDocumentsChoice, kRuleFamRoomDocs, choice,
             read ? 1 : 0, 0);
   if (read) {
@@ -3092,12 +3352,18 @@ ItemGetResult resolve_key_spot(const Catalog& catalog, const SearchState& state,
 DoorToBarResult resolve_door_to_bar(const Catalog& catalog, SearchState& state) {
   (void)catalog;
   DoorToBarResult result;
-  if (state.remain_life <= 0) {
+  // U17 recovered CS_Search_DoorToBar cases:
+  //   case 0: RemainLife Value=0 (Op default 0 Equal)
+  //   case 1: propertyless RemainLife (Op=0 Equal, Value=1 default)
+  //   case 2: RemainLife GreaterOrEqual (op 5) Value=2
+  if (native_compare_op(0, state.remain_life, 0)) {
     result.remain_life_case = 0;
-  } else if (state.remain_life == 1) {
-    result.remain_life_case = 1;  // inferred from the default-valued middle case
-  } else {
+  } else if (native_cond_remain_life(state.remain_life)) {
+    result.remain_life_case = 1;
+  } else if (native_compare_op(5, state.remain_life, 2)) {
     result.remain_life_case = 2;
+  } else {
+    result.remain_life_case = 2; // no case matched (negative); emit last bucket
   }
 
   result.end05_script = state.trip_death; // DemoBuild() constant false (p06 D11)
@@ -3200,7 +3466,8 @@ InteractionOutcome execute_interaction(const Catalog& catalog, SearchState& stat
     if (!door.ok) error = door.error;
   } else if (script == "CS_Search_FamRoomExit") {
     out.flow = InteractionFlow::FamRoomExit;
-    // Parameterless dispatch uses the default/first choice (U17).
+    // Parameterless dispatch uses the default/first choice (ResultIndex
+    // propertyless default Value=1, U17).
     FamRoomExitResult exit = choose_fam_room_exit(catalog, state, 1);
     flow_events = std::move(exit.events);
     if (!exit.ok) error = exit.error;
@@ -3211,7 +3478,8 @@ InteractionOutcome execute_interaction(const Catalog& catalog, SearchState& stat
     if (!memo.ok) error = memo.error;
   } else if (script == "CS_Search_FamRoomDocuments") {
     out.flow = InteractionFlow::FamRoomDocuments;
-    // Parameterless dispatch uses the default/first choice (Read, U17).
+    // Parameterless dispatch uses the default/first choice (Read = ResultIndex
+    // 1 via propertyless default Value=1, U17).
     flow_events = resolve_fam_room_documents(catalog, state, 1);
   } else if (script == "CS_Search_DoorToBar") {
     out.flow = InteractionFlow::DoorToBar;

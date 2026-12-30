@@ -558,14 +558,14 @@ DG_TEST(bar_talk_cases_and_drink) {
     state.acquired_tips.push_back("LustSoul");
     DG_CHECK_EQ(select_bar_talk_case(catalog, state), 1);
 
-    // Bar drink updates state, emits trace events, and keeps the Base label.
+    // Bar drink updates state, emits trace events, and preserves the recovered
+    // literal glass label "1" (sole Base FText source_string, U16).
     state = make_initial_state(catalog);
     BarDrinkResult drink = perform_bar_drink(catalog, state);
     DG_CHECK_EQ(drink.glass_drink_id, 10);
     DG_CHECK(!drink.already_used_before);
     DG_CHECK_EQ(drink.bar_drink_count, 1);
-    DG_CHECK_EQ(drink.unresolved_glass_label,
-                "@text:Base:c4ca4238a0b923820dcc509a6f75849b");
+    DG_CHECK_EQ(drink.glass_label, "1");
     DG_CHECK(state.bar_drink_used);
     DG_CHECK_EQ(state.bar_drink_count, 1);
     const SearchEvent* consumed = first_event(drink.events, EventType::BarDrinkConsumed);
