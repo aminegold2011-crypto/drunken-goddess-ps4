@@ -20,7 +20,7 @@ Evidence levels used in this document and in the JSON:
 
 | Artifact | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `analysis/gameplay/fam_runtime_recovered.json` (`dgps4.fam-runtime-recovered.v1`) | 135,823 | `5d908cc6e22194e0b23206c1ae44cdd335c1ac5e1c55424189bef103108e196a` |
+| `analysis/gameplay/fam_runtime_recovered.json` (`dgps4.fam-runtime-recovered.v1`) | 136,636 | `eeeb9a50d289a86eb28467c1acb44d281eb4408c0d12c4510178395845afe8da` |
 | `analysis/gameplay/fam_runtime_probe.json` (`dgps4.fam-recovery-probe.v1`) | 112,744 | `5ff2c7ca069a4cce00817f8aa5c53942d2f9149dd24ebce4380e13b9e2956927` |
 | `tools/gameplay/fam_runtime_model.py` (stdlib reference model) | 19,652 | `fae8ec840d6df8f4d99425d212327b9f8fd01dd939e2fbd2def058c3b2320466` |
 | `tools/gameplay/fam_recovery_probe.py` (stdlib probe + test runner) | 94,044 | `88acfc75a5628a276e6249e69a14ee17280651184ffe32fdcc005c7cc171a323` |

@@ -43,7 +43,10 @@ EXE_SHA256 = "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
 EXE_BYTES = 151393064
 
 DOSSIER_REL = Path("analysis/gameplay/fam_runtime_recovered.json")
-DOSSIER_SHA256 = "5d908cc6e22194e0b23206c1ae44cdd335c1ac5e1c55424189bef103108e196a"
+# Updated after agent-32 added native-exact CostScaler/GetCurrentFamAlcoholMax
+# evidence to the dossier (136636 bytes); the earlier p08 dossier was 135823 B
+# / 5d908cc6e22194e0b23206c1ae44cdd335c1ac5e1c55424189bef103108e196a.
+DOSSIER_SHA256 = "eeeb9a50d289a86eb28467c1acb44d281eb4408c0d12c4510178395845afe8da"
 DOSSIER_SCHEMA = "dgps4.fam-runtime-recovered.v1"
 
 INC_REL = Path("src/gameplay/fam_skill_runtime_data.inc")
