@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cmath>
 
+#include "ui/runtime/ui_native_overkill_bonus.h"
 #include "ui/runtime/ui_parse.h"
 
 namespace dg::ui {
@@ -961,7 +962,16 @@ bool instantiate_extracted_widget(WidgetCatalog& catalog, const std::string& ass
     ScreenModel model;
     int root_index = 0;
     std::string parse_error;
-    if (!parse_widget_document_flat(*doc, pkg->asset_name, &model, &root_index, &parse_error)) {
+    // WB_OverkillBonus is a native-rooted UserWidget (BCS_OverkillBonusWidget)
+    // whose cooked WidgetTree is empty; its four-child tree is built by
+    // BCS_OverkillBonusWidget::RebuildWidget from native/CDO properties.
+    if (pkg->asset_name == kOverkillBonusAsset) {
+        if (!build_overkill_bonus_model(*doc, pkg->asset_name, &model, nullptr, &parse_error)) {
+            if (error) *error = parse_error;
+            return false;
+        }
+    } else if (!parse_widget_document_flat(*doc, pkg->asset_name, &model, &root_index,
+                                           &parse_error)) {
         if (error) *error = parse_error;
         return false;
     }

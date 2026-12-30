@@ -13,6 +13,7 @@ set(DG_UI_TEST_SOURCES
     test_unicode_coverage.cpp
     test_ui_runtime.cpp
     test_ui_extracted_screen.cpp
+    test_ui_native_overkill_bonus.cpp
     test_ui_screens.cpp
     test_ui_real_renderer.cpp
     test_ui_navigation.cpp
