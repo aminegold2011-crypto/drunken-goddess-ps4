@@ -1,0 +1,2886 @@
+{
+  "schema": "p45_agent11_gvas_crosscheck_v1",
+  "task": "p45",
+  "agent": 11,
+  "role": "helper",
+  "tool": "tools/rev/p45_agent11_gvas_probe.py",
+  "repo": "C:\\dgps4-a11\\repo",
+  "refs": {
+    "owner_p45": {
+      "ref": "origin/agent-54/p45",
+      "commit": "96de3f3438f071ac7585a7ff013eea499d9b97ad"
+    },
+    "p12": {
+      "ref": "origin/agent-52/p12",
+      "commit": "44d88732056ee871a6e3350112b660eca55e849f"
+    },
+    "p73": {
+      "ref": "origin/agent-51/p73",
+      "commit": "eb2366b15ef2adf6f247cbbcca55e03f253b241f"
+    },
+    "agent53_help_p45": {
+      "ref": "origin/agent-53/help-p45",
+      "commit": "d91be4cd4e53aa6e4a3be3e72af2ea273be3c741"
+    }
+  },
+  "agent11_vectors": {
+    "total": 30,
+    "ok": 12,
+    "error": 18
+  },
+  "exe_anchors": {
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "exe_sha256_matches_pinned": true,
+    "image_base": "0x140000000",
+    "sections": [
+      {
+        "name": ".text",
+        "va": "0x140001000",
+        "vsize": 110033836
+      },
+      {
+        "name": ".rdata",
+        "va": "0x1468f1000",
+        "vsize": 30649836
+      },
+      {
+        "name": ".data",
+        "va": "0x14862c000",
+        "vsize": 5535976
+      },
+      {
+        "name": ".pdata",
+        "va": "0x148b74000",
+        "vsize": 5503500
+      },
+      {
+        "name": ".msvcjmc",
+        "va": "0x1490b4000",
+        "vsize": 8
+      },
+      {
+        "name": "_RDATA",
+        "va": "0x1490b5000",
+        "vsize": 381968
+      },
+      {
+        "name": ".rsrc",
+        "va": "0x149113000",
+        "vsize": 575212
+      },
+      {
+        "name": ".reloc",
+        "va": "0x1491a0000",
+        "vsize": 2347544
+      }
+    ],
+    "code_anchors": {
+      "checked": 35,
+      "passed": 35
+    },
+    "call_anchors": {
+      "checked": 11,
+      "passed": 11
+    },
+    "qword_anchors": {
+      "checked": 4,
+      "passed": 4
+    },
+    "failures": [],
+    "status": "pass"
+  },
+  "owner": {
+    "ref": "origin/agent-54/p45",
+    "commit": "96de3f3438f071ac7585a7ff013eea499d9b97ad",
+    "probe_check": {
+      "returncode": 0,
+      "stdout_tail": "{\n  \"status\": \"pass\",\n  \"checks\": 331,\n  \"failures\": [],\n  \"notes\": [\n    \"vectors: 20 files, 33588 bytes (ini=10, gvas=10)\",\n    \"real INI: 1932 B sha256 f438d2f362ed80b8a241dd9f55c06b0f3bc50960372c22af940ad368450cdda7 | 72 lines all CRLF | 4 sections | BCS section 49 keys = 16 BCS + 33 inherited | Version=5 line 46 | typed OK\",\n    \"edit INI: 1933 B sha256 e85a2b64b8362d898ac254be26986a1266500c2407df19dd64e6259803e2cedf | changed lines [17, 18, 24] | matches p12+p73\",\n    \"default GVAS: 1763 B sha256 f447f99c8a5871bb38bd039d4cbe1739dd5390f5cfc137536fefaa62086a5fb2 | 83 custom versions | round-trip OK | matches p12 pinned vector\"\n  ],\n  \"vectors_dir\": \"C:\\\\Users\\\\RDP\\\\AppData\\\\Local\\\\Temp\\\\p45_agent11_crosscheck_lttsmbo_\\\\owner\\\\tests\\\\rev\\\\p45_vectors\",\n  \"exe\": null\n}\n",
+      "stderr_tail": "",
+      "summary": {
+        "status": "pass",
+        "checks": 331,
+        "failures": []
+      }
+    },
+    "vectors": {
+      "checked": 10,
+      "accept_agreement": 9,
+      "divergences": [
+        {
+          "name": "gvas/leading1_trailer_nonzero.sav",
+          "owner_expect": {
+            "parse": "ok",
+            "roundtrip": true,
+            "fields": {
+              "post_class_leading_byte": 1,
+              "trailer_hex": "deadbeef",
+              "file_version": 3
+            },
+            "warnings": []
+          },
+          "ours_lenient": {
+            "ok": false,
+            "error": "invalid_guid_flag",
+            "message": "GUID presence flag -272716322 not in {0,1} (serializing path rejects >1 at 0x1412fd4a4..0x1412fd4ac via 0x1412eeca0; direct-buffer read path 0x1412fd463 returns dword != 0)"
+          },
+          "ours_strict": {
+            "ok": false,
+            "error": "invalid_guid_flag",
+            "message": "GUID presence flag -272716322 not in {0,1} (serializing path rejects >1 at 0x1412fd4a4..0x1412fd4ac via 0x1412eeca0; direct-buffer read path 0x1412fd463 returns dword != 0)"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "name": "gvas/bad_magic.sav",
+          "bytes": 1763,
+          "sha256": "97d0ed79571ce094fe1a184ed85f6d32b2fe01d51c9632f05a64e6a7b9ab6d59",
+          "owner_expect": {
+            "parse": "error",
+            "error": "bad_magic"
+          },
+          "ours_lenient": {
+            "ok": false,
+            "error": "bad_magic",
+            "message": "magic b'XGVS' != b'GVAS' (dword 0x53415647)"
+          },
+          "ours_strict": {
+            "ok": false,
+            "error": "bad_magic",
+            "message": "magic b'XGVS' != b'GVAS' (dword 0x53415647)"
+          }
+        },
+        {
+          "name": "gvas/custom_format_4.sav",
+          "bytes": 1763,
+          "sha256": "993faac083a9dca3b38235e99a159347f4df74b9c9755fc6e7ee43fee8549434",
+          "owner_expect": {
+            "parse": "ok",
+            "roundtrip": true,
+            "fields": {
+              "custom_version_format": 4,
+              "custom_version_count": 83
+            },
+            "warnings": [
+              "custom_version_format_not_3"
+            ]
+          },
+          "ours_lenient": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [
+              "custom_version_format_not_3"
+            ],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 0
+          },
+          "ours_strict": {
+            "ok": false,
+            "error": "unsupported_custom_version_format",
+            "message": "strict policy requires format 3, got 4"
+          }
+        },
+        {
+          "name": "gvas/default_BCS_GameUserSettings_83.sav",
+          "bytes": 1771,
+          "sha256": "026bf8f71a170a94a8fb48dc2d9371b2cf7e6c1a560210c8255a725c36ac6e52",
+          "owner_expect": {
+            "parse": "ok",
+            "roundtrip": true,
+            "fields": {
+              "file_version": 3,
+              "class_name_text": "/Script/Bacchus.BCS_GameUserSettings",
+              "post_class_leading_byte": 0,
+              "trailer_hex": "00000000",
+              "custom_version_count": 83
+            },
+            "warnings": []
+          },
+          "ours_lenient": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 0
+          },
+          "ours_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 0
+          }
+        },
+        {
+          "name": "gvas/default_BCS_SaveGame_83.sav",
+          "bytes": 1763,
+          "sha256": "f447f99c8a5871bb38bd039d4cbe1739dd5390f5cfc137536fefaa62086a5fb2",
+          "owner_expect": {
+            "parse": "ok",
+            "roundtrip": true,
+            "fields": {
+              "file_version": 3,
+              "ue4_version": 522,
+              "ue5_version": 1018,
+              "engine_major": 5,
+              "engine_minor": 8,
+              "engine_patch": 4,
+              "engine_changelist": 58902052,
+              "branch_text": "++UE5+Release-5.8",
+              "custom_version_format": 3,
+              "custom_version_count": 83,
+              "class_name_text": "/Script/Bacchus.BCS_SaveGame",
+              "post_class_leading_byte": 0,
+              "trailer_hex": "00000000"
+            },
+            "warnings": [],
+            "pinned_sha256": "f447f99c8a5871bb38bd039d4cbe1739dd5390f5cfc137536fefaa62086a5fb2"
+          },
+          "ours_lenient": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 0
+          },
+          "ours_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 0
+          }
+        },
+        {
+          "name": "gvas/fileversion_2_legacy.sav",
+          "bytes": 44,
+          "sha256": "e15e75999d406595df3d003df87e2b352c9464d5403d6ed7735ebc645065f87c",
+          "owner_expect": {
+            "parse": "error",
+            "error": "legacy_file_version",
+            "pinned_sha256": "e15e75999d406595df3d003df87e2b352c9464d5403d6ed7735ebc645065f87c"
+          },
+          "ours_lenient": {
+            "ok": false,
+            "error": "legacy_file_version",
+            "message": "FileVersion 2: loader takes legacy branch (<3); layout not modeled"
+          },
+          "ours_strict": {
+            "ok": false,
+            "error": "legacy_file_version",
+            "message": "FileVersion 2: loader takes legacy branch (<3); layout not modeled"
+          }
+        },
+        {
+          "name": "gvas/fileversion_4_83.sav",
+          "bytes": 1763,
+          "sha256": "37655aea99ace9fc2e7f33651e1d9986cfd025cccabbd46581992a436e2128de",
+          "owner_expect": {
+            "parse": "ok",
+            "roundtrip": true,
+            "fields": {
+              "file_version": 4,
+              "class_name_text": "/Script/Bacchus.BCS_SaveGame",
+              "custom_version_count": 83
+            },
+            "warnings": []
+          },
+          "ours_lenient": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [
+              "file_version_not_3"
+            ],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 0
+          },
+          "ours_strict": {
+            "ok": false,
+            "error": "unsupported_file_version",
+            "message": "strict policy requires FileVersion 3, got 4"
+          }
+        },
+        {
+          "name": "gvas/fileversion_65_83.sav",
+          "bytes": 1763,
+          "sha256": "c84e08c71b331d11b7ee9578b23ae26b7264b0742fb61b5927f5dbb254d11fdc",
+          "owner_expect": {
+            "parse": "ok",
+            "roundtrip": true,
+            "fields": {
+              "file_version": 65,
+              "class_name_text": "/Script/Bacchus.BCS_SaveGame"
+            },
+            "warnings": []
+          },
+          "ours_lenient": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [
+              "file_version_not_3"
+            ],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 0
+          },
+          "ours_strict": {
+            "ok": false,
+            "error": "unsupported_file_version",
+            "message": "strict policy requires FileVersion 3, got 65"
+          }
+        },
+        {
+          "name": "gvas/leading1_trailer_nonzero.sav",
+          "bytes": 1763,
+          "sha256": "6a4df20e536b7a913a2238bf917b54cf3936537da14a53610c83f2211bb7f24f",
+          "owner_expect": {
+            "parse": "ok",
+            "roundtrip": true,
+            "fields": {
+              "post_class_leading_byte": 1,
+              "trailer_hex": "deadbeef",
+              "file_version": 3
+            },
+            "warnings": []
+          },
+          "ours_lenient": {
+            "ok": false,
+            "error": "invalid_guid_flag",
+            "message": "GUID presence flag -272716322 not in {0,1} (serializing path rejects >1 at 0x1412fd4a4..0x1412fd4ac via 0x1412eeca0; direct-buffer read path 0x1412fd463 returns dword != 0)"
+          },
+          "ours_strict": {
+            "ok": false,
+            "error": "invalid_guid_flag",
+            "message": "GUID presence flag -272716322 not in {0,1} (serializing path rejects >1 at 0x1412fd4a4..0x1412fd4ac via 0x1412eeca0; direct-buffer read path 0x1412fd463 returns dword != 0)"
+          }
+        },
+        {
+          "name": "gvas/truncated_header_1600.sav",
+          "bytes": 1600,
+          "sha256": "c36e959e724a8a515818029c06fb5ea90e9db8707d37416a5cd559fbf52cd927",
+          "owner_expect": {
+            "parse": "error",
+            "error": "truncated"
+          },
+          "ours_lenient": {
+            "ok": false,
+            "error": "truncated",
+            "message": "custom version table needs 1660 bytes have 1544"
+          },
+          "ours_strict": {
+            "ok": false,
+            "error": "truncated",
+            "message": "custom version table needs 1660 bytes have 1544"
+          }
+        },
+        {
+          "name": "gvas/unknown_class.sav",
+          "bytes": 1766,
+          "sha256": "275916f7e69868d1186d3d0d36b00357c8816b28c883fb9d859f29327ccbc2ec",
+          "owner_expect": {
+            "parse": "ok",
+            "roundtrip": true,
+            "fields": {
+              "class_name_text": "/Script/Bacchus.BCS_NoSuchClass"
+            },
+            "warnings": [
+              "class_not_registered_in_p45_catalog"
+            ]
+          },
+          "ours_lenient": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 0
+          },
+          "ours_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 0
+          }
+        }
+      ],
+      "warning_only_differences": [
+        "gvas/fileversion_4_83.sav",
+        "gvas/fileversion_65_83.sav",
+        "gvas/unknown_class.sav"
+      ]
+    }
+  },
+  "p12": {
+    "ref": "origin/agent-52/p12",
+    "commit": "44d88732056ee871a6e3350112b660eca55e849f",
+    "tests": {
+      "returncode": 0,
+      "ran_line": "Ran 73 tests in 0.076s",
+      "status_line": "OK",
+      "stderr_tail": "ll_vectors_tolerant) ... ok\ntest_legacy_file_version2_refused (test_bcs_save_codec.VectorRoundTripTests.test_legacy_file_version2_refused) ... ok\ntest_strict_policy_roundtrip (test_bcs_save_codec.VectorRoundTripTests.test_strict_policy_roundtrip) ... ok\ntest_typed_roundtrip_all_valid_vectors_tolerant (test_bcs_save_codec.VectorRoundTripTests.test_typed_roundtrip_all_valid_vectors_tolerant) ... ok\ntest_manifest_matches_files_and_generator (test_bcs_save_codec.VectorTests.test_manifest_matches_files_and_generator) ... ok\ntest_pinned_spec_hashes (test_bcs_save_codec.VectorTests.test_pinned_spec_hashes) ... ok\ntest_provenance_counts (test_bcs_save_codec.VectorTests.test_provenance_counts) ... ok\n\n----------------------------------------------------------------------\nRan 73 tests in 0.076s\n\nOK\n"
+    },
+    "vectors": {
+      "checked": 16,
+      "divergences": [],
+      "rows": [
+        {
+          "name": "bcs_savegame_default.sav",
+          "sha256": "f447f99c8a5871bb38bd039d4cbe1739dd5390f5cfc137536fefaa62086a5fb2",
+          "ours_lenient": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 0
+          },
+          "ours_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 0
+          },
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "bcs_savegame_file_version4.sav",
+          "sha256": "37655aea99ace9fc2e7f33651e1d9986cfd025cccabbd46581992a436e2128de",
+          "ours_lenient": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [
+              "file_version_not_3"
+            ],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 0
+          },
+          "ours_strict": {
+            "ok": false,
+            "error": "unsupported_file_version",
+            "message": "strict policy requires FileVersion 3, got 4"
+          },
+          "p12_strict": {
+            "ok": false,
+            "error": "UNSUPPORTED_VERSION",
+            "message": "FileVersion 4 refused by strict policy (expected 3)"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "bcs_savegame_future_data_version.sav",
+          "sha256": "908d832592b96003fbc0617b80bd45a00bbbe919ea6878a1a2d074630518e343",
+          "ours_lenient": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 1
+          },
+          "ours_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 1
+          },
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "bcs_savegame_map_int_int.sav",
+          "sha256": "a2236f0945be8f70a9bc045b351d531922bb8d4bbc4a43a00c8b6af860e634e4",
+          "ours_lenient": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 2
+          },
+          "ours_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 2
+          },
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "bcs_savegame_map_name_int.sav",
+          "sha256": "128b69d5679e1c5a4e0af62eda892b24c6f80688f14acb1ee0cc54f412d4650e",
+          "ours_lenient": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 1
+          },
+          "ours_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 1
+          },
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "bcs_savegame_scalars.sav",
+          "sha256": "1b01c3b02731f161bbe8987b8f4871c69084c80b17c807d8910212870a8bf2be",
+          "ours_lenient": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 8
+          },
+          "ours_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 8
+          },
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "bcs_savegame_search_state.sav",
+          "sha256": "f86d2d3be313ff9e3faa4258ca9bcd5892d34301640d8460e176ba08bba5d2ce",
+          "ours_lenient": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 4
+          },
+          "ours_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 4
+          },
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "bcs_savegame_soul_array.sav",
+          "sha256": "6fda7192c88bef905328602a61baabc5d77a6cc6a33f9855bbbde4534204f92e",
+          "ours_lenient": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 1
+          },
+          "ours_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 1
+          },
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "bcs_savegame_unknown_field.sav",
+          "sha256": "18063dfa9c5b2ffd0186a548e32919bc62aa7f29e086c0e446926fc7d4218b0c",
+          "ours_lenient": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 1
+          },
+          "ours_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 1
+          },
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "bcs_system_culture.sav",
+          "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+          "ours_lenient": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 2
+          },
+          "ours_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 2
+          },
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "bcs_system_default.sav",
+          "sha256": "4bc2ebdeb2ec01d3b429e6a065b3fe0643d79061bf44d115fc489a2f55824b2a",
+          "ours_lenient": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 0
+          },
+          "ours_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 0
+          },
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "p12_file_version2.sav",
+          "sha256": "e15e75999d406595df3d003df87e2b352c9464d5403d6ed7735ebc645065f87c",
+          "ours_lenient": {
+            "ok": false,
+            "error": "legacy_file_version",
+            "message": "FileVersion 2: loader takes legacy branch (<3); layout not modeled"
+          },
+          "ours_strict": {
+            "ok": false,
+            "error": "legacy_file_version",
+            "message": "FileVersion 2: loader takes legacy branch (<3); layout not modeled"
+          },
+          "p12_strict": {
+            "ok": false,
+            "error": "UNSUPPORTED_VERSION",
+            "message": "FileVersion 2 is older than the recovered v3 layout"
+          },
+          "p12_tolerant": {
+            "ok": false,
+            "error": "UNSUPPORTED_VERSION",
+            "message": "FileVersion 2 is older than the recovered v3 layout"
+          }
+        },
+        {
+          "name": "p12_savegame_forward_props.sav",
+          "sha256": "7234d28d6b6154bbb538a215a6ac43b4acbd66aec26018a93e6116f9d74e1ab1",
+          "ours_lenient": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 5
+          },
+          "ours_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 5
+          },
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "p12_savegame_search_populated.sav",
+          "sha256": "4e05b15ca3370520b92a7f39e02efb73ea8029789a53487e73ce83f6dc9d94a3",
+          "ours_lenient": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 3
+          },
+          "ours_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 3
+          },
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "p12_settings_gvas_nondefault.sav",
+          "sha256": "547e42a5d66035ff90862662e0a11a4d831e6f8de1c6e7c38a494f49dd4255b3",
+          "ours_lenient": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 10
+          },
+          "ours_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 10
+          },
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "p12_system_utf16.sav",
+          "sha256": "681964339fd55bec5e6384a3947780d6b4488f14259fd0cb9bcd98c8b47770a7",
+          "ours_lenient": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 2
+          },
+          "ours_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 2
+          },
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        }
+      ]
+    },
+    "on_agent11_vectors": {
+      "checked": 30,
+      "divergences": [
+        {
+          "name": "leading_ff_trailer_flag_1_guid.sav",
+          "ours_ok": true,
+          "our_error": null,
+          "p12_tolerant": {
+            "ok": false,
+            "error": "PARSE_ERROR",
+            "message": "16 unexpected trailing bytes after 4-byte trailer"
+          },
+          "p12_strict": {
+            "ok": false,
+            "error": "PARSE_ERROR",
+            "message": "16 unexpected trailing bytes after 4-byte trailer"
+          }
+        },
+        {
+          "name": "custom_format_4.sav",
+          "ours_ok": true,
+          "our_error": null,
+          "p12_tolerant": {
+            "ok": false,
+            "error": "UNSUPPORTED_VERSION",
+            "message": "CustomVersionFormat 4 not supported (only 3)"
+          },
+          "p12_strict": {
+            "ok": false,
+            "error": "UNSUPPORTED_VERSION",
+            "message": "CustomVersionFormat 4 not supported (only 3)"
+          }
+        },
+        {
+          "name": "invalid_guid_flag.sav",
+          "ours_ok": false,
+          "our_error": "invalid_guid_flag",
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "02000000"
+          },
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "02000000"
+          }
+        },
+        {
+          "name": "bad_tag_int.sav",
+          "ours_ok": false,
+          "our_error": "unexpected_property_tag",
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "bool_payload_nonempty.sav",
+          "ours_ok": false,
+          "our_error": "invalid_bool_payload",
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "enum_missing_prefix.sav",
+          "ours_ok": false,
+          "our_error": "invalid_enum_value",
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "array_negative_count.sav",
+          "ours_ok": false,
+          "our_error": "invalid_array_count",
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "array_truncated_int.sav",
+          "ours_ok": false,
+          "our_error": "truncated",
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "map_removed_nonzero.sav",
+          "ours_ok": false,
+          "our_error": "non_zero_map_removed_count",
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "map_duplicate_key.sav",
+          "ours_ok": false,
+          "our_error": "duplicate_map_key",
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "non_finite_float.sav",
+          "ours_ok": false,
+          "our_error": "non_finite_float",
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "name": "default_BCS_SaveGame_83.sav",
+          "ours_ok": true,
+          "our_error": null,
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "default_BCS_GameUserSettings_83.sav",
+          "ours_ok": true,
+          "our_error": null,
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "props_all_scalars.sav",
+          "ours_ok": true,
+          "our_error": null,
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "props_collections.sav",
+          "ours_ok": true,
+          "our_error": null,
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "props_unicode_strings.sav",
+          "ours_ok": true,
+          "our_error": null,
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "props_unknown_struct_raw.sav",
+          "ours_ok": true,
+          "our_error": null,
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "leading_byte_1_flag_0.sav",
+          "ours_ok": true,
+          "our_error": null,
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 1,
+            "trailer_hex": "00000000"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 1,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "leading_ff_trailer_flag_1_guid.sav",
+          "ours_ok": true,
+          "our_error": null,
+          "p12_strict": {
+            "ok": false,
+            "error": "PARSE_ERROR",
+            "message": "16 unexpected trailing bytes after 4-byte trailer"
+          },
+          "p12_tolerant": {
+            "ok": false,
+            "error": "PARSE_ERROR",
+            "message": "16 unexpected trailing bytes after 4-byte trailer"
+          }
+        },
+        {
+          "name": "fileversion_4_83.sav",
+          "ours_ok": true,
+          "our_error": null,
+          "p12_strict": {
+            "ok": false,
+            "error": "UNSUPPORTED_VERSION",
+            "message": "FileVersion 4 refused by strict policy (expected 3)"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "fileversion_65_83.sav",
+          "ours_ok": true,
+          "our_error": null,
+          "p12_strict": {
+            "ok": false,
+            "error": "UNSUPPORTED_VERSION",
+            "message": "FileVersion 65 refused by strict policy (expected 3)"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "custom_format_4.sav",
+          "ours_ok": true,
+          "our_error": null,
+          "p12_strict": {
+            "ok": false,
+            "error": "UNSUPPORTED_VERSION",
+            "message": "CustomVersionFormat 4 not supported (only 3)"
+          },
+          "p12_tolerant": {
+            "ok": false,
+            "error": "UNSUPPORTED_VERSION",
+            "message": "CustomVersionFormat 4 not supported (only 3)"
+          }
+        },
+        {
+          "name": "unknown_class.sav",
+          "ours_ok": true,
+          "our_error": null,
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "bad_magic.sav",
+          "ours_ok": false,
+          "our_error": "bad_magic",
+          "p12_strict": {
+            "ok": false,
+            "error": "INVALID_ENVELOPE",
+            "message": "bad magic b'XGVS' (expected b'GVAS', dword 0x53415647)"
+          },
+          "p12_tolerant": {
+            "ok": false,
+            "error": "INVALID_ENVELOPE",
+            "message": "bad magic b'XGVS' (expected b'GVAS', dword 0x53415647)"
+          }
+        },
+        {
+          "name": "fileversion_2_legacy.sav",
+          "ours_ok": false,
+          "our_error": "legacy_file_version",
+          "p12_strict": {
+            "ok": false,
+            "error": "UNSUPPORTED_VERSION",
+            "message": "FileVersion 2 is older than the recovered v3 layout"
+          },
+          "p12_tolerant": {
+            "ok": false,
+            "error": "UNSUPPORTED_VERSION",
+            "message": "FileVersion 2 is older than the recovered v3 layout"
+          }
+        },
+        {
+          "name": "truncated_header_1600.sav",
+          "ours_ok": false,
+          "our_error": "truncated",
+          "p12_strict": {
+            "ok": false,
+            "error": "PARSE_ERROR",
+            "message": "custom version table truncated: count 83 needs 1660 bytes, have 1544"
+          },
+          "p12_tolerant": {
+            "ok": false,
+            "error": "PARSE_ERROR",
+            "message": "custom version table truncated: count 83 needs 1660 bytes, have 1544"
+          }
+        },
+        {
+          "name": "invalid_guid_flag.sav",
+          "ours_ok": false,
+          "our_error": "invalid_guid_flag",
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "02000000"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "02000000"
+          }
+        },
+        {
+          "name": "truncated_guid.sav",
+          "ours_ok": false,
+          "our_error": "truncated_guid",
+          "p12_strict": {
+            "ok": false,
+            "error": "PARSE_ERROR",
+            "message": "8 unexpected trailing bytes after 4-byte trailer"
+          },
+          "p12_tolerant": {
+            "ok": false,
+            "error": "PARSE_ERROR",
+            "message": "8 unexpected trailing bytes after 4-byte trailer"
+          }
+        },
+        {
+          "name": "trailing_byte.sav",
+          "ours_ok": false,
+          "our_error": "trailing_bytes",
+          "p12_strict": {
+            "ok": false,
+            "error": "PARSE_ERROR",
+            "message": "1 unexpected trailing bytes after 4-byte trailer"
+          },
+          "p12_tolerant": {
+            "ok": false,
+            "error": "PARSE_ERROR",
+            "message": "1 unexpected trailing bytes after 4-byte trailer"
+          }
+        },
+        {
+          "name": "truncated_trailer.sav",
+          "ours_ok": false,
+          "our_error": "truncated_trailer",
+          "p12_strict": {
+            "ok": false,
+            "error": "PARSE_ERROR",
+            "message": "truncated 4-byte trailer after 'None' terminator (2 bytes left)"
+          },
+          "p12_tolerant": {
+            "ok": false,
+            "error": "PARSE_ERROR",
+            "message": "truncated 4-byte trailer after 'None' terminator (2 bytes left)"
+          }
+        },
+        {
+          "name": "duplicate_property.sav",
+          "ours_ok": false,
+          "our_error": "duplicate_property",
+          "p12_strict": {
+            "ok": false,
+            "error": "PARSE_ERROR",
+            "message": "duplicate property name 'Score' in property list"
+          },
+          "p12_tolerant": {
+            "ok": false,
+            "error": "PARSE_ERROR",
+            "message": "duplicate property name 'Score' in property list"
+          }
+        },
+        {
+          "name": "bad_tag_int.sav",
+          "ours_ok": false,
+          "our_error": "unexpected_property_tag",
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "bool_payload_nonempty.sav",
+          "ours_ok": false,
+          "our_error": "invalid_bool_payload",
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "enum_missing_prefix.sav",
+          "ours_ok": false,
+          "our_error": "invalid_enum_value",
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "array_negative_count.sav",
+          "ours_ok": false,
+          "our_error": "invalid_array_count",
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "array_truncated_int.sav",
+          "ours_ok": false,
+          "our_error": "truncated",
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "map_removed_nonzero.sav",
+          "ours_ok": false,
+          "our_error": "non_zero_map_removed_count",
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "map_duplicate_key.sav",
+          "ours_ok": false,
+          "our_error": "duplicate_map_key",
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "non_finite_float.sav",
+          "ours_ok": false,
+          "our_error": "non_finite_float",
+          "p12_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          },
+          "p12_tolerant": {
+            "ok": true,
+            "roundtrip": true,
+            "leading_byte": 0,
+            "trailer_hex": "00000000"
+          }
+        },
+        {
+          "name": "property_size_overflow.sav",
+          "ours_ok": false,
+          "our_error": "invalid_property_size",
+          "p12_strict": {
+            "ok": false,
+            "error": "PARSE_ERROR",
+            "message": "property 'Score' declares invalid payload size 99999 (remaining 18)"
+          },
+          "p12_tolerant": {
+            "ok": false,
+            "error": "PARSE_ERROR",
+            "message": "property 'Score' declares invalid payload size 99999 (remaining 18)"
+          }
+        },
+        {
+          "name": "truncated_property_payload.sav",
+          "ours_ok": false,
+          "our_error": "truncated",
+          "p12_strict": {
+            "ok": false,
+            "error": "PARSE_ERROR",
+            "message": "truncated property name length at offset 1796"
+          },
+          "p12_tolerant": {
+            "ok": false,
+            "error": "PARSE_ERROR",
+            "message": "truncated property name length at offset 1796"
+          }
+        }
+      ]
+    }
+  },
+  "p73": {
+    "ref": "origin/agent-51/p73",
+    "commit": "eb2366b15ef2adf6f247cbbcca55e03f253b241f",
+    "toolchain": {
+      "cmake": "C:\\Program Files\\CMake\\bin\\cmake.exe",
+      "ninja": "C:\\ProgramData\\chocolatey\\bin\\ninja.exe",
+      "gxx": "C:\\mingw64\\bin\\g++.exe"
+    },
+    "generated_fixtures": {
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "5b2ffd0186a548e32919bc62aa7f29e086c0e446926fc7d4218b0c\nWROTE bcs_system_culture.sav 1869 d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071\nWROTE bcs_system_default.sav 1769 4bc2ebdeb2ec01d3b429e6a065b3fe0643d79061bf44d115fc489a2f55824b2a\nWROTE game_user_settings.ini 1386 f0170b0810659efe1bb413205aac73003c869b82082a9c5c92931a77103215ce\nWROTE game_user_settings_corrupt.ini 74 9c9de21b4dd66985a76e4c565ec0fdaea0537e6e481178872f7131c5971fc589\nWROTE game_user_settings_minimal.ini 124 50c6bc8858d50e3455236231c97ebb25b7da5a9710467f5cebd9685d49ec5b85\n\n14 fixtures (written), 0 failure(s)\n",
+      "count": 11,
+      "rows": [
+        {
+          "name": "bcs_savegame_default.sav",
+          "sha256": "f447f99c8a5871bb38bd039d4cbe1739dd5390f5cfc137536fefaa62086a5fb2",
+          "bytes": 1763,
+          "ours_lenient": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 0
+          },
+          "ours_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 0
+          }
+        },
+        {
+          "name": "bcs_savegame_file_version4.sav",
+          "sha256": "37655aea99ace9fc2e7f33651e1d9986cfd025cccabbd46581992a436e2128de",
+          "bytes": 1763,
+          "ours_lenient": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [
+              "file_version_not_3"
+            ],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 0
+          },
+          "ours_strict": {
+            "ok": false,
+            "error": "unsupported_file_version",
+            "message": "strict policy requires FileVersion 3, got 4"
+          }
+        },
+        {
+          "name": "bcs_savegame_future_data_version.sav",
+          "sha256": "908d832592b96003fbc0617b80bd45a00bbbe919ea6878a1a2d074630518e343",
+          "bytes": 1812,
+          "ours_lenient": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 1
+          },
+          "ours_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 1
+          }
+        },
+        {
+          "name": "bcs_savegame_map_int_int.sav",
+          "sha256": "a2236f0945be8f70a9bc045b351d531922bb8d4bbc4a43a00c8b6af860e634e4",
+          "bytes": 1924,
+          "ours_lenient": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 2
+          },
+          "ours_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 2
+          }
+        },
+        {
+          "name": "bcs_savegame_map_name_int.sav",
+          "sha256": "128b69d5679e1c5a4e0af62eda892b24c6f80688f14acb1ee0cc54f412d4650e",
+          "bytes": 1876,
+          "ours_lenient": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 1
+          },
+          "ours_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 1
+          }
+        },
+        {
+          "name": "bcs_savegame_scalars.sav",
+          "sha256": "1b01c3b02731f161bbe8987b8f4871c69084c80b17c807d8910212870a8bf2be",
+          "bytes": 2327,
+          "ours_lenient": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 8
+          },
+          "ours_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 8
+          }
+        },
+        {
+          "name": "bcs_savegame_search_state.sav",
+          "sha256": "f86d2d3be313ff9e3faa4258ca9bcd5892d34301640d8460e176ba08bba5d2ce",
+          "bytes": 2208,
+          "ours_lenient": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 4
+          },
+          "ours_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 4
+          }
+        },
+        {
+          "name": "bcs_savegame_soul_array.sav",
+          "sha256": "6fda7192c88bef905328602a61baabc5d77a6cc6a33f9855bbbde4534204f92e",
+          "bytes": 2107,
+          "ours_lenient": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 1
+          },
+          "ours_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 1
+          }
+        },
+        {
+          "name": "bcs_savegame_unknown_field.sav",
+          "sha256": "18063dfa9c5b2ffd0186a548e32919bc62aa7f29e086c0e446926fc7d4218b0c",
+          "bytes": 1804,
+          "ours_lenient": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 1
+          },
+          "ours_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 1
+          }
+        },
+        {
+          "name": "bcs_system_culture.sav",
+          "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+          "bytes": 1869,
+          "ours_lenient": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 2
+          },
+          "ours_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 2
+          }
+        },
+        {
+          "name": "bcs_system_default.sav",
+          "sha256": "4bc2ebdeb2ec01d3b429e6a065b3fe0643d79061bf44d115fc489a2f55824b2a",
+          "bytes": 1769,
+          "ours_lenient": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 0
+          },
+          "ours_strict": {
+            "ok": true,
+            "roundtrip": true,
+            "warnings": [],
+            "leading_byte": 0,
+            "trailer_hex": "00000000",
+            "property_count": 0
+          }
+        }
+      ]
+    },
+    "configure": {
+      "returncode": 0,
+      "stdout_tail": "-- The CXX compiler identification is GNU 14.2.0\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: C:/mingw64/bin/g++.exe - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Configuring done (1.0s)\n-- Generating done (0.1s)\n-- Build files have been written to: C:/Users/RDP/AppData/Local/Temp/p45_agent11_crosscheck_lttsmbo_/p73_build\n",
+      "stderr_tail": ""
+    },
+    "build": {
+      "returncode": 0,
+      "stdout_tail": "es/dg_save_ps4sim.dir/src/settings_store.cpp.obj\n[23/38] Building CXX object CMakeFiles/dg_save_ps4sim.dir/src/paths.cpp.obj\n[24/38] Building CXX object CMakeFiles/dg_save_ps4sim.dir/src/bcs_paths.cpp.obj\n[25/38] Building CXX object CMakeFiles/dg_save_ps4sim.dir/src/gameplay.cpp.obj\n[26/38] Linking CXX static library libdg_save.a\n[27/38] Building CXX object CMakeFiles/dg_save_ps4sim.dir/src/bcs_settings_ini.cpp.obj\n[28/38] Building CXX object CMakeFiles/dg_save_ps4sim.dir/src/gvas.cpp.obj\n[29/38] Building CXX object CMakeFiles/dg_save_ps4sim.dir/src/bcs_save.cpp.obj\n[30/38] Building CXX object CMakeFiles/dg_save_bcs_tests.dir/tests/test_bcs_save.cpp.obj\n[31/38] Linking CXX static library libdg_save_ps4sim.a\n[32/38] Linking CXX executable dg_save_bcs_tests.exe\n[33/38] Building CXX object CMakeFiles/dg_save_bcs_tests_ps4sim.dir/tests/test_bcs_save.cpp.obj\n[34/38] Linking CXX executable dg_save_bcs_tests_ps4sim.exe\n[35/38] Building CXX object CMakeFiles/dg_save_tests.dir/tests/test_save.cpp.obj\n[36/38] Linking CXX executable dg_save_tests.exe\n[37/38] Building CXX object CMakeFiles/dg_save_tests_ps4sim.dir/tests/test_save.cpp.obj\n[38/38] Linking CXX executable dg_save_tests_ps4sim.exe\n",
+      "stderr_tail": ""
+    },
+    "tests": [
+      {
+        "exe": "dg_save_bcs_tests.exe",
+        "returncode": 0,
+        "last_lines": [
+          "[PASS] enum_spellings (27 checks)",
+          "[PASS] paths_host_ps4_and_overrides (40 checks)",
+          "bcs_save tests: 693 checks, 0 failures"
+        ],
+        "stderr_tail": ""
+      },
+      {
+        "exe": "dg_save_tests.exe",
+        "returncode": 0,
+        "last_lines": [
+          "[PASS] AchievementsSaveRoundTripAndValidation",
+          "[PASS] PathLayoutsAndPs4Selection",
+          "Tests: 31, Checks: 1186, Failed tests: 0, Failed checks: 0"
+        ],
+        "stderr_tail": ""
+      }
+    ],
+    "runner": {
+      "compile_returncode": 0,
+      "returncode": 0,
+      "files_run": 40,
+      "parsed": 31,
+      "rows": [
+        {
+          "name": "default_BCS_SaveGame_83.sav",
+          "source": "agent11",
+          "ours_ok": true,
+          "our_error": null,
+          "p73": {
+            "ok": true,
+            "roundtrip": true,
+            "extra": []
+          }
+        },
+        {
+          "name": "default_BCS_GameUserSettings_83.sav",
+          "source": "agent11",
+          "ours_ok": true,
+          "our_error": null,
+          "p73": {
+            "ok": true,
+            "roundtrip": true,
+            "extra": []
+          }
+        },
+        {
+          "name": "props_all_scalars.sav",
+          "source": "agent11",
+          "ours_ok": true,
+          "our_error": null,
+          "p73": {
+            "ok": true,
+            "roundtrip": true,
+            "extra": []
+          }
+        },
+        {
+          "name": "props_collections.sav",
+          "source": "agent11",
+          "ours_ok": true,
+          "our_error": null,
+          "p73": {
+            "ok": true,
+            "roundtrip": true,
+            "extra": []
+          }
+        },
+        {
+          "name": "props_unicode_strings.sav",
+          "source": "agent11",
+          "ours_ok": true,
+          "our_error": null,
+          "p73": {
+            "ok": true,
+            "roundtrip": true,
+            "extra": []
+          }
+        },
+        {
+          "name": "props_unknown_struct_raw.sav",
+          "source": "agent11",
+          "ours_ok": true,
+          "our_error": null,
+          "p73": {
+            "ok": false,
+            "error": "ParseError",
+            "message": "FString length out of bounds for property name"
+          }
+        },
+        {
+          "name": "leading_byte_1_flag_0.sav",
+          "source": "agent11",
+          "ours_ok": true,
+          "our_error": null,
+          "p73": {
+            "ok": true,
+            "roundtrip": true,
+            "extra": []
+          }
+        },
+        {
+          "name": "leading_ff_trailer_flag_1_guid.sav",
+          "source": "agent11",
+          "ours_ok": true,
+          "our_error": null,
+          "p73": {
+            "ok": false,
+            "error": "ParseError",
+            "message": "trailing bytes after GVAS trailer"
+          }
+        },
+        {
+          "name": "fileversion_4_83.sav",
+          "source": "agent11",
+          "ours_ok": true,
+          "our_error": null,
+          "p73": {
+            "ok": false,
+            "error": "UnsupportedVersion",
+            "message": "unsupported GVAS FileVersion 4 (host loader accepts only 3)"
+          }
+        },
+        {
+          "name": "fileversion_65_83.sav",
+          "source": "agent11",
+          "ours_ok": true,
+          "our_error": null,
+          "p73": {
+            "ok": false,
+            "error": "UnsupportedVersion",
+            "message": "unsupported GVAS FileVersion 65 (host loader accepts only 3)"
+          }
+        },
+        {
+          "name": "custom_format_4.sav",
+          "source": "agent11",
+          "ours_ok": true,
+          "our_error": null,
+          "p73": {
+            "ok": false,
+            "error": "UnsupportedVersion",
+            "message": "unsupported CustomVersionFormat 4"
+          }
+        },
+        {
+          "name": "unknown_class.sav",
+          "source": "agent11",
+          "ours_ok": true,
+          "our_error": null,
+          "p73": {
+            "ok": true,
+            "roundtrip": true,
+            "extra": []
+          }
+        },
+        {
+          "name": "bad_magic.sav",
+          "source": "agent11",
+          "ours_ok": false,
+          "our_error": "bad_magic",
+          "p73": {
+            "ok": false,
+            "error": "InvalidEnvelope",
+            "message": "bad GVAS magic (expected 47 56 41 53)"
+          }
+        },
+        {
+          "name": "fileversion_2_legacy.sav",
+          "source": "agent11",
+          "ours_ok": false,
+          "our_error": "legacy_file_version",
+          "p73": {
+            "ok": false,
+            "error": "UnsupportedVersion",
+            "message": "unsupported GVAS FileVersion 2 (host loader accepts only 3)"
+          }
+        },
+        {
+          "name": "truncated_header_1600.sav",
+          "source": "agent11",
+          "ours_ok": false,
+          "our_error": "truncated",
+          "p73": {
+            "ok": false,
+            "error": "ParseError",
+            "message": "invalid custom version count"
+          }
+        },
+        {
+          "name": "invalid_guid_flag.sav",
+          "source": "agent11",
+          "ours_ok": false,
+          "our_error": "invalid_guid_flag",
+          "p73": {
+            "ok": true,
+            "roundtrip": true,
+            "extra": []
+          }
+        },
+        {
+          "name": "truncated_guid.sav",
+          "source": "agent11",
+          "ours_ok": false,
+          "our_error": "truncated_guid",
+          "p73": {
+            "ok": false,
+            "error": "ParseError",
+            "message": "trailing bytes after GVAS trailer"
+          }
+        },
+        {
+          "name": "trailing_byte.sav",
+          "source": "agent11",
+          "ours_ok": false,
+          "our_error": "trailing_bytes",
+          "p73": {
+            "ok": false,
+            "error": "ParseError",
+            "message": "trailing bytes after GVAS trailer"
+          }
+        },
+        {
+          "name": "truncated_trailer.sav",
+          "source": "agent11",
+          "ours_ok": false,
+          "our_error": "truncated_trailer",
+          "p73": {
+            "ok": false,
+            "error": "ParseError",
+            "message": "truncated GVAS trailer"
+          }
+        },
+        {
+          "name": "duplicate_property.sav",
+          "source": "agent11",
+          "ours_ok": false,
+          "our_error": "duplicate_property",
+          "p73": {
+            "ok": true,
+            "roundtrip": true,
+            "extra": []
+          }
+        },
+        {
+          "name": "bad_tag_int.sav",
+          "source": "agent11",
+          "ours_ok": false,
+          "our_error": "unexpected_property_tag",
+          "p73": {
+            "ok": true,
+            "roundtrip": true,
+            "extra": []
+          }
+        },
+        {
+          "name": "bool_payload_nonempty.sav",
+          "source": "agent11",
+          "ours_ok": false,
+          "our_error": "invalid_bool_payload",
+          "p73": {
+            "ok": false,
+            "error": "ParseError",
+            "message": "BoolProperty must have size 0: BadBool"
+          }
+        },
+        {
+          "name": "enum_missing_prefix.sav",
+          "source": "agent11",
+          "ours_ok": false,
+          "our_error": "invalid_enum_value",
+          "p73": {
+            "ok": true,
+            "roundtrip": true,
+            "extra": []
+          }
+        },
+        {
+          "name": "array_negative_count.sav",
+          "source": "agent11",
+          "ours_ok": false,
+          "our_error": "invalid_array_count",
+          "p73": {
+            "ok": false,
+            "error": "ParseError",
+            "message": "negative array count"
+          }
+        },
+        {
+          "name": "array_truncated_int.sav",
+          "source": "agent11",
+          "ours_ok": false,
+          "our_error": "truncated",
+          "p73": {
+            "ok": false,
+            "error": "ParseError",
+            "message": "array count out of bounds"
+          }
+        },
+        {
+          "name": "map_removed_nonzero.sav",
+          "source": "agent11",
+          "ours_ok": false,
+          "our_error": "non_zero_map_removed_count",
+          "p73": {
+            "ok": false,
+            "error": "ParseError",
+            "message": "truncated map entry count"
+          }
+        },
+        {
+          "name": "map_duplicate_key.sav",
+          "source": "agent11",
+          "ours_ok": false,
+          "our_error": "duplicate_map_key",
+          "p73": {
+            "ok": true,
+            "roundtrip": true,
+            "extra": []
+          }
+        },
+        {
+          "name": "non_finite_float.sav",
+          "source": "agent11",
+          "ours_ok": false,
+          "our_error": "non_finite_float",
+          "p73": {
+            "ok": true,
+            "roundtrip": true,
+            "extra": []
+          }
+        },
+        {
+          "name": "property_size_overflow.sav",
+          "source": "agent11",
+          "ours_ok": false,
+          "our_error": "invalid_property_size",
+          "p73": {
+            "ok": false,
+            "error": "ParseError",
+            "message": "property value truncated for Score"
+          }
+        },
+        {
+          "name": "truncated_property_payload.sav",
+          "source": "agent11",
+          "ours_ok": false,
+          "our_error": "truncated",
+          "p73": {
+            "ok": false,
+            "error": "ParseError",
+            "message": "FString length out of bounds for StrProperty value"
+          }
+        },
+        {
+          "name": "bad_magic.sav",
+          "source": "owner",
+          "ours_ok": false,
+          "our_error": "bad_magic",
+          "p73": {
+            "ok": false,
+            "error": "InvalidEnvelope",
+            "message": "bad GVAS magic (expected 47 56 41 53)"
+          }
+        },
+        {
+          "name": "custom_format_4.sav",
+          "source": "owner",
+          "ours_ok": true,
+          "our_error": null,
+          "p73": {
+            "ok": false,
+            "error": "UnsupportedVersion",
+            "message": "unsupported CustomVersionFormat 4"
+          }
+        },
+        {
+          "name": "default_BCS_GameUserSettings_83.sav",
+          "source": "owner",
+          "ours_ok": true,
+          "our_error": null,
+          "p73": {
+            "ok": true,
+            "roundtrip": true,
+            "extra": []
+          }
+        },
+        {
+          "name": "default_BCS_SaveGame_83.sav",
+          "source": "owner",
+          "ours_ok": true,
+          "our_error": null,
+          "p73": {
+            "ok": true,
+            "roundtrip": true,
+            "extra": []
+          }
+        },
+        {
+          "name": "fileversion_2_legacy.sav",
+          "source": "owner",
+          "ours_ok": false,
+          "our_error": "legacy_file_version",
+          "p73": {
+            "ok": false,
+            "error": "UnsupportedVersion",
+            "message": "unsupported GVAS FileVersion 2 (host loader accepts only 3)"
+          }
+        },
+        {
+          "name": "fileversion_4_83.sav",
+          "source": "owner",
+          "ours_ok": true,
+          "our_error": null,
+          "p73": {
+            "ok": false,
+            "error": "UnsupportedVersion",
+            "message": "unsupported GVAS FileVersion 4 (host loader accepts only 3)"
+          }
+        },
+        {
+          "name": "fileversion_65_83.sav",
+          "source": "owner",
+          "ours_ok": true,
+          "our_error": null,
+          "p73": {
+            "ok": false,
+            "error": "UnsupportedVersion",
+            "message": "unsupported GVAS FileVersion 65 (host loader accepts only 3)"
+          }
+        },
+        {
+          "name": "leading1_trailer_nonzero.sav",
+          "source": "owner",
+          "ours_ok": false,
+          "our_error": "invalid_guid_flag",
+          "p73": {
+            "ok": true,
+            "roundtrip": true,
+            "extra": []
+          }
+        },
+        {
+          "name": "truncated_header_1600.sav",
+          "source": "owner",
+          "ours_ok": false,
+          "our_error": "truncated",
+          "p73": {
+            "ok": false,
+            "error": "ParseError",
+            "message": "invalid custom version count"
+          }
+        },
+        {
+          "name": "unknown_class.sav",
+          "source": "owner",
+          "ours_ok": true,
+          "our_error": null,
+          "p73": {
+            "ok": true,
+            "roundtrip": true,
+            "extra": []
+          }
+        }
+      ],
+      "divergences": [
+        {
+          "name": "props_unknown_struct_raw.sav",
+          "ours_ok": true,
+          "our_error": null,
+          "p73": {
+            "ok": false,
+            "error": "ParseError",
+            "message": "FString length out of bounds for property name"
+          }
+        },
+        {
+          "name": "leading_ff_trailer_flag_1_guid.sav",
+          "ours_ok": true,
+          "our_error": null,
+          "p73": {
+            "ok": false,
+            "error": "ParseError",
+            "message": "trailing bytes after GVAS trailer"
+          }
+        },
+        {
+          "name": "fileversion_4_83.sav",
+          "ours_ok": true,
+          "our_error": null,
+          "p73": {
+            "ok": false,
+            "error": "UnsupportedVersion",
+            "message": "unsupported GVAS FileVersion 4 (host loader accepts only 3)"
+          }
+        },
+        {
+          "name": "fileversion_65_83.sav",
+          "ours_ok": true,
+          "our_error": null,
+          "p73": {
+            "ok": false,
+            "error": "UnsupportedVersion",
+            "message": "unsupported GVAS FileVersion 65 (host loader accepts only 3)"
+          }
+        },
+        {
+          "name": "custom_format_4.sav",
+          "ours_ok": true,
+          "our_error": null,
+          "p73": {
+            "ok": false,
+            "error": "UnsupportedVersion",
+            "message": "unsupported CustomVersionFormat 4"
+          }
+        },
+        {
+          "name": "invalid_guid_flag.sav",
+          "ours_ok": false,
+          "our_error": "invalid_guid_flag",
+          "p73": {
+            "ok": true,
+            "roundtrip": true,
+            "extra": []
+          }
+        },
+        {
+          "name": "duplicate_property.sav",
+          "ours_ok": false,
+          "our_error": "duplicate_property",
+          "p73": {
+            "ok": true,
+            "roundtrip": true,
+            "extra": []
+          }
+        },
+        {
+          "name": "bad_tag_int.sav",
+          "ours_ok": false,
+          "our_error": "unexpected_property_tag",
+          "p73": {
+            "ok": true,
+            "roundtrip": true,
+            "extra": []
+          }
+        },
+        {
+          "name": "enum_missing_prefix.sav",
+          "ours_ok": false,
+          "our_error": "invalid_enum_value",
+          "p73": {
+            "ok": true,
+            "roundtrip": true,
+            "extra": []
+          }
+        },
+        {
+          "name": "map_duplicate_key.sav",
+          "ours_ok": false,
+          "our_error": "duplicate_map_key",
+          "p73": {
+            "ok": true,
+            "roundtrip": true,
+            "extra": []
+          }
+        },
+        {
+          "name": "non_finite_float.sav",
+          "ours_ok": false,
+          "our_error": "non_finite_float",
+          "p73": {
+            "ok": true,
+            "roundtrip": true,
+            "extra": []
+          }
+        },
+        {
+          "name": "custom_format_4.sav",
+          "source": "owner",
+          "ours_ok": true,
+          "our_error": null,
+          "p73": {
+            "ok": false,
+            "error": "UnsupportedVersion",
+            "message": "unsupported CustomVersionFormat 4"
+          }
+        },
+        {
+          "name": "fileversion_4_83.sav",
+          "source": "owner",
+          "ours_ok": true,
+          "our_error": null,
+          "p73": {
+            "ok": false,
+            "error": "UnsupportedVersion",
+            "message": "unsupported GVAS FileVersion 4 (host loader accepts only 3)"
+          }
+        },
+        {
+          "name": "fileversion_65_83.sav",
+          "source": "owner",
+          "ours_ok": true,
+          "our_error": null,
+          "p73": {
+            "ok": false,
+            "error": "UnsupportedVersion",
+            "message": "unsupported GVAS FileVersion 65 (host loader accepts only 3)"
+          }
+        },
+        {
+          "name": "leading1_trailer_nonzero.sav",
+          "source": "owner",
+          "ours_ok": false,
+          "our_error": "invalid_guid_flag",
+          "p73": {
+            "ok": true,
+            "roundtrip": true,
+            "extra": []
+          }
+        }
+      ]
+    },
+    "status": "complete"
+  },
+  "agent53": {
+    "ref": "origin/agent-53/help-p45",
+    "commit": "d91be4cd4e53aa6e4a3be3e72af2ea273be3c741",
+    "recorded_summary": {
+      "cases": 37,
+      "p12_strict_and_p73_accept_agree": true,
+      "accepted_count_p12_strict": 13,
+      "accepted_count_p73": 13,
+      "error_code_divergences": [
+        {
+          "case": "class_unknown",
+          "p12": "KindMismatch",
+          "p73": "UnknownClass"
+        }
+      ],
+      "typed_roundtrip_divergences": [
+        "leading_byte_1",
+        "trailer_nonzero"
+      ],
+      "p12_tolerant_only_accepts": [
+        "file_version_4",
+        "file_version_65",
+        "fixture_file_version4",
+        "ue4_521",
+        "ue5_1017"
+      ]
+    },
+    "status": "complete",
+    "rows_in_matrix": 37,
+    "matched_by_sha256": 15,
+    "unmatched_cases": [
+      "bad_magic",
+      "file_version_2",
+      "ue4_521",
+      "ue4_523",
+      "ue5_1017",
+      "ue5_1019",
+      "custom_fmt_2",
+      "custom_count_82",
+      "custom_count_84",
+      "class_unknown",
+      "trailer_nonzero",
+      "trunc_empty",
+      "trunc_3",
+      "trunc_10",
+      "trunc_header_60",
+      "trunc_class",
+      "trunc_mid_props",
+      "trunc_minus_trailer",
+      "trunc_minus_none",
+      "none_corrupt",
+      "future_data_v3",
+      "future_data_v5"
+    ],
+    "matched": [
+      {
+        "case": "baseline",
+        "sha256": "f447f99c8a5871bb38bd039d4cbe1739dd5390f5cfc137536fefaa62086a5fb2",
+        "matched_source": "agent11:default_BCS_SaveGame_83.sav",
+        "ours_ok": true,
+        "our_error": null,
+        "agent53_p12_strict_ok": true,
+        "agent53_p73_ok": true,
+        "agree_with_p12_strict": true,
+        "agree_with_p73": true
+      },
+      {
+        "case": "file_version_4",
+        "sha256": "37655aea99ace9fc2e7f33651e1d9986cfd025cccabbd46581992a436e2128de",
+        "matched_source": "agent11:fileversion_4_83.sav",
+        "ours_ok": true,
+        "our_error": null,
+        "agent53_p12_strict_ok": false,
+        "agent53_p73_ok": false,
+        "agree_with_p12_strict": false,
+        "agree_with_p73": false
+      },
+      {
+        "case": "file_version_65",
+        "sha256": "c84e08c71b331d11b7ee9578b23ae26b7264b0742fb61b5927f5dbb254d11fdc",
+        "matched_source": "agent11:fileversion_65_83.sav",
+        "ours_ok": true,
+        "our_error": null,
+        "agent53_p12_strict_ok": false,
+        "agent53_p73_ok": false,
+        "agree_with_p12_strict": false,
+        "agree_with_p73": false
+      },
+      {
+        "case": "custom_fmt_4",
+        "sha256": "993faac083a9dca3b38235e99a159347f4df74b9c9755fc6e7ee43fee8549434",
+        "matched_source": "agent11:custom_format_4.sav",
+        "ours_ok": true,
+        "our_error": null,
+        "agent53_p12_strict_ok": false,
+        "agent53_p73_ok": false,
+        "agree_with_p12_strict": false,
+        "agree_with_p73": false
+      },
+      {
+        "case": "leading_byte_1",
+        "sha256": "13bbda8d1edc558bafec3e0d170c1d7fb9866ed705bca12218f8d36c33c25a66",
+        "matched_source": "agent11:leading_byte_1_flag_0.sav",
+        "ours_ok": true,
+        "our_error": null,
+        "agent53_p12_strict_ok": true,
+        "agent53_p73_ok": true,
+        "agree_with_p12_strict": true,
+        "agree_with_p73": true
+      },
+      {
+        "case": "fixture_file_version4",
+        "sha256": "37655aea99ace9fc2e7f33651e1d9986cfd025cccabbd46581992a436e2128de",
+        "matched_source": "agent11:fileversion_4_83.sav",
+        "ours_ok": true,
+        "our_error": null,
+        "agent53_p12_strict_ok": false,
+        "agent53_p73_ok": false,
+        "agree_with_p12_strict": false,
+        "agree_with_p73": false
+      },
+      {
+        "case": "unknown_field_fixture",
+        "sha256": "18063dfa9c5b2ffd0186a548e32919bc62aa7f29e086c0e446926fc7d4218b0c",
+        "matched_source": "p12:bcs_savegame_unknown_field.sav",
+        "ours_ok": true,
+        "our_error": null,
+        "agent53_p12_strict_ok": true,
+        "agent53_p73_ok": true,
+        "agree_with_p12_strict": true,
+        "agree_with_p73": true
+      },
+      {
+        "case": "system_default",
+        "sha256": "4bc2ebdeb2ec01d3b429e6a065b3fe0643d79061bf44d115fc489a2f55824b2a",
+        "matched_source": "p12:bcs_system_default.sav",
+        "ours_ok": true,
+        "our_error": null,
+        "agent53_p12_strict_ok": true,
+        "agent53_p73_ok": true,
+        "agree_with_p12_strict": true,
+        "agree_with_p73": true
+      },
+      {
+        "case": "system_culture",
+        "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+        "matched_source": "p12:bcs_system_culture.sav",
+        "ours_ok": true,
+        "our_error": null,
+        "agent53_p12_strict_ok": true,
+        "agent53_p73_ok": true,
+        "agree_with_p12_strict": true,
+        "agree_with_p73": true
+      },
+      {
+        "case": "settings_gvas_nondefault",
+        "sha256": "547e42a5d66035ff90862662e0a11a4d831e6f8de1c6e7c38a494f49dd4255b3",
+        "matched_source": "p12:p12_settings_gvas_nondefault.sav",
+        "ours_ok": true,
+        "our_error": null,
+        "agent53_p12_strict_ok": true,
+        "agent53_p73_ok": true,
+        "agree_with_p12_strict": true,
+        "agree_with_p73": true
+      },
+      {
+        "case": "p12_forward_props",
+        "sha256": "7234d28d6b6154bbb538a215a6ac43b4acbd66aec26018a93e6116f9d74e1ab1",
+        "matched_source": "p12:p12_savegame_forward_props.sav",
+        "ours_ok": true,
+        "our_error": null,
+        "agent53_p12_strict_ok": true,
+        "agent53_p73_ok": true,
+        "agree_with_p12_strict": true,
+        "agree_with_p73": true
+      },
+      {
+        "case": "p12_search_populated",
+        "sha256": "4e05b15ca3370520b92a7f39e02efb73ea8029789a53487e73ce83f6dc9d94a3",
+        "matched_source": "p12:p12_savegame_search_populated.sav",
+        "ours_ok": true,
+        "our_error": null,
+        "agent53_p12_strict_ok": true,
+        "agent53_p73_ok": true,
+        "agree_with_p12_strict": true,
+        "agree_with_p73": true
+      },
+      {
+        "case": "p12_system_utf16",
+        "sha256": "681964339fd55bec5e6384a3947780d6b4488f14259fd0cb9bcd98c8b47770a7",
+        "matched_source": "p12:p12_system_utf16.sav",
+        "ours_ok": true,
+        "our_error": null,
+        "agent53_p12_strict_ok": true,
+        "agent53_p73_ok": true,
+        "agree_with_p12_strict": true,
+        "agree_with_p73": true
+      },
+      {
+        "case": "p12_file_version2",
+        "sha256": "e15e75999d406595df3d003df87e2b352c9464d5403d6ed7735ebc645065f87c",
+        "matched_source": "owner:fileversion_2_legacy.sav",
+        "ours_ok": false,
+        "our_error": "legacy_file_version",
+        "agent53_p12_strict_ok": false,
+        "agent53_p73_ok": false,
+        "agree_with_p12_strict": true,
+        "agree_with_p73": true
+      },
+      {
+        "case": "future_data_v4",
+        "sha256": "908d832592b96003fbc0617b80bd45a00bbbe919ea6878a1a2d074630518e343",
+        "matched_source": "p12:bcs_savegame_future_data_version.sav",
+        "ours_ok": true,
+        "our_error": null,
+        "agent53_p12_strict_ok": false,
+        "agent53_p73_ok": false,
+        "agree_with_p12_strict": false,
+        "agree_with_p73": false
+      }
+    ],
+    "disagreements_with_p12_strict": [
+      {
+        "case": "file_version_4",
+        "sha256": "37655aea99ace9fc2e7f33651e1d9986cfd025cccabbd46581992a436e2128de",
+        "matched_source": "agent11:fileversion_4_83.sav",
+        "ours_ok": true,
+        "our_error": null,
+        "agent53_p12_strict_ok": false,
+        "agent53_p73_ok": false,
+        "agree_with_p12_strict": false,
+        "agree_with_p73": false
+      },
+      {
+        "case": "file_version_65",
+        "sha256": "c84e08c71b331d11b7ee9578b23ae26b7264b0742fb61b5927f5dbb254d11fdc",
+        "matched_source": "agent11:fileversion_65_83.sav",
+        "ours_ok": true,
+        "our_error": null,
+        "agent53_p12_strict_ok": false,
+        "agent53_p73_ok": false,
+        "agree_with_p12_strict": false,
+        "agree_with_p73": false
+      },
+      {
+        "case": "custom_fmt_4",
+        "sha256": "993faac083a9dca3b38235e99a159347f4df74b9c9755fc6e7ee43fee8549434",
+        "matched_source": "agent11:custom_format_4.sav",
+        "ours_ok": true,
+        "our_error": null,
+        "agent53_p12_strict_ok": false,
+        "agent53_p73_ok": false,
+        "agree_with_p12_strict": false,
+        "agree_with_p73": false
+      },
+      {
+        "case": "fixture_file_version4",
+        "sha256": "37655aea99ace9fc2e7f33651e1d9986cfd025cccabbd46581992a436e2128de",
+        "matched_source": "agent11:fileversion_4_83.sav",
+        "ours_ok": true,
+        "our_error": null,
+        "agent53_p12_strict_ok": false,
+        "agent53_p73_ok": false,
+        "agree_with_p12_strict": false,
+        "agree_with_p73": false
+      },
+      {
+        "case": "future_data_v4",
+        "sha256": "908d832592b96003fbc0617b80bd45a00bbbe919ea6878a1a2d074630518e343",
+        "matched_source": "p12:bcs_savegame_future_data_version.sav",
+        "ours_ok": true,
+        "our_error": null,
+        "agent53_p12_strict_ok": false,
+        "agent53_p73_ok": false,
+        "agree_with_p12_strict": false,
+        "agree_with_p73": false
+      }
+    ],
+    "disagreements_with_p73": [
+      {
+        "case": "file_version_4",
+        "sha256": "37655aea99ace9fc2e7f33651e1d9986cfd025cccabbd46581992a436e2128de",
+        "matched_source": "agent11:fileversion_4_83.sav",
+        "ours_ok": true,
+        "our_error": null,
+        "agent53_p12_strict_ok": false,
+        "agent53_p73_ok": false,
+        "agree_with_p12_strict": false,
+        "agree_with_p73": false
+      },
+      {
+        "case": "file_version_65",
+        "sha256": "c84e08c71b331d11b7ee9578b23ae26b7264b0742fb61b5927f5dbb254d11fdc",
+        "matched_source": "agent11:fileversion_65_83.sav",
+        "ours_ok": true,
+        "our_error": null,
+        "agent53_p12_strict_ok": false,
+        "agent53_p73_ok": false,
+        "agree_with_p12_strict": false,
+        "agree_with_p73": false
+      },
+      {
+        "case": "custom_fmt_4",
+        "sha256": "993faac083a9dca3b38235e99a159347f4df74b9c9755fc6e7ee43fee8549434",
+        "matched_source": "agent11:custom_format_4.sav",
+        "ours_ok": true,
+        "our_error": null,
+        "agent53_p12_strict_ok": false,
+        "agent53_p73_ok": false,
+        "agree_with_p12_strict": false,
+        "agree_with_p73": false
+      },
+      {
+        "case": "fixture_file_version4",
+        "sha256": "37655aea99ace9fc2e7f33651e1d9986cfd025cccabbd46581992a436e2128de",
+        "matched_source": "agent11:fileversion_4_83.sav",
+        "ours_ok": true,
+        "our_error": null,
+        "agent53_p12_strict_ok": false,
+        "agent53_p73_ok": false,
+        "agree_with_p12_strict": false,
+        "agree_with_p73": false
+      },
+      {
+        "case": "future_data_v4",
+        "sha256": "908d832592b96003fbc0617b80bd45a00bbbe919ea6878a1a2d074630518e343",
+        "matched_source": "p12:bcs_savegame_future_data_version.sav",
+        "ours_ok": true,
+        "our_error": null,
+        "agent53_p12_strict_ok": false,
+        "agent53_p73_ok": false,
+        "agree_with_p12_strict": false,
+        "agree_with_p73": false
+      }
+    ]
+  },
+  "summary": {
+    "owner_vectors_checked": 10,
+    "owner_accept_agreement": 9,
+    "owner_divergences": [
+      "gvas/leading1_trailer_nonzero.sav"
+    ],
+    "p12_tests_returncode": 0,
+    "p12_vectors_checked": 16,
+    "p12_divergences": [],
+    "p12_on_agent11_divergences": [
+      "leading_ff_trailer_flag_1_guid.sav",
+      "custom_format_4.sav",
+      "invalid_guid_flag.sav",
+      "bad_tag_int.sav",
+      "bool_payload_nonempty.sav",
+      "enum_missing_prefix.sav",
+      "array_negative_count.sav",
+      "array_truncated_int.sav",
+      "map_removed_nonzero.sav",
+      "map_duplicate_key.sav",
+      "non_finite_float.sav"
+    ],
+    "p73_status": "complete",
+    "p73_test_exits": [
+      0,
+      0
+    ],
+    "p73_generated_fixtures": 11,
+    "p73_runner_checked": 40,
+    "p73_runner_divergences": [
+      "props_unknown_struct_raw.sav",
+      "leading_ff_trailer_flag_1_guid.sav",
+      "fileversion_4_83.sav",
+      "fileversion_65_83.sav",
+      "custom_format_4.sav",
+      "invalid_guid_flag.sav",
+      "duplicate_property.sav",
+      "bad_tag_int.sav",
+      "enum_missing_prefix.sav",
+      "map_duplicate_key.sav",
+      "non_finite_float.sav",
+      "custom_format_4.sav",
+      "fileversion_4_83.sav",
+      "fileversion_65_83.sav",
+      "leading1_trailer_nonzero.sav"
+    ],
+    "agent53_rows_matched": 15,
+    "agent53_disagreements_with_p12_strict": 5,
+    "agent53_disagreements_with_p73": 5
+  },
+  "elapsed_seconds": 45.25
+}

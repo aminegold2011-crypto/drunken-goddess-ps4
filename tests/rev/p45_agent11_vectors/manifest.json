@@ -1,0 +1,653 @@
+{
+  "schema": "p45_agent11_gvas_vectors_v1",
+  "generator": "tools/rev/p45_agent11_gvas_probe.py",
+  "task": "p45",
+  "agent": 11,
+  "role": "helper",
+  "pinned": {
+    "BCS_SaveGame_default_sha256": "f447f99c8a5871bb38bd039d4cbe1739dd5390f5cfc137536fefaa62086a5fb2",
+    "BCS_GameUserSettings_default_sha256": "026bf8f71a170a94a8fb48dc2d9371b2cf7e6c1a560210c8255a725c36ac6e52",
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "note": "Independent synthetic GVAS core vectors; no original game binary or capture bytes are committed. Generated deterministically by the helper probe; byte content is exact.",
+  "files": [
+    {
+      "name": "default_BCS_SaveGame_83.sav",
+      "kind": "gvas",
+      "bytes": 1763,
+      "sha256": "f447f99c8a5871bb38bd039d4cbe1739dd5390f5cfc137536fefaa62086a5fb2",
+      "provenance": "synthetic-independent-p45-agent11",
+      "description": "83 custom versions, BCS_SaveGame, leading 0x00, empty props, GUID flag 0; matches pinned 1763-byte hash",
+      "expect": {
+        "parse": "ok",
+        "roundtrip": true,
+        "fields": {
+          "file_version": 3,
+          "ue4_version": 522,
+          "ue5_version": 1018,
+          "engine_major": 5,
+          "engine_minor": 8,
+          "engine_patch": 4,
+          "engine_changelist": 58902052,
+          "engine_branch_text": "++UE5+Release-5.8",
+          "custom_version_format": 3,
+          "custom_version_count": 83,
+          "class_name_text": "/Script/Bacchus.BCS_SaveGame",
+          "post_class_leading_byte": 0,
+          "property_count": 0,
+          "property_names": [],
+          "trailer_flag": 0,
+          "trailer_hex": "00000000",
+          "guid_hex": null,
+          "warnings": []
+        }
+      }
+    },
+    {
+      "name": "default_BCS_GameUserSettings_83.sav",
+      "kind": "gvas",
+      "bytes": 1771,
+      "sha256": "026bf8f71a170a94a8fb48dc2d9371b2cf7e6c1a560210c8255a725c36ac6e52",
+      "provenance": "synthetic-independent-p45-agent11",
+      "description": "BCS_GameUserSettings with the same 83-entry header; matches pinned 1771-byte hash",
+      "expect": {
+        "parse": "ok",
+        "roundtrip": true,
+        "fields": {
+          "file_version": 3,
+          "ue4_version": 522,
+          "ue5_version": 1018,
+          "engine_major": 5,
+          "engine_minor": 8,
+          "engine_patch": 4,
+          "engine_changelist": 58902052,
+          "engine_branch_text": "++UE5+Release-5.8",
+          "custom_version_format": 3,
+          "custom_version_count": 83,
+          "class_name_text": "/Script/Bacchus.BCS_GameUserSettings",
+          "post_class_leading_byte": 0,
+          "property_count": 0,
+          "property_names": [],
+          "trailer_flag": 0,
+          "trailer_hex": "00000000",
+          "guid_hex": null,
+          "warnings": []
+        }
+      }
+    },
+    {
+      "name": "props_all_scalars.sav",
+      "kind": "gvas",
+      "bytes": 2843,
+      "sha256": "3144f69bd5e248c529bacb00da0263f95a469e2af162eda53b483168515a27c0",
+      "provenance": "synthetic-independent-p45-agent11",
+      "description": "Int/UInt32/Int64/UInt64/Float/Double/Bool/Str/Name/Enum/DateTime/IntPoint/Vector/tagged Struct/unknown raw",
+      "expect": {
+        "parse": "ok",
+        "roundtrip": true,
+        "fields": {
+          "file_version": 3,
+          "ue4_version": 522,
+          "ue5_version": 1018,
+          "engine_major": 5,
+          "engine_minor": 8,
+          "engine_patch": 4,
+          "engine_changelist": 58902052,
+          "engine_branch_text": "++UE5+Release-5.8",
+          "custom_version_format": 3,
+          "custom_version_count": 83,
+          "class_name_text": "/Script/Bacchus.BCS_SaveGame",
+          "post_class_leading_byte": 0,
+          "property_count": 16,
+          "property_names": [
+            "Score",
+            "HighScore",
+            "BigSigned",
+            "BigUnsigned",
+            "Speed",
+            "Ratio",
+            "bFlagOn",
+            "bFlagOff",
+            "PlayerName",
+            "MapName",
+            "Mode",
+            "SavedAt",
+            "Cursor",
+            "Location",
+            "Nested",
+            "Blob"
+          ],
+          "trailer_flag": 0,
+          "trailer_hex": "00000000",
+          "guid_hex": null,
+          "warnings": []
+        }
+      }
+    },
+    {
+      "name": "props_collections.sav",
+      "kind": "gvas",
+      "bytes": 2423,
+      "sha256": "a677072e4d8c1bf124cc0df2e16d6bcfd49fda839c5490d9baf4cd6efc1d5db6",
+      "provenance": "synthetic-independent-p45-agent11",
+      "description": "Array[Int], Array[Str], Array[Struct], Map[Int,Int], Map[Name,Int]",
+      "expect": {
+        "parse": "ok",
+        "roundtrip": true,
+        "fields": {
+          "file_version": 3,
+          "ue4_version": 522,
+          "ue5_version": 1018,
+          "engine_major": 5,
+          "engine_minor": 8,
+          "engine_patch": 4,
+          "engine_changelist": 58902052,
+          "engine_branch_text": "++UE5+Release-5.8",
+          "custom_version_format": 3,
+          "custom_version_count": 83,
+          "class_name_text": "/Script/Bacchus.BCS_SaveGame",
+          "post_class_leading_byte": 0,
+          "property_count": 5,
+          "property_names": [
+            "Ints",
+            "Names",
+            "Entries",
+            "Counters",
+            "NamedCounts"
+          ],
+          "trailer_flag": 0,
+          "trailer_hex": "00000000",
+          "guid_hex": null,
+          "warnings": []
+        }
+      }
+    },
+    {
+      "name": "props_unicode_strings.sav",
+      "kind": "gvas",
+      "bytes": 1908,
+      "sha256": "eb2f2669807d71e32ceff5f47172e999aebf45ca3ab84d3a20232c2a79813dd5",
+      "provenance": "synthetic-independent-p45-agent11",
+      "description": "negative-length UTF-16 FString payload plus zero-length Str/Name strings",
+      "expect": {
+        "parse": "ok",
+        "roundtrip": true,
+        "fields": {
+          "file_version": 3,
+          "ue4_version": 522,
+          "ue5_version": 1018,
+          "engine_major": 5,
+          "engine_minor": 8,
+          "engine_patch": 4,
+          "engine_changelist": 58902052,
+          "engine_branch_text": "++UE5+Release-5.8",
+          "custom_version_format": 3,
+          "custom_version_count": 83,
+          "class_name_text": "/Script/Bacchus.BCS_SaveGame",
+          "post_class_leading_byte": 0,
+          "property_count": 3,
+          "property_names": [
+            "Greeting",
+            "Empty",
+            "ZeroLenName"
+          ],
+          "trailer_flag": 0,
+          "trailer_hex": "00000000",
+          "guid_hex": null,
+          "warnings": []
+        }
+      }
+    },
+    {
+      "name": "props_unknown_struct_raw.sav",
+      "kind": "gvas",
+      "bytes": 1853,
+      "sha256": "192bf88bf0c0e7980abf06334884f37d61f01c847a471f7467f928d4a3d19435",
+      "provenance": "synthetic-independent-p45-agent11",
+      "description": "StructProperty with unmodeled struct name: nested tagged parse fails at offset 0 -> payload preserved raw",
+      "expect": {
+        "parse": "ok",
+        "roundtrip": true,
+        "fields": {
+          "file_version": 3,
+          "ue4_version": 522,
+          "ue5_version": 1018,
+          "engine_major": 5,
+          "engine_minor": 8,
+          "engine_patch": 4,
+          "engine_changelist": 58902052,
+          "engine_branch_text": "++UE5+Release-5.8",
+          "custom_version_format": 3,
+          "custom_version_count": 83,
+          "class_name_text": "/Script/Bacchus.BCS_SaveGame",
+          "post_class_leading_byte": 0,
+          "property_count": 1,
+          "property_names": [
+            "Opaque"
+          ],
+          "trailer_flag": 0,
+          "trailer_hex": "00000000",
+          "guid_hex": null,
+          "warnings": []
+        }
+      }
+    },
+    {
+      "name": "leading_byte_1_flag_0.sav",
+      "kind": "gvas",
+      "bytes": 1763,
+      "sha256": "13bbda8d1edc558bafec3e0d170c1d7fb9866ed705bca12218f8d36c33c25a66",
+      "provenance": "synthetic-independent-p45-agent11",
+      "description": "post-class leading byte 0x01 (owner vector equivalent), empty property list, GUID flag 0",
+      "expect": {
+        "parse": "ok",
+        "roundtrip": true,
+        "fields": {
+          "file_version": 3,
+          "ue4_version": 522,
+          "ue5_version": 1018,
+          "engine_major": 5,
+          "engine_minor": 8,
+          "engine_patch": 4,
+          "engine_changelist": 58902052,
+          "engine_branch_text": "++UE5+Release-5.8",
+          "custom_version_format": 3,
+          "custom_version_count": 83,
+          "class_name_text": "/Script/Bacchus.BCS_SaveGame",
+          "post_class_leading_byte": 1,
+          "property_count": 0,
+          "property_names": [],
+          "trailer_flag": 0,
+          "trailer_hex": "00000000",
+          "guid_hex": null,
+          "warnings": []
+        }
+      }
+    },
+    {
+      "name": "leading_ff_trailer_flag_1_guid.sav",
+      "kind": "gvas",
+      "bytes": 1779,
+      "sha256": "940e64608ffbddf200ef4ba61a17c8fac5a2d565d67c5580388fe88e64084fa8",
+      "provenance": "synthetic-independent-p45-agent11",
+      "description": "leading byte 0xff, GUID flag 1 followed by 16-byte object GUID (trailer 20 bytes)",
+      "expect": {
+        "parse": "ok",
+        "roundtrip": true,
+        "fields": {
+          "file_version": 3,
+          "ue4_version": 522,
+          "ue5_version": 1018,
+          "engine_major": 5,
+          "engine_minor": 8,
+          "engine_patch": 4,
+          "engine_changelist": 58902052,
+          "engine_branch_text": "++UE5+Release-5.8",
+          "custom_version_format": 3,
+          "custom_version_count": 83,
+          "class_name_text": "/Script/Bacchus.BCS_SaveGame",
+          "post_class_leading_byte": 255,
+          "property_count": 0,
+          "property_names": [],
+          "trailer_flag": 1,
+          "trailer_hex": "0100000000112233445566778899aabbccddeeff",
+          "guid_hex": "00112233445566778899aabbccddeeff",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "name": "fileversion_4_83.sav",
+      "kind": "gvas",
+      "bytes": 1763,
+      "sha256": "37655aea99ace9fc2e7f33651e1d9986cfd025cccabbd46581992a436e2128de",
+      "provenance": "synthetic-independent-p45-agent11",
+      "description": "FileVersion 4: original loader uses the same v3 path; strict policy rejects",
+      "expect": {
+        "parse": "ok",
+        "roundtrip": true,
+        "fields": {
+          "file_version": 4,
+          "ue4_version": 522,
+          "ue5_version": 1018,
+          "engine_major": 5,
+          "engine_minor": 8,
+          "engine_patch": 4,
+          "engine_changelist": 58902052,
+          "engine_branch_text": "++UE5+Release-5.8",
+          "custom_version_format": 3,
+          "custom_version_count": 83,
+          "class_name_text": "/Script/Bacchus.BCS_SaveGame",
+          "post_class_leading_byte": 0,
+          "property_count": 0,
+          "property_names": [],
+          "trailer_flag": 0,
+          "trailer_hex": "00000000",
+          "guid_hex": null,
+          "warnings": [
+            "file_version_not_3"
+          ]
+        },
+        "strict_error": "unsupported_file_version"
+      }
+    },
+    {
+      "name": "fileversion_65_83.sav",
+      "kind": "gvas",
+      "bytes": 1763,
+      "sha256": "c84e08c71b331d11b7ee9578b23ae26b7264b0742fb61b5927f5dbb254d11fdc",
+      "provenance": "synthetic-independent-p45-agent11",
+      "description": "FileVersion 65: no upper bound in loader 0x1428902f1 (only <3 rejected); strict rejects",
+      "expect": {
+        "parse": "ok",
+        "roundtrip": true,
+        "fields": {
+          "file_version": 65,
+          "ue4_version": 522,
+          "ue5_version": 1018,
+          "engine_major": 5,
+          "engine_minor": 8,
+          "engine_patch": 4,
+          "engine_changelist": 58902052,
+          "engine_branch_text": "++UE5+Release-5.8",
+          "custom_version_format": 3,
+          "custom_version_count": 83,
+          "class_name_text": "/Script/Bacchus.BCS_SaveGame",
+          "post_class_leading_byte": 0,
+          "property_count": 0,
+          "property_names": [],
+          "trailer_flag": 0,
+          "trailer_hex": "00000000",
+          "guid_hex": null,
+          "warnings": [
+            "file_version_not_3"
+          ]
+        },
+        "strict_error": "unsupported_file_version"
+      }
+    },
+    {
+      "name": "custom_format_4.sav",
+      "kind": "gvas",
+      "bytes": 1763,
+      "sha256": "993faac083a9dca3b38235e99a159347f4df74b9c9755fc6e7ee43fee8549434",
+      "provenance": "synthetic-independent-p45-agent11",
+      "description": "CustomVersionFormat 4: preserved with warning in tolerant mode (table layout presumed v3); strict rejects",
+      "expect": {
+        "parse": "ok",
+        "roundtrip": true,
+        "fields": {
+          "file_version": 3,
+          "ue4_version": 522,
+          "ue5_version": 1018,
+          "engine_major": 5,
+          "engine_minor": 8,
+          "engine_patch": 4,
+          "engine_changelist": 58902052,
+          "engine_branch_text": "++UE5+Release-5.8",
+          "custom_version_format": 4,
+          "custom_version_count": 83,
+          "class_name_text": "/Script/Bacchus.BCS_SaveGame",
+          "post_class_leading_byte": 0,
+          "property_count": 0,
+          "property_names": [],
+          "trailer_flag": 0,
+          "trailer_hex": "00000000",
+          "guid_hex": null,
+          "warnings": [
+            "custom_version_format_not_3"
+          ]
+        },
+        "strict_error": "unsupported_custom_version_format"
+      }
+    },
+    {
+      "name": "unknown_class.sav",
+      "kind": "gvas",
+      "bytes": 1766,
+      "sha256": "275916f7e69868d1186d3d0d36b00357c8816b28c883fb9d859f29327ccbc2ec",
+      "provenance": "synthetic-independent-p45-agent11",
+      "description": "unrecognized class FString is opaque to the container parser (class resolution is outside core framing)",
+      "expect": {
+        "parse": "ok",
+        "roundtrip": true,
+        "fields": {
+          "file_version": 3,
+          "ue4_version": 522,
+          "ue5_version": 1018,
+          "engine_major": 5,
+          "engine_minor": 8,
+          "engine_patch": 4,
+          "engine_changelist": 58902052,
+          "engine_branch_text": "++UE5+Release-5.8",
+          "custom_version_format": 3,
+          "custom_version_count": 83,
+          "class_name_text": "/Script/Bacchus.BCS_NoSuchClass",
+          "post_class_leading_byte": 0,
+          "property_count": 0,
+          "property_names": [],
+          "trailer_flag": 0,
+          "trailer_hex": "00000000",
+          "guid_hex": null,
+          "warnings": []
+        }
+      }
+    },
+    {
+      "name": "bad_magic.sav",
+      "kind": "gvas",
+      "bytes": 1763,
+      "sha256": "97d0ed79571ce094fe1a184ed85f6d32b2fe01d51c9632f05a64e6a7b9ab6d59",
+      "provenance": "synthetic-independent-p45-agent11",
+      "description": "magic XGVS instead of GVAS",
+      "expect": {
+        "parse": "error",
+        "error": "bad_magic"
+      }
+    },
+    {
+      "name": "fileversion_2_legacy.sav",
+      "kind": "gvas",
+      "bytes": 44,
+      "sha256": "641df2145ea9fdd029e0b3510e9f1252a6ff9f30c00e45aab1c7ec5ee1a3e54f",
+      "provenance": "synthetic-independent-p45-agent11",
+      "description": "FileVersion 2 takes legacy branch (<3) not modeled by v3 layout",
+      "expect": {
+        "parse": "error",
+        "error": "legacy_file_version"
+      }
+    },
+    {
+      "name": "truncated_header_1600.sav",
+      "kind": "gvas",
+      "bytes": 1600,
+      "sha256": "c36e959e724a8a515818029c06fb5ea90e9db8707d37416a5cd559fbf52cd927",
+      "provenance": "synthetic-independent-p45-agent11",
+      "description": "header truncated inside the 1660-byte custom version table",
+      "expect": {
+        "parse": "error",
+        "error": "truncated"
+      }
+    },
+    {
+      "name": "invalid_guid_flag.sav",
+      "kind": "gvas",
+      "bytes": 1763,
+      "sha256": "2adb35087f6c929ea12b6943d49ab36e1bc24ce8ffe94894ffee1886e2f2bbe1",
+      "provenance": "synthetic-independent-p45-agent11",
+      "description": "GUID presence flag 2 rejected on the serializing path at 0x1412fd4a4..0x1412fd4ac (0x1412eeca0)",
+      "expect": {
+        "parse": "error",
+        "error": "invalid_guid_flag"
+      }
+    },
+    {
+      "name": "truncated_guid.sav",
+      "kind": "gvas",
+      "bytes": 1771,
+      "sha256": "14d216a1de6dfdadd851858678c15d0086df211b04acc9ec59833c3c65bfddd3",
+      "provenance": "synthetic-independent-p45-agent11",
+      "description": "GUID flag 1 with only 8 of the required 16 GUID bytes",
+      "expect": {
+        "parse": "error",
+        "error": "truncated_guid"
+      }
+    },
+    {
+      "name": "trailing_byte.sav",
+      "kind": "gvas",
+      "bytes": 1764,
+      "sha256": "242c0f3974850e07c16804a5b67a2f84c5898d8dac6fd703c1afc6cfc26f2b2e",
+      "provenance": "synthetic-independent-p45-agent11",
+      "description": "one byte after the 4-byte GUID flag",
+      "expect": {
+        "parse": "error",
+        "error": "trailing_bytes"
+      }
+    },
+    {
+      "name": "truncated_trailer.sav",
+      "kind": "gvas",
+      "bytes": 1761,
+      "sha256": "eaf8a17e61e778c266293bbcecdbe7fabfc5fbc70150382c23b18a2f2c7cb609",
+      "provenance": "synthetic-independent-p45-agent11",
+      "description": "only 2 of the 4 GUID flag bytes after None",
+      "expect": {
+        "parse": "error",
+        "error": "truncated_trailer"
+      }
+    },
+    {
+      "name": "duplicate_property.sav",
+      "kind": "gvas",
+      "bytes": 1841,
+      "sha256": "fdb710f2a3e5af70d1cc9659241441f1b5573b8cb17cf95d311583ee1520909f",
+      "provenance": "synthetic-independent-p45-agent11",
+      "description": "two properties named Score",
+      "expect": {
+        "parse": "error",
+        "error": "duplicate_property"
+      }
+    },
+    {
+      "name": "bad_tag_int.sav",
+      "kind": "gvas",
+      "bytes": 1803,
+      "sha256": "b9d5d163d01303f16ab73710635c9ed77ff66c63992ae79e1854662ac75f0b98",
+      "provenance": "synthetic-independent-p45-agent11",
+      "description": "IntProperty with tag byte 0x05 instead of 0x00",
+      "expect": {
+        "parse": "error",
+        "error": "unexpected_property_tag"
+      }
+    },
+    {
+      "name": "bool_payload_nonempty.sav",
+      "kind": "gvas",
+      "bytes": 1802,
+      "sha256": "399246d5213ad6fac7fd6a56e98eddf569c14a4b5b34a9ac5348358ca812b772",
+      "provenance": "synthetic-independent-p45-agent11",
+      "description": "BoolProperty declares size 1 (must be 0; value lives in tag bit 0x10)",
+      "expect": {
+        "parse": "error",
+        "error": "invalid_bool_payload"
+      }
+    },
+    {
+      "name": "enum_missing_prefix.sav",
+      "kind": "gvas",
+      "bytes": 1872,
+      "sha256": "537fa9619b899627f211e0076ce36fb54e7e4a550ec8d73febb578cc4a943f5a",
+      "provenance": "synthetic-independent-p45-agent11",
+      "description": "EnumProperty payload 'Alpha' lacks 'E_TestType::' prefix",
+      "expect": {
+        "parse": "error",
+        "error": "invalid_enum_value"
+      }
+    },
+    {
+      "name": "array_negative_count.sav",
+      "kind": "gvas",
+      "bytes": 1825,
+      "sha256": "074002a47d9d0d80b11299a3ddd980eaf7411f52978f0c00e731fb8b543549c1",
+      "provenance": "synthetic-independent-p45-agent11",
+      "description": "ArrayProperty count -1",
+      "expect": {
+        "parse": "error",
+        "error": "invalid_array_count"
+      }
+    },
+    {
+      "name": "array_truncated_int.sav",
+      "kind": "gvas",
+      "bytes": 1831,
+      "sha256": "406f1048aae5c192ed5eec9df6f9be1dc10cb44ffbb489b4a6fa21f3887e28d5",
+      "provenance": "synthetic-independent-p45-agent11",
+      "description": "Array[Int] count 2 with only one 4-byte element present",
+      "expect": {
+        "parse": "error",
+        "error": "truncated"
+      }
+    },
+    {
+      "name": "map_removed_nonzero.sav",
+      "kind": "gvas",
+      "bytes": 1847,
+      "sha256": "4215ca9078e174f7e5c209342f2ebc507ec6a018a87ee28d414d964d88b4f3ac",
+      "provenance": "synthetic-independent-p45-agent11",
+      "description": "MapProperty removed-key count 1 (only 0 recovered)",
+      "expect": {
+        "parse": "error",
+        "error": "non_zero_map_removed_count"
+      }
+    },
+    {
+      "name": "map_duplicate_key.sav",
+      "kind": "gvas",
+      "bytes": 1863,
+      "sha256": "78ab799a6974bfa46b5bd5ae48780fe84207e9440c86050e4a097ff6edb8ada0",
+      "provenance": "synthetic-independent-p45-agent11",
+      "description": "Map[Int,Int] with key 1 appearing twice",
+      "expect": {
+        "parse": "error",
+        "error": "duplicate_map_key"
+      }
+    },
+    {
+      "name": "non_finite_float.sav",
+      "kind": "gvas",
+      "bytes": 1807,
+      "sha256": "a694e00cbc8d25540b38f10102f6814584a58eb3d90f35ca2a64559c679d6907",
+      "provenance": "synthetic-independent-p45-agent11",
+      "description": "FloatProperty payload +Infinity",
+      "expect": {
+        "parse": "error",
+        "error": "non_finite_float"
+      }
+    },
+    {
+      "name": "property_size_overflow.sav",
+      "kind": "gvas",
+      "bytes": 1802,
+      "sha256": "ab332677b42ee315eb88edb5ad294db122d4b36725d12bc2612cafe91d714ce2",
+      "provenance": "synthetic-independent-p45-agent11",
+      "description": "property declares size 99999 with only 4 payload bytes left in stream",
+      "expect": {
+        "parse": "error",
+        "error": "invalid_property_size"
+      }
+    },
+    {
+      "name": "truncated_property_payload.sav",
+      "kind": "gvas",
+      "bytes": 1796,
+      "sha256": "37a2baf0f00778a66103addd864ef52fe8be1bebf6085bfa77ebc575a375ce4c",
+      "provenance": "synthetic-independent-p45-agent11",
+      "description": "StrProperty payload declares FString length 100 but has only 8 bytes after the length",
+      "expect": {
+        "parse": "error",
+        "error": "truncated"
+      }
+    }
+  ]
+}
