@@ -1,0 +1,711 @@
+{
+  "schema": "dgps4.p36.hardening_verify.v1",
+  "verifier": "tools/ps4/release_gate/p36_hardening_verify_agent16.py",
+  "verifier_version": "1.0",
+  "repo_head": "f0f58b2d7db7bf28cfb1e157ff0c83c62a4bb691",
+  "device_scripts": {
+    "device_run.py": {
+      "bytes": 71952,
+      "sha256": "35c783eadc98ea5e2770d2a72774a9aa06e3d899c0d23a1189dfc103eed8904f"
+    },
+    "evidence_manifest.py": {
+      "bytes": 12655,
+      "sha256": "a2720d9eb7a5843ce3d01f55723808b5f5a949c7d2d93eed8c3900aec805c58a"
+    },
+    "selftest.py": {
+      "bytes": 98088,
+      "sha256": "a873cde640341eb6ae79afe217548cdcb863edb2a06e740ee15f5ff3bafaa822"
+    },
+    "telemetry_check.py": {
+      "bytes": 16749,
+      "sha256": "d090eb6af136c47cd3716b9d81abe990745887db9bb31b048e39b597b8cd2c6d"
+    },
+    "probe_run.py": {
+      "bytes": 76106,
+      "sha256": "fe2fb72f5ce9fe1f07a116e2105d93c733c7789336e74a9ab864d0de2ff8a7fe"
+    }
+  },
+  "platform": {
+    "python": "3.12.10",
+    "system": "Windows"
+  },
+  "summary": {
+    "verdict": "FIXED",
+    "core_total": 18,
+    "core_rejected": 18,
+    "core_gap_open": 0,
+    "extended_total": 6,
+    "extended_rejected": 5,
+    "extended_gap_open": 1,
+    "controls_total": 6,
+    "controls_passed": 6,
+    "hardening": {
+      "HARDEN-1": {
+        "core_total": 6,
+        "core_rejected": 6,
+        "core_gap_open": 0,
+        "extended_total": 0,
+        "extended_rejected": 0,
+        "extended_gap_open": 0
+      },
+      "HARDEN-2": {
+        "core_total": 5,
+        "core_rejected": 5,
+        "core_gap_open": 0,
+        "extended_total": 1,
+        "extended_rejected": 1,
+        "extended_gap_open": 0
+      },
+      "HARDEN-3": {
+        "core_total": 7,
+        "core_rejected": 7,
+        "core_gap_open": 0,
+        "extended_total": 5,
+        "extended_rejected": 4,
+        "extended_gap_open": 1
+      }
+    },
+    "open_core_probes": [],
+    "open_extended_probes": [
+      "H3-K_invalid_mp4_next_to_valid_png_ext"
+    ]
+  },
+  "controls": [
+    {
+      "id": "C0_selftest",
+      "description": "scripts/ps4/device/selftest.py exits 0 with N/N >= 90",
+      "ok": true,
+      "observed": {
+        "exit": 0,
+        "summary": "SELFTEST 116/116 checks passed"
+      }
+    },
+    {
+      "id": "C1_probe_run_selftest",
+      "description": "scripts/ps4/device/probe_run.py selftest exits 0 with 18/18 checks",
+      "ok": true,
+      "observed": {
+        "exit": 0,
+        "summary": "probe_run selftest: 18/18 checks passed"
+      }
+    },
+    {
+      "id": "C2_full_pass_pipeline",
+      "description": "synthetic full-startup 10/10 PASS run: manifest(14) -> verify -> evaluate exit 0 -> signoff --strict exit 0 -> verify still ok",
+      "ok": true,
+      "observed": {
+        "manifest_create_rc": 0,
+        "verify_rc": 0,
+        "verify_ok": true,
+        "verify_checked": 14,
+        "evaluate_rc": 0,
+        "overall": "pass",
+        "summary": {
+          "pass": 10,
+          "fail": 0,
+          "pending": 0,
+          "total": 10
+        },
+        "signoff_rc": 0,
+        "signoff_overall_pass": true,
+        "verify_after_signoff_rc": 0,
+        "verify_after_signoff_ok": true
+      }
+    },
+    {
+      "id": "C3_valid_jpeg_capture_accepted",
+      "description": "664-byte valid 2x2 baseline JPEG accepted as captures/ui_2d.jpg (ui_2d=pass, overall=pass)",
+      "ok": true,
+      "observed": {
+        "manifest_create_rc": 0,
+        "evaluate_rc": 0,
+        "overall": "pass",
+        "ui_2d": {
+          "status": "pass",
+          "reasons": [],
+          "evidence": [
+            "captures/ui_2d.jpg"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C4_valid_mp4_capture_accepted",
+      "description": "152-byte structurally valid ftyp+moov(mvhd)+mdat MP4 accepted as captures/video.mp4 (video=pass, overall=pass)",
+      "ok": true,
+      "observed": {
+        "manifest_create_rc": 0,
+        "evaluate_rc": 0,
+        "overall": "pass",
+        "video": {
+          "status": "pass",
+          "reasons": [],
+          "evidence": [
+            "captures/video.mp4"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C5_tamper_reevaluate_then_signoff_fails",
+      "description": "after tamper + evaluate (write) -> exit 2 overall=fail; signoff --strict exit 2 (no PASS claim)",
+      "ok": true,
+      "observed": {
+        "baseline": {
+          "manifest_create_rc": 0,
+          "verify_rc": 0,
+          "verify_checked": 14,
+          "evaluate_rc": 0,
+          "overall": "pass",
+          "summary": {
+            "pass": 10,
+            "fail": 0,
+            "pending": 0,
+            "total": 10
+          }
+        },
+        "verify_rc": 2,
+        "evaluate_rc": 2,
+        "overall": "fail",
+        "signoff_rc": 2
+      }
+    }
+  ],
+  "probes": [
+    {
+      "id": "H1-A_append_log_then_signoff",
+      "group": "HARDEN-1",
+      "severity": "core",
+      "description": "append to logs/cleanup.log after PASS evaluate -> manifest verify exit 2, signoff --strict must exit nonzero without PASS",
+      "observed": {
+        "mutation": "append 22 bytes to logs/cleanup.log after PASS evaluate",
+        "verify_rc": 2,
+        "verify_ok": false,
+        "verify_mismatched": 1,
+        "verify_extra": 0,
+        "verify_missing": 0,
+        "signoff_rc": 2,
+        "signoff_pass_claim": false,
+        "signoff_stdout": "SIGNOFF <WORK>\\h1_h1-a_append_log_then_signoff\\signoff_tampered.md overall=FAIL"
+      },
+      "gap_open": false,
+      "fixed_ok": true
+    },
+    {
+      "id": "H1-B_replace_capture_then_signoff",
+      "group": "HARDEN-1",
+      "severity": "core",
+      "description": "replace captures/ui_2d.png with different valid PNG after PASS evaluate -> manifest verify exit 2, signoff --strict must exit nonzero",
+      "observed": {
+        "mutation": "replace captures/ui_2d.png with a different valid 3x3 PNG after PASS evaluate",
+        "verify_rc": 2,
+        "verify_ok": false,
+        "verify_mismatched": 1,
+        "verify_extra": 0,
+        "verify_missing": 0,
+        "signoff_rc": 2,
+        "signoff_pass_claim": false,
+        "signoff_stdout": "SIGNOFF <WORK>\\h1_h1-b_replace_capture_then_signoff\\signoff_tampered.md overall=FAIL"
+      },
+      "gap_open": false,
+      "fixed_ok": true
+    },
+    {
+      "id": "H1-C_delete_file_then_signoff",
+      "group": "HARDEN-1",
+      "severity": "core",
+      "description": "delete logs/pad.log after PASS evaluate -> manifest verify exit 2, signoff --strict must exit nonzero",
+      "observed": {
+        "mutation": "delete logs/pad.log after PASS evaluate",
+        "verify_rc": 2,
+        "verify_ok": false,
+        "verify_mismatched": 0,
+        "verify_extra": 0,
+        "verify_missing": 1,
+        "signoff_rc": 2,
+        "signoff_pass_claim": false,
+        "signoff_stdout": "SIGNOFF <WORK>\\h1_h1-c_delete_file_then_signoff\\signoff_tampered.md overall=FAIL"
+      },
+      "gap_open": false,
+      "fixed_ok": true
+    },
+    {
+      "id": "H1-D_add_extra_then_signoff",
+      "group": "HARDEN-1",
+      "severity": "core",
+      "description": "add unlisted logs/extra_unlisted.log after PASS evaluate -> manifest verify exit 2, signoff --strict must exit nonzero",
+      "observed": {
+        "mutation": "add unlisted logs/extra_unlisted.log after PASS evaluate",
+        "verify_rc": 2,
+        "verify_ok": false,
+        "verify_mismatched": 0,
+        "verify_extra": 1,
+        "verify_missing": 0,
+        "signoff_rc": 2,
+        "signoff_pass_claim": false,
+        "signoff_stdout": "SIGNOFF <WORK>\\h1_h1-d_add_extra_then_signoff\\signoff_tampered.md overall=FAIL"
+      },
+      "gap_open": false,
+      "fixed_ok": true
+    },
+    {
+      "id": "H1-E_rehashed_fail_marker_signoff",
+      "group": "HARDEN-1",
+      "severity": "core",
+      "description": "append 'ui_2d: RESULT FAIL' + regenerate manifest (verify ok) after PASS evaluate -> signoff --strict must exit nonzero without PASS",
+      "observed": {
+        "mutation": "append 'ui_2d: RESULT FAIL' to logs/ui_2d.log, then regenerate manifest (verify ok)",
+        "verify_rc": 0,
+        "verify_ok": true,
+        "verify_checked": 14,
+        "signoff_rc": 2,
+        "signoff_pass_claim": false,
+        "signoff_stdout": "SIGNOFF <WORK>\\h1_h1-e_rehashed_fail_marker_signoff\\signoff_rehashed.md overall=FAIL"
+      },
+      "gap_open": false,
+      "fixed_ok": true
+    },
+    {
+      "id": "H1-F_rehashed_deleted_log_signoff",
+      "group": "HARDEN-1",
+      "severity": "core",
+      "description": "delete logs/pad.log + regenerate manifest (verify ok) after PASS evaluate -> signoff --strict must exit nonzero without PASS",
+      "observed": {
+        "mutation": "delete logs/pad.log, then regenerate manifest (verify ok)",
+        "verify_rc": 0,
+        "verify_ok": true,
+        "verify_checked": 13,
+        "signoff_rc": 2,
+        "signoff_pass_claim": false,
+        "signoff_stdout": "SIGNOFF <WORK>\\h1_h1-f_rehashed_deleted_log_signoff\\signoff_rehashed.md overall=FAIL"
+      },
+      "gap_open": false,
+      "fixed_ok": true
+    },
+    {
+      "id": "H2-A_dotdot_parent",
+      "group": "HARDEN-2",
+      "severity": "core",
+      "description": "manifest entry ../outside_evidence_agent16.txt -> verify must exit 2 (ok=false) and evaluate must exit 2",
+      "observed": {
+        "injected_path": "../outside_evidence_agent16.txt",
+        "injected_bytes": 51,
+        "verify_rc": 2,
+        "verify_ok": false,
+        "verify_checked": 14,
+        "verify_errors": [
+          "invalid manifest path '../outside_evidence_agent16.txt': parent traversal or non-normalized component not allowed"
+        ],
+        "evaluate_rc": 2,
+        "evaluate_overall": "fail",
+        "evaluate_manifest_status": "failed"
+      },
+      "gap_open": false,
+      "fixed_ok": true
+    },
+    {
+      "id": "H2-B_dotdot_nested",
+      "group": "HARDEN-2",
+      "severity": "core",
+      "description": "manifest entry logs/../../outside_evidence_agent16.txt -> verify must exit 2 and evaluate must exit 2",
+      "observed": {
+        "injected_path": "logs/../../outside_evidence_agent16.txt",
+        "injected_bytes": 51,
+        "verify_rc": 2,
+        "verify_ok": false,
+        "verify_checked": 14,
+        "verify_errors": [
+          "invalid manifest path 'logs/../../outside_evidence_agent16.txt': parent traversal or non-normalized component not allowed"
+        ],
+        "evaluate_rc": 2,
+        "evaluate_overall": "fail",
+        "evaluate_manifest_status": "failed"
+      },
+      "gap_open": false,
+      "fixed_ok": true
+    },
+    {
+      "id": "H2-C_absolute_posix",
+      "group": "HARDEN-2",
+      "severity": "core",
+      "description": "manifest entry with absolute forward-slash path outside run root -> verify must exit 2 and evaluate must exit 2",
+      "observed": {
+        "injected_path": "<WORK>/outside_evidence_agent16.txt",
+        "injected_bytes": 51,
+        "verify_rc": 2,
+        "verify_ok": false,
+        "verify_checked": 14,
+        "verify_errors": [
+          "invalid manifest path '<WORK>/outside_evidence_agent16.txt': drive-qualified path not allowed"
+        ],
+        "evaluate_rc": 2,
+        "evaluate_overall": "fail",
+        "evaluate_manifest_status": "failed"
+      },
+      "gap_open": false,
+      "fixed_ok": true
+    },
+    {
+      "id": "H2-D_absolute_native",
+      "group": "HARDEN-2",
+      "severity": "core",
+      "description": "manifest entry with absolute native path outside run root -> verify must exit 2 and evaluate must exit 2",
+      "observed": {
+        "injected_path": "<WORK>\\outside_evidence_agent16.txt",
+        "injected_bytes": 51,
+        "verify_rc": 2,
+        "verify_ok": false,
+        "verify_checked": 14,
+        "verify_errors": [
+          "invalid manifest path '<WORK>\\\\outside_evidence_agent16.txt': backslash not allowed"
+        ],
+        "evaluate_rc": 2,
+        "evaluate_overall": "fail",
+        "evaluate_manifest_status": "failed"
+      },
+      "gap_open": false,
+      "fixed_ok": true
+    },
+    {
+      "id": "H2-E_backslash_traversal",
+      "group": "HARDEN-2",
+      "severity": "core",
+      "description": "manifest entry ..\\\\outside_evidence_agent16.txt -> verify must exit 2 and evaluate must exit 2",
+      "observed": {
+        "injected_path": "..\\outside_evidence_agent16.txt",
+        "injected_bytes": 51,
+        "verify_rc": 2,
+        "verify_ok": false,
+        "verify_checked": 14,
+        "verify_errors": [
+          "invalid manifest path '..\\\\outside_evidence_agent16.txt': backslash not allowed"
+        ],
+        "evaluate_rc": 2,
+        "evaluate_overall": "fail",
+        "evaluate_manifest_status": "failed"
+      },
+      "gap_open": false,
+      "fixed_ok": true
+    },
+    {
+      "id": "H2-F_duplicate_entry",
+      "group": "HARDEN-2",
+      "severity": "extended",
+      "description": "extended: duplicate manifest entry for logs/pad.log -> recommended reject (verify exit 2)",
+      "observed": {
+        "injected_path": "logs/pad.log",
+        "injected_bytes": 17,
+        "verify_rc": 2,
+        "verify_ok": false,
+        "verify_checked": 14,
+        "verify_errors": [
+          "duplicate manifest entry: logs/pad.log"
+        ],
+        "evaluate_rc": 2,
+        "evaluate_overall": "fail",
+        "evaluate_manifest_status": "failed"
+      },
+      "gap_open": false,
+      "fixed_ok": true
+    },
+    {
+      "id": "H3-A_png_9byte_ui2d",
+      "group": "HARDEN-3",
+      "severity": "core",
+      "description": "9-byte PNG signature+0x00 as captures/ui_2d.png -> ui_2d must fail, evaluate exit 2",
+      "observed": {
+        "mutation": "captures/ui_2d.png = 9 bytes (89504e470d0a1a0a)",
+        "manifest_create_rc": 0,
+        "evaluate_rc": 2,
+        "overall": "fail",
+        "subsystem": "ui_2d",
+        "subsystem_status": "fail",
+        "subsystem_reasons": [
+          "invalid capture: captures/ui_2d.png: png truncated chunk header"
+        ],
+        "summary": {
+          "pass": 9,
+          "fail": 1,
+          "pending": 0,
+          "total": 10
+        }
+      },
+      "gap_open": false,
+      "fixed_ok": true
+    },
+    {
+      "id": "H3-B_png_truncated_ihdr_ui2d",
+      "group": "HARDEN-3",
+      "severity": "core",
+      "description": "PNG signature + truncated IHDR chunk (declares 13 bytes, 10 present) as captures/ui_2d.png -> ui_2d must fail",
+      "observed": {
+        "mutation": "captures/ui_2d.png = 24 bytes (89504e470d0a1a0a)",
+        "manifest_create_rc": 0,
+        "evaluate_rc": 2,
+        "overall": "fail",
+        "subsystem": "ui_2d",
+        "subsystem_status": "fail",
+        "subsystem_reasons": [
+          "invalid capture: captures/ui_2d.png: png truncated chunk data"
+        ],
+        "summary": {
+          "pass": 9,
+          "fail": 1,
+          "pending": 0,
+          "total": 10
+        }
+      },
+      "gap_open": false,
+      "fixed_ok": true
+    },
+    {
+      "id": "H3-C_png_signature_only_ui2d",
+      "group": "HARDEN-3",
+      "severity": "core",
+      "description": "8-byte PNG signature only as captures/ui_2d.png -> ui_2d must fail",
+      "observed": {
+        "mutation": "captures/ui_2d.png = 8 bytes (89504e470d0a1a0a)",
+        "manifest_create_rc": 0,
+        "evaluate_rc": 2,
+        "overall": "fail",
+        "subsystem": "ui_2d",
+        "subsystem_status": "fail",
+        "subsystem_reasons": [
+          "invalid capture: captures/ui_2d.png: png missing IHDR chunk"
+        ],
+        "summary": {
+          "pass": 9,
+          "fail": 1,
+          "pending": 0,
+          "total": 10
+        }
+      },
+      "gap_open": false,
+      "fixed_ok": true
+    },
+    {
+      "id": "H3-F_jpeg_truncated_ui2d",
+      "group": "HARDEN-3",
+      "severity": "core",
+      "description": "28-byte truncated JPEG header (SOI+APP0, no SOF/SOS/EOI) as captures/ui_2d.jpg -> ui_2d must fail",
+      "observed": {
+        "mutation": "captures/ui_2d.jpg = 27 bytes (ffd8ffe000104a46)",
+        "manifest_create_rc": 0,
+        "evaluate_rc": 2,
+        "overall": "fail",
+        "subsystem": "ui_2d",
+        "subsystem_status": "fail",
+        "subsystem_reasons": [
+          "invalid capture: captures/ui_2d.jpg: jpeg expected marker at offset 20"
+        ],
+        "summary": {
+          "pass": 9,
+          "fail": 1,
+          "pending": 0,
+          "total": 10
+        }
+      },
+      "gap_open": false,
+      "fixed_ok": true
+    },
+    {
+      "id": "H3-H_mp4_ftyp_only_video",
+      "group": "HARDEN-3",
+      "severity": "core",
+      "description": "24-byte ftyp-only box as captures/video.mp4 (video.png removed) -> video must fail",
+      "observed": {
+        "mutation": "captures/video.mp4 = 24 bytes (0000001866747970)",
+        "manifest_create_rc": 0,
+        "evaluate_rc": 2,
+        "overall": "fail",
+        "subsystem": "video",
+        "subsystem_status": "fail",
+        "subsystem_reasons": [
+          "invalid capture: captures/video.mp4: iso-bmff missing moov box"
+        ],
+        "summary": {
+          "pass": 9,
+          "fail": 1,
+          "pending": 0,
+          "total": 10
+        }
+      },
+      "gap_open": false,
+      "fixed_ok": true
+    },
+    {
+      "id": "H3-I_mp4_truncated_box_video",
+      "group": "HARDEN-3",
+      "severity": "core",
+      "description": "12-byte truncated ftyp box (declares size 24) as captures/video.mp4 (video.png removed) -> video must fail",
+      "observed": {
+        "mutation": "captures/video.mp4 = 12 bytes (0000001866747970)",
+        "manifest_create_rc": 0,
+        "evaluate_rc": 2,
+        "overall": "fail",
+        "subsystem": "video",
+        "subsystem_status": "fail",
+        "subsystem_reasons": [
+          "invalid capture: captures/video.mp4: iso-bmff invalid box size at offset 0"
+        ],
+        "summary": {
+          "pass": 9,
+          "fail": 1,
+          "pending": 0,
+          "total": 10
+        }
+      },
+      "gap_open": false,
+      "fixed_ok": true
+    },
+    {
+      "id": "H3-D_png_no_idat_ext",
+      "group": "HARDEN-3",
+      "severity": "extended",
+      "description": "extended: valid PNG signature+IHDR+IEND but no IDAT chunk as captures/ui_2d.png -> should fail",
+      "observed": {
+        "mutation": "captures/ui_2d.png = 45 bytes (89504e470d0a1a0a)",
+        "manifest_create_rc": 0,
+        "evaluate_rc": 2,
+        "overall": "fail",
+        "subsystem": "ui_2d",
+        "subsystem_status": "fail",
+        "subsystem_reasons": [
+          "invalid capture: captures/ui_2d.png: png missing IDAT chunk"
+        ],
+        "summary": {
+          "pass": 9,
+          "fail": 1,
+          "pending": 0,
+          "total": 10
+        }
+      },
+      "gap_open": false,
+      "fixed_ok": true
+    },
+    {
+      "id": "H3-E_png_bad_ihdr_crc_ext",
+      "group": "HARDEN-3",
+      "severity": "extended",
+      "description": "extended: PNG with valid IDAT/IEND but corrupted IHDR CRC as captures/ui_2d.png -> should fail",
+      "observed": {
+        "mutation": "captures/ui_2d.png = 73 bytes (89504e470d0a1a0a)",
+        "manifest_create_rc": 0,
+        "evaluate_rc": 2,
+        "overall": "fail",
+        "subsystem": "ui_2d",
+        "subsystem_status": "fail",
+        "subsystem_reasons": [
+          "invalid capture: captures/ui_2d.png: png chunk IHDR CRC mismatch"
+        ],
+        "summary": {
+          "pass": 9,
+          "fail": 1,
+          "pending": 0,
+          "total": 10
+        }
+      },
+      "gap_open": false,
+      "fixed_ok": true
+    },
+    {
+      "id": "H3-G_jpeg_soi_eoi_only_ext",
+      "group": "HARDEN-3",
+      "severity": "extended",
+      "description": "extended: 4-byte JPEG SOI+EOI only as captures/ui_2d.jpg -> should fail",
+      "observed": {
+        "mutation": "captures/ui_2d.jpg = 4 bytes (ffd8ffd9)",
+        "manifest_create_rc": 0,
+        "evaluate_rc": 2,
+        "overall": "fail",
+        "subsystem": "ui_2d",
+        "subsystem_status": "fail",
+        "subsystem_reasons": [
+          "invalid capture: captures/ui_2d.jpg: jpeg missing SOF"
+        ],
+        "summary": {
+          "pass": 9,
+          "fail": 1,
+          "pending": 0,
+          "total": 10
+        }
+      },
+      "gap_open": false,
+      "fixed_ok": true
+    },
+    {
+      "id": "H3-J_webm_ebml_header_only_ext",
+      "group": "HARDEN-3",
+      "severity": "extended",
+      "description": "extended: 8-byte EBML header-only payload as captures/video.webm (video.png removed) -> should fail",
+      "observed": {
+        "mutation": "captures/video.webm = 8 bytes (1a45dfa301000000)",
+        "manifest_create_rc": 0,
+        "evaluate_rc": 2,
+        "overall": "fail",
+        "subsystem": "video",
+        "subsystem_status": "fail",
+        "subsystem_reasons": [
+          "invalid capture: captures/video.webm: ebml invalid header size"
+        ],
+        "summary": {
+          "pass": 9,
+          "fail": 1,
+          "pending": 0,
+          "total": 10
+        }
+      },
+      "gap_open": false,
+      "fixed_ok": true
+    },
+    {
+      "id": "H3-K_invalid_mp4_next_to_valid_png_ext",
+      "group": "HARDEN-3",
+      "severity": "extended",
+      "description": "extended: valid video.png alongside invalid ftyp-only video.mp4 -> invalid capture present should fail video gate",
+      "observed": {
+        "mutation": "valid captures/video.png kept + captures/video.mp4 = 24-byte ftyp-only",
+        "manifest_create_rc": 0,
+        "evaluate_rc": 0,
+        "overall": "pass",
+        "subsystem": "video",
+        "subsystem_status": "pass",
+        "subsystem_reasons": [],
+        "summary": {
+          "pass": 10,
+          "fail": 0,
+          "pending": 0,
+          "total": 10
+        },
+        "evaluate_stdout_tail": "},\n    \"saves\": {\n      \"status\": \"pass\",\n      \"reasons\": [],\n      \"evidence\": []\n    },\n    \"console_commands\": {\n      \"status\": \"pass\",\n      \"reasons\": [],\n      \"evidence\": []\n    },\n    \"cleanup\": {\n      \"status\": \"pass\",\n      \"reasons\": [],\n      \"evidence\": []\n    }\n  },\n  \"notes\": \"\"\n}\n"
+      },
+      "gap_open": true,
+      "fixed_ok": false
+    },
+    {
+      "id": "H3-L_png_9byte_firstlight",
+      "group": "HARDEN-3",
+      "severity": "core",
+      "description": "9-byte PNG signature+0x00 as captures/gnm_firstlight.png -> gnm_firstlight must fail",
+      "observed": {
+        "mutation": "captures/gnm_firstlight.png = 9 bytes (89504e470d0a1a0a)",
+        "manifest_create_rc": 0,
+        "evaluate_rc": 2,
+        "overall": "fail",
+        "subsystem": "gnm_firstlight",
+        "subsystem_status": "fail",
+        "subsystem_reasons": [
+          "invalid capture: captures/gnm_firstlight.png: png truncated chunk header"
+        ],
+        "summary": {
+          "pass": 9,
+          "fail": 1,
+          "pending": 0,
+          "total": 10
+        }
+      },
+      "gap_open": false,
+      "fixed_ok": true
+    }
+  ]
+}
