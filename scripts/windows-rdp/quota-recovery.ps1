@@ -259,7 +259,7 @@ function Test-SessionReply {
           $errJson = $m.error | ConvertTo-Json -Compress -Depth 6
           $retryAfterMs = [long]0
           try { if ($m.error.retryAfterMs) { $retryAfterMs = [long]$m.error.retryAfterMs } } catch {}
-          if ($errJson -match "free-limit|FreeUsageLimit|Free usage limit|usage limit reached|QuotaExceeded") {
+          if (Test-LimitErrorText -Text $errJson) {
             return @{ Status = "free_limit"; MessageId = [string]$m.id; Error = $errJson; RetryAfterMs = $retryAfterMs }
           }
           return @{ Status = "other_error"; MessageId = [string]$m.id; Error = $errJson; RetryAfterMs = $retryAfterMs }
@@ -390,7 +390,7 @@ function Get-MessageList {
 
 function Test-LimitErrorText {
   param([string]$Text)
-  return ($Text -match "free-limit|FreeUsageLimit|Free usage limit|usage limit reached|QuotaExceeded")
+  return ($Text -match "free-limit|FreeUsageLimit|Free usage limit|usage limit|time limit|rate limit|rate-limit|RateLimit|too many requests|TooManyRequests|QuotaExceeded|quota exceeded|limit reached")
 }
 
 function Mark-PreexistingEventsHandled {
@@ -431,18 +431,19 @@ function Get-ActiveLimitEvent {
     $sid = [string]$s.id
     foreach ($m in @(Get-MessageList -Svc $Svc -SessionId $sid -Limit 4)) {
       if (-not $m) { continue }
-      if ($m.type -eq "user") { break }
-      if (-not $m.error) { continue }
-      if ($m.type -ne "idle" -and $m.type -ne "assistant") { continue }
+      if ([string]$m.type -eq "user") { break }
+      if ([string]$m.type -notin @("idle", "assistant")) { continue }
+      # Only the newest terminal (idle/assistant) message decides: a successful
+      # newer message means an older limit error is already history.
+      if (-not $m.error) { break }
       $errJson = $m.error | ConvertTo-Json -Compress -Depth 6
-      if (Test-LimitErrorText -Text $errJson) {
-        $fp = $sid + "|" + [string]$m.id
-        if ($State.handledErrors.ContainsKey($fp)) {
-          $st = [string]$State.handledErrors[$fp].status
-          if ($st -in @("recovered", "superseded", "shutdown_requested", "pre_runner")) { break }
-        }
-        return @{ Session = $s; Message = $m; Fingerprint = $fp }
+      if (-not (Test-LimitErrorText -Text $errJson)) { break }
+      $fp = $sid + "|" + [string]$m.id
+      if ($State.handledErrors.ContainsKey($fp)) {
+        $st = [string]$State.handledErrors[$fp].status
+        if ($st -in @("recovered", "superseded", "shutdown_requested", "pre_runner")) { break }
       }
+      return @{ Session = $s; Message = $m; Fingerprint = $fp }
     }
   }
   return $null
@@ -516,7 +517,7 @@ function Invoke-TokenLimitShutdown {
       Write-Log "Sending 'complete' to limited session $sid failed: $($_.Exception.Message)"
     }
     $check = Test-SessionReply -Svc $Svc -SessionId $sid -TimeoutSeconds $script:ProbeWaitSeconds
-    if ($check.Status -eq "ok" -or $check.Status -eq "pending") {
+    if ($check.Status -eq "ok") {
       $entry.status = "recovered"
       $entry.recoveredAt = (Get-Date).ToUniversalTime().ToString("o")
       $State.handledErrors[$fp] = $entry
@@ -1246,12 +1247,14 @@ while (-not $script:StopWatchdog) {
     }
 
     $activeIds = @(Get-ActiveSessionIds -Svc $svc)
-    if ($activeIds.Count -eq 0) {
-      $limitEvent = Get-ActiveLimitEvent -Svc $svc -Sessions $sessions -State $state
-      if ($limitEvent) {
-        Invoke-TokenLimitShutdown -Svc $svc -Event $limitEvent -State $state
-        if ($script:StopWatchdog) { break }
-      }
+    # Always check for a provider limit error, even while the session still
+    # reports as active: a stuck limited turn keeps the session active forever
+    # and this check used to be skipped (agent-30 stuck, 2026-12-30).
+    $limitSessions = if ($activeIds.Count -gt 0) { @($sessions | Where-Object { $activeIds -contains [string]$_.id }) } else { $sessions }
+    $limitEvent = Get-ActiveLimitEvent -Svc $svc -Sessions $limitSessions -State $state
+    if ($limitEvent) {
+      Invoke-TokenLimitShutdown -Svc $svc -Event $limitEvent -State $state
+      if ($script:StopWatchdog) { break }
     }
 
     Invoke-TaskCompletionCheck -Svc $svc -State $state

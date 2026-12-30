@@ -31,7 +31,7 @@ RELEASE_NAME = "Agent state checkpoints"
 STATE_KEY = "state/opencode/opencode.db"
 PART_TARGET = 192 * 1024 * 1024          # target size per uploaded part
 MAX_PART = 1900 * 1024 * 1024             # GitHub release asset hard limit (~2 GB)
-KEEP_LAST = 1                             # manifests kept per agent (latest)
+KEEP_LAST = 3                             # manifests kept per agent (fallback if newest is corrupt)
 
 
 def _log(msg):
@@ -78,6 +78,22 @@ def _sha256_file(path, bufsize=1024 * 1024):
                 break
             h.update(b)
     return h.hexdigest()
+
+
+class _HashingReader:
+    """File wrapper that hashes exactly the bytes a tarfile addfile() consumed."""
+
+    def __init__(self, raw):
+        self._raw = raw
+        self.hash = hashlib.sha256()
+        self.count = 0
+
+    def read(self, size=-1):
+        data = self._raw.read(size)
+        if data:
+            self.hash.update(data)
+            self.count += len(data)
+        return data
 
 
 def _load_json(path, default=None):
@@ -590,20 +606,36 @@ class Checkpointer:
                 with tarfile.open(part_path, "w:gz", compresslevel=1) as tf:
                     for e in group:
                         src = Path(e["path"])
-                        if not src.is_file():
+                        try:
+                            raw = open(src, "rb")
+                        except OSError:
                             continue
-                        if src.stat().st_size > MAX_PART:
-                            _log(f"SKIP too large for release asset: {e['key']} "
-                                 f"({src.stat().st_size} bytes)")
-                            continue
-                        ti = tf.gettarinfo(str(src), arcname=e["key"])
-                        ti.uid = 0
-                        ti.gid = 0
-                        ti.uname = ""
-                        ti.gname = ""
-                        with open(src, "rb") as f:
-                            tf.addfile(ti, f)
-                        written.append(e)
+                        with raw:
+                            st = os.fstat(raw.fileno())
+                            if st.st_size > MAX_PART:
+                                _log(f"SKIP too large for release asset: {e['key']} "
+                                     f"({st.st_size} bytes)")
+                                continue
+                            ti = tarfile.TarInfo(name=e["key"])
+                            ti.size = int(st.st_size)
+                            ti.mtime = int(st.st_mtime)
+                            ti.mode = st.st_mode & 0o777
+                            ti.uid = 0
+                            ti.gid = 0
+                            ti.uname = ""
+                            ti.gname = ""
+                            reader = _HashingReader(raw)
+                            tf.addfile(ti, reader)
+                        # Record the hash/size of the bytes actually written into the
+                        # tar. The file can change between _scan_changes() and this
+                        # read; using the earlier scan hash made restore fail with
+                        # "checksum mismatch for <key>" (agent-30 p93, 2026-12-30).
+                        if reader.count != ti.size:
+                            raise RuntimeError(f"file changed while checkpointing: {e['key']}")
+                        actual = dict(e)
+                        actual["sha256"] = reader.hash.hexdigest()
+                        actual["size"] = reader.count
+                        written.append(actual)
                 if not written:
                     try:
                         part_path.unlink()
@@ -694,7 +726,33 @@ class Checkpointer:
             _log(f"prune list failed: {e}")
             return
         rx = re.compile(r"^state-" + re.escape(self.agent) + r"-(\d+)(?:-p\d+)?\.(?:json|tgz)$")
+        # Keep the newest KEEP_LAST manifests and every part they reference so a
+        # corrupt newest checkpoint can fall back to the previous one on restore.
+        manifests = []
+        for a in assets:
+            name = a.get("name", "")
+            m = rx.match(name)
+            if m and name.endswith(".json"):
+                manifests.append((int(m.group(1)), a))
+        manifests.sort(key=lambda x: x[0], reverse=True)
         keep = set(referenced_parts) | {manifest_name}
+        for _, man_asset in manifests[:max(1, KEEP_LAST)]:
+            keep.add(man_asset.get("name", ""))
+            tmp = temp_root() / f"prune-{self.agent}-{int(time.time())}.json"
+            try:
+                self.store.download_asset(man_asset, tmp)
+                man = json.loads(tmp.read_text())
+                for pn in (man.get("parts") or {}).keys():
+                    keep.add(pn)
+            except Exception as e:
+                # If a kept manifest cannot be inspected, do not delete anything.
+                _log(f"prune skipped (cannot read kept manifest {man_asset.get('name')}: {e})")
+                return
+            finally:
+                try:
+                    tmp.unlink()
+                except OSError:
+                    pass
         removed = 0
         for a in assets:
             name = a.get("name", "")
@@ -709,7 +767,6 @@ class Checkpointer:
         if removed:
             _log(f"pruned {removed} old asset(s) for {self.agent}")
 
-
 def parts_used_names(names):
     return list(names)
 
@@ -717,19 +774,189 @@ def parts_used_names(names):
 # ---------------------------------------------------------------------------
 # Restore
 # ---------------------------------------------------------------------------
-def restore_latest(work, agent, repo, token):
-    """Download and apply the newest checkpoint manifest for ``agent``.
+def _try_restore_manifest(store, work, agent, assets, ts, man_asset, tmp_base):
+    """Restore one manifest. Raises before touching the workspace on any verify error."""
+    tmp_dir = Path(tmp_base) / f"restore-{agent}-{ts}-{int(time.time() * 1000)}"
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    staged = []
+    sidecars = []
+    try:
+        man_path = tmp_dir / "manifest.json"
+        store.download_asset(man_asset, man_path)
+        manifest = json.loads(man_path.read_text())
+        if manifest.get("agent") != agent:
+            raise RuntimeError("manifest agent mismatch")
+        files = manifest.get("files", {})
+        deleted = manifest.get("deleted", [])
+        assets_by_name = {a.get("name"): a for a in assets}
+        parts_needed = sorted({info["part"] for info in files.values()})
+        part_paths = {}
+        for pn in parts_needed:
+            a = assets_by_name.get(pn)
+            if not a:
+                raise RuntimeError(f"missing checkpoint part asset: {pn}")
+            p = tmp_dir / pn
+            store.download_asset(a, p)
+            pm = manifest.get("parts", {}).get(pn, {})
+            want = pm.get("sha256", "")
+            if want and _sha256_file(p) != want:
+                raise RuntimeError(f"part checksum mismatch: {pn}")
+            part_paths[pn] = p
 
-    Returns a dict with ``restored`` (bool) and metadata. Never raises.
+        work = Path(work).resolve()
+        state_tmp = None
+        tars = {pn: tarfile.open(p, "r:gz") for pn, p in part_paths.items()}
+        try:
+            # Phase 1: extract/verify every member into a sidecar temp next to its
+            # destination. The workspace is not modified yet, so a bad checksum
+            # leaves the previous workspace completely intact.
+            for key, info in sorted(files.items()):
+                pn = info["part"]
+                tf = tars.get(pn)
+                if tf is None:
+                    raise RuntimeError(f"missing part {pn} for {key}")
+                try:
+                    member = tf.getmember(info.get("member", key))
+                except KeyError:
+                    raise RuntimeError(f"member {info.get('member', key)} missing in {pn}")
+                if key == STATE_KEY:
+                    dest = None
+                    state_tmp = tmp_dir / "opencode.db.restored"
+                    dest_tmp = state_tmp
+                else:
+                    dest = _key_to_path(key, work)
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    dest_tmp = dest.with_name(dest.name + ".dg-restore-tmp")
+                sidecars.append(dest_tmp)
+                fsrc = tf.extractfile(member)
+                if fsrc is None:
+                    raise RuntimeError(f"member {member.name} not extractable")
+                h = hashlib.sha256()
+                with open(dest_tmp, "wb") as out:
+                    while True:
+                        b = fsrc.read(1024 * 1024)
+                        if not b:
+                            break
+                        h.update(b)
+                        out.write(b)
+                want_sha = info.get("sha256", "")
+                if want_sha and h.hexdigest() != want_sha:
+                    dest_tmp.unlink()
+                    raise RuntimeError(f"checksum mismatch for {key}")
+                try:
+                    os.chmod(dest_tmp, member.mode & 0o777)
+                except Exception:
+                    pass
+                if dest is not None:
+                    staged.append((dest, dest_tmp))
+        finally:
+            for tf in tars.values():
+                try:
+                    tf.close()
+                except Exception:
+                    pass
+
+        # Phase 2: everything verified -- apply deletions and swap files in.
+        for key in deleted:
+            try:
+                p = _key_to_path(key, work)
+                if key == STATE_KEY:
+                    continue
+                if p.is_file() or p.is_symlink():
+                    p.unlink()
+            except Exception as e:
+                _log(f"delete restore warn {key}: {e}")
+        restored_files = 0
+        for dest, dest_tmp in staged:
+            os.replace(dest_tmp, dest)
+            restored_files += 1
+
+        if state_tmp and state_tmp.is_file():
+            db_dest = _opencode_db_path()
+            db_dest.parent.mkdir(parents=True, exist_ok=True)
+            db_tmp = db_dest.with_name(db_dest.name + ".dg-restore-tmp")
+            try:
+                shutil.copyfile(state_tmp, db_tmp)
+                _normalize_restored_db(db_tmp)
+                for suffix in ("-wal", "-shm"):
+                    try:
+                        Path(str(db_dest) + suffix).unlink()
+                    except Exception:
+                        pass
+                os.replace(db_tmp, db_dest)
+            except Exception:
+                try:
+                    db_tmp.unlink()
+                except Exception:
+                    pass
+                raise
+            _log("restored OpenCode session database")
+
+        # Seed local uploaded/parts state from the restored manifest so the first
+        # checkpoint after a replacement reuses existing release parts instead of
+        # re-uploading every checkpoint-restored file (e.g. large Downloads files).
+        if files:
+            uploaded = {}
+            for key, info in files.items():
+                sha = info.get("sha256", "")
+                if sha:
+                    uploaded[sha] = {
+                        "part": info.get("part", ""),
+                        "member": info.get("member", key),
+                    }
+            parts_meta = {}
+            for pn, pm in (manifest.get("parts") or {}).items():
+                if isinstance(pm, dict):
+                    parts_meta[pn] = {"sha256": pm.get("sha256", ""),
+                                      "size": pm.get("size", 0)}
+            last_digest = hashlib.sha256(json.dumps({
+                "files": sorted((k, v.get("sha256", "")) for k, v in files.items()),
+                "deleted": deleted,
+            }, sort_keys=True).encode()).hexdigest()
+            _save_json(_state_path(agent), {
+                "uploaded": uploaded,
+                "parts": parts_meta,
+                "last_digest": last_digest,
+            })
+            _log(f"seeded checkpoint state agent={agent} uploaded={len(uploaded)} "
+                 f"parts={len(parts_meta)}")
+
+        _log(f"restored checkpoint agent={agent} from={man_asset.get('name')} "
+             f"files={restored_files} deleted={len(deleted)} parts={len(part_paths)}")
+        return {
+            "restored": True,
+            "from": man_asset.get("name", ""),
+            "ts": ts,
+            "files": restored_files,
+            "deleted": len(deleted),
+        }
+    except Exception:
+        for item in sidecars:
+            try:
+                if item.exists():
+                    item.unlink()
+            except OSError:
+                pass
+        raise
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+
+
+def restore_latest(work, agent, repo, token):
+    """Download and apply the newest usable checkpoint manifest for ``agent``.
+
+    Tries the newest manifest first and falls back to older kept manifests when a
+    part/file checksum fails. Returns a dict with ``restored`` (bool) and metadata.
+    Never raises and never partially mutates the workspace on a corrupt checkpoint.
     """
     if not repo or not token:
-        return {"restored": False, "reason": "no repo/token"}
+        return {"restored": False, "error": True, "reason": "no repo/token"}
     store = GitHubReleaseStore(repo, token)
     try:
         rel = store.get_release(create=False)
         if not rel:
             _log("no agent-state release yet; starting fresh")
-            return {"restored": False, "reason": "no release"}
+            return {"restored": False, "fresh": True, "reason": "no release"}
         assets = store.list_assets()
         rx = re.compile(r"^state-" + re.escape(agent) + r"-(\d+)\.json$")
         manifests = []
@@ -739,151 +966,21 @@ def restore_latest(work, agent, repo, token):
                 manifests.append((int(m.group(1)), a))
         if not manifests:
             _log(f"no checkpoint manifest for {agent}; starting fresh")
-            return {"restored": False, "reason": "no manifest"}
+            return {"restored": False, "fresh": True, "reason": "no manifest"}
         manifests.sort(key=lambda x: x[0], reverse=True)
-        ts, man_asset = manifests[0]
-        tmp_dir = temp_root() / f"restore-{agent}-{int(time.time())}"
-        tmp_dir.mkdir(parents=True, exist_ok=True)
-        try:
-            man_path = tmp_dir / "manifest.json"
-            store.download_asset(man_asset, man_path)
-            manifest = json.loads(man_path.read_text())
-            if manifest.get("agent") != agent:
-                raise RuntimeError("manifest agent mismatch")
-            files = manifest.get("files", {})
-            deleted = manifest.get("deleted", [])
-            assets_by_name = {a.get("name"): a for a in assets}
-            parts_needed = sorted({info["part"] for info in files.values()})
-            part_paths = {}
-            for pn in parts_needed:
-                a = assets_by_name.get(pn)
-                if not a:
-                    raise RuntimeError(f"missing checkpoint part asset: {pn}")
-                p = tmp_dir / pn
-                store.download_asset(a, p)
-                pm = manifest.get("parts", {}).get(pn, {})
-                want = pm.get("sha256", "")
-                if want and _sha256_file(p) != want:
-                    raise RuntimeError(f"part checksum mismatch: {pn}")
-                part_paths[pn] = p
-
-            work = Path(work).resolve()
-            restored_files = 0
-            # Apply deletions.
-            for key in deleted:
-                try:
-                    p = _key_to_path(key, work)
-                    if key == STATE_KEY:
-                        continue
-                    if p.is_file() or p.is_symlink():
-                        p.unlink()
-                except Exception as e:
-                    _log(f"delete restore warn {key}: {e}")
-
-            tars = {pn: tarfile.open(p, "r:gz") for pn, p in part_paths.items()}
-            state_tmp = None
+        tmp_base = temp_root()
+        last_err = ""
+        for ts, man_asset in manifests:
             try:
-                for key, info in sorted(files.items()):
-                    pn = info["part"]
-                    tf = tars.get(pn)
-                    if tf is None:
-                        raise RuntimeError(f"missing part {pn} for {key}")
-                    try:
-                        member = tf.getmember(info.get("member", key))
-                    except KeyError:
-                        raise RuntimeError(f"member {info.get('member', key)} missing in {pn}")
-                    dest = _key_to_path(key, work)
-                    if key == STATE_KEY:
-                        state_tmp = tmp_dir / "opencode.db.restored"
-                        dest_tmp = state_tmp
-                    else:
-                        dest.parent.mkdir(parents=True, exist_ok=True)
-                        dest_tmp = dest.with_name(dest.name + ".dg-restore-tmp")
-                    fsrc = tf.extractfile(member)
-                    if fsrc is None:
-                        raise RuntimeError(f"member {member.name} not extractable")
-                    h = hashlib.sha256()
-                    with open(dest_tmp, "wb") as out:
-                        while True:
-                            b = fsrc.read(1024 * 1024)
-                            if not b:
-                                break
-                            h.update(b)
-                            out.write(b)
-                    want_sha = info.get("sha256", "")
-                    if want_sha and h.hexdigest() != want_sha:
-                        raise RuntimeError(f"checksum mismatch for {key}")
-                    try:
-                        os.chmod(dest_tmp, member.mode & 0o777)
-                    except Exception:
-                        pass
-                    if key == STATE_KEY:
-                        state_tmp = dest_tmp
-                    else:
-                        os.replace(dest_tmp, dest)
-                        restored_files += 1
-            finally:
-                for tf in tars.values():
-                    try:
-                        tf.close()
-                    except Exception:
-                        pass
-
-            if state_tmp and state_tmp.is_file():
-                db_dest = _opencode_db_path()
-                db_dest.parent.mkdir(parents=True, exist_ok=True)
-                for suffix in ("-wal", "-shm"):
-                    try:
-                        Path(str(db_dest) + suffix).unlink()
-                    except Exception:
-                        pass
-                _normalize_restored_db(state_tmp)
-                os.replace(state_tmp, db_dest)
-                _log("restored OpenCode session database")
-
-            # Seed local uploaded/parts state from the restored manifest so the first
-            # checkpoint after a replacement reuses existing release parts instead of
-            # re-uploading every checkpoint-restored file (e.g. large Downloads files).
-            if files:
-                uploaded = {}
-                for key, info in files.items():
-                    sha = info.get("sha256", "")
-                    if sha:
-                        uploaded[sha] = {
-                            "part": info.get("part", ""),
-                            "member": info.get("member", key),
-                        }
-                parts_meta = {}
-                for pn, pm in (manifest.get("parts") or {}).items():
-                    if isinstance(pm, dict):
-                        parts_meta[pn] = {"sha256": pm.get("sha256", ""),
-                                          "size": pm.get("size", 0)}
-                last_digest = hashlib.sha256(json.dumps({
-                    "files": sorted((k, v.get("sha256", "")) for k, v in files.items()),
-                    "deleted": deleted,
-                }, sort_keys=True).encode()).hexdigest()
-                _save_json(_state_path(agent), {
-                    "uploaded": uploaded,
-                    "parts": parts_meta,
-                    "last_digest": last_digest,
-                })
-                _log(f"seeded checkpoint state agent={agent} uploaded={len(uploaded)} "
-                     f"parts={len(parts_meta)}")
-
-            _log(f"restored checkpoint agent={agent} from={man_asset.get('name')} "
-                 f"files={restored_files} deleted={len(deleted)} parts={len(part_paths)}")
-            return {
-                "restored": True,
-                "from": man_asset.get("name", ""),
-                "ts": ts,
-                "files": restored_files,
-                "deleted": len(deleted),
-            }
-        finally:
-            shutil.rmtree(tmp_dir, ignore_errors=True)
+                return _try_restore_manifest(store, work, agent, assets, ts, man_asset, tmp_base)
+            except Exception as e:
+                last_err = str(e)
+                _log(f"checkpoint {man_asset.get('name')} unusable for {agent}: {e}; trying older manifest")
+        _log(f"restore failed for {agent}: {last_err} (no usable checkpoint; workspace untouched)")
+        return {"restored": False, "error": True, "fresh": False, "reason": last_err}
     except Exception as e:
         _log(f"restore failed for {agent}: {e}")
-        return {"restored": False, "reason": str(e)}
+        return {"restored": False, "error": True, "fresh": False, "reason": str(e)}
 
 
 def restore_latest_quiet(work, agent):
@@ -928,6 +1025,10 @@ def _cli():
     if args.cmd == "restore":
         result = restore_latest_quiet(args.work, args.agent)
         print(json.dumps({"ok": bool(result.get("restored")), **result}, sort_keys=True))
+        # 0 = restored or no checkpoint yet (fresh start); 3 = checkpoints exist
+        # but every candidate failed integrity verification (workspace untouched).
+        if result.get("error"):
+            return 3
         return 0
     repo = os.environ.get("DG_REPO", "").strip()
     token = os.environ.get("DG_CHECKPOINT_TOKEN", "").strip()

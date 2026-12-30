@@ -156,7 +156,12 @@ jobs:
           & $py project/agent-kit/checkpoint.py baseline --work $work --agent $agent
           if ($LASTEXITCODE -ne 0) { throw "checkpoint baseline failed ($LASTEXITCODE)" }
           & $py project/agent-kit/checkpoint.py restore --work $work --agent $agent
-          if ($LASTEXITCODE -ne 0) { throw "checkpoint restore failed ($LASTEXITCODE)" }
+          $restoreRc = $LASTEXITCODE
+          if ($restoreRc -eq 3) {
+            Write-Warning "All saved checkpoints for $agent failed integrity verification; workspace was left untouched, starting fresh (no partial restore)."
+          } elseif ($restoreRc -ne 0) {
+            throw "checkpoint restore failed ($restoreRc)"
+          }
           $db = $env:DG_OPENCODE_DB
           if (Test-Path -LiteralPath $db) {
             try { & icacls.exe $db /grant ("{0}:(M)" -f $env:DG_RDP_USER) /Q | Out-Null } catch {}
