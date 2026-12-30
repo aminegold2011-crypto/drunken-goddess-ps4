@@ -1,0 +1,3338 @@
+{
+  "schema": "dgps4.scoring-analysis.v1",
+  "task": "b14",
+  "title": "Scoring, difficulty and result-screen logic clues",
+  "agent": "agent-46",
+  "generated_at": "2026-12-29",
+  "scope": "Clean-room analysis of scoring, difficulty, progression (XP/level), coin rewards, rank labels, ending selection and result/growth/overkill UI logic in the original Windows UE5 build. Covers DataAsset constants, Blueprint bytecode read from the state probe, event-script commands, localization strings and audio metadata. Native C++ implementation is never invented; whenever a value or formula could only live in native code it is listed under hypotheses/unresolved.",
+  "clean_room": "All evidence derives from the original Windows UE5 build extracted to C:\\dgps4-cache\\original plus repo-local probe/extract artifacts. No iOS-port repo, code, reports, assets or memory was consulted.",
+  "evidence_conventions": {
+    "bytecode_offsets": "@NNN offsets refer to instruction offsets in the named UFunction of the named UE asset in the state probe dump (scratch/b14_probe_k.json, working scratch, not committed). Compact listings used while analysing are in scratch/compact/.",
+    "json_paths": "Paths are repo-relative. Converted DataAsset / DataTable / text / audio JSON live under analysis/gameplay/extracted/; UI widget layouts live under analysis/ui/layouts/.",
+    "confidence_levels": {
+      "confirmed": "Directly observed in a committed extract, committed layout JSON, or decoded event script; or directly decoded from Kismet bytecode of the named function.",
+      "hypothesis": "Inference consistent with several confirmed facts but not verified against native code or runtime execution.",
+      "unresolved": "Required value or behaviour lives in native code, an un-serialized class default, or a generic Blueprint that could not be decoded with available evidence."
+    },
+    "unserialized_policy": "Properties declared on a class but absent from a DataAsset's serialized properties are treated as unknown (CDO/constructor defaults). They are NOT interpreted as zero, false or absent.",
+    "asset_references": "Asset-referencing values in this analysis are normalized for readability (package path or class name strings); raw {asset:...} wrappers, class export indices and instanced-struct wrappers are preserved in the referenced extracted JSON files."
+  },
+  "evidence_sources": [
+    {
+      "path": "analysis/gameplay/extracted/data/main_game_rule.json",
+      "role": "DA_MainGameRule serialized properties (rule constants, HardModifiers, deck patterns, transform rules)",
+      "sha256": "caa7ec3e0222765ec5c56dcf00e5b4e8469c6908a6a65a7bf1e22ebc19c655c7",
+      "bytes": 4912
+    },
+    {
+      "path": "analysis/gameplay/extracted/data/game_levels.json",
+      "role": "5 BCS_GameLevelDataAsset assets (rounds, reroll cost, advance conditions, BGM, combos)",
+      "sha256": "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705",
+      "bytes": 31339
+    },
+    {
+      "path": "analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json",
+      "role": "20-row BCS_PlayerLevelTableRow (XP thresholds, AlcoholMax, TrickCount, HandLimit, LP, SoulCapacity, SoulVariety)",
+      "sha256": "f8f6cfe566181998aec867b567b68f6215801937254f43831a9ef7ce2b0a2ccf",
+      "bytes": 2891
+    },
+    {
+      "path": "analysis/gameplay/extracted/data/deck_templates.json",
+      "role": "4 BCS_DrinkDeckTemplateDataAsset (strong/weak counts per deck template)",
+      "sha256": "7d34d7c095f54eed4fef97bfaa501cce42df313182fe335e3f2aab6b2225865d",
+      "bytes": 897
+    },
+    {
+      "path": "analysis/gameplay/extracted/data/curves.json",
+      "role": "CurveFloat_WinItemDrop timeline keys",
+      "sha256": "cd4ecc396caf96f7d9f12014c3b2444ae6b1c113b04068eacd2dac708f0fe885",
+      "bytes": 4081
+    },
+    {
+      "path": "analysis/gameplay/extracted/data/skill_items.json",
+      "role": "21 skill item DataAssets (10 tricks DA_SkillItemV2_0001..0010, 8 buff/debuff, 3 key items)",
+      "sha256": "c5107e1aa0ab4209206c42e9517da2bd078b87597988dbb89df54f6c33e1f215",
+      "bytes": 68653
+    },
+    {
+      "path": "analysis/gameplay/extracted/data/drinks.json",
+      "role": "drink DataAssets referenced by unlock/transform rules",
+      "sha256": "78c42ba460970092e323acad9ccd6416222fe85465aa26d0d3f6b61d26562c4e",
+      "bytes": 8848
+    },
+    {
+      "path": "analysis/gameplay/extracted/data/fam_skills.json",
+      "role": "Fam skill item DataAssets referenced by level tables/rules",
+      "sha256": "7d750338bc6abc163a42675ffbd7c9b2c18f2c4060488a3ee13d99930e188cb6",
+      "bytes": 26190
+    },
+    {
+      "path": "analysis/gameplay/extracted/data/souls.json",
+      "role": "soul DataAssets (visual/soul effects referenced by EscapeSpecialSouls and text hints)",
+      "sha256": "2def7b5edf0fa03bafd4a7f20f8527a10cc2db496df7e483d0405d596d79ab25",
+      "bytes": 56694
+    },
+    {
+      "path": "analysis/gameplay/classes.json",
+      "role": "class property/method inventory (declared vs serialized analysis)",
+      "sha256": "1eaae5b1b572f6af8754ac15df00aec944e850d3719b5c56dd2ac0bb40b21b36",
+      "bytes": 1370392
+    },
+    {
+      "path": "analysis/gameplay/b20_token_evidence.json",
+      "role": "BCS_SaveGame native property token evidence (Difficulty enum, Coins, PlayerLevel, TotalXP, ...)",
+      "sha256": "480c18595804c121ba218264532734be4fbf37cb9cbec54af9c7d78f1f9e1883",
+      "bytes": 129310
+    },
+    {
+      "path": "analysis/gameplay/save_schema.json",
+      "role": "save field schema (note: Difficulty absent from this scan, see savegame_fields note)",
+      "sha256": "2c9c629357476401d01353c3d8932fda7b85ad86c7f0169f54d78946b1d93149",
+      "bytes": 331641
+    },
+    {
+      "path": "analysis/gameplay/state_machine.json",
+      "role": "game state/transition evidence: BustPlayer LP==0 branch, BustBartender coin reward, GameOver retry/title navigation",
+      "sha256": "cea04ac1ad9d4606e6a218e29b74c26c8c815c6676fd5d4652427245c9f6f80a",
+      "bytes": 131512
+    },
+    {
+      "path": "analysis/gameplay/event_scripts_decoded.json",
+      "role": "126 decoded Chobi event scripts with typed command properties",
+      "sha256": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c",
+      "bytes": 3447156
+    },
+    {
+      "path": "analysis/gameplay/event_command_schema.json",
+      "role": "Chobi command parameter schemas (ShowEnding, ShowGrowthScreen, AddCoin, AdvanceChallengeRounds, ...)",
+      "sha256": "553d6405eecd18e046774656d1680e8a3a84c010d318a034d9f13e8ebfdab7ad",
+      "bytes": 719355
+    },
+    {
+      "path": "analysis/gameplay/event_command_handlers.json",
+      "role": "command handler class inventory; identifies BP_ChobiCommand_AddCoinBattleWin_C / HideCoinUI_C as generic unknowns",
+      "sha256": "f34dd55818347adc96f115f1d55eded721f9df3bedc1a5704ffb802368851691",
+      "bytes": 159818
+    },
+    {
+      "path": "analysis/gameplay/asset_probe.json",
+      "role": "asset probe inventory (exports, classes, widget counts)",
+      "sha256": "6a08f4ca62c722fb97a117850954c817eb9ae0ab18e4a7cca9f13fe5f6a48faf",
+      "bytes": 266571
+    },
+    {
+      "path": "analysis/gameplay/data_assets.json",
+      "role": "all extracted DataAssets overview",
+      "sha256": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+      "bytes": 1304993
+    },
+    {
+      "path": "analysis/gameplay/extracted/audio/cues.json",
+      "role": "890 audio assets metadata (durations, looping, stream format)",
+      "sha256": "85fbebfa17fdcd92491606c4ad59623aa232b61f1535b349238b67e29eed1964",
+      "bytes": 666166
+    },
+    {
+      "path": "analysis/gameplay/extracted/audio/sound_cues.json",
+      "role": "5 SoundCue assets incl. SC_MainGame_Board_Count_Up / _Down",
+      "sha256": "a6560ce3c2cbcba86da8cfe458ce7e40301cb312a7c687cc49192e00a6424730",
+      "bytes": 7782
+    },
+    {
+      "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_UI.json",
+      "role": "UI strings (buttons, headings, score labels, difficulty cards, menu stats)",
+      "sha256": "8597dcdc42094e83526af9441d7fca476b102d121fb623166719be3cdb636be6",
+      "bytes": 98405
+    },
+    {
+      "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Trick.json",
+      "role": "trick names and rank labels Lv. 1/Lv. 2/Lv. 3/Lv. MAX",
+      "sha256": "6094d64640ae969043ba50d46cb16fe593fe997eca3e1161478888215ed02515",
+      "bytes": 110136
+    },
+    {
+      "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_EndingCall.json",
+      "role": "ending headings and ending names",
+      "sha256": "6df9d4be1569c434e95d84248682dd83eddaccccec9319ddd7da8c5d7d8d9f4b",
+      "bytes": 14940
+    },
+    {
+      "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Help.json",
+      "role": "help strings (coins, LEVEL/Intoxication explanation)",
+      "sha256": "8356adbb464612837e7e610d350fdc998084cef0d14533d3a5000e5b3fffa8f9",
+      "bytes": 25734
+    },
+    {
+      "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_FamRule.json",
+      "role": "Fam rule descriptions (coin multipliers, House Special, Overkill definition)",
+      "sha256": "3cd3d8ee8277aa3c5345e6c9894bbe69482ce3a0b45ecd159925064be6ef686d",
+      "bytes": 40828
+    },
+    {
+      "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_SoulsSkill.json",
+      "role": "soul descriptions (Miser coin doubling, silver/gold max hand +1)",
+      "sha256": "05ec5b5b31537959876153d0ded1a2e0f132143e98c264960cc5dbd0ebc9d262",
+      "bytes": 132850
+    },
+    {
+      "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/GameOver/WB_GameOver.json",
+      "role": "WB_GameOver widget layout/defaults",
+      "sha256": "1ca4dfb6eab632b094a702a75084002a4ef7bd31fbb13cfb8ff9aae42776276d",
+      "bytes": 36931
+    },
+    {
+      "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.json",
+      "role": "WB_GameOver_Gauge widget layout/defaults",
+      "sha256": "242290e09ca3e260d7fb12397a34deb847089d83f07accb71ecbd8f6740c4244",
+      "bytes": 47662
+    },
+    {
+      "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/GameOver/WB_GameOver_StatusUp.json",
+      "role": "WB_GameOver_StatusUp widget layout/defaults",
+      "sha256": "414ee083d8996fcf4c5c5b7469ba888f3224a0bf781dffa8cf0baf46c48c9861",
+      "bytes": 29299
+    },
+    {
+      "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Title/WB_DifficultySelect.json",
+      "role": "WB_DifficultySelect widget tree/defaults and card bindings",
+      "sha256": "82f59ac6c9233ad7120523b3d4ba278b97148cf794b338ff32fc8e7b9b4f16e1",
+      "bytes": 68147
+    },
+    {
+      "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Title/WB_DifficultyCard.json",
+      "role": "WB_DifficultyCard layout/defaults",
+      "sha256": "231825221f1b90f278a0f61c209e1370a8be1722440cca230cb74bbd3a49225d",
+      "bytes": 25455
+    },
+    {
+      "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_Coin.json",
+      "role": "WB_Coin layout/defaults (animations In/Out/Update/ShowChangeValue)",
+      "sha256": "514d2e015f1e4a6fd200f1afebf2c8018b50bc4d63640e5f3bb267c2c35708a1",
+      "bytes": 51006
+    },
+    {
+      "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/WB_MainGame_DrinkDeckBonus.json",
+      "role": "WB_MainGame_DrinkDeckBonus layout/defaults (heading, text block defaults)",
+      "sha256": "63a49006243cb46bd598dc5ac79cf605568ee23f416cac842f839ef198022014",
+      "bytes": 53660
+    },
+    {
+      "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/WB_OverkillBonus.json",
+      "role": "WB_OverkillBonus CDO defaults (no widget tree, 0 functions)",
+      "sha256": "2f717ba845ba07b8e204e44897dea70e6169f1601fea934662a65f11ef4606d3",
+      "bytes": 3310
+    },
+    {
+      "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.json",
+      "role": "WB_MainGame_Board_Score layout/defaults",
+      "sha256": "aa900eba7a2c9efd9811d79a7f0535df4a298f28bb482916e2da8439df95ab9f",
+      "bytes": 31752
+    },
+    {
+      "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Ending/WB_Ending.json",
+      "role": "WB_Ending layout/defaults",
+      "sha256": "54d6685231434e0465b179fc5f17f2c11be8b4437e10700effe156d794c5a756",
+      "bytes": 19294
+    }
+  ],
+  "summary": {
+    "confirmed_highlights": [
+      "Difficulty enum EBCS_Difficulty = {Normal=0, Hard=1}. Selection flows from BCS_DifficultySelectDialog.GetSelectedDifficulty into WB_DifficultySelect -> WB_GameOver_Gauge.SetXPTableDifficulty / Init(Preview.EffectiveTotalXP, Preview.Level).",
+      "DT_PlayerLevelStatus has exactly 20 rows (levels 1..20) with XPToThisLevel and XPToThisLevelHard columns plus AlcoholMax, TrickCount, HandLimit, LP, SoulCapacity, SoulVariety.",
+      "WB_GameOver_Gauge animates a level/XP gauge: tick every 0.05 s adds +1 CurrentXP until it equals GetTotalXP(); level-up when CurrentXP == NeedTotalXP[CurrentLevel] and CurrentLevel in [0, GetMaxPlayerLevel()). Level-up broadcasts OnLevelUp(old,new), plays animation LevelUp (0.5 s) and managed SEs LevelUp + LevelCountUp; gauge loop plays ExpGauge_Loop and stops with ExpGauge_Stop.",
+      "WB_GameOver shows status-up rows from GetLevelParams(GetPlayerLevel()) before calling AddBattleXP(GetRunAlcoholConsumed()) and starting the gauge; OnLevelUp adds rows from GetLevelUpParamDiff(old,new); OnFinishUpdate leads to the Retry/Continue & Title choice dialog (WB_Choise_C).",
+      "WB_Coin animates coin changes with 0.02 s timer ticks; Step = max(1, (abs(Goal-Current)+24)/25); plays GainCoins or LoseCoins managed SE; gain change label format \"+{vale}\"; gain/loss animation ShowChangeValue.",
+      "Score panel WB_MainGame_Board_Score counts Alcohol current up/down one unit per CountUp call, plays SC_MainGame_Board_Count_Up / _Down (SoundNodeSwitch on integer parameter Index), triggers BP_Board.ShakeBoard, and writes TextBlock_MAX from StatusComponent.AlcoholMax.",
+      "WB_MainGame_DrinkDeckBonus displays native CalcDrinkDeckBonus outputs: Base Score (label SYS_05BTN_ING_011) = OutSumAlcohol; House Special (label SYS_05BTN_ING_013) = OutSpecialDrinkCount*5; Type Bonus (label SYS_05BTN_ING_012) text multiplier is 0/0/\"x 1.5\"/\"x 2\" for OutSameAlcoholCount 0/1/2/3; Challenge Bonus (heading SYS_05BTN_ING_010, TextBlock_CoinBonus) = MakeSignedNumberText(OutBonusResult). Plays SE ChallengeBonus when OutSameAlcoholCount==3, animation FadeIn, managed SE OpenInfoPanel.",
+      "Win flow BustBartender calls BCS_MainGameSubsystem.CalcVictoryCoinReward -> BCS_PlayerProgressSubsystem.AddCoin, waits Delay(3), then uses timeline CurveFloat_WinItemDrop; BustPlayer with LP==0 goes to GA_MainGameState_GameOver (WB_GameOver + WB_GameOver_Gauge) and runs CS_Battle_GameOver; LP>0 branch runs CS_Battle_Lose and coin-flip result widget (RandomBool -> WB_CoinFlipResult.IsFront) after WaitDelay(2).",
+      "Event scripts call: AddCoin(Amount=50) in CS_Search_Rabbit; ShowOverkillBonus(Text=SYS_05BTN_ING_070) / HideOverkillBonus / ShowLevelUp in CS_Battle_Win and CS_EVENT_010_00; AddCoinBattleWin_C / HideCoinUI_C (generic BP commands, no mapped properties) in win/draw scripts; ShowEnding/AchieveEnding map 11 endings.",
+      "Skill items DA_SkillItemV2_0001..0010 carry RequiredAlcohol, RandomDrawRate (0001=70, 0002=20, 0003=10), HandCountDrawDecay=0.7 (0002,0003) and RankRequiredAlcohol thresholds [Lv1,Lv2,Lv3,LvMAX]; rank labels are SYS_00TRK_00_01..04 = Lv. 1 / Lv. 2 / Lv. 3 / Lv. MAX.",
+      "DA_MainGameRule serialized constants: InitialAlcoholMax=14, MaxSearchAvailableCount=4, SearchAvailableCountDenominator=5, SelfDestructUseCount=3, SelfDestructTrick=DA_SkillItemV2_0003, CheckSkillItem=DA_SkillItemV2_0001, InitialUnlockedDrinks=[DA_Drink_0010, DA_Drink_0020], DrinkDeckPatterns weights 45/45/5/5, HardModifiers.FamAlcoholMaxMultiplier=1.5 (other serialized Hard modifiers listed in dataset)."
+    ],
+    "top_hypotheses": [
+      "GetCumulativeXPTable(Difficulty) likely prefix-sums the chosen table column (XPToThisLevel or XPToThisLevelHard) into a 20-entry cumulative array where index k = total XP required to reach level k+1; the gauge formulas only make sense with a non-decreasing cumulative array of length >= MaxPlayerLevel.",
+      "GetMaxPlayerLevel() is likely 20 (table row count) unless MaxPlayerLevelOverride (un-serialized, unknown) changes it.",
+      "Run XP = AddBattleXP(GetRunAlcoholConsumed()) means end-of-run XP derives from alcohol consumed; Hard may use XPToThisLevelHard and/or the un-serialized HardModifiers.XPMultiplier.",
+      "CalcDrinkDeckBonus formula (not in Blueprint) likely = (sum of played drink alcohol + 5*specialDrinkCount) * sameAlcoholMultiplier(1, 1, 1.5, 2) plus/minus other bonuses -> signed OutBonusResult; this exact composition is NOT confirmed.",
+      "Overkill threshold is likely +10 above Max Intoxication (from SYS_01RUL_14_01 help text); OverkillAlcoholMargin and OverkillCoinPerAlcohol are declared but un-serialized."
+    ],
+    "top_blockers": [
+      "All native BCS_PlayerProgressSubsystem / BCS_MainGameSubsystem / BCS_GrowthScreenWidget / BCS_DifficultySelectDialog / BCS_OverkillBonusWidget methods have no probed bytecode; their formulas and CDO defaults must be recovered separately.",
+      "Un-serialized DataAsset properties: 30/51 BCS_MainGameRuleDataAsset props, 7/10 BCS_DifficultyModifiers fields, BCS_GameLevelDataAsset.VictoryCoinMultiplier in all 5 levels, and per-level soul/reroll fields cannot be reported as values.",
+      "BP_ChobiCommand_AddCoinBattleWin_C and BP_ChobiCommand_HideCoinUI_C are unresolved generic Blueprint command classes; their graphs determine the actual battle-win coin award."
+    ]
+  },
+  "confirmed": {
+    "enums": {
+      "EBCS_Difficulty": {
+        "0": "Normal",
+        "1": "Hard",
+        "2": "EBCS_MAX"
+      },
+      "EBCS_DrinkAlcoholType": {
+        "0": "Weak",
+        "1": "Strong",
+        "2": "EBCS_MAX"
+      },
+      "EBCS_DrinkTransformSourceType": {
+        "0": "SpecificDrink",
+        "1": "AlcoholType",
+        "2": "Any",
+        "3": "EBCS_MAX"
+      },
+      "EBCS_FamSkillWeightScaling": {
+        "0": "None",
+        "1": "FamAlcoholRatio",
+        "2": "FamAlcoholHalfDouble",
+        "3": "EBCS_MAX"
+      },
+      "EBCS_CoinFlipAnimation": {
+        "0": "Default",
+        "1": "Level100",
+        "2": "Level50",
+        "3": "Level25",
+        "4": "LevelOther",
+        "5": "EBCS_MAX"
+      },
+      "EBCS_StatusCheckPhase": {
+        "0": "None",
+        "1": "CardSelect",
+        "2": "GlassSelect",
+        "3": "HandCheck",
+        "4": "EBCS_MAX"
+      },
+      "EBCS_EndingLayout": {
+        "0": "Normal",
+        "1": "Full",
+        "2": "MAX"
+      },
+      "source": "scratch/mappings_enum.txt (class/enum reflection dump of original build)"
+    },
+    "rule_data_asset": {
+      "asset": "DA_MainGameRule (BCS_MainGameRuleDataAsset)",
+      "coverage": "21 of 51 declared properties are serialized in the asset; the remaining 30 are unknown CDO defaults and are NOT assumed to be zero.",
+      "serialized_constants": {
+        "InitialAlcoholMax": 14,
+        "MaxSearchAvailableCount": 4,
+        "SearchAvailableCountDenominator": 5,
+        "SelfDestructUseCount": 3,
+        "SelfDestructTrick": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0003",
+        "CheckSkillItem": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0001",
+        "InitialUnlockedDrinks": [
+          "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0010",
+          "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0020"
+        ],
+        "PlayerLevelDataTable": "/Game/Bacchus/Gameplay/MainGame/DT_PlayerLevelStatus",
+        "GameLevelDatas": [
+          "DA_GameLevel_01",
+          "DA_GameLevel_02",
+          "DA_GameLevel_03",
+          "DA_GameLevel_04",
+          "DA_GameLevel_05"
+        ],
+        "TrickCancelButtonOffset": {
+          "X": -190.0,
+          "Y": -170.0
+        },
+        "TrickCancelButtonClass": "WB_Common_TrickCancelButton_C",
+        "LevelRoundBannerClass": "WB_SearchLevelRoundBanner_C",
+        "AutoSaveToastClass": "WB_AutoSaveToast_C",
+        "FamAnimationChooserTable": "CT_MovieSource_Fam_V3",
+        "NegaPulse": "DA_NegaPulse",
+        "LevelLookSrsOutlineMaterial": "MI_PP_SRSOutline",
+        "EscapeSpecialSouls": [
+          "DA_Soul_Unique_Ice01",
+          "DA_Soul_Unique_Ice02",
+          "DA_Soul_Unique_Ice03"
+        ],
+        "FamSkillItemDataAssets_count": 18
+      },
+      "serialized_property_names": [
+        "AutoSaveToastClass",
+        "CheckSkillItem",
+        "DrinkDeckPatterns",
+        "DrinkTransformRules",
+        "EscapeSpecialSouls",
+        "FamAnimationChooserTable",
+        "FamSkillItemDataAssets",
+        "GameLevelDatas",
+        "HardModifiers",
+        "InitialAlcoholMax",
+        "InitialUnlockedDrinks",
+        "LevelLookSrsOutlineMaterial",
+        "LevelRoundBannerClass",
+        "MaxSearchAvailableCount",
+        "NegaPulse",
+        "PlayerLevelDataTable",
+        "SearchAvailableCountDenominator",
+        "SelfDestructTrick",
+        "SelfDestructUseCount",
+        "TrickCancelButtonClass",
+        "TrickCancelButtonOffset"
+      ],
+      "unserialized_unknown": [
+        "AutoSaveToastZOrder",
+        "TrickCancelButtonZOrder",
+        "InitialCoins",
+        "ChallengeInitialCoins",
+        "MaxCoins",
+        "HandDiscardCoinPerCard",
+        "OverkillAlcoholMargin",
+        "OverkillCoinPerAlcohol",
+        "MaxAlcoholMax",
+        "InitialCurrentSkillItemCount",
+        "FinalLevelClearedScript",
+        "MaxPlayerLevelOverride",
+        "SpecialDrinkRatePerKind",
+        "WeakSpecialDrinkWeight",
+        "StrongSpecialDrinkWeight",
+        "BaseDrinkMinRate",
+        "AlcoholUpdateEffectDuration",
+        "FamRuleGaugeMax",
+        "AlcoholUpdateEffectChangeAmountRange",
+        "RabbitAppearChance",
+        "RabbitRules",
+        "CoinRabbitSpots",
+        "CoinRabbitChance",
+        "ChallengeUnlockEndingID",
+        "TripDeathChance",
+        "TripDeathChanceAfterAchieved",
+        "TripDeathEndingID",
+        "FamRoomRetreatTrick",
+        "FamRoomRetreatMinGameLevel",
+        "OneNightEndingCount"
+      ],
+      "relevant_unserialized_groups": {
+        "coins_economy": [
+          "InitialCoins",
+          "ChallengeInitialCoins",
+          "MaxCoins",
+          "HandDiscardCoinPerCard",
+          "OverkillAlcoholMargin",
+          "OverkillCoinPerAlcohol"
+        ],
+        "progression_caps": [
+          "MaxAlcoholMax",
+          "InitialCurrentSkillItemCount",
+          "MaxPlayerLevelOverride"
+        ],
+        "drinks_specials": [
+          "SpecialDrinkRatePerKind",
+          "WeakSpecialDrinkWeight",
+          "StrongSpecialDrinkWeight",
+          "BaseDrinkMinRate"
+        ],
+        "fam_rule_gauge": [
+          "FamRuleGaugeMax",
+          "AlcoholUpdateEffectDuration",
+          "AlcoholUpdateEffectChangeAmountRange"
+        ],
+        "rabbit_trip_endings": [
+          "RabbitAppearChance",
+          "RabbitRules",
+          "CoinRabbitSpots",
+          "CoinRabbitChance",
+          "ChallengeUnlockEndingID",
+          "TripDeathChance",
+          "TripDeathChanceAfterAchieved",
+          "TripDeathEndingID",
+          "FamRoomRetreatTrick",
+          "FamRoomRetreatMinGameLevel",
+          "OneNightEndingCount"
+        ],
+        "flow": [
+          "FinalLevelClearedScript"
+        ]
+      }
+    },
+    "difficulty": {
+      "enum": "EBCS_Difficulty::Normal=0, EBCS_Difficulty::Hard=1",
+      "hard_modifiers_serialized": {
+        "FamSkillsIgnoringFamAlcoholCondition": [
+          {
+            "asset": "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0006"
+          }
+        ],
+        "FamSkillComboWeightMultipliers": [
+          {
+            "SkillItem": {
+              "asset": "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0006"
+            },
+            "Multiplier": 2.0
+          }
+        ],
+        "FamAlcoholMaxMultiplier": 1.5
+      },
+      "hard_modifiers_declared_but_unserialized": [
+        "FamSkillWeightMultipliers",
+        "SpecialDrinkRateMultiplier",
+        "DrinkRerollCostMultiplier",
+        "FamRuleChangeCostMultiplier",
+        "TrickUseCoinCostMultiplier",
+        "SoulCostMultiplier",
+        "XPMultiplier"
+      ],
+      "difficulty_ui": {
+        "widgets": "WB_DifficultySelect (parent BCS_DifficultySelectDialog -> BCS_SettingConfirmDialog -> BCS_MenuRootWidget). Modal dialog (bModalWhileOpen=true, bSimpleButtonHighlight=true), OpenSound=Opendialog, no animations.",
+        "heading_text": "SYS_SELECT_DIFFICULTY = \"Difficulty\"",
+        "cards": {
+          "Card_Normal": {
+            "title": "SYS_SELECT_DIFFICULTY_01_TITLE = \"[Straight]\"",
+            "description": "SYS_SELECT_DIFFICULTY_01_TEXT = \"Straightforward difficulty. / Recommended for humans who want to savor Hell's liquor.\"",
+            "difficulty": "normal (default EBCS_Difficulty value of BCS_DifficultyCard)"
+          },
+          "Card_Hard": {
+            "title": "SYS_SELECT_DIFFICULTY_02_TITLE = \"[Strong]\"",
+            "description": "SYS_SELECT_DIFFICULTY_02_TEXT = \"A stronger dose of difficulty. / Recommended for humans who want to puke their guts out on Hell's liquor.\"",
+            "difficulty": "EBCS_Difficulty::Hard (serialized on widget export)"
+          }
+        },
+        "preview_rows": {
+          "Row_AlcoholMax": "SYS_05BTN_MNU_020 = Max Intoxication",
+          "Row_LP": "SYS_05BTN_MNU_021 = Lives (number of candles)",
+          "Row_InitialHandCount": "SYS_05BTN_MNU_022 = Starting Hand Size",
+          "Row_HandLimit": "SYS_05BTN_MNU_023 = Max Hand Size"
+        },
+        "also_embedded": [
+          "WB_Coin",
+          "WB_GameOver_Gauge"
+        ],
+        "preview_struct": "BCS_DifficultyPreview: Level, MaxLevel, EffectiveTotalXP, Coin, AlcoholMax, LP, InitialHandCount, HandLimit, AlcoholMaxBonus, LPBonus, InitialHandCountBonus, HandLimitBonus",
+        "blueprint_behaviour": "WB_DifficultySelect ExecuteUbergraph: @10 GetSelectedDifficulty (native, from BCS_DifficultySelectDialog) -> @38 WB_GameOver_Gauge.SetXPTableDifficulty(selected) -> @83 WB_GameOver_Gauge.Init(Preview.EffectiveTotalXP, Preview.Level). OnPreviewChanged(Preview) re-enters the same block. Preview population is native (not in probed bytecode)."
+      }
+    },
+    "player_level_table": {
+      "asset": "DT_PlayerLevelStatus (row struct BCS_PlayerLevelTableRow)",
+      "row_count": 20,
+      "column_notes": {
+        "XPToThisLevel": "int; row values 0,30,33,37,41,45,50,54,59,64,69,75,80,86,92,98,105,111,118,125. Interpretation as per-level increment vs already-cumulative is not printed; see cumulative_xp hypothesis.",
+        "XPToThisLevelHard": "int; row values 0,33,38,44,50,57,64,71,79,87,96,105,114,124,134,145,156,167,179,191.",
+        "AlcoholMax": "int; 15 -> 34 (+1 per level after level 1)",
+        "TrickCount": "int; 0 for levels 1-5, 1 for 6-14, 2 for 15-20",
+        "HandLimit": "int; 2,3,3,3,3,4,4,4,4,4,5,5,5,5,5,6,6,6,6,7",
+        "LP": "int; 0,0,1,1,1,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3 (levels 1-2 are 0; see unresolved LP note)",
+        "SoulCapacity": "int; 3,3,3,3,4,4,4,4,4,5,5,5,5,5,6,6,6,6,6,7",
+        "SoulVariety": "int; 7 for levels 1-7, 10 for 8-14, 13 for 15-20"
+      },
+      "observed_stat_steps": {
+        "TrickCount_increments_at_levels": {
+          "1": 0,
+          "6": 1,
+          "15": 2
+        },
+        "HandLimit_increments_at_levels": {
+          "1": 2,
+          "2": 3,
+          "6": 4,
+          "11": 5,
+          "16": 6,
+          "20": 7
+        },
+        "LP_increments_at_levels": {
+          "1": 0,
+          "3": 1,
+          "6": 2,
+          "10": 3
+        },
+        "SoulCapacity_increments_at_levels": {
+          "1": 3,
+          "5": 4,
+          "10": 5,
+          "15": 6,
+          "20": 7
+        },
+        "SoulVariety_increments_at_levels": {
+          "1": 7,
+          "8": 10,
+          "15": 13
+        },
+        "AlcoholMax": "15 at level 1 then +1 each level to 34 at level 20"
+      },
+      "rows_source": "rows injected verbatim from analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json by the merge/validation script",
+      "normal_vs_hard": "Both XP columns exist for every row; Hard column values are consistently higher after level 1 (e.g., level 2: 33 vs 30; level 20: 191 vs 125). No other column differs by difficulty in this table.",
+      "notes": [
+        "LP column being 0 at levels 1-2 is confirmed from the extract. Whether LP is a bonus added to a base life count, whether initial LP comes from another native default, or whether the table is used differently by native GetLevelParams is unresolved. Do not hard-code 'lives = LP' without native verification.",
+        "BCS_PlayerProgressSubsystem declares CurrentLP, CurrentMaxLP, PersistentAlcoholMaxBonus, InitialActiveTrickCountBonus etc.; GetLP is native and not in probed bytecode."
+      ],
+      "rows": {
+        "1": {
+          "XPToThisLevel": 0,
+          "XPToThisLevelHard": 0,
+          "AlcoholMax": 15,
+          "TrickCount": 0,
+          "HandLimit": 2,
+          "LP": 0,
+          "SoulCapacity": 3,
+          "SoulVariety": 7
+        },
+        "2": {
+          "XPToThisLevel": 30,
+          "XPToThisLevelHard": 33,
+          "AlcoholMax": 16,
+          "TrickCount": 0,
+          "HandLimit": 3,
+          "LP": 0,
+          "SoulCapacity": 3,
+          "SoulVariety": 7
+        },
+        "3": {
+          "XPToThisLevel": 33,
+          "XPToThisLevelHard": 38,
+          "AlcoholMax": 17,
+          "TrickCount": 0,
+          "HandLimit": 3,
+          "LP": 1,
+          "SoulCapacity": 3,
+          "SoulVariety": 7
+        },
+        "4": {
+          "XPToThisLevel": 37,
+          "XPToThisLevelHard": 44,
+          "AlcoholMax": 18,
+          "TrickCount": 0,
+          "HandLimit": 3,
+          "LP": 1,
+          "SoulCapacity": 3,
+          "SoulVariety": 7
+        },
+        "5": {
+          "XPToThisLevel": 41,
+          "XPToThisLevelHard": 50,
+          "AlcoholMax": 19,
+          "TrickCount": 0,
+          "HandLimit": 3,
+          "LP": 1,
+          "SoulCapacity": 4,
+          "SoulVariety": 7
+        },
+        "6": {
+          "XPToThisLevel": 45,
+          "XPToThisLevelHard": 57,
+          "AlcoholMax": 20,
+          "TrickCount": 1,
+          "HandLimit": 4,
+          "LP": 2,
+          "SoulCapacity": 4,
+          "SoulVariety": 7
+        },
+        "7": {
+          "XPToThisLevel": 50,
+          "XPToThisLevelHard": 64,
+          "AlcoholMax": 21,
+          "TrickCount": 1,
+          "HandLimit": 4,
+          "LP": 2,
+          "SoulCapacity": 4,
+          "SoulVariety": 7
+        },
+        "8": {
+          "XPToThisLevel": 54,
+          "XPToThisLevelHard": 71,
+          "AlcoholMax": 22,
+          "TrickCount": 1,
+          "HandLimit": 4,
+          "LP": 2,
+          "SoulCapacity": 4,
+          "SoulVariety": 10
+        },
+        "9": {
+          "XPToThisLevel": 59,
+          "XPToThisLevelHard": 79,
+          "AlcoholMax": 23,
+          "TrickCount": 1,
+          "HandLimit": 4,
+          "LP": 2,
+          "SoulCapacity": 4,
+          "SoulVariety": 10
+        },
+        "10": {
+          "XPToThisLevel": 64,
+          "XPToThisLevelHard": 87,
+          "AlcoholMax": 24,
+          "TrickCount": 1,
+          "HandLimit": 4,
+          "LP": 3,
+          "SoulCapacity": 5,
+          "SoulVariety": 10
+        },
+        "11": {
+          "XPToThisLevel": 69,
+          "XPToThisLevelHard": 96,
+          "AlcoholMax": 25,
+          "TrickCount": 1,
+          "HandLimit": 5,
+          "LP": 3,
+          "SoulCapacity": 5,
+          "SoulVariety": 10
+        },
+        "12": {
+          "XPToThisLevel": 75,
+          "XPToThisLevelHard": 105,
+          "AlcoholMax": 26,
+          "TrickCount": 1,
+          "HandLimit": 5,
+          "LP": 3,
+          "SoulCapacity": 5,
+          "SoulVariety": 10
+        },
+        "13": {
+          "XPToThisLevel": 80,
+          "XPToThisLevelHard": 114,
+          "AlcoholMax": 27,
+          "TrickCount": 1,
+          "HandLimit": 5,
+          "LP": 3,
+          "SoulCapacity": 5,
+          "SoulVariety": 10
+        },
+        "14": {
+          "XPToThisLevel": 86,
+          "XPToThisLevelHard": 124,
+          "AlcoholMax": 28,
+          "TrickCount": 1,
+          "HandLimit": 5,
+          "LP": 3,
+          "SoulCapacity": 5,
+          "SoulVariety": 10
+        },
+        "15": {
+          "XPToThisLevel": 92,
+          "XPToThisLevelHard": 134,
+          "AlcoholMax": 29,
+          "TrickCount": 2,
+          "HandLimit": 5,
+          "LP": 3,
+          "SoulCapacity": 6,
+          "SoulVariety": 13
+        },
+        "16": {
+          "XPToThisLevel": 98,
+          "XPToThisLevelHard": 145,
+          "AlcoholMax": 30,
+          "TrickCount": 2,
+          "HandLimit": 6,
+          "LP": 3,
+          "SoulCapacity": 6,
+          "SoulVariety": 13
+        },
+        "17": {
+          "XPToThisLevel": 105,
+          "XPToThisLevelHard": 156,
+          "AlcoholMax": 31,
+          "TrickCount": 2,
+          "HandLimit": 6,
+          "LP": 3,
+          "SoulCapacity": 6,
+          "SoulVariety": 13
+        },
+        "18": {
+          "XPToThisLevel": 111,
+          "XPToThisLevelHard": 167,
+          "AlcoholMax": 32,
+          "TrickCount": 2,
+          "HandLimit": 6,
+          "LP": 3,
+          "SoulCapacity": 6,
+          "SoulVariety": 13
+        },
+        "19": {
+          "XPToThisLevel": 118,
+          "XPToThisLevelHard": 179,
+          "AlcoholMax": 33,
+          "TrickCount": 2,
+          "HandLimit": 6,
+          "LP": 3,
+          "SoulCapacity": 6,
+          "SoulVariety": 13
+        },
+        "20": {
+          "XPToThisLevel": 125,
+          "XPToThisLevelHard": 191,
+          "AlcoholMax": 34,
+          "TrickCount": 2,
+          "HandLimit": 7,
+          "LP": 3,
+          "SoulCapacity": 7,
+          "SoulVariety": 13
+        }
+      }
+    },
+    "deck_and_drink_randomization": {
+      "DrinkDeckPatterns": [
+        {
+          "StrongDrinkCount": 1,
+          "WeakDrinkCount": 2,
+          "Weight": 45
+        },
+        {
+          "StrongDrinkCount": 2,
+          "WeakDrinkCount": 1,
+          "Weight": 45
+        },
+        {
+          "StrongDrinkCount": 0,
+          "WeakDrinkCount": 3,
+          "Weight": 5
+        },
+        {
+          "StrongDrinkCount": 3,
+          "WeakDrinkCount": 0,
+          "Weight": 5
+        }
+      ],
+      "DeckTemplates": [
+        {
+          "asset": "DA_DeckTemplate00",
+          "Rate": 60,
+          "StrongDrinkCount": 3,
+          "WeakDrinkCount": 3
+        },
+        {
+          "asset": "DA_DeckTemplate01",
+          "Rate": 40,
+          "StrongDrinkCount": 4,
+          "WeakDrinkCount": 2
+        },
+        {
+          "asset": "DA_DeckTemplate02",
+          "Rate": null,
+          "StrongDrinkCount": 5,
+          "WeakDrinkCount": 1
+        },
+        {
+          "asset": "DA_DeckTemplate03",
+          "Rate": null,
+          "StrongDrinkCount": 6,
+          "WeakDrinkCount": 0
+        }
+      ],
+      "DrinkTransformRules": [
+        {
+          "SourceType": "SpecificDrink",
+          "SourceDrink": "DA_Drink_0010",
+          "SourceAlcoholType": "Weak",
+          "TargetDrink": "DA_Drink_0030",
+          "Rate": 30,
+          "bRequireTargetUnlocked": true
+        },
+        {
+          "SourceType": "SpecificDrink",
+          "SourceDrink": "DA_Drink_0010",
+          "SourceAlcoholType": "Weak",
+          "TargetDrink": "DA_Drink_0040",
+          "Rate": 100,
+          "bRequireTargetUnlocked": true
+        }
+      ],
+      "notes": "Only two drinks are initially unlocked (DA_Drink_0010, DA_Drink_0020). Exact sampling algorithm for deck generation/transforms is native; weights and rates above are confirmed serialized numbers."
+    },
+    "skill_items_and_ranks": {
+      "source": "analysis/gameplay/extracted/data/skill_items.json",
+      "counts": {
+        "total_assets": 21,
+        "tricks_DA_SkillItemV2_0001_0010": 10,
+        "buff_debuff_0101_0104_0201_0204": 8,
+        "key_items_DA_SkillItem_0006_0008": 3
+      },
+      "rank_labels": {
+        "SYS_00TRK_00_01": "Lv. 1",
+        "SYS_00TRK_00_02": "Lv. 2",
+        "SYS_00TRK_00_03": "Lv. 3",
+        "SYS_00TRK_00_04": "Lv. MAX"
+      },
+      "rank_threshold_count_per_trick": 4,
+      "trick_names": {
+        "DA_SkillItemV2_0001": "Check",
+        "DA_SkillItemV2_0002": "Double-Fist",
+        "DA_SkillItemV2_0003": "Cool Off",
+        "DA_SkillItemV2_0004": "Demon's Blessing",
+        "DA_SkillItemV2_0005": "Bell of Confusion",
+        "DA_SkillItemV2_0006": "Breakthrough",
+        "DA_SkillItemV2_0007": "Doping",
+        "DA_SkillItemV2_0008": "Heaven or Hell",
+        "DA_SkillItemV2_0009": "Pukey Kiss",
+        "DA_SkillItemV2_0010": "Resetting Shot"
+      },
+      "rank_requirement_notes": {
+        "default_mode": "Absolute RequiredAlcohol values (RankRequiredAlcoholMode unset on 0001-0008 and 0010).",
+        "0009_Pukey_Kiss": "RankRequiredAlcohol = [-4,-3,-2,-1] with RankRequiredAlcoholMode = EBCS_RankRequiredAlcoholMode::OffsetFromAlcoholMax (i.e., thresholds relative to current AlcoholMax; exact rank mapping is hypothesis).",
+        "0004_0005": "Higher RequiredAlcohol=10 and RankRequiredAlcohol=[10,22,34,46].",
+        "0002_0003_0006_0008_0010": "RequiredAlcohol=2 and RankRequiredAlcohol=[2,14,26,38].",
+        "0001_0007": "RequiredAlcohol=1 and RankRequiredAlcohol=[1,13,25,37].",
+        "random_draw": "Only 0001/0002/0003 serialize RandomDrawRate (70/20/10), and 0002/0003 serialize HandCountDrawDecay=0.7. All other tricks have no RandomDrawRate serialized (likely special-acquisition/random other path; unresolved).",
+        "flags": "0001 bRequiresUnopenedGlass=true; 0004-0010 bIsSpecial=true; 0005 bNoFadeOnMovieFinish=true.",
+        "trick_menu_labels": "SYS_05BTN_MNU_051 'Required Intoxication: {0}', SYS_05BTN_ING_021 'Required Intoxication', SYS_05BTN_MNU_050 '???', SYS_05BTN_MNU_030 'NEW'."
+      },
+      "rows_source": "per-trick rows injected verbatim from skill_items.json properties by the merge/validation script",
+      "assets": [
+        {
+          "asset": "DA_SkillItemV2_0001",
+          "SkillItemID": 1,
+          "ItemName_key": "SYS_00TRK_01_00",
+          "RequiredAlcohol": 1,
+          "RandomDrawRate": 70,
+          "HandCountDrawDecay": null,
+          "RankRequiredAlcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "RankRequiredAlcoholMode": null,
+          "flags": [
+            "bRequiresUnopenedGlass"
+          ]
+        },
+        {
+          "asset": "DA_SkillItemV2_0002",
+          "SkillItemID": 2,
+          "ItemName_key": "SYS_00TRK_02_00",
+          "RequiredAlcohol": 2,
+          "RandomDrawRate": 20,
+          "HandCountDrawDecay": 0.7,
+          "RankRequiredAlcohol": [
+            2,
+            14,
+            26,
+            38
+          ],
+          "RankRequiredAlcoholMode": null,
+          "flags": []
+        },
+        {
+          "asset": "DA_SkillItemV2_0003",
+          "SkillItemID": 3,
+          "ItemName_key": "SYS_00TRK_03_00",
+          "RequiredAlcohol": 2,
+          "RandomDrawRate": 10,
+          "HandCountDrawDecay": 0.7,
+          "RankRequiredAlcohol": [
+            2,
+            14,
+            26,
+            38
+          ],
+          "RankRequiredAlcoholMode": null,
+          "flags": []
+        },
+        {
+          "asset": "DA_SkillItemV2_0004",
+          "SkillItemID": 4,
+          "ItemName_key": "SYS_00TRK_04_00",
+          "RequiredAlcohol": 10,
+          "RandomDrawRate": null,
+          "HandCountDrawDecay": null,
+          "RankRequiredAlcohol": [
+            10,
+            22,
+            34,
+            46
+          ],
+          "RankRequiredAlcoholMode": null,
+          "flags": [
+            "bIsSpecial"
+          ]
+        },
+        {
+          "asset": "DA_SkillItemV2_0005",
+          "SkillItemID": 5,
+          "ItemName_key": "SYS_00TRK_05_00",
+          "RequiredAlcohol": 10,
+          "RandomDrawRate": null,
+          "HandCountDrawDecay": null,
+          "RankRequiredAlcohol": [
+            10,
+            22,
+            34,
+            46
+          ],
+          "RankRequiredAlcoholMode": null,
+          "flags": [
+            "bIsSpecial",
+            "bNoFadeOnMovieFinish"
+          ]
+        },
+        {
+          "asset": "DA_SkillItemV2_0006",
+          "SkillItemID": 6,
+          "ItemName_key": "SYS_00TRK_06_00",
+          "RequiredAlcohol": 2,
+          "RandomDrawRate": null,
+          "HandCountDrawDecay": null,
+          "RankRequiredAlcohol": [
+            2,
+            14,
+            26,
+            38
+          ],
+          "RankRequiredAlcoholMode": null,
+          "flags": [
+            "bIsSpecial"
+          ]
+        },
+        {
+          "asset": "DA_SkillItemV2_0007",
+          "SkillItemID": 7,
+          "ItemName_key": "SYS_00TRK_07_00",
+          "RequiredAlcohol": 1,
+          "RandomDrawRate": null,
+          "HandCountDrawDecay": null,
+          "RankRequiredAlcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "RankRequiredAlcoholMode": null,
+          "flags": [
+            "bIsSpecial"
+          ]
+        },
+        {
+          "asset": "DA_SkillItemV2_0008",
+          "SkillItemID": 8,
+          "ItemName_key": "SYS_00TRK_08_00",
+          "RequiredAlcohol": 2,
+          "RandomDrawRate": null,
+          "HandCountDrawDecay": null,
+          "RankRequiredAlcohol": [
+            2,
+            14,
+            26,
+            38
+          ],
+          "RankRequiredAlcoholMode": null,
+          "flags": [
+            "bIsSpecial"
+          ]
+        },
+        {
+          "asset": "DA_SkillItemV2_0009",
+          "SkillItemID": 9,
+          "ItemName_key": "SYS_00TRK_09_00",
+          "RequiredAlcohol": null,
+          "RandomDrawRate": null,
+          "HandCountDrawDecay": null,
+          "RankRequiredAlcohol": [
+            -4,
+            -3,
+            -2,
+            -1
+          ],
+          "RankRequiredAlcoholMode": "EBCS_RankRequiredAlcoholMode::OffsetFromAlcoholMax",
+          "flags": [
+            "bIsSpecial"
+          ]
+        },
+        {
+          "asset": "DA_SkillItemV2_0010",
+          "SkillItemID": 10,
+          "ItemName_key": "SYS_00TRK_10_00",
+          "RequiredAlcohol": 2,
+          "RandomDrawRate": null,
+          "HandCountDrawDecay": null,
+          "RankRequiredAlcohol": [
+            2,
+            14,
+            26,
+            38
+          ],
+          "RankRequiredAlcoholMode": null,
+          "flags": [
+            "bIsSpecial"
+          ]
+        }
+      ]
+    },
+    "coins_and_score_strings": {
+      "labels": {
+        "SYS_05BTN_ING_010": "Challenge Bonus",
+        "SYS_05BTN_ING_011": "Base Score",
+        "SYS_05BTN_ING_012": "Type Bonus",
+        "SYS_05BTN_ING_013": "House Special",
+        "SYS_05BTN_ING_070": "Overkill Bonus",
+        "SYS_05BTN_MNU_020": "Max Intoxication",
+        "SYS_05BTN_MNU_021": "Lives (number of candles)",
+        "SYS_05BTN_MNU_022": "Starting Hand Size",
+        "SYS_05BTN_MNU_023": "Max Hand Size",
+        "SYS_05BTN_MNU_015": "LEVEL",
+        "SYS_05BTN_TURN_000": "Level {0}",
+        "SYS_05BTN_END_000": "Title Screen",
+        "SYS_05BTN_END_010": "Retry",
+        "SYS_05BTN_END_020": "Continue",
+        "SYS_05BTN_TTL_000": "New Game",
+        "SYS_05BTN_TTL_080": "Overwrite your save data?\\n(Your LEVEL and coins will carry over.)"
+      },
+      "help_strings": {
+        "HELP_030": "Coins (coins depend on win/lose and liquor combination; see DA_LocalizeTextData_Help.json for full text)",
+        "HELP_040": "Femme changes rules every 3 glasses",
+        "HELP_060": "LEVEL (Intoxication = experience)"
+      },
+      "fam_rule_strings_relevant": {
+        "SYS_01RUL_01_01": "coins earned/spent doubled (rule text)",
+        "SYS_01RUL_02_01": "coins earned/spent tripled (rule text)",
+        "SYS_01RUL_05_01": "House Special twice as likely (rule text)",
+        "SYS_01RUL_14_01": "Overkill = exceeding Max Intoxication by +10; non-Overkill resets Femme to Max-6 (rule text)",
+        "SYS_01RUL_17_01": "Max Intoxication -10 unless drink stronger (rule text)"
+      },
+      "soul_strings_relevant": {
+        "SOULS_COMMON_MISER01_TEXT": "coins gained doubled next round (soul description)",
+        "SOULS_SILVER01_TEXT / SOULS_GOLD01_TEXT": "max hand size +1 (soul descriptions)"
+      },
+      "note": "Full English strings are in analysis/gameplay/extracted/text/*.json. Rule/soul strings describe design intent; wiring to multipliers is partially visible in BCS_MainGameSubsystem fields CoinGainedMultiplier, CoinUsedMultiplier, FamCoinGainedMultiplier (declared, values not serialized in class dump)."
+    },
+    "savegame_and_progress": {
+      "BCS_SaveGame_fields_confirmed": {
+        "source": "analysis/gameplay/b20_token_evidence.json and analysis/gameplay/state_machine.json",
+        "difficulty": "Difficulty : EnumProperty enum=EBCS_Difficulty (56-byte token scan did not include this field in save_schema.json; discrepancy recorded, trust property dump)",
+        "scoring_progression_fields": [
+          "RunAlcoholConsumed",
+          "Coins",
+          "PlayerLevel",
+          "TotalXP",
+          "GameLevel",
+          "LevelWinCount",
+          "ClearRoundIndex",
+          "ChallengeMaxStartedInternalLevel",
+          "ChallengeBattleRound",
+          "bChallengeBattleUsesLevel4",
+          "ChallengeBGMGameLevel",
+          "EachRoundWinCounts (Map<Int,Int>)",
+          "AchievedEndingIDs",
+          "EndingIDsReachedThisRun",
+          "UnlockedDrinkIDs",
+          "CurrentSkillItemIDs",
+          "SkillItemRanks",
+          "SeenSkillRanks",
+          "LP",
+          "InitialActiveTrickCount",
+          "PersistentAlcoholMaxBonus",
+          "SearchState",
+          "AcquiredSoulCounts"
+        ]
+      },
+      "BCS_PlayerProgressSubsystem_declared_state": [
+        "CurrentCoins",
+        "CurrentPlayerLevel",
+        "CurrentTotalXP",
+        "CurrentRunAlcoholConsumed",
+        "CurrentLP",
+        "CurrentMaxLP",
+        "CurrentAlcoholMax",
+        "CurrentGameLevel",
+        "CurrentRound",
+        "ClearedRound",
+        "CurrentLevelWinCount",
+        "InitialActiveTrickCount",
+        "InitialActiveTrickCountBonus",
+        "PersistentAlcoholMaxBonus",
+        "CurrentSoulCapacity",
+        "CurrentSoulVariety",
+        "CurrentEachRoundWinCounts"
+      ],
+      "BCS_PlayerProgressSubsystem_delegates": [
+        "OnCoinChanged",
+        "OnXPChanged",
+        "OnLevelUp",
+        "OnEndingAchieved",
+        "OnAlcoholMaxChanged",
+        "OnLPChanged",
+        "OnClearRoundIndexChanged",
+        "OnGameLevelChanged",
+        "OnSaveCompleted",
+        "OnAutoSaveCompleted",
+        "OnLoadCompleted",
+        "OnDirtyStateChanged"
+      ],
+      "BCS_PlayerProgressSubsystem_methods_observed": [
+        "DoesSaveDataExist",
+        "AsyncSaveData",
+        "DeleteSaveData",
+        "StartNewGameWithDifficulty",
+        "PrepareNormalContinueFromTitle",
+        "StartChallengeFromTitle",
+        "GetLP",
+        "AddCoin",
+        "MarkFamWon",
+        "GetRunAlcoholConsumed",
+        "AddBattleXP",
+        "GetLevelUpParamDiff",
+        "SetCurrentRoundIndex",
+        "AchieveEnding",
+        "GetCoin",
+        "GetPlayerLevel",
+        "GetTotalXP",
+        "GetMaxPlayerLevel",
+        "GetDifficulty",
+        "GetCumulativeXPTable",
+        "GetLevelParams",
+        "ResetProgressForNewGame"
+      ],
+      "method_bodies": "All methods above are native (C++) in the original build; only calls/results appear in Blueprint bytecode. Their internal formulas are unresolved unless stated."
+    },
+    "reward_structs": {
+      "BCS_LevelUpParamDiff": {
+        "ParameterName": "StrProperty",
+        "DisplayName": "TextProperty",
+        "OldValue": "IntProperty",
+        "NewValue": "IntProperty"
+      },
+      "BCS_DifficultyPreview": [
+        "Level",
+        "MaxLevel",
+        "EffectiveTotalXP",
+        "Coin",
+        "AlcoholMax",
+        "LP",
+        "InitialHandCount",
+        "HandLimit",
+        "AlcoholMaxBonus",
+        "LPBonus",
+        "InitialHandCountBonus",
+        "HandLimitBonus"
+      ],
+      "BCS_GrowthScreenWidget_declared": [
+        "bLevelUpOnly",
+        "RetryButtonTextOverride",
+        "bHideRetryButton",
+        "bChallengeChoiceOnly",
+        "LevelUpOkWidgetClass",
+        "OnGrowthFinished"
+      ],
+      "BCS_GrowthScreenWidget_native_methods_observed": [
+        "GetRetryOpenLevelOptions",
+        "IsLevelUpOnly",
+        "NotifyGrowthFinished",
+        "ResolveRetryButtonText",
+        "SetupChallengeGameOver"
+      ],
+      "reward_effect_classes_named_in_bp": [
+        "BCS_RewardEffect_AddPlayerLimit",
+        "BCS_RewardEffect_AddInitialActiveTrickCount"
+      ]
+    },
+    "game_levels": {
+      "count": 5,
+      "order_in_rule": [
+        "DA_GameLevel_01",
+        "DA_GameLevel_02",
+        "DA_GameLevel_03",
+        "DA_GameLevel_04",
+        "DA_GameLevel_05"
+      ],
+      "notes": [
+        "DA_GameLevel_01 serializes only 5 properties (AdvanceCondition, BattleBGMByAlcohol, FamSkillItems, Rounds, SearchBGM); LevelIndex and RerollCostBase are absent, so treating it as first level (index 1) is an inference from array order and the fact that levels 02-05 carry LevelIndex 2..5.",
+        "DA_GameLevel_05 has 99 rounds (InternalLevel 1..12, FamTableLevel 1..3, FamAlcoholMax 6..258, RerollCostBaseOverride 0 then 60 from index 10).",
+        "Each DA_GameLevel_02..04 has 3 rounds and AdvanceCondition requiring level wins (and key items as listed).",
+        "VictoryCoinMultiplier is declared on BCS_GameLevelDataAsset but absent (un-serialized) in all 5 levels."
+      ],
+      "levels": [
+        {
+          "name": "DA_GameLevel_01",
+          "serialized_property_count": 5,
+          "serialized_keys": [
+            "AdvanceCondition",
+            "BattleBGMByAlcohol",
+            "FamSkillItems",
+            "Rounds",
+            "SearchBGM"
+          ],
+          "LevelIndex": null,
+          "RerollCostBase": null,
+          "Rounds_count": 3,
+          "Rounds_first": {
+            "InternalLevel": 0,
+            "FamTableLevel": 0,
+            "FamAlcoholMax": 6,
+            "RerollCostBaseOverride": 0
+          },
+          "Rounds_last": {
+            "InternalLevel": 0,
+            "FamTableLevel": 0,
+            "FamAlcoholMax": 18,
+            "RerollCostBaseOverride": 0
+          },
+          "Rounds_alcohol_values": [
+            6,
+            12,
+            18
+          ],
+          "AdvanceCondition": {
+            "bEnabled": true,
+            "RequiredKeyItems": [
+              {
+                "asset": "/Game/Bacchus/Gameplay/MainGame/KeyItem/DA_KeyItem_Silver"
+              }
+            ]
+          },
+          "BattleBGMByAlcohol": [
+            {
+              "MinAlcohol": 0,
+              "Sound": {
+                "asset": "/Game/Bacchus/Audio/BGM/bgm020-1"
+              }
+            },
+            {
+              "MinAlcohol": 7,
+              "Sound": {
+                "asset": "/Game/Bacchus/Audio/BGM/bgm020-2"
+              }
+            },
+            {
+              "MinAlcohol": 14,
+              "Sound": {
+                "asset": "/Game/Bacchus/Audio/BGM/bgm020-4"
+              }
+            }
+          ],
+          "SearchBGM": {
+            "asset": "/Game/Bacchus/Audio/BGM/bgm070"
+          },
+          "SearchFamTexture": null,
+          "LevelLook": null,
+          "FamSkillItems_count": 5,
+          "FamSkillComboBaseChance": null,
+          "FamSkillCombos_count": 0,
+          "KeyItemsLostOnLevelStart": null,
+          "KeyItemsReturnedOnWin": null
+        },
+        {
+          "name": "DA_GameLevel_02",
+          "serialized_property_count": 10,
+          "serialized_keys": [
+            "AdvanceCondition",
+            "BattleBGMByAlcohol",
+            "FamSkillComboBaseChance",
+            "FamSkillCombos",
+            "FamSkillItems",
+            "LevelIndex",
+            "LevelLook",
+            "RerollCostBase",
+            "Rounds",
+            "SearchBGM"
+          ],
+          "LevelIndex": 2,
+          "RerollCostBase": 20,
+          "Rounds_count": 3,
+          "Rounds_first": {
+            "InternalLevel": 0,
+            "FamTableLevel": 0,
+            "FamAlcoholMax": 36,
+            "RerollCostBaseOverride": 0
+          },
+          "Rounds_last": {
+            "InternalLevel": 0,
+            "FamTableLevel": 0,
+            "FamAlcoholMax": 48,
+            "RerollCostBaseOverride": 0
+          },
+          "Rounds_alcohol_values": [
+            36,
+            42,
+            48
+          ],
+          "AdvanceCondition": {
+            "bEnabled": true,
+            "RequiredKeyItems": [
+              {
+                "asset": "/Game/Bacchus/Gameplay/MainGame/KeyItem/DA_KeyItem_Gold"
+              }
+            ]
+          },
+          "BattleBGMByAlcohol": [
+            {
+              "MinAlcohol": 0,
+              "Sound": {
+                "asset": "/Game/Bacchus/Audio/BGM/bgm030-1"
+              }
+            },
+            {
+              "MinAlcohol": 14,
+              "Sound": {
+                "asset": "/Game/Bacchus/Audio/BGM/bgm030-2"
+              }
+            },
+            {
+              "MinAlcohol": 27,
+              "Sound": {
+                "asset": "/Game/Bacchus/Audio/BGM/bgm030-4"
+              }
+            }
+          ],
+          "SearchBGM": {
+            "asset": "/Game/Bacchus/Audio/BGM/bgm080"
+          },
+          "SearchFamTexture": null,
+          "LevelLook": {
+            "asset": "/Game/Bacchus/Art/PostProcess/LevelLook/DA_LevelLook_L2"
+          },
+          "FamSkillItems_count": 7,
+          "FamSkillComboBaseChance": 0.4,
+          "FamSkillCombos_count": 6,
+          "KeyItemsLostOnLevelStart": null,
+          "KeyItemsReturnedOnWin": null
+        },
+        {
+          "name": "DA_GameLevel_03",
+          "serialized_property_count": 12,
+          "serialized_keys": [
+            "AdvanceCondition",
+            "BattleBGMByAlcohol",
+            "FamSkillComboBaseChance",
+            "FamSkillCombos",
+            "FamSkillItems",
+            "KeyItemsLostOnLevelStart",
+            "KeyItemsReturnedOnWin",
+            "LevelIndex",
+            "LevelLook",
+            "RerollCostBase",
+            "Rounds",
+            "SearchBGM"
+          ],
+          "LevelIndex": 3,
+          "RerollCostBase": 30,
+          "Rounds_count": 3,
+          "Rounds_first": {
+            "InternalLevel": 0,
+            "FamTableLevel": 0,
+            "FamAlcoholMax": 66,
+            "RerollCostBaseOverride": 0
+          },
+          "Rounds_last": {
+            "InternalLevel": 0,
+            "FamTableLevel": 0,
+            "FamAlcoholMax": 78,
+            "RerollCostBaseOverride": 0
+          },
+          "Rounds_alcohol_values": [
+            66,
+            72,
+            78
+          ],
+          "AdvanceCondition": {
+            "bEnabled": true,
+            "bRequireScriptApproval": true,
+            "RequiredKeyItems": [
+              {
+                "asset": "/Game/Bacchus/Gameplay/MainGame/KeyItem/DA_KeyItem_GoddessFragment"
+              }
+            ],
+            "RequiredLevelWinCount": 3
+          },
+          "BattleBGMByAlcohol": [
+            {
+              "MinAlcohol": 0,
+              "Sound": {
+                "asset": "/Game/Bacchus/Audio/BGM/bgm040-1"
+              }
+            },
+            {
+              "MinAlcohol": 21,
+              "Sound": {
+                "asset": "/Game/Bacchus/Audio/BGM/bgm040-2"
+              }
+            },
+            {
+              "MinAlcohol": 41,
+              "Sound": {
+                "asset": "/Game/Bacchus/Audio/BGM/bgm040-4"
+              }
+            }
+          ],
+          "SearchBGM": {
+            "asset": "/Game/Bacchus/Audio/BGM/bgm090"
+          },
+          "SearchFamTexture": null,
+          "LevelLook": {
+            "asset": "/Game/Bacchus/Art/PostProcess/LevelLook/DA_LevelLook_L3"
+          },
+          "FamSkillItems_count": 11,
+          "FamSkillComboBaseChance": 0.7,
+          "FamSkillCombos_count": 9,
+          "KeyItemsLostOnLevelStart": [
+            {
+              "asset": "/Game/Bacchus/Gameplay/MainGame/KeyItem/DA_KeyItem_Silver"
+            },
+            {
+              "asset": "/Game/Bacchus/Gameplay/MainGame/KeyItem/DA_KeyItem_Gold"
+            }
+          ],
+          "KeyItemsReturnedOnWin": [
+            {
+              "LevelWinCount": 3,
+              "KeyItems": [
+                {
+                  "asset": "/Game/Bacchus/Gameplay/MainGame/KeyItem/DA_KeyItem_Silver"
+                },
+                {
+                  "asset": "/Game/Bacchus/Gameplay/MainGame/KeyItem/DA_KeyItem_Gold"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "DA_GameLevel_04",
+          "serialized_property_count": 11,
+          "serialized_keys": [
+            "AdvanceCondition",
+            "BattleBGMByAlcohol",
+            "FamSkillComboBaseChance",
+            "FamSkillCombos",
+            "FamSkillItems",
+            "LevelIndex",
+            "LevelLook",
+            "RerollCostBase",
+            "Rounds",
+            "SearchBGM",
+            "SearchFamTexture"
+          ],
+          "LevelIndex": 4,
+          "RerollCostBase": 40,
+          "Rounds_count": 3,
+          "Rounds_first": {
+            "InternalLevel": 0,
+            "FamTableLevel": 0,
+            "FamAlcoholMax": 108,
+            "RerollCostBaseOverride": 0
+          },
+          "Rounds_last": {
+            "InternalLevel": 0,
+            "FamTableLevel": 0,
+            "FamAlcoholMax": 168,
+            "RerollCostBaseOverride": 0
+          },
+          "Rounds_alcohol_values": [
+            108,
+            138,
+            168
+          ],
+          "AdvanceCondition": {
+            "bEnabled": true,
+            "RequiredLevelWinCount": 3
+          },
+          "BattleBGMByAlcohol": [
+            {
+              "MinAlcohol": 0,
+              "Sound": {
+                "asset": "/Game/Bacchus/Audio/BGM/bgm050-1"
+              }
+            },
+            {
+              "MinAlcohol": 27,
+              "Sound": {
+                "asset": "/Game/Bacchus/Audio/BGM/bgm050-2"
+              }
+            },
+            {
+              "MinAlcohol": 54,
+              "Sound": {
+                "asset": "/Game/Bacchus/Audio/BGM/bgm050-4"
+              }
+            }
+          ],
+          "SearchBGM": {
+            "asset": "/Game/Bacchus/Audio/BGM/bgm100"
+          },
+          "SearchFamTexture": {
+            "asset": "/Game/Bacchus/Art/Character/Fam/Texture/T_FAM_STAND/T_FAM_STAND2_I_TYPEA"
+          },
+          "LevelLook": {
+            "asset": "/Game/Bacchus/Art/PostProcess/LevelLook/DA_LevelLook_L4"
+          },
+          "FamSkillItems_count": 14,
+          "FamSkillComboBaseChance": 1.0,
+          "FamSkillCombos_count": 15,
+          "KeyItemsLostOnLevelStart": null,
+          "KeyItemsReturnedOnWin": null
+        },
+        {
+          "name": "DA_GameLevel_05",
+          "serialized_property_count": 7,
+          "serialized_keys": [
+            "AdvanceCondition",
+            "BattleBGMByAlcohol",
+            "FamSkillItems",
+            "LevelIndex",
+            "RerollCostBase",
+            "Rounds",
+            "SearchBGM"
+          ],
+          "LevelIndex": 5,
+          "RerollCostBase": 50,
+          "Rounds_count": 99,
+          "Rounds_first": {
+            "InternalLevel": 1,
+            "FamTableLevel": 1,
+            "FamAlcoholMax": 6,
+            "RerollCostBaseOverride": 0
+          },
+          "Rounds_last": {
+            "InternalLevel": 12,
+            "FamTableLevel": 3,
+            "FamAlcoholMax": 258,
+            "RerollCostBaseOverride": 60
+          },
+          "Rounds_alcohol_values": null,
+          "AdvanceCondition": {
+            "bEnabled": true,
+            "RequiredLevelWinCount": 99
+          },
+          "BattleBGMByAlcohol": [
+            {
+              "MinAlcohol": 0,
+              "Sound": {
+                "asset": "/Game/Bacchus/Audio/BGM/bgm060_1"
+              }
+            },
+            {
+              "MinAlcohol": 28,
+              "Sound": {
+                "asset": "/Game/Bacchus/Audio/BGM/bgm060_2"
+              }
+            },
+            {
+              "MinAlcohol": 55,
+              "Sound": {
+                "asset": "/Game/Bacchus/Audio/BGM/bgm060_4"
+              }
+            }
+          ],
+          "SearchBGM": {
+            "asset": "/Game/Bacchus/Audio/BGM/bgm140"
+          },
+          "SearchFamTexture": null,
+          "LevelLook": null,
+          "FamSkillItems_count": 14,
+          "FamSkillComboBaseChance": null,
+          "FamSkillCombos_count": 0,
+          "KeyItemsLostOnLevelStart": null,
+          "KeyItemsReturnedOnWin": null,
+          "Rounds_runlength": [
+            {
+              "index_start": 0,
+              "index_end": 7,
+              "InternalLevel": 1,
+              "FamTableLevel": 1,
+              "FamAlcoholMax_start": 6,
+              "FamAlcoholMax_end": 13,
+              "RerollCostBaseOverride": 0
+            },
+            {
+              "index_start": 8,
+              "index_end": 9,
+              "InternalLevel": 2,
+              "FamTableLevel": 1,
+              "FamAlcoholMax_start": 23,
+              "FamAlcoholMax_end": 24,
+              "RerollCostBaseOverride": 0
+            },
+            {
+              "index_start": 10,
+              "index_end": 16,
+              "InternalLevel": 2,
+              "FamTableLevel": 1,
+              "FamAlcoholMax_start": 25,
+              "FamAlcoholMax_end": 31,
+              "RerollCostBaseOverride": 60
+            },
+            {
+              "index_start": 17,
+              "index_end": 25,
+              "InternalLevel": 3,
+              "FamTableLevel": 1,
+              "FamAlcoholMax_start": 42,
+              "FamAlcoholMax_end": 50,
+              "RerollCostBaseOverride": 60
+            },
+            {
+              "index_start": 26,
+              "index_end": 34,
+              "InternalLevel": 4,
+              "FamTableLevel": 2,
+              "FamAlcoholMax_start": 62,
+              "FamAlcoholMax_end": 70,
+              "RerollCostBaseOverride": 60
+            },
+            {
+              "index_start": 35,
+              "index_end": 43,
+              "InternalLevel": 5,
+              "FamTableLevel": 2,
+              "FamAlcoholMax_start": 83,
+              "FamAlcoholMax_end": 91,
+              "RerollCostBaseOverride": 60
+            },
+            {
+              "index_start": 44,
+              "index_end": 52,
+              "InternalLevel": 6,
+              "FamTableLevel": 2,
+              "FamAlcoholMax_start": 105,
+              "FamAlcoholMax_end": 113,
+              "RerollCostBaseOverride": 60
+            },
+            {
+              "index_start": 53,
+              "index_end": 61,
+              "InternalLevel": 7,
+              "FamTableLevel": 3,
+              "FamAlcoholMax_start": 128,
+              "FamAlcoholMax_end": 136,
+              "RerollCostBaseOverride": 60
+            },
+            {
+              "index_start": 62,
+              "index_end": 70,
+              "InternalLevel": 8,
+              "FamTableLevel": 3,
+              "FamAlcoholMax_start": 152,
+              "FamAlcoholMax_end": 160,
+              "RerollCostBaseOverride": 60
+            },
+            {
+              "index_start": 71,
+              "index_end": 79,
+              "InternalLevel": 9,
+              "FamTableLevel": 3,
+              "FamAlcoholMax_start": 177,
+              "FamAlcoholMax_end": 185,
+              "RerollCostBaseOverride": 60
+            },
+            {
+              "index_start": 80,
+              "index_end": 88,
+              "InternalLevel": 10,
+              "FamTableLevel": 3,
+              "FamAlcoholMax_start": 203,
+              "FamAlcoholMax_end": 211,
+              "RerollCostBaseOverride": 60
+            },
+            {
+              "index_start": 89,
+              "index_end": 97,
+              "InternalLevel": 11,
+              "FamTableLevel": 3,
+              "FamAlcoholMax_start": 230,
+              "FamAlcoholMax_end": 238,
+              "RerollCostBaseOverride": 60
+            },
+            {
+              "index_start": 98,
+              "index_end": 98,
+              "InternalLevel": 12,
+              "FamTableLevel": 3,
+              "FamAlcoholMax_start": 258,
+              "FamAlcoholMax_end": 258,
+              "RerollCostBaseOverride": 60
+            }
+          ],
+          "Rounds_internal_level_counts": {
+            "1": 8,
+            "2": 9,
+            "3": 9,
+            "4": 9,
+            "5": 9,
+            "6": 9,
+            "7": 9,
+            "8": 9,
+            "9": 9,
+            "10": 9,
+            "11": 9,
+            "12": 1
+          }
+        }
+      ]
+    }
+  },
+  "blueprint_logic": {
+    "WB_GameOver_Gauge": {
+      "asset": "/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge",
+      "parent_class": "BCS_GrowthScreenWidget",
+      "probe_functions": [
+        "ExecuteUbergraph_WB_GameOver_Gauge (134 compact lines)",
+        "Init",
+        "SetXPTableDifficulty (native call)",
+        "Start Update",
+        "Update Next XP",
+        "Update Text",
+        "SkipToEnd"
+      ],
+      "defaults": {
+        "PlayerLevelDataTable": "DT_PlayerLevelStatus",
+        "Text_CurrentXP": "50",
+        "Text_NextXP": "100",
+        "Text_CurrentLevel": "10",
+        "Text_MaxLevel": "10",
+        "TextBlock_55": "SYS_05BTN_MNU_015 (LEVEL)",
+        "separator": " / ",
+        "animation": "LevelUp_INST"
+      },
+      "pseudocode_reconstructed": [
+        "SetXPTableDifficulty(Difficulty): NeedTotalXPList = PlayerProgressSubsystem.GetCumulativeXPTable(GetValidValue(EBCS_Difficulty, Difficulty)).",
+        "Construct (@15-@181): reads PlayerProgressSubsystem.GetDifficulty() (@45), calls GetCumulativeXPTable(difficulty) (@95) and stores NeedTotalXPList (@154).",
+        "Init(CurrentXP, CurrentLevel) (@182): writes CurrentLevel/CurrentXP from the event arguments (@187/@214), calls Update Next XP (@241) and Update Text (@256).",
+        "Start Update (@271): binds the timer tick delegate (@271), sets a 0.05 s timer (@294), and plays managed SE 'ExpGaugeLoop' (wave ExpGauge_Loop) owned by ProgressBar (@378).",
+        "Tick (@463): evaluates InRange(CurrentLevel, 0, len(NeedTotalXPList)) AND (CurrentXP != GetTotalXP()). If true: CurrentXP += 1 (@737), Update Text (@838), then returns to the level-up check at @1121. If false: finish path @853-@1044 (guarded OnFinishUpdate broadcast @899, clear timer @918, StopManagedSEOfOwner(ProgressBar) @968, managed SE ExpGauge_Stop @1044), then falls into level-up check @1121.",
+        "Level-up check (@1121): if CurrentXP == NeedTotalXPList[CurrentLevel] AND CurrentLevel in [0, GetMaxPlayerLevel()): CurrentLevel += 1 (@1319); Update Next XP (@1415); Update Text (@1429); OnLevelUp(CurrentLevel-1, CurrentLevel) (@1486); PlayAnimation(LevelUp, 0.5) (@1523); managed SE LevelUp (@1608); managed SE LevelCountUp (@1714).",
+        "Update Next XP (@1816): if CurrentLevel == 0: NextXP = NeedTotalXPList[0]; else m = min(CurrentLevel, lastIndex); NextXP = NeedTotalXPList[m] - NeedTotalXPList[m-1].",
+        "Update Text (@2139): m = min(CurrentLevel, lastIndex); within = (CurrentLevel == 0) ? CurrentXP : CurrentXP - NeedTotalXPList[m-1]; display = min(within, NextXP); Text_CurrentXP = display; Text_NextXP = NextXP; ProgressBar.SetPercent(display / double(NextXP)) (@3168); Text_CurrentLevel = CurrentLevel; Text_MaxLevel = GetMaxPlayerLevel().",
+        "SkipToEnd (stub @4088): SkipStartLevel = CurrentLevel (@4088); Jump @3976 -> CurrentXP = GetTotalXP() (@4006-@4056); Jump @3696 -> CurrentLevel = GetPlayerLevel() (@3726-@3776); Update Next XP (@3803); Update Text (@3817); if SkipStartLevel != CurrentLevel: OnLevelUp(SkipStartLevel, CurrentLevel) (@3879) and PlayAnimation(LevelUp, 0.5) (@3916); then Jump @3585 plays managed SE LevelUp (@3615) and Jump @3478 plays managed SE LevelCountUp (@3508) before returning."
+      ],
+      "key_offsets": {
+        "SetXPTableDifficulty_GetValidValue_GetCumulativeXPTable_SetNeedTotalXP": "stub @0; @30/@76/@135",
+        "Construct_GetDifficulty_GetCumulativeXPTable_SetNeedTotalXP": "@15-@181 (GetDifficulty @45, GetCumulativeXPTable @95, store @154)",
+        "Init_event_args_UpdateNextXP_UpdateText": "@182-@270 (@187/@214/@241/@256)",
+        "StartUpdate_bind_timer_0_05s_and_loop_se": "entry @271; timer @294; loop SE @378",
+        "tick_condition_and_increment": "@463-@723; condition true -> CurrentXP+1 @737; Update Text @838; returns to @1121",
+        "tick_finish_path": "@853-@1044 (OnFinishUpdate @899, clear timer @918, StopManagedSEOfOwner @968, ExpGauge_Stop @1044)",
+        "levelup_guard": "@1121 (NeedTotalXP[CurrentLevel]==CurrentXP) + @1259 (InRange(CurrentLevel, 0, GetMaxPlayerLevel))",
+        "levelup_actions": "CurrentLevel+1 @1319; Update Next XP @1415; Update Text @1429; OnLevelUp @1486; PlayAnimation(LevelUp, 0.5) @1523; PlayManagedSE(LevelUp) @1608; PlayManagedSE(LevelCountUp) @1714",
+        "update_next_xp": "@1816-@2111",
+        "update_text": "@2139-@3432 (SetPercent @3168)",
+        "skip_to_end": "stub @4088; SkipStartLevel=CurrentLevel @4088; CurrentXP=GetTotalXP @3976-@4056; CurrentLevel=GetPlayerLevel @3696-@3776; Update Next XP/Text @3803/@3817; optional OnLevelUp @3879 + PlayAnimation @3916; SE LevelUp @3615; SE LevelCountUp @3508"
+      },
+      "confidence": "confirmed for the reconstructed expression graph and offsets; hypothesis for prefix-sum source and 1-based CurrentLevel indices.",
+      "notes": [
+        "Update Next XP / Update Text index NeedTotalXPList[m-1]; if NeedTotalXPList were the raw table column (0,30,33,...) without prefix-sum, the displayed requirement at level 1 would be 0-0=0 (division by zero). This is why a cumulative/prefix-summed array is strongly implied but must be verified in native GetCumulativeXPTable.",
+        "Construct (@15-@181) loads the XP table itself via GetDifficulty() -> GetCumulativeXPTable in the game-over flow; in WB_DifficultySelect the same widget is reused as a preview and SetXPTableDifficulty is called first.",
+        "SkipStartLevel is assigned at @4088 from the current CurrentLevel before CurrentLevel is overwritten from GetPlayerLevel(); OnLevelUp is broadcast only when the two differ."
+      ]
+    },
+    "WB_GameOver": {
+      "asset": "/Game/Bacchus/Art/UI/GameOver/WB_GameOver",
+      "parent_class": "BCS_GrowthScreenWidget",
+      "defaults": {
+        "bPlayFadeIn": true,
+        "LevelUpOkWidgetClass": "WB_LevelUpOk_C",
+        "widgets": "VerticalBox_67 containing WB_GameOver_Gauge + VerticalBox_StatusUpRoot + SkipButton"
+      },
+      "lifecycle": [
+        "Init: WB_GameOver_Gauge.Init(PlayerProgressSubsystem.GetTotalXP(), GetPlayerLevel()).",
+        "Construct (@2338): SkipButton.SetSkipAvailable; if bChallengeChoiceOnly: SetVisibility(1=Collapsed) on VerticalBox_67 and SkipButton; call Init (@2471); if bPlayFadeIn play animation FadeIn (@2500, 0..1 s proxy); Delay 0.2 s (@2660).",
+        "Post-construct flow (@85-@1217): span loop over GetLevelParams(GetPlayerLevel()) calling Add Status Up Item(DisplayName, OldValue, NewValue) for each element; then StatusUpParam = AddBattleXP(GetRunAlcoholConsumed()) (@710/@760/@819); WB_GameOver_Gauge.Start Update (@846); bind OnFinishUpdate (@905) and OnLevelUp (@969); AsyncSaveData (@1040); SkipButton.ResetSkip (@1082); SetSkipAvailable (@1114).",
+        "OnLevelUp(OldLevel, NewLevel): span loop over GetLevelUpParamDiff(OldLevel, NewLevel) calling Add Status Up Item(DisplayName, OldValue, NewValue) (@1836-@2333).",
+        "OnFinishUpdate block (@4367): SkipButton.SetSkipAvailable; Delay 0.2 s (@4400).",
+        "Show Choise UI (@2771): create WB_Choise_C; Text_Left = literal text SYS_05BTN_END_000 ('Title Screen'); Text_Right = ResolveRetryButtonText(MakeLiteralText(SYS_05BTN_TTL_000 'New Game')); UseMoney=true; bind OnPressedLeftFast / OnPressedRightFast; AddToPlayerScreen(0).",
+        "On Retry (@1222-@1593): ResetProgressForNewGame (@1252); AsyncSaveData (@1324); bStartNewGame = !bChallengeChoiceOnly (@1396-@1425); GetRetryOpenLevelOptions (@1466); OpenLevelBySoftObjectPtr('/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame') (@1494).",
+        "On Title (@1594): OpenLevelBySoftObjectPtr('/Game/Bacchus/Maps/Boot.Boot', 'From=Menu?').",
+        "If IsLevelUpOnly() (@1650): NotifyGrowthFinished (@1684).",
+        "Fade-out paths: play FadeOut on WB_Choise (0.5 s proxy @3956/@4116), WB Choise.Fade Out @4276, Delay 0.6 s @4312, then finish/flow.",
+        "SkipGrowth (@15): WB_GameOver_Gauge.SkipToEnd; SkipButton.SetSkipAvailable. (SkipButton OnSkipRequested bound to SkipGrowth block @4460.)"
+      ],
+      "add_status_up_item": {
+        "offsets": "@3323-@3896",
+        "logic": "Category string = Conv_TextToString(Category Text). If StatsUpWidgetMap contains category: update existing WB_GameOver_StatusUp via Update(OldValue, NewValue) (@3540). Else create WB_GameOver_StatusUp_C, SetStringPropertyByName('Category Text'), SetIntPropertyByName('Old Value'), SetIntPropertyByName('New Value'), AddChildToVerticalBox(VerticalBox_StatusUpRoot), Map_Add(StatsUpWidgetMap, category, widget)."
+      },
+      "get_display_growth_name": {
+        "offsets": "@15/@139/@263",
+        "mapping": {
+          "BCS_RewardEffect_AddPlayerLimit": "SYS_05BTN_MNU_020",
+          "BCS_RewardEffect_AddInitialActiveTrickCount": "SYS_05BTN_MNU_022",
+          "default": "GetClassDisplayName(RewardClass) converted to text"
+        }
+      },
+      "confidence": "confirmed for control flow and calls; semantics of GetLevelParams array (already-owned current bonuses vs base stats) and AddBattleXP return value are unresolved native logic."
+    },
+    "WB_GameOver_StatusUp": {
+      "asset": "/Game/Bacchus/Art/UI/GameOver/WB_GameOver_StatusUp",
+      "defaults": {
+        "CategoryText": "?????/XXXXXXXX",
+        "Text_Old": "18",
+        "Text_New": "24",
+        "animation": "FadeIn_INST"
+      },
+      "logic": "PreConstruct (@737->@20) and Update (@742->@15) set Text_Category = Category Text, Text_Old = Old Value, Text_New = New Value, then evaluate InRange_IntInt(NewValue, OldValue, OldValue, InclusiveMin=true, InclusiveMax=true) (@290, i.e. NewValue == OldValue). If equal: Image_Arrow and Text_New are set to Hidden (2) (@353/@391), PopExecutionFlow @429 jumps to @430, the second equality check @430 passes, FadeIn is played (@493), and PopExecutionFlow @548 returns; StatUp SE is skipped. If not equal: JumpIfNot @339 jumps to @660; Image_Arrow and Text_New are set to Visible (0) (@660/@698); PopExecutionFlow @736 jumps back to @430; second equality check fails; JumpIfNot @479 jumps to @549; managed SE StatUp plays (@579); Jump @655 jumps to @493 PlayAnimation(FadeIn); then PopExecutionFlow @548 returns.",
+      "key_offsets": {
+        "set_texts": "@20/@102/@196",
+        "InRange_1_equality_check": "@290; JumpIfNot @339 -> @660 when NewValue != OldValue",
+        "equal_branch_hide_Hidden2_then_skip_se": "@353/@391; PopExecutionFlow @429 -> @430; FadeIn @493; PopExecutionFlow @548",
+        "not_equal_branch_show_Visible0": "@660/@698; PopExecutionFlow @736 -> @430",
+        "not_equal_branch_StatUp_then_FadeIn": "JumpIfNot @479 -> @549; PlayManagedSE StatUp @579; Jump @655 -> @493 FadeIn; PopExecutionFlow @548"
+      },
+      "confidence": "confirmed from bytecode control flow (ESlateVisibility: 0=Visible, 1=Collapsed, 2=Hidden, 3=HitTestInvisible, 4=SelfHitTestInvisible).",
+      "native_reference": "Update and PreConstruct are implemented in WB_GameOver_StatusUp's own graph; StatUp SE duration 1.513 s."
+    },
+    "WB_Coin": {
+      "asset": "/Game/Bacchus/Art/UI/Common/WB_Coin",
+      "animations": [
+        "In",
+        "Out",
+        "Update",
+        "ShowChangeValue"
+      ],
+      "logic": [
+        "Construct (stub @2880 -> jump @1737): gets BCS_PlayerProgressSubsystem, binds OnCoinChanged -> On Update Coin (@1790), calls Sync Coin (@1831); Sync Coin reads GetCoin() into Money_text.",
+        "Start (entry @1846): checks IsVisible; if not visible, jumps to @2102 which stops ShowChangeValue animation and collapses Money_text_ChangeValue (@2121), then continues at @1880. At @1880 initializes bCoinShown/WaitEndCountTimer, calls Sync Coin (@1907), plays the In animation through WidgetAnimationPlayCallbackProxy (StartAtTime 0, 1 loop, PlayMode Forward=0, PlaybackSpeed 1.0) (@1922), binds the completion handler (@2021-@2044), and calls SetVisibility(4=SelfHitTestInvisible) (@2085).",
+        "On Update Coin(OldCoin, NewCoin) (@15): Current = OldCoin; Goal = NewCoin; IsLose = Current > Goal; Step = max(1, (abs(Goal - Current) + 24) / 25) (integer division @251, max with 1 @293); if visible: build change label (diff=Goal-Current, Conv_IntToText(diff) or Format('+{vale}') via Select @406-@889), PlayAnimation(ShowChangeValue) (@1474), PlayManagedSE with Select(IsLose, LoseCoins, GainCoins) (@1009-@1066 and duplicate @1559-@1616); Current=NewCoin; Goal=NewCoin; Sync Coin (@1186-@1240); clears timer (@1255), sets Money_text=Current (@1275-@1324), starts 0.02 s timer (@1392).",
+        "Tick (Update Coin Text, entry @2448): Current = Clamp(Current, Current - Step, Current + Step) with Goal clamped as bound (@2448/@2494/@2540); Money_text = Current (@2671); PlayAnimation(Update) (@2716); if Current == Goal (@2771): clear timer (@2819); if WaitEndCountTimer: calls End (@2849).",
+        "End (entry @2164): if visible, updates bCoinShown/WaitEndCountTimer and handles a valid Count Timer (@2194-@2260); plays the In animation through WidgetAnimationPlayCallbackProxy with PlayMode PingPong=1 and PlaybackSpeed 2.0 (@2271) rather than Out, binds Finished_F322... (@2366-@2389); that handler (@2864) branches on bCoinShown and can call SetVisibility(1=Collapsed) (@2431). The semantic intent of replaying In in PingPong mode at 2x during End is unresolved."
+      ],
+      "key_offsets": {
+        "Construct_bind_OnCoinChanged_SyncCoin": "@2880 -> @1737; AddMulticastDelegate @1790; Sync Coin @1831",
+        "Start_entry_and_in_animation_Forward": "@1846; not-visible cleanup @2102/@2121; In proxy @1922; SetVisibility 4 @2085",
+        "Step_formula": "@126-@335",
+        "PlayManagedSE_Gain_Lose": "@1066/@1616",
+        "timer_0_02s": "@1392",
+        "tick_clamp": "@2448-@2595; Update anim @2716; finish check @2771-@2864",
+        "End_entry_in_animation_PingPong_2x": "@2164; In proxy @2271; Finished handler @2864; SetVisibility(1) @2431"
+      },
+      "confidence": "confirmed primitives/formulas and control flow; minor Select polarity detail for label vs SE not byte-exact verified.",
+      "animations_note": "In_INST targets root WB_Coin_C_12; Out_INST exists in the layout with 0 animation bindings and is not referenced by the probed bytecode."
+    },
+    "WB_CoinFlip_and_WB_CoinFlipResult": {
+      "assets": [
+        "/Game/Bacchus/Art/UI/MainGame/CoinFlip/WB_CoinFlip",
+        "/Game/Bacchus/Art/UI/MainGame/CoinFlip/WB_CoinFlipResult"
+      ],
+      "WB_CoinFlip": "Construct picks CoinFlipAnimation enum -> BCS_CoinFlipAssetLibrary.GetCoinFlipFlipbook(CoinFlipAnimation); if invalid, bUseFallbackResult=true and bFallbackFront=RandomBool(). IsCurrentFront? returns bFallbackFront when fallback else (current frame in [0,5)) OR (frame >= 15).",
+      "WB_CoinFlipResult": "Construct: GetCoinFlipResultTexture(IsFront) -> Image_Coin.SetBrushFromTexture -> PlayAnimation(Start) -> on Finished release assets; Destruct releases coin flip assets.",
+      "confidence": "confirmed control flow; actual flipbooks/textures configured in native BCS_CoinFlipAssetSettings (DeveloperSettings): Flipbooks map enum->SoftObject, ResultTextureFront, ResultTextureBack, CoinFlipWidgetClass, CoinFlipResultWidgetClass."
+    },
+    "WB_MainGame_DrinkDeckBonus": {
+      "asset": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame_DrinkDeckBonus",
+      "defaults": {
+        "TextBlock_Heading_key": "SYS_05BTN_ING_010 (Challenge Bonus)",
+        "TextBlock_CoinBonus": "+28",
+        "animations": [
+          "FadeIn",
+          "FadeOut_INST"
+        ]
+      },
+      "pseudocode": [
+        "Entry/update (@30): MainGameSubsystem = GetWorldSubsystem(BCS_MainGameSubsystem); CalcDrinkDeckBonus(OutSumAlcohol, OutSpecialDrinkCount, OutSameAlcoholCount, OutBonusResult) (native, @60).",
+        "TextBlock_Basic = Format('{Basic} : {Count}', 'Basic'=literal SYS_05BTN_ING_011 'Base Score', 'Count'=OutSumAlcohol) (@400-@836).",
+        "TextBlock_Special = Format('{Basic} : {Count}', 'Basic'=literal SYS_05BTN_ING_013 'House Special', 'Count'=OutSpecialDrinkCount * 5) (@881-@1621).",
+        "TextBlock_SameAlcohol = Format('{Basic} : {Rate}', 'Basic'=literal SYS_05BTN_ING_012 'Type Bonus', 'Rate'=Select(OutSameAlcoholCount: 0->'0', 1->'0', 2->'x 1.5', 3->'x 2')) (@1812-@2737).",
+        "TextBlock_CoinBonus = BCS_NumberDisplayLibrary.MakeSignedNumberText(OutBonusResult) (@2787-@2825).",
+        "If OutSameAlcoholCount == 3: BCS_AudioLibrary.PlaySE(ChallengeBonus, 1.0) (@2871-@2915).",
+        "PlayAnimation(FadeIn) (@2951); PlayManagedSE('OpenInfoPanel', OpenInfoPanel) (@3036); bind PlayerProgressSubsystem.OnCultureChanged -> OnChangedCulture (@3166); FadeOut proxy (@3263) -> RemoveFromParent (@15)."
+      ],
+      "confidence": "confirmed display mapping and triggers; the native CalcDrinkDeckBonus formula is unresolved (only outputs consumed)."
+    },
+    "WB_MainGame_Board_Score": {
+      "asset": "/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score",
+      "defaults": {
+        "TextBlock_Name": "FAM",
+        "TextBlock_Score": "47",
+        "TextBlock_MAX": "50",
+        "Score Text Color": "FF00DC",
+        "animations": [
+          "Change",
+          "Change_OLD_INST"
+        ],
+        "CountUp Count": 1
+      },
+      "logic": [
+        "Initialize(InStatusComponent): Status Comp = InStatusComponent; bind OnUpdatedAlcohol and OnUpdatedAlcoholMax (@222/@286); initial TextBlock_Score = StatusComp.AlcoholCurrent (@328), TextBlock_MAX = StatusComp.AlcoholMax (@444).",
+        "OnUpdatedAlcohol: Previous = StatusComp.AlcoholPrevious; CountUpCurrent = AlcoholPrevious; CountUpLength = abs(AlcoholCurrent - AlcoholPrevious) (@637-@720); compute CountUpPlayRate using animation Change.GetEndTime(), CountUpLength and MainGameRule.GetAlcoholUpdateEffectDuration(CountUpLength) (@747-@1560), clamped/fallback to 1.0; StatusComp.AlcoholCurrent stored (@1616). If CountUpLength > 0: CountUpCount=1 and call CountUp (@1728).",
+        "CountUp (@1766): while CountUpCurrent != AlcoholCurrent: IsUp = AlcoholCurrent > CountUpCurrent; step = IsUp ? +1 : -1; CountUpCurrent += step; PlaySE(IsUp ? SC_MainGame_Board_Count_Up : SC_MainGame_Board_Count_Down) then SetIntParameter('Index', CountUpCount) (@2052-@2188); CountUpCount++ (@2246); BP_Board.ShakeBoard via GetAllActorsOfClass(BP_Board) (@2353-@2437); TextBlock_Score = CountUpCurrent (@2474); PlayAnimation(Change) with computed PlayRate (@2597); TextBlock_MAX = AlcoholMax (@2761).",
+        "OnUpdatedAlcoholMax updates TextBlock_MAX = AlcoholMax and re-renders when applicable (@2761-@2832)."
+      ],
+      "notes": "Exact PlayRate algebra from @1166-@1560 is not decompiled in this pass; bytecode computes a PlayRate value from Change.GetEndTime(), CountUpLength and MainGameRule.GetAlcoholUpdateEffectDuration(CountUpLength), with fallback 1.0 (@1588). GetAlcoholUpdateEffectDuration reads un-serialized DA_MainGameRule.AlcoholUpdateEffectDuration (value unknown).",
+      "confidence": "confirmed calls/parameters; hypothesis on PlayRate algebra and loop/iteration timing."
+    },
+    "WB_MainGame_DrinkResult": {
+      "asset": "/Game/Bacchus/Art/UI/MainGame/DrinkResult/WB_MainGame_DrinkResult",
+      "logic": "ExecuteUbergraph: Bartender GetLastDrink -> DrinkedFam; PlaySE(JudgeBottleSlotin); update Bartender image + ShowNumberImager for each drink (ResultAlcohol/FinalAlcohol); FadeIn_Fam; End -> RemoveFromParent; Player GetLastDrink -> DrinkedPlayer; PlaySE(JudgeBottleSlotin); ShowNumberImager(s); FadeIn_Player.",
+      "confidence": "confirmed calls; visual semantics of ResultAlcohol vs FinalAlcohol values need gameplay trace."
+    },
+    "WB_OverkillBonus": {
+      "asset": "/Game/Bacchus/Art/UI/MainGame/WB_OverkillBonus_C",
+      "probe_state": "3 exports only: class contains NO functions and NO widget tree in the layout JSON (no exported child widgets/animations).",
+      "cdo_defaults_confirmed": {
+        "BandBrush": "Bacchus_GUI_01_DaialogueBASE-02_Fam_Obi (430x34)",
+        "TextFont": "Font_Heading size 20",
+        "BandPosition": {
+          "x": 36.0,
+          "y": 290.0
+        },
+        "BandSize": {
+          "x": 430.0,
+          "y": 34.0
+        }
+      },
+      "declared_native_properties": [
+        "BandBrush",
+        "TextFont",
+        "TextColor",
+        "BandPosition",
+        "BandSize",
+        "SlideInDuration",
+        "SlideInOffsetX",
+        "FadeOutDuration",
+        "BonusText"
+      ],
+      "trigger": "Event scripts ShowOverkillBonus(Text=SYS_05BTN_ING_070 'Overkill Bonus') / HideOverkillBonus in CS_Battle_Win and CS_EVENT_010_00 (also ShowOverkillBonus in CS_EVENT_110_00), gated around BCS_ChobiCondition_FamOverkill.",
+      "confidence": "CDO defaults confirmed; all behaviour (text content/number, slide/fade timing, condition internals) unresolved native."
+    },
+    "WB_Ending": {
+      "asset": "/Game/Bacchus/Art/UI/Ending/WB_Ending",
+      "parent_class": "BCS_EndingWidget",
+      "layout": "No animations in layout JSON; defaults NameText 'PERDITION', HeadingText 'BAD END', HeadingSerifText placeholder, FullVoiceBand/FullNameBand widgets; ShowEnding command passes Image (T_ENDING_xxx), Heading, Voice (END_xxx_VOICE), Name (END_xxx), FadeSeconds, Layout (EBCS_EndingLayout), optional Zoom/FocusX/FocusY, Wait.",
+      "confidence": "confirmed layout/fields; BCS_EndingWidget native show/fade logic not probed."
+    },
+    "WB_Ending_Kari": {
+      "asset": "/Game/Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari",
+      "pseudocode": "To GameOver (@30): create WB_GameOver_C; AddToPlayerScreen(0) (@98); RunScript(CS_Battle_GameOver) (@244); TextBlock_EndingID = Format('Ending ID {ID}', EndingID) (@563-@654); TextBlock_EndingMessage = Message (@699); Delay 5 s (@744); PlayerProgressSubsystem.AchieveEnding(EndingID) (@829); then RemoveFromParent (@15).",
+      "confidence": "confirmed; this is a debug/karikari ending screen."
+    },
+    "GA_MainGameState_GameOver": {
+      "asset": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_GameOver",
+      "logic": "Activate -> RunScriptAsync(CS_Battle_GameOver) (@108); on OnFailed handler (@489): create WB_GameOver_C (@508), BCS_GrowthScreenWidget.SetupChallengeGameOver (@561), set bPlayFadeIn=true (@603), AddToPlayerScreen(0) (@636). Other RunScriptAsync callbacks are empty jump stubs.",
+      "confidence": "confirmed calls; SetupChallengeGameOver native."
+    },
+    "GA_MainGameState_BustPlayer": {
+      "asset": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer",
+      "logic": [
+        "At @100 and @633: GiveAbilityAndActivateOnceWithEventData(GA_MainGameState_GameOver_C) when LP==0 path (@893 GetLP; EqualEqual_IntInt 0 @943; JumpIfNot @977; same check @3734-@3818 later).",
+        "Runs CS_EVENT_020_00 and CS_Battle_Lose (@1615 with script args map RemainLife=GetLP()).",
+        "Coin flip: @447 create WB_CoinFlip_C + AddToPlayerScreen(0) (@519); later RandomBool() -> CoinFlipResult (@3285/@3305); create WB_CoinFlipResult_C, SetBoolPropertyByName('IsFront', CoinFlipResult) (@3378), AddToPlayerScreen(0) (@3419); WaitDelay(2.0) (@3466) -> ReadyForActivation; branch on CoinFlipResult (@3921), LP==0 latch etc.",
+        "Also activates GA_MainGameState_ChoiseSkillItem_C on one branch (@3070)."
+      ],
+      "confidence": "confirmed calls; exact branch graph ordering inferred from compact listing (state_machine.json covers state transitions)."
+    },
+    "GA_MainGameState_BustBartender": {
+      "asset": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender",
+      "logic": [
+        "Score/coin reward: @1596 BCS_MainGameSubsystem.CalcVictoryCoinReward -> @1646 BCS_PlayerProgressSubsystem.AddCoin(reward); preceding Out Coin UI calls (@1485, Array_Get_Item_4) on one path.",
+        "Delay 3 s (@1687); timeline TimelineFloat(CurveFloat_WinItemDrop) with OnTimelineUpdate / OnTimelineFinished (@3758-@3955); MarkFamWon (@4349); RunScript(CS_Battle_Win) (@4429); further delays 2 s / 2 s / 0.5 s (@5982/@7100/@8518).",
+        "ChoiseSkillItem activation @1088."
+      ],
+      "confidence": "confirmed calls; CalcVictoryCoinReward formula native."
+    },
+    "GA_MainGameState_BustBoth": {
+      "asset": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBoth",
+      "logic": "RunScriptAsync(CS_Battle_Draw) then EndAbility; no direct score/coin calls in graph (coin handling is in script commands, whose BP handlers are unresolved)."
+    },
+    "GA_MainGameState_PlayDrinkToBoard": {
+      "logic": "Creates WB_MainGame_DrinkDeckBonus_C and lets it call CalcDrinkDeckBonus; also calls AddGlassToBoard / Update Reroll Cost / PlayFamAnimation etc.; exact trigger point of bonus widget is in graph and CS_Battle_Bottle_Confirm path."
+    },
+    "GA_MainGameState_Cheer": {
+      "logic": "SE CheersReaction + Drinking x2 (Delay 0.3), StopAllBGM, runs CS_Battle_Cheers and CS_Battle_Judge_Start, delays; no direct score/coin/XP call."
+    },
+    "BP_SkillEffect_AddCoin": {
+      "logic": "RandomIntegerInRange(CoinMin, CoinMax) -> AddCoin; virtual OnEnd.",
+      "confidence": "confirmed calls; CoinMin/CoinMax values come from instanced skill effect struct/CDO not captured here (unresolved)."
+    },
+    "BP_MainGame_AudioDirector": {
+      "logic": "BeginPlay binds MainGameSubsystem.OnStartGamePhase: block @307 Delay(0.2) -> PlaySE SwitchPhase (1.828 s). Binds SearchModeSubsystem.OnStartSearch: @271 PlaySE SwitchPhase (unless bIsEventScene jump @234).",
+      "confidence": "confirmed."
+    },
+    "BP_MainGameDirector": {
+      "logic": "OnEndGamePhase -> OnEndMainGame -> ClearAllAbilities only; no scoring logic.",
+      "confidence": "confirmed graph; no score calls seen."
+    }
+  },
+  "event_scripts": {
+    "decoder_source": "analysis/gameplay/event_scripts_decoded.json (126 assets, 6547/6547 exports decoded, 0 errors) + analysis/gameplay/event_command_schema.json.",
+    "scoring_related_commands": [
+      {
+        "command": "BCS_ChobiCommand_AddCoin",
+        "schema_fields": [
+          "Amount"
+        ],
+        "observed_use": "CS_Search_Rabbit: AddCoin Amount=50 (only decoded script with explicit numeric Amount)."
+      },
+      {
+        "command": "BP_ChobiCommand_AddCoinBattleWin_C",
+        "schema_fields": "none mapped (generic unknown class)",
+        "observed_use": "CS_Battle_Win, CS_Battle_Draw, CS_EVENT_010_00, CS_EVENT_110_00. Actual coin award logic sits in un-decoded BP graph / native CalcVictoryCoinReward."
+      },
+      {
+        "command": "BP_ChobiCommand_HideCoinUI_C",
+        "schema_fields": "none mapped (generic unknown class)",
+        "observed_use": "CS_Battle_Win, CS_Battle_Draw (x1), CS_EVENT_010_00 (x2)."
+      },
+      {
+        "command": "BCS_ChobiCommand_ShowOverkillBonus",
+        "schema_fields": [
+          "Text"
+        ],
+        "observed_use": "CS_Battle_Win, CS_EVENT_010_00, CS_EVENT_110_00 with Text=SYS_05BTN_ING_070 'Overkill Bonus'."
+      },
+      {
+        "command": "BCS_ChobiCommand_HideOverkillBonus",
+        "schema_fields": [],
+        "observed_use": "CS_Battle_Win, CS_EVENT_010_00."
+      },
+      {
+        "command": "BCS_ChobiCommand_ShowLevelUp",
+        "schema_fields": [
+          "FadeSeconds",
+          "MaxWaitSeconds",
+          "ActiveWidget",
+          "OkDialog"
+        ],
+        "observed_use": "CS_Battle_Win, CS_EVENT_010_00, CS_Search_StartFromLose (all empty/default args)."
+      },
+      {
+        "command": "BCS_ChobiCommand_ShowGrowthScreen",
+        "schema_fields": [
+          "RetryText",
+          "ActiveWidget"
+        ],
+        "observed_use": "CS_EVENT_100_00 (ID2) and END02/END03/END05/END06/END07_01/END08/END09 scripts with RetryText=SYS_05BTN_END_020 'Continue'."
+      },
+      {
+        "command": "BCS_ChobiCommand_ShowGrowthScreenLeftOnly",
+        "schema_fields": [],
+        "observed_use": "CS_EVENT_END10_00, CS_EVENT_CHALLENGE_100_00."
+      },
+      {
+        "command": "BCS_ChobiCommand_ShowEnding",
+        "schema_fields": [
+          "Image",
+          "Heading",
+          "Voice",
+          "Name",
+          "FadeSeconds",
+          "Layout",
+          "Zoom",
+          "FocusX",
+          "FocusY",
+          "Wait"
+        ],
+        "observed_use": "Every ending script; see endings table."
+      },
+      {
+        "command": "BCS_ChobiCommand_AchieveEnding",
+        "schema_fields": [
+          "EndingID"
+        ],
+        "observed_use": "Every ending script; IDs 1-11."
+      },
+      {
+        "command": "BCS_ChobiCommand_AdvanceChallengeRounds",
+        "schema_fields": [
+          "Count"
+        ],
+        "observed_use": "CS_Search_FamTalk_Normal: Count=10."
+      },
+      {
+        "command": "BCS_ChobiCommand_SetChallengeBGMLevel",
+        "schema_fields": [
+          "Level"
+        ],
+        "observed_use": "CS_Search_FamTalk_Normal and other challenge flow scripts."
+      },
+      {
+        "command": "BCS_ChobiCommand_RestartMainGame",
+        "schema_fields": [],
+        "observed_use": "CS_Battle_Draw (after AddCoinBattleWin_C + HideCoinUI_C)."
+      },
+      {
+        "command": "BCS_ChobiCommand_StartSearchMode",
+        "schema_fields": [
+          "Win",
+          "EventScene"
+        ],
+        "observed_use": "CS_Battle_Win (default), CS_Battle_Draw/CS_Battle_Lose (Win=false), CS_EVENT_000_00 (EventScene=true), CS_EVENT_010_00."
+      },
+      {
+        "command": "BCS_ChobiCondition_FamOverkill",
+        "schema_fields": [],
+        "observed_use": "Condition nodes in CS_Battle_Win (x4), CS_EVENT_010_00, CS_EVENT_110_00."
+      }
+    ],
+    "notes": [
+      "EventScript command ShowLevelUp/ShowGrowthScreen/ShowOverkillBonus are presentation; they do not compute scores.",
+      "Score-state mutation in win scripts occurs through native/BP handlers: BP_ChobiCommand_AddCoinBattleWin_C (unresolved), GA_MainGameState_BustBartender.CalcVictoryCoinReward+AddCoin (native formula), and CS_Search_Rabbit AddCoin(50).",
+      "CS_Battle_GameOver: AchieveEnding EndingID=1, ShowEnding(Image=T_ENDING_000, Heading=END_HEADING_BAD, Voice=END_000_VOICE, Name=END_000, FadeSeconds=0.3).",
+      "GameOver state runs CS_Battle_GameOver; GA_MainGameState_GameOver activates WB_GameOver on script failure only (OnFailed). So normal flow displays the ending screen then returns to GameOver per WB_Ending_Kari/state_machine.",
+      "CS_Battle_Draw (BustBoth) runs AddCoinBattleWin_C + HideCoinUI_C + RestartMainGame, indicating draw awards coins via the unresolved BP command before restarting the main game.",
+      "CS_Search_StartFromLose runs ShowLevelUp only; no AddCoin.",
+      "Full CS_Battle_Win command ordering should be taken from event_scripts_decoded.json (execution_order_names) rather than this summary list."
+    ],
+    "relevant_command_instances": [
+      {
+        "script": "CS_Battle_Draw",
+        "command": "RestartMainGame",
+        "export_name": "BCS_ChobiCommand_RestartMainGame_1",
+        "props": {}
+      },
+      {
+        "script": "CS_Battle_Draw",
+        "command": "BP:AddCoinBattleWin_C",
+        "export_name": "BP_ChobiCommand_AddCoinBattleWin_C_1",
+        "props": {}
+      },
+      {
+        "script": "CS_Battle_Draw",
+        "command": "BP:HideCoinUI_C",
+        "export_name": "BP_ChobiCommand_HideCoinUI_C_1",
+        "props": {}
+      },
+      {
+        "script": "CS_Battle_GameOver",
+        "command": "AchieveEnding",
+        "export_name": "BCS_ChobiCommand_AchieveEnding_0",
+        "props": {
+          "EndingID": 1
+        }
+      },
+      {
+        "script": "CS_Battle_GameOver",
+        "command": "ShowEnding",
+        "export_name": "BCS_ChobiCommand_ShowEnding_0",
+        "props": {
+          "Image": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_000.T_ENDING_000",
+          "Heading": "END_HEADING_BAD",
+          "Voice": "END_000_VOICE",
+          "Name": "END_000",
+          "FadeSeconds": 0.30000001192092896
+        }
+      },
+      {
+        "script": "CS_Battle_Lose",
+        "command": "StartSearchMode",
+        "export_name": "BCS_ChobiCommand_StartSearchMode_1",
+        "props": {
+          "Win": false
+        }
+      },
+      {
+        "script": "CS_Battle_Win",
+        "command": "HideOverkillBonus",
+        "export_name": "BCS_ChobiCommand_HideOverkillBonus_1",
+        "props": {}
+      },
+      {
+        "script": "CS_Battle_Win",
+        "command": "ShowLevelUp",
+        "export_name": "BCS_ChobiCommand_ShowLevelUp_1",
+        "props": {}
+      },
+      {
+        "script": "CS_Battle_Win",
+        "command": "ShowOverkillBonus",
+        "export_name": "BCS_ChobiCommand_ShowOverkillBonus_0",
+        "props": {
+          "Text": "SYS_05BTN_ING_070"
+        }
+      },
+      {
+        "script": "CS_Battle_Win",
+        "command": "StartSearchMode",
+        "export_name": "BCS_ChobiCommand_StartSearchMode_1",
+        "props": {}
+      },
+      {
+        "script": "CS_Battle_Win",
+        "command": "StartSearchMode",
+        "export_name": "BCS_ChobiCommand_StartSearchMode_4",
+        "props": {}
+      },
+      {
+        "script": "CS_Battle_Win",
+        "command": "StartSearchMode",
+        "export_name": "BCS_ChobiCommand_StartSearchMode_5",
+        "props": {}
+      },
+      {
+        "script": "CS_Battle_Win",
+        "command": "BP:AddCoinBattleWin_C",
+        "export_name": "BP_ChobiCommand_AddCoinBattleWin_C_1",
+        "props": {}
+      },
+      {
+        "script": "CS_Battle_Win",
+        "command": "BP:HideCoinUI_C",
+        "export_name": "BP_ChobiCommand_HideCoinUI_C_1",
+        "props": {}
+      },
+      {
+        "script": "CS_EVENT_000_00",
+        "command": "StartSearchMode",
+        "export_name": "BCS_ChobiCommand_StartSearchMode_3",
+        "props": {
+          "EventScene": true
+        }
+      },
+      {
+        "script": "CS_EVENT_010_00",
+        "command": "HideOverkillBonus",
+        "export_name": "BCS_ChobiCommand_HideOverkillBonus_1",
+        "props": {}
+      },
+      {
+        "script": "CS_EVENT_010_00",
+        "command": "ShowLevelUp",
+        "export_name": "BCS_ChobiCommand_ShowLevelUp_0",
+        "props": {}
+      },
+      {
+        "script": "CS_EVENT_010_00",
+        "command": "ShowOverkillBonus",
+        "export_name": "BCS_ChobiCommand_ShowOverkillBonus_0",
+        "props": {
+          "Text": "SYS_05BTN_ING_070"
+        }
+      },
+      {
+        "script": "CS_EVENT_010_00",
+        "command": "StartSearchMode",
+        "export_name": "BCS_ChobiCommand_StartSearchMode_1",
+        "props": {}
+      },
+      {
+        "script": "CS_EVENT_010_00",
+        "command": "BP:AddCoinBattleWin_C",
+        "export_name": "BP_ChobiCommand_AddCoinBattleWin_C_1",
+        "props": {}
+      },
+      {
+        "script": "CS_EVENT_010_00",
+        "command": "BP:HideCoinUI_C",
+        "export_name": "BP_ChobiCommand_HideCoinUI_C_2",
+        "props": {}
+      },
+      {
+        "script": "CS_EVENT_010_00",
+        "command": "BP:HideCoinUI_C",
+        "export_name": "BP_ChobiCommand_HideCoinUI_C_3",
+        "props": {}
+      },
+      {
+        "script": "CS_EVENT_100_00",
+        "command": "AchieveEnding",
+        "export_name": "BCS_ChobiCommand_AchieveEnding_0",
+        "props": {
+          "EndingID": 2
+        }
+      },
+      {
+        "script": "CS_EVENT_100_00",
+        "command": "ShowEnding",
+        "export_name": "BCS_ChobiCommand_ShowEnding_0",
+        "props": {
+          "Image": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_010.T_ENDING_010",
+          "Heading": "END_HEADING_BAD",
+          "Voice": "END_010_VOICE",
+          "Name": "END_010",
+          "FadeSeconds": 0.30000001192092896
+        }
+      },
+      {
+        "script": "CS_EVENT_100_00",
+        "command": "ShowGrowthScreen",
+        "export_name": "BCS_ChobiCommand_ShowGrowthScreen_0",
+        "props": {
+          "RetryText": "SYS_05BTN_END_020"
+        }
+      },
+      {
+        "script": "CS_EVENT_110_00",
+        "command": "ShowOverkillBonus",
+        "export_name": "BCS_ChobiCommand_ShowOverkillBonus_0",
+        "props": {
+          "Text": "SYS_05BTN_ING_070"
+        }
+      },
+      {
+        "script": "CS_EVENT_110_00",
+        "command": "BP:AddCoinBattleWin_C",
+        "export_name": "BP_ChobiCommand_AddCoinBattleWin_C_0",
+        "props": {}
+      },
+      {
+        "script": "CS_EVENT_CHALLENGE_100_00",
+        "command": "AchieveEnding",
+        "export_name": "BCS_ChobiCommand_AchieveEnding_2",
+        "props": {
+          "EndingID": 11
+        }
+      },
+      {
+        "script": "CS_EVENT_CHALLENGE_100_00",
+        "command": "ShowEnding",
+        "export_name": "BCS_ChobiCommand_ShowEnding_2",
+        "props": {
+          "Image": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_100.T_ENDING_100",
+          "Heading": "END_HEADING_HAPPY",
+          "Voice": "END_100_VOICE",
+          "Name": "END_100",
+          "FadeSeconds": 0.0,
+          "Layout": "EBCS_EndingLayout::Full"
+        }
+      },
+      {
+        "script": "CS_EVENT_CHALLENGE_100_00",
+        "command": "ShowGrowthScreenLeftOnly",
+        "export_name": "BCS_ChobiCommand_ShowGrowthScreenLeftOnly_2",
+        "props": {}
+      },
+      {
+        "script": "CS_EVENT_END02_00",
+        "command": "AchieveEnding",
+        "export_name": "BCS_ChobiCommand_AchieveEnding_0",
+        "props": {
+          "EndingID": 3
+        }
+      },
+      {
+        "script": "CS_EVENT_END02_00",
+        "command": "ShowEnding",
+        "export_name": "BCS_ChobiCommand_ShowEnding_0",
+        "props": {
+          "Image": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_020.T_ENDING_020",
+          "Heading": "END_HEADING_TRUE_Q",
+          "Voice": "END_020_VOICE",
+          "Name": "END_020",
+          "FadeSeconds": 0.30000001192092896
+        }
+      },
+      {
+        "script": "CS_EVENT_END02_00",
+        "command": "ShowGrowthScreen",
+        "export_name": "BCS_ChobiCommand_ShowGrowthScreen_0",
+        "props": {
+          "RetryText": "SYS_05BTN_END_020"
+        }
+      },
+      {
+        "script": "CS_EVENT_END03_00",
+        "command": "AchieveEnding",
+        "export_name": "BCS_ChobiCommand_AchieveEnding_0",
+        "props": {
+          "EndingID": 4
+        }
+      },
+      {
+        "script": "CS_EVENT_END03_00",
+        "command": "ShowEnding",
+        "export_name": "BCS_ChobiCommand_ShowEnding_0",
+        "props": {
+          "Image": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_030.T_ENDING_030",
+          "Heading": "END_HEADING_BAD",
+          "Voice": "END_030_VOICE",
+          "Name": "END_030",
+          "FadeSeconds": 0.30000001192092896
+        }
+      },
+      {
+        "script": "CS_EVENT_END03_00",
+        "command": "ShowGrowthScreen",
+        "export_name": "BCS_ChobiCommand_ShowGrowthScreen_0",
+        "props": {
+          "RetryText": "SYS_05BTN_END_020"
+        }
+      },
+      {
+        "script": "CS_EVENT_END05_00",
+        "command": "AchieveEnding",
+        "export_name": "BCS_ChobiCommand_AchieveEnding_1",
+        "props": {
+          "EndingID": 5
+        }
+      },
+      {
+        "script": "CS_EVENT_END05_00",
+        "command": "ShowEnding",
+        "export_name": "BCS_ChobiCommand_ShowEnding_1",
+        "props": {
+          "Image": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_040.T_ENDING_040",
+          "Heading": "END_HEADING_BAD",
+          "Voice": "END_040_VOICE",
+          "Name": "END_040",
+          "FadeSeconds": 0.0
+        }
+      },
+      {
+        "script": "CS_EVENT_END05_00",
+        "command": "ShowGrowthScreen",
+        "export_name": "BCS_ChobiCommand_ShowGrowthScreen_1",
+        "props": {
+          "RetryText": "SYS_05BTN_END_020"
+        }
+      },
+      {
+        "script": "CS_EVENT_END06_00",
+        "command": "AchieveEnding",
+        "export_name": "BCS_ChobiCommand_AchieveEnding_0",
+        "props": {
+          "EndingID": 6
+        }
+      },
+      {
+        "script": "CS_EVENT_END06_00",
+        "command": "ShowEnding",
+        "export_name": "BCS_ChobiCommand_ShowEnding_0",
+        "props": {
+          "Image": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_050.T_ENDING_050",
+          "Heading": "END_HEADING_BAD",
+          "Voice": "END_050_VOICE",
+          "Name": "END_050",
+          "FadeSeconds": 0.30000001192092896
+        }
+      },
+      {
+        "script": "CS_EVENT_END06_00",
+        "command": "ShowGrowthScreen",
+        "export_name": "BCS_ChobiCommand_ShowGrowthScreen_0",
+        "props": {
+          "RetryText": "SYS_05BTN_END_020"
+        }
+      },
+      {
+        "script": "CS_EVENT_END07_01",
+        "command": "AchieveEnding",
+        "export_name": "BCS_ChobiCommand_AchieveEnding_1",
+        "props": {
+          "EndingID": 7
+        }
+      },
+      {
+        "script": "CS_EVENT_END07_01",
+        "command": "ShowEnding",
+        "export_name": "BCS_ChobiCommand_ShowEnding_1",
+        "props": {
+          "Image": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_060.T_ENDING_060",
+          "Heading": "END_HEADING_BAD",
+          "Voice": "END_060_VOICE",
+          "Name": "END_060",
+          "FadeSeconds": 0.30000001192092896
+        }
+      },
+      {
+        "script": "CS_EVENT_END07_01",
+        "command": "ShowGrowthScreen",
+        "export_name": "BCS_ChobiCommand_ShowGrowthScreen_1",
+        "props": {
+          "RetryText": "SYS_05BTN_END_020"
+        }
+      },
+      {
+        "script": "CS_EVENT_END08_00",
+        "command": "AchieveEnding",
+        "export_name": "BCS_ChobiCommand_AchieveEnding_1",
+        "props": {
+          "EndingID": 8
+        }
+      },
+      {
+        "script": "CS_EVENT_END08_00",
+        "command": "ShowEnding",
+        "export_name": "BCS_ChobiCommand_ShowEnding_1",
+        "props": {
+          "Image": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_070.T_ENDING_070",
+          "Heading": "END_HEADING_BAD",
+          "Voice": "END_070_VOICE",
+          "Name": "END_070",
+          "FadeSeconds": 0.30000001192092896
+        }
+      },
+      {
+        "script": "CS_EVENT_END08_00",
+        "command": "ShowGrowthScreen",
+        "export_name": "BCS_ChobiCommand_ShowGrowthScreen_1",
+        "props": {
+          "RetryText": "SYS_05BTN_END_020"
+        }
+      },
+      {
+        "script": "CS_EVENT_END09_00",
+        "command": "AchieveEnding",
+        "export_name": "BCS_ChobiCommand_AchieveEnding_2",
+        "props": {
+          "EndingID": 9
+        }
+      },
+      {
+        "script": "CS_EVENT_END09_00",
+        "command": "ShowEnding",
+        "export_name": "BCS_ChobiCommand_ShowEnding_2",
+        "props": {
+          "Image": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_080.T_ENDING_080",
+          "Heading": "END_HEADING_TRUE",
+          "Voice": "END_080_VOICE",
+          "Name": "END_080",
+          "FadeSeconds": 0.30000001192092896
+        }
+      },
+      {
+        "script": "CS_EVENT_END09_00",
+        "command": "ShowGrowthScreen",
+        "export_name": "BCS_ChobiCommand_ShowGrowthScreen_2",
+        "props": {
+          "RetryText": "SYS_05BTN_END_020"
+        }
+      },
+      {
+        "script": "CS_EVENT_END10_00",
+        "command": "AchieveEnding",
+        "export_name": "BCS_ChobiCommand_AchieveEnding_0",
+        "props": {
+          "EndingID": 10
+        }
+      },
+      {
+        "script": "CS_EVENT_END10_00",
+        "command": "ShowEnding",
+        "export_name": "BCS_ChobiCommand_ShowEnding_0",
+        "props": {
+          "Image": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_090.T_ENDING_090",
+          "Heading": "END_HEADING_HAPPY",
+          "Voice": "END_090_VOICE",
+          "Name": "END_090",
+          "FadeSeconds": 0.30000001192092896,
+          "Layout": "EBCS_EndingLayout::Full",
+          "Zoom": 1.5499999523162842,
+          "FocusX": 0.4580000042915344,
+          "FocusY": 0.42500001192092896
+        }
+      },
+      {
+        "script": "CS_EVENT_END10_00",
+        "command": "ShowGrowthScreenLeftOnly",
+        "export_name": "BCS_ChobiCommand_ShowGrowthScreenLeftOnly_0",
+        "props": {}
+      },
+      {
+        "script": "CS_Search_FamTalk_Normal",
+        "command": "AdvanceChallengeRounds",
+        "export_name": "BCS_ChobiCommand_AdvanceChallengeRounds_0",
+        "props": {}
+      },
+      {
+        "script": "CS_Search_FamTalk_Normal",
+        "command": "AdvanceChallengeRounds",
+        "export_name": "BCS_ChobiCommand_AdvanceChallengeRounds_0",
+        "props": {
+          "Count": 10
+        }
+      },
+      {
+        "script": "CS_Search_FamTalk_Normal",
+        "command": "AdvanceChallengeRounds",
+        "export_name": "BCS_ChobiCommand_AdvanceChallengeRounds_0",
+        "props": {}
+      },
+      {
+        "script": "CS_Search_FamTalk_Normal",
+        "command": "AdvanceChallengeRounds",
+        "export_name": "BCS_ChobiCommand_AdvanceChallengeRounds_0",
+        "props": {
+          "Count": 10
+        }
+      },
+      {
+        "script": "CS_Search_FamTalk_Normal",
+        "command": "SetChallengeBGMLevel",
+        "export_name": "BCS_ChobiCommand_SetChallengeBGMLevel_0",
+        "props": {
+          "Level": 1
+        }
+      },
+      {
+        "script": "CS_Search_FamTalk_Normal",
+        "command": "SetChallengeBGMLevel",
+        "export_name": "BCS_ChobiCommand_SetChallengeBGMLevel_0",
+        "props": {
+          "Level": 2
+        }
+      },
+      {
+        "script": "CS_Search_FamTalk_Normal",
+        "command": "SetChallengeBGMLevel",
+        "export_name": "BCS_ChobiCommand_SetChallengeBGMLevel_0",
+        "props": {
+          "Level": 3
+        }
+      },
+      {
+        "script": "CS_Search_FamTalk_Normal",
+        "command": "SetChallengeBGMLevel",
+        "export_name": "BCS_ChobiCommand_SetChallengeBGMLevel_0",
+        "props": {
+          "Level": 4
+        }
+      },
+      {
+        "script": "CS_Search_FamTalk_Normal",
+        "command": "SetChallengeBGMLevel",
+        "export_name": "BCS_ChobiCommand_SetChallengeBGMLevel_0",
+        "props": {
+          "Level": 5
+        }
+      },
+      {
+        "script": "CS_Search_GetKey_Gold",
+        "command": "BP:HideCoinUI_C",
+        "export_name": "BP_ChobiCommand_HideCoinUI_C_0",
+        "props": {}
+      },
+      {
+        "script": "CS_Search_GetKey_Silver",
+        "command": "BP:HideCoinUI_C",
+        "export_name": "BP_ChobiCommand_HideCoinUI_C_0",
+        "props": {}
+      },
+      {
+        "script": "CS_Search_Rabbit",
+        "command": "AddCoin",
+        "export_name": "BCS_ChobiCommand_AddCoin_2",
+        "props": {
+          "Amount": 50
+        }
+      },
+      {
+        "script": "CS_Search_StartFromLose",
+        "command": "ShowLevelUp",
+        "export_name": "BCS_ChobiCommand_ShowLevelUp_0",
+        "props": {}
+      }
+    ]
+  },
+  "endings": {
+    "notes": [
+      "There is no END04 asset/string: ending ID 5 uses END_040 script name (CS_EVENT_END05_00) and END_040 name asset is 'DARLING DIED'.",
+      "ShowEnding Layout=EBCS_EndingLayout::Full only on END10 (ID10) and CHALLENGE_100 (ID11); END10 also sets Zoom=1.55, FocusX=0.458, FocusY=0.425, FadeSeconds=0.3. Most others FadeSeconds=0.3; END05 and CHALLENGE_100 use 0.0.",
+      "Challenge ending ID 11 is presented via CS_EVENT_CHALLENGE_100_00 with ShowGrowthScreenLeftOnly; END10 same. Other non-death endings use ShowGrowthScreen with RetryText=SYS_05BTN_END_020 ('Continue')."
+    ],
+    "headings": {
+      "END_HEADING_BAD": "BAD END",
+      "END_HEADING_TRUE_Q": "TRUE END?",
+      "END_HEADING_TRUE": "TRUE END",
+      "END_HEADING_HAPPY": "HAPPY END"
+    },
+    "ending_names": {
+      "END_000": "PERDITION",
+      "END_010": "LUSSURIA",
+      "END_020": "RIVEDER LE STELLE",
+      "END_030": "COCYTUS",
+      "END_040": "DARLING DIED",
+      "END_050": "SELF-POLLUTION",
+      "END_060": "PANDORA'S BOX",
+      "END_070": "BEHOLD, HELL IS WITHIN YOU",
+      "END_080": "GODDESS REGAINED",
+      "END_090": "PARADISE LOST",
+      "END_100": "A TOAST TO HELL"
+    },
+    "ending_id_to_name": {
+      "1": "END_000",
+      "2": "END_010",
+      "3": "END_020",
+      "4": "END_030",
+      "5": "END_040",
+      "6": "END_050",
+      "7": "END_060",
+      "8": "END_070",
+      "9": "END_080",
+      "10": "END_090",
+      "11": "END_100"
+    },
+    "entries": [
+      {
+        "EndingID": 1,
+        "script": "CS_Battle_GameOver",
+        "ShowEnding": {
+          "Image": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_000.T_ENDING_000",
+          "Heading": "END_HEADING_BAD",
+          "Voice": "END_000_VOICE",
+          "Name": "END_000",
+          "FadeSeconds": 0.30000001192092896
+        },
+        "story_name_key": "END_000",
+        "story_name_en": "PERDITION",
+        "heading_key": "END_HEADING_BAD",
+        "heading_en": "BAD END",
+        "growth_command": null
+      },
+      {
+        "EndingID": 2,
+        "script": "CS_EVENT_100_00",
+        "ShowEnding": {
+          "Image": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_010.T_ENDING_010",
+          "Heading": "END_HEADING_BAD",
+          "Voice": "END_010_VOICE",
+          "Name": "END_010",
+          "FadeSeconds": 0.30000001192092896
+        },
+        "story_name_key": "END_010",
+        "story_name_en": "LUSSURIA",
+        "heading_key": "END_HEADING_BAD",
+        "heading_en": "BAD END",
+        "growth_command": {
+          "command": "ShowGrowthScreen",
+          "props": {
+            "RetryText": "SYS_05BTN_END_020"
+          }
+        }
+      },
+      {
+        "EndingID": 3,
+        "script": "CS_EVENT_END02_00",
+        "ShowEnding": {
+          "Image": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_020.T_ENDING_020",
+          "Heading": "END_HEADING_TRUE_Q",
+          "Voice": "END_020_VOICE",
+          "Name": "END_020",
+          "FadeSeconds": 0.30000001192092896
+        },
+        "story_name_key": "END_020",
+        "story_name_en": "RIVEDER LE STELLE",
+        "heading_key": "END_HEADING_TRUE_Q",
+        "heading_en": "TRUE END?",
+        "growth_command": {
+          "command": "ShowGrowthScreen",
+          "props": {
+            "RetryText": "SYS_05BTN_END_020"
+          }
+        }
+      },
+      {
+        "EndingID": 4,
+        "script": "CS_EVENT_END03_00",
+        "ShowEnding": {
+          "Image": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_030.T_ENDING_030",
+          "Heading": "END_HEADING_BAD",
+          "Voice": "END_030_VOICE",
+          "Name": "END_030",
+          "FadeSeconds": 0.30000001192092896
+        },
+        "story_name_key": "END_030",
+        "story_name_en": "COCYTUS",
+        "heading_key": "END_HEADING_BAD",
+        "heading_en": "BAD END",
+        "growth_command": {
+          "command": "ShowGrowthScreen",
+          "props": {
+            "RetryText": "SYS_05BTN_END_020"
+          }
+        }
+      },
+      {
+        "EndingID": 5,
+        "script": "CS_EVENT_END05_00",
+        "ShowEnding": {
+          "Image": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_040.T_ENDING_040",
+          "Heading": "END_HEADING_BAD",
+          "Voice": "END_040_VOICE",
+          "Name": "END_040",
+          "FadeSeconds": 0.0
+        },
+        "story_name_key": "END_040",
+        "story_name_en": "DARLING DIED",
+        "heading_key": "END_HEADING_BAD",
+        "heading_en": "BAD END",
+        "growth_command": {
+          "command": "ShowGrowthScreen",
+          "props": {
+            "RetryText": "SYS_05BTN_END_020"
+          }
+        }
+      },
+      {
+        "EndingID": 6,
+        "script": "CS_EVENT_END06_00",
+        "ShowEnding": {
+          "Image": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_050.T_ENDING_050",
+          "Heading": "END_HEADING_BAD",
+          "Voice": "END_050_VOICE",
+          "Name": "END_050",
+          "FadeSeconds": 0.30000001192092896
+        },
+        "story_name_key": "END_050",
+        "story_name_en": "SELF-POLLUTION",
+        "heading_key": "END_HEADING_BAD",
+        "heading_en": "BAD END",
+        "growth_command": {
+          "command": "ShowGrowthScreen",
+          "props": {
+            "RetryText": "SYS_05BTN_END_020"
+          }
+        }
+      },
+      {
+        "EndingID": 7,
+        "script": "CS_EVENT_END07_01",
+        "ShowEnding": {
+          "Image": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_060.T_ENDING_060",
+          "Heading": "END_HEADING_BAD",
+          "Voice": "END_060_VOICE",
+          "Name": "END_060",
+          "FadeSeconds": 0.30000001192092896
+        },
+        "story_name_key": "END_060",
+        "story_name_en": "PANDORA'S BOX",
+        "heading_key": "END_HEADING_BAD",
+        "heading_en": "BAD END",
+        "growth_command": {
+          "command": "ShowGrowthScreen",
+          "props": {
+            "RetryText": "SYS_05BTN_END_020"
+          }
+        }
+      },
+      {
+        "EndingID": 8,
+        "script": "CS_EVENT_END08_00",
+        "ShowEnding": {
+          "Image": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_070.T_ENDING_070",
+          "Heading": "END_HEADING_BAD",
+          "Voice": "END_070_VOICE",
+          "Name": "END_070",
+          "FadeSeconds": 0.30000001192092896
+        },
+        "story_name_key": "END_070",
+        "story_name_en": "BEHOLD, HELL IS WITHIN YOU",
+        "heading_key": "END_HEADING_BAD",
+        "heading_en": "BAD END",
+        "growth_command": {
+          "command": "ShowGrowthScreen",
+          "props": {
+            "RetryText": "SYS_05BTN_END_020"
+          }
+        }
+      },
+      {
+        "EndingID": 9,
+        "script": "CS_EVENT_END09_00",
+        "ShowEnding": {
+          "Image": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_080.T_ENDING_080",
+          "Heading": "END_HEADING_TRUE",
+          "Voice": "END_080_VOICE",
+          "Name": "END_080",
+          "FadeSeconds": 0.30000001192092896
+        },
+        "story_name_key": "END_080",
+        "story_name_en": "GODDESS REGAINED",
+        "heading_key": "END_HEADING_TRUE",
+        "heading_en": "TRUE END",
+        "growth_command": {
+          "command": "ShowGrowthScreen",
+          "props": {
+            "RetryText": "SYS_05BTN_END_020"
+          }
+        }
+      },
+      {
+        "EndingID": 10,
+        "script": "CS_EVENT_END10_00",
+        "ShowEnding": {
+          "Image": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_090.T_ENDING_090",
+          "Heading": "END_HEADING_HAPPY",
+          "Voice": "END_090_VOICE",
+          "Name": "END_090",
+          "FadeSeconds": 0.30000001192092896,
+          "Layout": "EBCS_EndingLayout::Full",
+          "Zoom": 1.5499999523162842,
+          "FocusX": 0.4580000042915344,
+          "FocusY": 0.42500001192092896
+        },
+        "story_name_key": "END_090",
+        "story_name_en": "PARADISE LOST",
+        "heading_key": "END_HEADING_HAPPY",
+        "heading_en": "HAPPY END",
+        "growth_command": {
+          "command": "ShowGrowthScreenLeftOnly",
+          "props": {}
+        }
+      },
+      {
+        "EndingID": 11,
+        "script": "CS_EVENT_CHALLENGE_100_00",
+        "ShowEnding": {
+          "Image": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_100.T_ENDING_100",
+          "Heading": "END_HEADING_HAPPY",
+          "Voice": "END_100_VOICE",
+          "Name": "END_100",
+          "FadeSeconds": 0.0,
+          "Layout": "EBCS_EndingLayout::Full"
+        },
+        "story_name_key": "END_100",
+        "story_name_en": "A TOAST TO HELL",
+        "heading_key": "END_HEADING_HAPPY",
+        "heading_en": "HAPPY END",
+        "growth_command": {
+          "command": "ShowGrowthScreenLeftOnly",
+          "props": {}
+        }
+      }
+    ],
+    "ending_script_count": 11
+  },
+  "audio_map": {
+    "source": "analysis/gameplay/extracted/audio/cues.json + sound_cues.json",
+    "managed_se_and_wave_triggers": [
+      {
+        "asset": "ExpGauge_Loop",
+        "where": "WB_GameOver_Gauge.Start Update (owner=ProgressBar)",
+        "duration_s": 0.625,
+        "looping": true,
+        "format": "BINKA 48kHz stereo",
+        "bytes": 14711
+      },
+      {
+        "asset": "ExpGauge_Stop",
+        "where": "WB_GameOver_Gauge tick end (after StopManagedSEOfOwner(ProgressBar))",
+        "duration_s": 0.17177083,
+        "bytes": 4201
+      },
+      {
+        "asset": "LevelUp",
+        "where": "WB_GameOver_Gauge level-up @1608 (and skip-flow path @3615)",
+        "duration_s": 2.21875,
+        "bytes": 45403
+      },
+      {
+        "asset": "LevelCountUp",
+        "where": "WB_GameOver_Gauge level-up @1714 (and path @3508)",
+        "duration_s": 1.53125,
+        "bytes": 47369
+      },
+      {
+        "asset": "StatUp",
+        "where": "WB_GameOver_StatusUp Update (@579) when value increased/changed branch",
+        "duration_s": 1.513,
+        "bytes": 14023
+      },
+      {
+        "asset": "SwitchPhase",
+        "where": "BP_MainGame_AudioDirector on GamePhase/SearchMode start",
+        "duration_s": 1.8279583,
+        "bytes": 43539
+      },
+      {
+        "asset": "ChallengeBonus",
+        "where": "WB_MainGame_DrinkDeckBonus when OutSameAlcoholCount == 3 (@2915)",
+        "duration_s": 1.4378333,
+        "bytes": 40687
+      },
+      {
+        "asset": "JudgeBottleSlotin",
+        "where": "WB_MainGame_DrinkResult for bartender and player last drink",
+        "duration_s": 0.92266667,
+        "bytes": 7331
+      },
+      {
+        "asset": "GainCoins",
+        "where": "WB_Coin On Update Coin when not IsLose (IsLose = Current > Goal)",
+        "duration_s": 1.5,
+        "bytes": 38567
+      },
+      {
+        "asset": "LoseCoins",
+        "where": "WB_Coin On Update Coin when IsLose",
+        "duration_s": 1.7572708,
+        "bytes": 41463
+      },
+      {
+        "asset": "CancelSelected",
+        "where": "WB_TrickList ReturnSound default",
+        "duration_s": 0.6446875,
+        "bytes": 23381
+      },
+      {
+        "asset": "FocusButton",
+        "where": "WB_DifficultyCard / WB_TrickList_Card NavigatedSlateSound default",
+        "duration_s": 0.2415,
+        "bytes": 7705
+      },
+      {
+        "asset": "OpenInfoPanel",
+        "where": "WB_MainGame_DrinkDeckBonus PlayManagedSE('OpenInfoPanel') (@3036)",
+        "duration_s": null,
+        "note": "name-based managed SE; asset duration not listed in table"
+      }
+    ],
+    "sound_cues": {
+      "SC_MainGame_Board_Count_Up": {
+        "asset": "/Game/Bacchus/Audio/SE/SoundCue/SC_MainGame_Board_Count_Up",
+        "duration_s": 0.5,
+        "sound_class": "/Game/Bacchus/Audio/SC_SE",
+        "structure": "SoundNodeSwitch on int parameter 'Index' mapping to SoundWaves Baccuhs_NumberUp_1..9"
+      },
+      "SC_MainGame_Board_Count_Down": {
+        "asset": "/Game/Bacchus/Audio/SE/SoundCue/SC_MainGame_Board_Count_Down",
+        "duration_s": 0.5,
+        "sound_class": "/Game/Bacchus/Audio/SC_SE",
+        "structure": "SoundNodeSwitch on int parameter 'Index' mapping to SoundWaves Baccuhs_NumberDown_1..9"
+      },
+      "note": "Board_Score CountUp passes CountUpCount as Index (1-based increment) while playing these SoundCues."
+    }
+  },
+  "hypotheses": [
+    {
+      "id": "H1",
+      "topic": "Cumulative XP table construction",
+      "hypothesis": "GetCumulativeXPTable(Difficulty) prefix-sums XPToThisLevel (Normal) or XPToThisLevelHard (Hard) across the 20 rows into a 20-element array [0,30,63,100,141,186,236,290,349,413,482,557,637,723,815,913,1018,1129,1247,1372] (Hard: [0,33,71,115,165,222,286,357,436,523,619,724,838,962,1096,1241,1397,1564,1743,1934]) where index k = total XP needed to reach level k+1.",
+      "why": "WB_GameOver_Gauge computes NextXP = NeedTotalXP[m] - NeedTotalXP[m-1] and ProgressBar = (CurrentXP - NeedTotalXP[m-1]) / NextXP; a raw 0,30,33,... array would make level-1 NextXP=0 (division by zero) and per-level deltas of 3-7 XP, inconsistent with RunAlcoholConsumed-sized XP rewards; prefix-sums yield sensible per-level requirements 30,33,37,... and total 1372.",
+      "evidence": "DT_PlayerLevelStatus row values + WB_GameOver_Gauge bytecode @1816/@2139.",
+      "verify_by": "Decompile/obtain BCS_PlayerProgressSubsystem::GetCumulativeXPTable native implementation or runtime-dump the array via debugger/host harness."
+    },
+    {
+      "id": "H2",
+      "topic": "Player level indexing and max",
+      "hypothesis": "CurrentLevel/PlayerLevel is 1-based (1..20) and GetMaxPlayerLevel() returns 20 in Normal (possibly overridden by un-serialized MaxPlayerLevelOverride / Hard).",
+      "why": "Gauge level-up requires CurrentLevel in [0, GetMaxPlayerLevel()), table rows are keyed '1'..'20', and UI shows Text_CurrentLevel/Text_MaxLevel directly.",
+      "evidence": "DT_PlayerLevelStatus keys 1..20; WB_GameOver_Gauge @1259/@3209/@3333; BCS_MainGameRuleDataAsset.MaxPlayerLevelOverride declared but un-serialized.",
+      "verify_by": "Native GetMaxPlayerLevel / GetPlayerLevel; runtime test at level 20."
+    },
+    {
+      "id": "H3",
+      "topic": "Run XP source",
+      "hypothesis": "XP granted at game over = AddBattleXP(GetRunAlcoholConsumed()); AddBattleXP returns a BCS_LevelUpParamDiff-like param (stored in 'Status Up Param') or the updated total, and may apply a difficulty/Hard multiplier. Normal vs Hard uses distinct table columns (XPToThisLevel vs XPToThisLevelHard); HardModifiers.XPMultiplier is declared but un-serialized so whether it is also applied is unknown.",
+      "why": "WB_GameOver calls GetRunAlcoholConsumed then AddBattleXP(@710/@760); SaveGame has RunAlcoholConsumed; table has Hard column; HardModifiers declares XPMultiplier.",
+      "evidence": "WB_GameOver @680-@819; state_machine.json; DT_PlayerLevelStatus columns.",
+      "verify_by": "Native BCS_PlayerProgressSubsystem::AddBattleXP and GetRunAlcoholConsumed; inspect save JSON before/after a run."
+    },
+    {
+      "id": "H4",
+      "topic": "GetLevelParams and GetLevelUpParamDiff semantics",
+      "hypothesis": "GetLevelParams(PlayerLevel) returns the stat rows displayed in the Growth screen as current/baseline level parameters (OldValue/NewValue fields already meaningful); GetLevelUpParamDiff(OldLevel, NewLevel) returns one BCS_LevelUpParamDiff per changed parameter (DisplayName, OldValue, NewValue) used to append rows on OnLevelUp.",
+      "why": "WB_GameOver loops over GetLevelParams before AddBattleXP and Add Status Up Item(DisplayName, OldValue, NewValue); OnLevelUp loops over GetLevelUpParamDiff(Old,New).",
+      "evidence": "WB_GameOver @85-@1217, @1801-@2333; BCS_LevelUpParamDiff struct fields.",
+      "verify_by": "Native method bodies; runtime log of returned arrays."
+    },
+    {
+      "id": "H5",
+      "topic": "LP column interpretation",
+      "hypothesis": "DT_PlayerLevelStatus.LP is an additive bonus (or non-negative delta) rather than the absolute life count, because levels 1-2 have LP=0 while the game requires lives > 0 to play; total lives = base constant + LP + bonuses/etc. Alternatively an un-serialized base LP lives in native default.",
+      "why": "Observed LP values 0,0,1,1,1,2,2,2,2,3,..., and 'Lives (number of candles)' UI preview has default text 0; BustPlayer compares GetLP() == 0 for game over.",
+      "evidence": "DT_PlayerLevelStatus rows; WB_DifficultySelect defaults; GA_MainGameState_BustPlayer @893/@943.",
+      "verify_by": "Native GetLP / StartNewGameWithDifficulty / GetLevelParams; runtime test on fresh save (read save LP)."
+    },
+    {
+      "id": "H6",
+      "topic": "Difficulty effect scope",
+      "hypothesis": "Hard difficulty affects at least: XP threshold column (XPToThisLevelHard), FamAlcoholMaxMultiplier 1.5 on Fam alcohol caps, DA_FamSkillItem_0006 combo weight x2.0 and ignores Fam alcohol condition; other modifiers (drink special rate, reroll cost, Fam rule cost, trick coin cost, soul cost, XP multiplier, FamSkillWeight) are declared but un-serialized so their Hard values are unknown (possibly 1.0 defaults).",
+      "why": "Only 3 HardModifiers fields serialized; difficulty select preview exposes AlcoholMax/LP/InitialHandCount/HandLimit (and coin/level/XP).",
+      "evidence": "main_game_rule.json HardModifiers; BCS_DifficultyModifiers declaration; WB_DifficultySelect preview fields.",
+      "verify_by": "Inspect CDO defaults of BCS_DifficultyModifiers in original build reflection/C++ or runtime dump; compare Normal vs Hard values in DifficultyPreview."
+    },
+    {
+      "id": "H7",
+      "topic": "Victory / Battle coin formula",
+      "hypothesis": "CalcVictoryCoinReward likely combines accumulated alcohol/score with per-level VictoryCoinMultiplier (un-serialized in all 5 levels) and possibly Overkill terms (OverkillAlcoholMargin, OverkillCoinPerAlcohol un-serialized); AddCoin applies CoinGainedMultiplier (Fam rule doubling/tripling, Miser soul next-round double).",
+      "why": "BCS_GameLevelDataAsset declares VictoryCoinMultiplier but no level serializes it; BCS_MainGameRuleDataAsset declares Overkill/coin knobs; BCS_MainGameSubsystem declares CoinGainedMultiplier/CoinUsedMultiplier/FamCoinGainedMultiplier; game over/win flows call CalcVictoryCoinReward->AddCoin.",
+      "evidence": "game_levels.json; mappings_bcs.txt; GA_MainGameState_BustBartender @1596/@1646; FamRule/Help/Soul text strings.",
+      "verify_by": "Native CalcVictoryCoinReward + AddCoin; or runtime instrumented run recording score/alcohol => coin delta."
+    },
+    {
+      "id": "H8",
+      "topic": "DrinkDeckBonus formula",
+      "hypothesis": "OutSumAlcohol = sum of alcohol values of drinks played onto board this turn; OutSpecialDrinkCount = number of special drinks (DA_SkillItem? no: special drink types); OutSameAlcoholCount = number of matching alcohol types among played drinks (0..3); displayed 'Base Score'=OutSumAlcohol, 'House Special'=5*OutSpecialDrinkCount, 'Type Bonus' multiplier = 1/1/1.5/2 for counts 0/1/2/3; OutBonusResult likely = some combination of these (native; not necessarily base*multiplier+special*5) and is shown as signed Challenge Bonus.",
+      "why": "WB_MainGame_DrinkDeckBonus only formats outputs; it never multiplies OutSumAlcohol or OutSpecialDrinkCount itself except *5 in display; multiplier texts confirmed.",
+      "evidence": "WB_MainGame_DrinkDeckBonus @60/@881-@2825; main_game_rule HardModifiers/drink patterns.",
+      "verify_by": "Native CalcDrinkDeckBonus; or capture UI values for controlled played-drink combos in runtime."
+    },
+    {
+      "id": "H9",
+      "topic": "Overkill definition and reward",
+      "hypothesis": "Overkill occurs when a drink pushes alcohol above Max Intoxication by more than +10 (per SYS_01RUL_14_01); it is checked by BCS_ChobiCondition_FamOverkill (Fam side) and displayed via ShowOverkillBonus('Overkill Bonus') on battle win; overkill reward coins likely depend on OverkillCoinPerAlcohol and margin (un-serialized).",
+      "why": "Rule text says Overkill = exceeding Max Intoxication by +10, non-Overkill resets Fam to Max-6; rule declares OverkillAlcoholMargin and OverkillCoinPerAlcohol; CS_Battle_Win/EVENT scripts show/hide OverkillBonus around FamOverkill condition.",
+      "evidence": "DA_LocalizeTextData_FamRule SYS_01RUL_14_01; main_game_rule declared props; event_scripts_decoded CS_Battle_Win.",
+      "verify_by": "Native BCS_OverkillBonusWidget + condition_FamOverkill + CalcVictoryCoinReward; runtime screenshot/read of Overkill Bonus number."
+    },
+    {
+      "id": "H10",
+      "topic": "Lose/draw coin handling",
+      "hypothesis": "CS_Battle_Lose starts search mode and gives no direct coin award (no AddCoin call); CS_Battle_Draw (BustBoth) still calls AddCoinBattleWin_C + HideCoinUI_C then RestartMainGame, so draw probably uses the same win coin command or a reduced/zero native award. BustPlayer with LP>0 after WaitDelay(2) uses RandomBool coin flip to pick a path (exact true/false consequences unresolved).",
+      "why": "Decoded event scripts + GA_MainGameState_BustPlayer bytecode.",
+      "evidence": "event_scripts_decoded.json CS_Battle_Lose/Draw/Win; GA_MainGameState_BustPlayer @3285-@3921; state_machine T20-T28.",
+      "verify_by": "Decode BP_ChobiCommand_AddCoinBattleWin_C graph or runtime test with draw."
+    }
+  ],
+  "unresolved": {
+    "native_methods_without_bytecode": {
+      "BCS_PlayerProgressSubsystem": [
+        "StartNewGameWithDifficulty",
+        "PrepareNormalContinueFromTitle",
+        "StartChallengeFromTitle",
+        "GetLP",
+        "AddCoin",
+        "MarkFamWon",
+        "GetRunAlcoholConsumed",
+        "AddBattleXP",
+        "GetLevelUpParamDiff",
+        "SetCurrentRoundIndex",
+        "AchieveEnding",
+        "GetCoin",
+        "GetPlayerLevel",
+        "GetTotalXP",
+        "GetMaxPlayerLevel",
+        "GetDifficulty",
+        "GetCumulativeXPTable",
+        "GetLevelParams",
+        "ResetProgressForNewGame",
+        "AsyncSaveData",
+        "DoesSaveDataExist",
+        "DeleteSaveData"
+      ],
+      "BCS_MainGameSubsystem": [
+        "CalcVictoryCoinReward",
+        "CalcDrinkDeckBonus",
+        "AddGlassToBoard",
+        "UpdateRerollCost",
+        "ApplyBattleStartBonus (via event command)",
+        "GetAlcoholUpdateEffectDuration (rule getter)"
+      ],
+      "BCS_GrowthScreenWidget": [
+        "SetupChallengeGameOver",
+        "GetRetryOpenLevelOptions",
+        "ResolveRetryButtonText",
+        "IsLevelUpOnly",
+        "NotifyGrowthFinished"
+      ],
+      "BCS_DifficultySelectDialog": [
+        "GetSelectedDifficulty",
+        "Preview computation (how BCS_DifficultyPreview fields are filled)"
+      ],
+      "BCS_OverkillBonusWidget": [
+        "entire visual behaviour (SlideInDuration, SlideInOffsetX, FadeOutDuration, BonusText, TextColor) — class has 0 probed functions and no widget tree"
+      ],
+      "BCS_CoinFlipAssetLibrary": [
+        "GetCoinFlipFlipbook",
+        "GetCoinFlipResultTexture",
+        "ReleaseCoinFlipAssets (plus native BCS_CoinFlipAssetSettings mapping)"
+      ],
+      "generic_or_unmapped_bp_commands": [
+        "BP_ChobiCommand_AddCoinBattleWin_C",
+        "BP_ChobiCommand_HideCoinUI_C"
+      ]
+    },
+    "unserialized_asset_values": {
+      "BCS_MainGameRuleDataAsset": [
+        "AutoSaveToastZOrder",
+        "TrickCancelButtonZOrder",
+        "InitialCoins",
+        "ChallengeInitialCoins",
+        "MaxCoins",
+        "HandDiscardCoinPerCard",
+        "OverkillAlcoholMargin",
+        "OverkillCoinPerAlcohol",
+        "MaxAlcoholMax",
+        "InitialCurrentSkillItemCount",
+        "FinalLevelClearedScript",
+        "MaxPlayerLevelOverride",
+        "SpecialDrinkRatePerKind",
+        "WeakSpecialDrinkWeight",
+        "StrongSpecialDrinkWeight",
+        "BaseDrinkMinRate",
+        "AlcoholUpdateEffectDuration",
+        "FamRuleGaugeMax",
+        "AlcoholUpdateEffectChangeAmountRange",
+        "RabbitAppearChance",
+        "RabbitRules",
+        "CoinRabbitSpots",
+        "CoinRabbitChance",
+        "ChallengeUnlockEndingID",
+        "TripDeathChance",
+        "TripDeathChanceAfterAchieved",
+        "TripDeathEndingID",
+        "FamRoomRetreatTrick",
+        "FamRoomRetreatMinGameLevel",
+        "OneNightEndingCount"
+      ],
+      "BCS_DifficultyModifiers_HardModifiers": [
+        "FamSkillWeightMultipliers",
+        "SpecialDrinkRateMultiplier",
+        "DrinkRerollCostMultiplier",
+        "FamRuleChangeCostMultiplier",
+        "TrickUseCoinCostMultiplier",
+        "SoulCostMultiplier",
+        "XPMultiplier"
+      ],
+      "BCS_GameLevelDataAsset": [
+        "VictoryCoinMultiplier (missing in all 5 levels)",
+        "ChallengeSkipOptions (all 5)",
+        "SoulDropCount (all 5)",
+        "UniqueSoulDrawRate (all 5)",
+        "SoulSpotCandidates (all 5)",
+        "RandomFamSkillPairCostPercent (all 5)",
+        "per-level optional fields (LevelIndex/RerollCostBase/SearchFamTexture/LevelLook/FamSkillComboBaseChance/FamSkillCombos/KeyItemsLostOnLevelStart/KeyItemsReturnedOnWin) — see confirmed.game_levels for exact per-level serialized keys"
+      ]
+    },
+    "open_questions": [
+      "Exact formula of CalcVictoryCoinReward and CalcDrinkDeckBonus.",
+      "Exact effect of HardModifiers.XPMultiplier and whether Hard XP uses XPToThisLevelHard plus multiplier.",
+      "How LP=0 rows map to actual starting lives and max LP.",
+      "Whether BCS_LevelParams display rows show already-applied bonuses or base stats.",
+      "What ShowOverkillBonus computes/displays (BonusText/SlideIn/FadeOut come from native widget).",
+      "How BP_ChobiCommand_AddCoinBattleWin_C obtains/invokes the coin reward (likely calls CalcVictoryCoinReward + AddCoin, but not verified).",
+      "What happens on both sides of the BustPlayer RandomBool coin flip (LP>0 branch).",
+      "Whether SaveGame Difficulty is saved/reloaded correctly given save_schema.json scan discrepancy (property confirmed in b20_token_evidence; not listed in save_schema scan)."
+    ]
+  },
+  "next_extraction_steps": [
+    {
+      "step": 1,
+      "target": "BCS_PlayerProgressSubsystem native bodies",
+      "how": "Disassemble/decompile GameplaySubsystem methods in the original Windows binaries (Bacchus-Win64-Shipping.exe / GameplaySubsystem module) with the fleet's REA/binary tooling; or run the original build under a debugger with symbols if present. Priority: GetCumulativeXPTable, GetMaxPlayerLevel, GetLevelParams, GetLevelUpParamDiff, AddBattleXP, GetRunAlcoholConsumed, GetLP, AddCoin, ResetProgressForNewGame, StartNewGameWithDifficulty.",
+      "unblocks": [
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5",
+        "H7"
+      ]
+    },
+    {
+      "step": 2,
+      "target": "BCS_MainGameSubsystem native CalcVictoryCoinReward and CalcDrinkDeckBonus",
+      "how": "Decompile the same module or trace live via Frida/UE console hooks; dump inputs/outputs for controlled values. For CalcDrinkDeckBonus record OutSumAlcohol, OutSpecialDrinkCount, OutSameAlcoholCount, OutBonusResult over combinations (3 weak, 3 strong, 2+1, special drinks).",
+      "unblocks": [
+        "H7",
+        "H8"
+      ]
+    },
+    {
+      "step": 3,
+      "target": "BP_ChobiCommand_AddCoinBattleWin_C / BP_ChobiCommand_HideCoinUI_C",
+      "how": "Extract their Ubergraph bytecode using the same state-probe pattern (they are Blueprint-generated classes not yet decoded; event_command_handlers lists them as generic_unknown). Confirm whether AddCoinBattleWin_C calls CalcVictoryCoinReward/AddCoin and how draw differs.",
+      "unblocks": [
+        "H10"
+      ]
+    },
+    {
+      "step": 4,
+      "target": "BCS_OverkillBonusWidget native behaviour + BCS_ChobiCondition_FamOverkill",
+      "how": "Decompile widget native methods to get SlideIn/FadeOut timings and BonusText formatting; decompile condition handler to confirm +10 margin and relation to OverkillAlcoholMargin.",
+      "unblocks": [
+        "H9"
+      ]
+    },
+    {
+      "step": 5,
+      "target": "BCS_DifficultyModifiers / MainGameRule CDO defaults",
+      "how": "Locate the DataAsset constructor / blueprint defaults in the original executable or cooked CDO exports to recover un-serialized defaults (InitialCoins, OverkillAlcoholMargin, VictoryCoinMultiplier etc.). Reflection CDO dump via a live instance or binary string/xref analysis.",
+      "unblocks": [
+        "H6",
+        "H7",
+        "H9"
+      ]
+    },
+    {
+      "step": 6,
+      "target": "Runtime validation harness",
+      "how": "Run the original build (or a captured trace) through: fresh Normal run, fresh Hard run, level-up, bartender bust, player bust LP>0/==0, draw, each ending. Record SaveGame values (Coins, TotalXP, PlayerLevel, RunAlcoholConsumed, LP) before/after and the Growth screen rows + coin animation.",
+      "unblocks": [
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5",
+        "H10"
+      ]
+    },
+    {
+      "step": 7,
+      "target": "Audio/text verification in runtime",
+      "how": "Confirm exact SE asset/timing for gauge Start Update, loop and stop; runtime-check WB_Coin.End PingPong/2.0 In animation and unused Out_INST; confirm OverkillBonus sound (none currently identified in event command) and board count-up Index range (1..N vs 0..N).",
+      "unblocks": "UI/audio fidelity"
+    }
+  ],
+  "verification_counts": {
+    "evidence_sources": 36,
+    "player_level_rows": 20,
+    "game_levels": 5,
+    "trick_rows": 10,
+    "ending_entries": 11,
+    "relevant_command_instances": 67,
+    "hypotheses": 10,
+    "next_extraction_steps": 7
+  }
+}
