@@ -124,8 +124,15 @@ class P95VerifyAgent21Tests(unittest.TestCase):
             new_obj = {"status": "PASS", "exit_code": 0, "release_tag": "ps4-fake-pkg-v2.1",
                        "packaged_elf_sha256": "b" * 64}
             new_docs = [("live_release_v2.1.json", new_obj, json.dumps(new_obj))]
+            # Evidence alone must not close B01 while release components stay BLOCKED.
+            r_unbacked = self.tool.evaluate_release_artifacts(tmp, tmp, new_docs,
+                                                              {"components": [{"id": "release_artifacts", "status": "BLOCKED"},
+                                                                              {"id": "p30_release", "status": "BLOCKED"}]})
+            self.assertFalse(r_unbacked["closed"])
+            self.assertIn("release_artifacts=BLOCKED", r_unbacked["reason"])
             r_new = self.tool.evaluate_release_artifacts(tmp, tmp, new_docs,
-                                                         {"components": [{"id": "release_artifacts", "status": "PASS"}]})
+                                                         {"components": [{"id": "release_artifacts", "status": "PASS"},
+                                                                         {"id": "p30_release", "status": "PASS"}]})
             self.assertTrue(r_new["closed"])
             # A failing v2.1 verification must not close the blocker.
             bad = dict(new_obj, status="FAIL", ok=False, errors=["hash mismatch"])
@@ -347,6 +354,36 @@ class P95VerifyAgent21Tests(unittest.TestCase):
         self.assertFalse(any("bytes" in k or "sha" in k or "synthetic" in k for k, _ in counts), counts)
         # zero originals never yields a positive count
         self.assertEqual(self.tool.extract_original_counts({"original_count": 0, "originals": []}), [])
+
+    def test_candidate_freshness_reports_mismatch_and_stale_evidence(self):
+        tmp = Path(tempfile.mkdtemp(prefix="p95_test_"))
+        try:
+            ev = tmp / "ev"
+            ev.mkdir()
+            vp = tmp / "final_verdict.json"
+            vp.write_text(json.dumps({"tree": {"head": "a" * 40}, "verdict": {"status": "BLOCKED"}}), encoding="utf-8")
+            (ev / "components.json").write_text(json.dumps({"components": [
+                {"id": "host_build_tests", "status": "PASS", "details": {"ctest_total": 144}}]}), encoding="utf-8")
+            (ev / "evidence_manifest.json").write_text("{}", encoding="utf-8")
+            (ev / "host_build_ctest.json").write_text(json.dumps({
+                "generated_utc": "2026-12-30T15:31:58Z",
+                "clean_build": {"build_steps": 467},
+                "ctest_final": {"tests_total": 144},
+                "host_build_note": "interim note"}), encoding="utf-8")
+            fr = self.tool.candidate_freshness(tmp, {"head": "b" * 40}, {"tree": {"head": "a" * 40}},
+                                               ev, vp, {"components": [{"id": "host_build_tests",
+                                                                        "details": {"ctest_total": 144}}]})
+            self.assertFalse(fr["head_matches_verdict_tree"])
+            self.assertEqual(fr["verdict_tree_head"], "a" * 40)
+            self.assertFalse(fr["evidence_reused_from_pinned_p85_bundle"])
+            self.assertEqual(fr["evidence_manual_ctest_total_fields"], [144, 144])
+            self.assertEqual(fr["evidence_build_steps"], 467)
+            self.assertEqual(fr["evidence_host_build_note"], "interim note")
+            fr2 = self.tool.candidate_freshness(tmp, {"head": "a" * 40}, {"tree": {"head": "a" * 40}},
+                                                ev, vp, {"components": []})
+            self.assertTrue(fr2["head_matches_verdict_tree"])
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
 
 
 if __name__ == "__main__":

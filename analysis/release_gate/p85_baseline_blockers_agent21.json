@@ -1,0 +1,116 @@
+{
+ "schema": "dgps4.p95.p85-baseline-blockers.v1",
+ "source": "origin/agent-2/p85:analysis/release_gate/final_verdict.json",
+ "source_sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304",
+ "source_bytes": 25856,
+ "p85_tree_head": "df88f5dd0d5d06f03e421d0278679261cf76d727",
+ "p85_verdict_status": "BLOCKED",
+ "p85_exit_code": 2,
+ "blockers": [
+  {
+   "id": "B01",
+   "component": "release_artifacts",
+   "p85_blocker": "published PKG v2 embeds p21 GNM-ON ELF 796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c (4,212,768 B) with zero p29 device-marker emitters and no p28 runtime: v2.1 repack required",
+   "slice": "p93+p92",
+   "closure_requirement": "published PKG v2.1+ release with final p29+p28 runtime ELF"
+  },
+  {
+   "id": "B02",
+   "component": "release_artifacts",
+   "p85_blocker": "0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+   "slice": "console-hardware",
+   "closure_requirement": "0/12 console hardware sign-off gates PASS"
+  },
+  {
+   "id": "B03",
+   "component": "parity_original",
+   "p85_blocker": "0 original golden traces / 0 real original-vs-port screenshot pairs; only synthetic fixtures pass",
+   "slice": "p89+p88",
+   "closure_requirement": "original golden traces + real original-vs-port screenshot pairs"
+  },
+  {
+   "id": "B04",
+   "component": "parity_original",
+   "p85_blocker": "p14 parity tool not merged into candidate tree; original game cache not present on this host",
+   "slice": "p89",
+   "closure_requirement": "p14 parity harness merged + original goldens executed"
+  },
+  {
+   "id": "B05",
+   "component": "no_placeholder",
+   "p85_blocker": "44 blocker + 41 warning wave-5 placeholder/stub findings remain (85 total, 10/10 rules triggered)",
+   "slice": "p90",
+   "closure_requirement": "strict wave-5 no-placeholder gate 0 findings"
+  },
+  {
+   "id": "B06",
+   "component": "p28_runtime",
+   "p85_blocker": "origin/agent-13/p28 @ 20ad5406c6 is WIP with no reports/tasks/p28.md",
+   "slice": "p28",
+   "closure_requirement": "reports/tasks/p28.md delivered"
+  },
+  {
+   "id": "B07",
+   "component": "p28_runtime",
+   "p85_blocker": "ps4_entry.cpp on owner branch does not wire RuntimeEngine / real-flow host driver; entry audit remains 2/10 source (boot/gameplay/ui/story_event real-flow symbols missing)",
+   "slice": "p91+p92",
+   "closure_requirement": "ps4_entry real-field RuntimeEngine flow + strict entry audit"
+  },
+  {
+   "id": "B08",
+   "component": "p28_runtime",
+   "p85_blocker": "p28 recovered runtime modules (RuntimeStateTelemetry, bcs_runtime, scene3d, bcs_save) are on owner branch only and absent from the p85 candidate tree",
+   "slice": "p28",
+   "closure_requirement": "p28 recovered runtime modules integrated"
+  },
+  {
+   "id": "B09",
+   "component": "p28_runtime",
+   "p85_blocker": "no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test exists only on agent-9/help-p28 and is not integrated",
+   "slice": "p28+p91",
+   "closure_requirement": "runtime_engine + runtime_entry_v2.md + host real-flow test"
+  },
+  {
+   "id": "B10",
+   "component": "p30_release",
+   "p85_blocker": "v2.1 repack with final p29+p28 runtime required (published PKG embeds p21 ELF 796913c1)",
+   "slice": "p93",
+   "closure_requirement": "PKG v2.1 repack with final runtime"
+  },
+  {
+   "id": "B11",
+   "component": "p30_release",
+   "p85_blocker": "agent-4/p30 @75e5882 unmerged into main 4d32e97",
+   "slice": "p30+p93",
+   "closure_requirement": "p30 branch merged into candidate"
+  },
+  {
+   "id": "B12",
+   "component": "docs_claims",
+   "p85_blocker": "0/12 console gates PASS; 12 PENDING with no PS4 hardware evidence",
+   "slice": "console-hardware",
+   "closure_requirement": "0/12 console gates PASS (docs truth)"
+  },
+  {
+   "id": "B13",
+   "component": "docs_claims",
+   "p85_blocker": "canonical docs/register reconciliation is branch-local; origin/main 4d32e97 (b4cdd43c + 2 fleet doc commits) retains stale wave-4 claims",
+   "slice": "p94",
+   "closure_requirement": "canonical docs/register reconciliation in candidate"
+  },
+  {
+   "id": "B14",
+   "component": "docs_claims",
+   "p85_blocker": "66-items dispositions: 37 partially addressed, 7 still open, 9 resolved on branch only, 6 hardware pending",
+   "slice": "p94",
+   "closure_requirement": "66-item disposition reconciliation"
+  },
+  {
+   "id": "B15",
+   "component": "docs_claims",
+   "p85_blocker": "wave-5 parity vs original and no-placeholder criteria unmet",
+   "slice": "p89+p90",
+   "closure_requirement": "wave-5 parity and no-placeholder criteria met"
+  }
+ ]
+}

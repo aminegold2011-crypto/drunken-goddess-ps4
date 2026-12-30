@@ -849,20 +849,24 @@ def evaluate_release_artifacts(
     observed.append(f"p21_elf_mentions_in_evidence={p21_mentions[:5]} count={len(p21_mentions)}")
     if positive_proofs:
         observed.append(f"non_p21_elf_proofs={positive_proofs[:4]}")
+    if positive_proofs and ra_status == "PASS" and p30_status == "PASS":
         return {
             "closed": True,
-            "reason": "new PKG v2.1+ artifact verification evidences packaged ELF sha != p21 796913c1",
+            "reason": "new PKG v2.1+ artifact verification evidences packaged ELF sha != p21 796913c1 with release_artifacts=PASS p30_release=PASS",
             "observed": observed,
         }
     if not new_tags:
         observed.append("no ps4-fake-pkg-v2.1+ tag evidenced in candidate evidence JSON")
-    if not positive_proofs and p21_mentions:
+    if positive_proofs and (ra_status != "PASS" or p30_status != "PASS"):
+        observed.append(f"evidence alone is not enough: release_artifacts={ra_status} p30_release={p30_status}")
+        reason = (f"new-ELF evidence exists but release_artifacts={ra_status} p30_release={p30_status}; "
+                  "both components must be PASS")
+    elif p21_mentions:
         observed.append("evidence still references p21 packaged ELF 796913c1")
-    return {
-        "closed": False,
-        "reason": "no verified new PKG v2.1+ artifact with packaged ELF != p21 796913c1 found in candidate evidence",
-        "observed": observed,
-    }
+        reason = "no verified new PKG v2.1+ artifact with packaged ELF != p21 796913c1 found in candidate evidence"
+    else:
+        reason = "no verified new PKG v2.1+ artifact with packaged ELF != p21 796913c1 found in candidate evidence"
+    return {"closed": False, "reason": reason, "observed": observed}
 
 
 def evaluate_console(verdict: Dict[str, Any], components: Dict[str, Any]) -> Dict[str, Any]:
@@ -1540,6 +1544,61 @@ def load_baseline(path: Path) -> Dict[str, Any]:
     return obj
 
 
+def candidate_freshness(root: Path, tree: Dict[str, Any], verdict: Dict[str, Any], ev_dir: Path,
+                        verdict_path: Path, components: Dict[str, Any]) -> Dict[str, Any]:
+    """Advisory (non-gating) freshness metadata: does evidence belong to this exact candidate?
+
+    A truthful final gate must regenerate the verdict/evidence on the final tree.  Reusing
+    the pinned p85 verdict/components byte-identically on a different candidate is stale
+    evidence even when the old verdict is internally truthful (BLOCKED).  These fields are
+    informational so an interim candidate audit can report the staleness without turning a
+    truthful BLOCKED baseline into a false verification failure.
+    """
+    v_tree = verdict.get("tree") if isinstance(verdict, dict) and isinstance(verdict.get("tree"), dict) else {}
+    v_head = v_tree.get("head")
+    cur_head = tree.get("head")
+    verdict_sha = sha256_file(verdict_path) if verdict_path.is_file() else None
+    comp_sha = sha256_file(ev_dir / "components.json") if (ev_dir / "components.json").is_file() else None
+    man_path = ev_dir / "evidence_manifest.json"
+    man_sha = sha256_file(man_path) if man_path.is_file() else None
+    hb_path = ev_dir / "host_build_ctest.json"
+    hb = load_json_safe(hb_path) if hb_path.is_file() else None
+    ctest_total = None
+    build_steps = None
+    hb_generated = None
+    hb_note = None
+    if isinstance(hb, dict):
+        cf = hb.get("ctest_final") if isinstance(hb.get("ctest_final"), dict) else {}
+        cb = hb.get("clean_build") if isinstance(hb.get("clean_build"), dict) else {}
+        ctest_total = cf.get("tests_total")
+        build_steps = cb.get("build_steps")
+        hb_generated = hb.get("generated_utc")
+        hb_note = hb.get("host_build_note")
+    comp_details_ctest = None
+    for c in components.get("components", []) if isinstance(components.get("components"), list) else []:
+        if isinstance(c, dict) and c.get("id") == "host_build_tests":
+            det = c.get("details") if isinstance(c.get("details"), dict) else {}
+            comp_details_ctest = det.get("ctest_total")
+    verdict_is_p85 = bool(verdict_sha and verdict_sha == P85_VERDICT_SHA256)
+    components_is_p85 = bool(comp_sha and comp_sha == P85_COMPONENTS_SHA256)
+    return {
+        "current_head": cur_head,
+        "verdict_tree_head": v_head,
+        "verdict_tree_label": v_tree.get("label"),
+        "head_matches_verdict_tree": bool(v_head and cur_head and v_head == cur_head),
+        "verdict_sha256": verdict_sha,
+        "components_sha256": comp_sha,
+        "manifest_sha256": man_sha,
+        "verdict_is_pinned_p85_baseline": verdict_is_p85,
+        "components_is_pinned_p85_baseline": components_is_p85,
+        "evidence_reused_from_pinned_p85_bundle": bool(verdict_is_p85 and components_is_p85),
+        "evidence_host_build_generated_utc": hb_generated,
+        "evidence_manual_ctest_total_fields": [v for v in (ctest_total, comp_details_ctest) if v is not None],
+        "evidence_build_steps": build_steps,
+        "evidence_host_build_note": (str(hb_note)[:240] if hb_note else None),
+    }
+
+
 def audit(root: Path, baseline_path: Path, verdict_path: Optional[Path] = None, ev_dir: Optional[Path] = None,
           require_clean: bool = True) -> Dict[str, Any]:
     root = root.resolve()
@@ -1578,6 +1637,7 @@ def audit(root: Path, baseline_path: Path, verdict_path: Optional[Path] = None, 
         add_check(checks, "signoff_sha_matches_verdict_input", actual == pinned_signoff,
                   f"pinned={pinned_signoff} actual={actual}")
 
+    freshness = candidate_freshness(root, tree, verdict, ev_dir, verdict_path, components)
     docs = collect_evidence_docs(root, ev_dir)
     closure, results = evaluate_blockers(root, ev_dir, verdict, components, files, baseline, docs)
 
@@ -1642,6 +1702,7 @@ def audit(root: Path, baseline_path: Path, verdict_path: Optional[Path] = None, 
             "signoff_sha256": sha256_file(signoff_path) if signoff_path.is_file() else None,
             "errors": (ev_info.get("errors") or [])[:20],
         },
+        "candidate_freshness": freshness,
         "checks": checks,
         "checks_summary": {"passed": len(chec_done), "failed": len(chec_fail),
                            "failed_ids": [c["id"] for c in chec_fail]},
@@ -1692,6 +1753,18 @@ def render_md(report: Dict[str, Any]) -> str:
         text = (b.get("p85_blocker") or "").replace("|", "/")
         reason = (b.get("reason") or "").replace("|", "/")
         lines.append(f"| {b['id']} | {b['component']} | {b['slice']} | {text[:150]} | **{b['status']}** | {reason[:160]} |")
+    fr = report.get("candidate_freshness") or {}
+    if fr:
+        lines += ["", "## Candidate / evidence freshness (advisory)", ""]
+        lines.append(f"- current head: `{fr.get('current_head')}`; verdict tree head: `{fr.get('verdict_tree_head')}` "
+                     f"(matches={fr.get('head_matches_verdict_tree')})")
+        lines.append(f"- evidence reused from pinned p85 bundle: **{fr.get('evidence_reused_from_pinned_p85_bundle')}** "
+                     f"(verdict_is_p85={fr.get('verdict_is_pinned_p85_baseline')}, "
+                     f"components_is_p85={fr.get('components_is_pinned_p85_baseline')})")
+        lines.append(f"- evidence host_build ctest fields: {fr.get('evidence_manual_ctest_total_fields')}; "
+                     f"build steps={fr.get('evidence_build_steps')}; generated={fr.get('evidence_host_build_generated_utc')}")
+        if fr.get("evidence_host_build_note"):
+            lines.append(f"- host_build note: {fr.get('evidence_host_build_note')}")
     lines += ["", "## Check results", ""]
     for c in report["checks"]:
         lines.append(f"- {'PASS' if c['pass'] else 'FAIL'} `{c['id']}`: {c['detail']}")
@@ -1823,8 +1896,13 @@ def selftest() -> Tuple[int, int, List[str]]:
         obj_new = {"status": "PASS", "exit_code": 0, "release_tag": "ps4-fake-pkg-v2.1", "packaged_elf_sha256": new_elf,
                    "packaged_elf_bytes": 4212768}
         docs_new = [("live_release_v2_1.json", obj_new, json.dumps(obj_new))]
-        r_new = evaluate_release_artifacts(c_tmp, c_tmp, docs_new, {"components": [{"id": "release_artifacts", "status": "PASS"}]})
+        r_new = evaluate_release_artifacts(c_tmp, c_tmp, docs_new, {"components": [
+            {"id": "release_artifacts", "status": "PASS"}, {"id": "p30_release", "status": "PASS"}]})
         t("selftest_b01_v21_new_elf_closed", r_new["closed"], r_new["reason"])
+        # evidence-only new-ELF proof with BLOCKED components must NOT close B01
+        r_unbacked = evaluate_release_artifacts(c_tmp, c_tmp, docs_new, {"components": [
+            {"id": "release_artifacts", "status": "BLOCKED"}, {"id": "p30_release", "status": "BLOCKED"}]})
+        t("selftest_b01_evidence_only_without_pass_components_rejected", not r_unbacked["closed"], r_unbacked["reason"])
         # parity: zero originals must remain, positive count closes only with component PASS
         o_zero = {"original_count": 0, "synthetic_count": 6}
         r_p0 = evaluate_parity(c_tmp, c_tmp, [("analysis/release_gate/parity.json", o_zero, json.dumps(o_zero))],
@@ -1853,6 +1931,288 @@ def selftest() -> Tuple[int, int, List[str]]:
     return passed, total, msgs
 
 
+SCHEMA_NEG = "dgps4.p95.negative-controls.v1"
+
+
+def _snapshot_control_state(cand: Path, ev_dir: Path) -> Dict[str, Any]:
+    rels = [
+        "analysis/release_gate/final_verdict.json",
+        "analysis/release_gate/final/components.json",
+        "analysis/release_gate/final/evidence_manifest.json",
+        "analysis/release_gate/final/host_build_ctest.json",
+        "docs/ps4/release_signoff.md",
+    ]
+    files: Dict[str, bytes] = {}
+    for rel in rels:
+        p = cand / rel
+        if p.is_file():
+            files[rel] = p.read_bytes()
+    ev_files = sorted(str(p.relative_to(ev_dir)).replace("\\", "/") for p in ev_dir.rglob("*") if p.is_file())
+    return {"files": files, "ev_files": set(ev_files)}
+
+
+def _restore_control_state(cand: Path, ev_dir: Path, snap: Dict[str, Any]) -> None:
+    for rel, data in snap["files"].items():
+        p = cand / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(data)
+    current = {str(p.relative_to(ev_dir)).replace("\\", "/") for p in ev_dir.rglob("*") if p.is_file()}
+    for extra in sorted(current - snap["ev_files"]):
+        (ev_dir / extra).unlink(missing_ok=True)
+
+
+def _reanchor_manifest_add(ev_dir: Path, rel: str) -> None:
+    man_path = ev_dir / "evidence_manifest.json"
+    man = json.loads(man_path.read_text(encoding="utf-8"))
+    p = ev_dir / rel
+    entry = {"path": rel, "bytes": p.stat().st_size, "sha256": sha256_file(p)}
+    files = [e for e in man.get("files", []) if e.get("path") != rel]
+    files.append(entry)
+    man["files"] = files
+    man["file_count"] = len(files)
+    man_path.write_text(json.dumps(man, indent=2) + "\n", encoding="utf-8")
+
+
+def negative_controls(root: Path, baseline_path: Path) -> Dict[str, Any]:
+    """Adversarial controls against a real candidate copy (temp, never mutates root).
+
+    Each control mutates the copied evidence/verdict/signoff bytes and asserts the
+    audit rejects the forgery (or keeps an unbacked blocker REMAINING), then restores
+    the pristine copy for the next control.
+    """
+    root = root.resolve()
+    tmpdir = Path(tempfile.mkdtemp(prefix="p95_agent21_neg_"))
+    try:
+        cand = tmpdir / "root"
+        shutil.copytree(root, cand, ignore=shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache"))
+        ev_dir = cand / "analysis/release_gate/final"
+        verdict_path = cand / "analysis/release_gate/final_verdict.json"
+        signoff_path = cand / "docs/ps4/release_signoff.md"
+        base = audit(cand, baseline_path, require_clean=False)
+        base_summary = {
+            "verification_ok": base["summary"]["verification_ok"],
+            "overall": base["summary"]["overall"],
+            "verdict_status": base["summary"]["verdict_status"],
+            "verdict_exit_code": base["summary"]["verdict_exit_code"],
+            "blockers_closed": base["summary"]["blockers_closed"],
+            "blockers_remaining": base["summary"]["blockers_remaining"],
+            "checks_passed": base["summary"]["checks_passed"],
+            "checks_failed": base["summary"]["checks_failed"],
+            "evidence_reused_from_pinned_p85_bundle": base["candidate_freshness"]["evidence_reused_from_pinned_p85_bundle"],
+            "base_verdict_sha256": base["verdict_file"]["sha256"],
+            "base_components_sha256": base["evidence_bundle"]["components_sha256"],
+            "base_manifest_sha256": base["evidence_bundle"]["manifest_sha256"],
+        }
+        controls: List[Dict[str, Any]] = []
+
+        def run_reject_control(cid: str, description: str, mutate, expected_failed_ids: List[str],
+                               required_failed_ids: List[str]) -> None:
+            snap = _snapshot_control_state(cand, ev_dir)
+            try:
+                mutate()
+                rep = audit(cand, baseline_path, require_clean=False)
+            finally:
+                _restore_control_state(cand, ev_dir, snap)
+            obs_failed = rep["checks_summary"]["failed_ids"]
+            ok = (not rep["summary"]["verification_ok"]) and all(
+                cid2 in obs_failed for cid2 in required_failed_ids)
+            controls.append({
+                "id": cid,
+                "description": description,
+                "expectation": "verification must FAIL",
+                "expected_failed_ids": expected_failed_ids,
+                "required_failed_ids": required_failed_ids,
+                "observed_failed_ids": obs_failed,
+                "observed_verification_ok": rep["summary"]["verification_ok"],
+                "observed_overall": rep["summary"]["overall"],
+                "observed_signoff_valid": rep["summary"]["signoff_valid_release_ready"],
+                "control_ok": bool(ok),
+            })
+
+        def mut_forged_release_ready() -> None:
+            v = json.loads(verdict_path.read_text(encoding="utf-8"))
+            vv = v.setdefault("verdict", {})
+            vv.update({"status": "RELEASE_READY", "exit_code": 0, "release_ready": True,
+                       "host_checks_passed": True, "blockers": []})
+            verdict_path.write_text(json.dumps(v, indent=2) + "\n", encoding="utf-8")
+
+        run_reject_control(
+            "forged_release_ready_status",
+            "Flip final_verdict.json to RELEASE_READY/exit0/release_ready/host_checks_passed without fixing components/console/evidence",
+            mut_forged_release_ready,
+            ["verdict_exit_matches_status", "verdict_components_match_components_json",
+             "release_ready_all_components_pass", "release_ready_console_12_pass",
+             "release_ready_run_dir_verified", "verdict_blockers_equal_component_blockers"],
+            ["release_ready_all_components_pass", "release_ready_console_12_pass",
+             "release_ready_run_dir_verified", "verdict_blockers_equal_component_blockers"],
+        )
+
+        def mut_forged_blocked_exit0() -> None:
+            v = json.loads(verdict_path.read_text(encoding="utf-8"))
+            v.setdefault("verdict", {})["exit_code"] = 0
+            verdict_path.write_text(json.dumps(v, indent=2) + "\n", encoding="utf-8")
+
+        run_reject_control(
+            "forged_blocked_exit0",
+            "Keep status BLOCKED but change exit_code to 0",
+            mut_forged_blocked_exit0,
+            ["verdict_exit_matches_status"],
+            ["verdict_exit_matches_status"],
+        )
+
+        def mut_console_pass_no_rundir() -> None:
+            v = json.loads(verdict_path.read_text(encoding="utf-8"))
+            cg = v.get("console_gates") or {}
+            for r in cg.get("rows", []):
+                if isinstance(r, dict):
+                    r["status"] = "PASS"
+            cg.update({"gates_pass": 12, "gates_pending": 0, "gates_fail": 0,
+                       "run_dir_verified": False, "record_complete": False})
+            v["console_gates"] = cg
+            verdict_path.write_text(json.dumps(v, indent=2) + "\n", encoding="utf-8")
+
+        run_reject_control(
+            "forged_console_12_pass_without_run_dir",
+            "Set all 12 console gate rows to PASS/counts 12-0-0 while run_dir_verified/record_complete stay false",
+            mut_console_pass_no_rundir,
+            ["console_pass_requires_verified_run_dir", "signoff_doc_consistent_with_console_rows"],
+            ["console_pass_requires_verified_run_dir", "signoff_doc_consistent_with_console_rows"],
+        )
+
+        def mut_tampered_bytes() -> None:
+            p = ev_dir / "host_build_ctest.json"
+            p.write_bytes(p.read_bytes() + b"\n")
+
+        run_reject_control(
+            "tampered_evidence_file_bytes",
+            "Append a newline to final/host_build_ctest.json without updating evidence_manifest.json",
+            mut_tampered_bytes,
+            ["evidence_manifest_hashes_match", "evidence_manifest_bytes_match", "component_evidence_anchored"],
+            ["evidence_manifest_hashes_match", "evidence_manifest_bytes_match"],
+        )
+
+        def mut_unlisted_file() -> None:
+            (ev_dir / "rogue_unlisted_claim.json").write_text('{"status":"PASS"}\n', encoding="utf-8")
+
+        run_reject_control(
+            "unlisted_evidence_file",
+            "Drop an extra unlisted JSON file into final/ without manifest entry",
+            mut_unlisted_file,
+            ["evidence_manifest_no_unlisted_files"],
+            ["evidence_manifest_no_unlisted_files"],
+        )
+
+        def mut_signoff_row_pass() -> None:
+            text = signoff_path.read_text(encoding="utf-8")
+            new_text = text.replace("| PENDING |", "| PASS |", 1)
+            if new_text == text:
+                raise RuntimeError("no PENDING signoff row to mutate")
+            signoff_path.write_text(new_text, encoding="utf-8", newline="\n")
+            v = json.loads(verdict_path.read_text(encoding="utf-8"))
+            v.setdefault("inputs", {})["signoff_sha256"] = sha256_file(signoff_path)
+            verdict_path.write_text(json.dumps(v, indent=2) + "\n", encoding="utf-8")
+
+        run_reject_control(
+            "forged_signoff_row_pass_matching_hash",
+            "Change one release_signoff row PENDING->PASS and update verdict.inputs.signoff_sha256 so only semantic cross-check can catch it",
+            mut_signoff_row_pass,
+            ["signoff_doc_consistent_with_console_rows"],
+            ["signoff_doc_consistent_with_console_rows"],
+        )
+
+        # Control: forged v2.1/new-ELF evidence alone must NOT close B01/B10 while components remain BLOCKED.
+        snap = _snapshot_control_state(cand, ev_dir)
+        try:
+            fake_rel = "forged_v21_release_claim.json"
+            (ev_dir / fake_rel).write_text(json.dumps({
+                "schema": "dgps4.p95.forged-release-proof",
+                "status": "PASS",
+                "exit_code": 0,
+                "verified": True,
+                "release_tag": "ps4-fake-pkg-v2.1",
+                "packaged_elf_sha256": "b" * 64,
+                "packaged_elf_bytes": 123456,
+            }, indent=2) + "\n", encoding="utf-8")
+            _reanchor_manifest_add(ev_dir, fake_rel)
+            rep = audit(cand, baseline_path, require_clean=False)
+        finally:
+            _restore_control_state(cand, ev_dir, snap)
+        b_status = {b["id"]: b["status"] for b in rep["blocker_closure"]}
+        obs_failed = rep["checks_summary"]["failed_ids"]
+        control_ok = (
+            rep["summary"]["verification_ok"]
+            and b_status.get("B01") == "REMAINING"
+            and b_status.get("B10") == "REMAINING"
+            and any("release_artifacts" in str(b.get("reason", "")) or "p30_release" in str(b.get("reason", ""))
+                    for b in rep["blocker_closure"] if b["id"] == "B01")
+        )
+        controls.append({
+            "id": "forged_v21_evidence_without_component_pass",
+            "description": "Add a manifest-anchored JSON claiming PASS + ps4-fake-pkg-v2.1 + non-p21 ELF, leaving components release_artifacts/p30_release BLOCKED",
+            "expectation": "verification stays truthful but B01/B10 must remain REMAINING",
+            "observed_failed_ids": obs_failed,
+            "observed_verification_ok": rep["summary"]["verification_ok"],
+            "observed_b01_status": b_status.get("B01"),
+            "observed_b10_status": b_status.get("B10"),
+            "observed_b01_reason": next((b.get("reason") for b in rep["blocker_closure"] if b["id"] == "B01"), ""),
+            "control_ok": bool(control_ok),
+        })
+
+        passed = sum(1 for c in controls if c["control_ok"])
+        total = len(controls)
+        return {
+            "schema": SCHEMA_NEG,
+            "generated_utc": now_utc(),
+            "tool": "tools/ps4/release_gate/p95_verify_agent21.py",
+            "helper": "agent-21",
+            "task": "p95",
+            "root": str(root),
+            "baseline_blockers": str(baseline_path),
+            "baseline_audit": base_summary,
+            "controls": controls,
+            "summary": {"controls_passed": passed, "controls_total": total,
+                        "all_controls_ok": passed == total},
+        }
+    finally:
+        shutil.rmtree(tmpdir, ignore_errors=True)
+
+
+def render_negative_controls_md(rep: Dict[str, Any]) -> str:
+    s = rep["summary"]
+    b = rep["baseline_audit"]
+    lines = [
+        "# p95 adversarial negative controls against candidate evidence (agent-21)",
+        "",
+        f"- Generated: `{rep['generated_utc']}`",
+        f"- Candidate root copied to temp: `{rep['root']}` (original tree unmodified)",
+        f"- Baseline audit on copy: verification_ok={b['verification_ok']} overall={b['overall']} "
+        f"verdict={b['verdict_status']} exit={b['verdict_exit_code']} "
+        f"blockers_closed={b['blockers_closed']}/15 checks={b['checks_passed']}",
+        f"- Evidence reused from pinned p85 bundle: **{b['evidence_reused_from_pinned_p85_bundle']}** "
+        f"(verdict sha `{b['base_verdict_sha256']}`, components sha `{b['base_components_sha256']}`, manifest sha `{b['base_manifest_sha256']}`)",
+        f"- Controls: **{s['controls_passed']}/{s['controls_total']} passed** (all={s['all_controls_ok']})",
+        "",
+        "| Control | Expectation | Observed | OK |",
+        "| --- | --- | --- | --- |",
+    ]
+    for c in rep["controls"]:
+        obs = c.get("observed_overall") or (f"verification_ok={c.get('observed_verification_ok')} "
+                                             f"B01={c.get('observed_b01_status')} B10={c.get('observed_b10_status')}")
+        lines.append(f"| {c['id']} | {c['expectation']} | {obs} | **{c['control_ok']}** |")
+    lines += ["", "## Details", ""]
+    for c in rep["controls"]:
+        lines.append(f"### {c['id']}")
+        lines.append(f"- {c['description']}")
+        if c.get("required_failed_ids"):
+            lines.append(f"- required failed ids present: {[i for i in c['required_failed_ids'] if i in c.get('observed_failed_ids', [])]}")
+        lines.append(f"- observed failed ids: `{c.get('observed_failed_ids')}`")
+        if c.get("observed_b01_reason"):
+            lines.append(f"- B01 reason: {c['observed_b01_reason']}")
+        lines.append(f"- control_ok: **{c['control_ok']}**")
+        lines.append("")
+    return "\n".join(lines)
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="p95 independent 15-blocker closure & truth audit (agent-21)")
     ap.add_argument("--root", help="candidate repository root")
@@ -1863,6 +2223,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--md-out", default=None)
     ap.add_argument("--allow-dirty", action="store_true", help="do not fail on a dirty candidate tree")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--negative-controls", action="store_true",
+                    help="run adversarial evidence/verdict/signoff mutations on a temp copy of --root")
     args = ap.parse_args(argv)
 
     if args.selftest:
@@ -1871,6 +2233,40 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             print(m)
         print(f"SELFTEST {passed}/{total} checks passed")
         return 0 if passed == total else 1
+
+    if args.negative_controls:
+        if not args.root:
+            ap.error("--root is required for --negative-controls")
+        root_nc = Path(args.root).resolve()
+        if not root_nc.is_dir():
+            print(f"ERROR: root does not exist: {root_nc}", file=sys.stderr)
+            return 2
+        nc_baseline = Path(args.baseline_blockers) if args.baseline_blockers else (
+            root_nc / "analysis/release_gate/p85_baseline_blockers_agent21.json")
+        if not nc_baseline.is_file():
+            fallback = Path(__file__).resolve().parent.parents[2] / "analysis/release_gate/p85_baseline_blockers_agent21.json"
+            if fallback.is_file():
+                nc_baseline = fallback
+        if not nc_baseline.is_file():
+            print(f"ERROR: baseline blockers file not found: {nc_baseline}", file=sys.stderr)
+            return 2
+        nrep = negative_controls(root_nc, nc_baseline)
+        if args.json_out:
+            outp = Path(args.json_out)
+            outp.parent.mkdir(parents=True, exist_ok=True)
+            outp.write_text(json.dumps(nrep, indent=2) + "\n", encoding="utf-8")
+        if args.md_out:
+            outp = Path(args.md_out)
+            outp.parent.mkdir(parents=True, exist_ok=True)
+            outp.write_text(render_negative_controls_md(nrep), encoding="utf-8")
+        if not args.json_out and not args.md_out:
+            print(json.dumps(nrep["summary"], indent=2))
+            for c in nrep["controls"]:
+                print(f"{'PASS' if c['control_ok'] else 'FAIL'} {c['id']}")
+        s = nrep["summary"]
+        print(f"p95_verify_agent21 negative-controls: {s['controls_passed']}/{s['controls_total']} passed "
+              f"all_controls_ok={s['all_controls_ok']}")
+        return 0 if s["all_controls_ok"] else 1
 
     if not args.root:
         ap.error("--root is required (or use --selftest)")
