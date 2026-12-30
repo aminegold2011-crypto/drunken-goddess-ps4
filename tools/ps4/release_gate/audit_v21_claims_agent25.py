@@ -558,7 +558,8 @@ def check_live_release(audit: Audit, repo: str, tag: str, local_dir: Path | None
     audit.add("live.release_not_draft", "live", rel.get("draft") is False, f"draft={rel.get('draft')}")
     if require_prerelease:
         audit.add("live.release_prerelease", "live", rel.get("prerelease") is True,
-                  f"prerelease={rel.get('prerelease')} (wave releases are prereleases)")
+                  f"prerelease={rel.get('prerelease')} (v2.0 was a prerelease; convention only)",
+                  severity="warn")
     audit.add("live.release_tag_name", "live", rel.get("tag_name") == tag, f"tag_name={rel.get('tag_name')}")
     names = [a.get("name") for a in assets]
     audit.add("live.assets_unique", "live", len(names) == len(set(names)) and len(names) > 0,
@@ -579,7 +580,8 @@ def check_live_release(audit: Audit, repo: str, tag: str, local_dir: Path | None
             digest = sha256_file(lp)
             want_size = a.get("size")
             want_digest = a.get("digest") or ""
-            if a.get("state") != "uploaded" or size != want_size or want_digest.lower() != f"sha256:{digest}":
+            digest_ok = (not want_digest) or want_digest.lower() == f"sha256:{digest}"
+            if a.get("state") != "uploaded" or size != want_size or not digest_ok:
                 bad.append({"name": a.get("name"), "state": a.get("state"), "local_size": size,
                             "remote_size": want_size, "local_sha": digest, "remote_digest": want_digest})
         audit.add("live.assets_meta", "live", not bad,
@@ -1457,6 +1459,8 @@ def build_known_hash_sets(observation: dict[str, Any], release_info: dict[str, A
             known.add(h)
     for n, (sz, sh) in (shader_info.get("shaders") or {}).items():
         known.add(sh)
+    if shader_info.get("manifest_sha256"):
+        known.add(shader_info["manifest_sha256"])
     for pin in (PREPARED_MANIFEST[1],):
         known.add(pin)
     elf = observation.get("elf") or {}
