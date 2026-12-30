@@ -13,10 +13,15 @@ set(DG_UI_TEST_SOURCES
     test_unicode_coverage.cpp
     test_ui_runtime.cpp
     test_ui_extracted_screen.cpp
+    test_ui_native_overkill_bonus.cpp
     test_ui_screens.cpp
     test_ui_real_renderer.cpp
+    test_ui_real_sprite.cpp
     test_ui_navigation.cpp
+    test_ui_animation.cpp
     test_ui_flow_runtime.cpp
+    test_ui_runtime_content.cpp
+    test_ui_p18_agent43_preconstruct.cpp
 )
 if(DG_UI_D04_AVAILABLE)
     list(APPEND DG_UI_TEST_SOURCES test_d04_render_sink.cpp test_ui2d_scene.cpp)

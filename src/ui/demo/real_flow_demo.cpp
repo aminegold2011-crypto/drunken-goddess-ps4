@@ -162,6 +162,8 @@ void add_stats(RealRenderStats* total, const RealRenderStats& s)
     total->video_brushes += s.video_brushes;
     total->material_brushes += s.material_brushes;
     total->sprite_brushes += s.sprite_brushes;
+    total->sprite_quads += s.sprite_quads;
+    total->unresolved_sprite_brushes += s.unresolved_sprite_brushes;
     total->texture_upload_failures += s.texture_upload_failures;
     total->texture_lookups += s.texture_lookups;
     total->glyph_page_failures += s.glyph_page_failures;
@@ -189,6 +191,7 @@ void print_stats_fields(std::FILE* f, const RealRenderStats& st)
                  "\"default_texts_skipped\": %u, \"focus_outlines\": %u, "
                  "\"placeholders\": %u, \"unresolved\": %u, \"video_brushes\": %u, "
                  "\"material_brushes\": %u, \"sprite_brushes\": %u, "
+                 "\"sprite_quads\": %u, \"unresolved_sprite_brushes\": %u, "
                  "\"upload_failures\": %u, \"texture_lookups\": %u, "
                  "\"glyph_page_failures\": %u, \"glyph_quads_skipped\": %u, "
                  "\"text_missing_glyphs\": %u, \"text_replacement_glyphs\": %u, "
@@ -199,6 +202,7 @@ void print_stats_fields(std::FILE* f, const RealRenderStats& st)
                  st.shadow_glyph_quads, st.text_blocks, st.default_texts_skipped,
                  st.focus_outlines, st.placeholder_quads, st.unresolved_brushes,
                  st.video_brushes, st.material_brushes, st.sprite_brushes,
+                 st.sprite_quads, st.unresolved_sprite_brushes,
                  st.texture_upload_failures, st.texture_lookups, st.glyph_page_failures,
                  st.glyph_quads_skipped, st.text_missing_glyphs, st.text_replacement_glyphs,
                  st.text_missing_boxes, st.transformed_nodes, st.transformed_quads,

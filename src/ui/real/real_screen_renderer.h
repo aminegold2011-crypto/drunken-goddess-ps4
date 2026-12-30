@@ -16,6 +16,7 @@
 
 #include <cstdint>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "ui/real/dg_texture_library.h"
@@ -52,11 +53,19 @@ struct RealRenderStats {
     // textures or drawn as placeholders.
     uint32_t video_brushes = 0;
     // Non-texture brush resources preserved by the layout extractor:
-    // Material/MaterialInstanceConstant effect brushes and PaperSprite sheets.
-    // The texture-only renderer reports them explicitly instead of treating
-    // them as missing Texture2D assets or drawing placeholders.
+    // Material/MaterialInstanceConstant effect brushes are counted (not drawn;
+    // their shader graphs are not part of the converted bundle).
+    // PaperSprite brushes are resolved to their linked Texture2D (the asset
+    // converter registers the underlying texture under the `_Sprite` asset's
+    // stripped name with role `paper_sprite_texture`, see
+    // docs/formats/ui_runtime_bundle.md) and drawn as textured quads:
+    // `sprite_brushes` counts every PaperSprite brush encountered,
+    // `sprite_quads` the ones actually drawn, and
+    // `unresolved_sprite_brushes` the ones with no indexed linked texture.
     uint32_t material_brushes = 0;
     uint32_t sprite_brushes = 0;
+    uint32_t sprite_quads = 0;
+    uint32_t unresolved_sprite_brushes = 0;
     uint32_t texture_upload_failures = 0;
     uint32_t texture_lookups = 0;
     uint32_t glyph_page_failures = 0;
@@ -104,6 +113,17 @@ private:
     TextureId white_ = kInvalidTexture;
     RealRenderStats stats_{};
 };
+
+// Resolves a PaperSprite brush (for example
+// `/Game/.../T_GLASS_A_TYPEA_LOOP_0001_Sprite.T_GLASS_A_TYPEA_LOOP_0001_Sprite`)
+// to the Texture2D it renders: the underlying asset name with the `_Sprite`
+// suffix stripped (`T_GLASS_A_TYPEA_LOOP_0001`), looked up in the UI texture
+// index where the asset converter registered it with role
+// `paper_sprite_texture`. Returns nullptr for non-`_Sprite` resources or when
+// no linked texture is indexed.
+const UiTextureEntry* resolve_sprite_texture(const UiTextureIndex& index,
+                                             std::string_view resource_name,
+                                             std::string_view resource_path);
 
 // Real text measure callback for ScreenRuntime::set_text_measure(): lays out
 // with the prebaked font atlas at design-space pixel size (points * 4/3) and

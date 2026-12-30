@@ -1,0 +1,1379 @@
+{
+  "agent": "agent-17",
+  "artifacts": {
+    "atlas": {
+      "font_atlas_corpus": {
+        "bytes": 36375,
+        "sha256": "b434fd4be75bfebba8e46d2c9720a343b509f9d13294496e5b5494f62f84e28e"
+      },
+      "font_atlas_coverage": {
+        "bytes": 51827,
+        "sha256": "be1c8e82bc13f62fe4b24d144737957aa2ecc756b9d547c41917e9e662be45aa"
+      },
+      "font_atlas_fragment": {
+        "bytes": 32509,
+        "sha256": "6790d7488b66bc095031d5c0ebeacb352ae0d770aaae9a91664694d0da7d9aa8"
+      },
+      "font_atlas_manifest": {
+        "bytes": 4096679,
+        "glyph_records": 92157,
+        "pages": 47,
+        "sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f"
+      },
+      "font_manifest": {
+        "bytes": 57142,
+        "sha256": "b5d3d6244db9f1866a293555e95b15df6dc62d181ca02d751fb67fd3aa2056f6"
+      }
+    },
+    "captures": {
+      "fresh_evidence": {
+        "bytes": 83742,
+        "sha256": "33c2791c5d944e38532840bc43ddfb7fd02945ac075bf3069190a129b6cf5347"
+      },
+      "golden_evidence": {
+        "bytes": 81057,
+        "sha256": "f598c2490cbbef8d71b72914dfb38fd5c7ebcb134a4980bdc5a7d4a268bb2cf8"
+      }
+    },
+    "replay": {
+      "bundle_manifest": {
+        "bytes": 514361,
+        "sha256": "03cb6a215c08a47df98f547d5820bacd19cd52b04ca8860881c0e54181d7d12f"
+      },
+      "bundle_sha256sums": {
+        "bytes": 503,
+        "sha256": "ee223b88fdadfbc023089856a4f13fc43c6de708a39887146cbed79c81fada79"
+      },
+      "font_atlas_corpus": {
+        "bytes": 36375,
+        "sha256": "b434fd4be75bfebba8e46d2c9720a343b509f9d13294496e5b5494f62f84e28e"
+      },
+      "font_atlas_coverage": {
+        "bytes": 51827,
+        "sha256": "be1c8e82bc13f62fe4b24d144737957aa2ecc756b9d547c41917e9e662be45aa"
+      },
+      "font_atlas_fragment": {
+        "bytes": 32509,
+        "sha256": "6790d7488b66bc095031d5c0ebeacb352ae0d770aaae9a91664694d0da7d9aa8"
+      },
+      "font_atlas_manifest": {
+        "bytes": 4096679,
+        "sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f"
+      },
+      "font_inventory": {
+        "bytes": 860361,
+        "sha256": "df7f6d225f0a8952948135db3f73550f421ec6271389091d2e27fc82c760e123"
+      },
+      "texture_fragment": {
+        "bytes": 843707,
+        "sha256": "13ce8727008d037faf111c517f1781dfa1c56979171cf0431501fe32c4effb80"
+      },
+      "texture_inventory": {
+        "bytes": 2391037,
+        "sha256": "27992b2a5d431bdc9f5511fd816b89619a650406902139d2a0b7ec300874047b"
+      },
+      "ui_texture_index": {
+        "bytes": 56881,
+        "sha256": "4da351c239d851a8e5c0b574eda3d0730b66601150a1477c3f67760a4d674694"
+      }
+    },
+    "text": {
+      "font_manifest": {
+        "bytes": 57142,
+        "sha256": "b5d3d6244db9f1866a293555e95b15df6dc62d181ca02d751fb67fd3aa2056f6"
+      },
+      "layouts_digest": {
+        "digest_sha256": "b37ac12641ac2bec40ad028b793f6481b2d380642d97f74bf65a97f55a6d7156",
+        "layout_files": 101
+      },
+      "localization_long": {
+        "bytes": 3227363,
+        "sha256": "e09b9e916dd294f51f03bacc1e77b2ab91aab87b4ef6708b16b8a659d73a846a"
+      }
+    }
+  },
+  "checks": [
+    {
+      "detail": "schema=dg.font-atlas/1 pages=47 size=1024x1024 fmt=r8",
+      "id": "atlas.manifest_schema",
+      "ok": true
+    },
+    {
+      "data": {
+        "problems": []
+      },
+      "detail": "47 pages, 49283072 B, unique_sha=47, nonzero=47, problems=0",
+      "id": "atlas.page_files",
+      "ok": true
+    },
+    {
+      "data": {
+        "expected": {
+          "baked_faces": 15,
+          "empty_glyphs": 146,
+          "glyph_records": 92157,
+          "kerning_pairs": 11595,
+          "missing_boxes": 145,
+          "nonempty_glyphs": 92011,
+          "size_records": 145
+        },
+        "problems": [],
+        "stats": {
+          "baked_faces": 15,
+          "empty_glyphs": 146,
+          "glyph_records": 92157,
+          "kerning_pairs": 11595,
+          "missing_boxes": 145,
+          "nonempty_glyphs": 92011,
+          "size_records": 145
+        }
+      },
+      "detail": "faces=15 sizes=145 glyphs=92157 nonempty=92011 empty=146 kern=11595 problems=0",
+      "id": "atlas.glyph_record_schema",
+      "ok": true
+    },
+    {
+      "data": {
+        "problems": []
+      },
+      "detail": "faces_baked=15 sizes=145 glyphs=92157 nonempty=92011 kern=11595 pages=47",
+      "id": "atlas.summary_counts",
+      "ok": true
+    },
+    {
+      "data": {
+        "problems": []
+      },
+      "detail": "rects=92156 overlaps=0 zero_ink=0 used_pages=47/47",
+      "id": "atlas.packing_and_ink",
+      "ok": true
+    },
+    {
+      "data": {
+        "problems": []
+      },
+      "detail": "entries=48 (pages=47, data=1), source_root_set=True, problems=0",
+      "id": "atlas.fragment_parity",
+      "ok": true
+    },
+    {
+      "data": {
+        "mismatches": [],
+        "role_resolution": {
+          "de/heading": "283/283",
+          "de/main": "283/283",
+          "en/heading": "279/279",
+          "en/main": "279/279",
+          "es-419/heading": "290/290",
+          "es-419/main": "290/290",
+          "es-ES/heading": "287/287",
+          "es-ES/main": "287/287",
+          "fr/heading": "294/294",
+          "fr/main": "294/294",
+          "it/heading": "286/286",
+          "it/main": "286/286",
+          "ja/heading": "988/988",
+          "ja/main": "988/988",
+          "ko/heading": "958/958",
+          "ko/main": "958/958",
+          "pl/heading": "292/292",
+          "pl/main": "292/292",
+          "pt-BR/heading": "295/295",
+          "pt-BR/main": "295/295",
+          "ru/heading": "337/337",
+          "ru/main": "337/337",
+          "th/heading": "333/333",
+          "th/main": "333/333",
+          "tr/heading": "286/286",
+          "tr/main": "286/286",
+          "zh-Hans/heading": "1454/1454",
+          "zh-Hans/main": "1454/1454",
+          "zh-Hant/heading": "1370/1370",
+          "zh-Hant/main": "1370/1370"
+        },
+        "single_faces": {
+          "amarante_regular": "95/95",
+          "mi_sans_demibold": "95/95",
+          "promptfont": "1339/1339"
+        }
+      },
+      "detail": "15 languages x 2 roles: resolved 16064/16064, single faces=3, mismatches vs coverage.json=0",
+      "id": "atlas.coverage_recompute",
+      "ok": true
+    },
+    {
+      "data": {
+        "problems": []
+      },
+      "detail": "replacement_codepoints=15, problems=0",
+      "id": "atlas.replacement_policy",
+      "ok": true
+    },
+    {
+      "data": {
+        "mismatches": [],
+        "single_literal_codepoints": {
+          "amarante_regular": 16,
+          "mi_sans_demibold": 8,
+          "promptfont": 10
+        },
+        "size_none_rows": {
+          "composite_main": 27,
+          "single:mi_sans_demibold": 2
+        },
+        "stats": {
+          "layout_files": 101,
+          "nested_ftext_literals": 22,
+          "texts_rows": 279,
+          "texts_rows_unmapped_literal": 22,
+          "texts_rows_with_literal": 129,
+          "widgets": 1028,
+          "widgets_with_literal": 107
+        }
+      },
+      "detail": "layouts=101 widgets=1028 texts_rows=279 composite_cps=201 digest=b37ac12641ac2bec.. mismatches=0",
+      "id": "text.corpus_recompute",
+      "ok": true
+    },
+    {
+      "data": {
+        "per_language_keys": {
+          "de": 1447,
+          "en": 1447,
+          "es-419": 1447,
+          "es-ES": 1447,
+          "fr": 1447,
+          "it": 1447,
+          "ja": 1447,
+          "ko": 1447,
+          "pl": 1447,
+          "pt-BR": 1447,
+          "ru": 1447,
+          "th": 1447,
+          "tr": 1447,
+          "zh-Hans": 1447,
+          "zh-Hant": 1447
+        },
+        "problems": []
+      },
+      "detail": "records=21705 keys=1447 langs=15 corpus_lang_diffs=0 problems=0",
+      "id": "text.localization_corpus_parity",
+      "ok": true
+    },
+    {
+      "data": {
+        "key_sample": [
+          "SYS_00TRK_00_01",
+          "SYS_00TRK_00_02",
+          "SYS_00TRK_00_03",
+          "SYS_00TRK_00_04",
+          "SYS_05BTN_BOARD_000",
+          "SYS_05BTN_BOARD_010"
+        ],
+        "problems": [],
+        "row_keys": 91,
+        "row_kinds": {
+          "Base": 126,
+          "None": 11,
+          "StringTableEntry": 142
+        },
+        "string_table_rows": 142,
+        "unique_keys": 91,
+        "widget_keys": 29,
+        "widget_ste_objects": 43
+      },
+      "detail": "texts_rows=279 kinds={'StringTableEntry': 142, 'Base': 126, 'None': 11} string_table_rows=142 widget_ste_objects=43 unique_keys=91 literal_rows=137",
+      "id": "text.ui_keys_localized",
+      "ok": true
+    },
+    {
+      "data": {
+        "fonts": {
+          "Amarante-Regular_Font": 11,
+          "Font_Heading": 19,
+          "Font_Main": 119,
+          "MiSans-Demibold_Font": 10,
+          "promptfont_Font": 11
+        },
+        "problems": []
+      },
+      "detail": "distinct_font_names=5 composite=2 wrappers=3 problems=0",
+      "id": "text.font_references",
+      "ok": true
+    },
+    {
+      "data": {
+        "loc_missing": 0,
+        "loc_strings_checked": 21705,
+        "per_language": {
+          "de": {
+            "chars": 5420,
+            "missing": 0,
+            "strings_checked": 421,
+            "unique_codepoints": 225
+          },
+          "en": {
+            "chars": 5086,
+            "missing": 0,
+            "strings_checked": 421,
+            "unique_codepoints": 224
+          },
+          "es-419": {
+            "chars": 5692,
+            "missing": 0,
+            "strings_checked": 421,
+            "unique_codepoints": 229
+          },
+          "es-ES": {
+            "chars": 5497,
+            "missing": 0,
+            "strings_checked": 421,
+            "unique_codepoints": 229
+          },
+          "fr": {
+            "chars": 5700,
+            "missing": 0,
+            "strings_checked": 421,
+            "unique_codepoints": 229
+          },
+          "it": {
+            "chars": 5621,
+            "missing": 0,
+            "strings_checked": 421,
+            "unique_codepoints": 221
+          },
+          "ja": {
+            "chars": 3440,
+            "missing": 0,
+            "strings_checked": 421,
+            "unique_codepoints": 331
+          },
+          "ko": {
+            "chars": 3538,
+            "missing": 0,
+            "strings_checked": 421,
+            "unique_codepoints": 395
+          },
+          "pl": {
+            "chars": 5376,
+            "missing": 0,
+            "strings_checked": 421,
+            "unique_codepoints": 228
+          },
+          "pt-BR": {
+            "chars": 5424,
+            "missing": 0,
+            "strings_checked": 421,
+            "unique_codepoints": 239
+          },
+          "ru": {
+            "chars": 5000,
+            "missing": 0,
+            "strings_checked": 421,
+            "unique_codepoints": 266
+          },
+          "th": {
+            "chars": 5058,
+            "missing": 0,
+            "strings_checked": 421,
+            "unique_codepoints": 265
+          },
+          "tr": {
+            "chars": 5195,
+            "missing": 0,
+            "strings_checked": 421,
+            "unique_codepoints": 232
+          },
+          "zh-Hans": {
+            "chars": 3085,
+            "missing": 0,
+            "strings_checked": 421,
+            "unique_codepoints": 409
+          },
+          "zh-Hant": {
+            "chars": 3150,
+            "missing": 0,
+            "strings_checked": 421,
+            "unique_codepoints": 395
+          }
+        },
+        "problems": []
+      },
+      "detail": "per-language UI strings=6315 chars=72282; all localization strings checked=21705 missing=0; language_problems=0",
+      "id": "text.glyph_resolution",
+      "ok": true
+    },
+    {
+      "data": {
+        "diffs": [],
+        "input_diff_keys": [
+          "bundle"
+        ],
+        "summary": {
+          "captures": 29,
+          "p02_parity_fail": 10,
+          "p02_parity_pairs": 10,
+          "p02_parity_pass": 0,
+          "quad_vs_d04_pairs": 3,
+          "quad_vs_d04_pass": 3
+        }
+      },
+      "detail": "frames=29 capture_diffs=0 summary_match=True generator_match=True",
+      "id": "captures.frames_match_golden",
+      "ok": true
+    },
+    {
+      "data": {
+        "diffs": []
+      },
+      "detail": "pairs=10 diffs=0 pass=0",
+      "id": "captures.p02_parity_match_golden",
+      "ok": true
+    },
+    {
+      "data": {
+        "diffs": []
+      },
+      "detail": "pairs=3 diffs=0",
+      "id": "captures.quad_vs_d04_match_golden",
+      "ok": true
+    },
+    {
+      "data": {
+        "font_stacks_used": {
+          "amarante_regular": 6,
+          "heading": 15,
+          "main": 18,
+          "mi_sans_demibold": 3
+        },
+        "problems": [],
+        "totals": {
+          "glyph_page_failures": 0,
+          "glyph_quads": 2091,
+          "pages_loaded": 54,
+          "pages_requested": 54,
+          "placeholders": 0,
+          "text_blocks": 283,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "visited": 1115
+        }
+      },
+      "detail": "captures=29 glyph_quads=2091 text_blocks=283 pages=54/54 stacks={'amarante_regular': 6, 'heading': 15, 'main': 18, 'mi_sans_demibold': 3} problems=0",
+      "id": "captures.runtime_invariants",
+      "ok": true
+    },
+    {
+      "data": {
+        "pairs": [
+          {
+            "changed_pixel_fraction": 0.0,
+            "mae_rgb": 0.020093,
+            "max_abs_diff": 1,
+            "name": "title",
+            "verdict": "PASS"
+          },
+          {
+            "changed_pixel_fraction": 0.0,
+            "mae_rgb": 0.005625,
+            "max_abs_diff": 16,
+            "name": "settings",
+            "verdict": "PASS"
+          },
+          {
+            "changed_pixel_fraction": 0.0,
+            "mae_rgb": 1.6e-05,
+            "max_abs_diff": 1,
+            "name": "bar_drink",
+            "verdict": "PASS"
+          }
+        ],
+        "problems": []
+      },
+      "detail": "pairs=3 pass=3 changed_pixel_fraction=0.0 for all=True max_abs_diff=[1, 16, 1]",
+      "id": "captures.quad_vs_d04_pass",
+      "ok": true
+    },
+    {
+      "data": {
+        "problems": []
+      },
+      "detail": "verified 29/29 capture png+json files, problems=0",
+      "id": "captures.files_on_disk",
+      "ok": true
+    },
+    {
+      "detail": "texture_inventory: 2391037 B sha256=27992b2a5d431bdc.. expected 2391037 B 27992b2a5d431bdc..",
+      "id": "replay.texture_inventory",
+      "ok": true
+    },
+    {
+      "data": {
+        "problems": []
+      },
+      "detail": "textures=1138 extracted=1128 skipped=10 failed=0 files=4264 bytes=379519616",
+      "id": "replay.texture_inventory_summary",
+      "ok": true
+    },
+    {
+      "detail": "fresh inventory semantically equal to committed analysis/textures/texture_inventory.json=True",
+      "id": "replay.texture_inventory_semantic_parity",
+      "ok": true
+    },
+    {
+      "detail": "font_inventory: 860361 B sha256=df7f6d225f0a8952.. expected 860361 B df7f6d225f0a8952..",
+      "id": "replay.font_inventory",
+      "ok": true
+    },
+    {
+      "data": {
+        "problems": []
+      },
+      "detail": "font_files=48 unique=39 parse_ok=48 render_ok=48 by_source={'pak_ufont': 32, 'pak_ttf_or_otf': 15, 'loose': 1}",
+      "id": "replay.font_inventory_summary",
+      "ok": true
+    },
+    {
+      "detail": "font_atlas_manifest: 4096679 B sha256=85f200d7a74f738e.. expected 4096679 B 85f200d7a74f738e..",
+      "id": "replay.font_atlas_manifest",
+      "ok": true
+    },
+    {
+      "detail": "font_atlas_fragment: 32509 B sha256=6790d7488b66bc09.. expected 32509 B 6790d7488b66bc09..",
+      "id": "replay.font_atlas_fragment",
+      "ok": true
+    },
+    {
+      "detail": "font_atlas_coverage: 51827 B sha256=be1c8e82bc13f62f.. expected 51827 B be1c8e82bc13f62f..",
+      "id": "replay.font_atlas_coverage",
+      "ok": true
+    },
+    {
+      "detail": "font_atlas_corpus: 36375 B sha256=b434fd4be75bfebb.. expected 36375 B b434fd4be75bfebb..",
+      "id": "replay.font_atlas_corpus",
+      "ok": true
+    },
+    {
+      "detail": "manifest inputs bind corpus b434fd4be75b.. and font_manifest b5d3d6244db9..",
+      "id": "replay.manifest_inputs_binding",
+      "ok": true
+    },
+    {
+      "detail": "texture_fragment: 843707 B sha256=13ce8727008d037f.. expected 843707 B 13ce8727008d037f..",
+      "id": "replay.texture_fragment",
+      "ok": true
+    },
+    {
+      "detail": "entries=1101 expected=1101",
+      "id": "replay.texture_fragment_entries",
+      "ok": true
+    },
+    {
+      "detail": "ui_texture_index: 56881 B sha256=4da351c239d851a8.. expected 56881 B 4da351c239d851a8..",
+      "id": "replay.ui_texture_index",
+      "ok": true
+    },
+    {
+      "data": {
+        "problems": []
+      },
+      "detail": "entries=91 layout_textures=93 resolved=93 unresolved=0",
+      "id": "replay.ui_texture_index_summary",
+      "ok": true
+    },
+    {
+      "detail": "bundle_manifest: 514361 B sha256=03cb6a215c08a47d.. expected 514361 B 03cb6a215c08a47d..",
+      "id": "replay.bundle_manifest",
+      "ok": true
+    },
+    {
+      "detail": "bundle_sha256sums: 503 B sha256=ee223b88fdadfbc0.. expected 503 B ee223b88fdadfbc0..",
+      "id": "replay.bundle_sha256sums",
+      "ok": true
+    },
+    {
+      "data": {
+        "packs": {
+          "core": {
+            "bytes": 952163,
+            "entries": 6,
+            "sha256": "c8d12d878005567719495de78ebcedc6ab66bdc3459006d3c04dd8c621141940"
+          },
+          "data": {
+            "bytes": 1766737,
+            "entries": 30,
+            "sha256": "6a6d13a9fbf4934e18cbffc708e5c75e81469160a4b9a8e407bf2ddd199adcd1"
+          },
+          "fonts": {
+            "bytes": 41789450,
+            "entries": 15,
+            "sha256": "fe50a97bad93d036ef6a0a1578c653825cd39edf2fbe916aeab3ca36016d600e"
+          },
+          "textures": {
+            "bytes": 988695040,
+            "entries": 983,
+            "sha256": "90916af91db816984b357bf1a75630cb16ebd208b1a147bc98e2c9a075306159"
+          },
+          "ui": {
+            "bytes": 71370880,
+            "entries": 118,
+            "sha256": "a5f9b3d3cb2b19307faa98d26edc2dfb871e6abd04df523375f1525fd3ce7c4b"
+          }
+        },
+        "problems": []
+      },
+      "detail": "packs=5/5 total_pack_bytes=1104574270 problems=0",
+      "id": "replay.bundle_packs",
+      "ok": true
+    },
+    {
+      "data": {
+        "problems": []
+      },
+      "detail": "entries=1152 entry_bytes=1104336215 packs=['core', 'data', 'fonts', 'textures', 'ui']",
+      "id": "replay.bundle_manifest_counts",
+      "ok": true
+    },
+    {
+      "data": {
+        "problems": []
+      },
+      "detail": "compact JSON artifacts byte-identical to reference repo: True",
+      "id": "replay.reference_repo_bytes_identical",
+      "ok": true
+    }
+  ],
+  "commands": [
+    "atlas",
+    "text",
+    "captures",
+    "replay"
+  ],
+  "schema": "dgps4.ui.p18_agent17_font_text_parity/1",
+  "sections": {
+    "atlas": {
+      "artifacts": {
+        "font_atlas_corpus": {
+          "bytes": 36375,
+          "sha256": "b434fd4be75bfebba8e46d2c9720a343b509f9d13294496e5b5494f62f84e28e"
+        },
+        "font_atlas_coverage": {
+          "bytes": 51827,
+          "sha256": "be1c8e82bc13f62fe4b24d144737957aa2ecc756b9d547c41917e9e662be45aa"
+        },
+        "font_atlas_fragment": {
+          "bytes": 32509,
+          "sha256": "6790d7488b66bc095031d5c0ebeacb352ae0d770aaae9a91664694d0da7d9aa8"
+        },
+        "font_atlas_manifest": {
+          "bytes": 4096679,
+          "glyph_records": 92157,
+          "pages": 47,
+          "sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f"
+        },
+        "font_manifest": {
+          "bytes": 57142,
+          "sha256": "b5d3d6244db9f1866a293555e95b15df6dc62d181ca02d751fb67fd3aa2056f6"
+        }
+      },
+      "checks": [
+        {
+          "detail": "schema=dg.font-atlas/1 pages=47 size=1024x1024 fmt=r8",
+          "id": "atlas.manifest_schema",
+          "ok": true
+        },
+        {
+          "data": {
+            "problems": []
+          },
+          "detail": "47 pages, 49283072 B, unique_sha=47, nonzero=47, problems=0",
+          "id": "atlas.page_files",
+          "ok": true
+        },
+        {
+          "data": {
+            "expected": {
+              "baked_faces": 15,
+              "empty_glyphs": 146,
+              "glyph_records": 92157,
+              "kerning_pairs": 11595,
+              "missing_boxes": 145,
+              "nonempty_glyphs": 92011,
+              "size_records": 145
+            },
+            "problems": [],
+            "stats": {
+              "baked_faces": 15,
+              "empty_glyphs": 146,
+              "glyph_records": 92157,
+              "kerning_pairs": 11595,
+              "missing_boxes": 145,
+              "nonempty_glyphs": 92011,
+              "size_records": 145
+            }
+          },
+          "detail": "faces=15 sizes=145 glyphs=92157 nonempty=92011 empty=146 kern=11595 problems=0",
+          "id": "atlas.glyph_record_schema",
+          "ok": true
+        },
+        {
+          "data": {
+            "problems": []
+          },
+          "detail": "faces_baked=15 sizes=145 glyphs=92157 nonempty=92011 kern=11595 pages=47",
+          "id": "atlas.summary_counts",
+          "ok": true
+        },
+        {
+          "data": {
+            "problems": []
+          },
+          "detail": "rects=92156 overlaps=0 zero_ink=0 used_pages=47/47",
+          "id": "atlas.packing_and_ink",
+          "ok": true
+        },
+        {
+          "data": {
+            "problems": []
+          },
+          "detail": "entries=48 (pages=47, data=1), source_root_set=True, problems=0",
+          "id": "atlas.fragment_parity",
+          "ok": true
+        },
+        {
+          "data": {
+            "mismatches": [],
+            "role_resolution": {
+              "de/heading": "283/283",
+              "de/main": "283/283",
+              "en/heading": "279/279",
+              "en/main": "279/279",
+              "es-419/heading": "290/290",
+              "es-419/main": "290/290",
+              "es-ES/heading": "287/287",
+              "es-ES/main": "287/287",
+              "fr/heading": "294/294",
+              "fr/main": "294/294",
+              "it/heading": "286/286",
+              "it/main": "286/286",
+              "ja/heading": "988/988",
+              "ja/main": "988/988",
+              "ko/heading": "958/958",
+              "ko/main": "958/958",
+              "pl/heading": "292/292",
+              "pl/main": "292/292",
+              "pt-BR/heading": "295/295",
+              "pt-BR/main": "295/295",
+              "ru/heading": "337/337",
+              "ru/main": "337/337",
+              "th/heading": "333/333",
+              "th/main": "333/333",
+              "tr/heading": "286/286",
+              "tr/main": "286/286",
+              "zh-Hans/heading": "1454/1454",
+              "zh-Hans/main": "1454/1454",
+              "zh-Hant/heading": "1370/1370",
+              "zh-Hant/main": "1370/1370"
+            },
+            "single_faces": {
+              "amarante_regular": "95/95",
+              "mi_sans_demibold": "95/95",
+              "promptfont": "1339/1339"
+            }
+          },
+          "detail": "15 languages x 2 roles: resolved 16064/16064, single faces=3, mismatches vs coverage.json=0",
+          "id": "atlas.coverage_recompute",
+          "ok": true
+        },
+        {
+          "data": {
+            "problems": []
+          },
+          "detail": "replacement_codepoints=15, problems=0",
+          "id": "atlas.replacement_policy",
+          "ok": true
+        }
+      ],
+      "summary": {
+        "all_ok": true,
+        "checks_failed": 0,
+        "checks_passed": 8,
+        "checks_total": 8
+      }
+    },
+    "captures": {
+      "artifacts": {
+        "fresh_evidence": {
+          "bytes": 83742,
+          "sha256": "33c2791c5d944e38532840bc43ddfb7fd02945ac075bf3069190a129b6cf5347"
+        },
+        "golden_evidence": {
+          "bytes": 81057,
+          "sha256": "f598c2490cbbef8d71b72914dfb38fd5c7ebcb134a4980bdc5a7d4a268bb2cf8"
+        }
+      },
+      "checks": [
+        {
+          "data": {
+            "diffs": [],
+            "input_diff_keys": [
+              "bundle"
+            ],
+            "summary": {
+              "captures": 29,
+              "p02_parity_fail": 10,
+              "p02_parity_pairs": 10,
+              "p02_parity_pass": 0,
+              "quad_vs_d04_pairs": 3,
+              "quad_vs_d04_pass": 3
+            }
+          },
+          "detail": "frames=29 capture_diffs=0 summary_match=True generator_match=True",
+          "id": "captures.frames_match_golden",
+          "ok": true
+        },
+        {
+          "data": {
+            "diffs": []
+          },
+          "detail": "pairs=10 diffs=0 pass=0",
+          "id": "captures.p02_parity_match_golden",
+          "ok": true
+        },
+        {
+          "data": {
+            "diffs": []
+          },
+          "detail": "pairs=3 diffs=0",
+          "id": "captures.quad_vs_d04_match_golden",
+          "ok": true
+        },
+        {
+          "data": {
+            "font_stacks_used": {
+              "amarante_regular": 6,
+              "heading": 15,
+              "main": 18,
+              "mi_sans_demibold": 3
+            },
+            "problems": [],
+            "totals": {
+              "glyph_page_failures": 0,
+              "glyph_quads": 2091,
+              "pages_loaded": 54,
+              "pages_requested": 54,
+              "placeholders": 0,
+              "text_blocks": 283,
+              "text_missing_boxes": 0,
+              "text_missing_glyphs": 0,
+              "text_replacement_glyphs": 0,
+              "unresolved": 0,
+              "upload_failures": 0,
+              "visited": 1115
+            }
+          },
+          "detail": "captures=29 glyph_quads=2091 text_blocks=283 pages=54/54 stacks={'amarante_regular': 6, 'heading': 15, 'main': 18, 'mi_sans_demibold': 3} problems=0",
+          "id": "captures.runtime_invariants",
+          "ok": true
+        },
+        {
+          "data": {
+            "pairs": [
+              {
+                "changed_pixel_fraction": 0.0,
+                "mae_rgb": 0.020093,
+                "max_abs_diff": 1,
+                "name": "title",
+                "verdict": "PASS"
+              },
+              {
+                "changed_pixel_fraction": 0.0,
+                "mae_rgb": 0.005625,
+                "max_abs_diff": 16,
+                "name": "settings",
+                "verdict": "PASS"
+              },
+              {
+                "changed_pixel_fraction": 0.0,
+                "mae_rgb": 1.6e-05,
+                "max_abs_diff": 1,
+                "name": "bar_drink",
+                "verdict": "PASS"
+              }
+            ],
+            "problems": []
+          },
+          "detail": "pairs=3 pass=3 changed_pixel_fraction=0.0 for all=True max_abs_diff=[1, 16, 1]",
+          "id": "captures.quad_vs_d04_pass",
+          "ok": true
+        },
+        {
+          "data": {
+            "problems": []
+          },
+          "detail": "verified 29/29 capture png+json files, problems=0",
+          "id": "captures.files_on_disk",
+          "ok": true
+        }
+      ],
+      "summary": {
+        "all_ok": true,
+        "checks_failed": 0,
+        "checks_passed": 6,
+        "checks_total": 6
+      }
+    },
+    "replay": {
+      "artifacts": {
+        "bundle_manifest": {
+          "bytes": 514361,
+          "sha256": "03cb6a215c08a47df98f547d5820bacd19cd52b04ca8860881c0e54181d7d12f"
+        },
+        "bundle_sha256sums": {
+          "bytes": 503,
+          "sha256": "ee223b88fdadfbc023089856a4f13fc43c6de708a39887146cbed79c81fada79"
+        },
+        "font_atlas_corpus": {
+          "bytes": 36375,
+          "sha256": "b434fd4be75bfebba8e46d2c9720a343b509f9d13294496e5b5494f62f84e28e"
+        },
+        "font_atlas_coverage": {
+          "bytes": 51827,
+          "sha256": "be1c8e82bc13f62fe4b24d144737957aa2ecc756b9d547c41917e9e662be45aa"
+        },
+        "font_atlas_fragment": {
+          "bytes": 32509,
+          "sha256": "6790d7488b66bc095031d5c0ebeacb352ae0d770aaae9a91664694d0da7d9aa8"
+        },
+        "font_atlas_manifest": {
+          "bytes": 4096679,
+          "sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f"
+        },
+        "font_inventory": {
+          "bytes": 860361,
+          "sha256": "df7f6d225f0a8952948135db3f73550f421ec6271389091d2e27fc82c760e123"
+        },
+        "texture_fragment": {
+          "bytes": 843707,
+          "sha256": "13ce8727008d037faf111c517f1781dfa1c56979171cf0431501fe32c4effb80"
+        },
+        "texture_inventory": {
+          "bytes": 2391037,
+          "sha256": "27992b2a5d431bdc9f5511fd816b89619a650406902139d2a0b7ec300874047b"
+        },
+        "ui_texture_index": {
+          "bytes": 56881,
+          "sha256": "4da351c239d851a8e5c0b574eda3d0730b66601150a1477c3f67760a4d674694"
+        }
+      },
+      "checks": [
+        {
+          "detail": "texture_inventory: 2391037 B sha256=27992b2a5d431bdc.. expected 2391037 B 27992b2a5d431bdc..",
+          "id": "replay.texture_inventory",
+          "ok": true
+        },
+        {
+          "data": {
+            "problems": []
+          },
+          "detail": "textures=1138 extracted=1128 skipped=10 failed=0 files=4264 bytes=379519616",
+          "id": "replay.texture_inventory_summary",
+          "ok": true
+        },
+        {
+          "detail": "fresh inventory semantically equal to committed analysis/textures/texture_inventory.json=True",
+          "id": "replay.texture_inventory_semantic_parity",
+          "ok": true
+        },
+        {
+          "detail": "font_inventory: 860361 B sha256=df7f6d225f0a8952.. expected 860361 B df7f6d225f0a8952..",
+          "id": "replay.font_inventory",
+          "ok": true
+        },
+        {
+          "data": {
+            "problems": []
+          },
+          "detail": "font_files=48 unique=39 parse_ok=48 render_ok=48 by_source={'pak_ufont': 32, 'pak_ttf_or_otf': 15, 'loose': 1}",
+          "id": "replay.font_inventory_summary",
+          "ok": true
+        },
+        {
+          "detail": "font_atlas_manifest: 4096679 B sha256=85f200d7a74f738e.. expected 4096679 B 85f200d7a74f738e..",
+          "id": "replay.font_atlas_manifest",
+          "ok": true
+        },
+        {
+          "detail": "font_atlas_fragment: 32509 B sha256=6790d7488b66bc09.. expected 32509 B 6790d7488b66bc09..",
+          "id": "replay.font_atlas_fragment",
+          "ok": true
+        },
+        {
+          "detail": "font_atlas_coverage: 51827 B sha256=be1c8e82bc13f62f.. expected 51827 B be1c8e82bc13f62f..",
+          "id": "replay.font_atlas_coverage",
+          "ok": true
+        },
+        {
+          "detail": "font_atlas_corpus: 36375 B sha256=b434fd4be75bfebb.. expected 36375 B b434fd4be75bfebb..",
+          "id": "replay.font_atlas_corpus",
+          "ok": true
+        },
+        {
+          "detail": "manifest inputs bind corpus b434fd4be75b.. and font_manifest b5d3d6244db9..",
+          "id": "replay.manifest_inputs_binding",
+          "ok": true
+        },
+        {
+          "detail": "texture_fragment: 843707 B sha256=13ce8727008d037f.. expected 843707 B 13ce8727008d037f..",
+          "id": "replay.texture_fragment",
+          "ok": true
+        },
+        {
+          "detail": "entries=1101 expected=1101",
+          "id": "replay.texture_fragment_entries",
+          "ok": true
+        },
+        {
+          "detail": "ui_texture_index: 56881 B sha256=4da351c239d851a8.. expected 56881 B 4da351c239d851a8..",
+          "id": "replay.ui_texture_index",
+          "ok": true
+        },
+        {
+          "data": {
+            "problems": []
+          },
+          "detail": "entries=91 layout_textures=93 resolved=93 unresolved=0",
+          "id": "replay.ui_texture_index_summary",
+          "ok": true
+        },
+        {
+          "detail": "bundle_manifest: 514361 B sha256=03cb6a215c08a47d.. expected 514361 B 03cb6a215c08a47d..",
+          "id": "replay.bundle_manifest",
+          "ok": true
+        },
+        {
+          "detail": "bundle_sha256sums: 503 B sha256=ee223b88fdadfbc0.. expected 503 B ee223b88fdadfbc0..",
+          "id": "replay.bundle_sha256sums",
+          "ok": true
+        },
+        {
+          "data": {
+            "packs": {
+              "core": {
+                "bytes": 952163,
+                "entries": 6,
+                "sha256": "c8d12d878005567719495de78ebcedc6ab66bdc3459006d3c04dd8c621141940"
+              },
+              "data": {
+                "bytes": 1766737,
+                "entries": 30,
+                "sha256": "6a6d13a9fbf4934e18cbffc708e5c75e81469160a4b9a8e407bf2ddd199adcd1"
+              },
+              "fonts": {
+                "bytes": 41789450,
+                "entries": 15,
+                "sha256": "fe50a97bad93d036ef6a0a1578c653825cd39edf2fbe916aeab3ca36016d600e"
+              },
+              "textures": {
+                "bytes": 988695040,
+                "entries": 983,
+                "sha256": "90916af91db816984b357bf1a75630cb16ebd208b1a147bc98e2c9a075306159"
+              },
+              "ui": {
+                "bytes": 71370880,
+                "entries": 118,
+                "sha256": "a5f9b3d3cb2b19307faa98d26edc2dfb871e6abd04df523375f1525fd3ce7c4b"
+              }
+            },
+            "problems": []
+          },
+          "detail": "packs=5/5 total_pack_bytes=1104574270 problems=0",
+          "id": "replay.bundle_packs",
+          "ok": true
+        },
+        {
+          "data": {
+            "problems": []
+          },
+          "detail": "entries=1152 entry_bytes=1104336215 packs=['core', 'data', 'fonts', 'textures', 'ui']",
+          "id": "replay.bundle_manifest_counts",
+          "ok": true
+        },
+        {
+          "data": {
+            "problems": []
+          },
+          "detail": "compact JSON artifacts byte-identical to reference repo: True",
+          "id": "replay.reference_repo_bytes_identical",
+          "ok": true
+        }
+      ],
+      "replays": {
+        "bundle_manifest_counts": {
+          "entries": 1152,
+          "entry_bytes": 1104336215
+        },
+        "font_inventory_summary": {
+          "by_source": {
+            "loose": 1,
+            "pak_ttf_or_otf": 15,
+            "pak_ufont": 32
+          },
+          "font_files_total": 48,
+          "unique_font_payloads": 39
+        },
+        "texture_fragment_entries": 1101,
+        "texture_inventory_semantic_parity": true,
+        "texture_inventory_summary": {
+          "extracted": 1128,
+          "failed": 0,
+          "output_bytes": 379519616,
+          "output_files": 4264,
+          "skipped": 10,
+          "texture_assets": 1138
+        },
+        "ui_texture_index_summary": {
+          "entries": 91,
+          "layout_textures": 93,
+          "resolved": 93,
+          "unresolved": 0
+        }
+      },
+      "summary": {
+        "all_ok": true,
+        "checks_failed": 0,
+        "checks_passed": 19,
+        "checks_total": 19
+      }
+    },
+    "text": {
+      "artifacts": {
+        "font_manifest": {
+          "bytes": 57142,
+          "sha256": "b5d3d6244db9f1866a293555e95b15df6dc62d181ca02d751fb67fd3aa2056f6"
+        },
+        "layouts_digest": {
+          "digest_sha256": "b37ac12641ac2bec40ad028b793f6481b2d380642d97f74bf65a97f55a6d7156",
+          "layout_files": 101
+        },
+        "localization_long": {
+          "bytes": 3227363,
+          "sha256": "e09b9e916dd294f51f03bacc1e77b2ab91aab87b4ef6708b16b8a659d73a846a"
+        }
+      },
+      "checks": [
+        {
+          "data": {
+            "mismatches": [],
+            "single_literal_codepoints": {
+              "amarante_regular": 16,
+              "mi_sans_demibold": 8,
+              "promptfont": 10
+            },
+            "size_none_rows": {
+              "composite_main": 27,
+              "single:mi_sans_demibold": 2
+            },
+            "stats": {
+              "layout_files": 101,
+              "nested_ftext_literals": 22,
+              "texts_rows": 279,
+              "texts_rows_unmapped_literal": 22,
+              "texts_rows_with_literal": 129,
+              "widgets": 1028,
+              "widgets_with_literal": 107
+            }
+          },
+          "detail": "layouts=101 widgets=1028 texts_rows=279 composite_cps=201 digest=b37ac12641ac2bec.. mismatches=0",
+          "id": "text.corpus_recompute",
+          "ok": true
+        },
+        {
+          "data": {
+            "per_language_keys": {
+              "de": 1447,
+              "en": 1447,
+              "es-419": 1447,
+              "es-ES": 1447,
+              "fr": 1447,
+              "it": 1447,
+              "ja": 1447,
+              "ko": 1447,
+              "pl": 1447,
+              "pt-BR": 1447,
+              "ru": 1447,
+              "th": 1447,
+              "tr": 1447,
+              "zh-Hans": 1447,
+              "zh-Hant": 1447
+            },
+            "problems": []
+          },
+          "detail": "records=21705 keys=1447 langs=15 corpus_lang_diffs=0 problems=0",
+          "id": "text.localization_corpus_parity",
+          "ok": true
+        },
+        {
+          "data": {
+            "key_sample": [
+              "SYS_00TRK_00_01",
+              "SYS_00TRK_00_02",
+              "SYS_00TRK_00_03",
+              "SYS_00TRK_00_04",
+              "SYS_05BTN_BOARD_000",
+              "SYS_05BTN_BOARD_010"
+            ],
+            "problems": [],
+            "row_keys": 91,
+            "row_kinds": {
+              "Base": 126,
+              "None": 11,
+              "StringTableEntry": 142
+            },
+            "string_table_rows": 142,
+            "unique_keys": 91,
+            "widget_keys": 29,
+            "widget_ste_objects": 43
+          },
+          "detail": "texts_rows=279 kinds={'StringTableEntry': 142, 'Base': 126, 'None': 11} string_table_rows=142 widget_ste_objects=43 unique_keys=91 literal_rows=137",
+          "id": "text.ui_keys_localized",
+          "ok": true
+        },
+        {
+          "data": {
+            "fonts": {
+              "Amarante-Regular_Font": 11,
+              "Font_Heading": 19,
+              "Font_Main": 119,
+              "MiSans-Demibold_Font": 10,
+              "promptfont_Font": 11
+            },
+            "problems": []
+          },
+          "detail": "distinct_font_names=5 composite=2 wrappers=3 problems=0",
+          "id": "text.font_references",
+          "ok": true
+        },
+        {
+          "data": {
+            "loc_missing": 0,
+            "loc_strings_checked": 21705,
+            "per_language": {
+              "de": {
+                "chars": 5420,
+                "missing": 0,
+                "strings_checked": 421,
+                "unique_codepoints": 225
+              },
+              "en": {
+                "chars": 5086,
+                "missing": 0,
+                "strings_checked": 421,
+                "unique_codepoints": 224
+              },
+              "es-419": {
+                "chars": 5692,
+                "missing": 0,
+                "strings_checked": 421,
+                "unique_codepoints": 229
+              },
+              "es-ES": {
+                "chars": 5497,
+                "missing": 0,
+                "strings_checked": 421,
+                "unique_codepoints": 229
+              },
+              "fr": {
+                "chars": 5700,
+                "missing": 0,
+                "strings_checked": 421,
+                "unique_codepoints": 229
+              },
+              "it": {
+                "chars": 5621,
+                "missing": 0,
+                "strings_checked": 421,
+                "unique_codepoints": 221
+              },
+              "ja": {
+                "chars": 3440,
+                "missing": 0,
+                "strings_checked": 421,
+                "unique_codepoints": 331
+              },
+              "ko": {
+                "chars": 3538,
+                "missing": 0,
+                "strings_checked": 421,
+                "unique_codepoints": 395
+              },
+              "pl": {
+                "chars": 5376,
+                "missing": 0,
+                "strings_checked": 421,
+                "unique_codepoints": 228
+              },
+              "pt-BR": {
+                "chars": 5424,
+                "missing": 0,
+                "strings_checked": 421,
+                "unique_codepoints": 239
+              },
+              "ru": {
+                "chars": 5000,
+                "missing": 0,
+                "strings_checked": 421,
+                "unique_codepoints": 266
+              },
+              "th": {
+                "chars": 5058,
+                "missing": 0,
+                "strings_checked": 421,
+                "unique_codepoints": 265
+              },
+              "tr": {
+                "chars": 5195,
+                "missing": 0,
+                "strings_checked": 421,
+                "unique_codepoints": 232
+              },
+              "zh-Hans": {
+                "chars": 3085,
+                "missing": 0,
+                "strings_checked": 421,
+                "unique_codepoints": 409
+              },
+              "zh-Hant": {
+                "chars": 3150,
+                "missing": 0,
+                "strings_checked": 421,
+                "unique_codepoints": 395
+              }
+            },
+            "problems": []
+          },
+          "detail": "per-language UI strings=6315 chars=72282; all localization strings checked=21705 missing=0; language_problems=0",
+          "id": "text.glyph_resolution",
+          "ok": true
+        }
+      ],
+      "summary": {
+        "all_ok": true,
+        "checks_failed": 0,
+        "checks_passed": 5,
+        "checks_total": 5
+      }
+    }
+  },
+  "summary": {
+    "all_ok": true,
+    "checks_failed": 0,
+    "checks_passed": 38,
+    "checks_total": 38
+  },
+  "task": "p18",
+  "tool": "tools/ui/p18_agent17_font_text_parity.py"
+}

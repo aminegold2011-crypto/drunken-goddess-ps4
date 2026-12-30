@@ -71,7 +71,8 @@ void ScreenRuntime::reset_transient_state()
     original_visibility_.clear();
     original_percent_.clear();
     opacity_scale_.clear();
-    opacity_override_.clear();
+    render_opacity_.clear();
+    original_blur_strength_.clear();
     original_transform_.clear();
     appended_ranges_.clear();
     focused_ = -1;
@@ -431,7 +432,8 @@ int ScreenRuntime::clear_appended_children(const std::string& parent_path)
         trim(original_visibility_);
         trim(original_percent_);
         trim(opacity_scale_);
-        trim(opacity_override_);
+        trim(render_opacity_);
+        trim(original_blur_strength_);
         trim(original_transform_);
     }
     if (ranges.empty()) {
@@ -488,24 +490,55 @@ bool ScreenRuntime::clear_opacity_scale(const std::string& path)
     return true;
 }
 
-bool ScreenRuntime::set_opacity_override(const std::string& path, float opacity)
+bool ScreenRuntime::set_render_opacity(const std::string& path, float opacity)
 {
     const int idx = find_node(path);
     if (idx < 0) {
         return false;
     }
-    opacity_override_[idx] = std::clamp(opacity, 0.0f, 1.0f);
+    render_opacity_[idx] = std::clamp(opacity, 0.0f, 1.0f);
     request_recompute();
     return true;
 }
 
-bool ScreenRuntime::clear_opacity_override(const std::string& path)
+bool ScreenRuntime::clear_render_opacity(const std::string& path)
 {
     const int idx = find_node(path);
     if (idx < 0) {
         return false;
     }
-    opacity_override_.erase(idx);
+    render_opacity_.erase(idx);
+    request_recompute();
+    return true;
+}
+
+bool ScreenRuntime::set_blur_strength(const std::string& path, float strength)
+{
+    const int idx = find_node(path);
+    if (idx < 0) {
+        return false;
+    }
+    auto& node = model_.nodes[static_cast<std::size_t>(idx)];
+    if (original_blur_strength_.find(idx) == original_blur_strength_.end()) {
+        original_blur_strength_[idx] = node.blur_strength;
+    }
+    node.blur_strength = std::max(0.0f, strength);
+    request_recompute();
+    return true;
+}
+
+bool ScreenRuntime::clear_blur_strength(const std::string& path)
+{
+    const int idx = find_node(path);
+    if (idx < 0) {
+        return false;
+    }
+    const auto it = original_blur_strength_.find(idx);
+    if (it == original_blur_strength_.end()) {
+        return false;
+    }
+    model_.nodes[static_cast<std::size_t>(idx)].blur_strength = it->second;
+    original_blur_strength_.erase(it);
     request_recompute();
     return true;
 }
@@ -670,8 +703,8 @@ void ScreenRuntime::recompute()
                 scale = scale_it->second;
             }
             float base_opacity = node.render_opacity;
-            const auto override_it = opacity_override_.find(static_cast<int>(i));
-            if (override_it != opacity_override_.end()) {
+            const auto override_it = render_opacity_.find(static_cast<int>(i));
+            if (override_it != render_opacity_.end()) {
                 base_opacity = override_it->second;
             }
             opacity[i] = std::clamp(

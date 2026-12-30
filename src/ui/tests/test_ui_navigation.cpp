@@ -882,13 +882,15 @@ TEST_CASE("p18_anim_wb_title_parse_sample_and_apply_to_screen_runtime")
         return;
     }
 
-    // FadeOut_INST: single RenderOpacity track bound to WB_Title_C_67.
+    // FadeOut_INST: single RenderOpacity track; its binding targets the root
+    // user-widget export name WB_Title_C_67 (is_root_widget) which is remapped
+    // to the document root node "Root" (helper agent-33 fix).
     CHECK_NEAR(fade_out->duration_seconds(), 180001.0 / 60000.0, 1e-9);
     CHECK_EQ(fade_out->float_tracks.size(), static_cast<std::size_t>(1));
     CHECK_EQ(fade_out->transform_tracks.size(), static_cast<std::size_t>(0));
     CHECK_EQ(fade_out->visibility_tracks.size(), static_cast<std::size_t>(0));
     const flow::FloatTrack& fo = fade_out->float_tracks[0];
-    CHECK_EQ(fo.widget_name, std::string("WB_Title_C_67"));
+    CHECK_EQ(fo.widget_name, std::string("Root"));
     CHECK_EQ(fo.property, std::string("RenderOpacity"));
     CHECK_EQ(fo.curve.keys.size(), static_cast<std::size_t>(3));
     CHECK_NEAR(fo.curve.sample(0.0), 1.0, 1e-9);
@@ -979,13 +981,13 @@ TEST_CASE("p18_anim_wb_title_parse_sample_and_apply_to_screen_runtime")
     flow::apply_animation_state(rt, empty, &previous, &unresolved);
     CHECK_NEAR(rt.layout().opacity[black_sz], 0.0f, 1e-6f);
 
-    // FadeOut_INST binds the root user-widget export name WB_Title_C_67, which is
-    // not a node name in the runtime node tree (root node is "Root"); apply
-    // reports it as unresolved rather than guessing a mapping.
+    // FadeOut_INST binds the root user-widget export name WB_Title_C_67, which
+    // parse remaps to the document root node "Root"; apply resolves it and
+    // fades the whole title subtree (root opacity 0.5 -> children inherit 0.5).
     std::vector<flow::ActiveAnimationRef> fo_active;
     fo_active.push_back(flow::ActiveAnimationRef{fade_out, 0.75, 1.0, false});
     flow::LayerAnimationState fo_state = flow::sample_animation_state(fo_active, {});
-    auto foit = fo_state.opacity_scale.find("WB_Title_C_67");
+    auto foit = fo_state.opacity_scale.find("Root");
     CHECK(foit != fo_state.opacity_scale.end());
     if (foit != fo_state.opacity_scale.end()) {
         CHECK_NEAR(foit->second, 0.5f, 1e-4f);
@@ -993,10 +995,10 @@ TEST_CASE("p18_anim_wb_title_parse_sample_and_apply_to_screen_runtime")
     std::vector<std::string> fo_unresolved;
     flow::LayerAnimationState fo_prev;
     flow::apply_animation_state(rt, fo_state, &fo_prev, &fo_unresolved);
-    CHECK_EQ(fo_unresolved.size(), static_cast<std::size_t>(1));
-    if (!fo_unresolved.empty()) {
-        CHECK_EQ(fo_unresolved[0], std::string("WB_Title_C_67"));
-    }
+    CHECK(fo_unresolved.empty());
+    CHECK_NEAR(rt.layout().opacity[overlay_sz], 0.5f, 1e-4f);
+    flow::apply_animation_state(rt, empty, &fo_prev, &fo_unresolved);
+    CHECK(fo_unresolved.empty());
     CHECK_NEAR(rt.layout().opacity[overlay_sz], 1.0f, 1e-6f);
 }
 
@@ -1177,7 +1179,9 @@ TEST_CASE("p18_anim_wb_gamemenu_linear_and_wb_runskill_blurstrength")
     }
     CHECK_NEAR(menu_in->duration_seconds(), 43201.0 / 60000.0, 1e-9);
     CHECK_EQ(menu_in->float_tracks.size(), static_cast<std::size_t>(20));
-    CHECK_EQ(menu_in->transform_tracks.size(), static_cast<std::size_t>(16));
+    // 17 transform tracks including the scale-only WB_Common_Frame section
+    // (helper agent-33 closed the scale-only parse gap).
+    CHECK_EQ(menu_in->transform_tracks.size(), static_cast<std::size_t>(17));
     CHECK_EQ(menu_in->visibility_tracks.size(), static_cast<std::size_t>(0));
 
     std::vector<flow::ActiveAnimationRef> menu_active;
@@ -1193,9 +1197,15 @@ TEST_CASE("p18_anim_wb_gamemenu_linear_and_wb_runskill_blurstrength")
     if (bg != menu_state.opacity_scale.end()) {
         CHECK_NEAR(bg->second, 4500.0 / 10800.0, 1e-5f);
     }
-    // WB_Common_Frame's Scale-only transform track (0: 1.05 -> 16800: 1.0) has
-    // no Translation channel and is therefore not parsed (same gap as above).
-    CHECK(menu_state.transforms.find("WB_Common_Frame") == menu_state.transforms.end());
+    // WB_Common_Frame's Scale-only transform track (0: 1.05 -> 16800: 1.0) is
+    // parsed and sampled even without a Translation channel (agent-33 fix).
+    auto frame_tr = menu_state.transforms.find("WB_Common_Frame");
+    CHECK(frame_tr != menu_state.transforms.end());
+    if (frame_tr != menu_state.transforms.end()) {
+        CHECK(frame_tr->second.present);
+        CHECK(frame_tr->second.scale.x > 1.03f && frame_tr->second.scale.x < 1.05f);
+        CHECK_NEAR(frame_tr->second.scale.x, frame_tr->second.scale.y, 1e-5f);
+    }
 
     std::vector<flow::ActiveAnimationRef> menu_late_active;
     menu_late_active.push_back(flow::ActiveAnimationRef{menu_in, 0.6, 1.0, false});  // frame 36000
@@ -1321,9 +1331,18 @@ TEST_CASE("p18_anim_known_gap_scale_only_transform_tracks_are_skipped")
     const flow::WidgetAnimation* change = flow::find_animation(anims_parsed, "ChangeToCard_INST");
     CHECK(change != nullptr);
     if (change != nullptr) {
+        // Agent-33 fix: the scale-only transform section bound to widget
+        // "Image" (10 constant keys, source display label "Image 10") is now
+        // parsed as a real transform track instead of being skipped.
         CHECK_EQ(change->float_tracks.size(), static_cast<std::size_t>(0));
-        CHECK_EQ(change->transform_tracks.size(), static_cast<std::size_t>(0));
+        CHECK_EQ(change->transform_tracks.size(), static_cast<std::size_t>(1));
         CHECK_EQ(change->visibility_tracks.size(), static_cast<std::size_t>(0));
-        CHECK(change->empty());
+        CHECK(!change->empty());
+        if (!change->transform_tracks.empty()) {
+            const flow::TransformTrack& tt = change->transform_tracks[0];
+            CHECK_EQ(tt.widget_name, std::string("Image"));
+            CHECK(!tt.scale_x.empty());
+            CHECK_NEAR(tt.scale_x.sample(0.0), 1.39, 1e-4);
+        }
     }
 }

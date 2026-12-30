@@ -310,7 +310,8 @@ int main(int argc, char** argv)
         "render visited=%u texture_quads=%u solid_quads=%u glyph_quads=%u "
         "shadow_glyph_quads=%u text_blocks=%u focus_outlines=%u text_quads=%u\n"
         "resources placeholders=%u unresolved=%u video_brushes=%u material_brushes=%u "
-        "sprite_brushes=%u upload_failures=%u glyph_page_failures=%u glyph_quads_skipped=%u "
+        "sprite_brushes=%u sprite_quads=%u unresolved_sprite_brushes=%u upload_failures=%u "
+        "glyph_page_failures=%u glyph_quads_skipped=%u "
         "text_missing_glyphs=%u "
         "(replacement=%u missing_box=%u) texture_paths=%zu font_stacks=%zu\n"
         "transform nodes=%u quads=%u rotated=%u fit_text_shrinks=%u\n"
@@ -322,7 +323,8 @@ int main(int argc, char** argv)
         runtime.focused(), st.nodes_visited, st.texture_quads, st.solid_quads,
         st.glyph_quads, st.shadow_glyph_quads, st.text_blocks, st.focus_outlines,
         st.glyph_quads + st.shadow_glyph_quads, st.placeholder_quads, st.unresolved_brushes,
-        st.video_brushes, st.material_brushes, st.sprite_brushes, st.texture_upload_failures,
+        st.video_brushes, st.material_brushes, st.sprite_brushes, st.sprite_quads,
+        st.unresolved_sprite_brushes, st.texture_upload_failures,
         st.glyph_page_failures, st.glyph_quads_skipped,
         st.text_missing_glyphs, st.text_replacement_glyphs, st.text_missing_boxes,
         st.texture_paths_used.size(), st.font_stacks_used.size(), st.transformed_nodes,
@@ -366,6 +368,7 @@ int main(int argc, char** argv)
                         "\"glyph_quads\": %u, \"shadow_glyph_quads\": %u, \"text_blocks\": %u, "
                         "\"focus_outlines\": %u, \"placeholders\": %u, \"unresolved\": %u, "
                         "\"video_brushes\": %u, \"material_brushes\": %u, \"sprite_brushes\": %u, "
+                        "\"sprite_quads\": %u, \"unresolved_sprite_brushes\": %u, "
                         "\"upload_failures\": %u, \"glyph_page_failures\": %u, "
                         "\"glyph_quads_skipped\": %u, \"text_missing_glyphs\": %u, "
                         "\"text_replacement_glyphs\": %u, \"text_missing_boxes\": %u, "
@@ -376,7 +379,8 @@ int main(int argc, char** argv)
                      st.nodes_visited, st.texture_quads, st.solid_quads, st.glyph_quads,
                      st.shadow_glyph_quads, st.text_blocks, st.focus_outlines,
                      st.placeholder_quads, st.unresolved_brushes, st.video_brushes,
-                     st.material_brushes, st.sprite_brushes, st.texture_upload_failures,
+                     st.material_brushes, st.sprite_brushes, st.sprite_quads,
+                     st.unresolved_sprite_brushes, st.texture_upload_failures,
                      st.glyph_page_failures, st.glyph_quads_skipped, st.text_missing_glyphs,
                      st.text_replacement_glyphs, st.text_missing_boxes, st.transformed_nodes,
                      st.transformed_quads, st.rotated_quads, st.fit_text_shrinks,

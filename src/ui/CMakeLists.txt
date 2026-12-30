@@ -61,12 +61,14 @@ set(DG_UI_SOURCES
     runtime/ui_model.cpp
     runtime/ui_catalog.cpp
     runtime/ui_extracted.cpp
+    runtime/ui_native_overkill_bonus.cpp
     runtime/ui_layout_engine.cpp
     runtime/ui_screen_runtime.cpp
     runtime/ui_screen_renderer.cpp
     flow/ui_animation.cpp
     flow/ui_navigation.cpp
     flow/ui_flow_runtime.cpp
+    flow/ui_runtime_content.cpp
     screens/x07_bundle.cpp
     screens/ui_bindings.cpp
     screens/screen_manager.cpp

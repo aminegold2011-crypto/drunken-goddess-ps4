@@ -91,11 +91,15 @@ public:
     // Both are saved/restored like the other runtime overrides.
     bool set_opacity_scale(const std::string& path, float scale);
     bool clear_opacity_scale(const std::string& path);
-    // Absolute RenderOpacity override (UMG animation tracks replace the
-    // widget's authored RenderOpacity instead of scaling it, so widgets whose
-    // base RenderOpacity is 0.0 can fade in).
-    bool set_opacity_override(const std::string& path, float opacity);
-    bool clear_opacity_override(const std::string& path);
+    // Absolute RenderOpacity override (UMG RenderOpacity animation tracks
+    // assign the property absolutely, so widgets authored with RenderOpacity=0
+    // can fade in), unlike the multiplicative set_opacity_scale above.
+    bool set_render_opacity(const std::string& path, float opacity);
+    bool clear_render_opacity(const std::string& path);
+    // Runtime BlurStrength override for BackgroundBlur widgets (UMG
+    // FloatTrack "BlurStrength" sections); restores authored value on clear.
+    bool set_blur_strength(const std::string& path, float strength);
+    bool clear_blur_strength(const std::string& path);
     bool set_render_transform(const std::string& path, const RenderTransformData& transform);
     bool clear_render_transform(const std::string& path);
     void refresh();
@@ -201,7 +205,8 @@ private:
     std::unordered_map<int, Visibility> original_visibility_;
     std::unordered_map<int, float> original_percent_;
     std::unordered_map<int, float> opacity_scale_;
-    std::unordered_map<int, float> opacity_override_;
+    std::unordered_map<int, float> render_opacity_;
+    std::unordered_map<int, float> original_blur_strength_;
     std::unordered_map<int, RenderTransformData> original_transform_;
     std::unordered_map<int, std::vector<std::pair<int, int>>> appended_ranges_;
     std::vector<int> paint_order_;
