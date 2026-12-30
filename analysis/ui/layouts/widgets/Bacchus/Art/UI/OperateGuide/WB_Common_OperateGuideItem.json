@@ -1,0 +1,393 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/OperateGuide/WB_Common_OperateGuideItem",
+  "file": "Bacchus/Art/UI/OperateGuide/WB_Common_OperateGuideItem.uasset",
+  "asset_name": "WB_Common_OperateGuideItem",
+  "counts": {
+    "exports": 15,
+    "widgets": 5,
+    "widgets_reachable": 5,
+    "slot_exports": 4,
+    "widget_slots": 4,
+    "texts": 3,
+    "animations": 0,
+    "asset_refs": 2,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_Common_OperateGuideItem_C",
+    "BCS_OperateGuideItem",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_Common_OperateGuideItem_C",
+    "class_export_index": 13,
+    "parent_class": "BCS_OperateGuideItem",
+    "class_hierarchy": [
+      "WB_Common_OperateGuideItem_C",
+      "BCS_OperateGuideItem",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 14,
+    "root_widget_export": "HorizontalBox_22",
+    "animation_names": [],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {
+      "In Text": "0FC1BE30425AB5ABDB93D593FC80B08C",
+      "TextBlock_54": "CFF8D6D947592CA34F4922BD80B68FB7"
+    },
+    "default_class_object_export": "Default__WB_Common_OperateGuideItem_C",
+    "default_class_object_export_index": 12,
+    "defaults": {
+      "UberGraphFrame": {},
+      "In Text": {
+        "history_type": "Base",
+        "flags": "0",
+        "text": "選択",
+        "key": "1750907248CB0D6C326F3F989A7AA8C7",
+        "namespace": "",
+        "source_string": "選択",
+        "localized_string": "選択"
+      },
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "b_class_requires_native_tick": true,
+    "uber_graph_function": {
+      "name": "ExecuteUbergraph_WB_Common_OperateGuideItem",
+      "class": "Function",
+      "path": "/Game/Bacchus/Art/UI/OperateGuide/WB_Common_OperateGuideItem.WB_Common_OperateGuideItem_C:ExecuteUbergraph_WB_Common_OperateGuideItem",
+      "kind": "export",
+      "export_index": 2
+    }
+  },
+  "root_widget": "HorizontalBox_22",
+  "widgets": [
+    {
+      "path": "HorizontalBox_22",
+      "name": "HorizontalBox_22",
+      "export_index": 4,
+      "class": "HorizontalBox",
+      "class_hierarchy": [
+        "HorizontalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "HorizontalBox_22/GlyphText",
+        "HorizontalBox_22/Spacer_14",
+        "HorizontalBox_22/TextBlock_54",
+        "HorizontalBox_22/Spacer_40"
+      ],
+      "children_count": 4
+    },
+    {
+      "path": "HorizontalBox_22/GlyphText",
+      "name": "GlyphText",
+      "export_index": 0,
+      "class": "BCS_ButtonGuideGlyph",
+      "class_hierarchy": [
+        "BCS_ButtonGuideGlyph",
+        "TextBlock",
+        "TextLayoutWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "HorizontalBox_22",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_4",
+        "export_index": 8,
+        "class": "HorizontalBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": true,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "text": {
+        "history_type": "Base",
+        "flags": "Immutable",
+        "text": "Text Block",
+        "key": "TextBlockDefaultValue",
+        "namespace": "UMG",
+        "source_string": "Text Block",
+        "localized_string": "Text Block"
+      },
+      "font": {
+        "FontObject": {
+          "name": "promptfont_Font",
+          "class": "Font",
+          "path": "/Game/Bacchus/Gameplay/Font/promptfont_Font.promptfont_Font",
+          "kind": "import"
+        },
+        "TypefaceFontName": "None",
+        "Size": 30.0
+      },
+      "properties": {
+        "Action": "EBCS_ButtonGuideAction::Select",
+        "ColorAndOpacity": {
+          "SpecifiedColor": {
+            "r": 0.402,
+            "g": 0.3763,
+            "b": 0.402,
+            "a": 1.0,
+            "hex": "AAA5AA"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "HorizontalBox_22/Spacer_14",
+      "name": "Spacer_14",
+      "export_index": 9,
+      "class": "Spacer",
+      "class_hierarchy": [
+        "Spacer",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "HorizontalBox_22",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_2",
+        "export_index": 6,
+        "class": "HorizontalBoxSlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Size": {
+          "x": 14.0,
+          "y": 20.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "HorizontalBox_22/TextBlock_54",
+      "name": "TextBlock_54",
+      "export_index": 11,
+      "class": "TextBlock",
+      "class_hierarchy": [
+        "TextBlock",
+        "TextLayoutWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "HorizontalBox_22",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_1",
+        "export_index": 5,
+        "class": "HorizontalBoxSlot",
+        "order": 2,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": true,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "text": {
+        "history_type": "Base",
+        "flags": "0",
+        "text": "Select",
+        "key": "816BFCA34C1681456E071C847E104CA3",
+        "namespace": "",
+        "source_string": "Select",
+        "localized_string": "Select"
+      },
+      "font": {
+        "FontObject": {
+          "name": "Font_Main",
+          "class": "Font",
+          "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+          "kind": "import"
+        },
+        "TypefaceFontName": "Main",
+        "Size": 21.0
+      },
+      "properties": {
+        "ColorAndOpacity": {
+          "SpecifiedColor": {
+            "r": 0.402,
+            "g": 0.3763,
+            "b": 0.402,
+            "a": 1.0,
+            "hex": "AAA5AA"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "HorizontalBox_22/Spacer_40",
+      "name": "Spacer_40",
+      "export_index": 10,
+      "class": "Spacer",
+      "class_hierarchy": [
+        "Spacer",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "HorizontalBox_22",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_3",
+        "export_index": 7,
+        "class": "HorizontalBoxSlot",
+        "order": 3,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Size": {
+          "x": 40.0,
+          "y": 20.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [
+    {
+      "location": "widget:HorizontalBox_22/GlyphText.Text",
+      "history_type": "Base",
+      "flags": "Immutable",
+      "text": "Text Block",
+      "key": "TextBlockDefaultValue",
+      "namespace": "UMG",
+      "source_string": "Text Block",
+      "localized_string": "Text Block"
+    },
+    {
+      "location": "widget:HorizontalBox_22/TextBlock_54.Text",
+      "history_type": "Base",
+      "flags": "0",
+      "text": "Select",
+      "key": "816BFCA34C1681456E071C847E104CA3",
+      "namespace": "",
+      "source_string": "Select",
+      "localized_string": "Select"
+    },
+    {
+      "location": "default:Default__WB_Common_OperateGuideItem_C.In Text",
+      "history_type": "Base",
+      "flags": "0",
+      "text": "選択",
+      "key": "1750907248CB0D6C326F3F989A7AA8C7",
+      "namespace": "",
+      "source_string": "選択",
+      "localized_string": "選択"
+    }
+  ],
+  "animations": [],
+  "asset_refs": [
+    {
+      "name": "Font_Main",
+      "class": "Font",
+      "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:HorizontalBox_22/TextBlock_54.Font.FontObject"
+      ]
+    },
+    {
+      "name": "promptfont_Font",
+      "class": "Font",
+      "path": "/Game/Bacchus/Gameplay/Font/promptfont_Font.promptfont_Font",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:HorizontalBox_22/GlyphText.Font.FontObject"
+      ]
+    }
+  ],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "common_ui",
+    "groups": [
+      "common_ui"
+    ]
+  }
+}
