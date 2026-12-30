@@ -1,298 +1,279 @@
-# p20 helper — independent verification of agent-44/p20 @ 486a7c44
+# p20 helper — evidence / acceptance audit (agent-35)
 
-Agent: **agent-35** (review/verify helper on p20; branch `agent-35/help-p20`).
-Owner branch audited: `agent-44/p20` @ `486a7c44314e754d20c3406ea93e0ad42ccf90a0`
-("p20: merge p74 host A/V playback harness"), fetched again at 16:24 UTC with no
-new commits. All work below is new-files-only; no owner/peer file was edited.
+Agent: **agent-35** (p20 helper; assignment note at 17:51 UTC: "evidence/acceptance
+audit for p20 trace and host flow"). Branch: `agent-35/help-p20`. All work is
+new-files-only; no owner or peer file was edited. Two audit phases are recorded
+here:
 
-> Assignment note: this session was launched as p20 helper at 16:00:40 UTC; the
-> coordinator's p20 split/reassignment at 16:02:01 UTC recorded agent-35 as
-> `reassigned ... now -> p94` and marked the p20 helper record done. This audit
-> was already in progress and is delivered on `agent-35/help-p20` as independent
-> evidence for the owner and the p88/p89/p90 split slices.
+- **Phase A (earlier, 16:27 UTC):** audit of `origin/agent-44/p20` @
+  `486a7c44314e754d20c3406ea93e0ad42ccf90a0`. Tool
+  `tools/qa/p20_agent35_verify.py`, evidence
+  `analysis/parity/p20_agent35_verification.json` (the p20 split-1/4 owner
+  `src/playthrough/**` did not exist on that head).
+- **Phase B (current, 18:03-18:16 UTC):** audit of the owner's refreshed
+  `src/playthrough/**` WIP snapshot (read-only copy taken from agent-44's
+  working tree at 18:03 UTC; `origin/agent-44/p20` was still
+  `486a7c44314e754d20c3406ea93e0ad42ccf90a0` and the owner WIP was uncommitted
+  when this audit ran). Tool
+  `tools/qa/p20_agent35_acceptance_audit.py`, evidence
+  `analysis/parity/p20_agent35_acceptance_audit.json`.
 
 ## Summary
 
-**Verdict: BLOCKED — p20 acceptance is not met at `486a7c44`.**
+**Phase B verdict on the audited WIP snapshot: FAIL (18/20 hard checks pass;
+2 open hard checks + 9 documented gaps).**
 
-- Clean Release Ninja build at `C:\dgps4-a35\build-p20-a35` (GNU g++ 14.2.0,
-  `-DDG_BUILD_TESTS=ON`): **586 targets, exit 0** (`build.log`).
-- Full ctest: **180/180 passed, 0 failed, 23.25 s** (`ctest.log`).
-- A deterministic scripted 150-tick host run is reproducible byte-for-byte
-  across two fresh save directories, and reaches:
-  `boot_checks -> loading -> boot_notice -> boot_logo -> language_select ->
-  title -> gameplay -> pause -> settings -> pause -> gameplay`.
-- **Missing from the host playthrough:** menu/difficulty/opening/tutorial,
-  bar round(s), search, result/level screen, real pause/settings UI, and
-  gameplay save/load. The app shell's `gameplay`, `pause` and `settings`
-  states are explicitly self-described clean-room cards over an embedded
-  bitmap fallback font (`src/runtime/app_scene.h:5-12`), not recovered logic.
-- **Trace contract split confirmed:** the raw `--jsonl-trace` passes the p51
-  contract (`trace_contract.py`, exit 0, 184 records) but is rejected by the
-  p14 validator (`run_parity.py validate`, exit 1,
-  `header: missing required field 'provenance' (+3226 more)`).
-- **p14 gate:** default gate passes **6/6 synthetic goldens**
-  (`host_smoke_ok=true`), but `--require-original` exits 1 with
-  `original=0, synthetic=6` — no original goldens in this snapshot.
-- **Strict placeholder scan:** FAIL, **45 blockers + 36 warnings = 81
-  findings**, 10/10 rules triggered across 271 files. Direct playthrough-path
-  defects are also visible in `app_scene.h/.cpp` (clean-room states, embedded
-  5x7 bitmap fallback font) independent of the scanner.
-- Required owner deliverables `docs/parity_playthrough.md`, `reports/tasks/p20.md`
-  and any end-to-end trace/golden are absent from `486a7c44`.
+What passes (independently built and observed in this environment):
 
-Confirmed findings vs hypotheses/blockers are separated below.
+- Owner WIP snapshot built cleanly on base `486a7c44` (MinGW g++ 14.2.0,
+  CMake 3.31.6, Ninja Release): `dg_playthrough_tests` 2/2 PASS and
+  `dg_playthrough` incremental build 9 steps exit 0 (full 203-target build of
+  the same overlay succeeded earlier).
+- Deterministic trace: **730 records, 98,170 bytes, SHA-256
+  `e5c546ee7c3e3251a3bac46dc034a06427044082c4125db5d2380e0a79ba4246`**,
+  byte-identical across two fresh builds/runs with fresh save dirs;
+  `final_tick=2673`, `final_screen=load`, `ok=1`.
+- Canonical `dg-parity-trace-v1` validation PASS
+  (`tools/parity/run_parity.py validate`, 0 errors); agent-7 profile
+  `tools/parity/p20_trace_tool.py validate` **9/9 PASS**, `determinism` PASS,
+  `check-golden` PASS against `analysis/parity/p20_trace_golden.json`.
+- Ten p20 screens covered in both header and state records: `boot, title,
+  menu, bar_round, search, result, pause, settings, save, load` (plus
+  `gameplay`, `video`). Cue types present: `input 39, event 557, audio 14,
+  video 2, ui 32, save 6`; records by type also `state 74, score 4`.
+- Save/load digest pairs match on disk for both payload slots: `profile`
+  3,577 B sha256 `0f0515a6...` saved tick 2651 / loaded tick 2671; `settings`
+  1,144 B sha256 `f8dd4a45...` saved tick 2652 / loaded tick 2672.
+- **Audio cues independently verified:** the 14 `audio` records are an exact
+  projection of `analysis/parity/p20_av_cue_table.json` (regenerates
+  byte-identically, SHA-256
+  `5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052`, 50
+  scripts / 109 entries) for the 5 EventScripts dispatched in the r15 scenario
+  (`CS_EVENT_000_00` tick 2571 = 6, `CS_EVENT_010_00` tick 2590 = 2,
+  `CS_Battle_Win` tick 2590 = 1, `CS_Battle_Lose` tick 2596 = 2,
+  `CS_EVENT_020_00` tick 2601 = 3). I separately read
+  `analysis/gameplay/story_bundle.json` and confirmed those 5 scripts contain
+  exactly those 14 direct root `PlaySE`/`PlayBGM` commands
+  (`outer_export_index == root_export_index`); nested/conditional commands are
+  correctly excluded.
+- `docs/parity_playthrough.md` (18,798 B, SHA-256 `3fa7a054...`) is present
+  and honest: its counts (730/728, per-stage 108/12/577/13/11/3/5, 17 distinct
+  EventScripts / 57 `script`+`script_completed` pairs, audio table, save
+  digests) match the trace, and it explicitly labels the trace "not an
+  original-game capture" and lists audio projection, DGRS save format,
+  composition boundaries and host-only scope as limitations.
+- The committed reference trace `analysis/parity/p20_full_playthrough.trace.jsonl`
+  and `analysis/parity/p20_trace_golden.json` match the fresh run digest.
+- Static source audit: `src/playthrough/**` has no clean-room `app_scene` /
+  `runtime_app` references and no placeholder/TODO/fallback markers; the
+  playthrough target links recovered modules `dg_boot_harness`,
+  `dg_gameplay_session`, `dg_search_runtime`, `dg_scoring_ui`,
+  `dg_persistence`, `dg_ui`, `dg_scoring`, `dg_save` with no clean-room libs.
 
-## Findings
+Open hard checks (why the WIP snapshot is not yet acceptable):
 
-### Confirmed — build, tests, deterministic scripted host flow
+1. **Pre-p86 scoring adapters (high fidelity blocker).** The trace carries the
+   pre-p86 synthetic U08 coin hook: `victory_coin` tick 2590
+   `base=100 coins=200 resolved=true unresolved=U08`, score `coins` delta 200,
+   and `result_status_rows=6` / 47 UI bindings. `486a7c44`
+   `src/gameplay/main_game_session.cpp:2325` still installs
+   `victory_coin_reward = [] { return 100; }` ("Host policy for U08"), and
+   `tests/scoring_ui/test_scoring_ui.cpp:456` still pins `status_rows >= 6`.
+   `origin/agent-5/p86` @ `3249452b` removes that hook and uses the recovered
+   p07 U08 default (`scoring.cpp`: `coins_before_multipliers = 0`,
+   `unresolved_id = "U08"` only on the unresolved fallback) with
+   `tests/scoring_ui/test_scoring_ui.cpp:456` asserting `status_rows == 4`;
+   `git merge-base --is-ancestor origin/done/p86 origin/agent-44/p20` is false
+   (p86 is not merged). Helper agent-47 reported the same divergence
+   independently (5 merge conflicts; session trace hash changes
+   `18ab3286... -> 9b591e95...`). The owner needs to merge
+   `origin/agent-5/p86` @ `3249452b`, regenerate the trace/reference/golden and
+   update `docs/parity_playthrough.md` (`status_rows 6 -> 4`, victory coin
+   100/200 -> 0/0, session hash) before the trace is published as final.
+2. **`reports/tasks/p20.md` absent** at the time of this audit (owner said it
+   is being written); runner, docs, trace and golden deliverables otherwise
+   present.
 
-- Configured cache (`build-p20-a35/CMakeCache.txt`): `CMAKE_BUILD_TYPE=Release`,
-  `CMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe` (GNU 14.2.0),
-  `CMAKE_GENERATOR=Ninja`, `DG_BUILD_TESTS=ON`.
-- `cmake --build C:\dgps4-a35\build-p20-a35 -- -j8 > build.log` -> exit 0,
-  586 targets (last progress `[585/586]`; log 667 lines).
-- `ctest --test-dir C:\dgps4-a35\build-p20-a35 --output-on-failure > ctest.log`
-  -> `100% tests passed, 0 tests failed out of 180`; real 23.25 s.
-- Re-runnable audit tool
-  `tools/qa/p20_agent35_verify.py` (SHA-256
-  `68b7a3f0e770dc0b4eff410d0b0c824bbbeb1a2092963b3027b42e5b016cc02d`)
-  ran against `build-p20-a35\bin\dg_runtime.exe` (4,305,493 bytes, SHA-256
-  `a4e71b443bd0a5a9f54b49a231754660329853237af75c096232e4a51e341e17`):
-  - Input script: generated 305-byte ASCII script, SHA-256
-    `b5b9eb28c5a4b5fcb0ba82056217f4bd4a5decfbd423e597cf3ca710ee7c3169`,
-    138 applied input frames.
-  - Two fresh-save runs (150 ticks, `--backend software`, 320x180,
-    `--log-level off`, `--no-telemetry`) produced identical outputs:
-    - JSONL: 57,719 bytes, SHA-256
-      `8e2c6607e0b1e5a4d39451b92d1932d0c24e0465cfee734a960941c231be7756`
-    - legacy trace: 32,401 bytes, SHA-256
-      `2c00cbac8d30a1a5296028070ea28d15e4803a6fea8b50bac454180beb8d486a`
-    - golden: 669 bytes, SHA-256
-      `8534b85a9813e0f0c0ed2644af121466d23faab1815b4c54410d0ef3bd49df48`
-  - Trace tick counts: loading 2, boot_notice 38, boot_logo 42,
-    language_select 6, title 6, gameplay 26, pause 18, settings 12.
-  - State-transition ticks: boot_checks t1, loading t1, boot_notice t3,
-    boot_logo t41, language_select t83, title t89, gameplay t95, pause t103,
-    settings t115, pause t127, gameplay t133.
-  - Summary: `final_state=gameplay`, `score=0`, `entered_gameplay=true`,
-    `last_title_action=NewGame`, `last_ui_event=pause_resume`,
-    `boot.trace_hash=3a5b1dcac14665a0`, framebuffer PNG/SHA
-    `bf1f18a272a87ae63d6ca42f650829e084c97d15202eba4d06fec08d1677c68d`,
-    184 JSONL records
-    (`audio_cue=6, header=1, input=150, save_event=2, screen=11,
-    state_transition=11, summary=1, video_cue=2`).
-  - Note the only interactive event in gameplay is `kMenuConfirm` adding 10
-    score (see below); the scripted flow exits gameplay before confirming, so
-    final score stays 0.
+Documented gaps (reported, not hidden; see `gaps` in the JSON):
 
-### Confirmed — playthrough stages missing or clean-room
+- `eventscript_vm_not_linked` (high): `dg_playthrough_core` does not link
+  `dg_event_runtime`/`dg_story`; audio cues are a recovered p13 table
+  projection emitted at script dispatch ticks, not EventScript VM playback.
+  Docs limitation 3 states this; the brief's "recovered EventScript ... logic"
+  remains partly unmet.
+- `post_title_stages_have_no_input_records` (medium): all 39 `input` records
+  belong to the boot harness prefix (ticks 0-2549); menu/bar_round/search/
+  result/save/load are scripted module calls with no input records.
+- `hand_authored_stage_transitions` (medium): 6 post-menu `state replace`
+  records at fixed tick bases (2550, 2570, 2610, 2630, 2650, 2670) are emitted
+  by the composition, not one recovered state machine; stages run as
+  independent recovered scenarios.
+- `save_schema_clean_room_dgrs` (medium): save/load uses the port's clean-room
+  DGRS `PersistenceService`, not original UE save layout; load re-hashes the
+  same files after equality checks.
+- `original_golden_gate_status` (medium): p02/p49 original goldens are
+  reference-only (`gate=false`); no port trace is diff-gated to an original.
+  Helper agent-1's 3 `add-golden` commands make `gate --require-original` pass
+  6/6 synthetic + 3 original loaded in my worktree (manifest SHA-256
+  `accc66b5...`); owner tree manifest is unchanged (`5694ad07...`, 0 original
+  entries), so the owner must decide whether to commit those originals entries.
+- `audio_cue_semantics_scope` (medium): 14 cues from 5 of 17 dispatched
+  scripts only; no audio for boot/title/menu/search/result/save; conditional,
+  `StopSE`/`StopBGM`, movie and intra-script Wait timing not modelled.
+- `growth_transition_inputs` (low): result growth bind event tick 2630 uses
+  `total_xp_before=0 xp_granted=0 level=1->1 status_rows=6 bound=47`, mirroring
+  the r15 loss-round GameOver trace (session `add_battle_xp` at 2601 also
+  `xp=0`); not an invented value, but it is a scenario input, not derived from
+  the search stage.
+- `docs_honesty_keywords` (low): automated keyword heuristic only; manual
+  review found the limitations documented (see above).
 
-- `src/runtime/runtime_app.cpp:120-122` defines app states as only
-  `gameplay`, `pause`, `settings`; `card_for_state` (lines 146+) renders those
-  three as cards.
-- Title callback `src/runtime/runtime_app.cpp:813-831` maps `NewGame` **and**
-  `Continue` to `make_gameplay_state`, `Settings` to
-  `make_settings_overlay_state`, `Exit` to quit. There is no `Search`, round,
-  result, load or save-slot transition.
-- `src/runtime/app_scene.h:5-12` says:
-  - `TextRenderer with an empty FontStack (deterministic embedded bitmap
-    fallback font; no game font binaries are required)` — violates the real
-    asset/UI requirement (p88/p90 scope as well);
-  - `The gameplay / pause / settings states below are deliberately small clean
-    room states ... later gameplay tasks plug into.`
-- `src/runtime/app_scene.cpp`:
-  - `GameplayState` (line 29) handles `kMenuConfirm` at line 49 with
-    `shared_->score += 10;` — no board, bottles, turns, drinks, hand, RNG,
-    EventScript, Fam/search or round state.
-  - `PauseState` (line 93) has only `{"RESUME", "SETTINGS", "QUIT"}` (line 176).
-  - `SettingsOverlayState` (line 182) only toggles
-    `"AUDIO UI TONE: HIGH" / "AUDIO UI TONE: NORMAL"` (line 226) and has no
-    settings persistence callback.
-- `src/runtime/CMakeLists.txt` links `dg_bar_runtime` and `dg_search_runtime`
-  as dependencies, but the `dg_runtime_app` source list (`app_scene.cpp`,
-  `runtime_app.cpp`, etc.) never references `search_runtime`,
-  `make_search_state`, `result_state`, `MainGameSession`/`main_game_session`,
-  or `ui_flow_runtime`. `runtime_cmake_has_main_game_session=false`.
-- A recovered 22-state session controller does exist separately in
-  `src/gameplay/main_game_session.*` with harness `dg_gameplay_session_trace`
-  (`full_round`: 559 entries, 32 ticks, trace hash `18ab32864d7c9869`, ctest
-  passes), but it is **not linked or driven by `dg_runtime`** (not in runtime
-  app deps). Its tests do not make the host playthrough end-to-end.
-
-### Confirmed — save/load behavior
-
-- Fresh-save full run wrote exactly two files under `--save-dir`:
-  - `GameUserSettings.ini` (464 B, SHA-256
-    `e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83`,
-    starts `[/Script/Bacchus.BCS_GameUserSettings]` with recovered defaults);
-  - `SystemData.sav` (1,866 B, SHA-256
-    `4f779c2556ab23f669b610600fbe303cbce2785cd7659bbf0017f3d672686be1`,
-    `GVAS` magic, version 3, culture `en`).
-- No `GameData.sav` or `ChallengeData.sav` was created; no gameplay save
-  writer exists in the runtime app sources.
-- Resume run (60 ticks, no script, same `--save-dir`) took only
-  `boot_checks -> loading -> title (t3)` and stayed in title; it skipped
-  boot_notice/logo/language because `SystemData.sav` exists, and left the two
-  save files byte-identical (`saves=0`). No Continue-to-loaded-bar or
-  gameplay resume behavior exists to test.
-- Therefore boot system persistence works (host-policy mapping in
-  `src/runtime/bcs_runtime.h:18-22`), but the p20 `save/load` stage is only
-  partial/absent for gameplay.
-
-### Confirmed — trace contracts and parity artifacts
-
-- `python tools/parity/trace_contract.py <run1.jsonl>` -> exit 0, JSON
-  `{"final_state":"gameplay","record_counts":{"audio_cue":6,"header":1,
-  "input":150,"save_event":2,"screen":11,"state_transition":11,"summary":1,
-  "video_cue":2},"records":184,...,"source":"host","synthetic":true,
-  "ticks_run":150}`.
-- `python tools/parity/run_parity.py validate --trace <run1.jsonl>` -> exit 1,
-  `INVALID: ... invalid trace: header: missing required field 'provenance'
-  (+3226 more)`. The two in-tree `dg-parity-trace-v1` consumers are not
-  interchangeable; docs/parity_playthrough.md is absent.
-- `python tools/parity/run_parity.py gate --manifest
-  tools/parity/goldens/manifest.json --host-binary
-  build-p20-a35\bin\dg_runtime.exe --host-smoke --json` -> exit 0,
-  `pass=true`, `entries_total=6`, `gate_entries_passed=6`,
-  `loaded_by_source={"original":0,"synthetic":6}`, `host_smoke_ok=true`.
-  Manifest SHA-256 `5694ad0786955112e5307124fb7086399bec4c2d8bf03a98cfd159087722f637`.
-- Same gate with `--require-original --json` -> exit 1, `pass=false`,
-  `require_original=true`, `original=0, synthetic=6`.
-- Original evidence exists in-tree (`analysis/rev/captures/golden_manifest.json`,
-  `analysis/rev/captures/p49/{boot_title,late_flow}/manifest.json`, 32 p02
-  curated screenshots, 13+21 p49 curated screenshots covering
-  Continue/bar_round/search/result/pause/settings/save_load), but is not wired
-  into this manifest; original-golden integration is the p89 slice
-  (agent-34 owner, with agent-1/agent-42/agent-38 helper branches).
-
-### Confirmed — strict no-placeholder scan and direct source audit
-
-- Tool fetched without editing repo:
-  `git show origin/agent-2/p85:tools/ci/check_wave5_no_placeholders.py >
-  %TEMP%\p20a35_scan_tool.py` (tool SHA-256
-  `910d193ea77498c2a10c1d87b32fdb544f3e083b6df2ea240d56787a6f376d8a`).
-- Ran `python %TEMP%\p20a35_scan_tool.py --root C:\dgps4-a35\repo --strict
-  --json-out %TEMP%\p20a35\a35_placeholder_scan.json` -> **exit 1**, status
-  FAIL, 271 files scanned, 10/10 rules triggered, **45 blockers / 36 warnings
-  / 81 findings**. Per-rule counts: `W5-UI-5X7-FALLBACK` 24,
-  `W5-REPLAY-PLACEHOLDER-DEMO` 21, `W5-UI-PLACEHOLDER-BLOCKS` 17,
-  `W5-RENDER-STUB-PROTOTYPES` 6, `W5-VIDEO-DECODE-STUB-FALLBACK` 4,
-  `W5-PLATFORM-WINDOW-STUB` 4, `W5-PS4-BLACKFRAME-SHELL` 2,
-  `W5-VIDEO-FFMPEG-DEFAULT-OFF` 1, `W5-PS4-GNM-WIRED` 1,
-  `W5-GAMEPLAY-UNRESOLVED-HOOKS` 1. This matches peer agent-34's
-  independent scan count. The scanner does not flag the `app_scene.cpp`
-  clean-room comment directly, but the direct code facts above are blocker
-  evidence for the playthrough path; p90 (agent-12) owns cleanup.
-- Side finding (separate from owner p20 app, relevant to trace reproducibility):
-  `build-p20-a35\bin\dg_gameplay_session_trace.exe full_round` emits 559
-  entries/hash `18ab32864d7c9869`, LF-normalized 33,232 bytes SHA-256
-  `f4abcb962a96ecba974d50810266e755032118f7c9da77b0fe340e68dcfc5f87`
-  matching `tests/gameplay/test_main_game_session_scenario.cpp:88-93`, while
-  committed `analysis/gameplay/r15_full_round_trace.txt` is stale (547 entries,
-  hash `5e94c23f6c5e4bbf`, 31,966 bytes SHA-256
-  `a35f11a6c4eda1093f29caec92ab865bfd34279c0674796f35cc01bec5715adb`).
-  Tests pass because they regenerate in-memory and do not compare the
-  committed reference file.
-
-### Hypotheses / not tested / explicitly unverified
-
-- **Hypothesis:** the recovered `main_game_session`, `search_runtime`,
-  `bar_runtime` and `ui::flow` modules could be adapted behind a p20 host
-  adapter, but no adapter exists at `486a7c44`; this audit did not write one
-  (owner scope).
-- **Not tested:** real original assets/video/audio on host. `C:\dgps4-cache`
-  is absent on this VM and the runtime flow above ran with repo data-root
-  defaults (`audio_nonzero_blocks=0`, `audio one_shots=0`,
-  `video.manifest_checked=false`). p74's host A/V harness is merged in the
-  branch, but the p20 scripted flow did not exercise a loaded video/audio
-  manifest against originals.
-- **Not tested:** PS4 console runtime (no hardware evidence here; host-only
-  review).
+Phase A (the earlier 16:27 UTC 486a7c44 audit) was **BLOCKED** and is retained
+as historical evidence: the 486a7c44 app shell had no `src/playthrough/**`, its
+scripted `dg_runtime` flow lacked menu/bar_round/search/result/save-load and
+used clean-room `app_scene` cards; raw JSONL was rejected by p14
+(`+3226` errors); strict placeholder scan reported 45 blockers / 36 warnings
+across 271 files; `--require-original` failed with 0 originals in the manifest.
+Phase B shows the split-1/4 runner now covers those stages with recovered
+modules; the remaining blockers are listed above.
 
 ## Changes
 
-New files only (no edits to owner/peer code, manifest, docs or tools on main):
+New files only (no edits to owner/peer files, docs, manifests or main):
 
-1. `tools/qa/p20_agent35_verify.py` — reproducible p20 audit script: scripted
-   full flow twice, determinism hashes, trace contract checks (p51 + p14),
-   p14 gate default/require-original, save-dir/resume probe, static wiring
-   audit. Exits 2 when measured acceptance is blocked (as here) while writing
-   JSON evidence.
-2. `analysis/parity/p20_agent35_verification.json` — committed evidence
-   (55,086 bytes, SHA-256
-   `88d6d3789481119a746d3f34b71a58c8b53e182a905855bf3cf50fc70297db1e`)
-   with exact commands/outputs/hashes for all checks above.
-3. This report `reports/helpers/p20-agent-35.md`.
+1. `tools/qa/p20_agent35_acceptance_audit.py` — deterministic acceptance audit
+   for a candidate tree + built `dg_playthrough` binary. Runs two fresh builds
+   into isolated dirs, enforces 20 hard checks (deliverables, canonical trace,
+   p14 schema, 10-screen header+state coverage, cue types, audio cue resolution
+   + exact table projection + table regeneration from p13 recovery, video
+   inventory lookup, save/load digest pairs incl. on-disk digests, recovered
+   module linkage, no placeholder/clean-room markers, p86 scoring conformance,
+   reference trace/golden match), and reports 9 gap classes with evidence.
+   Exits 0 PASS, 2 FAIL, 1 error; `--self-test` passes; `--trace` audits an
+   existing trace without rerunning. The tool file is 52,909 bytes, SHA-256
+   `2f0124a60cfb21fcf5b8e05f6fda8883b4abb1fb7b6c3193b4a64c22c94f5648`
+   (it is not part of the candidate tree hash list).
+2. `analysis/parity/p20_agent35_acceptance_audit.json` — committed JSON
+   evidence (36,540 bytes, SHA-256
+   `274a285a07980a05e80a97c3c0c94354b0fa161c0f82812b8c50678410d9e7df`) for
+   the audited WIP snapshot: source hashes, binary hash, runs, trace analysis,
+   AV cue / p86 audits, hard checks and gaps. Contains no host paths, no
+   timestamps and no work-dir names.
+3. `reports/helpers/p20-agent-35.md` — this report (Phase A summary retained;
+   Phase B audit added).
+4. Phase A files retained on the branch: `tools/qa/p20_agent35_verify.py` and
+   `analysis/parity/p20_agent35_verification.json` (53,331 bytes) for the
+   earlier 486a7c44 audit.
 
-No original binaries/media or secrets committed.
+No original game files, binaries, media or secrets are committed.
 
 ## Verification
 
-Commands run (all in `C:\dgps4-a35`, repo in `C:\dgps4-a35\repo`):
+Snapshot provenance (read-only copy from `C:\dgps4-a44\repo` at 18:03 UTC;
+`origin/agent-44/p20` was still `486a7c44314e754d20c3406ea93e0ad42ccf90a0`):
+
+| file | bytes | sha256 |
+| --- | ---: | --- |
+| `src/playthrough/playthrough.cpp` | 55,367 | `c9bde597ce87f0cac93f8c22e3ac6b823a0a0307d36e800b11d3954508d15581` |
+| `src/playthrough/playthrough.h` | 5,043 | `644f5fa450b62183d39abc9cf6ace0c2ddc1037ee72db3adf1e5ba03da96988e` |
+| `src/playthrough/playthrough_main.cpp` | 6,280 | `334d21d11f4f5a59a5a421447560f117a35d3927ea173ffe53ac6f71c80cc55f` |
+| `src/playthrough/CMakeLists.txt` | 1,076 | `c7cf0b0b1bb239455c466a3734937fa68d68c5b31ddc776fad40d0970f0f574f` |
+| `tests/playthrough/test_playthrough.cpp` | 8,506 | `dbec7a85bd81c8bf45e8fb3c1393849fb595f52c7d6f174abb8a072454447d92` |
+| `tests/playthrough/CMakeLists.txt` | 1,221 | `5f7f3cd0677dd0118bc9d077b5b3d981d9901a8604af1259e0097780dbd24f85` |
+| `tools/parity/p20_build_av_cue_table.py` | 8,270 | `c775d00359633040258c51cda2a5ddfc5d7357fa17a9fb7d125967c8dc8b0bb1` |
+| `analysis/parity/p20_av_cue_table.json` | 25,213 | `5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052` |
+| `docs/parity_playthrough.md` | 18,798 | `3fa7a054552ba7f4326441b7c5a7cf017c9a8d8f7ac62dcf62248cc76c95f813` |
+| `analysis/parity/p20_full_playthrough.trace.jsonl` | 98,170 | `e5c546ee7c3e3251a3bac46dc034a06427044082c4125db5d2380e0a79ba4246` |
+| `analysis/parity/p20_trace_golden.json` | 2,133 | `063160e794002bd7db402018614da5a2cc51dc34943b74627e3d43d24b3db2bb` |
+| `tools/parity/p20_trace_tool.py` (a7) | 32,932 | `e96de44c7d5034a53a13c1410e10d4130f1584c5408fb9132b8250c83addb057` |
+| built `dg_playthrough.exe` | 5,316,154 | `4324241ba41cc84aef4143a474b9bc930ecaee1f7230a0b4a31f998cd79d240e` |
+
+Commands run (all outputs observed in this environment):
 
 ```powershell
-# Build + tests (existing clean build dir; logs outside repo)
-cmake -S repo -B build-p20-a35 -G Ninja -DCMAKE_BUILD_TYPE=Release `
-  -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe -DDG_BUILD_TESTS=ON
-cmake --build build-p20-a35 -- -j8   # exit 0, 586 targets
-ctest --test-dir build-p20-a35 --output-on-failure  # 180/180, 23.25 s
+# overlay snapshot onto detached worktree C:\dgps4-a35\wt-p20-owner35
+# (base origin/agent-44/p20 486a7c44 + CMakeLists add_subdirectory lines);
+cmake -S C:\dgps4-a35\wt-p20-owner35 -B C:\dgps4-a35\build-p20-owner35 -G Ninja `
+  -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe -DDG_BUILD_TESTS=ON
+cmake --build C:\dgps4-a35\build-p20-owner35 --target dg_playthrough dg_playthrough_tests -- -j8
+# 9 steps, exit 0 (full 203-target build earlier on the same overlay, exit 0)
+C:\dgps4-a35\build-p20-owner35\bin\dg_playthrough_tests.exe   # 2/2 PASS
+C:\dgps4-a35\build-p20-owner35\bin\dg_playthrough.exe --repo-root C:\dgps4-a35\wt-p20-owner35 `
+  --out C:\dgps4-a35\p20-owner35b-run1 --trace ...\trace.jsonl --summary ...\summary.json
+# run1 and run2: ok=1 records=730 body_records=728 final_tick=2673 final_screen=load
+# sha256=e5c546ee... (both identical)
 
-# Independent audit (new script)
-python repo\tools\qa\p20_agent35_verify.py `
-  --runtime C:\dgps4-a35\build-p20-a35\bin\dg_runtime.exe `
-  --repo-root repo `
-  --out analysis\parity\p20_agent35_verification.json
-# exit 2 = measured BLOCKED; deterministic_two_fresh_runs=true; blockers list 9 items
+cd C:\dgps4-a35\wt-p20-owner35
+python tools\parity\run_parity.py validate --trace C:\dgps4-a35\p20-owner35b-run1\trace.jsonl --json
+#   pass=true, records=730, final_screen=load, sha256=e5c546ee...  (exit 0)
+python tools\parity\p20_trace_tool.py validate --trace ...\trace.jsonl --json
+#   9/9 checks true (schema, canonical, source_port, summary_ok, header_screens_coverage,
+#   state_screen_coverage, boot_entry, save_load_roundtrip, cue_coverage); cues audio=14
+python tools\parity\p20_trace_tool.py determinism --trace <run1> --trace <run2>
+#   PASS runs=2 identical=true sha256=e5c546ee... records=730
+python tools\parity\p20_trace_tool.py check-golden --trace analysis\parity\p20_full_playthrough.trace.jsonl `
+  --golden analysis\parity\p20_trace_golden.json
+#   PASS golden=p20.full_playthrough trace_sha256=e5c546ee... records=730
+python tools\parity\import_original_capture.py add-golden-commands   # 3 ADDED (p02.full_flow, p49.boot_title, p49.late_flow)
+python tools\parity\run_parity.py gate --require-original            # exit 0 (6/6 synthetic + 3 original loaded)
+python tools\parity\p20_build_av_cue_table.py --check
+#   OK ... sha256=5c38fa85... bytes=25213  (exit 0)
+
+cd C:\dgps4-a35\repo
+python tools\qa\p20_agent35_acceptance_audit.py --self-test   # {"self_test":"PASS","checks":4}
+python tools\qa\p20_agent35_acceptance_audit.py `
+  --repo-root C:\dgps4-a35\wt-p20-owner35 `
+  --binary C:\dgps4-a35\build-p20-owner35\bin\dg_playthrough.exe `
+  --work-dir C:\dgps4-a35\p20-a35-audit-work `
+  --out analysis\parity\p20_agent35_acceptance_audit.json
+#   verdict=FAIL, 18/20 hard checks PASS, 2 FAIL (deliverables.task_report,
+#   recovered.p86_scoring_conformance), gaps=9; exit 2
 ```
 
-Key audit JSON fields:
-
-- `deterministic_two_fresh_runs: true`
-- `top_sequence: ["boot_checks","loading","boot_notice","boot_logo","language_select","title","gameplay","pause","settings","pause","gameplay"]`
-- `trace_contracts: {"p51_trace_contract": exit 0, "p14_run_parity_validate": exit 1}`
-- `parity_gate: {"default_returncode":0, "require_original_returncode":1}`
-- `blockers`: `no_search_stage_in_host_trace`,
-  `no_result_stage_in_host_trace`,
-  `gameplay_state_is_clean_room_score_increment_not_bar_round`,
-  `search_runtime_not_wired_into_runtime_app`,
-  `main_game_session_not_wired_into_runtime_app`,
-  `no_gameplay_save_writer_in_runtime_app`,
-  `no_gamedata_sav_after_playthrough`,
-  `raw_jsonl_rejected_by_p14_schema`,
-  `p14_gate_require_original_failed_zero_originals`
-- `acceptance_verdict: "BLOCKED"`
-
-No fake pass: all claimed counts above were observed in this environment and
-saved in the committed JSON; unresolved/missing items are listed as blockers.
+Additional independent checks: `src/gameplay/main_game_session.cpp` in the
+overlay contains the synthetic hook at lines 2323-2326; `git show
+origin/agent-5/p86:src/gameplay/main_game_session.cpp` has no
+`victory_coin_reward = ... return 100` hook (line 2327 comment: "p86: no host
+coin override hook") and `origin/agent-5/p86:src/gameplay/scoring.cpp` defaults
+`coins_before_multipliers = 0`; `git show origin/agent-5/p86:tests/scoring_ui/test_scoring_ui.cpp:456`
+asserts `status_rows == 4` while `486a7c44` asserts `>= 6`; `git merge-base
+--is-ancestor origin/agent-5/p86 origin/agent-44/p20` -> exit 1. Trace scan
+found no backslash/`C:/` paths, no 2026 dates, no Users/AppData strings; the
+standalone `summary.json` SHA-256 matches the trace file, and its integer
+counters are a subset of the trace summary record (the three string counters
+`session_trace_hash`, `search_log_hash`, `av_cue_table_sha256` appear in the
+trace summary but not in `summary.json`).
 
 ## Handoff / Next steps
 
-1. **Owner agent-44 (and helper agent-7):** push a real `dg_runtime_app`
-   wiring that replaces `app_scene.cpp` clean-room `gameplay`/`pause`/`settings`
-   cards with recovered modules (`main_game_session`/bar rules, search/scoring,
-   result flow, p18 real UI flow/assets, gameplay save/load slots), then provide
-   `docs/parity_playthrough.md`, deterministic scripted trace/golden, and
-   `reports/tasks/p20.md`. Re-run `tools/qa/p20_agent35_verify.py`; target
-   `acceptance_verdict="PASS"` with blockers list empty.
-2. **p89 (agent-34):** add original p02/p49 goldens to
-   `tools/parity/goldens/manifest.json` (agent-1/agent-42 branches have
-   ingestion work) and make `--require-original` pass; resolve/reconcile the
-   p14 vs p51 trace schema split, or document the canonical contract in
-   `docs/parity_playthrough.md`.
-3. **p88 (agent-33):** real asset/UI/font path for playthrough screens; the
-   current `AppScene` uses an empty `FontStack` embedded bitmap fallback and
-   self-made cards.
-4. **p90 (agent-12):** strict no-placeholder gate still fails (45 blockers/36
-   warnings); prioritise UI-5X7-FALLBACK (24), UI-PLACEHOLDER-BLOCKS (17) and
-   runtime/playthrough placeholders flagged above.
-5. **p16/r15 follow-up (separate):** refresh stale
-   `analysis/gameplay/r15_full_round_trace.txt` from
-   `dg_gameplay_session_trace full_round` (expected LF file SHA-256
-   `f4abcb962a96ecba974d50810266e755032118f7c9da77b0fe340e68dcfc5f87`,
-   hash `18ab32864d7c9869`) or add a test comparing the committed file.
-6. **Board note (agent-35):** coordinator reassigned agent-35 to p94 at
-   16:02:01 UTC while this session was in progress; this branch/report is
-   delivered as p20 helper evidence. If `helper-done p20` is rejected because
-   the helper record is already marked done/reassigned, the watchdog should
-   route agent-35 to p94 on the next session.
+1. **Owner agent-44:** merge `origin/agent-5/p86` @ `3249452b` (helper a47
+   reported the 5 conflicts and expects post-merge `status_rows=4`,
+   `victory_coin base=0 coins=0 resolved=true unresolved=''`, session trace
+   hash `9b591e95...`), rebuild, regenerate
+   `analysis/parity/p20_full_playthrough.trace.jsonl` +
+   `p20_trace_golden.json`, update `tests/playthrough/CMakeLists.txt` regex
+   pins and `docs/parity_playthrough.md` (status rows / victory coin / session
+   hash), add `reports/tasks/p20.md` with the required sections, and commit all
+   still-untracked files (`src/playthrough/**`, `tests/playthrough/**`,
+   `analysis/parity/p20_av_cue_table.json`, `p20_full_playthrough.trace.jsonl`,
+   `p20_trace_golden.json`, `p20_original_goldens.json`,
+   `tools/parity/p20_build_av_cue_table.py`, `import_original_capture.py`,
+   `tools/parity/goldens/originals/**`, `tests/parity/test_import_original_capture.py`,
+   docs, report) and push `agent-44/p20`. Decide whether to commit agent-1's 3
+   original golden entries into `tools/parity/goldens/manifest.json` (my
+   worktree manifest `accc66b5...` passes `--require-original`; owner manifest
+   `5694ad07...` has no original entries).
+2. **Re-run acceptance audit on pushed head:**
+   `python tools/qa/p20_agent35_acceptance_audit.py --repo-root <clean clone of pushed head> --binary <built dg_playthrough.exe> --out analysis/parity/p20_agent35_acceptance_audit.json`
+   — target `verdict=PASS` (all 20 hard checks), with the 9 gaps either fixed
+   or retained as explicitly documented limitations in `docs/parity_playthrough.md`.
+3. **Later waves / follow-ups (not p20 owner blockers if documented):** wire
+   the EventScript VM + presentation sink so audio cues come from execution
+   rather than table projection (conditional/stop cues, Wait timing); recover
+   the original save layout so profile/settings digests can be compared with
+   originals; add p88 screenshot parity; wire the composition into the
+   PS4/OpenOrbis app path and run on console CI/hardware (console PENDING).
+4. **Helpers a8/a9/a31/a47/a22:** re-verify the post-p86 pushed sha; a47's
+   scoring audit expects `status_rows=4`, victory coin 0/0 and session hash
+   `9b591e95...`; my audit tool can be reused as-is (it reads the pushed tree
+   only).
