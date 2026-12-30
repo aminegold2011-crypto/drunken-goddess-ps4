@@ -1,0 +1,541 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://drunken-goddess-ps4.invalid/schemas/asset_manifest.v1.schema.json",
+  "title": "Drunken Goddess Reflux PS4 runtime asset manifest (v1)",
+  "description": "Machine-readable index of converted, clean-room runtime assets shipped under /app0/assets. One manifest describes all pack files and loose files consumed by the host and PS4 runtimes. Original UE5 containers (.pak/.ucas/.utoc) and raw game files are never described by this manifest.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "manifest_version",
+    "game_id",
+    "build_id",
+    "generated_utc",
+    "asset_root",
+    "byte_order",
+    "alignment_policy",
+    "packs",
+    "entries"
+  ],
+  "properties": {
+    "schema": {
+      "const": "dg.asset-manifest/1",
+      "description": "Manifest format identifier. Bump only with a new schema file."
+    },
+    "manifest_version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Monotonic content generation; runtime caches/saves may key on (game_id, manifest_version, build_id)."
+    },
+    "game_id": {
+      "const": "drunken-goddess-reflux"
+    },
+    "build_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "description": "Opaque build identifier emitted by the packer (for example a short git hash or CI run number)."
+    },
+    "generated_utc": {
+      "type": "string",
+      "format": "date-time",
+      "description": "RFC 3339 UTC timestamp of manifest generation."
+    },
+    "generator": {
+      "type": "string",
+      "maxLength": 128,
+      "description": "Name/version of the tool that wrote the manifest."
+    },
+    "asset_root": {
+      "const": "/app0/assets",
+      "description": "Canonical PS4 sandbox path. Host builds substitute their own root (for example ./assets) for this prefix."
+    },
+    "byte_order": {
+      "const": "little",
+      "description": "All packed payloads and block tables are little-endian, independent of host CPU."
+    },
+    "alignment_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min_entry_alignment", "page_alignment", "direct_memory_alignment"],
+      "properties": {
+        "min_entry_alignment": {
+          "type": "integer",
+          "enum": [16, 64, 256, 4096],
+          "description": "Smallest alignment guaranteed for every packed entry offset (16 bytes for SSE/NEON-safe copies)."
+        },
+        "page_alignment": {
+          "const": 4096,
+          "description": "File offsets for streaming-eligible entries and IO staging buffers are multiples of the 4 KiB page size."
+        },
+        "direct_memory_alignment": {
+          "type": "integer",
+          "minimum": 4096,
+          "maximum": 2097152,
+          "multipleOf": 4096,
+          "description": "Alignment used when allocating PS4 direct memory for GPU-visible pools (planned 2 MiB; confirm granularity on hardware)."
+        }
+      }
+    },
+    "io_hints": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional scheduler hints; safe defaults are documented in docs/ps4/asset_pipeline.md.",
+      "properties": {
+        "default_chunk_bytes": {
+          "type": "integer",
+          "minimum": 4096,
+          "maximum": 16777216
+        },
+        "worker_threads": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "max_open_fds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024
+        }
+      }
+    },
+    "packs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "$ref": "#/$defs/pack"
+      }
+    },
+    "entries": {
+      "type": "array",
+      "maxItems": 200000,
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "pattern": "^[a-z0-9][a-z0-9_]*$",
+      "description": "Short lowercase identifier (pack id or similar)."
+    },
+    "relpath": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "description": "Lowercase relative path below asset_root. Canonical on PFS, FAT32 and exFAT; forward slashes only, no leading slash, no traversal, no spaces, no uppercase."
+    },
+    "idpath": {
+      "$ref": "#/$defs/relpath",
+      "description": "Logical asset path below asset_root, for example textures/ui/title_bg. Must be unique within the manifest."
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "format": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "pattern": "^[a-z0-9][a-z0-9_+-]*$",
+      "description": "Payload format token; legal values depend on type and are documented in docs/ps4/asset_pipeline.md."
+    },
+    "alignment": {
+      "type": "integer",
+      "enum": [16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536],
+      "description": "Power-of-two byte alignment of the entry's first byte in its pack (or of the loose file start)."
+    },
+    "block": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["offset", "size", "raw_size"],
+      "properties": {
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Absolute byte offset in the pack file; multiple of 16."
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Compressed bytes stored in the pack."
+        },
+        "raw_size": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Uncompressed bytes produced by inflating this block."
+        }
+      }
+    },
+    "pack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "path", "kind", "bytes", "sha256", "priority"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "path": {
+          "$ref": "#/$defs/relpath",
+          "description": "Pack file path relative to asset_root, by convention packs/<id>.dgpack."
+        },
+        "kind": {
+          "enum": ["core", "ui", "texture", "audio", "video", "data", "font", "misc"],
+          "description": "Primary content class; used for startup ordering and diagnostics."
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483648,
+          "description": "Exact pack file size in bytes. Hard cap 2 GiB keeps single-part PKG packing and 32-bit offsets safe."
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256",
+          "description": "SHA-256 of the complete pack file."
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255,
+          "description": "Lower value = open/read earlier. 0-31 boot critical, 32-127 menu/UI, 128-255 gameplay/optional."
+        }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "type", "format", "storage", "size", "raw_size", "codec", "align", "residency", "priority", "meta"],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/idpath"
+        },
+        "type": {
+          "enum": ["texture", "audio", "video", "data", "font", "shader", "raw"]
+        },
+        "format": {
+          "$ref": "#/$defs/format"
+        },
+        "storage": {
+          "enum": ["pack", "loose"],
+          "description": "pack: bytes live inside a .dgpack at pack+offset. loose: standalone file at path below asset_root (used for media handed to system players)."
+        },
+        "pack": {
+          "$ref": "#/$defs/id",
+          "description": "Required when storage=pack; must match a packs[].id."
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Required when storage=pack. Absolute byte offset of stored payload in the pack; must be a multiple of align."
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Stored bytes (compressed bytes when codec=zlib, bytes on disk when storage=loose)."
+        },
+        "raw_size": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Bytes after decompression. Equals size when codec=none."
+        },
+        "codec": {
+          "enum": ["none", "zlib"],
+          "description": "Whole-entry codec. zlib is only permitted for small data/UI payloads where compressed size < raw size, or chunked via blocks."
+        },
+        "align": {
+          "$ref": "#/$defs/alignment"
+        },
+        "residency": {
+          "enum": ["resident", "preload", "ondemand", "stream"],
+          "description": "resident: loaded into RAM at boot from the core packs. preload: loaded during boot/loading screens before first use. ondemand: loaded synchronously or asynchronously on first use. stream: consumed in chunks while playing (no full-entry allocation)."
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255,
+          "description": "Lower value = more urgent within the same residency class."
+        },
+        "gpu_direct": {
+          "type": "boolean",
+          "description": "Texture hint: load straight into GPU-visible direct memory (PS4 unified GDDR5) instead of the CPU heap."
+        },
+        "chunk_size": {
+          "type": "integer",
+          "minimum": 4096,
+          "maximum": 16777216,
+          "description": "Requested streaming chunk size for residency=stream entries; also allowed on other large entries as a read-ahead hint."
+        },
+        "blocks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 65536,
+          "items": {
+            "$ref": "#/$defs/block"
+          },
+          "description": "Optional seekable zlib chunk table. Each block is an independent zlib stream. When present: blocks[0].offset == offset, blocks are contiguous, sum(size) == size, sum(raw_size) == raw_size, every block size < block raw_size, every block offset is a multiple of 16."
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256",
+          "description": "Optional SHA-256 of the raw (post-decompression) payload for install/update verification and tests."
+        },
+        "deps": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/idpath"
+          },
+          "description": "Logical paths that must be resident/loaded before this entry is used."
+        },
+        "meta": {
+          "type": "object",
+          "description": "Type-specific metadata, constrained by the allOf rules below."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "storage": { "const": "pack" } },
+            "required": ["storage"]
+          },
+          "then": {
+            "required": ["pack", "offset"]
+          }
+        },
+        {
+          "if": {
+            "properties": { "storage": { "const": "loose" } },
+            "required": ["storage"]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                { "required": ["pack"] },
+                { "required": ["offset"] },
+                { "required": ["blocks"] }
+              ]
+            },
+            "properties": {
+              "codec": { "const": "none" }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "residency": { "const": "stream" } },
+            "required": ["residency"]
+          },
+          "then": {
+            "required": ["chunk_size", "offset"],
+            "properties": {
+              "codec": { "const": "none" },
+              "type": { "enum": ["texture", "audio", "video", "raw"] }
+            },
+            "not": { "required": ["blocks"] }
+          }
+        },
+        {
+          "if": {
+            "required": ["blocks"]
+          },
+          "then": {
+            "properties": { "codec": { "const": "zlib" } }
+          }
+        },
+        {
+          "if": {
+            "properties": { "codec": { "const": "zlib" } },
+            "required": ["codec"]
+          },
+          "then": {
+            "properties": {
+              "residency": { "enum": ["preload", "ondemand"] },
+              "type": { "enum": ["data", "font", "shader", "raw", "texture"] }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "codec": { "const": "none" } },
+            "required": ["codec"]
+          },
+          "then": {
+            "properties": {
+              "size": { "type": "integer" },
+              "raw_size": { "type": "integer" }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "gpu_direct": { "const": true } },
+            "required": ["gpu_direct"]
+          },
+          "then": {
+            "properties": {
+              "type": { "const": "texture" },
+              "align": { "enum": [256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536] }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "type": { "const": "texture" } },
+            "required": ["type"]
+          },
+          "then": {
+            "properties": { "meta": { "$ref": "#/$defs/textureMeta" } }
+          }
+        },
+        {
+          "if": {
+            "properties": { "type": { "const": "audio" } },
+            "required": ["type"]
+          },
+          "then": {
+            "properties": { "meta": { "$ref": "#/$defs/audioMeta" } }
+          }
+        },
+        {
+          "if": {
+            "properties": { "type": { "const": "video" } },
+            "required": ["type"]
+          },
+          "then": {
+            "properties": { "meta": { "$ref": "#/$defs/videoMeta" } }
+          }
+        },
+        {
+          "if": {
+            "properties": { "type": { "const": "font" } },
+            "required": ["type"]
+          },
+          "then": {
+            "properties": { "meta": { "$ref": "#/$defs/fontMeta" } }
+          }
+        },
+        {
+          "if": {
+            "properties": { "type": { "const": "data" } },
+            "required": ["type"]
+          },
+          "then": {
+            "properties": { "meta": { "$ref": "#/$defs/dataMeta" } }
+          }
+        },
+        {
+          "if": {
+            "properties": { "type": { "const": "shader" } },
+            "required": ["type"]
+          },
+          "then": {
+            "properties": { "meta": { "$ref": "#/$defs/shaderMeta" } }
+          }
+        },
+        {
+          "if": {
+            "properties": { "type": { "const": "raw" } },
+            "required": ["type"]
+          },
+          "then": {
+            "properties": { "meta": { "$ref": "#/$defs/rawMeta" } }
+          }
+        }
+      ]
+    },
+    "textureMeta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height", "pixel_format", "srgb", "mip_count"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 1, "maximum": 16384 },
+        "height": { "type": "integer", "minimum": 1, "maximum": 16384 },
+        "pixel_format": {
+          "enum": ["rgba8", "bgra8", "bc1", "bc3", "bc4", "bc5", "bc6h", "bc7", "r8", "rg8", "rgba16f"]
+        },
+        "srgb": { "type": "boolean" },
+        "mip_count": { "type": "integer", "minimum": 1, "maximum": 16 },
+        "pitch_bytes": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "audioMeta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sample_rate", "channels", "sample_format", "duration_ms"],
+      "properties": {
+        "sample_rate": { "type": "integer", "minimum": 8000, "maximum": 192000 },
+        "channels": { "type": "integer", "minimum": 1, "maximum": 8 },
+        "sample_format": {
+          "enum": ["s16le", "f32le", "adpcm", "at9", "mp3", "vorbis"]
+        },
+        "duration_ms": { "type": "integer", "minimum": 1 },
+        "loop": { "type": "boolean" },
+        "bitrate_kbps": { "type": "integer", "minimum": 8, "maximum": 1536 }
+      }
+    },
+    "videoMeta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["container", "video_codec", "width", "height", "duration_ms"],
+      "properties": {
+        "container": { "enum": ["mp4"] },
+        "video_codec": { "enum": ["h264", "hevc"] },
+        "width": { "type": "integer", "minimum": 16, "maximum": 7680 },
+        "height": { "type": "integer", "minimum": 16, "maximum": 4320 },
+        "duration_ms": { "type": "integer", "minimum": 1 },
+        "fps": { "type": "number", "minimum": 1, "maximum": 240 },
+        "has_audio": { "type": "boolean" },
+        "audio_codec": { "type": "string", "maxLength": 32 }
+      }
+    },
+    "fontMeta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["family", "style", "glyph_count", "kind"],
+      "properties": {
+        "family": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "style": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "glyph_count": { "type": "integer", "minimum": 0, "maximum": 131072 },
+        "kind": { "enum": ["truetype", "opentype", "atlas"] }
+      }
+    },
+    "dataMeta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dataset", "encoding"],
+      "properties": {
+        "dataset": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "encoding": { "enum": ["utf-8", "binary"] },
+        "schema": { "type": "string", "maxLength": 128 }
+      }
+    },
+    "shaderMeta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stage", "dialect"],
+      "properties": {
+        "stage": { "enum": ["vertex", "fragment", "compute", "fetch"] },
+        "dialect": { "type": "string", "minLength": 1, "maxLength": 64 }
+      }
+    },
+    "rawMeta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["category"],
+      "properties": {
+        "category": { "type": "string", "minLength": 1, "maxLength": 64 }
+      }
+    }
+  }
+}
