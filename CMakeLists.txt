@@ -135,6 +135,9 @@ add_subdirectory(src/runtime)
 # cue mix + deterministic pump/CLI). Host-only; PS4 builds reuse the underlying
 # VideoSource/VideoFrameUploader/AudioService/AvRuntime interfaces.
 add_subdirectory(src/host_av)
+# p20 host full-playthrough composition (boot -> title -> menu -> bar_round ->
+# search -> result -> save -> load) emitting one dg-parity-trace-v1 trace.
+add_subdirectory(src/playthrough)
 
 # r19 Fam animation integration (catalog joins + render bridge + deterministic
 # headless host) over g04, x08, x09, x10 and x05 metadata. Defined here (after
@@ -200,6 +203,10 @@ if(DG_BUILD_TESTS)
   add_subdirectory(tests/runtime_app)
   # p81 performance harness library tests (injectable clock, deterministic).
   add_subdirectory(tests/perf)
+  # p20 host full-playthrough composition tests.
+  add_subdirectory(tests/playthrough)
+  # p20 helper agent-31 cross-module edge-flow regression tests.
+  add_subdirectory(tests/p20_edge_flows)
 endif()
 
 # ---------------------------------------------------------------------------

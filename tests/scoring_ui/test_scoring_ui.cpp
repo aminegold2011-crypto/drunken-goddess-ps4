@@ -203,6 +203,11 @@ DG_TEST(difficulty_select_normal_and_hard)
     DG_CHECK(load(rt, sui::screens::kDifficultySelect));
     const std::uint64_t default_hash = render_and_log(rt, "WB_DifficultySelect default");
     DG_CHECK_EQ(default_hash, 0xD55F12C1C99A5A97ULL);  // localized/promoted text snapshot (p88 sRGB color parse)
+    DG_CHECK_EQ(default_hash, 0xD55F12C1C99A5A97ULL);  // localized/promoted text snapshot (p88 sRGB color parse)
+    DG_CHECK_EQ(default_hash, 0xD55F12C1C99A5A97ULL);  // localized/promoted text snapshot (p88 sRGB color parse)
+    DG_CHECK_EQ(default_hash, 0xD55F12C1C99A5A97ULL);  // localized/promoted text snapshot (p88 sRGB color parse)
+    DG_CHECK_EQ(default_hash, 0xD55F12C1C99A5A97ULL);  // localized/promoted text snapshot (p88 sRGB color parse)
+    DG_CHECK_EQ(default_hash, 0xD55F12C1C99A5A97ULL);  // localized/promoted text snapshot (p88 sRGB color parse)
     sui::ScoringUiBinder binder(cat());
     const std::string body = "Root/PanelOverlay/Content/Body";
     const std::string left = body + "/LeftPanel";
@@ -293,6 +298,11 @@ DG_TEST(difficulty_select_normal_and_hard)
     const std::uint64_t normal_hash = render_and_log(rt, "WB_DifficultySelect normal");
     DG_CHECK(normal_hash != default_hash);
     DG_CHECK_EQ(normal_hash, 0x76DF9C3324E88FB7ULL);  // localized/promoted text snapshot (p88 sRGB color parse)
+    DG_CHECK_EQ(normal_hash, 0x76DF9C3324E88FB7ULL);  // localized/promoted text snapshot (p88 sRGB color parse)
+    DG_CHECK_EQ(normal_hash, 0x76DF9C3324E88FB7ULL);  // localized/promoted text snapshot (p88 sRGB color parse)
+    DG_CHECK_EQ(normal_hash, 0x76DF9C3324E88FB7ULL);  // localized/promoted text snapshot (p88 sRGB color parse)
+    DG_CHECK_EQ(normal_hash, 0x76DF9C3324E88FB7ULL);  // localized/promoted text snapshot (p88 sRGB color parse)
+    DG_CHECK_EQ(normal_hash, 0x76DF9C3324E88FB7ULL);  // localized/promoted text snapshot (p88 sRGB color parse)
 
     // Independent runtime + binder produce the identical bound hash (determinism).
     ui::ScreenRuntime rt_again;
@@ -332,6 +342,11 @@ DG_TEST(difficulty_select_normal_and_hard)
                 std::to_string(hard.gauge.max_level));
     const std::uint64_t hard_hash = render_and_log(rt, "WB_DifficultySelect hard");
     DG_CHECK(hard_hash != normal_hash);
+    DG_CHECK_EQ(hard_hash, 0x1B017EC28212A7C3ULL);  // localized/promoted text snapshot (p88 sRGB color parse)
+    DG_CHECK_EQ(hard_hash, 0x1B017EC28212A7C3ULL);  // localized/promoted text snapshot (p88 sRGB color parse)
+    DG_CHECK_EQ(hard_hash, 0x1B017EC28212A7C3ULL);  // localized/promoted text snapshot (p88 sRGB color parse)
+    DG_CHECK_EQ(hard_hash, 0x1B017EC28212A7C3ULL);  // localized/promoted text snapshot (p88 sRGB color parse)
+    DG_CHECK_EQ(hard_hash, 0x1B017EC28212A7C3ULL);  // localized/promoted text snapshot (p88 sRGB color parse)
     DG_CHECK_EQ(hard_hash, 0x1B017EC28212A7C3ULL);  // localized/promoted text snapshot (p88 sRGB color parse)
 
     // Raw enum value Hard (1) via bind_difficulty_select matches card selection.
@@ -427,6 +442,11 @@ DG_TEST(game_over_growth_and_choice)
     DG_CHECK(load(choice_rt, sui::screens::kChoice));
     const std::uint64_t default_hash = render_and_log(rt, "WB_GameOver default");
     DG_CHECK_EQ(default_hash, 0x04BCE636A528BF12ULL);  // localized via combined table (p88 sRGB color parse)
+    DG_CHECK_EQ(default_hash, 0x04BCE636A528BF12ULL);  // localized via combined table (p88 sRGB color parse)
+    DG_CHECK_EQ(default_hash, 0x04BCE636A528BF12ULL);  // localized via combined table (p88 sRGB color parse)
+    DG_CHECK_EQ(default_hash, 0x04BCE636A528BF12ULL);  // localized via combined table (p88 sRGB color parse)
+    DG_CHECK_EQ(default_hash, 0x04BCE636A528BF12ULL);  // localized via combined table (p88 sRGB color parse)
+    DG_CHECK_EQ(default_hash, 0x04BCE636A528BF12ULL);  // localized via combined table (p88 sRGB color parse)
     sui::ScoringUiBinder binder(cat());
 
     scoring::GrowthTransitionInput input;
@@ -496,6 +516,11 @@ DG_TEST(game_over_growth_and_choice)
 
     const std::uint64_t bound_hash = render_and_log(rt, "WB_GameOver level-up");
     DG_CHECK(bound_hash != default_hash);
+    DG_CHECK_EQ(bound_hash, 0x37A2943C9B9DD52CULL);
+    DG_CHECK_EQ(bound_hash, 0x37A2943C9B9DD52CULL);
+    DG_CHECK_EQ(bound_hash, 0x37A2943C9B9DD52CULL);
+    DG_CHECK_EQ(bound_hash, 0x37A2943C9B9DD52CULL);
+    DG_CHECK_EQ(bound_hash, 0x37A2943C9B9DD52CULL);
     DG_CHECK_EQ(bound_hash, 0x37A2943C9B9DD52CULL);
     // Re-binding replaces the status rows instead of appending duplicates.
     const int nodes_after_first = rt.node_count();
@@ -653,6 +678,11 @@ DG_TEST(ending_bindings_normal_full_and_invalid)
     ui::ScreenRuntime rt;
     DG_CHECK(load(rt, sui::screens::kEnding));
     const std::uint64_t default_hash = render_and_log(rt, "WB_Ending default");
+    DG_CHECK_EQ(default_hash, 0xA3FF80C9020C4E59ULL);  // promoted HeadingText visible (p88 sRGB color parse)
+    DG_CHECK_EQ(default_hash, 0xA3FF80C9020C4E59ULL);  // promoted HeadingText visible (p88 sRGB color parse)
+    DG_CHECK_EQ(default_hash, 0xA3FF80C9020C4E59ULL);  // promoted HeadingText visible (p88 sRGB color parse)
+    DG_CHECK_EQ(default_hash, 0xA3FF80C9020C4E59ULL);  // promoted HeadingText visible (p88 sRGB color parse)
+    DG_CHECK_EQ(default_hash, 0xA3FF80C9020C4E59ULL);  // promoted HeadingText visible (p88 sRGB color parse)
     DG_CHECK_EQ(default_hash, 0xA3FF80C9020C4E59ULL);  // promoted HeadingText visible (p88 sRGB color parse)
     sui::ScoringUiBinder binder(cat());
 
