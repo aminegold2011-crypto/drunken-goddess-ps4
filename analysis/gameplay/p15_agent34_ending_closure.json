@@ -2142,8 +2142,8 @@
   },
   "repo_inputs": {
    "analysis/gameplay/bar_state_machine_recovered.json": {
-    "sha256": "1608043810dbb0e3f57109af3b8605732d6ca0bdf855444eea49287619e34649",
-    "size": 328429
+    "sha256": "4af0f78ee1744ea497a1eee52b5f17585e185e0e33da9d7818a4d37648f98faa",
+    "size": 341299
    },
    "analysis/gameplay/blueprint_probe.json": {
     "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
@@ -3118,7 +3118,7 @@
  },
  "schema": "dgps4.p15_agent34_ending_closure/1",
  "scope_note": "B-T29-BLUEPRINT-ENDING-TRIGGER static closure: Blueprint ending abilities GA_MainGameState_Ending/_01/_02, the 22-state NextStateAbilityClass/object-const graph, full-package hard-import/name scan, native ending anchors and EventScript ending commands.",
- "self_digest": "sha256:d6fdbdba3e3d554d89018107840971a2ecc85a9705d660f49ab50e74d85fe540",
+ "self_digest": "sha256:c6e7f3cfff78f6ed6dabcd071f61c198eefcba55511dd0ebf471a34e52d5d60e",
  "slice": "B-T29-BLUEPRINT-ENDING-TRIGGER",
  "state_graph": {
   "ending_base_class_importers_from_inheritance": [

@@ -279,7 +279,8 @@ def audit_hook_evidence(registry: list[dict]) -> None:
         has_reset = any("ResetFamRuleGauge" in str(a) for a in actions)
         print(f"INFO: p05 T12 actions={actions} ResetFamRuleGauge_call_site={has_reset}")
         if has_reset:
-            ok("p05 T12 confirms ResetFamRuleGauge call site in SuggestChangeRules fast path "
+            ok("p05 T12 confirms ResetFamRuleGauge call site in the recovered "
+               "SuggestChangeRules TRUE full suggestion/accept flow at @234 "
                "(caller only; gauge_reset formula itself recovered by p04 U12)")
     else:
         warn("p05 T12 transition missing")

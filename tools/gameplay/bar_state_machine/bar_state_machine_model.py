@@ -152,9 +152,13 @@ class RecoveredMachine:
             else:
                 r = StepResult(state, next=state)
         elif state == "SuggestChangeRules":
-            if inputs.get("fast_path"):
+            # T12/T13 recovered predicate (agent-36 Kismet decode):
+            # BooleanOR(BCS_MainGameSubsystem::IsFamRuleGaugeFull(),
+            # this.ForceSuggest). TRUE -> T12 full suggestion/accept flow;
+            # FALSE -> T13 Idle skip (@2641 Idle -> @2961 Transition).
+            if inputs.get("fam_rule_gauge_full") or inputs.get("force_suggest"):
                 r = self._emit("T12", "PlayDrinkToBoard")
-            elif inputs.get("proposal_flow_completed"):
+            elif inputs.get("idle_skip_completed"):
                 r = self._emit("T13", "PlayDrinkToBoard")
             else:
                 r = StepResult(state, next=state)

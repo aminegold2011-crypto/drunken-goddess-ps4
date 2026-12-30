@@ -139,9 +139,15 @@ class RecoveredArtifactTests(unittest.TestCase):
         for t in RECOVERED["transitions"]:
             statuses.setdefault(t["status"], []).append(t["id"])
         self.assertEqual(statuses.get("blocked_reclassified"), ["T29"])
-        self.assertEqual(statuses.get("confirmed_call_partial_guard"), ["T12"])
+        self.assertNotIn("confirmed_call_partial_guard", statuses)
         self.assertEqual(statuses.get("confirmed_dev_path"), ["G13"])
-        self.assertEqual(len(statuses.get("confirmed", [])), 39)
+        self.assertEqual(len(statuses.get("confirmed", [])), 40)
+        self.assertEqual(REC_BY_ID["T12"]["status"], "confirmed")
+        self.assertEqual(REC_BY_ID["T13"]["status"], "confirmed")
+        self.assertIn("IsFamRuleGaugeFull", REC_BY_ID["T12"]["guard"]["predicate"])
+        self.assertIn("ForceSuggest", REC_BY_ID["T12"]["guard"]["predicate"])
+        self.assertIn("FALSE", REC_BY_ID["T13"]["guard"]["predicate"])
+        self.assertEqual(RECOVERED["confidence_summary"]["confirmed_dev_path"], ["G13"])
         t29 = REC_BY_ID["T29"]
         self.assertEqual(t29["blocker"]["id"], "B-T29-BLUEPRINT-ENDING-TRIGGER")
         self.assertIn("next_probe", t29["blocker"])
@@ -303,7 +309,7 @@ class SimulatorVectorTests(unittest.TestCase):
                                     "Turn.End_received": True,
                                     "glass_return_timeline_finished": True}),
             ("DrawCard", {"draw_or_discard_finished": True}),
-            ("SuggestChangeRules", {"fast_path": True}),
+            ("SuggestChangeRules", {"fam_rule_gauge_full": True}),
         ]
         sim = MACHINE.simulate_sequence(steps)
         self.assertEqual(
@@ -395,6 +401,56 @@ class SimulatorVectorTests(unittest.TestCase):
             {"Twice.Fam": False, "Skip.Player": False, "IsSelectedByPlayerAndBartender": False},
         )
         self.assertEqual((player.transition_ids, player.next), (["T08"], "SelectGlassPlayer"))
+
+    def test_suggest_change_rules_or_predicate_and_idle_skip(self):
+        # T12/T13 recovered predicate: BooleanOR(IsFamRuleGaugeFull, ForceSuggest).
+        for inputs in (
+            {"fam_rule_gauge_full": True, "force_suggest": False},
+            {"fam_rule_gauge_full": True, "force_suggest": True},
+            {"fam_rule_gauge_full": False, "force_suggest": True},
+            {"fam_rule_gauge_full": True},
+            {"force_suggest": True},
+        ):
+            r = MACHINE.step("SuggestChangeRules", inputs)
+            self.assertEqual(r.transition_ids, ["T12"], inputs)
+            self.assertEqual(r.next, "PlayDrinkToBoard", inputs)
+            self.assertEqual(r.trace, REC_BY_ID["T12"]["actions"], inputs)
+            self.assertIn("ResetFamRuleGauge@234", r.trace)
+            self.assertIn("TransitionToNextState(GA_MainGameState_PlayDrinkToBoard_C)@266", r.trace)
+        # Predicate FALSE with Idle skip completed -> T13 Idle skip path.
+        r = MACHINE.step(
+            "SuggestChangeRules",
+            {"fam_rule_gauge_full": False, "force_suggest": False,
+             "idle_skip_completed": True},
+        )
+        self.assertEqual(r.transition_ids, ["T13"])
+        self.assertEqual(r.next, "PlayDrinkToBoard")
+        self.assertEqual(r.trace, REC_BY_ID["T13"]["actions"])
+        self.assertEqual(
+            r.trace,
+            [
+                "PlayFamAnimation(Idle)@2641",
+                "TransitionToNextState(GA_MainGameState_PlayDrinkToBoard_C)@2961",
+                "AddCurrentTurn(1)@4941",
+                "SendGameplayEventToAll(Bacchus.Event.CoolOff.Finish)@5008",
+                "EndFamTrickSuggestGlow@5201",
+            ],
+        )
+        self.assertNotIn("ResetFamRuleGauge@234", r.trace)
+        # No predicate data / Idle not completed -> stay in state.
+        for inputs in (
+            {},
+            {"fam_rule_gauge_full": False, "force_suggest": False},
+            {"idle_skip_completed": True, "fam_rule_gauge_full": False,
+             "force_suggest": True},
+        ):
+            if inputs.get("force_suggest"):
+                r = MACHINE.step("SuggestChangeRules", inputs)
+                self.assertEqual(r.transition_ids, ["T12"], inputs)
+            else:
+                r = MACHINE.step("SuggestChangeRules", inputs)
+                self.assertEqual(r.transition_ids, [], inputs)
+                self.assertEqual(r.next, "SuggestChangeRules", inputs)
 
     def test_coinflip_threshold(self):
         for result in ("RandResult>=4", "FixResult.Front"):

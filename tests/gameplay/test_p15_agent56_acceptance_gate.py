@@ -410,7 +410,7 @@ class FixedFixtureGateTests(unittest.TestCase):
         assert m is not None, "transition table not found in fixture cpp"
         parsed = gate.parse_transition_rows(gate.strip_cpp_comments(text))
         status_tokens = {
-            "T12": "TransitionConfidence::ConfirmedCallPartialGuard",
+            "T12": "TransitionConfidence::Confirmed",
             "T29": "TransitionConfidence::BlockedReclassified",
             "G13": "TransitionConfidence::ConfirmedDevPath",
         }
@@ -528,7 +528,7 @@ class FixedFixtureGateTests(unittest.TestCase):
             self.assertEqual(summary["passed"], 14)
             self.assertEqual(summary["p05_failed"], 0)
             self.assertEqual(summary["p04_failed"], 0)
-            self.assertEqual(summary["advisories"], 4)
+            self.assertEqual(summary["advisories"], 2)
             by_id = {c["id"]: c for c in report["checks"]}
             self.assertEqual(by_id["p05-transition-status"]["status"], "PASS")
             self.assertEqual(by_id["p05-t24-searchmode-start-args"]["status"], "PASS")

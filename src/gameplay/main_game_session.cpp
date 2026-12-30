@@ -61,7 +61,7 @@ const std::array<StateSpec, kStateCount>& state_specs() {
         {StateIndex::SelectGlassBartender, "SelectGlassBartender", "GA_MainGameState_SelectGlassBartender.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassBartender.GA_MainGameState_SelectGlassBartender_C", "グラス選択 BT:", "", StateIndex::Count, 6, GamePhase::MainGameTurn, StatusCheckPhase::None, false, false, false, "", 0, {"Bacchus.MainGame.Camera.Mode.Near"}, -99, "CDO tag Camera.Mode.Near; K[37] GA_Fam_SelectGlass_C, K[28] @711 Glass.Selected.Fam, K[57] @1995 SelectedGlassBoth (T07), K[53] @1722 dynamic class (T08)"},
         {StateIndex::SelectedGlassBoth, "SelectedGlassBoth", "GA_MainGameState_SelectedGlassBoth.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectedGlassBoth.GA_MainGameState_SelectedGlassBoth_C", "両グラス選択後:", "GA_MainGameState_DrawCard_C", StateIndex::DrawCard, 7, GamePhase::MainGameTurn, StatusCheckPhase::None, false, false, false, "", 0, {"Bacchus.MainGame.Camera.Mode.Near"}, -99, "CDO Next=DrawCard tag Camera.Mode.Near; K[12] @219 WaitGameplayEvent(Turn.End), K[26] @536 Send(Turn.End), K[27] @729 TransitionToNextState (T09), K[103] @2961 Cheer (T10)"},
         {StateIndex::DrawCard, "DrawCard", "GA_MainGameState_DrawCard.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_DrawCard.GA_MainGameState_DrawCard_C", "ドローカード:", "GA_MainGameState_SuggestChangeRules_C", StateIndex::SuggestChangeRules, 8, GamePhase::MainGameTurn, StatusCheckPhase::None, true, true, false, "", 0, {}, -99, "CDO Next=SuggestChangeRules bBlocksGameMenu=true bEndsFamSkillOnBegin=true; K[134] Skill Item Datas, K[137] Finish, K[142] HideHandCards, K[140] @4074 TransitionToNextState (T11)"},
-        {StateIndex::SuggestChangeRules, "SuggestChangeRules", "GA_MainGameState_SuggestChangeRules.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.GA_MainGameState_SuggestChangeRules_C", "Fam ルール提案:", "GA_MainGameState_PlayDrinkToBoard_C", StateIndex::PlayDrinkToBoard, 9, GamePhase::MainGameTurn, StatusCheckPhase::None, false, false, false, "", 0, {"Bacchus.MainGame.State.SuggestChangeRules"}, -99, "CDO Next=PlayDrinkToBoard Fam Skill Data=DA_FamSkillItem_0001 tag SuggestChangeRules; K[9] @234 ResetFamRuleGauge+K[10] @266 (T12 fast); K[103] Idle, K[64] FamRule_CutIn, K[125] FamRule_Suggest, K[178] @5008 CoolOff.Finish, K[113] @2961 (T13 main)"},
+        {StateIndex::SuggestChangeRules, "SuggestChangeRules", "GA_MainGameState_SuggestChangeRules.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.GA_MainGameState_SuggestChangeRules_C", "Fam ルール提案:", "GA_MainGameState_PlayDrinkToBoard_C", StateIndex::PlayDrinkToBoard, 9, GamePhase::MainGameTurn, StatusCheckPhase::None, false, false, false, "", 0, {"Bacchus.MainGame.State.SuggestChangeRules"}, -99, "CDO Next=PlayDrinkToBoard Fam Skill Data=DA_FamSkillItem_0001 tag SuggestChangeRules; T12 TRUE BooleanOR(IsFamRuleGaugeFull@5703, ForceSuggest@5745)@5783 -> BeginFamTrickSuggestGlow@5797, SelectRandomFamSkillItem@3002, MarkFamRuleSuggestSeen@3093, RunScript(CS_Battle_FamRule_Suggest)@3354, PlayFamAnimaiton(Suggest)@2321, WB_MainGame_SuggestFamRule@5478, ShowSuggestPartnerDialog(244.0)@5638, WB_Choise@3954, accept PlayFamAnimaiton(Suggest.Yes)@940/ApplyFamSkill@1287/PlayFamTrickActivateGlow@1328/RunScriptAsync(CS_Battle_FamRule_CutIn)@1740/WaitDelay(0.9)@477/ResetFamRuleGauge@234/TransitionToNextState@266, OnEndAbility AddCurrentTurn@4941/CoolOff.Finish@5008/EndFamTrickSuggestGlow@5201; T13 FALSE -> Idle@2641 -> TransitionToNextState@2961"},
         {StateIndex::ChoiseSkillItem, "ChoiseSkillItem", "GA_MainGameState_ChoiseSkillItem.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_ChoiseSkillItem.GA_MainGameState_ChoiseSkillItem_C", "LvUp報酬選択:", "GA_MainGameState_SuggestChangeRules_C", StateIndex::SuggestChangeRules, 10, GamePhase::MainGameReward, StatusCheckPhase::None, false, false, false, "", 0, {}, -99, "CDO Next=SuggestChangeRules; K[27] Wait SkillItem.Hovered, K[132] Wait SkillItem.Selected, K[80]/K[81] TotalTP==0, K[122]/K[123] ActiveSkills, K[94]/K[124]/K[129] TransitionToNextState (T14)"},
         {StateIndex::ReduceAlcohol, "ReduceAlcohol", "GA_MainGameState_ReduceAlcohol.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_ReduceAlcohol.GA_MainGameState_ReduceAlcohol_C", "酔い度減少:", "GA_MainGameState_PlayDrinkToBoard_C", StateIndex::PlayDrinkToBoard, 11, GamePhase::MainGameTurn, StatusCheckPhase::None, false, false, false, "", 0, {}, -99, "CDO Next=PlayDrinkToBoard; K[1] @10 TransitionToNextState (T15); secondary K[15] @302 AddCurrentTurn, K[17] @369 CoolOff.Finish when bIsFinished1stCheer"},
         {StateIndex::CustomDeck, "CustomDeck", "GA_MainGameState_CustomDeck.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_CustomDeck.GA_MainGameState_CustomDeck_C", "酒デッキカスタム:", "GA_MainGameState_1stCheers_C", StateIndex::FirstCheers, 12, GamePhase::MainGameTurn, StatusCheckPhase::None, false, false, false, "", 10, {}, -99, "CDO Next=1stCheers RerollCost=10; K[2] @40 SetupDrinkDeck, K[3] @72 TransitionToNextState (T16)"},
@@ -185,8 +185,8 @@ const std::array<TransitionSpec, 42>& transition_specs() {
         {"T09", "SelectedGlassBoth", "DrawCard", StateIndex::SelectedGlassBoth, StateIndex::DrawCard, TransitionConfidence::Confirmed, "Bacchus.Event.Turn.End handled after post-selection choreography", "NextStateAbilityClass default = GA_MainGameState_DrawCard_C; WaitGameplayEvent Turn.End then re-Send Turn.End", "GA_MainGameState_SelectedGlassBoth ExecuteUbergraph K[12] @219 WaitGameplayEvent(Bacchus.Event.Turn.End); K[26] @536 SendGameplayEventToAll(Bacchus.Event.Turn.End); K[27] @729 TransitionToNextState; CDO NextStateAbilityClass", "TransitionToNextState (Wait Turn.End -> Send Turn.End)"},
         {"T10", "SelectedGlassBoth", "Cheer", StateIndex::SelectedGlassBoth, StateIndex::Cheer, TransitionConfidence::Confirmed, "Glass return/cheer choreography point (After Cheer / Start Return Glass to Center / timeline callbacks)", "Exact branch condition not decoded; Cheer activation call is present in ubergraph", "GA_MainGameState_SelectedGlassBoth ExecuteUbergraph K[103] @2961 GiveAbilityAndActivateOnceWithEventData(GA_MainGameState_Cheer_C); entry points After Cheer @2315, Start Return Glass to Center @3041, ToEnd @3031, timeline callbacks @1558/@1975", "WaitDelay(0.2) -> OnFinish_1A2F@3213 -> GiveAbilityAndActivateOnceWithEventData(Cheer_C)@2961 (unconditional T10)"},
         {"T11", "DrawCard", "SuggestChangeRules", StateIndex::DrawCard, StateIndex::SuggestChangeRules, TransitionConfidence::Confirmed, "Card draw/discard finished and skill-item loop drained", "NextStateAbilityClass default = GA_MainGameState_SuggestChangeRules_C; bBlocksGameMenu=true, bEndsFamSkillOnBegin=true during DrawCard", "GA_MainGameState_DrawCard ExecuteUbergraph K[140] @4074 TransitionToNextState; K[134] @3988 Array_IsNotEmpty(Skill Item Datas); K[137] @4058 Finish; K[142] @4085 HideHandCards; CDO NextStateAbilityClass", "TransitionToNextState (NextStateAbilityClass)"},
-        {"T12", "SuggestChangeRules", "PlayDrinkToBoard", StateIndex::SuggestChangeRules, StateIndex::PlayDrinkToBoard, TransitionConfidence::ConfirmedCallPartialGuard, "Fast path: no rule suggestion needed / gauge reset path", "Path containing ResetFamRuleGauge at K[9]; predicate not fully decoded", "GA_MainGameState_SuggestChangeRules ExecuteUbergraph K[9] @234 ResetFamRuleGauge; K[10] @266 TransitionToNextState; CDO NextStateAbilityClass=GA_MainGameState_PlayDrinkToBoard_C", "policy.suggest_rules_fast_path (recovered BooleanOR(IsFamRuleGaugeFull,ForceSuggest) predicate; helper native bodies open)"},
-        {"T13", "SuggestChangeRules", "PlayDrinkToBoard", StateIndex::SuggestChangeRules, StateIndex::PlayDrinkToBoard, TransitionConfidence::Confirmed, "Fam rule proposal flow completes (cut-in / suggest / idle animation)", "Main path containing PlayFamAnimaiton Idle, CS_Battle_FamRule_CutIn, CS_Battle_FamRule_Suggest, SendGameplayEventToAll(CoolOff.Finish)", "GA_MainGameState_SuggestChangeRules ExecuteUbergraph K[103] @2641 PlayFamAnimaiton(Idle); K[113] @2961 TransitionToNextState; K[64] @1740 RunScriptAsync(CS_Battle_FamRule_CutIn); K[125] @3354 RunScript(CS_Battle_FamRule_Suggest); K[178] @5008 SendGameplayEventToAll(CoolOff.Finish)", "policy.suggest_rules_fast_path + policy.accept_fam_rule_suggestion"},
+        {"T12", "SuggestChangeRules", "PlayDrinkToBoard", StateIndex::SuggestChangeRules, StateIndex::PlayDrinkToBoard, TransitionConfidence::Confirmed, "Fast path: no rule suggestion needed / gauge reset path", "Path containing ResetFamRuleGauge at K[9]; predicate not fully decoded", "GA_MainGameState_SuggestChangeRules ExecuteUbergraph K[9] @234 ResetFamRuleGauge; K[10] @266 TransitionToNextState; CDO NextStateAbilityClass=GA_MainGameState_PlayDrinkToBoard_C", "BooleanOR(IsFamRuleGaugeFull,ForceSuggest)@5703/@5745/@5783 TRUE -> BeginFamTrickSuggestGlow@5797 -> SelectRandomFamSkillItem@3002 -> MarkFamRuleSuggestSeen@3093 -> RunScript(CS_Battle_FamRule_Suggest)@3354 -> PlayFamAnimaiton(Suggest)@2321 -> WB_MainGame_SuggestFamRule@5478/ShowSuggestPartnerDialog(244.0)@5638/WB_Choise@3954 -> accept PlayFamAnimaiton(Suggest.Yes)@940/ApplyFamSkill@1287/PlayFamTrickActivateGlow@1328/RunScriptAsync(CS_Battle_FamRule_CutIn)@1740/WaitDelay(0.9)@477/ResetFamRuleGauge@234/TransitionToNextState@266 -> OnEndAbility AddCurrentTurn(1)@4941/CoolOff.Finish@5008/EndFamTrickSuggestGlow@5201; native IsFamRuleGaugeFull 0x144df2790: rule[+0x1f8] or 3 max, [rcx+0x630] >= max; ForceSuggest 3672-pkg scan only SuggestChangeRules NameMap"},
+        {"T13", "SuggestChangeRules", "PlayDrinkToBoard", StateIndex::SuggestChangeRules, StateIndex::PlayDrinkToBoard, TransitionConfidence::Confirmed, "Fam rule proposal flow completes (cut-in / suggest / idle animation)", "Main path containing PlayFamAnimaiton Idle, CS_Battle_FamRule_CutIn, CS_Battle_FamRule_Suggest, SendGameplayEventToAll(CoolOff.Finish)", "GA_MainGameState_SuggestChangeRules ExecuteUbergraph K[103] @2641 PlayFamAnimaiton(Idle); K[113] @2961 TransitionToNextState; K[64] @1740 RunScriptAsync(CS_Battle_FamRule_CutIn); K[125] @3354 RunScript(CS_Battle_FamRule_Suggest); K[178] @5008 SendGameplayEventToAll(CoolOff.Finish)", "BooleanOR(IsFamRuleGaugeFull,ForceSuggest)@5745 FALSE -> @5783 EX_JumpIfNot CodeOffset=2641 -> PlayFamAnimaiton(Idle)@2641 -> TransitionToNextState@2961 -> OnEndAbility AddCurrentTurn(1)@4941/CoolOff.Finish@5008/EndFamTrickSuggestGlow@5201 (Idle skip path: no glow/UI/scripts/activation/gauge reset)"},
         {"T14", "ChoiseSkillItem", "SuggestChangeRules", StateIndex::ChoiseSkillItem, StateIndex::SuggestChangeRules, TransitionConfidence::Confirmed, "Reward/skill item selection finished (or wait-delay/loop exit)", "Three call sites: after WaitDelay (K[94]), after skill-card loop (K[124]), break path (K[129]); NextStateAbilityClass = SuggestChangeRules", "GA_MainGameState_ChoiseSkillItem ExecuteUbergraph K[94] @2441, K[124] @3284, K[129] @3316 TransitionToNextState; K[80]/K[81] TotalTP==0 check; K[122]/K[123] ActiveSkills; CDO NextStateAbilityClass", "TransitionToNextState (3 call sites)"},
         {"T15", "ReduceAlcohol", "PlayDrinkToBoard", StateIndex::ReduceAlcohol, StateIndex::PlayDrinkToBoard, TransitionConfidence::Confirmed, "State entry", "Immediate call at entry; secondary flow sends CoolOff.Finish when bIsFinished1stCheer", "GA_MainGameState_ReduceAlcohol ExecuteUbergraph K[1] @10 TransitionToNextState; K[15] @302 AddCurrentTurn; K[17] @369 SendGameplayEventToAll(Bacchus.Event.CoolOff.Finish); CDO NextStateAbilityClass", "TransitionToNextState (K[1] @10)"},
         {"T16", "CustomDeck", "1stCheers", StateIndex::CustomDeck, StateIndex::FirstCheers, TransitionConfidence::Confirmed, "State entry / deck setup", "SetupDrinkDeck on BCS_MainGameSubsystem immediately before transition; only 6 bytecode statements in ubergraph", "GA_MainGameState_CustomDeck ExecuteUbergraph K[2] @40 SetupDrinkDeck; K[3] @72 TransitionToNextState; CDO NextStateAbilityClass=GA_MainGameState_1stCheers_C", "TransitionToNextState (NextStateAbilityClass=1stCheers)"},
@@ -466,15 +466,8 @@ void MemoryMapNavigationService::open_level_by_soft_object_ptr(std::string_view 
 
 SessionPolicies default_session_policies() {
     SessionPolicies policies;
-    // T12/T13: the recovered Kismet predicate is
-    // BooleanOR(IsFamRuleGaugeFull(), this.ForceSuggest) (agent-36 decode);
-    // the exact native helper bodies / ForceSuggest writer remain a documented
-    // partial guard, so the host seam is retained. Default false.
-    policies.suggest_rules_fast_path = [](const SessionContext&) { return false; };
-    // T13 main path accepts the randomly selected rule when one is eligible.
-    policies.accept_fam_rule_suggestion = [](const SessionContext&, int suggested_rule_id) {
-        return suggested_rule_id > 0;
-    };
+    // T12/T13 are recovered original logic (no host seam):
+    // BooleanOR(BCS_MainGameSubsystem::IsFamRuleGaugeFull(), ForceSuggest).
     // G10 GetRetryOpenLevelOptions native body is unresolved -> empty options.
     policies.retry_open_level_options = [](const SessionContext&) { return std::string(); };
     // U16 ResolveRetryButtonText override: empty -> scoring reference key.
@@ -1192,7 +1185,7 @@ public:
 };
 
 // ---------------------------------------------------------------------------
-// SuggestChangeRules (T12 fast / T13 main)
+// SuggestChangeRules (T12 TRUE full suggestion flow / T13 FALSE Idle skip)
 // ---------------------------------------------------------------------------
 
 class SuggestChangeRulesState final : public SessionStateBase {
@@ -1204,78 +1197,116 @@ public:
         SessionContext& ctx = *ctx_;
         ctx.current_tick = sm.tick_index();
         begin_gameplay_state(ctx, StateIndex::SuggestChangeRules, sm);
-        const bool fast = ctx.policies.suggest_rules_fast_path &&
-                          ctx.policies.suggest_rules_fast_path(ctx);
-        if (fast) {
-            // T12: ResetFamRuleGauge (K[9] @234) -> TransitionToNextState (K[10] @266).
+
+        // Recovered predicate (GA_MainGameState_SuggestChangeRules Kismet
+        // @5703 IsFamRuleGaugeFull -> @5745 BooleanOR with instance
+        // ForceSuggest -> @5783 EX_JumpIfNot CodeOffset=2641):
+        //   BooleanOR(BCS_MainGameSubsystem::IsFamRuleGaugeFull(), ForceSuggest)
+        // Native IsFamRuleGaugeFull 0x144df2790: rule=[rcx+0x2d0];
+        // max = rule ? rule[+0x1f8] (FamRuleGaugeMax) : 3; clamped >= 1;
+        // return [rcx+0x630] (FamRuleGauge) >= max.
+        // ForceSuggest is an ability-instance bool (no native writer found in
+        // the 3672-package scan); consume the host input per activation.
+        const int gauge_max = ctx.fam_rule_gauge_max > 1 ? ctx.fam_rule_gauge_max : 1;
+        const bool gauge_full = ctx.fam_rule_gauge >= gauge_max;
+        const bool force_suggest = ctx.force_suggest;
+        ctx.force_suggest = false;
+
+        if (gauge_full || force_suggest) {
+            // T12 TRUE branch: full Fam rule suggestion flow.
+            ctx.record("begin_suggest_glow", name(), sm.tick_index(),
+                       "BeginFamTrickSuggestGlow @5797");
+            const bar::RulesCatalog& catalog = ctx.rules_catalog();
+            const bar::RuleContext rc = make_rule_context(ctx);
+            const bar::FamRuleSelection selection =
+                bar::select_fam_rule(catalog, rc, ctx.rng, ctx.rule_hooks);
+            if (selection.ok) {
+                ctx.pending_next_fam_skill = selection.rule_id;
+                ctx.record("select_random_fam_skill", name(), sm.tick_index(),
+                           "rule=" + std::to_string(selection.rule_id));
+                ctx.record("mark_fam_rule_suggest_seen", name(), sm.tick_index(),
+                           "@3093 MarkFamRuleSuggestSeen");
+                ctx.run_script("CS_Battle_FamRule_Suggest", false); // @3354 sync
+                if (ctx.presentation) {
+                    ctx.presentation->play_sequence("Fam_Suggest");
+                }
+                ctx.record("play_sequence", name(), sm.tick_index(),
+                           "Fam_Suggest (PlayFamAnimaiton @2321)");
+                if (ctx.presentation) {
+                    ctx.presentation->show_widget("WB_MainGame_SuggestFamRule");
+                    ctx.presentation->show_widget("WB_Choise");
+                }
+                ctx.record("show_widget", name(), sm.tick_index(),
+                           "WB_MainGame_SuggestFamRule @5478; ShowSuggestPartnerDialog(244.0) @5638; WB_Choise @3954");
+
+                // Accept branch (OnPressedRightFast @5298 -> @1340): apply the
+                // randomly selected Fam rule. WB_Choise left/Change (@5293 ->
+                // @3395) pays the cost and re-rolls in state (no transition).
+                const int rule_id = selection.rule_id;
+                const bar::FamActivationResult activation =
+                    bar::apply_fam_rule_activation(catalog, rule_id, ctx.fam_intoxication,
+                                                   ctx.rule_hooks);
+                ctx.fam_intoxication = activation.fam_intoxication_after;
+                ctx.active_fam_rule_id = rule_id;
+                ctx.current_fam_skill = rule_id;
+                ctx.pending_next_fam_skill = 0;
+                if (ctx.presentation) {
+                    ctx.presentation->play_sequence("Fam_Suggest.Yes");
+                    ctx.presentation->play_sequence("Fam_TrickActivateGlow");
+                }
+                ctx.record("play_sequence", name(), sm.tick_index(),
+                           "Fam_Suggest.Yes (PlayFamAnimaiton @940)");
+                ctx.record("fam_rule_activated", name(), sm.tick_index(),
+                           "rule=" + std::to_string(rule_id) +
+                               " fam_intoxication=" + std::to_string(ctx.fam_intoxication));
+                ctx.record("begin_suggest_glow", name(), sm.tick_index(),
+                           "PlayFamTrickActivateGlow @1328");
+                ctx.run_script("CS_Battle_FamRule_CutIn", true); // @1740 async
+                ctx.record("wait_delay", name(), sm.tick_index(), "0.9 (WaitDelay @477)");
+            } else {
+                ctx.pending_next_fam_skill = 0;
+                ctx.record("select_random_fam_skill", name(), sm.tick_index(),
+                           "none (" +
+                               (selection.error.empty() ? std::string("no_eligible_rule")
+                                                        : selection.error) +
+                               ")");
+                ctx.run_script("CS_Battle_FamRule_Suggest", false); // @3354 sync
+            }
+            // @234 ResetFamRuleGauge -> @266 TransitionToNextState.
             ctx.fam_rule_gauge = 0;
             ctx.fam_rule_gauge_trigger_due = false;
             ctx.forced_next_turn = false;
-            ctx.record("reset_fam_rule_gauge", name(), sm.tick_index(), "K[9] @234 fast_path");
+            ctx.record("reset_fam_rule_gauge", name(), sm.tick_index(),
+                       "K[9] @234 ResetFamRuleGauge");
+            ctx.current_turn += 1;
+            ctx.record("add_current_turn", name(), sm.tick_index(),
+                       "current_turn=" + std::to_string(ctx.current_turn) +
+                           " K[176] @4941 AddCurrentTurn(1)");
+            broadcast(sm, ctx, name(), session_events::kCoolOffFinish);
+            ctx.record("end_suggest_glow", name(), sm.tick_index(),
+                       "EndFamTrickSuggestGlow @5201");
             replace_with(sm, ctx_, StateIndex::SuggestChangeRules, StateIndex::PlayDrinkToBoard,
                          "T12");
             return;
         }
 
-        // T13 main path: Fam Idle -> SelectRandomFamSkillItem -> CutIn/Suggest
-        // -> Pay/IsFull logic -> AddCurrentTurn -> CoolOff.Finish -> NextState.
+        // T13 FALSE branch: Idle skip path (@2641 PlayFamAnimaiton Idle ->
+        // @2961 TransitionToNextState). No glow, no UI, no scripts, no
+        // ApplyFamSkill, no gauge reset.
         if (ctx.presentation) {
             ctx.presentation->play_sequence("Fam_Idle");
         }
-        ctx.record("play_sequence", name(), sm.tick_index(), "Fam_Idle (PlayFamAnimaiton)");
-        const bar::RulesCatalog& catalog = ctx.rules_catalog();
-        const bar::RuleContext rc = make_rule_context(ctx);
-        const bar::FamRuleSelection selection =
-            bar::select_fam_rule(catalog, rc, ctx.rng, ctx.rule_hooks);
-        if (selection.ok) {
-            ctx.pending_next_fam_skill = selection.rule_id;
-            ctx.record("select_random_fam_skill", name(), sm.tick_index(),
-                       "rule=" + std::to_string(selection.rule_id));
-        } else {
-            ctx.pending_next_fam_skill = 0;
-            ctx.record("select_random_fam_skill", name(), sm.tick_index(),
-                       "none (" +
-                           (selection.error.empty() ? std::string("no_eligible_rule")
-                                                    : selection.error) +
-                           ")");
-        }
-        ctx.run_script("CS_Battle_FamRule_CutIn", true); // K[64] RunScriptAsync
-        ctx.run_script("CS_Battle_FamRule_Suggest", false); // K[125] RunScript
-
-        // PayFamRuleChangeCost / IsFamRuleGaugeFull predicate is hypothesized
-        // (T13); the accept/reject decision is isolated in the policy.
-        const bool accept =
-            selection.ok && (!ctx.policies.accept_fam_rule_suggestion ||
-                             ctx.policies.accept_fam_rule_suggestion(ctx, selection.rule_id));
-        if (accept) {
-            const int rule_id = selection.rule_id;
-            const bar::FamActivationResult activation =
-                bar::apply_fam_rule_activation(catalog, rule_id, ctx.fam_intoxication,
-                                               ctx.rule_hooks);
-            ctx.fam_intoxication = activation.fam_intoxication_after;
-            ctx.active_fam_rule_id = rule_id;
-            ctx.current_fam_skill = rule_id;
-            ctx.pending_next_fam_skill = 0;
-            ctx.record("fam_rule_activated", name(), sm.tick_index(),
-                       "rule=" + std::to_string(rule_id) +
-                           " fam_intoxication=" + std::to_string(ctx.fam_intoxication));
-        } else {
-            ctx.record("fam_rule_rejected", name(), sm.tick_index(),
-                       selection.ok ? "rule=" + std::to_string(selection.rule_id)
-                                    : std::string("no_rule"));
-        }
-        // Host mirror: b05 only proves ResetFamRuleGauge on the T12 fast path
-        // (K[9] @234); gauge reset after a main-path suggestion is assumed.
-        ctx.fam_rule_gauge = 0;
-        ctx.fam_rule_gauge_trigger_due = false;
-        ctx.forced_next_turn = false;
-        ctx.record("reset_fam_rule_gauge", name(), sm.tick_index(),
-                   "after_pay_or_reject (host assumption; K[9] only proven on T12)");
+        ctx.record("play_sequence", name(), sm.tick_index(),
+                   "Fam_Idle (PlayFamAnimaiton @2641)");
         ctx.current_turn += 1;
         ctx.record("add_current_turn", name(), sm.tick_index(),
-                   "current_turn=" + std::to_string(ctx.current_turn));
+                   "current_turn=" + std::to_string(ctx.current_turn) +
+                       " K[176] @4941 AddCurrentTurn(1)");
         broadcast(sm, ctx, name(), session_events::kCoolOffFinish);
-        replace_with(sm, ctx_, StateIndex::SuggestChangeRules, StateIndex::PlayDrinkToBoard, "T13");
+        ctx.record("end_suggest_glow", name(), sm.tick_index(),
+                   "EndFamTrickSuggestGlow @5201");
+        replace_with(sm, ctx_, StateIndex::SuggestChangeRules, StateIndex::PlayDrinkToBoard,
+                     "T13");
     }
 };
 
@@ -1557,7 +1588,14 @@ public:
         const bar::FamGaugeResult gauge =
             bar::advance_fam_rule_gauge(catalog, ctx.fam_rule_gauge, 1,
                                         ctx.active_fam_rule_id, hooks);
-        ctx.fam_rule_gauge = gauge.progress_after;
+        // advance_fam_rule_gauge() reports the carried overflow as progress_after
+        // and trigger_due=true at threshold. The original gauge field (+0x630)
+        // stays clamped at max (AddFamRuleGauge/fam_gauge_add) and is only
+        // cleared by ResetFamRuleGauge in the T12 accept branch (@234). Keep
+        // the full gauge so IsFamRuleGaugeFull (0x144df2790: gauge >= max)
+        // selects T12 on the following SuggestChangeRules.
+        const int gauge_max = ctx.fam_rule_gauge_max > 1 ? ctx.fam_rule_gauge_max : 1;
+        ctx.fam_rule_gauge = gauge.trigger_due ? gauge_max : gauge.progress_after;
         ctx.fam_rule_gauge_trigger_due = gauge.trigger_due;
         ctx.forced_next_turn = gauge.forced_next_turn;
         ctx.record("fam_rule_gauge", name(), sm.tick_index(),
@@ -2091,10 +2129,6 @@ MainGameSession::MainGameSession(SessionDependencies dependencies) {
     const SessionPolicies defaults = default_session_policies();
     SessionPolicies& p = context_->policies;
     p = std::move(dependencies.policies);
-    if (!p.suggest_rules_fast_path) p.suggest_rules_fast_path = defaults.suggest_rules_fast_path;
-    if (!p.accept_fam_rule_suggestion) {
-        p.accept_fam_rule_suggestion = defaults.accept_fam_rule_suggestion;
-    }
     if (!p.retry_open_level_options) p.retry_open_level_options = defaults.retry_open_level_options;
     if (!p.retry_text_override_key) p.retry_text_override_key = defaults.retry_text_override_key;
 
@@ -2270,12 +2304,10 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed) {
     // BustBartender reward path produces a deterministic, visible coin change.
     deps.scoring_hooks.victory_coin_reward = [](const scoring::VictoryCoinInput&)
         -> std::optional<int> { return 100; };
-    // Host policy for the unresolved T12/T13 predicate: suggest a Fam rule
-    // change (T13 main path) on every third completed Cheer, fast path (T12)
-    // otherwise. See default_session_policies() for the ResetFamRuleGauge note.
-    deps.policies.suggest_rules_fast_path = [](const SessionContext& ctx) {
-        return ctx.cheer_count % 3 != 0;
-    };
+    // SuggestChangeRules runs the recovered predicate with no host seam:
+    // BooleanOR(IsFamRuleGaugeFull(), ForceSuggest). The Cheer gauge advance
+    // fills the gauge to max after three safe rounds -> T12 full suggestion/
+    // accept flow (ResetFamRuleGauge@234); entries below max take T13 Idle skip.
 
     ScenarioDriver driver(rng_seed, std::move(deps));
     MainGameSession& session = driver.session();
@@ -2313,9 +2345,11 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed) {
         pick_fam_glass(1, 10);
         forward_turn_end();
     }
-    // Turn 1/2 SuggestChangeRules take the T12 fast path; after the third Cheer
-    // the scenario policy selects the T13 main path (Fam rule suggestion +
-    // activation) before returning to PlayDrinkToBoard.
+    // Turn 1/2 SuggestChangeRules see a non-full gauge (1, 2) -> T13 Idle skip.
+    // After the third Cheer the gauge reaches max (3) -> T12 full suggestion/
+    // accept flow (Fam rule suggestion + activation + ResetFamRuleGauge) before
+    // returning to PlayDrinkToBoard. Turns 4/5 (bust -> ChoiseSkillItem) see
+    // gauge 0 -> T13 Idle skip.
 
     // ---- Turn 4: BustBartender (Fam busted, Player safe) -> ChoiseSkillItem. ----
     ctx.fam_intoxication = 100; // host setup: put Fam near bust to exercise T21/T26 deterministically
@@ -2328,7 +2362,7 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed) {
     driver.push_payload(kSkillItemHovered, 1);
     driver.step();
     driver.push_payload(kSkillItemSelected, 1);
-    driver.step(); // T14 -> SuggestChangeRules (fast) -> PlayDrinkToBoard
+    driver.step(); // T14 -> SuggestChangeRules -> PlayDrinkToBoard
 
     // ---- Turn 5: BustPlayer with LP remaining -> ChoiseSkillItem (T25). ----
     progress->set_lp(1);
@@ -2340,7 +2374,7 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed) {
     pick_trick();
     pick_player_glass(0, 40); // strong drink busts Player
     pick_fam_glass(1, 10);
-    driver.push(kConfirm); // ChoiseSkillItem break path (K[129]) -> T14 -> fast T12
+    driver.push(kConfirm); // ChoiseSkillItem break path (K[129]) -> T14 -> SuggestChangeRules
     driver.step();
 
     // ---- Turn 6: BustPlayer with LP exhausted -> GameOver (T23) -> Retry (G10). ----

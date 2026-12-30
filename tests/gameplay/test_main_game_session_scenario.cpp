@@ -40,8 +40,8 @@ const std::vector<std::string>& expected_visited_states() {
 const std::map<std::string, int>& expected_transition_counts() {
     static const std::map<std::string, int> counts = {
         {"T01", 1}, {"T02", 6}, {"T03", 6}, {"T04", 6}, {"T05", 6},
-        {"T07", 6}, {"T09", 3}, {"T10", 6}, {"T11", 3}, {"T12", 4},
-        {"T13", 1}, {"T14", 2}, {"T20", 2}, {"T21", 1}, {"T23", 1},
+        {"T07", 6}, {"T09", 3}, {"T10", 6}, {"T11", 3}, {"T12", 1},
+        {"T13", 4}, {"T14", 2}, {"T20", 2}, {"T21", 1}, {"T23", 1},
         {"T25", 1}, {"T26", 1}, {"G10", 1},
     };
     return counts;
@@ -81,11 +81,11 @@ DG_TEST(r15_full_round_scenario_golden) {
     const ScenarioResult second = run_full_round_scenario();
 
     DG_CHECK_EQ(first.name, std::string("full_round"));
-    DG_CHECK_EQ(first.trace.size(), static_cast<std::size_t>(559));
-    DG_CHECK_EQ(second.trace.size(), static_cast<std::size_t>(559));
+    DG_CHECK_EQ(first.trace.size(), static_cast<std::size_t>(578));
+    DG_CHECK_EQ(second.trace.size(), static_cast<std::size_t>(578));
     DG_CHECK_EQ(first.ticks, 32ULL);
     DG_CHECK_EQ(second.ticks, 32ULL);
-    DG_CHECK_EQ(first.trace_hash, std::string("1b08c7f87df23b21"));
+    DG_CHECK_EQ(first.trace_hash, std::string("77c022867095ddd8"));
     DG_CHECK_EQ(second.trace_hash, first.trace_hash);
     DG_CHECK_EQ(first.trace_text, second.trace_text);
     DG_CHECK_EQ(first.visited_states, second.visited_states);
@@ -96,7 +96,7 @@ DG_TEST(r15_full_round_scenario_golden) {
     DG_CHECK(first.trace_text.rfind(
                  "1|1|map_enter|MapEntry|options=From=NewGame?", 0) == 0);
     const std::string last_line =
-        "559|32|transition|GameOver|to=LV_Sandbox_MainGame G10 options=<empty>";
+        "578|32|transition|GameOver|to=LV_Sandbox_MainGame G10 options=<empty>";
     DG_CHECK(first.trace_text.size() > last_line.size());
     DG_CHECK(first.trace_text.compare(first.trace_text.size() - last_line.size(),
                                       last_line.size(), last_line) == 0);
@@ -179,8 +179,8 @@ DG_TEST(r15_full_round_scenario_golden) {
     // Seed sensitivity of the deterministic host RNG (deck draws / bucket masks).
     const ScenarioResult other_seed = run_full_round_scenario(12345);
     DG_CHECK_EQ(other_seed.ticks, 32ULL);
-    DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(559));
-    DG_CHECK_EQ(other_seed.trace_hash, std::string("2e1c9e514393f1cd"));
+    DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(578));
+    DG_CHECK_EQ(other_seed.trace_hash, std::string("9a91d1a37523e7cc"));
     DG_CHECK(other_seed.trace_hash != first.trace_hash);
     DG_CHECK(other_seed.trace_text != first.trace_text);
     const ScenarioResult other_seed_again = run_full_round_scenario(12345);

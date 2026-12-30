@@ -89,9 +89,33 @@
       "capstone": "5.0.7"
     },
     "ios_port_used": false,
-    "original_game_files_committed": false
+    "original_game_files_committed": false,
+    "t12_t13_kismet_decode": {
+      "source": "analysis/gameplay/p15_agent36_t12_q8_evidence.json",
+      "source_sha256": "6badee457240e0733239604c831342ccdec33f3b870a60fd2121d22bce35d651",
+      "probe_file": "t12_probe.json (single-asset CUE4Parse state_probe dump; not committed)",
+      "probe_sha256": "2b86906a461c049f08b4a983900b803c505b30c63fb950d6b36e2ca2160640e5",
+      "probe_asset": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.uasset",
+      "probe_loaded_count": 1,
+      "probe_failed_count": 0,
+      "probe_ubergraph_lines": 224,
+      "predicate": "BooleanOR(BCS_MainGameSubsystem::IsFamRuleGaugeFull(), this.ForceSuggest)",
+      "native_is_fam_rule_gauge_full": {
+        "va": "0x144df2790",
+        "u_function": "0x147915b50",
+        "thunk": "0x144d239a0",
+        "body": "rax=[rcx+0x2d0] (rule ptr); max=3 if null else dword[rax+0x1f8] (FamRuleGaugeMax); max=max(max,1); cmp dword[rcx+0x630],max; setge al; ret"
+      },
+      "force_suggest_scan": {
+        "packages_scanned": 3672,
+        "matching_packages": 1,
+        "failed": 0,
+        "only_asset": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.uasset",
+        "note": "ForceSuggest appears only in the SuggestChangeRules NameMap; no native writer observed."
+      }
+    }
   },
-  "methodology": "Fresh 41-asset CUE4Parse state_probe extraction from the shipping exe-generated usmap; Kismet citation derivation (153 cites across 42 transitions, all matched) and 30 native prefix32/VA anchor verifications using pefile+capstone directly against the original shipping exe; 3672-package NameMap scan_refs plus targeted DA_LevelLook_L4 probe; event_scripts_decoded.json digest (29 scripts / 774 commands); legacy b16 state_machine.json preserved as source for state/transition IDs and legacy confidence; p05 adds structured guards/actions, explicit 46-vector deterministic trace list, simulator and validator.",
+  "methodology": "Fresh 41-asset CUE4Parse state_probe extraction from the shipping exe-generated usmap; Kismet citation derivation (153 cites across 42 transitions, all matched) and 30 native prefix32/VA anchor verifications using pefile+capstone directly against the original shipping exe; 3672-package NameMap scan_refs plus targeted DA_LevelLook_L4 probe; event_scripts_decoded.json digest (29 scripts / 774 commands); legacy b16 state_machine.json preserved as source for state/transition IDs and legacy confidence; p05 adds structured guards/actions, explicit 46-vector deterministic trace list, simulator and validator. T12/T13 guard resolved from agent-36 Kismet decode of GA_MainGameState_SuggestChangeRules: BooleanOR(IsFamRuleGaugeFull(), ForceSuggest) TRUE -> T12 full suggestion/accept flow ending in ResetFamRuleGauge@234 + TransitionToNextState@266; FALSE -> T13 Idle skip (@2641 Idle -> @2961 TransitionToNextState). IsFamRuleGaugeFull native body 0x144df2790 decoded ([rcx+0x2d0] rule -> [rule+0x1f8] FamRuleGaugeMax or 3; [rcx+0x630] >= max); ForceSuggest scan over 3672 packages found only the SuggestChangeRules NameMap (0 failed).",
   "native_functions": [
     {
       "id": "TransitionToNextState",
@@ -1966,38 +1990,80 @@
       "from": "SuggestChangeRules",
       "to": "PlayDrinkToBoard",
       "mechanism": "BCS_MainGameStateAbility:TransitionToNextState",
-      "trigger": "Fast path: no rule suggestion needed / gauge reset path",
-      "condition": "Path containing ResetFamRuleGauge at K[9]; predicate not fully decoded",
+      "trigger": "Fam rule gauge full or ForceSuggest: full Fam rule suggestion flow (accept branch)",
+      "condition": "BooleanOR(IsFamRuleGaugeFull(), ForceSuggest) TRUE @5745/@5783 -> BeginFamTrickSuggestGlow@5797, SelectRandomFamSkillItem@3002, MarkFamRuleSuggestSeen@3093, RunScript(CS_Battle_FamRule_Suggest)@3354, PlayFamAnimaiton(Suggest)@2321, WB_MainGame_SuggestFamRule@5478, ShowSuggestPartnerDialog(244.0)@5638, WB_Choise@3954; accept: PlayFamAnimaiton(Suggest.Yes)@940, ApplyFamSkill@1287, PlayFamTrickActivateGlow@1328, RunScriptAsync(CS_Battle_FamRule_CutIn)@1740, WaitDelay(0.9)@477, ResetFamRuleGauge@234, TransitionToNextState@266; OnEndAbility: AddCurrentTurn(1)@4941, CoolOff.Finish@5008, EndFamTrickSuggestGlow@5201",
       "guard": {
-        "kind": "branch_guard_partial",
+        "kind": "branch_guard",
         "priority": 1,
-        "predicate": "Fast path containing ResetFamRuleGauge at K[9] -> K[10]@266 TransitionToNextState; exact branch predicate text not fully decoded (both branches target PlayDrinkToBoard)"
+        "predicate": "BooleanOR(IsFamRuleGaugeFull(), this.ForceSuggest) == TRUE (@5703 BCS_MainGameSubsystem::IsFamRuleGaugeFull, @5745 KismetMathLibrary:BooleanOR with CallFunc_IsFamRuleGaugeFull_ReturnValue + instance ForceSuggest, @5783 EX_JumpIfNot CodeOffset=2641). Native IsFamRuleGaugeFull 0x144df2790: rule=[rcx+0x2d0]; max = rule ? [rule+0x1f8] (FamRuleGaugeMax) : 3; max = max(max,1); return [rcx+0x630] (FamRuleGauge) >= max. TRUE enters the full suggestion flow (@5797 BeginFamTrickSuggestGlow -> Suggest Rule @3002 SelectRandomFamSkillItem -> @3093 MarkFamRuleSuggestSeen -> @3354 RunScript(CS_Battle_FamRule_Suggest) -> @2321 PlayFamAnimaiton(Suggest) -> @5478 WB_MainGame_SuggestFamRule / @5638 ShowSuggestPartnerDialog(244.0) -> @3954 WB_Choise). WB_Choise left/Change (@5293->@3395) pays cost and re-rolls in state; accept/right (@5298->@1340) plays Suggest.Yes @940, ApplyFamSkill @1287, PlayFamTrickActivateGlow @1328, RunScriptAsync(CS_Battle_FamRule_CutIn) @1740, WaitDelay(0.9) @477, ResetFamRuleGauge @234, TransitionToNextState @266; OnEndAbility @4941 AddCurrentTurn(1), @5008 CoolOff.Finish, @5201 EndFamTrickSuggestGlow."
       },
       "actions": [
+        "BeginFamTrickSuggestGlow@5797",
+        "SelectRandomFamSkillItem@3002",
+        "MarkFamRuleSuggestSeen@3093",
+        "RunScript(CS_Battle_FamRule_Suggest)@3354",
+        "PlayFamAnimation(Suggest)@2321",
+        "ShowWidget(WB_MainGame_SuggestFamRule)@5478",
+        "ShowSuggestPartnerDialog(244.0)@5638",
+        "ShowWidget(WB_Choise)@3954",
+        "PlayFamAnimation(Suggest.Yes)@940",
+        "ApplyFamSkill@1287",
+        "PlayFamTrickActivateGlow@1328",
+        "RunScriptAsync(CS_Battle_FamRule_CutIn)@1740",
+        "WaitDelay(0.9)@477",
         "ResetFamRuleGauge@234",
-        "TransitionToNextState(GA_MainGameState_PlayDrinkToBoard_C)@266"
+        "TransitionToNextState(GA_MainGameState_PlayDrinkToBoard_C)@266",
+        "AddCurrentTurn(1)@4941",
+        "SendGameplayEventToAll(Bacchus.Event.CoolOff.Finish)@5008",
+        "EndFamTrickSuggestGlow@5201"
       ],
       "legacy_confidence": "confirmed",
-      "status": "confirmed_call_partial_guard",
-      "status_note": "Call sites and ResetFamRuleGauge fast path confirmed; exact branch predicate text not fully decoded (both T12/T13 lead PlayDrinkToBoard).",
+      "status": "confirmed",
+      "status_note": "T12 is the TRUE branch of BooleanOR(IsFamRuleGaugeFull(), ForceSuggest): full Fam rule suggestion flow (glow, SelectRandomFamSkillItem, MarkFamRuleSuggestSeen, CS_Battle_FamRule_Suggest, Suggest animation, WB_MainGame_SuggestFamRule/WB_Choise, accept->ApplyFamSkill+CS_Battle_FamRule_CutIn+WaitDelay(0.9), ResetFamRuleGauge@234, TransitionToNextState@266). Decoded from Kismet by agent-36 (p15-agent-36.md) + native IsFamRuleGaugeFull 0x144df2790 body.",
       "b16_resolution": {
         "b16_confidence": "confirmed",
         "b16_condition": "Path containing ResetFamRuleGauge at K[9]; predicate not fully decoded",
-        "p05_status": "confirmed_call_partial_guard",
-        "p05_status_note": "Call sites and ResetFamRuleGauge fast path confirmed; exact branch predicate text not fully decoded (both T12/T13 lead PlayDrinkToBoard)."
+        "p05_status": "confirmed",
+        "p05_status_note": "T12 is the TRUE branch of BooleanOR(IsFamRuleGaugeFull(), ForceSuggest): full Fam rule suggestion flow (glow, SelectRandomFamSkillItem, MarkFamRuleSuggestSeen, CS_Battle_FamRule_Suggest, Suggest animation, WB_MainGame_SuggestFamRule/WB_Choise, accept->ApplyFamSkill+CS_Battle_FamRule_CutIn+WaitDelay(0.9), ResetFamRuleGauge@234, TransitionToNextState@266). Decoded from Kismet by agent-36 (p15-agent-36.md) + native IsFamRuleGaugeFull 0x144df2790 body."
       },
       "evidence": {
         "legacy_evidence": [
           "GA_MainGameState_SuggestChangeRules ExecuteUbergraph K[9] @234 ResetFamRuleGauge; K[10] @266 TransitionToNextState; CDO NextStateAbilityClass=GA_MainGameState_PlayDrinkToBoard_C"
         ],
         "kismet_cites": [
+          "GA_MainGameState_SuggestChangeRules.uasset | ExecuteUbergraph_GA_MainGameState_SuggestChangeRules | @5745 | Assignment=EX_CallMath(Parameters=[EX_LocalVariable(Variable={New:{Path:[CallFunc_IsFamRuleGaugeFull_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.GA_MainGameState_SuggestChangeRules_C:ExecuteUbergraph_GA_MainGameState_SuggestChangeRules'}}), EX_InstanceVariable(Var",
           "GA_MainGameState_SuggestChangeRules.uasset | ExecuteUbergraph_GA_MainGameState_SuggestChangeRules | @234 | ContextExpression=EX_FinalFunction(Parameters=[] StackNode=Class'/Script/Bacchus.BCS_MainGameSubsystem:ResetFamRuleGauge') ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetWorldSubsystem_ReturnValue_2] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.GA_MainGameSt",
           "GA_MainGameState_SuggestChangeRules.uasset | ExecuteUbergraph_GA_MainGameState_SuggestChangeRules | @266 | Parameters=[] StackNode=Class'/Script/Bacchus.BCS_MainGameStateAbility:TransitionToNextState'"
         ],
         "native_refs": [
-          "0x144e03940 TransitionToNextState"
+          "0x144e03940 TransitionToNextState",
+          "0x144df2790 IsFamRuleGaugeFull"
         ],
-        "p05_probe_file": "p05_state_probe.json (fresh 41-asset CUE4Parse probe, 153/153 citations re-derived)"
+        "p05_probe_file": "p05_state_probe.json (fresh 41-asset CUE4Parse probe, 153/153 citations re-derived)",
+        "kismet_decode_cites": [
+          "ExecuteUbergraph_GA_MainGameState_SuggestChangeRules @5703 [EX_LetBool<EX_LetBool>] Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[] StackNode=Class'/Script/Bacchus.BCS_MainGameSubsystem:IsFamRuleGaugeF",
+          "ExecuteUbergraph_GA_MainGameState_SuggestChangeRules @5745 [EX_LetBool<EX_LetBool>] Assignment=EX_CallMath(Parameters=[EX_LocalVariable(Variable={New:{Path:[CallFunc_IsFamRuleGaugeFull_ReturnValue] ResolvedOwner:Function'/Ga",
+          "ExecuteUbergraph_GA_MainGameState_SuggestChangeRules @5783 [EX_JumpIfNot<EX_JumpIfNot>] BooleanExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_BooleanOR_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGa",
+          "ExecuteUbergraph_GA_MainGameState_SuggestChangeRules @5797 [EX_CallMath<EX_CallMath>] Parameters=[EX_Self()] StackNode=Class'/Script/Bacchus.BCS_FamRuleUILibrary:BeginFamTrickSuggestGlow'",
+          "ExecuteUbergraph_GA_MainGameState_SuggestChangeRules @3002 [EX_LetObj<EX_LetObj>] Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[] StackNode=Class'/Script/Bacchus.BCS_MainGameSubsystem:SelectRandomFam",
+          "ExecuteUbergraph_GA_MainGameState_SuggestChangeRules @3093 [EX_LetBool<EX_LetBool>] Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[] StackNode=Class'/Script/Bacchus.BCS_PlayerProgressSubsystem:MarkFamRu",
+          "ExecuteUbergraph_GA_MainGameState_SuggestChangeRules @3354 [EX_LetObj<EX_LetObj>] Assignment=EX_CallMath(Parameters=[EX_Self(), EX_ObjectConst(Value=CBS_ScriptAsset'/Game/Bacchus/EventScript/Battle/CS_Battle_FamRule_Sugges",
+          "ExecuteUbergraph_GA_MainGameState_SuggestChangeRules @2321 [EX_LetObj<EX_LetObj>] Assignment=EX_CallMath(Parameters=[EX_Self(), EX_StructConst(Properties=[EX_NameConst(Value=Bacchus.Anim.Fam.MainGame.Suggest)] Struct=Class",
+          "ExecuteUbergraph_GA_MainGameState_SuggestChangeRules @5478 [EX_LetObj<EX_LetObj>] Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[EX_Self(), EX_ObjectConst(Value=WidgetBlueprintGeneratedClass'/Game/Bac",
+          "ExecuteUbergraph_GA_MainGameState_SuggestChangeRules @5638 [EX_LetObj<EX_LetObj>] Assignment=EX_CallMath(Parameters=[EX_LocalVariable(Variable={New:{Path:[CallFunc_Create_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/G",
+          "ExecuteUbergraph_GA_MainGameState_SuggestChangeRules @3954 [EX_LetObj<EX_LetObj>] Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[EX_Self(), EX_ObjectConst(Value=WidgetBlueprintGeneratedClass'/Game/Bac",
+          "ExecuteUbergraph_GA_MainGameState_SuggestChangeRules @940 [EX_LetObj<EX_LetObj>] Assignment=EX_CallMath(Parameters=[EX_Self(), EX_StructConst(Properties=[EX_NameConst(Value=Bacchus.Anim.Fam.MainGame.Suggest.Yes)] Struct=C",
+          "ExecuteUbergraph_GA_MainGameState_SuggestChangeRules @1287 [EX_Context<EX_Context>] ContextExpression=EX_FinalFunction(Parameters=[EX_InstanceVariable(Variable={New:{Path:[Fam Skill Data] ResolvedOwner:BlueprintGeneratedClas",
+          "ExecuteUbergraph_GA_MainGameState_SuggestChangeRules @1328 [EX_CallMath<EX_CallMath>] Parameters=[EX_Self()] StackNode=Class'/Script/Bacchus.BCS_FamRuleUILibrary:PlayFamTrickActivateGlow'",
+          "ExecuteUbergraph_GA_MainGameState_SuggestChangeRules @1740 [EX_LetObj<EX_LetObj>] Assignment=EX_CallMath(Parameters=[EX_Self(), EX_ObjectConst(Value=CBS_ScriptAsset'/Game/Bacchus/EventScript/Battle/CS_Battle_FamRule_CutIn.",
+          "ExecuteUbergraph_GA_MainGameState_SuggestChangeRules @477 [EX_LetObj<EX_LetObj>] Assignment=EX_CallMath(Parameters=[EX_Self(), EX_FloatConst(Value=0.9)] StackNode=Class'/Script/GameplayAbilities.AbilityTask_WaitDelay:Wait",
+          "ExecuteUbergraph_GA_MainGameState_SuggestChangeRules @234 [EX_Context<EX_Context>] ContextExpression=EX_FinalFunction(Parameters=[] StackNode=Class'/Script/Bacchus.BCS_MainGameSubsystem:ResetFamRuleGauge') ObjectExpression=",
+          "ExecuteUbergraph_GA_MainGameState_SuggestChangeRules @266 [EX_FinalFunction<EX_FinalFunction>] Parameters=[] StackNode=Class'/Script/Bacchus.BCS_MainGameStateAbility:TransitionToNextState'",
+          "ExecuteUbergraph_GA_MainGameState_SuggestChangeRules @4941 [EX_Context<EX_Context>] ContextExpression=EX_FinalFunction(Parameters=[EX_IntConst(Value=1)] StackNode=Class'/Script/Bacchus.BCS_MainGameSubsystem:AddCurrentTurn') ",
+          "ExecuteUbergraph_GA_MainGameState_SuggestChangeRules @5008 [EX_Context<EX_Context>] ContextExpression=EX_FinalFunction(Parameters=[EX_StructConst(Properties=[EX_NameConst(Value=Bacchus.Event.CoolOff.Finish)] Struct=Class'/Sc",
+          "ExecuteUbergraph_GA_MainGameState_SuggestChangeRules @5201 [EX_CallMath<EX_CallMath>] Parameters=[EX_Self()] StackNode=Class'/Script/Bacchus.BCS_FamRuleUILibrary:EndFamTrickSuggestGlow'"
+        ],
+        "decode_source": "analysis/gameplay/p15_agent36_t12_q8_evidence.json (T12/T13 Kismet decode); fresh single-asset probe re-derived"
       },
       "vectors": [
         "V-T12"
@@ -2009,43 +2075,52 @@
       "from": "SuggestChangeRules",
       "to": "PlayDrinkToBoard",
       "mechanism": "BCS_MainGameStateAbility:TransitionToNextState",
-      "trigger": "Fam rule proposal flow completes (cut-in / suggest / idle animation)",
-      "condition": "Main path containing PlayFamAnimaiton Idle, CS_Battle_FamRule_CutIn, CS_Battle_FamRule_Suggest, SendGameplayEventToAll(CoolOff.Finish)",
+      "trigger": "Fam rule gauge not full and ForceSuggest false: Idle skip path",
+      "condition": "BooleanOR(IsFamRuleGaugeFull(), ForceSuggest) FALSE @5783 EX_JumpIfNot CodeOffset=2641 -> PlayFamAnimaiton(Idle)@2641 -> TransitionToNextState@2961 -> AddCurrentTurn(1)@4941 / CoolOff.Finish@5008 / EndFamTrickSuggestGlow@5201; no glow, UI, scripts or gauge reset",
       "guard": {
-        "kind": "sequence",
+        "kind": "branch_guard",
         "priority": 2,
-        "predicate": "Main fam-rule proposal flow completes: PlayFamAnimaiton(Idle), CS_Battle_FamRule_CutIn, CS_Battle_FamRule_Suggest, SendGameplayEventToAll(CoolOff.Finish) @5008, TransitionToNextState @266"
+        "predicate": "BooleanOR(IsFamRuleGaugeFull(), this.ForceSuggest) == FALSE (@5745 BooleanOR false -> @5783 EX_JumpIfNot CodeOffset=2641). Idle skip path: @2641 PlayFamAnimaiton(Bacchus.Anim.Fam.MainGame.Idle,0) -> @2961 TransitionToNextState -> OnEndAbility @4941 AddCurrentTurn(1), @5008 SendGameplayEventToAll(Bacchus.Event.CoolOff.Finish), @5201 EndFamTrickSuggestGlow. No BeginFamTrickSuggestGlow, no WB_MainGame_SuggestFamRule / WB_Choise, no CS_Battle_FamRule_Suggest / CS_Battle_FamRule_CutIn, no ApplyFamSkill, no ResetFamRuleGauge."
       },
       "actions": [
-        "PlayFamAnimation(Idle)",
-        "RunScript(CS_Battle_FamRule_CutIn)@1740",
-        "RunScript(CS_Battle_FamRule_Suggest)@3354",
+        "PlayFamAnimation(Idle)@2641",
+        "TransitionToNextState(GA_MainGameState_PlayDrinkToBoard_C)@2961",
+        "AddCurrentTurn(1)@4941",
         "SendGameplayEventToAll(Bacchus.Event.CoolOff.Finish)@5008",
-        "TransitionToNextState(GA_MainGameState_PlayDrinkToBoard_C)@266"
+        "EndFamTrickSuggestGlow@5201"
       ],
       "legacy_confidence": "confirmed",
       "status": "confirmed",
-      "status_note": "Existing b05/b16 evidence retained; p40 adds native/infrastructure citation and deterministic vector.",
+      "status_note": "T13 is the FALSE branch (Idle skip): predicate false jumps to @2641 PlayFamAnimaiton(Idle) then @2961 TransitionToNextState and ability OnEndAbility (@4941 AddCurrentTurn, @5008 CoolOff.Finish, @5201 EndFamTrickSuggestGlow). No suggestion glow/UI/scripts/activation and no gauge reset.",
       "b16_resolution": {
         "b16_confidence": "confirmed",
         "b16_condition": "Main path containing PlayFamAnimaiton Idle, CS_Battle_FamRule_CutIn, CS_Battle_FamRule_Suggest, SendGameplayEventToAll(CoolOff.Finish)",
         "p05_status": "confirmed",
-        "p05_status_note": "Existing b05/b16 evidence retained; p40 adds native/infrastructure citation and deterministic vector."
+        "p05_status_note": "T13 is the FALSE branch (Idle skip): predicate false jumps to @2641 PlayFamAnimaiton(Idle) then @2961 TransitionToNextState and ability OnEndAbility (@4941 AddCurrentTurn, @5008 CoolOff.Finish, @5201 EndFamTrickSuggestGlow). No suggestion glow/UI/scripts/activation and no gauge reset."
       },
       "evidence": {
         "legacy_evidence": [
           "GA_MainGameState_SuggestChangeRules ExecuteUbergraph K[103] @2641 PlayFamAnimaiton(Idle); K[113] @2961 TransitionToNextState; K[64] @1740 RunScriptAsync(CS_Battle_FamRule_CutIn); K[125] @3354 RunScript(CS_Battle_FamRule_Suggest); K[178] @5008 SendGameplayEventToAll(CoolOff.Finish)"
         ],
         "kismet_cites": [
-          "GA_MainGameState_SuggestChangeRules.uasset | ExecuteUbergraph_GA_MainGameState_SuggestChangeRules | @1740 | Assignment=EX_CallMath(Parameters=[EX_Self(), EX_ObjectConst(Value=CBS_ScriptAsset'/Game/Bacchus/EventScript/Battle/CS_Battle_FamRule_CutIn.CS_Battle_FamRule_CutIn'), EX_NoObject(), EX_NoObject(), EX_LocalVariable(Variable={New:{Path:[Temp_struct_Variable] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameS",
-          "GA_MainGameState_SuggestChangeRules.uasset | ExecuteUbergraph_GA_MainGameState_SuggestChangeRules | @3354 | Assignment=EX_CallMath(Parameters=[EX_Self(), EX_ObjectConst(Value=CBS_ScriptAsset'/Game/Bacchus/EventScript/Battle/CS_Battle_FamRule_Suggest.CS_Battle_FamRule_Suggest'), EX_NoObject(), EX_LocalVariable(Variable={New:{Path:[K2Node_MakeStruct_CBS_ScriptArgs] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGame",
-          "GA_MainGameState_SuggestChangeRules.uasset | ExecuteUbergraph_GA_MainGameState_SuggestChangeRules | @5008 | ContextExpression=EX_FinalFunction(Parameters=[EX_StructConst(Properties=[EX_NameConst(Value=Bacchus.Event.CoolOff.Finish)] Struct=Class'/Script/GameplayTags.GameplayTag' StructSize=12), EX_StructConst(Properties=[EX_StructConst(Properties=[EX_NameConst(Value=None)] Struct=Class'/Script/GameplayTags.GameplayTag' StructSize=12), ",
-          "GA_MainGameState_SuggestChangeRules.uasset | ExecuteUbergraph_GA_MainGameState_SuggestChangeRules | @266 | Parameters=[] StackNode=Class'/Script/Bacchus.BCS_MainGameStateAbility:TransitionToNextState'"
+          "GA_MainGameState_SuggestChangeRules.uasset | ExecuteUbergraph_GA_MainGameState_SuggestChangeRules | @2641 | Assignment=EX_CallMath(Parameters=[EX_Self(), EX_StructConst(Properties=[EX_NameConst(Value=Bacchus.Anim.Fam.MainGame.Idle)] Struct=Class'/Script/GameplayTags.GameplayTag' StructSize=12), EX_IntConst(Value=0)] StackNode=Class'/Script/Bacchus.BCS_AbilityTask_PlayFamAnimation:PlayFamAnimaiton') Variable=EX_LocalVariable(Variable={",
+          "GA_MainGameState_SuggestChangeRules.uasset | ExecuteUbergraph_GA_MainGameState_SuggestChangeRules | @2961 | Parameters=[] StackNode=Class'/Script/Bacchus.BCS_MainGameStateAbility:TransitionToNextState'",
+          "GA_MainGameState_SuggestChangeRules.uasset | ExecuteUbergraph_GA_MainGameState_SuggestChangeRules | @5008 | ContextExpression=EX_FinalFunction(Parameters=[EX_StructConst(Properties=[EX_NameConst(Value=Bacchus.Event.CoolOff.Finish)] Struct=Class'/Script/GameplayTags.GameplayTag' StructSize=12), EX_StructConst(Properties=[EX_StructConst(Properties=[EX_NameConst(Value=None)] Struct=Class'/Script/GameplayTags.GameplayTag' StructSize=12), "
         ],
         "native_refs": [
-          "0x144e03940 TransitionToNextState"
+          "0x144e03940 TransitionToNextState",
+          "0x144df2790 IsFamRuleGaugeFull (FALSE branch predicate)"
         ],
-        "p05_probe_file": "p05_state_probe.json (fresh 41-asset CUE4Parse probe, 153/153 citations re-derived)"
+        "p05_probe_file": "p05_state_probe.json (fresh 41-asset CUE4Parse probe, 153/153 citations re-derived)",
+        "kismet_decode_cites": [
+          "ExecuteUbergraph_GA_MainGameState_SuggestChangeRules @2641 [EX_LetObj<EX_LetObj>] Assignment=EX_CallMath(Parameters=[EX_Self(), EX_StructConst(Properties=[EX_NameConst(Value=Bacchus.Anim.Fam.MainGame.Idle)] Struct=Class'/S",
+          "ExecuteUbergraph_GA_MainGameState_SuggestChangeRules @2961 [EX_FinalFunction<EX_FinalFunction>] Parameters=[] StackNode=Class'/Script/Bacchus.BCS_MainGameStateAbility:TransitionToNextState'",
+          "ExecuteUbergraph_GA_MainGameState_SuggestChangeRules @4911 [EX_LetObj<EX_LetObj>] Assignment=EX_CallMath(Parameters=[EX_Self(), EX_ObjectConst(Value=Class'/Script/Bacchus.BCS_MainGameSubsystem')] StackNode=Class'/Script/En",
+          "ExecuteUbergraph_GA_MainGameState_SuggestChangeRules @4941 [EX_Context<EX_Context>] ContextExpression=EX_FinalFunction(Parameters=[EX_IntConst(Value=1)] StackNode=Class'/Script/Bacchus.BCS_MainGameSubsystem:AddCurrentTurn') ",
+          "ExecuteUbergraph_GA_MainGameState_SuggestChangeRules @5008 [EX_Context<EX_Context>] ContextExpression=EX_FinalFunction(Parameters=[EX_StructConst(Properties=[EX_NameConst(Value=Bacchus.Event.CoolOff.Finish)] Struct=Class'/Sc",
+          "ExecuteUbergraph_GA_MainGameState_SuggestChangeRules @5201 [EX_CallMath<EX_CallMath>] Parameters=[EX_Self()] StackNode=Class'/Script/Bacchus.BCS_FamRuleUILibrary:EndFamTrickSuggestGlow'"
+        ],
+        "decode_source": "analysis/gameplay/p15_agent36_t12_q8_evidence.json (T12/T13 Kismet decode); fresh single-asset probe re-derived"
       },
       "vectors": [
         "V-T13"
@@ -3683,12 +3758,29 @@
         "T12"
       ],
       "inputs": {
-        "fast_path": true
+        "fam_rule_gauge_full": true,
+        "force_suggest": false
       },
       "expected_next": "PlayDrinkToBoard",
       "trace": [
+        "BeginFamTrickSuggestGlow@5797",
+        "SelectRandomFamSkillItem@3002",
+        "MarkFamRuleSuggestSeen@3093",
+        "RunScript(CS_Battle_FamRule_Suggest)@3354",
+        "PlayFamAnimation(Suggest)@2321",
+        "ShowWidget(WB_MainGame_SuggestFamRule)@5478",
+        "ShowSuggestPartnerDialog(244.0)@5638",
+        "ShowWidget(WB_Choise)@3954",
+        "PlayFamAnimation(Suggest.Yes)@940",
+        "ApplyFamSkill@1287",
+        "PlayFamTrickActivateGlow@1328",
+        "RunScriptAsync(CS_Battle_FamRule_CutIn)@1740",
+        "WaitDelay(0.9)@477",
         "ResetFamRuleGauge@234",
-        "TransitionToNextState(GA_MainGameState_PlayDrinkToBoard_C)@266"
+        "TransitionToNextState(GA_MainGameState_PlayDrinkToBoard_C)@266",
+        "AddCurrentTurn(1)@4941",
+        "SendGameplayEventToAll(Bacchus.Event.CoolOff.Finish)@5008",
+        "EndFamTrickSuggestGlow@5201"
       ]
     },
     {
@@ -3698,15 +3790,17 @@
         "T13"
       ],
       "inputs": {
-        "proposal_flow_completed": true
+        "fam_rule_gauge_full": false,
+        "force_suggest": false,
+        "idle_skip_completed": true
       },
       "expected_next": "PlayDrinkToBoard",
       "trace": [
-        "PlayFamAnimation(Idle)",
-        "RunScript(CS_Battle_FamRule_CutIn)@1740",
-        "RunScript(CS_Battle_FamRule_Suggest)@3354",
+        "PlayFamAnimation(Idle)@2641",
+        "TransitionToNextState(GA_MainGameState_PlayDrinkToBoard_C)@2961",
+        "AddCurrentTurn(1)@4941",
         "SendGameplayEventToAll(Bacchus.Event.CoolOff.Finish)@5008",
-        "TransitionToNextState(GA_MainGameState_PlayDrinkToBoard_C)@266"
+        "EndFamTrickSuggestGlow@5201"
       ]
     },
     {
@@ -5695,9 +5789,6 @@
     "blocked_or_unobserved": [
       "T29"
     ],
-    "confirmed_call_partial_guard": [
-      "T12"
-    ],
     "confirmed_dev_path": [
       "G13"
     ],
@@ -5719,7 +5810,8 @@
     "event_script_commands": 774,
     "blockers": 4,
     "legacy_state_machine_confidence_preserved": true,
-    "p05_corrections_to_prior_work": 2
+    "p05_corrections_to_prior_work": 2,
+    "confirmed": 40
   },
   "b16_compat": {
     "file_kept_unchanged": true,

@@ -490,11 +490,12 @@ DG_TEST(r15_select_glass_bartender_branches) {
 
 DG_TEST(r15_selected_glass_both_turn_end_and_cheer_pop) {
     {
-        SessionDependencies deps;
-        deps.policies.suggest_rules_fast_path = [](const SessionContext&) { return true; };
-        Rig rig(std::move(deps));
+        Rig rig;
         rig.ctx().current_fam_skill = 9;
         rig.ctx().draw_card_count = 2;
+        rig.ctx().fam_rule_gauge = 3;
+        rig.ctx().fam_rule_gauge_trigger_due = true;
+        rig.ctx().forced_next_turn = true;
         rig.enter(StateIndex::SelectedGlassBoth);
         DG_CHECK_EQ(top_name(rig), std::string("SelectedGlassBoth"));
         DG_CHECK(rig.ctx().waiting_for_turn_end);
@@ -513,7 +514,11 @@ DG_TEST(r15_selected_glass_both_turn_end_and_cheer_pop) {
         const SessionContext& ctx = rig.ctx();
         DG_CHECK_EQ(top_name(rig), std::string("PlayDrinkToBoard"));
         DG_CHECK(!ctx.waiting_for_turn_end);
-        DG_CHECK_EQ(ctx.current_fam_skill, 0);
+        DG_CHECK(ctx.current_fam_skill > 0);
+        DG_CHECK_EQ(ctx.active_fam_rule_id, ctx.current_fam_skill);
+        DG_CHECK_EQ(ctx.fam_rule_gauge, 0);
+        DG_CHECK(!ctx.fam_rule_gauge_trigger_due);
+        DG_CHECK(!ctx.forced_next_turn);
         DG_CHECK(ctx.active_state == StateIndex::PlayDrinkToBoard);
         DG_CHECK(!ctx.menu_blocked);
         DG_CHECK(trace_has(ctx, "receive_event", "SelectedGlassBoth", "Turn.End"));
@@ -527,8 +532,43 @@ DG_TEST(r15_selected_glass_both_turn_end_and_cheer_pop) {
                            "count=2 EnterDiscardMode=true"));
         DG_CHECK(trace_has(ctx, "transition", "DrawCard",
                            "to=SuggestChangeRules T11"));
+        DG_CHECK(trace_has(ctx, "begin_suggest_glow", "SuggestChangeRules",
+                           "BeginFamTrickSuggestGlow @5797"));
+        DG_CHECK(trace_has(ctx, "select_random_fam_skill", "SuggestChangeRules",
+                           "rule=" + std::to_string(ctx.active_fam_rule_id)));
+        DG_CHECK(trace_has(ctx, "mark_fam_rule_suggest_seen", "SuggestChangeRules",
+                           "@3093 MarkFamRuleSuggestSeen"));
+        DG_CHECK(trace_has(ctx, "script", "SuggestChangeRules",
+                           "CS_Battle_FamRule_Suggest sync"));
+        DG_CHECK(trace_has(ctx, "play_sequence", "SuggestChangeRules",
+                           "Fam_Suggest (PlayFamAnimaiton @2321)"));
+        DG_CHECK(trace_has(ctx, "show_widget", "SuggestChangeRules",
+                           "WB_MainGame_SuggestFamRule @5478"));
+        DG_CHECK(trace_has(ctx, "show_widget", "SuggestChangeRules",
+                           "ShowSuggestPartnerDialog(244.0) @5638"));
+        DG_CHECK(trace_has(ctx, "show_widget", "SuggestChangeRules",
+                           "WB_Choise @3954"));
+        DG_CHECK(rig.presentation->has("show_widget", "WB_MainGame_SuggestFamRule"));
+        DG_CHECK(rig.presentation->has("show_widget", "WB_Choise"));
+        DG_CHECK(rig.presentation->has("sequence", "Fam_Suggest"));
+        DG_CHECK(!rig.presentation->has("sequence", "Fam_Idle"));
+        DG_CHECK(trace_has(ctx, "play_sequence", "SuggestChangeRules",
+                           "Fam_Suggest.Yes (PlayFamAnimaiton @940)"));
+        DG_CHECK(trace_has(ctx, "fam_rule_activated", "SuggestChangeRules",
+                           "rule=" + std::to_string(ctx.active_fam_rule_id)));
+        DG_CHECK(trace_has(ctx, "begin_suggest_glow", "SuggestChangeRules",
+                           "PlayFamTrickActivateGlow @1328"));
+        DG_CHECK(trace_has(ctx, "script", "SuggestChangeRules",
+                           "CS_Battle_FamRule_CutIn async"));
+        DG_CHECK(trace_has(ctx, "wait_delay", "SuggestChangeRules",
+                           "0.9 (WaitDelay @477)"));
         DG_CHECK(trace_has(ctx, "reset_fam_rule_gauge", "SuggestChangeRules",
-                           "K[9] @234 fast_path"));
+                           "K[9] @234 ResetFamRuleGauge"));
+        DG_CHECK(trace_has(ctx, "add_current_turn", "SuggestChangeRules",
+                           "current_turn=1 K[176] @4941 AddCurrentTurn(1)"));
+        DG_CHECK(trace_has(ctx, "send_event", "SuggestChangeRules", "CoolOff.Finish"));
+        DG_CHECK(trace_has(ctx, "end_suggest_glow", "SuggestChangeRules",
+                           "EndFamTrickSuggestGlow @5201"));
         DG_CHECK(trace_has(ctx, "transition", "SuggestChangeRules",
                            "to=PlayDrinkToBoard T12"));
         DG_CHECK(!has_transition(ctx, "T13"));
@@ -577,36 +617,10 @@ DG_TEST(r15_selected_glass_both_turn_end_and_cheer_pop) {
 
 DG_TEST(r15_suggest_change_rules_paths) {
     {
-        SessionDependencies deps;
-        deps.policies.suggest_rules_fast_path = [](const SessionContext&) { return true; };
-        Rig rig(std::move(deps));
-        rig.ctx().fam_rule_gauge = 2;
-        rig.ctx().fam_rule_gauge_trigger_due = true;
-        rig.ctx().forced_next_turn = true;
-        rig.ctx().current_turn = 4;
-        rig.enter(StateIndex::SuggestChangeRules);
-        const SessionContext& ctx = rig.ctx();
-        DG_CHECK_EQ(top_name(rig), std::string("PlayDrinkToBoard"));
-        DG_CHECK_EQ(ctx.fam_rule_gauge, 0);
-        DG_CHECK(!ctx.fam_rule_gauge_trigger_due);
-        DG_CHECK(!ctx.forced_next_turn);
-        DG_CHECK_EQ(ctx.current_turn, 4);
-        DG_CHECK_EQ(ctx.active_fam_rule_id, 0);
-        DG_CHECK(trace_has(ctx, "reset_fam_rule_gauge", "SuggestChangeRules",
-                           "K[9] @234 fast_path"));
-        DG_CHECK(trace_has(ctx, "transition", "SuggestChangeRules",
-                           "to=PlayDrinkToBoard T12"));
-        DG_CHECK(!has_transition(ctx, "T13"));
-        DG_CHECK(!rig.scripts->has_call("CS_Battle_FamRule_CutIn"));
-        DG_CHECK(!rig.scripts->has_call("CS_Battle_FamRule_Suggest"));
-        DG_CHECK(!rig.presentation->has("sequence", "Fam_Idle"));
-        DG_CHECK(!trace_has(ctx, "fam_rule_activated"));
-        DG_CHECK(!trace_has(ctx, "fam_rule_rejected"));
-        DG_CHECK(rig.scripts->has_call("CS_Battle_Bottle_Wait_Select"));
-    }
-    {
+        // T12 TRUE branch: IsFamRuleGaugeFull() (gauge >= max) enters the full
+        // Fam rule suggestion / accept flow.
         Rig rig;
-        rig.ctx().fam_rule_gauge = 2;
+        rig.ctx().fam_rule_gauge = 3;
         rig.ctx().fam_rule_gauge_trigger_due = true;
         rig.ctx().forced_next_turn = true;
         rig.ctx().current_turn = 4;
@@ -625,21 +639,44 @@ DG_TEST(r15_suggest_change_rules_paths) {
         const bar::FamActivationResult activation = bar::apply_fam_rule_activation(
             bar::default_catalog(), rule, 10, ctx.rule_hooks);
         DG_CHECK_EQ(ctx.fam_intoxication, activation.fam_intoxication_after);
-        DG_CHECK(trace_has(ctx, "play_sequence", "SuggestChangeRules",
-                           "Fam_Idle (PlayFamAnimaiton)"));
-        DG_CHECK(rig.presentation->has("sequence", "Fam_Idle"));
+        DG_CHECK(trace_has(ctx, "begin_suggest_glow", "SuggestChangeRules",
+                           "BeginFamTrickSuggestGlow @5797"));
         DG_CHECK(trace_has(ctx, "select_random_fam_skill", "SuggestChangeRules",
                            "rule=" + std::to_string(rule)));
+        DG_CHECK(trace_has(ctx, "mark_fam_rule_suggest_seen", "SuggestChangeRules",
+                           "@3093 MarkFamRuleSuggestSeen"));
+        DG_CHECK(trace_has(ctx, "play_sequence", "SuggestChangeRules",
+                           "Fam_Suggest (PlayFamAnimaiton @2321)"));
+        DG_CHECK(trace_has(ctx, "show_widget", "SuggestChangeRules",
+                           "WB_MainGame_SuggestFamRule @5478"));
+        DG_CHECK(trace_has(ctx, "show_widget", "SuggestChangeRules",
+                           "ShowSuggestPartnerDialog(244.0) @5638"));
+        DG_CHECK(trace_has(ctx, "show_widget", "SuggestChangeRules",
+                           "WB_Choise @3954"));
+        DG_CHECK(rig.presentation->has("show_widget", "WB_MainGame_SuggestFamRule"));
+        DG_CHECK(rig.presentation->has("show_widget", "WB_Choise"));
+        DG_CHECK(rig.presentation->has("sequence", "Fam_Suggest"));
+        DG_CHECK(trace_has(ctx, "play_sequence", "SuggestChangeRules",
+                           "Fam_Suggest.Yes (PlayFamAnimaiton @940)"));
         DG_CHECK(trace_has(ctx, "fam_rule_activated", "SuggestChangeRules",
                            "rule=" + std::to_string(rule) + " fam_intoxication=" +
                                std::to_string(ctx.fam_intoxication)));
+        DG_CHECK(trace_has(ctx, "begin_suggest_glow", "SuggestChangeRules",
+                           "PlayFamTrickActivateGlow @1328"));
+        DG_CHECK(trace_has(ctx, "wait_delay", "SuggestChangeRules",
+                           "0.9 (WaitDelay @477)"));
         DG_CHECK(trace_has(ctx, "reset_fam_rule_gauge", "SuggestChangeRules",
-                           "after_pay_or_reject"));
+                           "K[9] @234 ResetFamRuleGauge"));
         DG_CHECK(trace_has(ctx, "add_current_turn", "SuggestChangeRules",
-                           "current_turn=5"));
+                           "current_turn=5 K[176] @4941 AddCurrentTurn(1)"));
         DG_CHECK(trace_has(ctx, "send_event", "SuggestChangeRules", "CoolOff.Finish"));
+        DG_CHECK(trace_has(ctx, "end_suggest_glow", "SuggestChangeRules",
+                           "EndFamTrickSuggestGlow @5201"));
         DG_CHECK(trace_has(ctx, "transition", "SuggestChangeRules",
-                           "to=PlayDrinkToBoard T13"));
+                           "to=PlayDrinkToBoard T12"));
+        DG_CHECK(!has_transition(ctx, "T13"));
+        DG_CHECK(!rig.presentation->has("sequence", "Fam_Idle"));
+        DG_CHECK(!trace_has(ctx, "fam_rule_rejected"));
         bool found_cutin = false;
         bool found_suggest = false;
         DG_CHECK(script_call_async(*rig.scripts, "CS_Battle_FamRule_CutIn", found_cutin));
@@ -647,33 +684,72 @@ DG_TEST(r15_suggest_change_rules_paths) {
         DG_CHECK(!script_call_async(*rig.scripts, "CS_Battle_FamRule_Suggest",
                                     found_suggest));
         DG_CHECK(found_suggest);
+        DG_CHECK(rig.scripts->has_call("CS_Battle_Bottle_Wait_Select"));
     }
     {
-        SessionDependencies deps;
-        deps.policies.accept_fam_rule_suggestion = [](const SessionContext&, int) {
-            return false;
-        };
-        Rig rig(std::move(deps));
+        // T13 FALSE branch: gauge below max and ForceSuggest false -> Idle skip.
+        Rig rig;
         rig.ctx().fam_rule_gauge = 1;
-        rig.ctx().current_turn = 0;
+        rig.ctx().current_turn = 4;
         rig.ctx().fam_intoxication = 10;
         rig.enter(StateIndex::SuggestChangeRules);
         const SessionContext& ctx = rig.ctx();
         DG_CHECK_EQ(top_name(rig), std::string("PlayDrinkToBoard"));
         DG_CHECK_EQ(ctx.active_fam_rule_id, 0);
         DG_CHECK_EQ(ctx.current_fam_skill, 0);
+        DG_CHECK_EQ(ctx.pending_next_fam_skill, 0);
         DG_CHECK_EQ(ctx.fam_intoxication, 10);
-        DG_CHECK_EQ(ctx.current_turn, 1);
-        DG_CHECK_EQ(ctx.fam_rule_gauge, 0);
-        DG_CHECK(trace_has(ctx, "select_random_fam_skill", "SuggestChangeRules",
-                           "rule="));
-        DG_CHECK(trace_has(ctx, "fam_rule_rejected", "SuggestChangeRules", "rule="));
-        DG_CHECK(!trace_has(ctx, "fam_rule_activated"));
+        DG_CHECK_EQ(ctx.current_turn, 5);
+        DG_CHECK_EQ(ctx.fam_rule_gauge, 1);
+        DG_CHECK(trace_has(ctx, "play_sequence", "SuggestChangeRules",
+                           "Fam_Idle (PlayFamAnimaiton @2641)"));
+        DG_CHECK(rig.presentation->has("sequence", "Fam_Idle"));
+        DG_CHECK(!rig.presentation->has("show_widget", "WB_MainGame_SuggestFamRule"));
+        DG_CHECK(!rig.presentation->has("show_widget", "WB_Choise"));
         DG_CHECK(trace_has(ctx, "add_current_turn", "SuggestChangeRules",
-                           "current_turn=1"));
+                           "current_turn=5 K[176] @4941 AddCurrentTurn(1)"));
         DG_CHECK(trace_has(ctx, "send_event", "SuggestChangeRules", "CoolOff.Finish"));
+        DG_CHECK(trace_has(ctx, "end_suggest_glow", "SuggestChangeRules",
+                           "EndFamTrickSuggestGlow @5201"));
         DG_CHECK(trace_has(ctx, "transition", "SuggestChangeRules",
                            "to=PlayDrinkToBoard T13"));
+        DG_CHECK(!has_transition(ctx, "T12"));
+        DG_CHECK(!trace_has(ctx, "select_random_fam_skill"));
+        DG_CHECK(!trace_has(ctx, "fam_rule_activated"));
+        DG_CHECK(!trace_has(ctx, "reset_fam_rule_gauge"));
+        DG_CHECK(!trace_has(ctx, "begin_suggest_glow"));
+        DG_CHECK(!rig.scripts->has_call("CS_Battle_FamRule_CutIn"));
+        DG_CHECK(!rig.scripts->has_call("CS_Battle_FamRule_Suggest"));
+    }
+    {
+        // ForceSuggest alone forces T12 even with a non-full gauge and clears
+        // the per-activation instance bool.
+        Rig rig;
+        rig.ctx().fam_rule_gauge = 1;
+        rig.ctx().force_suggest = true;
+        rig.ctx().current_turn = 0;
+        rig.ctx().fam_intoxication = 10;
+        rig.enter(StateIndex::SuggestChangeRules);
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(top_name(rig), std::string("PlayDrinkToBoard"));
+        DG_CHECK(!ctx.force_suggest);
+        const int rule = ctx.active_fam_rule_id;
+        DG_CHECK(rule > 0);
+        DG_CHECK_EQ(ctx.current_fam_skill, rule);
+        DG_CHECK_EQ(ctx.pending_next_fam_skill, 0);
+        DG_CHECK_EQ(ctx.current_turn, 1);
+        DG_CHECK_EQ(ctx.fam_rule_gauge, 0);
+        const bar::FamActivationResult activation = bar::apply_fam_rule_activation(
+            bar::default_catalog(), rule, 10, ctx.rule_hooks);
+        DG_CHECK_EQ(ctx.fam_intoxication, activation.fam_intoxication_after);
+        DG_CHECK(trace_has(ctx, "select_random_fam_skill", "SuggestChangeRules",
+                           "rule=" + std::to_string(rule)));
+        DG_CHECK(trace_has(ctx, "fam_rule_activated", "SuggestChangeRules",
+                           "rule=" + std::to_string(rule)));
+        DG_CHECK(trace_has(ctx, "reset_fam_rule_gauge", "SuggestChangeRules",
+                           "K[9] @234 ResetFamRuleGauge"));
+        DG_CHECK(trace_has(ctx, "transition", "SuggestChangeRules",
+                           "to=PlayDrinkToBoard T12"));
         DG_CHECK(rig.scripts->has_call("CS_Battle_FamRule_CutIn"));
         DG_CHECK(rig.scripts->has_call("CS_Battle_FamRule_Suggest"));
     }
@@ -681,9 +757,7 @@ DG_TEST(r15_suggest_change_rules_paths) {
 
 DG_TEST(r15_draw_card_and_choice_skill_item) {
     {
-        SessionDependencies deps;
-        deps.policies.suggest_rules_fast_path = [](const SessionContext&) { return true; };
-        Rig rig(std::move(deps));
+        Rig rig;
         rig.ctx().current_fam_skill = 5;
         rig.ctx().pending_next_fam_skill = 6;
         rig.ctx().draw_card_count = 2;
@@ -704,18 +778,15 @@ DG_TEST(r15_draw_card_and_choice_skill_item) {
         DG_CHECK(trace_has(ctx, "transition", "DrawCard",
                            "to=SuggestChangeRules T11"));
         DG_CHECK(trace_has(ctx, "transition", "SuggestChangeRules",
-                           "to=PlayDrinkToBoard T12"));
+                           "to=PlayDrinkToBoard T13"));
+        DG_CHECK(rig.presentation->has("sequence", "Fam_Idle"));
         DG_CHECK(rig.presentation->has("show_widget", "WB_MainGame_BeforeStart_V2"));
         DG_CHECK(rig.presentation->has("show_widget", "WB_MainGame_DrawCard"));
         DG_CHECK(rig.presentation->has("draw_cards", "2"));
     }
 
-    SessionDependencies fast_deps;
-    fast_deps.policies.suggest_rules_fast_path = [](const SessionContext&) {
-        return true;
-    };
     {
-        Rig rig(fast_deps);
+        Rig rig;
         rig.enter(StateIndex::ChoiseSkillItem);
         const SessionContext& ctx = rig.ctx();
         DG_CHECK_EQ(top_name(rig), std::string("ChoiseSkillItem"));
@@ -743,10 +814,10 @@ DG_TEST(r15_draw_card_and_choice_skill_item) {
                            "skill=7 ActiveSkills=true"));
         DG_CHECK(trace_has(rig.ctx(), "transition", "ChoiseSkillItem",
                            "to=SuggestChangeRules T14 K[124] loop_exit"));
-        DG_CHECK(trace_has(rig.ctx(), "transition", "SuggestChangeRules", "T12"));
+        DG_CHECK(trace_has(rig.ctx(), "transition", "SuggestChangeRules", "T13"));
     }
     {
-        Rig rig(fast_deps);
+        Rig rig;
         rig.enter(StateIndex::ChoiseSkillItem);
         rig.push(session_events::kConfirm);
         rig.step();
@@ -758,7 +829,7 @@ DG_TEST(r15_draw_card_and_choice_skill_item) {
                            "to=SuggestChangeRules T14 K[129] break_path"));
     }
     {
-        Rig rig(fast_deps);
+        Rig rig;
         rig.ctx().total_tp = 2;
         rig.enter(StateIndex::ChoiseSkillItem);
         DG_CHECK_EQ(top_name(rig), std::string("ChoiseSkillItem"));

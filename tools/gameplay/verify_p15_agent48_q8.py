@@ -30,7 +30,7 @@ EVENTS_PATH = REPO_ROOT / "analysis" / "gameplay" / "event_scripts_decoded.json"
 DATA_INC_PATH = REPO_ROOT / "src" / "gameplay" / "native_script_effects_data.inc"
 HEADER_PATH = REPO_ROOT / "src" / "gameplay" / "native_script_effects.h"
 
-EXPECTED_P05_SHA256 = "1608043810dbb0e3f57109af3b8605732d6ca0bdf855444eea49287619e34649"
+EXPECTED_P05_SHA256 = "4af0f78ee1744ea497a1eee52b5f17585e185e0e33da9d7818a4d37648f98faa"
 EXPECTED_EVENTS_SHA256 = "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c"
 EXPECTED_DATA_INC_SHA256 = "9e2775791c0b50919ce830100204ba9d9b617e821c0d2e787de1c17f230a40b3"
 

@@ -146,7 +146,7 @@ enum class TransitionConfidence : std::uint8_t {
     // recovered statuses below.
     ConfirmedCallHypothesizedCondition = 1,
     Hypothesized = 2,
-    ConfirmedCallPartialGuard = 3, // p05 T12: call/action confirmed, guard partial
+    ConfirmedCallPartialGuard = 3, // legacy b05 partial-guard name; no p05 row uses it
     BlockedReclassified = 4,       // p05 T29: no inbound Blueprint ending trigger observed
     ConfirmedDevPath = 5,          // p05 G13: DevelopmentBuild InpActEvt_Two shortcut
 };
@@ -479,14 +479,9 @@ const char* bust_player_decision_name(BustPlayerDecision decision);
 struct SessionContext;
 
 struct SessionPolicies {
-    // T12/T13: the recovered Kismet predicate is
-    // BooleanOR(IsFamRuleGaugeFull(), this.ForceSuggest) (agent-36 decode);
-    // the exact native helper semantics / ForceSuggest writer remain a
-    // documented partial guard, so the host seam is retained. Default false.
-    std::function<bool(const SessionContext&)> suggest_rules_fast_path;
-    // T13 accept/pay decision (PayFamRuleChangeCost / coin/cost predicate is
-    // unresolved beyond the recovered Kismet call sites). Default accepts.
-    std::function<bool(const SessionContext&, int suggested_rule_id)> accept_fam_rule_suggestion;
+    // T12/T13 are recovered original logic (no host seam):
+    // BooleanOR(BCS_MainGameSubsystem::IsFamRuleGaugeFull(), ForceSuggest)
+    // TRUE -> T12 full suggestion flow; FALSE -> T13 Idle skip.
     // G10: GetRetryOpenLevelOptions() string (native body unresolved). Default "".
     std::function<std::string(const SessionContext&)> retry_open_level_options;
     // U16: ResolveRetryButtonText override key for WB_GameOver choice dialog.
@@ -542,7 +537,9 @@ struct SessionContext {
     bool b_is_reverse_glass_select = false;
     bool b_is_event_scene = false;
     int fam_rule_gauge = 0;
-    int fam_rule_gauge_max = 3; // reference threshold used by bar::advance_fam_rule_gauge
+    // IsFamRuleGaugeFull (0x144df2790): max = rule ? rule[+0x1f8] : 3,
+    // clamped >= 1; gauge full when fam_rule_gauge[+0x630] >= max.
+    int fam_rule_gauge_max = 3;
     int current_fam_skill = 0;
     int pending_next_fam_skill = 0;
     int active_fam_rule_id = 0;
@@ -627,6 +624,10 @@ struct SessionContext {
     bool bust_coin_flip_result = true;
     // G09: Level=Conv_BoolToInt(FinishedOpening) on the Start grant.
     bool start_game_phase_finished_opening = false;
+    // T12/T13: GA_MainGameState_SuggestChangeRules instance bool ForceSuggest
+    // (@5745 BooleanOR with IsFamRuleGaugeFull; no native writer observed).
+    // Host input for deterministic tests/scenarios.
+    bool force_suggest = false;
 
     // Trace.
     std::uint64_t trace_sequence = 0;
@@ -733,9 +734,10 @@ struct ScenarioResult {
 };
 
 // Drives MapEntry("From=NewGame?") -> full round loop covering the confirmed
-// setup chain, Cheer, Turn.End forward, DrawCard, SuggestChangeRules fast and
-// main paths, BustBartender -> ChoiseSkillItem, BustPlayer (>0 LP) ->
-// ChoiseSkillItem and BustPlayer (LP 0) -> GameOver -> Retry navigation.
+// setup chain, Cheer, Turn.End forward, DrawCard, recovered SuggestChangeRules
+// T12 (gauge full -> suggestion/accept flow) and T13 (Idle skip) paths,
+// BustBartender -> ChoiseSkillItem, BustPlayer (>0 LP) -> ChoiseSkillItem and
+// BustPlayer (LP 0) -> GameOver -> Retry navigation.
 ScenarioResult run_full_round_scenario(std::uint64_t rng_seed = 20261229);
 
 } // namespace dg::gameplay::session

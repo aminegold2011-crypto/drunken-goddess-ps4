@@ -55,8 +55,7 @@ EXPECTED_P05 = {
     "questions": 8,
     "blockers": 4,
     "status_counts": {
-        "confirmed": 39,
-        "confirmed_call_partial_guard": 1,
+        "confirmed": 40,
         "blocked_reclassified": 1,
         "confirmed_dev_path": 1,
     },
@@ -84,12 +83,11 @@ REMOVED_POLICIES = [
     "start_game_phase",             # Q1/G09 native StartGamePhase -> OnStartGamePhase -> Start
 ]
 
-# Four host seams that are not resolved by p05 itself (T12 partial guard predicate, T13
-# accept/pay predicate, G10 GetRetryOpenLevelOptions, U16 ResolveRetryButtonText). They are
-# reported as advisory until the owner removes or renames them.
+# Two host seams that are not resolved by p05 itself (G10 GetRetryOpenLevelOptions,
+# U16 ResolveRetryButtonText). They are reported as advisory until the owner removes
+# or renames them. T12/T13 were folded from the agent-36 Kismet decode and
+# IsFamRuleGaugeFull native body, so those two seams were removed from SessionPolicies.
 BLOCKED_POLICY_SEAMS = [
-    "suggest_rules_fast_path",
-    "accept_fam_rule_suggestion",
     "retry_open_level_options",
     "retry_text_override_key",
 ]
@@ -100,7 +98,7 @@ RECLASSIFIED_ROW_TOKENS = {
     "T06": ["Twice.Player", "Skip.Player", "Level=1"],
     "T08": ["Twice.Fam", "Skip.Player", "IsSelectedByPlayerAndBartender"],
     "T10": ["0.2", "Cheer"],
-    "T12": ["ResetFamRuleGauge"],
+    "T12": ["IsFamRuleGaugeFull", "ForceSuggest", "ResetFamRuleGauge"],
     "T19": ["RandResult", "SelectGlassBartender_C"],
     "T23": ["GetLP", "EqualEqual_IntInt", "CS_EVENT_020_00"],
     "T24": ["GetLP", "EqualEqual_IntInt", "Start(false,false)", "CS_Battle_Lose"],

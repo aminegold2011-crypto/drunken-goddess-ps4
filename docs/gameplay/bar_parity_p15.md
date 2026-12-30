@@ -13,7 +13,7 @@ tests. It does not modify the p14 seed manifest (`tools/parity/goldens/manifest.
 | `tools/gameplay/p15_bar_parity.py` | deterministic corpus generator, p14 `command` replay producer (`emit`), drift + gate checker (`check`) |
 | `tools/parity/goldens/p15/manifest.json` | dedicated `dg-parity-golden-index` v1 manifest (2 gated entries) |
 | `tools/parity/goldens/p15/p04_bar_rules.jsonl` | 444 records = header + 442 `event` records + summary, SHA-256 `fe525b2a7bdcdd4a1e7187ad23801bfdc6dad3cf194228de1a2c8841b393a469` (59,946 bytes) |
-| `tools/parity/goldens/p15/p05_state_machine.jsonl` | 48 records = header + 46 `event` records + summary, SHA-256 `8c9542adde1c242646a0dbee55ee3ecc175f10e45f0db80cc74ff6be50c5268c` (20,496 bytes) |
+| `tools/parity/goldens/p15/p05_state_machine.jsonl` | 48 records = header + 46 `event` records + summary, SHA-256 `0f45e0141aa5141238353f6981f847d04b2acf5c5820cda55c0b31aac909d72e` (21,280 bytes) |
 | `tools/parity/goldens/p15/replays/p04_bar_rules.replay.json` | `command` producer replay spec for p04 |
 | `tools/parity/goldens/p15/replays/p05_state_machine.replay.json` | `command` producer replay spec for p05 |
 | `tests/parity/test_p15_bar_vectors.py` | 7 tests: byte determinism/drift, manifest/reference contract, real p14 gate replay, direct emit/diff, numeric tolerance + exact mismatch detection, golden tamper rejection |

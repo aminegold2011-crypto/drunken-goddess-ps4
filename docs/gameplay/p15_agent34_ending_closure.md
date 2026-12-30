@@ -19,8 +19,12 @@ presentation of `WB_Ending_Kari_C` in `GA_MainGameState_BustBartender`
 This document accompanies the machine-checked evidence in
 `analysis/gameplay/p15_agent34_ending_closure.json`
 (128,488 bytes, file sha256
-`1870c4bcf8bb84584404da2f5fdc4fa4f434186dc4eb53ab2c38eb3ff2bed9cf`,
-`self_digest` `sha256:d6fdbdba3e3d554d89018107840971a2ecc85a9705d660f49ab50e74d85fe540`).
+`b16a3d9a1624a61ca8db97258b9405549dbd46daa3072002041ecd87d3093446`,
+`self_digest` `sha256:c6e7f3cfff78f6ed6dabcd071f61c198eefcba55511dd0ebf471a34e52d5d60e`).
+The p05 input hash/size was refreshed by the agent-23 helper fold of the
+T12/T13 Kismet decode (p05 JSON sha256
+`4af0f78ee1744ea497a1eee52b5f17585e185e0e33da9d7818a4d37648f98faa`, 341,299
+bytes; the conclusion is unchanged).
 Raw probe outputs and the original executable stay outside git; their hashes
 and counts are recorded in the derived evidence.
 
@@ -32,7 +36,7 @@ and counts are recorded in the derived evidence.
 | Fresh P15Probe package scan (`dgps4.agent34_import_scan/1`) | `IoPackage.ImportMap` + `NameMap` over all 4,201 cooked `.uasset`/`.umap` packages; pattern `GA_MainGameState_\|WB_Ending`; 54 import matches, 28 package NameMap matches, 0 failed; sha256 `546e0273c49f338f49c9e865e94d0962d00a9d7b147815be825a65d8bac9f300`; 43,423 bytes |
 | Shipping executable | `PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`; 151,393,064 bytes; sha256 `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`; image base `0x140000000` |
 | EventScript decoded data | `analysis/gameplay/event_scripts_decoded.json`, sha256 `4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c`; 126 assets, 6,547 exported objects decoded |
-| p05 recovered machine | `analysis/gameplay/bar_state_machine_recovered.json`, sha256 `1608043810dbb0e3f57109af3b8605732d6ca0bdf855444eea49287619e34649` |
+| p05 recovered machine (T12/T13 amended by agent-23) | `analysis/gameplay/bar_state_machine_recovered.json`, sha256 `4af0f78ee1744ea497a1eee52b5f17585e185e0e33da9d7818a4d37648f98faa` |
 | Blueprint probe | `analysis/gameplay/blueprint_probe.json`, sha256 `f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9` |
 | IoStore inventory | `analysis/iostore/packages.jsonl`, sha256 `1e40feb537a887c91263763f2f5f4f7043ff527c775c52416dba523513299b18`; 4,179 `.uasset` + 22 `.umap` = 4,201 packages; 16 ending-related packages |
 

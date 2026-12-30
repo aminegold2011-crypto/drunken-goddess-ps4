@@ -26,7 +26,7 @@
     },
     {
       "added_by": "agent-26/p15-helper",
-      "bytes": 20496,
+      "bytes": 21280,
       "description": "Recovered p05 bar state-machine trace vectors (46 vectors / 42 transitions incl. T29 blocked) encoded as dg-parity-trace-v1 events: golden expected_next/transition/trace/outcome/blocker_id/resume vs Python recovered simulator replay. Exact profile. NOT raw captures.",
       "gate": true,
       "id": "p15.p05_state_machine",
@@ -41,7 +41,7 @@
         "bar_round",
         "other"
       ],
-      "sha256": "8c9542adde1c242646a0dbee55ee3ecc175f10e45f0db80cc74ff6be50c5268c",
+      "sha256": "0f45e0141aa5141238353f6981f847d04b2acf5c5820cda55c0b31aac909d72e",
       "source": "synthetic",
       "tolerance_profile": "exact"
     }

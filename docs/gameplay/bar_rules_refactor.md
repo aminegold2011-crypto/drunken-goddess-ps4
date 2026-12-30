@@ -35,10 +35,13 @@ evidence key, and vector tests; every remaining unknown is listed in
   472 vectors = 159 p39 base + 313 p04 extension), 66 model functions,
   66 exe signatures, 38 Blueprints, 9 `DA_SkillItemV2` rank maps.
   Checked by `python tools\gameplay\verify_bar_rules_recovered.py --check`.
-- p05 recovered loop state machine (agent-16, task p05):
-  `analysis/gameplay/bar_state_machine_recovered.json` (328,429 B, sha256
-  `1608043810dbb0e3f57109af3b8605732d6ca0bdf855444eea49287619e34649`;
-  22 states, 42 transitions, Q1-Q8, 46 trace vectors, 870 validator checks).
+- p05 recovered loop state machine (agent-16, task p05; T12/T13 folded by
+  agent-23 helper from agent-36 Kismet decode + native `IsFamRuleGaugeFull`
+  `0x144df2790`): `analysis/gameplay/bar_state_machine_recovered.json`
+  (341,299 B, sha256
+  `4af0f78ee1744ea497a1eee52b5f17585e185e0e33da9d7818a4d37648f98faa`;
+  22 states, 42 transitions = 40 confirmed + G13 confirmed_dev_path + T29
+  blocked_reclassified, Q1-Q8, 46 trace vectors, 870 validator checks).
   Dossier: [`docs/gameplay/bar_state_machine_recovered.md`](bar_state_machine_recovered.md).
 - Delivered evidence integrated at `edf747b`: p39 (native base) and p04
   (`bar_rules_recovered.json`, 472 vectors) drive this module; p05

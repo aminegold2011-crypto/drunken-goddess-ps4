@@ -347,7 +347,8 @@ DG_TEST(r15_evidence_transition_table_matches_b05_json) {
         TransitionConfidence expected = b05_expected;
         const std::string id(spec.id);
         if (id == "T12") {
-            expected = TransitionConfidence::ConfirmedCallPartialGuard;
+            // T12 guard recovered from Kismet: BooleanOR(IsFamRuleGaugeFull, ForceSuggest).
+            expected = TransitionConfidence::Confirmed;
         } else if (id == "T29") {
             expected = TransitionConfidence::BlockedReclassified;
         } else if (id == "G13") {
@@ -380,9 +381,9 @@ DG_TEST(r15_evidence_transition_table_matches_b05_json) {
     DG_CHECK_EQ(confirmed, 31);
     DG_CHECK_EQ(mixed, 5);
     DG_CHECK_EQ(hypothesized, 6);
-    // p05 recovered status counts (39/1/1/1).
-    DG_CHECK_EQ(spec_confirmed, 39);
-    DG_CHECK_EQ(spec_partial, 1);
+    // p05 recovered status counts (40 confirmed / 0 partial / 1 blocked / 1 dev).
+    DG_CHECK_EQ(spec_confirmed, 40);
+    DG_CHECK_EQ(spec_partial, 0);
     DG_CHECK_EQ(spec_blocked, 1);
     DG_CHECK_EQ(spec_dev, 1);
     DG_CHECK(find_transition("NOPE") == nullptr);
@@ -754,13 +755,8 @@ DG_TEST(r15_default_policies_and_rig_merge) {
     SessionContext ctx;
     ctx.progress = progress;
     const SessionPolicies policies = default_session_policies();
-    // Only the four documented blocked seams remain (+ observer); the six
-    // recovered b05 policies were removed in p15.
-    DG_CHECK(policies.suggest_rules_fast_path && !policies.suggest_rules_fast_path(ctx));
-    DG_CHECK(policies.accept_fam_rule_suggestion &&
-             policies.accept_fam_rule_suggestion(ctx, 1));
-    DG_CHECK(policies.accept_fam_rule_suggestion &&
-             !policies.accept_fam_rule_suggestion(ctx, 0));
+    // Only the two documented blocked seams remain (+ observer); the six
+    // recovered b05 policies and the T12/T13 seams were removed in p15.
     DG_CHECK(policies.retry_open_level_options &&
              policies.retry_open_level_options(ctx).empty());
     DG_CHECK(policies.retry_text_override_key && policies.retry_text_override_key(ctx).empty());
@@ -776,14 +772,12 @@ DG_TEST(r15_default_policies_and_rig_merge) {
     DG_CHECK(!ctx.coin_flip_fix_result_front);
     DG_CHECK(ctx.bust_coin_flip_result);
     DG_CHECK(!ctx.start_game_phase_finished_opening);
+    DG_CHECK(!ctx.force_suggest);
+    DG_CHECK_EQ(ctx.fam_rule_gauge_max, 3);
 
     SessionDependencies deps;
-    deps.policies.suggest_rules_fast_path = [](const SessionContext&) { return true; };
     Rig rig(std::move(deps));
     const SessionPolicies& merged = rig.ctx().policies;
-    DG_CHECK(merged.suggest_rules_fast_path && merged.suggest_rules_fast_path(rig.ctx()));
-    DG_CHECK(merged.accept_fam_rule_suggestion &&
-             merged.accept_fam_rule_suggestion(rig.ctx(), 1));
     DG_CHECK(merged.retry_open_level_options &&
              merged.retry_open_level_options(rig.ctx()).empty());
     DG_CHECK(merged.retry_text_override_key &&

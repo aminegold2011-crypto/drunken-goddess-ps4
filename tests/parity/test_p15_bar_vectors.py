@@ -108,10 +108,10 @@ class P15BarParityCorpusTests(unittest.TestCase):
         self.assertEqual(p05["source"], "synthetic")
         self.assertEqual(p05["provenance"], "synthetic-p05-recovered-vectors")
         self.assertEqual(p05["records"], 48)
-        self.assertEqual(p05["bytes"], 20496)
+        self.assertEqual(p05["bytes"], 21280)
         self.assertEqual(
             p05["sha256"],
-            "8c9542adde1c242646a0dbee55ee3ecc175f10e45f0db80cc74ff6be50c5268c",
+            "0f45e0141aa5141238353f6981f847d04b2acf5c5820cda55c0b31aac909d72e",
         )
         self.assertEqual(p05["tolerance_profile"], "exact")
         self.assertTrue(p05["gate"])

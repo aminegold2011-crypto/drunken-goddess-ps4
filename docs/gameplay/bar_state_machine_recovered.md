@@ -6,21 +6,23 @@ main-game transition `T01`–`T29`, global flow `G01`–`G13`, open question
 `analysis/gameplay/bar_state_machine_recovered.json`.
 
 > **Implementation status (p15):** `analysis/gameplay/bar_state_machine_recovered.json`
-> is the frozen p05 contract (sha256
-> `1608043810dbb0e3f57109af3b8605732d6ca0bdf855444eea49287619e34649`, 328,429
-> bytes) and is not modified. The runtime implementation lives in
-> `src/gameplay/main_game_session.{h,cpp}` (22 states, 42 transitions; see
-> `docs/gameplay/session_controller.md`). The tables below record the p05
-> artifact status; post-p05 work by agent-52 resolved the static external-caller
-> scan (`B-Q3-EXTERNAL-CALLERS`) and decoded
-> `BCS_ChobiCommand_StartSearchMode 0x144d74b00` (`cmd+0x98 Win -> arg1`,
+> is the recovered p05 contract, amended by the agent-23 helper fold of the
+> agent-36 T12/T13 Kismet decode (sha256
+> `4af0f78ee1744ea497a1eee52b5f17585e185e0e33da9d7818a4d37648f98faa`, 341,299
+> bytes; the legacy `states[]` array is byte-for-byte unchanged). The runtime
+> implementation lives in `src/gameplay/main_game_session.{h,cpp}` (22 states,
+> 42 transitions; see `docs/gameplay/session_controller.md`). The tables below
+> record the p05 artifact status with T12/T13 now `confirmed`; post-p05 work by
+> agent-52 resolved the static external-caller scan (`B-Q3-EXTERNAL-CALLERS`) and
+> decoded `BCS_ChobiCommand_StartSearchMode 0x144d74b00` (`cmd+0x98 Win -> arg1`,
 > `cmd+0x99 EventScene -> arg2`, defaults `Win=true, EventScene=false`),
-> implemented in `src/gameplay/native_script_effects.*`. The locked JSON
-> intentionally retains the original blocker slots; remaining open items are
-> runtime activation of the four orphan state abilities, the inbound Blueprint
-> ending trigger (`B-T29-BLUEPRINT-ENDING-TRIGGER`), and helper symbol names
-> (`B-HELPER-SYMBOLS`), plus four documented advisory policy seams in the session
-> controller.
+> implemented in `src/gameplay/native_script_effects.*`. The JSON intentionally
+> retains the original blocker slots; remaining open items are runtime activation
+> of the four orphan state abilities, the inbound Blueprint ending trigger
+> (`B-T29-BLUEPRINT-ENDING-TRIGGER`), and helper symbol names
+> (`B-HELPER-SYMBOLS`), plus two documented advisory policy seams in the session
+> controller (G10 retry options and U16 retry text override; T12/T13 are recovered
+> with no host seam).
 
 ## Result at a glance
 
@@ -29,7 +31,7 @@ main-game transition `T01`–`T29`, global flow `G01`–`G13`, open question
 | State assets (`states`) | 22 (IDs identical to legacy b16 `analysis/gameplay/state_machine.json`) |
 | Main-game transitions | 29 (`T01`–`T29`) |
 | Global/UI transitions | 13 (`G01`–`G13`) |
-| Status | 39 `confirmed`, 1 `confirmed_call_partial_guard` (`T12`), 1 `confirmed_dev_path` (`G13`), 1 `blocked_reclassified` (`T29`) |
+| Status | 40 `confirmed` (incl. `T12`/`T13`), 1 `confirmed_dev_path` (`G13`), 1 `blocked_reclassified` (`T29`) |
 | Questions | `Q1`,`Q2`,`Q4`,`Q5`,`Q6`,`Q7`,`Q8` resolved; `Q3` partially resolved (external entry callers open) |
 | Native anchors | 30 functions verified against the shipping exe (32-byte prefix SHA-256 + first 16 bytes) |
 | Kismet citations | 153 citations independently re-derived from a fresh 41-asset probe |
@@ -89,8 +91,8 @@ below is the compact index.
 | T09 | confirmed | SelectedGlassBoth → DrawCard | ordered_after | V-T09 |
 | T10 | confirmed | SelectedGlassBoth → Cheer | unconditional_entry | V-T10 |
 | T11 | confirmed | DrawCard → SuggestChangeRules | sequence | V-T11 |
-| T12 | confirmed_call_partial_guard | SuggestChangeRules → PlayDrinkToBoard | branch_guard_partial | V-T12 |
-| T13 | confirmed | SuggestChangeRules → PlayDrinkToBoard | sequence | V-T13 |
+| T12 | confirmed | SuggestChangeRules → PlayDrinkToBoard | branch_guard (BooleanOR TRUE) | V-T12 |
+| T13 | confirmed | SuggestChangeRules → PlayDrinkToBoard | branch_guard (BooleanOR FALSE) | V-T13 |
 | T14 | confirmed | ChoiseSkillItem → SuggestChangeRules | sequence | V-T14 |
 | T15 | confirmed | ReduceAlcohol → PlayDrinkToBoard | entry | V-T15 |
 | T16 | confirmed | CustomDeck → 1stCheers | entry | V-T16 |
@@ -139,10 +141,30 @@ below is the compact index.
   entry and requires `Cheer_activated_and_ended`, `Turn.End_received` and
   `glass_return_timeline_finished` for `T09`.
 - **SuggestChangeRules (`T12`/`T13`)**: both branches return to
-  `PlayDrinkToBoard_C`; `T12` documents the `ResetFamRuleGauge @234` →
-  `TransitionToNextState @266` fast path but its exact branch predicate text is
-  not fully decoded (`confirmed_call_partial_guard`). `T13` is the full
-  fam-rule cut-in/suggest/cool-off flow.
+  `PlayDrinkToBoard_C`. The recovered guard is
+  `BooleanOR(BCS_MainGameSubsystem::IsFamRuleGaugeFull(), this.ForceSuggest)`
+  evaluated at `@5703`/`@5745` and branched by `@5783 EX_JumpIfNot
+  CodeOffset=2641`. Native `IsFamRuleGaugeFull 0x144df2790` reads rule
+  `[rcx+0x2d0]`, max = rule ? `[rule+0x1f8]` (`FamRuleGaugeMax`) : 3, clamps
+  `max = max(max,1)`, and returns `[rcx+0x630] (FamRuleGauge) >= max`. A
+  `ForceSuggest` scan of 3672 packages found only the
+  `GA_MainGameState_SuggestChangeRules` NameMap (0 failures, no native writer).
+  `T12` (TRUE) runs the full suggestion/accept flow: `@5797`
+  `BeginFamTrickSuggestGlow` → `@3002` `SelectRandomFamSkillItem` → `@3093`
+  `MarkFamRuleSuggestSeen` → `@3354` `RunScript(CS_Battle_FamRule_Suggest)` →
+  `@2321` `PlayFamAnimaiton(Suggest)` → `@5478` `WB_MainGame_SuggestFamRule` /
+  `@5638` `ShowSuggestPartnerDialog(244.0)` → `@3954` `WB_Choise`; the
+  accept/right branch `@5298`→`@1340` plays `Suggest.Yes` `@940`,
+  `ApplyFamSkill` `@1287`, `PlayFamTrickActivateGlow` `@1328`,
+  `RunScriptAsync(CS_Battle_FamRule_CutIn)` `@1740`, `WaitDelay(0.9)` `@477`,
+  `ResetFamRuleGauge` `@234`, `TransitionToNextState` `@266`, then
+  `OnEndAbility` `@4941` `AddCurrentTurn(1)`, `@5008` `CoolOff.Finish`,
+  `@5201` `EndFamTrickSuggestGlow`. The `WB_Choise` Change branch
+  (`@5293`→`@3395`) pays the re-roll cost and re-rolls in state. `T13` (FALSE)
+  is the Idle skip: `@2641` `PlayFamAnimaiton(Idle)` → `@2961`
+  `TransitionToNextState` → `OnEndAbility` (`AddCurrentTurn(1)`,
+  `CoolOff.Finish`, `EndFamTrickSuggestGlow`) with no glow, UI, scripts,
+  activation or gauge reset.
 - **CoinFlip (`T18`/`T19`)**: `RandResult<4` selects `SelectGlassBartender_C`;
   `RandResult>=4` or `FixResult.Front` selects `SelectGlassPlayer_C`.
 - **Cheer judge selector (`T20`–`T22`)**: `Busted(IsBustedPlayer,
@@ -205,8 +227,10 @@ below is the compact index.
 
 b16 resolutions (11 entries in `b16_alignment.resolutions`): `T06`, `T08`,
 `T10`, `T19`, `T23`, `T24`, `T25`, `T27`, `T29`, `G09`, `G13`. Each carries the
-legacy b16 confidence, recovered status and vector IDs. `T12` remains flagged
-with its partial-guard caveat; `G13` is split into dev (`V-G13`) and normal
+legacy b16 confidence, recovered status and vector IDs. `T12` is now
+`confirmed` via the agent-36 Kismet decode + native `IsFamRuleGaugeFull`
+body (its legacy b16 fields remain embedded under `b16_resolution` for the
+pinned b16 parity tests); `G13` is split into dev (`V-G13`) and normal
 startup (`V-G13-NORMAL`) vectors.
 
 p05 corrections to prior work (`b16_alignment.p05_corrections_to_prior_work`):
@@ -231,7 +255,7 @@ p05 corrections to prior work (`b16_alignment.p05_corrections_to_prior_work`):
 | `analysis/gameplay/bar_state_machine_recovered.json` | Recovered artifact (schema `dgps4.gameplay.bar_state_machine_recovered/1`) |
 | `tools/gameplay/bar_state_machine/bar_state_machine_model.py` | Pure standard-library simulator (`RecoveredMachine.step` / `run_all_vectors` / `simulate_sequence`) |
 | `tools/gameplay/bar_state_machine/validate_bar_state_machine.py` | Offline schema/coverage/b16/simulator validator; optional `--probe` and `--exe` re-derivation |
-| `tests/gameplay/test_bar_state_machine.py` | 32 unittest cases: artifact invariants, b16 alignment, all 46 vectors, multi-step scenarios, guards, blocker detection |
+| `tests/gameplay/test_bar_state_machine.py` | 33 unittest cases: artifact invariants, b16 alignment, all 46 vectors, multi-step scenarios, guards (incl. T12/T13 BooleanOR + Idle skip), blocker detection |
 | `tools/ci/validate_repo.py` | Adds `bar-state-machine-validate` and `bar-state-machine-unittest` checks |
 
 Commands and observed outputs:
@@ -245,7 +269,7 @@ bar-state-machine validate: checks=870 failures=0 transitions=42 vectors=46/46 c
 PASS
 
 python tests\gameplay\test_bar_state_machine.py -v
-Ran 32 tests in 0.060s
+Ran 33 tests in 0.067s
 OK
 ```
 
