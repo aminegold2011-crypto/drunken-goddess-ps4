@@ -1,0 +1,259 @@
+// EventScript runtime condition providers (task r14, clean-room).
+//
+// The r02 ScriptVm evaluates the three core CBS_Condition_* classes natively
+// and delegates every BCS_ChobiCondition_* predicate to
+// ConditionContext::evaluator (the VM applies the common bNegate flag after
+// the evaluator returns). This module supplies that evaluator:
+//
+//   * RuntimeState joins the completed gameplay modules used by the runtime:
+//       - g03 dg::gameplay::search::SearchState  (search / level / challenge)
+//       - r28 dg::save::ProfileSave             (collection / flags)
+//       - r28 dg::save::ChallengeSave           (challenge persistence)
+//       - BattleConditionState                  (battle-round snapshot overlay)
+//   * RuntimeStateConditionProvider implements all 38 decoded
+//     BCS_ChobiCondition_* predicates observed in analysis/gameplay/
+//     story_bundle.json (367 condition exports / 41 classes total).
+//   * ConditionEvaluator chains pluggable providers (mocks or overrides first,
+//     then the RuntimeState provider) and returns a ConditionContext::evaluator
+//     callback for ScriptVm.
+//
+// Helper functions bridge the done r03 / g01 / g02 / g04 modules into the
+// runtime snapshot (level win advance checks, fam skill cut-in categories,
+// FamRuleDef alcohol requirement and g02 overkill evaluation) so the
+// predicates are exercised with real data.
+#pragma once
+
+#include <cstdint>
+#include <functional>
+#include <map>
+#include <memory>
+#include <optional>
+#include <string>
+#include <string_view>
+#include <vector>
+
+#include "dg/save/gameplay.hpp"
+#include "dg/story/vm.hpp"
+#include "gameplay/scoring.h"
+#include "gameplay/search_collection.h"
+
+namespace dg::gameplay::data {
+struct GameLevelData;
+struct GameplayBundle;
+}  // namespace dg::gameplay::data
+
+namespace dg::gameplay::fam {
+struct FamManifest;
+}  // namespace dg::gameplay::fam
+
+namespace dg::gameplay::bar {
+struct RulesCatalog;
+}  // namespace dg::gameplay::bar
+
+namespace dg::event_runtime {
+
+using Json = story::Json;
+
+// Battle-round / presentation snapshot not stored in the r28 save schema.
+// Each flag corresponds to one decoded Chobi predicate; see
+// evaluate_runtime_condition() for the exact mapping.
+struct BattleConditionState {
+  bool after_retry = false;                  // AfterRetry
+  bool level_advanced = false;               // LevelAdvanced
+  bool advance_condition_met_on_win = false; // AdvanceConditionMetOnWin
+  bool fam_overkill = false;                 // FamOverkill
+  bool fam_retreat_on_win = false;           // FamRetreatOnWin
+  bool key_item_spit_on_win = false;         // KeyItemSpitOnWin
+  bool key_items_return_on_win = false;      // KeyItemsReturnOnWin
+  bool fam_defeat_sealed_on_cheer = false;   // FamDefeatSealedOnCheer
+  bool trick_overuse = false;                // TrickOveruse
+  bool soul_endures_recall = false;          // SoulEnduresRecall
+  bool has_escape_special_soul = false;      // HasEscapeSpecialSoul
+  bool current_turn = false;                 // CurrentTurn
+  int current_phase = 0;                     // CurrentPhase (0..4)
+  int fam_alcohol_percent = 0;               // FamAlcoholPercent numerator
+  // [inferred] The only extracted RequiredFamAlcoholPercent value is 50 on
+  // DA_FamSkillItem_0006 (r03 bundle); the native default threshold was not
+  // decoded, so it is an explicit configurable runtime field.
+  int fam_alcohol_percent_threshold = 50;
+  // Normalized EBCS_FamTrickCutIn category ("Bottle", "Rule", "Card", double
+  // variants, or "" / "None" when no cut-in is pending). Derived with
+  // apply_fam_skill_cutin() from the r03 bundle or g04 manifest.
+  std::string fam_trick_cut_in;
+};
+
+// Live runtime state shared by the condition providers and the concrete
+// event services. search carries run/search/challenge/level counters; profile
+// carries the canonical collection strings, tips and persisted flags;
+// challenge mirrors the r28 challenge save; battle carries the transient
+// battle-round snapshot.
+struct RuntimeState {
+  gameplay::search::SearchState search;
+  save::ProfileSave profile = save::default_profile_save();
+  save::ChallengeSave challenge = save::default_challenge_save();
+  BattleConditionState battle;
+  // [inferred] MainGameRule.OneNightEndingCount was not present in the
+  // extracted data (analysis/gameplay/scoring.json lists it as unresolved);
+  // the runtime treats profile.one_night_count >= threshold as OneNightEnding.
+  int one_night_ending_threshold = 1;
+  // Bookkeeping for services/tests.
+  int challenge_rounds_advanced = 0;
+  std::string active_script;
+};
+
+// Creates a state with the g03 initial search state (default field values
+// when catalog is null; with a catalog, initial state via make_initial_state).
+RuntimeState make_runtime_state(const gameplay::search::Catalog* catalog = nullptr);
+
+// r28 save bridges.
+void import_profile_save(RuntimeState& state, const save::ProfileSave& profile,
+                         const save::ChallengeSave& challenge);
+save::ProfileSave export_profile_save(const RuntimeState& state);
+save::ChallengeSave export_challenge_save(const RuntimeState& state);
+gameplay::search::SearchState export_search_state(const RuntimeState& state);
+
+// Identifier matching used for key item / tip / ending predicates and save
+// updates. Matches exact strings, basenames after '/' or '.', enum suffixes
+// after ':' and trailing decimal digits for numeric ending identifiers.
+bool identifier_matches(std::string_view candidate, std::string_view expected);
+bool identifier_list_contains(const std::vector<std::string>& entries,
+                              std::string_view expected);
+bool identifier_view_list_contains(const std::vector<std::string_view>& entries,
+                                   std::string_view expected);
+bool ending_list_contains(const std::vector<std::string>& entries, int ending_id);
+
+// r03 / g01 / g02 / g04 bridge helpers exercising the real data modules.
+//
+// Finds the GameLevelData for 1-based runtime game_level: matches LevelIndex
+// when present, else falls back to the asset basename suffix "_NN".
+const gameplay::data::GameLevelData* find_runtime_level(
+    const gameplay::data::GameplayBundle& bundle, int game_level);
+
+// Recomputes key_items_return_on_win (r03 level_win_returned_key_items) and
+// advance_condition_met_on_win (r03 check_level_advance with the runtime owned
+// key items, search.level_win_count and script_approved).
+bool apply_level_win_rules(RuntimeState& state,
+                           const gameplay::data::GameplayBundle& bundle,
+                           bool script_approved = false);
+
+// Sets battle.fam_trick_cut_in from the fam skill's cut-in category using the
+// r03 bundle or g04 fam manifest. Returns true when the skill was found.
+bool apply_fam_skill_cutin(RuntimeState& state,
+                           const gameplay::data::GameplayBundle& bundle,
+                           int fam_skill_id);
+bool apply_fam_skill_cutin(RuntimeState& state,
+                           const gameplay::fam::FamManifest& manifest,
+                           int fam_skill_id);
+#ifdef DG_EVENT_RUNTIME_HAVE_BAR_RULES
+// Same cut-in map from the g01 bar rules catalog (FamRuleDef::cut_in_category).
+bool apply_fam_skill_cutin(RuntimeState& state,
+                           const gameplay::bar::RulesCatalog& catalog,
+                           int fam_skill_id);
+// Copies g01 FamRuleDef::required_fam_alcohol_percent into
+// battle.fam_alcohol_percent_threshold. Returns false (leaving the threshold
+// unchanged) when the rule is unknown or declares no RequiredFamAlcoholPercent.
+bool apply_fam_rule_alcohol_requirement(RuntimeState& state,
+                                        const gameplay::bar::RulesCatalog& catalog,
+                                        int fam_rule_id);
+#endif
+
+// Evaluates g02 overkill for the Fam actor and stores battle.fam_overkill.
+bool apply_fam_overkill(RuntimeState& state, int fam_intoxication,
+                        int fam_alcohol_max,
+                        const gameplay::scoring::ScoringHooks& hooks = {});
+
+// Computes integer fam alcohol percent and optional required threshold.
+void apply_fam_alcohol_percent(RuntimeState& state, int fam_intoxication,
+                               int fam_alcohol_max, int required_percent = 50);
+
+// One condition provider query: full decoded class name + decoded property
+// object (may include bNegate; providers MUST return the raw predicate and
+// never apply bNegate - the VM does that after the evaluator returns).
+struct ConditionQuery {
+  std::string_view class_name;
+  const Json& properties;
+};
+
+class ConditionProvider {
+ public:
+  virtual ~ConditionProvider() = default;
+  virtual const char* name() const = 0;
+  // std::nullopt lets the next provider (or VM fallback) handle the class.
+  virtual std::optional<bool> evaluate(const ConditionQuery& query) const = 0;
+};
+
+// Evaluates one condition class against RuntimeState. Returns std::nullopt for
+// classes it does not own (core CBS_Condition_* and unknown names).
+std::optional<bool> evaluate_runtime_condition(const RuntimeState& state,
+                                               std::string_view class_name,
+                                               const Json& properties);
+
+class RuntimeStateConditionProvider final : public ConditionProvider {
+ public:
+  explicit RuntimeStateConditionProvider(const RuntimeState* state)
+      : state_(state) {}
+  const char* name() const override { return "runtime_state"; }
+  std::optional<bool> evaluate(const ConditionQuery& query) const override;
+
+ private:
+  const RuntimeState* state_;
+};
+
+// Small mock provider for tests/host overrides: answers configured classes and
+// records every queried class name.
+class MockConditionProvider final : public ConditionProvider {
+ public:
+  explicit MockConditionProvider(std::string provider_name = "mock")
+      : name_(std::move(provider_name)) {}
+  const char* name() const override { return name_.c_str(); }
+  void set_answer(std::string class_name, bool answer) {
+    answers_[std::move(class_name)] = answer;
+  }
+  void clear() {
+    answers_.clear();
+    queries_.clear();
+  }
+  const std::vector<std::string>& queries() const { return queries_; }
+  std::optional<bool> evaluate(const ConditionQuery& query) const override;
+
+ private:
+  std::string name_;
+  std::map<std::string, bool, std::less<>> answers_;
+  mutable std::vector<std::string> queries_;
+};
+
+// Returns the 38 BCS_ChobiCondition_* class names implemented by the runtime
+// provider (sorted, deterministic).
+const std::vector<std::string>& runtime_condition_classes();
+
+// Callback type matching ConditionContext::evaluator in dg/story/vm.hpp.
+using ConditionCallback =
+    std::function<std::optional<bool>(const std::string&, const Json&)>;
+
+class ConditionEvaluator {
+ public:
+  struct Stats {
+    int handled = 0;
+    int unhandled = 0;
+    std::map<std::string, int> handled_by_class;
+  };
+
+  void add_provider(std::shared_ptr<ConditionProvider> provider);
+  // Convenience: append the RuntimeState-backed provider for `state`.
+  void set_state(RuntimeState& state);
+  std::optional<bool> evaluate(std::string_view class_name,
+                               const Json& properties) const;
+  // Returns the callback to install on ConditionContext::evaluator.
+  ConditionCallback callback();
+  const Stats& stats() const { return stats_; }
+  void reset_stats() { stats_ = Stats{}; }
+  const std::vector<std::shared_ptr<ConditionProvider>>& providers() const {
+    return providers_;
+  }
+
+ private:
+  std::vector<std::shared_ptr<ConditionProvider>> providers_;
+  mutable Stats stats_;
+};
+
+}  // namespace dg::event_runtime
