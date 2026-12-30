@@ -1,0 +1,61 @@
+# agent-7 independent verification: old ILSpy 11.0.0.9313-rc behavior
+
+Same reflection harness and same 72-DLL `MonoManager` setup, but referencing
+the pristine upstream-pin build (`C:\taming\arcli`) whose
+`ICSharpCode.Decompiler.dll` is sha256
+`451804fc3a1e889e2e51c0ae7bbe8e04f5e43362f724c852e8dc62c8a90e62ae`
+(AssetRipper fork 11.0.0.9313-rc, same Cpp2IL 1.0.9 DLL input).
+
+## Three whole-assembly runs (not deterministic)
+
+```
+run 1: loaded=72 skipped=0 assemblies=72 target=Assembly-CSharp moduleTypes=387
+       INVOKE elapsed=2.7s exception=none
+       RESULT files=38 dummy=0 empty=3 decompile_errors=0 il_warn_files=25 il_warn_lines=950
+run 2: loaded=72 skipped=0 ... INVOKE elapsed=2.3s exception=none
+       RESULT files=36 dummy=0 empty=2 decompile_errors=0 il_warn_files=24 il_warn_lines=946
+run 3: loaded=72 skipped=0 ... INVOKE elapsed=2.2s exception=none
+       RESULT files=34 dummy=0 empty=2 decompile_errors=0 il_warn_files=22 il_warn_lines=932
+```
+
+Observed facts:
+
+- The harness invocation returns normally (`exception=none`), yet only 34-38
+  of 386 source files are written, in 2.2-2.7s. The old decompiler's
+  `WholeProjectDecompiler` parallel `Parallel.ForEach` abort is caught/logged
+  internally by `ScriptDecompiler.DecompileWholeProject`, so the caller sees no
+  exception and the output varies by scheduling/race between runs.
+- The empty counts (2-3) and partial files confirm the whole-assembly abort
+  happens before completion. `ScriptExportCollection.Export` in the old export
+  path then writes `EmptyScript.GetContent` ("Dummy class") for every missing
+  output file, producing the old CI artifact:
+  `331 total = 34 real + 295 Dummy + 2 empty`.
+- Thus the old pipeline produces a **nondeterministic partial output** that is
+  silently padded with Dummy placeholders; this independently reproduces the
+  owner's root-cause diagnosis (ILSpy 11.0 abort -> Dummy fallback) without
+  needing the full asset export.
+
+Comparison: the 11.3.0.10298 runs complete all 386 files in 22.4-25.9s with
+`exception=none`, zero Dummy/empty files, six per-method error comments, and a
+byte-identical tree hash across three runs (see `01-ilspy-11.3-determinism.txt`).
+
+## Old CI artifact guard baseline (for reference)
+
+Owner guard `verify_recovered_scripts.py` on
+`C:\taming\export\proj\taming\ExportedProject\Assets\Scripts` (old 11.0
+artifact) exits 1:
+
+```
+IL recovery script check: total=331 real=34 dummy=295 empty=2 throw_null=0 il_warn_files=24 il_warn_lines=946 method_missing_files=16 method_missing_lines=215 unmanaged_load_files=20 unmanaged_load_lines=512 indirect_jump_files=9 decompile_errors=0
+VERDICT: FAIL
+  - whole-assembly decompile fallback detected: 295 Dummy class files (max 0)
+  - 2 empty script files (max 0)
+  - only 34 real scripts (need >=300)
+  - key script is Dummy class fallback: Hstatus1Manager.cs
+  - key script is empty: Hstatus2Manager.cs
+  - key script is empty: DemoShowcase.cs
+```
+
+This confirms the owner guard rejects the old 11.0 fallback artifact. It does
+not by itself catch syntax-invalid ILSpy placeholders in the 11.3 output; see
+`03-guard-audit-and-placeholder-gate.txt`.

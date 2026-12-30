@@ -1,0 +1,64 @@
+diff --git a/scripts/taming/verify_recovered_scripts.py b/scripts/taming/verify_recovered_scripts.py
+index 105da38..ddb93d0 100644
+--- a/scripts/taming/verify_recovered_scripts.py
++++ b/scripts/taming/verify_recovered_scripts.py
+@@ -33,6 +33,12 @@ DUMMY_MARKER = "Dummy class"
+ DECOMPILE_ERROR_RE = re.compile(
+     r"// ILSpy could not decompile this member: Error decompiling @([0-9A-Fa-f]+) ([^\r\n]+?): ([^\r\n]+)"
+ )
++# ILSpy 11.3 emits this inline comment whenever invalid IL (e.g. Cpp2IL 1.0.9
++# stack underflow) prevents it from reconstructing an expression. It is
++# embedded in executable C# (e.g. 'void obj2 = /*Error near IL_0055: Stack
++# underflow*/;'), so every occurrence is a C# syntax error that prevents the
++# recovered Unity project from compiling.
++IL_ERROR_PLACEHOLDER_RE = re.compile(r"/\*Error near IL_[0-9A-Fa-f]+[^\r\n]*?\*/")
+ 
+ # Scripts that must always exist as real recovered code (suffix match on the
+ # POSIX-style path relative to the Scripts root).
+@@ -69,6 +75,7 @@ def main() -> int:
+     parser.add_argument("--max-dummy", type=int, default=0)
+     parser.add_argument("--max-empty", type=int, default=0)
+     parser.add_argument("--max-decompile-errors", type=int, default=10)
++    parser.add_argument("--max-il-error-placeholders", type=int, default=0)
+     args = parser.parse_args()
+ 
+     root = Path(args.scripts_dir)
+@@ -96,6 +103,8 @@ def main() -> int:
+     unmanaged_load = {p: n for p, n in unmanaged_load.items() if n}
+     indirect_jump = {p: t.count("Indirect jump:") for p, t in texts.items()}
+     indirect_jump = {p: n for p, n in indirect_jump.items() if n}
++    il_placeholders = {p: len(IL_ERROR_PLACEHOLDER_RE.findall(t)) for p, t in texts.items()}
++    il_placeholders = {p: n for p, n in il_placeholders.items() if n}
+ 
+     decompile_errors = []
+     for path, text in texts.items():
+@@ -120,10 +129,16 @@ def main() -> int:
+         f"method_missing_files={len(method_missing)} method_missing_lines={sum(method_missing.values())} "
+         f"unmanaged_load_files={len(unmanaged_load)} unmanaged_load_lines={sum(unmanaged_load.values())} "
+         f"indirect_jump_files={len(indirect_jump)} "
+-        f"decompile_errors={len(decompile_errors)}"
++        f"decompile_errors={len(decompile_errors)} "
++        f"il_error_placeholder_files={len(il_placeholders)} "
++        f"il_error_placeholders={sum(il_placeholders.values())}"
+     )
+     print("dummy sample:", [p.relative_to(root).as_posix() for p in dummy[:12]])
+     print("empty:", [p.relative_to(root).as_posix() for p in empty[:12]])
++    if il_placeholders:
++        print("ILSpy Error placeholders (syntax-invalid C# from invalid IL):")
++        for p, n in sorted(il_placeholders.items(), key=lambda kv: (-kv[1], kv[0].as_posix()))[:12]:
++            print(f"  {p.relative_to(root).as_posix()}: {n}")
+     if decompile_errors:
+         print("decompile error methods:")
+         for rel, token, method, message in decompile_errors[:20]:
+@@ -146,6 +161,11 @@ def main() -> int:
+         failures.append(
+             f"{len(decompile_errors)} ILSpy per-method decompile errors (max {args.max_decompile_errors})"
+         )
++    placeholder_total = sum(il_placeholders.values())
++    if placeholder_total > args.max_il_error_placeholders:
++        failures.append(
++            f"{placeholder_total} syntax-invalid ILSpy Error placeholders in {len(il_placeholders)} files (max {args.max_il_error_placeholders})"
++        )
+ 
+     # Key scripts must exist and be real code.
+     by_suffix = {p.relative_to(root).as_posix(): p for p in files}

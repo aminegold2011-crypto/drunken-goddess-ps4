@@ -1,0 +1,128 @@
+# agent-7 guard audit and ILSpy placeholder gate
+
+## Artifacts
+
+- Owner guard from `agent-36/tam03 @ c70bce1`
+  (`taming/pipeline/scripts/taming/verify_recovered_scripts.py`),
+  sha256 `ca5b089df954d80c014ae6fe0af029b5ee7a79356d246bc6afbbdb7054d742c3`.
+- Agent-7 proposed guard patch (additive):
+  `verify_recovered_scripts_il_placeholder_gate.patch` (in this folder),
+  applies cleanly with `git apply --check` at both the CI-repo root and the
+  owner overlay root (`C:\taming\v7\taming\pipeline`).
+- Patched guard sha256
+  `80cc526696e4494b84752279645fb838ea652e6ea85574c5b70abba0f0e3fa25`.
+- Unit tests delivered at
+  `taming/pipeline/tests/test_verify_recovered_scripts_gate.py`
+  (10 tests).
+
+## What the owner guard already checks (confirmed by reading + running)
+
+- `total`, `real`, `dummy` ("Dummy class"), `empty`, `throw_null` counters.
+- `min_total=300`, `max_dummy=0`, `max_empty=0`, `real>=300`,
+  `max_decompile_errors=10`.
+- 10 key scripts (`Hstatus1Manager.cs`, `Hstatus2Manager.cs`,
+  `DemoShowcase.cs`, `Letterbox16x9.cs`, `WRMY/Lobby/ChoiceOverlay.cs`,
+  `WRMY/Lobby/MeasureDatabasePage.cs`, `WRMY/Lobby/MeasureDetailPage.cs`,
+  `ArinController.cs`, `DialogueManager.cs`, `PlayerData.cs`) must exist and
+  not be Dummy/empty.
+- Cpp2IL 1.0.9 static-field canary patterns in `Letterbox16x9.cs`:
+  `TargetAspect = (float)...` and `(Letterbox16x9)TargetAspect`.
+- Reporting-only counters: `throw_null`, `il_warn`, `method_missing`,
+  `unmanaged_load`, `indirect_jump`, and per-method ILSpy error comment list.
+
+Audit observations:
+
+- No blocking bug found in the threshold/key-script/canary logic.
+- Key script `bytes=` in guard output is computed after Python `read_text()`
+  LF normalization; raw CRLF bytes are larger (e.g. Hstatus1 11,263 raw vs
+  10,916 printed). Not a bug, just important when comparing harness numbers.
+- `throw_null` is reported but not a hard failure; keep that in mind when
+  reading a `VERDICT: PASS`. The owner guard still accurately rejects the old
+  Dummy artifact and checks the key scripts + canary.
+- Blind spot found: the guard does not count ILSpy 11.3 inline placeholders
+  `/*Error near IL_...: Stack underflow*/` embedded in executable C#. On the
+  fresh 11.3 output from the old 1.0.9 DLL these are **1,153 placeholders in
+  177 files** (1,120 are `void objN = /*Error ...*/;` statements; the rest are
+  casts/returns/assignments). They are not comments in the source sense — they
+  are invalid C# contained inside `/* ... */` comments used as missing
+  expressions — and Roslyn rejects 176 of the 177 files (see `04-...`).
+
+## Guard runs
+
+1. Owner guard on fresh 11.3 output `C:\taming\v7\out113` (exit 1):
+
+```
+IL recovery script check: total=386 real=386 dummy=0 empty=0 throw_null=0 il_warn_files=294 il_warn_lines=25246 method_missing_files=236 method_missing_lines=4307 unmanaged_load_files=269 unmanaged_load_lines=10332 indirect_jump_files=69 decompile_errors=6
+...
+VERDICT: FAIL
+  - Cpp2IL static-field canary present in Letterbox16x9.cs: TargetAspect = (float)... x1, (Letterbox16x9)TargetAspect x5
+```
+
+Only the expected 1.0.9 canary fails; the 1,153 syntax-invalid placeholders
+are not mentioned.
+
+2. Synthetic canary-clean copy of `out113` (`out113_nocanary`, only the
+   `Letterbox16x9.cs` `TargetAspect` lines replaced in the copy):
+
+```
+owner guard:   Cpp2IL Letterbox16x9 static-field canary: absent
+               VERDICT: PASS (exit 0)
+patched guard: VERDICT: FAIL (exit 1)
+  - 1153 syntax-invalid ILSpy Error placeholders in 177 files (max 0)
+```
+
+This demonstrates that once Cpp2IL 1.0.11 removes the static-field canary, the
+unpatched owner guard would return PASS on C# that does not parse unless it is
+given an explicit placeholder budget after inspecting the new output.
+
+3. Patched guard on real `out113` (exit 1) reports both the 1.0.9 canary and:
+
+```
+... decompile_errors=6 il_error_placeholder_files=177 il_error_placeholders=1153
+ILSpy Error placeholders (syntax-invalid C# from invalid IL):
+  LockerMiniGame/ChangingRoomManager.cs: 57
+  Lobby/DateSkip/DateSkipSidePanel.cs: 38
+  WRMY/Lobby/XwitterPage.cs: 38
+  ArinRequest.cs: 33
+  LockerMiniGame/LockerGameManager.cs: 29
+  DemoShowcase.cs: 28
+  TooltipPanel.cs: 25
+  ActionListPanel.cs: 24
+  MassageTutorial.cs: 23
+  WRMY/Lobby/MeasureDetailPage.cs: 23
+  ArinNextPanel.cs: 22
+  MTimingBar.cs: 20
+```
+
+## Proposed patch contents
+
+- Adds `IL_ERROR_PLACEHOLDER_RE = re.compile(r"/\*Error near IL_[0-9A-Fa-f]+[^\r\n]*?\*/")`.
+- Adds CLI option `--max-il-error-placeholders` with default `0`.
+- Adds `il_error_placeholder_files=` and `il_error_placeholders=` to the main
+  stats line and prints the top 12 files by count when present.
+- Adds a hard failure when the count exceeds the budget.
+- Tests cover: clean fixture PASS; one placeholder fails; multiple placeholders
+  counted; explicit budget override passes; existing Dummy/empty/missing-key/
+  canary/decompile-error-budget checks still pass.
+
+## Test run
+
+```
+TAMING_VERIFY_SCRIPT=C:\taming\v7\patchwork\b\scripts\taming\verify_recovered_scripts.py ^
+  python C:\taming\v7\patchwork\test_verify_recovered_scripts_gate.py
+```
+
+Output: all 10 tests `ok`, `Ran 10 tests in 3.081s`, `OK`, exit 0
+(`test_results.log` captured locally). The test file is delivered at
+`taming/pipeline/tests/test_verify_recovered_scripts_gate.py`; by default it
+looks for the applied guard at
+`taming/pipeline/scripts/taming/verify_recovered_scripts.py` (override with
+`TAMING_VERIFY_SCRIPT`).
+
+## Integration caveat
+
+The gate is delivered as a patch + tests, not applied to owner/other agent
+branches. Wire it into the overlay guard before/with the Cpp2IL 1.0.11 CI
+rerun. If the real 1.0.11 output still has a small number of placeholders,
+review them and pass an explicit budget only with evidence; do not silently
+raise the default.

@@ -1,0 +1,107 @@
+# agent-7 independent verification: ILSpy 11.3.0.10298 + Cpp2IL 1.0.9 DLL
+
+## Input and build under test
+
+- Target recovered assembly: `AuxiliaryFiles/GameAssemblies/Assembly-CSharp.dll`
+  (from `taming-unity-export.zip`), 4,066,304 bytes,
+  sha256 `7b7b0ce3398ee7c78f95e3e9378a8b1a0055ac7ebcaf106ce4d77c99bd732abf`.
+- All 72 recovered DLLs in that folder loaded by AssetRipper `MonoManager`
+  (`loaded=72 skipped=0 assemblies=72 target=Assembly-CSharp moduleTypes=387`),
+  matching production `IL2CppManager` reference resolution more closely than a
+  stub/single-assembly harness.
+- Patched AssetRipper build (`C:\taming\v7\arcli`, owner overlay `c70bce1`
+  applied to a clean AssetRipper `39e7088` + Meiko CLI `e0dc88f6` source tree,
+  .NET SDK 10.0.405 pinned with local `global.json`):
+  `dotnet build AssetRipperCLI.slnx -c Release --no-incremental` ->
+  `Build succeeded. 2 Warning(s) 0 Error(s)`, elapsed 44.29s (both warnings are
+  pre-existing upstream `#warning` TODOs).
+- Built assemblies used by the harness:
+  - `ICSharpCode.Decompiler.dll` 3,180,544 B, 11.3.0.10298,
+    sha256 `b014725e1a6bb78b580bc5aef8f0cb3fd8db3a972d2e7de41c245bc3635fbbd4`.
+  - `Cpp2IL.Core.dll` 1.0.11.0, 665,088 B,
+    sha256 `628df318f47fcfbccf629dbbe4c01cb9753b5c79c31c68adbd72fb204de50bce`.
+  - `AssetRipper.CIL.dll` 1.3.2.0, 39,936 B.
+  - No `AssetRipper.ICSharpCode.Decompiler` package/path remains in the
+    patched csproj files.
+
+## Method
+
+Reflection harness `ScriptDecompilerVerify whole` invokes the built
+`AssetRipper.Export.UnityProjects.Scripts.ScriptDecompiler.DecompileWholeProject`
+on the target assembly with a real `MonoManager` over all 72 DLLs. This runs
+the same API and parallel type decompiler used by production, without the
+full asset export.
+
+Command shape (agent-7 RDP):
+
+```
+ScriptDecompilerVerify.exe whole ^
+  C:\taming\export\proj\taming\AuxiliaryFiles\GameAssemblies ^
+  C:\taming\v7\out113 Assembly-CSharp
+```
+
+## Three-run determinism result (11.3.0.10298)
+
+Run logs:
+
+```
+run 1 (out113):   loaded=72 skipped=0 assemblies=72 target=Assembly-CSharp moduleTypes=387
+                  INVOKE elapsed=25.9s exception=none
+                  RESULT files=386 dummy=0 empty=0 decompile_errors=6 il_warn_files=294 il_warn_lines=25246
+run 2 (out113_1): loaded=72 skipped=0 ... INVOKE elapsed=22.4s exception=none
+                  RESULT files=386 dummy=0 empty=0 decompile_errors=6 il_warn_files=294 il_warn_lines=25246
+run 3 (out113_2): loaded=72 skipped=0 ... INVOKE elapsed=23.7s exception=none
+                  RESULT files=386 dummy=0 empty=0 decompile_errors=6 il_warn_files=294 il_warn_lines=25246
+```
+
+Aggregate SHA-256 manifest hash (`relpath`, raw file sha256, byte size, sorted):
+
+```
+C:/taming/v7/out113   files=386 bytes=8828550 treehash=604fc07917527dd6d505f58241eccd8c76448a844fb51610c6a697bca10676aa
+C:/taming/v7/out113_1 files=386 bytes=8828550 treehash=604fc07917527dd6d505f58241eccd8c76448a844fb51610c6a697bca10676aa
+C:/taming/v7/out113_2 files=386 bytes=8828550 treehash=604fc07917527dd6d505f58241eccd8c76448a844fb51610c6a697bca10676aa
+```
+
+All 386 files are byte-identical across the three runs. `exception=none` is
+what the harness observed around the reflection invocation; ILSpy 11.3's
+per-method failures are returned as comments in the generated C#.
+
+## Six per-method decompile error comments (identical in all three runs)
+
+```
+DemoShowcase.cs: @060010FF DemoShowcase.<>c__DisplayClass69_0.<NewTextButton>b__0: Index was outside the bounds of the array.
+Hstatus1Manager.cs: @06000165 Hstatus1Manager.CollectRows: Sequence contains no elements
+Hstatus2Manager.cs: @06000171 Hstatus2Manager.CollectRows: Sequence contains no elements
+Hstatus2Manager.cs: @06000172 Hstatus2Manager.AddSexTables: Sequence contains no elements
+WRMY/Lobby/MeasureDatabasePage.cs: @06000F2B WRMY.Lobby.MeasureDatabasePage.Listen: Index was outside the bounds of the array.
+WRMY/Lobby/MeasureDetailPage.cs: @06001AB2 WRMY.Lobby.MeasureDetailPage.<>c__DisplayClass78_0.<OnClick>b__0: Index was outside the bounds of the array.
+```
+
+`WRMY/Lobby/ChoiceOverlay.cs @06000DA0 Show` did **not** fail in this setup;
+it decompiled to a 2,160-instruction / 290-local method, making the file
+55,162 raw bytes (53,581 LF-normalized bytes) with 1,581 lines. The owner's
+harness reported 7 errors including ChoiceOverlay.Show and listed ChoiceOverlay
+at 10,091 bytes. The owner harness source is not on the delivered branch, so
+the exact cause of that difference is not provable from the artifacts; the
+difference is consistent with reference-resolution differences, and this
+72-assembly `MonoManager` run is closer to production.
+
+## Key script sizes (11.3 output, normalized guard bytes / raw bytes)
+
+| File | Guard bytes (LF-normalized) | Raw bytes | `/*Error near IL_...*/` | `//IL_` lines | Error comments |
+|---|---:|---:|---:|---:|---:|
+| Hstatus1Manager.cs | 10916 | 11263 | 1 | 11 | 1 |
+| Hstatus2Manager.cs | 8946 | 9155 | 0 | 1 | 2 |
+| DemoShowcase.cs | 152524 | 157190 | 28 | 588 | 1 |
+| Letterbox16x9.cs | 38921 | 40177 | 3 | 141 | 0 |
+| WRMY/Lobby/ChoiceOverlay.cs | 53581 | 55162 | 9 | 224 | 0 |
+| WRMY/Lobby/MeasureDatabasePage.cs | 62228 | 64154 | 8 | 200 | 1 |
+| WRMY/Lobby/MeasureDetailPage.cs | 193774 | 198870 | 23 | 599 | 1 |
+| ArinController.cs | 6909 | 7200 | 0 | 21 | 0 |
+| DialogueManager.cs | 57684 | 59502 | 6 | 112 | 0 |
+| PlayerData.cs | 11269 | 11859 | 0 | 25 | 0 |
+
+All 294 `//IL_` files and 25,246 `//IL_` lines, the six error comments, and the
+1,153 syntax-invalid `/*Error near IL_...*/` placeholders come from decompiling
+the Cpp2IL **1.0.9** recovered DLL; they are not expected to be representative
+of a Cpp2IL 1.0.11 recovery run (that run is blocked, see report).

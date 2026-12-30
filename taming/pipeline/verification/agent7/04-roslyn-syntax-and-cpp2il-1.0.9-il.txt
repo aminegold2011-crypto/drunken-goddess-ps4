@@ -1,0 +1,108 @@
+# agent-7 Roslyn syntax check and Cpp2IL 1.0.9 recovered-IL diagnostics
+
+## Roslyn parse check (C# 14, SDK 10.0.405 Roslyn)
+
+Tool: `SyntaxCheck.exe` parses every `.cs` with
+`CSharpSyntaxTree.ParseText(text, LanguageVersion.Latest)` and reports
+`DiagnosticSeverity.Error` parser diagnostics (no compilation/reference
+resolution).
+
+Fresh ILSpy 11.3 output on Cpp2IL 1.0.9 DLL (`C:\taming\v7\out113`):
+
+```
+SYNTAX_CODES CS1525=1137,CS1547=1127
+SYNTAX_RESULT dir=C:\taming\v7\out113 files=386 error_files=176 errors=2264 language=CSharp14 parse_options_errors=0
+```
+
+- 176/386 files have parser errors (2,264 total):
+  `CS1547 Keyword 'void' cannot be used in this context` (1,127) and
+  `CS1525 Invalid expression term ';'` (1,137), caused by lines such as
+  `void obj6 = /*Error near IL_0688: Stack underflow*/;`.
+- 1,153 `/*Error near IL_...*/` placeholders occur in 177 files; all 1,153
+  are on executable lines (0 inside `//` comments). 176 of those files fail
+  Roslyn parsing. One file (`MassageState.cs`, line 367:
+  `KeyValuePair<string, int> keyValuePair3 = (KeyValuePair<string, int>)/*Error near IL_0267: Stack underflow*/;`)
+  parses syntactically under Roslyn but is still a missing-expression runtime
+  bug/non-compiling semantic construct; the placeholder gate counts it too.
+- Representative errors:
+  - `ActionEntryButton.cs:833` `void obj6 = /*Error near IL_0688: Stack underflow*/;`
+  - `AlphaFade.cs:31` `void obj2 = /*Error near IL_0055: Stack underflow*/;`
+  - `AlphaFade.cs:71` `void obj5 = /*Error near IL_010d: Stack underflow*/;`
+  - `WRMY/VersionLabel.cs:334` etc.
+- Old 11.0 CI export (`...\ExportedProject\Assets\Scripts`, 331 files):
+
+```
+SYNTAX_CODES CS1525=72,CS1547=70
+SYNTAX_RESULT ... files=331 error_files=15 errors=142 language=CSharp14 parse_options_errors=0
+```
+
+So switching to ILSpy 11.3 removes Dummy fallback but does **not** make the
+output compile on the 1.0.9 DLL; the syntax errors move into individual methods
+and must be addressed by Cpp2IL 1.0.11 and/or a deliberate budget.
+
+## AsmResolver scan of the recovered 1.0.9 Assembly-CSharp.dll
+
+Tool: `ScriptDecompilerVerify ilstats <dll>` over all `TypeDefinition` /
+`MethodDefinition` in the recovered 4,066,304-byte DLL.
+
+```
+methods=6921 bodies=6919
+maxstack_zero=6518
+maxstack_zero_with_pushes=6518
+maxstack_zero_with_call=5190
+maxstack_zero_with_field=4823
+exception_handler_bodies=0
+diagnostic_literal_bodies=2262
+MAXSTACK_HIST 0:6518,8:401
+```
+
+Control scan of a normal compiler-produced assembly
+(`ICSharpCode.Decompiler.dll`, 11.3.0.10298):
+
+```
+methods=16456 bodies=15686
+maxstack_zero=0
+exception_handler_bodies=984
+MAXSTACK_HIST 1:154,2:1675,3:1499,4:807,5:480,6:174,7:102,8:10726,9:38,10:10,11:14,12:2,14:4,15:1
+```
+
+Confirmed observations about the Cpp2IL 1.0.9 output DLL:
+
+- 6,518 of 6,919 method bodies (94.2%) declare `MaxStack=0` even though all of
+  those contain stack-pushing instructions (5,190 call instructions and 4,823
+  field loads/stores among them). The remaining 401 declare `MaxStack=8`.
+- **Zero** of the 6,919 bodies have exception-handler clauses in this exported
+  assembly, versus 984 in the control assembly. (This is a property of the
+  1.0.9 recovered DLL; whether 1.0.11 restores EH/MaxStack cannot be tested
+  without the original input.)
+- 2,262 bodies contain Cpp2IL diagnostic `ldstr` literals
+  (`Unmanaged memory load:`, `Indirect jump:`, `Method not found @`, etc.).
+
+## IL dumps of the six methods that still fail in ILSpy 11.3
+
+All dumped from recovered `Assembly-CSharp.dll`; instruction counts and headers:
+
+```
+METHOD @06000171 Hstatus2Manager::CollectRows: 798 instructions, 86 locals, MaxStack=0, EH=0
+  IL_0000: br IL_09AF
+  IL_0005: ldstr "Unmanaged memory load: [v1310 @ rcx_v11 (...HashSet`1<System.Int32>)+28]"
+  IL_000A: call System.Void System.Console::WriteLine(System.String)
+  IL_0015: newobj ... List`1<StatusRow>::.ctor()
+  IL_0038: call ... Hstatus2Manager::AddSexTables(List`1<StatusRow>, PlayerData, System.Int32) [0x06000172]
+METHOD @06000172 Hstatus2Manager::AddSexTables: 693 instructions, 74 locals, MaxStack=0, EH=0
+METHOD @060010FF DemoShowcase+<>c__DisplayClass69_0::<NewTextButton>b__0: 15 instructions, 11 locals, MaxStack=0, EH=0
+  IL_0036: ldstr "Indirect jump: 17 IndirectJump ... (should have been resolved before IL gen)"
+  IL_003B: call System.Void System.Console::WriteLine(System.String)
+METHOD @06000F2B WRMY.Lobby.MeasureDatabasePage::Listen: 59 instructions, 14 locals, MaxStack=0, EH=0
+METHOD @06001AB2 WRMY.Lobby.MeasureDetailPage+<>c__DisplayClass78_0::<OnClick>b__0: 15 instructions, 11 locals, MaxStack=0, EH=0
+METHOD @06000DA0 WRMY.Lobby.ChoiceOverlay::Show: 2,160 instructions, 290 locals, MaxStack=0, EH=0
+  (this one decompiled successfully in our full-reference 11.3 run, 1,581-line ChoiceOverlay.cs)
+```
+
+Interpretation: the old Cpp2IL 1.0.9 DSP emits invalid/placeholder IL
+(`MaxStack=0`, diagnostic `Console.WriteLine` calls, unresolved indirect
+jumps) that drives ILSpy 11.3's stack analysis into underflow placeholders and
+six per-method error comments. ILSpy 11.3 is doing its job of isolating these
+per method instead of aborting the whole assembly; clearing the remaining
+1,153 placeholders/6 errors requires the Cpp2IL 1.0.11 recovery run (blocked
+here because the original Windows input is not available locally).
