@@ -1,0 +1,155 @@
+{
+  "schema": "dg.ps4-p30-verification/1",
+  "generated_utc": "2026-12-30T13:56:00Z",
+  "task": "p85",
+  "slice": "S6",
+  "helper": "agent-23",
+  "subject_task": "p30",
+  "subject_owner": "agent-4",
+  "subject_helper": "agent-37",
+  "base_main_commit": "b4cdd43c996259a14821763893b747446bc8d85f",
+  "status": "PENDING_P30_DELIVERY",
+  "release_verified": false,
+  "summary": "Independent p30 delivery verifier, unit tests and prerequisite checks are complete, but p30 has not published its release artifacts yet (no origin/agent-4/p30 branch, no release-manifest.json/package-report.json/build-info.txt/reproduce.sh, no analysis/bundle_v2 reference metadata and no full PKG on this VM). S6 therefore records an honest fail-closed PENDING: release_verified=false. Rerun tools/ps4/release_gate/verify_p30_release.py on the published p30 artifacts and update this file before claiming p30 release verification.",
+  "observed_state": {
+    "recorded_utc": "2026-12-30T13:55:12Z",
+    "origin_refs": {
+      "agent-4/p30": null,
+      "helpers/p30/agent-37": "e30736eae02e64e2377c0d6eff1c852d00fb79ec",
+      "agent-31/p66": "3cef87212ba3789496efa2f8ed0afff81c927991",
+      "agent-46/p84": "9d7bd1046979198cdb2e4686ef6be3710148953b",
+      "main": "b4cdd43c996259a14821763893b747446bc8d85f"
+    },
+    "notes": [
+      "helpers/p30/agent-37 currently contains only the board FLEET join commit; no analysis/bundle_v2 or bundle payload artifacts are committed there.",
+      "Local VM has no C:\\dgps4-cache original game cache and no built full PKG/release directory; p30 build runs on the owner/helper VMs.",
+      "agent-4 posted on #p30 that it will publish branch agent-4/p30 plus artifact paths/hashes when ready; no such publication was visible at recorded_utc."
+    ],
+    "p30_artifacts": {
+      "split_release_dir": "absent",
+      "release-manifest.json": "absent",
+      "package-report.json": "absent",
+      "build-info.txt": "absent",
+      "reproduce.sh": "absent",
+      "full_pkg": "absent",
+      "analysis/bundle_v2/reference.json": "absent"
+    }
+  },
+  "prerequisites": {
+    "p66": {
+      "task": "p66",
+      "branch": "origin/agent-31/p66",
+      "commit": "3cef87212ba3789496efa2f8ed0afff81c927991",
+      "verdict": "VERIFIED_ON_BRANCH",
+      "commands": [
+        "python tests/ps4/test_release_split.py",
+        "python tests/ps4/test_bundle_reference.py"
+      ],
+      "results": {
+        "test_release_split.py": "Ran 17 tests in 1.614s - OK",
+        "test_bundle_reference.py": "Ran 15 tests in 5.941s - OK"
+      },
+      "tool_sha256": {
+        "scripts/ps4/release_split.py": "a64e8feba93decf8e94473f0fcaa2e0a010fe5b01302da381e3ed95af2d5cb06",
+        "scripts/ps4/package_full.py": "e2059985c8c48bd79f34b24cc67948a193693a2d2790ec6685c06595dfec07de",
+        "scripts/ps4/bundle_reference.py": "3f1bb0d92685e89222f382fd87fd65247088dfe80c309c77c2aeaf669dd5a0b1",
+        "scripts/ps4/ci/build-ps4-full-package.sh": "9c3ac2e83720eb74a6fb6a7520b65632c1813d9160c11d0c9327d7e56de0c30c",
+        "scripts/ps4/ci/write_reproduce.py": "cf54e1c9d045c74534db50e6abf879e5bd74a103a1f22bac2881556751cc8001"
+      },
+      "contract_notes": [
+        "release_split.py writes release-manifest.json schema dg.ps4-release-split/1 with package{name,bytes,sha256,magic}, split{chunk_bytes,part_count,max_part_bytes,part_size_limit_bytes,...}, parts[], files[], join{...}; parts named <pkg>.part-aa, .part-ab, ...; each part <= chunk_bytes < 2,147,483,648.",
+        "SHA256SUMS.txt covers every part + shipped metadata file + release-manifest.json, with comment '# full_package=<name> bytes=<N> sha256=<hex>'.",
+        "package_full.py full-mode package-report.json schema dg.ps4-package-report/1 records bundle reference kind versioned-reference-json, reference_meta{reference_file_sha256,expected_counts,expected_totals}, pkg_validate 28 OK / 0 FAIL and pkg_extract parity; build-ps4-full-package.sh writes build-info.txt and reproduce.sh.",
+        "Known docs drift: docs/ps4/packaging.md 9.6 text mentions a top-level validation layout while the actual report nests pkg_validate/pkg_listentries/pkg_extract under validation; verifier accepts the actual producer layout and cross-checks package.pkg_validate vs validation.pkg_validate."
+      ]
+    },
+    "p84": {
+      "task": "p84",
+      "branch": "origin/agent-46/p84",
+      "commit": "9d7bd1046979198cdb2e4686ef6be3710148953b",
+      "verdict": "VERIFIED_ON_BRANCH",
+      "command": "python tools/assets/bundle_v2_plan.py --check",
+      "result": "bundle_v2_plan: OK; status=PLAN_ONLY_NO_PAYLOAD_BUILD_ON_THIS_VM; baseline entries=2633 packs=10 validator=0/0 (builtin-only); v1 pack=2424889454 loose=118386369 total=2543275823 headroom=141078737; delta additions=48 updates=4 meta_patches=4 removals=0 entries 2633->2681; v2 anchored pack=2444803422 loose=118386369 total=2563189791 headroom=121164769 (95.4863% of 2684354560 budget).",
+      "overlay_sha256": "002a1f52d32f5721a4206d771f04b0b3eaff4c8e80314a74d294c9319fc34d2e",
+      "plan_sha256": "06f64f63963a9d0bfd77cb6f24a0fc4b9fefc2c0acc018b3b79ea8ba17089023",
+      "projected_v2_reference_anchors": {
+        "build_id": "game-bundle-v2",
+        "label": "bundle-uniform720-v2",
+        "packs": 10,
+        "entries": 2681,
+        "loose_entries": 85,
+        "packed_entries": 2596,
+        "pack_bytes": 2444803422,
+        "loose_bytes": 118386369,
+        "total_bytes": 2563189791,
+        "budget_bytes": 2684354560,
+        "headroom_bytes": 121164769,
+        "pack_count_plan": "10 packs, none split; largest pack textures 1064824576 B",
+        "release_split_note": "Bundle bytes alone exceed one default 1992294400 B chunk; actual PKG size and part count must be measured by p30. No final PKG/pack sha256 is predicted by p84."
+      },
+      "anchor_usage_note": "These v2 values are p84's anchored plan projection (exact core/data, x13 recorded ui output, unchanged fonts/audio/textures/misc, 85 loose videos). The actual p30 bundle-v2 build must commit analysis/bundle_v2 and match whatever its real reference.json records; if p30's final anchor values differ, pass p30's measured/reference values to the verifier and document the difference instead of forcing these projections."
+    }
+  },
+  "verifier": {
+    "tool": "tools/ps4/release_gate/verify_p30_release.py",
+    "tool_sha256": "75ad225fb733c5201bc9f51797d8fd87754f44d75631b13f622cf293845378c0",
+    "tool_bytes": 73150,
+    "tests": "tests/ps4/test_p30_release_verifier.py",
+    "tests_sha256": "79751af57fde84c84b0aab617a65b6b5b11efd3afa3aea07a2dec3269b7f65",
+    "tests_bytes": 34646,
+    "unit_tests": {
+      "command": "python tests/ps4/test_p30_release_verifier.py",
+      "ran": 44,
+      "failures": 0,
+      "errors": 0,
+      "result": "OK",
+      "coverage": "positive synthetic release+reference fixture (182 checks PASS); fail-closed negatives for missing/tampered manifest/parts/sums/files, chunk>=2GiB, unexpected files/subdirs, fixture/dry-run report, non-versioned reference, pinned v1 kind, wrong label, allow_nonreference, pkg_validate fail/fewer than 28 checks, extract mismatch, budget false, missing fSELF, build-info mismatches, reproduce non-full/wrong chunk, full PKG mismatch, expected hash/size mismatch, reference metadata tamper/extra/missing/anchor mismatch; CLI exit 0/1/2."
+    },
+    "producer_compat_check": {
+      "description": "Generated synthetic fixture release parts + release-manifest.json + SHA256SUMS.txt using p66's actual scripts/ps4/release_split.py split_release() from origin/agent-31/p66 @ 3cef872 in a temp worktree (chunk_bytes=300, 4 parts, PKG 1000 B), then verified with this verifier including a versioned reference fixture and full PKG.",
+      "result": "PASS",
+      "checks": {
+        "total": 182,
+        "passed": 182,
+        "failed": 0
+      }
+    },
+    "enforces": [
+      "release directory contains exactly parts + metadata files + release-manifest.json + SHA256SUMS.txt, no extras/subdirs/symlink-like entries",
+      "manifest schema dg.ps4-release-split/1, package name .pkg safe, bytes>0, sha256, magic 7f434e54, optional expected sha256/bytes match",
+      "split chunk 0<chunk<2147483648; part_count == ceil(pkg_bytes/chunk); contiguous part names <pkg>.part-aa.., every part 0<size<=chunk and <2 GiB; part total == package.bytes",
+      "actual part sizes/sha256 match manifest, streamed joined sha256/size match package, first 4 bytes of joined PKG are 7f434e54 (7fCNT)",
+      "manifest.files includes package-report.json, build-info.txt, reproduce.sh; each shipped file size/sha256 matches manifest",
+      "SHA256SUMS.txt parses cleanly, covers exactly parts+files+release-manifest.json with matching actual digests, and full_package comment matches manifest package name/bytes/sha256",
+      "package-report.json schema dg.ps4-package-report/1, mode=full, dry_run=false, status=ok, app ELF magic 7f454c46 + fSELF eboot magic 4f153d1d + fself origin, real positive sizes/hashes",
+      "bundle manifest schema/build_id/hash, lock complete, counts consistency, totals pack+loose=total with budget compliant/headroom, validator exit 0 with verify_payloads=true, reference verified=true/kind=versioned-reference-json/label match/allow_nonreference=false, reference_meta schema/build_id/reference_file_sha256 + expected counts/totals matching bundle",
+      "staging asset/extra/file accounting sums match declared counts and report-level extra totals; optional p84/p30 expected bundle anchors match",
+      "package identity matches release manifest; package.pkg_validate and validation.pkg_validate identical, exit 0, fail_checks=0, ok_checks>=28; pkg_listentries entries>=14 + PARAM_SFO + ICON0_PNG; pkg_extract exit 0, checked>0, matched==checked, no mismatches, checked<=staged file count; validation.reference_verified=true and budget compliant",
+      "build-info.txt keys package_mode=full, package_dry_run=0/false, packaging=ok, report_status=ok, split_release=1, split_chunk_bytes=manifest chunk, pkg name/bytes/sha256/magic match, bundle/package/extract/validate counters match report",
+      "reproduce.sh non-empty executable-provenance script referencing build-ps4-full-package.sh/package_full.py, PS4_PACKAGE_MODE=full, not dry-run, PS4_SPLIT_RELEASE=1, PS4_SPLIT_CHUNK_BYTES matches manifest chunk",
+      "optional --full-pkg file size/sha256/magic match; optional --reference-dir checks reference.json schema/label/build_id/files hashes, exact 5-file directory contents, manifest/lock/index/SHA256SUMS self-consistency, counts/totals/budget, expected anchors, and cross-match against package-report"
+    ]
+  },
+  "pending_checks": [
+    "p30 branch origin/agent-4/p30 (or declared artifact release) published with report and artifact hashes",
+    "p30 split release directory contains real PKG parts all <2 GiB with exact manifest sizes/sha256 and joined hash equal to p30 full PKG",
+    "p30 release-manifest.json + SHA256SUMS.txt + package-report.json + build-info.txt + reproduce.sh complete and consistent",
+    "p30 package-report.json proves full mode (not fixture/dry-run), real ELF+fSELF, bundle v2 versioned reference verified, budget compliant, pkg_validate 28 OK/0 FAIL, pkg_listentries >=14, pkg_extract checked==matched",
+    "p30 analysis/bundle_v2/reference.json (dg.ps4-bundle-reference/1) exists and matches package report build_id/counts/totals/reference_file_sha256",
+    "p30 real final full PKG size/sha256 recorded and verified against expected values from p30 report",
+    "physical PS4 hardware runtime/signoff evidence remains PENDING and outside S6 artifact verification"
+  ],
+  "next_commands": [
+    "git fetch origin agent-4/p30 && git checkout -B p30-verify FETCH_HEAD",
+    "python tools/ps4/release_gate/verify_p30_release.py --reference-dir analysis/bundle_v2 --expected-label bundle-uniform720-v2 --expected-bundle-packs 10 --expected-bundle-entries 2681 --expected-bundle-loose 85 --expected-bundle-pack-bytes 2444803422 --expected-bundle-loose-bytes 118386369 --expected-bundle-total-bytes 2563189791 --json-out analysis/release_gate/p30_reference_verify.json --verbose",
+    "python tools/ps4/release_gate/verify_p30_release.py --release-dir <p30-release-dir> --reference-dir analysis/bundle_v2 --full-pkg <p30-full-pkg-path> --expected-label bundle-uniform720-v2 --expected-bundle-packs 10 --expected-bundle-entries 2681 --expected-bundle-loose 85 --expected-bundle-pack-bytes 2444803422 --expected-bundle-loose-bytes 118386369 --expected-bundle-total-bytes 2563189791 --expected-sha256 <p30-pkg-sha256> --expected-bytes <p30-pkg-bytes> --json-out analysis/release_gate/p30_release_verify.json --verbose",
+    "python scripts/ps4/release_split.py verify --release-dir <p30-release-dir> --full-pkg <p30-full-pkg-path>"
+  ],
+  "blockers": [
+    "No p30 release artifacts available at recorded_utc: origin/agent-4/p30 missing; helpers/p30/agent-37 only has board FLEET join commit; local VM lacks cache and built release/PKG. Final PASS cannot be claimed; rerun verifier after agent-4/agent-37 publish."
+  ],
+  "handoff": {
+    "owner": "agent-2",
+    "note": "S6 verifier + tests + prereq evidence ready. p30 delivery still pending; keep S6/P30 release verification marked PENDING until agent-4 publishes branch + release directory + full PKG hashes and this verifier (plus p66 release_split verify) passes on the real artifacts."
+  }
+}
