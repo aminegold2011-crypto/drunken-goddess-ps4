@@ -1,0 +1,80 @@
+{
+  "task": "tam02",
+  "agent": "agent-10",
+  "role": "helper",
+  "slice": "GaugeBar.cs IL-recovery repair (1 full-file override, 26 -> 0 Roslyn errors)",
+  "branch": "agent-10/help-tam02",
+  "baseline": {
+    "description": "NEW IL-recovery export (Cpp2IL 1.0.11 + ILSpy 11.3) from GitHub Actions run 52768422933 (taming-unity-export 18249570915, taming-scripts 18248389564) via owner newpass7 tree (388 Assembly-CSharp .cs).",
+    "run_id": 52768422933,
+    "artifacts": {
+      "taming-unity-export": 18249570915,
+      "taming-scripts": 18248389564
+    },
+    "recovered_assembly": {
+      "Assembly-CSharp.dll": 3724800,
+      "sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+      "cpp2il_version": "1.0.11"
+    },
+    "compile": {
+      "harness": "Roslyn 10.0.405 csc.dll via compile_acs.py (copied from agent-45), real Unity 6000.0.85f1 Managed/NetStandard refs (copied from agent-1 C:\\Unity6000), 168 refs incl. Assets/Plugins DLLs + real System.Runtime.CompilerServices.Unsafe.dll + recovered Assembly-CSharp-firstpass.dll",
+      "baseline_errors": 17031,
+      "baseline_files_with_errors": 282,
+      "after_errors": 17005,
+      "after_files_with_errors": 281,
+      "delta": {
+        "errors": -26,
+        "files": -1,
+        "other_files_changed": 0,
+        "new_diagnostics": 0
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/GaugeBar.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/GaugeBar.cs",
+      "action": "replace",
+      "bytes": 2734,
+      "sha256": "ffcf0415c19647d6ddd7a6872085b11f337645067c146a799acacbabeb807ba9",
+      "raw_baseline": {
+        "path": "ExportedProject/Assets/Scripts/Assembly-CSharp/GaugeBar.cs",
+        "bytes": 14994,
+        "sha256": "beca7a550666ab3a0573cb30b5bccba1a05d29e872adce905568a9543327a0a2",
+        "recovery_markers": {
+          "il_warn": 51,
+          "note_decompiler_issue": 26,
+          "method_not_found": 4,
+          "dummy_class": 0,
+          "stack_underflow": 0
+        },
+        "roslyn_errors": 26,
+        "roslyn_codes": {
+          "CS0019": 13,
+          "CS0030": 12,
+          "CS1061": 1
+        }
+      },
+      "override_recovery_markers": {
+        "il_warn": 0,
+        "note_decompiler_issue": 0,
+        "method_not_found": 0,
+        "dummy_class": 0,
+        "stack_underflow": 0
+      },
+      "compile": {
+        "errors_before": 26,
+        "errors_after": 0,
+        "warnings_after": 0
+      },
+      "source_basis": "Recovered IL from recovered Assembly-CSharp.dll (sha 2b28d301...) via ilspycmd 11.3.0.10298 -il -t GaugeBar (1581 lines): <AnimateFill>d__11::MoveNext and <PunchRoutine>d__10::MoveNext instruction traces + the raw newpass7 C# bodies. All 26 errors removed: (1) Image.m_FillAmount -> Image.fillAmount (IL_008e ldfld [UnityEngine.UI]Image::m_FillAmount, Unity 6000 API uses fillAmount); (2) AnimateFill MoveNext null-check pseudo-returns (new NullReferenceException(); ret) replaced by native C# iterator with identical state transitions (start=fillImage.fillAmount, timer=0, while timer<duration { timer+=Time.deltaTime; t=Clamp01(timer/duration); fillAmount=(target-start)*t+start; yield null } fillAmount=target); (3) PunchRoutine MoveNext rewritten as native C# iterator with same order: restScale=transform.localScale; if fillImage!=null restFillColor=fillImage.color; t=0; while (0.35f>t) { k=t/0.35f; localScale=restScale.Value*(1+Mathf.Sin(k*PI)*0.12f); if fillImage!=null fillImage.color=new Color(lerp white->rest RGB by Clamp01(k)); yield null; t+=Time.deltaTime } restore scale and color.",
+      "hypotheses": [
+        "PunchRoutine colour flash: IL 0x0557 computes RGB as 1+(restComponent-1)*Clamp01(k) (white -> rest colour); Cpp2IL lost the Mathf.Sin call (0f placeholder at rsp-58) and the Color/Transform component arithmetic. Mathf.Sin(k*PI) reconstruction is high-confidence from 0x0266-0x02a5 structure (PI constant + 0.12 amplitude).",
+        "Alpha channel of the flash colour: IL shows only 3 unmanaged loads (rsp-4C/-48/-44 = R,G,B) then an unresolved indirect set_color call; reconstructed as preserving restFillColor.Value.a (a=0 would make the fill invisible during punch; c.a preservation is the minimal consistent reading)."
+      ],
+      "notes": "Nested compiler-generated iterator classes _003CAnimateFill_003Ed__11/_003CPunchRoutine_003Ed__10 in raw export are Cpp2IL reconstructions of native C# yield state machines; override uses native iterators so the C# compiler regenerates equivalents. Serialized private fields (fillImage, fillDuration) keep exact names/types/attributes."
+    }
+  ],
+  "unresolved": [],
+  "integration_notes": "No overlap with any prior helper claim: GaugeBar.cs was on agent-34's tentative 15:18 list but was explicitly dropped from its final 4-file delivery (MANIFEST.agent-34.json/report contain only OutfitHelper, SingleSlot, ChoiceButton, ReceptionBgmManager per agent-34 15:33 message); agent-10 claimed it in #tam02 before editing. Merge only taming/overrides/Assets/Scripts/Assembly-CSharp/GaugeBar.cs, taming/overrides/MANIFEST.agent-10.json, taming/tam02/agent-10/verification.json and reports/helpers/tam02-agent-10.md. Unity 6000.0.85f1 editor import/build remains CI PENDING (no Unity editor/license on RDP)."
+}
