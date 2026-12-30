@@ -1,0 +1,142 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/MainGame/SelectSkillItem/WB_MainGame_SelectSkillItem_Hover",
+  "file": "Bacchus/Art/UI/MainGame/SelectSkillItem/WB_MainGame_SelectSkillItem_Hover.uasset",
+  "asset_name": "WB_MainGame_SelectSkillItem_Hover",
+  "counts": {
+    "exports": 9,
+    "widgets": 2,
+    "widgets_reachable": 2,
+    "slot_exports": 1,
+    "widget_slots": 1,
+    "texts": 0,
+    "animations": 0,
+    "asset_refs": 0,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_MainGame_SelectSkillItem_Hover_C",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_MainGame_SelectSkillItem_Hover_C",
+    "class_export_index": 7,
+    "parent_class": "UserWidget",
+    "class_hierarchy": [
+      "WB_MainGame_SelectSkillItem_Hover_C",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 8,
+    "root_widget_export": "Overlay_15",
+    "animation_names": [],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {
+      "Dialogue": "1C2A873646E7725A02C2659D87180E0D",
+      "Skill Item Data": "4CF130234E88D493F035728BD28C7C5D"
+    },
+    "default_class_object_export": "Default__WB_MainGame_SelectSkillItem_Hover_C",
+    "default_class_object_export_index": 6,
+    "defaults": {
+      "UberGraphFrame": {},
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "uber_graph_function": {
+      "name": "ExecuteUbergraph_WB_MainGame_SelectSkillItem_Hover",
+      "class": "Function",
+      "path": "/Game/Bacchus/Art/UI/MainGame/SelectSkillItem/WB_MainGame_SelectSkillItem_Hover.WB_MainGame_SelectSkillItem_Hover_C:ExecuteUbergraph_WB_MainGame_SelectSkillItem_Hover",
+      "kind": "export",
+      "export_index": 1
+    }
+  },
+  "root_widget": "Overlay_15",
+  "widgets": [
+    {
+      "path": "Overlay_15",
+      "name": "Overlay_15",
+      "export_index": 3,
+      "class": "Overlay",
+      "class_hierarchy": [
+        "Overlay",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Overlay_15/Dialogue"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "Overlay_15/Dialogue",
+      "name": "Dialogue",
+      "export_index": 5,
+      "class": "WB_CommonDialogue_C",
+      "class_hierarchy": [
+        "WB_CommonDialogue_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_15",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_0",
+        "export_index": 4,
+        "class": "OverlaySlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Translation": {
+          "x": 0.0,
+          "y": -400.0
+        }
+      },
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [],
+  "animations": [],
+  "asset_refs": [],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "main_hud",
+    "groups": [
+      "main_hud"
+    ]
+  }
+}
