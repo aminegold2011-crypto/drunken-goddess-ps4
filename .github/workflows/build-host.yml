@@ -66,6 +66,14 @@ jobs:
       - name: Asset pipeline gate
         run: python3 tools/assets/check_asset_pipeline.py
 
+      - name: Parity harness tests and gate
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tests/parity -p "test_*.py" -v
+          python3 tools/parity/run_parity.py gate \
+            --manifest tools/parity/goldens/manifest.json \
+            --host-smoke
+
   windows-msvc:
     name: Windows MSVC (C++${{ matrix.cxx_standard }})
     runs-on: windows-latest
@@ -118,4 +126,14 @@ jobs:
         shell: pwsh
         run: |
           python tools/assets/check_asset_pipeline.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Parity harness tests and gate
+        shell: pwsh
+        run: |
+          python -m unittest discover -s tests/parity -p "test_*.py" -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/parity/run_parity.py gate `
+            --manifest tools/parity/goldens/manifest.json `
+            --host-smoke
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
