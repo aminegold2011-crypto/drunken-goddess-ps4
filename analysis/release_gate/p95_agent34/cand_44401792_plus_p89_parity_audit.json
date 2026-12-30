@@ -1,0 +1,3500 @@
+{
+  "blocker_closure": {
+    "B01_original_goldens_and_frame_pairs": {
+      "blocker": "0 original golden traces / 0 real original-vs-port screenshot pairs; only synthetic fixtures pass",
+      "closed": false,
+      "evidence": {
+        "originals_count": 3,
+        "provenance_ok": true,
+        "real_original_vs_port_frame_pairs": 0,
+        "real_original_vs_port_frame_pairs_full_frame_pass": 0
+      },
+      "status": "PARTIAL"
+    },
+    "B02_p14_tooling_in_tree_and_original_cache": {
+      "blocker": "p14 parity tool not merged into candidate tree; original game cache not present on this host",
+      "closed": true,
+      "evidence": {
+        "note": "in-tree hash-pinned original goldens/raw captures replace the need for a host-local original cache during gate runs",
+        "originals_in_tree_with_provenance": true,
+        "p14_tooling_present": true
+      },
+      "status": "CLOSED"
+    },
+    "closed_count": 1,
+    "total": 2
+  },
+  "comparison": {
+    "committed_port_traces": [
+      "analysis/parity/p89_port_traces/p89.port.p02_full_flow.jsonl",
+      "analysis/parity/p89_port_traces/p89.port.p49_boot_title.jsonl"
+    ],
+    "diffs_run": true,
+    "errors": [],
+    "exact": [
+      {
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 0,
+          "extra_records": 59,
+          "float_fields_compared": 0,
+          "golden_records": 178,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 238,
+          "missing_records": 177,
+          "numeric_fields_compared": 0
+        },
+        "error": null,
+        "golden_id": "p02.full_flow",
+        "kind": "committed",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 59,
+          "header_mismatch": 2,
+          "missing_record": 177
+        },
+        "pass": false,
+        "port_trace": "analysis/parity/p89_port_traces/p89.port.p02_full_flow.jsonl",
+        "profile": "exact",
+        "returncode": 1
+      },
+      {
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 0,
+          "extra_records": 59,
+          "float_fields_compared": 0,
+          "golden_records": 32,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 92,
+          "missing_records": 31,
+          "numeric_fields_compared": 0
+        },
+        "error": null,
+        "golden_id": "p49.boot_title",
+        "kind": "committed",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 59,
+          "header_mismatch": 2,
+          "missing_record": 31
+        },
+        "pass": false,
+        "port_trace": "analysis/parity/p89_port_traces/p89.port.p02_full_flow.jsonl",
+        "profile": "exact",
+        "returncode": 1
+      },
+      {
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 0,
+          "extra_records": 59,
+          "float_fields_compared": 0,
+          "golden_records": 106,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 166,
+          "missing_records": 105,
+          "numeric_fields_compared": 0
+        },
+        "error": null,
+        "golden_id": "p49.late_flow",
+        "kind": "committed",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 59,
+          "header_mismatch": 2,
+          "missing_record": 105
+        },
+        "pass": false,
+        "port_trace": "analysis/parity/p89_port_traces/p89.port.p02_full_flow.jsonl",
+        "profile": "exact",
+        "returncode": 1
+      },
+      {
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 0,
+          "extra_records": 59,
+          "float_fields_compared": 0,
+          "golden_records": 178,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 238,
+          "missing_records": 177,
+          "numeric_fields_compared": 0
+        },
+        "error": null,
+        "golden_id": "p02.full_flow",
+        "kind": "committed",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 59,
+          "header_mismatch": 2,
+          "missing_record": 177
+        },
+        "pass": false,
+        "port_trace": "analysis/parity/p89_port_traces/p89.port.p49_boot_title.jsonl",
+        "profile": "exact",
+        "returncode": 1
+      },
+      {
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 1,
+          "extra_records": 58,
+          "float_fields_compared": 0,
+          "golden_records": 32,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 193,
+          "missing_records": 30,
+          "numeric_fields_compared": 0
+        },
+        "error": null,
+        "golden_id": "p49.boot_title",
+        "kind": "committed",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 58,
+          "field_extra": 92,
+          "field_missing": 10,
+          "header_mismatch": 2,
+          "missing_record": 30,
+          "value_mismatch": 1
+        },
+        "pass": false,
+        "port_trace": "analysis/parity/p89_port_traces/p89.port.p49_boot_title.jsonl",
+        "profile": "exact",
+        "returncode": 1
+      },
+      {
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 0,
+          "extra_records": 59,
+          "float_fields_compared": 0,
+          "golden_records": 106,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 166,
+          "missing_records": 105,
+          "numeric_fields_compared": 0
+        },
+        "error": null,
+        "golden_id": "p49.late_flow",
+        "kind": "committed",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 59,
+          "header_mismatch": 2,
+          "missing_record": 105
+        },
+        "pass": false,
+        "port_trace": "analysis/parity/p89_port_traces/p89.port.p49_boot_title.jsonl",
+        "profile": "exact",
+        "returncode": 1
+      },
+      {
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 0,
+          "extra_records": 59,
+          "float_fields_compared": 0,
+          "golden_records": 178,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 238,
+          "missing_records": 177,
+          "numeric_fields_compared": 0
+        },
+        "error": null,
+        "golden_id": "p02.full_flow",
+        "kind": "fresh",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 59,
+          "header_mismatch": 2,
+          "missing_record": 177
+        },
+        "pass": false,
+        "port_trace": "fresh:analysis/parity/p89_port_replays/p89.port.p02_full_flow.replay.json",
+        "profile": "exact",
+        "returncode": 1
+      },
+      {
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 0,
+          "extra_records": 59,
+          "float_fields_compared": 0,
+          "golden_records": 32,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 92,
+          "missing_records": 31,
+          "numeric_fields_compared": 0
+        },
+        "error": null,
+        "golden_id": "p49.boot_title",
+        "kind": "fresh",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 59,
+          "header_mismatch": 2,
+          "missing_record": 31
+        },
+        "pass": false,
+        "port_trace": "fresh:analysis/parity/p89_port_replays/p89.port.p02_full_flow.replay.json",
+        "profile": "exact",
+        "returncode": 1
+      },
+      {
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 0,
+          "extra_records": 59,
+          "float_fields_compared": 0,
+          "golden_records": 106,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 166,
+          "missing_records": 105,
+          "numeric_fields_compared": 0
+        },
+        "error": null,
+        "golden_id": "p49.late_flow",
+        "kind": "fresh",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 59,
+          "header_mismatch": 2,
+          "missing_record": 105
+        },
+        "pass": false,
+        "port_trace": "fresh:analysis/parity/p89_port_replays/p89.port.p02_full_flow.replay.json",
+        "profile": "exact",
+        "returncode": 1
+      },
+      {
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 0,
+          "extra_records": 59,
+          "float_fields_compared": 0,
+          "golden_records": 178,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 238,
+          "missing_records": 177,
+          "numeric_fields_compared": 0
+        },
+        "error": null,
+        "golden_id": "p02.full_flow",
+        "kind": "fresh",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 59,
+          "header_mismatch": 2,
+          "missing_record": 177
+        },
+        "pass": false,
+        "port_trace": "fresh:analysis/parity/p89_port_replays/p89.port.p49_boot_title.replay.json",
+        "profile": "exact",
+        "returncode": 1
+      },
+      {
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 1,
+          "extra_records": 58,
+          "float_fields_compared": 0,
+          "golden_records": 32,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 193,
+          "missing_records": 30,
+          "numeric_fields_compared": 0
+        },
+        "error": null,
+        "golden_id": "p49.boot_title",
+        "kind": "fresh",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 58,
+          "field_extra": 92,
+          "field_missing": 10,
+          "header_mismatch": 2,
+          "missing_record": 30,
+          "value_mismatch": 1
+        },
+        "pass": false,
+        "port_trace": "fresh:analysis/parity/p89_port_replays/p89.port.p49_boot_title.replay.json",
+        "profile": "exact",
+        "returncode": 1
+      },
+      {
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 0,
+          "extra_records": 59,
+          "float_fields_compared": 0,
+          "golden_records": 106,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 166,
+          "missing_records": 105,
+          "numeric_fields_compared": 0
+        },
+        "error": null,
+        "golden_id": "p49.late_flow",
+        "kind": "fresh",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 59,
+          "header_mismatch": 2,
+          "missing_record": 105
+        },
+        "pass": false,
+        "port_trace": "fresh:analysis/parity/p89_port_replays/p89.port.p49_boot_title.replay.json",
+        "profile": "exact",
+        "returncode": 1
+      }
+    ],
+    "missing_port_screens": [
+      "bar_round",
+      "cutscene",
+      "load",
+      "menu",
+      "pause",
+      "result",
+      "search",
+      "settings"
+    ],
+    "original_records": {
+      "p02.full_flow": {
+        "event_records": 105,
+        "header_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+        "header_schema": "dg-parity-trace-v1",
+        "header_screens": [
+          "boot",
+          "title",
+          "menu",
+          "bar_round",
+          "search",
+          "result",
+          "load",
+          "settings",
+          "pause",
+          "cutscene"
+        ],
+        "header_source": "original",
+        "input_keys": [
+          "ENTER",
+          "ENTER",
+          "W",
+          "W",
+          "W",
+          "W",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "SPACE",
+          "ESC",
+          "ESC",
+          "ESC",
+          "W",
+          "ESC",
+          "W",
+          "W",
+          "E"
+        ],
+        "records": 178,
+        "screenshot_records": 32,
+        "state_screens": [
+          "boot",
+          "title",
+          "settings",
+          "menu",
+          "cutscene",
+          "bar_round",
+          "result",
+          "pause",
+          "settings",
+          "pause",
+          "title",
+          "load",
+          "bar_round",
+          "menu",
+          "search"
+        ],
+        "type_counts": {
+          "event": 105,
+          "header": 1,
+          "input": 24,
+          "screenshot": 32,
+          "state": 15,
+          "summary": 1
+        }
+      },
+      "p49.boot_title": {
+        "event_records": 9,
+        "header_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+        "header_schema": "dg-parity-trace-v1",
+        "header_screens": [
+          "boot",
+          "title",
+          "menu",
+          "settings",
+          "cutscene"
+        ],
+        "header_source": "original",
+        "input_keys": [
+          "ENTER",
+          "SPACE"
+        ],
+        "records": 32,
+        "screenshot_records": 13,
+        "state_screens": [
+          "boot",
+          "title",
+          "settings",
+          "title",
+          "menu",
+          "cutscene"
+        ],
+        "type_counts": {
+          "event": 9,
+          "header": 1,
+          "input": 2,
+          "screenshot": 13,
+          "state": 6,
+          "summary": 1
+        }
+      },
+      "p49.late_flow": {
+        "event_records": 65,
+        "header_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+        "header_schema": "dg-parity-trace-v1",
+        "header_screens": [
+          "title",
+          "menu",
+          "bar_round",
+          "search",
+          "result",
+          "settings",
+          "pause",
+          "cutscene"
+        ],
+        "header_source": "original",
+        "input_keys": [
+          "ENTER",
+          "E",
+          "W",
+          "W",
+          "W",
+          "E",
+          "ESC",
+          "ESC"
+        ],
+        "records": 106,
+        "screenshot_records": 21,
+        "state_screens": [
+          "title",
+          "bar_round",
+          "search",
+          "bar_round",
+          "cutscene",
+          "bar_round",
+          "result",
+          "pause",
+          "settings",
+          "menu"
+        ],
+        "type_counts": {
+          "event": 65,
+          "header": 1,
+          "input": 8,
+          "screenshot": 21,
+          "state": 10,
+          "summary": 1
+        }
+      }
+    },
+    "original_screenshot_records": 66,
+    "originals_screens_union": [
+      "bar_round",
+      "boot",
+      "cutscene",
+      "load",
+      "menu",
+      "pause",
+      "result",
+      "search",
+      "settings",
+      "title"
+    ],
+    "port_screens_union": [
+      "boot",
+      "gameplay",
+      "title"
+    ],
+    "port_screenshot_records": 0,
+    "port_trace_stats": [
+      {
+        "bytes": 8469,
+        "event_records": 49,
+        "header_exe_sha256": null,
+        "header_schema": "dg-parity-trace-v1",
+        "header_screens": [
+          "boot",
+          "title",
+          "gameplay"
+        ],
+        "header_source": "port",
+        "input_keys": [
+          "ENTER",
+          "ENTER"
+        ],
+        "kind": "committed",
+        "label": "analysis/parity/p89_port_traces/p89.port.p02_full_flow.jsonl",
+        "records": 60,
+        "screenshot_records": 0,
+        "sha256": "98948815db35c5d7f240412667225a3fc6bdead50dcc44bd0fca288695054659",
+        "state_screens": [
+          "boot",
+          "boot",
+          "boot",
+          "boot",
+          "title",
+          "gameplay"
+        ],
+        "type_counts": {
+          "event": 49,
+          "header": 1,
+          "input": 2,
+          "score": 1,
+          "state": 6,
+          "summary": 1
+        }
+      },
+      {
+        "bytes": 8388,
+        "event_records": 49,
+        "header_exe_sha256": null,
+        "header_schema": "dg-parity-trace-v1",
+        "header_screens": [
+          "boot",
+          "title",
+          "gameplay"
+        ],
+        "header_source": "port",
+        "input_keys": [
+          "ENTER",
+          "SPACE"
+        ],
+        "kind": "committed",
+        "label": "analysis/parity/p89_port_traces/p89.port.p49_boot_title.jsonl",
+        "records": 60,
+        "screenshot_records": 0,
+        "sha256": "ba36a83fbfe8050ade8864b30d51ecac4d06a736e1bdd7c9d8a31752bf025e54",
+        "state_screens": [
+          "boot",
+          "boot",
+          "boot",
+          "boot",
+          "title",
+          "gameplay"
+        ],
+        "type_counts": {
+          "event": 49,
+          "header": 1,
+          "input": 2,
+          "score": 1,
+          "state": 6,
+          "summary": 1
+        }
+      },
+      {
+        "bytes": 8469,
+        "event_records": 49,
+        "header_exe_sha256": null,
+        "header_schema": "dg-parity-trace-v1",
+        "header_screens": [
+          "boot",
+          "title",
+          "gameplay"
+        ],
+        "header_source": "port",
+        "input_keys": [
+          "ENTER",
+          "ENTER"
+        ],
+        "kind": "fresh",
+        "label": "fresh:analysis/parity/p89_port_replays/p89.port.p02_full_flow.replay.json",
+        "records": 60,
+        "screenshot_records": 0,
+        "sha256": "98948815db35c5d7f240412667225a3fc6bdead50dcc44bd0fca288695054659",
+        "state_screens": [
+          "boot",
+          "boot",
+          "boot",
+          "boot",
+          "title",
+          "gameplay"
+        ],
+        "type_counts": {
+          "event": 49,
+          "header": 1,
+          "input": 2,
+          "score": 1,
+          "state": 6,
+          "summary": 1
+        }
+      },
+      {
+        "bytes": 8388,
+        "event_records": 49,
+        "header_exe_sha256": null,
+        "header_schema": "dg-parity-trace-v1",
+        "header_screens": [
+          "boot",
+          "title",
+          "gameplay"
+        ],
+        "header_source": "port",
+        "input_keys": [
+          "ENTER",
+          "SPACE"
+        ],
+        "kind": "fresh",
+        "label": "fresh:analysis/parity/p89_port_replays/p89.port.p49_boot_title.replay.json",
+        "records": 60,
+        "screenshot_records": 0,
+        "sha256": "ba36a83fbfe8050ade8864b30d51ecac4d06a736e1bdd7c9d8a31752bf025e54",
+        "state_screens": [
+          "boot",
+          "boot",
+          "boot",
+          "boot",
+          "title",
+          "gameplay"
+        ],
+        "type_counts": {
+          "event": 49,
+          "header": 1,
+          "input": 2,
+          "score": 1,
+          "state": 6,
+          "summary": 1
+        }
+      }
+    ],
+    "reexecuted_fresh_traces": [
+      "fresh:analysis/parity/p89_port_replays/p89.port.p02_full_flow.replay.json",
+      "fresh:analysis/parity/p89_port_replays/p89.port.p49_boot_title.replay.json"
+    ],
+    "runtime": [
+      {
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 0,
+          "extra_records": 59,
+          "float_fields_compared": 0,
+          "golden_records": 178,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 238,
+          "missing_records": 177,
+          "numeric_fields_compared": 0
+        },
+        "error": null,
+        "golden_id": "p02.full_flow",
+        "kind": "committed",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 59,
+          "header_mismatch": 2,
+          "missing_record": 177
+        },
+        "pass": false,
+        "port_trace": "analysis/parity/p89_port_traces/p89.port.p02_full_flow.jsonl",
+        "profile": "runtime",
+        "returncode": 1
+      },
+      {
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 0,
+          "extra_records": 59,
+          "float_fields_compared": 0,
+          "golden_records": 32,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 92,
+          "missing_records": 31,
+          "numeric_fields_compared": 0
+        },
+        "error": null,
+        "golden_id": "p49.boot_title",
+        "kind": "committed",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 59,
+          "header_mismatch": 2,
+          "missing_record": 31
+        },
+        "pass": false,
+        "port_trace": "analysis/parity/p89_port_traces/p89.port.p02_full_flow.jsonl",
+        "profile": "runtime",
+        "returncode": 1
+      },
+      {
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 0,
+          "extra_records": 59,
+          "float_fields_compared": 0,
+          "golden_records": 106,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 166,
+          "missing_records": 105,
+          "numeric_fields_compared": 0
+        },
+        "error": null,
+        "golden_id": "p49.late_flow",
+        "kind": "committed",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 59,
+          "header_mismatch": 2,
+          "missing_record": 105
+        },
+        "pass": false,
+        "port_trace": "analysis/parity/p89_port_traces/p89.port.p02_full_flow.jsonl",
+        "profile": "runtime",
+        "returncode": 1
+      },
+      {
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 0,
+          "extra_records": 59,
+          "float_fields_compared": 0,
+          "golden_records": 178,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 238,
+          "missing_records": 177,
+          "numeric_fields_compared": 0
+        },
+        "error": null,
+        "golden_id": "p02.full_flow",
+        "kind": "committed",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 59,
+          "header_mismatch": 2,
+          "missing_record": 177
+        },
+        "pass": false,
+        "port_trace": "analysis/parity/p89_port_traces/p89.port.p49_boot_title.jsonl",
+        "profile": "runtime",
+        "returncode": 1
+      },
+      {
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 1,
+          "extra_records": 58,
+          "float_fields_compared": 0,
+          "golden_records": 32,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 193,
+          "missing_records": 30,
+          "numeric_fields_compared": 0
+        },
+        "error": null,
+        "golden_id": "p49.boot_title",
+        "kind": "committed",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 58,
+          "field_extra": 92,
+          "field_missing": 10,
+          "header_mismatch": 2,
+          "missing_record": 30,
+          "value_mismatch": 1
+        },
+        "pass": false,
+        "port_trace": "analysis/parity/p89_port_traces/p89.port.p49_boot_title.jsonl",
+        "profile": "runtime",
+        "returncode": 1
+      },
+      {
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 0,
+          "extra_records": 59,
+          "float_fields_compared": 0,
+          "golden_records": 106,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 166,
+          "missing_records": 105,
+          "numeric_fields_compared": 0
+        },
+        "error": null,
+        "golden_id": "p49.late_flow",
+        "kind": "committed",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 59,
+          "header_mismatch": 2,
+          "missing_record": 105
+        },
+        "pass": false,
+        "port_trace": "analysis/parity/p89_port_traces/p89.port.p49_boot_title.jsonl",
+        "profile": "runtime",
+        "returncode": 1
+      },
+      {
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 0,
+          "extra_records": 59,
+          "float_fields_compared": 0,
+          "golden_records": 178,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 238,
+          "missing_records": 177,
+          "numeric_fields_compared": 0
+        },
+        "error": null,
+        "golden_id": "p02.full_flow",
+        "kind": "fresh",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 59,
+          "header_mismatch": 2,
+          "missing_record": 177
+        },
+        "pass": false,
+        "port_trace": "fresh:analysis/parity/p89_port_replays/p89.port.p02_full_flow.replay.json",
+        "profile": "runtime",
+        "returncode": 1
+      },
+      {
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 0,
+          "extra_records": 59,
+          "float_fields_compared": 0,
+          "golden_records": 32,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 92,
+          "missing_records": 31,
+          "numeric_fields_compared": 0
+        },
+        "error": null,
+        "golden_id": "p49.boot_title",
+        "kind": "fresh",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 59,
+          "header_mismatch": 2,
+          "missing_record": 31
+        },
+        "pass": false,
+        "port_trace": "fresh:analysis/parity/p89_port_replays/p89.port.p02_full_flow.replay.json",
+        "profile": "runtime",
+        "returncode": 1
+      },
+      {
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 0,
+          "extra_records": 59,
+          "float_fields_compared": 0,
+          "golden_records": 106,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 166,
+          "missing_records": 105,
+          "numeric_fields_compared": 0
+        },
+        "error": null,
+        "golden_id": "p49.late_flow",
+        "kind": "fresh",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 59,
+          "header_mismatch": 2,
+          "missing_record": 105
+        },
+        "pass": false,
+        "port_trace": "fresh:analysis/parity/p89_port_replays/p89.port.p02_full_flow.replay.json",
+        "profile": "runtime",
+        "returncode": 1
+      },
+      {
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 0,
+          "extra_records": 59,
+          "float_fields_compared": 0,
+          "golden_records": 178,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 238,
+          "missing_records": 177,
+          "numeric_fields_compared": 0
+        },
+        "error": null,
+        "golden_id": "p02.full_flow",
+        "kind": "fresh",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 59,
+          "header_mismatch": 2,
+          "missing_record": 177
+        },
+        "pass": false,
+        "port_trace": "fresh:analysis/parity/p89_port_replays/p89.port.p49_boot_title.replay.json",
+        "profile": "runtime",
+        "returncode": 1
+      },
+      {
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 1,
+          "extra_records": 58,
+          "float_fields_compared": 0,
+          "golden_records": 32,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 193,
+          "missing_records": 30,
+          "numeric_fields_compared": 0
+        },
+        "error": null,
+        "golden_id": "p49.boot_title",
+        "kind": "fresh",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 58,
+          "field_extra": 92,
+          "field_missing": 10,
+          "header_mismatch": 2,
+          "missing_record": 30,
+          "value_mismatch": 1
+        },
+        "pass": false,
+        "port_trace": "fresh:analysis/parity/p89_port_replays/p89.port.p49_boot_title.replay.json",
+        "profile": "runtime",
+        "returncode": 1
+      },
+      {
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 0,
+          "extra_records": 59,
+          "float_fields_compared": 0,
+          "golden_records": 106,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 166,
+          "missing_records": 105,
+          "numeric_fields_compared": 0
+        },
+        "error": null,
+        "golden_id": "p49.late_flow",
+        "kind": "fresh",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 59,
+          "header_mismatch": 2,
+          "missing_record": 105
+        },
+        "pass": false,
+        "port_trace": "fresh:analysis/parity/p89_port_replays/p89.port.p49_boot_title.replay.json",
+        "profile": "runtime",
+        "returncode": 1
+      }
+    ],
+    "semantic_pairs": [
+      {
+        "golden_id": "p02.full_flow",
+        "input_key_sequence_equal": false,
+        "kind": "committed",
+        "missing_original_screens": [
+          "bar_round",
+          "cutscene",
+          "load",
+          "menu",
+          "pause",
+          "result",
+          "search",
+          "settings"
+        ],
+        "original_input_keys": [
+          "ENTER",
+          "ENTER",
+          "W",
+          "W",
+          "W",
+          "W",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "SPACE",
+          "ESC",
+          "ESC",
+          "ESC",
+          "W",
+          "ESC",
+          "W",
+          "W",
+          "E"
+        ],
+        "original_manifest_screens": [
+          "bar_round",
+          "boot",
+          "cutscene",
+          "load",
+          "menu",
+          "pause",
+          "result",
+          "search",
+          "settings",
+          "title"
+        ],
+        "original_screenshot_records": 32,
+        "original_state_screens": [
+          "boot",
+          "title",
+          "settings",
+          "menu",
+          "cutscene",
+          "bar_round",
+          "result",
+          "pause",
+          "settings",
+          "pause",
+          "title",
+          "load",
+          "bar_round",
+          "menu",
+          "search"
+        ],
+        "port_input_keys": [
+          "ENTER",
+          "ENTER"
+        ],
+        "port_observed_screens": [
+          "boot",
+          "gameplay",
+          "title"
+        ],
+        "port_screenshot_records": 0,
+        "port_state_screens": [
+          "boot",
+          "boot",
+          "boot",
+          "boot",
+          "title",
+          "gameplay"
+        ],
+        "port_trace": "analysis/parity/p89_port_traces/p89.port.p02_full_flow.jsonl",
+        "screens_covered": false,
+        "screenshot_count_equal": false,
+        "semantic_match": false,
+        "state_screen_sequence_equal": false
+      },
+      {
+        "golden_id": "p49.boot_title",
+        "input_key_sequence_equal": false,
+        "kind": "committed",
+        "missing_original_screens": [
+          "cutscene",
+          "menu",
+          "settings"
+        ],
+        "original_input_keys": [
+          "ENTER",
+          "SPACE"
+        ],
+        "original_manifest_screens": [
+          "boot",
+          "cutscene",
+          "menu",
+          "settings",
+          "title"
+        ],
+        "original_screenshot_records": 13,
+        "original_state_screens": [
+          "boot",
+          "title",
+          "settings",
+          "title",
+          "menu",
+          "cutscene"
+        ],
+        "port_input_keys": [
+          "ENTER",
+          "ENTER"
+        ],
+        "port_observed_screens": [
+          "boot",
+          "gameplay",
+          "title"
+        ],
+        "port_screenshot_records": 0,
+        "port_state_screens": [
+          "boot",
+          "boot",
+          "boot",
+          "boot",
+          "title",
+          "gameplay"
+        ],
+        "port_trace": "analysis/parity/p89_port_traces/p89.port.p02_full_flow.jsonl",
+        "screens_covered": false,
+        "screenshot_count_equal": false,
+        "semantic_match": false,
+        "state_screen_sequence_equal": false
+      },
+      {
+        "golden_id": "p49.late_flow",
+        "input_key_sequence_equal": false,
+        "kind": "committed",
+        "missing_original_screens": [
+          "bar_round",
+          "cutscene",
+          "menu",
+          "pause",
+          "result",
+          "search",
+          "settings"
+        ],
+        "original_input_keys": [
+          "ENTER",
+          "E",
+          "W",
+          "W",
+          "W",
+          "E",
+          "ESC",
+          "ESC"
+        ],
+        "original_manifest_screens": [
+          "bar_round",
+          "cutscene",
+          "menu",
+          "pause",
+          "result",
+          "search",
+          "settings",
+          "title"
+        ],
+        "original_screenshot_records": 21,
+        "original_state_screens": [
+          "title",
+          "bar_round",
+          "search",
+          "bar_round",
+          "cutscene",
+          "bar_round",
+          "result",
+          "pause",
+          "settings",
+          "menu"
+        ],
+        "port_input_keys": [
+          "ENTER",
+          "ENTER"
+        ],
+        "port_observed_screens": [
+          "boot",
+          "gameplay",
+          "title"
+        ],
+        "port_screenshot_records": 0,
+        "port_state_screens": [
+          "boot",
+          "boot",
+          "boot",
+          "boot",
+          "title",
+          "gameplay"
+        ],
+        "port_trace": "analysis/parity/p89_port_traces/p89.port.p02_full_flow.jsonl",
+        "screens_covered": false,
+        "screenshot_count_equal": false,
+        "semantic_match": false,
+        "state_screen_sequence_equal": false
+      },
+      {
+        "golden_id": "p02.full_flow",
+        "input_key_sequence_equal": false,
+        "kind": "committed",
+        "missing_original_screens": [
+          "bar_round",
+          "cutscene",
+          "load",
+          "menu",
+          "pause",
+          "result",
+          "search",
+          "settings"
+        ],
+        "original_input_keys": [
+          "ENTER",
+          "ENTER",
+          "W",
+          "W",
+          "W",
+          "W",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "SPACE",
+          "ESC",
+          "ESC",
+          "ESC",
+          "W",
+          "ESC",
+          "W",
+          "W",
+          "E"
+        ],
+        "original_manifest_screens": [
+          "bar_round",
+          "boot",
+          "cutscene",
+          "load",
+          "menu",
+          "pause",
+          "result",
+          "search",
+          "settings",
+          "title"
+        ],
+        "original_screenshot_records": 32,
+        "original_state_screens": [
+          "boot",
+          "title",
+          "settings",
+          "menu",
+          "cutscene",
+          "bar_round",
+          "result",
+          "pause",
+          "settings",
+          "pause",
+          "title",
+          "load",
+          "bar_round",
+          "menu",
+          "search"
+        ],
+        "port_input_keys": [
+          "ENTER",
+          "SPACE"
+        ],
+        "port_observed_screens": [
+          "boot",
+          "gameplay",
+          "title"
+        ],
+        "port_screenshot_records": 0,
+        "port_state_screens": [
+          "boot",
+          "boot",
+          "boot",
+          "boot",
+          "title",
+          "gameplay"
+        ],
+        "port_trace": "analysis/parity/p89_port_traces/p89.port.p49_boot_title.jsonl",
+        "screens_covered": false,
+        "screenshot_count_equal": false,
+        "semantic_match": false,
+        "state_screen_sequence_equal": false
+      },
+      {
+        "golden_id": "p49.boot_title",
+        "input_key_sequence_equal": true,
+        "kind": "committed",
+        "missing_original_screens": [
+          "cutscene",
+          "menu",
+          "settings"
+        ],
+        "original_input_keys": [
+          "ENTER",
+          "SPACE"
+        ],
+        "original_manifest_screens": [
+          "boot",
+          "cutscene",
+          "menu",
+          "settings",
+          "title"
+        ],
+        "original_screenshot_records": 13,
+        "original_state_screens": [
+          "boot",
+          "title",
+          "settings",
+          "title",
+          "menu",
+          "cutscene"
+        ],
+        "port_input_keys": [
+          "ENTER",
+          "SPACE"
+        ],
+        "port_observed_screens": [
+          "boot",
+          "gameplay",
+          "title"
+        ],
+        "port_screenshot_records": 0,
+        "port_state_screens": [
+          "boot",
+          "boot",
+          "boot",
+          "boot",
+          "title",
+          "gameplay"
+        ],
+        "port_trace": "analysis/parity/p89_port_traces/p89.port.p49_boot_title.jsonl",
+        "screens_covered": false,
+        "screenshot_count_equal": false,
+        "semantic_match": false,
+        "state_screen_sequence_equal": false
+      },
+      {
+        "golden_id": "p49.late_flow",
+        "input_key_sequence_equal": false,
+        "kind": "committed",
+        "missing_original_screens": [
+          "bar_round",
+          "cutscene",
+          "menu",
+          "pause",
+          "result",
+          "search",
+          "settings"
+        ],
+        "original_input_keys": [
+          "ENTER",
+          "E",
+          "W",
+          "W",
+          "W",
+          "E",
+          "ESC",
+          "ESC"
+        ],
+        "original_manifest_screens": [
+          "bar_round",
+          "cutscene",
+          "menu",
+          "pause",
+          "result",
+          "search",
+          "settings",
+          "title"
+        ],
+        "original_screenshot_records": 21,
+        "original_state_screens": [
+          "title",
+          "bar_round",
+          "search",
+          "bar_round",
+          "cutscene",
+          "bar_round",
+          "result",
+          "pause",
+          "settings",
+          "menu"
+        ],
+        "port_input_keys": [
+          "ENTER",
+          "SPACE"
+        ],
+        "port_observed_screens": [
+          "boot",
+          "gameplay",
+          "title"
+        ],
+        "port_screenshot_records": 0,
+        "port_state_screens": [
+          "boot",
+          "boot",
+          "boot",
+          "boot",
+          "title",
+          "gameplay"
+        ],
+        "port_trace": "analysis/parity/p89_port_traces/p89.port.p49_boot_title.jsonl",
+        "screens_covered": false,
+        "screenshot_count_equal": false,
+        "semantic_match": false,
+        "state_screen_sequence_equal": false
+      },
+      {
+        "golden_id": "p02.full_flow",
+        "input_key_sequence_equal": false,
+        "kind": "fresh",
+        "missing_original_screens": [
+          "bar_round",
+          "cutscene",
+          "load",
+          "menu",
+          "pause",
+          "result",
+          "search",
+          "settings"
+        ],
+        "original_input_keys": [
+          "ENTER",
+          "ENTER",
+          "W",
+          "W",
+          "W",
+          "W",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "SPACE",
+          "ESC",
+          "ESC",
+          "ESC",
+          "W",
+          "ESC",
+          "W",
+          "W",
+          "E"
+        ],
+        "original_manifest_screens": [
+          "bar_round",
+          "boot",
+          "cutscene",
+          "load",
+          "menu",
+          "pause",
+          "result",
+          "search",
+          "settings",
+          "title"
+        ],
+        "original_screenshot_records": 32,
+        "original_state_screens": [
+          "boot",
+          "title",
+          "settings",
+          "menu",
+          "cutscene",
+          "bar_round",
+          "result",
+          "pause",
+          "settings",
+          "pause",
+          "title",
+          "load",
+          "bar_round",
+          "menu",
+          "search"
+        ],
+        "port_input_keys": [
+          "ENTER",
+          "ENTER"
+        ],
+        "port_observed_screens": [
+          "boot",
+          "gameplay",
+          "title"
+        ],
+        "port_screenshot_records": 0,
+        "port_state_screens": [
+          "boot",
+          "boot",
+          "boot",
+          "boot",
+          "title",
+          "gameplay"
+        ],
+        "port_trace": "fresh:analysis/parity/p89_port_replays/p89.port.p02_full_flow.replay.json",
+        "screens_covered": false,
+        "screenshot_count_equal": false,
+        "semantic_match": false,
+        "state_screen_sequence_equal": false
+      },
+      {
+        "golden_id": "p49.boot_title",
+        "input_key_sequence_equal": false,
+        "kind": "fresh",
+        "missing_original_screens": [
+          "cutscene",
+          "menu",
+          "settings"
+        ],
+        "original_input_keys": [
+          "ENTER",
+          "SPACE"
+        ],
+        "original_manifest_screens": [
+          "boot",
+          "cutscene",
+          "menu",
+          "settings",
+          "title"
+        ],
+        "original_screenshot_records": 13,
+        "original_state_screens": [
+          "boot",
+          "title",
+          "settings",
+          "title",
+          "menu",
+          "cutscene"
+        ],
+        "port_input_keys": [
+          "ENTER",
+          "ENTER"
+        ],
+        "port_observed_screens": [
+          "boot",
+          "gameplay",
+          "title"
+        ],
+        "port_screenshot_records": 0,
+        "port_state_screens": [
+          "boot",
+          "boot",
+          "boot",
+          "boot",
+          "title",
+          "gameplay"
+        ],
+        "port_trace": "fresh:analysis/parity/p89_port_replays/p89.port.p02_full_flow.replay.json",
+        "screens_covered": false,
+        "screenshot_count_equal": false,
+        "semantic_match": false,
+        "state_screen_sequence_equal": false
+      },
+      {
+        "golden_id": "p49.late_flow",
+        "input_key_sequence_equal": false,
+        "kind": "fresh",
+        "missing_original_screens": [
+          "bar_round",
+          "cutscene",
+          "menu",
+          "pause",
+          "result",
+          "search",
+          "settings"
+        ],
+        "original_input_keys": [
+          "ENTER",
+          "E",
+          "W",
+          "W",
+          "W",
+          "E",
+          "ESC",
+          "ESC"
+        ],
+        "original_manifest_screens": [
+          "bar_round",
+          "cutscene",
+          "menu",
+          "pause",
+          "result",
+          "search",
+          "settings",
+          "title"
+        ],
+        "original_screenshot_records": 21,
+        "original_state_screens": [
+          "title",
+          "bar_round",
+          "search",
+          "bar_round",
+          "cutscene",
+          "bar_round",
+          "result",
+          "pause",
+          "settings",
+          "menu"
+        ],
+        "port_input_keys": [
+          "ENTER",
+          "ENTER"
+        ],
+        "port_observed_screens": [
+          "boot",
+          "gameplay",
+          "title"
+        ],
+        "port_screenshot_records": 0,
+        "port_state_screens": [
+          "boot",
+          "boot",
+          "boot",
+          "boot",
+          "title",
+          "gameplay"
+        ],
+        "port_trace": "fresh:analysis/parity/p89_port_replays/p89.port.p02_full_flow.replay.json",
+        "screens_covered": false,
+        "screenshot_count_equal": false,
+        "semantic_match": false,
+        "state_screen_sequence_equal": false
+      },
+      {
+        "golden_id": "p02.full_flow",
+        "input_key_sequence_equal": false,
+        "kind": "fresh",
+        "missing_original_screens": [
+          "bar_round",
+          "cutscene",
+          "load",
+          "menu",
+          "pause",
+          "result",
+          "search",
+          "settings"
+        ],
+        "original_input_keys": [
+          "ENTER",
+          "ENTER",
+          "W",
+          "W",
+          "W",
+          "W",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "SPACE",
+          "ESC",
+          "ESC",
+          "ESC",
+          "W",
+          "ESC",
+          "W",
+          "W",
+          "E"
+        ],
+        "original_manifest_screens": [
+          "bar_round",
+          "boot",
+          "cutscene",
+          "load",
+          "menu",
+          "pause",
+          "result",
+          "search",
+          "settings",
+          "title"
+        ],
+        "original_screenshot_records": 32,
+        "original_state_screens": [
+          "boot",
+          "title",
+          "settings",
+          "menu",
+          "cutscene",
+          "bar_round",
+          "result",
+          "pause",
+          "settings",
+          "pause",
+          "title",
+          "load",
+          "bar_round",
+          "menu",
+          "search"
+        ],
+        "port_input_keys": [
+          "ENTER",
+          "SPACE"
+        ],
+        "port_observed_screens": [
+          "boot",
+          "gameplay",
+          "title"
+        ],
+        "port_screenshot_records": 0,
+        "port_state_screens": [
+          "boot",
+          "boot",
+          "boot",
+          "boot",
+          "title",
+          "gameplay"
+        ],
+        "port_trace": "fresh:analysis/parity/p89_port_replays/p89.port.p49_boot_title.replay.json",
+        "screens_covered": false,
+        "screenshot_count_equal": false,
+        "semantic_match": false,
+        "state_screen_sequence_equal": false
+      },
+      {
+        "golden_id": "p49.boot_title",
+        "input_key_sequence_equal": true,
+        "kind": "fresh",
+        "missing_original_screens": [
+          "cutscene",
+          "menu",
+          "settings"
+        ],
+        "original_input_keys": [
+          "ENTER",
+          "SPACE"
+        ],
+        "original_manifest_screens": [
+          "boot",
+          "cutscene",
+          "menu",
+          "settings",
+          "title"
+        ],
+        "original_screenshot_records": 13,
+        "original_state_screens": [
+          "boot",
+          "title",
+          "settings",
+          "title",
+          "menu",
+          "cutscene"
+        ],
+        "port_input_keys": [
+          "ENTER",
+          "SPACE"
+        ],
+        "port_observed_screens": [
+          "boot",
+          "gameplay",
+          "title"
+        ],
+        "port_screenshot_records": 0,
+        "port_state_screens": [
+          "boot",
+          "boot",
+          "boot",
+          "boot",
+          "title",
+          "gameplay"
+        ],
+        "port_trace": "fresh:analysis/parity/p89_port_replays/p89.port.p49_boot_title.replay.json",
+        "screens_covered": false,
+        "screenshot_count_equal": false,
+        "semantic_match": false,
+        "state_screen_sequence_equal": false
+      },
+      {
+        "golden_id": "p49.late_flow",
+        "input_key_sequence_equal": false,
+        "kind": "fresh",
+        "missing_original_screens": [
+          "bar_round",
+          "cutscene",
+          "menu",
+          "pause",
+          "result",
+          "search",
+          "settings"
+        ],
+        "original_input_keys": [
+          "ENTER",
+          "E",
+          "W",
+          "W",
+          "W",
+          "E",
+          "ESC",
+          "ESC"
+        ],
+        "original_manifest_screens": [
+          "bar_round",
+          "cutscene",
+          "menu",
+          "pause",
+          "result",
+          "search",
+          "settings",
+          "title"
+        ],
+        "original_screenshot_records": 21,
+        "original_state_screens": [
+          "title",
+          "bar_round",
+          "search",
+          "bar_round",
+          "cutscene",
+          "bar_round",
+          "result",
+          "pause",
+          "settings",
+          "menu"
+        ],
+        "port_input_keys": [
+          "ENTER",
+          "SPACE"
+        ],
+        "port_observed_screens": [
+          "boot",
+          "gameplay",
+          "title"
+        ],
+        "port_screenshot_records": 0,
+        "port_state_screens": [
+          "boot",
+          "boot",
+          "boot",
+          "boot",
+          "title",
+          "gameplay"
+        ],
+        "port_trace": "fresh:analysis/parity/p89_port_replays/p89.port.p49_boot_title.replay.json",
+        "screens_covered": false,
+        "screenshot_count_equal": false,
+        "semantic_match": false,
+        "state_screen_sequence_equal": false
+      }
+    ]
+  },
+  "docs": {
+    "files_scanned": [
+      "docs/RELEASE_GAPS.md",
+      "docs/parity.md",
+      "docs/ps4/release_signoff.md",
+      "reports/tasks/p85.md",
+      "reports/tasks/p89.md"
+    ],
+    "missing_files": [
+      "reports/tasks/p95.md"
+    ],
+    "possible_parity_pass_claims": [
+      {
+        "file": "docs/parity.md",
+        "line": 143,
+        "text": "`0` pass, `1` parity mismatch, `2` invalid trace or usage error."
+      },
+      {
+        "file": "docs/parity.md",
+        "line": 475,
+        "text": "Exit codes: `0` success/pass, `1` validation or parity failure, `2` usage or"
+      },
+      {
+        "file": "docs/parity.md",
+        "line": 553,
+        "text": "deterministic=True); parity test suite PASS (175 tests, 2 skipped on Windows"
+      },
+      {
+        "file": "reports/tasks/p85.md",
+        "line": 87,
+        "text": "demonstrated. Helper audit (`analysis/release_gate/parity_placeholder_evidence.json`):"
+      },
+      {
+        "file": "reports/tasks/p89.md",
+        "line": 55,
+        "text": "- `tools/parity/import_original_capture.py check` \u2192 `RESULT PASS` for all three, raw-evidence"
+      },
+      {
+        "file": "reports/tasks/p89.md",
+        "line": 143,
+        "text": "`import_original_capture.py check` PASS, `test_import_original_capture` 11 OK, `test_parity` 54 OK"
+      },
+      {
+        "file": "reports/tasks/p89.md",
+        "line": 279,
+        "text": "-> PARITY GATE PASS"
+      },
+      {
+        "file": "reports/tasks/p89.md",
+        "line": 319,
+        "text": "`python tools/parity_audit/p89_port_compare.py ...` until diffs/semantic matches pass."
+      }
+    ],
+    "present_files": [
+      "docs/RELEASE_GAPS.md",
+      "docs/parity.md",
+      "docs/ps4/release_signoff.md",
+      "reports/tasks/p85.md",
+      "reports/tasks/p89.md"
+    ],
+    "strict_original_parity_pass_claims": []
+  },
+  "evidence_bundle": {
+    "available": true,
+    "claim": {
+      "claimed_status": "BLOCKED",
+      "code": "CLAIM_SUPPORTED_TRUTHFUL_BLOCKED",
+      "reason": "parity_original=BLOCKED is truthful: original-vs-port parity is not demonstrated",
+      "supported": true
+    },
+    "component": {
+      "blockers": [
+        "0 original golden traces / 0 real original-vs-port screenshot pairs; only synthetic fixtures pass",
+        "p14 parity tool not merged into candidate tree; original game cache not present on this host"
+      ],
+      "evidence_files": [
+        {
+          "evidence_manifest_sha256_recorded": "5694ad0786955112e5307124fb7086399bec4c2d8bf03a98cfd159087722f637",
+          "evidence_manifest_sources": {
+            "original": 0,
+            "synthetic": 6
+          },
+          "exists": true,
+          "expected_sha256": "026cd13a1ef68f42aa9a48e17009febc47f646cf18ad91e43be87773e6e89d05",
+          "path": "parity_placeholder_evidence.json",
+          "sha256": "026cd13a1ef68f42aa9a48e17009febc47f646cf18ad91e43be87773e6e89d05"
+        }
+      ],
+      "status": "BLOCKED",
+      "summary": "Golden-trace parity vs original NOT demonstrated. Agent-21 audit: p14 parity tool on agent-17/p14@99ff3779 passes 6/6 synthetic gate + 54 tests but original goldens processed = 0 (original:0 synthetic:6); p14 not merged into candidate tree; original game cache absent on this host (no C:\\dgps4-cache); p52 screenshot comparator has synthetic fixtures only (no real original-vs-port frame pairs); p51 trace coverage is 3 synthetic scenarios only."
+    },
+    "components_sha256": "274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937",
+    "evidence_dir": "analysis/release_gate/final",
+    "evidence_errors": [],
+    "evidence_manifest_sha256": "e50cc314f8ab7fc77c87b93b3ae5e8d9602b52469dd997871edddbfaa9784fb2",
+    "stale_evidence": [
+      "parity_placeholder_evidence.json: records original golden count 0 while candidate manifest has 3",
+      "parity_placeholder_evidence.json: evidence text still says 0 original goldens",
+      "components.json parity_original summary still reports 0 original goldens"
+    ]
+  },
+  "frame_pair_evidence": {
+    "found": [],
+    "frame_pairs": 0,
+    "frame_pairs_passed": 0,
+    "verdict_counts": {}
+  },
+  "fresh_replays": {
+    "host_binary": "C:\\dgps4-a34\\work\\build-cand\\bin\\dg_runtime.exe",
+    "requested": true,
+    "results": [
+      {
+        "committed_trace": {
+          "path": "analysis/parity/p89_port_traces/p89.port.p02_full_flow.jsonl",
+          "sha256": "98948815db35c5d7f240412667225a3fc6bdead50dcc44bd0fca288695054659"
+        },
+        "deterministic_against_committed": true,
+        "error": null,
+        "output": {
+          "bytes": 8469,
+          "sha256": "98948815db35c5d7f240412667225a3fc6bdead50dcc44bd0fca288695054659"
+        },
+        "returncode": 0,
+        "spec": "analysis/parity/p89_port_replays/p89.port.p02_full_flow.replay.json",
+        "spec_sha256": "3f8716c5d586f9acd8472f619bc2b8a19228369656be4b54a962da3c871ac168"
+      },
+      {
+        "committed_trace": {
+          "path": "analysis/parity/p89_port_traces/p89.port.p49_boot_title.jsonl",
+          "sha256": "ba36a83fbfe8050ade8864b30d51ecac4d06a736e1bdd7c9d8a31752bf025e54"
+        },
+        "deterministic_against_committed": true,
+        "error": null,
+        "output": {
+          "bytes": 8388,
+          "sha256": "ba36a83fbfe8050ade8864b30d51ecac4d06a736e1bdd7c9d8a31752bf025e54"
+        },
+        "returncode": 0,
+        "spec": "analysis/parity/p89_port_replays/p89.port.p49_boot_title.replay.json",
+        "spec_sha256": "aee61b98da3295e0e4e09d04a8b4f5fcfd2c59841b710fbf5f3e8c1ae3d680da"
+      }
+    ]
+  },
+  "gate": {
+    "available": true,
+    "gate": {
+      "command": "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe C:\\dgps4-a34\\work\\wt-cand\\tools\\parity\\run_parity.py gate --manifest tools/parity/goldens/manifest.json --require-original --report C:\\Users\\RDP\\AppData\\Local\\Temp\\p95-parity-gate-pdv9xs5u\\gate_report.json --host-smoke --host-binary C:\\dgps4-a34\\work\\build-cand\\bin\\dg_runtime.exe",
+      "host_smoke_requested": true,
+      "report": {
+        "coverage": {
+          "bar_round": {
+            "all": [
+              "p02.full_flow",
+              "p49.late_flow",
+              "synthetic.bar_round",
+              "synthetic.result"
+            ],
+            "gate": [
+              "synthetic.bar_round",
+              "synthetic.result"
+            ]
+          },
+          "boot": {
+            "all": [
+              "p02.full_flow",
+              "p49.boot_title",
+              "synthetic.bar_round",
+              "synthetic.boot_title_menu",
+              "synthetic.save_load",
+              "synthetic.search",
+              "synthetic.settings"
+            ],
+            "gate": [
+              "synthetic.bar_round",
+              "synthetic.boot_title_menu",
+              "synthetic.save_load",
+              "synthetic.search",
+              "synthetic.settings"
+            ]
+          },
+          "load": {
+            "all": [
+              "p02.full_flow",
+              "synthetic.save_load"
+            ],
+            "gate": [
+              "synthetic.save_load"
+            ]
+          },
+          "menu": {
+            "all": [
+              "p02.full_flow",
+              "p49.boot_title",
+              "p49.late_flow",
+              "synthetic.bar_round",
+              "synthetic.boot_title_menu",
+              "synthetic.save_load",
+              "synthetic.search",
+              "synthetic.settings"
+            ],
+            "gate": [
+              "synthetic.bar_round",
+              "synthetic.boot_title_menu",
+              "synthetic.save_load",
+              "synthetic.search",
+              "synthetic.settings"
+            ]
+          },
+          "result": {
+            "all": [
+              "p02.full_flow",
+              "p49.late_flow",
+              "synthetic.result"
+            ],
+            "gate": [
+              "synthetic.result"
+            ]
+          },
+          "save": {
+            "all": [
+              "synthetic.save_load"
+            ],
+            "gate": [
+              "synthetic.save_load"
+            ]
+          },
+          "search": {
+            "all": [
+              "p02.full_flow",
+              "p49.late_flow",
+              "synthetic.search"
+            ],
+            "gate": [
+              "synthetic.search"
+            ]
+          },
+          "settings": {
+            "all": [
+              "p02.full_flow",
+              "p49.boot_title",
+              "p49.late_flow",
+              "synthetic.settings"
+            ],
+            "gate": [
+              "synthetic.settings"
+            ]
+          },
+          "title": {
+            "all": [
+              "p02.full_flow",
+              "p49.boot_title",
+              "p49.late_flow",
+              "synthetic.bar_round",
+              "synthetic.boot_title_menu",
+              "synthetic.save_load",
+              "synthetic.search",
+              "synthetic.settings"
+            ],
+            "gate": [
+              "synthetic.bar_round",
+              "synthetic.boot_title_menu",
+              "synthetic.save_load",
+              "synthetic.search",
+              "synthetic.settings"
+            ]
+          }
+        },
+        "coverage_gaps": [],
+        "coverage_ok": true,
+        "entries": [
+          {
+            "diff": null,
+            "error": null,
+            "gate": false,
+            "gate_reason": "reference-only original capture: transcribed from real shipping-build WARP capture evidence (curated screenshots + raw SendInput trace); no port host emitter/replay spec exists yet for this full-playthrough scenario (dg_runtime currently reaches boot/title/gameplay/pause/settings only), so gate=false; counts as source=original corpus coverage and satisfies --require-original",
+            "id": "p02.full_flow",
+            "pass": true,
+            "path": "originals/p02/p02.full_flow.jsonl",
+            "records": 178,
+            "scenario": "p02_full_flow",
+            "sha256": "703e81912ecdd89f0ec3b40d59951b27e9955c4edac665a859d1e91dc40cf1a5",
+            "source": "original",
+            "status": "loaded"
+          },
+          {
+            "diff": null,
+            "error": null,
+            "gate": false,
+            "gate_reason": "reference-only original capture: transcribed from real shipping-build WARP capture evidence (curated screenshots + raw SendInput trace); no port host emitter/replay spec exists yet for this full-playthrough scenario (dg_runtime currently reaches boot/title/gameplay/pause/settings only), so gate=false; counts as source=original corpus coverage and satisfies --require-original",
+            "id": "p49.boot_title",
+            "pass": true,
+            "path": "originals/p49/p49.boot_title.jsonl",
+            "records": 32,
+            "scenario": "p49_boot_title",
+            "sha256": "9a75b14cc32e83e77cf0c5861b39e04c55b860b284355e3ac9beb09263075a23",
+            "source": "original",
+            "status": "loaded"
+          },
+          {
+            "diff": null,
+            "error": null,
+            "gate": false,
+            "gate_reason": "reference-only original capture: transcribed from real shipping-build WARP capture evidence (curated screenshots + raw SendInput trace); no port host emitter/replay spec exists yet for this full-playthrough scenario (dg_runtime currently reaches boot/title/gameplay/pause/settings only), so gate=false; counts as source=original corpus coverage and satisfies --require-original",
+            "id": "p49.late_flow",
+            "pass": true,
+            "path": "originals/p49/p49.late_flow.jsonl",
+            "records": 106,
+            "scenario": "p49_late_flow",
+            "sha256": "48f97e1d5fc74409dcec77f585befcf23394ae3d072e70a4501e83822e18b745",
+            "source": "original",
+            "status": "loaded"
+          },
+          {
+            "actual_sha256": "96b19a834e9387c03882a5ba8ff61aea856142aedc436f77185502afb5b1263e",
+            "diff": {
+              "counts": {
+                "actual_records": 24,
+                "compared_record_pairs": 23,
+                "extra_records": 0,
+                "float_fields_compared": 1,
+                "golden_records": 24,
+                "ignored_records_actual": 0,
+                "ignored_records_golden": 0,
+                "mismatches": 0,
+                "missing_records": 0,
+                "numeric_fields_compared": 23
+              },
+              "first_mismatches": [],
+              "max_float_delta": 0.0,
+              "pass": true
+            },
+            "error": null,
+            "gate": true,
+            "id": "synthetic.bar_round",
+            "pass": true,
+            "path": "synthetic/synthetic.bar_round.jsonl",
+            "records": 24,
+            "scenario": "bar_round",
+            "sha256": "96b19a834e9387c03882a5ba8ff61aea856142aedc436f77185502afb5b1263e",
+            "source": "synthetic",
+            "status": "replayed"
+          },
+          {
+            "actual_sha256": "0bc91d806b25850bcbeceee3e1a7cc73fa6666472d0c24113169939ad6de0584",
+            "diff": {
+              "counts": {
+                "actual_records": 19,
+                "compared_record_pairs": 18,
+                "extra_records": 0,
+                "float_fields_compared": 0,
+                "golden_records": 19,
+                "ignored_records_actual": 0,
+                "ignored_records_golden": 0,
+                "mismatches": 0,
+                "missing_records": 0,
+                "numeric_fields_compared": 9
+              },
+              "first_mismatches": [],
+              "max_float_delta": null,
+              "pass": true
+            },
+            "error": null,
+            "gate": true,
+            "id": "synthetic.boot_title_menu",
+            "pass": true,
+            "path": "synthetic/synthetic.boot_title_menu.jsonl",
+            "records": 19,
+            "scenario": "boot_title_menu",
+            "sha256": "0bc91d806b25850bcbeceee3e1a7cc73fa6666472d0c24113169939ad6de0584",
+            "source": "synthetic",
+            "status": "replayed"
+          },
+          {
+            "actual_sha256": "c57705741aebfa9e8d9c9f7add27f79c15327494ce484a40fcc8437816ddfff7",
+            "diff": {
+              "counts": {
+                "actual_records": 14,
+                "compared_record_pairs": 13,
+                "extra_records": 0,
+                "float_fields_compared": 1,
+                "golden_records": 14,
+                "ignored_records_actual": 0,
+                "ignored_records_golden": 0,
+                "mismatches": 0,
+                "missing_records": 0,
+                "numeric_fields_compared": 11
+              },
+              "first_mismatches": [],
+              "max_float_delta": 0.0,
+              "pass": true
+            },
+            "error": null,
+            "gate": true,
+            "id": "synthetic.result",
+            "pass": true,
+            "path": "synthetic/synthetic.result.jsonl",
+            "records": 14,
+            "scenario": "result",
+            "sha256": "c57705741aebfa9e8d9c9f7add27f79c15327494ce484a40fcc8437816ddfff7",
+            "source": "synthetic",
+            "status": "replayed"
+          },
+          {
+            "actual_sha256": "7906dc22d211f28cd60e576cb53e21ea329818ea35747cba16f9f6b32677e5e5",
+            "diff": {
+              "counts": {
+                "actual_records": 25,
+                "compared_record_pairs": 24,
+                "extra_records": 0,
+                "float_fields_compared": 0,
+                "golden_records": 25,
+                "ignored_records_actual": 0,
+                "ignored_records_golden": 0,
+                "mismatches": 0,
+                "missing_records": 0,
+                "numeric_fields_compared": 12
+              },
+              "first_mismatches": [],
+              "max_float_delta": null,
+              "pass": true
+            },
+            "error": null,
+            "gate": true,
+            "id": "synthetic.save_load",
+            "pass": true,
+            "path": "synthetic/synthetic.save_load.jsonl",
+            "records": 25,
+            "scenario": "save_load",
+            "sha256": "7906dc22d211f28cd60e576cb53e21ea329818ea35747cba16f9f6b32677e5e5",
+            "source": "synthetic",
+            "status": "replayed"
+          },
+          {
+            "actual_sha256": "3883b2d24d89d3493da750ba8bc0235340878485d758c937ac9ba84d93604f3a",
+            "diff": {
+              "counts": {
+                "actual_records": 25,
+                "compared_record_pairs": 24,
+                "extra_records": 0,
+                "float_fields_compared": 0,
+                "golden_records": 25,
+                "ignored_records_actual": 0,
+                "ignored_records_golden": 0,
+                "mismatches": 0,
+                "missing_records": 0,
+                "numeric_fields_compared": 16
+              },
+              "first_mismatches": [],
+              "max_float_delta": null,
+              "pass": true
+            },
+            "error": null,
+            "gate": true,
+            "id": "synthetic.search",
+            "pass": true,
+            "path": "synthetic/synthetic.search.jsonl",
+            "records": 25,
+            "scenario": "search",
+            "sha256": "3883b2d24d89d3493da750ba8bc0235340878485d758c937ac9ba84d93604f3a",
+            "source": "synthetic",
+            "status": "replayed"
+          },
+          {
+            "actual_sha256": "60bb523174c559758b5c69fe06edbdc1ee864727cd3fa0d81c4f43cb14d654d7",
+            "diff": {
+              "counts": {
+                "actual_records": 23,
+                "compared_record_pairs": 22,
+                "extra_records": 0,
+                "float_fields_compared": 5,
+                "golden_records": 23,
+                "ignored_records_actual": 0,
+                "ignored_records_golden": 0,
+                "mismatches": 0,
+                "missing_records": 0,
+                "numeric_fields_compared": 12
+              },
+              "first_mismatches": [],
+              "max_float_delta": 0.0,
+              "pass": true
+            },
+            "error": null,
+            "gate": true,
+            "id": "synthetic.settings",
+            "pass": true,
+            "path": "synthetic/synthetic.settings.jsonl",
+            "records": 23,
+            "scenario": "settings",
+            "sha256": "60bb523174c559758b5c69fe06edbdc1ee864727cd3fa0d81c4f43cb14d654d7",
+            "source": "synthetic",
+            "status": "replayed"
+          }
+        ],
+        "entries_total": 9,
+        "gate_entries_failed": 0,
+        "gate_entries_passed": 6,
+        "host_smoke": {
+          "deterministic": true,
+          "error": null,
+          "final_screen": "gameplay",
+          "mismatches": 0,
+          "name": "host-smoke",
+          "pass": true,
+          "records": 41,
+          "screens": [
+            "boot",
+            "title",
+            "gameplay"
+          ],
+          "sha256": "dd7b82dbc982e3cdc775896b5d1a6b2750782122061dd6e9ce145c1924d5575d",
+          "summary_counters": {
+            "assets_status": "none",
+            "audio_bgm_started": 0,
+            "audio_blocks": 24,
+            "audio_bus_bgm": 1.0,
+            "audio_bus_master": 1.0,
+            "audio_bus_sfx": 1.0,
+            "audio_bus_ui": 1.0,
+            "audio_bus_voice": 1.0,
+            "audio_cue_requests": 3,
+            "audio_frames": 19200,
+            "audio_last_cue": "se/ClickButton",
+            "audio_last_status": "AssetUnavailable",
+            "audio_manifest": "loaded",
+            "audio_missing_assets": 3,
+            "audio_nonzero_blocks": 0,
+            "audio_one_shots": 0,
+            "audio_peak": 0.0,
+            "audio_voice_started": 0,
+            "audio_voices_finished": 0,
+            "audio_voices_started": 0,
+            "boot_active_language": "en",
+            "boot_error": "None",
+            "boot_error_detail": "-",
+            "boot_flow_persisted": 0,
+            "boot_phase": "Title",
+            "boot_save_writes": 0,
+            "boot_title_reached": 1,
+            "boot_trace_entries": 12,
+            "boot_trace_hash": "3cb53e914d94b2c1",
+            "cancels": 0,
+            "config_assets": "none",
+            "config_backend": "null",
+            "config_boot_flow": 1,
+            "config_data": "localization",
+            "config_dt": 0.016666667,
+            "config_framebuffer": "off",
+            "config_height": 90,
+            "config_save": "memory",
+            "config_script_frames": 16,
+            "config_skip_boot_flow": 1,
+            "config_strict_assets": 0,
+            "config_system_language": "-",
+            "config_ticks": 24,
+            "config_video_manifest": "none",
+            "config_width": 160,
+            "config_windowed": 0,
+            "confirms": 1,
+            "entered_gameplay": 1,
+            "final_stack": "gameplay",
+            "final_state": "gameplay",
+            "gameplay_ticks": 19,
+            "last_title_action": "NewGame",
+            "last_ui_event": "gameplay_confirm",
+            "opened_pause": 0,
+            "opened_settings": 0,
+            "pause_opens": 0,
+            "quit": 0,
+            "render_backend": "null",
+            "render_draw_calls": 1143,
+            "render_framebuffer_height": 0,
+            "render_framebuffer_sha256": "-",
+            "render_framebuffer_width": 0,
+            "render_frames": 24,
+            "render_height": 90,
+            "render_scene_frames": 24,
+            "render_triangles": 2286,
+            "render_width": 160,
+            "render_window_active": 0,
+            "render_window_events": 0,
+            "render_window_resizes": 0,
+            "render_windowed": 0,
+            "save_kind": "memory",
+            "save_last_detail": "-",
+            "save_loads": 1,
+            "save_refused_newer": 0,
+            "save_saves": 0,
+            "save_settings_found": 0,
+            "save_settings_parse_ok": 0,
+            "save_settings_recovered": 0,
+            "save_settings_unknown": 0,
+            "save_settings_written": 0,
+            "save_system_present": 0,
+            "save_system_version": 0,
+            "score": 10,
+            "settings_opens": 0,
+            "ticks_requested": 24,
+            "ticks_run": 24,
+            "title_actions": 1,
+            "video_checked": 0,
+            "video_ok": 0,
+            "video_sha256": "-",
+            "video_videos": 0
+          },
+          "ticks": 24
+        },
+        "host_smoke_ok": true,
+        "loaded_by_source": {
+          "original": 3,
+          "synthetic": 6
+        },
+        "loaded_only": 3,
+        "manifest": "tools/parity/goldens/manifest.json",
+        "manifest_sha256": "accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400",
+        "notes": [
+          "synthetic entries are clearly labelled harness unit vectors, not game evidence"
+        ],
+        "pass": true,
+        "require_original": true,
+        "schema": "dg-parity-gate-v1"
+      },
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "PARITY GATE PASS\n  manifest: tools/parity/goldens/manifest.json sha256=accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400\n  entries: total=9 gate_passed=6 gate_failed=0 loaded_only=3 sources={'original': 3, 'synthetic': 6}\n  coverage_ok=True coverage_gaps=[]\n  require_original=True original_loaded=3\n  [PASS] p02.full_flow source=original status=loaded records=178\n  [PASS] p49.boot_title source=original status=loaded records=32\n  [PASS] p49.late_flow source=original status=loaded records=106\n  [PASS] synthetic.bar_round source=synthetic status=replayed records=24 compared=23 mismatches=0\n  [PASS] synthetic.boot_title_menu source=synthetic status=replayed records=19 compared=18 mismatches=0\n  [PASS] synthetic.result source=synthetic status=replayed records=14 compared=13 mismatches=0\n  [PASS] synthetic.save_load source=synthetic status=replayed records=25 compared=24 mismatches=0\n  [PASS] synthetic.search source=synthetic status=replayed records=25 compared=24 mismatches=0\n  [PASS] synthetic.settings source=synthetic status=replayed records=23 compared=22 mismatches=0\n  host-smoke: PASS ticks=24 records=41 sha256=dd7b82dbc982e3cdc775896b5d1a6b2750782122061dd6e9ce145c1924d5575d deterministic=True\n"
+    },
+    "validate_manifest": {
+      "command": "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe C:\\dgps4-a34\\work\\wt-cand\\tools\\parity\\run_parity.py validate-manifest --manifest tools/parity/goldens/manifest.json --json --out C:\\Users\\RDP\\AppData\\Local\\Temp\\p95-parity-gate-pdv9xs5u\\validate_manifest.json",
+      "report": {
+        "coverage": {
+          "bar_round": {
+            "all": [
+              "p02.full_flow",
+              "p49.late_flow",
+              "synthetic.bar_round",
+              "synthetic.result"
+            ],
+            "gate": [
+              "synthetic.bar_round",
+              "synthetic.result"
+            ]
+          },
+          "boot": {
+            "all": [
+              "p02.full_flow",
+              "p49.boot_title",
+              "synthetic.bar_round",
+              "synthetic.boot_title_menu",
+              "synthetic.save_load",
+              "synthetic.search",
+              "synthetic.settings"
+            ],
+            "gate": [
+              "synthetic.bar_round",
+              "synthetic.boot_title_menu",
+              "synthetic.save_load",
+              "synthetic.search",
+              "synthetic.settings"
+            ]
+          },
+          "load": {
+            "all": [
+              "p02.full_flow",
+              "synthetic.save_load"
+            ],
+            "gate": [
+              "synthetic.save_load"
+            ]
+          },
+          "menu": {
+            "all": [
+              "p02.full_flow",
+              "p49.boot_title",
+              "p49.late_flow",
+              "synthetic.bar_round",
+              "synthetic.boot_title_menu",
+              "synthetic.save_load",
+              "synthetic.search",
+              "synthetic.settings"
+            ],
+            "gate": [
+              "synthetic.bar_round",
+              "synthetic.boot_title_menu",
+              "synthetic.save_load",
+              "synthetic.search",
+              "synthetic.settings"
+            ]
+          },
+          "result": {
+            "all": [
+              "p02.full_flow",
+              "p49.late_flow",
+              "synthetic.result"
+            ],
+            "gate": [
+              "synthetic.result"
+            ]
+          },
+          "save": {
+            "all": [
+              "synthetic.save_load"
+            ],
+            "gate": [
+              "synthetic.save_load"
+            ]
+          },
+          "search": {
+            "all": [
+              "p02.full_flow",
+              "p49.late_flow",
+              "synthetic.search"
+            ],
+            "gate": [
+              "synthetic.search"
+            ]
+          },
+          "settings": {
+            "all": [
+              "p02.full_flow",
+              "p49.boot_title",
+              "p49.late_flow",
+              "synthetic.settings"
+            ],
+            "gate": [
+              "synthetic.settings"
+            ]
+          },
+          "title": {
+            "all": [
+              "p02.full_flow",
+              "p49.boot_title",
+              "p49.late_flow",
+              "synthetic.bar_round",
+              "synthetic.boot_title_menu",
+              "synthetic.save_load",
+              "synthetic.search",
+              "synthetic.settings"
+            ],
+            "gate": [
+              "synthetic.bar_round",
+              "synthetic.boot_title_menu",
+              "synthetic.save_load",
+              "synthetic.search",
+              "synthetic.settings"
+            ]
+          }
+        },
+        "coverage_gaps": [],
+        "entries": 9,
+        "gate_entries": 6,
+        "manifest": "tools/parity/goldens/manifest.json",
+        "pass": true,
+        "records_total": 446,
+        "schema": "dg-parity-manifest-check-v1",
+        "sha256": "accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400",
+        "sources": {
+          "original": 3,
+          "synthetic": 6
+        }
+      },
+      "returncode": 0,
+      "stderr": "",
+      "stdout": ""
+    }
+  },
+  "generated_utc": "2026-12-30T18:26:14Z",
+  "live_capture_evidence": {
+    "artifacts_total": 5,
+    "artifacts_verified": 5,
+    "checks_passed": 23,
+    "checks_total": 23,
+    "errors": [],
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "ok": true,
+    "ok_flag": true,
+    "path": "analysis/parity/p89_live_original_capture_a34.json",
+    "present": true,
+    "sha256": "87b3786983acabb4bdbedeaab6cf471f349c638face1974b5014848e7704e40e"
+  },
+  "manifest": {
+    "bytes": 10278,
+    "entries_total": 9,
+    "errors": [],
+    "exists": true,
+    "gate_entries": 6,
+    "manifest_path": "tools/parity/goldens/manifest.json",
+    "ok": true,
+    "original_entries": [
+      {
+        "errors": [],
+        "expected_bytes": 27434,
+        "expected_records": 178,
+        "expected_screens": [
+          "boot",
+          "title",
+          "menu",
+          "bar_round",
+          "search",
+          "result",
+          "load",
+          "settings",
+          "pause",
+          "cutscene"
+        ],
+        "expected_sha256": "703e81912ecdd89f0ec3b40d59951b27e9955c4edac665a859d1e91dc40cf1a5",
+        "gate": false,
+        "gate_reason": "reference-only original capture: transcribed from real shipping-build WARP capture evidence (curated screenshots + raw SendInput trace); no port host emitter/replay spec exists yet for this full-playthrough scenario (dg_runtime currently reaches boot/title/gameplay/pause/settings only), so gate=false; counts as source=original corpus coverage and satisfies --require-original",
+        "id": "p02.full_flow",
+        "observed": {
+          "bytes": 27434,
+          "header_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+          "header_schema": "dg-parity-trace-v1",
+          "header_screens": [
+            "boot",
+            "title",
+            "menu",
+            "bar_round",
+            "search",
+            "result",
+            "load",
+            "settings",
+            "pause",
+            "cutscene"
+          ],
+          "header_source": "original",
+          "input_keys": [
+            "ENTER",
+            "ENTER",
+            "W",
+            "W",
+            "W",
+            "W",
+            "ENTER",
+            "ENTER",
+            "ENTER",
+            "ENTER",
+            "ENTER",
+            "ENTER",
+            "ENTER",
+            "ENTER",
+            "ENTER",
+            "SPACE",
+            "ESC",
+            "ESC",
+            "ESC",
+            "W",
+            "ESC",
+            "W",
+            "W",
+            "E"
+          ],
+          "parse_errors": [],
+          "records": 178,
+          "screenshot_records": 32,
+          "sha256": "703e81912ecdd89f0ec3b40d59951b27e9955c4edac665a859d1e91dc40cf1a5",
+          "state_screens": [
+            "boot",
+            "title",
+            "settings",
+            "menu",
+            "cutscene",
+            "bar_round",
+            "result",
+            "pause",
+            "settings",
+            "pause",
+            "title",
+            "load",
+            "bar_round",
+            "menu",
+            "search"
+          ],
+          "type_counts": {
+            "event": 105,
+            "header": 1,
+            "input": 24,
+            "screenshot": 32,
+            "state": 15,
+            "summary": 1
+          }
+        },
+        "path": "originals/p02/p02.full_flow.jsonl",
+        "provenance": {
+          "capture": {
+            "capture": "p02",
+            "curated_shots": "32",
+            "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+            "raw_crlf_sha256": "7f344ddb89cf73524443eac1a7420bfce15f7569041bce119124f4053b302aa9",
+            "raw_inputs": "122",
+            "raw_records": "1292",
+            "source_manifest": "analysis/rev/captures/golden_manifest.json",
+            "source_trace": "analysis/rev/captures/trace.jsonl",
+            "tick_rate": "1000",
+            "trace_sha256": "333aebf114ed5ff6937a0fc7e95e598d34265b972babd18de754ff2e91965620"
+          },
+          "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+          "ok": true,
+          "source_manifest": "analysis/rev/captures/golden_manifest.json",
+          "source_manifest_sha256": "83376820c78163e21629d0cc1ca2f01eb91c244b9dbf2211b32901c494e5841f",
+          "source_trace": "analysis/rev/captures/trace.jsonl",
+          "source_trace_sha256": "333aebf114ed5ff6937a0fc7e95e598d34265b972babd18de754ff2e91965620"
+        },
+        "replay": null,
+        "source": "original"
+      },
+      {
+        "errors": [],
+        "expected_bytes": 6920,
+        "expected_records": 32,
+        "expected_screens": [
+          "boot",
+          "title",
+          "menu",
+          "settings",
+          "cutscene"
+        ],
+        "expected_sha256": "9a75b14cc32e83e77cf0c5861b39e04c55b860b284355e3ac9beb09263075a23",
+        "gate": false,
+        "gate_reason": "reference-only original capture: transcribed from real shipping-build WARP capture evidence (curated screenshots + raw SendInput trace); no port host emitter/replay spec exists yet for this full-playthrough scenario (dg_runtime currently reaches boot/title/gameplay/pause/settings only), so gate=false; counts as source=original corpus coverage and satisfies --require-original",
+        "id": "p49.boot_title",
+        "observed": {
+          "bytes": 6920,
+          "header_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+          "header_schema": "dg-parity-trace-v1",
+          "header_screens": [
+            "boot",
+            "title",
+            "menu",
+            "settings",
+            "cutscene"
+          ],
+          "header_source": "original",
+          "input_keys": [
+            "ENTER",
+            "SPACE"
+          ],
+          "parse_errors": [],
+          "records": 32,
+          "screenshot_records": 13,
+          "sha256": "9a75b14cc32e83e77cf0c5861b39e04c55b860b284355e3ac9beb09263075a23",
+          "state_screens": [
+            "boot",
+            "title",
+            "settings",
+            "title",
+            "menu",
+            "cutscene"
+          ],
+          "type_counts": {
+            "event": 9,
+            "header": 1,
+            "input": 2,
+            "screenshot": 13,
+            "state": 6,
+            "summary": 1
+          }
+        },
+        "path": "originals/p49/p49.boot_title.jsonl",
+        "provenance": {
+          "capture": {
+            "capture": "p49_boot_title",
+            "curated_shots": "13",
+            "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+            "raw_inputs": "11",
+            "raw_records": "216",
+            "source_manifest": "analysis/rev/captures/p49/boot_title/manifest.json",
+            "source_trace": "analysis/rev/captures/p49/boot_title/trace.jsonl",
+            "tick_rate": "1000",
+            "trace_sha256": "472c778e8270aa259669cf40237c6c9aa5f410d0d9f4e635b49c1519d0383b4d"
+          },
+          "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+          "ok": true,
+          "source_manifest": "analysis/rev/captures/p49/boot_title/manifest.json",
+          "source_manifest_sha256": "7147fe45330b004f1e183b6712f6272a5707ed22140d5ac18825bad3bc00242f",
+          "source_trace": "analysis/rev/captures/p49/boot_title/trace.jsonl",
+          "source_trace_sha256": "472c778e8270aa259669cf40237c6c9aa5f410d0d9f4e635b49c1519d0383b4d"
+        },
+        "replay": null,
+        "source": "original"
+      },
+      {
+        "errors": [],
+        "expected_bytes": 17896,
+        "expected_records": 106,
+        "expected_screens": [
+          "title",
+          "menu",
+          "bar_round",
+          "search",
+          "result",
+          "settings",
+          "pause",
+          "cutscene"
+        ],
+        "expected_sha256": "48f97e1d5fc74409dcec77f585befcf23394ae3d072e70a4501e83822e18b745",
+        "gate": false,
+        "gate_reason": "reference-only original capture: transcribed from real shipping-build WARP capture evidence (curated screenshots + raw SendInput trace); no port host emitter/replay spec exists yet for this full-playthrough scenario (dg_runtime currently reaches boot/title/gameplay/pause/settings only), so gate=false; counts as source=original corpus coverage and satisfies --require-original",
+        "id": "p49.late_flow",
+        "observed": {
+          "bytes": 17896,
+          "header_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+          "header_schema": "dg-parity-trace-v1",
+          "header_screens": [
+            "title",
+            "menu",
+            "bar_round",
+            "search",
+            "result",
+            "settings",
+            "pause",
+            "cutscene"
+          ],
+          "header_source": "original",
+          "input_keys": [
+            "ENTER",
+            "E",
+            "W",
+            "W",
+            "W",
+            "E",
+            "ESC",
+            "ESC"
+          ],
+          "parse_errors": [],
+          "records": 106,
+          "screenshot_records": 21,
+          "sha256": "48f97e1d5fc74409dcec77f585befcf23394ae3d072e70a4501e83822e18b745",
+          "state_screens": [
+            "title",
+            "bar_round",
+            "search",
+            "bar_round",
+            "cutscene",
+            "bar_round",
+            "result",
+            "pause",
+            "settings",
+            "menu"
+          ],
+          "type_counts": {
+            "event": 65,
+            "header": 1,
+            "input": 8,
+            "screenshot": 21,
+            "state": 10,
+            "summary": 1
+          }
+        },
+        "path": "originals/p49/p49.late_flow.jsonl",
+        "provenance": {
+          "capture": {
+            "capture": "p49_late_flow",
+            "curated_shots": "21",
+            "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+            "raw_inputs": "70",
+            "raw_records": "771",
+            "source_manifest": "analysis/rev/captures/p49/late_flow/manifest.json",
+            "source_trace": "analysis/rev/captures/p49/late_flow/trace.jsonl",
+            "tick_rate": "1000",
+            "trace_sha256": "92387401903dbedbfc3a157a86bbe92174c1e4886049969fa8b2fa004df9c067"
+          },
+          "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+          "ok": true,
+          "source_manifest": "analysis/rev/captures/p49/late_flow/manifest.json",
+          "source_manifest_sha256": "71092bca5c2506691edbf6677065d3a78b3eee386b0babcb4d58e971dafe4d85",
+          "source_trace": "analysis/rev/captures/p49/late_flow/trace.jsonl",
+          "source_trace_sha256": "92387401903dbedbfc3a157a86bbe92174c1e4886049969fa8b2fa004df9c067"
+        },
+        "replay": null,
+        "source": "original"
+      }
+    ],
+    "original_gated": 0,
+    "original_reference_only": [
+      "p02.full_flow",
+      "p49.boot_title",
+      "p49.late_flow"
+    ],
+    "sha256": "accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400",
+    "synthetic_entries": [
+      {
+        "errors": [],
+        "expected_bytes": 2607,
+        "expected_records": 24,
+        "expected_screens": [
+          "boot",
+          "title",
+          "menu",
+          "bar_round"
+        ],
+        "expected_sha256": "96b19a834e9387c03882a5ba8ff61aea856142aedc436f77185502afb5b1263e",
+        "gate": true,
+        "gate_reason": null,
+        "id": "synthetic.bar_round",
+        "observed": {
+          "bytes": 2607,
+          "header_exe_sha256": null,
+          "header_schema": "dg-parity-trace-v1",
+          "header_screens": [
+            "boot",
+            "title",
+            "menu",
+            "bar_round"
+          ],
+          "header_source": "synthetic",
+          "input_keys": [
+            "ENTER"
+          ],
+          "parse_errors": [],
+          "records": 24,
+          "screenshot_records": 0,
+          "sha256": "96b19a834e9387c03882a5ba8ff61aea856142aedc436f77185502afb5b1263e",
+          "state_screens": [
+            "boot",
+            "boot",
+            "title",
+            "title",
+            "menu",
+            "menu",
+            "bar_round"
+          ],
+          "type_counts": {
+            "audio": 2,
+            "event": 2,
+            "header": 1,
+            "input": 3,
+            "rng": 2,
+            "score": 2,
+            "state": 7,
+            "summary": 1,
+            "ui": 4
+          }
+        },
+        "path": "synthetic/synthetic.bar_round.jsonl",
+        "replay": "replays/synthetic.bar_round.replay.json",
+        "source": "synthetic"
+      },
+      {
+        "errors": [],
+        "expected_bytes": 2247,
+        "expected_records": 19,
+        "expected_screens": [
+          "boot",
+          "title",
+          "menu"
+        ],
+        "expected_sha256": "0bc91d806b25850bcbeceee3e1a7cc73fa6666472d0c24113169939ad6de0584",
+        "gate": true,
+        "gate_reason": null,
+        "id": "synthetic.boot_title_menu",
+        "observed": {
+          "bytes": 2247,
+          "header_exe_sha256": null,
+          "header_schema": "dg-parity-trace-v1",
+          "header_screens": [
+            "boot",
+            "title",
+            "menu"
+          ],
+          "header_source": "synthetic",
+          "input_keys": [],
+          "parse_errors": [],
+          "records": 19,
+          "screenshot_records": 1,
+          "sha256": "0bc91d806b25850bcbeceee3e1a7cc73fa6666472d0c24113169939ad6de0584",
+          "state_screens": [
+            "boot",
+            "boot",
+            "title",
+            "title",
+            "menu"
+          ],
+          "type_counts": {
+            "event": 3,
+            "header": 1,
+            "input": 2,
+            "screenshot": 1,
+            "state": 5,
+            "summary": 1,
+            "ui": 6
+          }
+        },
+        "path": "synthetic/synthetic.boot_title_menu.jsonl",
+        "replay": "replays/synthetic.boot_title_menu.replay.json",
+        "source": "synthetic"
+      },
+      {
+        "errors": [],
+        "expected_bytes": 1806,
+        "expected_records": 14,
+        "expected_screens": [
+          "bar_round",
+          "result"
+        ],
+        "expected_sha256": "c57705741aebfa9e8d9c9f7add27f79c15327494ce484a40fcc8437816ddfff7",
+        "gate": true,
+        "gate_reason": null,
+        "id": "synthetic.result",
+        "observed": {
+          "bytes": 1806,
+          "header_exe_sha256": null,
+          "header_schema": "dg-parity-trace-v1",
+          "header_screens": [
+            "bar_round",
+            "result"
+          ],
+          "header_source": "synthetic",
+          "input_keys": [],
+          "parse_errors": [],
+          "records": 14,
+          "screenshot_records": 1,
+          "sha256": "c57705741aebfa9e8d9c9f7add27f79c15327494ce484a40fcc8437816ddfff7",
+          "state_screens": [
+            "bar_round",
+            "bar_round",
+            "result"
+          ],
+          "type_counts": {
+            "audio": 1,
+            "event": 2,
+            "header": 1,
+            "input": 1,
+            "score": 1,
+            "screenshot": 1,
+            "state": 3,
+            "summary": 1,
+            "ui": 3
+          }
+        },
+        "path": "synthetic/synthetic.result.jsonl",
+        "replay": "replays/synthetic.result.replay.json",
+        "source": "synthetic"
+      },
+      {
+        "errors": [],
+        "expected_bytes": 2855,
+        "expected_records": 25,
+        "expected_screens": [
+          "boot",
+          "title",
+          "menu",
+          "save",
+          "load"
+        ],
+        "expected_sha256": "7906dc22d211f28cd60e576cb53e21ea329818ea35747cba16f9f6b32677e5e5",
+        "gate": true,
+        "gate_reason": null,
+        "id": "synthetic.save_load",
+        "observed": {
+          "bytes": 2855,
+          "header_exe_sha256": null,
+          "header_schema": "dg-parity-trace-v1",
+          "header_screens": [
+            "boot",
+            "title",
+            "menu",
+            "save",
+            "load"
+          ],
+          "header_source": "synthetic",
+          "input_keys": [],
+          "parse_errors": [],
+          "records": 25,
+          "screenshot_records": 0,
+          "sha256": "7906dc22d211f28cd60e576cb53e21ea329818ea35747cba16f9f6b32677e5e5",
+          "state_screens": [
+            "boot",
+            "boot",
+            "title",
+            "title",
+            "menu",
+            "menu",
+            "save",
+            "save",
+            "load",
+            "load",
+            "menu"
+          ],
+          "type_counts": {
+            "event": 3,
+            "header": 1,
+            "input": 1,
+            "save": 4,
+            "state": 11,
+            "summary": 1,
+            "ui": 4
+          }
+        },
+        "path": "synthetic/synthetic.save_load.jsonl",
+        "replay": "replays/synthetic.save_load.replay.json",
+        "source": "synthetic"
+      },
+      {
+        "errors": [],
+        "expected_bytes": 2732,
+        "expected_records": 25,
+        "expected_screens": [
+          "boot",
+          "title",
+          "menu",
+          "search"
+        ],
+        "expected_sha256": "3883b2d24d89d3493da750ba8bc0235340878485d758c937ac9ba84d93604f3a",
+        "gate": true,
+        "gate_reason": null,
+        "id": "synthetic.search",
+        "observed": {
+          "bytes": 2732,
+          "header_exe_sha256": null,
+          "header_schema": "dg-parity-trace-v1",
+          "header_screens": [
+            "boot",
+            "title",
+            "menu",
+            "search"
+          ],
+          "header_source": "synthetic",
+          "input_keys": [
+            "RIGHT"
+          ],
+          "parse_errors": [],
+          "records": 25,
+          "screenshot_records": 0,
+          "sha256": "3883b2d24d89d3493da750ba8bc0235340878485d758c937ac9ba84d93604f3a",
+          "state_screens": [
+            "boot",
+            "boot",
+            "title",
+            "title",
+            "menu",
+            "menu",
+            "search",
+            "search",
+            "menu"
+          ],
+          "type_counts": {
+            "event": 4,
+            "header": 1,
+            "input": 4,
+            "rng": 1,
+            "state": 9,
+            "summary": 1,
+            "ui": 5
+          }
+        },
+        "path": "synthetic/synthetic.search.jsonl",
+        "replay": "replays/synthetic.search.replay.json",
+        "source": "synthetic"
+      },
+      {
+        "errors": [],
+        "expected_bytes": 2606,
+        "expected_records": 23,
+        "expected_screens": [
+          "boot",
+          "title",
+          "menu",
+          "settings"
+        ],
+        "expected_sha256": "60bb523174c559758b5c69fe06edbdc1ee864727cd3fa0d81c4f43cb14d654d7",
+        "gate": true,
+        "gate_reason": null,
+        "id": "synthetic.settings",
+        "observed": {
+          "bytes": 2606,
+          "header_exe_sha256": null,
+          "header_schema": "dg-parity-trace-v1",
+          "header_screens": [
+            "boot",
+            "title",
+            "menu",
+            "settings"
+          ],
+          "header_source": "synthetic",
+          "input_keys": [
+            "ESCAPE"
+          ],
+          "parse_errors": [],
+          "records": 23,
+          "screenshot_records": 0,
+          "sha256": "60bb523174c559758b5c69fe06edbdc1ee864727cd3fa0d81c4f43cb14d654d7",
+          "state_screens": [
+            "boot",
+            "boot",
+            "title",
+            "title",
+            "menu",
+            "menu",
+            "settings",
+            "settings",
+            "menu"
+          ],
+          "type_counts": {
+            "audio": 2,
+            "event": 1,
+            "header": 1,
+            "input": 4,
+            "state": 9,
+            "summary": 1,
+            "ui": 5
+          }
+        },
+        "path": "synthetic/synthetic.settings.jsonl",
+        "replay": "replays/synthetic.settings.replay.json",
+        "source": "synthetic"
+      }
+    ]
+  },
+  "parity_truth": {
+    "blockers": [
+      "3/3 original goldens are reference-only (gate=false, loaded-only): p02.full_flow, p49.boot_title, p49.late_flow",
+      "exact-profile port-vs-original diffs 0/12 pass (12 fail); runtime-profile 0/12 pass",
+      "semantic comparisons 0/12 match",
+      "port screens missing vs originals: bar_round, cutscene, load, menu, pause, result, search, settings",
+      "0 port trace screenshot records vs 66 original screenshot records; 0 real original-vs-port frame pairs (0/0 full-frame PASS)"
+    ],
+    "exact_diffs_passed": 0,
+    "exact_diffs_total": 12,
+    "expected_component_status": "BLOCKED",
+    "frame_pairs": 0,
+    "frame_pairs_passed": 0,
+    "missing_port_screens": [
+      "bar_round",
+      "cutscene",
+      "load",
+      "menu",
+      "pause",
+      "result",
+      "search",
+      "settings"
+    ],
+    "original_records": 316,
+    "original_screens_union": [
+      "bar_round",
+      "boot",
+      "cutscene",
+      "load",
+      "menu",
+      "pause",
+      "result",
+      "search",
+      "settings",
+      "title"
+    ],
+    "original_screenshot_records": 66,
+    "originals_count": 3,
+    "parity_demonstrated": false,
+    "port_screens_union": [
+      "boot",
+      "gameplay",
+      "title"
+    ],
+    "port_screenshot_records": 0,
+    "port_traces_evaluated": [
+      "analysis/parity/p89_port_traces/p89.port.p02_full_flow.jsonl",
+      "analysis/parity/p89_port_traces/p89.port.p49_boot_title.jsonl",
+      "fresh:analysis/parity/p89_port_replays/p89.port.p02_full_flow.replay.json",
+      "fresh:analysis/parity/p89_port_replays/p89.port.p49_boot_title.replay.json"
+    ],
+    "runtime_diffs_passed": 0,
+    "runtime_diffs_total": 12,
+    "screenshot_parity_demonstrated": false,
+    "semantic_matches": 0,
+    "semantic_total": 12,
+    "trace_parity_demonstrated": false
+  },
+  "root": "C:\\dgps4-a34\\work\\wt-cand",
+  "schema": "dgps4.p95.parity-closure-audit.v1",
+  "summary": {
+    "audit_ok": true,
+    "claimed_parity_status": "BLOCKED",
+    "committed_trace_count": 2,
+    "evidence_claim_checked": true,
+    "evidence_claim_code": "CLAIM_SUPPORTED_TRUTHFUL_BLOCKED",
+    "evidence_claim_reason": "parity_original=BLOCKED is truthful: original-vs-port parity is not demonstrated",
+    "evidence_claim_supported": true,
+    "evidence_errors": [],
+    "exact_diffs_passed": 0,
+    "exact_diffs_total": 12,
+    "exit_code": 0,
+    "expected_parity_component_status": "BLOCKED",
+    "frame_pair_verdicts": {},
+    "fresh_trace_count": 2,
+    "gate_entries_failed": 0,
+    "gate_entries_passed": 6,
+    "gate_loaded_only": 3,
+    "gate_rc": 0,
+    "gate_status": "PASS",
+    "host_smoke_status": "PASS records=41 sha256=dd7b82dbc982e3cdc775896b5d1a6b2750782122061dd6e9ce145c1924d5575d",
+    "manifest_ok": true,
+    "manifest_sha256": "accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400",
+    "missing_port_screens": [
+      "bar_round",
+      "cutscene",
+      "load",
+      "menu",
+      "pause",
+      "result",
+      "search",
+      "settings"
+    ],
+    "original_gated": 0,
+    "original_provenance_ok": true,
+    "original_records": 316,
+    "original_reference_only": [
+      "p02.full_flow",
+      "p49.boot_title",
+      "p49.late_flow"
+    ],
+    "original_screenshot_records": 66,
+    "originals_count": 3,
+    "overall": "PARITY_CORPUS_PRESENT_PORT_PARITY_NOT_DEMONSTRATED",
+    "p14_present": true,
+    "parity_blockers": [
+      "3/3 original goldens are reference-only (gate=false, loaded-only): p02.full_flow, p49.boot_title, p49.late_flow",
+      "exact-profile port-vs-original diffs 0/12 pass (12 fail); runtime-profile 0/12 pass",
+      "semantic comparisons 0/12 match",
+      "port screens missing vs originals: bar_round, cutscene, load, menu, pause, result, search, settings",
+      "0 port trace screenshot records vs 66 original screenshot records; 0 real original-vs-port frame pairs (0/0 full-frame PASS)"
+    ],
+    "parity_blockers_closed": 1,
+    "parity_blockers_total": 2,
+    "parity_demonstrated": false,
+    "port_screenshot_records": 0,
+    "port_traces_evaluated": 4,
+    "possible_parity_pass_claims": 8,
+    "real_frame_pairs": 0,
+    "real_frame_pairs_passed": 0,
+    "runtime_diffs_passed": 0,
+    "runtime_diffs_total": 12,
+    "semantic_matches": 0,
+    "semantic_total": 12,
+    "stale_evidence": [
+      "parity_placeholder_evidence.json: records original golden count 0 while candidate manifest has 3",
+      "parity_placeholder_evidence.json: evidence text still says 0 original goldens",
+      "components.json parity_original summary still reports 0 original goldens"
+    ],
+    "strict_original_parity_pass_claims": 0
+  },
+  "tooling": {
+    "missing_required": [],
+    "optional": {
+      "tools/parity/import_original_capture.py": {
+        "bytes": 45153,
+        "sha256": "ff5ca87cb14d2ec2d85cd66ee3da867366aa7641271d919b6c63407264d1ad20"
+      },
+      "tools/parity_audit/p89_live_capture_evidence.py": {
+        "bytes": 19808,
+        "sha256": "96c699ef5eed8cc974656b552ddae685f5965941aa4bfa94f836258543dd4aab"
+      },
+      "tools/parity_audit/p89_port_compare.py": {
+        "bytes": 22865,
+        "sha256": "adfb944ec49b2b97905cdd0ad16fd3309c9f7397dbb553d25120de29983717ab"
+      }
+    },
+    "p14_present": true,
+    "required": {
+      "tools/parity/diff.py": {
+        "bytes": 27942,
+        "sha256": "7bb4a34197504b83d4f288c6e62035ee113f1936cff1a307d00c0078e7ece5a7"
+      },
+      "tools/parity/goldens.py": {
+        "bytes": 26717,
+        "sha256": "503ae37c4411d2456b41d810cf886d1c44e783640c0016206280658f914db3ab"
+      },
+      "tools/parity/goldens/manifest.json": {
+        "bytes": 10278,
+        "sha256": "accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400"
+      },
+      "tools/parity/replay.py": {
+        "bytes": 44510,
+        "sha256": "9226a2e823dd139869016dac583e175f22c94e25c832c241ef43910747fc8477"
+      },
+      "tools/parity/run_parity.py": {
+        "bytes": 29686,
+        "sha256": "53aead20570409ae540fce551929ea520fb057ee704a7b83c17bdfa9bad5b83e"
+      },
+      "tools/parity/runner.py": {
+        "bytes": 30196,
+        "sha256": "e66f47d34ec00e7736ef7a376e1e3de08318ea2a57d6f9b38ea30a1e15a1ef89"
+      },
+      "tools/parity/schema.py": {
+        "bytes": 29306,
+        "sha256": "e43532f07e2851606d909ca43dacddf2526de92975e5a6b1fd62620dd1c1ada4"
+      }
+    }
+  },
+  "tree": {
+    "branch": "HEAD",
+    "dirty": true,
+    "git_error": "",
+    "head": "ab86b87af3c084db241adfa47e37a15bc2a9b446"
+  }
+}

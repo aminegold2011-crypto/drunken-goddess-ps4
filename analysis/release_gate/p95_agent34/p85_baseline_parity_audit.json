@@ -1,0 +1,258 @@
+{
+  "blocker_closure": {
+    "B01_original_goldens_and_frame_pairs": {
+      "blocker": "0 original golden traces / 0 real original-vs-port screenshot pairs; only synthetic fixtures pass",
+      "closed": false,
+      "evidence": {
+        "originals_count": 0,
+        "provenance_ok": false,
+        "real_original_vs_port_frame_pairs": 0,
+        "real_original_vs_port_frame_pairs_full_frame_pass": 0
+      },
+      "status": "REMAINING"
+    },
+    "B02_p14_tooling_in_tree_and_original_cache": {
+      "blocker": "p14 parity tool not merged into candidate tree; original game cache not present on this host",
+      "closed": false,
+      "evidence": {
+        "note": "in-tree hash-pinned original goldens/raw captures replace the need for a host-local original cache during gate runs",
+        "originals_in_tree_with_provenance": false,
+        "p14_tooling_present": false
+      },
+      "status": "REMAINING"
+    },
+    "closed_count": 0,
+    "total": 2
+  },
+  "comparison": {
+    "committed_port_traces": [],
+    "diffs_run": false,
+    "errors": [
+      "manifest missing: tools/parity/goldens/manifest.json"
+    ],
+    "exact": [],
+    "missing_port_screens": [],
+    "original_records": {},
+    "original_screenshot_records": 0,
+    "originals_screens_union": [],
+    "port_screens_union": [],
+    "port_screenshot_records": 0,
+    "port_trace_stats": [],
+    "reexecuted_fresh_traces": [],
+    "runtime": [],
+    "semantic_pairs": []
+  },
+  "docs": {
+    "files_scanned": [
+      "docs/RELEASE_GAPS.md",
+      "docs/ps4/release_signoff.md",
+      "reports/tasks/p85.md"
+    ],
+    "missing_files": [
+      "docs/parity.md",
+      "reports/tasks/p95.md",
+      "reports/tasks/p89.md"
+    ],
+    "possible_parity_pass_claims": [
+      {
+        "file": "reports/tasks/p85.md",
+        "line": 87,
+        "text": "demonstrated. Helper audit (`analysis/release_gate/parity_placeholder_evidence.json`):"
+      }
+    ],
+    "present_files": [
+      "docs/RELEASE_GAPS.md",
+      "docs/ps4/release_signoff.md",
+      "reports/tasks/p85.md"
+    ],
+    "strict_original_parity_pass_claims": []
+  },
+  "evidence_bundle": {
+    "available": true,
+    "claim": {
+      "claimed_status": "BLOCKED",
+      "code": "CLAIM_SUPPORTED_TRUTHFUL_BLOCKED",
+      "reason": "parity_original=BLOCKED is truthful: original-vs-port parity is not demonstrated",
+      "supported": true
+    },
+    "component": {
+      "blockers": [
+        "0 original golden traces / 0 real original-vs-port screenshot pairs; only synthetic fixtures pass",
+        "p14 parity tool not merged into candidate tree; original game cache not present on this host"
+      ],
+      "evidence_files": [
+        {
+          "evidence_manifest_sha256_recorded": "5694ad0786955112e5307124fb7086399bec4c2d8bf03a98cfd159087722f637",
+          "evidence_manifest_sources": {
+            "original": 0,
+            "synthetic": 6
+          },
+          "exists": true,
+          "expected_sha256": "026cd13a1ef68f42aa9a48e17009febc47f646cf18ad91e43be87773e6e89d05",
+          "path": "parity_placeholder_evidence.json",
+          "sha256": "026cd13a1ef68f42aa9a48e17009febc47f646cf18ad91e43be87773e6e89d05"
+        }
+      ],
+      "status": "BLOCKED",
+      "summary": "Golden-trace parity vs original NOT demonstrated. Agent-21 audit: p14 parity tool on agent-17/p14@99ff3779 passes 6/6 synthetic gate + 54 tests but original goldens processed = 0 (original:0 synthetic:6); p14 not merged into candidate tree; original game cache absent on this host (no C:\\dgps4-cache); p52 screenshot comparator has synthetic fixtures only (no real original-vs-port frame pairs); p51 trace coverage is 3 synthetic scenarios only."
+    },
+    "components_sha256": "274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937",
+    "evidence_dir": "analysis/release_gate/final",
+    "evidence_errors": [],
+    "evidence_manifest_sha256": "e50cc314f8ab7fc77c87b93b3ae5e8d9602b52469dd997871edddbfaa9784fb2",
+    "stale_evidence": []
+  },
+  "frame_pair_evidence": {
+    "found": [],
+    "frame_pairs": 0,
+    "frame_pairs_passed": 0,
+    "verdict_counts": {}
+  },
+  "fresh_replays": {
+    "host_binary": null,
+    "requested": false,
+    "results": []
+  },
+  "gate": {
+    "available": false,
+    "error": "tools/parity/run_parity.py missing",
+    "gate": null,
+    "validate_manifest": null
+  },
+  "generated_utc": "2026-12-30T18:26:26Z",
+  "live_capture_evidence": {
+    "errors": [],
+    "ok": false,
+    "path": "analysis/parity/p89_live_original_capture_a34.json",
+    "present": false
+  },
+  "manifest": {
+    "bytes": null,
+    "entries_total": 0,
+    "errors": [
+      "manifest missing: tools/parity/goldens/manifest.json"
+    ],
+    "exists": false,
+    "gate_entries": 0,
+    "manifest_path": "tools/parity/goldens/manifest.json",
+    "ok": false,
+    "original_entries": [],
+    "original_gated": 0,
+    "original_reference_only": [],
+    "sha256": null,
+    "synthetic_entries": []
+  },
+  "parity_truth": {
+    "blockers": [
+      "0 original golden traces loaded in the candidate manifest",
+      "no port-vs-original trace diffs available (no committed port trace)",
+      "no semantic port-vs-original comparisons available"
+    ],
+    "exact_diffs_passed": 0,
+    "exact_diffs_total": 0,
+    "expected_component_status": "BLOCKED",
+    "frame_pairs": 0,
+    "frame_pairs_passed": 0,
+    "missing_port_screens": [],
+    "original_records": 0,
+    "original_screens_union": [],
+    "original_screenshot_records": 0,
+    "originals_count": 0,
+    "parity_demonstrated": false,
+    "port_screens_union": [],
+    "port_screenshot_records": 0,
+    "port_traces_evaluated": [],
+    "runtime_diffs_passed": 0,
+    "runtime_diffs_total": 0,
+    "screenshot_parity_demonstrated": false,
+    "semantic_matches": 0,
+    "semantic_total": 0,
+    "trace_parity_demonstrated": false
+  },
+  "root": "C:\\dgps4-a34\\work\\wt-p85",
+  "schema": "dgps4.p95.parity-closure-audit.v1",
+  "summary": {
+    "audit_ok": true,
+    "claimed_parity_status": "BLOCKED",
+    "committed_trace_count": 0,
+    "evidence_claim_checked": true,
+    "evidence_claim_code": "CLAIM_SUPPORTED_TRUTHFUL_BLOCKED",
+    "evidence_claim_reason": "parity_original=BLOCKED is truthful: original-vs-port parity is not demonstrated",
+    "evidence_claim_supported": true,
+    "evidence_errors": [],
+    "exact_diffs_passed": 0,
+    "exact_diffs_total": 0,
+    "exit_code": 0,
+    "expected_parity_component_status": "BLOCKED",
+    "frame_pair_verdicts": {},
+    "fresh_trace_count": 0,
+    "gate_entries_failed": null,
+    "gate_entries_passed": null,
+    "gate_loaded_only": null,
+    "gate_rc": null,
+    "gate_status": "not_run",
+    "host_smoke_status": "not_run",
+    "manifest_ok": false,
+    "manifest_sha256": null,
+    "missing_port_screens": [],
+    "original_gated": 0,
+    "original_provenance_ok": false,
+    "original_records": 0,
+    "original_reference_only": [],
+    "original_screenshot_records": 0,
+    "originals_count": 0,
+    "overall": "PARITY_NOT_STARTED",
+    "p14_present": false,
+    "parity_blockers": [
+      "0 original golden traces loaded in the candidate manifest",
+      "no port-vs-original trace diffs available (no committed port trace)",
+      "no semantic port-vs-original comparisons available"
+    ],
+    "parity_blockers_closed": 0,
+    "parity_blockers_total": 2,
+    "parity_demonstrated": false,
+    "port_screenshot_records": 0,
+    "port_traces_evaluated": 0,
+    "possible_parity_pass_claims": 1,
+    "real_frame_pairs": 0,
+    "real_frame_pairs_passed": 0,
+    "runtime_diffs_passed": 0,
+    "runtime_diffs_total": 0,
+    "semantic_matches": 0,
+    "semantic_total": 0,
+    "stale_evidence": [],
+    "strict_original_parity_pass_claims": 0
+  },
+  "tooling": {
+    "missing_required": [
+      "tools/parity/run_parity.py",
+      "tools/parity/goldens.py",
+      "tools/parity/diff.py",
+      "tools/parity/schema.py",
+      "tools/parity/replay.py",
+      "tools/parity/runner.py",
+      "tools/parity/goldens/manifest.json"
+    ],
+    "optional": {
+      "tools/parity/import_original_capture.py": null,
+      "tools/parity_audit/p89_live_capture_evidence.py": null,
+      "tools/parity_audit/p89_port_compare.py": null
+    },
+    "p14_present": false,
+    "required": {
+      "tools/parity/diff.py": null,
+      "tools/parity/goldens.py": null,
+      "tools/parity/goldens/manifest.json": null,
+      "tools/parity/replay.py": null,
+      "tools/parity/run_parity.py": null,
+      "tools/parity/runner.py": null,
+      "tools/parity/schema.py": null
+    }
+  },
+  "tree": {
+    "branch": "HEAD",
+    "dirty": false,
+    "git_error": "",
+    "head": "f32138b4f01e1ce838db38ff289ba395c95d1103"
+  }
+}
