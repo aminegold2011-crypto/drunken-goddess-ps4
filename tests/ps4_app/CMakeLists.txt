@@ -112,3 +112,31 @@ endif()
 if(NOT DG_TARGET_PS4)
   add_test(NAME dg_ps4_entry_real_flow_tests COMMAND dg_ps4_entry_real_flow_tests)
 endif()
+
+# p91 helper (agent-17): independent RuntimeEngine host integration test
+# ported from p28 onto the p95-base tree. Cross-checks RuntimeEngine against
+# direct recovered module calls (boot slice, UI flow, full-round scenario),
+# disk DGRS reload, the lose branch, state telemetry emission through
+# config.telemetry and attachTelemetry(), and the explicit no-assets overlay
+# failure. Host-only test target (no PS4 SDK headers).
+add_executable(dg_ps4_runtime_engine_host_tests test_runtime_engine_host.cpp)
+target_link_libraries(dg_ps4_runtime_engine_host_tests PRIVATE
+  dg_ps4_app
+  dg_core
+  dg_ui
+  dg_persistence
+  dg_warnings
+)
+target_compile_features(dg_ps4_runtime_engine_host_tests PRIVATE cxx_std_17)
+set_target_properties(dg_ps4_runtime_engine_host_tests PROPERTIES CXX_EXTENSIONS OFF)
+target_compile_definitions(dg_ps4_runtime_engine_host_tests PRIVATE
+  DG_RUNTIME_ENGINE_HOST_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/../.."
+)
+if(MSVC)
+  target_compile_options(dg_ps4_runtime_engine_host_tests PRIVATE /W4 /utf-8)
+else()
+  target_compile_options(dg_ps4_runtime_engine_host_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()
+if(NOT DG_TARGET_PS4)
+  add_test(NAME dg_ps4_runtime_engine_host_tests COMMAND dg_ps4_runtime_engine_host_tests)
+endif()
