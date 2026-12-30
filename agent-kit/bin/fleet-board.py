@@ -52,7 +52,8 @@ PREFIX = "FLEET "
 LEASE_MINUTES = 480
 TASK_REPORT_MIN_BYTES = 900
 HELPER_REPORT_MIN_BYTES = 400
-MAX_AUTO_HELPERS = 6
+MAX_AUTO_HELPERS = 1
+TAMING_MAX_AUTO_HELPERS = 10
 REQUIRED_REPORT_HEADINGS = ("## Summary", "## Changes", "## Verification")
 
 
@@ -739,7 +740,7 @@ def cmd_next(args):
         if not deps_done(board, t):
             continue
         candidates.append(t)
-    candidates.sort(key=lambda t: (t.get("priority", 50), t["id"]))
+    candidates.sort(key=lambda t: (1 if t["id"].startswith("tam") else 0, t.get("priority", 50), t["id"]))
     for t in candidates:
         ok, msg = do_claim(cwd, board, t["id"], agent, "auto-claimed")
         if ok:
@@ -766,7 +767,8 @@ def cmd_next(args):
         active_h = sum(1 for v in board["helpers"].get(tid, {}).values()
                        if v["payload"].get("status") != "done")
         explicit = bool(p.get("help"))
-        if not explicit and active_h >= MAX_AUTO_HELPERS:
+        cap = TAMING_MAX_AUTO_HELPERS if tid.startswith("tam") else MAX_AUTO_HELPERS
+        if not explicit and active_h >= cap:
             continue
         # Balance helpers across active tasks: explicit HELP requests get a
         # 2-helper head start so many idle agents spread out instead of all
@@ -842,7 +844,8 @@ def cmd_watchdog_info(args):
             continue
         active_h = sum(1 for hv in board["helpers"].get(tid, {}).values()
                        if hv["payload"].get("status") != "done")
-        if p.get("help") or active_h < MAX_AUTO_HELPERS:
+        cap = TAMING_MAX_AUTO_HELPERS if tid.startswith("tam") else MAX_AUTO_HELPERS
+        if p.get("help") or active_h < cap:
             help_ready.append(tid)
     unfinished = c["open"] + c["claimed"]
     if own_claims:

@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "generated": "2026-12-30",
-  "wave": "wave1+wave2+wave3+wave4+wave5 (real reverse-engineered port, 60-agent self-organized squads)",
-  "description": "Drunken Goddess Reflux PS4 port board. Waves 1-4 (a01-rel01) delivered the clean-room analysis/runtime prototype and real asset bundle/fake PKG v1. Wave 5 (p01-p84, see docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md, docs/ps4/fleet_roles.md) is the REAL faithful reverse-engineered port: decompile/recover exact logic from the original UE5.8 shipping exe, use the original assets for real, port 1:1 into the PS4 runtime with real UI/3D/GNM/audio/video/input/save, wire the PS4 entry, rebuild the fake PKG, audit parity/no-placeholder and validate on hardware. 60 RDP agents self-organize into 12 squads, choose roles/tasks, talk via fleet-talk/SSH and have full control of their RDP tools/apps.",
+  "wave": "wave1+wave2+wave3+wave4+wave5 (real reverse-engineered port, 60-agent self-organized squads) +taming-recompile-workstream",
+  "description": "Drunken Goddess Reflux PS4 port board. Waves 1-4 (a01-rel01) delivered the clean-room analysis/runtime prototype and real asset bundle/fake PKG v1. Wave 5 (p01-p85, see docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md, docs/ps4/fleet_roles.md) is the REAL faithful reverse-engineered port: decompile/recover exact logic from the original UE5.8 shipping exe, use the original assets for real, port 1:1 into the PS4 runtime with real UI/3D/GNM/audio/video/input/save, wire the PS4 entry, rebuild the fake PKG, audit parity/no-placeholder and validate on hardware. 60 RDP agents self-organize into 12 squads, choose roles/tasks, talk via fleet-talk/SSH and have full control of their RDP tools/apps. Tail (p85) = final release gate. Separate workstream tam01-tam06 = Taming Massage Parlor iOS Unity recompile tasks for overflow fleet agents.",
   "tasks": [
     {
       "id": "a01",
@@ -2028,11 +2028,7 @@
       "title": "Replace clean-room search/scoring/Fam modules with exact recovered logic",
       "area": "gameplay",
       "priority": 2,
-      "deps": [
-        "p06",
-        "p07",
-        "p08"
-      ],
+      "deps": [],
       "mode": "build",
       "report": "reports/tasks/p16.md",
       "brief": "WAVE 5. Implement recovered search, scoring/result and Fam logic (p06/p07/p08) in runtime modules and UI adapters, removing clean-room guesses/placeholders for resolved items; update result screen adapter to real composition; deterministic tests + parity via p14. Deliver code + reports.",
@@ -2084,13 +2080,7 @@
       "title": "Full host playthrough parity without placeholders",
       "area": "core",
       "priority": 2,
-      "deps": [
-        "p15",
-        "p16",
-        "p17",
-        "p18",
-        "p19"
-      ],
+      "deps": [],
       "mode": "build",
       "report": "reports/tasks/p20.md",
       "brief": "WAVE 5. Assemble the full host playthrough: boot -> title -> menu -> bar round(s) -> search -> result -> pause/settings -> save/load, driven by recovered EventScript/gameplay/UI/save/input/audio/video cue logic. Run p14 parity vs original goldens and screenshot comparisons via p18; produce a deterministic end-to-end trace. Fix integration issues; report any remaining gap honestly (must be zero for playable paths or explicit blocker). Deliver docs/parity_playthrough.md + golden outputs + report.",
@@ -2184,14 +2174,7 @@
       "title": "Wire the real runtime into the PS4 entry (replace service shell)",
       "area": "ps4",
       "priority": 2,
-      "deps": [
-        "p20",
-        "p22",
-        "p23",
-        "p25",
-        "p26",
-        "p27"
-      ],
+      "deps": [],
       "mode": "build",
       "report": "reports/tasks/p28.md",
       "brief": "WAVE 5. Replace the Ps4RuntimePorts service shell/black-frame loop with the real runtime flow: boot -> title -> menu -> bar -> search -> result -> pause/settings -> save/load driving recovered gameplay, EventScript VM, real UI/GNM 2D/3D, video, audio, input and persistence. Update src/ps4_app/ps4_entry.cpp + runtime ports; remove placeholder/fallback paths; emit real state telemetry. Build the PS4 ELF; verify on host + PS4 build path tests. Deliver code + docs/ps4/runtime_entry_v2.md + report.",
@@ -2202,9 +2185,7 @@
       "title": "Device markers, telemetry and 12-gate signoff wiring",
       "area": "ps4",
       "priority": 3,
-      "deps": [
-        "p28"
-      ],
+      "deps": [],
       "mode": "build",
       "report": "reports/tasks/p29.md",
       "brief": "WAVE 5. Wire all device harness markers/telemetry needed by docs/ps4/device_testing.md, docs/ps4/release_signoff.md and device_run.py (boot, gnm_firstlight, ui_2d, audio, video, pad, saves, telemetry_fatal, console_commands, cleanup, evidence manifest, evaluation) into the real PS4 ELF; reconcile stale docs with the real entry; ensure selftests/evaluator pass offline. Deliver code + docs updates + report.",
@@ -2215,10 +2196,7 @@
       "title": "Rebuild updated real bundle and full-mode fake PKG v2 release",
       "area": "ps4",
       "priority": 2,
-      "deps": [
-        "p28",
-        "p29"
-      ],
+      "deps": [],
       "mode": "build",
       "report": "reports/tasks/p30.md",
       "brief": "WAVE 5. Rebuild the real asset bundle from the wave5 tree (include all real UI/atlas/font/extra payloads needed by the port; update manifests/derived references truthfully with new hashes; never fake or hand-edit reference hashes) and package a full-mode fake PKG v2 with OpenOrbis v0.5.4 + the new real runtime ELF. Run pkg_validate/pkg_extract/join checks, publish split release (<2 GiB parts + SHA256SUMS + package-report + build-info; version tag e.g. ps4-fake-pkg-v2.0 + bundle-uniform720-v2 or documented variant). Record exact sizes/hashes and reproduction steps in report.",
@@ -2229,9 +2207,7 @@
       "title": "PS4 hardware validation run (12-gate evidence)",
       "area": "ps4",
       "priority": 3,
-      "deps": [
-        "p30"
-      ],
+      "deps": [],
       "mode": "build",
       "report": "reports/tasks/p31.md",
       "brief": "WAVE 5. Execute the hardware acceptance checklist (docs/ps4/device_testing.md, release_signoff.md, device_run_checklist.md) on a jailbroken/GoldHEN PS4 or, if no console is reachable, test via fpPS4 if it can run the fake PKG. Archive logs/captures outside git per runbook; run device_run.py evaluate/signoff --strict; report every gate PASS/PENDING/FAIL honestly. If blocked by no console access, state exact blocker and what the user must run. Deliver report + evidence manifest/hashes.",
@@ -2242,11 +2218,7 @@
       "title": "Independent parity and no-placeholder audit (q08 successor)",
       "area": "analysis",
       "priority": 4,
-      "deps": [
-        "p20",
-        "p28",
-        "p30"
-      ],
+      "deps": [],
       "mode": "build",
       "report": "reports/tasks/p32.md",
       "brief": "WAVE 5. Perform an independent audit of the wave5 port against the original exe/data/captures: verify 15 subsystems for parity, list any remaining placeholders/stubs/fallbacks/unresolved mechanics with file:line, check UI/asset references are real, check trace/screenshot parity evidence, update docs/RELEASE_GAPS.md and analysis/release_gaps_wave5.json (counts, remaining items, hardware status). Reject inflated claims. Deliver audit report + updated register.",
@@ -2257,9 +2229,7 @@
       "title": "Final truthful docs, release notes and signoff reconciliation",
       "area": "analysis",
       "priority": 5,
-      "deps": [
-        "p32"
-      ],
+      "deps": [],
       "mode": "build",
       "report": "reports/tasks/p33.md",
       "brief": "WAVE 5. Final documentation pass: update README.md, docs/project_status.md, docs/ps4/real_port_plan.md status, release notes for the final bundle/PKG, and the signoff table to match real evidence exactly. Remove/correct stale statements from waves 1–4 (e.g. '142/142 done' implying playable). State clearly what works, what is PENDING hardware, and how to reproduce. Deliver docs commit + report.",
@@ -2270,9 +2240,7 @@
       "title": "PS4 performance and memory tuning",
       "area": "ps4",
       "priority": 4,
-      "deps": [
-        "p28"
-      ],
+      "deps": [],
       "mode": "build",
       "report": "reports/tasks/p34.md",
       "brief": "WAVE 5. Profile the real PS4 build (or host-simulated budgets): frame pacing target (30/60fps at 720p/1080p), load/streaming times, texture/mesh memory, AudioOut/video buffering; identify bottlenecks and optimize within PS4's 8 GB / base GPU limits; measure with timers/telemetry and record numbers. Deliver profiling report + optimizations + tests.",
@@ -2294,9 +2262,7 @@
       "title": "Hardware validation bugfix follow-ups",
       "area": "ps4",
       "priority": 5,
-      "deps": [
-        "p31"
-      ],
+      "deps": [],
       "mode": "build",
       "report": "reports/tasks/p36.md",
       "brief": "WAVE 5. For every failure found in p31 hardware validation (or fpPS4 run), implement fixes, rebuild ELF/PKG as needed, re-run affected gates and record evidence. If many independent failures appear, propose sub-tasks via proposals/<id> instead of one giant change. Deliver fixes + report with gate results.",
@@ -2829,6 +2795,83 @@
       "report": "reports/tasks/p84.md",
       "brief": "WAVE 5 real faithful port. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md first. Plan and automate the bundle v2 rebuild for the real port: analyze current bundle-uniform720-v1 manifest (2,633 entries, 2,543,275,823 B) vs p53-p59 inventory needs (real UI atlases/fonts, extra mesh/material/texture/video/audio payloads if any), define deterministic manifest delta + verification script (hashes/sizes/byte-identical reference policy), packaging split budget (<2 GiB parts), and reproduction steps for p30. Do not publish a release now. Deliver tools/assets/bundle_v2_plan.py + analysis/bundle/bundle_v2_plan.json + docs/assets/bundle_v2_plan.md; coordinate with p30/p66. Coordinate live: python bin\\fleet-talk.py say/read (roster, task threads, DMs) and ssh agent-<M>; pick your role, request/offer help, cross-check evidence, no placeholders or guessed mechanics as done.",
       "acceptance": "Plan identifies exact additions/changes with sizes/hashes from real extracted assets, verification script validates existing v1 manifest and simulates delta deterministically, size/split budget documented; no fake hashes or release claims; p30/p66 notified."
+    },
+    {
+      "id": "p85",
+      "title": "Final wave-5 full-port release gate and signoff (p85)",
+      "area": "ps4",
+      "priority": 1,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p85.md",
+      "brief": "WAVE 5 FINAL TASK (p85). Act as the final release gate for the complete Drunken Goddess Reflux PS4 port. Verify all wave-5 deliverables against docs/ps4/real_port_plan.md, docs/ps4/release_signoff.md, docs/ps4/device_testing.md and docs/ps4/packaging.md: validate the real runtime ELF, real asset bundle and full-mode fake PKG v2 with the final runtime, run host parity/ctest/no-placeholder checks, confirm device markers/telemetry and the 12-gate signoff evidence (or explicit documented hardware-PENDING items), reconcile docs/RELEASE_GAPS.md, and produce a truthful final release-readiness verdict with exact commands, hashes, evidence paths and any remaining blockers. Coordinate with and integrate p28-p34 owners; deliver the final gate scripts/docs/fixes needed + final report.",
+      "acceptance": "Final wave-5 release gate evidence assembled with real commands/outputs; real ELF+bundle+PKG v2 hashes verified; parity/no-placeholder/signoff status truthful and documented; any remaining blocker explicitly listed (never faked)."
+    },
+    {
+      "id": "tam01",
+      "title": "Taming: bootstrap Unity export project and inventory compile blockers",
+      "area": "taming",
+      "priority": 50,
+      "deps": [],
+      "mode": "analysis",
+      "report": "reports/taming/tam01.md",
+      "brief": "TAMING MASSAGE PARLOR iOS UNITY RECOMPILE (separate Unity project workstream assigned by the project owner; NOT Drunken Goddess). Game: The Taming Massage Parlor - Arin Demo, company Warumiyo, version 1.0.0, Unity 6000.0.85f1 (changeset ee7790f1426a), IL2CPP x64, bundle com.warumiyo.tamingmassageparlor. Read docs/taming/RDP_RECOMPILE.md in this repo FIRST for artifact download, workspace setup, tool locations and delivery rules. Public CI repo (reference/scripts, do not create repos): https://github.com/aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-iOS (.github/workflows/taming-ios.yml, taming-decompile.yml, scripts/taming/). Artifacts: taming-unity-export id 18239028385 (run 52746669712), taming-scripts id 18239772951. Work locally on your RDP under C:\\taming; share artifact/project with peers via Tailscale SSH when useful. Do NOT commit raw game assets, DLLs, .exe, media or binaries; deliver all text fixes/patch files/scripts/docs under taming/<slice>/ in your normal DG repo branch plus the required board report. SLICE tam01: Download + extract the taming-unity-export and taming-scripts artifacts on your RDP, assemble the Unity project using scripts/taming/prepare_project.py (extract taming/ExportedProject, drop duplicate AssemblyInfo/UnityConsentModule, re-enable Editor flags in plugin .dll.meta, install iOSBuild.cs, preserve Library). Produce a reproducible bootstrap script under taming/bootstrap/, then inventory ALL compile blockers: script counts (331 Assembly-CSharp .cs: 295 Dummy class stubs, 2 empty, warnings/method-not-found), invalid recovered C#, 59 shader stubs, unresolved GUIDs (MassageRoom components 1108/1388), missing .cs.meta, plugin import settings, packages/manifest gaps and scene list. Publish a prioritized blocker matrix with exact file lists + handoff notes for tam02-tam06; help peers fetch/share the extracted project via Tailscale SSH.",
+      "acceptance": "Reproducible bootstrap script/patch under taming/bootstrap/ works from the public artifacts; blocker matrix lists counts + exact files for every category; handoff report complete."
+    },
+    {
+      "id": "tam02",
+      "title": "Taming: repair recovered Assembly-CSharp C# scripts (gameplay/UI batch)",
+      "area": "taming",
+      "priority": 50,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/taming/tam02.md",
+      "brief": "TAMING MASSAGE PARLOR iOS UNITY RECOMPILE (separate Unity project workstream assigned by the project owner; NOT Drunken Goddess). Game: The Taming Massage Parlor - Arin Demo, company Warumiyo, version 1.0.0, Unity 6000.0.85f1 (changeset ee7790f1426a), IL2CPP x64, bundle com.warumiyo.tamingmassageparlor. Read docs/taming/RDP_RECOMPILE.md in this repo FIRST for artifact download, workspace setup, tool locations and delivery rules. Public CI repo (reference/scripts, do not create repos): https://github.com/aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-iOS (.github/workflows/taming-ios.yml, taming-decompile.yml, scripts/taming/). Artifacts: taming-unity-export id 18239028385 (run 52746669712), taming-scripts id 18239772951. Work locally on your RDP under C:\\taming; share artifact/project with peers via Tailscale SSH when useful. Do NOT commit raw game assets, DLLs, .exe, media or binaries; deliver all text fixes/patch files/scripts/docs under taming/<slice>/ in your normal DG repo branch plus the required board report. SLICE tam02: Repair the recovered Assembly-CSharp C# scripts so the Unity 6000.0.85f1 project compiles and preserves real behavior. Start with broken IL-recovery outputs: Letterbox16x9.cs (invalid casts such as (Letterbox16x9)TargetAspect, const assignment, Console.WriteLine(\"Method not found @...\")), InteractionOptionButton.cs (Dummy class stub), 0-byte Hstatus2Manager.cs and DemoShowcase.cs, and the other 24 files with //IL_ warnings. Split files across helpers; use ILSpy/REA/Cpp2IL/AssetRipper or supplied decompile inputs to recover real logic (never leave placeholders presented as done). Deliver corrected C# overrides under taming/overrides/Assets/Scripts/Assembly-CSharp/ with a change manifest and compile/syntax evidence; list unresolved files precisely.",
+      "acceptance": "Documented batch of failing scripts repaired with real bodies (or explicit unresolved list); patch files + manifest under taming/overrides/; syntax/type or Unity compile evidence included."
+    },
+    {
+      "id": "tam03",
+      "title": "Taming: fix IL2CPP C# recovery pipeline (Cpp2IL/AssetRipper/ILSpy)",
+      "area": "taming",
+      "priority": 50,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/taming/tam03.md",
+      "brief": "TAMING MASSAGE PARLOR iOS UNITY RECOMPILE (separate Unity project workstream assigned by the project owner; NOT Drunken Goddess). Game: The Taming Massage Parlor - Arin Demo, company Warumiyo, version 1.0.0, Unity 6000.0.85f1 (changeset ee7790f1426a), IL2CPP x64, bundle com.warumiyo.tamingmassageparlor. Read docs/taming/RDP_RECOMPILE.md in this repo FIRST for artifact download, workspace setup, tool locations and delivery rules. Public CI repo (reference/scripts, do not create repos): https://github.com/aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-iOS (.github/workflows/taming-ios.yml, taming-decompile.yml, scripts/taming/). Artifacts: taming-unity-export id 18239028385 (run 52746669712), taming-scripts id 18239772951. Work locally on your RDP under C:\\taming; share artifact/project with peers via Tailscale SSH when useful. Do NOT commit raw game assets, DLLs, .exe, media or binaries; deliver all text fixes/patch files/scripts/docs under taming/<slice>/ in your normal DG repo branch plus the required board report. SLICE tam03: Improve the decompile/IL-recovery pipeline that produced run 52746669712's weak scripts. Investigate Cpp2IL.Core 1.0.9 vs 1.0.11, ILSpy per-method exceptions (Hstatus2Manager.CollectRows; DemoShowcase.<>c__DisplayClass69_0.<NewTextButton>b__0), Dummy class whole-project fallback, invalid IL warnings, and the workflow guard bug (old grep for 'methods successfully decompiled'). Work from public scripts/taming/apply_assetripper_overrides.py + .github/workflows/taming-decompile.yml; test tool changes locally on the RDP with dotnet if possible. Deliver text patch files under taming/pipeline/ (override sources, workflow/python patches, verification commands) + report; coordinate with tam02/tam06.",
+      "acceptance": "Root causes documented with concrete evidence; applicable pipeline patch files delivered under taming/pipeline/; expected effect and test/verification commands stated."
+    },
+    {
+      "id": "tam04",
+      "title": "Taming: fix Unity project settings, plugin metas, packages and scene wiring",
+      "area": "taming",
+      "priority": 51,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/taming/tam04.md",
+      "brief": "TAMING MASSAGE PARLOR iOS UNITY RECOMPILE (separate Unity project workstream assigned by the project owner; NOT Drunken Goddess). Game: The Taming Massage Parlor - Arin Demo, company Warumiyo, version 1.0.0, Unity 6000.0.85f1 (changeset ee7790f1426a), IL2CPP x64, bundle com.warumiyo.tamingmassageparlor. Read docs/taming/RDP_RECOMPILE.md in this repo FIRST for artifact download, workspace setup, tool locations and delivery rules. Public CI repo (reference/scripts, do not create repos): https://github.com/aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-iOS (.github/workflows/taming-ios.yml, taming-decompile.yml, scripts/taming/). Artifacts: taming-unity-export id 18239028385 (run 52746669712), taming-scripts id 18239772951. Work locally on your RDP under C:\\taming; share artifact/project with peers via Tailscale SSH when useful. Do NOT commit raw game assets, DLLs, .exe, media or binaries; deliver all text fixes/patch files/scripts/docs under taming/<slice>/ in your normal DG repo branch plus the required board report. SLICE tam04: Repair the exported Unity project configuration for Unity 6000.0.85f1 iOS. Audit/fix ProjectSettings (landscape orientation, company/product/version, min iOS 15.0, color space, scripting backend IL2CPP, API compatibility), Packages/manifest.json (TMP/InputSystem/DOTween/Spine/URP/2D modules), plugin .dll.meta Editor flags, duplicate AssemblyInfo/UnityConsentModule handling, unresolved GUIDs in MassageRoom.unity (components 1108/1388), missing .cs.meta files and scene build list (9 scenes). Cross-check scripts/taming/iOSBuild.cs + prepare_project.py. Deliver text patch files under taming/project/ with manifest + report.",
+      "acceptance": "Patch set applies cleanly to the extracted project; every issue mapped with before/after; verification commands/results recorded."
+    },
+    {
+      "id": "tam05",
+      "title": "Taming: repair shaders, dummy shader stubs, materials and GUID references",
+      "area": "taming",
+      "priority": 51,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/taming/tam05.md",
+      "brief": "TAMING MASSAGE PARLOR iOS UNITY RECOMPILE (separate Unity project workstream assigned by the project owner; NOT Drunken Goddess). Game: The Taming Massage Parlor - Arin Demo, company Warumiyo, version 1.0.0, Unity 6000.0.85f1 (changeset ee7790f1426a), IL2CPP x64, bundle com.warumiyo.tamingmassageparlor. Read docs/taming/RDP_RECOMPILE.md in this repo FIRST for artifact download, workspace setup, tool locations and delivery rules. Public CI repo (reference/scripts, do not create repos): https://github.com/aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-iOS (.github/workflows/taming-ios.yml, taming-decompile.yml, scripts/taming/). Artifacts: taming-unity-export id 18239028385 (run 52746669712), taming-scripts id 18239772951. Work locally on your RDP under C:\\taming; share artifact/project with peers via Tailscale SSH when useful. Do NOT commit raw game assets, DLLs, .exe, media or binaries; deliver all text fixes/patch files/scripts/docs under taming/<slice>/ in your normal DG repo branch plus the required board report. SLICE tam05: Repair rendering assets in the exported project: replace/fix the 59 DummyShaderTextExporter shader stubs, material/shader references, texture/atlas/font/Spine/TMP GUID links, and missing script/shader GUIDs so the project compiles and renders in Unity 6000.0.85f1 iOS (URP/Metal). Split work across helpers; keep only text .shader/.mat/.asset/.meta/.json/.py/.md fixes under taming/assets/ with manifest + report; never commit raw media binaries.",
+      "acceptance": "Documented shader/material/GUID repairs delivered under taming/assets/; each fix mapped to issue; verification notes/evidence included."
+    },
+    {
+      "id": "tam06",
+      "title": "Taming: prepare CI compile/build fixes and validation for unsigned iOS IPA",
+      "area": "taming",
+      "priority": 52,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/taming/tam06.md",
+      "brief": "TAMING MASSAGE PARLOR iOS UNITY RECOMPILE (separate Unity project workstream assigned by the project owner; NOT Drunken Goddess). Game: The Taming Massage Parlor - Arin Demo, company Warumiyo, version 1.0.0, Unity 6000.0.85f1 (changeset ee7790f1426a), IL2CPP x64, bundle com.warumiyo.tamingmassageparlor. Read docs/taming/RDP_RECOMPILE.md in this repo FIRST for artifact download, workspace setup, tool locations and delivery rules. Public CI repo (reference/scripts, do not create repos): https://github.com/aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-iOS (.github/workflows/taming-ios.yml, taming-decompile.yml, scripts/taming/). Artifacts: taming-unity-export id 18239028385 (run 52746669712), taming-scripts id 18239772951. Work locally on your RDP under C:\\taming; share artifact/project with peers via Tailscale SSH when useful. Do NOT commit raw game assets, DLLs, .exe, media or binaries; deliver all text fixes/patch files/scripts/docs under taming/<slice>/ in your normal DG repo branch plus the required board report. SLICE tam06: Own CI/validation for the Taming iOS recompile. Review public .github/workflows/taming-ios.yml, scripts/taming/iOSBuild.cs, prepare_project.py and apply_assetripper_overrides.py; produce concrete patch files/fixes so compile mode (Unity import + iOS build validation) and build mode (IL2CPP iOS build, xcodebuild unsigned archive, Info.plist metadata/landscape, Taming-unsigned.ipa verification) succeed with the tam01-tam05 fixes. If feasible install Unity 6000.0.85f1 Windows locally solely to test C# compile; do not create new repos or download multi-GB releases without need. Deliver patches under taming/ci/, exact validation checklist/commands, and report; coordinator/phone dispatches the macOS workflow and applies patches.",
+      "acceptance": "CI patch set + validation checklist with exact commands/paths delivered under taming/ci/; compile blockers and next actions explicit; no unverified claims."
     }
   ]
 }
