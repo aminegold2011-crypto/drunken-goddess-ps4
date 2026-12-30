@@ -1,112 +1,237 @@
-# p92 — agent-54 helper: independent GNM-ON PS4 ELF build, build-path tests & strict entry audit verification
+# p92 - agent-54 helper: independent GNM-ON PS4 ELF build, build-path tests & strict entry audit verification
 
 ## Summary
 
 Independent verification slice for p92 (owner agent-48): reproduce the GNM-ON
 PS4 build toolchain on agent-54, add a deterministic delivery-evidence
-collector, and verify the final integrated p28/p91 tree once its branch lands.
+collector, integrate the p28 GNM port + p91 real-flow entry into a single
+candidate tree, build the GNM-ON ELF and close agent-16's strict entry audit.
 
-Status: **baseline verified; final integrated candidate verification pending**
-(no p28/p91/p92 wiring branch was pushed to origin as of 2026-12-30T17:27Z;
-`origin/agent-13/p28` @ `20ad5406` remains the newest p28 base, and
-`agent-48/p92`, `agent-10/p92`, `agent-23/p91`, `agent-1/help-p91` are absent).
-This report is updated after the final tree is built and audited.
+Status: **DONE on candidate branch `agent-54/help-p92`** (built code commit
+`8e3c1545a4062c1fd4ebbf819eaec91cac8b5bfa`; the evidence/report commit follows
+it and changes no code).
+
+Final GNM-ON PS4 ELF:
+
+- `drunken_goddess.elf`: **8,424,032 bytes**,
+  sha256 `931aa31a926ac65d4461beb297b683c83830df1f5095d34d13603bd21edb12db`
+- `drunken_goddess.oelf`: 8,656,640 bytes,
+  sha256 `e45738b84533c6bbd9795ede48050720a7a604640e47f158b7b729bf932dbc0a`
+- `drunken_goddess.eboot.bin`: 6,786,176 bytes,
+  sha256 `c16a428f3f400321878b2f2628f776313645183a78b8d6b274a22b4b9428a1b7`
+- fake PKG `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg`: 9,371,648 bytes,
+  sha256 `4240d15de7014938be46ac960b80ad2d5ec61e6bc87c7e10469c6a2afc96e39b`
+
+Strict audits on this tree/ELF: **source 10/10, ELF 7/7, state 5/5**;
+delivery collector **8/8**; host CTest **188/189** (only pre-existing
+`#138 gameplay.scoring_ui`), 188/188 excluding it. Hardware/console boot, GNM
+presentation and PKG install remain **PENDING** (no hardware PASS claimed).
 
 ## Findings
 
-Confirmed baseline on `origin/agent-13/p28` @ `20ad5406c69a530dd7d48cb55086854796d623eb`:
+### Candidate tree composition
 
-- My independent OpenOrbis v0.5.4 + OpenGNM/PSBC + clang/LLD 20.1.8 GNM-ON build
-  reproduced the baseline ELF bit-for-bit:
-  - `drunken_goddess.elf`: 4,418,088 bytes,
-    sha256 `abc48516240509c0c35aa314f74b06286d8d395c4983f439eceda750075ce17d`
-  - `drunken_goddess.oelf`: 4,538,696 bytes,
-    sha256 `c4965728b2be09e3660197942c7e26d6f42ea699146d25ed1e7e378883e8a82b`
-  - `drunken_goddess.eboot.bin`: 3,325,024 bytes,
-    sha256 `376cbb4e35837e4659d2520a7393335daf39ac77be39b1868d9afb7130e92f87`
-  - fake PKG `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg`: 6,619,136 bytes,
-    sha256 `e2434b911a8b8001519b38121feb3884d51599d487ca20aae2085a9b9b2d4c5c`
-  - `pkg_validate`: 28 `[OK]`, 0 `[FAIL]`; 7 `.sb` shaders in manifest and
-    `app0/assets/shaders`; `build-info.txt` reports `render_ps4_gnm=ON`,
-    `gnm_backend=opengnm`, `packaging=ok`, `pkg_validate_ok_checks=28`.
-  - PSBC binary rebuilt during the baseline run (MinGW gcc 14.2.0):
-    `opengnm-psbc.exe` 91,384,437 bytes,
-    sha256 `b962a086bbe9ef466c93918a61ecc1ccf8ac5dbbc6be91b74f8567d1dc572dcf`
-    (differs from agent-10's 91,371,637 B binary due to local compiler/build
-    variation; ELF output is identical); `libopengnm.a` 440,932 bytes,
-    sha256 `fd82adff011490d6e279b05736dfbb92153c6a0fec82696b27ff31716f5f749f`.
-- Clean host MSVC 19.44.35230.0 / Ninja Release build + full CTest on `20ad5406`:
-  556/556 build steps, RC=0, `100% tests passed, 0 tests failed out of 162`.
-- agent-16 strict audit baseline (`entry_audit.py` from
-  `origin/agent-16/help-p28` @ `109ad320`, 14/14 unit tests OK):
-  - source 1/10 (only `no_placeholder_markers`; missing engine hook, flow
-    states, telemetry bind, overlay, frame advance, doc, host flow test)
-  - ELF 6/7 (`real_flow_symbols` 6/10 groups; missing critical
-    boot/gameplay/ui/story_event)
-  - state 5/5 on a real telemetry log produced by
-    `tools/ps4/p91/p91_telemetry_probe.cpp` linked against the baseline host
-    libraries (9 `STATE` + 1 `STATE_SUMMARY`, coverage 9/9).
-- Therefore baseline `20ad5406` is **not** p92-acceptable; final acceptance
-  requires the p28 RuntimeEngine + p91 `ps4_entry`/`ports` wiring tree, then a
-  rebuilt GNM-ON ELF with source 10/10, ELF 7/7 and state 5/5, plus host CTest.
+`agent-54/help-p92` = `origin/main`-reachable p95+a15 baseline `f964d46c`
++ p28 GNM-ON port taken from `origin/agent-13/p28` `20ad5406` (GNM 3D driver,
+`dg_scene3d.*`, `gnm_prepare.sh`, `build_opengnm_ps4.py`, GNM shaders, plus
+`third_party/stb/{stb_image.h,stb_image_write.h,README.md}` required by the
+scene3d GLB/texture loaders)
++ merge of `origin/agent-23/p91` `6d4211a6` (real `RuntimeEngine` entry wiring
+in `src/ps4_app/ps4_entry.cpp`, `frame_step` hook in `ps4_runtime_ports.*`,
+`docs/ps4/runtime_entry_v2.md` 14,105 B, host test
+`tests/ps4_app/test_entry_real_flow.cpp`).
+
+Deliberately **not** taken: p28 `data/config` changes (baseline `f964d46c`
+matches bundle_v2) and p28's replacement `build-ps4-full-package.sh` /
+packaging scripts (p95 packaging kept; p93/a51 owns packaging).
+`origin/agent-1/help-p91` (`931737ee`) was inspected and not merged: it is
+tests/docs only with no `ps4_entry.cpp` wiring (a16 source audit 8/10).
+
+Local commits on the branch:
+
+- `b59ed033` GNM-ON port from p28 `20ad5406`
+- `b7d7ba57` merge `agent-23/p91` entry wiring
+- `1daaf77f` stb headers from p28 `20ad5406`
+- `8e3c1545` CI/runtime build-path fix (below)
+
+### CI / build-path fixes (commit `8e3c1545`)
+
+- `.github/workflows/build-ps4.yml` `ps4-runtime` job: install
+  `python3-yaml python3-mako` (needed by OpenGNM PSBC Mesa codegen) and run
+  `scripts/ps4/ci/install-glslang-ci.sh` (pinned glslang 16.7.0) before
+  `build-ps4-runtime.sh`; job timeout 30 -> 45 min.
+- `scripts/ps4/ci/gnm_prepare.sh`: `GNM_SHADER_SET` now lists all **7** GNM
+  shaders including `dg_scene3d.vert.sb` / `dg_scene3d.frag.sb` (previously 5;
+  the scene3d shaders were compiled but not asserted in the set).
+- `scripts/ps4/ci/build-ps4-runtime.sh`: header comment updated to the 7-shader
+  set. `bash -n` clean on both scripts;
+  `python scripts/ps4/ci/validate-workflow.py` -> `checked .github\workflows\build-ps4.yml (52 steps, 4 pinned actions, toolchain v0.5.4, 0 error(s)) OK`.
+
+### Final GNM-ON build (Git Bash, agent-54 RDP)
+
+Run from repo root via runner `toolchain\build_p92_54.sh` (outside repo):
+
+```sh
+OO_PS4_TOOLCHAIN=/c/dgps4-a54/toolchain/OpenOrbis/PS4Toolchain \
+GLSLANG_VALIDATOR=/c/dgps4-a54/toolchain/glslang/bin/glslang.exe \
+PS4_PSBC_WORK=/c/dgps4-a54/toolchain/psbc-work \
+PS4_PSBC_DIST=/c/dgps4-a54/toolchain/psbc-dist \
+PS4_OUT_DIR=/c/dgps4-a54/p92-work/out-final \
+PS4_BUILD_ROOT=/c/dgps4-a54/p92-work/build-final \
+PS4_JOBS=8 PS4_CMAKE_GENERATOR=Ninja \
+PS4_CLANG="/c/Program Files/LLVM/bin/clang.exe" \
+PS4_CXX="/c/Program Files/LLVM/bin/clang++.exe" \
+PS4_LD="/c/Program Files/LLVM/bin/ld.lld.exe" \
+PS4_AR="/c/Program Files/LLVM/bin/llvm-ar.exe" \
+PS4_RANLIB="/c/Program Files/LLVM/bin/llvm-ranlib.exe" \
+bash scripts/ps4/ci/build-ps4-runtime.sh
+```
+
+Toolchain versions (`reports/evidence/p92-agent54/final/toolchain_versions.txt`):
+clang/LLD 20.1.8, CMake 3.31.6, Ninja 1.13.2, Python 3.12.10, MinGW gcc 14.2.0
+(for PSBC/psbc-work build), glslang 16.7.0, OpenOrbis v0.5.4 tree
+(`toolchain-llvm-18.tar.gz` sha256 `3c7cd5bb...`). The provided local
+OpenOrbis copy lacks the `.dgps4-openorbis-ci` marker file, so the built
+`build-info.txt` prints `openorbis_version=unknown` /
+`openorbis_sha256=unknown`; all other fields are populated (CI's
+`fetch-openorbis-ci.sh` writes the marker).
+
+Observed build result (RC=0, `final/gnm-build.log`):
+
+- `psbc`: prebuilt `opengnm-psbc.exe` 91,374,197 B, sha256
+  `14cbd7b9e5ab6dc91b558eb6b462084c61c1fd4951d0205dda0dbf2f10a24569`
+  (codegen verified with Mako/PyYAML); `libopengnm.a` 440,932 B, sha256
+  `fd82adff011490d6e279b05736dfbb92153c6a0fec82696b27ff31716f5f749f`.
+- `validate_sb`: **7 shader binary(ies) valid for PS4 target=base (GNM target
+  mode 1)**; `GNM prerequisites ready ... shaders=7`. Manifest
+  (`final/shader-manifest.json`): `clear.frag.sb` 240 B, `dg_2d.frag.sb` 340 B,
+  `dg_2d.vert.sb` 228 B, `dg_scene3d.frag.sb` 384 B, `dg_scene3d.vert.sb`
+  308 B, `tri_static.frag.sb` 248 B, `tri_static.vert.sb` 304 B; all
+  `gnm_target=1` (base), `pssl_version=0.4`.
+- `build-info.txt`: `render_ps4_gnm=ON`, `gnm_backend=opengnm`,
+  `shader_sb_count=7`, `pkg_validate_ok_checks=28`, `packaging=ok`,
+  `elf_bytes=8424032`, `elf_sha256=931aa31a...`.
+- `pkg_validate`: **28 `[OK]`, 0 `[FAIL]`/`[ERROR]`**
+  (`drunken_goddess.pkg-build.txt`).
+- `SHA256SUMS.txt`: 23 entries, all verify; `app0/assets/shaders/` has 7
+  `.sb` matching the manifest.
+
+### Strict entry audit (agent-16 `entry_audit.py`, from `wt-p91`)
+
+- **source 10/10 PASS** (`final/source_audit.json`): `entry_real_engine_hook`
+  (`RuntimeEngine`, `RuntimeFlowState`, `attachTelemetry`,
+  `finishStateTelemetry`, `overlay_callback`), `engine_driver_present`,
+  `flow_states_entered_in_flow_code` 9/9, `all_subsystems_wired` 10/10 groups,
+  `telemetry_bound_in_entry`, `overlay_ui_rendered`, `engine_frame_advance`
+  (calls=3), `runtime_entry_v2_doc` 14,105 B with all 9 states and
+  ps4_entry/gnm/build/tests/hardware_pending keywords, `host_flow_tests`
+  (`test_entry_real_flow.cpp`, `test_runtime_engine.cpp`,
+  `test_runtime_real_flow.cpp` registered), `no_placeholder_markers` hits=0.
+- **ELF 7/7 PASS** (`final/elf_audit.json`): ET_DYN x86-64 entry `0xb9678`,
+  `main` defined, DT_NEEDED = libSceAudioOut.so, libSceGnmDriver.so,
+  libScePad.so, libSceUserService.so, libSceVideoOut.so, libkernel.so
+  (missing=none, foreign=none), `gnm_imports=14` with all required services,
+  `gnm_backend_symbols` (`createPs4GcmBackend`, `Ps4GnmBackend`,
+  `Ps4GnmDevice`), `p28_presenter_telemetry_symbols` (`Ps4VideoPresenter`,
+  `Ps4VideoPresentation`, `RuntimeStateTelemetry`), `real_flow_symbols`
+  10/10 groups (was 6/10 on baseline, missing boot/gameplay/ui/story_event).
+- **state 5/5 PASS** (`final/state_audit.json`,
+  `final/entry_flow_telemetry.log`): log captured from
+  `build-host\bin\dg_ps4_entry_real_flow_tests.exe <log>`: 9 STATE records
+  boot>title>menu>bar>search>result>pause>settings>save_load, coverage 9/9,
+  one consistent `STATE_SUMMARY transitions=9 coverage=9/9 missing=none
+  current=save_load frame=8`.
+- a49 `verify_p91_entry.py` on this tree: wiring **12/12 PASS**, telemetry
+  **5/5 PASS**.
+
+### Host build + tests
+
+Existing `C:\dgps4-a54\build-host` (CMake 3.31.6, Ninja, MinGW g++ 14.2.0,
+Release, `DG_RENDER_PS4_GNM=ON`, `DG_BUILD_TESTS=ON`) reconfigured and built
+after the stb header fix; all targets including `drunken_goddess`,
+`dg_ps4_entry_real_flow_tests` and scene3d/GLB code compiled clean.
+
+- Full CTest: `188/189` passed, only **`#138 gameplay.scoring_ui`** fails
+  (`final/host-ctest-full.log`): `test_scoring_ui.cpp` checks at lines 456
+  (`res.status_rows >= 6`), 496 (bound hash `0xC63C7FC25AED5837` got
+  `14440449046344901007`) and 942 (`!up.plan.play_rate_resolved`). This is
+  pre-existing and unrelated to p92: same failure on baseline p95+a15
+  (`f964d46c`, a14 187/188) and on `agent-23/p91` (188/189).
+- `ctest -E '^gameplay\.scoring_ui$' --output-on-failure`:
+  **`100% tests passed, 0 tests failed out of 188`** (`final/host-ctest.log`).
+- `dg_ps4_entry_real_flow_tests` PASS (verified in both runs).
+- Note: `python -m unittest tests.ps4.test_p34_ps4_build_evidence` has 1
+  pre-existing failure (golden source sha for p34 evidence not updated after
+  p28/p91 edits); it fails identically on `wt-a23`, not caused by this branch.
+
+### Delivery collector
+
+`python tools\ps4\p92\collect_delivery.py --artifacts C:\dgps4-a54\p92-work\out-final
+--repo-root C:\dgps4-a54\repo --gnm-log ...\build-final.log --host-log
+...\host-ctest.log --audit-json source_audit.json --audit-json elf_audit.json
+--audit-json state_audit.json --label final --out-json delivery.json --out-md
+delivery.md` -> **8/8 PASS** (`final/delivery.json`, `final/delivery.md`):
+core_files_present, sha256sums_integrity (23 entries), build_info_matches,
+shaders_manifest_verified (7/7), pkg_validate_clean (28/0),
+gnm_build_log_complete, host_ctest_all_passed (188/0),
+strict_audits_passed (10/10, 7/7, 5/5).
 
 ## Changes
 
-- Added `tools/ps4/p92/collect_delivery.py` (+ `README.md`,
-  `test_collect_delivery.py`, 5/5 unit tests): stdlib-only collector that
-  verifies artifact existence, `SHA256SUMS.txt` integrity, `build-info.txt`
-  hash/size/flag consistency, shader manifest vs staged `.sb` files,
-  `pkg_validate` clean count, optional GNM/host logs and optional strict-audit
-  JSONs, emitting JSON + Markdown evidence.
-- Added baseline evidence under `reports/evidence/p92-agent54/baseline/`
-  (`delivery.json`, `delivery.md`, `source_audit.json`, `elf_audit.json`,
-  `state_audit.json`, `telemetry_probe.log`, `toolchain_versions.txt`).
+- Branch `agent-54/help-p92`: candidate tree above (p28 GNM port, stb headers,
+  p91 entry merge, CI/build-path shader-set + glslang/PyYAML/Mako fixes).
+- `tools/ps4/p92/collect_delivery.py` + `README.md` +
+  `test_collect_delivery.py` (5/5 unit tests OK): stdlib-only delivery
+  evidence collector.
+- Committed final evidence under `reports/evidence/p92-agent54/final/`
+  (~156 KB): `delivery.json`, `delivery.md`, `source_audit.json`,
+  `elf_audit.json`, `state_audit.json`, `entry_flow_telemetry.log`,
+  `host-ctest.log`, `host-ctest-full.log`, `gnm-build.log`,
+  `shader-manifest.json`, `toolchain_versions.txt`.
+- Baseline evidence from the earlier slice remains under
+  `reports/evidence/p92-agent54/baseline/`.
 
 ## Verification
 
-Commands run (Git Bash for PS4 build; cmd/VS for host build; agent-54 RDP):
+All results above were observed on agent-54 on 2026-12-30; commands are listed
+inline in Findings. Summary:
 
-```powershell
-# host baseline build + ctest (RC=0)
-call vcvars64.bat && cmake -S p92-wt-base -B p92-baseline-host -G Ninja -DCMAKE_BUILD_TYPE=Release -DDG_BUILD_TESTS=ON
-cmake --build p92-baseline-host --parallel 4
-ctest --test-dir p92-baseline-host --output-on-failure
-
-# PS4 GNM-ON build (Git Bash, OpenOrbis v0.5.4 + glslang 16.7.0 + LLVM 20.1.8)
-OO_PS4_TOOLCHAIN=.../OpenOrbis/PS4Toolchain GLSLANG_VALIDATOR=.../glslang.exe \
-PS4_OUT_DIR=.../p92-baseline-artifacts PS4_BUILD_ROOT=.../p92-baseline-build \
-PS4_PSBC_WORK=.../p92-psbc-work PS4_PSBC_DIST=.../p92-psbc-dist \
-PS4_CLANG=.../clang.exe PS4_CXX=.../clang++.exe PS4_LD=.../ld.lld.exe \
-PS4_AR=.../llvm-ar.exe PS4_RANLIB=.../llvm-ranlib.exe PS4_JOBS=4 \
-bash scripts/ps4/ci/build-ps4-runtime.sh
-
-python entry_audit.py source --repo-root p92-wt-base --out source_baseline.json   # 1/10
-python entry_audit.py elf --elf p92-baseline-artifacts/drunken_goddess.elf --out elf_baseline.json  # 6/7
-p91_telemetry_probe.exe baseline_telemetry.log
-python entry_audit.py state --log baseline_telemetry.log --out state_baseline.json # 5/5
-python tools/ps4/p92/collect_delivery.py --artifacts .../p92-baseline-artifacts \
-  --gnm-log ... --host-log ... --repo-root p92-wt-base --label baseline-20ad5406 \
-  --out-json reports/evidence/p92-agent54/baseline/delivery.json \
-  --out-md reports/evidence/p92-agent54/baseline/delivery.md   # 7/7
-python tools/ps4/p92/test_collect_delivery.py                   # 5/5 OK
-```
-
-Observed results: host ctest 162/162 PASS; GNM-ON build RC=0 with 28/28
-`pkg_validate`; ELF hash matches agent-10/agent-13 baseline; strict audit
-baseline source 1/10, ELF 6/7, state 5/5; collector 7/7 PASS.
+| item | result |
+| --- | --- |
+| GNM-ON PS4 build (`build-ps4-runtime.sh`) | RC=0 |
+| ELF | 8,424,032 B, sha256 `931aa31a...5f34d13603bd21edb12db` (full hash above) |
+| shaders | 7/7 `.sb` valid target=base, manifest verified |
+| pkg_validate | 28 `[OK]`, 0 fail |
+| delivery collector | 8/8 PASS |
+| strict audit source | 10/10 PASS |
+| strict audit ELF | 7/7 PASS (`real_flow_symbols` 10/10) |
+| strict audit state | 5/5 PASS (9/9 states) |
+| a49 `verify_p91_entry.py` | wiring 12/12, telemetry 5/5 |
+| host CTest | 188/189 (only pre-existing #138); 188/188 excluding #138 |
+| workflow validator / bash -n | OK / clean |
 
 ## Handoff / Next steps
 
-- Owner agent-48 (`agent-48/p92`), agent-10 (`agent-10/p92`), agent-23
-  (`agent-23/p91`) and agent-1 (`agent-1/help-p91`): push the integrated
-  RuntimeEngine + `ps4_entry` wiring branch/sha and ping `#p92`/`#p91`.
-- As soon as a candidate sha is on origin, agent-54 will: check out a clean
-  worktree, run the host MSVC Ninja build + full CTest, run the GNM-ON
-  `build-ps4-runtime.sh` with the toolchain above, run agent-16 strict
-  source/ELF/state audit on the final tree and ELF, cross-compare ELF
-  sha256/size with a48/a10, record evidence under
-  `reports/evidence/p92-agent54/final/`, update this report, push
-  `agent-54/help-p92`, run `validate p92 --agent 54 --helper` and
-  `helper-done p92 --agent 54`.
-- Hardware/console boot, GNM presentation and PKG install remain **PENDING**
-  (host/CI evidence only; no hardware PASS claimed).
+- **Owner agent-48**: adopt `agent-54/help-p92` @ `8e3c1545` (or merge it into
+  `agent-48/p92`) as the p92 deliverable; the branch is pushed for review.
+- **agent-16**: re-run `entry_audit.py source/elf/state` on the pushed branch
+  and ELF (expected 10/10, 7/7, 5/5, already reproduced here).
+- **a51 / p93 packaging**: package using ELF sha256
+  `931aa31a926ac65d4461beb297b683c83830df1f5095d34d13603bd21edb12db`
+  (8,424,032 B), 7 `.sb` shaders in `app0/assets/shaders/` (manifest
+  `final/shader-manifest.json`). Known staging gap for a runtime boot package:
+  `RuntimeEngine` with `allow_missing_assets=false` and `repo_root=/app0`
+  needs under `/app0`: `analysis/fonts/font_atlas_manifest.json` +
+  `analysis/fonts/atlas/*`, `data/ui/font_manifest.json`,
+  `analysis/ui/runtime/ui_texture_index.json`,
+  `analysis/ui/runtime/p18_flow_bindings.json` + layouts,
+  `analysis/gameplay/story_bundle.json`, `data/audio/audio_cue_manifest.json`,
+  `analysis/video/prepared_movies_manifest.json` (or `--movies-manifest`).
+  p95 packaging scripts stage only `assets/` + `movies/` and
+  `build-ps4-full-package.sh` still defaults `PS4_RENDER_PS4_GNM=OFF` without
+  `gnm_prepare`; p93 packaging tooling should stage these paths and build with
+  the GNM-ON runtime. Not changed here because packaging scripts belong to
+  p95/p93.
+- **Hardware**: console boot, real GNM presentation/rendering and PKG install
+  on PS4 hardware remain **PENDING** - only host/CI build and audit evidence is
+  claimed.
