@@ -122,14 +122,14 @@ failures, bit7 default/destroy behavior, null slots in Switch, SelectedCase rese
 
 New files:
 
-- `src/story/include/dg/story/recovered_cbs_control.hpp` (444 lines) — public types,
+- `src/story/include/dg/story/recovered_cbs_control.hpp` (489 lines) — public types,
   VA constants (64-bit), handler APIs (`cbs_command_if_execute`,
   `cbs_command_switch_execute`, `switch_case_match`, `cbs_command_call_function_execute`,
   `cbs_command_is_noop`, `cbs_call_param_collected`, `cbs_call_param_destroyed`,
   `cbs_call_param_metadata_valid`), condition/context/environment callback interfaces.
-- `src/story/src/recovered_cbs_control.cpp` (671 lines) — implementation.
-- `tests/event_runtime/test_recovered_cbs_control.cpp` (1631 lines) — 7 test cases.
-- `tools/gameplay/gen_cbs_control_vectors.py` (1820 lines) — deterministic generator:
+- `src/story/src/recovered_cbs_control.cpp` (715 lines) — implementation.
+- `tests/event_runtime/test_recovered_cbs_control.cpp` (1704 lines) — 7 test cases.
+- `tools/gameplay/gen_cbs_control_vectors.py` (1949 lines) — deterministic generator:
   verifies exe bytes/hashes, scans the 126-script decoded corpus, emits analysis JSON
   and test vectors.
 - `analysis/gameplay/cbs_control_recovered.json` (363109 bytes, sha256 `db5575e2a43a59b5fa450cefc014b7a0808b8f23f1fabdc4f543a7c65dfe2491`).
