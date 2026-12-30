@@ -71,6 +71,9 @@ struct Ps4RuntimePorts::Impl {
   // First fatal runtime error observed after startup (e.g. a failed frame
   // submit). Once set, exitRequested() returns true so the pump stops.
   std::string fatal_error;
+  // Latest frame presentation result/error (cleared when a frame succeeds).
+  bool last_frame_ok = true;
+  std::string last_error;
 
   std::uint64_t frames_stepped = 0;
   std::uint64_t frame_begin_nanos = 0;
@@ -509,11 +512,17 @@ void Ps4RuntimePorts::stepFrame(double deltaSeconds) {
       }
       frame_ok = ok;
     }
-    if (!frame_ok && impl_->fatal_error.empty()) {
-      impl_->fatal_error =
+    impl_->last_frame_ok = frame_ok;
+    if (frame_ok) {
+      impl_->last_error.clear();
+    } else {
+      impl_->last_error =
           render_error.empty() ? "frame submit failed" : render_error;
-      dg::core::log_error("render",
-                          "frame submit failed: " + impl_->fatal_error);
+      if (impl_->fatal_error.empty()) {
+        impl_->fatal_error = impl_->last_error;
+        dg::core::log_error("render",
+                            "frame submit failed: " + impl_->fatal_error);
+      }
     }
   } else if (impl_->video) {
     (void)impl_->video->update(deltaSeconds);
@@ -537,6 +546,9 @@ void Ps4RuntimePorts::stepFrame(double deltaSeconds) {
 
 bool Ps4RuntimePorts::exitRequested() const {
   if (!impl_->fatal_error.empty()) return true;
+  if (impl_->config.exit_requested && impl_->config.exit_requested()) {
+    return true;
+  }
   if (impl_->replay_input != nullptr) {
     // End of replay (or a recorded-input consistency error) ends the run.
     if (impl_->replay_input->finished()) return true;
@@ -632,6 +644,14 @@ bool Ps4RuntimePorts::usesPresenter() const noexcept {
 
 const std::string& Ps4RuntimePorts::fatalError() const noexcept {
   return impl_->fatal_error;
+}
+
+bool Ps4RuntimePorts::lastFrameOk() const noexcept {
+  return impl_->last_frame_ok;
+}
+
+const std::string& Ps4RuntimePorts::lastError() const noexcept {
+  return impl_->last_error;
 }
 
 }  // namespace dg::ps4app
