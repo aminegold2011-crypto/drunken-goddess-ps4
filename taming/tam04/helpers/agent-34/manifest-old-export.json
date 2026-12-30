@@ -1,0 +1,228 @@
+{
+  "schema": "taming-tam04-agent34-manifest-v2",
+  "profile": {
+    "key": "export-52746669712",
+    "run_id": 52746669712,
+    "artifact_id": 18239028385,
+    "label": "legacy AssetRipper/Cpp2IL export (Dummy-heavy; not final basis)",
+    "is_canonical": false,
+    "acs_scripts": 331,
+    "firstpass_scripts": 8,
+    "assets_cs_total": 340,
+    "missing_cs_meta_total": 11,
+    "existing_cs_metas": 329,
+    "time_created": 1798632873,
+    "export_zip_sha256": "33eb2a52cd7fe92503a73131803a1295b984d2d75b5d41b2efab88c4c51d9c13",
+    "export_zip_bytes": 269133563,
+    "assembly_csharp_dll_bytes": 4066304,
+    "assembly_csharp_dll_sha256": "7b7b0ce3398ee7c78f95e3e9378a8b1a0055ac7ebcaf106ce4d77c99bd732abf",
+    "path_id_map_file_index": 11,
+    "path_id_map_file": "globalgamemanagers.assets",
+    "path_id_map_asset_count": 2606
+  },
+  "baseline": {
+    "note": "Values captured against the prepared UnityProject produced by scripts/taming/prepare_project.py (CI repo main 4fcdb10, taming-ios/decompile pipeline) from export artifact 18239028385 (run 52746669712). For run 52768422933 the raw export has 398 .cs / 69 missing .cs.meta; prepare_project.py@4fcdb10 drops 2 AssemblyInfo.cs and zero-byte _PrivateImplementationDetails_.cs plus installs iOSBuild.cs -> 396 .cs / 67 missing metas (CI 8a37e22 kept the zero-byte file -> 397 .cs / 68 missing, and owner overlay 259a48c still carries that extra .cs.meta). Re-run the script audit on any newer export; GUIDs are path-derived (md5 namespace + path) and timeCreated is the modal value of existing .cs.meta files, so the same paths always produce byte-identical metas. --apply refuses unexpected missing .cs.meta files unless --allow-any-missing is passed.",
+    "scene_before_sha256": "68637c62b736066b9a555d88986028f98349f352a970274c917d9abaf831d5f0",
+    "scene_before_bytes": 875343,
+    "scene_after_sha256": "9f6ce057e242dc8354ae307b68420eb4ee2c792684ac3312c4c38cb8fce80e25",
+    "scene_after_bytes": 873642,
+    "scene_before_docs": 1506,
+    "scene_after_docs": 1501,
+    "scene_before_mono_behaviours": 483
+  },
+  "integration": {
+    "order": "after scripts/taming/prepare_project.py (installs Assets/Editor/iOSBuild.cs, drops AssemblyInfo.cs/UnityConsentModule/_PrivateImplementationDetails_.cs) and before Unity batch import / iOSBuild.cs build",
+    "idempotent": true,
+    "composes_with_tam05_scene_prune": "MassageRoom.unity prune of &1108/&1388 in taming/assets/overlay no-ops after this patch; this patch skips already-absent orphan docs (verifying no refs remain) and still removes &1209/&1333/&1412",
+    "iosbuild_cs_meta_note": "Assets/Editor/iOSBuild.cs is only installed by prepare_project.py on every run (install_editor_script overwrites it), so its .meta must be (re)applied after prepare_project.py; this script does so on --apply.",
+    "scene_patch_file": "MassageRoom.unity.patch"
+  },
+  "evidence": {
+    "assembly_csharp_dll_sha256": "7b7b0ce3398ee7c78f95e3e9378a8b1a0055ac7ebcaf106ce4d77c99bd732abf",
+    "assembly_csharp_dll_bytes": 4066304,
+    "assembly_csharp_typedef_rows": 1040,
+    "game_assemblies_scanned": 72,
+    "debug_type_names_absent_from_all_game_assemblies": [
+      "MassageDebugTool",
+      "LanguageDebugSwitcher"
+    ],
+    "path_id_map": {
+      "file": "taming/AuxiliaryFiles/globalgamemanagers.assets via path_id_map.json Files[11] (2606 assets)",
+      "MassageDebugTool": {
+        "type": "MonoScript",
+        "path_id": 1152,
+        "index": 1110
+      },
+      "LanguageDebugSwitcher": {
+        "type": "MonoScript",
+        "path_id": 1843,
+        "index": 1801
+      }
+    },
+    "export_log_errors": [
+      "Could not read MonoBehaviour structure for `MassageDebugTool`. Reason: Script ID is invalid",
+      "Could not read MonoBehaviour structure for `LanguageDebugSwitcher`. Reason: Script ID is invalid"
+    ],
+    "guid_to_name_mapping_confidence": "confirmed: export.log names, GUIDs, and path_id_map entries; hypothesis only for pairing which GUID is which name (both GUIDs removed regardless)",
+    "existing_cs_meta_shape": "329 exported .cs.meta: fileFormatVersion 2, timeCreated 1798632873, licenseType Free, MonoImporter serializedVersion 2, executionOrder 0 (LangManager.cs.meta is the sole -100 exception, pre-existing and untouched), LF, trailing newline"
+  },
+  "guid_derivation": {
+    "algorithm": "md5((namespace + posix_relative_path).encode('utf-8')).hexdigest()",
+    "namespace": "taming-tam04-csmeta-v1:",
+    "time_created": 1798632873,
+    "time_created_source": "modal timeCreated of existing .cs.meta files in the prepared project",
+    "format_source": "byte-shape identical to the exported .cs.meta files (MonoImporter serializedVersion 2, licenseType Free, executionOrder 0, LF, trailing newline)"
+  },
+  "meta_patch": {
+    "count": 11,
+    "files": [
+      {
+        "target": "Assets/Editor/iOSBuild.cs",
+        "guid": "952b018042ba95e692a3a5b46b620c01",
+        "bytes": 278,
+        "sha256": "7b377dd2564c50cd5f388545b1cf273ed3593e8d4d477595a6b9bf93abdfccb5"
+      },
+      {
+        "target": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenCYInstruction.cs",
+        "guid": "7dad49597a26cd2e2ec89aae8781067e",
+        "bytes": 278,
+        "sha256": "14a619d78017bae520aa6fb1da9de7e3cd77221931268fb758a6a285e65cba98"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/ArinTolerance.cs",
+        "guid": "3b14a179d8382a7ca49f748be137f8a3",
+        "bytes": 278,
+        "sha256": "27c5680ce0f76d89eb152ca2da4d2168589554f6b9516f915f7828ee3053a08d"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/CustomerSlot.cs",
+        "guid": "576ed965992241dfb5f6ff0abe8a9c2a",
+        "bytes": 278,
+        "sha256": "70982be2dc410b14ef5b42f9ba8ce384d3d6159c4d444beb777015c116fed8d5"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Dialogue.cs",
+        "guid": "1da9853f7a5dddb5f14dd7743a204ae3",
+        "bytes": 278,
+        "sha256": "0ea232f6e657392fd0398ed24c770bf979575c614530e8b1a13a4862814e2b17"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/LoadingType.cs",
+        "guid": "5f3f70d2e7fb49ee28b804aa144ba606",
+        "bytes": 278,
+        "sha256": "7f87d826f5407eb5ef4aa5385d70766fa03b4868b88dfc1e4b1f2eb41380c621"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/LockerData.cs",
+        "guid": "0f7c6715afa39d9a05817d5fe9a6d985",
+        "bytes": 278,
+        "sha256": "0e79cf82342ad63feb94f0fb4dc378dd113608948992fe606743f7131bc69427"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/LockerType.cs",
+        "guid": "3db41b2055a99e6c181157cd515aa542",
+        "bytes": 278,
+        "sha256": "d1ba0e714c478de70866b4df91c70434da5d4f58d45043ac6a4c6a6bc32e61b7"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/MassagePartProgress.cs",
+        "guid": "27f2adb062eb277647180df191e435c6",
+        "bytes": 278,
+        "sha256": "ea4db47940f43f052d2235bea5546f5d44810d7369ce0ac600d0dff56a784a09"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/PartNeglect.cs",
+        "guid": "ec0228871c10cd02e55fb06275131f9b",
+        "bytes": 278,
+        "sha256": "52478f1444dd6283ace278a0ee567c66af6791ec712fa85283f7d5c9e53a8180"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/PlayerData.cs",
+        "guid": "0ff6e0f7dd2122973994cd648a831ec3",
+        "bytes": 278,
+        "sha256": "f1074a9b7093732f2daea26d7e219501d21f2687ca5aadf89a914a5508729ca2"
+      }
+    ]
+  },
+  "scene_patch": {
+    "target": "Assets/Scenes/MassageRoom.unity",
+    "before": {
+      "bytes": 875343,
+      "sha256": "68637c62b736066b9a555d88986028f98349f352a970274c917d9abaf831d5f0",
+      "docs": 1506,
+      "mono_behaviours": 483
+    },
+    "after": {
+      "bytes": 873642,
+      "sha256": "9f6ce057e242dc8354ae307b68420eb4ee2c792684ac3312c4c38cb8fce80e25",
+      "docs": 1501
+    },
+    "removed_components": [
+      {
+        "file_id": 1108,
+        "game_object": 71,
+        "game_object_name": "ActionOrder",
+        "kind": "unresolved_script_guid",
+        "script_guid": "dbbf95a7d8276e45c738f588a71798c2",
+        "hypothesis_type_name": "MassageDebugTool",
+        "path_id_map_path_id": 1152,
+        "m_script_line": "  m_Script: {fileID: 11500000, guid: dbbf95a7d8276e45c738f588a71798c2, type: 3}",
+        "serialized_field_count": 0,
+        "m_Component_entry_removed": "  - component: {fileID: 1108}",
+        "rationale": "unrecoverable orphan MonoBehaviour with zero serialized fields and no other references; removed to eliminate Missing (Mono Script) / unresolved GUID; no behavior invented"
+      },
+      {
+        "file_id": 1388,
+        "game_object": 308,
+        "game_object_name": "Debug",
+        "kind": "unresolved_script_guid",
+        "script_guid": "b59dea4edaf6998877c99268e575505e",
+        "hypothesis_type_name": "LanguageDebugSwitcher",
+        "path_id_map_path_id": 1843,
+        "m_script_line": "  m_Script: {fileID: 11500000, guid: b59dea4edaf6998877c99268e575505e, type: 3}",
+        "serialized_field_count": 0,
+        "m_Component_entry_removed": "  - component: {fileID: 1388}",
+        "rationale": "unrecoverable orphan MonoBehaviour with zero serialized fields and no other references; removed to eliminate Missing (Mono Script) / unresolved GUID; no behavior invented"
+      },
+      {
+        "file_id": 1209,
+        "game_object": 157,
+        "game_object_name": "Text_Rage (1)",
+        "kind": "scriptless_m_script_fileID_0",
+        "script_guid": null,
+        "hypothesis_type_name": null,
+        "path_id_map_path_id": null,
+        "m_script_line": "  m_Script: {fileID: 0}",
+        "serialized_field_count": 0,
+        "m_Component_entry_removed": "  - component: {fileID: 1209}",
+        "rationale": "unrecoverable orphan MonoBehaviour with zero serialized fields and no other references; removed to eliminate Missing (Mono Script) / unresolved GUID; no behavior invented"
+      },
+      {
+        "file_id": 1333,
+        "game_object": 268,
+        "game_object_name": "Text_Rage",
+        "kind": "scriptless_m_script_fileID_0",
+        "script_guid": null,
+        "hypothesis_type_name": null,
+        "path_id_map_path_id": null,
+        "m_script_line": "  m_Script: {fileID: 0}",
+        "serialized_field_count": 0,
+        "m_Component_entry_removed": "  - component: {fileID: 1333}",
+        "rationale": "unrecoverable orphan MonoBehaviour with zero serialized fields and no other references; removed to eliminate Missing (Mono Script) / unresolved GUID; no behavior invented"
+      },
+      {
+        "file_id": 1412,
+        "game_object": 330,
+        "game_object_name": "Text_Rage (1)",
+        "kind": "scriptless_m_script_fileID_0",
+        "script_guid": null,
+        "hypothesis_type_name": null,
+        "path_id_map_path_id": null,
+        "m_script_line": "  m_Script: {fileID: 0}",
+        "serialized_field_count": 0,
+        "m_Component_entry_removed": "  - component: {fileID: 1412}",
+        "rationale": "unrecoverable orphan MonoBehaviour with zero serialized fields and no other references; removed to eliminate Missing (Mono Script) / unresolved GUID; no behavior invented"
+      }
+    ]
+  }
+}

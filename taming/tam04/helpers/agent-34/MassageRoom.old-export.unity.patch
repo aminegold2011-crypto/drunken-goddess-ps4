@@ -1,0 +1,139 @@
+diff --git a/Assets/Scenes/MassageRoom.unity b/Assets/Scenes/MassageRoom.unity
+index 026f209..9af4b12 100644
+--- a/Assets/Scenes/MassageRoom.unity
++++ b/Assets/Scenes/MassageRoom.unity
+@@ -1368,7 +1368,6 @@ GameObject:
+   - component: {fileID: 435}
+   - component: {fileID: 1106}
+   - component: {fileID: 1107}
+-  - component: {fileID: 1108}
+   - component: {fileID: 1109}
+   - component: {fileID: 1110}
+   m_Layer: 5
+@@ -2922,7 +2921,6 @@ GameObject:
+   - component: {fileID: 813}
+   - component: {fileID: 504}
+   - component: {fileID: 1028}
+-  - component: {fileID: 1209}
+   m_Layer: 5
+   m_Name: Text_Rage (1)
+   m_TagString: Untagged
+@@ -4908,7 +4906,6 @@ GameObject:
+   - component: {fileID: 922}
+   - component: {fileID: 580}
+   - component: {fileID: 1031}
+-  - component: {fileID: 1333}
+   m_Layer: 5
+   m_Name: Text_Rage
+   m_TagString: Untagged
+@@ -5635,7 +5632,6 @@ GameObject:
+   m_PrefabAsset: {fileID: 0}
+   m_Component:
+   - component: {fileID: 375}
+-  - component: {fileID: 1388}
+   m_Layer: 0
+   m_Name: Debug
+   m_TagString: Untagged
+@@ -6028,7 +6024,6 @@ GameObject:
+   - component: {fileID: 979}
+   - component: {fileID: 626}
+   - component: {fileID: 1033}
+-  - component: {fileID: 1412}
+   m_Layer: 5
+   m_Name: Text_Rage (1)
+   m_TagString: Untagged
+@@ -20177,18 +20172,6 @@ MonoBehaviour:
+   highlightFadeDuration: 0.25
+   slotLevelFontSize: 20
+   slotLevelOffset: {x: -5, y: -4}
+---- !u!114 &1108
+-MonoBehaviour:
+-  m_ObjectHideFlags: 0
+-  m_CorrespondingSourceObject: {fileID: 0}
+-  m_PrefabInstance: {fileID: 0}
+-  m_PrefabAsset: {fileID: 0}
+-  m_GameObject: {fileID: 71}
+-  m_Enabled: 1
+-  m_EditorHideFlags: 0
+-  m_Script: {fileID: 11500000, guid: dbbf95a7d8276e45c738f588a71798c2, type: 3}
+-  m_Name:
+-  m_EditorClassIdentifier:
+ --- !u!114 &1109
+ MonoBehaviour:
+   m_ObjectHideFlags: 0
+@@ -23208,18 +23191,6 @@ MonoBehaviour:
+   m_FillOrigin: 0
+   m_UseSpriteMesh: 0
+   m_PixelsPerUnitMultiplier: 1
+---- !u!114 &1209
+-MonoBehaviour:
+-  m_ObjectHideFlags: 0
+-  m_CorrespondingSourceObject: {fileID: 0}
+-  m_PrefabInstance: {fileID: 0}
+-  m_PrefabAsset: {fileID: 0}
+-  m_GameObject: {fileID: 157}
+-  m_Enabled: 1
+-  m_EditorHideFlags: 0
+-  m_Script: {fileID: 0}
+-  m_Name:
+-  m_EditorClassIdentifier:
+ --- !u!114 &1210
+ MonoBehaviour:
+   m_ObjectHideFlags: 0
+@@ -26757,18 +26728,6 @@ MonoBehaviour:
+   m_Name:
+   m_EditorClassIdentifier:
+   textKey:
+---- !u!114 &1333
+-MonoBehaviour:
+-  m_ObjectHideFlags: 0
+-  m_CorrespondingSourceObject: {fileID: 0}
+-  m_PrefabInstance: {fileID: 0}
+-  m_PrefabAsset: {fileID: 0}
+-  m_GameObject: {fileID: 268}
+-  m_Enabled: 1
+-  m_EditorHideFlags: 0
+-  m_Script: {fileID: 0}
+-  m_Name:
+-  m_EditorClassIdentifier:
+ --- !u!114 &1334
+ MonoBehaviour:
+   m_ObjectHideFlags: 0
+@@ -28456,18 +28415,6 @@ MonoBehaviour:
+     m_VerticalOverflow: 1
+     m_LineSpacing: 1
+   m_Text: S
+---- !u!114 &1388
+-MonoBehaviour:
+-  m_ObjectHideFlags: 0
+-  m_CorrespondingSourceObject: {fileID: 0}
+-  m_PrefabInstance: {fileID: 0}
+-  m_PrefabAsset: {fileID: 0}
+-  m_GameObject: {fileID: 308}
+-  m_Enabled: 1
+-  m_EditorHideFlags: 0
+-  m_Script: {fileID: 11500000, guid: b59dea4edaf6998877c99268e575505e, type: 3}
+-  m_Name:
+-  m_EditorClassIdentifier:
+ --- !u!114 &1389
+ MonoBehaviour:
+   m_ObjectHideFlags: 0
+@@ -29163,18 +29110,6 @@ MonoBehaviour:
+   m_FillOrigin: 0
+   m_UseSpriteMesh: 0
+   m_PixelsPerUnitMultiplier: 1
+---- !u!114 &1412
+-MonoBehaviour:
+-  m_ObjectHideFlags: 0
+-  m_CorrespondingSourceObject: {fileID: 0}
+-  m_PrefabInstance: {fileID: 0}
+-  m_PrefabAsset: {fileID: 0}
+-  m_GameObject: {fileID: 330}
+-  m_Enabled: 1
+-  m_EditorHideFlags: 0
+-  m_Script: {fileID: 0}
+-  m_Name:
+-  m_EditorClassIdentifier:
+ --- !u!114 &1413
+ MonoBehaviour:
+   m_ObjectHideFlags: 0

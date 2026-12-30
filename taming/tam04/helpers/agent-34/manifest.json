@@ -1,0 +1,564 @@
+{
+  "schema": "taming-tam04-agent34-manifest-v2",
+  "profile": {
+    "key": "export-52768422933",
+    "run_id": 52768422933,
+    "artifact_id": 18249570915,
+    "label": "canonical real ILSpy 11.3 export (0 Dummy; canonical tam04 basis)",
+    "is_canonical": true,
+    "acs_scripts": 386,
+    "firstpass_scripts": 9,
+    "assets_cs_total": 396,
+    "missing_cs_meta_total": 67,
+    "existing_cs_metas": 329,
+    "time_created": 1798640797,
+    "export_zip_sha256": "20a5779e27d13eb9d9e7df1b97ac56b80a718c53f36a14b5eeb2b5d39c4a7b30",
+    "export_zip_bytes": 271248264,
+    "assembly_csharp_dll_bytes": 3724800,
+    "assembly_csharp_dll_sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+    "path_id_map_file_index": 18,
+    "path_id_map_file": "globalgamemanagers.assets",
+    "path_id_map_asset_count": 2606
+  },
+  "baseline": {
+    "note": "Values captured against the prepared UnityProject produced by scripts/taming/prepare_project.py (CI repo main 4fcdb10, taming-ios/decompile pipeline) from export artifact 18249570915 (run 52768422933). For run 52768422933 the raw export has 398 .cs / 69 missing .cs.meta; prepare_project.py@4fcdb10 drops 2 AssemblyInfo.cs and zero-byte _PrivateImplementationDetails_.cs plus installs iOSBuild.cs -> 396 .cs / 67 missing metas (CI 8a37e22 kept the zero-byte file -> 397 .cs / 68 missing, and owner overlay 259a48c still carries that extra .cs.meta). Re-run the script audit on any newer export; GUIDs are path-derived (md5 namespace + path) and timeCreated is the modal value of existing .cs.meta files, so the same paths always produce byte-identical metas. --apply refuses unexpected missing .cs.meta files unless --allow-any-missing is passed.",
+    "scene_before_sha256": "e0e3670c0fcbe07581339060f2ad76e6fa1b82525a8edba3bf6ac3816511e5a9",
+    "scene_before_bytes": 875343,
+    "scene_after_sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+    "scene_after_bytes": 873642,
+    "scene_before_docs": 1506,
+    "scene_after_docs": 1501,
+    "scene_before_mono_behaviours": 483
+  },
+  "integration": {
+    "order": "after scripts/taming/prepare_project.py (installs Assets/Editor/iOSBuild.cs, drops AssemblyInfo.cs/UnityConsentModule/_PrivateImplementationDetails_.cs) and before Unity batch import / iOSBuild.cs build",
+    "idempotent": true,
+    "composes_with_tam05_scene_prune": "MassageRoom.unity prune of &1108/&1388 in taming/assets/overlay no-ops after this patch; this patch skips already-absent orphan docs (verifying no refs remain) and still removes &1209/&1333/&1412",
+    "iosbuild_cs_meta_note": "Assets/Editor/iOSBuild.cs is only installed by prepare_project.py on every run (install_editor_script overwrites it), so its .meta must be (re)applied after prepare_project.py; this script does so on --apply.",
+    "scene_patch_file": "MassageRoom.new.unity.patch"
+  },
+  "evidence": {
+    "assembly_csharp_dll_sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+    "assembly_csharp_dll_bytes": 3724800,
+    "assembly_csharp_typedef_rows": null,
+    "game_assemblies_scanned": 72,
+    "debug_type_names_absent_from_all_game_assemblies": [
+      "MassageDebugTool",
+      "LanguageDebugSwitcher"
+    ],
+    "path_id_map": {
+      "file": "taming/AuxiliaryFiles/globalgamemanagers.assets via path_id_map.json Files[18] (2606 assets)",
+      "MassageDebugTool": {
+        "type": "MonoScript",
+        "path_id": 1152,
+        "index": 1110
+      },
+      "LanguageDebugSwitcher": {
+        "type": "MonoScript",
+        "path_id": 1843,
+        "index": 1801
+      }
+    },
+    "export_log_errors": [
+      "Could not read MonoBehaviour structure for `MassageDebugTool`. Reason: Script ID is invalid",
+      "Could not read MonoBehaviour structure for `LanguageDebugSwitcher`. Reason: Script ID is invalid"
+    ],
+    "guid_to_name_mapping_confidence": "confirmed: export.log names, GUIDs, and path_id_map entries; hypothesis only for pairing which GUID is which name (both GUIDs removed regardless)",
+    "existing_cs_meta_shape": "329 exported .cs.meta: fileFormatVersion 2, timeCreated 1798640797, licenseType Free, MonoImporter serializedVersion 2, executionOrder 0 (LangManager.cs.meta is the sole -100 exception, pre-existing and untouched), LF, trailing newline"
+  },
+  "guid_derivation": {
+    "algorithm": "md5((namespace + posix_relative_path).encode('utf-8')).hexdigest()",
+    "namespace": "taming-tam04-csmeta-v1:",
+    "time_created": 1798640797,
+    "time_created_source": "modal timeCreated of existing .cs.meta files in the prepared project",
+    "format_source": "byte-shape identical to the exported .cs.meta files (MonoImporter serializedVersion 2, licenseType Free, executionOrder 0, LF, trailing newline)"
+  },
+  "meta_patch": {
+    "count": 67,
+    "files": [
+      {
+        "target": "Assets/Editor/iOSBuild.cs",
+        "guid": "952b018042ba95e692a3a5b46b620c01",
+        "bytes": 278,
+        "sha256": "469e5228949e78181caaf1995ad03f1c2e10d43ece3e682fec66369c0d0ee32c"
+      },
+      {
+        "target": "Assets/Plugins/Assembly-CSharp-firstpass/Cpp2ILInjected/Cpp2ILHelpers.cs",
+        "guid": "834d6350dc179ca4f20e4c143a66f986",
+        "bytes": 278,
+        "sha256": "7fbb181f8dabffbc64d906c72573dc1f7d002b3406f1941e8a02daeb4c54fea7"
+      },
+      {
+        "target": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenCYInstruction.cs",
+        "guid": "7dad49597a26cd2e2ec89aae8781067e",
+        "bytes": 278,
+        "sha256": "246d59e7369aa1b0bb504f72da10ac1dd4c660e240cfac3c41787a74194da07a"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/ArinTolerance.cs",
+        "guid": "3b14a179d8382a7ca49f748be137f8a3",
+        "bytes": 278,
+        "sha256": "52fa9931272d742b8930f17acaec7654660f378022cd863f437b38e69db73f35"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Cpp2ILInjected/Cpp2ILHelpers.cs",
+        "guid": "7795ed7c2e3bc4902654a90b65a34564",
+        "bytes": 278,
+        "sha256": "5ff33185b2b0ce4f9721c25af5fead10674c3eb4106078dbc9148703ba5d1d3c"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/CustomerSlot.cs",
+        "guid": "576ed965992241dfb5f6ff0abe8a9c2a",
+        "bytes": 278,
+        "sha256": "6def927084f69c2210f1e91a0369e96cf9525f38c7ffe3b97081476721eb4482"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Dialogue.cs",
+        "guid": "1da9853f7a5dddb5f14dd7743a204ae3",
+        "bytes": 278,
+        "sha256": "21529ef37346b80b2147401578eb799adfb4533ca83fe8c72b4923192a4c2734"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Fetish.cs",
+        "guid": "b8d1dd991b5503a0f9567f1958a2a2a8",
+        "bytes": 278,
+        "sha256": "ec145fb4d38fbcd468b5ee44ba99200d0fba025ad9f1421745dab9b2a3ceff73"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/LanguageManager.cs",
+        "guid": "7b753dcbf4b7f687483088009d1c5c00",
+        "bytes": 278,
+        "sha256": "af364acb8cc40a81354f0484ce2421e9660377b0c81a708ca8079e3bfb99ddfd"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/LoadingType.cs",
+        "guid": "5f3f70d2e7fb49ee28b804aa144ba606",
+        "bytes": 278,
+        "sha256": "f3aa411c31f707a727a8d8aae1c71503b38cd1fc6c7b242fc7f43e4c2297d384"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/LockerData.cs",
+        "guid": "0f7c6715afa39d9a05817d5fe9a6d985",
+        "bytes": 278,
+        "sha256": "7ef989107b101d31e82e8195bbc2840ce3d698ea80e1663292deed6391962c23"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerHotspotKind.cs",
+        "guid": "3dfad2a331f50058e0648efed8e93d66",
+        "bytes": 278,
+        "sha256": "2c8fe5816ed81708737011a26a190aad8e04b2cc73b2f995fd88339022b69f23"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerResult.cs",
+        "guid": "4e4c7302c1de9555e61b8feb964a0695",
+        "bytes": 278,
+        "sha256": "48d02e69ac03fba1f37dfd8eb61ab6dcb2722f10ab6871f46429d6549651efe7"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerReturn.cs",
+        "guid": "cb255d04c279111813e2ff5c54da4aa4",
+        "bytes": 278,
+        "sha256": "2afc354f8d68601e2148251257780b389ea8c0592de6af4845af699d57f191b3"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/RoomPhase.cs",
+        "guid": "5d16d295145e7fba5fcf00090b00f061",
+        "bytes": 278,
+        "sha256": "67342f5421c988f886167c4c4e4abf19ad4f1a692256bc45e22ddb38965f0b8b"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/SkillPathSet.cs",
+        "guid": "33be00240c028fa364c88869646380b1",
+        "bytes": 278,
+        "sha256": "d9d73486dcdf15495cdcf629ec84d370104abb93b32d9fba9374f98c45388a6b"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/LockerType.cs",
+        "guid": "3db41b2055a99e6c181157cd515aa542",
+        "bytes": 278,
+        "sha256": "61608bab2f6e13c6f280cc34bb804abcd3d0bdefd0b755bf1ff30a0d2a77678c"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/MapPlayerData.cs",
+        "guid": "d2a0ceeb4b58c50f691fe9f843cd6c86",
+        "bytes": 278,
+        "sha256": "cfcdb80cdb9464624e64fee2068217b5bedc8adf2ac8664912becaf38e567321"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/MassageActionInfo.cs",
+        "guid": "b97f1ef68b33cf77038a717baf85929b",
+        "bytes": 278,
+        "sha256": "412832ec1e8eefa123e5f06d9beafabbe2c938640cc0ba25d1635d7dc3b5ce10"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/MassagePartProgress.cs",
+        "guid": "27f2adb062eb277647180df191e435c6",
+        "bytes": 278,
+        "sha256": "ab116dfb3fa9c21de739e92df69e65fc6101edbc91302046985f6f6d4c85e670"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/PartNeglect.cs",
+        "guid": "ec0228871c10cd02e55fb06275131f9b",
+        "bytes": 278,
+        "sha256": "bb721c18d09d87b7e7dd49c390a6aead8c733a654fe6f909252ad69961b49829"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/PlayerData.cs",
+        "guid": "0ff6e0f7dd2122973994cd648a831ec3",
+        "bytes": 278,
+        "sha256": "b77d1843b1445fda2b4356365519996a01ab481c92896f319d7d7b6980eee3ed"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/EndReason.cs",
+        "guid": "6d255011ca2e4606aaa62dfbafd17e0a",
+        "bytes": 278,
+        "sha256": "dd02c6201ff2cc9535e391c6fe5283d97e1d56624ad0308bb855ff6435bfe38e"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/ExpressionRotationMode.cs",
+        "guid": "739bf34d6cdd131a7935b9651e074e02",
+        "bytes": 278,
+        "sha256": "d95bacb1a8c66ac74c22e1e28a06f022b98fd2f6b4b2b86a190636f3b7758c1d"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/GuestSpawnInfo.cs",
+        "guid": "420c419c471dfa5265911904b4ac1582",
+        "bytes": 278,
+        "sha256": "4983486717c96708eb2febfe558de0756093518783b8fe83a6044c7f0f770816"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Reception/Data/ArousalLevel.cs",
+        "guid": "b7808495431c063af3f1c574d034f4a0",
+        "bytes": 278,
+        "sha256": "6e746c38063e4acf333ecc6eae5486893c156851c25c28249ac99b2c1603937e"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Reception/Data/B2Context.cs",
+        "guid": "afacff4887b3a9ddf3254ce8bbb9597b",
+        "bytes": 278,
+        "sha256": "bd4942b8842d3e8865ccf86db71012edff41e0a7f444cfe2170c2c3c2e87f866"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Reception/Data/BodyArmGroup.cs",
+        "guid": "9e932d42f13e41678495f03cc405bf04",
+        "bytes": 278,
+        "sha256": "c7b8e8ed09d357b0abab15701ae8c3acab2524f7251821173dc323d754f739e9"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Reception/Data/CommandCategory.cs",
+        "guid": "b41111ba42531071193b499c079efb93",
+        "bytes": 278,
+        "sha256": "b5c768cb94a4b65c2c3e1624bc11e8dcd2fdb693fbdb28dcb45157152017fd17"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Reception/Data/DanaPose.cs",
+        "guid": "78135a2914b46397d375238fe0d87fac",
+        "bytes": 278,
+        "sha256": "622e0ccd46f56d1805a49b22ab7a4a63cfa06f2f63f39a87ff7c7f6c5d11dbcc"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Reception/Data/ExpressionCategory.cs",
+        "guid": "dd7c2fb892637abe841ea9cfca2df2dd",
+        "bytes": 278,
+        "sha256": "82fffeeb50fdf690a655cf99bb4519f1dad0eb03db173357e03c0eed2dabaa44"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestActionState.cs",
+        "guid": "6fefb041c016381adbff18005a6631eb",
+        "bytes": 278,
+        "sha256": "f2ad8c58d5542c350053c654e25ce151960c9441e8bd4778e522442552280a32"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestFace1State.cs",
+        "guid": "cae56ac1052d2580fb9a9176c05de20d",
+        "bytes": 278,
+        "sha256": "abc87df0548ca1bcb995169c30fbc408945a208a70f17fafd143aa7bf4b77580"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestGender.cs",
+        "guid": "c36c91e9e6ffbb3a108c7ea8ad4b864e",
+        "bytes": 278,
+        "sha256": "50ec0cc63787ca2349c16939b0f6ac3681bb82589f90ba5f368a98ad8355fc9a"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestRoute1Status.cs",
+        "guid": "2f8d3c3cfe52ed7cf63bc8335046657b",
+        "bytes": 278,
+        "sha256": "3cb1b0c6cc1d52783cc49bdd3b4b0fb3fb1e79e1b7b1bcbdac2c2f6ccaf67170"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestServiceContext.cs",
+        "guid": "5b647c088ccaf1f551558bf7cea7f5d8",
+        "bytes": 278,
+        "sha256": "a19c717b9353a792b6bd25323dbaedafa9c5b92016a56641e705d661b65142a2"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestStep.cs",
+        "guid": "87f70274e521979e3f67dc3639c8361b",
+        "bytes": 278,
+        "sha256": "3e2cc2ff49517131129ab28715921ce783ebab5f6d5761989d54515b987b6ea7"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Reception/Data/LangCode.cs",
+        "guid": "229520843b95c3c54b07f82b11375b3c",
+        "bytes": 278,
+        "sha256": "194f5e1c153561bdeed143a9a14904fbe14abaf261e19c1fe641540c0aa48e01"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Reception/Data/MasturbationType.cs",
+        "guid": "b550f57fa830c31ccb336764212264e6",
+        "bytes": 278,
+        "sha256": "09d628b7b5194ccea2a07a9cd74382ad0d82f5456e12ae2025845aabd62ae850"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Reception/Data/MenuEntry.cs",
+        "guid": "43c17d7e4eaa8215285c1149189413e5",
+        "bytes": 278,
+        "sha256": "c727da92efba63001228526565c7cd3956e85ca0358e2d5875fbc088cb5bbf57"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Reception/Data/ObedienceCategory.cs",
+        "guid": "60abdeb4dcec16b0027fdca502def1ab",
+        "bytes": 278,
+        "sha256": "4d079541c428e3b16dcabe39e8ae2ba20283544baadb4974299a958d90b1fb05"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Reception/Data/ObedienceTier.cs",
+        "guid": "29e4d5c252b5956a549c8d7533fcc3f2",
+        "bytes": 278,
+        "sha256": "372a8daa04108889ed9cb73df723374b5de923178cd482619d1cc65f532560fd"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Reception/Data/OrgasmStage.cs",
+        "guid": "32aa592c6f54df554e7f054591478871",
+        "bytes": 278,
+        "sha256": "8b9d3a114658e157cb72f4cc9b9cbe6066a484c2a8d02f1950d7081f1b960a94"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Reception/Data/OutfitState.cs",
+        "guid": "5b8e1ef780ff1c0c8fb9a4041d4d0180",
+        "bytes": 278,
+        "sha256": "4b945f7286667d014814d18c77fd4ea768fe2079df79891365cfc4faee7fb6ee"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Reception/Data/Reaction.cs",
+        "guid": "438284d1a0ad5e39993c4c6daad0e758",
+        "bytes": 278,
+        "sha256": "fa590dd30b148c02f2aeae091eeca361629f5fbee5510744bdc7fb7e91add4ae"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Reception/Data/Route1Outcome.cs",
+        "guid": "eaaf1cc20acc35f3548ef3b2b64f1487",
+        "bytes": 278,
+        "sha256": "3d7a4d15e0dd68c9cae2c8ec8ae25de1bf5918709047889510500b1ead720a9a"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Reception/Data/SexTempo.cs",
+        "guid": "453b2eb89c77b962fb598b58b42de1d6",
+        "bytes": 278,
+        "sha256": "7d67c4837c4bc58c78e75797ff51582556450447fe6ba2a121e6c77793b91574"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Reception/Data/SubmissionLevel.cs",
+        "guid": "820e3d43190b1b06a1d7b686acdc7bcd",
+        "bytes": 278,
+        "sha256": "70c3d595a05372b1a9f13cc77ae900b576054f6d57c6848e67d696afa8f3fb07"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Reception/Data/TimeOption.cs",
+        "guid": "8c78f946ba4ec4c6d321d111dedc4c4c",
+        "bytes": 278,
+        "sha256": "af89d250563e3794a2a558ad050f73d3587397ba8cc0718805bc39198f794424"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchCategory.cs",
+        "guid": "4357672ef49e31bb34d8ab832ba2489c",
+        "bytes": 278,
+        "sha256": "8bd8e52253f190cac13f4cd6994942f6939b9fd21f1481744dd9a6ab6aacb781"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchEffect.cs",
+        "guid": "2f2f25c7bb23e0ee0fd2c041829a4986",
+        "bytes": 278,
+        "sha256": "b9e4a2aa7589100ce3bb7a612a3c01905724cc36b6949c69a7491cda0dd2c211"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchPermission.cs",
+        "guid": "cca156ae1f7b563a9632b9fddc57d55d",
+        "bytes": 278,
+        "sha256": "79aeb2ea0b11b55e896914e4c67445a167601f0604eaaaefb84d5e7ac3521b3d"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchPoseTable.cs",
+        "guid": "fc5e12f39fb4c93cf9a1f81e48927ffc",
+        "bytes": 278,
+        "sha256": "12d04b5c7b7750fd19ad53cfd908584d62573abd7470e1d57733df633c102205"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/Reception/UI/ChoiceItem.cs",
+        "guid": "27775bde2996e13d954b926761a4f4e0",
+        "bytes": 278,
+        "sha256": "082d3a12152d94fadc19f53c15aee80b142acb03ba854aa321cfa011fa8c8658"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/SleepCutAction.cs",
+        "guid": "bd31b8148d339764094e34db429968ea",
+        "bytes": 278,
+        "sha256": "1c2e9e676a35a51f9de938d53044dd67be71619b8752939246954db250cbdaba"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/SleepCutActionMode.cs",
+        "guid": "aa34f90a77dc0cf01d216947698e8af3",
+        "bytes": 278,
+        "sha256": "2577462e71edc443b2a76322935bc24f17378605a8a13b0dfd72db48eb345a77"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/StatusPageBuilder.cs",
+        "guid": "003eee546ebb537bcdb56466d614ff58",
+        "bytes": 278,
+        "sha256": "d1b93bac7c3f5c43ee2ad5726e96ceec3b6d04f6f7a81f499720f8954d1db406"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/StatusPageOptions.cs",
+        "guid": "f2e5a69365c6dbacea78ccd561f17fcc",
+        "bytes": 278,
+        "sha256": "076250a3057fba9b8c4e774fb7601ef6ab5381f85cb8bae87513cba0a2deea93"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/StatusRow.cs",
+        "guid": "31f38fd05861859d187c58cf32929dfd",
+        "bytes": 278,
+        "sha256": "014fdf068b2ee99d26b07d980abb4d14cd578c16cc3bb51b40627c8bbfa68d46"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/StatusRowStyle.cs",
+        "guid": "8d0250f2d7a35058804381d29d79cb1d",
+        "bytes": 278,
+        "sha256": "fdada8115dd845c3b599e06e249f203efc5f2685c196a611f6fdb69dbd9e82c4"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/WRMY/IAchievementBackend.cs",
+        "guid": "4860170237faf3bc9009cd8b9e6fbfc4",
+        "bytes": 278,
+        "sha256": "ab66959530cb164b5e843d1288c2fc65674dba674f0d1654df71fd04eddcd965"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatEntry.cs",
+        "guid": "5e95a709863d10a5a1ea1cb4dc614f69",
+        "bytes": 278,
+        "sha256": "f183a750a4ce7d9a9f62b0bb1e46521b09301d0289198aba17414b92f50323dd"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageCast.cs",
+        "guid": "a1a10d801e5747c311a979f45ca097e7",
+        "bytes": 278,
+        "sha256": "f61586ddcdebe489c079358ea01f402bda2d1967e33f9a8b7ab48ada5fee9f70"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageSettings.cs",
+        "guid": "2402b600a503604a314359fba2ef6460",
+        "bytes": 278,
+        "sha256": "814b8d017ed4a1a977426eccbbb5947dd48d200c4e351d51c6b0c6c4ef98f185"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatState.cs",
+        "guid": "babe5c13d3bc40a6bc94ed4ad8e27853",
+        "bytes": 278,
+        "sha256": "c232e0596dff496d16d04b66a88f61f3f48ef734bfd431cf89ca9ab9b568570f"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChoiceRowHover.cs",
+        "guid": "e359dbd92f50f3afa3d7d60f84ed29b5",
+        "bytes": 278,
+        "sha256": "4cde99ebaf0dceefa108af747dd5636f0e1ea5f15c892a989885f22c6fac2564"
+      },
+      {
+        "target": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPost.cs",
+        "guid": "e4ab738bcf31c49308e82b02cdb80b9e",
+        "bytes": 278,
+        "sha256": "9a468fb446deffda4d43c4b41033859d72a647ff43e2b8b671cdc2e10cf976bb"
+      }
+    ]
+  },
+  "scene_patch": {
+    "target": "Assets/Scenes/MassageRoom.unity",
+    "before": {
+      "bytes": 875343,
+      "sha256": "e0e3670c0fcbe07581339060f2ad76e6fa1b82525a8edba3bf6ac3816511e5a9",
+      "docs": 1506,
+      "mono_behaviours": 483
+    },
+    "after": {
+      "bytes": 873642,
+      "sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+      "docs": 1501
+    },
+    "removed_components": [
+      {
+        "file_id": 1108,
+        "game_object": 71,
+        "game_object_name": "ActionOrder",
+        "kind": "unresolved_script_guid",
+        "script_guid": "dbbf95a7d8276e45c738f588a71798c2",
+        "hypothesis_type_name": "MassageDebugTool",
+        "path_id_map_path_id": 1152,
+        "m_script_line": "  m_Script: {fileID: 11500000, guid: dbbf95a7d8276e45c738f588a71798c2, type: 3}",
+        "serialized_field_count": 0,
+        "m_Component_entry_removed": "  - component: {fileID: 1108}",
+        "rationale": "unrecoverable orphan MonoBehaviour with zero serialized fields and no other references; removed to eliminate Missing (Mono Script) / unresolved GUID; no behavior invented"
+      },
+      {
+        "file_id": 1388,
+        "game_object": 308,
+        "game_object_name": "Debug",
+        "kind": "unresolved_script_guid",
+        "script_guid": "b59dea4edaf6998877c99268e575505e",
+        "hypothesis_type_name": "LanguageDebugSwitcher",
+        "path_id_map_path_id": 1843,
+        "m_script_line": "  m_Script: {fileID: 11500000, guid: b59dea4edaf6998877c99268e575505e, type: 3}",
+        "serialized_field_count": 0,
+        "m_Component_entry_removed": "  - component: {fileID: 1388}",
+        "rationale": "unrecoverable orphan MonoBehaviour with zero serialized fields and no other references; removed to eliminate Missing (Mono Script) / unresolved GUID; no behavior invented"
+      },
+      {
+        "file_id": 1209,
+        "game_object": 157,
+        "game_object_name": "Text_Rage (1)",
+        "kind": "scriptless_m_script_fileID_0",
+        "script_guid": null,
+        "hypothesis_type_name": null,
+        "path_id_map_path_id": null,
+        "m_script_line": "  m_Script: {fileID: 0}",
+        "serialized_field_count": 0,
+        "m_Component_entry_removed": "  - component: {fileID: 1209}",
+        "rationale": "unrecoverable orphan MonoBehaviour with zero serialized fields and no other references; removed to eliminate Missing (Mono Script) / unresolved GUID; no behavior invented"
+      },
+      {
+        "file_id": 1333,
+        "game_object": 268,
+        "game_object_name": "Text_Rage",
+        "kind": "scriptless_m_script_fileID_0",
+        "script_guid": null,
+        "hypothesis_type_name": null,
+        "path_id_map_path_id": null,
+        "m_script_line": "  m_Script: {fileID: 0}",
+        "serialized_field_count": 0,
+        "m_Component_entry_removed": "  - component: {fileID: 1333}",
+        "rationale": "unrecoverable orphan MonoBehaviour with zero serialized fields and no other references; removed to eliminate Missing (Mono Script) / unresolved GUID; no behavior invented"
+      },
+      {
+        "file_id": 1412,
+        "game_object": 330,
+        "game_object_name": "Text_Rage (1)",
+        "kind": "scriptless_m_script_fileID_0",
+        "script_guid": null,
+        "hypothesis_type_name": null,
+        "path_id_map_path_id": null,
+        "m_script_line": "  m_Script: {fileID: 0}",
+        "serialized_field_count": 0,
+        "m_Component_entry_removed": "  - component: {fileID: 1412}",
+        "rationale": "unrecoverable orphan MonoBehaviour with zero serialized fields and no other references; removed to eliminate Missing (Mono Script) / unresolved GUID; no behavior invented"
+      }
+    ]
+  }
+}
