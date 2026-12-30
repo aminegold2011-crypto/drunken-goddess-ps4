@@ -507,5 +507,215 @@ class TestFailClosedCli(unittest.TestCase):
         self.assertIn("ps4-fake-pkg-v2.1", proc.stdout)
 
 
+def _mp4_with_tkhd(width: int, height: int, pad: int = 0) -> bytes:
+    """Minimal ISO-BMFF bytes with ftyp + moov/trak/tkhd(w,h) + free pad."""
+    import struct
+
+    def box(typ: bytes, payload: bytes) -> bytes:
+        return struct.pack(">I4s", 8 + len(payload), typ) + payload
+
+    tkhd_payload = b"\x00" * (84 - 8) + struct.pack(">II", width << 16, height << 16)
+    mvhd = box(b"mvhd", b"\x00" * 16)
+    trak = box(b"trak", box(b"tkhd", tkhd_payload))
+    moov = box(b"moov", mvhd + trak)
+    return box(b"ftyp", b"isom\x00\x00\x02\x00") + moov + box(b"free", b"\x00" * pad)
+
+
+class TestFullFileManifest(unittest.TestCase):
+    def _full_manifest(self) -> dict:
+        pkg = b"\x7fCNT" + bytes(596)
+        m = valid_manifest()
+        m["package"].update({"bytes": len(pkg), "sha256": sha(pkg)})
+        m.pop("split")
+        m.pop("parts")
+        return m
+
+    def test_accepts_no_split_full_file_manifest(self) -> None:
+        parsed = v.parse_release_manifest(self._full_manifest(), allow_full_file=True)
+        self.assertTrue(parsed["split"]["full_file"])
+        self.assertEqual(parsed["split"]["part_count"], 0)
+        self.assertEqual(parsed["parts"], [])
+
+    def test_accepts_single_full_part_equal_to_package(self) -> None:
+        m = self._full_manifest()
+        m["split"] = {"chunk_bytes": 10**12, "part_size_limit_bytes": 10**12, "part_count": 1}
+        m["parts"] = [{"name": v.PKG_NAME, "bytes": m["package"]["bytes"],
+                       "sha256": m["package"]["sha256"]}]
+        parsed = v.parse_release_manifest(m, allow_full_file=True)
+        self.assertTrue(parsed["split"]["full_file"])
+        self.assertEqual(parsed["parts"][0]["name"], v.PKG_NAME)
+
+    def test_accepts_zero_part_split(self) -> None:
+        m = self._full_manifest()
+        m["split"] = {"chunk_bytes": 300, "part_size_limit_bytes": 1000, "part_count": 0}
+        m["parts"] = []
+        parsed = v.parse_release_manifest(m, allow_full_file=True)
+        self.assertEqual(parsed["split"]["part_count"], 0)
+
+    def test_rejects_single_part_with_different_sha(self) -> None:
+        m = self._full_manifest()
+        m["split"] = {"chunk_bytes": 10**12, "part_size_limit_bytes": 10**12, "part_count": 1}
+        m["parts"] = [{"name": v.PKG_NAME, "bytes": m["package"]["bytes"],
+                       "sha256": "0" * 64}]
+        with self.assertRaises(ValueError):
+            v.parse_release_manifest(m, allow_full_file=True)
+
+    def test_full_file_mode_rejects_split_parts(self) -> None:
+        with self.assertRaises(ValueError):
+            v.parse_release_manifest(valid_manifest(), allow_full_file=True)
+
+    def test_default_mode_rejects_no_split_manifest(self) -> None:
+        with self.assertRaises(ValueError):
+            v.parse_release_manifest(self._full_manifest())
+
+
+class TestRuntimeStaging(unittest.TestCase):
+    def test_file_info_digests(self) -> None:
+        import hashlib as hl
+        import tempfile as tf
+        with tf.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "x.bin"
+            data = b"\x7fCNT" + bytes(100)
+            p.write_bytes(data)
+            got = v.file_info_digests(p)
+            self.assertEqual(got["bytes"], len(data))
+            self.assertEqual(got["sha256"], hl.sha256(data).hexdigest())
+            self.assertEqual(got["md5"], hl.md5(data).hexdigest())
+            self.assertEqual(got["magic"], "7f434e54")
+
+    def test_mp4_tkhd_dimensions(self) -> None:
+        self.assertEqual(v.mp4_tkhd_dimensions(_mp4_with_tkhd(1280, 720)),
+                         (1280.0, 720.0))
+        self.assertIsNone(v.mp4_tkhd_dimensions(b"not an mp4"))
+
+    def test_verify_runtime_movies_positive_and_mismatch(self) -> None:
+        import tempfile as tf
+        from unittest import mock
+        with tf.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "movies").mkdir()
+            videos = []
+            extracted = {}
+            total = 0
+            for i in range(85):
+                data = _mp4_with_tkhd(1280, 720, pad=i + 1)
+                rel = f"movies/movie_{i:02d}.mp4"
+                (root / rel).write_bytes(data)
+                total += len(data)
+                extracted[rel] = {"bytes": len(data), "sha256": sha(data)}
+                videos.append({
+                    "index": i, "output_relpath": rel,
+                    "output": {"bytes": len(data), "sha256": sha(data),
+                               "width": 1280, "height": 720},
+                })
+            manifest = {"summary": {"output_bytes": total}, "videos": videos}
+            mrel = v.RUNTIME_MANIFEST_RELPATHS[0]
+            (root / mrel).parent.mkdir(parents=True, exist_ok=True)
+            (root / mrel).write_text(json.dumps(manifest), encoding="utf-8")
+            with mock.patch.dict(v.BUNDLE_TOTALS, {"loose_bytes": total}):
+                checks = v.Checks()
+                out = v.verify_runtime_movies(checks, root, extracted)
+                self.assertEqual(checks.failures(), [], checks.failures())
+                self.assertEqual(out["entry_count"], 85)
+                self.assertEqual(out["dims_histogram"], {"1280x720": 85})
+                # Corrupt one payload's manifest claim and one dimension.
+                videos[3]["output"]["width"] = 1920
+                videos[7]["output"]["sha256"] = "0" * 64
+                (root / mrel).write_text(json.dumps(manifest), encoding="utf-8")
+                checks = v.Checks()
+                out = v.verify_runtime_movies(checks, root, extracted)
+                self.assertEqual(out["mismatch_indices"], [3, 7])
+                self.assertTrue(any(f["id"] == "runtime.movies.mismatch_indices"
+                                    for f in checks.failures()))
+                # A non-uniform payload dimension must flip all_uniform false.
+                data = _mp4_with_tkhd(1920, 1080)
+                (root / "movies/movie_05.mp4").write_bytes(data)
+                checks = v.Checks()
+                checks.add("runtime", "runtime.movies.mismatch_indices", True, "")
+                out = v.verify_runtime_movies(checks, root, extracted)
+                self.assertIn(5, out["non_uniform_dims_indices"])
+
+    def test_verify_runtime_staging_missing_boot_and_stale_manifest(self) -> None:
+        stale = {"bytes": v.PREPARED_MOVIES_BYTES, "sha256": v.PREPARED_MOVIES_SHA256}
+        extracted = {rel: dict(stale) for rel in v.RUNTIME_MANIFEST_RELPATHS}
+        report_extras = [{"path": rel, **stale} for rel in v.RUNTIME_MANIFEST_RELPATHS]
+        report = {"staging": {"extras": report_extras}}
+        checks = v.Checks()
+        out = v.verify_runtime_staging(checks, extracted, report)
+        failed = {f["id"] for f in checks.failures()}
+        self.assertIn("runtime.boot.verified", failed)
+        self.assertIn("runtime.manifest.not_stale_action_policy", failed)
+        self.assertNotIn("runtime.manifest.copies_identical", failed)
+        self.assertEqual(out["unique_hashes"] if "unique_hashes" in out else
+                         out["manifest_copies"]["unique_hashes"], [v.PREPARED_MOVIES_SHA256])
+        # Missing copies -> copies_identical fails too.
+        checks = v.Checks()
+        v.verify_runtime_staging(checks, {}, {"staging": {"extras": []}})
+        failed = {f["id"] for f in checks.failures()}
+        self.assertIn("runtime.manifest.copies_identical", failed)
+
+    def test_verify_runtime_staging_positive_with_patched_boot_pins(self) -> None:
+        from unittest import mock
+        boot = (("analysis/x.json", 10, "a" * 64),)
+        extracted = {"analysis/x.json": {"bytes": 10, "sha256": "a" * 64}}
+        extras = [{"path": "analysis/x.json", "bytes": 10, "sha256": "a" * 64}]
+        fresh = {"bytes": 165744, "sha256": "b" * 64}
+        for rel in v.RUNTIME_MANIFEST_RELPATHS:
+            extracted[rel] = dict(fresh)
+            extras.append({"path": rel, **fresh})
+        checks = v.Checks()
+        with mock.patch.object(v, "RUNTIME_BOOT_FILES", boot):
+            out = v.verify_runtime_staging(checks, extracted,
+                                           {"staging": {"extras": extras}})
+        self.assertEqual(checks.failures(), [], checks.failures())
+        self.assertEqual(out["manifest_copies"]["unique_hashes"], ["b" * 64])
+
+
+class TestFullFileCli(unittest.TestCase):
+    def test_full_file_cli_checks_and_interim_label_fail(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            name = "TEST-INCOMPLETE-NOT-RELEASE-interim-demo.pkg"
+            pkg = root / name
+            data = b"\x7fCNT" + bytes(600)
+            pkg.write_bytes(data)
+            digest = sha(data)
+            import hashlib as hl
+            delivery = root / "delivery.json"
+            delivery.write_text(json.dumps({
+                "downloadPage": "https://gofile.io/d/DEMO1234",
+                "name": name, "size": len(data), "sha256": digest,
+                "md5": hl.md5(data).hexdigest(),
+                "label": "TEST-INCOMPLETE-NOT-RELEASE (interim)",
+            }), encoding="utf-8")
+            out = root / "out.json"
+            rc = v.main([
+                "--expected-elf-sha256", "6" * 64,
+                "--full-pkg", str(pkg),
+                "--local-release-dir", str(root),
+                "--delivery-json", str(delivery),
+                "--expected-pkg-sha256", digest,
+                "--expected-pkg-bytes", str(len(data)),
+                "--work-dir", str(root / "work"),
+                "--json-out", str(out),
+            ])
+            self.assertEqual(rc, 1)
+            result = json.loads(out.read_text(encoding="utf-8"))
+            self.assertEqual(result["mode"], "full-file-offline")
+            self.assertEqual(result["full_pkg"]["sha256"], digest)
+            by_id = {c["id"]: c for c in result["checks"]}
+            self.assertTrue(by_id["full_file.exists"]["ok"])
+            self.assertTrue(by_id["full_file.expected_sha256"]["ok"])
+            self.assertTrue(by_id["full_file.expected_bytes"]["ok"])
+            self.assertTrue(by_id["full_file.magic"]["ok"])
+            self.assertFalse(by_id["full_file.not_test_label"]["ok"])
+            self.assertFalse(by_id["delivery.not_interim_label"]["ok"])
+            self.assertTrue(by_id["delivery.host_url"]["ok"])
+            self.assertTrue(by_id["delivery.size"]["ok"])
+            self.assertTrue(by_id["delivery.md5"]["ok"])
+            self.assertTrue(by_id["api.metadata"]["ok"])
+            self.assertEqual(result["verdict"], "FAIL")
+
+
 if __name__ == "__main__":
     unittest.main()

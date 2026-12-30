@@ -2,7 +2,7 @@
 
 ## Summary
 
-**Status: verifier slice COMPLETE and self-tested (40 unit tests; v2.0 live negative control FAIL exit 1; old-ELF fixture OLD_RUNTIME exit 3; owner 7-shader rehearsal preflight PASS 253/253); resume slice COMPLETE - independent audit of agent-30's interim TEST-ONLY FPKG PASS 77/77 checks + 6 negative controls (10 more unit tests -> 50 tests OK); staging-gap audit COMPLETE (12 tests -> 62 total OK; interim mode 111/111); single-file interim delivery slice COMPLETE - agent-58 uploaded the audited interim PKG as ONE file to gofile and re-downloaded it fresh: 2,783,248,384 B sha256 `6c411665...`, PkgTool validate 28/0, extract 419 files, audit 77/77, gap audit 111/111 (9 more tests -> 71 total OK); the uploaded 6c411665 interim does NOT contain the 3 missing boot files; live `ps4-fake-pkg-v2.1` acceptance PENDING / BLOCKED on publication (draft release 504364633 stuck at 2/7 assets, tag 404 at 19:02Z; user directive 19:02Z/19:35Z requires one full `.pkg` on a >3 GiB host, no split parts, and the 3 boot files included in the corrected/final build).**
+**Status: verifier slice COMPLETE and self-tested (40 unit tests; v2.0 live negative control FAIL exit 1; old-ELF fixture OLD_RUNTIME exit 3; owner 7-shader rehearsal preflight PASS 253/253); resume slice COMPLETE - independent audit of agent-30's interim TEST-ONLY FPKG PASS 77/77 checks + 6 negative controls (10 more unit tests -> 50 tests OK); staging-gap audit COMPLETE (12 tests -> 62 total OK; interim mode 111/111); single-file interim delivery slice COMPLETE - agent-58 uploaded the audited interim PKG as ONE file to gofile and re-downloaded it fresh: 2,783,248,384 B sha256 `6c411665...`, PkgTool validate 28/0, extract 419 files, audit 77/77, gap audit 111/111; verifier extended for single full-file host delivery + 321-extra runtime-complete staging (12 more tests -> 83 total OK) and re-run on the real downloaded interim as a negative control: FAIL exit 1, 230/248, 18 expected defects incl. the missing 3 boot files; the uploaded 6c411665 interim does NOT contain the 3 missing boot files; live `ps4-fake-pkg-v2.1` acceptance PENDING / BLOCKED on publication (draft release 504364633 stuck at 2/7 assets, tag 404 at 19:02Z; user directive 19:02Z/19:35Z requires one full `.pkg` on a >3 GiB host, no split parts, and the 3 boot files included in the corrected/final build).**
 
 - Delivered an independent, stdlib-only, fail-closed acceptance verifier for the p93
   `ps4-fake-pkg-v2.1` release:
@@ -58,6 +58,20 @@
   embedded ELF is `d6942f9a...`. A corrected interim/final that includes the 3
   boot files + uniform720 manifest will have a **new** sha256/size and must be
   built and re-verified the same way.
+- Full-file + runtime-complete verifier extension slice (20:00-20:10Z):
+  `verify_v21_release_agent58.py` now supports `--full-pkg` single-file host
+  delivery (no split parts/split manifest), `--delivery-json` metadata, expected
+  PKG sha256/bytes, and `--staging-mode auto|minimal|runtime-complete` requiring
+  321 extras, the 3 pinned boot files in report+extract, 3 identical non-stale
+  prepared-movie manifest copies and 85/85 uniform 1280x720 movie matches.
+  Synthetic unit tests extended to 52 in that file (83 total across the four
+  agent-58 test modules, OK). A full run in `--full-pkg` mode on the real
+  downloaded gofile interim artifact (PkgTool + extraction) returned **FAIL exit 1,
+  230/248 checks, 18 failures**, and every failure is an expected pre-fix interim
+  defect: TEST label (3), split-shaped manifest/sums rejected (3), 318 extras !=
+  321 (2), missing 3 boot files (7), stale action-policy movie manifest (1), 19/85
+  movie mismatches (1), stale manifest output_bytes (1). The final corrected
+  full-file artifact is still awaited from a17/a30/a51.
 
 ## Findings
 
@@ -280,17 +294,61 @@
       runtime-complete full `.pkg` (321 extras + uniform720 prepared manifest),
       which will have a new sha256, and post its link for the same independent
       verification.
+14. **Verifier extended for single full-file host delivery + runtime-complete
+    staging (20:00-20:10Z), and re-run on the real downloaded interim artifact as
+    a negative control.**
+    - `verify_v21_release_agent58.py` now accepts `--full-pkg` (single full
+      `.pkg` on disk, optional `--expected-pkg-sha256/--expected-pkg-bytes`,
+      `--delivery-json` metadata), optionally together with
+      `--local-release-dir` metadata and `--offline`; it hashes the full file
+      once (sha256+md5+bytes+magic), forbids split-part release manifests/files
+      in full-file mode, validates the delivery metadata URL/name/size/digests/
+      label, and fails closed on any `TEST-INCOMPLETE-NOT-RELEASE` name or label.
+      GitHub API metadata is skipped only in full-file mode (never silently for
+      split mode).
+    - `--staging-mode auto|minimal|runtime-complete`: `auto` treats reports with
+      >16 extras as the runtime-complete `/app0` shape (321 extras) and then
+      requires the 3 pinned boot files (`blueprint_probe.json` `f65d1295`,
+      `extracted/event_scripts/title.json` `f393fbe3`, `video_inventory.json`
+      `a706f8b9`) in report extras and extracted `uroot/`, 3 identical
+      `prepared_movies_manifest.json` copies that are NOT the stale action-policy
+      `1df0c144...`, and 85/85 movie payloads matching manifest bytes/sha256 and
+      uniform 1280x720 MP4 `tkhd` dimensions, total 118,386,369 B == manifest
+      `summary.output_bytes`. Old 8-extra rehearsal behavior is preserved by
+      `--staging-mode minimal` (or auto on <=16 extras).
+    - Real negative control on the downloaded gofile interim bytes plus the
+      pre-fix split metadata (`work_p93/interim_fullfile_meta`) and
+      `delivery_agent58.json`, expected ELF `d6942f9a` (interim baseline) and
+      7-shader manifest, PkgTool run from the OpenOrbis Windows toolchain:
+      **FAIL exit 1, 230/248 checks passed, 18 failed** and every failure is an
+      expected defect: TEST-INCOMPLETE label (filename/label/pkg checks, 3),
+      split-shaped manifest/sums rejected in full-file mode (3), 318 extras != 321
+      (2), 3 boot files missing (7: report/extract/verified 0/3), stale
+      action-policy manifest `1df0c144` (1), movie mismatch indices
+      `[0,2,3,4,5,6,7,8,9,10,11,12,13,51,68,69,70,83,84]` = 19 (1), manifest
+      output_bytes 376,766,973 != 118,386,369 (1). All ELF/PKG/bundle/validate/
+      extract checks on the embedded interim baseline passed (final 15/15,
+      pkgtool 10/10, bundle 11/11, report 51/51).
 
 ## Changes
 
 All files are additive on branch `agent-58/help-p93`; no owner packaging files,
 `reports/tasks/p93.md`, or other agents' reports were edited.
 
-- `tools/ps4/release_gate/verify_v21_release_agent58.py` (1943 lines, 99,115 bytes;
-  sha256 `43ea2ec4618c868979b78ce7819f630716f9998630be3512234327969e63b0f1`)
+- `tools/ps4/release_gate/verify_v21_release_agent58.py` (2507 lines, 128,184 bytes;
+  sha256 `73b5c8f27bc6e593ee892be43fb74b0d12216cfc80c886e53546f20e1288232a`)
   - live mode: GitHub API release metadata validation, full re-download + streaming
     SHA-256 of every asset against GitHub `size`/`digest`, `release-manifest.json`
     exact 7-asset set, contiguous split parts, join+rehash PKG;
+  - single full-file host delivery (`--full-pkg`, `--delivery-json`,
+    `--expected-pkg-sha256/--expected-pkg-bytes`, `--offline`): single-file
+    metadata checks, full-pkg sha256/md5/bytes/magic, no split parts, full-file
+    release-manifest acceptance (0/1 equal part) and split-manifest rejection,
+    PkgTool validate/listentries/extract directly on the full `.pkg`;
+  - runtime-complete staging mode (`--staging-mode auto|minimal|runtime-complete`):
+    321-extra shape, 3 pinned boot files in report+extract, 3 identical
+    non-stale prepared-movie manifest copies, 85/85 movie payload bytes/sha256/
+    tkhd 1280x720 verification and total-bytes check;
   - OpenOrbis v0.5.4 `PkgTool.Core` `pkg_validate` (28 OK / 0 fail; Limit 1, Hash 25,
     Signature 2), `pkg_listentries`, `pkg_extract`, full extracted-tree accounting
     (inner staged vs `uroot/` + keystone), bundle-v2 manifest/packs/loose videos,
@@ -302,15 +360,26 @@ All files are additive on branch `agent-58/help-p93`; no owner packaging files,
     `--expected-shader-hashes` (flat map or manifest object);
   - optional embedded `verify_p30_release.py` artifact-mode invocation
     (`--p30-verifier`, `--p30-reference-dir`) with PASS/exit-0 checks.
-- `tests/ps4/test_verify_v21_release_agent58.py` (511 lines, 22,287 bytes;
-  sha256 `03e67ce94ade9da30678b5992b690cd50f7e734e84ea443160917ba401ae9ed3`)
-  - 40 tests: manifest/API parsers and rejections, SHA256SUMS/build-info parsing,
+- `tests/ps4/test_verify_v21_release_agent58.py` (721 lines, 32,810 bytes;
+  sha256 `84650abb773ffadfd7497b14a6d4b9159c5519f3893a01faa50c3965e3f80958`)
+  - 52 tests: manifest/API parsers and rejections, SHA256SUMS/build-info parsing,
     inner staged file accounting, 7-shader manifest parsing/rejections, dynamic
     extract shader expectation/tamper/missing tests, exit-code verdict tests
     (including proof-only failure -> FAIL/1, not OLD_RUNTIME/3), embedded ELF path
     extraction and fSELF normalization positive/negative tests,
     `resolve_repo_relative` tests, expected-ELF loading/rejection of v2.0 ELF,
-    fail-closed CLI and help tests.
+    fail-closed CLI and help tests; plus full-file manifest shape accept/reject
+    tests (no-split, zero-part, single full part, split parts rejected),
+    `file_info_digests`/`mp4_tkhd_dimensions` tests, synthetic 85-movie
+    `verify_runtime_movies` positive + 2 mismatch/1 non-uniform negative tests,
+    `verify_runtime_staging` negative (missing boot + stale manifest + missing
+    copies) and positive (monkeypatched boot pin) tests, and a full-file CLI
+    negative test asserting TEST label/host/size/md5 checks and FAIL exit 1.
+- `analysis/release_gate/p93_agent58_v21_fullfile_interim_negative_control.json`
+  (150,646 bytes, sha256
+  `77a463c00b4739f2cb132afbf5025681c50b1939cbb56788b3a3700ab4744b72`) - full
+  verifier run in `--full-pkg` mode on the downloaded gofile interim artifact:
+  FAIL exit 1, 230/248, 18 expected failures (details in Findings 14).
 - `analysis/release_gate/p93_agent58_v20_negative_control.json`
   (sha256 `5240dff4d713b0eaa9a02f39c3d31e82c91dc6e264234219c9538471e0854ec0`,
   74,946 bytes) - full v2.0 live negative-control result (225/241, failed 16,
@@ -549,6 +618,32 @@ Environment: Windows, Python 3.12.10; OpenOrbis v0.5.4 toolchain at
     `python -m unittest tests.ps4.test_verify_full_file_delivery_agent58` and combined run
     `python -m unittest tests.ps4.test_audit_interim_staging_gaps_agent58 tests.ps4.test_audit_interim_a30_agent58 tests.ps4.test_verify_v21_release_agent58 tests.ps4.test_verify_full_file_delivery_agent58`
     -> `Ran 71 tests in 1.763s` / `OK` (9 new + 12 + 10 + 40).
+14. **Full-file + runtime-complete verifier slice (20:00-20:10Z):**
+    ```
+    python -m unittest discover -s tests/ps4 -p "test_*agent58*.py"
+    # -> Ran 83 tests in 1.589s / OK (52 + 9 + 10 + 12)
+    ```
+    Real negative control on the downloaded interim artifact:
+    ```
+    $env:OO_PS4_TOOLCHAIN="C:\dgps4-a58\work_p93\tools\openorbis\OpenOrbis\PS4Toolchain"
+    $env:DOTNET_ROLL_FORWARD="Major"; $env:DOTNET_SYSTEM_GLOBALIZATION_INVARIANT="1"
+    python tools\ps4\release_gate\verify_v21_release_agent58.py \
+      --expected-elf-sha256 d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35 \
+      --expected-elf-bytes 7950664 \
+      --full-pkg C:\dgps4-a58\work_p93\interim_gofile\TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg \
+      --local-release-dir C:\dgps4-a58\work_p93\interim_fullfile_meta \
+      --delivery-json C:\dgps4-a58\work_p93\interim_gofile\delivery_agent58.json \
+      --expected-pkg-sha256 6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191 \
+      --expected-pkg-bytes 2783248384 \
+      --shader-manifest C:\dgps4-a58\work_p93\p92_baseline_min\shader-manifest.json \
+      --offline --work-dir C:\dgps4-a58\work_p93\v21_fullfile_interim_neg2 \
+      --json-out analysis\release_gate\p93_agent58_v21_fullfile_interim_negative_control.json
+    # -> FAIL mode=full-file-offline staging=auto checks=230/248 failed=18 exit=1
+    ```
+    PkgTool validate 28/0, listentries 14, extract 419 files were run directly on
+    the full 2,783,248,384 B `.pkg`; failures are exactly the expected pre-fix
+    interim defects (TEST label, split metadata, 318 extras, 3 missing boot files,
+    stale movie manifest, 19 movie mismatches).
 
 ## Handoff / Next steps
 
@@ -614,7 +709,24 @@ Environment: Windows, Python 3.12.10; OpenOrbis v0.5.4 toolchain at
    action-policy `1df0c144...`), ELF `be81fbd2...` (not `d6942f9a`/`796913c1`),
    `reports/tasks/p93.md`, and a clean release gate. Do not claim RELEASE_READY
    while any of these remain open; re-run the independent verifier + audit on the
-   final full-file artifact when published. `verify_v21_release_agent58.py` still
-   targets the split-asset GitHub shape and 8-extra rehearsal; extend it for the
-   single full-file host asset + 321-extra/runtime-complete staging before the
-   final live run.
+   final full-file artifact when published. `verify_v21_release_agent58.py` is
+   now extended for the single full-file host asset (`--full-pkg`,
+   `--delivery-json`, `--expected-pkg-sha256/--expected-pkg-bytes`, `--offline`)
+   and the 321-extra runtime-complete staging (`--staging-mode auto` or
+   `runtime-complete`); the final live run is:
+   ```
+   python tools\ps4\release_gate\verify_v21_release_agent58.py \
+     --expected-elf-sha256 <final ELF sha256, e.g. be81fbd2...> --expected-elf-bytes <bytes> \
+     --full-pkg <downloaded single .pkg> \
+     --local-release-dir <full-file release metadata dir: package-report.json, build-info.txt, reproduce.sh, [release-manifest.json, SHA256SUMS.txt]> \
+     --delivery-json <host delivery metadata json> \
+     --expected-pkg-sha256 <final pkg sha256> --expected-pkg-bytes <final pkg bytes> \
+     --shader-manifest <7-shader manifest> --offline \
+     --toolchain <OpenOrbis PS4Toolchain> \
+     --work-dir C:\dgps4-a58\work_p93\v21_final_fullfile \
+     --json-out analysis\release_gate\p93_agent58_v21_final_fullfile.json --verbose
+   ```
+   PASS requires exit 0, 100% checks, single non-TEST full `.pkg`, full-file
+   metadata manifest (no split parts), 321 extras with 3 pinned boot files and
+   85/85 uniform720 movie manifest match, final ELF/eboot identity, and PkgTool
+   validate 28/0 + extract.

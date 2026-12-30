@@ -39,6 +39,35 @@ ELF identity, then proves every link in the chain:
   and (live) the v2.1 release id differs from v2.0's ``504042956``;
 * optionally runs ``verify_p30_release.py`` (artifact mode) and requires PASS.
 
+Post-directive (19:02Z/19:35Z) single full-file delivery mode
+------------------------------------------------------------
+``--full-pkg PATH`` verifies a single full ``.pkg`` downloaded from a >3 GiB
+host (e.g. gofile) instead of split parts:
+
+* requires the metadata directory (``--local-release-dir``) to contain the
+  shipped metadata (package-report.json, build-info.txt, reproduce.sh, optional
+  release-manifest.json / SHA256SUMS.txt) and forbids split-part files;
+* hashes the full ``.pkg`` once (sha256 + md5 + bytes + magic), checks it
+  against ``--expected-pkg-sha256/--expected-pkg-bytes`` when given and against
+  the manifest/report package identity, and validates ``--delivery-json``
+  metadata (host URL, name, size, digests, label);
+* runs PkgTool validate/listentries/extract, the extracted-tree checks and the
+  create-fself proof directly on the full ``.pkg``.
+
+Runtime-complete staging
+------------------------
+``--staging-mode auto`` (default) treats reports with >16 extras as the
+runtime-complete /app0 shape (interim 318-extra + 3 boot-file fix = 321 extras;
+final v2.1 likewise).  In that mode the verifier requires the 3 pinned
+boot-required files (`analysis/gameplay/blueprint_probe.json`,
+`analysis/gameplay/extracted/event_scripts/title.json`,
+`analysis/video/video_inventory.json`) in report extras and extracted tree,
+three identical `prepared_movies_manifest.json` copies that are NOT the stale
+action-policy ``1df0c144...`` manifest, and 85/85 staged movie payloads matching
+the manifest entries' bytes/sha256/dimensions and uniform 1280x720 MP4 tkhd
+dimensions.  ``--staging-mode minimal`` keeps the old 8-extra rehearsal shape;
+``--staging-mode runtime-complete`` forces the runtime checks.
+
 Exit codes:
   0  PASS - every check passed; the release embeds the expected final ELF.
   3  OLD_RUNTIME - every structural/artifact check passed (including tag/id/pkg
@@ -68,6 +97,7 @@ import os
 import platform as _platform
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import time
@@ -128,6 +158,37 @@ BUNDLE_INDEX_SHA256 = "aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f
 BUNDLE_SUMS_SHA256 = "294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8"
 PREPARED_MOVIES_SHA256 = "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
 PREPARED_MOVIES_BYTES = 165744
+
+# ---------------------------------------------------------------------------
+# Runtime-complete /app0 staging (321-extra rebuild/final shape; a13/a20/a58).
+# ---------------------------------------------------------------------------
+RUNTIME_BOOT_FILES: tuple[tuple[str, int, str], ...] = (
+    (
+        "analysis/gameplay/blueprint_probe.json",
+        119926,
+        "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+    ),
+    (
+        "analysis/gameplay/extracted/event_scripts/title.json",
+        8457,
+        "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+    ),
+    (
+        "analysis/video/video_inventory.json",
+        491557,
+        "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+    ),
+)
+RUNTIME_MANIFEST_RELPATHS: tuple[str, ...] = (
+    "movies/prepared_movies_manifest.json",
+    "analysis/video/prepared_movies_manifest.json",
+    "assets/prepared_movies_manifest.json",
+)
+RUNTIME_MIN_EXTRAS = 321
+RUNTIME_MOVIE_COUNT = 85
+UNIFORM_DIMS: tuple[int, int] = (1280, 720)
+SPLIT_PART_RE = re.compile(r"\.part-[a-z]{2,}$")
+MD5_RE = re.compile(r"^[0-9a-f]{32}$")
 BUNDLE_TOTALS = {
     "packs": 10,
     "entries": 2681,
@@ -191,6 +252,79 @@ def sha256_file(path: Path) -> str:
 
 def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def file_info_digests(path: Path) -> dict[str, Any]:
+    """Stream one file once: bytes + sha256 + md5 + leading magic hex."""
+    sha = hashlib.sha256()
+    md5 = hashlib.md5()
+    total = 0
+    with path.open("rb") as handle:
+        magic = handle.read(4)
+        handle.seek(0)
+        while True:
+            block = handle.read(READ_BLOCK)
+            if not block:
+                break
+            total += len(block)
+            sha.update(block)
+            md5.update(block)
+    return {"bytes": total, "sha256": sha.hexdigest(), "md5": md5.hexdigest(),
+            "magic": magic.hex()}
+
+
+def _find_mp4_box(data: bytes, target: bytes) -> tuple[int, int] | None:
+    i = 0
+    end = len(data)
+    while i + 8 <= end:
+        size, typ = struct.unpack(">I4s", data[i:i + 8])
+        hdr = 8
+        if size == 1:
+            if i + 16 > end:
+                return None
+            size = struct.unpack(">Q", data[i + 8:i + 16])[0]
+            hdr = 16
+        elif size == 0:
+            size = end - i
+        if size < hdr or i + size > end:
+            return None
+        if typ == target:
+            return i + hdr, i + size
+        i += size
+    return None
+
+
+def _iter_mp4_boxes(data: bytes, start: int, end: int):
+    i = start
+    while i + 8 <= end:
+        size, typ = struct.unpack(">I4s", data[i:i + 8])
+        hdr = 8
+        if size == 1:
+            if i + 16 > end:
+                return
+            size = struct.unpack(">Q", data[i + 8:i + 16])[0]
+            hdr = 16
+        elif size == 0:
+            size = end - i
+        if size < hdr or i + size > end:
+            return
+        yield typ, i + hdr, i + size
+        i += size
+
+
+def mp4_tkhd_dimensions(data: bytes) -> tuple[float, float] | None:
+    """Parse the first trak tkhd width/height (16.16 fixed point)."""
+    moov = _find_mp4_box(data, b"moov")
+    if moov is None:
+        return None
+    for typ, s, e in _iter_mp4_boxes(data, moov[0], moov[1]):
+        if typ != b"trak":
+            continue
+        for t2, s2, e2 in _iter_mp4_boxes(data, s, e):
+            if t2 == b"tkhd" and e2 - s2 >= 84:
+                w, h = struct.unpack(">II", data[e2 - 8:e2])
+                return w / 65536.0, h / 65536.0
+    return None
 
 
 def resolve_repo_relative(raw: str) -> Path:
@@ -406,8 +540,14 @@ def parse_sha256sums(text: str) -> tuple[list[tuple[str, str]], list[str]]:
     return entries, errors
 
 
-def parse_release_manifest(data: Any) -> dict[str, Any]:
-    """Validate/normalise release-manifest.json; raises ValueError if unusable."""
+def parse_release_manifest(data: Any, allow_full_file: bool = False) -> dict[str, Any]:
+    """Validate/normalise release-manifest.json; raises ValueError if unusable.
+
+    With ``allow_full_file=True`` (post-directive single full-file delivery), a
+    manifest without split parts (no ``split`` object, or ``part_count == 0``)
+    or with one part equal to the full package (``bytes``/``sha256`` ==
+    ``package``) is accepted.  In that mode no split chunk ceiling applies.
+    """
     if not isinstance(data, dict):
         raise ValueError("manifest is not a JSON object")
     if data.get("schema") != RELEASE_SCHEMA:
@@ -425,41 +565,79 @@ def parse_release_manifest(data: Any) -> dict[str, Any]:
     if package.get("magic") != PKG_MAGIC:
         raise ValueError(f"package.magic={package.get('magic')!r}")
     split = data.get("split")
-    if not isinstance(split, dict):
-        raise ValueError("missing split object")
-    chunk = split.get("chunk_bytes")
-    limit = split.get("part_size_limit_bytes")
-    part_count = split.get("part_count")
-    if not is_int(chunk) or chunk <= 0 or chunk >= MAX_ASSET_BYTES:
-        raise ValueError(f"invalid split.chunk_bytes={chunk!r}")
-    if not is_int(limit) or limit > MAX_ASSET_BYTES or limit < chunk:
-        raise ValueError(f"invalid split.part_size_limit_bytes={limit!r}")
     parts_raw = data.get("parts")
-    if not isinstance(parts_raw, list) or not parts_raw:
-        raise ValueError("missing parts list")
-    if not is_int(part_count) or part_count != len(parts_raw):
-        raise ValueError(f"split.part_count={part_count!r} != len(parts)={len(parts_raw)}")
     parts: list[dict[str, Any]] = []
-    total = 0
-    for index, part in enumerate(parts_raw):
-        if not isinstance(part, dict):
-            raise ValueError(f"part[{index}] is not an object")
-        name = part.get("name")
-        want = expected_part_name(pkg_name, index)
-        if name != want:
-            raise ValueError(f"part[{index}].name={name!r} expected {want!r}")
-        sha = part.get("sha256")
-        size = part.get("bytes")
-        if not is_hash(sha) or not is_int(size) or size <= 0:
-            raise ValueError(f"part[{index}] invalid sha256/bytes")
-        if size > chunk or size > limit or size > MAX_ASSET_BYTES:
-            raise ValueError(f"part[{index}] bytes={size} exceeds chunk/limit")
-        if index < len(parts_raw) - 1 and size != chunk:
-            raise ValueError(f"part[{index}] bytes={size} != chunk {chunk} (non-final part)")
-        total += size
-        parts.append({"index": index, "name": name, "bytes": size, "sha256": sha})
-    if total != pkg_bytes:
-        raise ValueError(f"sum(parts.bytes)={total} != package.bytes={pkg_bytes}")
+    full_file_shape = False
+    if allow_full_file and isinstance(split, dict) and split.get("part_count") not in (0, 1, None):
+        raise ValueError(f"full-file delivery forbids split parts "
+                         f"(split.part_count={split.get('part_count')!r})")
+    if allow_full_file and (split is None or (isinstance(split, dict)
+                                              and split.get("part_count") in (0, 1))):
+        if split is None:
+            chunk = limit = 0
+            part_count = 0
+        else:
+            chunk = split.get("chunk_bytes", 0)
+            limit = split.get("part_size_limit_bytes", 0)
+            part_count = split.get("part_count")
+            if not is_int(chunk) or chunk <= 0:
+                raise ValueError(f"invalid split.chunk_bytes={chunk!r}")
+            if not is_int(limit) or limit <= 0:
+                raise ValueError(f"invalid split.part_size_limit_bytes={limit!r}")
+            if not is_int(part_count) or part_count not in (0, 1):
+                raise ValueError(f"invalid full-file split.part_count={part_count!r}")
+        if parts_raw is None:
+            parts_raw = []
+        if not isinstance(parts_raw, list) or len(parts_raw) != part_count:
+            raise ValueError(f"split.part_count={part_count!r} != len(parts)="
+                             f"{len(parts_raw) if isinstance(parts_raw, list) else '?'}")
+        if part_count == 1:
+            part = parts_raw[0]
+            if not isinstance(part, dict):
+                raise ValueError("part[0] is not an object")
+            name = part.get("name")
+            sha = part.get("sha256")
+            size = part.get("bytes")
+            if name not in (pkg_name, expected_part_name(pkg_name, 0)):
+                raise ValueError(f"full-file part[0].name={name!r} invalid")
+            if sha != pkg_sha or size != pkg_bytes:
+                raise ValueError("full-file single part must equal package sha256/bytes")
+            parts.append({"index": 0, "name": name, "bytes": size, "sha256": sha})
+        full_file_shape = True
+    else:
+        if not isinstance(split, dict):
+            raise ValueError("missing split object")
+        chunk = split.get("chunk_bytes")
+        limit = split.get("part_size_limit_bytes")
+        part_count = split.get("part_count")
+        if not is_int(chunk) or chunk <= 0 or chunk >= MAX_ASSET_BYTES:
+            raise ValueError(f"invalid split.chunk_bytes={chunk!r}")
+        if not is_int(limit) or limit > MAX_ASSET_BYTES or limit < chunk:
+            raise ValueError(f"invalid split.part_size_limit_bytes={limit!r}")
+        if not isinstance(parts_raw, list) or not parts_raw:
+            raise ValueError("missing parts list")
+        if not is_int(part_count) or part_count != len(parts_raw):
+            raise ValueError(f"split.part_count={part_count!r} != len(parts)={len(parts_raw)}")
+        total = 0
+        for index, part in enumerate(parts_raw):
+            if not isinstance(part, dict):
+                raise ValueError(f"part[{index}] is not an object")
+            name = part.get("name")
+            want = expected_part_name(pkg_name, index)
+            if name != want:
+                raise ValueError(f"part[{index}].name={name!r} expected {want!r}")
+            sha = part.get("sha256")
+            size = part.get("bytes")
+            if not is_hash(sha) or not is_int(size) or size <= 0:
+                raise ValueError(f"part[{index}] invalid sha256/bytes")
+            if size > chunk or size > limit or size > MAX_ASSET_BYTES:
+                raise ValueError(f"part[{index}] bytes={size} exceeds chunk/limit")
+            if index < len(parts_raw) - 1 and size != chunk:
+                raise ValueError(f"part[{index}] bytes={size} != chunk {chunk} (non-final part)")
+            total += size
+            parts.append({"index": index, "name": name, "bytes": size, "sha256": sha})
+        if total != pkg_bytes:
+            raise ValueError(f"sum(parts.bytes)={total} != package.bytes={pkg_bytes}")
     files_raw = data.get("files")
     if not isinstance(files_raw, list) or not files_raw:
         raise ValueError("missing files list")
@@ -485,7 +663,8 @@ def parse_release_manifest(data: Any) -> dict[str, Any]:
     return {
         "schema": RELEASE_SCHEMA,
         "package": {"name": pkg_name, "bytes": pkg_bytes, "sha256": pkg_sha, "magic": PKG_MAGIC},
-        "split": {"chunk_bytes": chunk, "part_limit_bytes": limit, "part_count": part_count},
+        "split": {"chunk_bytes": chunk, "part_limit_bytes": limit,
+                  "part_count": part_count, "full_file": full_file_shape},
         "parts": parts,
         "files": files,
         "generated_utc": data.get("generated_utc"),
@@ -856,10 +1035,162 @@ def join_parts(parts: list[dict[str, Any]], files: dict[str, Path], out_path: Pa
     return {"bytes": total, "sha256": digest.hexdigest()}
 
 
+def verify_runtime_staging(checks: Checks, extracted: dict[str, dict[str, Any]],
+                           report: dict[str, Any]) -> dict[str, Any]:
+    """Fail-closed checks for the runtime-complete /app0 staging shape (321 extras).
+
+    Recomputes from the extracted tree: the 3 boot-required files pinned in
+    RUNTIME_BOOT_FILES, three identical prepared-movies manifest copies (not
+    the stale action-policy 1df0c144 manifest), and 85/85 movie payloads whose
+    bytes/sha256/MP4 tkhd dimensions agree with the manifest entries and are
+    uniformly 1280x720.
+    """
+    out: dict[str, Any] = {"boot": {}, "manifest_copies": {}, "movies": {}}
+    extras = (report.get("staging") or {}).get("extras") or []
+    extras_by_path = {e.get("path"): e for e in extras if isinstance(e, dict)}
+
+    # 3 boot-required files (report extras + extracted tree, pinned hash/bytes).
+    boot_ok = 0
+    for rel, want_bytes, want_sha in RUNTIME_BOOT_FILES:
+        rec = extras_by_path.get(rel)
+        got = extracted.get(rel)
+        in_report = (isinstance(rec, dict) and rec.get("bytes") == want_bytes
+                     and rec.get("sha256") == want_sha)
+        checks.add("runtime", f"runtime.boot.report.{rel}", in_report,
+                   f"report_extra={rec}")
+        in_tree = (got is not None and got["bytes"] == want_bytes
+                   and got["sha256"] == want_sha)
+        checks.add("runtime", f"runtime.boot.extract.{rel}", in_tree,
+                   f"extracted={got} expected=({want_bytes}, {want_sha})")
+        if in_report and in_tree:
+            boot_ok += 1
+        out["boot"][rel] = {"report": in_report, "extracted": in_tree}
+    checks.eq("runtime", "runtime.boot.verified", boot_ok, len(RUNTIME_BOOT_FILES))
+
+    # Three prepared-movies manifest copies, identical, regenerated (not stale).
+    copies: dict[str, dict[str, Any]] = {}
+    for rel in RUNTIME_MANIFEST_RELPATHS:
+        rec = extras_by_path.get(rel)
+        got = extracted.get(rel)
+        ok_extras = (isinstance(rec, dict) and got is not None
+                     and rec.get("sha256") == got["sha256"]
+                     and rec.get("bytes") == got["bytes"])
+        checks.add("runtime", f"runtime.manifest.report.{rel}", ok_extras,
+                   f"report_extra={rec} extracted={got}")
+        if got is not None:
+            copies[rel] = got
+        else:
+            checks.add("runtime", f"runtime.manifest.present.{rel}", False, "missing")
+    unique_hashes = sorted({c["sha256"] for c in copies.values()})
+    checks.add("runtime", "runtime.manifest.copies_identical",
+               len(copies) == len(RUNTIME_MANIFEST_RELPATHS) and len(unique_hashes) == 1,
+               f"hashes={unique_hashes}")
+    if copies:
+        first = next(iter(copies.values()))
+        checks.add("runtime", "runtime.manifest.not_stale_action_policy",
+                   first["sha256"] != PREPARED_MOVIES_SHA256,
+                   f"sha256={first['sha256']} must differ from stale action-policy "
+                   f"{PREPARED_MOVIES_SHA256}")
+    out["manifest_copies"] = {"copies": copies, "unique_hashes": unique_hashes}
+    return out
+
+
+def verify_runtime_movies(checks: Checks, root: Path,
+                          extracted: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """Parse the extracted uniform720 prepared manifest and check 85 payloads."""
+    manifest_path = root / RUNTIME_MANIFEST_RELPATHS[0]
+    out: dict[str, Any] = {
+        "manifest_present": manifest_path.is_file(),
+        "manifest_output_bytes": None,
+        "actual_movie_bytes": 0,
+        "entry_count": 0,
+        "mismatch_indices": [],
+        "missing_indices": [],
+        "dims_histogram": {},
+        "non_uniform_dims_indices": [],
+    }
+    if not manifest_path.is_file():
+        checks.add("runtime", "runtime.movies.manifest_present", False, str(manifest_path))
+        return out
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        checks.add("runtime", "runtime.movies.manifest_parse", False, str(exc))
+        return out
+    checks.add("runtime", "runtime.movies.manifest_parse", True, "ok")
+    videos = manifest.get("videos") if isinstance(manifest, dict) else None
+    if not isinstance(videos, list) or not videos:
+        checks.add("runtime", "runtime.movies.manifest_videos", False, "missing/empty videos")
+        return out
+    checks.eq("runtime", "runtime.movies.entry_count", len(videos), RUNTIME_MOVIE_COUNT)
+    summary = manifest.get("summary") if isinstance(manifest.get("summary"), dict) else {}
+    out["entry_count"] = len(videos)
+    out["manifest_output_bytes"] = summary.get("output_bytes")
+    mismatch_indices: list[int] = []
+    missing_indices: list[int] = []
+    dims_hist: dict[str, int] = {}
+    non_uniform: list[int] = []
+    actual_total = 0
+    for pos, entry in enumerate(videos):
+        if not isinstance(entry, dict):
+            mismatch_indices.append(pos)
+            continue
+        idx = entry.get("index", pos)
+        rel = entry.get("output_relpath")
+        claimed = entry.get("output") if isinstance(entry.get("output"), dict) else {}
+        if not isinstance(rel, str) or not isinstance(idx, int):
+            mismatch_indices.append(pos)
+            continue
+        got = extracted.get(rel)
+        if got is None:
+            missing_indices.append(idx)
+            mismatch_indices.append(idx)
+            continue
+        path = root / rel
+        size = got["bytes"]
+        sha = got["sha256"]
+        actual_total += size
+        try:
+            dims = mp4_tkhd_dimensions(path.read_bytes())
+        except OSError:
+            dims = None
+        dim_key = "unknown" if dims is None else f"{int(round(dims[0]))}x{int(round(dims[1]))}"
+        dims_hist[dim_key] = dims_hist.get(dim_key, 0) + 1
+        if dims is None or (int(round(dims[0])), int(round(dims[1]))) != UNIFORM_DIMS:
+            non_uniform.append(idx)
+        bytes_ok = size == claimed.get("bytes")
+        sha_ok = sha == claimed.get("sha256")
+        dims_ok = dims is not None and (
+            int(round(dims[0])) == claimed.get("width")
+            and int(round(dims[1])) == claimed.get("height"))
+        if not (bytes_ok and sha_ok and dims_ok):
+            mismatch_indices.append(idx)
+    checks.eq("runtime", "runtime.movies.missing_indices", missing_indices, [])
+    checks.eq("runtime", "runtime.movies.mismatch_indices", mismatch_indices, [])
+    checks.add("runtime", "runtime.movies.all_uniform_1280x720", non_uniform == [],
+               f"non_uniform={non_uniform[:10]} histogram={dims_hist}")
+    checks.add("runtime", "runtime.movies.dims_histogram_uniform_only",
+               sorted(dims_hist.keys()) == [f"{UNIFORM_DIMS[0]}x{UNIFORM_DIMS[1]}"],
+               f"histogram={dims_hist}")
+    checks.eq("runtime", "runtime.movies.actual_total_bytes",
+              actual_total, BUNDLE_TOTALS["loose_bytes"])
+    checks.eq("runtime", "runtime.movies.manifest_output_bytes",
+              summary.get("output_bytes"), actual_total)
+    out.update({
+        "actual_movie_bytes": actual_total,
+        "mismatch_indices": mismatch_indices,
+        "missing_indices": missing_indices,
+        "dims_histogram": dims_hist,
+        "non_uniform_dims_indices": non_uniform,
+    })
+    return out
+
+
 def verify_extracted_tree(checks: Checks, root: Path, report: dict[str, Any],
                           reference_dir: Path | None,
                           expected_shader_hashes: dict[str, str] | None,
-                          expected_eboot: dict[str, Any]) -> dict[str, Any]:
+                          expected_eboot: dict[str, Any],
+                          runtime_staging: bool = False) -> dict[str, Any]:
     """Hash every extracted uroot file and cross-check report/reference/extras."""
     extracted: dict[str, dict[str, Any]] = {}
     if not root.is_dir():
@@ -932,7 +1263,7 @@ def verify_extracted_tree(checks: Checks, root: Path, report: dict[str, Any],
     prepared_rel = "assets/prepared_movies_manifest.json"
     pm = extracted.get(prepared_rel)
     checks.add("bundle", "pkg.prepared_movies.present", pm is not None, prepared_rel)
-    if pm:
+    if pm and not runtime_staging:
         checks.eq("bundle", "pkg.prepared_movies.sha256", pm["sha256"], PREPARED_MOVIES_SHA256)
         checks.eq("bundle", "pkg.prepared_movies.bytes", pm["bytes"], PREPARED_MOVIES_BYTES)
 
@@ -970,6 +1301,12 @@ def verify_extracted_tree(checks: Checks, root: Path, report: dict[str, Any],
             checks.add("extras", f"pkg.shader.present.{name}", got is not None, rel)
             checks.eq("extras", f"pkg.shader.expected.{name}",
                       got["sha256"] if got else None, expected_shader_hashes[name])
+
+    runtime_info: dict[str, Any] = {}
+    if runtime_staging:
+        runtime_info = verify_runtime_staging(checks, extracted, report)
+        movies_info = verify_runtime_movies(checks, root, extracted)
+        runtime_info["movies"] = movies_info
 
     # Full bundle v2 payload check when the committed reference manifest is present.
     if reference_dir is not None and (reference_dir / "manifest.json").is_file():
@@ -1015,8 +1352,9 @@ def verify_extracted_tree(checks: Checks, root: Path, report: dict[str, Any],
         checks.add("pkg", f"pkg.appfile.{rel}", rel in extracted, rel)
 
     return {"files": len(extracted), "mismatches": mismatches,
-            "eboot": extracted.get(eboot_rel), "shaders": {name: extracted.get(f"assets/shaders/{name}")
-                                                          for name in shader_names}}
+            "eboot": extracted.get(eboot_rel), "runtime": runtime_info,
+            "shaders": {name: extracted.get(f"assets/shaders/{name}")
+                        for name in shader_names}}
 
 
 # ---------------------------------------------------------------------------
@@ -1041,11 +1379,18 @@ def verify_local_release(
     p30_reference_dir: Path | None,
     offline: bool = False,
     sha256sums_text: str | None = None,
+    full_pkg_path: Path | None = None,
+    delivery_meta: dict[str, Any] | None = None,
+    staging_mode: str = "minimal",
+    expected_pkg_sha256: str | None = None,
+    expected_pkg_bytes: int | None = None,
 ) -> dict[str, Any]:
     """Verify a local release directory / downloaded asset set. Mutates checks."""
+    full_file_mode = full_pkg_path is not None
     out: dict[str, Any] = {"files": {}, "api": release_api, "pkgtool": {}, "extract": {},
                            "report": {}, "build_info": {}, "reproduce": {},
-                           "elf_proof": {}, "p30_verifier": {}}
+                           "elf_proof": {}, "p30_verifier": {}, "full_pkg": {},
+                           "delivery": {}, "runtime": {}}
 
     # -- presence & hashes of the shipped files -----------------------------
     file_info_map: dict[str, dict[str, Any]] = {}
@@ -1056,6 +1401,63 @@ def verify_local_release(
         info = file_info(path)
         file_info_map[name] = info
     out["files"] = file_info_map
+
+    # -- full-file delivery (single .pkg from a >3 GiB host) -----------------
+    full_info: dict[str, Any] | None = None
+    if full_file_mode:
+        assert full_pkg_path is not None
+        if not full_pkg_path.is_file():
+            checks.add("delivery", "full_file.exists", False, f"missing {full_pkg_path}")
+        else:
+            full_info = file_info_digests(full_pkg_path)
+            full_info["path"] = str(full_pkg_path)
+            out["full_pkg"] = full_info
+            checks.add("delivery", "full_file.exists", True, str(full_pkg_path))
+            checks.add("delivery", "full_file.single_file",
+                       full_pkg_path.suffix.lower() == ".pkg", f"name={full_pkg_path.name}")
+            checks.add("delivery", "full_file.not_split_part",
+                       not bool(SPLIT_PART_RE.search(full_pkg_path.name)),
+                       f"name={full_pkg_path.name}")
+            checks.add("delivery", "full_file.not_test_label",
+                       "TEST-INCOMPLETE-NOT-RELEASE" not in full_pkg_path.name,
+                       f"name={full_pkg_path.name}")
+            checks.add("delivery", "full_file.magic", full_info["magic"] == PKG_MAGIC,
+                       full_info["magic"])
+            checks.add("delivery", "full_file.not_v20",
+                       full_info["sha256"] != V20_PKG_SHA256,
+                       f"sha256={full_info['sha256']} must differ from v2.0")
+            if expected_pkg_sha256:
+                checks.eq("delivery", "full_file.expected_sha256",
+                          full_info["sha256"], expected_pkg_sha256)
+            if expected_pkg_bytes is not None:
+                checks.eq("delivery", "full_file.expected_bytes",
+                          full_info["bytes"], expected_pkg_bytes)
+        part_like = sorted(n for n in file_info_map if SPLIT_PART_RE.search(n))
+        checks.eq("delivery", "delivery.no_split_part_files", part_like, [])
+        if delivery_meta is not None:
+            meta = delivery_meta
+            page = meta.get("downloadPage") or meta.get("url")
+            checks.add("delivery", "delivery.host_url",
+                       isinstance(page, str) and page.startswith("https://"),
+                       f"url={page!r}")
+            checks.add("delivery", "delivery.not_interim_label",
+                       "TEST-INCOMPLETE-NOT-RELEASE" not in str(meta.get("label", ""))
+                       and "TEST-INCOMPLETE-NOT-RELEASE" not in str(meta.get("name", "")),
+                       f"label={meta.get('label')!r} name={meta.get('name')!r}")
+            if full_info is not None:
+                if "size" in meta:
+                    checks.eq("delivery", "delivery.size", meta.get("size"), full_info["bytes"])
+                if "sha256" in meta:
+                    checks.eq("delivery", "delivery.sha256", meta.get("sha256"),
+                              full_info["sha256"])
+                if "md5" in meta:
+                    checks.eq("delivery", "delivery.md5", meta.get("md5"), full_info["md5"])
+                if isinstance(meta.get("name"), str):
+                    checks.add("delivery", "delivery.name",
+                               meta["name"] == full_pkg_path.name
+                               or meta["name"].endswith(".pkg"),
+                               f"name={meta.get('name')!r} file={full_pkg_path.name}")
+            out["delivery"] = {"metadata": meta}
 
     # -- API (live) checks ---------------------------------------------------
     api_assets: dict[str, dict[str, Any]] = {}
@@ -1089,6 +1491,9 @@ def verify_local_release(
     elif offline:
         checks.add("api", "api.metadata", True,
                    "skipped: local offline artifact verification (no GitHub metadata)")
+    elif full_file_mode:
+        checks.add("api", "api.metadata", True,
+                   "skipped: single full-file host delivery (no GitHub release metadata)")
     else:
         checks.add("api", "api.metadata", False, "no live GitHub release metadata supplied")
 
@@ -1097,23 +1502,40 @@ def verify_local_release(
     mf_path = files.get(MANIFEST_NAME)
     if mf_path and mf_path.is_file():
         try:
-            manifest = parse_release_manifest(json.loads(mf_path.read_text(encoding="utf-8")))
+            manifest = parse_release_manifest(json.loads(mf_path.read_text(encoding="utf-8")),
+                                              allow_full_file=full_file_mode)
             checks.add("split", "manifest.parse", True, "ok")
         except (OSError, ValueError) as exc:
             checks.add("split", "manifest.parse", False, str(exc))
+    elif full_file_mode:
+        checks.add("split", "manifest.optional_full_file", True,
+                   "release-manifest.json absent; full-file delivery uses full .pkg identity")
     else:
         checks.add("split", "manifest.exists", False, f"{MANIFEST_NAME} missing")
     pkg_bytes = pkg_sha = None
     chunk_bytes = None
     parts: list[dict[str, Any]] = []
+    hash_map: dict[str, dict[str, Any]] = dict(file_info_map)
+    if full_info is not None:
+        hash_map[PKG_NAME] = {"bytes": full_info["bytes"], "sha256": full_info["sha256"]}
     if manifest:
         pkg = manifest["package"]
         pkg_bytes, pkg_sha = pkg["bytes"], pkg["sha256"]
-        chunk_bytes = manifest["split"]["chunk_bytes"]
+        chunk_bytes = manifest["split"]["chunk_bytes"] or None
         parts = manifest["parts"]
         checks.eq("split", "manifest.package.name", pkg["name"], PKG_NAME)
         checks.add("split", "manifest.package.not_v20", pkg_sha != V20_PKG_SHA256,
                    f"pkg sha256={pkg_sha} must differ from v2.0 {V20_PKG_SHA256}")
+        if full_file_mode:
+            if full_info is not None:
+                checks.eq("delivery", "delivery.manifest_pkg_sha256",
+                          pkg_sha, full_info["sha256"])
+                checks.eq("delivery", "delivery.manifest_pkg_bytes",
+                          pkg_bytes, full_info["bytes"])
+            non_full_parts = [p["name"] for p in parts if p["name"] != PKG_NAME]
+            checks.add("delivery", "delivery.manifest_no_split_parts",
+                       not non_full_parts and len(parts) <= 1,
+                       f"parts={[p['name'] for p in parts]}")
         out["report"]["manifest"] = manifest
         # Shipped metadata file hashes vs manifest.files.
         listed = {item["name"]: item for item in manifest["files"]}
@@ -1128,22 +1550,28 @@ def verify_local_release(
         # Parts: present, hashes/sizes match manifest, each < ceil, exactly chunked.
         for part in parts:
             name = part["name"]
-            local = file_info_map.get(name)
+            local = hash_map.get(name)
             checks.add("split", f"part.{name}.present", local is not None, name)
             if local is None:
                 continue
             checks.eq("split", f"part.{name}.sha256", local["sha256"], part["sha256"])
             checks.eq("split", f"part.{name}.bytes", local["bytes"], part["bytes"])
-            checks.add("split", f"part.{name}.under_2gib", local["bytes"] <= MAX_ASSET_BYTES,
-                       f"bytes={local['bytes']}")
+            if not full_file_mode:
+                checks.add("split", f"part.{name}.under_2gib", local["bytes"] <= MAX_ASSET_BYTES,
+                           f"bytes={local['bytes']}")
             checks.add("split", f"part.{name}.not_v20_part",
                        not any(local["sha256"] == v[2] for v in (V20_PART_AA, V20_PART_AB)),
                        f"sha256={local['sha256']} must differ from v2.0 parts")
         # Exact file set = parts + manifest + sums + manifest.files.
-        expected_set = {p["name"] for p in parts} | {MANIFEST_NAME, SUMS_NAME} | set(listed)
+        expected_set = ({p["name"] for p in parts if p["name"] != PKG_NAME}
+                        | {MANIFEST_NAME, SUMS_NAME} | set(listed))
         checks.eq("split", "split.file_set_exact", set(file_info_map), expected_set,
                   f"extra={sorted(set(file_info_map) - expected_set)} "
                   f"missing={sorted(expected_set - set(file_info_map))}")
+    elif full_file_mode and full_info is not None:
+        pkg_bytes, pkg_sha = full_info["bytes"], full_info["sha256"]
+        checks.add("delivery", "delivery.pkg_identity_from_full_file", True,
+                   f"bytes={pkg_bytes} sha256={pkg_sha}")
 
     # -- SHA256SUMS.txt -------------------------------------------------------
     sums_path = files.get(SUMS_NAME)
@@ -1158,12 +1586,26 @@ def verify_local_release(
                 checks.add("split", f"sums.unique.{name}", False, "duplicate entry")
             sums_entries[name] = digest
         for name, digest in sums_entries.items():
-            local = file_info_map.get(name)
+            local = hash_map.get(name)
             checks.add("split", f"sums.cover.{name}", local is not None, "not a shipped file")
             if local is not None:
                 checks.eq("split", f"sums.hash.{name}", local["sha256"], digest)
-        required_sums = ({p["name"] for p in parts} | {REPORT_NAME, BUILD_INFO_NAME, REPRODUCE_NAME,
-                                                        MANIFEST_NAME}) if manifest else set()
+        if full_file_mode and full_info is not None:
+            m = re.search(r"^#\s*full_package=\S+\s+bytes=(\d+)\s+sha256=([0-9a-f]{64})\s*$",
+                          text, re.MULTILINE)
+            if m:
+                checks.eq("delivery", "delivery.sums_full_pkg_sha256",
+                          m.group(2), full_info["sha256"])
+                checks.eq("delivery", "delivery.sums_full_pkg_bytes",
+                          int(m.group(1)), full_info["bytes"])
+        if full_file_mode:
+            required_sums = ({p["name"] for p in parts if p["name"] != PKG_NAME}
+                             | {REPORT_NAME, BUILD_INFO_NAME, REPRODUCE_NAME,
+                                MANIFEST_NAME}) if manifest else set()
+        else:
+            required_sums = ({p["name"] for p in parts}
+                             | {REPORT_NAME, BUILD_INFO_NAME, REPRODUCE_NAME,
+                                MANIFEST_NAME}) if manifest else set()
         if required_sums:
             checks.eq("split", "sums.coverage_set", set(sums_entries), required_sums)
         out["report"]["sums_entries"] = len(sums_entries)
@@ -1171,6 +1613,7 @@ def verify_local_release(
         checks.add("split", "sums.exists", False, f"{SUMS_NAME} missing")
 
     # -- package-report.json --------------------------------------------------
+    runtime_staging = False
     report: dict[str, Any] = {}
     report_path = files.get(REPORT_NAME)
     if report_path and report_path.is_file():
@@ -1183,6 +1626,15 @@ def verify_local_release(
     else:
         checks.add("report", "report.exists", False, f"{REPORT_NAME} missing")
     if isinstance(report, dict) and report:
+        staging_extras_raw = (report.get("staging") or {}).get("extras")
+        if staging_mode == "runtime-complete":
+            runtime_staging = True
+        elif staging_mode == "minimal":
+            runtime_staging = False
+        else:  # auto: >16 extras means the runtime-complete /app0 staging shape
+            runtime_staging = isinstance(staging_extras_raw, list) and len(staging_extras_raw) > 16
+        out["runtime"]["staging_mode_requested"] = staging_mode
+        out["runtime"]["runtime_staging"] = runtime_staging
         checks.eq("report", "report.schema", report.get("schema"), REPORT_SCHEMA)
         checks.eq("report", "report.status", report.get("status"), "ok")
         checks.eq("report", "report.mode", report.get("mode"), "full")
@@ -1287,13 +1739,24 @@ def verify_local_release(
                           e.get("sha256"), expected_shader_hashes[name])
         prepared = [e for e in extras if isinstance(e, dict)
                     and e.get("path") == "assets/prepared_movies_manifest.json"]
-        checks.add("extras", "report.extras.prepared_movies",
-                   len(prepared) == 1 and prepared[0].get("sha256") == PREPARED_MOVIES_SHA256
-                   and prepared[0].get("bytes") == PREPARED_MOVIES_BYTES,
-                   f"{prepared}")
+        if runtime_staging:
+            checks.add("extras", "report.extras.runtime_mode", True,
+                       "runtime-complete staging: prepared manifest/movies/boot files checked "
+                       "by runtime.* group")
+            checks.eq("extras", "report.extras.count_runtime", len(extras), RUNTIME_MIN_EXTRAS)
+            checks.eq("extras", "report.extras.runtime.unique_paths",
+                      len({e.get("path") for e in extras if isinstance(e, dict) and isinstance(e.get("path"), str)}),
+                      len(extras))
+            checks.add("extras", "report.extras.runtime.prepared_copies",
+                       len(prepared) >= 1, f"prepared_manifest_extras={len(prepared)}")
+        else:
+            checks.add("extras", "report.extras.prepared_movies",
+                       len(prepared) == 1 and prepared[0].get("sha256") == PREPARED_MOVIES_SHA256
+                       and prepared[0].get("bytes") == PREPARED_MOVIES_BYTES,
+                       f"{prepared}")
+            checks.eq("extras", "report.extras.count", len(extras), len(shader_names) + 1)
         checks.eq("extras", "report.extra_asset_file_count",
                   report.get("extra_asset_file_count"), len(extras))
-        checks.eq("extras", "report.extras.count", len(extras), len(shader_names) + 1)
 
         pkg = report.get("package") or {}
         checks.eq("report", "report.package.name", pkg.get("name"), PKG_NAME)
@@ -1324,7 +1787,6 @@ def verify_local_release(
             "package_mode": "full",
             "package_dry_run": "0",
             "render_ps4_gnm": "ON",
-            "split_release": "1",
             "report_status": "ok",
             "package_dry_run": "0",
             "bundle_build_id": BUNDLE_BUILD_ID,
@@ -1346,6 +1808,12 @@ def verify_local_release(
         }
         for key, want in exact.items():
             checks.eq("build_info", f"build_info.{key}", bi.get(key), want)
+        if full_file_mode:
+            checks.add("build_info", "build_info.split_release",
+                       bi.get("split_release") in ("0", "1"),
+                       f"split_release={bi.get('split_release')!r} (full-file mode accepts 0/1)")
+        else:
+            checks.eq("build_info", "build_info.split_release", bi.get("split_release"), "1")
         # Final-ELF identity assertions live in the ``final`` group so a v2.1-tagged
         # repack that still carries the v2.0/p21 runtime returns 3 (OLD_RUNTIME).
         checks.eq("final", "build_info.elf_sha256_expected",
@@ -1378,10 +1846,11 @@ def verify_local_release(
                    f"prepared={bi.get('prepared_movies_manifest')!r}")
         try:
             shader_names = sorted(expected_shader_hashes) if expected_shader_hashes else sorted(SHADER_NAMES)
+            want_extra_assets = RUNTIME_MIN_EXTRAS if runtime_staging else len(shader_names) + 1
             checks.add("build_info", "build_info.extra_assets",
-                       int(bi.get("extra_asset_file_count", "0")) == len(shader_names) + 1,
+                       int(bi.get("extra_asset_file_count", "0")) == want_extra_assets,
                        f"extra_asset_file_count={bi.get('extra_asset_file_count')} "
-                       f"expected={len(shader_names) + 1}")
+                       f"expected={want_extra_assets}")
             checks.eq("build_info", "build_info.extract_equal",
                       bi.get("pkg_extract_matched_files"), bi.get("pkg_extract_checked_files"))
             checks.add("build_info", "build_info.extract_positive",
@@ -1404,9 +1873,14 @@ def verify_local_release(
         checks.add("reproduce", "reproduce.not_dry_run",
                    not bool(re.search(r"export\s+PS4_PACKAGE_DRY_RUN=['\"]?1['\"]?", rep_text)),
                    "must not set dry-run")
-        checks.add("reproduce", "reproduce.split_enabled",
-                   bool(re.search(r"export\s+PS4_SPLIT_RELEASE=['\"]?1['\"]?", rep_text)),
-                   "PS4_SPLIT_RELEASE=1")
+        if full_file_mode:
+            checks.add("reproduce", "reproduce.split_enabled",
+                       bool(re.search(r"export\s+PS4_SPLIT_RELEASE=['\"]?[01]['\"]?", rep_text)),
+                       "PS4_SPLIT_RELEASE export (full-file mode accepts 0/1)")
+        else:
+            checks.add("reproduce", "reproduce.split_enabled",
+                       bool(re.search(r"export\s+PS4_SPLIT_RELEASE=['\"]?1['\"]?", rep_text)),
+                       "PS4_SPLIT_RELEASE=1")
         checks.add("reproduce", "reproduce.shader_dir",
                    bool(re.search(r"export\s+PS4_SHADER_DIR=", rep_text)), "PS4_SHADER_DIR export")
         match = re.search(r"export\s+PS4_SPLIT_CHUNK_BYTES=['\"]?(\d+)['\"]?", rep_text)
@@ -1439,14 +1913,42 @@ def verify_local_release(
     else:
         checks.add("reproduce", "reproduce.exists", False, f"{REPRODUCE_NAME} missing")
 
-    # -- join parts + PKG bytes ----------------------------------------------
+    # -- join parts + PKG bytes (or single full-file delivery) ----------------
     joined_info: dict[str, Any] = {}
     joined_path = work_dir / "joined" / PKG_NAME
     have_all_parts = bool(parts) and all(p["name"] in files and files[p["name"]].is_file()
                                          for p in parts)
-    if have_all_parts:
+    pkg_path: Path | None = None
+    have_pkg = False
+    if full_file_mode:
+        assert full_pkg_path is not None
+        have_pkg = full_info is not None and full_pkg_path.is_file()
+        pkg_path = full_pkg_path
+        if full_info is not None:
+            checks.eq("pkg", "pkg.full_file.bytes", full_info["bytes"], pkg_bytes)
+            checks.eq("pkg", "pkg.full_file.sha256", full_info["sha256"], pkg_sha)
+            checks.eq("pkg", "pkg.full_file.magic", full_info["magic"], PKG_MAGIC)
+            checks.add("pkg", "pkg.full_file.not_v20", full_info["sha256"] != V20_PKG_SHA256,
+                       "full pkg sha256 must differ from v2.0 PKG")
+            checks.add("pkg", "pkg.full_file.not_interim",
+                       "TEST-INCOMPLETE-NOT-RELEASE" not in full_pkg_path.name
+                       and (delivery_meta is None or "TEST-INCOMPLETE-NOT-RELEASE"
+                            not in str(delivery_meta.get("label", ""))),
+                       f"name={full_pkg_path.name} label="
+                       f"{None if delivery_meta is None else delivery_meta.get('label')!r}")
+            joined_info = {"full_file": True, "path": str(full_pkg_path),
+                           "bytes": full_info["bytes"], "sha256": full_info["sha256"],
+                           "magic": full_info["magic"]}
+            if expected_elf_sha256:
+                checks.add("final", "elf.expected_not_v20", expected_elf_sha256 != V20_ELF_SHA256,
+                           "expected final ELF must differ from the old p21 ELF")
+        else:
+            checks.add("pkg", "pkg.full_file", False, f"missing full package {full_pkg_path}")
+    elif have_all_parts:
         joined = join_parts(parts, files, joined_path)
         joined_info = {"path": str(joined_path), **joined}
+        pkg_path = joined_path
+        have_pkg = True
         checks.eq("pkg", "pkg.joined.bytes", joined["bytes"], pkg_bytes)
         checks.eq("pkg", "pkg.joined.sha256", joined["sha256"], pkg_sha)
         checks.eq("pkg", "pkg.joined.magic", magic_of(joined_path), PKG_MAGIC)
@@ -1459,8 +1961,8 @@ def verify_local_release(
         checks.add("pkg", "pkg.joined", False, "not all split parts available to join")
     out["joined"] = joined_info
 
-    # -- PkgTool.Core on joined PKG + extract tree ----------------------------
-    if have_all_parts and not skip_pkgtool and toolchain is not None:
+    # -- PkgTool.Core on joined/full PKG + extract tree -----------------------
+    if have_pkg and pkg_path is not None and not skip_pkgtool and toolchain is not None:
         bindir, ext = platform_bin_dir(toolchain)
         pkgtool = bindir / ("PkgTool.Core" + ext)
         create_fself = bindir / ("create-fself" + ext)
@@ -1468,7 +1970,7 @@ def verify_local_release(
         checks.add("pkgtool", "pkgtool.present", pkgtool.is_file(), str(pkgtool))
         logs = work_dir / "logs"
         if pkgtool.is_file():
-            rc, output = run_tool([str(pkgtool), "pkg_validate", str(joined_path)],
+            rc, output = run_tool([str(pkgtool), "pkg_validate", str(pkg_path)],
                                   work_dir, env, logs / "pkg_validate.txt")
             ok_lines = PKG_OK_RE.findall(output)
             ok_types: dict[str, int] = {}
@@ -1483,7 +1985,7 @@ def verify_local_release(
             out["pkgtool"]["validate"] = {"exit": rc, "ok": len(ok_lines),
                                           "fail": fail_count, "types": ok_types}
 
-            rc, output = run_tool([str(pkgtool), "pkg_listentries", str(joined_path)],
+            rc, output = run_tool([str(pkgtool), "pkg_listentries", str(pkg_path)],
                                   work_dir, env, logs / "pkg_listentries.txt")
             n_entries = len(LISTENTRY_RE.findall(output))
             checks.eq("pkgtool", "pkgtool.listentries.exit", rc, 0)
@@ -1500,13 +2002,14 @@ def verify_local_release(
                 shutil.rmtree(extract_dir)
             extract_dir.mkdir(parents=True, exist_ok=True)
             rc, output = run_tool([str(pkgtool), "pkg_extract", "--verbose",
-                                   str(joined_path), str(extract_dir)],
+                                   str(pkg_path), str(extract_dir)],
                                   work_dir, env, logs / "pkg_extract.txt", timeout=3600)
             checks.eq("pkgtool", "pkgtool.extract.exit", rc, 0)
             out["pkgtool"]["extract"] = {"exit": rc, "log_bytes": len(output)}
             extracted = verify_extracted_tree(
                 checks, extract_dir / "uroot", report, reference_dir,
-                expected_shader_hashes, out.get("expected_eboot", {}))
+                expected_shader_hashes, out.get("expected_eboot", {}),
+                runtime_staging=runtime_staging)
             out["extract"] = {k: v for k, v in extracted.items() if k != "shaders"}
             out["extract"]["shaders"] = {
                 name: (info["sha256"] if info else None)
@@ -1569,9 +2072,11 @@ def verify_local_release(
                    "no --toolchain/OO_PS4_TOOLCHAIN for PkgTool.Core verification")
 
     # -- optional verify_p30_release.py artifact-mode invocation --------------
-    if p30_verifier is not None and joined_path.is_file():
-        cmd = [sys.executable, str(p30_verifier), "--release-dir", str(files[MANIFEST_NAME].parent),
-               "--full-pkg", str(joined_path)]
+    if p30_verifier is not None and pkg_path is not None and pkg_path.is_file():
+        release_dir_for_p30 = (files[REPORT_NAME].parent if REPORT_NAME in files
+                               else pkg_path.parent)
+        cmd = [sys.executable, str(p30_verifier), "--release-dir", str(release_dir_for_p30),
+               "--full-pkg", str(pkg_path)]
         if pkg_sha:
             cmd += ["--expected-sha256", pkg_sha]
         if pkg_bytes is not None:
@@ -1682,6 +2187,27 @@ def cmd_verify(args: argparse.Namespace) -> int:
     files: dict[str, Path] = {}
     download_events: dict[str, Any] = {}
     api_error = None
+    full_pkg_path: Path | None = Path(args.full_pkg).expanduser().resolve() \
+        if getattr(args, "full_pkg", None) else None
+    delivery_meta: dict[str, Any] | None = None
+    if getattr(args, "delivery_json", None):
+        try:
+            raw_meta = json.loads(Path(args.delivery_json).read_text(encoding="utf-8"))
+            if isinstance(raw_meta, dict):
+                delivery_meta = raw_meta
+                # Accept an upload-API response wrapper ({"data": {...}}) too.
+                if isinstance(raw_meta.get("data"), dict) and "downloadPage" not in raw_meta:
+                    delivery_meta = raw_meta["data"]
+                checks.add("delivery", "delivery.metadata.parse", True,
+                           f"{args.delivery_json}: page={delivery_meta.get('downloadPage')!r} "
+                           f"name={delivery_meta.get('name')!r}")
+            else:
+                checks.add("delivery", "delivery.metadata.parse", False,
+                           "delivery JSON is not an object")
+        except (OSError, ValueError) as exc:
+            checks.add("delivery", "delivery.metadata.parse", False, str(exc))
+    if full_pkg_path is not None and not args.local_release_dir:
+        args.local_release_dir = str(full_pkg_path.parent)
 
     if args.local_release_dir:
         release_dir = Path(args.local_release_dir).expanduser().resolve()
@@ -1691,7 +2217,7 @@ def cmd_verify(args: argparse.Namespace) -> int:
                 release_api = parse_release_api(raw, tag)
             except ValueError as exc:
                 checks.add("api", "api.parse", False, str(exc))
-        elif not args.offline:
+        elif not args.offline and full_pkg_path is None:
             try:
                 release_api = parse_release_api(gh.release_by_tag(tag), tag)
             except (GitHubError, ValueError) as exc:
@@ -1808,6 +2334,16 @@ def cmd_verify(args: argparse.Namespace) -> int:
         else:
             checks.add("extras", "shader_dir.exists", False, f"{sdir} is not a directory")
 
+    expected_pkg_sha = getattr(args, "expected_pkg_sha256", None)
+    if expected_pkg_sha is not None:
+        expected_pkg_sha = expected_pkg_sha.strip().lower()
+        if not is_hash(expected_pkg_sha):
+            raise SystemExit(f"error: --expected-pkg-sha256 is not a 64-hex sha256: {expected_pkg_sha!r}")
+    expected_pkg_bytes = getattr(args, "expected_pkg_bytes", None)
+    if expected_pkg_bytes is not None and expected_pkg_bytes <= 0:
+        raise SystemExit("error: --expected-pkg-bytes must be positive")
+    staging_mode = getattr(args, "staging_mode", "auto") or "auto"
+
     out = verify_local_release(
         files=files,
         checks=checks,
@@ -1824,12 +2360,19 @@ def cmd_verify(args: argparse.Namespace) -> int:
         p30_verifier=Path(args.p30_verifier) if args.p30_verifier else None,
         p30_reference_dir=Path(args.p30_reference_dir) if args.p30_reference_dir else reference_dir,
         offline=bool(args.offline),
+        full_pkg_path=full_pkg_path,
+        delivery_meta=delivery_meta,
+        staging_mode=staging_mode,
+        expected_pkg_sha256=expected_pkg_sha,
+        expected_pkg_bytes=expected_pkg_bytes,
     )
 
     verdict, exit_code, final_ok = _verdict(checks)
     summary = checks.summary()
     mode = "local" if args.local_release_dir else "live"
-    if args.local_release_dir and args.offline:
+    if full_pkg_path is not None:
+        mode = "full-file-offline" if args.offline or not args.api_json else "full-file"
+    elif args.local_release_dir and args.offline:
         mode = "local-offline"
     result = {
         "schema": SCHEMA,
@@ -1856,6 +2399,11 @@ def cmd_verify(args: argparse.Namespace) -> int:
         "downloads": download_events,
         "files": out.get("files", {}),
         "joined": out.get("joined", {}),
+        "full_pkg": out.get("full_pkg", {}),
+        "delivery": out.get("delivery", {}),
+        "runtime": out.get("runtime", {}),
+        "staging_mode": staging_mode,
+        "expected_pkg": {"sha256": expected_pkg_sha, "bytes": expected_pkg_bytes},
         "pkgtool": out.get("pkgtool", {}),
         "extract": out.get("extract", {}),
         "report": out.get("report", {}),
@@ -1877,7 +2425,8 @@ def cmd_verify(args: argparse.Namespace) -> int:
         print(text)
     else:
         print(f"[agent58-v21] {verdict} mode={result['mode']} tag={tag} "
-              f"checks={summary['passed']}/{summary['total']} failed={summary['failed']} "
+              f"staging={staging_mode} checks={summary['passed']}/{summary['total']} "
+              f"failed={summary['failed']} "
               f"expected_elf={expected_sha[:12]}.. final_elf_embedded={final_ok}")
         if args.verbose or exit_code != 0:
             for item in checks.failures()[:40]:
@@ -1903,6 +2452,21 @@ def main(argv: list[str] | None = None) -> int:
                         help="optional path to the final ELF for direct create-fself -> eboot proof")
     parser.add_argument("--local-release-dir", default=None,
                         help="verify an already local release dir instead of live downloading")
+    parser.add_argument("--full-pkg", default=None,
+                        help="path to a single full .pkg downloaded from a >3 GiB host "
+                             "(post-19:35Z single-file delivery; default release dir = its parent)")
+    parser.add_argument("--delivery-json", default=None,
+                        help="JSON metadata of the single-file upload (downloadPage/url, name, "
+                             "size, sha256, md5, label); TEST-INCOMPLETE-NOT-RELEASE labels fail")
+    parser.add_argument("--staging-mode", choices=("auto", "minimal", "runtime-complete"),
+                        default="auto",
+                        help="auto (default): >16 report extras => runtime-complete /app0 checks "
+                             "(321 extras, 3 pinned boot files, uniform720 manifest/movies); "
+                             "minimal: old 8-extra rehearsal shape; runtime-complete: force checks")
+    parser.add_argument("--expected-pkg-sha256", default=None,
+                        help="expected sha256 of the single full .pkg")
+    parser.add_argument("--expected-pkg-bytes", type=int, default=None,
+                        help="expected byte size of the single full .pkg")
     parser.add_argument("--api-json", default=None,
                         help="saved GitHub release JSON (with --local-release-dir)")
     parser.add_argument("--offline", action="store_true",
