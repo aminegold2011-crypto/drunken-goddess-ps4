@@ -1,0 +1,1312 @@
+{
+ "schema": "dgps4.rev.p41_agent2_audit/1",
+ "tool": "tools/rev/p41_agent2_audit.py",
+ "agent": "agent-2 (helper, p41)",
+ "owner_deliverable": {
+  "files": [
+   "analysis/rev/search_functions.json",
+   "docs/rev/search_dossier.md"
+  ],
+  "owner_branch": "origin/agent-28/p41",
+  "owner_commit": "9ec5ee7748d9ca4eb0e325bd9a7585d78badc636"
+ },
+ "exe": {
+  "size": 151393064,
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "image_base": 5368709120,
+  "owner_json_size": 317277,
+  "owner_json_sha256": "0b5488af7a38609e2219801204907ce550a87015c6e9872537b7fff5122c59cc"
+ },
+ "result": "PASS",
+ "checks": {
+  "calls_audit": 9,
+  "counts_block": 12,
+  "eligibility_closure": 55,
+  "exe_identity": 3,
+  "features": 21,
+  "function_calls_exact": 301,
+  "function_vtable_slots": 113,
+  "functions": 301,
+  "slot84_entries": 88,
+  "status_tally": 1,
+  "strings": 31,
+  "structure_evidence_checks": 29,
+  "stubs": 1,
+  "wrapper_map": 44
+ },
+ "checks_total": 1009,
+ "errors_total": 0,
+ "errors": [],
+ "warnings_total": 50,
+ "warnings": [
+  "function cond_DemoBuild 0x144d90f80 has no .pdata entry (leaf/thunk)",
+  "function cond_FamDefeatSealedOnCheer 0x144d914a0 has no .pdata entry (leaf/thunk)",
+  "function cmd_CountUpFamAlcoholMaxToLevel shares va 0x144d69520 with cmd_CountUpFamAlcoholMax (distinct vtable/registration; deduplicated in owner function table)",
+  "function soul_GetSpecialDrinkRateMultiplier_impl 0x144e2e120 has no .pdata entry (leaf/thunk)",
+  "function soul_HasEverAcquiredKeyItem_impl 0x144e2e7a0 has no .pdata entry (leaf/thunk)",
+  "function soul_HasKeyItem_impl 0x144e2e7e0 has no .pdata entry (leaf/thunk)",
+  "function soul_ClearSearchAssignments_impl 0x144e2a9b0 has no .pdata entry (leaf/thunk)",
+  "function soul_GetFreeChangeCount_impl 0x144e2da80 has no .pdata entry (leaf/thunk)",
+  "function soul_GetSoulIconFlipbook_impl 0x144e2e0a0 has no .pdata entry (leaf/thunk)",
+  "function searchmode_HandleCoinChanged_impl 0x144e1a460 has no .pdata entry (leaf/thunk)",
+  "function searchmode_HandleEndingAchievedForPaintings_impl 0x144e1a470 has no .pdata entry (leaf/thunk)",
+  "function searchmode_HandleKeyItemsChanged_impl 0x144e1a6a0 has no .pdata entry (leaf/thunk)",
+  "function searchmode_HandleProgressLoadedForPaintings_impl 0x144e1a6f0 has no .pdata entry (leaf/thunk)",
+  "function searchmode_OnUpdateAlcohol_impl 0x144e1b430 has no .pdata entry (leaf/thunk)",
+  "function searchmode_SkipNextSearchCostReduction_impl 0x144e200e0 has no .pdata entry (leaf/thunk)",
+  "function searchmode_GetActiveRabbitSpot_slot 0x144d1e240 has no .pdata entry (leaf/thunk)",
+  "function searchmode_IsCanSearch_slot 0x144d23670 has no .pdata entry (leaf/thunk)",
+  "function searchmode_IsLoseSearch_slot 0x144d23b70 has no .pdata entry (leaf/thunk)",
+  "function searchmode_IsRabbitFoundInSearch_slot 0x144d23cf0 has no .pdata entry (leaf/thunk)",
+  "function searchmode_IsResumedFromSave_slot 0x144d23d10 has no .pdata entry (leaf/thunk)",
+  "function searchmode_IsSkippingNextSearchCostReduction_slot 0x144d240f0 has no .pdata entry (leaf/thunk)",
+  "function prog_144e06500 0x144e06500 has no .pdata entry (leaf/thunk)",
+  "function search_144e200d0 0x144e200d0 has no .pdata entry (leaf/thunk)",
+  "function prog_144e0b640 0x144e0b640 has no .pdata entry (leaf/thunk)",
+  "function prog_144e0c520 0x144e0c520 has no .pdata entry (leaf/thunk)",
+  "function prog_144e0bdb0 0x144e0bdb0 has no .pdata entry (leaf/thunk)",
+  "function soul_ResetRunState_wrapper 0x144d27410 has no .pdata entry (leaf/thunk)",
+  "function soul_ClearSearchAssignments_wrapper 0x144d1d5d0 has no .pdata entry (leaf/thunk)",
+  "function searchmode_ActivateInteractPointsByLose_wrapper 0x144d1af70 has no .pdata entry (leaf/thunk)",
+  "function searchmode_ActivateInteractPointsByWin_wrapper 0x144d1af90 has no .pdata entry (leaf/thunk)",
+  "function searchmode_ForceEndSearch_wrapper 0x144d1e130 has no .pdata entry (leaf/thunk)",
+  "function searchmode_HandleKeyItemsChanged_wrapper 0x144d22610 has no .pdata entry (leaf/thunk)",
+  "function searchmode_ReduceSearchCount_wrapper 0x144d264f0 has no .pdata entry (leaf/thunk)",
+  "function searchmode_RefreshKeyItemDisplays_wrapper 0x144d26570 has no .pdata entry (leaf/thunk)",
+  "function searchmode_RefreshSoulInteractPoints_wrapper 0x144d26590 has no .pdata entry (leaf/thunk)",
+  "function searchmode_SkipNextSearchCostReduction_wrapper 0x144d2a470 has no .pdata entry (leaf/thunk)",
+  "function soul_helper_144e29b80 0x144e29b80 has no .pdata entry (leaf/thunk)",
+  "function prog_helper_144e12810 0x144e12810 has no .pdata entry (leaf/thunk)",
+  "function soul_helper_144e36370 0x144e36370 has no .pdata entry (leaf/thunk)",
+  "function condition_Bool_Evaluate_14448f650 0x14448f650 has no .pdata entry (leaf/thunk)",
+  "function condition_compare_14448d300 0x14448d300 has no .pdata entry (leaf/thunk)",
+  "function condition_GetResultIndex_144487810 0x144487810 has no .pdata entry (leaf/thunk)",
+  "function reward_AddCoin_slot87_144d18f60 0x144d18f60 has no .pdata entry (leaf/thunk)",
+  "function rabbit_ShowMemo_thunk_144d2a1e0 0x144d2a1e0 has no .pdata entry (leaf/thunk)",
+  "function rabbit_HandleSmokeFinished_thunk_144d22930 0x144d22930 has no .pdata entry (leaf/thunk)",
+  "function rabbit_HideMemo_thunk_144d23130 0x144d23130 has no .pdata entry (leaf/thunk)",
+  "function rabbit_PlayVanish_thunk_144d26310 0x144d26310 has no .pdata entry (leaf/thunk)",
+  "function rabbit_ShowMemo_body_144dcba50 0x144dcba50 has no .pdata entry (leaf/thunk)",
+  "function rabbit_HandleSmokeFinished_body_144dcb330 0x144dcb330 has no .pdata entry (leaf/thunk)",
+  "function rabbit_HideMemo_body_144dcb350 0x144dcb350 has no .pdata entry (leaf/thunk)"
+ ],
+ "details": {
+  "functions": {
+   "count": 301,
+   "unique_vas": 300,
+   "duplicate_va_entries": [
+    {
+     "va": 5449880864,
+     "rva": 81171744,
+     "keys": [
+      "cmd_CountUpFamAlcoholMax",
+      "cmd_CountUpFamAlcoholMaxToLevel"
+     ],
+     "roles": [
+      "slot84_command",
+      "slot84_command"
+     ],
+     "classes": [
+      "BCS_ChobiCommand_CountUpFamAlcoholMax",
+      "BCS_ChobiCommand_CountUpFamAlcoholMaxToLevel"
+     ],
+     "vtables": [
+      5494941944,
+      5494942784
+     ],
+     "calls_and_hash_consistent": true,
+     "note": "Both vtable slot-84 entries point to the same body; each entry's vtable slot and hash were verified independently."
+    }
+   ],
+   "role_counts": {
+    "helper": 110,
+    "searchmode_impl_or_slot": 29,
+    "slot84_command": 42,
+    "slot84_condition": 46,
+    "soul_impl": 33,
+    "ufunction_wrapper": 41
+   },
+   "functions_with_calls": 284,
+   "functions_without_calls": 17,
+   "recorded_calls_total": 1598,
+   "function_vtable_checks": 113,
+   "pdata_leaf_or_non_begin_warnings": 49
+  },
+  "wrapper_map": {
+   "entries": 44,
+   "direct_wrapper_to_impl_edges": 44,
+   "wrapper_function_roles": {
+    "searchmode_impl_or_slot": 3,
+    "ufunction_wrapper": 41
+   },
+   "owner_classes": {
+    "BCS_SearchModeSubsystem": 18,
+    "BCS_SoulSubsystem": 26
+   }
+  },
+  "slot84_tables": {
+   "conditions": {
+    "entries": 46,
+    "ctor_references_vtable": 46,
+    "class_utf16_present": 46
+   },
+   "commands": {
+    "entries": 42,
+    "ctor_references_vtable": 42,
+    "class_utf16_present": 42
+   },
+   "va_present_in_functions": true
+  },
+  "stubs": {
+   "DemoBuild_bool_stub": {
+    "va": 5440538240,
+    "bytes_hex": "32c0c3cc",
+    "disasm": [
+     "xor al, al",
+     "ret ",
+     "int3 "
+    ],
+    "owner_direct_branch_sites_exe": 99,
+    "owner_qword_refs_exe": 573
+   }
+  },
+  "strings": {
+   "entries": 31,
+   "expected_absent": 18,
+   "present_nonzero": 12
+  },
+  "features": {
+   "count": 21,
+   "ids": [
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "U05",
+    "U06",
+    "U07",
+    "U08",
+    "U09",
+    "U10",
+    "U11",
+    "U12",
+    "U13",
+    "U14",
+    "U15",
+    "U16",
+    "U17",
+    "U18",
+    "U19",
+    "U20",
+    "U21"
+   ],
+   "status_tally": {
+    "blocker": 1,
+    "confirmed": 11,
+    "partial": 9
+   },
+   "function_refs": 224,
+   "missing_required_fields": 0
+  },
+  "calls_audit": {
+   "baseline_components_sum_ok": true,
+   "after_consolidation_matches_recompute": true,
+   "recomputed": {
+    "functions": 301,
+    "recorded_total": 1598,
+    "functions_with_calls": 284,
+    "functions_empty_calls": 17
+   }
+  }
+ },
+ "structure_evidence": {
+  "struct_names": {
+   "AppearCondition": "BCS_SoulAppearCondition",
+   "SoulAcquireEffect": "BCS_SoulAcquireEffect"
+  },
+  "descriptor_format_note": "Descriptor records parsed from .rdata: name ptr at +0x0, flags at +0x10, type byte at +0x18, u16 at +0x32 (byte offset for non-bool types), u32 at +0x34, qword at +0x38. For bool descriptors (type 0x4C) the +0x32 u16 is 1 and is NOT the byte offset; bool byte offsets are proven from setter thunk bytes / native code.",
+  "array_ranges": {
+   "SoulAppearCondition": [
+    "0x14792b570",
+    "0x14792b5b0"
+   ],
+   "SoulAcquireEffect": [
+    "0x14792c2b8",
+    "0x14792c2f0"
+   ],
+   "Soul": [
+    "0x1478cf780",
+    "0x1478cf860"
+   ],
+   "Drink": [
+    "0x1478b2240",
+    "0x1478b22e8"
+   ],
+   "SkillItemDataAsset": [
+    "0x1478ee7b0",
+    "0x1478ee890"
+   ],
+   "KeyItemDataAsset": [
+    "0x1478e93d0",
+    "0x1478e9420"
+   ]
+  },
+  "descriptor_array_entries": {
+   "SoulAppearCondition": 8,
+   "SoulAcquireEffect": 7,
+   "Soul": 28,
+   "Drink": 21,
+   "SkillItemDataAsset": 28,
+   "KeyItemDataAsset": 10
+  },
+  "SoulAppearCondition_descriptors": [
+   {
+    "slot_va": 5495764336,
+    "desc_va": 5495763880,
+    "name": "MinGameLevel",
+    "type": 3,
+    "w0": 1,
+    "off_raw_0x32": 0,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 5495764800,
+    "byte_offset": 0
+   },
+   {
+    "slot_va": 5495764344,
+    "desc_va": 5495763936,
+    "name": "AllowedGameLevels",
+    "type": 3,
+    "w0": 1,
+    "off_raw_0x32": 0,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 5495764800,
+    "byte_offset": 0
+   },
+   {
+    "slot_va": 5495764352,
+    "desc_va": 5495763992,
+    "name": "AllowedGameLevels",
+    "type": 22,
+    "w0": 1,
+    "off_raw_0x32": 8,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 5495497152,
+    "byte_offset": 8
+   },
+   {
+    "slot_va": 5495764360,
+    "desc_va": 5495764048,
+    "name": "RequiredLevelWinCount",
+    "type": 3,
+    "w0": 1,
+    "off_raw_0x32": 24,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 5495422040,
+    "byte_offset": 24
+   },
+   {
+    "slot_va": 5495764368,
+    "desc_va": 5495764104,
+    "name": "RequiredUnlockedSpecialDrinkCount",
+    "type": 3,
+    "w0": 1,
+    "off_raw_0x32": 28,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 5495764864,
+    "byte_offset": 28
+   },
+   {
+    "slot_va": 5495764376,
+    "desc_va": 5495764160,
+    "name": "RequiredSoulIDs",
+    "type": 20,
+    "w0": 1,
+    "off_raw_0x32": 0,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 5495764864,
+    "byte_offset": 0
+   },
+   {
+    "slot_va": 5495764384,
+    "desc_va": 5495764216,
+    "name": "RequiredSoulIDs",
+    "type": 22,
+    "w0": 1,
+    "off_raw_0x32": 32,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 5495764880,
+    "byte_offset": 32
+   },
+   {
+    "slot_va": 5495764392,
+    "desc_va": 5495764272,
+    "name": "RequiredTipID",
+    "type": 20,
+    "w0": 1,
+    "off_raw_0x32": 48,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 0,
+    "byte_offset": 48
+   }
+  ],
+  "SoulAcquireEffect_descriptors": [
+   {
+    "slot_va": 5495767736,
+    "desc_va": 5495767312,
+    "name": "UnlockDrinks",
+    "type": 16,
+    "w0": 1,
+    "off_raw_0x32": 0,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 5449371296,
+    "byte_offset": 0
+   },
+   {
+    "slot_va": 5495767744,
+    "desc_va": 5495767376,
+    "name": "UnlockDrinks",
+    "type": 22,
+    "w0": 1,
+    "off_raw_0x32": 0,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 0,
+    "byte_offset": 0
+   },
+   {
+    "slot_va": 5495767752,
+    "desc_va": 5495767440,
+    "name": "RankUpSkillItems",
+    "type": 16,
+    "w0": 1,
+    "off_raw_0x32": 0,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 5449446432,
+    "byte_offset": 0
+   },
+   {
+    "slot_va": 5495767760,
+    "desc_va": 5495767504,
+    "name": "RankUpSkillItems",
+    "type": 22,
+    "w0": 1,
+    "off_raw_0x32": 16,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 5495768224,
+    "byte_offset": 16
+   },
+   {
+    "slot_va": 5495767768,
+    "desc_va": 5495767560,
+    "name": "RankUpTo",
+    "type": 3,
+    "w0": 1,
+    "off_raw_0x32": 32,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 5495768240,
+    "byte_offset": 32
+   },
+   {
+    "slot_va": 5495767776,
+    "desc_va": 5495767616,
+    "name": "GrantKeyItems",
+    "type": 16,
+    "w0": 1,
+    "off_raw_0x32": 0,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 5449470896,
+    "byte_offset": 0
+   },
+   {
+    "slot_va": 5495767784,
+    "desc_va": 5495767680,
+    "name": "GrantKeyItems",
+    "type": 22,
+    "w0": 1,
+    "off_raw_0x32": 40,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 5495767312,
+    "byte_offset": 40
+   }
+  ],
+  "Soul_descriptors": [
+   {
+    "slot_va": 5495388032,
+    "desc_va": 5495385696,
+    "name": "bIsEnabled",
+    "type": 76,
+    "w0": 1,
+    "off_raw_0x32": 1,
+    "off_is_byte_offset": false,
+    "d34": 528,
+    "d38": 5447344432
+   },
+   {
+    "slot_va": 5495388040,
+    "desc_va": 5495385784,
+    "name": "SoulID",
+    "type": 20,
+    "w0": 1,
+    "off_raw_0x32": 52,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 5479349648,
+    "byte_offset": 52
+   },
+   {
+    "slot_va": 5495388056,
+    "desc_va": 5495385904,
+    "name": "Category",
+    "type": 30,
+    "w0": 1,
+    "off_raw_0x32": 60,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 5449640512,
+    "byte_offset": 60
+   },
+   {
+    "slot_va": 5495388128,
+    "desc_va": 5495386720,
+    "name": "RequiredCoin",
+    "type": 3,
+    "w0": 1,
+    "off_raw_0x32": 240,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 5495389712,
+    "byte_offset": 240
+   },
+   {
+    "slot_va": 5495388136,
+    "desc_va": 5495386776,
+    "name": "DrawWeight",
+    "type": 3,
+    "w0": 1,
+    "off_raw_0x32": 244,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 5495389760,
+    "byte_offset": 244
+   },
+   {
+    "slot_va": 5495388144,
+    "desc_va": 5495386832,
+    "name": "DrawSeriesID",
+    "type": 20,
+    "w0": 1,
+    "off_raw_0x32": 248,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 0,
+    "byte_offset": 248
+   },
+   {
+    "slot_va": 5495388160,
+    "desc_va": 5495387024,
+    "name": "AppearOn",
+    "type": 30,
+    "w0": 1,
+    "off_raw_0x32": 256,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 5449640624,
+    "byte_offset": 256
+   },
+   {
+    "slot_va": 5495388168,
+    "desc_va": 5495387152,
+    "name": "AppearCondition",
+    "type": 25,
+    "w0": 1,
+    "off_raw_0x32": 264,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 5449630144,
+    "byte_offset": 264
+   },
+   {
+    "slot_va": 5495388176,
+    "desc_va": 5495387232,
+    "name": "bGuaranteedWhenAvailable",
+    "type": 76,
+    "w0": 1,
+    "off_raw_0x32": 1,
+    "off_is_byte_offset": false,
+    "d34": 528,
+    "d38": 5449435264
+   },
+   {
+    "slot_va": 5495388192,
+    "desc_va": 5495387360,
+    "name": "FixedSpotCandidates",
+    "type": 30,
+    "w0": 1,
+    "off_raw_0x32": 0,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 5449470784,
+    "byte_offset": 0
+   },
+   {
+    "slot_va": 5495388200,
+    "desc_va": 5495387432,
+    "name": "FixedSpotCandidates",
+    "type": 22,
+    "w0": 1,
+    "off_raw_0x32": 328,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 8243128152307560015,
+    "byte_offset": 328
+   },
+   {
+    "slot_va": 5495388208,
+    "desc_va": 5495387536,
+    "name": "SupersedesSoulIDs",
+    "type": 20,
+    "w0": 1,
+    "off_raw_0x32": 0,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 0,
+    "byte_offset": 0
+   },
+   {
+    "slot_va": 5495388216,
+    "desc_va": 5495387664,
+    "name": "SupersedesSoulIDs",
+    "type": 22,
+    "w0": 1,
+    "off_raw_0x32": 344,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 0,
+    "byte_offset": 344
+   },
+   {
+    "slot_va": 5495388224,
+    "desc_va": 5495387728,
+    "name": "AcquireEffect",
+    "type": 25,
+    "w0": 1,
+    "off_raw_0x32": 360,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 5449630480,
+    "byte_offset": 360
+   },
+   {
+    "slot_va": 5495388232,
+    "desc_va": 5495387792,
+    "name": "AcquireScript",
+    "type": 16,
+    "w0": 1,
+    "off_raw_0x32": 416,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 5440521808,
+    "byte_offset": 416
+   },
+   {
+    "slot_va": 5495388240,
+    "desc_va": 5495387856,
+    "name": "PassiveEffect",
+    "type": 25,
+    "w0": 1,
+    "off_raw_0x32": 456,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 5449630592,
+    "byte_offset": 456
+   },
+   {
+    "slot_va": 5495388248,
+    "desc_va": 5495387920,
+    "name": "NextRoundEffect",
+    "type": 25,
+    "w0": 1,
+    "off_raw_0x32": 472,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 5449630704,
+    "byte_offset": 472
+   }
+  ],
+  "Drink_descriptors": [
+   {
+    "slot_va": 5495267904,
+    "desc_va": 5495266384,
+    "name": "bIsEnabled",
+    "type": 76,
+    "w0": 1,
+    "off_raw_0x32": 1,
+    "off_is_byte_offset": false,
+    "d34": 184,
+    "d38": 5447344432
+   },
+   {
+    "slot_va": 5495267912,
+    "desc_va": 5495266448,
+    "name": "DrinkID",
+    "type": 3,
+    "w0": 1,
+    "off_raw_0x32": 52,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 5495268784,
+    "byte_offset": 52
+   },
+   {
+    "slot_va": 5495267920,
+    "desc_va": 5495266504,
+    "name": "DrinkName",
+    "type": 29,
+    "w0": 1,
+    "off_raw_0x32": 56,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 7741528753056607302,
+    "byte_offset": 56
+   },
+   {
+    "slot_va": 5495267928,
+    "desc_va": 5495266592,
+    "name": "bIsSpecial",
+    "type": 76,
+    "w0": 1,
+    "off_raw_0x32": 1,
+    "off_is_byte_offset": false,
+    "d34": 184,
+    "d38": 5449367200
+   },
+   {
+    "slot_va": 5495267936,
+    "desc_va": 5495266656,
+    "name": "bDrawOnlyByTransform",
+    "type": 76,
+    "w0": 1,
+    "off_raw_0x32": 1,
+    "off_is_byte_offset": false,
+    "d34": 184,
+    "d38": 5449370384
+   },
+   {
+    "slot_va": 5495267944,
+    "desc_va": 5495266784,
+    "name": "Alcohol",
+    "type": 3,
+    "w0": 1,
+    "off_raw_0x32": 76,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 7301588905050203474,
+    "byte_offset": 76
+   }
+  ],
+  "SkillItemDataAsset_descriptors": [
+   {
+    "slot_va": 5495515056,
+    "desc_va": 5495512000,
+    "name": "bIsEnabled",
+    "type": 76,
+    "w0": 1,
+    "off_raw_0x32": 1,
+    "off_is_byte_offset": false,
+    "d34": 312,
+    "d38": 5447344432
+   },
+   {
+    "slot_va": 5495515064,
+    "desc_va": 5495512128,
+    "name": "bIsSpecial",
+    "type": 76,
+    "w0": 1,
+    "off_raw_0x32": 1,
+    "off_is_byte_offset": false,
+    "d34": 312,
+    "d38": 5448785472
+   },
+   {
+    "slot_va": 5495515072,
+    "desc_va": 5495512368,
+    "name": "SkillItemID",
+    "type": 3,
+    "w0": 1,
+    "off_raw_0x32": 52,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 0,
+    "byte_offset": 52
+   },
+   {
+    "slot_va": 5495515080,
+    "desc_va": 5495512512,
+    "name": "ItemName",
+    "type": 29,
+    "w0": 1,
+    "off_raw_0x32": 56,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 0,
+    "byte_offset": 56
+   },
+   {
+    "slot_va": 5495515088,
+    "desc_va": 5495512640,
+    "name": "Icon",
+    "type": 82,
+    "w0": 1,
+    "off_raw_0x32": 72,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 5418116096,
+    "byte_offset": 72
+   },
+   {
+    "slot_va": 5495515128,
+    "desc_va": 5495513032,
+    "name": "RequiredAlcohol",
+    "type": 3,
+    "w0": 1,
+    "off_raw_0x32": 132,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 5495517792,
+    "byte_offset": 132
+   },
+   {
+    "slot_va": 5495515176,
+    "desc_va": 5495513520,
+    "name": "bCanSelect",
+    "type": 76,
+    "w0": 1,
+    "off_raw_0x32": 1,
+    "off_is_byte_offset": false,
+    "d34": 312,
+    "d38": 5440507472
+   },
+   {
+    "slot_va": 5495515264,
+    "desc_va": 5495514608,
+    "name": "bIsSealed",
+    "type": 76,
+    "w0": 1,
+    "off_raw_0x32": 1,
+    "off_is_byte_offset": false,
+    "d34": 312,
+    "d38": 5449480992
+   },
+   {
+    "slot_va": 5495515272,
+    "desc_va": 5495514896,
+    "name": "bIsFaceDown",
+    "type": 76,
+    "w0": 1,
+    "off_raw_0x32": 1,
+    "off_is_byte_offset": false,
+    "d34": 312,
+    "d38": 5449481008
+   }
+  ],
+  "KeyItemDataAsset_descriptors": [
+   {
+    "slot_va": 5495493584,
+    "desc_va": 5495492480,
+    "name": "bIsEnabled",
+    "type": 76,
+    "w0": 1,
+    "off_raw_0x32": 1,
+    "off_is_byte_offset": false,
+    "d34": 160,
+    "d38": 5440513136
+   },
+   {
+    "slot_va": 5495493592,
+    "desc_va": 5495492624,
+    "name": "KeyItemID",
+    "type": 20,
+    "w0": 1,
+    "off_raw_0x32": 44,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 0,
+    "byte_offset": 44
+   },
+   {
+    "slot_va": 5495493600,
+    "desc_va": 5495492752,
+    "name": "KeyItemName",
+    "type": 29,
+    "w0": 1,
+    "off_raw_0x32": 56,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 5495492160,
+    "byte_offset": 56
+   },
+   {
+    "slot_va": 5495493608,
+    "desc_va": 5495492848,
+    "name": "Description",
+    "type": 29,
+    "w0": 1,
+    "off_raw_0x32": 72,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 0,
+    "byte_offset": 72
+   },
+   {
+    "slot_va": 5495493616,
+    "desc_va": 5495493008,
+    "name": "Icon",
+    "type": 82,
+    "w0": 1,
+    "off_raw_0x32": 88,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 5418116096,
+    "byte_offset": 88
+   },
+   {
+    "slot_va": 5495493632,
+    "desc_va": 5495493168,
+    "name": "DisplaySpotID",
+    "type": 30,
+    "w0": 1,
+    "off_raw_0x32": 96,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 5449470784,
+    "byte_offset": 96
+   },
+   {
+    "slot_va": 5495493640,
+    "desc_va": 5495493248,
+    "name": "UnlockDrinksOnFirstGrant",
+    "type": 16,
+    "w0": 1,
+    "off_raw_0x32": 0,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 5449371296,
+    "byte_offset": 0
+   },
+   {
+    "slot_va": 5495493648,
+    "desc_va": 5495493408,
+    "name": "UnlockDrinksOnFirstGrant",
+    "type": 22,
+    "w0": 1,
+    "off_raw_0x32": 104,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 0,
+    "byte_offset": 104
+   },
+   {
+    "slot_va": 5495493656,
+    "desc_va": 5495493472,
+    "name": "GrantOnFamDefeatedBy",
+    "type": 16,
+    "w0": 1,
+    "off_raw_0x32": 120,
+    "off_is_byte_offset": true,
+    "d34": 0,
+    "d38": 5449446432,
+    "byte_offset": 120
+   }
+  ],
+  "bool_setter_thunks": {
+   "soul.bIsEnabled": {
+    "setter_va": 5447344432,
+    "bytes_hex": "c6413001c3",
+    "expected_offset": 48,
+    "decoded_offset": 48,
+    "matches": true
+   },
+   "soul.bGuaranteedWhenAvailable": {
+    "setter_va": 5449435264,
+    "bytes_hex": "c6814001000001c3",
+    "expected_offset": 320,
+    "decoded_offset": 320,
+    "matches": true
+   },
+   "drink.bIsEnabled": {
+    "setter_va": 5447344432,
+    "bytes_hex": "c6413001c3",
+    "expected_offset": 48,
+    "decoded_offset": 48,
+    "matches": true
+   },
+   "drink.bIsSpecial": {
+    "setter_va": 5449367200,
+    "bytes_hex": "c6414801c3",
+    "expected_offset": 72,
+    "decoded_offset": 72,
+    "matches": true
+   },
+   "drink.bDrawOnlyByTransform": {
+    "setter_va": 5449370384,
+    "bytes_hex": "c6414901c3",
+    "expected_offset": 73,
+    "decoded_offset": 73,
+    "matches": true
+   }
+  },
+  "checks": [
+   {
+    "check": "AppearCondition struct name",
+    "pass": true
+   },
+   {
+    "check": "AcquireEffect struct name",
+    "pass": true
+   },
+   {
+    "check": "soul.AppearCondition at +0x108",
+    "pass": true
+   },
+   {
+    "check": "AppearCondition.MinGameLevel +0x0 -> soul+0x108",
+    "pass": true
+   },
+   {
+    "check": "AppearCondition.AllowedGameLevels +0x8 -> soul+0x110",
+    "pass": true
+   },
+   {
+    "check": "AppearCondition.RequiredLevelWinCount +0x18 -> soul+0x120",
+    "pass": true
+   },
+   {
+    "check": "AppearCondition.RequiredUnlockedSpecialDrinkCount +0x1c -> soul+0x124",
+    "pass": true
+   },
+   {
+    "check": "AppearCondition.RequiredSoulIDs +0x20 -> soul+0x128",
+    "pass": true
+   },
+   {
+    "check": "AppearCondition.RequiredTipID +0x30 -> soul+0x138",
+    "pass": true
+   },
+   {
+    "check": "soul.AcquireEffect at +0x168",
+    "pass": true
+   },
+   {
+    "check": "AcquireEffect.UnlockDrinks +0x0 -> soul+0x168",
+    "pass": true
+   },
+   {
+    "check": "AcquireEffect.RankUpSkillItems +0x10 -> soul+0x178",
+    "pass": true
+   },
+   {
+    "check": "AcquireEffect.RankUpTo +0x20 -> soul+0x188",
+    "pass": true
+   },
+   {
+    "check": "AcquireEffect.GrantKeyItems +0x28 -> soul+0x190",
+    "pass": true
+   },
+   {
+    "check": "soul.GrantKeyItems.Num at soul+0x198 (0x168+0x28+8)",
+    "pass": true
+   },
+   {
+    "check": "soul.bGuaranteedWhenAvailable bool +0x140",
+    "pass": true
+   },
+   {
+    "check": "soul.FixedSpotCandidates TArray +0x148",
+    "pass": true
+   },
+   {
+    "check": "drink.bIsEnabled +0x30",
+    "pass": true
+   },
+   {
+    "check": "drink.DrinkID +0x34",
+    "pass": true
+   },
+   {
+    "check": "drink.bIsSpecial +0x48",
+    "pass": true
+   },
+   {
+    "check": "drink.bDrawOnlyByTransform +0x49",
+    "pass": true
+   },
+   {
+    "check": "skill-item descriptor array has 28 entries",
+    "pass": true
+   },
+   {
+    "check": "SkillItemID i32 at +0x34 (skill-item descriptor array 0x1478ee7b0)",
+    "pass": true
+   },
+   {
+    "check": "ItemName at +0x38 (skill-item descriptor array)",
+    "pass": true
+   },
+   {
+    "check": "key-item descriptor array has 10 entries",
+    "pass": true
+   },
+   {
+    "check": "KeyItemID FName at +0x2c (key-item descriptor array 0x1478e93d0)",
+    "pass": true
+   },
+   {
+    "check": "KeyItemName at +0x38 (key-item descriptor array)",
+    "pass": true
+   },
+   {
+    "check": "UnlockDrinksOnFirstGrant TArray at +0x68 (Num at +0x70)",
+    "pass": true
+   },
+   {
+    "check": "GrantOnFamDefeatedBy type-0x10 property at +0x78",
+    "pass": true
+   }
+  ]
+ },
+ "corrections": [
+  {
+   "id": "C1",
+   "features": [
+    "U02",
+    "U04"
+   ],
+   "severity": "correction",
+   "owner_claim": "U02 F5 / U04 F1 call soul+0x120 'min phase'; U02 F2/F3 call the progress+0x274 value 'phase'.",
+   "confirmed": "soul+0x120 is BCS_SoulAppearCondition.RequiredLevelWinCount (i32), not a phase. Descriptor at 0x14792b588 names offset 0x18 of BCS_SoulAppearCondition (struct base soul+0x108) RequiredLevelWinCount. 0x144e2f600 compares dword[obj+0x120] <= r9d at 0x144e2f6dc. At the primary call site 0x144e2c35c r9d is loaded from PlayerProgressSubsystem+0x274 (0x144e2c12a -> [rbp-0x78]), while r8d is dword[progress+0x19c] (0x144e2c10a -> [rsp+0x34]); r8d is the de-facto game-level argument for MinGameLevel (+0x108, cmp at 0x144e2f691) and AllowedGameLevels (+0x110/+0x118).",
+   "evidence": {
+    "descriptor_slot": "0x14792b588",
+    "descriptor_name": "RequiredLevelWinCount",
+    "struct": "BCS_SoulAppearCondition @ soul+0x108",
+    "field_offset": "soul+0x120",
+    "compare_site": "0x144e2f6dc",
+    "min_level_compare_site": "0x144e2f691",
+    "call_sites": [
+     "0x144e2c35c",
+     "0x144e2c8c2"
+    ],
+    "progress_load_win": "0x144e2c12a -> [rbp-0x78] -> r9d",
+    "progress_load_level": "0x144e2c10a -> [rsp+0x34] -> r8d"
+   },
+   "confidence": "confirmed_asm_and_descriptor"
+  },
+  {
+   "id": "C2",
+   "features": [
+    "U02",
+    "U04"
+   ],
+   "severity": "correction",
+   "owner_claim": "U04 F1 calls soul+0x138 'optional rabbit-memo ID' gated by 0x144e0bdb0.",
+   "confirmed": "The reflected field at soul+0x138 is named RequiredTipID (FName, 8 bytes; descriptor slot 0x14792b5a8, offset 0x30 inside BCS_SoulAppearCondition at soul+0x108). In non-challenge mode, when qword[obj+0x138] != 0, 0x144e2f600 requires non-null progress and 0x144e0bdb0(progress, tipID) != 0 (HasTipOrMemoImpl); challenge mode skips this gate (0x144e2f7e2 test r15b, jne 0x144e2f818).",
+   "evidence": {
+    "descriptor_slot": "0x14792b5a8",
+    "descriptor_name": "RequiredTipID",
+    "field_offset": "soul+0x138",
+    "check_va": "0x144e0bdb0",
+    "cmp_site": "0x144e2f7e7",
+    "emulated_vectors": [
+     "elig_tip_zero_progress_null_passes",
+     "elig_tip_present_nonchallenge_passes",
+     "elig_tip_missing_nonchallenge_rejects",
+     "elig_tip_progress_null_nonchallenge_rejects",
+     "elig_challenge_skips_normal_gates_passes"
+    ]
+   },
+   "confidence": "confirmed_asm_descriptor_and_unicorn"
+  },
+  {
+   "id": "C3",
+   "features": [
+    "U02",
+    "U04"
+   ],
+   "severity": "correction",
+   "owner_claim": "U04 F1 calls 0x144e0c540 'final-level flag' and says it requires obj+0x198==0.",
+   "confirmed": "soul+0x198 is the Num() field of AcquireEffect.GrantKeyItems (soul+0x168 AcquireEffect + 0x28 TArray + 8 count = 0x198; descriptor slot 0x14792c2e8). 0x144e0c540 is IsChallengeMode(progress). In challenge mode 0x144e2f600 rejects when dword[obj+0x198] != 0 (cmp at 0x144e2f680), then skips MinGameLevel/AllowedGameLevels/RequiredLevelWinCount/RequiredUnlockedSpecialDrinkCount/RequiredTipID but still enforces bIsEnabled, uniqueness and RequiredSoulIDs. Non-challenge mode ignores obj+0x198 entirely.",
+   "evidence": {
+    "descriptor_slot_acquire": "0x14792c2e8",
+    "descriptor_name": "GrantKeyItems",
+    "field_offset": "soul+0x198",
+    "challenge_query": "0x144e0c540",
+    "challenge_gate_site": "0x144e2f680",
+    "emulated_vectors": [
+     "elig_challenge_grant_key_items_nonzero_rejects",
+     "elig_nonchallenge_grant_key_items_ignored",
+     "elig_challenge_skips_normal_gates_passes",
+     "elig_challenge_required_souls_missing_rejects",
+     "elig_challenge_uniqueness_still_applies",
+     "elig_challenge_enabled_still_applies"
+    ]
+   },
+   "confidence": "confirmed_asm_descriptor_and_unicorn"
+  },
+  {
+   "id": "C4",
+   "features": [
+    "U02",
+    "U04"
+   ],
+   "severity": "correction_and_closure",
+   "owner_claim": "U04 F1: 'obj+0x124 challenge-gate branch deferred'; U04 blocker calls obj+0x124 a 'challenge-mode branch'; U02 F7 calls it a 'quest/flag-gated object filter'.",
+   "confirmed": "soul+0x124 is BCS_SoulAppearCondition.RequiredUnlockedSpecialDrinkCount (i32; descriptor slot 0x14792b590). It is a NON-challenge gate: when dword[obj+0x124] > 0, 0x144e2f600 requires non-null progress (cmp at 0x144e2f6e4), copies progress UnlockedDrinks (progress+0x2e0 ptr / +0x2e8 Num() at 0x144e2f708/0x144e2f701), calls 0x144dcdac0, and rejects if distinct valid special drinks < required (required reloaded at 0x144e2f761). Challenge mode skips this gate. The branch is now vectorized by tools/rev/p41_agent2_eligibility.py.",
+   "evidence": {
+    "descriptor_slot": "0x14792b590",
+    "descriptor_name": "RequiredUnlockedSpecialDrinkCount",
+    "field_offset": "soul+0x124",
+    "progress_array": "progress+0x2e0/+0x2e8 from GetUnlockedDrinks 0x144d21cb0",
+    "counter_va": "0x144dcdac0",
+    "emulated_vectors": [
+     "elig_special_req0_progress_null_passes",
+     "elig_special_req2_progress_null_rejects",
+     "elig_special_req2_duplicate_and_null_rejects",
+     "elig_special_req2_two_distinct_passes",
+     "elig_special_filter_disabled_rejects",
+     "elig_special_filter_non_special_rejects",
+     "elig_special_filter_transform_only_rejects",
+     "elig_challenge_skips_normal_gates_passes"
+    ]
+   },
+   "confidence": "confirmed_asm_descriptor_and_unicorn"
+  },
+  {
+   "id": "C5",
+   "features": [
+    "U02"
+   ],
+   "severity": "naming_clarification",
+   "owner_claim": "U02 F6 describes 'candidate A category 0 (obj+0x140==0)' without naming obj+0x140 and treats obj+0x140 as a category selector.",
+   "confirmed": "The condition is real but obj+0x140 is the bool bGuaranteedWhenAvailable (descriptor slot 0x1478cf810; setter thunk 0x144cfc880 writes byte [rcx+0x140]=1). In 0x144e2c080, category 0 candidates (byte[obj+0x3c]==0) are admitted only when obj+0x140==0 (0x144e2c8cb..0x144e2c8db); candidates with obj+0x140!=0 and FixedSpotCandidates.Num() (obj+0x150)>0 instead take the early fixed-spot branch (0x144e2c302..0x144e2c556) that iterates FixedSpotCandidates (obj+0x148/+0x150).",
+   "evidence": {
+    "descriptor_slot_guaranteed": "0x1478cf810",
+    "descriptor_slot_fixed_spot": "0x1478cf828",
+    "setter_thunk": "0x144cfc880 bytes c6 81 40 01 00 00 01 c3",
+    "draw_branch_sites": [
+     "0x144e2c302",
+     "0x144e2c8d3",
+     "0x144e2c8cb",
+     "0x144e2c8d1"
+    ]
+   },
+   "confidence": "confirmed_asm_and_descriptor"
+  },
+  {
+   "id": "C6",
+   "features": [
+    "U19"
+   ],
+   "severity": "closure_and_naming",
+   "owner_claim": "U19 F2/blocker: '+0x34=item_id, +0x2c=KeyItemID' are high-confidence inferences from cooked data/scripts, not decoded property descriptors; next_probe asks to decode reflected descriptor names/offsets to confirm +0x2c/+0x34/+0x68/+0x70 labels.",
+   "confirmed": "Both reflected descriptor arrays are decoded. Skill-item data-asset array (0x1478ee7b0..0x1478ee888, 28 descriptors, referenced from 0x1478eedd8) has SkillItemID (i32, type 0x03) at byte +0x34 and ItemName at +0x38; its last fields Source +0x128, bIsSealed and bIsFaceDown are consistent with the 0x138 class size recorded in U19 F0. Key-item data-asset array (0x1478e93d0..0x1478e9418, 10 descriptors, referenced from 0x1478e9618) has KeyItemID (FName, type 0x14, 8 bytes) at +0x2c, KeyItemName at +0x38, DisplaySpotID at +0x60, UnlockDrinksOnFirstGrant (TArray, type 0x16) at +0x68 with Num at +0x70, and GrantOnFamDefeatedBy (type 0x10 property) at +0x78. This matches the GrantKeyItem loop [def+0x68]/[def+0x70] and confirms the labels (with corrected names: +0x34 is SkillItemID, and +0x2c/+0x68/+0x70 are on the key-item descriptor block, not the skill-item block).",
+   "evidence": {
+    "SkillItemID": {
+     "array_start": "0x1478ee7b0",
+     "desc_slot": "0x1478ee7c0",
+     "desc_va": "0x1478edd30",
+     "type": "0x03 (i32)",
+     "byte_offset": "0x34"
+    },
+    "ItemName": {
+     "desc_slot": "0x1478ee7c8",
+     "desc_va": "0x1478eddc0",
+     "type": "0x1d",
+     "byte_offset": "0x38"
+    },
+    "KeyItemID": {
+     "array_start": "0x1478e93d0",
+     "desc_slot": "0x1478e93d8",
+     "desc_va": "0x1478e9010",
+     "type": "0x14 (FName, 8 bytes)",
+     "byte_offset": "0x2c"
+    },
+    "KeyItemName": {
+     "desc_slot": "0x1478e93e0",
+     "desc_va": "0x1478e9090",
+     "type": "0x1d",
+     "byte_offset": "0x38"
+    },
+    "UnlockDrinksOnFirstGrant": {
+     "desc_slot": "0x1478e9410",
+     "desc_va": "0x1478e9320",
+     "type": "0x16 (TArray)",
+     "byte_offset": "0x68",
+     "count_offset": "0x70"
+    },
+    "GrantOnFamDefeatedBy": {
+     "desc_slot": "0x1478e9418",
+     "desc_va": "0x1478e9360",
+     "type": "0x10 (struct/wrapper property)",
+     "byte_offset": "0x78"
+    },
+    "code_sites": {
+     "skill_item_compare": "0x144e2f190 dword[d+0x34]==dword[item+0x34]",
+     "key_item_loop": "0x144e2e240 [def+0x68]/[def+0x70] stride 0x28"
+    }
+   },
+   "confidence": "confirmed_descriptor_and_asm"
+  }
+ ],
+ "closures": {
+  "owner_files_unchanged": true,
+  "owner_files_note": "Agent-2 did not edit owner files (analysis/rev/search_functions.json, docs/rev/search_dossier.md); corrections are additive here and in docs/rev/p41_agent2_audit.md.",
+  "U02_U04_obj124_branch": {
+   "status": "closed_vectorized",
+   "eligibility_json": {
+    "present": true,
+    "path": "analysis/rev/p41_agent2_eligibility.json",
+    "sha256": "93fb8175e311ba46d9f043860edf86681d30b6105724e882f716c5e80f1fd0e1",
+    "size": 29471,
+    "result": "PASS",
+    "unicorn": "2.1.4",
+    "functions": {
+     "distinct_special_drinks_0x144dcdac0": {
+      "va": 5450291904,
+      "vectors_total": 10,
+      "vectors_passed": 10
+     },
+     "eligibility_0x144e2f600": {
+      "va": 5450692096,
+      "vectors_total": 45,
+      "vectors_passed": 45
+     }
+    },
+    "vectors_total": 55,
+    "vectors_passed": 55
+   },
+   "scripts": [
+    "tools/rev/p41_agent2_eligibility.py",
+    "tools/rev/p41_agent2_audit.py"
+   ],
+   "semantics": "0x144e2f600 eligibility order: (1) obj!=null && obj+0x30 bIsEnabled; (2) unless obj+0x3c Category==1, reject if acquired count>0 via this+0x78 map; (3) if progress && 0x144e0c540(progress) (IsChallengeMode): reject if soul+0x198 != 0, set challenge flag and skip (4); (4) non-challenge: soul+0x108 MinGameLevel<=level; soul+0x110/+0x118 AllowedGameLevels membership if Num()>0; soul+0x120 RequiredLevelWinCount<=r9d; if soul+0x124 RequiredUnlockedSpecialDrinkCount>0 require progress, count distinct enabled special non-transform-only drinks in progress+0x2e0/+0x2e8 via 0x144dcdac0, require count>=required; (5) every RequiredSoulIDs entry (soul+0x128/+0x130) must exist in this+0x78 with count>0; (6) unless challenge, if soul+0x138 RequiredTipID!=0 require progress && 0x144e0bdb0(progress, tipID); (7) return true."
+  },
+  "U19_field_descriptors": {
+   "status": "closed_descriptors_confirmed",
+   "summary": "Reflected field names/offsets for U19 are decoded: SkillItemID i32 at +0x34 and ItemName at +0x38 in the skill-item data-asset descriptor array (0x1478ee7b0, 28 entries); KeyItemID FName at +0x2c, KeyItemName at +0x38, UnlockDrinksOnFirstGrant TArray at +0x68 (Num +0x70) and GrantOnFamDefeatedBy (type 0x10) at +0x78 in the key-item data-asset descriptor array (0x1478e93d0, 10 entries). Closes the U19 blocker asking for reflected descriptors (+0x2c/+0x34/+0x68/+0x70).",
+   "caveat": "The owning C++ class names are not re-resolved by this audit beyond the descriptor slots and the 0x138 size match recorded in U19 F0; binding to the U19 code accesses (0x144e2f190 / 0x144e2e240) is by matching field name and byte offset."
+  }
+ }
+}
