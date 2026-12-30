@@ -1,0 +1,45 @@
+172/189 Test #180: dg_ps4_runtime_engine_tests ......................................   Passed    1.56 sec
+        Start 182: dg_runtime_app_tests
+173/189 Test #169: dg_boot_slice_tests ..............................................   Passed    9.62 sec
+        Start 183: dg_runtime_cli_help
+174/189 Test #183: dg_runtime_cli_help ..............................................   Passed    0.02 sec
+        Start 184: dg_runtime_cli_version
+175/189 Test #184: dg_runtime_cli_version ...........................................   Passed    0.01 sec
+        Start 185: dg_runtime_cli_self_test
+176/189 Test #181: dg_ps4_entry_real_flow_tests .....................................   Passed    1.37 sec
+        Start 186: dg_runtime_cli_replay_golden
+177/189 Test #186: dg_runtime_cli_replay_golden .....................................   Passed    0.01 sec
+        Start 187: dg_runtime_cli_bad_flag
+178/189 Test #187: dg_runtime_cli_bad_flag ..........................................   Passed    0.01 sec
+        Start 188: dg_runtime_parity_trace_python_tests
+179/189 Test #185: dg_runtime_cli_self_test .........................................   Passed    0.67 sec
+        Start 189: dg_perf_tests
+180/189 Test #189: dg_perf_tests ....................................................   Passed    0.01 sec
+181/189 Test #188: dg_runtime_parity_trace_python_tests .............................   Passed    0.78 sec
+182/189 Test #182: dg_runtime_app_tests .............................................   Passed   11.46 sec
+183/189 Test  #24: dg_ui_tests ......................................................   Passed   44.82 sec
+        Start  25: dg_ui_render_sample
+        Start  29: dg_ui_render_sample_d04
+        Start  27: dg_ui_title_golden_ppm_check
+        Start  28: dg_ui_title_golden_match
+184/189 Test  #28: dg_ui_title_golden_match .........................................   Passed    0.04 sec
+185/189 Test  #27: dg_ui_title_golden_ppm_check .....................................   Passed    0.05 sec
+186/189 Test  #25: dg_ui_render_sample ..............................................   Passed    0.33 sec
+        Start  26: dg_ui_sample_ppm_check
+187/189 Test  #29: dg_ui_render_sample_d04 ..........................................   Passed    0.34 sec
+        Start  30: dg_ui_sample_d04_ppm_check
+188/189 Test  #26: dg_ui_sample_ppm_check ...........................................   Passed    0.03 sec
+189/189 Test  #30: dg_ui_sample_d04_ppm_check .......................................   Passed    0.02 sec
+
+99% tests passed, 1 tests failed out of 189
+
+Label Time Summary:
+platform    =   0.44 sec*proc (7 tests)
+unit        =   0.44 sec*proc (7 tests)
+
+Total Test time (real) =  45.28 sec
+
+The following tests FAILED:
+	138 - gameplay.scoring_ui (Failed)
+Errors while running CTest
+EXIT=0 

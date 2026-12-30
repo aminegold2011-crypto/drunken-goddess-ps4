@@ -449,7 +449,11 @@ def write_config_mak(
     )
     lines.extend(cflags)
     lines.extend(cxxflags)
-    lines.append("LDFLAGS=-lm -lpthread")
+    # MinGW's PE linker embeds the wall-clock link time in the COFF header by
+    # default, making repeated builds of identical sources hash differently.
+    # Zero it so CI/local opengnm-psbc binaries are byte-reproducible.
+    ldflags = "-Wl,--no-insert-timestamp -lm -lpthread" if is_windows else "-lm -lpthread"
+    lines.append(f"LDFLAGS={ldflags}")
     if is_windows:
         # The Makefile defaults PSBC to 'opengnm-psbc', but MinGW links to
         # opengnm-psbc.exe; set it in config.mak (included before PSBC ?=).

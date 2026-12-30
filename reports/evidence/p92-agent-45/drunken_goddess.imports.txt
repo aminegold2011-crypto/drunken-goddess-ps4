@@ -1,0 +1,180 @@
+elf_bytes=8424032
+
+== dynamic ==
+
+Dynamic section at offset 0x637c00 contains 27 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [libkernel.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libScePad.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libSceAudioOut.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libSceUserService.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libSceGnmDriver.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libSceVideoOut.so]
+ 0x000000006ffffffb (FLAGS_1)            Flags: PIE
+ 0x0000000000000015 (DEBUG)              0x0
+ 0x0000000000000007 (RELA)               0x4b9a20
+ 0x0000000000000008 (RELASZ)             221616 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000006ffffff9 (RELACOUNT)          9234
+ 0x0000000000000017 (JMPREL)             0x4efbd0
+ 0x0000000000000002 (PLTRELSZ)           3456 (bytes)
+ 0x0000000000000003 (PLTGOT)             0x638000
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000006 (SYMTAB)             0x4b5af0
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000005 (STRTAB)             0x4b81a4
+ 0x000000000000000a (STRSZ)              6268 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x4b7530
+ 0x0000000000000004 (HASH)               0x4b78dc
+ 0x0000000000000019 (INIT_ARRAY)         0x633bf8
+ 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)
+ 0x000000000000000c (INIT)               0xb96a4
+ 0x000000000000000d (FINI)               0xb96a4
+ 0x0000000000000000 (NULL)               0x0
+
+== undefined symbols ==
+__error
+__tls_get_addr
+_exit
+_fcntl
+_fstatfs
+_ioctl
+_open
+_read
+_readv
+_write
+_writev
+chdir
+clock_gettime
+close
+fchmod
+fstat
+fsync
+ftruncate
+getdents
+lseek
+lstat
+madvise
+mkdir
+mmap
+munmap
+nanosleep
+poll
+pthread_cond_broadcast
+pthread_cond_destroy
+pthread_cond_signal
+pthread_cond_timedwait
+pthread_cond_wait
+pthread_create
+pthread_detach
+pthread_equal
+pthread_getspecific
+pthread_join
+pthread_key_create
+pthread_mutex_destroy
+pthread_mutex_init
+pthread_mutex_lock
+pthread_mutex_trylock
+pthread_mutex_unlock
+pthread_mutexattr_destroy
+pthread_mutexattr_init
+pthread_mutexattr_settype
+pthread_once
+pthread_rwlock_rdlock
+pthread_rwlock_unlock
+pthread_rwlock_wrlock
+pthread_self
+pthread_setspecific
+raise
+read
+rename
+rmdir
+sceAudioOutClose
+sceAudioOutInit
+sceAudioOutOpen
+sceAudioOutOutput
+sceAudioOutSetVolume
+sceGnmDrawIndex
+sceGnmDrawIndexIndirect
+sceGnmDrawIndexIndirectCountMulti
+sceGnmDrawIndexIndirectMulti
+sceGnmDrawIndexOffset
+sceGnmDrawIndirect
+sceGnmDrawIndirectMulti
+sceGnmDrawInitDefaultHardwareState350
+sceGnmFlushGarlic
+sceGnmInsertWaitFlipDone
+sceGnmSetEmbeddedPsShader
+sceGnmSetEmbeddedVsShader
+sceGnmSubmitAndFlipCommandBuffers
+sceGnmSubmitDone
+sceKernelAllocateDirectMemory
+sceKernelClose
+sceKernelCreateEqueue
+sceKernelDebugOutText
+sceKernelDeleteEqueue
+sceKernelFstat
+sceKernelGetDirectMemorySize
+sceKernelGetModuleInfo
+sceKernelGetModuleList
+sceKernelGetProcessTime
+sceKernelIsNeoMode
+sceKernelMapDirectMemory
+sceKernelMkdir
+sceKernelMunmap
+sceKernelNanosleep
+sceKernelOpen
+sceKernelPread
+sceKernelReleaseDirectMemory
+sceKernelStat
+sceKernelUsleep
+sceKernelWaitEqueue
+scePadClose
+scePadGetControllerInformation
+scePadInit
+scePadOpen
+scePadRead
+scePadReadState
+scePthreadAttrDestroy
+scePthreadAttrInit
+scePthreadAttrSetstacksize
+scePthreadCondBroadcast
+scePthreadCondDestroy
+scePthreadCondInit
+scePthreadCondSignal
+scePthreadCondTimedwait
+scePthreadCondWait
+scePthreadCreate
+scePthreadDetach
+scePthreadJoin
+scePthreadMutexDestroy
+scePthreadMutexInit
+scePthreadMutexLock
+scePthreadMutexTrylock
+scePthreadMutexUnlock
+scePthreadRename
+scePthreadSelf
+sceUserServiceGetForegroundUser
+sceUserServiceGetInitialUser
+sceUserServiceInitialize
+sceUserServiceTerminate
+sceVideoOutAddFlipEvent
+sceVideoOutClose
+sceVideoOutGetBufferLabelAddress
+sceVideoOutGetFlipStatus
+sceVideoOutGetResolutionStatus
+sceVideoOutIsFlipPending
+sceVideoOutOpen
+sceVideoOutRegisterBuffers
+sceVideoOutSetBufferAttribute
+sceVideoOutSetFlipRate
+sceVideoOutSubmitFlip
+sceVideoOutUnregisterBuffers
+sched_yield
+sigaction
+sigprocmask
+stat
+sysconf
+truncate
+unlink
+write

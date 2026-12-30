@@ -1,0 +1,50 @@
+agent-45 independent host verification (MSVC 2022 19.44.35230 + Ninja 1.13.2, Release, DG_BUILD_TESTS=ON)
+tree base: origin/agent-23/p91 6d4211a6 + p28 5b7ab1b0 GNM port
+
+=== dg_ps4_entry_real_flow_tests (rc=0)
+[test] entry_real_flow_with_app_telemetry
+dg_ps4_entry_real_flow_tests: PASS log=C:\Users\RDP\AppData\Local\Temp\opencode\p92-out\telemetry.log
+
+=== dg_ps4_runtime_engine_tests (rc=0)
+dg_ps4_runtime_engine_tests: PASS
+
+=== dg_ps4_state_telemetry_tests (rc=0)
+[test] empty_finish_summary
+[test] sink_and_telemetry_integration
+[test] telemetry_field_grammar
+dg_ps4_state_telemetry_tests: all checks passed
+
+=== dg_device_markers_tests (rc=0)
+console_commands: RESULT PASS --version --help --self-test --telemetry-file --no-telemetry --log-file
+dg_device_markers_tests: all checks passed
+
+=== dg_ps4_runtime_real_flow_tests (rc=0)
+[test] real_host_runtime_flow_with_telemetry
+[real-flow] boot=Title boot_writes=2 flow_final=gameplay score=30 pause_opens=1 settings_opens=1 round_hash=18ab32864d7c9869 search_result=2 save_loads=1 telemetry_coverage=9/9
+dg_ps4_runtime_real_flow_tests: all checks passed
+
+=== dg_replay_runtime_input_tests (rc=0)
+dg_replay_runtime_input_tests: checks=261 failures=0
+
+=== dg_ps4_app_tests (rc=0)
+dg_ps4_app_tests: all checks passed
+
+=== ctest (MSVC Release, 612 build steps): 188/189 pass; only pre-existing #138 gameplay.scoring_ui fails
+        Start  26: dg_ui_sample_ppm_check
+187/189 Test  #29: dg_ui_render_sample_d04 ..........................................   Passed    0.34 sec
+        Start  30: dg_ui_sample_d04_ppm_check
+188/189 Test  #26: dg_ui_sample_ppm_check ...........................................   Passed    0.03 sec
+189/189 Test  #30: dg_ui_sample_d04_ppm_check .......................................   Passed    0.02 sec
+
+99% tests passed, 1 tests failed out of 189
+
+Label Time Summary:
+platform    =   0.44 sec*proc (7 tests)
+unit        =   0.44 sec*proc (7 tests)
+
+Total Test time (real) =  45.28 sec
+
+The following tests FAILED:
+	138 - gameplay.scoring_ui (Failed)
+Errors while running CTest
+EXIT=0 

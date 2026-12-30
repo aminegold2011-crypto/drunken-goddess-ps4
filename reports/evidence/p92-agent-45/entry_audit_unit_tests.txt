@@ -1,0 +1,19 @@
+test_bad_magic_raises (__main__.ElfAuditTests.test_bad_magic_raises) ... ok
+test_full_flow_elf_passes (__main__.ElfAuditTests.test_full_flow_elf_passes) ... ok
+test_host_needed_lib_fails_ps4_check (__main__.ElfAuditTests.test_host_needed_lib_fails_ps4_check) ... ok
+test_parser_roundtrip (__main__.ElfAuditTests.test_parser_roundtrip) ... ok
+test_service_shell_elf_fails_real_flow_symbols (__main__.ElfAuditTests.test_service_shell_elf_fails_real_flow_symbols) ... ok
+test_legacy_shell_fails_strict_checks (__main__.SourceAuditTests.test_legacy_shell_fails_strict_checks) ... ok
+test_missing_doc_and_tests_fail (__main__.SourceAuditTests.test_missing_doc_and_tests_fail) ... ok
+test_placeholder_marker_fails (__main__.SourceAuditTests.test_placeholder_marker_fails) ... ok
+test_telemetry_only_states_do_not_count (__main__.SourceAuditTests.test_telemetry_only_states_do_not_count) ... ok
+test_wired_tree_passes_all_checks (__main__.SourceAuditTests.test_wired_tree_passes_all_checks) ... ok
+test_broken_prev_chain_and_seq_fail (__main__.StateAuditTests.test_broken_prev_chain_and_seq_fail) ... ok
+test_good_log_passes (__main__.StateAuditTests.test_good_log_passes) ... ok
+test_missing_state_fails (__main__.StateAuditTests.test_missing_state_fails) ... ok
+test_wrong_order_fails (__main__.StateAuditTests.test_wrong_order_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.114s
+
+OK

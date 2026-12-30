@@ -40,6 +40,7 @@ RUNTIME_BUILDER_REL = Path("scripts/ps4/ci/build-ps4-runtime.sh")
 CROSS_BUILDER_REL = Path("scripts/ps4/ci/build-ps4-cross-compile.sh")
 CROSS_AUDIT_REL = Path("scripts/ps4/ci/ps4_cross_compile_audit.py")
 GNM_BUILDER_REL = Path("scripts/ps4/ci/build-ps4-gnm.sh")
+GNM_PREPARE_REL = Path("scripts/ps4/ci/gnm_prepare.sh")
 GLSLANG_INSTALLER_REL = Path("scripts/ps4/ci/install-glslang-ci.sh")
 PKGTOOL_COMPAT_REL = Path("scripts/ps4/ci/install-pkgtool-compat-ci.sh")
 ICON_SCRIPT_REL = Path("scripts/ps4/ci/make_ps4_icon.py")
@@ -162,6 +163,7 @@ def validate(root: Path) -> list[str]:
         CROSS_BUILDER_REL,
         CROSS_AUDIT_REL,
         GNM_BUILDER_REL,
+        GNM_PREPARE_REL,
         ICON_SCRIPT_REL,
         FULL_PACKAGE_BUILDER_REL,
         PACKAGE_FULL_SCRIPT_REL,
@@ -249,6 +251,22 @@ def validate(root: Path) -> list[str]:
             if needle not in gnm_text:
                 errors.append(f"{GNM_BUILDER_REL} does not reference {needle}")
 
+    # Task p21/p92: the real runtime/full-package builds default to GNM ON and
+    # share gnm_prepare.sh (PSBC build, .sb compile/validate, libopengnm.a).
+    gnm_prepare = root / GNM_PREPARE_REL
+    if gnm_prepare.is_file():
+        prepare_text = gnm_prepare.read_text(encoding="utf-8")
+        for needle in (
+            "scripts/ps4/opengnm/build_psbc.py",
+            "src/render/ps4/scripts/compile_shaders.py",
+            "scripts/ps4/opengnm/validate_sb.py",
+            "scripts/ps4/opengnm/build_opengnm_ps4.py",
+            "--require-psbc",
+            "/app0/assets/shaders",
+        ):
+            if needle not in prepare_text:
+                errors.append(f"{GNM_PREPARE_REL} does not reference {needle}")
+
     # Jobs and steps.
     jobs = wf.get("jobs") or {}
     if not isinstance(jobs, dict) or not jobs:
@@ -333,9 +351,30 @@ def validate(root: Path) -> list[str]:
     runtime_script = root / RUNTIME_BUILDER_REL
     if runtime_script.is_file():
         runtime_text = runtime_script.read_text(encoding="utf-8")
-        for needle in ("scripts/ps4/build_pkg.py", "make_ps4_icon.py"):
+        for needle in (
+            "scripts/ps4/build_pkg.py",
+            "make_ps4_icon.py",
+            "gnm_prepare.sh",
+            "PS4_RENDER_PS4_GNM:-ON",
+            "DG_RENDER_PS4_GNM=$RENDER_GNM",
+            "/app0/assets/shaders",
+        ):
             if needle not in runtime_text:
                 errors.append(f"{RUNTIME_BUILDER_REL} does not reference {needle}")
+    runtime_job = jobs.get("ps4-runtime")
+    if isinstance(runtime_job, dict):
+        runtime_runs = [
+            str(step.get("run", ""))
+            for step in (runtime_job.get("steps") or [])
+            if isinstance(step, dict)
+        ]
+        if not any("build-ps4-runtime.sh" in run for run in runtime_runs):
+            errors.append("ps4-runtime job does not run build-ps4-runtime.sh")
+        if not any("scripts/ps4/ci/install-glslang-ci.sh" in run for run in runtime_runs):
+            errors.append("ps4-runtime job does not install glslang for DG_RENDER_PS4_GNM=ON")
+        for dep in ("python3-yaml", "python3-mako"):
+            if not any(dep in run for run in runtime_runs):
+                errors.append(f"ps4-runtime job does not install {dep} for opengnm-psbc Mesa codegen")
 
     # Task s09: the cross-compile job must drive the matrix script through the
     # PS4 toolchain file and audit every target's symbols/imports.
@@ -400,6 +439,13 @@ def validate(root: Path) -> list[str]:
             errors.append("ps4-full-package job does not run build-ps4-full-package.sh")
         if not any("PS4_PACKAGE_MODE" in (step.get("env") or {}) for step in full_steps):
             errors.append("ps4-full-package job does not expose PS4_PACKAGE_MODE (fixture default)")
+        if not any("scripts/ps4/ci/install-glslang-ci.sh" in run for run in full_runs):
+            errors.append("ps4-full-package job does not install glslang for DG_RENDER_PS4_GNM=ON")
+        for dep in ("python3-yaml", "python3-mako"):
+            if not any(dep in run for run in full_runs):
+                errors.append(
+                    f"ps4-full-package job does not install {dep} for opengnm-psbc Mesa codegen"
+                )
     full_builder = root / FULL_PACKAGE_BUILDER_REL
     if full_builder.is_file():
         full_text = full_builder.read_text(encoding="utf-8")
@@ -409,6 +455,9 @@ def validate(root: Path) -> list[str]:
             "build-info.txt",
             "SHA256SUMS.txt",
             "create-fself",
+            "gnm_prepare.sh",
+            "PS4_RENDER_PS4_GNM:-ON",
+            "--shader-dir",
         ):
             if needle not in full_text:
                 errors.append(f"{FULL_PACKAGE_BUILDER_REL} does not reference {needle}")
@@ -422,6 +471,7 @@ def validate(root: Path) -> list[str]:
             "validate_asset_manifest.py",
             "package-report.json",
             "pkg.gp4",
+            "--shader-dir",
         ):
             if needle not in package_text:
                 errors.append(f"{PACKAGE_FULL_SCRIPT_REL} does not reference {needle}")

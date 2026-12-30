@@ -3,6 +3,9 @@
 # into an unsigned fake PKG and verify every staging/extraction layer.
 #
 # Pipeline (task s14; see docs/ps4/packaging.md section 8):
+#   0. When building the app with DG_RENDER_PS4_GNM=ON (default): build
+#      opengnm-psbc, compile + validate the GNM .sb shaders and build
+#      OpenGNM's Orbis libopengnm.a (scripts/ps4/ci/gnm_prepare.sh).
 #   1. Obtain the app binary: prebuilt PS4_EBOOT, prebuilt PS4_ELF, or build
 #      the CMake target (default drunken_goddess) with the verified OpenOrbis
 #      v0.5.4 headers/libs/link.x and host LLVM clang/clang++/ld.lld.
@@ -34,7 +37,9 @@
 #   PS4_EBOOT                          optional prebuilt fSELF eboot.bin
 #   PS4_PACKAGE_DRY_RUN                1 = validate/plan only (no PKG/extract)
 #   PS4_CMAKE_TARGET                   CMake target to build (default drunken_goddess)
-#   PS4_RENDER_PS4_GNM                 DG_RENDER_PS4_GNM value (default OFF)
+#   PS4_RENDER_PS4_GNM                 DG_RENDER_PS4_GNM value (default ON)
+#   GLSLANG_VALIDATOR / GLSLANG_ROOT   glslang CLI or install prefix (GNM ON)
+#   PS4_PSBC_WORK / PS4_PSBC_DIST      optional persistent opengnm-psbc caches
 #   PS4_CLANG / PS4_CXX / PS4_LD / PS4_AR / PS4_RANLIB
 #                                      host LLVM tools (default clang-18/..., ld.lld-18/...)
 #   PS4_CMAKE_GENERATOR                optional CMake generator override
@@ -85,7 +90,7 @@ BUNDLE_DIR="${PS4_BUNDLE_DIR:-}"
 ELF_INPUT="${PS4_ELF:-}"
 EBOOT_INPUT="${PS4_EBOOT:-}"
 CMAKE_TARGET="${PS4_CMAKE_TARGET:-drunken_goddess}"
-RENDER_GNM="${PS4_RENDER_PS4_GNM:-OFF}"
+RENDER_GNM="${PS4_RENDER_PS4_GNM:-ON}"
 SPLIT_RELEASE="${PS4_SPLIT_RELEASE:-0}"
 SPLIT_CHUNK_BYTES="${PS4_SPLIT_CHUNK_BYTES:-1992294400}"
 SHADER_DIR="${PS4_SHADER_DIR:-}"
@@ -100,6 +105,10 @@ fi
 case "$MODE" in
     fixture | full) ;;
     *) die "PS4_PACKAGE_MODE must be 'fixture' or 'full' (got '$MODE')" ;;
+esac
+case "$RENDER_GNM" in
+    ON | OFF) ;;
+    *) die "PS4_RENDER_PS4_GNM must be 'ON' or 'OFF' (got '$RENDER_GNM')" ;;
 esac
 case "$DRY_RUN" in
     0 | 1) ;;
@@ -199,6 +208,9 @@ choose_tool() {
 PYTHON_BIN="$(choose_tool "${PYTHON:-}" python3 python)"
 pick_tool sha256sum >/dev/null || die "required host tool not found on PATH: sha256sum"
 pick_tool od >/dev/null || die "required host tool not found on PATH: od"
+
+# shellcheck source=gnm_prepare.sh
+source "$SCRIPT_DIR/gnm_prepare.sh"
 
 [[ -d "$TOOLCHAIN" ]] \
     || die "OpenOrbis toolchain not found at '$TOOLCHAIN'. Run scripts/ps4/ci/install-openorbis-ci.sh first or set OO_PS4_TOOLCHAIN/OPENORBIS_ROOT."
@@ -308,6 +320,16 @@ if [[ -n "$ELF_INPUT" ]]; then
     cp "$ELF_INPUT" "$APP_ELF"
     HAVE_ELF=1
 elif [[ "$NEED_BUILD" == 1 ]]; then
+    GNM_CMAKE_ARGS=()
+    if [[ "$RENDER_GNM" == ON ]]; then
+        log "GNM renderer enabled (DG_RENDER_PS4_GNM=ON): preparing opengnm-psbc, .sb shaders and libopengnm.a"
+        prepare_gnm_toolchain
+        if [[ -z "$SHADER_DIR" ]]; then
+            SHADER_DIR="$OUT_DIR/app0/assets/shaders"
+        fi
+    else
+        log "GNM renderer disabled (DG_RENDER_PS4_GNM=OFF): using nullptr GCM hook stub"
+    fi
     GEN_ARGS=()
     if [[ -n "${PS4_CMAKE_GENERATOR:-}" ]]; then
         GEN_ARGS=(-G "$PS4_CMAKE_GENERATOR")
@@ -334,6 +356,7 @@ elif [[ "$NEED_BUILD" == 1 ]]; then
         "-DCMAKE_BUILD_TYPE=Release" \
         "-DDG_BUILD_TESTS=OFF" \
         "-DDG_RENDER_PS4_GNM=$RENDER_GNM" \
+        "${GNM_CMAKE_ARGS[@]}" \
         "-DPS4_CLANG=$(native "$CLANG_BIN")" \
         "-DPS4_CLANGXX=$(native "$CXX_BIN")" \
         "-DPS4_LD=$(native "$LD_BIN")" \
@@ -593,6 +616,22 @@ log "writing reproduce.sh"
     printf 'cmake_generator=%s\n' "$GENERATOR_LABEL"
     printf 'cmake_target=%s\n' "$CMAKE_TARGET"
     printf 'render_ps4_gnm=%s\n' "$RENDER_GNM"
+    if [[ "$RENDER_GNM" == ON ]]; then
+        printf 'gnm_backend=%s\n' "opengnm"
+        printf 'psbc_bytes=%s\n' "$(size_of "$GNM_PSBC_BIN")"
+        printf 'psbc_sha256=%s\n' "$(sha256_of "$GNM_PSBC_BIN")"
+        printf 'libopengnm_bytes=%s\n' "$(size_of "$GNM_LIBOPENGNM")"
+        printf 'libopengnm_sha256=%s\n' "$(sha256_of "$GNM_LIBOPENGNM")"
+        printf 'shader_manifest_sha256=%s\n' "$(sha256_of "$OUT_DIR/shader-manifest.json")"
+        if [[ -n "$SHADER_DIR" && -d "$SHADER_DIR" ]]; then
+            printf 'shader_sb_count=%s\n' "$(find "$SHADER_DIR" -maxdepth 1 -name '*.sb' -type f | wc -l | tr -d ' \r\n')"
+        else
+            printf 'shader_sb_count=%s\n' "0"
+        fi
+        printf 'shaders_console_path=/app0/assets/shaders\n'
+    else
+        printf 'gnm_backend=%s\n' "nullptr-hook"
+    fi
     printf 'package_mode=%s\n' "$MODE"
     printf 'package_dry_run=%s\n' "$DRY_RUN"
     printf 'content_id=%s\n' "$CONTENT_ID"

@@ -1,0 +1,10 @@
+2026-12-30T18:34:40Z [INFO ] telemetry: STATE seq=1 name=boot prev=none trigger=boot_flow detail=start frame=0 elapsed_ms=1 dwell_ms=0 visits=1 coverage=1/9
+2026-12-30T18:34:40Z [INFO ] telemetry: STATE seq=2 name=title prev=boot trigger=boot_title_reached detail=WB_Title frame=0 elapsed_ms=2 dwell_ms=1 visits=1 coverage=2/9
+2026-12-30T18:34:40Z [INFO ] telemetry: STATE seq=3 name=menu prev=title trigger=title_new_game detail=title frame=1 elapsed_ms=3 dwell_ms=1 visits=1 coverage=3/9
+2026-12-30T18:34:40Z [INFO ] telemetry: STATE seq=4 name=bar prev=menu trigger=launch_gameplay detail=main_game frame=2 elapsed_ms=4 dwell_ms=1 visits=1 coverage=4/9
+2026-12-30T18:34:40Z [INFO ] telemetry: STATE seq=5 name=search prev=bar trigger=open_search detail=search_mode frame=3 elapsed_ms=5 dwell_ms=1 visits=1 coverage=5/9
+2026-12-30T18:34:40Z [INFO ] telemetry: STATE seq=6 name=result prev=search trigger=search_result_win detail=win frame=4 elapsed_ms=6 dwell_ms=1 visits=1 coverage=6/9
+2026-12-30T18:34:40Z [INFO ] telemetry: STATE seq=7 name=pause prev=result trigger=pause_game detail=game_menu frame=5 elapsed_ms=7 dwell_ms=1 visits=1 coverage=7/9
+2026-12-30T18:34:40Z [INFO ] telemetry: STATE seq=8 name=settings prev=pause trigger=open_settings detail=settings_basic frame=6 elapsed_ms=8 dwell_ms=1 visits=1 coverage=8/9
+2026-12-30T18:34:40Z [INFO ] telemetry: STATE seq=9 name=save_load prev=settings trigger=open_save_load detail=profile_roundtrip frame=7 elapsed_ms=9 dwell_ms=1 visits=1 coverage=9/9
+2026-12-30T18:34:40Z [INFO ] telemetry: STATE_SUMMARY transitions=9 coverage=9/9 missing=none current=save_load frame=8 elapsed_ms=10 visits=boot:1,title:1,menu:1,bar:1,search:1,result:1,pause:1,settings:1,save_load:1
