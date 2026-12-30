@@ -45,6 +45,15 @@ struct WidgetNode {
     // by expansion to pick the matching inner TextBlock.
     std::string promoted_text_property;
 
+    // Recovered BCS_ButtonGuideGlyph properties (EBCS_ButtonGuideAction /
+    // EBCS_ButtonGuideDeviceFamily). Absent Action uses the native enum default
+    // Menu (0). DesignPreviewFamily is editor preview metadata and is not read
+    // by the recovered RefreshGlyph / GetCurrentDeviceFamily code path.
+    bool has_button_guide_action = false;
+    int button_guide_action = 0;  // EBCS_ButtonGuideAction, default Menu
+    bool has_button_guide_preview_family = false;
+    int button_guide_preview_family = 0;  // EBCS_ButtonGuideDeviceFamily
+
     // Brushes (Image brush, Border background, Button style states, ProgressBar).
     Brush brush;
     Brush brush_hovered;

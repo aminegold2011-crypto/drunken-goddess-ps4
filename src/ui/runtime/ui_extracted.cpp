@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cmath>
 
+#include "ui/runtime/ui_button_guide.h"
 #include "ui/runtime/ui_parse.h"
 
 namespace dg::ui {
@@ -117,6 +118,39 @@ void apply_extracted_properties(WidgetNode& node, const JsonValue& props,
     if (detail::parse_color_field(props, "TextNavigatedColor", &c, &has) && has) {
         node.has_text_nav_color = true;
         node.text_nav_color = c;
+    }
+
+    // BCS_ButtonGuideGlyph.Action (and the same promoted property on
+    // BCS_OperateGuideItem_C instances, whose native SetAction forwards the
+    // byte to the embedded glyph at 0x144e4bdd0 -> 0x144e4a3c0). Unknown Action
+    // values on unrelated user widgets are ignored.
+    const bool guide_glyph_class = is_button_guide_glyph_class(node.class_name);
+    if (guide_glyph_class || ends_with(node.class_name, "_C")) {
+        if (const JsonValue* action = props.find("Action"); action && action->is_string()) {
+            ButtonGuideAction parsed;
+            if (parse_button_guide_action(action->string_value, &parsed)) {
+                node.has_button_guide_action = true;
+                node.button_guide_action = static_cast<int>(parsed);
+            } else if (guide_glyph_class && warnings != nullptr) {
+                warnings->push_back("unknown EBCS_ButtonGuideAction '" +
+                                    action->string_value + "' at " + node.path);
+            }
+        }
+    }
+    if (guide_glyph_class) {
+        // Preserved from reflection (BCS_ButtonGuideGlyph.DesignPreviewFamily);
+        // not consulted by recovered runtime RefreshGlyph.
+        if (const JsonValue* preview = props.find("DesignPreviewFamily");
+            preview && preview->is_string()) {
+            ButtonGuideDeviceFamily parsed;
+            if (parse_button_guide_device_family(preview->string_value, &parsed)) {
+                node.has_button_guide_preview_family = true;
+                node.button_guide_preview_family = static_cast<int>(parsed);
+            } else if (warnings != nullptr) {
+                warnings->push_back("unknown EBCS_ButtonGuideDeviceFamily '" +
+                                    preview->string_value + "' at " + node.path);
+            }
+        }
     }
 
     if (text_like) {
@@ -712,6 +746,13 @@ void expand_embedded_widgets(WidgetCatalog& catalog, ScreenModel& model,
         merged.name = outer.name;
         merged.class_name = outer.class_name;
         merged.expanded_from = base;
+        if (outer.has_button_guide_action) {
+            // Preserve the instance's EBCS_ButtonGuideAction on the merged
+            // root so native BCS_OperateGuideItem::SetAction forwarding can
+            // reach its embedded BCS_ButtonGuideGlyph.
+            merged.has_button_guide_action = true;
+            merged.button_guide_action = outer.button_guide_action;
+        }
         merged.depth = outer.depth;
         merged.parent = outer.parent;
         merged.slot = outer.slot;
@@ -831,7 +872,18 @@ void expand_embedded_widgets(WidgetCatalog& catalog, ScreenModel& model,
             if (first_button < 0 && n.kind == WidgetKind::Button) {
                 first_button = idx;
             }
-            if (n.kind == WidgetKind::TextBlock) {
+            if (outer.has_button_guide_action &&
+                is_button_guide_glyph_class(n.class_name)) {
+                // Native BCS_OperateGuideItem::SetAction (0x144e4bdd0) forwards
+                // the instance Action to its embedded BCS_ButtonGuideGlyph.
+                n.has_button_guide_action = true;
+                n.button_guide_action = outer.button_guide_action;
+            }
+            // Promoted FText parameters (In Text, LabelText, ...) belong to
+            // the embedded widget's normal TextBlock (e.g.
+            // WB_Common_OperateGuideItem -> TextBlock_54), never to the glyph.
+            if (n.kind == WidgetKind::TextBlock &&
+                !is_button_guide_glyph_class(n.class_name)) {
                 if (first_text < 0) {
                     first_text = idx;
                 }
@@ -857,7 +909,8 @@ void expand_embedded_widgets(WidgetCatalog& catalog, ScreenModel& model,
             if (!stem.empty()) {
                 for (int idx : candidates) {
                     const WidgetNode& n = model.nodes[static_cast<std::size_t>(idx)];
-                    if (n.kind != WidgetKind::TextBlock) {
+                    if (n.kind != WidgetKind::TextBlock ||
+                        is_button_guide_glyph_class(n.class_name)) {
                         continue;
                     }
                     if (lower_ascii(n.name).find(stem) != std::string::npos) {
@@ -1002,8 +1055,21 @@ bool instantiate_extracted_widget(WidgetCatalog& catalog, const std::string& ass
             model.warnings.push_back("unexpanded embedded widget class '" + node.class_name +
                                      "' at '" + node.path + "'");
         }
-        node.resolved_text = resolve_ftext_text(node.text, &catalog.localization(),
-                                                options.language);
+        if (is_button_guide_glyph_class(node.class_name)) {
+            // Recovered RefreshGlyph (0x144e4a0f0): the raw UMG placeholder
+            // FText is replaced at runtime by the BCS_ButtonGuideLibrary glyph
+            // string. Host has no live gamepad device, so the native default
+            // device family is Keyboard (0); a missing Action uses the enum
+            // default Menu (0). Keep node.text untouched so existing renderer
+            // placeholder-skip behavior for the empty Back glyph is preserved.
+            const int action =
+                node.has_button_guide_action ? node.button_guide_action : 0;
+            node.resolved_text = default_button_guide_table().lookup(
+                action, static_cast<int>(ButtonGuideDeviceFamily::Keyboard));
+        } else {
+            node.resolved_text = resolve_ftext_text(node.text, &catalog.localization(),
+                                                    options.language);
+        }
     }
 
     *out = std::move(model);

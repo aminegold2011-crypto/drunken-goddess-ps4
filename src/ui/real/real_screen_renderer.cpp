@@ -475,7 +475,13 @@ private:
         // TextBlockDefaultValue, namespace UMG) is not authored widget text:
         // custom TextBlock-derived classes (BCS_ButtonGuideGlyph, dynamic
         // labels, ...) receive their real text from game code at runtime.
-        if (node.text.key == "TextBlockDefaultValue") {
+        // A non-empty resolved_text is such a recovered native assignment
+        // (e.g. BCS_ButtonGuideGlyph resolved from BCS_ButtonGuideLibrary) and
+        // must draw through its real font; only the unresolved placeholder is
+        // skipped. Empty Back glyphs still hit this branch and keep their
+        // default_texts_skipped accounting.
+        if (node.text.key == "TextBlockDefaultValue" &&
+            node.resolved_text.empty()) {
             ++stats_->default_texts_skipped;
             return;
         }

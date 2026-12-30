@@ -39,9 +39,10 @@ struct RealRenderStats {
     uint32_t glyph_quads = 0;           // emitted font atlas glyph quads
     uint32_t shadow_glyph_quads = 0;    // emitted shadow glyph quads
     uint32_t text_blocks = 0;
-    // UMG class-default placeholder texts (key `TextBlockDefaultValue`,
-    // namespace UMG, source "Text Block") are never authored content and are
-    // skipped instead of drawn.
+    // Unresolved UMG class-default placeholder texts (key
+    // `TextBlockDefaultValue`, namespace UMG, source "Text Block") are not
+    // authored content and are skipped instead of drawn. A node with that key
+    // and a non-empty resolved native text (BCS_ButtonGuideGlyph) is drawn.
     uint32_t default_texts_skipped = 0;
     uint32_t focus_outlines = 0;
     uint32_t placeholder_quads = 0;     // always 0 (kept for legacy comparison)

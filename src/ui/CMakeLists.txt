@@ -60,6 +60,7 @@ set(DG_UI_SOURCES
     runtime/ui_parse.cpp
     runtime/ui_model.cpp
     runtime/ui_catalog.cpp
+    runtime/ui_button_guide.cpp
     runtime/ui_extracted.cpp
     runtime/ui_layout_engine.cpp
     runtime/ui_screen_runtime.cpp

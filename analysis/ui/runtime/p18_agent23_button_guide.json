@@ -1,0 +1,771 @@
+{
+  "schema": "dg.ui.p18_agent23_button_guide.v1",
+  "task": "p18",
+  "helper": "agent-23",
+  "slice": "BCS_ButtonGuideGlyph / BCS_ButtonGuideLibrary default Glyphs recovery",
+  "source": "original shipping Windows UE 5.8 executable + extracted cooked widget layouts + PromptFont atlas manifest",
+  "exe_evidence": {
+    "binary": "PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "image_base": "0x140000000",
+    "functions": {
+      "BCS_ButtonGuideGlyph::RefreshGlyph": "0x144e4a0f0",
+      "BCS_ButtonGuideGlyph::SetAction": "0x144e4a3c0",
+      "BCS_ButtonGuideLibrary::GetButtonGuideText": "0x144e4a480",
+      "BCS_ButtonGuideLibrary::GetButtonGuideTextForFamily": "0x144e4a550",
+      "BCS_ButtonGuideLibrary::GetCurrentDeviceFamily": "0x144e4a5e0",
+      "BCS_ButtonGuideLibrary::MakeMoveKeysGlyph": "0x144e4a760",
+      "helper_lookup_glyph_0x144e4b7c0": "0x144e4b7c0",
+      "helper_find_action_row_0x144e4b750": "0x144e4b750",
+      "BCS_DeveloperSettings_ButtonGuide::Ctor": "0x144e4acd0",
+      "BCS_OperateGuideItem::SetAction": "0x144e4bdd0"
+    },
+    "rdata_strings": {
+      "BCS_DeveloperSettings_ButtonGuide (UTF-16)": "0x1478baec0",
+      "Glyphs_Key (ASCII)": "0x1478b3f38",
+      "GlyphFont (ASCII)": "0x1478b3f20",
+      "ButtonGuideText (ASCII)": "0x14784f7f3",
+      "BCS_ButtonGuideAction::Menu (ASCII)": "0x14783e081",
+      "BCS_ButtonGuideAction::Confirm (ASCII)": "0x14783e0a1",
+      "BCS_ButtonGuideAction::Select (ASCII)": "0x14783e101",
+      "BCS_ButtonGuideAction::Interact (ASCII)": "0x14783e121",
+      "BCS_ButtonGuideAction::Move (ASCII)": "0x14783e149",
+      "BCS_ButtonGuideAction::Back (ASCII)": "0x14783e169",
+      "BCS_ButtonGuideDeviceFamily::Keyboard (ASCII)": "0x14783e3d1",
+      "BCS_ButtonGuideDeviceFamily::Xbox (ASCII)": "0x14783e3f9",
+      "BCS_ButtonGuideDeviceFamily::PlayStation (ASCII)": "0x14783e421",
+      "BCS_ButtonGuideDeviceFamily::Switch (ASCII)": "0x14783e491"
+    }
+  },
+  "enums": {
+    "EBCS_ButtonGuideAction": {
+      "Menu": 0,
+      "Confirm": 1,
+      "Select": 2,
+      "Interact": 3,
+      "Move": 4,
+      "Back": 5
+    },
+    "EBCS_ButtonGuideDeviceFamily": {
+      "Keyboard": 0,
+      "Xbox": 1,
+      "PlayStation": 2,
+      "Switch": 3
+    }
+  },
+  "default_glyphs": {
+    "Menu": {
+      "Keyboard": {
+        "utf8": "␯",
+        "codepoints": [
+          "U+242F"
+        ]
+      },
+      "Xbox": {
+        "utf8": "⇻",
+        "codepoints": [
+          "U+21FB"
+        ]
+      },
+      "PlayStation": {
+        "utf8": "⇨",
+        "codepoints": [
+          "U+21E8"
+        ]
+      },
+      "Switch": {
+        "utf8": "⇾",
+        "codepoints": [
+          "U+21FE"
+        ]
+      }
+    },
+    "Confirm": {
+      "Keyboard": {
+        "utf8": "␮",
+        "codepoints": [
+          "U+242E"
+        ]
+      },
+      "Xbox": {
+        "utf8": "⇓",
+        "codepoints": [
+          "U+21D3"
+        ]
+      },
+      "PlayStation": {
+        "utf8": "⇣",
+        "codepoints": [
+          "U+21E3"
+        ]
+      },
+      "Switch": {
+        "utf8": "⇒",
+        "codepoints": [
+          "U+21D2"
+        ]
+      }
+    },
+    "Select": {
+      "Keyboard": {
+        "utf8": "␤",
+        "codepoints": [
+          "U+2424"
+        ]
+      },
+      "Xbox": {
+        "utf8": "⇎",
+        "codepoints": [
+          "U+21CE"
+        ]
+      },
+      "PlayStation": {
+        "utf8": "⇎",
+        "codepoints": [
+          "U+21CE"
+        ]
+      },
+      "Switch": {
+        "utf8": "⇎",
+        "codepoints": [
+          "U+21CE"
+        ]
+      }
+    },
+    "Interact": {
+      "Keyboard": {
+        "utf8": "Ｅ",
+        "codepoints": [
+          "U+FF25"
+        ]
+      },
+      "Xbox": {
+        "utf8": "⇓",
+        "codepoints": [
+          "U+21D3"
+        ]
+      },
+      "PlayStation": {
+        "utf8": "⇣",
+        "codepoints": [
+          "U+21E3"
+        ]
+      },
+      "Switch": {
+        "utf8": "⇒",
+        "codepoints": [
+          "U+21D2"
+        ]
+      }
+    },
+    "Move": {
+      "Keyboard": {
+        "utf8": "ＷＡＳＤ",
+        "codepoints": [
+          "U+FF37",
+          "U+FF21",
+          "U+FF33",
+          "U+FF24"
+        ]
+      },
+      "Xbox": {
+        "utf8": "⇱",
+        "codepoints": [
+          "U+21F1"
+        ]
+      },
+      "PlayStation": {
+        "utf8": "⇱",
+        "codepoints": [
+          "U+21F1"
+        ]
+      },
+      "Switch": {
+        "utf8": "⇱",
+        "codepoints": [
+          "U+21F1"
+        ]
+      }
+    },
+    "Back": {
+      "Keyboard": {
+        "utf8": "",
+        "codepoints": []
+      },
+      "Xbox": {
+        "utf8": "",
+        "codepoints": []
+      },
+      "PlayStation": {
+        "utf8": "",
+        "codepoints": []
+      },
+      "Switch": {
+        "utf8": "",
+        "codepoints": []
+      }
+    }
+  },
+  "lookup_semantics": {
+    "map": "settings +0x58; 0x50-byte entry stride; key byte +0; Keyboard +0x00, Xbox +0x10, PlayStation +0x20, Switch +0x30",
+    "action_out_of_range": "missing TMap row -> empty FString (0x144e4b750)",
+    "family_out_of_range": "family 0/1/2/3 -> +0/+0x10/+0x20/+0x30; any other value -> +0 Keyboard",
+    "empty_family_value": "cmp dword [selected+8], 1; cmovle -> Keyboard value (empty selected FString falls back to Keyboard)",
+    "empty_keyboard_value": "if the Keyboard fallback is empty, result is empty",
+    "back_action": "all four families empty in the shipped CDO; RefreshGlyph collapses the widget on empty FText",
+    "host_device_family": "GetCurrentDeviceFamily 0x144e4a5e0 maps device ids 0..8 via jump table to [0,0,1,1,1,2,1,1,1]; CDO/template/no local player -> Keyboard (0). Device id 5 -> PlayStation (2).",
+    "move_keys": "Action=4 with Keyboard family calls MakeMoveKeysGlyph (0x144e4a760): gamepad/key preset keys -> fullwidth uppercase A-Z (char - 0x120) / U+FF0C comma; default WASD preset yields U+FF37 U+FF21 U+FF33 U+FF24"
+  },
+  "promptfont": {
+    "wrapper": "promptfont_Font",
+    "face": "promptfont",
+    "single_q4_tiers": [
+      112,
+      120
+    ],
+    "atlas_glyph_counts": {
+      "112": 1339,
+      "120": 1339
+    },
+    "source_payload": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/promptfont/promptfont.ttf",
+    "source_sha256": "a5fe3498acda95c12694ddb5c1b6eccd56a73826977bdda85756b24c7cf0eeb3",
+    "source_bytes": 255828,
+    "required_codepoints": [
+      "U+21CE",
+      "U+21D2",
+      "U+21D3",
+      "U+21E3",
+      "U+21E8",
+      "U+21F1",
+      "U+21FB",
+      "U+21FE",
+      "U+2424",
+      "U+242E",
+      "U+242F",
+      "U+FF21",
+      "U+FF24",
+      "U+FF25",
+      "U+FF33",
+      "U+FF37"
+    ],
+    "required_count": 16,
+    "coverage": {
+      "U+21CE": {
+        "char": "⇎",
+        "present_in_sizes": {
+          "112": true,
+          "120": true
+        }
+      },
+      "U+21D2": {
+        "char": "⇒",
+        "present_in_sizes": {
+          "112": true,
+          "120": true
+        }
+      },
+      "U+21D3": {
+        "char": "⇓",
+        "present_in_sizes": {
+          "112": true,
+          "120": true
+        }
+      },
+      "U+21E3": {
+        "char": "⇣",
+        "present_in_sizes": {
+          "112": true,
+          "120": true
+        }
+      },
+      "U+21E8": {
+        "char": "⇨",
+        "present_in_sizes": {
+          "112": true,
+          "120": true
+        }
+      },
+      "U+21F1": {
+        "char": "⇱",
+        "present_in_sizes": {
+          "112": true,
+          "120": true
+        }
+      },
+      "U+21FB": {
+        "char": "⇻",
+        "present_in_sizes": {
+          "112": true,
+          "120": true
+        }
+      },
+      "U+21FE": {
+        "char": "⇾",
+        "present_in_sizes": {
+          "112": true,
+          "120": true
+        }
+      },
+      "U+2424": {
+        "char": "␤",
+        "present_in_sizes": {
+          "112": true,
+          "120": true
+        }
+      },
+      "U+242E": {
+        "char": "␮",
+        "present_in_sizes": {
+          "112": true,
+          "120": true
+        }
+      },
+      "U+242F": {
+        "char": "␯",
+        "present_in_sizes": {
+          "112": true,
+          "120": true
+        }
+      },
+      "U+FF21": {
+        "char": "Ａ",
+        "present_in_sizes": {
+          "112": true,
+          "120": true
+        }
+      },
+      "U+FF24": {
+        "char": "Ｄ",
+        "present_in_sizes": {
+          "112": true,
+          "120": true
+        }
+      },
+      "U+FF25": {
+        "char": "Ｅ",
+        "present_in_sizes": {
+          "112": true,
+          "120": true
+        }
+      },
+      "U+FF33": {
+        "char": "Ｓ",
+        "present_in_sizes": {
+          "112": true,
+          "120": true
+        }
+      },
+      "U+FF37": {
+        "char": "Ｗ",
+        "present_in_sizes": {
+          "112": true,
+          "120": true
+        }
+      }
+    },
+    "all_covered": true
+  },
+  "widgets": [
+    {
+      "asset": "WB_Common_OperateGuideItem",
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/OperateGuide/WB_Common_OperateGuideItem.json",
+      "path": "HorizontalBox_22/GlyphText",
+      "class": "BCS_ButtonGuideGlyph",
+      "slot_class": "HorizontalBoxSlot",
+      "visibility": "ESlateVisibility::Visible",
+      "serialized_action": "EBCS_ButtonGuideAction::Select",
+      "action": "Select",
+      "action_value": 2,
+      "resolved_device_family": "Keyboard",
+      "resolved_utf8": "␤",
+      "resolved_codepoints": [
+        "U+2424"
+      ],
+      "font_name": "promptfont_Font",
+      "font_object_path": "/Game/Bacchus/Gameplay/Font/promptfont_Font.promptfont_Font",
+      "font_size": 30.0,
+      "color": {
+        "r": 0.402,
+        "g": 0.3763,
+        "b": 0.402,
+        "a": 1.0,
+        "hex": "AAA5AA"
+      },
+      "text_key": "TextBlockDefaultValue",
+      "text_namespace": "UMG",
+      "text_source_string": "Text Block"
+    },
+    {
+      "asset": "WB_Credits",
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Title/WB_Credits.json",
+      "path": "Root/PanelOverlay/Content/FooterOverlay/BackGuideGlyph",
+      "class": "BCS_ButtonGuideGlyph",
+      "slot_class": "OverlaySlot",
+      "visibility": "ESlateVisibility::HitTestInvisible",
+      "serialized_action": "EBCS_ButtonGuideAction::Back",
+      "action": "Back",
+      "action_value": 5,
+      "resolved_device_family": "Keyboard",
+      "resolved_utf8": "",
+      "resolved_codepoints": [],
+      "font_name": "promptfont_Font",
+      "font_object_path": "/Game/Bacchus/Gameplay/Font/promptfont_Font.promptfont_Font",
+      "font_size": 28.0,
+      "color": {
+        "r": 0.02,
+        "g": 0.02,
+        "b": 0.02,
+        "a": 1.0,
+        "hex": "262626"
+      },
+      "text_key": "TextBlockDefaultValue",
+      "text_namespace": "UMG",
+      "text_source_string": "Text Block"
+    },
+    {
+      "asset": "WB_DifficultySelect",
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Title/WB_DifficultySelect.json",
+      "path": "Root/PanelOverlay/Content/FooterOverlay/BackGuideGlyph",
+      "class": "BCS_ButtonGuideGlyph",
+      "slot_class": "OverlaySlot",
+      "visibility": "ESlateVisibility::Visible",
+      "serialized_action": "EBCS_ButtonGuideAction::Back",
+      "action": "Back",
+      "action_value": 5,
+      "resolved_device_family": "Keyboard",
+      "resolved_utf8": "",
+      "resolved_codepoints": [],
+      "font_name": "",
+      "font_object_path": "",
+      "font_size": null,
+      "color": null,
+      "text_key": "TextBlockDefaultValue",
+      "text_namespace": "UMG",
+      "text_source_string": "Text Block"
+    },
+    {
+      "asset": "WB_GameMenu",
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/GameMenu/WB_GameMenu.json",
+      "path": "Root/PanelOverlay/Content/BackGuideGlyph",
+      "class": "BCS_ButtonGuideGlyph",
+      "slot_class": "CanvasPanelSlot",
+      "visibility": "ESlateVisibility::HitTestInvisible",
+      "serialized_action": "EBCS_ButtonGuideAction::Back",
+      "action": "Back",
+      "action_value": 5,
+      "resolved_device_family": "Keyboard",
+      "resolved_utf8": "",
+      "resolved_codepoints": [],
+      "font_name": "promptfont_Font",
+      "font_object_path": "/Game/Bacchus/Gameplay/Font/promptfont_Font.promptfont_Font",
+      "font_size": 28.0,
+      "color": {
+        "r": 0.02,
+        "g": 0.02,
+        "b": 0.02,
+        "a": 1.0,
+        "hex": "262626"
+      },
+      "text_key": "TextBlockDefaultValue",
+      "text_namespace": "UMG",
+      "text_source_string": "Text Block"
+    },
+    {
+      "asset": "WB_GameMenu_OpenButton",
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/GameMenu/WB_GameMenu_OpenButton.json",
+      "path": "RootSize/OpenButton/ContentRow/KeyGlyph",
+      "class": "BCS_ButtonGuideGlyph",
+      "slot_class": "HorizontalBoxSlot",
+      "visibility": "ESlateVisibility::Visible",
+      "serialized_action": null,
+      "action": "Menu",
+      "action_value": 0,
+      "resolved_device_family": "Keyboard",
+      "resolved_utf8": "␯",
+      "resolved_codepoints": [
+        "U+242F"
+      ],
+      "font_name": "promptfont_Font",
+      "font_object_path": "/Game/Bacchus/Gameplay/Font/promptfont_Font.promptfont_Font",
+      "font_size": 28.0,
+      "color": null,
+      "text_key": "TextBlockDefaultValue",
+      "text_namespace": "UMG",
+      "text_source_string": "Text Block"
+    },
+    {
+      "asset": "WB_InteractInputButton",
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/SeachMode/WB_InteractInputButton.json",
+      "path": "CanvasPanel_24/Overlay_31/HorizontalBox_0/KeyGlyph",
+      "class": "BCS_ButtonGuideGlyph",
+      "slot_class": "HorizontalBoxSlot",
+      "visibility": "ESlateVisibility::Visible",
+      "serialized_action": "EBCS_ButtonGuideAction::Interact",
+      "action": "Interact",
+      "action_value": 3,
+      "resolved_device_family": "Keyboard",
+      "resolved_utf8": "Ｅ",
+      "resolved_codepoints": [
+        "U+FF25"
+      ],
+      "font_name": "promptfont_Font",
+      "font_object_path": "/Game/Bacchus/Gameplay/Font/promptfont_Font.promptfont_Font",
+      "font_size": 30.0,
+      "color": null,
+      "text_key": "TextBlockDefaultValue",
+      "text_namespace": "UMG",
+      "text_source_string": "Text Block"
+    },
+    {
+      "asset": "WB_MainGame_HandCheck",
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_HandCheck.json",
+      "path": "Root/BackGuideGlyph",
+      "class": "BCS_ButtonGuideGlyph",
+      "slot_class": "CanvasPanelSlot",
+      "visibility": "ESlateVisibility::HitTestInvisible",
+      "serialized_action": "EBCS_ButtonGuideAction::Back",
+      "action": "Back",
+      "action_value": 5,
+      "resolved_device_family": "Keyboard",
+      "resolved_utf8": "",
+      "resolved_codepoints": [],
+      "font_name": "promptfont_Font",
+      "font_object_path": "/Game/Bacchus/Gameplay/Font/promptfont_Font.promptfont_Font",
+      "font_size": 28.0,
+      "color": {
+        "r": 0.02,
+        "g": 0.02,
+        "b": 0.02,
+        "a": 1.0,
+        "hex": "262626"
+      },
+      "text_key": "TextBlockDefaultValue",
+      "text_namespace": "UMG",
+      "text_source_string": "Text Block"
+    },
+    {
+      "asset": "WB_MainGame_StatusCheck",
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_StatusCheck.json",
+      "path": "Root/BackGuideGlyph",
+      "class": "BCS_ButtonGuideGlyph",
+      "slot_class": "CanvasPanelSlot",
+      "visibility": "ESlateVisibility::HitTestInvisible",
+      "serialized_action": "EBCS_ButtonGuideAction::Back",
+      "action": "Back",
+      "action_value": 5,
+      "resolved_device_family": "Keyboard",
+      "resolved_utf8": "",
+      "resolved_codepoints": [],
+      "font_name": "promptfont_Font",
+      "font_object_path": "/Game/Bacchus/Gameplay/Font/promptfont_Font.promptfont_Font",
+      "font_size": 28.0,
+      "color": {
+        "r": 0.02,
+        "g": 0.02,
+        "b": 0.02,
+        "a": 1.0,
+        "hex": "262626"
+      },
+      "text_key": "TextBlockDefaultValue",
+      "text_namespace": "UMG",
+      "text_source_string": "Text Block"
+    },
+    {
+      "asset": "WB_Setting",
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting.json",
+      "path": "Root/PanelOverlay/Content/FooterOverlay/BackGuideGlyph",
+      "class": "BCS_ButtonGuideGlyph",
+      "slot_class": "OverlaySlot",
+      "visibility": "ESlateVisibility::HitTestInvisible",
+      "serialized_action": "EBCS_ButtonGuideAction::Back",
+      "action": "Back",
+      "action_value": 5,
+      "resolved_device_family": "Keyboard",
+      "resolved_utf8": "",
+      "resolved_codepoints": [],
+      "font_name": "promptfont_Font",
+      "font_object_path": "/Game/Bacchus/Gameplay/Font/promptfont_Font.promptfont_Font",
+      "font_size": 28.0,
+      "color": {
+        "r": 0.02,
+        "g": 0.02,
+        "b": 0.02,
+        "a": 1.0,
+        "hex": "262626"
+      },
+      "text_key": "TextBlockDefaultValue",
+      "text_namespace": "UMG",
+      "text_source_string": "Text Block"
+    },
+    {
+      "asset": "WB_SoulTrickResult",
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/SeachMode/WB_SoulTrickResult.json",
+      "path": "Root/PanelOverlay/Content/BackGuideGlyph",
+      "class": "BCS_ButtonGuideGlyph",
+      "slot_class": "CanvasPanelSlot",
+      "visibility": "ESlateVisibility::HitTestInvisible",
+      "serialized_action": "EBCS_ButtonGuideAction::Back",
+      "action": "Back",
+      "action_value": 5,
+      "resolved_device_family": "Keyboard",
+      "resolved_utf8": "",
+      "resolved_codepoints": [],
+      "font_name": "promptfont_Font",
+      "font_object_path": "/Game/Bacchus/Gameplay/Font/promptfont_Font.promptfont_Font",
+      "font_size": 28.0,
+      "color": {
+        "r": 0.02,
+        "g": 0.02,
+        "b": 0.02,
+        "a": 1.0,
+        "hex": "262626"
+      },
+      "text_key": "TextBlockDefaultValue",
+      "text_namespace": "UMG",
+      "text_source_string": "Text Block"
+    },
+    {
+      "asset": "WB_TipsList",
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Tips/WB_TipsList.json",
+      "path": "Root/PanelOverlay/Content/BackGuideGlyph",
+      "class": "BCS_ButtonGuideGlyph",
+      "slot_class": "CanvasPanelSlot",
+      "visibility": "ESlateVisibility::HitTestInvisible",
+      "serialized_action": "EBCS_ButtonGuideAction::Back",
+      "action": "Back",
+      "action_value": 5,
+      "resolved_device_family": "Keyboard",
+      "resolved_utf8": "",
+      "resolved_codepoints": [],
+      "font_name": "promptfont_Font",
+      "font_object_path": "/Game/Bacchus/Gameplay/Font/promptfont_Font.promptfont_Font",
+      "font_size": 28.0,
+      "color": {
+        "r": 0.02,
+        "g": 0.02,
+        "b": 0.02,
+        "a": 1.0,
+        "hex": "262626"
+      },
+      "text_key": "TextBlockDefaultValue",
+      "text_namespace": "UMG",
+      "text_source_string": "Text Block"
+    },
+    {
+      "asset": "WB_TrickList",
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/GameMenu/WB_TrickList.json",
+      "path": "Root/PanelOverlay/Content/BackGuideGlyph",
+      "class": "BCS_ButtonGuideGlyph",
+      "slot_class": "CanvasPanelSlot",
+      "visibility": "ESlateVisibility::HitTestInvisible",
+      "serialized_action": "EBCS_ButtonGuideAction::Back",
+      "action": "Back",
+      "action_value": 5,
+      "resolved_device_family": "Keyboard",
+      "resolved_utf8": "",
+      "resolved_codepoints": [],
+      "font_name": "promptfont_Font",
+      "font_object_path": "/Game/Bacchus/Gameplay/Font/promptfont_Font.promptfont_Font",
+      "font_size": 28.0,
+      "color": {
+        "r": 0.02,
+        "g": 0.02,
+        "b": 0.02,
+        "a": 1.0,
+        "hex": "262626"
+      },
+      "text_key": "TextBlockDefaultValue",
+      "text_namespace": "UMG",
+      "text_source_string": "Text Block"
+    }
+  ],
+  "widget_scan": {
+    "scanned_layout_files": 101
+  },
+  "embedded_expansion": {
+    "parent_asset": "WB_Common_OperateGuide",
+    "embedded_asset": "WB_Common_OperateGuideItem",
+    "embedded_design_glyph_action": "Select",
+    "embedded_design_glyph_utf8": "␤",
+    "embedded_design_label_key": "816BFCA34C1681456E071C847E104CA3",
+    "embedded_design_label_source_string": "Select",
+    "native_forwarding": "BCS_OperateGuideItem::SetAction 0x144e4bdd0 stores [this+0x328]=action and tail-calls BCS_ButtonGuideGlyph::SetAction 0x144e4a3c0 on [this+0x330]",
+    "blueprint_text_binding": "WB_Common_OperateGuideItem_C ExecuteUbergraph: TextBlock_54.SetText(In Text); promoted In Text must target TextBlock_54, not GlyphText",
+    "items": [
+      {
+        "instance_path": "HorizontalBox_0/WB_Common_OperateGuideItem",
+        "serialized_action": null,
+        "outer_action": null,
+        "glyph_path": "HorizontalBox_0/WB_Common_OperateGuideItem/GlyphText",
+        "effective_glyph_action": "Select",
+        "effective_glyph_action_value": 2,
+        "glyph_utf8": "␤",
+        "glyph_codepoints": [
+          "U+2424"
+        ],
+        "label_target_path": "HorizontalBox_0/WB_Common_OperateGuideItem/TextBlock_54",
+        "label_key": "816BFCA34C1681456E071C847E104CA3",
+        "label_source_string": "Select",
+        "label_origin": "embedded design default"
+      },
+      {
+        "instance_path": "HorizontalBox_0/WB_Common_OperateGuideItem_1",
+        "serialized_action": "EBCS_ButtonGuideAction::Confirm",
+        "outer_action": "Confirm",
+        "glyph_path": "HorizontalBox_0/WB_Common_OperateGuideItem_1/GlyphText",
+        "effective_glyph_action": "Confirm",
+        "effective_glyph_action_value": 1,
+        "glyph_utf8": "␮",
+        "glyph_codepoints": [
+          "U+242E"
+        ],
+        "label_target_path": "HorizontalBox_0/WB_Common_OperateGuideItem_1/TextBlock_54",
+        "label_key": "C5B84CFB42B4F371E65F2D95ACBBA8A2",
+        "label_source_string": "決定 / 引く",
+        "label_origin": "In Text"
+      },
+      {
+        "instance_path": "HorizontalBox_0/WB_Common_OperateGuideItem_2",
+        "serialized_action": "EBCS_ButtonGuideAction::Menu",
+        "outer_action": "Menu",
+        "glyph_path": "HorizontalBox_0/WB_Common_OperateGuideItem_2/GlyphText",
+        "effective_glyph_action": "Menu",
+        "effective_glyph_action_value": 0,
+        "glyph_utf8": "␯",
+        "glyph_codepoints": [
+          "U+242F"
+        ],
+        "label_target_path": "HorizontalBox_0/WB_Common_OperateGuideItem_2/TextBlock_54",
+        "label_key": "D03B96B046FC53AB05A9EB82B2AB1709",
+        "label_source_string": "ポーズ",
+        "label_origin": "In Text"
+      }
+    ]
+  },
+  "host_integration": {
+    "files": [
+      "src/ui/runtime/ui_button_guide.h",
+      "src/ui/runtime/ui_button_guide.cpp",
+      "src/ui/runtime/ui_model.h",
+      "src/ui/runtime/ui_extracted.cpp",
+      "src/ui/real/real_screen_renderer.cpp",
+      "src/ui/real/real_screen_renderer.h",
+      "src/ui/tests/test_ui_button_guide.cpp"
+    ],
+    "behavior": [
+      "Parses serialized Action (EBCS_ButtonGuideAction) on BCS_ButtonGuideGlyph and WB_Common_OperateGuideItem_C instances; absent Action defaults to Menu (0).",
+      "Preserves DesignPreviewFamily when serialized but does not use it for runtime resolution (no recovered runtime reference).",
+      "Forwards an outer WB_Common_OperateGuideItem_C Action to its embedded BCS_ButtonGuideGlyph (native SetAction 0x144e4bdd0 -> 0x144e4a3c0).",
+      "Excludes BCS_ButtonGuideGlyph from promoted FText target selection so WB_Common_OperateGuideItem In Text lands on TextBlock_54.",
+      "Resolves BCS_ButtonGuideGlyph resolved_text from the recovered default table with Keyboard family; keeps raw text.key == TextBlockDefaultValue.",
+      "RealScreenRenderer draws non-empty resolved glyph text through the node's real promptfont_Font and skips only empty unresolved placeholders (Back), keeping default_texts_skipped accounting."
+    ],
+    "deviations_and_blockers": [
+      "Host has no live input device or move-key preset: GetCurrentDeviceFamily is emulated as Keyboard (0); other families are implemented in the table/API and unit-tested.",
+      "Default Action is treated as Menu (0) when the extracted widget properties omit Action (native zero-initialized byte at [this+0x348]); no explicit CDO Action store was observed in the decoded refresh path.",
+      "RefreshGlyph dynamically collapses empty Back glyphs and restores prior visibility when non-empty; host keeps the node non-collapsed and skips drawing empty text so existing layout/paint-order and WB_Setting stats remain stable.",
+      "The initial native override/preview block in RefreshGlyph (0x144e4a10d..0x144e4a1dd, calls 0x144ceb800/0x14282dc20/0x143d87300/0x141621b00/0x143d9cfe0) was not identified with certainty; design-time preview/override semantics are not emulated.",
+      "No local C:/dgps4-cache/bundle or PromptFont atlas page binary exists on agent-23, so real-asset pixel rendering tests skip locally; PromptFont cmap coverage is verified from analysis/fonts/font_atlas_manifest.json."
+    ]
+  }
+}
