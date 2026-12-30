@@ -1,0 +1,24 @@
+{
+  "entries": [
+    {
+      "format": "json",
+      "meta": {
+        "dataset": "localization",
+        "encoding": "utf-8",
+        "schema": "dg-loc/1"
+      },
+      "note": "Compiled e07 runtime localization bundle: 17 tables, 1,447 canonical keys x 15 languages (21,705 non-empty strings), dg-loc v1 compact deterministic JSON with explicit fallback chains; consumed by r05/d10.",
+      "path": "data/localization/strings",
+      "priority": 60,
+      "raw_size": 1489004,
+      "residency": "preload",
+      "sha256": "ce6fbc26cec84b8ef32354f1510d23ee1ea0721ac9ffd322e95cd1050abfd854",
+      "source": "data/localization/localization.json",
+      "type": "data"
+    }
+  ],
+  "generated_utc": "2026-12-29T00:00:00Z",
+  "producer": "x04-localization/1.0",
+  "schema": "dg.asset-fragment/1",
+  "source_root": "../.."
+}
