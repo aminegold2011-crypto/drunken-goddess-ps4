@@ -1,0 +1,173 @@
+{
+ "schema": "dgps4.p95.candidate-gates.agent21.v1",
+ "helper": "agent-21",
+ "task": "p95",
+ "generated_utc": "2026-12-31T10:39:00Z",
+ "candidate": {
+  "head": "a900566a502579624460917ada274978ec62195b",
+  "head_short": "a900566a",
+  "branch": "origin/agent-2/p95",
+  "commit_time_utc": "2026-12-30T19:30:02Z",
+  "subject": "p95: import helper a4 deterministic fail-closed final evidence refresh tool + 10 tests",
+  "audited_worktree": "C:/dgps4-a21/work/p95-cand-a900 (detached at head, dirty=False)"
+ },
+ "build_ctest_agent21": {
+  "build_dir": "C:/dgps4-a21/work/build-a900",
+  "generator": "Ninja",
+  "compiler": "C:/mingw64/bin/g++.exe (g++ 14.2.0 MinGW-w64)",
+  "build_command": "cmake --build . -j 8",
+  "build_rc": 0,
+  "build_complete_noop_recheck": "ninja: no work to do.",
+  "ctest_command": "ctest --output-on-failure -j 4",
+  "ctest_rc": 0,
+  "ctest_total": 197,
+  "ctest_passed": 197,
+  "ctest_failed": 0,
+  "ctest_time_s": 26.95,
+  "note": "Candidate-embedded evidence host_build_ctest.json is pinned p85 data: generated 2026-12-30T15:31:58Z, 467 build steps, 144/144 ctest; it does not match the live candidate (197 tests)."
+ },
+ "gates": {
+  "release_gate": {
+   "command": "python tools/ps4/release_gate/release_gate.py --evidence-dir analysis/release_gate/final --json-out <external>/final_verdict.json",
+   "rc": 2,
+   "status": "BLOCKED",
+   "exit_code": 2,
+   "release_ready": false,
+   "blockers": 15,
+   "verdict_tree_head": "a900566a502579624460917ada274978ec62195b",
+   "signoff_sha256_pinned": "f40e13b3e0d8303be2ea62981be338f90559ea4071a6a2a89f303cab64cf5666",
+   "generated_utc": "2026-12-31T10:36:22Z",
+   "components": {
+    "evidence_integrity": "PASS",
+    "host_build_tests": "PASS",
+    "release_artifacts": "BLOCKED",
+    "parity_original": "BLOCKED",
+    "no_placeholder": "FAIL",
+    "device_evaluator_machinery": "PASS",
+    "signoff_truth": "PASS",
+    "release_pipeline": "PASS",
+    "p28_runtime": "BLOCKED",
+    "p29_device_markers": "PASS",
+    "p30_release": "BLOCKED",
+    "p31_hardware_attempt": "PASS",
+    "p34_performance": "PASS",
+    "docs_claims": "BLOCKED"
+   },
+   "console_gates": {
+    "status": "PENDING",
+    "gates_pass": 0,
+    "gates_pending": 12,
+    "gates_fail": 0,
+    "record_complete": false,
+    "run_dir_verified": false
+   },
+   "output_sha256": "70ce7b4efbf50c8259b91a13d00618edc903e50e0cd0e9ca393108683f685361",
+   "note": "Exit 2 BLOCKED (truthful). Component summaries are read from the pinned p85 evidence bundle (36 anchored files; host_build 144 ctests; no_placeholder 44+41 stale findings; p28 not delivered) - the bundle was not regenerated for a900566a."
+  },
+  "release_truth_gate": {
+   "command": "python tools/ci/release_truth_gate.py --json --out <external>/truth_gate.json",
+   "rc": 3,
+   "status": "pending",
+   "exit_code": 3,
+   "truth_error_count": 0,
+   "warnings": 0,
+   "doc_counts": {
+    "pass": 0,
+    "pending": 12,
+    "fail": 0,
+    "unknown": 0
+   },
+   "gates_total": 12,
+   "gates_pending": 12,
+   "gates_verified_pass": 0,
+   "device_selftest": {
+    "skipped": true
+   },
+   "marker_scan_skipped": false,
+   "generated_utc": "2026-12-31T10:36:22Z",
+   "output_sha256": "b761dfb559c47da1707492713229f7fb880c58bc996dc9c28467cd98b0a9cbed"
+  },
+  "check_wave5_no_placeholders": {
+   "command": "python tools/ci/check_wave5_no_placeholders.py --strict --json-out <external>/w5_strict.json",
+   "rc": 0,
+   "summary": {
+    "strict": true,
+    "status": "PASS",
+    "rules": 10,
+    "rules_triggered": 0,
+    "blockers": 0,
+    "warnings": 0,
+    "findings": 0,
+    "files_scanned": 290
+   },
+   "output_sha256": "3697b1f7c1dbc8bb5573fe616a72e65370fa87228bdc786f2af3d7f16cf33af3"
+  },
+  "verify_p30_release_reference": {
+   "command": "python tools/ps4/release_gate/verify_p30_release.py --reference-dir analysis/bundle_v2 --json-out <external>/p30_reference.json",
+   "rc": 0,
+   "mode": "reference",
+   "ok": true,
+   "verdict": "PASS",
+   "counts": {
+    "failed": 0,
+    "passed": 37,
+    "total": 37
+   },
+   "generated_utc": "2026-12-31T10:36:25Z",
+   "output_sha256": "52f6a0cb7409d9d7e51e34098b2780587a57e764ba5fada9ccd8c8814427da64"
+  }
+ },
+ "independent_audit_agent21": {
+  "tool": "tools/ps4/release_gate/p95_verify_agent21.py",
+  "rc": 1,
+  "verification": "VERIFICATION_FAILED",
+  "checks_passed": 35,
+  "checks_failed": 1,
+  "failed_ids": [
+   "signoff_sha_matches_verdict_input"
+  ],
+  "verdict_status": "BLOCKED",
+  "verdict_exit_code": 2,
+  "blockers_closed": 7,
+  "blockers_remaining": 8,
+  "remaining_ids": [
+   "B01",
+   "B02",
+   "B03",
+   "B10",
+   "B11",
+   "B12",
+   "B14",
+   "B15"
+  ],
+  "candidate_freshness": {
+   "current_head": "a900566a502579624460917ada274978ec62195b",
+   "verdict_tree_head": "df88f5dd0d5d06f03e421d0278679261cf76d727",
+   "head_matches_verdict_tree": false,
+   "evidence_reused_from_pinned_p85_bundle": true,
+   "evidence_manual_ctest_total_fields": [
+    144,
+    144
+   ]
+  },
+  "signoff_sha_pinned": "636bcce186ca60465957b5d26ac7b2044d6bbf090ec7e0251bb3a199c23ced3b",
+  "signoff_sha_actual": "f40e13b3e0d8303be2ea62981be338f90559ea4071a6a2a89f303cab64cf5666",
+  "generated_utc": "2026-12-31T10:38:44Z",
+  "artifacts": {
+   "audit_json": "analysis/release_gate/p95_candidate_a900566a_audit_agent21.json",
+   "audit_md": "analysis/release_gate/p95_candidate_a900566a_audit_agent21.md"
+  }
+ },
+ "negative_controls_agent21": {
+  "rc": 0,
+  "controls_passed": 7,
+  "controls_total": 7,
+  "all_controls_ok": true,
+  "generated_utc": "2026-12-31T10:37:26Z",
+  "tool_note": "Control forged_v21_evidence_without_component_pass was made baseline-relative (no new verification failures vs pristine baseline, B01/B10 remain REMAINING) because the pristine candidate baseline itself carries the truthful signoff_sha_matches_verdict_input FAIL; pre-fix run scored 6/7.",
+  "artifacts": {
+   "negatives_json": "analysis/release_gate/p95_candidate_a900566a_negatives_agent21.json",
+   "negatives_md": "analysis/release_gate/p95_candidate_a900566a_negatives_agent21.md"
+  }
+ }
+}

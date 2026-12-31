@@ -2139,8 +2139,13 @@ def negative_controls(root: Path, baseline_path: Path) -> Dict[str, Any]:
             _restore_control_state(cand, ev_dir, snap)
         b_status = {b["id"]: b["status"] for b in rep["blocker_closure"]}
         obs_failed = rep["checks_summary"]["failed_ids"]
+        # The forged claim must not introduce any NEW verification failure
+        # relative to the pristine baseline (which may already carry unrelated
+        # truthful findings, e.g. signoff-pin drift), and must not close B01/B10.
+        base_failed = list(base["checks_summary"]["failed_ids"])
         control_ok = (
-            rep["summary"]["verification_ok"]
+            rep["summary"]["verification_ok"] == base["summary"]["verification_ok"]
+            and obs_failed == base_failed
             and b_status.get("B01") == "REMAINING"
             and b_status.get("B10") == "REMAINING"
             and any("release_artifacts" in str(b.get("reason", "")) or "p30_release" in str(b.get("reason", ""))
@@ -2149,7 +2154,8 @@ def negative_controls(root: Path, baseline_path: Path) -> Dict[str, Any]:
         controls.append({
             "id": "forged_v21_evidence_without_component_pass",
             "description": "Add a manifest-anchored JSON claiming PASS + ps4-fake-pkg-v2.1 + non-p21 ELF, leaving components release_artifacts/p30_release BLOCKED",
-            "expectation": "verification stays truthful but B01/B10 must remain REMAINING",
+            "expectation": "no new verification failures vs baseline; B01/B10 must remain REMAINING",
+            "baseline_failed_ids": base_failed,
             "observed_failed_ids": obs_failed,
             "observed_verification_ok": rep["summary"]["verification_ok"],
             "observed_b01_status": b_status.get("B01"),

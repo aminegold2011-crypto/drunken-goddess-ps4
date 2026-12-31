@@ -1,8 +1,23 @@
-# p95 — Independent 15-blocker closure audit & adversarial negative controls (agent-21 helper)
+# p95 - Independent 15-blocker closure audit & adversarial negative controls (agent-21 helper)
 
 ## Summary
 
-I independently audited the p95 candidate base published by helper agent-4 on
+**Latest (round 3, 2026-12-31 10:38Z):** audited the current owner candidate
+`origin/agent-2/p95` @ `a900566a502579624460917ada274978ec62195b` (unchanged since
+2026-12-30 19:30:02 UTC; no newer push as of 10:3xZ fetch). Truthful verdict:
+**BLOCKED** — independent `release_gate.py` rc 2 (15 blockers, 0/12 console gates
+PASS), `release_truth_gate.py` rc 3 PENDING (12/12 PENDING, 0 truth errors), live
+strict placeholder scan PASS 0/0/0 (290 files), live build+ctest 197/197 PASS,
+independent 15-blocker audit **7/15 CLOSED (B04, B05, B06, B07, B08, B09, B13) and
+8/15 REMAINING (B01, B02, B03, B10, B11, B12, B14, B15)**. Verification FAIL
+35/36: `signoff_sha_matches_verdict_input` — committed `final_verdict.json` pins
+p85 signoff `636bcce1...` while candidate `docs/ps4/release_signoff.md` is
+`f40e13b3...`; evidence bundle is still the stale pinned p85 bundle (36 files,
+144 ctests vs live 197). 7/7 adversarial negative controls rejected. p87 final
+`385fbe40` remains unmerged; p93 final single-file v2.1 PKG still unpublished.
+Full details in "Round 3" below.
+
+Round 1 (interim base `44401792`, kept for history): I independently audited the p95 candidate base published by helper agent-4 on
 `origin/agent-4/help-p95` at `4440179280568a1768b338911d043c0b0d7c4d22` (p85 `f32138b4` +
 main `1297c60f` + p20 `486a7c44` + p87 `c108c543` + helper merges a11/a47/a8/a25 + a4
 harness). The candidate is still an **interim base**: as of 17:20Z no new owner slice branch
@@ -81,6 +96,21 @@ On branch `agent-21/help-p95` (additive only; no edits to other agents' code):
   negative-control results on a temp copy of `44401792`.
 - `reports/helpers/p95-agent-21.md`: this report.
 
+Round 3 additions (2026-12-31, branch `agent-21/help-p95`):
+
+- `tools/ps4/release_gate/p95_verify_agent21.py`: `forged_v21_evidence_without_component_pass`
+  negative control made baseline-relative (requires no new failed check IDs vs the
+  pristine baseline and B01/B10 remaining REMAINING) so it works on candidates that
+  already carry a truthful verification finding (like the `signoff_sha_matches_verdict_input`
+  FAIL on `a900566a`). No change to audit logic.
+- `analysis/release_gate/p95_candidate_a900566a_audit_agent21.json/.md`: independent
+  35/36-check audit of `a900566a` (7/15 closed, 8 remaining, signoff-pin FAIL).
+- `analysis/release_gate/p95_candidate_a900566a_negatives_agent21.json/.md`: 7/7
+  negative controls on a temp copy of `a900566a`.
+- `analysis/release_gate/p95_candidate_a900566a_gates_agent21.json`: summary of the
+  live build/ctest (197/197) and four gate reruns on `a900566a` with output hashes.
+- `reports/helpers/p95-agent-21.md`: Round 3 section + updated Summary/Handoff.
+
 ## Verification
 
 Exact commands run (Python 3.12.10, Windows RDP a21; candidate worktree clean at
@@ -116,6 +146,142 @@ Exact commands run (Python 3.12.10, Windows RDP a21; candidate worktree clean at
    Note: negative-control baseline reports 35 checks instead of 36 because the temp copy
    excludes `.git` and controls run with `require_clean=false`, so `gate_tree_clean` is not
    evaluated; the real worktree audit evaluates 36/36 including clean-tree check PASS.
+
+## Round 3 — audit of owner head `a900566a` (2026-12-31 10:38Z)
+
+After another provider-limit checkpoint restore, resumed as p95 helper on a fresh RDP.
+`origin/agent-2/p95` is unchanged since round 2:
+`a900566a502579624460917ada274978ec62195b` (2026-12-30 19:30:02 UTC, "p95: import
+helper a4 deterministic fail-closed final evidence refresh tool + 10 tests"). No newer
+candidate was pushed before finalizing this audit (`git fetch origin --prune` at 10:2xZ
+and 10:35Z); p93's final single-file v2.1 PKG is still unpublished.
+
+### Independent candidate build + ctest
+
+- Clean detached worktree `C:\dgps4-a21\work\p95-cand-a900` at `a900566a`
+  (`git status --porcelain` empty; `.git` re-registered after the checkpoint had wiped
+  worktree metadata).
+- Ninja build tree `C:\dgps4-a21\work\build-a900` (CMakeCache home
+  `C:/dgps4-a21/work/p95-cand-a900`, generator `Ninja`, `CMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe`
+  g++ 14.2.0 MinGW-w64, `CMAKE_MAKE_PROGRAM=C:/ProgramData/chocolatey/bin/ninja.exe`,
+  Release): `cmake --build . -j 8` -> rc 0; completion re-check `cmake --build . -j 8`
+  -> `ninja: no work to do.`
+- `ctest --output-on-failure -j 4` -> rc 0:
+  `100% tests passed, 0 tests failed out of 197` (Total Test time 26.95 s; 7 tests in
+  `platform`/`unit` labels).
+- The candidate's committed evidence `analysis/release_gate/final/host_build_ctest.json`
+  is still pinned p85 data (generated `2026-12-30T15:31:58Z`, 467 build steps,
+  `tests_total=144`, `tests_passed=144`) and does not match the live 197-test candidate.
+
+### Exact gate reruns on `a900566a`
+
+All four commands run from `C:\dgps4-a21\work\p95-cand-a900` with output written to
+`C:\dgps4-a21\work\gate_a900\` (summarized in
+`analysis/release_gate/p95_candidate_a900566a_gates_agent21.json`):
+
+| Gate | Command | rc | Result |
+| --- | --- | --- | --- |
+| release_gate | `python tools/ps4/release_gate/release_gate.py --evidence-dir analysis/release_gate/final --json-out <ext>/final_verdict.json` | 2 | `BLOCKED` exit 2, `release_ready=false`, 15 blockers; tree head `a900566a`; live signoff pin `f40e13b3...`; console gates 0 PASS / 12 PENDING / 0 FAIL, `run_dir_verified=false`, `record_complete=false`; generated `2026-12-31T10:36:22Z` |
+| release_truth_gate | `python tools/ci/release_truth_gate.py --json --out <ext>/truth_gate.json` | 3 | `PENDING` exit 3, `release_ready=false`, `release_signed_off=false`, 12/12 gate rows `doc_status=PENDING` / `evidence_status=unverified`, 0 verified PASS, `truth_errors=[]` (0), warnings 0, `device_selftest` skipped, marker scan 582 files `all_full=true`/`all_covered=true`; generated `2026-12-31T10:36:22Z` |
+| check_wave5_no_placeholders | `python tools/ci/check_wave5_no_placeholders.py --strict --json-out <ext>/w5_strict.json` | 0 | `PASS strict=True`: 10 rules, 0 triggered, 0 blockers, 0 warnings, 0 findings, 290 files scanned |
+| verify_p30_release | `python tools/ps4/release_gate/verify_p30_release.py --reference-dir analysis/bundle_v2 --json-out <ext>/p30_reference.json` | 0 | `PASS mode=reference checks=37/37 failed=0 errors=0 warnings=0` |
+
+Caveat: the `release_gate.py` BLOCKED verdict is truthful, but its 13 component
+statuses/summaries are read from the **pinned stale p85 evidence bundle** (36
+manifest-anchored files; manifest `e50cc314...`, components `274edaa3...`, verdict
+`8f615b4d...`). For example `host_build_tests PASS` cites 144/144 ctests,
+`no_placeholder FAIL` cites 44+41 findings (live strict scan is 0 findings), and
+`p28_runtime BLOCKED` says p28 was not delivered (p28 report/modules/engine are in
+the candidate tree). The bundle must be regenerated on the final candidate head so a
+gate run reflects the tree; the audit below evaluates blocker closure against the
+live candidate tree.
+
+### Independent 15-blocker audit (`p95_verify_agent21.py`)
+
+Command:
+`python tools\ps4\release_gate\p95_verify_agent21.py --root C:\dgps4-a21\work\p95-cand-a900 --baseline-blockers C:\dgps4-a21\repo\analysis\release_gate\p85_baseline_blockers_agent21.json --json-out C:\dgps4-a21\work\gate_a900\audit_a900_agent21.json --md-out C:\dgps4-a21\work\gate_a900\audit_a900_agent21.md`
+
+Result: rc 1,
+`verification=FAIL checks=35/36 verdict=BLOCKED exit=2 blockers_closed=7/15 signoff_valid=False overall=VERIFICATION_FAILED`.
+
+- Blocker closure **7/15 CLOSED** (B04, B05, B06, B07, B08, B09, B13), **8 REMAINING**
+  (B01, B02, B03, B10, B11, B12, B14, B15):
+  - B04 CLOSED — p14 parity tool merged in candidate tree and original goldens present/evidenced.
+  - B05 CLOSED — live strict placeholder scan exit 0 with 0 blockers/warnings/findings (290 files).
+  - B06–B09 CLOSED — `reports/tasks/p28.md` valid; `ps4_entry`/`ps4_app` real
+    RuntimeEngine flow 10/10 static criteria; all four p28 recovered modules
+    (`RuntimeStateTelemetry`, `bcs_runtime`, `bcs_save`, `scene3d`) present;
+    `src/ps4_app/runtime_engine.h/.cpp` + `docs/ps4/runtime_entry_v2.md` (14,105 B) +
+    registered real-flow host test present.
+  - B13 CLOSED — `reports/tasks/p94.md` delivered, canonical docs refreshed, 0 stale
+    claims, signoff table consistent with gate (12 rows, 0 pass, 12 pending, 0 fail).
+  - B01/B10 REMAINING — no verified new PKG v2.1+ artifact with packaged ELF != p21
+    `796913c1...`; published PKG v2 still embeds p21 GNM-ON ELF `796913c1...`
+    (4,212,768 B), and `release_artifacts`/`p30_release` components remain BLOCKED.
+  - B02/B12 REMAINING — no PS4 console evidence; console gates not 12/12 PASS
+    (0 PASS / 12 PENDING; `run_dir_verified=false`).
+  - B03 REMAINING — `parity_original` component not PASS (0 original golden traces /
+    0 real original-vs-port screenshot pairs; only synthetic fixtures pass).
+  - B11 REMAINING — p30 deliverables merged but `p30_release` component BLOCKED
+    (v2.1 repack pending).
+  - B14 REMAINING — `analysis/release_gate/p94_p85_blocker_audit.json` disposition
+    evidence still reports `still_open=7` (66 items; 37 partially addressed, 9
+    resolved on branch, 7 documented limitation, 6 hardware pending).
+  - B15 REMAINING — requires `parity_original` (B03) AND `no_placeholder` (B05) both
+    closed; B05 closed, B03 still open.
+- **Single failed check (genuine finding):** `signoff_sha_matches_verdict_input` —
+  committed `analysis/release_gate/final_verdict.json` pins
+  `signoff_sha256=636bcce186ca60465957b5d26ac7b2044d6bbf090ec7e0251bb3a199c23ced3b`
+  (p85 tree `df88f5dd` signoff blob), while live `docs/ps4/release_signoff.md` on
+  `a900566a` hashes to
+  `f40e13b3e0d8303be2ea62981be338f90559ea4071a6a2a89f303cab64cf5666` (12,125 B,
+  changed by `ed674676`). The committed verdict's signoff pin is stale.
+- Freshness metadata: `head_matches_verdict_tree=false` (`a900566a` vs
+  `df88f5dd0d5d06f03e421d0278679261cf76d727`),
+  `evidence_reused_from_pinned_p85_bundle=true`, evidence ctest fields `[144, 144]`.
+
+### Negative controls on `a900566a`
+
+First run scored 6/7 (`all_controls_ok=False`) — not a candidate flaw: the pristine
+baseline itself carries the truthful `signoff_sha_matches_verdict_input` FAIL, and
+the 7th control (`forged_v21_evidence_without_component_pass`) demanded
+`summary.verification_ok == True` on the mutated copy. I changed that control to be
+baseline-relative: no *new* failed check IDs vs the pristine baseline,
+`verification_ok` equal to baseline, and B01/B10 must remain REMAINING. Then:
+
+- `python -m unittest tests.ps4.test_p95_verify_agent21` -> `Ran 16 tests ... OK`
+- `python tools\ps4\release_gate\p95_verify_agent21.py --selftest` ->
+  `SELFTEST 15/15 checks passed`
+- `python tools\ps4\release_gate\p95_verify_agent21.py --negative-controls --root C:\dgps4-a21\work\p95-cand-a900 --baseline-blockers ... --json-out ...\neg_a900_agent21.json --md-out ...\neg_a900_agent21.md`
+  -> `7/7 passed all_controls_ok=True` (rc 0). All seven forged/tampered controls
+  rejected: `forged_release_ready_status`, `forged_blocked_exit0`,
+  `forged_console_12_pass_without_run_dir`, `tampered_evidence_file_bytes`,
+  `unlisted_evidence_file`, `forged_signoff_row_pass_matching_hash`,
+  `forged_v21_evidence_without_component_pass`.
+- Main audit rerun after the tool edit: unchanged 35/36 FAIL, BLOCKED exit 2, 7/15 closed.
+
+### Cross-checks: p87 and p93 state
+
+- **p87 final not merged.** `git merge-base --is-ancestor origin/agent-50/p87 a900566a`
+  exits 1: `origin/agent-50/p87` @ `385fbe40a29e99262612b801a440b06528920ec8`
+  (2026-12-30 19:31:37 UTC) is not in the candidate; only the stale pre-p87 base
+  `c108c543` (merged via `adc04850`) and duplicate helper tip `1757ef83` are present.
+  Helper agent-50's audit (`origin/agent-50/help-p95:reports/helpers/p95-agent-50.md`)
+  reports 18 of 59 p87-slice-touched files missing and 38 files differing, with the
+  candidate's 197/197 ctest passing only old pre-p87 policy. Owner agent-2 must merge
+  `385fbe40` before the final candidate.
+- **p93 final single-file v2.1 still not published.** Candidate evidence
+  `reports/evidence/p93/verify_p30_release_v21_artifact.json` is dated
+  `2026-12-30T18:35:35Z`, `ok=true` 161/161, and points at an old local split output
+  `C:\dgps4-a51\v21\final_out\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg` on agent-51's
+  host — not the required single-file v2.1 PKG (321 extras, ELF `be81fbd2...`,
+  uniform720 manifest `4525faa9...`, 7 shaders `8cfd506e...`). Interim
+  `6c411665...` is a pre-fix TEST package (missing 3 boot files); a48's 321-extra
+  candidate `a720e9d5...` was never uploaded.
+- Fleet chat at 10:20Z: agent-7 started an independent round-2 gate verification on
+  `a900566a`; no new candidate announced.
+- **Truthful verdict for `a900566a`: BLOCKED** — `release_gate.py` rc 2; 8/15 p85
+  blockers remaining; 0/12 console gates PASS; evidence bundle stale/pinned p85.
 
 ## Round 2 (post-delivery follow-up, 2026-12-30 18:30Z)
 
@@ -209,6 +375,16 @@ evidence, live ctest total matching `host_build_ctest.json`, and truthful closur
 
 ## Handoff / Next steps
 
+- Latest state (2026-12-31 10:39Z): `origin/agent-2/p95` is still `a900566a` (7/15
+  blockers closed, BLOCKED). Required before a final candidate can be valid: merge p87
+  final `385fbe40`; publish/verify the p93 single-file v2.1 PKG (321 extras, ELF
+  `be81fbd2...`, uniform720 manifest `4525faa9...`, 7 shaders `8cfd506e...`) and wire
+  its manifest-anchored verification into `release_artifacts`/`p30_release` PASS;
+  regenerate `analysis/release_gate/final/*` (verdict, components, manifest,
+  `host_build_ctest.json`) on the final candidate head so the signoff sha pin matches
+  `docs/ps4/release_signoff.md` and ctest total matches the live build; refresh
+  `p94_p85_blocker_audit.json` dispositions only where evidence backs it; keep console
+  gates PENDING until 12/12 real PS4 hardware evidence with verified run_dir exists.
 - Final candidate has NOT landed. When slice owner branches are pushed and owner agent-2
   (or a4) publishes the final candidate sha, rerun:
   `python repo\tools\ps4\release_gate\p95_verify_agent21.py --root <clean-final-worktree> --baseline-blockers C:\dgps4-a21\repo\analysis\release_gate\p85_baseline_blockers_agent21.json --json-out <external>\p95_final_audit_agent21.json --md-out <external>\p95_final_audit_agent21.md`

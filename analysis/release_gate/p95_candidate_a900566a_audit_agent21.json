@@ -1,0 +1,560 @@
+{
+  "schema": "dgps4.p95.blocker-closure-audit.v1",
+  "generated_utc": "2026-12-31T10:38:44Z",
+  "tool": "tools/ps4/release_gate/p95_verify_agent21.py",
+  "helper": "agent-21",
+  "task": "p95",
+  "root": "C:\\dgps4-a21\\work\\p95-cand-a900",
+  "tree": {
+    "head": "a900566a502579624460917ada274978ec62195b",
+    "branch": "HEAD",
+    "dirty": false
+  },
+  "baseline": {
+    "path": "C:\\dgps4-a21\\repo\\analysis\\release_gate\\p85_baseline_blockers_agent21.json",
+    "sha256": "5e64dddb2274aee00e44b888c6cb729201e7141cef31ffa6d57d150285ef5163",
+    "p85_verdict_sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304",
+    "blockers": 15
+  },
+  "verdict_file": {
+    "path": "C:\\dgps4-a21\\work\\p95-cand-a900\\analysis\\release_gate\\final_verdict.json",
+    "present": true,
+    "sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304",
+    "schema": "dgps4.p85.release-gate-verdict.v1",
+    "status": "BLOCKED",
+    "exit_code": 2,
+    "release_ready": false,
+    "host_checks_passed": false,
+    "blocker_count": 15,
+    "component_statuses": {
+      "evidence_integrity": "PASS",
+      "host_build_tests": "PASS",
+      "release_artifacts": "BLOCKED",
+      "parity_original": "BLOCKED",
+      "no_placeholder": "FAIL",
+      "device_evaluator_machinery": "PASS",
+      "signoff_truth": "PASS",
+      "release_pipeline": "PASS",
+      "p28_runtime": "BLOCKED",
+      "p29_device_markers": "PASS",
+      "p30_release": "BLOCKED",
+      "p31_hardware_attempt": "PASS",
+      "p34_performance": "PASS",
+      "docs_claims": "BLOCKED"
+    },
+    "console_gates": {
+      "status": "PENDING",
+      "gates_pass": 0,
+      "gates_pending": 12,
+      "gates_fail": 0,
+      "run_dir_verified": false,
+      "record_complete": false,
+      "truth_errors": []
+    }
+  },
+  "evidence_bundle": {
+    "dir": "C:\\dgps4-a21\\work\\p95-cand-a900\\analysis\\release_gate\\final",
+    "manifest_entry_count": 36,
+    "verified_files": 36,
+    "manifest_ok": true,
+    "components_sha256": "274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937",
+    "manifest_sha256": "e50cc314f8ab7fc77c87b93b3ae5e8d9602b52469dd997871edddbfaa9784fb2",
+    "signoff_sha256": "f40e13b3e0d8303be2ea62981be338f90559ea4071a6a2a89f303cab64cf5666",
+    "errors": []
+  },
+  "candidate_freshness": {
+    "current_head": "a900566a502579624460917ada274978ec62195b",
+    "verdict_tree_head": "df88f5dd0d5d06f03e421d0278679261cf76d727",
+    "verdict_tree_label": "agent-2/p85 final candidate",
+    "head_matches_verdict_tree": false,
+    "verdict_sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304",
+    "components_sha256": "274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937",
+    "manifest_sha256": "e50cc314f8ab7fc77c87b93b3ae5e8d9602b52469dd997871edddbfaa9784fb2",
+    "verdict_is_pinned_p85_baseline": true,
+    "components_is_pinned_p85_baseline": true,
+    "evidence_reused_from_pinned_p85_bundle": true,
+    "evidence_host_build_generated_utc": "2026-12-30T15:31:58Z",
+    "evidence_manual_ctest_total_fields": [
+      144,
+      144
+    ],
+    "evidence_build_steps": 467,
+    "evidence_host_build_note": "Clean build+ctest on the p85 candidate tree (uncommitted WIP snapshot on agent-2/p85@21941ba + integrated p29/p30/p31/p34/p36/helper files); 144 tests (new vs earlier 143: dg_perf_tests + p31-related additions)."
+  },
+  "checks": [
+    {
+      "id": "verdict_present_and_parseable",
+      "pass": true,
+      "detail": "path=C:\\dgps4-a21\\work\\p95-cand-a900\\analysis\\release_gate\\final_verdict.json"
+    },
+    {
+      "id": "components_present_and_parseable",
+      "pass": true,
+      "detail": "path=C:\\dgps4-a21\\work\\p95-cand-a900\\analysis\\release_gate\\final\\components.json"
+    },
+    {
+      "id": "components_schema",
+      "pass": true,
+      "detail": "schema=dgps4.p85.release-gate-components.v1"
+    },
+    {
+      "id": "evidence_manifest_schema",
+      "pass": true,
+      "detail": "schema=dgps4.p85.evidence-manifest.v1"
+    },
+    {
+      "id": "evidence_manifest_file_list",
+      "pass": true,
+      "detail": "entries=36"
+    },
+    {
+      "id": "evidence_manifest_file_count",
+      "pass": true,
+      "detail": "file_count=36 list=36"
+    },
+    {
+      "id": "evidence_manifest_paths_safe",
+      "pass": true,
+      "detail": "entries=36 unsafe=0"
+    },
+    {
+      "id": "evidence_manifest_hashes_match",
+      "pass": true,
+      "detail": "verified=36/36"
+    },
+    {
+      "id": "evidence_manifest_bytes_match",
+      "pass": true,
+      "detail": "verified=36/36"
+    },
+    {
+      "id": "evidence_manifest_no_unlisted_files",
+      "pass": true,
+      "detail": "unlisted=[] count=0"
+    },
+    {
+      "id": "components_json_anchored",
+      "pass": true,
+      "detail": "manifest_sha=274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937"
+    },
+    {
+      "id": "components_evidence_files_safe",
+      "pass": true,
+      "detail": "declared=35"
+    },
+    {
+      "id": "components_evidence_files_anchored",
+      "pass": true,
+      "detail": "not_in_manifest=[]"
+    },
+    {
+      "id": "components_evidence_files_hashes_match",
+      "pass": true,
+      "detail": "mismatch=[]"
+    },
+    {
+      "id": "component_evidence_anchored",
+      "pass": true,
+      "detail": "refs=39 errors=[]"
+    },
+    {
+      "id": "verdict_schema",
+      "pass": true,
+      "detail": "schema=dgps4.p85.release-gate-verdict.v1"
+    },
+    {
+      "id": "verdict_status_known",
+      "pass": true,
+      "detail": "status=BLOCKED"
+    },
+    {
+      "id": "verdict_exit_matches_status",
+      "pass": true,
+      "detail": "status=BLOCKED exit_code=2 expected=2"
+    },
+    {
+      "id": "verdict_release_ready_iff_release_ready_status",
+      "pass": true,
+      "detail": "release_ready=False status=BLOCKED"
+    },
+    {
+      "id": "verdict_required_components_present",
+      "pass": true,
+      "detail": "missing=[]"
+    },
+    {
+      "id": "verdict_components_match_components_json",
+      "pass": true,
+      "detail": "diff=[] verdict_extra=['evidence_integrity']"
+    },
+    {
+      "id": "verdict_component_statuses_valid",
+      "pass": true,
+      "detail": "statuses=['BLOCKED', 'FAIL', 'PASS']"
+    },
+    {
+      "id": "verdict_host_checks_passed_consistent",
+      "pass": true,
+      "detail": "host_checks_passed=False all_required_pass=False"
+    },
+    {
+      "id": "components_blockers_structurally_consistent",
+      "pass": true,
+      "detail": "component_blockers=15"
+    },
+    {
+      "id": "verdict_blockers_equal_component_blockers",
+      "pass": true,
+      "detail": "verdict=15 component_sum=15"
+    },
+    {
+      "id": "console_rows_count_12",
+      "pass": true,
+      "detail": "rows=12"
+    },
+    {
+      "id": "console_rows_keys_canonical",
+      "pass": true,
+      "detail": "missing=[] extra=[]"
+    },
+    {
+      "id": "console_row_statuses_valid",
+      "pass": true,
+      "detail": "statuses=['PENDING']"
+    },
+    {
+      "id": "console_gate_counts_consistent",
+      "pass": true,
+      "detail": "reported=(0,12,0) rows=(0,12,0)"
+    },
+    {
+      "id": "console_no_pass_truthful_pending",
+      "pass": true,
+      "detail": "run_dir_verified=False pass_rows=0"
+    },
+    {
+      "id": "console_truth_errors_empty",
+      "pass": true,
+      "detail": "truth_errors=[]"
+    },
+    {
+      "id": "signoff_doc_consistent_with_console_rows",
+      "pass": true,
+      "detail": "rows=12 pass=0 pending=12 fail=0"
+    },
+    {
+      "id": "blocked_not_release_ready",
+      "pass": true,
+      "detail": "release_ready=False"
+    },
+    {
+      "id": "blocked_has_blockers_or_nonpass",
+      "pass": true,
+      "detail": "blockers=15 nonpass=['release_artifacts', 'parity_original', 'no_placeholder', 'p28_runtime', 'p30_release', 'docs_claims']"
+    },
+    {
+      "id": "gate_tree_clean",
+      "pass": true,
+      "detail": "dirty=False"
+    },
+    {
+      "id": "signoff_sha_matches_verdict_input",
+      "pass": false,
+      "detail": "pinned=636bcce186ca60465957b5d26ac7b2044d6bbf090ec7e0251bb3a199c23ced3b actual=f40e13b3e0d8303be2ea62981be338f90559ea4071a6a2a89f303cab64cf5666"
+    }
+  ],
+  "checks_summary": {
+    "passed": 35,
+    "failed": 1,
+    "failed_ids": [
+      "signoff_sha_matches_verdict_input"
+    ]
+  },
+  "blocker_closure": [
+    {
+      "id": "B01",
+      "component": "release_artifacts",
+      "slice": "p93+p92",
+      "p85_blocker": "published PKG v2 embeds p21 GNM-ON ELF 796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c (4,212,768 B) with zero p29 device-marker emitters and no p28 runtime: v2.1 repack required",
+      "closure_requirement": "published PKG v2.1+ release with final p29+p28 runtime ELF",
+      "status": "REMAINING",
+      "closed": false,
+      "reason": "no verified new PKG v2.1+ artifact with packaged ELF != p21 796913c1 found in candidate evidence",
+      "observed": [
+        "component release_artifacts=BLOCKED p30_release=BLOCKED",
+        "release_tags_evidenced new=[] old=['ps4-fake-pkg-v1.0', 'ps4-fake-pkg-v2.0']",
+        "p21_elf_mentions_in_evidence=['analysis/release_gate/final/components.json', 'analysis/release_gate/final/live_release_verification_agent51.json', 'analysis/release_gate/final/release_gaps_wave5_agent11.json', 'analysis/release_gate/final/release_gaps_wave5_evidence_agent11.json', 'analysis/release_gate/final_verdict.json'] count=12",
+        "no ps4-fake-pkg-v2.1+ tag evidenced in candidate evidence JSON",
+        "evidence still references p21 packaged ELF 796913c1"
+      ]
+    },
+    {
+      "id": "B02",
+      "component": "release_artifacts",
+      "slice": "console-hardware",
+      "p85_blocker": "0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+      "closure_requirement": "0/12 console hardware sign-off gates PASS",
+      "status": "REMAINING",
+      "closed": false,
+      "reason": "no PS4 console evidence: console gates not 12/12 PASS",
+      "observed": [
+        "gates_pass=0 gates_pending=12 gates_fail=0",
+        "run_dir_verified=False record_complete=False"
+      ]
+    },
+    {
+      "id": "B03",
+      "component": "parity_original",
+      "slice": "p89+p88",
+      "p85_blocker": "0 original golden traces / 0 real original-vs-port screenshot pairs; only synthetic fixtures pass",
+      "closure_requirement": "original golden traces + real original-vs-port screenshot pairs",
+      "status": "REMAINING",
+      "closed": false,
+      "reason": "parity_original component is not PASS",
+      "observed": [
+        "component parity_original=BLOCKED",
+        "original_count_hits=3",
+        "counts=analysis/parity/p20_original_goldens.json:manifest.expected_after_add_golden.gate.loaded_by_source.original=3; analysis/parity/p89_gate_report.json:loaded_by_source.original=3; analysis/parity/p89_port_vs_original.json:originals=3",
+        "manifest_original_entries=3 ids=['p02.full_flow', 'p49.boot_title', 'p49.late_flow']",
+        "p14_parity_tool_merged=True"
+      ]
+    },
+    {
+      "id": "B04",
+      "component": "parity_original",
+      "slice": "p89",
+      "p85_blocker": "p14 parity tool not merged into candidate tree; original game cache not present on this host",
+      "closure_requirement": "p14 parity harness merged + original goldens executed",
+      "status": "CLOSED",
+      "closed": true,
+      "reason": "p14 parity tool merged in candidate tree and original goldens present/evidenced",
+      "observed": [
+        "parity_tool_files_missing=[]",
+        "golden_manifest_original_entries=3 ids=['p02.full_flow', 'p49.boot_title', 'p49.late_flow']",
+        "original_golden_files_in_tree=3 sample=['tools/parity/goldens/originals/p02/p02.full_flow.jsonl', 'tools/parity/goldens/originals/p49/p49.boot_title.jsonl', 'tools/parity/goldens/originals/p49/p49.late_flow.jsonl']",
+        "original_counts_in_evidence=3",
+        "reports/tasks/p89.md valid=True bytes=23711",
+        "host_original_cache_present=False"
+      ]
+    },
+    {
+      "id": "B05",
+      "component": "no_placeholder",
+      "slice": "p90",
+      "p85_blocker": "44 blocker + 41 warning wave-5 placeholder/stub findings remain (85 total, 10/10 rules triggered)",
+      "closure_requirement": "strict wave-5 no-placeholder gate 0 findings",
+      "status": "CLOSED",
+      "closed": true,
+      "reason": "independent strict no-placeholder scan exit 0 with 0 blockers/warnings/findings",
+      "observed": [
+        "component no_placeholder=FAIL",
+        "strict_scan rc=0 status=PASS blockers=0 warnings=0 findings=0 files=290"
+      ]
+    },
+    {
+      "id": "B06",
+      "component": "p28_runtime",
+      "slice": "p28",
+      "p85_blocker": "origin/agent-13/p28 @ 20ad5406c6 is WIP with no reports/tasks/p28.md",
+      "closure_requirement": "reports/tasks/p28.md delivered",
+      "status": "CLOSED",
+      "closed": true,
+      "reason": "reports/tasks/p28.md delivered and valid",
+      "observed": [
+        "reports/tasks/p28.md exists=True bytes=11758 valid=True missing_headings=[]"
+      ]
+    },
+    {
+      "id": "B07",
+      "component": "p28_runtime",
+      "slice": "p91+p92",
+      "p85_blocker": "ps4_entry.cpp on owner branch does not wire RuntimeEngine / real-flow host driver; entry audit remains 2/10 source (boot/gameplay/ui/story_event real-flow symbols missing)",
+      "closure_requirement": "ps4_entry real-field RuntimeEngine flow + strict entry audit",
+      "status": "CLOSED",
+      "closed": true,
+      "reason": "ps4_entry/ps4_app real RuntimeEngine flow 10/10 static strict criteria",
+      "observed": [
+        "ps4_app_files=['device_markers.cpp', 'device_markers.h', 'ps4_entry.cpp', 'ps4_runtime_ports.cpp', 'ps4_runtime_ports.h', 'replay_runtime_input.cpp', 'replay_runtime_input.hpp', 'runtime_engine.cpp', 'runtime_engine.h', 'runtime_entry_flow.cpp', 'runtime_entry_flow.h', 'runtime_facade.cpp', 'runtime_facade.h', 'runtime_state_telemetry.cpp', 'runtime_state_telemetry.h'] flow_files=['device_markers.cpp', 'device_markers.h', 'ps4_entry.cpp', 'ps4_runtime_ports.cpp', 'ps4_runtime_ports.h', 'replay_runtime_input.cpp', 'replay_runtime_input.hpp', 'runtime_engine.cpp', 'runtime_engine.h', 'runtime_entry_flow.cpp', 'runtime_entry_flow.h', 'runtime_facade.cpp', 'runtime_facade.h'] ps4_entry_bytes=21405",
+        "entry_hook=True hooks=['RuntimeEngine', 'RuntimeFlowState', 'attachTelemetry', 'finishStateTelemetry', 'identifier:*Engine*', 'overlay_callback', 'runtime_engine', 'stateTelemetry']",
+        "engine_driver_ok=True tokens=['RealScreenRenderer', 'RuntimeEngine', 'ScriptVm', 'SearchRuntime', 'UiFlowRuntime', 'identifier:*Engine*', 'main_game_session', 'search_runtime'] flow_critical=['RealScreenRenderer', 'RuntimeEngine', 'ScriptVm', 'SearchRuntime', 'UiFlowRuntime', 'main_game_session']",
+        "flow_states_entered=9/9 enter_calls=9 missing=[]",
+        "subsystem_groups=10/10 missing=[]",
+        "telemetry_bound app=True bind=True finish=True state_symbol=True",
+        "overlay_ui overlay_assigned=True ui_renderers=['RealScreenRenderer', 'real_screen_renderer', 'UiFlowRuntime', 'ui_flow', 'ui_screen', 'renderOverlay', 'render_overlay']",
+        "frame_advance_calls=2",
+        "runtime_entry_v2_doc ok=True bytes=14105 missing_states=[] keywords={'ps4_entry': True, 'gnm': True, 'build': True, 'tests': True, 'hardware_pending': True}",
+        "host_flow_tests real=['test_entry_real_flow.cpp', 'test_runtime_engine.cpp', 'test_runtime_entry_flow.cpp', 'test_runtime_real_flow.cpp'] registered=['test_entry_real_flow.cpp', 'test_runtime_engine.cpp', 'test_runtime_entry_flow.cpp', 'test_runtime_real_flow.cpp']",
+        "placeholder_markers=0 sample=[]",
+        "entry_audit_tool present=False (independent static strict criteria applied)"
+      ]
+    },
+    {
+      "id": "B08",
+      "component": "p28_runtime",
+      "slice": "p28",
+      "p85_blocker": "p28 recovered runtime modules (RuntimeStateTelemetry, bcs_runtime, scene3d, bcs_save) are on owner branch only and absent from the p85 candidate tree",
+      "closure_requirement": "p28 recovered runtime modules integrated",
+      "status": "CLOSED",
+      "closed": true,
+      "reason": "all p28 recovered runtime modules present in candidate tree (RuntimeStateTelemetry, bcs_runtime, bcs_save, scene3d)",
+      "observed": [
+        "RuntimeStateTelemetry=True files=['src/ps4_app/runtime_state_telemetry.cpp', 'src/ps4_app/runtime_state_telemetry.h']",
+        "bcs_runtime=True files=['src/runtime/bcs_runtime.cpp', 'src/runtime/bcs_runtime.h']",
+        "bcs_save=True files=['src/save/include/dg/save/bcs_save.hpp', 'src/save/src/bcs_save.cpp']",
+        "scene3d=True files=['src/render/ps4/gnm_scene3d.cpp', 'src/render/ps4/gnm_scene3d.h', 'src/render/ps4/gnm_scene3d_ps4.cpp', 'src/render/ps4/gnm_scene3d_ps4.h', 'src/render/scene3d/flipbook.cpp'] count=16"
+      ]
+    },
+    {
+      "id": "B09",
+      "component": "p28_runtime",
+      "slice": "p28+p91",
+      "p85_blocker": "no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test exists only on agent-9/help-p28 and is not integrated",
+      "closure_requirement": "runtime_engine + runtime_entry_v2.md + host real-flow test",
+      "status": "CLOSED",
+      "closed": true,
+      "reason": "runtime_engine.* (src/ps4_app/runtime_engine.h, src/ps4_app/runtime_engine.cpp) + runtime_entry_v2.md (14105 B) + registered host real-flow test (tests/ps4_app/test_entry_real_flow.cpp) present",
+      "observed": [
+        "runtime_engine_header=['src/ps4_app/runtime_engine.h'] source=['src/ps4_app/runtime_engine.cpp'] sizes={'src/ps4_app/runtime_engine.h': 10205, 'src/ps4_app/runtime_engine.cpp': 37888}",
+        "runtime_entry_v2.md present=True bytes=14105",
+        "host_flow_test_files=['tests/ps4_app/test_entry_real_flow.cpp', 'tests/ps4_app/test_runtime_engine.cpp', 'tests/ps4_app/test_runtime_entry_flow.cpp', 'tests/ps4_app/test_runtime_real_flow.cpp'] registered=['tests/ps4_app/test_entry_real_flow.cpp', 'tests/ps4_app/test_runtime_engine.cpp', 'tests/ps4_app/test_runtime_entry_flow.cpp', 'tests/ps4_app/test_runtime_real_flow.cpp']"
+      ]
+    },
+    {
+      "id": "B10",
+      "component": "p30_release",
+      "slice": "p93",
+      "p85_blocker": "v2.1 repack with final p29+p28 runtime required (published PKG embeds p21 ELF 796913c1)",
+      "closure_requirement": "PKG v2.1 repack with final runtime",
+      "status": "REMAINING",
+      "closed": false,
+      "reason": "no verified new PKG v2.1+ artifact with packaged ELF != p21 796913c1 found in candidate evidence",
+      "observed": [
+        "component release_artifacts=BLOCKED p30_release=BLOCKED",
+        "release_tags_evidenced new=[] old=['ps4-fake-pkg-v1.0', 'ps4-fake-pkg-v2.0']",
+        "p21_elf_mentions_in_evidence=['analysis/release_gate/final/components.json', 'analysis/release_gate/final/live_release_verification_agent51.json', 'analysis/release_gate/final/release_gaps_wave5_agent11.json', 'analysis/release_gate/final/release_gaps_wave5_evidence_agent11.json', 'analysis/release_gate/final_verdict.json'] count=12",
+        "no ps4-fake-pkg-v2.1+ tag evidenced in candidate evidence JSON",
+        "evidence still references p21 packaged ELF 796913c1"
+      ]
+    },
+    {
+      "id": "B11",
+      "component": "p30_release",
+      "slice": "p30+p93",
+      "p85_blocker": "agent-4/p30 @75e5882 unmerged into main 4d32e97",
+      "closure_requirement": "p30 branch merged into candidate",
+      "status": "REMAINING",
+      "closed": false,
+      "reason": "p30 deliverables merged in candidate tree but p30_release component=BLOCKED",
+      "observed": [
+        "p30_deliverables_present=5/5 missing=[]",
+        "component p30_release=BLOCKED"
+      ]
+    },
+    {
+      "id": "B12",
+      "component": "docs_claims",
+      "slice": "console-hardware",
+      "p85_blocker": "0/12 console gates PASS; 12 PENDING with no PS4 hardware evidence",
+      "closure_requirement": "0/12 console gates PASS (docs truth)",
+      "status": "REMAINING",
+      "closed": false,
+      "reason": "no PS4 console evidence: console gates not 12/12 PASS",
+      "observed": [
+        "gates_pass=0 gates_pending=12 gates_fail=0",
+        "run_dir_verified=False record_complete=False"
+      ]
+    },
+    {
+      "id": "B13",
+      "component": "docs_claims",
+      "slice": "p94",
+      "p85_blocker": "canonical docs/register reconciliation is branch-local; origin/main 4d32e97 (b4cdd43c + 2 fleet doc commits) retains stale wave-4 claims",
+      "closure_requirement": "canonical docs/register reconciliation in candidate",
+      "status": "CLOSED",
+      "closed": true,
+      "reason": "p94 report delivered, canonical docs refreshed, 0 stale claims and signoff table consistent with gate",
+      "observed": [
+        "reports/tasks/p94.md valid=True bytes=24193",
+        "missing_or_tiny_docs=[]",
+        "stale_doc_hits=0 sample=[]",
+        "signoff_rows=12 pass=0 pending=12 fail=0 consistent_with_gate=True"
+      ]
+    },
+    {
+      "id": "B14",
+      "component": "docs_claims",
+      "slice": "p94",
+      "p85_blocker": "66-items dispositions: 37 partially addressed, 7 still open, 9 resolved on branch only, 6 hardware pending",
+      "closure_requirement": "66-item disposition reconciliation",
+      "status": "REMAINING",
+      "closed": false,
+      "reason": "p94 disposition evidence still reports open items: analysis/release_gate/p94_p85_blocker_audit.json:blockers[13].supporting_facts[0].expected.still_open=7; analysis/release_gate/p94_p85_blocker_audit.json:blockers[13].supporting_facts[0].actual.still_open=7; analysis/release_gate/p94_p85_blocker_audit.json:blockers[13].supporting_facts[12].expected.still_open=7; analysis/release_gate/p94_p85_blocker_audit.json:blockers[13].supporting_facts[12].actual.still_open=7",
+      "observed": [
+        "candidate_disposition_json_files=['analysis/release_gate/p94_doc_audit_agent8.json', 'analysis/release_gate/p94_p85_blocker_audit.json', 'analysis/release_gate/release_gaps_wave5_agent11.json', 'analysis/release_gate/release_gaps_wave5_evidence_agent11.json', 'analysis/release_gaps.json', 'analysis/release_gaps_wave5.json']",
+        "still_open=analysis/release_gate/p94_p85_blocker_audit.json:blockers[13].supporting_facts[0].expected.still_open=7; analysis/release_gate/p94_p85_blocker_audit.json:blockers[13].supporting_facts[0].actual.still_open=7; analysis/release_gate/p94_p85_blocker_audit.json:blockers[13].supporting_facts[12].expected.still_open=7; analysis/release_gate/p94_p85_blocker_audit.json:blockers[13].supporting_facts[12].actual.still_open=7; analysis/release_gate/release_gaps_wave5_agent11.json:subsystems[0].counts_by_disposition.still_open=2; analysis/release_gate/release_gaps_wave5_agent11.json:subsystems[1].counts_by_disposition.still_open=0; analysis/release_gate/release_gaps_wave5_agent11.json:subsystems[2].counts_by_disposition.still_open=1; analysis/release_gate/release_gaps_wave5_agent11.json:subsystems[3].counts_by_disposition.still_open=0",
+        "totals=analysis/release_gate/p94_doc_audit_agent8.json:signoff_table.register_counts.total=12; analysis/release_gate/p94_p85_blocker_audit.json:blockers[13].supporting_facts[13].expected.total=12; analysis/release_gate/p94_p85_blocker_audit.json:blockers[13].supporting_facts[13].actual.total=12; analysis/release_gate/p94_p85_blocker_audit.json:tree_context.total=19; analysis/release_gate/release_gaps_wave5_agent11.json:summary.items_total=66; analysis/release_gaps.json:snapshot.board.total=140; analysis/release_gaps_wave5.json:device_evaluator_subsystems.total=10; analysis/release_gaps_wave5.json:subsystems[0].remaining_items.total=64"
+      ]
+    },
+    {
+      "id": "B15",
+      "component": "docs_claims",
+      "slice": "p89+p90",
+      "p85_blocker": "wave-5 parity vs original and no-placeholder criteria unmet",
+      "closure_requirement": "wave-5 parity and no-placeholder criteria met",
+      "status": "REMAINING",
+      "closed": false,
+      "reason": "requires parity_original (B03) AND no_placeholder (B05) both closed",
+      "observed": [
+        "parity_closed=False",
+        "no_placeholder_closed=True"
+      ]
+    }
+  ],
+  "blocker_summary": {
+    "total": 15,
+    "closed": 7,
+    "remaining": 8,
+    "closed_ids": [
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "B08",
+      "B09",
+      "B13"
+    ],
+    "remaining_ids": [
+      "B01",
+      "B02",
+      "B03",
+      "B10",
+      "B11",
+      "B12",
+      "B14",
+      "B15"
+    ]
+  },
+  "summary": {
+    "overall": "VERIFICATION_FAILED",
+    "verification_ok": false,
+    "signoff_valid_release_ready": false,
+    "verdict_status": "BLOCKED",
+    "verdict_exit_code": 2,
+    "gate_exit_zero": false,
+    "release_ready": false,
+    "blockers_closed": 7,
+    "blockers_remaining": 8,
+    "remaining_ids": [
+      "B01",
+      "B02",
+      "B03",
+      "B10",
+      "B11",
+      "B12",
+      "B14",
+      "B15"
+    ],
+    "checks_passed": 35,
+    "checks_failed": 1
+  }
+}
