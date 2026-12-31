@@ -17,13 +17,13 @@ import datetime
 PROJECT = "aminegold2011-crypto/drunken-goddess-ps4"
 FLEETS = [
     ("fleet1", "aminegold202-crypto/drunken-goddess-ps4-fleet1",
-     pathlib.Path("/var/jb/var/mobile/deepseek/aminegold202-crypto.token"), range(1, 21)),
+     pathlib.Path("/var/jb/var/mobile/DeepSeek/aminegold202-crypto.token"), range(1, 21)),
     ("fleet2", "aminegold1970-bot/drunken-goddess-ps4-fleet2",
-     pathlib.Path("/var/jb/var/mobile/deepseek/aminegold1970-bot.token"), range(21, 41)),
+     pathlib.Path("/var/jb/var/mobile/DeepSeek/aminegold1970-bot.token"), range(21, 41)),
     ("canonical", "aminegold2011-crypto/drunken-goddess-ps4",
-     pathlib.Path("/var/jb/var/mobile/deepseek/aminegold2011-crypto.token"), range(41, 61)),
+     pathlib.Path("/var/jb/var/mobile/DeepSeek/aminegold2011-crypto.token"), range(41, 61)),
 ]
-CANON_TOKEN = pathlib.Path("/var/jb/var/mobile/deepseek/aminegold2011-crypto.token")
+CANON_TOKEN = pathlib.Path("/var/jb/var/mobile/DeepSeek/aminegold2011-crypto.token")
 STOP_FILE = pathlib.Path("/var/jb/tmp/opencode/ps4-rdp-keepalive.stop")
 STATE_FILE = pathlib.Path("/var/jb/tmp/opencode/ps4-rdp-keepalive-state.json")
 LOG_FILE = pathlib.Path("/var/jb/tmp/opencode/ps4-rdp-keepalive.log")

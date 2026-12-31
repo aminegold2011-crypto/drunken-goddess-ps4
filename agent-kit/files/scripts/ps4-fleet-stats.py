@@ -3,6 +3,7 @@
 
 Reads GitHub via REST/GraphQL using account token files (never prints tokens).
 """
+import base64
 import concurrent.futures
 import datetime
 import json
@@ -19,9 +20,9 @@ PROJECT = "aminegold2011-crypto/drunken-goddess-ps4"
 PROJECT_OWNER = "aminegold2011-crypto"
 PROJECT_NAME = "drunken-goddess-ps4"
 TOKENS = {
-    "canonical": pathlib.Path("/var/jb/var/mobile/deepseek/aminegold2011-crypto.token"),
-    "fleet1": pathlib.Path("/var/jb/var/mobile/deepseek/aminegold202-crypto.token"),
-    "fleet2": pathlib.Path("/var/jb/var/mobile/deepseek/aminegold1970-bot.token"),
+    "canonical": pathlib.Path("/var/jb/var/mobile/DeepSeek/aminegold2011-crypto.token"),
+    "fleet1": pathlib.Path("/var/jb/var/mobile/DeepSeek/aminegold202-crypto.token"),
+    "fleet2": pathlib.Path("/var/jb/var/mobile/DeepSeek/aminegold1970-bot.token"),
 }
 REPOS = {
     "fleet1": "aminegold202-crypto/drunken-goddess-ps4-fleet1",
@@ -102,7 +103,13 @@ def load_tasks():
         )
         data = json.loads(raw)
     except Exception:
-        data = json.loads((REPO_DIR / "board/tasks.json").read_text())
+        try:
+            data = json.loads((REPO_DIR / "board/tasks.json").read_text())
+        except Exception:
+            content = api("canonical", f"/repos/{PROJECT}/contents/board/tasks.json?ref=main")
+            if not (isinstance(content, dict) and content.get("content")):
+                raise
+            data = json.loads(base64.b64decode(content["content"]).decode("utf-8"))
     return data.get("tasks", data) if isinstance(data, dict) else data
 
 
