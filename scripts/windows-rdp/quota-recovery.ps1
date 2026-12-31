@@ -6,12 +6,14 @@ param([switch]$FunctionsOnly)
 # - Always opens a fresh OpenCode session per assignment (TASK.md written from board JSON).
 # - On idle: validates the pushed branch/report; if valid records done/helper-done and
 #   moves to the next board task; otherwise nudges the agent with exact validation errors.
-# - Periodically checkpoints workspace + OpenCode DB to the runner repo release agent-state.
+# - Periodically checkpoints workspace + .agent state to the runner repo release agent-state.
 # - On a new RDP: FIRST runs the OpenCode service restart (/restart equivalent) via
 #   the OpenCodeServiceRestart scheduled task, then creates the fresh session and
 #   sends the task prompt (or handles a completed assignment). Never prompts first.
-# - On free-limit: sends "complete", then automatically checkpoints, dispatches a
+# - On free-limit: records diagnostics and automatically checkpoints, dispatches a
 #   replacement RDP run for the same agent + runner image, and shuts this RDP down.
+#   (Never sends a synthetic "complete" prompt to a limited session: it only adds a
+#   fake turn to the transcript and burns a provider request.)
 #   A rolling cap (MaxLimitReplacementsPerHour) falls back to waiting on the same
 #   RDP when the provider limit is IP-wide and replacements cannot recover it.
 # - Checkpoint restore always restores workspace + .agent state so progress is kept,
@@ -757,24 +759,23 @@ function Invoke-TokenLimitShutdown {
     } catch {
       Write-Log "Diag capture error: $($_.Exception.Message)"
     }
-    # Rule: never delete a session without first sending "complete".
-    try {
-      $null = Send-OpenCodePrompt -Svc $Svc -SessionId $sid -Text "complete"
-      Write-Log "Sent 'complete' to limited session $sid before checkpoint/shutdown"
-    } catch {
-      Write-Log "Sending 'complete' to limited session $sid failed: $($_.Exception.Message)"
+    # Do NOT send a synthetic "complete" prompt to a free-limited session: the
+    # provider cannot answer while the quota is exhausted and it only appends a
+    # confusing fake turn to the transcript. Use the provider retryAfterMs.
+    $limitRetryAfterMs = Get-LimitRetryAfterMs -Check $null -Event $Event
+    if ($limitRetryAfterMs -le 0) {
+      $check = Test-SessionReply -Svc $Svc -SessionId $sid -TimeoutSeconds 6
+      if ($check.Status -eq "ok") {
+        $entry.status = "recovered"
+        $entry.recoveredAt = (Get-Date).ToUniversalTime().ToString("o")
+        $State.handledErrors[$fp] = $entry
+        if ($State.ContainsKey("sessionWaits") -and $State.sessionWaits) { $State.sessionWaits.Remove($sid) }
+        Save-WatchdogState -State $State
+        Write-Log "Free-limit recovered for session $sid; no shutdown."
+        return
+      }
+      $limitRetryAfterMs = Get-LimitRetryAfterMs -Check $check -Event $Event
     }
-    $check = Test-SessionReply -Svc $Svc -SessionId $sid -TimeoutSeconds $script:ProbeWaitSeconds
-    if ($check.Status -eq "ok") {
-      $entry.status = "recovered"
-      $entry.recoveredAt = (Get-Date).ToUniversalTime().ToString("o")
-      $State.handledErrors[$fp] = $entry
-      if ($State.ContainsKey("sessionWaits") -and $State.sessionWaits) { $State.sessionWaits.Remove($sid) }
-      Save-WatchdogState -State $State
-      Write-Log "Free-limit recovered for session $sid after 'complete' (status=$($check.Status)); no shutdown."
-      return
-    }
-    $limitRetryAfterMs = Get-LimitRetryAfterMs -Check $check -Event $Event
   }
 
   [void](Invoke-FreeLimitReplaceOrWait -Svc $Svc -State $State -Entry $entry -Fingerprint $fp -SessionId $sid -LimitRetryAfterMs $limitRetryAfterMs)
@@ -1085,6 +1086,10 @@ function Start-BoardTaskSession {
   } else {
     $prompt = "You are agent-$($script:AgentNumber) assigned OWNER of task $($Task.taskId) - $($Task.title). Read TASK.md in $($script:WorkDir) first, follow AGENTS.md, create/checkout branch $($Task.branch) with ps4-git.py start-task $($script:AgentNumber) $($Task.taskId), do the work in repo\, write final report $($Task.report), push with ps4-git.py deliver, then run fleet-board.py done $($Task.taskId) --agent $($script:AgentNumber) after validation passes. Work autonomously, verify with real commands, and do not stop until done is recorded (or report a concrete blocker with request-help)." + $teamNote
   }
+  # Visible freshness marker: the restored task prompt is otherwise identical on
+  # every fresh RDP, which makes a new session look like the old transcript.
+  $freshStamp = (Get-Date).ToUniversalTime().ToString('o')
+  $prompt = "[fresh-session $sid started $freshStamp run $($script:Cfg.runId)] " + $prompt
   try {
     $null = Send-OpenCodePrompt -Svc $Svc -SessionId $sid -Text $prompt
     Write-Log "Sent task prompt to session $sid (task=$($Task.taskId), helper=$([bool]$Task.helper), branch=$($Task.branch))"
