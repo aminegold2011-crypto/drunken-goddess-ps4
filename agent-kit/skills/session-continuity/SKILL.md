@@ -24,10 +24,11 @@ skill. Explicit user instructions override this skill's auto-resume trigger.
 
 OpenCode sessions start with fresh context. Persistent memory lives in
 `/var/jb/var/mobile/.local/share/opencode/files/memory/` on the phone. On RDP
-agents the share folder is a fresh per-RDP local folder at
-`%USERPROFILE%\.local\share\opencode\files\memory\` (never copied from the phone
-or repo and not restored; keep durable progress in `repo\` and `.agent\progress\`),
-and the previous-session transcript (season) is fetched externally to
+agents the share folder is synced into the repo at `repo\agent-kit\files\` and
+copied fresh into `%USERPROFILE%\.local\share\opencode\files\memory\` (a real
+local copy, not restored across replacement RDPs — re-provisioned from the repo;
+keep durable progress in `repo\` and `.agent\progress\`), and the previous-session
+transcript (season) is fetched externally to
 `.agent\session-log\latest.md`; it is saved in the repo at
 `seasons/agent-<N>/latest.md` on branch `agent-<N>/session-log`.
 

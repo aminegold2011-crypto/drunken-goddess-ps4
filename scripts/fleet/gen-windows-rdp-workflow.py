@@ -187,12 +187,13 @@ jobs:
           }}
           # Strict restore allowlist: only durable agent files are restored
           # (workspace repo/work, task progress/current-task, AGENTS.md/GLOBAL_AGENTS.md
-          # and agent-kit helpers). OpenCode runtime/session/auth/cache, share-folder
-          # files, diagnostics and Downloads are never restored. The previous-session
-          # season is archived externally to repo seasons/agent-<N>/latest.md (branch
-          # agent-<N>/session-log) and fetched by the watchdog into
-          # .agent/session-log/latest.md (not injected).
-          Write-Host "OpenCode runtime and share-folder files stay fresh; restored allowlisted agent files (repo/work + task progress + AGENTS/kit); fresh session will be created for $agent (workspace=$work)"
+          # and agent-kit helpers). OpenCode runtime/session/auth/cache, the local
+          # share-folder copy, diagnostics and Downloads are never restored; the
+          # profile share folder is re-provisioned fresh from repo agent-kit/files.
+          # The previous-session season is archived externally to repo
+          # seasons/agent-<N>/latest.md (branch agent-<N>/session-log) and fetched
+          # by the watchdog into .agent/session-log/latest.md (not injected).
+          Write-Host "OpenCode runtime left fresh; profile share folder re-provisioned from repo agent-kit/files; restored allowlisted agent files (repo/work + task progress + AGENTS/kit); fresh session will be created for $agent (workspace=$work)"
 
       - name: Refresh fleet helpers and shared skills after checkpoint restore
         shell: pwsh
@@ -214,16 +215,18 @@ jobs:
             $src = Join-Path $kit $f
             if (Test-Path -LiteralPath $src) {{ Copy-Item -LiteralPath $src -Destination (Join-Path $work $f) -Force }}
           }}
-          # Never carry the old phone .local snapshot or a restored repo copy into
-          # this RDP; setup creates a fresh per-RDP local share folder.
-          foreach ($staleShare in @((Join-Path $work "files"), (Join-Path $work "repo\agent-kit\files"))) {{
-            if (Test-Path -LiteralPath $staleShare) {{ Remove-Item -LiteralPath $staleShare -Recurse -Force -ErrorAction SilentlyContinue }}
-          }}
+          # The repo share snapshot (agent-kit\files, synced from the coordinator
+          # phone) stays in repo\agent-kit\files and is copied fresh into the RDP
+          # profile share folder by setup below. Only the old workspace files\
+          # mirror is removed; never delete the repo checkout's agent-kit\files.
+          $workspaceShare = Join-Path $work "files"
+          if (Test-Path -LiteralPath $workspaceShare) {{ Remove-Item -LiteralPath $workspaceShare -Recurse -Force -ErrorAction SilentlyContinue }}
           # Allowlisted restore keeps repo/work + .agent progress; kit helpers/skills/AGENTS
-          # are refreshed from this repository; the share folder is a fresh per-RDP local
-          # folder under %USERPROFILE%\.local\share\opencode\files (never synced from phone/repo).
+          # are refreshed from this repository; the share snapshot is provisioned fresh
+          # from repo agent-kit\files into %USERPROFILE%\.local\share\opencode\files
+          # (real local copy; never restored across replacement RDPs).
           # Container repo .git/config carries no token; ps4-git.py uses an env credential helper.
-          Write-Host "Refreshed fleet helpers + shared skills into $work (allowlisted agent files preserved; fresh per-RDP local share folder; no phone/repo share sync)"
+          Write-Host "Refreshed fleet helpers + shared skills into $work (allowlisted agent files preserved; share folder provisioned from repo agent-kit/files)"
 
       - name: Install board-driven watchdog and start OpenCode service
         shell: pwsh
@@ -247,7 +250,7 @@ jobs:
             -RdpUser "$env:DG_RDP_USER" -RdpPassword "$env:RDP_PASSWORD" `
             -AgentNumber $n -Repo "${{{{ github.repository }}}}" `
             -ProjectRepo "aminegold2011-crypto/drunken-goddess-ps4" `
-            -WorkDir $workDir @extraArgs
+            -WorkDir $workDir -ShareSourceDir "$env:GITHUB_WORKSPACE\project\agent-kit\files" @extraArgs
           if ($LASTEXITCODE -ne 0) {{ throw "setup-agent-automation.ps1 failed ($LASTEXITCODE)" }}
 
       - name: Enable RDP/SSH and join Tailscale as agent-N

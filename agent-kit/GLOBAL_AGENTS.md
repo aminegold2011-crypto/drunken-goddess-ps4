@@ -7,13 +7,15 @@ These resources are provisioned fresh on every RDP and are part of the agent wor
   - `faithful-reconstruction` - evidence-backed reconstruction rules and evidence ledger
   - `ios-port-playbook`, `monitor-agents`, `session-continuity`, `task-progress`, `user-instructions-first`
   Read the relevant skill before acting. They are copied from the coordinator's own skills on every RDP.
-- **Share folder / notes scratch:** each RDP gets its own fresh local folder at
-  `%USERPROFILE%\.local\share\opencode\files\` (empty at RDP start; NEVER copied
-  from the phone user's `.local` and NEVER checked out from the repo). It is
-  local-only scratch and is NOT restored across replacement RDPs:
-  - `%USERPROFILE%\.local\share\opencode\files\memory\` - optional temporary notes
-  - `%USERPROFILE%\.local\share\opencode\files\docs\` - optional temporary docs
-  - `%USERPROFILE%\.local\share\opencode\files\scripts\` - optional temporary scripts
+- **Share folder / notes and memory baseline:** the coordinator's current
+  `.local/share/opencode/files/` is synced into the repo at `agent-kit/files/`,
+  checked out with the repo clone at `repo\agent-kit\files\`, and copied fresh
+  into each RDP at `%USERPROFILE%\.local\share\opencode\files\` (a real local
+  copy, not a live junction to the phone). It is reference data and is NOT
+  restored across replacement RDPs (each RDP re-provisions it from the repo):
+  - `memory\` - `ACTIVE_TASK.md`, `user-preferences.md`, `projects\<name>\status.md`, etc.
+  - `docs\` - notes and guides
+  - `scripts\` - reusable helper scripts
   Keep durable work in `repo\` and `.agent\progress\`; phone paths like
   `/var/jb/var/mobile/.local/...` mentioned in phone-oriented skills do not exist here.
 - **External session transcript (season):** before every restart/replacement the watchdog saves the
@@ -34,10 +36,11 @@ These resources are provisioned fresh on every RDP and are part of the agent wor
   changes in the workspace, `work\` artifacts, `.agent\current-task.json`, and progress
   notes under `.agent\progress\` / `.agent\notes\` (plus AGENTS.md/GLOBAL_AGENTS.md and
   agent-kit helpers). Write durable findings in `repo\` and `.agent\progress\`; do not
-  keep progress only in the chat session or local share folder.
+  keep progress only in the chat session or share folder.
 - **Fresh runtime on every new RDP:** OpenCode CLI, OpenCode session DB/auth/cache/config,
-  the fresh local share folder under `%USERPROFILE%\.local\share\opencode\files\`,
-  diagnostics/downloads, watchdog/limit state, and old runs are NOT restored. The
+  the local share-folder copy under `%USERPROFILE%\.local\share\opencode\files\`
+  (re-provisioned from repo `agent-kit/files/`), diagnostics/downloads, watchdog/limit state,
+  and old runs are NOT restored. The
   watchdog runs `/restart` first, then fetches the external session archive and
   resumes the restored task in a brand-new OpenCode session.
 - **Full RDP control & peers:** you are local admin on your RDP (install any tools, edit repo

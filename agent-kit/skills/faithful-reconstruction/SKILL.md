@@ -154,7 +154,8 @@ as the original when the original code or UI was never run.
   save Evidence and cite it in the ledger.
 - Use `ios-port-playbook` for engine-specific pipelines and iOS packaging rules.
 - Project-specific findings go in the project's own docs/reports in `repo\`
-  or the per-RDP local scratch folder
-  `%USERPROFILE%\.local\share\opencode\files\memory\projects\<name>\` (a fresh
-  local folder for this RDP, never copied from the phone/repo and not restored),
-  not in this skill.
+  or the share folder snapshot at
+  `repo\agent-kit\files\memory\projects\<name>\` /
+  `%USERPROFILE%\.local\share\opencode\files\memory\projects\<name>\`
+  (provisioned fresh from the repo share snapshot on each RDP; local changes are
+  not restored), not in this skill.

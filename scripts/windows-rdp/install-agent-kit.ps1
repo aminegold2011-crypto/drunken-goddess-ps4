@@ -48,24 +48,26 @@ function Install-ProfileSkills {
   Write-Host "Installed OpenCode skills: $dest"
 }
 
-function Remove-ProfileFilesLink {
-  param([string]$ProfileDir)
+function Install-ProfileShareFiles {
+  param([string]$SourceShare, [string]$ProfileDir)
   $shareDir = Join-Path $ProfileDir ".local\share\opencode"
   New-Item -ItemType Directory -Force -Path $shareDir | Out-Null
-  $link = Join-Path $shareDir "files"
-  $existing = Get-Item -LiteralPath $link -Force -ErrorAction SilentlyContinue
+  $filesDir = Join-Path $shareDir "files"
+  $existing = Get-Item -LiteralPath $filesDir -Force -ErrorAction SilentlyContinue
   if ($existing -and (($existing.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0)) {
-    cmd.exe /c rmdir "$link" | Out-Null
-    Write-Host "Removed legacy OpenCode profile files junction: $link"
+    cmd.exe /c rmdir "$filesDir" | Out-Null
+    Write-Host "Removed legacy OpenCode profile files junction: $filesDir"
     $existing = $null
   }
-  if (-not (Test-Path -LiteralPath $link)) {
-    New-Item -ItemType Directory -Force -Path $link | Out-Null
-    Write-Host "Created fresh per-RDP OpenCode share folder: $link"
+  if ($SourceShare -and (Test-Path -LiteralPath $SourceShare)) {
+    Copy-TreeMirror -Source $SourceShare -Destination $filesDir
+    try { & icacls.exe $filesDir /grant "*S-1-5-11:(OI)(CI)M" /T /Q | Out-Null } catch {}
+    $shareCount = @(Get-ChildItem -LiteralPath $filesDir -Recurse -File -ErrorAction SilentlyContinue).Count
+    Write-Host "Provisioned OpenCode profile share folder from repo snapshot: $filesDir ($shareCount files)"
   } else {
-    Write-Host "OpenCode profile files path is a real local directory: $link"
+    New-Item -ItemType Directory -Force -Path $filesDir | Out-Null
+    Write-Host "WARNING: repo share snapshot not found at '$SourceShare'; created empty profile share folder: $filesDir"
   }
-  Write-Host "Per-RDP share folder is local only (never copied from phone/repo and never restored)"
 }
 
 function Resolve-KitDir {
@@ -209,14 +211,13 @@ if ($SkillsOnly) {
     # robocopy mirror avoids failing when the kit directory is in use (e.g. OpenCode cwd).
     Copy-TreeMirror -Source $sourceKit -Destination $kitDest
   }
-  # The kit carries agent rules, helpers, skills and project context only.
-  # Skills are copied read-only into the RDP profile below. Never carry any
-  # phone share-folder snapshot into the workspace: each RDP gets its own fresh
-  # local folder at %USERPROFILE%\.local\share\opencode\files (never restored).
-  foreach ($staleShare in @((Join-Path $kitDest "files"), (Join-Path $kitDest "repo\agent-kit\files"))) {
-    if (Test-Path -LiteralPath $staleShare) {
-      Remove-Item -LiteralPath $staleShare -Recurse -Force -ErrorAction SilentlyContinue
-    }
+  # The kit carries agent rules, helpers, skills, project context and the repo
+  # share snapshot (files\). Skills and the share snapshot are copied into the
+  # RDP profile below; do not keep a duplicate workspace files\ mirror. The
+  # canonical repo clone carries the same share snapshot at repo\agent-kit\files.
+  $workspaceFiles = Join-Path $kitDest "files"
+  if (Test-Path -LiteralPath $workspaceFiles) {
+    Remove-Item -LiteralPath $workspaceFiles -Recurse -Force -ErrorAction SilentlyContinue
   }
   Write-Host "Workspace directory: $kitDest"
 
@@ -297,9 +298,10 @@ if ($NoSkills) {
 }
 
 # Never restore OpenCode session/auth/cache/runtime data; each RDP starts with a
-# fresh OpenCode install. Deploy MCP config + skills only into the RDP profile;
-# the share folder is a fresh local directory under
-# %USERPROFILE%\.local\share\opencode\files and is never linked to phone/repo.
+# fresh OpenCode install. Deploy MCP config + skills into the profile, and copy
+# the repo share snapshot (agent-kit\files, synced from the coordinator phone)
+# into %USERPROFILE%\.local\share\opencode\files as a real local directory
+# (not a junction to the phone; re-provisioned fresh on every RDP, never restored).
 
 Update-OpenCodeConfig -ConfigPath (Join-Path $programDataDir "opencode.json") -NoMcp:$NoMcp
 Update-OpenCodeConfig -ConfigPath (Join-Path $env:USERPROFILE ".config\opencode\opencode.json") -NoMcp:$NoMcp
@@ -330,7 +332,7 @@ if ($NoSkills) {
     Write-Host "ReaSkillOnly mode: RDP profile skills contains only reverse-engineer-anything ($rdpSkillsDir)"
   }
 }
-Remove-ProfileFilesLink -ProfileDir $rdpHome
+Install-ProfileShareFiles -SourceShare (Join-Path $sourceKit "files") -ProfileDir $rdpHome
 
 $loginScript = @'
 $ErrorActionPreference = "SilentlyContinue"
@@ -347,7 +349,7 @@ if (Test-Path (Join-Path $programDataDir "opencode.json")) {
 if (Test-Path (Join-Path $programDataDir "cli.json")) {
   Copy-Item -Force (Join-Path $programDataDir "cli.json") (Join-Path $configDir "cli.json")
 }
-# Keep installed skills intact; share folder is the fresh per-RDP local folder under %USERPROFILE%\.local\share\opencode\files.
+# Keep installed skills and the provisioned profile share folder intact.
 '@
 Set-Content -LiteralPath $loginScriptPath -Value $loginScript -Encoding ASCII
 
@@ -373,11 +375,11 @@ if ($NoMcp) {
   Write-Host "MCP: REA config preserved from ProgramData opencode.json (mcp.servers.rea)"
 }
 if ($NoSkills) {
-  Write-Host "Skills: disabled (-NoSkills); no skills directory deployed to ProgramData or RDP profile; fresh per-RDP local share folder at %USERPROFILE%\.local\share\opencode\files (never copied from phone/repo and never restored)."
+  Write-Host "Skills: disabled (-NoSkills); no skills directory deployed to ProgramData or RDP profile; repo share snapshot copied to %USERPROFILE%\.local\share\opencode\files (real local copy; re-provisioned each RDP, never restored)."
 } elseif ($ReaSkillOnly) {
-  Write-Host "Skills: REA skill only (reverse-engineer-anything); shared kit skills disabled (-ReaSkillOnly); fresh per-RDP local share folder at %USERPROFILE%\.local\share\opencode\files (never copied from phone/repo and never restored)."
+  Write-Host "Skills: REA skill only (reverse-engineer-anything); shared kit skills disabled (-ReaSkillOnly); repo share snapshot copied to %USERPROFILE%\.local\share\opencode\files (real local copy; re-provisioned each RDP, never restored)."
 } else {
-  Write-Host "Skills: REA + shared skills installed into ProgramData and RDP profile .config\opencode\skills; fresh per-RDP local share folder at %USERPROFILE%\.local\share\opencode\files (never copied from phone/repo and never restored)."
+  Write-Host "Skills: REA + shared skills installed into ProgramData and RDP profile .config\opencode\skills; repo share snapshot copied to %USERPROFILE%\.local\share\opencode\files (real local copy; re-provisioned each RDP, never restored)."
 }
 Write-Host "Auto-accept permissions: session.permissions=autoaccept (cli.json)"
 Write-Host "OpenCode runtime left fresh (no restored session DB, auth, cache, watchdog/limit state)."

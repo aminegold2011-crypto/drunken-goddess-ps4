@@ -12,6 +12,7 @@ param(
   [string]$ProjectRepo = $(if ($env:DG_PROJECT_REPO) { $env:DG_PROJECT_REPO } else { "aminegold2011-crypto/drunken-goddess-ps4" }),
   [string]$ProjectToken = $env:PROJECT_TOKEN,
   [string]$WorkDir = "C:\dgps4-a1",
+  [string]$ShareSourceDir = "",
   [string]$SimpleTask = "",
   [switch]$NoSkills,
   [switch]$NoMcp,
@@ -30,6 +31,13 @@ if (-not $ProjectToken) {
 
 $programDataDir = "C:\ProgramData\opencode"
 $toolsDir = "C:\runner-tools"
+$resolvedShareSourceDir = $ShareSourceDir
+if (-not $resolvedShareSourceDir) {
+  try {
+    $candidateShareDir = Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) "agent-kit\files"
+    if (Test-Path -LiteralPath $candidateShareDir) { $resolvedShareSourceDir = $candidateShareDir }
+  } catch {}
+}
 $taskName = "OpenCodeAgentWatchdog"
 $configPath = Join-Path $programDataDir "runner-config.json"
 $startTaskName = "OpenCodeServiceStart"
@@ -65,7 +73,7 @@ function Copy-TreeMirror {
 }
 
 function Install-RdpProfileAssets {
-  param([string]$SourceWorkDir, [string]$ProfileCfgDir, [string]$ProfileShareDir)
+  param([string]$SourceWorkDir, [string]$ProfileCfgDir, [string]$ProfileShareDir, [string]$SourceShareDir)
   $skillsSrc = Join-Path $programDataDir "skills"
   if (-not (Test-Path -LiteralPath $skillsSrc)) { $skillsSrc = Join-Path $SourceWorkDir "skills" }
   $skillsDst = Join-Path $ProfileCfgDir "skills"
@@ -101,10 +109,15 @@ function Install-RdpProfileAssets {
     Write-Host "Removed legacy OpenCode profile files junction: $filesLink"
     $existing = $null
   }
-  if (-not (Test-Path -LiteralPath $filesLink)) {
+  if ($SourceShareDir -and (Test-Path -LiteralPath $SourceShareDir)) {
+    Copy-TreeMirror -Source $SourceShareDir -Destination $filesLink
+    try { & icacls.exe $filesLink /grant "*S-1-5-11:(OI)(CI)M" /T /Q | Out-Null } catch {}
+    $shareCount = @(Get-ChildItem -LiteralPath $filesLink -Recurse -File -ErrorAction SilentlyContinue).Count
+    Write-Host "Provisioned OpenCode profile share folder from repo snapshot: $filesLink ($shareCount files; re-provisioned each RDP, never restored)"
+  } else {
     New-Item -ItemType Directory -Force -Path $filesLink | Out-Null
+    Write-Host "WARNING: repo share snapshot not found at '$SourceShareDir'; created empty profile share folder: $filesLink"
   }
-  Write-Host "Per-RDP fresh OpenCode share folder: $filesLink (real local directory; never copied from phone/repo and never restored)"
 }
 
 # Remove any legacy VPN-era scheduled tasks/files.
@@ -302,11 +315,12 @@ if (-not (Test-Path -LiteralPath $rdpCfg)) {
 foreach ($stale in @((Join-Path $cfgDir "AGENTS.md"), (Join-Path $programDataDir "AGENTS.md"))) {
   if (Test-Path -LiteralPath $stale) { Remove-Item -LiteralPath $stale -Recurse -Force -ErrorAction SilentlyContinue }
 }
-# Provision the assistant's MCP + shared skills only. Each RDP gets a fresh local
-# share folder under %USERPROFILE%\.local\share\opencode\files (real directory,
-# never copied from the phone/repo and never restored); OpenCode runtime/session/
-# auth/cache state also starts fresh.
-Install-RdpProfileAssets -SourceWorkDir $WorkDir -ProfileCfgDir $cfgDir -ProfileShareDir $shareDir
+# Provision the assistant's MCP + shared skills, and copy the repo share snapshot
+# (agent-kit\files, synced from the coordinator phone) fresh into the profile at
+# %USERPROFILE%\.local\share\opencode\files (real local directory; not a junction
+# to the phone and never restored across replacement RDPs). OpenCode runtime/
+# session/auth/cache state also starts fresh.
+Install-RdpProfileAssets -SourceWorkDir $WorkDir -ProfileCfgDir $cfgDir -ProfileShareDir $shareDir -SourceShareDir $resolvedShareSourceDir
 foreach ($cfg in @($programDataCfg, $rdpCfg)) {
   Set-FullOpenCodePermissions -ConfigPath $cfg | Out-Null
 }
@@ -374,10 +388,10 @@ try {
 } catch { Write-SvcLog "agent env seed error: $($_.Exception.Message)" }
 
 # Refresh fresh minimal config from ProgramData (single source of truth) and
-# redeploy the bundled skills. The share folder is a fresh per-RDP local
-# directory under %USERPROFILE%\.local\share\opencode\files (never copied from
-# the phone/repo and never restored). Never restore OpenCode DB/session/auth/
-# cache state: every RDP installs OpenCode fresh.
+# redeploy the bundled skills. The profile share folder under
+# %USERPROFILE%\.local\share\opencode\files is a real local copy provisioned
+# from the repo agent-kit\files snapshot by install/setup (not restored). Never
+# restore OpenCode DB/session/auth/cache state: every RDP installs OpenCode fresh.
 try {
   $pd = "C:\ProgramData\opencode"
   $cfgDir = Join-Path $env:USERPROFILE ".config\opencode"
@@ -406,7 +420,7 @@ try {
   if (-not (Test-Path -LiteralPath $filesDir)) {
     New-Item -ItemType Directory -Force -Path $filesDir | Out-Null
   }
-  Write-SvcLog "profile config refreshed from fresh ProgramData (MCP) + skills from ProgramData\skills; fresh per-RDP local share folder $filesDir (never copied from phone/repo and never restored); OpenCode runtime stays fresh"
+  Write-SvcLog "profile config refreshed from ProgramData (MCP) + skills from ProgramData\skills; profile share folder $filesDir (provisioned from repo agent-kit\files snapshot; re-provisioned each RDP, never restored); OpenCode runtime stays fresh"
 } catch { Write-SvcLog "config refresh error: $($_.Exception.Message)" }
 
 try {
