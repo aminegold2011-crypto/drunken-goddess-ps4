@@ -23,6 +23,12 @@
 
 # Drunken Goddess PS4 — status
 
+## 2026-12-31 10:55 UTC — fleet restore allowlist fixed; only agent-20 test RDP active
+- All 60 active windows-rdp runs cancelled (20/20/20); keepalive stopped (stop file set); 0 other RDPs.
+- Canonical `8a4b29e` checkpoint restore/save strict allowlist: workspace `repo/**`, `work/**`, `TASK.md`, `AGENTS.md`, `GLOBAL_AGENTS.md`, `bin/**`, `skills/**`, `.agent/current-task.json` (sanitized), `.agent/progress|notes/**`; skips OpenCode state/DB/config/cache, home-memory `files/**`, runtime/watchdog/diag, Downloads, everything else. Docs/prompts updated. Synthetic tests PASS.
+- Fleet1 `4e64c6e`, Fleet2 `caaa952` workflow comments updated.
+- Dispatched only fleet1 agent-20 run `52951000620` (10:49:14Z); restore step 13 + refresh 14 + watchdog 15 all SUCCESS; Tailscale step in progress at log time.
+
 ## 2026-12-30 19:42 UTC — USER DIRECTIVE: p93 PKG must be ONE file, not parts
 - User: "in that rdp make its pkg one file not parts". Sent fleet-talk directive (lobby + #p93 + DMs a51/a30/a14/a58/a40/a20): single full `.pkg` file only, no split parts/part-aa; include the 3 missing hard-required /app0 files (a20 finding); PkgTool 28/0 validate + extract; upload interim TEST-ONLY full pkg (2,783,248,384 B sha 6c411665...) as ONE file to gofile/large host and report link+sha256+bytes; final v2.1 2,578,644,992 B also single file; GitHub draft stays unpublished. Verifiers a14/a58/a40/a20 to independently confirm one-file sha/size/validate.
 - Deleted leftover split part `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-aa` (asset 973413383, 1,992,294,400 B) from unpublished draft release `ps4-fake-pkg-v2.1` (id 504364633); draft now contains only build-info.txt. a51 run 52818507386 still active. Wake up via keepalive/automation; no gofile link reported yet.
