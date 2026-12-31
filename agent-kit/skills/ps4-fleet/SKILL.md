@@ -72,6 +72,15 @@ this crash error is fixed/verified.
   you as HELPER on an active task (all 60 agents on the remaining DG slices; explicit
   `request-help` first). Owners must request help on big/slow tasks and split concrete
   subtasks in the task thread; helpers deliver `helper-progress` / `helper-done`.
+- **Helpers must debug, review, and compare against the original game:** every DG
+  helper (p93, p95, and all DG tasks) must do real debugging and independent review,
+  not just packaging or re-running gates. Compare behavior, rendering, UI/scoring,
+  audio/video, level/data, save-load and crash fixes against the original game cache
+  (`C:\dgps4-cache\original`: exe dumps/pseudocode/xrefs, cooked data, WARP/original
+  runtime traces, capture goldens, p20 playthrough parity). Reproduce owner/peer
+  claims with real commands and push concrete bugs, mismatch lists, verified fixes
+  and exact evidence on your `agent-<N>/help-<task>` branch. Never rubber-stamp or
+  accept placeholders/fake passes.
 
 ## Board and lifecycle
 
