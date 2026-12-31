@@ -162,16 +162,23 @@ RESTORE_ALLOWED_PREFIXES = (
     "workspace/bin/",
     "workspace/skills/",
 )
+# Phone share-folder snapshots or per-RDP local share folders are never durable.
+SHARE_EXCLUDED_PREFIXES = (
+    "workspace/files/",
+    "workspace/repo/agent-kit/files/",
+)
 
 
 def _is_restore_allowed(key):
     """Explicit allowlist of durable agent files safe/useful to restore.
 
     Anything not listed here is skipped even if an old manifest contains it:
-    OpenCode state/session DB/config/auth/cache, the share folder, .agent runtime/
-    watchdog/session-log state and diagnostics, Downloads, and stale scratch paths
-    outside repo/work.
+    OpenCode state/session DB/config/auth/cache, the share folder (phone snapshot
+    or fresh per-RDP local copy), .agent runtime/watchdog/session-log state and
+    diagnostics, Downloads, and stale scratch paths outside repo/work.
     """
+    if key.startswith(SHARE_EXCLUDED_PREFIXES):
+        return False
     if key in RESTORE_ALLOWED_EXACT:
         return True
     if key.startswith(RESTORE_ALLOWED_PREFIXES):

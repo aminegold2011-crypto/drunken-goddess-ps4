@@ -181,11 +181,16 @@ jobs:
             $src = Join-Path $kit $f
             if (Test-Path -LiteralPath $src) { Copy-Item -LiteralPath $src -Destination (Join-Path $work $f) -Force }
           }
+          # Never carry the old phone .local snapshot or a restored repo copy into
+          # this RDP; setup creates a fresh per-RDP local share folder.
+          foreach ($staleShare in @((Join-Path $work "files"), (Join-Path $work "repo\agent-kit\files"))) {
+            if (Test-Path -LiteralPath $staleShare) { Remove-Item -LiteralPath $staleShare -Recurse -Force -ErrorAction SilentlyContinue }
+          }
           # Allowlisted restore keeps repo/work + .agent progress; kit helpers/skills/AGENTS
-          # are refreshed from this repository; the share folder is read externally from
-          # repo\agent-kit\files (never linked into the OpenCode profile).
+          # are refreshed from this repository; the share folder is a fresh per-RDP local
+          # folder under %USERPROFILE%\.local\share\opencode\files (never synced from phone/repo).
           # Container repo .git/config carries no token; ps4-git.py uses an env credential helper.
-          Write-Host "Refreshed fleet helpers + shared skills into $work (allowlisted agent files preserved; share folder read externally from repo\agent-kit\files)"
+          Write-Host "Refreshed fleet helpers + shared skills into $work (allowlisted agent files preserved; fresh per-RDP local share folder; no phone/repo share sync)"
 
       - name: Install board-driven watchdog and start OpenCode service
         shell: pwsh

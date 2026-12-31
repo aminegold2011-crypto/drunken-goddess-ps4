@@ -47,16 +47,21 @@ function Install-ProfileSkills {
 function Remove-ProfileFilesLink {
   param([string]$ProfileDir)
   $shareDir = Join-Path $ProfileDir ".local\share\opencode"
-  if (-not (Test-Path -LiteralPath $shareDir)) { return }
+  New-Item -ItemType Directory -Force -Path $shareDir | Out-Null
   $link = Join-Path $shareDir "files"
   $existing = Get-Item -LiteralPath $link -Force -ErrorAction SilentlyContinue
-  if (-not $existing) { return }
-  if (($existing.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) {
+  if ($existing -and (($existing.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0)) {
     cmd.exe /c rmdir "$link" | Out-Null
-    Write-Host "Removed legacy OpenCode profile files junction: $link (share folder is read externally from repo\agent-kit\files)"
-  } else {
-    Write-Host "OpenCode profile files path is a real directory; leaving it untouched: $link"
+    Write-Host "Removed legacy OpenCode profile files junction: $link"
+    $existing = $null
   }
+  if (-not (Test-Path -LiteralPath $link)) {
+    New-Item -ItemType Directory -Force -Path $link | Out-Null
+    Write-Host "Created fresh per-RDP OpenCode share folder: $link"
+  } else {
+    Write-Host "OpenCode profile files path is a real local directory: $link"
+  }
+  Write-Host "Per-RDP share folder is local only (never copied from phone/repo and never restored)"
 }
 
 function Resolve-KitDir {
@@ -180,13 +185,14 @@ if (-not (Test-Path -LiteralPath $kitDest)) {
   # robocopy mirror avoids failing when the kit directory is in use (e.g. OpenCode cwd).
   Copy-TreeMirror -Source $sourceKit -Destination $kitDest
 }
-# The kit carries the shared skills plus the notes/docs/memory share folder.
-# Skills are copied read-only into the RDP profile below. The share folder stays
-# in the canonical repo checkout (repo\agent-kit\files) and is read externally;
-# do not keep a workspace mirror or inject it into the OpenCode profile.
-$workspaceFiles = Join-Path $kitDest "files"
-if (Test-Path -LiteralPath $workspaceFiles) {
-  Remove-Item -LiteralPath $workspaceFiles -Recurse -Force -ErrorAction SilentlyContinue
+# The kit carries agent rules, helpers, skills and project context only.
+# Skills are copied read-only into the RDP profile below. Never carry any
+# phone share-folder snapshot into the workspace: each RDP gets its own fresh
+# local folder at %USERPROFILE%\.local\share\opencode\files (never restored).
+foreach ($staleShare in @((Join-Path $kitDest "files"), (Join-Path $kitDest "repo\agent-kit\files"))) {
+  if (Test-Path -LiteralPath $staleShare) {
+    Remove-Item -LiteralPath $staleShare -Recurse -Force -ErrorAction SilentlyContinue
+  }
 }
 Write-Host "Workspace directory: $kitDest"
 
@@ -221,8 +227,9 @@ foreach ($stale in @((Join-Path $programDataDir "skills"), (Join-Path $programDa
 
 # Never restore OpenCode session/auth/cache/runtime data; each RDP starts with a
 # fresh OpenCode install. Only the minimal fresh config plus the deliberate
-# skills are deployed into the RDP profile; share folder/memory is read
-# externally from repo\agent-kit\files and never linked into the profile.
+# skills are deployed into the RDP profile; the share folder is a fresh local
+# directory under %USERPROFILE%\.local\share\opencode\files and is never linked
+# to the phone or repo.
 
 Update-OpenCodeConfig -ConfigPath (Join-Path $programDataDir "opencode.json")
 Update-OpenCodeConfig -ConfigPath (Join-Path $env:USERPROFILE ".config\opencode\opencode.json")
@@ -259,7 +266,7 @@ if (Test-Path (Join-Path $programDataDir "opencode.json")) {
 if (Test-Path (Join-Path $programDataDir "cli.json")) {
   Copy-Item -Force (Join-Path $programDataDir "cli.json") (Join-Path $configDir "cli.json")
 }
-# Keep installed skills intact; share folder is read externally from repo\agent-kit\files.
+# Keep installed skills intact; share folder is the fresh per-RDP local folder under %USERPROFILE%\.local\share\opencode\files.
 '@
 Set-Content -LiteralPath $loginScriptPath -Value $loginScript -Encoding ASCII
 
@@ -275,7 +282,7 @@ Set-Content -LiteralPath (Join-Path $startupDir "rdp-agent-kit.vbs") -Value $sta
 
 Write-Host "Agent kit installed: $kitDest"
 Write-Host "Instructions: workdir AGENTS.md + GLOBAL_AGENTS.md (no MCP servers or duplicate instruction files)"
-Write-Host "Shared skills: provisioned into the RDP profile; share folder/notes/memory is read externally from repo\agent-kit\files (no profile files junction)."
+Write-Host "Shared skills: provisioned into the RDP profile; fresh per-RDP local share folder at %USERPROFILE%\.local\share\opencode\files (never copied from phone/repo and never restored)."
 Write-Host "Auto-accept permissions: session.permissions=autoaccept (cli.json)"
 Write-Host "OpenCode runtime left fresh (no restored session DB, auth, cache, watchdog/limit state)."
 Write-Host "RDP profile configs: $rdpCfgDir (user=$RdpUser, profile=$rdpHome) - fresh minimal config + bundled skills."

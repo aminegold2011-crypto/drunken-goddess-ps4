@@ -77,8 +77,12 @@ function Install-RdpProfileAssets {
   if ($existing -and (($existing.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0)) {
     cmd.exe /c rmdir "$filesLink" | Out-Null
     Write-Host "Removed legacy OpenCode profile files junction: $filesLink"
+    $existing = $null
   }
-  Write-Host "Share folder/notes/memory is read externally from repo\agent-kit\files (no profile files link/injection)"
+  if (-not (Test-Path -LiteralPath $filesLink)) {
+    New-Item -ItemType Directory -Force -Path $filesLink | Out-Null
+  }
+  Write-Host "Per-RDP fresh OpenCode share folder: $filesLink (real local directory; never copied from phone/repo and never restored)"
 }
 
 # Remove any legacy VPN-era scheduled tasks/files.
@@ -145,9 +149,10 @@ try { $rdpSid = (Get-LocalUser -Name $RdpUser -ErrorAction Stop).SID.Value } cat
 $cfgDir = Join-Path $userHome ".config\opencode"
 $stateDir = Join-Path $userHome ".local\state\opencode"
 $shareDir = Join-Path $userHome ".local\share\opencode"
+$shareFilesDir = Join-Path $shareDir "files"
 $downloadsDir = Join-Path $userHome "Downloads"
 $checkpointStateDir = Join-Path $programDataDir "checkpoint"
-New-Item -ItemType Directory -Force -Path $cfgDir, $stateDir, $shareDir, $downloadsDir, $checkpointStateDir | Out-Null
+New-Item -ItemType Directory -Force -Path $cfgDir, $stateDir, $shareDir, $shareFilesDir, $downloadsDir, $checkpointStateDir | Out-Null
 
 $config = [ordered]@{
   agent = $AgentNumber
@@ -270,9 +275,10 @@ if (-not (Test-Path -LiteralPath $rdpCfg)) {
 foreach ($stale in @((Join-Path $cfgDir "AGENTS.md"), (Join-Path $programDataDir "AGENTS.md"), (Join-Path $programDataDir "skills"))) {
   if (Test-Path -LiteralPath $stale) { Remove-Item -LiteralPath $stale -Recurse -Force -ErrorAction SilentlyContinue }
 }
-# Provision the assistant's shared skills only. The share folder/notes/memory is
-# read externally from repo\agent-kit\files and is never linked into the OpenCode
-# profile; OpenCode runtime/session/auth/cache state still starts fresh.
+# Provision the assistant's shared skills only. Each RDP gets a fresh local
+# share folder under %USERPROFILE%\.local\share\opencode\files (real directory,
+# never copied from the phone/repo and never restored); OpenCode runtime/session/
+# auth/cache state also starts fresh.
 Install-RdpProfileAssets -SourceWorkDir $WorkDir -ProfileCfgDir $cfgDir -ProfileShareDir $shareDir
 foreach ($cfg in @($programDataCfg, $rdpCfg)) {
   Set-FullOpenCodePermissions -ConfigPath $cfg | Out-Null
@@ -371,13 +377,15 @@ try {
 } catch { Write-SvcLog "agent env seed error: $($_.Exception.Message)" }
 
 # Refresh fresh minimal config from ProgramData (single source of truth) and
-# redeploy the bundled skills. The share folder/notes/memory is read externally
-# from repo\agent-kit\files, never linked into the OpenCode profile. Never restore
-# OpenCode DB/session/auth/cache state: every RDP installs OpenCode fresh.
+# redeploy the bundled skills. The share folder is a fresh per-RDP local
+# directory under %USERPROFILE%\.local\share\opencode\files (never copied from
+# the phone/repo and never restored). Never restore OpenCode DB/session/auth/
+# cache state: every RDP installs OpenCode fresh.
 try {
   $pd = "C:\ProgramData\opencode"
   $cfgDir = Join-Path $env:USERPROFILE ".config\opencode"
   $shareDir = Join-Path $env:USERPROFILE ".local\share\opencode"
+  $filesDir = Join-Path $shareDir "files"
   $stateDir = Join-Path $env:USERPROFILE ".local\state\opencode"
   New-Item -ItemType Directory -Force -Path $cfgDir, $shareDir, $stateDir, (Join-Path $env:USERPROFILE "Downloads") | Out-Null
   foreach ($name in @("opencode.json", "cli.json")) {
@@ -393,12 +401,15 @@ try {
     New-Item -ItemType Directory -Force -Path $skillsDst | Out-Null
     & robocopy.exe $skillsSrc $skillsDst /MIR /NFL /NDL /NJH /NJS /NP | Out-Null
   }
-  $filesLink = Join-Path $shareDir "files"
-  $existingFiles = Get-Item -LiteralPath $filesLink -Force -ErrorAction SilentlyContinue
+  $existingFiles = Get-Item -LiteralPath $filesDir -Force -ErrorAction SilentlyContinue
   if ($existingFiles -and (($existingFiles.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0)) {
-    cmd.exe /c rmdir "$filesLink" | Out-Null
+    cmd.exe /c rmdir "$filesDir" | Out-Null
+    $existingFiles = $null
   }
-  Write-SvcLog "profile config refreshed from fresh ProgramData + bundled skills; share folder read externally from repo\agent-kit\files (no profile files link); OpenCode runtime stays fresh"
+  if (-not (Test-Path -LiteralPath $filesDir)) {
+    New-Item -ItemType Directory -Force -Path $filesDir | Out-Null
+  }
+  Write-SvcLog "profile config refreshed from fresh ProgramData + bundled skills; fresh per-RDP local share folder $filesDir (never copied from phone/repo and never restored); OpenCode runtime stays fresh"
 } catch { Write-SvcLog "config refresh error: $($_.Exception.Message)" }
 
 try {

@@ -25,7 +25,7 @@ the repo, checkpoints durable progress and automatically dispatches a brand-new
 RDP for this agent (fresh OpenCode, `/restart` first, restored task, external
 session season at `.agent\session-log\latest.md`, saved externally in repo `seasons\agent-<N>\latest.md`
 on archive branch `agent-<N>/session-log`); keep progress in git branches,
-`repo\agent-kit\files\memory\` (read-only share baseline) and `.agent\progress\`.
+`%USERPROFILE%\.local\share\opencode\files\memory\` (fresh per-RDP local scratch, not restored) and `.agent\progress\`.
 You may pick any OpenCode model per task (`.agent\model.json` or `/models`), pick
 tasks from the board, split long or time-limited tasks, and assign concrete
 subtasks to peer RDP agents.
