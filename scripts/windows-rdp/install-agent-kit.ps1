@@ -35,6 +35,33 @@ function Copy-TreeMirror {
   if ($LASTEXITCODE -ge 8) { throw "robocopy failed (exit $LASTEXITCODE): $Source -> $Destination" }
 }
 
+function Install-ProfileSkills {
+  param([string]$SourceSkills, [string]$ProfileCfgDir)
+  if (-not (Test-Path -LiteralPath $SourceSkills)) { return }
+  $dest = Join-Path $ProfileCfgDir "skills"
+  Copy-TreeMirror -Source $SourceSkills -Destination $dest
+  try { & icacls.exe $dest /grant "*S-1-5-11:(OI)(CI)RX" /T /Q | Out-Null } catch {}
+  Write-Host "Installed OpenCode skills: $dest"
+}
+
+function Reset-ProfileFilesJunction {
+  param([string]$ProfileDir, [string]$FilesTarget)
+  if (-not (Test-Path -LiteralPath $FilesTarget)) { return }
+  $shareDir = Join-Path $ProfileDir ".local\share\opencode"
+  New-Item -ItemType Directory -Force -Path $shareDir | Out-Null
+  $link = Join-Path $shareDir "files"
+  $existing = Get-Item -LiteralPath $link -Force -ErrorAction SilentlyContinue
+  if ($existing) {
+    if (($existing.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) {
+      cmd.exe /c rmdir "$link" | Out-Null
+    } else {
+      Remove-Item -LiteralPath $link -Recurse -Force -ErrorAction Stop
+    }
+  }
+  New-Item -ItemType Junction -Path $link -Target $FilesTarget -ErrorAction Stop | Out-Null
+  Write-Host "Persistent notes/memory workspace: $link -> $FilesTarget"
+}
+
 function Resolve-KitDir {
   param([string]$Requested, [string]$Repository, [string]$Branch)
   if ($Requested -and (Test-Path (Join-Path $Requested "AGENTS.md"))) {
@@ -81,9 +108,9 @@ function Update-OpenCodeConfig {
   if (-not $doc.PSObject.Properties['$schema']) {
     Set-Prop $doc '$schema' 'https://opencode.ai/config.json'
   }
-  # Minimal config: no MCP servers and no extra instruction paths. The only
-  # agent instructions are the workdir AGENTS.md (auto-loaded from the project
-  # root), so the prompt is not duplicated three times.
+  # Minimal runtime config: no MCP servers and no extra instruction paths.
+  # Workdir AGENTS.md is the instruction entrypoint; shared skills are installed
+  # separately under the RDP profile .config\opencode\skills.
   foreach ($extraName in @('mcp', 'instructions')) {
     if ($doc.PSObject.Properties[$extraName]) { $doc.PSObject.Properties.Remove($extraName) }
   }
@@ -156,9 +183,8 @@ if (-not (Test-Path -LiteralPath $kitDest)) {
   # robocopy mirror avoids failing when the kit directory is in use (e.g. OpenCode cwd).
   Copy-TreeMirror -Source $sourceKit -Destination $kitDest
 }
-# Keep only the workdir AGENTS.md as agent instructions; do not deploy skills.
-$kitSkills = Join-Path $kitDest "skills"
-if (Test-Path -LiteralPath $kitSkills) { Remove-Item -LiteralPath $kitSkills -Recurse -Force -ErrorAction SilentlyContinue }
+# The kit carries the shared skills, notes/docs and memory bundle. Workspace
+# skills are kept for reference and copied read-only into the RDP profile below.
 Write-Host "Workspace directory: $kitDest"
 
 # Keep the historical C:\agent-kit path working for docs/tasks that mention it,
@@ -190,8 +216,9 @@ foreach ($stale in @((Join-Path $programDataDir "skills"), (Join-Path $programDa
   if (Test-Path -LiteralPath $stale) { Remove-Item -LiteralPath $stale -Recurse -Force -ErrorAction SilentlyContinue }
 }
 
-# Never copy/restore OpenCode user data/files; each RDP starts with a fresh
-# OpenCode profile. Only the minimal fresh config below is generated locally.
+# Never restore OpenCode session/auth/cache/runtime data; each RDP starts with a
+# fresh OpenCode install. Only the minimal fresh config plus the deliberate
+# skills + notes/memory bundle are deployed into the RDP profile.
 
 Update-OpenCodeConfig -ConfigPath (Join-Path $programDataDir "opencode.json")
 Update-OpenCodeConfig -ConfigPath (Join-Path $env:USERPROFILE ".config\opencode\opencode.json")
@@ -206,11 +233,12 @@ if (-not (Test-Path -LiteralPath $rdpCfgPath)) {
   # Seed from the minimal ProgramData config.
   Copy-Item -LiteralPath (Join-Path $programDataDir "opencode.json") -Destination $rdpCfgPath -Force
 }
-foreach ($stale in @((Join-Path $rdpCfgDir "AGENTS.md"), (Join-Path $rdpCfgDir "skills"))) {
-  if (Test-Path -LiteralPath $stale) { Remove-Item -LiteralPath $stale -Recurse -Force -ErrorAction SilentlyContinue }
-}
+$staleAgents = Join-Path $rdpCfgDir "AGENTS.md"
+if (Test-Path -LiteralPath $staleAgents) { Remove-Item -LiteralPath $staleAgents -Recurse -Force -ErrorAction SilentlyContinue }
 Update-OpenCodeConfig -ConfigPath $rdpCfgPath
 Update-OpenCodeCliConfig -ConfigPath (Join-Path $rdpCfgDir "cli.json")
+Install-ProfileSkills -SourceSkills (Join-Path $kitDest "skills") -ProfileCfgDir $rdpCfgDir
+Reset-ProfileFilesJunction -ProfileDir $rdpHome -FilesTarget (Join-Path $kitDest "files")
 
 $loginScript = @'
 $ErrorActionPreference = "SilentlyContinue"
@@ -219,15 +247,15 @@ $homeDir = $env:USERPROFILE
 if (-not $homeDir) { exit 0 }
 $configDir = Join-Path $homeDir ".config\opencode"
 New-Item -ItemType Directory -Force -Path $configDir | Out-Null
-foreach ($stale in @((Join-Path $configDir "AGENTS.md"), (Join-Path $configDir "skills"))) {
-  if (Test-Path -LiteralPath $stale) { Remove-Item -LiteralPath $stale -Recurse -Force -ErrorAction SilentlyContinue }
-}
+$staleAgents = Join-Path $configDir "AGENTS.md"
+if (Test-Path -LiteralPath $staleAgents) { Remove-Item -LiteralPath $staleAgents -Recurse -Force }
 if (Test-Path (Join-Path $programDataDir "opencode.json")) {
   Copy-Item -Force (Join-Path $programDataDir "opencode.json") (Join-Path $configDir "opencode.json")
 }
 if (Test-Path (Join-Path $programDataDir "cli.json")) {
   Copy-Item -Force (Join-Path $programDataDir "cli.json") (Join-Path $configDir "cli.json")
 }
+# Keep installed skills and the persistent files/memory junction intact.
 '@
 Set-Content -LiteralPath $loginScriptPath -Value $loginScript -Encoding ASCII
 
@@ -242,7 +270,8 @@ Set-Content -LiteralPath (Join-Path $startupDir "rdp-agent-kit.vbs") -Value $sta
 & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $loginScriptPath
 
 Write-Host "Agent kit installed: $kitDest"
-Write-Host "Instructions: workdir AGENTS.md only (no MCP servers, no skills, no duplicate instruction files)"
+Write-Host "Instructions: workdir AGENTS.md + GLOBAL_AGENTS.md (no MCP servers or duplicate instruction files)"
+Write-Host "Shared skills/notes/memory: provisioned from agent-kit into the RDP profile and workspace files junction"
 Write-Host "Auto-accept permissions: session.permissions=autoaccept (cli.json)"
-Write-Host "OpenCode data/state left fresh (no restored OpenCode files, memory, config, session or DB)."
-Write-Host "RDP profile configs: $rdpCfgDir (user=$RdpUser, profile=$rdpHome) - generated fresh minimal config only."
+Write-Host "OpenCode runtime left fresh (no restored session DB, auth, cache, watchdog/limit state)."
+Write-Host "RDP profile configs: $rdpCfgDir (user=$RdpUser, profile=$rdpHome) - fresh minimal config + bundled skills/files."

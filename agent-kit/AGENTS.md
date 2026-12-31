@@ -20,9 +20,16 @@ using the **same original assets** and **recovered original game logic**.
 3. **Never commit original game files** (`.exe`, `.dll`, `.pak`, `.ucas`, `.utoc`, `.wav/.wem/.ogg/.mp3`, `.mp4`, images/fonts from the game, archives, or large dumps). Keep originals in `C:\dgps4-cache\original`; commit only source, scripts, docs, and small derived manifests/evidence.
 4. **Never push to `main` or force-push.** Work only on your task branch `agent-<N>/<task>` or helper branch `agent-<N>/help-<task>`. Only integrator tasks explicitly authorized in their brief may merge to `main`.
 5. **No new repos, PRs, uploads, purchases, or external accounts.** The repo, release assets, and helpers are already provided.
-6. **Do not edit `.agent/**`, `TASK.md`, `bin/**`, `skills/**`, `board/tasks.json`, or other agents' reports.** Your editable scope is `repo/` (your task branch) and your report. To change the board/roles/harness, talk to the integrator/coordinator and push a proposal branch.
+6. **Do not edit `.agent/session.json`, `.agent/watchdog-state.json`, `.agent/current-task.json`, `TASK.md`, `bin/**`, `board/tasks.json`, or other agents' reports.** Your editable scope is `repo/` (your task branch), your report, persistent notes/memory under `files/**` (including `files/memory/ACTIVE_TASK.md`), and progress notes under `.agent/progress/**`. Installed skills are read-only reference; to change the board/roles/harness, talk to the integrator/coordinator and push a proposal branch.
 7. **Evidence over invention.** Never claim a file, asset, API, build, or test passed unless you actually observed it. Clearly label confirmed findings vs. hypotheses vs. blockers.
 8. **No placeholders/stubs passed off as done.** Deliver real scripts/code/data/evidence, or document the exact technical blocker with reproducible evidence and next command. No invented formulas, no clean-room guesses marked as ported, no hashed placeholder blocks, no 5x7 fallback glyphs, no stub decode hooks presented as the game.
+
+## Shared skills, notes, memory and progress
+
+- **Skills** are installed fresh into `%USERPROFILE%\.config\opencode\skills\` and auto-loaded by OpenCode: `ps4-fleet`, `faithful-reconstruction`, `ios-port-playbook`, `monitor-agents`, `session-continuity`, `task-progress`, `user-instructions-first`. Read the relevant ones before acting.
+- **Notes and memory** live in `%USERPROFILE%\.local\share\opencode\files\` (junction to `C:\dgps4-a<N>\files\`): `files\memory\` (`ACTIVE_TASK.md`, `user-preferences.md`, `projects\...`), `files\docs\`, `files\scripts\`. Update `files\memory\ACTIVE_TASK.md` and the relevant project status at milestones.
+- **Progress survives a new RDP:** pushed branches, `repo\` workspace changes, `files\**`, `.agent\current-task.json`, and `.agent\progress\**` are restored by the checkpoint. OpenCode session DB/auth/cache/config and watchdog/limit state are never restored; each new RDP installs OpenCode fresh, runs `/restart` first, and resumes the restored task in a new session. Keep progress in git and `files\memory\`, never only in chat.
+- **Never** put tokens, passwords, SSH/Tailscale keys, or secret env values in memory files, notes, git, or logs.
 
 ## You own your RDP — full control, any tool or app
 
@@ -79,12 +86,15 @@ between milestones; reply to direct messages.
 C:\dgps4-a<N>\
   TASK.md                 current task brief + acceptance + workflow
   AGENTS.md               this file
+  GLOBAL_AGENTS.md        shared skills/notes/memory/progress overview
+  skills\                 shared skills (also installed in %USERPROFILE%\.config\opencode\skills)
+  files\                  persistent notes/memory/scripts (linked at %USERPROFILE%\.local\share\opencode\files)
   bin\fleet-board.py      shared 60-agent task board
   bin\fleet-talk.py       shared fleet chat / roster
   bin\ps4-git.py          branch/deliver helper
   bin\ps4-fetch.py        downloads/verifies/extracts original UE5 core into C:\dgps4-cache
   repo\                   your clone of aminegold2011-crypto/drunken-goddess-ps4
-  .agent\                 watchdog state (do not edit)
+  .agent\                 watchdog runtime state (do not edit); current-task.json + progress\ notes survive a new RDP
 C:\dgps4-cache\original\  original extracted game files (never commit)
 ```
 

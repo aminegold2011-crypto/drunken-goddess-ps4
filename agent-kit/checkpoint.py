@@ -7,11 +7,12 @@ State is stored as assets on the GitHub release tagged ``agent-state``:
 
 Snapshots are incremental during a run (unchanged files are reused from
 earlier parts) and always self-contained relative to the pristine workspace
-baseline created by ``prepare_baseline``.  Workspace files and ~/Downloads are
-captured so a dead runner can be resumed by the next run for the same agent.
-OpenCode session/limit state is intentionally never checkpointed or restored:
-every RDP starts with a completely fresh OpenCode (no session DB, no stored
-OpenCode session pointer, no restored watchdog wait/limit state).
+baseline created by ``prepare_baseline``.  Workspace files, persistent
+files/notes+memory and ~/Downloads are captured so a replacement RDP resumes
+the same task. OpenCode runtime state is intentionally never checkpointed or
+restored: every RDP starts with a completely fresh OpenCode (no session DB,
+no stored OpenCode session pointer, no restored watchdog wait/limit state).
+Durable progress (.agent/current-task.json sanitized + .agent/progress) is kept.
 """
 import hashlib
 import json
@@ -142,24 +143,44 @@ def _is_opencode_state_skip(key):
     return False
 
 
-def _is_opencode_restore_skip(key):
-    """Never restore any OpenCode or agent runtime state on a fresh RDP.
+def _is_durable_agent_key(key):
+    """Durable agent progress that must survive a replacement RDP.
 
-    Fresh RDPs install OpenCode and create a brand-new session/task; only the
-    workspace repo and Downloads progress may be restored. Skip the entire
-    .agent directory (session/watchdog/diag/current-task) and any OpenCode
-    data/config/cache paths even if an old checkpoint manifest contains them.
+    current-task.json is sanitized after restore (session pointers stripped) so
+    the new RDP resumes the owned task in a brand-new OpenCode session. Progress
+    and notes are plain workspace data and are safe to restore.
+    """
+    if key == "workspace/.agent/current-task.json":
+        return True
+    if key.startswith("workspace/.agent/progress/"):
+        return True
+    if key.startswith("workspace/.agent/notes/"):
+        return True
+    return False
+
+
+def _is_opencode_restore_skip(key):
+    """Never restore OpenCode runtime state on a fresh RDP.
+
+    Every RDP installs OpenCode fresh and creates a brand-new session. The
+    OpenCode DB/auth/cache/config and .agent runtime files (session pointer,
+    watchdog/limit state, diagnostics) are skipped even if an old manifest
+    contains them. Durable task progress is restored: workspace repo, files/
+    notes+memory, Downloads, .agent/current-task.json (sanitized) and
+    .agent/progress|notes. Installed skills are always redeployed from the kit.
     """
     if _is_opencode_state_skip(key):
         return True
     if key.startswith("workspace/.agent/"):
-        return True
+        return not _is_durable_agent_key(key)
     low = key.lower()
     if low.startswith("state/opencode/") or "/.opencode/" in low or low.startswith("workspace/.opencode/"):
         return True
     if low.startswith("workspace/opencode.db") or low in ("workspace/opencode.json", "workspace/cli.json"):
         return True
-    if low.startswith("workspace/files/") or low.startswith("workspace/.local/") or low.startswith("workspace/.config/"):
+    if low.startswith("workspace/skills/"):
+        return True
+    if low.startswith("workspace/.local/") or low.startswith("workspace/.config/"):
         return True
     return False
 
@@ -612,9 +633,9 @@ class Checkpointer:
         changed, deleted = _scan_changes(self.work, self.baseline)
 
         # OpenCode session DB is intentionally NOT checkpointed, and restore
-        # skips the entire .agent/OpenCode state: every RDP installs OpenCode fresh
-        # and creates a brand-new session/task. Only workspace repo and Downloads
-        # progress are restored.
+        # skips OpenCode runtime state and .agent runtime files. Workspace repo,
+        # files/notes+memory, Downloads and durable .agent progress are restored;
+        # every RDP still installs OpenCode fresh with a brand-new session.
         state_tmp = None
         entries = list(changed)
         state_sha = ""
@@ -872,10 +893,11 @@ def _try_restore_manifest(store, work, agent, assets, ts, man_asset, tmp_base):
             raise RuntimeError("manifest agent mismatch")
         raw_files = manifest.get("files", {})
         # Never restore OpenCode or .agent runtime state: every RDP installs
-        # OpenCode fresh with a brand-new session and task assignment.
+        # OpenCode fresh with a brand-new session. Durable progress (repo, files,
+        # current-task sans session pointer, progress notes) is restored.
         files = {k: v for k, v in raw_files.items() if not _is_opencode_restore_skip(k)}
         if len(files) != len(raw_files):
-            _log("Ignoring restored OpenCode/.agent state (fresh OpenCode install per RDP)")
+            _log("Ignoring restored OpenCode/.agent runtime state (fresh OpenCode session per RDP)")
         oversized = {k: v for k, v in files.items()
                      if int(v.get("size", 0) or 0) > MAX_RESTORE_MEMBER}
         if oversized:

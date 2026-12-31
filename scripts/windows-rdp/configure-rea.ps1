@@ -1,9 +1,9 @@
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
 
-# Minimal OpenCode setup: keep only the workdir AGENTS.md instructions that tell
-# the agent how to complete its task. Remove MCP servers (REA's 288 tools bloated
-# every prompt), skills, and duplicate instruction files.
+# Minimal OpenCode runtime config: remove MCP servers (REA's 288 tools bloated
+# every prompt) and duplicate instruction config. Shared skills/notes/memory are
+# provisioned separately by install-agent-kit.ps1 into the RDP profile.
 $programDataDir = "C:\ProgramData\opencode"
 
 function Remove-OpenCodeExtraConfig {
@@ -36,10 +36,11 @@ foreach ($cfg in $configs) {
   Remove-OpenCodeExtraConfig -ConfigPath $cfg
 }
 
+# Remove only legacy ProgramData instruction/skill copies; the RDP profile's
+# deliberate skills bundle and persistent files/memory are deployed later.
 $staleItems = @(
   (Join-Path $programDataDir "skills"),
   (Join-Path $programDataDir "AGENTS.md"),
-  (Join-Path $env:USERPROFILE ".config\opencode\skills"),
   (Join-Path $env:USERPROFILE ".config\opencode\AGENTS.md")
 )
 foreach ($item in $staleItems) {
@@ -52,4 +53,4 @@ foreach ($item in $staleItems) {
   }
 }
 
-Write-Host "OpenCode trimmed: no MCP servers, skills, or duplicate instruction files; workdir AGENTS.md is the only agent instruction file."
+Write-Host "OpenCode MCP/duplicate instructions trimmed; shared skills and notes/memory are provisioned by install-agent-kit.ps1."

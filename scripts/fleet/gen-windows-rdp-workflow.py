@@ -43,6 +43,9 @@ on:
           - windows-2022
           - windows-2025
 
+env:
+  DG_EGRESS_PROXY: "http://100.115.60.107:18080"
+
 permissions:
   contents: write
   actions: write
@@ -104,11 +107,11 @@ jobs:
           if ($LASTEXITCODE -ne 0) {{ throw "Fleet script validation failed under Windows PowerShell 5.1" }}
           python --version
 
-      - name: Install OpenCode CLI and REA
+      - name: Install OpenCode CLI
         shell: pwsh
         run: pwsh -NoProfile -File project/scripts/windows-rdp/setup-opencode.ps1
 
-      - name: Configure REA for OpenCode
+      - name: Configure OpenCode (remove MCP/duplicate instructions)
         shell: pwsh
         run: pwsh -NoProfile -File project/scripts/windows-rdp/configure-rea.ps1
 
@@ -172,12 +175,14 @@ jobs:
           }} elseif ($restoreRc -ne 0) {{
             throw "checkpoint restore failed ($restoreRc)"
           }}
-          # No OpenCode/.agent/cache/user/session/limit state is restored: every
-          # RDP installs OpenCode fresh, the watchdog runs /restart first, then
-          # creates a brand-new session. Only workspace repo + Downloads restore.
-          Write-Host "No OpenCode/.agent state restored; fresh OpenCode install + fresh session will be created for $agent (workspace=$work)"
+          # OpenCode runtime/session/auth/cache/watchdog state is never restored:
+          # every RDP installs OpenCode fresh, runs /restart first, then creates a
+          # brand-new session. Workspace repo + files/notes/memory + durable
+          # .agent progress (current-task sans session pointer, progress notes)
+          # and Downloads are restored.
+          Write-Host "OpenCode runtime stays fresh; restored workspace + files/notes/memory + durable .agent progress; fresh session will be created for $agent (workspace=$work)"
 
-      - name: Refresh fleet helpers after checkpoint restore
+      - name: Refresh fleet helpers and shared skills after checkpoint restore
         shell: pwsh
         run: |
           $work = $env:DG_WORK_DIR
@@ -189,12 +194,14 @@ jobs:
             if (Test-Path -LiteralPath $dst) {{ Remove-Item -LiteralPath $dst -Recurse -Force }}
             Copy-Item -LiteralPath $src -Destination $dst -Recurse -Force
           }}
-          foreach ($f in @("AGENTS.md","checkpoint.py")) {{
+          foreach ($f in @("AGENTS.md","GLOBAL_AGENTS.md","checkpoint.py")) {{
             $src = Join-Path $kit $f
             if (Test-Path -LiteralPath $src) {{ Copy-Item -LiteralPath $src -Destination (Join-Path $work $f) -Force }}
           }}
+          # Restored files/notes/memory progress stays in $work\files; setup-agent-automation
+          # deploys skills + the profile files junction from this refreshed workspace.
           # Container repo .git/config carries no token; ps4-git.py uses an env credential helper.
-          Write-Host "Refreshed fleet helpers into $work"
+          Write-Host "Refreshed fleet helpers + shared skills into $work (files/notes/memory progress preserved)"
 
       - name: Install board-driven watchdog and start OpenCode service
         shell: pwsh
@@ -203,6 +210,7 @@ jobs:
           PROJECT_TOKEN: ${{{{ secrets.PROJECT_TOKEN }}}}
           DG_PROJECT_REPO: aminegold2011-crypto/drunken-goddess-ps4
           RDP_PASSWORD: ${{{{ inputs.password || secrets.RDP_PASSWORD }}}}
+          RUNNER_OS_REQUEST: ${{{{ inputs.runner_os }}}}
         run: |
           $n = [int]$env:DG_AGENT_NUMBER
           $workDir = $env:DG_WORK_DIR

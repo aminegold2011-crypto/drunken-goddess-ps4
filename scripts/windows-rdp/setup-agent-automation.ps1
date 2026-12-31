@@ -60,6 +60,33 @@ function Copy-TreeMirror {
   & robocopy.exe $Source $Destination /MIR /NFL /NDL /NJH /NJS /NP | Out-Null
 }
 
+function Install-RdpProfileAssets {
+  param([string]$SourceWorkDir, [string]$ProfileCfgDir, [string]$ProfileShareDir)
+  $skillsSrc = Join-Path $SourceWorkDir "skills"
+  $skillsDst = Join-Path $ProfileCfgDir "skills"
+  if (Test-Path -LiteralPath $skillsSrc) {
+    Copy-TreeMirror -Source $skillsSrc -Destination $skillsDst
+    try { & icacls.exe $skillsDst /grant "*S-1-5-11:(OI)(CI)RX" /T /Q | Out-Null } catch {}
+    Write-Host "Installed shared skills into $skillsDst"
+  } else {
+    Write-Host "WARNING: no bundled skills directory at $skillsSrc"
+  }
+  $filesSrc = Join-Path $SourceWorkDir "files"
+  New-Item -ItemType Directory -Force -Path $filesSrc | Out-Null
+  New-Item -ItemType Directory -Force -Path $ProfileShareDir | Out-Null
+  $filesLink = Join-Path $ProfileShareDir "files"
+  $existing = Get-Item -LiteralPath $filesLink -Force -ErrorAction SilentlyContinue
+  if ($existing) {
+    if (($existing.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) {
+      cmd.exe /c rmdir "$filesLink" | Out-Null
+    } else {
+      Remove-Item -LiteralPath $filesLink -Recurse -Force -ErrorAction SilentlyContinue
+    }
+  }
+  New-Item -ItemType Junction -Path $filesLink -Target $filesSrc -ErrorAction Stop | Out-Null
+  Write-Host "Persistent notes/memory workspace: $filesLink -> $filesSrc"
+}
+
 # Remove any legacy VPN-era scheduled tasks/files.
 foreach ($oldTask in @("VPNGateAuto", "OpenCodeQuotaRecovery")) {
   try { Unregister-ScheduledTask -TaskName $oldTask -Confirm:$false -ErrorAction SilentlyContinue | Out-Null } catch {}
@@ -157,6 +184,29 @@ try {
   if ($rdpSid) { & icacls.exe $configPath /grant "*${rdpSid}:R" /Q | Out-Null }
 } catch {}
 
+# Egress proxy: the provider free-model quota is IP-based and Azure runner
+# egress IPs hit "Free usage limit reached". Route provider traffic through the
+# phone proxy over the Tailscale tailnet (joined by start-rdp.ps1); keep
+# GitHub/npm/PyPI/Tailscale traffic direct via NO_PROXY.
+$egressProxy = [string]$env:DG_EGRESS_PROXY
+if ([string]::IsNullOrWhiteSpace($egressProxy)) { $egressProxy = "http://100.115.60.107:18080" }
+$proxyEnvPath = Join-Path $programDataDir "proxy.env"
+$noProxyList = "127.0.0.1,localhost,github.com,api.github.com,raw.githubusercontent.com,objects.githubusercontent.com,codeload.github.com,npmjs.org,registry.npmjs.org,nodejs.org,pypi.org,files.pythonhosted.org,tailscale.com"
+$proxyLines = @(
+  "HTTPS_PROXY=$egressProxy",
+  "HTTP_PROXY=$egressProxy",
+  "https_proxy=$egressProxy",
+  "http_proxy=$egressProxy",
+  "NO_PROXY=$noProxyList",
+  "no_proxy=$noProxyList"
+)
+[IO.File]::WriteAllLines($proxyEnvPath, [string[]]$proxyLines, (New-Object System.Text.UTF8Encoding -ArgumentList $false))
+try {
+  & icacls.exe $proxyEnvPath /inheritance:r /grant "*S-1-5-18:F" /grant "*S-1-5-32-544:F" /Q | Out-Null
+  if ($rdpSid) { & icacls.exe $proxyEnvPath /grant "*${rdpSid}:R" /Q | Out-Null }
+} catch {}
+Write-Host "Egress proxy configured (Tailscale phone proxy): $egressProxy"
+
 function Set-Prop {
   param($Object, [string]$Name, $Value)
   if ($Object.PSObject.Properties[$Name]) {
@@ -246,13 +296,14 @@ $rdpCfg = Join-Path $cfgDir "opencode.json"
 if (-not (Test-Path -LiteralPath $rdpCfg)) {
   Copy-Item -LiteralPath $programDataCfg -Destination $rdpCfg -Force
 }
-foreach ($stale in @((Join-Path $cfgDir "AGENTS.md"), (Join-Path $cfgDir "skills"), (Join-Path $programDataDir "AGENTS.md"), (Join-Path $programDataDir "skills"))) {
+foreach ($stale in @((Join-Path $cfgDir "AGENTS.md"), (Join-Path $programDataDir "AGENTS.md"), (Join-Path $programDataDir "skills"))) {
   if (Test-Path -LiteralPath $stale) { Remove-Item -LiteralPath $stale -Recurse -Force -ErrorAction SilentlyContinue }
 }
-# Never restore/copy OpenCode user files/memory into the fresh profile.
-foreach ($staleData in @((Join-Path $shareDir "files"), (Join-Path $programDataDir "files"))) {
-  if (Test-Path -LiteralPath $staleData) { Remove-Item -LiteralPath $staleData -Recurse -Force -ErrorAction SilentlyContinue }
-}
+# Provision the assistant's shared skills + notes/memory bundle. The profile
+# files path is a junction to the workspace files directory, so progress there
+# is checkpointed and restored onto the next RDP. OpenCode runtime/session/
+# auth/cache state still starts fresh.
+Install-RdpProfileAssets -SourceWorkDir $WorkDir -ProfileCfgDir $cfgDir -ProfileShareDir $shareDir
 foreach ($cfg in @($programDataCfg, $rdpCfg)) {
   Set-FullOpenCodePermissions -ConfigPath $cfg | Out-Null
 }
@@ -311,6 +362,22 @@ function Write-SvcLog {
     Add-Content -LiteralPath $logPath -Value ("$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $Message") -Encoding UTF8
   } catch {}
 }
+# Load egress proxy env into the OpenCode service process so provider calls
+# use the phone Tailscale proxy (NO_PROXY keeps GitHub/npm/PyPI direct). Every
+# agent shell spawned by the service inherits these variables.
+try {
+  $pxFile = "C:\ProgramData\opencode\proxy.env"
+  if (Test-Path -LiteralPath $pxFile) {
+    Get-Content -LiteralPath $pxFile | ForEach-Object {
+      if ($_ -match '^([A-Za-z_][A-Za-z0-9_]*)=(.*)$') {
+        [Environment]::SetEnvironmentVariable($Matches[1], $Matches[2], 'Process')
+      }
+    }
+    Write-SvcLog ("proxy env loaded: HTTPS_PROXY set=" + [bool]$env:HTTPS_PROXY)
+  } else {
+    Write-SvcLog "proxy.env not found; provider traffic will use direct egress"
+  }
+} catch { Write-SvcLog "proxy env load error: $($_.Exception.Message)" }
 Write-SvcLog "service start task begin user=$env:USERNAME profile=$env:USERPROFILE pid=$PID"
 $exe = $null
 foreach ($c in @(
@@ -331,23 +398,27 @@ if (-not $exe) { Write-SvcLog "ERROR: opencode executable not found"; exit 1 }
 # Seed the environment inherited by the OpenCode server and every agent shell so
 # git pushes / board marker updates authenticate through bin\ps4-git.py and
 # bin\fleet-board.py (which read PROJECT_TOKEN from the environment).
+$workDir = "C:\dgps4-a1"
 try {
   $rcPath = "C:\ProgramData\opencode\runner-config.json"
   if (Test-Path -LiteralPath $rcPath) {
     $rc = Get-Content -Raw -LiteralPath $rcPath -ErrorAction Stop | ConvertFrom-Json
     if ($rc.projectToken) { $env:PROJECT_TOKEN = [string]$rc.projectToken }
     if ($rc.projectRepo) { $env:DG_PROJECT_REPO = [string]$rc.projectRepo }
-    if ($rc.workDir) { $env:DG_REPO_DIR = (Join-Path ([string]$rc.workDir) "repo") }
+    if ($rc.workDir) {
+      $workDir = [string]$rc.workDir
+      $env:DG_REPO_DIR = (Join-Path $workDir "repo")
+    }
     if ($rc.agent) { $env:DG_AGENT_NUMBER = [string]$rc.agent }
-    Write-SvcLog "agent env seeded: PROJECT_TOKEN set=$([bool]$env:PROJECT_TOKEN), DG_PROJECT_REPO=$env:DG_PROJECT_REPO, DG_AGENT_NUMBER=$env:DG_AGENT_NUMBER"
+    Write-SvcLog "agent env seeded: PROJECT_TOKEN set=$([bool]$env:PROJECT_TOKEN), DG_PROJECT_REPO=$env:DG_PROJECT_REPO, DG_AGENT_NUMBER=$env:DG_AGENT_NUMBER, workDir=$workDir"
   } else {
     Write-SvcLog "runner-config.json not found; agent env not seeded"
   }
 } catch { Write-SvcLog "agent env seed error: $($_.Exception.Message)" }
 
-# Refresh fresh minimal config from ProgramData (single source of truth).
-# Never copy/restore OpenCode files/memory/state into the profile: every RDP
-# installs OpenCode fresh. Instructions are the workdir AGENTS.md only.
+# Refresh fresh minimal config from ProgramData (single source of truth) and
+# redeploy the bundled skills + persistent files junction. Never restore
+# OpenCode DB/session/auth/cache state: every RDP installs OpenCode fresh.
 try {
   $pd = "C:\ProgramData\opencode"
   $cfgDir = Join-Path $env:USERPROFILE ".config\opencode"
@@ -358,10 +429,28 @@ try {
     $src = Join-Path $pd $name
     if (Test-Path -LiteralPath $src) { Copy-Item -Force -LiteralPath $src -Destination (Join-Path $cfgDir $name) }
   }
-  foreach ($stale in @((Join-Path $cfgDir "AGENTS.md"), (Join-Path $cfgDir "skills"), (Join-Path $pd "AGENTS.md"), (Join-Path $pd "skills"))) {
+  foreach ($stale in @((Join-Path $cfgDir "AGENTS.md"), (Join-Path $pd "AGENTS.md"), (Join-Path $pd "skills"))) {
     if (Test-Path -LiteralPath $stale) { Remove-Item -LiteralPath $stale -Recurse -Force -ErrorAction SilentlyContinue }
   }
-  Write-SvcLog "profile config refreshed from fresh ProgramData (minimal; no OpenCode files/state restored)"
+  $skillsSrc = Join-Path $workDir "skills"
+  $skillsDst = Join-Path $cfgDir "skills"
+  if (Test-Path -LiteralPath $skillsSrc) {
+    New-Item -ItemType Directory -Force -Path $skillsDst | Out-Null
+    & robocopy.exe $skillsSrc $skillsDst /MIR /NFL /NDL /NJH /NJS /NP | Out-Null
+  }
+  $filesSrc = Join-Path $workDir "files"
+  New-Item -ItemType Directory -Force -Path $filesSrc | Out-Null
+  $filesLink = Join-Path $shareDir "files"
+  $existingFiles = Get-Item -LiteralPath $filesLink -Force -ErrorAction SilentlyContinue
+  if ($existingFiles) {
+    if (($existingFiles.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) {
+      cmd.exe /c rmdir "$filesLink" | Out-Null
+    } else {
+      Remove-Item -LiteralPath $filesLink -Recurse -Force -ErrorAction SilentlyContinue
+    }
+  }
+  New-Item -ItemType Junction -Path $filesLink -Target $filesSrc -ErrorAction Stop | Out-Null
+  Write-SvcLog "profile config refreshed from fresh ProgramData + bundled skills/files link ($filesLink -> $filesSrc); OpenCode runtime stays fresh"
 } catch { Write-SvcLog "config refresh error: $($_.Exception.Message)" }
 
 try {
@@ -543,7 +632,7 @@ for ($i = 0; $i -lt 45; $i++) {
 Write-Host "Agent number: $AgentNumber (agent-$AgentNumber)"
 Write-Host "RDP profile: $userHome"
 Write-Host "Model variant: opencode/deepseek-v4.1-flash-free#max"
-Write-Host "Legacy VPN automation removed; no-VPN watchdog installed and started (scheduled task $taskName)."
+Write-Host "Legacy VPN automation removed; board watchdog installed and started (scheduled task $taskName; egress proxy over Tailscale)."
 Write-Host "Service start task: $startTaskName (registered=$registered, service.json=$svcReady)"
 Write-Host "Watchdog script: $watchdogDest"
 Write-Host "Checkpoint helper: $checkpointDest"

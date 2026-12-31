@@ -6,18 +6,20 @@ param([switch]$FunctionsOnly)
 # - Always opens a fresh OpenCode session per assignment (TASK.md written from board JSON).
 # - On idle: validates the pushed branch/report; if valid records done/helper-done and
 #   moves to the next board task; otherwise nudges the agent with exact validation errors.
-# - Periodically checkpoints workspace + .agent state to the runner repo release agent-state.
+# - Periodically checkpoints workspace + files/notes/memory + durable .agent progress to
+#   the runner repo release agent-state.
 # - On a new RDP: FIRST runs the OpenCode service restart (/restart equivalent) via
 #   the OpenCodeServiceRestart scheduled task, then creates the fresh session and
 #   sends the task prompt (or handles a completed assignment). Never prompts first.
-# - On free-limit: records diagnostics and automatically checkpoints, dispatches a
+# - On free-limit: records diagnostics and ALWAYS checkpoints, dispatches a brand-new
 #   replacement RDP run for the same agent + runner image, and shuts this RDP down.
+#   No replacement cap and no parking/waiting on the limited RDP; if dispatch fails
+#   transiently it retries dispatch (never waits for provider quota on the old VM).
 #   (Never sends a synthetic "complete" prompt to a limited session: it only adds a
 #   fake turn to the transcript and burns a provider request.)
-#   A rolling cap (MaxLimitReplacementsPerHour) falls back to waiting on the same
-#   RDP when the provider limit is IP-wide and replacements cannot recover it.
-# - Checkpoint restore always restores workspace + .agent state so progress is kept,
-#   but NEVER restores the OpenCode session database: every RDP starts a fresh session.
+# - Checkpoint restore keeps workspace repo + files/notes/memory + Downloads + durable
+#   .agent progress (current-task sans session pointer, progress notes), and NEVER
+#   restores OpenCode runtime state: every RDP installs OpenCode fresh + fresh session.
 # - On a new RDP after checkpoint restore: any legacy restored session that is already
 #   at the free limit is removed (API DELETE) and a fresh session is started on this RDP.
 # - A restored task whose old session does not exist starts a fresh session at once
@@ -34,13 +36,7 @@ $script:ProgramDataDir = "C:\ProgramData\opencode"
 $script:ConfigPath = Join-Path $script:ProgramDataDir "runner-config.json"
 $script:LogPath = Join-Path $script:ProgramDataDir "quota-recovery.log"
 $script:ShutdownRequestPath = Join-Path $script:ProgramDataDir "shutdown-request.json"
-$script:WatchdogVersion = "2026-12-31-dgps4-board-v2"
-# A fresh RDP does not reset the provider free-limit when the limit is shared
-# across runner egress IPs (observed 2026-12-31: a replacement VM hit the same
-# 429 with retryAfter ~70-73 min). Keep one automatic replacement per window so
-# each hit still gets a fresh RDP, then wait on the same RDP until retryAt.
-$script:MaxLimitReplacementsPerHour = 1
-$script:ReplacementWindowMinutes = 60
+$script:WatchdogVersion = "2026-12-31-dgps4-board-v3"
 $script:PollSeconds = 8
 $script:ProbeWaitSeconds = 18
 $script:CheckpointIntervalSeconds = 120
@@ -94,8 +90,7 @@ function ConvertTo-Hashtable {
   if (($Object -is [System.Collections.IEnumerable]) -and -not ($Object -is [string])) {
     $list = @()
     foreach ($v in $Object) { $list += ,(ConvertTo-Hashtable $v) }
-    # Unary comma: keep single-element arrays as arrays (a plain `return $list` unrolls them
-    # into a scalar, which reset replacementTimes to [] on every restore and re-armed the storm).
+    # Unary comma: keep single-element arrays as arrays (a plain `return $list` unrolls them).
     return ,$list
   }
   return $Object
@@ -161,13 +156,6 @@ function Load-WatchdogState {
   }
   if (-not $state.ContainsKey("shutdownRequested")) { $state["shutdownRequested"] = $false }
   if (-not $state.ContainsKey("sessionWaits") -or -not ($state["sessionWaits"] -is [System.Collections.IDictionary])) { $state["sessionWaits"] = @{} }
-  $rt = $state["replacementTimes"]
-  if ($rt -is [string]) {
-    # Single-element JSON arrays arrive here as a scalar string; keep the timestamp.
-    if ($rt) { $state["replacementTimes"] = @([string]$rt) } else { $state["replacementTimes"] = @() }
-  } elseif (-not $rt -or -not ($rt -is [System.Collections.IEnumerable])) {
-    $state["replacementTimes"] = @()
-  }
   return $state
 }
 
@@ -240,34 +228,6 @@ function Invoke-StartupServiceRestart {
   }
   Write-Log "New RDP startup: service restart did not confirm within 120s; proceeding with current service state."
   return $false
-}
-
-function Test-CanReplaceRdp {
-  param($State)
-  $cutoff = (Get-Date).ToUniversalTime().AddMinutes(-$script:ReplacementWindowMinutes)
-  $recent = @()
-  if ($State.ContainsKey("replacementTimes") -and $State.replacementTimes) {
-    foreach ($t in @($State.replacementTimes)) {
-      if (-not $t) { continue }
-      try {
-        $dt = [datetime]::Parse([string]$t).ToUniversalTime()
-        if ($dt -ge $cutoff) { $recent += $dt }
-      } catch {}
-    }
-  }
-  # Fresh RDPs do not restore OpenCode/session/watchdog state, so the local
-  # replacementTimes list starts empty on every replacement. Count recent
-  # workflow runs for this agent from the GitHub API as well; otherwise the
-  # rolling cap is reset by each fresh RDP and free-limit replacements loop
-  # every few minutes. This is fleet-level cap state, not OpenCode data.
-  try {
-    $remote = @(Get-RecentWorkflowRunsForAgent -AgentNum $script:AgentNumber -ExcludeRunId ([string]$script:Cfg.runId) -Cutoff $cutoff)
-    foreach ($rdt in $remote) { $recent += $rdt }
-  } catch {
-    Write-Log "Recent workflow run cap check failed: $($_.Exception.Message)"
-  }
-  $State.replacementTimes = @($recent | ForEach-Object { $_.ToString("o") })
-  return ($recent.Count -lt $script:MaxLimitReplacementsPerHour)
 }
 
 function Invoke-OpenCodeApi {
@@ -445,52 +405,32 @@ function Get-ActiveRunsForAgent {
   return $out
 }
 
-function Get-RecentWorkflowRunsForAgent {
-  param([int]$AgentNum, [string]$ExcludeRunId = "", [datetime]$Cutoff)
-  $runs = @()
-  try {
-    $resp = Invoke-RestMethod -Headers (Get-GitHubHeaders) -Uri "https://api.github.com/repos/$([string]$script:Cfg.repo)/actions/workflows/windows-rdp.yml/runs?per_page=50" -TimeoutSec 20
-    $runs = @($resp.workflow_runs)
-  } catch {
-    return @()
-  }
-  $out = @()
-  foreach ($r in $runs) {
-    if (-not $r) { continue }
-    $id = [string]$r.id
-    if ($ExcludeRunId -and ($id -eq $ExcludeRunId)) { continue }
-    $title = [string]$r.display_title
-    if ($title -notmatch ("agent-" + $AgentNum + "\b")) { continue }
-    try {
-      $created = [datetime]::Parse([string]$r.created_at).ToUniversalTime()
-      if ($created -ge $Cutoff) { $out += $created }
-    } catch {}
-  }
-  return $out
-}
-
 function Request-ReplacementRun {
   $exclude = [string]$script:Cfg.runId
-  $existing = @(Get-ActiveRunsForAgent -AgentNum $script:AgentNumber -ExcludeRunId $exclude)
-  if ($existing.Count -gt 0) {
-    Write-Log "Replacement already active/queued for agent-$($script:AgentNumber): run $($existing[0].id) ($($existing[0].status))"
-    return $true
+  for ($attempt = 1; $attempt -le 3; $attempt++) {
+    $existing = @(Get-ActiveRunsForAgent -AgentNum $script:AgentNumber -ExcludeRunId $exclude)
+    if ($existing.Count -gt 0) {
+      Write-Log "Replacement already active/queued for agent-$($script:AgentNumber): run $($existing[0].id) ($($existing[0].status))"
+      return $true
+    }
+    try {
+      $inputs = @{ agent = [string]$script:AgentNumber }
+      $reqOs = ""
+      try { if ($script:Cfg.ContainsKey("runnerOs")) { $reqOs = [string]$script:Cfg.runnerOs } } catch {}
+      if ($reqOs -in @("windows-2022", "windows-2025")) { $inputs["runner_os"] = $reqOs }
+      $body = @{ ref = "main"; inputs = $inputs } | ConvertTo-Json -Depth 5 -Compress
+      $headers = Get-GitHubHeaders
+      $headers["Content-Type"] = "application/json"
+      $null = Invoke-RestMethod -Method Post -Headers $headers -Uri "https://api.github.com/repos/$([string]$script:Cfg.repo)/actions/workflows/windows-rdp.yml/dispatches" -Body ([Text.Encoding]::UTF8.GetBytes($body)) -TimeoutSec 25
+      Write-Log "Dispatched replacement windows-rdp run for agent-$($script:AgentNumber) (runner_os=$(if ($reqOs) { $reqOs } else { 'default' }))."
+      return $true
+    } catch {
+      Write-Log "Replacement dispatch attempt $attempt failed: $($_.Exception.Message)"
+      if ($attempt -lt 3) { Start-Sleep -Seconds 5 }
+    }
   }
-  try {
-    $inputs = @{ agent = [string]$script:AgentNumber }
-    $reqOs = ""
-    try { if ($script:Cfg.ContainsKey("runnerOs")) { $reqOs = [string]$script:Cfg.runnerOs } } catch {}
-    if ($reqOs -in @("windows-2022", "windows-2025")) { $inputs["runner_os"] = $reqOs }
-    $body = @{ ref = "main"; inputs = $inputs } | ConvertTo-Json -Depth 5 -Compress
-    $headers = Get-GitHubHeaders
-    $headers["Content-Type"] = "application/json"
-    $null = Invoke-RestMethod -Method Post -Headers $headers -Uri "https://api.github.com/repos/$([string]$script:Cfg.repo)/actions/workflows/windows-rdp.yml/dispatches" -Body ([Text.Encoding]::UTF8.GetBytes($body)) -TimeoutSec 25
-    Write-Log "Dispatched replacement windows-rdp run for agent-$($script:AgentNumber) (runner_os=$(if ($reqOs) { $reqOs } else { 'default' }))."
-    return $true
-  } catch {
-    Write-Log "Replacement dispatch failed: $($_.Exception.Message)"
-    return $false
-  }
+  Write-Log "Replacement dispatch failed after 3 attempts for agent-$($script:AgentNumber)."
+  return $false
 }
 
 function Request-Shutdown {
@@ -655,55 +595,90 @@ function Get-LimitRetryAfterMs {
   return $ms
 }
 
+function Get-EgressProxyEndpoint {
+  # Parse the configured egress proxy (proxy.env written by setup-agent-automation).
+  $px = Join-Path $script:ProgramDataDir "proxy.env"
+  if (-not (Test-Path -LiteralPath $px)) { return "" }
+  $val = ""
+  try {
+    foreach ($line in (Get-Content -LiteralPath $px -ErrorAction Stop)) {
+      if ($line -match '^\s*(?:HTTPS_PROXY|https_proxy|HTTP_PROXY|http_proxy)\s*=\s*(\S+)\s*$') { $val = $Matches[1]; break }
+    }
+  } catch {}
+  if (-not $val) { return "" }
+  try {
+    $u = [Uri]$val
+    if ($u.Host -and $u.Port -gt 0) { return ("{0}:{1}" -f $u.Host, $u.Port) }
+    return [string]$u.Host
+  } catch { return "" }
+}
+
+function Test-TcpEndpointQuick {
+  param([string]$Endpoint, [int]$TimeoutMs = 3000)
+  if (-not $Endpoint) { return $false }
+  $hostPart = $Endpoint
+  $port = 0
+  $idx = $Endpoint.LastIndexOf(":")
+  if ($idx -gt 0) {
+    $hostPart = $Endpoint.Substring(0, $idx)
+    [void][int]::TryParse($Endpoint.Substring($idx + 1), [ref]$port)
+  }
+  if (-not $port) { $port = 80 }
+  $client = $null
+  try {
+    $client = New-Object System.Net.Sockets.TcpClient
+    $iar = $client.BeginConnect($hostPart, $port, $null, $null)
+    if (-not $iar.AsyncWaitHandle.WaitOne($TimeoutMs, $false)) { return $false }
+    $client.EndConnect($iar)
+    return $true
+  } catch {
+    return $false
+  } finally {
+    try { if ($client) { $client.Close() } } catch {}
+  }
+}
+
 function Invoke-FreeLimitReplaceOrWait {
   param($Svc, $State, $Entry, [string]$Fingerprint, [string]$SessionId, [long]$LimitRetryAfterMs)
-  if ($LimitRetryAfterMs -le 0) { $LimitRetryAfterMs = 900000 }
-  if ($LimitRetryAfterMs -lt 120000) { $LimitRetryAfterMs = 120000 }
-  $prevStatus = [string]$Entry.status
-  $nowRep = (Get-Date).ToUniversalTime()
-  $canReplace = Test-CanReplaceRdp -State $State
-  if ($canReplace) {
-    # Auto-replace the RDP on provider free-limit (user directive 2026-12-31):
-    # checkpoint first, dispatch a replacement run for the same agent/image and
-    # end this run. New RDPs run /restart first and get a fresh session.
-    $Entry.status = "replacement_requested"
-    $Entry.priorStatus = $prevStatus
-    $Entry.replacedAt = $nowRep.ToString("o")
-    $State.handledErrors[$Fingerprint] = $Entry
-    $times = @($State.replacementTimes)
-    $times += $nowRep.ToString("o")
-    $State.replacementTimes = $times
-    $State.shutdownRequested = $true
-    if ($State.ContainsKey("sessionWaits") -and $State.sessionWaits) { $State.sessionWaits.Remove($SessionId) }
-    Save-WatchdogState -State $State
-    Write-Log "Free-limit on session $SessionId; checkpointing and dispatching a replacement RDP for agent-$($script:AgentNumber) (retryAfterMs=$LimitRetryAfterMs)."
-    [void](Invoke-CheckpointSave -Reason "free_limit_replace" -Retries 2)
-    $dispatched = Request-ReplacementRun
-    if ($dispatched) {
-      Request-Shutdown -Reason "free_limit_replace"
-      $script:StopWatchdog = $true
-      return $true
-    }
-    Write-Log "Replacement dispatch failed; falling back to waiting on the same RDP."
-    $State.shutdownRequested = $false
-    $Entry.status = "waiting_limit"
-  } else {
-    # Rolling cap reached: the provider limit is shared across replacement RDPs,
-    # so park this RDP until retryAt instead of churning VMs.
-    Write-Log "Free-limit replacement cap reached ($($script:MaxLimitReplacementsPerHour) replacements per $($script:ReplacementWindowMinutes)m); waiting on the same RDP instead of replacing."
-    $Entry.status = "waiting_limit"
+  # User directive 2026-12-31: every provider free-limit hit gets a NEW RDP for
+  # the same agent. Never park/wait on the limited RDP and never apply a cap.
+  # Always checkpoint durable progress first, dispatch a replacement run, then
+  # shut this RDP down. New RDPs run /restart first and get a fresh session.
+  if ([string]$Entry.status -eq "replacement_retry" -and $Entry.retryAt) {
+    $retryAt = $null
+    try { $retryAt = [datetime]::Parse([string]$Entry.retryAt).ToUniversalTime() } catch {}
+    if ($retryAt -and ((Get-Date).ToUniversalTime() -lt $retryAt)) { return $false }
   }
-  $jitterMs = [long](($script:AgentNumber * 47) % 300) * 1000
-  $nextAt = (Get-Date).ToUniversalTime().AddMilliseconds($LimitRetryAfterMs + $jitterMs).ToString("o")
+  $prevStatus = [string]$Entry.priorStatus
+  if (-not $prevStatus) { $prevStatus = [string]$Entry.status }
+  $nowRep = (Get-Date).ToUniversalTime()
+  $Entry.status = "replacement_pending"
   $Entry.priorStatus = $prevStatus
+  $Entry.replacedAt = $nowRep.ToString("o")
   $Entry.limitStatus = "free_limit"
-  $Entry.retryAt = $nextAt
   $State.handledErrors[$Fingerprint] = $Entry
-  if (-not $State.ContainsKey("sessionWaits") -or -not $State.sessionWaits) { $State.sessionWaits = @{} }
-  $State.sessionWaits[$SessionId] = @{ session = $SessionId; retryAt = $nextAt; at = (Get-Date).ToUniversalTime().ToString("o") }
+  if ($State.ContainsKey("sessionWaits") -and $State.sessionWaits) { $State.sessionWaits.Remove($SessionId) }
   $State.shutdownRequested = $false
   Save-WatchdogState -State $State
-  Write-Log "Free-limit persists on session $SessionId (retryAfterMs=$LimitRetryAfterMs); WAITING on the same RDP until $nextAt."
+  Write-Log "Free-limit on session $SessionId; checkpointing and dispatching a replacement RDP for agent-$($script:AgentNumber) (retryAfterMs=$LimitRetryAfterMs)."
+  [void](Invoke-CheckpointSave -Reason "free_limit_replace" -Retries 2)
+  $dispatched = Request-ReplacementRun
+  if ($dispatched) {
+    $Entry.status = "replacement_requested"
+    $State.handledErrors[$Fingerprint] = $Entry
+    $State.shutdownRequested = $true
+    Save-WatchdogState -State $State
+    Request-Shutdown -Reason "free_limit_replace"
+    $script:StopWatchdog = $true
+    return $true
+  }
+  $nextTry = (Get-Date).ToUniversalTime().AddSeconds(30).ToString("o")
+  $Entry.status = "replacement_retry"
+  $Entry.retryAt = $nextTry
+  $State.handledErrors[$Fingerprint] = $Entry
+  $State.shutdownRequested = $false
+  Save-WatchdogState -State $State
+  Write-Log "Replacement dispatch failed for session $SessionId; keeping this RDP alive only to retry dispatch at $nextTry (never parking on a limited session)."
   return $false
 }
 
@@ -1036,6 +1011,12 @@ function Write-TaskMarkdown {
 - Report file (inside `repo\`): `{{REPORT}}`
 - Workspace: `{{WORKDIR}}`; canonical clone: `{{REPO}}`; original cache: `C:\dgps4-cache\original`
 
+## Shared skills, notes, memory and progress
+
+- Shared skills (auto-loaded): `%USERPROFILE%\.config\opencode\skills\` - read the relevant `SKILL.md` first (`ps4-fleet`, `faithful-reconstruction`, `session-continuity`, `task-progress`, `monitor-agents`, `ios-port-playbook`, `user-instructions-first`).
+- Persistent notes/memory: `%USERPROFILE%\.local\share\opencode\files\` (junction to `{{WORKDIR}}\files`): `memory\ACTIVE_TASK.md`, `memory\projects\...\status.md`, `docs\`, `scripts\`.
+- Progress must survive a replacement RDP: push branches, keep changes in `repo\`, update `files\memory\`, and write progress notes under `.agent\progress\`. OpenCode session DB/chat history is not restored.
+
 ## Brief
 
 {{BRIEF}}
@@ -1054,7 +1035,7 @@ function Write-TaskMarkdown {
 5. Write the report at `repo\{{REPORT}}`. It MUST contain the headings {{HEADINGS}} {{HEADINGS_NOTE}}, at least {{MIN_BYTES}} bytes, and no unchecked `- [ ]` boxes. Include real commands, counts, hashes and failures.
 6. Push your branch: `python bin\ps4-git.py deliver {{AGENT}} {{ID}} "<short description>"`.
 7. Validate and finish: `python bin\fleet-board.py {{VALIDATE_CMD}}` then `python bin\fleet-board.py {{FINISH_CMD}} {{ID}} --agent {{AGENT}} --note "<outcome>"`.
-8. Update progress at meaningful milestones: `python bin\fleet-board.py progress {{ID}} <pct> --agent {{AGENT}} --note "..."`. To request peer help: `python bin\fleet-board.py request-help {{ID}} --agent {{AGENT}} --note "<specific need>"`.
+8. Update progress at meaningful milestones: `python bin\fleet-board.py progress {{ID}} <pct> --agent {{AGENT}} --note "..."`. Also keep durable notes in `files\memory\` and `.agent\progress\` so a replacement RDP resumes exactly where you stopped. To request peer help: `python bin\fleet-board.py request-help {{ID}} --agent {{AGENT}} --note "<specific need>"`.
 9. End your turn after `{{FINISH_CMD}}` succeeds; the watchdog checkpoints and assigns your next board task/HELP request. If delivery validation fails, fix and retry - the watchdog will nudge you with exact errors.
 
 ## Team rules
@@ -1115,7 +1096,7 @@ function Start-BoardTaskSession {
     return "retry"
   }
   Mark-PreexistingEventsHandled -Svc $Svc -SessionId $sid -State $State
-  $teamNote = " WAVE 5 real faithful reverse-engineered port: read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md. You own your RDP with full local admin control - install/use any tool or app you want; you also control peer RDPs over Tailscale SSH (ssh agent-<M> or ssh RDP@agent-<M>, key/config in C:\ProgramData\opencode\fleet) for parallel runs/tests/debugging. Pick your role and talk to peers: python bin\fleet-talk.py say `"role/status`" --thread roster ; python bin\fleet-talk.py read --to-me --limit 20 ; task threads/DMs; request/offer help. If no open task is ready, fleet-board.py next auto-joins you as HELPER on an active task (owners: use request-help and split concrete subtasks). No clean-room guesses, placeholders or fake assets."
+  $teamNote = " Shared skills are installed in %USERPROFILE%\.config\opencode\skills (read relevant SKILL.md: ps4-fleet, faithful-reconstruction, session-continuity, task-progress); notes/memory are in %USERPROFILE%\.local\share\opencode\files (files\memory\ACTIVE_TASK.md, projects\...): update them and .agent\progress\ so progress survives a replacement RDP. WAVE 5 real faithful reverse-engineered port: read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md. You own your RDP with full local admin control - install/use any tool or app you want; you also control peer RDPs over Tailscale SSH (ssh agent-<M> or ssh RDP@agent-<M>, key/config in C:\ProgramData\opencode\fleet) for parallel runs/tests/debugging. Pick your role and talk to peers: python bin\fleet-talk.py say `"role/status`" --thread roster ; python bin\fleet-talk.py read --to-me --limit 20 ; task threads/DMs; request/offer help. If no open task is ready, fleet-board.py next auto-joins you as HELPER on an active task (owners: use request-help and split concrete subtasks). No clean-room guesses, placeholders or fake assets."
   if ([bool]$Task.helper) {
     $prompt = "You are agent-$($script:AgentNumber) assigned as HELPER on task $($Task.taskId) - $($Task.title). Read TASK.md in $($script:WorkDir) first, follow AGENTS.md, create branch $($Task.branch) with ps4-git.py start-task $($script:AgentNumber) $($Task.taskId) --helper, do the work in repo\, write $($Task.report), push with ps4-git.py deliver, then run fleet-board.py helper-done $($Task.taskId) --agent $($script:AgentNumber) after validation passes. Do not modify main or other agents' work." + $teamNote
   } else {
@@ -1420,6 +1401,9 @@ $script:StartedAt = Get-Date
 $script:JobLimitMinutes = 350
 $script:JobLimitMarginMinutes = 12
 $script:RepoReady = $false
+$script:EgressProxyReady = $false
+$script:EgressProxyWaitDeadline = (Get-Date).AddSeconds(300)
+$script:EgressProxyWaitLog = [DateTime]::MinValue
 
 if (-not (Test-Path -LiteralPath $script:AgentDir)) {
   New-Item -ItemType Directory -Force -Path $script:AgentDir | Out-Null
@@ -1507,6 +1491,30 @@ while (-not $script:StopWatchdog) {
       [void](Invoke-StartupServiceRestart)
       Start-Sleep -Seconds 2
       continue
+    }
+
+    if (-not $script:EgressProxyReady) {
+      # The workflow starts this watchdog right before the start-rdp step joins
+      # the Tailscale tailnet. Wait for the phone egress proxy to become
+      # reachable before opening a session so the first provider call does not
+      # hit the Azure egress free-limit / proxy connection failure.
+      $pxEndpoint = Get-EgressProxyEndpoint
+      if (-not $pxEndpoint) {
+        $script:EgressProxyReady = $true
+      } elseif (Test-TcpEndpointQuick -Endpoint $pxEndpoint -TimeoutMs 3000) {
+        $script:EgressProxyReady = $true
+        Write-Log "Egress proxy $pxEndpoint is reachable over Tailscale; continuing with session/task setup."
+      } elseif ((Get-Date) -ge $script:EgressProxyWaitDeadline) {
+        $script:EgressProxyReady = $true
+        Write-Log "WARNING: egress proxy $pxEndpoint still unreachable after 300s; continuing (direct egress fallback)."
+      } else {
+        if (((Get-Date) - $script:EgressProxyWaitLog).TotalSeconds -ge 15) {
+          $script:EgressProxyWaitLog = Get-Date
+          Write-Log "Waiting for egress proxy $pxEndpoint over Tailscale before opening a session (Tailscale join runs in the next workflow step)."
+        }
+        Start-Sleep -Seconds $script:PollSeconds
+        continue
+      }
     }
 
     if (-not $script:CleanedRestoredSessions) {
