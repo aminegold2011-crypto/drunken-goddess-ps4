@@ -1,0 +1,5884 @@
+{
+ "evidence": {
+  "errors": [],
+  "facts": {
+   "bar_drink_talk": {
+    "case_exports": [
+     858,
+     859,
+     862,
+     863,
+     864,
+     865,
+     866,
+     867,
+     868,
+     869,
+     860,
+     861
+    ],
+    "cases": [
+     {
+      "candidates": 13,
+      "conditions": [
+       [
+        "ChallengeMode",
+        {}
+       ],
+       [
+        "FamTableLevel",
+        {
+         "Op": "ECBS_CompareOp::GreaterOrEqual",
+         "Value": 4
+        }
+       ],
+       [
+        "TipAcquired",
+        {
+         "ID": "LustSoul"
+        }
+       ]
+      ],
+      "dialogue_refs": 26,
+      "export": 858
+     },
+     {
+      "candidates": 12,
+      "conditions": [
+       [
+        "ChallengeMode",
+        {}
+       ],
+       [
+        "FamTableLevel",
+        {
+         "Op": "ECBS_CompareOp::GreaterOrEqual",
+         "Value": 4
+        }
+       ],
+       [
+        "TipAcquired",
+        {
+         "ID": "LustSoul",
+         "bNegate": true
+        }
+       ]
+      ],
+      "dialogue_refs": 24,
+      "export": 859
+     },
+     {
+      "candidates": 27,
+      "conditions": [
+       [
+        "ChallengeMode",
+        {}
+       ]
+      ],
+      "dialogue_refs": 54,
+      "export": 862
+     },
+     {
+      "candidates": 26,
+      "conditions": [
+       [
+        "GameLevel",
+        {}
+       ]
+      ],
+      "dialogue_refs": 52,
+      "export": 863
+     },
+     {
+      "candidates": 19,
+      "conditions": [
+       [
+        "GameLevel",
+        {
+         "Value": 2
+        }
+       ]
+      ],
+      "dialogue_refs": 38,
+      "export": 864
+     },
+     {
+      "candidates": 15,
+      "conditions": [
+       [
+        "GameLevel",
+        {
+         "Value": 3
+        }
+       ],
+       [
+        "TipAcquired",
+        {
+         "ID": "Memo010"
+        }
+       ],
+       [
+        "EverAcquiredKey",
+        {
+         "KeyItemID": "KEY_SILVER"
+        }
+       ]
+      ],
+      "dialogue_refs": 30,
+      "export": 865
+     },
+     {
+      "candidates": 14,
+      "conditions": [
+       [
+        "GameLevel",
+        {
+         "Value": 3
+        }
+       ],
+       [
+        "TipAcquired",
+        {
+         "ID": "Memo010",
+         "bNegate": true
+        }
+       ],
+       [
+        "EverAcquiredKey",
+        {
+         "KeyItemID": "KEY_SILVER"
+        }
+       ]
+      ],
+      "dialogue_refs": 28,
+      "export": 866
+     },
+     {
+      "candidates": 14,
+      "conditions": [
+       [
+        "GameLevel",
+        {
+         "Value": 3
+        }
+       ],
+       [
+        "TipAcquired",
+        {
+         "ID": "Memo010"
+        }
+       ],
+       [
+        "EverAcquiredKey",
+        {
+         "KeyItemID": "KEY_SILVER",
+         "bNegate": true
+        }
+       ]
+      ],
+      "dialogue_refs": 28,
+      "export": 867
+     },
+     {
+      "candidates": 13,
+      "conditions": [
+       [
+        "GameLevel",
+        {
+         "Value": 3
+        }
+       ],
+       [
+        "TipAcquired",
+        {
+         "ID": "Memo010",
+         "bNegate": true
+        }
+       ],
+       [
+        "EverAcquiredKey",
+        {
+         "KeyItemID": "KEY_SILVER",
+         "bNegate": true
+        }
+       ]
+      ],
+      "dialogue_refs": 26,
+      "export": 868
+     },
+     {
+      "candidates": 13,
+      "conditions": [
+       [
+        "GameLevel",
+        {
+         "Value": 4
+        }
+       ],
+       [
+        "TipAcquired",
+        {
+         "ID": "LustSoul"
+        }
+       ]
+      ],
+      "dialogue_refs": 26,
+      "export": 869
+     },
+     {
+      "candidates": 12,
+      "conditions": [
+       [
+        "GameLevel",
+        {
+         "Value": 4
+        }
+       ],
+       [
+        "TipAcquired",
+        {
+         "ID": "LustSoul",
+         "bNegate": true
+        }
+       ]
+      ],
+      "dialogue_refs": 24,
+      "export": 860
+     },
+     {
+      "candidates": 0,
+      "conditions": [],
+      "dialogue_refs": 0,
+      "export": 861
+     }
+    ],
+    "dialogue_keys_unique": 200,
+    "localized_overlap": 200,
+    "root_export": 1248,
+    "switch_export": 890,
+    "weight_dialogue_refs": 356,
+    "weight_exports": 178
+   },
+   "bar_talk_localization": {
+    "empty_cells": 0,
+    "entries": 200,
+    "keys": 200,
+    "language_codes": [
+     "ja",
+     "en",
+     "zh-hans",
+     "zh-hant",
+     "ko",
+     "fr",
+     "de",
+     "pl",
+     "ru",
+     "pt-br",
+     "es",
+     "es-419",
+     "it",
+     "tr",
+     "th"
+    ],
+    "languages": 15,
+    "script_key_overlap": 200,
+    "unique_keys": 200
+   },
+   "confirm_finish_search": {
+    "case_conditions": {
+     "20": [
+      [
+       "DemoBuild",
+       {}
+      ],
+      [
+       "HasKey",
+       {
+        "KeyItemID": "KEY_GOLD"
+       }
+      ]
+     ],
+     "21": [
+      [
+       "HasKey",
+       {
+        "KeyItemID": "KEY_SILVER"
+       }
+      ],
+      [
+       "GameLevel",
+       {}
+      ]
+     ],
+     "22": [
+      [
+       "HasKey",
+       {
+        "KeyItemID": "KEY_GOLD"
+       }
+      ],
+      [
+       "GameLevel",
+       {
+        "Value": 2
+       }
+      ]
+     ],
+     "23": [
+      [
+       "GameLevel",
+       {
+        "Value": 3
+       }
+      ],
+      [
+       "HasKey",
+       {
+        "KeyItemID": "KEY_SILVER"
+       }
+      ],
+      [
+       "HasKey",
+       {
+        "KeyItemID": "KEY_GOLD"
+       }
+      ]
+     ],
+     "24": []
+    },
+    "case_exports": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "case_targets": {
+     "20": "CS_EVENT_060_00",
+     "21": "CS_EVENT_040_00",
+     "22": "CS_EVENT_070_00",
+     "23": "CS_EVENT_120_00",
+     "24": "CS_Search_FamTalk_Normal"
+    },
+    "if_conditions": [
+     "FamInRoom"
+    ],
+    "if_export": 43,
+    "root_export": 50,
+    "stool_text_key": "SYS_BAR_FAMROOM_STOOL",
+    "switch_export": 49,
+    "then_blackbelt_text_keys": [
+     "SYS_BAR_FAMROOM_STOOL"
+    ]
+   },
+   "game_levels": {
+    "DA_GameLevel_01": {
+     "advance_condition": {
+      "RequiredKeyItems": [
+       {
+        "asset": "/Game/Bacchus/Gameplay/MainGame/KeyItem/DA_KeyItem_Silver"
+       }
+      ],
+      "bEnabled": true
+     },
+     "key_items_returned_on_win": null,
+     "level_index": null,
+     "lost_keys": [],
+     "skip_options": null
+    },
+    "DA_GameLevel_02": {
+     "advance_condition": {
+      "RequiredKeyItems": [
+       {
+        "asset": "/Game/Bacchus/Gameplay/MainGame/KeyItem/DA_KeyItem_Gold"
+       }
+      ],
+      "bEnabled": true
+     },
+     "key_items_returned_on_win": null,
+     "level_index": 2,
+     "lost_keys": [],
+     "skip_options": null
+    },
+    "DA_GameLevel_03": {
+     "advance_condition": {
+      "RequiredKeyItems": [
+       {
+        "asset": "/Game/Bacchus/Gameplay/MainGame/KeyItem/DA_KeyItem_GoddessFragment"
+       }
+      ],
+      "RequiredLevelWinCount": 3,
+      "bEnabled": true,
+      "bRequireScriptApproval": true
+     },
+     "key_items_returned_on_win": [
+      {
+       "KeyItems": [
+        {
+         "asset": "/Game/Bacchus/Gameplay/MainGame/KeyItem/DA_KeyItem_Silver"
+        },
+        {
+         "asset": "/Game/Bacchus/Gameplay/MainGame/KeyItem/DA_KeyItem_Gold"
+        }
+       ],
+       "LevelWinCount": 3
+      }
+     ],
+     "level_index": 3,
+     "lost_keys": [
+      "DA_KeyItem_Silver",
+      "DA_KeyItem_Gold"
+     ],
+     "skip_options": null
+    },
+    "DA_GameLevel_04": {
+     "advance_condition": {
+      "RequiredLevelWinCount": 3,
+      "bEnabled": true
+     },
+     "key_items_returned_on_win": null,
+     "level_index": 4,
+     "lost_keys": [],
+     "skip_options": null
+    },
+    "DA_GameLevel_05": {
+     "advance_condition": {
+      "RequiredLevelWinCount": 99,
+      "bEnabled": true
+     },
+     "key_items_returned_on_win": null,
+     "level_index": 5,
+     "lost_keys": [],
+     "skip_options": null
+    }
+   },
+   "key_items": {
+    "count": 3,
+    "goddess_grant_target": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0009",
+    "goddess_unlock_drinks": [
+     {
+      "asset": "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0120"
+     }
+    ],
+    "ids": [
+     "KEY_GODDESS_FRAGMENT",
+     "KEY_GOLD",
+     "KEY_SILVER"
+    ]
+   },
+   "main_game_rule": {
+    "CheckSkillItem": {
+     "asset": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0001"
+    },
+    "EscapeSpecialSouls": [
+     {
+      "asset": "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Ice01"
+     },
+     {
+      "asset": "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Ice02"
+     },
+     {
+      "asset": "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Ice03"
+     }
+    ],
+    "GameLevelDatas": [
+     {
+      "asset": "/Game/Bacchus/Gameplay/MainGame/Level/DA_GameLevel_01"
+     },
+     {
+      "asset": "/Game/Bacchus/Gameplay/MainGame/Level/DA_GameLevel_02"
+     },
+     {
+      "asset": "/Game/Bacchus/Gameplay/MainGame/Level/DA_GameLevel_03"
+     },
+     {
+      "asset": "/Game/Bacchus/Gameplay/MainGame/Level/DA_GameLevel_04"
+     },
+     {
+      "asset": "/Game/Bacchus/Gameplay/MainGame/Level/DA_GameLevel_05"
+     }
+    ],
+    "InitialAlcoholMax": 14,
+    "InitialUnlockedDrinks": [
+     {
+      "asset": "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0010"
+     },
+     {
+      "asset": "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0020"
+     }
+    ],
+    "MaxSearchAvailableCount": 4,
+    "SearchAvailableCountDenominator": 5,
+    "SelfDestructTrick": {
+     "asset": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0003"
+    },
+    "SelfDestructUseCount": 3
+   },
+   "mi_pp_srsoutline_search": {
+    "nogradient_param_count": 14,
+    "parameter_names": [
+     "SB Gradient",
+     "H Gradient",
+     "R Gradient",
+     "S Gradient",
+     "RB Gradient",
+     "HB Gradient",
+     "RS Gradient",
+     "RSB Gradient",
+     "MR Gradient",
+     "MRB Gradient",
+     "MS Gradient",
+     "MSB Gradient",
+     "MH Gradient",
+     "MHB Gradient"
+    ],
+    "present": true,
+    "texture_param_count": 14
+   },
+   "nogradient_texture": {
+    "asset_path": "/Game/_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient",
+    "converted_bytes": 99,
+    "converted_filename": "_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient.png",
+    "converted_sha256": "11d671d5d086cae69529b514cf18059b3986ce21e9cc0e1b23d977989b2d424e",
+    "height": 1,
+    "in_asset_registry": true,
+    "mip_count": 10,
+    "status": "extracted",
+    "width": 512
+   },
+   "propertyless_occurrences": {
+    "AdvanceChallengeRounds": [
+     4,
+     2
+    ],
+    "ApproveLevelAdvance": [
+     1,
+     1
+    ],
+    "BarDrinkUsed": [
+     15,
+     15
+    ],
+    "ChallengeBGMLevel": [
+     3,
+     0
+    ],
+    "ChallengeCanAdvance10": [
+     2,
+     2
+    ],
+    "ChallengeCanAdvance5": [
+     2,
+     2
+    ],
+    "ChallengeMode": [
+     23,
+     13
+    ],
+    "DemoBuild": [
+     13,
+     5
+    ],
+    "FamInRoom": [
+     7,
+     6
+    ],
+    "GameLevel": [
+     31,
+     2
+    ],
+    "RemainLife": [
+     6,
+     2
+    ],
+    "ResultIndex": [
+     70,
+     19
+    ],
+    "SetFamInRoom": [
+     5,
+     3
+    ],
+    "SetPlayerInFamRoom": [
+     3,
+     2
+    ]
+   },
+   "scripts": {
+    "assets": 126,
+    "base_text_count": 1,
+    "base_texts": [
+     [
+      "CS_Search_BarDrink",
+      31,
+      "BCS_ChobiCommand_SetGlassLabel",
+      "Text",
+      "c4ca4238a0b923820dcc509a6f75849b",
+      "1"
+     ]
+    ],
+    "case_commands": 262,
+    "errors": 0,
+    "exports_total": 6547,
+    "missing_runscript_sites": {
+     "CS_EVENT_060_00": [
+      [
+       "CS_Serach_ConfirmFinishSearch",
+       44
+      ]
+     ]
+    },
+    "missing_runscript_targets": [
+     "CS_EVENT_060_00"
+    ],
+    "runscript_distinct_targets": 49,
+    "runscript_refs": 153
+   },
+   "search_mode_missing_packages": [
+    "/Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_00",
+    "/Game/_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient"
+   ],
+   "souls": {
+    "appear_on_explicit": [
+     [
+      "SOULS_UNIQUE_ICE01",
+      "EBCS_SoulSearchResult::Lose"
+     ],
+     [
+      "SOULS_UNIQUE_ICE02",
+      "EBCS_SoulSearchResult::Lose"
+     ],
+     [
+      "SOULS_UNIQUE_ICE03",
+      "EBCS_SoulSearchResult::Lose"
+     ]
+    ],
+    "asset_count": 54,
+    "category_counts": {
+     "EBCS_SoulCategory::Special": 2,
+     "EBCS_SoulCategory::Unique": 41
+    },
+    "draw_weight_assets": 38,
+    "fixed_spot_candidates": {
+     "SOULS_SPECIAL_GOLD01": [
+      "EBCS_SearchModeInteractPointID::WallMirror"
+     ],
+     "SOULS_SPECIAL_SILVER01": [
+      "EBCS_SearchModeInteractPointID::WallMirror"
+     ],
+     "SOULS_UNIQUE_ICE01": [
+      "EBCS_SearchModeInteractPointID::ToiletMirror"
+     ],
+     "SOULS_UNIQUE_ICE02": [
+      "EBCS_SearchModeInteractPointID::ToiletMirror"
+     ],
+     "SOULS_UNIQUE_ICE03": [
+      "EBCS_SearchModeInteractPointID::ToiletMirror"
+     ]
+    },
+    "guaranteed_when_available": [
+     "SOULS_SPECIAL_GOLD01",
+     "SOULS_SPECIAL_SILVER01",
+     "SOULS_UNIQUE_ICE01",
+     "SOULS_UNIQUE_ICE02",
+     "SOULS_UNIQUE_ICE03"
+    ]
+   },
+   "u19_skill_item": {
+    "asset": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0009",
+    "asset_present": true,
+    "bIsSpecial": true,
+    "name_key": "SYS_00TRK_09_00",
+    "skill_item_id": 9
+   }
+  },
+  "ok": true,
+  "pins": {
+   "analysis/extraction/manifest.part-001.jsonl": {
+    "ok": true,
+    "sha256": "9803edada90463a2082f7dd680e6366155a44605335a093be009adf2ed51f2d1",
+    "size": 4193793
+   },
+   "analysis/gameplay/event_scripts_decoded.json": {
+    "ok": true,
+    "sha256": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c",
+    "size": 3447156
+   },
+   "analysis/gameplay/extracted/data/game_levels.json": {
+    "ok": true,
+    "sha256": "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705",
+    "size": 31339
+   },
+   "analysis/gameplay/extracted/data/interact_points.json": {
+    "ok": true,
+    "sha256": "d1f0a786cf6e1544d2669a8c9f8c3f49213f31b84e29c916a1b584c92e12bf55",
+    "size": 5355
+   },
+   "analysis/gameplay/extracted/data/key_items.json": {
+    "ok": true,
+    "sha256": "21b4458288c3a0c121668b9f67ad187f0d654e011d92ae7d6fba69e8d8cbc39e",
+    "size": 1640
+   },
+   "analysis/gameplay/extracted/data/main_game_rule.json": {
+    "ok": true,
+    "sha256": "caa7ec3e0222765ec5c56dcf00e5b4e8469c6908a6a65a7bf1e22ebc19c655c7",
+    "size": 4912
+   },
+   "analysis/gameplay/extracted/data/skill_items.json": {
+    "ok": true,
+    "sha256": "c5107e1aa0ab4209206c42e9517da2bd078b87597988dbb89df54f6c33e1f215",
+    "size": 68653
+   },
+   "analysis/gameplay/extracted/data/souls.json": {
+    "ok": true,
+    "sha256": "2def7b5edf0fa03bafd4a7f20f8527a10cc2db496df7e483d0405d596d79ab25",
+    "size": 56694
+   },
+   "analysis/gameplay/extracted/text/DA_LocalizeTextData_BarTalk.json": {
+    "ok": true,
+    "sha256": "73c19b6b63e549d44ec86c9e7e4f4c8c97c6899fe0832f0c9d8399afb6c0e721",
+    "size": 257369
+   },
+   "analysis/gameplay/search_mode.json": {
+    "ok": true,
+    "sha256": "c01d12ea01316188477fbea66c5810819da440b4541fcd19596ee76ff21af7a6",
+    "size": 1358834
+   },
+   "analysis/iostore/packages.jsonl": {
+    "ok": true,
+    "sha256": "1e40feb537a887c91263763f2f5f4f7043ff527c775c52416dba523513299b18",
+    "size": 2347718
+   },
+   "analysis/textures/texture_inventory.json": {
+    "ok": true,
+    "sha256": "d376d1bb8f38792b5fec6933f4f89c56e4b161cb8de81312df60a3087d746f1f",
+    "size": 2333902
+   }
+  }
+ },
+ "exe": {
+  "image_base": "0x140000000",
+  "label": "original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "size": 151393064
+ },
+ "generator": "tools/gameplay/p06_search_rules_oracle.py",
+ "schema": "dgps4.gameplay.p06_search_rules_vectors/1",
+ "vector_count": 281,
+ "vectors": [
+  {
+   "expected": false,
+   "id": "U01_can_resume_no_save",
+   "input": {
+    "save": false,
+    "save_plus_28": 8,
+    "save_plus_280": 1
+   },
+   "rule": "can_resume_from_save",
+   "u": "U01"
+  },
+  {
+   "expected": false,
+   "id": "U01_can_resume_level6",
+   "input": {
+    "save": true,
+    "save_plus_28": 6,
+    "save_plus_280": 1
+   },
+   "rule": "can_resume_from_save",
+   "u": "U01"
+  },
+  {
+   "expected": false,
+   "id": "U01_can_resume_level7_flag0",
+   "input": {
+    "save": true,
+    "save_plus_28": 7,
+    "save_plus_280": 0
+   },
+   "rule": "can_resume_from_save",
+   "u": "U01"
+  },
+  {
+   "expected": true,
+   "id": "U01_can_resume_level7_flag1",
+   "input": {
+    "save": true,
+    "save_plus_28": 7,
+    "save_plus_280": 1
+   },
+   "rule": "can_resume_from_save",
+   "u": "U01"
+  },
+  {
+   "expected": true,
+   "id": "U01_can_resume_level8_flag1",
+   "input": {
+    "save": true,
+    "save_plus_28": 8,
+    "save_plus_280": 1
+   },
+   "rule": "can_resume_from_save",
+   "u": "U01"
+  },
+  {
+   "expected": false,
+   "id": "U01_search_resumed_0",
+   "input": {
+    "sm_1f0": 0
+   },
+   "rule": "search_resumed",
+   "u": "U01"
+  },
+  {
+   "expected": true,
+   "id": "U01_search_resumed_1",
+   "input": {
+    "sm_1f0": 1
+   },
+   "rule": "search_resumed",
+   "u": "U01"
+  },
+  {
+   "expected": {
+    "frac_bits": "3e586588",
+    "index_100": 21,
+    "seed": 907633515
+   },
+   "id": "U02_lcg_00000000",
+   "input": {
+    "seed": 0
+   },
+   "rule": "lcg_next",
+   "u": "U02"
+  },
+  {
+   "expected": {
+    "frac_bits": "3e8399cc",
+    "index_100": 25,
+    "seed": 1103947680
+   },
+   "id": "U02_lcg_00000001",
+   "input": {
+    "seed": 1
+   },
+   "rule": "lcg_next",
+   "u": "U02"
+  },
+  {
+   "expected": {
+    "frac_bits": "3d950c60",
+    "index_100": 7,
+    "seed": 312577267
+   },
+   "id": "U02_lcg_13572468",
+   "input": {
+    "seed": 324478056
+   },
+   "rule": "lcg_next",
+   "u": "U02"
+  },
+  {
+   "expected": {
+    "frac_bits": "3e299778",
+    "index_100": 16,
+    "seed": 711319350
+   },
+   "id": "U02_lcg_ffffffff",
+   "input": {
+    "seed": 4294967295
+   },
+   "rule": "lcg_next",
+   "u": "U02"
+  },
+  {
+   "expected": false,
+   "id": "U02_mode_p3_0_m0",
+   "input": {
+    "mode": 0,
+    "param3_nonzero": false
+   },
+   "rule": "mode_accepts",
+   "u": "U02"
+  },
+  {
+   "expected": true,
+   "id": "U02_mode_p3_0_m1",
+   "input": {
+    "mode": 1,
+    "param3_nonzero": false
+   },
+   "rule": "mode_accepts",
+   "u": "U02"
+  },
+  {
+   "expected": true,
+   "id": "U02_mode_p3_0_m2",
+   "input": {
+    "mode": 2,
+    "param3_nonzero": false
+   },
+   "rule": "mode_accepts",
+   "u": "U02"
+  },
+  {
+   "expected": false,
+   "id": "U02_mode_p3_0_m3",
+   "input": {
+    "mode": 3,
+    "param3_nonzero": false
+   },
+   "rule": "mode_accepts",
+   "u": "U02"
+  },
+  {
+   "expected": true,
+   "id": "U02_mode_p3_1_m0",
+   "input": {
+    "mode": 0,
+    "param3_nonzero": true
+   },
+   "rule": "mode_accepts",
+   "u": "U02"
+  },
+  {
+   "expected": false,
+   "id": "U02_mode_p3_1_m1",
+   "input": {
+    "mode": 1,
+    "param3_nonzero": true
+   },
+   "rule": "mode_accepts",
+   "u": "U02"
+  },
+  {
+   "expected": true,
+   "id": "U02_mode_p3_1_m2",
+   "input": {
+    "mode": 2,
+    "param3_nonzero": true
+   },
+   "rule": "mode_accepts",
+   "u": "U02"
+  },
+  {
+   "expected": false,
+   "id": "U02_mode_p3_1_m3",
+   "input": {
+    "mode": 3,
+    "param3_nonzero": true
+   },
+   "rule": "mode_accepts",
+   "u": "U02"
+  },
+  {
+   "expected": {
+    "byte": 5,
+    "consumed": false,
+    "seed": 324478056
+   },
+   "id": "U02_pass1_single_no_rng",
+   "input": {
+    "distinct": [
+     5,
+     5
+    ],
+    "seed": 324478056
+   },
+   "rule": "pass1_select_byte",
+   "u": "U02"
+  },
+  {
+   "expected": {
+    "byte": 5,
+    "consumed": true,
+    "seed": 312577267
+   },
+   "id": "U02_pass1_multi_rng",
+   "input": {
+    "distinct": [
+     5,
+     7,
+     9
+    ],
+    "seed": 324478056
+   },
+   "rule": "pass1_select_byte",
+   "u": "U02"
+  },
+  {
+   "expected": {
+    "byte": null,
+    "consumed": false,
+    "seed": 1
+   },
+   "id": "U02_pass1_empty",
+   "input": {
+    "distinct": [],
+    "seed": 1
+   },
+   "rule": "pass1_select_byte",
+   "u": "U02"
+  },
+  {
+   "expected": {
+    "items": [
+     "A",
+     "C",
+     "D",
+     "B"
+    ],
+    "seed": 4219351789,
+    "steps": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      3
+     ]
+    ]
+   },
+   "id": "U02_fisher_yates",
+   "input": {
+    "items": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "seed": 324478056
+   },
+   "rule": "fisher_yates_forward",
+   "u": "U02"
+  },
+  {
+   "expected": {
+    "group_index": 0,
+    "group_roll": 0,
+    "group_total": 9,
+    "member_index": 0,
+    "picked_id": "s1",
+    "seed": 1562500538,
+    "step1": 312577267
+   },
+   "id": "U02_pick_grouped",
+   "input": {
+    "candidates": [
+     {
+      "group_key": 0,
+      "id": "s1",
+      "weight": 3
+     },
+     {
+      "group_key": 77,
+      "id": "s2",
+      "weight": 1
+     },
+     {
+      "group_key": 77,
+      "id": "s3",
+      "weight": 4
+     },
+     {
+      "group_key": 0,
+      "id": "s4",
+      "weight": 2
+     }
+    ],
+    "seed": 324478056
+   },
+   "rule": "pick_grouped",
+   "u": "U02"
+  },
+  {
+   "expected": {
+    "group_index": 0,
+    "group_roll": 0,
+    "group_total": 5,
+    "member_index": 0,
+    "picked_id": "g1",
+    "seed": 1562500538,
+    "step1": 312577267
+   },
+   "id": "U02_pick_grouped_single_consumes_2",
+   "input": {
+    "candidates": [
+     {
+      "group_key": 0,
+      "id": "g1",
+      "weight": 5
+     }
+    ],
+    "seed": 324478056
+   },
+   "rule": "pick_grouped",
+   "u": "U02"
+  },
+  {
+   "expected": {
+    "picked_id": "w1",
+    "roll": 2,
+    "seed": 312577267,
+    "total": 35
+   },
+   "id": "U02_pick_weighted",
+   "input": {
+    "candidates": [
+     {
+      "id": "w1",
+      "weight": 10
+     },
+     {
+      "id": "w2",
+      "weight": 20
+     },
+     {
+      "id": "w3",
+      "weight": 5
+     }
+    ],
+    "seed": 324478056
+   },
+   "rule": "pick_weighted",
+   "u": "U02"
+  },
+  {
+   "expected": {
+    "category": "A",
+    "roll": 7,
+    "seed": 312577267
+   },
+   "id": "U02_slot_cap100_a1_b1",
+   "input": {
+    "a_nonempty": true,
+    "b_nonempty": true,
+    "cap": 100,
+    "seed": 324478056
+   },
+   "rule": "slot_choice",
+   "u": "U02"
+  },
+  {
+   "expected": {
+    "category": "B",
+    "roll": 7,
+    "seed": 312577267
+   },
+   "id": "U02_slot_cap0_a1_b1",
+   "input": {
+    "a_nonempty": true,
+    "b_nonempty": true,
+    "cap": 0,
+    "seed": 324478056
+   },
+   "rule": "slot_choice",
+   "u": "U02"
+  },
+  {
+   "expected": {
+    "category": "B",
+    "roll": 7,
+    "seed": 312577267
+   },
+   "id": "U02_slot_cap50_a0_b1",
+   "input": {
+    "a_nonempty": false,
+    "b_nonempty": true,
+    "cap": 50,
+    "seed": 324478056
+   },
+   "rule": "slot_choice",
+   "u": "U02"
+  },
+  {
+   "expected": {
+    "category": "A",
+    "roll": 7,
+    "seed": 312577267
+   },
+   "id": "U02_slot_cap50_a1_b0",
+   "input": {
+    "a_nonempty": true,
+    "b_nonempty": false,
+    "cap": 50,
+    "seed": 324478056
+   },
+   "rule": "slot_choice",
+   "u": "U02"
+  },
+  {
+   "expected": {
+    "category": null,
+    "roll": 7,
+    "seed": 312577267
+   },
+   "id": "U02_slot_cap50_a0_b0",
+   "input": {
+    "a_nonempty": false,
+    "b_nonempty": false,
+    "cap": 50,
+    "seed": 324478056
+   },
+   "rule": "slot_choice",
+   "u": "U02"
+  },
+  {
+   "expected": "050000008877665544332211",
+   "id": "U02_record_encode",
+   "input": {
+    "spot_byte": 5,
+    "spot_id": 1234605616436508552
+   },
+   "rule": "draw_record_hex",
+   "u": "U02"
+  },
+  {
+   "expected": {
+    "byte": null,
+    "consumed": false,
+    "seed": 7
+   },
+   "id": "U03_omitted_appear_on_no_pass1_bytes",
+   "input": {
+    "distinct": [],
+    "seed": 7
+   },
+   "rule": "pass1_select_byte",
+   "u": "U03"
+  },
+  {
+   "expected": {
+    "byte": 2,
+    "consumed": false,
+    "seed": 7
+   },
+   "id": "U03_lose_explicit_collected",
+   "input": {
+    "distinct": [
+     2,
+     2
+    ],
+    "seed": 7
+   },
+   "rule": "pass1_select_byte",
+   "u": "U03"
+  },
+  {
+   "expected": 50,
+   "id": "U04_required_coin_00_fallback_none",
+   "input": {
+    "base": 50,
+    "mult": "None"
+   },
+   "rule": "required_coin",
+   "u": "U04"
+  },
+  {
+   "expected": 75,
+   "id": "U04_required_coin_01_1_5",
+   "input": {
+    "base": 50,
+    "mult": "1.5"
+   },
+   "rule": "required_coin",
+   "u": "U04"
+  },
+  {
+   "expected": 49,
+   "id": "U04_required_coin_02_1_5",
+   "input": {
+    "base": 33,
+    "mult": "1.5"
+   },
+   "rule": "required_coin",
+   "u": "U04"
+  },
+  {
+   "expected": 125,
+   "id": "U04_required_coin_03_1_25",
+   "input": {
+    "base": 100,
+    "mult": "1.25"
+   },
+   "rule": "required_coin",
+   "u": "U04"
+  },
+  {
+   "expected": 0,
+   "id": "U04_required_coin_04_2_0",
+   "input": {
+    "base": -5,
+    "mult": "2.0"
+   },
+   "rule": "required_coin",
+   "u": "U04"
+  },
+  {
+   "expected": 2147483647,
+   "id": "U04_required_coin_05_2_0",
+   "input": {
+    "base": 2147483647,
+    "mult": "2.0"
+   },
+   "rule": "required_coin",
+   "u": "U04"
+  },
+  {
+   "expected": 50,
+   "id": "U04_required_coin_06_nan",
+   "input": {
+    "base": 50,
+    "mult": "nan"
+   },
+   "rule": "required_coin",
+   "u": "U04"
+  },
+  {
+   "expected": 50,
+   "id": "U04_required_coin_07_inf",
+   "input": {
+    "base": 50,
+    "mult": "inf"
+   },
+   "rule": "required_coin",
+   "u": "U04"
+  },
+  {
+   "expected": 50,
+   "id": "U04_required_coin_08_neg1_0",
+   "input": {
+    "base": 50,
+    "mult": "-1.0"
+   },
+   "rule": "required_coin",
+   "u": "U04"
+  },
+  {
+   "expected": 0,
+   "id": "U04_required_coin_09_0_5",
+   "input": {
+    "base": 1,
+    "mult": "0.5"
+   },
+   "rule": "required_coin",
+   "u": "U04"
+  },
+  {
+   "expected": true,
+   "id": "U04_elig_enabled_ok",
+   "input": {
+    "ctx": {
+     "acquired": {},
+     "level": 1,
+     "phase": 0
+    },
+    "soul": {
+     "enabled": true,
+     "id": "a",
+     "unique": false
+    }
+   },
+   "rule": "soul_eligibility",
+   "u": "U04"
+  },
+  {
+   "expected": false,
+   "id": "U04_elig_disabled",
+   "input": {
+    "ctx": {
+     "acquired": {},
+     "level": 1,
+     "phase": 0
+    },
+    "soul": {
+     "enabled": false,
+     "id": "a"
+    }
+   },
+   "rule": "soul_eligibility",
+   "u": "U04"
+  },
+  {
+   "expected": false,
+   "id": "U04_elig_nonunique_owned",
+   "input": {
+    "ctx": {
+     "acquired": {
+      "a": 1
+     },
+     "level": 1,
+     "phase": 0
+    },
+    "soul": {
+     "id": "a",
+     "unique": false
+    }
+   },
+   "rule": "soul_eligibility",
+   "u": "U04"
+  },
+  {
+   "expected": true,
+   "id": "U04_elig_unique_owned_ok",
+   "input": {
+    "ctx": {
+     "acquired": {
+      "a": 3
+     },
+     "level": 1,
+     "phase": 0
+    },
+    "soul": {
+     "id": "a",
+     "unique": true
+    }
+   },
+   "rule": "soul_eligibility",
+   "u": "U04"
+  },
+  {
+   "expected": true,
+   "id": "U04_elig_negative_owned_ok",
+   "input": {
+    "ctx": {
+     "acquired": {
+      "a": -3
+     },
+     "level": 1,
+     "phase": 0
+    },
+    "soul": {
+     "id": "a",
+     "unique": false
+    }
+   },
+   "rule": "soul_eligibility",
+   "u": "U04"
+  },
+  {
+   "expected": true,
+   "id": "U04_elig_req_souls",
+   "input": {
+    "ctx": {
+     "acquired": {
+      "r1": 1,
+      "r2": 1
+     },
+     "level": 1,
+     "phase": 0
+    },
+    "soul": {
+     "id": "a",
+     "required_souls": [
+      "r1",
+      "r2"
+     ],
+     "unique": true
+    }
+   },
+   "rule": "soul_eligibility",
+   "u": "U04"
+  },
+  {
+   "expected": false,
+   "id": "U04_elig_req_souls_missing",
+   "input": {
+    "ctx": {
+     "acquired": {
+      "r1": 1
+     },
+     "level": 1,
+     "phase": 0
+    },
+    "soul": {
+     "id": "a",
+     "required_souls": [
+      "r1",
+      "r2"
+     ],
+     "unique": true
+    }
+   },
+   "rule": "soul_eligibility",
+   "u": "U04"
+  },
+  {
+   "expected": true,
+   "id": "U04_elig_stage_list_ok",
+   "input": {
+    "ctx": {
+     "acquired": {},
+     "level": 2,
+     "phase": 4
+    },
+    "soul": {
+     "allowed_levels": [
+      2,
+      3
+     ],
+     "id": "a",
+     "min_level": 2,
+     "min_phase": 4,
+     "unique": true
+    }
+   },
+   "rule": "soul_eligibility",
+   "u": "U04"
+  },
+  {
+   "expected": false,
+   "id": "U04_elig_stage_list_bad",
+   "input": {
+    "ctx": {
+     "acquired": {},
+     "level": 1,
+     "phase": 0
+    },
+    "soul": {
+     "allowed_levels": [
+      2,
+      3
+     ],
+     "id": "a",
+     "unique": true
+    }
+   },
+   "rule": "soul_eligibility",
+   "u": "U04"
+  },
+  {
+   "expected": false,
+   "id": "U04_elig_final_flag_block",
+   "input": {
+    "ctx": {
+     "acquired": {},
+     "has_final_level_flag": true,
+     "level": 3,
+     "phase": 0
+    },
+    "soul": {
+     "final_level_flag": 1,
+     "id": "a",
+     "unique": true
+    }
+   },
+   "rule": "soul_eligibility",
+   "u": "U04"
+  },
+  {
+   "expected": true,
+   "id": "U04_elig_flag_satisfied",
+   "input": {
+    "ctx": {
+     "acquired": {},
+     "final_flag": true,
+     "level": 1,
+     "phase": 0
+    },
+    "soul": {
+     "id": "a",
+     "required_flag": true,
+     "unique": true
+    }
+   },
+   "rule": "soul_eligibility",
+   "u": "U04"
+  },
+  {
+   "expected": {
+    "after": {
+     "progress": {
+      "coins": 25,
+      "rate": 1.5
+     },
+     "state": {
+      "acquired": {
+       "other": 1,
+       "s1": 1
+      },
+      "recent": [
+       "s1"
+      ],
+      "spawn": [
+       "s1"
+      ]
+     }
+    },
+    "result": {
+     "events": [
+      [
+       "coin_changed",
+       100,
+       25
+      ],
+      [
+       "SOUL_GET",
+       "s1"
+      ]
+     ],
+     "ok": true,
+     "reason": "acquired",
+     "required": 75
+    }
+   },
+   "id": "U02_acquire_success",
+   "input": {
+    "progress": {
+     "coins": 100,
+     "rate": 1.5
+    },
+    "soul": {
+     "base_coin": 50,
+     "enabled": true,
+     "id": "s1",
+     "unique": false
+    },
+    "state": {
+     "acquired": {
+      "other": 1
+     },
+     "recent": [],
+     "spawn": []
+    }
+   },
+   "rule": "acquire_soul",
+   "u": "U02"
+  },
+  {
+   "expected": {
+    "after": {
+     "progress": {
+      "coins": 10,
+      "rate": 1.5
+     },
+     "state": {
+      "acquired": {},
+      "recent": [],
+      "spawn": []
+     }
+    },
+    "result": {
+     "events": [],
+     "ok": false,
+     "reason": "insufficient_coin",
+     "required": 75
+    }
+   },
+   "id": "U02_acquire_insufficient",
+   "input": {
+    "progress": {
+     "coins": 10,
+     "rate": 1.5
+    },
+    "soul": {
+     "base_coin": 50,
+     "enabled": true,
+     "id": "s1",
+     "unique": false
+    },
+    "state": {
+     "acquired": {},
+     "recent": [],
+     "spawn": []
+    }
+   },
+   "rule": "acquire_soul",
+   "u": "U02"
+  },
+  {
+   "expected": {
+    "after": {
+     "progress": {
+      "coins": 100,
+      "rate": 1.5
+     },
+     "state": {
+      "acquired": {
+       "s1": 2
+      },
+      "recent": [],
+      "spawn": []
+     }
+    },
+    "result": {
+     "events": [],
+     "ok": false,
+     "reason": "already_acquired",
+     "required": null
+    }
+   },
+   "id": "U02_acquire_nonunique_owned_reject",
+   "input": {
+    "progress": {
+     "coins": 100,
+     "rate": 1.5
+    },
+    "soul": {
+     "base_coin": 50,
+     "enabled": true,
+     "id": "s1",
+     "unique": false
+    },
+    "state": {
+     "acquired": {
+      "s1": 2
+     },
+     "recent": [],
+     "spawn": []
+    }
+   },
+   "rule": "acquire_soul",
+   "u": "U02"
+  },
+  {
+   "expected": {
+    "after": {
+     "progress": {
+      "coins": 0,
+      "rate": 1.0
+     },
+     "state": {
+      "acquired": {
+       "u1": 3
+      },
+      "recent": [
+       "b",
+       "c",
+       "d",
+       "e",
+       "u1"
+      ],
+      "spawn": [
+       "u1"
+      ]
+     }
+    },
+    "result": {
+     "events": [
+      [
+       "coin_changed",
+       10,
+       0
+      ],
+      [
+       "SOUL_GET",
+       "u1"
+      ]
+     ],
+     "ok": true,
+     "reason": "acquired",
+     "required": 10
+    }
+   },
+   "id": "U02_acquire_unique_exact_coins_recent_cap5",
+   "input": {
+    "progress": {
+     "coins": 10,
+     "rate": 1.0
+    },
+    "soul": {
+     "base_coin": 10,
+     "enabled": true,
+     "id": "u1",
+     "unique": true
+    },
+    "state": {
+     "acquired": {
+      "u1": 2
+     },
+     "recent": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+     ],
+     "spawn": []
+    }
+   },
+   "rule": "acquire_soul",
+   "u": "U02"
+  },
+  {
+   "expected": {
+    "after": {
+     "progress": {
+      "coins": 99,
+      "rate": 1.0
+     },
+     "state": {
+      "acquired": {
+       "n1": -2
+      },
+      "recent": [
+       "n1"
+      ],
+      "spawn": [
+       "n1"
+      ]
+     }
+    },
+    "result": {
+     "events": [
+      [
+       "coin_changed",
+       100,
+       99
+      ],
+      [
+       "SOUL_GET",
+       "n1"
+      ]
+     ],
+     "ok": true,
+     "reason": "acquired",
+     "required": 1
+    }
+   },
+   "id": "U02_acquire_negative_count_increments",
+   "input": {
+    "progress": {
+     "coins": 100,
+     "rate": 1.0
+    },
+    "soul": {
+     "base_coin": 1,
+     "enabled": true,
+     "id": "n1",
+     "unique": false
+    },
+    "state": {
+     "acquired": {
+      "n1": -3
+     },
+     "recent": [],
+     "spawn": []
+    }
+   },
+   "rule": "acquire_soul",
+   "u": "U02"
+  },
+  {
+   "expected": {
+    "after": {
+     "progress": {
+      "coins": 0,
+      "rate": 1.0
+     },
+     "state": {
+      "acquired": {
+       "g1": 1
+      },
+      "recent": [
+       "g1"
+      ],
+      "spawn": []
+     }
+    },
+    "result": {
+     "events": [
+      [
+       "SOUL_GET",
+       "g1"
+      ]
+     ],
+     "ok": true,
+     "reason": "acquired",
+     "required": 0
+    }
+   },
+   "id": "U02_acquire_gate_true_no_spawn_req0",
+   "input": {
+    "progress": {
+     "coins": 0,
+     "rate": 1.0
+    },
+    "soul": {
+     "base_coin": 0,
+     "enabled": true,
+     "id": "g1",
+     "spawn_gate": {
+      "d10": 0,
+      "d30": 0,
+      "d4": 0,
+      "d8": 0,
+      "dc": 0,
+      "f32": 1.0
+     },
+     "unique": true
+    },
+    "state": {
+     "acquired": {},
+     "recent": [],
+     "spawn": []
+    }
+   },
+   "rule": "acquire_soul",
+   "u": "U02"
+  },
+  {
+   "expected": {
+    "after": {
+     "progress": {
+      "coins": 0,
+      "rate": 1.0
+     },
+     "state": {
+      "acquired": {
+       "g2": 1
+      },
+      "recent": [
+       "g2"
+      ],
+      "spawn": [
+       "g2"
+      ]
+     }
+    },
+    "result": {
+     "events": [
+      [
+       "SOUL_GET",
+       "g2"
+      ]
+     ],
+     "ok": true,
+     "reason": "acquired",
+     "required": 0
+    }
+   },
+   "id": "U02_acquire_gate_false_spawn_append",
+   "input": {
+    "progress": {
+     "coins": 0,
+     "rate": 1.0
+    },
+    "soul": {
+     "base_coin": 0,
+     "enabled": true,
+     "id": "g2",
+     "spawn_gate": {
+      "d10": 0,
+      "d30": 0,
+      "d4": 0,
+      "d8": 0,
+      "dc": 0,
+      "f32": 1.5
+     },
+     "unique": true
+    },
+    "state": {
+     "acquired": {},
+     "recent": [],
+     "spawn": []
+    }
+   },
+   "rule": "acquire_soul",
+   "u": "U02"
+  },
+  {
+   "expected": {
+    "already_memoed": false,
+    "coin": 150,
+    "events": [
+     "add_coin_50",
+     "show_rabbit_memo"
+    ],
+    "show_memo": true
+   },
+   "id": "U05_script_normal_memo",
+   "input": {
+    "already_memoed": false,
+    "challenge_mode": false,
+    "coin": 100,
+    "has_memo": true
+   },
+   "rule": "rabbit_script_run",
+   "u": "U05"
+  },
+  {
+   "expected": {
+    "already_memoed": false,
+    "coin": 50,
+    "events": [
+     "add_coin_50"
+    ],
+    "show_memo": false
+   },
+   "id": "U05_script_challenge_no_memo",
+   "input": {
+    "already_memoed": false,
+    "challenge_mode": true,
+    "coin": 0,
+    "has_memo": true
+   },
+   "rule": "rabbit_script_run",
+   "u": "U05"
+  },
+  {
+   "expected": {
+    "already_memoed": true,
+    "coin": 300,
+    "events": [
+     "add_coin_50"
+    ],
+    "show_memo": false
+   },
+   "id": "U05_script_no_memo",
+   "input": {
+    "already_memoed": true,
+    "challenge_mode": false,
+    "coin": 250,
+    "has_memo": false
+   },
+   "rule": "rabbit_script_run",
+   "u": "U05"
+  },
+  {
+   "expected": null,
+   "id": "U05_has_memo_found",
+   "input": {
+    "entries": [
+     {
+      "flag_1c": 0,
+      "rabbit": 7,
+      "value_4": 4660
+     },
+     {
+      "flag_1c": 1,
+      "rabbit": 8,
+      "value_4": 39321
+     }
+    ],
+    "rabbit_key": 8
+   },
+   "rule": "rabbit_has_memo",
+   "u": "U05"
+  },
+  {
+   "expected": null,
+   "id": "U05_has_memo_missing",
+   "input": {
+    "entries": [
+     {
+      "flag_1c": 0,
+      "rabbit": 7,
+      "value_4": 4660
+     },
+     {
+      "flag_1c": 1,
+      "rabbit": 8,
+      "value_4": 39321
+     }
+    ],
+    "rabbit_key": 9
+   },
+   "rule": "rabbit_has_memo",
+   "u": "U05"
+  },
+  {
+   "expected": false,
+   "id": "U06_propertyless_default",
+   "input": {},
+   "rule": "propertyless_bool_default",
+   "u": "U06"
+  },
+  {
+   "expected": {
+    "broadcast": true,
+    "mark_dirty": true,
+    "value": true
+   },
+   "id": "U06_set_fam_change_broadcast",
+   "input": {
+    "new": true,
+    "prev": false
+   },
+   "rule": "set_fam_in_room",
+   "u": "U06"
+  },
+  {
+   "expected": {
+    "broadcast": false,
+    "mark_dirty": false,
+    "value": true
+   },
+   "id": "U06_set_fam_no_change",
+   "input": {
+    "new": true,
+    "prev": true
+   },
+   "rule": "set_fam_in_room",
+   "u": "U06"
+  },
+  {
+   "expected": {
+    "value": false
+   },
+   "id": "U06_set_player_raw",
+   "input": {
+    "new": false
+   },
+   "rule": "set_player_in_fam_room",
+   "u": "U06"
+  },
+  {
+   "expected": true,
+   "id": "U08_front_disabled",
+   "input": {
+    "disabled": true,
+    "dx": 0,
+    "dy": 0,
+    "forward_xy": [
+     1,
+     0
+    ]
+   },
+   "rule": "front_has_target",
+   "u": "U08"
+  },
+  {
+   "expected": true,
+   "id": "U08_front_ahead",
+   "input": {
+    "disabled": false,
+    "dx": 1,
+    "dy": 0,
+    "forward_xy": [
+     1,
+     0
+    ]
+   },
+   "rule": "front_has_target",
+   "u": "U08"
+  },
+  {
+   "expected": false,
+   "id": "U08_front_behind",
+   "input": {
+    "disabled": false,
+    "dx": -1,
+    "dy": 0,
+    "forward_xy": [
+     1,
+     0
+    ]
+   },
+   "rule": "front_has_target",
+   "u": "U08"
+  },
+  {
+   "expected": false,
+   "id": "U08_front_perpendicular",
+   "input": {
+    "disabled": false,
+    "dx": 0,
+    "dy": 1,
+    "forward_xy": [
+     1,
+     0
+    ]
+   },
+   "rule": "front_has_target",
+   "u": "U08"
+  },
+  {
+   "expected": true,
+   "id": "U08_front_deadzone",
+   "input": {
+    "disabled": false,
+    "dx": 5e-05,
+    "dy": -5e-05,
+    "forward_xy": [
+     -1,
+     0
+    ]
+   },
+   "rule": "front_has_target",
+   "u": "U08"
+  },
+  {
+   "expected": true,
+   "id": "U08_front_yaw_offset_forward",
+   "input": {
+    "disabled": false,
+    "dx": 0.70710678,
+    "dy": 0.70710678,
+    "forward_xy": [
+     0.70710678,
+     0.70710678
+    ]
+   },
+   "rule": "front_has_target",
+   "u": "U08"
+  },
+  {
+   "expected": false,
+   "id": "U08_front_zero_forward",
+   "input": {
+    "disabled": false,
+    "dx": 1,
+    "dy": 0,
+    "forward_xy": [
+     0,
+     0
+    ]
+   },
+   "rule": "front_has_target",
+   "u": "U08"
+  },
+  {
+   "expected": false,
+   "id": "U08_actor_class_required_keeps",
+   "input": {
+    "class": "Reward",
+    "ignored": [],
+    "required": [
+     "Reward",
+     "Rabbit"
+    ]
+   },
+   "rule": "actor_class_filter",
+   "u": "U08"
+  },
+  {
+   "expected": true,
+   "id": "U08_actor_class_ignored_wins",
+   "input": {
+    "class": "Reward",
+    "ignored": [
+     "Reward"
+    ],
+    "required": [
+     "Reward"
+    ]
+   },
+   "rule": "actor_class_filter",
+   "u": "U08"
+  },
+  {
+   "expected": true,
+   "id": "U08_actor_class_no_match_required",
+   "input": {
+    "class": "Other",
+    "ignored": [],
+    "required": [
+     "Reward"
+    ]
+   },
+   "rule": "actor_class_filter",
+   "u": "U08"
+  },
+  {
+   "expected": false,
+   "id": "U08_actor_class_empty_required_keeps",
+   "input": {
+    "class": "Other",
+    "ignored": [],
+    "required": []
+   },
+   "rule": "actor_class_filter",
+   "u": "U08"
+  },
+  {
+   "expected": true,
+   "id": "U08_side_mismatch",
+   "input": {
+    "front": true,
+    "obj_2e8": 0,
+    "sub_210": 1
+   },
+   "rule": "interact_side_filter",
+   "u": "U08"
+  },
+  {
+   "expected": false,
+   "id": "U08_side_front_ok",
+   "input": {
+    "front": true,
+    "obj_2e8": 0,
+    "sub_210": 0
+   },
+   "rule": "interact_side_filter",
+   "u": "U08"
+  },
+  {
+   "expected": true,
+   "id": "U08_side_not_front_filtered",
+   "input": {
+    "front": false,
+    "obj_2e8": 0,
+    "sub_210": 0
+   },
+   "rule": "interact_side_filter",
+   "u": "U08"
+  },
+  {
+   "expected": {
+    "filter": false,
+    "reason": "skip_flag"
+   },
+   "id": "U08_occluded_skip_flag",
+   "input": {
+    "cand_ad": 2,
+    "task_ignore_shape": true,
+    "trace_hits": [
+     "nonshape"
+    ]
+   },
+   "rule": "occluded_filter",
+   "u": "U08"
+  },
+  {
+   "expected": {
+    "filter": false,
+    "reason": "miss_keep"
+   },
+   "id": "U08_occluded_miss_keep",
+   "input": {
+    "cand_ad": 0,
+    "task_ignore_shape": true,
+    "trace_hits": [
+     "miss"
+    ]
+   },
+   "rule": "occluded_filter",
+   "u": "U08"
+  },
+  {
+   "expected": {
+    "filter": true,
+    "reason": "occluded"
+   },
+   "id": "U08_occluded_nonshape_occluded",
+   "input": {
+    "cand_ad": 0,
+    "task_ignore_shape": true,
+    "trace_hits": [
+     "nonshape"
+    ]
+   },
+   "rule": "occluded_filter",
+   "u": "U08"
+  },
+  {
+   "expected": {
+    "filter": false,
+    "reason": "miss_keep"
+   },
+   "id": "U08_occluded_shape_then_miss_keep",
+   "input": {
+    "cand_ad": 0,
+    "task_ignore_shape": true,
+    "trace_hits": [
+     "shape",
+     "miss"
+    ]
+   },
+   "rule": "occluded_filter",
+   "u": "U08"
+  },
+  {
+   "expected": {
+    "filter": true,
+    "reason": "occluded"
+   },
+   "id": "U08_occluded_ignore_shape_off_occluded",
+   "input": {
+    "cand_ad": 0,
+    "task_ignore_shape": false,
+    "trace_hits": [
+     "shape"
+    ]
+   },
+   "rule": "occluded_filter",
+   "u": "U08"
+  },
+  {
+   "expected": {
+    "filter": false,
+    "reason": "exhausted_keep"
+   },
+   "id": "U08_occluded_exhausted_32_keep",
+   "input": {
+    "cand_ad": 0,
+    "task_ignore_shape": true,
+    "trace_hits": [
+     "shape",
+     "shape",
+     "shape",
+     "..."
+    ]
+   },
+   "rule": "occluded_filter",
+   "u": "U08"
+  },
+  {
+   "expected": [
+    "near",
+    "mid",
+    "far"
+   ],
+   "id": "U08_sort_ascending",
+   "input": {
+    "existing": 0.0,
+    "factor": 1.0,
+    "scores": {
+     "far": 100.0,
+     "mid": 50.0,
+     "near": 25.0
+    }
+   },
+   "rule": "sort_by_distance",
+   "u": "U08"
+  },
+  {
+   "expected": [
+    "far",
+    "mid",
+    "near"
+   ],
+   "id": "U08_sort_reverse_factor",
+   "input": {
+    "existing": 0.0,
+    "factor": -1.0,
+    "scores": {
+     "far": 100.0,
+     "mid": 50.0,
+     "near": 25.0
+    }
+   },
+   "rule": "sort_by_distance",
+   "u": "U08"
+  },
+  {
+   "expected": [
+    "a",
+    "b"
+   ],
+   "id": "U08_sort_zero_max",
+   "input": {
+    "existing": 0.0,
+    "factor": 1.0,
+    "scores": {
+     "a": 0.0,
+     "b": 0.0
+    }
+   },
+   "rule": "sort_by_distance",
+   "u": "U08"
+  },
+  {
+   "expected": [
+    "near",
+    "mid",
+    "far"
+   ],
+   "id": "U08_sort_existing_additive",
+   "input": {
+    "existing": 0.5,
+    "factor": 1.0,
+    "scores": {
+     "far": 100.0,
+     "mid": 50.0,
+     "near": 25.0
+    }
+   },
+   "rule": "sort_by_distance",
+   "u": "U08"
+  },
+  {
+   "expected": {
+    "broadcasts": [],
+    "changed": false,
+    "value": 1
+   },
+   "id": "U09_alcohol_alcohol0",
+   "input": {
+    "alcohol_current_124": 0,
+    "denominator_208": 5,
+    "max_204": 4,
+    "old": null
+   },
+   "rule": "on_update_alcohol",
+   "u": "U09"
+  },
+  {
+   "expected": {
+    "broadcasts": [],
+    "changed": false,
+    "value": 2
+   },
+   "id": "U09_alcohol_alcohol5",
+   "input": {
+    "alcohol_current_124": 5,
+    "denominator_208": 5,
+    "max_204": 4,
+    "old": null
+   },
+   "rule": "on_update_alcohol",
+   "u": "U09"
+  },
+  {
+   "expected": {
+    "broadcasts": [],
+    "changed": false,
+    "value": 3
+   },
+   "id": "U09_alcohol_alcohol14",
+   "input": {
+    "alcohol_current_124": 14,
+    "denominator_208": 5,
+    "max_204": 4,
+    "old": null
+   },
+   "rule": "on_update_alcohol",
+   "u": "U09"
+  },
+  {
+   "expected": {
+    "broadcasts": [],
+    "changed": false,
+    "value": 4
+   },
+   "id": "U09_alcohol_alcohol15",
+   "input": {
+    "alcohol_current_124": 15,
+    "denominator_208": 5,
+    "max_204": 4,
+    "old": null
+   },
+   "rule": "on_update_alcohol",
+   "u": "U09"
+  },
+  {
+   "expected": {
+    "broadcasts": [],
+    "changed": false,
+    "value": 4
+   },
+   "id": "U09_alcohol_clamp_max_alcohol20",
+   "input": {
+    "alcohol_current_124": 20,
+    "denominator_208": 5,
+    "max_204": 4,
+    "old": null
+   },
+   "rule": "on_update_alcohol",
+   "u": "U09"
+  },
+  {
+   "expected": {
+    "broadcasts": [],
+    "changed": false,
+    "value": 1
+   },
+   "id": "U09_alcohol_negative_trunc",
+   "input": {
+    "alcohol_current_124": -7,
+    "denominator_208": 5,
+    "max_204": 4,
+    "old": null
+   },
+   "rule": "on_update_alcohol",
+   "u": "U09"
+  },
+  {
+   "expected": {
+    "broadcasts": [
+     "+0x90",
+     "+0x80"
+    ],
+    "changed": true,
+    "value": 3
+   },
+   "id": "U09_alcohol_change_broadcast",
+   "input": {
+    "alcohol_current_124": 14,
+    "denominator_208": 5,
+    "max_204": 4,
+    "old": 2
+   },
+   "rule": "on_update_alcohol",
+   "u": "U09"
+  },
+  {
+   "expected": {
+    "broadcasts": [],
+    "changed": false,
+    "value": 3
+   },
+   "id": "U09_alcohol_same_no_broadcast",
+   "input": {
+    "alcohol_current_124": 14,
+    "denominator_208": 5,
+    "max_204": 4,
+    "old": 3
+   },
+   "rule": "on_update_alcohol",
+   "u": "U09"
+  },
+  {
+   "expected": {
+    "broadcast": true,
+    "count": 2,
+    "new": 2,
+    "old": 3,
+    "skip_flag": 0,
+    "touched": true
+   },
+   "id": "U09_reduce_normal",
+   "input": {
+    "count": 3,
+    "skip_flag": 0
+   },
+   "rule": "reduce_search_count",
+   "u": "U09"
+  },
+  {
+   "expected": {
+    "broadcast": false,
+    "count": 3,
+    "skip_flag": 0,
+    "touched": false
+   },
+   "id": "U09_reduce_skip_consumed",
+   "input": {
+    "count": 3,
+    "skip_flag": 1
+   },
+   "rule": "reduce_search_count",
+   "u": "U09"
+  },
+  {
+   "expected": {
+    "broadcast": true,
+    "count": -1,
+    "new": -1,
+    "old": 0,
+    "skip_flag": 0,
+    "touched": true
+   },
+   "id": "U09_reduce_underflow_no_clamp",
+   "input": {
+    "count": 0,
+    "skip_flag": 0
+   },
+   "rule": "reduce_search_count",
+   "u": "U09"
+  },
+  {
+   "expected": true,
+   "id": "U09_can_search_1",
+   "input": {
+    "count": 1
+   },
+   "rule": "is_can_search",
+   "u": "U09"
+  },
+  {
+   "expected": false,
+   "id": "U09_can_search_0",
+   "input": {
+    "count": 0
+   },
+   "rule": "is_can_search",
+   "u": "U09"
+  },
+  {
+   "expected": false,
+   "id": "U09_can_search_negative",
+   "input": {
+    "count": -1
+   },
+   "rule": "is_can_search",
+   "u": "U09"
+  },
+  {
+   "expected": {
+    "broadcasts": [
+     "+0x80",
+     "+0xa0"
+    ],
+    "count": 0
+   },
+   "id": "U09_force_end_positive",
+   "input": {
+    "count": 2
+   },
+   "rule": "force_end_search",
+   "u": "U09"
+  },
+  {
+   "expected": {
+    "broadcasts": [],
+    "count": 0
+   },
+   "id": "U09_force_end_zero",
+   "input": {
+    "count": 0
+   },
+   "rule": "force_end_search",
+   "u": "U09"
+  },
+  {
+   "expected": 0,
+   "id": "U09_save_clamp_-3",
+   "input": {
+    "sum": -3
+   },
+   "rule": "save_search_count_clamp",
+   "u": "U09"
+  },
+  {
+   "expected": 0,
+   "id": "U09_save_clamp_0",
+   "input": {
+    "sum": 0
+   },
+   "rule": "save_search_count_clamp",
+   "u": "U09"
+  },
+  {
+   "expected": 2,
+   "id": "U09_save_clamp_2",
+   "input": {
+    "sum": 2
+   },
+   "rule": "save_search_count_clamp",
+   "u": "U09"
+  },
+  {
+   "expected": 5,
+   "id": "U09_save_clamp_5",
+   "input": {
+    "sum": 5
+   },
+   "rule": "save_search_count_clamp",
+   "u": "U09"
+  },
+  {
+   "expected": 5,
+   "id": "U09_save_clamp_9",
+   "input": {
+    "sum": 9
+   },
+   "rule": "save_search_count_clamp",
+   "u": "U09"
+  },
+  {
+   "expected": true,
+   "id": "U10_can_advance_ok_5",
+   "input": {
+    "N": 5,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": true,
+       "required_wins": 99
+      }
+     }
+    },
+    "player": {
+     "coins": 400,
+     "level": 5,
+     "win_count": 0
+    }
+   },
+   "rule": "can_advance_challenge",
+   "u": "U10"
+  },
+  {
+   "expected": true,
+   "id": "U10_can_advance_ok_10",
+   "input": {
+    "N": 10,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": true,
+       "required_wins": 99
+      }
+     }
+    },
+    "player": {
+     "coins": 800,
+     "level": 5,
+     "win_count": 0
+    }
+   },
+   "rule": "can_advance_challenge",
+   "u": "U10"
+  },
+  {
+   "expected": false,
+   "id": "U10_can_advance_coins_short",
+   "input": {
+    "N": 5,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": true,
+       "required_wins": 99
+      }
+     }
+    },
+    "player": {
+     "coins": 399,
+     "level": 5,
+     "win_count": 0
+    }
+   },
+   "rule": "can_advance_challenge",
+   "u": "U10"
+  },
+  {
+   "expected": false,
+   "id": "U10_can_advance_win_limit_94",
+   "input": {
+    "N": 5,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": true,
+       "required_wins": 99
+      }
+     }
+    },
+    "player": {
+     "coins": 500,
+     "level": 5,
+     "win_count": 94
+    }
+   },
+   "rule": "can_advance_challenge",
+   "u": "U10"
+  },
+  {
+   "expected": true,
+   "id": "U10_can_advance_win_limit_93",
+   "input": {
+    "N": 5,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": true,
+       "required_wins": 99
+      }
+     }
+    },
+    "player": {
+     "coins": 500,
+     "level": 5,
+     "win_count": 93
+    }
+   },
+   "rule": "can_advance_challenge",
+   "u": "U10"
+  },
+  {
+   "expected": true,
+   "id": "U10_can_advance_win_limit_88_10",
+   "input": {
+    "N": 10,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": true,
+       "required_wins": 99
+      }
+     }
+    },
+    "player": {
+     "coins": 900,
+     "level": 5,
+     "win_count": 88
+    }
+   },
+   "rule": "can_advance_challenge",
+   "u": "U10"
+  },
+  {
+   "expected": false,
+   "id": "U10_can_advance_win_limit_89_10",
+   "input": {
+    "N": 10,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": true,
+       "required_wins": 99
+      }
+     }
+    },
+    "player": {
+     "coins": 900,
+     "level": 5,
+     "win_count": 89
+    }
+   },
+   "rule": "can_advance_challenge",
+   "u": "U10"
+  },
+  {
+   "expected": false,
+   "id": "U10_can_advance_not_last_level",
+   "input": {
+    "N": 5,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": true,
+       "required_wins": 99
+      }
+     }
+    },
+    "player": {
+     "coins": 900,
+     "level": 4,
+     "win_count": 0
+    }
+   },
+   "rule": "can_advance_challenge",
+   "u": "U10"
+  },
+  {
+   "expected": false,
+   "id": "U10_can_advance_unknown_count",
+   "input": {
+    "N": 7,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": true,
+       "required_wins": 99
+      }
+     }
+    },
+    "player": {
+     "coins": 900,
+     "level": 5,
+     "win_count": 0
+    }
+   },
+   "rule": "can_advance_challenge",
+   "u": "U10"
+  },
+  {
+   "expected": false,
+   "id": "U10_can_advance_zero_count",
+   "input": {
+    "N": 0,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": true,
+       "required_wins": 99
+      }
+     }
+    },
+    "player": {
+     "coins": 900,
+     "level": 5,
+     "win_count": 0
+    }
+   },
+   "rule": "can_advance_challenge",
+   "u": "U10"
+  },
+  {
+   "expected": {
+    "after": {
+     "cleared_1dc": 0,
+     "cleared_1e0": 0,
+     "coins": 600,
+     "level": 5,
+     "touched_41a": 1,
+     "win_count": 10
+    },
+    "result": {
+     "coins": 600,
+     "ok": true,
+     "win_count": 10
+    }
+   },
+   "id": "U10_advance_ok",
+   "input": {
+    "N": 5,
+    "cost_arg": 400,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": true,
+       "required_wins": 99
+      }
+     }
+    },
+    "player": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 5
+    }
+   },
+   "rule": "advance_challenge_rounds",
+   "u": "U10"
+  },
+  {
+   "expected": {
+    "after": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 5
+    },
+    "result": {
+     "ok": false,
+     "reason": "cost_mismatch"
+    }
+   },
+   "id": "U10_advance_wrong_cost",
+   "input": {
+    "N": 5,
+    "cost_arg": 500,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": true,
+       "required_wins": 99
+      }
+     }
+    },
+    "player": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 5
+    }
+   },
+   "rule": "advance_challenge_rounds",
+   "u": "U10"
+  },
+  {
+   "expected": {
+    "after": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 5
+    },
+    "result": {
+     "ok": false,
+     "reason": "no_data"
+    }
+   },
+   "id": "U10_advance_no_data",
+   "input": {
+    "N": 5,
+    "cost_arg": 400,
+    "data": null,
+    "player": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 5
+    }
+   },
+   "rule": "advance_challenge_rounds",
+   "u": "U10"
+  },
+  {
+   "expected": {
+    "after": {
+     "coins": 1000,
+     "level": 1,
+     "win_count": 0
+    },
+    "result": {
+     "ok": false,
+     "reason": "max_level_le_1"
+    }
+   },
+   "id": "U10_advance_max_level_le_1",
+   "input": {
+    "N": 5,
+    "cost_arg": 400,
+    "data": {
+     "max_level": 1,
+     "records": {
+      "1": {
+       "enabled": true,
+       "required_wins": 99
+      }
+     }
+    },
+    "player": {
+     "coins": 1000,
+     "level": 1,
+     "win_count": 0
+    }
+   },
+   "rule": "advance_challenge_rounds",
+   "u": "U10"
+  },
+  {
+   "expected": {
+    "after": {
+     "coins": 1000,
+     "level": 4,
+     "win_count": 5
+    },
+    "result": {
+     "ok": false,
+     "reason": "not_max_level"
+    }
+   },
+   "id": "U10_advance_not_max_level",
+   "input": {
+    "N": 5,
+    "cost_arg": 400,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": true,
+       "required_wins": 99
+      }
+     }
+    },
+    "player": {
+     "coins": 1000,
+     "level": 4,
+     "win_count": 5
+    }
+   },
+   "rule": "advance_challenge_rounds",
+   "u": "U10"
+  },
+  {
+   "expected": {
+    "after": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 5
+    },
+    "result": {
+     "ok": false,
+     "reason": "record_missing"
+    }
+   },
+   "id": "U10_advance_record_missing",
+   "input": {
+    "N": 5,
+    "cost_arg": 400,
+    "data": {
+     "max_level": 5,
+     "records": {}
+    },
+    "player": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 5
+    }
+   },
+   "rule": "advance_challenge_rounds",
+   "u": "U10"
+  },
+  {
+   "expected": {
+    "after": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 5
+    },
+    "result": {
+     "ok": false,
+     "reason": "disabled"
+    }
+   },
+   "id": "U10_advance_disabled",
+   "input": {
+    "N": 5,
+    "cost_arg": 400,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": false,
+       "required_wins": 99
+      }
+     }
+    },
+    "player": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 5
+    }
+   },
+   "rule": "advance_challenge_rounds",
+   "u": "U10"
+  },
+  {
+   "expected": {
+    "after": {
+     "coins": 300,
+     "level": 5,
+     "win_count": 5
+    },
+    "result": {
+     "ok": false,
+     "reason": "insufficient_coins"
+    }
+   },
+   "id": "U10_advance_insufficient_coins",
+   "input": {
+    "N": 5,
+    "cost_arg": 400,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": true,
+       "required_wins": 99
+      }
+     }
+    },
+    "player": {
+     "coins": 300,
+     "level": 5,
+     "win_count": 5
+    }
+   },
+   "rule": "advance_challenge_rounds",
+   "u": "U10"
+  },
+  {
+   "expected": {
+    "after": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 95
+    },
+    "result": {
+     "ok": false,
+     "reason": "exceeds_required_wins"
+    }
+   },
+   "id": "U10_advance_exceeds_required_wins",
+   "input": {
+    "N": 5,
+    "cost_arg": 400,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": true,
+       "required_wins": 99
+      }
+     }
+    },
+    "player": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 95
+    }
+   },
+   "rule": "advance_challenge_rounds",
+   "u": "U10"
+  },
+  {
+   "expected": {
+    "after": {
+     "cleared_1dc": 0,
+     "cleared_1e0": 0,
+     "coins": 600,
+     "level": 5,
+     "touched_41a": 1,
+     "win_count": 98
+    },
+    "result": {
+     "coins": 600,
+     "ok": true,
+     "win_count": 98
+    }
+   },
+   "id": "U10_advance_boundary_required_wins",
+   "input": {
+    "N": 5,
+    "cost_arg": 400,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": true,
+       "required_wins": 99
+      }
+     }
+    },
+    "player": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 93
+    }
+   },
+   "rule": "advance_challenge_rounds",
+   "u": "U10"
+  },
+  {
+   "expected": {
+    "after": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": -1
+    },
+    "result": {
+     "ok": false,
+     "reason": "win_plus_one_nonpositive"
+    }
+   },
+   "id": "U10_advance_win_plus_one_nonpositive",
+   "input": {
+    "N": 5,
+    "cost_arg": 400,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": true,
+       "required_wins": 99
+      }
+     }
+    },
+    "player": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": -1
+    }
+   },
+   "rule": "advance_challenge_rounds",
+   "u": "U10"
+  },
+  {
+   "expected": {
+    "after": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 5
+    },
+    "result": {
+     "ok": false,
+     "reason": "nonpositive_rounds"
+    }
+   },
+   "id": "U10_advance_nonpositive_rounds",
+   "input": {
+    "N": 0,
+    "cost_arg": 0,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": true,
+       "required_wins": 99,
+       "skip_options": {
+        "0": 0
+       }
+      }
+     }
+    },
+    "player": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 5
+    }
+   },
+   "rule": "advance_challenge_rounds",
+   "u": "U10"
+  },
+  {
+   "expected": {
+    "after": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 5
+    },
+    "result": {
+     "ok": false,
+     "reason": "negative_cost"
+    }
+   },
+   "id": "U10_advance_negative_cost",
+   "input": {
+    "N": 5,
+    "cost_arg": -5,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": true,
+       "required_wins": 99,
+       "skip_options": {
+        "5": -5
+       }
+      }
+     }
+    },
+    "player": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 5
+    }
+   },
+   "rule": "advance_challenge_rounds",
+   "u": "U10"
+  },
+  {
+   "expected": {
+    "after": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 5
+    },
+    "result": {
+     "ok": false,
+     "reason": "required_wins_nonpositive"
+    }
+   },
+   "id": "U10_advance_required_wins_nonpositive",
+   "input": {
+    "N": 5,
+    "cost_arg": 400,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": true,
+       "required_wins": 0
+      }
+     }
+    },
+    "player": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 5
+    }
+   },
+   "rule": "advance_challenge_rounds",
+   "u": "U10"
+  },
+  {
+   "expected": {
+    "after": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 5
+    },
+    "result": {
+     "ok": false,
+     "reason": "negative_cost"
+    }
+   },
+   "id": "U10_advance_missing_skip_negative_cost",
+   "input": {
+    "N": 7,
+    "cost_arg": -1,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": true,
+       "required_wins": 99
+      }
+     }
+    },
+    "player": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 5
+    }
+   },
+   "rule": "advance_challenge_rounds",
+   "u": "U10"
+  },
+  {
+   "expected": {
+    "after": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 2147483647
+    },
+    "result": {
+     "ok": false,
+     "reason": "win_plus_one_nonpositive"
+    }
+   },
+   "id": "U10_advance_integer_overflow_win_plus_one",
+   "input": {
+    "N": 5,
+    "cost_arg": 400,
+    "data": {
+     "max_level": 5,
+     "records": {
+      "5": {
+       "enabled": true,
+       "required_wins": 2147483647
+      }
+     }
+    },
+    "player": {
+     "coins": 1000,
+     "level": 5,
+     "win_count": 2147483647
+    }
+   },
+   "rule": "advance_challenge_rounds",
+   "u": "U10"
+  },
+  {
+   "expected": true,
+   "id": "U11_endures_recall_true",
+   "input": {
+    "current_keys": [
+     "KEY_SILVER",
+     "KEY_GODDESS_FRAGMENT"
+    ]
+   },
+   "rule": "soul_endures_recall",
+   "u": "U11"
+  },
+  {
+   "expected": false,
+   "id": "U11_endures_recall_false",
+   "input": {
+    "current_keys": [
+     "KEY_SILVER",
+     "KEY_GOLD"
+    ]
+   },
+   "rule": "soul_endures_recall",
+   "u": "U11"
+  },
+  {
+   "expected": true,
+   "id": "U11_escape_all_acquired",
+   "input": {
+    "acquired": {
+     "ICE1": 1,
+     "ICE2": 2,
+     "ICE3": 1
+    },
+    "souls": [
+     {
+      "field_34": 0,
+      "soul_ids": [
+       "ICE1"
+      ]
+     },
+     {
+      "field_34": 1,
+      "soul_ids": [
+       "ICE1",
+       "ICE2",
+       "ICE3"
+      ]
+     }
+    ]
+   },
+   "rule": "has_escape_special_soul",
+   "u": "U11"
+  },
+  {
+   "expected": false,
+   "id": "U11_escape_partial",
+   "input": {
+    "acquired": {
+     "ICE1": 1,
+     "ICE2": 2
+    },
+    "souls": [
+     {
+      "field_34": 0,
+      "soul_ids": [
+       "ICE1"
+      ]
+     },
+     {
+      "field_34": 1,
+      "soul_ids": [
+       "ICE1",
+       "ICE2",
+       "ICE3"
+      ]
+     }
+    ]
+   },
+   "rule": "has_escape_special_soul",
+   "u": "U11"
+  },
+  {
+   "expected": false,
+   "id": "U11_escape_zero_field",
+   "input": {
+    "acquired": {
+     "ICE1": 1
+    },
+    "souls": [
+     {
+      "field_34": 0,
+      "soul_ids": [
+       "ICE1"
+      ]
+     }
+    ]
+   },
+   "rule": "has_escape_special_soul",
+   "u": "U11"
+  },
+  {
+   "expected": {
+    "bound": 0,
+    "broadcast_acquired": false,
+    "can_interact": true,
+    "cleanup": false,
+    "granted_event": false,
+    "reduce_search_count": false,
+    "rejected_broadcast": false
+   },
+   "id": "U12_bp_reward_empty_effects",
+   "input": {
+    "delegate_fired": true,
+    "effects": [],
+    "spend_search_cost": true
+   },
+   "rule": "bp_reward_interaction",
+   "u": "U12"
+  },
+  {
+   "expected": {
+    "bound": 1,
+    "broadcast_acquired": true,
+    "can_interact": false,
+    "cleanup": true,
+    "granted_event": true,
+    "reduce_search_count": true,
+    "rejected_broadcast": false
+   },
+   "id": "U12_bp_reward_valid_spend_granted",
+   "input": {
+    "delegate_fired": true,
+    "effects": [
+     {
+      "valid": true
+     }
+    ],
+    "spend_search_cost": true
+   },
+   "rule": "bp_reward_interaction",
+   "u": "U12"
+  },
+  {
+   "expected": {
+    "bound": 1,
+    "broadcast_acquired": false,
+    "can_interact": true,
+    "cleanup": true,
+    "granted_event": false,
+    "reduce_search_count": false,
+    "rejected_broadcast": true
+   },
+   "id": "U12_bp_reward_no_spend_rejected",
+   "input": {
+    "delegate_fired": true,
+    "effects": [
+     {
+      "valid": true
+     }
+    ],
+    "spend_search_cost": false
+   },
+   "rule": "bp_reward_interaction",
+   "u": "U12"
+  },
+  {
+   "expected": {
+    "bound": 1,
+    "broadcast_acquired": false,
+    "can_interact": true,
+    "cleanup": false,
+    "granted_event": false,
+    "reduce_search_count": false,
+    "rejected_broadcast": false
+   },
+   "id": "U12_bp_reward_invalid_effect",
+   "input": {
+    "delegate_fired": true,
+    "effects": [
+     {
+      "valid": false
+     }
+    ],
+    "spend_search_cost": true
+   },
+   "rule": "bp_reward_interaction",
+   "u": "U12"
+  },
+  {
+   "expected": {
+    "bound": 1,
+    "broadcast_acquired": false,
+    "can_interact": true,
+    "cleanup": false,
+    "granted_event": false,
+    "reduce_search_count": false,
+    "rejected_broadcast": false
+   },
+   "id": "U12_bp_reward_delegate_not_fired",
+   "input": {
+    "delegate_fired": false,
+    "effects": [
+     {
+      "valid": true
+     }
+    ],
+    "spend_search_cost": true
+   },
+   "rule": "bp_reward_interaction",
+   "u": "U12"
+  },
+  {
+   "expected": "0x144dcd070",
+   "id": "U18_slot_acquiresoul_84",
+   "input": {
+    "effect_class": "AcquireSoul",
+    "slot": 84
+   },
+   "rule": "native_reward_slot",
+   "u": "U18"
+  },
+  {
+   "expected": "0x144dcbe00",
+   "id": "U18_slot_acquiresoul_85",
+   "input": {
+    "effect_class": "AcquireSoul",
+    "slot": 85
+   },
+   "rule": "native_reward_slot",
+   "u": "U18"
+  },
+  {
+   "expected": "0x144dcc790",
+   "id": "U18_slot_addcoin_85",
+   "input": {
+    "effect_class": "AddCoin",
+    "slot": 85
+   },
+   "rule": "native_reward_slot",
+   "u": "U18"
+  },
+  {
+   "expected": "0x144d18f60",
+   "id": "U18_slot_addcoin_87",
+   "input": {
+    "effect_class": "AddCoin",
+    "slot": 87
+   },
+   "rule": "native_reward_slot",
+   "u": "U18"
+  },
+  {
+   "expected": "0x144dcc8b0",
+   "id": "U18_slot_eventscript_85",
+   "input": {
+    "effect_class": "EventScript",
+    "slot": 85
+   },
+   "rule": "native_reward_slot",
+   "u": "U18"
+  },
+  {
+   "expected": "0x144dc8e60",
+   "id": "U18_slot_interactobjectreward_112",
+   "input": {
+    "effect_class": "InteractObjectReward",
+    "slot": 112
+   },
+   "rule": "native_reward_slot",
+   "u": "U18"
+  },
+  {
+   "expected": "0x144dc9e30",
+   "id": "U18_slot_interactobjectreward_159",
+   "input": {
+    "effect_class": "InteractObjectReward",
+    "slot": 159
+   },
+   "rule": "native_reward_slot",
+   "u": "U18"
+  },
+  {
+   "expected": "0x144dcaf30",
+   "id": "U18_slot_rabbit_111",
+   "input": {
+    "effect_class": "Rabbit",
+    "slot": 111
+   },
+   "rule": "native_reward_slot",
+   "u": "U18"
+  },
+  {
+   "expected": "0x144dcaf80",
+   "id": "U18_slot_rabbit_112",
+   "input": {
+    "effect_class": "Rabbit",
+    "slot": 112
+   },
+   "rule": "native_reward_slot",
+   "u": "U18"
+  },
+  {
+   "expected": "0x144dcbab0",
+   "id": "U18_slot_rabbit_159",
+   "input": {
+    "effect_class": "Rabbit",
+    "slot": 159
+   },
+   "rule": "native_reward_slot",
+   "u": "U18"
+  },
+  {
+   "expected": "unmapped",
+   "id": "U18_slot_unmapped",
+   "input": {
+    "effect_class": "AddCoin",
+    "slot": 111
+   },
+   "rule": "native_reward_slot",
+   "u": "U18"
+  },
+  {
+   "expected": {
+    "bound": 0,
+    "cleanup": false,
+    "granted": false,
+    "pending": false,
+    "rejected": false
+   },
+   "id": "U18_flow_empty_no_bind",
+   "input": {
+    "all_ended": true,
+    "effect_count": 0,
+    "spend_search_cost": true
+   },
+   "rule": "reward_effect_decision",
+   "u": "U18"
+  },
+  {
+   "expected": {
+    "bound": 1,
+    "cleanup": true,
+    "granted": true,
+    "pending": false,
+    "rejected": false
+   },
+   "id": "U18_flow_single_spend_granted",
+   "input": {
+    "all_ended": true,
+    "effect_count": 1,
+    "spend_search_cost": true
+   },
+   "rule": "reward_effect_decision",
+   "u": "U18"
+  },
+  {
+   "expected": {
+    "bound": 1,
+    "cleanup": false,
+    "granted": false,
+    "pending": false,
+    "rejected": true
+   },
+   "id": "U18_flow_single_no_spend_rejected",
+   "input": {
+    "all_ended": true,
+    "effect_count": 1,
+    "spend_search_cost": false
+   },
+   "rule": "reward_effect_decision",
+   "u": "U18"
+  },
+  {
+   "expected": {
+    "bound": 2,
+    "cleanup": true,
+    "granted": true,
+    "pending": false,
+    "rejected": false
+   },
+   "id": "U18_flow_multi_spend_granted",
+   "input": {
+    "all_ended": true,
+    "effect_count": 2,
+    "spend_search_cost": true
+   },
+   "rule": "reward_effect_decision",
+   "u": "U18"
+  },
+  {
+   "expected": {
+    "bound": 2,
+    "cleanup": false,
+    "granted": false,
+    "pending": true,
+    "rejected": false
+   },
+   "id": "U18_flow_pending_until_ended",
+   "input": {
+    "all_ended": false,
+    "effect_count": 2,
+    "spend_search_cost": true
+   },
+   "rule": "reward_effect_decision",
+   "u": "U18"
+  },
+  {
+   "expected": 50,
+   "id": "U13_quantize_-100",
+   "input": {
+    "interval": 10,
+    "max": 130,
+    "min": 50,
+    "q": -100
+   },
+   "rule": "quantize_search_speed",
+   "u": "U13"
+  },
+  {
+   "expected": 50,
+   "id": "U13_quantize_50",
+   "input": {
+    "interval": 10,
+    "max": 130,
+    "min": 50,
+    "q": 50
+   },
+   "rule": "quantize_search_speed",
+   "u": "U13"
+  },
+  {
+   "expected": 50,
+   "id": "U13_quantize_54",
+   "input": {
+    "interval": 10,
+    "max": 130,
+    "min": 50,
+    "q": 54
+   },
+   "rule": "quantize_search_speed",
+   "u": "U13"
+  },
+  {
+   "expected": 60,
+   "id": "U13_quantize_55",
+   "input": {
+    "interval": 10,
+    "max": 130,
+    "min": 50,
+    "q": 55
+   },
+   "rule": "quantize_search_speed",
+   "u": "U13"
+  },
+  {
+   "expected": 60,
+   "id": "U13_quantize_60",
+   "input": {
+    "interval": 10,
+    "max": 130,
+    "min": 50,
+    "q": 60
+   },
+   "rule": "quantize_search_speed",
+   "u": "U13"
+  },
+  {
+   "expected": 110,
+   "id": "U13_quantize_105",
+   "input": {
+    "interval": 10,
+    "max": 130,
+    "min": 50,
+    "q": 105
+   },
+   "rule": "quantize_search_speed",
+   "u": "U13"
+  },
+  {
+   "expected": 130,
+   "id": "U13_quantize_125",
+   "input": {
+    "interval": 10,
+    "max": 130,
+    "min": 50,
+    "q": 125
+   },
+   "rule": "quantize_search_speed",
+   "u": "U13"
+  },
+  {
+   "expected": 130,
+   "id": "U13_quantize_130",
+   "input": {
+    "interval": 10,
+    "max": 130,
+    "min": 50,
+    "q": 130
+   },
+   "rule": "quantize_search_speed",
+   "u": "U13"
+  },
+  {
+   "expected": 130,
+   "id": "U13_quantize_131",
+   "input": {
+    "interval": 10,
+    "max": 130,
+    "min": 50,
+    "q": 131
+   },
+   "rule": "quantize_search_speed",
+   "u": "U13"
+  },
+  {
+   "expected": 130,
+   "id": "U13_quantize_999",
+   "input": {
+    "interval": 10,
+    "max": 130,
+    "min": 50,
+    "q": 999
+   },
+   "rule": "quantize_search_speed",
+   "u": "U13"
+  },
+  {
+   "expected": {
+    "bits": "430c0000",
+    "value": 140.0
+   },
+   "id": "U13_speed_280_50",
+   "input": {
+    "base": 280,
+    "pct": 50
+   },
+   "rule": "search_speed",
+   "u": "U13"
+  },
+  {
+   "expected": {
+    "bits": "4327ffff",
+    "value": 167.99998474121094
+   },
+   "id": "U13_speed_280_60",
+   "input": {
+    "base": 280,
+    "pct": 60
+   },
+   "rule": "search_speed",
+   "u": "U13"
+  },
+  {
+   "expected": {
+    "bits": "437c0000",
+    "value": 252.0
+   },
+   "id": "U13_speed_280_90",
+   "input": {
+    "base": 280,
+    "pct": 90
+   },
+   "rule": "search_speed",
+   "u": "U13"
+  },
+  {
+   "expected": {
+    "bits": "438c0000",
+    "value": 280.0
+   },
+   "id": "U13_speed_280_100",
+   "input": {
+    "base": 280,
+    "pct": 100
+   },
+   "rule": "search_speed",
+   "u": "U13"
+  },
+  {
+   "expected": {
+    "bits": "43b60000",
+    "value": 364.0
+   },
+   "id": "U13_speed_280_130",
+   "input": {
+    "base": 280,
+    "pct": 130
+   },
+   "rule": "search_speed",
+   "u": "U13"
+  },
+  {
+   "expected": {
+    "bits": "42b3ffff",
+    "value": 89.99999237060547
+   },
+   "id": "U13_speed_150_60",
+   "input": {
+    "base": 150,
+    "pct": 60
+   },
+   "rule": "search_speed",
+   "u": "U13"
+  },
+  {
+   "expected": {
+    "bits": "43070000",
+    "value": 135.0
+   },
+   "id": "U13_speed_150_90",
+   "input": {
+    "base": 150,
+    "pct": 90
+   },
+   "rule": "search_speed",
+   "u": "U13"
+  },
+  {
+   "expected": {
+    "bits": "430c0000",
+    "value": 140.0
+   },
+   "id": "U13_speed_quantized_280_50",
+   "input": {
+    "base": 280,
+    "quantized_percent": 50,
+    "raw_percent": 50
+   },
+   "rule": "search_speed",
+   "u": "U13"
+  },
+  {
+   "expected": {
+    "bits": "4327ffff",
+    "value": 167.99998474121094
+   },
+   "id": "U13_speed_quantized_280_60",
+   "input": {
+    "base": 280,
+    "quantized_percent": 60,
+    "raw_percent": 60
+   },
+   "rule": "search_speed",
+   "u": "U13"
+  },
+  {
+   "expected": {
+    "bits": "439a0000",
+    "value": 308.0
+   },
+   "id": "U13_speed_quantized_280_105",
+   "input": {
+    "base": 280,
+    "quantized_percent": 110,
+    "raw_percent": 105
+   },
+   "rule": "search_speed",
+   "u": "U13"
+  },
+  {
+   "expected": {
+    "bits": "43b60000",
+    "value": 364.0
+   },
+   "id": "U13_speed_quantized_280_125",
+   "input": {
+    "base": 280,
+    "quantized_percent": 130,
+    "raw_percent": 125
+   },
+   "rule": "search_speed",
+   "u": "U13"
+  },
+  {
+   "expected": {
+    "bits": "42b3ffff",
+    "value": 89.99999237060547
+   },
+   "id": "U13_speed_quantized_150_55",
+   "input": {
+    "base": 150,
+    "quantized_percent": 60,
+    "raw_percent": 55
+   },
+   "rule": "search_speed",
+   "u": "U13"
+  },
+  {
+   "expected": {
+    "bits": "43430000",
+    "value": 195.0
+   },
+   "id": "U13_speed_quantized_150_999",
+   "input": {
+    "base": 150,
+    "quantized_percent": 130,
+    "raw_percent": 999
+   },
+   "rule": "search_speed",
+   "u": "U13"
+  },
+  {
+   "expected": {
+    "branch": "stool",
+    "command": "ShowBlackBelt",
+    "target": null,
+    "text_key": "SYS_BAR_FAMROOM_STOOL"
+   },
+   "id": "U14_confirm_fam_in_room",
+   "input": {
+    "demo_build": false,
+    "fam_in_room": true,
+    "keys": [
+     "KEY_GOLD"
+    ],
+    "level": 2
+   },
+   "rule": "confirm_finish_search",
+   "u": "U14"
+  },
+  {
+   "expected": {
+    "branch": "switch_case_1",
+    "command": "RunScript",
+    "target": "CS_EVENT_040_00"
+   },
+   "id": "U14_confirm_silver_l1",
+   "input": {
+    "demo_build": false,
+    "fam_in_room": false,
+    "keys": [
+     "KEY_SILVER"
+    ],
+    "level": 1
+   },
+   "rule": "confirm_finish_search",
+   "u": "U14"
+  },
+  {
+   "expected": {
+    "branch": "switch_case_2",
+    "command": "RunScript",
+    "target": "CS_EVENT_070_00"
+   },
+   "id": "U14_confirm_gold_l2",
+   "input": {
+    "demo_build": false,
+    "fam_in_room": false,
+    "keys": [
+     "KEY_GOLD"
+    ],
+    "level": 2
+   },
+   "rule": "confirm_finish_search",
+   "u": "U14"
+  },
+  {
+   "expected": {
+    "branch": "switch_case_3",
+    "command": "RunScript",
+    "target": "CS_EVENT_120_00"
+   },
+   "id": "U14_confirm_both_l3",
+   "input": {
+    "demo_build": false,
+    "fam_in_room": false,
+    "keys": [
+     "KEY_SILVER",
+     "KEY_GOLD"
+    ],
+    "level": 3
+   },
+   "rule": "confirm_finish_search",
+   "u": "U14"
+  },
+  {
+   "expected": {
+    "branch": "switch_default",
+    "command": "RunScript",
+    "target": "CS_Search_FamTalk_Normal"
+   },
+   "id": "U14_confirm_default_no_keys",
+   "input": {
+    "demo_build": false,
+    "fam_in_room": false,
+    "keys": [],
+    "level": 1
+   },
+   "rule": "confirm_finish_search",
+   "u": "U14"
+  },
+  {
+   "expected": {
+    "branch": "switch_default",
+    "command": "RunScript",
+    "target": "CS_Search_FamTalk_Normal"
+   },
+   "id": "U14_confirm_silver_l2_default",
+   "input": {
+    "demo_build": false,
+    "fam_in_room": false,
+    "keys": [
+     "KEY_SILVER"
+    ],
+    "level": 2
+   },
+   "rule": "confirm_finish_search",
+   "u": "U14"
+  },
+  {
+   "expected": {
+    "branch": "switch_case_0",
+    "command": "RunScript",
+    "reachable_shipping": false,
+    "target": "CS_EVENT_060_00"
+   },
+   "id": "U14_confirm_demo_build_case0_unreachable",
+   "input": {
+    "demo_build": true,
+    "fam_in_room": false,
+    "keys": [
+     "KEY_GOLD"
+    ],
+    "level": 2
+   },
+   "rule": "confirm_finish_search",
+   "u": "U14"
+  },
+  {
+   "expected": 1,
+   "id": "U15_round_add_cleared_lt_current",
+   "input": {
+    "cleared": 0,
+    "current": 1
+   },
+   "rule": "round_start_add",
+   "u": "U15"
+  },
+  {
+   "expected": 0,
+   "id": "U15_round_add_equal",
+   "input": {
+    "cleared": 1,
+    "current": 1
+   },
+   "rule": "round_start_add",
+   "u": "U15"
+  },
+  {
+   "expected": true,
+   "id": "U15_gate_l1_silver",
+   "input": {
+    "add": 0,
+    "owned": [
+     "KEY_SILVER"
+    ],
+    "player": {
+     "win_count": 0
+    },
+    "rec": {
+     "enabled": true,
+     "lost_keys": [],
+     "required_keys": [
+      {
+       "active": true,
+       "resolved_id": "KEY_SILVER"
+      }
+     ],
+     "required_wins": 0
+    },
+    "soul": {
+     "approved": false
+    }
+   },
+   "rule": "advance_condition_met",
+   "u": "U15"
+  },
+  {
+   "expected": false,
+   "id": "U15_gate_l1_missing_silver",
+   "input": {
+    "add": 0,
+    "owned": [],
+    "player": {
+     "win_count": 0
+    },
+    "rec": {
+     "enabled": true,
+     "lost_keys": [],
+     "required_keys": [
+      {
+       "active": true,
+       "resolved_id": "KEY_SILVER"
+      }
+     ],
+     "required_wins": 0
+    },
+    "soul": {
+     "approved": false
+    }
+   },
+   "rule": "advance_condition_met",
+   "u": "U15"
+  },
+  {
+   "expected": false,
+   "id": "U15_gate_l3_needs_approval",
+   "input": {
+    "add": 0,
+    "owned": [
+     "KEY_GODDESS_FRAGMENT"
+    ],
+    "player": {
+     "win_count": 3
+    },
+    "rec": {
+     "enabled": true,
+     "lost_keys": [
+      "KEY_SILVER",
+      "KEY_GOLD"
+     ],
+     "require_script_approval": true,
+     "required_keys": [
+      {
+       "active": true,
+       "resolved_id": "KEY_GODDESS_FRAGMENT"
+      }
+     ],
+     "required_wins": 3
+    },
+    "soul": {
+     "approved": false
+    }
+   },
+   "rule": "advance_condition_met",
+   "u": "U15"
+  },
+  {
+   "expected": true,
+   "id": "U15_gate_l3_approved_ok",
+   "input": {
+    "add": 0,
+    "owned": [
+     "KEY_GODDESS_FRAGMENT"
+    ],
+    "player": {
+     "win_count": 0
+    },
+    "rec": {
+     "enabled": true,
+     "lost_keys": [
+      "KEY_SILVER",
+      "KEY_GOLD"
+     ],
+     "require_script_approval": true,
+     "required_keys": [
+      {
+       "active": true,
+       "resolved_id": "KEY_GODDESS_FRAGMENT"
+      }
+     ],
+     "required_wins": 3
+    },
+    "soul": {
+     "approved": true
+    }
+   },
+   "rule": "advance_condition_met",
+   "u": "U15"
+  },
+  {
+   "expected": true,
+   "id": "U15_gate_l4_needs_3_wins",
+   "input": {
+    "add": 1,
+    "owned": [],
+    "player": {
+     "win_count": 2
+    },
+    "rec": {
+     "enabled": true,
+     "lost_keys": [],
+     "required_keys": [],
+     "required_wins": 3
+    },
+    "soul": {
+     "approved": false
+    }
+   },
+   "rule": "advance_condition_met",
+   "u": "U15"
+  },
+  {
+   "expected": {
+    "after": {
+     "owned": [
+      "KEY_SILVER",
+      "KEY_GOLD",
+      "KEY_GODDESS_FRAGMENT"
+     ],
+     "player": {
+      "level": 3,
+      "win_count": 0
+     },
+     "soul": {
+      "approved": false
+     }
+    },
+    "result": {
+     "level": 3,
+     "ok": false,
+     "reason": "gate",
+     "removed": []
+    }
+   },
+   "id": "U15_try_advance_l3_to_l4_strip_keys",
+   "input": {
+    "levels": {
+     "1": {
+      "enabled": true,
+      "lost_keys": [],
+      "required_keys": [
+       {
+        "active": true,
+        "resolved_id": "KEY_SILVER"
+       }
+      ],
+      "required_wins": 0
+     },
+     "2": {
+      "enabled": true,
+      "lost_keys": [],
+      "required_keys": [
+       {
+        "active": true,
+        "resolved_id": "KEY_GOLD"
+       }
+      ],
+      "required_wins": 0
+     },
+     "3": {
+      "enabled": true,
+      "lost_keys": [
+       "KEY_SILVER",
+       "KEY_GOLD"
+      ],
+      "require_script_approval": true,
+      "required_keys": [
+       {
+        "active": true,
+        "resolved_id": "KEY_GODDESS_FRAGMENT"
+       }
+      ],
+      "required_wins": 3
+     },
+     "4": {
+      "enabled": true,
+      "lost_keys": [],
+      "required_keys": [],
+      "required_wins": 3
+     },
+     "5": {
+      "enabled": true,
+      "lost_keys": [],
+      "required_keys": [],
+      "required_wins": 99
+     }
+    },
+    "owned": [
+     "KEY_SILVER",
+     "KEY_GOLD",
+     "KEY_GODDESS_FRAGMENT"
+    ],
+    "player": {
+     "level": 3,
+     "win_count": 0
+    },
+    "soul": {
+     "approved": true
+    }
+   },
+   "rule": "try_advance_game_level",
+   "u": "U15"
+  },
+  {
+   "expected": {
+    "after": {
+     "owned": [
+      "KEY_SILVER"
+     ],
+     "player": {
+      "level": 2,
+      "win_count": 0
+     },
+     "soul": {
+      "approved": false
+     }
+    },
+    "result": {
+     "level": 2,
+     "ok": true,
+     "reason": "advanced",
+     "removed": []
+    }
+   },
+   "id": "U15_try_advance_l1_clears_approval",
+   "input": {
+    "levels": {
+     "1": {
+      "enabled": true,
+      "lost_keys": [],
+      "required_keys": [
+       {
+        "active": true,
+        "resolved_id": "KEY_SILVER"
+       }
+      ],
+      "required_wins": 0
+     },
+     "2": {
+      "enabled": true,
+      "lost_keys": [],
+      "required_keys": [
+       {
+        "active": true,
+        "resolved_id": "KEY_GOLD"
+       }
+      ],
+      "required_wins": 0
+     },
+     "3": {
+      "enabled": true,
+      "lost_keys": [
+       "KEY_SILVER",
+       "KEY_GOLD"
+      ],
+      "require_script_approval": true,
+      "required_keys": [
+       {
+        "active": true,
+        "resolved_id": "KEY_GODDESS_FRAGMENT"
+       }
+      ],
+      "required_wins": 3
+     },
+     "4": {
+      "enabled": true,
+      "lost_keys": [],
+      "required_keys": [],
+      "required_wins": 3
+     },
+     "5": {
+      "enabled": true,
+      "lost_keys": [],
+      "required_keys": [],
+      "required_wins": 99
+     }
+    },
+    "owned": [
+     "KEY_SILVER"
+    ],
+    "player": {
+     "level": 1,
+     "win_count": 0
+    },
+    "soul": {
+     "approved": true
+    }
+   },
+   "rule": "try_advance_game_level",
+   "u": "U15"
+  },
+  {
+   "expected": {
+    "after": {
+     "owned": [
+      "KEY_SILVER",
+      "KEY_GOLD"
+     ],
+     "player": {
+      "level": 3,
+      "win_count": 0
+     },
+     "soul": {
+      "approved": false,
+      "lock_319": true
+     }
+    },
+    "result": {
+     "level": 3,
+     "ok": false,
+     "reason": "locked",
+     "removed": []
+    }
+   },
+   "id": "U15_try_advance_locked_clears_approval",
+   "input": {
+    "levels": {
+     "1": {
+      "enabled": true,
+      "lost_keys": [],
+      "required_keys": [
+       {
+        "active": true,
+        "resolved_id": "KEY_SILVER"
+       }
+      ],
+      "required_wins": 0
+     },
+     "2": {
+      "enabled": true,
+      "lost_keys": [],
+      "required_keys": [
+       {
+        "active": true,
+        "resolved_id": "KEY_GOLD"
+       }
+      ],
+      "required_wins": 0
+     },
+     "3": {
+      "enabled": true,
+      "lost_keys": [
+       "KEY_SILVER",
+       "KEY_GOLD"
+      ],
+      "require_script_approval": true,
+      "required_keys": [
+       {
+        "active": true,
+        "resolved_id": "KEY_GODDESS_FRAGMENT"
+       }
+      ],
+      "required_wins": 3
+     },
+     "4": {
+      "enabled": true,
+      "lost_keys": [],
+      "required_keys": [],
+      "required_wins": 3
+     },
+     "5": {
+      "enabled": true,
+      "lost_keys": [],
+      "required_keys": [],
+      "required_wins": 99
+     }
+    },
+    "owned": [
+     "KEY_SILVER",
+     "KEY_GOLD"
+    ],
+    "player": {
+     "level": 3,
+     "win_count": 0
+    },
+    "soul": {
+     "approved": true,
+     "lock_319": true
+    }
+   },
+   "rule": "try_advance_game_level",
+   "u": "U15"
+  },
+  {
+   "expected": false,
+   "id": "U16_gamelevel_default_0",
+   "input": {
+    "current": 0,
+    "kind": "GameLevel"
+   },
+   "rule": "cond_default_compare",
+   "u": "U16"
+  },
+  {
+   "expected": true,
+   "id": "U16_gamelevel_default_1",
+   "input": {
+    "current": 1,
+    "kind": "GameLevel"
+   },
+   "rule": "cond_default_compare",
+   "u": "U16"
+  },
+  {
+   "expected": false,
+   "id": "U16_gamelevel_default_2",
+   "input": {
+    "current": 2,
+    "kind": "GameLevel"
+   },
+   "rule": "cond_default_compare",
+   "u": "U16"
+  },
+  {
+   "expected": false,
+   "id": "U16_remainlife_default_0",
+   "input": {
+    "current": 0,
+    "kind": "RemainLife"
+   },
+   "rule": "cond_default_compare",
+   "u": "U16"
+  },
+  {
+   "expected": true,
+   "id": "U16_remainlife_default_1",
+   "input": {
+    "current": 1,
+    "kind": "RemainLife"
+   },
+   "rule": "cond_default_compare",
+   "u": "U16"
+  },
+  {
+   "expected": false,
+   "id": "U16_remainlife_default_2",
+   "input": {
+    "current": 2,
+    "kind": "RemainLife"
+   },
+   "rule": "cond_default_compare",
+   "u": "U16"
+  },
+  {
+   "expected": false,
+   "id": "U16_challengebgmlevel_default_0",
+   "input": {
+    "current": 0,
+    "kind": "ChallengeBGMLevel"
+   },
+   "rule": "cond_default_compare",
+   "u": "U16"
+  },
+  {
+   "expected": true,
+   "id": "U16_challengebgmlevel_default_1",
+   "input": {
+    "current": 1,
+    "kind": "ChallengeBGMLevel"
+   },
+   "rule": "cond_default_compare",
+   "u": "U16"
+  },
+  {
+   "expected": false,
+   "id": "U16_challengebgmlevel_default_2",
+   "input": {
+    "current": 2,
+    "kind": "ChallengeBGMLevel"
+   },
+   "rule": "cond_default_compare",
+   "u": "U16"
+  },
+  {
+   "expected": true,
+   "id": "U16_challengebgm_explicit_ge4_on4",
+   "input": {
+    "current": 4,
+    "kind": "ChallengeBGMLevel",
+    "op": 5,
+    "value": 4
+   },
+   "rule": "cond_default_compare",
+   "u": "U16"
+  },
+  {
+   "expected": true,
+   "id": "U17_compare_op0_1_1",
+   "input": {
+    "a": 1,
+    "b": 1,
+    "op": 0
+   },
+   "rule": "compare_op",
+   "u": "U17"
+  },
+  {
+   "expected": false,
+   "id": "U17_compare_op0_1_2",
+   "input": {
+    "a": 1,
+    "b": 2,
+    "op": 0
+   },
+   "rule": "compare_op",
+   "u": "U17"
+  },
+  {
+   "expected": false,
+   "id": "U17_compare_op0_2_1",
+   "input": {
+    "a": 2,
+    "b": 1,
+    "op": 0
+   },
+   "rule": "compare_op",
+   "u": "U17"
+  },
+  {
+   "expected": false,
+   "id": "U17_compare_op0_-1_0",
+   "input": {
+    "a": -1,
+    "b": 0,
+    "op": 0
+   },
+   "rule": "compare_op",
+   "u": "U17"
+  },
+  {
+   "expected": false,
+   "id": "U17_compare_op1_1_1",
+   "input": {
+    "a": 1,
+    "b": 1,
+    "op": 1
+   },
+   "rule": "compare_op",
+   "u": "U17"
+  },
+  {
+   "expected": true,
+   "id": "U17_compare_op1_1_2",
+   "input": {
+    "a": 1,
+    "b": 2,
+    "op": 1
+   },
+   "rule": "compare_op",
+   "u": "U17"
+  },
+  {
+   "expected": true,
+   "id": "U17_compare_op1_2_1",
+   "input": {
+    "a": 2,
+    "b": 1,
+    "op": 1
+   },
+   "rule": "compare_op",
+   "u": "U17"
+  },
+  {
+   "expected": true,
+   "id": "U17_compare_op1_-1_0",
+   "input": {
+    "a": -1,
+    "b": 0,
+    "op": 1
+   },
+   "rule": "compare_op",
+   "u": "U17"
+  },
+  {
+   "expected": false,
+   "id": "U17_compare_op2_1_1",
+   "input": {
+    "a": 1,
+    "b": 1,
+    "op": 2
+   },
+   "rule": "compare_op",
+   "u": "U17"
+  },
+  {
+   "expected": true,
+   "id": "U17_compare_op2_1_2",
+   "input": {
+    "a": 1,
+    "b": 2,
+    "op": 2
+   },
+   "rule": "compare_op",
+   "u": "U17"
+  },
+  {
+   "expected": false,
+   "id": "U17_compare_op2_2_1",
+   "input": {
+    "a": 2,
+    "b": 1,
+    "op": 2
+   },
+   "rule": "compare_op",
+   "u": "U17"
+  },
+  {
+   "expected": true,
+   "id": "U17_compare_op2_-1_0",
+   "input": {
+    "a": -1,
+    "b": 0,
+    "op": 2
+   },
+   "rule": "compare_op",
+   "u": "U17"
+  },
+  {
+   "expected": true,
+   "id": "U17_compare_op3_1_1",
+   "input": {
+    "a": 1,
+    "b": 1,
+    "op": 3
+   },
+   "rule": "compare_op",
+   "u": "U17"
+  },
+  {
+   "expected": true,
+   "id": "U17_compare_op3_1_2",
+   "input": {
+    "a": 1,
+    "b": 2,
+    "op": 3
+   },
+   "rule": "compare_op",
+   "u": "U17"
+  },
+  {
+   "expected": false,
+   "id": "U17_compare_op3_2_1",
+   "input": {
+    "a": 2,
+    "b": 1,
+    "op": 3
+   },
+   "rule": "compare_op",
+   "u": "U17"
+  },
+  {
+   "expected": true,
+   "id": "U17_compare_op3_-1_0",
+   "input": {
+    "a": -1,
+    "b": 0,
+    "op": 3
+   },
+   "rule": "compare_op",
+   "u": "U17"
+  },
+  {
+   "expected": false,
+   "id": "U17_compare_op4_1_1",
+   "input": {
+    "a": 1,
+    "b": 1,
+    "op": 4
+   },
+   "rule": "compare_op",
+   "u": "U17"
+  },
+  {
+   "expected": false,
+   "id": "U17_compare_op4_1_2",
+   "input": {
+    "a": 1,
+    "b": 2,
+    "op": 4
+   },
+   "rule": "compare_op",
+   "u": "U17"
+  },
+  {
+   "expected": true,
+   "id": "U17_compare_op4_2_1",
+   "input": {
+    "a": 2,
+    "b": 1,
+    "op": 4
+   },
+   "rule": "compare_op",
+   "u": "U17"
+  },
+  {
+   "expected": false,
+   "id": "U17_compare_op4_-1_0",
+   "input": {
+    "a": -1,
+    "b": 0,
+    "op": 4
+   },
+   "rule": "compare_op",
+   "u": "U17"
+  },
+  {
+   "expected": true,
+   "id": "U17_compare_op5_1_1",
+   "input": {
+    "a": 1,
+    "b": 1,
+    "op": 5
+   },
+   "rule": "compare_op",
+   "u": "U17"
+  },
+  {
+   "expected": false,
+   "id": "U17_compare_op5_1_2",
+   "input": {
+    "a": 1,
+    "b": 2,
+    "op": 5
+   },
+   "rule": "compare_op",
+   "u": "U17"
+  },
+  {
+   "expected": true,
+   "id": "U17_compare_op5_2_1",
+   "input": {
+    "a": 2,
+    "b": 1,
+    "op": 5
+   },
+   "rule": "compare_op",
+   "u": "U17"
+  },
+  {
+   "expected": false,
+   "id": "U17_compare_op5_-1_0",
+   "input": {
+    "a": -1,
+    "b": 0,
+    "op": 5
+   },
+   "rule": "compare_op",
+   "u": "U17"
+  },
+  {
+   "expected": false,
+   "id": "U17_compare_op6_1_1",
+   "input": {
+    "a": 1,
+    "b": 1,
+    "op": 6
+   },
+   "rule": "compare_op",
+   "u": "U17"
+  },
+  {
+   "expected": false,
+   "id": "U17_compare_op6_1_2",
+   "input": {
+    "a": 1,
+    "b": 2,
+    "op": 6
+   },
+   "rule": "compare_op",
+   "u": "U17"
+  },
+  {
+   "expected": false,
+   "id": "U17_compare_op6_2_1",
+   "input": {
+    "a": 2,
+    "b": 1,
+    "op": 6
+   },
+   "rule": "compare_op",
+   "u": "U17"
+  },
+  {
+   "expected": false,
+   "id": "U17_compare_op6_-1_0",
+   "input": {
+    "a": -1,
+    "b": 0,
+    "op": 6
+   },
+   "rule": "compare_op",
+   "u": "U17"
+  },
+  {
+   "expected": true,
+   "id": "U17_gamlevel_default_level1",
+   "input": {
+    "current_level": 1
+   },
+   "rule": "cond_game_level",
+   "u": "U17"
+  },
+  {
+   "expected": false,
+   "id": "U17_gamlevel_default_level2",
+   "input": {
+    "current_level": 2
+   },
+   "rule": "cond_game_level",
+   "u": "U17"
+  },
+  {
+   "expected": true,
+   "id": "U17_gamlevel_explicit_2_level2",
+   "input": {
+    "current_level": 2,
+    "op": 0,
+    "value": 2
+   },
+   "rule": "cond_game_level",
+   "u": "U17"
+  },
+  {
+   "expected": true,
+   "id": "U17_result_index_default_current1",
+   "input": {
+    "current": 1
+   },
+   "rule": "cond_result_index",
+   "u": "U17"
+  },
+  {
+   "expected": false,
+   "id": "U17_result_index_default_current2",
+   "input": {
+    "current": 2
+   },
+   "rule": "cond_result_index",
+   "u": "U17"
+  },
+  {
+   "expected": true,
+   "id": "U17_result_index_value2_current2",
+   "input": {
+    "current": 2,
+    "op": 0,
+    "value": 2
+   },
+   "rule": "cond_result_index",
+   "u": "U17"
+  },
+  {
+   "expected": false,
+   "id": "U17_result_index_value3_current2",
+   "input": {
+    "current": 2,
+    "op": 0,
+    "value": 3
+   },
+   "rule": "cond_result_index",
+   "u": "U17"
+  },
+  {
+   "expected": {
+    "events": [
+     "special_notify:KEY_GODDESS_FRAGMENT",
+     "callback:drink_0120",
+     "broadcast_+0x58"
+    ],
+    "newly_current": true,
+    "ok": true,
+    "reason": "granted"
+   },
+   "id": "U19_grant_first",
+   "input": {
+    "defs": {
+     "KEY_GODDESS_FRAGMENT": {
+      "callbacks": [
+       {
+        "active": true,
+        "id": "drink_0120"
+       },
+       {
+        "active": false,
+        "id": "inactive"
+       }
+      ]
+     },
+     "KEY_SILVER": {
+      "callbacks": []
+     }
+    },
+    "key": "KEY_GODDESS_FRAGMENT",
+    "progress": {
+     "challenge_mode": false
+    },
+    "state": {
+     "current": [],
+     "ever": [],
+     "has_helper": true
+    }
+   },
+   "rule": "grant_key_item",
+   "u": "U19"
+  },
+  {
+   "expected": {
+    "after": {
+     "current": [
+      "KEY_SILVER"
+     ],
+     "ever": [
+      "KEY_SILVER",
+      "KEY_GODDESS_FRAGMENT"
+     ],
+     "has_helper": true
+    },
+    "result": {
+     "events": [
+      "special_notify:KEY_SILVER"
+     ],
+     "newly_current": false,
+     "ok": true,
+     "reason": "granted"
+    }
+   },
+   "id": "U19_grant_duplicate_returns_true_no_broadcast",
+   "input": {
+    "defs": {
+     "KEY_GODDESS_FRAGMENT": {
+      "callbacks": [
+       {
+        "active": true,
+        "id": "drink_0120"
+       },
+       {
+        "active": false,
+        "id": "inactive"
+       }
+      ]
+     },
+     "KEY_SILVER": {
+      "callbacks": []
+     }
+    },
+    "key": "KEY_SILVER",
+    "progress": {
+     "challenge_mode": false
+    },
+    "state": {
+     "current": [
+      "KEY_SILVER"
+     ],
+     "ever": [
+      "KEY_SILVER",
+      "KEY_GODDESS_FRAGMENT"
+     ],
+     "has_helper": true
+    }
+   },
+   "rule": "grant_key_item",
+   "u": "U19"
+  },
+  {
+   "expected": {
+    "events": [],
+    "ok": false,
+    "reason": "not_found"
+   },
+   "id": "U19_grant_challenge_gate",
+   "input": {
+    "defs": {
+     "KEY_GODDESS_FRAGMENT": {
+      "callbacks": [
+       {
+        "active": true,
+        "id": "drink_0120"
+       },
+       {
+        "active": false,
+        "id": "inactive"
+       }
+      ]
+     },
+     "KEY_SILVER": {
+      "callbacks": []
+     }
+    },
+    "key": "KEY_GOLD",
+    "progress": {
+     "challenge_mode": true
+    },
+    "state": {
+     "current": [],
+     "ever": [],
+     "has_helper": true
+    }
+   },
+   "rule": "grant_key_item",
+   "u": "U19"
+  },
+  {
+   "expected": {
+    "events": [],
+    "ok": false,
+    "reason": "not_found"
+   },
+   "id": "U19_grant_unknown_key",
+   "input": {
+    "defs": {
+     "KEY_GODDESS_FRAGMENT": {
+      "callbacks": [
+       {
+        "active": true,
+        "id": "drink_0120"
+       },
+       {
+        "active": false,
+        "id": "inactive"
+       }
+      ]
+     },
+     "KEY_SILVER": {
+      "callbacks": []
+     }
+    },
+    "key": "KEY_UNKNOWN",
+    "progress": {
+     "challenge_mode": false
+    },
+    "state": {
+     "current": [],
+     "ever": [],
+     "has_helper": true
+    }
+   },
+   "rule": "grant_key_item",
+   "u": "U19"
+  },
+  {
+   "expected": {
+    "calls": [
+     "KEY_GODDESS_FRAGMENT",
+     "KEY_DUP"
+    ],
+    "result": {
+     "calls": [
+      "KEY_GODDESS_FRAGMENT",
+      "KEY_DUP"
+     ],
+     "matched": [
+      "KEY_GODDESS_FRAGMENT",
+      "KEY_DUP"
+     ],
+     "result": true
+    }
+   },
+   "id": "U19_notify_match_or_accumulate_no_short_circuit",
+   "input": {
+    "entries": [
+     {
+      "key": "KEY_GODDESS_FRAGMENT",
+      "resolved_item_id": 9,
+      "soft_flag_80": 1
+     },
+     {
+      "key": "KEY_GOLD",
+      "resolved_item_id": 9,
+      "soft_flag_80": 0
+     },
+     {
+      "key": "KEY_SILVER",
+      "resolved_item_id": 3,
+      "soft_flag_80": 1
+     },
+     {
+      "key": "KEY_DUP",
+      "resolved_item_id": 9,
+      "soft_flag_80": 1
+     }
+    ],
+    "grant_results": {
+     "KEY_DUP": true,
+     "KEY_GODDESS_FRAGMENT": false
+    },
+    "item_id": 9
+   },
+   "rule": "notify_fam_defeated_by_skill_item",
+   "u": "U19"
+  },
+  {
+   "expected": {
+    "calls": [],
+    "result": false
+   },
+   "id": "U19_notify_zero_item_id",
+   "input": {
+    "entries": [
+     {
+      "key": "KEY_GODDESS_FRAGMENT",
+      "resolved_item_id": 9,
+      "soft_flag_80": 1
+     },
+     {
+      "key": "KEY_GOLD",
+      "resolved_item_id": 9,
+      "soft_flag_80": 0
+     },
+     {
+      "key": "KEY_SILVER",
+      "resolved_item_id": 3,
+      "soft_flag_80": 1
+     },
+     {
+      "key": "KEY_DUP",
+      "resolved_item_id": 9,
+      "soft_flag_80": 1
+     }
+    ],
+    "grant_results": {
+     "KEY_DUP": true,
+     "KEY_GODDESS_FRAGMENT": false
+    },
+    "item_id": 0
+   },
+   "rule": "notify_fam_defeated_by_skill_item",
+   "u": "U19"
+  },
+  {
+   "expected": {
+    "after": {
+     "current": [
+      "KEY_SILVER"
+     ],
+     "ever": [
+      "KEY_SILVER"
+     ],
+     "queued_e8": [
+      "KEY_SILVER"
+     ]
+    },
+    "result": {
+     "code": 1,
+     "granted": true,
+     "queued": true
+    }
+   },
+   "id": "U20_return_grant_and_queue",
+   "input": {
+    "key": "KEY_SILVER",
+    "return_list": [
+     "KEY_SILVER",
+     "KEY_GOLD"
+    ],
+    "state": {
+     "current": [],
+     "ever": []
+    }
+   },
+   "rule": "return_key_item_on_current_win",
+   "u": "U20"
+  },
+  {
+   "expected": {
+    "code": 1,
+    "granted": false,
+    "queued": false
+   },
+   "id": "U20_return_already_current",
+   "input": {
+    "key": "KEY_SILVER",
+    "return_list": [
+     "KEY_SILVER"
+    ],
+    "state": {
+     "current": [
+      "KEY_SILVER"
+     ],
+     "ever": [
+      "KEY_SILVER"
+     ]
+    }
+   },
+   "rule": "return_key_item_on_current_win",
+   "u": "U20"
+  },
+  {
+   "expected": {
+    "code": 0,
+    "granted": false,
+    "queued": false
+   },
+   "id": "U20_return_not_in_list",
+   "input": {
+    "key": "KEY_SILVER",
+    "return_list": [
+     "KEY_GOLD"
+    ],
+    "state": {
+     "current": [],
+     "ever": []
+    }
+   },
+   "rule": "return_key_item_on_current_win",
+   "u": "U20"
+  },
+  {
+   "expected": true,
+   "id": "U20_key_items_return_on_win_true_current",
+   "input": {
+    "return_list": [
+     "KEY_GOLD"
+    ],
+    "state": {
+     "current": [
+      "KEY_GOLD"
+     ],
+     "queued_e8": []
+    }
+   },
+   "rule": "key_items_return_on_win",
+   "u": "U20"
+  },
+  {
+   "expected": false,
+   "id": "U20_key_items_return_on_win_false",
+   "input": {
+    "return_list": [
+     "KEY_GOLD"
+    ],
+    "state": {
+     "current": [
+      "KEY_SILVER"
+     ],
+     "queued_e8": []
+    }
+   },
+   "rule": "key_items_return_on_win",
+   "u": "U20"
+  },
+  {
+   "expected": 1,
+   "id": "U20_group_index_0_1_0",
+   "input": {
+    "cleared": 0,
+    "current": 1,
+    "win_count": 0
+   },
+   "rule": "return_key_group_index",
+   "u": "U20"
+  },
+  {
+   "expected": 2,
+   "id": "U20_group_index_1_1_2",
+   "input": {
+    "cleared": 1,
+    "current": 1,
+    "win_count": 2
+   },
+   "rule": "return_key_group_index",
+   "u": "U20"
+  },
+  {
+   "expected": 2,
+   "id": "U20_group_index_2_1_2",
+   "input": {
+    "cleared": 2,
+    "current": 1,
+    "win_count": 2
+   },
+   "rule": "return_key_group_index",
+   "u": "U20"
+  },
+  {
+   "expected": 3,
+   "id": "U20_group_index_0_0_3",
+   "input": {
+    "cleared": 0,
+    "current": 0,
+    "win_count": 3
+   },
+   "rule": "return_key_group_index",
+   "u": "U20"
+  },
+  {
+   "expected": 0,
+   "id": "U21_bar_talk_challenge_fam4_tip",
+   "input": {
+    "challenge_mode": true,
+    "fam_level": 4,
+    "tips": [
+     "LustSoul"
+    ]
+   },
+   "rule": "bar_talk_select",
+   "u": "U21"
+  },
+  {
+   "expected": 1,
+   "id": "U21_bar_talk_challenge_fam4_notip",
+   "input": {
+    "challenge_mode": true,
+    "fam_level": 4,
+    "tips": []
+   },
+   "rule": "bar_talk_select",
+   "u": "U21"
+  },
+  {
+   "expected": 2,
+   "id": "U21_bar_talk_challenge_generic",
+   "input": {
+    "challenge_mode": true,
+    "fam_level": 2,
+    "tips": []
+   },
+   "rule": "bar_talk_select",
+   "u": "U21"
+  },
+  {
+   "expected": 3,
+   "id": "U21_bar_talk_level1",
+   "input": {
+    "game_level": 1
+   },
+   "rule": "bar_talk_select",
+   "u": "U21"
+  },
+  {
+   "expected": 4,
+   "id": "U21_bar_talk_level2",
+   "input": {
+    "game_level": 2
+   },
+   "rule": "bar_talk_select",
+   "u": "U21"
+  },
+  {
+   "expected": 5,
+   "id": "U21_bar_talk_level3_tip_ever",
+   "input": {
+    "ever_keys": [
+     "KEY_SILVER"
+    ],
+    "game_level": 3,
+    "tips": [
+     "Memo010"
+    ]
+   },
+   "rule": "bar_talk_select",
+   "u": "U21"
+  },
+  {
+   "expected": 6,
+   "id": "U21_bar_talk_level3_notip_ever",
+   "input": {
+    "ever_keys": [
+     "KEY_SILVER"
+    ],
+    "game_level": 3,
+    "tips": []
+   },
+   "rule": "bar_talk_select",
+   "u": "U21"
+  },
+  {
+   "expected": 7,
+   "id": "U21_bar_talk_level3_tip_noever",
+   "input": {
+    "ever_keys": [],
+    "game_level": 3,
+    "tips": [
+     "Memo010"
+    ]
+   },
+   "rule": "bar_talk_select",
+   "u": "U21"
+  },
+  {
+   "expected": 8,
+   "id": "U21_bar_talk_level3_none",
+   "input": {
+    "ever_keys": [],
+    "game_level": 3,
+    "tips": []
+   },
+   "rule": "bar_talk_select",
+   "u": "U21"
+  },
+  {
+   "expected": 9,
+   "id": "U21_bar_talk_level4_tip",
+   "input": {
+    "game_level": 4,
+    "tips": [
+     "LustSoul"
+    ]
+   },
+   "rule": "bar_talk_select",
+   "u": "U21"
+  },
+  {
+   "expected": 10,
+   "id": "U21_bar_talk_level4_notip",
+   "input": {
+    "game_level": 4,
+    "tips": []
+   },
+   "rule": "bar_talk_select",
+   "u": "U21"
+  },
+  {
+   "expected": 11,
+   "id": "U21_bar_talk_default_level5",
+   "input": {
+    "game_level": 5,
+    "tips": [
+     "LustSoul"
+    ]
+   },
+   "rule": "bar_talk_select",
+   "u": "U21"
+  },
+  {
+   "expected": 11,
+   "id": "U21_bar_talk_default_empty",
+   "input": {},
+   "rule": "bar_talk_select",
+   "u": "U21"
+  }
+ ],
+ "vectors_by_u": {
+  "U01": 7,
+  "U02": 32,
+  "U03": 2,
+  "U04": 21,
+  "U05": 5,
+  "U06": 4,
+  "U08": 24,
+  "U09": 21,
+  "U10": 26,
+  "U11": 5,
+  "U12": 5,
+  "U13": 23,
+  "U14": 7,
+  "U15": 10,
+  "U16": 10,
+  "U17": 35,
+  "U18": 16,
+  "U19": 6,
+  "U20": 9,
+  "U21": 13
+ }
+}

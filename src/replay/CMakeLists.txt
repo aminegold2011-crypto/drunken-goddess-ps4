@@ -7,13 +7,27 @@ if(NOT TARGET dg_core_state)
     ${CMAKE_CURRENT_SOURCE_DIR}/../core/event_queue.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../core/state_machine.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../core/game_loop.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../core/placeholder_states.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../core/headless_host.cpp
   )
   target_include_directories(dg_core_state PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/..)
   target_compile_features(dg_core_state PUBLIC cxx_std_17)
   if(NOT MSVC)
     target_compile_options(dg_core_state PRIVATE -Wall -Wextra -Wpedantic)
+  endif()
+endif()
+
+# The built-in replay scenario drives the recovered g06 BootFlow state machine.
+# The root build defines dg_boot_sequence in src/CMakeLists.txt; standalone
+# replay test builds compile the same source here.
+if(NOT TARGET dg_boot_sequence)
+  add_library(dg_boot_sequence STATIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/../gameplay/boot_sequence.cpp
+  )
+  target_include_directories(dg_boot_sequence PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/..)
+  target_compile_features(dg_boot_sequence PUBLIC cxx_std_17)
+  target_link_libraries(dg_boot_sequence PUBLIC dg_core_state)
+  if(NOT MSVC)
+    target_compile_options(dg_boot_sequence PRIVATE -Wall -Wextra -Wpedantic)
   endif()
 endif()
 
@@ -44,7 +58,7 @@ target_include_directories(dg_replay PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../..>
 )
 target_compile_features(dg_replay PUBLIC cxx_std_17)
-target_link_libraries(dg_replay PUBLIC dg_core_state dg_input PRIVATE dg_text)
+target_link_libraries(dg_replay PUBLIC dg_core_state dg_input PRIVATE dg_text dg_boot_sequence)
 
 # r09 avsync golden scenario support is compiled in when the platform stack
 # (dg_avsync) is present; the root build adds src/avsync before src/replay.

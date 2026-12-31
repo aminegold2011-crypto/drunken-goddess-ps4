@@ -1,0 +1,609 @@
+{
+  "artifacts": {
+    "dg_perf_archive": {
+      "ar_magic": "!<arch>",
+      "bytes": 161474,
+      "kind": "ar_archive",
+      "path": "C:\\dgps4-a60\\build-p81-ps4\\lib\\libdg_perf.a",
+      "relative_path": "C:/dgps4-a60/build-p81-ps4/lib/libdg_perf.a",
+      "sha256": "8e29e255ebb8846252778712ed26fbe2a6c47f1ae64d76813b196631dc419cc8"
+    },
+    "dg_perf_object": {
+      "bytes": 155320,
+      "elf": {
+        "class": "ELF64",
+        "data": "little-endian",
+        "entry": "0x0",
+        "entry_nonzero": false,
+        "load_filesz_total": 0,
+        "load_memsz_total": 0,
+        "load_segments": [],
+        "machine": 62,
+        "machine_name": "X86-64",
+        "osabi": 9,
+        "osabi_name": "FreeBSD",
+        "program_header_count": 0,
+        "section_header_count": 109,
+        "section_names": [
+          "",
+          ".strtab",
+          ".text",
+          ".rela.text",
+          ".gcc_except_table",
+          ".rodata.cst16",
+          ".group",
+          ".text._ZN2dg4perf13BudgetProfileD2Ev",
+          ".rela.text._ZN2dg4perf13BudgetProfileD2Ev",
+          ".rodata.cst8",
+          ".group",
+          ".text.__clang_call_terminate",
+          ".rela.text.__clang_call_terminate",
+          ".group",
+          ".text._ZNSt3__16vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEED2Ev",
+          ".rela.text._ZNSt3__16vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEED2Ev",
+          ".group",
+          ".text._ZN2dg4perf13MemorySummaryD2Ev",
+          ".rela.text._ZN2dg4perf13MemorySummaryD2Ev",
+          ".group",
+          ".text._ZN2dg4core14TelemetryEntryD2Ev",
+          ".rela.text._ZN2dg4core14TelemetryEntryD2Ev",
+          ".group",
+          ".text._ZN2dg4perf12LoadProfiler6SampleD2Ev",
+          ".rela.text._ZN2dg4perf12LoadProfiler6SampleD2Ev",
+          ".group",
+          ".text._ZN2dg4perf14ResourceLedgerD2Ev",
+          ".rela.text._ZN2dg4perf14ResourceLedgerD2Ev",
+          ".group",
+          ".text._ZN2dg4perf12LoadProfilerD2Ev",
+          ".rela.text._ZN2dg4perf12LoadProfilerD2Ev",
+          ".group",
+          ".text._ZN2dg4perf13FrameProfilerD2Ev",
+          ".rela.text._ZN2dg4perf13FrameProfilerD2Ev",
+          ".group",
+          ".text._ZN2dg4perf17PerfHarnessConfigD2Ev",
+          ".rela.text._ZN2dg4perf17PerfHarnessConfigD2Ev",
+          ".group",
+          ".text._ZNSt3__120__throw_length_errorEPKc",
+          ".rela.text._ZNSt3__120__throw_length_errorEPKc",
+          ".gcc_except_table._ZNSt3__120__throw_length_errorEPKc",
+          ".group",
+          ".text._ZNSt12length_errorC2EPKc",
+          ".rela.text._ZNSt12length_errorC2EPKc",
+          ".group",
+          ".text._ZNSt3__110__function12__value_funcIFmvEE4swapERS3_",
+          ".rela.text._ZNSt3__110__function12__value_funcIFmvEE4swapERS3_",
+          ".gcc_except_table._ZNSt3__110__function12__value_funcIFmvEE4swapERS3_",
+          ".group",
+          ".text._ZNSt3__125__throw_bad_function_callEv",
+          ".rela.text._ZNSt3__125__throw_bad_function_callEv",
+          ".group",
+          ".text._ZNSt3__117bad_function_callD0Ev",
+          ".rela.text._ZNSt3__117bad_function_callD0Ev",
+          ".group",
+          ".text._ZNSt3__16vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEE21__push_back_slow_pathIS6_EEvOT_",
+          ".rela.text._ZNSt3__16vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEE21__push_back_slow_pathIS6_EEvOT_",
+          ".group",
+          ".text._ZNSt3__114__split_bufferINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEERNS4_IS6_EEED2Ev",
+          ".rela.text._ZNSt3__114__split_bufferINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEERNS4_IS6_EEED2Ev",
+          ".group",
+          ".text._ZNSt3__113__vector_baseIN2dg4core14TelemetryEntryENS_9allocatorIS3_EEED2Ev",
+          ".rela.text._ZNSt3__113__vector_baseIN2dg4core14TelemetryEntryENS_9allocatorIS3_EEED2Ev",
+          ".group",
+          ".text._ZNSt3__16vectorIN2dg4core14TelemetryEntryENS_9allocatorIS3_EEE21__push_back_slow_pathIS3_EEvOT_",
+          ".rela.text._ZNSt3__16vectorIN2dg4core14TelemetryEntryENS_9allocatorIS3_EEE21__push_back_slow_pathIS3_EEvOT_",
+          ".group",
+          ".text._ZNSt3__114__split_bufferIN2dg4core14TelemetryEntryERNS_9allocatorIS3_EEED2Ev",
+          ".rela.text._ZNSt3__114__split_bufferIN2dg4core14TelemetryEntryERNS_9allocatorIS3_EEED2Ev",
+          ".group",
+          ".text._ZNSt3__16vectorIN2dg4perf14ResourceLedger5EntryENS_9allocatorIS4_EEE21__push_back_slow_pathIS4_EEvOT_",
+          ".rela.text._ZNSt3__16vectorIN2dg4perf14ResourceLedger5EntryENS_9allocatorIS4_EEE21__push_back_slow_pathIS4_EEvOT_",
+          ".group",
+          ".text._ZNSt3__110__function6__baseIFmvEED2Ev",
+          ".group",
+          ".text._ZNSt3__16vectorIN2dg4perf12LoadProfiler6SampleENS_9allocatorIS4_EEE21__push_back_slow_pathIS4_EEvOT_",
+          ".rela.text._ZNSt3__16vectorIN2dg4perf12LoadProfiler6SampleENS_9allocatorIS4_EEE21__push_back_slow_pathIS4_EEvOT_",
+          ".group",
+          ".text._ZNSt3__16vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEE21__push_back_slow_pathIRKS6_EEvOT_",
+          ".rela.text._ZNSt3__16vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEE21__push_back_slow_pathIRKS6_EEvOT_",
+          ".gcc_except_table._ZNSt3__16vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEE21__push_back_slow_pathIRKS6_EEvOT_",
+          ".rodata.str1.1",
+          ".bss",
+          ".data.rel.ro",
+          ".rela.data.rel.ro",
+          ".rodata",
+          ".group",
+          ".data.rel.ro._ZTINSt3__110__function6__baseIFmvEEE",
+          ".rela.data.rel.ro._ZTINSt3__110__function6__baseIFmvEEE",
+          ".group",
+          ".rodata._ZTSNSt3__110__function6__baseIFmvEEE",
+          ".group",
+          ".data.rel.ro._ZTINSt3__117bad_function_callE",
+          ".rela.data.rel.ro._ZTINSt3__117bad_function_callE",
+          ".group",
+          ".rodata._ZTSNSt3__117bad_function_callE",
+          ".group",
+          ".data.rel.ro._ZTVNSt3__117bad_function_callE",
+          ".rela.data.rel.ro._ZTVNSt3__117bad_function_callE",
+          ".linker-options",
+          ".group",
+          ".data.DW.ref.__gxx_personality_v0",
+          ".rela.data.DW.ref.__gxx_personality_v0",
+          ".comment",
+          ".note.GNU-stack",
+          ".eh_frame",
+          ".rela.eh_frame",
+          ".llvm_addrsig",
+          ".symtab"
+        ],
+        "sections": {
+          ".bss": {
+            "addr": "0x0",
+            "flags": "0x3",
+            "size": 456,
+            "type": 8
+          },
+          ".comment": {
+            "addr": "0x0",
+            "flags": "0x30",
+            "size": 22,
+            "type": 1
+          },
+          ".eh_frame": {
+            "addr": "0x0",
+            "flags": "0x2",
+            "size": 4344,
+            "type": 1879048193
+          },
+          ".rodata": {
+            "addr": "0x0",
+            "flags": "0x2",
+            "size": 448,
+            "type": 1
+          },
+          ".text": {
+            "addr": "0x0",
+            "flags": "0x6",
+            "size": 58669,
+            "type": 1
+          }
+        },
+        "type": 1,
+        "type_name": "REL"
+      },
+      "kind": "elf",
+      "path": "C:\\dgps4-a60\\build-p81-ps4\\src\\perf\\CMakeFiles\\dg_perf.dir\\perf_harness.cpp.obj",
+      "relative_path": "C:/dgps4-a60/build-p81-ps4/src/perf/CMakeFiles/dg_perf.dir/perf_harness.cpp.obj",
+      "sha256": "aa32e747cceabdb3f308eecd36680c22a433561fe370b69bcdab702ea9bcb14a"
+    },
+    "ps4_sample_elf": {
+      "bytes": 2063024,
+      "elf": {
+        "class": "ELF64",
+        "data": "little-endian",
+        "entry": "0x50b30",
+        "entry_nonzero": true,
+        "load_filesz_total": 1350480,
+        "load_memsz_total": 1368048,
+        "load_segments": [
+          {
+            "align": 16384,
+            "filesz": 915360,
+            "flags": 5,
+            "memsz": 915360,
+            "offset": 16384,
+            "vaddr": "0x0"
+          },
+          {
+            "align": 4096,
+            "filesz": 383408,
+            "flags": 4,
+            "memsz": 383408,
+            "offset": 931744,
+            "vaddr": "0xdf7a0"
+          },
+          {
+            "align": 16384,
+            "filesz": 34280,
+            "flags": 6,
+            "memsz": 34280,
+            "offset": 1327104,
+            "vaddr": "0x140000"
+          },
+          {
+            "align": 16384,
+            "filesz": 17432,
+            "flags": 6,
+            "memsz": 35000,
+            "offset": 1376256,
+            "vaddr": "0x14c000"
+          }
+        ],
+        "machine": 62,
+        "machine_name": "X86-64",
+        "osabi": 0,
+        "osabi_name": "System V",
+        "program_header_count": 9,
+        "section_header_count": 54,
+        "section_names": [
+          "",
+          ".text",
+          ".plt",
+          ".dynsym",
+          ".gnu.hash",
+          ".hash",
+          ".dynstr",
+          ".rela.dyn",
+          ".rela.plt",
+          ".rodata",
+          ".eh_frame",
+          ".eh_frame_hdr",
+          ".gcc_except_table",
+          ".gcc_except_table._ZNSt3__111make_uniqueIN2dg4core9TelemetryEJRNS2_15TelemetryConfigEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_",
+          ".gcc_except_table._ZN2dg4perf17PerfHarnessConfigC2ERKS1_",
+          ".gcc_except_table._ZNSt3__110__function12__value_funcIFmvEE4swapERS3_",
+          ".gcc_except_table._ZNSt3__16vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEE21__push_back_slow_pathIRKS6_EEvOT_",
+          ".gcc_except_table._ZNSt3__16vectorIN2dg4core14TelemetryEntryENS_9allocatorIS3_EEE22__construct_one_at_endIJRKS3_EEEvDpOT_",
+          ".gcc_except_table._ZNSt3__16vectorIN2dg4core14TelemetryEntryENS_9allocatorIS3_EEE21__push_back_slow_pathIRKS3_EEvOT_",
+          ".gcc_except_table._ZNSt3__110__function12__value_funcIFNS_6chrono10time_pointINS2_12system_clockENS2_8durationIxNS_5ratioILl1ELl1000000EEEEEEEvEE4swapERSB_",
+          ".gcc_except_table._ZNSt3__110__function12__value_funcIFvRKN2dg4core9LogRecordEEE4swapERS8_",
+          ".gcc_except_table._ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m",
+          ".gcc_except_table._ZNSt3__116__pad_and_outputIcNS_11char_traitsIcEEEENS_19ostreambuf_iteratorIT_T0_EES6_PKS4_S8_S8_RNS_8ios_baseES4_",
+          ".gcc_except_table._ZNSt3__16vectorINS_8functionIFvRKN2dg4core9LogRecordEEEENS_9allocatorIS8_EEE21__push_back_slow_pathIS8_EEvOT_",
+          ".gcc_except_table._ZNSt3__16vectorINS_8functionIFvRKN2dg4core9LogRecordEEEENS_9allocatorIS8_EEE6assignIPS8_EENS_9enable_ifIXaasr27__is_cpp17_forward_iteratorIT_EE5valuesr16is_constructibleIS8_NS_15iterator_traitsISF_E9referenceEEE5valueEvE4typeESF_SF_",
+          ".gcc_except_table._ZNSt3__1plIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_12basic_stringIT_T0_T1_EERKS9_SB_",
+          ".gcc_except_table._ZN2dg8platform14AppPathOptionsC2ERKS1_",
+          ".tbss.__musl_current_locale",
+          ".data.rel.ro",
+          ".init_array",
+          ".dynamic",
+          ".got",
+          ".got.plt",
+          ".data.sce_process_param",
+          ".data",
+          ".data.DW.ref.__gxx_personality_v0",
+          ".data.__stderr_FILE",
+          ".data.__stderr_used",
+          ".data.__stdout_FILE",
+          ".data.__stdout_used",
+          ".data.__libc",
+          ".data.unw_local_addr_space",
+          ".data._ZN9libunwind13DwarfFDECacheINS_17LocalAddressSpaceEE7_bufferE",
+          ".data._ZN9libunwind13DwarfFDECacheINS_17LocalAddressSpaceEE11_bufferUsedE",
+          ".data._ZN9libunwind13DwarfFDECacheINS_17LocalAddressSpaceEE10_bufferEndE",
+          ".data.old_tz",
+          ".data.old_tz_size",
+          ".data.__stdin_FILE",
+          ".data.__stdin_used",
+          ".bss",
+          ".comment",
+          ".symtab",
+          ".shstrtab",
+          ".strtab"
+        ],
+        "sections": {
+          ".bss": {
+            "addr": "0x150420",
+            "flags": "0x3",
+            "size": 17560,
+            "type": 8
+          },
+          ".comment": {
+            "addr": "0x0",
+            "flags": "0x30",
+            "size": 106,
+            "type": 1
+          },
+          ".data": {
+            "addr": "0x150050",
+            "flags": "0x3",
+            "size": 73,
+            "type": 1
+          },
+          ".dynamic": {
+            "addr": "0x146ba8",
+            "flags": "0x3",
+            "size": 352,
+            "type": 6
+          },
+          ".dynstr": {
+            "addr": "0xe0154",
+            "flags": "0x2",
+            "size": 1185,
+            "type": 3
+          },
+          ".dynsym": {
+            "addr": "0xdf7a0",
+            "flags": "0x2",
+            "size": 1824,
+            "type": 11
+          },
+          ".eh_frame": {
+            "addr": "0x103168",
+            "flags": "0x2",
+            "size": 172284,
+            "type": 1
+          },
+          ".got": {
+            "addr": "0x148000",
+            "flags": "0x3",
+            "size": 1512,
+            "type": 1
+          },
+          ".init_array": {
+            "addr": "0x146ba0",
+            "flags": "0x3",
+            "size": 8,
+            "type": 14
+          },
+          ".plt": {
+            "addr": "0xdf320",
+            "flags": "0x6",
+            "size": 1152,
+            "type": 1
+          },
+          ".rela.dyn": {
+            "addr": "0xe05f8",
+            "flags": "0x2",
+            "size": 76776,
+            "type": 4
+          },
+          ".rela.plt": {
+            "addr": "0xf31e0",
+            "flags": "0x42",
+            "size": 1704,
+            "type": 4
+          },
+          ".rodata": {
+            "addr": "0xf3890",
+            "flags": "0x32",
+            "size": 63701,
+            "type": 1
+          },
+          ".text": {
+            "addr": "0x0",
+            "flags": "0x6",
+            "size": 914198,
+            "type": 1
+          }
+        },
+        "type": 3,
+        "type_name": "DYN"
+      },
+      "kind": "elf",
+      "path": "C:\\dgps4-a60\\build-p81-ps4\\bin\\dg_perf_ps4_sample",
+      "relative_path": "C:/dgps4-a60/build-p81-ps4/bin/dg_perf_ps4_sample",
+      "sha256": "1eef87e1abc803a4e4c60e57ef478cc490ddf61b1d4ce9e47de01a0ae35604c6"
+    },
+    "ps4_sample_object": {
+      "bytes": 13192,
+      "elf": {
+        "class": "ELF64",
+        "data": "little-endian",
+        "entry": "0x0",
+        "entry_nonzero": false,
+        "load_filesz_total": 0,
+        "load_memsz_total": 0,
+        "load_segments": [],
+        "machine": 62,
+        "machine_name": "X86-64",
+        "osabi": 9,
+        "osabi_name": "FreeBSD",
+        "program_header_count": 0,
+        "section_header_count": 39,
+        "section_names": [
+          "",
+          ".strtab",
+          ".text",
+          ".rela.text",
+          ".gcc_except_table",
+          ".group",
+          ".text._ZNSt3__111make_uniqueIN2dg4core9TelemetryEJRNS2_15TelemetryConfigEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_",
+          ".rela.text._ZNSt3__111make_uniqueIN2dg4core9TelemetryEJRNS2_15TelemetryConfigEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_",
+          ".gcc_except_table._ZNSt3__111make_uniqueIN2dg4core9TelemetryEJRNS2_15TelemetryConfigEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_",
+          ".group",
+          ".text._ZNSt3__110unique_ptrIN2dg4core9TelemetryENS_14default_deleteIS3_EEED2Ev",
+          ".rela.text._ZNSt3__110unique_ptrIN2dg4core9TelemetryENS_14default_deleteIS3_EEED2Ev",
+          ".group",
+          ".text._ZN2dg4perf17PerfHarnessConfigC2ERKS1_",
+          ".rela.text._ZN2dg4perf17PerfHarnessConfigC2ERKS1_",
+          ".gcc_except_table._ZN2dg4perf17PerfHarnessConfigC2ERKS1_",
+          ".group",
+          ".text._ZN2dg4perf17PerfHarnessConfigD2Ev",
+          ".rela.text._ZN2dg4perf17PerfHarnessConfigD2Ev",
+          ".group",
+          ".text._ZN2dg4perf11PerfHarnessD2Ev",
+          ".rela.text._ZN2dg4perf11PerfHarnessD2Ev",
+          ".group",
+          ".text._ZN2dg4core15TelemetryConfigD2Ev",
+          ".rela.text._ZN2dg4core15TelemetryConfigD2Ev",
+          ".group",
+          ".text._ZNSt3__113__vector_baseIN2dg4core14TelemetryEntryENS_9allocatorIS3_EEED2Ev",
+          ".rela.text._ZNSt3__113__vector_baseIN2dg4core14TelemetryEntryENS_9allocatorIS3_EEED2Ev",
+          ".rodata.str1.1",
+          ".linker-options",
+          ".group",
+          ".data.DW.ref.__gxx_personality_v0",
+          ".rela.data.DW.ref.__gxx_personality_v0",
+          ".comment",
+          ".note.GNU-stack",
+          ".eh_frame",
+          ".rela.eh_frame",
+          ".llvm_addrsig",
+          ".symtab"
+        ],
+        "sections": {
+          ".comment": {
+            "addr": "0x0",
+            "flags": "0x30",
+            "size": 22,
+            "type": 1
+          },
+          ".eh_frame": {
+            "addr": "0x0",
+            "flags": "0x2",
+            "size": 440,
+            "type": 1879048193
+          },
+          ".text": {
+            "addr": "0x0",
+            "flags": "0x6",
+            "size": 1948,
+            "type": 1
+          }
+        },
+        "type": 1,
+        "type_name": "REL"
+      },
+      "kind": "elf",
+      "path": "C:\\dgps4-a60\\build-p81-ps4\\src\\perf\\CMakeFiles\\dg_perf_ps4_sample.dir\\ps4_perf_link_sample.cpp.obj",
+      "relative_path": "C:/dgps4-a60/build-p81-ps4/src/perf/CMakeFiles/dg_perf_ps4_sample.dir/ps4_perf_link_sample.cpp.obj",
+      "sha256": "383233e82247cbe272aa3c7af35e80036ddfd4c0938e43be084442dab9d04e1e"
+    }
+  },
+  "build": {
+    "command": [
+      "C:\\Program Files\\CMake\\bin\\cmake.exe",
+      "--build",
+      "C:\\dgps4-a60\\build-p81-ps4",
+      "--target",
+      "dg_perf",
+      "dg_perf_ps4_sample",
+      "-j",
+      "4"
+    ],
+    "returncode": 0,
+    "tail": [
+      "[1/4] Building CXX object src/perf/CMakeFiles/dg_perf_ps4_sample.dir/ps4_perf_link_sample.cpp.obj",
+      "[2/4] Building CXX object src/perf/CMakeFiles/dg_perf.dir/perf_harness.cpp.obj",
+      "[3/4] Linking CXX static library lib\\libdg_perf.a",
+      "[4/4] Linking CXX executable bin\\dg_perf_ps4_sample"
+    ]
+  },
+  "checks": [
+    {
+      "detail": "returncode=0",
+      "name": "configure_ok",
+      "ok": true
+    },
+    {
+      "detail": "returncode=0",
+      "name": "build_ok",
+      "ok": true
+    },
+    {
+      "detail": "osabi=System V type=DYN machine=X86-64 entry=0x50b30",
+      "name": "dg_perf_ps4_sample_is_elf64_x86_64",
+      "ok": true
+    },
+    {
+      "detail": "ELF type=DYN",
+      "name": "dg_perf_ps4_sample_is_executable_or_pie",
+      "ok": true
+    },
+    {
+      "detail": "type=REL machine=X86-64 machine=62 size=155320 B",
+      "name": "dg_perf_object_is_relocatable_elf",
+      "ok": true
+    },
+    {
+      "detail": "161474 B sha256=8e29e255ebb8846252778712ed26fbe2a6c47f1ae64d76813b196631dc419cc8",
+      "name": "dg_perf_archive_present",
+      "ok": true
+    },
+    {
+      "detail": "compile_commands.json contains --target=x86_64-pc-freebsd12-elf -D__ORBIS__ for src/perf sources",
+      "name": "compile_commands_record_ps4_target",
+      "ok": true
+    }
+  ],
+  "compile_commands": [
+    {
+      "command": "C:\\PROGRA~1\\LLVM\\bin\\CLANG_~1.EXE --target=x86_64-pc-freebsd12-elf -DDG_PLATFORM_LINUX=0 -DDG_PLATFORM_PS4=1 -DDG_PLATFORM_WINDOWS=0 -DDG_TARGET_PS4=1 -DDG_VERSION_MAJOR=0 -DDG_VERSION_MINOR=1 -DDG_VERSION_PATCH=0 -DDG_VERSION_STRING=\\\"0.1.0\\\" -IC:/dgps4-a60/repo/src/perf/include -IC:/dgps4-a60/repo/src -IC:/dgps4-a60/repo/src/platform/.. -fPIC -funwind-tables -D_GNU_SOURCE -D__PS4__ -D__ORBIS__ -D__OPENORBIS__ -isysroot \"C:/Users/RDP/AppData/Local/Temp/opencode/p81/openorbis/OpenOrbis/PS4Toolchain\" -isystem \"C:/Users/RDP/AppData/Local/Temp/opencode/p81/openorbis/OpenOrbis/PS4Toolchain/include/c++/v1\" -isystem \"C:/Users/RDP/AppData/Local/Temp/opencode/p81/openorbis/OpenOrbis/PS4Toolchain/include\" -O3 -DNDEBUG -std=c++20 -Wall -Wextra -Wpedantic -o src\\perf\\CMakeFiles\\dg_perf.dir\\perf_harness.cpp.obj -c C:\\dgps4-a60\\repo\\src\\perf\\perf_harness.cpp",
+      "directory": "C:/dgps4-a60/build-p81-ps4",
+      "file": "src/perf/perf_harness.cpp"
+    },
+    {
+      "command": "C:\\PROGRA~1\\LLVM\\bin\\CLANG_~1.EXE --target=x86_64-pc-freebsd12-elf -DDG_PLATFORM_LINUX=0 -DDG_PLATFORM_PS4=1 -DDG_PLATFORM_WINDOWS=0 -DDG_TARGET_PS4=1 -DDG_VERSION_MAJOR=0 -DDG_VERSION_MINOR=1 -DDG_VERSION_PATCH=0 -DDG_VERSION_STRING=\\\"0.1.0\\\" -IC:/dgps4-a60/repo/src/perf/include -IC:/dgps4-a60/repo/src -IC:/dgps4-a60/repo/src/platform/.. -fPIC -funwind-tables -D_GNU_SOURCE -D__PS4__ -D__ORBIS__ -D__OPENORBIS__ -isysroot \"C:/Users/RDP/AppData/Local/Temp/opencode/p81/openorbis/OpenOrbis/PS4Toolchain\" -isystem \"C:/Users/RDP/AppData/Local/Temp/opencode/p81/openorbis/OpenOrbis/PS4Toolchain/include/c++/v1\" -isystem \"C:/Users/RDP/AppData/Local/Temp/opencode/p81/openorbis/OpenOrbis/PS4Toolchain/include\" -O3 -DNDEBUG -std=c++20 -fPIE -Wall -Wextra -Wpedantic -o src\\perf\\CMakeFiles\\dg_perf_ps4_sample.dir\\ps4_perf_link_sample.cpp.obj -c C:\\dgps4-a60\\repo\\src\\perf\\ps4_perf_link_sample.cpp",
+      "directory": "C:/dgps4-a60/build-p81-ps4",
+      "file": "src/perf/ps4_perf_link_sample.cpp"
+    }
+  ],
+  "configure": {
+    "command": [
+      "C:\\Program Files\\CMake\\bin\\cmake.exe",
+      "-S",
+      "C:\\dgps4-a60\\repo",
+      "-B",
+      "C:\\dgps4-a60\\build-p81-ps4",
+      "-G",
+      "Ninja",
+      "-DCMAKE_TOOLCHAIN_FILE=C:\\dgps4-a60\\repo\\cmake\\toolchains\\ps4.cmake",
+      "-DPS4_TOOLCHAIN=C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\p81\\openorbis\\OpenOrbis\\PS4Toolchain",
+      "-DPS4_CLANG=C:\\Program Files\\LLVM\\bin\\clang.exe",
+      "-DPS4_CLANGXX=C:\\Program Files\\LLVM\\bin\\clang++.exe",
+      "-DPS4_LD=C:\\Program Files\\LLVM\\bin\\ld.lld.exe",
+      "-DPS4_AR=C:\\Program Files\\LLVM\\bin\\llvm-ar.exe",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DDG_RENDER_PS4_GNM=OFF",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+    ],
+    "returncode": 0,
+    "tail": [
+      "-- PS4 toolchain root: C:/Users/RDP/AppData/Local/Temp/opencode/p81/openorbis/OpenOrbis/PS4Toolchain",
+      "-- PS4 tools: clang=C:/Program Files/LLVM/bin/clang.exe clang++=C:/Program Files/LLVM/bin/clang++.exe ld=C:/Program Files/LLVM/bin/ld.lld.exe ar=C:/Program Files/LLVM/bin/llvm-ar.exe",
+      "-- dg::platform: PS4 backend using OpenOrbis headers from C:/Users/RDP/AppData/Local/Temp/opencode/p81/openorbis/OpenOrbis/PS4Toolchain/include",
+      "-- dg_video: OpenOrbis VideoOut backend enabled (C:/Users/RDP/AppData/Local/Temp/opencode/p81/openorbis/OpenOrbis/PS4Toolchain)",
+      "-- dg_ui: d04 renderer adapter enabled (C:/dgps4-a60/repo/src/ui/../render)",
+      "-- dg_runtime_app: skipped (host app shell requires the full root module set)",
+      "-- drunken_goddess 0.1.0: cxx_std=20 target_ps4=ON tests=OFF",
+      "-- Configuring done (0.1s)",
+      "-- Generating done (0.2s)",
+      "-- Build files have been written to: C:/dgps4-a60/build-p81-ps4"
+    ]
+  },
+  "console_runtime_metrics": "PENDING: no PS4 hardware attached; run dg_perf_ps4_sample and the dg_perf_harness workloads on console to capture real PS4 baselines",
+  "generated_utc": "2026-12-30T02:09:17Z",
+  "ok": true,
+  "schema": "dg.perf.ps4_build/1",
+  "scope": "PS4 build-path (cross-compile + link) evidence; no console execution",
+  "toolchain": {
+    "archive": "toolchain-llvm-18.tar.gz",
+    "archive_sha256": "3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526",
+    "cmake_toolchain": "cmake/toolchains/ps4.cmake",
+    "gnm_backend": "OFF (DG_RENDER_PS4_GNM=OFF: OpenGNM library not present in toolchain tree; nullptr GCM stub)",
+    "name": "OpenOrbis PS4Toolchain",
+    "root": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\p81\\openorbis\\OpenOrbis\\PS4Toolchain",
+    "version": "v0.5.4",
+    "version_source": "scripts/ps4/ci/install-openorbis-ci.sh pins v0.5.4 + toolchain-llvm-18.tar.gz sha256 3c7cd5bb...ab4526; local extracted tree CHANGELOG.md top entry is v0.5.2 (upstream changelog not updated for release)"
+  },
+  "tools": {
+    "clang": {
+      "path": "C:\\Program Files\\LLVM\\bin\\clang.exe",
+      "version": "clang version 20.1.8"
+    },
+    "clang++": {
+      "path": "C:\\Program Files\\LLVM\\bin\\clang++.exe",
+      "version": "clang version 20.1.8"
+    },
+    "cmake": {
+      "path": "C:\\Program Files\\CMake\\bin\\cmake.exe",
+      "version": "cmake version 3.31.6"
+    },
+    "ld.lld": {
+      "path": "C:\\Program Files\\LLVM\\bin\\ld.lld.exe",
+      "version": "LLD 20.1.8 (compatible with GNU linkers)"
+    },
+    "llvm-ar": {
+      "path": "C:\\Program Files\\LLVM\\bin\\llvm-ar.exe",
+      "version": "LLVM (http://llvm.org/):"
+    },
+    "llvm-objdump": {
+      "path": "C:\\Program Files\\LLVM\\bin\\llvm-objdump.exe",
+      "version": "LLVM (http://llvm.org/):"
+    },
+    "ninja": {
+      "path": "C:\\ProgramData\\Chocolatey\\bin\\ninja.exe",
+      "version": "1.13.2"
+    }
+  }
+}

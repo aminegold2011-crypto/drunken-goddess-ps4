@@ -138,7 +138,7 @@ Struct mirrors in `src/video/ps4_videoout.h` are verified by
 | --- | --- |
 | `ps4_decode_hook.{h,cpp}` | `Ps4VideoDecodeHook` contract, host stub, `queryPs4VideoBackendAvailability()`, selection overload, `Ps4VideoDecodeSource` adapter |
 | `ps4_video_decoder_selection.{h,cpp}` | c09 policy: Auto/Hardware/Software/AvPlayer resolution and fallback rules |
-| `ps4_ffmpeg_hook.{h,cpp}` | Optional libavformat/libavcodec/libswscale software decoder producing tightly packed RGBA8; frame-index seek/cache, PTS validation, error propagation; compiled only with `DG_VIDEO_ENABLE_FFMPEG=ON` |
+| `ps4_ffmpeg_hook.{h,cpp}` | Optional libavformat/libavcodec/libswscale software decoder producing tightly packed RGBA8; frame-index seek/cache, PTS validation, error propagation; compiled when FFmpeg development files are found (`DG_VIDEO_ENABLE_FFMPEG` default ON) |
 | `ps4_timing.{h,cpp}` | Rational fps, frame/time and stream PTS conversions, `FramePtsSchedule` monotonicity check |
 | `ps4_frame_pacer.{h,cpp}` | 60 Hz presentation pacer: repeat/drop policy, seek, pause, end-of-stream hold, stats |
 | `ps4_audio_clock.{h,cpp}` | `Ps4AudioOutClock` master clock: anchor/seek/pause, underrun silence debt capped at 500 ms with gradual 16/256-frame repayment, A/V offset |
@@ -147,15 +147,20 @@ Struct mirrors in `src/video/ps4_videoout.h` are verified by
 
 ### 3.1 Decode-hook behavior
 
-- On host builds `createPs4VideoDecodeHook()` still returns the existing
-  deterministic diagnostic stub (`ps4-decode-hook-stub`, open error
-  `not configured`, readFrame error `not open`), preserving the d11 tests and
-  `DGPS4_PLATFORM_PS4` capability detail.
-- On PS4 macro builds (`__ORBIS__`, `__PS4__`, or `DG_TARGET_PS4`) it routes
-  through `createPs4VideoDecodeHook(Ps4DecodeBackend::Auto, true)`: FFmpeg
-  software decode when compiled in, otherwise an explicit
-  `ps4-decode-hook-unavailable` hook whose `open()` fails with the selection
-  reason. Hardware decode is not advertised, so `Auto` never selects it.
+- `createPs4VideoDecodeHook()` resolves through the selection policy on every
+  platform: FFmpeg software decode when compiled in and preferred by `Auto`
+  (see `src/video/CMakeLists.txt`, `DG_VIDEO_ENABLE_FFMPEG` default ON when
+  FFmpeg development files are found), otherwise the self-contained OpenH264
+  subset when `DG_VIDEO_ENABLE_OPENH264=ON`. When neither software decoder is
+  compiled in, the default factory returns `nullptr`; `VideoService` reports
+  `video preload failed: PS4 decode hook factory returned null` and
+  `dg_ps4_video_smoke` prints the missing decoder from
+  `queryPs4VideoBackendAvailability()`.
+- The explicit overload `createPs4VideoDecodeHook(requested,
+  allowSoftwareFallback)` returns a non-null error-reporting hook
+  (`ps4-decode-hook-unresolved`) whose `open()` fails with the selection reason
+  when the requested backend cannot be resolved. Hardware decode is not
+  advertised, so `Auto` never selects it.
 - `queryPs4VideoBackendAvailability()` reports `softwareFfmpeg` iff
   `DG_VIDEO_ENABLE_FFMPEG=ON`, `hardwareVideodec2 = false` and `avPlayer = false`
   with the c09 reasons.
@@ -206,7 +211,7 @@ loudly if a requested backend's headers/libraries are missing.
 `ps4_videoout_layout_packing`, `ps4_videoout_basic_and_hold`,
 `ps4_videoout_validation`, `ps4_videoout_open_validation_cleanup`,
 `ps4_videoout_fail_closed`, `ps4_videoout_queue_bound_polling`,
-`ps4_decoder_selection_policy`, `ps4_decode_hook_selection_stub`,
+`ps4_decoder_selection_policy`, `ps4_decode_hook_selection_fallback`,
 `ps4_ffmpeg_hook_config_contract`, `ps4_heap_allocator`,
 `ps4_videoout_openorbis_abi_mirror`, `ps4_videoout_uploader_lifecycle`,
 `ps4_videoout_uploader_fail_closed_options`.

@@ -1,0 +1,4400 @@
+{
+  "schema": "dgps4.fam-recovery-probe.v1",
+  "generator": "tools/gameplay/fam_recovery_probe.py",
+  "inputs": {
+    "exe": {
+      "basename": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "bytes": 151393064,
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "image_base": "0x140000000",
+      "machine": "0x8664",
+      "optional_magic": "0x20b",
+      "sections": {
+        ".text": {
+          "va": "0x140001000",
+          "vsize": 110033836,
+          "raw_size": 110033920
+        },
+        ".rdata": {
+          "va": "0x1468f1000",
+          "vsize": 30649836,
+          "raw_size": 30649856
+        },
+        ".data": {
+          "va": "0x14862c000",
+          "vsize": 5535976,
+          "raw_size": 1881600
+        },
+        ".pdata": {
+          "va": "0x148b74000",
+          "vsize": 5503500,
+          "raw_size": 5504000
+        },
+        ".msvcjmc": {
+          "va": "0x1490b4000",
+          "vsize": 8,
+          "raw_size": 512
+        },
+        "_RDATA": {
+          "va": "0x1490b5000",
+          "vsize": 381968,
+          "raw_size": 382464
+        },
+        ".rsrc": {
+          "va": "0x149113000",
+          "vsize": 575212,
+          "raw_size": 575488
+        },
+        ".reloc": {
+          "va": "0x1491a0000",
+          "vsize": 2347544,
+          "raw_size": 2348032
+        }
+      }
+    },
+    "recovered_json": {
+      "path": "analysis/gameplay/fam_runtime_recovered.json",
+      "bytes": 136997,
+      "sha256": "86e603aac6f08e456c4cb07d07b152d1d7ec55aeabe93b5f65b2ea8eb6760d70"
+    },
+    "model": {
+      "path": "tools/gameplay/fam_runtime_model.py",
+      "bytes": 21087,
+      "sha256": "be985f23071a3879119b6982264244a1595c03b8be3ff11c04a39a1a4cfffaef"
+    },
+    "source_files": {
+      "analysis/gameplay/fam_runtime_manifest.json": {
+        "bytes": 159754,
+        "sha256": "6ee56b2c18e2d5f3edf9428ce651373370785d8013b43f420f96dfa3a2ac673d"
+      },
+      "analysis/gameplay/fam_animations.json": {
+        "bytes": 3088333,
+        "sha256": "08ccdad2772c1af42df1886e4bf0f14226be2003a6ed883b9a8e5c3353ed3e7c"
+      },
+      "analysis/gameplay/extracted/data/fam_skills.json": {
+        "bytes": 26190,
+        "sha256": "7d750338bc6abc163a42675ffbd7c9b2c18f2c4060488a3ee13d99930e188cb6"
+      },
+      "analysis/gameplay/extracted/data/fam_trick_cutin.json": {
+        "bytes": 1553,
+        "sha256": "414a2244833bf89dc05ed33bfcd5c37dea5174b7642fa507adb14daf3db85dc2"
+      },
+      "analysis/gameplay/extracted/data/fam_skill_deck.json": {
+        "bytes": 1196,
+        "sha256": "defc51da415345c4d08204a247230f299af4452983bfec37d7a25e33f317df43"
+      },
+      "analysis/gameplay/extracted/data/main_game_rule.json": {
+        "bytes": 4912,
+        "sha256": "caa7ec3e0222765ec5c56dcf00e5b4e8469c6908a6a65a7bf1e22ebc19c655c7"
+      },
+      "analysis/gameplay/extracted/data/game_levels.json": {
+        "bytes": 31339,
+        "sha256": "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705"
+      },
+      "analysis/gameplay/extracted/data/drinks.json": {
+        "bytes": 8848,
+        "sha256": "78c42ba460970092e323acad9ccd6416222fe85465aa26d0d3f6b61d26562c4e"
+      },
+      "analysis/gameplay/extracted/text/DA_LocalizeTextData_FamRule.json": {
+        "bytes": 40828,
+        "sha256": "3cd3d8ee8277aa3c5345e6c9894bbe69482ce3a0b45ecd159925064be6ef686d"
+      },
+      "analysis/gameplay/event_scripts_decoded.json": {
+        "bytes": 3447156,
+        "sha256": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c"
+      },
+      "analysis/gameplay/classes.json": {
+        "bytes": 1370392,
+        "sha256": "1eaae5b1b572f6af8754ac15df00aec944e850d3719b5c56dd2ac0bb40b21b36"
+      }
+    }
+  },
+  "native": {
+    "functions": {
+      "count": 73,
+      "bytes_total": 22050,
+      "json_count": 73,
+      "missing_from_json": [],
+      "extra_in_json": []
+    },
+    "wrappers": {
+      "count": 33,
+      "json_count": 33,
+      "mode_shim_chains": [
+        "0x144dd5090->0x144dd55f0",
+        "0x144dd50a0->0x144dd55f0"
+      ]
+    },
+    "class_resolution": {
+      "native_class_table_entries": 109,
+      "class_strings": 3,
+      "code_prologues": 5
+    },
+    "difficulty_defaults": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "trigger_vas": {
+      "refs": 49,
+      "unique": 44
+    },
+    "all_vas_mapped": 154
+  },
+  "data": {
+    "data_evidence_keys": [
+      "drinks",
+      "fam_skill_deck",
+      "fam_skills",
+      "fam_trick_cutin",
+      "game_levels",
+      "localization",
+      "main_game_rule"
+    ],
+    "fam_skills": 19,
+    "drinks": 12,
+    "game_levels": 5,
+    "cutins": 9,
+    "localization_entries": 38,
+    "rule_0010": {
+      "bIsEnabled": false,
+      "effects": 0,
+      "missing_loc_keys": [
+        "SYS_01RUL_10_00",
+        "SYS_01RUL_10_01"
+      ],
+      "suggest_switch_fam_skill_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    "legacy_placeholders": [
+      "DA_Drink_0120",
+      "DA_FamSkillItem_0005",
+      "DA_FamSkillItem_0006",
+      "DA_FamSkillItem_0016",
+      "DA_FamSkillItem_0018",
+      "deck_template"
+    ]
+  },
+  "b17": {
+    "manifest_bytes": 159754,
+    "manifest_sha256": "6ee56b2c18e2d5f3edf9428ce651373370785d8013b43f420f96dfa3a2ac673d",
+    "animations_bytes": 3088333,
+    "animations_sha256": "08ccdad2772c1af42df1886e4bf0f14226be2003a6ed883b9a8e5c3353ed3e7c",
+    "animations_validation": "604/604",
+    "gaps": 20,
+    "blocked_like_gaps": 15,
+    "open_blockers": 10,
+    "trick_cutins": 9
+  },
+  "test_vectors": {
+    "groups": 14,
+    "total": 136,
+    "passed": 136,
+    "failed": 0,
+    "per_group": {
+      "eligibility": {
+        "passed": 13,
+        "total": 13
+      },
+      "weight_scaling": {
+        "passed": 10,
+        "total": 10
+      },
+      "combine_categories": {
+        "passed": 23,
+        "total": 23
+      },
+      "compare_op": {
+        "passed": 28,
+        "total": 28
+      },
+      "cutin_evaluate": {
+        "passed": 5,
+        "total": 5
+      },
+      "table_level_evaluate": {
+        "passed": 5,
+        "total": 5
+      },
+      "weighted_pick": {
+        "passed": 7,
+        "total": 7
+      },
+      "gauge": {
+        "passed": 6,
+        "total": 6
+      },
+      "blessing": {
+        "passed": 8,
+        "total": 8
+      },
+      "blessed_alcohol": {
+        "passed": 4,
+        "total": 4
+      },
+      "cost_scaler": {
+        "passed": 9,
+        "total": 9
+      },
+      "change_cost": {
+        "passed": 5,
+        "total": 5
+      },
+      "reroll_cost": {
+        "passed": 6,
+        "total": 6
+      },
+      "selector": {
+        "passed": 7,
+        "total": 7
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "recovered.schema",
+      "ok": true,
+      "expected": "dgps4.fam-runtime-recovered.v1",
+      "actual": "dgps4.fam-runtime-recovered.v1",
+      "detail": null
+    },
+    {
+      "id": "recovered.generator",
+      "ok": true,
+      "expected": "tools/gameplay/fam_recovery_probe.py (source/exe/data/vector verification) + tools/gameplay/fam_runtime_model.py (executable reference model)",
+      "actual": "tools/gameplay/fam_recovery_probe.py (source/exe/data/vector verification) + tools/gameplay/fam_runtime_model.py (executable reference model)",
+      "detail": null
+    },
+    {
+      "id": "recovered.runtime_model_keys",
+      "ok": true,
+      "expected": [
+        "activation",
+        "alcohol_max",
+        "blessing",
+        "costs",
+        "cutin_category_combiner",
+        "cutin_conditions",
+        "eligibility",
+        "femme",
+        "gauge",
+        "lock_random_trick_type",
+        "script_flow",
+        "selector",
+        "weight_scaling",
+        "weighted_picker"
+      ],
+      "actual": [
+        "activation",
+        "alcohol_max",
+        "blessing",
+        "costs",
+        "cutin_category_combiner",
+        "cutin_conditions",
+        "eligibility",
+        "femme",
+        "gauge",
+        "lock_random_trick_type",
+        "script_flow",
+        "selector",
+        "weight_scaling",
+        "weighted_picker"
+      ],
+      "detail": null
+    },
+    {
+      "id": "recovered.runtime_model_nonempty",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "source_files.required",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": null
+    },
+    {
+      "id": "source_files.count",
+      "ok": true,
+      "expected": 11,
+      "actual": 11,
+      "detail": null
+    },
+    {
+      "id": "source.analysis/gameplay/fam_runtime_manifest.json.bytes",
+      "ok": true,
+      "expected": 159754,
+      "actual": 159754,
+      "detail": null
+    },
+    {
+      "id": "source.analysis/gameplay/fam_runtime_manifest.json.sha256",
+      "ok": true,
+      "expected": "6ee56b2c18e2d5f3edf9428ce651373370785d8013b43f420f96dfa3a2ac673d",
+      "actual": "6ee56b2c18e2d5f3edf9428ce651373370785d8013b43f420f96dfa3a2ac673d",
+      "detail": null
+    },
+    {
+      "id": "source.analysis/gameplay/fam_animations.json.bytes",
+      "ok": true,
+      "expected": 3088333,
+      "actual": 3088333,
+      "detail": null
+    },
+    {
+      "id": "source.analysis/gameplay/fam_animations.json.sha256",
+      "ok": true,
+      "expected": "08ccdad2772c1af42df1886e4bf0f14226be2003a6ed883b9a8e5c3353ed3e7c",
+      "actual": "08ccdad2772c1af42df1886e4bf0f14226be2003a6ed883b9a8e5c3353ed3e7c",
+      "detail": null
+    },
+    {
+      "id": "source.analysis/gameplay/extracted/data/fam_skills.json.bytes",
+      "ok": true,
+      "expected": 26190,
+      "actual": 26190,
+      "detail": null
+    },
+    {
+      "id": "source.analysis/gameplay/extracted/data/fam_skills.json.sha256",
+      "ok": true,
+      "expected": "7d750338bc6abc163a42675ffbd7c9b2c18f2c4060488a3ee13d99930e188cb6",
+      "actual": "7d750338bc6abc163a42675ffbd7c9b2c18f2c4060488a3ee13d99930e188cb6",
+      "detail": null
+    },
+    {
+      "id": "source.analysis/gameplay/extracted/data/fam_trick_cutin.json.bytes",
+      "ok": true,
+      "expected": 1553,
+      "actual": 1553,
+      "detail": null
+    },
+    {
+      "id": "source.analysis/gameplay/extracted/data/fam_trick_cutin.json.sha256",
+      "ok": true,
+      "expected": "414a2244833bf89dc05ed33bfcd5c37dea5174b7642fa507adb14daf3db85dc2",
+      "actual": "414a2244833bf89dc05ed33bfcd5c37dea5174b7642fa507adb14daf3db85dc2",
+      "detail": null
+    },
+    {
+      "id": "source.analysis/gameplay/extracted/data/fam_skill_deck.json.bytes",
+      "ok": true,
+      "expected": 1196,
+      "actual": 1196,
+      "detail": null
+    },
+    {
+      "id": "source.analysis/gameplay/extracted/data/fam_skill_deck.json.sha256",
+      "ok": true,
+      "expected": "defc51da415345c4d08204a247230f299af4452983bfec37d7a25e33f317df43",
+      "actual": "defc51da415345c4d08204a247230f299af4452983bfec37d7a25e33f317df43",
+      "detail": null
+    },
+    {
+      "id": "source.analysis/gameplay/extracted/data/main_game_rule.json.bytes",
+      "ok": true,
+      "expected": 4912,
+      "actual": 4912,
+      "detail": null
+    },
+    {
+      "id": "source.analysis/gameplay/extracted/data/main_game_rule.json.sha256",
+      "ok": true,
+      "expected": "caa7ec3e0222765ec5c56dcf00e5b4e8469c6908a6a65a7bf1e22ebc19c655c7",
+      "actual": "caa7ec3e0222765ec5c56dcf00e5b4e8469c6908a6a65a7bf1e22ebc19c655c7",
+      "detail": null
+    },
+    {
+      "id": "source.analysis/gameplay/extracted/data/game_levels.json.bytes",
+      "ok": true,
+      "expected": 31339,
+      "actual": 31339,
+      "detail": null
+    },
+    {
+      "id": "source.analysis/gameplay/extracted/data/game_levels.json.sha256",
+      "ok": true,
+      "expected": "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705",
+      "actual": "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705",
+      "detail": null
+    },
+    {
+      "id": "source.analysis/gameplay/extracted/data/drinks.json.bytes",
+      "ok": true,
+      "expected": 8848,
+      "actual": 8848,
+      "detail": null
+    },
+    {
+      "id": "source.analysis/gameplay/extracted/data/drinks.json.sha256",
+      "ok": true,
+      "expected": "78c42ba460970092e323acad9ccd6416222fe85465aa26d0d3f6b61d26562c4e",
+      "actual": "78c42ba460970092e323acad9ccd6416222fe85465aa26d0d3f6b61d26562c4e",
+      "detail": null
+    },
+    {
+      "id": "source.analysis/gameplay/extracted/text/DA_LocalizeTextData_FamRule.json.bytes",
+      "ok": true,
+      "expected": 40828,
+      "actual": 40828,
+      "detail": null
+    },
+    {
+      "id": "source.analysis/gameplay/extracted/text/DA_LocalizeTextData_FamRule.json.sha256",
+      "ok": true,
+      "expected": "3cd3d8ee8277aa3c5345e6c9894bbe69482ce3a0b45ecd159925064be6ef686d",
+      "actual": "3cd3d8ee8277aa3c5345e6c9894bbe69482ce3a0b45ecd159925064be6ef686d",
+      "detail": null
+    },
+    {
+      "id": "source.analysis/gameplay/event_scripts_decoded.json.bytes",
+      "ok": true,
+      "expected": 3447156,
+      "actual": 3447156,
+      "detail": null
+    },
+    {
+      "id": "source.analysis/gameplay/event_scripts_decoded.json.sha256",
+      "ok": true,
+      "expected": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c",
+      "actual": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c",
+      "detail": null
+    },
+    {
+      "id": "source.analysis/gameplay/classes.json.bytes",
+      "ok": true,
+      "expected": 1370392,
+      "actual": 1370392,
+      "detail": null
+    },
+    {
+      "id": "source.analysis/gameplay/classes.json.sha256",
+      "ok": true,
+      "expected": "1eaae5b1b572f6af8754ac15df00aec944e850d3719b5c56dd2ac0bb40b21b36",
+      "actual": "1eaae5b1b572f6af8754ac15df00aec944e850d3719b5c56dd2ac0bb40b21b36",
+      "detail": null
+    },
+    {
+      "id": "exe.bytes",
+      "ok": true,
+      "expected": 151393064,
+      "actual": 151393064,
+      "detail": null
+    },
+    {
+      "id": "exe.sha256",
+      "ok": true,
+      "expected": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "actual": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "detail": null
+    },
+    {
+      "id": "exe.image_base",
+      "ok": true,
+      "expected": "0x140000000",
+      "actual": "0x140000000",
+      "detail": null
+    },
+    {
+      "id": "exe.source.image_base",
+      "ok": true,
+      "expected": "0x140000000",
+      "actual": "0x140000000",
+      "detail": null
+    },
+    {
+      "id": "exe.source.bytes",
+      "ok": true,
+      "expected": 151393064,
+      "actual": 151393064,
+      "detail": null
+    },
+    {
+      "id": "exe.source.sha256",
+      "ok": true,
+      "expected": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "actual": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "detail": null
+    },
+    {
+      "id": "exe.source.basename",
+      "ok": true,
+      "expected": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "actual": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "detail": null
+    },
+    {
+      "id": "exe.machine",
+      "ok": true,
+      "expected": "0x8664",
+      "actual": "0x8664",
+      "detail": null
+    },
+    {
+      "id": "exe.optional_magic",
+      "ok": true,
+      "expected": "0x20b",
+      "actual": "0x20b",
+      "detail": null
+    },
+    {
+      "id": "exe.section.text_present",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "exe.section.text_va",
+      "ok": true,
+      "expected": "0x140001000",
+      "actual": "0x140001000",
+      "detail": null
+    },
+    {
+      "id": "exe.section.text_vsize",
+      "ok": true,
+      "expected": "0x68efbac",
+      "actual": "0x68efbac",
+      "detail": null
+    },
+    {
+      "id": "exe.section.rdata_va",
+      "ok": true,
+      "expected": "0x1468f1000",
+      "actual": "0x1468f1000",
+      "detail": null
+    },
+    {
+      "id": "exe.section.data_va",
+      "ok": true,
+      "expected": "0x14862c000",
+      "actual": "0x14862c000",
+      "detail": null
+    },
+    {
+      "id": "exe.section.pdata_present",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "native.fn.0x144df1650.sha256",
+      "ok": true,
+      "expected": "4286c3e3ccc8c05dc85499f23d3ca270170eb2c701b5b0bd6d5c17c72d8a9ffb",
+      "actual": "4286c3e3ccc8c05dc85499f23d3ca270170eb2c701b5b0bd6d5c17c72d8a9ffb",
+      "detail": "GetFamRuleGauge len=7"
+    },
+    {
+      "id": "native.fn.0x144df1650.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "GetFamRuleGauge"
+    },
+    {
+      "id": "native.fn.0x144df1660.sha256",
+      "ok": true,
+      "expected": "9aa52cbfe9853d6bb71723d10b5ce8eded03ddea0e5ff60916bb1bc2f89531d6",
+      "actual": "9aa52cbfe9853d6bb71723d10b5ce8eded03ddea0e5ff60916bb1bc2f89531d6",
+      "detail": "GetFamRuleGaugeMax len=45"
+    },
+    {
+      "id": "native.fn.0x144df1660.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "GetFamRuleGaugeMax"
+    },
+    {
+      "id": "native.fn.0x144df2790.sha256",
+      "ok": true,
+      "expected": "eb8be15587feecf8efcd573c539bdebef8104064cbe3fc9f922075690ff873bf",
+      "actual": "eb8be15587feecf8efcd573c539bdebef8104064cbe3fc9f922075690ff873bf",
+      "detail": "IsFamRuleGaugeFull len=63"
+    },
+    {
+      "id": "native.fn.0x144df2790.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "IsFamRuleGaugeFull"
+    },
+    {
+      "id": "native.fn.0x144df71f0.sha256",
+      "ok": true,
+      "expected": "7a473fdebe638c8a79db410cc96b0033319b31580288f6acc2cfac7e4531759c",
+      "actual": "7a473fdebe638c8a79db410cc96b0033319b31580288f6acc2cfac7e4531759c",
+      "detail": "SetFamRuleGauge len=104"
+    },
+    {
+      "id": "native.fn.0x144df71f0.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "SetFamRuleGauge"
+    },
+    {
+      "id": "native.fn.0x144deb110.sha256",
+      "ok": true,
+      "expected": "0cdc620e7949ed716b5c72d2b7d4922bf32ac0321cda74bec2f09b07add5424f",
+      "actual": "0cdc620e7949ed716b5c72d2b7d4922bf32ac0321cda74bec2f09b07add5424f",
+      "detail": "AddFamRuleGauge len=117"
+    },
+    {
+      "id": "native.fn.0x144deb110.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "AddFamRuleGauge"
+    },
+    {
+      "id": "native.fn.0x144df5cd0.sha256",
+      "ok": true,
+      "expected": "b9801a35b852314cdfc2abfaa8a830a5da6dd1cf2eba3aacd9af7c01e31a7928",
+      "actual": "b9801a35b852314cdfc2abfaa8a830a5da6dd1cf2eba3aacd9af7c01e31a7928",
+      "detail": "ResetFamRuleGauge len=199"
+    },
+    {
+      "id": "native.fn.0x144df5cd0.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "ResetFamRuleGauge"
+    },
+    {
+      "id": "native.fn.0x144df2fa0.sha256",
+      "ok": true,
+      "expected": "b9deb5ba46ec5858e57911b4a50f1d1bdf5e65c5be56a0a6bb415b70d48aad8b",
+      "actual": "b9deb5ba46ec5858e57911b4a50f1d1bdf5e65c5be56a0a6bb415b70d48aad8b",
+      "detail": "OnBartenderDrinkedForFamRuleGauge len=267"
+    },
+    {
+      "id": "native.fn.0x144df2fa0.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "OnBartenderDrinkedForFamRuleGauge"
+    },
+    {
+      "id": "native.fn.0x144df0df0.sha256",
+      "ok": true,
+      "expected": "0fc794b9f083c1e243d1eb7d238ab2680596d9bda508e674151bf5c4f6808360",
+      "actual": "0fc794b9f083c1e243d1eb7d238ab2680596d9bda508e674151bf5c4f6808360",
+      "detail": "GetCurrentFamAlcoholMax len=219"
+    },
+    {
+      "id": "native.fn.0x144df0df0.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "GetCurrentFamAlcoholMax"
+    },
+    {
+      "id": "native.fn.0x144df1060.sha256",
+      "ok": true,
+      "expected": "dde32a5ba8f638c586aca5ac76522e68f00fc95c9806270d9b6614c9d2b999fb",
+      "actual": "dde32a5ba8f638c586aca5ac76522e68f00fc95c9806270d9b6614c9d2b999fb",
+      "detail": "GetDrinkBlessingCount len=124"
+    },
+    {
+      "id": "native.fn.0x144df1060.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "GetDrinkBlessingCount"
+    },
+    {
+      "id": "native.fn.0x144df0bb0.sha256",
+      "ok": true,
+      "expected": "a59b155b3a76f74f9115d6e46141a8205897ed216cfbef8a9c33568656fcfd4e",
+      "actual": "a59b155b3a76f74f9115d6e46141a8205897ed216cfbef8a9c33568656fcfd4e",
+      "detail": "GetBlessedAlcohol len=81"
+    },
+    {
+      "id": "native.fn.0x144df0bb0.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "GetBlessedAlcohol"
+    },
+    {
+      "id": "native.fn.0x144dec630.sha256",
+      "ok": true,
+      "expected": "1d2bb38d2723a660cd3ac3ffaf6e9183229a1f9c91c2ef9da8faf6c2d671c094",
+      "actual": "1d2bb38d2723a660cd3ac3ffaf6e9183229a1f9c91c2ef9da8faf6c2d671c094",
+      "detail": "BlessDrinkByDrinkID len=1684"
+    },
+    {
+      "id": "native.fn.0x144dec630.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "BlessDrinkByDrinkID"
+    },
+    {
+      "id": "native.fn.0x144df2f20.sha256",
+      "ok": true,
+      "expected": "ad0527d37bb89d6cf5d8cde479ef4be97b6c90ba09f26b87771696560aa4d9cb",
+      "actual": "ad0527d37bb89d6cf5d8cde479ef4be97b6c90ba09f26b87771696560aa4d9cb",
+      "detail": "OnBartenderDrinkedForBlessing len=126"
+    },
+    {
+      "id": "native.fn.0x144df2f20.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "OnBartenderDrinkedForBlessing"
+    },
+    {
+      "id": "native.fn.0x144df71b0.sha256",
+      "ok": true,
+      "expected": "3075024081f0ecb336423a086c2b4863271be217f5e1b73e56c978de63b964fd",
+      "actual": "3075024081f0ecb336423a086c2b4863271be217f5e1b73e56c978de63b964fd",
+      "detail": "SetFamDrinkBlessing len=59"
+    },
+    {
+      "id": "native.fn.0x144df71b0.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "SetFamDrinkBlessing"
+    },
+    {
+      "id": "native.fn.0x144dedd40.sha256",
+      "ok": true,
+      "expected": "ba48b0b862fb95f43901f5e56ebb6e849f69457d885c1480e777a4f93f934844",
+      "actual": "ba48b0b862fb95f43901f5e56ebb6e849f69457d885c1480e777a4f93f934844",
+      "detail": "ClearFamDrinkBlessing len=61"
+    },
+    {
+      "id": "native.fn.0x144dedd40.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "ClearFamDrinkBlessing"
+    },
+    {
+      "id": "native.fn.0x141505fd0.sha256",
+      "ok": true,
+      "expected": "0c8b53923cca9f9c489fba44dfca21064f089507fe193216771d09b3ba0067ce",
+      "actual": "0c8b53923cca9f9c489fba44dfca21064f089507fe193216771d09b3ba0067ce",
+      "detail": "SharedFlagGet len=82"
+    },
+    {
+      "id": "native.fn.0x141505fd0.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "SharedFlagGet"
+    },
+    {
+      "id": "native.fn.0x144dcda50.sha256",
+      "ok": true,
+      "expected": "3343d32c934321fa79cdb34c0970e172cdad3ac69a9af00bb56f3c4f76010f48",
+      "actual": "3343d32c934321fa79cdb34c0970e172cdad3ac69a9af00bb56f3c4f76010f48",
+      "detail": "IsFamSkillItemEligibleOuter len=107"
+    },
+    {
+      "id": "native.fn.0x144dcda50.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "IsFamSkillItemEligibleOuter"
+    },
+    {
+      "id": "native.fn.0x144dce0f0.sha256",
+      "ok": true,
+      "expected": "3d7657d893a174fb150162eef07733f8fd811bc1b43360b7d218545974145d44",
+      "actual": "3d7657d893a174fb150162eef07733f8fd811bc1b43360b7d218545974145d44",
+      "detail": "IsFamSkillItemEligibleInner len=591"
+    },
+    {
+      "id": "native.fn.0x144dce0f0.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "IsFamSkillItemEligibleInner"
+    },
+    {
+      "id": "native.fn.0x144ded240.sha256",
+      "ok": true,
+      "expected": "57f5a89c5d0ff80e7afb2c6148cdb0599bda44b5f762c06f903360a7337503d5",
+      "actual": "57f5a89c5d0ff80e7afb2c6148cdb0599bda44b5f762c06f903360a7337503d5",
+      "detail": "WeightScaling len=107"
+    },
+    {
+      "id": "native.fn.0x144ded240.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "WeightScaling"
+    },
+    {
+      "id": "native.fn.0x144df6270.sha256",
+      "ok": true,
+      "expected": "4c7caee499d2110e09ef396626c4a53c99dfe6a44f1656d8e720cf5db1b5e008",
+      "actual": "4c7caee499d2110e09ef396626c4a53c99dfe6a44f1656d8e720cf5db1b5e008",
+      "detail": "SelectRandomFamSkillItemImpl len=1495"
+    },
+    {
+      "id": "native.fn.0x144df6270.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "SelectRandomFamSkillItemImpl"
+    },
+    {
+      "id": "native.fn.0x144df35a0.sha256",
+      "ok": true,
+      "expected": "860027eb55b6f41f9e303e19fd03ee6ee2f7fdc6be28a9843f1cbeaa933e72ca",
+      "actual": "860027eb55b6f41f9e303e19fd03ee6ee2f7fdc6be28a9843f1cbeaa933e72ca",
+      "detail": "SelectFamSkillCombo len=1756"
+    },
+    {
+      "id": "native.fn.0x144df35a0.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "SelectFamSkillCombo"
+    },
+    {
+      "id": "native.fn.0x144df3e30.sha256",
+      "ok": true,
+      "expected": "29ca1cd9cf8dd6c3f68d77c600581ab3b37e8a259a47b67056e8342946dec446",
+      "actual": "29ca1cd9cf8dd6c3f68d77c600581ab3b37e8a259a47b67056e8342946dec446",
+      "detail": "WeightedPick len=627"
+    },
+    {
+      "id": "native.fn.0x144df3e30.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "WeightedPick"
+    },
+    {
+      "id": "native.fn.0x144df6c00.sha256",
+      "ok": true,
+      "expected": "97867105486ac2630562dcbb9103d7722cba2e444d249c96fa1d36fb602eb385",
+      "actual": "97867105486ac2630562dcbb9103d7722cba2e444d249c96fa1d36fb602eb385",
+      "detail": "SelectRandomFamSkillItem len=313"
+    },
+    {
+      "id": "native.fn.0x144df6c00.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "SelectRandomFamSkillItem"
+    },
+    {
+      "id": "native.fn.0x144df0ed0.sha256",
+      "ok": true,
+      "expected": "84dce747fef06430bf83952b2a9e79f6ccaedd975034776a7d6beebb91fab259",
+      "actual": "84dce747fef06430bf83952b2a9e79f6ccaedd975034776a7d6beebb91fab259",
+      "detail": "GetCurrentFamSkills len=147"
+    },
+    {
+      "id": "native.fn.0x144df0ed0.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "GetCurrentFamSkills"
+    },
+    {
+      "id": "native.fn.0x144deb9c0.sha256",
+      "ok": true,
+      "expected": "9a2f8003ff4a7ff0a816ed8038b3cd8ad1a4507b9e965de6cdc23a02581274e6",
+      "actual": "9a2f8003ff4a7ff0a816ed8038b3cd8ad1a4507b9e965de6cdc23a02581274e6",
+      "detail": "ApplyFamSkill len=34"
+    },
+    {
+      "id": "native.fn.0x144deb9c0.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "ApplyFamSkill"
+    },
+    {
+      "id": "native.fn.0x144deb9f0.sha256",
+      "ok": true,
+      "expected": "63bb65a380822d62cf6a1d1eb6a6e6a3b4895853b9386af7e1bc8e16efb50578",
+      "actual": "63bb65a380822d62cf6a1d1eb6a6e6a3b4895853b9386af7e1bc8e16efb50578",
+      "detail": "ApplyFamSkillCombo len=401"
+    },
+    {
+      "id": "native.fn.0x144deb9f0.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "ApplyFamSkillCombo"
+    },
+    {
+      "id": "native.fn.0x144dcef70.sha256",
+      "ok": true,
+      "expected": "a72ea4455cec0b9b6694c3af67c41776aaaf28ab36ad07bcb9d707c64a5ef4a3",
+      "actual": "a72ea4455cec0b9b6694c3af67c41776aaaf28ab36ad07bcb9d707c64a5ef4a3",
+      "detail": "ActivateFamSkillItem len=69"
+    },
+    {
+      "id": "native.fn.0x144dcef70.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "ActivateFamSkillItem"
+    },
+    {
+      "id": "native.fn.0x144dce5f0.sha256",
+      "ok": true,
+      "expected": "3165c7461f02cc82e93584dd78fade55bdaf30392b5c55446ac5cad53521fe3e",
+      "actual": "3165c7461f02cc82e93584dd78fade55bdaf30392b5c55446ac5cad53521fe3e",
+      "detail": "CalculateFamSkillRank len=618"
+    },
+    {
+      "id": "native.fn.0x144dce5f0.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "CalculateFamSkillRank"
+    },
+    {
+      "id": "native.fn.0x144dcefc0.sha256",
+      "ok": true,
+      "expected": "65758ec77fb40e12e537f459bc270ee041be44821e65e5d993452e36ab66b3a4",
+      "actual": "65758ec77fb40e12e537f459bc270ee041be44821e65e5d993452e36ab66b3a4",
+      "detail": "ApplyFamSkillRankEffects len=2600"
+    },
+    {
+      "id": "native.fn.0x144dcefc0.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "ApplyFamSkillRankEffects"
+    },
+    {
+      "id": "native.fn.0x144dce340.sha256",
+      "ok": true,
+      "expected": "fc59e45466ecec45c7784f74d9d89cca8caf9a987aab797cfa4fc9d8f28d5640",
+      "actual": "fc59e45466ecec45c7784f74d9d89cca8caf9a987aab797cfa4fc9d8f28d5640",
+      "detail": "ComputeCutInCategory len=271"
+    },
+    {
+      "id": "native.fn.0x144dce340.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "ComputeCutInCategory"
+    },
+    {
+      "id": "native.fn.0x144d91720.sha256",
+      "ok": true,
+      "expected": "cfa7d642bf6b4dc59e4677786495a0a6111bbeb95b41078321a03c3afa5b0a1b",
+      "actual": "cfa7d642bf6b4dc59e4677786495a0a6111bbeb95b41078321a03c3afa5b0a1b",
+      "detail": "FamTableLevelEvaluate len=212"
+    },
+    {
+      "id": "native.fn.0x144d91720.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "FamTableLevelEvaluate"
+    },
+    {
+      "id": "native.fn.0x144d91840.sha256",
+      "ok": true,
+      "expected": "729d658a2df2ce024aa0ba1237f56079d9155606780b6a93735db20501c9772b",
+      "actual": "729d658a2df2ce024aa0ba1237f56079d9155606780b6a93735db20501c9772b",
+      "detail": "FamTrickCutInEvaluate len=124"
+    },
+    {
+      "id": "native.fn.0x144d91840.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "FamTrickCutInEvaluate"
+    },
+    {
+      "id": "native.fn.0x144d61630.sha256",
+      "ok": true,
+      "expected": "00d60e1e640389f99d4fefb6283bcd770d44db52d56e10d5096e5edfffcaa0d2",
+      "actual": "00d60e1e640389f99d4fefb6283bcd770d44db52d56e10d5096e5edfffcaa0d2",
+      "detail": "CompareOp64 len=76"
+    },
+    {
+      "id": "native.fn.0x144d61630.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "CompareOp64"
+    },
+    {
+      "id": "native.fn.0x14448d300.sha256",
+      "ok": true,
+      "expected": "d3caaa2247df039def4b50aaf9d06cf6d7f676a2d7ddfc44fd9813e4fe35e665",
+      "actual": "d3caaa2247df039def4b50aaf9d06cf6d7f676a2d7ddfc44fd9813e4fe35e665",
+      "detail": "CompareOp32 len=100"
+    },
+    {
+      "id": "native.fn.0x14448d300.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "CompareOp32"
+    },
+    {
+      "id": "native.fn.0x144df1400.sha256",
+      "ok": true,
+      "expected": "9b5d62f6cbfb989bf353c58940127cee772263691ef3718466ef6a6599339687",
+      "actual": "9b5d62f6cbfb989bf353c58940127cee772263691ef3718466ef6a6599339687",
+      "detail": "GetFamRuleChangeCost len=578"
+    },
+    {
+      "id": "native.fn.0x144df1400.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "GetFamRuleChangeCost"
+    },
+    {
+      "id": "native.fn.0x144df3310.sha256",
+      "ok": true,
+      "expected": "556c636fa3c8be74ae57b9faecfed3233a7fc387433df4876a8baa8a3f396d3a",
+      "actual": "556c636fa3c8be74ae57b9faecfed3233a7fc387433df4876a8baa8a3f396d3a",
+      "detail": "PayFamRuleChangeCost len=372"
+    },
+    {
+      "id": "native.fn.0x144df3310.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "PayFamRuleChangeCost"
+    },
+    {
+      "id": "native.fn.0x144df0840.sha256",
+      "ok": true,
+      "expected": "be298a015e75420c64fd62d6605099c37890f3ea46598028fe053d3896907987",
+      "actual": "be298a015e75420c64fd62d6605099c37890f3ea46598028fe053d3896907987",
+      "detail": "GetSingleChangeCost len=251"
+    },
+    {
+      "id": "native.fn.0x144df0840.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "GetSingleChangeCost"
+    },
+    {
+      "id": "native.fn.0x144df0940.sha256",
+      "ok": true,
+      "expected": "8b5c0912a1c63c9ed5e197f22e6b4151ed67d2fc560cf0e961cc9456dcd7324b",
+      "actual": "8b5c0912a1c63c9ed5e197f22e6b4151ed67d2fc560cf0e961cc9456dcd7324b",
+      "detail": "GetComboChangeCost len=412"
+    },
+    {
+      "id": "native.fn.0x144df0940.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "GetComboChangeCost"
+    },
+    {
+      "id": "native.fn.0x144decd20.sha256",
+      "ok": true,
+      "expected": "bed11e5281e0d05db06994ae29d670d5f64c950e9599363577071b8718126636",
+      "actual": "bed11e5281e0d05db06994ae29d670d5f64c950e9599363577071b8718126636",
+      "detail": "CostScaler len=177"
+    },
+    {
+      "id": "native.fn.0x144decd20.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "CostScaler"
+    },
+    {
+      "id": "native.fn.0x144df0c30.sha256",
+      "ok": true,
+      "expected": "fa6dda156d306c360b5c5b04379c98ce466903913d411e071be4947a041ec940",
+      "actual": "fa6dda156d306c360b5c5b04379c98ce466903913d411e071be4947a041ec940",
+      "detail": "GetRerollCost len=244"
+    },
+    {
+      "id": "native.fn.0x144df0c30.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "GetRerollCost"
+    },
+    {
+      "id": "native.fn.0x144e2da80.sha256",
+      "ok": true,
+      "expected": "f394c29ad132d825ea17edbbc14857616d0d61b9680faf814bced369615bc973",
+      "actual": "f394c29ad132d825ea17edbbc14857616d0d61b9680faf814bced369615bc973",
+      "detail": "GetFreeRerollBonus len=13"
+    },
+    {
+      "id": "native.fn.0x144e2da80.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "GetFreeRerollBonus"
+    },
+    {
+      "id": "native.fn.0x144df16c0.sha256",
+      "ok": true,
+      "expected": "45719ad2545d53a99a33b6e76a9378d05d1711fd48c9073e3d4736f7ea573b24",
+      "actual": "45719ad2545d53a99a33b6e76a9378d05d1711fd48c9073e3d4736f7ea573b24",
+      "detail": "GetFreeChangeCountPerTurn len=39"
+    },
+    {
+      "id": "native.fn.0x144df16c0.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "GetFreeChangeCountPerTurn"
+    },
+    {
+      "id": "native.fn.0x144df1b70.sha256",
+      "ok": true,
+      "expected": "9d2e4e0e99862b71a523dd98189e1143c01979f1525626c9da99c56fa61e7074",
+      "actual": "9d2e4e0e99862b71a523dd98189e1143c01979f1525626c9da99c56fa61e7074",
+      "detail": "GetTrickUseCoinCost len=86"
+    },
+    {
+      "id": "native.fn.0x144df1b70.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "GetTrickUseCoinCost"
+    },
+    {
+      "id": "native.fn.0x144df1ac0.sha256",
+      "ok": true,
+      "expected": "70a9cf8bd45b6584b8ab7caa3a274f009a2c3a4151d9f7192451e4edd3817dbc",
+      "actual": "70a9cf8bd45b6584b8ab7caa3a274f009a2c3a4151d9f7192451e4edd3817dbc",
+      "detail": "GetSuggestedFamSkillPartner len=8"
+    },
+    {
+      "id": "native.fn.0x144df1ac0.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "GetSuggestedFamSkillPartner"
+    },
+    {
+      "id": "native.fn.0x144df1ad0.sha256",
+      "ok": true,
+      "expected": "e84d43f69677c5a9cc5a7f6566e6f35e7106980d41f97fe562473755d853560c",
+      "actual": "e84d43f69677c5a9cc5a7f6566e6f35e7106980d41f97fe562473755d853560c",
+      "detail": "GetCurrentOrSuggestedSkills len=159"
+    },
+    {
+      "id": "native.fn.0x144df1ad0.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "GetCurrentOrSuggestedSkills"
+    },
+    {
+      "id": "native.fn.0x144df17e0.sha256",
+      "ok": true,
+      "expected": "734799fd8031db1aa3f038bbd9660de8bc73356597037662db1db1020ff0296f",
+      "actual": "734799fd8031db1aa3f038bbd9660de8bc73356597037662db1db1020ff0296f",
+      "detail": "GetSubsystemCtx len=174"
+    },
+    {
+      "id": "native.fn.0x144df17e0.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "GetSubsystemCtx"
+    },
+    {
+      "id": "native.fn.0x144df1a10.sha256",
+      "ok": true,
+      "expected": "e8c2fcd9a7902bfe69f6ce023fdc6b4ee3656177b908c81d84400f3eba308b41",
+      "actual": "e8c2fcd9a7902bfe69f6ce023fdc6b4ee3656177b908c81d84400f3eba308b41",
+      "detail": "GetPlayerProgressFromObject len=174"
+    },
+    {
+      "id": "native.fn.0x144df1a10.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "GetPlayerProgressFromObject"
+    },
+    {
+      "id": "native.fn.0x144de6ab0.sha256",
+      "ok": true,
+      "expected": "3c45e71f058e660b12fbab1c0223b5f4b0688d13d3c1db2cf93a1ae2a701f857",
+      "actual": "3c45e71f058e660b12fbab1c0223b5f4b0688d13d3c1db2cf93a1ae2a701f857",
+      "detail": "GetRoundCostBase len=67"
+    },
+    {
+      "id": "native.fn.0x144de6ab0.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "GetRoundCostBase"
+    },
+    {
+      "id": "native.fn.0x144de6b00.sha256",
+      "ok": true,
+      "expected": "6bef5a41fd3a4cbd8c887c45a7df6913202e0755a0639d245ee9243b82795215",
+      "actual": "6bef5a41fd3a4cbd8c887c45a7df6913202e0755a0639d245ee9243b82795215",
+      "detail": "GetRoundData len=55"
+    },
+    {
+      "id": "native.fn.0x144de6b00.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "GetRoundData"
+    },
+    {
+      "id": "native.fn.0x144e0a880.sha256",
+      "ok": true,
+      "expected": "a4a4f023dba0bbb7d3bc24dcb4ecf809742a02e56d3dcc668df67d5413d53836",
+      "actual": "a4a4f023dba0bbb7d3bc24dcb4ecf809742a02e56d3dcc668df67d5413d53836",
+      "detail": "GetCurrentGameLevel len=11"
+    },
+    {
+      "id": "native.fn.0x144e0a880.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "GetCurrentGameLevel"
+    },
+    {
+      "id": "native.fn.0x144e0add0.sha256",
+      "ok": true,
+      "expected": "211df909bf558e4697bf6b793141be36d67495be720aa75f4c23e7af91a93fc8",
+      "actual": "211df909bf558e4697bf6b793141be36d67495be720aa75f4c23e7af91a93fc8",
+      "detail": "GetCurrentFamTableLevel len=230"
+    },
+    {
+      "id": "native.fn.0x144e0add0.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "GetCurrentFamTableLevel"
+    },
+    {
+      "id": "native.fn.0x144e0b900.sha256",
+      "ok": true,
+      "expected": "ce40ba7f413fa4860cf6af0da9d6fbb952a0e956232ab1936aa292a6576263aa",
+      "actual": "ce40ba7f413fa4860cf6af0da9d6fbb952a0e956232ab1936aa292a6576263aa",
+      "detail": "ResolveCurrentFamTableLevel len=169"
+    },
+    {
+      "id": "native.fn.0x144e0b900.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "ResolveCurrentFamTableLevel"
+    },
+    {
+      "id": "native.fn.0x144e0aec0.sha256",
+      "ok": true,
+      "expected": "3231489b3237979f0d98a74e2f5f387bc7a57a21a79be8d7178f28e9ddbed384",
+      "actual": "3231489b3237979f0d98a74e2f5f387bc7a57a21a79be8d7178f28e9ddbed384",
+      "detail": "ResolveGameLevelByIndex len=187"
+    },
+    {
+      "id": "native.fn.0x144e0aec0.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "ResolveGameLevelByIndex"
+    },
+    {
+      "id": "native.fn.0x144de61c0.sha256",
+      "ok": true,
+      "expected": "c57886c03683553d7cc8af9ff03fe693879fb625db9e67c7c74cf4d514785af5",
+      "actual": "c57886c03683553d7cc8af9ff03fe693879fb625db9e67c7c74cf4d514785af5",
+      "detail": "GetDefaultDifficultyModifiers len=98"
+    },
+    {
+      "id": "native.fn.0x144de61c0.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "GetDefaultDifficultyModifiers"
+    },
+    {
+      "id": "native.fn.0x144e0ab30.sha256",
+      "ok": true,
+      "expected": "909afb2999b34de370c949181048aaf6771b894fbed5a01efdacda78465fddd5",
+      "actual": "909afb2999b34de370c949181048aaf6771b894fbed5a01efdacda78465fddd5",
+      "detail": "GetActiveDifficultyModifiers len=116"
+    },
+    {
+      "id": "native.fn.0x144e0ab30.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "GetActiveDifficultyModifiers"
+    },
+    {
+      "id": "native.fn.0x144de6360.sha256",
+      "ok": true,
+      "expected": "e76aca17150664c9072e2908f297ca30e5eb04aee5ca8e8a4ec14b212c1c6304",
+      "actual": "e76aca17150664c9072e2908f297ca30e5eb04aee5ca8e8a4ec14b212c1c6304",
+      "detail": "IsFamSkillIgnoringAlcoholCondition len=211"
+    },
+    {
+      "id": "native.fn.0x144de6360.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "IsFamSkillIgnoringAlcoholCondition"
+    },
+    {
+      "id": "native.fn.0x144de6270.sha256",
+      "ok": true,
+      "expected": "94f25b62160c9ea85fc26061477d3805f53613461ac2dd3187a37d63fe6a7232",
+      "actual": "94f25b62160c9ea85fc26061477d3805f53613461ac2dd3187a37d63fe6a7232",
+      "detail": "GetItemWeightMultiplier len=227"
+    },
+    {
+      "id": "native.fn.0x144de6270.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "GetItemWeightMultiplier"
+    },
+    {
+      "id": "native.fn.0x144de6230.sha256",
+      "ok": true,
+      "expected": "970603646a0ec779d72a5e151638c2930115e649befd96fb17c4044c9a6ce16b",
+      "actual": "970603646a0ec779d72a5e151638c2930115e649befd96fb17c4044c9a6ce16b",
+      "detail": "GetComboWeightMultiplier len=63"
+    },
+    {
+      "id": "native.fn.0x144de6230.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "GetComboWeightMultiplier"
+    },
+    {
+      "id": "native.fn.0x144df2960.sha256",
+      "ok": true,
+      "expected": "8c91d3721d6d381ea5a1d18a2ff705922eda6aa4d7ab89eab9d33a5a8a106c60",
+      "actual": "8c91d3721d6d381ea5a1d18a2ff705922eda6aa4d7ab89eab9d33a5a8a106c60",
+      "detail": "ResolveFamSkillItemSoftPtr len=123"
+    },
+    {
+      "id": "native.fn.0x144df2960.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "ResolveFamSkillItemSoftPtr"
+    },
+    {
+      "id": "native.fn.0x144ded3f0.sha256",
+      "ok": true,
+      "expected": "c7f67e6885fcb5672944fa1b294bc3fcd1f3656a42df23e1e9c49bda5e4be0cb",
+      "actual": "c7f67e6885fcb5672944fa1b294bc3fcd1f3656a42df23e1e9c49bda5e4be0cb",
+      "detail": "RandomPairCompatibilityPredicate len=649"
+    },
+    {
+      "id": "native.fn.0x144ded3f0.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "RandomPairCompatibilityPredicate"
+    },
+    {
+      "id": "native.fn.0x144dd55f0.sha256",
+      "ok": true,
+      "expected": "aa4ab7ab2e43b0e30d92a5de88d958981e75312ff550f44bbf3c02ec9bd639e2",
+      "actual": "aa4ab7ab2e43b0e30d92a5de88d958981e75312ff550f44bbf3c02ec9bd639e2",
+      "detail": "ApplyPlayerMaxDownUnlessStronger len=527"
+    },
+    {
+      "id": "native.fn.0x144dd55f0.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "ApplyPlayerMaxDownUnlessStronger"
+    },
+    {
+      "id": "native.fn.0x144deb260.sha256",
+      "ok": true,
+      "expected": "382c6cf6870563cb7392739a96d25d50becea0f9290eea17ce262366a78e5d5a",
+      "actual": "382c6cf6870563cb7392739a96d25d50becea0f9290eea17ce262366a78e5d5a",
+      "detail": "FemmeAccumulatorApply len=145"
+    },
+    {
+      "id": "native.fn.0x144deb260.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "FemmeAccumulatorApply"
+    },
+    {
+      "id": "native.fn.0x144dd2a20.sha256",
+      "ok": true,
+      "expected": "395632c1fdcdde6265b96e96afea07d0a32ef3de9ecce7367d624cf1c6ff2f41",
+      "actual": "395632c1fdcdde6265b96e96afea07d0a32ef3de9ecce7367d624cf1c6ff2f41",
+      "detail": "LockRandomTrickType len=1063"
+    },
+    {
+      "id": "native.fn.0x144dd2a20.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "LockRandomTrickType"
+    },
+    {
+      "id": "native.fn.0x144d235b0.sha256",
+      "ok": true,
+      "expected": "f1e8e5c04fe9abf8d471ec6628682632339a627a87c93bf346717ce5c04f845b",
+      "actual": "f1e8e5c04fe9abf8d471ec6628682632339a627a87c93bf346717ce5c04f845b",
+      "detail": "BuildEligibilityArgsAndCheck len=182"
+    },
+    {
+      "id": "native.fn.0x144d235b0.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "BuildEligibilityArgsAndCheck"
+    },
+    {
+      "id": "native.fn.0x144d6c2b0.sha256",
+      "ok": true,
+      "expected": "ca460946110084e9e1f17f1de4bfa465c4fc84e9072bd08755d01b68093d8389",
+      "actual": "ca460946110084e9e1f17f1de4bfa465c4fc84e9072bd08755d01b68093d8389",
+      "detail": "PlayFamTrickCutIn::Execute len=601"
+    },
+    {
+      "id": "native.fn.0x144d6c2b0.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "PlayFamTrickCutIn::Execute"
+    },
+    {
+      "id": "native.fn.0x144d6c8e0.sha256",
+      "ok": true,
+      "expected": "4aa9401a174696983391ab5c93b82cb11a9b7376a69859ba479d455d66d42c6f",
+      "actual": "4aa9401a174696983391ab5c93b82cb11a9b7376a69859ba479d455d66d42c6f",
+      "detail": "PreloadFamTrickCutIn::Execute len=385"
+    },
+    {
+      "id": "native.fn.0x144d6c8e0.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "PreloadFamTrickCutIn::Execute"
+    },
+    {
+      "id": "native.fn.0x144d6bde0.sha256",
+      "ok": true,
+      "expected": "95f2a41f10858cb01442fe3f91112fb3d977480273607eef8440a8873b26c36a",
+      "actual": "95f2a41f10858cb01442fe3f91112fb3d977480273607eef8440a8873b26c36a",
+      "detail": "PlayFamFlipbook::Execute len=148"
+    },
+    {
+      "id": "native.fn.0x144d6bde0.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "PlayFamFlipbook::Execute"
+    },
+    {
+      "id": "native.fn.0x144d6c540.sha256",
+      "ok": true,
+      "expected": "8848b159b7964991e204cc2c279e269e60b4a20aa7c6a289a47bfb8c5c89d9a4",
+      "actual": "8848b159b7964991e204cc2c279e269e60b4a20aa7c6a289a47bfb8c5c89d9a4",
+      "detail": "PlaySearchFamAnim::Execute len=52"
+    },
+    {
+      "id": "native.fn.0x144d6c540.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "PlaySearchFamAnim::Execute"
+    },
+    {
+      "id": "native.fn.0x144d6a3b0.sha256",
+      "ok": true,
+      "expected": "d4b3ad3258c1e42d428dbc20a5842d777b31758ec0f76dcc828de7f2092f6cf2",
+      "actual": "d4b3ad3258c1e42d428dbc20a5842d777b31758ec0f76dcc828de7f2092f6cf2",
+      "detail": "PlayFamAnim::Execute len=539"
+    },
+    {
+      "id": "native.fn.0x144d6a3b0.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "PlayFamAnim::Execute"
+    },
+    {
+      "id": "native.fn.0x144d6c720.sha256",
+      "ok": true,
+      "expected": "a94cd430a7286cfb74d1baf234e31f5dbcdfca688b8fd5a6a416595a8c473fcb",
+      "actual": "a94cd430a7286cfb74d1baf234e31f5dbcdfca688b8fd5a6a416595a8c473fcb",
+      "detail": "PreloadFamAnim::Execute len=258"
+    },
+    {
+      "id": "native.fn.0x144d6c720.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "PreloadFamAnim::Execute"
+    },
+    {
+      "id": "native.fn.0x144d6a5d0.sha256",
+      "ok": true,
+      "expected": "adb909d27eb1a9f0b0ecf06ed13dd1e5ca3462497af57ee4917e406bf4683aad",
+      "actual": "adb909d27eb1a9f0b0ecf06ed13dd1e5ca3462497af57ee4917e406bf4683aad",
+      "detail": "PlayFamAnimNoVoice::Handle len=49"
+    },
+    {
+      "id": "native.fn.0x144d6a5d0.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "PlayFamAnimNoVoice::Handle"
+    },
+    {
+      "id": "native.fn.0x144d6b0a0.sha256",
+      "ok": true,
+      "expected": "d55773d8de36b4db475df7a5b49126987daa5080105b3783d06f67f13bc840a0",
+      "actual": "d55773d8de36b4db475df7a5b49126987daa5080105b3783d06f67f13bc840a0",
+      "detail": "PlayFamAnimKeepCamera::Handle len=78"
+    },
+    {
+      "id": "native.fn.0x144d6b0a0.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "PlayFamAnimKeepCamera::Handle"
+    },
+    {
+      "id": "native.fn.0x144d6a610.sha256",
+      "ok": true,
+      "expected": "a01cbab39555e4deb6bfb44394a723fc5aca9c005ce4215027db54e69b09be7a",
+      "actual": "a01cbab39555e4deb6bfb44394a723fc5aca9c005ce4215027db54e69b09be7a",
+      "detail": "PlayFamAnimNoVoice?::Handle2 len=195"
+    },
+    {
+      "id": "native.fn.0x144d6a610.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "PlayFamAnimNoVoice?::Handle2"
+    },
+    {
+      "id": "native.fn.0x144d6c830.sha256",
+      "ok": true,
+      "expected": "25c00a239d483df75fc4f5102256eb81b62382ca670d436c9f552875aad018ee",
+      "actual": "25c00a239d483df75fc4f5102256eb81b62382ca670d436c9f552875aad018ee",
+      "detail": "PlayFamAnim?::Handle3 len=49"
+    },
+    {
+      "id": "native.fn.0x144d6c830.targets",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "PlayFamAnim?::Handle3"
+    },
+    {
+      "id": "native.functions.count",
+      "ok": true,
+      "expected": 73,
+      "actual": 73,
+      "detail": null
+    },
+    {
+      "id": "native.functions.json_count",
+      "ok": true,
+      "expected": 73,
+      "actual": 73,
+      "detail": null
+    },
+    {
+      "id": "native.functions.bytes_total",
+      "ok": true,
+      "expected": 22050,
+      "actual": 22050,
+      "detail": null
+    },
+    {
+      "id": "native.functions.missing_from_json",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": null
+    },
+    {
+      "id": "native.functions.extra_in_json",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": null
+    },
+    {
+      "id": "native.functions.name_mismatches",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": null
+    },
+    {
+      "id": "native.functions.all_in_text",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": null
+    },
+    {
+      "id": "native.functions.json_keys",
+      "ok": true,
+      "expected": [
+        "args",
+        "confidence",
+        "name",
+        "returns",
+        "semantics",
+        "va"
+      ],
+      "actual": [
+        "args",
+        "confidence",
+        "name",
+        "returns",
+        "semantics",
+        "va"
+      ],
+      "detail": null
+    },
+    {
+      "id": "native.functions.confidence",
+      "ok": true,
+      "expected": [
+        "confirmed_by_disassembly"
+      ],
+      "actual": [
+        "confirmed_by_disassembly"
+      ],
+      "detail": null
+    },
+    {
+      "id": "native.functions.nonempty_fields",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": null
+    },
+    {
+      "id": "native.wrapper.0x144d1b7f0.sha256",
+      "ok": true,
+      "expected": "70a6a557323de454e98e4b91e574ed983198f9c9be02cd1a00f96fd7213d0f8d",
+      "actual": "70a6a557323de454e98e4b91e574ed983198f9c9be02cd1a00f96fd7213d0f8d",
+      "detail": "AddFamRuleGauge len=131 -> 0x144deb110"
+    },
+    {
+      "id": "native.wrapper.0x144d1b7f0.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "AddFamRuleGauge -> 0x144deb110"
+    },
+    {
+      "id": "native.wrapper.0x144d279a0.sha256",
+      "ok": true,
+      "expected": "bee23ae3fa2b56400c01545e40c7ca2208e05d02ad22ecc7682c11e29fbb0b4c",
+      "actual": "bee23ae3fa2b56400c01545e40c7ca2208e05d02ad22ecc7682c11e29fbb0b4c",
+      "detail": "SelectRandomFamSkillItem len=44 -> 0x144df6c00"
+    },
+    {
+      "id": "native.wrapper.0x144d279a0.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "SelectRandomFamSkillItem -> 0x144df6c00"
+    },
+    {
+      "id": "native.wrapper.0x144d1f740.sha256",
+      "ok": true,
+      "expected": "9997581c81dd5c348045614cff8b9e5fba68f5e80ccabceecec976209b8a99b8",
+      "actual": "9997581c81dd5c348045614cff8b9e5fba68f5e80ccabceecec976209b8a99b8",
+      "detail": "GetFamRuleChangeCost len=43 -> 0x144df1400"
+    },
+    {
+      "id": "native.wrapper.0x144d1f740.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "GetFamRuleChangeCost -> 0x144df1400"
+    },
+    {
+      "id": "native.wrapper.0x144d26100.sha256",
+      "ok": true,
+      "expected": "918b16d0c8ec83c948712a7241ff2fb00bc747873bea1038ec913909f15aa4ab",
+      "actual": "918b16d0c8ec83c948712a7241ff2fb00bc747873bea1038ec913909f15aa4ab",
+      "detail": "PayFamRuleChangeCost len=43 -> 0x144df3310"
+    },
+    {
+      "id": "native.wrapper.0x144d26100.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "PayFamRuleChangeCost -> 0x144df3310"
+    },
+    {
+      "id": "native.wrapper.0x144d1f770.sha256",
+      "ok": true,
+      "expected": "62f92fc1505fabc821280de2dd9e65ebbd097495c03a5d558f7b861dbdbe1419",
+      "actual": "62f92fc1505fabc821280de2dd9e65ebbd097495c03a5d558f7b861dbdbe1419",
+      "detail": "GetFamRuleGauge len=43 -> 0x144df1650"
+    },
+    {
+      "id": "native.wrapper.0x144d1f770.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "GetFamRuleGauge -> 0x144df1650"
+    },
+    {
+      "id": "native.wrapper.0x144d1f7a0.sha256",
+      "ok": true,
+      "expected": "84ff9615feed8ab513914fa99b69d82315ad8f0e15e32773c6af63b984b77a53",
+      "actual": "84ff9615feed8ab513914fa99b69d82315ad8f0e15e32773c6af63b984b77a53",
+      "detail": "GetFamRuleGaugeMax len=43 -> 0x144df1660"
+    },
+    {
+      "id": "native.wrapper.0x144d1f7a0.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "GetFamRuleGaugeMax -> 0x144df1660"
+    },
+    {
+      "id": "native.wrapper.0x144d239a0.sha256",
+      "ok": true,
+      "expected": "b5c54d5d001dbd270626298674ca22fc2eb22016003fb1728cda797058ab9443",
+      "actual": "b5c54d5d001dbd270626298674ca22fc2eb22016003fb1728cda797058ab9443",
+      "detail": "IsFamRuleGaugeFull len=43 -> 0x144df2790"
+    },
+    {
+      "id": "native.wrapper.0x144d239a0.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "IsFamRuleGaugeFull -> 0x144df2790"
+    },
+    {
+      "id": "native.wrapper.0x144d273a0.sha256",
+      "ok": true,
+      "expected": "a114f583148c902a6262003a80f8d3cde9c8b0b24c2cb9f2fa945ea05a3ed3d1",
+      "actual": "a114f583148c902a6262003a80f8d3cde9c8b0b24c2cb9f2fa945ea05a3ed3d1",
+      "detail": "ResetFamRuleGauge len=26 -> 0x144df5cd0"
+    },
+    {
+      "id": "native.wrapper.0x144d273a0.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "ResetFamRuleGauge -> 0x144df5cd0"
+    },
+    {
+      "id": "native.wrapper.0x144d23930.sha256",
+      "ok": true,
+      "expected": "ee801b313328a9adb347ab7c77930b221a07ff0c4b52de54db588dca6957b479",
+      "actual": "ee801b313328a9adb347ab7c77930b221a07ff0c4b52de54db588dca6957b479",
+      "detail": "IsFamDrinkBlessingActive len=50 -> 0x141505fd0"
+    },
+    {
+      "id": "native.wrapper.0x144d23930.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "IsFamDrinkBlessingActive -> 0x141505fd0"
+    },
+    {
+      "id": "native.wrapper.0x144d1d540.sha256",
+      "ok": true,
+      "expected": "cf4da4c013eb2fd7f277e6a0251c3516ffee9780a3f2cb28cc32793b6f328a3e",
+      "actual": "cf4da4c013eb2fd7f277e6a0251c3516ffee9780a3f2cb28cc32793b6f328a3e",
+      "detail": "ClearFamDrinkBlessing len=133 -> 0x144dedd40"
+    },
+    {
+      "id": "native.wrapper.0x144d1d540.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "ClearFamDrinkBlessing -> 0x144dedd40"
+    },
+    {
+      "id": "native.wrapper.0x144d286e0.sha256",
+      "ok": true,
+      "expected": "7a82c4a9f987ec9a8fcac7ae21ca4afb5668c1cd101e52ed1b9feb92bbb67b92",
+      "actual": "7a82c4a9f987ec9a8fcac7ae21ca4afb5668c1cd101e52ed1b9feb92bbb67b92",
+      "detail": "SetFamDrinkBlessing len=133 -> 0x144df71b0"
+    },
+    {
+      "id": "native.wrapper.0x144d286e0.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "SetFamDrinkBlessing -> 0x144df71b0"
+    },
+    {
+      "id": "native.wrapper.0x144d1c610.sha256",
+      "ok": true,
+      "expected": "fee4ea5980faec6d0dada5967523a051c1f28ef0b3d3b359930a3deabd8293c4",
+      "actual": "fee4ea5980faec6d0dada5967523a051c1f28ef0b3d3b359930a3deabd8293c4",
+      "detail": "BlessDrinkByDrinkID len=146 -> 0x144dec630"
+    },
+    {
+      "id": "native.wrapper.0x144d1c610.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "BlessDrinkByDrinkID -> 0x144dec630"
+    },
+    {
+      "id": "native.wrapper.0x144d1e5a0.sha256",
+      "ok": true,
+      "expected": "8bbc3b2b5cc4d3dddcf964a80cf0e0c31c78ed185987b86ef35dcbf736a544c3",
+      "actual": "8bbc3b2b5cc4d3dddcf964a80cf0e0c31c78ed185987b86ef35dcbf736a544c3",
+      "detail": "GetBlessedAlcohol len=148 -> 0x144df0bb0"
+    },
+    {
+      "id": "native.wrapper.0x144d1e5a0.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "GetBlessedAlcohol -> 0x144df0bb0"
+    },
+    {
+      "id": "native.wrapper.0x144d1f240.sha256",
+      "ok": true,
+      "expected": "03f9a6e5cef839becf61b96137e2fae72f65cede6e51d44db73bf18d1050a063",
+      "actual": "03f9a6e5cef839becf61b96137e2fae72f65cede6e51d44db73bf18d1050a063",
+      "detail": "GetDrinkBlessingCount len=146 -> 0x144df1060"
+    },
+    {
+      "id": "native.wrapper.0x144d1f240.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "GetDrinkBlessingCount -> 0x144df1060"
+    },
+    {
+      "id": "native.wrapper.0x144d1bf50.sha256",
+      "ok": true,
+      "expected": "c90f20c759dd6b6a8df5f9b116d207b9e94621c9954ae0ad39bbb8cd78d22393",
+      "actual": "c90f20c759dd6b6a8df5f9b116d207b9e94621c9954ae0ad39bbb8cd78d22393",
+      "detail": "ApplyFamSkill len=133 -> 0x144deb9c0"
+    },
+    {
+      "id": "native.wrapper.0x144d1bf50.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "ApplyFamSkill -> 0x144deb9c0"
+    },
+    {
+      "id": "native.wrapper.0x144d1bfe0.sha256",
+      "ok": true,
+      "expected": "de3eafda9621905b46f7c3da4208f2fa239e20f8081c2da95646c4e3af5b488c",
+      "actual": "de3eafda9621905b46f7c3da4208f2fa239e20f8081c2da95646c4e3af5b488c",
+      "detail": "ApplyFamSkillCombo len=201 -> 0x144deb9f0"
+    },
+    {
+      "id": "native.wrapper.0x144d1bfe0.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "ApplyFamSkillCombo -> 0x144deb9f0"
+    },
+    {
+      "id": "native.wrapper.0x144d1ec20.sha256",
+      "ok": true,
+      "expected": "6897b0acb6ae20b0f866d9575369259d6a3651c59a47f444a3bb791a340ad33d",
+      "actual": "6897b0acb6ae20b0f866d9575369259d6a3651c59a47f444a3bb791a340ad33d",
+      "detail": "GetCurrentFamAlcoholMax len=43 -> 0x144df0df0"
+    },
+    {
+      "id": "native.wrapper.0x144d1ec20.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "GetCurrentFamAlcoholMax -> 0x144df0df0"
+    },
+    {
+      "id": "native.wrapper.0x144d1f860.sha256",
+      "ok": true,
+      "expected": "7fc8f7a767dd9d77c5f1329354cfe1a3e712c9f0c3d268775db464090b6a7481",
+      "actual": "7fc8f7a767dd9d77c5f1329354cfe1a3e712c9f0c3d268775db464090b6a7481",
+      "detail": "GetFreeChangeCountPerTurn len=43 -> 0x144df16c0"
+    },
+    {
+      "id": "native.wrapper.0x144d1f860.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "GetFreeChangeCountPerTurn -> 0x144df16c0"
+    },
+    {
+      "id": "native.wrapper.0x144d21940.sha256",
+      "ok": true,
+      "expected": "10d222d3917a309ee5ee1ed7eb4dd24046a446d7a1c21db4ccc21e8ef6fba2fc",
+      "actual": "10d222d3917a309ee5ee1ed7eb4dd24046a446d7a1c21db4ccc21e8ef6fba2fc",
+      "detail": "GetSuggestedFamSkillPartner len=44 -> 0x144df1ac0"
+    },
+    {
+      "id": "native.wrapper.0x144d21940.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "GetSuggestedFamSkillPartner -> 0x144df1ac0"
+    },
+    {
+      "id": "native.wrapper.0x144d21c80.sha256",
+      "ok": true,
+      "expected": "af347882ab4afbb51e29f924f0325dcd182030648c86e597deee2e47cd9ad15d",
+      "actual": "af347882ab4afbb51e29f924f0325dcd182030648c86e597deee2e47cd9ad15d",
+      "detail": "GetTrickUseCoinCost len=43 -> 0x144df1b70"
+    },
+    {
+      "id": "native.wrapper.0x144d21c80.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "GetTrickUseCoinCost -> 0x144df1b70"
+    },
+    {
+      "id": "native.wrapper.0x144d1e9f0.sha256",
+      "ok": true,
+      "expected": "944831f2bddafd0a239d3777b143b04078fdaf931d1e4c13b463878e9beabc00",
+      "actual": "944831f2bddafd0a239d3777b143b04078fdaf931d1e4c13b463878e9beabc00",
+      "detail": "GetCoinChangeFamRuleCost len=146 -> 0x144df0c30"
+    },
+    {
+      "id": "native.wrapper.0x144d1e9f0.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "GetCoinChangeFamRuleCost -> 0x144df0c30"
+    },
+    {
+      "id": "native.wrapper.0x144d1ec50.sha256",
+      "ok": true,
+      "expected": "3886bb4467f8ded186436a23e04e9c57b458aab84e531433335a71303dafd633",
+      "actual": "3886bb4467f8ded186436a23e04e9c57b458aab84e531433335a71303dafd633",
+      "detail": "GetCurrentFamSkills len=122 -> 0x144df0ed0"
+    },
+    {
+      "id": "native.wrapper.0x144d1ec50.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "GetCurrentFamSkills -> 0x144df0ed0"
+    },
+    {
+      "id": "native.wrapper.0x144d24f40.sha256",
+      "ok": true,
+      "expected": "7b2204b1d4ebdea65cc956d303bbcf70e2109f4d69081aace816049f3ba6bcac",
+      "actual": "7b2204b1d4ebdea65cc956d303bbcf70e2109f4d69081aace816049f3ba6bcac",
+      "detail": "OnBartenderDrinkedForFamRuleGauge len=259 -> 0x144df2fa0"
+    },
+    {
+      "id": "native.wrapper.0x144d24f40.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "OnBartenderDrinkedForFamRuleGauge -> 0x144df2fa0"
+    },
+    {
+      "id": "native.wrapper.0x144d24e30.sha256",
+      "ok": true,
+      "expected": "9017c816e5b422a511bd267086fd592207306423f4cd1dd24cf26af08f2f2faa",
+      "actual": "9017c816e5b422a511bd267086fd592207306423f4cd1dd24cf26af08f2f2faa",
+      "detail": "OnBartenderDrinkedForBlessing len=259 -> 0x144df2f20"
+    },
+    {
+      "id": "native.wrapper.0x144d24e30.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "OnBartenderDrinkedForBlessing -> 0x144df2f20"
+    },
+    {
+      "id": "native.wrapper.0x144cf92b0.sha256",
+      "ok": true,
+      "expected": "8578dc3ffd77057b69af467da4c4b06293ed460fc140c3c436891ba8e0812159",
+      "actual": "8578dc3ffd77057b69af467da4c4b06293ed460fc140c3c436891ba8e0812159",
+      "detail": "Famme? mode0 wrapper A len=198 -> 0x144dd5090"
+    },
+    {
+      "id": "native.wrapper.0x144cf92b0.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "Famme? mode0 wrapper A -> 0x144dd5090"
+    },
+    {
+      "id": "native.wrapper.0x144cf92b0.mode_shim_chain",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "0x144dd5090 -> 0x144dd55f0"
+    },
+    {
+      "id": "native.wrapper.0x144cf96d0.sha256",
+      "ok": true,
+      "expected": "451dd07909bb3f85689e037e210893dd27b8c4f3016777138ae0bed3e18d12d4",
+      "actual": "451dd07909bb3f85689e037e210893dd27b8c4f3016777138ae0bed3e18d12d4",
+      "detail": "Famme? mode1 wrapper B len=198 -> 0x144dd50a0"
+    },
+    {
+      "id": "native.wrapper.0x144cf96d0.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "Famme? mode1 wrapper B -> 0x144dd50a0"
+    },
+    {
+      "id": "native.wrapper.0x144cf96d0.mode_shim_chain",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "0x144dd50a0 -> 0x144dd55f0"
+    },
+    {
+      "id": "native.wrapper.0x144cf83a0.sha256",
+      "ok": true,
+      "expected": "1d04897288e3313a4ffd673d03f662a60ff335140aa851f96d3fd11ff1d9fd9a",
+      "actual": "1d04897288e3313a4ffd673d03f662a60ff335140aa851f96d3fd11ff1d9fd9a",
+      "detail": "LockRandomTrickType len=26 -> 0x144dd2a20"
+    },
+    {
+      "id": "native.wrapper.0x144cf83a0.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "LockRandomTrickType -> 0x144dd2a20"
+    },
+    {
+      "id": "native.wrapper.0x144dd5090.sha256",
+      "ok": true,
+      "expected": "60af6d187cc10b4f90aef16370a536f6221af0749302372c152dba0af2972424",
+      "actual": "60af6d187cc10b4f90aef16370a536f6221af0749302372c152dba0af2972424",
+      "detail": "ApplyPlayerMaxDownUnlessStronger mode0 len=7 -> 0x144dd55f0"
+    },
+    {
+      "id": "native.wrapper.0x144dd5090.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "ApplyPlayerMaxDownUnlessStronger mode0 -> 0x144dd55f0"
+    },
+    {
+      "id": "native.wrapper.0x144dd50a0.sha256",
+      "ok": true,
+      "expected": "e195f1c82c3498b95437c325bbdc00d53f27988c4121b355ab2b828c353cb8f4",
+      "actual": "e195f1c82c3498b95437c325bbdc00d53f27988c4121b355ab2b828c353cb8f4",
+      "detail": "ApplyPlayerMaxDownUnlessStronger mode1 len=7 -> 0x144dd55f0"
+    },
+    {
+      "id": "native.wrapper.0x144dd50a0.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "ApplyPlayerMaxDownUnlessStronger mode1 -> 0x144dd55f0"
+    },
+    {
+      "id": "native.wrapper.0x144cdbb40.sha256",
+      "ok": true,
+      "expected": "df2ff1380d78f9840b6471cf7e54cf7b6066e105b113fd8fe73fade506f758b9",
+      "actual": "df2ff1380d78f9840b6471cf7e54cf7b6066e105b113fd8fe73fade506f758b9",
+      "detail": "PlayFamAnimNoVoice handler len=26 -> 0x144d6a5d0"
+    },
+    {
+      "id": "native.wrapper.0x144cdbb40.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "PlayFamAnimNoVoice handler -> 0x144d6a5d0"
+    },
+    {
+      "id": "native.wrapper.0x144cdbb80.sha256",
+      "ok": true,
+      "expected": "5ea5fa1c1783d369bdc26be1548450d3846ca0dfc7ff3a58d469a13fdab3ce3d",
+      "actual": "5ea5fa1c1783d369bdc26be1548450d3846ca0dfc7ff3a58d469a13fdab3ce3d",
+      "detail": "PlayFamAnimKeepCamera handler len=26 -> 0x144d6b0a0"
+    },
+    {
+      "id": "native.wrapper.0x144cdbb80.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "PlayFamAnimKeepCamera handler -> 0x144d6b0a0"
+    },
+    {
+      "id": "native.wrapper.0x144cdbd60.sha256",
+      "ok": true,
+      "expected": "254910647ac4202fdf8d914162f75045e34c1b1a6c6d200be548386453fa3947",
+      "actual": "254910647ac4202fdf8d914162f75045e34c1b1a6c6d200be548386453fa3947",
+      "detail": "PlayFamAnim handler C len=26 -> 0x144d6a610"
+    },
+    {
+      "id": "native.wrapper.0x144cdbd60.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "PlayFamAnim handler C -> 0x144d6a610"
+    },
+    {
+      "id": "native.wrapper.0x144cdbcb0.sha256",
+      "ok": true,
+      "expected": "e5bcfd6f65cd6ee6aede7628f12466ab07b6f6e1682878257194d8c919cb579b",
+      "actual": "e5bcfd6f65cd6ee6aede7628f12466ab07b6f6e1682878257194d8c919cb579b",
+      "detail": "PlayFamAnim handler D len=26 -> 0x144d6c830"
+    },
+    {
+      "id": "native.wrapper.0x144cdbcb0.target",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "PlayFamAnim handler D -> 0x144d6c830"
+    },
+    {
+      "id": "native.wrappers.count",
+      "ok": true,
+      "expected": 33,
+      "actual": 33,
+      "detail": null
+    },
+    {
+      "id": "native.wrappers.json_count",
+      "ok": true,
+      "expected": 33,
+      "actual": 33,
+      "detail": null
+    },
+    {
+      "id": "native.wrappers.missing_from_json",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": null
+    },
+    {
+      "id": "native.wrappers.extra_in_json",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": null
+    },
+    {
+      "id": "native.wrappers.name_mismatches",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": null
+    },
+    {
+      "id": "native.wrappers.impl_mismatches",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": null
+    },
+    {
+      "id": "native.wrappers.all_in_text",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": null
+    },
+    {
+      "id": "native.wrappers.mode_shim_chains",
+      "ok": true,
+      "expected": [
+        "0x144dd5090->0x144dd55f0",
+        "0x144dd50a0->0x144dd55f0"
+      ],
+      "actual": [
+        "0x144dd5090->0x144dd55f0",
+        "0x144dd50a0->0x144dd55f0"
+      ],
+      "detail": null
+    },
+    {
+      "id": "native.class.BCS_PlayerProgressSubsystem_string",
+      "ok": true,
+      "expected": "BCS_PlayerProgressSubsystem",
+      "actual": "BCS_PlayerProgressSubsystem",
+      "detail": "UTF-16LE at 0x147919bd0"
+    },
+    {
+      "id": "native.class.BCS_FamSkillItemDataAsset_string",
+      "ok": true,
+      "expected": "BCS_FamSkillItemDataAsset",
+      "actual": "BCS_FamSkillItemDataAsset",
+      "detail": "UTF-16LE at 0x147901658"
+    },
+    {
+      "id": "native.class.BCS_GameLevelDataAsset_string",
+      "ok": true,
+      "expected": "BCS_GameLevelDataAsset",
+      "actual": "BCS_GameLevelDataAsset",
+      "detail": "UTF-16LE at 0x1479039b0"
+    },
+    {
+      "id": "native.class.BCS_PlayerProgressSubsystem_class_const.prologue",
+      "ok": true,
+      "expected": "4c8bdc4883ec7884c90f85a700000048",
+      "actual": "4c8bdc4883ec7884c90f85a700000048",
+      "detail": "0x144cfba40 in .text"
+    },
+    {
+      "id": "native.class.BCS_FamSkillItemDataAsset_class_const.prologue",
+      "ok": true,
+      "expected": "4c8bdc4883ec7884c90f85a700000048",
+      "actual": "4c8bdc4883ec7884c90f85a700000048",
+      "detail": "0x144cfc2d0 in .text"
+    },
+    {
+      "id": "native.class.BCS_GameLevelDataAsset_class_const.prologue",
+      "ok": true,
+      "expected": "4c8bdc4883ec7884c90f85a700000048",
+      "actual": "4c8bdc4883ec7884c90f85a700000048",
+      "detail": "0x144d0c0f0 in .text"
+    },
+    {
+      "id": "native.class.BCS_PlayerProgressSubsystem_resolver_helper.prologue",
+      "ok": true,
+      "expected": "4c8bdc4883ec7884c90f85a700000048",
+      "actual": "4c8bdc4883ec7884c90f85a700000048",
+      "detail": "0x144cff6e0 in .text"
+    },
+    {
+      "id": "native.class.native_class_registration.prologue",
+      "ok": true,
+      "expected": "4c8bdc4883ec7884c90f85a700000048",
+      "actual": "4c8bdc4883ec7884c90f85a700000048",
+      "detail": "0x144d01be0 in .text"
+    },
+    {
+      "id": "native.class.table_entries",
+      "ok": true,
+      "expected": 109,
+      "actual": 109,
+      "detail": null
+    },
+    {
+      "id": "native.class.table_entries_count",
+      "ok": true,
+      "expected": 109,
+      "actual": 109,
+      "detail": null
+    },
+    {
+      "id": "native.difficulty.default_static_ref",
+      "ok": true,
+      "expected": "0x14874f600",
+      "actual": "0x14874f600",
+      "detail": null
+    },
+    {
+      "id": "native.difficulty.default_values",
+      "ok": true,
+      "expected": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "actual": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "detail": null
+    },
+    {
+      "id": "recovered.all_vas_mapped",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "unique=154"
+    },
+    {
+      "id": "triggers.count",
+      "ok": true,
+      "expected": 16,
+      "actual": 16,
+      "detail": null
+    },
+    {
+      "id": "triggers.recovered_vas_resolved",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "refs=49 unique=44"
+    },
+    {
+      "id": "triggers.unique_va_count",
+      "ok": true,
+      "expected": 44,
+      "actual": 44,
+      "detail": null
+    },
+    {
+      "id": "triggers.fields_nonempty",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": null
+    },
+    {
+      "id": "data_evidence.keys",
+      "ok": true,
+      "expected": [
+        "drinks",
+        "fam_skill_deck",
+        "fam_skills",
+        "fam_trick_cutin",
+        "game_levels",
+        "localization",
+        "main_game_rule"
+      ],
+      "actual": [
+        "drinks",
+        "fam_skill_deck",
+        "fam_skills",
+        "fam_trick_cutin",
+        "game_levels",
+        "localization",
+        "main_game_rule"
+      ],
+      "detail": null
+    },
+    {
+      "id": "data.drinks",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "data.fam_skill_deck",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "data.fam_skills",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "data.fam_trick_cutin",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "data.game_levels",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "data.localization",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "data.main_game_rule",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "data.fam_skills.count",
+      "ok": true,
+      "expected": 19,
+      "actual": 19,
+      "detail": null
+    },
+    {
+      "id": "data.localization.entry_count",
+      "ok": true,
+      "expected": 38,
+      "actual": 38,
+      "detail": null
+    },
+    {
+      "id": "data.main_game_rule.fam_list_count",
+      "ok": true,
+      "expected": 18,
+      "actual": 18,
+      "detail": null
+    },
+    {
+      "id": "data.game_levels.count",
+      "ok": true,
+      "expected": 5,
+      "actual": 5,
+      "detail": null
+    },
+    {
+      "id": "data.fam_trick_cutin.count",
+      "ok": true,
+      "expected": 9,
+      "actual": 9,
+      "detail": null
+    },
+    {
+      "id": "data.fam_skill_deck.slots",
+      "ok": true,
+      "expected": {
+        "slots": 20,
+        "null_slots": 20
+      },
+      "actual": {
+        "slots": 20,
+        "null_slots": 20
+      },
+      "detail": null
+    },
+    {
+      "id": "data.drinks.count",
+      "ok": true,
+      "expected": 12,
+      "actual": 12,
+      "detail": null
+    },
+    {
+      "id": "rule0010.asset_present",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "rule0010.bIsEnabled",
+      "ok": true,
+      "expected": false,
+      "actual": false,
+      "detail": null
+    },
+    {
+      "id": "rule0010.cutin_category",
+      "ok": true,
+      "expected": null,
+      "actual": null,
+      "detail": null
+    },
+    {
+      "id": "rule0010.skill_effects_count",
+      "ok": true,
+      "expected": 0,
+      "actual": 0,
+      "detail": null
+    },
+    {
+      "id": "rule0010.effect_objects_count",
+      "ok": true,
+      "expected": 0,
+      "actual": 0,
+      "detail": null
+    },
+    {
+      "id": "rule0010.item_name_key",
+      "ok": true,
+      "expected": "SYS_01RUL_10_00",
+      "actual": "SYS_01RUL_10_00",
+      "detail": null
+    },
+    {
+      "id": "rule0010.missing_localization_keys",
+      "ok": true,
+      "expected": [
+        "SYS_01RUL_10_00",
+        "SYS_01RUL_10_01"
+      ],
+      "actual": [
+        "SYS_01RUL_10_00",
+        "SYS_01RUL_10_01"
+      ],
+      "detail": null
+    },
+    {
+      "id": "rule0010.localization_entry_count",
+      "ok": true,
+      "expected": 38,
+      "actual": 38,
+      "detail": null
+    },
+    {
+      "id": "rule0010.in_main_game_rule_fam_list",
+      "ok": true,
+      "expected": false,
+      "actual": false,
+      "detail": null
+    },
+    {
+      "id": "rule0010.main_game_rule_fam_ids",
+      "ok": true,
+      "expected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "actual": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "detail": null
+    },
+    {
+      "id": "rule0010.in_suggest_switch_cases",
+      "ok": true,
+      "expected": false,
+      "actual": false,
+      "detail": null
+    },
+    {
+      "id": "rule0010.suggest_switch_fam_skill_ids",
+      "ok": true,
+      "expected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "actual": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "detail": null
+    },
+    {
+      "id": "rule0010.status",
+      "ok": true,
+      "expected": "resolved_disabled_placeholder",
+      "actual": "resolved_disabled_placeholder",
+      "detail": null
+    },
+    {
+      "id": "rule0010.selector_gate_gate_text",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "rule0010.not_aliased_to_0018",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "legacy.keys",
+      "ok": true,
+      "expected": [
+        "DA_Drink_0120",
+        "DA_FamSkillItem_0005",
+        "DA_FamSkillItem_0006",
+        "DA_FamSkillItem_0016",
+        "DA_FamSkillItem_0018",
+        "deck_template"
+      ],
+      "actual": [
+        "DA_Drink_0120",
+        "DA_FamSkillItem_0005",
+        "DA_FamSkillItem_0006",
+        "DA_FamSkillItem_0016",
+        "DA_FamSkillItem_0018",
+        "deck_template"
+      ],
+      "detail": null
+    },
+    {
+      "id": "legacy.DA_FamSkillItem_0005.fields",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": null
+    },
+    {
+      "id": "legacy.DA_FamSkillItem_0005.status_text",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "legacy.DA_FamSkillItem_0016.fields",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": null
+    },
+    {
+      "id": "legacy.DA_FamSkillItem_0016.status_text",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "legacy.DA_FamSkillItem_0018.fields",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": null
+    },
+    {
+      "id": "legacy.DA_FamSkillItem_0018.status_text",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "legacy.DA_FamSkillItem_0006.fields",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": null
+    },
+    {
+      "id": "legacy.DA_FamSkillItem_0006.status_text",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "legacy.DA_Drink_0120.fields",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": null
+    },
+    {
+      "id": "legacy.DA_Drink_0120.status_text",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "legacy.deck_template.fields",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": null
+    },
+    {
+      "id": "legacy.native_class_registry.BCS_FamSkillAbility_BlindShuffleTricks",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "legacy.native_class_registry.BCS_FamSkillAbility_SealRandomTricks",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "legacy.transform_drink_excluded_from_special_count",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "b17.manifest.schema",
+      "ok": true,
+      "expected": "dgps4.fam-runtime.v1",
+      "actual": "dgps4.fam-runtime.v1",
+      "detail": null
+    },
+    {
+      "id": "b17.manifest_schema",
+      "ok": true,
+      "expected": "dgps4.fam-runtime.v1",
+      "actual": "dgps4.fam-runtime.v1",
+      "detail": null
+    },
+    {
+      "id": "b17.manifest_bytes",
+      "ok": true,
+      "expected": 159754,
+      "actual": 159754,
+      "detail": null
+    },
+    {
+      "id": "b17.manifest_sha256",
+      "ok": true,
+      "expected": "6ee56b2c18e2d5f3edf9428ce651373370785d8013b43f420f96dfa3a2ac673d",
+      "actual": "6ee56b2c18e2d5f3edf9428ce651373370785d8013b43f420f96dfa3a2ac673d",
+      "detail": null
+    },
+    {
+      "id": "b17.animations_bytes",
+      "ok": true,
+      "expected": 3088333,
+      "actual": 3088333,
+      "detail": null
+    },
+    {
+      "id": "b17.animations_sha256",
+      "ok": true,
+      "expected": "08ccdad2772c1af42df1886e4bf0f14226be2003a6ed883b9a8e5c3353ed3e7c",
+      "actual": "08ccdad2772c1af42df1886e4bf0f14226be2003a6ed883b9a8e5c3353ed3e7c",
+      "detail": null
+    },
+    {
+      "id": "b17.animations.validation_total",
+      "ok": true,
+      "expected": 604,
+      "actual": 604,
+      "detail": null
+    },
+    {
+      "id": "b17.animations.validation_passed",
+      "ok": true,
+      "expected": 604,
+      "actual": 604,
+      "detail": null
+    },
+    {
+      "id": "b17.animations.validation_failed",
+      "ok": true,
+      "expected": 0,
+      "actual": 0,
+      "detail": null
+    },
+    {
+      "id": "b17.animations.validation_all_ok",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "b17.animations.sources_validation",
+      "ok": true,
+      "expected": 604,
+      "actual": 604,
+      "detail": null
+    },
+    {
+      "id": "b17.animations.sources_passed",
+      "ok": true,
+      "expected": 604,
+      "actual": 604,
+      "detail": null
+    },
+    {
+      "id": "b17.manifest.gap_count",
+      "ok": true,
+      "expected": 20,
+      "actual": 20,
+      "detail": null
+    },
+    {
+      "id": "b17.sources_gap_count",
+      "ok": true,
+      "expected": 20,
+      "actual": 20,
+      "detail": null
+    },
+    {
+      "id": "b17.recovered_gap_count",
+      "ok": true,
+      "expected": 20,
+      "actual": 20,
+      "detail": null
+    },
+    {
+      "id": "b17.recovered_gap_indices",
+      "ok": true,
+      "expected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "actual": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "detail": null
+    },
+    {
+      "id": "b17.gap_manifest_text_matches",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": null
+    },
+    {
+      "id": "b17.gap_required_fields",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": null
+    },
+    {
+      "id": "b17.gap_blocked_like_count",
+      "ok": true,
+      "expected": 15,
+      "actual": 15,
+      "detail": null
+    },
+    {
+      "id": "blockers.ids",
+      "ok": true,
+      "expected": [
+        "audio_voice",
+        "blocking_timing",
+        "blueprint_bodies",
+        "blueprint_rig_lipsync",
+        "callers_save",
+        "chooser_execution",
+        "deck_source",
+        "engine_media_flipbook",
+        "fullscreen_movie_layer",
+        "periodic_animation_loop_curves"
+      ],
+      "actual": [
+        "audio_voice",
+        "blocking_timing",
+        "blueprint_bodies",
+        "blueprint_rig_lipsync",
+        "callers_save",
+        "chooser_execution",
+        "deck_source",
+        "engine_media_flipbook",
+        "fullscreen_movie_layer",
+        "periodic_animation_loop_curves"
+      ],
+      "detail": null
+    },
+    {
+      "id": "blockers.count",
+      "ok": true,
+      "expected": 10,
+      "actual": 10,
+      "detail": null
+    },
+    {
+      "id": "blockers.fields_nonempty",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": null
+    },
+    {
+      "id": "blockers.gap_indices_valid",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": null
+    },
+    {
+      "id": "blockers.cover_blocked_like_gaps",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": null
+    },
+    {
+      "id": "trick.entry_wait_seconds",
+      "ok": true,
+      "expected": 0.33,
+      "actual": 0.33,
+      "detail": null
+    },
+    {
+      "id": "trick.fullscreen_movie",
+      "ok": true,
+      "expected": "T_FAM_RULE_CUTIN",
+      "actual": "T_FAM_RULE_CUTIN",
+      "detail": null
+    },
+    {
+      "id": "trick.fullscreen_chroma_key",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "trick.fullscreen_wait",
+      "ok": true,
+      "expected": false,
+      "actual": false,
+      "detail": null
+    },
+    {
+      "id": "trick.single_sounds",
+      "ok": true,
+      "expected": {
+        "Bottle": "FemmeTrick_Bottle",
+        "Rule": "FemmeTrick_Rule",
+        "Card": "FemmeTrick_Card"
+      },
+      "actual": {
+        "Bottle": "FemmeTrick_Bottle",
+        "Rule": "FemmeTrick_Rule",
+        "Card": "FemmeTrick_Card"
+      },
+      "detail": null
+    },
+    {
+      "id": "trick.combo_threshold",
+      "ok": true,
+      "expected": 4,
+      "actual": 4,
+      "detail": null
+    },
+    {
+      "id": "trick.combo_threshold_op",
+      "ok": true,
+      "expected": "ECBS_CompareOp::GreaterOrEqual",
+      "actual": "ECBS_CompareOp::GreaterOrEqual",
+      "detail": null
+    },
+    {
+      "id": "trick.combo_sounds",
+      "ok": true,
+      "expected": [
+        "FemmeTrick_Combo2",
+        "FemmeTrick_Combo1"
+      ],
+      "actual": [
+        "FemmeTrick_Combo2",
+        "FemmeTrick_Combo1"
+      ],
+      "detail": null
+    },
+    {
+      "id": "trick.trailing_level_value",
+      "ok": true,
+      "expected": 4,
+      "actual": 4,
+      "detail": null
+    },
+    {
+      "id": "trick.trailing_op_present",
+      "ok": true,
+      "expected": false,
+      "actual": false,
+      "detail": null
+    },
+    {
+      "id": "trick.trailing_animation",
+      "ok": true,
+      "expected": "DA_FamAnim_Idle_C_06_Loop",
+      "actual": "DA_FamAnim_Idle_C_06_Loop",
+      "detail": null
+    },
+    {
+      "id": "trick.cutins_count",
+      "ok": true,
+      "expected": 9,
+      "actual": 9,
+      "detail": null
+    },
+    {
+      "id": "trick.cutins_frames_fps",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "trick.deck",
+      "ok": true,
+      "expected": {
+        "name": "DA_FamSkillItem_Deck",
+        "slot_count": 20,
+        "populated_slot_count": 0
+      },
+      "actual": {
+        "name": "DA_FamSkillItem_Deck",
+        "slot_count": 20,
+        "populated_slot_count": 0
+      },
+      "detail": null
+    },
+    {
+      "id": "anim.cutin_semantics.keys",
+      "ok": true,
+      "expected": [
+        "combo",
+        "condition_semantics",
+        "condition_semantics_note",
+        "fullscreen_movies",
+        "single_sounds",
+        "switch_cases",
+        "trailing_fam_table_level_if",
+        "trick_cutin_tables"
+      ],
+      "actual": [
+        "combo",
+        "condition_semantics",
+        "condition_semantics_note",
+        "fullscreen_movies",
+        "single_sounds",
+        "switch_cases",
+        "trailing_fam_table_level_if",
+        "trick_cutin_tables"
+      ],
+      "detail": null
+    },
+    {
+      "id": "anim.fullscreen_movie",
+      "ok": true,
+      "expected": [
+        "T_FAM_RULE_CUTIN",
+        true,
+        false
+      ],
+      "actual": [
+        "T_FAM_RULE_CUTIN",
+        true,
+        false
+      ],
+      "detail": null
+    },
+    {
+      "id": "anim.switch_cases_count",
+      "ok": true,
+      "expected": 4,
+      "actual": 4,
+      "detail": null
+    },
+    {
+      "id": "anim.switch_cases_single",
+      "ok": true,
+      "expected": [
+        [
+          "FemmeTrick_Bottle"
+        ],
+        [
+          "FemmeTrick_Rule"
+        ],
+        [
+          "FemmeTrick_Card"
+        ]
+      ],
+      "actual": [
+        [
+          "FemmeTrick_Bottle"
+        ],
+        [
+          "FemmeTrick_Rule"
+        ],
+        [
+          "FemmeTrick_Card"
+        ]
+      ],
+      "detail": null
+    },
+    {
+      "id": "anim.combo_nested_if",
+      "ok": true,
+      "expected": [
+        "BCS_ChobiCondition_FamTableLevel",
+        {
+          "Op": "ECBS_CompareOp::GreaterOrEqual",
+          "Value": 4
+        },
+        [
+          "FemmeTrick_Combo2"
+        ],
+        [
+          "FemmeTrick_Combo1"
+        ]
+      ],
+      "actual": [
+        "BCS_ChobiCondition_FamTableLevel",
+        {
+          "Op": "ECBS_CompareOp::GreaterOrEqual",
+          "Value": 4
+        },
+        [
+          "FemmeTrick_Combo2"
+        ],
+        [
+          "FemmeTrick_Combo1"
+        ]
+      ],
+      "detail": null
+    },
+    {
+      "id": "anim.entry_if.class",
+      "ok": true,
+      "expected": "BCS_ChobiCondition_FamTrickCutIn",
+      "actual": "BCS_ChobiCondition_FamTrickCutIn",
+      "detail": null
+    },
+    {
+      "id": "anim.entry_if.serialized_properties",
+      "ok": true,
+      "expected": {},
+      "actual": {},
+      "detail": null
+    },
+    {
+      "id": "anim.entry_if.decoded_defaults",
+      "ok": true,
+      "expected": {
+        "Op": "ECBS_CompareOp::Equal (byte +0x38 = 0)",
+        "Value": "EBCS_FamTrickCutIn::None (byte +0x39 = 0)",
+        "bNegate": false
+      },
+      "actual": {
+        "Op": "ECBS_CompareOp::Equal (byte +0x38 = 0)",
+        "Value": "EBCS_FamTrickCutIn::None (byte +0x39 = 0)",
+        "bNegate": false
+      },
+      "detail": null
+    },
+    {
+      "id": "anim.entry_if.branches",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "anim.trailing_if.class",
+      "ok": true,
+      "expected": "BCS_ChobiCondition_FamTableLevel",
+      "actual": "BCS_ChobiCondition_FamTableLevel",
+      "detail": null
+    },
+    {
+      "id": "anim.trailing_if.serialized",
+      "ok": true,
+      "expected": {
+        "Value": 4
+      },
+      "actual": {
+        "Value": 4
+      },
+      "detail": null
+    },
+    {
+      "id": "anim.trailing_if.op_default",
+      "ok": true,
+      "expected": "ECBS_CompareOp::Equal (byte +0x38 = 0)",
+      "actual": "ECBS_CompareOp::Equal (byte +0x38 = 0)",
+      "detail": null
+    },
+    {
+      "id": "anim.trailing_if.then",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "anim.combo_if",
+      "ok": true,
+      "expected": [
+        "BCS_ChobiCondition_FamTableLevel",
+        {
+          "Op": "ECBS_CompareOp::GreaterOrEqual",
+          "Value": 4
+        },
+        "PlaySE FemmeTrick_Combo2",
+        "PlaySE FemmeTrick_Combo1"
+      ],
+      "actual": [
+        "BCS_ChobiCondition_FamTableLevel",
+        {
+          "Op": "ECBS_CompareOp::GreaterOrEqual",
+          "Value": 4
+        },
+        "PlaySE FemmeTrick_Combo2",
+        "PlaySE FemmeTrick_Combo1"
+      ],
+      "detail": null
+    },
+    {
+      "id": "anim.compare_op_enum",
+      "ok": true,
+      "expected": {
+        "Equal": 0,
+        "NotEqual": 1,
+        "Less": 2,
+        "LessOrEqual": 3,
+        "Greater": 4,
+        "GreaterOrEqual": 5
+      },
+      "actual": {
+        "Equal": 0,
+        "NotEqual": 1,
+        "Less": 2,
+        "LessOrEqual": 3,
+        "Greater": 4,
+        "GreaterOrEqual": 5
+      },
+      "detail": null
+    },
+    {
+      "id": "anim.cutin_tree_node_count",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.groups",
+      "ok": true,
+      "expected": [
+        "blessed_alcohol",
+        "blessing",
+        "change_cost",
+        "combine_categories",
+        "compare_op",
+        "cost_scaler",
+        "cutin_evaluate",
+        "eligibility",
+        "gauge",
+        "reroll_cost",
+        "selector",
+        "table_level_evaluate",
+        "weight_scaling",
+        "weighted_pick"
+      ],
+      "actual": [
+        "blessed_alcohol",
+        "blessing",
+        "change_cost",
+        "combine_categories",
+        "compare_op",
+        "cost_scaler",
+        "cutin_evaluate",
+        "eligibility",
+        "gauge",
+        "reroll_cost",
+        "selector",
+        "table_level_evaluate",
+        "weight_scaling",
+        "weighted_pick"
+      ],
+      "detail": null
+    },
+    {
+      "id": "vectors.eligibility[0]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "plain"
+    },
+    {
+      "id": "vectors.eligibility[1]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "req_special_1"
+    },
+    {
+      "id": "vectors.eligibility[2]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "req_special_1"
+    },
+    {
+      "id": "vectors.eligibility[3]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "req_special_2"
+    },
+    {
+      "id": "vectors.eligibility[4]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "req_special_2"
+    },
+    {
+      "id": "vectors.eligibility[5]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "req_alcohol_50"
+    },
+    {
+      "id": "vectors.eligibility[6]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "req_alcohol_50"
+    },
+    {
+      "id": "vectors.eligibility[7]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "req_alcohol_50"
+    },
+    {
+      "id": "vectors.eligibility[8]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "req_alcohol_50"
+    },
+    {
+      "id": "vectors.eligibility[9]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "req_drink_120"
+    },
+    {
+      "id": "vectors.eligibility[10]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "req_drink_120"
+    },
+    {
+      "id": "vectors.eligibility[11]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "req_both"
+    },
+    {
+      "id": "vectors.eligibility[12]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "req_both"
+    },
+    {
+      "id": "vectors.weight_scaling[0]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.weight_scaling[1]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.weight_scaling[2]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.weight_scaling[3]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.weight_scaling[4]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.weight_scaling[5]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.weight_scaling[6]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.weight_scaling[7]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.weight_scaling[8]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.weight_scaling[9]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.combine_categories[0]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.combine_categories[1]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.combine_categories[2]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.combine_categories[3]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.combine_categories[4]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.combine_categories[5]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.combine_categories[6]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.combine_categories[7]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.combine_categories[8]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.combine_categories[9]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.combine_categories[10]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.combine_categories[11]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.combine_categories[12]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.combine_categories[13]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.combine_categories[14]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.combine_categories[15]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.combine_categories[16]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.combine_categories[17]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.combine_categories[18]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.combine_categories[19]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.combine_categories[20]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.combine_categories[21]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.combine_categories[22]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.compare_op[0]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.compare_op[1]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.compare_op[2]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.compare_op[3]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.compare_op[4]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.compare_op[5]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.compare_op[6]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.compare_op[7]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.compare_op[8]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.compare_op[9]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.compare_op[10]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.compare_op[11]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.compare_op[12]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.compare_op[13]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.compare_op[14]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.compare_op[15]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.compare_op[16]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.compare_op[17]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.compare_op[18]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.compare_op[19]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.compare_op[20]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.compare_op[21]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.compare_op[22]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.compare_op[23]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.compare_op[24]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.compare_op[25]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.compare_op[26]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.compare_op[27]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.cutin_evaluate[0]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.cutin_evaluate[1]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.cutin_evaluate[2]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.cutin_evaluate[3]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.cutin_evaluate[4]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.table_level_evaluate[0]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.table_level_evaluate[1]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.table_level_evaluate[2]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.table_level_evaluate[3]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.table_level_evaluate[4]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "null_context"
+    },
+    {
+      "id": "vectors.weighted_pick[0]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.weighted_pick[1]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.weighted_pick[2]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.weighted_pick[3]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.weighted_pick[4]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.weighted_pick[5]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.weighted_pick[6]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.gauge[0]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.gauge[1]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.gauge[2]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.gauge[3]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.gauge[4]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.gauge[5]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.blessing[0]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.blessing[1]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.blessing[2]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.blessing[3]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.blessing[4]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.blessing[5]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.blessing[6]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.blessing[7]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.blessed_alcohol[0]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.blessed_alcohol[1]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.blessed_alcohol[2]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.blessed_alcohol[3]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.cost_scaler[0]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.cost_scaler[1]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.cost_scaler[2]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.cost_scaler[3]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.cost_scaler[4]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.cost_scaler[5]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.cost_scaler[6]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.cost_scaler[7]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.cost_scaler[8]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.change_cost[0]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.change_cost[1]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.change_cost[2]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.change_cost[3]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.change_cost[4]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.reroll_cost[0]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.reroll_cost[1]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.reroll_cost[2]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.reroll_cost[3]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.reroll_cost[4]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.reroll_cost[5]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": null
+    },
+    {
+      "id": "vectors.selector[0]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "single_rand0"
+    },
+    {
+      "id": "vectors.selector[1]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "single_rand_high"
+    },
+    {
+      "id": "vectors.selector[2]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "combo_forced"
+    },
+    {
+      "id": "vectors.selector[3]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "combo_chance_success"
+    },
+    {
+      "id": "vectors.selector[4]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "combo_chance_fail"
+    },
+    {
+      "id": "vectors.selector[5]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "hard_ignore_alcohol"
+    },
+    {
+      "id": "vectors.selector[6]",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "random_pair_combo"
+    },
+    {
+      "id": "vectors.total",
+      "ok": true,
+      "expected": 136,
+      "actual": 136,
+      "detail": null
+    },
+    {
+      "id": "vectors.passed",
+      "ok": true,
+      "expected": 136,
+      "actual": 136,
+      "detail": null
+    }
+  ],
+  "summary": {
+    "checks_total": 530,
+    "checks_passed": 530,
+    "checks_failed": 0,
+    "all_ok": true
+  }
+}

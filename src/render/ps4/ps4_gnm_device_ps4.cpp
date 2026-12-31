@@ -42,6 +42,7 @@
 #include <vector>
 
 #include "render/ps4/gnm_videoout_ps4.h"
+#include "render/texture_decode.h"
 
 // Declared by OpenOrbis' <orbis/GnmDriver.h> and provided by
 // libSceGnmDriver.sprx; declared locally so this file also syntax-checks with
@@ -301,6 +302,7 @@ struct TextureResource {
   GnmTexture texture{};
   std::uint32_t width = 0;
   std::uint32_t height = 0;
+  TextureFormat format = TextureFormat::RGBA8;
   std::uint64_t bytes = 0;
 };
 
@@ -309,7 +311,43 @@ void release_texture_resource(TextureResource* res) {
   std::memset(&res->texture, 0, sizeof(res->texture));
   res->width = 0;
   res->height = 0;
+  res->format = TextureFormat::RGBA8;
   res->bytes = 0;
+}
+
+std::uint32_t align_up_4(std::uint32_t v) { return (v + 3u) & ~3u; }
+
+// UI colour textures in the converted bundle are authored in sRGB
+// (`meta.srgb == true` for all 131 ui pack textures: bc7/bc3/bgra8/rgba8) and
+// the render target is GNM_FMT_R8G8B8A8_SRGB, so colour surfaces sample with
+// GNM_IMG_NUM_FORMAT_SRGB (same data formats as p24's table and p60's sample).
+// R8 is single-channel glyph coverage / linear data and stays UNORM.
+bool gnm_format_for_texture_format(TextureFormat format, GnmDataFormat* out) {
+  switch (format) {
+    case TextureFormat::RGBA8:
+      *out = GNM_FMT_R8G8B8A8_SRGB;
+      return true;
+    case TextureFormat::BGRA8:
+      *out = GNM_FMT_B8G8R8A8_SRGB;
+      return true;
+    case TextureFormat::R8:
+      *out = GNM_FMT_R8_UNORM;
+      return true;
+    case TextureFormat::BC1:
+      *out = GNM_FMT_BC1_SRGB;
+      return true;
+    case TextureFormat::BC3:
+      // OpenGNM's gnm_dataformat.h defines GNM_FMT_BC3_UNORM but no named
+      // BC3_SRGB constant; encode BC3 with NUM_FORMAT_SRGB explicitly.
+      *out = GNM_DATA_FORMAT_INIT(GNM_IMG_DATA_FORMAT_BC3, GNM_IMG_NUM_FORMAT_SRGB,
+                                  GNM_CHAN_X, GNM_CHAN_Y, GNM_CHAN_Z, GNM_CHAN_W);
+      return true;
+    case TextureFormat::BC7:
+      *out = GNM_FMT_BC7_SRGB;
+      return true;
+    default:
+      return false;
+  }
 }
 
 class Ps4GnmDeviceImpl final : public Ps4GnmDevice {
@@ -501,7 +539,7 @@ class Ps4GnmDeviceImpl final : public Ps4GnmDevice {
       return false;
     }
     TextureResource& res = it->second;
-    if (!validate_upload(upload, res.width, res.height, error)) {
+    if (!validate_upload(upload, res.width, res.height, res.format, error)) {
       return false;
     }
     std::memcpy(res.mem.mapped, upload.rgba8, upload.size);
@@ -872,16 +910,16 @@ class Ps4GnmDeviceImpl final : public Ps4GnmDevice {
   }
 
   bool validate_upload(const GnmTextureUpload& upload, std::uint32_t width, std::uint32_t height,
-                       std::string* error) const {
+                       TextureFormat format, std::string* error) const {
     if (width == 0 || height == 0 || width > kMaxGnmDimension || height > kMaxGnmDimension) {
       *error = "ps4 gnm device: invalid texture dimensions";
       return false;
     }
-    const std::uint64_t expected = static_cast<std::uint64_t>(width) * height * 4u;
-    if (upload.width != width || upload.height != height || upload.rgba8 == nullptr ||
-        upload.size != expected) {
-      *error = "ps4 gnm device: texture upload must provide width*height*4 tightly packed RGBA8 "
-               "bytes";
+    const std::uint64_t expected = texture_storage_size(width, height, format);
+    if (expected == 0 || upload.format != format || upload.width != width ||
+        upload.height != height || upload.rgba8 == nullptr || upload.size != expected) {
+      *error = "ps4 gnm device: texture upload must provide texture_storage_size(w,h,format) "
+               "tightly packed bytes in upload.format (RGBA8/BGRA8/R8/BC1/BC3/BC7)";
       return false;
     }
     return true;
@@ -889,17 +927,36 @@ class Ps4GnmDeviceImpl final : public Ps4GnmDevice {
 
   bool create_texture_resource(const GnmTextureUpload& upload, TextureResource* out,
                                std::string* error) {
-    if (!validate_upload(upload, upload.width, upload.height, error)) {
+    if (!validate_upload(upload, upload.width, upload.height, upload.format, error)) {
       return false;
     }
+    GnmDataFormat gnm_format = GNM_FMT_INVALID;
+    if (!gnm_format_for_texture_format(upload.format, &gnm_format)) {
+      *error = "ps4 gnm device: unsupported texture format for gnm upload";
+      return false;
+    }
+    // Block-compressed formats (BC1/BC3/BC7) are stored as 4x4 block rows.
+    // With GNM_TM_DISPLAY_LINEAR_GENERAL the pitch and dims are in texels and
+    // OpenGNM computes sliceSize = pitch * height * bitsPerTexel / 8, so
+    // rounding the dimensions up to whole 4x4 blocks makes the linear surface
+    // exactly ceil(w/4)*ceil(h/4)*{8,16} bytes (the converted pack layout).
+    // This is the same display-linear probe path verified by p60; the
+    // production tiled THIN_1D/2D upload (p24 planner, alignment 32768) is a
+    // documented handoff in docs/ps4/gnm_2d_renderer.md.
+    const bool compressed = upload.format == TextureFormat::BC1 ||
+                            upload.format == TextureFormat::BC3 ||
+                            upload.format == TextureFormat::BC7;
+    const std::uint32_t surface_w = compressed ? align_up_4(upload.width) : upload.width;
+    const std::uint32_t surface_h = compressed ? align_up_4(upload.height) : upload.height;
+
     GnmTextureCreateInfo ci;
     std::memset(&ci, 0, sizeof(ci));
-    ci.format = GNM_FMT_R8G8B8A8_UNORM;
+    ci.format = gnm_format;
     ci.texturetype = GNM_TEXTURE_2D;
-    ci.width = upload.width;
-    ci.height = upload.height;
+    ci.width = surface_w;
+    ci.height = surface_h;
     ci.depth = 1;
-    ci.pitch = upload.width;
+    ci.pitch = surface_w;
     ci.nummiplevels = 1;
     ci.numslices = 1;
     ci.numfragments = 1;
@@ -928,13 +985,14 @@ class Ps4GnmDeviceImpl final : public Ps4GnmDevice {
                std::to_string(static_cast<int>(ge)) + ")";
       return false;
     }
-    // Linear (GNM_TM_DISPLAY_LINEAR_GENERAL) layout has a pitch equal to the
-    // texture width, so the tightly packed upload is a flat copy.
+    // Linear-general layout has pitch equal to the surface width, so the
+    // tightly packed upload (raw texels or 4x4 block rows) is a flat copy.
     std::memcpy(out->mem.mapped, upload.rgba8, upload.size);
     sceGnmTexSetBaseAddress(&out->texture, out->mem.mapped);
     sceGnmTexSetMemoryType(&out->texture, GNM_MEMORY_READONLY, false);
     out->width = upload.width;
     out->height = upload.height;
+    out->format = upload.format;
     out->bytes = upload.size;
     return true;
   }

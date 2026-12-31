@@ -227,6 +227,33 @@ int main(int argc, char** argv) {
         return 2;
     }
 
+    if (renderer == nullptr) {
+        // The PS4 backends are compiled only in their target builds: GNM with
+        // -DDG_PS4_GNM=ON + OpenGNM headers/libopengnm, Vulkan with the M3
+        // ps4-kit/Mesa RADV toolchain (docs/ps4/renderer_plan.md). Report the
+        // missing build configuration and exit cleanly for these optional
+        // backends on the host prototype.
+        if (backend == "gnm") {
+#if defined(DG_PS4_GNM)
+            std::fprintf(stderr, "backend gnm factory returned null despite DG_PS4_GNM\n");
+            return 2;
+#else
+            std::printf("backend=gnm caps_name=\"ps4-gnm-opengnm (PS4 build required)\"\n");
+            std::printf("  init failed (expected on host build): PS4 GNM backend requires a PS4 build "
+                        "(-DDG_PS4_GNM with OpenGNM headers and libopengnm)\n");
+            return 0;
+#endif
+        }
+        if (backend == "vulkan") {
+            std::printf("backend=vulkan caps_name=\"ps4-vulkan-radv (milestone M3 build required)\"\n");
+            std::printf("  init failed (Vulkan backend is built in milestone M3): build ps4-kit/Mesa on "
+                        "Linux/WSL2 first (see docs/ps4/renderer_plan.md)\n");
+            return 0;
+        }
+        std::fprintf(stderr, "backend %s is unavailable in this build\n", backend.c_str());
+        return 2;
+    }
+
     const Capabilities& caps = renderer->caps();
     std::printf("backend=%s caps_name=\"%s\"\n", backend_name(renderer->backend()), caps.backend_name);
     std::printf("  shader_model=%s\n  color_space=%s\n", caps.shader_model, caps.color_space);
@@ -239,23 +266,6 @@ int main(int argc, char** argv) {
     desc.asset_dir = nullptr;
     char err[256] = {0};
     if (!renderer->init(desc, err, sizeof(err))) {
-        // On a host build the PS4 backends are stubs expected to report
-        // precisely why they cannot initialise. On a DG_PS4_GNM build only
-        // the Vulkan backend is still a stub (milestone M3).
-#if defined(DG_PS4_GNM)
-        const bool expected_stub = backend == "vulkan";
-#else
-        const bool expected_stub = backend != "software";
-#endif
-        if (expected_stub) {
-#if defined(DG_PS4_GNM)
-            std::printf("  init failed (Vulkan backend is a stub until M3): %s\n", err);
-#else
-            std::printf("  init failed (expected on host build): %s\n", err);
-#endif
-            destroy_renderer(renderer);
-            return 0;
-        }
         std::fprintf(stderr, "init failed: %s\n", err);
         destroy_renderer(renderer);
         return 2;

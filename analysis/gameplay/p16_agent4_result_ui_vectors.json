@@ -1,0 +1,4310 @@
+{
+ "agent": "agent-4",
+ "blockers": [
+  "B_OVERKILL_RUNTIME",
+  "B_COIN_END_SEMANTIC",
+  "B_BOARD_DURATION",
+  "B_RETRY_OPTION_BYTES",
+  "B_SHOW_GROWTH_LEFT"
+ ],
+ "generated_by": "tools/gameplay/p16_agent4_result_ui_oracle.py --emit-vectors",
+ "oracle": "tools/gameplay/p16_agent4_result_ui_oracle.py",
+ "oracle_sha256": "12e0bf483c2151c5c61fc8725f4c8d369489109589e7a9e883532a37de57bf5a",
+ "recovered_source_sha256": {
+  "analysis/gameplay/scoring_recovered.json": "4dd09a445f1672f57a3f031dd1e77973bb3fcfad483d22ec765eb89af6aa8341",
+  "analysis/gameplay/scoring_vectors.json": "2bbea42d1118c1cf201acd3f193462deb74004820a304cc5fba2b7cec9c9b7e7"
+ },
+ "schema": "dgps4.p16_agent4.result-ui-vectors.v1",
+ "summary": {
+  "by_runner": {
+   "apply_game_over_growth": 4,
+   "board_count_up_play_rate": 5,
+   "board_play_rate_contract": 1,
+   "calc_drink_deck_bonus": 19,
+   "challenge_check": 5,
+   "deck_bonus_display_contract": 1,
+   "game_over_choice_contract": 1,
+   "get_excess_alcohol": 5,
+   "get_retry_open_level_options": 10,
+   "is_fam_overkill": 11,
+   "is_level_up_only": 5,
+   "level_descriptors": 1,
+   "make_level_params_from_row": 2,
+   "make_level_up_param_diff": 4,
+   "make_signed_number_text": 12,
+   "notify_growth_finished": 2,
+   "overkill_constructor_contract": 1,
+   "overkill_widget_sequence": 18,
+   "plan_show_overkill_bonus": 4,
+   "resolve_retry_button_text": 6,
+   "result_flow_contract": 1,
+   "set_level_up_only": 4,
+   "setup_challenge_game_over": 5,
+   "wb_coin_is_lose": 3,
+   "wb_coin_runtime_metadata": 1,
+   "wb_coin_step": 8,
+   "wb_coin_tick_sequence": 6
+  },
+  "by_unit": {
+   "H4": 7,
+   "H8": 20,
+   "H9": 39,
+   "U04": 7,
+   "U09": 20,
+   "U10": 39,
+   "U12": 18,
+   "U13": 6,
+   "U16": 43,
+   "U18": 12
+  },
+  "total": 145
+ },
+ "task": "p16",
+ "vectors": [
+  {
+   "expected": {
+    "cdo_overrides": {
+     "BandBrush.ImageSize": [
+      430.0,
+      34.0
+     ],
+     "BandBrush.ResourceObject": "Bacchus_GUI_01_DaialogueBASE-02_Fam_Obi",
+     "BandPosition": [
+      36.0,
+      290.0
+     ],
+     "BandSize": [
+      430.0,
+      34.0
+     ],
+     "TextFont.FontObject": "Font_Heading",
+     "TextFont.Size": 20.0,
+     "text_key": "SYS_05BTN_ING_070"
+    },
+    "class": "BCS_OverkillBonusWidget",
+    "ctor_va": "0x144d0f480",
+    "defaults": {
+     "BandPosition": [
+      24.0,
+      200.0
+     ],
+     "BandPosition_offset": "0x450",
+     "BandSize": [
+      300.0,
+      40.0
+     ],
+     "BandSize_offset": "0x460",
+     "BonusText_offset": "0x480",
+     "FadeOutDuration": 0.20000000298023224,
+     "FadeOutDuration_bits": "0x3e4ccccd",
+     "FadeOutDuration_offset": "0x478",
+     "SlideInDuration": 0.15000000596046448,
+     "SlideInDuration_bits": "0x3e19999a",
+     "SlideInDuration_offset": "0x470",
+     "SlideInOffsetX": -120.0,
+     "SlideInOffsetX_bits": "0xc2f00000",
+     "SlideInOffsetX_offset": "0x474",
+     "elapsed_offset": "0x488",
+     "saved_opacity_offset": "0x48c",
+     "saved_translation_offset": "0x490",
+     "state_word_initial": 0,
+     "state_word_offset": "0x4a0"
+    },
+    "extracted_widget_tree_empty_by_design": true,
+    "hide_exec_va": "0x144d8a200",
+    "hide_va": "0x144e76320",
+    "native_children": [
+     "OverkillRoot",
+     "OverkillBand",
+     "OverkillBackground",
+     "OverkillText"
+    ],
+    "native_tree_built_only_when_root_null": true,
+    "onpaint_va": "0x144e75a80",
+    "set_text_va": "0x144e76380",
+    "show_exec_va": "0x144d8a290",
+    "show_start_va": "0x144e762c0",
+    "tick_va": "0x144e76130",
+    "vtable_va": "0x147917ac0"
+   },
+   "id": "P16A4_H9_001_overkill_constructor_contract",
+   "inputs": {},
+   "runner": "overkill_constructor_contract",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.15000000596046448,
+     "fade_active": false,
+     "opacity": 1.0,
+     "removed": false,
+     "saved_opacity": 0.0,
+     "saved_x": 0.0,
+     "saved_y": 0.0,
+     "slide_active": false,
+     "state_word": 0,
+     "translation_x": 0.0,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.075,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.07500000298023224,
+       "fade_active": false,
+       "opacity": 0.5,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -60.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.075,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.15000000596046448,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     }
+    ]
+   },
+   "id": "P16A4_H9_002_overkill_sequence_slide_complete",
+   "inputs": {
+    "ops": [
+     [
+      "show_start"
+     ],
+     [
+      "tick",
+      0.075
+     ],
+     [
+      "tick",
+      0.075
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 1.0,
+     "fade_active": false,
+     "opacity": 1.0,
+     "removed": false,
+     "saved_opacity": 0.0,
+     "saved_x": 0.0,
+     "saved_y": 0.0,
+     "slide_active": false,
+     "state_word": 0,
+     "translation_x": 0.0,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 1.0,
+      "op": "tick",
+      "state": {
+       "elapsed": 1.0,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     }
+    ]
+   },
+   "id": "P16A4_H9_003_overkill_sequence_overshoot_clamped",
+   "inputs": {
+    "ops": [
+     [
+      "show_start"
+     ],
+     [
+      "tick",
+      1.0
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.10000000149011612,
+     "fade_active": true,
+     "opacity": 0.5,
+     "removed": false,
+     "saved_opacity": 1.0,
+     "saved_x": 0.0,
+     "saved_y": 0.0,
+     "slide_active": false,
+     "state_word": 256,
+     "translation_x": -60.0,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.2,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.20000000298023224,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "op": "hide",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": true,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 256,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.1,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.10000000149011612,
+       "fade_active": true,
+       "opacity": 0.5,
+       "removed": false,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 256,
+       "translation_x": -60.0,
+       "translation_y": 0.0
+      }
+     }
+    ]
+   },
+   "id": "P16A4_H9_004_overkill_sequence_fade_mid",
+   "inputs": {
+    "ops": [
+     [
+      "show_start"
+     ],
+     [
+      "tick",
+      0.2
+     ],
+     [
+      "hide"
+     ],
+     [
+      "tick",
+      0.1
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.25,
+     "fade_active": false,
+     "opacity": 0.0,
+     "removed": true,
+     "saved_opacity": 1.0,
+     "saved_x": 0.0,
+     "saved_y": 0.0,
+     "slide_active": false,
+     "state_word": 0,
+     "translation_x": -120.0,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.2,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.20000000298023224,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "op": "hide",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": true,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 256,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.25,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.25,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": true,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     }
+    ]
+   },
+   "id": "P16A4_H9_005_overkill_sequence_fade_complete",
+   "inputs": {
+    "ops": [
+     [
+      "show_start"
+     ],
+     [
+      "tick",
+      0.2
+     ],
+     [
+      "hide"
+     ],
+     [
+      "tick",
+      0.25
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.20000000298023224,
+     "fade_active": false,
+     "opacity": 0.0,
+     "removed": true,
+     "saved_opacity": 0.3333333134651184,
+     "saved_x": -80.0,
+     "saved_y": 0.0,
+     "slide_active": false,
+     "state_word": 0,
+     "translation_x": -120.0,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.05,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.05000000074505806,
+       "fade_active": false,
+       "opacity": 0.3333333134651184,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -80.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "op": "hide",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": true,
+       "opacity": 0.3333333134651184,
+       "removed": false,
+       "saved_opacity": 0.3333333134651184,
+       "saved_x": -80.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 256,
+       "translation_x": -80.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.05,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.05000000074505806,
+       "fade_active": true,
+       "opacity": 0.2499999850988388,
+       "removed": false,
+       "saved_opacity": 0.3333333134651184,
+       "saved_x": -80.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 256,
+       "translation_x": -90.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.15,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.20000000298023224,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": true,
+       "saved_opacity": 0.3333333134651184,
+       "saved_x": -80.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     }
+    ]
+   },
+   "id": "P16A4_H9_006_overkill_sequence_hide_mid_slide",
+   "inputs": {
+    "ops": [
+     [
+      "show_start"
+     ],
+     [
+      "tick",
+      0.05
+     ],
+     [
+      "hide"
+     ],
+     [
+      "tick",
+      0.05
+     ],
+     [
+      "tick",
+      0.15
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.07500000298023224,
+     "fade_active": false,
+     "opacity": 0.5,
+     "removed": false,
+     "saved_opacity": 1.0,
+     "saved_x": 0.0,
+     "saved_y": 0.0,
+     "slide_active": true,
+     "state_word": 1,
+     "translation_x": -60.0,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.2,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.20000000298023224,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "op": "hide",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": true,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 256,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.075,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.07500000298023224,
+       "fade_active": false,
+       "opacity": 0.5,
+       "removed": false,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -60.0,
+       "translation_y": 0.0
+      }
+     }
+    ]
+   },
+   "id": "P16A4_H9_007_overkill_sequence_show_restarts_fade",
+   "inputs": {
+    "ops": [
+     [
+      "show_start"
+     ],
+     [
+      "tick",
+      0.2
+     ],
+     [
+      "hide"
+     ],
+     [
+      "show_start"
+     ],
+     [
+      "tick",
+      0.075
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.01600000075995922,
+     "fade_active": false,
+     "opacity": 1.0,
+     "removed": false,
+     "saved_opacity": 0.0,
+     "saved_x": 0.0,
+     "saved_y": 0.0,
+     "slide_active": false,
+     "state_word": 0,
+     "translation_x": 0.0,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.016,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.01600000075995922,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     }
+    ]
+   },
+   "id": "P16A4_H9_008_overkill_sequence_zero_slide_duration",
+   "inputs": {
+    "defaults": {
+     "slide_duration": 0.0
+    },
+    "ops": [
+     [
+      "show_start"
+     ],
+     [
+      "tick",
+      0.016
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.0,
+     "fade_active": false,
+     "opacity": 1.0,
+     "removed": true,
+     "saved_opacity": 1.0,
+     "saved_x": 0.0,
+     "saved_y": 0.0,
+     "slide_active": false,
+     "state_word": 0,
+     "translation_x": 0.0,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.2,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.20000000298023224,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "op": "hide",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": true,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     }
+    ]
+   },
+   "id": "P16A4_H9_009_overkill_sequence_zero_fade_duration",
+   "inputs": {
+    "defaults": {
+     "fade_duration": 0.0
+    },
+    "ops": [
+     [
+      "show_start"
+     ],
+     [
+      "tick",
+      0.2
+     ],
+     [
+      "hide"
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.0,
+     "fade_active": false,
+     "opacity": 1.0,
+     "removed": true,
+     "saved_opacity": 1.0,
+     "saved_x": 0.0,
+     "saved_y": 0.0,
+     "slide_active": false,
+     "state_word": 0,
+     "translation_x": 0.0,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.016,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.01600000075995922,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "op": "hide",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": true,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     }
+    ]
+   },
+   "id": "P16A4_H9_010_overkill_sequence_both_zero_durations",
+   "inputs": {
+    "defaults": {
+     "fade_duration": 0.0,
+     "slide_duration": 0.0
+    },
+    "ops": [
+     [
+      "show_start"
+     ],
+     [
+      "tick",
+      0.016
+     ],
+     [
+      "hide"
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.0,
+     "fade_active": false,
+     "opacity": 0.0,
+     "removed": false,
+     "saved_opacity": 0.0,
+     "saved_x": 0.0,
+     "saved_y": 0.0,
+     "slide_active": false,
+     "state_word": 0,
+     "translation_x": 0.0,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "bonus_text": null,
+      "op": "set_text",
+      "return": false,
+      "text": "+28"
+     }
+    ]
+   },
+   "id": "P16A4_H9_011_overkill_sequence_set_text_no_widget_text",
+   "inputs": {
+    "has_bonus_text": false,
+    "ops": [
+     [
+      "set_text",
+      "+28"
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.0,
+     "fade_active": false,
+     "opacity": 0.0,
+     "removed": false,
+     "saved_opacity": 0.0,
+     "saved_x": 0.0,
+     "saved_y": 0.0,
+     "slide_active": false,
+     "state_word": 0,
+     "translation_x": 0.0,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "bonus_text": "+28",
+      "op": "set_text",
+      "return": true,
+      "text": "+28"
+     }
+    ]
+   },
+   "id": "P16A4_H9_012_overkill_sequence_set_text_with_widget_text",
+   "inputs": {
+    "has_bonus_text": true,
+    "ops": [
+     [
+      "set_text",
+      "+28"
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.0,
+     "fade_active": true,
+     "opacity": 0.0,
+     "removed": false,
+     "saved_opacity": 0.0,
+     "saved_x": 0.0,
+     "saved_y": 0.0,
+     "slide_active": false,
+     "state_word": 256,
+     "translation_x": 0.0,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "hide",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": true,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 256,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     }
+    ]
+   },
+   "id": "P16A4_H9_013_overkill_sequence_hide_before_show_default_fade",
+   "inputs": {
+    "ops": [
+     [
+      "hide"
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.15000000596046448,
+     "fade_active": false,
+     "opacity": 1.0,
+     "removed": false,
+     "saved_opacity": 0.0,
+     "saved_x": 0.0,
+     "saved_y": 0.0,
+     "slide_active": false,
+     "state_word": 0,
+     "translation_x": 0.0,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": -0.05,
+      "op": "tick",
+      "state": {
+       "elapsed": -0.05000000074505806,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.2,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.15000000596046448,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     }
+    ]
+   },
+   "id": "P16A4_H9_014_overkill_sequence_negative_dt_clamps_alpha",
+   "inputs": {
+    "ops": [
+     [
+      "show_start"
+     ],
+     [
+      "tick",
+      -0.05
+     ],
+     [
+      "tick",
+      0.2
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.10000000149011612,
+     "fade_active": false,
+     "opacity": 0.0,
+     "removed": true,
+     "saved_opacity": 1.0,
+     "saved_x": 0.0,
+     "saved_y": 0.0,
+     "slide_active": false,
+     "state_word": 0,
+     "translation_x": -120.0,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.2,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.20000000298023224,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "op": "hide",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": true,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 256,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.1,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.10000000149011612,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": true,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     }
+    ]
+   },
+   "id": "P16A4_H9_015_overkill_sequence_nan_fade_duration",
+   "inputs": {
+    "defaults": {
+     "fade_duration": "nan"
+    },
+    "ops": [
+     [
+      "show_start"
+     ],
+     [
+      "tick",
+      0.2
+     ],
+     [
+      "hide"
+     ],
+     [
+      "tick",
+      0.1
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.10000000149011612,
+     "fade_active": false,
+     "opacity": 1.0,
+     "removed": false,
+     "saved_opacity": 0.0,
+     "saved_x": 0.0,
+     "saved_y": 0.0,
+     "slide_active": false,
+     "state_word": 0,
+     "translation_x": 0.0,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.1,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.10000000149011612,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     }
+    ]
+   },
+   "id": "P16A4_H9_016_overkill_sequence_nan_slide_duration",
+   "inputs": {
+    "defaults": {
+     "slide_duration": "nan"
+    },
+    "ops": [
+     [
+      "show_start"
+     ],
+     [
+      "tick",
+      0.1
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.10000000149011612,
+     "fade_active": false,
+     "opacity": 0.6666666269302368,
+     "removed": false,
+     "saved_opacity": 0.0,
+     "saved_x": 0.0,
+     "saved_y": 0.0,
+     "slide_active": true,
+     "state_word": 1,
+     "translation_x": -40.00000762939453,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.1,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.10000000149011612,
+       "fade_active": false,
+       "opacity": 0.6666666269302368,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -40.00000762939453,
+       "translation_y": 0.0
+      }
+     }
+    ]
+   },
+   "id": "P16A4_H9_017_overkill_sequence_slide_0_1_sse_x",
+   "inputs": {
+    "ops": [
+     [
+      "show_start"
+     ],
+     [
+      "tick",
+      0.1
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.07000000029802322,
+     "fade_active": true,
+     "opacity": 0.6499999761581421,
+     "removed": false,
+     "saved_opacity": 1.0,
+     "saved_x": 0.0,
+     "saved_y": 0.0,
+     "slide_active": false,
+     "state_word": 256,
+     "translation_x": -41.99999928474426,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.2,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.20000000298023224,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "op": "hide",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": true,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 256,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.07,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.07000000029802322,
+       "fade_active": true,
+       "opacity": 0.6499999761581421,
+       "removed": false,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 256,
+       "translation_x": -41.99999928474426,
+       "translation_y": 0.0
+      }
+     }
+    ]
+   },
+   "id": "P16A4_H9_018_overkill_sequence_fade_non_dyadic_zero_saved",
+   "inputs": {
+    "ops": [
+     [
+      "show_start"
+     ],
+     [
+      "tick",
+      0.2
+     ],
+     [
+      "hide"
+     ],
+     [
+      "tick",
+      0.07
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": {
+    "final": {
+     "elapsed": 0.07000000029802322,
+     "fade_active": true,
+     "opacity": 0.21666665375232697,
+     "removed": false,
+     "saved_opacity": 0.3333333134651184,
+     "saved_x": -80.0,
+     "saved_y": 0.0,
+     "slide_active": false,
+     "state_word": 256,
+     "translation_x": -93.99999976158142,
+     "translation_y": 0.0
+    },
+    "steps": [
+     {
+      "op": "show_start",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.05,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.05000000074505806,
+       "fade_active": false,
+       "opacity": 0.3333333134651184,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -80.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "op": "hide",
+      "state": {
+       "elapsed": 0.0,
+       "fade_active": true,
+       "opacity": 0.3333333134651184,
+       "removed": false,
+       "saved_opacity": 0.3333333134651184,
+       "saved_x": -80.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 256,
+       "translation_x": -80.0,
+       "translation_y": 0.0
+      }
+     },
+     {
+      "dt": 0.07,
+      "op": "tick",
+      "state": {
+       "elapsed": 0.07000000029802322,
+       "fade_active": true,
+       "opacity": 0.21666665375232697,
+       "removed": false,
+       "saved_opacity": 0.3333333134651184,
+       "saved_x": -80.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 256,
+       "translation_x": -93.99999976158142,
+       "translation_y": 0.0
+      }
+     }
+    ]
+   },
+   "id": "P16A4_H9_019_overkill_sequence_fade_non_dyadic_from_slide",
+   "inputs": {
+    "ops": [
+     [
+      "show_start"
+     ],
+     [
+      "tick",
+      0.05
+     ],
+     [
+      "hide"
+     ],
+     [
+      "tick",
+      0.07
+     ]
+    ]
+   },
+   "runner": "overkill_widget_sequence",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": {
+    "call_show": true,
+    "create_widget": true,
+    "restart_slide": true,
+    "set_text": true
+   },
+   "id": "P16A4_H9_100_overkill_plan_exists0_fade0",
+   "inputs": {
+    "fade_active": false,
+    "widget_exists": false
+   },
+   "runner": "plan_show_overkill_bonus",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": {
+    "call_show": true,
+    "create_widget": true,
+    "restart_slide": true,
+    "set_text": true
+   },
+   "id": "P16A4_H9_101_overkill_plan_exists0_fade1",
+   "inputs": {
+    "fade_active": true,
+    "widget_exists": false
+   },
+   "runner": "plan_show_overkill_bonus",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": {
+    "call_show": false,
+    "create_widget": false,
+    "restart_slide": true,
+    "set_text": true
+   },
+   "id": "P16A4_H9_111_overkill_plan_exists1_fade1",
+   "inputs": {
+    "fade_active": true,
+    "widget_exists": true
+   },
+   "runner": "plan_show_overkill_bonus",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": {
+    "call_show": false,
+    "create_widget": false,
+    "restart_slide": false,
+    "set_text": true
+   },
+   "id": "P16A4_H9_110_overkill_plan_exists1_fade0",
+   "inputs": {
+    "fade_active": false,
+    "widget_exists": true
+   },
+   "runner": "plan_show_overkill_bonus",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": 20,
+   "id": "P16A4_H9_201_excess_positive",
+   "inputs": {
+    "fam": {
+     "alcohol": 50,
+     "alcohol_max": 30
+    }
+   },
+   "runner": "get_excess_alcohol",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": 0,
+   "id": "P16A4_H9_202_excess_equal",
+   "inputs": {
+    "fam": {
+     "alcohol": 30,
+     "alcohol_max": 30
+    }
+   },
+   "runner": "get_excess_alcohol",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": 0,
+   "id": "P16A4_H9_203_excess_negative",
+   "inputs": {
+    "fam": {
+     "alcohol": 10,
+     "alcohol_max": 30
+    }
+   },
+   "runner": "get_excess_alcohol",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": 0,
+   "id": "P16A4_H9_204_excess_null",
+   "inputs": {
+    "fam": null
+   },
+   "runner": "get_excess_alcohol",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": 0,
+   "id": "P16A4_H9_205_excess_s32_wrap",
+   "inputs": {
+    "fam": {
+     "alcohol": 2147483647,
+     "alcohol_max": -1
+    }
+   },
+   "runner": "get_excess_alcohol",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": false,
+   "id": "P16A4_H9_3001_below_default_overkill",
+   "inputs": {
+    "fam": {
+     "alcohol": 49,
+     "alcohol_max": 40
+    },
+    "player_status": {
+     "byte_0x120": 0
+    }
+   },
+   "runner": "is_fam_overkill",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": true,
+   "id": "P16A4_H9_3002_equal_default_overkill",
+   "inputs": {
+    "fam": {
+     "alcohol": 50,
+     "alcohol_max": 40
+    },
+    "player_status": {
+     "byte_0x120": 0
+    }
+   },
+   "runner": "is_fam_overkill",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": true,
+   "id": "P16A4_H9_3003_above_default_overkill",
+   "inputs": {
+    "fam": {
+     "alcohol": 51,
+     "alcohol_max": 40
+    },
+    "player_status": {
+     "byte_0x120": 0
+    }
+   },
+   "runner": "is_fam_overkill",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": false,
+   "id": "P16A4_H9_3004_status_byte_nonzero_overkill",
+   "inputs": {
+    "fam": {
+     "alcohol": 60,
+     "alcohol_max": 40
+    },
+    "player_status": {
+     "byte_0x120": 1
+    }
+   },
+   "runner": "is_fam_overkill",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": false,
+   "id": "P16A4_H9_3005_fam_null_overkill",
+   "inputs": {
+    "fam": null,
+    "player_status": {
+     "byte_0x120": 0
+    }
+   },
+   "runner": "is_fam_overkill",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": false,
+   "id": "P16A4_H9_3006_status_null_overkill",
+   "inputs": {
+    "fam": {
+     "alcohol": 60,
+     "alcohol_max": 40
+    },
+    "player_status": null
+   },
+   "runner": "is_fam_overkill",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": true,
+   "id": "P16A4_H9_3007_margin_zero_clamped_one_overkill",
+   "inputs": {
+    "fam": {
+     "alcohol": 41,
+     "alcohol_max": 40
+    },
+    "player_status": {
+     "byte_0x120": 0
+    },
+    "rule": {
+     "0xec": 0
+    }
+   },
+   "runner": "is_fam_overkill",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": true,
+   "id": "P16A4_H9_3008_margin_negative_clamped_one_overkill",
+   "inputs": {
+    "fam": {
+     "alcohol": 41,
+     "alcohol_max": 40
+    },
+    "player_status": {
+     "byte_0x120": 0
+    },
+    "rule": {
+     "0xec": -5
+    }
+   },
+   "runner": "is_fam_overkill",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": true,
+   "id": "P16A4_H9_3009_margin_20_exact_overkill",
+   "inputs": {
+    "fam": {
+     "alcohol": 60,
+     "alcohol_max": 40
+    },
+    "player_status": {
+     "byte_0x120": 0
+    },
+    "rule": {
+     "0xec": 20
+    }
+   },
+   "runner": "is_fam_overkill",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": false,
+   "id": "P16A4_H9_3010_margin_20_below_overkill",
+   "inputs": {
+    "fam": {
+     "alcohol": 59,
+     "alcohol_max": 40
+    },
+    "player_status": {
+     "byte_0x120": 0
+    },
+    "rule": {
+     "0xec": 20
+    }
+   },
+   "runner": "is_fam_overkill",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": false,
+   "id": "P16A4_H9_3011_status_byte_high_bits_overkill",
+   "inputs": {
+    "fam": {
+     "alcohol": 60,
+     "alcohol_max": 40
+    },
+    "player_status": {
+     "byte_0x120": 257
+    }
+   },
+   "runner": "is_fam_overkill",
+   "units": [
+    "H9",
+    "U10"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 0,
+    "same_alcohol_count": 0,
+    "special_count": 0,
+    "sum_alcohol": 0
+   },
+   "id": "P16A4_H8_001_empty_deck_bonus",
+   "inputs": {
+    "components": []
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "H8",
+    "U09"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 7,
+    "same_alcohol_count": 1,
+    "special_count": 0,
+    "sum_alcohol": 7
+   },
+   "id": "P16A4_H8_002_single_plain_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 7
+     }
+    ]
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "H8",
+    "U09"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 12,
+    "same_alcohol_count": 1,
+    "special_count": 1,
+    "sum_alcohol": 7
+   },
+   "id": "P16A4_H8_003_single_special_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 7,
+      "is_special": 1
+     }
+    ]
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "H8",
+    "U09"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 9,
+    "same_alcohol_count": 2,
+    "special_count": 0,
+    "sum_alcohol": 6
+   },
+   "id": "P16A4_H8_004_pair_3s_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 3
+     },
+     {
+      "alcohol": 3
+     }
+    ]
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "H8",
+    "U09"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 18,
+    "same_alcohol_count": 3,
+    "special_count": 0,
+    "sum_alcohol": 9
+   },
+   "id": "P16A4_H8_005_triple_3s_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 3
+     },
+     {
+      "alcohol": 3
+     },
+     {
+      "alcohol": 3
+     }
+    ]
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "H8",
+    "U09"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 12,
+    "same_alcohol_count": 4,
+    "special_count": 0,
+    "sum_alcohol": 12
+   },
+   "id": "P16A4_H8_006_quad_3s_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 3
+     },
+     {
+      "alcohol": 3
+     },
+     {
+      "alcohol": 3
+     },
+     {
+      "alcohol": 3
+     }
+    ]
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "H8",
+    "U09"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 10,
+    "same_alcohol_count": 2,
+    "special_count": 0,
+    "sum_alcohol": 7
+   },
+   "id": "P16A4_H8_007_pair_3s_plus_1_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 3
+     },
+     {
+      "alcohol": 3
+     },
+     {
+      "alcohol": 1
+     }
+    ]
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "H8",
+    "U09"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 24,
+    "same_alcohol_count": 2,
+    "special_count": 2,
+    "sum_alcohol": 6
+   },
+   "id": "P16A4_H8_008_special_pair_3s_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 3,
+      "is_special": 1
+     },
+     {
+      "alcohol": 3,
+      "is_special": 2
+     }
+    ]
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "H8",
+    "U09"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 43,
+    "same_alcohol_count": 2,
+    "special_count": 2,
+    "sum_alcohol": 19
+   },
+   "id": "P16A4_H8_009_special_mix_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 5,
+      "is_special": 1
+     },
+     {
+      "alcohol": 5
+     },
+     {
+      "alcohol": 9,
+      "is_special": 1
+     }
+    ]
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "H8",
+    "U09"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 0,
+    "same_alcohol_count": 1,
+    "special_count": 0,
+    "sum_alcohol": -5
+   },
+   "id": "P16A4_H8_010_negative_base_zero_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": -5
+     }
+    ]
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "H8",
+    "U09"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 27,
+    "same_alcohol_count": 2,
+    "special_count": 0,
+    "sum_alcohol": 6
+   },
+   "id": "P16A4_H8_011_multipliers_1_5_2_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 3
+     },
+     {
+      "alcohol": 3
+     }
+    ],
+    "mult_a": 1.5,
+    "mult_b": 2.0
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "H8",
+    "U09"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 18,
+    "same_alcohol_count": 2,
+    "special_count": 0,
+    "sum_alcohol": 6
+   },
+   "id": "P16A4_H8_012_multiplier_negative_fallback_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 3
+     },
+     {
+      "alcohol": 3
+     }
+    ],
+    "mult_a": -1.0,
+    "mult_b": 2.0
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "H8",
+    "U09"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 4,
+    "same_alcohol_count": 1,
+    "special_count": 0,
+    "sum_alcohol": 4
+   },
+   "id": "P16A4_H8_013_ignores_none_deck_bonus",
+   "inputs": {
+    "components": [
+     null,
+     {
+      "alcohol": 4
+     },
+     null
+    ]
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "H8",
+    "U09"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 38,
+    "same_alcohol_count": 3,
+    "special_count": 0,
+    "sum_alcohol": 19
+   },
+   "id": "P16A4_H8_014_two_pairs_plus_triple_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 2
+     },
+     {
+      "alcohol": 2
+     },
+     {
+      "alcohol": 5
+     },
+     {
+      "alcohol": 5
+     },
+     {
+      "alcohol": 5
+     }
+    ]
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "H8",
+    "U09"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 8,
+    "same_alcohol_count": 3,
+    "special_count": 2,
+    "sum_alcohol": -6
+   },
+   "id": "P16A4_H8_015_triple_special_negative_base_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": -2,
+      "is_special": 1
+     },
+     {
+      "alcohol": -2,
+      "is_special": 1
+     },
+     {
+      "alcohol": -2
+     }
+    ]
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "H8",
+    "U09"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 8,
+    "same_alcohol_count": 2,
+    "special_count": 0,
+    "sum_alcohol": 6
+   },
+   "id": "P16A4_H8_016_fractional_multiplier_floor_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 3
+     },
+     {
+      "alcohol": 3
+     }
+    ],
+    "mult_a": 0.9999,
+    "mult_b": 1.0
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "H8",
+    "U09"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 0,
+    "same_alcohol_count": 1,
+    "special_count": 0,
+    "sum_alcohol": 4
+   },
+   "id": "P16A4_H8_017_zero_multiplier_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 4
+     }
+    ],
+    "mult_a": 0.0
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "H8",
+    "U09"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 2147483647,
+    "same_alcohol_count": 1,
+    "special_count": 0,
+    "sum_alcohol": 4
+   },
+   "id": "P16A4_H8_018_huge_multiplier_clamp_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 4
+     }
+    ],
+    "mult_a": 1e+30,
+    "mult_b": 1.0
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "H8",
+    "U09"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 11,
+    "same_alcohol_count": 1,
+    "special_count": 1,
+    "sum_alcohol": 6
+   },
+   "id": "P16A4_H8_019_single_special_is_special_2_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 6,
+      "is_special": 2
+     }
+    ]
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "H8",
+    "U09"
+   ]
+  },
+  {
+   "expected": "+0",
+   "id": "P16A4_U18_001_zero_signed_text",
+   "inputs": {
+    "leading_space": false,
+    "value": 0
+   },
+   "runner": "make_signed_number_text",
+   "units": [
+    "U18"
+   ]
+  },
+  {
+   "expected": "+ 0",
+   "id": "P16A4_U18_002_zero_space_signed_text",
+   "inputs": {
+    "leading_space": true,
+    "value": 0
+   },
+   "runner": "make_signed_number_text",
+   "units": [
+    "U18"
+   ]
+  },
+  {
+   "expected": "+1",
+   "id": "P16A4_U18_003_pos1_signed_text",
+   "inputs": {
+    "leading_space": false,
+    "value": 1
+   },
+   "runner": "make_signed_number_text",
+   "units": [
+    "U18"
+   ]
+  },
+  {
+   "expected": "+28",
+   "id": "P16A4_U18_004_pos28_signed_text",
+   "inputs": {
+    "leading_space": false,
+    "value": 28
+   },
+   "runner": "make_signed_number_text",
+   "units": [
+    "U18"
+   ]
+  },
+  {
+   "expected": "+ 28",
+   "id": "P16A4_U18_005_pos28_space_signed_text",
+   "inputs": {
+    "leading_space": true,
+    "value": 28
+   },
+   "runner": "make_signed_number_text",
+   "units": [
+    "U18"
+   ]
+  },
+  {
+   "expected": "-1",
+   "id": "P16A4_U18_006_neg1_signed_text",
+   "inputs": {
+    "leading_space": false,
+    "value": -1
+   },
+   "runner": "make_signed_number_text",
+   "units": [
+    "U18"
+   ]
+  },
+  {
+   "expected": "-28",
+   "id": "P16A4_U18_007_neg28_signed_text",
+   "inputs": {
+    "leading_space": false,
+    "value": -28
+   },
+   "runner": "make_signed_number_text",
+   "units": [
+    "U18"
+   ]
+  },
+  {
+   "expected": "- 28",
+   "id": "P16A4_U18_008_neg28_space_signed_text",
+   "inputs": {
+    "leading_space": true,
+    "value": -28
+   },
+   "runner": "make_signed_number_text",
+   "units": [
+    "U18"
+   ]
+  },
+  {
+   "expected": "-2,147,483,648",
+   "id": "P16A4_U18_009_intmin_signed_text",
+   "inputs": {
+    "leading_space": false,
+    "value": -2147483648
+   },
+   "runner": "make_signed_number_text",
+   "units": [
+    "U18"
+   ]
+  },
+  {
+   "expected": "+ 2,147,483,647",
+   "id": "P16A4_U18_010_intmax_space_signed_text",
+   "inputs": {
+    "leading_space": true,
+    "value": 2147483647
+   },
+   "runner": "make_signed_number_text",
+   "units": [
+    "U18"
+   ]
+  },
+  {
+   "expected": "+1,234",
+   "id": "P16A4_U18_011_pos1234_identity_signed_text",
+   "inputs": {
+    "leading_space": false,
+    "value": 1234
+   },
+   "runner": "make_signed_number_text",
+   "units": [
+    "U18"
+   ]
+  },
+  {
+   "expected": "- 1,234",
+   "id": "P16A4_U18_012_neg1234_space_identity_signed_text",
+   "inputs": {
+    "leading_space": true,
+    "value": -1234
+   },
+   "runner": "make_signed_number_text",
+   "units": [
+    "U18"
+   ]
+  },
+  {
+   "expected": 1,
+   "id": "P16A4_U12_001_same_coin_step",
+   "inputs": {
+    "current": 10,
+    "goal": 10
+   },
+   "runner": "wb_coin_step",
+   "units": [
+    "U12"
+   ]
+  },
+  {
+   "expected": 1,
+   "id": "P16A4_U12_002_diff1_coin_step",
+   "inputs": {
+    "current": 10,
+    "goal": 11
+   },
+   "runner": "wb_coin_step",
+   "units": [
+    "U12"
+   ]
+  },
+  {
+   "expected": 1,
+   "id": "P16A4_U12_003_diff25_coin_step",
+   "inputs": {
+    "current": 0,
+    "goal": 25
+   },
+   "runner": "wb_coin_step",
+   "units": [
+    "U12"
+   ]
+  },
+  {
+   "expected": 2,
+   "id": "P16A4_U12_004_diff26_coin_step",
+   "inputs": {
+    "current": 0,
+    "goal": 26
+   },
+   "runner": "wb_coin_step",
+   "units": [
+    "U12"
+   ]
+  },
+  {
+   "expected": 2,
+   "id": "P16A4_U12_005_diff50_coin_step",
+   "inputs": {
+    "current": 0,
+    "goal": 50
+   },
+   "runner": "wb_coin_step",
+   "units": [
+    "U12"
+   ]
+  },
+  {
+   "expected": 3,
+   "id": "P16A4_U12_006_diff51_coin_step",
+   "inputs": {
+    "current": 0,
+    "goal": 51
+   },
+   "runner": "wb_coin_step",
+   "units": [
+    "U12"
+   ]
+  },
+  {
+   "expected": 1,
+   "id": "P16A4_U12_007_neg_current_coin_step",
+   "inputs": {
+    "current": -5,
+    "goal": -30
+   },
+   "runner": "wb_coin_step",
+   "units": [
+    "U12"
+   ]
+  },
+  {
+   "expected": 1,
+   "id": "P16A4_U12_008_goal_negative_coin_step",
+   "inputs": {
+    "current": 2,
+    "goal": -3
+   },
+   "runner": "wb_coin_step",
+   "units": [
+    "U12"
+   ]
+  },
+  {
+   "expected": {
+    "final": 60,
+    "reached": true,
+    "step_from_start": 2,
+    "trace": [
+     12,
+     14,
+     16,
+     18,
+     20,
+     22,
+     24,
+     26,
+     28,
+     30,
+     32,
+     34,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60
+    ]
+   },
+   "id": "P16A4_U12_101_up_10_60_coin_tick_sequence",
+   "inputs": {
+    "current": 10,
+    "goal": 60,
+    "steps": 40
+   },
+   "runner": "wb_coin_tick_sequence",
+   "units": [
+    "U12"
+   ]
+  },
+  {
+   "expected": {
+    "final": 10,
+    "reached": true,
+    "step_from_start": 2,
+    "trace": [
+     58,
+     56,
+     54,
+     52,
+     50,
+     48,
+     46,
+     44,
+     42,
+     40,
+     38,
+     36,
+     34,
+     33,
+     32,
+     31,
+     30,
+     29,
+     28,
+     27,
+     26,
+     25,
+     24,
+     23,
+     22,
+     21,
+     20,
+     19,
+     18,
+     17,
+     16,
+     15,
+     14,
+     13,
+     12,
+     11,
+     10
+    ]
+   },
+   "id": "P16A4_U12_102_down_60_10_coin_tick_sequence",
+   "inputs": {
+    "current": 60,
+    "goal": 10,
+    "steps": 40
+   },
+   "runner": "wb_coin_tick_sequence",
+   "units": [
+    "U12"
+   ]
+  },
+  {
+   "expected": {
+    "final": 3,
+    "reached": true,
+    "step_from_start": 1,
+    "trace": [
+     1,
+     2,
+     3
+    ]
+   },
+   "id": "P16A4_U12_103_small_0_3_coin_tick_sequence",
+   "inputs": {
+    "current": 0,
+    "goal": 3,
+    "steps": 10
+   },
+   "runner": "wb_coin_tick_sequence",
+   "units": [
+    "U12"
+   ]
+  },
+  {
+   "expected": {
+    "final": 5,
+    "reached": true,
+    "step_from_start": 1,
+    "trace": [
+     5
+    ]
+   },
+   "id": "P16A4_U12_104_same_coin_tick_sequence",
+   "inputs": {
+    "current": 5,
+    "goal": 5,
+    "steps": 3
+   },
+   "runner": "wb_coin_tick_sequence",
+   "units": [
+    "U12"
+   ]
+  },
+  {
+   "expected": {
+    "final": -3,
+    "reached": true,
+    "step_from_start": 1,
+    "trace": [
+     1,
+     0,
+     -1,
+     -2,
+     -3
+    ]
+   },
+   "id": "P16A4_U12_105_negative_2_to_neg3_coin_tick_sequence",
+   "inputs": {
+    "current": 2,
+    "goal": -3,
+    "steps": 10
+   },
+   "runner": "wb_coin_tick_sequence",
+   "units": [
+    "U12"
+   ]
+  },
+  {
+   "expected": {
+    "final": 88,
+    "reached": false,
+    "step_from_start": 10,
+    "trace": [
+     10,
+     20,
+     30,
+     39,
+     48,
+     57,
+     65,
+     73,
+     81,
+     88
+    ]
+   },
+   "id": "P16A4_U12_106_large_0_250_coin_tick_sequence",
+   "inputs": {
+    "current": 0,
+    "goal": 250,
+    "steps": 10
+   },
+   "runner": "wb_coin_tick_sequence",
+   "units": [
+    "U12"
+   ]
+  },
+  {
+   "expected": false,
+   "id": "P16A4_U12_001_gain_coin_is_lose",
+   "inputs": {
+    "current": 10,
+    "goal": 60
+   },
+   "runner": "wb_coin_is_lose",
+   "units": [
+    "U12"
+   ]
+  },
+  {
+   "expected": true,
+   "id": "P16A4_U12_002_lose_coin_is_lose",
+   "inputs": {
+    "current": 60,
+    "goal": 10
+   },
+   "runner": "wb_coin_is_lose",
+   "units": [
+    "U12"
+   ]
+  },
+  {
+   "expected": false,
+   "id": "P16A4_U12_003_equal_coin_is_lose",
+   "inputs": {
+    "current": 10,
+    "goal": 10
+   },
+   "runner": "wb_coin_is_lose",
+   "units": [
+    "U12"
+   ]
+  },
+  {
+   "expected": {
+    "end_animation": "(0,1,1) PingPong 2.0",
+    "end_animation_note": "static bytecode only; visual intent unverified live",
+    "gain_label": "Format '+{value}' FName 0BB4363546FB9AD37A0EE494BCE17DB3",
+    "is_lose": "Current > Goal",
+    "se": [
+     "GainCoins",
+     "LoseCoins"
+    ],
+    "step": "max(1, (abs(Goal - Current) + 24) / 25) integer division",
+    "tick": "clamp(Goal, Current - Step, Current + Step)",
+    "timer_seconds": 0.02
+   },
+   "id": "P16A4_U12_201_coin_runtime_metadata",
+   "inputs": {},
+   "runner": "wb_coin_runtime_metadata",
+   "units": [
+    "U12"
+   ]
+  },
+  {
+   "expected": 2.0,
+   "id": "P16A4_U13_001_positive_board_rate",
+   "inputs": {
+    "count_up_length": 10,
+    "duration": 2.5,
+    "end_time": 0.5
+   },
+   "runner": "board_count_up_play_rate",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 0.0,
+   "id": "P16A4_U13_002_zero_length_board_rate",
+   "inputs": {
+    "count_up_length": 0,
+    "duration": 2.0,
+    "end_time": 0.5
+   },
+   "runner": "board_count_up_play_rate",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 1.0,
+   "id": "P16A4_U13_003_zero_duration_fallback_board_rate",
+   "inputs": {
+    "count_up_length": 5,
+    "duration": 0.0,
+    "end_time": 1.0
+   },
+   "runner": "board_count_up_play_rate",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 1.0,
+   "id": "P16A4_U13_004_negative_duration_fallback_board_rate",
+   "inputs": {
+    "count_up_length": 5,
+    "duration": -1.0,
+    "end_time": 1.0
+   },
+   "runner": "board_count_up_play_rate",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 2.0,
+   "id": "P16A4_U13_005_simple_ratio_board_rate",
+   "inputs": {
+    "count_up_length": 3,
+    "duration": 0.3,
+    "end_time": 0.2
+   },
+   "runner": "board_count_up_play_rate",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": {
+    "blocker": "B_BOARD_DURATION",
+    "duration_fallback": 1.0,
+    "duration_source": "MainGameRule.AlcoholUpdateEffectDuration (un-serialized)",
+    "formula": "CountUpLength * EndTime / Duration",
+    "layout_animations": [
+     "Change_INST",
+     "Change_OLD_INST"
+    ],
+    "layout_binding": "TextBlock_Score",
+    "layout_display_rate": "20/1",
+    "layout_playback_range_frames": [
+     0,
+     30001
+    ]
+   },
+   "id": "P16A4_U13_101_board_play_rate_contract",
+   "inputs": {},
+   "runner": "board_play_rate_contract",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": "",
+   "id": "P16A4_U16_001_hide_true_retry_text",
+   "inputs": {
+    "default_text": "Default",
+    "hide_retry_button": true,
+    "override_text": "Custom"
+   },
+   "runner": "resolve_retry_button_text",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": "Custom",
+   "id": "P16A4_U16_002_override_retry_text",
+   "inputs": {
+    "default_text": "Default",
+    "hide_retry_button": false,
+    "override_text": "Custom"
+   },
+   "runner": "resolve_retry_button_text",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": "Default",
+   "id": "P16A4_U16_003_empty_override_retry_text",
+   "inputs": {
+    "default_text": "Default",
+    "hide_retry_button": false,
+    "override_text": ""
+   },
+   "runner": "resolve_retry_button_text",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": "Default",
+   "id": "P16A4_U16_004_null_override_retry_text",
+   "inputs": {
+    "default_text": "Default",
+    "hide_retry_button": false,
+    "override_text": null
+   },
+   "runner": "resolve_retry_button_text",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": "",
+   "id": "P16A4_U16_005_default_empty_retry_text",
+   "inputs": {
+    "default_text": "",
+    "hide_retry_button": false,
+    "override_text": ""
+   },
+   "runner": "resolve_retry_button_text",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": "",
+   "id": "P16A4_U16_006_hide_beats_override_retry_text",
+   "inputs": {
+    "default_text": "",
+    "hide_retry_button": true,
+    "override_text": "Custom"
+   },
+   "runner": "resolve_retry_button_text",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": false,
+   "id": "P16A4_U16_1001_zero_is_level_up_only",
+   "inputs": {
+    "flag_byte_0x328": 0
+   },
+   "runner": "is_level_up_only",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": true,
+   "id": "P16A4_U16_1002_one_is_level_up_only",
+   "inputs": {
+    "flag_byte_0x328": 1
+   },
+   "runner": "is_level_up_only",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": false,
+   "id": "P16A4_U16_1003_high_byte_only_is_level_up_only",
+   "inputs": {
+    "flag_byte_0x328": 256
+   },
+   "runner": "is_level_up_only",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": true,
+   "id": "P16A4_U16_1004_low_byte_set_is_level_up_only",
+   "inputs": {
+    "flag_byte_0x328": 257
+   },
+   "runner": "is_level_up_only",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": true,
+   "id": "P16A4_U16_1005_mixed_is_level_up_only",
+   "inputs": {
+    "flag_byte_0x328": 4660
+   },
+   "runner": "is_level_up_only",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": 1,
+   "id": "P16A4_U16_2001_set_true_set_level_up_only",
+   "inputs": {
+    "flag_byte_0x328": 0,
+    "value": true
+   },
+   "runner": "set_level_up_only",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": 4608,
+   "id": "P16A4_U16_2002_set_false_preserve_set_level_up_only",
+   "inputs": {
+    "flag_byte_0x328": 4660,
+    "value": false
+   },
+   "runner": "set_level_up_only",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": 4609,
+   "id": "P16A4_U16_2003_set_true_preserve_set_level_up_only",
+   "inputs": {
+    "flag_byte_0x328": 4863,
+    "value": true
+   },
+   "runner": "set_level_up_only",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": 0,
+   "id": "P16A4_U16_2004_set_false_low_only_set_level_up_only",
+   "inputs": {
+    "flag_byte_0x328": 1,
+    "value": false
+   },
+   "runner": "set_level_up_only",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": true,
+   "id": "P16A4_U16_3001_true_challenge_check",
+   "inputs": {
+    "challenge_flag_3f0": 1,
+    "demo_build": false,
+    "subsystem_present": true
+   },
+   "runner": "challenge_check",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": false,
+   "id": "P16A4_U16_3002_zero_challenge_check",
+   "inputs": {
+    "challenge_flag_3f0": 0,
+    "demo_build": false,
+    "subsystem_present": true
+   },
+   "runner": "challenge_check",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": false,
+   "id": "P16A4_U16_3003_two_challenge_check",
+   "inputs": {
+    "challenge_flag_3f0": 2,
+    "demo_build": false,
+    "subsystem_present": true
+   },
+   "runner": "challenge_check",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": false,
+   "id": "P16A4_U16_3004_demo_challenge_check",
+   "inputs": {
+    "challenge_flag_3f0": 1,
+    "demo_build": true,
+    "subsystem_present": true
+   },
+   "runner": "challenge_check",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": false,
+   "id": "P16A4_U16_3005_no_subsystem_challenge_check",
+   "inputs": {
+    "challenge_flag_3f0": 1,
+    "demo_build": false,
+    "subsystem_present": false
+   },
+   "runner": "challenge_check",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": "From=NewGame?",
+   "id": "P16A4_U16_4001_default_retry_options",
+   "inputs": {},
+   "runner": "get_retry_open_level_options",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": "From=NewGame?",
+   "id": "P16A4_U16_4002_no_gi_retry_options",
+   "inputs": {
+    "has_gi": false
+   },
+   "runner": "get_retry_open_level_options",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": "From=NewGame?",
+   "id": "P16A4_U16_4003_no_subsystem_retry_options",
+   "inputs": {
+    "has_subsystem": false
+   },
+   "runner": "get_retry_open_level_options",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": "",
+   "id": "P16A4_U16_4004_challenge_retry_options",
+   "inputs": {
+    "challenge_flag_3f0": 1
+   },
+   "runner": "get_retry_open_level_options",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": "",
+   "id": "P16A4_U16_4005_challenge_beats_continue_retry_options",
+   "inputs": {
+    "challenge_flag_3f0": 1,
+    "continue_flag_1b7": 1
+   },
+   "runner": "get_retry_open_level_options",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": "From=NewGame?",
+   "id": "P16A4_U16_4006_demo_challenge_ignored_retry_options",
+   "inputs": {
+    "challenge_flag_3f0": 1,
+    "demo_build": true
+   },
+   "runner": "get_retry_open_level_options",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": "From=Continue?",
+   "id": "P16A4_U16_4007_continue_retry_options",
+   "inputs": {
+    "continue_flag_1b7": 1
+   },
+   "runner": "get_retry_open_level_options",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": "From=Continue?",
+   "id": "P16A4_U16_4008_continue_beats_1d4_retry_options",
+   "inputs": {
+    "continue_flag_1b7": 1,
+    "flag_1d4": 1
+   },
+   "runner": "get_retry_open_level_options",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": "",
+   "id": "P16A4_U16_4009_1d4_retry_options",
+   "inputs": {
+    "flag_1d4": 1
+   },
+   "runner": "get_retry_open_level_options",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": "",
+   "id": "P16A4_U16_4010_1b5_retry_options",
+   "inputs": {
+    "flag_1b5": 1
+   },
+   "runner": "get_retry_open_level_options",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": {
+    "flag_after": false,
+    "post_action_invoked": false,
+    "return": false
+   },
+   "id": "P16A4_U16_5001_no_gi_setup_challenge",
+   "inputs": {
+    "has_gi": false
+   },
+   "runner": "setup_challenge_game_over",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": {
+    "flag_after": true,
+    "post_action_invoked": false,
+    "return": false
+   },
+   "id": "P16A4_U16_5002_not_challenge_setup_challenge",
+   "inputs": {
+    "challenge_flag_3f0": 0,
+    "flag_0x341": true
+   },
+   "runner": "setup_challenge_game_over",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": {
+    "flag_after": true,
+    "post_action_invoked": false,
+    "return": true
+   },
+   "id": "P16A4_U16_5003_challenge_post_false_setup_challenge",
+   "inputs": {
+    "challenge_flag_3f0": 1,
+    "post_action": false
+   },
+   "runner": "setup_challenge_game_over",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": {
+    "flag_after": true,
+    "post_action_invoked": true,
+    "return": true
+   },
+   "id": "P16A4_U16_5004_challenge_post_true_setup_challenge",
+   "inputs": {
+    "challenge_flag_3f0": 1,
+    "post_action": true
+   },
+   "runner": "setup_challenge_game_over",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": {
+    "flag_after": false,
+    "post_action_invoked": false,
+    "return": false
+   },
+   "id": "P16A4_U16_5005_demo_setup_challenge",
+   "inputs": {
+    "challenge_flag_3f0": 1,
+    "demo_build": true
+   },
+   "runner": "setup_challenge_game_over",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": {
+    "array_cleared": true,
+    "delegate_cleared": true,
+    "invoked": [
+     "d1",
+     "d2"
+    ],
+    "notified": true
+   },
+   "id": "P16A4_U16_601_notify_first",
+   "inputs": {
+    "already_notified": false,
+    "delegates": [
+     "d1",
+     null,
+     "d2"
+    ]
+   },
+   "runner": "notify_growth_finished",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": {
+    "array_cleared": false,
+    "delegate_cleared": false,
+    "invoked": [],
+    "notified": true
+   },
+   "id": "P16A4_U16_602_notify_already",
+   "inputs": {
+    "already_notified": true,
+    "delegates": [
+     "d1",
+     "d2"
+    ]
+   },
+   "runner": "notify_growth_finished",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": {
+    "path": "copy_0x100_from_1c8_plus_0x280_to_3d8_plus_0x280",
+    "sets_0x41c": true,
+    "status_0x2c": 128,
+    "status_0x30": -1
+   },
+   "id": "P16A4_U16_701_all_true_apply_growth",
+   "inputs": {
+    "conds": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "runner": "apply_game_over_growth",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": {
+    "path": "reset_zero_0x100_at_3d8_plus_0x280",
+    "sets_0x41c": true,
+    "status_0x2c": 128,
+    "status_0x30": -1
+   },
+   "id": "P16A4_U16_702_reset_apply_growth",
+   "inputs": {
+    "conds": [
+     false,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "runner": "apply_game_over_growth",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": {
+    "path": "no_widget",
+    "sets_0x41c": true,
+    "status_0x2c": 128,
+    "status_0x30": -1
+   },
+   "id": "P16A4_U16_703_no_widget_apply_growth",
+   "inputs": {
+    "conds": [
+     true,
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "runner": "apply_game_over_growth",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": {
+    "path": "no_widget",
+    "sets_0x41c": true,
+    "status_0x2c": 128,
+    "status_0x30": -1
+   },
+   "id": "P16A4_U16_704_empty_apply_growth",
+   "inputs": {
+    "conds": []
+   },
+   "runner": "apply_game_over_growth",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": {
+    "descriptors": [
+     {
+      "fallback": "酔い度上限",
+      "fallback_va": 5495835200,
+      "field": "AlcoholMax",
+      "key": "SYS_05BTN_MNU_020",
+      "key_va": 5495835216,
+      "row_offset": 16
+     },
+     {
+      "fallback": "初期トリック使用可能数",
+      "fallback_va": 5495835256,
+      "field": "TrickCount",
+      "key": "SYS_05BTN_MNU_022",
+      "key_va": 5495835280,
+      "row_offset": 20
+     },
+     {
+      "fallback": "手札上限",
+      "fallback_va": 5495835320,
+      "field": "HandLimit",
+      "key": "SYS_05BTN_MNU_023",
+      "key_va": 5495835336,
+      "row_offset": 24
+     },
+     {
+      "fallback": "残機（ロウソクの数）",
+      "fallback_va": 5495835376,
+      "field": "LP",
+      "key": "SYS_05BTN_MNU_021",
+      "key_va": 5495835400,
+      "row_offset": 28
+     }
+    ],
+    "row1_params": [
+     {
+      "display_fallback": "酔い度上限",
+      "display_key": "SYS_05BTN_MNU_020",
+      "display_key_va": 5495835216,
+      "field": "AlcoholMax",
+      "new_value": 15,
+      "old_value": 15,
+      "parameter_name": "酔い度上限",
+      "parameter_name_va": 5495835200,
+      "row_offset": 16
+     },
+     {
+      "display_fallback": "初期トリック使用可能数",
+      "display_key": "SYS_05BTN_MNU_022",
+      "display_key_va": 5495835280,
+      "field": "TrickCount",
+      "new_value": 0,
+      "old_value": 0,
+      "parameter_name": "初期トリック使用可能数",
+      "parameter_name_va": 5495835256,
+      "row_offset": 20
+     },
+     {
+      "display_fallback": "手札上限",
+      "display_key": "SYS_05BTN_MNU_023",
+      "display_key_va": 5495835336,
+      "field": "HandLimit",
+      "new_value": 2,
+      "old_value": 2,
+      "parameter_name": "手札上限",
+      "parameter_name_va": 5495835320,
+      "row_offset": 24
+     },
+     {
+      "display_fallback": "残機（ロウソクの数）",
+      "display_key": "SYS_05BTN_MNU_021",
+      "display_key_va": 5495835400,
+      "field": "LP",
+      "new_value": 0,
+      "old_value": 0,
+      "parameter_name": "残機（ロウソクの数）",
+      "parameter_name_va": 5495835376,
+      "row_offset": 28
+     }
+    ],
+    "row1_to_row3_diff": [
+     {
+      "display_fallback": "酔い度上限",
+      "display_key": "SYS_05BTN_MNU_020",
+      "display_key_va": 5495835216,
+      "field": "AlcoholMax",
+      "new_value": 17,
+      "old_value": 15,
+      "parameter_name": "酔い度上限",
+      "parameter_name_va": 5495835200,
+      "row_offset": 16
+     },
+     {
+      "display_fallback": "手札上限",
+      "display_key": "SYS_05BTN_MNU_023",
+      "display_key_va": 5495835336,
+      "field": "HandLimit",
+      "new_value": 3,
+      "old_value": 2,
+      "parameter_name": "手札上限",
+      "parameter_name_va": 5495835320,
+      "row_offset": 24
+     },
+     {
+      "display_fallback": "残機（ロウソクの数）",
+      "display_key": "SYS_05BTN_MNU_021",
+      "display_key_va": 5495835400,
+      "field": "LP",
+      "new_value": 1,
+      "old_value": 0,
+      "parameter_name": "残機（ロウソクの数）",
+      "parameter_name_va": 5495835376,
+      "row_offset": 28
+     }
+    ]
+   },
+   "id": "P16A4_H4_001_level_descriptors",
+   "inputs": {},
+   "runner": "level_descriptors",
+   "units": [
+    "H4",
+    "U04"
+   ]
+  },
+  {
+   "expected": [
+    {
+     "display_fallback": "酔い度上限",
+     "display_key": "SYS_05BTN_MNU_020",
+     "display_key_va": 5495835216,
+     "field": "AlcoholMax",
+     "new_value": 15,
+     "old_value": 15,
+     "parameter_name": "酔い度上限",
+     "parameter_name_va": 5495835200,
+     "row_offset": 16
+    },
+    {
+     "display_fallback": "初期トリック使用可能数",
+     "display_key": "SYS_05BTN_MNU_022",
+     "display_key_va": 5495835280,
+     "field": "TrickCount",
+     "new_value": 0,
+     "old_value": 0,
+     "parameter_name": "初期トリック使用可能数",
+     "parameter_name_va": 5495835256,
+     "row_offset": 20
+    },
+    {
+     "display_fallback": "手札上限",
+     "display_key": "SYS_05BTN_MNU_023",
+     "display_key_va": 5495835336,
+     "field": "HandLimit",
+     "new_value": 2,
+     "old_value": 2,
+     "parameter_name": "手札上限",
+     "parameter_name_va": 5495835320,
+     "row_offset": 24
+    },
+    {
+     "display_fallback": "残機（ロウソクの数）",
+     "display_key": "SYS_05BTN_MNU_021",
+     "display_key_va": 5495835400,
+     "field": "LP",
+     "new_value": 0,
+     "old_value": 0,
+     "parameter_name": "残機（ロウソクの数）",
+     "parameter_name_va": 5495835376,
+     "row_offset": 28
+    }
+   ],
+   "id": "P16A4_H4_002_params_row1",
+   "inputs": {
+    "row": {
+     "AlcoholMax": 15,
+     "HandLimit": 2,
+     "LP": 0,
+     "TrickCount": 0
+    }
+   },
+   "runner": "make_level_params_from_row",
+   "units": [
+    "H4",
+    "U04"
+   ]
+  },
+  {
+   "expected": [
+    {
+     "display_fallback": "酔い度上限",
+     "display_key": "SYS_05BTN_MNU_020",
+     "display_key_va": 5495835216,
+     "field": "AlcoholMax",
+     "new_value": 20,
+     "old_value": 20,
+     "parameter_name": "酔い度上限",
+     "parameter_name_va": 5495835200,
+     "row_offset": 16
+    },
+    {
+     "display_fallback": "初期トリック使用可能数",
+     "display_key": "SYS_05BTN_MNU_022",
+     "display_key_va": 5495835280,
+     "field": "TrickCount",
+     "new_value": 1,
+     "old_value": 1,
+     "parameter_name": "初期トリック使用可能数",
+     "parameter_name_va": 5495835256,
+     "row_offset": 20
+    },
+    {
+     "display_fallback": "手札上限",
+     "display_key": "SYS_05BTN_MNU_023",
+     "display_key_va": 5495835336,
+     "field": "HandLimit",
+     "new_value": 4,
+     "old_value": 4,
+     "parameter_name": "手札上限",
+     "parameter_name_va": 5495835320,
+     "row_offset": 24
+    },
+    {
+     "display_fallback": "残機（ロウソクの数）",
+     "display_key": "SYS_05BTN_MNU_021",
+     "display_key_va": 5495835400,
+     "field": "LP",
+     "new_value": 1,
+     "old_value": 1,
+     "parameter_name": "残機（ロウソクの数）",
+     "parameter_name_va": 5495835376,
+     "row_offset": 28
+    }
+   ],
+   "id": "P16A4_H4_003_params_row6",
+   "inputs": {
+    "row": {
+     "AlcoholMax": 20,
+     "HandLimit": 4,
+     "LP": 1,
+     "TrickCount": 1
+    }
+   },
+   "runner": "make_level_params_from_row",
+   "units": [
+    "H4",
+    "U04"
+   ]
+  },
+  {
+   "expected": [
+    {
+     "display_fallback": "酔い度上限",
+     "display_key": "SYS_05BTN_MNU_020",
+     "display_key_va": 5495835216,
+     "field": "AlcoholMax",
+     "new_value": 17,
+     "old_value": 15,
+     "parameter_name": "酔い度上限",
+     "parameter_name_va": 5495835200,
+     "row_offset": 16
+    },
+    {
+     "display_fallback": "手札上限",
+     "display_key": "SYS_05BTN_MNU_023",
+     "display_key_va": 5495835336,
+     "field": "HandLimit",
+     "new_value": 3,
+     "old_value": 2,
+     "parameter_name": "手札上限",
+     "parameter_name_va": 5495835320,
+     "row_offset": 24
+    },
+    {
+     "display_fallback": "残機（ロウソクの数）",
+     "display_key": "SYS_05BTN_MNU_021",
+     "display_key_va": 5495835400,
+     "field": "LP",
+     "new_value": 1,
+     "old_value": 0,
+     "parameter_name": "残機（ロウソクの数）",
+     "parameter_name_va": 5495835376,
+     "row_offset": 28
+    }
+   ],
+   "id": "P16A4_H4_004_diff_1_to_3",
+   "inputs": {
+    "new_row": {
+     "AlcoholMax": 17,
+     "HandLimit": 3,
+     "LP": 1,
+     "TrickCount": 0
+    },
+    "old_row": {
+     "AlcoholMax": 15,
+     "HandLimit": 2,
+     "LP": 0,
+     "TrickCount": 0
+    }
+   },
+   "runner": "make_level_up_param_diff",
+   "units": [
+    "H4",
+    "U04"
+   ]
+  },
+  {
+   "expected": [
+    {
+     "display_fallback": "酔い度上限",
+     "display_key": "SYS_05BTN_MNU_020",
+     "display_key_va": 5495835216,
+     "field": "AlcoholMax",
+     "new_value": 20,
+     "old_value": 15,
+     "parameter_name": "酔い度上限",
+     "parameter_name_va": 5495835200,
+     "row_offset": 16
+    },
+    {
+     "display_fallback": "初期トリック使用可能数",
+     "display_key": "SYS_05BTN_MNU_022",
+     "display_key_va": 5495835280,
+     "field": "TrickCount",
+     "new_value": 1,
+     "old_value": 0,
+     "parameter_name": "初期トリック使用可能数",
+     "parameter_name_va": 5495835256,
+     "row_offset": 20
+    },
+    {
+     "display_fallback": "手札上限",
+     "display_key": "SYS_05BTN_MNU_023",
+     "display_key_va": 5495835336,
+     "field": "HandLimit",
+     "new_value": 4,
+     "old_value": 2,
+     "parameter_name": "手札上限",
+     "parameter_name_va": 5495835320,
+     "row_offset": 24
+    },
+    {
+     "display_fallback": "残機（ロウソクの数）",
+     "display_key": "SYS_05BTN_MNU_021",
+     "display_key_va": 5495835400,
+     "field": "LP",
+     "new_value": 1,
+     "old_value": 0,
+     "parameter_name": "残機（ロウソクの数）",
+     "parameter_name_va": 5495835376,
+     "row_offset": 28
+    }
+   ],
+   "id": "P16A4_H4_005_diff_1_to_6",
+   "inputs": {
+    "new_row": {
+     "AlcoholMax": 20,
+     "HandLimit": 4,
+     "LP": 1,
+     "TrickCount": 1
+    },
+    "old_row": {
+     "AlcoholMax": 15,
+     "HandLimit": 2,
+     "LP": 0,
+     "TrickCount": 0
+    }
+   },
+   "runner": "make_level_up_param_diff",
+   "units": [
+    "H4",
+    "U04"
+   ]
+  },
+  {
+   "expected": [
+    {
+     "display_fallback": "酔い度上限",
+     "display_key": "SYS_05BTN_MNU_020",
+     "display_key_va": 5495835216,
+     "field": "AlcoholMax",
+     "new_value": 16,
+     "old_value": 15,
+     "parameter_name": "酔い度上限",
+     "parameter_name_va": 5495835200,
+     "row_offset": 16
+    },
+    {
+     "display_fallback": "手札上限",
+     "display_key": "SYS_05BTN_MNU_023",
+     "display_key_va": 5495835336,
+     "field": "HandLimit",
+     "new_value": 3,
+     "old_value": 2,
+     "parameter_name": "手札上限",
+     "parameter_name_va": 5495835320,
+     "row_offset": 24
+    }
+   ],
+   "id": "P16A4_H4_006_diff_1_to_2",
+   "inputs": {
+    "new_row": {
+     "AlcoholMax": 16,
+     "HandLimit": 3,
+     "LP": 0,
+     "TrickCount": 0
+    },
+    "old_row": {
+     "AlcoholMax": 15,
+     "HandLimit": 2,
+     "LP": 0,
+     "TrickCount": 0
+    }
+   },
+   "runner": "make_level_up_param_diff",
+   "units": [
+    "H4",
+    "U04"
+   ]
+  },
+  {
+   "expected": [
+    {
+     "display_fallback": "初期トリック使用可能数",
+     "display_key": "SYS_05BTN_MNU_022",
+     "display_key_va": 5495835280,
+     "field": "TrickCount",
+     "new_value": 1,
+     "old_value": 0,
+     "parameter_name": "初期トリック使用可能数",
+     "parameter_name_va": 5495835256,
+     "row_offset": 20
+    },
+    {
+     "display_fallback": "残機（ロウソクの数）",
+     "display_key": "SYS_05BTN_MNU_021",
+     "display_key_va": 5495835400,
+     "field": "LP",
+     "new_value": 3,
+     "old_value": 0,
+     "parameter_name": "残機（ロウソクの数）",
+     "parameter_name_va": 5495835376,
+     "row_offset": 28
+    }
+   ],
+   "id": "P16A4_H4_007_diff_conditional",
+   "inputs": {
+    "new_row": {
+     "AlcoholMax": 15,
+     "HandLimit": 2,
+     "LP": 3,
+     "TrickCount": 1
+    },
+    "old_row": {
+     "AlcoholMax": 15,
+     "HandLimit": 2,
+     "LP": 0,
+     "TrickCount": 0
+    }
+   },
+   "runner": "make_level_up_param_diff",
+   "units": [
+    "H4",
+    "U04"
+   ]
+  },
+  {
+   "expected": {
+    "add_battle_xp": "WB_GameOver calls AddBattleXP(GetRunAlcoholConsumed()) @710",
+    "callbacks": {
+     "OnPressedLeftFast": "Title",
+     "OnPressedRightFast": "Retry"
+    },
+    "coin_gating": "GetCoin() < UseMoneyCount disables; no deduction",
+    "is_level_up_only": "notify growth is skipped",
+    "retry_key": "SYS_05BTN_TTL_000",
+    "retry_text": "ResolveRetryButtonText(SYS_05BTN_TTL_000)",
+    "source": "WB_GameOver K2 bytecode @2771-@3095",
+    "title_key": "SYS_05BTN_END_000",
+    "use_money": false,
+    "widget": "WB_Choise"
+   },
+   "id": "P16A4_U16_801_game_over_choice_contract",
+   "inputs": {},
+   "runner": "game_over_choice_contract",
+   "units": [
+    "U16"
+   ]
+  },
+  {
+   "expected": {
+    "base_score": "TextBlock_Basic = OutSumAlcohol",
+    "challenge_bonus_se": "only when OutSameAlcoholCount == 3",
+    "coin_bonus": "TextBlock_CoinBonus = MakeSignedNumberText(OutBonusResult)",
+    "coin_bonus_cdo_placeholder": "+28",
+    "coin_bonus_row_visible_when_configured": true,
+    "house_special": "TextBlock_Special = OutSpecialDrinkCount * 5",
+    "labels": [
+     "SYS_05BTN_ING_010",
+     "SYS_05BTN_ING_011",
+     "SYS_05BTN_ING_012",
+     "SYS_05BTN_ING_013"
+    ],
+    "open_info_panel_se": "always",
+    "type_bonus": {
+     "0": "0",
+     "1": "0",
+     "2": "x 1.5",
+     "3": "x 2"
+    },
+    "type_bonus_other": "0"
+   },
+   "id": "P16A4_H8_201_deck_display_contract",
+   "inputs": {},
+   "runner": "deck_bonus_display_contract",
+   "units": [
+    "H8",
+    "U09"
+   ]
+  },
+  {
+   "expected": {
+    "CS_Battle_Draw": {
+     "commands": [
+      "AddCoinBattleWin",
+      "HideCoinUI"
+     ],
+     "exec_order": [
+      26,
+      30
+     ]
+    },
+    "CS_Battle_Lose": {
+     "commands": [],
+     "exec_order": []
+    },
+    "CS_Battle_Win": {
+     "commands": [
+      "AddCoinBattleWin",
+      "HideCoinUI",
+      "HideOverkillBonus",
+      "ShowLevelUp"
+     ],
+     "exec_order": [
+      26,
+      53,
+      54,
+      60
+     ]
+    },
+    "CS_EVENT_010_00": {
+     "commands": [
+      "AddCoinBattleWin",
+      "HideCoinUI",
+      "HideOverkillBonus",
+      "HideCoinUI",
+      "ShowLevelUp"
+     ],
+     "exec_order": [
+      8,
+      20,
+      21,
+      41,
+      44
+     ]
+    },
+    "CS_EVENT_100_00": {
+     "commands": [
+      "ShowGrowthScreen(RetryText=SYS_05BTN_END_020)"
+     ],
+     "exec_order": [
+      40
+     ]
+    },
+    "CS_EVENT_110_00": {
+     "commands": [
+      "ShowOverkillBonus(Text=SYS_05BTN_ING_070)",
+      "AddCoinBattleWin"
+     ],
+     "exec_order": [
+      39,
+      40
+     ]
+    },
+    "CS_EVENT_CHALLENGE_100_00": {
+     "commands": [
+      "ShowGrowthScreenLeftOnly"
+     ],
+     "exec_order": [
+      74
+     ]
+    },
+    "CS_EVENT_END03_00/END05_00/END06_00/END07_01/END08_00/END09_00": {
+     "commands": [
+      "ShowGrowthScreen(RetryText=SYS_05BTN_END_020)"
+     ]
+    },
+    "CS_EVENT_END10_00": {
+     "commands": [
+      "ShowGrowthScreenLeftOnly"
+     ],
+     "exec_order": [
+      105
+     ]
+    }
+   },
+   "id": "P16A4_U16_802_result_flow_contract",
+   "inputs": {},
+   "runner": "result_flow_contract",
+   "units": [
+    "U16"
+   ]
+  }
+ ]
+}

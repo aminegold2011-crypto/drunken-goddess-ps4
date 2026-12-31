@@ -1,0 +1,679 @@
+{
+  "schema": "dgps4.p18.agent33.animation_audit/1",
+  "source": "analysis/ui/layouts/widgets/**/*.json (committed derived layout JSON only)",
+  "layouts": 101,
+  "widgets": 1028,
+  "animated_layouts": 33,
+  "animated_layout_names": [
+    "WB_AutoSaveToast",
+    "WB_Boot",
+    "WB_Choise",
+    "WB_ChoiseHandItem_Right",
+    "WB_Coin",
+    "WB_CoinFlipResult",
+    "WB_ComicEvent",
+    "WB_CommonDialogue",
+    "WB_Common_Frame",
+    "WB_GameMenu",
+    "WB_GameOver",
+    "WB_GameOver_Gauge",
+    "WB_GameOver_StatusUp",
+    "WB_InteractInputButton",
+    "WB_MainGame_Board_Score",
+    "WB_MainGame_CurrentFamRule",
+    "WB_MainGame_DialogueText",
+    "WB_MainGame_DrawCard",
+    "WB_MainGame_DrinkDeckBonus",
+    "WB_MainGame_DrinkResult",
+    "WB_MainGame_DrinkResult_Number",
+    "WB_MainGame_Rope",
+    "WB_MainGame_RountTurnCount",
+    "WB_MainGame_RunSkill",
+    "WB_MainGame_SelectGlassGuide",
+    "WB_MainGame_SkillCard",
+    "WB_MainGame_SkillCard_Draw",
+    "WB_MessageBlackBelt",
+    "WB_PlayerAnimation",
+    "WB_SearchLevelRoundBanner",
+    "WB_SearchMode",
+    "WB_Setting_Confirm",
+    "WB_Title"
+  ],
+  "animations": 77,
+  "bindings": 139,
+  "empty_animations": [
+    {
+      "asset": "WB_Coin",
+      "animation": "Out_INST"
+    }
+  ],
+  "track_classes": {
+    "MovieScene2DTransformTrack": 83,
+    "MovieSceneByteTrack": 3,
+    "MovieSceneFloatTrack": 97
+  },
+  "float_properties": {
+    "BlurStrength": 3,
+    "RenderOpacity": 94
+  },
+  "opacity_tracks": 94,
+  "blur_strength_tracks_count": 3,
+  "transform_sections": 83,
+  "visibility_tracks_count": 3,
+  "transform_channel_presence": {
+    "Rotation": 44,
+    "Scale": 51,
+    "Shear": 44,
+    "Translation": 76
+  },
+  "transform_channel_combos": {
+    "Scale": 7,
+    "Translation": 32,
+    "Translation+Rotation+Scale+Shear": 44
+  },
+  "scale_only_transform_sections": {
+    "count": 7,
+    "entries": [
+      {
+        "asset": "WB_Common_Frame",
+        "animation": "FadeIn_INST",
+        "widget": "Frame",
+        "channels": [
+          "Scale"
+        ],
+        "scale_x_first_last": [
+          1.06,
+          1.0
+        ],
+        "scale_y_first_last": [
+          1.06,
+          1.0
+        ],
+        "scale_x_keys": 2,
+        "interp": [
+          "RCIM_Cubic"
+        ]
+      },
+      {
+        "asset": "WB_Common_Frame",
+        "animation": "FadeOut_INST",
+        "widget": "Frame",
+        "channels": [
+          "Scale"
+        ],
+        "scale_x_first_last": [
+          1.0,
+          1.06
+        ],
+        "scale_y_first_last": [
+          1.0,
+          1.06
+        ],
+        "scale_x_keys": 2,
+        "interp": [
+          "RCIM_Cubic"
+        ]
+      },
+      {
+        "asset": "WB_GameMenu",
+        "animation": "In_INST",
+        "widget": "WB_Common_Frame",
+        "channels": [
+          "Scale"
+        ],
+        "scale_x_first_last": [
+          1.05,
+          1.0
+        ],
+        "scale_y_first_last": [
+          1.05,
+          1.0
+        ],
+        "scale_x_keys": 2,
+        "interp": [
+          "RCIM_Cubic"
+        ]
+      },
+      {
+        "asset": "WB_GameMenu",
+        "animation": "Out_INST",
+        "widget": "Root",
+        "channels": [
+          "Scale"
+        ],
+        "scale_x_first_last": [
+          1.0,
+          0.97
+        ],
+        "scale_y_first_last": [
+          1.0,
+          0.97
+        ],
+        "scale_x_keys": 2,
+        "interp": [
+          "RCIM_Cubic"
+        ]
+      },
+      {
+        "asset": "WB_GameOver",
+        "animation": "FadeIn_INST",
+        "widget": "Frame",
+        "channels": [
+          "Scale"
+        ],
+        "scale_x_first_last": [
+          1.06,
+          1.0
+        ],
+        "scale_y_first_last": [
+          1.06,
+          1.0
+        ],
+        "scale_x_keys": 2,
+        "interp": [
+          "RCIM_Cubic"
+        ]
+      },
+      {
+        "asset": "WB_GameOver",
+        "animation": "FadeOut_INST",
+        "widget": "Frame",
+        "channels": [
+          "Scale"
+        ],
+        "scale_x_first_last": [
+          1.0,
+          1.06
+        ],
+        "scale_y_first_last": [
+          1.0,
+          1.06
+        ],
+        "scale_x_keys": 2,
+        "interp": [
+          "RCIM_Cubic"
+        ]
+      },
+      {
+        "asset": "WB_MainGame_SkillCard_Draw",
+        "animation": "ChangeToCard_INST",
+        "widget": "Image",
+        "channels": [
+          "Scale"
+        ],
+        "scale_x_first_last": [
+          1.39,
+          1.0
+        ],
+        "scale_y_first_last": [
+          0.4,
+          1.0
+        ],
+        "scale_x_keys": 10,
+        "interp": [
+          "RCIM_Constant"
+        ]
+      }
+    ]
+  },
+  "single_channel_transform_curves": [
+    {
+      "asset": "WB_MainGame_SkillCard",
+      "animation": "Error_INST",
+      "widget": "Overlay_13",
+      "class": "MovieScene2DTransformTrack",
+      "channel": "Translation",
+      "channels_in_group": 1
+    }
+  ],
+  "shear": {
+    "sections_with_shear_channel": 44,
+    "nonzero_key_values": 0,
+    "widgets_with_nonzero_render_transform_shear_properties": 0,
+    "widgets_with_render_transform": 89,
+    "renderer_support": "RenderTransformData in src/ui/runtime/ui_types.h has no shear fields; all recovered values are 0"
+  },
+  "root_userwidget_bindings": {
+    "count": 14,
+    "entries": [
+      {
+        "asset": "WB_Choise",
+        "animation": "FadeOut_INST",
+        "binding_widget_name": "WB_Choise_C_3",
+        "mapped_widget": "CanvasPanel_12"
+      },
+      {
+        "asset": "WB_AutoSaveToast",
+        "animation": "In_INST",
+        "binding_widget_name": "WB_AutoSaveToast",
+        "mapped_widget": "Root"
+      },
+      {
+        "asset": "WB_AutoSaveToast",
+        "animation": "Out_INST",
+        "binding_widget_name": "WB_AutoSaveToast",
+        "mapped_widget": "Root"
+      },
+      {
+        "asset": "WB_Coin",
+        "animation": "In_INST",
+        "binding_widget_name": "WB_Coin_C_12",
+        "mapped_widget": "Overlay_24"
+      },
+      {
+        "asset": "WB_GameOver_StatusUp",
+        "animation": "FadeIn_INST",
+        "binding_widget_name": "WB_GameOver_StatusUp_C_21",
+        "mapped_widget": "VerticalBox_0"
+      },
+      {
+        "asset": "WB_MainGame_DrawCard",
+        "animation": "FadeOut_INST",
+        "binding_widget_name": "WB_MainGame_DrawCard_C_5",
+        "mapped_widget": "CanvasPanel_55"
+      },
+      {
+        "asset": "WB_MainGame_DrinkResult_Number",
+        "animation": "FadeIn_INST",
+        "binding_widget_name": "WB_MainGame_DrinkResult_Number_C_3",
+        "mapped_widget": "Overlay_0"
+      },
+      {
+        "asset": "WB_MainGame_RountTurnCount",
+        "animation": "In_INST",
+        "binding_widget_name": "WB_MainGame_RountTurnCount_C_15",
+        "mapped_widget": "Overlay_18"
+      },
+      {
+        "asset": "WB_MainGame_RountTurnCount",
+        "animation": "Out_INST",
+        "binding_widget_name": "WB_MainGame_RountTurnCount_C_35",
+        "mapped_widget": "Overlay_18"
+      },
+      {
+        "asset": "WB_MainGame_DialogueText",
+        "animation": "FadeOut_INST",
+        "binding_widget_name": "WB_MainGame_Dialogue_C_24",
+        "mapped_widget": "Overlay_0"
+      },
+      {
+        "asset": "WB_MainGame_DialogueText",
+        "animation": "FadeIn_INST",
+        "binding_widget_name": "WB_MainGame_Dialogue_C_48",
+        "mapped_widget": "Overlay_0"
+      },
+      {
+        "asset": "WB_SearchLevelRoundBanner",
+        "animation": "In_INST",
+        "binding_widget_name": "WB_SearchLevelRoundBanner",
+        "mapped_widget": "Root"
+      },
+      {
+        "asset": "WB_SearchLevelRoundBanner",
+        "animation": "Out_INST",
+        "binding_widget_name": "WB_SearchLevelRoundBanner",
+        "mapped_widget": "Root"
+      },
+      {
+        "asset": "WB_Title",
+        "animation": "FadeOut_INST",
+        "binding_widget_name": "WB_Title_C_67",
+        "mapped_widget": "Root"
+      }
+    ]
+  },
+  "unresolvable_track_targets": [],
+  "render_opacity_on_base_zero": {
+    "track_count": 12,
+    "distinct_widgets": 8,
+    "entries": [
+      {
+        "asset": "WB_Boot",
+        "animation": "Start_INST",
+        "widget": "Fam",
+        "base_render_opacity": 0.0,
+        "curves": [
+          {
+            "channel": "FloatCurve",
+            "keys": 4,
+            "first_frame": 0,
+            "last_frame": 330000,
+            "min": 0.0,
+            "max": 1.0
+          }
+        ]
+      },
+      {
+        "asset": "WB_Boot",
+        "animation": "Start_INST",
+        "widget": "Attention",
+        "base_render_opacity": 0.0,
+        "curves": [
+          {
+            "channel": "FloatCurve",
+            "keys": 4,
+            "first_frame": 0,
+            "last_frame": 330000,
+            "min": 0.0,
+            "max": 1.0
+          }
+        ]
+      },
+      {
+        "asset": "WB_GameMenu",
+        "animation": "Exit_INST",
+        "widget": "ExitFade",
+        "base_render_opacity": 0.0,
+        "curves": [
+          {
+            "channel": "FloatCurve",
+            "keys": 2,
+            "first_frame": 0,
+            "last_frame": 60000,
+            "min": 0.0,
+            "max": 1.0
+          }
+        ]
+      },
+      {
+        "asset": "WB_MainGame_RunSkill",
+        "animation": "Start_Full_INST",
+        "widget": "Dark",
+        "base_render_opacity": 0.0,
+        "curves": [
+          {
+            "channel": "FloatCurve",
+            "keys": 4,
+            "first_frame": 18000,
+            "last_frame": 180000,
+            "min": 0.0,
+            "max": 0.3
+          }
+        ]
+      },
+      {
+        "asset": "WB_MainGame_RunSkill",
+        "animation": "Start_INST",
+        "widget": "Dark",
+        "base_render_opacity": 0.0,
+        "curves": [
+          {
+            "channel": "FloatCurve",
+            "keys": 3,
+            "first_frame": 18000,
+            "last_frame": 135000,
+            "min": 0.0,
+            "max": 0.3
+          }
+        ]
+      },
+      {
+        "asset": "WB_MainGame_RunSkill",
+        "animation": "Finish_INST",
+        "widget": "Dark",
+        "base_render_opacity": 0.0,
+        "curves": [
+          {
+            "channel": "FloatCurve",
+            "keys": 3,
+            "first_frame": -4000,
+            "last_frame": 56000,
+            "min": 0.0,
+            "max": 0.3
+          }
+        ]
+      },
+      {
+        "asset": "WB_MainGame_RunSkill",
+        "animation": "Finish_INST",
+        "widget": "DarkFade",
+        "base_render_opacity": 0.0,
+        "curves": [
+          {
+            "channel": "FloatCurve",
+            "keys": 2,
+            "first_frame": 0,
+            "last_frame": 56000,
+            "min": 0.0,
+            "max": 1.0
+          }
+        ]
+      },
+      {
+        "asset": "WB_MainGame_RunSkill",
+        "animation": "Fade_INST",
+        "widget": "DarkFade",
+        "base_render_opacity": 0.0,
+        "curves": [
+          {
+            "channel": "FloatCurve",
+            "keys": 2,
+            "first_frame": 0,
+            "last_frame": 30000,
+            "min": 0.0,
+            "max": 1.0
+          }
+        ]
+      },
+      {
+        "asset": "WB_MainGame_SelectGlassGuide",
+        "animation": "In_INST",
+        "widget": "Overlay_Root",
+        "base_render_opacity": 0.0,
+        "curves": [
+          {
+            "channel": "FloatCurve",
+            "keys": 2,
+            "first_frame": 0,
+            "last_frame": 9000,
+            "min": 0.0,
+            "max": 1.0
+          }
+        ]
+      },
+      {
+        "asset": "WB_MainGame_SelectGlassGuide",
+        "animation": "Out_INST",
+        "widget": "Overlay_Root",
+        "base_render_opacity": 0.0,
+        "curves": [
+          {
+            "channel": "FloatCurve",
+            "keys": 2,
+            "first_frame": 0,
+            "last_frame": 9000,
+            "min": 0.0,
+            "max": 1.0
+          }
+        ]
+      },
+      {
+        "asset": "WB_MainGame_DialogueText",
+        "animation": "WaitLoop_INST",
+        "widget": "Image_WaitNext",
+        "base_render_opacity": 0.0,
+        "curves": [
+          {
+            "channel": "FloatCurve",
+            "keys": 2,
+            "first_frame": 0,
+            "last_frame": 63000,
+            "min": 1.0,
+            "max": 1.0
+          }
+        ]
+      },
+      {
+        "asset": "WB_Title",
+        "animation": "BlackIn_INST",
+        "widget": "Black",
+        "base_render_opacity": 0.0,
+        "curves": [
+          {
+            "channel": "FloatCurve",
+            "keys": 2,
+            "first_frame": 0,
+            "last_frame": 60000,
+            "min": 0.0,
+            "max": 1.0
+          }
+        ]
+      }
+    ]
+  },
+  "blur_strength_tracks": [
+    {
+      "asset": "WB_MainGame_RunSkill",
+      "animation": "Start_Full_INST",
+      "widget": "BackgroundBlur_27",
+      "base_blur_strength": 0.0,
+      "curves": [
+        {
+          "channel": "FloatCurve",
+          "keys": 4,
+          "frames": [
+            9000,
+            50000,
+            129000,
+            180000
+          ],
+          "values": [
+            0.0,
+            3.5,
+            3.5,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "asset": "WB_MainGame_RunSkill",
+      "animation": "Start_INST",
+      "widget": "BackgroundBlur_27",
+      "base_blur_strength": 0.0,
+      "curves": [
+        {
+          "channel": "FloatCurve",
+          "keys": 3,
+          "frames": [
+            9000,
+            50000,
+            135000
+          ],
+          "values": [
+            0.0,
+            3.5,
+            3.5
+          ]
+        }
+      ]
+    },
+    {
+      "asset": "WB_MainGame_RunSkill",
+      "animation": "Finish_INST",
+      "widget": "BackgroundBlur_27",
+      "base_blur_strength": 0.0,
+      "curves": [
+        {
+          "channel": "FloatCurve",
+          "keys": 2,
+          "frames": [
+            5000,
+            56000
+          ],
+          "values": [
+            3.5,
+            0.0
+          ]
+        }
+      ]
+    }
+  ],
+  "visibility_tracks": [
+    {
+      "asset": "WB_Coin",
+      "animation": "ShowChangeValue_INST",
+      "widget": "Money_text_ChangeValue",
+      "property": "Visibility",
+      "curves": [
+        {
+          "channel": "ByteCurve",
+          "keys": 1,
+          "frames": [
+            0
+          ],
+          "values": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "asset": "WB_InteractInputButton",
+      "animation": "FadeIn_INST",
+      "widget": "Overlay_31",
+      "property": "Visibility",
+      "curves": [
+        {
+          "channel": "ByteCurve",
+          "keys": 1,
+          "frames": [
+            0
+          ],
+          "values": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "asset": "WB_InteractInputButton",
+      "animation": "FadeOut_INST",
+      "widget": "Overlay_31",
+      "property": "Visibility",
+      "curves": [
+        {
+          "channel": "ByteCurve",
+          "keys": 2,
+          "frames": [
+            0,
+            15000
+          ],
+          "values": [
+            4,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "interpolation": {
+    "keys_total": 829,
+    "interp_modes": {
+      "RCIM_Constant": 20,
+      "RCIM_Cubic": 783,
+      "RCIM_Linear": 22
+    },
+    "tangent_modes": {
+      "RCTM_Auto": 825
+    },
+    "keys_with_tangent_fields": 23,
+    "easing_refs": {
+      "ease_in:EaseInFunction": 183,
+      "ease_out:EaseOutFunction": 183
+    }
+  },
+  "tick_resolution": {
+    "channels": 485,
+    "values": {
+      "60000": 485
+    }
+  },
+  "playback_range": {
+    "bounds": {
+      "Inclusive->Exclusive": 77
+    },
+    "min_ticks": 6001,
+    "max_ticks": 330001
+  }
+}

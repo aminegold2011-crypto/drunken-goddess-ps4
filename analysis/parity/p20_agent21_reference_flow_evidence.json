@@ -1,0 +1,224 @@
+{
+  "oracle_all_passed": true,
+  "oracle_check_count": 63,
+  "oracle_checks": {
+    "audio.cs_cue_resolution": true,
+    "audio.soundcue_dispatch": true,
+    "audio.trace_record": true,
+    "bar_round.completed": true,
+    "bar_round.seed_input": true,
+    "bar_round.step_events": true,
+    "boot.system_save_roundtrip": true,
+    "cues.coverage": true,
+    "load.slot_verified": true,
+    "menu.back_cue_c": true,
+    "menu.back_exit_animation": true,
+    "menu.back_finished": true,
+    "menu.back_request_close": true,
+    "menu.confirm_dialog_quit": true,
+    "menu.confirm_dialog_title": true,
+    "menu.confirm_dialog_ui": true,
+    "menu.deferred_quit": true,
+    "menu.deferred_title": true,
+    "menu.quit_console_command": true,
+    "menu.quit_cue_q": true,
+    "menu.quit_deferred_executed": true,
+    "menu.quit_request_close": true,
+    "menu.quit_transition_widget": true,
+    "menu.title_confirm_cancel_then_ok": true,
+    "menu.title_deferred_executed": true,
+    "menu.title_open_level": true,
+    "result.composed": true,
+    "result.drink_deck_bonus": true,
+    "result.overkill_predicate": true,
+    "result.score_records": true,
+    "result.ui_text": true,
+    "result.victory_reward": true,
+    "save.slot_created": true,
+    "save_load.digest_roundtrip": true,
+    "save_load.load_ui": true,
+    "save_load.states": true,
+    "screens.final_state_title_after_load": true,
+    "screens.first_state_boot": true,
+    "screens.header_coverage": true,
+    "screens.state_coverage": true,
+    "search.bar_drink": true,
+    "search.coin_scores": true,
+    "search.event_log": true,
+    "search.interaction_bookpile": true,
+    "search.interaction_gramophone": true,
+    "search.level_advance": true,
+    "search.level_advance_check": true,
+    "search.level_win": true,
+    "search.progress": true,
+    "search.rabbit_resolved": true,
+    "search.soul_acquired": true,
+    "search.start": true,
+    "search.ui_soul_acquired": true,
+    "search.ui_soul_record": true,
+    "ticks.monotonic": true,
+    "ticks.offset_after_boot": true,
+    "ticks.start_boot_zero": true,
+    "trace.scenario": true,
+    "trace.schema_header": true,
+    "trace.source_port": true,
+    "trace.summary_ok": true,
+    "trace.tick_rate": true,
+    "video.logo_play_end": true
+  },
+  "provenance": {
+    "caveats": [
+      "No original shipping exe or cooked-data golden trace is present on the build host (the original game cache is absent); this oracle asserts recovered host module behaviour, not original runtime capture parity.",
+      "Audio cue dispatch uses a test-only 1-frame silence clip in MemoryCueAssetProvider because converted original PCM assets are not present (data/audio holds only manifest/catalog JSON); the audio record asserts cue manifest resolution and CueController/Mixer dispatch metadata, not original PCM sample parity.",
+      "The boot harness sub-trace terminates at Title with summary.result=quit; its summary is replaced by the composite summary (result=ok) after the menu/bar_round/search/result/save/load stages are appended with a tick offset.",
+      "menu/search/result/save/load stages are driven directly through recovered host modules in reference_flow_driver rather than through the owner's src/playthrough/** runtime; this is an independent reference oracle for cross-checking that runtime."
+    ],
+    "modules": [
+      "dg_boot_harness_cli replay_boot_flow --fresh --persistence-boot-save (fixed 60 Hz)",
+      "dg::gameplay::menu::GameMenuFlow (WB_GameMenu p05 Q6 native confirm/quit/back flow)",
+      "dg::audio::CueManifest + CueController over data/audio/audio_cue_manifest.json",
+      "dg::gameplay::session::run_full_round_scenario(20261229)",
+      "dg::gameplay::search_runtime::SearchRuntime over search::default_catalog()",
+      "dg::gameplay::scoring::recovered calc_victory_coin_reward / calc_drink_deck_bonus / make_signed_number_text",
+      "dg::scoring_ui::recovered::is_fam_overkill",
+      "dg::persistence::PersistenceService slot 2 create_slot + fresh-service load_slot"
+    ],
+    "original_game_files_available_on_host": false
+  },
+  "reproduce": {
+    "command": "python tools/parity/p20_agent21_reference_flow/run_reference_flow.py --build-dir <host-build-dir> --output <trace.jsonl> --evidence analysis/parity/p20_agent21_reference_flow_evidence.json",
+    "requires": [
+      "built host CMake tree (dg_boot_harness_cli + static libraries)",
+      "C++20 compiler (MinGW g++ 14.2 on Windows or CXX env)",
+      "Python 3.10+ (no third-party packages)"
+    ]
+  },
+  "schema": "dg-p20-agent21-reference-flow-evidence-v1",
+  "stages": {
+    "bar_round": {
+      "entries": 559,
+      "ticks": 32,
+      "trace_hash": "18ab32864d7c9869",
+      "visited_states": 15
+    },
+    "boot": {
+      "body_records": 115,
+      "last_tick": 2555,
+      "records": 117,
+      "scenario": "replay_boot_flow",
+      "summary_final_screen": "title",
+      "summary_result": "quit",
+      "ticks": 2556
+    },
+    "driver": {
+      "first_global_tick": 2556,
+      "last_global_tick": 3148,
+      "local_ticks": 593,
+      "records": 662
+    },
+    "driver_stage_events": {
+      "bar_round_steps": 559,
+      "menu_actions": 13,
+      "search_events": 14
+    },
+    "result": {
+      "drink_deck_bonus": 43,
+      "victory_coin_reward": 90
+    },
+    "save_sha256": "b6e7957c75f60666a9f16fb4cba15451d607f6f533b7196830f819c93eba12bf",
+    "save_size": 4250,
+    "search": {
+      "coins": 550,
+      "event_log_hash": "ee348ba7ab83a6e8",
+      "events": 14,
+      "rabbit_coin_awarded": 50
+    },
+    "seed": 20261229,
+    "slot": "2",
+    "tick_offset": 2556
+  },
+  "tool": {
+    "driver_source": "tools/parity/p20_agent21_reference_flow/reference_flow_driver.cpp",
+    "name": "p20_agent21_reference_flow",
+    "runner": "tools/parity/p20_agent21_reference_flow/run_reference_flow.py",
+    "schema_validator": "tools/parity/schema.py"
+  },
+  "trace": {
+    "body_type_counts": {
+      "audio": 1,
+      "event": 661,
+      "input": 59,
+      "save": 4,
+      "score": 5,
+      "state": 23,
+      "ui": 22,
+      "video": 2
+    },
+    "bytes": 137056,
+    "deterministic": true,
+    "final_screen": "title",
+    "record_counts": {
+      "audio": 1,
+      "event": 661,
+      "header": 1,
+      "input": 59,
+      "save": 4,
+      "score": 5,
+      "state": 23,
+      "summary": 1,
+      "ui": 22,
+      "video": 2
+    },
+    "records": 779,
+    "runs": [
+      {
+        "boot_raw_bytes": 17553,
+        "boot_records": 117,
+        "boot_summary_result": "quit",
+        "boot_trace_sha256": "ddd5c5739afbade4932033dc100ec72e8dd20df7ea3cbbaf4d06b7ff3b791143",
+        "bytes": 137056,
+        "driver_records": 662,
+        "index": 1,
+        "records": 779,
+        "save_sha256": "b6e7957c75f60666a9f16fb4cba15451d607f6f533b7196830f819c93eba12bf",
+        "save_size": 4250,
+        "sha256": "f4688814fc06e1a04fbb6e69eeba9c191ddc321daca6454d68dce39072d329de",
+        "tick_offset": 2556
+      },
+      {
+        "boot_raw_bytes": 17553,
+        "boot_records": 117,
+        "boot_summary_result": "quit",
+        "boot_trace_sha256": "ddd5c5739afbade4932033dc100ec72e8dd20df7ea3cbbaf4d06b7ff3b791143",
+        "bytes": 137056,
+        "driver_records": 662,
+        "index": 2,
+        "records": 779,
+        "save_sha256": "b6e7957c75f60666a9f16fb4cba15451d607f6f533b7196830f819c93eba12bf",
+        "save_size": 4250,
+        "sha256": "f4688814fc06e1a04fbb6e69eeba9c191ddc321daca6454d68dce39072d329de",
+        "tick_offset": 2556
+      }
+    ],
+    "scenario": "p20_agent21_full_playthrough",
+    "schema": "dg-parity-trace-v1",
+    "screens": [
+      "boot",
+      "title",
+      "menu",
+      "bar_round",
+      "gameplay",
+      "search",
+      "result",
+      "save",
+      "load",
+      "settings",
+      "pause",
+      "video"
+    ],
+    "sha256": "f4688814fc06e1a04fbb6e69eeba9c191ddc321daca6454d68dce39072d329de",
+    "source": "port",
+    "summary_result": "ok",
+    "tick_rate": 60
+  }
+}

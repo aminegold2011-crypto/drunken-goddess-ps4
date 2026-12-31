@@ -1,0 +1,1252 @@
+{
+  "schema": "dgps4.p85.device_evaluator_evidence.v1",
+  "agent": "agent-58",
+  "task": "p85",
+  "slice": "S3 device evaluator / telemetry / evidence-manifest / 12-gate signoff machinery",
+  "evidence_class": "synthetic-offline evaluator evidence (NOT PS4 hardware evidence)",
+  "generated_utc": "2026-12-30T14:38:18Z",
+  "base_head": "b4cdd43c996259a14821763893b747446bc8d85f",
+  "git_head_at_run": "9de56b1db128fccc2e9b2020662b859221da45b5",
+  "python_version": "3.12.10",
+  "platform": "Windows-2022Server-10.0.20348-SP0",
+  "files_tested_sha256": {
+    "scripts/ps4/device/device_run.py": "35c783eadc98ea5e2770d2a72774a9aa06e3d899c0d23a1189dfc103eed8904f",
+    "scripts/ps4/device/telemetry_check.py": "d090eb6af136c47cd3716b9d81abe990745887db9bb31b048e39b597b8cd2c6d",
+    "scripts/ps4/device/evidence_manifest.py": "a2720d9eb7a5843ce3d01f55723808b5f5a949c7d2d93eed8c3900aec805c58a",
+    "scripts/ps4/device/selftest.py": "a873cde640341eb6ae79afe217548cdcb863edb2a06e740ee15f5ff3bafaa822",
+    "docs/ps4/release_signoff.md": "9af1251343fe4d364780185859e9e3e6915ca884e76ab121ec5b4bc5e2576ffa"
+  },
+  "summary": {
+    "checks_total": 46,
+    "checks_passed": 46,
+    "checks_failed": 0,
+    "failed_check_ids": [],
+    "all_checks_passed": true
+  },
+  "hardware_signoff": {
+    "gate_rows_parsed": 12,
+    "gates_pass": 0,
+    "gates_fail": 0,
+    "gates_pending": 12,
+    "no_hardware_statement_present": true,
+    "tracked_evidence_manifest_json": [],
+    "tracked_run_record_json": [],
+    "gate_table": [
+      {
+        "number": 1,
+        "gate": "Boot / startup milestones (`boot`)",
+        "status": "PENDING",
+        "required_evidence": "`logs/telemetry.log` (or Klog fallback) passes `telemetry_check.py`; skeleton or full-startup profile as planned",
+        "verified_run_manifest_sha256": "-"
+      },
+      {
+        "number": 2,
+        "gate": "GNM first-light (`gnm_firstlight`)",
+        "status": "PENDING",
+        "required_evidence": "`logs/firstlight.log` with `first-light: RESULT PASS` + `rejected=0`; valid `captures/gnm_firstlight.png`; PSBC shaders staged",
+        "verified_run_manifest_sha256": "-"
+      },
+      {
+        "number": 3,
+        "gate": "2D UI first render (`ui_2d`)",
+        "status": "PENDING",
+        "required_evidence": "`ui_2d: RESULT PASS` marker + valid `captures/ui_2d.png`; device UI harness wired",
+        "verified_run_manifest_sha256": "-"
+      },
+      {
+        "number": 4,
+        "gate": "Audio output (`audio`)",
+        "status": "PENDING",
+        "required_evidence": "`open=true running=true sampleRate=48000 channels=2 deviceErrors=0`; 9 audio checks in runbook section 5.3",
+        "verified_run_manifest_sha256": "-"
+      },
+      {
+        "number": 5,
+        "gate": "Video playback (`video`)",
+        "status": "PENDING",
+        "required_evidence": "`video: RESULT PASS` + valid `captures/video*`; `docs/ps4/video_backend.md` section 7 checks complete",
+        "verified_run_manifest_sha256": "-"
+      },
+      {
+        "number": 6,
+        "gate": "DualShock 4 input (`pad`)",
+        "status": "PENDING",
+        "required_evidence": "`pad: RESULT PASS` after physical mapping and deadzone checks",
+        "verified_run_manifest_sha256": "-"
+      },
+      {
+        "number": 7,
+        "gate": "Saves (`saves`)",
+        "status": "PENDING",
+        "required_evidence": "`saves: RESULT PASS` after save/load round-trip and corrupt-save recovery on a confirmed PS4 save root",
+        "verified_run_manifest_sha256": "-"
+      },
+      {
+        "number": 8,
+        "gate": "Telemetry and fatal path (`telemetry_fatal`)",
+        "status": "PENDING",
+        "required_evidence": "clean telemetry (0 FATAL, budgets/memory within caps) + `logs/fatal_injection.log` containing `[FATAL] crash: FATAL message=`",
+        "verified_run_manifest_sha256": "-"
+      },
+      {
+        "number": 9,
+        "gate": "On-console CLI commands (`console_commands`)",
+        "status": "PENDING",
+        "required_evidence": "`console_commands: RESULT PASS` in `logs/console_commands.log`",
+        "verified_run_manifest_sha256": "-"
+      },
+      {
+        "number": 10,
+        "gate": "Console and workstation cleanup (`cleanup`)",
+        "status": "PENDING",
+        "required_evidence": "`cleanup: RESULT PASS` in `logs/cleanup.log`; `/data/pkg` staging removed; XMB restored",
+        "verified_run_manifest_sha256": "-"
+      },
+      {
+        "number": 11,
+        "gate": "Evidence manifest",
+        "status": "PENDING",
+        "required_evidence": "`evidence_manifest.py <run-dir> --verify --json` exits `0` on the final evidence tree",
+        "verified_run_manifest_sha256": "-"
+      },
+      {
+        "number": 12,
+        "gate": "Workflow evaluation",
+        "status": "PENDING",
+        "required_evidence": "`device_run.py evaluate <run-dir> --json` exits `0` (10/10 subsystems PASS, no failures, manifest OK)",
+        "verified_run_manifest_sha256": "-"
+      }
+    ],
+    "verdict": "ALL 12 HARDWARE GATES PENDING - no physical PS4 console evidence; offline evaluator checks only"
+  },
+  "observations": {
+    "wave5_marker_contract_files_present_on_this_tree": {
+      "analysis/ps4/device_markers.json": false,
+      "docs/ps4/device_markers_wave5.md": false,
+      "scripts/ps4/device/device_markers.py": false
+    },
+    "synthetic_runs_note": "All PASS results above are synthetic evaluator fixtures in a temp directory; they do not satisfy any hardware sign-off gate.",
+    "hardware_console_run_executed": false,
+    "signoff_truth_audit_file": "analysis/release_gate/signoff_12gate_truth_agent58.json"
+  },
+  "checks": [
+    {
+      "id": "selftest_full_helper_suite",
+      "category": "selftest",
+      "passed": true,
+      "expected": {
+        "returncode": 0,
+        "passed_equals_total": true,
+        "total_min": 90
+      },
+      "observed": {
+        "returncode": 0,
+        "passed": 116,
+        "total": 116,
+        "failed_lines": [],
+        "stderr_tail": ""
+      },
+      "command": "python scripts/ps4/device/selftest.py",
+      "notes": "Offline loopback/mock helper selftest; not hardware evidence."
+    },
+    {
+      "id": "telemetry_full_startup_pass",
+      "category": "telemetry",
+      "passed": true,
+      "expected": {
+        "returncode": 0,
+        "ok": true,
+        "profile": "full-startup",
+        "missing": [],
+        "peak": 192937984
+      },
+      "observed": {
+        "returncode": 0,
+        "ok": true,
+        "profile": "full-startup",
+        "missing_milestones": [],
+        "fatal_count": 0,
+        "milestones": 6,
+        "total_peak_bytes": 192937984
+      },
+      "command": "python scripts/ps4/device/telemetry_check.py <tmp>/tel_full.log --json --full-startup",
+      "notes": ""
+    },
+    {
+      "id": "telemetry_skeleton_pass",
+      "category": "telemetry",
+      "passed": true,
+      "expected": {
+        "returncode": 0,
+        "ok": true,
+        "profile": "skeleton",
+        "milestones": 3
+      },
+      "observed": {
+        "returncode": 0,
+        "ok": true,
+        "profile": "skeleton",
+        "milestones": 3
+      },
+      "command": "python scripts/ps4/device/telemetry_check.py <tmp>/tel_skeleton.log --json",
+      "notes": ""
+    },
+    {
+      "id": "telemetry_full_startup_missing_fails",
+      "category": "telemetry",
+      "passed": true,
+      "expected": {
+        "returncode": 2,
+        "ok": false,
+        "missing": [
+          "interactive_ready",
+          "package_ready",
+          "title_ready"
+        ]
+      },
+      "observed": {
+        "returncode": 2,
+        "ok": false,
+        "missing_milestones": [
+          "package_ready",
+          "title_ready",
+          "interactive_ready"
+        ]
+      },
+      "command": "python scripts/ps4/device/telemetry_check.py <tmp>/tel_skeleton_full_flag.log --json --full-startup",
+      "notes": ""
+    },
+    {
+      "id": "telemetry_overbudget_default_tolerated",
+      "category": "telemetry",
+      "passed": true,
+      "expected": {
+        "returncode": 0,
+        "ok": true,
+        "max_over_budget": 1,
+        "budget_violation": false
+      },
+      "observed": {
+        "returncode": 0,
+        "ok": true,
+        "frame_stats": {
+          "count": 1,
+          "last_fps": "59.96",
+          "max_p99_ms": 16.667,
+          "max_over_budget": 1,
+          "budget_violation": false
+        }
+      },
+      "command": "python scripts/ps4/device/telemetry_check.py <tmp>/tel_over_default.log --json --full-startup",
+      "notes": ""
+    },
+    {
+      "id": "telemetry_strict_frames_fail",
+      "category": "telemetry",
+      "passed": true,
+      "expected": {
+        "returncode": 2,
+        "ok": false,
+        "budget_violation": true
+      },
+      "observed": {
+        "returncode": 2,
+        "ok": false,
+        "frame_stats": {
+          "count": 1,
+          "last_fps": "59.96",
+          "max_p99_ms": 16.667,
+          "max_over_budget": 1,
+          "budget_violation": true
+        },
+        "budget_violations": [
+          "frame stats: max over_budget=1 with --strict-frames"
+        ]
+      },
+      "command": "python scripts/ps4/device/telemetry_check.py <tmp>/tel_over_strict.log --json --full-startup --strict-frames",
+      "notes": ""
+    },
+    {
+      "id": "telemetry_fatal_detected",
+      "category": "telemetry",
+      "passed": true,
+      "expected": {
+        "returncode": 2,
+        "ok": false,
+        "fatal_count": 1
+      },
+      "observed": {
+        "returncode": 2,
+        "ok": false,
+        "fatal_count": 1
+      },
+      "command": "python scripts/ps4/device/telemetry_check.py <tmp>/tel_fatal.log --json",
+      "notes": ""
+    },
+    {
+      "id": "telemetry_memory_total_cap_fail",
+      "category": "telemetry",
+      "passed": true,
+      "expected": {
+        "returncode": 2,
+        "ok": false,
+        "memory_violations_min": 1
+      },
+      "observed": {
+        "returncode": 2,
+        "ok": false,
+        "violations": [
+          "MEMORY_TOTAL peak_bytes=3000000000 exceeds cap 2617245696"
+        ]
+      },
+      "command": "python scripts/ps4/device/telemetry_check.py <tmp>/tel_mem_over.log --json",
+      "notes": ""
+    },
+    {
+      "id": "telemetry_memory_cap_override_pass",
+      "category": "telemetry",
+      "passed": true,
+      "expected": {
+        "returncode": 0,
+        "ok": true,
+        "memory_cap_mib": 3000
+      },
+      "observed": {
+        "returncode": 0,
+        "ok": true
+      },
+      "command": "python scripts/ps4/device/telemetry_check.py <tmp>/tel_mem_over_override.log --json --memory-cap-mib 3000",
+      "notes": ""
+    },
+    {
+      "id": "telemetry_memory_category_cap_fail",
+      "category": "telemetry",
+      "passed": true,
+      "expected": {
+        "returncode": 2,
+        "ok": false,
+        "violation_contains": "textures"
+      },
+      "observed": {
+        "returncode": 2,
+        "ok": false,
+        "violations": [
+          "MEMORY category=textures peak_bytes=1100000000 exceeds cap 1073741824"
+        ]
+      },
+      "command": "python scripts/ps4/device/telemetry_check.py <tmp>/tel_mem_cat.log --json",
+      "notes": ""
+    },
+    {
+      "id": "telemetry_milestone_cap_fail",
+      "category": "telemetry",
+      "passed": true,
+      "expected": {
+        "returncode": 2,
+        "ok": false,
+        "budget_violation_contains": "platform_ready"
+      },
+      "observed": {
+        "returncode": 2,
+        "ok": false,
+        "budget_violations": [
+          "milestone platform_ready: delta_ms=500 exceeds hard cap 400"
+        ]
+      },
+      "command": "python scripts/ps4/device/telemetry_check.py <tmp>/tel_milestone_cap.log --json",
+      "notes": ""
+    },
+    {
+      "id": "telemetry_last_session_only",
+      "category": "telemetry",
+      "passed": true,
+      "expected": {
+        "returncode": 0,
+        "ok": true,
+        "sessions": 2,
+        "fatal_count": 0
+      },
+      "observed": {
+        "returncode": 0,
+        "ok": true,
+        "sessions": 2,
+        "fatal_count": 0
+      },
+      "command": "python scripts/ps4/device/telemetry_check.py <tmp>/tel_multi.log --json",
+      "notes": ""
+    },
+    {
+      "id": "telemetry_extra_required_milestone_fails",
+      "category": "telemetry",
+      "passed": true,
+      "expected": {
+        "returncode": 2,
+        "ok": false,
+        "missing_contains": "custom_phase"
+      },
+      "observed": {
+        "returncode": 2,
+        "ok": false,
+        "missing_milestones": [
+          "custom_phase"
+        ]
+      },
+      "command": "python scripts/ps4/device/telemetry_check.py <tmp>/tel_extra_missing.log --json --require-milestone custom_phase",
+      "notes": ""
+    },
+    {
+      "id": "manifest_dry_run_no_write",
+      "category": "manifest",
+      "passed": true,
+      "expected": {
+        "returncode": 0,
+        "manifest_written": false
+      },
+      "observed": {
+        "returncode": 0,
+        "manifest_exists": false
+      },
+      "command": "python scripts/ps4/device/evidence_manifest.py <tmp>/manifest_case --dry-run --json",
+      "notes": ""
+    },
+    {
+      "id": "manifest_create",
+      "category": "manifest",
+      "passed": true,
+      "expected": {
+        "returncode": 0,
+        "schema": "dgps4.evidence.v1",
+        "file_count": 2,
+        "paths": [
+          "a.txt",
+          "sub/b.bin"
+        ]
+      },
+      "observed": {
+        "returncode": 0,
+        "schema": "dgps4.evidence.v1",
+        "file_count": 2,
+        "paths": [
+          "a.txt",
+          "sub/b.bin"
+        ]
+      },
+      "command": "python scripts/ps4/device/evidence_manifest.py <tmp>/manifest_case --run-id m1 --note p85 agent-58 synthetic evaluator check (NOT hardware evidence) --json",
+      "notes": ""
+    },
+    {
+      "id": "manifest_verify_ok",
+      "category": "manifest",
+      "passed": true,
+      "expected": {
+        "returncode": 0,
+        "ok": true,
+        "checked": 2
+      },
+      "observed": {
+        "returncode": 0,
+        "ok": true,
+        "checked": 2
+      },
+      "command": "python scripts/ps4/device/evidence_manifest.py <tmp>/manifest_case --verify --json",
+      "notes": ""
+    },
+    {
+      "id": "manifest_verify_tamper_mismatch",
+      "category": "manifest",
+      "passed": true,
+      "expected": {
+        "returncode": 2,
+        "ok": false,
+        "mismatched_contains": "a.txt"
+      },
+      "observed": {
+        "returncode": 2,
+        "ok": false,
+        "mismatched": [
+          "a.txt"
+        ]
+      },
+      "command": "python scripts/ps4/device/evidence_manifest.py <tmp>/manifest_case --verify --json",
+      "notes": ""
+    },
+    {
+      "id": "manifest_verify_extra_detected",
+      "category": "manifest",
+      "passed": true,
+      "expected": {
+        "returncode": 2,
+        "ok": false,
+        "extra_contains": "extra.txt"
+      },
+      "observed": {
+        "returncode": 2,
+        "ok": false,
+        "extra": [
+          "extra.txt"
+        ]
+      },
+      "command": "python scripts/ps4/device/evidence_manifest.py <tmp>/manifest_case --verify --json",
+      "notes": ""
+    },
+    {
+      "id": "manifest_verify_missing_detected",
+      "category": "manifest",
+      "passed": true,
+      "expected": {
+        "returncode": 2,
+        "ok": false,
+        "missing_contains": "sub/b.bin"
+      },
+      "observed": {
+        "returncode": 2,
+        "ok": false,
+        "missing": [
+          "sub/b.bin"
+        ]
+      },
+      "command": "python scripts/ps4/device/evidence_manifest.py <tmp>/manifest_case --verify --json",
+      "notes": ""
+    },
+    {
+      "id": "manifest_verify_ignores_root_control_files",
+      "category": "manifest",
+      "passed": true,
+      "expected": {
+        "returncode": 0,
+        "ok": true,
+        "checked": 2
+      },
+      "observed": {
+        "returncode": 0,
+        "ok": true,
+        "checked": 2
+      },
+      "command": "python scripts/ps4/device/evidence_manifest.py <tmp>/manifest_case --verify --json",
+      "notes": ""
+    },
+    {
+      "id": "device_init_run_pending_record",
+      "category": "device_run",
+      "passed": true,
+      "expected": {
+        "returncode": 0,
+        "schema": "dgps4.device_run.v1",
+        "overall": "pending",
+        "subsystems": 10,
+        "all_pending": true
+      },
+      "observed": {
+        "returncode": 0,
+        "schema": "dgps4.device_run.v1",
+        "overall": "pending",
+        "subsystems": 10,
+        "statuses": [
+          "pending"
+        ],
+        "checklist_mentions_firstlight": true
+      },
+      "command": "python scripts/ps4/device/device_run.py init-run <tmp>/run_pending --run-id p85-pending --host 127.0.0.1",
+      "notes": ""
+    },
+    {
+      "id": "device_evaluate_empty_pending_exit3",
+      "category": "device_run",
+      "passed": true,
+      "expected": {
+        "returncode": 3,
+        "overall": "pending",
+        "pending": 10,
+        "fail": 0,
+        "manifest": "missing"
+      },
+      "observed": {
+        "returncode": 3,
+        "overall": "pending",
+        "summary": {
+          "pass": 0,
+          "fail": 0,
+          "pending": 10,
+          "total": 10
+        },
+        "manifest_status": "missing"
+      },
+      "command": "python scripts/ps4/device/device_run.py evaluate <tmp>/run_pending --json",
+      "notes": ""
+    },
+    {
+      "id": "device_signoff_pending_strict_exit3",
+      "category": "device_run",
+      "passed": true,
+      "expected": {
+        "returncode": 3,
+        "stdout_contains": [
+          "**PENDING**",
+          "| `boot` | PENDING |"
+        ]
+      },
+      "observed": {
+        "returncode": 3,
+        "stdout_head": "# PS4 device test release sign-off - run `p85-pending`\n\n- Host: `127.0.0.1`\n- Created: 2026-12-30T14:38:15Z\n- Evaluated: 2026-12-30T14:38:15Z\n- Startup profile: skeleton\n- Overall: **PENDING**\n\n| Item | Status | Evidence / notes |\n| --- | --- | --- |\n| `boot` | PENDING | no telemetry.log or klog.log evidence yet |\n| `gnm_firstlight` | PENDING | no first-light log marker or capture yet (PSBC shader"
+      },
+      "command": "python scripts/ps4/device/device_run.py signoff <tmp>/run_pending --strict",
+      "notes": ""
+    },
+    {
+      "id": "device_signoff_pending_non_strict_exit0",
+      "category": "device_run",
+      "passed": true,
+      "expected": {
+        "returncode": 0,
+        "stdout_contains": "PENDING"
+      },
+      "observed": {
+        "returncode": 0,
+        "stdout_has_pending": true
+      },
+      "command": "python scripts/ps4/device/device_run.py signoff <tmp>/run_pending",
+      "notes": ""
+    },
+    {
+      "id": "device_evaluate_require_manifest_missing_fails_exit2",
+      "category": "device_run",
+      "passed": true,
+      "expected": {
+        "returncode": 2,
+        "overall": "fail",
+        "manifest": "missing"
+      },
+      "observed": {
+        "returncode": 2,
+        "overall": "fail",
+        "manifest_status": "missing"
+      },
+      "command": "python scripts/ps4/device/device_run.py evaluate <tmp>/run_pending --json --require-manifest",
+      "notes": "Persisted run_record becomes overall=fail when --require-manifest is given without a manifest."
+    },
+    {
+      "id": "device_pass_manifest_created",
+      "category": "device_run",
+      "passed": true,
+      "expected": {
+        "returncode": 0,
+        "manifest_exists": true
+      },
+      "observed": {
+        "returncode": 0,
+        "manifest_exists": true
+      },
+      "command": "python scripts/ps4/device/evidence_manifest.py <tmp>/run_pass_skeleton --run-id p85-pass-skeleton --note p85 agent-58 synthetic evaluator check (NOT hardware evidence)",
+      "notes": ""
+    },
+    {
+      "id": "device_evaluate_synthetic_pass_exit0",
+      "category": "device_run",
+      "passed": true,
+      "expected": {
+        "returncode": 0,
+        "overall": "pass",
+        "pass": 10,
+        "fail": 0,
+        "manifest": "ok"
+      },
+      "observed": {
+        "returncode": 0,
+        "overall": "pass",
+        "summary": {
+          "pass": 10,
+          "fail": 0,
+          "pending": 0,
+          "total": 10
+        },
+        "manifest_status": "ok",
+        "subsystem_statuses": {
+          "boot": "pass",
+          "telemetry_fatal": "pass",
+          "gnm_firstlight": "pass",
+          "ui_2d": "pass",
+          "audio": "pass",
+          "video": "pass",
+          "pad": "pass",
+          "saves": "pass",
+          "console_commands": "pass",
+          "cleanup": "pass"
+        }
+      },
+      "command": "python scripts/ps4/device/device_run.py evaluate <tmp>/run_pass_skeleton --json",
+      "notes": "Synthetic evaluator pass only; NOT PS4 hardware evidence."
+    },
+    {
+      "id": "device_signoff_synthetic_pass_strict_exit0",
+      "category": "device_run",
+      "passed": true,
+      "expected": {
+        "returncode": 0,
+        "contains": [
+          "**PASS**",
+          "| `boot` | PASS |",
+          "| Evidence manifest | OK |"
+        ]
+      },
+      "observed": {
+        "returncode": 0,
+        "signoff_bytes": 1043,
+        "has_pass": true
+      },
+      "command": "python scripts/ps4/device/device_run.py signoff <tmp>/run_pass_skeleton --out <tmp>/run_pass_skeleton/signoff.md --strict",
+      "notes": ""
+    },
+    {
+      "id": "device_manifest_verify_after_evaluate_signoff",
+      "category": "device_run",
+      "passed": true,
+      "expected": {
+        "returncode": 0,
+        "ok": true,
+        "checked_min": 12
+      },
+      "observed": {
+        "returncode": 0,
+        "ok": true,
+        "checked": 13
+      },
+      "command": "python scripts/ps4/device/evidence_manifest.py <tmp>/run_pass_skeleton --verify --json",
+      "notes": "run_record.json/checklist.md/signoff.md are excluded control files at run root."
+    },
+    {
+      "id": "device_full_startup_profile_skeleton_fails_boot",
+      "category": "device_run",
+      "passed": true,
+      "expected": {
+        "returncode": 2,
+        "overall": "fail",
+        "fail": 1,
+        "pass": 9,
+        "boot": "fail"
+      },
+      "observed": {
+        "returncode": 2,
+        "overall": "fail",
+        "summary": {
+          "pass": 9,
+          "fail": 1,
+          "pending": 0,
+          "total": 10
+        },
+        "boot_status": "fail",
+        "boot_reasons": [
+          "missing milestones: package_ready, title_ready, interactive_ready"
+        ]
+      },
+      "command": "python scripts/ps4/device/device_run.py evaluate <tmp>/run_pass_skeleton --json --full-startup",
+      "notes": "run_record.json is rewritten as overall=fail after this evaluation."
+    },
+    {
+      "id": "device_full_startup_synthetic_pass_strict_exit0",
+      "category": "device_run",
+      "passed": true,
+      "expected": {
+        "returncode": 0,
+        "overall": "pass",
+        "pass": 10,
+        "full_startup": true
+      },
+      "observed": {
+        "returncode": 0,
+        "manifest_create_rc": 0,
+        "overall": "pass",
+        "summary": {
+          "pass": 10,
+          "fail": 0,
+          "pending": 0,
+          "total": 10
+        },
+        "full_startup": true,
+        "run_record_keys": [
+          "created_at",
+          "evaluated_at",
+          "full_startup",
+          "host",
+          "manifest",
+          "memory_cap_mib",
+          "notes",
+          "overall",
+          "require_manifest",
+          "run_id",
+          "schema",
+          "strict_frames",
+          "subsystems",
+          "summary",
+          "telemetry_file"
+        ],
+        "subsystem_statuses": {
+          "boot": "pass",
+          "telemetry_fatal": "pass",
+          "gnm_firstlight": "pass",
+          "ui_2d": "pass",
+          "audio": "pass",
+          "video": "pass",
+          "pad": "pass",
+          "saves": "pass",
+          "console_commands": "pass",
+          "cleanup": "pass"
+        }
+      },
+      "command": "python scripts/ps4/device/evidence_manifest.py <tmp>/run_pass_full --run-id p85-pass-full --note p85 agent-58 synthetic evaluator check (NOT hardware evidence) && python scripts/ps4/device/device_run.py evaluate <tmp>/run_pass_full --json --full-startup --strict-frames --require-manifest",
+      "notes": "Synthetic full-startup profile evaluator pass only; NOT PS4 hardware evidence. CLI evaluate invoked with --full-startup --strict-frames --require-manifest; run_record.json persists full_startup but not the strict_frames/require_manifest flags (cmd_evaluate record keys observed above)."
+    },
+    {
+      "id": "device_klog_fallback_telemetry_file",
+      "category": "device_run",
+      "passed": true,
+      "expected": {
+        "returncode": 0,
+        "overall": "pass",
+        "telemetry_file": "logs/klog.log"
+      },
+      "observed": {
+        "returncode": 0,
+        "overall": "pass",
+        "telemetry_file": "logs/klog.log",
+        "boot_status": "pass"
+      },
+      "command": "python scripts/ps4/device/evidence_manifest.py <tmp>/run_pass_klog --run-id p85-pass-klog --note p85 agent-58 synthetic evaluator check (NOT hardware evidence) && python scripts/ps4/device/device_run.py evaluate <tmp>/run_pass_klog --json --require-manifest",
+      "notes": ""
+    },
+    {
+      "id": "device_bad_fatal_injection_marker_fails_telemetry_fatal",
+      "category": "device_run",
+      "passed": true,
+      "expected": {
+        "returncode": 2,
+        "overall": "fail",
+        "telemetry_fatal": "fail"
+      },
+      "observed": {
+        "returncode": 2,
+        "overall": "fail",
+        "telemetry_fatal_status": "fail",
+        "telemetry_fatal_reasons": [
+          "logs/fatal_injection.log: missing '[FATAL] crash: FATAL message=' record"
+        ]
+      },
+      "command": "python scripts/ps4/device/device_run.py evaluate <tmp>/run_bad_fatal_injection --json",
+      "notes": ""
+    },
+    {
+      "id": "device_fatal_in_telemetry_fails_boot_and_fatal",
+      "category": "device_run",
+      "passed": true,
+      "expected": {
+        "returncode": 2,
+        "overall": "fail",
+        "boot": "fail",
+        "telemetry_fatal": "fail"
+      },
+      "observed": {
+        "returncode": 2,
+        "overall": "fail",
+        "boot_status": "fail",
+        "boot_reasons": [
+          "1 FATAL record(s)"
+        ],
+        "telemetry_fatal_status": "fail"
+      },
+      "command": "python scripts/ps4/device/device_run.py evaluate <tmp>/run_fatal_telemetry --json",
+      "notes": ""
+    },
+    {
+      "id": "device_bad_audio_fails_audio_only",
+      "category": "device_run",
+      "passed": true,
+      "expected": {
+        "returncode": 2,
+        "audio": "fail",
+        "fail_count": 1,
+        "boot": "pass"
+      },
+      "observed": {
+        "returncode": 2,
+        "overall": "fail",
+        "summary": {
+          "pass": 9,
+          "fail": 1,
+          "pending": 0,
+          "total": 10
+        },
+        "audio_status": "fail",
+        "audio_reasons": [
+          "audio failure marker or non-zero deviceErrors observed",
+          "missing audio telemetry key: sampleRate=48000",
+          "missing audio telemetry key: channels=2",
+          "missing audio telemetry key: deviceErrors=0"
+        ]
+      },
+      "command": "python scripts/ps4/device/device_run.py evaluate <tmp>/run_bad_audio --json",
+      "notes": ""
+    },
+    {
+      "id": "device_wrong_marker_namespaces_with_captures_fail_not_pass",
+      "category": "device_run",
+      "passed": true,
+      "expected": {
+        "returncode": 2,
+        "overall": "fail",
+        "video": "fail",
+        "ui_2d": "fail",
+        "pass": 8,
+        "fail": 2
+      },
+      "observed": {
+        "returncode": 2,
+        "overall": "fail",
+        "summary": {
+          "pass": 8,
+          "fail": 2,
+          "pending": 0,
+          "total": 10
+        },
+        "video_status": "fail",
+        "video_reasons": [
+          "missing required marker: video:\\s*RESULT PASS"
+        ],
+        "ui_2d_status": "fail",
+        "ui_2d_reasons": [
+          "missing required marker: ui_2d:\\s*RESULT PASS"
+        ]
+      },
+      "command": "python scripts/ps4/device/device_run.py evaluate <tmp>/run_wrong_marker_namespaces --json",
+      "notes": "Proves 'video-smoke:' / 'ui2d:' markers from older probes do not satisfy the canonical gates."
+    },
+    {
+      "id": "device_wrong_marker_namespaces_without_captures_pending",
+      "category": "device_run",
+      "passed": true,
+      "expected": {
+        "returncode": 3,
+        "overall": "pending",
+        "video": "pending",
+        "ui_2d": "pending",
+        "pass": 8,
+        "pending": 2
+      },
+      "observed": {
+        "returncode": 3,
+        "overall": "pending",
+        "summary": {
+          "pass": 8,
+          "fail": 0,
+          "pending": 2,
+          "total": 10
+        },
+        "video_status": "pending",
+        "ui_2d_status": "pending"
+      },
+      "command": "python scripts/ps4/device/device_run.py evaluate <tmp>/run_wrong_marker_namespaces_nocap --json",
+      "notes": ""
+    },
+    {
+      "id": "device_tamper_manifest_mismatch_fails_exit2",
+      "category": "device_run",
+      "passed": true,
+      "expected": {
+        "returncode": 2,
+        "overall": "fail",
+        "manifest": "failed",
+        "mismatched_min": 1
+      },
+      "observed": {
+        "pre_tamper_rc": 0,
+        "returncode": 2,
+        "overall": "fail",
+        "manifest": {
+          "status": "failed",
+          "mismatched": 1,
+          "reasons": [
+            "mismatched: logs/pad.log"
+          ]
+        }
+      },
+      "command": "python scripts/ps4/device/device_run.py evaluate <tmp>/run_tamper --json",
+      "notes": ""
+    },
+    {
+      "id": "device_tamper_signoff_strict_exit2",
+      "category": "device_run",
+      "passed": true,
+      "expected": {
+        "returncode": 2,
+        "stdout_contains": "**FAIL**"
+      },
+      "observed": {
+        "returncode": 2,
+        "stdout_has_fail": true
+      },
+      "command": "python scripts/ps4/device/device_run.py signoff <tmp>/run_tamper --strict",
+      "notes": ""
+    },
+    {
+      "id": "device_extra_file_fails_manifest_exit2",
+      "category": "device_run",
+      "passed": true,
+      "expected": {
+        "returncode": 2,
+        "overall": "fail",
+        "manifest": "failed",
+        "extra_min": 1
+      },
+      "observed": {
+        "returncode": 2,
+        "overall": "fail",
+        "manifest": {
+          "status": "failed",
+          "extra": 1,
+          "reasons": [
+            "extra: logs/extra_evidence.txt"
+          ]
+        }
+      },
+      "command": "python scripts/ps4/device/device_run.py evaluate <tmp>/run_extra --json",
+      "notes": ""
+    },
+    {
+      "id": "device_missing_file_fails_manifest_exit2",
+      "category": "device_run",
+      "passed": true,
+      "expected": {
+        "returncode": 2,
+        "overall": "fail",
+        "manifest": "failed",
+        "missing_min": 1,
+        "cleanup": "pending"
+      },
+      "observed": {
+        "returncode": 2,
+        "overall": "fail",
+        "manifest": {
+          "status": "failed",
+          "missing": 1,
+          "reasons": [
+            "missing: logs/cleanup.log"
+          ]
+        },
+        "cleanup_status": "pending"
+      },
+      "command": "python scripts/ps4/device/device_run.py evaluate <tmp>/run_missing --json",
+      "notes": ""
+    },
+    {
+      "id": "device_unmanifested_complete_run_pending_then_require_manifest_fails",
+      "category": "device_run",
+      "passed": true,
+      "expected": {
+        "evaluate_rc": 3,
+        "overall": "pending",
+        "pass": 10,
+        "manifest": "missing",
+        "require_manifest_rc": 2
+      },
+      "observed": {
+        "evaluate": {
+          "returncode": 3,
+          "overall": "pending",
+          "summary": {
+            "pass": 10,
+            "fail": 0,
+            "pending": 0,
+            "total": 10
+          },
+          "manifest_status": "missing"
+        },
+        "require_manifest": {
+          "returncode": 2,
+          "overall": "fail",
+          "manifest_status": "missing"
+        }
+      },
+      "command": "python scripts/ps4/device/device_run.py evaluate <tmp>/run_no_manifest --json && python scripts/ps4/device/device_run.py evaluate <tmp>/run_no_manifest --json --require-manifest",
+      "notes": "Unhashed evidence cannot produce a PASS: manifest missing keeps overall PENDING."
+    },
+    {
+      "id": "signoff_table_12_canonical_gates_all_pending_no_false_pass",
+      "category": "signoff_truth",
+      "passed": true,
+      "expected": {
+        "gate_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "PASS": 0,
+        "FAIL": 0,
+        "PENDING": 12,
+        "gates_aligned_to_device_run_subsystems_1_10": true,
+        "verified_sha_column_dash_for_all": true
+      },
+      "observed": {
+        "gate_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "PASS": 0,
+        "FAIL": 0,
+        "PENDING": 12,
+        "alignment": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "device_run_subsystem_order": [
+          "boot",
+          "gnm_firstlight",
+          "ui_2d",
+          "audio",
+          "video",
+          "pad",
+          "saves",
+          "telemetry_fatal",
+          "console_commands",
+          "cleanup"
+        ],
+        "required_evidence_all_present": true,
+        "verified_sha_column_all_dash": true
+      },
+      "command": "parse docs/ps4/release_signoff.md gate table + device_run.py SUBSYSTEM_ORDER",
+      "notes": "No physical PS4 console evidence exists; any PASS row or filled run hash would need verification."
+    },
+    {
+      "id": "signoff_record_section_unfilled_placeholders",
+      "category": "signoff_truth",
+      "passed": true,
+      "expected": {
+        "fields": 12,
+        "all_placeholder_values": true,
+        "real_sha256_values": 0
+      },
+      "observed": {
+        "fields": 12,
+        "all_placeholder_values": true,
+        "real_sha256_values": false,
+        "record": [
+          {
+            "field": "Run ID",
+            "value": "`<run-id>`"
+          },
+          {
+            "field": "Date (UTC)",
+            "value": "`<YYYY-MM-DDTHH:MM:SSZ>`"
+          },
+          {
+            "field": "Console model / firmware",
+            "value": "`<CUH-xxxx / exact FW>`"
+          },
+          {
+            "field": "GoldHEN build / exploit entry",
+            "value": "`<version / entry>`"
+          },
+          {
+            "field": "Artifact `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg` SHA-256",
+            "value": "`<64 hex>`"
+          },
+          {
+            "field": "Artifact `drunken_goddess.elf` SHA-256 (if used)",
+            "value": "`<64 hex>`"
+          },
+          {
+            "field": "Evidence manifest SHA-256",
+            "value": "`<64 hex>`"
+          },
+          {
+            "field": "Startup profile",
+            "value": "`skeleton` / `full-startup`"
+          },
+          {
+            "field": "`device_run.py evaluate` overall",
+            "value": "`<PASS>` (exit 0)"
+          },
+          {
+            "field": "`device_run.py signoff --strict`",
+            "value": "`<exit 0>`"
+          },
+          {
+            "field": "Open risks / follow-ups",
+            "value": "`<list>`"
+          },
+          {
+            "field": "Signed off by",
+            "value": "`<operator / integrator>`"
+          }
+        ]
+      },
+      "command": "parse docs/ps4/release_signoff.md hardware sign-off record section",
+      "notes": "All 12 sign-off record fields must remain unfilled until a real console run exists."
+    },
+    {
+      "id": "signoff_required_truth_statements_present",
+      "category": "signoff_truth",
+      "passed": true,
+      "expected": {
+        "no_physical_ps4_hardware_run_statement": true,
+        "pending_is_not_a_pass": true,
+        "do_not_sign_off_on_offline_selftests": true,
+        "tampered_missing_extra_fails_exit2": true
+      },
+      "observed": {
+        "no_physical_ps4_hardware_run_statement": true,
+        "pending_is_not_a_pass": true,
+        "do_not_sign_off_on_offline_selftests": true,
+        "tampered_missing_extra_fails_exit2": true
+      },
+      "command": "search normalized docs/ps4/release_signoff.md sign-off rules",
+      "notes": "The sign-off doc must keep its explicit PENDING-is-not-PASS and offline-is-not-sign-off rules."
+    },
+    {
+      "id": "signoff_zero_real_console_evidence_inventory",
+      "category": "signoff_truth",
+      "passed": true,
+      "expected": {
+        "tracked_evidence_manifest_json": 0,
+        "tracked_run_record_json": 0,
+        "tracked_runs_dir_files": 0,
+        "filesystem_evidence_files": 0
+      },
+      "observed": {
+        "tracked_evidence_manifest_json": [],
+        "tracked_run_record_json": [],
+        "tracked_runs_dir_files": [],
+        "filesystem_evidence_files": [],
+        "untracked_filesystem_hits": []
+      },
+      "command": "git ls-files + filesystem scan for evidence_manifest.json / run_record.json",
+      "notes": "No real console evidence archive exists anywhere in the repo tree."
+    }
+  ]
+}

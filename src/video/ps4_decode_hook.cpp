@@ -3,6 +3,7 @@
 #include <utility>
 
 #include "ps4_ffmpeg_hook.h"
+#include "ps4_openh264_hook.h"
 
 namespace dg::video {
 namespace {
@@ -13,70 +14,16 @@ void setError(std::string* error, const std::string& message) {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Host-build stub. Replace / extend under DGPS4_PLATFORM_PS4:
-//   1. Allocate the PS4 decoder selected by task c09 (hardware media path or
-//      a software decoder) and configure it for config.streamUri.
-//   2. Produce RGBA8 frames in readFrame(); if the decoder outputs YUV (NV12 /
-//      P010), either convert to RGBA8 in a PS4 GPU pass or extend the frame
-//      uploader contract in docs/architecture/video.md.
-//   3. Keep seek semantics identical to DgfvFileSource (frame-accurate random
-//      access) so VideoPlayer timing/looping logic stays unchanged.
-// ---------------------------------------------------------------------------
-class Ps4DecodeHookStub final : public Ps4VideoDecodeHook {
+// Error-reporting hook returned by the explicit selection overload when the
+// requested backend cannot be resolved (for example sceAvPlayer, rejected
+// hardware-videodec2 without fallback, or a host build with no software
+// decoder compiled in). It never produces frames; it carries the selection
+// reason so callers and tests can report why resolution failed. The default
+// factory never returns this object: it returns a compiled software decoder
+// or nullptr.
+class Ps4UnresolvedDecodeHook final : public Ps4VideoDecodeHook {
  public:
-  Ps4DecodeCapabilities queryCapabilities() const override {
-    Ps4DecodeCapabilities caps;
-    caps.hardwareDecodeAvailable = false;
-    caps.softwareDecodeAvailable = false;
-    caps.supportsSeek = false;
-    caps.outputsRgba8 = true;
-    caps.detail =
-        "PS4 decode hook is a host-build stub. Implement Ps4VideoDecodeHook "
-        "in src/video/ps4_decode_hook.cpp under DGPS4_PLATFORM_PS4 (decoder "
-        "choice to be confirmed by task c09 / docs/ps4/video_playback.md) "
-        "and upload RGBA8 frames through a GCM/Vulkan VideoFrameUploader.";
-    return caps;
-  }
-
-  bool open(const Ps4DecoderConfig& config, VideoInfo* outInfo,
-            std::string* error) override {
-    (void)config;
-    if (outInfo != nullptr) {
-      *outInfo = VideoInfo{};
-    }
-    setError(error,
-             "PS4 video decode hook is not configured in this host build "
-             "(queryCapabilities() documents the integration contract; see "
-             "docs/architecture/video.md)");
-    return false;
-  }
-
-  bool readFrame(uint32_t frameIndex, std::vector<uint8_t>& outRgba,
-                 std::string* error) override {
-    (void)frameIndex;
-    outRgba.clear();
-    setError(error, "PS4 video decode hook is not open (host stub)");
-    return false;
-  }
-
-  void close() override {}
-  bool isOpen() const override { return false; }
-  const VideoInfo& info() const override { return info_; }
-  const char* backendName() const noexcept override {
-    return "ps4-decode-hook-stub";
-  }
-
- private:
-  VideoInfo info_;
-};
-
-// Explicit diagnostic hook returned when c09 selection resolves no backend
-// (e.g. host/PS4 build without DG_VIDEO_ENABLE_FFMPEG). Never pretends to
-// decode; carries the selection reason so callers/tests see why.
-class Ps4UnavailableDecodeHook final : public Ps4VideoDecodeHook {
- public:
-  explicit Ps4UnavailableDecodeHook(std::string reason)
+  explicit Ps4UnresolvedDecodeHook(std::string reason)
       : reason_(std::move(reason)) {}
 
   Ps4DecodeCapabilities queryCapabilities() const override {
@@ -109,7 +56,7 @@ class Ps4UnavailableDecodeHook final : public Ps4VideoDecodeHook {
   bool isOpen() const override { return false; }
   const VideoInfo& info() const override { return info_; }
   const char* backendName() const noexcept override {
-    return "ps4-decode-hook-unavailable";
+    return "ps4-decode-hook-unresolved";
   }
 
  private:
@@ -126,32 +73,46 @@ Ps4VideoBackendAvailability queryPs4VideoBackendAvailability() {
       availability.softwareFfmpeg
           ? "FFmpeg software decode hook compiled in "
             "(DG_VIDEO_ENABLE_FFMPEG=ON)"
-          : "DG_VIDEO_ENABLE_FFMPEG=OFF: FFmpeg software decode hook not "
+          : "FFmpeg software decode hook is not compiled in this build "
+            "(FFmpeg development files were not found at configure time)";
+  availability.softwareOpenH264 = ps4OpenH264HookCompiled();
+  availability.softwareOpenH264Detail =
+      availability.softwareOpenH264
+          ? "OpenH264 v2.6.0 software decode hook + in-tree MP4 demuxer "
+            "compiled in (DG_VIDEO_ENABLE_OPENH264=ON)"
+          : "DG_VIDEO_ENABLE_OPENH264=OFF: OpenH264 software decode hook not "
             "compiled in this build";
   availability.hardwareVideodec2 = false;
   availability.hardwareDetail =
-      "hardware sceVideodec2 unavailable/unproven: OpenOrbis Videodec2.h "
-      "contains only empty void stubs and the tier needs privileged GoldHEN "
-      "module loading plus a private ABI (c09 section 4.2)";
+      "hardware sceVideodec2 is not enabled: OpenOrbis Videodec2.h declares "
+      "only parameterless void functions and the tier needs privileged "
+      "GoldHEN module loading plus a private ABI (c09 section 4.2)";
   availability.avPlayer = false;
   availability.avPlayerDetail =
-      "sceAvPlayer rejected by c09: OpenOrbis AvPlayer.h contains only empty "
-      "void stubs and public on-device evidence reports 0 decoded frames "
-      "(entitlement wall)";
+      "sceAvPlayer rejected by c09: OpenOrbis AvPlayer.h declares only "
+      "parameterless void functions and public on-device evidence reports "
+      "0 decoded frames (entitlement wall)";
   return availability;
 }
 
 std::unique_ptr<Ps4VideoDecodeHook> createPs4VideoDecodeHook() {
-#if defined(__ORBIS__) || defined(__PS4__) || defined(DG_TARGET_PS4)
-  auto hook = createPs4VideoDecodeHook(Ps4DecodeBackend::Auto, true);
-  if (hook) {
-    return hook;
+  const Ps4VideoBackendAvailability availability =
+      queryPs4VideoBackendAvailability();
+  const Ps4DecodeSelection selection =
+      selectPs4DecodeBackend(Ps4DecodeBackend::Auto, availability, true);
+  if (selection.backend == Ps4DecodeBackend::SoftwareFfmpeg) {
+    if (auto hook = createPs4FfmpegDecodeHook()) {
+      return hook;
+    }
+  } else if (selection.backend == Ps4DecodeBackend::SoftwareOpenH264) {
+    if (auto hook = createPs4OpenH264DecodeHook()) {
+      return hook;
+    }
   }
-#endif
-  // Host build default stays the deterministic diagnostic stub expected by
-  // existing tests and CI; explicit selection is available through the
-  // overload above and queryPs4VideoBackendAvailability().
-  return std::make_unique<Ps4DecodeHookStub>();
+  // No real software decoder is compiled into this build: return nullptr so
+  // callers (VideoService, smoke drivers) report the missing backend instead
+  // of handing out an object that cannot decode any frame.
+  return nullptr;
 }
 
 std::unique_ptr<Ps4VideoDecodeHook> createPs4VideoDecodeHook(
@@ -165,12 +126,22 @@ std::unique_ptr<Ps4VideoDecodeHook> createPs4VideoDecodeHook(
     if (hook) {
       return hook;
     }
-    return std::make_unique<Ps4UnavailableDecodeHook>(
+    return std::make_unique<Ps4UnresolvedDecodeHook>(
         "software-ffmpeg was selected but createPs4FfmpegDecodeHook() "
         "returned null: " +
         selection.reason);
   }
-  return std::make_unique<Ps4UnavailableDecodeHook>(selection.reason);
+  if (selection.backend == Ps4DecodeBackend::SoftwareOpenH264) {
+    auto hook = createPs4OpenH264DecodeHook();
+    if (hook) {
+      return hook;
+    }
+    return std::make_unique<Ps4UnresolvedDecodeHook>(
+        "software-openh264 was selected but createPs4OpenH264DecodeHook() "
+        "returned null: " +
+        selection.reason);
+  }
+  return std::make_unique<Ps4UnresolvedDecodeHook>(selection.reason);
 }
 
 Ps4VideoDecodeSource::Ps4VideoDecodeSource(

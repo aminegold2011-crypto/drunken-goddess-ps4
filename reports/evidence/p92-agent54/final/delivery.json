@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "label": "final",
+  "generated_utc": "2026-12-30T18:29:09Z",
+  "artifacts_dir": "C:\\dgps4-a54\\p92-work\\out-final",
+  "tree": {
+    "head": "8e3c1545a4062c1fd4ebbf819eaec91cac8b5bfa",
+    "branch": "agent-54/help-p92",
+    "subject": "p92 helper agent-54: GNM-ON runtime CI installs glslang+PyYAML/Mako; assert all 7 .sb shaders (scene3d incl.)",
+    "status_short": []
+  },
+  "artifacts": {
+    "elf": {
+      "name": "drunken_goddess.elf",
+      "bytes": 8424032,
+      "sha256": "931aa31a926ac65d4461beb297b683c83830df1f5095d34d13603bd21edb12db"
+    },
+    "oelf": {
+      "name": "drunken_goddess.oelf",
+      "bytes": 8656640,
+      "sha256": "e45738b84533c6bbd9795ede48050720a7a604640e47f158b7b729bf932dbc0a"
+    },
+    "eboot": {
+      "name": "drunken_goddess.eboot.bin",
+      "bytes": 6786176,
+      "sha256": "c16a428f3f400321878b2f2628f776313645183a78b8d6b274a22b4b9428a1b7"
+    },
+    "pkg": {
+      "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "bytes": 9371648,
+      "sha256": "4240d15de7014938be46ac960b80ad2d5ec61e6bc87c7e10469c6a2afc96e39b"
+    }
+  },
+  "build_info": {
+    "openorbis_version": "unknown",
+    "openorbis_sha256": "unknown",
+    "toolchain_root": "/c/dgps4-a54/toolchain/OpenOrbis/PS4Toolchain",
+    "host": "MINGW64_NT-10.0-20348 3.6.12-d25c02bd.x86_64 x86_64",
+    "platform_tools": "windows",
+    "compiler": "clang version 20.1.8",
+    "linker": "LLD 20.1.8 (compatible with GNU linkers)",
+    "cmake": "cmake version 3.31.6",
+    "cmake_generator": "Ninja",
+    "content_id": "IV0000-DGOD00001_00-DRUNKENGODDESS00",
+    "title_id": "DGOD00001",
+    "title": "Drunken Goddess Reflux",
+    "version": "1.00",
+    "pkgtool_compat_libdir": "none",
+    "dotnet_roll_forward": "Major",
+    "dotnet_globalization_invariant": "1",
+    "render_ps4_gnm": "ON",
+    "gnm_backend": "opengnm",
+    "psbc_bytes": "91374197",
+    "psbc_sha256": "14cbd7b9e5ab6dc91b558eb6b462084c61c1fd4951d0205dda0dbf2f10a24569",
+    "libopengnm_bytes": "440932",
+    "libopengnm_sha256": "fd82adff011490d6e279b05736dfbb92153c6a0fec82696b27ff31716f5f749f",
+    "shader_manifest_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+    "shader_sb_count": "7",
+    "shaders_console_path": "/app0/assets/shaders",
+    "elf_bytes": "8424032",
+    "elf_sha256": "931aa31a926ac65d4461beb297b683c83830df1f5095d34d13603bd21edb12db",
+    "oelf_bytes": "8656640",
+    "oelf_sha256": "e45738b84533c6bbd9795ede48050720a7a604640e47f158b7b729bf932dbc0a",
+    "eboot_bytes": "6786176",
+    "eboot_sha256": "c16a428f3f400321878b2f2628f776313645183a78b8d6b274a22b4b9428a1b7",
+    "pkg_bytes": "9371648",
+    "pkg_sha256": "4240d15de7014938be46ac960b80ad2d5ec61e6bc87c7e10469c6a2afc96e39b",
+    "pkg_validate_ok_checks": "28",
+    "packaging": "ok"
+  },
+  "sha256sums": {
+    "entries": 23,
+    "mismatches": [],
+    "missing_files": [],
+    "unlisted_core": []
+  },
+  "shaders": {
+    "manifest_entries": 7,
+    "staged_sb": 7,
+    "errors": []
+  },
+  "package": {
+    "ok_lines": 28,
+    "fail_lines": 0,
+    "reported": "28"
+  },
+  "gnm_build": {
+    "path": "C:\\dgps4-a54\\p92-work\\logs\\build-final.log",
+    "gnm_enabled_marker": true,
+    "shader_manifest_mentioned": true,
+    "complete_line": true,
+    "pkg_checks_reported": 28
+  },
+  "host": {
+    "path": "C:\\dgps4-a54\\reports\\evidence\\p92-agent54\\final\\host-ctest.log",
+    "ctest_total": 188,
+    "ctest_failed": 0,
+    "build_failed_marker": false,
+    "exit_marker_zero": false,
+    "all_passed": true
+  },
+  "audits": [
+    {
+      "path": "C:\\dgps4-a54\\reports\\evidence\\p92-agent54\\final\\source_audit.json",
+      "command": "source",
+      "passed": true,
+      "checks_passed": 10,
+      "checks_total": 10,
+      "failed_checks": []
+    },
+    {
+      "path": "C:\\dgps4-a54\\reports\\evidence\\p92-agent54\\final\\elf_audit.json",
+      "command": "elf",
+      "passed": true,
+      "checks_passed": 7,
+      "checks_total": 7,
+      "failed_checks": []
+    },
+    {
+      "path": "C:\\dgps4-a54\\reports\\evidence\\p92-agent54\\final\\state_audit.json",
+      "command": "state",
+      "passed": true,
+      "checks_passed": 5,
+      "checks_total": 5,
+      "failed_checks": []
+    }
+  ],
+  "checks": [
+    {
+      "name": "core_files_present",
+      "ok": true,
+      "detail": "present=8 missing=none"
+    },
+    {
+      "name": "sha256sums_integrity",
+      "ok": true,
+      "detail": "entries=23 mismatches=0 missing=0 unlisted_core=none"
+    },
+    {
+      "name": "build_info_matches_artifacts",
+      "ok": true,
+      "detail": "errors=none"
+    },
+    {
+      "name": "shaders_manifest_verified",
+      "ok": true,
+      "detail": "manifest_sb=7 staged_sb=7 errors=none"
+    },
+    {
+      "name": "pkg_validate_clean",
+      "ok": true,
+      "detail": "ok_lines=28 fail_lines=0 build_info_reported=28"
+    },
+    {
+      "name": "gnm_build_log_complete",
+      "ok": true,
+      "detail": "gnm_marker=True complete=True pkg_checks=28"
+    },
+    {
+      "name": "host_ctest_all_passed",
+      "ok": true,
+      "detail": "ctest=188 failed=0 build_failed_marker=False"
+    },
+    {
+      "name": "strict_audits_passed",
+      "ok": true,
+      "detail": "source=10/10; elf=7/7; state=5/5"
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "total": 8,
+    "ok": true
+  }
+}
