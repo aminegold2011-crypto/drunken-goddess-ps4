@@ -36,7 +36,7 @@ function Write-Log {
   } catch {}
 }
 
-Write-Log "Configuring Windows RDP for $agentName (Tailscale access only; provider egress via Tailscale proxy)..."
+Write-Log "Configuring Windows RDP for $agentName (Tailscale access only; direct provider egress)..."
 
 # Defensive user ensure (setup-rdp-user.ps1 normally ran earlier in the workflow).
 $securePass = ConvertTo-SecureString $rdpPass -AsPlainText -Force

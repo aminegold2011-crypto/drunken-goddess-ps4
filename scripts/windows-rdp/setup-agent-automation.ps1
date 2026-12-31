@@ -85,7 +85,7 @@ function Install-RdpProfileAssets {
 foreach ($oldTask in @("VPNGateAuto", "OpenCodeQuotaRecovery")) {
   try { Unregister-ScheduledTask -TaskName $oldTask -Confirm:$false -ErrorAction SilentlyContinue | Out-Null } catch {}
 }
-foreach ($stale in @("vpngate-pool.json", "vpngate.ovpn", "rdp-tunnel-ip.txt", "quota-recovery-state.json", "shutdown-request.json")) {
+foreach ($stale in @("proxy.env", "vpngate-pool.json", "vpngate.ovpn", "rdp-tunnel-ip.txt", "quota-recovery-state.json", "shutdown-request.json")) {
   try { Remove-Item -Force -LiteralPath (Join-Path $programDataDir $stale) -ErrorAction SilentlyContinue } catch {}
 }
 foreach ($staleProgramData in @("C:\ProgramData\vpngate.ovpn", "C:\ProgramData\vpngate-openvpn.log")) {
@@ -177,29 +177,6 @@ try {
   # PROJECT_TOKEN / DG_* into the service environment from this file.
   if ($rdpSid) { & icacls.exe $configPath /grant "*${rdpSid}:R" /Q | Out-Null }
 } catch {}
-
-# Egress proxy: the provider free-model quota is IP-based and Azure runner
-# egress IPs hit "Free usage limit reached". Route provider traffic through the
-# phone proxy over the Tailscale tailnet (joined by start-rdp.ps1); keep
-# GitHub/npm/PyPI/Tailscale traffic direct via NO_PROXY.
-$egressProxy = [string]$env:DG_EGRESS_PROXY
-if ([string]::IsNullOrWhiteSpace($egressProxy)) { $egressProxy = "http://100.115.60.107:18080" }
-$proxyEnvPath = Join-Path $programDataDir "proxy.env"
-$noProxyList = "127.0.0.1,localhost,github.com,api.github.com,raw.githubusercontent.com,objects.githubusercontent.com,codeload.github.com,npmjs.org,registry.npmjs.org,nodejs.org,pypi.org,files.pythonhosted.org,tailscale.com"
-$proxyLines = @(
-  "HTTPS_PROXY=$egressProxy",
-  "HTTP_PROXY=$egressProxy",
-  "https_proxy=$egressProxy",
-  "http_proxy=$egressProxy",
-  "NO_PROXY=$noProxyList",
-  "no_proxy=$noProxyList"
-)
-[IO.File]::WriteAllLines($proxyEnvPath, [string[]]$proxyLines, (New-Object System.Text.UTF8Encoding -ArgumentList $false))
-try {
-  & icacls.exe $proxyEnvPath /inheritance:r /grant "*S-1-5-18:F" /grant "*S-1-5-32-544:F" /Q | Out-Null
-  if ($rdpSid) { & icacls.exe $proxyEnvPath /grant "*${rdpSid}:R" /Q | Out-Null }
-} catch {}
-Write-Host "Egress proxy configured (Tailscale phone proxy): $egressProxy"
 
 function Set-Prop {
   param($Object, [string]$Name, $Value)
@@ -355,22 +332,6 @@ function Write-SvcLog {
     Add-Content -LiteralPath $logPath -Value ("$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $Message") -Encoding UTF8
   } catch {}
 }
-# Load egress proxy env into the OpenCode service process so provider calls
-# use the phone Tailscale proxy (NO_PROXY keeps GitHub/npm/PyPI direct). Every
-# agent shell spawned by the service inherits these variables.
-try {
-  $pxFile = "C:\ProgramData\opencode\proxy.env"
-  if (Test-Path -LiteralPath $pxFile) {
-    Get-Content -LiteralPath $pxFile | ForEach-Object {
-      if ($_ -match '^([A-Za-z_][A-Za-z0-9_]*)=(.*)$') {
-        [Environment]::SetEnvironmentVariable($Matches[1], $Matches[2], 'Process')
-      }
-    }
-    Write-SvcLog ("proxy env loaded: HTTPS_PROXY set=" + [bool]$env:HTTPS_PROXY)
-  } else {
-    Write-SvcLog "proxy.env not found; provider traffic will use direct egress"
-  }
-} catch { Write-SvcLog "proxy env load error: $($_.Exception.Message)" }
 Write-SvcLog "service start task begin user=$env:USERNAME profile=$env:USERPROFILE pid=$PID"
 $exe = $null
 foreach ($c in @(
@@ -619,7 +580,7 @@ for ($i = 0; $i -lt 45; $i++) {
 Write-Host "Agent number: $AgentNumber (agent-$AgentNumber)"
 Write-Host "RDP profile: $userHome"
 Write-Host "Model variant: opencode/deepseek-v4.1-flash-free#max"
-Write-Host "Legacy VPN automation removed; board watchdog installed and started (scheduled task $taskName; egress proxy over Tailscale)."
+Write-Host "Legacy VPN automation removed; board watchdog installed and started (scheduled task $taskName)."
 Write-Host "Service start task: $startTaskName (registered=$registered, service.json=$svcReady)"
 Write-Host "Watchdog script: $watchdogDest"
 Write-Host "Checkpoint helper: $checkpointDest"

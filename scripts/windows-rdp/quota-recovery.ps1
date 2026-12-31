@@ -716,49 +716,6 @@ function Get-LimitRetryAfterMs {
   return $ms
 }
 
-function Get-EgressProxyEndpoint {
-  # Parse the configured egress proxy (proxy.env written by setup-agent-automation).
-  $px = Join-Path $script:ProgramDataDir "proxy.env"
-  if (-not (Test-Path -LiteralPath $px)) { return "" }
-  $val = ""
-  try {
-    foreach ($line in (Get-Content -LiteralPath $px -ErrorAction Stop)) {
-      if ($line -match '^\s*(?:HTTPS_PROXY|https_proxy|HTTP_PROXY|http_proxy)\s*=\s*(\S+)\s*$') { $val = $Matches[1]; break }
-    }
-  } catch {}
-  if (-not $val) { return "" }
-  try {
-    $u = [Uri]$val
-    if ($u.Host -and $u.Port -gt 0) { return ("{0}:{1}" -f $u.Host, $u.Port) }
-    return [string]$u.Host
-  } catch { return "" }
-}
-
-function Test-TcpEndpointQuick {
-  param([string]$Endpoint, [int]$TimeoutMs = 3000)
-  if (-not $Endpoint) { return $false }
-  $hostPart = $Endpoint
-  $port = 0
-  $idx = $Endpoint.LastIndexOf(":")
-  if ($idx -gt 0) {
-    $hostPart = $Endpoint.Substring(0, $idx)
-    [void][int]::TryParse($Endpoint.Substring($idx + 1), [ref]$port)
-  }
-  if (-not $port) { $port = 80 }
-  $client = $null
-  try {
-    $client = New-Object System.Net.Sockets.TcpClient
-    $iar = $client.BeginConnect($hostPart, $port, $null, $null)
-    if (-not $iar.AsyncWaitHandle.WaitOne($TimeoutMs, $false)) { return $false }
-    $client.EndConnect($iar)
-    return $true
-  } catch {
-    return $false
-  } finally {
-    try { if ($client) { $client.Close() } } catch {}
-  }
-}
-
 function Invoke-FreeLimitReplaceOrWait {
   param($Svc, $State, $Entry, [string]$Fingerprint, [string]$SessionId, [long]$LimitRetryAfterMs)
   # User directive 2026-12-31: every provider free-limit hit gets a NEW RDP for
@@ -1534,9 +1491,6 @@ $script:JobLimitMinutes = 350
 $script:JobLimitMarginMinutes = 12
 $script:RepoReady = $false
 $script:SessionArchiveFetched = $false
-$script:EgressProxyReady = $false
-$script:EgressProxyWaitDeadline = (Get-Date).AddSeconds(300)
-$script:EgressProxyWaitLog = [DateTime]::MinValue
 
 if (-not (Test-Path -LiteralPath $script:AgentDir)) {
   New-Item -ItemType Directory -Force -Path $script:AgentDir | Out-Null
@@ -1632,30 +1586,6 @@ while (-not $script:StopWatchdog) {
       [void](Invoke-StartupServiceRestart)
       Start-Sleep -Seconds 2
       continue
-    }
-
-    if (-not $script:EgressProxyReady) {
-      # The workflow starts this watchdog right before the start-rdp step joins
-      # the Tailscale tailnet. Wait for the phone egress proxy to become
-      # reachable before opening a session so the first provider call does not
-      # hit the Azure egress free-limit / proxy connection failure.
-      $pxEndpoint = Get-EgressProxyEndpoint
-      if (-not $pxEndpoint) {
-        $script:EgressProxyReady = $true
-      } elseif (Test-TcpEndpointQuick -Endpoint $pxEndpoint -TimeoutMs 3000) {
-        $script:EgressProxyReady = $true
-        Write-Log "Egress proxy $pxEndpoint is reachable over Tailscale; continuing with session/task setup."
-      } elseif ((Get-Date) -ge $script:EgressProxyWaitDeadline) {
-        $script:EgressProxyReady = $true
-        Write-Log "WARNING: egress proxy $pxEndpoint still unreachable after 300s; continuing (direct egress fallback)."
-      } else {
-        if (((Get-Date) - $script:EgressProxyWaitLog).TotalSeconds -ge 15) {
-          $script:EgressProxyWaitLog = Get-Date
-          Write-Log "Waiting for egress proxy $pxEndpoint over Tailscale before opening a session (Tailscale join runs in the next workflow step)."
-        }
-        Start-Sleep -Seconds $script:PollSeconds
-        continue
-      }
     }
 
     if (-not $script:CleanedRestoredSessions) {

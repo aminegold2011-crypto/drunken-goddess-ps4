@@ -27,9 +27,6 @@ on:
           - windows-2022
           - windows-2025
 
-env:
-  DG_EGRESS_PROXY: "http://100.115.60.107:18080"
-
 permissions:
   contents: write
   actions: write
