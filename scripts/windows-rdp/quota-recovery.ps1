@@ -7,12 +7,19 @@ param([switch]$FunctionsOnly)
 # - On idle: validates the pushed branch/report; if valid records done/helper-done and
 #   moves to the next board task; otherwise nudges the agent with exact validation errors.
 # - Periodically checkpoints workspace + OpenCode DB to the runner repo release agent-state.
-# - On free-limit: sends "complete", then WAITS on the same RDP until the provider
-#   retry window passes (no replacement RDP, no VM churn) and re-probes the same session.
+# - On a new RDP: FIRST runs the OpenCode service restart (/restart equivalent) via
+#   the OpenCodeServiceRestart scheduled task, then creates the fresh session and
+#   sends the task prompt (or handles a completed assignment). Never prompts first.
+# - On free-limit: sends "complete", then automatically checkpoints, dispatches a
+#   replacement RDP run for the same agent + runner image, and shuts this RDP down.
+#   A rolling cap (MaxLimitReplacementsPerHour) falls back to waiting on the same
+#   RDP when the provider limit is IP-wide and replacements cannot recover it.
 # - Checkpoint restore always restores workspace + .agent state so progress is kept,
 #   but NEVER restores the OpenCode session database: every RDP starts a fresh session.
 # - On a new RDP after checkpoint restore: any legacy restored session that is already
 #   at the free limit is removed (API DELETE) and a fresh session is started on this RDP.
+# - A restored task whose old session does not exist starts a fresh session at once
+#   (stale wait windows from a previous RDP are discarded).
 # - Before the 350-minute workflow limit, checkpoints + dispatches replacement + shuts down.
 # - When no work exists yet, waits on standby and polls the board so new tasks are picked up.
 # - When every board task is done, shuts down cleanly. Removes restored limited sessions
@@ -25,7 +32,9 @@ $script:ProgramDataDir = "C:\ProgramData\opencode"
 $script:ConfigPath = Join-Path $script:ProgramDataDir "runner-config.json"
 $script:LogPath = Join-Path $script:ProgramDataDir "quota-recovery.log"
 $script:ShutdownRequestPath = Join-Path $script:ProgramDataDir "shutdown-request.json"
-$script:WatchdogVersion = "2026-12-29-dgps4-board-v1"
+$script:WatchdogVersion = "2026-12-31-dgps4-board-v2"
+$script:MaxLimitReplacementsPerHour = 6
+$script:ReplacementWindowMinutes = 60
 $script:PollSeconds = 8
 $script:ProbeWaitSeconds = 18
 $script:CheckpointIntervalSeconds = 120
@@ -174,6 +183,74 @@ function Get-OpenCodeService {
     } catch {}
   }
   return $null
+}
+
+function Get-OpenCodeServiceSnapshot {
+  $latest = $null
+  foreach ($f in @(Get-ChildItem -Path "C:\Users\*\.local\state\opencode\service.json" -ErrorAction SilentlyContinue)) {
+    if (-not $latest -or $f.LastWriteTimeUtc -gt $latest.LastWriteTimeUtc) { $latest = $f }
+  }
+  if (-not $latest) { return @{ Exists = $false; Stamp = "" } }
+  $raw = ""
+  try { $raw = Get-Content -Raw -LiteralPath $latest.FullName -ErrorAction SilentlyContinue } catch {}
+  return @{ Exists = $true; Stamp = ([string]$latest.LastWriteTimeUtc.Ticks + "|" + [string]$raw.Length); Path = $latest.FullName }
+}
+
+function Invoke-StartupServiceRestart {
+  # User directive 2026-12-31: on every new RDP, run /restart (OpenCode service
+  # restart) FIRST, before any task prompt or "complete" is sent to the agent.
+  $before = Get-OpenCodeServiceSnapshot
+  $taskName = "OpenCodeServiceRestart"
+  $task = Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue
+  $triggered = $false
+  if ($task) {
+    try {
+      Start-ScheduledTask -TaskName $taskName -ErrorAction Stop
+      $triggered = $true
+      Write-Log "New RDP startup: triggered $taskName (/restart equivalent) before any task prompt."
+    } catch {
+      Write-Log "New RDP startup: could not trigger $taskName : $($_.Exception.Message)"
+    }
+  }
+  if (-not $triggered) {
+    Write-Log "New RDP startup: $taskName not registered; falling back to OpenCodeServiceStart task."
+    try { Start-ScheduledTask -TaskName "OpenCodeServiceStart" -ErrorAction Stop } catch { Write-Log "Could not trigger OpenCodeServiceStart: $($_.Exception.Message)" }
+  }
+  $deadline = (Get-Date).AddSeconds(120)
+  while ((Get-Date) -lt $deadline) {
+    Start-Sleep -Seconds 2
+    $now = Get-OpenCodeServiceSnapshot
+    $changed = (-not $before.Exists) -or ($now.Stamp -ne $before.Stamp)
+    $svc = Get-OpenCodeService
+    $taskBusy = $false
+    try {
+      $t = Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue
+      if ($t -and ([string]$t.State -eq "Running")) { $taskBusy = $true }
+    } catch {}
+    if ($svc -and $changed -and (-not $taskBusy)) {
+      Write-Log "New RDP startup: OpenCode service restart complete and healthy (url=$($svc.Url)); proceeding to task prompt."
+      return $true
+    }
+  }
+  Write-Log "New RDP startup: service restart did not confirm within 120s; proceeding with current service state."
+  return $false
+}
+
+function Test-CanReplaceRdp {
+  param($State)
+  $cutoff = (Get-Date).ToUniversalTime().AddMinutes(-$script:ReplacementWindowMinutes)
+  $recent = @()
+  if ($State.ContainsKey("replacementTimes") -and $State.replacementTimes) {
+    foreach ($t in @($State.replacementTimes)) {
+      if (-not $t) { continue }
+      try {
+        $dt = [datetime]::Parse([string]$t).ToUniversalTime()
+        if ($dt -ge $cutoff) { $recent += $dt }
+      } catch {}
+    }
+  }
+  $State.replacementTimes = @($recent | ForEach-Object { $_.ToString("o") })
+  return ($recent.Count -lt $script:MaxLimitReplacementsPerHour)
 }
 
 function Invoke-OpenCodeApi {
@@ -359,11 +436,15 @@ function Request-ReplacementRun {
     return $true
   }
   try {
-    $body = @{ ref = "main"; inputs = @{ agent = [string]$script:AgentNumber } } | ConvertTo-Json -Depth 5 -Compress
+    $inputs = @{ agent = [string]$script:AgentNumber }
+    $reqOs = ""
+    try { if ($script:Cfg.ContainsKey("runnerOs")) { $reqOs = [string]$script:Cfg.runnerOs } } catch {}
+    if ($reqOs -in @("windows-2022", "windows-2025")) { $inputs["runner_os"] = $reqOs }
+    $body = @{ ref = "main"; inputs = $inputs } | ConvertTo-Json -Depth 5 -Compress
     $headers = Get-GitHubHeaders
     $headers["Content-Type"] = "application/json"
     $null = Invoke-RestMethod -Method Post -Headers $headers -Uri "https://api.github.com/repos/$([string]$script:Cfg.repo)/actions/workflows/windows-rdp.yml/dispatches" -Body ([Text.Encoding]::UTF8.GetBytes($body)) -TimeoutSec 25
-    Write-Log "Dispatched replacement windows-rdp run for agent-$($script:AgentNumber)."
+    Write-Log "Dispatched replacement windows-rdp run for agent-$($script:AgentNumber) (runner_os=$(if ($reqOs) { $reqOs } else { 'default' }))."
     return $true
   } catch {
     Write-Log "Replacement dispatch failed: $($_.Exception.Message)"
@@ -533,6 +614,58 @@ function Get-LimitRetryAfterMs {
   return $ms
 }
 
+function Invoke-FreeLimitReplaceOrWait {
+  param($Svc, $State, $Entry, [string]$Fingerprint, [string]$SessionId, [long]$LimitRetryAfterMs)
+  if ($LimitRetryAfterMs -le 0) { $LimitRetryAfterMs = 900000 }
+  if ($LimitRetryAfterMs -lt 120000) { $LimitRetryAfterMs = 120000 }
+  $prevStatus = [string]$Entry.status
+  $nowRep = (Get-Date).ToUniversalTime()
+  $canReplace = Test-CanReplaceRdp -State $State
+  if ($canReplace) {
+    # Auto-replace the RDP on provider free-limit (user directive 2026-12-31):
+    # checkpoint first, dispatch a replacement run for the same agent/image and
+    # end this run. New RDPs run /restart first and get a fresh session.
+    $Entry.status = "replacement_requested"
+    $Entry.priorStatus = $prevStatus
+    $Entry.replacedAt = $nowRep.ToString("o")
+    $State.handledErrors[$Fingerprint] = $Entry
+    $times = @($State.replacementTimes)
+    $times += $nowRep.ToString("o")
+    $State.replacementTimes = $times
+    $State.shutdownRequested = $true
+    if ($State.ContainsKey("sessionWaits") -and $State.sessionWaits) { $State.sessionWaits.Remove($SessionId) }
+    Save-WatchdogState -State $State
+    Write-Log "Free-limit on session $SessionId; checkpointing and dispatching a replacement RDP for agent-$($script:AgentNumber) (retryAfterMs=$LimitRetryAfterMs)."
+    [void](Invoke-CheckpointSave -Reason "free_limit_replace" -Retries 2)
+    $dispatched = Request-ReplacementRun
+    if ($dispatched) {
+      Request-Shutdown -Reason "free_limit_replace"
+      $script:StopWatchdog = $true
+      return $true
+    }
+    Write-Log "Replacement dispatch failed; falling back to waiting on the same RDP."
+    $State.shutdownRequested = $false
+    $Entry.status = "waiting_limit"
+  } else {
+    # Rolling cap reached: the provider limit is shared across replacement RDPs,
+    # so park this RDP until retryAt instead of churning VMs.
+    Write-Log "Free-limit replacement cap reached ($($script:MaxLimitReplacementsPerHour) replacements per $($script:ReplacementWindowMinutes)m); waiting on the same RDP instead of replacing."
+    $Entry.status = "waiting_limit"
+  }
+  $jitterMs = [long](($script:AgentNumber * 47) % 300) * 1000
+  $nextAt = (Get-Date).ToUniversalTime().AddMilliseconds($LimitRetryAfterMs + $jitterMs).ToString("o")
+  $Entry.priorStatus = $prevStatus
+  $Entry.limitStatus = "free_limit"
+  $Entry.retryAt = $nextAt
+  $State.handledErrors[$Fingerprint] = $Entry
+  if (-not $State.ContainsKey("sessionWaits") -or -not $State.sessionWaits) { $State.sessionWaits = @{} }
+  $State.sessionWaits[$SessionId] = @{ session = $SessionId; retryAt = $nextAt; at = (Get-Date).ToUniversalTime().ToString("o") }
+  $State.shutdownRequested = $false
+  Save-WatchdogState -State $State
+  Write-Log "Free-limit persists on session $SessionId (retryAfterMs=$LimitRetryAfterMs); WAITING on the same RDP until $nextAt."
+  return $false
+}
+
 function Invoke-TokenLimitShutdown {
   param($Svc, $Event, $State)
   $sid = [string]$Event.Session.id
@@ -559,17 +692,14 @@ function Invoke-TokenLimitShutdown {
     Save-WatchdogState -State $State
     Write-Log "Free-limit detected: session=$sid message=$fp task=$($entry.taskId)"
   }
-  if ([string]$entry.status -eq "shutdown_requested") { return }
+  if ([string]$entry.status -in @("shutdown_requested", "replacement_requested")) { return }
   if ([string]$entry.status -eq "recovered") { return }
   $nowWait = (Get-Date).ToUniversalTime()
   if ([string]$entry.status -eq "waiting_limit") {
-    # Stay on THIS RDP until the free-limit window passes; replacing the RDP just
-    # creates a fresh session that gets the same provider free-limit in seconds and
-    # churns VMs. Re-probe the same session when retryAt is reached.
     $retryAt = $null
     try { if ($entry.retryAt) { $retryAt = [datetime]::Parse([string]$entry.retryAt).ToUniversalTime() } } catch {}
     if ($retryAt -and $nowWait -lt $retryAt) { return }
-    Write-Log "Free-limit wait elapsed for session $sid; retrying on the same RDP (no replacement)."
+    Write-Log "Free-limit wait elapsed for session $sid; retrying on this RDP."
     $waitTask = Get-CurrentTask
     try {
       if ($waitTask) {
@@ -587,21 +717,13 @@ function Invoke-TokenLimitShutdown {
       $State.handledErrors[$fp] = $entry
       if ($State.ContainsKey("sessionWaits") -and $State.sessionWaits) { $State.sessionWaits.Remove($sid) }
       Save-WatchdogState -State $State
-      Write-Log "Free-limit wait recovered for session $sid; continuing on the same RDP."
+      Write-Log "Free-limit wait recovered for session $sid; continuing on this RDP."
       return
     }
     $retryWaitMs = [long]$checkWait.RetryAfterMs
     if ($retryWaitMs -le 0) { $retryWaitMs = 300000 }
     if ($retryWaitMs -lt 120000) { $retryWaitMs = 120000 }
-    $jitterWaitMs = [long](($script:AgentNumber * 47) % 300) * 1000
-    $nextWaitAt = (Get-Date).ToUniversalTime().AddMilliseconds($retryWaitMs + $jitterWaitMs).ToString("o")
-    $entry.retryAt = $nextWaitAt
-    $entry.limitStatus = [string]$checkWait.Status
-    $State.handledErrors[$fp] = $entry
-    if (-not $State.ContainsKey("sessionWaits") -or -not $State.sessionWaits) { $State.sessionWaits = @{} }
-    $State.sessionWaits[$sid] = @{ session = $sid; retryAt = $nextWaitAt; at = (Get-Date).ToUniversalTime().ToString("o") }
-    Save-WatchdogState -State $State
-    Write-Log "Still limited for session $sid (status=$($checkWait.Status), retryAfterMs=$retryWaitMs); WAITING on the same RDP until $nextWaitAt."
+    [void](Invoke-FreeLimitReplaceOrWait -Svc $Svc -State $State -Entry $entry -Fingerprint $fp -SessionId $sid -LimitRetryAfterMs $retryWaitMs)
     return
   }
   $limitRetryAfterMs = [long]0
@@ -651,27 +773,7 @@ function Invoke-TokenLimitShutdown {
     $limitRetryAfterMs = Get-LimitRetryAfterMs -Check $check -Event $Event
   }
 
-  # Free-limit -> WAIT ON THE SAME RDP (user directive 2026-12-30: stop creating and
-  # shutting off RDPs every few minutes). Fresh sessions on replacement RDPs get the
-  # SAME provider FreeUsageLimitError within seconds, so replacing the RDP cannot
-  # recover the agent; it only churns VMs. Park this RDP until the provider retry
-  # window passes, then re-probe the same session. If the workflow later nears its
-  # job time limit, the normal job_time_limit path handles the replacement.
-  $prevStatus = [string]$entry.status
-  if ($limitRetryAfterMs -le 0) { $limitRetryAfterMs = 900000 }
-  if ($limitRetryAfterMs -lt 120000) { $limitRetryAfterMs = 120000 }
-  $jitterMs = [long](($script:AgentNumber * 47) % 300) * 1000
-  $nextAt = (Get-Date).ToUniversalTime().AddMilliseconds($limitRetryAfterMs + $jitterMs).ToString("o")
-  $entry.status = "waiting_limit"
-  $entry.priorStatus = $prevStatus
-  $entry.limitStatus = "free_limit"
-  $entry.retryAt = $nextAt
-  $State.handledErrors[$fp] = $entry
-  if (-not $State.ContainsKey("sessionWaits") -or -not $State.sessionWaits) { $State.sessionWaits = @{} }
-  $State.sessionWaits[$sid] = @{ session = $sid; retryAt = $nextAt; at = (Get-Date).ToUniversalTime().ToString("o") }
-  $State.shutdownRequested = $false
-  Save-WatchdogState -State $State
-  Write-Log "Free-limit persists on session $sid (retryAfterMs=$limitRetryAfterMs); WAITING on the same RDP until $nextAt instead of replacing the RDP (no VM churn)."
+  [void](Invoke-FreeLimitReplaceOrWait -Svc $Svc -State $State -Entry $entry -Fingerprint $fp -SessionId $sid -LimitRetryAfterMs $limitRetryAfterMs)
 }
 
 function Get-CompletedIdleEvent {
@@ -1039,36 +1141,39 @@ function Initialize-BoardSession {
         }
         if ($prunedWaits) { Save-WatchdogState -State $State }
       }
-      if ($taskSid -and $State.ContainsKey("sessionWaits") -and $State.sessionWaits -and $State.sessionWaits.ContainsKey($taskSid)) {
+      $sessionExists = $false
+      if ($taskSid) { $sessionExists = Test-SessionExists -Svc $Svc -SessionId $taskSid }
+      if ($taskSid -and $sessionExists -and $State.ContainsKey("sessionWaits") -and $State.sessionWaits -and $State.sessionWaits.ContainsKey($taskSid)) {
         $waitEntry = $State.sessionWaits[$taskSid]
         $waitUntil = $null
         try { if ($waitEntry -and $waitEntry.retryAt) { $waitUntil = [datetime]::Parse([string]$waitEntry.retryAt).ToUniversalTime() } } catch {}
         if ($waitUntil -and ((Get-Date).ToUniversalTime() -lt $waitUntil)) {
           $script:CurrentSessionId = $taskSid
           $script:CurrentTask = $task
-          $exists = Test-SessionExists -Svc $Svc -SessionId $taskSid
-          Write-Log ("Resuming owned task {0} while the free-limit wait window is active until {1} (session {2}, exists={3}); waiting on the same RDP without probing before retryAt." -f $id, $waitUntil.ToString("o"), $taskSid, $exists)
+          Write-Log ("Resuming owned task {0} while the free-limit wait window is active until {1} (session {2} exists); waiting on the same RDP without probing before retryAt." -f $id, $waitUntil.ToString("o"), $taskSid)
           return "started"
         }
-        # Wait elapsed at watchdog startup: resume the same session when it still
-        # exists (normal retry path re-probes it); only start a fresh session on
-        # this same RDP when the limited session disappeared.
-        if ($waitUntil -and (Test-SessionExists -Svc $Svc -SessionId $taskSid)) {
-          $script:CurrentSessionId = $taskSid
-          $script:CurrentTask = $task
-          Write-Log ("Resuming owned task {0}; free-limit wait elapsed and session {1} still exists, re-probing on the same RDP." -f $id, $taskSid)
-          return "started"
+        $script:CurrentSessionId = $taskSid
+        $script:CurrentTask = $task
+        Write-Log ("Resuming owned task {0}; free-limit wait elapsed and session {1} still exists, re-probing on this RDP." -f $id, $taskSid)
+        return "started"
+      }
+      if ($taskSid -and -not $sessionExists) {
+        # New RDP / fresh OpenCode DB (session DB is never restored): the stored
+        # session is gone. Discard any restored wait window so the replacement
+        # RDP gets its task prompt immediately (after the startup /restart).
+        if ($State.ContainsKey("sessionWaits") -and $State.sessionWaits -and $State.sessionWaits.ContainsKey($taskSid)) {
+          $State.sessionWaits.Remove($taskSid)
         }
-        $State.sessionWaits.Remove($taskSid)
         foreach ($errKey in @($State.handledErrors.Keys)) {
           $errEntry = $State.handledErrors[$errKey]
-          if ($errEntry -and ([string]$errEntry.session -eq $taskSid) -and ([string]$errEntry.status -eq "waiting_limit")) {
+          if ($errEntry -and ([string]$errEntry.session -eq $taskSid) -and ([string]$errEntry.status -in @("waiting_limit", "replacement_requested"))) {
             $errEntry.status = "superseded"
-            $errEntry.reason = "session_gone_after_wait"
+            $errEntry.reason = "session_gone_on_startup"
           }
         }
         Save-WatchdogState -State $State
-        Write-Log ("Free-limit wait elapsed and session {0} no longer exists; starting a fresh session on the same RDP (no replacement)." -f $taskSid)
+        Write-Log ("Owned task {0} stored session {1} does not exist on this RDP; discarding stale wait state and starting a fresh session." -f $id, $taskSid)
       }
       Write-Log "Resuming owned task $id (helper=$isHelper, branch=$($task.branch)) with a fresh session"
       if ($task.status -ne "assigned") { $task.status = "assigned" }
@@ -1264,6 +1369,7 @@ $script:CurrentSessionId = ""
 $script:StopWatchdog = $false
 $script:Initialized = $false
 $script:CleanedRestoredSessions = $false
+$script:StartupRestartDone = $false
 $script:WaitingForWork = $false
 $script:LastBoardPoll = [DateTime]::MinValue
 $script:StartedAt = Get-Date
@@ -1332,7 +1438,11 @@ while (-not $script:StopWatchdog) {
         $serviceMissingSince = $now
         Write-Log "OpenCode service not found yet; waiting..."
       } elseif (($now - $serviceMissingSince).TotalSeconds -ge 240) {
-        Write-Log "OpenCode service missing for 240s; requesting shutdown for replacement."
+        Write-Log "OpenCode service missing for 240s; checkpointing and dispatching a replacement RDP."
+        $State.shutdownRequested = $true
+        Save-WatchdogState -State $State
+        [void](Invoke-CheckpointSave -Reason "service_missing" -Retries 1)
+        [void](Request-ReplacementRun)
         Request-Shutdown -Reason "service_missing"
         $script:StopWatchdog = $true
         break
@@ -1345,6 +1455,15 @@ while (-not $script:StopWatchdog) {
       continue
     }
     $serviceMissingSince = $null
+
+    if (-not $script:StartupRestartDone) {
+      # User directive 2026-12-31: on every new RDP run /restart (service restart)
+      # FIRST, before creating a session or sending any task prompt / "complete".
+      $script:StartupRestartDone = $true
+      [void](Invoke-StartupServiceRestart)
+      Start-Sleep -Seconds 2
+      continue
+    }
 
     if (-not $script:CleanedRestoredSessions) {
       $script:CleanedRestoredSessions = $true

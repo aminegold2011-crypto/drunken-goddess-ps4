@@ -172,15 +172,9 @@ jobs:
           } elseif ($restoreRc -ne 0) {
             throw "checkpoint restore failed ($restoreRc)"
           }
-          $db = $env:DG_OPENCODE_DB
-          if (Test-Path -LiteralPath $db) {
-            try { & icacls.exe $db /grant ("{0}:(M)" -f $env:DG_RDP_USER) /Q | Out-Null } catch {}
-            $len = (Get-Item -LiteralPath $db).Length
-            Write-Host "Keeping restored OpenCode session DB for $agent ($len bytes, workspace=$work)"
-          } else {
-            Write-Host "No restored OpenCode DB for $agent; a fresh session will be created (workspace=$work)"
-          }
-          $global:LASTEXITCODE = 0
+          # OpenCode session DB is never restored (fresh session per RDP); the
+          # watchdog runs /restart first, then creates the fresh session.
+          Write-Host "Fresh OpenCode session DB will be created for $agent (workspace=$work)"
 
       - name: Refresh fleet helpers after checkpoint restore
         shell: pwsh
@@ -211,6 +205,7 @@ jobs:
           PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
           DG_PROJECT_REPO: aminegold2011-crypto/drunken-goddess-ps4
           RDP_PASSWORD: ${{ inputs.password || secrets.RDP_PASSWORD }}
+          RUNNER_OS_REQUEST: ${{ inputs.runner_os }}
         run: |
           $n = [int]$env:DG_AGENT_NUMBER
           $workDir = $env:DG_WORK_DIR

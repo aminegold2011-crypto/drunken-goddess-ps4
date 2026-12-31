@@ -7,6 +7,7 @@ param(
   [string]$Repo = $env:GITHUB_REPOSITORY,
   [string]$RunId = $env:GITHUB_RUN_ID,
   [string]$RunNumber = $env:GITHUB_RUN_NUMBER,
+  [string]$RunnerOs = $env:RUNNER_OS_REQUEST,
   [string]$Token = $env:GITHUB_TOKEN,
   [string]$ProjectRepo = $(if ($env:DG_PROJECT_REPO) { $env:DG_PROJECT_REPO } else { "aminegold2011-crypto/drunken-goddess-ps4" }),
   [string]$ProjectToken = $env:PROJECT_TOKEN,
@@ -60,7 +61,7 @@ function Copy-TreeMirror {
 }
 
 # Remove any legacy VPN-era scheduled tasks/files.
-foreach ($oldTask in @("VPNGateAuto", "OpenCodeQuotaRecovery", "OpenCodeServiceRestart")) {
+foreach ($oldTask in @("VPNGateAuto", "OpenCodeQuotaRecovery")) {
   try { Unregister-ScheduledTask -TaskName $oldTask -Confirm:$false -ErrorAction SilentlyContinue | Out-Null } catch {}
 }
 foreach ($stale in @("vpngate-pool.json", "vpngate.ovpn", "rdp-tunnel-ip.txt", "quota-recovery-state.json", "shutdown-request.json")) {
@@ -133,6 +134,7 @@ $config = [ordered]@{
   repo = [string]$Repo
   runId = [string]$RunId
   runNumber = [string]$RunNumber
+  runnerOs = [string]$RunnerOs
   token = [string]$Token
   projectRepo = [string]$ProjectRepo
   projectToken = [string]$ProjectToken
@@ -296,6 +298,7 @@ if ($rdpSid) {
 # ---------------------------------------------------------------------------
 $startHelperPath = Join-Path $toolsDir "start-opencode-service.ps1"
 $startHelper = @'
+param([switch]$Restart)
 $ErrorActionPreference = "Continue"
 $logPath = "C:\ProgramData\opencode\service-start.log"
 function Write-SvcLog {
@@ -367,10 +370,27 @@ try {
   $so = & $exe service status 2>&1 | Out-String
   Write-SvcLog ("status before: " + ($so -replace "`r?`n", " ").Trim())
 } catch {}
-try {
-  $out = & $exe service start 2>&1 | Out-String
-  Write-SvcLog ("service start exit=$LASTEXITCODE out=" + ($out -replace "`r?`n", " ").Trim())
-} catch { Write-SvcLog "service start error: $($_.Exception.Message)" }
+if ($Restart) {
+  $rc = 1
+  try {
+    $out = & $exe service restart 2>&1 | Out-String
+    $rc = $LASTEXITCODE
+    Write-SvcLog ("service restart exit=$rc out=" + ($out -replace "`r?`n", " ").Trim())
+  } catch {
+    Write-SvcLog "service restart error: $($_.Exception.Message)"
+  }
+  if ($rc -ne 0) {
+    try {
+      $out2 = & $exe service start 2>&1 | Out-String
+      Write-SvcLog ("service start after restart exit=$LASTEXITCODE out=" + ($out2 -replace "`r?`n", " ").Trim())
+    } catch { Write-SvcLog "service start after restart error: $($_.Exception.Message)" }
+  }
+} else {
+  try {
+    $out = & $exe service start 2>&1 | Out-String
+    Write-SvcLog ("service start exit=$LASTEXITCODE out=" + ($out -replace "`r?`n", " ").Trim())
+  } catch { Write-SvcLog "service start error: $($_.Exception.Message)" }
+}
 
 $svcFile = Join-Path $env:USERPROFILE ".local\state\opencode\service.json"
 $found = $false
@@ -481,6 +501,26 @@ if (-not $registered) {
   $svcPrincipal = New-ScheduledTaskPrincipal -UserId $RdpUser -LogonType Interactive -RunLevel Limited
   Register-ScheduledTask -TaskName $startTaskName -Action $svcAction -Principal $svcPrincipal -Settings $svcSettings -Force | Out-Null
 }
+
+# /restart equivalent: the watchdog triggers this task ONCE on every new RDP
+# BEFORE creating a session or sending any task prompt / "complete".
+$restartTaskName = "OpenCodeServiceRestart"
+$svcRestartAction = New-ScheduledTaskAction -Execute $psExe -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$startHelperPath`" -Restart"
+$restartRegistered = $false
+if ($RdpPassword) {
+  try {
+    Register-ScheduledTask -TaskName $restartTaskName -Action $svcRestartAction -User $RdpUser -Password $RdpPassword -RunLevel Highest -Settings $svcSettings -Force | Out-Null
+    $restartRegistered = $true
+  } catch {
+    Write-Host "WARNING: password-logon restart task registration failed: $($_.Exception.Message)"
+  }
+}
+if (-not $restartRegistered) {
+  $restartPrincipal = New-ScheduledTaskPrincipal -UserId $RdpUser -LogonType Interactive -RunLevel Limited
+  Register-ScheduledTask -TaskName $restartTaskName -Action $svcRestartAction -Principal $restartPrincipal -Settings $svcSettings -Force | Out-Null
+}
+Write-Host "Service restart task (used for /restart-first on new RDP): $restartTaskName"
+
 try { Start-ScheduledTask -TaskName $startTaskName } catch {
   Write-Host "WARNING: could not start service task now: $($_.Exception.Message)"
 }
