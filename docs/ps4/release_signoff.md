@@ -47,7 +47,7 @@ Full evidence: [`analysis/release_gate/final_verdict.json`](../../analysis/relea
 
 | # | Gate | Status | Required evidence | Verified run / manifest SHA-256 |
 | --- | --- | --- | --- | --- |
-| 1 | Boot / startup milestones (`boot`) | PENDING | `logs/telemetry.log` (or Klog fallback) passes `telemetry_check.py`; skeleton or full-startup profile as planned | - |
+| 1 | Boot / startup milestones (`boot`) | PENDING | `logs/telemetry.log` (or Klog fallback) passes `telemetry_check.py`; `--full-startup` profile is required for release sign-off (`skeleton` is bring-up only) | - |
 | 2 | GNM first-light (`gnm_firstlight`) | PENDING | `logs/firstlight.log` with `first-light: RESULT PASS` + `rejected=0`; valid `captures/gnm_firstlight.png`; PSBC shaders staged | - |
 | 3 | 2D UI first render (`ui_2d`) | PENDING | `ui_2d: RESULT PASS` marker + valid `captures/ui_2d.png`; device UI harness wired | - |
 | 4 | Audio output (`audio`) | PENDING | `open=true running=true sampleRate=48000 channels=2 deviceErrors=0`; 9 audio checks in runbook section 5.3 | - |
@@ -67,11 +67,13 @@ Full evidence: [`analysis/release_gate/final_verdict.json`](../../analysis/relea
   pass.** A tampered, missing or extra evidence file makes evaluation fail (exit `2`).
 * `device_run.py signoff <run-dir> --strict` exits `0` only when overall status is `PASS`,
   `3` when anything is pending, and `2` on any failure or manifest mismatch.
-* Startup profile: the default `skeleton` profile checks `process_start`, `platform_ready`,
-  `startup_complete` (what the current runtime skeleton in `src/main.cpp` emits). The
-  `--full-startup` profile additionally requires `package_ready`, `title_ready` and
-  `interactive_ready`; it is expected to fail until those milestones are implemented by the
-  boot/package/title tasks and measured within the hard caps in `docs/architecture/telemetry.md`.
+* Startup profile: the PS4 ELF (`src/ps4_app/ps4_entry.cpp` + `RuntimeFacade`) emits all six
+  built-in milestones (`process_start`, `platform_ready`, `package_ready`, `title_ready`,
+  `interactive_ready`, `startup_complete`); the host core CLI (`src/main.cpp`) emits its three
+  host-path milestones (`process_start`, `platform_ready`, `startup_complete`) around the
+  recovered runtime session. `--full-startup` is required for release sign-off; the default
+  `skeleton` profile is bring-up only. Console startup timing must still be measured within
+  the hard caps in `docs/architecture/telemetry.md`.
 * Subsystems `ui_2d`, `audio`, `video`, `pad`, `saves`, `console_commands` and `cleanup` require
   device harnesses/markers emitted by the final wave-5 PS4 ELF (see the status table in
   `docs/ps4/device_testing.md` section 2.4 and the wave-5 contract on branch `agent-32/p82`,
@@ -112,3 +114,4 @@ Full evidence: [`analysis/release_gate/final_verdict.json`](../../analysis/relea
 | 2026-12-29 | `q06` | Created release sign-off table; all 12 hardware gates PENDING; workflow/evaluator offline-verified. |
 | 2026-12-30 | `p33` | Reconciled for wave-5 real port: 0 PASS / 12 PENDING / 0 FAIL, no physical console, no v2 release, wave-5 task branches unmerged; documented prerequisite status (p28/p29/p82/p21/p67/p84/p66/p85) and p31's pushed blocked hardware attempt (no console reachable, evaluate/signoff exit 3 PENDING); confirmed q08 gap register is historical only. Superseded by p94 below. |
 | 2026-12-30 | `p94` | Reconciled against p85 final gate (branch `agent-2/p85` @ `f32138b4`, verdict **BLOCKED** exit 2, 15 blockers all `OPEN_BLOCKED`, 14 components 8 PASS / 5 BLOCKED / 1 FAIL, host CTest 144/144, 12/12 console gates still **PENDING**, 0 PASS / 12 PENDING / 0 FAIL). v2.0 prereleases (`bundle-uniform720-v2`, `ps4-fake-pkg-v2.0`) are published and artifact-verified (109/109 assets) but the PKG embeds the p21 ELF `796913c1...` without p29 markers/p28 runtime, so v2.1 repack (`p93`) is pending; p31/p29/p30/p85 branches are done but unmerged to `main`. No gate status changed; hardware evidence remains mandatory. |
+| 2026-12-31 | `p95` helper (agent-35) | Refreshed stale wave-1-4 wording (startup-profile rule + row 1 now reference `src/ps4_app/ps4_entry.cpp` and `--full-startup`; `runtime_constraints.md` target is the wave-5 faithful port) so `verify_p29.py` reports `PASS_WITH_PENDING` (only shared-owner STALE-16 remains pending). Refreshed agent-11 baseline pins/outputs for `docs/RELEASE_GAPS.md` and this file; `reconcile_release_gaps_agent11.py --check` PASS. No gate status changed: 0 PASS / 12 PENDING / 0 FAIL. |

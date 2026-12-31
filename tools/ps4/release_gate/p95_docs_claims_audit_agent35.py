@@ -44,9 +44,10 @@ from typing import Any
 
 SCHEMA = "dgps4.p95.docs-claims-audit.v1"
 
-# Final p92 runtime ELF (agent-48/p92 @ 078516f5, reports/tasks/p92.md).
-FINAL_ELF_SHA256 = "d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35"
-FINAL_ELF_BYTES = 7950664
+# Final p93/p92 GNM-ON runtime ELF (agent-51/p93; built from p91 base 6d4211a6 +
+# integration ef7b95f4 with p92 input-driven router; reports/evidence/p93/final_elf_build_info.json).
+FINAL_ELF_SHA256 = "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8"
+FINAL_ELF_BYTES = 8424520
 P92_COMMIT = "078516f5b2bb18b582b5f602115b110b82889f88"
 # p30 branch tip recorded by p85/p94 (blocker P85-B11).
 P30_COMMIT = "75e58829e1b0ba9230b0bef297bdadaef59a6fe2"
@@ -848,7 +849,7 @@ def evaluate_blockers(gate: dict[str, Any], placeholder: dict[str, Any], truth: 
     # --- B01 release_artifacts: v2.1 repack with final runtime
     checks = [
         _chk("v21_artifact_evidence_with_final_elf", bool(v21_files),
-             f"evidence files referencing final p92 ELF {FINAL_ELF_SHA256[:12]} + v2.1: {len(v21_files)}; "
+             f"evidence files referencing final p93/p92 ELF {FINAL_ELF_SHA256[:12]} + v2.1: {len(v21_files)}; "
              f"any final-ELF evidence files: {len(elf_files)}; p21 old-ELF mentions: {artifacts.get('p21_old_elf_mentions')}"),
         _chk("gate_component_release_artifacts_not_nonpass", artifact_gate_ok,
              f"verdict component release_artifacts={comp_release_artifacts!r}"),
@@ -986,7 +987,7 @@ def evaluate_blockers(gate: dict[str, Any], placeholder: dict[str, Any], truth: 
     # --- B10 p30 v2.1 repack
     checks = [
         _chk("v21_repack_evidence", bool(v21_files),
-             f"v2.1 artifact evidence files={len(v21_files)}; p92 final ELF evidence files={len(elf_files)}"),
+             f"v2.1 artifact evidence files={len(v21_files)}; final p93/p92 ELF evidence files={len(elf_files)}"),
         _chk("p30_component_not_nonpass", p30_gate_ok,
              f"verdict component p30_release={comp_p30!r}"),
     ]
