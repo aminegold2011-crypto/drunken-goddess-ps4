@@ -10,9 +10,11 @@ earlier parts) and always self-contained relative to the pristine workspace
 baseline created by ``prepare_baseline``. Only allowlisted durable agent files
 are captured and restored (workspace repo/work, task assignment/progress,
 AGENTS.md and agent-kit helpers), so a replacement RDP resumes the same task.
-OpenCode runtime state (session DB, config, auth/cache), the home-memory
-files/ workspace, diagnostics, downloads and other non-allowlisted paths are
-never restored: every RDP starts with a completely fresh OpenCode and fresh kit.
+OpenCode runtime state (session DB, config, auth/cache), the share folder,
+diagnostics, downloads and other non-allowlisted paths are never restored:
+every RDP starts with a completely fresh OpenCode and fresh kit. Session
+transcripts are archived externally to the repo branch agent-<N>/session-log
+and fetched into .agent/session-log/latest.md (never injected into OpenCode).
 """
 import hashlib
 import json
@@ -165,9 +167,9 @@ def _is_restore_allowed(key):
     """Explicit allowlist of durable agent files safe/useful to restore.
 
     Anything not listed here is skipped even if an old manifest contains it:
-    OpenCode state/session DB/config/auth/cache, the home-memory files/ workspace,
-    .agent runtime/watchdog state and diagnostics, Downloads, and stale scratch
-    paths outside repo/work.
+    OpenCode state/session DB/config/auth/cache, the share folder, .agent runtime/
+    watchdog/session-log state and diagnostics, Downloads, and stale scratch paths
+    outside repo/work.
     """
     if key in RESTORE_ALLOWED_EXACT:
         return True
@@ -623,7 +625,7 @@ class Checkpointer:
 
         # Only allowlisted durable agent files are checkpointed/restored
         # (workspace repo/work, task progress, AGENTS.md and agent-kit helpers).
-        # OpenCode state, home-memory files/, diagnostics and downloads are
+        # OpenCode state, the share folder, diagnostics and downloads are
         # skipped; every RDP installs OpenCode fresh with a brand-new session.
         state_tmp = None
         entries = list(changed)
@@ -883,7 +885,7 @@ def _try_restore_manifest(store, work, agent, assets, ts, man_asset, tmp_base):
         raw_files = manifest.get("files", {})
         # Strict allowlist restore: only durable agent files (repo/work,
         # AGENTS.md/agent kit, task progress) are restored. OpenCode state/session
-        # DB, home-memory files/, diagnostics, downloads and any other path are
+        # DB, the share folder, diagnostics, downloads and any other path are
         # skipped even if present in an old manifest.
         files = {k: v for k, v in raw_files.items() if _is_restore_allowed(k)}
         if len(files) != len(raw_files):

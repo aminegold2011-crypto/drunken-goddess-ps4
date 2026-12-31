@@ -44,22 +44,19 @@ function Install-ProfileSkills {
   Write-Host "Installed OpenCode skills: $dest"
 }
 
-function Reset-ProfileFilesJunction {
-  param([string]$ProfileDir, [string]$FilesTarget)
-  if (-not (Test-Path -LiteralPath $FilesTarget)) { return }
+function Remove-ProfileFilesLink {
+  param([string]$ProfileDir)
   $shareDir = Join-Path $ProfileDir ".local\share\opencode"
-  New-Item -ItemType Directory -Force -Path $shareDir | Out-Null
+  if (-not (Test-Path -LiteralPath $shareDir)) { return }
   $link = Join-Path $shareDir "files"
   $existing = Get-Item -LiteralPath $link -Force -ErrorAction SilentlyContinue
-  if ($existing) {
-    if (($existing.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) {
-      cmd.exe /c rmdir "$link" | Out-Null
-    } else {
-      Remove-Item -LiteralPath $link -Recurse -Force -ErrorAction Stop
-    }
+  if (-not $existing) { return }
+  if (($existing.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) {
+    cmd.exe /c rmdir "$link" | Out-Null
+    Write-Host "Removed legacy OpenCode profile files junction: $link (share folder is read externally from repo\agent-kit\files)"
+  } else {
+    Write-Host "OpenCode profile files path is a real directory; leaving it untouched: $link"
   }
-  New-Item -ItemType Junction -Path $link -Target $FilesTarget -ErrorAction Stop | Out-Null
-  Write-Host "Persistent notes/memory workspace: $link -> $FilesTarget"
 }
 
 function Resolve-KitDir {
@@ -183,8 +180,14 @@ if (-not (Test-Path -LiteralPath $kitDest)) {
   # robocopy mirror avoids failing when the kit directory is in use (e.g. OpenCode cwd).
   Copy-TreeMirror -Source $sourceKit -Destination $kitDest
 }
-# The kit carries the shared skills, notes/docs and memory bundle. Workspace
-# skills are kept for reference and copied read-only into the RDP profile below.
+# The kit carries the shared skills plus the notes/docs/memory share folder.
+# Skills are copied read-only into the RDP profile below. The share folder stays
+# in the canonical repo checkout (repo\agent-kit\files) and is read externally;
+# do not keep a workspace mirror or inject it into the OpenCode profile.
+$workspaceFiles = Join-Path $kitDest "files"
+if (Test-Path -LiteralPath $workspaceFiles) {
+  Remove-Item -LiteralPath $workspaceFiles -Recurse -Force -ErrorAction SilentlyContinue
+}
 Write-Host "Workspace directory: $kitDest"
 
 # Keep the historical C:\agent-kit path working for docs/tasks that mention it,
@@ -218,7 +221,8 @@ foreach ($stale in @((Join-Path $programDataDir "skills"), (Join-Path $programDa
 
 # Never restore OpenCode session/auth/cache/runtime data; each RDP starts with a
 # fresh OpenCode install. Only the minimal fresh config plus the deliberate
-# skills + notes/memory bundle are deployed into the RDP profile.
+# skills are deployed into the RDP profile; share folder/memory is read
+# externally from repo\agent-kit\files and never linked into the profile.
 
 Update-OpenCodeConfig -ConfigPath (Join-Path $programDataDir "opencode.json")
 Update-OpenCodeConfig -ConfigPath (Join-Path $env:USERPROFILE ".config\opencode\opencode.json")
@@ -238,7 +242,7 @@ if (Test-Path -LiteralPath $staleAgents) { Remove-Item -LiteralPath $staleAgents
 Update-OpenCodeConfig -ConfigPath $rdpCfgPath
 Update-OpenCodeCliConfig -ConfigPath (Join-Path $rdpCfgDir "cli.json")
 Install-ProfileSkills -SourceSkills (Join-Path $kitDest "skills") -ProfileCfgDir $rdpCfgDir
-Reset-ProfileFilesJunction -ProfileDir $rdpHome -FilesTarget (Join-Path $kitDest "files")
+Remove-ProfileFilesLink -ProfileDir $rdpHome
 
 $loginScript = @'
 $ErrorActionPreference = "SilentlyContinue"
@@ -255,7 +259,7 @@ if (Test-Path (Join-Path $programDataDir "opencode.json")) {
 if (Test-Path (Join-Path $programDataDir "cli.json")) {
   Copy-Item -Force (Join-Path $programDataDir "cli.json") (Join-Path $configDir "cli.json")
 }
-# Keep installed skills and the persistent files/memory junction intact.
+# Keep installed skills intact; share folder is read externally from repo\agent-kit\files.
 '@
 Set-Content -LiteralPath $loginScriptPath -Value $loginScript -Encoding ASCII
 
@@ -271,7 +275,7 @@ Set-Content -LiteralPath (Join-Path $startupDir "rdp-agent-kit.vbs") -Value $sta
 
 Write-Host "Agent kit installed: $kitDest"
 Write-Host "Instructions: workdir AGENTS.md + GLOBAL_AGENTS.md (no MCP servers or duplicate instruction files)"
-Write-Host "Shared skills/notes/memory: provisioned from agent-kit into the RDP profile and workspace files junction"
+Write-Host "Shared skills: provisioned into the RDP profile; share folder/notes/memory is read externally from repo\agent-kit\files (no profile files junction)."
 Write-Host "Auto-accept permissions: session.permissions=autoaccept (cli.json)"
 Write-Host "OpenCode runtime left fresh (no restored session DB, auth, cache, watchdog/limit state)."
-Write-Host "RDP profile configs: $rdpCfgDir (user=$RdpUser, profile=$rdpHome) - fresh minimal config + bundled skills/files."
+Write-Host "RDP profile configs: $rdpCfgDir (user=$RdpUser, profile=$rdpHome) - fresh minimal config + bundled skills."

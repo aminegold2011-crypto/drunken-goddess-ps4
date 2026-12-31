@@ -154,4 +154,6 @@ as the original when the original code or UI was never run.
   save Evidence and cite it in the ledger.
 - Use `ios-port-playbook` for engine-specific pipelines and iOS packaging rules.
 - Project-specific findings go in
-  `~/.local/share/opencode/files/memory/projects/<name>/`, not in this skill.
+  `~/.local/share/opencode/files/memory/projects/<name>/` (on RDP agents read
+  it externally from the repo at `repo\agent-kit\files\memory\projects\<name>\`),
+  not in this skill.

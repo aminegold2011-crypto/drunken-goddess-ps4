@@ -71,20 +71,14 @@ function Install-RdpProfileAssets {
   } else {
     Write-Host "WARNING: no bundled skills directory at $skillsSrc"
   }
-  $filesSrc = Join-Path $SourceWorkDir "files"
-  New-Item -ItemType Directory -Force -Path $filesSrc | Out-Null
   New-Item -ItemType Directory -Force -Path $ProfileShareDir | Out-Null
   $filesLink = Join-Path $ProfileShareDir "files"
   $existing = Get-Item -LiteralPath $filesLink -Force -ErrorAction SilentlyContinue
-  if ($existing) {
-    if (($existing.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) {
-      cmd.exe /c rmdir "$filesLink" | Out-Null
-    } else {
-      Remove-Item -LiteralPath $filesLink -Recurse -Force -ErrorAction SilentlyContinue
-    }
+  if ($existing -and (($existing.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0)) {
+    cmd.exe /c rmdir "$filesLink" | Out-Null
+    Write-Host "Removed legacy OpenCode profile files junction: $filesLink"
   }
-  New-Item -ItemType Junction -Path $filesLink -Target $filesSrc -ErrorAction Stop | Out-Null
-  Write-Host "Persistent notes/memory workspace: $filesLink -> $filesSrc"
+  Write-Host "Share folder/notes/memory is read externally from repo\agent-kit\files (no profile files link/injection)"
 }
 
 # Remove any legacy VPN-era scheduled tasks/files.
@@ -299,10 +293,9 @@ if (-not (Test-Path -LiteralPath $rdpCfg)) {
 foreach ($stale in @((Join-Path $cfgDir "AGENTS.md"), (Join-Path $programDataDir "AGENTS.md"), (Join-Path $programDataDir "skills"))) {
   if (Test-Path -LiteralPath $stale) { Remove-Item -LiteralPath $stale -Recurse -Force -ErrorAction SilentlyContinue }
 }
-# Provision the assistant's shared skills + notes/memory bundle. The profile
-# files path is a junction to the workspace files directory, so progress there
-# is checkpointed and restored onto the next RDP. OpenCode runtime/session/
-# auth/cache state still starts fresh.
+# Provision the assistant's shared skills only. The share folder/notes/memory is
+# read externally from repo\agent-kit\files and is never linked into the OpenCode
+# profile; OpenCode runtime/session/auth/cache state still starts fresh.
 Install-RdpProfileAssets -SourceWorkDir $WorkDir -ProfileCfgDir $cfgDir -ProfileShareDir $shareDir
 foreach ($cfg in @($programDataCfg, $rdpCfg)) {
   Set-FullOpenCodePermissions -ConfigPath $cfg | Out-Null
@@ -417,7 +410,8 @@ try {
 } catch { Write-SvcLog "agent env seed error: $($_.Exception.Message)" }
 
 # Refresh fresh minimal config from ProgramData (single source of truth) and
-# redeploy the bundled skills + persistent files junction. Never restore
+# redeploy the bundled skills. The share folder/notes/memory is read externally
+# from repo\agent-kit\files, never linked into the OpenCode profile. Never restore
 # OpenCode DB/session/auth/cache state: every RDP installs OpenCode fresh.
 try {
   $pd = "C:\ProgramData\opencode"
@@ -438,19 +432,12 @@ try {
     New-Item -ItemType Directory -Force -Path $skillsDst | Out-Null
     & robocopy.exe $skillsSrc $skillsDst /MIR /NFL /NDL /NJH /NJS /NP | Out-Null
   }
-  $filesSrc = Join-Path $workDir "files"
-  New-Item -ItemType Directory -Force -Path $filesSrc | Out-Null
   $filesLink = Join-Path $shareDir "files"
   $existingFiles = Get-Item -LiteralPath $filesLink -Force -ErrorAction SilentlyContinue
-  if ($existingFiles) {
-    if (($existingFiles.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) {
-      cmd.exe /c rmdir "$filesLink" | Out-Null
-    } else {
-      Remove-Item -LiteralPath $filesLink -Recurse -Force -ErrorAction SilentlyContinue
-    }
+  if ($existingFiles -and (($existingFiles.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0)) {
+    cmd.exe /c rmdir "$filesLink" | Out-Null
   }
-  New-Item -ItemType Junction -Path $filesLink -Target $filesSrc -ErrorAction Stop | Out-Null
-  Write-SvcLog "profile config refreshed from fresh ProgramData + bundled skills/files link ($filesLink -> $filesSrc); OpenCode runtime stays fresh"
+  Write-SvcLog "profile config refreshed from fresh ProgramData + bundled skills; share folder read externally from repo\agent-kit\files (no profile files link); OpenCode runtime stays fresh"
 } catch { Write-SvcLog "config refresh error: $($_.Exception.Message)" }
 
 try {

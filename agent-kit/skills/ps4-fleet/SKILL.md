@@ -20,10 +20,11 @@ scoop, direct downloads, etc.) without asking permission. You may edit repo
 files on your task branch and deliver with `python bin\ps4-git.py deliver`.
 Only limits: never use the iOS port; never commit original game binaries/raw
 media/secrets; never push to main/force-push; no new repos/PRs/external accounts.
-If you hit the provider free limit, the watchdog checkpoints durable progress
-and automatically dispatches a brand-new RDP for this agent (fresh OpenCode,
-`/restart` first, restored task); keep progress in git branches, `files\memory\`
-and `.agent\progress\`.
+If you hit the provider free limit, the watchdog saves the session transcript to
+the repo, checkpoints durable progress and automatically dispatches a brand-new
+RDP for this agent (fresh OpenCode, `/restart` first, restored task, external
+session log at `.agent\session-log\latest.md`); keep progress in git branches,
+`repo\agent-kit\files\memory\` (read-only share baseline) and `.agent\progress\`.
 
 ## Self-organize: roles, tasks, and talking to peers
 

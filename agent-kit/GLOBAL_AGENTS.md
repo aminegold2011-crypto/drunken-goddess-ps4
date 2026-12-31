@@ -7,21 +7,28 @@ These resources are provisioned fresh on every RDP and are part of the agent wor
   - `faithful-reconstruction` - evidence-backed reconstruction rules and evidence ledger
   - `ios-port-playbook`, `monitor-agents`, `session-continuity`, `task-progress`, `user-instructions-first`
   Read the relevant skill before acting. They are copied from the coordinator's own skills on every RDP.
-- **Notes/memory baseline:** `%USERPROFILE%\.local\share\opencode\files\`
-  (junction to `C:\dgps4-a<N>\files\`, provisioned fresh from the agent kit on every RDP)
-  - `files\memory\` - `ACTIVE_TASK.md`, `user-preferences.md`, `projects\<name>\status.md`, etc.
-  - `files\docs\` - notes and guides
-  - `files\scripts\` - reusable helper scripts
-  Edits under `files\` are local-only and are NOT restored across replacement RDPs.
+- **Share folder / notes-memory baseline:** read externally from the repo at
+  `repo\agent-kit\files\` (checked out fresh from `main`; NOT linked/injected into
+  OpenCode's profile `%USERPROFILE%\.local\share\opencode\files`):
+  - `repo\agent-kit\files\memory\` - `ACTIVE_TASK.md`, `user-preferences.md`, `projects\<name>\status.md`, etc.
+  - `repo\agent-kit\files\docs\` - notes and guides
+  - `repo\agent-kit\files\scripts\` - reusable helper scripts
+  Treat it as a read-only baseline; edits there are NOT restored across replacement RDPs
+  unless committed to the repo.
+- **External session transcript:** before every restart/replacement the watchdog saves the
+  current OpenCode session to repo branch `agent-<N>/session-log`
+  (`agent-sessions/agent-<N>/latest.md` + `.json`, secrets redacted). On a new RDP the
+  watchdog fetches it to `.agent\session-log\latest.md`; read that file directly if present
+  and relevant. It is never imported/injected into OpenCode's session DB.
 - **Progress that survives a new RDP (restore allowlist):** pushed git branches, `repo\`
   changes in the workspace, `work\` artifacts, `.agent\current-task.json`, and progress
   notes under `.agent\progress\` / `.agent\notes\` (plus AGENTS.md/GLOBAL_AGENTS.md and
   agent-kit helpers). Write durable findings in `repo\` and `.agent\progress\`; do not
-  keep progress only in the chat session or `files\`.
+  keep progress only in the chat session or share folder.
 - **Fresh runtime on every new RDP:** OpenCode CLI, OpenCode session DB/auth/cache/config,
-  home-memory `files\`, diagnostics/downloads, watchdog/limit state, and old runs are NOT
-  restored. The watchdog runs `/restart` first, then resumes the restored task in a brand-new
-  OpenCode session.
+  the share folder, diagnostics/downloads, watchdog/limit state, and old runs are NOT
+  restored. The watchdog runs `/restart` first, then fetches the external session archive
+  and resumes the restored task in a brand-new OpenCode session.
 - **Full RDP control & peers:** you are local admin on your RDP (install any tools, edit repo
   files on your branch, deliver with `ps4-git.py`); talk to peers with `fleet-talk.py` and
   SSH into peer RDPs (`ssh agent-<M>`) to help, debug, or fix/unblock a stuck or limited peer.

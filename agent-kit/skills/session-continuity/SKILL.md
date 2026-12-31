@@ -23,7 +23,9 @@ stop/cancel and record status, then reply. See the `user-instructions-first`
 skill. Explicit user instructions override this skill's auto-resume trigger.
 
 OpenCode sessions start with fresh context. Persistent memory lives in
-`/var/jb/var/mobile/.local/share/opencode/files/memory/`.
+`/var/jb/var/mobile/.local/share/opencode/files/memory/` (on RDP agents the share
+folder is read externally from the repo at `repo\agent-kit\files\memory\`, and the
+previous-session transcript is fetched externally to `.agent\session-log\latest.md`).
 
 ## 🔴 FIRST ACTION — big/long task gets its own taskN.txt; small tasks skip progress files; continuations keep the active one (also see the task-progress skill)
 
