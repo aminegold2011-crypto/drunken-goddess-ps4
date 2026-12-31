@@ -159,12 +159,11 @@ jobs:
           } elseif ($restoreRc -ne 0) {
             throw "checkpoint restore failed ($restoreRc)"
           }
-          # OpenCode runtime/session/auth/cache/watchdog state is never restored:
-          # every RDP installs OpenCode fresh, runs /restart first, then creates a
-          # brand-new session. Workspace repo + files/notes/memory + durable
-          # .agent progress (current-task sans session pointer, progress notes)
-          # and Downloads are restored.
-          Write-Host "OpenCode runtime stays fresh; restored workspace + files/notes/memory + durable .agent progress; fresh session will be created for $agent (workspace=$work)"
+          # Strict restore allowlist: only durable agent files are restored
+          # (workspace repo/work, task progress/current-task, AGENTS.md/GLOBAL_AGENTS.md
+          # and agent-kit helpers). OpenCode runtime/session/auth/cache, home-memory
+          # files/, diagnostics and Downloads are never restored.
+          Write-Host "OpenCode runtime and home-memory files/ stay fresh; restored allowlisted agent files (repo/work + task progress + AGENTS/kit); fresh session will be created for $agent (workspace=$work)"
 
       - name: Refresh fleet helpers and shared skills after checkpoint restore
         shell: pwsh
@@ -182,10 +181,10 @@ jobs:
             $src = Join-Path $kit $f
             if (Test-Path -LiteralPath $src) { Copy-Item -LiteralPath $src -Destination (Join-Path $work $f) -Force }
           }
-          # Restored files/notes/memory progress stays in $work\files; setup-agent-automation
-          # deploys skills + the profile files junction from this refreshed workspace.
+          # Allowlisted restore keeps repo/work + .agent progress; kit helpers/skills/AGENTS
+          # are refreshed from this workspace; home-memory files/ is fresh kit output only.
           # Container repo .git/config carries no token; ps4-git.py uses an env credential helper.
-          Write-Host "Refreshed fleet helpers + shared skills into $work (files/notes/memory progress preserved)"
+          Write-Host "Refreshed fleet helpers + shared skills into $work (allowlisted agent files preserved; home-memory files/ fresh from kit)"
 
       - name: Install board-driven watchdog and start OpenCode service
         shell: pwsh

@@ -7,18 +7,21 @@ These resources are provisioned fresh on every RDP and are part of the agent wor
   - `faithful-reconstruction` - evidence-backed reconstruction rules and evidence ledger
   - `ios-port-playbook`, `monitor-agents`, `session-continuity`, `task-progress`, `user-instructions-first`
   Read the relevant skill before acting. They are copied from the coordinator's own skills on every RDP.
-- **Persistent notes/memory workspace:** `%USERPROFILE%\.local\share\opencode\files\`
-  (junction to `C:\dgps4-a<N>\files\`, saved and restored across replacement RDPs)
+- **Notes/memory baseline:** `%USERPROFILE%\.local\share\opencode\files\`
+  (junction to `C:\dgps4-a<N>\files\`, provisioned fresh from the agent kit on every RDP)
   - `files\memory\` - `ACTIVE_TASK.md`, `user-preferences.md`, `projects\<name>\status.md`, etc.
   - `files\docs\` - notes and guides
   - `files\scripts\` - reusable helper scripts
-  Update `files\memory\ACTIVE_TASK.md` and the relevant project status as you reach milestones.
-- **Progress that survives a new RDP:** pushed git branches, `repo\` changes in the workspace,
-  `files\**`, `.agent\current-task.json`, and progress notes under `.agent\progress\`.
-  Write durable findings in `repo\` and `files\memory\`; do not keep progress only in the chat session.
+  Edits under `files\` are local-only and are NOT restored across replacement RDPs.
+- **Progress that survives a new RDP (restore allowlist):** pushed git branches, `repo\`
+  changes in the workspace, `work\` artifacts, `.agent\current-task.json`, and progress
+  notes under `.agent\progress\` / `.agent\notes\` (plus AGENTS.md/GLOBAL_AGENTS.md and
+  agent-kit helpers). Write durable findings in `repo\` and `.agent\progress\`; do not
+  keep progress only in the chat session or `files\`.
 - **Fresh runtime on every new RDP:** OpenCode CLI, OpenCode session DB/auth/cache/config,
-  watchdog/limit state, and old runs are NOT restored. The watchdog runs `/restart` first,
-  then resumes the restored task in a brand-new OpenCode session.
+  home-memory `files\`, diagnostics/downloads, watchdog/limit state, and old runs are NOT
+  restored. The watchdog runs `/restart` first, then resumes the restored task in a brand-new
+  OpenCode session.
 - **Full RDP control & peers:** you are local admin on your RDP (install any tools, edit repo
   files on your branch, deliver with `ps4-git.py`); talk to peers with `fleet-talk.py` and
   SSH into peer RDPs (`ssh agent-<M>`) to help, debug, or fix/unblock a stuck or limited peer.

@@ -7,12 +7,12 @@ State is stored as assets on the GitHub release tagged ``agent-state``:
 
 Snapshots are incremental during a run (unchanged files are reused from
 earlier parts) and always self-contained relative to the pristine workspace
-baseline created by ``prepare_baseline``.  Workspace files, persistent
-files/notes+memory and ~/Downloads are captured so a replacement RDP resumes
-the same task. OpenCode runtime state is intentionally never checkpointed or
-restored: every RDP starts with a completely fresh OpenCode (no session DB,
-no stored OpenCode session pointer, no restored watchdog wait/limit state).
-Durable progress (.agent/current-task.json sanitized + .agent/progress) is kept.
+baseline created by ``prepare_baseline``. Only allowlisted durable agent files
+are captured and restored (workspace repo/work, task assignment/progress,
+AGENTS.md and agent-kit helpers), so a replacement RDP resumes the same task.
+OpenCode runtime state (session DB, config, auth/cache), the home-memory
+files/ workspace, diagnostics, downloads and other non-allowlisted paths are
+never restored: every RDP starts with a completely fresh OpenCode and fresh kit.
 """
 import hashlib
 import json
@@ -132,17 +132,6 @@ def _iter_tree(root, prefix):
             yield prefix + rel, p
 
 
-def _is_opencode_state_skip(key):
-    """State never checkpointed: OpenCode DB, session pointer, watchdog state, diag."""
-    if key == STATE_KEY or key.startswith("state/opencode/"):
-        return True
-    if key in ("workspace/.agent/session.json", "workspace/.agent/watchdog-state.json"):
-        return True
-    if key.startswith("workspace/.agent/diag/"):
-        return True
-    return False
-
-
 def _is_durable_agent_key(key):
     """Durable agent progress that must survive a replacement RDP.
 
@@ -159,38 +148,38 @@ def _is_durable_agent_key(key):
     return False
 
 
-def _is_opencode_restore_skip(key):
-    """Never restore OpenCode runtime state on a fresh RDP.
+RESTORE_ALLOWED_EXACT = frozenset({
+    "workspace/TASK.md",
+    "workspace/AGENTS.md",
+    "workspace/GLOBAL_AGENTS.md",
+})
+RESTORE_ALLOWED_PREFIXES = (
+    "workspace/repo/",
+    "workspace/work/",
+    "workspace/bin/",
+    "workspace/skills/",
+)
 
-    Every RDP installs OpenCode fresh and creates a brand-new session. The
-    OpenCode DB/auth/cache/config and .agent runtime files (session pointer,
-    watchdog/limit state, diagnostics) are skipped even if an old manifest
-    contains them. Durable task progress is restored: workspace repo, files/
-    notes+memory, Downloads, .agent/current-task.json (sanitized) and
-    .agent/progress|notes. Installed skills are always redeployed from the kit.
+
+def _is_restore_allowed(key):
+    """Explicit allowlist of durable agent files safe/useful to restore.
+
+    Anything not listed here is skipped even if an old manifest contains it:
+    OpenCode state/session DB/config/auth/cache, the home-memory files/ workspace,
+    .agent runtime/watchdog state and diagnostics, Downloads, and stale scratch
+    paths outside repo/work.
     """
-    if _is_opencode_state_skip(key):
+    if key in RESTORE_ALLOWED_EXACT:
         return True
-    if key.startswith("workspace/.agent/"):
-        return not _is_durable_agent_key(key)
-    low = key.lower()
-    if low.startswith("state/opencode/") or "/.opencode/" in low or low.startswith("workspace/.opencode/"):
+    if key.startswith(RESTORE_ALLOWED_PREFIXES):
         return True
-    if low.startswith("workspace/opencode.db") or low in ("workspace/opencode.json", "workspace/cli.json"):
-        return True
-    if low.startswith("workspace/skills/"):
-        return True
-    if low.startswith("workspace/.local/") or low.startswith("workspace/.config/"):
-        return True
-    return False
+    return _is_durable_agent_key(key)
 
 
 def _iter_current(work):
     for key, p in _iter_tree(work, "workspace/"):
-        if _is_opencode_state_skip(key):
-            continue
-        yield key, p
-    yield from _iter_tree(_downloads_dir(), "home/Downloads/")
+        if _is_restore_allowed(key):
+            yield key, p
 
 
 def _safe_rel(rel):
@@ -632,10 +621,10 @@ class Checkpointer:
         temp_dir = temp_root()
         changed, deleted = _scan_changes(self.work, self.baseline)
 
-        # OpenCode session DB is intentionally NOT checkpointed, and restore
-        # skips OpenCode runtime state and .agent runtime files. Workspace repo,
-        # files/notes+memory, Downloads and durable .agent progress are restored;
-        # every RDP still installs OpenCode fresh with a brand-new session.
+        # Only allowlisted durable agent files are checkpointed/restored
+        # (workspace repo/work, task progress, AGENTS.md and agent-kit helpers).
+        # OpenCode state, home-memory files/, diagnostics and downloads are
+        # skipped; every RDP installs OpenCode fresh with a brand-new session.
         state_tmp = None
         entries = list(changed)
         state_sha = ""
@@ -892,12 +881,14 @@ def _try_restore_manifest(store, work, agent, assets, ts, man_asset, tmp_base):
         if manifest.get("agent") != agent:
             raise RuntimeError("manifest agent mismatch")
         raw_files = manifest.get("files", {})
-        # Never restore OpenCode or .agent runtime state: every RDP installs
-        # OpenCode fresh with a brand-new session. Durable progress (repo, files,
-        # current-task sans session pointer, progress notes) is restored.
-        files = {k: v for k, v in raw_files.items() if not _is_opencode_restore_skip(k)}
+        # Strict allowlist restore: only durable agent files (repo/work,
+        # AGENTS.md/agent kit, task progress) are restored. OpenCode state/session
+        # DB, home-memory files/, diagnostics, downloads and any other path are
+        # skipped even if present in an old manifest.
+        files = {k: v for k, v in raw_files.items() if _is_restore_allowed(k)}
         if len(files) != len(raw_files):
-            _log("Ignoring restored OpenCode/.agent runtime state (fresh OpenCode session per RDP)")
+            _log(f"Ignoring {len(raw_files) - len(files)} non-allowlisted checkpoint file(s) "
+                 "(OpenCode state, home memory, diagnostics, downloads, etc.)")
         oversized = {k: v for k, v in files.items()
                      if int(v.get("size", 0) or 0) > MAX_RESTORE_MEMBER}
         if oversized:
@@ -905,7 +896,7 @@ def _try_restore_manifest(store, work, agent, assets, ts, man_asset, tmp_base):
             big_mb = sum(int(v.get("size", 0) or 0) for v in oversized.values()) / (1024 * 1024)
             _log(f"Skipping {len(oversized)} oversized checkpoint file(s) ({big_mb:.0f} MiB; "
                  "build/staging artifacts are regenerated locally so restore stays bounded)")
-        deleted = manifest.get("deleted", [])
+        deleted = [k for k in manifest.get("deleted", []) if _is_restore_allowed(k)]
         assets_by_name = {a.get("name"): a for a in assets}
         parts_needed = sorted({info["part"] for info in files.values()})
         part_paths = {}
@@ -980,8 +971,6 @@ def _try_restore_manifest(store, work, agent, assets, ts, man_asset, tmp_base):
 
         # Phase 2: everything verified -- apply deletions and swap files in.
         for key in deleted:
-            if _is_opencode_restore_skip(key):
-                continue
             try:
                 p = _key_to_path(key, work)
                 if p.is_file() or p.is_symlink():
@@ -995,7 +984,7 @@ def _try_restore_manifest(store, work, agent, assets, ts, man_asset, tmp_base):
 
         # Seed local uploaded/parts state from the restored manifest so the first
         # checkpoint after a replacement reuses existing release parts instead of
-        # re-uploading every checkpoint-restored file (e.g. large Downloads files).
+        # re-uploading every allowlisted file restored from the manifest.
         if files:
             uploaded = {}
             for key, info in files.items():

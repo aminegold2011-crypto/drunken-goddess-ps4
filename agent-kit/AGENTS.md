@@ -27,8 +27,8 @@ using the **same original assets** and **recovered original game logic**.
 ## Shared skills, notes, memory and progress
 
 - **Skills** are installed fresh into `%USERPROFILE%\.config\opencode\skills\` and auto-loaded by OpenCode: `ps4-fleet`, `faithful-reconstruction`, `ios-port-playbook`, `monitor-agents`, `session-continuity`, `task-progress`, `user-instructions-first`. Read the relevant ones before acting.
-- **Notes and memory** live in `%USERPROFILE%\.local\share\opencode\files\` (junction to `C:\dgps4-a<N>\files\`): `files\memory\` (`ACTIVE_TASK.md`, `user-preferences.md`, `projects\...`), `files\docs\`, `files\scripts\`. Update `files\memory\ACTIVE_TASK.md` and the relevant project status at milestones.
-- **Progress survives a new RDP:** pushed branches, `repo\` workspace changes, `files\**`, `.agent\current-task.json`, and `.agent\progress\**` are restored by the checkpoint. OpenCode session DB/auth/cache/config and watchdog/limit state are never restored; each new RDP installs OpenCode fresh, runs `/restart` first, and resumes the restored task in a new session. Keep progress in git and `files\memory\`, never only in chat.
+- **Notes and memory baseline** live in `%USERPROFILE%\.local\share\opencode\files\` (junction to `C:\dgps4-a<N>\files\`): `files\memory\` (`ACTIVE_TASK.md`, `user-preferences.md`, `projects\...`), `files\docs\`, `files\scripts\`. It is provisioned fresh from the agent kit on every RDP; edits under `files\` are local-only and are NOT restored across RDPs.
+- **Progress survives a new RDP:** pushed branches, `repo\` workspace changes, `work\` artifacts, `.agent\current-task.json`, and `.agent\progress\**`/`.agent\notes\**` are restored by the checkpoint allowlist (plus AGENTS.md/GLOBAL_AGENTS.md/agent-kit helpers; kit/skills are refreshed from the repo anyway). OpenCode session DB/auth/cache/config, home-memory `files\`, diagnostics and downloads are never restored; each new RDP installs OpenCode fresh, runs `/restart` first, and resumes the restored task in a new session. Keep progress in git branches, `repo\` and `.agent\progress\`, never only in chat or `files\`.
 - **Never** put tokens, passwords, SSH/Tailscale keys, or secret env values in memory files, notes, git, or logs.
 
 ## You own your RDP — full control, any tool or app
@@ -52,7 +52,7 @@ your own tooling and RDP session as needed. Report exact tool versions/commands
 in your report and share useful recipes in chat (`#tools`) so peers don't repeat
 setup. If you hit the provider free limit, the watchdog checkpoints durable
 progress and automatically dispatches a brand-new RDP for you; keep progress in
-git branches, `files\memory\` and `.agent\progress\` so the fresh session resumes
+git branches, `repo\` and `.agent\progress\` so the fresh session resumes
 immediately.
 
 ## Self-organization: pick your role, pick your tasks, talk to peers

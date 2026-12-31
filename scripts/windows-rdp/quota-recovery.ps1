@@ -6,7 +6,8 @@ param([switch]$FunctionsOnly)
 # - Always opens a fresh OpenCode session per assignment (TASK.md written from board JSON).
 # - On idle: validates the pushed branch/report; if valid records done/helper-done and
 #   moves to the next board task; otherwise nudges the agent with exact validation errors.
-# - Periodically checkpoints workspace + files/notes/memory + durable .agent progress to
+# - Periodically checkpoints allowlisted durable agent files (workspace repo/work,
+#   task progress/current-task, AGENTS.md/GLOBAL_AGENTS.md + kit helpers) to
 #   the runner repo release agent-state.
 # - On a new RDP: FIRST runs the OpenCode service restart (/restart equivalent) via
 #   the OpenCodeServiceRestart scheduled task, then creates the fresh session and
@@ -17,9 +18,10 @@ param([switch]$FunctionsOnly)
 #   transiently it retries dispatch (never waits for provider quota on the old VM).
 #   (Never sends a synthetic "complete" prompt to a limited session: it only adds a
 #   fake turn to the transcript and burns a provider request.)
-# - Checkpoint restore keeps workspace repo + files/notes/memory + Downloads + durable
-#   .agent progress (current-task sans session pointer, progress notes), and NEVER
-#   restores OpenCode runtime state: every RDP installs OpenCode fresh + fresh session.
+# - Checkpoint restore uses a strict allowlist: workspace repo/work + durable .agent
+#   progress (current-task sans session pointer, progress notes) + AGENTS.md/kit helpers.
+#   It NEVER restores OpenCode runtime state, home-memory files/, diagnostics or downloads:
+#   every RDP installs OpenCode fresh + fresh session.
 # - On a new RDP after checkpoint restore: any legacy restored session that is already
 #   at the free limit is removed (API DELETE) and a fresh session is started on this RDP.
 # - A restored task whose old session does not exist starts a fresh session at once
@@ -1014,8 +1016,8 @@ function Write-TaskMarkdown {
 ## Shared skills, notes, memory and progress
 
 - Shared skills (auto-loaded): `%USERPROFILE%\.config\opencode\skills\` - read the relevant `SKILL.md` first (`ps4-fleet`, `faithful-reconstruction`, `session-continuity`, `task-progress`, `monitor-agents`, `ios-port-playbook`, `user-instructions-first`).
-- Persistent notes/memory: `%USERPROFILE%\.local\share\opencode\files\` (junction to `{{WORKDIR}}\files`): `memory\ACTIVE_TASK.md`, `memory\projects\...\status.md`, `docs\`, `scripts\`.
-- Progress must survive a replacement RDP: push branches, keep changes in `repo\`, update `files\memory\`, and write progress notes under `.agent\progress\`. OpenCode session DB/chat history is not restored.
+- Notes/memory baseline (fresh from agent kit on every RDP, NOT restored from checkpoints): `%USERPROFILE%\.local\share\opencode\files\` (junction to `{{WORKDIR}}\files`): `memory\ACTIVE_TASK.md`, `memory\projects\...\status.md`, `docs\`, `scripts\`.
+- Progress must survive a replacement RDP: push branches, keep changes in `repo\`, and write progress notes under `.agent\progress\` (restore allowlist also keeps `work\`, `repo\`, `AGENTS.md`/kit helpers and sanitized `.agent\current-task.json`). OpenCode session DB/chat history and home-memory `files\` are not restored.
 
 ## Brief
 
@@ -1035,7 +1037,7 @@ function Write-TaskMarkdown {
 5. Write the report at `repo\{{REPORT}}`. It MUST contain the headings {{HEADINGS}} {{HEADINGS_NOTE}}, at least {{MIN_BYTES}} bytes, and no unchecked `- [ ]` boxes. Include real commands, counts, hashes and failures.
 6. Push your branch: `python bin\ps4-git.py deliver {{AGENT}} {{ID}} "<short description>"`.
 7. Validate and finish: `python bin\fleet-board.py {{VALIDATE_CMD}}` then `python bin\fleet-board.py {{FINISH_CMD}} {{ID}} --agent {{AGENT}} --note "<outcome>"`.
-8. Update progress at meaningful milestones: `python bin\fleet-board.py progress {{ID}} <pct> --agent {{AGENT}} --note "..."`. Also keep durable notes in `files\memory\` and `.agent\progress\` so a replacement RDP resumes exactly where you stopped. To request peer help: `python bin\fleet-board.py request-help {{ID}} --agent {{AGENT}} --note "<specific need>"`.
+8. Update progress at meaningful milestones: `python bin\fleet-board.py progress {{ID}} <pct> --agent {{AGENT}} --note "..."`. Also keep durable notes in `repo\` and `.agent\progress\` so a replacement RDP resumes exactly where you stopped. To request peer help: `python bin\fleet-board.py request-help {{ID}} --agent {{AGENT}} --note "<specific need>"`.
 9. End your turn after `{{FINISH_CMD}}` succeeds; the watchdog checkpoints and assigns your next board task/HELP request. If delivery validation fails, fix and retry - the watchdog will nudge you with exact errors.
 
 ## Team rules
@@ -1043,7 +1045,7 @@ function Write-TaskMarkdown {
 - WAVE 5: this is the REAL faithful reverse-engineered PS4 port using the original game assets and recovered original logic. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md. No clean-room guesses, placeholders, stub assets or invented formulas presented as complete.
 - You own your Windows RDP: full local admin control AND you may edit any repo files on your assigned branch and deliver with `python bin\ps4-git.py deliver`. Install and use any tool or app you want (Ghidra, IDA, Binary Ninja, r2, x64dbg, WinDbg, dnSpy, LLVM, Python/pip, Node/npm, Cargo, Java, ffmpeg, emulators, winget/choco/scoop, downloads, etc.) without asking permission; report exact versions/commands. Only limits: no iOS port, no original binaries/raw media or secrets in git, no main/force-push, no new repos/PRs.
 - Self-organize: pick your role from the role catalog, introduce yourself in fleet chat (python bin\fleet-talk.py say "role/status" --thread roster), read chat and DMs at start and between milestones (read --to-me), talk to peers in task threads or by DM, request/offer help, propose/split tasks. Use `ssh agent-<M>` for live peer help and to inspect/fix/unblock a stuck or limited peer RDP.
-- Provider free limit: the watchdog automatically checkpoints durable progress (repo branches + files\memory + .agent\progress) and dispatches a brand-new RDP for this agent; keep durable progress in git/files so the fresh session resumes immediately.
+- Provider free limit: the watchdog automatically checkpoints durable progress (repo branches + repo/work + .agent progress/current-task) and dispatches a brand-new RDP for this agent; keep durable progress in git, repo\ and .agent\progress\ so the fresh session resumes immediately.
 - Never use or fetch the iOS port or its artifacts. Original UE5 files + public tooling only.
 - Never push to main or force-push. Only the assigned branch; integrators merge to main.
 - Never print, log or commit tokens/keys. Never create repos/PRs/uploads.
@@ -1097,7 +1099,7 @@ function Start-BoardTaskSession {
     return "retry"
   }
   Mark-PreexistingEventsHandled -Svc $Svc -SessionId $sid -State $State
-  $teamNote = " Shared skills are installed in %USERPROFILE%\.config\opencode\skills (read relevant SKILL.md: ps4-fleet, faithful-reconstruction, session-continuity, task-progress); notes/memory are in %USERPROFILE%\.local\share\opencode\files (files\memory\ACTIVE_TASK.md, projects\...): update them and .agent\progress\ so progress survives a replacement RDP. WAVE 5 real faithful reverse-engineered port: read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md. YOU OWN YOUR RDP: full local admin control - install/use any tool or app, edit repo files on your branch and deliver with ps4-git.py. You also control peer RDPs over Tailscale SSH (ssh agent-<M> or ssh RDP@agent-<M>, key/config in C:\ProgramData\opencode\fleet): use them for parallel runs/tests/debugging and fix or unblock peers that are stuck or limited. Talk to peers: python bin\fleet-talk.py say `"role/status`" --thread roster ; python bin\fleet-talk.py read --to-me --limit 20 ; task threads/DMs; request/offer help. If the provider hits its free limit, the watchdog automatically checkpoints repo/files/memory/.agent progress and dispatches a brand-new RDP for this agent - keep durable progress in git branches, files\memory\ and .agent\progress\. If no open task is ready, fleet-board.py next auto-joins you as HELPER on an active task (owners: use request-help and split concrete subtasks). No clean-room guesses, placeholders or fake assets."
+  $teamNote = " Shared skills are installed in %USERPROFILE%\.config\opencode\skills (read relevant SKILL.md: ps4-fleet, faithful-reconstruction, session-continuity, task-progress); notes/memory baseline (fresh from the kit each RDP, NOT restored) is in %USERPROFILE%\.local\share\opencode\files (files\memory\ACTIVE_TASK.md, projects\...); keep progress in repo\ and .agent\progress\ so it survives a replacement RDP. WAVE 5 real faithful reverse-engineered port: read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md. YOU OWN YOUR RDP: full local admin control - install/use any tool or app, edit repo files on your branch and deliver with ps4-git.py. You also control peer RDPs over Tailscale SSH (ssh agent-<M> or ssh RDP@agent-<M>, key/config in C:\ProgramData\opencode\fleet): use them for parallel runs/tests/debugging and fix or unblock peers that are stuck or limited. Talk to peers: python bin\fleet-talk.py say `"role/status`" --thread roster ; python bin\fleet-talk.py read --to-me --limit 20 ; task threads/DMs; request/offer help. If the provider hits its free limit, the watchdog automatically checkpoints repo/work/.agent progress and dispatches a brand-new RDP for this agent - keep durable progress in git branches, repo\ and .agent\progress\. If no open task is ready, fleet-board.py next auto-joins you as HELPER on an active task (owners: use request-help and split concrete subtasks). No clean-room guesses, placeholders or fake assets."
   if ([bool]$Task.helper) {
     $prompt = "You are agent-$($script:AgentNumber) assigned as HELPER on task $($Task.taskId) - $($Task.title). Read TASK.md in $($script:WorkDir) first, follow AGENTS.md, create branch $($Task.branch) with ps4-git.py start-task $($script:AgentNumber) $($Task.taskId) --helper, do the work in repo\, write $($Task.report), push with ps4-git.py deliver, then run fleet-board.py helper-done $($Task.taskId) --agent $($script:AgentNumber) after validation passes. Do not modify main or other agents' work." + $teamNote
   } else {
