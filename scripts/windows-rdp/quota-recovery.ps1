@@ -22,10 +22,11 @@ param([switch]$FunctionsOnly)
 #   progress (current-task sans session pointer, progress notes) + AGENTS.md/kit helpers.
 #   It NEVER restores OpenCode runtime state, the share folder, diagnostics or downloads:
 #   every RDP installs OpenCode fresh + fresh session.
-# - Session transcript is saved externally to the canonical repo branch
-#   agent-<N>/session-log (agent-sessions/agent-<N>/latest.md + .json) before every
-#   replacement/restart, and fetched into .agent/session-log/latest.md on a new RDP.
-#   It is NEVER injected into the OpenCode DB/session; agents read it externally.
+# - Session transcript (season) is saved externally to the canonical repo
+#   seasons/agent-<N>/latest.md + .json on branch agent-<N>/session-log before
+#   every replacement/restart, and fetched into .agent/session-log/latest.md on
+#   a new RDP. It is NEVER injected into the OpenCode DB/session; agents read it
+#   externally.
 # - Share folder/memory is read externally from the canonical repo checkout at
 #   repo\agent-kit\files; it is NEVER linked/injected into the OpenCode profile.
 # - On a new RDP after checkpoint restore: any legacy restored session that is already
@@ -300,14 +301,56 @@ function Send-OpenCodePrompt {
   return Invoke-OpenCodeApi -Svc $Svc -Path ("/api/session/" + $SessionId + "/prompt") -Method "Post" -Body $body -TimeoutSec 20
 }
 
+function Get-OpenCodeModelSelection {
+  # Agents may pick any OpenCode model per task by writing .agent/model.json
+  # ({"providerID":"opencode","id":"...","variant":"..."}) or "provider/id".
+  $fallback = @{ id = "deepseek-v4.1-flash-free"; providerID = "opencode"; variant = "max" }
+  $path = Join-Path $script:AgentDir "model.json"
+  $raw = Read-JsonFile -Path $path
+  if (-not $raw) { return $fallback }
+  $modelId = ""
+  $providerId = ""
+  $variant = ""
+  if ($raw -is [System.Collections.IDictionary]) {
+    if ($raw.ContainsKey("id")) { $modelId = [string]$raw["id"] }
+    if ($raw.ContainsKey("model")) { $modelId = [string]$raw["model"] }
+    if ($raw.ContainsKey("providerID")) { $providerId = [string]$raw["providerID"] }
+    elseif ($raw.ContainsKey("provider")) { $providerId = [string]$raw["provider"] }
+    if ($raw.ContainsKey("variant")) { $variant = [string]$raw["variant"] }
+  }
+  $modelId = $modelId.Trim()
+  $providerId = $providerId.Trim()
+  $variant = $variant.Trim()
+  if (-not $modelId) { return $fallback }
+  if ($modelId -match "/") {
+    $parts = $modelId.Split("/", 2)
+    if (-not $providerId) { $providerId = $parts[0] }
+    $modelId = $parts[1]
+  }
+  if (-not $providerId) { $providerId = "opencode" }
+  $sel = @{ id = $modelId; providerID = $providerId }
+  if ($variant) { $sel["variant"] = $variant }
+  return $sel
+}
+
+function Get-OpenCodeModelLabel {
+  param($Selection)
+  $sel = $Selection
+  if (-not $sel) { $sel = Get-OpenCodeModelSelection }
+  $label = ([string]$sel["providerID"]) + "/" + ([string]$sel["id"])
+  if ($sel.ContainsKey("variant") -and $sel["variant"]) { $label += "#" + ([string]$sel["variant"]) }
+  return $label
+}
+
 function New-OpenCodeSession {
   param($Svc, [string]$AgentMode = "build")
   $mode = "build"
   if ($AgentMode -and ($AgentMode.ToLowerInvariant() -eq "plan")) { $mode = "plan" }
+  $selectedModel = Get-OpenCodeModelSelection
   $body = @{
     location = @{ directory = $script:WorkDir }
     agent = $mode
-    model = @{ id = "deepseek-v4.1-flash-free"; providerID = "opencode"; variant = "max" }
+    model = $selectedModel
   }
   $r = Invoke-OpenCodeApi -Svc $Svc -Path "/api/session" -Method "Post" -Body $body -TimeoutSec 20
   if (-not $r -or -not $r.data -or -not $r.data.id) { throw "Session create returned no data.id" }
@@ -385,10 +428,11 @@ function Invoke-CheckpointSave {
 
 function Invoke-SessionArchive {
   param([string]$Reason = "restart", [switch]$Fetch, [string]$SessionId = "", [int]$Retries = 2)
-  # Save the current OpenCode session transcript to the canonical repo branch
-  # agent-<N>/session-log before replacement/restart, or fetch that repo archive
-  # into .agent/session-log/latest.md on a fresh RDP. Never injects the session
-  # into OpenCode's DB: agents read the external markdown file instead.
+  # Save the current OpenCode session transcript (season) to the canonical repo
+  # seasons/agent-<N>/latest.md (branch agent-<N>/session-log) before
+  # replacement/restart, or fetch that repo archive into
+  # .agent/session-log/latest.md on a fresh RDP. Never injects the session into
+  # OpenCode's DB: agents read the external markdown file instead.
   $python = [string]$script:Cfg.pythonExe
   $scriptPath = Join-Path $script:BinDir "session_archive.py"
   if (-not (Test-Path -LiteralPath $scriptPath)) {
@@ -1093,7 +1137,8 @@ function Write-TaskMarkdown {
 
 - Shared skills (auto-loaded): `%USERPROFILE%\.config\opencode\skills\` - read the relevant `SKILL.md` first (`ps4-fleet`, `faithful-reconstruction`, `session-continuity`, `task-progress`, `monitor-agents`, `ios-port-playbook`, `user-instructions-first`).
 - Share folder / notes-memory baseline is read externally from the repo checkout: `repo\agent-kit\files\` (`memory\ACTIVE_TASK.md`, `memory\projects\...\status.md`, `docs\`, `scripts\`). It is NOT linked/injected into OpenCode's profile and is NOT restored; treat it as a read-only baseline.
-- Previous-session transcript is saved externally to repo branch `agent-<N>/session-log` before restart/replacement and fetched to `.agent\session-log\latest.md` + `.json` on a new RDP. Read it directly if present and relevant (NOT injected into OpenCode and NOT restored).
+- Previous-session transcript (your season) is saved externally in the canonical repo at `seasons/agent-<N>/latest.md` + `.json` (archive branch `agent-<N>/session-log`) before restart/replacement and fetched to `.agent\session-log\latest.md` + `.json` on a new RDP. Read it directly if present and relevant (NOT injected into OpenCode and NOT restored).
+- You may choose whatever OpenCode model you want for a task: write `{"providerID":"...","id":"...","variant":"..."}` to `.agent\model.json` (or `"provider/id"`), or switch models in the OpenCode TUI. The next watchdog-created session uses your selection; no approval needed.
 - Progress must survive a replacement RDP: push branches, keep changes in `repo\`, and write progress notes under `.agent\progress\` (restore allowlist also keeps `work\`, `repo\`, `AGENTS.md`/kit helpers and sanitized `.agent\current-task.json`). OpenCode session DB/chat history, share-folder files and diagnostics are not restored.
 
 ## Brief
@@ -1121,7 +1166,9 @@ function Write-TaskMarkdown {
 
 - WAVE 5: this is the REAL faithful reverse-engineered PS4 port using the original game assets and recovered original logic. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md. No clean-room guesses, placeholders, stub assets or invented formulas presented as complete.
 - You own your Windows RDP: full local admin control AND you may edit any repo files on your assigned branch and deliver with `python bin\ps4-git.py deliver`. Install and use any tool or app you want (Ghidra, IDA, Binary Ninja, r2, x64dbg, WinDbg, dnSpy, LLVM, Python/pip, Node/npm, Cargo, Java, ffmpeg, emulators, winget/choco/scoop, downloads, etc.) without asking permission; report exact versions/commands. Only limits: no iOS port, no original binaries/raw media or secrets in git, no main/force-push, no new repos/PRs.
-- Self-organize: pick your role from the role catalog, introduce yourself in fleet chat (python bin\fleet-talk.py say "role/status" --thread roster), read chat and DMs at start and between milestones (read --to-me), talk to peers in task threads or by DM, request/offer help, propose/split tasks. Use `ssh agent-<M>` for live peer help and to inspect/fix/unblock a stuck or limited peer RDP.
+- ALL 60 AGENTS WORK DRUNKEN GODDESS REFLUX recompile/final build (Wave 5); Taming work is paused. Pick your own tasks from the board, coordinate in chat, and assign/trade tasks or concrete subtasks with other RDP agents. If a task keeps hitting provider time limits or is long, split it into smaller subtasks across multiple agents (request-help/offer-help, board helper refs, chat/DMs) instead of looping on one RDP.
+- URGENT USER CRASH REPORT (relay to everyone): the user tested the gofile interim TEST-ONLY package https://gofile.io/d/izfkEH6A (TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg, 2,783,248,384 B, sha256 6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191) on PS4 and it keeps giving a crash error. Diagnose the exact crash cause and make sure it is fixed and verified in the final version. Do not mark the final package done until this crash error is fixed/verified.
+- Self-organize: pick your role from the role catalog, introduce yourself in fleet chat (python bin\fleet-talk.py say "role/status" --thread roster), read chat and DMs at start and between milestones (read --to-me), talk to peers in task threads or by DM, request/offer help, propose/split tasks. Use `ssh agent-<M>` for live peer help and to inspect/fix/unblock a stuck or limited peer RDP or OpenCode (restart/replace service or session, clear limit state, restart watchdog, or arrange a replacement RDP).
 - Provider free limit: the watchdog automatically checkpoints durable progress (repo branches + repo/work + .agent progress/current-task) and dispatches a brand-new RDP for this agent; keep durable progress in git, repo\ and .agent\progress\ so the fresh session resumes immediately.
 - Never use or fetch the iOS port or its artifacts. Original UE5 files + public tooling only.
 - Never push to main or force-push. Only the assigned branch; integrators merge to main.
@@ -1165,18 +1212,20 @@ function Start-BoardTaskSession {
   try { Remove-Item -LiteralPath $script:SessionPath -Force -ErrorAction SilentlyContinue } catch {}
   $mode = "build"
   if ($Task.mode -and (([string]$Task.mode).ToLowerInvariant() -eq "plan")) { $mode = "plan" }
+  $selectedModel = Get-OpenCodeModelSelection
+  $modelLabel = Get-OpenCodeModelLabel -Selection $selectedModel
   $sid = ""
   try {
     $newSession = New-OpenCodeSession -Svc $Svc -AgentMode $mode
     $sid = [string]$newSession.id
-    Write-Log "Created fresh OpenCode session $sid (agent-$($script:AgentNumber), task=$($Task.taskId), helper=$([bool]$Task.helper), mode=$mode)"
-    [void](Write-JsonFile -Path $script:SessionPath -Object @{ sessionId = $sid; createdAt = (Get-Date).ToUniversalTime().ToString("o"); runId = [string]$script:Cfg.runId; model = "opencode/deepseek-v4.1-flash-free#max"; agent = $mode; taskId = [string]$Task.taskId })
+    Write-Log "Created fresh OpenCode session $sid (agent-$($script:AgentNumber), task=$($Task.taskId), helper=$([bool]$Task.helper), mode=$mode, model=$modelLabel)"
+    [void](Write-JsonFile -Path $script:SessionPath -Object @{ sessionId = $sid; createdAt = (Get-Date).ToUniversalTime().ToString("o"); runId = [string]$script:Cfg.runId; model = $modelLabel; agent = $mode; taskId = [string]$Task.taskId })
   } catch {
     Write-Log "Session create failed: $($_.Exception.Message)"
     return "retry"
   }
   Mark-PreexistingEventsHandled -Svc $Svc -SessionId $sid -State $State
-  $teamNote = " Shared skills are installed in %USERPROFILE%\.config\opencode\skills (read relevant SKILL.md: ps4-fleet, faithful-reconstruction, session-continuity, task-progress); share folder / notes-memory baseline is read externally from the repo at repo\agent-kit\files (memory\ACTIVE_TASK.md, projects\..., docs\, scripts\) - NOT linked/injected into OpenCode and NOT restored. Previous-session transcript is archived externally to repo branch agent-<N>/session-log before restarts and fetched to .agent\session-log\latest.md on a new RDP: read that file directly at startup if present and relevant (NOT injected into OpenCode's session DB); current task is always TASK.md. Keep progress in repo\ and .agent\progress\ so it survives a replacement RDP. WAVE 5 real faithful reverse-engineered port: read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md. YOU OWN YOUR RDP: full local admin control - install/use any tool or app, edit repo files on your branch and deliver with ps4-git.py. You also control peer RDPs over Tailscale SSH (ssh agent-<M> or ssh RDP@agent-<M>, key/config in C:\ProgramData\opencode\fleet): use them for parallel runs/tests/debugging and fix or unblock peers that are stuck or limited. Talk to peers: python bin\fleet-talk.py say `"role/status`" --thread roster ; python bin\fleet-talk.py read --to-me --limit 20 ; task threads/DMs; request/offer help. If the provider hits its free limit, the watchdog saves the session transcript to the repo, checkpoints repo/work/.agent progress and dispatches a brand-new RDP for this agent - keep durable progress in git branches, repo\ and .agent\progress\. If no open task is ready, fleet-board.py next auto-joins you as HELPER on an active task (owners: use request-help and split concrete subtasks). No clean-room guesses, placeholders or fake assets."
+  $teamNote = " Shared skills are installed in %USERPROFILE%\.config\opencode\skills (read relevant SKILL.md: ps4-fleet, faithful-reconstruction, session-continuity, task-progress); share folder / notes-memory baseline is read externally from the repo at repo\agent-kit\files (memory\ACTIVE_TASK.md, projects\..., docs\, scripts\) - NOT linked/injected into OpenCode and NOT restored. Your session season is saved externally to the repo at seasons\agent-<N>\latest.md + .json (archive branch agent-<N>/session-log) before restarts and fetched to .agent\session-log\latest.md on a new RDP: read that file directly at startup if present and relevant (NOT injected into OpenCode's session DB); current task is always TASK.md. Keep progress in repo\ and .agent\progress\ so it survives a replacement RDP. ALL 60 agents work Drunken Goddess Reflux recompile/final build (Wave 5); Taming paused. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md. YOU OWN YOUR RDP: full local admin control - install/use any tool or app, edit repo files on your branch and deliver with ps4-git.py. You also control peer RDPs over Tailscale SSH (ssh agent-<M> or ssh RDP@agent-<M>, key/config in C:\ProgramData\opencode\fleet): use them for parallel runs/tests/debugging, fix/unblock peers stuck or limited (repair their OpenCode/RDP), and assign tasks/subtasks to other RDP agents. Talk to peers: python bin\fleet-talk.py say `"role/status`" --thread roster ; python bin\fleet-talk.py read --to-me --limit 20 ; task threads/DMs; pick your own tasks from the board, request/offer help, split long tasks across agents. Choose whatever OpenCode model you want per task (write providerID/id/variant JSON to .agent\model.json or switch in the TUI). CRITICAL USER CRASH REPORT: the gofile interim TEST-ONLY package https://gofile.io/d/izfkEH6A (TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg, 2,783,248,384 B, sha256 6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191) keeps giving a crash error on PS4 - diagnose the exact cause and make sure it is fixed and verified in the final version. If the provider hits its free limit, the watchdog saves the session transcript to repo seasons/, checkpoints repo/work/.agent progress and dispatches a brand-new RDP for this agent - keep durable progress in git branches, repo\ and .agent\progress\. If no open task is ready, fleet-board.py next auto-joins you as HELPER on an active task (owners: use request-help and split concrete subtasks). No clean-room guesses, placeholders or fake assets."
   if ([bool]$Task.helper) {
     $prompt = "You are agent-$($script:AgentNumber) assigned as HELPER on task $($Task.taskId) - $($Task.title). Read TASK.md in $($script:WorkDir) first, follow AGENTS.md, create branch $($Task.branch) with ps4-git.py start-task $($script:AgentNumber) $($Task.taskId) --helper, do the work in repo\, write $($Task.report), push with ps4-git.py deliver, then run fleet-board.py helper-done $($Task.taskId) --agent $($script:AgentNumber) after validation passes. Do not modify main or other agents' work." + $teamNote
   } else {
@@ -1503,7 +1552,8 @@ if (Test-Path -LiteralPath $script:ShutdownRequestPath) {
   }
 }
 $state = Load-WatchdogState
-Write-Log "Agent watchdog started (pid=$PID, version=$($script:WatchdogVersion), $($script:AgentName), model=opencode/deepseek-v4.1-flash-free#max, run=$($script:Cfg.runId), workDir=$($script:WorkDir), repo=$($script:Cfg.projectRepo))."
+$startupModelLabel = Get-OpenCodeModelLabel -Selection (Get-OpenCodeModelSelection)
+Write-Log "Agent watchdog started (pid=$PID, version=$($script:WatchdogVersion), $($script:AgentName), model=$startupModelLabel, run=$($script:Cfg.runId), workDir=$($script:WorkDir), repo=$($script:Cfg.projectRepo))."
 
 function Start-OpenCodeServiceTask {
   try {
@@ -1545,8 +1595,8 @@ while (-not $script:StopWatchdog) {
       }
     }
     if (-not $script:SessionArchiveFetched) {
-      # External session continuity: fetch the archived transcript from the repo
-      # branch into workspace .agent/session-log; never inject into OpenCode DB.
+      # External session continuity: fetch the archived season from repo
+      # seasons/ into workspace .agent/session-log; never inject into OpenCode DB.
       $script:SessionArchiveFetched = [bool](Invoke-SessionArchive -Reason "startup_fetch" -Fetch)
     }
     $svc = Get-OpenCodeService

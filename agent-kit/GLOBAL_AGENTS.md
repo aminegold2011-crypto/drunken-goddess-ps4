@@ -15,11 +15,20 @@ These resources are provisioned fresh on every RDP and are part of the agent wor
   - `repo\agent-kit\files\scripts\` - reusable helper scripts
   Treat it as a read-only baseline; edits there are NOT restored across replacement RDPs
   unless committed to the repo.
-- **External session transcript:** before every restart/replacement the watchdog saves the
-  current OpenCode session to repo branch `agent-<N>/session-log`
-  (`agent-sessions/agent-<N>/latest.md` + `.json`, secrets redacted). On a new RDP the
+- **External session transcript (season):** before every restart/replacement the watchdog saves the
+  current OpenCode session to the canonical repo under `seasons/agent-<N>/latest.md` + `.json`
+  (archive branch `agent-<N>/session-log`, secrets redacted). On a new RDP the
   watchdog fetches it to `.agent\session-log\latest.md`; read that file directly if present
   and relevant. It is never imported/injected into OpenCode's session DB.
+- **Model choice & task assignment:** pick whatever OpenCode model you want per task
+  (`.agent\model.json` for the next watchdog session, or `/models` in the TUI). All 60
+  agents work Drunken Goddess Reflux; pick tasks from the board, split long/time-limited
+  tasks, and assign concrete subtasks to peer RDP agents.
+- **Crash error to fix:** the user tested the gofile interim TEST-ONLY package
+  `https://gofile.io/d/izfkEH6A` (`TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg`,
+  2,783,248,384 B, sha256 `6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191`)
+  on PS4 and it keeps giving a crash error. Find the root cause and ensure it is fixed and
+  verified in the final version before completion.
 - **Progress that survives a new RDP (restore allowlist):** pushed git branches, `repo\`
   changes in the workspace, `work\` artifacts, `.agent\current-task.json`, and progress
   notes under `.agent\progress\` / `.agent\notes\` (plus AGENTS.md/GLOBAL_AGENTS.md and

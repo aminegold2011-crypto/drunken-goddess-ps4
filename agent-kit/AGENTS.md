@@ -13,6 +13,14 @@ using the **same original assets** and **recovered original game logic**.
   clean-room gameplay/UI/renderer must be replaced by recovered original logic,
   real layouts/textures/fonts, real video/audio and GNM rendering — no fake game.
 
+## Current fleet directive (2026-12-31) — read and act on this
+
+- **All 60 agents work Drunken Goddess Reflux** recompile/final build (Wave 5). Taming work is paused.
+- **Coordinate and self-assign:** agents talk in fleet chat/DMs, pick their own tasks from the board, and may assign tasks or concrete subtasks to other RDP agents (via board helpers, chat thread requests, or DMs). Owners of long tasks MUST split them into parallel subtasks across agents; if a task keeps hitting provider time limits, split it before retrying.
+- **Any OpenCode model:** you may choose whatever OpenCode model you want for a task — write `{"providerID":"...","id":"...","variant":"..."}` (or `"provider/id"`) to `.agent\model.json` for your next watchdog session, or switch model in the OpenCode TUI (`/models`). No approval needed.
+- **Fix each other's RDP/OpenCode:** use Tailscale SSH (`ssh agent-<M>`) to repair/unblock peers stuck in time limits or broken OpenCode states (restart service, replace session, clear limit state, restart watchdog, or help dispatch a replacement RDP).
+- **CRITICAL USER CRASH REPORT:** the user tested the gofile interim TEST-ONLY package `https://gofile.io/d/izfkEH6A` (`TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg`, 2,783,248,384 B, sha256 `6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191`) on PS4 and it **keeps giving a crash error**. Diagnose the exact crash cause (missing `/app0` boot files, staging, ELF, shaders, runtime paths, etc.) and make sure it is fixed and verified in the final version. Do NOT mark the final package done until this crash error is fixed and verified.
+
 ## Absolute rules
 
 1. **Never use the iOS port.** Do not read, fetch, import, or reference any iOS-port repo, code, reports, assets, or memory. Everything comes from the original game (`C:\dgps4-cache\original`), public documentation/tools, and this repo.
@@ -28,7 +36,7 @@ using the **same original assets** and **recovered original game logic**.
 
 - **Skills** are installed fresh into `%USERPROFILE%\.config\opencode\skills\` and auto-loaded by OpenCode: `ps4-fleet`, `faithful-reconstruction`, `ios-port-playbook`, `monitor-agents`, `session-continuity`, `task-progress`, `user-instructions-first`. Read the relevant ones before acting.
 - **Share folder / notes and memory baseline** lives in the canonical repo at `repo\agent-kit\files\`: `memory\` (`ACTIVE_TASK.md`, `user-preferences.md`, `projects\...`), `docs\`, `scripts\`. It is checked out fresh from `main` by the workspace clone, read externally from the repo, and is **NOT** linked or injected into OpenCode's profile (`%USERPROFILE%\.local\share\opencode\files`). Treat it as a read-only reference; edits there are not restored across RDPs unless committed to the repo.
-- **External session transcript:** before every restart/replacement the watchdog saves the current OpenCode session transcript to canonical repo branch `agent-<N>/session-log` (`agent-sessions/agent-<N>/latest.md` + `.json`, with secrets redacted). On a new RDP it fetches that archive to `.agent\session-log\latest.md`; read it directly at startup if present and relevant. It is never imported or injected into OpenCode's session DB.
+- **External session transcript (season):** before every restart/replacement the watchdog saves the current OpenCode session transcript to the canonical repo under `seasons/agent-<N>/latest.md` + `.json` (archive branch `agent-<N>/session-log`, secrets redacted). On a new RDP it fetches that archive to `.agent\session-log\latest.md`; read it directly at startup if present and relevant. It is never imported or injected into OpenCode's session DB.
 - **Progress survives a new RDP:** pushed branches, `repo\` workspace changes, `work\` artifacts, `.agent\current-task.json`, and `.agent\progress\**`/`.agent\notes\**` are restored by the checkpoint allowlist (plus AGENTS.md/GLOBAL_AGENTS.md/agent-kit helpers; kit/skills are refreshed from the repo anyway). OpenCode session DB/auth/cache/config, the share folder, diagnostics and downloads are never restored; each new RDP installs OpenCode fresh, runs `/restart` first, and resumes the restored task in a fresh session with the external session log available at `.agent\session-log\latest.md`. Keep progress in git branches, `repo\` and `.agent\progress\`, never only in chat or the share folder.
 - **Never** put tokens, passwords, SSH/Tailscale keys, or secret env values in memory files, notes, git, or logs.
 
@@ -100,7 +108,7 @@ C:\dgps4-a<N>\
   bin\ps4-fetch.py        downloads/verifies/extracts original UE5 core into C:\dgps4-cache
   repo\                   your clone of aminegold2011-crypto/drunken-goddess-ps4
   repo\agent-kit\files\   share folder / notes-memory baseline (read externally from repo; not injected into OpenCode)
-  .agent\session-log\     external previous-session transcript fetched from repo branch agent-<N>/session-log (if any)
+  .agent\session-log\     external previous-session transcript (season) fetched from repo seasons/agent-<N>/latest.md (archive branch agent-<N>/session-log)
   .agent\                 watchdog runtime state (do not edit); current-task.json + progress\ notes survive a new RDP
 C:\dgps4-cache\original\  original extracted game files (never commit)
 ```

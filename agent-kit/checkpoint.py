@@ -13,8 +13,9 @@ AGENTS.md and agent-kit helpers), so a replacement RDP resumes the same task.
 OpenCode runtime state (session DB, config, auth/cache), the share folder,
 diagnostics, downloads and other non-allowlisted paths are never restored:
 every RDP starts with a completely fresh OpenCode and fresh kit. Session
-transcripts are archived externally to the repo branch agent-<N>/session-log
-and fetched into .agent/session-log/latest.md (never injected into OpenCode).
+transcripts (seasons) are archived externally to the repo at
+seasons/agent-<N>/latest.md on branch agent-<N>/session-log and
+fetched into .agent/session-log/latest.md (never injected into OpenCode).
 """
 import hashlib
 import json

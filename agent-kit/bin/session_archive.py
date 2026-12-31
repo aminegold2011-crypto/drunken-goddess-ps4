@@ -4,8 +4,8 @@
 The transcript is saved externally as readable markdown + JSON on the agent's
 dedicated archive branch ``agent-<N>/session-log`` under:
 
-    agent-sessions/agent-<N>/latest.md
-    agent-sessions/agent-<N>/latest.json
+    seasons/agent-<N>/latest.md
+    seasons/agent-<N>/latest.json
 
 It is NOT restored or injected into the OpenCode session database. Before a
 replacement/restart the watchdog runs ``sync`` (export current DB session and
@@ -34,6 +34,8 @@ from pathlib import Path
 
 DEFAULT_REPO = "aminegold2011-crypto/drunken-goddess-ps4"
 ARCHIVE_BRANCH_SUFFIX = "session-log"
+ARCHIVE_ROOT = "seasons"
+LEGACY_ARCHIVE_ROOT = "agent-sessions"
 REDACTED = "[REDACTED]"
 
 MAX_REASONING_CHARS = 30000
@@ -410,7 +412,7 @@ def export_session(db_path, agent, work, out_dir, session_id="", reason="", run_
     lines.append("- Messages: %d (%s)" % (
         len(messages),
         ", ".join("%s=%d" % (k, counts[k]) for k in sorted(counts)) or "none"))
-    lines.append("- Repo archive branch: `%s`" % _branch_name(agent_slug))
+    lines.append("- Repo archive: `%s/%s/latest.md` (branch `%s`)" % (ARCHIVE_ROOT, agent_slug, _branch_name(agent_slug)))
     lines.append("")
     lines.append("> External session archive saved to the canonical repo before restart.")
     lines.append("> It is NOT injected or restored into OpenCode; fresh sessions read")
@@ -576,12 +578,12 @@ def push_archive(agent, out_dir, reason="", run_id=""):
         _set_git_user(tmp, agent_slug, "archive")
         _git(["remote", "add", "origin", _remote_url()], tmp)
         _git(["checkout", "-q", "--orphan", "archive"], tmp)
-        dest_rel = Path("agent-sessions") / agent_slug
+        dest_rel = Path(ARCHIVE_ROOT) / agent_slug
         dest = tmp / dest_rel
         dest.mkdir(parents=True, exist_ok=True)
         shutil.copy2(str(md_path), str(dest / "latest.md"))
         shutil.copy2(str(json_path), str(dest / "latest.json"))
-        _git(["add", "-f", "agent-sessions"], tmp)
+        _git(["add", "-f", ARCHIVE_ROOT], tmp)
         msg = "session archive %s: %s" % (agent_slug, reason or "restart")
         if run_id:
             msg += " (run %s)" % run_id
@@ -641,11 +643,18 @@ def fetch_archive(agent, dest_dir):
             # Transient/auth/network failure: raise so the CLI exits non-zero and
             # the watchdog retries on the next loop instead of marking fetch done.
             raise RuntimeError("fetch archive %s failed: %s" % (branch, detail[:500]))
-        base = "agent-sessions/%s/" % agent_slug
+        base = "%s/%s/" % (ARCHIVE_ROOT, agent_slug)
+        legacy_base = "%s/%s/" % (LEGACY_ARCHIVE_ROOT, agent_slug)
         files = {}
         for name in ("latest.md", "latest.json"):
-            raw = _git(["show", "refs/remotes/origin/archive:%s%s" % (base, name)],
-                       tmp, binary=True).stdout
+            proc_show = _git(["show", "refs/remotes/origin/archive:%s%s" % (base, name)],
+                             tmp, check=False, binary=True)
+            if proc_show.returncode != 0:
+                proc_show = _git(["show", "refs/remotes/origin/archive:%s%s" % (legacy_base, name)],
+                                 tmp, check=False, binary=True)
+                if proc_show.returncode != 0:
+                    raise RuntimeError("session archive file missing for %s: %s" % (agent_slug, name))
+            raw = proc_show.stdout
             target = dest_dir / name
             tmp_target = target.with_suffix(target.suffix + ".tmp")
             tmp_target.write_bytes(raw)

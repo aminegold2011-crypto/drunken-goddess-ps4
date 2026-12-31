@@ -23,8 +23,21 @@ media/secrets; never push to main/force-push; no new repos/PRs/external accounts
 If you hit the provider free limit, the watchdog saves the session transcript to
 the repo, checkpoints durable progress and automatically dispatches a brand-new
 RDP for this agent (fresh OpenCode, `/restart` first, restored task, external
-session log at `.agent\session-log\latest.md`); keep progress in git branches,
+session season at `.agent\session-log\latest.md`, saved externally in repo `seasons\agent-<N>\latest.md`
+on archive branch `agent-<N>/session-log`); keep progress in git branches,
 `repo\agent-kit\files\memory\` (read-only share baseline) and `.agent\progress\`.
+You may pick any OpenCode model per task (`.agent\model.json` or `/models`), pick
+tasks from the board, split long or time-limited tasks, and assign concrete
+subtasks to peer RDP agents.
+
+## URGENT: gofile test package crash error (user report)
+
+The user tested the gofile interim TEST-ONLY package `https://gofile.io/d/izfkEH6A`
+(`TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg`, 2,783,248,384 B, sha256
+`6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191`) on PS4 and it
+keeps giving a **crash error**. Diagnose the exact root cause and make sure it is
+fixed and verified in the final version. Do not mark the final package done until
+this crash error is fixed/verified.
 
 ## Self-organize: roles, tasks, and talking to peers
 
