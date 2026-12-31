@@ -1125,6 +1125,11 @@ def read_archive(agent, season="latest", part="md", out_path="", source_dir=""):
 
 
 def _cli():
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
     ap = argparse.ArgumentParser(description="Archive OpenCode session transcripts (seasons) to the canonical repo")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
