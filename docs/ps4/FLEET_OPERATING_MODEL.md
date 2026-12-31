@@ -5,6 +5,16 @@ the 60 RDP agents work. Read both before doing anything else.
 
 ## 1. Mission
 
+**Current directive (2026-12-31): COMPLETE THE RECOMPILE NOW.** All 60 agents must
+finish the Drunken Goddess Reflux PS4 recompile/final build — complete every
+remaining DG board task/helper (including p93 single-file PKG, p95 final release
+gate and the user's PS4 crash fix) and do not stop until the final verified
+package is delivered. Taming stays paused until DG is complete. Previous seasons
+are preserved in the repo under `seasons/agent-<N>/history/` on branch
+`agent-<N>/session-log` and fetched to `.agent/session-log/history/` (also
+`latest.md`); list/read them with `python bin/session_archive.py list --agent <N>`
+and `python bin/session_archive.py read --agent <N> --season <id|latest>`.
+
 Port the **original game** — `PUKEY_GODDESS_SHOT_TRICK` (Drunken Goddess Reflux,
 Windows UE 5.8 shipping build) — to PS4 as a **faithful, playable, reverse-engineered
 port** using the **same original assets and recovered original logic**.

@@ -13,6 +13,15 @@ using the **same original assets** and **recovered original game logic**.
   clean-room gameplay/UI/renderer must be replaced by recovered original logic,
   real layouts/textures/fonts, real video/audio and GNM rendering — no fake game.
 
+## Current fleet directive (2026-12-31) — read and act on this
+
+- **COMPLETE THE RECOMPILE NOW:** All 60 agents must finish the Drunken Goddess Reflux PS4 recompile and final build — complete every remaining DG board task/helper (including the single-file PKG and final release gate), fix the PS4 crash in the final version, and do not stop until the final verified package is delivered. Taming work stays paused until DG is complete.
+- **All 60 agents work Drunken Goddess Reflux** recompile/final build (Wave 5). Taming work is paused.
+- **Coordinate and self-assign:** agents talk in fleet chat/DMs, pick their own tasks from the board, and may assign tasks or concrete subtasks to other RDP agents (via board helpers, chat thread requests, or DMs). Owners of long tasks MUST split them into parallel subtasks across agents; if a task keeps hitting provider time limits, split it before retrying.
+- **Any OpenCode model:** you may choose whatever OpenCode model you want for a task — write `{"providerID":"...","id":"...","variant":"..."}` (or `"provider/id"`) to `.agent\model.json` for your next watchdog session, or switch model in the OpenCode TUI (`/models`). No approval needed.
+- **Fix each other's RDP/OpenCode:** use Tailscale SSH (`ssh agent-<M>`) to repair/unblock peers stuck in time limits or broken OpenCode states (restart service, replace session, clear limit state, restart watchdog, or help dispatch a replacement RDP).
+- **CRITICAL USER CRASH REPORT:** the user tested the gofile interim TEST-ONLY package `https://gofile.io/d/izfkEH6A` (`TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg`, 2,783,248,384 B, sha256 `6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191`) on PS4 and it **keeps giving a crash error**. Diagnose the exact crash cause (missing `/app0` boot files, staging, ELF, shaders, runtime paths, etc.) and make sure it is fixed and verified in the final version. Do NOT mark the final package done until this crash error is fixed and verified.
+
 ## Absolute rules
 
 1. **Never use the iOS port.** Do not read, fetch, import, or reference any iOS-port repo, code, reports, assets, or memory. Everything comes from the original game (`C:\dgps4-cache\original`), public documentation/tools, and this repo.
@@ -20,9 +29,17 @@ using the **same original assets** and **recovered original game logic**.
 3. **Never commit original game files** (`.exe`, `.dll`, `.pak`, `.ucas`, `.utoc`, `.wav/.wem/.ogg/.mp3`, `.mp4`, images/fonts from the game, archives, or large dumps). Keep originals in `C:\dgps4-cache\original`; commit only source, scripts, docs, and small derived manifests/evidence.
 4. **Never push to `main` or force-push.** Work only on your task branch `agent-<N>/<task>` or helper branch `agent-<N>/help-<task>`. Only integrator tasks explicitly authorized in their brief may merge to `main`.
 5. **No new repos, PRs, uploads, purchases, or external accounts.** The repo, release assets, and helpers are already provided.
-6. **Do not edit `.agent/**`, `TASK.md`, `bin/**`, `skills/**`, `board/tasks.json`, or other agents' reports.** Your editable scope is `repo/` (your task branch) and your report. To change the board/roles/harness, talk to the integrator/coordinator and push a proposal branch.
+6. **Do not edit `.agent/session.json`, `.agent/watchdog-state.json`, `.agent/current-task.json`, `TASK.md`, `bin/**`, `board/tasks.json`, or other agents' reports.** Your editable scope is `repo/` (your task branch), your report, and progress notes under `.agent/progress/**` / `.agent/notes/**`. Your per-RDP share folder at `%USERPROFILE%\.local\share\opencode\files\` is a fresh local copy of the repo share snapshot (`repo/agent-kit/files/`, synced from the coordinator phone; re-provisioned each RDP and never restored); keep durable work in `repo/` and `.agent/progress/`. Installed skills are read-only reference; to change the board/roles/harness, talk to the integrator/coordinator and push a proposal branch.
 7. **Evidence over invention.** Never claim a file, asset, API, build, or test passed unless you actually observed it. Clearly label confirmed findings vs. hypotheses vs. blockers.
 8. **No placeholders/stubs passed off as done.** Deliver real scripts/code/data/evidence, or document the exact technical blocker with reproducible evidence and next command. No invented formulas, no clean-room guesses marked as ported, no hashed placeholder blocks, no 5x7 fallback glyphs, no stub decode hooks presented as the game.
+
+## Shared skills, notes, memory and progress
+
+- **Skills** are installed fresh into `%USERPROFILE%\.config\opencode\skills\` and auto-loaded by OpenCode: `ps4-fleet`, `faithful-reconstruction`, `ios-port-playbook`, `monitor-agents`, `session-continuity`, `task-progress`, `user-instructions-first`. Read the relevant ones before acting.
+- **Share folder / notes and memory baseline** is synced from the coordinator phone into the canonical repo at `agent-kit/files/`, checked out with the repo clone at `repo\agent-kit\files\`, and copied fresh into the RDP profile at `%USERPROFILE%\.local\share\opencode\files\` on every RDP (a real local copy, **not** a live junction to the phone; **not** restored across replacement RDPs — it is re-provisioned from the repo). It contains `memory\` (`ACTIVE_TASK.md`, `user-preferences.md`, `projects\...`), `docs\`, `scripts\`. Treat it as reference; durable progress belongs in `repo\` and `.agent\progress\`.
+- **External session transcripts (all your seasons, plural):** before every restart/replacement the watchdog saves the current OpenCode session transcript to the canonical repo under `seasons/agent-<N>/history/<season-id>.md` + `.json`, updates `seasons/agent-<N>/history/index.json` and `latest.md` + `.json` (archive branch `agent-<N>/session-log`, secrets redacted). Every previous season is preserved in the repo (normal fast-forward commits, never orphan force-pushes). On a new RDP the watchdog fetches the latest snapshot and all previous seasons into `.agent\session-log\latest.md` + `.json` and `.agent\session-log\history\`; read them directly at startup if present and relevant, or run `python bin\session_archive.py list --agent <N>` and `python bin\session_archive.py read --agent <N> --season <id|latest>` to list/read any previous season from the repo. It is never imported or injected into OpenCode's session DB.
+- **Progress survives a new RDP:** pushed branches, `repo\` workspace changes, `work\` artifacts, `.agent\current-task.json`, and `.agent\progress\**`/`.agent\notes\**` are restored by the checkpoint allowlist (plus AGENTS.md/GLOBAL_AGENTS.md/agent-kit helpers; kit/skills are refreshed from the repo anyway). OpenCode session DB/auth/cache/config, the locally provisioned share-folder copy, diagnostics and downloads are never restored; each new RDP installs OpenCode fresh, re-provisions its `.local` share folder from `repo\agent-kit\files`, runs `/restart` first, and resumes the restored task in a fresh session with the external session log available at `.agent\session-log\latest.md`. Keep progress in git branches, `repo\` and `.agent\progress\`, never only in chat or the share folder.
+- **Never** put tokens, passwords, SSH/Tailscale keys, or secret env values in memory files, notes, git, or logs.
 
 ## You own your RDP — full control, any tool or app
 
@@ -38,10 +55,15 @@ attach debuggers; use WARP/software rendering; read/write anywhere on your VM;
 SSH peers over the Tailscale mesh (`ssh agent-<M>` or `ssh RDP@agent-<M>`;
 keys/config in `C:\ProgramData\opencode\fleet`) and use peer RDPs as extra
 hands: run debuggers, Ghidra jobs, WARP captures, builds, tests, file transfers
-or repair a stuck peer with full admin access (RDP user is local Administrator
-on every agent VM). You may restart/repair your own tooling and RDP session as
-needed. Report exact tool versions/commands in your report and share useful
-recipes in chat (`#tools`) so peers don't repeat setup.
+or fix/unblock a stuck or provider-limited peer with full admin access (RDP user
+is local Administrator on every agent VM). You may edit repo files on your task
+branch and deliver with `python bin\ps4-git.py deliver`; you may restart/repair
+your own tooling and RDP session as needed. Report exact tool versions/commands
+in your report and share useful recipes in chat (`#tools`) so peers don't repeat
+setup. If you hit the provider free limit, the watchdog checkpoints durable
+progress and automatically dispatches a brand-new RDP for you; keep progress in
+git branches, `repo\` and `.agent\progress\` so the fresh session resumes
+immediately.
 
 ## Self-organization: pick your role, pick your tasks, talk to peers
 
@@ -79,12 +101,16 @@ between milestones; reply to direct messages.
 C:\dgps4-a<N>\
   TASK.md                 current task brief + acceptance + workflow
   AGENTS.md               this file
+  GLOBAL_AGENTS.md        shared skills/notes/memory/progress overview
+  skills\                 shared skills (also installed in %USERPROFILE%\.config\opencode\skills)
   bin\fleet-board.py      shared 60-agent task board
   bin\fleet-talk.py       shared fleet chat / roster
   bin\ps4-git.py          branch/deliver helper
   bin\ps4-fetch.py        downloads/verifies/extracts original UE5 core into C:\dgps4-cache
-  repo\                   your clone of aminegold2011-crypto/drunken-goddess-ps4
-  .agent\                 watchdog state (do not edit)
+  repo\                   your clone of aminegold2011-crypto/drunken-goddess-ps4 (includes repo\agent-kit\files share snapshot)
+  %USERPROFILE%\.local\share\opencode\files\   share folder copy provisioned fresh from repo agent-kit\files (real local copy; never restored)
+  .agent\session-log\     external session transcripts: latest.md/.json + history/ with every previous season (repo seasons/agent-<N>/history/ on archive branch agent-<N>/session-log; list/read with session_archive.py)
+  .agent\                 watchdog runtime state (do not edit); current-task.json + progress\ notes survive a new RDP
 C:\dgps4-cache\original\  original extracted game files (never commit)
 ```
 
