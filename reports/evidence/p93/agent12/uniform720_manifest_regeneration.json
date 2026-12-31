@@ -1,0 +1,56 @@
+{
+  "schema": "dgps4.p93.agent12.uniform720-manifest-regeneration/1",
+  "generated_utc": "2026-12-31T23:57:58Z",
+  "purpose": "Regenerate the uniform720 prepared_movies_manifest from the real bundle-uniform720-v2 loose payloads on a fresh RDP (agent-48's original 4525faa9 file was never committed/uploaded and its work dir was lost at free-limit replacement).",
+  "output": {
+    "repo_path": "reports/evidence/p93/agent12/prepared_movies_manifest.uniform720.json",
+    "bytes": 292017,
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "schema": "dgps4.prepared-movies.v1",
+    "policy": "uniform720",
+    "generated_utc": "2026-12-31T23:57:58Z"
+  },
+  "semantic_invariants": {
+    "inputs": 85,
+    "outputs": 85,
+    "passed": 85,
+    "failed": 0,
+    "escalated": 0,
+    "actions": {
+      "transcode": 85
+    },
+    "output_bytes": 118386369,
+    "resolutions": {
+      "1280x720": 85
+    },
+    "profiles": {
+      "High@L4.0": 85
+    },
+    "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+    "source_manifest_sha256": "5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b",
+    "all_85_outputs_match_bundle_v2_sha256_and_bytes": true
+  },
+  "inputs": {
+    "generator": "reports/evidence/p93/agent12/gen_uniform720_manifest.py (agent-48 generator, sha256 dc8ee9de3dc7c2e888833d5f585b51fd32377cf8444a009d07df5b978ddd3f65)",
+    "prepare_movies": "repo/tools/ps4/prepare_movies.py (origin/main bb4f0b53)",
+    "source_manifest": "repo/analysis/video/extracted_manifest.json (sha256 5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b)",
+    "payload_dir": "bundle-uniform720-v2 loose videos video/movie_00.mp4..movie_84.mp4 (85 files, 118,386,369 B, all SHA256SUMS verified)",
+    "ffmpeg": "ffmpeg 9.1-essentials_build-www.gyan.dev, sha256 ed8f66cb877087a96f5bbb40a2944f0e764f2ad8870d5cb647360d912e62bc07",
+    "ffprobe": "ffprobe 9.1-essentials_build-www.gyan.dev, sha256 df0199f606faa88e9ad192732a7c3987acfb647663534c297772e17730611a08",
+    "python": "3.12.10"
+  },
+  "command": "python work/a48scripts/gen_uniform720_manifest.py --repo C:\\dgps4-a12\\repo --source-manifest C:\\dgps4-a12\\repo\\analysis\\video\\extracted_manifest.json --payload-dir C:\\dgps4-a12\\work\\bundle_v2\\video --ffmpeg C:\\dgps4-a12\\work\\ffmpeg\\ffmpeg-9.1-essentials_build\\bin\\ffmpeg.exe --ffprobe C:\\dgps4-a12\\work\\ffmpeg\\ffmpeg-9.1-essentials_build\\bin\\ffprobe.exe --out C:\\dgps4-a12\\work\\uniform720\\prepared_movies_manifest.uniform720.json --jobs 8 --x264-threads 1",
+  "verification": {
+    "independent_recheck": "work/verify_regen_manifest.py (exit 0, ok=true, bad_count=0)",
+    "all_85_outputs_match_downloaded_bundle_payload_sha256_and_bytes": true,
+    "pack_digest_recomputed_from_manifest_videos": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+    "output_file_size_equals_agent48_pin": true
+  },
+  "pin_note": {
+    "agent48_pin_sha256": "4525faa9e8c4c554a95fde7f6988a6722429f819573157cdd5551886eb6903da",
+    "reproducible_exact_sha256": false,
+    "reason": "gen_uniform720_manifest.py embeds non-deterministic run metadata generated_utc=utc_now() and summary.wall_seconds=round(wall,3) inside the hashed JSON (agent-48 run wall_seconds=unknown, timestamp unknown). Regeneration produces the same 292,017-byte layout and identical semantic content/pack digest a670e088 as agent-48 reported (292,017 B, pack_digest a670e088, 85/85 1280x720, output_bytes 118,386,369) but a different file sha256. The agent-48 file was never committed, pushed, or uploaded and was lost with the agent-48 RDP.",
+    "semantic_equivalence_evidence": "Same byte size (292,017), same pack_digest a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa recomputed independently, same 85/85 outputs matching bundle payload sha256/bytes, same 1280x720/High@L4.0, same output_bytes 118,386,369, same ffmpeg 9.1 build hashes, same source manifest sha256.",
+    "action_for_release": "Stage this regenerated manifest at movies/, assets/ and analysis/video/prepared_movies_manifest.json (3 identical copies) and declare sha256 370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f / 292,017 B in release metadata; verifiers should validate schema/policy/85-of-85/pack_digest a670e088 and payload parity rather than the unrecoverable a48 file hash."
+  }
+}
