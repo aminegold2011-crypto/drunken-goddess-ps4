@@ -88,11 +88,11 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Fleet script validation failed under Windows PowerShell 5.1" }
           python --version
 
-      - name: Install OpenCode CLI
+      - name: Install OpenCode CLI and REA
         shell: pwsh
         run: pwsh -NoProfile -File project/scripts/windows-rdp/setup-opencode.ps1
 
-      - name: Configure OpenCode (remove MCP/duplicate instructions)
+      - name: Configure REA for OpenCode
         shell: pwsh
         run: pwsh -NoProfile -File project/scripts/windows-rdp/configure-rea.ps1
 
@@ -129,9 +129,16 @@ jobs:
       - name: Install agent kit into per-agent workspace
         shell: pwsh
         run: |
+          $agentNum = "$env:DG_AGENT_NUMBER".Trim()
+          $extraArgs = @()
+          if ($agentNum -eq "20") {
+            $extraArgs += "-SkillsOnly"
+            Write-Host "agent-20 minimal provisioning: skills + MCP only (no workspace kit, repo, board, task, progress or restore)"
+          }
           $workDir = $env:DG_WORK_DIR
           Write-Host "Per-agent workspace: $workDir"
-          pwsh -NoProfile -File project/scripts/windows-rdp/install-agent-kit.ps1 -KitDir "$env:GITHUB_WORKSPACE\project\agent-kit" -RdpUser "$env:DG_RDP_USER" -WorkDir "$workDir"
+          & pwsh -NoProfile -File project/scripts/windows-rdp/install-agent-kit.ps1 -KitDir "$env:GITHUB_WORKSPACE\project\agent-kit" -RdpUser "$env:DG_RDP_USER" -WorkDir "$workDir" @extraArgs
+          if ($LASTEXITCODE -ne 0) { throw "install-agent-kit.ps1 failed ($LASTEXITCODE)" }
 
       - name: Baseline and restore agent checkpoint
         shell: pwsh
@@ -141,6 +148,10 @@ jobs:
           DG_RUN_ID: ${{ github.run_id }}
           DG_RUN_NUMBER: ${{ github.run_number }}
         run: |
+          if ("$env:DG_AGENT_NUMBER".Trim() -eq "20") {
+            Write-Host "agent-20 minimal provisioning: skipping checkpoint baseline/restore (no workspace/task/progress/session restore; skills + MCP only)"
+            exit 0
+          }
           $agent = "agent-$env:DG_AGENT_NUMBER"
           $work = $env:DG_WORK_DIR
           New-Item -ItemType Directory -Force -Path "C:\ProgramData\opencode\checkpoint", (Split-Path -Parent $env:DG_OPENCODE_DB), $env:DG_DOWNLOADS_DIR | Out-Null
@@ -168,6 +179,10 @@ jobs:
       - name: Refresh fleet helpers and shared skills after checkpoint restore
         shell: pwsh
         run: |
+          if ("$env:DG_AGENT_NUMBER".Trim() -eq "20") {
+            Write-Host "agent-20 minimal provisioning: skipping fleet helper/workspace refresh (skills + MCP only; skills already installed in RDP profile)"
+            exit 0
+          }
           $work = $env:DG_WORK_DIR
           $kit = Join-Path $env:GITHUB_WORKSPACE "project\agent-kit"
           foreach ($rel in @("bin","skills")) {
@@ -203,13 +218,18 @@ jobs:
         run: |
           $n = [int]$env:DG_AGENT_NUMBER
           $workDir = $env:DG_WORK_DIR
-          powershell.exe -NoProfile -ExecutionPolicy Bypass -File project/scripts/windows-rdp/setup-agent-automation.ps1 `
+          $extraArgs = @()
+          if ($n -eq 20) {
+            $extraArgs += @("-SimpleTask", "test")
+            Write-Host "agent-20 simple watchdog task: prompt='test' (skills + MCP only; no restore)"
+          }
+          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File project/scripts/windows-rdp/setup-agent-automation.ps1 `
             -WatchdogFile "$env:GITHUB_WORKSPACE\project\scripts\windows-rdp\quota-recovery.ps1" `
             -CheckpointFile "$env:GITHUB_WORKSPACE\project\agent-kit\checkpoint.py" `
             -RdpUser "$env:DG_RDP_USER" -RdpPassword "$env:RDP_PASSWORD" `
             -AgentNumber $n -Repo "${{ github.repository }}" `
             -ProjectRepo "aminegold2011-crypto/drunken-goddess-ps4" `
-            -WorkDir $workDir
+            -WorkDir $workDir @extraArgs
           if ($LASTEXITCODE -ne 0) { throw "setup-agent-automation.ps1 failed ($LASTEXITCODE)" }
 
       - name: Enable RDP/SSH and join Tailscale as agent-N

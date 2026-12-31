@@ -11,7 +11,8 @@ param(
   [string]$Token = $env:GITHUB_TOKEN,
   [string]$ProjectRepo = $(if ($env:DG_PROJECT_REPO) { $env:DG_PROJECT_REPO } else { "aminegold2011-crypto/drunken-goddess-ps4" }),
   [string]$ProjectToken = $env:PROJECT_TOKEN,
-  [string]$WorkDir = "C:\dgps4-a1"
+  [string]$WorkDir = "C:\dgps4-a1",
+  [string]$SimpleTask = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -62,14 +63,15 @@ function Copy-TreeMirror {
 
 function Install-RdpProfileAssets {
   param([string]$SourceWorkDir, [string]$ProfileCfgDir, [string]$ProfileShareDir)
-  $skillsSrc = Join-Path $SourceWorkDir "skills"
+  $skillsSrc = Join-Path $programDataDir "skills"
+  if (-not (Test-Path -LiteralPath $skillsSrc)) { $skillsSrc = Join-Path $SourceWorkDir "skills" }
   $skillsDst = Join-Path $ProfileCfgDir "skills"
   if (Test-Path -LiteralPath $skillsSrc) {
     Copy-TreeMirror -Source $skillsSrc -Destination $skillsDst
     try { & icacls.exe $skillsDst /grant "*S-1-5-11:(OI)(CI)RX" /T /Q | Out-Null } catch {}
-    Write-Host "Installed shared skills into $skillsDst"
+    Write-Host "Installed MCP + shared skills into $skillsDst (from $skillsSrc)"
   } else {
-    Write-Host "WARNING: no bundled skills directory at $skillsSrc"
+    Write-Host "WARNING: no skills directory at $skillsSrc"
   }
   New-Item -ItemType Directory -Force -Path $ProfileShareDir | Out-Null
   $filesLink = Join-Path $ProfileShareDir "files"
@@ -173,6 +175,7 @@ $config = [ordered]@{
   opencodeDb = (Join-Path $shareDir "opencode.db")
   downloadsDir = [string]$downloadsDir
   model = "opencode/deepseek-v4.1-flash-free#max"
+  simpleTask = [string]$SimpleTask
 }
 $json = $config | ConvertTo-Json -Depth 5
 [IO.File]::WriteAllText($configPath, $json, (New-Object System.Text.UTF8Encoding -ArgumentList $false))
@@ -207,7 +210,7 @@ function Set-FullOpenCodePermissions {
   if (-not $doc.PSObject.Properties['$schema']) {
     Set-Prop $doc '$schema' 'https://opencode.ai/config.json'
   }
-  foreach ($extraName in @('mcp', 'instructions')) {
+  foreach ($extraName in @('instructions')) {
     if ($doc.PSObject.Properties[$extraName]) { $doc.PSObject.Properties.Remove($extraName) }
   }
   Set-Prop $doc 'model' 'opencode/deepseek-v4.1-flash-free#max'
@@ -272,10 +275,10 @@ $rdpCfg = Join-Path $cfgDir "opencode.json"
 if (-not (Test-Path -LiteralPath $rdpCfg)) {
   Copy-Item -LiteralPath $programDataCfg -Destination $rdpCfg -Force
 }
-foreach ($stale in @((Join-Path $cfgDir "AGENTS.md"), (Join-Path $programDataDir "AGENTS.md"), (Join-Path $programDataDir "skills"))) {
+foreach ($stale in @((Join-Path $cfgDir "AGENTS.md"), (Join-Path $programDataDir "AGENTS.md"))) {
   if (Test-Path -LiteralPath $stale) { Remove-Item -LiteralPath $stale -Recurse -Force -ErrorAction SilentlyContinue }
 }
-# Provision the assistant's shared skills only. Each RDP gets a fresh local
+# Provision the assistant's MCP + shared skills only. Each RDP gets a fresh local
 # share folder under %USERPROFILE%\.local\share\opencode\files (real directory,
 # never copied from the phone/repo and never restored); OpenCode runtime/session/
 # auth/cache state also starts fresh.
@@ -392,10 +395,10 @@ try {
     $src = Join-Path $pd $name
     if (Test-Path -LiteralPath $src) { Copy-Item -Force -LiteralPath $src -Destination (Join-Path $cfgDir $name) }
   }
-  foreach ($stale in @((Join-Path $cfgDir "AGENTS.md"), (Join-Path $pd "AGENTS.md"), (Join-Path $pd "skills"))) {
+  foreach ($stale in @((Join-Path $cfgDir "AGENTS.md"), (Join-Path $pd "AGENTS.md"))) {
     if (Test-Path -LiteralPath $stale) { Remove-Item -LiteralPath $stale -Recurse -Force -ErrorAction SilentlyContinue }
   }
-  $skillsSrc = Join-Path $workDir "skills"
+  $skillsSrc = Join-Path $pd "skills"
   $skillsDst = Join-Path $cfgDir "skills"
   if (Test-Path -LiteralPath $skillsSrc) {
     New-Item -ItemType Directory -Force -Path $skillsDst | Out-Null
@@ -409,7 +412,7 @@ try {
   if (-not (Test-Path -LiteralPath $filesDir)) {
     New-Item -ItemType Directory -Force -Path $filesDir | Out-Null
   }
-  Write-SvcLog "profile config refreshed from fresh ProgramData + bundled skills; fresh per-RDP local share folder $filesDir (never copied from phone/repo and never restored); OpenCode runtime stays fresh"
+  Write-SvcLog "profile config refreshed from fresh ProgramData (MCP) + skills from ProgramData\skills; fresh per-RDP local share folder $filesDir (never copied from phone/repo and never restored); OpenCode runtime stays fresh"
 } catch { Write-SvcLog "config refresh error: $($_.Exception.Message)" }
 
 try {
@@ -591,7 +594,10 @@ for ($i = 0; $i -lt 45; $i++) {
 Write-Host "Agent number: $AgentNumber (agent-$AgentNumber)"
 Write-Host "RDP profile: $userHome"
 Write-Host "Model variant: opencode/deepseek-v4.1-flash-free#max"
-Write-Host "Legacy VPN automation removed; board watchdog installed and started (scheduled task $taskName)."
+if ($SimpleTask) {
+  Write-Host "Watchdog simple-task mode: prompt='$SimpleTask' (skills + MCP only; no checkpoint restore/board/repo task setup)."
+}
+Write-Host "Legacy VPN automation removed; watchdog installed and started (scheduled task $taskName)."
 Write-Host "Service start task: $startTaskName (registered=$registered, service.json=$svcReady)"
 Write-Host "Watchdog script: $watchdogDest"
 Write-Host "Checkpoint helper: $checkpointDest"

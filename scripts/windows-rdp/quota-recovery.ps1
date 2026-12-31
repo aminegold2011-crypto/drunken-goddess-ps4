@@ -40,6 +40,10 @@ param([switch]$FunctionsOnly)
 # - When no work exists yet, waits on standby and polls the board so new tasks are picked up.
 # - When every board task is done, shuts down cleanly. Removes restored limited sessions
 #   on a new RDP and starts a fresh session there.
+# - Optional simple-task mode (runner-config simpleTask, e.g. "test"): provisions a
+#   fresh session with only skills + MCP, sends the simple prompt, and skips repo clone,
+#   session archive fetch, checkpoint save, and board/task logic. Free-limit replacement
+#   and the 2-minute shutdown grace still apply.
 
 $ErrorActionPreference = "Continue"
 $ProgressPreference = "SilentlyContinue"
@@ -754,9 +758,13 @@ function Invoke-FreeLimitReplaceOrWait {
   if ($State.ContainsKey("sessionWaits") -and $State.sessionWaits) { $State.sessionWaits.Remove($SessionId) }
   $State.shutdownRequested = $false
   Save-WatchdogState -State $State
-  Write-Log "Free-limit on session $SessionId; saving session transcript to repo, checkpointing and dispatching a replacement RDP for agent-$($script:AgentNumber) (retryAfterMs=$LimitRetryAfterMs)."
-  [void](Invoke-SessionArchive -Reason "free_limit_replace" -SessionId $SessionId -Retries 2)
-  [void](Invoke-CheckpointSave -Reason "free_limit_replace" -Retries 2)
+  if ($script:SimpleMode) {
+    Write-Log "Free-limit on session $SessionId; simple-task mode (skills + MCP only, no restore/checkpoint) - dispatching a replacement RDP for agent-$($script:AgentNumber) (retryAfterMs=$LimitRetryAfterMs)."
+  } else {
+    Write-Log "Free-limit on session $SessionId; saving session transcript to repo, checkpointing and dispatching a replacement RDP for agent-$($script:AgentNumber) (retryAfterMs=$LimitRetryAfterMs)."
+    [void](Invoke-SessionArchive -Reason "free_limit_replace" -SessionId $SessionId -Retries 2)
+    [void](Invoke-CheckpointSave -Reason "free_limit_replace" -Retries 2)
+  }
   $dispatched = Request-ReplacementRun
   if ($dispatched) {
     $Entry.status = "replacement_requested"
@@ -1320,6 +1328,35 @@ function Initialize-BoardSession {
   return (Start-BoardTaskSession -Svc $Svc -State $State -Task $newTask)
 }
 
+function Initialize-SimpleSession {
+  param($Svc, $State)
+  # Minimal skills+MCP-only test mode: no board/task/repo/checkpoint state,
+  # just a fresh OpenCode session with the configured simple prompt.
+  $mode = "build"
+  $selectedModel = Get-OpenCodeModelSelection
+  $modelLabel = Get-OpenCodeModelLabel -Selection $selectedModel
+  $sid = ""
+  try {
+    $newSession = New-OpenCodeSession -Svc $Svc -AgentMode $mode
+    $sid = [string]$newSession.id
+    Write-Log "Created fresh OpenCode session $sid (agent-$($script:AgentNumber), simpleTask=$($script:SimpleTask), mode=$mode, model=$modelLabel, skills+MCP only)"
+    [void](Write-JsonFile -Path $script:SessionPath -Object @{ sessionId = $sid; createdAt = (Get-Date).ToUniversalTime().ToString("o"); runId = [string]$script:Cfg.runId; model = $modelLabel; agent = $mode; taskId = "simple-test" })
+  } catch {
+    Write-Log "Session create failed: $($_.Exception.Message)"
+    return "retry"
+  }
+  Mark-PreexistingEventsHandled -Svc $Svc -SessionId $sid -State $State
+  try {
+    $null = Send-OpenCodePrompt -Svc $Svc -SessionId $sid -Text $script:SimpleTask
+    Write-Log "Sent simple task prompt to session $sid (prompt=$($script:SimpleTask), skills+MCP only; no restore)"
+  } catch {
+    Write-Log "Sending simple task prompt to session $sid failed: $($_.Exception.Message)"
+    return "retry"
+  }
+  $script:CurrentSessionId = $sid
+  return "started"
+}
+
 function Get-BoardAllDone {
   $r = Invoke-Board -BoardArgs @("watchdog-info", "--agent", [string]$script:AgentNumber)
   $info = Get-JsonObjectFromText -Text $r.Output
@@ -1507,6 +1544,11 @@ $script:JobLimitMinutes = 350
 $script:JobLimitMarginMinutes = 12
 $script:RepoReady = $false
 $script:SessionArchiveFetched = $false
+$script:SimpleTask = ""
+if ($script:Cfg.ContainsKey("simpleTask") -and $script:Cfg["simpleTask"]) {
+  $script:SimpleTask = ([string]$script:Cfg["simpleTask"]).Trim()
+}
+$script:SimpleMode = [bool]$script:SimpleTask
 
 if (-not (Test-Path -LiteralPath $script:AgentDir)) {
   New-Item -ItemType Directory -Force -Path $script:AgentDir | Out-Null
@@ -1523,7 +1565,9 @@ if (Test-Path -LiteralPath $script:ShutdownRequestPath) {
 }
 $state = Load-WatchdogState
 $startupModelLabel = Get-OpenCodeModelLabel -Selection (Get-OpenCodeModelSelection)
-Write-Log "Agent watchdog started (pid=$PID, version=$($script:WatchdogVersion), $($script:AgentName), model=$startupModelLabel, run=$($script:Cfg.runId), workDir=$($script:WorkDir), repo=$($script:Cfg.projectRepo))."
+$modeLabel = "board"
+if ($script:SimpleMode) { $modeLabel = "simpleTask=" + $script:SimpleTask + " (skills+MCP only, no restore)" }
+Write-Log "Agent watchdog started (pid=$PID, version=$($script:WatchdogVersion), $($script:AgentName), model=$startupModelLabel, run=$($script:Cfg.runId), workDir=$($script:WorkDir), repo=$($script:Cfg.projectRepo), mode=$modeLabel)."
 
 function Start-OpenCodeServiceTask {
   try {
@@ -1549,25 +1593,34 @@ while (-not $script:StopWatchdog) {
       continue
     }
     if (((Get-Date) - $script:StartedAt).TotalMinutes -ge ($script:JobLimitMinutes - $script:JobLimitMarginMinutes)) {
-      Write-Log "Approaching job time limit ($($script:JobLimitMinutes)m); saving session archive + checkpoint and dispatching replacement RDP for agent-$($script:AgentNumber) (2-minute shutdown grace)."
-      [void](Invoke-SessionArchive -Reason "job_time_limit" -Retries 2)
-      [void](Invoke-CheckpointSave -Reason "job_time_limit" -Retries 2)
+      if ($script:SimpleMode) {
+        Write-Log "Approaching job time limit ($($script:JobLimitMinutes)m); simple-task mode (skills+MCP only, no archive/checkpoint) - dispatching replacement RDP for agent-$($script:AgentNumber) (2-minute shutdown grace)."
+      } else {
+        Write-Log "Approaching job time limit ($($script:JobLimitMinutes)m); saving session archive + checkpoint and dispatching replacement RDP for agent-$($script:AgentNumber) (2-minute shutdown grace)."
+        [void](Invoke-SessionArchive -Reason "job_time_limit" -Retries 2)
+        [void](Invoke-CheckpointSave -Reason "job_time_limit" -Retries 2)
+      }
       [void](Request-ReplacementRun)
       Request-Shutdown -Reason "job_time_limit" -GraceSeconds $script:ShutdownGraceSeconds
       $script:StopWatchdog = $true
       break
     }
-    if (-not $script:RepoReady) {
-      $script:RepoReady = Initialize-BoardRepo
+    if (-not $script:SimpleMode) {
       if (-not $script:RepoReady) {
-        Start-Sleep -Seconds $script:PollSeconds
-        continue
+        $script:RepoReady = Initialize-BoardRepo
+        if (-not $script:RepoReady) {
+          Start-Sleep -Seconds $script:PollSeconds
+          continue
+        }
       }
-    }
-    if (-not $script:SessionArchiveFetched) {
-      # External session continuity: fetch the archived season from repo
-      # seasons/ into workspace .agent/session-log; never inject into OpenCode DB.
-      $script:SessionArchiveFetched = [bool](Invoke-SessionArchive -Reason "startup_fetch" -Fetch)
+      if (-not $script:SessionArchiveFetched) {
+        # External session continuity: fetch the archived season from repo
+        # seasons/ into workspace .agent/session-log; never inject into OpenCode DB.
+        $script:SessionArchiveFetched = [bool](Invoke-SessionArchive -Reason "startup_fetch" -Fetch)
+      }
+    } else {
+      $script:RepoReady = $true
+      $script:SessionArchiveFetched = $true
     }
     $svc = Get-OpenCodeService
     if (-not $svc) {
@@ -1576,11 +1629,13 @@ while (-not $script:StopWatchdog) {
         $serviceMissingSince = $now
         Write-Log "OpenCode service not found yet; waiting..."
       } elseif (($now - $serviceMissingSince).TotalSeconds -ge 240) {
-        Write-Log "OpenCode service missing for 240s; saving session archive + checkpoint and dispatching a replacement RDP."
+        Write-Log "OpenCode service missing for 240s; dispatching a replacement RDP."
         $State.shutdownRequested = $true
         Save-WatchdogState -State $State
-        [void](Invoke-SessionArchive -Reason "service_missing" -Retries 1)
-        [void](Invoke-CheckpointSave -Reason "service_missing" -Retries 1)
+        if (-not $script:SimpleMode) {
+          [void](Invoke-SessionArchive -Reason "service_missing" -Retries 1)
+          [void](Invoke-CheckpointSave -Reason "service_missing" -Retries 1)
+        }
         [void](Request-ReplacementRun)
         Request-Shutdown -Reason "service_missing"
         $script:StopWatchdog = $true
@@ -1613,27 +1668,40 @@ while (-not $script:StopWatchdog) {
     Approve-PendingPermissions -Svc $svc -Sessions $sessions
 
     if (-not $script:Initialized) {
-      $res = Initialize-BoardSession -Svc $svc -State $state
-      if ($res -eq "wait") {
-        $script:Initialized = $true
-        $script:WaitingForWork = $true
-        $script:LastBoardPoll = Get-Date
-        Write-Log "Watchdog initialized on standby: no board work available yet."
-      } elseif ($res -eq "started") {
-        $script:Initialized = $true
-        $script:WaitingForWork = $false
-        $lastCheckpoint = Get-Date
-        Write-Log "Watchdog initialized with active task."
+      if ($script:SimpleMode) {
+        $res = Initialize-SimpleSession -Svc $svc -State $state
+        if ($res -eq "started") {
+          $script:Initialized = $true
+          $script:WaitingForWork = $false
+          $lastCheckpoint = Get-Date
+          Write-Log "Watchdog initialized with simple task prompt '$($script:SimpleTask)' (skills+MCP only; no restore)."
+        } else {
+          Start-Sleep -Seconds $script:PollSeconds
+          continue
+        }
       } else {
-        Start-Sleep -Seconds $script:PollSeconds
-        continue
+        $res = Initialize-BoardSession -Svc $svc -State $state
+        if ($res -eq "wait") {
+          $script:Initialized = $true
+          $script:WaitingForWork = $true
+          $script:LastBoardPoll = Get-Date
+          Write-Log "Watchdog initialized on standby: no board work available yet."
+        } elseif ($res -eq "started") {
+          $script:Initialized = $true
+          $script:WaitingForWork = $false
+          $lastCheckpoint = Get-Date
+          Write-Log "Watchdog initialized with active task."
+        } else {
+          Start-Sleep -Seconds $script:PollSeconds
+          continue
+        }
       }
     }
 
     # If a free-limit wait window elapsed during this run and the limited session
     # disappeared (failed sessions may not persist), start a fresh session on
     # this same RDP and resume the owned task instead of probing a 404 session.
-    if ($script:Initialized -and -not $script:WaitingForWork) {
+    if ($script:Initialized -and -not $script:WaitingForWork -and -not $script:SimpleMode) {
       $curSid = [string]$script:CurrentSessionId
       if ($curSid -and $State.ContainsKey("sessionWaits") -and $State.sessionWaits -and $State.sessionWaits.ContainsKey($curSid)) {
         $waitEntry = $State.sessionWaits[$curSid]
@@ -1703,11 +1771,13 @@ while (-not $script:StopWatchdog) {
       }
     }
 
-    Invoke-TaskCompletionCheck -Svc $svc -State $state
+    if (-not $script:SimpleMode) {
+      Invoke-TaskCompletionCheck -Svc $svc -State $state
 
-    if (((Get-Date) - $lastCheckpoint).TotalSeconds -ge $script:CheckpointIntervalSeconds) {
-      [void](Invoke-CheckpointSave -Reason "periodic" -Retries 1)
-      $lastCheckpoint = Get-Date
+      if (((Get-Date) - $lastCheckpoint).TotalSeconds -ge $script:CheckpointIntervalSeconds) {
+        [void](Invoke-CheckpointSave -Reason "periodic" -Retries 1)
+        $lastCheckpoint = Get-Date
+      }
     }
 
     foreach ($dictName in @("handledErrors", "handledCompletions")) {
