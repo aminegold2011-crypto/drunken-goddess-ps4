@@ -12,7 +12,8 @@ param(
   [string]$ProjectRepo = $(if ($env:DG_PROJECT_REPO) { $env:DG_PROJECT_REPO } else { "aminegold2011-crypto/drunken-goddess-ps4" }),
   [string]$ProjectToken = $env:PROJECT_TOKEN,
   [string]$WorkDir = "C:\dgps4-a1",
-  [string]$SimpleTask = ""
+  [string]$SimpleTask = "",
+  [switch]$NoSkills
 )
 
 $ErrorActionPreference = "Stop"
@@ -66,7 +67,14 @@ function Install-RdpProfileAssets {
   $skillsSrc = Join-Path $programDataDir "skills"
   if (-not (Test-Path -LiteralPath $skillsSrc)) { $skillsSrc = Join-Path $SourceWorkDir "skills" }
   $skillsDst = Join-Path $ProfileCfgDir "skills"
-  if (Test-Path -LiteralPath $skillsSrc) {
+  if ($NoSkills) {
+    foreach ($skillsDir in @($skillsSrc, $skillsDst)) {
+      if (Test-Path -LiteralPath $skillsDir) {
+        Remove-Item -LiteralPath $skillsDir -Recurse -Force -ErrorAction SilentlyContinue
+      }
+    }
+    Write-Host "NoSkills mode: MCP config only; no skills deployed to $skillsDst"
+  } elseif (Test-Path -LiteralPath $skillsSrc) {
     Copy-TreeMirror -Source $skillsSrc -Destination $skillsDst
     try { & icacls.exe $skillsDst /grant "*S-1-5-11:(OI)(CI)RX" /T /Q | Out-Null } catch {}
     Write-Host "Installed MCP + shared skills into $skillsDst (from $skillsSrc)"
@@ -595,7 +603,11 @@ Write-Host "Agent number: $AgentNumber (agent-$AgentNumber)"
 Write-Host "RDP profile: $userHome"
 Write-Host "Model variant: opencode/deepseek-v4.1-flash-free#max"
 if ($SimpleTask) {
-  Write-Host "Watchdog simple-task mode: prompt='$SimpleTask' (skills + MCP only; no checkpoint restore/board/repo task setup)."
+  if ($NoSkills) {
+    Write-Host "Watchdog simple-task mode: prompt='$SimpleTask' (MCP only, no skills; no checkpoint restore/board/repo task setup)."
+  } else {
+    Write-Host "Watchdog simple-task mode: prompt='$SimpleTask' (skills + MCP only; no checkpoint restore/board/repo task setup)."
+  }
 }
 Write-Host "Legacy VPN automation removed; watchdog installed and started (scheduled task $taskName)."
 Write-Host "Service start task: $startTaskName (registered=$registered, service.json=$svcReady)"

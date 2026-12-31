@@ -4,7 +4,8 @@ param(
   [string]$Ref = "main",
   [string]$RdpUser = "RDP",
   [string]$WorkDir = "C:\dgps4-a1",
-  [switch]$SkillsOnly
+  [switch]$SkillsOnly,
+  [switch]$NoSkills
 )
 
 $ErrorActionPreference = "Stop"
@@ -245,12 +246,28 @@ foreach ($stale in @((Join-Path $programDataDir "AGENTS.md"))) {
 
 # Single source of skills: keep REA's reverse-engineer-anything skill created by
 # configure-rea.ps1 in ProgramData\skills and merge the shared kit skills there.
+# With -NoSkills (MCP-only mode) remove all skills instead and deploy none.
 $programDataSkills = Join-Path $programDataDir "skills"
-New-Item -ItemType Directory -Force -Path $programDataSkills | Out-Null
-$sourceSkills = Join-Path $sourceKit "skills"
-if (Test-Path -LiteralPath $sourceSkills) {
-  & robocopy.exe $sourceSkills $programDataSkills /E /NFL /NDL /NJH /NJS /NP | Out-Null
-  if ($LASTEXITCODE -ge 8) { throw "robocopy shared skills failed (exit $LASTEXITCODE): $sourceSkills -> $programDataSkills" }
+if ($NoSkills) {
+  if (Test-Path -LiteralPath $programDataSkills) {
+    Remove-Item -LiteralPath $programDataSkills -Recurse -Force -ErrorAction SilentlyContinue
+  }
+  foreach ($runnerSkills in @(
+    (Join-Path $env:USERPROFILE ".config\opencode\skills"),
+    (Join-Path $env:USERPROFILE ".agents\skills")
+  )) {
+    if (Test-Path -LiteralPath $runnerSkills) {
+      Remove-Item -LiteralPath $runnerSkills -Recurse -Force -ErrorAction SilentlyContinue
+    }
+  }
+  Write-Host "NoSkills mode: removed all skills from ProgramData and runner profiles"
+} else {
+  New-Item -ItemType Directory -Force -Path $programDataSkills | Out-Null
+  $sourceSkills = Join-Path $sourceKit "skills"
+  if (Test-Path -LiteralPath $sourceSkills) {
+    & robocopy.exe $sourceSkills $programDataSkills /E /NFL /NDL /NJH /NJS /NP | Out-Null
+    if ($LASTEXITCODE -ge 8) { throw "robocopy shared skills failed (exit $LASTEXITCODE): $sourceSkills -> $programDataSkills" }
+  }
 }
 
 # Never restore OpenCode session/auth/cache/runtime data; each RDP starts with a
@@ -275,7 +292,15 @@ $staleAgents = Join-Path $rdpCfgDir "AGENTS.md"
 if (Test-Path -LiteralPath $staleAgents) { Remove-Item -LiteralPath $staleAgents -Recurse -Force -ErrorAction SilentlyContinue }
 Update-OpenCodeConfig -ConfigPath $rdpCfgPath
 Update-OpenCodeCliConfig -ConfigPath (Join-Path $rdpCfgDir "cli.json")
-Install-ProfileSkills -SourceSkills $programDataSkills -ProfileCfgDir $rdpCfgDir
+$rdpSkillsDir = Join-Path $rdpCfgDir "skills"
+if ($NoSkills) {
+  if (Test-Path -LiteralPath $rdpSkillsDir) {
+    Remove-Item -LiteralPath $rdpSkillsDir -Recurse -Force -ErrorAction SilentlyContinue
+  }
+  Write-Host "NoSkills mode: RDP profile has no skills directory ($rdpSkillsDir)"
+} else {
+  Install-ProfileSkills -SourceSkills $programDataSkills -ProfileCfgDir $rdpCfgDir
+}
 Remove-ProfileFilesLink -ProfileDir $rdpHome
 
 $loginScript = @'
@@ -308,13 +333,17 @@ Set-Content -LiteralPath (Join-Path $startupDir "rdp-agent-kit.vbs") -Value $sta
 & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $loginScriptPath
 
 if ($SkillsOnly) {
-  Write-Host "Agent kit result: skills + MCP only, no workspace/repo/board/task/checkpoint restore content in $kitDest"
+  Write-Host "Agent kit result: minimal mode, no workspace/repo/board/task/checkpoint restore content in $kitDest"
 } else {
   Write-Host "Agent kit installed: $kitDest"
   Write-Host "Instructions: workdir AGENTS.md + GLOBAL_AGENTS.md"
 }
 Write-Host "MCP: REA config preserved from ProgramData opencode.json (mcp.servers.rea)"
-Write-Host "Skills: REA + shared skills installed into ProgramData and RDP profile .config\opencode\skills; fresh per-RDP local share folder at %USERPROFILE%\.local\share\opencode\files (never copied from phone/repo and never restored)."
+if ($NoSkills) {
+  Write-Host "Skills: disabled (-NoSkills); no skills directory deployed to ProgramData or RDP profile; fresh per-RDP local share folder at %USERPROFILE%\.local\share\opencode\files (never copied from phone/repo and never restored)."
+} else {
+  Write-Host "Skills: REA + shared skills installed into ProgramData and RDP profile .config\opencode\skills; fresh per-RDP local share folder at %USERPROFILE%\.local\share\opencode\files (never copied from phone/repo and never restored)."
+}
 Write-Host "Auto-accept permissions: session.permissions=autoaccept (cli.json)"
 Write-Host "OpenCode runtime left fresh (no restored session DB, auth, cache, watchdog/limit state)."
 Write-Host "RDP profile configs: $rdpCfgDir (user=$RdpUser, profile=$rdpHome) - fresh config (MCP) + skills."

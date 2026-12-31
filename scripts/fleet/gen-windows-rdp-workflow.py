@@ -110,7 +110,14 @@ jobs:
 
       - name: Configure REA for OpenCode
         shell: pwsh
-        run: pwsh -NoProfile -File project/scripts/windows-rdp/configure-rea.ps1
+        run: |
+          $extraArgs = @()
+          if ("$env:DG_AGENT_NUMBER".Trim() -eq "20") {{
+            $extraArgs += "-NoSkills"
+            Write-Host "agent-20 MCP-only provisioning: REA MCP config only (no skills)"
+          }}
+          & pwsh -NoProfile -File project/scripts/windows-rdp/configure-rea.ps1 @extraArgs
+          if ($LASTEXITCODE -ne 0) {{ throw "configure-rea.ps1 failed ($LASTEXITCODE)" }}
 
       - name: Create RDP user and resolve profile paths
         shell: pwsh
@@ -148,8 +155,8 @@ jobs:
           $agentNum = "$env:DG_AGENT_NUMBER".Trim()
           $extraArgs = @()
           if ($agentNum -eq "20") {{
-            $extraArgs += "-SkillsOnly"
-            Write-Host "agent-20 minimal provisioning: skills + MCP only (no workspace kit, repo, board, task, progress or restore)"
+            $extraArgs += @("-SkillsOnly", "-NoSkills")
+            Write-Host "agent-20 minimal provisioning: MCP only (no skills; no workspace kit, repo, board, task, progress or restore)"
           }}
           $workDir = $env:DG_WORK_DIR
           Write-Host "Per-agent workspace: $workDir"
@@ -165,7 +172,7 @@ jobs:
           DG_RUN_NUMBER: ${{{{ github.run_number }}}}
         run: |
           if ("$env:DG_AGENT_NUMBER".Trim() -eq "20") {{
-            Write-Host "agent-20 minimal provisioning: skipping checkpoint baseline/restore (no workspace/task/progress/session restore; skills + MCP only)"
+            Write-Host "agent-20 minimal provisioning: skipping checkpoint baseline/restore (no workspace/task/progress/session restore; MCP only, no skills)"
             exit 0
           }}
           $agent = "agent-$env:DG_AGENT_NUMBER"
@@ -196,7 +203,7 @@ jobs:
         shell: pwsh
         run: |
           if ("$env:DG_AGENT_NUMBER".Trim() -eq "20") {{
-            Write-Host "agent-20 minimal provisioning: skipping fleet helper/workspace refresh (skills + MCP only; skills already installed in RDP profile)"
+            Write-Host "agent-20 minimal provisioning: skipping fleet helper/workspace refresh (MCP only, no skills; no workspace restore)"
             exit 0
           }}
           $work = $env:DG_WORK_DIR
@@ -236,8 +243,8 @@ jobs:
           $workDir = $env:DG_WORK_DIR
           $extraArgs = @()
           if ($n -eq 20) {{
-            $extraArgs += @("-SimpleTask", "test")
-            Write-Host "agent-20 simple watchdog task: prompt='test' (skills + MCP only; no restore)"
+            $extraArgs += @("-SimpleTask", "test", "-NoSkills")
+            Write-Host "agent-20 simple watchdog task: prompt='test' (MCP only, no skills; no restore)"
           }}
           & powershell.exe -NoProfile -ExecutionPolicy Bypass -File project/scripts/windows-rdp/setup-agent-automation.ps1 `
             -WatchdogFile "$env:GITHUB_WORKSPACE\project\scripts\windows-rdp\quota-recovery.ps1" `
