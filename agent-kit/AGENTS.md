@@ -45,10 +45,15 @@ attach debuggers; use WARP/software rendering; read/write anywhere on your VM;
 SSH peers over the Tailscale mesh (`ssh agent-<M>` or `ssh RDP@agent-<M>`;
 keys/config in `C:\ProgramData\opencode\fleet`) and use peer RDPs as extra
 hands: run debuggers, Ghidra jobs, WARP captures, builds, tests, file transfers
-or repair a stuck peer with full admin access (RDP user is local Administrator
-on every agent VM). You may restart/repair your own tooling and RDP session as
-needed. Report exact tool versions/commands in your report and share useful
-recipes in chat (`#tools`) so peers don't repeat setup.
+or fix/unblock a stuck or provider-limited peer with full admin access (RDP user
+is local Administrator on every agent VM). You may edit repo files on your task
+branch and deliver with `python bin\ps4-git.py deliver`; you may restart/repair
+your own tooling and RDP session as needed. Report exact tool versions/commands
+in your report and share useful recipes in chat (`#tools`) so peers don't repeat
+setup. If you hit the provider free limit, the watchdog checkpoints durable
+progress and automatically dispatches a brand-new RDP for you; keep progress in
+git branches, `files\memory\` and `.agent\progress\` so the fresh session resumes
+immediately.
 
 ## Self-organization: pick your role, pick your tasks, talk to peers
 

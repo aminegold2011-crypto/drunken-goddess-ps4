@@ -16,9 +16,14 @@ No clean-room guesses, placeholders, stubs, fake fallbacks or invented formulas.
 You are local admin on your Windows RDP VM and may install/use **any tool or
 app** you want (Ghidra, IDA, Binary Ninja, r2, x64dbg, WinDbg, dnSpy, .NET,
 LLVM, Python/pip, Node/npm, Cargo, Java, ffmpeg, openh264, fpPS4, winget/choco/
-scoop, direct downloads, etc.) without asking permission. Only limits: never use
-the iOS port; never commit original game binaries/raw media/secrets; never push
-to main/force-push; no new repos/PRs/external accounts.
+scoop, direct downloads, etc.) without asking permission. You may edit repo
+files on your task branch and deliver with `python bin\ps4-git.py deliver`.
+Only limits: never use the iOS port; never commit original game binaries/raw
+media/secrets; never push to main/force-push; no new repos/PRs/external accounts.
+If you hit the provider free limit, the watchdog checkpoints durable progress
+and automatically dispatches a brand-new RDP for this agent (fresh OpenCode,
+`/restart` first, restored task); keep progress in git branches, `files\memory\`
+and `.agent\progress\`.
 
 ## Self-organize: roles, tasks, and talking to peers
 
@@ -39,12 +44,12 @@ to main/force-push; no new repos/PRs/external accounts.
 - **Live peers / control other RDPs:** Tailscale SSH `ssh agent-<M> "<command>"` or
   `ssh RDP@agent-<M>` (config/key under `C:\ProgramData\opencode\fleet`). Every
   RDP user is local Administrator; use peer VMs as extra hands for Ghidra/WARP
-  runs, builds, tests, file copies, or unblocking a stuck peer. Keep durable
-  results in git, but use live SSH when faster.
+  runs, builds, tests, file copies, or fixing/unblocking a stuck or limited peer.
+  Keep durable results in git, but use live SSH when faster.
 - **No idle standby:** when no open task is ready, `fleet-board.py next` auto-joins
-  you as HELPER on an active task (1 helper per DG task; tam01-tam06 up to 10 helpers; explicit `request-help`
-  first). Owners must request help on big/slow tasks and split concrete subtasks
-  in the task thread; helpers deliver `helper-progress` / `helper-done`.
+  you as HELPER on an active task (all 60 agents on the remaining DG slices; explicit
+  `request-help` first). Owners must request help on big/slow tasks and split concrete
+  subtasks in the task thread; helpers deliver `helper-progress` / `helper-done`.
 
 ## Board and lifecycle
 

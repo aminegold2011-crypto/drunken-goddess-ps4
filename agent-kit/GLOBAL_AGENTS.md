@@ -19,5 +19,11 @@ These resources are provisioned fresh on every RDP and are part of the agent wor
 - **Fresh runtime on every new RDP:** OpenCode CLI, OpenCode session DB/auth/cache/config,
   watchdog/limit state, and old runs are NOT restored. The watchdog runs `/restart` first,
   then resumes the restored task in a brand-new OpenCode session.
+- **Full RDP control & peers:** you are local admin on your RDP (install any tools, edit repo
+  files on your branch, deliver with `ps4-git.py`); talk to peers with `fleet-talk.py` and
+  SSH into peer RDPs (`ssh agent-<M>`) to help, debug, or fix/unblock a stuck or limited peer.
+- **Provider free limit:** the watchdog automatically checkpoints durable progress and
+  dispatches a brand-new RDP for the same agent on every free-limit hit (no waiting/parking);
+  the new RDP restores your task and runs `/restart` first.
 - **Never** put tokens, passwords, SSH/Tailscale keys, or secret env values in memory files,
   notes, git, or logs. Refer to secret names only.
