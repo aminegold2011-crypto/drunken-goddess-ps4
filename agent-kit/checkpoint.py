@@ -14,9 +14,11 @@ OpenCode runtime state (session DB, config, auth/cache), the local share-folder
 copy (re-provisioned fresh from repo agent-kit/files on every RDP),
 diagnostics, downloads and other non-allowlisted paths are never restored:
 every RDP starts with a completely fresh OpenCode and fresh kit. Session
-transcripts (seasons) are archived externally to the repo at
-seasons/agent-<N>/latest.md on branch agent-<N>/session-log and
-fetched into .agent/session-log/latest.md (never injected into OpenCode).
+transcripts (seasons) are archived externally to the repo under
+seasons/agent-<N>/history/<season-id>.md + .json (plus latest.md/.json and
+history/index.json) on branch agent-<N>/session-log, preserving previous
+seasons, and fetched into .agent/session-log/latest.md + history/ (never
+injected into OpenCode; list/read with session_archive.py list|read).
 """
 import hashlib
 import json

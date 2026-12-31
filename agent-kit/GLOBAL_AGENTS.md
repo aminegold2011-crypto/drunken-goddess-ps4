@@ -18,12 +18,16 @@ These resources are provisioned fresh on every RDP and are part of the agent wor
   - `scripts\` - reusable helper scripts
   Keep durable work in `repo\` and `.agent\progress\`; phone paths like
   `/var/jb/var/mobile/.local/...` mentioned in phone-oriented skills do not exist here.
-- **External session transcript (season):** before every restart/replacement the watchdog saves the
-  current OpenCode session to the canonical repo under `seasons/agent-<N>/latest.md` + `.json`
-  (archive branch `agent-<N>/session-log`, secrets redacted). On a new RDP the
-  watchdog fetches it to `.agent\session-log\latest.md`; read that file directly if present
-  and relevant. It is never imported/injected into OpenCode's session DB.
-- **Model choice & task assignment:** pick whatever OpenCode model you want per task
+- **External session transcripts (all previous seasons, plural):** before every restart/replacement the watchdog saves the
+  current OpenCode session to the canonical repo under `seasons/agent-<N>/history/<season-id>.md` + `.json`
+  and updates `history/index.json` + `latest.md` + `.json` (archive branch `agent-<N>/session-log`, secrets redacted).
+  Previous seasons are preserved in the repo (normal fast-forward commits, never orphan force-pushes). On a new RDP the
+  watchdog fetches latest + all previous seasons to `.agent\session-log\latest.md` + `.json` and `.agent\session-log\history\`;
+  read them directly, or run `python bin\session_archive.py list --agent <N>` and
+  `python bin\session_archive.py read --agent <N> --season <id|latest>`. It is never imported/injected into OpenCode's session DB.
+- **Complete the recompile + model choice & task assignment:** COMPLETE the Drunken Goddess Reflux PS4 recompile/final build
+  now — finish every remaining DG board task/helper (single-file PKG, final release gate, PS4 crash fix) and do not stop
+  until the final verified package is delivered; Taming stays paused. Pick whatever OpenCode model you want per task
   (`.agent\model.json` for the next watchdog session, or `/models` in the TUI). All 60
   agents work Drunken Goddess Reflux; pick tasks from the board, split long/time-limited
   tasks, and assign concrete subtasks to peer RDP agents.

@@ -11,6 +11,11 @@ the shipping Windows UE 5.8 build to PS4, with the **original assets** and
 `docs/ps4/FLEET_OPERATING_MODEL.md`, `docs/ps4/fleet_roles.md` and `AGENTS.md`.
 No clean-room guesses, placeholders, stubs, fake fallbacks or invented formulas.
 
+**COMPLETE THE RECOMPILE NOW:** finish every remaining Drunken Goddess Reflux PS4
+recompile/final-build board task/helper (single-file PKG, final release gate, the
+user's PS4 crash fix) and do not stop until the final verified package is delivered.
+Taming stays paused until DG is complete.
+
 ## You have full control of your RDP
 
 You are local admin on your Windows RDP VM and may install/use **any tool or
@@ -23,8 +28,11 @@ media/secrets; never push to main/force-push; no new repos/PRs/external accounts
 If you hit the provider free limit, the watchdog saves the session transcript to
 the repo, checkpoints durable progress and automatically dispatches a brand-new
 RDP for this agent (fresh OpenCode, `/restart` first, restored task, external
-session season at `.agent\session-log\latest.md`, saved externally in repo `seasons\agent-<N>\latest.md`
-on archive branch `agent-<N>/session-log`); keep progress in git branches,
+session seasons at `.agent\session-log\latest.md` + `.agent\session-log\history\`, saved
+externally under `seasons\agent-<N>\history\<season-id>.md` + `.json` with `history\index.json` and `latest.md`
+on archive branch `agent-<N>/session-log`; every previous season is preserved in the
+repo). List/read previous seasons with `python bin\session_archive.py list --agent <N>`
+and `python bin\session_archive.py read --agent <N> --season <id|latest>`; keep progress in git branches,
 `repo\agent-kit\files\memory\` / `%USERPROFILE%\.local\share\opencode\files\memory\` (repo share snapshot copied fresh into each RDP; local changes not restored) and `.agent\progress\`.
 You may pick any OpenCode model per task (`.agent\model.json` or `/models`), pick
 tasks from the board, split long or time-limited tasks, and assign concrete
