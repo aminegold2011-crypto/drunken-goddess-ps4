@@ -1,0 +1,281 @@
+param(
+  [string]$KitDir = "",
+  [string]$Repo = "aminegold2011-crypto/drunken-goddess-ps4",
+  [string]$Ref = "main",
+  [string]$RdpUser = "RDP",
+  [string]$WorkDir = "C:\dgps4-a1"
+)
+
+$ErrorActionPreference = "Stop"
+$ProgressPreference = "SilentlyContinue"
+try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch {}
+
+$kitDest = $WorkDir
+$programDataDir = "C:\ProgramData\opencode"
+$toolsDir = "C:\runner-tools"
+$loginScriptPath = Join-Path $toolsDir "rdp-agent-login.ps1"
+
+function Resolve-RdpProfileDir {
+  param([string]$UserName)
+  try {
+    $u = Get-LocalUser -Name $UserName -ErrorAction Stop
+    $sid = $u.SID.Value
+    $p = Get-CimInstance Win32_UserProfile -ErrorAction SilentlyContinue | Where-Object { $_.SID -eq $sid -and $_.LocalPath } | Select-Object -First 1
+    if ($p -and $p.LocalPath -and (Test-Path -LiteralPath ([string]$p.LocalPath))) { return [string]$p.LocalPath }
+  } catch {}
+  $fallback = Join-Path "C:\Users" $UserName
+  if (Test-Path -LiteralPath $fallback) { return $fallback }
+  throw "RDP profile directory not found for user '$UserName'; warm-up logon did not create the profile."
+}
+
+function Copy-TreeMirror {
+  param([string]$Source, [string]$Destination)
+  New-Item -ItemType Directory -Force -Path $Destination | Out-Null
+  & robocopy.exe $Source $Destination /MIR /NFL /NDL /NJH /NJS /NP | Out-Null
+  if ($LASTEXITCODE -ge 8) { throw "robocopy failed (exit $LASTEXITCODE): $Source -> $Destination" }
+}
+
+function Install-ProfileSkills {
+  param([string]$SourceSkills, [string]$ProfileCfgDir)
+  if (-not (Test-Path -LiteralPath $SourceSkills)) { return }
+  $dest = Join-Path $ProfileCfgDir "skills"
+  Copy-TreeMirror -Source $SourceSkills -Destination $dest
+  try { & icacls.exe $dest /grant "*S-1-5-11:(OI)(CI)RX" /T /Q | Out-Null } catch {}
+  Write-Host "Installed OpenCode skills: $dest"
+}
+
+function Remove-ProfileFilesLink {
+  param([string]$ProfileDir)
+  $shareDir = Join-Path $ProfileDir ".local\share\opencode"
+  if (-not (Test-Path -LiteralPath $shareDir)) { return }
+  $link = Join-Path $shareDir "files"
+  $existing = Get-Item -LiteralPath $link -Force -ErrorAction SilentlyContinue
+  if (-not $existing) { return }
+  if (($existing.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) {
+    cmd.exe /c rmdir "$link" | Out-Null
+    Write-Host "Removed legacy OpenCode profile files junction: $link (share folder is read externally from repo\agent-kit\files)"
+  } else {
+    Write-Host "OpenCode profile files path is a real directory; leaving it untouched: $link"
+  }
+}
+
+function Resolve-KitDir {
+  param([string]$Requested, [string]$Repository, [string]$Branch)
+  if ($Requested -and (Test-Path (Join-Path $Requested "AGENTS.md"))) {
+    return (Resolve-Path -LiteralPath $Requested).Path
+  }
+  if ($env:GITHUB_WORKSPACE) {
+    foreach ($candidate in @((Join-Path (Join-Path $env:GITHUB_WORKSPACE "project") "agent-kit"), (Join-Path $env:GITHUB_WORKSPACE "agent-kit"))) {
+      if (Test-Path (Join-Path $candidate "AGENTS.md")) { return $candidate }
+    }
+  }
+  Write-Host "Downloading agent kit from $Repository@$Branch ..."
+  $zipPath = Join-Path $env:TEMP ("agent-kit-repo-" + [guid]::NewGuid().ToString("N") + ".zip")
+  $extractDir = Join-Path $env:TEMP ("agent-kit-repo-" + [guid]::NewGuid().ToString("N"))
+  Invoke-WebRequest -Uri "https://codeload.github.com/$Repository/zip/refs/heads/$Branch" -OutFile $zipPath -UseBasicParsing -TimeoutSec 120
+  New-Item -ItemType Directory -Force -Path $extractDir | Out-Null
+  Add-Type -AssemblyName System.IO.Compression.FileSystem
+  [System.IO.Compression.ZipFile]::ExtractToDirectory($zipPath, $extractDir)
+  $kit = Get-ChildItem -Path $extractDir -Directory |
+    ForEach-Object { Join-Path $_.FullName "agent-kit" } |
+    Where-Object { Test-Path (Join-Path $_ "AGENTS.md") } |
+    Select-Object -First 1
+  if (-not $kit) { throw "agent-kit folder not found in downloaded repository archive." }
+  return $kit
+}
+
+function Set-Prop {
+  param($Object, [string]$Name, $Value)
+  if ($Object.PSObject.Properties[$Name]) {
+    $Object.$Name = $Value
+  } else {
+    Add-Member -InputObject $Object -NotePropertyName $Name -NotePropertyValue $Value
+  }
+}
+
+function Update-OpenCodeConfig {
+  param([string]$ConfigPath, [string]$InstructionFile = "")
+  $dir = Split-Path -Parent $ConfigPath
+  New-Item -ItemType Directory -Force -Path $dir | Out-Null
+  $doc = $null
+  if (Test-Path $ConfigPath) {
+    try { $doc = Get-Content -Raw -LiteralPath $ConfigPath | ConvertFrom-Json } catch { $doc = $null }
+  }
+  if (-not $doc) { $doc = New-Object psobject }
+  if (-not $doc.PSObject.Properties['$schema']) {
+    Set-Prop $doc '$schema' 'https://opencode.ai/config.json'
+  }
+  # Minimal runtime config: no MCP servers and no extra instruction paths.
+  # Workdir AGENTS.md is the instruction entrypoint; shared skills are installed
+  # separately under the RDP profile .config\opencode\skills.
+  foreach ($extraName in @('mcp', 'instructions')) {
+    if ($doc.PSObject.Properties[$extraName]) { $doc.PSObject.Properties.Remove($extraName) }
+  }
+  Set-Prop $doc 'model' 'opencode/deepseek-v4.1-flash-free#max'
+  Set-Prop $doc 'default_agent' 'build'
+  $permissionRules = @(
+    [pscustomobject]@{ action = "*"; resource = "*"; effect = "allow" },
+    [pscustomobject]@{ action = "read"; resource = "*"; effect = "allow" },
+    [pscustomobject]@{ action = "edit"; resource = "*"; effect = "allow" },
+    [pscustomobject]@{ action = "shell"; resource = "*"; effect = "allow" },
+    [pscustomobject]@{ action = "external_directory"; resource = "*"; effect = "allow" },
+    [pscustomobject]@{ action = "webfetch"; resource = "*"; effect = "allow" },
+    [pscustomobject]@{ action = "websearch"; resource = "*"; effect = "allow" },
+    [pscustomobject]@{ action = "skill"; resource = "*"; effect = "allow" },
+    [pscustomobject]@{ action = "subagent"; resource = "*"; effect = "allow" },
+    [pscustomobject]@{ action = "question"; resource = "*"; effect = "allow" }
+  )
+  Set-Prop $doc 'permissions' $permissionRules
+  $agents = $null
+  if ($doc.PSObject.Properties['agents'] -and $doc.agents) {
+    $agents = $doc.agents
+  } else {
+    $agents = New-Object psobject
+    Set-Prop $doc 'agents' $agents
+  }
+  foreach ($agentName in @('build', 'plan')) {
+    $agentObj = $null
+    if ($agents.PSObject.Properties[$agentName] -and $agents.$agentName) {
+      $agentObj = $agents.$agentName
+    } else {
+      $agentObj = New-Object psobject
+      Set-Prop $agents $agentName $agentObj
+    }
+    Set-Prop $agentObj 'model' 'opencode/deepseek-v4.1-flash-free#max'
+  }
+  $json = $doc | ConvertTo-Json -Depth 100
+  [IO.File]::WriteAllText($ConfigPath, $json, (New-Object System.Text.UTF8Encoding -ArgumentList $false))
+}
+
+function Update-OpenCodeCliConfig {
+  param([string]$ConfigPath)
+  $dir = Split-Path -Parent $ConfigPath
+  New-Item -ItemType Directory -Force -Path $dir | Out-Null
+  $doc = $null
+  if (Test-Path $ConfigPath) {
+    try { $doc = Get-Content -Raw -LiteralPath $ConfigPath | ConvertFrom-Json } catch { $doc = $null }
+  }
+  if (-not $doc) { $doc = New-Object psobject }
+  if (-not $doc.PSObject.Properties['$schema']) {
+    Set-Prop $doc '$schema' 'https://opencode.ai/v2/cli.json'
+  }
+  $session = $null
+  if ($doc.PSObject.Properties['session'] -and $doc.session) {
+    $session = $doc.session
+  } else {
+    $session = New-Object psobject
+    Set-Prop $doc 'session' $session
+  }
+  Set-Prop $session 'permissions' 'autoaccept'
+  $json = $doc | ConvertTo-Json -Depth 50
+  [IO.File]::WriteAllText($ConfigPath, $json, (New-Object System.Text.UTF8Encoding -ArgumentList $false))
+}
+
+$sourceKit = Resolve-KitDir -Requested $KitDir -Repository $Repo -Branch $Ref
+Write-Host "Installing agent kit from $sourceKit ..."
+
+if (-not (Test-Path -LiteralPath $kitDest)) {
+  Copy-Item -LiteralPath $sourceKit -Destination $kitDest -Recurse -Force
+} else {
+  # robocopy mirror avoids failing when the kit directory is in use (e.g. OpenCode cwd).
+  Copy-TreeMirror -Source $sourceKit -Destination $kitDest
+}
+# The kit carries the shared skills plus the notes/docs/memory share folder.
+# Skills are copied read-only into the RDP profile below. The share folder stays
+# in the canonical repo checkout (repo\agent-kit\files) and is read externally;
+# do not keep a workspace mirror or inject it into the OpenCode profile.
+$workspaceFiles = Join-Path $kitDest "files"
+if (Test-Path -LiteralPath $workspaceFiles) {
+  Remove-Item -LiteralPath $workspaceFiles -Recurse -Force -ErrorAction SilentlyContinue
+}
+Write-Host "Workspace directory: $kitDest"
+
+# Keep the historical C:\agent-kit path working for docs/tasks that mention it,
+# while OpenCode sessions run in the per-agent WorkDir (unique project ID).
+$kitAlias = "C:\agent-kit"
+if ($kitDest -ne $kitAlias) {
+  try {
+    $existingAlias = Get-Item -LiteralPath $kitAlias -Force -ErrorAction SilentlyContinue
+    if ($existingAlias -and (($existingAlias.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0)) {
+      cmd.exe /c rmdir "$kitAlias" | Out-Null
+    }
+  } catch {}
+  if (-not (Test-Path -LiteralPath $kitAlias)) {
+    New-Item -ItemType Junction -Path $kitAlias -Target $kitDest -ErrorAction Stop | Out-Null
+    Write-Host "Workspace alias: $kitAlias -> $kitDest"
+  } else {
+    Write-Host "WARNING: $kitAlias already exists and is not a junction; leaving it unchanged"
+  }
+}
+
+# The canonical repo is cloned separately into $kitDest\repo by ps4-git.py; the kit
+# only carries agent rules, helpers, skill and project context.
+New-Item -ItemType Directory -Force -Path (Join-Path $kitDest "reports") | Out-Null
+try { & icacls.exe $kitDest /grant "*S-1-5-11:(OI)(CI)M" /T /Q | Out-Null } catch {}
+
+New-Item -ItemType Directory -Force -Path $programDataDir, $toolsDir | Out-Null
+
+foreach ($stale in @((Join-Path $programDataDir "skills"), (Join-Path $programDataDir "AGENTS.md"))) {
+  if (Test-Path -LiteralPath $stale) { Remove-Item -LiteralPath $stale -Recurse -Force -ErrorAction SilentlyContinue }
+}
+
+# Never restore OpenCode session/auth/cache/runtime data; each RDP starts with a
+# fresh OpenCode install. Only the minimal fresh config plus the deliberate
+# skills are deployed into the RDP profile; share folder/memory is read
+# externally from repo\agent-kit\files and never linked into the profile.
+
+Update-OpenCodeConfig -ConfigPath (Join-Path $programDataDir "opencode.json")
+Update-OpenCodeConfig -ConfigPath (Join-Path $env:USERPROFILE ".config\opencode\opencode.json")
+Update-OpenCodeCliConfig -ConfigPath (Join-Path $programDataDir "cli.json")
+Update-OpenCodeCliConfig -ConfigPath (Join-Path $env:USERPROFILE ".config\opencode\cli.json")
+
+$rdpHome = Resolve-RdpProfileDir -UserName $RdpUser
+$rdpCfgDir = Join-Path $rdpHome ".config\opencode"
+New-Item -ItemType Directory -Force -Path $rdpCfgDir | Out-Null
+$rdpCfgPath = Join-Path $rdpCfgDir "opencode.json"
+if (-not (Test-Path -LiteralPath $rdpCfgPath)) {
+  # Seed from the minimal ProgramData config.
+  Copy-Item -LiteralPath (Join-Path $programDataDir "opencode.json") -Destination $rdpCfgPath -Force
+}
+$staleAgents = Join-Path $rdpCfgDir "AGENTS.md"
+if (Test-Path -LiteralPath $staleAgents) { Remove-Item -LiteralPath $staleAgents -Recurse -Force -ErrorAction SilentlyContinue }
+Update-OpenCodeConfig -ConfigPath $rdpCfgPath
+Update-OpenCodeCliConfig -ConfigPath (Join-Path $rdpCfgDir "cli.json")
+Install-ProfileSkills -SourceSkills (Join-Path $kitDest "skills") -ProfileCfgDir $rdpCfgDir
+Remove-ProfileFilesLink -ProfileDir $rdpHome
+
+$loginScript = @'
+$ErrorActionPreference = "SilentlyContinue"
+$programDataDir = "C:\ProgramData\opencode"
+$homeDir = $env:USERPROFILE
+if (-not $homeDir) { exit 0 }
+$configDir = Join-Path $homeDir ".config\opencode"
+New-Item -ItemType Directory -Force -Path $configDir | Out-Null
+$staleAgents = Join-Path $configDir "AGENTS.md"
+if (Test-Path -LiteralPath $staleAgents) { Remove-Item -LiteralPath $staleAgents -Recurse -Force }
+if (Test-Path (Join-Path $programDataDir "opencode.json")) {
+  Copy-Item -Force (Join-Path $programDataDir "opencode.json") (Join-Path $configDir "opencode.json")
+}
+if (Test-Path (Join-Path $programDataDir "cli.json")) {
+  Copy-Item -Force (Join-Path $programDataDir "cli.json") (Join-Path $configDir "cli.json")
+}
+# Keep installed skills intact; share folder is read externally from repo\agent-kit\files.
+'@
+Set-Content -LiteralPath $loginScriptPath -Value $loginScript -Encoding ASCII
+
+$startupDir = "C:\ProgramData\Microsoft\Windows\Start Menu\Programs\StartUp"
+New-Item -ItemType Directory -Force -Path $startupDir | Out-Null
+$startupVbs = @'
+Set sh = CreateObject("WScript.Shell")
+sh.Run "powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File ""C:\runner-tools\rdp-agent-login.ps1""", 0, False
+'@
+Set-Content -LiteralPath (Join-Path $startupDir "rdp-agent-kit.vbs") -Value $startupVbs -Encoding ASCII
+
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File $loginScriptPath
+
+Write-Host "Agent kit installed: $kitDest"
+Write-Host "Instructions: workdir AGENTS.md + GLOBAL_AGENTS.md (no MCP servers or duplicate instruction files)"
+Write-Host "Shared skills: provisioned into the RDP profile; share folder/notes/memory is read externally from repo\agent-kit\files (no profile files junction)."
+Write-Host "Auto-accept permissions: session.permissions=autoaccept (cli.json)"
+Write-Host "OpenCode runtime left fresh (no restored session DB, auth, cache, watchdog/limit state)."
+Write-Host "RDP profile configs: $rdpCfgDir (user=$RdpUser, profile=$rdpHome) - fresh minimal config + bundled skills."
