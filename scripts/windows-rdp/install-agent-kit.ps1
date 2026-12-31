@@ -195,7 +195,7 @@ if ($SkillsOnly) {
   # Skills + MCP only: leave the workspace empty (no agent kit, repo, board,
   # task/progress files, AGENTS.md, helpers or checkpoint restore content).
   New-Item -ItemType Directory -Force -Path $kitDest | Out-Null
-  Write-Host "Skills-only mode: workspace $kitDest left empty (skills + MCP only; no restore)."
+  Write-Host "Skills-only mode: workspace $kitDest left empty (minimal provisioning only; no restore)."
 } else {
   if (-not (Test-Path -LiteralPath $kitDest)) {
     Copy-Item -LiteralPath $sourceKit -Destination $kitDest -Recurse -Force
@@ -346,4 +346,8 @@ if ($NoSkills) {
 }
 Write-Host "Auto-accept permissions: session.permissions=autoaccept (cli.json)"
 Write-Host "OpenCode runtime left fresh (no restored session DB, auth, cache, watchdog/limit state)."
-Write-Host "RDP profile configs: $rdpCfgDir (user=$RdpUser, profile=$rdpHome) - fresh config (MCP) + skills."
+if ($NoSkills) {
+  Write-Host "RDP profile configs: $rdpCfgDir (user=$RdpUser, profile=$rdpHome) - fresh config (MCP only; no skills)."
+} else {
+  Write-Host "RDP profile configs: $rdpCfgDir (user=$RdpUser, profile=$rdpHome) - fresh config (MCP) + skills."
+}
