@@ -249,7 +249,10 @@ if (-not (Test-Path -LiteralPath $rdpCfg)) {
 foreach ($stale in @((Join-Path $cfgDir "AGENTS.md"), (Join-Path $cfgDir "skills"), (Join-Path $programDataDir "AGENTS.md"), (Join-Path $programDataDir "skills"))) {
   if (Test-Path -LiteralPath $stale) { Remove-Item -LiteralPath $stale -Recurse -Force -ErrorAction SilentlyContinue }
 }
-Copy-TreeMirror -Source (Join-Path $programDataDir "files") -Destination (Join-Path $shareDir "files")
+# Never restore/copy OpenCode user files/memory into the fresh profile.
+foreach ($staleData in @((Join-Path $shareDir "files"), (Join-Path $programDataDir "files"))) {
+  if (Test-Path -LiteralPath $staleData) { Remove-Item -LiteralPath $staleData -Recurse -Force -ErrorAction SilentlyContinue }
+}
 foreach ($cfg in @($programDataCfg, $rdpCfg)) {
   Set-FullOpenCodePermissions -ConfigPath $cfg | Out-Null
 }
@@ -342,9 +345,9 @@ try {
   }
 } catch { Write-SvcLog "agent env seed error: $($_.Exception.Message)" }
 
-# Refresh profile configs/files from ProgramData (single source of truth).
-# OpenCode instructions are the workdir AGENTS.md only; remove duplicate
-# profile/ProgramData instruction and skill files so nothing bloats the prompt.
+# Refresh fresh minimal config from ProgramData (single source of truth).
+# Never copy/restore OpenCode files/memory/state into the profile: every RDP
+# installs OpenCode fresh. Instructions are the workdir AGENTS.md only.
 try {
   $pd = "C:\ProgramData\opencode"
   $cfgDir = Join-Path $env:USERPROFILE ".config\opencode"
@@ -358,12 +361,7 @@ try {
   foreach ($stale in @((Join-Path $cfgDir "AGENTS.md"), (Join-Path $cfgDir "skills"), (Join-Path $pd "AGENTS.md"), (Join-Path $pd "skills"))) {
     if (Test-Path -LiteralPath $stale) { Remove-Item -LiteralPath $stale -Recurse -Force -ErrorAction SilentlyContinue }
   }
-  if (Test-Path -LiteralPath (Join-Path $pd "files")) {
-    $dest = Join-Path $shareDir "files"
-    New-Item -ItemType Directory -Force -Path $dest | Out-Null
-    & robocopy.exe (Join-Path $pd "files") $dest /E /XC /XN /XO /NFL /NDL /NJH /NJS /NP | Out-Null
-  }
-  Write-SvcLog "profile config refreshed from ProgramData (minimal; workdir AGENTS.md only)"
+  Write-SvcLog "profile config refreshed from fresh ProgramData (minimal; no OpenCode files/state restored)"
 } catch { Write-SvcLog "config refresh error: $($_.Exception.Message)" }
 
 try {

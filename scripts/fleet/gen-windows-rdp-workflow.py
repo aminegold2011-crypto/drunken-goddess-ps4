@@ -172,10 +172,10 @@ jobs:
           }} elseif ($restoreRc -ne 0) {{
             throw "checkpoint restore failed ($restoreRc)"
           }}
-          # No OpenCode cache/user data/session/limit state is restored (fresh
-          # OpenCode per RDP); the watchdog runs /restart first, then creates the
-          # fresh session. Only workspace + Downloads progress is restored.
-          Write-Host "No OpenCode data restored; fresh OpenCode DB + fresh session will be created for $agent (workspace=$work)"
+          # No OpenCode/.agent/cache/user/session/limit state is restored: every
+          # RDP installs OpenCode fresh, the watchdog runs /restart first, then
+          # creates a brand-new session. Only workspace repo + Downloads restore.
+          Write-Host "No OpenCode/.agent state restored; fresh OpenCode install + fresh session will be created for $agent (workspace=$work)"
 
       - name: Refresh fleet helpers after checkpoint restore
         shell: pwsh

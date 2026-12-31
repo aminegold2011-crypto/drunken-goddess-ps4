@@ -131,8 +131,8 @@ def _iter_tree(root, prefix):
             yield prefix + rel, p
 
 
-def _is_opencode_restore_skip(key):
-    """True for OpenCode/session/limit state that must never be restored."""
+def _is_opencode_state_skip(key):
+    """State never checkpointed: OpenCode DB, session pointer, watchdog state, diag."""
     if key == STATE_KEY or key.startswith("state/opencode/"):
         return True
     if key in ("workspace/.agent/session.json", "workspace/.agent/watchdog-state.json"):
@@ -142,9 +142,31 @@ def _is_opencode_restore_skip(key):
     return False
 
 
+def _is_opencode_restore_skip(key):
+    """Never restore any OpenCode or agent runtime state on a fresh RDP.
+
+    Fresh RDPs install OpenCode and create a brand-new session/task; only the
+    workspace repo and Downloads progress may be restored. Skip the entire
+    .agent directory (session/watchdog/diag/current-task) and any OpenCode
+    data/config/cache paths even if an old checkpoint manifest contains them.
+    """
+    if _is_opencode_state_skip(key):
+        return True
+    if key.startswith("workspace/.agent/"):
+        return True
+    low = key.lower()
+    if low.startswith("state/opencode/") or "/.opencode/" in low or low.startswith("workspace/.opencode/"):
+        return True
+    if low.startswith("workspace/opencode.db") or low in ("workspace/opencode.json", "workspace/cli.json"):
+        return True
+    if low.startswith("workspace/files/") or low.startswith("workspace/.local/") or low.startswith("workspace/.config/"):
+        return True
+    return False
+
+
 def _iter_current(work):
     for key, p in _iter_tree(work, "workspace/"):
-        if _is_opencode_restore_skip(key):
+        if _is_opencode_state_skip(key):
             continue
         yield key, p
     yield from _iter_tree(_downloads_dir(), "home/Downloads/")
@@ -589,10 +611,10 @@ class Checkpointer:
         temp_dir = temp_root()
         changed, deleted = _scan_changes(self.work, self.baseline)
 
-        # OpenCode session DB is intentionally NOT checkpointed: every RDP starts a
-        # fresh OpenCode session. Workspace files, Downloads and .agent state
-        # (current-task, watchdog-state, repo work) are still restored so no progress
-        # is lost.
+        # OpenCode session DB is intentionally NOT checkpointed, and restore
+        # skips the entire .agent/OpenCode state: every RDP installs OpenCode fresh
+        # and creates a brand-new session/task. Only workspace repo and Downloads
+        # progress are restored.
         state_tmp = None
         entries = list(changed)
         state_sha = ""
@@ -849,11 +871,11 @@ def _try_restore_manifest(store, work, agent, assets, ts, man_asset, tmp_base):
         if manifest.get("agent") != agent:
             raise RuntimeError("manifest agent mismatch")
         raw_files = manifest.get("files", {})
-        # Never restore OpenCode session/session-pointer/watchdog/diag state:
-        # every RDP starts with a fresh OpenCode service and fresh session.
+        # Never restore OpenCode or .agent runtime state: every RDP installs
+        # OpenCode fresh with a brand-new session and task assignment.
         files = {k: v for k, v in raw_files.items() if not _is_opencode_restore_skip(k)}
         if len(files) != len(raw_files):
-            _log("Ignoring restored OpenCode session/limit state (fresh OpenCode per RDP)")
+            _log("Ignoring restored OpenCode/.agent state (fresh OpenCode install per RDP)")
         oversized = {k: v for k, v in files.items()
                      if int(v.get("size", 0) or 0) > MAX_RESTORE_MEMBER}
         if oversized:

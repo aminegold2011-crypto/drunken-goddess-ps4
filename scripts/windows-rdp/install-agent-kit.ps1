@@ -190,15 +190,8 @@ foreach ($stale in @((Join-Path $programDataDir "skills"), (Join-Path $programDa
   if (Test-Path -LiteralPath $stale) { Remove-Item -LiteralPath $stale -Recurse -Force -ErrorAction SilentlyContinue }
 }
 
-$filesSrc = Join-Path $kitDest "files"
-$filesDst = Join-Path $programDataDir "files"
-if (-not (Test-Path -LiteralPath $filesSrc)) {
-  $altFiles = Join-Path (Split-Path -Parent $PSScriptRoot) "..\..\agent-kit\files"
-  if (Test-Path -LiteralPath $altFiles) { $filesSrc = $altFiles }
-}
-if (Test-Path -LiteralPath $filesSrc) {
-  Copy-TreeMirror -Source $filesSrc -Destination $filesDst
-}
+# Never copy/restore OpenCode user data/files; each RDP starts with a fresh
+# OpenCode profile. Only the minimal fresh config below is generated locally.
 
 Update-OpenCodeConfig -ConfigPath (Join-Path $programDataDir "opencode.json")
 Update-OpenCodeConfig -ConfigPath (Join-Path $env:USERPROFILE ".config\opencode\opencode.json")
@@ -225,8 +218,7 @@ $programDataDir = "C:\ProgramData\opencode"
 $homeDir = $env:USERPROFILE
 if (-not $homeDir) { exit 0 }
 $configDir = Join-Path $homeDir ".config\opencode"
-$userFilesDir = Join-Path $homeDir ".local\share\opencode\files"
-New-Item -ItemType Directory -Force -Path $configDir, $userFilesDir | Out-Null
+New-Item -ItemType Directory -Force -Path $configDir | Out-Null
 foreach ($stale in @((Join-Path $configDir "AGENTS.md"), (Join-Path $configDir "skills"))) {
   if (Test-Path -LiteralPath $stale) { Remove-Item -LiteralPath $stale -Recurse -Force -ErrorAction SilentlyContinue }
 }
@@ -235,9 +227,6 @@ if (Test-Path (Join-Path $programDataDir "opencode.json")) {
 }
 if (Test-Path (Join-Path $programDataDir "cli.json")) {
   Copy-Item -Force (Join-Path $programDataDir "cli.json") (Join-Path $configDir "cli.json")
-}
-if (Test-Path (Join-Path $programDataDir "files")) {
-  & robocopy.exe (Join-Path $programDataDir "files") $userFilesDir /E /XC /XN /XO /NFL /NDL /NJH /NJS /NP | Out-Null
 }
 '@
 Set-Content -LiteralPath $loginScriptPath -Value $loginScript -Encoding ASCII
@@ -255,11 +244,5 @@ Set-Content -LiteralPath (Join-Path $startupDir "rdp-agent-kit.vbs") -Value $sta
 Write-Host "Agent kit installed: $kitDest"
 Write-Host "Instructions: workdir AGENTS.md only (no MCP servers, no skills, no duplicate instruction files)"
 Write-Host "Auto-accept permissions: session.permissions=autoaccept (cli.json)"
-if (Test-Path (Join-Path $programDataDir "files\memory\ACTIVE_TASK.md")) {
-  Write-Host "Memory installed: C:\ProgramData\opencode\files\memory"
-} else {
-  Write-Host "NOTE: memory files are restored into the user profile by checkpoint restore."
-}
-$userMemory = Join-Path $rdpHome ".local\share\opencode\files\memory\ACTIVE_TASK.md"
-Write-Host "RDP profile configs: $rdpCfgDir (user=$RdpUser, profile=$rdpHome)"
-if (Test-Path $userMemory) { Write-Host "User memory: $userMemory" } else { Write-Host "NOTE: user memory will be restored by checkpoint restore." }
+Write-Host "OpenCode data/state left fresh (no restored OpenCode files, memory, config, session or DB)."
+Write-Host "RDP profile configs: $rdpCfgDir (user=$RdpUser, profile=$rdpHome) - generated fresh minimal config only."
