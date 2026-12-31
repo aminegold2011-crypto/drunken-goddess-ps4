@@ -13,7 +13,8 @@ param(
   [string]$ProjectToken = $env:PROJECT_TOKEN,
   [string]$WorkDir = "C:\dgps4-a1",
   [string]$SimpleTask = "",
-  [switch]$NoSkills
+  [switch]$NoSkills,
+  [switch]$NoMcp
 )
 
 $ErrorActionPreference = "Stop"
@@ -184,6 +185,8 @@ $config = [ordered]@{
   downloadsDir = [string]$downloadsDir
   model = "opencode/deepseek-v4.1-flash-free#max"
   simpleTask = [string]$SimpleTask
+  noSkills = [bool]$NoSkills
+  noMcp = [bool]$NoMcp
 }
 $json = $config | ConvertTo-Json -Depth 5
 [IO.File]::WriteAllText($configPath, $json, (New-Object System.Text.UTF8Encoding -ArgumentList $false))
@@ -221,6 +224,7 @@ function Set-FullOpenCodePermissions {
   foreach ($extraName in @('instructions')) {
     if ($doc.PSObject.Properties[$extraName]) { $doc.PSObject.Properties.Remove($extraName) }
   }
+  if ($NoMcp -and $doc.PSObject.Properties['mcp']) { $doc.PSObject.Properties.Remove('mcp') }
   Set-Prop $doc 'model' 'opencode/deepseek-v4.1-flash-free#max'
   $rules = @(
     [pscustomobject]@{ action = "*"; resource = "*"; effect = "allow" },
@@ -297,38 +301,8 @@ foreach ($cfg in @($programDataCfg, $rdpCfg)) {
 foreach ($cliCfg in @((Join-Path $programDataDir "cli.json"), (Join-Path $cfgDir "cli.json"))) {
   Set-AutoAcceptCliConfig -ConfigPath $cliCfg
 }
-
-# Diagnostic: tiny standalone free-model call as runneradmin on this exact runner
-# VM/IP, before the RDP service is started. Tells IP-level free-limit apart from
-# RDP-profile/service/session issues (timestamped in the workflow log).
-try {
-  $canaryExe = @(
-    "C:\npm\prefix\node_modules\@opencode\cli\bin\opencode.exe",
-    "C:\npm\prefix\opencode.exe"
-  ) | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
-  if ($canaryExe) {
-    $canaryDir = Join-Path $programDataDir "canary"
-    New-Item -ItemType Directory -Force -Path $canaryDir | Out-Null
-    $cOut = Join-Path $canaryDir "setup-canary.out"
-    $cErr = Join-Path $canaryDir "setup-canary.err"
-    Remove-Item $cOut, $cErr -Force -ErrorAction SilentlyContinue
-    $sw = [Diagnostics.Stopwatch]::StartNew()
-    $cp = Start-Process -FilePath $canaryExe -ArgumentList @("run","--standalone","--model","opencode/deepseek-v4.1-flash-free#max","Reply with exactly: SETUP_CANARY_OK") -WorkingDirectory $canaryDir -NoNewWindow -PassThru -RedirectStandardOutput $cOut -RedirectStandardError $cErr
-    $cDone = $cp.WaitForExit(30000)
-    if (-not $cDone) { try { $cp.Kill($true) } catch {} }
-    $cSec = [math]::Round($sw.Elapsed.TotalSeconds, 1)
-    $cOutText = ""
-    if (Test-Path -LiteralPath $cOut) { $cOutText = (((Get-Content -Raw -LiteralPath $cOut -ErrorAction SilentlyContinue) -replace "\x1b\[[0-9;]*[A-Za-z]","") -replace "\s+"," ").Trim() }
-    $cErrText = ""
-    if (Test-Path -LiteralPath $cErr) { $cErrText = (((Get-Content -Raw -LiteralPath $cErr -ErrorAction SilentlyContinue) -replace "\x1b\[[0-9;]*[A-Za-z]","") -replace "\s+"," ").Trim() }
-    if ($cOutText.Length -gt 160) { $cOutText = $cOutText.Substring(0,160) }
-    if ($cErrText.Length -gt 220) { $cErrText = $cErrText.Substring(0,220) }
-    Write-Host "Setup standalone canary done=$cDone sec=$cSec OUT=$cOutText ERR=$cErrText"
-  } else {
-    Write-Host "Setup standalone canary: opencode.exe not found"
-  }
-} catch {
-  Write-Host "Setup standalone canary error: $($_.Exception.Message)"
+if ($NoMcp) {
+  Write-Host "NoMcp mode: removed/disabled MCP config in ProgramData and RDP profile opencode.json"
 }
 if ($rdpSid) {
   try { & icacls.exe $userHome /grant "*${rdpSid}:(OI)(CI)M" /T /Q | Out-Null } catch {}
@@ -603,7 +577,9 @@ Write-Host "Agent number: $AgentNumber (agent-$AgentNumber)"
 Write-Host "RDP profile: $userHome"
 Write-Host "Model variant: opencode/deepseek-v4.1-flash-free#max"
 if ($SimpleTask) {
-  if ($NoSkills) {
+  if ($NoSkills -and $NoMcp) {
+    Write-Host "Watchdog simple-task mode: prompt='$SimpleTask' (OpenCode only: no skills, no MCP; no checkpoint restore/board/repo task setup)."
+  } elseif ($NoSkills) {
     Write-Host "Watchdog simple-task mode: prompt='$SimpleTask' (MCP only, no skills; no checkpoint restore/board/repo task setup)."
   } else {
     Write-Host "Watchdog simple-task mode: prompt='$SimpleTask' (skills + MCP only; no checkpoint restore/board/repo task setup)."

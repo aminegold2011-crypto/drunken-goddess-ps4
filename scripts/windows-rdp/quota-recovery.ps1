@@ -759,7 +759,7 @@ function Invoke-FreeLimitReplaceOrWait {
   $State.shutdownRequested = $false
   Save-WatchdogState -State $State
   if ($script:SimpleMode) {
-    Write-Log "Free-limit on session $SessionId; simple-task mode (MCP only, no skills, no restore/checkpoint) - dispatching a replacement RDP for agent-$($script:AgentNumber) (retryAfterMs=$LimitRetryAfterMs)."
+    Write-Log "Free-limit on session $SessionId; simple-task mode ($($script:SimpleDetail), no restore/checkpoint) - dispatching a replacement RDP for agent-$($script:AgentNumber) (retryAfterMs=$LimitRetryAfterMs)."
   } else {
     Write-Log "Free-limit on session $SessionId; saving session transcript to repo, checkpointing and dispatching a replacement RDP for agent-$($script:AgentNumber) (retryAfterMs=$LimitRetryAfterMs)."
     [void](Invoke-SessionArchive -Reason "free_limit_replace" -SessionId $SessionId -Retries 2)
@@ -1339,7 +1339,7 @@ function Initialize-SimpleSession {
   try {
     $newSession = New-OpenCodeSession -Svc $Svc -AgentMode $mode
     $sid = [string]$newSession.id
-    Write-Log "Created fresh OpenCode session $sid (agent-$($script:AgentNumber), simpleTask=$($script:SimpleTask), mode=$mode, model=$modelLabel, MCP only, no skills)"
+    Write-Log "Created fresh OpenCode session $sid (agent-$($script:AgentNumber), simpleTask=$($script:SimpleTask), mode=$mode, model=$modelLabel, $($script:SimpleDetail))"
     [void](Write-JsonFile -Path $script:SessionPath -Object @{ sessionId = $sid; createdAt = (Get-Date).ToUniversalTime().ToString("o"); runId = [string]$script:Cfg.runId; model = $modelLabel; agent = $mode; taskId = "simple-test" })
   } catch {
     Write-Log "Session create failed: $($_.Exception.Message)"
@@ -1348,7 +1348,7 @@ function Initialize-SimpleSession {
   Mark-PreexistingEventsHandled -Svc $Svc -SessionId $sid -State $State
   try {
     $null = Send-OpenCodePrompt -Svc $Svc -SessionId $sid -Text $script:SimpleTask
-    Write-Log "Sent simple task prompt to session $sid (prompt=$($script:SimpleTask), MCP only, no skills; no restore)"
+    Write-Log "Sent simple task prompt to session $sid (prompt=$($script:SimpleTask), $($script:SimpleDetail); no restore)"
   } catch {
     Write-Log "Sending simple task prompt to session $sid failed: $($_.Exception.Message)"
     return "retry"
@@ -1549,6 +1549,11 @@ if ($script:Cfg.ContainsKey("simpleTask") -and $script:Cfg["simpleTask"]) {
   $script:SimpleTask = ([string]$script:Cfg["simpleTask"]).Trim()
 }
 $script:SimpleMode = [bool]$script:SimpleTask
+$script:SimpleDisableParts = @()
+if ($script:Cfg.ContainsKey("noSkills") -and [bool]$script:Cfg["noSkills"]) { $script:SimpleDisableParts += "no skills" }
+if ($script:Cfg.ContainsKey("noMcp") -and [bool]$script:Cfg["noMcp"]) { $script:SimpleDisableParts += "no MCP" }
+$script:SimpleDetail = "MCP + skills configured"
+if ($script:SimpleDisableParts.Count -gt 0) { $script:SimpleDetail = ($script:SimpleDisableParts -join ", ") }
 
 if (-not (Test-Path -LiteralPath $script:AgentDir)) {
   New-Item -ItemType Directory -Force -Path $script:AgentDir | Out-Null
@@ -1566,7 +1571,7 @@ if (Test-Path -LiteralPath $script:ShutdownRequestPath) {
 $state = Load-WatchdogState
 $startupModelLabel = Get-OpenCodeModelLabel -Selection (Get-OpenCodeModelSelection)
 $modeLabel = "board"
-if ($script:SimpleMode) { $modeLabel = "simpleTask=" + $script:SimpleTask + " (MCP only, no skills, no restore)" }
+if ($script:SimpleMode) { $modeLabel = "simpleTask=" + $script:SimpleTask + " (" + $script:SimpleDetail + ", no restore)" }
 Write-Log "Agent watchdog started (pid=$PID, version=$($script:WatchdogVersion), $($script:AgentName), model=$startupModelLabel, run=$($script:Cfg.runId), workDir=$($script:WorkDir), repo=$($script:Cfg.projectRepo), mode=$modeLabel)."
 
 function Start-OpenCodeServiceTask {
@@ -1594,7 +1599,7 @@ while (-not $script:StopWatchdog) {
     }
     if (((Get-Date) - $script:StartedAt).TotalMinutes -ge ($script:JobLimitMinutes - $script:JobLimitMarginMinutes)) {
       if ($script:SimpleMode) {
-        Write-Log "Approaching job time limit ($($script:JobLimitMinutes)m); simple-task mode (MCP only, no skills, no archive/checkpoint) - dispatching replacement RDP for agent-$($script:AgentNumber) (2-minute shutdown grace)."
+        Write-Log "Approaching job time limit ($($script:JobLimitMinutes)m); simple-task mode ($($script:SimpleDetail), no archive/checkpoint) - dispatching replacement RDP for agent-$($script:AgentNumber) (2-minute shutdown grace)."
       } else {
         Write-Log "Approaching job time limit ($($script:JobLimitMinutes)m); saving session archive + checkpoint and dispatching replacement RDP for agent-$($script:AgentNumber) (2-minute shutdown grace)."
         [void](Invoke-SessionArchive -Reason "job_time_limit" -Retries 2)
@@ -1674,7 +1679,7 @@ while (-not $script:StopWatchdog) {
           $script:Initialized = $true
           $script:WaitingForWork = $false
           $lastCheckpoint = Get-Date
-          Write-Log "Watchdog initialized with simple task prompt '$($script:SimpleTask)' (MCP only, no skills; no restore)."
+          Write-Log "Watchdog initialized with simple task prompt '$($script:SimpleTask)' ($($script:SimpleDetail); no restore)."
         } else {
           Start-Sleep -Seconds $script:PollSeconds
           continue

@@ -5,7 +5,8 @@ param(
   [string]$RdpUser = "RDP",
   [string]$WorkDir = "C:\dgps4-a1",
   [switch]$SkillsOnly,
-  [switch]$NoSkills
+  [switch]$NoSkills,
+  [switch]$NoMcp
 )
 
 $ErrorActionPreference = "Stop"
@@ -101,7 +102,7 @@ function Set-Prop {
 }
 
 function Update-OpenCodeConfig {
-  param([string]$ConfigPath, [string]$InstructionFile = "")
+  param([string]$ConfigPath, [string]$InstructionFile = "", [switch]$NoMcp)
   $dir = Split-Path -Parent $ConfigPath
   New-Item -ItemType Directory -Force -Path $dir | Out-Null
   $doc = $null
@@ -114,16 +115,20 @@ function Update-OpenCodeConfig {
   }
   # Skills + MCP provisioning only: keep the REA MCP config written by
   # configure-rea.ps1. If a target config lacks it, carry mcp over from the
-  # ProgramData config. Duplicate instruction paths are not provisioned.
-  $hasMcp = ($doc.PSObject.Properties['mcp'] -and $doc.mcp)
-  $programDataConfig = Join-Path $programDataDir 'opencode.json'
-  if (-not $hasMcp -and $ConfigPath -ne $programDataConfig -and (Test-Path -LiteralPath $programDataConfig)) {
-    try {
-      $srcDoc = Get-Content -Raw -LiteralPath $programDataConfig | ConvertFrom-Json
-      if ($srcDoc -and $srcDoc.PSObject.Properties['mcp'] -and $srcDoc.mcp) {
-        Set-Prop $doc 'mcp' $srcDoc.mcp
-      }
-    } catch {}
+  # ProgramData config. With -NoMcp remove/disallow mcp entirely.
+  if ($NoMcp) {
+    if ($doc.PSObject.Properties['mcp']) { $doc.PSObject.Properties.Remove('mcp') }
+  } else {
+    $hasMcp = ($doc.PSObject.Properties['mcp'] -and $doc.mcp)
+    $programDataConfig = Join-Path $programDataDir 'opencode.json'
+    if (-not $hasMcp -and $ConfigPath -ne $programDataConfig -and (Test-Path -LiteralPath $programDataConfig)) {
+      try {
+        $srcDoc = Get-Content -Raw -LiteralPath $programDataConfig | ConvertFrom-Json
+        if ($srcDoc -and $srcDoc.PSObject.Properties['mcp'] -and $srcDoc.mcp) {
+          Set-Prop $doc 'mcp' $srcDoc.mcp
+        }
+      } catch {}
+    }
   }
   foreach ($extraName in @('instructions')) {
     if ($doc.PSObject.Properties[$extraName]) { $doc.PSObject.Properties.Remove($extraName) }
@@ -275,8 +280,8 @@ if ($NoSkills) {
 # the share folder is a fresh local directory under
 # %USERPROFILE%\.local\share\opencode\files and is never linked to phone/repo.
 
-Update-OpenCodeConfig -ConfigPath (Join-Path $programDataDir "opencode.json")
-Update-OpenCodeConfig -ConfigPath (Join-Path $env:USERPROFILE ".config\opencode\opencode.json")
+Update-OpenCodeConfig -ConfigPath (Join-Path $programDataDir "opencode.json") -NoMcp:$NoMcp
+Update-OpenCodeConfig -ConfigPath (Join-Path $env:USERPROFILE ".config\opencode\opencode.json") -NoMcp:$NoMcp
 Update-OpenCodeCliConfig -ConfigPath (Join-Path $programDataDir "cli.json")
 Update-OpenCodeCliConfig -ConfigPath (Join-Path $env:USERPROFILE ".config\opencode\cli.json")
 
@@ -290,7 +295,7 @@ if (-not (Test-Path -LiteralPath $rdpCfgPath)) {
 }
 $staleAgents = Join-Path $rdpCfgDir "AGENTS.md"
 if (Test-Path -LiteralPath $staleAgents) { Remove-Item -LiteralPath $staleAgents -Recurse -Force -ErrorAction SilentlyContinue }
-Update-OpenCodeConfig -ConfigPath $rdpCfgPath
+Update-OpenCodeConfig -ConfigPath $rdpCfgPath -NoMcp:$NoMcp
 Update-OpenCodeCliConfig -ConfigPath (Join-Path $rdpCfgDir "cli.json")
 $rdpSkillsDir = Join-Path $rdpCfgDir "skills"
 if ($NoSkills) {
@@ -338,7 +343,11 @@ if ($SkillsOnly) {
   Write-Host "Agent kit installed: $kitDest"
   Write-Host "Instructions: workdir AGENTS.md + GLOBAL_AGENTS.md"
 }
-Write-Host "MCP: REA config preserved from ProgramData opencode.json (mcp.servers.rea)"
+if ($NoMcp) {
+  Write-Host "MCP: disabled (-NoMcp); removed/omitted mcp.servers.rea from ProgramData and RDP profile opencode.json"
+} else {
+  Write-Host "MCP: REA config preserved from ProgramData opencode.json (mcp.servers.rea)"
+}
 if ($NoSkills) {
   Write-Host "Skills: disabled (-NoSkills); no skills directory deployed to ProgramData or RDP profile; fresh per-RDP local share folder at %USERPROFILE%\.local\share\opencode\files (never copied from phone/repo and never restored)."
 } else {
@@ -346,7 +355,9 @@ if ($NoSkills) {
 }
 Write-Host "Auto-accept permissions: session.permissions=autoaccept (cli.json)"
 Write-Host "OpenCode runtime left fresh (no restored session DB, auth, cache, watchdog/limit state)."
-if ($NoSkills) {
+if ($NoSkills -and $NoMcp) {
+  Write-Host "RDP profile configs: $rdpCfgDir (user=$RdpUser, profile=$rdpHome) - fresh config (no skills; no MCP)."
+} elseif ($NoSkills) {
   Write-Host "RDP profile configs: $rdpCfgDir (user=$RdpUser, profile=$rdpHome) - fresh config (MCP only; no skills)."
 } else {
   Write-Host "RDP profile configs: $rdpCfgDir (user=$RdpUser, profile=$rdpHome) - fresh config (MCP) + skills."
