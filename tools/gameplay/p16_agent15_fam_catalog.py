@@ -28,7 +28,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SOURCE_REL = "analysis/gameplay/fam_runtime_recovered.json"
 SOURCE_SCHEMA = "dgps4.fam-runtime-recovered.v1"
-SOURCE_SHA256 = "86e603aac6f08e456c4cb07d07b152d1d7ec55aeabe93b5f65b2ea8eb6760d70"
+SOURCE_SHA256 = "cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8"
 MODEL_REL = "tools/gameplay/fam_runtime_model.py"
 VECTORS_REL = "tests/vectors/p16_agent15_fam_vectors.json"
 INC_REL = "src/gameplay/fam_skill_runtime_data.inc"

@@ -37,8 +37,8 @@
     {
       "path": "analysis/gameplay/fam_runtime_recovered.json",
       "kind": "fam_runtime_recovered",
-      "sha256": "86e603aac6f08e456c4cb07d07b152d1d7ec55aeabe93b5f65b2ea8eb6760d70",
-      "bytes": 136997
+      "sha256": "cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8",
+      "bytes": 137106
     }
   ],
   "targets": [
@@ -5720,6 +5720,18 @@
       {
         "name": "session_host_policy_bridge",
         "regex": "continue/blocked flags are host policy|weighted pick\\. This bridge is isolated here and documented as a host policy"
+      },
+      {
+        "name": "p87_reroll_baseline_host_policy_note",
+        "regex": "Host policy: like a Blueprint HUD query with count=0, seed the native"
+      },
+      {
+        "name": "p87_accept_suggestion_unresolved_note",
+        "regex": "unresolved beyond the recovered Kismet call sites\\)\\. Default accepts\\."
+      },
+      {
+        "name": "p87_reroll_cost_cdo_placeholder_note",
+        "regex": "replaces the CDO RerollCost placeholder; CDO RerollCost=10 matches L1R1"
       }
     ],
     "total_marker_lines": 192,

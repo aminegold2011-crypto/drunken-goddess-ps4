@@ -580,9 +580,29 @@ struct SessionContext {
     std::string last_script;
     std::string last_script_completed;
     std::string last_achievement_stat;
+    // p87: round_index is 1-based after StartState increments 0->1 (native
+    // Ctx+0x274 is the 0-based cursor = max(round_index - 1, 0)).
     int round_index = 0;
-    int reroll_cost = 0;
+    // p87: recovered GetRoundCostBase(level, round) for the current level/round
+    // (replaces the CDO RerollCost placeholder; CDO RerollCost=10 matches L1R1).
+    int reroll_cost = 10;
     int reroll_count = 0;
+
+    // p87: recovered level/round runtime mirrors (BCS_PlayerProgressSubsystem
+    // + BCS_GameLevelDataAsset via p87_agent43_fam_level_state.h). Refreshed on
+    // StartState, PlayDrinkToBoard and CustomDeck from the cooked level data.
+    // Native Ctx+0x37c epoch and +0x66c/+0x670 reroll cache start
+    // zero-initialized; free reroll counts (+0x2b4/+0x24c) and price scale
+    // (+0x39c) are exposed for item/UI hooks.
+    int level_epoch = 0;
+    int reroll_epoch_cache = 0;
+    int reroll_cached_max = 0;
+    int free_reroll_base = 0;
+    int free_reroll_bonus = 0;
+    float price_scale = 1.0f;
+    int level_fam_alcohol_max = 6; // natural round FamAlcoholMax (before Hard x1.5)
+    int level_round_count = 0;     // cooked rounds in the current level asset
+    bool hard_modifiers_active = false; // 0x144e0ab30 Hard/final-level table
     int total_tp = 0;
     int hovered_skill_item = 0;
     int selected_skill_item = 0;
@@ -605,9 +625,13 @@ struct SessionContext {
 
     // Drinker status.
     int player_intoxication = 0;
-    int player_alcohol_max = 14;
+    int player_alcohol_max = 14; // DA_MainGameRule.InitialAlcoholMax = 14
     int fam_intoxication = 0;
-    int fam_alcohol_max = 14;
+    // p87: recovered GetCurrentFamAlcoholMax (0x144df0df0). Default is the
+    // recovered L1R1 natural value (DA_GameLevel_01 round 1 FamAlcoholMax=6);
+    // StartState/PlayDrinkToBoard refresh it from the current level/round
+    // (Hard modifier x1.5 applies on Hard or the final level).
+    int fam_alcohol_max = 6;
 
     // Results.
     bool last_player_busted = false;
@@ -676,6 +700,13 @@ void maybe_start_game_phase(SessionContext& context, dg::core::StateMachine& mac
 // Title handoff helpers for r11 (WB_Title G02/G03/G12 stay in boot/title flow).
 std::string begin_new_game_from_title(SessionContext& context, scoring::Difficulty difficulty);
 std::string begin_continue_from_title(SessionContext& context);
+
+// p87: recovered cost of the next reroll (ordinal reroll_count + 1) from
+// GetRerollCost 0x144df0c30 (D1 cache, free rerolls, difficulty multiplier)
+// plus the active Fam rule MultiplyCostCoin multiplier (rule 0001 x2 /
+// rule 0002 x3; SYS_01RUL_01_01/02_01 "Coins earned and spent are doubled/
+// tripled"). Pure preview: does not mutate the session runtime cache.
+int recovered_next_reroll_cost(const SessionContext& context);
 
 // ---------------------------------------------------------------------------
 // Session wrapper

@@ -1211,6 +1211,10 @@ GENERIC_ALLOWLIST = [
     ("scoring_ui_cdo_placeholder_comment", r'"\+28"\s+placeholder'),
     ("scoring_ui_u13_duration_comment", r"U13 fallback|B_BOARD_DURATION|recovered U13 fallback|recovered 1\.0 fallback"),
     ("session_host_policy_bridge", r"continue/blocked flags are host policy|weighted pick\. This bridge is isolated here and documented as a host policy"),
+    # p87 recovered session code comments (transparently classified by the p95 merge):
+    ("p87_reroll_baseline_host_policy_note", r"Host policy: like a Blueprint HUD query with count=0, seed the native"),
+    ("p87_accept_suggestion_unresolved_note", r"unresolved beyond the recovered Kismet call sites\)\. Default accepts\."),
+    ("p87_reroll_cost_cdo_placeholder_note", r"replaces the CDO RerollCost placeholder; CDO RerollCost=10 matches L1R1"),
 ]
 
 MIGRATION_GAPS = [

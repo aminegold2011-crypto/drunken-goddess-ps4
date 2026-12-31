@@ -817,7 +817,7 @@ struct FamRuleBehavior {
   int rule_id = 0;
   bool blocked = false;                 // 0010: disabled + missing localization + no ability
   int coin_multiplier = 1;              // 0001 -> 2, 0002 -> 3 (earned and spent)
-  int abv_multiplier = 1;               // 0001 -> 2, 0002 -> 3 (every drink)
+  int abv_multiplier = 1;               // 0001 -> 2, 0002 -> 3 (every drink + gauge step)
   bool doubles_gauge_progress = false;  // 0001
   bool triggers_next_turn = false;      // 0002
   std::vector<int> add_bottle_drinks;   // 0003 {30}, 0004 {40}, 0006 {120}

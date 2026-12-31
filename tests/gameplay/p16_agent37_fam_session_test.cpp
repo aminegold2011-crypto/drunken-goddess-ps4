@@ -42,6 +42,9 @@ DG_TEST(p16_agent37_rule_predicates) {
                     is_enabled_rule(rule_id));
         DG_CHECK_EQ(fam_a37::fam_session_rule_doubles_gauge_progress(rule_id),
                     rule_id == 1);
+        // Recovered MultiplyGlassAlcohol EventMagnitude: 0001 -> 2, 0002 -> 3.
+        DG_CHECK_EQ(fam_a37::fam_session_rule_gauge_multiplier(rule_id),
+                    rule_id == 1 ? 2 : (rule_id == 2 ? 3 : 1));
         DG_CHECK_EQ(fam_a37::fam_session_rule_forces_next_turn(rule_id),
                     rule_id == 2);
         DG_CHECK_EQ(fam_a37::fam_session_rule_is_femme_blessing(rule_id),
@@ -54,6 +57,11 @@ DG_TEST(p16_agent37_rule_predicates) {
     DG_CHECK(!fam_a37::fam_session_rule_enabled(999));
     DG_CHECK(!fam_a37::fam_session_rule_enabled(-1));
     DG_CHECK(!fam_a37::fam_session_rule_doubles_gauge_progress(5));
+    DG_CHECK_EQ(fam_a37::fam_session_rule_gauge_multiplier(5), 1);
+    DG_CHECK_EQ(fam_a37::fam_session_rule_gauge_multiplier(10), 1);
+    DG_CHECK_EQ(fam_a37::fam_session_rule_gauge_multiplier(16), 1);
+    DG_CHECK_EQ(fam_a37::fam_session_rule_gauge_multiplier(999), 1);
+    DG_CHECK_EQ(fam_a37::fam_session_rule_gauge_multiplier(-1), 1);
     DG_CHECK(!fam_a37::fam_session_rule_forces_next_turn(5));
     DG_CHECK(!fam_a37::fam_session_rule_is_femme_blessing(16));
 }
@@ -102,15 +110,31 @@ DG_TEST(p16_agent37_gauge_unit_vectors) {
     DG_CHECK_EQ(g.gauge_field_after, 3);
     DG_CHECK_EQ(g.overflow_after, 1);
 
-    // Rule 0002 forces next turn; gauge math stays +1.
-    g = fam_a37::advance_fam_session_gauge(1, 1, 2);
-    DG_CHECK_EQ(g.progress_after, 2);
-    DG_CHECK(!g.trigger_due);
-    DG_CHECK(g.forced_next_turn);
-    g = fam_a37::advance_fam_session_gauge(2, 1, 2);
+    // Rule 0002 ships MultiplyGlassAlcohol 3.0 -> gauge step x3 (0x144dd4630
+    // installs +0x638=3; 0x144df2fa0 scales non-null drinks by it) and forces
+    // the next turn. 1 + 3 = 4 -> trigger, carry 1; 2 + 3 = 5 -> carry 2;
+    // 0 + 3 = 3 -> trigger, carry 0.
+    g = fam_a37::advance_fam_session_gauge(0, 1, 2);
     DG_CHECK_EQ(g.progress_after, 0);
     DG_CHECK(g.trigger_due);
     DG_CHECK(g.forced_next_turn);
+    DG_CHECK_EQ(g.step_multiplier, 3);
+    DG_CHECK_EQ(g.gauge_field_after, 3);
+    DG_CHECK_EQ(g.overflow_after, 0);
+    g = fam_a37::advance_fam_session_gauge(1, 1, 2);
+    DG_CHECK_EQ(g.progress_after, 1);
+    DG_CHECK(g.trigger_due);
+    DG_CHECK(g.forced_next_turn);
+    DG_CHECK_EQ(g.step_multiplier, 3);
+    DG_CHECK_EQ(g.gauge_field_after, 3);
+    DG_CHECK_EQ(g.overflow_after, 1);
+    g = fam_a37::advance_fam_session_gauge(2, 1, 2);
+    DG_CHECK_EQ(g.progress_after, 2);
+    DG_CHECK(g.trigger_due);
+    DG_CHECK(g.forced_next_turn);
+    DG_CHECK_EQ(g.step_multiplier, 3);
+    DG_CHECK_EQ(g.gauge_field_after, 3);
+    DG_CHECK_EQ(g.overflow_after, 2);
 
     // Zero/negative glasses and negative persisted progress clamp.
     g = fam_a37::advance_fam_session_gauge(2, 0, 0);
@@ -357,7 +381,8 @@ DG_TEST(p16_agent37_session_gauge_live) {
         DG_CHECK(trace_has(ctx, "fam_rule_gauge", "Cheer",
                            "progress=0 trigger_due=true forced_next_turn=false"));
     }
-    // Rule 0002 forces the next turn: 2 + 1 = 3 -> trigger.
+    // Rule 0002 multiplies the gauge step by 3 and forces the next turn:
+    // 2 + 3 = 5 -> trigger, carry 2.
     {
         Rig rig;
         rig.ctx().active_fam_rule_id = 2;
@@ -368,11 +393,11 @@ DG_TEST(p16_agent37_session_gauge_live) {
         rig.ctx().fam_drink_id = 10;
         rig.enter(StateIndex::Cheer);
         const SessionContext& ctx = rig.ctx();
-        DG_CHECK_EQ(ctx.fam_rule_gauge, 0);
+        DG_CHECK_EQ(ctx.fam_rule_gauge, 2);
         DG_CHECK(ctx.fam_rule_gauge_trigger_due);
         DG_CHECK(ctx.forced_next_turn);
         DG_CHECK(trace_has(ctx, "fam_rule_gauge", "Cheer",
-                           "progress=0 trigger_due=true forced_next_turn=true"));
+                           "progress=2 trigger_due=true forced_next_turn=true"));
     }
     // RuleHooks::fam_rule_trigger still receives the recovered reference and
     // controls the applied progress/trigger; forced_next_turn stays rule policy.

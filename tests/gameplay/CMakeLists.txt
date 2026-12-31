@@ -190,6 +190,20 @@ if(TARGET dg_gameplay_session AND TARGET dg_fam_runtime)
     dg_warnings)
 endif()
 
+# p87 agent-43 recovered level/round/cost runtime-state module conformance test
+# (720 vectors from analysis/gameplay/p87_agent43_level_state_vectors.json).
+if(TARGET dg_fam_runtime)
+  add_executable(dg_p87_agent43_level_state_tests
+    p87_agent43_fam_level_state_test.cpp)
+  target_include_directories(dg_p87_agent43_level_state_tests PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/.."
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../src")
+  target_compile_features(dg_p87_agent43_level_state_tests PRIVATE cxx_std_17)
+  target_link_libraries(dg_p87_agent43_level_state_tests PRIVATE
+    dg_fam_runtime
+    dg_warnings)
+endif()
+
 # p16 agent-51 independent search/collection conformance harness (new files
 # only). The target auto-enables once the recovered native_* search API exists
 # in gameplay/search_collection.h; it is a safe no-op on branches without it.
@@ -399,5 +413,10 @@ if(NOT DG_TARGET_PS4)
   if(TARGET dg_p16_agent37_fam_session_test)
     add_test(NAME gameplay.p16_agent37_fam_session
       COMMAND dg_p16_agent37_fam_session_test)
+  endif()
+  if(TARGET dg_p87_agent43_level_state_tests)
+    add_test(NAME gameplay.p87_agent43_level_state_tests
+      COMMAND dg_p87_agent43_level_state_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/../../analysis/gameplay/p87_agent43_level_state_vectors.json")
   endif()
 endif()

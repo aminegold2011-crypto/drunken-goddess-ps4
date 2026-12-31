@@ -4,7 +4,11 @@
 // that have complete recovered evidence:
 //   * gauge advancement      -> fam::FamRuleGauge (AddFamRuleGauge 0x144deb110,
 //                               SetFamRuleGaugeClamped 0x144df71f0, default max
-//                               GetFamRuleGaugeMax 0x144df1660 = 3)
+//                               GetFamRuleGaugeMax 0x144df1660 = 3) and the
+//                               recovered MultiplyGlassAlcohol gauge multiplier
+//                               (handler 0x144dd4630 -> SetGaugeMultiplier
+//                               0x144df7260 [+0x638]/[+0x63c] ->
+//                               OnBartenderDrinkedForFamRuleGauge 0x144df2fa0)
 //   * reroll spend multiplier -> recovered BCS_FamSkillAbility_MultiplyCostCoin
 //                               item magnitude (rule 0001 = 2, rule 0002 = 3)
 //                               through fam::fam_cost_scaler (CostScaler
@@ -12,15 +16,14 @@
 //   * Femme's Blessing        -> 0x144dd55f0 comparator and 0x144deb260 max
 //                               down, rule 0017 text amount 10
 //
-// The rule 0001 gauge doubling and rule 0002 next-turn trigger are caller
-// policy backed by the shipped localized rule text
-// (analysis/gameplay/extracted/text/DA_LocalizeTextData_FamRule.json:
-// SYS_01RUL_01_01 "Progress toward triggering Femme's Deception is also
-// doubled", SYS_01RUL_02_01 "Femme's Deception will trigger next turn").
-// Per-glass vs turn-level gauge cadence and the full native GetRerollCost
-// epoch/cache/free-count/difficulty-multiplier path remain session blockers
-// (see reports/helpers/p16-agent-37.md); this adapter preserves the existing
-// session call policy while sourcing the math from the recovered runtime.
+// Rule 0001 and rule 0002 both ship a BCS_FamSkillAbility_MultiplyGlassAlcohol
+// effect (EventMagnitude 2.0 / 3.0). The native handler installs
+// max(round_half_even(2 * magnitude + 0.5) >> 1, 1) as the subsystem gauge
+// multiplier (+0x638) and gates it on the weak item pointer (+0x63c); the
+// drink-gauge handler multiplies the non-null Fam drinks count by that
+// multiplier. Rule 0002's localized text (SYS_01RUL_02_01) only mentions the
+// next-turn trigger, but the shipped effect magnitude still triples the gauge
+// gain. The rule 0002 next-turn trigger remains caller policy.
 //
 // Independent exe check for this slice:
 //   PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe 0x144dd5791..0x144dd57a4
@@ -32,7 +35,8 @@
 //   0x144dd57a6..0x144dd57af passes [rbx+0x4e8] (amount) to 0x144deb260.
 // The earlier p08 fam_runtime_recovered.json runtime_model.femme summary and
 // 0x144dd55f0 semantics inverted this as "only apply when playerAcc>famAcc";
-// p16 agent-21 corrected both (dossier sha256 86e603aa...6760d70, 136,997 B)
+// p16 agent-21 corrected both (dossier sha256 86e603aa...6760d70, 136,997 B;
+// p87 D1/D2 errata updated it to cd39ced1...4f34e8, 137,106 B)
 // to match the disassembly and SYS_01RUL_17_01 ("Unless you drink alcohol
 // stronger than Femme's ..."), which agree on <=.
 #pragma once
@@ -50,6 +54,11 @@ bool fam_session_rule_enabled(int rule_id);
 
 // Rule 0001 ("Double"): SYS_01RUL_01_01 doubles gauge progress.
 bool fam_session_rule_doubles_gauge_progress(int rule_id);
+
+// Recovered MultiplyGlassAlcohol gauge multiplier: enabled item effect
+// magnitude -> max(round_half_even(2 * magnitude + 0.5) >> 1, 1)
+// (rule 0001 => 2, rule 0002 => 3, all other rules => 1).
+int fam_session_rule_gauge_multiplier(int rule_id);
 
 // Rule 0002 ("Triple"): SYS_01RUL_02_01 triggers Femme's Deception next turn.
 bool fam_session_rule_forces_next_turn(int rule_id);
@@ -82,9 +91,10 @@ struct FamGaugeStepResult {
   int overflow_after = 0;
 };
 
-// Adds glasses_drunk_by_fam * (rule 0001 ? 2 : 1) to the gauge using the
-// recovered FamRuleGauge clamp/overflow arithmetic. The resulting
-// progress_after/trigger_due are passed through hook when present.
+// Adds glasses_drunk_by_fam * fam_session_rule_gauge_multiplier(rule) to the
+// gauge using the recovered FamRuleGauge clamp/overflow arithmetic (rule 0001
+// x2, rule 0002 x3). The resulting progress_after/trigger_due are passed
+// through hook when present.
 FamGaugeStepResult advance_fam_session_gauge(
     int progress_before, int glasses_drunk_by_fam, int active_fam_rule_id,
     const FamGaugeHook& hook = {});

@@ -11,7 +11,7 @@ and maps each finding to the recovered dossier (p06 search U01-U21, p07 scoring
 H1-H10/U01-U20, p08 Fam runtime/rule-0010/manifest-gaps/open-blockers).
 
 Baseline inventory: `analysis/gameplay/p16_agent57_cleanroom_inventory.json`
-(sha256 `4f8574f7cac31d3a2c255ac5be63b37cae5e922e8fb5516c7cae0444f8e05889`),
+(sha256 `601945631c17def94e769cafdb9765562f90ec0dfb435269aff1dad785619ad3`),
 generated deterministically by `tools/gameplay/p16_agent57_cleanroom_audit.py`
 at baseline commit `0b1f53703fc81e9db1e57f6b3ee78656155089d7`
 (`origin/agent-60/p16`, 2026-12-30T11:02:01Z).
@@ -65,7 +65,7 @@ committed source files and the three committed recovered JSON dossiers.
     grouping and agent-10 resolved H5/U05 base LP; p07 H5/U05 findings now
     resolve as `resolved`, 16 open blockers)
   - `analysis/gameplay/fam_runtime_recovered.json`
-    `86e603aac6f08e456c4cb07d07b152d1d7ec55aeabe93b5f65b2ea8eb6760d70` (136,997 B)
+    `cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8` (137,106 B; refreshed with p87 Fam rule/level recovery)
     (refreshed after agent-21 corrected the inverted p08 Femme rule predicate
     in `runtime_model.femme.rule` and `0x144dd55f0` semantics)
   - Note: the target-file snapshot and anchors remain the `0b1f537` baseline;
@@ -395,6 +395,11 @@ Commands run at baseline `0b1f537`:
   `SRCH-UNRES-U17` / `SRCH-U17-REMAIN` / `SRCH-REMAIN-01` are now `recovered`,
   and `SCOR-HYPO-H5` / `SCOR-UNRES-U05` / `SCOR-EV-LP` / `SCOR-H-LPRESOLVED`
   are `resolved`; summary counts updated above.
+- p95/p87 merge refresh (`--root <baseline 0b1f537 target snapshot + current
+  dossiers> --write-inventory`) ->
+  `wrote analysis/gameplay/p16_agent57_cleanroom_inventory.json (findings=231, sha256=601945631c17def94e769cafdb9765562f90ec0dfb435269aff1dad785619ad3)`;
+  refreshes the p08 `fam_runtime_recovered.json` pin to `cd39ced1...`
+  (137,106 B) and keeps all 231 baseline anchors resolved.
 - `--check` at the baseline target snapshot with current dossiers ->
   `OK: analysis/gameplay/p16_agent57_cleanroom_inventory.json matches current scan (findings=231, unclassified=0)`.
   In the merged tree, `--diff` reports drifted target files from other helper

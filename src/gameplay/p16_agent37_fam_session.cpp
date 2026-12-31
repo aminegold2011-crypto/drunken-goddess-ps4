@@ -2,6 +2,7 @@
 #include "gameplay/p16_agent37_fam_session.h"
 
 #include <algorithm>
+#include <cmath>
 #include <cstdint>
 #include <limits>
 
@@ -28,6 +29,32 @@ bool fam_session_rule_doubles_gauge_progress(int rule_id) {
   return rule_id == 1 && recovered_rule_enabled(rule_id);
 }
 
+int fam_session_rule_gauge_multiplier(int rule_id) {
+  const fam::RecoveredFamSkillItem* item =
+      fam::find_recovered_fam_skill_item(rule_id);
+  if (item == nullptr || !item->enabled) {
+    return 1;
+  }
+  int multiplier = 1;
+  for (const fam::RecoveredFamSkillEffect& effect : item->effects) {
+    if (effect.ability_class !=
+            "BCS_FamSkillAbility_MultiplyGlassAlcohol" ||
+        !effect.has_magnitude || !std::isfinite(effect.magnitude) ||
+        effect.magnitude <= 0.0) {
+      continue;
+    }
+    // 0x144dd4630: r8d = cvtss2si(2 * float(magnitude) + 0.5f) >> 1, min 1.
+    const float scaled =
+        (2.0f * static_cast<float>(effect.magnitude)) + 0.5f;
+    int rounded = static_cast<int>(std::nearbyint(scaled)) >> 1;
+    if (rounded < 1) {
+      rounded = 1;
+    }
+    multiplier = rounded;
+  }
+  return multiplier;
+}
+
 bool fam_session_rule_forces_next_turn(int rule_id) {
   return rule_id == 2 && recovered_rule_enabled(rule_id);
 }
@@ -43,7 +70,7 @@ FamGaugeStepResult advance_fam_session_gauge(
   const int clamped_before = std::max(0, progress_before);
   const int glasses = std::max(0, glasses_drunk_by_fam);
   out.step_multiplier =
-      fam_session_rule_doubles_gauge_progress(active_fam_rule_id) ? 2 : 1;
+      fam_session_rule_gauge_multiplier(active_fam_rule_id);
 
   fam::FamRuleGauge gauge;
   gauge.max_field = fam::kFamRuleGaugeDefaultMax;
