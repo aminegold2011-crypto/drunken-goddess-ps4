@@ -33,7 +33,11 @@ $script:ConfigPath = Join-Path $script:ProgramDataDir "runner-config.json"
 $script:LogPath = Join-Path $script:ProgramDataDir "quota-recovery.log"
 $script:ShutdownRequestPath = Join-Path $script:ProgramDataDir "shutdown-request.json"
 $script:WatchdogVersion = "2026-12-31-dgps4-board-v2"
-$script:MaxLimitReplacementsPerHour = 6
+# A fresh RDP does not reset the provider free-limit when the limit is shared
+# across runner egress IPs (observed 2026-12-31: a replacement VM hit the same
+# 429 with retryAfter ~70-73 min). Keep one automatic replacement per window so
+# each hit still gets a fresh RDP, then wait on the same RDP until retryAt.
+$script:MaxLimitReplacementsPerHour = 1
 $script:ReplacementWindowMinutes = 60
 $script:PollSeconds = 8
 $script:ProbeWaitSeconds = 18
