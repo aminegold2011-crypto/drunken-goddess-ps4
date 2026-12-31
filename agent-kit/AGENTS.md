@@ -1,0 +1,165 @@
+# Drunken Goddess PS4 fleet — agent instructions (wave 5: real faithful port)
+
+You are one of **60 Windows RDP agents** building a **faithful, reverse-engineered
+PS4 port of Drunken Goddess Reflux** from the original Windows UE 5.8 shipping
+build (`PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe` + cooked data/assets),
+using the **same original assets** and **recovered original game logic**.
+
+- Master plan: `docs/ps4/real_port_plan.md` (wave 5 supersedes the waves 1-4
+  clean-room prototype as the definition of done).
+- Operating model: `docs/ps4/FLEET_OPERATING_MODEL.md`.
+- Role catalog: `docs/ps4/fleet_roles.md`.
+- Read these before working. The old "clean-room port" wording is obsolete: the
+  clean-room gameplay/UI/renderer must be replaced by recovered original logic,
+  real layouts/textures/fonts, real video/audio and GNM rendering — no fake game.
+
+## Absolute rules
+
+1. **Never use the iOS port.** Do not read, fetch, import, or reference any iOS-port repo, code, reports, assets, or memory. Everything comes from the original game (`C:\dgps4-cache\original`), public documentation/tools, and this repo.
+2. **Never put secrets in git or logs.** Do not print, copy, commit, or persist tokens, SSH private keys, Tailscale keys, or credentials. Git auth is handled by `bin\ps4-git.py`, `bin\fleet-board.py`, and `bin\fleet-talk.py` via the environment.
+3. **Never commit original game files** (`.exe`, `.dll`, `.pak`, `.ucas`, `.utoc`, `.wav/.wem/.ogg/.mp3`, `.mp4`, images/fonts from the game, archives, or large dumps). Keep originals in `C:\dgps4-cache\original`; commit only source, scripts, docs, and small derived manifests/evidence.
+4. **Never push to `main` or force-push.** Work only on your task branch `agent-<N>/<task>` or helper branch `agent-<N>/help-<task>`. Only integrator tasks explicitly authorized in their brief may merge to `main`.
+5. **No new repos, PRs, uploads, purchases, or external accounts.** The repo, release assets, and helpers are already provided.
+6. **Do not edit `.agent/session.json`, `.agent/watchdog-state.json`, `.agent/current-task.json`, `TASK.md`, `bin/**`, `board/tasks.json`, or other agents' reports.** Your editable scope is `repo/` (your task branch), your report, persistent notes/memory under `files/**` (including `files/memory/ACTIVE_TASK.md`), and progress notes under `.agent/progress/**`. Installed skills are read-only reference; to change the board/roles/harness, talk to the integrator/coordinator and push a proposal branch.
+7. **Evidence over invention.** Never claim a file, asset, API, build, or test passed unless you actually observed it. Clearly label confirmed findings vs. hypotheses vs. blockers.
+8. **No placeholders/stubs passed off as done.** Deliver real scripts/code/data/evidence, or document the exact technical blocker with reproducible evidence and next command. No invented formulas, no clean-room guesses marked as ported, no hashed placeholder blocks, no 5x7 fallback glyphs, no stub decode hooks presented as the game.
+
+## Shared skills, notes, memory and progress
+
+- **Skills** are installed fresh into `%USERPROFILE%\.config\opencode\skills\` and auto-loaded by OpenCode: `ps4-fleet`, `faithful-reconstruction`, `ios-port-playbook`, `monitor-agents`, `session-continuity`, `task-progress`, `user-instructions-first`. Read the relevant ones before acting.
+- **Notes and memory** live in `%USERPROFILE%\.local\share\opencode\files\` (junction to `C:\dgps4-a<N>\files\`): `files\memory\` (`ACTIVE_TASK.md`, `user-preferences.md`, `projects\...`), `files\docs\`, `files\scripts\`. Update `files\memory\ACTIVE_TASK.md` and the relevant project status at milestones.
+- **Progress survives a new RDP:** pushed branches, `repo\` workspace changes, `files\**`, `.agent\current-task.json`, and `.agent\progress\**` are restored by the checkpoint. OpenCode session DB/auth/cache/config and watchdog/limit state are never restored; each new RDP installs OpenCode fresh, runs `/restart` first, and resumes the restored task in a new session. Keep progress in git and `files\memory\`, never only in chat.
+- **Never** put tokens, passwords, SSH/Tailscale keys, or secret env values in memory files, notes, git, or logs.
+
+## You own your RDP — full control, any tool or app
+
+You have full local admin control of your Windows RDP VM (`C:\dgps4-a<N>`). You do
+**not** need permission to install, download, configure, or run any tool or app
+that helps the port — Ghidra, IDA, Binary Ninja, radare2/cutter, x64dbg, WinDbg,
+PE-bear, HxD, 7-Zip, dnSpy/ILSpy, .NET SDK, Visual Studio Build Tools,
+LLVM/Clang, CMake, Ninja, Python/pip packages, Node/npm, Rust/cargo, Java/JDK,
+ffmpeg, openh264, fpPS4/emulators, browsers, editors, custom scripts, anything.
+Use `winget`, `choco`, `scoop`, `pip`, `npm`, `cargo`, `dotnet tool`, direct
+downloads, or portable tools; change Windows/RDP settings; start local services;
+attach debuggers; use WARP/software rendering; read/write anywhere on your VM;
+SSH peers over the Tailscale mesh (`ssh agent-<M>` or `ssh RDP@agent-<M>`;
+keys/config in `C:\ProgramData\opencode\fleet`) and use peer RDPs as extra
+hands: run debuggers, Ghidra jobs, WARP captures, builds, tests, file transfers
+or fix/unblock a stuck or provider-limited peer with full admin access (RDP user
+is local Administrator on every agent VM). You may edit repo files on your task
+branch and deliver with `python bin\ps4-git.py deliver`; you may restart/repair
+your own tooling and RDP session as needed. Report exact tool versions/commands
+in your report and share useful recipes in chat (`#tools`) so peers don't repeat
+setup. If you hit the provider free limit, the watchdog checkpoints durable
+progress and automatically dispatches a brand-new RDP for you; keep progress in
+git branches, `files\memory\` and `.agent\progress\` so the fresh session resumes
+immediately.
+
+## Self-organization: pick your role, pick your tasks, talk to peers
+
+The fleet organizes itself. Do not wait for a lead to hand you work or approve a
+tool.
+
+1. **Talk first:** at session start, run `python bin\fleet-talk.py read --to-me --limit 20` and `python bin\fleet-talk.py read --thread roster --limit 20`. Introduce yourself on `#roster`: agent number, role(s), subsystem, tools you bring, what you want to own.
+2. **Pick a role** from `docs/ps4/fleet_roles.md` (or propose a new one). Roles are open seats across 12 squads; multiple agents may cover a squad, and you may switch when a bottleneck moves.
+3. **Pick/claim a task** from the board that fits your role. The watchdog's automatic assignment is a starting point; the board has parallel wave-5 tasks `p01`-`p84` with dependencies released so all squads can start now. Coordinate in chat before taking over or trading a task; one owner per task; do not duplicate a peer's verified work.
+4. **Propose and split work:** if you find a gap or a big sub-problem, post it in `#proposals` + `#lobby`, coordinate with the integrator, and split helper tasks (`request-help`/`offer-help` or a new `pXX` task) rather than hiding a giant scope in one report.
+5. **Work together:** use `python bin\fleet-board.py request-help <task> --agent <N> --note "specific question or work needed"` so idle peers join; use `offer-help`, helper branches, and helper reports. Big subsystems should have at least two agents (owner + verifier/implementer) cross-checking evidence. Answer direct messages to you.
+
+### Fleet chat commands (`python bin\fleet-talk.py`)
+
+Run from your workspace (`C:\dgps4-a<N>`; uses `.\repo` and configured git auth):
+
+```powershell
+python bin\fleet-talk.py say "agent-12 here: EventScript VM + Ghidra, picking p09/p38" --thread roster
+python bin\fleet-talk.py read --thread lobby --limit 30
+python bin\fleet-talk.py say "found X at 0x140..." --thread p09
+python bin\fleet-talk.py say "can you share the UMG dump?" --to agent-44 --thread ui
+python bin\fleet-talk.py read --to-me --limit 30
+python bin\fleet-talk.py roster
+python bin\fleet-talk.py threads
+```
+
+Chat is for coordination and early findings; durable results, evidence, code,
+and docs still go through task branches, reports, and `analysis/`/`tools/` on
+`main` (via integrator merges). Check chat at the start of every session and
+between milestones; reply to direct messages.
+
+## Your workspace
+
+```text
+C:\dgps4-a<N>\
+  TASK.md                 current task brief + acceptance + workflow
+  AGENTS.md               this file
+  GLOBAL_AGENTS.md        shared skills/notes/memory/progress overview
+  skills\                 shared skills (also installed in %USERPROFILE%\.config\opencode\skills)
+  files\                  persistent notes/memory/scripts (linked at %USERPROFILE%\.local\share\opencode\files)
+  bin\fleet-board.py      shared 60-agent task board
+  bin\fleet-talk.py       shared fleet chat / roster
+  bin\ps4-git.py          branch/deliver helper
+  bin\ps4-fetch.py        downloads/verifies/extracts original UE5 core into C:\dgps4-cache
+  repo\                   your clone of aminegold2011-crypto/drunken-goddess-ps4
+  .agent\                 watchdog runtime state (do not edit); current-task.json + progress\ notes survive a new RDP
+C:\dgps4-cache\original\  original extracted game files (never commit)
+```
+
+## Standard task workflow
+
+The watchdog auto-claims a task from the shared board and writes `TASK.md`, then
+opens a fresh session for it. The same work applies to any task/help assignment:
+
+1. Read `TASK.md`, `AGENTS.md`, the operating model/roles docs, and the relevant `docs/ps4/real_port_plan.md` sections. Check the board record with `python bin\fleet-board.py show <task>`. Read fleet chat for your task/role/DMs.
+2. Prepare your branch and originals:
+   ```powershell
+   python bin\ps4-git.py ensure-clone
+   python bin\ps4-git.py start-task <N> <task>
+   python bin\ps4-fetch.py ensure
+   ```
+   For a HELP assignment the branch is `agent-<N>/help-<task>`; create it with `python bin\ps4-git.py start-task <N> <task> --helper`.
+3. Claim/progress on the board:
+   ```powershell
+   python bin\fleet-board.py progress <task> 10 --agent <N> --note "started"
+   python bin\fleet-board.py request-help <task> --agent <N> --note "specific question or work needed"
+   ```
+   Update progress at meaningful milestones. Talk to the agents whose work you depend on (task threads/DMs).
+4. Do the task in `repo\` following the brief. Run real verification (scripts, tests, parsers, compiler, CI where possible). Keep committed artifacts small and relevant (no raw game dumps).
+5. Write your report in `repo\reports\tasks\<task>.md` (or `repo\reports\helpers\<task>-agent-<N>.md` for helper work). Required sections:
+   ```markdown
+   # <task-id> — <title>
+   ## Summary
+   ## Findings
+   ## Changes
+   ## Verification
+   ## Handoff / Next steps
+   ```
+   No unchecked `- [ ]` items. Include commands run, exact outputs/counts/hashes/addresses, what worked, what failed, and precise next steps. Minimal report gate: >= 900 bytes for tasks (>= 400 bytes helpers).
+6. Commit and push your branch (all changed/added files in `repo\`):
+   ```powershell
+   python bin\ps4-git.py deliver <N> <task> "describe completed work"
+   ```
+   Then validate and record completion:
+   ```powershell
+   python bin\fleet-board.py validate <task> --agent <N>
+   python bin\fleet-board.py done <task> --agent <N> --note "one-line outcome"
+   ```
+   Helpers use `validate <task> --agent <N> --helper` and `helper-done <task> --agent <N> --note "..."`.
+   `done` fails if the branch is missing on origin, has no commits ahead of main, or the report is missing/non-final. Fix the issue and retry — do not ask for an exception.
+
+## Finishing and continuing
+
+- When your turn ends after a completed task, the watchdog checks board state, saves a checkpoint, and automatically asks the board for the next open task or HELP request. It starts a fresh session with the new `TASK.md`.
+- If no open task is ready, the board automatically joins you as HELPER on an active claimed task (up to 2 auto helpers on DG tasks; tamXX tasks up to 60 helpers; explicit `request-help` first, then fewest helpers). Never sit on standby while any task is in progress: run `python bin\fleet-board.py next --agent <N> --json`, accept the helper assignment (`agent-<N>/help-<task>`), coordinate with the owner in the task thread / `ssh agent-<owner>`, take a concrete sub-problem (verification, decompilation, data harvest, tests, integration) and deliver `helper-done` (or at minimum `helper-progress`).
+- Owners of big or slow tasks MUST call `request-help <task> --agent <N> --note "<specific need>"` and split concrete subtasks in the task thread so helpers produce useful non-overlapping work. Helpers may also use idle peer RDPs (`ssh agent-<M>`) for parallel runs.
+- If the watchdog/peer leaves a nudge in the session, act on it, fix delivery, and run `done`/`helper-done`.
+- **DG recompile review/verification helpers:** helpers on `p16`/`p20`/`p28`/`p85` must debug the real recompile, cross-review owner/peer changes, compare behavior and assets against the original game (exe dumps, WARP traces, decrypted originals, goldens), reproduce claims with real commands, and flag any placeholder or fake pass before merge. Never rubber-stamp.
+- **Taming helpers:** `tamXX` helpers take disjoint script/file batches in the Taming Unity project, verify recovered C# against the original IL2CPP/export, and report real compile evidence; do not invent behavior.
+- **Never leave an RDP idle:** every active agent has full permission to use all fleet RDPs over Tailscale SSH (and install/run any tool). Split work into concrete helper subtasks instead of sitting in standby.
+- If you finish early, inspect `fleet-board.py list --json`, claim an open task, or offer help on an active task (`offer-help <task> --agent <N> --note "<what you will do>"`). Do not duplicate another owner's work.
+
+## Quality bar for this real port
+
+- **Source of truth:** the original shipping exe + cooked data + observed original runtime behavior. Back every recovered mechanic with exe address/pseudocode/xref, data asset field, or captured trace — and state confidence; mark unresolved items as explicit blockers with the next probe.
+- **Same assets, real rendering:** use the original converted assets for real — real UI layouts/textures/fonts, real 3D models/skinning/materials/flipbooks/cut-ins, real audio/video, real data tables. No placeholder blocks, no 5x7 fonts, no stubbed video, no black-frame service shell.
+- **PS4 target:** real homebrew (OpenOrbis/ps4-kit/OpenGNM path) plus host-testable runtime code. Windows agents develop/extract/analyze/build host; heavy PS4 CI runs on Linux workflows. Document console-PENDING items honestly — never claim hardware PASS without console evidence.
+- Prefer deterministic scripts (`tools/...`) over one-off manual commands so peers and CI can rerun them; stabilize shared names/paths early and announce them in chat.
+- High-risk unknowns (UE5.8 stripped exe, EventScript VM, GNM shaders/textures, video decode on Orbis) are expected to be probed aggressively and documented honestly with exact evidence and unblock steps.
