@@ -1551,9 +1551,11 @@ if ($script:Cfg.ContainsKey("simpleTask") -and $script:Cfg["simpleTask"]) {
 $script:SimpleMode = [bool]$script:SimpleTask
 $script:SimpleDisableParts = @()
 if ($script:Cfg.ContainsKey("noSkills") -and [bool]$script:Cfg["noSkills"]) { $script:SimpleDisableParts += "no skills" }
+elseif ($script:Cfg.ContainsKey("reaSkillOnly") -and [bool]$script:Cfg["reaSkillOnly"]) { $script:SimpleDisableParts += "REA skill only" }
+else { $script:SimpleDisableParts += "skills enabled" }
 if ($script:Cfg.ContainsKey("noMcp") -and [bool]$script:Cfg["noMcp"]) { $script:SimpleDisableParts += "no MCP" }
-$script:SimpleDetail = "MCP + skills configured"
-if ($script:SimpleDisableParts.Count -gt 0) { $script:SimpleDetail = ($script:SimpleDisableParts -join ", ") }
+else { $script:SimpleDisableParts += "MCP enabled" }
+$script:SimpleDetail = ($script:SimpleDisableParts -join ", ")
 
 if (-not (Test-Path -LiteralPath $script:AgentDir)) {
   New-Item -ItemType Directory -Force -Path $script:AgentDir | Out-Null

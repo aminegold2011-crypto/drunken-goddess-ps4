@@ -6,7 +6,8 @@ param(
   [string]$WorkDir = "C:\dgps4-a1",
   [switch]$SkillsOnly,
   [switch]$NoSkills,
-  [switch]$NoMcp
+  [switch]$NoMcp,
+  [switch]$ReaSkillOnly
 )
 
 $ErrorActionPreference = "Stop"
@@ -252,6 +253,8 @@ foreach ($stale in @((Join-Path $programDataDir "AGENTS.md"))) {
 # Single source of skills: keep REA's reverse-engineer-anything skill created by
 # configure-rea.ps1 in ProgramData\skills and merge the shared kit skills there.
 # With -NoSkills (MCP-only mode) remove all skills instead and deploy none.
+# With -ReaSkillOnly keep only the REA reverse-engineer-anything skill and never
+# deploy shared kit skills.
 $programDataSkills = Join-Path $programDataDir "skills"
 if ($NoSkills) {
   if (Test-Path -LiteralPath $programDataSkills) {
@@ -266,6 +269,24 @@ if ($NoSkills) {
     }
   }
   Write-Host "NoSkills mode: removed all skills from ProgramData and runner profiles"
+} elseif ($ReaSkillOnly) {
+  if (-not (Test-Path -LiteralPath (Join-Path $programDataSkills "reverse-engineer-anything\SKILL.md"))) {
+    throw "REA skill reverse-engineer-anything not found in $programDataSkills"
+  }
+  Get-ChildItem -LiteralPath $programDataSkills -Force | Where-Object { $_.Name -ne "reverse-engineer-anything" } | ForEach-Object {
+    Remove-Item -LiteralPath $_.FullName -Recurse -Force -ErrorAction SilentlyContinue
+  }
+  foreach ($runnerSkills in @(
+    (Join-Path $env:USERPROFILE ".config\opencode\skills"),
+    (Join-Path $env:USERPROFILE ".agents\skills")
+  )) {
+    if (Test-Path -LiteralPath $runnerSkills) {
+      Get-ChildItem -LiteralPath $runnerSkills -Force | Where-Object { $_.Name -ne "reverse-engineer-anything" } | ForEach-Object {
+        Remove-Item -LiteralPath $_.FullName -Recurse -Force -ErrorAction SilentlyContinue
+      }
+    }
+  }
+  Write-Host "ReaSkillOnly mode: ProgramData\skills contains only reverse-engineer-anything (shared skills disabled)"
 } else {
   New-Item -ItemType Directory -Force -Path $programDataSkills | Out-Null
   $sourceSkills = Join-Path $sourceKit "skills"
@@ -305,6 +326,9 @@ if ($NoSkills) {
   Write-Host "NoSkills mode: RDP profile has no skills directory ($rdpSkillsDir)"
 } else {
   Install-ProfileSkills -SourceSkills $programDataSkills -ProfileCfgDir $rdpCfgDir
+  if ($ReaSkillOnly) {
+    Write-Host "ReaSkillOnly mode: RDP profile skills contains only reverse-engineer-anything ($rdpSkillsDir)"
+  }
 }
 Remove-ProfileFilesLink -ProfileDir $rdpHome
 
@@ -350,6 +374,8 @@ if ($NoMcp) {
 }
 if ($NoSkills) {
   Write-Host "Skills: disabled (-NoSkills); no skills directory deployed to ProgramData or RDP profile; fresh per-RDP local share folder at %USERPROFILE%\.local\share\opencode\files (never copied from phone/repo and never restored)."
+} elseif ($ReaSkillOnly) {
+  Write-Host "Skills: REA skill only (reverse-engineer-anything); shared kit skills disabled (-ReaSkillOnly); fresh per-RDP local share folder at %USERPROFILE%\.local\share\opencode\files (never copied from phone/repo and never restored)."
 } else {
   Write-Host "Skills: REA + shared skills installed into ProgramData and RDP profile .config\opencode\skills; fresh per-RDP local share folder at %USERPROFILE%\.local\share\opencode\files (never copied from phone/repo and never restored)."
 }
@@ -359,6 +385,8 @@ if ($NoSkills -and $NoMcp) {
   Write-Host "RDP profile configs: $rdpCfgDir (user=$RdpUser, profile=$rdpHome) - fresh config (no skills; no MCP)."
 } elseif ($NoSkills) {
   Write-Host "RDP profile configs: $rdpCfgDir (user=$RdpUser, profile=$rdpHome) - fresh config (MCP only; no skills)."
+} elseif ($ReaSkillOnly) {
+  Write-Host "RDP profile configs: $rdpCfgDir (user=$RdpUser, profile=$rdpHome) - fresh config (MCP + REA skill only; no shared skills)."
 } else {
   Write-Host "RDP profile configs: $rdpCfgDir (user=$RdpUser, profile=$rdpHome) - fresh config (MCP) + skills."
 }

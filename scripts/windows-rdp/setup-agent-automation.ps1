@@ -14,7 +14,8 @@ param(
   [string]$WorkDir = "C:\dgps4-a1",
   [string]$SimpleTask = "",
   [switch]$NoSkills,
-  [switch]$NoMcp
+  [switch]$NoMcp,
+  [switch]$ReaSkillOnly
 )
 
 $ErrorActionPreference = "Stop"
@@ -75,6 +76,16 @@ function Install-RdpProfileAssets {
       }
     }
     Write-Host "NoSkills mode: MCP config only; no skills deployed to $skillsDst"
+  } elseif ($ReaSkillOnly) {
+    if (-not (Test-Path -LiteralPath (Join-Path $skillsSrc "reverse-engineer-anything\SKILL.md"))) {
+      throw "REA skill reverse-engineer-anything not found at $skillsSrc"
+    }
+    Get-ChildItem -LiteralPath $skillsSrc -Force | Where-Object { $_.Name -ne "reverse-engineer-anything" } | ForEach-Object {
+      Remove-Item -LiteralPath $_.FullName -Recurse -Force -ErrorAction SilentlyContinue
+    }
+    Copy-TreeMirror -Source $skillsSrc -Destination $skillsDst
+    try { & icacls.exe $skillsDst /grant "*S-1-5-11:(OI)(CI)RX" /T /Q | Out-Null } catch {}
+    Write-Host "ReaSkillOnly mode: installed MCP + REA skill only into $skillsDst (from $skillsSrc)"
   } elseif (Test-Path -LiteralPath $skillsSrc) {
     Copy-TreeMirror -Source $skillsSrc -Destination $skillsDst
     try { & icacls.exe $skillsDst /grant "*S-1-5-11:(OI)(CI)RX" /T /Q | Out-Null } catch {}
@@ -187,6 +198,7 @@ $config = [ordered]@{
   simpleTask = [string]$SimpleTask
   noSkills = [bool]$NoSkills
   noMcp = [bool]$NoMcp
+  reaSkillOnly = [bool]$ReaSkillOnly
 }
 $json = $config | ConvertTo-Json -Depth 5
 [IO.File]::WriteAllText($configPath, $json, (New-Object System.Text.UTF8Encoding -ArgumentList $false))
@@ -577,7 +589,9 @@ Write-Host "Agent number: $AgentNumber (agent-$AgentNumber)"
 Write-Host "RDP profile: $userHome"
 Write-Host "Model variant: opencode/deepseek-v4.1-flash-free#max"
 if ($SimpleTask) {
-  if ($NoSkills -and $NoMcp) {
+  if ($ReaSkillOnly) {
+    Write-Host "Watchdog simple-task mode: prompt='$SimpleTask' (REA MCP + REA skill only, no shared skills; no checkpoint restore/board/repo task setup)."
+  } elseif ($NoSkills -and $NoMcp) {
     Write-Host "Watchdog simple-task mode: prompt='$SimpleTask' (OpenCode only: no skills, no MCP; no checkpoint restore/board/repo task setup)."
   } elseif ($NoSkills) {
     Write-Host "Watchdog simple-task mode: prompt='$SimpleTask' (MCP only, no skills; no checkpoint restore/board/repo task setup)."
