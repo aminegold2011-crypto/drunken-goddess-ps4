@@ -135,16 +135,19 @@ DG_TEST(soul_availability_and_fixed_spots) {
     if (ice1 == nullptr || ice2 == nullptr || lust5 == nullptr || charity == nullptr) return;
 
     SearchState win = active_state(catalog, false);
+    // Native eligibility does not read AppearOn; Win with 0 coins is eligible
+    // but unaffordable (0 < 10 required).
     SoulAvailability av = evaluate_soul_availability(catalog, win, *ice1, hooks);
-    DG_CHECK(!av.eligible);
+    DG_CHECK(av.eligible);
     DG_CHECK(!av.available);
-    DG_CHECK(!av.affordable);  // 0 coins < 10 required
-    DG_CHECK(contains_text(av.reasons, "appear_on"));
+    DG_CHECK(!av.affordable);
+    DG_CHECK(!contains_text(av.reasons, "appear_on"));
     DG_CHECK(contains_text(av.reasons, "insufficient_coins"));
     win.coins = 10;
     av = evaluate_soul_availability(catalog, win, *ice1, hooks);
-    DG_CHECK(!av.eligible);  // appearance still wrong
+    DG_CHECK(av.eligible);
     DG_CHECK(av.affordable);
+    DG_CHECK(av.available);
 
     SearchState lose = active_state(catalog, true);
     lose.coins = 5;
@@ -165,7 +168,10 @@ DG_TEST(soul_availability_and_fixed_spots) {
     win.ever_acquired_souls.push_back("SOULS_UNIQUE_ICE01");
     win.coins = 10;
     av = evaluate_soul_availability(catalog, win, *ice2, hooks);
-    DG_CHECK(!av.eligible);  // wrong appear_on too
+    // RequiredSoulIDs checks acquired count >= 1; an ever-only entry without
+    // owned/count does not satisfy it, and eligibility is AppearOn-agnostic.
+    DG_CHECK(!av.eligible);
+    DG_CHECK(contains_text(av.reasons, "required_soul"));
     lose.ever_acquired_souls.push_back("SOULS_UNIQUE_ICE01");
     av = evaluate_soul_availability(catalog, lose, *ice2, hooks);
     DG_CHECK(!av.eligible);
@@ -259,8 +265,11 @@ DG_TEST(soul_availability_and_fixed_spots) {
     lose.coins = 20;
     lose.owned_souls.push_back("SOULS_UNIQUE_ICE01");
     offers = souls_available_at_spot(catalog, lose, "ToiletMirror", hooks);
-    DG_CHECK_EQ(offers.soul_ids.size(), static_cast<std::size_t>(1));
-    DG_CHECK_EQ(offers.soul_ids[0], "SOULS_UNIQUE_ICE02");
+    // Unique souls may be re-acquired; owning ICE01 also unlocks ICE02's
+    // RequiredSoulIDs check, so both fixed-spot souls are offered.
+    DG_CHECK_EQ(offers.soul_ids.size(), static_cast<std::size_t>(2));
+    DG_CHECK_EQ(offers.soul_ids[0], "SOULS_UNIQUE_ICE01");
+    DG_CHECK_EQ(offers.soul_ids[1], "SOULS_UNIQUE_ICE02");
 
     offers = souls_available_at_spot(catalog, lose, "Nope", hooks);
     DG_CHECK(!offers.ok);
@@ -393,7 +402,21 @@ DG_TEST(soul_acquire_grants_effects_and_reject) {
     DG_CHECK(events_have_known_rules(result.events));
     DG_CHECK_EQ(result.acquire_script, "");
 
+    // Unique souls are re-acquirable: count increments and coins are charged.
+    state.coins = 50;
     result = acquire_soul(catalog, state, "SOULS_UNIQUE_ENVY01", hooks);
+    DG_CHECK(result.ok);
+    DG_CHECK_EQ(result.coin_spent, 50);
+    DG_CHECK_EQ(state.coins, 0);
+    DG_CHECK_EQ(state.acquired_soul_count("SOULS_UNIQUE_ENVY01"), 2);
+    DG_CHECK_EQ(count_event(result.events, EventType::SoulAcquired), 1);
+
+    // Non-unique souls reject when already owned (acquired count > 0).
+    state.coins = 100;
+    result = acquire_soul(catalog, state, "SOULS_COMMON_MISER01", hooks);
+    DG_CHECK(result.ok);
+    DG_CHECK_EQ(state.coins, 50);
+    result = acquire_soul(catalog, state, "SOULS_COMMON_MISER01", hooks);
     DG_CHECK(!result.ok);
     DG_CHECK(result.error == AcquireError::AlreadyOwned);
     DG_CHECK_EQ(count_event(result.events, EventType::SoulAcquireDenied), 1);
@@ -521,9 +544,13 @@ DG_TEST(key_acquire_flow_variants) {
     state.demo_build = true;
     flow = key_acquire_flow(catalog, state, "SOULS_SPECIAL_GOLD01");
     DG_CHECK(flow.valid);
-    DG_CHECK(flow.used_demo_branch);
-    DG_CHECK_EQ(flow.prerender, "T_PRERENDER_CRIME");
-    DG_CHECK_EQ(flow.prerender_se, "CRIME");
+    DG_CHECK(flow.demo_branch);
+    // DemoBuild is constant false in the shipped exe; the live gold-key flow
+    // always uses the punishment prerender.
+    DG_CHECK(!flow.used_demo_branch);
+    DG_CHECK_EQ(flow.prerender, "T_PRERENDER_PUNISHMENT");
+    DG_CHECK_EQ(flow.prerender_se, "T_PRERENDER_PUNISHMENT");
+    DG_CHECK_EQ(flow.key_item_id, "KEY_GOLD");
     DG_CHECK_EQ(count_event(flow.events, EventType::KeyAcquireFlowSelected), 1);
 }
 
@@ -620,15 +647,25 @@ DG_TEST(level_progression_and_completion) {
     grant = grant_key_item(catalog, state, "KEY_GODDESS_FRAGMENT");
     DG_CHECK(grant.granted);
     DG_CHECK(state.owns_drink(120));
+    // Level 3 has bRequireScriptApproval: the gate is checked before the win
+    // threshold and approval skips that threshold entirely (even at 0 wins).
     check = check_level_advance(catalog, state, hooks);
-    DG_CHECK(check.reason == LevelAdvanceDeny::InsufficientLevelWins);
+    DG_CHECK(check.reason == LevelAdvanceDeny::ScriptApprovalRequired);
+    state.script_approved_levels.push_back(3);
+    check = check_level_advance(catalog, state, hooks);
+    DG_CHECK(check.can_advance);
+    DG_CHECK_EQ(check.next_level, 4);
+    // Attempting advance while unapproved reports ScriptApprovalRequired and
+    // clears any stale approval for the attempted level.
+    state.script_approved_levels.clear();
     state.level_win_count = 3;
     check = check_level_advance(catalog, state, hooks);
     DG_CHECK(check.reason == LevelAdvanceDeny::ScriptApprovalRequired);
     adv = advance_level(catalog, state, hooks);
     DG_CHECK(!adv.ok);
     DG_CHECK(adv.deny == LevelAdvanceDeny::ScriptApprovalRequired);
-    state.script_approved_levels.push_back(3);
+    approve_level_advance(state, 3);
+    DG_CHECK(state.script_approved_levels == std::vector<int>({3}));
     check = check_level_advance(catalog, state, hooks);
     DG_CHECK(check.can_advance);
     DG_CHECK_EQ(check.next_level, 4);
@@ -746,4 +783,113 @@ DG_TEST(level_progression_and_completion) {
     DG_CHECK_EQ(status.special_drinks_unlocked, 3);
     DG_CHECK_EQ(status.rabbits_visited, 2);
     DG_CHECK_EQ(status.rabbits_total, 8);
+}
+
+DG_TEST(recovered_p08_native_counter_rules) {
+    // OnUpdateAlcohol 0x144e20da0: value = clamp(trunc(alcohol/denom)+1, 1, rule.max)
+    // written to both max (sm+0x74) and current (sm+0x78).
+    NativeAlcoholRule rule;
+    rule.alcohol_current = 12;
+    rule.denominator = 5;
+    rule.max_search_count = 4;
+    int max_count = 4;
+    int current_count = 4;
+    NativeCounterOutcome out =
+        native_on_update_alcohol(rule, max_count, current_count);
+    DG_CHECK(!out.skipped);
+    DG_CHECK(out.changed);
+    DG_CHECK(out.max_changed);
+    DG_CHECK(out.current_changed);
+    DG_CHECK_EQ(out.old_max, 4);
+    DG_CHECK_EQ(out.new_max, 3);
+    DG_CHECK_EQ(out.old_current, 4);
+    DG_CHECK_EQ(out.new_current, 3);
+    DG_CHECK_EQ(max_count, 3);
+    DG_CHECK_EQ(current_count, 3);
+
+    // Negative dividend uses signed idiv truncation toward zero (-7/5 = -1 -> 0
+    // -> clamped low to 1).
+    rule.alcohol_current = -7;
+    out = native_on_update_alcohol(rule, max_count, current_count);
+    DG_CHECK_EQ(out.new_max, 1);
+    DG_CHECK_EQ(out.new_current, 1);
+    // High clamp against rule.max_search_count, not the previous max slot.
+    rule.alcohol_current = 100;
+    rule.max_search_count = 4;
+    max_count = 2;
+    current_count = 5;
+    out = native_on_update_alcohol(rule, max_count, current_count);
+    DG_CHECK_EQ(out.new_max, 4);
+    DG_CHECK_EQ(out.new_current, 4);
+    DG_CHECK_EQ(max_count, 4);
+    DG_CHECK_EQ(current_count, 4);
+
+    // Denominator 0, flag_1f2, flag_213 and !drinker_ready all skip untouched.
+    rule.alcohol_current = 12;
+    max_count = 2;
+    current_count = 3;
+    rule.denominator = 0;
+    out = native_on_update_alcohol(rule, max_count, current_count);
+    DG_CHECK(out.skipped);
+    DG_CHECK(!out.changed);
+    DG_CHECK_EQ(max_count, 2);
+    DG_CHECK_EQ(current_count, 3);
+    rule.denominator = 5;
+    out = native_on_update_alcohol(rule, max_count, current_count, true, false, true);
+    DG_CHECK(out.skipped);
+    out = native_on_update_alcohol(rule, max_count, current_count, false, true, true);
+    DG_CHECK(out.skipped);
+    out = native_on_update_alcohol(rule, max_count, current_count, false, false, false);
+    DG_CHECK(out.skipped);
+    DG_CHECK_EQ(max_count, 2);
+    DG_CHECK_EQ(current_count, 3);
+
+    // ReduceSearchCount 0x144e1b8d0: skip flag consumed once; otherwise
+    // decrements with no lower clamp.
+    int reduce_count = 1;
+    bool skip_next = false;
+    out = native_reduce_search_count(reduce_count, skip_next);
+    DG_CHECK(!out.skipped);
+    DG_CHECK_EQ(reduce_count, 0);
+    out = native_reduce_search_count(reduce_count, skip_next);
+    DG_CHECK_EQ(reduce_count, -1);
+    DG_CHECK(out.changed);
+    skip_next = true;
+    out = native_reduce_search_count(reduce_count, skip_next);
+    DG_CHECK(out.skipped);
+    DG_CHECK_EQ(reduce_count, -1);
+    DG_CHECK(!skip_next);
+    out = native_reduce_search_count(reduce_count, skip_next);
+    DG_CHECK_EQ(reduce_count, -2);
+
+    // ClearSearchCount 0x144e1a020: no-op when <= 0, else 0 + exhausted event.
+    int clear_count = 0;
+    out = native_clear_search_count(clear_count);
+    DG_CHECK(out.skipped);
+    clear_count = -2;
+    out = native_clear_search_count(clear_count);
+    DG_CHECK(out.skipped);
+    DG_CHECK_EQ(clear_count, -2);
+    clear_count = 3;
+    out = native_clear_search_count(clear_count);
+    DG_CHECK(!out.skipped);
+    DG_CHECK(out.changed);
+    DG_CHECK(out.current_changed);
+    DG_CHECK(out.exhausted_changed);
+    DG_CHECK_EQ(clear_count, 0);
+
+    // CanResumeFromSave 0x144e181a0.
+    DG_CHECK(native_can_resume_from_save(true, 7, true));
+    DG_CHECK(native_can_resume_from_save(true, 8, true));
+    DG_CHECK(!native_can_resume_from_save(false, 7, true));
+    DG_CHECK(!native_can_resume_from_save(true, 6, true));
+    DG_CHECK(!native_can_resume_from_save(true, 7, false));
+
+    // ApproveLevelAdvance 0x144e29b80 sets the approval flag once.
+    Catalog catalog = default_catalog();
+    SearchState state = make_initial_state(catalog);
+    approve_level_advance(state, 3);
+    approve_level_advance(state, 3);
+    DG_CHECK_EQ(state.script_approved_levels.size(), static_cast<std::size_t>(1));
+    DG_CHECK_EQ(state.script_approved_levels[0], 3);
 }

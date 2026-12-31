@@ -1,0 +1,52 @@
+{
+  "files": [
+    {
+      "bytes": 81869,
+      "name": "package-report.json",
+      "sha256": "9a63c5c4a128515573c22e8312cc6515c25157e3f0d065798037af6954f6fac3"
+    },
+    {
+      "bytes": 2575,
+      "name": "build-info.txt",
+      "sha256": "21026ceb931951de6de29a451c4962aa90eccdc11ffdc0e5048e390a54d917e4"
+    },
+    {
+      "bytes": 5052,
+      "name": "reproduce.sh",
+      "sha256": "6606ca9d9f0443f2b562cf30b702ec1946d85e99a19237d4d938176dc5a2200b"
+    }
+  ],
+  "generated_utc": "2026-12-30T18:34:45Z",
+  "join": {
+    "command": "python scripts/ps4/release_split.py join --release-dir <release-dir> --out <path>/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "sha256sums": "SHA256SUMS.txt",
+    "verify_command": "python scripts/ps4/release_split.py verify --release-dir <release-dir>"
+  },
+  "package": {
+    "bytes": 2578644992,
+    "magic": "7f434e54",
+    "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "sha256": "50899a05d768fdf0506a2ab271d79dea1bc23dc1eeebfa0601ae2f2c126e9d2e"
+  },
+  "parts": [
+    {
+      "bytes": 1992294400,
+      "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-aa",
+      "sha256": "038621cbf251440f578bbb25e4061ec8e75827d8ba8789952a065fdd8e8ee2f3"
+    },
+    {
+      "bytes": 586350592,
+      "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-ab",
+      "sha256": "87b7bd293aaa55e3bfbc32dd12bbfd0f5f9e61c5e10b03fe80e041c099209638"
+    }
+  ],
+  "schema": "dg.ps4-release-split/1",
+  "split": {
+    "algorithm": "concatenate parts in listed order",
+    "chunk_bytes": 1992294400,
+    "max_part_bytes": 1992294400,
+    "naming": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-aa .. IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-ab",
+    "part_count": 2,
+    "part_size_limit_bytes": 2147483648
+  }
+}

@@ -77,9 +77,10 @@ class Window {
 
   void setTitle(const std::string& title);
 
-  // Requests a client-area resize.  On headless/PS4-stub backends this updates
-  // width()/height() immediately and queues a Resized event; native backends
-  // forward the request to the OS and deliver Resized on a later pollEvents().
+  // Requests a client-area resize.  On headless and PS4 backends this updates
+  // width()/height() immediately and queues a Resized event (the PS4 output
+  // mode itself is system controlled); desktop native backends forward the
+  // request to the OS and deliver Resized on a later pollEvents().
   void resize(int width, int height);
 
   // Replaces events with all queued backend events followed by events injected
@@ -89,8 +90,11 @@ class Window {
   // Injects a synthetic event (primarily for headless tests and scripted input).
   void pushEvent(const WindowEvent& event);
 
-  // HWND on Windows, X11 Window id cast to void* on Linux, nullptr for headless
-  // and the PS4 stub (TODO: PS4 video output handle).
+  // HWND on Windows, X11 Window id cast to void* on Linux, and on PS4 a
+  // backend-owned const Ps4WindowNativeHandle* (VideoOut handle, flip event
+  // queue and user id; see platform/window_ps4.h) when the SDK-backed backend
+  // is active.  nullptr for headless and for the PS4 host compile-check
+  // fallback without OpenOrbis headers.
   void* nativeHandle() const noexcept;
 
  private:

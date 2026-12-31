@@ -259,12 +259,12 @@ scenario=full_round
 258|16|enter|SuggestChangeRules
 259|16|tag|SuggestChangeRules|Bacchus.MainGame.State.SuggestChangeRules
 260|16|play_sequence|SuggestChangeRules|Fam_Idle (PlayFamAnimaiton)
-261|16|select_random_fam_skill|SuggestChangeRules|rule=15
+261|16|select_random_fam_skill|SuggestChangeRules|rule=1
 262|16|script|SuggestChangeRules|CS_Battle_FamRule_CutIn async
 263|16|script_completed|SuggestChangeRules|CS_Battle_FamRule_CutIn
 264|16|script|SuggestChangeRules|CS_Battle_FamRule_Suggest sync
 265|16|script_completed|SuggestChangeRules|CS_Battle_FamRule_Suggest
-266|16|fam_rule_activated|SuggestChangeRules|rule=15 fam_intoxication=3
+266|16|fam_rule_activated|SuggestChangeRules|rule=1 fam_intoxication=3
 267|16|reset_fam_rule_gauge|SuggestChangeRules|after_pay_or_reject (host assumption; K[9] only proven on T12)
 268|16|add_current_turn|SuggestChangeRules|current_turn=1
 269|16|send_event|SuggestChangeRules|CoolOff.Finish
@@ -281,7 +281,7 @@ scenario=full_round
 280|17|transition|PlayDrinkToBoard|to=ShuffleDrinksOnBoard T02 bIsFinished1stCheer=true
 281|17|enter|ShuffleDrinksOnBoard
 282|17|send_event|ShuffleDrinksOnBoard|Shuffle.Start
-283|17|setup_drink_deck|ShuffleDrinksOnBoard|ok=true pattern=1 glasses=3
+283|17|setup_drink_deck|ShuffleDrinksOnBoard|ok=true pattern=0 glasses=3
 284|17|send_event|ShuffleDrinksOnBoard|Shuffle.End
 285|17|sequence|ShuffleDrinksOnBoard|LS_GlassShuffle
 286|17|activate_on_director|ShuffleDrinksOnBoard|GA_MainGameState_SelectTrickCard_C
@@ -330,9 +330,9 @@ scenario=full_round
 329|20|script_completed|Cheer|CS_Battle_Cheers
 330|20|script|Cheer|CS_Battle_Judge_Start sync
 331|20|script_completed|Cheer|CS_Battle_Judge_Start
-332|20|drink|Cheer|actor=Player drink=10 delta=1 outcome=Safe intoxication=1/14
-333|20|drink|Cheer|actor=Fam drink=40 delta=9 outcome=Busted intoxication=109/14
-334|20|fam_rule_gauge|Cheer|progress=1 trigger_due=false forced_next_turn=false
+332|20|drink|Cheer|actor=Player drink=10 delta=2 outcome=Safe intoxication=2/14
+333|20|drink|Cheer|actor=Fam drink=40 delta=18 outcome=Busted intoxication=118/14
+334|20|fam_rule_gauge|Cheer|progress=2 trigger_due=false forced_next_turn=false
 335|20|send_event|Cheer|Glass.ReturnToDeck
 336|20|send_event|Cheer|Drank
 337|20|busted_select|Cheer|isBustedPlayer=false isBustedBartender=true
@@ -345,8 +345,8 @@ scenario=full_round
 344|20|script_completed|BustBartender|CS_EVENT_010_00
 345|20|script|BustBartender|CS_Battle_Win sync
 346|20|script_completed|BustBartender|CS_Battle_Win
-347|20|victory_coin|BustBartender|base=100 coins=100 resolved=true unresolved=U08
-348|20|add_coin|BustBartender|amount=100 coin=0->100
+347|20|victory_coin|BustBartender|base=0 coins=0 resolved=true unresolved=
+348|20|add_coin|BustBartender|amount=0 coin=0->0
 349|20|mark_fam_won|BustBartender|fam_won=true
 350|20|send_event|BustBartender|Turn.End
 351|20|transition|BustBartender|to=ChoiseSkillItem T26
@@ -374,7 +374,7 @@ scenario=full_round
 373|23|transition|PlayDrinkToBoard|to=ShuffleDrinksOnBoard T02 bIsFinished1stCheer=true
 374|23|enter|ShuffleDrinksOnBoard
 375|23|send_event|ShuffleDrinksOnBoard|Shuffle.Start
-376|23|setup_drink_deck|ShuffleDrinksOnBoard|ok=true pattern=0 glasses=3
+376|23|setup_drink_deck|ShuffleDrinksOnBoard|ok=true pattern=1 glasses=3
 377|23|send_event|ShuffleDrinksOnBoard|Shuffle.End
 378|23|sequence|ShuffleDrinksOnBoard|LS_GlassShuffle
 379|23|activate_on_director|ShuffleDrinksOnBoard|GA_MainGameState_SelectTrickCard_C
@@ -423,9 +423,9 @@ scenario=full_round
 422|26|script_completed|Cheer|CS_Battle_Cheers
 423|26|script|Cheer|CS_Battle_Judge_Start sync
 424|26|script_completed|Cheer|CS_Battle_Judge_Start
-425|26|drink|Cheer|actor=Player drink=40 delta=9 outcome=Busted intoxication=109/14
-426|26|drink|Cheer|actor=Fam drink=10 delta=1 outcome=Safe intoxication=1/14
-427|26|fam_rule_gauge|Cheer|progress=1 trigger_due=false forced_next_turn=false
+425|26|drink|Cheer|actor=Player drink=40 delta=18 outcome=Busted intoxication=118/14
+426|26|drink|Cheer|actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/14
+427|26|fam_rule_gauge|Cheer|progress=2 trigger_due=false forced_next_turn=false
 428|26|send_event|Cheer|Glass.ReturnToDeck
 429|26|send_event|Cheer|Drank
 430|26|busted_select|Cheer|isBustedPlayer=true isBustedBartender=false
@@ -464,7 +464,7 @@ scenario=full_round
 463|28|transition|PlayDrinkToBoard|to=ShuffleDrinksOnBoard T02 bIsFinished1stCheer=true
 464|28|enter|ShuffleDrinksOnBoard
 465|28|send_event|ShuffleDrinksOnBoard|Shuffle.Start
-466|28|setup_drink_deck|ShuffleDrinksOnBoard|ok=true pattern=1 glasses=3
+466|28|setup_drink_deck|ShuffleDrinksOnBoard|ok=true pattern=0 glasses=3
 467|28|send_event|ShuffleDrinksOnBoard|Shuffle.End
 468|28|sequence|ShuffleDrinksOnBoard|LS_GlassShuffle
 469|28|activate_on_director|ShuffleDrinksOnBoard|GA_MainGameState_SelectTrickCard_C
@@ -513,9 +513,9 @@ scenario=full_round
 512|31|script_completed|Cheer|CS_Battle_Cheers
 513|31|script|Cheer|CS_Battle_Judge_Start sync
 514|31|script_completed|Cheer|CS_Battle_Judge_Start
-515|31|drink|Cheer|actor=Player drink=40 delta=9 outcome=Busted intoxication=109/14
-516|31|drink|Cheer|actor=Fam drink=10 delta=1 outcome=Safe intoxication=1/14
-517|31|fam_rule_gauge|Cheer|progress=1 trigger_due=false forced_next_turn=false
+515|31|drink|Cheer|actor=Player drink=40 delta=18 outcome=Busted intoxication=118/14
+516|31|drink|Cheer|actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/14
+517|31|fam_rule_gauge|Cheer|progress=2 trigger_due=false forced_next_turn=false
 518|31|send_event|Cheer|Glass.ReturnToDeck
 519|31|send_event|Cheer|Drank
 520|31|busted_select|Cheer|isBustedPlayer=true isBustedBartender=false
@@ -538,14 +538,14 @@ scenario=full_round
 537|31|script_completed|GameOver|CS_Battle_GameOver
 538|31|growth_transition|GameOver|xp_granted=0 total_xp=0->0 level=1->1 ticks=1 finished=true
 539|31|add_battle_xp|GameOver|xp=0 total_xp=0 level=1
-540|31|choice_dialog|GameOver|left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=true retry_text_resolved=false
+540|31|choice_dialog|GameOver|left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true
 541|31|growth_layout|GameOver|retry_map=/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame title_map=/Game/Bacchus/Maps/Boot.Boot title_option=From=Menu? fade_out_delay=0.600000
 542|31|async_save_data|GameOver|K[32] AsyncSaveData
 543|32|gameover_retry|GameOver|On Retry WB_Choise right button fade_out_delay=0.600000
 544|32|reset_progress_for_new_game|GameOver|K[40] @1252 lp=3
 545|32|async_save_data|GameOver|K[42] @1324 AsyncSaveData
 546|32|set_b_start_new_game|GameOver|value=true K[44]-K[45] Not_PreBool(bChallengeChoiceOnly)
-547|32|transition|GameOver|to=LV_Sandbox_MainGame G10 options=<empty>
+547|32|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?
 ticks=32
 states=MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver
-hash=ae59211c19d6af4e
+hash=9b591e95711a7b4e

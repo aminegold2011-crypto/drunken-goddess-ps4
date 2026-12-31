@@ -1,0 +1,692 @@
+{
+  "schema": "dgps4.p88_shot_mapping/1",
+  "description": "Curated mapping of real original-game reference screenshots (p49 fresh-launch boot_title bundle, p49 seeded-save late_flow bundle, p02 golden capture) to the 28 p18 host flow scenarios rendered by dg_ui_real_flow_demo. The mapping is authored for the p88 host UI parity audit: every reference row records the source set/file, recorded shot state, the p18 scenario it is compared against (or null when no scenario renders that screen), a mapping class, and a rationale. Unmapped references keep their original hashes and rationale so the audit shows coverage honestly instead of forcing mismatched pairs.",
+  "mapping_classes": {
+    "aligned": "The p18 scenario renders the same screen/state family as the reference. Residual differences come from layout/texture/content fidelity and from the original 3D/movie background that a standalone UI frame does not draw.",
+    "aligned_state_variant": "The p18 scenario renders the same screen/widget family but a recorded state differs (focus/hover, option count, prompt text, discard mode, etc.); part of the residual is the state difference, not only renderer fidelity.",
+    "partial_layer": "The reference is a composite (3D scene, character CG, runtime dialogue, movie/cut-in or extra overlay) and the p18 scenario renders only one widget/HUD layer visible inside it. UI-layer metrics are only meaningful on the covered layer.",
+    "no_port_scenario": "The reference screen/overlay/page is not represented by any of the 28 p18 flow scenarios (boot movie playback, rule-change cut-in, tutorial modal, loading toast, etc.). No port frame is diffed; original hashes and rationale are still recorded."
+  },
+  "port_scenarios_source": "analysis/ui/runtime/p18_flow_bindings.json",
+  "reference_sets": {
+    "p49_boot_title": {
+      "manifest": "analysis/rev/captures/p49/boot_title/manifest.json",
+      "bundle": "analysis/rev/captures/p49/boot_title",
+      "originals_subdir": "p49_boot_title",
+      "description": "p49 fresh-launch WARP capture (13 shots, 960x540): Language Select -> legal notice -> Alliance Arts splash/boot video -> Title -> Settings General/Sound/Language -> Title -> Difficulty -> opening quote/cutscene."
+    },
+    "p49_late_flow": {
+      "manifest": "analysis/rev/captures/p49/late_flow/manifest.json",
+      "bundle": "analysis/rev/captures/p49/late_flow",
+      "originals_subdir": "p49_late_flow",
+      "description": "p49 seeded-save Continue late-flow WARP capture (21 curated shots, 960x540): title with save, exploration, search talk/choice/drink, bar rounds, discard/rule-change, level result, pause menu, settings, Drunken Deception."
+    },
+    "p02_golden": {
+      "manifest": "analysis/rev/captures/golden_manifest.json",
+      "originals_subdir": null,
+      "description": "p02 golden capture curated screenshots already committed as PNGs under analysis/rev/captures/shots (32 shots, 960x540 WARP D3D11)."
+    }
+  },
+  "entries": [
+    {
+      "id": "p49_boot_01_lang_select",
+      "reference_set": "p49_boot_title",
+      "reference_file": "001_01_lang_select.png",
+      "shot_tag": "01_lang_select",
+      "reference_state": "lang_select",
+      "port_scenario": "language_select",
+      "mapping": "aligned_state_variant",
+      "note": "Fresh-launch Language Select with English selected and Confirm unfocused (white). The p18 language_select scenario renders the same 15-language grid (WB_LanguageSelect) but focuses Confirm (pink), so the focus state differs. Reference also shows the pink mascot at bottom-right, absent from the standalone scenario."
+    },
+    {
+      "id": "p49_boot_02_lang_select_confirm_hover",
+      "reference_set": "p49_boot_title",
+      "reference_file": "002_02_lang_select_confirm_hover.png",
+      "shot_tag": "02_lang_select_confirm_hover",
+      "reference_state": "lang_select_hover",
+      "port_scenario": "language_select",
+      "mapping": "aligned",
+      "note": "Language Select with Confirm hovered/focused (pink). Matches the p18 language_select scenario focus state; reference additionally draws the pink mascot at bottom-right."
+    },
+    {
+      "id": "p49_boot_03_legal_notice",
+      "reference_set": "p49_boot_title",
+      "reference_file": "003_03_legal_notice.png",
+      "shot_tag": "03_legal_notice",
+      "reference_state": "legal_notice",
+      "port_scenario": "boot",
+      "mapping": "aligned",
+      "note": "WB_Boot legal notice ('A Request from Hell's Bar' red title + five white paragraphs). The p18 boot scenario renders the same recovered legal-notice content on black. Reference includes the pink demon illustration at right and has no ornate frame; port frame draws the Skip glyph (Japanese 'skip' text) bottom-right."
+    },
+    {
+      "id": "p49_boot_04_splash_alliance",
+      "reference_set": "p49_boot_title",
+      "reference_file": "004_04_splash_alliance.png",
+      "shot_tag": "04_splash_alliance",
+      "reference_state": "splash_alliance",
+      "port_scenario": null,
+      "mapping": "no_port_scenario",
+      "note": "Alliance Arts boot-video splash card (white full-screen logo, captured at the luma jump). No p18 flow scenario renders boot movie playback; the boot scenario is the WB_Boot legal notice overlay, not the movie."
+    },
+    {
+      "id": "p49_boot_04b_boot_video_card",
+      "reference_set": "p49_boot_title",
+      "reference_file": "005_04b_boot_video_card.png",
+      "shot_tag": "04b_boot_video_card",
+      "reference_state": "boot_video_card",
+      "port_scenario": null,
+      "mapping": "no_port_scenario",
+      "note": "Boot video card ('So, you know... shall we say cheers?') with Skip button. Boot movie playback is not among the 28 p18 flow scenarios."
+    },
+    {
+      "id": "p49_boot_05_title",
+      "reference_set": "p49_boot_title",
+      "reference_file": "006_05_title.png",
+      "shot_tag": "05_title",
+      "reference_state": "title",
+      "port_scenario": "title_default",
+      "mapping": "aligned",
+      "note": "Title menu with no save (New Game focused, Continue disabled, Settings, Quit Game). Maps to title_default (has_save=false). Reference is composited over the candle-lit title background and shows the version/CREDITS state; the standalone scenario draws the WB_Title tree on clear colour."
+    },
+    {
+      "id": "p49_boot_06_settings_general",
+      "reference_set": "p49_boot_title",
+      "reference_file": "007_06_settings_general.png",
+      "shot_tag": "06_settings_general",
+      "reference_state": "settings_general",
+      "port_scenario": "settings_basic",
+      "mapping": "aligned",
+      "note": "Settings modal General Settings tab over dimmed title backdrop, recorded values LOW/BORDERLESS/960x720/30FPS/On/Normal/30/Off/80/100%/QWERTY. Scenario settings_basic renders the WB_Setting General tab."
+    },
+    {
+      "id": "p49_boot_07_settings_sound",
+      "reference_set": "p49_boot_title",
+      "reference_file": "008_07_settings_sound.png",
+      "shot_tag": "07_settings_sound",
+      "reference_state": "settings_sound",
+      "port_scenario": "settings_sound",
+      "mapping": "aligned",
+      "note": "Settings modal Sound Settings tab (Master Volume/Sound Effects/Music/Voice at 100) over dimmed title backdrop. Scenario settings_sound renders the WB_Setting Sound tab."
+    },
+    {
+      "id": "p49_boot_08_settings_language",
+      "reference_set": "p49_boot_title",
+      "reference_file": "009_08_settings_language.png",
+      "shot_tag": "08_settings_language",
+      "reference_state": "settings_language",
+      "port_scenario": "settings_language",
+      "mapping": "aligned",
+      "note": "Settings modal Language Settings tab (15 language buttons, English selected, Confirm/Back) over dimmed title backdrop. Scenario settings_language renders the WB_Setting Language tab."
+    },
+    {
+      "id": "p49_boot_09_title_after_settings",
+      "reference_set": "p49_boot_title",
+      "reference_file": "010_09_title_after_settings.png",
+      "shot_tag": "09_title_after_settings",
+      "reference_state": "title",
+      "port_scenario": "title_default",
+      "mapping": "aligned",
+      "note": "Title menu after Back from Settings; same no-save title state as 05_title, independent re-capture."
+    },
+    {
+      "id": "p49_boot_10_difficulty",
+      "reference_set": "p49_boot_title",
+      "reference_file": "011_10_difficulty.png",
+      "shot_tag": "10_difficulty",
+      "reference_state": "difficulty",
+      "port_scenario": "difficulty_select",
+      "mapping": "aligned",
+      "note": "Difficulty prompt after New Game (Straight selected, Strong option, Confirm/Back; LEVEL 1/20; stat rows 100, 15, 0, 0, 2). Scenario difficulty_select renders WB_DifficultySelect."
+    },
+    {
+      "id": "p49_boot_11_opening_quote",
+      "reference_set": "p49_boot_title",
+      "reference_file": "012_11_opening_quote.png",
+      "shot_tag": "11_opening_quote",
+      "reference_state": "opening_quote",
+      "port_scenario": "comic",
+      "mapping": "partial_layer",
+      "note": "Opening event-scene quote page ('Abandon all despair, ye who enter here.') inside the ornate WB_ComicEvent-style frame with Skip. Scenario comic renders the recovered WB_ComicEvent frame/Skip skeleton only (content canvas black, unresolved text boxes); CG/typewriter copy is a runtime event-script layer."
+    },
+    {
+      "id": "p49_boot_12_opening_cutscene",
+      "reference_set": "p49_boot_title",
+      "reference_file": "013_12_opening_cutscene.png",
+      "shot_tag": "12_opening_cutscene",
+      "reference_state": "opening_cutscene",
+      "port_scenario": "comic",
+      "mapping": "partial_layer",
+      "note": "Opening cutscene page ('I love you. I love you') with character CG and Skip inside the ornate frame. Scenario comic covers the WB_ComicEvent frame/Skip skeleton only; CG and localized script text are runtime layers absent from the scenario."
+    },
+    {
+      "id": "p49_late_03_probe_title2",
+      "reference_set": "p49_late_flow",
+      "reference_file": "003_probe_title2.png",
+      "shot_tag": "probe_title2",
+      "reference_state": "title_continue_available",
+      "port_scenario": "title_has_save",
+      "mapping": "aligned",
+      "note": "Title with seeded save (Continue enabled red, Delete Save Data enabled, CREDITS present, Ver.1.0.2) over candle-lit background. Maps to title_has_save (has_save=true)."
+    },
+    {
+      "id": "p49_late_04_probe_continue",
+      "reference_set": "p49_late_flow",
+      "reference_file": "004_probe_continue.png",
+      "shot_tag": "probe_continue",
+      "reference_state": "bar_explore_round2",
+      "port_scenario": "search_level_round_banner",
+      "mapping": "aligned",
+      "note": "Post-Continue bar exploration showing only the 'Level 1 Round 2' banner (top-right) over the 3D bar scene (plus top-left menu glyphs). Scenario search_level_round_banner renders that banner widget with the In animation."
+    },
+    {
+      "id": "p49_late_07_search_talk_menu",
+      "reference_set": "p49_late_flow",
+      "reference_file": "007_search_talk_menu.png",
+      "shot_tag": "search_talk_menu",
+      "reference_state": "talk_dialogue_bottom",
+      "port_scenario": "search_mode",
+      "mapping": "partial_layer",
+      "note": "Search-mode talk dialogue with large 2D character art, patterned backdrop and 'Bottom' name plate. Scenario search_mode renders the WB_SearchMode HUD widgets (red banner, Level banner, coin, View Status) instead of the runtime dialogue/CG layer."
+    },
+    {
+      "id": "p49_late_08_search_talk_options",
+      "reference_set": "p49_late_flow",
+      "reference_file": "008_search_talk_options.png",
+      "shot_tag": "search_talk_options",
+      "reference_state": "talk_prompt_bottoms_up",
+      "port_scenario": "search_mode",
+      "mapping": "partial_layer",
+      "note": "Search-mode talk prompt 'Bottoms up.' with continue arrow over large character CG. Scenario search_mode covers the search HUD root, not the dialogue prompt/CG."
+    },
+    {
+      "id": "p49_late_09_search_talk_c1",
+      "reference_set": "p49_late_flow",
+      "reference_file": "009_search_talk_c1.png",
+      "shot_tag": "search_talk_c1",
+      "reference_state": "search_choice_menu",
+      "port_scenario": "choice_simple",
+      "mapping": "aligned_state_variant",
+      "note": "Search-mode choice menu with three runtime options (Challenge Femme / Continue Exploring / One Drink, One Chat) under the 'Bottoms up.' prompt over character CG. Scenario choice_simple mounts only two generic WB_ChoiseSimpleButton entries over the title stack, so option count/content/parent differ."
+    },
+    {
+      "id": "p49_late_10_search_challenge",
+      "reference_set": "p49_late_flow",
+      "reference_file": "010_search_challenge.png",
+      "shot_tag": "search_challenge",
+      "reference_state": "challenge_intro_table",
+      "port_scenario": "bar_hud",
+      "mapping": "partial_layer",
+      "note": "Bar table after selecting Challenge Femme: 3D bar scene with scoreboard (FEMME 0/12, YOU 0/15) and hint card; top banners/hand buttons hidden in this state. Scenario bar_hud renders the WB_MainGame + WB_MainGame_Board UI layer (and extra HUD widgets not shown in this state)."
+    },
+    {
+      "id": "p49_late_11_challenge_start",
+      "reference_set": "p49_late_flow",
+      "reference_file": "011_challenge_start.png",
+      "shot_tag": "challenge_start",
+      "reference_state": "bar_round_turn1_challenge_bonus",
+      "port_scenario": "bar_hud",
+      "mapping": "partial_layer",
+      "note": "Turn 1 drink-round composite: 3D bar scene, mascot, bottles 5 5 1, Challenge Bonus panel (Base 11 x1.5 +16), score 150, Change/Lock In, board FEMME 0/6 vs YOU 0/15. Scenario bar_hud covers only the HUD/scoreboard layer over clear colour."
+    },
+    {
+      "id": "p49_late_27_c_drank",
+      "reference_set": "p49_late_flow",
+      "reference_file": "027_c_drank.png",
+      "shot_tag": "c_drank",
+      "reference_state": "bar_round_turn2",
+      "port_scenario": "bar_hud",
+      "mapping": "partial_layer",
+      "note": "Turn 2 drink-round composite ('So, which one do...', bottles 5 5 1, score 166, FEMME 1/6 vs YOU 1/15, Challenge Bonus +16). Scenario bar_hud covers only the HUD/scoreboard layer."
+    },
+    {
+      "id": "p49_late_33_skill_glass_hl",
+      "reference_set": "p49_late_flow",
+      "reference_file": "033_skill_glass_hl.png",
+      "shot_tag": "skill_glass_hl",
+      "reference_state": "glass_pick_turn2",
+      "port_scenario": "bar_hud",
+      "mapping": "partial_layer",
+      "note": "Turn 2 glass-pick composite (three '?' glasses, Choose button, View Status, board 2/1 12/15, character CG). Scenario bar_hud covers only the HUD/scoreboard layer; 3D scene, glasses, CG and Choose button are runtime layers."
+    },
+    {
+      "id": "p49_late_38_c2_sel",
+      "reference_set": "p49_late_flow",
+      "reference_file": "038_c2_sel.png",
+      "shot_tag": "c2_sel",
+      "reference_state": "bar_round_turn3",
+      "port_scenario": "bar_hud",
+      "mapping": "partial_layer",
+      "note": "Turn 3 drink-round composite (bottles 1 1 1, score 182, FEMME 6/12 vs YOU 2/15, Challenge Bonus +6). Scenario bar_hud covers only the HUD/scoreboard layer."
+    },
+    {
+      "id": "p49_late_50_discard_card_sel",
+      "reference_set": "p49_late_flow",
+      "reference_file": "050_discard_card_sel.png",
+      "shot_tag": "discard_card_sel",
+      "reference_state": "drunken_deception_discard_skill_card",
+      "port_scenario": "trick_list",
+      "mapping": "aligned_state_variant",
+      "note": "Drunken Deception discard-selection overlay (Hand Size Limit Exceeded, three cards, selected 'Check Lv. 1' detail, Discard 1/1) over the dimmed bar scene. Scenario trick_list renders the Drunken Deception collection frame/Back state, not the discard-selection state (its content canvas is washed-out white in the host frame)."
+    },
+    {
+      "id": "p49_late_56_after_rule_accept_b",
+      "reference_set": "p49_late_flow",
+      "reference_file": "056_after_rule_accept_b.png",
+      "shot_tag": "after_rule_accept_b",
+      "reference_state": "rule_change_cutin_water_chaser",
+      "port_scenario": null,
+      "mapping": "no_port_scenario",
+      "note": "Rule Change cut-in ('This is what you wanted, isn't it?' artwork + Rule Change: Water Chaser panel). Cut-in/movie overlay is not among the 28 p18 flow scenarios."
+    },
+    {
+      "id": "p49_late_58_r2_t4_sel",
+      "reference_set": "p49_late_flow",
+      "reference_file": "058_r2_t4_sel.png",
+      "shot_tag": "r2_t4_sel",
+      "reference_state": "bar_round_turn4_rule_active",
+      "port_scenario": "bar_hud",
+      "mapping": "partial_layer",
+      "note": "Turn 4 drink-round composite with Water Chaser rule active (bottles 5 1 -3, score 208, Challenge Bonus +3, View Hand showing Hellmouth, Lock In). Scenario bar_hud covers only the HUD/scoreboard layer."
+    },
+    {
+      "id": "p49_late_68_r2_t4_grab2",
+      "reference_set": "p49_late_flow",
+      "reference_file": "068_r2_t4_grab2.png",
+      "shot_tag": "r2_t4_grab2",
+      "reference_state": "glass_pick_turn4_water_chaser",
+      "port_scenario": "bar_hud",
+      "mapping": "partial_layer",
+      "note": "Turn 4 glass-pick composite with Water Chaser rule and Rule Change dialog (FEMME 11/12 vs YOU 6/12, hand holding chosen glass). Scenario bar_hud covers only the HUD/scoreboard layer."
+    },
+    {
+      "id": "p49_late_72_end_dlg1",
+      "reference_set": "p49_late_flow",
+      "reference_file": "072_end_dlg1.png",
+      "shot_tag": "end_dlg1",
+      "reference_state": "round_end_dialogue",
+      "port_scenario": "bar_hud",
+      "mapping": "partial_layer",
+      "note": "Round-end dialogue composite ('You beat me again, Darling...', score 243, FEMME 13/12 vs YOU 0/12, Rule Change Water Chaser panel, hand). Scenario bar_hud covers only the HUD/scoreboard layer."
+    },
+    {
+      "id": "p49_late_74_end_dlg3",
+      "reference_set": "p49_late_flow",
+      "reference_file": "074_end_dlg3.png",
+      "shot_tag": "end_dlg3",
+      "reference_state": "level_result_popup",
+      "port_scenario": "game_over",
+      "mapping": "partial_layer",
+      "note": "Level Result popup (LEVEL 1/20, 9/30 progress bar, Max Intoxication 15, Starting Hand Size 00, Max Hand Size 02, Lives 00, OK button, Autosave Complete toast) inside the ornate frame with Skip. Scenario game_over renders only the WB_GameOver level gauge (cup + LEVEL 1/20 + bar + Skip); the WB_SoulResult stat rows/OK are not among the 28 p18 scenarios."
+    },
+    {
+      "id": "p49_late_79_post_d1",
+      "reference_set": "p49_late_flow",
+      "reference_file": "079_post_d1.png",
+      "shot_tag": "post_d1",
+      "reference_state": "in_game_pause_menu",
+      "port_scenario": "game_menu",
+      "mapping": "partial_layer",
+      "note": "In-game pause MENU overlay (LEVEL/stat panel, Drunken Deception/Settings/Title Screen/Quit Game/Back, score 243, Level 1 Round 3) over the live 3D scene. Scenario game_menu renders the WB_MainGame + WB_GameMenu overlay stack on clear colour."
+    },
+    {
+      "id": "p49_late_82_settings_general",
+      "reference_set": "p49_late_flow",
+      "reference_file": "082_settings_general.png",
+      "shot_tag": "settings_general",
+      "reference_state": "settings_general",
+      "port_scenario": "settings_basic",
+      "mapping": "aligned",
+      "note": "Pause Settings > General Settings tab (same 11 rows/values as the boot settings capture) over dimmed bar backdrop. Scenario settings_basic."
+    },
+    {
+      "id": "p49_late_84_settings_language_sound_tab",
+      "reference_set": "p49_late_flow",
+      "reference_file": "084_settings_language.png",
+      "shot_tag": "settings_language",
+      "reference_state": "settings_sound",
+      "port_scenario": "settings_sound",
+      "mapping": "aligned",
+      "note": "Manifest state is settings_sound (raw tag settings_language is a trace calibration name): Pause Settings > Sound Settings tab, Master Volume/Sound Effects/Music/Voice at 100. Scenario settings_sound."
+    },
+    {
+      "id": "p49_late_85_settings_language_b",
+      "reference_set": "p49_late_flow",
+      "reference_file": "085_settings_language_b.png",
+      "shot_tag": "settings_language_b",
+      "reference_state": "settings_language",
+      "port_scenario": "settings_language",
+      "mapping": "aligned",
+      "note": "Pause Settings > Language Settings tab (15 language buttons, English selected, Confirm/Back) over dimmed bar backdrop. Scenario settings_language."
+    },
+    {
+      "id": "p49_late_93_drunken_deception_1",
+      "reference_set": "p49_late_flow",
+      "reference_file": "093_drunken_deception_1.png",
+      "shot_tag": "drunken_deception_1",
+      "reference_state": "drunken_deception_deck",
+      "port_scenario": "trick_list",
+      "mapping": "aligned",
+      "note": "Drunken Deception collection screen (three revealed skill cards + seven card backs + Back inside the WB_TrickList ornate frame). Scenario trick_list renders the same frame/header/Back skeleton, but its content canvas is washed-out white with no card art (measured residual)."
+    },
+    {
+      "id": "p02_001_probe_01",
+      "reference_set": "p02_golden",
+      "reference_file": "001_probe_01.png",
+      "shot_tag": "001_probe_01",
+      "reference_state": "launch_black",
+      "port_scenario": null,
+      "mapping": "no_port_scenario",
+      "note": "Initial black frame while the original exe launches (~30 s until first drawn screen on WARP); no UI is drawn, so it is not a flow screen."
+    },
+    {
+      "id": "p02_002_probe_02",
+      "reference_set": "p02_golden",
+      "reference_file": "002_probe_02.png",
+      "shot_tag": "002_probe_02",
+      "reference_state": "lang_select",
+      "port_scenario": "language_select",
+      "mapping": "aligned",
+      "note": "First-run WB_LanguageSelect: 15 language buttons, English selected, pink Confirm button and pink mascot. Scenario language_select renders the same grid with Confirm focused."
+    },
+    {
+      "id": "p02_003_after_lang_confirm",
+      "reference_set": "p02_golden",
+      "reference_file": "003_after_lang_confirm.png",
+      "shot_tag": "003_after_lang_confirm",
+      "reference_state": "splash_alliance",
+      "port_scenario": null,
+      "mapping": "no_port_scenario",
+      "note": "Boot-video Alliance Arts splash (white full-screen card + Skip). Boot movie playback is not among the 28 p18 flow scenarios."
+    },
+    {
+      "id": "p02_004_after_splash_wait",
+      "reference_set": "p02_golden",
+      "reference_file": "004_after_splash_wait.png",
+      "shot_tag": "004_after_splash_wait",
+      "reference_state": "boot_video_liver_artwork",
+      "port_scenario": null,
+      "mapping": "no_port_scenario",
+      "note": "Boot-video frame 2: 'A Request from Hell's Bar' anatomical liver artwork inside a frame with Skip. Boot movie playback is not among the 28 p18 scenarios (the boot scenario is the legal-notice text overlay, not movie playback)."
+    },
+    {
+      "id": "p02_005_after_splash_wait2",
+      "reference_set": "p02_golden",
+      "reference_file": "005_after_splash_wait2.png",
+      "shot_tag": "005_after_splash_wait2",
+      "reference_state": "boot_video_title_logo",
+      "port_scenario": null,
+      "mapping": "no_port_scenario",
+      "note": "Boot-video frame 3: Drunken Goddess Reflux title logo with Skip. Boot movie playback is not among the 28 p18 scenarios."
+    },
+    {
+      "id": "p02_006_video_05",
+      "reference_set": "p02_golden",
+      "reference_file": "006_video_05.png",
+      "shot_tag": "006_video_05",
+      "reference_state": "title",
+      "port_scenario": "title_default",
+      "mapping": "aligned",
+      "note": "Title screen no-save state (Ver.1.0.2, New Game, Continue disabled, Settings, Quit Game, Delete Save Data disabled) over candle-lit background. Scenario title_default (has_save=false)."
+    },
+    {
+      "id": "p02_010_settings_from_title",
+      "reference_set": "p02_golden",
+      "reference_file": "010_settings_from_title.png",
+      "shot_tag": "010_settings_from_title",
+      "reference_state": "settings_general",
+      "port_scenario": "settings_basic",
+      "mapping": "aligned",
+      "note": "Settings General tab opened from title (LOW/BORDERLESS/960x720/30FPS/On/Normal/30/Off/80/100%/QWERTY). Scenario settings_basic."
+    },
+    {
+      "id": "p02_012_settings_language",
+      "reference_set": "p02_golden",
+      "reference_file": "012_settings_language.png",
+      "shot_tag": "012_settings_language",
+      "reference_state": "settings_language",
+      "port_scenario": "settings_language",
+      "mapping": "aligned",
+      "note": "Settings Language tab (15 language buttons, English selected) opened from title. Scenario settings_language (WB_Setting Language tab; distinct from the first-run WB_LanguageSelect modal that p22 had mis-paired this reference with)."
+    },
+    {
+      "id": "p02_014_after_newgame_click",
+      "reference_set": "p02_golden",
+      "reference_file": "014_after_newgame_click.png",
+      "shot_tag": "014_after_newgame_click",
+      "reference_state": "difficulty",
+      "port_scenario": "difficulty_select",
+      "mapping": "aligned",
+      "note": "Difficulty select after New Game click (Straight selected, Strong option, Confirm/Back, stats 100/LEVEL 1/20/0/30/Max Intoxication 15/Lives 0/Starting Hand 0/Max Hand 2). Scenario difficulty_select."
+    },
+    {
+      "id": "p02_018_story_a1",
+      "reference_set": "p02_golden",
+      "reference_file": "018_story_a1.png",
+      "shot_tag": "018_story_a1",
+      "reference_state": "opening_quote",
+      "port_scenario": "comic",
+      "mapping": "partial_layer",
+      "note": "Event-scene cutscene quote page ('Abandon all despair, ye who e...') with typewriter text and Skip inside the ornate frame. Scenario comic covers the WB_ComicEvent frame/Skip skeleton only (content canvas blank, unresolved text boxes)."
+    },
+    {
+      "id": "p02_021_after_skip_story",
+      "reference_set": "p02_golden",
+      "reference_file": "021_after_skip_story.png",
+      "shot_tag": "021_after_skip_story",
+      "reference_state": "skip_event_confirm",
+      "port_scenario": "choice",
+      "mapping": "aligned_state_variant",
+      "note": "Two-option confirmation ('Skip the event scenes?' YES/NO) over the dimmed event CG. Scenario choice renders WB_Choise with two generic options (View Hand/View Status) over the main HUD: same Yes/No dialog widget family, different prompt/option text and backdrop."
+    },
+    {
+      "id": "p02_030_walk_03",
+      "reference_set": "p02_golden",
+      "reference_file": "030_walk_03.png",
+      "shot_tag": "030_walk_03",
+      "reference_state": "bar_intro_dialogue",
+      "port_scenario": "search_mode",
+      "mapping": "partial_layer",
+      "note": "Fam Soule intro dialogue in the bar with large 2D character CG and name plate. Scenario search_mode renders the WB_SearchMode HUD widgets (banner/coin/View Status), not the runtime dialogue/CG layer."
+    },
+    {
+      "id": "p02_043_event_drink_a",
+      "reference_set": "p02_golden",
+      "reference_file": "043_event_drink_a.png",
+      "shot_tag": "043_event_drink_a",
+      "reference_state": "event_drink_tutorial",
+      "port_scenario": "comic",
+      "mapping": "partial_layer",
+      "note": "Framed event CG with typewriter dialogue ('Huh? Wait, wait, wait...') and Skip. Scenario comic covers the WB_ComicEvent frame/Skip skeleton only; CG and dialogue are runtime layers."
+    },
+    {
+      "id": "p02_057_bar_idle_1",
+      "reference_set": "p02_golden",
+      "reference_file": "057_bar_idle_1.png",
+      "shot_tag": "057_bar_idle_1",
+      "reference_state": "bar_round_idle",
+      "port_scenario": "bar_hud",
+      "mapping": "partial_layer",
+      "note": "Bar round Level 1 Round 1 TURN 1 composite: 3D bar scene, Fam on swing with bottles 5 1 1, scoreboard FEMME 0/6 vs YOU 0/15, Challenge Bonus panel (Base 7, Type Bonus x1.5, House Special 0, +10), Change/View Hand/Lock In. Scenario bar_hud renders WB_MainGame + WB_MainGame_Board HUD/scoreboard only."
+    },
+    {
+      "id": "p02_058_bar_viewhand",
+      "reference_set": "p02_golden",
+      "reference_file": "058_bar_viewhand.png",
+      "shot_tag": "058_bar_viewhand",
+      "reference_state": "bar_view_hand",
+      "port_scenario": "bar_hud",
+      "mapping": "partial_layer",
+      "note": "Bar round with View Hand overlay showing face-down hand/deck cards over the table. Scenario bar_hud covers only the underlying HUD/scoreboard layer, not the View Hand overlay."
+    },
+    {
+      "id": "p02_082_drink_viewstatus",
+      "reference_set": "p02_golden",
+      "reference_file": "082_drink_viewstatus.png",
+      "shot_tag": "082_drink_viewstatus",
+      "reference_state": "drink_choice_viewstatus",
+      "port_scenario": "bar_hud",
+      "mapping": "partial_layer",
+      "note": "Drink-choice composite: 3D bar scene, three '?' glasses, View Status button, board. Scenario bar_hud covers only the HUD/scoreboard layer."
+    },
+    {
+      "id": "p02_086_drink_choose_mid",
+      "reference_set": "p02_golden",
+      "reference_file": "086_drink_choose_mid.png",
+      "shot_tag": "086_drink_choose_mid",
+      "reference_state": "drink_choose",
+      "port_scenario": "bar_hud",
+      "mapping": "partial_layer",
+      "note": "Drink-choice close-up composite: three pink glasses with '?', Choose button, board FEMME 0/6 vs YOU 0/15. Scenario bar_hud covers only the HUD/scoreboard layer."
+    },
+    {
+      "id": "p02_094_turn2_viewhand",
+      "reference_set": "p02_golden",
+      "reference_file": "094_turn2_viewhand.png",
+      "shot_tag": "094_turn2_viewhand",
+      "reference_state": "turn2_view_hand_revealed",
+      "port_scenario": "bar_hud",
+      "mapping": "partial_layer",
+      "note": "Turn 2 View Hand overlay with revealed Drunken Deception skill card, board FEMME 1/6 vs YOU 1/15, Back button. Scenario bar_hud covers only the HUD/scoreboard layer, not the View Hand overlay."
+    },
+    {
+      "id": "p02_107_puke_wait1",
+      "reference_set": "p02_golden",
+      "reference_file": "107_puke_wait1.png",
+      "shot_tag": "107_puke_wait1",
+      "reference_state": "puke_bust_sequence",
+      "port_scenario": "bar_hud",
+      "mapping": "partial_layer",
+      "note": "Bust/puke sequence after over-drinking: dialogue ('Ngh... No... I can't... I'm...'), score 84, board FEMME 2/6 vs YOU 6/15. Scenario bar_hud covers only the HUD/scoreboard layer, not the dialogue/character sequence."
+    },
+    {
+      "id": "p02_118_after_fade",
+      "reference_set": "p02_golden",
+      "reference_file": "118_after_fade.png",
+      "shot_tag": "118_after_fade",
+      "reference_state": "level_mechanic_tutorial",
+      "port_scenario": null,
+      "mapping": "no_port_scenario",
+      "note": "Post-round LEVEL mechanic tutorial dialog ('The Intoxication you build up from drinking is your experience!...') with OK button over the result gauge. No p18 scenario renders this tutorial modal (tips is the separate WB_TipsList modal)."
+    },
+    {
+      "id": "p02_121_after_level_ok2",
+      "reference_set": "p02_golden",
+      "reference_file": "121_after_level_ok2.png",
+      "shot_tag": "121_after_level_ok2",
+      "reference_state": "level_result",
+      "port_scenario": "game_over",
+      "mapping": "partial_layer",
+      "note": "Level-up result screen (LEVEL 1/20, 6/30 progress, Max Intoxication 15, Starting Hand Size 00, Max Hand Size 02, Lives 00, OK) inside the ornate frame. Scenario game_over renders only the WB_GameOver level gauge (WB_SoulResult stat rows/OK are not among the 28 p18 flow scenarios)."
+    },
+    {
+      "id": "p02_127_ingame_pause4",
+      "reference_set": "p02_golden",
+      "reference_file": "127_ingame_pause4.png",
+      "shot_tag": "127_ingame_pause4",
+      "reference_state": "in_game_pause_menu",
+      "port_scenario": "game_menu",
+      "mapping": "partial_layer",
+      "note": "In-game pause menu (Drunken Deception, Settings, Title Screen, Quit Game, Back; stats 84, 6/30, LEVEL 1, Level 1 Round 2) over blurred bar background. Scenario game_menu renders the WB_MainGame + WB_GameMenu overlay stack on clear colour."
+    },
+    {
+      "id": "p02_129_ingame_settings2",
+      "reference_set": "p02_golden",
+      "reference_file": "129_ingame_settings2.png",
+      "shot_tag": "129_ingame_settings2",
+      "reference_state": "settings_general_ingame",
+      "port_scenario": "settings_basic",
+      "mapping": "aligned",
+      "note": "Settings General tab opened in-game (focus on Invert Camera, bar scene behind dimmed backdrop); second independent aligned capture of the WB_Setting General tab. Scenario settings_basic."
+    },
+    {
+      "id": "p02_137_to_title_dlg_b",
+      "reference_set": "p02_golden",
+      "reference_file": "137_to_title_dlg_b.png",
+      "shot_tag": "137_to_title_dlg_b",
+      "reference_state": "return_to_title_confirm",
+      "port_scenario": "game_menu_title_confirm",
+      "mapping": "aligned",
+      "note": "Return-to-title confirmation ('The current round will not be saved.' YES/NO) over the dimmed in-game pause menu. Scenario game_menu_title_confirm stacks the same WB_Setting_Confirm (SYS_05BTN_MNU_040) over WB_MainGame + WB_GameMenu."
+    },
+    {
+      "id": "p02_139_title_after_save_b",
+      "reference_set": "p02_golden",
+      "reference_file": "139_title_after_save_b.png",
+      "shot_tag": "139_title_after_save_b",
+      "reference_state": "title_has_save",
+      "port_scenario": "title_has_save",
+      "mapping": "aligned",
+      "note": "Title screen with autosave present (Continue magenta/enabled, Delete Save Data enabled, Ver.1.0.2) over candle-lit background. Scenario title_has_save (has_save=true)."
+    },
+    {
+      "id": "p02_141_continue_load2",
+      "reference_set": "p02_golden",
+      "reference_file": "141_continue_load2.png",
+      "shot_tag": "141_continue_load2",
+      "reference_state": "continue_load_transition",
+      "port_scenario": null,
+      "mapping": "no_port_scenario",
+      "note": "Continue load transition: black frame with 'Autosave Complete' toast. Not among the 28 p18 flow scenarios."
+    },
+    {
+      "id": "p02_142_continue_load3",
+      "reference_set": "p02_golden",
+      "reference_file": "142_continue_load3.png",
+      "shot_tag": "142_continue_load3",
+      "reference_state": "bar_explore_round2",
+      "port_scenario": "search_level_round_banner",
+      "mapping": "aligned",
+      "note": "Loaded save: back in the bar with the 'Level 1 Round 2' banner over the 3D scene. Scenario search_level_round_banner renders the banner widget."
+    },
+    {
+      "id": "p02_144_deception_click_b",
+      "reference_set": "p02_golden",
+      "reference_file": "144_deception_click_b.png",
+      "shot_tag": "144_deception_click_b",
+      "reference_state": "drunken_deception_deck",
+      "port_scenario": "trick_list",
+      "mapping": "aligned",
+      "note": "Drunken Deception collection screen opened from pause menu (three revealed skill cards + face-down cards, Back). Scenario trick_list renders the same frame/header/Back skeleton, with a washed-out white content canvas and no card art."
+    },
+    {
+      "id": "p02_149_explore_w3",
+      "reference_set": "p02_golden",
+      "reference_file": "149_explore_w3.png",
+      "shot_tag": "149_explore_w3",
+      "reference_state": "search_explore_talk_prompt",
+      "port_scenario": "search_mode",
+      "mapping": "partial_layer",
+      "note": "Search-mode first-person exploration walking to Fam with the [E] Talk interaction prompt. Scenario search_mode renders the WB_SearchMode HUD widgets (banner/coin/View Status), which are not shown in this exploration frame, and does not model the interaction prompt."
+    },
+    {
+      "id": "p02_152_search_talk_d1",
+      "reference_set": "p02_golden",
+      "reference_file": "152_search_talk_d1.png",
+      "shot_tag": "152_search_talk_d1",
+      "reference_state": "search_talk_dialogue",
+      "port_scenario": "search_mode",
+      "mapping": "partial_layer",
+      "note": "Search-mode Fam talk dialogue ('Hurry, let's do it...') with large 2D character CG. Scenario search_mode covers the HUD root, not the runtime dialogue/CG layer."
+    },
+    {
+      "id": "p02_157_search_talk_c4",
+      "reference_set": "p02_golden",
+      "reference_file": "157_search_talk_c4.png",
+      "shot_tag": "157_search_talk_c4",
+      "reference_state": "search_drink_one_chat",
+      "port_scenario": "bar_hud",
+      "mapping": "partial_layer",
+      "note": "Search-mode bar drink 'One Drink, One Chat': Fam holds a glass, second glass marked '?', Choose button, board FEMME 0/6 vs YOU 0/15. Scenario bar_hud covers only the HUD/scoreboard layer."
+    },
+    {
+      "id": "p02_162_search_bar_choose5",
+      "reference_set": "p02_golden",
+      "reference_file": "162_search_bar_choose5.png",
+      "shot_tag": "162_search_bar_choose5",
+      "reference_state": "search_drink_result",
+      "port_scenario": "drink_result",
+      "mapping": "partial_layer",
+      "note": "Search-mode bar drink result: 'That's the stuff!', large character CG, revealed drink icon, scoreboard FEMME 0 vs YOU 0 (6/15). Scenario drink_result renders the WB_MainGame_DrinkResult revealed player drink slot over the bar HUD stack on clear colour; the 3D scene, character CG, scoreboard and dialogue are runtime layers absent from the standalone frame."
+    }
+  ]
+}

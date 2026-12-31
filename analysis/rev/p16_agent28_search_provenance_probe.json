@@ -1,0 +1,950 @@
+{
+ "cfg": {
+  "function_start": "0x1444679b0",
+  "in_r15_zero_sha256": "2d1c60523efe80ce9404d8537749fe976eb4c6f7a89f29c93e6aa13adb29b54e",
+  "max_reachable_va": "0x14446a86b",
+  "must_zero_at_targets": {
+   "0x144468870": true,
+   "0x144468873": true,
+   "0x144468878": true
+  },
+  "r15_writes": [
+   {
+    "effect": "set",
+    "mnemonic": "movzx",
+    "op_str": "r15d, al",
+    "va": "0x144467df4"
+   },
+   {
+    "effect": "set",
+    "mnemonic": "xor",
+    "op_str": "r15b, r14b",
+    "va": "0x144467dfc"
+   },
+   {
+    "effect": "zero",
+    "mnemonic": "xor",
+    "op_str": "r15d, r15d",
+    "va": "0x14446813f"
+   },
+   {
+    "effect": "set",
+    "mnemonic": "mov",
+    "op_str": "r15d, ebx",
+    "va": "0x144468642"
+   },
+   {
+    "effect": "set",
+    "mnemonic": "sub",
+    "op_str": "r15d, r12d",
+    "va": "0x144468645"
+   },
+   {
+    "effect": "zero",
+    "mnemonic": "xor",
+    "op_str": "r15d, r15d",
+    "va": "0x14446869a"
+   },
+   {
+    "effect": "set",
+    "mnemonic": "mov",
+    "op_str": "r15d, 6",
+    "va": "0x144468e72"
+   },
+   {
+    "effect": "set",
+    "mnemonic": "dec",
+    "op_str": "r15",
+    "va": "0x144468e9c"
+   },
+   {
+    "effect": "set",
+    "mnemonic": "test",
+    "op_str": "r15, r15",
+    "va": "0x144468f2c"
+   },
+   {
+    "effect": "set",
+    "mnemonic": "movzx",
+    "op_str": "r15d, byte ptr [rip + 0x43d9625]",
+    "va": "0x1444697d6"
+   },
+   {
+    "effect": "zero",
+    "mnemonic": "xor",
+    "op_str": "r15d, r15d",
+    "va": "0x144469954"
+   },
+   {
+    "effect": "set",
+    "mnemonic": "mov",
+    "op_str": "r15, rax",
+    "va": "0x144469b10"
+   },
+   {
+    "effect": "zero",
+    "mnemonic": "xor",
+    "op_str": "r15d, r15d",
+    "va": "0x144469e6d"
+   },
+   {
+    "effect": "set",
+    "mnemonic": "mov",
+    "op_str": "r15d, dword ptr [rbp - 0x7c]",
+    "va": "0x14446a3af"
+   },
+   {
+    "effect": "set",
+    "mnemonic": "or",
+    "op_str": "r15d, 4",
+    "va": "0x14446a3b7"
+   },
+   {
+    "effect": "set",
+    "mnemonic": "mov",
+    "op_str": "r15d, dword ptr [rbp - 0x7c]",
+    "va": "0x14446a3e5"
+   },
+   {
+    "effect": "set",
+    "mnemonic": "or",
+    "op_str": "r15d, 8",
+    "va": "0x14446a3ed"
+   },
+   {
+    "effect": "set",
+    "mnemonic": "test",
+    "op_str": "r15b, 8",
+    "va": "0x14446a411"
+   },
+   {
+    "effect": "set",
+    "mnemonic": "test",
+    "op_str": "r15b, 4",
+    "va": "0x14446a420"
+   },
+   {
+    "effect": "zero",
+    "mnemonic": "xor",
+    "op_str": "r15d, r15d",
+    "va": "0x14446a5a8"
+   },
+   {
+    "effect": "set",
+    "mnemonic": "mov",
+    "op_str": "r15, qword ptr [rsp + 0x330]",
+    "va": "0x14446a716"
+   }
+  ],
+  "reachable_instructions": 2684,
+  "scan_end": "0x14446b000",
+  "total_nodes": 2684,
+  "zero_nodes": 1425
+ },
+ "chains": {
+  "c09_fixed_seed": {
+   "result": "C09 fixed branch passes r15d=0 to srand and the global store: srand(0) + dword [0x14880857c]=0; default branch seeds from low32(QPC1) and stores low32(QPC2).",
+   "steps": [
+    "Wide flag parser 0x1412d38c0 (checks '-'/'/' prefixes) is called with UTF-16 flags 'Deterministic' (0x147553c50), 'UseFixedTimeStep' (0x147553c70) and 'FixedSeed' (0x147553c98) at 0x144468760/0x14446877b/0x14446883e.",
+    "Fixed branch 0x144468869 is entered when the Deterministic parse result is true (0x144468821 jne), or FixedSeed parse returns true (0x144468843/0x144468845 jne). The intermediate cmp byte [0x1488140b9], dil at 0x144468826 is dead: 0x1488140b9 is stored 0 at 0x14446874a and dil is 0 when reached. The branch sets byte [0x1488140b8]=1 at 0x144468869.",
+    "Fixed branch 0x144468870 mov ebx, r15d; 0x144468873 mov edi, r15d; 0x144468876 mov ecx, ebx; 0x144468878 call srand (IAT 0x1468f2e40); 0x14446887e mov ecx, edi; 0x144468880 call 0x1411a40c0 (mov dword [0x14880857c], ecx; ret at 0x1411a40c0).",
+    "Must-zero CFG dataflow over the reachable body of 0x1444679b0 (0x1444679b0..0x14446b000, 2684 reachable instructions) proves r15d == 0 at 0x144468760, 0x144468821, 0x144468869, 0x144468870, 0x144468873 and 0x144468878 on every path from entry; the reachable r15 writes before the fixed branch are 0x144467df4 movzx r15d,al, 0x144467dfc xor r15b,r14b, 0x14446813f xor r15d,r15d, 0x144468642/0x144468645 loop updates and 0x14446869a xor r15d,r15d (later writes after 0x144468e72 are post-srand).",
+    "Default branch reads QueryPerformanceCounter twice (IAT 0x1468f1b40 at 0x144468851 and 0x14446885e): low32 QPC1 -> ebx -> srand arg; low32 QPC2 -> edi -> 0x1411a40c0 global store; 0x144468867 jmp 0x144468876 skips the fixed branch."
+   ]
+  },
+  "param3_provenance": {
+   "result": "DrawSearchAssignments param3 (r8b) equals bIsWon for fresh-result assignment builds: Win -> 1, Lose -> 0.",
+   "steps": [
+    "ByWin 0x144e16190 sets dl=1 at 0x144e164ac and calls 0x144e175b0 at 0x144e164b1.",
+    "ByLose 0x144e15ce0 sets edx=0 (xor edx, edx) at 0x144e15fcb and calls 0x144e175b0 at 0x144e15fd0.",
+    "0x144e175b0 saves dl as bIsWon in esi at 0x144e175ca; when sm+0x1f0 == 0 at 0x144e17695 it reloads edx=esi at 0x144e176c8 and calls 0x144e2e4e0 at 0x144e176cf.",
+    "0x144e2e4e0 stores dl at [rsp+0xa8] via [rax+0x10] at 0x144e2e4e3, reloads edi at 0x144e2e6d8, sets r8b=dil at 0x144e2e756 and calls BuildSearchAssignments 0x144e2a3f0 at 0x144e2e762.",
+    "BuildSearchAssignments 0x144e2a3f0 saves r8b to bl at 0x144e2a405, calls CRT rand() through IAT 0x1468f2e28 at 0x144e2a418, writes the same eax to [rsp+0x90] and [rsp+0x94] (seed_pair {r,r}) at 0x144e2a42d/0x144e2a437, sets r8d=bl at 0x144e2a426 and calls DrawSearchAssignments 0x144e2c080 at 0x144e2a43e.",
+    "Blueprint finish thunk 0x144d22860 sets dl=(popped bool != 0) at 0x144d228cf and calls 0x144e2e4e0 at 0x144d228d2; Start 0x144e200f0 is called by ResumeFromSave with r8d=0 (0x144e1e2e8/0x144e1e302) and by Blueprint thunk 0x144d2a550 with r8b=(popped bool arg2) (0x144d2a606/0x144d2a60a).",
+    "When sm+0x1f0 != 0 (resumed search) 0x144e175b0 takes the alternate branch calling 0x144e357c0(save+0x280) at 0x144e176c1 and does not rebuild assignments."
+   ]
+  }
+ },
+ "checks": [
+  {
+   "actual": "151393064:9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+   "expected": "151393064:9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+   "id": "exe_identity",
+   "kind": "exe",
+   "note": "original shipping exe size + sha256",
+   "ok": true,
+   "va": "0x0"
+  },
+  {
+   "actual": "488bc45741544883ec78488958104c8b",
+   "expected": "488bc45741544883ec78488958104c8b",
+   "id": "build_entry",
+   "kind": "bytes",
+   "note": "BuildSearchAssignments 0x144e2a3f0 entry",
+   "ok": true,
+   "va": "0x144e2a3f0"
+  },
+  {
+   "actual": "410fb6d8",
+   "expected": "410fb6d8",
+   "id": "build_param3_save",
+   "kind": "bytes",
+   "note": "movzx ebx, r8b saves param3",
+   "ok": true,
+   "va": "0x144e2a405"
+  },
+  {
+   "actual": "ff150a8aac01",
+   "expected": "ff150a8aac01",
+   "id": "build_rand_callsite",
+   "kind": "bytes",
+   "note": "call qword ptr [rip+0x1ac8a0a] -> IAT 0x1468f2e28 rand",
+   "ok": true,
+   "va": "0x144e2a418"
+  },
+  {
+   "actual": "4c8d8c2490000000",
+   "expected": "4c8d8c2490000000",
+   "id": "build_seed_lea",
+   "kind": "bytes",
+   "note": "lea r9, [rsp+0x90] seed_pair",
+   "ok": true,
+   "va": "0x144e2a41e"
+  },
+  {
+   "actual": "440fb6c3",
+   "expected": "440fb6c3",
+   "id": "build_forward_param3",
+   "kind": "bytes",
+   "note": "movzx r8d, bl restores param3",
+   "ok": true,
+   "va": "0x144e2a426"
+  },
+  {
+   "actual": "89842490000000",
+   "expected": "89842490000000",
+   "id": "build_seed_lo",
+   "kind": "bytes",
+   "note": "mov dword [rsp+0x90], eax (seed_pair[0])",
+   "ok": true,
+   "va": "0x144e2a42d"
+  },
+  {
+   "actual": "89842494000000",
+   "expected": "89842494000000",
+   "id": "build_seed_hi",
+   "kind": "bytes",
+   "note": "mov dword [rsp+0x94], eax (seed_pair[1])",
+   "ok": true,
+   "va": "0x144e2a437"
+  },
+  {
+   "actual": "e83d1c0000",
+   "expected": "e83d1c0000",
+   "id": "build_call_draw",
+   "kind": "bytes",
+   "note": "call 0x144e2c080 DrawSearchAssignments",
+   "ok": true,
+   "va": "0x144e2a43e"
+  },
+  {
+   "actual": "4055535657415441564157488dac2470",
+   "expected": "4055535657415441564157488dac2470",
+   "id": "draw_entry",
+   "kind": "bytes",
+   "note": "DrawSearchAssignments 0x144e2c080 entry",
+   "ok": true,
+   "va": "0x144e2c080"
+  },
+  {
+   "actual": "488bc48850104881ec98000000488958",
+   "expected": "488bc48850104881ec98000000488958",
+   "id": "finish_entry",
+   "kind": "bytes",
+   "note": "0x144e2e4e0(this, dl) entry",
+   "ok": true,
+   "va": "0x144e2e4e0"
+  },
+  {
+   "actual": "885010",
+   "expected": "885010",
+   "id": "finish_save_dl",
+   "kind": "bytes",
+   "note": "mov byte [rax+0x10], dl = home [rsp+0xa8] after sub",
+   "ok": true,
+   "va": "0x144e2e4e3"
+  },
+  {
+   "actual": "0fb6fa",
+   "expected": "0fb6fa",
+   "id": "finish_movzx_edi",
+   "kind": "bytes",
+   "note": "movzx edi, dl",
+   "ok": true,
+   "va": "0x144e2e50d"
+  },
+  {
+   "actual": "0fb6bc24a8000000",
+   "expected": "0fb6bc24a8000000",
+   "id": "finish_reload_dl",
+   "kind": "bytes",
+   "note": "movzx edi, byte [rsp+0xa8]",
+   "ok": true,
+   "va": "0x144e2e6d8"
+  },
+  {
+   "actual": "440fb6c7",
+   "expected": "440fb6c7",
+   "id": "finish_forward_param3",
+   "kind": "bytes",
+   "note": "movzx r8d, dil",
+   "ok": true,
+   "va": "0x144e2e756"
+  },
+  {
+   "actual": "e889bcffff",
+   "expected": "e889bcffff",
+   "id": "finish_call_build",
+   "kind": "bytes",
+   "note": "call 0x144e2a3f0 BuildSearchAssignments",
+   "ok": true,
+   "va": "0x144e2e762"
+  },
+  {
+   "actual": "48895c240848896c2410488974241848",
+   "expected": "48895c240848896c2410488974241848",
+   "id": "onresult_entry",
+   "kind": "bytes",
+   "note": "0x144e175b0(this, dl=bIsWon, r8) entry",
+   "ok": true,
+   "va": "0x144e175b0"
+  },
+  {
+   "actual": "0fb6f2",
+   "expected": "0fb6f2",
+   "id": "onresult_movzx_esi",
+   "kind": "bytes",
+   "note": "movzx esi, dl saves bIsWon",
+   "ok": true,
+   "va": "0x144e175ca"
+  },
+  {
+   "actual": "4438b3f0010000",
+   "expected": "4438b3f0010000",
+   "id": "onresult_guard_resumed",
+   "kind": "bytes",
+   "note": "cmp byte [rbx+0x1f0], r14b (resumed flag)",
+   "ok": true,
+   "va": "0x144e17695"
+  },
+  {
+   "actual": "400fb6d6",
+   "expected": "400fb6d6",
+   "id": "onresult_movzx_edx",
+   "kind": "bytes",
+   "note": "movzx edx, sil forwards bIsWon",
+   "ok": true,
+   "va": "0x144e176c8"
+  },
+  {
+   "actual": "e80c6e0100",
+   "expected": "e80c6e0100",
+   "id": "onresult_call_finish",
+   "kind": "bytes",
+   "note": "call 0x144e2e4e0",
+   "ok": true,
+   "va": "0x144e176cf"
+  },
+  {
+   "actual": "e8fae00100",
+   "expected": "e8fae00100",
+   "id": "onresult_resumed_call_insn",
+   "kind": "bytes",
+   "note": "resumed branch call 0x144e357c0 (never BuildSearchAssignments)",
+   "ok": true,
+   "va": "0x144e176c1"
+  },
+  {
+   "actual": "33d2",
+   "expected": "33d2",
+   "id": "lose_xor_edx",
+   "kind": "bytes",
+   "note": "ByLose path xor edx, edx -> bIsWon=0",
+   "ok": true,
+   "va": "0x144e15fcb"
+  },
+  {
+   "actual": "e8db150000",
+   "expected": "e8db150000",
+   "id": "lose_call_onresult",
+   "kind": "bytes",
+   "note": "call 0x144e175b0",
+   "ok": true,
+   "va": "0x144e15fd0"
+  },
+  {
+   "actual": "b201",
+   "expected": "b201",
+   "id": "win_mov_dl_one",
+   "kind": "bytes",
+   "note": "ByWin path mov dl, 1 -> bIsWon=1",
+   "ok": true,
+   "va": "0x144e164ac"
+  },
+  {
+   "actual": "e8fa100000",
+   "expected": "e8fa100000",
+   "id": "win_call_onresult",
+   "kind": "bytes",
+   "note": "call 0x144e175b0",
+   "ok": true,
+   "va": "0x144e164b1"
+  },
+  {
+   "actual": "837c243800",
+   "expected": "837c243800",
+   "id": "bp_finish_arg_cmp",
+   "kind": "bytes",
+   "note": "cmp dword [rsp+0x38], 0 (popped bool arg)",
+   "ok": true,
+   "va": "0x144d228c6"
+  },
+  {
+   "actual": "0f95c2",
+   "expected": "0f95c2",
+   "id": "bp_finish_setne_dl",
+   "kind": "bytes",
+   "note": "setne dl",
+   "ok": true,
+   "va": "0x144d228cf"
+  },
+  {
+   "actual": "e809bc1000",
+   "expected": "e809bc1000",
+   "id": "bp_finish_call",
+   "kind": "bytes",
+   "note": "call 0x144e2e4e0",
+   "ok": true,
+   "va": "0x144d228d2"
+  },
+  {
+   "actual": "4533c0",
+   "expected": "4533c0",
+   "id": "resume_xor_r8",
+   "kind": "bytes",
+   "note": "ResumeFromSave xor r8d, r8d (param3=0)",
+   "ok": true,
+   "va": "0x144e1e2e8"
+  },
+  {
+   "actual": "e8e91d0000",
+   "expected": "e8e91d0000",
+   "id": "resume_call_start",
+   "kind": "bytes",
+   "note": "call 0x144e200f0 Start",
+   "ok": true,
+   "va": "0x144e1e302"
+  },
+  {
+   "actual": "410f95c0",
+   "expected": "410f95c0",
+   "id": "bp_start_setne_r8",
+   "kind": "bytes",
+   "note": "setne r8b (popped bool arg2)",
+   "ok": true,
+   "va": "0x144d2a606"
+  },
+  {
+   "actual": "e8e15a0f00",
+   "expected": "e8e15a0f00",
+   "id": "bp_start_call",
+   "kind": "bytes",
+   "note": "call 0x144e200f0 Start",
+   "ok": true,
+   "va": "0x144d2a60a"
+  },
+  {
+   "actual": "4055535741544155488dac24c0fdffff",
+   "expected": "4055535741544155488dac24c0fdffff",
+   "id": "c09_entry",
+   "kind": "bytes",
+   "note": "process seeding function 0x1444679b0 entry",
+   "ok": true,
+   "va": "0x1444679b0"
+  },
+  {
+   "actual": "488d15f0b40e03",
+   "expected": "488d15f0b40e03",
+   "id": "c09_lea_deterministic",
+   "kind": "bytes",
+   "note": "lea rdx, [0x147553c50] 'Deterministic'",
+   "ok": true,
+   "va": "0x144468759"
+  },
+  {
+   "actual": "e85bb1e6fc",
+   "expected": "e85bb1e6fc",
+   "id": "c09_call_flag_parser_1",
+   "kind": "bytes",
+   "note": "call 0x1412d38c0 wide flag parser",
+   "ok": true,
+   "va": "0x144468760"
+  },
+  {
+   "actual": "488d15f5b40e03",
+   "expected": "488d15f5b40e03",
+   "id": "c09_lea_usefixed",
+   "kind": "bytes",
+   "note": "lea rdx, [0x147553c70] 'UseFixedTimeStep'",
+   "ok": true,
+   "va": "0x144468774"
+  },
+  {
+   "actual": "e840b1e6fc",
+   "expected": "e840b1e6fc",
+   "id": "c09_call_flag_parser_2",
+   "kind": "bytes",
+   "note": "call 0x1412d38c0",
+   "ok": true,
+   "va": "0x14446877b"
+  },
+  {
+   "actual": "488d155ab40e03",
+   "expected": "488d155ab40e03",
+   "id": "c09_lea_fixedseed",
+   "kind": "bytes",
+   "note": "lea rdx, [0x147553c98] 'FixedSeed'",
+   "ok": true,
+   "va": "0x144468837"
+  },
+  {
+   "actual": "e87db0e6fc",
+   "expected": "e87db0e6fc",
+   "id": "c09_call_flag_parser_3",
+   "kind": "bytes",
+   "note": "call 0x1412d38c0",
+   "ok": true,
+   "va": "0x14446883e"
+  },
+  {
+   "actual": "c60568b93a0400",
+   "expected": "c60568b93a0400",
+   "id": "c09_dead_flag_store_zero",
+   "kind": "bytes",
+   "note": "mov byte [0x1488140b9], 0 (dead cached flag)",
+   "ok": true,
+   "va": "0x14446874a"
+  },
+  {
+   "actual": "4084ff7543",
+   "expected": "4084ff7543",
+   "id": "c09_test_deterministic_branch",
+   "kind": "bytes",
+   "note": "test dil, dil; jne 0x144468869 fixed branch",
+   "ok": true,
+   "va": "0x144468821"
+  },
+  {
+   "actual": "40383d8cb83a04",
+   "expected": "40383d8cb83a04",
+   "id": "c09_cmp_cache_flag",
+   "kind": "bytes",
+   "note": "cmp byte [0x1488140b9], dil (dil=0 if reached; dead)",
+   "ok": true,
+   "va": "0x144468826"
+  },
+  {
+   "actual": "753a",
+   "expected": "753a",
+   "id": "c09_jne_fixed_1",
+   "kind": "bytes",
+   "note": "jne 0x144468869 fixed branch",
+   "ok": true,
+   "va": "0x14446882d"
+  },
+  {
+   "actual": "84c0",
+   "expected": "84c0",
+   "id": "c09_test_fixedseed_parse",
+   "kind": "bytes",
+   "note": "test al, al (FixedSeed parse result)",
+   "ok": true,
+   "va": "0x144468843"
+  },
+  {
+   "actual": "7522",
+   "expected": "7522",
+   "id": "c09_jne_fixed_2",
+   "kind": "bytes",
+   "note": "jne 0x144468869 fixed branch",
+   "ok": true,
+   "va": "0x144468845"
+  },
+  {
+   "actual": "c60548b83a0401",
+   "expected": "c60548b83a0401",
+   "id": "c09_set_fixed_flag",
+   "kind": "bytes",
+   "note": "mov byte [0x1488140b8], 1",
+   "ok": true,
+   "va": "0x144468869"
+  },
+  {
+   "actual": "418bdf",
+   "expected": "418bdf",
+   "id": "c09_mov_ebx_r15",
+   "kind": "bytes",
+   "note": "mov ebx, r15d",
+   "ok": true,
+   "va": "0x144468870"
+  },
+  {
+   "actual": "418bff",
+   "expected": "418bff",
+   "id": "c09_mov_edi_r15",
+   "kind": "bytes",
+   "note": "mov edi, r15d",
+   "ok": true,
+   "va": "0x144468873"
+  },
+  {
+   "actual": "8bcb",
+   "expected": "8bcb",
+   "id": "c09_mov_ecx_ebx",
+   "kind": "bytes",
+   "note": "mov ecx, ebx (srand arg)",
+   "ok": true,
+   "va": "0x144468876"
+  },
+  {
+   "actual": "ff15c2a54802",
+   "expected": "ff15c2a54802",
+   "id": "c09_srand_call",
+   "kind": "bytes",
+   "note": "call qword ptr [rip+0x248a5c2] -> IAT 0x1468f2e40 srand",
+   "ok": true,
+   "va": "0x144468878"
+  },
+  {
+   "actual": "8bcf",
+   "expected": "8bcf",
+   "id": "c09_mov_ecx_edi",
+   "kind": "bytes",
+   "note": "mov ecx, edi (global store arg)",
+   "ok": true,
+   "va": "0x14446887e"
+  },
+  {
+   "actual": "e83bb8d3fc",
+   "expected": "e83bb8d3fc",
+   "id": "c09_global_store_call",
+   "kind": "bytes",
+   "note": "call 0x1411a40c0",
+   "ok": true,
+   "va": "0x144468880"
+  },
+  {
+   "actual": "890db6446607c3cc",
+   "expected": "890db6446607c3cc",
+   "id": "c09_global_store_impl",
+   "kind": "bytes",
+   "note": "mov dword [rip+0x76644b6] (0x14880857c), ecx; ret",
+   "ok": true,
+   "va": "0x1411a40c0"
+  },
+  {
+   "actual": "eb0d",
+   "expected": "eb0d",
+   "id": "c09_jmp_to_srand_path",
+   "kind": "bytes",
+   "note": "jmp 0x144468876 skips fixed branch after QPC reads",
+   "ok": true,
+   "va": "0x144468867"
+  },
+  {
+   "actual": "8b5d88",
+   "expected": "8b5d88",
+   "id": "c09_qpc1_load_ebx",
+   "kind": "bytes",
+   "note": "mov ebx, [rbp-0x78] (low32 QPC1)",
+   "ok": true,
+   "va": "0x144468857"
+  },
+  {
+   "actual": "8b7d88",
+   "expected": "8b7d88",
+   "id": "c09_qpc2_load_edi",
+   "kind": "bytes",
+   "note": "mov edi, [rbp-0x78] (low32 QPC2)",
+   "ok": true,
+   "va": "0x144468864"
+  },
+  {
+   "actual": "0x144e2c080",
+   "actual_opcode": "e8",
+   "expected": "0x144e2c080",
+   "expected_opcode": "e8",
+   "id": "build_calls_draw",
+   "kind": "rel32",
+   "note": "BuildSearchAssignments -> DrawSearchAssignments",
+   "ok": true,
+   "va": "0x144e2a43e"
+  },
+  {
+   "actual": "0x144e2a3f0",
+   "actual_opcode": "e8",
+   "expected": "0x144e2a3f0",
+   "expected_opcode": "e8",
+   "id": "finish_calls_build",
+   "kind": "rel32",
+   "note": "0x144e2e4e0 -> BuildSearchAssignments",
+   "ok": true,
+   "va": "0x144e2e762"
+  },
+  {
+   "actual": "0x144e2e4e0",
+   "actual_opcode": "e8",
+   "expected": "0x144e2e4e0",
+   "expected_opcode": "e8",
+   "id": "onresult_calls_finish",
+   "kind": "rel32",
+   "note": "0x144e175b0 -> 0x144e2e4e0",
+   "ok": true,
+   "va": "0x144e176cf"
+  },
+  {
+   "actual": "0x144e175b0",
+   "actual_opcode": "e8",
+   "expected": "0x144e175b0",
+   "expected_opcode": "e8",
+   "id": "lose_calls_onresult",
+   "kind": "rel32",
+   "note": "ByLose -> 0x144e175b0",
+   "ok": true,
+   "va": "0x144e15fd0"
+  },
+  {
+   "actual": "0x144e175b0",
+   "actual_opcode": "e8",
+   "expected": "0x144e175b0",
+   "expected_opcode": "e8",
+   "id": "win_calls_onresult",
+   "kind": "rel32",
+   "note": "ByWin -> 0x144e175b0",
+   "ok": true,
+   "va": "0x144e164b1"
+  },
+  {
+   "actual": "0x144e357c0",
+   "actual_opcode": "e8",
+   "expected": "0x144e357c0",
+   "expected_opcode": "e8",
+   "id": "onresult_resumed_restore",
+   "kind": "rel32",
+   "note": "resumed path -> restore helper",
+   "ok": true,
+   "va": "0x144e176c1"
+  },
+  {
+   "actual": "0x144e2e4e0",
+   "actual_opcode": "e8",
+   "expected": "0x144e2e4e0",
+   "expected_opcode": "e8",
+   "id": "bp_finish_calls_finish",
+   "kind": "rel32",
+   "note": "Blueprint finish thunk -> 0x144e2e4e0",
+   "ok": true,
+   "va": "0x144d228d2"
+  },
+  {
+   "actual": "0x144e200f0",
+   "actual_opcode": "e8",
+   "expected": "0x144e200f0",
+   "expected_opcode": "e8",
+   "id": "resume_calls_start",
+   "kind": "rel32",
+   "note": "ResumeFromSave -> Start",
+   "ok": true,
+   "va": "0x144e1e302"
+  },
+  {
+   "actual": "0x144e200f0",
+   "actual_opcode": "e8",
+   "expected": "0x144e200f0",
+   "expected_opcode": "e8",
+   "id": "bp_start_calls_start",
+   "kind": "rel32",
+   "note": "Blueprint Start thunk -> Start",
+   "ok": true,
+   "va": "0x144d2a60a"
+  },
+  {
+   "actual": "0x1412d38c0",
+   "actual_opcode": "e8",
+   "expected": "0x1412d38c0",
+   "expected_opcode": "e8",
+   "id": "c09_parse_deterministic",
+   "kind": "rel32",
+   "note": "flag parser call 1",
+   "ok": true,
+   "va": "0x144468760"
+  },
+  {
+   "actual": "0x1412d38c0",
+   "actual_opcode": "e8",
+   "expected": "0x1412d38c0",
+   "expected_opcode": "e8",
+   "id": "c09_parse_usefixed",
+   "kind": "rel32",
+   "note": "flag parser call 2",
+   "ok": true,
+   "va": "0x14446877b"
+  },
+  {
+   "actual": "0x1412d38c0",
+   "actual_opcode": "e8",
+   "expected": "0x1412d38c0",
+   "expected_opcode": "e8",
+   "id": "c09_parse_fixedseed",
+   "kind": "rel32",
+   "note": "flag parser call 3",
+   "ok": true,
+   "va": "0x14446883e"
+  },
+  {
+   "actual": "0x1411a40c0",
+   "actual_opcode": "e8",
+   "expected": "0x1411a40c0",
+   "expected_opcode": "e8",
+   "id": "c09_global_store",
+   "kind": "rel32",
+   "note": "store global 0x14880857c",
+   "ok": true,
+   "va": "0x144468880"
+  },
+  {
+   "actual": "0x14880857c",
+   "expected": "0x14880857c",
+   "id": "c09_global_store_target",
+   "kind": "rip_target",
+   "note": "mov dword [rip+disp32], ecx target = 0x14880857c (float stream seed)",
+   "ok": true,
+   "va": "0x1411a40c0"
+  },
+  {
+   "actual": "api-ms-win-crt-utility-l1-1-0.dll!rand",
+   "actual_slot": "0x1468f2e28",
+   "expected": "api-ms-win-crt-utility-l1-1-0.dll!rand",
+   "expected_slot": "0x1468f2e28",
+   "id": "build_rand_import",
+   "kind": "import",
+   "note": "BuildSearchAssignments rand() IAT slot",
+   "ok": true,
+   "va": "0x144e2a418"
+  },
+  {
+   "actual": "api-ms-win-crt-utility-l1-1-0.dll!srand",
+   "actual_slot": "0x1468f2e40",
+   "expected": "api-ms-win-crt-utility-l1-1-0.dll!srand",
+   "expected_slot": "0x1468f2e40",
+   "id": "c09_srand_import",
+   "kind": "import",
+   "note": "fixed/QPC srand IAT slot",
+   "ok": true,
+   "va": "0x144468878"
+  },
+  {
+   "actual": "KERNEL32.dll!QueryPerformanceCounter",
+   "actual_slot": "0x1468f1b40",
+   "expected": "KERNEL32.dll!QueryPerformanceCounter",
+   "expected_slot": "0x1468f1b40",
+   "id": "c09_qpc1_import",
+   "kind": "import",
+   "note": "first QPC read",
+   "ok": true,
+   "va": "0x144468851"
+  },
+  {
+   "actual": "KERNEL32.dll!QueryPerformanceCounter",
+   "actual_slot": "0x1468f1b40",
+   "expected": "KERNEL32.dll!QueryPerformanceCounter",
+   "expected_slot": "0x1468f1b40",
+   "id": "c09_qpc2_import",
+   "kind": "import",
+   "note": "second QPC read",
+   "ok": true,
+   "va": "0x14446885e"
+  },
+  {
+   "actual": "Deterministic",
+   "expected": "Deterministic",
+   "id": "c09_string_deterministic",
+   "kind": "string",
+   "note": "wide command-line flag Deterministic",
+   "ok": true,
+   "va": "0x147553c50"
+  },
+  {
+   "actual": "UseFixedTimeStep",
+   "expected": "UseFixedTimeStep",
+   "id": "c09_string_usefixedtimestep",
+   "kind": "string",
+   "note": "wide command-line flag UseFixedTimeStep",
+   "ok": true,
+   "va": "0x147553c70"
+  },
+  {
+   "actual": "FixedSeed",
+   "expected": "FixedSeed",
+   "id": "c09_string_fixedseed",
+   "kind": "string",
+   "note": "wide command-line flag FixedSeed",
+   "ok": true,
+   "va": "0x147553c98"
+  },
+  {
+   "actual": true,
+   "expected": true,
+   "id": "c09_r15_zero_at_fixed_branch",
+   "kind": "must_zero",
+   "note": "mov ebx, r15d after fixed branch",
+   "ok": true,
+   "register": "r15d",
+   "va": "0x144468870"
+  },
+  {
+   "actual": true,
+   "expected": true,
+   "id": "c09_r15_zero_at_mov_edi",
+   "kind": "must_zero",
+   "note": "mov edi, r15d after fixed branch",
+   "ok": true,
+   "register": "r15d",
+   "va": "0x144468873"
+  },
+  {
+   "actual": true,
+   "expected": true,
+   "id": "c09_r15_zero_at_srand",
+   "kind": "must_zero",
+   "note": "srand arg ecx = ebx = r15d",
+   "ok": true,
+   "register": "r15d",
+   "va": "0x144468878"
+  }
+ ],
+ "exe": {
+  "image_base": "0x140000000",
+  "label": "original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "size": 151393064
+ },
+ "generator": "tools/rev/p16_agent28_search_provenance_probe.py",
+ "result": {
+  "checks_passed": 81,
+  "checks_total": 81,
+  "failed": [],
+  "pass": true
+ },
+ "schema": "dgps4.p16.agent28.search_provenance.v1"
+}

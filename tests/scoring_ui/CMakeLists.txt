@@ -31,3 +31,53 @@ set_target_properties(dg_scoring_ui_tests PROPERTIES CXX_EXTENSIONS OFF)
 if(NOT DG_TARGET_PS4)
   add_test(NAME gameplay.scoring_ui COMMAND dg_scoring_ui_tests)
 endif()
+
+# p16 helper agent-48: vector-driven tests for recovered result composition.
+add_executable(dg_scoring_ui_recovered_tests test_p16_agent48_result_composition.cpp)
+target_include_directories(dg_scoring_ui_recovered_tests
+  PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_compile_definitions(dg_scoring_ui_recovered_tests PRIVATE
+  "DG_SCORING_UI_REPO_ROOT=\"${CMAKE_CURRENT_SOURCE_DIR}/../..\"")
+target_link_libraries(dg_scoring_ui_recovered_tests
+  PRIVATE dg_scoring_ui dg_gameplay_data dg_warnings)
+target_compile_features(dg_scoring_ui_recovered_tests PRIVATE cxx_std_17)
+set_target_properties(dg_scoring_ui_recovered_tests PROPERTIES CXX_EXTENSIONS OFF)
+
+if(NOT DG_TARGET_PS4)
+  add_test(NAME gameplay.scoring_ui_recovered COMMAND dg_scoring_ui_recovered_tests)
+endif()
+
+# p16 helper agent-7: independent cross-check of recovered result composition
+# against agent-4's 145-vector oracle (analysis/gameplay/p16_agent4_result_ui_vectors.json).
+add_executable(dg_scoring_ui_p16_agent7_crosscheck test_p16_agent7_result_ui_crosscheck.cpp)
+target_include_directories(dg_scoring_ui_p16_agent7_crosscheck
+  PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_compile_definitions(dg_scoring_ui_p16_agent7_crosscheck PRIVATE
+  "DG_SCORING_UI_REPO_ROOT=\"${CMAKE_CURRENT_SOURCE_DIR}/../..\"")
+target_link_libraries(dg_scoring_ui_p16_agent7_crosscheck
+  PRIVATE dg_scoring_ui dg_gameplay_data dg_warnings)
+target_compile_features(dg_scoring_ui_p16_agent7_crosscheck PRIVATE cxx_std_17)
+set_target_properties(dg_scoring_ui_p16_agent7_crosscheck PROPERTIES CXX_EXTENSIONS OFF)
+
+if(NOT DG_TARGET_PS4)
+  add_test(NAME gameplay.scoring_ui_p16_agent7_crosscheck
+           COMMAND dg_scoring_ui_p16_agent7_crosscheck)
+endif()
+
+# p16 helper agent-29: scoring_ui result-screen conformance tests over the real
+# extracted localization tables and differential parity with the recovered
+# scoring runtime (gameplay/scoring_recovered).
+add_executable(dg_scoring_ui_p16_agent29_tests test_p16_agent29_scoring_ui_conformance.cpp)
+target_include_directories(dg_scoring_ui_p16_agent29_tests
+  PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_compile_definitions(dg_scoring_ui_p16_agent29_tests PRIVATE
+  "DG_SCORING_UI_REPO_ROOT=\"${CMAKE_CURRENT_SOURCE_DIR}/../..\"")
+target_link_libraries(dg_scoring_ui_p16_agent29_tests
+  PRIVATE dg_scoring_ui dg_gameplay_data dg_warnings)
+target_compile_features(dg_scoring_ui_p16_agent29_tests PRIVATE cxx_std_17)
+set_target_properties(dg_scoring_ui_p16_agent29_tests PROPERTIES CXX_EXTENSIONS OFF)
+
+if(NOT DG_TARGET_PS4)
+  add_test(NAME gameplay.scoring_ui_p16_agent29
+           COMMAND dg_scoring_ui_p16_agent29_tests)
+endif()

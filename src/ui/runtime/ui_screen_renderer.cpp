@@ -9,21 +9,6 @@ namespace {
 
 constexpr float kPointsToPixels = 4.0f / 3.0f;
 
-uint64_t fnv1a64(const std::string& text)
-{
-    uint64_t h = 0xCBF29CE484222325ull;
-    for (unsigned char c : text) {
-        h ^= static_cast<uint64_t>(c);
-        h *= 0x100000001B3ull;
-    }
-    return h;
-}
-
-Color multiply_color(const Color& a, const Color& b)
-{
-    return Color{a.r * b.r, a.g * b.g, a.b * b.b, a.a * b.a};
-}
-
 bool brush_defined(const Brush& b)
 {
     return (b.has_resource || b.has_tint) && !b.is_no_draw();
@@ -32,8 +17,9 @@ bool brush_defined(const Brush& b)
 class RenderPass {
 public:
     RenderPass(ScreenRuntime& runtime, RenderSink& sink, TextureId white,
-               const RenderOptions& options)
-        : runtime_(runtime), sink_(sink), white_(white), options_(options)
+               const RenderOptions& options, BrushTextureSource* brush_textures)
+        : runtime_(runtime), sink_(sink), white_(white), options_(options),
+          brush_textures_(brush_textures)
     {
         vt_ = runtime_.view();
         layout_ = &runtime_.layout();
@@ -92,50 +78,66 @@ private:
         }
     }
 
-    Color placeholder_color(const std::string& key) const
+    // Resource-backed brushes need a decoded texture from the brush texture
+    // source. Without one (or when the brush is unresolved) nothing is drawn
+    // and the skipped brush is counted in RenderStats::unresolved_brushes.
+    void draw_textured_brush(const UIRect& design_rect, const UIRect& clip_screen,
+                             const Brush& brush, float opacity)
     {
-        const uint64_t h = fnv1a64(key.empty() ? std::string("image") : key);
-        const float lo = options_.placeholder_min;
-        const float span = options_.placeholder_max - options_.placeholder_min;
-        const auto chan = [&](int shift) {
-            const float t = static_cast<float>((h >> shift) & 0xFFu) / 255.0f;
-            return lo + span * t;
-        };
-        return Color{chan(0), chan(8), chan(16), 1.0f};
-    }
-
-    bool brush_color(const Brush& b, Color* out) const
-    {
-        if (!brush_defined(b)) {
-            return false;
-        }
-        if (b.has_resource) {
-            const std::string res_key =
-                !b.resource_path.empty() ? b.resource_path : b.resource_name;
-            Color c = placeholder_color(res_key);
-            if (b.has_tint) {
-                c = multiply_color(c, b.tint);
-            }
-            c.a *= clamp01(options_.placeholder_alpha);
-            *out = c;
-            return true;
-        }
-        *out = b.tint;
-        return true;
-    }
-
-    void draw_brush(const UIRect& design_rect, const UIRect& clip_screen, const Brush& brush,
-                    float opacity, bool* was_placeholder = nullptr)
-    {
-        Color c;
-        if (!brush_color(brush, &c)) {
+        const UIRect scr = vt_.to_screen(design_rect);
+        const UIRect clipped = intersect_rect(scr, clip_screen);
+        if (clipped.w <= 0.0f || clipped.h <= 0.0f || scr.w <= 0.0f || scr.h <= 0.0f) {
             return;
         }
-        if (was_placeholder) {
-            *was_placeholder = brush.has_resource;
+        TextureId texture = kInvalidTexture;
+        if (brush_textures_ != nullptr) {
+            texture = brush_textures_->resolve_brush_texture(brush);
         }
-        const uint32_t rgba = rgba_scale_alpha(pack_rgba8(c), opacity);
-        draw_solid(vt_.to_screen(design_rect), rgba, clip_screen);
+        if (texture == kInvalidTexture) {
+            if (stats_) {
+                ++stats_->unresolved_brushes;
+            }
+            return;
+        }
+        const Color tint = brush.has_tint ? brush.tint : Color{1.0f, 1.0f, 1.0f, 1.0f};
+        const uint32_t rgba = rgba_scale_alpha(pack_rgba8(tint), opacity);
+        if ((rgba & 0xFFu) == 0) {
+            return;
+        }
+        const float inv_w = 1.0f / scr.w;
+        const float inv_h = 1.0f / scr.h;
+        TextQuad quad;
+        quad.x = clipped.x;
+        quad.y = clipped.y;
+        quad.w = clipped.w;
+        quad.h = clipped.h;
+        quad.u0 = clamp01((clipped.x - scr.x) * inv_w);
+        quad.u1 = clamp01((clipped.right() - scr.x) * inv_w);
+        quad.v0 = clamp01((clipped.y - scr.y) * inv_h);
+        quad.v1 = clamp01((clipped.bottom() - scr.y) * inv_h);
+        quad.rgba = rgba;
+        quad.texture = texture;
+        sink_.draw_textured_quad(quad);
+        if (stats_) {
+            ++stats_->texture_quads;
+        }
+    }
+
+    // Draws a defined brush: resource brushes use the decoded texture source,
+    // tint-only brushes are emitted as solid quads of brush.tint.
+    void draw_brush(const UIRect& design_rect, const UIRect& clip_screen, const Brush& brush,
+                    float opacity)
+    {
+        if (!brush_defined(brush)) {
+            return;
+        }
+        if (brush.has_resource) {
+            draw_textured_brush(design_rect, clip_screen, brush, opacity);
+            return;
+        }
+        const UIRect scr = vt_.to_screen(design_rect);
+        const uint32_t rgba = rgba_scale_alpha(pack_rgba8(brush.tint), opacity);
+        draw_solid(scr, rgba, clip_screen);
     }
 
     void draw_text_block(int idx, const WidgetNode& node, const UIRect& clip_screen,
@@ -238,22 +240,10 @@ private:
         const UIRect& rect = layout_->rects[static_cast<std::size_t>(idx)];
         const float opacity = effective_opacity(idx);
         switch (node.kind) {
-        case WidgetKind::Image: {
-            bool placeholder = false;
-            draw_brush(rect, clip_screen, node.brush, opacity, &placeholder);
-            if (placeholder && stats_) {
-                ++stats_->placeholder_quads;
-            }
+        case WidgetKind::Image:
+        case WidgetKind::Border:
+            draw_brush(rect, clip_screen, node.brush, opacity);
             break;
-        }
-        case WidgetKind::Border: {
-            bool placeholder = false;
-            draw_brush(rect, clip_screen, node.brush, opacity, &placeholder);
-            if (placeholder && stats_) {
-                ++stats_->placeholder_quads;
-            }
-            break;
-        }
         case WidgetKind::Button: {
             const Brush* chosen = &node.brush;
             const bool active = runtime_.focused() == idx || runtime_.hovered() == idx;
@@ -262,30 +252,30 @@ private:
             } else if (active && brush_defined(node.brush_hovered)) {
                 chosen = &node.brush_hovered;
             }
-            bool placeholder = false;
-            draw_brush(rect, clip_screen, *chosen, opacity, &placeholder);
-            if (placeholder && stats_) {
-                ++stats_->placeholder_quads;
-            }
+            draw_brush(rect, clip_screen, *chosen, opacity);
             break;
         }
         case WidgetKind::ProgressBar: {
-            const UIRect scr = vt_.to_screen(rect);
-            Color bg{0.19f, 0.19f, 0.25f, 1.0f};
-            Color bg_tmp;
-            if (brush_color(node.brush, &bg_tmp)) {
-                bg = bg_tmp;
-            }
-            draw_solid(scr, rgba_scale_alpha(pack_rgba8(bg), opacity), clip_screen);
-            Color fill{0.88f, 0.63f, 0.19f, 1.0f};
-            Color fill_tmp;
-            if (brush_color(node.brush_hovered, &fill_tmp)) {
-                fill = fill_tmp;
+            // UMG primitive defaults when the layout carries no style brush.
+            const Color default_bg{0.19f, 0.19f, 0.25f, 1.0f};
+            const Color default_fill{0.88f, 0.63f, 0.19f, 1.0f};
+            if (brush_defined(node.brush)) {
+                draw_brush(rect, clip_screen, node.brush, opacity);
+            } else {
+                draw_solid(vt_.to_screen(rect),
+                           rgba_scale_alpha(pack_rgba8(default_bg), opacity), clip_screen);
             }
             const float pct = std::clamp(node.percent, 0.0f, 1.0f);
-            const UIRect fill_design{rect.x, rect.y, rect.w * pct, rect.h};
-            draw_solid(vt_.to_screen(fill_design), rgba_scale_alpha(pack_rgba8(fill), opacity),
-                       clip_screen);
+            if (pct > 0.0f) {
+                const UIRect fill_design{rect.x, rect.y, rect.w * pct, rect.h};
+                if (brush_defined(node.brush_hovered)) {
+                    draw_brush(fill_design, clip_screen, node.brush_hovered, opacity);
+                } else {
+                    draw_solid(vt_.to_screen(fill_design),
+                               rgba_scale_alpha(pack_rgba8(default_fill), opacity),
+                               clip_screen);
+                }
+            }
             break;
         }
         case WidgetKind::Slider: {
@@ -386,6 +376,7 @@ private:
     RenderSink& sink_;
     TextureId white_ = kInvalidTexture;
     const RenderOptions& options_;
+    BrushTextureSource* brush_textures_ = nullptr;
     ViewTransform vt_;
     const LayoutResult* layout_ = nullptr;
     RenderStats* stats_ = nullptr;
@@ -393,7 +384,8 @@ private:
 
 }  // namespace
 
-ScreenRenderer::ScreenRenderer(RenderSink& sink) : sink_(sink)
+ScreenRenderer::ScreenRenderer(RenderSink& sink, BrushTextureSource* brush_textures)
+    : sink_(sink), brush_textures_(brush_textures)
 {
     const uint8_t white = 255;
     white_ = sink_.create_alpha_texture(1, 1, &white);
@@ -413,7 +405,7 @@ bool ScreenRenderer::render(ScreenRuntime& runtime, const RenderOptions& options
     if (white_ == kInvalidTexture) {
         return false;
     }
-    RenderPass pass(runtime, sink_, white_, options);
+    RenderPass pass(runtime, sink_, white_, options, brush_textures_);
     pass.run(&stats_);
     return true;
 }
