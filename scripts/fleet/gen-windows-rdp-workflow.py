@@ -104,25 +104,9 @@ jobs:
           if ($LASTEXITCODE -ne 0) {{ throw "Fleet script validation failed under Windows PowerShell 5.1" }}
           python --version
 
-      - name: Restore saved OpenCode/REA cache
-        id: tools-cache
-        uses: actions/cache/restore@v4
-        continue-on-error: true
-        with:
-          path: 'C:\npm\prefix'
-          key: windows-rdp-tools-v1
-
       - name: Install OpenCode CLI and REA
         shell: pwsh
         run: pwsh -NoProfile -File project/scripts/windows-rdp/setup-opencode.ps1
-
-      - name: Save OpenCode/REA cache
-        if: success() && steps.tools-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
-        continue-on-error: true
-        with:
-          path: 'C:\npm\prefix'
-          key: windows-rdp-tools-v1
 
       - name: Configure REA for OpenCode
         shell: pwsh
@@ -188,15 +172,10 @@ jobs:
           }} elseif ($restoreRc -ne 0) {{
             throw "checkpoint restore failed ($restoreRc)"
           }}
-          $db = $env:DG_OPENCODE_DB
-          if (Test-Path -LiteralPath $db) {{
-            try {{ & icacls.exe $db /grant ("{{0}}:(M)" -f $env:DG_RDP_USER) /Q | Out-Null }} catch {{}}
-            $len = (Get-Item -LiteralPath $db).Length
-            Write-Host "Keeping restored OpenCode session DB for $agent ($len bytes, workspace=$work)"
-          }} else {{
-            Write-Host "No restored OpenCode DB for $agent; a fresh session will be created (workspace=$work)"
-          }}
-          $global:LASTEXITCODE = 0
+          # No OpenCode cache/user data/session/limit state is restored (fresh
+          # OpenCode per RDP); the watchdog runs /restart first, then creates the
+          # fresh session. Only workspace + Downloads progress is restored.
+          Write-Host "No OpenCode data restored; fresh OpenCode DB + fresh session will be created for $agent (workspace=$work)"
 
       - name: Refresh fleet helpers after checkpoint restore
         shell: pwsh

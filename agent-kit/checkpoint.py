@@ -7,9 +7,11 @@ State is stored as assets on the GitHub release tagged ``agent-state``:
 
 Snapshots are incremental during a run (unchanged files are reused from
 earlier parts) and always self-contained relative to the pristine workspace
-baseline created by ``prepare_baseline``.  Everything changed or newly added
-in the workspace, ~/Downloads, and the OpenCode session database is captured,
-so a dead runner can be resumed by the next run for the same agent.
+baseline created by ``prepare_baseline``.  Workspace files and ~/Downloads are
+captured so a dead runner can be resumed by the next run for the same agent.
+OpenCode session/limit state is intentionally never checkpointed or restored:
+every RDP starts with a completely fresh OpenCode (no session DB, no stored
+OpenCode session pointer, no restored watchdog wait/limit state).
 """
 import hashlib
 import json
@@ -129,8 +131,22 @@ def _iter_tree(root, prefix):
             yield prefix + rel, p
 
 
+def _is_opencode_restore_skip(key):
+    """True for OpenCode/session/limit state that must never be restored."""
+    if key == STATE_KEY or key.startswith("state/opencode/"):
+        return True
+    if key in ("workspace/.agent/session.json", "workspace/.agent/watchdog-state.json"):
+        return True
+    if key.startswith("workspace/.agent/diag/"):
+        return True
+    return False
+
+
 def _iter_current(work):
-    yield from _iter_tree(work, "workspace/")
+    for key, p in _iter_tree(work, "workspace/"):
+        if _is_opencode_restore_skip(key):
+            continue
+        yield key, p
     yield from _iter_tree(_downloads_dir(), "home/Downloads/")
 
 
@@ -833,12 +849,11 @@ def _try_restore_manifest(store, work, agent, assets, ts, man_asset, tmp_base):
         if manifest.get("agent") != agent:
             raise RuntimeError("manifest agent mismatch")
         raw_files = manifest.get("files", {})
-        # Never restore the OpenCode session database: the RDP always starts a fresh
-        # OpenCode session. Older manifests may still contain state/opencode/opencode.db;
-        # skip it while restoring every other file so progress is preserved.
-        files = {k: v for k, v in raw_files.items() if k != STATE_KEY}
+        # Never restore OpenCode session/session-pointer/watchdog/diag state:
+        # every RDP starts with a fresh OpenCode service and fresh session.
+        files = {k: v for k, v in raw_files.items() if not _is_opencode_restore_skip(k)}
         if len(files) != len(raw_files):
-            _log("Ignoring restored OpenCode session database (fresh session per RDP)")
+            _log("Ignoring restored OpenCode session/limit state (fresh OpenCode per RDP)")
         oversized = {k: v for k, v in files.items()
                      if int(v.get("size", 0) or 0) > MAX_RESTORE_MEMBER}
         if oversized:
@@ -863,7 +878,6 @@ def _try_restore_manifest(store, work, agent, assets, ts, man_asset, tmp_base):
             part_paths[pn] = p
 
         work = Path(work).resolve()
-        state_tmp = None
         tars = {pn: tarfile.open(p, "r:gz") for pn, p in part_paths.items()}
         try:
             # Phase 1: extract/verify every member into a sidecar temp next to its
@@ -878,14 +892,9 @@ def _try_restore_manifest(store, work, agent, assets, ts, man_asset, tmp_base):
                     member = tf.getmember(info.get("member", key))
                 except KeyError:
                     raise RuntimeError(f"member {info.get('member', key)} missing in {pn}")
-                if key == STATE_KEY:
-                    dest = None
-                    state_tmp = tmp_dir / "opencode.db.restored"
-                    dest_tmp = state_tmp
-                else:
-                    dest = _key_to_path(key, work)
-                    dest.parent.mkdir(parents=True, exist_ok=True)
-                    dest_tmp = dest.with_name(dest.name + ".dg-restore-tmp")
+                dest = _key_to_path(key, work)
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest_tmp = dest.with_name(dest.name + ".dg-restore-tmp")
                 sidecars.append(dest_tmp)
                 fsrc = tf.extractfile(member)
                 if fsrc is None:
@@ -906,8 +915,18 @@ def _try_restore_manifest(store, work, agent, assets, ts, man_asset, tmp_base):
                     os.chmod(dest_tmp, member.mode & 0o777)
                 except Exception:
                     pass
-                if dest is not None:
-                    staged.append((dest, dest_tmp))
+                if key == "workspace/.agent/current-task.json":
+                    # Keep task assignment/progress but strip the OpenCode session
+                    # pointer so the fresh RDP starts a brand-new OpenCode session.
+                    try:
+                        ct = json.loads(dest_tmp.read_text())
+                        if isinstance(ct, dict):
+                            for fld in ("sessionId", "session", "lastSessionId"):
+                                ct.pop(fld, None)
+                            dest_tmp.write_text(json.dumps(ct, indent=2))
+                    except Exception as e:
+                        _log(f"current-task sanitize skipped: {e}")
+                staged.append((dest, dest_tmp))
         finally:
             for tf in tars.values():
                 try:
@@ -917,10 +936,10 @@ def _try_restore_manifest(store, work, agent, assets, ts, man_asset, tmp_base):
 
         # Phase 2: everything verified -- apply deletions and swap files in.
         for key in deleted:
+            if _is_opencode_restore_skip(key):
+                continue
             try:
                 p = _key_to_path(key, work)
-                if key == STATE_KEY:
-                    continue
                 if p.is_file() or p.is_symlink():
                     p.unlink()
             except Exception as e:
@@ -929,27 +948,6 @@ def _try_restore_manifest(store, work, agent, assets, ts, man_asset, tmp_base):
         for dest, dest_tmp in staged:
             os.replace(dest_tmp, dest)
             restored_files += 1
-
-        if state_tmp and state_tmp.is_file():
-            db_dest = _opencode_db_path()
-            db_dest.parent.mkdir(parents=True, exist_ok=True)
-            db_tmp = db_dest.with_name(db_dest.name + ".dg-restore-tmp")
-            try:
-                shutil.copyfile(state_tmp, db_tmp)
-                _normalize_restored_db(db_tmp)
-                for suffix in ("-wal", "-shm"):
-                    try:
-                        Path(str(db_dest) + suffix).unlink()
-                    except Exception:
-                        pass
-                os.replace(db_tmp, db_dest)
-            except Exception:
-                try:
-                    db_tmp.unlink()
-                except Exception:
-                    pass
-                raise
-            _log("restored OpenCode session database")
 
         # Seed local uploaded/parts state from the restored manifest so the first
         # checkpoint after a replacement reuses existing release parts instead of

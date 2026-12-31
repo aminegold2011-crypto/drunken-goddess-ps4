@@ -88,25 +88,9 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Fleet script validation failed under Windows PowerShell 5.1" }
           python --version
 
-      - name: Restore saved OpenCode cache
-        id: tools-cache
-        uses: actions/cache/restore@v4
-        continue-on-error: true
-        with:
-          path: 'C:\npm\prefix'
-          key: windows-rdp-tools-v1
-
       - name: Install OpenCode CLI
         shell: pwsh
         run: pwsh -NoProfile -File project/scripts/windows-rdp/setup-opencode.ps1
-
-      - name: Save OpenCode cache
-        if: success() && steps.tools-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
-        continue-on-error: true
-        with:
-          path: 'C:\npm\prefix'
-          key: windows-rdp-tools-v1
 
       - name: Trim OpenCode to instructions only (remove MCP/skills)
         shell: pwsh
@@ -172,9 +156,10 @@ jobs:
           } elseif ($restoreRc -ne 0) {
             throw "checkpoint restore failed ($restoreRc)"
           }
-          # OpenCode session DB is never restored (fresh session per RDP); the
-          # watchdog runs /restart first, then creates the fresh session.
-          Write-Host "Fresh OpenCode session DB will be created for $agent (workspace=$work)"
+          # No OpenCode cache/user data/session/limit state is restored (fresh
+          # OpenCode per RDP); the watchdog runs /restart first, then creates the
+          # fresh session. Only workspace + Downloads progress is restored.
+          Write-Host "No OpenCode data restored; fresh OpenCode DB + fresh session will be created for $agent (workspace=$work)"
 
       - name: Refresh fleet helpers after checkpoint restore
         shell: pwsh
