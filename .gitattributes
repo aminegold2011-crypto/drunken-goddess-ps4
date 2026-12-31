@@ -16,3 +16,8 @@ data/**/*.json text eol=lf
 # Raw/binary golden images and documentation artifacts are pinned by SHA-256
 # and must stay byte-identical across checkouts.
 *.ppm -text
+
+# p93 agent-12 uniform720 prepared_movies_manifest (292,017 B, Windows CRLF as
+# written by tools/ps4/prepare_movies.py json dumps on Windows, pinned by
+# SHA-256 370f53cf...): keep byte-exact across checkouts.
+reports/evidence/p93/agent12/prepared_movies_manifest.uniform720.json -text
