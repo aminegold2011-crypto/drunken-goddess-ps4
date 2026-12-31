@@ -255,6 +255,17 @@ function Test-CanReplaceRdp {
       } catch {}
     }
   }
+  # Fresh RDPs do not restore OpenCode/session/watchdog state, so the local
+  # replacementTimes list starts empty on every replacement. Count recent
+  # workflow runs for this agent from the GitHub API as well; otherwise the
+  # rolling cap is reset by each fresh RDP and free-limit replacements loop
+  # every few minutes. This is fleet-level cap state, not OpenCode data.
+  try {
+    $remote = @(Get-RecentWorkflowRunsForAgent -AgentNum $script:AgentNumber -ExcludeRunId ([string]$script:Cfg.runId) -Cutoff $cutoff)
+    foreach ($rdt in $remote) { $recent += $rdt }
+  } catch {
+    Write-Log "Recent workflow run cap check failed: $($_.Exception.Message)"
+  }
   $State.replacementTimes = @($recent | ForEach-Object { $_.ToString("o") })
   return ($recent.Count -lt $script:MaxLimitReplacementsPerHour)
 }
@@ -430,6 +441,30 @@ function Get-ActiveRunsForAgent {
     if ($st -notin @("queued", "in_progress", "waiting", "pending", "requested")) { continue }
     $title = [string]$r.display_title
     if ($title -match ("agent-" + $AgentNum + "\b")) { $out += $r }
+  }
+  return $out
+}
+
+function Get-RecentWorkflowRunsForAgent {
+  param([int]$AgentNum, [string]$ExcludeRunId = "", [datetime]$Cutoff)
+  $runs = @()
+  try {
+    $resp = Invoke-RestMethod -Headers (Get-GitHubHeaders) -Uri "https://api.github.com/repos/$([string]$script:Cfg.repo)/actions/workflows/windows-rdp.yml/runs?per_page=50" -TimeoutSec 20
+    $runs = @($resp.workflow_runs)
+  } catch {
+    return @()
+  }
+  $out = @()
+  foreach ($r in $runs) {
+    if (-not $r) { continue }
+    $id = [string]$r.id
+    if ($ExcludeRunId -and ($id -eq $ExcludeRunId)) { continue }
+    $title = [string]$r.display_title
+    if ($title -notmatch ("agent-" + $AgentNum + "\b")) { continue }
+    try {
+      $created = [datetime]::Parse([string]$r.created_at).ToUniversalTime()
+      if ($created -ge $Cutoff) { $out += $created }
+    } catch {}
   }
   return $out
 }
