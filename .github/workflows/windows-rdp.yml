@@ -134,8 +134,8 @@ jobs:
           $agentNum = "$env:DG_AGENT_NUMBER".Trim()
           $extraArgs = @()
           if ($agentNum -eq "20") {
-            $extraArgs += @("-SkillsOnly", "-ReaSkillOnly")
-            Write-Host "agent-20 minimal provisioning: REA MCP + REA skill only (no shared skills; no workspace kit, repo, board, task, progress or restore)"
+            $extraArgs += @("-SkillsOnly")
+            Write-Host "agent-20 minimal provisioning: REA MCP + repo skills (no workspace kit, repo, board, task, progress or restore)"
           }
           $workDir = $env:DG_WORK_DIR
           Write-Host "Per-agent workspace: $workDir"
@@ -151,7 +151,7 @@ jobs:
           DG_RUN_NUMBER: ${{ github.run_number }}
         run: |
           if ("$env:DG_AGENT_NUMBER".Trim() -eq "20") {
-            Write-Host "agent-20 minimal provisioning: skipping checkpoint baseline/restore (no workspace/task/progress/session restore; REA skill + MCP only, no shared skills)"
+            Write-Host "agent-20 minimal provisioning: skipping checkpoint baseline/restore (no workspace/task/progress/session restore; REA MCP + repo skills)"
             exit 0
           }
           $agent = "agent-$env:DG_AGENT_NUMBER"
@@ -182,7 +182,7 @@ jobs:
         shell: pwsh
         run: |
           if ("$env:DG_AGENT_NUMBER".Trim() -eq "20") {
-            Write-Host "agent-20 minimal provisioning: skipping fleet helper/workspace refresh (REA skill + MCP only, no shared skills; no workspace restore)"
+            Write-Host "agent-20 minimal provisioning: skipping fleet helper/workspace refresh (REA MCP + repo skills; no workspace restore)"
             exit 0
           }
           $work = $env:DG_WORK_DIR
@@ -222,8 +222,8 @@ jobs:
           $workDir = $env:DG_WORK_DIR
           $extraArgs = @()
           if ($n -eq 20) {
-            $extraArgs += @("-SimpleTask", "test", "-ReaSkillOnly")
-            Write-Host "agent-20 simple watchdog task: prompt='test' (REA MCP + REA skill only, no shared skills; no restore)"
+            $extraArgs += @("-SimpleTask", "test")
+            Write-Host "agent-20 simple watchdog task: prompt='test' (REA MCP + repo skills; no restore)"
           }
           & powershell.exe -NoProfile -ExecutionPolicy Bypass -File project/scripts/windows-rdp/setup-agent-automation.ps1 `
             -WatchdogFile "$env:GITHUB_WORKSPACE\project\scripts\windows-rdp\quota-recovery.ps1" `
