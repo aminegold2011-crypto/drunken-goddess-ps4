@@ -98,9 +98,13 @@ or to approve a tool.
    `request-help` tasks first, then the active task with the fewest helpers, up
    to 2 auto helpers per DG task; extra DG review/verify helpers are assigned
    explicitly. Taming tasks tamXX absorb the rest of the fleet, up to 60
-   helpers). DG review/verify helpers must debug the real recompile,
-   cross-review owner/peer changes against original-game evidence, reproduce
-   claims with real commands, and flag mistakes or fake passes before `done`.
+   helpers). Every DG helper (including p93/p95) must debug the real recompile,
+   cross-review owner/peer changes and compare behavior/assets/rendering/audio/
+   video/save-load/logic against the original game (`C:\dgps4-cache\original`
+   exe dumps/pseudocode, cooked data, WARP/original traces, goldens, p20
+   playthrough parity), reproduce claims with real commands, and flag concrete
+   bugs, mismatches, placeholders or fake passes with evidence before `done`.
+   Packaging/gate helpers are not exempt from original-game comparison.
    Your watchdog starts a helper session on branch
    `agent-<N>/help-<task>`, report `reports/helpers/<task>-agent-<N>.md`, and
    finishes with `helper-done`. Owners of big/slow tasks must call
