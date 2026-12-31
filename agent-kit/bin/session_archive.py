@@ -545,7 +545,10 @@ def _configure_git_auth(cwd):
     if not token:
         raise RuntimeError("PROJECT_TOKEN is required for session archive git operations")
     helper = "!f() { echo username=x-access-token; echo \"password=$PROJECT_TOKEN\"; }; f"
-    _git(["config", "--local", "credential.helper", helper], cwd)
+    # Reset inherited helpers (credential manager / gh) so only the env-token
+    # helper is used: no prompt, no stale credential.
+    _git(["config", "--local", "--replace-all", "credential.helper", ""], cwd)
+    _git(["config", "--local", "--add", "credential.helper", helper], cwd)
     _git(["config", "--local", "core.autocrlf", "false"], cwd)
 
 
