@@ -488,14 +488,37 @@ void RuntimeGameplayService::on_gameplay_event(
         static_cast<int>(payload_int(payload, "amount", 0));
     state_.search.coins += amount;
     state_.profile.coins += amount;
-  } else if (event.kind == "start_search_mode" ||
-             event.kind == "resume_search_mode") {
+  } else if (event.kind == "start_search_mode") {
+    // BCS_ChobiCommand_StartSearchMode wrapper 0x144d74b00 maps cmd+0x98 Win
+    // -> arg1 (default true) and cmd+0x99 EventScene -> arg2 (default false);
+    // BCS_SearchModeSubsystem::Start 0x144e200f0 returns RejectedAlreadyActive
+    // when [0x1f1] != 0 and RejectedArg2 when arg2 != 0, before resolving the
+    // subsystem (gameplay/native_script_effects.h). EventScene=true
+    // (CS_EVENT_000_00 export 29) is an event-scene transition and must not
+    // flip search_active/profile.search.in_progress.
+    const bool win = payload_bool(payload, "win", true);
+    const bool event_scene = payload_bool(payload, "event_scene", false);
+    RuntimeSearchCommandState& command = state_.search_command;
+    command.start_requests += 1;
+    command.last_win = win;
+    command.last_event_scene = event_scene;
+    if (state_.search.search_active) {
+      command.rejected_already_active += 1;
+      command.last_outcome = "rejected_already_active";
+    } else if (event_scene) {
+      command.rejected_event_scene += 1;
+      command.last_outcome = "rejected_event_scene";
+    } else {
+      state_.search.search_active = true;
+      state_.profile.search.in_progress = true;
+      command.started += 1;
+      command.last_outcome = "started";
+    }
+  } else if (event.kind == "resume_search_mode") {
     state_.search.search_active = true;
     state_.profile.search.in_progress = true;
-    if (event.kind == "resume_search_mode") {
-      state_.search.suspended_search = false;
-      state_.search.search_resumed = true;
-    }
+    state_.search.suspended_search = false;
+    state_.search.search_resumed = true;
   } else if (event.kind == "apply_battle_start_bonus") {
     state_.battle.after_retry = false;
     state_.battle.fam_overkill = false;

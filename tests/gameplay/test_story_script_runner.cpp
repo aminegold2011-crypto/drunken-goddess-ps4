@@ -5,6 +5,7 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "dg/story/script.hpp"
@@ -910,4 +911,83 @@ DG_TEST(fix12_story_runner_unfinished_script_aborts_t23) {
     }
     DG_CHECK_EQ(std::string(rig.machine.top_name()), std::string("GameOver"));
     DG_CHECK_EQ(transition_count(rig.ctx(), "T23"), 1);
+}
+
+DG_TEST(fix12_f7_ending_flow_decoded_script_effects_applied_once) {
+    const auto library = bundle_library();
+    DG_CHECK(library != nullptr);
+    if (library == nullptr) {
+        return;
+    }
+    auto runner = std::make_shared<StoryScriptRunner>(library);
+    SessionRig rig(runner);
+    rig.session.enter_ending(rig.machine, 1);
+    rig.step();
+    const SessionContext& ctx = rig.ctx();
+
+    // Ending_01 stays the active state; CS_Battle_GameOver runs sync once.
+    DG_CHECK_EQ(std::string(rig.machine.top_name()), std::string("Ending_01"));
+    DG_CHECK_EQ(runner->calls().size(), static_cast<std::size_t>(1));
+    if (!runner->calls().empty()) {
+        DG_CHECK_EQ(runner->calls().back().script, std::string("CS_Battle_GameOver"));
+        DG_CHECK(!runner->calls().back().async);
+    }
+    const ScriptExecution* execution = runner->last_execution("CS_Battle_GameOver");
+    DG_CHECK(execution != nullptr);
+    if (execution != nullptr) {
+        DG_CHECK(execution->finished);
+        DG_CHECK(!execution->faulted);
+        DG_CHECK_EQ(execution->event_count("achieve_ending"), 1);
+        DG_CHECK_EQ(execution->event_count("show_ending"), 1);
+        DG_CHECK_EQ(execution->event_count("hide_ending"), 1);
+        DG_CHECK_EQ(execution->event_count("fade_in"), 1);
+    }
+
+    // Decoded execution effects reached the session services end-to-end:
+    // AchieveEnding(1) (deduped with the explicit WB_Ending_Kari call),
+    // ShowEnding (WB_Ending + Heading/Name text keys + Voice key audio),
+    // FadeIn(0.5), HideEnding (WB_Ending), then the direct WB_GameOver widget.
+    DG_CHECK_EQ(rig.progress->achieved_endings().size(), static_cast<std::size_t>(1));
+    if (!rig.progress->achieved_endings().empty()) {
+        DG_CHECK_EQ(rig.progress->achieved_endings()[0], 1);
+    }
+    auto presentation_count = [](const MemoryPresentationService& service,
+                                 std::string_view kind,
+                                 std::string_view detail) {
+        int count = 0;
+        for (const MemoryPresentationService::Event& event : service.events()) {
+            if (event.kind == kind && event.detail == detail) {
+                ++count;
+            }
+        }
+        return count;
+    };
+    DG_CHECK(rig.presentation->has("show_widget", "WB_Ending_Kari"));
+    DG_CHECK(rig.presentation->has("show_widget", "WB_Ending"));
+    DG_CHECK(rig.presentation->has("set_text", "WB_Ending.Heading=END_HEADING_BAD"));
+    DG_CHECK(rig.presentation->has("set_text", "WB_Ending.Name=END_000"));
+    DG_CHECK(rig.presentation->has("audio", "END_000_VOICE"));
+    DG_CHECK(rig.presentation->has("hide_widget", "WB_Ending"));
+    DG_CHECK(rig.presentation->has("camera_fade", "0.50"));
+    DG_CHECK(rig.presentation->has("show_widget", "WB_GameOver"));
+    DG_CHECK(rig.presentation->has("hide_widget", "WB_Ending_Kari"));
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_Ending"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "audio", "END_000_VOICE"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "camera_fade", "0.50"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_GameOver"), 1);
+
+    // No GameOver state transition / second execution on later ticks or pump:
+    // the execution replay cursor must not re-apply effects.
+    DG_CHECK(!has_transition(ctx, "T28"));
+    DG_CHECK(!trace_has(ctx, "transition", "Ending_01", "to=GameOver"));
+    rig.step();
+    rig.session.pump(rig.machine);
+    DG_CHECK_EQ(std::string(rig.machine.top_name()), std::string("Ending_01"));
+    DG_CHECK_EQ(runner->executions().size(), static_cast<std::size_t>(1));
+    DG_CHECK_EQ(rig.progress->achieved_endings().size(), static_cast<std::size_t>(1));
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_Ending"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "audio", "END_000_VOICE"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "camera_fade", "0.50"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_GameOver"), 1);
 }

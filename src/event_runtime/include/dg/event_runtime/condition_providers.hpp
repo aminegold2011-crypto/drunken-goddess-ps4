@@ -156,6 +156,27 @@ struct RuntimePresentationState {
   int widget_actions_skipped = 0;  // no WB_MainGame_C widget in host context
 };
 
+// Transient snapshot of decoded BCS_ChobiCommand_StartSearchMode routing.
+// Original wrapper 0x144d74b00 reads cmd+0x98 Win -> arg1 and cmd+0x99
+// EventScene -> arg2 (ctor 0x144d74ad0 defaults Win=true, EventScene=false;
+// analysis/rev/p15_agent52_startsearchmode_q3.json). SearchMode::Start
+// 0x144e200f0 returns RejectedAlreadyActive when [0x1f1] != 0 at entry and
+// RejectedArg2 when arg2 != 0, before resolving the subsystem
+// (gameplay/native_script_effects.h NativeScriptEffects::start_search_mode).
+// `search_active` is the [0x1f1] mirror used by the guard; an EventScene=true
+// request (CS_EVENT_000_00 export 29) must not set search_active /
+// profile.search.in_progress. Not part of the r28 save schema.
+struct RuntimeSearchCommandState {
+  int start_requests = 0;
+  int started = 0;
+  int rejected_already_active = 0;
+  int rejected_event_scene = 0;
+  bool last_win = true;           // decoded Win (arg1), default true
+  bool last_event_scene = false;  // decoded EventScene (arg2), default false
+  std::string last_outcome;       // started / rejected_already_active /
+                                  // rejected_event_scene
+};
+
 // Transient dialogue/wait snapshot updated by RuntimeDialogueService from the
 // decoded Dialogue (text_key/auto) and Wait-category (wait_next,
 // wait_script_time, ...; timed wait_* payloads expose seconds/duration)
@@ -185,6 +206,7 @@ struct RuntimeState {
   RuntimeDialogueState dialogue;
   RuntimeAudioState audio;
   RuntimePresentationState presentation;
+  RuntimeSearchCommandState search_command;
   // [inferred] MainGameRule.OneNightEndingCount was not present in the
   // extracted data (analysis/gameplay/scoring.json lists it as unresolved);
   // the runtime treats profile.one_night_count >= threshold as OneNightEnding.
