@@ -37,9 +37,21 @@ bool MovieAudioPlayback::prepare(const std::string& mp4Path,
   lastError_.clear();
 
   std::string openError;
-  if (!source_.open(mp4Path, &openError)) {
-    lastError_ = openError.empty() ? std::string("movie audio open failed")
-                                   : openError;
+  if (!demux_.openFile(mp4Path, &openError)) {
+    // Prefix demuxer diagnostics with the movie-audio context so callers get
+    // one consistent "movie audio: ..." error for every prepare() failure.
+    lastError_ = openError.empty() ? std::string("movie audio: open failed")
+                                   : std::string("movie audio: ") + openError;
+    setError(error, lastError_);
+    return false;
+  }
+  if (!source_.open(demux_, &openError)) {
+    lastError_ = openError.empty()
+                     ? (source_.lastError().empty()
+                            ? std::string("movie audio open failed")
+                            : source_.lastError())
+                     : openError;
+    demux_.close();
     setError(error, lastError_);
     return false;
   }
@@ -49,13 +61,14 @@ bool MovieAudioPlayback::prepare(const std::string& mp4Path,
                      ? std::string("movie audio feeder attach failed")
                      : attachError;
     source_.close();
+    demux_.close();
     setError(error, lastError_);
     return false;
   }
-  durationSeconds_ = static_cast<double>(source_.info().presentedFrames) /
+  const uint64_t presented = source_.totalPresentationFrames();
+  durationSeconds_ = static_cast<double>(presented) /
                      static_cast<double>(dg::video::kMovieAudioSampleRate);
-  presentedFrames_.store(source_.info().presentedFrames,
-                         std::memory_order_release);
+  presentedFrames_.store(presented, std::memory_order_release);
   attached_.store(true, std::memory_order_release);
   return true;
 }
@@ -64,6 +77,7 @@ void MovieAudioPlayback::stop() noexcept {
   attached_.store(false, std::memory_order_release);
   (void)feeder_.setSource(nullptr);
   source_.close();
+  demux_.close();
   presentedFrames_.store(0, std::memory_order_release);
   durationSeconds_ = 0.0;
 }

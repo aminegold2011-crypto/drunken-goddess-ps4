@@ -51,10 +51,11 @@ class MovieAudioPlayback {
   MovieAudioPlayback(const MovieAudioPlayback&) = delete;
   MovieAudioPlayback& operator=(const MovieAudioPlayback&) = delete;
 
-  // Opens `mp4Path`, requires an AAC-LC 48 kHz stereo track and attaches the
-  // PCM source to the feeder. Any previously prepared source is detached and
-  // closed first. On failure the playback stays stopped and *error explains
-  // why (never silently falls back to silence).
+  // Opens `mp4Path` through an owned Mp4Demuxer, requires an AAC-LC 48 kHz
+  // stereo track (Mp4MovieAudioPcmSource) and attaches the PCM source to the
+  // feeder. Any previously prepared source is detached and closed first. On
+  // failure the playback stays stopped and *error explains why (never
+  // silently falls back to silence).
   bool prepare(const std::string& mp4Path, std::string* error = nullptr);
 
   // Detaches and closes the PCM source. Safe to call from the game thread
@@ -120,6 +121,8 @@ class MovieAudioPlayback {
   }
 
  private:
+  // Demuxer must outlive source_ (source_ keeps a non-owning pointer to it).
+  dg::video::Mp4Demuxer demux_;
   dg::video::Mp4MovieAudioPcmSource source_;
   dg::video::MovieAudioGrainFeeder feeder_;
   std::atomic<bool> attached_{false};

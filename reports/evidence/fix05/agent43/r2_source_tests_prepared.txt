@@ -1,0 +1,7 @@
+dg_movie_audio_source_tests (fix05 Mp4MovieAudioPcmSource)
+  [contract] closed-demux open/seek fail closed + lastError ok
+  [SKIP] DG_VIDEO_ORIGINAL_DIR not set
+  [prepared] movie_00 frames=52000 edit=1024 headTrim=2048 sha256=6c723ebf7fe7876c11a4f5b6703c794f060a612ff1c6f816ec2f0ac79ae97a1c
+  [prepared] movie_68 frames=1946000 edit=1024 headTrim=2048 tail400Zero=1 sha256=fc891522032e428b2ee8ee31fc8d114fe34ee27e375e842ee7cc820e09cfc4f4
+  [all-movies] kind=prepared movies=85 with_audio=84 no_audio=1 pcm_frames=16916800 access_units=16642 failed_movies=0
+PASS 2581 checks, 0 failures

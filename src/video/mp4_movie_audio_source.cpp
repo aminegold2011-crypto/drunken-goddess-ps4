@@ -33,6 +33,9 @@ void Mp4MovieAudioPcmSource::close() {
   frameSize_ = 0;
   outputDelay_ = 0;
   headTrim_ = 0;
+  editMediaTime_ = 0;
+  tailZeroFrames_ = 0;
+  positionFrames_ = 0;
   targetFrames_ = 0;
   nextAu_ = 0;
   rawPos_ = 0;
@@ -109,10 +112,10 @@ bool Mp4MovieAudioPcmSource::open(const Mp4Demuxer& demux,
   // Presentation trim contract (matches tests/video/aac_decode_tests.cpp
   // decodeTrack): discard decoder outputDelay + edit-list media_time at the
   // head, then present exactly round(durationSeconds * sampleRate) frames.
-  headTrim_ = static_cast<uint64_t>(outputDelay_) +
-              static_cast<uint64_t>(audio.editMediaTime > 0
-                                        ? audio.editMediaTime
-                                        : 0);
+  editMediaTime_ = static_cast<uint64_t>(audio.editMediaTime > 0
+                                             ? audio.editMediaTime
+                                             : 0);
+  headTrim_ = static_cast<uint64_t>(outputDelay_) + editMediaTime_;
   targetFrames_ = 0;
   if (audio.durationSeconds > 0.0) {
     const double frames = audio.durationSeconds * static_cast<double>(sr);
@@ -135,8 +138,22 @@ void Mp4MovieAudioPcmSource::beginAtPresentationFrame(
   finished_ = false;
   error_.clear();
   epochRawFrames_ = 0;
-  wantStartRaw_ = headTrim_ + presentationFrame;
   hasEndRaw_ = targetFrames_ != 0;
+  if (!hasEndRaw_) {
+    // Unknown container duration: clamp so headTrim_ + presentationFrame
+    // cannot overflow uint64 (a seek with a huge finite mediaSeconds reaches
+    // here as UINT64_MAX); past the last decodable access unit is EOF.
+    const uint64_t fs = frameSize_ == 0 ? 1024u : frameSize_;
+    const uint64_t decodedEnd =
+        static_cast<uint64_t>(audioSampleCount_) * fs;
+    const uint64_t maxPresentation =
+        decodedEnd > headTrim_ ? decodedEnd - headTrim_ : 0;
+    if (presentationFrame > maxPresentation) {
+      presentationFrame = maxPresentation;
+    }
+  }
+  wantStartRaw_ = headTrim_ + presentationFrame;
+  positionFrames_ = presentationFrame;
   endRaw_ = hasEndRaw_ ? headTrim_ + targetFrames_
                        : std::numeric_limits<uint64_t>::max();
   if (hasEndRaw_ && presentationFrame >= targetFrames_) {
@@ -217,6 +234,7 @@ bool Mp4MovieAudioPcmSource::decodeNextAccessUnit() {
         const size_t oldSize = queue_.size();
         queue_.resize(oldSize + frames * channels_, 0);
         rawPos_ = endRaw_;
+        tailZeroFrames_ += frames;
         added = frames > 0;
       }
     }
@@ -289,6 +307,7 @@ size_t Mp4MovieAudioPcmSource::readPcm(int16_t* dstStereo, size_t maxFrames) {
                   queue_.data() + queuePos_, take * channels_ * sizeof(int16_t));
       queuePos_ += take * channels_;
       written += take;
+      positionFrames_ += take;
       if (queuePos_ >= queue_.size()) {
         queue_.clear();
         queuePos_ = 0;

@@ -1164,10 +1164,10 @@ std::string VideoService::makeReport() const {
     out << "movie_audio.seeks=" << mas.seeks << "\n";
     out << "movie_audio.eof_grains=" << mas.eofGrains << "\n";
     out << "movie_audio.source_access_units_decoded="
-        << movieAudio_.source().accessUnitsDecoded() << "\n";
+        << movieAudio_.source().stats().decodedAccessUnits << "\n";
     out << "movie_audio.source_decode_errors="
-        << movieAudio_.source().decodeErrors() << "\n";
-    out << "movie_audio.source_seeks=" << movieAudio_.source().seeks()
+        << movieAudio_.source().stats().decodeErrors << "\n";
+    out << "movie_audio.source_seeks=" << movieAudio_.source().stats().seeks
         << "\n";
     out << "movie_audio.source_tail_zero_frames="
         << movieAudio_.source().tailZeroFrames() << "\n";

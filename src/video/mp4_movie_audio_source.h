@@ -62,8 +62,16 @@ class Mp4MovieAudioPcmSource final : public MovieAudioPcmSource {
   uint32_t channels() const noexcept { return channels_; }
   uint32_t frameSize() const noexcept { return frameSize_; }       // 1024
   uint32_t outputDelay() const noexcept { return outputDelay_; }   // 1024
+  uint64_t editMediaTime() const noexcept { return editMediaTime_; }
   uint64_t headTrimFrames() const noexcept { return headTrim_; }
   uint64_t totalPresentationFrames() const noexcept { return targetFrames_; }
+  // Presentation-timeline cursor: the presentation frame index of the next
+  // frame readPcm() will deliver (seek target after seekTo(); targetFrames_
+  // once the tail has been delivered). Diagnostics only.
+  uint64_t timelinePositionFrames() const noexcept { return positionFrames_; }
+  // Frames synthesized as zero padding at the tail because the decoded AAC
+  // stream ended before the container presentation length (cumulative).
+  uint64_t tailZeroFrames() const noexcept { return tailZeroFrames_; }
   uint32_t accessUnitCount() const noexcept { return audioSampleCount_; }
   const AacDecoderInfo& decoderInfo() const noexcept { return decoderInfo_; }
   const Mp4MovieAudioSourceStats& stats() const noexcept { return stats_; }
@@ -91,6 +99,9 @@ class Mp4MovieAudioPcmSource final : public MovieAudioPcmSource {
   uint32_t frameSize_ = 0;
   uint32_t outputDelay_ = 0;
   uint64_t headTrim_ = 0;
+  uint64_t editMediaTime_ = 0;
+  uint64_t tailZeroFrames_ = 0;
+  uint64_t positionFrames_ = 0;
   uint64_t targetFrames_ = 0;  // 0 = container reports no duration
 
   // Stream cursor for the current epoch.

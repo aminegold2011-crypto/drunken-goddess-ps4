@@ -1,0 +1,6 @@
+dg_movie_audio_source_tests (fix05 Mp4MovieAudioPcmSource)
+  [contract] closed-demux open/seek fail closed + lastError ok
+  [SKIP] DG_VIDEO_ORIGINAL_DIR not set
+  [SKIP] DG_VIDEO_MOVIE_DIR not set
+  [SKIP] all-movies sweep: no DG_VIDEO_ORIGINAL_DIR/DG_VIDEO_MOVIE_DIR
+PASS 10 checks, 0 failures

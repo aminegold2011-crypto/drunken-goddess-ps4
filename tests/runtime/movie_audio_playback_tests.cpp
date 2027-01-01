@@ -115,17 +115,22 @@ std::filesystem::path findMovie(const std::filesystem::path& root,
 
 bool loadReferencePcm(const std::filesystem::path& path, uint64_t expectFrames,
                       std::vector<int16_t>* out, std::string* error) {
-  Mp4MovieAudioPcmSource source;
+  dg::video::Mp4Demuxer demux;
   std::string localError;
-  if (!source.open(path.string(), &localError)) {
+  if (!demux.openFile(path.string(), &localError)) {
     if (error != nullptr) *error = "open: " + localError;
     return false;
   }
-  if (source.info().presentedFrames != expectFrames) {
+  Mp4MovieAudioPcmSource source;
+  if (!source.open(demux, &localError)) {
+    if (error != nullptr) *error = "open: " + localError;
+    return false;
+  }
+  const uint64_t presented = source.totalPresentationFrames();
+  if (presented != expectFrames) {
     if (error != nullptr) {
-      *error = "presentedFrames=" +
-               std::to_string(source.info().presentedFrames) + " expected=" +
-               std::to_string(expectFrames);
+      *error = "presentedFrames=" + std::to_string(presented) +
+               " expected=" + std::to_string(expectFrames);
     }
     return false;
   }
@@ -244,16 +249,15 @@ void testPlaybackPreparedPack() {
     std::string err;
     CHECK_MSG(pb.prepare(path.string(), &err), std::string(e.name) + ": " + err);
     if (!pb.isPrepared()) continue;
-    const auto info = pb.source().info();
-    CHECK_MSG(info.editMediaTime == 1024u,
+    CHECK_MSG(pb.source().editMediaTime() == 1024u,
               std::string(e.name) + ": editMediaTime=" +
-                  std::to_string(info.editMediaTime));
-    CHECK_MSG(info.headTrimFrames == 2048u,
+                  std::to_string(pb.source().editMediaTime()));
+    CHECK_MSG(pb.source().headTrimFrames() == 2048u,
               std::string(e.name) + ": headTrim=" +
-                  std::to_string(info.headTrimFrames));
-    CHECK_MSG(info.presentedFrames == e.frames,
+                  std::to_string(pb.source().headTrimFrames()));
+    CHECK_MSG(pb.source().totalPresentationFrames() == e.frames,
               std::string(e.name) + ": presentedFrames=" +
-                  std::to_string(info.presentedFrames));
+                  std::to_string(pb.source().totalPresentationFrames()));
     CHECK(pb.durationSeconds() ==
           static_cast<double>(e.frames) / kMovieAudioSampleRate);
     CHECK(pb.presentedFrames() == e.frames);
@@ -269,11 +273,15 @@ void testPlaybackPreparedPack() {
     uint64_t content = 0;
     uint64_t zeros = 0;
     int16_t grain[kGrain * kMovieAudioChannels];
+    std::vector<int16_t> delivered;
+    delivered.reserve(static_cast<size_t>(e.frames) * kMovieAudioChannels);
     for (uint64_t g = 0; g < grains; ++g) {
       const uint32_t got = pb.feeder().renderGrain(grain, kGrain, &clock);
       hash = fnv1a64(grain, static_cast<size_t>(got) * kMovieAudioChannels *
                                 sizeof(int16_t),
                      hash);
+      delivered.insert(delivered.end(), grain,
+                       grain + static_cast<size_t>(got) * kMovieAudioChannels);
       content += got;
       zeros += kGrain - got;
     }
@@ -301,6 +309,62 @@ void testPlaybackPreparedPack() {
     std::cout << "playback_prepared: " << e.name << " frames=" << content
               << " pad=" << zeros << " fnv=" << hex64(hash)
               << " tailZeroFrames=" << pb.source().tailZeroFrames() << "\n";
+
+    // Original-vs-prepared parity: the prepared uniform720 logo (elst
+    // media_time=1024 + AAC priming 1024 => head trim 2048) is a lossy
+    // re-encode of the shipping original logo (head trim 1024). Its presented
+    // PCM must align sample-for-sample with the original at frame 0; a wrong
+    // edit-list or priming trim shifts the waveform by >=1024 frames and makes
+    // the aligned mean absolute difference an order of magnitude worse.
+    if (std::strcmp(e.name, "movie_68.mp4") == 0) {
+      const char* origEnv = std::getenv("DG_VIDEO_ORIGINAL_DIR");
+      if (origEnv != nullptr && origEnv[0] != '\0' && aacDecoderCompiled()) {
+        const fs::path origLogo =
+            findMovie(fs::path(origEnv), "T_PRERENDER_OP_EN.mp4");
+        if (origLogo.empty()) {
+          std::cout << "playback_parity: original T_PRERENDER_OP_EN.mp4 not "
+                       "found under "
+                    << origEnv << " (skipped)\n";
+        } else {
+          std::vector<int16_t> origPcm;
+          std::string refErr;
+          const bool refOk =
+              loadReferencePcm(origLogo, kLogoFrames, &origPcm, &refErr);
+          CHECK_MSG(refOk, "parity reference decode: " + refErr);
+          constexpr size_t kParityFrames = 480000;  // first 10 s
+          constexpr size_t kShiftFrames = 1024;
+          if (refOk &&
+              delivered.size() >=
+                  (kParityFrames + kShiftFrames) * kMovieAudioChannels &&
+              origPcm.size() >= kParityFrames * kMovieAudioChannels) {
+            auto meanAbsDiff = [&](size_t prepOffsetFrames) {
+              double sum = 0.0;
+              const size_t samples = kParityFrames * kMovieAudioChannels;
+              for (size_t i = 0; i < samples; ++i) {
+                const int a = origPcm[i];
+                const int b =
+                    delivered[prepOffsetFrames * kMovieAudioChannels + i];
+                sum += std::abs(a - b);
+              }
+              return sum / static_cast<double>(samples);
+            };
+            const double aligned = meanAbsDiff(0);
+            const double shifted = meanAbsDiff(kShiftFrames);
+            std::cout << "playback_parity: prepared movie_68 vs original logo "
+                      << "first10s MAD=" << aligned
+                      << " shifted1024=" << shifted << "\n";
+            // Measured with FDK-AAC: aligned ~987, shifted1024 ~11300+.
+            CHECK_MSG(aligned >= 0.0 && aligned < 4000.0,
+                      "prepared/original aligned MAD=" +
+                          std::to_string(aligned));
+            CHECK_MSG(aligned * 4.0 < shifted,
+                      "prepared/original alignment not sharp: aligned=" +
+                          std::to_string(aligned) +
+                          " shifted=" + std::to_string(shifted));
+          }
+        }
+      }
+    }
   }
   CHECK_MSG(checked == 3, "prepared files checked=" +
                               std::to_string(checked));
@@ -358,8 +422,9 @@ void testPlaybackOriginals() {
     CHECK(pb.durationSeconds() ==
           static_cast<double>(kLogoFrames) / kMovieAudioSampleRate);
     CHECK(pb.presentedFrames() == kLogoFrames);
-    CHECK(pb.source().info().presentedFrames == kLogoFrames);
-    CHECK(pb.source().info().headTrimFrames == 1024u);
+    CHECK(pb.source().totalPresentationFrames() == kLogoFrames);
+    CHECK(pb.source().headTrimFrames() == 1024u);
+    CHECK(pb.source().editMediaTime() == 0u);
     CHECK(pb.feeder().config().primingTrimFrames == 0u);
     CHECK(!pb.atEnd());
     CHECK_MSG(pb.start(0.0, &err), err);
@@ -371,7 +436,8 @@ void testPlaybackOriginals() {
     CHECK(allZero(fb));
     CHECK(pb.stats().grainsRendered == 0);
     CHECK(pb.stats().pausedGrains == 0);
-    CHECK(pb.source().framesDelivered() == 0);
+    CHECK(pb.stats().contentFrames == 0);
+    CHECK(pb.source().stats().decodedAccessUnits == 0);
 
     CHECK(clock.anchor(0.0));
     CHECK(clock.available());
@@ -381,7 +447,7 @@ void testPlaybackOriginals() {
     CHECK(allZero(fb));
     CHECK(pb.stats().pausedGrains == 1);
     CHECK(pb.stats().contentFrames == 0);
-    CHECK(pb.source().framesDelivered() == 0);
+    CHECK(pb.source().stats().decodedAccessUnits == 0);
 
     clock.setPlaying(true);
     const uint64_t totalGrains = (kLogoFrames + kGrain - 1) / kGrain;
@@ -428,7 +494,8 @@ void testPlaybackOriginals() {
     // (counted in framesRendered/silenceFrames, not in grainsRendered).
     CHECK(stats.silenceFrames == totalGrains * kGrain - kLogoFrames + kGrain);
     CHECK(stats.framesRendered == totalGrains * kGrain + kGrain);
-    CHECK(pb.source().decodeErrors() == 0);
+    CHECK(pb.source().stats().decodeErrors == 0);
+    CHECK(pb.source().timelinePositionFrames() == kLogoFrames);
 
     // Past EOF: starved silence grain, clock keeps advancing.
     const uint32_t got = pb.feeder().renderGrain(grain, kGrain, &clock);
@@ -487,7 +554,7 @@ void testPlaybackOriginals() {
     CHECK(pb.stats().silenceFrames == totalGrains * kGrain - kMovie0Frames);
     CHECK(pb.stats().partialGrains == 1);
     CHECK(clock.hardwareFrames() == totalGrains * kGrain);
-    CHECK(pb.source().decodeErrors() == 0);
+    CHECK(pb.source().stats().decodeErrors == 0);
   }
 
   // --- Gating, pause/resume, seek, restart, underrun repayment -----------
@@ -503,7 +570,8 @@ void testPlaybackOriginals() {
     pb.renderFloat(fb.data(), kGrain);
     CHECK(allZero(fb));
     CHECK(pb.stats().grainsRendered == 0);
-    CHECK(pb.source().framesDelivered() == 0);
+    CHECK(pb.stats().contentFrames == 0);
+    CHECK(pb.source().stats().decodedAccessUnits == 0);
 
     CHECK(clock.anchor(0.0));
     clock.setPlaying(true);
@@ -528,7 +596,7 @@ void testPlaybackOriginals() {
     CHECK(pb.stats().pausedGrains == 4);
     CHECK(clock.hardwareFrames() == hwBeforePause);
     CHECK(pb.stats().contentFrames == 2560u);
-    CHECK(pb.source().framesDelivered() == 2560u);
+    CHECK(pb.source().timelinePositionFrames() == 2560u);
     CHECK_NEAR(clock.mediaTimeSeconds(), 2560.0 / 48000.0, 1e-9);
 
     // Resume: cursor continues exactly where it paused.
@@ -566,7 +634,7 @@ void testPlaybackOriginals() {
       }
       CHECK_NEAR(clock.mediaTimeSeconds(),
                  t + static_cast<double>(grains * kGrain) / 48000.0, 1e-9);
-      CHECK(pb.source().seeks() >= expectedSeeks);
+      CHECK(pb.source().stats().seeks >= expectedSeeks);
       CHECK(pb.stats().seeks == expectedSeeks);
       CHECK(clock.stats().seeks == expectedSeeks);
     }
@@ -880,7 +948,8 @@ void testServiceMovieAudioIntegration() {
     CHECK(allZero(fb));
     CHECK(svc.movieAudio().stats().pausedGrains == 1);
     CHECK(clock.hardwareFrames() == 0);
-    CHECK(svc.movieAudio().source().framesDelivered() == 0);
+    CHECK(svc.movieAudio().stats().contentFrames == 0);
+    CHECK(svc.movieAudio().source().timelinePositionFrames() == 0);
 
     // Play from Ready: source starts at frame 0, clock runs.
     CHECK(svc.play(0.0));
@@ -922,7 +991,8 @@ void testServiceMovieAudioIntegration() {
     CHECK(statsAfterPause.pausedGrains == statsBeforePause.pausedGrains + 3);
     CHECK(statsAfterPause.contentFrames == statsBeforePause.contentFrames);
     CHECK(clock.hardwareFrames() == 12032u);
-    CHECK(svc.movieAudio().source().framesDelivered() == 12032u);
+    CHECK(svc.movieAudio().stats().contentFrames == 12032u);
+    CHECK(svc.movieAudio().source().timelinePositionFrames() == 12032u);
 
     // Resume from Paused: no restart, cursor continues at 12032.
     CHECK(svc.play(0.0));
