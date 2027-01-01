@@ -1,0 +1,8 @@
+fix12a agent-28 abort callback audit BEFORE helper fix on final tree (af2ddd78):
+fix12a agent-28 abort callback audit: 44/45 checks passed
+  [FAIL] gameover_callbacks_shared_completion: complete=on_done aborted=on_done (Kismet all callbacks -> @508)
+  [PASS] gameover_completion_real_work: on_done invokes run_completion(@508)
+
+AFTER helper fix (accept 5-arg or 6-arg final OnFailed routing):
+fix12a agent-28 abort callback audit: 45/45 checks passed
+  [PASS] gameover_callbacks_shared_completion: complete=on_done aborted=on_done failed=on_done (Kismet all callbacks -> @508)

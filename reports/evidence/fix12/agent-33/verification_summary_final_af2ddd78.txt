@@ -1,0 +1,93 @@
+fix12 agent-33 independent verification summary (final owner tree af2ddd78, source 5cb71c28)
+Built fresh on RDP C:\dgps4-a33: cmake Release Ninja, MinGW g++ 14.2.0, 4 cores
+Build dir: work\build_a33_fix12 ; all outputs under work\a33_ev (not committed)
+
+BUILD
+  cmake --build work\build_a33_fix12 -j 4                  exit 0 (673 edges; 0 warnings/errors in log tail)
+CTEST
+  ctest --test-dir work\build_a33_fix12 --output-on-failure -j 4
+                                                           100% tests passed, 0 failed out of 205; 29.41 s
+  bin\dg_gameplay_session_tests.exe                         69/69 tests passed, 0 failed checks
+                                                            includes fix12c_f6_witness: base_rows=64 raw_rows=210 counts new=49 continue=4 empty=11
+PINS / ARTIFACTS
+  python tools\parity\fix12_pin_consistency_audit.py --repo-root . --build-dir work\build_a33_fix12
+    verdict=PASS; pins: 40 checked, 0 stale/missing; 3 artifacts OK
+    r15 20261229: entries=598 ticks=153 hash=84d8b725fc947348 bytes=37580 sha256=4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2
+    r15 12345:    entries=598 ticks=153 hash=e8295db5d337a882 bytes=37580 sha256=d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b
+    p20: records=770 body=768 bytes=106429 sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77
+         final_tick=2795 deterministic=True
+         counters session_entries=598 session_ticks=153 session_trace_hash=84d8b725fc947348
+         script_executions=56 script_commands_executed=974 audio_cue_records=13 bgm=4 one_shot=9 scripts=4
+    advisory legacy pin literals: 10 (same list as owner)
+  committed artifacts present + sha256 match: analysis/gameplay/r15_full_round_trace.txt 37580 4417b1ab...
+    analysis/parity/p20_full_playthrough.trace.jsonl 106429 a079ce1b...
+    analysis/parity/p20_trace_golden.json 2624 7e396fa501613d6c7bd70723d2026c204c309f67a7c47ab559c87c05d5f3e107
+PAR03
+  par03_boundary_audit.py --vectors analysis\parity\par03_boundary_vectors.json --harness work\build_a33_fix12\bin\dg_p16_agent5_scoring_conformance.exe
+    vectors=171 checks=178 boundary=171/171 pass (0 fail) defect_probes_fixed=7/7 open=0 verdict=BOUNDARY_PASS
+    defect_by_class M1 1/1, M2 1/1, M3 1/1, M5 3/3, M6 1/1
+  par03_independent_exe_audit.py --exe <original exe> --candidate-root . --data-dir analysis\gameplay\extracted\data
+    216/216 passed, 0 failed, verdict=PASS
+    candidate_metadata 17/17, cooked_data 93/93, defect_anchor 4/4, exe_identity 5/5,
+    fresh_data_hash 24/24, instruction_anchor 32/32, rodata 31/31, source_of_truth 10/10
+P20
+  p20_trace_tool.py validate analysis\parity\p20_full_playthrough.trace.jsonl
+    PASS sha256=a079ce1b... bytes=106429 records=770
+  p20_trace_tool.py check-golden --trace <trace> --golden analysis\parity\p20_trace_golden.json
+    PASS trace_sha256=a079ce1b... bytes=106429 records=770
+  fresh dg_playthrough --repo-root . --out <dir> (x2)
+    ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b... (106429 B both runs)
+  p20_trace_tool.py determinism --trace golden --trace run1 --trace run2
+    PASS determinism runs=3 identical=true sha256=a079ce1b... bytes=106429 records=770
+  run_parity.py validate --trace analysis\parity\p20_full_playthrough.trace.jsonl
+    VALID records=770 screens=boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video
+  p20_agent47_scoring_flow_audit.py --trace <trace>         79/79 checks passed, PASS
+  p20_agent35_acceptance_audit.py --repo-root . --binary <dg_playthrough.exe>   verdict PASS
+  p20_agent31_acceptance.py run --runner-cmd "<dg_playthrough.exe> --repo-root {repo} --out {out}" --runs 2
+    PASS runs_completed/determinism/acceptance_all_runs; identical traces a079ce1b... (106429 B)
+  p20_agent9_host_integration_check.py ...                    PASS checks=10 failed=[] skipped=[] gaps=[]
+  run_reference_flow.py --build-dir work\build_a33_fix12 --runs 2
+    records=818 bytes=146463 sha256=e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219
+    runs=2 deterministic=true checks=63 passed
+  p20_build_av_cue_table.py --check
+    OK sha256=5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 bytes=25213
+  python -m unittest discover -s tests\parity -p "test_*.py"
+    Ran 407 tests in 205.068s, OK (skipped=4), exit 0
+  fix12_agent22c_retry_witness_ledger.py --ctest-output <fresh session test output>
+    F6 witness ledger verdict: PASS (cpp witness observed line matches expected)
+ORIGINAL EXE AUDITS (original exe sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082, 151393064 B)
+  p07_validate.py --exe <exe>                                OVERALL PASS (476/476 vectors, constants 111/111, exe fingerprints 88/88 + data_checks 14/14)
+  fix12_script_command_spec.py --repo . --exe <exe>           PASS 81 script checks, 7 exe checks; anchors 23/23 classes 57/57
+  fix12_condition_default_probe.py --repo . --exe <exe>       PASS 11/11 offline, 7/7 exe; constructors 6/6
+  fix12_agent57_event_id_audit.py --json                      PASS
+  fix12_agent57_overkill_branch_audit.py                      17/17 checks PASS
+  fix12_agent57_overkill_exe_audit.py --exe <exe>             8 passed 0 failed verdict=PASS
+  fix12_agent53_f2_markfamwon_polarity_audit.py --exe <exe>   36/36 PASS
+  fix12_agent6_coin_flow_order_audit.py --repo .              93/93 PASS decoded_sha256=4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c
+  fix12a_agent19_result_command_audit.py --repo .             PASS 7 checks 0 mismatches (trace hash 84d8b725fc947348)
+  fix12_agent22_retry_open_level_options.py --exe <exe>       VERDICT PASS (10 call, 2 lea, 10 u16 vectors, capstone 5.0.7)
+  fix12_agent6_retry_state_probe.py --exe <exe>               VERDICT PASS (100 byte, 17 call, 2 jmp)
+  fix12a_agent56_restart_audit.py --exe <exe>                 26 passed 0 failed
+  fix12a_agent52_polarity_bridge_audit.py                     42/42 PASS
+  fix12_f5_evidence_audit.py --repo-root .                    154/154 PASS
+  fix12_agent54_bust_player_cfg.py                            ALL PASS witnesses=27 invariants=20 digest=791a876ce1183e4f190ce40712861956fcc84664bf997e77518295e96ca8117c
+  fix12d_agent49_ending_fade_dedup_exe.py --exe <exe>         22/22 passed RESULT PASS
+  fix12_agent36_p16_corpus_anchors.py --exe <exe>             status pass
+  fix12_agent9_save_load_f2_f7_audit.py                       26/26 PASS
+  fix12_agent40_retry_writers_probe.py --exe <exe>            PASS 7/7 named entries, 115/115 byte anchors, 19/19 call checks, 9/9 pdata, 10/10 xrefs, writer_scan 10/10
+  fresh original state_probe (5 assets) + fix12a_agent47_original_kismet_probe.py
+    loaded=5 failed=0 probe sha256=8f53290c025558b668f1f49caf4f09140d47edbb3c6d33f974a725201bfb608f; digest 22/22 PASS
+  fresh original state_probe (10 assets incl. GameOver/Lose/EVENT_020/EVENT_110/BustPlayer)
+    loaded=10 failed=0 probe sha256=255e8e5e13ebc6b5b84f3040397db3740b4f9f3f3b67cab79a19381e070a4bb8
+  fix12_agent43_cpp_exe_scoring_conformance                        passed via ctest (parity.fix12_agent43_cpp_exe_scoring_conformance)
+AUDIT STALENESS / GAPS FOUND
+  fix12a_agent28_abort_callback_audit.py on af2ddd78 (unpatched): 44/45 FAIL
+    gameover_callbacks_shared_completion expected 5 args; final tree 6-arg run_script("CS_Battle_GameOver", true, on_done, ScriptRunArgs{}, on_done, on_done)
+  helper patch on agent-33/help-fix12: 45/45 PASS (accepts 5-arg or 6-arg with on_failed=on_done)
+  check_duplicate_dg_tests.py (from a13 2d999c83, not in final tree): 143 files, 459 tests, 0 duplicates, ok=true
+  pin audit PINS (36) + REFERENCE_FLOW_PINS (5) do not include tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp
+    (11 pin-like literals 598/597/84d8b725fc947348 currently match final pins; --refresh would not update it)
+  a13 origin/agent-13/fix12b head 2d999c83 NOT ancestor of af2ddd78: final tree still has old reports/tasks/fix12b.md
+    (calls growth_is_level_up_only an upstream wiring gap and recommends ShowLevelUp writer; corrected 2d999c83 says do NOT wire)
+    and lacks tools/gameplay/check_duplicate_dg_tests.py; 2d999c83's docs/parity_playthrough.md row is stale (597/d4693f732f73531a/614)
+    vs final (598/84d8b725fc947348/615) so only report + tool should be integrated
