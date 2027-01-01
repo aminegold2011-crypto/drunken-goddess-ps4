@@ -1,0 +1,202 @@
+{
+  "task": "tam10",
+  "helper": "agent-11",
+  "owner": "agent-9",
+  "type": "ActionOrderManager",
+  "target_path": "Assets/Scripts/Assembly-CSharp/ActionOrderManager.cs",
+  "branch": "agent-11/help-tam10",
+  "source_file": {
+    "path": "Assets/Scripts/Assembly-CSharp/ActionOrderManager.cs",
+    "bytes": 54201,
+    "lines": 2090,
+    "sha256": "1d8bf4f8a465b684eb966c04a46d76144e6bed50653cafe7b687a9fac6e0a13a",
+    "derived_from": {
+      "description": "agent-29 helper override (C:\\taming\\a29_AOM.cs, branch agent-29/help-tam10) which is agent-9 06:41:39 work copy plus ConfirmRoutine/GetOrderLabel fixes",
+      "agent29_bytes": 53313,
+      "agent29_lines": 2078,
+      "agent29_sha256": "CB1C89C8A806FF032C9D5894AB3DC5176A73E60A26A1826A14BADEF36E68B927",
+      "agent9_candidate_bytes": 52617,
+      "agent9_candidate_lines": 2070,
+      "agent9_candidate_sha256": "2DDCA3487603BADE930B41941DCE8896950833ED2F05289134EF615683AC4810",
+      "raw_baseline_bytes": 112172,
+      "raw_baseline_lines": 4023,
+      "raw_baseline_sha256": "8319BB2CEFEB67F652758E6724AC1C8629398186802BE97BB387B6849D12461B"
+    }
+  },
+  "helper_changes_vs_agent29": [
+    "GetOrderText: removed `orderTexts == null` early return; restored IL_0077 NullReferenceException branch by using `index >= orderTexts.Length` (IL 4784-4850).",
+    "GetOrderBackground: same fix for orderBackgrounds (IL 4852-4918).",
+    "GetSelectedParts: added HYPOTHESIS(agent-11) comment documenting dropped GetEnumerator (@18101C140 at IL_0005) and Current loads (IL_00c9/IL_00ed); body unchanged."
+  ],
+  "assigned_slice": {
+    "raw_lines": "1431-2300 (agent-9 06:17 UTC split) plus adjacent SelectionChanged 1351-1430",
+    "members": [
+      "SelectionChanged",
+      "GetSlotRects",
+      "GetOrderText",
+      "GetOrderBackground",
+      "SetBusy",
+      "SetComboButtonsVisible",
+      "GetSelectedParts",
+      "Awake",
+      "OnDestroy"
+    ],
+    "audit_file": "evidence/region_il_audit.md"
+  },
+  "counts": {
+    "before": {
+      "source_sha256": "8319bb2cefeb67f652758e6724ac1c8629398186802be97bb387b6849d12461b",
+      "lines": 4023,
+      "bytes": 112172,
+      "aom_errors": 264,
+      "aom_markers": 400,
+      "tree_errors": 13391,
+      "files_with_errors": 129,
+      "files_zero_error": 259,
+      "files_zero_error_zero_markers": 237,
+      "total_markers": 26522,
+      "raw_json": "sub_a11_before.json"
+    },
+    "owner_candidate_agent9": {
+      "source_sha256": "2ddca3487603bade930b41941dce8896950833ed2f05289134ef615683ac4810",
+      "lines": 2070,
+      "bytes": 52617,
+      "aom_errors": 0,
+      "aom_markers": 0,
+      "tree_errors": 13127,
+      "files_with_errors": 128,
+      "files_zero_error": 260,
+      "files_zero_error_zero_markers": 238,
+      "total_markers": 26122,
+      "raw_json": "ver_a29.json"
+    },
+    "intermediate_agent29": {
+      "source_sha256": "cb1c89c8a806ff032c9d5894ab3dc5176a73e60a26a1826a14badef36e68b927",
+      "lines": 2078,
+      "bytes": 53313,
+      "aom_errors": 0,
+      "aom_markers": 0,
+      "tree_errors": 13127,
+      "files_with_errors": 128,
+      "files_zero_error": 260,
+      "files_zero_error_zero_markers": 238,
+      "total_markers": 26122,
+      "raw_json": "sub_a11_a29.json"
+    },
+    "after": {
+      "source_sha256": "1d8bf4f8a465b684eb966c04a46d76144e6bed50653cafe7b687a9fac6e0a13a",
+      "lines": 2090,
+      "bytes": 54201,
+      "aom_errors": 0,
+      "aom_markers": 0,
+      "tree_errors": 13127,
+      "files_with_errors": 128,
+      "files_zero_error": 260,
+      "files_zero_error_zero_markers": 238,
+      "total_markers": 26122,
+      "raw_json": "sub_a11.json"
+    }
+  },
+  "regressions": {
+    "before -> owner_candidate_agent9": {
+      "error_diff": {
+        "ActionOrderManager.cs": [
+          264,
+          0
+        ]
+      },
+      "marker_diff": {
+        "ActionOrderManager.cs": [
+          400,
+          0
+        ]
+      },
+      "per_code_equal": false
+    },
+    "owner_candidate_agent9 -> intermediate_agent29": {
+      "error_diff": {},
+      "marker_diff": {},
+      "per_code_equal": true
+    },
+    "intermediate_agent29 -> after": {
+      "error_diff": {},
+      "marker_diff": {},
+      "per_code_equal": true
+    }
+  },
+  "structural_parity": {
+    "raw_method_decls": 40,
+    "delivered_method_decls": 40,
+    "raw_field_decls": 32,
+    "delivered_field_decls": 34,
+    "methods_only_raw": [],
+    "methods_only_delivered": [],
+    "fields_only_raw": [],
+    "fields_only_delivered": [
+      "IsFull",
+      "SelectedCount"
+    ]
+  },
+  "marker_scan_after": {
+    "//IL_": 0,
+    "NoteDecompilerIssue": 0,
+    "_size": 0,
+    "Method not found @": 0,
+    "TODO": 0,
+    "FIXME": 0,
+    "NotImplemented": 0,
+    "placeholder": 0,
+    "HYPOTHESIS": 15,
+    "throw new NotImplementedException": 0
+  },
+  "evidence_files": {
+    "NOTES.md": {
+      "bytes": 10306,
+      "sha256": "73480371ec5b8b9bc9aaaa0a38cf055db8d9ee108663e27991664a8ff44847a6"
+    },
+    "after.json": {
+      "bytes": 507,
+      "sha256": "3648661dd4cc6afbebb8d83a8ccefe48f5607823fc77fdc00da1c43f57efb9b3"
+    },
+    "before.json": {
+      "bytes": 527,
+      "sha256": "56a7b83ae0196b06d286f184dc35e9f9a95874058a352b23649590f72ad22be9"
+    },
+    "compile_excerpt.txt": {
+      "bytes": 2751,
+      "sha256": "395c2cd99662a8c13a94052c9b3d92ac85cfd37cdadaa4e0b036a2fb4760f098"
+    },
+    "intermediate_agent29.json": {
+      "bytes": 495,
+      "sha256": "5231d61795964ed86e9956fc648e637eacac913a9450b6b53ca2ae594ee9ecaa"
+    },
+    "owner_candidate_agent9.json": {
+      "bytes": 493,
+      "sha256": "34d532b79766e4c17f81b04fa36d3c8f3216d07cb74c4d3dac24a82f7525c017"
+    },
+    "raw_after.json": {
+      "bytes": 20833,
+      "sha256": "e23a717bc3d150433918c449331278419bd4daeafa47196d2df161bb0cb5150a"
+    },
+    "raw_before.json": {
+      "bytes": 21796,
+      "sha256": "c4cd970b622c16990ed6bc177ff7a7fffacb9fd0ad8837d08a8a835c4e99c8b7"
+    },
+    "raw_intermediate_agent29.json": {
+      "bytes": 21345,
+      "sha256": "f5f8e864c363420efefc45558ccf453a01285f7e3e2327cea1c29afb4b2e7ad9"
+    },
+    "raw_owner_candidate_agent9.json": {
+      "bytes": 20833,
+      "sha256": "c355a9e1bed0eacbaf3715afe20be05cec876a3cde346516398743ad0fbce1e4"
+    },
+    "region_il_audit.md": {
+      "bytes": 10987,
+      "sha256": "f83f7fd2fa5a78acf9469c238561f323a267b630028546dee81dd77bdd7c55f8"
+    },
+    "regression_check.json": {
+      "bytes": 1404,
+      "sha256": "5817d083089bb17fb5201f38f982a7a5ffaabd0400b4fbef1667fe1f9c51da50"
+    }
+  }
+}

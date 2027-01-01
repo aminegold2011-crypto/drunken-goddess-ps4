@@ -1,0 +1,55 @@
+{
+  "description": "Normalized per-file comparison (per_file_errors keyed by basename, per_file_markers, per_code). Each step changes only ActionOrderManager.cs in a copy of the same 388-source tree.",
+  "steps": {
+    "before -> owner_candidate_agent9": {
+      "error_diff": {
+        "ActionOrderManager.cs": [
+          264,
+          0
+        ]
+      },
+      "marker_diff": {
+        "ActionOrderManager.cs": [
+          400,
+          0
+        ]
+      },
+      "per_code_equal": false
+    },
+    "owner_candidate_agent9 -> intermediate_agent29": {
+      "error_diff": {},
+      "marker_diff": {},
+      "per_code_equal": true
+    },
+    "intermediate_agent29 -> after": {
+      "error_diff": {},
+      "marker_diff": {},
+      "per_code_equal": true
+    }
+  },
+  "structural_parity": {
+    "raw_method_decls": 40,
+    "delivered_method_decls": 40,
+    "raw_field_decls": 32,
+    "delivered_field_decls": 34,
+    "methods_only_raw": [],
+    "methods_only_delivered": [],
+    "fields_only_raw": [],
+    "fields_only_delivered": [
+      "IsFull",
+      "SelectedCount"
+    ]
+  },
+  "marker_scan_after": {
+    "//IL_": 0,
+    "NoteDecompilerIssue": 0,
+    "_size": 0,
+    "Method not found @": 0,
+    "TODO": 0,
+    "FIXME": 0,
+    "NotImplemented": 0,
+    "placeholder": 0,
+    "HYPOTHESIS": 15,
+    "throw new NotImplementedException": 0
+  }
+}

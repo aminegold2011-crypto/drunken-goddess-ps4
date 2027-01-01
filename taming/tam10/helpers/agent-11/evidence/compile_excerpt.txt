@@ -1,0 +1,35 @@
+# compile_real.py evidence excerpt (helper agent-11, tam10, ActionOrderManager.cs)
+
+## Tool invocation (after applying agent-11 override in C:\taming\sub_a11)
+python -X utf8 tools\compile_real.py --src C:\taming\sub_a11 --log C:\taming\sub_a11.log --json C:\taming\sub_a11.json
+{"rc": 1, "sources": 388, "refs": 167, "errors": 13127, "files_with_errors": 128, "files_zero_error": 260, "files_zero_error_zero_markers": 238}
+
+## 4-step summary (all on identical 388-source tree, 167 refs)
+before                   sha256=8319bb2cefeb67f652758e6724ac1c8629398186802be97bb387b6849d12461b lines=4023  tree_errors=13391  files_with_errors=129 zero_err=259 zero_err_zero_mk=237 total_markers=26522  AOM_errors=264 AOM_markers=400
+owner_candidate_agent9   sha256=2ddca3487603bade930b41941dce8896950833ed2f05289134ef615683ac4810 lines=2070  tree_errors=13127  files_with_errors=128 zero_err=260 zero_err_zero_mk=238 total_markers=26122  AOM_errors=0   AOM_markers=0  
+intermediate_agent29     sha256=cb1c89c8a806ff032c9d5894ab3dc5176a73e60a26a1826a14badef36e68b927 lines=2078  tree_errors=13127  files_with_errors=128 zero_err=260 zero_err_zero_mk=238 total_markers=26122  AOM_errors=0   AOM_markers=0  
+after                    sha256=1d8bf4f8a465b684eb966c04a46d76144e6bed50653cafe7b687a9fac6e0a13a lines=2090  tree_errors=13127  files_with_errors=128 zero_err=260 zero_err_zero_mk=238 total_markers=26122  AOM_errors=0   AOM_markers=0  
+
+## sub_a11.log grep
+error CS lines starting sub_a11\ActionOrderManager.cs: 0
+warning lines starting sub_a11\ActionOrderManager.cs: 0
+lines mentioning ActionOrderManager in sub_a11.log: 2
+  sub_a11\ArinRequest.cs(3665,37): error CS0079: The event 'ActionOrderManager.SelectionChanged' can only appear on the left hand side of += or -=
+  sub_a11\ArinRequest.cs(3706,37): error CS0079: The event 'ActionOrderManager.SelectionChanged' can only appear on the left hand side of += or -=
+
+## Marker scan of delivered file (sub_a11/ActionOrderManager.cs)
+//IL_                                  0
+NoteDecompilerIssue                    0
+_size                                  0
+Method not found @                     0
+TODO                                   0
+FIXME                                  0
+NotImplemented                         0
+placeholder                            0
+HYPOTHESIS                             15
+throw new NotImplementedException      0
+
+## Regression check (normalized)
+before -> owner_candidate_agent9: error_diff={'ActionOrderManager.cs': [264, 0]} marker_diff={'ActionOrderManager.cs': [400, 0]} per_code_equal=False
+owner_candidate_agent9 -> intermediate_agent29: error_diff={} marker_diff={} per_code_equal=True
+intermediate_agent29 -> after: error_diff={} marker_diff={} per_code_equal=True
