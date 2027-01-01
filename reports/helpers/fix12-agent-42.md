@@ -137,7 +137,7 @@ Commits on `agent-42/help-fix12` (on top of `af2ddd78`; tree = owner final
 | `77e9c99f` | a8 `4dbe1b6f` + a36 `cfd882e7` (pins slice) | compile_story EOL fix + test + docs; register a9/a19 pins in pin audit |
 | `cf3822d9` | a45 `98503b0c` | adopt repaired a23 lifecycle probe (final API shims + final ordering assertions) |
 | `ae9ef177` | a42 | refresh p20 trace composition in docs; add a49 retry-branch audit tool + README row; clarify fix12.md growth wording |
-| (final commit) | a42 | round-3 evidence `reports/evidence/fix12/agent-42/round3/**` (46 files, ~226 KB) and this report |
+| `15c231e3` | a42 | round-3 evidence `reports/evidence/fix12/agent-42/round3/**` (46 files, ~226 KB) and this report |
 
 Changed source/test/tool paths vs `af2ddd78` (35 files):
 `src/gameplay/{main_game_session.cpp,main_game_session.h,scoring.cpp,scoring.h,saved_progress_bridge.h,search_runtime.cpp}`,
