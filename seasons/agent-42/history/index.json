@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-42",
   "branch": "agent-42/session-log",
-  "latest": "20270101T111524Z-sesd2f34",
-  "updated_at": "2027-01-01T11:15:26Z",
+  "latest": "20270101T113752Z-sesd2f07",
+  "updated_at": "2027-01-01T11:37:54Z",
   "seasons": [
     {
       "id": "20261231T134449Z-sesd33a7",
@@ -228,6 +228,20 @@
       "json": "history/20270101T111524Z-sesd2f34.json",
       "md_bytes": 1428737,
       "json_bytes": 1530419
+    },
+    {
+      "id": "20270101T113752Z-sesd2f07",
+      "archived_at": "2027-01-01T11:37:52Z",
+      "session_id": "ses_d2f07fba0ffenboZlR52PTFhrL",
+      "title": "Agent-42 fix12 PS4 integration",
+      "reason": "free_limit_replace",
+      "run_id": "53123453157",
+      "session_updated": "2027-01-01T11:37:33Z",
+      "message_count": 40,
+      "md": "history/20270101T113752Z-sesd2f07.md",
+      "json": "history/20270101T113752Z-sesd2f07.json",
+      "md_bytes": 216070,
+      "json_bytes": 230328
     }
   ]
 }
