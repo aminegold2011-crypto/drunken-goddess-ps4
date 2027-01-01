@@ -1,0 +1,1114 @@
+{
+  "root": "C:\\dgps4-a14\\work\\p95_cand",
+  "tree": {
+    "label": "working tree",
+    "commit": "",
+    "files": 2831,
+    "bytes": 237137910,
+    "text_scanned": 2752,
+    "allowlisted_fixtures": [
+      "docs/artifacts/d05_sample_text.ppm",
+      "docs/artifacts/d05_sample_text_d04.ppm",
+      "docs/artifacts/r06_title_golden.ppm",
+      "tests/fixtures/dgpack/sample.dgpack",
+      "tests/fixtures/dgpack/source/audio/beep_pcm16.bin",
+      "tests/fixtures/dgpack/source/fonts/synthetic_glyphs.bin",
+      "tests/fixtures/dgpack/source/misc/empty.bin",
+      "tests/fixtures/dgpack/source/misc/empty_zlib.bin",
+      "tests/fixtures/dgpack/source/misc/mixed_8k_fixed.bin",
+      "tests/fixtures/dgpack/source/misc/mixed_8k_lvl0.bin",
+      "tests/fixtures/dgpack/source/misc/random_2k.bin",
+      "tests/fixtures/dgpack/source/misc/repetitive_48k.bin",
+      "tests/fixtures/dgpack/source/textures/checker_rgba.bin",
+      "tests/fixtures/dgpack/source/textures/gradient_r8.bin",
+      "tests/fixtures/dgpack/source/video/intro_rgb24.bin",
+      "tests/fixtures/manifest_builder/source/audio/bgm_title_theme.bin",
+      "tests/fixtures/manifest_builder/source/audio/se_click.bin",
+      "tests/fixtures/manifest_builder/source/audio/voice_tutorial_01.bin",
+      "tests/fixtures/manifest_builder/source/data/raw_probe.bin",
+      "tests/fixtures/manifest_builder/source/fonts/glyph_atlas.bin",
+      "tests/fixtures/manifest_builder/source/fonts/ui_regular.bin",
+      "tests/fixtures/manifest_builder/source/shaders/gnm_fullscreen.bin",
+      "tests/fixtures/manifest_builder/source/textures/chara_fam_albedo.bin",
+      "tests/fixtures/manifest_builder/source/textures/ui_title_bg.bin",
+      "tests/fixtures/manifest_builder/source/video/intro_synthetic.bin",
+      "tests/render/golden/quad_64x48.ppm",
+      "tests/render/golden/textured_32x32.ppm",
+      "tests/render/golden/triangle_32x32.ppm"
+    ],
+    "gitignore_covered": 126,
+    "gitignore_required": 126,
+    "ios_references_checked": 2752,
+    "board_tasks": 247,
+    "task_reports_checked": 192,
+    "helper_reports_checked": 123,
+    "report_attachments_checked": 1,
+    "wave3_coverage": {
+      "src/assets/": 14,
+      "src/audio/": 35,
+      "src/avsync/": 14,
+      "src/core/": 23,
+      "src/gameplay/": 68,
+      "src/host/": 2,
+      "src/input/": 31,
+      "src/platform/": 51,
+      "src/render/": 61,
+      "src/replay/": 23,
+      "src/save/": 46,
+      "src/slice/": 6,
+      "src/story/": 23,
+      "src/text/": 21,
+      "src/ui/": 95,
+      "src/video/": 36,
+      "tools/assets/": 40,
+      "tools/rendering/": 7,
+      "analysis/metadata/": 2,
+      "analysis/gameplay/": 143,
+      "tests/assets/": 19,
+      "tests/gameplay/": 84,
+      "tests/slice/": 3
+    }
+  },
+  "history": {
+    "skipped": false,
+    "label": "HEAD @ d66a16de51a3",
+    "commits": 617,
+    "shallow": false,
+    "paths": 2858,
+    "blobs": 4324,
+    "allowlisted_fixtures": [
+      "docs/artifacts/r06_title_golden.ppm",
+      "tests/assets/fixtures/synthetic.dgpack",
+      "tests/fixtures/dgpack/sample.dgpack",
+      "tests/fixtures/dgpack/source/audio/beep_pcm16.bin",
+      "tests/fixtures/dgpack/source/fonts/synthetic_glyphs.bin",
+      "tests/fixtures/dgpack/source/misc/empty.bin",
+      "tests/fixtures/dgpack/source/misc/empty_zlib.bin",
+      "tests/fixtures/dgpack/source/misc/mixed_8k_fixed.bin",
+      "tests/fixtures/dgpack/source/misc/mixed_8k_lvl0.bin",
+      "tests/fixtures/dgpack/source/misc/random_2k.bin",
+      "tests/fixtures/dgpack/source/misc/repetitive_48k.bin",
+      "tests/fixtures/dgpack/source/textures/checker_rgba.bin",
+      "tests/fixtures/dgpack/source/textures/gradient_r8.bin",
+      "tests/fixtures/dgpack/source/video/intro_rgb24.bin",
+      "tests/fixtures/manifest_builder/source/audio/bgm_title_theme.bin",
+      "tests/fixtures/manifest_builder/source/audio/se_click.bin",
+      "tests/fixtures/manifest_builder/source/audio/voice_tutorial_01.bin",
+      "tests/fixtures/manifest_builder/source/data/raw_probe.bin",
+      "tests/fixtures/manifest_builder/source/fonts/glyph_atlas.bin",
+      "tests/fixtures/manifest_builder/source/fonts/ui_regular.bin",
+      "tests/fixtures/manifest_builder/source/shaders/gnm_fullscreen.bin",
+      "tests/fixtures/manifest_builder/source/textures/chara_fam_albedo.bin",
+      "tests/fixtures/manifest_builder/source/textures/ui_title_bg.bin",
+      "tests/fixtures/manifest_builder/source/video/intro_synthetic.bin",
+      "tests/render/golden/quad_64x48.ppm",
+      "tests/render/golden/textured_32x32.ppm",
+      "tests/render/golden/triangle_32x32.ppm"
+    ],
+    "oversize_exemptions": [
+      "c9ebaa597406 analysis/extraction/manifest.jsonl (10406847 bytes)"
+    ],
+    "secret_warnings": [
+      {
+        "kind": "history-secret-warning",
+        "path": "agent-kit/bin/fleet-talk.py",
+        "message": "historical blob contains secret-like literal (url-embedded-credentials; value redacted; line 109)",
+        "rule": "url-embedded-credentials",
+        "line": 109,
+        "blob": "fdb01c3abade"
+      },
+      {
+        "kind": "history-secret-warning",
+        "path": ".github/workflows/windows-rdp.yml",
+        "message": "historical blob contains secret-like literal (yaml-credential-default; value redacted; line 20)",
+        "rule": "yaml-credential-default",
+        "line": 20,
+        "blob": "92c22df4b8e6"
+      },
+      {
+        "kind": "history-secret-warning",
+        "path": "scripts/fleet/gen-windows-rdp-workflow.py",
+        "message": "historical blob contains secret-like literal (yaml-credential-default; value redacted; line 36)",
+        "rule": "yaml-credential-default",
+        "line": 36,
+        "blob": "88cf46406b40"
+      },
+      {
+        "kind": "history-secret-warning",
+        "path": ".github/workflows/windows-rdp.yml",
+        "message": "historical blob contains secret-like literal (yaml-credential-default; value redacted; line 20)",
+        "rule": "yaml-credential-default",
+        "line": 20,
+        "blob": "482ba69b2d6a"
+      },
+      {
+        "kind": "history-secret-warning",
+        "path": "scripts/fleet/gen-windows-rdp-workflow.py",
+        "message": "historical blob contains secret-like literal (yaml-credential-default; value redacted; line 36)",
+        "rule": "yaml-credential-default",
+        "line": 36,
+        "blob": "4fe795722026"
+      }
+    ]
+  },
+  "config": {
+    "max_file_bytes": 5242880,
+    "allowlist_entries": 29,
+    "strict_history_secrets": false,
+    "oversize_exemptions": 1
+  },
+  "violations": [
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/001_probe_01.png",
+      "message": "forbidden original/binary artifact: image (.png) (1586 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/002_probe_02.png",
+      "message": "forbidden original/binary artifact: image (.png) (58166 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/003_after_lang_confirm.png",
+      "message": "forbidden original/binary artifact: image (.png) (69415 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/004_after_splash_wait.png",
+      "message": "forbidden original/binary artifact: image (.png) (700732 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/005_after_splash_wait2.png",
+      "message": "forbidden original/binary artifact: image (.png) (478457 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/006_video_05.png",
+      "message": "forbidden original/binary artifact: image (.png) (543313 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/010_settings_from_title.png",
+      "message": "forbidden original/binary artifact: image (.png) (351579 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/012_settings_language.png",
+      "message": "forbidden original/binary artifact: image (.png) (406912 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/014_after_newgame_click.png",
+      "message": "forbidden original/binary artifact: image (.png) (415002 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/018_story_a1.png",
+      "message": "forbidden original/binary artifact: image (.png) (321842 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/021_after_skip_story.png",
+      "message": "forbidden original/binary artifact: image (.png) (112072 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/030_walk_03.png",
+      "message": "forbidden original/binary artifact: image (.png) (841169 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/043_event_drink_a.png",
+      "message": "forbidden original/binary artifact: image (.png) (526346 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/057_bar_idle_1.png",
+      "message": "forbidden original/binary artifact: image (.png) (718784 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/058_bar_viewhand.png",
+      "message": "forbidden original/binary artifact: image (.png) (713353 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/082_drink_viewstatus.png",
+      "message": "forbidden original/binary artifact: image (.png) (779416 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/086_drink_choose_mid.png",
+      "message": "forbidden original/binary artifact: image (.png) (748877 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/094_turn2_viewhand.png",
+      "message": "forbidden original/binary artifact: image (.png) (844983 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/107_puke_wait1.png",
+      "message": "forbidden original/binary artifact: image (.png) (783336 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/118_after_fade.png",
+      "message": "forbidden original/binary artifact: image (.png) (174067 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/121_after_level_ok2.png",
+      "message": "forbidden original/binary artifact: image (.png) (225631 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/127_ingame_pause4.png",
+      "message": "forbidden original/binary artifact: image (.png) (424939 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/129_ingame_settings2.png",
+      "message": "forbidden original/binary artifact: image (.png) (364141 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/137_to_title_dlg_b.png",
+      "message": "forbidden original/binary artifact: image (.png) (175469 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/139_title_after_save_b.png",
+      "message": "forbidden original/binary artifact: image (.png) (498047 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/141_continue_load2.png",
+      "message": "forbidden original/binary artifact: image (.png) (5862 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/142_continue_load3.png",
+      "message": "forbidden original/binary artifact: image (.png) (701637 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/144_deception_click_b.png",
+      "message": "forbidden original/binary artifact: image (.png) (492066 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/149_explore_w3.png",
+      "message": "forbidden original/binary artifact: image (.png) (756566 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/152_search_talk_d1.png",
+      "message": "forbidden original/binary artifact: image (.png) (739768 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/157_search_talk_c4.png",
+      "message": "forbidden original/binary artifact: image (.png) (697084 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/162_search_bar_choose5.png",
+      "message": "forbidden original/binary artifact: image (.png) (696379 bytes)"
+    },
+    {
+      "kind": "generated-artifact",
+      "path": "reports/evidence/p92-agent54/final/entry_flow_telemetry.log",
+      "message": "tracked generated/cache artifact: generated/log file (.log)"
+    },
+    {
+      "kind": "generated-artifact",
+      "path": "reports/evidence/p92-agent54/final/gnm-build.log",
+      "message": "tracked generated/cache artifact: generated/log file (.log)"
+    },
+    {
+      "kind": "generated-artifact",
+      "path": "reports/evidence/p92-agent54/final/host-ctest-full.log",
+      "message": "tracked generated/cache artifact: generated/log file (.log)"
+    },
+    {
+      "kind": "generated-artifact",
+      "path": "reports/evidence/p92-agent54/final/host-ctest.log",
+      "message": "tracked generated/cache artifact: generated/log file (.log)"
+    },
+    {
+      "kind": "ios-reference",
+      "path": "reports/helpers/p29-agent-11.md",
+      "message": "forbidden iOS-port code/reference detected (ios-platform-reference)",
+      "rule": "ios-platform-reference",
+      "line": 216
+    },
+    {
+      "kind": "ios-reference",
+      "path": "reports/helpers/p85-agent-1.md",
+      "message": "forbidden iOS-port code/reference detected (ios-platform-reference)",
+      "rule": "ios-platform-reference",
+      "line": 128
+    },
+    {
+      "kind": "ios-reference",
+      "path": "reports/tasks/p06.md",
+      "message": "forbidden iOS-port code/reference detected (ios-platform-reference)",
+      "rule": "ios-platform-reference",
+      "line": 385
+    },
+    {
+      "kind": "ios-reference",
+      "path": "reports/tasks/p33.md",
+      "message": "forbidden iOS-port code/reference detected (ios-platform-reference)",
+      "rule": "ios-platform-reference",
+      "line": 229
+    },
+    {
+      "kind": "ios-reference",
+      "path": "third_party/stb/stb_image.h",
+      "message": "forbidden iOS-port code/reference detected (ios-platform-reference)",
+      "rule": "ios-platform-reference",
+      "line": 85
+    },
+    {
+      "kind": "ios-reference",
+      "path": "third_party/stb/stb_image.h",
+      "message": "forbidden iOS-port code/reference detected (ios-platform-reference)",
+      "rule": "ios-platform-reference",
+      "line": 314
+    },
+    {
+      "kind": "ios-reference",
+      "path": "third_party/stb/stb_image.h",
+      "message": "forbidden iOS-port code/reference detected (ios-platform-reference)",
+      "rule": "ios-platform-reference",
+      "line": 316
+    },
+    {
+      "kind": "ios-reference",
+      "path": "third_party/stb/stb_image.h",
+      "message": "forbidden iOS-port code/reference detected (ios-platform-reference)",
+      "rule": "ios-platform-reference",
+      "line": 323
+    },
+    {
+      "kind": "ios-reference",
+      "path": "third_party/stb/stb_image.h",
+      "message": "forbidden iOS-port code/reference detected (ios-platform-reference)",
+      "rule": "ios-platform-reference",
+      "line": 324
+    },
+    {
+      "kind": "ios-reference",
+      "path": "third_party/stb/stb_image.h",
+      "message": "forbidden iOS-port code/reference detected (ios-platform-reference)",
+      "rule": "ios-platform-reference",
+      "line": 513
+    },
+    {
+      "kind": "ios-reference",
+      "path": "third_party/stb/stb_image.h",
+      "message": "forbidden iOS-port code/reference detected (ios-platform-reference)",
+      "rule": "ios-platform-reference",
+      "line": 7888
+    },
+    {
+      "kind": "ios-reference",
+      "path": "third_party/stb/stb_image.h",
+      "message": "forbidden iOS-port code/reference detected (ios-platform-reference)",
+      "rule": "ios-platform-reference",
+      "line": 7893
+    },
+    {
+      "kind": "line-ending",
+      "path": "reports/evidence/p93/agent59/a59_a30_copy_verify_fast.json",
+      "message": "text file contains CR/CRLF line endings; repository policy requires LF"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/001_probe_01.png",
+      "message": "forbidden artifact exists in git history: image (.png) (1586 bytes)",
+      "blob": "cc59ae02f5dc"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/002_probe_02.png",
+      "message": "forbidden artifact exists in git history: image (.png) (58166 bytes)",
+      "blob": "f06a6d42b777"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/003_after_lang_confirm.png",
+      "message": "forbidden artifact exists in git history: image (.png) (69415 bytes)",
+      "blob": "746b6897a350"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/004_after_splash_wait.png",
+      "message": "forbidden artifact exists in git history: image (.png) (700732 bytes)",
+      "blob": "ab2e608da656"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/005_after_splash_wait2.png",
+      "message": "forbidden artifact exists in git history: image (.png) (478457 bytes)",
+      "blob": "74e912949772"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/006_video_05.png",
+      "message": "forbidden artifact exists in git history: image (.png) (543313 bytes)",
+      "blob": "cc89e06b31af"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/010_settings_from_title.png",
+      "message": "forbidden artifact exists in git history: image (.png) (351579 bytes)",
+      "blob": "d1873f7bd447"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/012_settings_language.png",
+      "message": "forbidden artifact exists in git history: image (.png) (406912 bytes)",
+      "blob": "835ff21cd61b"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/014_after_newgame_click.png",
+      "message": "forbidden artifact exists in git history: image (.png) (415002 bytes)",
+      "blob": "8d57d86988c8"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/018_story_a1.png",
+      "message": "forbidden artifact exists in git history: image (.png) (321842 bytes)",
+      "blob": "36d42a8cf466"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/021_after_skip_story.png",
+      "message": "forbidden artifact exists in git history: image (.png) (112072 bytes)",
+      "blob": "e7feb141c395"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/030_walk_03.png",
+      "message": "forbidden artifact exists in git history: image (.png) (841169 bytes)",
+      "blob": "023b1d493303"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/043_event_drink_a.png",
+      "message": "forbidden artifact exists in git history: image (.png) (526346 bytes)",
+      "blob": "d1ddcda0de77"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/057_bar_idle_1.png",
+      "message": "forbidden artifact exists in git history: image (.png) (718784 bytes)",
+      "blob": "1a24e6ca8f32"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/058_bar_viewhand.png",
+      "message": "forbidden artifact exists in git history: image (.png) (713353 bytes)",
+      "blob": "d4e1da4d1394"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/082_drink_viewstatus.png",
+      "message": "forbidden artifact exists in git history: image (.png) (779416 bytes)",
+      "blob": "b091204fd6f5"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/086_drink_choose_mid.png",
+      "message": "forbidden artifact exists in git history: image (.png) (748877 bytes)",
+      "blob": "b0bb910142ec"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/094_turn2_viewhand.png",
+      "message": "forbidden artifact exists in git history: image (.png) (844983 bytes)",
+      "blob": "34b55d87f92d"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/107_puke_wait1.png",
+      "message": "forbidden artifact exists in git history: image (.png) (783336 bytes)",
+      "blob": "bfd3a09357fd"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/118_after_fade.png",
+      "message": "forbidden artifact exists in git history: image (.png) (174067 bytes)",
+      "blob": "9005e131fc22"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/121_after_level_ok2.png",
+      "message": "forbidden artifact exists in git history: image (.png) (225631 bytes)",
+      "blob": "f4b84a01a522"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/127_ingame_pause4.png",
+      "message": "forbidden artifact exists in git history: image (.png) (424939 bytes)",
+      "blob": "6a5976870a90"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/129_ingame_settings2.png",
+      "message": "forbidden artifact exists in git history: image (.png) (364141 bytes)",
+      "blob": "107d0cf6cccd"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/137_to_title_dlg_b.png",
+      "message": "forbidden artifact exists in git history: image (.png) (175469 bytes)",
+      "blob": "5f97886de34b"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/139_title_after_save_b.png",
+      "message": "forbidden artifact exists in git history: image (.png) (498047 bytes)",
+      "blob": "91993cc586e9"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/141_continue_load2.png",
+      "message": "forbidden artifact exists in git history: image (.png) (5862 bytes)",
+      "blob": "b997c86ab4a7"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/142_continue_load3.png",
+      "message": "forbidden artifact exists in git history: image (.png) (701637 bytes)",
+      "blob": "b651c2d626cc"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/144_deception_click_b.png",
+      "message": "forbidden artifact exists in git history: image (.png) (492066 bytes)",
+      "blob": "8f8d97b5d8fd"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/149_explore_w3.png",
+      "message": "forbidden artifact exists in git history: image (.png) (756566 bytes)",
+      "blob": "2b320a44a8a2"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/152_search_talk_d1.png",
+      "message": "forbidden artifact exists in git history: image (.png) (739768 bytes)",
+      "blob": "51b54f2ee2cf"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/157_search_talk_c4.png",
+      "message": "forbidden artifact exists in git history: image (.png) (697084 bytes)",
+      "blob": "3f7bb2f3f505"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/162_search_bar_choose5.png",
+      "message": "forbidden artifact exists in git history: image (.png) (696379 bytes)",
+      "blob": "d1dc8f72bd5b"
+    },
+    {
+      "kind": "history-allowlist",
+      "path": "docs/artifacts/d05_sample_text.ppm",
+      "message": "allowlisted historical synthetic fixture failed verification: sha256 b2f37d8f4989f2f7caa773cbeee5bffb536b60152d388b900bff8849bc4f1aad != pinned a261806a57fe3b74091995a1f7d095eb680fe0fd7bf2bf2ea8223338a3067ed0",
+      "blob": "871bd2473564"
+    },
+    {
+      "kind": "history-allowlist",
+      "path": "docs/artifacts/d05_sample_text_d04.ppm",
+      "message": "allowlisted historical synthetic fixture failed verification: sha256 17cf16205ea2728319b5d4c909ad06a2aaee579e2f363fd61ee2382e83ec6534 != pinned a0c6bf6f6bd2788a83c437b383fa539286107eebdbb3e6cfc87578609517fdf9",
+      "blob": "2a2155312861"
+    }
+  ],
+  "tree_violations": [
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/001_probe_01.png",
+      "message": "forbidden original/binary artifact: image (.png) (1586 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/002_probe_02.png",
+      "message": "forbidden original/binary artifact: image (.png) (58166 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/003_after_lang_confirm.png",
+      "message": "forbidden original/binary artifact: image (.png) (69415 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/004_after_splash_wait.png",
+      "message": "forbidden original/binary artifact: image (.png) (700732 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/005_after_splash_wait2.png",
+      "message": "forbidden original/binary artifact: image (.png) (478457 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/006_video_05.png",
+      "message": "forbidden original/binary artifact: image (.png) (543313 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/010_settings_from_title.png",
+      "message": "forbidden original/binary artifact: image (.png) (351579 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/012_settings_language.png",
+      "message": "forbidden original/binary artifact: image (.png) (406912 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/014_after_newgame_click.png",
+      "message": "forbidden original/binary artifact: image (.png) (415002 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/018_story_a1.png",
+      "message": "forbidden original/binary artifact: image (.png) (321842 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/021_after_skip_story.png",
+      "message": "forbidden original/binary artifact: image (.png) (112072 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/030_walk_03.png",
+      "message": "forbidden original/binary artifact: image (.png) (841169 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/043_event_drink_a.png",
+      "message": "forbidden original/binary artifact: image (.png) (526346 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/057_bar_idle_1.png",
+      "message": "forbidden original/binary artifact: image (.png) (718784 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/058_bar_viewhand.png",
+      "message": "forbidden original/binary artifact: image (.png) (713353 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/082_drink_viewstatus.png",
+      "message": "forbidden original/binary artifact: image (.png) (779416 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/086_drink_choose_mid.png",
+      "message": "forbidden original/binary artifact: image (.png) (748877 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/094_turn2_viewhand.png",
+      "message": "forbidden original/binary artifact: image (.png) (844983 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/107_puke_wait1.png",
+      "message": "forbidden original/binary artifact: image (.png) (783336 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/118_after_fade.png",
+      "message": "forbidden original/binary artifact: image (.png) (174067 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/121_after_level_ok2.png",
+      "message": "forbidden original/binary artifact: image (.png) (225631 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/127_ingame_pause4.png",
+      "message": "forbidden original/binary artifact: image (.png) (424939 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/129_ingame_settings2.png",
+      "message": "forbidden original/binary artifact: image (.png) (364141 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/137_to_title_dlg_b.png",
+      "message": "forbidden original/binary artifact: image (.png) (175469 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/139_title_after_save_b.png",
+      "message": "forbidden original/binary artifact: image (.png) (498047 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/141_continue_load2.png",
+      "message": "forbidden original/binary artifact: image (.png) (5862 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/142_continue_load3.png",
+      "message": "forbidden original/binary artifact: image (.png) (701637 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/144_deception_click_b.png",
+      "message": "forbidden original/binary artifact: image (.png) (492066 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/149_explore_w3.png",
+      "message": "forbidden original/binary artifact: image (.png) (756566 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/152_search_talk_d1.png",
+      "message": "forbidden original/binary artifact: image (.png) (739768 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/157_search_talk_c4.png",
+      "message": "forbidden original/binary artifact: image (.png) (697084 bytes)"
+    },
+    {
+      "kind": "forbidden-artifact",
+      "path": "analysis/rev/captures/shots/162_search_bar_choose5.png",
+      "message": "forbidden original/binary artifact: image (.png) (696379 bytes)"
+    },
+    {
+      "kind": "generated-artifact",
+      "path": "reports/evidence/p92-agent54/final/entry_flow_telemetry.log",
+      "message": "tracked generated/cache artifact: generated/log file (.log)"
+    },
+    {
+      "kind": "generated-artifact",
+      "path": "reports/evidence/p92-agent54/final/gnm-build.log",
+      "message": "tracked generated/cache artifact: generated/log file (.log)"
+    },
+    {
+      "kind": "generated-artifact",
+      "path": "reports/evidence/p92-agent54/final/host-ctest-full.log",
+      "message": "tracked generated/cache artifact: generated/log file (.log)"
+    },
+    {
+      "kind": "generated-artifact",
+      "path": "reports/evidence/p92-agent54/final/host-ctest.log",
+      "message": "tracked generated/cache artifact: generated/log file (.log)"
+    },
+    {
+      "kind": "ios-reference",
+      "path": "reports/helpers/p29-agent-11.md",
+      "message": "forbidden iOS-port code/reference detected (ios-platform-reference)",
+      "rule": "ios-platform-reference",
+      "line": 216
+    },
+    {
+      "kind": "ios-reference",
+      "path": "reports/helpers/p85-agent-1.md",
+      "message": "forbidden iOS-port code/reference detected (ios-platform-reference)",
+      "rule": "ios-platform-reference",
+      "line": 128
+    },
+    {
+      "kind": "ios-reference",
+      "path": "reports/tasks/p06.md",
+      "message": "forbidden iOS-port code/reference detected (ios-platform-reference)",
+      "rule": "ios-platform-reference",
+      "line": 385
+    },
+    {
+      "kind": "ios-reference",
+      "path": "reports/tasks/p33.md",
+      "message": "forbidden iOS-port code/reference detected (ios-platform-reference)",
+      "rule": "ios-platform-reference",
+      "line": 229
+    },
+    {
+      "kind": "ios-reference",
+      "path": "third_party/stb/stb_image.h",
+      "message": "forbidden iOS-port code/reference detected (ios-platform-reference)",
+      "rule": "ios-platform-reference",
+      "line": 85
+    },
+    {
+      "kind": "ios-reference",
+      "path": "third_party/stb/stb_image.h",
+      "message": "forbidden iOS-port code/reference detected (ios-platform-reference)",
+      "rule": "ios-platform-reference",
+      "line": 314
+    },
+    {
+      "kind": "ios-reference",
+      "path": "third_party/stb/stb_image.h",
+      "message": "forbidden iOS-port code/reference detected (ios-platform-reference)",
+      "rule": "ios-platform-reference",
+      "line": 316
+    },
+    {
+      "kind": "ios-reference",
+      "path": "third_party/stb/stb_image.h",
+      "message": "forbidden iOS-port code/reference detected (ios-platform-reference)",
+      "rule": "ios-platform-reference",
+      "line": 323
+    },
+    {
+      "kind": "ios-reference",
+      "path": "third_party/stb/stb_image.h",
+      "message": "forbidden iOS-port code/reference detected (ios-platform-reference)",
+      "rule": "ios-platform-reference",
+      "line": 324
+    },
+    {
+      "kind": "ios-reference",
+      "path": "third_party/stb/stb_image.h",
+      "message": "forbidden iOS-port code/reference detected (ios-platform-reference)",
+      "rule": "ios-platform-reference",
+      "line": 513
+    },
+    {
+      "kind": "ios-reference",
+      "path": "third_party/stb/stb_image.h",
+      "message": "forbidden iOS-port code/reference detected (ios-platform-reference)",
+      "rule": "ios-platform-reference",
+      "line": 7888
+    },
+    {
+      "kind": "ios-reference",
+      "path": "third_party/stb/stb_image.h",
+      "message": "forbidden iOS-port code/reference detected (ios-platform-reference)",
+      "rule": "ios-platform-reference",
+      "line": 7893
+    },
+    {
+      "kind": "line-ending",
+      "path": "reports/evidence/p93/agent59/a59_a30_copy_verify_fast.json",
+      "message": "text file contains CR/CRLF line endings; repository policy requires LF"
+    }
+  ],
+  "history_violations": [
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/001_probe_01.png",
+      "message": "forbidden artifact exists in git history: image (.png) (1586 bytes)",
+      "blob": "cc59ae02f5dc"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/002_probe_02.png",
+      "message": "forbidden artifact exists in git history: image (.png) (58166 bytes)",
+      "blob": "f06a6d42b777"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/003_after_lang_confirm.png",
+      "message": "forbidden artifact exists in git history: image (.png) (69415 bytes)",
+      "blob": "746b6897a350"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/004_after_splash_wait.png",
+      "message": "forbidden artifact exists in git history: image (.png) (700732 bytes)",
+      "blob": "ab2e608da656"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/005_after_splash_wait2.png",
+      "message": "forbidden artifact exists in git history: image (.png) (478457 bytes)",
+      "blob": "74e912949772"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/006_video_05.png",
+      "message": "forbidden artifact exists in git history: image (.png) (543313 bytes)",
+      "blob": "cc89e06b31af"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/010_settings_from_title.png",
+      "message": "forbidden artifact exists in git history: image (.png) (351579 bytes)",
+      "blob": "d1873f7bd447"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/012_settings_language.png",
+      "message": "forbidden artifact exists in git history: image (.png) (406912 bytes)",
+      "blob": "835ff21cd61b"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/014_after_newgame_click.png",
+      "message": "forbidden artifact exists in git history: image (.png) (415002 bytes)",
+      "blob": "8d57d86988c8"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/018_story_a1.png",
+      "message": "forbidden artifact exists in git history: image (.png) (321842 bytes)",
+      "blob": "36d42a8cf466"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/021_after_skip_story.png",
+      "message": "forbidden artifact exists in git history: image (.png) (112072 bytes)",
+      "blob": "e7feb141c395"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/030_walk_03.png",
+      "message": "forbidden artifact exists in git history: image (.png) (841169 bytes)",
+      "blob": "023b1d493303"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/043_event_drink_a.png",
+      "message": "forbidden artifact exists in git history: image (.png) (526346 bytes)",
+      "blob": "d1ddcda0de77"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/057_bar_idle_1.png",
+      "message": "forbidden artifact exists in git history: image (.png) (718784 bytes)",
+      "blob": "1a24e6ca8f32"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/058_bar_viewhand.png",
+      "message": "forbidden artifact exists in git history: image (.png) (713353 bytes)",
+      "blob": "d4e1da4d1394"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/082_drink_viewstatus.png",
+      "message": "forbidden artifact exists in git history: image (.png) (779416 bytes)",
+      "blob": "b091204fd6f5"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/086_drink_choose_mid.png",
+      "message": "forbidden artifact exists in git history: image (.png) (748877 bytes)",
+      "blob": "b0bb910142ec"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/094_turn2_viewhand.png",
+      "message": "forbidden artifact exists in git history: image (.png) (844983 bytes)",
+      "blob": "34b55d87f92d"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/107_puke_wait1.png",
+      "message": "forbidden artifact exists in git history: image (.png) (783336 bytes)",
+      "blob": "bfd3a09357fd"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/118_after_fade.png",
+      "message": "forbidden artifact exists in git history: image (.png) (174067 bytes)",
+      "blob": "9005e131fc22"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/121_after_level_ok2.png",
+      "message": "forbidden artifact exists in git history: image (.png) (225631 bytes)",
+      "blob": "f4b84a01a522"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/127_ingame_pause4.png",
+      "message": "forbidden artifact exists in git history: image (.png) (424939 bytes)",
+      "blob": "6a5976870a90"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/129_ingame_settings2.png",
+      "message": "forbidden artifact exists in git history: image (.png) (364141 bytes)",
+      "blob": "107d0cf6cccd"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/137_to_title_dlg_b.png",
+      "message": "forbidden artifact exists in git history: image (.png) (175469 bytes)",
+      "blob": "5f97886de34b"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/139_title_after_save_b.png",
+      "message": "forbidden artifact exists in git history: image (.png) (498047 bytes)",
+      "blob": "91993cc586e9"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/141_continue_load2.png",
+      "message": "forbidden artifact exists in git history: image (.png) (5862 bytes)",
+      "blob": "b997c86ab4a7"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/142_continue_load3.png",
+      "message": "forbidden artifact exists in git history: image (.png) (701637 bytes)",
+      "blob": "b651c2d626cc"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/144_deception_click_b.png",
+      "message": "forbidden artifact exists in git history: image (.png) (492066 bytes)",
+      "blob": "8f8d97b5d8fd"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/149_explore_w3.png",
+      "message": "forbidden artifact exists in git history: image (.png) (756566 bytes)",
+      "blob": "2b320a44a8a2"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/152_search_talk_d1.png",
+      "message": "forbidden artifact exists in git history: image (.png) (739768 bytes)",
+      "blob": "51b54f2ee2cf"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/157_search_talk_c4.png",
+      "message": "forbidden artifact exists in git history: image (.png) (697084 bytes)",
+      "blob": "3f7bb2f3f505"
+    },
+    {
+      "kind": "history-forbidden-artifact",
+      "path": "analysis/rev/captures/shots/162_search_bar_choose5.png",
+      "message": "forbidden artifact exists in git history: image (.png) (696379 bytes)",
+      "blob": "d1dc8f72bd5b"
+    },
+    {
+      "kind": "history-allowlist",
+      "path": "docs/artifacts/d05_sample_text.ppm",
+      "message": "allowlisted historical synthetic fixture failed verification: sha256 b2f37d8f4989f2f7caa773cbeee5bffb536b60152d388b900bff8849bc4f1aad != pinned a261806a57fe3b74091995a1f7d095eb680fe0fd7bf2bf2ea8223338a3067ed0",
+      "blob": "871bd2473564"
+    },
+    {
+      "kind": "history-allowlist",
+      "path": "docs/artifacts/d05_sample_text_d04.ppm",
+      "message": "allowlisted historical synthetic fixture failed verification: sha256 17cf16205ea2728319b5d4c909ad06a2aaee579e2f363fd61ee2382e83ec6534 != pinned a0c6bf6f6bd2788a83c437b383fa539286107eebdbb3e6cfc87578609517fdf9",
+      "blob": "2a2155312861"
+    }
+  ],
+  "notes": [],
+  "passed": false
+}

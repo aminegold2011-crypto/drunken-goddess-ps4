@@ -1,0 +1,262 @@
+{
+  "schema": "dgps4.p95.agent14.gate-failures/1",
+  "generated_utc": "2027-01-01T01:43:47Z",
+  "tree": "d66a16de51a3471326aa2c92fa1f4651a942049a",
+  "validate_repo_quick": {
+    "summary": {
+      "total": 45,
+      "passed": 28,
+      "failed": 8,
+      "skipped": 9,
+      "elapsed_s": 413.014
+    },
+    "failed_checks": [
+      {
+        "id": "json-files",
+        "status": "FAIL",
+        "detail": "1 JSON/JSONL error(s)"
+      },
+      {
+        "id": "asset-pipeline-gate",
+        "status": "FAIL",
+        "detail": "exit 1"
+      },
+      {
+        "id": "asset-pipeline-unittest",
+        "status": "FAIL",
+        "detail": "exit 1"
+      },
+      {
+        "id": "repo-hygiene-tests",
+        "status": "FAIL",
+        "detail": "exit 1"
+      },
+      {
+        "id": "repo-hygiene-audit",
+        "status": "FAIL",
+        "detail": "exit 1"
+      },
+      {
+        "id": "ui-recovery-validate",
+        "status": "FAIL",
+        "detail": "exit 1"
+      },
+      {
+        "id": "parity-harness-tests",
+        "status": "FAIL",
+        "detail": "exit 1"
+      },
+      {
+        "id": "placeholder-gate",
+        "status": "FAIL",
+        "detail": "exit 1"
+      }
+    ]
+  },
+  "hygiene_audit": {
+    "passed": false,
+    "tree_files": 2831,
+    "tree_bytes": 237137910,
+    "violations_total": 83,
+    "tree_violations": 49,
+    "history_violations": 34,
+    "tree_violations_by_kind": {
+      "forbidden-artifact": 32,
+      "generated-artifact": 4,
+      "ios-reference": 12,
+      "line-ending": 1
+    },
+    "history_violations_by_kind": {
+      "history-allowlist": 2,
+      "history-forbidden-artifact": 32
+    },
+    "forbidden_artifact_paths": [
+      "analysis/rev/captures/shots/001_probe_01.png",
+      "analysis/rev/captures/shots/002_probe_02.png",
+      "analysis/rev/captures/shots/003_after_lang_confirm.png",
+      "analysis/rev/captures/shots/004_after_splash_wait.png",
+      "analysis/rev/captures/shots/005_after_splash_wait2.png",
+      "analysis/rev/captures/shots/006_video_05.png",
+      "analysis/rev/captures/shots/010_settings_from_title.png",
+      "analysis/rev/captures/shots/012_settings_language.png",
+      "analysis/rev/captures/shots/014_after_newgame_click.png",
+      "analysis/rev/captures/shots/018_story_a1.png",
+      "analysis/rev/captures/shots/021_after_skip_story.png",
+      "analysis/rev/captures/shots/030_walk_03.png",
+      "analysis/rev/captures/shots/043_event_drink_a.png",
+      "analysis/rev/captures/shots/057_bar_idle_1.png",
+      "analysis/rev/captures/shots/058_bar_viewhand.png",
+      "analysis/rev/captures/shots/082_drink_viewstatus.png",
+      "analysis/rev/captures/shots/086_drink_choose_mid.png",
+      "analysis/rev/captures/shots/094_turn2_viewhand.png",
+      "analysis/rev/captures/shots/107_puke_wait1.png",
+      "analysis/rev/captures/shots/118_after_fade.png",
+      "analysis/rev/captures/shots/121_after_level_ok2.png",
+      "analysis/rev/captures/shots/127_ingame_pause4.png",
+      "analysis/rev/captures/shots/129_ingame_settings2.png",
+      "analysis/rev/captures/shots/137_to_title_dlg_b.png",
+      "analysis/rev/captures/shots/139_title_after_save_b.png",
+      "analysis/rev/captures/shots/141_continue_load2.png",
+      "analysis/rev/captures/shots/142_continue_load3.png",
+      "analysis/rev/captures/shots/144_deception_click_b.png",
+      "analysis/rev/captures/shots/149_explore_w3.png",
+      "analysis/rev/captures/shots/152_search_talk_d1.png",
+      "analysis/rev/captures/shots/157_search_talk_c4.png",
+      "analysis/rev/captures/shots/162_search_bar_choose5.png"
+    ],
+    "generated_artifact_paths": [
+      "reports/evidence/p92-agent54/final/entry_flow_telemetry.log",
+      "reports/evidence/p92-agent54/final/gnm-build.log",
+      "reports/evidence/p92-agent54/final/host-ctest-full.log",
+      "reports/evidence/p92-agent54/final/host-ctest.log"
+    ],
+    "ios_reference_paths": [
+      "reports/helpers/p29-agent-11.md",
+      "reports/helpers/p85-agent-1.md",
+      "reports/tasks/p06.md",
+      "reports/tasks/p33.md",
+      "third_party/stb/stb_image.h",
+      "third_party/stb/stb_image.h",
+      "third_party/stb/stb_image.h",
+      "third_party/stb/stb_image.h",
+      "third_party/stb/stb_image.h",
+      "third_party/stb/stb_image.h",
+      "third_party/stb/stb_image.h",
+      "third_party/stb/stb_image.h"
+    ],
+    "line_ending_paths": [
+      "reports/evidence/p93/agent59/a59_a30_copy_verify_fast.json"
+    ]
+  },
+  "p29_verify": {
+    "overall": "FAIL",
+    "exit_code": 1,
+    "summary": {
+      "PASS": 5,
+      "FAIL": 1,
+      "PENDING": 0,
+      "SKIP": 0,
+      "BLOCKED": 0
+    },
+    "docs_stale_contract": {
+      "status": "FAIL",
+      "detail": "12 resolved, 3 p29-owned staleness failures, 1 shared-owner pending",
+      "resolved": 12,
+      "p29_failures": 3,
+      "shared_pending": 1,
+      "failed_items": [
+        {
+          "id": "STALE-10",
+          "file": "docs/ps4/release_signoff.md",
+          "owners": [
+            "p29"
+          ],
+          "expected": "reference src/ps4_app/ps4_entry.cpp and --full-startup",
+          "detail": "stale text still present at docs/ps4/release_signoff.md:78 (owners p29)",
+          "hit": {
+            "line": 78,
+            "text": "`startup_complete` (what the current runtime skeleton in `src/main.cpp` emits). The"
+          }
+        },
+        {
+          "id": "STALE-11",
+          "file": "docs/ps4/release_signoff.md",
+          "owners": [
+            "p29"
+          ],
+          "expected": "--full-startup is required for release sign-off; skeleton is bring-up only",
+          "detail": "stale text still present at docs/ps4/release_signoff.md:57 (owners p29)",
+          "hit": {
+            "line": 57,
+            "text": "| 1 | Boot / startup milestones (`boot`) | PENDING | `logs/telemetry.log` (or Klog fallback) passes `telemetry_check.py`; skeleton or full-startup profile as planned | - |"
+          }
+        },
+        {
+          "id": "STALE-13",
+          "file": "docs/ps4/runtime_constraints.md",
+          "owners": [
+            "p29"
+          ],
+          "expected": "original UE 5.8 shipping build, faithful reconstruction",
+          "detail": "stale text still present at docs/ps4/runtime_constraints.md:10 (owners p29)",
+          "hit": {
+            "line": 10,
+            "text": "Target: Clean-room PS4 port baseline for **Drunken Goddess Reflux** (original Windows"
+          }
+        },
+        {
+          "id": "STALE-16",
+          "file": "scripts/ps4/device/device_run.py",
+          "owners": [
+            "p29",
+            "p30",
+            "p31"
+          ],
+          "expected": "confirm title/content IDs and staging with p30 artifacts",
+          "detail": "stale text still present at scripts/ps4/device/device_run.py:58 (owners p29,p30,p31)",
+          "hit": {
+            "line": 58,
+            "text": "DEFAULT_TITLE_ID = \"DGOD00001\""
+          }
+        }
+      ]
+    }
+  },
+  "doc_audit_agent8": {
+    "tree_and_board_snapshot": {
+      "wave5_expected_paths_tracked_on_tree": {
+        "RELEASE_NOTES.md": false,
+        "docs/ps4/runtime_entry_v2.md": true,
+        "reports/tasks/p28.md": true,
+        "reports/tasks/p29.md": true,
+        "reports/tasks/p30.md": true,
+        "reports/tasks/p31.md": true,
+        "reports/tasks/p32.md": true,
+        "reports/tasks/p33.md": true,
+        "reports/tasks/p34.md": true,
+        "reports/tasks/p85.md": true
+      },
+      "p_task_reports_count": 54
+    },
+    "blockers": [
+      "WAVE5_NOT_ON_TREE: no p*.md wave-5 reports, docs/ps4/runtime_entry_v2.md, RELEASE_NOTES.md or wave-5 release-gate evidence are present on the audited tree (d66a16d); wave-5 work lives on unmerged task branches. Final release signoff cannot be substantiated from main until the wave-5 integration merge lands.",
+      "OPEN_GAPS_ON_MAIN: analysis/release_gaps.json registers 66 placeholder/unknown items and 11 partial subsystems on the audited tree; wave-5 requires 0 open placeholders for ported paths or hardware-PENDING-only remainder.",
+      "HARDWARE_PENDING: all 12 release_signoff.md gates are PENDING; no console evidence exists (expected: never PASS without real on-device evidence)."
+    ]
+  },
+  "p34_python": {
+    "ran": 47,
+    "passed": 46,
+    "failures": 1,
+    "failing_test": "tests/ps4/test_p34_ps4_build_evidence.py::P34PS4CommittedEvidenceTests::test_source_hash_matches_current_source",
+    "committed_source_sha256": "80db1c7bc15528ef19d9bf92589a203bfac5efa41ade6d5348c01f057fb839cc",
+    "committed_source_bytes": 33475,
+    "current_software_backend_sha256": "7179a4b9bd1e7d489be555674b4c7bc6b2637055c674e2eb241871bbc5c929e8",
+    "current_software_backend_bytes": 33526
+  },
+  "json_bom": {
+    "path": "analysis/parity/p89_live_capture_a34/run_config.json",
+    "error": "Unexpected UTF-8 BOM",
+    "sha256": "f3fb2af3d8afb51584ae950ce4797e1f2172ac5a8367810c996efd824076b562"
+  },
+  "ui_recovery": {
+    "check": "determinism-build",
+    "expected_sha256": "cf3ce81b4265e93ff7811fc5d8d3109d868253cc50484c7db6282a0108b9f0b6",
+    "on_disk_sha256": "abe9336b317e97569414d53ea2c69a02d5866482def18fab60698408ab689dd9"
+  },
+  "legacy_placeholder_gate": {
+    "cmd": "python tools/qa/placeholder_scan.py --gate --strict-stale --baseline analysis/placeholder_scan.json",
+    "rc": 1,
+    "stale_entries": 64,
+    "note": "distinct from tools/ci/check_wave5_no_placeholders.py --strict PASS 0 findings"
+  },
+  "parity_harness_tests": {
+    "rc": 1,
+    "failed": [
+      "test_fam_binding_when_recovered_runtime_is_merged",
+      "test_replays_execute_byte_identically_to_goldens",
+      "test_separate_manifest_gate_passes_with_documented_coverage_gaps",
+      "test_write_corpus_regenerates_committed_files_byte_for_byte"
+    ]
+  }
+}

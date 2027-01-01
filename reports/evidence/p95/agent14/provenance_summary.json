@@ -1,0 +1,358 @@
+{
+  "schema": "dgps4.p95.agent14.provenance/1",
+  "generated_utc": "2027-01-01T01:46:18Z",
+  "revisions": {
+    "tag_ps4_fake_pkg_v2_1": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+    "p93_branch_tip": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+    "merge_base_p93_owner": "a8fc9f2a99a2a44a6eb0f12235395ec40e551abf",
+    "elf_build_source_5ad3c14a": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+    "p95_owner_tip": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+    "merged_candidate_d66a16de": "d66a16de51a3471326aa2c92fa1f4651a942049a",
+    "origin_main": "71fa26fe62f4ff2fd6e7493c4dd74038e96b9e97"
+  },
+  "ancestry": {
+    "tag_ancestor_of_5ad3c14a": false,
+    "tag_ancestor_of_owner_4bf6eace": false,
+    "5ad3c14a_ancestor_of_owner_4bf6eace": true,
+    "5ad3c14a_ancestor_of_merged_d66a16de": true,
+    "tag_ancestor_of_p93_tip_d8d0a25f": true,
+    "p93_tip_ancestor_of_owner_4bf6eace": false
+  },
+  "final_delivery_source_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+  "tag_to_build_tree_diff": {
+    "A": 1255,
+    "D": 22,
+    "M": 235
+  },
+  "missing_in_tag_tree_source": [
+    "src/ps4_app/runtime_engine.cpp",
+    "src/ps4_app/runtime_engine.h",
+    "src/ps4_app/runtime_entry_flow.cpp",
+    "src/ps4_app/runtime_entry_flow.h",
+    "src/ps4_app/runtime_state_telemetry.cpp",
+    "src/ps4_app/runtime_state_telemetry.h",
+    "src/ps4_app/device_markers.cpp",
+    "src/ps4_app/device_markers.h",
+    "src/ps4_app/replay_runtime_input.cpp",
+    "src/ps4_app/replay_runtime_input.hpp",
+    "src/event_runtime/src/trace_harness.cpp",
+    "src/boot_harness/boot_harness.cpp",
+    "reports/tasks/p28.md",
+    "reports/tasks/p29.md",
+    "reports/tasks/p87.md"
+  ],
+  "payload_staging_comparison": {
+    "source": "work/p93/canonical_meta/package-report.json staging.files (423 entries) vs git tree blobs",
+    "note": "game assets (movies/packs/textures/audio/fonts atlas r8 etc.) are not in git; 247/243 missing counts are those non-git payload files",
+    "base_a8fc9f2a": {
+      "match": 175,
+      "mismatch": 1,
+      "missing": 247
+    },
+    "tag_35e15dee": {
+      "match": 175,
+      "mismatch": 1,
+      "missing": 247
+    },
+    "build_5ad3c14a": {
+      "match": 179,
+      "mismatch": 1,
+      "missing": 243
+    },
+    "owner_4bf6eace": {
+      "match": 154,
+      "mismatch": 26,
+      "missing": 243
+    },
+    "merged_d66a16de": {
+      "match": 154,
+      "mismatch": 26,
+      "missing": 243
+    },
+    "mismatch_5ad": "analysis/video/prepared_movies_manifest.json (PKG override 370f53cf05af... vs tree default 1df0c1441440...)",
+    "mismatch_owner": "25 data/gameplay/*.json pin-refresh files (393df311) incl data/gameplay/index.json (PKG 7599992a... vs owner ce1c8587...) + manifest 1df0c144",
+    "payload_paths_present_in_pkg_5ad_but_absent_in_tag": [
+      "analysis/ui/inputs/p44/ui_nav_rules.json",
+      "analysis/ui/runtime/p18_flow_bindings.json",
+      "analysis/ui/runtime/ui_texture_index.json",
+      "data/config/boot_harness_scenarios.json"
+    ],
+    "canonical_data_gameplay_index_sha256": "7599992a0de8129b9009191c5d107bb824410f89f42651c2ba57e0ac7ed55686",
+    "canonical_data_gameplay_index_source_pins": {
+      "censusSha256": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+      "extractedIndexSha256": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad"
+    },
+    "content_pins_only_diff": "git diff 5ad3c14a d66a16de -- data/gameplay: 27 files, 28 insertions/28 deletions, source pin strings only (content unchanged)"
+  },
+  "canonical_artifact": {
+    "pkg_path_local": "C:/dgps4-a14/work/p93/canonical_c1d9a22a/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "pkg_bytes": 2784952320,
+    "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "elf_bytes": 8561560,
+    "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "eboot_bytes": 6904240,
+    "oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+    "oelf_bytes": 8797320,
+    "elf_host_path_token_count": 0,
+    "elf_app0_shader_literal_count": 1,
+    "elf_app0_shader_context": "BC7\\0/app0/assets/shaders\\0ps4 gnm device resize",
+    "package_report_sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+    "boot_pins": {
+      "analysis/gameplay/blueprint_probe.json": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+      "analysis/gameplay/extracted/event_scripts/title.json": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+      "analysis/video/video_inventory.json": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+    },
+    "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "prepared_movies_manifest_bytes": 292017
+  },
+  "boot_slice": {
+    "canonical_summary_sha256": "f76a703dc051b4da7e16ed74e0c0fd0c3febdb679970c159d2a2314f497d4f6d",
+    "canonical_ok": true,
+    "canonical_reached_title": true,
+    "canonical_ticks": 2482,
+    "canonical_trace_hash": "f476557f2ade1144",
+    "canonical_assets_loaded": "12/12",
+    "interim_summary_sha256": "4d06ec90efa8e2a15631f53ea61c51c6f657f7622815920176932d9a7ae68fff",
+    "interim_ok": false,
+    "interim_ticks": 1,
+    "interim_error": "AssetMissing: missing asset: Boot.umap",
+    "interim_trace_hash": "8aa089cfd8f274bd"
+  },
+  "verification_commands": {
+    "p30_reference": {
+      "cmd": "python tools/ps4/release_gate/verify_p30_release.py --reference-dir analysis/bundle_v2 --json-out C:/dgps4-a14/work/a14_p95/p30_reference.json",
+      "rc": 0,
+      "result": "PASS mode=reference checks=37/37 failed=0 errors=0 warnings=0"
+    },
+    "p30_artifact": {
+      "cmd": "python tools/ps4/release_gate/verify_p30_release.py --release-dir C:/dgps4-a14/work/a14_p95/release_stage_single --reference-dir analysis/bundle_v2 --full-pkg C:/dgps4-a14/work/a14_p95/release_stage_single/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg --expected-sha256 c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 --expected-bytes 2784952320 --expected-label bundle-uniform720-v2 --expected-bundle-packs 10 --expected-bundle-entries 2681 --expected-bundle-loose 85 --expected-bundle-pack-bytes 2444803422 --expected-bundle-loose-bytes 118386369 --expected-bundle-total-bytes 2563189791 --json-out C:/dgps4-a14/work/a14_p95/p30_artifact_verify.json",
+      "rc": 0,
+      "result": "PASS mode=release checks=160/160 failed=0 errors=0 warnings=0",
+      "stage_files": {
+        "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+        "package-report.json": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+        "build-info.txt": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+        "reproduce.sh": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c",
+        "release-manifest.json": "732400311ee014b32faa07e1c0f5b8e9f8665f1b0a27bd663e92b7624fd87cdf",
+        "SHA256SUMS.txt": "ff70bcb4a9e05008a731c495dda0beeb688d80c46061f2c70627a821096d96b3"
+      }
+    },
+    "placeholders_strict": {
+      "cmd": "python tools/ci/check_wave5_no_placeholders.py --root . --strict --json-out C:/dgps4-a14/work/a14_p95/placeholders.json",
+      "rc": 0,
+      "result": "status=PASS blockers=0 warnings=0 findings=0 rules_triggered=0/10 files_scanned=292 strict=True"
+    },
+    "release_gate_refreshed": {
+      "cmd": "python tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py --repo-root . --out-dir analysis/release_gate/p95_agent14 --tree-label \"agent14 merged 4bf6eace+p93 d8d0a25f\" --build-dir C:/dgps4-a14/work/a14_p95/build --run-gate --verdict-out C:/dgps4-a14/work/a14_p95/verdict_refreshed_d66a16de.json  (run in C:/dgps4-a14/work/p95_cand at d66a16de; refresh rc=0, release_gate rc=2, bundle moved out to work/a14_p95/bundle_d66a16de)",
+      "rc": 2,
+      "result": "BLOCKED exit=2 release_ready=False host_checks_passed=False blockers=18 components=14 (6 PASS / 3 FAIL / 5 BLOCKED) console pass=0 pending=12 fail=0"
+    },
+    "p30_release_metadata_shape": {
+      "committed_p93_release_metadata_passes": {
+        "SHA256SUMS.txt": "ff70bcb4a9e05008a731c495dda0beeb688d80c46061f2c70627a821096d96b3 (646 B)",
+        "release-manifest.json": "732400311ee014b32faa07e1c0f5b8e9f8665f1b0a27bd663e92b7624fd87cdf (789 B)",
+        "build-info.txt": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc (2776 B)",
+        "package-report.json": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51 (272190 B)",
+        "reproduce.sh": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c1ec30c (96268 B)"
+      },
+      "raw_canonical_meta_fails": {
+        "SHA256SUMS.txt": "769eb36c... (1482 B, '*'-prefixed split paths)",
+        "failed": "157/159 checks (sums.coverage, sums.comment.full_package_present)"
+      },
+      "finding": "artifact-mode verification requires the committed normalized single-file SHA256SUMS.txt shape from reports/evidence/p93/release_metadata; the raw canonical_meta SHA256SUMS.txt must not be published as the v2.1 release checksum file."
+    }
+  },
+  "refreshed_gate": {
+    "merged_candidate_commit": "d66a16de51a3471326aa2c92fa1f4651a942049a",
+    "merge_inputs": [
+      "origin/agent-2/p95 4bf6eace (includes ef073ce9 test pins, 393df311 gameplay pins, 4bf6eace docs)",
+      "origin/agent-51/p93 d8d0a25f (tag 35e15dee + p93 report commit)"
+    ],
+    "merge_conflicts": [
+      ".gitattributes resolved as union of p95 two lines + p93 line reports/evidence/p93/release_metadata/** -text"
+    ],
+    "release_gate": {
+      "schema": "dgps4.p85.release-gate-verdict.v1",
+      "generated_utc": "2027-01-01T01:38:35Z",
+      "status": "BLOCKED",
+      "exit_code": 2,
+      "release_ready": false,
+      "host_checks_passed": false,
+      "blockers": 18,
+      "console_gates": {
+        "pass": 0,
+        "pending": 12,
+        "fail": 0
+      },
+      "evidence_integrity": "PASS 44 files anchored",
+      "tree_dirty_at_run": "true (untracked refresh evidence dir analysis/release_gate/p95_agent14)"
+    },
+    "components": {
+      "evidence_integrity": "PASS",
+      "host_build_tests": "FAIL",
+      "release_artifacts": "BLOCKED",
+      "parity_original": "BLOCKED",
+      "no_placeholder": "PASS",
+      "device_evaluator_machinery": "PASS",
+      "signoff_truth": "PASS",
+      "release_pipeline": "PASS",
+      "p28_runtime": "BLOCKED",
+      "p29_device_markers": "FAIL",
+      "p30_release": "BLOCKED",
+      "p31_hardware_attempt": "PASS",
+      "p34_performance": "FAIL",
+      "docs_claims": "BLOCKED"
+    },
+    "host_build_tests": {
+      "build_rc": 0,
+      "build_steps": 658,
+      "ctest_total": 198,
+      "ctest_passed": 198,
+      "ctest_failed": 0,
+      "p34_python": "46/47",
+      "agent51_live_release_tests": "17/17",
+      "agent56_bundle_tests": "11/11",
+      "p34_compare_sha256": "c36220d8b9ad1cc83a50f2985a7ea60ef480033aeb5aec5ae0f69e7e0a8d359e",
+      "validate_repo_quick": {
+        "total": 45,
+        "passed": 28,
+        "failed": 8,
+        "skipped": 9
+      }
+    },
+    "refresh_tool": {
+      "path": "tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py",
+      "sha256": "8be7ca933f2b329bdf8f1fef937310083bacce0e90f11635229d4a89bea5779d",
+      "hardcoded_gaps": [
+        "step_p30_reference lines 479-506 runs reference mode only",
+        "step_release_artifacts lines 990-1025 unconditionally appends not-reverified blocker and sets BLOCKED (line 1004)",
+        "build_components release_artifacts lines 1136-1148 final_runtime_artifact_verified=False",
+        "p30_release lines 1353-1366 copies relay blockers and hardcodes BLOCKED"
+      ]
+    },
+    "toolchain": {
+      "cxx": "C:/mingw64/bin/c++.exe (MinGW-Builds x86_64-posix-seh-rev2) 14.2.0",
+      "cmake": "3.31.6",
+      "ninja": "1.13.2",
+      "python": "3.12.10 (C:/hostedtoolcache/windows/Python/3.12.10/x64/python.exe)"
+    },
+    "hygiene_audit": {
+      "passed": false,
+      "tree_violations": 49,
+      "history_violations": 34,
+      "tree_violations_by_kind": {
+        "forbidden-artifact": 32,
+        "generated-artifact": 4,
+        "ios-reference": 12,
+        "line-ending": 1
+      },
+      "clean_tree_rerun": {
+        "commands": [
+          "python tools/ci/test_audit_repo.py",
+          "python tools/ci/audit_repo.py --json"
+        ],
+        "hygiene_tests": "Ran 22 tests in 96.605s, FAILED (failures=1): test_cli_working_tree_clean (assertEqual(code, 0) got 1)",
+        "audit": "passed=false files=2831 bytes=237137910 text_scanned=2752 violations=83 tree_violations=49 history_violations=34",
+        "history_violations_by_kind": {
+          "history-forbidden-artifact": 32,
+          "history-allowlist": 2
+        },
+        "pre_existing_on_owner_4bf6eace": {
+          "tree_violations_pre_existing": 48,
+          "new_vs_owner": [
+            "line-ending reports/evidence/p93/agent59/a59_a30_copy_verify_fast.json (added by p93 d8d0a25f)"
+          ]
+        },
+        "attribution": "NOT a refresh-tool staging artifact: clean tree reproduces repo-hygiene-tests/audit failures. 48/49 tree violations pre-exist on owner 4bf6eace; remaining 1 is p93 line-ending file."
+      }
+    },
+    "non_blocking_observations": {
+      "signoff_truth_agent58": {
+        "checks": "2/4 passed",
+        "failed_checks": [
+          "signoff_required_truth_statements_present",
+          "signoff_zero_real_console_evidence_inventory"
+        ],
+        "verdict_fields": {
+          "truthful_pending": false,
+          "release_signoff_allowed": false,
+          "real_console_evidence_found": true
+        }
+      },
+      "p29_failure": "verify_p29 docs_stale_contract 3 p29-owned stale text hits (release_signoff.md:57,78; runtime_constraints.md:10) + 1 shared pending (device_run.py:58)"
+    }
+  },
+  "committed_evidence_files": {
+    "verdict": {
+      "path": "reports/evidence/p95/agent14/p95_refresh_verdict_d66a16de.json",
+      "bytes": 49531,
+      "sha256": "d77d11ca3e2d658a449b674f7d352da623b8216c5a7b08be879c5ad1e0cc60c1"
+    },
+    "components": {
+      "path": "reports/evidence/p95/agent14/components_refresh_d66a16de.json",
+      "bytes": 50623,
+      "sha256": "40c5b8440d029ac5e725ad33d470e2ac58c5f6ba2335ef7ac6aaf761c2c34b4c"
+    },
+    "evidence_manifest": {
+      "path": "reports/evidence/p95/agent14/evidence_manifest_refresh_d66a16de.json",
+      "bytes": 7214,
+      "sha256": "089ff5afc371505eea1d52ca0d8787a18d742f51889bb6e22238a918ac910507"
+    },
+    "p30_artifact": {
+      "path": "reports/evidence/p95/agent14/p30_artifact_verify.json",
+      "bytes": 37867,
+      "sha256": "3900d580b5e6edd9868b4b44f88014a3f0b1b89beeedc796791d591ae92f79cc"
+    },
+    "p30_reference": {
+      "path": "reports/evidence/p95/agent14/p30_reference.json",
+      "bytes": 8136,
+      "sha256": "03cc94e06d4a1e0e845469a51f341d3cdbe5cc50f36e967a65b2c92c540f0b9c"
+    },
+    "placeholders": {
+      "path": "reports/evidence/p95/agent14/placeholders_strict.json",
+      "bytes": 3497,
+      "sha256": "a0d6cbb85f6409db9b3d408eb8ffcb41b2fc9f5385331f1ebc86d7914dcbbf52"
+    },
+    "host_build": {
+      "path": "reports/evidence/p95/agent14/host_build_ctest.json",
+      "bytes": 6173,
+      "sha256": "a84f21c41de24d594ca358116b1427ef984bf8c40cbe1205c4e1029e56af0b5e"
+    },
+    "validate_repo": {
+      "path": "reports/evidence/p95/agent14/validate_repo_quick.json",
+      "bytes": 12231,
+      "sha256": "44bc0d116a49cdc0be56789104cd607ecf52ee5df13bc3067e548c323658a9c9"
+    },
+    "hygiene_audit": {
+      "path": "reports/evidence/p95/agent14/hygiene_audit_d66a16de.json",
+      "bytes": 45205,
+      "sha256": "adcd6d73817facafad0d494dde27de21bf066c29701ef89724f9e010c838d764"
+    },
+    "boot_final3": {
+      "path": "reports/evidence/p95/agent14/boot_final3_summary.json",
+      "bytes": 17714,
+      "sha256": "f76a703dc051b4da7e16ed74e0c0fd0c3febdb679970c159d2a2314f497d4f6d"
+    },
+    "boot_interim318": {
+      "path": "reports/evidence/p95/agent14/boot_interim318_summary.json",
+      "bytes": 7272,
+      "sha256": "4d06ec90efa8e2a15631f53ea61c51c6f657f7622815920176932d9a7ae68fff"
+    },
+    "gate_failures": {
+      "path": "reports/evidence/p95/agent14/gate_failures_summary.json",
+      "bytes": 10052,
+      "sha256": "3f30cd029f416dd45295be8950bcae7b30140167afd0561a760d1c9d936fea05"
+    },
+    "crash": {
+      "path": "reports/evidence/p95/agent14/crash_fix_closure.json",
+      "bytes": 3175,
+      "sha256": "a04ecff2bdec9285c8ecc297e9d314801a114225317e651a9522c68e24d26b30"
+    },
+    "blockers": {
+      "path": "reports/evidence/p95/agent14/blocker_closure_table.json",
+      "bytes": 7114,
+      "sha256": "e61782a445ded0261371b2803632fbe4f960db6703baf7a7789d66559efeaf6f"
+    }
+  }
+}

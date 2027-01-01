@@ -1,0 +1,143 @@
+{
+  "schema": "dgps4.p95.agent14.blocker-closure/1",
+  "generated_utc": "2027-01-01T01:43:47Z",
+  "tree": "d66a16de51a3471326aa2c92fa1f4651a942049a",
+  "prior_baseline": "analysis/release_gate/p95_agent4/baseline/summary.md (p85 15 blockers)",
+  "refreshed_verdict": "reports/evidence/p95/agent14/p95_refresh_verdict_d66a16de.json",
+  "verdict": "BLOCKED",
+  "release_ready": false,
+  "rows": [
+    {
+      "id": "B01",
+      "component": "release_artifacts",
+      "prior": "published PKG v2 embeds p21 GNM-ON ELF 796913c1 (4,212,768 B), no p29 markers/p28 runtime; v2.1 repack required",
+      "refreshed_evidence": "Canonical v2.1 single-file PKG c1d9a22a embeds ELF a1b86d9f/eboot 38ff5b9e (not p21 796913c1); p30 artifact-mode PASS 160/160; refreshed release_artifacts remains BLOCKED because refresh tool does not re-verify published artifact and 0/12 console gates PENDING",
+      "status": "SUPERSEDED_BY_V2.1_ARTIFACT_GATE_STILL_BLOCKED"
+    },
+    {
+      "id": "B02",
+      "component": "release_artifacts",
+      "prior": "0/12 console hardware sign-off gates PASS (all PENDING)",
+      "refreshed_evidence": "Refreshed console_gates pass=0 pending=12 fail=0",
+      "status": "REMAINING"
+    },
+    {
+      "id": "B03",
+      "component": "parity_original",
+      "prior": "0 original golden traces / 0 real original-vs-port screenshot pairs; only synthetic fixtures pass",
+      "refreshed_evidence": "Refreshed: entries=9 original=3 synthetic=6; p89_port_vs_original verdict ORIGINAL_PARITY_GAP: exact-profile diffs 0/6, runtime-profile 0/6, semantic 0/6, host_smoke_ok=false, port screenshots 0 vs original 66",
+      "status": "REMAINING"
+    },
+    {
+      "id": "B04",
+      "component": "parity_original",
+      "prior": "p14 parity tool not merged into candidate tree; original game cache not present",
+      "refreshed_evidence": "Refreshed: tool_present=True, manifest_present=True, 3 original goldens + 6 synthetic; parity component still BLOCKED via B03",
+      "status": "RESOLVED_AS_STATED_PARITY_STILL_BLOCKED"
+    },
+    {
+      "id": "B05",
+      "component": "no_placeholder",
+      "prior": "44 blocker + 41 warning findings (85 total, 10/10 rules)",
+      "refreshed_evidence": "Refreshed check_wave5_no_placeholders.py --strict: rc=0 status=PASS findings=0 blockers=0 warnings=0 rules_triggered=0 files_scanned=292",
+      "status": "CLOSED"
+    },
+    {
+      "id": "B06",
+      "component": "p28_runtime",
+      "prior": "origin/agent-13/p28 WIP with no reports/tasks/p28.md",
+      "refreshed_evidence": "reports/tasks/p28.md present tracked; markdown report gate PASS (192 task reports)",
+      "status": "CLOSED"
+    },
+    {
+      "id": "B07",
+      "component": "p28_runtime",
+      "prior": "ps4_entry.cpp does not wire RuntimeEngine/real-flow; entry audit 2/10 source",
+      "refreshed_evidence": "Refreshed 5/6 p28 checks ok: entry references RuntimeEngine, binds AppTelemetry/attachTelemetry/finishStateTelemetry, host runtime tests present; remaining blocker entry_has_console_command_support (ps4_entry.cpp missing console-commands-check/simulate-fatal tokens) and agent16 entry audit=absent",
+      "status": "PARTIAL_REMAINING"
+    },
+    {
+      "id": "B08",
+      "component": "p28_runtime",
+      "prior": "p28 modules (RuntimeStateTelemetry, bcs_runtime, scene3d, bcs_save) absent from candidate",
+      "refreshed_evidence": "Present on merged tree: src/ps4_app/runtime_engine.{h,cpp}, runtime_state_telemetry.cpp, device_markers.cpp, src/runtime/bcs_runtime.{h,cpp}, src/render/scene3d/scene3d.h, src/save/include/dg/save/bcs_save.hpp, src/boot_harness/boot_harness.cpp",
+      "status": "CLOSED"
+    },
+    {
+      "id": "B09",
+      "component": "p28_runtime",
+      "prior": "no runtime_engine.*, docs/ps4/runtime_entry_v2.md, real-flow host test",
+      "refreshed_evidence": "runtime_engine_sources ok, host_runtime_tests ok (tests/ps4_app/test_runtime_engine.cpp 10,975 B; test_runtime_real_flow.cpp 24,064 B), runtime_entry_doc ok (14,105 B missing_states=[])",
+      "status": "CLOSED"
+    },
+    {
+      "id": "B10",
+      "component": "p30_release",
+      "prior": "v2.1 repack with final p29+p28 runtime required (published PKG embeds p21 ELF 796913c1)",
+      "refreshed_evidence": "Canonical v2.1 c1d9a22a exists with ELF a1b86d9f + 321 extras + uniform720 manifest; p30 artifact-mode PASS 160/160; refreshed p30_release still BLOCKED (refresh tool hardcode + console)",
+      "status": "SUPERSEDED_BY_V2.1_ARTIFACT_GATE_STILL_BLOCKED"
+    },
+    {
+      "id": "B11",
+      "component": "p30_release",
+      "prior": "agent-4/p30 @75e5882 unmerged into main 4d32e97",
+      "refreshed_evidence": "p30 single-file verifier (verify_p30_release.py updated by p93, tests/ps4/test_p30_release_verifier.py) present and PASSing on candidate tree (ref 37/37, artifact 160/160); still not merged into origin/main (branch-local)",
+      "status": "RESOLVED_ON_CANDIDATE_REMAINING_VS_MAIN"
+    },
+    {
+      "id": "B12",
+      "component": "docs_claims",
+      "prior": "0/12 console gates PASS; 12 PENDING",
+      "refreshed_evidence": "Refreshed release_truth_gate rc=3 status=pending 0 pass/12 pending/0 fail truth_errors=0; p31 VERIFIED_TRUTHFUL; console_gates PENDING",
+      "status": "REMAINING"
+    },
+    {
+      "id": "B13",
+      "component": "docs_claims",
+      "prior": "canonical docs/register branch-local; origin/main retains stale wave-4 claims",
+      "refreshed_evidence": "Candidate tree has 54 p*.md reports + runtime_entry_v2.md; docs_claims BLOCKED with 6 blockers (0/12 console; WAVE5_NOT_ON_TREE because RELEASE_NOTES.md absent; OPEN_GAPS 66 items/11 partial; HARDWARE_PENDING; parity; doc_audit wave5_deliverables_merged_on_tree=false); origin/main still lacks wave-5 merge",
+      "status": "REMAINING"
+    },
+    {
+      "id": "B14",
+      "component": "docs_claims",
+      "prior": "66-item dispositions: 37 partial/7 open/9 branch-only/6 hardware pending",
+      "refreshed_evidence": "Refreshed reconcile_agent11: 66 items -> 37 partially_addressed_on_branch, 7 still_open, 9 resolved_on_branch, 6 hardware_pending, 7 verified_documented_limitation; top blockers 8 (6 partial,1 open,1 hardware)",
+      "status": "REMAINING"
+    },
+    {
+      "id": "B15",
+      "component": "docs_claims",
+      "prior": "wave-5 parity vs original and no-placeholder criteria unmet",
+      "refreshed_evidence": "no-placeholder criterion now PASS (0 findings/292); parity criterion still unmet (0/6 diffs, 0 screenshots vs 66)",
+      "status": "PARTIAL_REMAINING"
+    }
+  ],
+  "tally": {
+    "closed_outright": [
+      "B05",
+      "B06",
+      "B08",
+      "B09"
+    ],
+    "resolved_as_stated_parity_still_blocked": [
+      "B04"
+    ],
+    "superseded_by_v2_1_artifact_gate_still_blocked": [
+      "B01",
+      "B10"
+    ],
+    "partial_remaining": [
+      "B07",
+      "B11",
+      "B15"
+    ],
+    "remaining": [
+      "B02",
+      "B03",
+      "B12",
+      "B13",
+      "B14"
+    ]
+  }
+}

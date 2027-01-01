@@ -1,0 +1,64 @@
+{
+  "schema": "dgps4.p95.agent14.crash-fix-closure/1",
+  "generated_utc": "2027-01-01T01:43:47Z",
+  "interim_test_only_package": {
+    "filename": "TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg",
+    "bytes": 2783248384,
+    "sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191",
+    "defects": [
+      "missing boot payload files blueprint_probe.json/title.json/video_inventory.json",
+      "stale action-policy prepared_movies_manifest 1df0c144 instead of uniform720 370f53cf",
+      "ELF/eboot system path C:/Program Files/Git/app0/assets/shaders (MSYS mangled; withdrawn a50 upload ELF be81fbd2)"
+    ],
+    "evidence_runs": {
+      "boot_interim318_summary_sha256": "4d06ec90efa8e2a15631f53ea61c51c6f657f7622815920176932d9a7ae68fff",
+      "ok": false,
+      "reached_title": false,
+      "ticks": 1,
+      "final_phase": "error",
+      "error": "AssetMissing: missing asset: Boot.umap",
+      "trace_hash": "8aa089cfd8f274bd"
+    }
+  },
+  "canonical_final_v2_1": {
+    "pkg_local": "work/p93/canonical_c1d9a22a/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "pkg_bytes": 2784952320,
+    "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "elf_bytes": 8561560,
+    "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "eboot_bytes": 6904240,
+    "oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+    "oelf_bytes": 8797320,
+    "elf_host_path_token_count": 0,
+    "elf_app0_shader_literal_count": 1,
+    "elf_app0_shader_context": "BC7\\0/app0/assets/shaders\\0ps4 gnm device resize",
+    "boot_pins": {
+      "analysis/gameplay/blueprint_probe.json": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+      "analysis/gameplay/extracted/event_scripts/title.json": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+      "analysis/video/video_inventory.json": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+    },
+    "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "prepared_movies_manifest_bytes": 292017,
+    "package_report_sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+    "evidence_runs": {
+      "boot_final3_summary_sha256": "f76a703dc051b4da7e16ed74e0c0fd0c3febdb679970c159d2a2314f497d4f6d",
+      "ok": true,
+      "reached_title": true,
+      "ticks": 2482,
+      "final_phase": "title",
+      "trace_hash": "f476557f2ade1144",
+      "assets_loaded": "12/12",
+      "golden_entry_count": 319
+    }
+  },
+  "closure": {
+    "host_boot_crash_root_cause_fixed_in_canonical_pkg": true,
+    "physical_ps4_console_retest": "PENDING (no console hardware)",
+    "open_gaps": [
+      "embedded ELF a1b86d9f built with DG_VIDEO_ENABLE_OPENH264=OFF (0/85 movies decode; a29 ON successor ELF 8a3b199b/a19 881542f9 not adopted)",
+      "PS4 audio playback unwired",
+      "canonical PKG build tree 5ad3c14a != released tag tree 35e15dee"
+    ]
+  }
+}
