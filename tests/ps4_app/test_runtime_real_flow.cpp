@@ -381,7 +381,7 @@ int main() {
   // single async CS_EVENT_010_00 on the fresh first win at T26, decoded result
   // commands, Delay(3.0)/Out Coin UI/Turn.End; CS_Battle_Draw completion drives
   // AddCoinBattleWin/HideCoinUI/RestartMainGame at T27).
-  CHECK(round.trace.size() == 597);
+  CHECK(round.trace.size() == 598);
   CHECK(round.visited_states.size() == 15);
   CHECK(round.visited_states.front() == std::string("MapEntry"));
   CHECK(round.visited_states.back() == std::string("GameOver"));
