@@ -1,0 +1,20 @@
+[ RUN  ] a31_probe_both_bust_overkill_player_busted
+A31_PROBE0 excess=0 p_bust=1 f_bust=1 top=BustBoth coin=5
+A31_PROBE1 top=PlayDrinkToBoard coin=537 excess=0 p_bust=1 f_bust=1
+A31_TRACE overkill|Cheer|player=15/14 fam=118/6 excess=112 margin=10 overkill=false alcohol_score=133
+A31_TRACE busted_select|Cheer|isBustedPlayer=true isBustedBartender=true
+A31_TRACE transition|Cheer|to=BustBoth T22 (K2Node_Select Busted)
+A31_TRACE script_command|BustBoth|AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin
+A31_TRACE victory_coin|BustBoth|base=266 coins=532 resolved=true unresolved=
+A31_TRACE script_command|BustBoth|HideCoinUI
+A31_TRACE script_command|BustBoth|RestartMainGame
+A31_TRACE transition|BustBoth|to=Start T27 CS_Battle_Draw -> RestartMainGame -> StartGamePhase -> GA_MainGameState_Start
+A31_TRACE transition|Start|to=PlayDrinkToBoard T01
+A31_EVT show_widget|WB_MainGame_DrinkResult
+A31_EVT camera_mode|Near
+A31_EVT pop_coin_ui|WB_MainGame
+A31_EVT coin_display|old=5 new=537
+A31_EVT out_coin_ui|WB_MainGame
+A31_EVT show_widget|WB_MainGame
+[  OK  ] a31_probe_both_bust_overkill_player_busted
+Summary: 71/71 tests passed, 0 failed checks

@@ -1,0 +1,71 @@
+=== disasm 0x144df5ed0
+0x144df5ed0: push rdi
+0x144df5ed2: sub rsp, 0x30
+0x144df5ed6: cmp byte ptr [rcx + 0x58], 0
+0x144df5eda: mov rdi, rcx
+0x144df5edd: je 0x144df5f95
+0x144df5ee3: cmp byte ptr [rcx + 0x458], 0
+0x144df5eea: jne 0x144df5f95
+0x144df5ef0: mov rax, qword ptr [rcx]
+0x144df5ef3: mov qword ptr [rsp + 0x40], rbx
+0x144df5ef8: mov byte ptr [rcx + 0x459], 1
+0x144df5eff: call qword ptr [rax + 0x2f8]
+0x144df5f05: mov rax, qword ptr [rdi + 0xb0]
+0x144df5f0c: lea rbx, [rsp + 0x20]
+0x144df5f11: mov qword ptr [rsp + 0x20], rax
+0x144df5f16: mov rax, qword ptr [rdi + 0xb8]
+0x144df5f1d: mov qword ptr [rsp + 0x28], rax
+0x144df5f22: mov rcx, qword ptr [rbx]
+0x144df5f25: test rcx, rcx
+0x144df5f28: je 0x144df5f4e
+0x144df5f2a: mov rax, qword ptr [rcx + 0x340]
+0x144df5f31: test rax, rax
+0x144df5f34: je 0x144df5f4e
+0x144df5f36: mov byte ptr [rax + 0x120], 0
+0x144df5f3d: xor r8d, r8d
+0x144df5f40: mov rcx, qword ptr [rcx + 0x340]
+0x144df5f47: xor edx, edx
+0x144df5f49: call 0x144dab010
+0x144df5f4e: add rbx, 8
+0x144df5f52: lea rax, [rsp + 0x30]
+0x144df5f57: cmp rbx, rax
+0x144df5f5a: jne 0x144df5f22
+0x144df5f5c: cmp byte ptr [rdi + 0x58], 0
+0x144df5f60: mov rbx, qword ptr [rsp + 0x40]
+0x144df5f65: je 0x144df5f75
+0x144df5f67: xor al, al
+0x144df5f69: mov byte ptr [rdi + 0x459], al
+0x144df5f6f: add rsp, 0x30
+0x144df5f73: pop rdi
+0x144df5f74: ret
+0x144df5f75: mov rax, qword ptr [rdi]
+0x144df5f78: mov rcx, rdi
+0x144df5f7b: mov byte ptr [rdi + 0x458], 0
+0x144df5f82: call qword ptr [rax + 0x2f0]
+0x144df5f88: mov byte ptr [rdi + 0x459], 0
+0x144df5f8f: add rsp, 0x30
+0x144df5f93: pop rdi
+0x144df5f94: ret
+0x144df5f95: xor al, al
+0x144df5f97: add rsp, 0x30
+0x144df5f9b: pop rdi
+0x144df5f9c: ret
+0x144df5f9d: int3
+0x144df5f9e: int3
+0x144df5f9f: int3
+0x144df5fa0: mov dword ptr [rcx + 0x634], r8d
+0x144df5fa7: jmp 0x144df71f0
+0x144df5fac: int3
+0x144df5fad: int3
+0x144df5fae: int3
+0x144df5faf: int3
+0x144df5fb0: sub rsp, 0x28
+0x144df5fb4: call 0x144df17e0
+0x144df5fb9: test rax, rax
+0x144df5fbc: je 0x144df5fca
+0x144df5fbe: mov rcx, rax
+0x144df5fc1: add rsp, 0x28
+0x144df5fc5: jmp 0x144e11630
+0x144df5fca: add rsp, 0x28
+0x144df5fce: ret
+0x144df5fcf: int3

@@ -1,0 +1,287 @@
+{
+  "af2ddd78_verification": {
+    "audits": {
+      "a16": "26/40 (14 failed)",
+      "a19": "7 checks 0 mismatches hash 84d8b725fc947348",
+      "a28": "44/45 FAIL gameover_callbacks_shared_completion",
+      "a49": "66/69 FAIL",
+      "a52": "42/42 PASS",
+      "a53": "36/36 PASS",
+      "a54": "27/27 witnesses 20/20 invariants digest 791a876ce1183e4f190ce40712861956fcc84664bf997e77518295e96ca8117c",
+      "a56": "26/26 passed rc=0",
+      "a57branch": "17/17 PASS",
+      "a6": "PASS 93/93",
+      "a9": "22 passed 1 skipped 0 failed of 23",
+      "condition": "11/11 offline + 7/7 exe PASS",
+      "f5": "154/154 PASS",
+      "script_spec": "81/81 script + 7/7 exe PASS"
+    },
+    "build": "rc=0 fresh Release Ninja 673 targets",
+    "ctest": "205/205 passed 0 failed",
+    "p07": "OVERALL PASS 476/476 units=30 111/111 constants 88/88+14/14 exe",
+    "p20_a31_acceptance": "PASS",
+    "p20_a47_scoring": "PASS 79/79",
+    "p20_fresh_x2": "770 records 768 body 106429 bytes sha256 a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 final_tick=2795 final_screen=load identical",
+    "par03_boundary": "vectors=171 checks=178 boundary=171/171 defect_probes_fixed=7/7 verdict=BOUNDARY_PASS",
+    "par03_exe": "checks=216 passed=216 failed=0 verdict=PASS",
+    "parity_unittest": "Ran 407 tests in 193.766s OK (skipped=4)",
+    "pin_audit": {
+      "p20": [
+        770,
+        768,
+        106429,
+        "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
+      ],
+      "r15": [
+        598,
+        153,
+        "84d8b725fc947348"
+      ],
+      "ref_stale": [],
+      "seed12345": "e8295db5d337a882",
+      "verdict": "PASS"
+    },
+    "reference_flow": "818 records 146463 bytes sha256 e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219 runs=2 deterministic=true checks=63",
+    "session_tests": "69/69 passed"
+  },
+  "agent": 31,
+  "blocked": [
+    "PS4 hardware 0/12",
+    "B_RUNTIME_CAPTURE",
+    "B_BP_BYTECODE",
+    "B_RETRY_OPTION_BYTES",
+    "B_SHOW_GROWTH_LEFT"
+  ],
+  "date_utc": "2027-01-01T12:25:00Z",
+  "evidence_sha256": {
+    "a16_audit_on_1a51af47.json": {
+      "bytes": 6232,
+      "sha256": "d325d4acff728a908e4dd17d783ae872a883c8feb22914b8fdab1809ab16a5f2"
+    },
+    "a16_audit_on_9480e9de.json": {
+      "bytes": 6234,
+      "sha256": "bddf9ae2fd7f7f58a587b8be08c172e5a04dd6c5b8e0854d40d19187bcdeabad"
+    },
+    "a16_audit_on_af2.json": {
+      "bytes": 6247,
+      "sha256": "6c1ccd47b88920c52dd74d7f0129b023ab4be4610a4b66ab419c06de6f6af5da"
+    },
+    "a16_overkill_busted_audit_snapshot.py": {
+      "bytes": 15099,
+      "sha256": "d94b018d9dde1013e95a7c28d490cb132abfa06d02a124a42cf571f085914b5e"
+    },
+    "a31_append_probe.py": {
+      "bytes": 2020,
+      "sha256": "11a4cc2e607c97980657ca983b2ad5b7a8203740e9b47c81850ab47be41eeeda"
+    },
+    "a31_dis.py": {
+      "bytes": 1918,
+      "sha256": "d91518da83e532c48783eb5d7ebb661ba7ff26e89736c6326888b2b376403f3f"
+    },
+    "a49_audit_on_af2.json": {
+      "bytes": 15040,
+      "sha256": "e907550b67ec0d901186596a5cd33bc827d5849679cc57bed157a91ce02a30b0"
+    },
+    "exe_calcvictory_disasm.txt": {
+      "bytes": 2331,
+      "sha256": "059f736d83bae2a56ace4ca3abfb1d17f9a9788d71afb8c07550a0b27a75b8f0"
+    },
+    "exe_isfamoverkill_disasm.txt": {
+      "bytes": 2172,
+      "sha256": "17be80c7cc68d158e461fc23ad08e271b9c9ca0d5cdf460500e2676385f10d65"
+    },
+    "exe_resetprogress_disasm.txt": {
+      "bytes": 6908,
+      "sha256": "b5618de4be58eefa4c23c6aef54449e30760f8acecad37e66780b1f071334cd8"
+    },
+    "exe_restart_disasm.txt": {
+      "bytes": 2224,
+      "sha256": "629e0abb3d77ddad028e809802be15f27334e6911516ed732f71b2f8342348e9"
+    },
+    "final_a19.json": {
+      "bytes": 9870,
+      "sha256": "a13e456f137cb8dc533481dcdfc626890c8c8b179732b2f3df9618e17d48c7c8"
+    },
+    "final_a28.json": {
+      "bytes": 14351,
+      "sha256": "0ee8f9d3f1bb3dd66e4f1635150de1b57f87fdfa3de8e97218025f96c289cb17"
+    },
+    "final_a47score.json": {
+      "bytes": 10770,
+      "sha256": "c98a0b60109b67953a6fa16ab351e30c93518665f976347afcf94b21de952710"
+    },
+    "final_a52.json": {
+      "bytes": 9957,
+      "sha256": "566ba360db7ac91b246af2c8f16f6ce521a5c3318ad97ef58cbf24439861b16a"
+    },
+    "final_a53.json": {
+      "bytes": 8836,
+      "sha256": "714dce29d4e0d8e2ad1e52be87818725901c5dc06dff6eccdb83a60d0060ee50"
+    },
+    "final_a54.md": {
+      "bytes": 8761,
+      "sha256": "f30b4f1953633b28a9e54b6b316506d76db285c1eecf5f1779f80f3b39390d91"
+    },
+    "final_a56.json": {
+      "bytes": 4171,
+      "sha256": "7dfa58323caf62fc293c0236e51faad8b6eccc96168780c2ddbc0aacb8ea02fb"
+    },
+    "final_a57branch.json": {
+      "bytes": 14549,
+      "sha256": "539755931f9f7aa752be826739401ce558227075ec1935e6c2001118703f3629"
+    },
+    "final_a6.json": {
+      "bytes": 18278,
+      "sha256": "8113bcccd22c2681a4ce1bbf2e997ab7e58c05e09637bf5ad685ec821b0846a4"
+    },
+    "final_a9.json": {
+      "bytes": 6092,
+      "sha256": "7d1adb316f9c359c1bffd10dba865537bf65f230038666804094342d85cb0d0c"
+    },
+    "final_ctest.txt": {
+      "bytes": 32168,
+      "sha256": "a5e2b7b040f0dcc0cc6125982982eff89ea9555ca7c2af008940a3942c4f55e8"
+    },
+    "final_f5.json": {
+      "bytes": 1982,
+      "sha256": "4880b1971cec666ae293c4c5ed890312349948ba75301b7181b0c49e83043231"
+    },
+    "final_pin_audit.json": {
+      "bytes": 10804,
+      "sha256": "3c5f8865039a7936a61bf8a8cefa90cbfe216f558fea395956f6d86ce0fc8fd1"
+    },
+    "final_session.txt": {
+      "bytes": 7902,
+      "sha256": "724a2807b2abd59d93aeb5911c9c88c5637919a1a19823beea216635aa9e804f"
+    },
+    "fix_a19.json": {
+      "bytes": 9870,
+      "sha256": "a13e456f137cb8dc533481dcdfc626890c8c8b179732b2f3df9618e17d48c7c8"
+    },
+    "fix_a47score.json": {
+      "bytes": 10770,
+      "sha256": "c98a0b60109b67953a6fa16ab351e30c93518665f976347afcf94b21de952710"
+    },
+    "fix_ctest.txt": {
+      "bytes": 32168,
+      "sha256": "f33404b4d5ba564765d8ad40f914ef8921e918715b724bb6013abf48ca47f312"
+    },
+    "fix_pin_audit.json": {
+      "bytes": 10804,
+      "sha256": "3c5f8865039a7936a61bf8a8cefa90cbfe216f558fea395956f6d86ce0fc8fd1"
+    },
+    "fix_session.txt": {
+      "bytes": 8050,
+      "sha256": "4fffaeab9b61872fe7d7c2418c9a5ea6610c47312aec4668b292ab002a98397a"
+    },
+    "overkill_probe_after_fix_9480e9de.txt": {
+      "bytes": 1191,
+      "sha256": "5f5e87e52f5cfe43fcab306efb4c3ebe4724769183d9ce8711443753ae36473e"
+    },
+    "overkill_probe_before_fix.txt": {
+      "bytes": 1151,
+      "sha256": "3b3c72422883a3e1bab31f35216d75a64cbf2a37d62104b5d2f69eceba5d1b3e"
+    },
+    "p07_exe.txt": {
+      "bytes": 392,
+      "sha256": "23f13281943ed13fe04daa305a44935842f5803412de2aa7ac1999541d11405b"
+    },
+    "par03_independent.json": {
+      "bytes": 61546,
+      "sha256": "6226fec2457d912b0886e444b29fba136d14165d7a85964b62d840d0a2e24f7e"
+    },
+    "par03_independent.txt": {
+      "bytes": 337,
+      "sha256": "6252c528a6c77c1bb6454dcfc8bd6f9c846e5c53b639dc6f3a711582264599ce"
+    },
+    "parity_unittest.txt": {
+      "bytes": 663,
+      "sha256": "9114ebd6c0b4a8a7c6680691e7a940e099205e1bc84cdd6514880419b94341dd"
+    },
+    "ref_flow_evidence.json": {
+      "bytes": 7960,
+      "sha256": "00012d1fdae07d327da79cf9060c80b3dc6c37619cb7e9d19f3761b8f4906ec5"
+    }
+  },
+  "findings": {
+    "F-A31-1": {
+      "evidence": [
+        "exe_isfamoverkill_disasm.txt",
+        "exe_calcvictory_disasm.txt",
+        "exe_restart_disasm.txt",
+        "overkill_probe_before_fix.txt",
+        "overkill_probe_after_fix_9480e9de.txt",
+        "a16_audit_on_af2.json",
+        "a16_audit_on_9480e9de.json",
+        "a16_audit_on_1a51af47.json",
+        "fix_ctest.txt",
+        "fix_session.txt",
+        "fix_pin_audit.json"
+      ],
+      "fix_candidates": {
+        "a16_1a51af47": "source audit 40/40 fresh; based on 91579662, needs test_scoring.cpp conflict resolution",
+        "a21_9480e9de": "verified end-to-end: build rc=0, ctest 205/205, session 70/70, pins PASS unchanged, a19 PASS, p20 a47 PASS, a16 audit 38/40 (2 name-only), probe fixed"
+      },
+      "probe_after_9480e9de": {
+        "base": 266,
+        "coin_after": 537,
+        "coins": 532,
+        "excess": 0,
+        "overkill": false
+      },
+      "probe_before": {
+        "base": 826,
+        "coin_after": 1657,
+        "coins": 1652,
+        "excess": 112,
+        "overkill": true
+      },
+      "status": "OPEN on af2ddd78",
+      "title": "IsFamOverkill player-busted byte[+0x120] gate missing"
+    },
+    "F-A31-2": {
+      "result": "44/45 gameover_callbacks_shared_completion",
+      "status": "OPEN tool/evidence",
+      "title": "a28 abort audit stale 5-arg vs 6-arg GameOver"
+    },
+    "F-A31-3": {
+      "evidence": [
+        "exe_resetprogress_disasm.txt",
+        "a49_audit_on_af2.json"
+      ],
+      "result": "66/69 FAIL source gate checks",
+      "status": "OPEN (confirmed a49)",
+      "title": "retry ResetProgressForNewGame unconditional reset vs 0x144e106f0 early-return branches"
+    },
+    "F-A31-4": {
+      "items": [
+        "fix12b 2d999c83 not ancestor; check_duplicate_dg_tests.py absent",
+        "a14 5c0b84ec not ancestor",
+        "docs/parity_playthrough.md:32 769/767 vs actual 770/768",
+        "reports/tasks/fix12.md pending placeholder + stale ShowGrowthScreen wording"
+      ],
+      "title": "non-behavioral gaps"
+    }
+  },
+  "original_exe": {
+    "bytes": 151393064,
+    "image_base": "0x140000000",
+    "path": "C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Binaries\\\\Win64\\\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "owner_head": {
+    "branch": "origin/agent-20/fix12",
+    "commit": "af2ddd78458ae5eb3d7feb75f4518c10e05eeb44",
+    "tree": "ea4d2abfeed4e7d6c842b36bc09b8ebced4362a8"
+  },
+  "role": "helper",
+  "task": "fix12",
+  "tool": "fix12-agent-31-independent-verification",
+  "toolchain": {
+    "capstone": "5.0.7",
+    "cmake": "3.31.6",
+    "g++": "14.2.0 MinGW-w64",
+    "ninja": "1.13.2",
+    "python": "3.12.10"
+  }
+}

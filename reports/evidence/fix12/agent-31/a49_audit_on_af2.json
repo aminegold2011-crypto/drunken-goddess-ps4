@@ -1,0 +1,486 @@
+{
+  "schema": "dgps4.fix12-agent49-retry-branch-progress-audit/1",
+  "tool": "tools/parity/fix12_agent49_retry_branch_progress_audit.py",
+  "pass": false,
+  "errors": [
+    "source.apply_helper_present: retry state transition applied before choosing the progress rebuild",
+    "source.rebuild_gate_found: handler gates reset_progress_for_new_game on rebuild_progress",
+    "source.header_comment_corrected: MemoryProgressService header documents retry-restore preservation + Challenge=1"
+  ],
+  "checks": [
+    {
+      "id": "exe.size",
+      "pass": true,
+      "detail": "size 151393064 == 151393064",
+      "actual": 151393064
+    },
+    {
+      "id": "exe.sha256",
+      "pass": true,
+      "detail": "pinned original Shipping exe sha256",
+      "actual": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    },
+    {
+      "id": "thunk.entry",
+      "pass": true,
+      "detail": "0x144d273e0 UMG thunk prologue"
+    },
+    {
+      "id": "thunk.call_reset",
+      "pass": true,
+      "detail": "0x144d273fe call rel32 -> ResetProgressForNewGame 0x144e106f0",
+      "target": "0x144e106f0"
+    },
+    {
+      "id": "reset.demo_flag_call",
+      "pass": true,
+      "detail": "call 0x144480680 ShippingDemoFlag",
+      "va": "0x144e10708",
+      "bytes": "e8 73 ff 66 ff"
+    },
+    {
+      "id": "reset.challenge_cmp_3f0",
+      "pass": true,
+      "detail": "cmp byte [rdi+0x3f0],1",
+      "va": "0x144e10711",
+      "bytes": "80 bf f0 03 00 00 01"
+    },
+    {
+      "id": "reset.challenge_tail_jmp",
+      "pass": true,
+      "detail": "jmp 0x144e0e970 Challenge tail",
+      "va": "0x144e10727",
+      "bytes": "e9 44 e2 ff ff"
+    },
+    {
+      "id": "reset.blocked_cmp_418",
+      "pass": true,
+      "detail": "cmp [rdi+0x418],sil -> Blocked",
+      "va": "0x144e1072c",
+      "bytes": "40 38 b7 18 04 00 00"
+    },
+    {
+      "id": "reset.blocked_cmp_419",
+      "pass": true,
+      "detail": "cmp [rdi+0x419],sil -> Blocked",
+      "va": "0x144e10739",
+      "bytes": "40 38 b7 19 04 00 00"
+    },
+    {
+      "id": "reset.blocked_return_false",
+      "pass": true,
+      "detail": "xor al,al (Blocked returns false before any rebuild)",
+      "va": "0x144e1152d",
+      "bytes": "32 c0"
+    },
+    {
+      "id": "reset.pending_token_cmp",
+      "pass": true,
+      "detail": "mov edx,[rdi+0x1b0]; test edx,edx -> PendingToken1b0",
+      "va": "0x144e10746",
+      "bytes": "8b 97 b0 01 00 00 85 d2"
+    },
+    {
+      "id": "reset.pending_token_clear_sub_1b8",
+      "pass": true,
+      "detail": "mov byte [rdi+0x1b8],sil (SUBSYSTEM previous-search marker, not save+0x1b8)",
+      "va": "0x144e1075a",
+      "bytes": "40 88 b7 b8 01 00 00"
+    },
+    {
+      "id": "reset.pending_token_callback",
+      "pass": true,
+      "detail": "call 0x144e0e090(this, old token)",
+      "va": "0x144e1076e",
+      "bytes": "e8 1d d9 ff ff"
+    },
+    {
+      "id": "reset.pending_token_early_ret_true",
+      "pass": true,
+      "detail": "mov al,1 ... ret at 0x144e1077f (early return before 0x144e10ca9)",
+      "va": "0x144e10773",
+      "bytes": "b0 01"
+    },
+    {
+      "id": "reset.search_pending_cmp",
+      "pass": true,
+      "detail": "cmp byte [rdi+0x1b6],sil -> ConsumedContinue",
+      "va": "0x144e10788",
+      "bytes": "40 38 b7 b6 01 00 00"
+    },
+    {
+      "id": "reset.search_reads_sub_1b8",
+      "pass": true,
+      "detail": "movzx ebx, byte [rdi+0x1b8] (subsystem previous-search marker)",
+      "va": "0x144e107e0",
+      "bytes": "0f b6 9f b8 01 00 00"
+    },
+    {
+      "id": "reset.search_set_word_1b6",
+      "pass": true,
+      "detail": "mov word [rdi+0x1b6],0x100 (1b7=1)",
+      "va": "0x144e107f5",
+      "bytes": "66 c7 87 b6 01 00 00 00 01"
+    },
+    {
+      "id": "reset.search_clear_sub_1b8",
+      "pass": true,
+      "detail": "mov byte [rdi+0x1b8],sil (subsystem)",
+      "va": "0x144e1080c",
+      "bytes": "40 88 b7 b8 01 00 00"
+    },
+    {
+      "id": "reset.search_restore_call",
+      "pass": true,
+      "detail": "call 0x144e05f80(this, pending_copy, bl)",
+      "va": "0x144e10813",
+      "bytes": "e8 68 57 ff ff"
+    },
+    {
+      "id": "reset.search_early_ret_true",
+      "pass": true,
+      "detail": "mov al,1 ... ret at 0x144e10843 (early return before 0x144e10ca9)",
+      "va": "0x144e1082f",
+      "bytes": "b0 01"
+    },
+    {
+      "id": "reset.last_battle_cmp",
+      "pass": true,
+      "detail": "cmp byte [rdi+0x1b4],sil -> RestoredLastBattle",
+      "va": "0x144e10852",
+      "bytes": "40 38 b7 b4 01 00 00"
+    },
+    {
+      "id": "reset.last_battle_not_ca9",
+      "pass": true,
+      "detail": "je 0x144e10ca9 only when +0x1b4==0 (fall-through to new-game rebuild)",
+      "va": "0x144e10859",
+      "bytes": "0f 84 4a 04 00 00"
+    },
+    {
+      "id": "reset.last_battle_set_41c",
+      "pass": true,
+      "detail": "mov byte [rdi+0x41c],1",
+      "va": "0x144e10c98",
+      "bytes": "c6 87 1c 04 00 00 01"
+    },
+    {
+      "id": "reset.last_battle_tail_call",
+      "pass": true,
+      "detail": "call 0x144e0d290",
+      "va": "0x144e10c9f",
+      "bytes": "e8 ec c5 ff ff"
+    },
+    {
+      "id": "reset.last_battle_early_ret",
+      "pass": true,
+      "detail": "jmp 0x144e1082f (early return true before 0x144e10ca9)",
+      "va": "0x144e10ca4",
+      "bytes": "e9 86 fb ff ff"
+    },
+    {
+      "id": "reset.newgame_rebuild_start",
+      "pass": true,
+      "detail": "mov [rdi+0x1c8],rsi = start of ClearedToNewGame rebuild",
+      "va": "0x144e10ca9",
+      "bytes": "48 89 b7 c8 01 00 00"
+    },
+    {
+      "id": "reset.newgame_clear_word_1b5",
+      "pass": true,
+      "detail": "mov word [rdi+0x1b5],si",
+      "va": "0x144e10d17",
+      "bytes": "66 89 b7 b5 01 00 00"
+    },
+    {
+      "id": "reset.newgame_delete_old_save",
+      "pass": true,
+      "detail": "call 0x144e11540 DeleteOldSave",
+      "va": "0x144e11135",
+      "bytes": "e8 06 04 00 00"
+    },
+    {
+      "id": "reset.newgame_get_max_level",
+      "pass": true,
+      "detail": "call 0x144e0b670 GetMaxPlayerLevel",
+      "va": "0x144e11157",
+      "bytes": "e8 14 a5 ff ff"
+    },
+    {
+      "id": "reset.newgame_effective_xp",
+      "pass": true,
+      "detail": "call 0x144e0ad70 GetEffectiveTotalXP",
+      "va": "0x144e111b5",
+      "bytes": "e8 b6 9b ff ff"
+    },
+    {
+      "id": "reset.newgame_calc_level",
+      "pass": true,
+      "detail": "call 0x144e07fb0 CalcLevelForXP",
+      "va": "0x144e111c5",
+      "bytes": "e8 e6 6d ff ff"
+    },
+    {
+      "id": "reset.newgame_store_level",
+      "pass": true,
+      "detail": "mov [rdi+0x24c],eax",
+      "va": "0x144e111e9",
+      "bytes": "89 87 4c 02 00 00"
+    },
+    {
+      "id": "reset.newgame_get_row",
+      "pass": true,
+      "detail": "call 0x144e0b130 GetLevelRow",
+      "va": "0x144e111ef",
+      "bytes": "e8 3c 9f ff ff"
+    },
+    {
+      "id": "reset.newgame_apply_row",
+      "pass": true,
+      "detail": "call 0x144e05e50 ApplyLevelRow (LP/MaxLP)",
+      "va": "0x144e111ff",
+      "bytes": "e8 4c 4c ff ff"
+    },
+    {
+      "id": "reset.demo_flag_target",
+      "pass": true,
+      "detail": "call ShippingDemoFlag",
+      "va": "0x144e10708",
+      "target": "0x144480680"
+    },
+    {
+      "id": "reset.challenge_tail_target",
+      "pass": true,
+      "detail": "jmp Challenge tail",
+      "va": "0x144e10727",
+      "target": "0x144e0e970"
+    },
+    {
+      "id": "reset.pending_token_cb_target",
+      "pass": true,
+      "detail": "call token callback",
+      "va": "0x144e1076e",
+      "target": "0x144e0e090"
+    },
+    {
+      "id": "reset.search_restore_target",
+      "pass": true,
+      "detail": "call pending-copy restore",
+      "va": "0x144e10813",
+      "target": "0x144e05f80"
+    },
+    {
+      "id": "reset.je_newgame_target",
+      "pass": true,
+      "detail": "je new-game rebuild start",
+      "va": "0x144e10859",
+      "target": "0x144e10ca9"
+    },
+    {
+      "id": "reset.last_battle_tail_target",
+      "pass": true,
+      "detail": "call last-battle tail",
+      "va": "0x144e10c9f",
+      "target": "0x144e0d290"
+    },
+    {
+      "id": "reset.last_battle_early_ret_target",
+      "pass": true,
+      "detail": "jmp early return",
+      "va": "0x144e10ca4",
+      "target": "0x144e1082f"
+    },
+    {
+      "id": "reset.newgame_delete_save_target",
+      "pass": true,
+      "detail": "call DeleteOldSave",
+      "va": "0x144e11135",
+      "target": "0x144e11540"
+    },
+    {
+      "id": "reset.newgame_max_level_target",
+      "pass": true,
+      "detail": "call GetMaxPlayerLevel",
+      "va": "0x144e11157",
+      "target": "0x144e0b670"
+    },
+    {
+      "id": "reset.newgame_effective_xp_target",
+      "pass": true,
+      "detail": "call GetEffectiveTotalXP",
+      "va": "0x144e111b5",
+      "target": "0x144e0ad70"
+    },
+    {
+      "id": "reset.newgame_calc_level_target",
+      "pass": true,
+      "detail": "call CalcLevelForXP",
+      "va": "0x144e111c5",
+      "target": "0x144e07fb0"
+    },
+    {
+      "id": "reset.newgame_get_row_target",
+      "pass": true,
+      "detail": "call GetLevelRow",
+      "va": "0x144e111ef",
+      "target": "0x144e0b130"
+    },
+    {
+      "id": "reset.newgame_apply_row_target",
+      "pass": true,
+      "detail": "call ApplyLevelRow",
+      "va": "0x144e111ff",
+      "target": "0x144e05e50"
+    },
+    {
+      "id": "reset.only_three_1b8_refs",
+      "pass": true,
+      "detail": "only +0x1b8 memory accesses in 0x144e106f0 are the three subsystem [rdi+0x1b8] reads/writes (modrm addresses)",
+      "actual": [
+        "0x144e1075c",
+        "0x144e107e2",
+        "0x144e1080e"
+      ],
+      "expected": [
+        "0x144e1075c",
+        "0x144e107e2",
+        "0x144e1080e"
+      ]
+    },
+    {
+      "id": "reset.no_save_1b8_access",
+      "pass": true,
+      "detail": "[rdi+0x1b8] base register rdi at all three accesses; save+0x1b8 untouched"
+    },
+    {
+      "id": "challenge.mov_ecx_1",
+      "pass": true,
+      "detail": "mov ecx,1",
+      "va": "0x144e0ea58"
+    },
+    {
+      "id": "challenge.save_ptr",
+      "pass": true,
+      "detail": "mov rax,[rbx+0x3d8] (save)",
+      "va": "0x144e0ea78"
+    },
+    {
+      "id": "challenge.set_save_1b8",
+      "pass": true,
+      "detail": "mov [rax+0x1b8],cl (bHasWonAgainstFam = 1)",
+      "va": "0x144e0ea8a"
+    },
+    {
+      "id": "markfamwon.load_save",
+      "pass": true,
+      "detail": "mov rbx,[rcx+0x3d8]",
+      "va": "0x144e0d53a"
+    },
+    {
+      "id": "markfamwon.test_save_1b8",
+      "pass": true,
+      "detail": "cmp byte [rbx+0x1b8],0",
+      "va": "0x144e0d5d2"
+    },
+    {
+      "id": "markfamwon.set_save_1b8",
+      "pass": true,
+      "detail": "mov byte [rbx+0x1b8],1",
+      "va": "0x144e0d5e8"
+    },
+    {
+      "id": "restore.05f80_no_save_1b8",
+      "pass": true,
+      "detail": "helper 0x144e05f80..0x144e062e0 has no +0x1b8 access"
+    },
+    {
+      "id": "restore.0d290_no_save_1b8",
+      "pass": true,
+      "detail": "helper 0x144e0d290..0x144e0d460 has no +0x1b8 access"
+    },
+    {
+      "id": "deletesave.load_save_ptr",
+      "pass": true,
+      "detail": "mov rcx,[rcx+0x3d8] (save)",
+      "va": "0x144e11557"
+    },
+    {
+      "id": "deletesave.clear_subsystem_state",
+      "pass": true,
+      "detail": "call 0x144e08ae0 (clears subsystem +0x1b8 previous-search marker)",
+      "va": "0x144e115d2"
+    },
+    {
+      "id": "deletesave.drop_save_ptr",
+      "pass": true,
+      "detail": "mov [rbx+0x3d8],rdi (0) drops the old save object",
+      "va": "0x144e115d7"
+    },
+    {
+      "id": "deletesave.clear_state_target",
+      "pass": true,
+      "detail": "0x144e115d2 call 0x144e08ae0"
+    },
+    {
+      "id": "deletesave.no_save_1b8_clear",
+      "pass": true,
+      "detail": "DeleteOldSave body 0x144e11540..0x144e11618 has no +0x1b8 access"
+    },
+    {
+      "id": "rebuild.drop_save_1",
+      "pass": true,
+      "detail": "ClearedToNewGame rebuild zeroes [rdi+0x3d8] before creating the fresh save",
+      "va": "0x144e112aa"
+    },
+    {
+      "id": "rebuild.drop_save_2",
+      "pass": true,
+      "detail": "ClearedToNewGame rebuild zeroes [rdi+0x3d8] before creating the fresh save",
+      "va": "0x144e11304"
+    },
+    {
+      "id": "source.apply_helper_present",
+      "pass": false,
+      "detail": "retry state transition applied before choosing the progress rebuild"
+    },
+    {
+      "id": "source.old_unconditional_call_removed",
+      "pass": true,
+      "detail": "old unconditional baseline reset + project order removed"
+    },
+    {
+      "id": "source.rebuild_gate_found",
+      "pass": false,
+      "detail": "handler gates reset_progress_for_new_game on rebuild_progress"
+    },
+    {
+      "id": "source.trace_order_preserved",
+      "pass": true,
+      "detail": "reset_progress_for_new_game row recorded before retry_reset_state row"
+    },
+    {
+      "id": "source.header_comment_corrected",
+      "pass": false,
+      "detail": "MemoryProgressService header documents retry-restore preservation + Challenge=1"
+    }
+  ],
+  "summary": {
+    "total": 69,
+    "passed": 66,
+    "failed": 3
+  },
+  "findings": {
+    "original_branch_behavior": {
+      "Blocked": "returns false at 0x144e1152d; progress/save untouched",
+      "PendingToken1b0": "returns true at 0x144e10773..0x144e1077f; progress/save untouched",
+      "ConsumedContinue": "returns true at 0x144e1082f..0x144e10843 after 0x144e05f80 restore; no new-game rebuild",
+      "RestoredLastBattle": "jmp 0x144e1082f at 0x144e10ca4; no new-game rebuild",
+      "Challenge": "0x144e0e970 rebuild; 0x144e0ea8a sets save+0x1b8=1 (fam_won true)",
+      "ClearedToNewGame": "0x144e10ca9..0x144e11528 DeleteOldSave 0x144e11540 + LP/level recompute; fresh save fam_won false"
+    },
+    "port_defect_fixed": "unconditional MemoryProgressService::reset_progress_for_new_game() wiped fam_won/run_alcohol/baseline on early-return retry branches and on Challenge",
+    "challenge_rejected_guard": "0x144e0e99f cmp +0x419 / jne 0x144e0eb34 xor al,al; ret -> no save rebuild, fam_won preserved; port gates the Challenge rebuild on returned_true",
+    "fam_won_reset_mechanism": "ClearedToNewGame resets bHasWonAgainstFam only by discarding the old save: DeleteOldSave 0x144e11540 drops [subsystem+0x3d8] (0x144e115d7) after clearing subsystem state 0x144e08ae0; the freshly built save defaults +0x1b8=0. No instruction writes save+0x1b8=0 in place.",
+    "a9_sub_1b8_attribution": "0x144e1075a clears subsystem+0x1b8 (previous-search marker, passed in bl to 0x144e05f80), not save+0x1b8 (bHasWonAgainstFam). The a9 audit's reset_clear_0x1b8_va=0x144e1075a claim is misattributed."
+  }
+}
