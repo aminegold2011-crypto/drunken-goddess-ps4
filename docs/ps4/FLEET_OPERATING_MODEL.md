@@ -120,6 +120,8 @@ or to approve a tool.
    in `#p93`/`#p95`, push exact evidence on your help branch, and pick another
    unfinished row when done instead of idling.
 
+8a. **Fix-as-found (2027-01-01):** parity MISMATCHes found in `par01`-`par14` are fixed immediately, not after every track closes: small local fixes land on the parity/helper branch with tests; larger or cross-cutting fixes are board tasks `fix01`-`fix11` with evidence pointers, required tests and original-vs-port re-verification. Idle agents claim `fixNN` via `next` (priority 5). Re-run the affected parity row after the fix and record FIXED/OPEN/BLOCKED.
+
 8. **Original-vs-port parity queue + idle RDP off (2027-01-01 user directive):**
    the board now carries open `par01`-`par14` tracks (`docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md`) for post-task faithful-recompile verification. After any task/helper delivery, run `fleet-board.py next`; claim an open parity track or join one as helper (owners split the Pxx-A..E rows across helpers). Every parity row must run a real comparison of the original game (`C:\dgps4-cache\original`) against the current port/candidate — exact commands, input hashes, outputs, mismatch lists/fixes and a truthful PASS/BLOCKED/MISMATCH verdict; never rubber-stamp. Finished helpers rotate into another round/track. When no assignable board work remains, the watchdog archives/checkpoints and requests RDP shutdown (`all_tasks_done` / `no_assignable_work`); keepalive cancels all remaining fleet runs so no idle RDPs stay on.
 
