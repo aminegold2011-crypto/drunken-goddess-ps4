@@ -1,0 +1,150 @@
+{
+  "budget_headroom_bytes": 1695534324,
+  "by_category": {
+    "bgm": {
+      "channels": {
+        "2": 31
+      },
+      "duration_ms": 2952804,
+      "entries": 31,
+      "loop_entries": 31,
+      "ondemand_entries": 0,
+      "raw_bytes": 566938200,
+      "sample_rates": {
+        "48000": 31
+      },
+      "stream_entries": 31,
+      "wav_bytes": 566939564
+    },
+    "me": {
+      "channels": {
+        "2": 6
+      },
+      "duration_ms": 26349,
+      "entries": 6,
+      "loop_entries": 0,
+      "ondemand_entries": 6,
+      "raw_bytes": 5059028,
+      "sample_rates": {
+        "48000": 6
+      },
+      "stream_entries": 0,
+      "wav_bytes": 5059292
+    },
+    "se": {
+      "channels": {
+        "2": 144
+      },
+      "duration_ms": 309494,
+      "entries": 144,
+      "loop_entries": 2,
+      "ondemand_entries": 144,
+      "raw_bytes": 59413116,
+      "sample_rates": {
+        "44100": 1,
+        "48000": 143
+      },
+      "stream_entries": 0,
+      "wav_bytes": 59419452
+    },
+    "voice": {
+      "channels": {
+        "1": 699,
+        "2": 10
+      },
+      "duration_ms": 3640486,
+      "entries": 709,
+      "loop_entries": 0,
+      "ondemand_entries": 667,
+      "raw_bytes": 357409892,
+      "sample_rates": {
+        "48000": 709
+      },
+      "stream_entries": 42,
+      "wav_bytes": 357441088
+    }
+  },
+  "by_residency": {
+    "ondemand": {
+      "entries": 817,
+      "raw_bytes": 369301386
+    },
+    "stream": {
+      "entries": 73,
+      "raw_bytes": 619518850
+    }
+  },
+  "cue_manifest_bytes": 125487,
+  "cue_manifest_sha256": "2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3",
+  "duration_ms": 6929133,
+  "entries": 890,
+  "excluded": {
+    "editorui": {
+      "entries": 8,
+      "frames": 380393,
+      "wav_bytes": 1521924
+    }
+  },
+  "excluded_entries": 8,
+  "extracted_manifest_bytes": 1339186,
+  "extracted_manifest_sha256": "3405774243b7f710d3a3422bc79e74a9ed5ad9f09a00537a8181a75a3eb905ab",
+  "format": "pcm_s16le",
+  "fragment_bytes": 509104,
+  "fragment_path": "C:\\dgps4-a53\\work\\par10\\audio_fragment_regen.json",
+  "fragment_sha256": "aa328659d8e1ac15a6a9f4680ef2da583080b86c3c8ad52bcb6b4e8c870b9c85",
+  "loop_entries": 33,
+  "max_entry_path": "audio/bgm/bgm160",
+  "max_entry_raw_bytes": 27229092,
+  "metadata_only_assets": 16,
+  "out_dir": "C:\\dgps4-a53\\work\\par10\\runtime",
+  "pack_groups_estimate": {
+    "audio": {
+      "entries": 6,
+      "estimated_pack_bytes": 5061032,
+      "needs_split": false,
+      "ondemand_entries": 6,
+      "raw_bytes": 5059028,
+      "stream_entries": 0
+    },
+    "audio_bgm": {
+      "entries": 31,
+      "estimated_pack_bytes": 567067688,
+      "needs_split": false,
+      "ondemand_entries": 0,
+      "raw_bytes": 566938200,
+      "stream_entries": 31
+    },
+    "audio_se": {
+      "entries": 144,
+      "estimated_pack_bytes": 59462553,
+      "needs_split": false,
+      "ondemand_entries": 144,
+      "raw_bytes": 59413116,
+      "stream_entries": 0
+    },
+    "audio_voice": {
+      "entries": 709,
+      "estimated_pack_bytes": 357821531,
+      "needs_split": false,
+      "ondemand_entries": 667,
+      "raw_bytes": 357409892,
+      "stream_entries": 42
+    }
+  },
+  "priority_map": {
+    "P0": 16,
+    "P1": 64,
+    "P2": 160,
+    "P3": 224
+  },
+  "raw_bytes": 988820236,
+  "sample_format": "s16le",
+  "source_root": "C:/dgps4-cache/analysis/audio/runtime",
+  "stale_pcm_files": [],
+  "stale_pcm_removed": [],
+  "stream_chunk_size": 65536,
+  "total_budget_bytes": 2684354560,
+  "voice_stream_min_bytes": 1572864,
+  "voice_stream_min_seconds": 10,
+  "wav_bytes": 988859396
+}

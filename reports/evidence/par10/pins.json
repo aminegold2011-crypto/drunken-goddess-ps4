@@ -1,0 +1,222 @@
+{
+ "schema": "par10.evidence-pins/1",
+ "generated_utc": "2027-01-01T03:22:48.845504+00:00",
+ "candidate": {
+  "worktree": "C:\\dgps4-a53\\work\\wt_p95",
+  "tip": "a520f1f10b4615923f5560f90e2937974afea171",
+  "tip_subject": "p95 owner: reconcile release_signoff prerequisites/status to p93 final v2.1 delivery and clear p29 stale doc anchors (verify_p29 PASS_WITH_PENDING)",
+  "dirty_tracked_files": 0,
+  "report_branch_base_main": "b4908bf559c39cff1bac2c4f7f3b82df94692749",
+  "files": {
+   "analysis/bundle/manifest.json": {
+    "bytes": 1111625,
+    "sha256": "2e4720f653ec92861d2d9f07afed606812882a5b48cb08c47b95482b79afd4c8"
+   },
+   "analysis/audio/audio_fragment.json": {
+    "bytes": 509104,
+    "sha256": "aa328659d8e1ac15a6a9f4680ef2da583080b86c3c8ad52bcb6b4e8c870b9c85"
+   },
+   "analysis/audio/audio_cues.json": {
+    "bytes": 1830326,
+    "sha256": "33fe93edb902ff91a24e10769ab98b7c3647f544fbba6da206bdd681e9e226aa"
+   },
+   "analysis/audio/extracted_manifest.json": {
+    "bytes": 1339186,
+    "sha256": "3405774243b7f710d3a3422bc79e74a9ed5ad9f09a00537a8181a75a3eb905ab"
+   },
+   "analysis/gameplay/extracted/audio/cues.json": {
+    "bytes": 666166,
+    "sha256": "85fbebfa17fdcd92491606c4ad59623aa232b61f1535b349238b67e29eed1964"
+   },
+   "analysis/gameplay/extracted/audio/sound_cues.json": {
+    "bytes": 7782,
+    "sha256": "a6560ce3c2cbcba86da8cfe458ce7e40301cb312a7c687cc49192e00a6424730"
+   },
+   "analysis/gameplay/extracted/audio/sound_system.json": {
+    "bytes": 3614,
+    "sha256": "c61b1f4580b920a25e4665663a9c8603c599cc393dfb44a7208fd3d804912c63"
+   },
+   "analysis/parity/p20_full_playthrough.trace.jsonl": {
+    "bytes": 99102,
+    "sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8"
+   },
+   "analysis/parity/p20_trace_golden.json": {
+    "bytes": 2595,
+    "sha256": "48d7869389cc875c0ee6634ab586535c903063040b4636927e3c3acf165bee76"
+   },
+   "analysis/parity/p20_av_cue_table.json": {
+    "bytes": 25213,
+    "sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052"
+   },
+   "analysis/parity/p20_original_goldens.json": {
+    "bytes": 26274,
+    "sha256": "8efa80afc9fbb01bee46e9291c3494a83575fd2280abe35c12abed5b4a6d4a13"
+   },
+   "data/audio/audio_catalog.json": {
+    "bytes": 532255,
+    "sha256": "847cc4799802ce16db272529de4e3683f1c8ba7503a86c3f9d71032f5dbc4a92"
+   },
+   "data/audio/audio_cue_manifest.json": {
+    "bytes": 125487,
+    "sha256": "2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3"
+   },
+   "data/config/audio_cues.json": {
+    "bytes": 416091,
+    "sha256": "ae35f9d0b7a079b95b5d59064d9eaa158209938b4bf5273310e4dcf28905a730"
+   }
+  }
+ },
+ "original_cache": {
+  "shipping_exe": {
+   "label": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+   "bytes": 151393064,
+   "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "launcher_exe": {
+   "label": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK.exe",
+   "bytes": 736048,
+   "sha256": "dfbaba080d024d80800c4b28fb36b13369e474a72083ab16439cbe0223a7c41a"
+  },
+  "paks": {
+   "PUKEY_GODDESS_SHOT_TRICK-Windows.utoc": {
+    "label": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\PUKEY_GODDESS_SHOT_TRICK-Windows.utoc",
+    "bytes": 849459,
+    "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0"
+   },
+   "PUKEY_GODDESS_SHOT_TRICK-Windows.ucas": {
+    "label": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\PUKEY_GODDESS_SHOT_TRICK-Windows.ucas",
+    "bytes": 390163568,
+    "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b"
+   },
+   "PUKEY_GODDESS_SHOT_TRICK-Windows.pak": {
+    "label": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+    "bytes": 592471391,
+    "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+   },
+   "global.utoc": {
+    "label": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\global.utoc",
+    "bytes": 842,
+    "sha256": "df13f8e852adcf1deefc024e1507c7e576e9f81c246750a4428d9696ff2d6ada"
+   },
+   "global.ucas": {
+    "label": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\global.ucas",
+    "bytes": 3485872,
+    "sha256": "40c9c3bb050cf4eaf2c863e80603dae1b67347465b276fccf5de6bcacef17412"
+   }
+  },
+  "p13_recovered_av_cues": {
+   "git_object": "e96359cb:analysis/gameplay/av_cues_recovered.json",
+   "bytes": 6852781,
+   "sha256": "25f47d646129ac437d171a33358c6ec7e9cf89024f5481737607dd5f15f73b73"
+  }
+ },
+ "build_tools": {
+  "binka_dll": {
+   "label": "C:\\dgps4-a53\\work\\wt_p95\\tools\\audio\\_build\\binka.dll",
+   "bytes": 154112,
+   "sha256": "222955c8c07d6b97ab47fcd2fabe4ff209e462b9084649a975fc46d6d0dd6351"
+  },
+  "ooz_dll": {
+   "label": "C:\\dgps4-a53\\work\\ooz_src\\build\\ooz.dll",
+   "bytes": 320813,
+   "sha256": "c1626411ced6ff1eed1280256b489422cb4a97e6e60212c8cc0ed6ae6b7c4ee3"
+  }
+ },
+ "helper_refs": [
+  {
+   "ref": "origin/helpers/par10/agent-15",
+   "tip": "4525c85f6fe74918a06d9b4c16313a17b3f6153a",
+   "message": "FLEET {\"agent\":15,\"note\":\"auto-offered help from phone REST dispenser\",\"previous_note\":\"P10-B decode/playback + 14-cue trace vs original audio: host PASS on 898-asset original decode/catalog/pack parity (0 mismatches, 890/890 PCM sha256 equal) and \",\"role\":\"helper\",\"round\":2,\"status\":\"active\",\"task\":\"par10\",\"ts\":\"2027-01-01T03:17:35Z\"}",
+   "par10_report_files": []
+  },
+  {
+   "ref": "origin/helpers/par10/agent-49",
+   "tip": "c813ca50c0d8d804a1d1881b421f054595f1bf62",
+   "message": "FLEET {\"agent\":49,\"note\":\"auto-offered help from board next\",\"role\":\"helper\",\"status\":\"active\",\"task\":\"par10\",\"ts\":\"2027-01-01T02:34:38Z\"}",
+   "par10_report_files": []
+  }
+ ],
+ "evidence_files": [
+  {
+   "path": "reports/evidence/par10/p10a_audit.json",
+   "bytes": 66260,
+   "sha256": "4804431450673902a8b050f3d6d650ce20499c3c0bb164e353a4a9e5ad08c6d4"
+  },
+  {
+   "path": "reports/evidence/par10/p10a_summary_extract.txt",
+   "bytes": 15479,
+   "sha256": "6b6035eaddad8a2f23247055301d30539815b4eb59d8f6409da7344116efabd7"
+  },
+  {
+   "path": "reports/evidence/par10/p10cd_audit.json",
+   "bytes": 96381,
+   "sha256": "d72003038111d9b4f8be994a25c5af089b8f63fe5d0a8b118d10010541cdd6ae"
+  },
+  {
+   "path": "reports/evidence/par10/p10b_host_av.txt",
+   "bytes": 2827,
+   "sha256": "220b12035ef2941febe7ec8a4be11e8e5ad832f71b9a6ee09ac19b347d189adb"
+  },
+  {
+   "path": "reports/evidence/par10/build_audio_packs.json",
+   "bytes": 1985,
+   "sha256": "b8ca220a734782748e16ce3cdea553257edaff656a527bb3e2f06a560b6e7d10"
+  },
+  {
+   "path": "reports/evidence/par10/convert_audio_regen.json",
+   "bytes": 3750,
+   "sha256": "382222822de8657a952751bae3b1503b16918f6022ae3c3be1e9d30cae78ce8e"
+  },
+  {
+   "path": "reports/evidence/par10/pipeline_outputs.txt",
+   "bytes": 3139,
+   "sha256": "4abb2faef5e4f1c86ab1105c72f82a429555fb44be9b4b1049671545c989a130"
+  },
+  {
+   "path": "reports/evidence/par10/test_outputs.txt",
+   "bytes": 5955,
+   "sha256": "ffcd483f77163167b95b9c1f77ff5c5144fca2de16dfc2320550947b4125da66"
+  },
+  {
+   "path": "reports/evidence/par10/verify_audio_stats.txt",
+   "bytes": 806,
+   "sha256": "60a859f6c7c074bd5e9841346c987fe6a50341fdca5e05eb97113a7852bf32cd"
+  },
+  {
+   "path": "reports/evidence/par10/p20_summary_rerun.json",
+   "bytes": 2189,
+   "sha256": "02991068deea3e4b00ee5ee231b595376c5eb8cc77de011c77c655b90dc26608"
+  },
+  {
+   "path": "reports/evidence/par10/p20_check_golden_rerun.json",
+   "bytes": 2106,
+   "sha256": "002e21f1015c9a32bf791728f8288a6d7a36e860a4a14dd97368cd0552d7c504"
+  },
+  {
+   "path": "reports/evidence/par10/p20_trace_rerun.jsonl",
+   "bytes": 99258,
+   "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+  },
+  {
+   "path": "reports/evidence/par10/scripts/audit_p10a.py",
+   "bytes": 28449,
+   "sha256": "3425d87b341fb1f1a2d502ded58c49d2e8eaca89ede3fd5c9b2e5974cbd3b74e"
+  },
+  {
+   "path": "reports/evidence/par10/scripts/audit_p10cd.py",
+   "bytes": 26826,
+   "sha256": "36d0499c775c228eba12d5ef3c1879bacf24875c548c56cbb4f389c82c3f5281"
+  },
+  {
+   "path": "reports/evidence/par10/scripts/assemble_evidence.py",
+   "bytes": 6244,
+   "sha256": "618ff79c935ec574a999ad43461ef10791fb997ee81d4cce1e309c04bd5ddc61"
+  }
+ ],
+ "limitations": {
+  "candidate_pkg_on_disk": false,
+  "ffmpeg_ffprobe": "unavailable on this RDP (host_av_cli info: CreateProcess failed win32 error 2)",
+  "original_runtime_audio_capture": "not available; the 3 imported original captures (p02, p49.boot_title, p49.late_flow) contain 0 audio and 0 video records",
+  "ps4_hardware": "not run from this host audit"
+ }
+}

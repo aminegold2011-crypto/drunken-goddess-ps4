@@ -1,0 +1,11 @@
+manifest: analysis\audio\extracted_manifest.json (1339186 bytes, sha256=3405774243b7f710d3a3422bc79e74a9ed5ad9f09a00537a8181a75a3eb905ab)
+decoded dir: C:\dgps4-a53\work\par10\decoded
+wav files on disk: 898; manifest assets: 898
+sha256 matched: 898/898
+  BGM: 31 files, 2952.803s, 566939564 B, channels={2: 31}, rates={48000: 31}
+  EditorUI: 8 files, 7.925s, 1521924 B, channels={2: 8}, rates={48000: 8}
+  ME: 6 files, 26.349s, 5059292 B, channels={2: 6}, rates={48000: 6}
+  SE: 144 files, 309.487s, 59419452 B, channels={2: 144}, rates={44100: 1, 48000: 143}
+  Voice: 709 files, 3640.497s, 357441088 B, channels={1: 699, 2: 10}, rates={48000: 709}
+waveform stats: peak=32768, global RMS=3043.323 LSB, clipped samples=834 in 248 files, all-zero files=0
+OK: manifest and decoded WAV tree verified

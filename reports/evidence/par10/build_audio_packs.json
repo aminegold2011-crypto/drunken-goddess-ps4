@@ -1,0 +1,70 @@
+{
+  "build_id": "game-bundle-v1",
+  "duplicates_removed": 0,
+  "entries": 890,
+  "fragment_entries": 890,
+  "fragments": 1,
+  "generated_utc": "2026-01-01T00:00:00Z",
+  "loose_bytes": 0,
+  "loose_entries": 0,
+  "manifest": "C:\\dgps4-a53\\work\\par10\\host_av_audio\\manifest.json",
+  "manifest_bytes": 363547,
+  "manifest_sha256": "93574743d1544cc4ecc9392c5be908fb4aa0dd2e3ae3928ee711680cc2ba92f9",
+  "manifest_version": 1,
+  "pack_bytes": 990267132,
+  "pack_manifests_dir": null,
+  "packs": [
+    {
+      "alignment": 256,
+      "bytes": 5059540,
+      "entries": 6,
+      "id": "audio",
+      "kind": "audio",
+      "path": "packs/audio.dgpack",
+      "priority": 96,
+      "sha256": "cb812ca77c894fc3525578a0a7b2d17a96c6a6a5e5135c81b88bbdd3c6240fc6",
+      "stored_entries": 6,
+      "zlib_entries": 0
+    },
+    {
+      "alignment": 4096,
+      "bytes": 566989288,
+      "entries": 31,
+      "id": "audio_bgm",
+      "kind": "audio",
+      "path": "packs/audio_bgm.dgpack",
+      "priority": 96,
+      "sha256": "c3efdc891d4a4c15148b5487419d802f7d66fe2dba69840fd67f4dc3a4d8c378",
+      "stored_entries": 31,
+      "zlib_entries": 0
+    },
+    {
+      "alignment": 256,
+      "bytes": 59436256,
+      "entries": 144,
+      "id": "audio_se",
+      "kind": "audio",
+      "path": "packs/audio_se.dgpack",
+      "priority": 96,
+      "sha256": "c742602eee4fd0e4bc6a0420fbaf94dafe388a83200af3d543b3e5186c9d2b48",
+      "stored_entries": 144,
+      "zlib_entries": 0
+    },
+    {
+      "alignment": 4096,
+      "bytes": 358782048,
+      "entries": 709,
+      "id": "audio_voice",
+      "kind": "audio",
+      "path": "packs/audio_voice.dgpack",
+      "priority": 96,
+      "sha256": "fa7deddff917ab4554c27e6ef12089dfa5fca0b8acf1e8151772e3777296f3db",
+      "stored_entries": 709,
+      "zlib_entries": 0
+    }
+  ],
+  "schema": "dg.asset-manifest/1",
+  "total_bytes": 990267132,
+  "verified": false,
+  "verify": {}
+}

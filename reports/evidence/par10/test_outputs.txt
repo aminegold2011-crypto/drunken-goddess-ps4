@@ -1,0 +1,154 @@
+== PAR10 test run 2027-01-01T03:06:42.4167186+00:00 ==
+
+===== dg_audio_tests =====
+dg_audio_tests output dir: test_output
+[ RUN      ] format_conversion
+[       OK ] format_conversion (33 checks)
+[ RUN      ] wav_roundtrip
+[       OK ] wav_roundtrip (98 checks)
+[ RUN      ] oneshot_center
+[       OK ] oneshot_center (252 checks)
+[ RUN      ] pan_laws
+[       OK ] pan_laws (38 checks)
+[ RUN      ] loop_and_streaming
+[       OK ] loop_and_streaming (611 checks)
+[ RUN      ] sample_rate_conversion
+[       OK ] sample_rate_conversion (54 checks)
+[ RUN      ] bus_routing_and_gains
+[       OK ] bus_routing_and_gains (47 checks)
+[ RUN      ] int16_and_clipping
+[       OK ] int16_and_clipping (26 checks)
+[ RUN      ] block_invariance
+[       OK ] block_invariance (2404 checks)
+[ RUN      ] offline_wav_backend
+[       OK ] offline_wav_backend (144086 checks)
+[ RUN      ] voice_limits_and_lifecycle
+[       OK ] voice_limits_and_lifecycle (102 checks)
+
+Summary: 11/11 tests passed, 147751 checks, 0 failures
+Reference WAV: test_output\reference_mix_int16.wav
+Reference WAV: test_output\reference_mix_float32.wav
+EXITCODE=0
+
+===== dg_audio_cue_tests =====
+dg_audio_cue_tests output dir: test_output
+Manifest: C:/dgps4-a53/work/wt_p95/src/audio/../../data/audio/audio_cue_manifest.json (890 assets, 100 cues)
+[ RUN      ] manifest_load_and_summary
+[       OK ] manifest_load_and_summary (1484 checks)
+[ RUN      ] sc_and_cs_cue_mapping
+[       OK ] sc_and_cs_cue_mapping (428 checks)
+[ RUN      ] controller_lookup_and_resolution
+[       OK ] controller_lookup_and_resolution (194 checks)
+[ RUN      ] sc_variant_selection
+[       OK ] sc_variant_selection (444 checks)
+[ RUN      ] bgm_fade_and_slots
+[       OK ] bgm_fade_and_slots (181 checks)
+[ RUN      ] bgm_loop_once_and_stops
+[       OK ] bgm_loop_once_and_stops (361 checks)
+[ RUN      ] block_split_invariance_and_int16
+[       OK ] block_split_invariance_and_int16 (75 checks)
+[ RUN      ] render_callback_and_wav_backend
+[       OK ] render_callback_and_wav_backend (1064 checks)
+[ RUN      ] se_lifecycle_and_stops
+[       OK ] se_lifecycle_and_stops (97 checks)
+[ RUN      ] se_per_cue_limit_and_pool_steal
+[       OK ] se_per_cue_limit_and_pool_steal (117 checks)
+[ RUN      ] voice_queue_and_promotion
+[       OK ] voice_queue_and_promotion (146 checks)
+[ RUN      ] voice_fade_stop_and_duck_release
+[       OK ] voice_fade_stop_and_duck_release (61 checks)
+[ RUN      ] duck_gain_overrides
+[       OK ] duck_gain_overrides (42 checks)
+[ RUN      ] manual_duck_triggers
+[       OK ] manual_duck_triggers (108 checks)
+[ RUN      ] mixing_bus_gains_and_pan
+[       OK ] mixing_bus_gains_and_pan (1259 checks)
+[ RUN      ] name_helpers_and_provider
+[       OK ] name_helpers_and_provider (69 checks)
+[ RUN      ] minimal_manifest_and_validation
+[       OK ] minimal_manifest_and_validation (221 checks)
+
+Summary: 17/17 tests passed, 6351 checks, 0 failures
+EXITCODE=0
+
+===== dg_audio_service_tests =====
+dg_audio_service_tests fixture_dir=C:/dgps4-a53/work/wt_p95/build/src/audio/audio_service_fixture
+== real_data
+[PASS] real_data (141 checks)
+== catalog_validation
+[PASS] catalog_validation (62 checks)
+== provider
+[PASS] provider (191 checks)
+== init_uninitialized
+[PASS] init_uninitialized (480 checks)
+== rings_and_rejection
+[PASS] rings_and_rejection (1389 checks)
+== bgm
+[PASS] bgm (180 checks)
+== se_runtime
+[PASS] se_runtime (167 checks)
+== voice_and_ducking
+[PASS] voice_and_ducking (186 checks)
+== mixer_controls
+[PASS] mixer_controls (134 checks)
+== preload_and_adapters
+[PASS] preload_and_adapters (237 checks)
+== ps4_runtime_integration
+[PASS] ps4_runtime_integration (79 checks)
+== threaded_spsc_smoke
+[PASS] threaded_spsc_smoke (19 checks)
+ALL PASS checks=3265 failures=0
+EXITCODE=0
+
+===== dg_ps4_audio_out_tests =====
+dg_ps4_audio_out_tests (host deterministic fake backend)
+[ RUN      ] ring_buffer_semantics
+[       OK ] ring_buffer_semantics (57 checks)
+[ RUN      ] fake_device_semantics
+[       OK ] fake_device_semantics (76 checks)
+[ RUN      ] constants_and_error_names
+[       OK ] constants_and_error_names (40 checks)
+[ RUN      ] backend_open_and_info
+[       OK ] backend_open_and_info (102 checks)
+[ RUN      ] backend_block_pcm_matches_mixer
+[       OK ] backend_block_pcm_matches_mixer (31 checks)
+[ RUN      ] backend_ring_overrun
+[       OK ] backend_ring_overrun (4126 checks)
+[ RUN      ] backend_underrun_and_drain
+[       OK ] backend_underrun_and_drain (3797 checks)
+[ RUN      ] backend_volume
+[       OK ] backend_volume (54 checks)
+[ RUN      ] backend_stop_close_restart
+[       OK ] backend_stop_close_restart (40 checks)
+[ RUN      ] backend_block_size_matrix
+[       OK ] backend_block_size_matrix (18544 checks)
+
+Summary: 10/10 tests passed, 26867 checks, 0 failures
+EXITCODE=0
+
+===== dg_ps4_audio_runtime_tests =====
+dg_ps4_audio_runtime_tests (task s11)
+  [PASS] negotiation (40 checks, 0 failures)
+  [PASS] command ring (5268 checks, 0 failures)
+  [PASS] open validation and controls (85 checks, 0 failures)
+  [PASS] blocking thread, clock and lifecycle (122 checks, 0 failures)
+  [PASS] gain and mute (25 checks, 0 failures)
+  [PASS] close while blocked (15 checks, 0 failures)
+  [PASS] nonblocking overrun and queue drops (52 checks, 0 failures)
+  [PASS] mixer integration (34 checks, 0 failures)
+  [PASS] controller integration (24 checks, 0 failures)
+  [PASS] paused start and seek clock (65 checks, 0 failures)
+Total: 5730 checks, 0 failures
+EXITCODE=0
+
+===== dg_avsync_tests =====
+dg_avsync_tests: 2268 checks, 0 failures
+EXITCODE=0
+
+===== dg_playthrough_tests =====
+[ RUN      ] playthrough.compose_full_flow
+[       OK ] playthrough.compose_full_flow
+[ RUN      ] playthrough.option_validation
+[       OK ] playthrough.option_validation
+[==========] 2 test(s) run, 0 failed
+EXITCODE=0

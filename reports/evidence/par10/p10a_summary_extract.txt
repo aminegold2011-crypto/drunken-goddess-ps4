@@ -1,0 +1,695 @@
+### key_sets
+{
+ "extra_in_audio_metadata": [],
+ "extra_in_catalog": [],
+ "extra_in_manifest": [],
+ "extracted_manifest_game_assets": 890,
+ "missing_in_audio_metadata": [],
+ "missing_in_catalog": [],
+ "missing_in_extracted_manifest": [],
+ "missing_in_manifest": [],
+ "orig_waves": 890,
+ "port_audio_metadata_cues": 890,
+ "port_catalog_entries": 890,
+ "port_manifest_assets": 890
+}
+### loops
+{
+ "catalog_loop_detail": {
+  "bgm/bgm010": true,
+  "bgm/bgm020-1": true,
+  "bgm/bgm020-2": true,
+  "bgm/bgm020-4": true,
+  "bgm/bgm030-1": true,
+  "bgm/bgm030-2": true,
+  "bgm/bgm030-4": true,
+  "bgm/bgm040-1": true,
+  "bgm/bgm040-2": true,
+  "bgm/bgm040-4": true,
+  "bgm/bgm050-1": true,
+  "bgm/bgm050-2": true,
+  "bgm/bgm050-4": true,
+  "bgm/bgm060_1": true,
+  "bgm/bgm060_2": true,
+  "bgm/bgm060_4": true,
+  "bgm/bgm070": true,
+  "bgm/bgm080": true,
+  "bgm/bgm090": true,
+  "bgm/bgm100": true,
+  "bgm/bgm110": true,
+  "bgm/bgm120": true,
+  "bgm/bgm130": true,
+  "bgm/bgm140": true,
+  "bgm/bgm150_2": true,
+  "bgm/bgm160": true,
+  "bgm/bgm170": true,
+  "bgm/bgm180": true,
+  "bgm/bgm190": true,
+  "bgm/bgm200": true,
+  "bgm/bgm210": true,
+  "se/EVE_END09_SE_NOISE": false,
+  "se/ExpGauge_Loop": true,
+  "se/Footstep_Outside": false,
+  "se/SoulAura_Loop": true,
+  "se/T_PRERENDER_PAINFUL": false,
+  "se/TextType_SOUL": false
+ },
+ "orig_bLooping_true": 37,
+ "orig_loop_by_cat": {
+  "bgm": 31,
+  "se": 6
+ },
+ "orig_loops_are_all_catalog_entries": true,
+ "orig_loops_missing_port_loop_flag": [
+  "se/EVE_END09_SE_NOISE",
+  "se/Footstep_Outside",
+  "se/T_PRERENDER_PAINFUL",
+  "se/TextType_SOUL"
+ ],
+ "port_audio_metadata_loopingCues": 37,
+ "port_catalog_loop_true": 33,
+ "port_loop_flags_not_in_orig": [],
+ "port_manifest_loop_by_cat": {
+  "bgm": 31,
+  "se": 2
+ },
+ "port_manifest_loop_flags": 33
+}
+### field_diffs
+{
+ "audio_metadata_channels": [],
+ "audio_metadata_duration": [],
+ "audio_metadata_loop": [],
+ "audio_metadata_rate": [],
+ "catalog_bus": [
+  {
+   "expected_bus": "Voice",
+   "key": "se/BATTLE_TRICK_PUKEYKISS_000",
+   "orig_sound_class": "/Game/Bacchus/Audio/SC_Voice",
+   "port_bus": "SFX"
+  },
+  {
+   "expected_bus": "Voice",
+   "key": "se/BATTLE_TRICK_PUKEYKISS_010",
+   "orig_sound_class": "/Game/Bacchus/Audio/SC_Voice",
+   "port_bus": "SFX"
+  },
+  {
+   "expected_bus": "Voice",
+   "key": "se/BATTLE_TRICK_PUKEYKISS_020",
+   "orig_sound_class": "/Game/Bacchus/Audio/SC_Voice",
+   "port_bus": "SFX"
+  },
+  {
+   "expected_bus": "Voice",
+   "key": "se/BATTLE_TRICK_PUKEYKISS_030",
+   "orig_sound_class": "/Game/Bacchus/Audio/SC_Voice",
+   "port_bus": "SFX"
+  }
+ ],
+ "catalog_bus_no_orig_class": [
+  {
+   "category": "se",
+   "key": "se/Footstep_Bar_L",
+   "port_bus": "SFX"
+  },
+  {
+   "category": "se",
+   "key": "se/Footstep_Bar_R",
+   "port_bus": "SFX"
+  },
+  {
+   "category": "se",
+   "key": "se/Footstep_Toilet_L",
+   "port_bus": "SFX"
+  },
+  {
+   "category": "se",
+   "key": "se/Footstep_Toilet_R",
+   "port_bus": "SFX"
+  }
+ ],
+ "catalog_category": [],
+ "catalog_channels": [],
+ "catalog_duration_ms": [
+  {
+   "key": "se/CloseBarDoor",
+   "orig_ms": 3062,
+   "port_ms": 3063
+  },
+  {
+   "key": "se/SwitchTab",
+   "orig_ms": 812,
+   "port_ms": 813
+  },
+  {
+   "key": "voice/BATTLE_TRICK_BREAKTHROUGH_020",
+   "orig_ms": 2334,
+   "port_ms": 2335
+  }
+ ],
+ "catalog_loop": [
+  {
+   "key": "se/EVE_END09_SE_NOISE",
+   "orig_bLooping": true,
+   "port_loop": false
+  },
+  {
+   "key": "se/Footstep_Outside",
+   "orig_bLooping": true,
+   "port_loop": false
+  },
+  {
+   "key": "se/T_PRERENDER_PAINFUL",
+   "orig_bLooping": true,
+   "port_loop": false
+  },
+  {
+   "key": "se/TextType_SOUL",
+   "orig_bLooping": true,
+   "port_loop": false
+  }
+ ],
+ "catalog_sample_rate": [],
+ "extracted_manifest_vs_orig": [
+  {
+   "field": "frames",
+   "key": "se/ArtNext",
+   "orig": 25300.998,
+   "port": 25301
+  },
+  {
+   "field": "frames",
+   "key": "se/CancelSelected",
+   "orig": 30944.998,
+   "port": 30945
+  },
+  {
+   "field": "frames",
+   "key": "se/CheckButton",
+   "orig": 13311.999,
+   "port": 13312
+  },
+  {
+   "field": "frames",
+   "key": "se/DoorBell",
+   "orig": 130445.99,
+   "port": 130446
+  },
+  {
+   "field": "frames",
+   "key": "se/FocusGlass",
+   "orig": 16231.999,
+   "port": 16232
+  },
+  {
+   "field": "frames",
+   "key": "se/JustLocked",
+   "orig": 59534.996,
+   "port": 59535
+  },
+  {
+   "field": "frames",
+   "key": "se/SelectGlass",
+   "orig": 16231.999,
+   "port": 16232
+  },
+  {
+   "field": "frames",
+   "key": "se/Trick_DemonBlessing",
+   "orig": 246046.98,
+   "port": 246047
+  },
+  {
+   "field": "frames",
+   "key": "se/Trick_MadnessBell_Fail",
+   "orig": 100626.99,
+   "port": 100627
+  },
+  {
+   "field": "frames",
+   "key": "se/UnlockBarDoor",
+   "orig": 48764.996,
+   "port": 48765
+  },
+  {
+   "field": "frames",
+   "key": "voice/BAR_F_NEXTBATTLE_PHASE000_050",
+   "orig": 237728.98,
+   "port": 237729
+  },
+  {
+   "field": "frames",
+   "key": "voice/BAR_F_START000_PHASE000_000",
+   "orig": 395647.97,
+   "port": 395648
+  },
+  {
+   "field": "frames",
+   "key": "voice/BAR_F_START010_PHASE000_060",
+   "orig": 458751.97,
+   "port": 458752
+  },
+  {
+   "field": "frames",
+   "key": "voice/BAR_TALK_CHALLENGE_085_010",
+   "orig": 215199.98,
+   "port": 215200
+  },
+  {
+   "field": "frames",
+   "key": "voice/BAR_TALK_CHALLENGE_087_000",
+   "orig": 256853.98,
+   "port": 256854
+  },
+  {
+  
+### ref_compare
+{
+ "p13_only_union": [
+  "voice/BATTLE_TRICK_PUKEYKISS_000",
+  "voice/BATTLE_TRICK_PUKEYKISS_010",
+  "voice/BATTLE_TRICK_PUKEYKISS_020",
+  "voice/BATTLE_TRICK_PUKEYKISS_030"
+ ],
+ "port_only_union": [
+  "voice/EVE_200_110",
+  "voice/PAST_000_000",
+  "voice/PAST_000_010",
+  "voice/PAST_000_020",
+  "voice/PAST_000_030",
+  "voice/PAST_000_040",
+  "voice/PAST_000_050",
+  "voice/PAST_000_060",
+  "voice/PAST_000_070",
+  "voice/PAST_000_080",
+  "voice/PAST_010_000",
+  "voice/PAST_010_010",
+  "voice/PAST_010_020",
+  "voice/PAST_010_030",
+  "voice/PAST_010_040",
+  "voice/PAST_010_050",
+  "voice/PAST_010_060",
+  "voice/PAST_010_070",
+  "voice/PAST_010_080",
+  "voice/PAST_010_090",
+  "voice/PAST_020_000",
+  "voice/PAST_020_010",
+  "voice/PAST_020_020",
+  "voice/PAST_020_030",
+  "voice/PAST_020_040",
+  "voice/PAST_020_050",
+  "voice/PAST_020_060"
+ ],
+ "scue_diff": {},
+ "scue_diff_count": 0,
+ "wave_diff": {
+  "CS_EVENT_200_00": {
+   "p13_only": [],
+   "port_only": [
+    "voice/EVE_200_110"
+   ]
+  },
+  "CS_EVENT_END07_00": {
+   "p13_only": [],
+   "port_only": [
+    "voice/PAST_020_000",
+    "voice/PAST_020_010",
+    "voice/PAST_020_020",
+    "voice/PAST_020_030",
+    "voice/PAST_020_040",
+    "voice/PAST_020_050",
+    "voice/PAST_020_060"
+   ]
+  },
+  "CS_Search_Painting_Bar": {
+   "p13_only": [],
+   "port_only": [
+    "voice/PAST_020_000",
+    "voice/PAST_020_010",
+    "voice/PAST_020_020",
+    "voice/PAST_020_030",
+    "voice/PAST_020_040",
+    "voice/PAST_020_050",
+    "voice/PAST_020_060"
+   ]
+  },
+  "CS_Search_Painting_FamRoom": {
+   "p13_only": [],
+   "port_only": [
+    "voice/PAST_000_000",
+    "voice/PAST_000_010",
+    "voice/PAST_000_020",
+    "voice/PAST_000_030",
+    "voice/PAST_000_040",
+    "voice/PAST_000_050",
+    "voice/PAST_000_060",
+    "voice/PAST_000_070",
+    "voice/PAST_000_080"
+   ]
+  },
+  "CS_Search_Painting_Toilet": {
+   "p13_only": [],
+   "port_only": [
+    "voice/PAST_010_000",
+    "voice/PAST_010_010",
+    "voice/PAST_010_020",
+    "voice/PAST_010_030",
+    "voice/PAST_010_040",
+    "voice/PAST_010_050",
+    "voice/PAST_010_060",
+    "voice/PAST_010_070",
+    "voice/PAST_010_080",
+    "voice/PAST_010_090"
+   ]
+  },
+  "CS_Trick_PukeyKiss": {
+   "p13_only": [
+    "voice/BATTLE_TRICK_PUKEYKISS_000",
+    "voice/BATTLE_TRICK_PUKEYKISS_010",
+    "voice/BATTLE_TRICK_PUKEYKISS_020",
+    "voice/BATTLE_TRICK_PUKEYKISS_030"
+   ],
+   "port_only": []
+  }
+ },
+ "wave_diff_count": 6
+}
+### cues_vs_p13
+{
+ "computed_unmapped_waves": 100,
+ "config_cross_ref_counts": {
+  "assets": 890,
+  "assets_by_category": {
+   "bgm": 31,
+   "me": 6,
+   "se": 144,
+   "voice": 709
+  },
+  "controls": 11,
+  "cs_cues": 95,
+  "cue_cross_refs": 12,
+  "cues": 100,
+  "direct_asset_refs": 889,
+  "distinct_referenced_assets": 790,
+  "sc_cues": 5,
+  "sound_classes": 4,
+  "source_unresolved_unreferenced_assets": 14,
+  "unreferenced_manifest_assets": 100,
+  "x02_logical_path_collisions": 0,
+  "x02_logical_paths": 890
+ },
+ "mapped_but_not_p13_referenced": [
+  "se/Baccuhs_NumberDown_1",
+  "se/Baccuhs_NumberDown_2",
+  "se/Baccuhs_NumberDown_3",
+  "se/Baccuhs_NumberDown_4",
+  "se/Baccuhs_NumberDown_5",
+  "se/Baccuhs_NumberDown_6",
+  "se/Baccuhs_NumberDown_7",
+  "se/Baccuhs_NumberDown_8",
+  "se/Baccuhs_NumberDown_9",
+  "se/Baccuhs_NumberUp_1",
+  "se/Baccuhs_NumberUp_2",
+  "se/Baccuhs_NumberUp_3",
+  "se/Baccuhs_NumberUp_4",
+  "se/Baccuhs_NumberUp_5",
+  "se/Baccuhs_NumberUp_6",
+  "se/Baccuhs_NumberUp_7",
+  "se/Baccuhs_NumberUp_8",
+  "se/Baccuhs_NumberUp_9",
+  "se/Footstep_Bar_L",
+  "se/Footstep_Bar_R",
+  "se/Footstep_Toilet_L",
+  "se/Footstep_Toilet_R",
+  "voice/EVE_200_110",
+  "voice/PAST_000_000",
+  "voice/PAST_000_010",
+  "voice/PAST_000_020",
+  "voice/PAST_000_030",
+  "voice/PAST_000_040",
+  "voice/PAST_000_050",
+  "voice/PAST_000_060",
+  "voice/PAST_000_070",
+  "voice/PAST_000_080",
+  "voice/PAST_010_000",
+  "voice/PAST_010_010",
+  "voice/PAST_010_020",
+  "voice/PAST_010_030",
+  "voice/PAST_010_040",
+  "voice/PAST_010_050",
+  "voice/PAST_010_060",
+  "voice/PAST_010_070",
+  "voice/PAST_010_080",
+  "voice/PAST_010_090",
+  "voice/PAST_020_000",
+  "voice/PAST_020_010",
+  "voice/PAST_020_020",
+  "voice/PAST_020_030",
+  "voice/PAST_020_040",
+  "voice/PAST_020_050",
+  "voice/PAST_020_060"
+ ],
+ "mapped_but_not_p13_referenced_count": 49,
+ "p13_audio_scripts_detail": {
+  "CS_Battle_Trick_PukeyKiss_AfterCheer": 1,
+  "CS_Comic_Enter": 1,
+  "CS_Comic_EnterToMovie": 1,
+  "CS_Comic_Exit": 1,
+  "CS_Comic_ExitToSetup": 1,
+  "CS_Comic_ImageOut": 1,
+  "CS_Comic_ImageOutToMovie": 1,
+  "CS_Comic_MovieOut": 1,
+  "CS_Comic_MovieToMovie": 1,
+  "CS_Search_BarDrink": 6,
+  "CS_Search_StartFromLose": 2
+ },
+ "p13_audio_scripts_not_in_port_cs": [
+  "CS_Battle_Trick_PukeyKiss_AfterCheer",
+  "CS_Comic_Enter",
+  "CS_Comic_EnterToMovie",
+  "CS_Comic_Exit",
+  "CS_Comic_ExitToSetup",
+  "CS_Comic_ImageOut",
+  "CS_Comic_ImageOutToMovie",
+  "CS_Comic_MovieOut",
+  "CS_Comic_MovieToMovie",
+  "CS_Search_BarDrink",
+  "CS_Search_StartFromLose"
+ ],
+ "p13_command_counts": {
+  "AcceptDialogue": 3,
+  "ChoiceDialogue": 1,
+  "ClearVoiceEffect": 4,
+  "CountUpFamAlcoholMax": 3,
+  "Dialogue": 978,
+  "DialogueNoVoice": 42,
+  "HideDeathCall": 1,
+  "HideEnding": 11,
+  "HideFullscreenMovie": 3,
+  "PauseMovie": 1,
+  "PlayBGM": 38,
+  "PlayFamAnim": 95,
+  "PlayFamAnimKeepCamera": 2,
+  "PlayFamAnimNoVoice": 6,
+  "PlayFamTrickCutIn": 1,
+  "PlayFullscreenFlipbook": 1,
+  "PlayFullscreenMovie": 9,
+  "PlayMovie": 13,
+  "PlaySE": 116,
+  "PlaySearchFamAnim": 309,
+  "PlaySequence": 1,
+  "PlaySkillMovie": 2,
+  "PlayStaffRoll": 2,
+  "PreloadFamAnim": 2,
+  "PreloadFamTrickCutIn": 1,
+  "PreloadMovie": 2,
+  "SetBGMVolume": 59,
+  "SetChallengeBGMLevel": 5,
+  "SetVoiceEffect": 4,
+  "ShowBoardPlayerAlcoholMaxPreview": 1,
+  "ShowComicFlipbook": 3,
+  "ShowDeathCall": 1,
+  "ShowEnding": 11,
+  "StopBGM": 24,
+  "StopFullscreenFlipbook": 1,
+  "StopMovie": 1,
+  "StopSE": 4,
+  "VanishActor": 1,
+  "VoiceSyncDialogue": 12,
+  "WaitFullscreenMovie": 4,
+
+### p20_av_cue_table
+{
+ "assets_missing_from_catalog": [
+  "/Game/Bacchus/Audio/BGM/SC_bgm210_Once"
+ ],
+ "counts": {
+  "entries": 109,
+  "play_bgm": 27,
+  "play_se": 82,
+  "scripts": 50
+ },
+ "loop_assets_not_orig_loop": [
+  "SC_bgm210_Once|bgm"
+ ],
+ "loop_entries": [
+  {
+   "action": "play",
+   "asset": "/Game/Bacchus/Audio/BGM/bgm130",
+   "category": "bgm",
+   "channel": "bgm",
+   "command": "PlayBGM",
+   "cue": "bgm/bgm130",
+   "export_index": 45,
+   "loop": true,
+   "order": 29
+  },
+  {
+   "action": "play",
+   "asset": "/Game/Bacchus/Audio/BGM/bgm010",
+   "category": "bgm",
+   "channel": "bgm",
+   "command": "PlayBGM",
+   "cue": "bgm/bgm010",
+   "export_index": 15,
+   "loop": true,
+   "order": 5
+  },
+  {
+   "action": "play",
+   "asset": "/Game/Bacchus/Audio/BGM/bgm070",
+   "category": "bgm",
+   "channel": "bgm",
+   "command": "PlayBGM",
+   "cue": "bgm/bgm070",
+   "export_index": 16,
+   "loop": true,
+   "order": 15
+  },
+  {
+   "action": "play",
+   "asset": "/Game/Bacchus/Audio/BGM/bgm150_2",
+   "category": "bgm",
+   "channel": "bgm",
+   "command": "PlayBGM",
+   "cue": "bgm/bgm150_2",
+   "export_index": 34,
+   "loop": true,
+   "order": 105
+  },
+  {
+   "action": "play",
+   "asset": "/Game/Bacchus/Audio/BGM/bgm130",
+   "category": "bgm",
+   "channel": "bgm",
+   "command": "PlayBGM",
+   "cue": "bgm/bgm130",
+   "export_index": 15,
+   "loop": true,
+   "order": 12
+  },
+  {
+   "action": "play",
+   "asset": "/Game/Bacchus/Audio/BGM/bgm200",
+   "category": "bgm",
+   "channel": "bgm",
+   "command": "PlayBGM",
+   "cue": "bgm/bgm200",
+   "export_index": 16,
+   "loop": true,
+   "order": 32
+  },
+  {
+   "action": "play",
+   "asset": "/Game/Bacchus/Audio/BGM/bgm110",
+   "category": "bgm",
+   "channel": "bgm",
+   "command": "PlayBGM",
+   "cue": "bgm/bgm110",
+   "export_index": 21,
+   "loop": true,
+   "order": 8
+  },
+  {
+   "action": "play",
+   "asset": "/Game/Bacchus/Audio/BGM/bgm200",
+   "category": "bgm",
+   "channel": "bgm",
+   "command": "PlayBGM",
+   "cue": "bgm/bgm200",
+   "export_index": 9,
+   "loop": true,
+   "order": 18
+  },
+  {
+   "action": "play",
+   "asset": "/Game/Bacchus/Audio/BGM/bgm180",
+   "category": "bgm",
+   "channel": "bgm",
+   "command": "PlayBGM",
+   "cue": "bgm/bgm180",
+   "export_index": 27,
+   "loop": true,
+   "order": 9
+  },
+  {
+   "action": "play",
+   "asset": "/Game/Bacchus/Audio/BGM/bgm200",
+   "category": "bgm",
+   "channel": "bgm",
+   "command": "PlayBGM",
+   "cue": "bgm/bgm200",
+   "export_index": 26,
+   "loop": true,
+   "order": 74
+  },
+  {
+   "action": "one_shot",
+   "asset": "/Game/Bacchus/Audio/SE/T_PRERENDER_PAINFUL",
+   "category": "se",
+   "channel": "se",
+   "command": "PlaySE",
+   "cue": "se/T_PRERENDER_PAINFUL",
+   "export_index": 28,
+   "loop": true,
+   "name": "Painful",
+   "order": 42,
+   "volume": 1.0
+  },
+  {
+   "action": "play",
+   "asset": "/Game/Bacchus/Audio/BGM/bgm190",
+   "category": "bgm",
+   "channel": "bgm",
+   "command": "PlayBGM",
+   "cue": "bgm/bgm190",
+   "export_index": 22,
+   "loop": true,
+   "order": 6
+  },
+  {
+   "action": "play",
+   "asset": "/Game/Bacchus/Audio/BGM/bgm190",
+   "category": "bgm",
+   "channel": "bgm",
+   "command": "PlayBGM",
+   "cue": "bgm/bgm190",
+   "export_index": 27,
+   "loop": true,
+   "order": 44
+  },
+  {
+   "action": "play",
+   "asset": "/Game/Bacchus/Audio/BGM/bgm170",
+   "category": "bgm",
+   "channel": "bgm",
+   "command": "PlayBGM",
+   "cue": "bgm/bgm170",
+   "export_index": 19,
+   "loop": true,
+   "order": 35
+  },
+  {
+   "action": "play",
+   "asset": "/Game/Bacchus/Audio/BGM/bgm1

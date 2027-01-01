@@ -1,0 +1,3804 @@
+{
+ "schema": "par10.p10cd-audit/1",
+ "generated_utc": "2027-01-01T03:21:55.555254+00:00",
+ "candidate_source": {
+  "worktree": "C:\\dgps4-a53\\work\\wt_p95",
+  "head": "a520f1f10b4615923f5560f90e2937974afea171",
+  "head_subject": "p95 owner: reconcile release_signoff prerequisites/status to p93 final v2.1 delivery and clear p29 stale doc anchors (verify_p29 PASS_WITH_PENDING)",
+  "dirty_tracked_files": 0
+ },
+ "inputs": {
+  "fresh_trace": {
+   "path": "C:\\dgps4-a53\\work\\par10\\p20_trace_rerun.jsonl",
+   "bytes": 99258,
+   "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+  },
+  "committed_trace": {
+   "path": "C:\\dgps4-a53\\work\\wt_p95\\analysis\\parity\\p20_full_playthrough.trace.jsonl",
+   "bytes": 99102,
+   "sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8"
+  },
+  "trace_golden": {
+   "path": "C:\\dgps4-a53\\work\\wt_p95\\analysis\\parity\\p20_trace_golden.json",
+   "bytes": 2595,
+   "sha256": "48d7869389cc875c0ee6634ab586535c903063040b4636927e3c3acf165bee76"
+  },
+  "fresh_summary": {
+   "path": "C:\\dgps4-a53\\work\\par10\\p20_summary_rerun.json",
+   "bytes": 2189,
+   "sha256": "02991068deea3e4b00ee5ee231b595376c5eb8cc77de011c77c655b90dc26608"
+  },
+  "check_golden_result": {
+   "path": "C:\\dgps4-a53\\work\\par10\\p20_check_golden_rerun.json",
+   "bytes": 2106,
+   "sha256": "002e21f1015c9a32bf791728f8288a6d7a36e860a4a14dd97368cd0552d7c504"
+  },
+  "p20_av_cue_table": {
+   "path": "C:\\dgps4-a53\\work\\wt_p95\\analysis\\parity\\p20_av_cue_table.json",
+   "bytes": 25213,
+   "sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052"
+  },
+  "p20_original_goldens": {
+   "path": "C:\\dgps4-a53\\work\\wt_p95\\analysis\\parity\\p20_original_goldens.json",
+   "bytes": 26274,
+   "sha256": "8efa80afc9fbb01bee46e9291c3494a83575fd2280abe35c12abed5b4a6d4a13"
+  },
+  "p13_av_cues_recovered": {
+   "path": "C:\\dgps4-a53\\work\\par10\\av_cues_recovered.json",
+   "bytes": 6852781,
+   "sha256": "25f47d646129ac437d171a33358c6ec7e9cf89024f5481737607dd5f15f73b73"
+  }
+ },
+ "trace_compare": {
+  "fresh": {
+   "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+   "bytes": 99258,
+   "records": 733,
+   "record_types": {
+    "audio": 14,
+    "event": 558,
+    "header": 1,
+    "input": 39,
+    "save": 8,
+    "score": 4,
+    "state": 74,
+    "summary": 1,
+    "ui": 32,
+    "video": 2
+   }
+  },
+  "committed": {
+   "sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+   "bytes": 99102,
+   "records": 732,
+   "record_types": {
+    "audio": 14,
+    "event": 557,
+    "header": 1,
+    "input": 39,
+    "save": 8,
+    "score": 4,
+    "state": 74,
+    "summary": 1,
+    "ui": 32,
+    "video": 2
+   }
+  },
+  "golden": {
+   "trace_sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+   "trace_bytes": 99102,
+   "records": 732
+  },
+  "fresh_summary_sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+  "fresh_summary_ok": true,
+  "header_equal": false,
+  "summary_record_equal": false,
+  "audio_video_records_equal_committed_vs_fresh": true,
+  "audio_video_record_count": 16,
+  "normalized_body_only_committed": [
+   {
+    "data": {
+     "state": "Cheer"
+    },
+    "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=1/14",
+    "name": "drink",
+    "tick": 2575,
+    "type": "event"
+   },
+   {
+    "data": {
+     "state": "Cheer"
+    },
+    "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=2/14",
+    "name": "drink",
+    "tick": 2580,
+    "type": "event"
+   },
+   {
+    "data": {
+     "state": "Cheer"
+    },
+    "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=3/14",
+    "name": "drink",
+    "tick": 2585,
+    "type": "event"
+   },
+   {
+    "data": {
+     "state": "Cheer"
+    },
+    "detail": "actor=Fam drink=40 delta=18 outcome=Busted intoxication=118/14",
+    "name": "drink",
+    "tick": 2590,
+    "type": "event"
+   },
+   {
+    "data": {
+     "state": "Cheer"
+    },
+    "detail": "actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/14",
+    "name": "drink",
+    "tick": 2596,
+    "type": "event"
+   },
+   {
+    "data": {
+     "state": "Cheer"
+    },
+    "detail": "actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/14",
+    "name": "drink",
+    "tick": 2601,
+    "type": "event"
+   },
+   {
+    "action": "save",
+    "result": "ok",
+    "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+    "size": 5752,
+    "slot": "GameData",
+    "tick": 2651,
+    "type": "save"
+   },
+   {
+    "action": "load",
+    "result": "ok",
+    "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+    "size": 5752,
+    "slot": "GameData",
+    "tick": 2671,
+    "type": "save"
+   }
+  ],
+  "normalized_body_only_fresh": [
+   {
+    "data": {
+     "state": "Start"
+    },
+    "detail": "level=1 round=1 fam_alcohol_max=6 round_cost_base=10 hard=false",
+    "name": "level_runtime",
+    "tick": 2571,
+    "type": "event"
+   },
+   {
+    "data": {
+     "state": "Cheer"
+    },
+    "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=1/6",
+    "name": "drink",
+    "tick": 2575,
+    "type": "event"
+   },
+   {
+    "data": {
+     "state": "Cheer"
+    },
+    "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=2/6",
+    "name": "drink",
+    "tick": 2580,
+    "type": "event"
+   },
+   {
+    "data": {
+     "state": "Cheer"
+    },
+    "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=3/6",
+    "name": "drink",
+    "tick": 2585,
+    "type": "event"
+   },
+   {
+    "data": {
+     "state": "Cheer"
+    },
+    "detail": "actor=Fam drink=40 delta=18 outcome=Busted intoxication=118/6",
+    "name": "drink",
+    "tick": 2590,
+    "type": "event"
+   },
+   {
+    "data": {
+     "state": "Cheer"
+    },
+    "detail": "actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/6",
+    "name": "drink",
+    "tick": 2596,
+    "type": "event"
+   },
+   {
+    "data": {
+     "state": "Cheer"
+    },
+    "detail": "actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/6",
+    "name": "drink",
+    "tick": 2601,
+    "type": "event"
+   },
+   {
+    "action": "save",
+    "result": "ok",
+    "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+    "size": 4623,
+    "slot": "GameData",
+    "tick": 2651,
+    "type": "save"
+   },
+   {
+    "action": "load",
+    "result": "ok",
+    "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+    "size": 4623,
+    "slot": "GameData",
+    "tick": 2671,
+    "type": "save"
+   }
+  ],
+  "check_golden_against_committed_golden": {
+   "pass": false,
+   "validation_pass": true,
+   "mismatches": [
+    "trace_sha256: golden='8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8' actual='47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58'",
+    "trace_bytes: golden=99102 actual=99258",
+    "records: golden=732 actual=733",
+    "record_counts: golden={'audio': 14, 'event': 557, 'header': 1, 'input': 39, 'save': 8, 'score': 4, 'state': 74, 'summary': 1, 'ui': 32, 'video': 2} actual={'audio': 14, 'event': 558, 'header': 1, 'input': 39, 'save': 8, 'score': 4, 'state': 74, 'summary': 1, 'ui': 32, 'video': 2}",
+    "cues: golden={'audio': 14, 'event': 557, 'input': 39, 'save': 8, 'ui': 32, 'video': 2} actual={'input': 39, 'event': 558, 'audio': 14, 'video': 2, 'ui': 32, 'save': 8}",
+    "save_load: digest/matches differ from golden"
+   ]
+  },
+  "conclusion": "Committed p20 trace/golden are stale relative to p95 tip: fresh rerun adds 1 level_runtime event at tick 2571, emits Fam drink intoxication denominators /6 instead of /14 (6 drink records), shifts event seq by +1 after tick 2571, and writes a smaller GameData save (4623 B sha 7d65aa32... vs 5752 B sha 7a3a1ba2...); all 14 audio + 2 video records are byte-identical between committed and fresh traces."
+ },
+ "audio_video_records": {
+  "tick_rate_hz": 60,
+  "tick_rate_evidence": "src/boot_harness/boot_harness.h:55 inline constexpr int kTickRate = 60; boot_harness.cpp:1323 logo_duration_ticks_ = llround(duration_seconds * kTickRate)",
+  "audio_records": [
+   {
+    "action": "play",
+    "channel": "bgm",
+    "cue": "bgm/bgm010",
+    "loop": true,
+    "tick": 2571,
+    "type": "audio"
+   },
+   {
+    "action": "one_shot",
+    "channel": "se",
+    "cue": "se/ArtNext",
+    "loop": false,
+    "tick": 2571,
+    "type": "audio",
+    "volume": 1
+   },
+   {
+    "action": "play",
+    "channel": "bgm",
+    "cue": "bgm/bgm070",
+    "loop": true,
+    "tick": 2571,
+    "type": "audio"
+   },
+   {
+    "action": "one_shot",
+    "channel": "se",
+    "cue": "se/CloseBarDoor",
+    "loop": false,
+    "tick": 2571,
+    "type": "audio",
+    "volume": 1
+   },
+   {
+    "action": "one_shot",
+    "channel": "se",
+    "cue": "se/ArtNext",
+    "loop": false,
+    "tick": 2571,
+    "type": "audio",
+    "volume": 1
+   },
+   {
+    "action": "one_shot",
+    "channel": "se",
+    "cue": "se/JustLocked",
+    "loop": false,
+    "tick": 2571,
+    "type": "audio",
+    "volume": 1
+   },
+   {
+    "action": "one_shot",
+    "channel": "me",
+    "cue": "me/me002",
+    "loop": false,
+    "tick": 2590,
+    "type": "audio",
+    "volume": 1
+   },
+   {
+    "action": "play",
+    "channel": "bgm",
+    "cue": "bgm/bgm130",
+    "loop": true,
+    "tick": 2590,
+    "type": "audio"
+   },
+   {
+    "action": "play",
+    "channel": "bgm",
+    "cue": "bgm/bgm130",
+    "loop": true,
+    "tick": 2590,
+    "type": "audio"
+   },
+   {
+    "action": "one_shot",
+    "channel": "me",
+    "cue": "me/me004",
+    "loop": false,
+    "tick": 2596,
+    "type": "audio",
+    "volume": 1
+   },
+   {
+    "action": "one_shot",
+    "channel": "se",
+    "cue": "se/Blackout",
+    "loop": false,
+    "tick": 2596,
+    "type": "audio",
+    "volume": 1
+   },
+   {
+    "action": "one_shot",
+    "channel": "me",
+    "cue": "me/me004",
+    "loop": false,
+    "tick": 2601,
+    "type": "audio",
+    "volume": 1
+   },
+   {
+    "action": "one_shot",
+    "channel": "se",
+    "cue": "se/Playerlimit",
+    "loop": false,
+    "tick": 2601,
+    "type": "audio",
+    "volume": 1
+   },
+   {
+    "action": "play",
+    "channel": "bgm",
+    "cue": "bgm/bgm200",
+    "loop": true,
+    "tick": 2601,
+    "type": "audio"
+   }
+  ],
+  "video_records": [
+   {
+    "action": "play",
+    "asset": "T_PRERENDER_OP_EN",
+    "duration_ticks": 2433,
+    "loop": false,
+    "tick": 56,
+    "type": "video"
+   },
+   {
+    "action": "end",
+    "asset": "T_PRERENDER_OP_EN",
+    "duration_ticks": 2433,
+    "tick": 2489,
+    "type": "video"
+   }
+  ],
+  "audio_tick_range": [
+   2571,
+   2601
+  ],
+  "first_audio_tick": 2571,
+  "last_audio_tick": 2601,
+  "video_play_tick": 56,
+  "video_end_tick": 2489,
+  "video_duration_ticks": 2433,
+  "video_play_seconds": 0.9333,
+  "video_end_seconds": 41.4833,
+  "gap_video_end_to_first_audio_ticks": 82,
+  "gap_video_end_to_first_audio_seconds": 1.3667,
+  "video_audio_overlap": false,
+  "video_note": "Only video record is the boot logo T_PRERENDER_OP_EN; CS_EVENT_END03_00 (PlayMovie x3, WaitMovieTime x2) has a p20_av_cue_table entry but is not dispatched in the p20 host trace."
+ },
+ "trace_script_dispatches": [
+  {
+   "tick": 2571,
+   "detail": "CS_EVENT_000_00 async",
+   "state": "MapEntry"
+  },
+  {
+   "tick": 2571,
+   "detail": "CS_Battle_Start sync",
+   "state": "Start"
+  },
+  {
+   "tick": 2571,
+   "detail": "CS_Battle_Bottle_Wait_Select sync",
+   "state": "PlayDrinkToBoard"
+  },
+  {
+   "tick": 2572,
+   "detail": "CS_Battle_Bottle_Confirm sync",
+   "state": "PlayDrinkToBoard"
+  },
+  {
+   "tick": 2572,
+   "detail": "CS_Battle_Trick_Wait_Select sync",
+   "state": "SelectTrickCard"
+  },
+  {
+   "tick": 2573,
+   "detail": "CS_Battle_Trick_Select_End sync",
+   "state": "SelectTrickCard"
+  },
+  {
+   "tick": 2573,
+   "detail": "CS_Battle_Glass_Wait_Select sync",
+   "state": "SelectGlassPlayer"
+  },
+  {
+   "tick": 2574,
+   "detail": "CS_Battle_Glass_Selected sync",
+   "state": "SelectGlassPlayer"
+  },
+  {
+   "tick": 2575,
+   "detail": "CS_Battle_Cheers sync",
+   "state": "Cheer"
+  },
+  {
+   "tick": 2575,
+   "detail": "CS_Battle_Judge_Start sync",
+   "state": "Cheer"
+  },
+  {
+   "tick": 2576,
+   "detail": "CS_Battle_Bottle_Wait_Select sync",
+   "state": "PlayDrinkToBoard"
+  },
+  {
+   "tick": 2577,
+   "detail": "CS_Battle_Bottle_Confirm sync",
+   "state": "PlayDrinkToBoard"
+  },
+  {
+   "tick": 2577,
+   "detail": "CS_Battle_Trick_Wait_Select sync",
+   "state": "SelectTrickCard"
+  },
+  {
+   "tick": 2578,
+   "detail": "CS_Battle_Trick_Select_End sync",
+   "state": "SelectTrickCard"
+  },
+  {
+   "tick": 2578,
+   "detail": "CS_Battle_Glass_Wait_Select sync",
+   "state": "SelectGlassPlayer"
+  },
+  {
+   "tick": 2579,
+   "detail": "CS_Battle_Glass_Selected sync",
+   "state": "SelectGlassPlayer"
+  },
+  {
+   "tick": 2580,
+   "detail": "CS_Battle_Cheers sync",
+   "state": "Cheer"
+  },
+  {
+   "tick": 2580,
+   "detail": "CS_Battle_Judge_Start sync",
+   "state": "Cheer"
+  },
+  {
+   "tick": 2581,
+   "detail": "CS_Battle_Bottle_Wait_Select sync",
+   "state": "PlayDrinkToBoard"
+  },
+  {
+   "tick": 2582,
+   "detail": "CS_Battle_Bottle_Confirm sync",
+   "state": "PlayDrinkToBoard"
+  },
+  {
+   "tick": 2582,
+   "detail": "CS_Battle_Trick_Wait_Select sync",
+   "state": "SelectTrickCard"
+  },
+  {
+   "tick": 2583,
+   "detail": "CS_Battle_Trick_Select_End sync",
+   "state": "SelectTrickCard"
+  },
+  {
+   "tick": 2583,
+   "detail": "CS_Battle_Glass_Wait_Select sync",
+   "state": "SelectGlassPlayer"
+  },
+  {
+   "tick": 2584,
+   "detail": "CS_Battle_Glass_Selected sync",
+   "state": "SelectGlassPlayer"
+  },
+  {
+   "tick": 2585,
+   "detail": "CS_Battle_Cheers sync",
+   "state": "Cheer"
+  },
+  {
+   "tick": 2585,
+   "detail": "CS_Battle_Judge_Start sync",
+   "state": "Cheer"
+  },
+  {
+   "tick": 2586,
+   "detail": "CS_Battle_FamRule_CutIn async",
+   "state": "SuggestChangeRules"
+  },
+  {
+   "tick": 2586,
+   "detail": "CS_Battle_FamRule_Suggest sync",
+   "state": "SuggestChangeRules"
+  },
+  {
+   "tick": 2586,
+   "detail": "CS_Battle_Bottle_Wait_Select sync",
+   "state": "PlayDrinkToBoard"
+  },
+  {
+   "tick": 2587,
+   "detail": "CS_Battle_Bottle_Confirm sync",
+   "state": "PlayDrinkToBoard"
+  },
+  {
+   "tick": 2587,
+   "detail": "CS_Battle_Trick_Wait_Select sync",
+   "state": "SelectTrickCard"
+  },
+  {
+   "tick": 2588,
+   "detail": "CS_Battle_Trick_Select_End sync",
+   "state": "SelectTrickCard"
+  },
+  {
+   "tick": 2588,
+   "detail": "CS_Battle_Glass_Wait_Select sync",
+   "state": "SelectGlassPlayer"
+  },
+  {
+   "tick": 2589,
+   "detail": "CS_Battle_Glass_Selected sync",
+   "state": "SelectGlassPlayer"
+  },
+  {
+   "tick": 2590,
+   "detail": "CS_Battle_Cheers sync",
+   "state": "Cheer"
+  },
+  {
+   "tick": 2590,
+   "detail": "CS_Battle_Judge_Start sync",
+   "state": "Cheer"
+  },
+  {
+   "tick": 2590,
+   "detail": "CS_EVENT_010_00 async",
+   "state": "BustBartender"
+  },
+  {
+   "tick": 2590,
+   "detail": "CS_Battle_Win sync",
+   "state": "BustBartender"
+  },
+  {
+   "tick": 2592,
+   "detail": "CS_Battle_Bottle_Wait_Select sync",
+   "state": "PlayDrinkToBoard"
+  },
+  {
+   "tick": 2593,
+   "detail": "CS_Battle_Bottle_Confirm sync",
+   "state": "PlayDrinkToBoard"
+  },
+  {
+   "tick": 2593,
+   "detail": "CS_Battle_Trick_Wait_Select sync",
+   "state": "SelectTrickCard"
+  },
+  {
+   "tick": 2594,
+   "detail": "CS_Battle_Trick_Select_End sync",
+   "state": "SelectTrickCard"
+  },
+  {
+   "tick": 2594,
+   "detail": "CS_Battle_Glass_Wait_Select sync",
+   "state": "SelectGlassPlayer"
+  },
+  {
+   "tick": 2595,
+   "detail": "CS_Battle_Glass_Selected sync",
+   "state": "SelectGlassPlayer"
+  },
+  {
+   "tick": 2596,
+   "detail": "CS_Battle_Cheers sync",
+   "state": "Cheer"
+  },
+  {
+   "tick": 2596,
+   "detail": "CS_Battle_Judge_Start sync",
+   "state": "Cheer"
+  },
+  {
+   "tick": 2596,
+   "detail": "CS_Battle_Lose async",
+   "state": "BustPlayer"
+  },
+  {
+   "tick": 2597,
+   "detail": "CS_Battle_Bottle_Wait_Select sync",
+   "state": "PlayDrinkToBoard"
+  },
+  {
+   "tick": 2598,
+   "detail": "CS_Battle_Bottle_Confirm sync",
+   "state": "PlayDrinkToBoard"
+  },
+  {
+   "tick": 2598,
+   "detail": "CS_Battle_Trick_Wait_Select sync",
+   "state": "SelectTrickCard"
+  },
+  {
+   "tick": 2599,
+   "detail": "CS_Battle_Trick_Select_End sync",
+   "state": "SelectTrickCard"
+  },
+  {
+   "tick": 2599,
+   "detail": "CS_Battle_Glass_Wait_Select sync",
+   "state": "SelectGlassPlayer"
+  },
+  {
+   "tick": 2600,
+   "detail": "CS_Battle_Glass_Selected sync",
+   "state": "SelectGlassPlayer"
+  },
+  {
+   "tick": 2601,
+   "detail": "CS_Battle_Cheers sync",
+   "state": "Cheer"
+  },
+  {
+   "tick": 2601,
+   "detail": "CS_Battle_Judge_Start sync",
+   "state": "Cheer"
+  },
+  {
+   "tick": 2601,
+   "detail": "CS_EVENT_020_00 async",
+   "state": "BustPlayer"
+  },
+  {
+   "tick": 2601,
+   "detail": "CS_Battle_GameOver async",
+   "state": "GameOver"
+  }
+ ],
+ "executed_audio_scripts": [
+  "CS_EVENT_000_00",
+  "CS_EVENT_010_00",
+  "CS_EVENT_020_00",
+  "CS_Battle_Win",
+  "CS_Battle_Lose"
+ ],
+ "dispatch_ticks_for_audio_scripts": {
+  "2571": [
+   "CS_EVENT_000_00"
+  ],
+  "2590": [
+   "CS_Battle_Win",
+   "CS_EVENT_010_00"
+  ],
+  "2596": [
+   "CS_Battle_Lose"
+  ],
+  "2601": [
+   "CS_EVENT_020_00"
+  ]
+ },
+ "recovered_scripts": {
+  "CS_EVENT_000_00": {
+   "cue_counts_by_command": {
+    "Dialogue": 5,
+    "PlayBGM": 2,
+    "PlaySE": 4,
+    "StopBGM": 1
+   },
+   "cue_event_count": 12,
+   "has_video_cues": false,
+   "commands": [
+    {
+     "export_index": 30,
+     "command": "StopBGM",
+     "action": "stop",
+     "asset_names": [],
+     "asset_categories": [],
+     "unconditional_top_level": false,
+     "branch_depth": 3,
+     "blockers": [],
+     "effective_properties": {
+      "FadeOutTime": 1.0
+     }
+    },
+    {
+     "export_index": 15,
+     "command": "PlayBGM",
+     "action": "play",
+     "asset_names": [
+      "bgm010"
+     ],
+     "asset_categories": [
+      "bgm"
+     ],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "FadeInTime": 1.0,
+      "FadeOutTime": 1.0,
+      "Sound": "/Game/Bacchus/Audio/BGM/bgm010",
+      "bKeepAfterScriptEnd": false
+     }
+    },
+    {
+     "export_index": 17,
+     "command": "PlaySE",
+     "action": "play",
+     "asset_names": [
+      "ArtNext"
+     ],
+     "asset_categories": [
+      "se"
+     ],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "FadeInTime": 0.0,
+      "Loop": false,
+      "Name": "",
+      "Sound": "/Game/Bacchus/Audio/SE/ArtNext",
+      "Volume": 1.0,
+      "bKeepAfterScriptEnd": false
+     }
+    },
+    {
+     "export_index": 16,
+     "command": "PlayBGM",
+     "action": "play",
+     "asset_names": [
+      "bgm070"
+     ],
+     "asset_categories": [
+      "bgm"
+     ],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "FadeInTime": 2.0,
+      "FadeOutTime": 1.0,
+      "Sound": "/Game/Bacchus/Audio/BGM/bgm070",
+      "bKeepAfterScriptEnd": false
+     }
+    },
+    {
+     "export_index": 18,
+     "command": "PlaySE",
+     "action": "play",
+     "asset_names": [
+      "CloseBarDoor"
+     ],
+     "asset_categories": [
+      "se"
+     ],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "FadeInTime": 0.0,
+      "Loop": false,
+      "Name": "",
+      "Sound": "/Game/Bacchus/Audio/SE/CloseBarDoor",
+      "Volume": 1.0,
+      "bKeepAfterScriptEnd": false
+     }
+    },
+    {
+     "export_index": 19,
+     "command": "PlaySE",
+     "action": "play",
+     "asset_names": [
+      "ArtNext"
+     ],
+     "asset_categories": [
+      "se"
+     ],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "FadeInTime": 0.0,
+      "Loop": false,
+      "Name": "",
+      "Sound": "/Game/Bacchus/Audio/SE/ArtNext",
+      "Volume": 1.0,
+      "bKeepAfterScriptEnd": false
+     }
+    },
+    {
+     "export_index": 20,
+     "command": "PlaySE",
+     "action": "play",
+     "asset_names": [
+      "JustLocked"
+     ],
+     "asset_categories": [
+      "se"
+     ],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "FadeInTime": 0.0,
+      "Loop": false,
+      "Name": "",
+      "Sound": "/Game/Bacchus/Audio/SE/JustLocked",
+      "Volume": 1.0,
+      "bKeepAfterScriptEnd": false
+     }
+    }
+   ]
+  },
+  "CS_EVENT_010_00": {
+   "cue_counts_by_command": {
+    "Dialogue": 9,
+    "PlayBGM": 1,
+    "PlayFamAnim": 5,
+    "PlaySE": 1,
+    "SetBGMVolume": 2,
+    "StopBGM": 1
+   },
+   "cue_event_count": 19,
+   "has_video_cues": false,
+   "commands": [
+    {
+     "export_index": 23,
+     "command": "SetBGMVolume",
+     "action": "set_volume",
+     "asset_names": [],
+     "asset_categories": [],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "Duration": 0.3,
+      "Volume": 0.0,
+      "Wait": false
+     }
+    },
+    {
+     "export_index": 21,
+     "command": "PlaySE",
+     "action": "play",
+     "asset_names": [
+      "me002"
+     ],
+     "asset_categories": [
+      "me"
+     ],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "FadeInTime": 0.0,
+      "Loop": false,
+      "Name": "",
+      "Sound": "/Game/Bacchus/Audio/ME/me002",
+      "Volume": 1.0,
+      "bKeepAfterScriptEnd": false
+     }
+    },
+    {
+     "export_index": 24,
+     "command": "SetBGMVolume",
+     "action": "set_volume",
+     "asset_names": [],
+     "asset_categories": [],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "Duration": 0.3,
+      "Volume": 1.0,
+      "Wait": false
+     }
+    },
+    {
+     "export_index": 15,
+     "command": "PlayBGM",
+     "action": "play",
+     "asset_names": [
+      "bgm130"
+     ],
+     "asset_categories": [
+      "bgm"
+     ],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "FadeInTime": 1.0,
+      "FadeOutTime": 1.0,
+      "Sound": "/Game/Bacchus/Audio/BGM/bgm130",
+      "bKeepAfterScriptEnd": false
+     }
+    },
+    {
+     "export_index": 29,
+     "command": "StopBGM",
+     "action": "stop",
+     "asset_names": [],
+     "asset_categories": [],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "FadeOutTime": 1.0
+     }
+    }
+   ]
+  },
+  "CS_EVENT_020_00": {
+   "cue_counts_by_command": {
+    "Dialogue": 7,
+    "PlayBGM": 1,
+    "PlayFamAnim": 1,
+    "PlaySE": 2,
+    "SetBGMVolume": 2
+   },
+   "cue_event_count": 13,
+   "has_video_cues": false,
+   "commands": [
+    {
+     "export_index": 20,
+     "command": "SetBGMVolume",
+     "action": "set_volume",
+     "asset_names": [],
+     "asset_categories": [],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "Duration": 0.3,
+      "Volume": 0.0,
+      "Wait": false
+     }
+    },
+    {
+     "export_index": 18,
+     "command": "PlaySE",
+     "action": "play",
+     "asset_names": [
+      "me004"
+     ],
+     "asset_categories": [
+      "me"
+     ],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "FadeInTime": 0.0,
+      "Loop": false,
+      "Name": "",
+      "Sound": "/Game/Bacchus/Audio/ME/me004",
+      "Volume": 1.0,
+      "bKeepAfterScriptEnd": false
+     }
+    },
+    {
+     "export_index": 19,
+     "command": "PlaySE",
+     "action": "play",
+     "asset_names": [
+      "Playerlimit"
+     ],
+     "asset_categories": [
+      "se"
+     ],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "FadeInTime": 0.0,
+      "Loop": false,
+      "Name": "",
+      "Sound": "/Game/Bacchus/Audio/SE/Playerlimit",
+      "Volume": 1.0,
+      "bKeepAfterScriptEnd": false
+     }
+    },
+    {
+     "export_index": 16,
+     "command": "PlayBGM",
+     "action": "play",
+     "asset_names": [
+      "bgm200"
+     ],
+     "asset_categories": [
+      "bgm"
+     ],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "FadeInTime": 1.0,
+      "FadeOutTime": 1.0,
+      "Sound": "/Game/Bacchus/Audio/BGM/bgm200",
+      "bKeepAfterScriptEnd": true
+     }
+    },
+    {
+     "export_index": 21,
+     "command": "SetBGMVolume",
+     "action": "set_volume",
+     "asset_names": [],
+     "asset_categories": [],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "Duration": 0.5,
+      "Volume": 1.0,
+      "Wait": false
+     }
+    }
+   ]
+  },
+  "CS_Battle_Win": {
+   "cue_counts_by_command": {
+    "Dialogue": 34,
+    "PlayBGM": 1,
+    "PlayFamAnim": 4,
+    "PlaySE": 5,
+    "PreloadFamAnim": 1,
+    "SetBGMVolume": 5,
+    "StopBGM": 2,
+    "VoiceSyncDialogue": 2
+   },
+   "cue_event_count": 54,
+   "has_video_cues": false,
+   "commands": [
+    {
+     "export_index": 57,
+     "command": "SetBGMVolume",
+     "action": "set_volume",
+     "asset_names": [],
+     "asset_categories": [],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "Duration": 0.3,
+      "Volume": 0.0,
+      "Wait": false
+     }
+    },
+    {
+     "export_index": 50,
+     "command": "PlaySE",
+     "action": "play",
+     "asset_names": [
+      "me002"
+     ],
+     "asset_categories": [
+      "me"
+     ],
+     "unconditional_top_level": false,
+     "branch_depth": 4,
+     "blockers": [],
+     "effective_properties": {
+      "FadeInTime": 0.0,
+      "Loop": false,
+      "Name": "",
+      "Sound": "/Game/Bacchus/Audio/ME/me002",
+      "Volume": 1.0,
+      "bKeepAfterScriptEnd": false
+     }
+    },
+    {
+     "export_index": 52,
+     "command": "PlaySE",
+     "action": "play",
+     "asset_names": [
+      "LEVEL4_OVERKILL_PUKE_SE"
+     ],
+     "asset_categories": [
+      "se"
+     ],
+     "unconditional_top_level": false,
+     "branch_depth": 5,
+     "blockers": [],
+     "effective_properties": {
+      "FadeInTime": 0.0,
+      "Loop": false,
+      "Name": "OverkillVoice",
+      "Sound": "/Game/Bacchus/Audio/SE/LEVEL4_OVERKILL_PUKE_SE",
+      "Volume": 1.0,
+      "bKeepAfterScriptEnd": false
+     }
+    },
+    {
+     "export_index": 53,
+     "command": "PlaySE",
+     "action": "play",
+     "asset_names": [
+      "BATTLE_WIN_PHASE010_010"
+     ],
+     "asset_categories": [
+      "voice"
+     ],
+     "unconditional_top_level": false,
+     "branch_depth": 7,
+     "blockers": [],
+     "effective_properties": {
+      "FadeInTime": 0.0,
+      "Loop": false,
+      "Name": "OverkillVoice",
+      "Sound": "/Game/Bacchus/Audio/Voice/BATTLE_WIN_PHASE010_010",
+      "Volume": 1.0,
+      "bKeepAfterScriptEnd": false
+     }
+    },
+    {
+     "export_index": 54,
+     "command": "PlaySE",
+     "action": "play",
+     "asset_names": [
+      "BATTLE_WIN_PHASE010_030"
+     ],
+     "asset_categories": [
+      "voice"
+     ],
+     "unconditional_top_level": false,
+     "branch_depth": 7,
+     "blockers": [],
+     "effective_properties": {
+      "FadeInTime": 0.0,
+      "Loop": false,
+      "Name": "OverkillVoice",
+      "Sound": "/Game/Bacchus/Audio/Voice/BATTLE_WIN_PHASE010_030",
+      "Volume": 1.0,
+      "bKeepAfterScriptEnd": false
+     }
+    },
+    {
+     "export_index": 51,
+     "command": "PlaySE",
+     "action": "play",
+     "asset_names": [
+      "me002"
+     ],
+     "asset_categories": [
+      "me"
+     ],
+     "unconditional_top_level": false,
+     "branch_depth": 4,
+     "blockers": [],
+     "effective_properties": {
+      "FadeInTime": 0.0,
+      "Loop": false,
+      "Name": "",
+      "Sound": "/Game/Bacchus/Audio/ME/me002",
+      "Volume": 1.0,
+      "bKeepAfterScriptEnd": false
+     }
+    },
+    {
+     "export_index": 45,
+     "command": "PlayBGM",
+     "action": "play",
+     "asset_names": [
+      "bgm130"
+     ],
+     "asset_categories": [
+      "bgm"
+     ],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "FadeInTime": 1.0,
+      "FadeOutTime": 1.0,
+      "Sound": "/Game/Bacchus/Audio/BGM/bgm130",
+      "bKeepAfterScriptEnd": false
+     }
+    },
+    {
+     "export_index": 58,
+     "command": "SetBGMVolume",
+     "action": "set_volume",
+     "asset_names": [],
+     "asset_categories": [],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "Duration": 1.0,
+      "Volume": 1.0,
+      "Wait": false
+     }
+    },
+    {
+     "export_index": 59,
+     "command": "SetBGMVolume",
+     "action": "set_volume",
+     "asset_names": [],
+     "asset_categories": [],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "Duration": 3.0,
+      "Volume": 0.0,
+      "Wait": false
+     }
+    },
+    {
+     "export_index": 73,
+     "command": "StopBGM",
+     "action": "stop",
+     "asset_names": [],
+     "asset_categories": [],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "FadeOutTime": 1.0
+     }
+    },
+    {
+     "export_index": 60,
+     "command": "SetBGMVolume",
+     "action": "set_volume",
+     "asset_names": [],
+     "asset_categories": [],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "Duration": 1.0,
+      "Volume": 1.0,
+      "Wait": false
+     }
+    },
+    {
+     "export_index": 74,
+     "command": "StopBGM",
+     "action": "stop",
+     "asset_names": [],
+     "asset_categories": [],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "FadeOutTime": 1.0
+     }
+    },
+    {
+     "export_index": 61,
+     "command": "SetBGMVolume",
+     "action": "set_volume",
+     "asset_names": [],
+     "asset_categories": [],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "Duration": 1.0,
+      "Volume": 1.0,
+      "Wait": false
+     }
+    }
+   ]
+  },
+  "CS_Battle_Lose": {
+   "cue_counts_by_command": {
+    "Dialogue": 8,
+    "PlayBGM": 3,
+    "PlayFamAnim": 1,
+    "PlaySE": 2,
+    "SetBGMVolume": 5
+   },
+   "cue_event_count": 19,
+   "has_video_cues": false,
+   "commands": [
+    {
+     "export_index": 17,
+     "command": "SetBGMVolume",
+     "action": "set_volume",
+     "asset_names": [],
+     "asset_categories": [],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "Duration": 0.3,
+      "Volume": 0.0,
+      "Wait": false
+     }
+    },
+    {
+     "export_index": 14,
+     "command": "PlaySE",
+     "action": "play",
+     "asset_names": [
+      "me004"
+     ],
+     "asset_categories": [
+      "me"
+     ],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "FadeInTime": 0.0,
+      "Loop": false,
+      "Name": "",
+      "Sound": "/Game/Bacchus/Audio/ME/me004",
+      "Volume": 1.0,
+      "bKeepAfterScriptEnd": false
+     }
+    },
+    {
+     "export_index": 10,
+     "command": "PlayBGM",
+     "action": "play",
+     "asset_names": [
+      "bgm150_2"
+     ],
+     "asset_categories": [
+      "bgm"
+     ],
+     "unconditional_top_level": false,
+     "branch_depth": 3,
+     "blockers": [],
+     "effective_properties": {
+      "FadeInTime": 1.5,
+      "FadeOutTime": 1.0,
+      "Sound": "/Game/Bacchus/Audio/BGM/bgm150_2",
+      "bKeepAfterScriptEnd": false
+     }
+    },
+    {
+     "export_index": 19,
+     "command": "SetBGMVolume",
+     "action": "set_volume",
+     "asset_names": [],
+     "asset_categories": [],
+     "unconditional_top_level": false,
+     "branch_depth": 3,
+     "blockers": [],
+     "effective_properties": {
+      "Duration": 1.5,
+      "Volume": 1.0,
+      "Wait": false
+     }
+    },
+    {
+     "export_index": 11,
+     "command": "PlayBGM",
+     "action": "play",
+     "asset_names": [
+      "bgm150_2"
+     ],
+     "asset_categories": [
+      "bgm"
+     ],
+     "unconditional_top_level": false,
+     "branch_depth": 3,
+     "blockers": [],
+     "effective_properties": {
+      "FadeInTime": 1.5,
+      "FadeOutTime": 1.0,
+      "Sound": "/Game/Bacchus/Audio/BGM/bgm150_2",
+      "bKeepAfterScriptEnd": false
+     }
+    },
+    {
+     "export_index": 20,
+     "command": "SetBGMVolume",
+     "action": "set_volume",
+     "asset_names": [],
+     "asset_categories": [],
+     "unconditional_top_level": false,
+     "branch_depth": 3,
+     "blockers": [],
+     "effective_properties": {
+      "Duration": 1.5,
+      "Volume": 1.0,
+      "Wait": false
+     }
+    },
+    {
+     "export_index": 12,
+     "command": "PlayBGM",
+     "action": "play",
+     "asset_names": [
+      "bgm150_2"
+     ],
+     "asset_categories": [
+      "bgm"
+     ],
+     "unconditional_top_level": false,
+     "branch_depth": 3,
+     "blockers": [],
+     "effective_properties": {
+      "FadeInTime": 1.5,
+      "FadeOutTime": 1.0,
+      "Sound": "/Game/Bacchus/Audio/BGM/bgm150_2",
+      "bKeepAfterScriptEnd": false
+     }
+    },
+    {
+     "export_index": 21,
+     "command": "SetBGMVolume",
+     "action": "set_volume",
+     "asset_names": [],
+     "asset_categories": [],
+     "unconditional_top_level": false,
+     "branch_depth": 3,
+     "blockers": [],
+     "effective_properties": {
+      "Duration": 1.5,
+      "Volume": 1.0,
+      "Wait": false
+     }
+    },
+    {
+     "export_index": 15,
+     "command": "PlaySE",
+     "action": "play",
+     "asset_names": [
+      "Blackout"
+     ],
+     "asset_categories": [
+      "se"
+     ],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "FadeInTime": 0.0,
+      "Loop": false,
+      "Name": "",
+      "Sound": "/Game/Bacchus/Audio/SE/Blackout",
+      "Volume": 1.0,
+      "bKeepAfterScriptEnd": false
+     }
+    },
+    {
+     "export_index": 18,
+     "command": "SetBGMVolume",
+     "action": "set_volume",
+     "asset_names": [],
+     "asset_categories": [],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "Duration": 1.0,
+      "Volume": 0.0,
+      "Wait": false
+     }
+    }
+   ]
+  },
+  "CS_EVENT_END03_00": {
+   "cue_counts_by_command": {
+    "Dialogue": 10,
+    "HideEnding": 1,
+    "PauseMovie": 1,
+    "PlayBGM": 2,
+    "PlayMovie": 3,
+    "PlaySE": 2,
+    "PreloadMovie": 1,
+    "SetBGMVolume": 1,
+    "ShowComicFlipbook": 2,
+    "ShowEnding": 1,
+    "WaitMovieTime": 2
+   },
+   "cue_event_count": 26,
+   "has_video_cues": true,
+   "commands": [
+    {
+     "export_index": 19,
+     "command": "PlayBGM",
+     "action": "play",
+     "asset_names": [
+      "bgm160"
+     ],
+     "asset_categories": [
+      "bgm"
+     ],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "FadeInTime": 0.5,
+      "FadeOutTime": 1.0,
+      "Sound": "/Game/Bacchus/Audio/BGM/bgm160",
+      "bKeepAfterScriptEnd": true
+     }
+    },
+    {
+     "export_index": 24,
+     "command": "PlaySE",
+     "action": "play",
+     "asset_names": [
+      "KeyPuke"
+     ],
+     "asset_categories": [
+      "se"
+     ],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "FadeInTime": 0.0,
+      "Loop": false,
+      "Name": "",
+      "Sound": "/Game/Bacchus/Audio/SE/KeyPuke",
+      "Volume": 1.0,
+      "bKeepAfterScriptEnd": false
+     }
+    },
+    {
+     "export_index": 21,
+     "command": "PlayMovie",
+     "action": "play",
+     "asset_names": [
+      null
+     ],
+     "asset_categories": [
+      "Player"
+     ],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "AnimationProxy": null,
+      "MaxWaitSeconds": 10.0,
+      "Movie": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_PlayerBloodVomit",
+      "WaitForStart": true
+     }
+    },
+    {
+     "export_index": 34,
+     "command": "WaitMovieTime",
+     "action": "wait_time",
+     "asset_names": [],
+     "asset_categories": [],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "MaxWaitSeconds": 10.0,
+      "Seconds": 1.9
+     }
+    },
+    {
+     "export_index": 22,
+     "command": "PlayMovie",
+     "action": "play",
+     "asset_names": [
+      null
+     ],
+     "asset_categories": [
+      "Event"
+     ],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "AnimationProxy": null,
+      "MaxWaitSeconds": 10.0,
+      "Movie": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_Corrido",
+      "WaitForStart": true
+     }
+    },
+    {
+     "export_index": 18,
+     "command": "PauseMovie",
+     "action": "pause",
+     "asset_names": [],
+     "asset_categories": [],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {}
+    },
+    {
+     "export_index": 26,
+     "command": "PreloadMovie",
+     "action": "preload",
+     "asset_names": [
+      null
+     ],
+     "asset_categories": [
+      "Event"
+     ],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "MaxWaitSeconds": 10.0,
+      "Movie": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_PukeyCorrido",
+      "Wait": false
+     }
+    },
+    {
+     "export_index": 20,
+     "command": "PlayBGM",
+     "action": "play",
+     "asset_names": [
+      "bgm200"
+     ],
+     "asset_categories": [
+      "bgm"
+     ],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "FadeInTime": 1.0,
+      "FadeOutTime": 1.0,
+      "Sound": "/Game/Bacchus/Audio/BGM/bgm200",
+      "bKeepAfterScriptEnd": true
+     }
+    },
+    {
+     "export_index": 23,
+     "command": "PlayMovie",
+     "action": "play",
+     "asset_names": [
+      null
+     ],
+     "asset_categories": [
+      "Event"
+     ],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "AnimationProxy": null,
+      "MaxWaitSeconds": 10.0,
+      "Movie": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_PukeyCorrido",
+      "WaitForStart": true
+     }
+    },
+    {
+     "export_index": 25,
+     "command": "PlaySE",
+     "action": "play",
+     "asset_names": [
+      "T_PRERENDER_PUKEY_CORRIDO"
+     ],
+     "asset_categories": [
+      "se"
+     ],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "FadeInTime": 0.0,
+      "Loop": false,
+      "Name": "",
+      "Sound": "/Game/Bacchus/Audio/SE/T_PRERENDER_PUKEY_CORRIDO",
+      "Volume": 1.0,
+      "bKeepAfterScriptEnd": false
+     }
+    },
+    {
+     "export_index": 35,
+     "command": "WaitMovieTime",
+     "action": "wait_time",
+     "asset_names": [],
+     "asset_categories": [],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "MaxWaitSeconds": 10.0,
+      "Seconds": 1.9
+     }
+    },
+    {
+     "export_index": 32,
+     "command": "ShowEnding",
+     "action": "show",
+     "asset_names": [
+      "END_030_VOICE"
+     ],
+     "asset_categories": [
+      "voice"
+     ],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "FadeSeconds": 0.3,
+      "FocusX": 0.5,
+      "FocusY": 0.5,
+      "Heading": {
+       "history_type": "StringTableEntry",
+       "key": "END_HEADING_BAD",
+       "table_id": "DA_LocalizeTextData_EndingCall"
+      },
+      "Image": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_030",
+      "Layout": 1,
+      "Name": {
+       "history_type": "StringTableEntry",
+       "key": "END_030",
+       "table_id": "DA_LocalizeTextData_EndingCall"
+      },
+      "Voice": {
+       "history_type": "StringTableEntry",
+       "key": "END_030_VOICE",
+       "table_id": "DA_LocalizeTextData_EndingCall"
+      },
+      "Wait": false,
+      "Zoom": 1.0
+     }
+    },
+    {
+     "export_index": 28,
+     "command": "SetBGMVolume",
+     "action": "set_volume",
+     "asset_names": [],
+     "asset_categories": [],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "Duration": 0.3,
+      "Volume": 0.3,
+      "Wait": false
+     }
+    },
+    {
+     "export_index": 17,
+     "command": "HideEnding",
+     "action": "hide",
+     "asset_names": [],
+     "asset_categories": [],
+     "unconditional_top_level": true,
+     "branch_depth": 1,
+     "blockers": [],
+     "effective_properties": {
+      "FadeSeconds": 0.3,
+      "KeepBackSeconds": 0.7,
+      "Wait": true
+     }
+    }
+   ]
+  }
+ },
+ "trace_vs_recovered_by_tick": [
+  {
+   "tick": 2571,
+   "scripts_dispatched_at_tick": [
+    "CS_EVENT_000_00"
+   ],
+   "trace_audio_cues": [
+    {
+     "channel": "bgm",
+     "cue": "bgm/bgm010",
+     "action": "play",
+     "loop": true,
+     "volume": null
+    },
+    {
+     "channel": "se",
+     "cue": "se/ArtNext",
+     "action": "one_shot",
+     "loop": false,
+     "volume": 1
+    },
+    {
+     "channel": "bgm",
+     "cue": "bgm/bgm070",
+     "action": "play",
+     "loop": true,
+     "volume": null
+    },
+    {
+     "channel": "se",
+     "cue": "se/CloseBarDoor",
+     "action": "one_shot",
+     "loop": false,
+     "volume": 1
+    },
+    {
+     "channel": "se",
+     "cue": "se/ArtNext",
+     "action": "one_shot",
+     "loop": false,
+     "volume": 1
+    },
+    {
+     "channel": "se",
+     "cue": "se/JustLocked",
+     "action": "one_shot",
+     "loop": false,
+     "volume": 1
+    }
+   ],
+   "recovered_unconditional_play_commands": [
+    {
+     "channel": "bgm",
+     "cue_name": "bgm010",
+     "script": "CS_EVENT_000_00",
+     "command": "PlayBGM"
+    },
+    {
+     "channel": "se",
+     "cue_name": "ArtNext",
+     "script": "CS_EVENT_000_00",
+     "command": "PlaySE"
+    },
+    {
+     "channel": "bgm",
+     "cue_name": "bgm070",
+     "script": "CS_EVENT_000_00",
+     "command": "PlayBGM"
+    },
+    {
+     "channel": "se",
+     "cue_name": "CloseBarDoor",
+     "script": "CS_EVENT_000_00",
+     "command": "PlaySE"
+    },
+    {
+     "channel": "se",
+     "cue_name": "ArtNext",
+     "script": "CS_EVENT_000_00",
+     "command": "PlaySE"
+    },
+    {
+     "channel": "se",
+     "cue_name": "JustLocked",
+     "script": "CS_EVENT_000_00",
+     "command": "PlaySE"
+    }
+   ],
+   "recovered_branch_dependent_play_commands_omitted": [],
+   "recovered_non_play_audio_video_commands_not_in_trace": [
+    {
+     "script": "CS_EVENT_000_00",
+     "command": "StopBGM",
+     "export_index": 30,
+     "unconditional_top_level": false,
+     "effective_properties": {
+      "FadeOutTime": 1.0
+     }
+    }
+   ],
+   "expected_names": [
+    "bgm010",
+    "artnext",
+    "bgm070",
+    "closebardoor",
+    "artnext",
+    "justlocked"
+   ],
+   "trace_names": [
+    "bgm010",
+    "artnext",
+    "bgm070",
+    "closebardoor",
+    "artnext",
+    "justlocked"
+   ],
+   "match_as_multiset": true,
+   "note": "Trace emits one record per unconditional top-level PlayBGM/PlaySE at the dispatch tick; no fade/duration/volume/duck/stop fields exist in the record schema."
+  },
+  {
+   "tick": 2590,
+   "scripts_dispatched_at_tick": [
+    "CS_Battle_Win",
+    "CS_EVENT_010_00"
+   ],
+   "trace_audio_cues": [
+    {
+     "channel": "me",
+     "cue": "me/me002",
+     "action": "one_shot",
+     "loop": false,
+     "volume": 1
+    },
+    {
+     "channel": "bgm",
+     "cue": "bgm/bgm130",
+     "action": "play",
+     "loop": true,
+     "volume": null
+    },
+    {
+     "channel": "bgm",
+     "cue": "bgm/bgm130",
+     "action": "play",
+     "loop": true,
+     "volume": null
+    }
+   ],
+   "recovered_unconditional_play_commands": [
+    {
+     "channel": "bgm",
+     "cue_name": "bgm130",
+     "script": "CS_Battle_Win",
+     "command": "PlayBGM"
+    },
+    {
+     "channel": "me",
+     "cue_name": "me002",
+     "script": "CS_EVENT_010_00",
+     "command": "PlaySE"
+    },
+    {
+     "channel": "bgm",
+     "cue_name": "bgm130",
+     "script": "CS_EVENT_010_00",
+     "command": "PlayBGM"
+    }
+   ],
+   "recovered_branch_dependent_play_commands_omitted": [
+    {
+     "script": "CS_Battle_Win",
+     "export_index": 50,
+     "command": "PlaySE",
+     "asset_names": [
+      "me002"
+     ],
+     "unconditional_top_level": false,
+     "branch_depth": 4
+    },
+    {
+     "script": "CS_Battle_Win",
+     "export_index": 52,
+     "command": "PlaySE",
+     "asset_names": [
+      "LEVEL4_OVERKILL_PUKE_SE"
+     ],
+     "unconditional_top_level": false,
+     "branch_depth": 5
+    },
+    {
+     "script": "CS_Battle_Win",
+     "export_index": 53,
+     "command": "PlaySE",
+     "asset_names": [
+      "BATTLE_WIN_PHASE010_010"
+     ],
+     "unconditional_top_level": false,
+     "branch_depth": 7
+    },
+    {
+     "script": "CS_Battle_Win",
+     "export_index": 54,
+     "command": "PlaySE",
+     "asset_names": [
+      "BATTLE_WIN_PHASE010_030"
+     ],
+     "unconditional_top_level": false,
+     "branch_depth": 7
+    },
+    {
+     "script": "CS_Battle_Win",
+     "export_index": 51,
+     "command": "PlaySE",
+     "asset_names": [
+      "me002"
+     ],
+     "unconditional_top_level": false,
+     "branch_depth": 4
+    }
+   ],
+   "recovered_non_play_audio_video_commands_not_in_trace": [
+    {
+     "script": "CS_Battle_Win",
+     "command": "SetBGMVolume",
+     "export_index": 57,
+     "unconditional_top_level": true,
+     "effective_properties": {
+      "Duration": 0.3,
+      "Volume": 0.0,
+      "Wait": false
+     }
+    },
+    {
+     "script": "CS_Battle_Win",
+     "command": "SetBGMVolume",
+     "export_index": 58,
+     "unconditional_top_level": true,
+     "effective_properties": {
+      "Duration": 1.0,
+      "Volume": 1.0,
+      "Wait": false
+     }
+    },
+    {
+     "script": "CS_Battle_Win",
+     "command": "SetBGMVolume",
+     "export_index": 59,
+     "unconditional_top_level": true,
+     "effective_properties": {
+      "Duration": 3.0,
+      "Volume": 0.0,
+      "Wait": false
+     }
+    },
+    {
+     "script": "CS_Battle_Win",
+     "command": "StopBGM",
+     "export_index": 73,
+     "unconditional_top_level": true,
+     "effective_properties": {
+      "FadeOutTime": 1.0
+     }
+    },
+    {
+     "script": "CS_Battle_Win",
+     "command": "SetBGMVolume",
+     "export_index": 60,
+     "unconditional_top_level": true,
+     "effective_properties": {
+      "Duration": 1.0,
+      "Volume": 1.0,
+      "Wait": false
+     }
+    },
+    {
+     "script": "CS_Battle_Win",
+     "command": "StopBGM",
+     "export_index": 74,
+     "unconditional_top_level": true,
+     "effective_properties": {
+      "FadeOutTime": 1.0
+     }
+    },
+    {
+     "script": "CS_Battle_Win",
+     "command": "SetBGMVolume",
+     "export_index": 61,
+     "unconditional_top_level": true,
+     "effective_properties": {
+      "Duration": 1.0,
+      "Volume": 1.0,
+      "Wait": false
+     }
+    },
+    {
+     "script": "CS_EVENT_010_00",
+     "command": "SetBGMVolume",
+     "export_index": 23,
+     "unconditional_top_level": true,
+     "effective_properties": {
+      "Duration": 0.3,
+      "Volume": 0.0,
+      "Wait": false
+     }
+    },
+    {
+     "script": "CS_EVENT_010_00",
+     "command": "SetBGMVolume",
+     "export_index": 24,
+     "unconditional_top_level": true,
+     "effective_properties": {
+      "Duration": 0.3,
+      "Volume": 1.0,
+      "Wait": false
+     }
+    },
+    {
+     "script": "CS_EVENT_010_00",
+     "command": "StopBGM",
+     "export_index": 29,
+     "unconditional_top_level": true,
+     "effective_properties": {
+      "FadeOutTime": 1.0
+     }
+    }
+   ],
+   "expected_names": [
+    "bgm130",
+    "me002",
+    "bgm130"
+   ],
+   "trace_names": [
+    "me002",
+    "bgm130",
+    "bgm130"
+   ],
+   "match_as_multiset": true,
+   "note": "Trace emits one record per unconditional top-level PlayBGM/PlaySE at the dispatch tick; no fade/duration/volume/duck/stop fields exist in the record schema."
+  },
+  {
+   "tick": 2596,
+   "scripts_dispatched_at_tick": [
+    "CS_Battle_Lose"
+   ],
+   "trace_audio_cues": [
+    {
+     "channel": "me",
+     "cue": "me/me004",
+     "action": "one_shot",
+     "loop": false,
+     "volume": 1
+    },
+    {
+     "channel": "se",
+     "cue": "se/Blackout",
+     "action": "one_shot",
+     "loop": false,
+     "volume": 1
+    }
+   ],
+   "recovered_unconditional_play_commands": [
+    {
+     "channel": "me",
+     "cue_name": "me004",
+     "script": "CS_Battle_Lose",
+     "command": "PlaySE"
+    },
+    {
+     "channel": "se",
+     "cue_name": "Blackout",
+     "script": "CS_Battle_Lose",
+     "command": "PlaySE"
+    }
+   ],
+   "recovered_branch_dependent_play_commands_omitted": [
+    {
+     "script": "CS_Battle_Lose",
+     "export_index": 10,
+     "command": "PlayBGM",
+     "asset_names": [
+      "bgm150_2"
+     ],
+     "unconditional_top_level": false,
+     "branch_depth": 3
+    },
+    {
+     "script": "CS_Battle_Lose",
+     "export_index": 11,
+     "command": "PlayBGM",
+     "asset_names": [
+      "bgm150_2"
+     ],
+     "unconditional_top_level": false,
+     "branch_depth": 3
+    },
+    {
+     "script": "CS_Battle_Lose",
+     "export_index": 12,
+     "command": "PlayBGM",
+     "asset_names": [
+      "bgm150_2"
+     ],
+     "unconditional_top_level": false,
+     "branch_depth": 3
+    }
+   ],
+   "recovered_non_play_audio_video_commands_not_in_trace": [
+    {
+     "script": "CS_Battle_Lose",
+     "command": "SetBGMVolume",
+     "export_index": 17,
+     "unconditional_top_level": true,
+     "effective_properties": {
+      "Duration": 0.3,
+      "Volume": 0.0,
+      "Wait": false
+     }
+    },
+    {
+     "script": "CS_Battle_Lose",
+     "command": "SetBGMVolume",
+     "export_index": 19,
+     "unconditional_top_level": false,
+     "effective_properties": {
+      "Duration": 1.5,
+      "Volume": 1.0,
+      "Wait": false
+     }
+    },
+    {
+     "script": "CS_Battle_Lose",
+     "command": "SetBGMVolume",
+     "export_index": 20,
+     "unconditional_top_level": false,
+     "effective_properties": {
+      "Duration": 1.5,
+      "Volume": 1.0,
+      "Wait": false
+     }
+    },
+    {
+     "script": "CS_Battle_Lose",
+     "command": "SetBGMVolume",
+     "export_index": 21,
+     "unconditional_top_level": false,
+     "effective_properties": {
+      "Duration": 1.5,
+      "Volume": 1.0,
+      "Wait": false
+     }
+    },
+    {
+     "script": "CS_Battle_Lose",
+     "command": "SetBGMVolume",
+     "export_index": 18,
+     "unconditional_top_level": true,
+     "effective_properties": {
+      "Duration": 1.0,
+      "Volume": 0.0,
+      "Wait": false
+     }
+    }
+   ],
+   "expected_names": [
+    "me004",
+    "blackout"
+   ],
+   "trace_names": [
+    "me004",
+    "blackout"
+   ],
+   "match_as_multiset": true,
+   "note": "Trace emits one record per unconditional top-level PlayBGM/PlaySE at the dispatch tick; no fade/duration/volume/duck/stop fields exist in the record schema."
+  },
+  {
+   "tick": 2601,
+   "scripts_dispatched_at_tick": [
+    "CS_EVENT_020_00"
+   ],
+   "trace_audio_cues": [
+    {
+     "channel": "me",
+     "cue": "me/me004",
+     "action": "one_shot",
+     "loop": false,
+     "volume": 1
+    },
+    {
+     "channel": "se",
+     "cue": "se/Playerlimit",
+     "action": "one_shot",
+     "loop": false,
+     "volume": 1
+    },
+    {
+     "channel": "bgm",
+     "cue": "bgm/bgm200",
+     "action": "play",
+     "loop": true,
+     "volume": null
+    }
+   ],
+   "recovered_unconditional_play_commands": [
+    {
+     "channel": "me",
+     "cue_name": "me004",
+     "script": "CS_EVENT_020_00",
+     "command": "PlaySE"
+    },
+    {
+     "channel": "se",
+     "cue_name": "Playerlimit",
+     "script": "CS_EVENT_020_00",
+     "command": "PlaySE"
+    },
+    {
+     "channel": "bgm",
+     "cue_name": "bgm200",
+     "script": "CS_EVENT_020_00",
+     "command": "PlayBGM"
+    }
+   ],
+   "recovered_branch_dependent_play_commands_omitted": [],
+   "recovered_non_play_audio_video_commands_not_in_trace": [
+    {
+     "script": "CS_EVENT_020_00",
+     "command": "SetBGMVolume",
+     "export_index": 20,
+     "unconditional_top_level": true,
+     "effective_properties": {
+      "Duration": 0.3,
+      "Volume": 0.0,
+      "Wait": false
+     }
+    },
+    {
+     "script": "CS_EVENT_020_00",
+     "command": "SetBGMVolume",
+     "export_index": 21,
+     "unconditional_top_level": true,
+     "effective_properties": {
+      "Duration": 0.5,
+      "Volume": 1.0,
+      "Wait": false
+     }
+    }
+   ],
+   "expected_names": [
+    "me004",
+    "playerlimit",
+    "bgm200"
+   ],
+   "trace_names": [
+    "me004",
+    "playerlimit",
+    "bgm200"
+   ],
+   "match_as_multiset": true,
+   "note": "Trace emits one record per unconditional top-level PlayBGM/PlaySE at the dispatch tick; no fade/duration/volume/duck/stop fields exist in the record schema."
+  }
+ ],
+ "duplicate_same_tick_cues": [
+  {
+   "tick": 2571,
+   "channel": "se",
+   "cue": "se/ArtNext",
+   "count": 2
+  },
+  {
+   "tick": 2590,
+   "channel": "bgm",
+   "cue": "bgm/bgm130",
+   "count": 2
+  }
+ ],
+ "p20_av_cue_table": {
+  "counts": {
+   "entries": 109,
+   "play_bgm": 27,
+   "play_se": 82,
+   "scripts": 50
+  },
+  "selection": {
+   "branch_trail": [
+    "CBS_ScriptAsset/Commands"
+   ],
+   "commands": [
+    "PlaySE",
+    "PlayBGM"
+   ],
+   "rule": "direct unconditional top-level audio play commands only; no IF/Switch/Random branch and no StopSE/StopBGM/movie commands",
+   "skipped_unresolved": []
+  },
+  "loop_entries": 29,
+  "non_bgm_loop_entries": [
+   {
+    "script": "CS_EVENT_200_00",
+    "action": "one_shot",
+    "asset": "/Game/Bacchus/Audio/SE/T_PRERENDER_PAINFUL",
+    "category": "se",
+    "channel": "se",
+    "command": "PlaySE",
+    "cue": "se/T_PRERENDER_PAINFUL",
+    "export_index": 28,
+    "loop": true,
+    "name": "Painful",
+    "order": 42,
+    "volume": 1.0
+   },
+   {
+    "script": "CS_EVENT_END09_00",
+    "action": "one_shot",
+    "asset": "/Game/Bacchus/Audio/SE/EVE_END09_SE_NOISE",
+    "category": "se",
+    "channel": "se",
+    "command": "PlaySE",
+    "cue": "se/EVE_END09_SE_NOISE",
+    "export_index": 20,
+    "loop": true,
+    "name": "EndNoise",
+    "order": 28,
+    "volume": 1.0
+   },
+   {
+    "script": "CS_EVENT_END09_00",
+    "action": "one_shot",
+    "asset": "/Game/Bacchus/Audio/SE/EVE_END09_SE_NOISE",
+    "category": "se",
+    "channel": "se",
+    "command": "PlaySE",
+    "cue": "se/EVE_END09_SE_NOISE",
+    "export_index": 24,
+    "loop": true,
+    "name": "EndNoise",
+    "order": 62,
+    "volume": 1.0
+   }
+  ],
+  "entries_without_catalog_cue": [],
+  "loop_mismatch_note": "SC_bgm210_Once (CS_EVENT_END10_00 PlayBGM) is a SoundCue asset with no catalog wave entry; port bgm210 catalog entry is loop=true while the asset name is *_Once (not resolved to a wave)."
+ },
+ "original_capture_goldens": {
+  "index": "analysis/parity/p20_original_goldens.json",
+  "captures": [
+   {
+    "capture": "p02",
+    "kind": "p02",
+    "entry_id": "p02.full_flow",
+    "path": "tools/parity/goldens/originals/p02/p02.full_flow.jsonl",
+    "record_types": {
+     "event": 105,
+     "input": 24,
+     "screenshot": 32,
+     "state": 15
+    },
+    "records": 178,
+    "sha256": "703e81912ecdd89f0ec3b40d59951b27e9955c4edac665a859d1e91dc40cf1a5",
+    "record_types_actual": {
+     "event": 105,
+     "header": 1,
+     "input": 24,
+     "screenshot": 32,
+     "state": 15,
+     "summary": 1
+    },
+    "audio_records": 0,
+    "video_records": 0,
+    "audio_cue_like_lines": 1,
+    "file_present": true
+   },
+   {
+    "capture": "p49_boot_title",
+    "kind": "p49",
+    "entry_id": "p49.boot_title",
+    "path": "tools/parity/goldens/originals/p49/p49.boot_title.jsonl",
+    "record_types": {
+     "event": 9,
+     "input": 2,
+     "screenshot": 13,
+     "state": 6
+    },
+    "records": 32,
+    "sha256": "9a75b14cc32e83e77cf0c5861b39e04c55b860b284355e3ac9beb09263075a23",
+    "record_types_actual": {
+     "event": 9,
+     "header": 1,
+     "input": 2,
+     "screenshot": 13,
+     "state": 6,
+     "summary": 1
+    },
+    "audio_records": 0,
+    "video_records": 0,
+    "audio_cue_like_lines": 0,
+    "file_present": true
+   },
+   {
+    "capture": "p49_late_flow",
+    "kind": "p49",
+    "entry_id": "p49.late_flow",
+    "path": "tools/parity/goldens/originals/p49/p49.late_flow.jsonl",
+    "record_types": {
+     "event": 65,
+     "input": 8,
+     "screenshot": 21,
+     "state": 10
+    },
+    "records": 106,
+    "sha256": "48f97e1d5fc74409dcec77f585befcf23394ae3d072e70a4501e83822e18b745",
+    "record_types_actual": {
+     "event": 65,
+     "header": 1,
+     "input": 8,
+     "screenshot": 21,
+     "state": 10,
+     "summary": 1
+    },
+    "audio_records": 0,
+    "video_records": 0,
+    "audio_cue_like_lines": 1,
+    "file_present": true
+   }
+  ],
+  "audio_sync_reference_available": false,
+  "conclusion": "The 3 imported original captures contain only state/screenshot/input/event records and zero audio cue or audio-clock records; no original runtime audio timing/sync reference exists in the repo."
+ },
+ "wiring_checks": [
+  {
+   "id": "ps4_cue_events_discarded",
+   "description": "PS4 app drains CueController events into (void)cue_events (discarded)",
+   "file": "src/ps4_app/runtime_engine.cpp",
+   "pattern": "\\(void\\)cue_events",
+   "expect": "present",
+   "found": true,
+   "pass": true,
+   "matches": [
+    {
+     "line": 285,
+     "text": "(void)cue_events;"
+    }
+   ]
+  },
+  {
+   "id": "ps4_takeevents_call",
+   "description": "PS4 app calls cue_controller.takeEvents()",
+   "file": "src/ps4_app/runtime_engine.cpp",
+   "pattern": "takeEvents\\(",
+   "expect": "present",
+   "found": true,
+   "pass": true,
+   "matches": [
+    {
+     "line": 284,
+     "text": "const std::vector<dg::audio::CueEvent> cue_events = owner.cue_controller.takeEvents();"
+    }
+   ]
+  },
+  {
+   "id": "ps4_memory_provider",
+   "description": "PS4 app builds CueController with MemoryCueAssetProvider only",
+   "file": "src/ps4_app/runtime_engine.cpp",
+   "pattern": "MemoryCueAssetProvider",
+   "expect": "present",
+   "found": true,
+   "pass": true,
+   "matches": [
+    {
+     "line": 139,
+     "text": "dg::audio::MemoryCueAssetProvider cue_provider;"
+    }
+   ]
+  },
+  {
+   "id": "ps4_no_putclip",
+   "description": "No putClip call in PS4 app",
+   "file": "src/ps4_app/runtime_engine.cpp",
+   "pattern": "putClip",
+   "expect": "absent",
+   "found": false,
+   "pass": true,
+   "matches": []
+  },
+  {
+   "id": "ps4_no_putstream",
+   "description": "No putStream call in PS4 app",
+   "file": "src/ps4_app/runtime_engine.cpp",
+   "pattern": "putStream",
+   "expect": "absent",
+   "found": false,
+   "pass": true,
+   "matches": []
+  },
+  {
+   "id": "ps4_no_audioservice",
+   "description": "No AudioService in PS4 app",
+   "file": "src/ps4_app/runtime_engine.cpp",
+   "pattern": "AudioService",
+   "expect": "absent",
+   "found": false,
+   "pass": true,
+   "matches": []
+  },
+  {
+   "id": "ps4_no_cue_render",
+   "description": "No cue_controller render/renderBlock in PS4 app",
+   "file": "src/ps4_app/runtime_engine.cpp",
+   "pattern": "cue_controller.*render|renderBlock|audio_service",
+   "expect": "absent",
+   "found": false,
+   "pass": true,
+   "matches": []
+  },
+  {
+   "id": "ps4_port_no_audioservice",
+   "description": "No AudioService in ps4_runtime_ports.cpp",
+   "file": "src/ps4_app/ps4_runtime_ports.cpp",
+   "pattern": "AudioService|CueController|audio_service",
+   "expect": "absent",
+   "found": false,
+   "pass": true,
+   "matches": []
+  },
+  {
+   "id": "ps4_port_openwithmixer",
+   "description": "PS4 audio device opened with Mixer via openWithMixer",
+   "file": "src/ps4_app/ps4_runtime_ports.cpp",
+   "pattern": "openWithMixer",
+   "expect": "present",
+   "found": true,
+   "pass": true,
+   "matches": [
+    {
+     "line": 305,
+     "text": "if (!impl_->audio->openWithMixer("
+    }
+   ]
+  },
+  {
+   "id": "ps4_port_mixer_ctor",
+   "description": "Mixer constructed in ps4_runtime_ports.cpp",
+   "file": "src/ps4_app/ps4_runtime_ports.cpp",
+   "pattern": "make_unique<dg::audio::Mixer>|new dg::audio::Mixer",
+   "expect": "present",
+   "found": true,
+   "pass": true,
+   "matches": [
+    {
+     "line": 300,
+     "text": "impl_->mixer = std::make_unique<dg::audio::Mixer>("
+    }
+   ]
+  },
+  {
+   "id": "ps4_port_mixer_submit",
+   "description": "No per-frame voice/mix submission into impl_->mixer in ps4_runtime_ports.cpp",
+   "file": "src/ps4_app/ps4_runtime_ports.cpp",
+   "pattern": "impl_->mixer->(submit|render|mix|addVoice|process)|cue_controller|CueController",
+   "expect": "absent",
+   "found": false,
+   "pass": true,
+   "matches": []
+  },
+  {
+   "id": "ps4_port_clockobserver",
+   "description": "No setClockObserver in ps4_runtime_ports.cpp",
+   "file": "src/ps4_app/ps4_runtime_ports.cpp",
+   "pattern": "setClockObserver|submitGrain",
+   "expect": "absent",
+   "found": false,
+   "pass": true,
+   "matches": []
+  },
+  {
+   "id": "ps4_app_cmake_no_audio_service",
+   "description": "dg_ps4_app links dg_audio but not dg_audio_service",
+   "file": "src/ps4_app/CMakeLists.txt",
+   "pattern": "dg_audio_service",
+   "expect": "absent",
+   "found": false,
+   "pass": true,
+   "matches": []
+  },
+  {
+   "id": "ps4_app_cmake_no_audio_service_alias",
+   "description": "dg_ps4_app does not link dg::audio_service",
+   "file": "src/ps4_app/CMakeLists.txt",
+   "pattern": "audio_service",
+   "expect": "absent",
+   "found": false,
+   "pass": true,
+   "matches": []
+  },
+  {
+   "id": "video_clock_submitgrain_def",
+   "description": "Ps4AudioOutClock::submitGrain defined in ps4_audio_clock.cpp",
+   "file": "src/video/ps4_audio_clock.cpp",
+   "pattern": "submitGrain",
+   "expect": "present",
+   "found": true,
+   "pass": true,
+   "matches": [
+    {
+     "line": 81,
+     "text": "uint32_t Ps4AudioOutClock::submitGrain(uint32_t frames,"
+    }
+   ]
+  },
+  {
+   "id": "runtime_setclockobserver_def",
+   "description": "Ps4AudioRuntime::setClockObserver defined in ps4_audio_runtime.cpp",
+   "file": "src/audio/ps4_audio_out_backend/ps4_audio_runtime.cpp",
+   "pattern": "setClockObserver",
+   "expect": "present",
+   "found": true,
+   "pass": true,
+   "matches": [
+    {
+     "line": 342,
+     "text": "void Ps4AudioRuntime::setClockObserver(Ps4AudioClockObserver observer, void* user) noexcept {"
+    }
+   ]
+  },
+  {
+   "id": "ps4_concrete_setclockobserver",
+   "description": "No setClockObserver call in concrete PS4 runtime ports / entry",
+   "file": "src/ps4_app/ps4_runtime_ports.cpp",
+   "pattern": "setClockObserver",
+   "expect": "absent",
+   "found": false,
+   "pass": true,
+   "matches": []
+  },
+  {
+   "id": "ps4_video_presentation_audio_clock",
+   "description": "PS4 video presentation config uses Ps4AudioOutClock",
+   "file": "src/runtime/ps4_video_presentation.cpp",
+   "pattern": "Ps4AudioOutClock|AudioSyncMode",
+   "expect": "present",
+   "found": true,
+   "pass": true,
+   "matches": [
+    {
+     "line": 13,
+     "text": "serviceConfig.audioSync = AudioSyncMode::Ps4AudioOutClock;"
+    }
+   ]
+  },
+  {
+   "id": "ps4_video_service_audio_available_default",
+   "description": "VideoService audioAvailable_ defaults to true",
+   "file": "src/runtime/video_service.h",
+   "pattern": "audioAvailable_\\s*=\\s*true",
+   "expect": "present",
+   "found": true,
+   "pass": true,
+   "matches": [
+    {
+     "line": 632,
+     "text": "bool audioAvailable_ = true;"
+    }
+   ]
+  },
+  {
+   "id": "ps4_video_service_audio_fallback",
+   "description": "VideoService tracks audio fallback/driven stats",
+   "file": "src/runtime/video_service.cpp",
+   "pattern": "audioFallback|audioDriven|wallDriven",
+   "expect": "present",
+   "found": true,
+   "pass": true,
+   "matches": [
+    {
+     "line": 848,
+     "text": "++stats_.audioDrivenUpdates;"
+    },
+    {
+     "line": 850,
+     "text": "++stats_.wallDrivenUpdates;"
+    },
+    {
+     "line": 853,
+     "text": "++stats_.audioFallbackUpdates;"
+    },
+    {
+     "line": 1085,
+     "text": "out << \"stats.audio_driven_updates=\" << stats_.audioDrivenUpdates << \"\\n\";"
+    },
+    {
+     "line": 1086,
+     "text": "out << \"stats.wall_driven_updates=\" << stats_.wallDrivenUpdates << \"\\n\";"
+    },
+    {
+     "line": 1087,
+     "text": "out << \"stats.audio_fallback_updates=\" << stats_.audioFallbackUpdates"
+    },
+    {
+     "line": 1096,
+     "text": "<< player_.stats().audioFallbackUpdates << \"\\n\";"
+    }
+   ]
+  },
+  {
+   "id": "ps4_no_video_audio_decode",
+   "description": "No movie audio decode call in ps4_runtime_ports.cpp",
+   "file": "src/ps4_app/ps4_runtime_ports.cpp",
+   "pattern": "decodeHostMovieAudio|movieAudio|setMovieAudio|decodeAudio",
+   "expect": "absent",
+   "found": false,
+   "pass": true,
+   "matches": []
+  },
+  {
+   "id": "ps4_entry_default_repo_root",
+   "description": "ps4_entry kDefaultRepoRoot=/app0",
+   "file": "src/ps4_app/ps4_entry.cpp",
+   "pattern": "kDefaultRepoRoot|/app0",
+   "expect": "present",
+   "found": true,
+   "pass": true,
+   "matches": [
+    {
+     "line": 57,
+     "text": "constexpr const char* kDefaultRepoRoot = \"/app0\";"
+    },
+    {
+     "line": 58,
+     "text": "constexpr const char* kDefaultAssetRoot = \"/app0/assets\";"
+    },
+    {
+     "line": 97,
+     "text": "std::string repo_root = kDefaultRepoRoot;"
+    },
+    {
+     "line": 179,
+     "text": "\"/app0/movies/prepared_movies_manifest.json\","
+    },
+    {
+     "line": 181,
+     "text": "\"/app0/prepared_movies_manifest.json\","
+    }
+   ]
+  },
+  {
+   "id": "host_av_cli_decode",
+   "description": "Host CLI decode path (host-only) exists",
+   "file": "src/host_av/host_av_cli.cpp",
+   "pattern": "decodeHostMovieAudio|decode",
+   "expect": "present",
+   "found": true,
+   "pass": true,
+   "matches": [
+    {
+     "line": 130,
+     "text": "std::cout << \"movie_audio_decode_frames=\" << s.movieAudioDecodeFrames << \"\\n\";"
+    }
+   ]
+  }
+ ],
+ "wiring_global_greps": {
+  "putClip_putStream_references_all": [
+   {
+    "file": "src/audio/src/cue_controller.cpp",
+    "line": 208,
+    "text": "void MemoryCueAssetProvider::putClip(const std::string& assetId,"
+   },
+   {
+    "file": "src/audio/src/cue_controller.cpp",
+    "line": 217,
+    "text": "void MemoryCueAssetProvider::putStreamClip(const std::string& assetId,"
+   },
+   {
+    "file": "src/audio/src/cue_controller.cpp",
+    "line": 229,
+    "text": "void MemoryCueAssetProvider::putStreamFactory("
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 157,
+    "text": "provider.putClip(assetId, makeStereoClip(frames, value, value));"
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 162,
+    "text": "provider.putStreamClip(assetId, makeStereoClip(frames, value, value), maxFramesPerRead);"
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 3102,
+    "text": "provider.putStreamClip(\"bgm/bgm010\", makeStereoClip(48000, 0.4f, 0.5f));"
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 3103,
+    "text": "provider.putClip(\"se/PutGlass\", makeStereoClip(48000, 0.2f, 0.3f));"
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 3104,
+    "text": "provider.putClip(\"me/me001\", makeStereoClip(48000, 0.1f, 0.1f));"
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 3105,
+    "text": "provider.putClip(\"se/ArtNext\", makeStereoClip(48000, 1.0f, -1.0f));"
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 3106,
+    "text": "provider.putClip(\"voice/EVE_000_000\", makeMonoClip(48000, 0.5f));"
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 3107,
+    "text": "provider.putClip(\"voice/EVE_010_000\", makeStereoClip(48000, 0.4f, 0.2f));"
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 3108,
+    "text": "provider.putClip(\"voice/EVE_020_000\", makeMonoClip(48000, 0.25f));"
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 3363,
+    "text": "provider.putClip(\"se/Kiss\", makeSineStereoClip(48000, 440.0, 0.25));"
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 3437,
+    "text": "provider.putClip(\"se/PutGlass\", clip);"
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 3438,
+    "text": "provider.putStreamClip(\"bgm/bgm010\", makeStereoClip(640, 0.1f, 0.1f), 32);"
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 3451,
+    "text": "provider.putStreamFactory(\"bgm/bgm070\","
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 3461,
+    "text": "provider.putStreamFactory(\"bgm/bgm070\","
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 3464,
+    "text": "provider.putStreamFactory(\"bgm/bgm070\", nullptr);"
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 3466,
+    "text": "provider.putClip(\"se/PutGlass\", nullptr);"
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 3468,
+    "text": "provider.putStreamClip(\"bgm/bgm010\", nullptr);"
+   },
+   {
+    "file": "src/audio/include/dg/audio/cue_controller.hpp",
+    "line": 38,
+    "text": "void putClip(const std::string& assetId, std::shared_ptr<const AudioClip> clip);"
+   },
+   {
+    "file": "src/audio/include/dg/audio/cue_controller.hpp",
+    "line": 39,
+    "text": "void putStreamClip(const std::string& assetId, std::shared_ptr<const AudioClip> clip,"
+   },
+   {
+    "file": "src/audio/include/dg/audio/cue_controller.hpp",
+    "line": 41,
+    "text": "void putStreamFactory(const std::string& assetId,"
+   }
+  ],
+  "putClip_putStream_callers_outside_cue_controller": [
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 157,
+    "text": "provider.putClip(assetId, makeStereoClip(frames, value, value));"
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 162,
+    "text": "provider.putStreamClip(assetId, makeStereoClip(frames, value, value), maxFramesPerRead);"
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 3102,
+    "text": "provider.putStreamClip(\"bgm/bgm010\", makeStereoClip(48000, 0.4f, 0.5f));"
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 3103,
+    "text": "provider.putClip(\"se/PutGlass\", makeStereoClip(48000, 0.2f, 0.3f));"
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 3104,
+    "text": "provider.putClip(\"me/me001\", makeStereoClip(48000, 0.1f, 0.1f));"
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 3105,
+    "text": "provider.putClip(\"se/ArtNext\", makeStereoClip(48000, 1.0f, -1.0f));"
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 3106,
+    "text": "provider.putClip(\"voice/EVE_000_000\", makeMonoClip(48000, 0.5f));"
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 3107,
+    "text": "provider.putClip(\"voice/EVE_010_000\", makeStereoClip(48000, 0.4f, 0.2f));"
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 3108,
+    "text": "provider.putClip(\"voice/EVE_020_000\", makeMonoClip(48000, 0.25f));"
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 3363,
+    "text": "provider.putClip(\"se/Kiss\", makeSineStereoClip(48000, 440.0, 0.25));"
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 3437,
+    "text": "provider.putClip(\"se/PutGlass\", clip);"
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 3438,
+    "text": "provider.putStreamClip(\"bgm/bgm010\", makeStereoClip(640, 0.1f, 0.1f), 32);"
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 3451,
+    "text": "provider.putStreamFactory(\"bgm/bgm070\","
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 3461,
+    "text": "provider.putStreamFactory(\"bgm/bgm070\","
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 3464,
+    "text": "provider.putStreamFactory(\"bgm/bgm070\", nullptr);"
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 3466,
+    "text": "provider.putClip(\"se/PutGlass\", nullptr);"
+   },
+   {
+    "file": "src/audio/tests/test_cue_controller.cpp",
+    "line": 3468,
+    "text": "provider.putStreamClip(\"bgm/bgm010\", nullptr);"
+   }
+  ],
+  "putClip_putStream_production_callers": [],
+  "setClockObserver_references_all": [
+   {
+    "file": "src/audio/ps4_audio_out_backend/ps4_audio_runtime.cpp",
+    "line": 342,
+    "text": "void Ps4AudioRuntime::setClockObserver(Ps4AudioClockObserver observer, void* user) noexcept {"
+   },
+   {
+    "file": "src/audio/tests/test_ps4_audio_runtime.cpp",
+    "line": 515,
+    "text": "rt.setClockObserver(&clockObserver, &observer);"
+   },
+   {
+    "file": "src/audio/tests/test_ps4_audio_runtime.cpp",
+    "line": 715,
+    "text": "rt.setClockObserver(&clockObserver, &observer);"
+   },
+   {
+    "file": "src/audio/tests/test_ps4_audio_runtime.cpp",
+    "line": 1124,
+    "text": "rt.setClockObserver(&clockObserver, &observer);"
+   },
+   {
+    "file": "src/audio/include/dg/audio/ps4_audio_runtime.hpp",
+    "line": 33,
+    "text": "//   - open*/start/stop/close/setVolume/setClockObserver are control-thread calls;"
+   },
+   {
+    "file": "src/audio/include/dg/audio/ps4_audio_runtime.hpp",
+    "line": 321,
+    "text": "void setClockObserver(Ps4AudioClockObserver observer, void* user) noexcept;"
+   }
+  ],
+  "setClockObserver_callers_outside_ps4_audio_runtime": [
+   {
+    "file": "src/audio/tests/test_ps4_audio_runtime.cpp",
+    "line": 515,
+    "text": "rt.setClockObserver(&clockObserver, &observer);"
+   },
+   {
+    "file": "src/audio/tests/test_ps4_audio_runtime.cpp",
+    "line": 715,
+    "text": "rt.setClockObserver(&clockObserver, &observer);"
+   },
+   {
+    "file": "src/audio/tests/test_ps4_audio_runtime.cpp",
+    "line": 1124,
+    "text": "rt.setClockObserver(&clockObserver, &observer);"
+   },
+   {
+    "file": "src/audio/include/dg/audio/ps4_audio_runtime.hpp",
+    "line": 33,
+    "text": "//   - open*/start/stop/close/setVolume/setClockObserver are control-thread calls;"
+   },
+   {
+    "file": "src/audio/include/dg/audio/ps4_audio_runtime.hpp",
+    "line": 321,
+    "text": "void setClockObserver(Ps4AudioClockObserver observer, void* user) noexcept;"
+   }
+  ],
+  "setClockObserver_production_callers": [],
+  "submitGrain_references_all": [
+   {
+    "file": "src/video/ps4_audio_clock.cpp",
+    "line": 81,
+    "text": "uint32_t Ps4AudioOutClock::submitGrain(uint32_t frames,"
+   },
+   {
+    "file": "src/video/ps4_audio_clock.h",
+    "line": 15,
+    "text": "// thread feeds it via submitGrain() using sceAudioOutOutput() return status;"
+   },
+   {
+    "file": "src/video/ps4_audio_clock.h",
+    "line": 85,
+    "text": "uint32_t submitGrain(uint32_t frames, uint32_t contentFrames);"
+   },
+   {
+    "file": "src/render/ps4/ps4_video_smoke_main.cpp",
+    "line": 443,
+    "text": "clock.submitGrain(chunk, chunk);"
+   }
+  ],
+  "submitGrain_callers_outside_ps4_audio_clock": [
+   {
+    "file": "src/render/ps4/ps4_video_smoke_main.cpp",
+    "line": 443,
+    "text": "clock.submitGrain(chunk, chunk);"
+   }
+  ],
+  "submitGrain_production_callers": [
+   {
+    "file": "src/render/ps4/ps4_video_smoke_main.cpp",
+    "line": 443,
+    "text": "clock.submitGrain(chunk, chunk);"
+   }
+  ],
+  "AudioService_references_outside_src_audio": [
+   {
+    "file": "src/host_av/host_av_player.h",
+    "line": 18,
+    "text": "//     -> AudioService (cue manifest + catalog -> AssetRegistryCueAssetProvider"
+   },
+   {
+    "file": "src/host_av/host_av_player.h",
+    "line": 26,
+    "text": "// AvRuntime::renderAudio -> AudioMasterClock samples, AudioService -> cue"
+   },
+   {
+    "file": "src/host_av/host_av_player.h",
+    "line": 194,
+    "text": "// AudioService, validates the prepared movie manifest and configures the"
+   },
+   {
+    "file": "src/host_av/host_av_player.h",
+    "line": 204,
+    "text": "dg::audio::AudioService* audioService() noexcept {"
+   },
+   {
+    "file": "src/host_av/host_av_player.h",
+    "line": 224,
+    "text": "// --- Cue audio requests (forwarded to AudioService; lock-free ring) -------"
+   },
+   {
+    "file": "src/host_av/host_av_player.h",
+    "line": 250,
+    "text": "// master clock, tick the AvRuntime, collect AudioService results/events."
+   },
+   {
+    "file": "src/host_av/host_av_player.h",
+    "line": 291,
+    "text": "dg::audio::AudioService audioService_;"
+   },
+   {
+    "file": "src/event_runtime/src/event_router.cpp",
+    "line": 372,
+    "text": "std::unique_ptr<AudioService> service) {"
+   },
+   {
+    "file": "src/event_runtime/include/dg/event_runtime/event_router.hpp",
+    "line": 11,
+    "text": "//   AudioService         audio category (play/stop SE/BGM, voice effect,"
+   },
+   {
+    "file": "src/event_runtime/include/dg/event_runtime/event_router.hpp",
+    "line": 110,
+    "text": "class AudioService {"
+   },
+   {
+    "file": "src/event_runtime/include/dg/event_runtime/event_router.hpp",
+    "line": 112,
+    "text": "virtual ~AudioService() = default;"
+   },
+   {
+    "file": "src/event_runtime/include/dg/event_runtime/event_router.hpp",
+    "line": 151,
+    "text": "class RecordingAudioService final : public AudioService {"
+   },
+   {
+    "file": "src/event_runtime/include/dg/event_runtime/event_router.hpp",
+    "line": 189,
+    "text": "class RuntimeAudioService final : public AudioService {"
+   },
+   {
+    "file": "src/event_runtime/include/dg/event_runtime/event_router.hpp",
+    "line": 252,
+    "text": "void set_audio_service(AudioService* service) { audio_ = service; }"
+   },
+   {
+    "file": "src/event_runtime/include/dg/event_runtime/event_router.hpp",
+    "line": 261,
+    "text": "void adopt_audio_service(std::unique_ptr<AudioService> service);"
+   },
+   {
+    "file": "src/event_runtime/include/dg/event_runtime/event_router.hpp",
+    "line": 281,
+    "text": "AudioService* audio_ = nullptr;"
+   },
+   {
+    "file": "src/event_runtime/include/dg/event_runtime/event_router.hpp",
+    "line": 287,
+    "text": "std::vector<std::unique_ptr<AudioService>> owned_audio_;"
+   }
+  ],
+  "runtime_engine_include_hits": [
+   {
+    "file": "src/ps4_app/ps4_entry.cpp",
+    "line": 6,
+    "text": "// Wave-5 p91/p92: the entry constructs the real p28 RuntimeEngine over the"
+   },
+   {
+    "file": "src/ps4_app/ps4_entry.cpp",
+    "line": 49,
+    "text": "#include \"ps4_app/runtime_engine.h\""
+   },
+   {
+    "file": "src/ps4_app/ps4_entry.cpp",
+    "line": 192,
+    "text": "// Bridges the PS4 ports presenter callback, the real RuntimeEngine and the"
+   },
+   {
+    "file": "src/ps4_app/ps4_entry.cpp",
+    "line": 197,
+    "text": "dg::ps4app::RuntimeEngine* engine = nullptr;"
+   },
+   {
+    "file": "src/ps4_app/ps4_entry.cpp",
+    "line": 213,
+    "text": "// Invoked by RuntimeEngine::tick through RuntimeEngineConfig::overlay_callback"
+   },
+   {
+    "file": "src/ps4_app/ps4_entry.cpp",
+    "line": 443,
+    "text": "dg::ps4app::RuntimeEngineConfig engine_config;"
+   },
+   {
+    "file": "src/ps4_app/ps4_entry.cpp",
+    "line": 476,
+    "text": "dg::ps4app::RuntimeEngine engine(std::move(engine_config));"
+   },
+   {
+    "file": "src/ps4_app/ps4_runtime_ports.h",
+    "line": 96,
+    "text": "// entry advances RuntimeEngine::tick() here so per-frame recovered module"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 6,
+    "text": "#include \"ps4_app/runtime_engine.h\""
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 95,
+    "text": "struct RuntimeEngine::Impl {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 96,
+    "text": "explicit Impl(RuntimeEngineConfig cfg);"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 105,
+    "text": "RuntimeEngineConfig config;"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 106,
+    "text": "RuntimeEngineStatus status;"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 261,
+    "text": "RuntimeEngine::Impl::Impl(RuntimeEngineConfig cfg)"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 265,
+    "text": "RuntimeEngine::Impl::~Impl() = default;"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 267,
+    "text": "void RuntimeEngine::Impl::FrameStepper::tick(Impl& owner, double dt) {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 289,
+    "text": "bool RuntimeEngine::Impl::initialize(std::string* error) {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 294,
+    "text": "status = RuntimeEngineStatus{};"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 564,
+    "text": "bool RuntimeEngine::Impl::start(std::string* error) {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 580,
+    "text": "bool RuntimeEngine::Impl::tick(double delta_seconds) {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 601,
+    "text": "void RuntimeEngine::Impl::finish_state_telemetry() {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 607,
+    "text": "void RuntimeEngine::Impl::teardown_modules() {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 629,
+    "text": "void RuntimeEngine::Impl::shutdown() {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 643,
+    "text": "bool RuntimeEngine::Impl::run_boot_to_title(std::string* error) {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 700,
+    "text": "bool RuntimeEngine::Impl::begin_new_game(std::string* error) {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 723,
+    "text": "bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 745,
+    "text": "bool RuntimeEngine::Impl::open_search(std::string* error) {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 770,
+    "text": "bool RuntimeEngine::Impl::complete_search(bool win, std::string* error) {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 812,
+    "text": "bool RuntimeEngine::Impl::pause_game(std::string* error) {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 823,
+    "text": "bool RuntimeEngine::Impl::open_settings(std::string* error) {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 834,
+    "text": "bool RuntimeEngine::Impl::open_save_load(std::string* error) {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 884,
+    "text": "bool RuntimeEngine::Impl::run_full_flow(std::string* error) {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 915,
+    "text": "bool RuntimeEngine::Impl::run_story_script(std::string_view script_or_alias,"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 936,
+    "text": "bool RuntimeEngine::Impl::render_overlay(dg::ui::RenderSink& sink, std::string* error) {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 992,
+    "text": "// RuntimeEngine public surface"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 995,
+    "text": "RuntimeEngine::RuntimeEngine(RuntimeEngineConfig config)"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 998,
+    "text": "RuntimeEngine::~RuntimeEngine() = default;"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 1000,
+    "text": "bool RuntimeEngine::initialize(std::string* error) {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 1004,
+    "text": "bool RuntimeEngine::start(std::string* error) {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 1008,
+    "text": "bool RuntimeEngine::tick(double delta_seconds) {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 1012,
+    "text": "void RuntimeEngine::shutdown() {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 1016,
+    "text": "bool RuntimeEngine::runBootToTitle(std::string* error) {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 1020,
+    "text": "bool RuntimeEngine::beginNewGame(std::string* error) {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 1024,
+    "text": "bool RuntimeEngine::launchGameplay(std::string* error) {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 1028,
+    "text": "bool RuntimeEngine::openSearch(std::string* error) {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 1032,
+    "text": "bool RuntimeEngine::completeSearch(bool win, std::string* error) {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 1036,
+    "text": "bool RuntimeEngine::pauseGame(std::string* error) {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 1040,
+    "text": "bool RuntimeEngine::openSettings(std::string* error) {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 1044,
+    "text": "bool RuntimeEngine::openSaveLoad(std::string* error) {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 1048,
+    "text": "bool RuntimeEngine::runFullFlow(std::string* error) {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 1052,
+    "text": "bool RuntimeEngine::runStoryScript(std::string_view script_or_alias,"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 1057,
+    "text": "bool RuntimeEngine::renderOverlay(dg::ui::RenderSink& sink, std::string* error) {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 1061,
+    "text": "bool RuntimeEngine::enter(RuntimeFlowState state, std::string_view trigger,"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 1069,
+    "text": "void RuntimeEngine::attachTelemetry(dg::core::Telemetry* telemetry) {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 1074,
+    "text": "void RuntimeEngine::finishStateTelemetry() {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 1078,
+    "text": "RuntimeStateTelemetry& RuntimeEngine::stateTelemetry() {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 1082,
+    "text": "const RuntimeStateTelemetry& RuntimeEngine::stateTelemetry() const {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 1086,
+    "text": "RuntimeFlowState RuntimeEngine::currentState() const {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 1090,
+    "text": "bool RuntimeEngine::initialized() const {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 1094,
+    "text": "bool RuntimeEngine::running() const {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 1098,
+    "text": "RuntimeEngineConfig& RuntimeEngine::config() {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 1102,
+    "text": "const RuntimeEngineConfig& RuntimeEngine::config() const {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.cpp",
+    "line": 1106,
+    "text": "const RuntimeEngineStatus& RuntimeEngine::status() const {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.h",
+    "line": 3,
+    "text": "// RuntimeEngine composes the recovered wave-5 runtime modules into one"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.h",
+    "line": 34,
+    "text": "// in RuntimeEngineStatus::notes and continues running the recovered logic."
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.h",
+    "line": 60,
+    "text": "struct RuntimeEngineStatus {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.h",
+    "line": 137,
+    "text": "struct RuntimeEngineConfig {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.h",
+    "line": 194,
+    "text": "class RuntimeEngine {"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.h",
+    "line": 196,
+    "text": "explicit RuntimeEngine(RuntimeEngineConfig config = {});"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.h",
+    "line": 197,
+    "text": "~RuntimeEngine();"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.h",
+    "line": 199,
+    "text": "RuntimeEngine(const RuntimeEngine&) = delete;"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.h",
+    "line": 200,
+    "text": "RuntimeEngine& operator=(const RuntimeEngine&) = delete;"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.h",
+    "line": 255,
+    "text": "RuntimeEngineConfig& config();"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.h",
+    "line": 256,
+    "text": "const RuntimeEngineConfig& config() const;"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.h",
+    "line": 257,
+    "text": "const RuntimeEngineStatus& status() const;"
+   },
+   {
+    "file": "src/ps4_app/runtime_engine.h",
+    "line": 261,
+    "text": "RuntimeEngineConfig config_;"
+   },
+   {
+    "file": "src/ps4_app/runtime_entry_flow.cpp",
+    "line": 63,
+    "text": "bool dispatchEntryFlowInput(RuntimeEngine& engine,"
+   },
+   {
+    "file": "src/ps4_app/runtime_entry_flow.h",
+    "line": 21,
+    "text": "#include \"ps4_app/runtime_engine.h\""
+   },
+   {
+    "file": "src/ps4_app/runtime_entry_flow.h",
+    "line": 44,
+    "text": "bool dispatchEntryFlowInput(RuntimeEngine& engine,"
+   }
+  ],
+  "ps4_runtime_ports_audio_lines": {
+   "file": "src/ps4_app/ps4_runtime_ports.cpp",
+   "exists": true,
+   "matches": [
+    {
+     "line": 46,
+     "text": "constexpr std::size_t kMixerMaxVoices = 64;"
+    },
+    {
+     "line": 102,
+     "text": "std::unique_ptr<dg::audio::Mixer> mixer;"
+    },
+    {
+     "line": 103,
+     "text": "std::unique_ptr<dg::audio::Ps4AudioRuntime> audio;"
+    },
+    {
+     "line": 300,
+     "text": "impl_->mixer = std::make_unique<dg::audio::Mixer>("
+    },
+    {
+     "line": 301,
+     "text": "kAudioSampleRate, kMixerMaxVoices);"
+    },
+    {
+     "line": 302,
+     "text": "impl_->audio = std::make_unique<dg::audio::Ps4AudioRuntime>();"
+    },
+    {
+     "line": 305,
+     "text": "if (!impl_->audio->openWithMixer("
+    },
+    {
+     "line": 344,
+     "text": "? \"PS4 audio runtime open failed: \" + audio_error"
+    },
+    {
+     "line": 345,
+     "text": ": std::string(\"PS4 audio runtime start failed\");"
+    },
+    {
+     "line": 351,
+     "text": "\"PS4 audio runtime started (48000 Hz stereo, \""
+    },
+    {
+     "line": 767,
+     "text": "impl_->mixer.reset();"
+    }
+   ]
+  },
+  "runtime_engine_audio_lines": {
+   "file": "src/ps4_app/runtime_engine.cpp",
+   "exists": true,
+   "matches": [
+    {
+     "line": 20,
+     "text": "#include \"dg/audio/cue_controller.hpp\""
+    },
+    {
+     "line": 21,
+     "text": "#include \"dg/audio/cue_manifest.hpp\""
+    },
+    {
+     "line": 138,
+     "text": "dg::audio::CueManifest cue_manifest;"
+    },
+    {
+     "line": 139,
+     "text": "dg::audio::MemoryCueAssetProvider cue_provider;"
+    },
+    {
+     "line": 140,
+     "text": "dg::audio::CueController cue_controller;"
+    },
+    {
+     "line": 283,
+     "text": "if (owner.cue_controller.isLoaded()) {"
+    },
+    {
+     "line": 284,
+     "text": "const std::vector<dg::audio::CueEvent> cue_events = owner.cue_controller.takeEvents();"
+    },
+    {
+     "line": 489,
+     "text": "if (config.enable_audio) {"
+    },
+    {
+     "line": 491,
+     "text": "join_path(config.repo_root, \"data/audio/audio_cue_manifest.json\");"
+    },
+    {
+     "line": 492,
+     "text": "std::string audio_error;"
+    },
+    {
+     "line": 493,
+     "text": "if (!cue_manifest.loadFromFile(manifest_path, &audio_error)) {"
+    },
+    {
+     "line": 495,
+     "text": "note(\"audio: \" + audio_error);"
+    },
+    {
+     "line": 497,
+     "text": "return fail(error, \"audio manifest load failed: \" + audio_error);"
+    },
+    {
+     "line": 499,
+     "text": "} else if (!cue_controller.init(cue_manifest, &cue_provider, &audio_error)) {"
+    },
+    {
+     "line": 501,
+     "text": "note(\"audio controller: \" + audio_error);"
+    },
+    {
+     "line": 503,
+     "text": "return fail(error, \"audio controller init failed: \" + audio_error);"
+    },
+    {
+     "line": 506,
+     "text": "status.audio_manifest_loaded = true;"
+    },
+    {
+     "line": 507,
+     "text": "status.audio_cue_count = cue_manifest.cues().size();"
+    }
+   ]
+  }
+ },
+ "wiring_checks_summary": {
+  "total": 23,
+  "passed": 23,
+  "failed": []
+ }
+}

@@ -1,0 +1,38 @@
+== PAR10 pipeline checks 2027-01-01T03:06:46.9169933+00:00 ==
+
+===== python -X utf8 tools\audio\build_audio_catalog.py --check =====
+AUDIO_CATALOG_OK entries=890 stream=73 ondemand=817 sha256=847cc4799802ce16db272529de4e3683f1c8ba7503a86c3f9d71032f5dbc4a92
+EXITCODE=0
+
+===== python -X utf8 tools\audio\build_cue_manifest.py --check =====
+usage: build_cue_manifest.py [-h] [--source SOURCE] [--source-ref SOURCE_REF]
+                             --out OUT [--print-summary]
+build_cue_manifest.py: error: the following arguments are required: --out
+EXITCODE=2
+
+===== unittest tests.assets.test_convert_audio =====
+test_fragment_builds_and_verifies_through_build_manifest (tests.assets.test_convert_audio.BuildManifestIntegrationTests.test_fragment_builds_and_verifies_through_build_manifest) ... ok
+test_cue_docs_equivalent (tests.assets.test_convert_audio.PolicyTests.test_cue_docs_equivalent) ... ok
+test_duration_ms_rounding (tests.assets.test_convert_audio.PolicyTests.test_duration_ms_rounding) ... ok
+test_logical_paths (tests.assets.test_convert_audio.PolicyTests.test_logical_paths) ... ok
+test_priority_mapping (tests.assets.test_convert_audio.PolicyTests.test_priority_mapping) ... ok
+test_residency_policy (tests.assets.test_convert_audio.PolicyTests.test_residency_policy) ... ok
+test_b12_cue_input_and_source_root_are_equivalent (tests.assets.test_convert_audio.SyntheticConversionTests.test_b12_cue_input_and_source_root_are_equivalent) ... ok
+test_budget_rejection (tests.assets.test_convert_audio.SyntheticConversionTests.test_budget_rejection) ... ok
+test_case_insensitive_collision_rejected (tests.assets.test_convert_audio.SyntheticConversionTests.test_case_insensitive_collision_rejected) ... ok
+test_cli_json_and_error_exit (tests.assets.test_convert_audio.SyntheticConversionTests.test_cli_json_and_error_exit) ... ok
+test_deterministic_rerun (tests.assets.test_convert_audio.SyntheticConversionTests.test_deterministic_rerun) ... ok
+test_failures_on_bad_manifest_wav_and_cues (tests.assets.test_convert_audio.SyntheticConversionTests.test_failures_on_bad_manifest_wav_and_cues) ... ok
+test_full_conversion_fragment_and_payloads (tests.assets.test_convert_audio.SyntheticConversionTests.test_full_conversion_fragment_and_payloads) ... ok
+test_generated_utc_is_optional_and_validated (tests.assets.test_convert_audio.SyntheticConversionTests.test_generated_utc_is_optional_and_validated) ... ok
+test_stale_pcm_detection_and_clean (tests.assets.test_convert_audio.SyntheticConversionTests.test_stale_pcm_detection_and_clean) ... ok
+test_44100_stereo_preserved (tests.assets.test_convert_audio.WavParsingTests.test_44100_stereo_preserved) ... ok
+test_canonical_header (tests.assets.test_convert_audio.WavParsingTests.test_canonical_header) ... ok
+test_rejections (tests.assets.test_convert_audio.WavParsingTests.test_rejections) ... ok
+test_skips_unknown_chunks_and_odd_padding (tests.assets.test_convert_audio.WavParsingTests.test_skips_unknown_chunks_and_odd_padding) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 1.832s
+
+OK
+EXITCODE=0
