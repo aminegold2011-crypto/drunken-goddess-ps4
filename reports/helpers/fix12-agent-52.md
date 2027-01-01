@@ -1,4 +1,8 @@
-# fix12 — helper agent-52: p20 trace/golden/audit refresh on merged owner WIP + independent verification
+# fix12 — helper agent-52: p20 trace/golden/audit refresh on merged owner WIP + independent verification; round 2 P93-13 source-vs-package audit
+
+> **Round 2 (2027-01-01, Big-Team-Split row P93-13) is appended at the end of
+> this file** under "Round 2 — P93-13 source tree vs v2.1 package content
+> audit". Round 1 content below is unchanged.
 
 ## Summary
 
@@ -205,4 +209,249 @@ sha256 `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`
   `RuntimeEngine::launch_gameplay` (a33/a51/a13/a57), fix03 M1/M2/M3/M5/M6
   scoring defects (separate board task, still open per par03 boundary audit).
 - Console/PS4 hardware and live-original capture remain **PENDING/BLOCKED**
-  on this host — do not claim hardware PASS.
+  on this host - do not claim hardware PASS.
+
+---
+
+# Round 2 — P93-13 source tree vs v2.1 package content audit (fix12 helper, agent-52, 2027-01-01)
+
+## Summary
+
+This round executes the Big-Team-Split row **P93-13** assigned to agent-52
+("Source tree vs package content diff. Diff extracted `/app0` vs canonical
+`bundle_v2` + p16/p20 outputs; verify no missing/stale files and hashes match
+source tree") as the concrete independent deliverable of the fix12 helper
+slot. No F1-F8 production source was touched.
+
+Deliverables added on branch `agent-52/help-fix12` (base
+`origin/agent-2/help-fix12` `cebc9b0f`, combined candidate):
+
+- `tools/parity/p93_13_source_vs_package_audit.py` - deterministic,
+  stdlib-only audit tool (also usable as `--json`/`--out`, `--app0-root` for
+  the byte-level extracted diff).
+- `tests/parity/test_p93_13_source_vs_package_audit.py` - 15 `unittest` tests
+  on an in-memory repository fixture with tamper cases for every section.
+- `reports/evidence/p93/agent52/p93_13_source_vs_package_audit.json` -
+  72,851 B, sha256
+  `ca125f0ee62f4290b5f5909006b153e65970d61031a13f9928045da81ec1cdad`,
+  generated at commit `16b66d3c` (`--candidate-rev HEAD`, deterministic,
+  host-path free).
+
+Inputs pinned by the audit: package release tag `ps4-fake-pkg-v2.1`
+(`35e15deebadc136b9ad76ed51be3d407c6d2afa2`), canonical bundle tag
+`bundle-uniform720-v2` (`744040a6`), package source commit
+`5ad3c14af19980e608cbaf7f840f82773c52d967`, candidate `16b66d3c`
+(combined a2 candidate tree `cebc9b0f` + audit tool/tests only).
+
+Result: **44 executed checks PASS, 1 FAIL** ->
+`verdict.overall = MISMATCH` with one real metadata defect
+(`bundle_lock.json` fragment record x02) and two documented/qualified
+findings (staged prepared-manifest override; candidate drift past
+bundle_v2). `source_vs_bundle` at the package source commit is **PASS 34/34**
+(32 fragment sha pins); candidate status is **CHANGED** (expected; package
+was frozen before the `393df311` data/gameplay pin refresh); extracted
+`/app0` byte-level diff is **BLOCKED** on this host (no extracted artifact);
+console execution remains **BLOCKED**.
+
+## Findings
+
+### 1. FAIL - `bundle_lock.json` x02 audio fragment record does not match the committed fragment
+
+`analysis/bundle_v2/bundle_lock.json` (21,630 B, sha256
+`f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43`, identical at
+`bundle-uniform720-v2`, `ps4-fake-pkg-v2.1` and `5ad3c14a`) records fragment
+`x02` `analysis/audio/audio_fragment.json` as:
+
+- lock: `bytes=509100`, `sha256=002a1f52d32f5721a4206d771f04b0b3eaff4c8e80314a74d294c9319fc34d2e`
+- committed blob at all three revisions: `bytes=509104`, `sha256=aa328659d8e1ac15a6a9f4680ef2da583080b86c3c8ad52bcb6b4e8c870b9c85`
+
+11 of 12 fragment records match the committed fragment blobs; only `x02`
+mismatches (4 bytes / different sha). The sha the lock pins was not found as
+a committed blob in the repository history inspected. Everything else inside
+`bundle_lock.json` (`build_id`, manifest/index/SHA256SUMS hashes, 10 packs,
+85 loose entries, totals) is consistent with `manifest.json`,
+`reference.json`, `sha256_index.json` and `SHA256SUMS` and with the
+package-report bundle block (`lock.matches_manifest`,
+`package_report.bundle_aux` PASS). This is a genuine canonical-metadata
+defect that makes the lock unreproducible from the source tree; it does not
+alter the staged package payloads (the audio fragment is metadata, not a
+packed payload). Next step: regenerate `bundle_lock.json` fragment record
+`x02` from the committed `analysis/audio/audio_fragment.json` (or recover the
+recorded 509,100 B artifact) and re-tag/re-verify; not fixed here because
+`analysis/bundle_v2/**` and release tags belong to the P93 owners and changing
+the lock changes its own sha in `reference.json` / package-report.
+
+### 2. Documented staging override - `analysis/video/prepared_movies_manifest.json` diverges from the source tree
+
+The staged package carries a regenerated uniform720 prepared-movies manifest
+(292,017 B, sha256
+`370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f`) in three
+places (`movies/prepared_movies_manifest.json`,
+`assets/prepared_movies_manifest.json`,
+`analysis/video/prepared_movies_manifest.json`), and the same hash is pinned
+by `final_delivery.json` and `build-info.txt` and recorded by
+`reports/evidence/p93/agent12/uniform720_manifest_regeneration.json`.
+However, the repo-tracked blob at package source commit `5ad3c14a` (and at
+the candidate) is the older action-policy manifest: 165,744 B, sha256
+`1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab` (git blob
+`99087cb2...`). The tool classifies this one file as
+`regenerated_override` (documented, sha chain verified) rather than treating
+it as an unexplained mismatch, and passes the remaining 179/179 repo-path
+extras against the source tree. Consequence: the package's staged extras
+cannot be reproduced byte-for-byte from the source commit without running
+the documented regeneration step first; the package-report/source-tree
+documentation should state this override explicitly (it is already recorded
+in agent12 evidence).
+
+### 3. Bundle metadata is stale relative to the current candidate (expected drift, not a package defect)
+
+At `5ad3c14a` all 34 repo-sourced bundle entries match (sizes, `codec=none`
+sha256, 32/34 fragment raw-sha pins; 2 story entries `data/story/scripts` and
+`data/story/index` carry no sha256 pin in story fragment metadata). At the
+current candidate, commit `393df311` refreshed pin strings in all 25
+`data/gameplay/*.json` files (same byte counts; 24 map to bundle entries, 1 is
+extra-only `data/gameplay/index.json`). Result:
+
+- 24 repo-sourced bundle sources changed in candidate; 1 `codec=none` raw
+  sha mismatch: bundle `gameplay/config` manifest sha
+  `6e3e8cdd3e1d62ce2f79d9c229f50eaa1f0985d52f7968623a808b4eac521019` vs
+  candidate `data/gameplay/config.json` raw sha
+  `175e363cd5b400238541768d7fdf9dc1b847139612b8efeebd14b5497d196f77`
+  (8,675 B);
+- 25 of 179 staged repo-path extras changed since the package source commit
+  (all `data/gameplay/*.json`); 0 absent;
+- `bundle_lock.json` fragment records: 10/12 match candidate (x02 audio
+  mismatch as above; x05 `analysis/gameplay/gameplay_fragment.json` differs
+  at candidate because `393df311` updated its pins; all 32 entry raw-sha pins
+  still check out at candidate).
+- A future package refresh from the candidate must rebuild `bundle_v2` and
+  re-pin `gameplay/config` (and the manifest/lock/reference chain) from the
+  updated data/gameplay sources; the released v2.1 package itself is
+  internally consistent with its `5ad3c14a` source.
+
+### 4. Package content and artifact identity are otherwise consistent
+
+- Artifact identity checks **17/17 PASS**: package
+  `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg`, 2,784,952,320 B, sha256
+  `c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755`, md5
+  `2ff15c6578807a96f54cb398f18ca41a`, magic `7f434e54`, `source_commit`
+  `5ad3c14a`; embedded ELF `a1b86d9f...` 8,561,560 B, EBOOT `38ff5b9e...`
+  6,904,240 B (final_delivery + build-info + staged `eboot.bin` agree),
+  OELF `8314eaeb...` 8,797,320 B (final_delivery + build-info agree;
+  package-report `app.oelf` is null, OELF bytes only in build-info);
+  `openorbis_sha256` `3c7cd5bb...`; gp4 sha `5a7e9235...`; package-report.json
+  blob sha `acecfb6f...` 272,190 B; `release-manifest.json` files
+  (`package-report.json` 272,190 B, `build-info.txt` 2,776 B, `reproduce.sh`
+  96,268 B) all match committed blobs. Recorded validation claims: pkg_validate
+  28 ok / 0 fail / exit 0, pkg_listentries 14 entries, pkg_extract 421/421
+  matched / 0 mismatches, bundle_manifest verifier exit 0, reference_verified
+  true.
+- Bundle metadata checks **21 PASS / 1 FAIL**: the five `analysis/bundle_v2`
+  files (`manifest.json` 1,131,680 B `e74af7a2...`; `SHA256SUMS` 8,165 B
+  `294a0307...`; `bundle_lock.json` 21,630 B `f5ca5af2...`;
+  `sha256_index.json` 15,061 B `aa97b981...`; `reference.json` 1,259 B
+  `11333767...`) are byte-identical at `bundle-uniform720-v2`,
+  `ps4-fake-pkg-v2.1` and `5ad3c14a`; 2,681 entries / 2,596 packed / 85
+  loose / 10 packs; pack 2,444,803,422 B + loose 118,386,369 B =
+  2,563,189,791 B. The only failure is x02 above.
+- Package content checks **6/6 PASS**: staging has 423 files = 96 bundle
+  assets (manifest + 10 packs + 85 loose) + 321 extras + 6 aux (`eboot.bin`,
+  `sce_sys/icon0.png`, `sce_sys/param.sfo`, `sce_module/libc.prx`,
+  `sce_module/libSceFios2.prx`, `sce_sys/about/right.sprx`). Extras breakdown:
+  85 `movies/*.mp4` matching canonical loose video hashes 85/85; 2
+  prepared-manifest copies; 1 regenerated override (finding 2); 7 shader
+  binaries (`assets/shaders/*`); 47 font atlas `.r8` pages; 179/179 repo-path
+  files matching source-commit blobs; 0 unclassified/untracked.
+- p16/p20 runtime outputs (observation only - host evidence, not staged):
+  33 candidate files under p16/p20 paths; 0 shipped in package, 0 stale in
+  package, 33 not shipped; 8 changed since the package source commit (r15
+  full round trace and 7 p20 artifacts). Not a failure; if a future package
+  should carry these, they must be added deliberately to staging extras.
+- Extracted `/app0` byte-level diff: **BLOCKED** - no extracted `/app0`
+  (`uroot`) or canonical bundle payloads/packs exist on this host
+  (`C:\dgps4-cache`, `C:\dgps4-bundle` absent). The tool implements the diff
+  (`--app0-root`, with allow-listed uroot extras `sce_sys/keystone`,
+  `sce_sys/about/right.sprx`) and tests cover PASS/missing/mismatch/extra.
+  Recorded release evidence is summarized, not re-executed, in the JSON:
+  `live_release_verification_v21.json` (PASS, 64/64 checks, sha
+  `c1d9a22a...`, 2,784,952,320 B) and
+  `reports/evidence/p93/agent59/a59_local_extract_verify.json` (all_ok=true,
+  422 files vs expected 417, missing 0, mismatch 0, 5 extras: `eboot.bin`,
+  `sce_module/libc.prx`, `sce_module/libSceFios2.prx`, `sce_sys/keystone`,
+  `sce_sys/about/right.sprx`; 7 shaders; three prepared-manifest copies
+  `370f53cf...`; boot pins true).
+- Spot-check of other candidate branch heads: `29e276e0` (a30) and
+  `8898db4e` (a18) produce the same 44 pass / 1 fail with the identical
+  single x02 lock failure and same candidate drift; no branch-specific
+  package regression was observed.
+- Console/PS4 execution and live-original gameplay capture remain
+  **BLOCKED/not verified** here; nothing in this round claims hardware PASS.
+
+## Changes
+
+- Added `tools/parity/p93_13_source_vs_package_audit.py` (stdlib-only, git
+  object reader `GitRepo` + in-memory `MemoryRepo` test double; sections:
+  artifact identity, bundle metadata/lock, source-vs-bundle at source commit
+  and candidate, package content/extras classification, p16/p20 observation,
+  extracted `/app0` diff; exit 0 clean / 2 mismatch / 1 usage).
+- Added `tests/parity/test_p93_13_source_vs_package_audit.py` (15 tests:
+  baseline PASS with BLOCKED app0, deterministic host-path-free JSON,
+  lock-fragment mismatch, repo-extra mismatch, movie mismatch,
+  release-manifest tamper, eboot tamper, prepared-manifest sha tamper,
+  candidate drift reported without failing source, candidate fragment-pin
+  drift, extracted app0 PASS, extracted app0 mismatch/missing/unexpected
+  extra, missing `--app0-root` dir BLOCKED, recorded-evidence summarization,
+  bundle metadata identity mismatch).
+- Added `reports/evidence/p93/agent52/p93_13_source_vs_package_audit.json`
+  (72,851 B, sha256 `ca125f0e...`, generated with `--candidate-rev HEAD` at
+  commit `16b66d3c`).
+- Updated this report. No production source, tests, or pins outside the new
+  tool/test/evidence were modified.
+
+## Verification
+
+- `python tests\parity\test_p93_13_source_vs_package_audit.py` ->
+  `Ran 15 tests ... OK`.
+- `python -m py_compile tools\parity\p93_13_source_vs_package_audit.py
+  tests\parity\test_p93_13_source_vs_package_audit.py` -> exit 0.
+- `python tools\parity\p93_13_source_vs_package_audit.py
+  --candidate-rev HEAD --out
+  reports\evidence\p93\agent52\p93_13_source_vs_package_audit.json` -> prints
+  `executed checks: 44 pass / 1 fail`, `overall: MISMATCH`, exits 2 (expected
+  because of x02); rerun produced byte-identical JSON
+  (`sha256=ca125f0ee62f4290b5f5909006b153e65970d61031a13f9928045da81ec1cdad`).
+- Host-path scan of evidence JSON: no `C:\`, `dgps4-a` strings.
+- Candidate spot checks with `--candidate-rev 29e276e0...` and
+  `--candidate-rev 8898db4e...` -> both `44 pass / 1 fail`, same single
+  failure.
+- Not re-run this round (no C++/gameplay changes in this slice): host
+  `ctest`, p20 tool suite, original-exe probes; prior combined-candidate
+  results remain as recorded in round 1 above and in `reports/tasks/fix12.md`.
+- Environment note: `pytest` is not installed on this host (`No module named
+  pytest`); the new test is a `unittest` module run directly like the other
+  `tests/parity` modules.
+
+## Handoff / Next steps
+
+- **Package/bundle owners (p93/P93-13):** regenerate `bundle_lock.json`
+  fragment record `x02` from the committed `analysis/audio/audio_fragment.json`
+  (`aa328659...`, 509,104 B), then update `reference.json` / `SHA256SUMS` /
+  `sha256_index.json` / package-report pins and re-tag; currently the lock
+  record `002a1f52...` (509,100 B) is unreachable from the tree.
+- **Release docs:** state the uniform720 prepared-movies manifest override
+  (`370f53cf...` vs repo blob `1df0c144...`) explicitly in the package
+  reproducibility notes, or commit the regenerated manifest to the repo at
+  package refresh.
+- **Next package refresh:** rebuild `bundle_v2` from the candidate after the
+  `393df311` data/gameplay pin refresh (24 bundle source changes, 25 staged
+  repo extras, `gameplay/config` sha
+  `175e363cd5b400238541768d7fdf9dc1b847139612b8efeebd14b5497d196f77`) and
+  decide whether p16/p20 outputs belong in extras.
+- **Unblock extracted `/app0` check:** on a host holding the extracted
+  `uroot`/`/app0` tree (or after re-extracting the released package), run
+  `python tools\parity\p93_13_source_vs_package_audit.py --app0-root <dir>`
+  to complete the byte-level diff (turns BLOCKED into PASS/FAIL).
+- **fix12 owner agent-31 / a2:** this branch is based on combined candidate
+  `cebc9b0f` and adds only the P93-13 tool/tests/evidence/report; merge as a
+  helper slice if P93-13 evidence is wanted in the final candidate.
+- Console/PS4 hardware and live-original capture remain BLOCKED on this host.
