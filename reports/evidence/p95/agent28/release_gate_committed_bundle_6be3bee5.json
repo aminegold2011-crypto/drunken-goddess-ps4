@@ -1,0 +1,484 @@
+{
+  "schema": "dgps4.p85.release-gate-verdict.v1",
+  "generated_utc": "2027-01-01T01:47:11Z",
+  "tree": {
+    "head": "6be3bee5cfda51992fde2566beee763b9308487f",
+    "branch": "agent-28/p95-latest",
+    "dirty": false,
+    "error": "",
+    "label": "agent-28 merged 6be3bee5 (4bf6eace+d8d0a25f)"
+  },
+  "evidence_dir": "analysis\\release_gate\\final",
+  "inputs": {
+    "root": ".",
+    "evidence_dir": "analysis\\release_gate\\final",
+    "artifact_dir": null,
+    "bundle_dir": null,
+    "run_dir": null,
+    "signoff_sha256": "159693ab322f15ff3fa6571b83e141d89d787a3c4c1941cec834fd2db96a9696"
+  },
+  "components": [
+    {
+      "id": "evidence_integrity",
+      "status": "PASS",
+      "summary": "evidence hashes verified (36 file(s), anchored=True)",
+      "blockers": [],
+      "evidence_paths": [
+        "components.json"
+      ],
+      "details": {
+        "anchored": true,
+        "components_sha256": "274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937",
+        "manifest_sha256": "e50cc314f8ab7fc77c87b93b3ae5e8d9602b52469dd997871edddbfaa9784fb2",
+        "verified_files": {
+          "branch_heads.json": "5109814041b660ab1e9a7323abdac4a1b07dba80c2926df0c7c85630b2c01dbb",
+          "bundle_release_verification_agent56.json": "362529ea6a6c643db5b61cd3b4fb203d304968fbc881087a08f878fad1bed74b",
+          "device_evaluator_evidence.json": "a645f866f7abc8b6189b442261560a5d89431196d1449661c7a272488f2d4c98",
+          "device_evaluator_evidence_agent58.json": "370fad6553072a7d51aee8e89827e10451638d95ac180e989a3dbfc3b6a176af",
+          "device_evaluator_gate_final.json": "77402d5b99c31130e41c29290862bccc2aefae895da9002512ac7c4b04eea446",
+          "device_evaluator_negatives_agent16.json": "d471a70a0b39c966f1ce08fce8b05f961cfdc0e91a6d747c91ff4817e785b949",
+          "device_evaluator_negatives_agent16.txt": "d471a70a0b39c966f1ce08fce8b05f961cfdc0e91a6d747c91ff4817e785b949",
+          "device_selftest.txt": "b8d8e33e68f19364c6bfdeb525faa6fc8fcbc74f6c54028e8e1bd5f309d69571",
+          "doc_audit_agent8.json": "d7e95b18943e8501bdc37cd44b154243aa69b3b17a3fde7ba7b1304836d92786",
+          "doc_audit_agent8.txt": "949919a62d4ac6a1e2945317017714eaf8d5111c722a5e925abfdac4a42a7b7f",
+          "docs_claims_agent11.json": "33982a0cecd532e4de1b24705c9742b30fe21472d0b3a42d23a0ad8ba04078e2",
+          "host_build_ctest.json": "ad582f0d80141d7cae96bcc3f81490652cb6bbfeea2c9e84cf7df5cfc8b27e44",
+          "host_build_p85.txt": "0c3a5d46c00e5dcfb32ff405552dbe0afac5c66d9d1de747cfebe5c5ff1721b6",
+          "host_ctest_final.txt": "16bcd5a051de28ba8ee01506d550db4afb966c3406b042482ce324f0567ed391",
+          "live_release_verification_agent51.json": "46d79674a9d8a5a581aaf0ee1bd61c5f5c14ecf92a0ae68fea92a57670a5e0fe",
+          "p28_runtime_audit.json": "36b3900af097701c93deb272ccb940d4c29d56f38b242e6ba96384c687b2bfdb",
+          "p29_verify.json": "de2fd52b585da9bbea9ff58a2f0953455a98aea33f04e412b0382dcd78dc3450",
+          "p29_verify.txt": "5e6a8d82b429a10ae53364ad89332416a75f220619e209bee979c7802d63e039",
+          "p30_reference_verify.json": "92a31af5e6614ba79cb355028a8364e583d22709f9bc98f5a49cdfd3a44e9284",
+          "p31_verify.json": "c44fe1a5335018f918b315467a65f52f5c9f3e671835b8107e1b363798f8e740",
+          "p31_verify.txt": "38263755fd340f0010f8c5fb6a4ea7dd4c4dac15c61a6da55a351331cc62ee7a",
+          "p34_opt_recheck.json": "c36220d8b9ad1cc83a50f2985a7ea60ef480033aeb5aec5ae0f69e7e0a8d359e",
+          "p36_hardening_evidence.json": "4fa902425dbb6e9478ac7537968ae85f524d61c82951b6be9aca9ab928f37eab",
+          "parity_placeholder_evidence.json": "026cd13a1ef68f42aa9a48e17009febc47f646cf18ad91e43be87773e6e89d05",
+          "release_gaps_wave5_agent11.json": "36cf8186e92b86811084a6f2fbf070394383aabaa7806280f318101d9091f4a4",
+          "release_gaps_wave5_evidence_agent11.json": "25c2367e5cb232fdf61f0cac064f3c9ab8b952493d60a598e0f48c5ad90499ee",
+          "release_gate_audit_agent41.json": "65499a762a3cee6d2ab7f7f083aa5c875e45f560a7653ca018b771769d1a0504",
+          "release_gate_selftest_agent35.json": "0d821ba746ed503c06557910a6c4caaad8ce7c6d3c52f8d447f5b209f6dde4a2",
+          "release_pipeline_preflight.json": "19db3d8d273b5a69df152ad69c74186786ee05f870787d418d27a1fcc19ad8c0",
+          "signoff_12gate_truth_agent58.json": "00dfc2fed6298d9a90c9fa76b3c954c3e11e918cfc5439bb87f38920806dc0c2",
+          "truth_gate.json": "ea8ec944f045566984d5b8a7a55caf0853402bba9a9f21bf18132a30412c6e5e",
+          "truth_gate.txt": "ed8d6932e18eea7cd0efe3531ab82ab138bb40148a71979267ade0ad26250fd0",
+          "validate_repo_quick.json": "cfa4c5b8bf114d002a09972b6f1c10973cd9317b9acdda1b0bb5df8f75206f84",
+          "wave5_no_placeholders.json": "0e281750b4f64e7bd71a7f52c794a968c33367304da10370c842d450b6b8928a",
+          "wave5_no_placeholders.txt": "2cac6caa0394f92ec81f608f26054f65c622540a0c63150123760d67800efe39",
+          "components.json": "274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937"
+        }
+      }
+    },
+    {
+      "id": "host_build_tests",
+      "status": "PASS",
+      "summary": "Clean host Release build on candidate tree: g++ 14.2.0 (MinGW-w64) C++20, Ninja 1.13.2, CMake 3.31.6; configure 8.4s + 467 build steps exit 0; ctest 144/144 PASSED, 0 failed, 32.08s (incl. dg_device_markers_tests, software_backend_parity_host, dg_perf_tests); p34 python tests 47/47 OK; agent-56 bundle verifier tests 11/11 OK; agent-51 live-release tests 17/17 OK; p34_compare recheck sha256 c36220d8... equals committed. validate_repo.py --quick: 22 pass / 2 FAIL / 13 skip (243.1s); both failures are pre-existing repo-hygiene checks (audit_repo: board/tasks.json tam01-06 harness entries (18 findings) + 7 forbidden-reference regex hits in pre-existing docs/upstream reports; generated-evidence CRLF findings were normalized to LF).",
+      "blockers": [],
+      "evidence_paths": [
+        "host_build_ctest.json",
+        "host_build_p85.txt",
+        "host_ctest_final.txt",
+        "validate_repo_quick.json"
+      ],
+      "details": {
+        "ctest_passed": 144,
+        "ctest_total": 144,
+        "ctest_failed": 0,
+        "build_steps": 467,
+        "validate_repo_quick": {
+          "passed": 22,
+          "failed": 2,
+          "skipped": 13,
+          "total": 37,
+          "failed_ids": [
+            "repo-hygiene-tests",
+            "repo-hygiene-audit"
+          ]
+        },
+        "p34_python_tests": {
+          "ran": 47,
+          "ok": true
+        },
+        "agent51_live_release_tests": {
+          "ran": 17,
+          "ok": true
+        },
+        "agent56_bundle_tests": {
+          "ran": 11,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "release_artifacts",
+      "status": "BLOCKED",
+      "summary": "Published releases independently re-downloaded from GitHub and re-hashed (agent-51, 88/88 checks, exit 3 = ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING): 109/109 assets (5,139,400,208 B) match GitHub size+sha256 digests. PKG v2 (7 assets) joined 2,574,843,904 B sha256 9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866, magic 7f434e54, PkgTool v0.5.4 28 OK / 0 FAIL, 106/106 staged files match, eboot b4efa12f3dc7eddf13aa18c9a9916a840e7425069c28c1559339455fba41353f (3,142,016 B). bundle-uniform720-v2 (102 assets): 10 packs 2,444,803,422 B + 85 movies 118,386,369 B, manifest 2,681 entries, total 2,563,189,791 B <= 2,684,354,560 B budget. verify_p30_release.py reference metadata 37/37 PASS. Agent-56 independent live verification of bundle-uniform720-v2 only: 102/102 assets re-downloaded (2,564,463,802 B, 0 errors, each checked vs GitHub API sha256 digest), reference anchors matched (reference.json 11333767, SHA256SUMS 294a0307 96 lines, manifest e74af7a2, lock f5ca5af2, index aa97b981), canonical layout materialized and p30 validate_asset_manifest --verify-payloads OK (10 packs, 2,681 entries, 2,596 packed + 85 loose, 2,563,189,791 B payload; 47 font-atlas pages + data/ui/font_atlas 85f200d7; 5 config entries): 24/24 checks PASS, exit 0; tests 11/11 OK. Blocker unchanged: published PKG embeds p21 ELF 796913c1, v2.1 repack required.",
+      "blockers": [
+        "published PKG v2 embeds p21 GNM-ON ELF 796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c (4,212,768 B) with zero p29 device-marker emitters and no p28 runtime: v2.1 repack required",
+        "0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)"
+      ],
+      "evidence_paths": [
+        "live_release_verification_agent51.json",
+        "p30_reference_verify.json",
+        "branch_heads.json",
+        "bundle_release_verification_agent56.json"
+      ],
+      "details": {
+        "pkg": {
+          "bytes": 2574843904,
+          "sha256": "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866"
+        },
+        "bundle": {
+          "bytes": 2563189791,
+          "packs": 10,
+          "movies": 85,
+          "manifest_entries": 2681
+        },
+        "live_assets": 109,
+        "final_runtime_packaged": false,
+        "agent56_bundle_live_verify": {
+          "result": "PASS",
+          "checks": "24/24",
+          "exit_code": 0,
+          "assets": 102,
+          "assets_bytes": 2564463802,
+          "payload_bytes": 2563189791,
+          "payload_entries": 2681,
+          "tests": "11/11 OK",
+          "evidence_sha256": "362529ea6a6c643db5b61cd3b4fb203d304968fbc881087a08f878fad1bed74b"
+        }
+      }
+    },
+    {
+      "id": "parity_original",
+      "status": "BLOCKED",
+      "summary": "Golden-trace parity vs original NOT demonstrated. Agent-21 audit: p14 parity tool on agent-17/p14@99ff3779 passes 6/6 synthetic gate + 54 tests but original goldens processed = 0 (original:0 synthetic:6); p14 not merged into candidate tree; original game cache absent on this host (no C:\\dgps4-cache); p52 screenshot comparator has synthetic fixtures only (no real original-vs-port frame pairs); p51 trace coverage is 3 synthetic scenarios only.",
+      "blockers": [
+        "0 original golden traces / 0 real original-vs-port screenshot pairs; only synthetic fixtures pass",
+        "p14 parity tool not merged into candidate tree; original game cache not present on this host"
+      ],
+      "evidence_paths": [
+        "parity_placeholder_evidence.json"
+      ],
+      "details": {}
+    },
+    {
+      "id": "no_placeholder",
+      "status": "FAIL",
+      "summary": "tools/ci/check_wave5_no_placeholders.py --strict on candidate tree: FAIL, exit 1, 10/10 rules triggered, 44 blockers + 41 warnings = 85 findings across 213 files scanned. Wave-5 no-placeholder criterion NOT met (agent-21 p77 ratchet baseline on main b4cdd43: 716 genuine findings / 137 blockers across 104 files; ratchet-only PASS means 0 new, not placeholder-free).",
+      "blockers": [
+        "44 blocker + 41 warning wave-5 placeholder/stub findings remain (85 total, 10/10 rules triggered)"
+      ],
+      "evidence_paths": [
+        "wave5_no_placeholders.json",
+        "wave5_no_placeholders.txt"
+      ],
+      "details": {}
+    },
+    {
+      "id": "device_evaluator_machinery",
+      "status": "PASS",
+      "summary": "Device evaluator + manifest + release-gate tooling verified host-side: scripts/ps4/device/selftest.py SELFTEST 116/116 PASS; agent-58 device-evaluator+signoff audit 46/46; agent-16 negatives ok with hardening gaps NONE_DETECTED (HARDEN-1/2/3 fixed by merged p36 device scripts + p29 additions); fresh device_evaluator_gate_agent26.py on candidate 37/39 (2 stale-baseline assertions fail only because candidate integrates p29 source markers [12 hits] and p31 tracked offline attempt manifest/run_record; 0 open hardening gaps, 12 gates PENDING); release_gate.py selftest 27/27 PASS, agent-41 independent suite 3/3 selftest + 51/51 contract + 0/11 hardening gaps, agent-35 15 tests OK (1 skipped stale positive fixture). No console evidence exists.",
+      "blockers": [],
+      "evidence_paths": [
+        "device_selftest.txt",
+        "device_evaluator_gate_final.json",
+        "device_evaluator_evidence.json",
+        "device_evaluator_evidence_agent58.json",
+        "device_evaluator_negatives_agent16.json",
+        "device_evaluator_negatives_agent16.txt",
+        "p36_hardening_evidence.json",
+        "release_gate_audit_agent41.json",
+        "release_gate_selftest_agent35.json"
+      ],
+      "details": {
+        "selftest": "116/116",
+        "agent26_fresh": "37/39",
+        "agent58": "46/46",
+        "hardening_gaps_open": 0,
+        "release_gate_selftest": "27/27",
+        "agent41": "51/51 contract, 0/11 hardening gaps",
+        "agent35_tests": "15 OK (1 skipped stale fixture)"
+      }
+    },
+    {
+      "id": "signoff_truth",
+      "status": "PASS",
+      "summary": "release_truth_gate.py --root . --with-device-selftest: exit 3 PENDING; 12/12 gates PENDING, 0 PASS, 0 FAIL, truth_errors=0, static_marker_all_full=true, static_marker_all_covered=true, static_marker_missing=[]; device selftest 116/116; agent-58 12-gate truth audit confirms 0 console runs and no real console evidence. Truthful, NOT release-signed-off.",
+      "blockers": [],
+      "evidence_paths": [
+        "truth_gate.json",
+        "truth_gate.txt",
+        "signoff_12gate_truth_agent58.json"
+      ],
+      "details": {
+        "gates_pass": 0,
+        "gates_pending": 12,
+        "gates_fail": 0,
+        "truth_errors": 0,
+        "static_marker_all_full": true
+      }
+    },
+    {
+      "id": "release_pipeline",
+      "status": "PASS",
+      "summary": "p84 bundle-v2 planner/verifier + p66 packaging/release-split tooling merged in candidate tree; agent-57 preflight on p66+p84: PREFLIGHT_PASS_REAL_V2_RELEASE_PENDING (fixture-mode, full-mode-versioned-reference, split verify/join, reproduce replay, tamper negative; 28/0 validate, 19/19 extract). Real final-runtime repack not executed (tracked under release_artifacts and p30_release).",
+      "blockers": [],
+      "evidence_paths": [
+        "release_pipeline_preflight.json"
+      ],
+      "details": {}
+    },
+    {
+      "id": "p28_runtime",
+      "status": "BLOCKED",
+      "summary": "Real p28 runtime integration NOT delivered on the p85 candidate tree. origin/agent-13/p28 @ 20ad5406c6 is WIP without reports/tasks/p28.md; it defines recovered modules (RuntimeStateTelemetry, bcs_runtime, scene3d, bcs_save) but no runtime_engine.*, docs/ps4/runtime_entry_v2.md absent, and ps4_entry.cpp does not reference RuntimeEngine: agent-16 strict entry audit reports source 2/10 with host_flow_tests (boot/gameplay/ui/story_event real-flow symbols still missing). Helper agent-9 delivered host real-flow test tests/ps4_app/test_runtime_real_flow.cpp on separate branch agent-9/help-p28 @ de2a75649c (163/163 ctest on helper host; not merged by owner). None of the p28 modules are in the candidate tree.",
+      "blockers": [
+        "origin/agent-13/p28 @ 20ad5406c6 is WIP with no reports/tasks/p28.md",
+        "ps4_entry.cpp on owner branch does not wire RuntimeEngine / real-flow host driver; entry audit remains 2/10 source (boot/gameplay/ui/story_event real-flow symbols missing)",
+        "p28 recovered runtime modules (RuntimeStateTelemetry, bcs_runtime, scene3d, bcs_save) are on owner branch only and absent from the p85 candidate tree",
+        "no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test exists only on agent-9/help-p28 and is not integrated"
+      ],
+      "evidence_paths": [
+        "p28_runtime_audit.json"
+      ],
+      "details": {}
+    },
+    {
+      "id": "p29_device_markers",
+      "status": "PASS",
+      "summary": "p29 merged in candidate tree (device_markers.{h,cpp}, ps4_entry/ports wiring; 28/30 files identical to origin/agent-18/p29@719e5cba, device_run.py additionally carries p36 hardening and release_signoff.md carries later reconciliation). verify_p29.py --ref origin/agent-18/p29: PASS_WITH_PENDING exit 0 (PASS 5: report, selftests 2 pass/2 skip p82 absent, evaluator 4 pass/1 skip, emitter_contract 12/12 PASS, signoff_truth 12 PENDING; PENDING 1 shared-owner docs stale note). ctest dg_device_markers_tests PASS inside 144/144. Console PENDING.",
+      "blockers": [],
+      "evidence_paths": [
+        "p29_verify.json",
+        "p29_verify.txt"
+      ],
+      "details": {
+        "emitter_contract": "12/12",
+        "selftests": "2 passed 2 skipped (p82 absent)",
+        "console": "PENDING"
+      }
+    },
+    {
+      "id": "p30_release",
+      "status": "BLOCKED",
+      "summary": "p30 report + scripts merged from agent-4/p30@75e5882 (20/21 files identical; packaging.md newer reconciliation). Published prereleases ps4-fake-pkg-v2.0 and bundle-uniform720-v2 independently re-downloaded/verified 109/109 assets by agent-51 (88/88 checks; agent-23 verifier 161/161 on downloaded bytes; PkgTool 28/0; 106/106 extract match). BLOCKED: published PKG embeds p21 ELF 796913c1 (not final p29/p28 runtime) -> v2.1 repack pending; branch unmerged to main 4d32e97. Agent-56 independently verified bundle-uniform720-v2 payloads (24/24 PASS, 2,681 entries) and agent-51 verified the PKG; both confirm the published PKG still embeds the pre-final runtime.",
+      "blockers": [
+        "v2.1 repack with final p29+p28 runtime required (published PKG embeds p21 ELF 796913c1)",
+        "agent-4/p30 @75e5882 unmerged into main 4d32e97"
+      ],
+      "evidence_paths": [
+        "live_release_verification_agent51.json",
+        "p30_reference_verify.json",
+        "branch_heads.json",
+        "bundle_release_verification_agent56.json"
+      ],
+      "details": {}
+    },
+    {
+      "id": "p31_hardware_attempt",
+      "status": "PASS",
+      "summary": "p31 branch files merged (analysis/ps4/p31/*, reports/tasks/p31.md, tools/ps4/p31_console_reachability.py). verify_p31.py on origin/agent-7/p31@58e74e5: VERIFIED_TRUTHFUL, gates_found 12/12 all PENDING, errors=[], warnings=1 (formatting), no fabricated PASS; raw console run dir exists only on owner VM (console unreachable: 32,744 connection attempts / 0 endpoints), so 0 console evidence on this host.",
+      "blockers": [],
+      "evidence_paths": [
+        "p31_verify.json",
+        "p31_verify.txt"
+      ],
+      "details": {}
+    },
+    {
+      "id": "p34_performance",
+      "status": "PASS",
+      "summary": "p34 merged (origin/agent-5/p34@238474f, 78/78 files identical). Clean ctest 144/144 includes dg_perf_tests + software_backend_parity_host; 47/47 p34 python tests OK; p34_compare.py recheck sha256 c36220d8b9ad1cc83a50f2985a7ea60ef480033aeb5aec5ae0f69e7e0a8d359e identical to committed analysis/perf/p34_optimization.json (host 1920x1080 runtime 28.322->3.534 ms, 1280x720 12.653->1.717 ms, 640x360 3.439->0.593 ms; trace parity identical at 3 resolutions). PS4 console FPS/frame/memory metrics remain hardware-PENDING.",
+      "blockers": [],
+      "evidence_paths": [
+        "p34_opt_recheck.json",
+        "host_build_ctest.json"
+      ],
+      "details": {}
+    },
+    {
+      "id": "docs_claims",
+      "status": "BLOCKED",
+      "summary": "Wave-5 gap reconciliation (agent-11 tool + 21 tests; 79 pinned reports, 6 claimed tasks): 15 subsystems / 66 items / 8 top blockers mapped; dispositions 9 resolved_on_branch, 37 partially_addressed_on_branch, 7 verified_documented_limitation, 6 hardware_pending, 7 still_open. BLOCKED: 0/12 console gates PASS (12 PENDING, no hardware); docs/register fixes unmerged (helper snapshot on main b4cdd43c; current origin/main 4d32e97 only adds 2 fleet doc commits 4d4678d/4d32e97, no wave-5 port branch merged; main retains stale wave-4 claims; agent-8 audit: 19 stale claims / 8 high); parity and no-placeholder criteria unmet; p30 artifacts published and live-verified but branch unmerged.",
+      "blockers": [
+        "0/12 console gates PASS; 12 PENDING with no PS4 hardware evidence",
+        "canonical docs/register reconciliation is branch-local; origin/main 4d32e97 (b4cdd43c + 2 fleet doc commits) retains stale wave-4 claims",
+        "66-items dispositions: 37 partially addressed, 7 still open, 9 resolved on branch only, 6 hardware pending",
+        "wave-5 parity vs original and no-placeholder criteria unmet"
+      ],
+      "evidence_paths": [
+        "docs_claims_agent11.json",
+        "release_gaps_wave5_agent11.json",
+        "release_gaps_wave5_evidence_agent11.json",
+        "doc_audit_agent8.json"
+      ],
+      "details": {
+        "items_total": 66,
+        "subsystems": 15,
+        "resolved_on_branch": 9,
+        "partially_addressed_on_branch": 37,
+        "verified_documented_limitation": 7,
+        "hardware_pending": 6,
+        "still_open": 7,
+        "console_gates": {
+          "pass": 0,
+          "pending": 12,
+          "fail": 0
+        },
+        "helper_snapshot_utc": "2026-12-30T14:53:49Z"
+      }
+    }
+  ],
+  "console_gates": {
+    "status": "PENDING",
+    "gates_pass": 0,
+    "gates_pending": 12,
+    "gates_fail": 0,
+    "rows": [
+      {
+        "number": 1,
+        "gate": "Boot / startup milestones (boot)",
+        "key": "boot",
+        "status": "PENDING"
+      },
+      {
+        "number": 2,
+        "gate": "GNM first-light (gnm_firstlight)",
+        "key": "gnm_firstlight",
+        "status": "PENDING"
+      },
+      {
+        "number": 3,
+        "gate": "2D UI first render (ui_2d)",
+        "key": "ui_2d",
+        "status": "PENDING"
+      },
+      {
+        "number": 4,
+        "gate": "Audio output (audio)",
+        "key": "audio",
+        "status": "PENDING"
+      },
+      {
+        "number": 5,
+        "gate": "Video playback (video)",
+        "key": "video",
+        "status": "PENDING"
+      },
+      {
+        "number": 6,
+        "gate": "DualShock 4 input (pad)",
+        "key": "pad",
+        "status": "PENDING"
+      },
+      {
+        "number": 7,
+        "gate": "Saves (saves)",
+        "key": "saves",
+        "status": "PENDING"
+      },
+      {
+        "number": 8,
+        "gate": "Telemetry and fatal path (telemetry_fatal)",
+        "key": "telemetry_fatal",
+        "status": "PENDING"
+      },
+      {
+        "number": 9,
+        "gate": "On-console CLI commands (console_commands)",
+        "key": "console_commands",
+        "status": "PENDING"
+      },
+      {
+        "number": 10,
+        "gate": "Console and workstation cleanup (cleanup)",
+        "key": "cleanup",
+        "status": "PENDING"
+      },
+      {
+        "number": 11,
+        "gate": "Evidence manifest",
+        "key": "evidence_manifest",
+        "status": "PENDING"
+      },
+      {
+        "number": 12,
+        "gate": "Workflow evaluation",
+        "key": "workflow_evaluation",
+        "status": "PENDING"
+      }
+    ],
+    "record_complete": false,
+    "record_placeholder_fields": [
+      "Run ID",
+      "Date (UTC)",
+      "Console model / firmware",
+      "GoldHEN build / exploit entry",
+      "Artifact IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg SHA-256",
+      "Artifact drunken_goddess.elf SHA-256 (if used)",
+      "Evidence manifest SHA-256",
+      "device_run.py evaluate overall",
+      "device_run.py signoff --strict",
+      "Open risks / follow-ups",
+      "Signed off by"
+    ],
+    "record_missing_fields": [],
+    "run_dir_verified": false,
+    "run_dir": {
+      "run_dir": "None",
+      "provided": false,
+      "ok": false,
+      "errors": [
+        "no --run-dir supplied"
+      ],
+      "manifest_checked": 0,
+      "manifest_sha256": null,
+      "run_id": "",
+      "overall": "",
+      "summary": {},
+      "record_complete": false,
+      "hardening_notes": []
+    },
+    "truth_errors": []
+  },
+  "verdict": {
+    "status": "BLOCKED",
+    "exit_code": 2,
+    "release_ready": false,
+    "host_checks_passed": false,
+    "blockers": [
+      "[release_artifacts] published PKG v2 embeds p21 GNM-ON ELF 796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c (4,212,768 B) with zero p29 device-marker emitters and no p28 runtime: v2.1 repack required",
+      "[release_artifacts] 0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+      "[parity_original] 0 original golden traces / 0 real original-vs-port screenshot pairs; only synthetic fixtures pass",
+      "[parity_original] p14 parity tool not merged into candidate tree; original game cache not present on this host",
+      "[no_placeholder] 44 blocker + 41 warning wave-5 placeholder/stub findings remain (85 total, 10/10 rules triggered)",
+      "[p28_runtime] origin/agent-13/p28 @ 20ad5406c6 is WIP with no reports/tasks/p28.md",
+      "[p28_runtime] ps4_entry.cpp on owner branch does not wire RuntimeEngine / real-flow host driver; entry audit remains 2/10 source (boot/gameplay/ui/story_event real-flow symbols missing)",
+      "[p28_runtime] p28 recovered runtime modules (RuntimeStateTelemetry, bcs_runtime, scene3d, bcs_save) are on owner branch only and absent from the p85 candidate tree",
+      "[p28_runtime] no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test exists only on agent-9/help-p28 and is not integrated",
+      "[p30_release] v2.1 repack with final p29+p28 runtime required (published PKG embeds p21 ELF 796913c1)",
+      "[p30_release] agent-4/p30 @75e5882 unmerged into main 4d32e97",
+      "[docs_claims] 0/12 console gates PASS; 12 PENDING with no PS4 hardware evidence",
+      "[docs_claims] canonical docs/register reconciliation is branch-local; origin/main 4d32e97 (b4cdd43c + 2 fleet doc commits) retains stale wave-4 claims",
+      "[docs_claims] 66-items dispositions: 37 partially addressed, 7 still open, 9 resolved on branch only, 6 hardware pending",
+      "[docs_claims] wave-5 parity vs original and no-placeholder criteria unmet"
+    ],
+    "console_pending": [
+      "boot",
+      "gnm_firstlight",
+      "ui_2d",
+      "audio",
+      "video",
+      "pad",
+      "saves",
+      "telemetry_fatal",
+      "console_commands",
+      "cleanup",
+      "evidence_manifest",
+      "workflow_evaluation"
+    ],
+    "advisories": []
+  }
+}

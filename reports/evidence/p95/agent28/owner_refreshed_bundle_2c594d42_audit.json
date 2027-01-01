@@ -1,0 +1,171 @@
+{
+  "schema": "dgps4.p95.agent28.owner-bundle-audit/1",
+  "generated_utc": "2027-01-01T02:10:00Z",
+  "owner_tip": "2c594d427ecd8ce812937b0572227aa940326d69",
+  "merged_candidate": "9d2fca0c6d8988f6fe937e6678ec207c03dcbed2 = 2c594d42 + p93 d8d0a25f",
+  "refresh_run": {
+    "sha256": "42ac4b9c6c9de5f76dda5b6e8ba1a7426c0590aba513a3d26251abaa2f6201b1",
+    "tree": {
+      "head": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+      "branch": "agent-2/p95",
+      "dirty_at_start": false,
+      "tree_label": "p95-owner-4bf6eace"
+    },
+    "generated_utc": "2027-01-01T01:17:33Z",
+    "argv": [
+      "p95_refresh_final_evidence_agent4.py",
+      "--repo-root",
+      ".",
+      "--out-dir",
+      "analysis/release_gate/final",
+      "--tree-label",
+      "p95-owner-4bf6eace",
+      "--build-dir",
+      "C:\\Users\\RDP\\AppData\\Local\\Temp\\p95_build_a2",
+      "--p31-full-tests"
+    ],
+    "post_run_git_status_porcelain_count": 1,
+    "steps_nonzero_rc": [
+      {
+        "step": "p34_python_tests",
+        "rc": 1,
+        "duration_s": 0.516
+      },
+      {
+        "step": "validate_repo_quick",
+        "rc": 1,
+        "duration_s": 601.437
+      },
+      {
+        "step": "release_truth_gate",
+        "rc": 3,
+        "duration_s": 15.672
+      },
+      {
+        "step": "device_signoff_agent58",
+        "rc": 1,
+        "duration_s": 18.421
+      },
+      {
+        "step": "device_evaluator_gate_agent26",
+        "rc": 2,
+        "duration_s": 20.922
+      },
+      {
+        "step": "verify_p29",
+        "rc": 1,
+        "duration_s": 15.297
+      },
+      {
+        "step": "verify_p31",
+        "rc": 2,
+        "duration_s": 318.578
+      },
+      {
+        "step": "parity_gate",
+        "rc": 1,
+        "duration_s": 8.0
+      }
+    ],
+    "step_05_tail": "",
+    "step_08_tail": "validate_repo: root=. python=3.12.10 mode=quick checks=45\n\n[PASS] py-compile                     436 Python files compiled (5.36s)\n[FAIL] json-files                     1 JSON/JSONL error(s) (1.50s)\n    | analysis/parity/p89_live_capture_a34/run_config.json: JSONDecodeError: Unexpected UTF-8 BOM (de...",
+    "step_21_tail": "P31 VERIFY verdict=FAILED branch=agent-7/p31 sha=4bf6eace09be gates_found=12/12 gate_counts={'PENDING': 12} errors=1 warnings=2 out=.\\analysis\\release_gate\\final.refresh_staging\\p31_verify.json",
+    "note": "refresh ran on owner host C:\\dgps4-a2\\repo at 4bf6eace before 2c594d42 commit; step 21 verify_p31 with --p31-full-tests timed out in test:p31_added_tests after 300 s."
+  },
+  "components_json": {
+    "sha256": "4fda8ec01d2bcc67fb05ee389cc424e3697c50c413671c05198f917caacef120",
+    "generated_utc": "2027-01-01T01:17:33Z",
+    "candidate_tree": {
+      "head": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+      "branch": "agent-2/p95"
+    },
+    "statuses": {
+      "host_build_tests": "FAIL",
+      "release_artifacts": "BLOCKED",
+      "parity_original": "BLOCKED",
+      "no_placeholder": "PASS",
+      "device_evaluator_machinery": "PASS",
+      "signoff_truth": "PASS",
+      "release_pipeline": "PASS",
+      "p28_runtime": "BLOCKED",
+      "p29_device_markers": "FAIL",
+      "p30_release": "BLOCKED",
+      "p31_hardware_attempt": "FAIL",
+      "p34_performance": "FAIL",
+      "docs_claims": "BLOCKED"
+    },
+    "blocker_counts": {
+      "host_build_tests": 2,
+      "release_artifacts": 2,
+      "parity_original": 2,
+      "no_placeholder": 0,
+      "device_evaluator_machinery": 0,
+      "signoff_truth": 0,
+      "release_pipeline": 0,
+      "p28_runtime": 1,
+      "p29_device_markers": 1,
+      "p30_release": 3,
+      "p31_hardware_attempt": 1,
+      "p34_performance": 1,
+      "docs_claims": 6
+    },
+    "total_blockers": 19,
+    "counts_by_status": {
+      "PASS": 4,
+      "FAIL": 4,
+      "BLOCKED": 5
+    }
+  },
+  "top_level_final_verdict_json": {
+    "sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304",
+    "schema": "dgps4.p85.release-gate-verdict.v1",
+    "generated_utc": "2026-12-30T15:41:38Z",
+    "tree": {
+      "head": "df88f5dd0d5d06f03e421d0278679261cf76d727",
+      "branch": "agent-2/p85",
+      "dirty": false,
+      "error": "",
+      "label": "agent-2/p85 final candidate"
+    },
+    "unchanged_from_4bf6eace": true,
+    "note": "STILL the stale p85 snapshot (15 blockers, tree df88f5dd, generated 2026-12-30T15:41:38Z); 2c594d42 did not update analysis/release_gate/final_verdict.json."
+  },
+  "fresh_gate_on_merged_candidate": {
+    "command": "python tools/ps4/release_gate/release_gate.py --root . --evidence-dir analysis/release_gate/final --json-out release_gate_refreshed_9d2fca0c.json --tree-label 'agent-28 merged 9d2fca0c (2c594d42 + d8d0a25f) refreshed bundle' --quiet",
+    "exit_code": 2,
+    "status": "BLOCKED",
+    "release_ready": false,
+    "blockers": 19,
+    "components_status": {
+      "evidence_integrity": "PASS",
+      "host_build_tests": "FAIL",
+      "release_artifacts": "BLOCKED",
+      "parity_original": "BLOCKED",
+      "no_placeholder": "PASS",
+      "device_evaluator_machinery": "PASS",
+      "signoff_truth": "PASS",
+      "release_pipeline": "PASS",
+      "p28_runtime": "BLOCKED",
+      "p29_device_markers": "FAIL",
+      "p30_release": "BLOCKED",
+      "p31_hardware_attempt": "FAIL",
+      "p34_performance": "FAIL",
+      "docs_claims": "BLOCKED"
+    }
+  },
+  "new_tree_defects_in_2c594d42": [
+    "analysis/release_gate/p95_owner/bootslice_positive.json is key=value text, not JSON, despite .json extension -> invalid JSON in tracked tree",
+    "analysis/parity/p89_live_capture_a34/run_config.json already had UTF-8 BOM (pre-existing) -> validate_repo json-files fails on both"
+  ],
+  "independent_reruns_9d2fca0c": {
+    "release_gate": "rc 2 BLOCKED, 19 blockers",
+    "truth_gate": "rc 3 PENDING, 12/12 PENDING, 0 truth errors, device selftest 116/116",
+    "placeholders_strict": "PASS 0 findings / 0 blockers / 0 warnings / 292 files",
+    "verify_p30_singlefile": "PASS 105/105 on p93 release_metadata + canonical c1d9a22a pkg",
+    "verify_p30_reference": "PASS 37/37",
+    "verify_p29": "rc 1 FAIL overall; docs_stale_contract 3 p29-owned staleness failures",
+    "p34_python_tests": "Ran 47, FAILED (failures=1): test_source_hash_matches_current_source 80db1c7b != 7179a4b9",
+    "compiled_gameplay_data_tests": "Ran 22, OK; compile_gameplay_data.py --check rc 0 (25 datasets, index ce1c8587cbdf, fragment 75ca8457adcf)",
+    "ctest": "198/198 PASS"
+  }
+}

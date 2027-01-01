@@ -1,0 +1,109 @@
+{
+  "schema": "dgps4.p95.agent28.refresh-df40b6ca-summary/1",
+  "evidence_dir": "analysis/release_gate/p95_agent28_refresh (scratch worktree wt-cand, copied components.json + refresh_run_agent4.json here)",
+  "tree": {
+    "head": "df40b6cae329e05371c100db403f28cc651bb901",
+    "branch": "agent-28/p95-cand",
+    "dirty_at_start": false,
+    "tree_label": "agent-28-p95-merged-df40b6ca"
+  },
+  "tool": "tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py",
+  "tool_sha256": "8be7ca933f2b329bdf8f1fef937310083bacce0e90f11635229d4a89bea5779d",
+  "generated_utc": "2027-01-01T01:27:02Z",
+  "argv": [
+    "p95_refresh_final_evidence_agent4.py",
+    "--repo-root",
+    ".",
+    "--out-dir",
+    "analysis\\release_gate\\p95_agent28_refresh",
+    "--tree-label",
+    "agent-28-p95-merged-df40b6ca",
+    "--build-dir",
+    "C:\\dgps4-a28\\work\\p95\\refresh_build"
+  ],
+  "post_run_git_status_porcelain_count": 1,
+  "steps_nonzero_rc": [
+    {
+      "step": "host_build",
+      "rc": 1,
+      "duration_s": 871.328
+    },
+    {
+      "step": "p34_python_tests",
+      "rc": 1,
+      "duration_s": 0.688
+    },
+    {
+      "step": "validate_repo_quick",
+      "rc": 124,
+      "duration_s": 1200.016
+    },
+    {
+      "step": "release_truth_gate",
+      "rc": 3,
+      "duration_s": 17.562
+    },
+    {
+      "step": "device_signoff_agent58",
+      "rc": 1,
+      "duration_s": 19.297
+    },
+    {
+      "step": "device_evaluator_gate_agent26",
+      "rc": 2,
+      "duration_s": 20.797
+    },
+    {
+      "step": "verify_p29",
+      "rc": 1,
+      "duration_s": 16.532
+    },
+    {
+      "step": "parity_gate",
+      "rc": 1,
+      "duration_s": 12.687
+    },
+    {
+      "step": "reconcile_release_gaps_agent11",
+      "rc": 1,
+      "duration_s": 0.093
+    }
+  ],
+  "component_status": {
+    "host_build_tests": "FAIL",
+    "release_artifacts": "BLOCKED",
+    "parity_original": "BLOCKED",
+    "no_placeholder": "PASS",
+    "device_evaluator_machinery": "PASS",
+    "signoff_truth": "PASS",
+    "release_pipeline": "PASS",
+    "p28_runtime": "BLOCKED",
+    "p29_device_markers": "FAIL",
+    "p30_release": "BLOCKED",
+    "p31_hardware_attempt": "PASS",
+    "p34_performance": "FAIL",
+    "docs_claims": "BLOCKED"
+  },
+  "blocker_counts": {
+    "host_build_tests": 2,
+    "release_artifacts": 2,
+    "parity_original": 2,
+    "no_placeholder": 0,
+    "device_evaluator_machinery": 0,
+    "signoff_truth": 0,
+    "release_pipeline": 0,
+    "p28_runtime": 1,
+    "p29_device_markers": 1,
+    "p30_release": 3,
+    "p31_hardware_attempt": 0,
+    "p34_performance": 1,
+    "docs_claims": 7
+  },
+  "total_blockers": 19,
+  "notes": [
+    "Tree df40b6ca = 393df311 + p93 d8d0a25f, superseded by owner ef073ce9/4bf6eace and then 2c594d42.",
+    "host_build_tests FAIL: ctest 197/198 (dg_bar_runtime_tests stale censusSha256 pin abc96512); python p34 1 failure; validate_repo_quick hit the 600 s step timeout (rc 124).",
+    "p31_hardware_attempt PASS in this run because --p31-full-tests was not passed (full p31 tests skipped).",
+    "p29_device_markers FAIL and p34_performance FAIL reproduce independently of the tree (verify_p29 docs_stale_contract; p34 source-hash pin stale)."
+  ]
+}

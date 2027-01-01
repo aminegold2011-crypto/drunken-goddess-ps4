@@ -1,0 +1,34 @@
+{
+  "schema": "dgps4.p95.agent28.host-build-ctest/1",
+  "worktree": "C:\\dgps4-a28\\work\\p95\\wt-latest (branch agent-28/p95-latest)",
+  "head_at_ctest": "6be3bee5cfda51992fde2566beee763b9308487f (= 4bf6eace + p93 d8d0a25f)",
+  "final_head": "9d2fca0c6d8988f6fe937e6678ec207c03dcbed2 (= 6be3bee5 + owner 2c594d42)",
+  "source_identical_6be3bee5_to_9d2fca0c": true,
+  "source_diff_cmd": "git diff --stat 6be3bee5 9d2fca0c -- src tests tools scripts CMakeLists.txt data  -> empty",
+  "cmake": {
+    "generator": "Ninja",
+    "build_type": "Release",
+    "configure_rc": 0
+  },
+  "compiler": "MSVC 19.44.35230.0 (Visual Studio 2022 Enterprise vcvars64)",
+  "build": {
+    "steps": 658,
+    "rc": 0,
+    "log": "work/p95/build_latest.log"
+  },
+  "ctest": {
+    "command": "ctest --test-dir C:\\dgps4-a28\\work\\p95\\build-latest --output-on-failure -j 4",
+    "total": 198,
+    "passed": 198,
+    "failed": 0,
+    "rc": 0,
+    "duration_s": 54.12,
+    "log_tail_file": "ctest_9d2fca0c_tail.txt"
+  },
+  "earlier_superseded_build": {
+    "tree": "df40b6ca (393df311 + d8d0a25f)",
+    "ctest": "197/198, 1 FAIL dg_bar_runtime_tests (stale censusSha256 pin abc96512)",
+    "gameplay_tests": "22 ran, 4 FAIL (stale pins)",
+    "fixed_by": "ef073ce9 in owner 4bf6eace"
+  }
+}

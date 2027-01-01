@@ -1,0 +1,19 @@
+{
+  "schema": "dgps4.p95.agent28.json-validity-scan/1",
+  "tree": "9d2fca0c6d8988f6fe937e6678ec207c03dcbed2",
+  "method": "json.loads(path.read_text(encoding='utf-8')) over 621 .json files under worktree root (skip .git/work/build)",
+  "bad_count": 2,
+  "bad": [
+    {
+      "path": "analysis/parity/p89_live_capture_a34/run_config.json",
+      "error": "Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0); blob starts ef bb bf 7b",
+      "tracked_in": "present before p95 (p89)"
+    },
+    {
+      "path": "analysis/release_gate/p95_owner/bootslice_positive.json",
+      "error": "Expecting value: line 1 column 1 (char 0); file is key=value text (ok=true, reached_title=true, ticks=2482, trace_hash=f476557f2ade1144) with a .json extension",
+      "tracked_in": "added by commit 2c594d42 (p95 owner)"
+    }
+  ],
+  "note": "validate_repo.py --quick json-files check fails on the UTF-8 BOM file (seen in the owner refresh_run_agent4.json step 08); the second bad JSON was added in 2c594d42 and was not present when the owner refresh ran on 4bf6eace."
+}

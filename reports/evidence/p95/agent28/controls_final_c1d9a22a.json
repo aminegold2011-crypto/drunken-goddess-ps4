@@ -1,0 +1,589 @@
+{
+  "schema": "dgps4.p93.agent28.controls/1",
+  "generated_utc": "2027-01-01T00:57:18Z",
+  "tool": "tools/ps4/p93/agent28/run_controls_agent28.py",
+  "auditor": "tools/ps4/p93/agent28/audit_staging_agent28.py",
+  "positive_control": {
+    "name": "P0_positive_real_final_c1d9a22a",
+    "expect_verdict": "PASS",
+    "expected_failed_ids": [],
+    "actual_verdict": "PASS",
+    "actual_failed_ids": [],
+    "checks_passed": 32,
+    "checks_total": 32,
+    "returncode": 0,
+    "elapsed_s": 7.22,
+    "control_ok": true
+  },
+  "controls_total": 29,
+  "controls_ok": 29,
+  "negative_controls": 28,
+  "negative_controls_ok": 28,
+  "mismatched_controls": [],
+  "real_tree_unmodified_canary": true,
+  "results": [
+    {
+      "name": "P0_positive_real_final_c1d9a22a",
+      "expect_verdict": "PASS",
+      "expected_failed_ids": [],
+      "actual_verdict": "PASS",
+      "actual_failed_ids": [],
+      "checks_passed": 32,
+      "checks_total": 32,
+      "returncode": 0,
+      "elapsed_s": 7.22,
+      "control_ok": true
+    },
+    {
+      "name": "N01_boot_pin_missing_title_json",
+      "expect_verdict": "FAIL",
+      "expected_failed_ids": [
+        "boot_pins",
+        "extras_set",
+        "layout_counts"
+      ],
+      "actual_verdict": "FAIL",
+      "actual_failed_ids": [
+        "layout_counts",
+        "boot_pins",
+        "extras_set",
+        "extras_hashes",
+        "metadata_build_info",
+        "metadata_package_report"
+      ],
+      "checks_passed": 26,
+      "checks_total": 32,
+      "returncode": 1,
+      "elapsed_s": 7.25,
+      "control_ok": true
+    },
+    {
+      "name": "N02_boot_pin_tampered_blueprint_probe",
+      "expect_verdict": "FAIL",
+      "expected_failed_ids": [
+        "boot_pins",
+        "extras_hashes"
+      ],
+      "actual_verdict": "FAIL",
+      "actual_failed_ids": [
+        "boot_pins",
+        "extras_hashes",
+        "metadata_package_report"
+      ],
+      "checks_passed": 29,
+      "checks_total": 32,
+      "returncode": 1,
+      "elapsed_s": 7.23,
+      "control_ok": true
+    },
+    {
+      "name": "N03_stale_manifest_1df0c144_in_movies",
+      "expect_verdict": "FAIL",
+      "expected_failed_ids": [
+        "uniform720_manifest_copies",
+        "extras_hashes"
+      ],
+      "actual_verdict": "FAIL",
+      "actual_failed_ids": [
+        "layout_counts",
+        "uniform720_manifest_copies",
+        "extras_set",
+        "extras_hashes",
+        "metadata_build_info",
+        "metadata_package_report"
+      ],
+      "checks_passed": 26,
+      "checks_total": 32,
+      "returncode": 1,
+      "elapsed_s": 7.42,
+      "control_ok": true
+    },
+    {
+      "name": "N04_manifest_semantic_width1200_with_pin_overlay",
+      "expect_verdict": "FAIL",
+      "expected_failed_ids": [
+        "uniform720_manifest_semantics",
+        "extras_hashes"
+      ],
+      "actual_verdict": "FAIL",
+      "actual_failed_ids": [
+        "layout_counts",
+        "uniform720_manifest_semantics",
+        "extras_set",
+        "extras_hashes",
+        "metadata_build_info",
+        "metadata_package_report"
+      ],
+      "checks_passed": 26,
+      "checks_total": 32,
+      "returncode": 1,
+      "elapsed_s": 7.47,
+      "control_ok": true
+    },
+    {
+      "name": "N05_movie_payload_tampered_movies_copy",
+      "expect_verdict": "FAIL",
+      "expected_failed_ids": [
+        "uniform720_movie_payloads",
+        "extras_hashes"
+      ],
+      "actual_verdict": "FAIL",
+      "actual_failed_ids": [
+        "uniform720_movie_payloads",
+        "extras_hashes",
+        "metadata_package_report"
+      ],
+      "checks_passed": 29,
+      "checks_total": 32,
+      "returncode": 1,
+      "elapsed_s": 7.22,
+      "control_ok": true
+    },
+    {
+      "name": "N06_movie_payload_tampered_assets_video_copy",
+      "expect_verdict": "FAIL",
+      "expected_failed_ids": [
+        "uniform720_movie_payloads",
+        "bundle_loose_movies"
+      ],
+      "actual_verdict": "FAIL",
+      "actual_failed_ids": [
+        "uniform720_movie_payloads",
+        "bundle_loose_movies",
+        "metadata_package_report"
+      ],
+      "checks_passed": 29,
+      "checks_total": 32,
+      "returncode": 1,
+      "elapsed_s": 7.2,
+      "control_ok": true
+    },
+    {
+      "name": "N07_movie_missing_movies_copy",
+      "expect_verdict": "FAIL",
+      "expected_failed_ids": [
+        "uniform720_movie_payloads",
+        "extras_set",
+        "layout_counts"
+      ],
+      "actual_verdict": "FAIL",
+      "actual_failed_ids": [
+        "layout_counts",
+        "uniform720_movie_payloads",
+        "uniform720_mp4_containers",
+        "extras_set",
+        "extras_hashes",
+        "metadata_build_info",
+        "metadata_package_report"
+      ],
+      "checks_passed": 25,
+      "checks_total": 32,
+      "returncode": 1,
+      "elapsed_s": 7.19,
+      "control_ok": true
+    },
+    {
+      "name": "N08_extra_missing_tips_json",
+      "expect_verdict": "FAIL",
+      "expected_failed_ids": [
+        "extras_set",
+        "extras_hashes",
+        "layout_counts"
+      ],
+      "actual_verdict": "FAIL",
+      "actual_failed_ids": [
+        "layout_counts",
+        "extras_set",
+        "extras_hashes",
+        "metadata_build_info",
+        "metadata_package_report"
+      ],
+      "checks_passed": 27,
+      "checks_total": 32,
+      "returncode": 1,
+      "elapsed_s": 7.18,
+      "control_ok": true
+    },
+    {
+      "name": "N09_extra_unexpected_added",
+      "expect_verdict": "FAIL",
+      "expected_failed_ids": [
+        "extras_set",
+        "layout_counts"
+      ],
+      "actual_verdict": "FAIL",
+      "actual_failed_ids": [
+        "layout_counts",
+        "extras_set",
+        "metadata_build_info",
+        "metadata_package_report"
+      ],
+      "checks_passed": 28,
+      "checks_total": 32,
+      "returncode": 1,
+      "elapsed_s": 7.19,
+      "control_ok": true
+    },
+    {
+      "name": "N10_extra_tampered_tips_json",
+      "expect_verdict": "FAIL",
+      "expected_failed_ids": [
+        "extras_hashes",
+        "layout_counts"
+      ],
+      "actual_verdict": "FAIL",
+      "actual_failed_ids": [
+        "layout_counts",
+        "extras_set",
+        "extras_hashes",
+        "metadata_build_info",
+        "metadata_package_report"
+      ],
+      "checks_passed": 27,
+      "checks_total": 32,
+      "returncode": 1,
+      "elapsed_s": 7.24,
+      "control_ok": true
+    },
+    {
+      "name": "N11_shader_tampered_clear_frag",
+      "expect_verdict": "FAIL",
+      "expected_failed_ids": [
+        "shaders",
+        "extras_hashes"
+      ],
+      "actual_verdict": "FAIL",
+      "actual_failed_ids": [
+        "shaders",
+        "extras_hashes",
+        "metadata_package_report"
+      ],
+      "checks_passed": 29,
+      "checks_total": 32,
+      "returncode": 1,
+      "elapsed_s": 7.2,
+      "control_ok": true
+    },
+    {
+      "name": "N12_pack_core_dgpack_tampered",
+      "expect_verdict": "FAIL",
+      "expected_failed_ids": [
+        "bundle_packs",
+        "metadata_package_report"
+      ],
+      "actual_verdict": "FAIL",
+      "actual_failed_ids": [
+        "bundle_packs",
+        "metadata_package_report"
+      ],
+      "checks_passed": 30,
+      "checks_total": 32,
+      "returncode": 1,
+      "elapsed_s": 7.26,
+      "control_ok": true
+    },
+    {
+      "name": "N13_bundle_manifest_tampered",
+      "expect_verdict": "FAIL",
+      "expected_failed_ids": [
+        "bundle_manifest",
+        "metadata_package_report"
+      ],
+      "actual_verdict": "FAIL",
+      "actual_failed_ids": [
+        "layout_counts",
+        "bundle_manifest",
+        "bundle_loose_movies",
+        "metadata_build_info",
+        "metadata_package_report"
+      ],
+      "checks_passed": 27,
+      "checks_total": 32,
+      "returncode": 1,
+      "elapsed_s": 7.27,
+      "control_ok": true
+    },
+    {
+      "name": "N14_eboot_bad_be81fbd2_host_shader_path",
+      "expect_verdict": "FAIL",
+      "expected_failed_ids": [
+        "eboot_identity",
+        "eboot_shader_path",
+        "eboot_no_host_tokens",
+        "elf_eboot_binding"
+      ],
+      "actual_verdict": "FAIL",
+      "actual_failed_ids": [
+        "layout_counts",
+        "eboot_identity",
+        "eboot_shader_path",
+        "eboot_no_host_tokens",
+        "elf_eboot_binding",
+        "metadata_build_info",
+        "metadata_package_report"
+      ],
+      "checks_passed": 25,
+      "checks_total": 32,
+      "returncode": 1,
+      "elapsed_s": 7.55,
+      "control_ok": true
+    },
+    {
+      "name": "N15_eboot_stale_clean_f5f288ed",
+      "expect_verdict": "FAIL",
+      "expected_failed_ids": [
+        "eboot_identity",
+        "elf_eboot_binding"
+      ],
+      "actual_verdict": "FAIL",
+      "actual_failed_ids": [
+        "layout_counts",
+        "eboot_identity",
+        "elf_eboot_binding",
+        "metadata_build_info",
+        "metadata_package_report"
+      ],
+      "checks_passed": 27,
+      "checks_total": 32,
+      "returncode": 1,
+      "elapsed_s": 7.47,
+      "control_ok": true
+    },
+    {
+      "name": "N16_elf_bad_be81fbd2_host_shader_path",
+      "expect_verdict": "FAIL",
+      "expected_failed_ids": [
+        "elf_identity",
+        "elf_shader_path",
+        "elf_no_host_tokens",
+        "elf_eboot_binding"
+      ],
+      "actual_verdict": "FAIL",
+      "actual_failed_ids": [
+        "elf_identity",
+        "elf_shader_path",
+        "elf_no_host_tokens",
+        "elf_eboot_binding",
+        "metadata_build_info",
+        "metadata_package_report"
+      ],
+      "checks_passed": 26,
+      "checks_total": 32,
+      "returncode": 1,
+      "elapsed_s": 7.55,
+      "control_ok": true
+    },
+    {
+      "name": "N17_elf_stale_clean_f5f288ed",
+      "expect_verdict": "FAIL",
+      "expected_failed_ids": [
+        "elf_identity",
+        "elf_eboot_binding"
+      ],
+      "actual_verdict": "FAIL",
+      "actual_failed_ids": [
+        "elf_identity",
+        "elf_eboot_binding",
+        "metadata_build_info",
+        "metadata_package_report"
+      ],
+      "checks_passed": 28,
+      "checks_total": 32,
+      "returncode": 1,
+      "elapsed_s": 7.53,
+      "control_ok": true
+    },
+    {
+      "name": "N18_elf_synthetic_host_token_appended",
+      "expect_verdict": "FAIL",
+      "expected_failed_ids": [
+        "elf_identity",
+        "elf_shader_path",
+        "elf_no_host_tokens"
+      ],
+      "actual_verdict": "FAIL",
+      "actual_failed_ids": [
+        "elf_identity",
+        "elf_shader_path",
+        "elf_no_host_tokens",
+        "metadata_build_info",
+        "metadata_package_report"
+      ],
+      "checks_passed": 27,
+      "checks_total": 32,
+      "returncode": 1,
+      "elapsed_s": 7.2,
+      "control_ok": true
+    },
+    {
+      "name": "N19_pkg_test_incomplete_label",
+      "expect_verdict": "FAIL",
+      "expected_failed_ids": [
+        "package_label"
+      ],
+      "actual_verdict": "FAIL",
+      "actual_failed_ids": [
+        "package_label"
+      ],
+      "checks_passed": 31,
+      "checks_total": 32,
+      "returncode": 1,
+      "elapsed_s": 7.21,
+      "control_ok": true
+    },
+    {
+      "name": "N20_pkg_split_sibling_chunk",
+      "expect_verdict": "FAIL",
+      "expected_failed_ids": [
+        "package_not_split"
+      ],
+      "actual_verdict": "FAIL",
+      "actual_failed_ids": [
+        "package_not_split"
+      ],
+      "checks_passed": 31,
+      "checks_total": 32,
+      "returncode": 1,
+      "elapsed_s": 7.41,
+      "control_ok": true
+    },
+    {
+      "name": "N21_pkg_truncated_fake",
+      "expect_verdict": "FAIL",
+      "expected_failed_ids": [
+        "package_identity"
+      ],
+      "actual_verdict": "FAIL",
+      "actual_failed_ids": [
+        "package_identity",
+        "metadata_build_info",
+        "metadata_package_report",
+        "metadata_sha256sums"
+      ],
+      "checks_passed": 26,
+      "checks_total": 30,
+      "returncode": 1,
+      "elapsed_s": 4.3,
+      "control_ok": true
+    },
+    {
+      "name": "N22_build_info_split_release_1",
+      "expect_verdict": "FAIL",
+      "expected_failed_ids": [
+        "metadata_build_info"
+      ],
+      "actual_verdict": "FAIL",
+      "actual_failed_ids": [
+        "metadata_build_info"
+      ],
+      "checks_passed": 31,
+      "checks_total": 32,
+      "returncode": 1,
+      "elapsed_s": 7.16,
+      "control_ok": true
+    },
+    {
+      "name": "N23_build_info_extra_count_320",
+      "expect_verdict": "FAIL",
+      "expected_failed_ids": [
+        "metadata_build_info"
+      ],
+      "actual_verdict": "FAIL",
+      "actual_failed_ids": [
+        "metadata_build_info"
+      ],
+      "checks_passed": 31,
+      "checks_total": 32,
+      "returncode": 1,
+      "elapsed_s": 7.19,
+      "control_ok": true
+    },
+    {
+      "name": "N24_package_report_extra_count_0",
+      "expect_verdict": "FAIL",
+      "expected_failed_ids": [
+        "metadata_package_report"
+      ],
+      "actual_verdict": "FAIL",
+      "actual_failed_ids": [
+        "metadata_package_report"
+      ],
+      "checks_passed": 31,
+      "checks_total": 32,
+      "returncode": 1,
+      "elapsed_s": 7.1,
+      "control_ok": true
+    },
+    {
+      "name": "N25_param_sfo_tampered",
+      "expect_verdict": "FAIL",
+      "expected_failed_ids": [
+        "sfo_entry"
+      ],
+      "actual_verdict": "FAIL",
+      "actual_failed_ids": [
+        "sfo_entry"
+      ],
+      "checks_passed": 31,
+      "checks_total": 32,
+      "returncode": 1,
+      "elapsed_s": 7.2,
+      "control_ok": true
+    },
+    {
+      "name": "N26_icon0_tampered",
+      "expect_verdict": "FAIL",
+      "expected_failed_ids": [
+        "icon0_entry"
+      ],
+      "actual_verdict": "FAIL",
+      "actual_failed_ids": [
+        "icon0_entry"
+      ],
+      "checks_passed": 31,
+      "checks_total": 32,
+      "returncode": 1,
+      "elapsed_s": 7.19,
+      "control_ok": true
+    },
+    {
+      "name": "N27_extras_source_expected_hash_wrong",
+      "expect_verdict": "FAIL",
+      "expected_failed_ids": [
+        "extras_hashes"
+      ],
+      "actual_verdict": "FAIL",
+      "actual_failed_ids": [
+        "extras_hashes"
+      ],
+      "checks_passed": 31,
+      "checks_total": 32,
+      "returncode": 1,
+      "elapsed_s": 7.13,
+      "control_ok": true
+    },
+    {
+      "name": "N28_original_inventory_missing_one_movie",
+      "expect_verdict": "FAIL",
+      "expected_failed_ids": [
+        "uniform720_original_inventory",
+        "boot_pins"
+      ],
+      "actual_verdict": "FAIL",
+      "actual_failed_ids": [
+        "layout_counts",
+        "boot_pins",
+        "uniform720_original_inventory",
+        "extras_set",
+        "extras_hashes",
+        "metadata_build_info",
+        "metadata_package_report"
+      ],
+      "checks_passed": 25,
+      "checks_total": 32,
+      "returncode": 1,
+      "elapsed_s": 7.26,
+      "control_ok": true
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+Command: python -X utf8 -m unittest discover -s tests/ps4 -p "test_p34_*.py"
+Worktree: C:\dgps4-a28\work\p95\wt-latest @ 9d2fca0c6d8988f6fe937e6678ec207c03dcbed2
+Result: Ran 47 tests in 0.628s, FAILED (failures=1)
+
+FAIL: test_source_hash_matches_current_source (tests.ps4.test_p34_ps4_build_evidence.P34PS4CommittedEvidenceTests.test_source_hash_matches_current_source)
+  tests/ps4/test_p34_ps4_build_evidence.py:186: self.assertEqual(self.data["source"]["sha256"], digest)
+  AssertionError: 80db1c7bc15528ef19d9bf92589a203bfac5efa41ade6d5348c01f057fb839cc != 7179a4b9bd1e7d489be555674b4c7bc6b2637055c674e2eb241871bbc5c929e8
+  (analysis/perf/p34_ps4_build_evidence.json pins stale source sha 80db1c7b; current source digest is 7179a4b9)
