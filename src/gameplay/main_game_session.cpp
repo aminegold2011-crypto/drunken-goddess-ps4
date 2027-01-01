@@ -56,6 +56,7 @@ std::string_view event_type_name(dg::core::EventType type) {
     case session_events::kGameOverRetry: return "GameOver.Retry";
     case session_events::kGameOverTitle: return "GameOver.Title";
     case session_events::kReroll: return "Reroll";
+    case session_events::kCoinFlipPressed: return "BustPlayer.CoinFlip.Pressed";
     case dg::core::event_type::kAppQuit: return "App.Quit";
     case dg::core::event_type::kMenuConfirm: return "Menu.Confirm";
     case dg::core::event_type::kMenuCancel: return "Menu.Cancel";
@@ -356,6 +357,13 @@ void MemoryScriptRunner::run_script(const ScriptRequest& request, ScriptDone don
     if (done) {
         done();
     }
+}
+
+void MemoryScriptRunner::run_script(const ScriptRequest& request, ScriptDone done,
+                                    ScriptDone on_aborted, ScriptDone on_failed) {
+    // Memory double: every script succeeds, so OnFailed is never dispatched.
+    (void)on_failed;
+    run_script(request, std::move(done), std::move(on_aborted));
 }
 
 void MemoryScriptRunner::pump() {
@@ -724,7 +732,8 @@ void SessionContext::apply_script_execution_effects() {
 }
 
 void SessionContext::run_script(std::string_view script_id, bool async, ScriptDone on_complete,
-                                const ScriptRunArgs& args, ScriptDone on_aborted) {
+                                const ScriptRunArgs& args, ScriptDone on_aborted,
+                                ScriptDone on_failed) {
     last_script = std::string(script_id);
     ++running_scripts;
     std::string detail = std::string(script_id) + (async ? " async" : " sync");
@@ -757,6 +766,22 @@ void SessionContext::run_script(std::string_view script_id, bool async, ScriptDo
             cb();
         }
     };
+    // OnFailed has its own continuation. When the caller did not supply one,
+    // leave the callback empty so the runner falls back to on_aborted (and
+    // finally on_complete), matching the pre-fix 2-callback contract.
+    ScriptDone fail;
+    if (on_failed) {
+        fail = [this, script_copy, cb = std::move(on_failed)]() {
+            if (running_scripts > 0) {
+                --running_scripts;
+            }
+            last_script_completed = script_copy;
+            record("script_failed", active_trace_name(*this), current_tick, script_copy);
+            if (cb) {
+                cb();
+            }
+        };
+    }
     if (!scripts) {
         finish();
         return;
@@ -765,7 +790,7 @@ void SessionContext::run_script(std::string_view script_id, bool async, ScriptDo
     request.script_id = script_copy;
     request.async = async;
     request.args = args;
-    scripts->run_script(request, std::move(finish), std::move(abort));
+    scripts->run_script(request, std::move(finish), std::move(abort), std::move(fail));
     // StoryScriptRunner records its execution before returning (even when an
     // async completion callback is deferred); consume it now so script
     // effects are visible to the caller before any pump().
@@ -2003,20 +2028,37 @@ public:
         begin_gameplay_state(ctx, StateIndex::BustPlayer, sm);
         ctx.last_bust_outcome = "BustPlayer";
 
-        // T23/T24/T25 recovered (p05): K[139] @3704 GetLP -> K[141]
-        // EqualEqual_IntInt(0) -> K[142] JumpIfNot -> K[143] Jump @567:
-        //   LP==0 -> RunScriptAsync(CS_EVENT_020_00) -> OnCompleted_8DE /
-        //     OnAborted_8DE -> GiveAbilityAndActivateOnce(GameOver_C) @100
-        //     (T23). The transition must wait for the script callback.
-        //   LP!=0 -> RunScriptAsync(CS_Battle_Lose) with CBS_ScriptArgs
-        //     {RemainLife: GetLP()} @1542/@1579/@1615. OnStarted presents
-        //     WB_CoinFlip_C; OnPressed_Event removes it and creates
-        //     WB_CoinFlipResult_C with CoinFlip Result = RandomBool() and
-        //     IsFront = CoinFlipResult, then WaitDelay(2.0) @3466. OnFinish_37D1:
-        //     true -> Shuffle(false)@3965 + glass Restart@2504 + Turn.End@2857
-        //     + ChoiseSkillItem_C@3070 (T25); false ->
-        //     BCS_SearchModeSubsystem::Start(false,false)@3867 + K2_EndAbility@1988
-        //     (T24, or GameOver if LP reaches 0).
+        // Bytecode truth (agent-54 CFG digest 791a876c...; 162 stmts,
+        // 27/27 witness paths):
+        // K2_ActivateAbility @863 -> @943 EqualEqual_IntInt(GetLP, 0) @977:
+        //  LP==0 -> RunScriptAsync(CS_EVENT_020_00, empty args) @1089; bind
+        //    8DE callbacks @1169..; OnCompleted @305 and OnAborted @61 ->
+        //    GiveAbilityAndActivateOnce(GameOver_C) @100 + K2_EndAbility @290
+        //    (T23). OnStarted @329 and OnFailed @41 are no-ops.
+        //  LP!=0 -> CBS_ScriptArgs{RemainLife=GetLP} @1542/@1579;
+        //    RunScriptAsync(CS_Battle_Lose) @1615; bind 6F6C callbacks;
+        //    OnCompleted @403 / OnFailed @349 -> K2_EndAbility @368;
+        //    OnStarted @427 / OnAborted @383 are no-ops; Activate @1951.
+        // Start CoinFlip @3275 creates WB_CoinFlip_C @447, adds it to screen
+        // @519 and binds OnPressed @2036; the asset has NO local caller
+        // (external trigger unresolved, B_RUNTIME_CAPTURE). The host starts it
+        // after activation and delivers WB_CoinFlip.OnPressed through the
+        // kCoinFlipPressed session event.
+        // OnPressed_Event @2078 removes WB_CoinFlip and local-calls Result
+        // @26 -> @3628 (DoOnce @3633..@3699): RandomBool @3285 ->
+        // CoinFlip Result @3305 -> Create WB_CoinFlipResult_C @3325, set
+        // IsFront @3378, AddToPlayerScreen @3419, WaitDelay(2.0) @3466
+        // (no SkipOffset) -> OnFinish_37D1 @4114 after 2.0 s.
+        // OnFinish @4071 removes WB_CoinFlipResult and JumpIfNot @3921:
+        //  true -> GlassPlacementHandler.Shuffle(false) @3965 -> per-glass
+        //    Restart loop @2610/@2504 -> Turn.End @2857 ->
+        //    GiveAbilityAndActivateOnce(ChoiseSkillItem_C) @3070 (T25) ->
+        //    K2_EndAbility @3260.
+        //  false -> local-call Bust @3906 -> re-read GetLP @3734:
+        //    LP==0 -> DoOnce @567..@837 -> GameOver_C @633 + K2_EndAbility
+        //      @823 (T23);
+        //    LP!=0 -> SearchModeSubsystem::Start(false,false) @3867 +
+        //      K2_EndAbility @1988 (T24) then pop back to the caller.
         const int lp = ctx.progress->get_lp();
         const bool lp_exhausted = lp == 0;
         ctx.record("lp_check", name(), sm.tick_index(),
@@ -2035,61 +2077,174 @@ public:
                 replace_with(
                     *machine, self, StateIndex::BustPlayer, StateIndex::GameOver, "T23",
                     "CS_EVENT_020_00 -> GameOver_C@100 (GiveAbilityAndActivateOnceWithEventData)");
+                self->record("end_ability", "BustPlayer", machine->tick_index(),
+                             "K2_EndAbility@290");
             };
-            // K[48] RunScriptAsync(CS_EVENT_020_00); OnCompleted_8DE and
-            // OnAborted_8DE share the same GiveAbilityAndActivateOnce target.
+            // RunScriptAsync(CS_EVENT_020_00) @1089; OnCompleted_8DE @305 and
+            // OnAborted_8DE @61 share the GameOver grant; OnStarted_8DE @329
+            // and OnFailed_8DE @41 are no-ops (a failed script must NOT route
+            // to T23 GameOver, a54 callback table).
             ctx.run_script("CS_EVENT_020_00", true, on_script_finished, ScriptRunArgs{},
-                           on_script_finished);
+                           on_script_finished, []() {});
             return;
         }
 
-        ScriptRunArgs lose_args; // CBS_ScriptArgs built at K[1542]/K[1579]
+        ScriptRunArgs lose_args; // CBS_ScriptArgs built at @1542/@1579
         lose_args.ints.emplace("RemainLife", lp);
-        ctx.run_script("CS_Battle_Lose", true, {}, lose_args); // K[65] @1615
+        StateMachine* machine = &sm;
+        const std::shared_ptr<SessionContext> self = ctx_;
+        // 6F6C callbacks: OnCompleted @403 and OnFailed @349 -> K2_EndAbility
+        // @368; OnAborted @383 is a no-op. Separate callbacks keep an abort
+        // from firing the end-ability handler and a failure from being lost.
+        auto on_lose_end = [self, machine]() {
+            if (self->active_state != StateIndex::BustPlayer) {
+                return;
+            }
+            self->record("end_ability", "BustPlayer", machine->tick_index(),
+                         "K2_EndAbility@368");
+        };
+        ctx.run_script("CS_Battle_Lose", true, on_lose_end, lose_args,
+                       []() {},       // OnAborted_6F6C @383 no-op
+                       on_lose_end);  // OnFailed_6F6C @349 -> @368
 
-        // CS_Battle_Lose OnStarted -> WB_CoinFlip_C; OnPressed_Event ->
-        // RemoveFromParent(WB_CoinFlip) -> WB_CoinFlipResult_C.
-        bool coin_result = ctx.bust_coin_flip_result;
-        const char* coin_source = "fixed";
-        if (!ctx.bust_coin_flip_fix_result) {
-            coin_result = (ctx.rng.next_u64() & 1u) != 0u; // RandomBool()
-            ctx.bust_coin_flip_result = coin_result;
-            coin_source = "rng";
-        }
+        // Start CoinFlip @3275: Create WB_CoinFlip_C + AddToPlayerScreen(0).
         if (ctx.presentation) {
             ctx.presentation->show_widget("WB_CoinFlip");
+        }
+        ctx.record("coin_flip_start", name(), sm.tick_index(),
+                   "StartCoinFlip@3275 WB_CoinFlip_C AddToPlayerScreen OnPressed bound");
+        phase_ = Phase::WaitingPress;
+    }
+
+    EventResult handle_game_event(StateMachine& sm, const Event& event) override {
+        if (event.type == session_events::kCoinFlipPressed &&
+            phase_ == Phase::WaitingPress) {
+            on_coin_pressed(sm);
+            return EventResult::Consumed;
+        }
+        return EventResult::PassThrough;
+    }
+
+    void update(StateMachine& sm, const TickContext& tick) override {
+        if (phase_ != Phase::WaitingDelay) {
+            return;
+        }
+        if (tick.elapsed + 1e-9 < finish_elapsed_) {
+            return;
+        }
+        on_finish(sm);
+    }
+
+private:
+    enum class Phase : std::uint8_t { Idle, WaitingPress, WaitingDelay, Finished };
+
+    void on_coin_pressed(StateMachine& sm) {
+        SessionContext& ctx = *ctx_;
+        if (result_done_) {
+            return; // Result DoOnce @3628 already closed.
+        }
+        result_done_ = true;
+        // OnPressed_Event @2078: RemoveFromParent(WB_CoinFlip) -> localcall
+        // Result @26.
+        if (ctx.presentation) {
             ctx.presentation->hide_widget("WB_CoinFlip");
             ctx.presentation->show_widget("WB_CoinFlipResult");
         }
+        coin_result_ = ctx.bust_coin_flip_result;
+        coin_source_ = "fixed";
+        if (!ctx.bust_coin_flip_fix_result) {
+            coin_result_ = (ctx.rng.next_u64() & 1u) != 0u; // RandomBool() @3285
+            ctx.bust_coin_flip_result = coin_result_;
+            coin_source_ = "rng";
+        }
         ctx.record("coin_flip_ui", name(), sm.tick_index(),
                    "WB_CoinFlip -> OnPressed_Event -> WB_CoinFlipResult IsFront=" +
-                       bool_text(coin_result) + " source=" + coin_source);
-        // WB_CoinFlipResult OnConstruct WaitDelay(2.0) @3466 before OnFinish_37D1.
+                       bool_text(coin_result_) + " source=" + coin_source_);
+        // WB_CoinFlipResult AddToPlayerScreen + WaitDelay(2.0) @3466.
         ctx.record("wait_delay", name(), sm.tick_index(),
-                   "WaitDelay=2.000000 IsFront=" + bool_text(coin_result));
+                   "WaitDelay=2.000000 IsFront=" + bool_text(coin_result_));
         ctx.record("bust_coin_flip_result", name(), sm.tick_index(),
-                   "CoinFlipResult=" + bool_text(coin_result));
-        if (!coin_result) {
-            ctx.last_bust_transition = "T24";
-            ctx.record("transition", name(), sm.tick_index(),
-                       "to=SearchMode T24 (subsystem sub-loop)");
-            ctx.record("search_mode_start", name(), sm.tick_index(),
-                       "SearchModeService::start(false, false)@3867");
-            if (ctx.search_mode) {
-                ctx.search_mode->start(false, false);
-            }
-            ctx.record("end_ability", name(), sm.tick_index(), "K[78] K2_EndAbility");
-            sm.request_pop();
+                   "CoinFlipResult=" + bool_text(coin_result_));
+        finish_elapsed_ = sm.elapsed() + 2.0;
+        phase_ = Phase::WaitingDelay;
+    }
+
+    void on_finish(StateMachine& sm) {
+        SessionContext& ctx = *ctx_;
+        phase_ = Phase::Finished;
+        // OnFinish_37D1 @4114: RemoveFromParent(WB_CoinFlipResult_C) @4071.
+        if (ctx.presentation) {
+            ctx.presentation->hide_widget("WB_CoinFlipResult");
+        }
+        ctx.record("coin_flip_finish", name(), sm.tick_index(),
+                   "OnFinish_37D1@4114 RemoveFromParent(WB_CoinFlipResult) CoinFlipResult=" +
+                       bool_text(coin_result_));
+        if (!coin_result_) {
+            bust(sm);
             return;
         }
 
+        // True branch @3935..@3260.
         ctx.last_bust_transition = "T25";
-        ctx.record("shuffle", name(), sm.tick_index(), "Shuffle(false)@3965");
-        ctx.record("restart_glasses", name(), sm.tick_index(), "RestartGlassLoop@2504");
-        broadcast(sm, ctx, name(), session_events::kTurnEnd); // K[108] @2857
+        ctx.record("shuffle", name(), sm.tick_index(),
+                   "GlassPlacementHandler.Shuffle(false)@3965 glasses=" +
+                       std::to_string(ctx.board_glasses.size()));
+        ctx.record("restart_glasses", name(), sm.tick_index(),
+                   "RestartGlassLoop@2504 count=" +
+                       std::to_string(ctx.board_glasses.size()));
+        for (std::size_t i = 0; i < ctx.board_glasses.size(); ++i) {
+            const bar::BuiltGlass& glass = ctx.board_glasses[i];
+            ctx.record("restart_glass", name(), sm.tick_index(),
+                       "index=" + std::to_string(i) + " slot=" +
+                           std::to_string(glass.slot) + " final_drink=" +
+                           std::to_string(glass.final_drink_id) + " Restart@2504");
+        }
+        broadcast(sm, ctx, name(), session_events::kTurnEnd); // @2857
         replace_with(sm, ctx_, StateIndex::BustPlayer, StateIndex::ChoiseSkillItem, "T25",
                      "ChoiseSkillItem_C@3070 after Turn.End");
+        ctx.record("end_ability", name(), sm.tick_index(), "K2_EndAbility@3260");
     }
+
+    // local-call Bust @3906 (entry @3704): re-reads GetLP @3734.
+    void bust(StateMachine& sm) {
+        SessionContext& ctx = *ctx_;
+        const int lp = ctx.progress->get_lp();
+        const bool lp_exhausted = lp == 0;
+        ctx.record("lp_check", name(), sm.tick_index(),
+                   "Bust@3734 GetLP=" + std::to_string(lp) +
+                       " EqualEqual_IntInt(0)=" + bool_text(lp_exhausted));
+        if (lp_exhausted) {
+            // DoOnce @567..@837: only the first Bust() call grants GameOver.
+            if (bust_done_) {
+                ctx.record("bust_doonce_skip", name(), sm.tick_index(),
+                           "DoOnce closed @567..@837");
+                return;
+            }
+            bust_done_ = true;
+            ctx.last_bust_transition = "T23";
+            replace_with(sm, ctx_, StateIndex::BustPlayer, StateIndex::GameOver, "T23",
+                         "Bust@3734 LP==0 -> GameOver_C@633 (DoOnce)");
+            ctx.record("end_ability", name(), sm.tick_index(), "K2_EndAbility@823");
+            return;
+        }
+        ctx.last_bust_transition = "T24";
+        ctx.record("search_mode_start", name(), sm.tick_index(),
+                   "SearchModeService::start(false, false)@3867");
+        if (ctx.search_mode) {
+            ctx.search_mode->start(false, false);
+        }
+        ctx.record("end_ability", name(), sm.tick_index(), "K2_EndAbility@1988");
+        ctx.record("transition", name(), sm.tick_index(),
+                   "to=SearchMode T24 (subsystem sub-loop)");
+        sm.request_pop();
+    }
+
+    Phase phase_ = Phase::Idle;
+    bool result_done_ = false; // Result DoOnce @3628
+    bool bust_done_ = false;   // Bust DoOnce @567..@837
+    bool coin_result_ = false;
+    const char* coin_source_ = "fixed";
+    double finish_elapsed_ = 0.0;
 };
 
 // ---------------------------------------------------------------------------
@@ -3027,7 +3182,11 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
     accept_bottles();
     pick_trick();
     pick_player_glass(0, 40); // strong drink busts Player
-    pick_fam_glass(1, 10);
+    pick_fam_glass(1, 10); // Cheer resolves -> BustPlayer, Start CoinFlip -> WB_CoinFlip
+    // WB_CoinFlip OnPressed -> Result (IsFront=true + WB_CoinFlipResult + WaitDelay 2.0).
+    driver.push(kCoinFlipPressed);
+    driver.step();
+    driver.step(120); // WaitDelay(2.0) -> OnFinish_37D1 -> Shuffle/Restart/Turn.End -> T25
     driver.push(kConfirm); // ChoiseSkillItem break path (K[129]) -> T14 -> fast T12
     driver.step();
 

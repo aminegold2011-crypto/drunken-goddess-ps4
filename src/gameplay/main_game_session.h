@@ -87,6 +87,15 @@ inline constexpr dg::core::EventType kGameOverTitle = 1020;
 // Bottle reroll action (PlayDrinkToBoard RerollCost=10; CustomDeck RerollCost=10).
 inline constexpr dg::core::EventType kReroll = 1021;
 
+// BustPlayer WB_CoinFlip OnPressed (GA_MainGameState_BustPlayer OnPressed_Event
+// @2078 -> Result @3628). The Kismet asset has no local caller of Start
+// CoinFlip (@3275), so the host delivers the widget press as an explicit
+// session event; the 2.0 s WaitDelay is driven by StateMachine ticks/elapsed.
+// 1023 (not 1022): F5's kGameOverSkipGrowth (GameOver.SkipGrowth, a18
+// 8898db4e) allocates 1022; keep session event ids unique across branches so
+// a merged tree cannot alias a coin-flip press with SkipGrowth.
+inline constexpr dg::core::EventType kCoinFlipPressed = 1023;
+
 // Core menu events reused so d07/r01 keep one mapping (d08 event.h).
 inline constexpr dg::core::EventType kConfirm = dg::core::event_type::kMenuConfirm;
 inline constexpr dg::core::EventType kCancel = dg::core::event_type::kMenuCancel;
@@ -276,6 +285,16 @@ public:
         (void)on_aborted;
         run_script(request.script_id, request.async, std::move(done));
     }
+    // Full invocation with a distinct OnFailed continuation. Blueprint
+    // RunScriptAsync exposes OnCompleted / OnAborted / OnFailed separately
+    // (e.g. BustPlayer 8DE OnFailed@41 is a no-op while 6F6C OnFailed@349 ->
+    // K2_EndAbility@368). Runners that cannot separate failure from abort
+    // forward to the 3-callback entry (on_failed falls back to on_aborted).
+    virtual void run_script(const ScriptRequest& request, ScriptDone done,
+                            ScriptDone on_aborted, ScriptDone on_failed) {
+        (void)on_failed;
+        run_script(request, std::move(done), std::move(on_aborted));
+    }
     // Completes deferred async scripts, if any (host loop calls via MainGameSession::pump).
     virtual void pump() {}
     // True when a deferred async script is still pending (used by callers that
@@ -297,6 +316,9 @@ public:
     void run_script(std::string_view script_id, bool async, ScriptDone done) override;
     void run_script(const ScriptRequest& request, ScriptDone done,
                     ScriptDone on_aborted) override;
+    // The memory double never reports a script failure; on_failed is unused.
+    void run_script(const ScriptRequest& request, ScriptDone done,
+                    ScriptDone on_aborted, ScriptDone on_failed) override;
     void pump() override;
     bool has_pending() const override { return !pending_.empty(); }
 
@@ -777,13 +799,15 @@ struct SessionContext {
     // T18/T19: CoinFlip RandResult 1..6; FixResult.Front forces 6.
     int coin_flip_rand_result = 6;
     bool coin_flip_fix_result_front = false;
-    // T23/T24/T25: BustPlayer LP!=0 -> CS_Battle_Lose -> WB_CoinFlip Result
-    // (OnFinish_37D1): RandomBool() -> CoinFlipResult; true -> T25
-    // Turn.End/ChoiseSkillItem, false -> T24
-    // SearchModeSubsystem::Start(false,false). By default the host draws from
-    // ctx.rng (deterministic SplitMix64) and stores the outcome here; set
-    // bust_coin_flip_fix_result=true with bust_coin_flip_result=<value> to
-    // inject a recovered/deterministic input (host tests).
+    // T23/T24/T25: BustPlayer LP!=0 -> CS_Battle_Lose -> Start CoinFlip
+    // (WB_CoinFlip) -> kCoinFlipPressed -> Result (RandomBool + WaitDelay
+    // 2.0 s) -> OnFinish_37D1. By default the host draws from ctx.rng
+    // (deterministic SplitMix64) at Result time and stores the outcome here;
+    // set bust_coin_flip_fix_result=true with bust_coin_flip_result=<value>
+    // to inject a recovered/deterministic input (host tests). OnFinish true
+    // -> Shuffle(false)/glass Restart/Turn.End/ChoiseSkillItem (T25); false
+    // -> Bust() re-reads GetLP: 0 -> GameOver (T23, DoOnce), else
+    // SearchModeSubsystem::Start(false,false) (T24).
     bool bust_coin_flip_result = false;
     bool bust_coin_flip_fix_result = false;
     // G09: Level=Conv_BoolToInt(FinishedOpening) on the Start grant.
@@ -797,11 +821,14 @@ struct SessionContext {
     void record(std::string_view action, std::string_view state, std::uint64_t tick,
                 std::string detail = {});
     void record_active(std::string_view action, std::uint64_t tick, std::string detail = {});
-    // on_complete = OnCompleted continuation; on_aborted = OnAborted /
-    // OnFailed continuation (empty => same as on_complete). args carries the
-    // decoded CBS_ScriptArgs (e.g. RemainLife=GetLP()).
+    // on_complete = OnCompleted continuation; on_aborted = OnAborted
+    // continuation; on_failed = OnFailed continuation. args carries the
+    // decoded CBS_ScriptArgs (e.g. RemainLife=GetLP()). When on_failed is
+    // empty a runner-reported failure falls back to on_aborted (legacy
+    // 2-callback behaviour); when both are empty the runner calls on_complete.
     void run_script(std::string_view script_id, bool async, ScriptDone on_complete = {},
-                    const ScriptRunArgs& args = {}, ScriptDone on_aborted = {});
+                    const ScriptRunArgs& args = {}, ScriptDone on_aborted = {},
+                    ScriptDone on_failed = {});
     // Consumes decoded StoryScriptRunner executions not yet applied (one pass
     // per ScriptExecution) and routes the recovered ending commands to the
     // session services (evidence: story_bundle.json CS_Battle_GameOver):

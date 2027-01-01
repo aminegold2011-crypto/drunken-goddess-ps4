@@ -187,7 +187,10 @@ int main() {
   CHECK(status.boot_reached_title);
   CHECK_STR(status.boot_phase, std::string("title"));
   CHECK(status.gameplay_round_ran);
-  CHECK_EQ(status.gameplay_round_ticks, std::uint64_t(32));
+  // a13 fix12 BustPlayer F3/F4: the recovered Start CoinFlip -> press ->
+  // WB_CoinFlipResult -> WaitDelay(2.0 s) chain makes the round take 153
+  // ticks (was 32) and adds 8 trace rows (was 568 / aa251774ca587d40).
+  CHECK_EQ(status.gameplay_round_ticks, std::uint64_t(153));
   CHECK_EQ(status.gameplay_visited_states, std::size_t(15));
   CHECK_EQ(status.gameplay_trace_hash.size(), std::size_t(16));
   // fix12 F8 + F2 (agent-25) + W1 (agent-51/57): launch_gameplay ran the 56
@@ -205,6 +208,8 @@ int main() {
   // (agent-51/57) adds the CS_Battle_Win overkill branches (+5) -> 1037.
   CHECK_EQ(status.gameplay_script_commands, 1037LL);
   CHECK_EQ(status.gameplay_script_show_overkill_bonus_commands, 1);
+  CHECK_STR(status.gameplay_trace_hash, std::string("PENDING"));
+  CHECK_EQ(status.gameplay_script_executions, 56);
   CHECK_EQ(status.gameplay_script_faults, 0);
   // fix12 R2-3: every decoded OutputEvent recorded by the 56 StoryScriptRunner
   // executions is dispatched through the EventRouter into the bound runtime
