@@ -1,0 +1,1896 @@
+{
+ "schema": "dgps4.p16-agent56-gap-audit.v1",
+ "generator": "tools/gameplay/p16_agent56_gap_audit.py",
+ "summary": {
+  "head": "82049320af660877495aec987cf447d9341f760f",
+  "fam_recovered_symbol_count": 21,
+  "fam_zero_production_caller_count": 13,
+  "main_game_session_bar_call_functions": 9,
+  "main_game_session_scoring_call_functions": 7,
+  "main_game_session_fam_bridge_functions": 3,
+  "residual_marker_count": 128,
+  "stale_agent59_dossier_pin": true,
+  "stale_agent52_file_count": true
+ },
+ "pins": [
+  {
+   "path": "analysis/gameplay/fam_runtime_recovered.json",
+   "exists": true,
+   "bytes": 136636,
+   "sha256": "eeeb9a50d289a86eb28467c1acb44d281eb4408c0d12c4510178395845afe8da"
+  },
+  {
+   "path": "src/gameplay/fam_skill_runtime_data.inc",
+   "exists": true,
+   "bytes": 23692,
+   "sha256": "c0923c7dde1913fda684481033d6b5114c4d380e53068bc11559a622f961c5b3"
+  },
+  {
+   "path": "src/gameplay/fam_skill_runtime.h",
+   "exists": true,
+   "bytes": 15177,
+   "sha256": "309e3f65a1d7d22427feeb88dfe6bc4c125c38490a0d41c2bbc176599f902d51"
+  },
+  {
+   "path": "src/gameplay/fam_skill_runtime.cpp",
+   "exists": true,
+   "bytes": 28183,
+   "sha256": "a292fbd06436b8c784140edd064dbddb09bbc6f55e577736834fc3646b8b8e46"
+  },
+  {
+   "path": "tests/vectors/p16_agent15_fam_vectors.json",
+   "exists": true,
+   "bytes": 28631,
+   "sha256": "1f54e6cd7da042034db0c0a34021cd24f2919a8e91e212807eb9d13f8088c7e8"
+  },
+  {
+   "path": "analysis/gameplay/scoring_recovered.json",
+   "exists": true,
+   "bytes": 79583,
+   "sha256": "a06b32c9ac99bd54738936fc1d3b3055efbad08af5fca97ea205782bb99892f5"
+  },
+  {
+   "path": "analysis/gameplay/scoring_vectors.json",
+   "exists": true,
+   "bytes": 244119,
+   "sha256": "8fc9cf25778cd5029751585507a7a0756f7bab143dd6d958f4cc76f7ef5ce49b"
+  },
+  {
+   "path": "analysis/gameplay/p16_agent46_c02_c09_vectors.json",
+   "exists": true,
+   "bytes": 71269,
+   "sha256": "62c2e74ea5474f6be4a87613a4a1017c90b338ed8c503228b0a71873354d8391"
+  },
+  {
+   "path": "analysis/gameplay/p16_agent51_extra_vectors.json",
+   "exists": true,
+   "bytes": 131689,
+   "sha256": "69088f33fcf232d9cf5800ff327d92ac4a46be025ce458fd9aa978051c039df8"
+  },
+  {
+   "path": "src/gameplay/search_collection_data.inc",
+   "exists": true,
+   "bytes": 133995,
+   "sha256": "4f934bf9d06eaaae279ac1e8337448ed7d7985395927cebe4ce55a1d6b7d0ee9"
+  },
+  {
+   "path": "src/gameplay/p16_agent12_fam_levels_data.inc",
+   "exists": true,
+   "bytes": 6981,
+   "sha256": "212139ac433780def9302e0d1af679520a976bdfbadb710439ae64f2177cee0a"
+  }
+ ],
+ "exe_pin": {
+  "path": "original_cache/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "bytes": 151393064,
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+ },
+ "recovered_fam_api": {
+  "header": "src/gameplay/fam_skill_runtime.h",
+  "symbol_count": 21,
+  "symbols": [
+   {
+    "symbol": "combine_cutin_categories",
+    "call_site_count": 1,
+    "call_sites": [
+     "src/gameplay/fam_manifest.cpp:1121"
+    ]
+   },
+   {
+    "symbol": "fam_bless_drink_by_id",
+    "call_site_count": 0,
+    "call_sites": []
+   },
+   {
+    "symbol": "fam_blessed_alcohol",
+    "call_site_count": 0,
+    "call_sites": []
+   },
+   {
+    "symbol": "fam_compare_op",
+    "call_site_count": 0,
+    "call_sites": []
+   },
+   {
+    "symbol": "fam_cost_scaler",
+    "call_site_count": 0,
+    "call_sites": []
+   },
+   {
+    "symbol": "fam_current_alcohol_max",
+    "call_site_count": 0,
+    "call_sites": []
+   },
+   {
+    "symbol": "fam_cutin_category_from_string",
+    "call_site_count": 2,
+    "call_sites": [
+     "src/gameplay/fam_manifest.cpp:522",
+     "src/gameplay/fam_manifest.cpp:1113"
+    ]
+   },
+   {
+    "symbol": "fam_cutin_key_for_category",
+    "call_site_count": 3,
+    "call_sites": [
+     "src/gameplay/fam_manifest.cpp:1126",
+     "src/gameplay/fam_runtime.cpp:1881",
+     "src/gameplay/fam_runtime_host.cpp:813"
+    ]
+   },
+   {
+    "symbol": "fam_cutin_script_branch",
+    "call_site_count": 0,
+    "call_sites": []
+   },
+   {
+    "symbol": "fam_drink_blessing_count",
+    "call_site_count": 0,
+    "call_sites": []
+   },
+   {
+    "symbol": "fam_reroll_cost",
+    "call_site_count": 0,
+    "call_sites": []
+   },
+   {
+    "symbol": "fam_rng_state_next",
+    "call_site_count": 0,
+    "call_sites": []
+   },
+   {
+    "symbol": "fam_rule_change_cost",
+    "call_site_count": 0,
+    "call_sites": []
+   },
+   {
+    "symbol": "fam_skill_item_eligible",
+    "call_site_count": 1,
+    "call_sites": [
+     "src/gameplay/fam_manifest.cpp:1094"
+    ]
+   },
+   {
+    "symbol": "fam_skill_item_eligible_inner",
+    "call_site_count": 0,
+    "call_sites": []
+   },
+   {
+    "symbol": "fam_table_level_evaluate",
+    "call_site_count": 1,
+    "call_sites": [
+     "src/gameplay/fam_runtime.cpp:1968"
+    ]
+   },
+   {
+    "symbol": "fam_trick_category_name",
+    "call_site_count": 3,
+    "call_sites": [
+     "src/event_runtime/src/condition_providers.cpp:505",
+     "src/gameplay/data/model.cpp:46",
+     "src/gameplay/data/model.h:71"
+    ]
+   },
+   {
+    "symbol": "fam_trick_cutin_evaluate",
+    "call_site_count": 2,
+    "call_sites": [
+     "src/gameplay/fam_runtime.cpp:1827",
+     "src/gameplay/fam_runtime_host.cpp:806"
+    ]
+   },
+   {
+    "symbol": "fam_weight_scaling",
+    "call_site_count": 0,
+    "call_sites": []
+   },
+   {
+    "symbol": "fam_weighted_pick",
+    "call_site_count": 0,
+    "call_sites": []
+   },
+   {
+    "symbol": "select_fam_skill",
+    "call_site_count": 1,
+    "call_sites": [
+     "src/gameplay/p16_agent12_fam_session.cpp:153"
+    ]
+   }
+  ],
+  "zero_production_callers": [
+   "fam_bless_drink_by_id",
+   "fam_blessed_alcohol",
+   "fam_compare_op",
+   "fam_cost_scaler",
+   "fam_current_alcohol_max",
+   "fam_cutin_script_branch",
+   "fam_drink_blessing_count",
+   "fam_reroll_cost",
+   "fam_rng_state_next",
+   "fam_rule_change_cost",
+   "fam_skill_item_eligible_inner",
+   "fam_weight_scaling",
+   "fam_weighted_pick"
+  ],
+  "zero_production_caller_count": 13,
+  "gauge_class_refs_outside_self": [],
+  "agent12_bridge_recovered_refs": [
+   {
+    "symbol": "FamSelectorCombo",
+    "refs": [
+     "src/gameplay/p16_agent12_fam_session.cpp:82"
+    ]
+   },
+   {
+    "symbol": "FamSelectorItem",
+    "refs": [
+     "src/gameplay/p16_agent12_fam_session.cpp:54"
+    ]
+   },
+   {
+    "symbol": "FamSelectorParams",
+    "refs": [
+     "src/gameplay/p16_agent12_fam_session.cpp:149"
+    ]
+   },
+   {
+    "symbol": "FamSelectorResult",
+    "refs": [
+     "src/gameplay/p16_agent12_fam_session.cpp:153"
+    ]
+   },
+   {
+    "symbol": "FamUnlockedDrink",
+    "refs": [
+     "src/gameplay/p16_agent12_fam_session.cpp:117",
+     "src/gameplay/p16_agent12_fam_session.cpp:119",
+     "src/gameplay/p16_agent12_fam_session.cpp:122",
+     "src/gameplay/p16_agent12_fam_session.cpp:147"
+    ]
+   },
+   {
+    "symbol": "RecoveredDrink",
+    "refs": [
+     "src/gameplay/p16_agent12_fam_session.cpp:125"
+    ]
+   },
+   {
+    "symbol": "RecoveredFamSkillEffect",
+    "refs": [
+     "src/gameplay/p16_agent12_fam_session.cpp:205"
+    ]
+   },
+   {
+    "symbol": "RecoveredFamSkillItem",
+    "refs": [
+     "src/gameplay/p16_agent12_fam_session.cpp:59",
+     "src/gameplay/p16_agent12_fam_session.cpp:175",
+     "src/gameplay/p16_agent12_fam_session.cpp:199"
+    ]
+   },
+   {
+    "symbol": "RecoveredMainGameRule",
+    "refs": [
+     "src/gameplay/p16_agent12_fam_session.cpp:105"
+    ]
+   },
+   {
+    "symbol": "find_recovered_drink",
+    "refs": [
+     "src/gameplay/p16_agent12_fam_session.cpp:125"
+    ]
+   },
+   {
+    "symbol": "find_recovered_fam_skill_item",
+    "refs": [
+     "src/gameplay/p16_agent12_fam_session.cpp:60",
+     "src/gameplay/p16_agent12_fam_session.cpp:176",
+     "src/gameplay/p16_agent12_fam_session.cpp:200"
+    ]
+   },
+   {
+    "symbol": "recovered_game_levels",
+    "refs": [
+     "src/gameplay/p16_agent12_fam_session.cpp:31"
+    ]
+   },
+   {
+    "symbol": "recovered_main_game_rule",
+    "refs": [
+     "src/gameplay/p16_agent12_fam_session.cpp:105"
+    ]
+   },
+   {
+    "symbol": "select_fam_skill",
+    "refs": [
+     "src/gameplay/p16_agent12_fam_session.cpp:153"
+    ]
+   }
+  ],
+  "main_game_session_bridge_calls": [
+   {
+    "function": "apply_fam_session_rule_activation",
+    "lines": [
+     1290
+    ]
+   },
+   {
+    "function": "fam_session_rule_coin_multiplier",
+    "lines": [
+     1730
+    ]
+   },
+   {
+    "function": "select_fam_session_skill",
+    "lines": [
+     1264
+    ]
+   }
+  ]
+ },
+ "search_native_api": {
+  "header": "src/gameplay/search_collection.h",
+  "symbols": [
+   {
+    "symbol": "native_acquire_soul",
+    "external_call_sites": [],
+    "internal_call_site_count": 2
+   },
+   {
+    "symbol": "native_build_search_assignments",
+    "external_call_sites": [],
+    "internal_call_site_count": 2
+   },
+   {
+    "symbol": "native_can_resume_from_save",
+    "external_call_sites": [
+     "src/gameplay/search_runtime.cpp:403"
+    ],
+    "internal_call_site_count": 2
+   },
+   {
+    "symbol": "native_clear_search_count",
+    "external_call_sites": [
+     "src/gameplay/search_runtime.cpp:394"
+    ],
+    "internal_call_site_count": 2
+   },
+   {
+    "symbol": "native_count_unique_special_drinks",
+    "external_call_sites": [],
+    "internal_call_site_count": 4
+   },
+   {
+    "symbol": "native_draw_search_assignments",
+    "external_call_sites": [],
+    "internal_call_site_count": 3
+   },
+   {
+    "symbol": "native_float_stream_fraction",
+    "external_call_sites": [],
+    "internal_call_site_count": 3
+   },
+   {
+    "symbol": "native_guarded_run_seed",
+    "external_call_sites": [],
+    "internal_call_site_count": 2
+   },
+   {
+    "symbol": "native_on_update_alcohol",
+    "external_call_sites": [
+     "src/gameplay/search_runtime.cpp:379"
+    ],
+    "internal_call_site_count": 2
+   },
+   {
+    "symbol": "native_reduce_search_count",
+    "external_call_sites": [
+     "src/gameplay/search_runtime.cpp:387"
+    ],
+    "internal_call_site_count": 2
+   },
+   {
+    "symbol": "native_required_coin",
+    "external_call_sites": [],
+    "internal_call_site_count": 4
+   },
+   {
+    "symbol": "native_seed_init",
+    "external_call_sites": [],
+    "internal_call_site_count": 2
+   },
+   {
+    "symbol": "native_soul_eligibility",
+    "external_call_sites": [],
+    "internal_call_site_count": 6
+   }
+  ]
+ },
+ "main_game_session": {
+  "file": "src/gameplay/main_game_session.cpp",
+  "bar_call_sites": [
+   {
+    "function": "DeterministicRng",
+    "lines": [
+     2099
+    ]
+   },
+   {
+    "function": "adjust_coin_amount",
+    "lines": [
+     786
+    ]
+   },
+   {
+    "function": "advance_fam_rule_gauge",
+    "lines": [
+     1589
+    ]
+   },
+   {
+    "function": "apply_intoxication_delta",
+    "lines": [
+     1566,
+     1568
+    ]
+   },
+   {
+    "function": "build_turn_glasses",
+    "lines": [
+     759
+    ]
+   },
+   {
+    "function": "bust_outcome_name",
+    "lines": [
+     1578,
+     1584
+    ]
+   },
+   {
+    "function": "default_catalog",
+    "lines": [
+     542
+    ]
+   },
+   {
+    "function": "evaluate_femme_blessing",
+    "lines": [
+     1552
+    ]
+   },
+   {
+    "function": "resolve_glass_intoxication",
+    "lines": [
+     1548,
+     1550
+    ]
+   }
+  ],
+  "scoring_call_sites": [
+   {
+    "function": "default_catalog",
+    "lines": [
+     547
+    ]
+   },
+   {
+    "function": "evaluate_victory_coin_reward",
+    "lines": [
+     1733
+    ]
+   },
+   {
+    "function": "initial_unlocked_drinks",
+    "lines": [
+     2147
+    ]
+   },
+   {
+    "function": "player_level_for_total_xp",
+    "lines": [
+     349
+    ]
+   },
+   {
+    "function": "resolve_ending_presentation",
+    "lines": [
+     1941
+    ]
+   },
+   {
+    "function": "result_screen_layout",
+    "lines": [
+     1801,
+     1857
+    ]
+   },
+   {
+    "function": "simulate_growth_transition",
+    "lines": [
+     1815
+    ]
+   }
+  ],
+  "fam_session_call_sites": [
+   {
+    "function": "apply_fam_session_rule_activation",
+    "lines": [
+     1290
+    ]
+   },
+   {
+    "function": "fam_session_rule_coin_multiplier",
+    "lines": [
+     1730
+    ]
+   },
+   {
+    "function": "select_fam_session_skill",
+    "lines": [
+     1264
+    ]
+   }
+  ],
+  "clean_room_header_includes": [
+   "src/gameplay/main_game_session.h:37: #include \"gameplay/bar_rules.h\"",
+   "src/gameplay/main_game_session.h:38: #include \"gameplay/scoring.h\""
+  ]
+ },
+ "scoring_recovered_integration": {
+  "recovered_call_sites_by_file": [
+   {
+    "file": "src/gameplay/scoring.cpp",
+    "functions": [
+     {
+      "function": "resolve_retry_button_text",
+      "lines": [
+       1386
+      ]
+     }
+    ]
+   },
+   {
+    "file": "src/gameplay/scoring.h",
+    "functions": []
+   },
+   {
+    "file": "src/scoring_ui/scoring_ui.cpp",
+    "functions": [
+     {
+      "function": "board_count_up_play_rate",
+      "lines": [
+       615,
+       637
+      ]
+     },
+     {
+      "function": "calc_drink_deck_bonus_aggregate",
+      "lines": [
+       511
+      ]
+     },
+     {
+      "function": "coin_animation_constants",
+      "lines": [
+       586
+      ]
+     },
+     {
+      "function": "evaluate_choice_gating",
+      "lines": [
+       364
+      ]
+     },
+     {
+      "function": "get_excess_alcohol",
+      "lines": [
+       661
+      ]
+     },
+     {
+      "function": "is_fam_overkill",
+      "lines": [
+       674
+      ]
+     },
+     {
+      "function": "make_signed_number_text",
+      "lines": [
+       519,
+       530,
+       595
+      ]
+     },
+     {
+      "function": "overkill_children",
+      "lines": [
+       691
+      ]
+     },
+     {
+      "function": "overkill_layout",
+      "lines": [
+       690
+      ]
+     },
+     {
+      "function": "resolve_retry_button_text",
+      "lines": [
+       359,
+       415
+      ]
+     },
+     {
+      "function": "wb_coin_step",
+      "lines": [
+       588
+      ]
+     }
+    ]
+   },
+   {
+    "file": "src/scoring_ui/scoring_ui.h",
+    "functions": []
+   }
+  ]
+ },
+ "stale_audits": {
+  "agent59_dossier_pin": {
+   "tool": "tools/gameplay/p16_agent59_fam_data_audit.py",
+   "expected_sha256": "5d908cc6e22194e0b23206c1ae44cdd335c1ac5e1c55424189bef103108e196a",
+   "actual_sha256": "eeeb9a50d289a86eb28467c1acb44d281eb4408c0d12c4510178395845afe8da",
+   "actual_bytes": 136636,
+   "match": false
+  },
+  "agent52_generated_include_count": {
+   "test": "tests/gameplay/test_p16_agent52_generated_data_literals.py",
+   "expected_files": [
+    5
+   ],
+   "actual_count": 6,
+   "actual_files": [
+    "src/gameplay/bar_rules_data.inc",
+    "src/gameplay/fam_skill_runtime_data.inc",
+    "src/gameplay/p16_agent12_fam_levels_data.inc",
+    "src/gameplay/scoring_data.inc",
+    "src/gameplay/scoring_recovered_data.inc",
+    "src/gameplay/search_collection_data.inc"
+   ],
+   "match": false
+  },
+  "agent57_inventory": {
+   "inventory": "analysis/gameplay/p16_agent57_cleanroom_inventory.json",
+   "inventory_sha256": "73d15648c655d67acf71ecc3aea9526324c65b5f35e553241a13aede8f003b0a",
+   "baseline": {
+    "commit": "0b1f53703fc81e9db1e57f6b3ee78656155089d7"
+   },
+   "drift_check_command": "python tools/gameplay/p16_agent57_cleanroom_audit.py --diff"
+  }
+ },
+ "residual_markers": {
+  "scope": "comment-only markers; see tools/gameplay/p16_agent57_cleanroom_audit.py --json for code anchors",
+  "marker_count": 128,
+  "by_module": {
+   "fam_legacy": 17,
+   "scoring": 28,
+   "scoring_ui": 8,
+   "search": 45,
+   "session": 30
+  },
+  "by_tag": {
+   "assumption": 2,
+   "clean_room": 6,
+   "fallback": 8,
+   "host_policy": 15,
+   "hypothesis": 14,
+   "legacy": 18,
+   "placeholder": 3,
+   "reconstruction": 7,
+   "reference_policy": 34,
+   "synthetic": 3,
+   "unresolved": 27
+  },
+  "by_file": {
+   "src/gameplay/fam_asset_catalog.h": 1,
+   "src/gameplay/fam_render_bridge.h": 1,
+   "src/gameplay/fam_runtime.cpp": 2,
+   "src/gameplay/fam_runtime.h": 11,
+   "src/gameplay/fam_runtime_host.h": 2,
+   "src/gameplay/main_game_session.cpp": 17,
+   "src/gameplay/main_game_session.h": 13,
+   "src/gameplay/scoring.cpp": 7,
+   "src/gameplay/scoring.h": 21,
+   "src/gameplay/search_collection.cpp": 7,
+   "src/gameplay/search_collection.h": 28,
+   "src/gameplay/search_collection_data.inc": 1,
+   "src/gameplay/search_runtime.cpp": 5,
+   "src/gameplay/search_runtime.h": 4,
+   "src/scoring_ui/scoring_ui.cpp": 4,
+   "src/scoring_ui/scoring_ui.h": 4
+  },
+  "markers": [
+   {
+    "module": "session",
+    "file": "src/gameplay/main_game_session.h",
+    "line": 1,
+    "tags": [
+     "clean_room"
+    ],
+    "text": "// Drunken Goddess Reflux PS4 port - clean-room main-game session controller."
+   },
+   {
+    "module": "session",
+    "file": "src/gameplay/main_game_session.h",
+    "line": 3,
+    "tags": [
+     "reconstruction"
+    ],
+    "text": "// Implements the b05-reconstructed main-game state machine (analysis/gameplay/"
+   },
+   {
+    "module": "session",
+    "file": "src/gameplay/main_game_session.h",
+    "line": 6,
+    "tags": [
+     "hypothesis"
+    ],
+    "text": "// entry flow (G06-G08) and the hypothesized StartGamePhase -> Start link (G09)."
+   },
+   {
+    "module": "session",
+    "file": "src/gameplay/main_game_session.h",
+    "line": 15,
+    "tags": [
+     "unresolved"
+    ],
+    "text": "//   * Every unresolved b05 branch (open questions Q1-Q8, mixed-confidence"
+   },
+   {
+    "module": "session",
+    "file": "src/gameplay/main_game_session.h",
+    "line": 48,
+    "tags": [
+     "reconstruction"
+    ],
+    "text": "// Gameplay tags broadcast by the reconstructed abilities (b05 evidence)."
+   },
+   {
+    "module": "session",
+    "file": "src/gameplay/main_game_session.h",
+    "line": 185,
+    "tags": [
+     "hypothesis"
+    ],
+    "text": "// the SessionPolicies member for hypothesized branches, or the owner module"
+   },
+   {
+    "module": "session",
+    "file": "src/gameplay/main_game_session.h",
+    "line": 464,
+    "tags": [
+     "hypothesis",
+     "unresolved"
+    ],
+    "text": "// Policies for hypothesized branches / unresolved hooks"
+   },
+   {
+    "module": "session",
+    "file": "src/gameplay/main_game_session.h",
+    "line": 478,
+    "tags": [
+     "hypothesis"
+    ],
+    "text": "// hypothesized; default launches Cheer once per SelectedGlassBoth entry."
+   },
+   {
+    "module": "session",
+    "file": "src/gameplay/main_game_session.h",
+    "line": 484,
+    "tags": [
+     "hypothesis",
+     "fallback"
+    ],
+    "text": "// false selects the hypothesized dynamic fallback SelectGlassPlayer (T08)."
+   },
+   {
+    "module": "session",
+    "file": "src/gameplay/main_game_session.h",
+    "line": 493,
+    "tags": [
+     "unresolved"
+    ],
+    "text": "// predicate is not decoded in b05 (T12 condition); default always takes"
+   },
+   {
+    "module": "session",
+    "file": "src/gameplay/main_game_session.h",
+    "line": 497,
+    "tags": [
+     "unresolved"
+    ],
+    "text": "// IsFamRuleGaugeFull predicate is unresolved). Default accepts."
+   },
+   {
+    "module": "session",
+    "file": "src/gameplay/main_game_session.h",
+    "line": 543,
+    "tags": [
+     "host_policy"
+    ],
+    "text": "// Deterministic host RNG (SplitMix64, not claimed to match the game RNG)."
+   },
+   {
+    "module": "session",
+    "file": "src/gameplay/main_game_session.h",
+    "line": 561,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "// reference threshold used by bar::advance_fam_rule_gauge"
+   },
+   {
+    "module": "session",
+    "file": "src/gameplay/main_game_session.cpp",
+    "line": 1,
+    "tags": [
+     "clean_room"
+    ],
+    "text": "// Drunken Goddess Reflux PS4 port - clean-room main-game session controller."
+   },
+   {
+    "module": "session",
+    "file": "src/gameplay/main_game_session.cpp",
+    "line": 470,
+    "tags": [
+     "hypothesis"
+    ],
+    "text": "// hypothesized in b05; call confirmed at K[103] @2961)."
+   },
+   {
+    "module": "session",
+    "file": "src/gameplay/main_game_session.cpp",
+    "line": 478,
+    "tags": [
+     "hypothesis"
+    ],
+    "text": "// T23/T24/T25: LP==0 -> GameOver (constant 0 hypothesized); otherwise the"
+   },
+   {
+    "module": "session",
+    "file": "src/gameplay/main_game_session.cpp",
+    "line": 490,
+    "tags": [
+     "unresolved"
+    ],
+    "text": "// T12/T13: the native predicate choosing the fast path is not decoded (b05"
+   },
+   {
+    "module": "session",
+    "file": "src/gameplay/main_game_session.cpp",
+    "line": 491,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "// T12 condition). The host reference default always takes the main path"
+   },
+   {
+    "module": "session",
+    "file": "src/gameplay/main_game_session.cpp",
+    "line": 506,
+    "tags": [
+     "host_policy"
+    ],
+    "text": "// continue/blocked flags are host policy inputs until save state exposes"
+   },
+   {
+    "module": "session",
+    "file": "src/gameplay/main_game_session.cpp",
+    "line": 515,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "// U16 ResolveRetryButtonText override: empty -> scoring reference key."
+   },
+   {
+    "module": "session",
+    "file": "src/gameplay/main_game_session.cpp",
+    "line": 740,
+    "tags": [
+     "host_policy"
+    ],
+    "text": "// Session RNG is host SplitMix64 (bar::DeterministicRng), not native CRT rand();"
+   },
+   {
+    "module": "session",
+    "file": "src/gameplay/main_game_session.cpp",
+    "line": 742,
+    "tags": [
+     "host_policy"
+    ],
+    "text": "// weighted pick. This bridge is isolated here and documented as a host policy"
+   },
+   {
+    "module": "session",
+    "file": "src/gameplay/main_game_session.cpp",
+    "line": 1280,
+    "tags": [
+     "hypothesis"
+    ],
+    "text": "// PayFamRuleChangeCost / IsFamRuleGaugeFull predicate is hypothesized"
+   },
+   {
+    "module": "session",
+    "file": "src/gameplay/main_game_session.cpp",
+    "line": 1305,
+    "tags": [
+     "assumption"
+    ],
+    "text": "// (K[9] @234); gauge reset after a main-path suggestion is assumed."
+   },
+   {
+    "module": "session",
+    "file": "src/gameplay/main_game_session.cpp",
+    "line": 1338,
+    "tags": [
+     "unresolved"
+    ],
+    "text": "// host default (exact native value unresolved)"
+   },
+   {
+    "module": "session",
+    "file": "src/gameplay/main_game_session.cpp",
+    "line": 1987,
+    "tags": [
+     "hypothesis"
+    ],
+    "text": "// behavior is hypothesized in b05 (Q2)."
+   },
+   {
+    "module": "session",
+    "file": "src/gameplay/main_game_session.cpp",
+    "line": 2288,
+    "tags": [
+     "host_policy",
+     "unresolved"
+    ],
+    "text": "// Host policy for U01 (strong/weak classification is unresolved in b05/g01):"
+   },
+   {
+    "module": "session",
+    "file": "src/gameplay/main_game_session.cpp",
+    "line": 2289,
+    "tags": [
+     "synthetic"
+    ],
+    "text": "// identical synthetic test policy to tests/test_bar_rules.cpp (10/30 weak,"
+   },
+   {
+    "module": "session",
+    "file": "src/gameplay/main_game_session.cpp",
+    "line": 2295,
+    "tags": [
+     "host_policy",
+     "unresolved"
+    ],
+    "text": "// Host policy for U08 (victory coin base unresolved): 100 coins base so the"
+   },
+   {
+    "module": "session",
+    "file": "src/gameplay/main_game_session.cpp",
+    "line": 2299,
+    "tags": [
+     "host_policy",
+     "unresolved"
+    ],
+    "text": "// Host policy for the unresolved T12/T13 predicate: suggest a Fam rule"
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_runtime.h",
+    "line": 54,
+    "tags": [
+     "fallback"
+    ],
+    "text": "//     recent-list fallback and no separate OwnedSouls/EverAcquiredSouls save"
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_runtime.h",
+    "line": 102,
+    "tags": [
+     "host_policy"
+    ],
+    "text": "// Plain soul placement spots (host policy): reward actors that are enabled,"
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_runtime.h",
+    "line": 113,
+    "tags": [
+     "host_policy"
+    ],
+    "text": "// NativeLcg32). The placement mapping remains host policy (B02); the native"
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_runtime.h",
+    "line": 149,
+    "tags": [
+     "legacy"
+    ],
+    "text": "// replays deterministically. draw_souls() remains the legacy host weighted"
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_runtime.cpp",
+    "line": 375,
+    "tags": [
+     "assumption"
+    ],
+    "text": "// truncation toward zero matches the signed idiv input assumption."
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_runtime.cpp",
+    "line": 645,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "// win == false the reference mapping is last_result = None (never played /"
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_runtime.cpp",
+    "line": 646,
+    "tags": [
+     "host_policy"
+    ],
+    "text": "// idle), not Lose (host policy; see r18 report Unknowns)."
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_runtime.cpp",
+    "line": 697,
+    "tags": [
+     "host_policy"
+    ],
+    "text": "// ---- assignments: keep when valid, regenerate deterministic host policy ----"
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_runtime.cpp",
+    "line": 1203,
+    "tags": [
+     "host_policy"
+    ],
+    "text": "// Host policy: g03 increments level_win_count only for known levels; mirror"
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.h",
+    "line": 1,
+    "tags": [
+     "clean_room"
+    ],
+    "text": "// Drunken Goddess Reflux PS4 port - clean-room search-mode and collection"
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.h",
+    "line": 14,
+    "tags": [
+     "reconstruction"
+    ],
+    "text": "//   * reconstructed event-script flows (search entry, stool, fam talk, bar"
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.h",
+    "line": 24,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "//   * Medium     - reference semantics where a script predicate's internals are"
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.h",
+    "line": 26,
+    "tags": [
+     "unresolved"
+    ],
+    "text": "//                  unresolved_mechanics() and replaceable via RuleHooks)."
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.h",
+    "line": 50,
+    "tags": [
+     "unresolved"
+    ],
+    "text": "// Confidence, evidence and unresolved mechanics"
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.h",
+    "line": 308,
+    "tags": [
+     "unresolved"
+    ],
+    "text": "// Data_PlayerSearch float not decoded"
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.h",
+    "line": 353,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "// search session suspended (CanResumeSearch reference)"
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.h",
+    "line": 535,
+    "tags": [
+     "host_policy",
+     "legacy"
+    ],
+    "text": "// next_u64() retains the legacy SplitMix64 stream only for host-only tests"
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.h",
+    "line": 543,
+    "tags": [
+     "host_policy"
+    ],
+    "text": "// SplitMix64 host-only test policy (not native)"
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.h",
+    "line": 581,
+    "tags": [
+     "legacy"
+    ],
+    "text": "// legacy p06 bool alias for RequiredTipID != 0"
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.h",
+    "line": 583,
+    "tags": [
+     "legacy"
+    ],
+    "text": "// legacy p06 bool alias for grant_key_items_num != 0"
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.h",
+    "line": 585,
+    "tags": [
+     "legacy"
+    ],
+    "text": "// legacy p06 bool alias for special drinks req == 1"
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.h",
+    "line": 592,
+    "tags": [
+     "legacy"
+    ],
+    "text": "// legacy p06 alias: challenge mode active"
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.h",
+    "line": 674,
+    "tags": [
+     "legacy"
+    ],
+    "text": "// legacy alias: grant_key_items_num != 0"
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.h",
+    "line": 676,
+    "tags": [
+     "legacy"
+    ],
+    "text": "// legacy alias: RequiredTipID != 0"
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.h",
+    "line": 678,
+    "tags": [
+     "legacy"
+    ],
+    "text": "// legacy alias: required special drinks == 1"
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.h",
+    "line": 959,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "// Rule hooks: ambiguous/Blueprint mechanics replaceable by callers/reference"
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.h",
+    "line": 973,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "// U02: soul draw weight. Receives the reference weight and returns the weight to use."
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.h",
+    "line": 978,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "// the reference picks; returns the picks to use."
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.h",
+    "line": 985,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "// AppearCondition checks (before affordability). Receives the reference answer."
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.h",
+    "line": 989,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "// U04: whether a RequiredSoulIDs entry counts as satisfied. Reference = owned."
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.h",
+    "line": 993,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "// U05: whether a rabbit rewards coins (script-literal reference = true)."
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.h",
+    "line": 997,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "// U05: RabbitHasMemo() source is not exported; reference = false."
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.h",
+    "line": 1001,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "// U01/U03: CanResumeSearch() reference = state.suspended_search || state.search_active."
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.h",
+    "line": 1010,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "// U15: Level 3 bRequireScriptApproval gate. Reference = level is listed in"
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.h",
+    "line": 1015,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "// U08: front-only facing test. Reference = candidate.front_ok."
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.h",
+    "line": 1021,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "// Reference = 1.0; non-finite/negative values fall back to 1.0."
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.h",
+    "line": 1273,
+    "tags": [
+     "placeholder"
+    ],
+    "text": "// Base FText placeholder token from b10"
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.cpp",
+    "line": 1,
+    "tags": [
+     "clean_room"
+    ],
+    "text": "// Drunken Goddess Reflux PS4 port - clean-room search-mode and collection"
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.cpp",
+    "line": 20,
+    "tags": [
+     "unresolved"
+    ],
+    "text": "// Rule ids (shared with evidence_table() and unresolved_mechanics())"
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.cpp",
+    "line": 367,
+    "tags": [
+     "unresolved"
+    ],
+    "text": "// Evidence and unresolved mechanics"
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.cpp",
+    "line": 672,
+    "tags": [
+     "legacy"
+    ],
+    "text": "// Legacy host snapshots/tests may populate owned_souls directly."
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.cpp",
+    "line": 853,
+    "tags": [
+     "host_policy",
+     "legacy"
+    ],
+    "text": "// SplitMix64 - host-only test stream retained for legacy callers; no"
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.cpp",
+    "line": 2579,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "// serialized count; the reference policy advances 5/10 and deducts the"
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection.cpp",
+    "line": 2605,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "// the serialized reference policy leaves both at zero."
+   },
+   {
+    "module": "search",
+    "file": "src/gameplay/search_collection_data.inc",
+    "line": 4058,
+    "tags": [
+     "unresolved"
+    ],
+    "text": "// ---- BP_Player_Search defaults (b10: Data_PlayerSearch floats not decoded) ----"
+   },
+   {
+    "module": "fam_legacy",
+    "file": "src/gameplay/fam_runtime.h",
+    "line": 15,
+    "tags": [
+     "fallback"
+    ],
+    "text": "//      30 extracted PaperFlipbooks (24 fps serialized, 15 fps fallback)."
+   },
+   {
+    "module": "fam_legacy",
+    "file": "src/gameplay/fam_runtime.h",
+    "line": 25,
+    "tags": [
+     "reconstruction"
+    ],
+    "text": "//   5. Trick cut-in flow reconstruction from CS_Battle_FamRule_CutIn:"
+   },
+   {
+    "module": "fam_legacy",
+    "file": "src/gameplay/fam_runtime.h",
+    "line": 35,
+    "tags": [
+     "unresolved"
+    ],
+    "text": "//   * Blueprint bytecode is not decoded. Animation playback semantics"
+   },
+   {
+    "module": "fam_legacy",
+    "file": "src/gameplay/fam_runtime.h",
+    "line": 36,
+    "tags": [
+     "reconstruction"
+    ],
+    "text": "//     (replay/interrupt/loop priority) are a deterministic reconstruction."
+   },
+   {
+    "module": "fam_legacy",
+    "file": "src/gameplay/fam_runtime.h",
+    "line": 39,
+    "tags": [
+     "unresolved"
+    ],
+    "text": "//     loop_source=media_player_setting_unresolved and can be overridden per"
+   },
+   {
+    "module": "fam_legacy",
+    "file": "src/gameplay/fam_runtime.h",
+    "line": 48,
+    "tags": [
+     "legacy"
+    ],
+    "text": "//     to the sound switch + PlayFamTrickCutIn flipbook. Legacy requests can"
+   },
+   {
+    "module": "fam_legacy",
+    "file": "src/gameplay/fam_runtime.h",
+    "line": 603,
+    "tags": [
+     "fallback"
+    ],
+    "text": "// phase_key/row_index (fallback DA_FamAnim_Idle_A_00) and plays it."
+   },
+   {
+    "module": "fam_legacy",
+    "file": "src/gameplay/fam_runtime.h",
+    "line": 703,
+    "tags": [
+     "reconstruction"
+    ],
+    "text": "// Sequence player (timelines, trick cut-in reconstruction)"
+   },
+   {
+    "module": "fam_legacy",
+    "file": "src/gameplay/fam_runtime.h",
+    "line": 876,
+    "tags": [
+     "legacy"
+    ],
+    "text": "// legacy requests; recovered-condition requests derive it from"
+   },
+   {
+    "module": "fam_legacy",
+    "file": "src/gameplay/fam_runtime.h",
+    "line": 904,
+    "tags": [
+     "legacy"
+    ],
+    "text": "// With use_recovered_conditions == false the legacy explicit"
+   },
+   {
+    "module": "fam_legacy",
+    "file": "src/gameplay/fam_runtime.h",
+    "line": 922,
+    "tags": [
+     "legacy"
+    ],
+    "text": "// ElseCommands (sound switch + trick cut-in). Legacy requests keep the older"
+   },
+   {
+    "module": "fam_legacy",
+    "file": "src/gameplay/fam_runtime.cpp",
+    "line": 1835,
+    "tags": [
+     "legacy"
+    ],
+    "text": "// Legacy requests validate the cut-in key/sound before the branch and emit"
+   },
+   {
+    "module": "fam_legacy",
+    "file": "src/gameplay/fam_runtime.cpp",
+    "line": 1925,
+    "tags": [
+     "legacy"
+    ],
+    "text": "// 2. Sound cue switch (ElseCommands of the entry If; legacy requests always"
+   },
+   {
+    "module": "fam_legacy",
+    "file": "src/gameplay/fam_runtime_host.h",
+    "line": 16,
+    "tags": [
+     "synthetic"
+    ],
+    "text": "//     (all payloads in tests are synthetic; see tests/test_fam_integration.cpp)."
+   },
+   {
+    "module": "fam_legacy",
+    "file": "src/gameplay/fam_runtime_host.h",
+    "line": 154,
+    "tags": [
+     "synthetic"
+    ],
+    "text": "// Overrides atlas_payload_root when set (tests use synthetic pages)."
+   },
+   {
+    "module": "fam_legacy",
+    "file": "src/gameplay/fam_asset_catalog.h",
+    "line": 285,
+    "tags": [
+     "fallback"
+    ],
+    "text": "// manifest fallback (DA_FamAnim_Idle_A_00) with fallback_used == true."
+   },
+   {
+    "module": "fam_legacy",
+    "file": "src/gameplay/fam_render_bridge.h",
+    "line": 13,
+    "tags": [
+     "reconstruction"
+    ],
+    "text": "// Coordinate mapping (reconstruction documented in reports/tasks/r19.md):"
+   },
+   {
+    "module": "scoring",
+    "file": "src/gameplay/scoring.h",
+    "line": 1,
+    "tags": [
+     "clean_room"
+    ],
+    "text": "// Drunken Goddess Reflux PS4 port - clean-room scoring, difficulty and"
+   },
+   {
+    "module": "scoring",
+    "file": "src/gameplay/scoring.h",
+    "line": 16,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "//   * Confidence::High/Medium - reference implementation derived from typed data"
+   },
+   {
+    "module": "scoring",
+    "file": "src/gameplay/scoring.h",
+    "line": 18,
+    "tags": [
+     "hypothesis"
+    ],
+    "text": "//   * Confidence::Low/Blocked - hypothesis or untraced native method, always"
+   },
+   {
+    "module": "scoring",
+    "file": "src/gameplay/scoring.h",
+    "line": 19,
+    "tags": [
+     "unresolved"
+    ],
+    "text": "//     isolated behind ScoringHooks and listed in unresolved_mechanics()."
+   },
+   {
+    "module": "scoring",
+    "file": "src/gameplay/scoring.h",
+    "line": 39,
+    "tags": [
+     "hypothesis",
+     "unresolved"
+    ],
+    "text": "// Confidence, evidence, hypotheses, unresolved mechanics and provenance"
+   },
+   {
+    "module": "scoring",
+    "file": "src/gameplay/scoring.h",
+    "line": 91,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "// Reference for GetValidValue(EBCS_Difficulty, raw): only Normal/Hard exist;"
+   },
+   {
+    "module": "scoring",
+    "file": "src/gameplay/scoring.h",
+    "line": 373,
+    "tags": [
+     "hypothesis"
+    ],
+    "text": "// ScoringHooks: every untraced native method / hypothesis is replaceable here."
+   },
+   {
+    "module": "scoring",
+    "file": "src/gameplay/scoring.h",
+    "line": 374,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "// Default behaviour (when a hook is empty) is always the documented reference"
+   },
+   {
+    "module": "scoring",
+    "file": "src/gameplay/scoring.h",
+    "line": 379,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "// U01 / H1: cumulative XP table. Empty => prefix-sum reference."
+   },
+   {
+    "module": "scoring",
+    "file": "src/gameplay/scoring.h",
+    "line": 387,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "// xp_multiplier receives the reference multiplier 1.0."
+   },
+   {
+    "module": "scoring",
+    "file": "src/gameplay/scoring.h",
+    "line": 408,
+    "tags": [
+     "unresolved"
+    ],
+    "text": "// means unresolved."
+   },
+   {
+    "module": "scoring",
+    "file": "src/gameplay/scoring.h",
+    "line": 411,
+    "tags": [
+     "unresolved"
+    ],
+    "text": "// U08 / H7: CalcVictoryCoinReward. nullopt means unresolved."
+   },
+   {
+    "module": "scoring",
+    "file": "src/gameplay/scoring.h",
+    "line": 417,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "// U10 / H9: FamOverkill predicate. Receives the reference answer."
+   },
+   {
+    "module": "scoring",
+    "file": "src/gameplay/scoring.h",
+    "line": 420,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "// U12: WB_Coin timer tick clamp. Receives the reference next value."
+   },
+   {
+    "module": "scoring",
+    "file": "src/gameplay/scoring.h",
+    "line": 423,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "// U13: WB_MainGame_Board_Score CountUpPlayRate. Receives reference 1.0."
+   },
+   {
+    "module": "scoring",
+    "file": "src/gameplay/scoring.h",
+    "line": 435,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "// U19: GameLevel AdvanceCondition semantics. Receives reference conjunction."
+   },
+   {
+    "module": "scoring",
+    "file": "src/gameplay/scoring.h",
+    "line": 484,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "// H1 reference: prefix sums of XPToThisLevel / XPToThisLevelHard (20 entries)."
+   },
+   {
+    "module": "scoring",
+    "file": "src/gameplay/scoring.h",
+    "line": 745,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "// reference formatting (U18 for zero/negative nuances)"
+   },
+   {
+    "module": "scoring",
+    "file": "src/gameplay/scoring.h",
+    "line": 752,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "// Reference tick: move Current toward Goal by Step without overshooting (U12)."
+   },
+   {
+    "module": "scoring",
+    "file": "src/gameplay/scoring.h",
+    "line": 811,
+    "tags": [
+     "unresolved"
+    ],
+    "text": "// unresolved BP_ChobiCommand_AddCoinBattleWin_C"
+   },
+   {
+    "module": "scoring",
+    "file": "src/gameplay/scoring.h",
+    "line": 931,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "// U19 reference conjunction"
+   },
+   {
+    "module": "scoring",
+    "file": "src/gameplay/scoring.cpp",
+    "line": 1,
+    "tags": [
+     "clean_room"
+    ],
+    "text": "// Drunken Goddess Reflux PS4 port - clean-room scoring, difficulty and"
+   },
+   {
+    "module": "scoring",
+    "file": "src/gameplay/scoring.cpp",
+    "line": 12,
+    "tags": [
+     "hypothesis"
+    ],
+    "text": "//   * Hypotheses (H1..H10) and native methods without bytecode are isolated"
+   },
+   {
+    "module": "scoring",
+    "file": "src/gameplay/scoring.cpp",
+    "line": 13,
+    "tags": [
+     "unresolved"
+    ],
+    "text": "//     behind ScoringHooks and documented as U01..U20 in unresolved_mechanics()."
+   },
+   {
+    "module": "scoring",
+    "file": "src/gameplay/scoring.cpp",
+    "line": 14,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "//   * Reference behaviour is explicitly labelled and never presented as a"
+   },
+   {
+    "module": "scoring",
+    "file": "src/gameplay/scoring.cpp",
+    "line": 33,
+    "tags": [
+     "unresolved"
+    ],
+    "text": "// Rule ids (shared by evidence_table(), events and unresolved_mechanics())"
+   },
+   {
+    "module": "scoring",
+    "file": "src/gameplay/scoring.cpp",
+    "line": 158,
+    "tags": [
+     "reference_policy"
+    ],
+    "text": "// this mapping is reference-only and overridable via level_param_display_key."
+   },
+   {
+    "module": "scoring",
+    "file": "src/gameplay/scoring.cpp",
+    "line": 345,
+    "tags": [
+     "hypothesis",
+     "unresolved"
+    ],
+    "text": "// Evidence, hypotheses, unresolved mechanics and generated sources"
+   },
+   {
+    "module": "scoring_ui",
+    "file": "src/scoring_ui/scoring_ui.h",
+    "line": 190,
+    "tags": [
+     "placeholder"
+    ],
+    "text": "// \"+28\" placeholder. `hooks.deck_bonus_result` / `hooks.format_signed_number`"
+   },
+   {
+    "module": "scoring_ui",
+    "file": "src/scoring_ui/scoring_ui.h",
+    "line": 228,
+    "tags": [
+     "fallback"
+    ],
+    "text": "// hooks.board_play_rate the recovered U13 fallback (1.0) applies; the Duration"
+   },
+   {
+    "module": "scoring_ui",
+    "file": "src/scoring_ui/scoring_ui.h",
+    "line": 229,
+    "tags": [
+     "unresolved"
+    ],
+    "text": "// source is unresolved (B_BOARD_DURATION), so callers with known animation"
+   },
+   {
+    "module": "scoring_ui",
+    "file": "src/scoring_ui/scoring_ui.h",
+    "line": 236,
+    "tags": [
+     "fallback"
+    ],
+    "text": "// recovered 1.0 fallback when Duration <= 0. `hooks.board_play_rate` keeps"
+   },
+   {
+    "module": "scoring_ui",
+    "file": "src/scoring_ui/scoring_ui.cpp",
+    "line": 507,
+    "tags": [
+     "legacy"
+    ],
+    "text": "// scoring layer only resolves it when the legacy hook is provided, so fill"
+   },
+   {
+    "module": "scoring_ui",
+    "file": "src/scoring_ui/scoring_ui.cpp",
+    "line": 550,
+    "tags": [
+     "placeholder"
+    ],
+    "text": "// \"+28\" placeholder; HorizontalBox_59 is shown with the signed bonus."
+   },
+   {
+    "module": "scoring_ui",
+    "file": "src/scoring_ui/scoring_ui.cpp",
+    "line": 610,
+    "tags": [
+     "fallback"
+    ],
+    "text": "// U13 fallback: CountUpPlayRate = CountUpLength * EndTime / Duration with"
+   },
+   {
+    "module": "scoring_ui",
+    "file": "src/scoring_ui/scoring_ui.cpp",
+    "line": 612,
+    "tags": [
+     "unresolved"
+    ],
+    "text": "// is unresolved (B_BOARD_DURATION), so Duration is treated as 0 here and"
+   }
+  ]
+ }
+}

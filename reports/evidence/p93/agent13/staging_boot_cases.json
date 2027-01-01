@@ -1,0 +1,129 @@
+{
+  "all_three_present": {
+    "note": "host boot slice with --no-write-outputs --replay-boot-flow; a30 base 318 + these 3 = 321 runtime extras",
+    "result": "ok=true reached_title=true final_phase=title assets_loaded=12/12 ticks=2482 trace_hash=f476557f2ade1144 exit=0"
+  },
+  "cases": [
+    {
+      "added": [],
+      "assets_loaded": "0/12",
+      "entered_states": "boot_checks,loading,error",
+      "error": "AssetMissing: missing asset: Boot.umap",
+      "error_code": "AssetMissing",
+      "exit_code": 1,
+      "final_phase": "error",
+      "id": "A_base_318_staging_without_3",
+      "log": "work/bootslice_case_A.log",
+      "logo_played": "false",
+      "logo_uri": "",
+      "ok": "false",
+      "reached_title": "false",
+      "staging": "work/p93_full/runtime_inputs (as staged for a30 interim TEST FPKG)",
+      "ticks": "1",
+      "trace_hash": "8aa089cfd8f274bd"
+    },
+    {
+      "added": [
+        "analysis/gameplay/blueprint_probe.json"
+      ],
+      "assets_loaded": "0/12",
+      "entered_states": "boot_checks,loading,error",
+      "error": "AssetMissing: missing asset: CS_Title_NewGame",
+      "error_code": "AssetMissing",
+      "exit_code": 1,
+      "final_phase": "error",
+      "id": "B_plus_blueprint_probe",
+      "log": "work/bootslice_case_B.log",
+      "logo_played": "false",
+      "logo_uri": "",
+      "ok": "false",
+      "reached_title": "false",
+      "staging": "work/p93_rt_B",
+      "ticks": "1",
+      "trace_hash": "7a16c07247bdba74"
+    },
+    {
+      "added": [
+        "analysis/gameplay/blueprint_probe.json",
+        "analysis/gameplay/extracted/event_scripts/title.json"
+      ],
+      "assets_loaded": "12/12",
+      "entered_states": "boot_checks,loading,boot_notice,boot_logo,error",
+      "error": "MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: C:/dgps4-a13/work/p93_runtime_bp/analysis/video/video_inventory.json",
+      "error_code": "MediaPlaybackFailed",
+      "exit_code": 1,
+      "final_phase": "error",
+      "id": "C_plus_blueprint_probe_and_title",
+      "log": "work/bootslice_case_C.log",
+      "logo_played": "true",
+      "logo_uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+      "ok": "false",
+      "reached_title": "false",
+      "staging": "work/p93_runtime_bp",
+      "ticks": "48",
+      "trace_hash": "3d29bc5c0239dd7a"
+    },
+    {
+      "added": [
+        "analysis/gameplay/blueprint_probe.json",
+        "analysis/gameplay/extracted/event_scripts/title.json",
+        "analysis/video/video_inventory.json"
+      ],
+      "assets_loaded": "12/12",
+      "entered_states": "boot_checks,loading,boot_notice,boot_logo,language_select,title",
+      "error": "",
+      "error_code": "",
+      "exit_code": 0,
+      "final_phase": "title",
+      "id": "D_plus_all_3",
+      "log": "work/bootslice_case_D.log",
+      "logo_played": "true",
+      "logo_uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+      "ok": "true",
+      "reached_title": "true",
+      "staging": "work/p93_runtime_fixed",
+      "ticks": "2482",
+      "trace_hash": "f476557f2ade1144"
+    }
+  ],
+  "final_tree": {
+    "base": "origin/agent-51/help-p92 @ ef7b95f43dca79f0469ef2de3903aa1245cfa03c",
+    "note": "host build of src/bootslice dg_boot_slice_cli from the final tree (5 GNM blobs are PS4-only but present)",
+    "plus_gmn_blobs_from": "origin/agent-13/p28 @ 5b7ab1b0 (blob ids in verify_final_elf.py)"
+  },
+  "host_binary": {
+    "build_log_tail": [
+      "[130/132] Building CXX object src/bootslice/CMakeFiles/dg_boot_slice.dir/boot_slice.cpp.obj",
+      "[131/132] Linking CXX static library lib\\libdg_boot_slice.a",
+      "[132/132] Linking CXX executable bin\\dg_boot_slice_cli.exe"
+    ],
+    "build_type": "Release",
+    "bytes": 2814972,
+    "compiler": "MSVC 14.44.35207 (VS 2022 Enterprise), Ninja",
+    "path": "work/build-host-final/bin/dg_boot_slice_cli.exe",
+    "sha256": "0dc0f56671910a3a673dfe70741ede42807344c971175b5cb7865b9f4b0b0068"
+  },
+  "missing_files": {
+    "analysis/gameplay/blueprint_probe.json": {
+      "anchor": "src/bootslice/boot_slice.cpp:59 (kBlueprintProbeRel)",
+      "bytes": 119926,
+      "effect_when_missing": "AssetMissing: missing asset: Boot.umap (ticks=1, assets_loaded=0/12)",
+      "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+    },
+    "analysis/gameplay/extracted/event_scripts/title.json": {
+      "anchor": "src/bootslice/boot_slice.cpp:60 (kTitleScriptsRel)",
+      "bytes": 8457,
+      "effect_when_missing": "AssetMissing: missing asset: CS_Title_NewGame (once blueprint_probe present)",
+      "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+    },
+    "analysis/video/video_inventory.json": {
+      "anchor": "src/bootslice/boot_slice.cpp:61 (kVideoInventoryRel)",
+      "bytes": 491557,
+      "effect_when_missing": "MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file (once title.json present)",
+      "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+    }
+  },
+  "schema": "dgps4.p93.agent13.runtime_staging_boot_evidence/1",
+  "staged_root": "work/p93_full/runtime_inputs (a30 runtime_inputs copy: 224 files = 318 staged extras minus 85 movies, 7 shaders, 2 prepared manifests)",
+  "tool": "tools/ps4/p93/agent13/audit_runtime_staging.py"
+}

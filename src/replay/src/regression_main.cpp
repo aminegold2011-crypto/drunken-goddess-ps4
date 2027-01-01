@@ -640,7 +640,7 @@ int cmd_emit_replay(const CliArgs& args) {
             return 2;
         }
     }
-    DemoRecordResult recorded = record_placeholder_demo(args.scenario);
+    BootFlowRecordResult recorded = record_boot_flow_scenario(args.scenario);
     if (!recorded.ok) {
         std::cerr << "error: record failed: " << recorded.error << "\n";
         return 1;

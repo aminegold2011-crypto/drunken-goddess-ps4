@@ -791,7 +791,7 @@ TEST_CASE("story.random_weighted_and_uniform_deterministic") {
     REQUIRE(random_event != nullptr);
     CHECK_EQ(payload_field(random_event, "candidate_count")->as_int(),
              int64_t(3));
-    CHECK(!payload_field(random_event, "uniform_fallback")->as_bool());
+    CHECK(payload_field(random_event, "selected")->as_bool());
     const int64_t selected =
         payload_field(random_event, "selected_index")->as_int();
     distinct_weighted.insert(selected);
@@ -811,20 +811,26 @@ TEST_CASE("story.random_weighted_and_uniform_deterministic") {
   CHECK(!saw_zero_weight);
   CHECK(distinct_weighted.size() >= 2);
 
+  // Recovered p09 Execute 0x14448e6b0: when the total candidate weight is not
+  // positive, no candidate is selected, no frame is pushed and AL=0. There is
+  // no uniform fallback and no candidate command runs.
   config.random_seed = 777;
   ScriptVm first(library, config);
   CHECK(first.run("/Game/Test/S_RandomUniform") == VmStatus::Finished);
   const OutputEvent* first_random = find_event(first, "random");
   REQUIRE(first_random != nullptr);
-  CHECK(payload_field(first_random, "uniform_fallback")->as_bool());
-  const int64_t first_selected =
-      payload_field(first_random, "selected_index")->as_int();
-  CHECK(first_selected >= 0);
-  CHECK(first_selected <= 2);
+  CHECK(!payload_field(first_random, "selected")->as_bool());
+  CHECK_EQ(payload_field(first_random, "total_weight")->as_double(), 0.0);
+  CHECK_EQ(payload_field(first_random, "selected_index")->as_int(), int64_t(-1));
+  CHECK_EQ(payload_field(first_random, "selected_export_index")->as_int(),
+           int64_t(-1));
+  CHECK(find_event(first, "log") == nullptr);
   ScriptVm second(library, config);
   CHECK(second.run("/Game/Test/S_RandomUniform") == VmStatus::Finished);
   CHECK_EQ(payload_field(find_event(second, "random"), "selected_index")->as_int(),
-           first_selected);
+           int64_t(-1));
+  CHECK_EQ(payload_field(find_event(second, "random"), "rand15")->as_int(),
+           payload_field(first_random, "rand15")->as_int());
 }
 
 TEST_CASE("story.run_script_nested_and_missing") {
@@ -906,8 +912,8 @@ TEST_CASE("story.run_script_nested_and_missing") {
   ScriptVm strict_vm(missing_library, strict_config);
   CHECK(strict_vm.run("/Game/Test/Missing") == VmStatus::Fault);
   CHECK(strict_vm.faulted());
-  CHECK(strict_vm.last_error().find("RunScript target not found") !=
-        std::string::npos);
+  CHECK_EQ(strict_vm.last_error(),
+           std::string("the script asset could not be resolved"));
   CHECK(!has_event(strict_vm, "log"));
 }
 
@@ -958,10 +964,15 @@ TEST_CASE("story.jump_and_label") {
     Builder builder;
     const int condition =
         builder.add("CBS_Condition_ArgBool", make_props({{"Key", Json("Go")}}));
+    // Recovered jump_handler 0x144488c50 resolves the first TargetPath entry's
+    // execution index; index 2 in the root order is the Label export below.
+    Json::Object jump_step;
+    jump_step.emplace("Section", Json("None"));
+    jump_step.emplace("Index", Json(2));
     const int jump_id = builder.add(
         "CBS_Command_Jump",
         make_props({{"Label", Json("dst")},
-                    {"TargetPath", Json::array()}}));
+                    {"TargetPath", make_array({Json(std::move(jump_step))})}}));
     const int log_skipped = builder.add(
         "CBS_Command_Log", make_props({{"Verbosity", Json("nested-skipped")}}));
     const int if_id = builder.add(
@@ -1257,7 +1268,54 @@ TEST_CASE("story.conditions_core_and_chobi") {
   CHECK(evaluate_condition(result_negated, context, &error));
   context.result_index = 0;
 
-  context.set_bool("ChallengeMode", true);
+  // BCS_ChobiCondition_* predicates are host-supplied game state via the
+  // ConditionContext evaluator (the VM only applies common bNegate). DemoBuild
+  // is the one native BCS condition that is hard-wired false (0x144d90f80
+  // tail-call to the 3-byte false leaf 0x144480680).
+  context.evaluator = [](const std::string& class_name, const Json& properties)
+      -> std::optional<bool> {
+    if (class_name == "BCS_ChobiCondition_ChallengeMode") {
+      return true;
+    }
+    if (class_name == "BCS_ChobiCondition_AfterRetry") {
+      return false;
+    }
+    if (class_name == "BCS_ChobiCondition_CurrentPhase") {
+      const double phase = 2.0;
+      const Json* value = properties.find("Value");
+      const double expected =
+          value != nullptr && value->is_number() ? value->as_double() : 1.0;
+      const Json* op = properties.find("Op");
+      const std::string op_text =
+          op != nullptr && op->is_string() ? op->as_string() : "Equal";
+      if (op_text.find("NotEqual") != std::string::npos) {
+        return phase != expected;
+      }
+      if (op_text.find("LessOrEqual") != std::string::npos) {
+        return phase <= expected;
+      }
+      if (op_text.find("Less") != std::string::npos) {
+        return phase < expected;
+      }
+      if (op_text.find("GreaterOrEqual") != std::string::npos) {
+        return phase >= expected;
+      }
+      if (op_text.find("Greater") != std::string::npos) {
+        return phase > expected;
+      }
+      return phase == expected;
+    }
+    if (class_name == "BCS_ChobiCondition_FamTrickCutIn") {
+      const Json* value = properties.find("Value");
+      return value != nullptr && value->is_string() &&
+             value->as_string() == "EBCS_FamTrickCutIn::Bottle";
+    }
+    if (class_name == "BCS_ChobiCondition_EndingAchieved") {
+      const Json* ending = properties.find("EndingID");
+      return ending != nullptr && ending->as_int() == 7;
+    }
+    return std::nullopt;
+  };
   const Export challenge = make_export("BCS_ChobiCondition_ChallengeMode");
   CHECK(evaluate_condition(challenge, context, &error));
   CHECK(error.empty());
@@ -1267,9 +1325,13 @@ TEST_CASE("story.conditions_core_and_chobi") {
   CHECK(!evaluate_condition(challenge_negated, context, &error));
   const Export unset_condition = make_export("BCS_ChobiCondition_AfterRetry");
   CHECK(!evaluate_condition(unset_condition, context, &error));
-  CHECK(!error.empty());
+  CHECK(error.empty());
+  const Export demo_build = make_export("BCS_ChobiCondition_DemoBuild");
+  CHECK(!evaluate_condition(demo_build, context, &error));
+  const Export demo_build_negated = make_export(
+      "BCS_ChobiCondition_DemoBuild", make_props({{"bNegate", Json(true)}}));
+  CHECK(evaluate_condition(demo_build_negated, context, &error));
 
-  context.set_int("CurrentPhase", 2);
   const Export phase_eq = make_export(
       "BCS_ChobiCondition_CurrentPhase", make_props({{"Value", Json(2)}}));
   CHECK(evaluate_condition(phase_eq, context, &error));
@@ -1282,7 +1344,6 @@ TEST_CASE("story.conditions_core_and_chobi") {
       "BCS_ChobiCondition_CurrentPhase", make_props({{"Value", Json(4)}}));
   CHECK(!evaluate_condition(phase_ne, context, &error));
 
-  context.set_string("FamTrickCutIn", "EBCS_FamTrickCutIn::Bottle");
   const Export cutin_match = make_export(
       "BCS_ChobiCondition_FamTrickCutIn",
       make_props({{"Value", Json("EBCS_FamTrickCutIn::Bottle")}}));
@@ -1291,15 +1352,6 @@ TEST_CASE("story.conditions_core_and_chobi") {
       "BCS_ChobiCondition_FamTrickCutIn",
       make_props({{"Value", Json("EBCS_FamTrickCutIn::Rule")}}));
   CHECK(!evaluate_condition(cutin_other, context, &error));
-
-  context.evaluator = [](const std::string& class_name, const Json& properties)
-      -> std::optional<bool> {
-    if (class_name == "BCS_ChobiCondition_EndingAchieved") {
-      const Json* ending = properties.find("EndingID");
-      return ending != nullptr && ending->as_int() == 7;
-    }
-    return std::nullopt;
-  };
   const Export ending_ok = make_export(
       "BCS_ChobiCondition_EndingAchieved",
       make_props({{"EndingID", Json(7)}}));
@@ -1441,7 +1493,10 @@ TEST_CASE("story.command_events_and_generic_dispatch") {
   CHECK(has_event(vm, "log"));
   CHECK(has_event(vm, "call_function"));
   CHECK(has_event(vm, "start_search_mode"));
-  CHECK(has_event(vm, "command"));
+  // The formerly unknown BP_ChobiCommand_HideCoinUI_C is recovered from its
+  // decoded Kismet ubergraph and emits a typed bp_hidecoinui event.
+  CHECK(has_event(vm, "bp_hidecoinui"));
+  CHECK(!has_event(vm, "command"));
   CHECK_EQ(sink_count, vm.events().size());
   CHECK(!vm.events().empty());
   for (std::size_t i = 0; i < vm.events().size(); ++i) {
@@ -1537,16 +1592,15 @@ TEST_CASE("story.command_events_and_generic_dispatch") {
                       ->as_double() -
                   0.8) < 1e-9);
 
-  const OutputEvent* generic_event = find_event(vm, "command");
+  const OutputEvent* generic_event = find_event(vm, "bp_hidecoinui");
   REQUIRE(generic_event != nullptr);
   CHECK_EQ(generic_event->command_class,
            std::string("BP_ChobiCommand_HideCoinUI_C"));
   CHECK_EQ(payload_field(generic_event, "category")->as_string(),
-           std::string("unknown"));
-  CHECK(payload_field(generic_event, "schema_mapped") != nullptr);
-  CHECK(!payload_field(generic_event, "schema_mapped")->as_bool());
-  CHECK(payload_field(generic_event, "unknown_reason") != nullptr);
-  CHECK(!payload_field(generic_event, "unknown_reason")->as_string().empty());
+           std::string("ui"));
+  CHECK(payload_field(generic_event, "schema_mapped") == nullptr);
+  CHECK(payload_field(generic_event, "program_package") != nullptr);
+  CHECK(payload_field(generic_event, "step_count") != nullptr);
   CHECK(generic_event->payload.find("properties") != nullptr);
   CHECK(generic_event->payload.find("properties")
             ->find("RequiredContextClass") != nullptr);
@@ -1656,28 +1710,27 @@ TEST_CASE("story.all_decoded_classes_dispatch_coverage") {
     typed_all.insert(cls);
     CHECK(command_classes.count(cls) == 1);
   }
-  CHECK_EQ(generic_classes.size(), std::size_t(4));
-  CHECK_EQ(typed_event_classes.size(), std::size_t(165));
-  CHECK_EQ(typed_all.size(), std::size_t(169));
+  // All 173 command classes are recovered: 169 emit typed events (including the
+  // 4 BP classes via bp_* events) and 4 silent controls emit none.
+  CHECK(generic_classes.empty());
+  CHECK_EQ(typed_event_classes.size(), std::size_t(169));
+  CHECK_EQ(typed_all.size(), std::size_t(173));
   CHECK_EQ(emitted_classes.size(), std::size_t(169));
-  const std::set<std::string> expected_generic = {
-      "BP_ChobiCommand_AddCoinBattleWin_C",
-      "BP_ChobiCommand_HideCoinUI_C",
-      "BP_ChobiCommand_HideSelectGlassGuide_C",
-      "BP_ChobiCommand_ShowSelectGlassGuide_C"};
-  CHECK(generic_classes == expected_generic);
-  for (const std::string& cls : generic_classes) {
-    CHECK(typed_all.count(cls) == 0);
-  }
   for (const std::string& cls : command_classes) {
-    CHECK(generic_classes.count(cls) == 1 || typed_all.count(cls) == 1);
+    CHECK(typed_all.count(cls) == 1);
   }
 
   int evaluated = 0;
   ConditionContext context;
+  context.evaluator = [](const std::string& class_name,
+                         const Json&) -> std::optional<bool> {
+    if (class_name.rfind("BCS_ChobiCondition_", 0) == 0) {
+      return true;
+    }
+    return std::nullopt;
+  };
   for (const std::string& cls : condition_classes) {
     const Export& sample = condition_samples.at(cls);
-    context = ConditionContext();
     Export test_export = sample;
     std::string error;
     bool expected = true;
@@ -1691,11 +1744,9 @@ TEST_CASE("story.all_decoded_classes_dispatch_coverage") {
     } else if (cls == "CBS_Condition_ResultIndex") {
       test_export = make_export(cls, make_props({{"Value", Json(4)}}));
       context.result_index = 4;
+    } else if (cls == "BCS_ChobiCondition_DemoBuild") {
+      expected = property_bool(test_export, "bNegate", false);
     } else {
-      const std::string prefix = "BCS_ChobiCondition_";
-      const std::string short_name =
-          cls.rfind(prefix, 0) == 0 ? cls.substr(prefix.size()) : cls;
-      context.set_bool(short_name, true);
       expected = !property_bool(test_export, "bNegate", false);
     }
     const bool actual = evaluate_condition(test_export, context, &error);
@@ -2196,7 +2247,10 @@ TEST_CASE("story.typed_command_waits_unknown_generic_and_real_wait_export") {
   REQUIRE(catalog_result.ok());
   const Json* classes_json = catalog_result.value().find("classes");
   REQUIRE(classes_json != nullptr && classes_json->is_object());
-  int unknown_count = 0;
+  // The legacy handler catalog still lists the 4 BP classes as generic_unknown,
+  // but the recovered p09 VM dispatches them to handle_bp_command before the
+  // table lookup and emits typed bp_* events with no unknown_commands.
+  int recovered_bp_count = 0;
   for (const auto& item : classes_json->as_object()) {
     const Json& entry = item.second;
     const Json* status = entry.find("status");
@@ -2204,40 +2258,46 @@ TEST_CASE("story.typed_command_waits_unknown_generic_and_real_wait_export") {
     if (status->as_string() != "generic_unknown") {
       continue;
     }
-    const Json* reason = entry.find("reason");
-    REQUIRE(reason != nullptr && reason->is_string());
     const std::string cls = item.first;
+    CHECK(cls.rfind("BP_ChobiCommand_", 0) == 0);
     const Json properties = make_props(
         {{"RequiredContextClass", Json("SyntheticUnknown")},
          {"ProbeValue", Json(1.25)}});
     Builder builder;
     const int command_id = builder.add(cls, properties);
-    const std::string path = "/Game/Test/Unknown/" + cls;
+    const std::string path = "/Game/Test/RecoveredBP/" + cls;
     builder.finish(path, {command_id});
     ScriptLibrary library;
     REQUIRE(library.add_script(std::move(builder.script)));
     ScriptVm vm(library);
-    CHECK(vm.run(path) == VmStatus::Finished);
-    const OutputEvent* event = find_event(vm, "command");
+    VmStatus st = vm.run(path);
+    int guard = 0;
+    while (st == VmStatus::WaitingTimer && guard++ < 16) {
+      st = vm.step(vm.timer_remaining() > 0.0 ? vm.timer_remaining() : 1.0);
+    }
+    CHECK(st == VmStatus::Finished);
+    CHECK_EQ(vm.unknown_command_count(), uint64_t(0));
+    const OutputEvent* event = nullptr;
+    for (const OutputEvent& candidate : vm.events()) {
+      if (candidate.command_class == cls &&
+          candidate.kind.rfind("bp_", 0) == 0) {
+        event = &candidate;
+        break;
+      }
+    }
     REQUIRE(event != nullptr);
-    CHECK_EQ(event->command_class, cls);
-    const Json* category = payload_field(event, "category");
-    CHECK(category != nullptr && category->is_string() &&
-          category->as_string() == "unknown");
-    const Json* schema_mapped = payload_field(event, "schema_mapped");
-    CHECK(schema_mapped != nullptr && schema_mapped->is_bool() &&
-          !schema_mapped->as_bool());
-    const Json* actual_reason = payload_field(event, "unknown_reason");
-    CHECK(actual_reason != nullptr && actual_reason->is_string() &&
-          actual_reason->as_string() == reason->as_string());
+    CHECK(find_event(vm, "command") == nullptr);
+    CHECK_EQ(payload_field(event, "category")->as_string(),
+             std::string("ui"));
+    CHECK(event->payload.find("schema_mapped") == nullptr);
     const Json* raw_properties = payload_field(event, "properties");
     CHECK(raw_properties != nullptr);
     if (raw_properties != nullptr) {
       CHECK(json_equal(*raw_properties, properties));
     }
-    ++unknown_count;
+    ++recovered_bp_count;
   }
-  CHECK_EQ(unknown_count, 4);
+  CHECK_EQ(recovered_bp_count, 4);
   {
     Builder builder;
     const int command_id = builder.add(
@@ -2252,8 +2312,17 @@ TEST_CASE("story.typed_command_waits_unknown_generic_and_real_wait_export") {
     CHECK(std::fabs(vm.timer_remaining() - 0.35) < 1e-9);
     const OutputEvent* event = find_event(vm, "command");
     REQUIRE(event != nullptr);
-    CHECK(payload_field(event, "category") == nullptr);
-    CHECK(payload_field(event, "unknown_reason") == nullptr);
+    // p70: unlisted command classes are explicit unknowns too.
+    const Json* category = payload_field(event, "category");
+    CHECK(category != nullptr && category->is_string() &&
+          category->as_string() == "unknown");
+    const Json* schema_mapped = payload_field(event, "schema_mapped");
+    CHECK(schema_mapped != nullptr && schema_mapped->is_bool() &&
+          !schema_mapped->as_bool());
+    const Json* unknown_reason = payload_field(event, "unknown_reason");
+    CHECK(unknown_reason != nullptr && unknown_reason->is_string() &&
+          !unknown_reason->as_string().empty());
+    CHECK_EQ(vm.unknown_command_count(), uint64_t(1));
     CHECK(vm.step(0.35) == VmStatus::Finished);
   }
 }
@@ -2352,8 +2421,8 @@ TEST_CASE("story.decoded_library_smoke_executes_all_scripts") {
   CHECK_EQ(first.finished, 126);
   CHECK_EQ(first.faulted, 0);
   CHECK_EQ(first.stuck, 0);
-  CHECK_EQ(first.events, std::size_t(3182));
-  CHECK_EQ(first.commands, std::size_t(4699));
+  CHECK_EQ(first.events, std::size_t(3200));
+  CHECK_EQ(first.commands, std::size_t(4784));
   CHECK(first.diagnostics > 0);
   CHECK(std::string(status_name(VmStatus::Fault)) == "Fault");
 
@@ -2460,16 +2529,16 @@ TEST_CASE("story.bundle_verifies_packaged_scripts") {
   CHECK_EQ(report.forward.finished, 126);
   CHECK_EQ(report.forward.faulted, 0);
   CHECK_EQ(report.forward.stuck, 0);
-  CHECK_EQ(report.forward.events, std::size_t(3182));
-  CHECK_EQ(report.forward.commands, std::size_t(4699));
+  CHECK_EQ(report.forward.events, std::size_t(3200));
+  CHECK_EQ(report.forward.commands, std::size_t(4784));
   CHECK(report.forward.diagnostics > 0);
   CHECK(report.forward.trace_hash != 0);
   CHECK_EQ(report.reverse.scripts, std::size_t(126));
   CHECK_EQ(report.reverse.finished, 126);
   CHECK_EQ(report.reverse.faulted, 0);
   CHECK_EQ(report.reverse.stuck, 0);
-  CHECK_EQ(report.reverse.events, std::size_t(3182));
-  CHECK_EQ(report.reverse.commands, std::size_t(4699));
+  CHECK_EQ(report.reverse.events, std::size_t(3200));
+  CHECK_EQ(report.reverse.commands, std::size_t(4784));
   CHECK_EQ(report.reverse.trace_hash, report.forward.trace_hash);
 
   // Text-level API verifies the same bundle with and without the index.
@@ -2511,8 +2580,8 @@ TEST_CASE("story.bundle_verifies_packaged_scripts") {
     combined_trace ^= smoke.trace_hash;
   }
   CHECK_EQ(finished, std::size_t(126));
-  CHECK_EQ(events, std::size_t(3182));
-  CHECK_EQ(executed_commands, std::size_t(4699));
+  CHECK_EQ(events, std::size_t(3200));
+  CHECK_EQ(executed_commands, std::size_t(4784));
   CHECK_EQ(combined_trace, report.forward.trace_hash);
 }
 

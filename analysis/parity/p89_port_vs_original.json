@@ -1,0 +1,1093 @@
+{
+  "agent": "agent-34 (p89 owner)",
+  "blockers_and_next_steps": [
+    "Port host replays currently reach only boot->title->gameplay from the original input timing; they do not emit state/screenshot records for menu/bar_round/search/result/load/settings/pause/cutscene screens observed in the original goldens.",
+    "Original goldens are reference-only (gate=false, no screenshots emitted by dg_runtime) and remain loaded-only entries in the p14 gate; gate PASS proves corpus/schema/host-smoke integrity, not gameplay parity.",
+    "dg_runtime original-vs-port record schema differs structurally (port transcribes boot trace/runtime events, has no screenshot records, and emits summary counters); parity requires a dedicated shim mapping recovered runtime state/events/screenshots to the capture-trace semantics, or per-domain emitters gated against originals.",
+    "Replay tick cap (runner validator ticks<=1000000) prevents tick-faithful replay of the 3,532,767 ms p02.full_flow capture; current p02 probe is truncated to 300,000 ms and covers only the first two ENTER inputs."
+  ],
+  "coverage_gaps": {
+    "missing_port_screens": [
+      "bar_round",
+      "cutscene",
+      "load",
+      "menu",
+      "pause",
+      "result",
+      "search",
+      "settings"
+    ],
+    "missing_screens_breakdown": [
+      "bar_round",
+      "cutscene",
+      "load",
+      "menu",
+      "pause",
+      "result",
+      "search",
+      "settings"
+    ],
+    "original_screens_union": [
+      "bar_round",
+      "boot",
+      "cutscene",
+      "load",
+      "menu",
+      "pause",
+      "result",
+      "search",
+      "settings",
+      "title"
+    ],
+    "original_screenshot_records": 66,
+    "port_only_screens": [
+      "gameplay"
+    ],
+    "port_screens_union": [
+      "boot",
+      "gameplay",
+      "title"
+    ],
+    "port_screenshot_records": 0
+  },
+  "diffs_exact": {
+    "failed": 6,
+    "passed": 0,
+    "profile": "exact",
+    "results": [
+      {
+        "command": "python tools/parity/run_parity.py diff --golden tools/parity/goldens/originals/p02/p02.full_flow.jsonl --actual analysis/parity/p89_port_traces/p89.port.p49_boot_title.jsonl --profile exact --json",
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 0,
+          "extra_records": 59,
+          "float_fields_compared": 0,
+          "golden_records": 178,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 238,
+          "missing_records": 177,
+          "numeric_fields_compared": 0
+        },
+        "golden_id": "p02.full_flow",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 59,
+          "header_mismatch": 2,
+          "missing_record": 177
+        },
+        "pass": false,
+        "port_replay": "p89.port.p49_boot_title",
+        "profile": "exact"
+      },
+      {
+        "command": "python tools/parity/run_parity.py diff --golden tools/parity/goldens/originals/p49/p49.boot_title.jsonl --actual analysis/parity/p89_port_traces/p89.port.p49_boot_title.jsonl --profile exact --json",
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 1,
+          "extra_records": 58,
+          "float_fields_compared": 0,
+          "golden_records": 32,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 193,
+          "missing_records": 30,
+          "numeric_fields_compared": 0
+        },
+        "golden_id": "p49.boot_title",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 58,
+          "field_extra": 92,
+          "field_missing": 10,
+          "header_mismatch": 2,
+          "missing_record": 30,
+          "value_mismatch": 1
+        },
+        "pass": false,
+        "port_replay": "p89.port.p49_boot_title",
+        "profile": "exact"
+      },
+      {
+        "command": "python tools/parity/run_parity.py diff --golden tools/parity/goldens/originals/p49/p49.late_flow.jsonl --actual analysis/parity/p89_port_traces/p89.port.p49_boot_title.jsonl --profile exact --json",
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 0,
+          "extra_records": 59,
+          "float_fields_compared": 0,
+          "golden_records": 106,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 166,
+          "missing_records": 105,
+          "numeric_fields_compared": 0
+        },
+        "golden_id": "p49.late_flow",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 59,
+          "header_mismatch": 2,
+          "missing_record": 105
+        },
+        "pass": false,
+        "port_replay": "p89.port.p49_boot_title",
+        "profile": "exact"
+      },
+      {
+        "command": "python tools/parity/run_parity.py diff --golden tools/parity/goldens/originals/p02/p02.full_flow.jsonl --actual analysis/parity/p89_port_traces/p89.port.p02_full_flow.jsonl --profile exact --json",
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 0,
+          "extra_records": 59,
+          "float_fields_compared": 0,
+          "golden_records": 178,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 238,
+          "missing_records": 177,
+          "numeric_fields_compared": 0
+        },
+        "golden_id": "p02.full_flow",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 59,
+          "header_mismatch": 2,
+          "missing_record": 177
+        },
+        "pass": false,
+        "port_replay": "p89.port.p02_full_flow",
+        "profile": "exact"
+      },
+      {
+        "command": "python tools/parity/run_parity.py diff --golden tools/parity/goldens/originals/p49/p49.boot_title.jsonl --actual analysis/parity/p89_port_traces/p89.port.p02_full_flow.jsonl --profile exact --json",
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 0,
+          "extra_records": 59,
+          "float_fields_compared": 0,
+          "golden_records": 32,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 92,
+          "missing_records": 31,
+          "numeric_fields_compared": 0
+        },
+        "golden_id": "p49.boot_title",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 59,
+          "header_mismatch": 2,
+          "missing_record": 31
+        },
+        "pass": false,
+        "port_replay": "p89.port.p02_full_flow",
+        "profile": "exact"
+      },
+      {
+        "command": "python tools/parity/run_parity.py diff --golden tools/parity/goldens/originals/p49/p49.late_flow.jsonl --actual analysis/parity/p89_port_traces/p89.port.p02_full_flow.jsonl --profile exact --json",
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 0,
+          "extra_records": 59,
+          "float_fields_compared": 0,
+          "golden_records": 106,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 166,
+          "missing_records": 105,
+          "numeric_fields_compared": 0
+        },
+        "golden_id": "p49.late_flow",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 59,
+          "header_mismatch": 2,
+          "missing_record": 105
+        },
+        "pass": false,
+        "port_replay": "p89.port.p02_full_flow",
+        "profile": "exact"
+      }
+    ],
+    "total": 6
+  },
+  "diffs_runtime": {
+    "failed": 6,
+    "passed": 0,
+    "profile": "runtime",
+    "results": [
+      {
+        "command": "python tools/parity/run_parity.py diff --golden tools/parity/goldens/originals/p02/p02.full_flow.jsonl --actual analysis/parity/p89_port_traces/p89.port.p49_boot_title.jsonl --profile runtime --json",
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 0,
+          "extra_records": 59,
+          "float_fields_compared": 0,
+          "golden_records": 178,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 238,
+          "missing_records": 177,
+          "numeric_fields_compared": 0
+        },
+        "golden_id": "p02.full_flow",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 59,
+          "header_mismatch": 2,
+          "missing_record": 177
+        },
+        "pass": false,
+        "port_replay": "p89.port.p49_boot_title",
+        "profile": "runtime"
+      },
+      {
+        "command": "python tools/parity/run_parity.py diff --golden tools/parity/goldens/originals/p49/p49.boot_title.jsonl --actual analysis/parity/p89_port_traces/p89.port.p49_boot_title.jsonl --profile runtime --json",
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 1,
+          "extra_records": 58,
+          "float_fields_compared": 0,
+          "golden_records": 32,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 193,
+          "missing_records": 30,
+          "numeric_fields_compared": 0
+        },
+        "golden_id": "p49.boot_title",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 58,
+          "field_extra": 92,
+          "field_missing": 10,
+          "header_mismatch": 2,
+          "missing_record": 30,
+          "value_mismatch": 1
+        },
+        "pass": false,
+        "port_replay": "p89.port.p49_boot_title",
+        "profile": "runtime"
+      },
+      {
+        "command": "python tools/parity/run_parity.py diff --golden tools/parity/goldens/originals/p49/p49.late_flow.jsonl --actual analysis/parity/p89_port_traces/p89.port.p49_boot_title.jsonl --profile runtime --json",
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 0,
+          "extra_records": 59,
+          "float_fields_compared": 0,
+          "golden_records": 106,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 166,
+          "missing_records": 105,
+          "numeric_fields_compared": 0
+        },
+        "golden_id": "p49.late_flow",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 59,
+          "header_mismatch": 2,
+          "missing_record": 105
+        },
+        "pass": false,
+        "port_replay": "p89.port.p49_boot_title",
+        "profile": "runtime"
+      },
+      {
+        "command": "python tools/parity/run_parity.py diff --golden tools/parity/goldens/originals/p02/p02.full_flow.jsonl --actual analysis/parity/p89_port_traces/p89.port.p02_full_flow.jsonl --profile runtime --json",
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 0,
+          "extra_records": 59,
+          "float_fields_compared": 0,
+          "golden_records": 178,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 238,
+          "missing_records": 177,
+          "numeric_fields_compared": 0
+        },
+        "golden_id": "p02.full_flow",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 59,
+          "header_mismatch": 2,
+          "missing_record": 177
+        },
+        "pass": false,
+        "port_replay": "p89.port.p02_full_flow",
+        "profile": "runtime"
+      },
+      {
+        "command": "python tools/parity/run_parity.py diff --golden tools/parity/goldens/originals/p49/p49.boot_title.jsonl --actual analysis/parity/p89_port_traces/p89.port.p02_full_flow.jsonl --profile runtime --json",
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 0,
+          "extra_records": 59,
+          "float_fields_compared": 0,
+          "golden_records": 32,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 92,
+          "missing_records": 31,
+          "numeric_fields_compared": 0
+        },
+        "golden_id": "p49.boot_title",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 59,
+          "header_mismatch": 2,
+          "missing_record": 31
+        },
+        "pass": false,
+        "port_replay": "p89.port.p02_full_flow",
+        "profile": "runtime"
+      },
+      {
+        "command": "python tools/parity/run_parity.py diff --golden tools/parity/goldens/originals/p49/p49.late_flow.jsonl --actual analysis/parity/p89_port_traces/p89.port.p02_full_flow.jsonl --profile runtime --json",
+        "counts": {
+          "actual_records": 60,
+          "compared_record_pairs": 0,
+          "extra_records": 59,
+          "float_fields_compared": 0,
+          "golden_records": 106,
+          "ignored_records_actual": 0,
+          "ignored_records_golden": 0,
+          "mismatches": 166,
+          "missing_records": 105,
+          "numeric_fields_compared": 0
+        },
+        "golden_id": "p49.late_flow",
+        "max_float_delta": null,
+        "mismatch_kinds": {
+          "extra_record": 59,
+          "header_mismatch": 2,
+          "missing_record": 105
+        },
+        "pass": false,
+        "port_replay": "p89.port.p02_full_flow",
+        "profile": "runtime"
+      }
+    ],
+    "total": 6
+  },
+  "host_binary": {
+    "binary_bytes": 4305493,
+    "binary_name": "dg_runtime.exe",
+    "binary_sha256": "267979867e5c232e68cfb013d514c931ac396fca1fa694b32c7c838556a43e9b",
+    "built_from_branch_head": true,
+    "note": "Host binary built from agent-34/p89 HEAD (p14 + p20 originals + parity test fix) with CMake/Ninja/MinGW Release; not committed (build artifact)."
+  },
+  "limitations": [
+    "Port replay specs use extra_args ['--backend=null'] for deterministic headless speed; no framebuffer/screenshot comparison is possible from these traces.",
+    "p89 audit replays are NOT listed in tools/parity/goldens/manifest.json and do not alter gate pass counts (still 6 synthetic gate entries + 3 loaded-only originals).",
+    "Semantic match requires equal ordered state screen sequence, equal normalized keyboard key sequence, manifest screen coverage, and equal screenshot record counts; state/input booleans are reported separately for truthfulness."
+  ],
+  "manifest": {
+    "entries_original": 3,
+    "entries_synthetic": 6,
+    "entries_total": 9,
+    "originals_gate_false_reference_only": true,
+    "path": "tools/parity/goldens/manifest.json",
+    "sha256": "accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400"
+  },
+  "originals": [
+    {
+      "bytes": 27434,
+      "event_records": 105,
+      "gate": false,
+      "gate_reason": "reference-only original capture: transcribed from real shipping-build WARP capture evidence (curated screenshots + raw SendInput trace); no port host emitter/replay spec exists yet for this full-playthrough scenario (dg_runtime currently reaches boot/title/gameplay/pause/settings only), so gate=false; counts as source=original corpus coverage and satisfies --require-original",
+      "id": "p02.full_flow",
+      "input_keys": [
+        "ENTER",
+        "ENTER",
+        "W",
+        "W",
+        "W",
+        "W",
+        "ENTER",
+        "ENTER",
+        "ENTER",
+        "ENTER",
+        "ENTER",
+        "ENTER",
+        "ENTER",
+        "ENTER",
+        "ENTER",
+        "SPACE",
+        "ESC",
+        "ESC",
+        "ESC",
+        "W",
+        "ESC",
+        "W",
+        "W",
+        "E"
+      ],
+      "records": 178,
+      "scenario": "p02_full_flow",
+      "screens_manifest": [
+        "boot",
+        "title",
+        "menu",
+        "bar_round",
+        "search",
+        "result",
+        "load",
+        "settings",
+        "pause",
+        "cutscene"
+      ],
+      "screenshot_records": 32,
+      "sha256": "703e81912ecdd89f0ec3b40d59951b27e9955c4edac665a859d1e91dc40cf1a5",
+      "state_screens_observed": [
+        "boot",
+        "title",
+        "settings",
+        "menu",
+        "cutscene",
+        "bar_round",
+        "result",
+        "pause",
+        "settings",
+        "pause",
+        "title",
+        "load",
+        "bar_round",
+        "menu",
+        "search"
+      ]
+    },
+    {
+      "bytes": 6920,
+      "event_records": 9,
+      "gate": false,
+      "gate_reason": "reference-only original capture: transcribed from real shipping-build WARP capture evidence (curated screenshots + raw SendInput trace); no port host emitter/replay spec exists yet for this full-playthrough scenario (dg_runtime currently reaches boot/title/gameplay/pause/settings only), so gate=false; counts as source=original corpus coverage and satisfies --require-original",
+      "id": "p49.boot_title",
+      "input_keys": [
+        "ENTER",
+        "SPACE"
+      ],
+      "records": 32,
+      "scenario": "p49_boot_title",
+      "screens_manifest": [
+        "boot",
+        "title",
+        "menu",
+        "settings",
+        "cutscene"
+      ],
+      "screenshot_records": 13,
+      "sha256": "9a75b14cc32e83e77cf0c5861b39e04c55b860b284355e3ac9beb09263075a23",
+      "state_screens_observed": [
+        "boot",
+        "title",
+        "settings",
+        "title",
+        "menu",
+        "cutscene"
+      ]
+    },
+    {
+      "bytes": 17896,
+      "event_records": 65,
+      "gate": false,
+      "gate_reason": "reference-only original capture: transcribed from real shipping-build WARP capture evidence (curated screenshots + raw SendInput trace); no port host emitter/replay spec exists yet for this full-playthrough scenario (dg_runtime currently reaches boot/title/gameplay/pause/settings only), so gate=false; counts as source=original corpus coverage and satisfies --require-original",
+      "id": "p49.late_flow",
+      "input_keys": [
+        "ENTER",
+        "E",
+        "W",
+        "W",
+        "W",
+        "E",
+        "ESC",
+        "ESC"
+      ],
+      "records": 106,
+      "scenario": "p49_late_flow",
+      "screens_manifest": [
+        "title",
+        "menu",
+        "bar_round",
+        "search",
+        "result",
+        "settings",
+        "pause",
+        "cutscene"
+      ],
+      "screenshot_records": 21,
+      "sha256": "48f97e1d5fc74409dcec77f585befcf23394ae3d072e70a4501e83822e18b745",
+      "state_screens_observed": [
+        "title",
+        "bar_round",
+        "search",
+        "bar_round",
+        "cutscene",
+        "bar_round",
+        "result",
+        "pause",
+        "settings",
+        "menu"
+      ]
+    }
+  ],
+  "port_replays": [
+    {
+      "command": "python tools/parity/run_parity.py replay --replay analysis/parity/p89_port_replays/p89.port.p49_boot_title.replay.json --out analysis/parity/p89_port_traces/p89.port.p49_boot_title.jsonl --host-binary <dg_runtime.exe> --force",
+      "deterministic_replay": true,
+      "header": {
+        "capture_tool": "dg_runtime",
+        "provenance": "dg_runtime host trace (dg_runtime_trace_v1)",
+        "screens": [
+          "boot",
+          "title",
+          "gameplay"
+        ],
+        "source": "port"
+      },
+      "id": "p89.port.p49_boot_title",
+      "input_keys": [
+        "ENTER",
+        "SPACE"
+      ],
+      "original_source_id": "p49.boot_title",
+      "record_type_counts": {
+        "event": 49,
+        "header": 1,
+        "input": 2,
+        "score": 1,
+        "state": 6,
+        "summary": 1
+      },
+      "records": 60,
+      "scenario": "p89_port_p49_boot_title",
+      "screenshot_records": 0,
+      "second_run_sha256": "ba36a83fbfe8050ade8864b30d51ecac4d06a736e1bdd7c9d8a31752bf025e54",
+      "spec_path": "analysis/parity/p89_port_replays/p89.port.p49_boot_title.replay.json",
+      "spec_sha256": "aee61b98da3295e0e4e09d04a8b4f5fcfd2c59841b710fbf5f3e8c1ae3d680da",
+      "state_screens_observed": [
+        "boot",
+        "boot",
+        "boot",
+        "boot",
+        "title",
+        "gameplay"
+      ],
+      "summary": {
+        "assets_status": "none",
+        "audio_missing_assets": 2,
+        "boot_title_reached": 1,
+        "boot_trace_entries": 28,
+        "entered_gameplay": 1,
+        "final_screen": "gameplay",
+        "render_backend": "null",
+        "result": "ok",
+        "tick": 102399
+      },
+      "tick_rate": 1000,
+      "ticks_requested": 102399,
+      "trace_bytes": 8388,
+      "trace_path": "analysis/parity/p89_port_traces/p89.port.p49_boot_title.jsonl",
+      "trace_sha256": "ba36a83fbfe8050ade8864b30d51ecac4d06a736e1bdd7c9d8a31752bf025e54"
+    },
+    {
+      "command": "python tools/parity/run_parity.py replay --replay analysis/parity/p89_port_replays/p89.port.p02_full_flow.replay.json --out analysis/parity/p89_port_traces/p89.port.p02_full_flow.jsonl --host-binary <dg_runtime.exe> --force",
+      "deterministic_replay": true,
+      "header": {
+        "capture_tool": "dg_runtime",
+        "provenance": "dg_runtime host trace (dg_runtime_trace_v1)",
+        "screens": [
+          "boot",
+          "title",
+          "gameplay"
+        ],
+        "source": "port"
+      },
+      "id": "p89.port.p02_full_flow",
+      "input_keys": [
+        "ENTER",
+        "ENTER"
+      ],
+      "original_source_id": "p02.full_flow",
+      "record_type_counts": {
+        "event": 49,
+        "header": 1,
+        "input": 2,
+        "score": 1,
+        "state": 6,
+        "summary": 1
+      },
+      "records": 60,
+      "scenario": "p89_port_p02_full_flow",
+      "screenshot_records": 0,
+      "second_run_sha256": "98948815db35c5d7f240412667225a3fc6bdead50dcc44bd0fca288695054659",
+      "spec_path": "analysis/parity/p89_port_replays/p89.port.p02_full_flow.replay.json",
+      "spec_sha256": "3f8716c5d586f9acd8472f619bc2b8a19228369656be4b54a962da3c871ac168",
+      "state_screens_observed": [
+        "boot",
+        "boot",
+        "boot",
+        "boot",
+        "title",
+        "gameplay"
+      ],
+      "summary": {
+        "assets_status": "none",
+        "audio_missing_assets": 2,
+        "boot_title_reached": 1,
+        "boot_trace_entries": 28,
+        "entered_gameplay": 1,
+        "final_screen": "gameplay",
+        "render_backend": "null",
+        "result": "ok",
+        "tick": 300000
+      },
+      "tick_rate": 1000,
+      "ticks_requested": 300000,
+      "trace_bytes": 8469,
+      "trace_path": "analysis/parity/p89_port_traces/p89.port.p02_full_flow.jsonl",
+      "trace_sha256": "98948815db35c5d7f240412667225a3fc6bdead50dcc44bd0fca288695054659"
+    }
+  ],
+  "schema": "dgps4.p89_port_vs_original/1",
+  "semantic_comparison": {
+    "input_key_sequence_equal_pairs": 1,
+    "pairs": [
+      {
+        "golden_id": "p02.full_flow",
+        "input_key_sequence_equal": false,
+        "missing_original_screens": [
+          "bar_round",
+          "cutscene",
+          "load",
+          "menu",
+          "pause",
+          "result",
+          "search",
+          "settings"
+        ],
+        "original_input_keys": [
+          "ENTER",
+          "ENTER",
+          "W",
+          "W",
+          "W",
+          "W",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "SPACE",
+          "ESC",
+          "ESC",
+          "ESC",
+          "W",
+          "ESC",
+          "W",
+          "W",
+          "E"
+        ],
+        "original_manifest_screens": [
+          "boot",
+          "title",
+          "menu",
+          "bar_round",
+          "search",
+          "result",
+          "load",
+          "settings",
+          "pause",
+          "cutscene"
+        ],
+        "original_screenshot_records": 32,
+        "original_state_screens": [
+          "boot",
+          "title",
+          "settings",
+          "menu",
+          "cutscene",
+          "bar_round",
+          "result",
+          "pause",
+          "settings",
+          "pause",
+          "title",
+          "load",
+          "bar_round",
+          "menu",
+          "search"
+        ],
+        "port_input_keys": [
+          "ENTER",
+          "SPACE"
+        ],
+        "port_observed_screens": [
+          "boot",
+          "gameplay",
+          "title"
+        ],
+        "port_replay": "p89.port.p49_boot_title",
+        "port_screenshot_records": 0,
+        "port_state_screens": [
+          "boot",
+          "boot",
+          "boot",
+          "boot",
+          "title",
+          "gameplay"
+        ],
+        "screens_covered": false,
+        "screenshot_count_equal": false,
+        "semantic_match": false,
+        "state_screen_sequence_equal": false
+      },
+      {
+        "golden_id": "p49.boot_title",
+        "input_key_sequence_equal": true,
+        "missing_original_screens": [
+          "cutscene",
+          "menu",
+          "settings"
+        ],
+        "original_input_keys": [
+          "ENTER",
+          "SPACE"
+        ],
+        "original_manifest_screens": [
+          "boot",
+          "title",
+          "menu",
+          "settings",
+          "cutscene"
+        ],
+        "original_screenshot_records": 13,
+        "original_state_screens": [
+          "boot",
+          "title",
+          "settings",
+          "title",
+          "menu",
+          "cutscene"
+        ],
+        "port_input_keys": [
+          "ENTER",
+          "SPACE"
+        ],
+        "port_observed_screens": [
+          "boot",
+          "gameplay",
+          "title"
+        ],
+        "port_replay": "p89.port.p49_boot_title",
+        "port_screenshot_records": 0,
+        "port_state_screens": [
+          "boot",
+          "boot",
+          "boot",
+          "boot",
+          "title",
+          "gameplay"
+        ],
+        "screens_covered": false,
+        "screenshot_count_equal": false,
+        "semantic_match": false,
+        "state_screen_sequence_equal": false
+      },
+      {
+        "golden_id": "p49.late_flow",
+        "input_key_sequence_equal": false,
+        "missing_original_screens": [
+          "bar_round",
+          "cutscene",
+          "menu",
+          "pause",
+          "result",
+          "search",
+          "settings"
+        ],
+        "original_input_keys": [
+          "ENTER",
+          "E",
+          "W",
+          "W",
+          "W",
+          "E",
+          "ESC",
+          "ESC"
+        ],
+        "original_manifest_screens": [
+          "title",
+          "menu",
+          "bar_round",
+          "search",
+          "result",
+          "settings",
+          "pause",
+          "cutscene"
+        ],
+        "original_screenshot_records": 21,
+        "original_state_screens": [
+          "title",
+          "bar_round",
+          "search",
+          "bar_round",
+          "cutscene",
+          "bar_round",
+          "result",
+          "pause",
+          "settings",
+          "menu"
+        ],
+        "port_input_keys": [
+          "ENTER",
+          "SPACE"
+        ],
+        "port_observed_screens": [
+          "boot",
+          "gameplay",
+          "title"
+        ],
+        "port_replay": "p89.port.p49_boot_title",
+        "port_screenshot_records": 0,
+        "port_state_screens": [
+          "boot",
+          "boot",
+          "boot",
+          "boot",
+          "title",
+          "gameplay"
+        ],
+        "screens_covered": false,
+        "screenshot_count_equal": false,
+        "semantic_match": false,
+        "state_screen_sequence_equal": false
+      },
+      {
+        "golden_id": "p02.full_flow",
+        "input_key_sequence_equal": false,
+        "missing_original_screens": [
+          "bar_round",
+          "cutscene",
+          "load",
+          "menu",
+          "pause",
+          "result",
+          "search",
+          "settings"
+        ],
+        "original_input_keys": [
+          "ENTER",
+          "ENTER",
+          "W",
+          "W",
+          "W",
+          "W",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "ENTER",
+          "SPACE",
+          "ESC",
+          "ESC",
+          "ESC",
+          "W",
+          "ESC",
+          "W",
+          "W",
+          "E"
+        ],
+        "original_manifest_screens": [
+          "boot",
+          "title",
+          "menu",
+          "bar_round",
+          "search",
+          "result",
+          "load",
+          "settings",
+          "pause",
+          "cutscene"
+        ],
+        "original_screenshot_records": 32,
+        "original_state_screens": [
+          "boot",
+          "title",
+          "settings",
+          "menu",
+          "cutscene",
+          "bar_round",
+          "result",
+          "pause",
+          "settings",
+          "pause",
+          "title",
+          "load",
+          "bar_round",
+          "menu",
+          "search"
+        ],
+        "port_input_keys": [
+          "ENTER",
+          "ENTER"
+        ],
+        "port_observed_screens": [
+          "boot",
+          "gameplay",
+          "title"
+        ],
+        "port_replay": "p89.port.p02_full_flow",
+        "port_screenshot_records": 0,
+        "port_state_screens": [
+          "boot",
+          "boot",
+          "boot",
+          "boot",
+          "title",
+          "gameplay"
+        ],
+        "screens_covered": false,
+        "screenshot_count_equal": false,
+        "semantic_match": false,
+        "state_screen_sequence_equal": false
+      },
+      {
+        "golden_id": "p49.boot_title",
+        "input_key_sequence_equal": false,
+        "missing_original_screens": [
+          "cutscene",
+          "menu",
+          "settings"
+        ],
+        "original_input_keys": [
+          "ENTER",
+          "SPACE"
+        ],
+        "original_manifest_screens": [
+          "boot",
+          "title",
+          "menu",
+          "settings",
+          "cutscene"
+        ],
+        "original_screenshot_records": 13,
+        "original_state_screens": [
+          "boot",
+          "title",
+          "settings",
+          "title",
+          "menu",
+          "cutscene"
+        ],
+        "port_input_keys": [
+          "ENTER",
+          "ENTER"
+        ],
+        "port_observed_screens": [
+          "boot",
+          "gameplay",
+          "title"
+        ],
+        "port_replay": "p89.port.p02_full_flow",
+        "port_screenshot_records": 0,
+        "port_state_screens": [
+          "boot",
+          "boot",
+          "boot",
+          "boot",
+          "title",
+          "gameplay"
+        ],
+        "screens_covered": false,
+        "screenshot_count_equal": false,
+        "semantic_match": false,
+        "state_screen_sequence_equal": false
+      },
+      {
+        "golden_id": "p49.late_flow",
+        "input_key_sequence_equal": false,
+        "missing_original_screens": [
+          "bar_round",
+          "cutscene",
+          "menu",
+          "pause",
+          "result",
+          "search",
+          "settings"
+        ],
+        "original_input_keys": [
+          "ENTER",
+          "E",
+          "W",
+          "W",
+          "W",
+          "E",
+          "ESC",
+          "ESC"
+        ],
+        "original_manifest_screens": [
+          "title",
+          "menu",
+          "bar_round",
+          "search",
+          "result",
+          "settings",
+          "pause",
+          "cutscene"
+        ],
+        "original_screenshot_records": 21,
+        "original_state_screens": [
+          "title",
+          "bar_round",
+          "search",
+          "bar_round",
+          "cutscene",
+          "bar_round",
+          "result",
+          "pause",
+          "settings",
+          "menu"
+        ],
+        "port_input_keys": [
+          "ENTER",
+          "ENTER"
+        ],
+        "port_observed_screens": [
+          "boot",
+          "gameplay",
+          "title"
+        ],
+        "port_replay": "p89.port.p02_full_flow",
+        "port_screenshot_records": 0,
+        "port_state_screens": [
+          "boot",
+          "boot",
+          "boot",
+          "boot",
+          "title",
+          "gameplay"
+        ],
+        "screens_covered": false,
+        "screenshot_count_equal": false,
+        "semantic_match": false,
+        "state_screen_sequence_equal": false
+      }
+    ],
+    "semantic_matches": 0,
+    "state_screen_sequence_equal_pairs": 0,
+    "total_pairs": 6
+  },
+  "summary": "Port dg_runtime replays vs real original goldens: 2 port replays (60 records, 60 records), 3 source=original goldens; exact-profile diffs 0/6 pass, runtime-profile diffs 0/6 pass, semantic matches 0/6, port screenshots 0 vs original 66. Original screens absent from port replays: ['bar_round', 'cutscene', 'load', 'menu', 'pause', 'result', 'search', 'settings'].",
+  "verdict": "ORIGINAL_PARITY_GAP"
+}

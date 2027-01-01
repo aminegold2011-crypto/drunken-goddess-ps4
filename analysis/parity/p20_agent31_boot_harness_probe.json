@@ -1,0 +1,351 @@
+{
+  "checks": [
+    {
+      "id": "runs_completed",
+      "ok": true
+    },
+    {
+      "id": "determinism",
+      "ok": true
+    },
+    {
+      "detail": "acceptance profile failed for run(s): 1, 2",
+      "id": "acceptance_all_runs",
+      "ok": false
+    }
+  ],
+  "determinism": {
+    "all_found": true,
+    "bytes": [
+      17553,
+      17553
+    ],
+    "identical": true,
+    "runs": 2,
+    "sha256": [
+      "ddd5c5739afbade4932033dc100ec72e8dd20df7ea3cbbaf4d06b7ff3b791143",
+      "ddd5c5739afbade4932033dc100ec72e8dd20df7ea3cbbaf4d06b7ff3b791143"
+    ]
+  },
+  "golden_check": null,
+  "pass": false,
+  "runs": [
+    {
+      "exit_code": 0,
+      "found": true,
+      "output_bytes": 1195,
+      "output_sha256": "e154d8b78ebf65e91b858b9bf27dc8233dee721302d7820eb9e71eafbdd5d0fe",
+      "report": {
+        "bytes": 17553,
+        "canonical": true,
+        "checks": [
+          {
+            "id": "schema",
+            "ok": true
+          },
+          {
+            "id": "canonical_bytes",
+            "ok": true
+          },
+          {
+            "detail": "source='port'",
+            "id": "source_port",
+            "ok": true
+          },
+          {
+            "detail": "result='quit'",
+            "id": "summary_ok",
+            "ok": false
+          },
+          {
+            "detail": "missing header screens: menu, bar_round, search, result, save, load",
+            "id": "header_screens_all",
+            "ok": false
+          },
+          {
+            "detail": "no state-entry record for: menu, bar_round, search, result, save, load",
+            "id": "state_screens_all",
+            "ok": false
+          },
+          {
+            "id": "first_state_boot",
+            "ok": true
+          },
+          {
+            "detail": "missing cue record types: audio",
+            "id": "cues_all",
+            "ok": false
+          },
+          {
+            "detail": "saves=1 loads=1 but no load matches an earlier save on slot+sha256+size",
+            "id": "save_load_roundtrip",
+            "ok": false
+          }
+        ],
+        "cues_missing": [
+          "audio"
+        ],
+        "cues_present": {
+          "audio": 0,
+          "event": 45,
+          "input": 43,
+          "save": 2,
+          "ui": 12,
+          "video": 2
+        },
+        "cues_required": [
+          "input",
+          "event",
+          "audio",
+          "video",
+          "ui",
+          "save"
+        ],
+        "errors": [],
+        "first_state": {
+          "phase": "enter",
+          "raw": "boot_checks",
+          "screen": "boot"
+        },
+        "label": "run1/trace.jsonl",
+        "load_records_ok": 1,
+        "pass": false,
+        "record_count": 117,
+        "record_counts": {
+          "event": 45,
+          "header": 1,
+          "input": 43,
+          "save": 2,
+          "state": 11,
+          "summary": 1,
+          "ui": 12,
+          "video": 2
+        },
+        "save_load_pairs": [],
+        "save_records_ok": 1,
+        "schema": "dg-p20-acceptance-check-v1",
+        "screens_entered": [
+          "boot",
+          "title",
+          "pause",
+          "settings"
+        ],
+        "screens_missing": [
+          "menu",
+          "bar_round",
+          "search",
+          "result",
+          "save",
+          "load"
+        ],
+        "screens_missing_header": [
+          "menu",
+          "bar_round",
+          "search",
+          "result",
+          "save",
+          "load"
+        ],
+        "screens_missing_state": [
+          "menu",
+          "bar_round",
+          "search",
+          "result",
+          "save",
+          "load"
+        ],
+        "screens_required": [
+          "boot",
+          "title",
+          "menu",
+          "bar_round",
+          "search",
+          "result",
+          "pause",
+          "settings",
+          "save",
+          "load"
+        ],
+        "sha256": "ddd5c5739afbade4932033dc100ec72e8dd20df7ea3cbbaf4d06b7ff3b791143",
+        "ticks": {
+          "first": 0,
+          "last": 2555
+        },
+        "tool_version": "p20-agent31-acceptance-v1",
+        "unmatched_loads": [
+          {
+            "sha256": "306e05d33ec4c611347b70b79dd856ce4161ab3a26c9d6a153fe8c5202649254",
+            "size": 172,
+            "slot": "system"
+          }
+        ]
+      },
+      "run": 1,
+      "runner_error": "",
+      "timed_out": false,
+      "trace_bytes": 17553,
+      "trace_rel": "trace.jsonl",
+      "trace_sha256": "ddd5c5739afbade4932033dc100ec72e8dd20df7ea3cbbaf4d06b7ff3b791143"
+    },
+    {
+      "exit_code": 0,
+      "found": true,
+      "output_bytes": 1195,
+      "output_sha256": "e154d8b78ebf65e91b858b9bf27dc8233dee721302d7820eb9e71eafbdd5d0fe",
+      "report": {
+        "bytes": 17553,
+        "canonical": true,
+        "checks": [
+          {
+            "id": "schema",
+            "ok": true
+          },
+          {
+            "id": "canonical_bytes",
+            "ok": true
+          },
+          {
+            "detail": "source='port'",
+            "id": "source_port",
+            "ok": true
+          },
+          {
+            "detail": "result='quit'",
+            "id": "summary_ok",
+            "ok": false
+          },
+          {
+            "detail": "missing header screens: menu, bar_round, search, result, save, load",
+            "id": "header_screens_all",
+            "ok": false
+          },
+          {
+            "detail": "no state-entry record for: menu, bar_round, search, result, save, load",
+            "id": "state_screens_all",
+            "ok": false
+          },
+          {
+            "id": "first_state_boot",
+            "ok": true
+          },
+          {
+            "detail": "missing cue record types: audio",
+            "id": "cues_all",
+            "ok": false
+          },
+          {
+            "detail": "saves=1 loads=1 but no load matches an earlier save on slot+sha256+size",
+            "id": "save_load_roundtrip",
+            "ok": false
+          }
+        ],
+        "cues_missing": [
+          "audio"
+        ],
+        "cues_present": {
+          "audio": 0,
+          "event": 45,
+          "input": 43,
+          "save": 2,
+          "ui": 12,
+          "video": 2
+        },
+        "cues_required": [
+          "input",
+          "event",
+          "audio",
+          "video",
+          "ui",
+          "save"
+        ],
+        "errors": [],
+        "first_state": {
+          "phase": "enter",
+          "raw": "boot_checks",
+          "screen": "boot"
+        },
+        "label": "run2/trace.jsonl",
+        "load_records_ok": 1,
+        "pass": false,
+        "record_count": 117,
+        "record_counts": {
+          "event": 45,
+          "header": 1,
+          "input": 43,
+          "save": 2,
+          "state": 11,
+          "summary": 1,
+          "ui": 12,
+          "video": 2
+        },
+        "save_load_pairs": [],
+        "save_records_ok": 1,
+        "schema": "dg-p20-acceptance-check-v1",
+        "screens_entered": [
+          "boot",
+          "title",
+          "pause",
+          "settings"
+        ],
+        "screens_missing": [
+          "menu",
+          "bar_round",
+          "search",
+          "result",
+          "save",
+          "load"
+        ],
+        "screens_missing_header": [
+          "menu",
+          "bar_round",
+          "search",
+          "result",
+          "save",
+          "load"
+        ],
+        "screens_missing_state": [
+          "menu",
+          "bar_round",
+          "search",
+          "result",
+          "save",
+          "load"
+        ],
+        "screens_required": [
+          "boot",
+          "title",
+          "menu",
+          "bar_round",
+          "search",
+          "result",
+          "pause",
+          "settings",
+          "save",
+          "load"
+        ],
+        "sha256": "ddd5c5739afbade4932033dc100ec72e8dd20df7ea3cbbaf4d06b7ff3b791143",
+        "ticks": {
+          "first": 0,
+          "last": 2555
+        },
+        "tool_version": "p20-agent31-acceptance-v1",
+        "unmatched_loads": [
+          {
+            "sha256": "306e05d33ec4c611347b70b79dd856ce4161ab3a26c9d6a153fe8c5202649254",
+            "size": 172,
+            "slot": "system"
+          }
+        ]
+      },
+      "run": 2,
+      "runner_error": "",
+      "timed_out": false,
+      "trace_bytes": 17553,
+      "trace_rel": "trace.jsonl",
+      "trace_sha256": "ddd5c5739afbade4932033dc100ec72e8dd20df7ea3cbbaf4d06b7ff3b791143"
+    }
+  ],
+  "runs_requested": 2,
+  "schema": "dg-p20-acceptance-run-v1",
+  "tool_version": "p20-agent31-acceptance-v1"
+}

@@ -10,7 +10,6 @@
 #include <utility>
 #include <vector>
 
-#include "core/placeholder_states.h"
 #include "core/state_machine.h"
 #include "dg/replay/harness.hpp"
 #include "dg/replay/regression.hpp"
@@ -18,6 +17,7 @@
 #include "dg/replay/sha256.hpp"
 #include "dg/replay/shell_adapter.hpp"
 #include "dg/replay/trace.hpp"
+#include "gameplay/boot_sequence.h"
 #include "text/json_lite.h"
 
 namespace {
@@ -55,7 +55,7 @@ const char* const kZeroHash = "0000000000000000000000000000000000000000000000000
 std::string golden_dir() { return DG_REPLAY_GOLDEN_DIR; }
 std::string golden_manifest_path() { return golden_dir() + "/manifest.json"; }
 std::string golden_replay_json_path() {
-    return golden_dir() + "/placeholder_demo.replay.json";
+    return golden_dir() + "/boot_flow.replay.json";
 }
 std::string work_dir() { return DG_REGRESSION_WORK_DIR; }
 
@@ -109,7 +109,7 @@ std::string copy_golden_corpus(const std::string& dst) {
         return {};
     }
     std::filesystem::copy_file(golden_replay_json_path(),
-                               replace_extension_path(dst, "placeholder_demo.replay.json"),
+                               replace_extension_path(dst, "boot_flow.replay.json"),
                                std::filesystem::copy_options::overwrite_existing, ec);
     return ec ? std::string() : manifest;
 }
@@ -135,18 +135,18 @@ void test_committed_corpus() {
     }
 
     const GoldenEntry& replay_entry = loaded.manifest.entries[0];
-    CHECK(replay_entry.id == "placeholder_demo");
+    CHECK(replay_entry.id == "boot_flow");
     CHECK(replay_entry.kind == GoldenKind::Replay);
-    CHECK(replay_entry.scenario == "placeholder_demo");
-    CHECK(replay_entry.input == "placeholder_demo.replay.json");
-    CHECK(replay_entry.regenerate == "placeholder_demo");
+    CHECK(replay_entry.scenario == "boot_flow");
+    CHECK(replay_entry.input == "boot_flow.replay.json");
+    CHECK(replay_entry.regenerate == "boot_flow");
     CHECK(replay_entry.expected_hash.size() == 64);
-    CHECK(replay_entry.replay_metrics.frames == 33);
-    CHECK(replay_entry.replay_metrics.events == 54);
-    CHECK(replay_entry.replay_metrics.ticks == 45);
-    CHECK(replay_entry.replay_metrics.events_dispatched == 5);
+    CHECK(replay_entry.replay_metrics.frames == 69);
+    CHECK(replay_entry.replay_metrics.events == 109);
+    CHECK(replay_entry.replay_metrics.ticks == 94);
+    CHECK(replay_entry.replay_metrics.events_dispatched == 19);
     CHECK(replay_entry.replay_metrics.transitions == 7);
-    CHECK(replay_entry.replay_metrics.renders == 27);
+    CHECK(replay_entry.replay_metrics.renders == 62);
     CHECK(replay_entry.replay_metrics.quit == 1);
     CHECK(replay_entry.replay_metrics.stack_empty == 1);
 
@@ -171,9 +171,9 @@ void test_committed_corpus() {
     CHECK(read_text_file(golden_replay_json_path(), replay_text));
     ReplayLoadResult decoded = decode_replay_json(replay_text);
     CHECK_MSG(decoded.ok, decoded.error.c_str());
-    CHECK(decoded.data.header.scenario == "placeholder_demo");
-    CHECK(decoded.data.frames.size() == 33);
-    CHECK(decoded.data.event_count() == 54);
+    CHECK(decoded.data.header.scenario == "boot_flow");
+    CHECK(decoded.data.frames.size() == 69);
+    CHECK(decoded.data.event_count() == 109);
     CHECK(decoded.data.header.expected_trace_hash == replay_entry.expected_hash);
     CHECK(encode_replay_json(decoded.data) == replay_text);
 
@@ -187,7 +187,7 @@ void test_committed_corpus() {
     CHECK(summary.results.size() == 2);
     if (summary.results.size() == 2) {
         const GoldenEntryResult& rr = summary.results[0];
-        CHECK(rr.id == "placeholder_demo");
+        CHECK(rr.id == "boot_flow");
         CHECK(rr.kind == GoldenKind::Replay);
         CHECK(rr.passed);
         CHECK(rr.hash_ok);
@@ -198,7 +198,7 @@ void test_committed_corpus() {
         CHECK(rr.expected_hash == replay_entry.expected_hash);
         CHECK(rr.actual_hash == replay_entry.expected_hash);
         CHECK(rr.replay_metrics == replay_entry.replay_metrics);
-        CHECK(rr.binary_bytes == 2114);
+        CHECK(rr.binary_bytes == 4067);
         CHECK(rr.json_bytes == replay_text.size());
 
         const GoldenEntryResult& ar = summary.results[1];
@@ -235,7 +235,7 @@ void test_committed_corpus() {
         CHECK(!full.results[0].trace_text.empty());
         CHECK(sha256_hex(full.results[0].trace_text) == full.results[0].actual_hash);
         CHECK(full.results[0].trace_text.rfind("HDR trace=1", 0) == 0);
-        CHECK(full.results[0].trace_text.find("END frames=33") != std::string::npos);
+        CHECK(full.results[0].trace_text.find("END frames=69") != std::string::npos);
         CHECK(!full.results[1].report_text.empty());
         CHECK(sha256_hex(full.results[1].report_text) == full.results[1].actual_hash);
         CHECK(full.results[1].report_text.find("PresentationScheduler report") == 0);
@@ -255,13 +255,13 @@ void test_committed_corpus() {
 
     // Selection filters.
     GoldenVerifyOptions only_replay;
-    only_replay.only_id = "placeholder_demo";
+    only_replay.only_id = "boot_flow";
     GoldenVerifySummary one = verify_golden_manifest(loaded.manifest, only_replay);
     CHECK(one.ok);
     CHECK(one.total_entries == 2);
     CHECK(one.checked == 1);
     CHECK(one.passed == 1);
-    CHECK(one.results.size() == 1 && one.results[0].id == "placeholder_demo");
+    CHECK(one.results.size() == 1 && one.results[0].id == "boot_flow");
 
     GoldenVerifyOptions only_avsync;
     only_avsync.only_id = "avsync_manual_scheduler";
@@ -292,7 +292,7 @@ void test_committed_corpus() {
     CHECK(miss.results.empty());
 
     GoldenVerifyOptions conflict;
-    conflict.only_id = "placeholder_demo";
+    conflict.only_id = "boot_flow";
     conflict.kind_filter_set = true;
     conflict.kind_filter = GoldenKind::Avsync;
     GoldenVerifySummary cf = verify_golden_manifest(loaded.manifest, conflict);
@@ -306,7 +306,7 @@ void test_committed_corpus() {
     std::string before_manifest;
     std::string before_replay;
     CHECK(read_text_file(copy_manifest, before_manifest));
-    CHECK(read_text_file(replace_extension_path(work, "placeholder_demo.replay.json"),
+    CHECK(read_text_file(replace_extension_path(work, "boot_flow.replay.json"),
                          before_replay));
     GoldenUpdateSummary update = update_golden_corpus(copy_manifest);
     CHECK_MSG(update.ok, update.error.c_str());
@@ -315,7 +315,7 @@ void test_committed_corpus() {
     std::string after_manifest;
     std::string after_replay;
     CHECK(read_text_file(copy_manifest, after_manifest));
-    CHECK(read_text_file(replace_extension_path(work, "placeholder_demo.replay.json"),
+    CHECK(read_text_file(replace_extension_path(work, "boot_flow.replay.json"),
                          after_replay));
     CHECK(after_manifest == before_manifest);
     CHECK(after_manifest == manifest_text);
@@ -383,7 +383,7 @@ void test_manifest_validation() {
     {
         std::string text = base;
         CHECK(replace_once(text, "\"id\": \"avsync_manual_scheduler\"",
-                           "\"id\": \"placeholder_demo\""));
+                           "\"id\": \"boot_flow\""));
         const std::string err = expect_parse_failure(text, "dup-id");
         CHECK(err.find("duplicate entry id") != std::string::npos);
     }
@@ -391,7 +391,7 @@ void test_manifest_validation() {
     // Invalid id characters.
     {
         std::string text = base;
-        CHECK(replace_once(text, "\"id\": \"placeholder_demo\"",
+        CHECK(replace_once(text, "\"id\": \"boot_flow\"",
                            "\"id\": \"bad id\""));
         const std::string err = expect_parse_failure(text, "bad-id");
         CHECK(err.find("invalid id") != std::string::npos);
@@ -437,34 +437,34 @@ void test_manifest_validation() {
     // Replay entry rules.
     {
         std::string text = base;
-        CHECK(replace_once(text, "\"input\": \"placeholder_demo.replay.json\",\n      ", ""));
+        CHECK(replace_once(text, "\"input\": \"boot_flow.replay.json\",\n      ", ""));
         const std::string err = expect_parse_failure(text, "replay-no-input");
         CHECK(err.find("replay entry requires 'input'") != std::string::npos);
     }
     {
         std::string text = base;
-        CHECK(replace_once(text, "\"input\": \"placeholder_demo.replay.json\"",
+        CHECK(replace_once(text, "\"input\": \"boot_flow.replay.json\"",
                            "\"input\": \"../escape.json\""));
         const std::string err = expect_parse_failure(text, "replay-dotdot");
         CHECK(err.find("replay entry requires 'input'") != std::string::npos);
     }
     {
         std::string text = base;
-        CHECK(replace_once(text, "\"input\": \"placeholder_demo.replay.json\"",
-                           "\"input\": \"placeholder_demo.dgrp\""));
+        CHECK(replace_once(text, "\"input\": \"boot_flow.replay.json\"",
+                           "\"input\": \"boot_flow.dgrp\""));
         const std::string err = expect_parse_failure(text, "replay-non-json");
         CHECK(err.find("replay entry requires 'input'") != std::string::npos);
     }
     {
         std::string text = base;
-        CHECK(replace_once(text, "\"regenerate\": \"placeholder_demo\"",
+        CHECK(replace_once(text, "\"regenerate\": \"boot_flow\"",
                            "\"regenerate\": \"other\""));
         const std::string err = expect_parse_failure(text, "bad-regenerate");
         CHECK(err.find("unsupported regenerate mode") != std::string::npos);
     }
     {
         std::string text = base;
-        CHECK(replace_once(text, "\"regenerate\": \"placeholder_demo\"",
+        CHECK(replace_once(text, "\"regenerate\": \"boot_flow\"",
                            "\"regenerate\": 7"));
         const std::string err = expect_parse_failure(text, "regenerate-type");
         CHECK(err.find("must be a string") != std::string::npos);
@@ -481,7 +481,7 @@ void test_manifest_validation() {
     {
         std::string text = base;
         CHECK(replace_once(text, "\"kind\": \"avsync\",",
-                           "\"kind\": \"avsync\",\n      \"regenerate\": \"placeholder_demo\","));
+                           "\"kind\": \"avsync\",\n      \"regenerate\": \"boot_flow\","));
         const std::string err = expect_parse_failure(text, "avsync-regenerate");
         CHECK(err.find("avsync entry must not define") != std::string::npos);
     }
@@ -489,19 +489,19 @@ void test_manifest_validation() {
     // Metrics type/range and key-set strictness.
     {
         std::string text = base;
-        CHECK(replace_once(text, "\"frames\": 33,", "\"frames\": 33.5,"));
+        CHECK(replace_once(text, "\"frames\": 69,", "\"frames\": 33.5,"));
         const std::string err = expect_parse_failure(text, "metrics-fraction");
         CHECK(err.find("expected a non-negative integer") != std::string::npos);
     }
     {
         std::string text = base;
-        CHECK(replace_once(text, "\"frames\": 33,", "\"frames\": -1,"));
+        CHECK(replace_once(text, "\"frames\": 69,", "\"frames\": -1,"));
         const std::string err = expect_parse_failure(text, "metrics-negative");
         CHECK(err.find("expected a non-negative integer") != std::string::npos);
     }
     {
         std::string text = base;
-        CHECK(replace_once(text, "\"frames\": 33,", "\"frames\": 33,\n        \"bogus\": 0,"));
+        CHECK(replace_once(text, "\"frames\": 69,", "\"frames\": 69,\n        \"bogus\": 0,"));
         const std::string err = expect_parse_failure(text, "metrics-unknown-key");
         CHECK(err.find("unknown key 'bogus'") != std::string::npos);
     }
@@ -546,7 +546,7 @@ void test_tamper_detection() {
     if (manifest_path.empty()) {
         return;
     }
-    const std::string replay_path = replace_extension_path(work, "placeholder_demo.replay.json");
+    const std::string replay_path = replace_extension_path(work, "boot_flow.replay.json");
 
     std::string good_manifest;
     std::string good_replay;
@@ -591,7 +591,7 @@ void test_tamper_detection() {
     // Tampered metric -> metrics mismatch only.
     {
         std::string text = good_manifest;
-        CHECK(replace_once(text, "\"frames\": 33,", "\"frames\": 34,"));
+        CHECK(replace_once(text, "\"frames\": 69,", "\"frames\": 70,"));
         CHECK(write_text_file(manifest_path, text));
         GoldenVerifySummary summary = verify_golden_corpus(manifest_path);
         CHECK(!summary.ok);
@@ -604,7 +604,7 @@ void test_tamper_detection() {
             bool saw_metric = false;
             for (const std::string& failure : rr.failures) {
                 if (failure.find("metrics mismatch") != std::string::npos &&
-                    failure.find("frames expected=34 actual=33") != std::string::npos) {
+                    failure.find("frames expected=70 actual=69") != std::string::npos) {
                     saw_metric = true;
                 }
             }
@@ -730,7 +730,7 @@ void test_tamper_detection() {
     CHECK(!bad_update.ok);
     CHECK(bad_update.error.find("not found") != std::string::npos);
     GoldenVerifyOptions bad_kind;
-    bad_kind.only_id = "placeholder_demo";
+    bad_kind.only_id = "boot_flow";
     bad_kind.kind_filter_set = true;
     bad_kind.kind_filter = GoldenKind::Avsync;
     GoldenUpdateSummary bad_kind_update = update_golden_corpus(manifest_path, bad_kind);
@@ -740,7 +740,7 @@ void test_tamper_detection() {
     // Filtered update only touches the selected entry.
     {
         std::string text = good_manifest;
-        CHECK(replace_once(text, "\"frames\": 33,", "\"frames\": 34,"));
+        CHECK(replace_once(text, "\"frames\": 69,", "\"frames\": 70,"));
         CHECK(write_text_file(manifest_path, text));
         GoldenVerifyOptions only_avsync;
         only_avsync.only_id = "avsync_manual_scheduler";
@@ -750,7 +750,7 @@ void test_tamper_detection() {
         std::string patched;
         CHECK(read_text_file(manifest_path, patched));
         // Replay metrics tamper remains because only the avsync entry was updated.
-        CHECK(patched.find("\"frames\": 34,") != std::string::npos);
+        CHECK(patched.find("\"frames\": 70,") != std::string::npos);
         GoldenVerifySummary still_bad = verify_golden_corpus(manifest_path);
         CHECK(!still_bad.ok);
         CHECK(still_bad.failed == 1);
@@ -776,7 +776,7 @@ void test_shell_adapter_and_avsync() {
     GoldenVerifySummary all = adapter.verifyGolden();
     CHECK_MSG(all.ok, all.error.c_str());
     CHECK(all.checked == 2 && all.passed == 2);
-    GoldenVerifySummary one = adapter.verifyGolden("placeholder_demo");
+    GoldenVerifySummary one = adapter.verifyGolden("boot_flow");
     CHECK(one.ok && one.checked == 1 && one.passed == 1);
     GoldenVerifySummary missing = adapter.verifyGolden("missing_entry");
     CHECK(!missing.ok);
@@ -787,8 +787,8 @@ void test_shell_adapter_and_avsync() {
     CHECK(!unconfigured_result.ok);
     CHECK(unconfigured_result.error.find("no golden manifest path") != std::string::npos);
 
-    // Built-in demo recording matches the committed corpus byte-for-byte.
-    DemoRecordResult recorded = ShellReplayAdapter::recordBuiltinDemo();
+    // Built-in BootFlow recording matches the committed corpus byte-for-byte.
+    BootFlowRecordResult recorded = ShellReplayAdapter::recordBootFlowScenario();
     CHECK_MSG(recorded.ok, recorded.error.c_str());
     CHECK(recorded.live_trace_hash == replay_entry.expected_hash);
     CHECK(ShellReplayAdapter::hashOutput(recorded.trace_text) == recorded.live_trace_hash);
@@ -796,12 +796,13 @@ void test_shell_adapter_and_avsync() {
     CHECK(read_text_file(golden_replay_json_path(), committed_replay));
     CHECK(encode_replay_json(recorded.data) == committed_replay);
 
-    // Replay against a shell-prepared state machine (queued placeholder boot,
+    // Replay against a shell-prepared state machine (queued recovered BootFlow,
     // same as the recording domain) with a pre-existing observer restored.
     {
-        auto ctx = std::make_shared<core::placeholder::PlaceholderContext>();
         core::StateMachine machine;
-        core::placeholder::install_placeholder_boot(machine, ctx);
+        auto flow = std::make_unique<gameplay::boot::BootFlow>();
+        flow->install(machine);
+        (void)flow;
         TraceRecorder user_observer;
         machine.set_observer(&user_observer);
         ShellReplayOutcome outcome =
@@ -819,9 +820,10 @@ void test_shell_adapter_and_avsync() {
     {
         ReplayData bad = recorded.data;
         bad.header.expected_trace_hash = kZeroHash;
-        auto ctx = std::make_shared<core::placeholder::PlaceholderContext>();
         core::StateMachine machine;
-        core::placeholder::install_placeholder_boot(machine, ctx);
+        auto flow = std::make_unique<gameplay::boot::BootFlow>();
+        flow->install(machine);
+        (void)flow;
         machine.set_observer(nullptr);
         ShellReplayOutcome outcome = ShellReplayAdapter::replayOnMachine(bad, machine);
         CHECK(!outcome.ok);
@@ -836,9 +838,10 @@ void test_shell_adapter_and_avsync() {
     {
         ReplayData truncated = recorded.data;
         truncated.frames.pop_back();
-        auto ctx = std::make_shared<core::placeholder::PlaceholderContext>();
         core::StateMachine machine;
-        core::placeholder::install_placeholder_boot(machine, ctx);
+        auto flow = std::make_unique<gameplay::boot::BootFlow>();
+        flow->install(machine);
+        (void)flow;
         ShellReplayOutcome outcome = ShellReplayAdapter::replayOnMachine(truncated, machine);
         CHECK(!outcome.ok);
         CHECK(!outcome.hash_matches);
@@ -849,9 +852,10 @@ void test_shell_adapter_and_avsync() {
     {
         ReplayData invalid = recorded.data;
         invalid.header.scenario = "bad scenario with spaces";
-        auto ctx = std::make_shared<core::placeholder::PlaceholderContext>();
         core::StateMachine machine;
-        core::placeholder::install_placeholder_boot(machine, ctx);
+        auto flow = std::make_unique<gameplay::boot::BootFlow>();
+        flow->install(machine);
+        (void)flow;
         ShellReplayOutcome outcome = ShellReplayAdapter::replayOnMachine(invalid, machine);
         CHECK(!outcome.ok);
         CHECK(!outcome.error.empty());

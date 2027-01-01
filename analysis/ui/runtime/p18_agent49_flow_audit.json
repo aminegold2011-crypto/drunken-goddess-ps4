@@ -1,0 +1,3358 @@
+{
+  "bindings_input": {
+    "bytes": 294157,
+    "path": "analysis/ui/runtime/p18_flow_bindings.json",
+    "sha256": "33400a83c4982088ff95917b4bec00e843b061e33ecf8e16cd6e59bedaa8adb4"
+  },
+  "bindings_schema_snapshot": {
+    "record_count": 920,
+    "record_key_frequency": {
+      "actions": 181,
+      "animation": 92,
+      "animations": 18,
+      "asset": 32,
+      "binding_count": 77,
+      "bindings": 77,
+      "blueprint_class": 14,
+      "bundle_screens": 18,
+      "bundled_primary_packages": 18,
+      "bytecode_offset": 28,
+      "call": 111,
+      "call_full": 14,
+      "context": 24,
+      "controls": 18,
+      "delegate_function": 5,
+      "delegate_var": 5,
+      "description": 46,
+      "detail": 9,
+      "direction": 50,
+      "direction_enum_value": 5,
+      "directions_configured": 14,
+      "directions_unset": 14,
+      "display_label": 77,
+      "display_rate": 77,
+      "duration_seconds": 77,
+      "entry": 18,
+      "events": 181,
+      "evidence": 37,
+      "flow": 144,
+      "frames_at_display_rate": 77,
+      "function": 147,
+      "guard": 144,
+      "guards": 37,
+      "handle_kind": 14,
+      "handle_var": 14,
+      "id": 273,
+      "index": 37,
+      "initial": 28,
+      "initial_start_delay": 5,
+      "initial_start_delay_variance": 5,
+      "key": 35,
+      "kind": 71,
+      "layer": 18,
+      "line_index": 111,
+      "localized": 35,
+      "looping": 5,
+      "max_once_per_frame": 5,
+      "message_key": 18,
+      "message_switcher": 1,
+      "message_switcher_index": 1,
+      "message_widget": 2,
+      "mount_asset": 18,
+      "name": 121,
+      "namespace": 35,
+      "navigation_export_name": 14,
+      "offset": 22,
+      "op": 352,
+      "owner": 45,
+      "owner_expr": 5,
+      "owner_widget": 14,
+      "p02_description": 10,
+      "p02_parity_expected": 10,
+      "p02_segment": 10,
+      "p02_shot": 10,
+      "package": 260,
+      "packages": 18,
+      "parent": 32,
+      "playback_range": 77,
+      "raw": 46,
+      "resolved": 35,
+      "resolved_by": 35,
+      "result": 37,
+      "root_widget": 18,
+      "rule": 27,
+      "rules": 37,
+      "screen": 45,
+      "source": 45,
+      "source_string": 35,
+      "state_machine_refs": 37,
+      "status": 37,
+      "steps": 28,
+      "target": 263,
+      "target_expr": 28,
+      "target_widget": 50,
+      "time": 12,
+      "totals": 18,
+      "track_counts": 77,
+      "trigger": 181,
+      "trigger_screens": 37,
+      "trigger_tokens": 37,
+      "url_reference": 8,
+      "value": 68,
+      "widget_count": 18
+    },
+    "schema_field": "dgps4.ui_flow_bindings/1",
+    "sections": {
+      "animations": {
+        "count": 3,
+        "type": "dict"
+      },
+      "dispatch_rules": {
+        "count": 72,
+        "type": "list"
+      },
+      "flows": {
+        "count": 37,
+        "type": "list"
+      },
+      "initial_state": {
+        "count": 16,
+        "type": "dict"
+      },
+      "inputs": {
+        "count": 6,
+        "type": "list"
+      },
+      "navigation": {
+        "count": 5,
+        "type": "dict"
+      },
+      "runtime_text_keys": {
+        "count": 35,
+        "type": "list"
+      },
+      "scenarios": {
+        "count": 28,
+        "type": "list"
+      },
+      "screens": {
+        "count": 18,
+        "type": "list"
+      },
+      "summary": {
+        "count": 18,
+        "type": "dict"
+      },
+      "timers": {
+        "count": 3,
+        "type": "dict"
+      },
+      "urls": {
+        "count": 4,
+        "type": "list"
+      }
+    },
+    "summary_numbers": {
+      "summary.animation_packages": 33,
+      "summary.dispatch_rules": 72,
+      "summary.flows": 37,
+      "summary.flows_with_rules": 37,
+      "summary.named_animations": 77,
+      "summary.navigation_directions_configured": 22,
+      "summary.navigation_explicit_edges": 18,
+      "summary.navigation_rules": 14,
+      "summary.navigation_runtime_overrides": 5,
+      "summary.navigation_unified_bindings": 27,
+      "summary.navigation_unique_keys": 26,
+      "summary.runtime_text_keys": 35,
+      "summary.scenarios": 28,
+      "summary.screens": 18,
+      "summary.timer_handle_ops": 14,
+      "summary.timer_sites": 5,
+      "summary.urls": 4
+    },
+    "top_level_keys": [
+      "animations",
+      "dispatch_rules",
+      "flows",
+      "generator",
+      "initial_state",
+      "inputs",
+      "navigation",
+      "runtime_text_keys",
+      "scenarios",
+      "schema",
+      "screens",
+      "summary",
+      "timers",
+      "urls"
+    ]
+  },
+  "gap_counts": {
+    "animations_missing": 0,
+    "explicit_edges_missing": 0,
+    "flows_extra": 0,
+    "flows_missing": 0,
+    "navigation_missing": 0,
+    "runtime_overrides_missing": 0,
+    "screens_missing": 0,
+    "state_machine_refs_missing": 0,
+    "timer_handle_op_keys_missing": 0,
+    "timer_handle_ops_missing": 0,
+    "timer_sites_missing": 0
+  },
+  "gaps": {
+    "animations": {
+      "expected_named": 77,
+      "matched": 77,
+      "missing": [],
+      "records_in_anim_sections": 169
+    },
+    "flows": {
+      "detail": [
+        {
+          "id": "flow_01",
+          "matched": "flows[0]",
+          "record": {
+            "actions": [
+              {
+                "op": "replace_root",
+                "target": "title"
+              }
+            ],
+            "events": [
+              "boot_finished"
+            ],
+            "evidence": "confirmed boot -> title flow (state_machine G01)",
+            "guards": [
+              "always"
+            ],
+            "id": "flow_01",
+            "index": 0,
+            "result": "replace_root title",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "op": "replace_root",
+                    "target": "title"
+                  }
+                ],
+                "events": [
+                  "boot_finished"
+                ],
+                "flow": "flow_01",
+                "guard": "always",
+                "id": "flow_01.boot_finished",
+                "trigger": "boot_finished"
+              }
+            ],
+            "state_machine_refs": [
+              "G01"
+            ],
+            "status": "confirmed",
+            "trigger": "boot_finished",
+            "trigger_screens": [
+              "boot",
+              "title"
+            ],
+            "trigger_tokens": [
+              "boot_finished"
+            ]
+          },
+          "target_screens": [
+            "boot",
+            "title"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_02",
+          "matched": "flows[1]",
+          "record": {
+            "actions": [
+              {
+                "op": "push",
+                "target": "language_select"
+              },
+              {
+                "op": "set_state",
+                "target": "language_confirmed",
+                "value": true
+              },
+              {
+                "op": "pop"
+              }
+            ],
+            "events": [
+              "language_select_requested",
+              "language_select.confirm"
+            ],
+            "evidence": "first-run entry inferred; WB_LanguageSelect layout + SYS_05BTN_SET_051",
+            "guards": [
+              "always",
+              "top == language_select"
+            ],
+            "id": "flow_02",
+            "index": 1,
+            "result": "push language_select; Confirm sets language_confirmed=true and pops (or replaces root if root)",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "op": "push",
+                    "target": "language_select"
+                  }
+                ],
+                "events": [
+                  "language_select_requested"
+                ],
+                "flow": "flow_02",
+                "guard": "always",
+                "id": "flow_02.request",
+                "trigger": "language_select_requested"
+              },
+              {
+                "actions": [
+                  {
+                    "op": "set_state",
+                    "target": "language_confirmed",
+                    "value": true
+                  },
+                  {
+                    "op": "pop"
+                  }
+                ],
+                "events": [
+                  "language_select.confirm"
+                ],
+                "flow": "flow_02",
+                "guard": "top == language_select",
+                "id": "flow_02.confirm",
+                "trigger": "language_select_requested"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "partial",
+            "trigger": "language_select_requested",
+            "trigger_screens": [
+              "language_select"
+            ],
+            "trigger_tokens": [
+              "language_select_requested"
+            ]
+          },
+          "target_screens": [
+            "language_select"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_03",
+          "matched": "flows[2]",
+          "record": {
+            "actions": [
+              {
+                "op": "push",
+                "target": "difficulty_select"
+              }
+            ],
+            "events": [
+              "title.new_game"
+            ],
+            "evidence": "policy branch; WB_Title OpenDifficultySelect(WB_DifficultySelect_C,120) @2475",
+            "guards": [
+              "top == title and not has_save"
+            ],
+            "id": "flow_03",
+            "index": 2,
+            "result": "push difficulty_select",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "op": "push",
+                    "target": "difficulty_select"
+                  }
+                ],
+                "events": [
+                  "title.new_game"
+                ],
+                "flow": "flow_03",
+                "guard": "top == title and not has_save",
+                "id": "flow_03.no_save",
+                "trigger": "title.new_game (no save)"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "partial",
+            "trigger": "title.new_game (no save)",
+            "trigger_screens": [
+              "title",
+              "difficulty_select"
+            ],
+            "trigger_tokens": [
+              "title.new_game"
+            ]
+          },
+          "target_screens": [
+            "difficulty_select",
+            "title"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_04",
+          "matched": "flows[2]",
+          "record": {
+            "actions": [
+              {
+                "op": "push",
+                "target": "difficulty_select"
+              }
+            ],
+            "events": [
+              "title.new_game"
+            ],
+            "evidence": "policy branch; WB_Title OpenDifficultySelect(WB_DifficultySelect_C,120) @2475",
+            "guards": [
+              "top == title and not has_save"
+            ],
+            "id": "flow_03",
+            "index": 2,
+            "result": "push difficulty_select",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "op": "push",
+                    "target": "difficulty_select"
+                  }
+                ],
+                "events": [
+                  "title.new_game"
+                ],
+                "flow": "flow_03",
+                "guard": "top == title and not has_save",
+                "id": "flow_03.no_save",
+                "trigger": "title.new_game (no save)"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "partial",
+            "trigger": "title.new_game (no save)",
+            "trigger_screens": [
+              "title",
+              "difficulty_select"
+            ],
+            "trigger_tokens": [
+              "title.new_game"
+            ]
+          },
+          "target_screens": [
+            "difficulty_select",
+            "settings_confirm",
+            "title"
+          ],
+          "target_screens_not_in_record": [
+            "settings_confirm"
+          ]
+        },
+        {
+          "id": "flow_05",
+          "matched": "flows[4]",
+          "record": {
+            "actions": [
+              {
+                "context": "challenge_continue",
+                "op": "push",
+                "target": "choice_simple"
+              },
+              {
+                "entry": "continue",
+                "op": "replace_root",
+                "target": "main_hud"
+              }
+            ],
+            "events": [
+              "title.continue"
+            ],
+            "evidence": "WB_Title G03/G04 + challenge handlers (GetChallengeContinueLabel, PrepareChallengeContinueFromTitle)",
+            "guards": [
+              "top == title and has_challenge_save",
+              "top == title and not has_challenge_save"
+            ],
+            "id": "flow_05",
+            "index": 4,
+            "result": "challenge save -> push choice_simple context challenge_continue; else replace_root main_hud From=Continue? entry=continue",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "context": "challenge_continue",
+                    "op": "push",
+                    "target": "choice_simple"
+                  }
+                ],
+                "events": [
+                  "title.continue"
+                ],
+                "flow": "flow_05",
+                "guard": "top == title and has_challenge_save",
+                "id": "flow_05.challenge",
+                "trigger": "title.continue"
+              },
+              {
+                "actions": [
+                  {
+                    "entry": "continue",
+                    "op": "replace_root",
+                    "target": "main_hud"
+                  }
+                ],
+                "events": [
+                  "title.continue"
+                ],
+                "flow": "flow_05",
+                "guard": "top == title and not has_challenge_save",
+                "id": "flow_05.continue",
+                "trigger": "title.continue"
+              }
+            ],
+            "state_machine_refs": [
+              "G03",
+              "G04"
+            ],
+            "status": "partial",
+            "trigger": "title.continue",
+            "trigger_screens": [
+              "title",
+              "choice_simple",
+              "main_hud"
+            ],
+            "trigger_tokens": [
+              "title.continue"
+            ]
+          },
+          "target_screens": [
+            "choice_simple",
+            "main_hud",
+            "title"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_06",
+          "matched": "flows[5]",
+          "record": {
+            "actions": [
+              {
+                "entry": "challenge",
+                "op": "replace_root",
+                "target": "main_hud"
+              }
+            ],
+            "events": [
+              "title.challenge"
+            ],
+            "evidence": "GetChallengeStartMapOptions/StartChallengeFromTitle present; option strings not statically extracted",
+            "guards": [
+              "top == title and challenge_unlocked"
+            ],
+            "id": "flow_06",
+            "index": 5,
+            "result": "replace_root main_hud with challenge_map_options (default empty), entry=challenge, event=challenge",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "entry": "challenge",
+                    "op": "replace_root",
+                    "target": "main_hud"
+                  }
+                ],
+                "events": [
+                  "title.challenge"
+                ],
+                "flow": "flow_06",
+                "guard": "top == title and challenge_unlocked",
+                "id": "flow_06.challenge",
+                "trigger": "title.challenge"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "partial",
+            "trigger": "title.challenge",
+            "trigger_screens": [
+              "title",
+              "main_hud"
+            ],
+            "trigger_tokens": [
+              "title.challenge"
+            ]
+          },
+          "target_screens": [
+            "main_hud",
+            "title"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_07",
+          "matched": "flows[6]",
+          "record": {
+            "actions": [
+              {
+                "op": "push",
+                "target": "settings"
+              }
+            ],
+            "events": [
+              "title.setting"
+            ],
+            "evidence": "OpenSettingMenu 0x144dc0e80 / RunSettingMenuScript 0x144dc1620",
+            "guards": [
+              "top == title"
+            ],
+            "id": "flow_07",
+            "index": 6,
+            "result": "push settings",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "op": "push",
+                    "target": "settings"
+                  }
+                ],
+                "events": [
+                  "title.setting"
+                ],
+                "flow": "flow_07",
+                "guard": "top == title",
+                "id": "flow_07.settings",
+                "trigger": "title.setting"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "confirmed",
+            "trigger": "title.setting",
+            "trigger_screens": [
+              "title",
+              "settings"
+            ],
+            "trigger_tokens": [
+              "title.setting"
+            ]
+          },
+          "target_screens": [
+            "settings",
+            "title"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_08",
+          "matched": "flows[7]",
+          "record": {
+            "actions": [
+              {
+                "context": "exit",
+                "message_key": "SYS_05BTN_TTL_090",
+                "op": "push",
+                "target": "settings_confirm"
+              },
+              {
+                "op": "set_state",
+                "target": "quit_requested",
+                "value": true
+              },
+              {
+                "detail": "QuitGame",
+                "op": "trace",
+                "target": "quit"
+              },
+              {
+                "op": "pop"
+              }
+            ],
+            "events": [
+              "title.exit",
+              "settings_confirm.yes",
+              "settings_confirm.no"
+            ],
+            "evidence": "WB_Title OpenConfirmDialog @6696; OpenConfirmDialog native 0x144e3b0a0",
+            "guards": [
+              "top == title",
+              "top == settings_confirm and confirm_context == exit",
+              "top == settings_confirm and confirm_context == exit"
+            ],
+            "id": "flow_08",
+            "index": 7,
+            "result": "push confirm context exit key SYS_05BTN_TTL_090; Yes sets quit_requested=true, trace quit verb QuitGame, pops",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "context": "exit",
+                    "message_key": "SYS_05BTN_TTL_090",
+                    "op": "push",
+                    "target": "settings_confirm"
+                  }
+                ],
+                "events": [
+                  "title.exit"
+                ],
+                "flow": "flow_08",
+                "guard": "top == title",
+                "id": "flow_08.exit",
+                "trigger": "title.exit"
+              },
+              {
+                "actions": [
+                  {
+                    "op": "set_state",
+                    "target": "quit_requested",
+                    "value": true
+                  },
+                  {
+                    "detail": "QuitGame",
+                    "op": "trace",
+                    "target": "quit"
+                  },
+                  {
+                    "op": "pop"
+                  }
+                ],
+                "events": [
+                  "settings_confirm.yes"
+                ],
+                "flow": "flow_08",
+                "guard": "top == settings_confirm and confirm_context == exit",
+                "id": "flow_08.yes",
+                "trigger": "title.exit"
+              },
+              {
+                "actions": [
+                  {
+                    "op": "pop"
+                  }
+                ],
+                "events": [
+                  "settings_confirm.no"
+                ],
+                "flow": "flow_08",
+                "guard": "top == settings_confirm and confirm_context == exit",
+                "id": "flow_08.no",
+                "trigger": "title.exit"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "confirmed",
+            "trigger": "title.exit",
+            "trigger_screens": [
+              "title"
+            ],
+            "trigger_tokens": [
+              "title.exit"
+            ]
+          },
+          "target_screens": [
+            "title"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_09",
+          "matched": "flows[8]",
+          "record": {
+            "actions": [
+              {
+                "context": "delete_save",
+                "message_key": "SYS_05BTN_TTL_071",
+                "op": "push",
+                "target": "settings_confirm"
+              },
+              {
+                "op": "clear_state",
+                "target": "has_save"
+              },
+              {
+                "op": "clear_state",
+                "target": "has_challenge_save"
+              },
+              {
+                "op": "pop"
+              }
+            ],
+            "events": [
+              "title.delete_save",
+              "settings_confirm.yes",
+              "settings_confirm.no"
+            ],
+            "evidence": "WB_Title OpenConfirmDialog @6912 with DeleteSaveConfirmMessage",
+            "guards": [
+              "top == title and has_save",
+              "top == settings_confirm and confirm_context == delete_save",
+              "top == settings_confirm and confirm_context == delete_save"
+            ],
+            "id": "flow_09",
+            "index": 8,
+            "result": "push confirm context delete_save key SYS_05BTN_TTL_071; Yes clears has_save/has_challenge_save and pops",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "context": "delete_save",
+                    "message_key": "SYS_05BTN_TTL_071",
+                    "op": "push",
+                    "target": "settings_confirm"
+                  }
+                ],
+                "events": [
+                  "title.delete_save"
+                ],
+                "flow": "flow_09",
+                "guard": "top == title and has_save",
+                "id": "flow_09.delete_save",
+                "trigger": "title.delete_save"
+              },
+              {
+                "actions": [
+                  {
+                    "op": "clear_state",
+                    "target": "has_save"
+                  },
+                  {
+                    "op": "clear_state",
+                    "target": "has_challenge_save"
+                  },
+                  {
+                    "op": "pop"
+                  }
+                ],
+                "events": [
+                  "settings_confirm.yes"
+                ],
+                "flow": "flow_09",
+                "guard": "top == settings_confirm and confirm_context == delete_save",
+                "id": "flow_09.yes",
+                "trigger": "title.delete_save"
+              },
+              {
+                "actions": [
+                  {
+                    "op": "pop"
+                  }
+                ],
+                "events": [
+                  "settings_confirm.no"
+                ],
+                "flow": "flow_09",
+                "guard": "top == settings_confirm and confirm_context == delete_save",
+                "id": "flow_09.no",
+                "trigger": "title.delete_save"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "confirmed",
+            "trigger": "title.delete_save",
+            "trigger_screens": [
+              "title"
+            ],
+            "trigger_tokens": [
+              "title.delete_save"
+            ]
+          },
+          "target_screens": [
+            "title"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_10",
+          "matched": "flows[9]",
+          "record": {
+            "actions": [
+              {
+                "op": "launch_url",
+                "target": "https://alliance-arts.co.jp/redirect/whoyou_discord/"
+              },
+              {
+                "op": "launch_url",
+                "target": "https://x.com/pukeygoddess"
+              },
+              {
+                "op": "launch_url",
+                "target": "https://steamcommunity.com/app/4150720/discussions/"
+              },
+              {
+                "op": "launch_url",
+                "target": "https://alliance-arts.co.jp/news-detail/2793/"
+              }
+            ],
+            "events": [
+              "title.discord",
+              "title.twitter",
+              "title.issue",
+              "title.stream_guide"
+            ],
+            "evidence": "WB_Title ExecuteUbergraph LaunchURL calls @6743/@6809/@6848/@8716",
+            "guards": [
+              "top == title",
+              "top == title",
+              "top == title",
+              "top == title"
+            ],
+            "id": "flow_10",
+            "index": 9,
+            "result": "LaunchURL external URL; r13 baseline traces external_url_unresolved (now resolution table provides all 4 URLs)",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "op": "launch_url",
+                    "target": "https://alliance-arts.co.jp/redirect/whoyou_discord/"
+                  }
+                ],
+                "events": [
+                  "title.discord"
+                ],
+                "flow": "flow_10",
+                "guard": "top == title",
+                "id": "flow_10.discord",
+                "trigger": "title.discord/twitter/issue/stream_guide",
+                "url_reference": {
+                  "function": "ExecuteUbergraph_WB_Title",
+                  "offset": 6743,
+                  "package": "WB_Title"
+                }
+              },
+              {
+                "actions": [
+                  {
+                    "op": "launch_url",
+                    "target": "https://x.com/pukeygoddess"
+                  }
+                ],
+                "events": [
+                  "title.twitter"
+                ],
+                "flow": "flow_10",
+                "guard": "top == title",
+                "id": "flow_10.twitter",
+                "trigger": "title.discord/twitter/issue/stream_guide",
+                "url_reference": {
+                  "function": "ExecuteUbergraph_WB_Title",
+                  "offset": 6809,
+                  "package": "WB_Title"
+                }
+              },
+              {
+                "actions": [
+                  {
+                    "op": "launch_url",
+                    "target": "https://steamcommunity.com/app/4150720/discussions/"
+                  }
+                ],
+                "events": [
+                  "title.issue"
+                ],
+                "flow": "flow_10",
+                "guard": "top == title",
+                "id": "flow_10.issue",
+                "trigger": "title.discord/twitter/issue/stream_guide",
+                "url_reference": {
+                  "function": "ExecuteUbergraph_WB_Title",
+                  "offset": 6848,
+                  "package": "WB_Title"
+                }
+              },
+              {
+                "actions": [
+                  {
+                    "op": "launch_url",
+                    "target": "https://alliance-arts.co.jp/news-detail/2793/"
+                  }
+                ],
+                "events": [
+                  "title.stream_guide"
+                ],
+                "flow": "flow_10",
+                "guard": "top == title",
+                "id": "flow_10.stream_guide",
+                "trigger": "title.discord/twitter/issue/stream_guide",
+                "url_reference": {
+                  "function": "ExecuteUbergraph_WB_Title",
+                  "offset": 8716,
+                  "package": "WB_Title"
+                }
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "resolved_by_p10",
+            "trigger": "title.discord/twitter/issue/stream_guide",
+            "trigger_screens": [
+              "title"
+            ],
+            "trigger_tokens": [
+              "title.discord",
+              "title.twitter",
+              "title.issue",
+              "title.stream_guide"
+            ]
+          },
+          "target_screens": [
+            "title"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_11",
+          "matched": "flows[10]",
+          "record": {
+            "actions": [
+              {
+                "op": "push",
+                "target": "credits"
+              },
+              {
+                "op": "pop"
+              }
+            ],
+            "events": [
+              "title.credits",
+              "credits.back"
+            ],
+            "evidence": "WB_Title OpenCreditsDialog @8276 -> native 0x144e3b270",
+            "guards": [
+              "top == title",
+              "top == credits"
+            ],
+            "id": "flow_11",
+            "index": 10,
+            "result": "push credits; Back pops; scroll state 0..N",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "op": "push",
+                    "target": "credits"
+                  }
+                ],
+                "events": [
+                  "title.credits"
+                ],
+                "flow": "flow_11",
+                "guard": "top == title",
+                "id": "flow_11.credits",
+                "trigger": "title.credits"
+              },
+              {
+                "actions": [
+                  {
+                    "op": "pop"
+                  }
+                ],
+                "events": [
+                  "credits.back"
+                ],
+                "flow": "flow_11",
+                "guard": "top == credits",
+                "id": "flow_11.back",
+                "trigger": "title.credits"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "confirmed",
+            "trigger": "title.credits",
+            "trigger_screens": [
+              "title",
+              "credits"
+            ],
+            "trigger_tokens": [
+              "title.credits"
+            ]
+          },
+          "target_screens": [
+            "credits",
+            "title"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_12",
+          "matched": "flows[11]",
+          "record": {
+            "actions": [
+              {
+                "op": "set_state",
+                "target": "difficulty",
+                "value": 0
+              },
+              {
+                "op": "set_state",
+                "target": "difficulty_selected",
+                "value": true
+              },
+              {
+                "op": "set_state",
+                "target": "difficulty",
+                "value": 1
+              },
+              {
+                "entry": "new_game",
+                "op": "replace_root",
+                "target": "main_hud"
+              },
+              {
+                "op": "trace",
+                "target": "level_start"
+              },
+              {
+                "op": "pop"
+              }
+            ],
+            "events": [
+              "difficulty.card_normal",
+              "difficulty.card_hard",
+              "difficulty.confirm",
+              "difficulty.yes",
+              "difficulty.back",
+              "difficulty.no"
+            ],
+            "evidence": "Card_Hard default EBCS_Difficulty::Hard, Card_Normal none (Normal); SelectDifficulty 0x144e5d900 sets +0x5f0 and card flags",
+            "guards": [
+              "top == difficulty_select",
+              "top == difficulty_select",
+              "top == difficulty_select and difficulty_selected",
+              "top == difficulty_select"
+            ],
+            "id": "flow_12",
+            "index": 11,
+            "result": "set difficulty, difficulty_selected=true; Yes -> main_hud From=NewGame? entry=new_game trace level_start; no pops",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "op": "set_state",
+                    "target": "difficulty",
+                    "value": 0
+                  },
+                  {
+                    "op": "set_state",
+                    "target": "difficulty_selected",
+                    "value": true
+                  }
+                ],
+                "events": [
+                  "difficulty.card_normal"
+                ],
+                "flow": "flow_12",
+                "guard": "top == difficulty_select",
+                "id": "flow_12.card_normal",
+                "trigger": "difficulty.card_normal/card_hard"
+              },
+              {
+                "actions": [
+                  {
+                    "op": "set_state",
+                    "target": "difficulty",
+                    "value": 1
+                  },
+                  {
+                    "op": "set_state",
+                    "target": "difficulty_selected",
+                    "value": true
+                  }
+                ],
+                "events": [
+                  "difficulty.card_hard"
+                ],
+                "flow": "flow_12",
+                "guard": "top == difficulty_select",
+                "id": "flow_12.card_hard",
+                "trigger": "difficulty.card_normal/card_hard"
+              },
+              {
+                "actions": [
+                  {
+                    "entry": "new_game",
+                    "op": "replace_root",
+                    "target": "main_hud"
+                  },
+                  {
+                    "op": "trace",
+                    "target": "level_start"
+                  }
+                ],
+                "events": [
+                  "difficulty.confirm",
+                  "difficulty.yes"
+                ],
+                "flow": "flow_12",
+                "guard": "top == difficulty_select and difficulty_selected",
+                "id": "flow_12.yes",
+                "trigger": "difficulty.card_normal/card_hard"
+              },
+              {
+                "actions": [
+                  {
+                    "op": "pop"
+                  }
+                ],
+                "events": [
+                  "difficulty.back",
+                  "difficulty.no"
+                ],
+                "flow": "flow_12",
+                "guard": "top == difficulty_select",
+                "id": "flow_12.no",
+                "trigger": "difficulty.card_normal/card_hard"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "confirmed",
+            "trigger": "difficulty.card_normal/card_hard",
+            "trigger_screens": [
+              "difficulty_select",
+              "main_hud"
+            ],
+            "trigger_tokens": [
+              "difficulty.card_normal",
+              "card_hard"
+            ]
+          },
+          "target_screens": [
+            "difficulty_select",
+            "main_hud"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_13",
+          "matched": "flows[12]",
+          "record": {
+            "actions": [
+              {
+                "op": "set_state",
+                "target": "settings_page",
+                "value": 0
+              },
+              {
+                "index": 0,
+                "op": "set_switcher_index",
+                "path": "Root/PanelOverlay/Content/UINavSwitcher"
+              },
+              {
+                "op": "set_state",
+                "target": "settings_page",
+                "value": 1
+              },
+              {
+                "index": 1,
+                "op": "set_switcher_index",
+                "path": "Root/PanelOverlay/Content/UINavSwitcher"
+              },
+              {
+                "op": "set_state",
+                "target": "settings_page",
+                "value": 2
+              },
+              {
+                "index": 2,
+                "op": "set_switcher_index",
+                "path": "Root/PanelOverlay/Content/UINavSwitcher"
+              }
+            ],
+            "events": [
+              "settings.tab_basic",
+              "settings.tab_sound",
+              "settings.tab_language"
+            ],
+            "evidence": "BCS_SettingMenuWidget::GetCurrentTab 0x144e77cb0 clamps 0..2; HandleTabClicked 0x144e78750; WB_Setting tab layout keys SYS_05BTN_SET_010..012",
+            "guards": [
+              "top == settings",
+              "top == settings",
+              "top == settings"
+            ],
+            "id": "flow_13",
+            "index": 12,
+            "result": "set settings_page, switch runtime UINavSwitcher page, refresh focus",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "op": "set_state",
+                    "target": "settings_page",
+                    "value": 0
+                  },
+                  {
+                    "index": 0,
+                    "op": "set_switcher_index",
+                    "path": "Root/PanelOverlay/Content/UINavSwitcher"
+                  }
+                ],
+                "events": [
+                  "settings.tab_basic"
+                ],
+                "flow": "flow_13",
+                "guard": "top == settings",
+                "id": "flow_13.tab_basic",
+                "trigger": "settings.tabs"
+              },
+              {
+                "actions": [
+                  {
+                    "op": "set_state",
+                    "target": "settings_page",
+                    "value": 1
+                  },
+                  {
+                    "index": 1,
+                    "op": "set_switcher_index",
+                    "path": "Root/PanelOverlay/Content/UINavSwitcher"
+                  }
+                ],
+                "events": [
+                  "settings.tab_sound"
+                ],
+                "flow": "flow_13",
+                "guard": "top == settings",
+                "id": "flow_13.tab_sound",
+                "trigger": "settings.tabs"
+              },
+              {
+                "actions": [
+                  {
+                    "op": "set_state",
+                    "target": "settings_page",
+                    "value": 2
+                  },
+                  {
+                    "index": 2,
+                    "op": "set_switcher_index",
+                    "path": "Root/PanelOverlay/Content/UINavSwitcher"
+                  }
+                ],
+                "events": [
+                  "settings.tab_language"
+                ],
+                "flow": "flow_13",
+                "guard": "top == settings",
+                "id": "flow_13.tab_language",
+                "trigger": "settings.tabs"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "confirmed",
+            "trigger": "settings.tabs",
+            "trigger_screens": [
+              "settings"
+            ],
+            "trigger_tokens": [
+              "settings.tabs"
+            ]
+          },
+          "target_screens": [
+            "settings"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_14",
+          "matched": "flows[13]",
+          "record": {
+            "actions": [
+              {
+                "op": "trace",
+                "target": "settings_row_cycle"
+              }
+            ],
+            "events": [
+              "settings.row_cycle"
+            ],
+            "evidence": "BCS_ViewModel_Setting 26 funcs: GetOptionTexts 0x144e96200 jump table (14 items), GetValueText 0x144e96f30 (%d%% for item 15), option lists for resolution/text speed/framerate/window mode",
+            "guards": [
+              "top == settings"
+            ],
+            "id": "flow_14",
+            "index": 13,
+            "result": "cycle option index (r13 baseline toggled 0/1); value text from ViewModel",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "op": "trace",
+                    "target": "settings_row_cycle"
+                  }
+                ],
+                "events": [
+                  "settings.row_cycle"
+                ],
+                "flow": "flow_14",
+                "guard": "top == settings",
+                "id": "flow_14.row_cycle",
+                "trigger": "settings.rows"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "resolved_by_p10",
+            "trigger": "settings.rows",
+            "trigger_screens": [
+              "settings"
+            ],
+            "trigger_tokens": [
+              "settings.rows"
+            ]
+          },
+          "target_screens": [
+            "settings"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_15",
+          "matched": "flows[14]",
+          "record": {
+            "actions": [
+              {
+                "op": "trace",
+                "target": "settings_reset_tab"
+              }
+            ],
+            "events": [
+              "settings.reset_defaults"
+            ],
+            "evidence": "BCS_SettingMenuWidget::ResetCurrentTabToDefaults 0x144e7aed0 -> ViewModel::ResetTabToDefaults 0x144e97a60",
+            "guards": [
+              "top == settings"
+            ],
+            "id": "flow_15",
+            "index": 14,
+            "result": "ResetTabToDefaults on current tab (r13 baseline reset all 15 rows to 0)",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "op": "trace",
+                    "target": "settings_reset_tab"
+                  }
+                ],
+                "events": [
+                  "settings.reset_defaults"
+                ],
+                "flow": "flow_15",
+                "guard": "top == settings",
+                "id": "flow_15.reset_defaults",
+                "trigger": "settings.reset_defaults"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "resolved_by_p10",
+            "trigger": "settings.reset_defaults",
+            "trigger_screens": [
+              "settings"
+            ],
+            "trigger_tokens": [
+              "settings.reset_defaults"
+            ]
+          },
+          "target_screens": [
+            "settings"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_16",
+          "matched": "flows[15]",
+          "record": {
+            "actions": [
+              {
+                "context": "settings",
+                "message_key": "SYS_05BTN_SET_060",
+                "op": "push",
+                "target": "settings_confirm"
+              },
+              {
+                "op": "trace",
+                "target": "settings_commit"
+              },
+              {
+                "op": "pop"
+              },
+              {
+                "op": "trace",
+                "target": "settings_discard"
+              }
+            ],
+            "events": [
+              "settings.decide",
+              "settings_confirm.yes",
+              "settings_confirm.no",
+              "settings.back"
+            ],
+            "evidence": "Decide 0x144d1d860->0x144e77a60 -> ViewModel::Commit 0x144e95880; confirm handler 0x144e78080 calls Commit if dl!=0 else Discard 0x144e95d20 then sets +0x650=1; SubmitAnswer 0x144e7b4d0",
+            "guards": [
+              "top == settings",
+              "top == settings_confirm and confirm_context == settings",
+              "top == settings_confirm and confirm_context == settings",
+              "top == settings"
+            ],
+            "id": "flow_16",
+            "index": 15,
+            "result": "push confirm context settings key SYS_05BTN_SET_060; Yes calls Commit/apply and closes; No calls Discard",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "context": "settings",
+                    "message_key": "SYS_05BTN_SET_060",
+                    "op": "push",
+                    "target": "settings_confirm"
+                  }
+                ],
+                "events": [
+                  "settings.decide"
+                ],
+                "flow": "flow_16",
+                "guard": "top == settings",
+                "id": "flow_16.decide",
+                "trigger": "settings.decide"
+              },
+              {
+                "actions": [
+                  {
+                    "op": "trace",
+                    "target": "settings_commit"
+                  },
+                  {
+                    "op": "pop"
+                  }
+                ],
+                "events": [
+                  "settings_confirm.yes"
+                ],
+                "flow": "flow_16",
+                "guard": "top == settings_confirm and confirm_context == settings",
+                "id": "flow_16.yes",
+                "trigger": "settings.decide"
+              },
+              {
+                "actions": [
+                  {
+                    "op": "trace",
+                    "target": "settings_discard"
+                  },
+                  {
+                    "op": "pop"
+                  }
+                ],
+                "events": [
+                  "settings_confirm.no"
+                ],
+                "flow": "flow_16",
+                "guard": "top == settings_confirm and confirm_context == settings",
+                "id": "flow_16.no",
+                "trigger": "settings.decide"
+              },
+              {
+                "actions": [
+                  {
+                    "op": "pop"
+                  }
+                ],
+                "events": [
+                  "settings.back"
+                ],
+                "flow": "flow_16",
+                "guard": "top == settings",
+                "id": "flow_16.back",
+                "trigger": "settings.decide"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "resolved_by_p10",
+            "trigger": "settings.decide",
+            "trigger_screens": [
+              "settings",
+              "settings_confirm"
+            ],
+            "trigger_tokens": [
+              "settings.decide"
+            ]
+          },
+          "target_screens": [
+            "settings",
+            "settings_confirm"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_17",
+          "matched": "flows[16]",
+          "record": {
+            "actions": [
+              {
+                "op": "reject",
+                "target": "game_menu_blocked"
+              },
+              {
+                "op": "push",
+                "target": "game_menu"
+              }
+            ],
+            "events": [
+              "main_hud.open_game_menu"
+            ],
+            "evidence": "BCS_UserSettingsSubsystem Add/RemoveGameMenuBlock 0x144dbcac0/0x144dc1250; CanOpenGameMenu 0x144dbd420; BCS_GameMenuOpenButton 0x144d226f0->0x144e5dcd0 -> OpenGameMenu 0x144dc0aa0",
+            "guards": [
+              "blocks_game_menu",
+              "not blocks_game_menu"
+            ],
+            "id": "flow_17",
+            "index": 16,
+            "result": "if blocks_game_menu reject game_menu_blocked; else push game_menu",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "op": "reject",
+                    "target": "game_menu_blocked"
+                  }
+                ],
+                "events": [
+                  "main_hud.open_game_menu"
+                ],
+                "flow": "flow_17",
+                "guard": "blocks_game_menu",
+                "id": "flow_17.blocked",
+                "trigger": "main_hud.open_game_menu"
+              },
+              {
+                "actions": [
+                  {
+                    "op": "push",
+                    "target": "game_menu"
+                  }
+                ],
+                "events": [
+                  "main_hud.open_game_menu"
+                ],
+                "flow": "flow_17",
+                "guard": "not blocks_game_menu",
+                "id": "flow_17.open",
+                "trigger": "main_hud.open_game_menu"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "confirmed",
+            "trigger": "main_hud.open_game_menu",
+            "trigger_screens": [
+              "main_hud",
+              "game_menu"
+            ],
+            "trigger_tokens": [
+              "main_hud.open_game_menu"
+            ]
+          },
+          "target_screens": [
+            "game_menu",
+            "main_hud"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_18",
+          "matched": "flows[17]",
+          "record": {
+            "actions": [
+              {
+                "op": "push",
+                "target": "trick_list"
+              },
+              {
+                "op": "push",
+                "target": "settings"
+              }
+            ],
+            "events": [
+              "game_menu.trick_list",
+              "game_menu.setting"
+            ],
+            "evidence": "BCS_GameMenuWidget::OpenTrickList 0x144e60d70; OpenSettingMenu 0x144dc0e80",
+            "guards": [
+              "top == game_menu",
+              "top == game_menu"
+            ],
+            "id": "flow_18",
+            "index": 17,
+            "result": "OpenTrickList -> WB_TrickList; setting -> OpenSettingMenu",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "op": "push",
+                    "target": "trick_list"
+                  }
+                ],
+                "events": [
+                  "game_menu.trick_list"
+                ],
+                "flow": "flow_18",
+                "guard": "top == game_menu",
+                "id": "flow_18.trick_list",
+                "trigger": "game_menu.trick_list/setting"
+              },
+              {
+                "actions": [
+                  {
+                    "op": "push",
+                    "target": "settings"
+                  }
+                ],
+                "events": [
+                  "game_menu.setting"
+                ],
+                "flow": "flow_18",
+                "guard": "top == game_menu",
+                "id": "flow_18.setting",
+                "trigger": "game_menu.trick_list/setting"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "confirmed",
+            "trigger": "game_menu.trick_list/setting",
+            "trigger_screens": [
+              "game_menu",
+              "trick_list",
+              "settings"
+            ],
+            "trigger_tokens": [
+              "game_menu.trick_list",
+              "game_menu.setting"
+            ]
+          },
+          "target_screens": [
+            "game_menu",
+            "settings",
+            "trick_list"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_19",
+          "matched": "flows[18]",
+          "record": {
+            "actions": [
+              {
+                "context": "game_menu_title",
+                "message_key": "SYS_05BTN_MNU_040",
+                "op": "push",
+                "target": "settings_confirm"
+              },
+              {
+                "op": "replace_root",
+                "target": "title"
+              },
+              {
+                "op": "pop"
+              }
+            ],
+            "events": [
+              "game_menu.title_button",
+              "settings_confirm.yes",
+              "settings_confirm.no"
+            ],
+            "evidence": "WB_GameMenu defaults ConfirmDialogClass=WB_Setting_Confirm_C, QuitScript=CS_Menu_Exit, ConfirmTitleMessage=SYS_05BTN_MNU_040; native OpenConfirmDialog",
+            "guards": [
+              "top == game_menu",
+              "top == settings_confirm and confirm_context == game_menu_title",
+              "top == settings_confirm and confirm_context == game_menu_title"
+            ],
+            "id": "flow_19",
+            "index": 18,
+            "result": "confirm game_menu_title key SYS_05BTN_MNU_040; Yes replaces root title",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "context": "game_menu_title",
+                    "message_key": "SYS_05BTN_MNU_040",
+                    "op": "push",
+                    "target": "settings_confirm"
+                  }
+                ],
+                "events": [
+                  "game_menu.title_button"
+                ],
+                "flow": "flow_19",
+                "guard": "top == game_menu",
+                "id": "flow_19.title_button",
+                "trigger": "game_menu.title_button"
+              },
+              {
+                "actions": [
+                  {
+                    "op": "replace_root",
+                    "target": "title"
+                  }
+                ],
+                "events": [
+                  "settings_confirm.yes"
+                ],
+                "flow": "flow_19",
+                "guard": "top == settings_confirm and confirm_context == game_menu_title",
+                "id": "flow_19.yes",
+                "trigger": "game_menu.title_button"
+              },
+              {
+                "actions": [
+                  {
+                    "op": "pop"
+                  }
+                ],
+                "events": [
+                  "settings_confirm.no"
+                ],
+                "flow": "flow_19",
+                "guard": "top == settings_confirm and confirm_context == game_menu_title",
+                "id": "flow_19.no",
+                "trigger": "game_menu.title_button"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "partial",
+            "trigger": "game_menu.title_button",
+            "trigger_screens": [
+              "game_menu"
+            ],
+            "trigger_tokens": [
+              "game_menu.title_button"
+            ]
+          },
+          "target_screens": [
+            "game_menu",
+            "title"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_20",
+          "matched": "flows[19]",
+          "record": {
+            "actions": [
+              {
+                "context": "game_menu_quit",
+                "message_key": "SYS_05BTN_MNU_041",
+                "op": "push",
+                "target": "game_menu_quit"
+              },
+              {
+                "op": "set_state",
+                "target": "quit_requested",
+                "value": true
+              },
+              {
+                "op": "pop"
+              }
+            ],
+            "events": [
+              "game_menu.quit_button",
+              "game_menu_quit.yes",
+              "settings_confirm.yes",
+              "game_menu_quit.no",
+              "settings_confirm.no"
+            ],
+            "evidence": "WB_GameMenu defaults ConfirmQuitMessage=SYS_05BTN_MNU_041, QuitDialogueWidgetClass=WB_GameMenu_QuitDialogue_C; exact button->handler binding not serialized",
+            "guards": [
+              "top == game_menu",
+              "top == game_menu_quit and confirm_context == game_menu_quit",
+              "top == game_menu_quit and confirm_context == game_menu_quit"
+            ],
+            "id": "flow_20",
+            "index": 19,
+            "result": "confirm game_menu_quit key SYS_05BTN_MNU_041; Yes quit_requested=true, pops",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "context": "game_menu_quit",
+                    "message_key": "SYS_05BTN_MNU_041",
+                    "op": "push",
+                    "target": "game_menu_quit"
+                  }
+                ],
+                "events": [
+                  "game_menu.quit_button"
+                ],
+                "flow": "flow_20",
+                "guard": "top == game_menu",
+                "id": "flow_20.quit_button",
+                "trigger": "game_menu.quit_button"
+              },
+              {
+                "actions": [
+                  {
+                    "op": "set_state",
+                    "target": "quit_requested",
+                    "value": true
+                  },
+                  {
+                    "op": "pop"
+                  }
+                ],
+                "events": [
+                  "game_menu_quit.yes",
+                  "settings_confirm.yes"
+                ],
+                "flow": "flow_20",
+                "guard": "top == game_menu_quit and confirm_context == game_menu_quit",
+                "id": "flow_20.yes",
+                "trigger": "game_menu.quit_button"
+              },
+              {
+                "actions": [
+                  {
+                    "op": "pop"
+                  }
+                ],
+                "events": [
+                  "game_menu_quit.no",
+                  "settings_confirm.no"
+                ],
+                "flow": "flow_20",
+                "guard": "top == game_menu_quit and confirm_context == game_menu_quit",
+                "id": "flow_20.no",
+                "trigger": "game_menu.quit_button"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "partial",
+            "trigger": "game_menu.quit_button",
+            "trigger_screens": [
+              "game_menu",
+              "game_menu_quit"
+            ],
+            "trigger_tokens": [
+              "game_menu.quit_button"
+            ]
+          },
+          "target_screens": [
+            "game_menu",
+            "game_menu_quit"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_21",
+          "matched": "flows[20]",
+          "record": {
+            "actions": [
+              {
+                "op": "pop"
+              }
+            ],
+            "events": [
+              "game_menu.back"
+            ],
+            "evidence": "r13 policy; UINavWidget OnReturn/OnPrevious functions exist in native manifest",
+            "guards": [
+              "top == game_menu"
+            ],
+            "id": "flow_21",
+            "index": 20,
+            "result": "pop",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "op": "pop"
+                  }
+                ],
+                "events": [
+                  "game_menu.back"
+                ],
+                "flow": "flow_21",
+                "guard": "top == game_menu",
+                "id": "flow_21.back",
+                "trigger": "game_menu.back"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "partial",
+            "trigger": "game_menu.back",
+            "trigger_screens": [
+              "game_menu"
+            ],
+            "trigger_tokens": [
+              "game_menu.back"
+            ]
+          },
+          "target_screens": [
+            "game_menu"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_22",
+          "matched": "flows[21]",
+          "record": {
+            "actions": [
+              {
+                "op": "push",
+                "target": "game_over"
+              },
+              {
+                "op": "clear_state",
+                "target": "game_over_choice"
+              }
+            ],
+            "events": [
+              "game_over_triggered"
+            ],
+            "evidence": "state_machine G10/G11; WB_GameOver graph",
+            "guards": [
+              "always"
+            ],
+            "id": "flow_22",
+            "index": 21,
+            "result": "push game_over, clear game_over_choice",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "op": "push",
+                    "target": "game_over"
+                  },
+                  {
+                    "op": "clear_state",
+                    "target": "game_over_choice"
+                  }
+                ],
+                "events": [
+                  "game_over_triggered"
+                ],
+                "flow": "flow_22",
+                "guard": "always",
+                "id": "flow_22.game_over",
+                "trigger": "game_over_triggered"
+              }
+            ],
+            "state_machine_refs": [
+              "G10",
+              "G11"
+            ],
+            "status": "confirmed",
+            "trigger": "game_over_triggered",
+            "trigger_screens": [
+              "game_over"
+            ],
+            "trigger_tokens": [
+              "game_over_triggered"
+            ]
+          },
+          "target_screens": [
+            "game_over"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_23",
+          "matched": "flows[22]",
+          "record": {
+            "actions": [
+              {
+                "op": "set_state",
+                "target": "game_over_choice",
+                "value": true
+              },
+              {
+                "op": "present",
+                "target": "choice"
+              },
+              {
+                "op": "focus",
+                "target": "game_over.title_screen"
+              }
+            ],
+            "events": [
+              "game_over_choice_ready"
+            ],
+            "evidence": "WB_GameOver @2771 Create WB_Choise_C, @3275 AddToPlayerScreen(0)",
+            "guards": [
+              "always"
+            ],
+            "id": "flow_23",
+            "index": 22,
+            "result": "set game_over_choice=true, focus title_screen in auxiliary WB_Choise",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "op": "set_state",
+                    "target": "game_over_choice",
+                    "value": true
+                  },
+                  {
+                    "op": "present",
+                    "target": "choice"
+                  },
+                  {
+                    "op": "focus",
+                    "target": "game_over.title_screen"
+                  }
+                ],
+                "events": [
+                  "game_over_choice_ready"
+                ],
+                "flow": "flow_23",
+                "guard": "always",
+                "id": "flow_23.choice_ready",
+                "trigger": "game_over_choice_ready"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "confirmed",
+            "trigger": "game_over_choice_ready",
+            "trigger_screens": [
+              "game_over",
+              "choice"
+            ],
+            "trigger_tokens": [
+              "game_over_choice_ready"
+            ]
+          },
+          "target_screens": [
+            "choice",
+            "game_over"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_24",
+          "matched": "flows[23]",
+          "record": {
+            "actions": [
+              {
+                "op": "set_state",
+                "target": "game_over_choice",
+                "value": true
+              },
+              {
+                "op": "present",
+                "target": "choice"
+              },
+              {
+                "op": "focus",
+                "target": "game_over.title_screen"
+              },
+              {
+                "op": "trace",
+                "target": "choice_already_revealed"
+              }
+            ],
+            "events": [
+              "game_over.skip"
+            ],
+            "evidence": "WB_GameOver @2385/@2423 collapse VerticalBox_67/SkipButton; exact timer skip inferred",
+            "guards": [
+              "not game_over_choice",
+              "game_over_choice"
+            ],
+            "id": "flow_24",
+            "index": 23,
+            "result": "first reveals choice; later trace choice_already_revealed",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "op": "set_state",
+                    "target": "game_over_choice",
+                    "value": true
+                  },
+                  {
+                    "op": "present",
+                    "target": "choice"
+                  },
+                  {
+                    "op": "focus",
+                    "target": "game_over.title_screen"
+                  }
+                ],
+                "events": [
+                  "game_over.skip"
+                ],
+                "flow": "flow_24",
+                "guard": "not game_over_choice",
+                "id": "flow_24.skip_reveal",
+                "trigger": "game_over.skip"
+              },
+              {
+                "actions": [
+                  {
+                    "op": "trace",
+                    "target": "choice_already_revealed"
+                  }
+                ],
+                "events": [
+                  "game_over.skip"
+                ],
+                "flow": "flow_24",
+                "guard": "game_over_choice",
+                "id": "flow_24.skip_already",
+                "trigger": "game_over.skip"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "partial",
+            "trigger": "game_over.skip",
+            "trigger_screens": [
+              "game_over"
+            ],
+            "trigger_tokens": [
+              "game_over.skip"
+            ]
+          },
+          "target_screens": [
+            "choice",
+            "game_over"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_25",
+          "matched": "flows[24]",
+          "record": {
+            "actions": [
+              {
+                "op": "trace",
+                "target": "retry"
+              },
+              {
+                "op": "set_state",
+                "target": "reset_progress",
+                "value": true
+              },
+              {
+                "entry": "retry",
+                "op": "replace_root",
+                "target": "main_hud"
+              }
+            ],
+            "events": [
+              "game_over.retry"
+            ],
+            "evidence": "WB_GameOver retry label ResolveRetryButtonText(SYS_05BTN_TTL_000); retry level options unresolved",
+            "guards": [
+              "top == game_over"
+            ],
+            "id": "flow_25",
+            "index": 24,
+            "result": "trace retry reset_progress=true; replace_root main_hud with retry_open_level_options entry=retry",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "op": "trace",
+                    "target": "retry"
+                  },
+                  {
+                    "op": "set_state",
+                    "target": "reset_progress",
+                    "value": true
+                  },
+                  {
+                    "entry": "retry",
+                    "op": "replace_root",
+                    "target": "main_hud"
+                  }
+                ],
+                "events": [
+                  "game_over.retry"
+                ],
+                "flow": "flow_25",
+                "guard": "top == game_over",
+                "id": "flow_25.retry",
+                "trigger": "game_over.retry"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "partial",
+            "trigger": "game_over.retry",
+            "trigger_screens": [
+              "game_over",
+              "main_hud"
+            ],
+            "trigger_tokens": [
+              "game_over.retry"
+            ]
+          },
+          "target_screens": [
+            "game_over",
+            "main_hud"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_26",
+          "matched": "flows[22]",
+          "record": {
+            "actions": [
+              {
+                "op": "set_state",
+                "target": "game_over_choice",
+                "value": true
+              },
+              {
+                "op": "present",
+                "target": "choice"
+              },
+              {
+                "op": "focus",
+                "target": "game_over.title_screen"
+              }
+            ],
+            "events": [
+              "game_over_choice_ready"
+            ],
+            "evidence": "WB_GameOver @2771 Create WB_Choise_C, @3275 AddToPlayerScreen(0)",
+            "guards": [
+              "always"
+            ],
+            "id": "flow_23",
+            "index": 22,
+            "result": "set game_over_choice=true, focus title_screen in auxiliary WB_Choise",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "op": "set_state",
+                    "target": "game_over_choice",
+                    "value": true
+                  },
+                  {
+                    "op": "present",
+                    "target": "choice"
+                  },
+                  {
+                    "op": "focus",
+                    "target": "game_over.title_screen"
+                  }
+                ],
+                "events": [
+                  "game_over_choice_ready"
+                ],
+                "flow": "flow_23",
+                "guard": "always",
+                "id": "flow_23.choice_ready",
+                "trigger": "game_over_choice_ready"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "confirmed",
+            "trigger": "game_over_choice_ready",
+            "trigger_screens": [
+              "game_over",
+              "choice"
+            ],
+            "trigger_tokens": [
+              "game_over_choice_ready"
+            ]
+          },
+          "target_screens": [
+            "game_over",
+            "title"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_27",
+          "matched": "flows[26]",
+          "record": {
+            "actions": [
+              {
+                "op": "push",
+                "target": "choice"
+              },
+              {
+                "op": "clear_state",
+                "target": "choice_outcome"
+              }
+            ],
+            "events": [
+              "choice_requested"
+            ],
+            "evidence": "BCS_MenuRootWidget::OpenChoiceDialog 0x144e3ae00; WB_Choise layout",
+            "guards": [
+              "always"
+            ],
+            "id": "flow_27",
+            "index": 26,
+            "result": "push choice, reset choice_outcome",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "op": "push",
+                    "target": "choice"
+                  },
+                  {
+                    "op": "clear_state",
+                    "target": "choice_outcome"
+                  }
+                ],
+                "events": [
+                  "choice_requested"
+                ],
+                "flow": "flow_27",
+                "guard": "always",
+                "id": "flow_27.choice",
+                "trigger": "choice_requested"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "confirmed",
+            "trigger": "choice_requested",
+            "trigger_screens": [
+              "choice"
+            ],
+            "trigger_tokens": [
+              "choice_requested"
+            ]
+          },
+          "target_screens": [
+            "choice"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_28",
+          "matched": "flows[27]",
+          "record": {
+            "actions": [
+              {
+                "op": "set_state",
+                "target": "choice_outcome",
+                "value": "left"
+              },
+              {
+                "op": "pop"
+              },
+              {
+                "op": "set_state",
+                "target": "choice_outcome",
+                "value": "right"
+              }
+            ],
+            "events": [
+              "choice.left",
+              "choice.right"
+            ],
+            "evidence": "BCS_MenuRootWidget::HandleChoiceDialogResult 0x144e39df0; WB_Choise OnPressed graph",
+            "guards": [
+              "top == choice",
+              "top == choice"
+            ],
+            "id": "flow_28",
+            "index": 27,
+            "result": "set choice_outcome, pop",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "op": "set_state",
+                    "target": "choice_outcome",
+                    "value": "left"
+                  },
+                  {
+                    "op": "pop"
+                  }
+                ],
+                "events": [
+                  "choice.left"
+                ],
+                "flow": "flow_28",
+                "guard": "top == choice",
+                "id": "flow_28.left",
+                "trigger": "choice.left/right"
+              },
+              {
+                "actions": [
+                  {
+                    "op": "set_state",
+                    "target": "choice_outcome",
+                    "value": "right"
+                  },
+                  {
+                    "op": "pop"
+                  }
+                ],
+                "events": [
+                  "choice.right"
+                ],
+                "flow": "flow_28",
+                "guard": "top == choice",
+                "id": "flow_28.right",
+                "trigger": "choice.left/right"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "confirmed",
+            "trigger": "choice.left/right",
+            "trigger_screens": [
+              "choice"
+            ],
+            "trigger_tokens": [
+              "choice.left",
+              "choice.right"
+            ]
+          },
+          "target_screens": [
+            "choice"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_29",
+          "matched": "flows[28]",
+          "record": {
+            "actions": [
+              {
+                "context": "challenge_choice",
+                "op": "push",
+                "target": "choice_simple"
+              },
+              {
+                "op": "clear_state",
+                "target": "choice_outcome"
+              }
+            ],
+            "events": [
+              "challenge_choice_requested"
+            ],
+            "evidence": "WB_Title OpenChoiceDialog(WB_ChoiseSimple_C,...ChallengeChoice,120) @4695; native 0x144e3ae00",
+            "guards": [
+              "always"
+            ],
+            "id": "flow_29",
+            "index": 28,
+            "result": "push choice_simple, reset context/outcome",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "context": "challenge_choice",
+                    "op": "push",
+                    "target": "choice_simple"
+                  },
+                  {
+                    "op": "clear_state",
+                    "target": "choice_outcome"
+                  }
+                ],
+                "events": [
+                  "challenge_choice_requested"
+                ],
+                "flow": "flow_29",
+                "guard": "always",
+                "id": "flow_29.challenge_choice",
+                "trigger": "challenge_choice_requested / title.continue challenge"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "confirmed",
+            "trigger": "challenge_choice_requested / title.continue challenge",
+            "trigger_screens": [
+              "choice_simple"
+            ],
+            "trigger_tokens": [
+              "challenge_choice_requested",
+              "title.continue challenge"
+            ]
+          },
+          "target_screens": [
+            "choice_simple"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_30",
+          "matched": "flows[29]",
+          "record": {
+            "actions": [
+              {
+                "op": "set_state",
+                "target": "choice_outcome",
+                "value": "option"
+              },
+              {
+                "op": "pop"
+              },
+              {
+                "entry": "continue",
+                "op": "replace_root",
+                "target": "main_hud"
+              },
+              {
+                "op": "trace",
+                "target": "level_start"
+              },
+              {
+                "entry": "challenge",
+                "op": "replace_root",
+                "target": "main_hud"
+              }
+            ],
+            "events": [
+              "choice_simple.option"
+            ],
+            "evidence": "WB_Title challenge handlers + r13 routing policy",
+            "guards": [
+              "top == choice_simple and choice_context == challenge_continue",
+              "top == choice_simple and choice_context == challenge_choice",
+              "top == choice_simple"
+            ],
+            "id": "flow_30",
+            "index": 29,
+            "result": "set choice_outcome=option, pop; challenge_continue -> main_hud From=Continue? entry=continue; challenge_choice -> main_hud challenge_map_options; trace level_start",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "op": "set_state",
+                    "target": "choice_outcome",
+                    "value": "option"
+                  },
+                  {
+                    "op": "pop"
+                  },
+                  {
+                    "entry": "continue",
+                    "op": "replace_root",
+                    "target": "main_hud"
+                  },
+                  {
+                    "op": "trace",
+                    "target": "level_start"
+                  }
+                ],
+                "events": [
+                  "choice_simple.option"
+                ],
+                "flow": "flow_30",
+                "guard": "top == choice_simple and choice_context == challenge_continue",
+                "id": "flow_30.option_continue",
+                "trigger": "choice_simple.option"
+              },
+              {
+                "actions": [
+                  {
+                    "op": "set_state",
+                    "target": "choice_outcome",
+                    "value": "option"
+                  },
+                  {
+                    "op": "pop"
+                  },
+                  {
+                    "entry": "challenge",
+                    "op": "replace_root",
+                    "target": "main_hud"
+                  },
+                  {
+                    "op": "trace",
+                    "target": "level_start"
+                  }
+                ],
+                "events": [
+                  "choice_simple.option"
+                ],
+                "flow": "flow_30",
+                "guard": "top == choice_simple and choice_context == challenge_choice",
+                "id": "flow_30.option_challenge",
+                "trigger": "choice_simple.option"
+              },
+              {
+                "actions": [
+                  {
+                    "op": "set_state",
+                    "target": "choice_outcome",
+                    "value": "option"
+                  },
+                  {
+                    "op": "pop"
+                  }
+                ],
+                "events": [
+                  "choice_simple.option"
+                ],
+                "flow": "flow_30",
+                "guard": "top == choice_simple",
+                "id": "flow_30.option",
+                "trigger": "choice_simple.option"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "partial",
+            "trigger": "choice_simple.option",
+            "trigger_screens": [
+              "choice_simple",
+              "main_hud"
+            ],
+            "trigger_tokens": [
+              "choice_simple.option"
+            ]
+          },
+          "target_screens": [
+            "choice_simple",
+            "main_hud"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_31",
+          "matched": "flows[30]",
+          "record": {
+            "actions": [
+              {
+                "op": "set_state",
+                "target": "choice_outcome",
+                "value": "new_game"
+              },
+              {
+                "op": "pop"
+              },
+              {
+                "op": "dispatch",
+                "target": "title.new_game"
+              }
+            ],
+            "events": [
+              "choice_simple.new_game"
+            ],
+            "evidence": "inferred route from WB_Title challenge new-game handlers (StartChallengeNewGame/OpenConfirmDialog ChallengeNewGame)",
+            "guards": [
+              "top == choice_simple"
+            ],
+            "id": "flow_31",
+            "index": 30,
+            "result": "set choice_outcome=new_game, pop, run Title New Game flow",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "op": "set_state",
+                    "target": "choice_outcome",
+                    "value": "new_game"
+                  },
+                  {
+                    "op": "pop"
+                  },
+                  {
+                    "op": "dispatch",
+                    "target": "title.new_game"
+                  }
+                ],
+                "events": [
+                  "choice_simple.new_game"
+                ],
+                "flow": "flow_31",
+                "guard": "top == choice_simple",
+                "id": "flow_31.new_game",
+                "trigger": "choice_simple.new_game"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "partial",
+            "trigger": "choice_simple.new_game",
+            "trigger_screens": [
+              "choice_simple",
+              "title"
+            ],
+            "trigger_tokens": [
+              "choice_simple.new_game"
+            ]
+          },
+          "target_screens": [
+            "choice_simple",
+            "title"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_32",
+          "matched": "flows[31]",
+          "record": {
+            "actions": [
+              {
+                "op": "push",
+                "target": "ending"
+              },
+              {
+                "op": "push",
+                "target": "ending_kari"
+              }
+            ],
+            "events": [
+              "ending_requested",
+              "ending_kari_requested"
+            ],
+            "evidence": "GA_MainGameState_Ending/Ending_01 present; trigger conditions unresolved; WB_Ending_Kari creates GameOver @45",
+            "guards": [
+              "always",
+              "always"
+            ],
+            "id": "flow_32",
+            "index": 31,
+            "result": "push ending (Ending_02) / ending_kari (Ending_01)",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "op": "push",
+                    "target": "ending"
+                  }
+                ],
+                "events": [
+                  "ending_requested"
+                ],
+                "flow": "flow_32",
+                "guard": "always",
+                "id": "flow_32.ending",
+                "trigger": "ending_requested / ending_kari_requested"
+              },
+              {
+                "actions": [
+                  {
+                    "op": "push",
+                    "target": "ending_kari"
+                  }
+                ],
+                "events": [
+                  "ending_kari_requested"
+                ],
+                "flow": "flow_32",
+                "guard": "always",
+                "id": "flow_32.ending_kari",
+                "trigger": "ending_requested / ending_kari_requested"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "partial",
+            "trigger": "ending_requested / ending_kari_requested",
+            "trigger_screens": [
+              "ending",
+              "ending_kari"
+            ],
+            "trigger_tokens": [
+              "ending_requested",
+              "ending_kari_requested"
+            ]
+          },
+          "target_screens": [
+            "ending",
+            "ending_kari"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_33",
+          "matched": "flows[32]",
+          "record": {
+            "actions": [
+              {
+                "op": "pop"
+              },
+              {
+                "op": "push",
+                "target": "game_over"
+              }
+            ],
+            "events": [
+              "ending_kari_finished"
+            ],
+            "evidence": "confirmed T28; WB_Ending_Kari @15 RemoveFromParent, @45 Create WB_GameOver_C, @98 AddToPlayerScreen(0)",
+            "guards": [
+              "top == ending_kari"
+            ],
+            "id": "flow_33",
+            "index": 32,
+            "result": "pop ending_kari, push game_over",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "op": "pop"
+                  },
+                  {
+                    "op": "push",
+                    "target": "game_over"
+                  }
+                ],
+                "events": [
+                  "ending_kari_finished"
+                ],
+                "flow": "flow_33",
+                "guard": "top == ending_kari",
+                "id": "flow_33.ending_kari_finished",
+                "trigger": "ending_kari_finished"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "confirmed",
+            "trigger": "ending_kari_finished",
+            "trigger_screens": [
+              "ending_kari",
+              "game_over"
+            ],
+            "trigger_tokens": [
+              "ending_kari_finished"
+            ]
+          },
+          "target_screens": [
+            "ending_kari",
+            "game_over"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_34",
+          "matched": "flows[33]",
+          "record": {
+            "actions": [
+              {
+                "op": "replace_root",
+                "target": "title"
+              },
+              {
+                "op": "clear_state",
+                "target": "blocks_game_menu"
+              },
+              {
+                "op": "clear_state",
+                "target": "game_over_choice"
+              },
+              {
+                "op": "clear_state",
+                "target": "reset_progress"
+              },
+              {
+                "detail": "return_to_title",
+                "op": "trace",
+                "target": "ending_policy"
+              }
+            ],
+            "events": [
+              "ending_finished"
+            ],
+            "evidence": "policy; WB_Ending has no buttons",
+            "guards": [
+              "top == ending"
+            ],
+            "id": "flow_34",
+            "index": 33,
+            "result": "replace_root title, clear in-game flags, trace policy=return_to_title",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "op": "replace_root",
+                    "target": "title"
+                  },
+                  {
+                    "op": "clear_state",
+                    "target": "blocks_game_menu"
+                  },
+                  {
+                    "op": "clear_state",
+                    "target": "game_over_choice"
+                  },
+                  {
+                    "op": "clear_state",
+                    "target": "reset_progress"
+                  },
+                  {
+                    "detail": "return_to_title",
+                    "op": "trace",
+                    "target": "ending_policy"
+                  }
+                ],
+                "events": [
+                  "ending_finished"
+                ],
+                "flow": "flow_34",
+                "guard": "top == ending",
+                "id": "flow_34.ending_finished",
+                "trigger": "ending_finished"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "partial",
+            "trigger": "ending_finished",
+            "trigger_screens": [
+              "ending",
+              "title"
+            ],
+            "trigger_tokens": [
+              "ending_finished"
+            ]
+          },
+          "target_screens": [
+            "ending",
+            "title"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_35",
+          "matched": "flows[34]",
+          "record": {
+            "actions": [
+              {
+                "op": "push",
+                "target": "tips"
+              },
+              {
+                "op": "set_state",
+                "target": "tips_page",
+                "value": 0
+              },
+              {
+                "op": "pop"
+              },
+              {
+                "op": "trace",
+                "target": "tips_next_wrap"
+              },
+              {
+                "op": "trace",
+                "target": "tips_prev_wrap"
+              }
+            ],
+            "events": [
+              "tip_requested",
+              "tips.back",
+              "tips.next_page",
+              "tips.prev_page"
+            ],
+            "evidence": "CS_Search_Tips -> BCS_ChobiCommand_ShowTipsList(WidgetClass=WB_TipsList_C); BCS_TipsListWidget::OnReadClosed 0x144e94080; layout defaults EntriesPerPage=18, ColumnCount=3, TipsData=DA_Tips",
+            "guards": [
+              "always",
+              "top == tips",
+              "top == tips",
+              "top == tips"
+            ],
+            "id": "flow_35",
+            "index": 34,
+            "result": "push tips with tips_page=0; next/prev wrap; Back pops",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "op": "push",
+                    "target": "tips"
+                  },
+                  {
+                    "op": "set_state",
+                    "target": "tips_page",
+                    "value": 0
+                  }
+                ],
+                "events": [
+                  "tip_requested"
+                ],
+                "flow": "flow_35",
+                "guard": "always",
+                "id": "flow_35.tips",
+                "trigger": "tip_requested"
+              },
+              {
+                "actions": [
+                  {
+                    "op": "pop"
+                  }
+                ],
+                "events": [
+                  "tips.back"
+                ],
+                "flow": "flow_35",
+                "guard": "top == tips",
+                "id": "flow_35.back",
+                "trigger": "tip_requested"
+              },
+              {
+                "actions": [
+                  {
+                    "op": "trace",
+                    "target": "tips_next_wrap"
+                  }
+                ],
+                "events": [
+                  "tips.next_page"
+                ],
+                "flow": "flow_35",
+                "guard": "top == tips",
+                "id": "flow_35.next_page",
+                "trigger": "tip_requested"
+              },
+              {
+                "actions": [
+                  {
+                    "op": "trace",
+                    "target": "tips_prev_wrap"
+                  }
+                ],
+                "events": [
+                  "tips.prev_page"
+                ],
+                "flow": "flow_35",
+                "guard": "top == tips",
+                "id": "flow_35.prev_page",
+                "trigger": "tip_requested"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "resolved_by_p10",
+            "trigger": "tip_requested",
+            "trigger_screens": [
+              "tips"
+            ],
+            "trigger_tokens": [
+              "tip_requested"
+            ]
+          },
+          "target_screens": [
+            "tips"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_36",
+          "matched": "flows[35]",
+          "record": {
+            "actions": [
+              {
+                "op": "push",
+                "target": "comic"
+              },
+              {
+                "op": "set_state",
+                "target": "comic_skip_armed",
+                "value": false
+              },
+              {
+                "op": "set_state",
+                "target": "comic_skip_armed",
+                "value": true
+              },
+              {
+                "op": "trace",
+                "target": "comic_skip_subsystem"
+              }
+            ],
+            "events": [
+              "comic_requested",
+              "comic.skip"
+            ],
+            "evidence": "Chobi commands StartComic/StartComicNoSkip/EndComic; BCS_ChobiComicSkipSubsystem CanSkip 0x144d55d60 / RequestSkip 0x144d56180 (byte +0x60=1, SE Skip, world call 0x14448aef0(...,1)) / NotifyComicStarted 0x144d560c0 / NotifyComicEnded 0x144d56080",
+            "guards": [
+              "always",
+              "top == comic"
+            ],
+            "id": "flow_36",
+            "index": 35,
+            "result": "push comic, comic_skip_armed=false; skip -> native skip subsystem",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "op": "push",
+                    "target": "comic"
+                  },
+                  {
+                    "op": "set_state",
+                    "target": "comic_skip_armed",
+                    "value": false
+                  }
+                ],
+                "events": [
+                  "comic_requested"
+                ],
+                "flow": "flow_36",
+                "guard": "always",
+                "id": "flow_36.comic",
+                "trigger": "comic_requested"
+              },
+              {
+                "actions": [
+                  {
+                    "op": "set_state",
+                    "target": "comic_skip_armed",
+                    "value": true
+                  },
+                  {
+                    "op": "trace",
+                    "target": "comic_skip_subsystem"
+                  }
+                ],
+                "events": [
+                  "comic.skip"
+                ],
+                "flow": "flow_36",
+                "guard": "top == comic",
+                "id": "flow_36.skip",
+                "trigger": "comic_requested"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "partial",
+            "trigger": "comic_requested",
+            "trigger_screens": [
+              "comic"
+            ],
+            "trigger_tokens": [
+              "comic_requested"
+            ]
+          },
+          "target_screens": [
+            "comic"
+          ],
+          "target_screens_not_in_record": []
+        },
+        {
+          "id": "flow_37",
+          "matched": "flows[36]",
+          "record": {
+            "actions": [
+              {
+                "op": "pop"
+              }
+            ],
+            "events": [
+              "comic_finished"
+            ],
+            "evidence": "BCS_ChobiComicSkipSubsystem::NotifyComicEnded 0x144d56080; WB_ComicEvent @1119 RemoveFromParent",
+            "guards": [
+              "top == comic"
+            ],
+            "id": "flow_37",
+            "index": 36,
+            "result": "pop comic (requires active comic)",
+            "rules": [
+              {
+                "actions": [
+                  {
+                    "op": "pop"
+                  }
+                ],
+                "events": [
+                  "comic_finished"
+                ],
+                "flow": "flow_37",
+                "guard": "top == comic",
+                "id": "flow_37.comic_finished",
+                "trigger": "comic_finished"
+              }
+            ],
+            "state_machine_refs": [],
+            "status": "partial",
+            "trigger": "comic_finished",
+            "trigger_screens": [
+              "comic"
+            ],
+            "trigger_tokens": [
+              "comic_finished"
+            ]
+          },
+          "target_screens": [
+            "comic"
+          ],
+          "target_screens_not_in_record": []
+        }
+      ],
+      "expected": 37,
+      "extra": [],
+      "matched": 37,
+      "missing": [],
+      "records_in_flow_sections": 37
+    },
+    "navigation": {
+      "expected_unique_bindings": 27,
+      "explicit_edges_expected": 18,
+      "explicit_edges_missing": [],
+      "matched": 27,
+      "missing": [],
+      "records_in_nav_sections": 0,
+      "runtime_overrides_expected": 5,
+      "runtime_overrides_missing": []
+    },
+    "screens": {
+      "expected": 18,
+      "missing": [],
+      "records_in_screen_sections": 18,
+      "seen": 18,
+      "seen_ids": [
+        "boot",
+        "choice",
+        "choice_simple",
+        "comic",
+        "credits",
+        "difficulty_select",
+        "ending",
+        "ending_kari",
+        "game_menu",
+        "game_menu_quit",
+        "game_over",
+        "language_select",
+        "main_hud",
+        "settings",
+        "settings_confirm",
+        "tips",
+        "title",
+        "trick_list"
+      ]
+    },
+    "state_machine_refs_missing": [],
+    "timers": {
+      "expected_handle_op_keys": 8,
+      "expected_handle_ops": 14,
+      "expected_sites": 5,
+      "handle_ops_note": "p53 records 14 handle ops over 8 distinct (package, handle_var, call-kind) keys; coverage is audited at key granularity with expected occurrence counts",
+      "matched_handle_op_keys": 8,
+      "matched_sites": 5,
+      "missing_handle_op_keys": [],
+      "missing_handle_ops": [],
+      "missing_sites": [],
+      "records_in_timer_sections": 0
+    }
+  },
+  "generator": "tools/ui/p18_agent49_audit.py",
+  "schema": "dgps4.p18_agent49_flow_audit/1",
+  "status": "pass",
+  "summary_reconciliation": {
+    "independent_counts": {
+      "animation_packages": 33,
+      "bytecode_animation_calls": 92,
+      "flows": 37,
+      "named_animations": 77,
+      "navigation_explicit_edges": 18,
+      "navigation_rule_directions": 22,
+      "navigation_runtime_overrides": 5,
+      "navigation_unique_bindings": 27,
+      "screens": 18,
+      "timer_handle_op_keys": 8,
+      "timer_handle_ops": 14,
+      "timer_sites": 5,
+      "timer_sites_plus_ops": 19
+    },
+    "note": "compare owner summary numbers in bindings_schema_snapshot.summary_numbers against independent_counts; '12 enter anims' and '33 nav' and '16 timers' need the owner generator's definitions to reconcile.",
+    "owner_claims": {
+      "enter_animations": 12,
+      "flows": 37,
+      "navigation": 33,
+      "timers": 16
+    },
+    "status": "pending_schema_review"
+  }
+}

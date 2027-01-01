@@ -5,7 +5,6 @@ file(MAKE_DIRECTORY ${DG_UI_TEST_OUTPUT_DIR})
 set(DG_UI_TEST_SOURCES
     ui_tests_main.cpp
     test_utf8.cpp
-    test_bitmap_font.cpp
     test_font_face.cpp
     test_font_stack.cpp
     test_glyph_atlas.cpp
@@ -13,7 +12,17 @@ set(DG_UI_TEST_SOURCES
     test_unicode_coverage.cpp
     test_ui_runtime.cpp
     test_ui_extracted_screen.cpp
+    test_ui_native_overkill_bonus.cpp
     test_ui_screens.cpp
+    test_ui_real_renderer.cpp
+    test_ui_real_sprite.cpp
+    test_ui_navigation.cpp
+    test_ui_animation.cpp
+    test_ui_flow_runtime.cpp
+    test_ui_runtime_content.cpp
+    test_ui_p88_runtime_content.cpp
+    test_ui_p18_agent43_preconstruct.cpp
+    test_ui_p18_agent12_title_state.cpp
 )
 if(DG_UI_D04_AVAILABLE)
     list(APPEND DG_UI_TEST_SOURCES test_d04_render_sink.cpp test_ui2d_scene.cpp)
@@ -42,6 +51,22 @@ if(MSVC)
     target_compile_options(dg_ui_screen_demo PRIVATE /utf-8)
 endif()
 
+if(DG_UI_REAL_ASSETS_AVAILABLE)
+    add_executable(dg_ui_real_demo ${CMAKE_CURRENT_SOURCE_DIR}/../demo/real_screen_demo.cpp)
+    target_link_libraries(dg_ui_real_demo PRIVATE dg_ui)
+    target_compile_definitions(dg_ui_real_demo PRIVATE DG_UI_REPO_ROOT="${DG_UI_REPO_ROOT}")
+    if(MSVC)
+        target_compile_options(dg_ui_real_demo PRIVATE /utf-8)
+    endif()
+
+    add_executable(dg_ui_real_flow_demo ${CMAKE_CURRENT_SOURCE_DIR}/../demo/real_flow_demo.cpp)
+    target_link_libraries(dg_ui_real_flow_demo PRIVATE dg_ui)
+    target_compile_definitions(dg_ui_real_flow_demo PRIVATE DG_UI_REPO_ROOT="${DG_UI_REPO_ROOT}")
+    if(MSVC)
+        target_compile_options(dg_ui_real_flow_demo PRIVATE /utf-8)
+    endif()
+endif()
+
 add_test(NAME dg_ui_tests
     COMMAND dg_ui_tests --out-dir ${DG_UI_TEST_OUTPUT_DIR})
 
@@ -64,11 +89,9 @@ add_test(NAME dg_ui_title_golden_ppm_check
         -P ${CMAKE_CURRENT_SOURCE_DIR}/check_ppm.cmake)
 set_tests_properties(dg_ui_title_golden_ppm_check PROPERTIES DEPENDS dg_ui_tests)
 
-add_test(NAME dg_ui_title_golden_match
-    COMMAND ${CMAKE_COMMAND} -E compare_files
-        ${DG_UI_TEST_OUTPUT_DIR}/r06_title_golden.ppm
-        ${DG_UI_REPO_ROOT}/docs/artifacts/r06_title_golden.ppm)
-set_tests_properties(dg_ui_title_golden_match PROPERTIES DEPENDS dg_ui_tests)
+# New host-font frames are checked for dimensions and in-test determinism;
+# exact comparison against the historical 5x7-font artifact is intentionally
+# not part of ctest because sfnt pixels differ across hosts (Arial vs DejaVu).
 
 if(DG_UI_D04_AVAILABLE)
     add_test(NAME dg_ui_render_sample_d04

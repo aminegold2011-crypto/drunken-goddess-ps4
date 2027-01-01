@@ -1,0 +1,9 @@
+$ C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe device_signoff_agent58.py --out device_evaluator_evidence_agent58.json --truth-out signoff_12gate_truth_agent58.json
+P85-AGENT58 device evaluator evidence: checks=44/46 failed=2 hardware_gates pass=0 pending=12 fail=0
+P85-AGENT58 signoff truth audit: checks=2/4 truthful_pending=False stale_doc_findings=16
+FAILED signoff_required_truth_statements_present
+FAILED signoff_zero_real_console_evidence_inventory
+wrote .\analysis\release_gate\final.refresh_staging\device_evaluator_evidence_agent58.json sha256=e14ece96f0c0389ea1f04bedc349cd6297ffbdb9531ea3741b7149224eb55575
+wrote .\analysis\release_gate\final.refresh_staging\signoff_12gate_truth_agent58.json sha256=e1a40cd515afa348aaa772803a36a12991e41c46ef02fee2b8053ca1d2bbbd36
+
+[exit_code=1]

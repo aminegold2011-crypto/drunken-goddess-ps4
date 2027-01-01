@@ -1,0 +1,1052 @@
+{
+  "agent": "agent-34 (p89 owner)",
+  "artifacts": {
+    "agent_done.json": {
+      "bytes": 262,
+      "path": "analysis/parity/p89_live_capture_a34/agent_done.json",
+      "raw_bytes": 262,
+      "raw_sha256": "be84e960af53f172450075eed7d3c28194d8cabc8ce5d0133d851e985d167be1",
+      "repo_lf_normalized": false,
+      "sha256": "be84e960af53f172450075eed7d3c28194d8cabc8ce5d0133d851e985d167be1"
+    },
+    "bundle_verify.json": {
+      "bytes": 4128,
+      "path": "analysis/parity/p89_live_capture_a34/bundle_verify.json",
+      "raw_bytes": 4128,
+      "raw_sha256": "4c937d6516adff5d2547e653310d8adf978d0f9fbea99ad81e4e5144f9fa7b5f",
+      "repo_lf_normalized": false,
+      "sha256": "4c937d6516adff5d2547e653310d8adf978d0f9fbea99ad81e4e5144f9fa7b5f"
+    },
+    "env.json": {
+      "bytes": 1658,
+      "path": "analysis/parity/p89_live_capture_a34/env.json",
+      "raw_bytes": 1658,
+      "raw_sha256": "b3687d659e1b4265c9cd2f8b3a206fca3dd1079ea1b5718653a1329b046d189e",
+      "repo_lf_normalized": false,
+      "sha256": "b3687d659e1b4265c9cd2f8b3a206fca3dd1079ea1b5718653a1329b046d189e"
+    },
+    "run_config.json": {
+      "bytes": 963,
+      "path": "analysis/parity/p89_live_capture_a34/run_config.json",
+      "raw_bytes": 982,
+      "raw_sha256": "2909d59e344579a668e2e1c4ef79031bf4eb918bac3e07aae5cb1ced53d2e669",
+      "repo_lf_normalized": true,
+      "sha256": "f3fb2af3d8afb51584ae950ce4797e1f2172ac5a8367810c996efd824076b562"
+    },
+    "trace.jsonl": {
+      "bytes": 65197,
+      "path": "analysis/parity/p89_live_capture_a34/trace.jsonl",
+      "raw_bytes": 65197,
+      "raw_sha256": "22315cab9b30e600e844917963bd0f4337da817ec3a046e6b640d46350db17b0",
+      "repo_lf_normalized": false,
+      "sha256": "22315cab9b30e600e844917963bd0f4337da817ec3a046e6b640d46350db17b0"
+    }
+  },
+  "bundle_publication_verify": {
+    "command": "python tools/rev/capture/p49_evidence.py publish --run <raw_run> --bundle <work_bundle> --scenario tools/rev/capture/scenarios/boot_title.json; python tools/rev/capture/p49_verify_independent.py --bundle <work_bundle> --min-shots 13 --json-out bundle_verify.json",
+    "result": {
+      "bundle": "C:\\dgps4-a34\\work\\p89\\bundle_a34",
+      "coverage": [
+        {
+          "height": 540,
+          "png_bytes": 56167,
+          "png_sha256": "bb1cd2ebae072b6de220193df7af5cb40816f4b694a75eadc55e42ad1e6b925d",
+          "state": "lang_select",
+          "tag": "01_lang_select",
+          "width": 960
+        },
+        {
+          "height": 540,
+          "png_bytes": 51556,
+          "png_sha256": "5bb239502a1182e0a0f8bb0a4e7f65e1248fb2ace8c82838c67a8f7093073701",
+          "state": "lang_select_hover",
+          "tag": "02_lang_select_confirm_hover",
+          "width": 960
+        },
+        {
+          "height": 540,
+          "png_bytes": 28875,
+          "png_sha256": "2563fcde6d6fbaf3dea31bbfdef03cb6aac32b01e3650dced67db98c09fb4328",
+          "state": "legal_notice",
+          "tag": "03_legal_notice",
+          "width": 960
+        },
+        {
+          "height": 540,
+          "png_bytes": 61088,
+          "png_sha256": "47cf5c3132216146991a1226a3df94acdcd30d86b1ebe90aeab7c2c04d89ce94",
+          "state": "splash_alliance",
+          "tag": "04_splash_alliance",
+          "width": 960
+        },
+        {
+          "height": 540,
+          "png_bytes": 424635,
+          "png_sha256": "2df484db961f256b65f3caf2e4ec6fba77abe23b8dccf636b72e36eb1d0c0de5",
+          "state": "boot_video_card",
+          "tag": "04b_boot_video_card",
+          "width": 960
+        },
+        {
+          "height": 540,
+          "png_bytes": 535137,
+          "png_sha256": "52b13a325427d9f7b33b10c9d895d68b3990674575cdfecc8c5e21a1f383a4a0",
+          "state": "title",
+          "tag": "05_title",
+          "width": 960
+        },
+        {
+          "height": 540,
+          "png_bytes": 350507,
+          "png_sha256": "2e080b87c84c8502f9b699cb8537a7c8bb2987ff5c6d939f64c23d5fb6ef5493",
+          "state": "settings_general",
+          "tag": "06_settings_general",
+          "width": 960
+        },
+        {
+          "height": 540,
+          "png_bytes": 371082,
+          "png_sha256": "b6ff83b76b2a0e54caa38cc14ad4372ad524bd85d7f4a205abef839714ad9359",
+          "state": "settings_sound",
+          "tag": "07_settings_sound",
+          "width": 960
+        },
+        {
+          "height": 540,
+          "png_bytes": 414323,
+          "png_sha256": "9839f18427c716ac28cb7c5a7ca0ce6f4f83edd937d172c94d88cd6dea528a4a",
+          "state": "settings_language",
+          "tag": "08_settings_language",
+          "width": 960
+        },
+        {
+          "height": 540,
+          "png_bytes": 554094,
+          "png_sha256": "4d38030dc12054f6cb8b19b995c060d55a604e0741a361e479338205b3f8badd",
+          "state": "title",
+          "tag": "09_title_after_settings",
+          "width": 960
+        },
+        {
+          "height": 540,
+          "png_bytes": 415863,
+          "png_sha256": "c69b7889f6a664bf7d2af1509769c196c0a03337213480901b35792d30fe573b",
+          "state": "difficulty",
+          "tag": "10_difficulty",
+          "width": 960
+        },
+        {
+          "height": 540,
+          "png_bytes": 315094,
+          "png_sha256": "4cce7d967f7398500c742159e8dee936275233bd64b6aa59730baa5612726b3a",
+          "state": "opening_quote",
+          "tag": "11_opening_quote",
+          "width": 960
+        },
+        {
+          "height": 540,
+          "png_bytes": 321873,
+          "png_sha256": "8ff920664f95d1d83be1e518607165b5de67b89979eb2b832daf6e82618256f4",
+          "state": "opening_cutscene",
+          "tag": "12_opening_cutscene",
+          "width": 960
+        }
+      ],
+      "distinct_pixel_frames": 13,
+      "env": {
+        "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+        "fresh_userdata": true,
+        "game_args": "-windowed -ResX=960 -ResY=540 -WinX=0 -WinY=0 -d3d11 -AllowSoftwareRendering -nosplash",
+        "host": "runnervm4wwbs",
+        "screen": [
+          1024,
+          768
+        ],
+        "user": "runneradmin",
+        "userdata_seed": null
+      },
+      "errors": [],
+      "kind": "plan",
+      "max_png_bytes": 554094,
+      "ok": true,
+      "scenario": {
+        "name": "p49_owner_boot_title_960x540",
+        "schema": "dgps4.capture_plan/1",
+        "steps": 51
+      },
+      "shots": 13,
+      "total_png_bytes": 3900294,
+      "trace": {
+        "input_modes": [
+          "sendinput"
+        ],
+        "inputs": 11,
+        "records": 218,
+        "screenshots": 13,
+        "session_end": {
+          "elapsed_ms": 110351,
+          "error": null,
+          "records": 216,
+          "schema": "dgps4.capture_trace/1",
+          "seq": 217,
+          "shots": 13,
+          "status": "ok",
+          "t_ms": 110537,
+          "ts_utc": "2026-12-30T17:03:49.589Z",
+          "type": "session_end"
+        },
+        "types": {
+          "focus": 24,
+          "input": 11,
+          "poll": 34,
+          "process_launch": 1,
+          "process_terminated": 1,
+          "screenshot": 13,
+          "session_end": 1,
+          "session_start": 1,
+          "step_begin": 51,
+          "step_end": 51,
+          "step_result": 13,
+          "userdata_reset": 1,
+          "wait_done": 14,
+          "window_found": 1,
+          "window_positioned": 1
+        }
+      }
+    },
+    "tool": "tools/rev/capture/p49_verify_independent.py"
+  },
+  "cache": {
+    "exe": {
+      "bytes": 151393064,
+      "path": "C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    },
+    "pak": {
+      "bytes": 592471391,
+      "path": "C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+      "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+    },
+    "ucas": {
+      "bytes": 390163568,
+      "path": "C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.ucas",
+      "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b"
+    },
+    "utoc": {
+      "bytes": 849459,
+      "path": "C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.utoc",
+      "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0"
+    }
+  },
+  "checks": {
+    "all_screenshots_960x540": {
+      "detail": [
+        [
+          960,
+          540
+        ]
+      ],
+      "ok": true
+    },
+    "all_shots_have_ref_sig_and_within_mad_6": {
+      "detail": 3.4265,
+      "ok": true
+    },
+    "bundle_verify_ok": {
+      "detail": {
+        "distinct_pixel_frames": 13,
+        "errors": [],
+        "max_png_bytes": 554094,
+        "ok": true,
+        "shots": 13,
+        "total_png_bytes": 3900294
+      },
+      "ok": true
+    },
+    "cache_exe_matches_env_path_bytes": {
+      "detail": {
+        "cache_bytes": 151393064,
+        "env_bytes": 151393064
+      },
+      "ok": true
+    },
+    "cache_exe_sha256_pinned": {
+      "detail": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "ok": true
+    },
+    "copy_matches_repo_lf_agent_done.json": {
+      "detail": {
+        "committed_sha256": "be84e960af53f172450075eed7d3c28194d8cabc8ce5d0133d851e985d167be1",
+        "normalized": false,
+        "raw_sha256": "be84e960af53f172450075eed7d3c28194d8cabc8ce5d0133d851e985d167be1"
+      },
+      "ok": true
+    },
+    "copy_matches_repo_lf_bundle_verify.json": {
+      "detail": {
+        "committed_sha256": "4c937d6516adff5d2547e653310d8adf978d0f9fbea99ad81e4e5144f9fa7b5f",
+        "normalized": false,
+        "raw_sha256": "4c937d6516adff5d2547e653310d8adf978d0f9fbea99ad81e4e5144f9fa7b5f"
+      },
+      "ok": true
+    },
+    "copy_matches_repo_lf_env.json": {
+      "detail": {
+        "committed_sha256": "b3687d659e1b4265c9cd2f8b3a206fca3dd1079ea1b5718653a1329b046d189e",
+        "normalized": false,
+        "raw_sha256": "b3687d659e1b4265c9cd2f8b3a206fca3dd1079ea1b5718653a1329b046d189e"
+      },
+      "ok": true
+    },
+    "copy_matches_repo_lf_run_config.json": {
+      "detail": {
+        "committed_sha256": "f3fb2af3d8afb51584ae950ce4797e1f2172ac5a8367810c996efd824076b562",
+        "normalized": true,
+        "raw_sha256": "2909d59e344579a668e2e1c4ef79031bf4eb918bac3e07aae5cb1ced53d2e669"
+      },
+      "ok": true
+    },
+    "copy_matches_repo_lf_trace.jsonl": {
+      "detail": {
+        "committed_sha256": "22315cab9b30e600e844917963bd0f4337da817ec3a046e6b640d46350db17b0",
+        "normalized": false,
+        "raw_sha256": "22315cab9b30e600e844917963bd0f4337da817ec3a046e6b640d46350db17b0"
+      },
+      "ok": true
+    },
+    "env_exe_sha256_pinned": {
+      "detail": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "ok": true
+    },
+    "nearest_sig_margins_positive": {
+      "detail": [
+        {
+          "mad": 0.395,
+          "runner_mad": 6.938,
+          "runner_up": "07_settings_sound",
+          "target": "06_settings_general"
+        },
+        {
+          "mad": 0.727,
+          "runner_mad": 6.451,
+          "runner_up": "08_settings_language",
+          "target": "07_settings_sound"
+        },
+        {
+          "mad": 1.03,
+          "runner_mad": 6.47,
+          "runner_up": "07_settings_sound",
+          "target": "08_settings_language"
+        },
+        {
+          "mad": 0.329,
+          "runner_mad": 12.566,
+          "runner_up": "06_settings_general",
+          "target": "10_difficulty"
+        }
+      ],
+      "ok": true
+    },
+    "run_status_ok": {
+      "detail": {
+        "elapsed_ms": 110529,
+        "error": null,
+        "finished_utc": "2026-12-30T17:03:49.767Z",
+        "out": "C:\\dgps4-a34\\work\\p89\\boot_title_run",
+        "records": 219,
+        "shots": 13,
+        "status": "ok",
+        "trace": "C:\\dgps4-a34\\work\\p89\\boot_title_run\\trace.jsonl"
+      },
+      "ok": true
+    },
+    "semantic_input_sequence_equal": {
+      "detail": {
+        "committed": 11,
+        "fresh": 11
+      },
+      "ok": true
+    },
+    "semantic_record_type_counts_equal_excluding_poll_samples": {
+      "detail": {
+        "committed_poll": 32,
+        "fresh_poll": 34,
+        "poll_delta": 2
+      },
+      "ok": true
+    },
+    "semantic_screenshot_state_sequence_equal": {
+      "detail": null,
+      "ok": true
+    },
+    "semantic_screenshot_tag_sequence_equal": {
+      "detail": {
+        "committed": 13,
+        "fresh": 13
+      },
+      "ok": true
+    },
+    "semantic_step_op_sequence_equal": {
+      "detail": {
+        "committed": 51,
+        "fresh": 51
+      },
+      "ok": true
+    },
+    "shots_count_13": {
+      "detail": 13,
+      "ok": true
+    },
+    "shots_match_done_count": {
+      "detail": {
+        "done": 13,
+        "trace": 13
+      },
+      "ok": true
+    },
+    "sig_wait_gates_within_mad_6": {
+      "detail": 3.769,
+      "ok": true
+    },
+    "trace_no_error_records": {
+      "detail": 0,
+      "ok": true
+    },
+    "trace_seq_contiguous": {
+      "detail": 218,
+      "ok": true
+    }
+  },
+  "checks_passed": 23,
+  "checks_total": 23,
+  "command": {
+    "agent_argv": [
+      "C:\\dgps4-a34\\repo\\tools\\rev\\capture\\p49_capture.py",
+      "--mode",
+      "plan",
+      "--out",
+      "C:\\dgps4-a34\\work\\p89\\boot_title_run",
+      "--exe",
+      "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "--args",
+      "-windowed -ResX=960 -ResY=540 -WinX=0 -WinY=0 -d3d11 -AllowSoftwareRendering -nosplash",
+      "--capture-method",
+      "screen",
+      "--input-mode",
+      "auto",
+      "--plan",
+      "C:\\dgps4-a34\\repo\\tools\\rev\\capture\\scenarios\\boot_title.json",
+      "--sigs",
+      "C:\\dgps4-a34\\repo\\tools\\rev\\capture\\sigs\\boot_title.json",
+      "--fresh-userdata"
+    ],
+    "driver": "tools/rev/capture/p49_capture.py (via tools/rev/capture/run_in_session.ps1 -Mode Plan)",
+    "plan": "tools/rev/capture/scenarios/boot_title.json",
+    "run_config": {
+      "bootSigsFile": "",
+      "captureMethod": "screen",
+      "ctlDir": "C:\\dgps4-a37\\work\\p49\\ctl",
+      "driver": "C:\\dgps4-a34\\repo\\tools\\rev\\capture\\p49_capture.py",
+      "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "freshUserdata": true,
+      "gameArgs": "-windowed -ResX=960 -ResY=540 -WinX=0 -WinY=0 -d3d11 -AllowSoftwareRendering -nosplash",
+      "inputMode": "auto",
+      "mode": "Plan",
+      "outDir": "C:\\dgps4-a34\\work\\p89\\boot_title_run",
+      "ownerSigsFile": "",
+      "planFile": "C:\\dgps4-a34\\repo\\tools\\rev\\capture\\scenarios\\boot_title.json",
+      "python": "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+      "refsFile": "",
+      "scenarioScript": "C:\\dgps4-a34\\repo\\tools\\rev\\capture\\p49_scenario_b.py",
+      "seedDir": "",
+      "sigsFile": "C:\\dgps4-a34\\repo\\tools\\rev\\capture\\sigs\\boot_title.json"
+    },
+    "sigs": "tools/rev/capture/sigs/boot_title.json",
+    "task_name": "DG_P89_A34"
+  },
+  "environment": {
+    "capture_method": "screen",
+    "captured_utc": "2026-12-30T17:01:59.052Z",
+    "fresh_userdata": true,
+    "game_args": "-windowed -ResX=960 -ResY=540 -WinX=0 -WinY=0 -d3d11 -AllowSoftwareRendering -nosplash",
+    "host": "runnervm4wwbs",
+    "input_mode": "auto",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "screen": [
+      1024,
+      768
+    ],
+    "trace_schema": "dgps4.capture_trace/1",
+    "user": "runneradmin",
+    "windows": "Windows-2022Server-10.0.20348-SP0"
+  },
+  "exe": {
+    "bytes": 151393064,
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sha256_env": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "sha256_pinned": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "sha256_verified_on_disk": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "limitations": [
+    "PNG frames are not committed to git (original game imagery; rule 3). Per-shot PNG SHA-256 and sizes are recorded here and present in trace.jsonl; the raw run directory on agent-34 retains the 13 PNGs.",
+    "Reference-signature MAD is computed from the trace 'sig' field (16x9 luma grid) vs tools/rev/capture/sigs/boot_title.json; pixel-level differences between runs are documented by agent-38 independent audit (pixel differ 0.03%-50.6% due to animation/video phase).",
+    "agent_done.json 'records' is the driver's counter (trace lines + 1, 219 vs 218); the raw trace.jsonl has contiguous seq 1..218 and matches the committed p49 capture's 216-line convention (done records 217).",
+    "Raw capture timestamps/wall-clock durations are not deterministic; only counts, sequences and hashes of copied files are reproducible facts."
+  ],
+  "max_ref_sig_mad": 3.4265,
+  "max_sig_wait_mad": 3.769,
+  "ok": true,
+  "run": {
+    "done_records_field": 219,
+    "elapsed_ms": 110529,
+    "error": null,
+    "finished_utc": "2026-12-30T17:03:49.767Z",
+    "first_record_ts_utc": "2026-12-30T17:01:59.237Z",
+    "last_record": {
+      "pid": 4632,
+      "rc": 1,
+      "schema": "dgps4.capture_trace/1",
+      "seq": 218,
+      "t_ms": 110708,
+      "ts_utc": "2026-12-30T17:03:49.761Z",
+      "type": "process_terminated"
+    },
+    "last_record_ts_utc": "2026-12-30T17:03:49.761Z",
+    "record_type_counts": {
+      "focus": 24,
+      "input": 11,
+      "poll": 34,
+      "process_launch": 1,
+      "process_terminated": 1,
+      "screenshot": 13,
+      "session_end": 1,
+      "session_start": 1,
+      "step_begin": 51,
+      "step_end": 51,
+      "step_result": 13,
+      "userdata_reset": 1,
+      "wait_done": 14,
+      "window_found": 1,
+      "window_positioned": 1
+    },
+    "shots": 13,
+    "shots_total_png_bytes": 3900294,
+    "status": "ok",
+    "trace_lines": 218
+  },
+  "schema": "dgps4.p89_live_capture_evidence/1",
+  "screenshots": [
+    {
+      "capture_method": "screen",
+      "file": "shots/001_01_lang_select.png",
+      "frame_sha256": "95914d0bfa045839c2b375b0fb4591bc47ea0f465b5b4f22065e13e9548cc46c",
+      "height": 540,
+      "png_bytes": 56167,
+      "png_sha256": "bb1cd2ebae072b6de220193df7af5cb40816f4b694a75eadc55e42ad1e6b925d",
+      "ref_sig_mad": 0.0013,
+      "seq": 33,
+      "state": "lang_select",
+      "stats": {
+        "lit_ratio": 0.06611,
+        "mean_luma": 7.226,
+        "sample_step": 2,
+        "std_luma": 30.367
+      },
+      "t_ms": 38315,
+      "tag": "01_lang_select",
+      "ts_utc": "2026-12-30T17:02:37.368Z",
+      "width": 960
+    },
+    {
+      "capture_method": "screen",
+      "file": "shots/002_02_lang_select_confirm_hover.png",
+      "frame_sha256": "f17247154f1fe37bc5e770099da25087244bf6e5b48a01a784d9c392db53d130",
+      "height": 540,
+      "png_bytes": 51556,
+      "png_sha256": "5bb239502a1182e0a0f8bb0a4e7f65e1248fb2ace8c82838c67a8f7093073701",
+      "ref_sig_mad": 0.2686,
+      "seq": 47,
+      "state": "lang_select_hover",
+      "stats": {
+        "lit_ratio": 0.06315,
+        "mean_luma": 6.769,
+        "sample_step": 2,
+        "std_luma": 29.25
+      },
+      "t_ms": 40739,
+      "tag": "02_lang_select_confirm_hover",
+      "ts_utc": "2026-12-30T17:02:39.791Z",
+      "width": 960
+    },
+    {
+      "capture_method": "screen",
+      "file": "shots/003_03_legal_notice.png",
+      "frame_sha256": "5169c5ed7293c6147ec5e400ca17fbff1b6e86bc81e64fbdc5cca7ac844a0ed8",
+      "height": 540,
+      "png_bytes": 28875,
+      "png_sha256": "2563fcde6d6fbaf3dea31bbfdef03cb6aac32b01e3650dced67db98c09fb4328",
+      "ref_sig_mad": 1.4324,
+      "seq": 62,
+      "state": "legal_notice",
+      "stats": {
+        "lit_ratio": 0.03995,
+        "mean_luma": 6.497,
+        "sample_step": 2,
+        "std_luma": 35.289
+      },
+      "t_ms": 43743,
+      "tag": "03_legal_notice",
+      "ts_utc": "2026-12-30T17:02:42.796Z",
+      "width": 960
+    },
+    {
+      "capture_method": "screen",
+      "file": "shots/004_04_splash_alliance.png",
+      "frame_sha256": "695c841fbd31de8e2eb37ff7678ac8bf9c9bc74cb5009a16a3e412fa2904fc0a",
+      "height": 540,
+      "png_bytes": 61088,
+      "png_sha256": "47cf5c3132216146991a1226a3df94acdcd30d86b1ebe90aeab7c2c04d89ce94",
+      "ref_sig_mad": 0.1858,
+      "seq": 77,
+      "state": "splash_alliance",
+      "stats": {
+        "lit_ratio": 1.0,
+        "mean_luma": 248.977,
+        "sample_step": 2,
+        "std_luma": 25.925
+      },
+      "t_ms": 50260,
+      "tag": "04_splash_alliance",
+      "ts_utc": "2026-12-30T17:02:49.313Z",
+      "width": 960
+    },
+    {
+      "capture_method": "screen",
+      "file": "shots/005_04b_boot_video_card.png",
+      "frame_sha256": "7a0c678de5050dcf2b4e1408985a5f4ae7ad6d13ef730817dd441692fd57ca71",
+      "height": 540,
+      "png_bytes": 424635,
+      "png_sha256": "2df484db961f256b65f3caf2e4ec6fba77abe23b8dccf636b72e36eb1d0c0de5",
+      "ref_sig_mad": 0.0058,
+      "seq": 94,
+      "state": "boot_video_card",
+      "stats": {
+        "lit_ratio": 0.66102,
+        "mean_luma": 60.546,
+        "sample_step": 2,
+        "std_luma": 44.254
+      },
+      "t_ms": 64414,
+      "tag": "04b_boot_video_card",
+      "ts_utc": "2026-12-30T17:03:03.466Z",
+      "width": 960
+    },
+    {
+      "capture_method": "screen",
+      "file": "shots/006_05_title.png",
+      "frame_sha256": "996b7a3a2f32fc187e7075078bc053cddfd9579d84a2c870d252b878881c5810",
+      "height": 540,
+      "png_bytes": 535137,
+      "png_sha256": "52b13a325427d9f7b33b10c9d895d68b3990674575cdfecc8c5e21a1f383a4a0",
+      "ref_sig_mad": 1.3991,
+      "seq": 109,
+      "state": "title",
+      "stats": {
+        "lit_ratio": 0.69032,
+        "mean_luma": 39.411,
+        "sample_step": 2,
+        "std_luma": 33.239
+      },
+      "t_ms": 72430,
+      "tag": "05_title",
+      "ts_utc": "2026-12-30T17:03:11.482Z",
+      "width": 960
+    },
+    {
+      "capture_method": "screen",
+      "file": "shots/007_06_settings_general.png",
+      "frame_sha256": "7ae11febcfafc448acb97c68bae5fd338ce19be6af62caca5d4dfbcd40b37dd7",
+      "height": 540,
+      "png_bytes": 350507,
+      "png_sha256": "2e080b87c84c8502f9b699cb8537a7c8bb2987ff5c6d939f64c23d5fb6ef5493",
+      "ref_sig_mad": 0.1488,
+      "seq": 124,
+      "state": "settings_general",
+      "stats": {
+        "lit_ratio": 0.42444,
+        "mean_luma": 34.403,
+        "sample_step": 2,
+        "std_luma": 45.658
+      },
+      "t_ms": 76303,
+      "tag": "06_settings_general",
+      "ts_utc": "2026-12-30T17:03:15.355Z",
+      "width": 960
+    },
+    {
+      "capture_method": "screen",
+      "file": "shots/008_07_settings_sound.png",
+      "frame_sha256": "53c23e3cf6cf756c11737d02388ee6437bb138f363a2822ebc68c6a8e2028b40",
+      "height": 540,
+      "png_bytes": 371082,
+      "png_sha256": "b6ff83b76b2a0e54caa38cc14ad4372ad524bd85d7f4a205abef839714ad9359",
+      "ref_sig_mad": 0.7601,
+      "seq": 139,
+      "state": "settings_sound",
+      "stats": {
+        "lit_ratio": 0.55774,
+        "mean_luma": 38.621,
+        "sample_step": 2,
+        "std_luma": 40.764
+      },
+      "t_ms": 81223,
+      "tag": "07_settings_sound",
+      "ts_utc": "2026-12-30T17:03:20.276Z",
+      "width": 960
+    },
+    {
+      "capture_method": "screen",
+      "file": "shots/009_08_settings_language.png",
+      "frame_sha256": "2a06a6647fadbcdaada93e5d06a0f74708239f61edbdbd76b10fdbaa7cda99b6",
+      "height": 540,
+      "png_bytes": 414323,
+      "png_sha256": "9839f18427c716ac28cb7c5a7ca0ce6f4f83edd937d172c94d88cd6dea528a4a",
+      "ref_sig_mad": 0.9444,
+      "seq": 154,
+      "state": "settings_language",
+      "stats": {
+        "lit_ratio": 0.59813,
+        "mean_luma": 41.7,
+        "sample_step": 2,
+        "std_luma": 40.667
+      },
+      "t_ms": 85805,
+      "tag": "08_settings_language",
+      "ts_utc": "2026-12-30T17:03:24.858Z",
+      "width": 960
+    },
+    {
+      "capture_method": "screen",
+      "file": "shots/010_09_title_after_settings.png",
+      "frame_sha256": "6825d767b2408ebe512a749395b691b01c96960d36d6f85296116185157cc17f",
+      "height": 540,
+      "png_bytes": 554094,
+      "png_sha256": "4d38030dc12054f6cb8b19b995c060d55a604e0741a361e479338205b3f8badd",
+      "ref_sig_mad": 3.4265,
+      "seq": 169,
+      "state": "title",
+      "stats": {
+        "lit_ratio": 0.69056,
+        "mean_luma": 39.451,
+        "sample_step": 2,
+        "std_luma": 33.184
+      },
+      "t_ms": 90435,
+      "tag": "09_title_after_settings",
+      "ts_utc": "2026-12-30T17:03:29.487Z",
+      "width": 960
+    },
+    {
+      "capture_method": "screen",
+      "file": "shots/011_10_difficulty.png",
+      "frame_sha256": "d67f15908c618b1f242c79d990147a3c6b629a381c7c710389e619a3fc0c80b3",
+      "height": 540,
+      "png_bytes": 415863,
+      "png_sha256": "c69b7889f6a664bf7d2af1509769c196c0a03337213480901b35792d30fe573b",
+      "ref_sig_mad": 0.3092,
+      "seq": 184,
+      "state": "difficulty",
+      "stats": {
+        "lit_ratio": 0.48538,
+        "mean_luma": 34.619,
+        "sample_step": 2,
+        "std_luma": 43.191
+      },
+      "t_ms": 94850,
+      "tag": "10_difficulty",
+      "ts_utc": "2026-12-30T17:03:33.902Z",
+      "width": 960
+    },
+    {
+      "capture_method": "screen",
+      "file": "shots/012_11_opening_quote.png",
+      "frame_sha256": "4c1f95dcd4c593bca85ce90a1435281c8145ab6a0af71715ec766bc4e6f7b4cb",
+      "height": 540,
+      "png_bytes": 315094,
+      "png_sha256": "4cce7d967f7398500c742159e8dee936275233bd64b6aa59730baa5612726b3a",
+      "ref_sig_mad": 0.0383,
+      "seq": 200,
+      "state": "opening_quote",
+      "stats": {
+        "lit_ratio": 0.30229,
+        "mean_luma": 20.748,
+        "sample_step": 2,
+        "std_luma": 29.222
+      },
+      "t_ms": 105685,
+      "tag": "11_opening_quote",
+      "ts_utc": "2026-12-30T17:03:44.738Z",
+      "width": 960
+    },
+    {
+      "capture_method": "screen",
+      "file": "shots/013_12_opening_cutscene.png",
+      "frame_sha256": "b36ee11061e94ad943376f65a36e6471d8c294ba919802a5d1ed25cdef4c2f5c",
+      "height": 540,
+      "png_bytes": 321873,
+      "png_sha256": "8ff920664f95d1d83be1e518607165b5de67b89979eb2b832daf6e82618256f4",
+      "ref_sig_mad": 0.0018,
+      "seq": 214,
+      "state": "opening_cutscene",
+      "stats": {
+        "lit_ratio": 0.30776,
+        "mean_luma": 21.758,
+        "sample_step": 2,
+        "std_luma": 32.391
+      },
+      "t_ms": 110501,
+      "tag": "12_opening_cutscene",
+      "ts_utc": "2026-12-30T17:03:49.553Z",
+      "width": 960
+    }
+  ],
+  "semantic_vs_committed_p49_boot_title": {
+    "all_png_sha256_differ": true,
+    "committed_manifest_sha256": "7147fe45330b004f1e183b6712f6272a5707ed22140d5ac18825bad3bc00242f",
+    "committed_record_type_counts": {
+      "focus": 24,
+      "input": 11,
+      "poll": 32,
+      "process_launch": 1,
+      "process_terminated": 1,
+      "screenshot": 13,
+      "session_end": 1,
+      "session_start": 1,
+      "step_begin": 51,
+      "step_end": 51,
+      "step_result": 13,
+      "userdata_reset": 1,
+      "wait_done": 14,
+      "window_found": 1,
+      "window_positioned": 1
+    },
+    "committed_trace_lines": 216,
+    "committed_trace_sha256": "472c778e8270aa259669cf40237c6c9aa5f410d0d9f4e635b49c1519d0383b4d",
+    "done_records_field": 219,
+    "done_records_minus_trace_lines": 1,
+    "fresh_record_type_counts": {
+      "focus": 24,
+      "input": 11,
+      "poll": 34,
+      "process_launch": 1,
+      "process_terminated": 1,
+      "screenshot": 13,
+      "session_end": 1,
+      "session_start": 1,
+      "step_begin": 51,
+      "step_end": 51,
+      "step_result": 13,
+      "userdata_reset": 1,
+      "wait_done": 14,
+      "window_found": 1,
+      "window_positioned": 1
+    },
+    "fresh_trace_lines": 218,
+    "input_count": {
+      "committed": 11,
+      "fresh": 11
+    },
+    "input_sequence_equal": true,
+    "poll_count_delta": 2,
+    "record_type_counts_equal": false,
+    "record_type_counts_equal_excluding_poll": true,
+    "same_png_bytes_tags": [],
+    "same_png_sha256_tags": [],
+    "screenshot_count": {
+      "committed": 13,
+      "fresh": 13
+    },
+    "screenshot_state_sequence_equal": true,
+    "screenshot_tag_sequence_equal": true,
+    "step_op_count": {
+      "committed": 51,
+      "fresh": 51
+    },
+    "step_op_sequence_equal": true
+  },
+  "summary": "Fresh real-original execution of the shipping UE 5.8 build on agent-34: committed boot_title plan, fresh userdata, D3D11 WARP 960x540, screen capture. Semantic sequence matches the committed p49 boot_title bundle; PNG frames are animation/video-phase dependent and are not bit-identical (not committed per rule 3).",
+  "waits": [
+    {
+      "delta": null,
+      "elapsed_ms": 34311,
+      "mad": null,
+      "name": null,
+      "op": "wait_nonblack",
+      "polls": null,
+      "runner_mad": null,
+      "runner_up": null,
+      "seq": 23,
+      "target": null
+    },
+    {
+      "delta": null,
+      "elapsed_ms": 298,
+      "mad": 1.662,
+      "name": "01_lang_select",
+      "op": "wait_any_sig",
+      "polls": 1,
+      "runner_mad": null,
+      "runner_up": null,
+      "seq": 27,
+      "target": null
+    },
+    {
+      "delta": 27,
+      "elapsed_ms": 422,
+      "mad": null,
+      "name": null,
+      "op": "wait_color",
+      "polls": null,
+      "runner_mad": null,
+      "runner_up": null,
+      "seq": 41,
+      "target": [
+        224,
+        27,
+        97
+      ]
+    },
+    {
+      "delta": null,
+      "elapsed_ms": 432,
+      "mad": 0.535,
+      "name": "03_legal_notice",
+      "op": "wait_any_sig",
+      "polls": 1,
+      "runner_mad": null,
+      "runner_up": null,
+      "seq": 56,
+      "target": null
+    },
+    {
+      "delta": null,
+      "elapsed_ms": 4044,
+      "mad": 242.4808,
+      "name": null,
+      "op": "wait_change",
+      "polls": 3,
+      "runner_mad": null,
+      "runner_up": null,
+      "seq": 73,
+      "target": null
+    },
+    {
+      "delta": null,
+      "elapsed_ms": 11605,
+      "mad": 138.5956,
+      "name": null,
+      "op": "wait_change",
+      "polls": 7,
+      "runner_mad": null,
+      "runner_up": null,
+      "seq": 88,
+      "target": null
+    },
+    {
+      "delta": null,
+      "elapsed_ms": 1998,
+      "mad": 1.4,
+      "name": "05_title",
+      "op": "wait_any_sig",
+      "polls": 2,
+      "runner_mad": null,
+      "runner_up": null,
+      "seq": 103,
+      "target": null
+    },
+    {
+      "delta": null,
+      "elapsed_ms": 591,
+      "mad": 0.395,
+      "name": null,
+      "op": "wait_nearest_sig",
+      "polls": 1,
+      "runner_mad": 6.938,
+      "runner_up": "07_settings_sound",
+      "seq": 118,
+      "target": "06_settings_general"
+    },
+    {
+      "delta": null,
+      "elapsed_ms": 460,
+      "mad": 0.727,
+      "name": null,
+      "op": "wait_nearest_sig",
+      "polls": 1,
+      "runner_mad": 6.451,
+      "runner_up": "08_settings_language",
+      "seq": 133,
+      "target": "07_settings_sound"
+    },
+    {
+      "delta": null,
+      "elapsed_ms": 604,
+      "mad": 1.03,
+      "name": null,
+      "op": "wait_nearest_sig",
+      "polls": 1,
+      "runner_mad": 6.47,
+      "runner_up": "07_settings_sound",
+      "seq": 148,
+      "target": "08_settings_language"
+    },
+    {
+      "delta": null,
+      "elapsed_ms": 632,
+      "mad": 3.769,
+      "name": "05_title",
+      "op": "wait_any_sig",
+      "polls": 1,
+      "runner_mad": null,
+      "runner_up": null,
+      "seq": 163,
+      "target": null
+    },
+    {
+      "delta": null,
+      "elapsed_ms": 537,
+      "mad": 0.329,
+      "name": null,
+      "op": "wait_nearest_sig",
+      "polls": 1,
+      "runner_mad": 12.566,
+      "runner_up": "06_settings_general",
+      "seq": 178,
+      "target": "10_difficulty"
+    },
+    {
+      "delta": null,
+      "elapsed_ms": 8104,
+      "mad": 2.594,
+      "name": "11_opening_quote",
+      "op": "wait_any_sig",
+      "polls": 9,
+      "runner_mad": null,
+      "runner_up": null,
+      "seq": 194,
+      "target": null
+    },
+    {
+      "delta": null,
+      "elapsed_ms": 2808,
+      "mad": 1.0101,
+      "name": null,
+      "op": "wait_change",
+      "polls": 2,
+      "runner_mad": null,
+      "runner_up": null,
+      "seq": 208,
+      "target": null
+    }
+  ]
+}

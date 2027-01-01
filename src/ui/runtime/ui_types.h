@@ -180,6 +180,11 @@ struct SlotData {
 struct Brush {
     std::string resource_name;
     std::string resource_path;
+    // UE object class of the brush resource: "Texture2D" (static UI texture),
+    // "Material"/"MaterialInstanceConstant" (material/effect brush) or
+    // "PaperSprite" (sprite sheet). Preserved so the real renderer can tell a
+    // missing texture apart from a material/sprite it does not upload.
+    std::string resource_class;
     Vec2f image_size{0.0f, 0.0f};
     bool has_resource = false;
     bool has_image_size = false;

@@ -15,6 +15,8 @@
 #include "audio_clock.h"
 #include "host_sources.h"
 #include "ps4_decode_hook.h"
+#include "ps4_ffmpeg_hook.h"
+#include "ps4_openh264_hook.h"
 #include "video_player.h"
 #include "video_source.h"
 #include "video_types.h"
@@ -1415,46 +1417,89 @@ void testAudioStallFallback() {
 
 void testPs4DecodeHook() {
   g_currentTest = "ps4_decode_hook";
-  auto stub = createPs4VideoDecodeHook();
-  CHECK(stub != nullptr);
-  if (!stub) {
-    return;
-  }
-  const Ps4DecodeCapabilities caps = stub->queryCapabilities();
-  CHECK(!caps.hardwareDecodeAvailable);
-  CHECK(!caps.softwareDecodeAvailable);
-  CHECK(!caps.supportsSeek);
-  CHECK(caps.outputsRgba8);
-  CHECK(caps.detail.find("DGPS4_PLATFORM_PS4") != std::string::npos);
-  CHECK(std::string(stub->backendName()) == "ps4-decode-hook-stub");
-
+  const bool openh264 = ps4OpenH264HookCompiled();
+  const bool ffmpeg = ps4FfmpegHookCompiled();
+  auto defaultHook = createPs4VideoDecodeHook();
   Ps4DecoderConfig config;
   config.outputWidth = 1920;
   config.outputHeight = 1080;
-  auto stubSource =
-      createPs4VideoDecodeSource(createPs4VideoDecodeHook(), config);
-  CHECK(stubSource != nullptr);
   std::string error;
-  CHECK(!stubSource->open("asset://movie.mp4", &error));
-  CHECK(error.find("not configured") != std::string::npos);
-  CHECK(!stubSource->isOpen());
-  CHECK(std::string(stubSource->backendName()) == "ps4-decode-hook-stub");
-  CHECK(!stubSource->isHardwareAccelerated());
   std::vector<uint8_t> bytes;
-  error.clear();
-  CHECK(!stubSource->readFrame(0, bytes, &error));
-  CHECK(error.find("not open") != std::string::npos);
-
   MemoryFrameUploader uploader;
   VideoPlayer player;
   PlaybackOptions options;
-  error.clear();
-  CHECK(!player.open(createPs4VideoDecodeSource(createPs4VideoDecodeHook(),
-                                                config),
-                     "asset://movie.mp4", options, &uploader, nullptr, &error));
-  CHECK(error.find("PS4 video decode hook is not configured") !=
-        std::string::npos);
-  CHECK(player.state() == PlaybackState::Closed);
+  if (!openh264 && !ffmpeg) {
+    // Host build without a compiled software decoder: the default factory
+    // returns nullptr and sources report the missing hook instead of faking
+    // decoded frames.
+    CHECK(defaultHook == nullptr);
+    const Ps4VideoBackendAvailability availability =
+        queryPs4VideoBackendAvailability();
+    CHECK(!availability.softwareFfmpeg);
+    CHECK(!availability.softwareOpenH264);
+    CHECK(!availability.hardwareVideodec2);
+
+    auto nullSource =
+        createPs4VideoDecodeSource(createPs4VideoDecodeHook(), config);
+    CHECK(nullSource != nullptr);
+    if (nullSource != nullptr) {
+      CHECK(!nullSource->open("asset://movie.mp4", &error));
+      CHECK(error.find("no hook instance") != std::string::npos);
+      CHECK(!nullSource->isOpen());
+      CHECK(std::string(nullSource->backendName()) == "ps4-decode-hook");
+      CHECK(!nullSource->isHardwareAccelerated());
+      error.clear();
+      CHECK(!nullSource->readFrame(0, bytes, &error));
+      CHECK(error.find("not open") != std::string::npos);
+    }
+
+    error.clear();
+    CHECK(!player.open(createPs4VideoDecodeSource(createPs4VideoDecodeHook(),
+                                                  config),
+                       "asset://movie.mp4", options, &uploader, nullptr,
+                       &error));
+    CHECK(error.find("no hook instance") != std::string::npos);
+    CHECK(player.state() == PlaybackState::Closed);
+  } else {
+    // A real software decoder is compiled in: the default factory resolves
+    // through the selection policy (FFmpeg first when also built, otherwise
+    // the self-contained OpenH264 subset).
+    CHECK(defaultHook != nullptr);
+    if (defaultHook != nullptr) {
+      const Ps4DecodeCapabilities caps = defaultHook->queryCapabilities();
+      CHECK(!caps.hardwareDecodeAvailable);
+      CHECK(caps.softwareDecodeAvailable);
+      CHECK(caps.supportsSeek);
+      CHECK(caps.outputsRgba8);
+      const std::string expectedBackend =
+          ffmpeg ? "ps4-ffmpeg-software-decode"
+                 : "ps4-openh264-software-decode";
+      CHECK(std::string(defaultHook->backendName()) == expectedBackend);
+
+      auto realSource =
+          createPs4VideoDecodeSource(createPs4VideoDecodeHook(), config);
+      CHECK(realSource != nullptr);
+      if (realSource != nullptr) {
+        error.clear();
+        CHECK(!realSource->open("asset://movie.mp4", &error));
+        CHECK(error.find("asset://") != std::string::npos);
+        CHECK(!realSource->isOpen());
+        CHECK(std::string(realSource->backendName()) == expectedBackend);
+        CHECK(!realSource->isHardwareAccelerated());
+        error.clear();
+        CHECK(!realSource->readFrame(0, bytes, &error));
+        CHECK(error.find("not open") != std::string::npos);
+      }
+    }
+
+    error.clear();
+    CHECK(!player.open(createPs4VideoDecodeSource(createPs4VideoDecodeHook(),
+                                                  config),
+                       "asset://movie.mp4", options, &uploader, nullptr,
+                       &error));
+    CHECK(!error.empty());
+    CHECK(player.state() == PlaybackState::Closed);
+  }
 
   // Injected fake hardware hook verifies the adapter/player wiring contract.
   int externalCloseCalls = 0;

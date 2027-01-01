@@ -1,0 +1,1334 @@
+{
+ "checks": [
+  {
+   "actual_hex": "4883ec28e8f72000004885c07422488b",
+   "expected_hex": "4883ec28e8f72000004885c07422488b",
+   "id": "u01_can_resume_impl",
+   "kind": "bytes",
+   "note": "CanResumeFromSave 0x144e181a0 entry",
+   "ok": true,
+   "va": "0x144e181a0"
+  },
+  {
+   "actual_hex": "405557488d6c24b14881eca800000048",
+   "expected_hex": "405557488d6c24b14881eca800000048",
+   "id": "u01_resume_from_save",
+   "kind": "bytes",
+   "note": "ResumeFromSave 0x144e1e040 entry",
+   "ok": true,
+   "va": "0x144e1e040"
+  },
+  {
+   "actual_hex": "40534883ec208b4178488bd985c07e49",
+   "expected_hex": "40534883ec208b4178488bd985c07e49",
+   "id": "u01_force_end_search",
+   "kind": "bytes",
+   "note": "ForceEndSearch 0x144e1a020 entry (tests sm+0x78)",
+   "ok": true,
+   "va": "0x144e1a020"
+  },
+  {
+   "actual_hex": "4053565741574883ec3880b9f1010000",
+   "expected_hex": "4053565741574883ec3880b9f1010000",
+   "id": "u01_search_start",
+   "kind": "bytes",
+   "note": "Start 0x144e200f0 tests sm+0x1f1",
+   "ok": true,
+   "va": "0x144e200f0"
+  },
+  {
+   "actual_hex": "c6815901000001c3",
+   "expected_hex": "c6815901000001c3",
+   "id": "u01_skip_next_cost",
+   "kind": "bytes",
+   "note": "SkipNextSearchCostReduction sets sm+0x159=1",
+   "ok": true,
+   "va": "0x144e200e0"
+  },
+  {
+   "actual_hex": "488bc45741544883ec78488958104c8b",
+   "expected_hex": "488bc45741544883ec78488958104c8b",
+   "id": "u02_build_assignments",
+   "kind": "bytes",
+   "note": "BuildSearchAssignments 0x144e2a3f0 entry",
+   "ok": true,
+   "va": "0x144e2a3f0"
+  },
+  {
+   "actual_hex": "4055535657415441564157488dac2470",
+   "expected_hex": "4055535657415441564157488dac2470",
+   "id": "u02_soul_build_helper",
+   "kind": "bytes",
+   "note": "soul build helper 0x144e2c080 entry",
+   "ok": true,
+   "va": "0x144e2c080"
+  },
+  {
+   "actual_hex": "695f043584b30b81c36b6319",
+   "expected_hex": "695f043584b30b81c36b6319",
+   "id": "u02_lcg_step",
+   "kind": "bytes",
+   "note": "imul ebx,[rdi+4],0x0bb38435; add ebx,0x3619636b",
+   "ok": true,
+   "va": "0x144e2c9a8"
+  },
+  {
+   "actual_hex": "0d0000803f",
+   "expected_hex": "0d0000803f",
+   "id": "u02_lcg_or_float",
+   "kind": "bytes",
+   "note": "or eax,0x3f800000 then convert to float in [1,2)",
+   "ok": true,
+   "va": "0x144e2c9bd"
+  },
+  {
+   "actual_hex": "48895c240848896c2418565741544156",
+   "expected_hex": "48895c240848896c2418565741544156",
+   "id": "u03_soul_eligibility",
+   "kind": "bytes",
+   "note": "eligibility 0x144e2f600 entry",
+   "ok": true,
+   "va": "0x144e2f600"
+  },
+  {
+   "actual_hex": "4180bd40010000000f84180200004183bd500100",
+   "expected_hex": "4180bd40010000000f84180200004183bd500100",
+   "id": "u03_soul_filters",
+   "kind": "bytes",
+   "note": "cmp byte [r13+0x140],0; cmp dword [r13+0x150],0",
+   "ok": true,
+   "va": "0x144e2c302"
+  },
+  {
+   "actual_hex": "48895c240848896c2410488974241857",
+   "expected_hex": "48895c240848896c2410488974241857",
+   "id": "u04_can_acquire_soul",
+   "kind": "bytes",
+   "note": "CanAcquireSoul 0x144e2a6d0 entry",
+   "ok": true,
+   "va": "0x144e2a6d0"
+  },
+  {
+   "actual_hex": "412bc933c8442bc18bc1442bc2c1e80d",
+   "expected_hex": "412bc933c8442bc18bc1442bc2c1e80d",
+   "id": "u04_effective_required_coin",
+   "kind": "bytes",
+   "note": "GetEffectiveRequiredCoin 0x144e2ed20 entry",
+   "ok": true,
+   "va": "0x144e2ed20"
+  },
+  {
+   "actual_hex": "8b81d0020000448bca488bd13b81fc02",
+   "expected_hex": "8b81d0020000448bca488bd13b81fc02",
+   "id": "u04_special_drink_multiplier",
+   "kind": "bytes",
+   "note": "GetSpecialDrinkRateMultiplier 0x144e2e120 tests TMap +0x2c8",
+   "ok": true,
+   "va": "0x144e2e120"
+  },
+  {
+   "actual_hex": "0fb6815c020000c3",
+   "expected_hex": "0fb6815c020000c3",
+   "id": "u06_fam_in_room_getter",
+   "kind": "bytes",
+   "note": "FamInRoom gets byte [rcx+0x25c]",
+   "ok": true,
+   "va": "0x144e0c520"
+  },
+  {
+   "actual_hex": "4883ec2838915c020000742c80b91a04",
+   "expected_hex": "4883ec2838915c020000742c80b91a04",
+   "id": "u06_fam_in_room_setter",
+   "kind": "bytes",
+   "note": "SetFamInRoom writes [rcx+0x25c] + touch flag",
+   "ok": true,
+   "va": "0x144e12aa0"
+  },
+  {
+   "actual_hex": "889110020000c3cc",
+   "expected_hex": "889110020000c3cc",
+   "id": "u06_player_in_fam_room_setter",
+   "kind": "bytes",
+   "note": "SetPlayerInFamRoom writes byte [rcx+0x210]=dl",
+   "ok": true,
+   "va": "0x144e200d0"
+  },
+  {
+   "actual_hex": "488bc4574881eca000000080b9e00200",
+   "expected_hex": "488bc4574881eca000000080b9e00200",
+   "id": "u08_front_helper",
+   "kind": "bytes",
+   "note": "InteractSide front helper 0x144dc94a0",
+   "ok": true,
+   "va": "0x144dc94a0"
+  },
+  {
+   "actual_hex": "48897c241841564883ec40498d88b800",
+   "expected_hex": "48897c241841564883ec40498d88b800",
+   "id": "u08_interact_side",
+   "kind": "bytes",
+   "note": "InteractSide evaluator 0x144dcd460",
+   "ok": true,
+   "va": "0x144dcd460"
+  },
+  {
+   "actual_hex": "4055535657415441564157488dac24d0",
+   "expected_hex": "4055535657415441564157488dac24d0",
+   "id": "u08_occluded",
+   "kind": "bytes",
+   "note": "Occluded 0x144dcd600",
+   "ok": true,
+   "va": "0x144dcd600"
+  },
+  {
+   "actual_hex": "48895c2408574883ec20488bd9498d88",
+   "expected_hex": "48895c2408574883ec20488bd9498d88",
+   "id": "u08_actor_class",
+   "kind": "bytes",
+   "note": "ActorClass filter 0x144c7d870",
+   "ok": true,
+   "va": "0x144c7d870"
+  },
+  {
+   "actual_hex": "405356574881ec80000000488bd9488b",
+   "expected_hex": "405356574881ec80000000488bd9488b",
+   "id": "u08_sort_by_distance",
+   "kind": "bytes",
+   "note": "SortByDistance exec 0x144c77be0",
+   "ok": true,
+   "va": "0x144c77be0"
+  },
+  {
+   "actual_hex": "48895c24084889742410574883ec2048",
+   "expected_hex": "48895c24084889742410574883ec2048",
+   "id": "u08_trace_slot85",
+   "kind": "bytes",
+   "note": "Trace slot 85 0x144c77b30",
+   "ok": true,
+   "va": "0x144c77b30"
+  },
+  {
+   "actual_hex": "40534883ec60833a00498bd80f84ee01",
+   "expected_hex": "40534883ec60833a00498bd80f84ee01",
+   "id": "u08_hit_to_result",
+   "kind": "bytes",
+   "note": "hit->result 0x144c7c910",
+   "ok": true,
+   "va": "0x144c7c910"
+  },
+  {
+   "actual_hex": "405556574156488dac2428ffffff4881",
+   "expected_hex": "405556574156488dac2428ffffff4881",
+   "id": "u08_complex_trace",
+   "kind": "bytes",
+   "note": "complex trace 0x144c78390",
+   "ok": true,
+   "va": "0x144c78390"
+  },
+  {
+   "actual_hex": "405553564154488dac2408ffffff4881",
+   "expected_hex": "405553564154488dac2408ffffff4881",
+   "id": "u08_legacy_trace",
+   "kind": "bytes",
+   "note": "legacy trace 0x144c79480",
+   "ok": true,
+   "va": "0x144c79480"
+  },
+  {
+   "actual_hex": "48895c2408574881ec800000000f2974",
+   "expected_hex": "48895c2408574881ec800000000f2974",
+   "id": "u08_get_score",
+   "kind": "bytes",
+   "note": "GetScore 0x144c7a990",
+   "ok": true,
+   "va": "0x144c7a990"
+  },
+  {
+   "actual_hex": "0f57d2660f2eca7405f20f5ec1c30f57",
+   "expected_hex": "0f57d2660f2eca7405f20f5ec1c30f57",
+   "id": "u08_div_guard",
+   "kind": "bytes",
+   "note": "safe divide helper 0x14297a570",
+   "ok": true,
+   "va": "0x14297a570"
+  },
+  {
+   "actual_hex": "488b42204533c94885c0410f95c14c03",
+   "expected_hex": "488b42204533c94885c0410f95c14c03",
+   "id": "u09_is_can_search",
+   "kind": "bytes",
+   "note": "IsCanSearch slot 0x144d23670",
+   "ok": true,
+   "va": "0x144d23670"
+  },
+  {
+   "actual_hex": "40534883ec2080b95901000000488bd9",
+   "expected_hex": "40534883ec2080b95901000000488bd9",
+   "id": "u09_reduce_search_count",
+   "kind": "bytes",
+   "note": "ReduceSearchCount tests sm+0x159",
+   "ok": true,
+   "va": "0x144e1b8d0"
+  },
+  {
+   "actual_hex": "40534883ec2080b9f201000000488bd9",
+   "expected_hex": "40534883ec2080b9f201000000488bd9",
+   "id": "u09_on_update_alcohol",
+   "kind": "bytes",
+   "note": "OnUpdateAlcohol body 0x144e20da0",
+   "ok": true,
+   "va": "0x144e20da0"
+  },
+  {
+   "actual_hex": "48895c24084889742410574883ec2048",
+   "expected_hex": "48895c24084889742410574883ec2048",
+   "id": "u10_can_advance_challenge",
+   "kind": "bytes",
+   "note": "CanAdvanceChallenge 0x144e08170",
+   "ok": true,
+   "va": "0x144e08170"
+  },
+  {
+   "actual_hex": "48895c240848896c2410488974241857",
+   "expected_hex": "48895c240848896c2410488974241857",
+   "id": "u10_advance_challenge_rounds",
+   "kind": "bytes",
+   "note": "AdvanceChallengeRounds 0x144e13590",
+   "ok": true,
+   "va": "0x144e13590"
+  },
+  {
+   "actual_hex": "40534883ec208bda8b919c010000e81d",
+   "expected_hex": "40534883ec208bda8b919c010000e81d",
+   "id": "u10_lookup_skip_cost",
+   "kind": "bytes",
+   "note": "LookupChallengeSkipCost 0x144e0a690",
+   "ok": true,
+   "va": "0x144e0a690"
+  },
+  {
+   "actual_hex": "40534883ec20488bd9e8324167ff84c0",
+   "expected_hex": "40534883ec20488bd9e8324167ff84c0",
+   "id": "u10_challenge_mode",
+   "kind": "bytes",
+   "note": "ChallengeMode check 0x144e0c540",
+   "ok": true,
+   "va": "0x144e0c540"
+  },
+  {
+   "actual_hex": "40534883ec20488bd9e8e23dfeff488d",
+   "expected_hex": "40534883ec20488bd9e8e23dfeff488d",
+   "id": "u10_cmd_advance_ctor",
+   "kind": "bytes",
+   "note": "cmd_AdvanceChallengeRounds ctor 0x144d72540",
+   "ok": true,
+   "va": "0x144d72540"
+  },
+  {
+   "actual_hex": "40574883ec20488bf9e8c241feff4885",
+   "expected_hex": "40574883ec20488bf9e8c241feff4885",
+   "id": "u10_cmd_advance_exec",
+   "kind": "bytes",
+   "note": "cmd_AdvanceChallengeRounds Execute 0x144d72570",
+   "ok": true,
+   "va": "0x144d72570"
+  },
+  {
+   "actual_hex": "4883ec28e8975bfcff4885c0",
+   "expected_hex": "4883ec28e8975bfcff4885c0",
+   "id": "u10_cond_can_advance_5",
+   "kind": "bytes",
+   "note": "cond_ChallengeCanAdvance5 0x144d90be0",
+   "ok": true,
+   "va": "0x144d90be0"
+  },
+  {
+   "actual_hex": "4883ec28e8075cfcff4885c0",
+   "expected_hex": "4883ec28e8075cfcff4885c0",
+   "id": "u10_cond_can_advance_10",
+   "kind": "bytes",
+   "note": "cond_ChallengeCanAdvance10 0x144d90b70",
+   "ok": true,
+   "va": "0x144d90b70"
+  },
+  {
+   "actual_hex": "c744246005000000c744246490010000",
+   "expected_hex": "c744246005000000c744246490010000",
+   "id": "u10_skip_cost_record_5_400",
+   "kind": "bytes",
+   "note": "GLA ctor pushes (5,400)",
+   "ok": true,
+   "va": "0x144de69d7"
+  },
+  {
+   "actual_hex": "c74424600a000000c744246420030000",
+   "expected_hex": "c74424600a000000c744246420030000",
+   "id": "u10_skip_cost_record_10_800",
+   "kind": "bytes",
+   "note": "GLA ctor pushes (10,800)",
+   "ok": true,
+   "va": "0x144de6a10"
+  },
+  {
+   "actual_hex": "0100400000000000",
+   "expected_hex": "0100400000000000",
+   "id": "u10_skip_descriptor_meta",
+   "kind": "bytes",
+   "note": "ChallengeSkipOptions descriptor qword -> +0x40",
+   "ok": true,
+   "va": "0x1478efd80"
+  },
+  {
+   "actual_hex": "4883ec2880f9017533488b051015dd03",
+   "expected_hex": "4883ec2880f9017533488b051015dd03",
+   "id": "u11_enum_registration",
+   "kind": "bytes",
+   "note": "EBCS_SoulSearchResult enum registration 0x144d2eab0",
+   "ok": true,
+   "va": "0x144d2eab0"
+  },
+  {
+   "actual_hex": "48895c24104889742418574883ec4048",
+   "expected_hex": "48895c24104889742418574883ec4048",
+   "id": "u13_character_ctor",
+   "kind": "bytes",
+   "note": "BCS_SearchModeCharacter ctor 0x144dc1f70",
+   "ok": true,
+   "va": "0x144dc1f70"
+  },
+  {
+   "actual_hex": "48895c24104889742418574883ec5048",
+   "expected_hex": "48895c24104889742418574883ec5048",
+   "id": "u13_begin_play",
+   "kind": "bytes",
+   "note": "slot 111 BeginPlay 0x144dc2150",
+   "ok": true,
+   "va": "0x144dc2150"
+  },
+  {
+   "actual_hex": "40534883ec20488bd9e8b251ffff4885",
+   "expected_hex": "40534883ec20488bd9e8b251ffff4885",
+   "id": "u13_recalc",
+   "kind": "bytes",
+   "note": "Recalc 0x144dc20c0",
+   "ok": true,
+   "va": "0x144dc20c0"
+  },
+  {
+   "actual_hex": "48895c2408574883ec204883b9a00600",
+   "expected_hex": "48895c2408574883ec204883b9a00600",
+   "id": "u13_end_play",
+   "kind": "bytes",
+   "note": "slot 112 EndPlay 0x144dc23a0",
+   "ok": true,
+   "va": "0x144dc23a0"
+  },
+  {
+   "actual_hex": "40574883ec20488bf9e8724effff4885",
+   "expected_hex": "40574883ec20488bf9e8724effff4885",
+   "id": "u13_settings_callback",
+   "kind": "bytes",
+   "note": "OnSettingsChanged 0x144dc2400",
+   "ok": true,
+   "va": "0x144dc2400"
+  },
+  {
+   "actual_hex": "48895c2410488974241855574156488d",
+   "expected_hex": "48895c2410488974241855574156488d",
+   "id": "u13_dataasset_ctor",
+   "kind": "bytes",
+   "note": "BCS_SearchModeCharacterDataAsset ctor 0x144dc2450",
+   "ok": true,
+   "va": "0x144dc2450"
+  },
+  {
+   "actual_hex": "40534883ec20488b0dbba0be034885c9",
+   "expected_hex": "40534883ec20488b0dbba0be034885c9",
+   "id": "u13_get_game_user_settings",
+   "kind": "bytes",
+   "note": "GetGameUserSettings 0x144db7280",
+   "ok": true,
+   "va": "0x144db7280"
+  },
+  {
+   "actual_hex": "48895c2408574883ec20488bf933c9e8",
+   "expected_hex": "48895c2408574883ec20488bf933c9e8",
+   "id": "u13_quantize_percent",
+   "kind": "bytes",
+   "note": "QuantizeSearchMoveSpeedPercent 0x144db7d20",
+   "ok": true,
+   "va": "0x144db7d20"
+  },
+  {
+   "actual_hex": "48895c2408574883ec20488bf98991e4",
+   "expected_hex": "48895c2408574883ec20488bf98991e4",
+   "id": "u13_set_percent",
+   "kind": "bytes",
+   "note": "SetSearchMoveSpeedPercent 0x144db8d30",
+   "ok": true,
+   "va": "0x144db8d30"
+  },
+  {
+   "actual_hex": "40534883ec20488b194885db0f84c800",
+   "expected_hex": "40534883ec20488b194885db0f84c800",
+   "id": "u13_game_user_settings_ctor",
+   "kind": "bytes",
+   "note": "BCS_GameUserSettings ctor 0x144d0e3f0",
+   "ok": true,
+   "va": "0x144d0e3f0"
+  },
+  {
+   "actual_hex": "32c0c3cc",
+   "expected_hex": "32c0c3cc",
+   "id": "u14_demobuild_stub",
+   "kind": "bytes",
+   "note": "xor al,al; ret; int3 -> bool false",
+   "ok": true,
+   "va": "0x144480680"
+  },
+  {
+   "actual_hex": "e9fbf66eff",
+   "expected_hex": "e9fbf66eff",
+   "id": "u14_cond_demobuild_thunk",
+   "kind": "bytes",
+   "note": "jmp rel32 -> 0x144480680",
+   "ok": true,
+   "va": "0x144d90f80"
+  },
+  {
+   "actual_hex": "c6811a03000001c3",
+   "expected_hex": "c6811a03000001c3",
+   "id": "u14_approve_cmd_flag_setter",
+   "kind": "bytes",
+   "note": "byte [rcx+0x31a]=1; ret",
+   "ok": true,
+   "va": "0x144e29b80"
+  },
+  {
+   "actual_hex": "40534883ec20488bd9e8c20976fc488bd0488bcbe8a705f5ff488d056877b002c6433800488903488bc3c7433c010000004883c4205bc3cc",
+   "expected_hex": "40534883ec20488bd9e8c20976fc488bd0488bcbe8a705f5ff488d056877b002c6433800488903488bc3c7433c010000004883c4205bc3cc",
+   "id": "u17_gamelevel_ctor",
+   "kind": "bytes",
+   "note": "GameLevel ctor writes Op byte 0 / Value dword 1",
+   "ok": true,
+   "va": "0x144d91930"
+  },
+  {
+   "actual_hex": "40534883ec20488bd9e8b2fb75fc488bd0488bcbe897f7f4ff488d050090b002c6433800488903488bc3c7433c010000004883c4205bc3cc",
+   "expected_hex": "40534883ec20488bd9e8b2fb75fc488bd0488bcbe897f7f4ff488d050090b002c6433800488903488bc3c7433c010000004883c4205bc3cc",
+   "id": "u17_remainlife_ctor",
+   "kind": "bytes",
+   "note": "RemainLife ctor writes Op byte 0 / Value dword 1",
+   "ok": true,
+   "va": "0x144d92740"
+  },
+  {
+   "actual_hex": "40534883ec20488bd9e8022c06fd488bd0488bcbe867f2feff488d05786a0d03c6433800488903488bc3c7433c010000004883c4205bc3",
+   "expected_hex": "40534883ec20488bd9e8022c06fd488bd0488bcbe867f2feff488d05786a0d03c6433800488903488bc3c7433c010000004883c4205bc3",
+   "id": "u17_resultindex_ctor",
+   "kind": "bytes",
+   "note": "ResultIndex ctor 0x14448f6f0 writes Op byte[+0x38]=0 (c6433800) / Value dword[+0x3c]=1 (c7433c01000000); 0x144479600 is UClass registration thunk",
+   "ok": true,
+   "va": "0x14448f6f0"
+  },
+  {
+   "actual_hex": "80f90577414c8d0df42cb7fb0fb6c141",
+   "expected_hex": "80f90577414c8d0df42cb7fb0fb6c141",
+   "id": "u17_compare_dispatch",
+   "kind": "bytes",
+   "note": "compare op dispatch 0..5",
+   "ok": true,
+   "va": "0x14448d300"
+  },
+  {
+   "actual_hex": "48895c240848896c2418488974242057",
+   "expected_hex": "48895c240848896c2418488974242057",
+   "id": "u19_wrapper",
+   "kind": "bytes",
+   "note": "GrantOnFamDefeatedBy wrapper 0x144d24ba0",
+   "ok": true,
+   "va": "0x144d24ba0"
+  },
+  {
+   "actual_hex": "488bc45541554156488d68a14881ec90",
+   "expected_hex": "488bc45541554156488d68a14881ec90",
+   "id": "u19_impl",
+   "kind": "bytes",
+   "note": "NotifyFamDefeatedBySkillItem impl 0x144e2f190",
+   "ok": true,
+   "va": "0x144e2f190"
+  },
+  {
+   "actual_hex": "48895c2408574883ec20488bf9e8bebb",
+   "expected_hex": "48895c2408574883ec20488bf9e8bebb",
+   "id": "u19_soft_resolver",
+   "kind": "bytes",
+   "note": "soft class resolver 0x144df29e0",
+   "ok": true,
+   "va": "0x144df29e0"
+  },
+  {
+   "actual_hex": "40535541564883ec20488bda488be9e8",
+   "expected_hex": "40535541564883ec20488bda488be9e8",
+   "id": "u19_grant_key_item",
+   "kind": "bytes",
+   "note": "GrantKeyItem 0x144e2e240",
+   "ok": true,
+   "va": "0x144e2e240"
+  },
+  {
+   "actual_hex": "488bc448895810488970184889782055",
+   "expected_hex": "488bc448895810488970184889782055",
+   "id": "u19_refresh_source_map",
+   "kind": "bytes",
+   "note": "RefreshSourceMap 0x144e29da0",
+   "ok": true,
+   "va": "0x144e29da0"
+  },
+  {
+   "actual_hex": "4883ec2880b9c00300000048895c2430",
+   "expected_hex": "4883ec2880b9c00300000048895c2430",
+   "id": "u19_find_key_item",
+   "kind": "bytes",
+   "note": "FindKeyItemDef 0x144e2cfd0",
+   "ok": true,
+   "va": "0x144e2cfd0"
+  },
+  {
+   "actual_hex": "48894c24085356574883ec6080b91903",
+   "expected_hex": "48894c24085356574883ec6080b91903",
+   "id": "u20_try_advance_level",
+   "kind": "bytes",
+   "note": "TryAdvanceGameLevelOnRoundStart 0x144e35b20",
+   "ok": true,
+   "va": "0x144e35b20"
+  },
+  {
+   "actual_hex": "48895c24084889742420488954241057",
+   "expected_hex": "48895c24084889742420488954241057",
+   "id": "u20_return_key_on_win",
+   "kind": "bytes",
+   "note": "ReturnKeyItemOnCurrentWin 0x144e35a30",
+   "ok": true,
+   "va": "0x144e35a30"
+  },
+  {
+   "actual_hex": "40574883ec20488b01ff907001000048",
+   "expected_hex": "40574883ec20488b01ff907001000048",
+   "id": "u20_cond_key_return",
+   "kind": "bytes",
+   "note": "cond_KeyItemsReturnOnWin 0x144d921a0",
+   "ok": true,
+   "va": "0x144d921a0"
+  },
+  {
+   "actual_hex": "0000803f",
+   "expected_hex": "0000803f",
+   "id": "u04_multiplier_default_1f",
+   "kind": "constant",
+   "note": "1.0f default special-drink multiplier",
+   "ok": true,
+   "va": "0x146926338"
+  },
+  {
+   "actual_hex": "00001643",
+   "expected_hex": "00001643",
+   "id": "u13_move_speed_default_150f",
+   "kind": "constant",
+   "note": "150.0f BCS_SearchModeCharacterDataAsset native default",
+   "ok": true,
+   "va": "0x146a1f590"
+  },
+  {
+   "actual_hex": "0000803f",
+   "expected_hex": "0000803f",
+   "id": "u13_one_float",
+   "kind": "constant",
+   "note": "1.0f native default / actor+0x69c",
+   "ok": true,
+   "va": "0x146926338"
+  },
+  {
+   "actual_hex": "0ad7233c",
+   "expected_hex": "0ad7233c",
+   "id": "u13_percent_scale_001f",
+   "kind": "constant",
+   "note": "0.01f percent scale",
+   "ok": true,
+   "va": "0x1469262c8"
+  },
+  {
+   "actual_hex": "77cc2b32",
+   "expected_hex": "77cc2b32",
+   "id": "u13_speed_epsilon",
+   "kind": "constant",
+   "note": "1e-8f MaxWalkSpeed write guard",
+   "ok": true,
+   "va": "0x14693de04"
+  },
+  {
+   "actual_hex": "000000000000e03f",
+   "expected_hex": "000000000000e03f",
+   "id": "u13_quantizer_half_f64",
+   "kind": "constant",
+   "note": "0.5 double bias for quantizer rounding",
+   "ok": true,
+   "va": "0x146926380"
+  },
+  {
+   "ascii_hits": 0,
+   "id": "u14_string_event060",
+   "kind": "string_absent",
+   "note": "sentinel: CS_EVENT_060_00 absent from exe (ASCII and UTF-16)",
+   "ok": true,
+   "utf16le_hits": 0
+  },
+  {
+   "ascii_hits": 0,
+   "id": "u14_string_nogradient",
+   "kind": "string_absent",
+   "note": "sentinel: T_SRS_G_NoGradient absent from exe",
+   "ok": true,
+   "utf16le_hits": 0
+  },
+  {
+   "actual_target": "0x144480680",
+   "expected_target": "0x144480680",
+   "id": "u14_cond_demobuild_jmp_target",
+   "kind": "rel32",
+   "note": "cond_DemoBuild thunk jumps to false stub",
+   "ok": true,
+   "opcode": "e9",
+   "site": "0x144d90f80"
+  },
+  {
+   "actual_target": "0x144e29da0",
+   "expected_target": "0x144e29da0",
+   "id": "u19_impl_refresh_call",
+   "kind": "rel32",
+   "note": "after DemoBuild call, refresh source map",
+   "ok": true,
+   "opcode": "e8",
+   "site": "0x144e2f1ec"
+  },
+  {
+   "actual_target": "0x144480680",
+   "expected_target": "0x144480680",
+   "id": "u19_impl_demobuild_call",
+   "kind": "rel32",
+   "note": "staleness path calls DemoBuild stub",
+   "ok": true,
+   "opcode": "e8",
+   "site": "0x144e2f1e0"
+  },
+  {
+   "actual_target": "0x144df29e0",
+   "expected_target": "0x144df29e0",
+   "id": "u19_impl_resolver_call",
+   "kind": "rel32",
+   "note": "scan resolves soft skill item pointer",
+   "ok": true,
+   "opcode": "e8",
+   "site": "0x144e2f38a"
+  },
+  {
+   "actual_target": "0x144e2e240",
+   "expected_target": "0x144e2e240",
+   "id": "u19_impl_grant_call",
+   "kind": "rel32",
+   "note": "collect loop calls GrantKeyItem",
+   "ok": true,
+   "opcode": "e8",
+   "site": "0x144e2f416"
+  },
+  {
+   "actual_target": "0x144e29b80",
+   "expected_target": "0x144e29b80",
+   "id": "u15_approve_cmd_set_flag",
+   "kind": "rel32",
+   "note": "cmd_ApproveLevelAdvance calls approval setter",
+   "ok": true,
+   "opcode": "e8",
+   "site": "0x144d726fe"
+  },
+  {
+   "actual_hex": "32c04883c4",
+   "expected_hex": "32c0",
+   "id": "u15_approve_cmd_xor_al",
+   "kind": "bytes",
+   "note": "xor al,al right after setter (always returns false)",
+   "ok": true,
+   "site": "0x144d72703"
+  },
+  {
+   "actual_qword_hex": "0100400000000000",
+   "decoded_offset": "0x40",
+   "expected_offset": "0x40",
+   "expected_qword_hex": "0100400000000000",
+   "id": "u10_challenge_skip_options",
+   "kind": "descriptor",
+   "note": "BCS_GameLevelDataAsset.ChallengeSkipOptions",
+   "ok": true,
+   "va": "0x1478efd80"
+  },
+  {
+   "actual_qword_hex": "0100500000000000",
+   "decoded_offset": "0x50",
+   "expected_offset": "0x50",
+   "expected_qword_hex": "0100500000000000",
+   "id": "u10_reroll_cost_base",
+   "kind": "descriptor",
+   "note": "following descriptor offset +0x50",
+   "ok": true,
+   "va": "0x1478efdb8"
+  },
+  {
+   "actual_qword_hex": "01009c0100000000",
+   "decoded_offset": "0x19c",
+   "expected_offset": "0x19c",
+   "expected_qword_hex": "01009c0100000000",
+   "id": "u10_current_game_level",
+   "kind": "descriptor",
+   "note": "BCS_PlayerProgressSubsystem.CurrentGameLevel",
+   "ok": true,
+   "va": "0x1478f35e0"
+  },
+  {
+   "actual_qword_hex": "0100380200000000",
+   "decoded_offset": "0x238",
+   "expected_offset": "0x238",
+   "expected_qword_hex": "0100380200000000",
+   "id": "u10_current_coins",
+   "kind": "descriptor",
+   "note": "BCS_PlayerProgressSubsystem.CurrentCoins",
+   "ok": true,
+   "va": "0x1478f37d0"
+  },
+  {
+   "actual_qword_hex": "01006c0200000000",
+   "decoded_offset": "0x26c",
+   "expected_offset": "0x26c",
+   "expected_qword_hex": "01006c0200000000",
+   "id": "u10_current_round",
+   "kind": "descriptor",
+   "note": "BCS_PlayerProgressSubsystem.CurrentRound",
+   "ok": true,
+   "va": "0x1478f3b20"
+  },
+  {
+   "actual_qword_hex": "0100700200000000",
+   "decoded_offset": "0x270",
+   "expected_offset": "0x270",
+   "expected_qword_hex": "0100700200000000",
+   "id": "u10_cleared_round",
+   "kind": "descriptor",
+   "note": "BCS_PlayerProgressSubsystem.ClearedRound",
+   "ok": true,
+   "va": "0x1478f3b58"
+  },
+  {
+   "actual_qword_hex": "0100740200000000",
+   "decoded_offset": "0x274",
+   "expected_offset": "0x274",
+   "expected_qword_hex": "0100740200000000",
+   "id": "u10_level_win_count",
+   "kind": "descriptor",
+   "note": "BCS_PlayerProgressSubsystem.CurrentLevelWinCount",
+   "ok": true,
+   "va": "0x1478f3ba8"
+  },
+  {
+   "actual_qword_hex": "0100d00200000000",
+   "decoded_offset": "0x2d0",
+   "expected_offset": "0x2d0",
+   "expected_qword_hex": "0100d00200000000",
+   "id": "u10_main_game_rule",
+   "kind": "descriptor",
+   "note": "BCS_PlayerProgressSubsystem.MainGameRule",
+   "ok": true,
+   "va": "0x1478f3e10"
+  },
+  {
+   "actual_qword_hex": "0100580000000000",
+   "decoded_offset": "0x58",
+   "expected_offset": "0x58",
+   "expected_qword_hex": "0100580000000000",
+   "id": "u19_on_key_items_changed",
+   "kind": "descriptor",
+   "note": "BCS_SoulSubsystem.OnKeyItemsChanged",
+   "ok": true,
+   "va": "0x1478f6ce0"
+  },
+  {
+   "actual_qword_hex": "0100c80000000000",
+   "decoded_offset": "0xc8",
+   "expected_offset": "0xc8",
+   "expected_qword_hex": "0100c80000000000",
+   "id": "u19_owned_key_item_ids",
+   "kind": "descriptor",
+   "note": "BCS_SoulSubsystem.OwnedKeyItemIDs",
+   "ok": true,
+   "va": "0x1478f6f28"
+  },
+  {
+   "actual_qword_hex": "0100000100000000",
+   "decoded_offset": "0x100",
+   "expected_offset": "0x100",
+   "expected_qword_hex": "0100000100000000",
+   "id": "u02_soul_appear_on",
+   "kind": "descriptor",
+   "note": "BCS_SoulDataAsset AppearOn",
+   "ok": true,
+   "va": "0x1478cf3c0"
+  },
+  {
+   "actual_qword_hex": "0100080100000000",
+   "decoded_offset": "0x108",
+   "expected_offset": "0x108",
+   "expected_qword_hex": "0100080100000000",
+   "id": "u02_soul_appear_condition",
+   "kind": "descriptor",
+   "note": "BCS_SoulDataAsset AppearCondition",
+   "ok": true,
+   "va": "0x1478cf440"
+  },
+  {
+   "actual_sha256": "f251374c4f058b35bbd1c28af4972bfe61fa872bb38341c614edfb0f643df361",
+   "expected_sha256": "f251374c4f058b35bbd1c28af4972bfe61fa872bb38341c614edfb0f643df361",
+   "id": "fn:BCS_SearchModeCharacter::ctor",
+   "kind": "function_sha256",
+   "ok": true,
+   "size": 330,
+   "va": "0x144dc1f70"
+  },
+  {
+   "actual_sha256": "ff7d4c12d77d0f1ac143925811082f197dd0fa3e90df2d58d01f4421f0a8da8b",
+   "expected_sha256": "ff7d4c12d77d0f1ac143925811082f197dd0fa3e90df2d58d01f4421f0a8da8b",
+   "id": "fn:BCS_SearchModeCharacter::BeginPlay(slot111)",
+   "kind": "function_sha256",
+   "ok": true,
+   "size": 592,
+   "va": "0x144dc2150"
+  },
+  {
+   "actual_sha256": "e80e9323bd5ab57ffe9ac6208791f474b3695d041aad23bcf794ca9256d4accb",
+   "expected_sha256": "e80e9323bd5ab57ffe9ac6208791f474b3695d041aad23bcf794ca9256d4accb",
+   "id": "fn:BCS_SearchModeCharacter::Recalc",
+   "kind": "function_sha256",
+   "ok": true,
+   "size": 131,
+   "va": "0x144dc20c0"
+  },
+  {
+   "actual_sha256": "027ed9776c8845d172f5e95457d9cb86c5c7b1d08edaf77d9bdc4080ac05d74d",
+   "expected_sha256": "027ed9776c8845d172f5e95457d9cb86c5c7b1d08edaf77d9bdc4080ac05d74d",
+   "id": "fn:BCS_SearchModeCharacter::EndPlay(slot112)",
+   "kind": "function_sha256",
+   "ok": true,
+   "size": 85,
+   "va": "0x144dc23a0"
+  },
+  {
+   "actual_sha256": "cc375d93818d82ca163c27f6b8a706bf1449c7291e1310cc2baee4f604d0d371",
+   "expected_sha256": "cc375d93818d82ca163c27f6b8a706bf1449c7291e1310cc2baee4f604d0d371",
+   "id": "fn:BCS_SearchModeCharacter::OnSettingsChanged",
+   "kind": "function_sha256",
+   "ok": true,
+   "size": 66,
+   "va": "0x144dc2400"
+  },
+  {
+   "actual_sha256": "e5675c4de43bde7b67a8081cb916cfe21d7c7a4137c84e61fe4fc21f86fc9704",
+   "expected_sha256": "e5675c4de43bde7b67a8081cb916cfe21d7c7a4137c84e61fe4fc21f86fc9704",
+   "id": "fn:BCS_SearchModeCharacterDataAsset::ctor",
+   "kind": "function_sha256",
+   "ok": true,
+   "size": 601,
+   "va": "0x144dc2450"
+  },
+  {
+   "actual_sha256": "29a7f07ce458c16a5a621592837af88d538ed95743897f0474ed75c6013d81ba",
+   "expected_sha256": "29a7f07ce458c16a5a621592837af88d538ed95743897f0474ed75c6013d81ba",
+   "id": "fn:GetGameUserSettings",
+   "kind": "function_sha256",
+   "ok": true,
+   "size": 79,
+   "va": "0x144db7280"
+  },
+  {
+   "actual_sha256": "eab98d9cc4c3de8978b0c0162e350bf86a088c1d330d6a25c27b071d1487902a",
+   "expected_sha256": "eab98d9cc4c3de8978b0c0162e350bf86a088c1d330d6a25c27b071d1487902a",
+   "id": "fn:QuantizeSearchMoveSpeedPercent",
+   "kind": "function_sha256",
+   "ok": true,
+   "size": 213,
+   "va": "0x144db7d20"
+  },
+  {
+   "actual_sha256": "e57117d54a51bc01f11c7a53cfd62a467786c768b24f137e4ef008e7fdc7d124",
+   "expected_sha256": "e57117d54a51bc01f11c7a53cfd62a467786c768b24f137e4ef008e7fdc7d124",
+   "id": "fn:SetSearchMoveSpeedPercent",
+   "kind": "function_sha256",
+   "ok": true,
+   "size": 230,
+   "va": "0x144db8d30"
+  },
+  {
+   "actual_sha256": "92520563543be2460bb56edf1ee625fda2d34446751262f9ac6294df16fc63de",
+   "expected_sha256": "92520563543be2460bb56edf1ee625fda2d34446751262f9ac6294df16fc63de",
+   "id": "fn:BCS_GameUserSettings::ctor",
+   "kind": "function_sha256",
+   "ok": true,
+   "size": 224,
+   "va": "0x144d0e3f0"
+  },
+  {
+   "actual_sha256": "752527d3622a7c97a3161dd06079a107fe7cc7b47d29aede7704934a8d40f7d6",
+   "expected_sha256": "752527d3622a7c97a3161dd06079a107fe7cc7b47d29aede7704934a8d40f7d6",
+   "id": "fn:U10_LookupChallengeSkipCost",
+   "kind": "function_sha256",
+   "ok": true,
+   "size": 81,
+   "va": "0x144e0a690"
+  },
+  {
+   "actual_sha256": "7e27c371fa68f12c32bf0cdfc698d6e5707825ce4b60c18559e3810aa6e81886",
+   "expected_sha256": "7e27c371fa68f12c32bf0cdfc698d6e5707825ce4b60c18559e3810aa6e81886",
+   "id": "fn:U10_CanAdvanceChallenge",
+   "kind": "function_sha256",
+   "ok": true,
+   "size": 227,
+   "va": "0x144e08170"
+  },
+  {
+   "actual_sha256": "c9047578c32ed44fa4c6c9055d61f95ccf6f68604f2be501a769864fe33cb2ed",
+   "expected_sha256": "c9047578c32ed44fa4c6c9055d61f95ccf6f68604f2be501a769864fe33cb2ed",
+   "id": "fn:U10_AdvanceChallengeRounds",
+   "kind": "function_sha256",
+   "ok": true,
+   "size": 302,
+   "va": "0x144e13590"
+  },
+  {
+   "actual_sha256": "a92ab999f8fed9c97e9726073b9574368dc85dfbcb34ed3ff78a9839e9d2fca9",
+   "expected_sha256": "a92ab999f8fed9c97e9726073b9574368dc85dfbcb34ed3ff78a9839e9d2fca9",
+   "id": "fn:U10_cond_ChallengeCanAdvance5",
+   "kind": "function_sha256",
+   "ok": true,
+   "size": 58,
+   "va": "0x144d90be0"
+  },
+  {
+   "actual_sha256": "5c5fe4ef5b78bd542647ac572494dc6744fb963cbc5c29eb62757a73ad951a5e",
+   "expected_sha256": "5c5fe4ef5b78bd542647ac572494dc6744fb963cbc5c29eb62757a73ad951a5e",
+   "id": "fn:U10_cond_ChallengeCanAdvance10",
+   "kind": "function_sha256",
+   "ok": true,
+   "size": 58,
+   "va": "0x144d90b70"
+  },
+  {
+   "actual_sha256": "cd9a897040bd2729e334125434fe1af6da11cecbd0a5871c0897aefc197c7ef6",
+   "expected_sha256": "cd9a897040bd2729e334125434fe1af6da11cecbd0a5871c0897aefc197c7ef6",
+   "id": "fn:U10_cmd_AdvanceChallengeRounds_ctor",
+   "kind": "function_sha256",
+   "ok": true,
+   "size": 43,
+   "va": "0x144d72540"
+  },
+  {
+   "actual_sha256": "a29ab6a132dcae78f806671d0afb2bc2c6cd12f4c8ad261577cbfcc7b0a2c37b",
+   "expected_sha256": "a29ab6a132dcae78f806671d0afb2bc2c6cd12f4c8ad261577cbfcc7b0a2c37b",
+   "id": "fn:U10_ChallengeMode_check",
+   "kind": "function_sha256",
+   "ok": true,
+   "size": 65,
+   "va": "0x144e0c540"
+  },
+  {
+   "actual_sha256": "35606ba8d4efb3625336dca391ebaf8d1c87716b1a273d29b679c2f374a737a8",
+   "expected_sha256": "35606ba8d4efb3625336dca391ebaf8d1c87716b1a273d29b679c2f374a737a8",
+   "id": "fn:U15_check_advance_condition",
+   "kind": "function_sha256",
+   "ok": true,
+   "size": 395,
+   "va": "0x144e2e820"
+  },
+  {
+   "actual_sha256": "a5dc1f4b3054938a6469010ff12a09f09271961fe024813bab8976b84926ad46",
+   "expected_sha256": "a5dc1f4b3054938a6469010ff12a09f09271961fe024813bab8976b84926ad46",
+   "id": "fn:U15_advance_condition_add_impl",
+   "kind": "function_sha256",
+   "ok": true,
+   "size": 79,
+   "va": "0x144e35e40"
+  },
+  {
+   "actual_sha256": "d2ed60dc806009d740532f2b61c65b3e41f221ba720d5f541fbbd81f1705b9c0",
+   "expected_sha256": "d2ed60dc806009d740532f2b61c65b3e41f221ba720d5f541fbbd81f1705b9c0",
+   "id": "fn:U15_resolveKeyItemEntry",
+   "kind": "function_sha256",
+   "ok": true,
+   "size": 170,
+   "va": "0x144e34710"
+  },
+  {
+   "actual_sha256": "bfdb1a99da91a7e6d963890b7e7fe9f3177dbc5271909d22f5870e742bb4edc8",
+   "expected_sha256": "bfdb1a99da91a7e6d963890b7e7fe9f3177dbc5271909d22f5870e742bb4edc8",
+   "id": "fn:U15_SetLevelWinCount",
+   "kind": "function_sha256",
+   "ok": true,
+   "size": 110,
+   "va": "0x144e12a30"
+  },
+  {
+   "actual_sha256": "4cc9ca57dd6bf1766a89ace80364faba2b08323033fd129c068a984d91c33bc1",
+   "expected_sha256": "4cc9ca57dd6bf1766a89ace80364faba2b08323033fd129c068a984d91c33bc1",
+   "id": "fn:U15_TouchProgress",
+   "kind": "function_sha256",
+   "ok": true,
+   "size": 47,
+   "va": "0x144e0d290"
+  },
+  {
+   "actual_sha256": "656a7c44aa4f66874383a7be18c6f2937c863d18f9c7331d0f5ec60b4e18ddce",
+   "expected_sha256": "656a7c44aa4f66874383a7be18c6f2937c863d18f9c7331d0f5ec60b4e18ddce",
+   "id": "fn:GLA_native_ctor",
+   "kind": "function_sha256",
+   "ok": true,
+   "size": 576,
+   "va": "0x144de6870"
+  },
+  {
+   "actual_sha256": "149b18cb33e877e776f05c98821e649edc2e0933a9af7c6a2a528d7bd3c760f2",
+   "expected_sha256": "149b18cb33e877e776f05c98821e649edc2e0933a9af7c6a2a528d7bd3c760f2",
+   "id": "fn:DemoBuild_stub",
+   "kind": "function_sha256",
+   "ok": true,
+   "size": 4,
+   "va": "0x144480680"
+  },
+  {
+   "actual_sha256": "cdea7921c8cb5a3a0d4aab478acadb3dfde220e795aea1790fb93ecfb9f64154",
+   "expected_sha256": "cdea7921c8cb5a3a0d4aab478acadb3dfde220e795aea1790fb93ecfb9f64154",
+   "id": "fn:DemoBuild_tail_jmp_caller",
+   "kind": "function_sha256",
+   "ok": true,
+   "size": 5,
+   "va": "0x144d90f80"
+  },
+  {
+   "actual_sha256": "3231489b3237979f0d98a74e2f5f387bc7a57a21a79be8d7178f28e9ddbed384",
+   "chunks": [
+    {
+     "ok": true,
+     "size": 46,
+     "va": "0x144e0aec0"
+    },
+    {
+     "ok": true,
+     "size": 134,
+     "va": "0x144e0aeee"
+    },
+    {
+     "ok": true,
+     "size": 7,
+     "va": "0x144e0af74"
+    }
+   ],
+   "expected_sha256": "3231489b3237979f0d98a74e2f5f387bc7a57a21a79be8d7178f28e9ddbed384",
+   "id": "fn:U10_ResolveCurrentLevelRecord",
+   "kind": "function_sha256_chained",
+   "ok": true,
+   "total_size": 187,
+   "va": "0x144e0aec0"
+  },
+  {
+   "actual_sha256": "3e81edaf3c1286100fcccfeaa0bd47d0783e724ee7b4104ff342d65061bcbc94",
+   "chunks": [
+    {
+     "ok": true,
+     "size": 22,
+     "va": "0x144d72570"
+    },
+    {
+     "ok": true,
+     "size": 62,
+     "va": "0x144d72586"
+    },
+    {
+     "ok": true,
+     "size": 6,
+     "va": "0x144d725c4"
+    }
+   ],
+   "expected_sha256": "3e81edaf3c1286100fcccfeaa0bd47d0783e724ee7b4104ff342d65061bcbc94",
+   "id": "fn:U10_cmd_AdvanceChallengeRounds_Execute",
+   "kind": "function_sha256_chained",
+   "ok": true,
+   "total_size": 90,
+   "va": "0x144d72570"
+  },
+  {
+   "actual_sha256": "23dd88ff497f5d83fc0ba88d27f481f6105a9dbb768931bbed1a8484bf06d663",
+   "chunks": [
+    {
+     "ok": true,
+     "size": 38,
+     "va": "0x144d72660"
+    },
+    {
+     "ok": true,
+     "size": 117,
+     "va": "0x144d72686"
+    },
+    {
+     "ok": true,
+     "size": 16,
+     "va": "0x144d726fb"
+    }
+   ],
+   "expected_sha256": "23dd88ff497f5d83fc0ba88d27f481f6105a9dbb768931bbed1a8484bf06d663",
+   "id": "fn:U15_cmd_ApproveLevelAdvance_Execute",
+   "kind": "function_sha256_chained",
+   "ok": true,
+   "total_size": 171,
+   "va": "0x144d72660"
+  },
+  {
+   "actual_sha256": "de45fac2a31d1dd7dcd55f832d8b18902d4ecaf8fac392ea1a20339371d855fc",
+   "chunks": [
+    {
+     "ok": true,
+     "size": 42,
+     "va": "0x144d90820"
+    },
+    {
+     "ok": true,
+     "size": 117,
+     "va": "0x144d9084a"
+    },
+    {
+     "ok": true,
+     "size": 21,
+     "va": "0x144d908bf"
+    }
+   ],
+   "expected_sha256": "de45fac2a31d1dd7dcd55f832d8b18902d4ecaf8fac392ea1a20339371d855fc",
+   "id": "fn:U15_AdvanceConditionMetOnWin_cond",
+   "kind": "function_sha256_chained",
+   "ok": true,
+   "total_size": 180,
+   "va": "0x144d90820"
+  },
+  {
+   "actual_sha256": "fd989dd18cc163122f586d2e5377b3a8b844004cbf105f9695719b11a53df904",
+   "chunks": [
+    {
+     "ok": true,
+     "size": 169,
+     "va": "0x144e35b20"
+    },
+    {
+     "ok": true,
+     "size": 307,
+     "va": "0x144e35bc9"
+    },
+    {
+     "ok": true,
+     "size": 33,
+     "va": "0x144e35cfc"
+    }
+   ],
+   "expected_sha256": "fd989dd18cc163122f586d2e5377b3a8b844004cbf105f9695719b11a53df904",
+   "id": "fn:U15_TryAdvanceGameLevelOnRoundStart",
+   "kind": "function_sha256_chained",
+   "ok": true,
+   "total_size": 509,
+   "va": "0x144e35b20"
+  },
+  {
+   "actual_sha256": "efcf07c24a8d697622b222a93ee33aab25a80ab5b342c75a72b20573f1e8ee6f",
+   "chunks": [
+    {
+     "ok": true,
+     "size": 122,
+     "va": "0x144e12940"
+    },
+    {
+     "ok": true,
+     "size": 62,
+     "va": "0x144e129ba"
+    },
+    {
+     "ok": true,
+     "size": 49,
+     "va": "0x144e129f8"
+    }
+   ],
+   "expected_sha256": "efcf07c24a8d697622b222a93ee33aab25a80ab5b342c75a72b20573f1e8ee6f",
+   "id": "fn:U15_SetGameLevel",
+   "kind": "function_sha256_chained",
+   "ok": true,
+   "total_size": 233,
+   "va": "0x144e12940"
+  },
+  {
+   "actual_sha256": "a84d4fa5ebeb8aecab8fde66b39b036bcab4176c5a9e1b80005be554479a9005",
+   "chunks": [
+    {
+     "ok": true,
+     "size": 21,
+     "va": "0x144e2dc40"
+    },
+    {
+     "ok": true,
+     "size": 117,
+     "va": "0x144e2dc55"
+    },
+    {
+     "ok": true,
+     "size": 6,
+     "va": "0x144e2dcca"
+    }
+   ],
+   "expected_sha256": "a84d4fa5ebeb8aecab8fde66b39b036bcab4176c5a9e1b80005be554479a9005",
+   "id": "fn:U15_GetPlayerProgress",
+   "kind": "function_sha256_chained",
+   "ok": true,
+   "total_size": 144,
+   "va": "0x144e2dc40"
+  }
+ ],
+ "exe": {
+  "expected_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "expected_size": 151393064,
+  "image_base": "0x140000000",
+  "image_base_ok": true,
+  "label": "original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "section_count": 8,
+  "sections": [
+   ".text",
+   ".rdata",
+   ".data",
+   ".pdata",
+   ".msvcjmc",
+   "_RDATA",
+   ".rsrc",
+   ".reloc"
+  ],
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "sha256_ok": true,
+  "size": 151393064,
+  "size_ok": true
+ },
+ "generator": "tools/rev/p06_search_rules_probe.py",
+ "result": {
+  "checks_failed": 0,
+  "checks_passed": 128,
+  "checks_total": 128,
+  "failed": [],
+  "pass": true
+ },
+ "schema": "dgps4.p06.search_rules_probe.v1"
+}

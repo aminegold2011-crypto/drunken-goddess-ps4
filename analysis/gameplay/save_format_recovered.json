@@ -1,0 +1,2623 @@
+{
+  "$schema": "../../schemas/gameplay/save_format_recovered.schema.json",
+  "format": "dgr-save-format-analysis",
+  "version": 1,
+  "task": "p12",
+  "agent": 52,
+  "title": "Drunken Goddess Reflux save/profile/settings format (recovered)",
+  "generated_by": "tools/gameplay/build_save_format_analysis.py",
+  "confidence_legend": {
+    "confirmed": "Observed directly in shipping exe disassembly or bytes captured from the original build; for p12: disassembly and committed vector bytes.",
+    "probable": "Directly implied by confirmed bytes but the writer branch was not single-stepped.",
+    "hypothesis": "Plausible extension not observed in the original build; labelled.",
+    "policy": "Deliberate host-port rule that may be stricter than the original loader.",
+    "console-PENDING": "Host-tested only; awaits PS4 hardware evidence."
+  },
+  "original_binary": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "image_base": "0x140000000",
+    "size_bytes": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "engine_version": "5.8.4",
+    "engine_changelist": 58902052,
+    "engine_branch": "++UE5+Release-5.8",
+    "p12_tools": {
+      "python": "3.12.10",
+      "capstone": "5.0.7",
+      "pefile": "2024.8.26"
+    }
+  },
+  "gvas_header": {
+    "magic_ascii": "GVAS",
+    "magic_le_dword": "0x53415647",
+    "writer_defaults": {
+      "file_version": 3,
+      "ue4_version": 522,
+      "ue5_version": 1018,
+      "engine_major": 5,
+      "engine_minor": 8,
+      "engine_patch": 4,
+      "engine_changelist": 58902052,
+      "engine_branch": "++UE5+Release-5.8",
+      "custom_version_format": 3,
+      "custom_version_count": 83,
+      "default_class_name": "/Script/Bacchus.BCS_SaveGame"
+    },
+    "layout": [
+      {
+        "offset": 0,
+        "size": 4,
+        "field": "magic",
+        "type": "char[4]",
+        "value": "GVAS",
+        "wire_le_dword": "0x53415647",
+        "evidence": "loader compare at 0x142890283 against 0x53415647; default capture bytes 47 56 41 53"
+      },
+      {
+        "offset": 4,
+        "size": 4,
+        "field": "FileVersion",
+        "type": "i32",
+        "value": 3,
+        "evidence": "loader reads i32 then cmp <3 at 0x1428902f1; writer sets 3 in 0x14289ad60"
+      },
+      {
+        "offset": 8,
+        "size": 4,
+        "field": "UE4Version",
+        "type": "i32",
+        "value": 522,
+        "evidence": "FPackageFileVersion read at 0x142890301 (helper 0x1412a15c0); default capture 0x20a"
+      },
+      {
+        "offset": 12,
+        "size": 4,
+        "field": "UE5Version",
+        "type": "i32",
+        "value": 1018,
+        "evidence": "same pair read; default capture 0x3fa; loader virtual [rax+0x100]/[rax+0x110] at 0x142890394/0x1428903a7"
+      },
+      {
+        "offset": 16,
+        "size": 2,
+        "field": "EngineMajor",
+        "type": "u16",
+        "value": 5,
+        "evidence": "FEngineVersion serializer helper 0x1412a1690; default capture"
+      },
+      {
+        "offset": 18,
+        "size": 2,
+        "field": "EngineMinor",
+        "type": "u16",
+        "value": 8,
+        "evidence": "0x1412a1690; default capture"
+      },
+      {
+        "offset": 20,
+        "size": 2,
+        "field": "EnginePatch",
+        "type": "u16",
+        "value": 4,
+        "evidence": "0x1412a1690; default capture"
+      },
+      {
+        "offset": 22,
+        "size": 4,
+        "field": "EngineChangelist",
+        "type": "u32",
+        "value": 58902052,
+        "evidence": "0x1412a1690; default capture little-endian 24 c6 82 03"
+      },
+      {
+        "offset": 26,
+        "size": 22,
+        "field": "EngineBranch",
+        "type": "FString",
+        "value": "++UE5+Release-5.8",
+        "length_prefix": 18,
+        "evidence": "FEngineVersion branch FString; 4+18 bytes ends at 0x030"
+      },
+      {
+        "offset": 48,
+        "size": 4,
+        "field": "CustomVersionFormat",
+        "type": "i32",
+        "value": 3,
+        "evidence": "header serializer 0x1428a2480 stores i32 at struct+0x30; writer sets 3; loader reads i32 at 0x1428903c5.. and passes low byte to 0x1412fb1f0"
+      },
+      {
+        "offset": 52,
+        "size": 4,
+        "field": "CustomVersionCount",
+        "type": "i32",
+        "value": 83,
+        "evidence": "FCustomVersionContainer serializer 0x1412fb1f0; writer fills table via 0x1412f8110"
+      },
+      {
+        "offset": 56,
+        "size": 1660,
+        "field": "CustomVersions",
+        "type": "CustomVersion[83]",
+        "entry_size": 20,
+        "entry_layout": "16 raw GUID bytes + i32 version",
+        "value": "see custom_versions",
+        "ends": "0x6B4",
+        "evidence": "83 * 20 bytes; every captured default save carries the identical table"
+      },
+      {
+        "offset": 1716,
+        "size": 33,
+        "field": "SaveGameClassName",
+        "type": "FString",
+        "value": "/Script/Bacchus.BCS_SaveGame",
+        "length_prefix": 29,
+        "variants": {
+          "/Script/Bacchus.BCS_SaveGame": {
+            "length_prefix": 29,
+            "wire_bytes": 33
+          },
+          "/Script/Bacchus.BCS_SystemSaveGame": {
+            "length_prefix": 35,
+            "wire_bytes": 39
+          },
+          "/Script/Bacchus.BCS_GameUserSettings": {
+            "length_prefix": 37,
+            "wire_bytes": 41
+          }
+        },
+        "evidence": "loader class FString read at 0x142890426 (0x14115fda0); wrong class rejected by original probe h_badclass"
+      },
+      {
+        "offset": 1749,
+        "size": 1,
+        "field": "PostClassLeadingByte",
+        "type": "u8",
+        "value": 0,
+        "confidence": "bytes confirmed / semantics hypothesis",
+        "evidence": "present as 0x00 in every captured writer output; preserved verbatim (not assumed)"
+      },
+      {
+        "offset": 1750,
+        "size": "variable",
+        "field": "Properties",
+        "type": "TaggedPropertyList",
+        "value": "zero properties for class-default saves",
+        "evidence": "tagged property grammar; see property_grammar"
+      },
+      {
+        "offset": 1750,
+        "size": 9,
+        "field": "PropertyListTerminator",
+        "type": "FString",
+        "value": "None",
+        "wire_hex": "050000004e6f6e6500",
+        "evidence": "captured bytes; loader property loop"
+      },
+      {
+        "offset": 1759,
+        "size": 4,
+        "field": "Trailer",
+        "type": "u8[4]",
+        "value": "00000000",
+        "evidence": "present after the None terminator in every captured save; preserved verbatim; semantics not decoded"
+      },
+      {
+        "offset": 1763,
+        "size": 0,
+        "field": "EndOfDefaultSave",
+        "type": "-",
+        "value": 1763,
+        "evidence": "0x38 + 83*20 = 0x6B4; +33 = 0x6D5; +1 = 0x6D6; +9 = 0x6DF; +4 = 0x6E3 = 1763"
+      }
+    ],
+    "custom_versions": [
+      {
+        "index": 0,
+        "guid": "22d5549cbe4f26a846072194d082b461",
+        "version": 44
+      },
+      {
+        "index": 1,
+        "guid": "a35c9162f74b8e1cc7120ea3f79d21c8",
+        "version": 44
+      },
+      {
+        "index": 2,
+        "guid": "240d40cc7b4ee9e083a2f99b27c0c0dc",
+        "version": 0
+      },
+      {
+        "index": 3,
+        "guid": "e432d8b00d4f891fb77ecfaca24afd36",
+        "version": 10
+      },
+      {
+        "index": 4,
+        "guid": "2843c6e1534d2ca2868e6ca38cbd1764",
+        "version": 0
+      },
+      {
+        "index": 5,
+        "guid": "3cc15e37fb48e406f08400b57e712a26",
+        "version": 4
+      },
+      {
+        "index": 6,
+        "guid": "ed68b0e4e94294f40bda31a241bb462e",
+        "version": 40
+      },
+      {
+        "index": 7,
+        "guid": "3f74fccf8044b043df14919373201d17",
+        "version": 37
+      },
+      {
+        "index": 8,
+        "guid": "b5492bb0e94420bbb73204a36003e452",
+        "version": 3
+      },
+      {
+        "index": 9,
+        "guid": "5c10e4a4b549a159c440c5a7eedf7e54",
+        "version": 0
+      },
+      {
+        "index": 10,
+        "guid": "c931c839dc47e65a179c449a7c8e1c3e",
+        "version": 0
+      },
+      {
+        "index": 11,
+        "guid": "331bf078984feaebea84b4b9a25ab9cc",
+        "version": 20
+      },
+      {
+        "index": 12,
+        "guid": "0f383166e0434d2d27cf09805aa95669",
+        "version": 0
+      },
+      {
+        "index": 13,
+        "guid": "9f8bf812fc4a75880cd97ca629bd3a38",
+        "version": 49
+      },
+      {
+        "index": 14,
+        "guid": "4ce75a7b104c70d2985758a95a2a210b",
+        "version": 13
+      },
+      {
+        "index": 15,
+        "guid": "186929d7dd4bd61da864e29d8438c13c",
+        "version": 3
+      },
+      {
+        "index": 16,
+        "guid": "7852a1c2fe4ae7bfff90176c55f71d53",
+        "version": 1
+      },
+      {
+        "index": 17,
+        "guid": "d4a3ac6ec14cec40ed8b86b7c58f4209",
+        "version": 3
+      },
+      {
+        "index": 18,
+        "guid": "dd75e5292746a3e076d2109deadc2c23",
+        "version": 17
+      },
+      {
+        "index": 19,
+        "guid": "5da643af4749d37f8e3e739805bbc1d9",
+        "version": 15
+      },
+      {
+        "index": 20,
+        "guid": "ec6c266b8f4bc71ed9e40ba307fc4209",
+        "version": 1
+      },
+      {
+        "index": 21,
+        "guid": "613df70dea473fa2e98927b79a49410c",
+        "version": 1
+      },
+      {
+        "index": 22,
+        "guid": "86181d60844f64acded316aad6c7ea0d",
+        "version": 268
+      },
+      {
+        "index": 23,
+        "guid": "5b2cbc8de043a754bbfc68a76090a27d",
+        "version": 8
+      },
+      {
+        "index": 24,
+        "guid": "b7064c5bf84a632470bf5b80ddd0f5cd",
+        "version": 15
+      },
+      {
+        "index": 25,
+        "guid": "686308e7584c236b701b3984915e2616",
+        "version": 20
+      },
+      {
+        "index": 26,
+        "guid": "d6bcff9d58014f49821221e288a8923c",
+        "version": 11
+      },
+      {
+        "index": 27,
+        "guid": "acd0aef26f41fe9a7faa6486fcd626fa",
+        "version": 1
+      },
+      {
+        "index": 28,
+        "guid": "0b1f4f17a545c6b4e82e3fb17d91fbd0",
+        "version": 10
+      },
+      {
+        "index": 29,
+        "guid": "834af9356c4058e2f50918a37c241096",
+        "version": 41
+      },
+      {
+        "index": 30,
+        "guid": "6ec18fb6e2421b8b5c2153b4fe448805",
+        "version": 1
+      },
+      {
+        "index": 31,
+        "guid": "0685e1b2c2cf7342bbf44ea507ba8b75",
+        "version": 1
+      },
+      {
+        "index": 32,
+        "guid": "3689f564ba421bfd897296ba4efad0d5",
+        "version": 1
+      },
+      {
+        "index": 33,
+        "guid": "81d57d69ab414fe6ec514aaa28b6b7be",
+        "version": 123
+      },
+      {
+        "index": 34,
+        "guid": "425e9bd8464dbd24a8ac1284791764df",
+        "version": 68
+      },
+      {
+        "index": 35,
+        "guid": "525dda5948493212785978b88be9b870",
+        "version": 9
+      },
+      {
+        "index": 36,
+        "guid": "27d80e6f954809a68d99919ca40e1890",
+        "version": 2
+      },
+      {
+        "index": 37,
+        "guid": "e38bd5308242ea9559b1e3a66ab0ebd8",
+        "version": 1
+      },
+      {
+        "index": 38,
+        "guid": "e79e7f713a49b0e93291b3880781381b",
+        "version": 24
+      },
+      {
+        "index": 39,
+        "guid": "aa1c1ee25e4247afd46abf89bba8444c",
+        "version": 0
+      },
+      {
+        "index": 40,
+        "guid": "7e154a13a349e2d53c844e8d319efe98",
+        "version": 5
+      },
+      {
+        "index": 41,
+        "guid": "fc09c46886499570d2ac6389835186c4",
+        "version": 3
+      },
+      {
+        "index": 42,
+        "guid": "2e20139579b2a1ebbae57ff1f2c390ab",
+        "version": 5
+      },
+      {
+        "index": 43,
+        "guid": "1c1be3b6ec119fd2859f7e85e270996f",
+        "version": 1
+      },
+      {
+        "index": 44,
+        "guid": "40eb564adc11f5107e34d392e76ac9b2",
+        "version": 3
+      },
+      {
+        "index": 45,
+        "guid": "f215c2dcd04cb46ca0a29396236d6abe",
+        "version": 2
+      },
+      {
+        "index": 46,
+        "guid": "8a991784ec43c0bb19d1b38122272d07",
+        "version": 19
+      },
+      {
+        "index": 47,
+        "guid": "004a8ad7974658e8b519a8bab4467d48",
+        "version": 18
+      },
+      {
+        "index": 48,
+        "guid": "86f879551f4c3a937b08ba832fb96163",
+        "version": 2
+      },
+      {
+        "index": 49,
+        "guid": "52be2f610b4053da914f0d917c85b19f",
+        "version": 1
+      },
+      {
+        "index": 50,
+        "guid": "0153d279f841af47e710cfad165c4197",
+        "version": 2
+      },
+      {
+        "index": 51,
+        "guid": "753f4e80494b8870068cd6a4dcb67e3c",
+        "version": 5
+      },
+      {
+        "index": 52,
+        "guid": "f448d01e684c2e2fa453d0892d108ff1",
+        "version": 1
+      },
+      {
+        "index": 53,
+        "guid": "eab762a43a4e99f41fecc199b2e12482",
+        "version": 4
+      },
+      {
+        "index": 54,
+        "guid": "4f359d502f49e6f6b28549a71c633c07",
+        "version": 0
+      },
+      {
+        "index": 55,
+        "guid": "bdfdb52e104dac018ff33681daa59333",
+        "version": 5
+      },
+      {
+        "index": 56,
+        "guid": "78563412785634127856341278563412",
+        "version": 5
+      },
+      {
+        "index": 57,
+        "guid": "8ee1af23584ee14c52c2618db7be53b9",
+        "version": 11
+      },
+      {
+        "index": 58,
+        "guid": "3ef0a495e4490b7e56d343bad987ff94",
+        "version": 7
+      },
+      {
+        "index": 59,
+        "guid": "194d0c4370495471699b6987e5b090df",
+        "version": 15
+      },
+      {
+        "index": 60,
+        "guid": "bd32feaa144c9553255e6ab6ddd13210",
+        "version": 1
+      },
+      {
+        "index": 61,
+        "guid": "f20a68fba34bef59b519a8ba3d44c873",
+        "version": 2
+      },
+      {
+        "index": 62,
+        "guid": "0eb75099174e1ab40dfaccbbd67f8157",
+        "version": 1
+      },
+      {
+        "index": 63,
+        "guid": "fa7af5fc8342765058e6a9b9322da0ff",
+        "version": 93
+      },
+      {
+        "index": 64,
+        "guid": "3113e22823471f5064fa10811eda10ea",
+        "version": 19
+      },
+      {
+        "index": 65,
+        "guid": "def0c460344c268b017293aacc09ff5d",
+        "version": 1
+      },
+      {
+        "index": 66,
+        "guid": "a98ccb8b7c492b64549875abe15c8744",
+        "version": 1
+      },
+      {
+        "index": 67,
+        "guid": "27c22654b245314b1fed9b9b26b17f32",
+        "version": 2
+      },
+      {
+        "index": 68,
+        "guid": "ed0a3111614d552ea39a67af2c08a1c5",
+        "version": 17
+      },
+      {
+        "index": 69,
+        "guid": "ed0a3111614d552ea39a67af2a08a1c5",
+        "version": 7
+      },
+      {
+        "index": 70,
+        "guid": "4e7ce782a5432333c5136bb4f30d3197",
+        "version": 0
+      },
+      {
+        "index": 71,
+        "guid": "7b47250901403d7673d6919d11b4750b",
+        "version": 1
+      },
+      {
+        "index": 72,
+        "guid": "1b218842c6164845b267761a002a7a50",
+        "version": 1
+      },
+      {
+        "index": 73,
+        "guid": "e7a30463594f5900bd21fc8c4efd2177",
+        "version": 0
+      },
+      {
+        "index": 74,
+        "guid": "9b9549dce74dc05388ea5691395d7c5e",
+        "version": 25
+      },
+      {
+        "index": 75,
+        "guid": "fb0c82a75943a720142c548c50cf2396",
+        "version": 43
+      },
+      {
+        "index": 76,
+        "guid": "1a5c8ae60dcac342b24114b0ddf2c128",
+        "version": 33
+      },
+      {
+        "index": 77,
+        "guid": "85d2f3b7085e1c4a719f6b2d148a0ec5",
+        "version": 6
+      },
+      {
+        "index": 78,
+        "guid": "aae1ed937573ca10288af94da057b149",
+        "version": 14
+      },
+      {
+        "index": 79,
+        "guid": "78bbdff6e4a050bb4db8184023afcb60",
+        "version": 14
+      },
+      {
+        "index": 80,
+        "guid": "9b3549dce74dc05388ea2691395d1c5e",
+        "version": 0
+      },
+      {
+        "index": 81,
+        "guid": "965196abfc08d8458d22d7b79e56ad78",
+        "version": 1
+      },
+      {
+        "index": 82,
+        "guid": "cdb08acbde4b8ce7931362a862efe914",
+        "version": 0
+      }
+    ],
+    "fstring_wire": {
+      "length": "i32",
+      "zero": "empty string, no bytes",
+      "positive": "length ANSI bytes including trailing NUL",
+      "negative": "-length UTF-16LE code units including NUL terminator",
+      "byte_exact": "codec preserves raw bytes for parse->serialize round-trips"
+    }
+  },
+  "property_grammar": {
+    "property_list": "property* FString('None')",
+    "property": [
+      {
+        "field": "name",
+        "type": "FString"
+      },
+      {
+        "field": "type_tree",
+        "type": "FString type_name; i32 child_count; child*"
+      },
+      {
+        "field": "declared_payload_size",
+        "type": "i32"
+      },
+      {
+        "field": "tag",
+        "type": "u8"
+      },
+      {
+        "field": "payload",
+        "type": "u8[declared_payload_size]"
+      }
+    ],
+    "terminator": {
+      "type": "FString",
+      "value": "None",
+      "wire_hex": "050000004e6f6e6500"
+    },
+    "trailer": {
+      "type": "u8[4]",
+      "value_hex": "00000000",
+      "semantics": "not decoded; preserved"
+    },
+    "property_kinds": [
+      {
+        "kind": "IntProperty",
+        "type_tree": {
+          "type": "IntProperty"
+        },
+        "payload": "i32",
+        "tag_byte": "0x00",
+        "used_by_bcs": true,
+        "confidence": "confirmed"
+      },
+      {
+        "kind": "UInt32Property",
+        "type_tree": {
+          "type": "UInt32Property"
+        },
+        "payload": "u32",
+        "tag_byte": "0x00",
+        "used_by_bcs": false,
+        "confidence": "generic UE support; synthetic test only"
+      },
+      {
+        "kind": "Int64Property",
+        "type_tree": {
+          "type": "Int64Property"
+        },
+        "payload": "i64",
+        "tag_byte": "0x00",
+        "used_by_bcs": false,
+        "confidence": "generic UE support; synthetic test only"
+      },
+      {
+        "kind": "UInt64Property",
+        "type_tree": {
+          "type": "UInt64Property"
+        },
+        "payload": "u64",
+        "tag_byte": "0x00",
+        "used_by_bcs": false,
+        "confidence": "generic UE support; synthetic test only"
+      },
+      {
+        "kind": "FloatProperty",
+        "type_tree": {
+          "type": "FloatProperty"
+        },
+        "payload": "f32",
+        "tag_byte": "0x00",
+        "used_by_bcs": true,
+        "used_by": [
+          "BCS_GameUserSettings.DialogueTextSpeedScale"
+        ],
+        "confidence": "confirmed (reflected type + typed vector)"
+      },
+      {
+        "kind": "DoubleProperty",
+        "type_tree": {
+          "type": "DoubleProperty"
+        },
+        "payload": "f64",
+        "tag_byte": "0x00",
+        "used_by_bcs": false,
+        "confidence": "generic UE support; synthetic test only"
+      },
+      {
+        "kind": "BoolProperty",
+        "type_tree": {
+          "type": "BoolProperty"
+        },
+        "payload": "none (size 0)",
+        "tag_byte": "0x10 true / 0x00 false",
+        "used_by_bcs": true,
+        "confidence": "confirmed"
+      },
+      {
+        "kind": "StrProperty",
+        "type_tree": {
+          "type": "StrProperty"
+        },
+        "payload": "FString",
+        "tag_byte": "0x00",
+        "used_by_bcs": true,
+        "used_by": [
+          "BCS_SystemSaveGame.CultureName"
+        ],
+        "confidence": "confirmed"
+      },
+      {
+        "kind": "NameProperty",
+        "type_tree": {
+          "type": "NameProperty"
+        },
+        "payload": "FString",
+        "tag_byte": "0x00",
+        "used_by_bcs": true,
+        "confidence": "confirmed"
+      },
+      {
+        "kind": "EnumProperty",
+        "type_tree": {
+          "type": "EnumProperty",
+          "children": [
+            {
+              "type": "EBCS_Difficulty",
+              "children": [
+                {
+                  "type": "/Script/Bacchus"
+                }
+              ]
+            },
+            {
+              "type": "ByteProperty"
+            }
+          ]
+        },
+        "payload": "FString 'EnumName::Member'",
+        "tag_byte": "0x00",
+        "used_by_bcs": true,
+        "confidence": "confirmed (capture Difficulty=Hard; enum TypeTree child order)"
+      },
+      {
+        "kind": "StructProperty/DateTime",
+        "type_tree": {
+          "type": "StructProperty",
+          "children": [
+            {
+              "type": "DateTime",
+              "children": [
+                {
+                  "type": "/Script/CoreUObject"
+                }
+              ]
+            }
+          ]
+        },
+        "payload": "u64 ticks (FDateTime)",
+        "tag_byte": "0x08",
+        "used_by_bcs": true,
+        "confidence": "confirmed"
+      },
+      {
+        "kind": "StructProperty/IntPoint",
+        "type_tree": {
+          "type": "StructProperty",
+          "children": [
+            {
+              "type": "IntPoint",
+              "children": [
+                {
+                  "type": "/Script/CoreUObject"
+                }
+              ]
+            }
+          ]
+        },
+        "payload": "two i32 (X, Y)",
+        "tag_byte": "0x08",
+        "used_by_bcs": true,
+        "confidence": "confirmed type tree + tag; BCS use from reflected mappings (synthetic vector)"
+      },
+      {
+        "kind": "StructProperty/BCS_SearchSaveState",
+        "type_tree": {
+          "type": "StructProperty",
+          "children": [
+            {
+              "type": "BCS_SearchSaveState",
+              "children": [
+                {
+                  "type": "/Script/Bacchus"
+                }
+              ]
+            }
+          ]
+        },
+        "payload": "nested tagged property list + FString 'None'",
+        "tag_byte": "0x00",
+        "used_by_bcs": true,
+        "confidence": "confirmed (capture)"
+      },
+      {
+        "kind": "ArrayProperty",
+        "type_tree": {
+          "type": "ArrayProperty",
+          "children": [
+            "element TypeTree"
+          ]
+        },
+        "payload": "i32 count + elements; scalar elements untagged; StructProperty elements are tagged lists each ending 'None'",
+        "tag_byte": "0x00",
+        "used_by_bcs": true,
+        "confidence": "confirmed (UnlockedDrinkIDs, AcquiredTipIDs, SoulAssignments)"
+      },
+      {
+        "kind": "MapProperty",
+        "type_tree": {
+          "type": "MapProperty",
+          "children": [
+            "key TypeTree",
+            "value TypeTree"
+          ]
+        },
+        "payload": "i32 field0 (always 0 in captures; interpreted as removed-key count, hypothesis) + i32 count + count*(key,value)",
+        "tag_byte": "0x00",
+        "used_by_bcs": true,
+        "confidence": "bytes confirmed; field0 semantic name probable/hypothesis; non-zero field0 refused by codec"
+      }
+    ],
+    "unknown_properties": {
+      "generic": "any TypeTree + payload preserved raw and re-serialized verbatim",
+      "typed": "unknown property names in a typed class preserved in unknown_properties, appended after known properties on write, and reported in unknown_fields as '<Class>.<Name> (<PropertyType>)'",
+      "nested": "reported with path 'BCS_SaveGame.SearchState.<Name> (<Type>)'"
+    }
+  },
+  "enums": {
+    "EBCS_Difficulty": {
+      "values": {
+        "Normal": 0,
+        "Hard": 1,
+        "EBCS_MAX": 2
+      },
+      "valid_members": [
+        "Normal",
+        "Hard"
+      ],
+      "sentinel": "EBCS_MAX",
+      "gvas_value_form": "EBCS_Difficulty::<Member>",
+      "ini_value_form": "EBCS_Difficulty_<Member>",
+      "ini_value_confirmed": false,
+      "sentinel_rejected": true
+    },
+    "EBCS_TextSpeedType": {
+      "values": {
+        "Slow": 0,
+        "Normal": 1,
+        "Fast": 2,
+        "Maximum": 3,
+        "EBCS_MAX": 4
+      },
+      "valid_members": [
+        "Slow",
+        "Normal",
+        "Fast",
+        "Maximum"
+      ],
+      "sentinel": "EBCS_MAX",
+      "gvas_value_form": "EBCS_TextSpeedType::<Member>",
+      "ini_value_form": "EBCS_TextSpeedType_<Member>",
+      "ini_value_confirmed": true,
+      "sentinel_rejected": true
+    }
+  },
+  "schemas": {
+    "BCS_SaveGame": {
+      "name": "BCS_SaveGame",
+      "class_name": "/Script/Bacchus.BCS_SaveGame",
+      "property_count": 46,
+      "properties": [
+        {
+          "index": 0,
+          "name": "SaveDataVersion",
+          "type": "Int",
+          "type_tree": {
+            "type": "IntProperty"
+          },
+          "default": 0
+        },
+        {
+          "index": 1,
+          "name": "ClearRoundIndex",
+          "type": "Int",
+          "type_tree": {
+            "type": "IntProperty"
+          },
+          "default": 0
+        },
+        {
+          "index": 2,
+          "name": "GameLevel",
+          "type": "Int",
+          "type_tree": {
+            "type": "IntProperty"
+          },
+          "default": 1
+        },
+        {
+          "index": 3,
+          "name": "LevelWinCount",
+          "type": "Int",
+          "type_tree": {
+            "type": "IntProperty"
+          },
+          "default": 0
+        },
+        {
+          "index": 4,
+          "name": "ChallengeMaxStartedInternalLevel",
+          "type": "Int",
+          "type_tree": {
+            "type": "IntProperty"
+          },
+          "default": 1
+        },
+        {
+          "index": 5,
+          "name": "ChallengeBattleRound",
+          "type": "Int",
+          "type_tree": {
+            "type": "IntProperty"
+          },
+          "default": 0
+        },
+        {
+          "index": 6,
+          "name": "bChallengeBattleUsesLevel4",
+          "type": "Bool",
+          "type_tree": {
+            "type": "BoolProperty"
+          },
+          "default": false
+        },
+        {
+          "index": 7,
+          "name": "ChallengeBGMGameLevel",
+          "type": "Int",
+          "type_tree": {
+            "type": "IntProperty"
+          },
+          "default": 0
+        },
+        {
+          "index": 8,
+          "name": "EachRoundWinCounts",
+          "type": {
+            "map": [
+              "Int",
+              "Int"
+            ]
+          },
+          "type_tree": {
+            "type": "MapProperty",
+            "children": [
+              {
+                "type": "IntProperty"
+              },
+              {
+                "type": "IntProperty"
+              }
+            ]
+          },
+          "default": {}
+        },
+        {
+          "index": 9,
+          "name": "UnlockedDrinkIDs",
+          "type": {
+            "array": "Int"
+          },
+          "type_tree": {
+            "type": "ArrayProperty",
+            "children": [
+              {
+                "type": "IntProperty"
+              }
+            ]
+          },
+          "default": []
+        },
+        {
+          "index": 10,
+          "name": "CurrentSkillItemIDs",
+          "type": {
+            "array": "Int"
+          },
+          "type_tree": {
+            "type": "ArrayProperty",
+            "children": [
+              {
+                "type": "IntProperty"
+              }
+            ]
+          },
+          "default": []
+        },
+        {
+          "index": 11,
+          "name": "SkillItemRanks",
+          "type": {
+            "map": [
+              "Int",
+              "Int"
+            ]
+          },
+          "type_tree": {
+            "type": "MapProperty",
+            "children": [
+              {
+                "type": "IntProperty"
+              },
+              {
+                "type": "IntProperty"
+              }
+            ]
+          },
+          "default": {}
+        },
+        {
+          "index": 12,
+          "name": "SeenSkillRanks",
+          "type": {
+            "map": [
+              "Int",
+              "Int"
+            ]
+          },
+          "type_tree": {
+            "type": "MapProperty",
+            "children": [
+              {
+                "type": "IntProperty"
+              },
+              {
+                "type": "IntProperty"
+              }
+            ]
+          },
+          "default": {}
+        },
+        {
+          "index": 13,
+          "name": "AchievedEndingIDs",
+          "type": {
+            "array": "Int"
+          },
+          "type_tree": {
+            "type": "ArrayProperty",
+            "children": [
+              {
+                "type": "IntProperty"
+              }
+            ]
+          },
+          "default": []
+        },
+        {
+          "index": 14,
+          "name": "EndingIDsReachedThisRun",
+          "type": {
+            "array": "Int"
+          },
+          "type_tree": {
+            "type": "ArrayProperty",
+            "children": [
+              {
+                "type": "IntProperty"
+              }
+            ]
+          },
+          "default": []
+        },
+        {
+          "index": 15,
+          "name": "bHasSeenFamRuleSuggest",
+          "type": "Bool",
+          "type_tree": {
+            "type": "BoolProperty"
+          },
+          "default": false
+        },
+        {
+          "index": 16,
+          "name": "bHasSeenDrinkDeckHelp",
+          "type": "Bool",
+          "type_tree": {
+            "type": "BoolProperty"
+          },
+          "default": false
+        },
+        {
+          "index": 17,
+          "name": "bHasSeenFirstPlayHelp",
+          "type": "Bool",
+          "type_tree": {
+            "type": "BoolProperty"
+          },
+          "default": false
+        },
+        {
+          "index": 18,
+          "name": "bHasSeenLevelHelp",
+          "type": "Bool",
+          "type_tree": {
+            "type": "BoolProperty"
+          },
+          "default": false
+        },
+        {
+          "index": 19,
+          "name": "bHasSeenFamTrickHelp",
+          "type": "Bool",
+          "type_tree": {
+            "type": "BoolProperty"
+          },
+          "default": false
+        },
+        {
+          "index": 20,
+          "name": "bHasAcquiredRabbitMemo",
+          "type": "Bool",
+          "type_tree": {
+            "type": "BoolProperty"
+          },
+          "default": false
+        },
+        {
+          "index": 21,
+          "name": "AcquiredTipIDs",
+          "type": {
+            "array": "Name"
+          },
+          "type_tree": {
+            "type": "ArrayProperty",
+            "children": [
+              {
+                "type": "NameProperty"
+              }
+            ]
+          },
+          "default": []
+        },
+        {
+          "index": 22,
+          "name": "ReadTipIDs",
+          "type": {
+            "array": "Name"
+          },
+          "type_tree": {
+            "type": "ArrayProperty",
+            "children": [
+              {
+                "type": "NameProperty"
+              }
+            ]
+          },
+          "default": []
+        },
+        {
+          "index": 23,
+          "name": "SeenPaintingIDs",
+          "type": {
+            "array": "Name"
+          },
+          "type_tree": {
+            "type": "ArrayProperty",
+            "children": [
+              {
+                "type": "NameProperty"
+              }
+            ]
+          },
+          "default": []
+        },
+        {
+          "index": 24,
+          "name": "bHasPressedChallengeButton",
+          "type": "Bool",
+          "type_tree": {
+            "type": "BoolProperty"
+          },
+          "default": false
+        },
+        {
+          "index": 25,
+          "name": "bFamInRoom",
+          "type": "Bool",
+          "type_tree": {
+            "type": "BoolProperty"
+          },
+          "default": false
+        },
+        {
+          "index": 26,
+          "name": "bFamRoomMorningTalkPending",
+          "type": "Bool",
+          "type_tree": {
+            "type": "BoolProperty"
+          },
+          "default": false
+        },
+        {
+          "index": 27,
+          "name": "OneNightCount",
+          "type": "Int",
+          "type_tree": {
+            "type": "IntProperty"
+          },
+          "default": 0
+        },
+        {
+          "index": 28,
+          "name": "bHasWonAgainstFam",
+          "type": "Bool",
+          "type_tree": {
+            "type": "BoolProperty"
+          },
+          "default": false
+        },
+        {
+          "index": 29,
+          "name": "AlcoholMax",
+          "type": "Int",
+          "type_tree": {
+            "type": "IntProperty"
+          },
+          "default": 0
+        },
+        {
+          "index": 30,
+          "name": "PersistentAlcoholMaxBonus",
+          "type": "Int",
+          "type_tree": {
+            "type": "IntProperty"
+          },
+          "default": 0
+        },
+        {
+          "index": 31,
+          "name": "Coins",
+          "type": "Int",
+          "type_tree": {
+            "type": "IntProperty"
+          },
+          "default": 0
+        },
+        {
+          "index": 32,
+          "name": "LP",
+          "type": "Int",
+          "type_tree": {
+            "type": "IntProperty"
+          },
+          "default": 0
+        },
+        {
+          "index": 33,
+          "name": "InitialActiveTrickCount",
+          "type": "Int",
+          "type_tree": {
+            "type": "IntProperty"
+          },
+          "default": 0
+        },
+        {
+          "index": 34,
+          "name": "PlayerLevel",
+          "type": "Int",
+          "type_tree": {
+            "type": "IntProperty"
+          },
+          "default": 1
+        },
+        {
+          "index": 35,
+          "name": "TotalXP",
+          "type": "Int",
+          "type_tree": {
+            "type": "IntProperty"
+          },
+          "default": 0
+        },
+        {
+          "index": 36,
+          "name": "Difficulty",
+          "type": {
+            "enum": "EBCS_Difficulty"
+          },
+          "type_tree": {
+            "type": "EnumProperty",
+            "children": [
+              {
+                "type": "EBCS_Difficulty",
+                "children": [
+                  {
+                    "type": "/Script/Bacchus"
+                  }
+                ]
+              },
+              {
+                "type": "ByteProperty"
+              }
+            ]
+          },
+          "default": "Normal"
+        },
+        {
+          "index": 37,
+          "name": "RunAlcoholConsumed",
+          "type": "Int",
+          "type_tree": {
+            "type": "IntProperty"
+          },
+          "default": 0
+        },
+        {
+          "index": 38,
+          "name": "bBarDrinkBonusPending",
+          "type": "Bool",
+          "type_tree": {
+            "type": "BoolProperty"
+          },
+          "default": false
+        },
+        {
+          "index": 39,
+          "name": "LastSavedTime",
+          "type": "DateTime",
+          "type_tree": {
+            "type": "StructProperty",
+            "children": [
+              {
+                "type": "DateTime",
+                "children": [
+                  {
+                    "type": "/Script/CoreUObject"
+                  }
+                ]
+              }
+            ]
+          },
+          "default": 0
+        },
+        {
+          "index": 40,
+          "name": "AcquiredSoulCounts",
+          "type": {
+            "map": [
+              "Name",
+              "Int"
+            ]
+          },
+          "type_tree": {
+            "type": "MapProperty",
+            "children": [
+              {
+                "type": "NameProperty"
+              },
+              {
+                "type": "IntProperty"
+              }
+            ]
+          },
+          "default": {}
+        },
+        {
+          "index": 41,
+          "name": "OwnedKeyItemIDs",
+          "type": {
+            "array": "Name"
+          },
+          "type_tree": {
+            "type": "ArrayProperty",
+            "children": [
+              {
+                "type": "NameProperty"
+              }
+            ]
+          },
+          "default": []
+        },
+        {
+          "index": 42,
+          "name": "EverAcquiredKeyItemIDs",
+          "type": {
+            "array": "Name"
+          },
+          "type_tree": {
+            "type": "ArrayProperty",
+            "children": [
+              {
+                "type": "NameProperty"
+              }
+            ]
+          },
+          "default": []
+        },
+        {
+          "index": 43,
+          "name": "PendingNextRoundSoulIDs",
+          "type": {
+            "array": "Name"
+          },
+          "type_tree": {
+            "type": "ArrayProperty",
+            "children": [
+              {
+                "type": "NameProperty"
+              }
+            ]
+          },
+          "default": []
+        },
+        {
+          "index": 44,
+          "name": "RecentAcquiredSoulIDs",
+          "type": {
+            "array": "Name"
+          },
+          "type_tree": {
+            "type": "ArrayProperty",
+            "children": [
+              {
+                "type": "NameProperty"
+              }
+            ]
+          },
+          "default": []
+        },
+        {
+          "index": 45,
+          "name": "SearchState",
+          "type": {
+            "struct": "BCS_SearchSaveState"
+          },
+          "type_tree": {
+            "type": "StructProperty",
+            "children": [
+              {
+                "type": "BCS_SearchSaveState",
+                "children": [
+                  {
+                    "type": "/Script/Bacchus"
+                  }
+                ]
+              }
+            ]
+          },
+          "default": {
+            "struct_default_of": "BCS_SearchSaveState"
+          }
+        }
+      ],
+      "slot": "GameData",
+      "note": "Default CDO omits all 46 fields on the wire. Non-default scalars/bools/enums/DateTime/structs are emitted in schema order; empty arrays/maps omitted; array-of-struct elements emit every field; map insertion order preserved."
+    },
+    "BCS_SearchSaveState": {
+      "name": "BCS_SearchSaveState",
+      "class_name": null,
+      "property_count": 12,
+      "properties": [
+        {
+          "index": 0,
+          "name": "bInProgress",
+          "type": "Bool",
+          "type_tree": {
+            "type": "BoolProperty"
+          },
+          "default": false
+        },
+        {
+          "index": 1,
+          "name": "bWin",
+          "type": "Bool",
+          "type_tree": {
+            "type": "BoolProperty"
+          },
+          "default": true
+        },
+        {
+          "index": 2,
+          "name": "PlayerAlcohol",
+          "type": "Int",
+          "type_tree": {
+            "type": "IntProperty"
+          },
+          "default": 0
+        },
+        {
+          "index": 3,
+          "name": "FamAlcohol",
+          "type": "Int",
+          "type_tree": {
+            "type": "IntProperty"
+          },
+          "default": 0
+        },
+        {
+          "index": 4,
+          "name": "RemainingSearchCount",
+          "type": "Int",
+          "type_tree": {
+            "type": "IntProperty"
+          },
+          "default": 0
+        },
+        {
+          "index": 5,
+          "name": "MaxSearchCount",
+          "type": "Int",
+          "type_tree": {
+            "type": "IntProperty"
+          },
+          "default": 0
+        },
+        {
+          "index": 6,
+          "name": "SoulAssignments",
+          "type": {
+            "array": {
+              "struct": "BCS_SearchSavedSoulAssignment"
+            }
+          },
+          "type_tree": {
+            "type": "ArrayProperty",
+            "children": [
+              {
+                "type": "StructProperty",
+                "children": [
+                  {
+                    "type": "BCS_SearchSavedSoulAssignment",
+                    "children": [
+                      {
+                        "type": "/Script/Bacchus"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "default": []
+        },
+        {
+          "index": 7,
+          "name": "RabbitSpotName",
+          "type": "Name",
+          "type_tree": {
+            "type": "NameProperty"
+          },
+          "default": "None"
+        },
+        {
+          "index": 8,
+          "name": "bRabbitFound",
+          "type": "Bool",
+          "type_tree": {
+            "type": "BoolProperty"
+          },
+          "default": false
+        },
+        {
+          "index": 9,
+          "name": "RabbitAssignments",
+          "type": {
+            "array": {
+              "struct": "BCS_SearchSavedRabbitAssignment"
+            }
+          },
+          "type_tree": {
+            "type": "ArrayProperty",
+            "children": [
+              {
+                "type": "StructProperty",
+                "children": [
+                  {
+                    "type": "BCS_SearchSavedRabbitAssignment",
+                    "children": [
+                      {
+                        "type": "/Script/Bacchus"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "default": []
+        },
+        {
+          "index": 10,
+          "name": "bFamRoomDocumentsRead",
+          "type": "Bool",
+          "type_tree": {
+            "type": "BoolProperty"
+          },
+          "default": false
+        },
+        {
+          "index": 11,
+          "name": "bBarDrinkUsed",
+          "type": "Bool",
+          "type_tree": {
+            "type": "BoolProperty"
+          },
+          "default": false
+        }
+      ],
+      "note": "Nested struct of BCS_SaveGame.SearchState. Default bWin is true (CDO probe 34 bytes 00 01). Emitted (with its 'None' terminator) only when non-default."
+    },
+    "BCS_SearchSavedSoulAssignment": {
+      "name": "BCS_SearchSavedSoulAssignment",
+      "class_name": null,
+      "property_count": 2,
+      "properties": [
+        {
+          "index": 0,
+          "name": "SpotName",
+          "type": "Name",
+          "type_tree": {
+            "type": "NameProperty"
+          },
+          "default": "None"
+        },
+        {
+          "index": 1,
+          "name": "SoulID",
+          "type": "Name",
+          "type_tree": {
+            "type": "NameProperty"
+          },
+          "default": "None"
+        }
+      ],
+      "note": "Array element of SearchState.SoulAssignments; element writer emits all fields."
+    },
+    "BCS_SearchSavedRabbitAssignment": {
+      "name": "BCS_SearchSavedRabbitAssignment",
+      "class_name": null,
+      "property_count": 3,
+      "properties": [
+        {
+          "index": 0,
+          "name": "SpotName",
+          "type": "Name",
+          "type_tree": {
+            "type": "NameProperty"
+          },
+          "default": "None"
+        },
+        {
+          "index": 1,
+          "name": "MemoID",
+          "type": "Name",
+          "type_tree": {
+            "type": "NameProperty"
+          },
+          "default": "None"
+        },
+        {
+          "index": 2,
+          "name": "bFound",
+          "type": "Bool",
+          "type_tree": {
+            "type": "BoolProperty"
+          },
+          "default": false
+        }
+      ],
+      "note": "Array element of SearchState.RabbitAssignments; element writer emits all fields."
+    },
+    "BCS_SystemSaveGame": {
+      "name": "BCS_SystemSaveGame",
+      "class_name": "/Script/Bacchus.BCS_SystemSaveGame",
+      "property_count": 2,
+      "properties": [
+        {
+          "index": 0,
+          "name": "SaveDataVersion",
+          "type": "Int",
+          "type_tree": {
+            "type": "IntProperty"
+          },
+          "default": 0
+        },
+        {
+          "index": 1,
+          "name": "CultureName",
+          "type": "Str",
+          "type_tree": {
+            "type": "StrProperty"
+          },
+          "default": ""
+        }
+      ],
+      "slot": "SystemData",
+      "note": "Default file is 1769 bytes (class name 6 bytes longer than BCS_SaveGame)."
+    },
+    "BCS_GameUserSettings": {
+      "name": "BCS_GameUserSettings",
+      "class_name": "/Script/Bacchus.BCS_GameUserSettings",
+      "property_count": 18,
+      "properties": [
+        {
+          "index": 0,
+          "name": "TextSpeedType",
+          "type": {
+            "enum": "EBCS_TextSpeedType"
+          },
+          "type_tree": {
+            "type": "EnumProperty",
+            "children": [
+              {
+                "type": "EBCS_TextSpeedType",
+                "children": [
+                  {
+                    "type": "/Script/Bacchus"
+                  }
+                ]
+              },
+              {
+                "type": "ByteProperty"
+              }
+            ]
+          },
+          "default": "Normal",
+          "observed_in_ini": true,
+          "ini_gvas_only": false
+        },
+        {
+          "index": 1,
+          "name": "SoundVolumeMaster",
+          "type": "Int",
+          "type_tree": {
+            "type": "IntProperty"
+          },
+          "default": 100,
+          "observed_in_ini": true,
+          "ini_gvas_only": false
+        },
+        {
+          "index": 2,
+          "name": "SoundVolumeBGM",
+          "type": "Int",
+          "type_tree": {
+            "type": "IntProperty"
+          },
+          "default": 100,
+          "observed_in_ini": true,
+          "ini_gvas_only": false
+        },
+        {
+          "index": 3,
+          "name": "SoundVolumeSE",
+          "type": "Int",
+          "type_tree": {
+            "type": "IntProperty"
+          },
+          "default": 100,
+          "observed_in_ini": true,
+          "ini_gvas_only": false
+        },
+        {
+          "index": 4,
+          "name": "SoundVolumeVoice",
+          "type": "Int",
+          "type_tree": {
+            "type": "IntProperty"
+          },
+          "default": 100,
+          "observed_in_ini": true,
+          "ini_gvas_only": false
+        },
+        {
+          "index": 5,
+          "name": "LookSensitivityMouse",
+          "type": "Int",
+          "type_tree": {
+            "type": "IntProperty"
+          },
+          "default": 3,
+          "observed_in_ini": true,
+          "ini_gvas_only": false
+        },
+        {
+          "index": 6,
+          "name": "LookSensitivityGamepad",
+          "type": "Int",
+          "type_tree": {
+            "type": "IntProperty"
+          },
+          "default": 3,
+          "observed_in_ini": true,
+          "ini_gvas_only": false
+        },
+        {
+          "index": 7,
+          "name": "bSpecialScreenEffect",
+          "type": "Bool",
+          "type_tree": {
+            "type": "BoolProperty"
+          },
+          "default": true,
+          "observed_in_ini": true,
+          "ini_gvas_only": false
+        },
+        {
+          "index": 8,
+          "name": "SearchFieldOfView",
+          "type": "Int",
+          "type_tree": {
+            "type": "IntProperty"
+          },
+          "default": 80,
+          "observed_in_ini": true,
+          "ini_gvas_only": false
+        },
+        {
+          "index": 9,
+          "name": "SearchMoveSpeedPercent",
+          "type": "Int",
+          "type_tree": {
+            "type": "IntProperty"
+          },
+          "default": 100,
+          "observed_in_ini": true,
+          "ini_gvas_only": false
+        },
+        {
+          "index": 10,
+          "name": "bInvertLookYMouse",
+          "type": "Bool",
+          "type_tree": {
+            "type": "BoolProperty"
+          },
+          "default": false,
+          "observed_in_ini": true,
+          "ini_gvas_only": false
+        },
+        {
+          "index": 11,
+          "name": "bInvertLookYGamepad",
+          "type": "Bool",
+          "type_tree": {
+            "type": "BoolProperty"
+          },
+          "default": false,
+          "observed_in_ini": true,
+          "ini_gvas_only": false
+        },
+        {
+          "index": 12,
+          "name": "MoveKeyPreset",
+          "type": "Name",
+          "type_tree": {
+            "type": "NameProperty"
+          },
+          "default": "WASD",
+          "observed_in_ini": true,
+          "ini_gvas_only": false
+        },
+        {
+          "index": 13,
+          "name": "BorderlessRenderResolution",
+          "type": "IntPoint",
+          "type_tree": {
+            "type": "StructProperty",
+            "children": [
+              {
+                "type": "IntPoint",
+                "children": [
+                  {
+                    "type": "/Script/CoreUObject"
+                  }
+                ]
+              }
+            ]
+          },
+          "default": [
+            0,
+            0
+          ],
+          "observed_in_ini": true,
+          "ini_gvas_only": false
+        },
+        {
+          "index": 14,
+          "name": "DialogueTextSpeedScale",
+          "type": "Float",
+          "type_tree": {
+            "type": "FloatProperty"
+          },
+          "default": 1.0,
+          "observed_in_ini": false,
+          "ini_gvas_only": true
+        },
+        {
+          "index": 15,
+          "name": "bDialogueIgnoreUserTextSpeed",
+          "type": "Bool",
+          "type_tree": {
+            "type": "BoolProperty"
+          },
+          "default": false,
+          "observed_in_ini": false,
+          "ini_gvas_only": true
+        },
+        {
+          "index": 16,
+          "name": "bBacchusDefaultsApplied",
+          "type": "Bool",
+          "type_tree": {
+            "type": "BoolProperty"
+          },
+          "default": true,
+          "observed_in_ini": true,
+          "ini_gvas_only": false
+        },
+        {
+          "index": 17,
+          "name": "bMoveKeyPresetInitialized",
+          "type": "Bool",
+          "type_tree": {
+            "type": "BoolProperty"
+          },
+          "default": true,
+          "observed_in_ini": true,
+          "ini_gvas_only": false
+        }
+      ],
+      "note": "GVAS view of the settings object (18 reflected properties incl. inherited). On-disk Windows settings are the INI document; the two GVAS-only fields (DialogueTextSpeedScale, bDialogueIgnoreUserTextSpeed) are not observed in captured INI files and are only updated when already present."
+    }
+  },
+  "serialization_rules": {
+    "typed_savegame": [
+      "scalar/bool/name/enum/DateTime/struct properties equal to the class default are omitted",
+      "empty arrays and maps are omitted",
+      "non-empty properties are emitted in schema order",
+      "array-of-struct elements emit every field in schema order regardless of defaults",
+      "maps preserve insertion/wire order (dict iteration order)",
+      "unknown properties are appended after known properties"
+    ],
+    "bool_wire": {
+      "true_tag": "0x10",
+      "false_tag": "0x00",
+      "payload_size": 0
+    },
+    "native_struct_tags": {
+      "DateTime": "0x08",
+      "IntPoint": "0x08"
+    },
+    "default_property_tag": "0x00",
+    "bwin_default_true": "BCS_SearchSaveState.bWin defaults to true (CDO probe34); a false value is non-default and emits BoolProperty tag 0x00",
+    "roundtrip": "generic parse->serialize and typed load->save are byte-exact on every valid vector including unknown properties, UTF-16 strings and non-default leading byte/trailer"
+  },
+  "validation_policy": {
+    "strict_policy": {
+      "name": "DEFAULT_POLICY",
+      "file_version": "exactly 3",
+      "ue4_min": 522,
+      "ue5_min": 1018,
+      "custom_version_format": 3,
+      "max_file_version_sanity": 64
+    },
+    "tolerant_policy": {
+      "name": "ORIGINAL_TOLERANT_POLICY",
+      "file_version": ">= 3, no upper bound",
+      "ue4_min": null,
+      "ue5_min": null,
+      "custom_version_format": 3,
+      "max_file_version_sanity": null,
+      "note": "mirrors observed original-loader acceptance (v4, UE4 523, UE5 1019)"
+    },
+    "rows": [
+      {
+        "situation": "magic != 'GVAS'",
+        "original_loader": "rejects (probe31 g_badmagic)",
+        "strict_host": "INVALID_ENVELOPE",
+        "tolerant_host": "INVALID_ENVELOPE"
+      },
+      {
+        "situation": "input shorter than 4 magic bytes",
+        "original_loader": "not probed",
+        "strict_host": "INVALID_ENVELOPE",
+        "tolerant_host": "INVALID_ENVELOPE"
+      },
+      {
+        "situation": "FileVersion < 3 (e.g. 2)",
+        "original_loader": "rejects (probe31 d_ver2); loader takes a legacy branch at 0x1428902f1",
+        "strict_host": "UNSUPPORTED_VERSION",
+        "tolerant_host": "UNSUPPORTED_VERSION"
+      },
+      {
+        "situation": "FileVersion > 3 (e.g. 4)",
+        "original_loader": "tolerates (probe31 c_ver4); loader has no upper bound",
+        "strict_host": "UNSUPPORTED_VERSION (exact 3 required)",
+        "tolerant_host": "accepts and parses with the v3 layout (no upper bound)"
+      },
+      {
+        "situation": "UE4Version < 522 or UE5Version < 1018",
+        "original_loader": "not probed lower",
+        "strict_host": "UNSUPPORTED_VERSION",
+        "tolerant_host": "accepted (no floor check)"
+      },
+      {
+        "situation": "UE4Version 523 / UE5Version 1019",
+        "original_loader": "tolerates",
+        "strict_host": "accepted (>= thresholds)",
+        "tolerant_host": "accepted"
+      },
+      {
+        "situation": "CustomVersionFormat != 3",
+        "original_loader": "not probed; loader passes low byte to 0x1412fb1f0",
+        "strict_host": "UNSUPPORTED_VERSION",
+        "tolerant_host": "UNSUPPORTED_VERSION"
+      },
+      {
+        "situation": "CustomVersionCount negative / >4096 / table truncated",
+        "original_loader": "loader guards bounds",
+        "strict_host": "PARSE_ERROR",
+        "tolerant_host": "PARSE_ERROR"
+      },
+      {
+        "situation": "FileVersion=3 with any bounded custom version list (0..N entries)",
+        "original_loader": "not individually probed",
+        "strict_host": "accepted",
+        "tolerant_host": "accepted"
+      },
+      {
+        "situation": "wrong class name for typed schema",
+        "original_loader": "rejects (probe31 h_badclass)",
+        "strict_host": "KIND_MISMATCH",
+        "tolerant_host": "KIND_MISMATCH"
+      },
+      {
+        "situation": "truncated header/body/trailer",
+        "original_loader": "rejects (probe31 j_truncated)",
+        "strict_host": "PARSE_ERROR",
+        "tolerant_host": "PARSE_ERROR"
+      },
+      {
+        "situation": "extra bytes after the 4-byte trailer",
+        "original_loader": "not probed",
+        "strict_host": "PARSE_ERROR",
+        "tolerant_host": "PARSE_ERROR"
+      },
+      {
+        "situation": "declared property size negative / beyond payload bounds",
+        "original_loader": "loader guards",
+        "strict_host": "PARSE_ERROR",
+        "tolerant_host": "PARSE_ERROR"
+      },
+      {
+        "situation": "array/map count negative or beyond remaining bytes",
+        "original_loader": "loader guards",
+        "strict_host": "PARSE_ERROR",
+        "tolerant_host": "PARSE_ERROR"
+      },
+      {
+        "situation": "duplicate property name in a property list",
+        "original_loader": "not probed",
+        "strict_host": "PARSE_ERROR",
+        "tolerant_host": "PARSE_ERROR"
+      },
+      {
+        "situation": "known property with wrong TypeTree",
+        "original_loader": "not probed",
+        "strict_host": "KIND_MISMATCH",
+        "tolerant_host": "KIND_MISMATCH"
+      },
+      {
+        "situation": "unknown property name (known or unknown TypeTree)",
+        "original_loader": "game logic would ignore it",
+        "strict_host": "preserved verbatim + reported in unknown_fields",
+        "tolerant_host": "preserved verbatim + reported in unknown_fields"
+      },
+      {
+        "situation": "unknown enum member, sentinel EBCS_MAX, or missing 'Enum::' prefix",
+        "original_loader": "not probed",
+        "strict_host": "VALIDATION_FAILED",
+        "tolerant_host": "VALIDATION_FAILED"
+      },
+      {
+        "situation": "SaveDataVersion > 3 (e.g. 4)",
+        "original_loader": "not probed",
+        "strict_host": "UNSUPPORTED_VERSION (generic parse still succeeds)",
+        "tolerant_host": "UNSUPPORTED_VERSION (generic parse still succeeds)"
+      },
+      {
+        "situation": "SaveDataVersion < 0",
+        "original_loader": "not probed",
+        "strict_host": "VALIDATION_FAILED",
+        "tolerant_host": "VALIDATION_FAILED"
+      },
+      {
+        "situation": "map first i32 (removed-key count) != 0",
+        "original_loader": "not probed",
+        "strict_host": "PARSE_ERROR (layout not recovered)",
+        "tolerant_host": "PARSE_ERROR"
+      },
+      {
+        "situation": "duplicate map key",
+        "original_loader": "not probed",
+        "strict_host": "PARSE_ERROR",
+        "tolerant_host": "PARSE_ERROR"
+      },
+      {
+        "situation": "Bool payload non-empty or tag not 0x00/0x10",
+        "original_loader": "not probed",
+        "strict_host": "PARSE_ERROR",
+        "tolerant_host": "PARSE_ERROR"
+      },
+      {
+        "situation": "DateTime/IntPoint tag != 0x08 or scalar tag != 0x00",
+        "original_loader": "not probed",
+        "strict_host": "PARSE_ERROR",
+        "tolerant_host": "PARSE_ERROR"
+      },
+      {
+        "situation": "trailing bytes inside struct/array/map payload",
+        "original_loader": "not probed",
+        "strict_host": "PARSE_ERROR",
+        "tolerant_host": "PARSE_ERROR"
+      },
+      {
+        "situation": "non-finite float/double, bool where int expected, int out of range",
+        "original_loader": "not probed",
+        "strict_host": "VALIDATION_FAILED",
+        "tolerant_host": "VALIDATION_FAILED"
+      }
+    ],
+    "error_codes": [
+      "INVALID_ENVELOPE",
+      "UNSUPPORTED_VERSION",
+      "PARSE_ERROR",
+      "KIND_MISMATCH",
+      "VALIDATION_FAILED"
+    ]
+  },
+  "settings_ini": {
+    "observed_windows_path": "%LOCALAPPDATA%/PUKEY_GODDESS_SHOT_TRICK/Saved/Config/Windows/GameUserSettings.ini",
+    "path_confidence": "p73 capture observation; exe contains only generic 'GameUserSettings'/'.ini' strings (0x146956150, 0x146955e74) and the path segments are runtime-composed",
+    "section": "/Script/Bacchus.BCS_GameUserSettings",
+    "section_header_line": "[/Script/Bacchus.BCS_GameUserSettings]",
+    "observed_keys_in_order": [
+      "TextSpeedType",
+      "SoundVolumeMaster",
+      "SoundVolumeBGM",
+      "SoundVolumeSE",
+      "SoundVolumeVoice",
+      "LookSensitivityMouse",
+      "LookSensitivityGamepad",
+      "bSpecialScreenEffect",
+      "SearchFieldOfView",
+      "SearchMoveSpeedPercent",
+      "bInvertLookYMouse",
+      "bInvertLookYGamepad",
+      "MoveKeyPreset",
+      "BorderlessRenderResolution",
+      "bBacchusDefaultsApplied",
+      "bMoveKeyPresetInitialized"
+    ],
+    "gvas_only_keys": [
+      "DialogueTextSpeedScale",
+      "bDialogueIgnoreUserTextSpeed"
+    ],
+    "encoding": {
+      "file": "UTF-8 without BOM; strict parser rejects BOM",
+      "eol": "each line's EOL preserved (\\r\\n, \\n, \\r, or empty); newline auto-detected from the first line, \\r\\n default for new lines",
+      "kinds": [
+        "blank",
+        "comment (';' or '#' after optional whitespace)",
+        "section '[Name]'",
+        "key 'Key=Value' split at first '=' with key trimmed and value raw"
+      ],
+      "strict": "any other line -> PARSE_ERROR including 1-based line number",
+      "lossless": "untouched lines emitted byte-for-byte"
+    },
+    "value_encoding": {
+      "int": "decimal integer text",
+      "bool": "True | False",
+      "enum": "<EnumName>_<Member>; reader additionally accepts '<EnumName>::<Member>' and bare member",
+      "name": "raw non-empty text",
+      "IntPoint": "(X=<int>,Y=<int>)",
+      "float": "%.6f (host formatting; hypothesis, not observed in original INI)"
+    },
+    "read_rules": [
+      "section absent -> class defaults, no error",
+      "missing keys keep defaults",
+      "malformed values -> VALIDATION_FAILED naming the key",
+      "keys in the section outside the 18 BCS properties -> reported in unknown_keys, untouched"
+    ],
+    "write_rules": [
+      "updates/adds the 16 observed keys in canonical order inside the existing section",
+      "if section absent and create_if_missing -> appends section with the 16 keys (blank line separation, existing last line terminated if it lacked EOL)",
+      "inherited engine keys, ScalabilityGroups/Engine/Subsystem sections, comments and unknown keys stay untouched",
+      "DialogueTextSpeedScale and bDialogueIgnoreUserTextSpeed are updated only when already present in the INI (host policy; absent in observed original INI)",
+      "modified keys regenerate 'key=value' with the existing line's EOL"
+    ]
+  },
+  "paths_and_slots": {
+    "windows": {
+      "active_save_root_template": "%LOCALAPPDATA%/../LocalLow/AllianceArts/PUKEY_GODDESS_SHOT_TRICK",
+      "active_save_root_construction": [
+        "%LOCALAPPDATA%",
+        "..",
+        "LocalLow",
+        "AllianceArts",
+        "PUKEY_GODDESS_SHOT_TRICK"
+      ],
+      "active_save_root_normalized_example": "C:/Users/<user>/AppData/LocalLow/AllianceArts/PUKEY_GODDESS_SHOT_TRICK",
+      "save_file_pattern": "<save_root>/<slot>.sav (exe format string '%s.sav')",
+      "legacy_save_root_template": "%LOCALAPPDATA%/../LocalLow/AllianceArts/DrunkenGoddessReflux",
+      "legacy_scan_pattern": "*.sav",
+      "settings_path_template": "%LOCALAPPDATA%/PUKEY_GODDESS_SHOT_TRICK/Saved/Config/Windows/GameUserSettings.ini",
+      "raw_content": "raw GVAS bytes; no compression, envelope, checksum or size prefix"
+    },
+    "slots": [
+      {
+        "name": "GameData",
+        "schema": "BCS_SaveGame",
+        "evidence": "FString at BCS_PlayerProgressSubsystem object +0x3f8 (p73 probe)"
+      },
+      {
+        "name": "ChallengeData",
+        "schema": "BCS_SaveGame (assumed; see p12-open-7)",
+        "evidence": "FString at subsystem object +0x408 (p73 probe)"
+      },
+      {
+        "name": "SystemData",
+        "schema": "BCS_SystemSaveGame",
+        "evidence": "used with SaveGameToSlot 0x1428b0590 call sites"
+      }
+    ],
+    "slot_validation_host": "empty, '.', '..', or any name containing '/', '\\\\', ':' or NUL, or ending in '.'/' ' -> slot_path() returns ''",
+    "legacy_candidates_order": [
+      "legacy_save_root/<slot>.sav",
+      "active_save_root/<slot>.sav"
+    ],
+    "ps4_host_policy": {
+      "save_root": "/data/DrunkenGoddessReflux",
+      "settings_path": "/data/DrunkenGoddessReflux/GameUserSettings.ini",
+      "confidence": "console-PENDING (agreed interface with p27/p65)"
+    }
+  },
+  "vectors": {
+    "manifest": "tests/gameplay/save_vectors/manifest.json",
+    "generator": "tools/gameplay/gen_save_vectors.py",
+    "codec": "tools/gameplay/bcs_save_codec.py",
+    "count": 20,
+    "total_bytes": 32193,
+    "pinned_spec_hashes_matched": 11,
+    "provenance_summary": {
+      "capture_identical_sav": 8,
+      "synthetic_sav": 8,
+      "synthetic_ini": 4
+    },
+    "files": [
+      {
+        "name": "bcs_savegame_default.sav",
+        "bytes": 1763,
+        "sha256": "f447f99c8a5871bb38bd039d4cbe1739dd5390f5cfc137536fefaa62086a5fb2",
+        "provenance": "capture-identical",
+        "description": "BCS_SaveGame default (0 properties); matches original-build captures (probe_out default/bcs_savegame_default*.sav, 35 files)"
+      },
+      {
+        "name": "bcs_savegame_file_version4.sav",
+        "bytes": 1763,
+        "sha256": "37655aea99ace9fc2e7f33651e1d9986cfd025cccabbd46581992a436e2128de",
+        "provenance": "synthetic",
+        "description": "BCS_SaveGame default body with header FileVersion=4; strict policy refuses, tolerant policy parses (matches 0 captures)"
+      },
+      {
+        "name": "bcs_savegame_future_data_version.sav",
+        "bytes": 1812,
+        "sha256": "908d832592b96003fbc0617b80bd45a00bbbe919ea6878a1a2d074630518e343",
+        "provenance": "synthetic",
+        "description": "BCS_SaveGame SaveDataVersion=4; generic parse OK, typed load refuses UNSUPPORTED_VERSION (matches 0 captures)"
+      },
+      {
+        "name": "bcs_savegame_map_int_int.sav",
+        "bytes": 1924,
+        "sha256": "a2236f0945be8f70a9bc045b351d531922bb8d4bbc4a43a00c8b6af860e634e4",
+        "provenance": "capture-identical",
+        "description": "Map<Int,Int> EachRoundWinCounts [(1,10),(2,20)]; matches map3_a_map_2pairs.sav, p31_b_map_reload.sav"
+      },
+      {
+        "name": "bcs_savegame_map_name_int.sav",
+        "bytes": 1876,
+        "sha256": "128b69d5679e1c5a4e0af62eda892b24c6f80688f14acb1ee0cc54f412d4650e",
+        "provenance": "capture-identical",
+        "description": "Map<Name,Int> AcquiredSoulCounts [(SoulABC,3)]; matches p31_a_name_int_map.sav"
+      },
+      {
+        "name": "bcs_savegame_scalars.sav",
+        "bytes": 2327,
+        "sha256": "1b01c3b02731f161bbe8987b8f4871c69084c80b17c807d8910212870a8bf2be",
+        "provenance": "capture-identical",
+        "description": "Int/Bool/Array<Int>/Enum<Difficulty>/DateTime coverage; matches original captures bcs_savegame_scalars.sav, reloaded_scalars.sav"
+      },
+      {
+        "name": "bcs_savegame_search_state.sav",
+        "bytes": 2208,
+        "sha256": "f86d2d3be313ff9e3faa4258ca9bcd5892d34301640d8460e176ba08bba5d2ce",
+        "provenance": "capture-identical",
+        "description": "Nested BCS_SearchSaveState (bInProgress/PlayerAlcohol/FamAlcohol/MaxSearchCount, default bWin omitted); matches bcs_savegame_struct.sav, bcs_savegame_name0.sav"
+      },
+      {
+        "name": "bcs_savegame_soul_array.sav",
+        "bytes": 2107,
+        "sha256": "6fda7192c88bef905328602a61baabc5d77a6cc6a33f9855bbbde4534204f92e",
+        "provenance": "capture-identical",
+        "description": "Array<BCS_SearchSavedSoulAssignment> element emitting all default fields; matches m_v_arrstruct_a3.sav"
+      },
+      {
+        "name": "bcs_savegame_unknown_field.sav",
+        "bytes": 1804,
+        "sha256": "18063dfa9c5b2ffd0186a548e32919bc62aa7f29e086c0e446926fc7d4218b0c",
+        "provenance": "synthetic",
+        "description": "Forward unknown BoolProperty FutureFlag=true in BCS_SaveGame; preserved verbatim by typed loader (matches 0 captures)"
+      },
+      {
+        "name": "bcs_system_culture.sav",
+        "bytes": 1869,
+        "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+        "provenance": "capture-identical",
+        "description": "BCS_SystemSaveGame SaveDataVersion=3 CultureName=en-US; matches p31_i_system_class.sav, systemsave_culture.sav"
+      },
+      {
+        "name": "bcs_system_default.sav",
+        "bytes": 1769,
+        "sha256": "4bc2ebdeb2ec01d3b429e6a065b3fe0643d79061bf44d115fc489a2f55824b2a",
+        "provenance": "capture-identical",
+        "description": "BCS_SystemSaveGame default (0 properties); matches BCS_SystemSaveGame_default2.sav"
+      },
+      {
+        "name": "p12_file_version2.sav",
+        "bytes": 44,
+        "sha256": "e15e75999d406595df3d003df87e2b352c9464d5403d6ed7735ebc645065f87c",
+        "provenance": "synthetic",
+        "description": "Legacy FileVersion=2 stream marker (not used by the shipping writer); refused UNSUPPORTED_VERSION under both policies"
+      },
+      {
+        "name": "p12_savegame_forward_props.sav",
+        "bytes": 2188,
+        "sha256": "7234d28d6b6154bbb538a215a6ac43b4acbd66aec26018a93e6116f9d74e1ab1",
+        "provenance": "synthetic",
+        "description": "Forward unknown properties at top level (Int8Property FutureByte, StructProperty FutureStruct/Guid) and nested in SearchState (FutureNested); all preserved verbatim"
+      },
+      {
+        "name": "p12_savegame_search_populated.sav",
+        "bytes": 3186,
+        "sha256": "4e05b15ca3370520b92a7f39e02efb73ea8029789a53487e73ce83f6dc9d94a3",
+        "provenance": "synthetic",
+        "description": "Populated BCS_SearchSaveState incl. non-default bWin=false, two soul and two rabbit struct-array elements (all fields emitted), RabbitSpotName=Spot1"
+      },
+      {
+        "name": "p12_settings_full.ini",
+        "bytes": 883,
+        "sha256": "50948d5017d3f226eabbc140e9b121255cb4e4b52e1231158560cb5319d2662d",
+        "provenance": "synthetic",
+        "description": "CRLF INI: 4 sections, 16 observed BCS keys (non-default values) + 3 inherited engine keys inside the BCS section + ScalabilityGroups/Engine/Subsystem sections"
+      },
+      {
+        "name": "p12_settings_gvas_keys.ini",
+        "bytes": 143,
+        "sha256": "e178208102b0eb9a49e878eff26eee52ab6af5ba1c18ec32c6c82a642ad1bf6e",
+        "provenance": "synthetic",
+        "description": "LF INI: BCS section carrying the two GVAS-only keys (DialogueTextSpeedScale, bDialogueIgnoreUserTextSpeed) plus TextSpeedType"
+      },
+      {
+        "name": "p12_settings_gvas_nondefault.sav",
+        "bytes": 2458,
+        "sha256": "547e42a5d66035ff90862662e0a11a4d831e6f8de1c6e7c38a494f49dd4255b3",
+        "provenance": "synthetic",
+        "description": "BCS_GameUserSettings GVAS view with non-default enum/ints/bools/Name/IntPoint (tag 0x08)/Float (1.25) and BoolTag false for default-true bSpecialScreenEffect"
+      },
+      {
+        "name": "p12_settings_malformed.ini",
+        "bytes": 74,
+        "sha256": "9c9de21b4dd66985a76e4c565ec0fdaea0537e6e481178872f7131c5971fc589",
+        "provenance": "synthetic",
+        "description": "LF INI: malformed line at 1-based line 3; strict parser rejects PARSE_ERROR"
+      },
+      {
+        "name": "p12_settings_minimal.ini",
+        "bytes": 124,
+        "sha256": "50c6bc8858d50e3455236231c97ebb25b7da5a9710467f5cebd9685d49ec5b85",
+        "provenance": "synthetic",
+        "description": "LF INI: BCS section with 3 keys; remaining keys default"
+      },
+      {
+        "name": "p12_system_utf16.sav",
+        "bytes": 1871,
+        "sha256": "681964339fd55bec5e6384a3947780d6b4488f14259fd0cb9bcd98c8b47770a7",
+        "provenance": "synthetic",
+        "description": "BCS_SystemSaveGame CultureName non-ASCII (UTF-16LE FString, negative length)"
+      }
+    ]
+  },
+  "exe_anchors": [
+    {
+      "va": "0x142890130",
+      "name": "LoadGameFromMemory / GVAS loader core",
+      "role": "Reads magic, FileVersion, UE4/UE5 package versions, FEngineVersion, custom-version format byte + container, save class FString, then deserializes the object.",
+      "p12_evidence": "disassembled: magic compare 0x142890283 (0x53415647); FileVersion <3 branch 0x1428902f1; FPackageFileVersion at 0x142890301/0x142890382; FEngineVersion 0x1428903a7 via 0x1412a1690; custom-format i32 read 0x1428903b4.. and 0x1412fb1f0 call 0x142890412; class FString 0x142890426 via 0x14115fda0.",
+      "confidence": "confirmed"
+    },
+    {
+      "va": "0x1428a2480",
+      "name": "FSaveGameHeader FArchive serializer (read/write)",
+      "role": "Bidirectional header serializer: tag u32, FileVersion i32, UE4/UE5 i32 pair, FEngineVersion, CustomVersionFormat i32, FCustomVersionContainer, class FString.",
+      "p12_evidence": "disassembled; in-memory header field offsets +0x00/+0x04/+0x08/+0x0c/+0x10/+0x30/+0x38/+0x48; called from writer 0x14289ad60 at 0x14289aea1.",
+      "confidence": "confirmed"
+    },
+    {
+      "va": "0x14289ad60",
+      "name": "SaveGameToMemory core",
+      "role": "Builds FMemoryWriter-style archive (ctor 0x1412ec0f0, vtable 0x1469449f0), fills header magic 0x53415647, FileVersion 3, engine version 5.8.4 CL 58902052, branch ++UE5+Release-5.8, format 3, 83 custom versions, class FString; calls 0x1428a2480; then serializes the object via [vtable+0xc8].",
+      "p12_evidence": "disassembled; constants match default capture bytes.",
+      "confidence": "confirmed"
+    },
+    {
+      "va": "0x1412a15c0",
+      "name": "FPackageFileVersion serializer",
+      "role": "Reads/writes the UE4Version+UE5Version i32 pair.",
+      "p12_evidence": "disassembled",
+      "confidence": "confirmed"
+    },
+    {
+      "va": "0x1412a1690",
+      "name": "FEngineVersion serializer",
+      "role": "Reads/writes Major/Minor/Patch u16, Changelist u32, Branch FString.",
+      "p12_evidence": "disassembled",
+      "confidence": "confirmed"
+    },
+    {
+      "va": "0x1412fb1f0",
+      "name": "FCustomVersionContainer serializer",
+      "role": "Reads/writes custom-version array (16 byte GUID + i32 version each).",
+      "p12_evidence": "disassembled call targets from loader 0x142890412 and header serializer",
+      "confidence": "confirmed"
+    },
+    {
+      "va": "0x1413bb4c0",
+      "name": "Custom version format setter / object state init",
+      "role": "Stores custom-version format byte at [rdi+0x98]; called with r8b=1 by loader at 0x142890530 and by writer.",
+      "p12_evidence": "disassembled",
+      "confidence": "confirmed"
+    },
+    {
+      "va": "0x1428b0590",
+      "name": "SaveGameToSlot",
+      "role": "Builds the slot file bytes from the SaveGameToMemory stream; no compression or outer envelope (raw GVAS bytes).",
+      "p12_evidence": "disassembled; native_functions.jsonl entry; header writer call at 0x1428b07b3",
+      "confidence": "confirmed"
+    },
+    {
+      "va": "0x1428905b0",
+      "name": "LoadGameFromSlot slot helper",
+      "role": "Reads the .sav bytes and feeds the loader; checks magic 0x53415647 at 0x142890768.",
+      "p12_evidence": "disassembled",
+      "confidence": "confirmed"
+    },
+    {
+      "va": "0x1461b1090",
+      "name": "Active save path builder",
+      "role": "Builds %LOCALAPPDATA% + '..' + 'LocalLow' + 'AllianceArts' + 'PUKEY_GODDESS_SHOT_TRICK' + '<slot>.sav' (format '%s.sav'); invokes legacy scan 0x1461b0cf0 once at 0x1461b1246 behind a global guard.",
+      "p12_evidence": "disassembled; string VAs 0x1474c7a78 LOCALAPPDATA, 0x146939da8 '..', 0x1474c7ad0 LocalLow, 0x14793b368 AllianceArts, 0x147936a30 PUKEY_GODDESS_SHOT_TRICK, 0x147e4d209 '%s.sav'",
+      "confidence": "confirmed"
+    },
+    {
+      "va": "0x1461b0cf0",
+      "name": "Legacy save scan/migration",
+      "role": "Scans %LOCALAPPDATA%/../LocalLow/AllianceArts/DrunkenGoddessReflux/*.sav and migrates old saves into the active directory.",
+      "p12_evidence": "disassembled; strings 0x147e4d1e0 DrunkenGoddessReflux, 0x14705fad0 '*.sav', 0x1474c7a78 LOCALAPPDATA, 0x146922a20 '++UE5+Release-5.8'",
+      "confidence": "confirmed (migration copy details not re-single-stepped by p12)"
+    },
+    {
+      "va": "0x1474c7a78",
+      "name": "String literals (header/paths/settings)",
+      "role": "LOCALAPPDATA (0x1474c7a78), '++UE5+Release-5.8' (0x146922a20), 'GameUserSettings' (0x146956150), '.ini' (0x146955e74), '/Script/Engine.GameUserSettings' (0x146eec07f).",
+      "p12_evidence": "read from .rdata; 'Saved/Config' and 'Config/Windows' are not contiguous in the exe, so the settings path is runtime-composed; its exact value is taken from p73 captures (not single-stepped in p12).",
+      "confidence": "strings confirmed / settings path from p73 observation"
+    }
+  ],
+  "probe_evidence_from_p73": {
+    "note": "Live-probe observations recorded by p73 (agent-51) in committed docs and fixtures; p12 verified the committed fixture bytes/hashes and the exe disassembly but did not re-run the live Windows probe harness.",
+    "observations": [
+      "probe31: original loader accepts FileVersion=4, UE4Version=523, UE5Version=1019; rejects FileVersion=2, bad magic, wrong save class, truncated stream",
+      "probe32: BCS_GameUserSettings CDO defaults (TextSpeedType 1, volumes 100, sensitivity 3, bSpecialScreenEffect 1, FOV 80, speed 100, inverts 0, MoveKeyPreset WASD, resolution 0,0, DialogueTextSpeedScale 1.0f, bDialogueIgnoreUserTextSpeed 0, bBacchusDefaultsApplied 1, bMoveKeyPresetInitialized 1)",
+      "probe33: BCS_SaveGame / BCS_SystemSaveGame CDO raw defaults (GameLevel=1, ChallengeMaxStartedInternalLevel=1, PlayerLevel=1, ...)",
+      "probe34: loading the default save yields SearchState bytes 00 01 ... -> bInProgress=false, bWin=true",
+      "mappings_save.txt: reflected property shapes for BCS_SaveGame (46), BCS_SearchSaveState (12), nested struct arrays (2/3), BCS_SystemSaveGame (2), BCS_GameUserSettings (18)",
+      "GameUserSettings.ini captures: section [/Script/Bacchus.BCS_GameUserSettings] with the 16 observed keys and TextSpeedType=EBCS_TextSpeedType_* spelling"
+    ]
+  },
+  "open_items": [
+    {
+      "id": "p12-open-1",
+      "label": "hypothesis",
+      "statement": "The single byte after SaveGameClassName (0x00 in every capture) and the 4-byte trailer after the None terminator are preserved verbatim; their semantics are not decoded.",
+      "next_probe": "Step the loader object-reader virtual [object vtable] to see whether the byte is an object/class serialization flag and whether the trailer is a fixed UE writer marker."
+    },
+    {
+      "id": "p12-open-2",
+      "label": "hypothesis",
+      "statement": "Map payload first i32 is written as 0 in all captured maps; named 'removed-key count' by analogy with UE map serialization. Non-zero values are refused by the codec.",
+      "next_probe": "Craft an original-build map with deletion or inspect the UE 5.8 MapProperty serializer called by [vtable+0xc8] to confirm the field name and removed-key layout."
+    },
+    {
+      "id": "p12-open-3",
+      "label": "hypothesis",
+      "statement": "INI enum spelling EBCS_Difficulty_Normal/_Hard and acceptance of '::' and bare members are extrapolated from observed EBCS_TextSpeedType_* spelling; no original INI with a non-default difficulty was captured.",
+      "next_probe": "Write Difficulty=Hard in the original game UI and capture the resulting GameUserSettings.ini."
+    },
+    {
+      "id": "p12-open-4",
+      "label": "hypothesis",
+      "statement": "INI float formatting %.6f (e.g. DialogueTextSpeedScale=0.500000) and update-only-if-present behaviour for the two GVAS-only keys are host policy inferred from their absence in observed INI captures.",
+      "next_probe": "Trigger a settings write in the original build with an INI containing these keys and diff the file."
+    },
+    {
+      "id": "p12-open-5",
+      "label": "confirmed-with-policy-gap",
+      "statement": "Original loader tolerates FileVersion>3 (probe31 v4) with no upper bound; p12 strict policy refuses anything but 3 and tolerant policy mirrors the unbounded v3 parse. Package-version floor checks (522/1018) are host strictness only ('not probed lower' in the original).",
+      "next_probe": "Probe UE4Version<522 / UE5Version<1018 against the original loader to verify whether it accepts them like >= thresholds."
+    },
+    {
+      "id": "p12-open-6",
+      "label": "not-probed",
+      "statement": "CustomVersionFormat != 3 and individual custom-version entries are not validated by the recovered loader path beyond reading the format byte; the host refuses format != 3 and accepts any bounded entry list.",
+      "next_probe": "Feed modified format/entry headers to the original loader harness."
+    },
+    {
+      "id": "p12-open-7",
+      "label": "unresolved-class",
+      "statement": "The ChallengeData slot string is recovered (subsystem +0x408), but p12 did not locate a distinct ChallengeData save class in the mappings; it is assumed to use the same BCS_SaveGame container until shown otherwise.",
+      "next_probe": "Inspect the ChallengeData writer call site and the reflected class of the object passed to SaveGameToSlot for that slot."
+    },
+    {
+      "id": "p12-open-8",
+      "label": "console-PENDING",
+      "statement": "PS4 save root /data/DrunkenGoddessReflux and save_io read/write of these bytes are host-tested only (agreed interface with p27/p65).",
+      "next_probe": "Run the PS4 persistence layer on hardware and compare GameData.sav/SystemData.sav/GameUserSettings.ini byte hashes."
+    },
+    {
+      "id": "p12-open-9",
+      "label": "probe-provenance",
+      "statement": "Live-probe observations (probe31/32/33/34, usmap property shapes, GameUserSettings.ini capture) are cited from p73's committed evidence; p12 did not re-run the live Windows probe harness. p12 independently verified exe disassembly, default/header bytes, all 14 p73 fixture hashes, and regenerated the 11 spec .sav bytes from its own codec.",
+      "next_probe": "Re-run the probe harness from a51 artifacts if a disputed probe result needs first-hand reproduction."
+    }
+  ],
+  "reproduction": {
+    "commands": [
+      "python tools/gameplay/gen_save_vectors.py --check",
+      "python -m unittest discover -s tests/gameplay -p \"test_bcs_save_codec.py\" -v",
+      "python tools/gameplay/build_save_format_analysis.py --check",
+      "python tools/gameplay/validate_save_format.py"
+    ],
+    "expected": "generator: 20 vectors + manifest.json, pinned spec hashes 11/11 match; unittest: 73 tests OK; analysis check: sha256 matches; validator: OK"
+  }
+}

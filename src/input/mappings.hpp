@@ -21,9 +21,20 @@ struct InputConfig {
   // Trigger deadzone (triggers are not bound by the shipped VDFs; kept for
   // host/gameplay consumers that read analog triggers directly).
   float trigger_deadzone = 0.10f;
-  // Frame-based menu auto-repeat for digital actions. 0 disables repeating.
+  // Legacy frame-counted auto-repeat used by the frame-only update(raw) path
+  // and encoded in DGRP v1 replays (repeat_delay_frames/repeat_interval_frames).
+  // 0 disables repeating on that path. Retained for replay byte compatibility.
   std::uint32_t repeat_delay_frames = 12;
   std::uint32_t repeat_interval_frames = 4;
+  // Recovered native UINavPCComponent auto-repeat timing (p46/p11):
+  // InputHeldWaitTime = 0.5f (0x3f000000) before the first repeat and
+  // NavigationChainFrequency = 0.15f (0x3e19999a) between chained repeats.
+  // Used by the timed update(raw, dt) path (the host runtime loop). <= 0
+  // disables repeating on that path. The accumulator is float32 like the
+  // native component so the fixtures in analysis/rev/input_vectors.json match
+  // bit for bit.
+  float repeat_delay_seconds = 0.5f;
+  float repeat_interval_seconds = 0.15f;
 };
 
 // Physical controls that host keyboard keys can synthesize. The keyboard
