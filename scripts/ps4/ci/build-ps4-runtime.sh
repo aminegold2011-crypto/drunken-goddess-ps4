@@ -252,6 +252,15 @@ grep -q 'ELF64' "$OUT_DIR/drunken_goddess.readelf-header.txt" || die "$elf is no
 grep -q 'X86-64' "$OUT_DIR/drunken_goddess.readelf-header.txt" || die "$elf is not x86-64"
 grep -q 'DYN' "$OUT_DIR/drunken_goddess.readelf-header.txt" || die "$elf is not a PIE/DYN executable"
 
+# Fail-closed shader-dir audit: DG_PS4_SHADER_DIR is compiled into the ELF as
+# DG_PS4_DEFAULT_SHADER_DIR. MSYS/Git Bash can rewrite -DDG_PS4_SHADER_DIR=/app0/...
+# into a host path (e.g. C:/Program Files/Git/app0/...), which does not exist on
+# the console and makes Ps4GnmBackend::initialize() fail at prepareTitle().
+# Reject any ELF that does not embed the on-console /app0/assets/shaders token.
+"$PYTHON_BIN" "$REPO_NATIVE/tools/ps4/p93/agent47/verify_elf_shader_dir_agent47.py" \
+    --json "$OUT_DIR/shader_dir_audit.json" "$(native "$elf")" \
+    || die "$elf embeds a non-console shader directory (see $OUT_DIR/shader_dir_audit.json)"
+
 # s12: record the ELF dependency/import fingerprint and verify the PS4 entry
 # (main + libkernel + the wired PS4 service stubs) actually made it into the
 # linked runtime binary.

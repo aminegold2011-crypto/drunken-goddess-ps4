@@ -1,0 +1,411 @@
+{
+  "schema": "p93_agent47_shader_dir_verification_v1",
+  "generated_utc": "2027-01-01T00:35:50Z",
+  "task": "p93",
+  "helper": "agent-47",
+  "tool": "tools/ps4/p93/agent47/verify_elf_shader_dir_agent47.py",
+  "tests": {
+    "command": "python tools/ps4/p93/agent47/test_verify_elf_shader_dir_agent47.py",
+    "result": "Ran 13 tests ... OK"
+  },
+  "msys_argument_conversion_probe": {
+    "unpatched": "b1(unpatched)=C:/Program Files/Git/app0/assets/shaders",
+    "MSYS2_ARG_CONV_EXCL": "b2(MSYS2_ARG_CONV_EXCL)=/app0/assets/shaders",
+    "MSYS_NO_PATHCONV": "b3(MSYS_NO_PATHCONV)=/app0/assets/shaders"
+  },
+  "cmake_guard_test": {
+    "negative": {
+      "command": "cmake -S src/render -B .../neg2 -DDG_TARGET_PS4=ON -DDG_PS4_SHADER_DIR=C:/Program Files/Git/app0/assets/shaders",
+      "rc": 1,
+      "error_excerpt": "DG_PS4_SHADER_DIR must be an on-console /app0/... path, got 'C:/Program Files/Git/app0/assets/shaders'"
+    },
+    "positive": {
+      "command": "cmake -S src/render -B .../pos -DDG_TARGET_PS4=ON -DDG_PS4_SHADER_DIR=/app0/assets/shaders -DDG_OPENGNM_INCLUDE_DIR=dummy_inc -DDG_OPENORBIS_INCLUDE_DIR=dummy_orb -DDG_OPENGNM_LIBRARY=dummy_lib.a",
+      "rc": 0,
+      "cache_entry": "DG_PS4_SHADER_DIR:PATH=/app0/assets/shaders"
+    }
+  },
+  "samples": {
+    "bad_elf_be81fbd2": {
+      "expectation": "expected FAIL: host-mangled shader dir",
+      "passed": false,
+      "kind": "elf",
+      "bytes": 8424520,
+      "sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+      "shader_dir_offsets": [],
+      "failures": [
+        "denylist: be81fbd2 (a30/a13/a14 final_a50/p93_a13_final ELF; embeds C:/Program Files/Git/app0/assets/shaders)",
+        "shader_dir_token: exact NUL-delimited b'/app0/assets/shaders' count=0 offsets=[]",
+        "no_msys_program_files: b'C:/Program Files/Git' occurrences=1",
+        "no_host_drive_paths: host drive tokens: 'C:/Program Files/Git/app0/assets/shaders'@0x531030"
+      ],
+      "warnings": [],
+      "checks": [
+        {
+          "name": "elf_header",
+          "ok": true,
+          "detail": "ELF64 x86-64"
+        },
+        {
+          "name": "denylist",
+          "ok": false,
+          "detail": "be81fbd2 (a30/a13/a14 final_a50/p93_a13_final ELF; embeds C:/Program Files/Git/app0/assets/shaders)"
+        },
+        {
+          "name": "shader_dir_token",
+          "ok": false,
+          "detail": "exact NUL-delimited b'/app0/assets/shaders' count=0 offsets=[]"
+        },
+        {
+          "name": "stage_shader_tokens",
+          "ok": true,
+          "detail": "all present: /clear.frag.sb, /dg_2d.vert.sb, /dg_2d.frag.sb"
+        },
+        {
+          "name": "no_msys_program_files",
+          "ok": false,
+          "detail": "b'C:/Program Files/Git' occurrences=1"
+        },
+        {
+          "name": "no_host_drive_paths",
+          "ok": false,
+          "detail": "host drive tokens: 'C:/Program Files/Git/app0/assets/shaders'@0x531030"
+        },
+        {
+          "name": "shader_dir_env_name",
+          "ok": true,
+          "detail": "DG_PS4_SHADER_DIR token count=1"
+        }
+      ]
+    },
+    "bad_eboot_a50_be81fbd2": {
+      "expectation": "expected FAIL: host-mangled shader dir in SELF",
+      "passed": false,
+      "kind": "self",
+      "bytes": 6786192,
+      "sha256": "ccda518aa22c0c279c39e8d8fc048f33a89804c1296c87b1debc376fd2889cb4",
+      "shader_dir_offsets": [],
+      "failures": [
+        "no_msys_program_files: b'C:/Program Files/Git' occurrences=1",
+        "shader_dir_token: exact NUL-delimited b'/app0/assets/shaders' count=0 offsets=[]",
+        "no_mangled_app0_paths: mangled tokens: 'C:/Program Files/Git/app0/assets/shaders'@0x5308b0"
+      ],
+      "warnings": [
+        "host drive tokens present: drive-letter tokens (e.g. create-fself -in): 'C:/dgps4-a30/work/p93_a48/final_a50_out/drunken_goddess.elf'@0x6400c9"
+      ],
+      "checks": [
+        {
+          "name": "self_magic",
+          "ok": true,
+          "detail": "magic=4f153d1d"
+        },
+        {
+          "name": "no_msys_program_files",
+          "ok": false,
+          "detail": "b'C:/Program Files/Git' occurrences=1"
+        },
+        {
+          "name": "shader_dir_token",
+          "ok": false,
+          "detail": "exact NUL-delimited b'/app0/assets/shaders' count=0 offsets=[]"
+        },
+        {
+          "name": "no_mangled_app0_paths",
+          "ok": false,
+          "detail": "mangled tokens: 'C:/Program Files/Git/app0/assets/shaders'@0x5308b0"
+        },
+        {
+          "name": "no_host_drive_paths",
+          "ok": true,
+          "detail": "warning only (use --strict-self-paths to fail): drive-letter tokens (e.g. create-fself -in): 'C:/dgps4-a30/work/p93_a48/final_a50_out/drunken_goddess.elf'@0x6400c9"
+        }
+      ]
+    },
+    "fixed_elf_f5f288ed": {
+      "expectation": "expected PASS: ef7b95f4 fixed-default ELF",
+      "passed": true,
+      "kind": "elf",
+      "bytes": 8424520,
+      "sha256": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208",
+      "shader_dir_offsets": [
+        "0x533a62"
+      ],
+      "failures": [],
+      "warnings": [],
+      "checks": [
+        {
+          "name": "elf_header",
+          "ok": true,
+          "detail": "ELF64 x86-64"
+        },
+        {
+          "name": "denylist",
+          "ok": true,
+          "detail": "not in known-bad denylist"
+        },
+        {
+          "name": "expected_sha256",
+          "ok": true,
+          "detail": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208 in expected set ['f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208']"
+        },
+        {
+          "name": "shader_dir_token",
+          "ok": true,
+          "detail": "exact NUL-delimited b'/app0/assets/shaders' count=1 offsets=['0x533a62']"
+        },
+        {
+          "name": "stage_shader_tokens",
+          "ok": true,
+          "detail": "all present: /clear.frag.sb, /dg_2d.vert.sb, /dg_2d.frag.sb"
+        },
+        {
+          "name": "no_msys_program_files",
+          "ok": true,
+          "detail": "b'C:/Program Files/Git' occurrences=0"
+        },
+        {
+          "name": "no_host_drive_paths",
+          "ok": true,
+          "detail": "zero drive-letter string tokens"
+        },
+        {
+          "name": "shader_dir_env_name",
+          "ok": true,
+          "detail": "DG_PS4_SHADER_DIR token count=1"
+        }
+      ]
+    },
+    "p95_tip_elf_950c7ed0": {
+      "expectation": "expected PASS: a900566a fixed-default ELF",
+      "passed": true,
+      "kind": "elf",
+      "bytes": 8539832,
+      "sha256": "950c7ed01da72b40268826968eca36d7fdfcbfb4eff0fd9558c3f1b8835ca3f8",
+      "shader_dir_offsets": [
+        "0x542f6f"
+      ],
+      "failures": [],
+      "warnings": [],
+      "checks": [
+        {
+          "name": "elf_header",
+          "ok": true,
+          "detail": "ELF64 x86-64"
+        },
+        {
+          "name": "denylist",
+          "ok": true,
+          "detail": "not in known-bad denylist"
+        },
+        {
+          "name": "expected_sha256",
+          "ok": true,
+          "detail": "950c7ed01da72b40268826968eca36d7fdfcbfb4eff0fd9558c3f1b8835ca3f8 in expected set ['950c7ed01da72b40268826968eca36d7fdfcbfb4eff0fd9558c3f1b8835ca3f8']"
+        },
+        {
+          "name": "shader_dir_token",
+          "ok": true,
+          "detail": "exact NUL-delimited b'/app0/assets/shaders' count=1 offsets=['0x542f6f']"
+        },
+        {
+          "name": "stage_shader_tokens",
+          "ok": true,
+          "detail": "all present: /clear.frag.sb, /dg_2d.vert.sb, /dg_2d.frag.sb"
+        },
+        {
+          "name": "no_msys_program_files",
+          "ok": true,
+          "detail": "b'C:/Program Files/Git' occurrences=0"
+        },
+        {
+          "name": "no_host_drive_paths",
+          "ok": true,
+          "detail": "zero drive-letter string tokens"
+        },
+        {
+          "name": "shader_dir_env_name",
+          "ok": true,
+          "detail": "DG_PS4_SHADER_DIR token count=1"
+        }
+      ]
+    },
+    "canonical_elf_a1b86d9f": {
+      "expectation": "expected PASS: 5ad3c14a p95+p87 canonical ELF",
+      "passed": true,
+      "kind": "elf",
+      "bytes": 8561560,
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "shader_dir_offsets": [
+        "0x5459b5"
+      ],
+      "failures": [],
+      "warnings": [],
+      "checks": [
+        {
+          "name": "elf_header",
+          "ok": true,
+          "detail": "ELF64 x86-64"
+        },
+        {
+          "name": "denylist",
+          "ok": true,
+          "detail": "not in known-bad denylist"
+        },
+        {
+          "name": "expected_sha256",
+          "ok": true,
+          "detail": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7 in expected set ['a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7']"
+        },
+        {
+          "name": "shader_dir_token",
+          "ok": true,
+          "detail": "exact NUL-delimited b'/app0/assets/shaders' count=1 offsets=['0x5459b5']"
+        },
+        {
+          "name": "stage_shader_tokens",
+          "ok": true,
+          "detail": "all present: /clear.frag.sb, /dg_2d.vert.sb, /dg_2d.frag.sb"
+        },
+        {
+          "name": "no_msys_program_files",
+          "ok": true,
+          "detail": "b'C:/Program Files/Git' occurrences=0"
+        },
+        {
+          "name": "no_host_drive_paths",
+          "ok": true,
+          "detail": "zero drive-letter string tokens"
+        },
+        {
+          "name": "shader_dir_env_name",
+          "ok": true,
+          "detail": "DG_PS4_SHADER_DIR token count=1"
+        }
+      ]
+    },
+    "canonical_eboot_38ff5b9e": {
+      "expectation": "expected PASS: eboot from p93_a44_final_p95p87 PKG",
+      "passed": true,
+      "kind": "self",
+      "bytes": 6904240,
+      "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "shader_dir_offsets": [
+        "0x5452f5"
+      ],
+      "failures": [],
+      "warnings": [
+        "host drive tokens present: drive-letter tokens (e.g. create-fself -in): 'C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf'@0x65c1a9"
+      ],
+      "checks": [
+        {
+          "name": "self_magic",
+          "ok": true,
+          "detail": "magic=4f153d1d"
+        },
+        {
+          "name": "expected_sha256",
+          "ok": true,
+          "detail": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70 in expected set ['38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70']"
+        },
+        {
+          "name": "no_msys_program_files",
+          "ok": true,
+          "detail": "b'C:/Program Files/Git' occurrences=0"
+        },
+        {
+          "name": "shader_dir_token",
+          "ok": true,
+          "detail": "exact NUL-delimited b'/app0/assets/shaders' count=1 offsets=['0x5452f5']"
+        },
+        {
+          "name": "no_mangled_app0_paths",
+          "ok": true,
+          "detail": "zero host-mangled app0/Git tokens"
+        },
+        {
+          "name": "no_host_drive_paths",
+          "ok": true,
+          "detail": "warning only (use --strict-self-paths to fail): drive-letter tokens (e.g. create-fself -in): 'C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf'@0x65c1a9"
+        }
+      ]
+    },
+    "fixed_eboot_a24_5f8b231a": {
+      "expectation": "expected PASS: eboot from p93_agent24_fixed PKG",
+      "passed": true,
+      "kind": "self",
+      "bytes": 6786192,
+      "sha256": "5f8b231a956cf839bc745dfd49f6dc66ca99fa8718e5bf9fb9f47ef34c06ec71",
+      "shader_dir_offsets": [
+        "0x5332e2"
+      ],
+      "failures": [],
+      "warnings": [
+        "host drive tokens present: drive-letter tokens (e.g. create-fself -in): 'C:/dgps4-a30/work/p93_agent24_fixed/out/drunken_goddess.elf'@0x6400c9"
+      ],
+      "checks": [
+        {
+          "name": "self_magic",
+          "ok": true,
+          "detail": "magic=4f153d1d"
+        },
+        {
+          "name": "expected_sha256",
+          "ok": true,
+          "detail": "5f8b231a956cf839bc745dfd49f6dc66ca99fa8718e5bf9fb9f47ef34c06ec71 in expected set ['5f8b231a956cf839bc745dfd49f6dc66ca99fa8718e5bf9fb9f47ef34c06ec71']"
+        },
+        {
+          "name": "no_msys_program_files",
+          "ok": true,
+          "detail": "b'C:/Program Files/Git' occurrences=0"
+        },
+        {
+          "name": "shader_dir_token",
+          "ok": true,
+          "detail": "exact NUL-delimited b'/app0/assets/shaders' count=1 offsets=['0x5332e2']"
+        },
+        {
+          "name": "no_mangled_app0_paths",
+          "ok": true,
+          "detail": "zero host-mangled app0/Git tokens"
+        },
+        {
+          "name": "no_host_drive_paths",
+          "ok": true,
+          "detail": "warning only (use --strict-self-paths to fail): drive-letter tokens (e.g. create-fself -in): 'C:/dgps4-a30/work/p93_agent24_fixed/out/drunken_goddess.elf'@0x6400c9"
+        }
+      ]
+    }
+  },
+  "canonical_candidate_c1d9a22a": {
+    "pkg": "C:/dgps4-a30/work/p93_a44_final_p95p87/out/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "pkg_bytes": 2784952320,
+    "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "elf_bytes": 8561560,
+    "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "eboot_bytes": 6904240,
+    "uroot_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "uroot_file_count": 422,
+    "build_info": {
+      "package_mode": "full",
+      "packaging": "ok",
+      "split_release": 0,
+      "extra_file_count": 321,
+      "extra_file_list_count": 313,
+      "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    },
+    "agent47_checks": {
+      "elf_a1b86d9f_verifier": "PASS (exact /app0/assets/shaders token at 0x5459b5, 0 host drive tokens)",
+      "eboot_38ff5b9e_verifier": "PASS (exact /app0/assets/shaders token at 0x5452f5, 0 'C:/Program Files/Git', benign create-fself -in path warning only)",
+      "copied_elf_local_sha256_matches_build_info": true,
+      "copied_eboot_local_sha256_matches_build_info": true,
+      "uroot_eboot_equals_out_eboot": true,
+      "independent_pkg_validate": "PASS: PkgTool.Core.exe pkg_validate rc=0, 28 [OK] / 0 [FAIL] (agent-47, log C:/dgps4-a30/work/p93_a47_verify/pkg_validate_canonical.log)",
+      "independent_pkg_get_filehash": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 == build-info/SHA256SUMS"
+    },
+    "open_items": [
+      "a29 flagged DG_VIDEO_ENABLE_OPENH264=OFF in all current ELFs -> movie playback hook returns null; if owner rebuilds with OpenH264 ON, ELF/PKG sha changes and verifier must be re-run with the new pin",
+      "build-info/package-report clean for this candidate (extra_file_count=321, manifest sha 370f53cf)"
+    ]
+  }
+}

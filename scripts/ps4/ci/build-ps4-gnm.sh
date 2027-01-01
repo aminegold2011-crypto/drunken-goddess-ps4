@@ -75,6 +75,17 @@ native() {
     fi
 }
 
+# MSYS/Git Bash automatically rewrites command-line arguments that contain a
+# POSIX absolute path: -DDG_PS4_SHADER_DIR=/app0/assets/shaders becomes
+# -DDG_PS4_SHADER_DIR=C:/Program Files/Git/app0/assets/shaders. That value is
+# compiled into the PS4 ELF as DG_PS4_DEFAULT_SHADER_DIR (the on-console
+# shader directory). A host path cannot exist on the console, so
+# prepareTitle() would fail loading clear.frag.sb before the title starts.
+# MSYS2_ARG_CONV_EXCL exempts arguments with this prefix from automatic path
+# conversion (ignored by plain Linux/macOS bash). Do not drop this.
+MSYS2_ARG_CONV_EXCL="${MSYS2_ARG_CONV_EXCL:+${MSYS2_ARG_CONV_EXCL};}-DDG_PS4_SHADER_DIR="
+export MSYS2_ARG_CONV_EXCL
+
 resolve_tool() {
     local name candidate
     name="$1"
@@ -413,6 +424,11 @@ for name in dg_ps4_firstlight dg_ps4_ui2d dg_ps4_video_smoke; do
     for marker in clear.frag.sb dg_2d.vert.sb dg_2d.frag.sb; do
         grep -aq "$marker" "$elf" || die "$name ELF is missing runtime shader name string: $marker"
     done
+    # Fail-closed shader-dir audit (MSYS may rewrite -DDG_PS4_SHADER_DIR=/app0/...
+    # into C:/Program Files/Git/app0/..., which fails on the console).
+    "$PYTHON_BIN" "$REPO_NATIVE/tools/ps4/p93/agent47/verify_elf_shader_dir_agent47.py" \
+        --json "$OUT_DIR/$name.shader_dir_audit.json" "$(native "$elf")" \
+        || die "$name ELF embeds a non-console shader directory (see $OUT_DIR/$name.shader_dir_audit.json)"
     if [[ "$name" == dg_ps4_ui2d ]]; then
         grep -aq 'ui2d: RESULT PASS' "$elf" || die "$name ELF is missing UI2D driver marker"
     elif [[ "$name" == dg_ps4_video_smoke ]]; then

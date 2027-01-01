@@ -62,6 +62,20 @@ else()
 endif()
 
 if(DG_RENDER_PS4_GNM_BUILD)
+  # DG_PS4_SHADER_DIR is compiled into the PS4 ELF as the on-console default
+  # shader directory (DG_PS4_DEFAULT_SHADER_DIR). MSYS/Git Bash rewrites
+  # -DDG_PS4_SHADER_DIR=/app0/... into a host path such as
+  # C:/Program Files/Git/app0/..., which does not exist on the console and makes
+  # Ps4GnmBackend::initialize() fail to load clear.frag.sb. Fail the configure
+  # instead of shipping a console-incompatible ELF.
+  if(NOT DG_PS4_SHADER_DIR MATCHES "^/app0/")
+    message(FATAL_ERROR
+      "DG_PS4_SHADER_DIR must be an on-console /app0/... path, got "
+      "'${DG_PS4_SHADER_DIR}'. On MSYS2/Git Bash, pass "
+      "-DDG_PS4_SHADER_DIR=/app0/assets/shaders with "
+      "MSYS2_ARG_CONV_EXCL=-DDG_PS4_SHADER_DIR= (or omit the flag to use the "
+      "CMake default /app0/assets/shaders).")
+  endif()
   if(NOT DG_OPENGNM_INCLUDE_DIR OR NOT DG_OPENORBIS_INCLUDE_DIR OR NOT DG_OPENGNM_LIBRARY)
     message(FATAL_ERROR
       "PS4 GNM backend build requires -DDG_OPENGNM_INCLUDE_DIR=<opengnm/include> "
