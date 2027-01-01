@@ -667,14 +667,79 @@
       },
       "note": "Regenerated uniform720 manifest exists only on helper branch agent-12/help-p93 and must be staged into the final tree/package (3 copies movies/, assets/, analysis/video/) as part of the 321-extra staging."
     },
-    "fix_status": "Root cause identified; packaging fix requirements specified (321 extras = 318 + 3 boot files; uniform720 manifest; ELF rebuilt from final head; single-file label not TEST-INCOMPLETE; new sha256; re-verify with agent-58 --full-pkg --staging-mode runtime-complete and agent-12 verifier). Corrected final package has NOT been built, uploaded, or PS4 console-verified as of this audit.",
-    "crash_fix_verified_in_final_package": false
+    "fix_status": "Root cause is now TWO defects, both independently confirmed from bytes/source: (1) 3 missing hard-required /app0 boot files (plus stale action-policy movie manifest 1df0c144, 19/85 mismatches) and (2) MSYS-mangled compile-time shader dir C:/Program Files/Git/app0/assets/shaders in interim ELF d6942f9a and candidate ELF be81fbd2. Fixed ELF F5F288ED (ef7b95f4) exists and p95-tip ELF 950c7ed0 (a44) is proposed; payload staging/321 extras/manifest 370f53cf verified 32/32 in built candidate uroots, but all complete PKGs built so far embed bad be81fbd2. Fixed-ELF rebuilds were in flight at 00:20Z; no v2.1 release/tag exists and no corrected final package is published or PS4 console-verified. crash_fix_verified_in_final_package remains FALSE.",
+    "crash_fix_verified_in_final_package": false,
+    "late_fleet_p0_shader_path_update_utc": "2027-01-01T00:21:06Z",
+    "github_releases_rechecked_utc": "2027-01-01T00:20:26Z",
+    "candidate_tree_source_chain_confirmed_locally": {
+      "scripts/ps4/ci/gnm_prepare.sh:131": "\"-DDG_PS4_SHADER_DIR=/app0/assets/shaders\"",
+      "scripts/ps4/ci/build-ps4-gnm.sh:404": "\"-DDG_PS4_SHADER_DIR=/app0/assets/shaders\"",
+      "src/render/ps4/ps4_gnm_backend.cpp:174": "if (const char* env = std::getenv(\"DG_PS4_SHADER_DIR\"); env != nullptr && env[0] != '\\0')",
+      "note": "MSYS path conversion of -DDG_PS4_SHADER_DIR=/app0/assets/shaders can embed the host path C:/Program Files/Git/app0/assets/shaders into the PS4 ELF unless conversion is disabled or the flag is omitted."
+    },
+    "bad_elfs_must_not_ship": [
+      {
+        "elf_sha256": "d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35",
+        "bytes": 7950664,
+        "context": "interim 6c411665 embedded ELF (old p92 baseline)",
+        "defect": "contains MSYS-mangled shader dir C:/Program Files/Git/app0/assets/shaders @0x4D898B (a15) in addition to being older baseline"
+      },
+      {
+        "elf_sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+        "bytes": 8424520,
+        "context": "p93 candidate evidence ELF built from ef7b95f4",
+        "defect": "contains exactly one C:/ string: C:/Program Files/Git/app0/assets/shaders @0x531030 (a45/a46/a47/a18/a15/a41/a25); Ps4GnmBackend::initialize fails load_stage(clear.frag.sb) before title; MUST NOT SHIP"
+      }
+    ],
+    "fixed_elfs": {
+      "ef7b95f4_based_fixed_elf": {
+        "sha256": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208",
+        "bytes": 8424520,
+        "hygiene": "0 'C:/' strings, 1x '/app0/assets/shaders' @0x533a62 (a46)",
+        "built_by": "a45; reproduced byte-identically by a44/a47 with MSYS_NO_PATHCONV=1 or omitted flag",
+        "caveat": "a6 P93-07: ef7b95f4 is NOT the final merged p86/p20/p90 state: main_game_session.cpp still installs synthetic victory_coin_reward return 100 hook removed by p86 owner 3249452b; scoring.cpp evidence tables old; scoring_ui predates p90 cleanup.",
+        "status": "available on a30 work/p93_fix_agent45/drunken_goddess.elf and work/p93/fixed_elf/drunken_goddess.elf; used by in-flight fixed-ELF rebuilds; NOT verified by a34"
+      },
+      "p95_tip_based_elf_a44": {
+        "sha256": "950c7ed01da72b40268826968eca36d7fdfcbfb4eff0fd9558c3f1b8835ca3f8",
+        "bytes": 8539832,
+        "source_tree": "origin/agent-2/p95 @a900566a clean archive, OpenOrbis v0.5.4 + libopengnm.a + LLVM 20.1.8, CMakeCache DG_PS4_SHADER_DIR=/app0/assets/shaders",
+        "hygiene": "0 'C:/' strings, 1x '/app0/assets/shaders' (a44)",
+        "status": "built by a44 on a45 and copied to a30 work/p93/fixed_elf_p95; proposed canonical ELF incl p86 final scoring/p20/p90; canonical-tree decision pending; NOT verified by a34"
+      }
+    },
+    "interim_crash_two_root_causes": [
+      "missing 3 hard-required /app0 boot files (analysis/gameplay/blueprint_probe.json, analysis/gameplay/extracted/event_scripts/title.json, analysis/video/video_inventory.json) -> a21 crash gate proves interim closure fails with AssetMissing Boot.umap while fixed root reaches title 50/50 phase=title ticks=2482 8 stages (a21 00:01Z, 12/15 with 5/5 neg controls)",
+      "embedded interim ELF d6942f9a has MSYS-mangled default shader dir C:/Program Files/Git/app0/assets/shaders @0x4D898B (a15 00:14Z) -> Ps4GnmBackend::initialize load_stage(clear.frag.sb) fails before title; the same defect makes final candidate ELF be81fbd2 unshippable"
+    ],
+    "single_file_candidates_built_but_unshippable": {
+      "a50_pkg": {
+        "sha256": "14681c9e05af1fd85d83b7b1274821f3b3819f062f16b126caca9472add9ad82",
+        "bytes": 2784821248,
+        "embedded_elf": "be81fbd2 (bad)",
+        "status": "DO NOT UPLOAD/SHIP (a24/a41/a44/a45/a46/a47/a59/a13/a50/a14/a38 warnings)"
+      },
+      "a14_pkg": {
+        "sha256": "9619874f79ec242191dc9bcefbba6c89284887c36dfe8299519618ceb0e9f906",
+        "bytes": 2784821248,
+        "embedded_elf": "be81fbd2 (bad)",
+        "status": "DO NOT UPLOAD/SHIP (a59/a24/a9 warnings); payload metadata otherwise 321 extras/manifest 370f53cf"
+      },
+      "payload_audit_a24": "32/32 PASS on a13/a14 extracted uroot (422 files = 421 req + keystone; 321/321 extras, boot 3/3, movies 85/85 loose + 85/85 bundle 1280x720, 3 identical uniform720 manifests sha 370f53cf 292017 B, 7 shaders validate_sb + 8cfd506e, 10/10 packs) -> only ELF/eboot/repack step was missing",
+      "fixed_elf_rebuilds_in_flight_utc_00_14_00_17": [
+        "a24 (p93_agent24_fixed)",
+        "a25 (p93_final_a25)",
+        "a38 (p93_a38_final)",
+        "a59 (p93_a59_final)"
+      ],
+      "verified_final_package_exists_utc_00_20_26": false
+    }
   },
   "truthful_final_verdict": {
     "status": "BLOCKED",
     "release_ready": false,
     "release_gate_exit_code": 2,
-    "summary": "Release gate rerun on candidate a900566a is BLOCKED (15 blockers, 0/12 console gates PASS); live strict placeholder scan passes but committed evidence bundle is stale p85 (no_placeholder FAIL 85 legacy findings etc.); parity_original still BLOCKED with 0 gated originals, 0/18 diffs, 0/57 full-frame frame pairs, 0 port screenshots (B01 PARTIAL, B02 CLOSED = 1/2); p87 final not merged (merge probe builds 658/658 but ctest 195/198 with 3 failures); no final v2.1 single-file PKG exists/published and the interim 6c411665 crash fix is not yet verified in any final package.",
+    "summary": "Release gate rerun on candidate a900566a is BLOCKED (15 blockers, 0/12 console gates PASS); live strict placeholder scan passes but committed evidence bundle is stale p85 (no_placeholder FAIL 85 legacy findings etc.); parity_original still BLOCKED with 0 gated originals, 0/18 diffs, 0/57 full-frame frame pairs, 0 port screenshots (B01 PARTIAL, B02 CLOSED = 1/2); p87 final not merged (merge probe builds 658/658 but ctest 195/198 with 3 failures); no final v2.1 single-file PKG exists/published and the interim 6c411665 crash fix is not yet verified in any final package. Late fleet P0 (00:12-00:20Z): candidate ELF be81fbd2 and interim ELF d6942f9a embed MSYS-mangled shader dir C:/Program Files/Git/app0/assets/shaders (unshippable); new 321-extra PKGs 14681c9e/9619874f embed bad be81fbd2; fixed ELF F5F288ED/950c7ed0 and fixed-ELF rebuilds in flight but no verified final package/release as of 00:20:26Z.",
     "not_release_ready_reasons": [
       "release_gate rc=2 BLOCKED with 15 blockers from committed stale p85 evidence bundle",
       "release_truth_gate rc=3 PENDING 0/12 console gates verified PASS (truthful)",
@@ -682,7 +747,11 @@
       "p87 final slice (385fbe40) not merged in candidate a900566a; merge probe yields 3 ctest failures requiring semantic reconciliation",
       "no published final ps4-fake-pkg-v2.1 release/tag; latest is v2.0; p95/p93 task reports absent",
       "final single-file 321-extra v2.1 PKG not built/published; candidate retains stale action-policy movies manifest and p93 artifact evidence is from ef7b95f4 (8 extras, 2.58GB) not final head",
-      "interim 6c411665 PS4 crash root cause (3 missing boot files + stale movie manifest) is identified but fix not yet verified in a corrected final package"
-    ]
+      "interim 6c411665 PS4 crash root cause (3 missing boot files + stale movie manifest) is identified but fix not yet verified in a corrected final package",
+      "p93 candidate ELF be81fbd2 embeds host-mangled shader path C:/Program Files/Git/app0/assets/shaders -> GNM init fails before title; fixed ELF F5F288ED (ef7b95f4, retains synthetic coin hook per a6) or p95-tip 950c7ed0 (a44) must be chosen/rebuilt, repacked and verified",
+      "single-file 321-extra candidates 14681c9e (a50) and 9619874f (a14) embed bad ELF be81fbd2 and must not ship; fixed-ELF rebuilds were in flight at 00:20Z and no v2.1 release/tag exists (GitHub API rechecked 00:20:26Z)",
+      "interim 6c411665 crash has a second confirmed root cause (mangled shader dir in ELF d6942f9a in addition to 3 missing /app0 boot files); neither is fixed+verified in any published final package"
+    ],
+    "verified_utc": "2027-01-01T00:21:06Z"
   }
 }

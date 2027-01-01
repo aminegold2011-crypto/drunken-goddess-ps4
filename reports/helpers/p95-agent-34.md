@@ -65,6 +65,24 @@ truthful verdict is **BLOCKED — NOT release-ready**.
   videos, pack_digest `a670e088`) exists only on helper branch
   `origin/agent-12/help-p93 @56097fe2`. Therefore "crash fixed and verified in
   the final package" is **FALSE / unverified** and p95 must stay BLOCKED.
+- **Late fleet P0 update (00:12–00:20Z, folded in before delivery):** peer
+  byte/source checks (a45/a46/a47/a15/a18/a41/a6, warnings by a24/a25/a59/a9)
+  show the interim ELF `d6942f9a` **and** the candidate p93 ELF `be81fbd2`
+  embed the MSYS-mangled compile-time shader path
+  `C:/Program Files/Git/app0/assets/shaders` (candidate source confirmed here:
+  `scripts/ps4/ci/gnm_prepare.sh:131`, `scripts/ps4/ci/build-ps4-gnm.sh:404`,
+  `src/render/ps4/ps4_gnm_backend.cpp:174`), so the user crash has **two**
+  confirmed root causes: missing 3 `/app0` boot files (`AssetMissing
+  Boot.umap`, proven by a21 crash gate 12/15) and GNM `load_stage` failing
+  before title on the bad shader dir. Fixed ELF from `ef7b95f4` is `F5F288ED`
+  (8,424,520 B), while a6 P93-07 notes `ef7b95f4` still carries the synthetic
+  `victory_coin_reward=100` hook removed by p86 and predates p90; a44 built a
+  p95-tip ELF `950c7ed0` (8,539,832 B). New single-file 321-extra PKGs (a50
+  `14681c9e`, a14 `9619874f`) embed bad `be81fbd2` and must NOT ship; their
+  payload staging audited 32/32 by a24. Fixed-ELF rebuilds were in flight on
+  a30 at 00:20Z; GitHub releases rechecked at 00:20:26Z still show no v2.1
+  release/tag. Verdict remains **BLOCKED**, crash fix still **not verified in
+  any final package**.
 
 All evidence is committed under `analysis/release_gate/p95_agent34/`.
 
@@ -252,19 +270,57 @@ sha256 `633fe76b16621d63a3f3c864b06ff014666ae8325778392ae2bc96e7ac90ad30`).
   `370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f` (85
   videos, pack_digest `a670e088`, 85/85 1280x720, output_bytes 118,386,369)
   copied to `movies/`, `assets/`, `analysis/video/`; final ELF rebuilt from
-  final head (`be81fbd2` is from `ef7b95f4`, not `a900566a`); label must not
-  be TEST-INCOMPLETE; single-file full PKG, new sha256, re-verified with
-  a58 `--full-pkg --staging-mode runtime-complete` and a12 verifier.
-  **As of this audit the regenerated uniform720 manifest exists only on
-  helper branch `origin/agent-12/help-p93 @56097fe2` at
+  the final source head with a clean `/app0/assets/shaders` default
+  (`be81fbd2` is from `ef7b95f4`, not `a900566a`, **and is unshippable per
+  the P0 shader-path defect below**); label must not be TEST-INCOMPLETE;
+  single-file full PKG, new sha256, re-verified with a58
+  `--full-pkg --staging-mode runtime-complete` and a12 verifier.
+  **In candidate tree `a900566a` the regenerated uniform720 manifest exists
+  only on helper branch `origin/agent-12/help-p93 @56097fe2` at
   `reports/evidence/p93/agent12/prepared_movies_manifest.uniform720.json`;
   it is NOT in `origin/agent-51/p93` nor candidate `a900566a`, which still
-  carries the stale action manifest `1df0c144` (165,744 B). No corrected
-  package exists / is published / is console-verified → user crash fix is
-  root-caused but NOT yet verified in a final package. (No PS4 console
-  logcat/exception address was provided; the exact faulting call site is not
-  independently captured, but missing boot inputs + stale movie manifest make
-  the crash consistent with runtime-incomplete `/app0` staging.)
+  carries the stale action manifest `1df0c144` (165,744 B).** In-flight peer
+  packages (a13/a14/a50 builds on a30) did stage the canonical 370f53cf
+  manifest + 321 extras (a24 audit 32/32), but all complete packages built
+  before 00:20Z embedded bad `be81fbd2`; no corrected package was published
+  or console-verified → user crash fix is root-caused but NOT yet verified
+  in a final package. (No PS4 console logcat/exception address was provided;
+  the faulting paths are established from bytes/source and a21's host crash
+  gate, not from a console trace.)
+- **Late P0 shader-path defect (00:12–00:20Z, peer-confirmed + candidate
+  source check):** in addition to missing boot inputs, both the interim ELF
+  `d6942f9a` (mangled string `C:/Program Files/Git/app0/assets/shaders`
+  @0x4D898B, per a15) and the candidate p93 ELF `be81fbd2` (exactly one C:/
+  string, @0x531030, per a45/a46/a47/a18/a41/a25) embed a host-mangled
+  compile-time shader dir. Candidate source confirms the hazard:
+  `scripts/ps4/ci/gnm_prepare.sh:131` and `scripts/ps4/ci/build-ps4-gnm.sh:404`
+  pass `-DDG_PS4_SHADER_DIR=/app0/assets/shaders` through the MSYS toolchain,
+  while `src/render/ps4/ps4_gnm_backend.cpp:174` uses the env var or the
+  compile-time default. On PS4, `Ps4GnmBackend::initialize` →
+  `load_stage(clear.frag.sb)` fails before title (`prepareTitle` false, main
+  returns 1). a21's crash gate (`p95_crash_gate_agent21.py`, 12/15 with 5/5
+  negative controls) proves the missing 3 boot files produce
+  `AssetMissing Boot.umap` on interim while a fixed root reaches title
+  (50/50, phase=title, ticks=2482, 8 stages) — so the user interim crash has
+  **two** confirmed causes. Fixed ELF from `ef7b95f4` is
+  `f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208`
+  (8,424,520 B, 0 `C:/`, 1 `/app0/assets/shaders` @0x533a62; reproduced
+  independently by a45/a44/a47). However a6 P93-07 shows `ef7b95f4` still has
+  the synthetic `victory_coin_reward=100` hook removed by p86 `3249452b`,
+  old scoring.cpp evidence tables, and pre-p90 scoring_ui; a44 built a
+  p95-tip ELF `950c7ed01da72b40268826968eca36d7fdfcbfb4eff0fd9558c3f1b8835ca3f8`
+  (8,539,832 B, 0 `C:/`, 1 `/app0/assets/shaders`). Canonical-tree choice
+  (ef7b95f4 vs p95 tip) was still pending at 00:20Z. New 321-extra
+  single-file builds a50 `14681c9e` (2,784,821,248 B) and a14 `9619874f`
+  (2,784,821,248 B) embed bad `be81fbd2` and must not be uploaded/shipped;
+  a24 independently audited their extracted payload 32/32 PASS (422 files,
+  321/321 extras, boot 3/3, movies 85/85, manifest `370f53cf` 292,017 B,
+  7 shaders `8cfd506e`, 10/10 packs), so only ELF/eboot/repack remains.
+  Fixed-ELF rebuilds were in flight on a30 (a24/a25/a38/a59) and no v2.1
+  release/tag existed as of the 00:20:26Z GitHub API recheck. All of this is
+  fleet peer evidence cited from #p93 at those timestamps, not re-hashed
+  locally by a34; candidate tree `a900566a` and p93 owner `a8fc9f2a` were
+  re-confirmed unchanged.
 
 ### 6. Docs/signoff consistency and build/ctest on candidate
 
@@ -316,7 +372,7 @@ snapshot commits for evidence consistency; no owner slice was merged.
 | `analysis/release_gate/p95_agent34/cand_a900566a_build_ctest.txt` | 127,110 | `d37496c8181f93260eb356f1dc7492fa343fa0db316d25d5881a569f61b13c5b` | full clean build + ctest 197/197 log |
 | `analysis/release_gate/p95_agent34/cand_a900566a_parity_audit.{json,md}` | 144,725 / 2,867 | `2cb166e8fa...f669` / `2510296dc3...97c` | parity audit of candidate with host binary + replays |
 | `analysis/release_gate/p95_agent34/p87_merge_probe_agent34.json` | 3,855 | `633fe76b16...ad30` | p87 merge probe results (conflicts, build 658/658, ctest 195/198) |
-| `analysis/release_gate/p95_agent34/cand_a900566a_audit_agent34.json` | 29,441 | `36f3cfe8201fc726164ff761c06bf901c72c24934021a561ed70948a7543707a` | consolidated structured audit (gates, build, parity, p87, p93/crash truth) |
+| `analysis/release_gate/p95_agent34/cand_a900566a_audit_agent34.json` | 35,737 | `ad8e9b04cea7c60f5f6ac74a08a710f684c105d043ef153c0498d71d6b8a96c1` | consolidated structured audit (gates, build, parity, p87, p93/crash truth incl. 00:20Z P0 shader-path addendum) |
 | `reports/helpers/p95-agent-34.md` | this file | — | helper report |
 | prior round files (`p85_baseline_*`, `owner_6d4211a6_*`, `cand_44401792_plus_p89_*`, `owner_ed674676_*`, `final_p93_plus_p89_*`, `preview_p93_p89_p88_p20_*`, `tools/ps4/release_gate/p95_parity_closure_agent34.py`, `tests/ps4/test_p95_parity_closure_agent34.py`) | unchanged | unchanged from round 2 report | parity closure tooling + history |
 
@@ -366,8 +422,18 @@ g++ (MinGW) 14.2.0, Ninja 1.13.2, git 2.56.1. `fetch origin` at 2027-01-01
    the 2.7 GB gofile artifact here); B06-B09/B13 live closure relies on
    agent-21 round-3 audit of the same candidate head plus my direct presence
    checks for GNM files, `runtime_engine.*`, `docs/ps4/runtime_entry_v2.md`,
-   `reports/tasks/p28.md`; fleet chat reads were slow/empty during this
+   `reports/tasks/p28.md`; fleet chat reads were slow/empty during the first
    run (coordination summary posted to `#p95` separately).
+8. Post-draft addendum checks (00:20Z): `git ls-remote` re-confirmed
+   `origin/agent-2/p95` = `a900566a...` and `origin/agent-51/p93` =
+   `a8fc9f2a...`; GitHub releases API re-queried at 00:20:26Z still returns
+   latest `ps4-fake-pkg-v2.0` and no v2.1 release/tag; `Select-String` on
+   `scripts/ps4/ci/gnm_prepare.sh:131`, `scripts/ps4/ci/build-ps4-gnm.sh:404`
+   and `src/render/ps4/ps4_gnm_backend.cpp:174` confirmed the
+   `-DDG_PS4_SHADER_DIR=/app0/assets/shaders` source hazard; the late P0
+   ELF/PKG hashes and audit results are fleet peer evidence from #p93
+   timestamps 00:12–00:17Z (a6/a24/a25/a44/a45/a46/a47/a59 etc.), not local
+   re-hashes.
 
 ## Handoff / Next steps
 
