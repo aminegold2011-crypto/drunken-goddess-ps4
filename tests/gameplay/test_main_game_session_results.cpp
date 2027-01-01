@@ -46,6 +46,27 @@ int find_trace(const SessionContext& ctx, std::string_view action,
     return -1;
 }
 
+// Merged a20 helper (state + detail filter; the a20 conflict hunks call
+// trace_index while the a57 hunks keep calling find_trace above).
+int trace_index(const SessionContext& ctx, std::string_view action,
+                std::string_view state = {}, std::string_view detail_sub = {}) {
+    for (std::size_t i = 0; i < ctx.trace.size(); ++i) {
+        const SessionTraceEntry& entry = ctx.trace[i];
+        if (entry.action != action) {
+            continue;
+        }
+        if (!state.empty() && entry.state != state) {
+            continue;
+        }
+        if (!detail_sub.empty() &&
+            entry.detail.find(detail_sub) == std::string::npos) {
+            continue;
+        }
+        return static_cast<int>(i);
+    }
+    return -1;
+}
+
 }  // namespace
 
 DG_TEST(r15_reduce_alcohol_primary_and_secondary_flow) {
