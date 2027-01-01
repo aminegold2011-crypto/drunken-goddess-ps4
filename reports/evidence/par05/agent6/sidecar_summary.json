@@ -1,0 +1,1517 @@
+{
+  "scenarios": [
+    {
+      "draw_calls": 72,
+      "fnv1a64": "0xFEF5B98E6658FE0D",
+      "last_errors": [],
+      "scenario": "bar_hud",
+      "screens": [
+        {
+          "asset": "WB_MainGame",
+          "default_texts_skipped": 1,
+          "drawn": 42,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 48,
+          "material_brushes": 0,
+          "screen": "main_hud",
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 8,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 9,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 42
+        },
+        {
+          "asset": "WB_MainGame_Board",
+          "default_texts_skipped": 0,
+          "drawn": 23,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 12,
+          "material_brushes": 0,
+          "screen": "",
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 6,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 3,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 23
+        }
+      ],
+      "stack_assets": [
+        "WB_MainGame",
+        "WB_MainGame_Board"
+      ],
+      "stack_screens": [
+        "main_hud",
+        "WB_MainGame_Board"
+      ]
+    },
+    {
+      "draw_calls": 306,
+      "fnv1a64": "0xA8544C3A74BFA44D",
+      "last_errors": [],
+      "scenario": "boot",
+      "screens": [
+        {
+          "asset": "WB_Boot",
+          "default_texts_skipped": 0,
+          "drawn": 11,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 304,
+          "material_brushes": 1,
+          "screen": "boot",
+          "solid_quads": 2,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 3,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 11
+        }
+      ],
+      "stack_assets": [
+        "WB_Boot"
+      ],
+      "stack_screens": [
+        "boot"
+      ]
+    },
+    {
+      "draw_calls": 85,
+      "fnv1a64": "0x531EFA475FE07192",
+      "last_errors": [],
+      "scenario": "choice",
+      "screens": [
+        {
+          "asset": "WB_MainGame",
+          "default_texts_skipped": 1,
+          "drawn": 35,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 50,
+          "material_brushes": 0,
+          "screen": "main_hud",
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 7,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 7,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 35
+        },
+        {
+          "asset": "WB_Choise",
+          "default_texts_skipped": 0,
+          "drawn": 33,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 24,
+          "material_brushes": 2,
+          "screen": "choice",
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 3,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 4,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 33
+        }
+      ],
+      "stack_assets": [
+        "WB_MainGame",
+        "WB_Choise"
+      ],
+      "stack_screens": [
+        "main_hud",
+        "choice"
+      ]
+    },
+    {
+      "draw_calls": 146,
+      "fnv1a64": "0x0F40842CDB595BD4",
+      "last_errors": [],
+      "scenario": "choice_simple",
+      "screens": [
+        {
+          "asset": "WB_Title",
+          "default_texts_skipped": 0,
+          "drawn": 54,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 119,
+          "material_brushes": 0,
+          "screen": "title",
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 12,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 12,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 1,
+          "visited": 54
+        },
+        {
+          "asset": "WB_ChoiseSimple",
+          "default_texts_skipped": 0,
+          "drawn": 8,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 13,
+          "material_brushes": 0,
+          "screen": "choice_simple",
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 2,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 2,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 8
+        }
+      ],
+      "stack_assets": [
+        "WB_Title",
+        "WB_ChoiseSimple"
+      ],
+      "stack_screens": [
+        "title",
+        "choice_simple"
+      ]
+    },
+    {
+      "draw_calls": 23,
+      "fnv1a64": "0x20123173C1355AD5",
+      "last_errors": [],
+      "scenario": "comic",
+      "screens": [
+        {
+          "asset": "WB_ComicEvent",
+          "default_texts_skipped": 0,
+          "drawn": 18,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 19,
+          "material_brushes": 0,
+          "screen": "comic",
+          "solid_quads": 2,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 2,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 2,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 18
+        }
+      ],
+      "stack_assets": [
+        "WB_ComicEvent"
+      ],
+      "stack_screens": [
+        "comic"
+      ]
+    },
+    {
+      "draw_calls": 150,
+      "fnv1a64": "0x8B6EF6FF4A303414",
+      "last_errors": [],
+      "scenario": "credits",
+      "screens": [
+        {
+          "asset": "WB_Title",
+          "default_texts_skipped": 0,
+          "drawn": 54,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 119,
+          "material_brushes": 0,
+          "screen": "title",
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 12,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 12,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 1,
+          "visited": 54
+        },
+        {
+          "asset": "WB_Credits",
+          "default_texts_skipped": 1,
+          "drawn": 24,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 13,
+          "material_brushes": 0,
+          "screen": "credits",
+          "solid_quads": 3,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 4,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 3,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 24
+        }
+      ],
+      "stack_assets": [
+        "WB_Title",
+        "WB_Credits"
+      ],
+      "stack_screens": [
+        "title",
+        "credits"
+      ]
+    },
+    {
+      "draw_calls": 153,
+      "fnv1a64": "0xEB1E74E2D3DCF0DA",
+      "last_errors": [],
+      "scenario": "difficulty_select",
+      "screens": [
+        {
+          "asset": "WB_DifficultySelect",
+          "default_texts_skipped": 3,
+          "drawn": 104,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 127,
+          "material_brushes": 0,
+          "screen": "difficulty_select",
+          "solid_quads": 3,
+          "sprite_brushes": 2,
+          "sprite_quads": 2,
+          "text_blocks": 21,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 23,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 104
+        }
+      ],
+      "stack_assets": [
+        "WB_DifficultySelect"
+      ],
+      "stack_screens": [
+        "difficulty_select"
+      ]
+    },
+    {
+      "draw_calls": 58,
+      "fnv1a64": "0xD8022CF4695D7F8C",
+      "last_errors": [],
+      "scenario": "drink_result",
+      "screens": [
+        {
+          "asset": "WB_MainGame",
+          "default_texts_skipped": 1,
+          "drawn": 35,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 50,
+          "material_brushes": 0,
+          "screen": "main_hud",
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 7,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 7,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 35
+        },
+        {
+          "asset": "WB_MainGame_DrinkResult",
+          "default_texts_skipped": 0,
+          "drawn": 15,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 0,
+          "material_brushes": 0,
+          "screen": "",
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 0,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 1,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 15
+        }
+      ],
+      "stack_assets": [
+        "WB_MainGame",
+        "WB_MainGame_DrinkResult"
+      ],
+      "stack_screens": [
+        "main_hud",
+        "WB_MainGame_DrinkResult"
+      ]
+    },
+    {
+      "draw_calls": 18,
+      "fnv1a64": "0x76DF505B29409804",
+      "last_errors": [],
+      "scenario": "ending",
+      "screens": [
+        {
+          "asset": "WB_Ending",
+          "default_texts_skipped": 0,
+          "drawn": 12,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 15,
+          "material_brushes": 0,
+          "screen": "ending",
+          "solid_quads": 1,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 2,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 2,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 12
+        }
+      ],
+      "stack_assets": [
+        "WB_Ending"
+      ],
+      "stack_screens": [
+        "ending"
+      ]
+    },
+    {
+      "draw_calls": 9,
+      "fnv1a64": "0xBBEE73D7256CDABB",
+      "last_errors": [],
+      "scenario": "ending_kari",
+      "screens": [
+        {
+          "asset": "WB_Ending_Kari",
+          "default_texts_skipped": 0,
+          "drawn": 6,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 8,
+          "material_brushes": 0,
+          "screen": "ending_kari",
+          "solid_quads": 1,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 1,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 6
+        }
+      ],
+      "stack_assets": [
+        "WB_Ending_Kari"
+      ],
+      "stack_screens": [
+        "ending_kari"
+      ]
+    },
+    {
+      "draw_calls": 468,
+      "fnv1a64": "0xB669895AAB078784",
+      "last_errors": [],
+      "scenario": "game_menu",
+      "screens": [
+        {
+          "asset": "WB_MainGame",
+          "default_texts_skipped": 1,
+          "drawn": 35,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 50,
+          "material_brushes": 0,
+          "screen": "main_hud",
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 7,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 7,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 35
+        },
+        {
+          "asset": "WB_GameMenu",
+          "default_texts_skipped": 1,
+          "drawn": 104,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 230,
+          "material_brushes": 0,
+          "screen": "game_menu",
+          "solid_quads": 3,
+          "sprite_brushes": 1,
+          "sprite_quads": 1,
+          "text_blocks": 26,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 18,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 104
+        }
+      ],
+      "stack_assets": [
+        "WB_MainGame",
+        "WB_GameMenu"
+      ],
+      "stack_screens": [
+        "main_hud",
+        "game_menu"
+      ]
+    },
+    {
+      "draw_calls": 487,
+      "fnv1a64": "0xE1D8DE9C73BE2DF4",
+      "last_errors": [],
+      "scenario": "game_menu_quit",
+      "screens": [
+        {
+          "asset": "WB_MainGame",
+          "default_texts_skipped": 1,
+          "drawn": 35,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 50,
+          "material_brushes": 0,
+          "screen": "main_hud",
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 7,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 7,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 35
+        },
+        {
+          "asset": "WB_GameMenu",
+          "default_texts_skipped": 1,
+          "drawn": 104,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 241,
+          "material_brushes": 0,
+          "screen": "game_menu",
+          "solid_quads": 3,
+          "sprite_brushes": 1,
+          "sprite_quads": 1,
+          "text_blocks": 28,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 19,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 104
+        },
+        {
+          "asset": "WB_GameMenu_QuitDialogue",
+          "default_texts_skipped": 0,
+          "drawn": 8,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 0,
+          "material_brushes": 0,
+          "screen": "game_menu_quit",
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 0,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 8
+        }
+      ],
+      "stack_assets": [
+        "WB_MainGame",
+        "WB_GameMenu",
+        "WB_GameMenu_QuitDialogue"
+      ],
+      "stack_screens": [
+        "main_hud",
+        "game_menu",
+        "game_menu_quit"
+      ]
+    },
+    {
+      "draw_calls": 549,
+      "fnv1a64": "0x44A0E8CB8A2467B4",
+      "last_errors": [],
+      "scenario": "game_menu_title_confirm",
+      "screens": [
+        {
+          "asset": "WB_MainGame",
+          "default_texts_skipped": 1,
+          "drawn": 35,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 50,
+          "material_brushes": 0,
+          "screen": "main_hud",
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 7,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 7,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 35
+        },
+        {
+          "asset": "WB_GameMenu",
+          "default_texts_skipped": 1,
+          "drawn": 104,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 241,
+          "material_brushes": 0,
+          "screen": "game_menu",
+          "solid_quads": 3,
+          "sprite_brushes": 1,
+          "sprite_quads": 1,
+          "text_blocks": 28,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 19,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 104
+        },
+        {
+          "asset": "WB_Setting_Confirm",
+          "default_texts_skipped": 0,
+          "drawn": 12,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 58,
+          "material_brushes": 0,
+          "screen": "settings_confirm",
+          "solid_quads": 1,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 3,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 3,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 12
+        }
+      ],
+      "stack_assets": [
+        "WB_MainGame",
+        "WB_GameMenu",
+        "WB_Setting_Confirm"
+      ],
+      "stack_screens": [
+        "main_hud",
+        "game_menu",
+        "settings_confirm"
+      ]
+    },
+    {
+      "draw_calls": 84,
+      "fnv1a64": "0xF87866AC47BFCE99",
+      "last_errors": [],
+      "scenario": "game_over",
+      "screens": [
+        {
+          "asset": "WB_MainGame",
+          "default_texts_skipped": 1,
+          "drawn": 35,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 50,
+          "material_brushes": 0,
+          "screen": "main_hud",
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 7,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 7,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 35
+        },
+        {
+          "asset": "WB_GameOver",
+          "default_texts_skipped": 0,
+          "drawn": 29,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 19,
+          "material_brushes": 0,
+          "screen": "game_over",
+          "solid_quads": 2,
+          "sprite_brushes": 2,
+          "sprite_quads": 2,
+          "text_blocks": 8,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 6,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 29
+        }
+      ],
+      "stack_assets": [
+        "WB_MainGame",
+        "WB_GameOver"
+      ],
+      "stack_screens": [
+        "main_hud",
+        "game_over"
+      ]
+    },
+    {
+      "draw_calls": 265,
+      "fnv1a64": "0xF0ACCA55C75FF84C",
+      "last_errors": [],
+      "scenario": "language_select",
+      "screens": [
+        {
+          "asset": "WB_LanguageSelect",
+          "default_texts_skipped": 0,
+          "drawn": 70,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 127,
+          "material_brushes": 1,
+          "screen": "language_select",
+          "solid_quads": 1,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 16,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 17,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 70
+        }
+      ],
+      "stack_assets": [
+        "WB_LanguageSelect"
+      ],
+      "stack_screens": [
+        "language_select"
+      ]
+    },
+    {
+      "draw_calls": 57,
+      "fnv1a64": "0x4D0F9606F56435F6",
+      "last_errors": [],
+      "scenario": "main_hud",
+      "screens": [
+        {
+          "asset": "WB_MainGame",
+          "default_texts_skipped": 1,
+          "drawn": 42,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 48,
+          "material_brushes": 0,
+          "screen": "main_hud",
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 8,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 9,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 42
+        }
+      ],
+      "stack_assets": [
+        "WB_MainGame"
+      ],
+      "stack_screens": [
+        "main_hud"
+      ]
+    },
+    {
+      "draw_calls": 13,
+      "fnv1a64": "0xDE7986F64E347C5B",
+      "last_errors": [],
+      "scenario": "search_level_round_banner",
+      "screens": [
+        {
+          "asset": "WB_SearchLevelRoundBanner",
+          "default_texts_skipped": 0,
+          "drawn": 6,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 12,
+          "material_brushes": 0,
+          "screen": "",
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 2,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 1,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 6
+        }
+      ],
+      "stack_assets": [
+        "WB_SearchLevelRoundBanner"
+      ],
+      "stack_screens": [
+        "WB_SearchLevelRoundBanner"
+      ]
+    },
+    {
+      "draw_calls": 61,
+      "fnv1a64": "0x4AC5AFF84FF6F65A",
+      "last_errors": [],
+      "scenario": "search_mode",
+      "screens": [
+        {
+          "asset": "WB_MainGame",
+          "default_texts_skipped": 1,
+          "drawn": 35,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 50,
+          "material_brushes": 0,
+          "screen": "main_hud",
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 7,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 7,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 35
+        },
+        {
+          "asset": "WB_SearchMode",
+          "default_texts_skipped": 0,
+          "drawn": 15,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 2,
+          "material_brushes": 0,
+          "screen": "",
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 1,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 2,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 15
+        }
+      ],
+      "stack_assets": [
+        "WB_MainGame",
+        "WB_SearchMode"
+      ],
+      "stack_screens": [
+        "main_hud",
+        "WB_SearchMode"
+      ]
+    },
+    {
+      "draw_calls": 452,
+      "fnv1a64": "0x2120D0E89DFF8E83",
+      "last_errors": [],
+      "scenario": "settings_basic",
+      "screens": [
+        {
+          "asset": "WB_Title",
+          "default_texts_skipped": 0,
+          "drawn": 54,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 119,
+          "material_brushes": 0,
+          "screen": "title",
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 12,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 12,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 1,
+          "visited": 54
+        },
+        {
+          "asset": "WB_Setting",
+          "default_texts_skipped": 1,
+          "drawn": 131,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 292,
+          "material_brushes": 0,
+          "screen": "settings",
+          "solid_quads": 8,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 44,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 1,
+          "text_replacement_glyphs": 1,
+          "texture_quads": 21,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 131
+        }
+      ],
+      "stack_assets": [
+        "WB_Title",
+        "WB_Setting"
+      ],
+      "stack_screens": [
+        "title",
+        "settings"
+      ]
+    },
+    {
+      "draw_calls": 475,
+      "fnv1a64": "0xC9F0819FD12A6903",
+      "last_errors": [],
+      "scenario": "settings_confirm",
+      "screens": [
+        {
+          "asset": "WB_Title",
+          "default_texts_skipped": 0,
+          "drawn": 54,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 119,
+          "material_brushes": 0,
+          "screen": "title",
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 12,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 12,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 1,
+          "visited": 54
+        },
+        {
+          "asset": "WB_Setting",
+          "default_texts_skipped": 1,
+          "drawn": 131,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 292,
+          "material_brushes": 0,
+          "screen": "settings",
+          "solid_quads": 8,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 44,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 1,
+          "text_replacement_glyphs": 1,
+          "texture_quads": 21,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 131
+        },
+        {
+          "asset": "WB_Setting_Confirm",
+          "default_texts_skipped": 0,
+          "drawn": 12,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 19,
+          "material_brushes": 0,
+          "screen": "settings_confirm",
+          "solid_quads": 1,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 3,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 3,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 12
+        }
+      ],
+      "stack_assets": [
+        "WB_Title",
+        "WB_Setting",
+        "WB_Setting_Confirm"
+      ],
+      "stack_screens": [
+        "title",
+        "settings",
+        "settings_confirm"
+      ]
+    },
+    {
+      "draw_calls": 492,
+      "fnv1a64": "0xCACFBA6FF1F7A371",
+      "last_errors": [],
+      "scenario": "settings_language",
+      "screens": [
+        {
+          "asset": "WB_Title",
+          "default_texts_skipped": 0,
+          "drawn": 54,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 119,
+          "material_brushes": 0,
+          "screen": "title",
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 12,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 12,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 1,
+          "visited": 54
+        },
+        {
+          "asset": "WB_Setting",
+          "default_texts_skipped": 1,
+          "drawn": 111,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 213,
+          "material_brushes": 0,
+          "screen": "settings",
+          "solid_quads": 2,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 23,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 26,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 111
+        }
+      ],
+      "stack_assets": [
+        "WB_Title",
+        "WB_Setting"
+      ],
+      "stack_screens": [
+        "title",
+        "settings"
+      ]
+    },
+    {
+      "draw_calls": 299,
+      "fnv1a64": "0x95294B1E46BA33BA",
+      "last_errors": [],
+      "scenario": "settings_sound",
+      "screens": [
+        {
+          "asset": "WB_Title",
+          "default_texts_skipped": 0,
+          "drawn": 54,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 119,
+          "material_brushes": 0,
+          "screen": "title",
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 12,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 12,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 1,
+          "visited": 54
+        },
+        {
+          "asset": "WB_Setting",
+          "default_texts_skipped": 1,
+          "drawn": 94,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 144,
+          "material_brushes": 0,
+          "screen": "settings",
+          "solid_quads": 10,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 24,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 14,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 94
+        }
+      ],
+      "stack_assets": [
+        "WB_Title",
+        "WB_Setting"
+      ],
+      "stack_screens": [
+        "title",
+        "settings"
+      ]
+    },
+    {
+      "draw_calls": 79,
+      "fnv1a64": "0x23840C128F974DF7",
+      "last_errors": [],
+      "scenario": "tips",
+      "screens": [
+        {
+          "asset": "WB_MainGame",
+          "default_texts_skipped": 1,
+          "drawn": 35,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 50,
+          "material_brushes": 0,
+          "screen": "main_hud",
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 7,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 7,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 35
+        },
+        {
+          "asset": "WB_TipsList",
+          "default_texts_skipped": 1,
+          "drawn": 25,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 14,
+          "material_brushes": 0,
+          "screen": "tips",
+          "solid_quads": 2,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 5,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 6,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 25
+        }
+      ],
+      "stack_assets": [
+        "WB_MainGame",
+        "WB_TipsList"
+      ],
+      "stack_screens": [
+        "main_hud",
+        "tips"
+      ]
+    },
+    {
+      "draw_calls": 131,
+      "fnv1a64": "0xC3521084E0878B53",
+      "last_errors": [],
+      "scenario": "title_default",
+      "screens": [
+        {
+          "asset": "WB_Title",
+          "default_texts_skipped": 0,
+          "drawn": 54,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 119,
+          "material_brushes": 0,
+          "screen": "title",
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 12,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 12,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 1,
+          "visited": 54
+        }
+      ],
+      "stack_assets": [
+        "WB_Title"
+      ],
+      "stack_screens": [
+        "title"
+      ]
+    },
+    {
+      "draw_calls": 159,
+      "fnv1a64": "0x2665C5DF2328EB3A",
+      "last_errors": [],
+      "scenario": "title_delete_confirm",
+      "screens": [
+        {
+          "asset": "WB_Title",
+          "default_texts_skipped": 0,
+          "drawn": 54,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 119,
+          "material_brushes": 0,
+          "screen": "title",
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 12,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 12,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 1,
+          "visited": 54
+        },
+        {
+          "asset": "WB_Setting_Confirm",
+          "default_texts_skipped": 0,
+          "drawn": 12,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 24,
+          "material_brushes": 0,
+          "screen": "settings_confirm",
+          "solid_quads": 1,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 3,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 3,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 12
+        }
+      ],
+      "stack_assets": [
+        "WB_Title",
+        "WB_Setting_Confirm"
+      ],
+      "stack_screens": [
+        "title",
+        "settings_confirm"
+      ]
+    },
+    {
+      "draw_calls": 152,
+      "fnv1a64": "0x7CA9792D5BC6FC24",
+      "last_errors": [],
+      "scenario": "title_exit_confirm",
+      "screens": [
+        {
+          "asset": "WB_Title",
+          "default_texts_skipped": 0,
+          "drawn": 54,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 119,
+          "material_brushes": 0,
+          "screen": "title",
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 12,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 12,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 1,
+          "visited": 54
+        },
+        {
+          "asset": "WB_Setting_Confirm",
+          "default_texts_skipped": 0,
+          "drawn": 12,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 17,
+          "material_brushes": 0,
+          "screen": "settings_confirm",
+          "solid_quads": 1,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 3,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 3,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 12
+        }
+      ],
+      "stack_assets": [
+        "WB_Title",
+        "WB_Setting_Confirm"
+      ],
+      "stack_screens": [
+        "title",
+        "settings_confirm"
+      ]
+    },
+    {
+      "draw_calls": 131,
+      "fnv1a64": "0x27E00E9446DA95E8",
+      "last_errors": [],
+      "scenario": "title_has_save",
+      "screens": [
+        {
+          "asset": "WB_Title",
+          "default_texts_skipped": 0,
+          "drawn": 54,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 119,
+          "material_brushes": 0,
+          "screen": "title",
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 12,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 12,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 1,
+          "visited": 54
+        }
+      ],
+      "stack_assets": [
+        "WB_Title"
+      ],
+      "stack_screens": [
+        "title"
+      ]
+    },
+    {
+      "draw_calls": 84,
+      "fnv1a64": "0xA7B2FF6804EBFF7D",
+      "last_errors": [],
+      "scenario": "trick_list",
+      "screens": [
+        {
+          "asset": "WB_MainGame",
+          "default_texts_skipped": 1,
+          "drawn": 35,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 50,
+          "material_brushes": 0,
+          "screen": "main_hud",
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 7,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 7,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 35
+        },
+        {
+          "asset": "WB_TrickList",
+          "default_texts_skipped": 1,
+          "drawn": 21,
+          "focus_outlines": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads": 20,
+          "material_brushes": 0,
+          "screen": "trick_list",
+          "solid_quads": 3,
+          "sprite_brushes": 0,
+          "sprite_quads": 0,
+          "text_blocks": 2,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_quads": 4,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 21
+        }
+      ],
+      "stack_assets": [
+        "WB_MainGame",
+        "WB_TrickList"
+      ],
+      "stack_screens": [
+        "main_hud",
+        "trick_list"
+      ]
+    }
+  ],
+  "schema": "dgps4.par05_agent6.sidecar_summary/1"
+}

@@ -1,0 +1,407 @@
+{
+  "M02_settings_overlay_and_focus": {
+    "crops_dir": "C:/dgps4-a6/work/par05/crops",
+    "orig_007_hot_pink_region_(60,120)-(900,440)": {
+      "bbox": [
+        75,
+        135,
+        469,
+        255
+      ],
+      "count": 9800,
+      "mean_rgb": [
+        221.07,
+        3.59,
+        80.1
+      ],
+      "top_color": "#DD004D",
+      "top_color_count": 990
+    },
+    "orig_007_hot_pink_rows_only_(60,210)-(900,440)": {
+      "bbox": [
+        75,
+        227,
+        469,
+        255
+      ],
+      "count": 1450,
+      "mean_rgb": [
+        217.18,
+        0.61,
+        76.18
+      ],
+      "top_color": "#DD004D",
+      "top_color_count": 990
+    },
+    "port_settings_basic_hot_pink_region_(60,120)-(900,440)": {
+      "bbox": [
+        85,
+        125,
+        884,
+        205
+      ],
+      "count": 12109,
+      "mean_rgb": [
+        236.15,
+        1.04,
+        84.25
+      ],
+      "top_color": "#FF005A",
+      "top_color_count": 5557
+    },
+    "port_settings_basic_hot_pink_rows_only_(60,210)-(900,440)": {
+      "bbox": null,
+      "count": 0,
+      "mean_rgb": null,
+      "top_color": null
+    },
+    "visual_observations": [
+      "orig_set_topleft.png vs port_set_topleft.png (box 60,70-250,125): original is blurred dark backdrop only; port shows faint DEMO text at ~x76-95,y78-87",
+      "orig_set_topright.png vs port_set_topright.png (box 700,70-900,125): original is blurred backdrop only; port shows outline button Delete Save Data at ~x730-879,y85-114",
+      "orig_set_botcenter.png vs port_set_botcenter.png (box 400,395-700,470): original shows Confirm button only; port shows faint red Quit Game behind Confirm",
+      "orig_007 shows SETTINGS inner frame, active General Settings tab + row focus outline; port_settings_basic shows giant center WB_Common_Frame/DialogueBox_sub panel covering x~293-668,y~35-283 and pink Default button at right"
+    ]
+  },
+  "M04_continue_label": {
+    "orig_006_bright_label": {
+      "bbox": [
+        457,
+        350,
+        502,
+        359
+      ],
+      "count": 175,
+      "mean_rgb": [
+        128.56,
+        24.78,
+        63.79
+      ],
+      "top_color": "#8B1742",
+      "top_color_count": 18
+    },
+    "orig_006_pink_label": {
+      "bbox": [
+        457,
+        350,
+        502,
+        359
+      ],
+      "count": 175,
+      "mean_rgb": [
+        128.56,
+        24.78,
+        63.79
+      ],
+      "top_color": "#8B1742",
+      "top_color_count": 18
+    },
+    "orig_010_pink_label": {
+      "bbox": [
+        408,
+        350,
+        551,
+        374
+      ],
+      "count": 275,
+      "mean_rgb": [
+        159.44,
+        24.25,
+        74.48
+      ],
+      "top_color": "#8C1743",
+      "top_color_count": 18
+    },
+    "port_title_default_bright_label": {
+      "bbox": [
+        466,
+        351,
+        494,
+        358
+      ],
+      "count": 124,
+      "mean_rgb": [
+        179.22,
+        179.11,
+        179.36
+      ],
+      "top_color": "#C0C0C0",
+      "top_color_count": 75
+    },
+    "port_title_default_pink_label": {
+      "bbox": null,
+      "count": 0,
+      "mean_rgb": null,
+      "top_color": null
+    }
+  },
+  "M05_version_label": {
+    "note": "Region (64,72)-(140,100); near-white predicate min>=180, channel spread<=25 excludes the orange candle flame behind the original Ver.1.0.2 text.",
+    "orig_006_topleft_nearwhite": {
+      "bbox": [
+        72,
+        80,
+        117,
+        96
+      ],
+      "count": 136,
+      "mean_rgb": [
+        227.45,
+        220.03,
+        220.05
+      ],
+      "top_color": "#E7E7E7",
+      "top_color_count": 52
+    },
+    "port_title_default_topleft_nearwhite": {
+      "bbox": [
+        76,
+        78,
+        92,
+        84
+      ],
+      "count": 59,
+      "mean_rgb": [
+        225.44,
+        225.44,
+        225.64
+      ],
+      "top_color": "#E8E8E8",
+      "top_color_count": 45
+    }
+  },
+  "M06_legal_notice": {
+    "note_body": "Body region (100,180)-(780,480) excludes the right-side pink mascot; near-white predicate min>=170, spread<=45 isolates white legal text.",
+    "orig_003_body_nearwhite": {
+      "bbox": [
+        156,
+        225,
+        707,
+        426
+      ],
+      "count": 7225,
+      "mean_rgb": [
+        238.64,
+        238.64,
+        238.64
+      ],
+      "top_color": "#FFFFFF",
+      "top_color_count": 4454
+    },
+    "orig_003_bottom_right_bright": {
+      "bbox": null,
+      "count": 0,
+      "mean_rgb": null,
+      "top_color": null
+    },
+    "orig_003_title_pink": {
+      "bbox": [
+        155,
+        112,
+        396,
+        135
+      ],
+      "count": 1971,
+      "mean_rgb": [
+        185.86,
+        22.31,
+        86.69
+      ],
+      "top_color": "#D01961",
+      "top_color_count": 1268
+    },
+    "port_boot_body_nearwhite": {
+      "bbox": [
+        155,
+        212,
+        636,
+        366
+      ],
+      "count": 4438,
+      "mean_rgb": [
+        243.2,
+        243.2,
+        243.2
+      ],
+      "top_color": "#FFFFFF",
+      "top_color_count": 2924
+    },
+    "port_boot_bottom_right_bright": {
+      "bbox": [
+        858,
+        509,
+        897,
+        517
+      ],
+      "count": 89,
+      "mean_rgb": [
+        211.58,
+        211.58,
+        211.58
+      ],
+      "top_color": "#EEEEEE",
+      "top_color_count": 49
+    },
+    "port_boot_title_pink": {
+      "bbox": [
+        156,
+        172,
+        313,
+        187
+      ],
+      "count": 916,
+      "mean_rgb": [
+        194.65,
+        23.42,
+        90.77
+      ],
+      "top_color": "#D01961",
+      "top_color_count": 631
+    }
+  },
+  "M07_language_select_mascot": {
+    "note": "Region (780,300)-(960,540) below the language buttons isolates the right-side mascot graphic.",
+    "orig_001_right_mascot_region": {
+      "bbox": [
+        840,
+        313,
+        891,
+        507
+      ],
+      "count": 3593,
+      "mean_rgb": [
+        185.73,
+        121.73,
+        133.25
+      ],
+      "top_color": "#D07F92",
+      "top_color_count": 970
+    },
+    "port_language_select_right_region": {
+      "bbox": null,
+      "count": 0,
+      "mean_rgb": null,
+      "top_color": null
+    }
+  },
+  "M09_comic": {
+    "orig_012_center_panel_nonblack": {
+      "bbox": [
+        282,
+        198,
+        685,
+        395
+      ],
+      "count": 40340,
+      "mean_rgb": [
+        95.55,
+        64.16,
+        80.05
+      ],
+      "top_color": "#492637",
+      "top_color_count": 176
+    },
+    "orig_012_quote_bright": {
+      "bbox": [
+        349,
+        93,
+        390,
+        108
+      ],
+      "count": 284,
+      "mean_rgb": [
+        220.45,
+        220.44,
+        220.45
+      ],
+      "top_color": "#FFFFFF",
+      "top_color_count": 100
+    },
+    "orig_012_skip_button_area_ge100": {
+      "bbox": [
+        755,
+        425,
+        864,
+        454
+      ],
+      "count": 455,
+      "mean_rgb": [
+        163.75,
+        163.75,
+        163.75
+      ],
+      "top_color": "#999999",
+      "top_color_count": 257
+    },
+    "orig_012_skip_label_ge180": {
+      "bbox": [
+        796,
+        435,
+        822,
+        449
+      ],
+      "count": 91,
+      "mean_rgb": [
+        229.16,
+        229.16,
+        229.16
+      ],
+      "top_color": "#EDEDED",
+      "top_color_count": 65
+    },
+    "port_comic_center_panel_nonblack": {
+      "bbox": null,
+      "count": 0,
+      "mean_rgb": null,
+      "top_color": null
+    },
+    "port_comic_quote_bright": {
+      "bbox": [
+        431,
+        103,
+        513,
+        124
+      ],
+      "count": 559,
+      "mean_rgb": [
+        225.03,
+        224.86,
+        225.26
+      ],
+      "top_color": "#FFFFFF",
+      "top_color_count": 345
+    },
+    "port_comic_skip_area_ge100": {
+      "bbox": [
+        790,
+        436,
+        829,
+        444
+      ],
+      "count": 95,
+      "mean_rgb": [
+        205.06,
+        205.06,
+        205.06
+      ],
+      "top_color": "#EEEEEE",
+      "top_color_count": 49
+    },
+    "port_comic_skip_glyphs_ge180": {
+      "bbox": [
+        791,
+        436,
+        829,
+        444
+      ],
+      "count": 67,
+      "mean_rgb": [
+        232.36,
+        232.36,
+        232.36
+      ],
+      "top_color": "#EEEEEE",
+      "top_color_count": 49
+    }
+  },
+  "notes": "Fresh original frames = C:/dgps4-a6/work/par05/orig_fresh/run01/shots; port frames = C:/dgps4-a6/work/par05/port_frames_clean (bit-identical to port_frames); RGB arrays, coordinates inclusive."
+}
