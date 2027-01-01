@@ -1,0 +1,320 @@
+{
+ "schema": "dgps4.par13.ledger-audit/1",
+ "generated_utc": "2027-01-01T03:20:58Z",
+ "repo_rev": "HEAD",
+ "mismatches": [
+  {
+   "id": "M1-stale-final-verdict",
+   "detail": "analysis/release_gate/final_verdict.json at HEAD is stale: sha256 8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304 schema dgps4.p85.release-gate-verdict.v1 generated 2026-12-30T15:41:38Z tree df88f5dd0d5d06f03e421d0278679261cf76d727 (14 components, 15 blockers) != HEAD a520f1f10b4615923f5560f90e2937974afea171",
+   "status": "OPEN"
+  },
+  {
+   "id": "M2-p95-report-claims-refreshed-verdict",
+   "detail": "reports/tasks/p95.md states the refreshed evidence bundle and final gate verdict are in analysis/release_gate/final_verdict.json, but that file is the stale p85 verdict (8f615b4d954b, tree df88f5dd, generated 2026-12-30T15:41:38Z)",
+   "status": "OPEN"
+  },
+  {
+   "id": "M3-stale-in-tree-movie-manifest",
+   "detail": "analysis/video/prepared_movies_manifest.json at HEAD is 1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab (165744 B) but shipped manifest is 370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+   "status": "OPEN(fix09)"
+  },
+  {
+   "id": "M4-build-info-pkg_report_sha256-mislabel",
+   "detail": "build-info.txt pkg_report_sha256=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 equals the PKG sha256, not the package-report.json sha256 acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51 (mislabeled field)",
+   "status": "OPEN"
+  },
+  {
+   "id": "M6-release-assets-extras-not-in-manifest",
+   "detail": "GitHub v2.1 release has 9 assets; release-manifest.json lists package + 3 metadata files; release assets not listed in manifest: ['SHA256SUMS.txt', 'final_delivery.json', 'live_release_verification_v21.json', 'release-manifest.json', 'verify_p30_release_v21_artifact.json']. verify_p30_release artifact mode on the as-downloaded release dir fails release.dir.contents extras (159/160) while curated 5-metadata+PKG passes 160/160",
+   "status": "OPEN"
+  },
+  {
+   "id": "M7-tag-provenance",
+   "detail": "release tag ps4-fake-pkg-v2.1=35e15deebadc136b9ad76ed51be3d407c6d2afa2 does not contain declared build source commit 5ad3c14a (and p93 final head d8d0a25f is a descendant of tag, source_in_p93_head=False); packaging was run from p95 candidate worktree with external inputs - recorded by fix11",
+   "status": "OPEN(fix11)"
+  }
+ ],
+ "head": "a520f1f10b4615923f5560f90e2937974afea171",
+ "head_commit": "2027-01-01 02:09:36 +0000 p95 owner: reconcile release_signoff prerequisites/status to p93 final v2.1 delivery and clear p29 stale doc anchors (verify_p29 PASS_WITH_PENDING)",
+ "committed_gate_evidence": {
+  "final_verdict.json": {
+   "present": true,
+   "bytes": 25856,
+   "sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304",
+   "generated_utc": "2026-12-30T15:41:38Z",
+   "tree_head": "df88f5dd0d5d06f03e421d0278679261cf76d727",
+   "schema": "dgps4.p85.release-gate-verdict.v1",
+   "verdict": "BLOCKED",
+   "blockers": 15,
+   "components": 14
+  },
+  "components.json": {
+   "present": true,
+   "bytes": 50792,
+   "sha256": "4fda8ec01d2bcc67fb05ee389cc424e3697c50c413671c05198f917caacef120",
+   "generated_utc": "2027-01-01T01:17:33Z",
+   "tree_head": null,
+   "schema": "dgps4.p85.release-gate-components.v1",
+   "components": 13,
+   "blockers": 0
+  },
+  "refresh_run_agent4.json": {
+   "present": true,
+   "bytes": 21836,
+   "sha256": "42ac4b9c6c9de5f76dda5b6e8ba1a7426c0590aba513a3d26251abaa2f6201b1",
+   "generated_utc": "2027-01-01T01:17:33Z",
+   "tree_head": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+   "schema": "dgps4.p95.evidence-refresh-run.v1"
+  },
+  "p29_verify.json": {
+   "present": true,
+   "bytes": 105160,
+   "sha256": "8268b06281dc427e706e12a9291dfdc248db041689b935e5c5c86a75637e41b6",
+   "generated_utc": "2027-01-01T01:42:59Z",
+   "tree_head": null,
+   "schema": "dgps4.p29_verify/1",
+   "overall": "FAIL",
+   "exit_code": 1,
+   "summary": {
+    "PASS": 5,
+    "FAIL": 1,
+    "PENDING": 0,
+    "SKIP": 0,
+    "BLOCKED": 0
+   }
+  },
+  "evidence_manifest.json": {
+   "present": true,
+   "bytes": 7214,
+   "sha256": "f18c29ee6f20232d337a1b569083397ff724c4d43a20aa51c677a36d47a03758",
+   "generated_utc": null,
+   "tree_head": null,
+   "schema": "dgps4.p85.evidence-manifest.v1"
+  },
+  "truth_gate.json": {
+   "present": true,
+   "bytes": 12121,
+   "sha256": "91a4c1e9d40f11fedbae082f53ca840468834c549f868a800f6686abe613ad82",
+   "generated_utc": "2027-01-01T01:40:52Z",
+   "tree_head": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+   "schema": "dg.release_truth_gate/1"
+  },
+  "wave5_no_placeholders.json": {
+   "present": true,
+   "bytes": 3497,
+   "sha256": "a0d6cbb85f6409db9b3d408eb8ffcb41b2fc9f5385331f1ebc86d7914dcbbf52",
+   "generated_utc": null,
+   "tree_head": null,
+   "schema": "dgps4.no-placeholder-audit/1"
+  },
+  "host_build_ctest.json": {
+   "present": true,
+   "bytes": 6178,
+   "sha256": "8ed6a874dd54d79dcb66ad21c66e08658ad841e57d9426a201df9727919447af",
+   "generated_utc": "2027-01-01T01:17:34Z",
+   "tree_head": null,
+   "schema": "dgps4.p95.host-build-ctest-refresh.v1"
+  }
+ },
+ "claims": {
+  "p95_claims_refreshed_final_gate_verdict": true,
+  "p95_claims_final_verdict_refreshed_from_exact_release_gate_run": true,
+  "p95_mentions_interim_elf_be81fbd2": true,
+  "p95_mentions_interim_eboot_7922a2a2": false,
+  "p95_fresh_download_63_63": true,
+  "p95_mentions_76_76": false,
+  "p95_mentions_stale_repo_manifest_1df0c144": true,
+  "p93_mentions_elf_a1b86d9f": true,
+  "p93_mentions_elf_be81fbd2": true
+ },
+ "in_tree_prepared_movies_manifest": {
+  "present": true,
+  "bytes": 165744,
+  "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+ },
+ "declared_prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+ "release_assets": {
+  "build-info.txt": {
+   "bytes": 2776,
+   "sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc"
+  },
+  "final_delivery.json": {
+   "bytes": 2383,
+   "sha256": "c0cc0e1b055ecdb4847fee4ce379b8417e9f89cf97dc56d49c955b2d1e8cc43b"
+  },
+  "live_release_verification_v21.json": {
+   "bytes": 14826,
+   "sha256": "d3caf85c06a8aaa51a9cd10a3f1406101ec1dfe735ccebfa565c7e53d6fec3d1"
+  },
+  "package-report.json": {
+   "bytes": 272190,
+   "sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51"
+  },
+  "release-manifest.json": {
+   "bytes": 789,
+   "sha256": "732400311ee014b32faa07e1c0f5b8e9f8665f1b0a27bd663e92b7624fd87cdf"
+  },
+  "reproduce.sh": {
+   "bytes": 96268,
+   "sha256": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c"
+  },
+  "SHA256SUMS.txt": {
+   "bytes": 646,
+   "sha256": "ff70bcb4a9e05008a731c495dda0beeb688d80c46061f2c70627a821096d96b3"
+  },
+  "verify_p30_release_v21_artifact.json": {
+   "bytes": 38239,
+   "sha256": "18245bd2ab5e898c37550461df99c12366eceea06aee5d8465f1062925724127"
+  },
+  "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg": {
+   "bytes": 2784952320,
+   "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+   "external_pkg": true
+  }
+ },
+ "p93_committed_vs_release_asset": {
+  "final_delivery.json": {
+   "committed_present": true,
+   "asset_present": true,
+   "committed_bytes": 2331,
+   "committed_sha256": "4bdaa760aa33062f362061b4599c3cce8b50b00b70cb47b1ff0be5024092620a",
+   "asset_bytes": 2383,
+   "asset_sha256": "c0cc0e1b055ecdb4847fee4ce379b8417e9f89cf97dc56d49c955b2d1e8cc43b",
+   "identical_raw": false,
+   "identical_crlf_normalized": true
+  },
+  "live_release_verification_v21.json": {
+   "committed_present": true,
+   "asset_present": true,
+   "committed_bytes": 14358,
+   "committed_sha256": "aa60cfe684a5641ae753a4416bd04710c7b9d939dbfc6657b052ab834a44251c",
+   "asset_bytes": 14826,
+   "asset_sha256": "d3caf85c06a8aaa51a9cd10a3f1406101ec1dfe735ccebfa565c7e53d6fec3d1",
+   "identical_raw": false,
+   "identical_crlf_normalized": true
+  },
+  "verify_p30_release_v21_artifact.json": {
+   "committed_present": true,
+   "asset_present": true,
+   "committed_bytes": 37201,
+   "committed_sha256": "624cb67f8d2cc18f709be38f7043052cff53f7e5a6d89d4c8426c00b20f28605",
+   "asset_bytes": 38239,
+   "asset_sha256": "18245bd2ab5e898c37550461df99c12366eceea06aee5d8465f1062925724127",
+   "identical_raw": false,
+   "identical_crlf_normalized": true
+  }
+ },
+ "build_info": {
+  "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+  "elf_bytes": "8561560",
+  "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+  "eboot_bytes": "6904240",
+  "oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+  "oelf_bytes": "8797320",
+  "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "pkg_bytes": "2784952320",
+  "pkg_report_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+  "extra_file_count": "321",
+  "extra_file_list_count": "313",
+  "app_fself": "created-from-elf",
+  "render_ps4_gnm": "ON",
+  "pkg_extract_checked_files": "421",
+  "pkg_extract_matched_files": "421"
+ },
+ "build_info_checks": {
+  "pkg_report_sha256_field": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "actual_package_report_sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+  "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "pkg_report_field_equals_package_sha": true,
+  "pkg_report_field_equals_package_report_sha": false
+ },
+ "sha256sums_check": {
+  "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg": {
+   "listed": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+   "actual": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+   "ok": true
+  },
+  "package-report.json": {
+   "listed": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+   "actual": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+   "ok": true
+  },
+  "build-info.txt": {
+   "listed": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+   "actual": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+   "ok": true
+  },
+  "reproduce.sh": {
+   "listed": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c",
+   "actual": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c",
+   "ok": true
+  },
+  "release-manifest.json": {
+   "listed": "732400311ee014b32faa07e1c0f5b8e9f8665f1b0a27bd663e92b7624fd87cdf",
+   "actual": "732400311ee014b32faa07e1c0f5b8e9f8665f1b0a27bd663e92b7624fd87cdf",
+   "ok": true
+  }
+ },
+ "release_manifest_check": {
+  "listed_files": {
+   "package-report.json": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+   "build-info.txt": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+   "reproduce.sh": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c"
+  },
+  "listed_package": {
+   "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+   "bytes": 2784952320,
+   "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+  },
+  "schema": "dg.ps4-release-single/1",
+  "extra_assets_not_in_manifest": [
+   "SHA256SUMS.txt",
+   "final_delivery.json",
+   "live_release_verification_v21.json",
+   "release-manifest.json",
+   "verify_p30_release_v21_artifact.json"
+  ],
+  "missing_from_release": []
+ },
+ "package_report": {
+  "package_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "package_bytes": 2784952320,
+  "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+  "elf_bytes": 8561560,
+  "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+  "eboot_bytes": 6904240,
+  "fself": "created-from-elf",
+  "oelf": null,
+  "sfo_sha256": "f8b6ad254decbdbdddb9cf96baa23f2a96b72efa62ca31181c2f80a991a5925a",
+  "staging_file_count": 423,
+  "staging_total_bytes": 2762861862,
+  "asset_file_count": 96,
+  "extra_asset_file_count": 321,
+  "generated_utc": "2027-01-01T00:26:57Z"
+ },
+ "reproduce_sh": {
+  "bytes": 96268,
+  "sha256": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c",
+  "dpgs4_a30_mentions": 636,
+  "repo_commit_at_build": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+  "declared_source_commit_5ad3c14a_mentions": 1
+ },
+ "provenance": {
+  "tag_ps4_fake_pkg_v2_1": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+  "declared_source_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+  "heads": {
+   "agent-2/p95": "a520f1f10b4615923f5560f90e2937974afea171",
+   "agent-51/p93": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+   "main": "b2ebf335ecd81101451d895c05157fc30f6a312b"
+  },
+  "src_in_tag": false,
+  "tag_in_p93_head": true,
+  "src_in_p93_head": false,
+  "src_in_p95_head": true,
+  "tag_equals_p93_artifact_commit": true,
+  "p93_head_is_d8d0a25f": true,
+  "p95_head_is_a520f1f1": true
+ },
+ "verdict": "MISMATCH"
+}

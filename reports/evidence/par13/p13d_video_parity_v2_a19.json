@@ -1,0 +1,44 @@
+{
+ "schema": "dgps4.par13.video-parity/1",
+ "generated_utc": "2027-01-01T03:15:30Z",
+ "extract_root": "C:\\dgps4-a19\\work\\par13\\final_dl_c\\extract\\uroot",
+ "manifest_policy": "uniform720",
+ "manifest_summary": {
+  "inputs": 85,
+  "outputs": 85,
+  "passed": 85,
+  "failed": 0,
+  "input_bytes": 484012981,
+  "output_bytes": 118386369,
+  "pack_digest_declared": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+  "pack_digest_recomputed": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+  "pack_digest_match": true
+ },
+ "inventory_summary": {
+  "movie_count": 85,
+  "total_bytes": 484012981,
+  "source_pak_sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+  "source_pak_size": null
+ },
+ "inputs_vs_original_inventory": {
+  "matched": 85,
+  "mismatched": 0,
+  "details": []
+ },
+ "outputs_vs_shipped_files": {
+  "matched": 85,
+  "mismatched": 0,
+  "details": []
+ },
+ "shipped_layouts": {
+  "movies": {
+   "mp4_count": 85,
+   "mp4_bytes": 118386369
+  },
+  "assets/video": {
+   "mp4_count": 85,
+   "mp4_bytes": 118386369
+  }
+ },
+ "verdict": "PASS"
+}

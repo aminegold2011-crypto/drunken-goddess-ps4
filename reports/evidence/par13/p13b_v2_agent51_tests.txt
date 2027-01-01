@@ -1,0 +1,22 @@
+test_checks_counter (test_live_release_verifier_agent51.JoinAndManifestTests.test_checks_counter) ... ok
+test_join_and_tamper (test_live_release_verifier_agent51.JoinAndManifestTests.test_join_and_tamper) ... ok
+test_manifest_detects_pinned_pack_mismatch (test_live_release_verifier_agent51.JoinAndManifestTests.test_manifest_detects_pinned_pack_mismatch) ... ok
+test_manifest_rejects_bogus (test_live_release_verifier_agent51.JoinAndManifestTests.test_manifest_rejects_bogus) ... ok
+test_sha256_file (test_live_release_verifier_agent51.JoinAndManifestTests.test_sha256_file) ... ok
+test_listentries (test_live_release_verifier_agent51.PkgToolParserTests.test_listentries) ... ok
+test_validate_counts (test_live_release_verifier_agent51.PkgToolParserTests.test_validate_counts) ... ok
+test_validate_detects_fail (test_live_release_verifier_agent51.PkgToolParserTests.test_validate_detects_fail) ... ok
+test_psf_bad_magic (test_live_release_verifier_agent51.PsfAndReleaseApiTests.test_psf_bad_magic) ... ok
+test_psf_roundtrip (test_live_release_verifier_agent51.PsfAndReleaseApiTests.test_psf_roundtrip) ... ok
+test_release_api_rejects_draft_and_bad_digest (test_live_release_verifier_agent51.PsfAndReleaseApiTests.test_release_api_rejects_draft_and_bad_digest) ... ok
+test_release_api_valid (test_live_release_verifier_agent51.PsfAndReleaseApiTests.test_release_api_valid) ... ok
+test_build_info (test_live_release_verifier_agent51.SumsAndBuildInfoTests.test_build_info) ... ok
+test_sums_duplicate (test_live_release_verifier_agent51.SumsAndBuildInfoTests.test_sums_duplicate) ... ok
+test_sums_malformed (test_live_release_verifier_agent51.SumsAndBuildInfoTests.test_sums_malformed) ... ok
+test_sums_traversal_rejected (test_live_release_verifier_agent51.SumsAndBuildInfoTests.test_sums_traversal_rejected) ... ok
+test_sums_valid (test_live_release_verifier_agent51.SumsAndBuildInfoTests.test_sums_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.032s
+
+OK

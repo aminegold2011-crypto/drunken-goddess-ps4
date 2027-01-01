@@ -1,0 +1,8 @@
+par13 P13-B v2 build/ctest summary (candidate a520f1f10b4615923f5560f90e2937974afea171, worktree C:\dgps4-a19\work\wt-par13-v2)
+command (pwsh): pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/build_host.ps1 -Clean -Config Release -CxxStandard 20 -Generator Ninja -BuildDir C:\dgps4-a19\work\par13\build-v2
+BUILD_RC=0
+command (ctest): ctest --test-dir C:\dgps4-a19\work\par13\build-v2 -C Release --output-on-failure
+CTEST_RC=0
+100% tests passed, 0 tests failed out of 198
+Total Test time (real) =  65.05 sec
+(full ctest log: reports/evidence/par13/p13b_v2_ctest.txt; full build log retained at work\par13\evidence\p13b_v2_host_build.txt, 127,976 B)

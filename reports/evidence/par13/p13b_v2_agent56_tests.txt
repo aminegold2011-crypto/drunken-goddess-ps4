@@ -1,0 +1,19 @@
+test_cli_rejects_missing_inputs (test_verify_bundle_release_agent56.VerifyBundleReleaseTests.test_cli_rejects_missing_inputs) ... error: --flat-dir not found: C:\Users\RDP\AppData\Local\Temp\agent56_vbr_xmwon65o\nope
+error: --release-json not found: C:\Users\RDP\AppData\Local\Temp\agent56_vbr_xmwon65o\nope.json
+error: --reference-tree lacks analysis/bundle_v2: C:\Users\RDP\AppData\Local\Temp\agent56_vbr_xmwon65o
+ok
+test_happy_path_and_determinism (test_verify_bundle_release_agent56.VerifyBundleReleaseTests.test_happy_path_and_determinism) ... ok
+test_missing_asset_detected (test_verify_bundle_release_agent56.VerifyBundleReleaseTests.test_missing_asset_detected) ... ok
+test_no_bundle_dir_fails_payload_validation (test_verify_bundle_release_agent56.VerifyBundleReleaseTests.test_no_bundle_dir_fails_payload_validation) ... ok
+test_stale_metadata_pin_detected_even_if_release_json_updated (test_verify_bundle_release_agent56.VerifyBundleReleaseTests.test_stale_metadata_pin_detected_even_if_release_json_updated) ... ok
+test_tampered_flat_asset_detected (test_verify_bundle_release_agent56.VerifyBundleReleaseTests.test_tampered_flat_asset_detected) ... ok
+test_tampered_manifest_detected (test_verify_bundle_release_agent56.VerifyBundleReleaseTests.test_tampered_manifest_detected) ... ok
+test_tampered_reference_sums_detected (test_verify_bundle_release_agent56.VerifyBundleReleaseTests.test_tampered_reference_sums_detected) ... ok
+test_tampered_release_digest_detected (test_verify_bundle_release_agent56.VerifyBundleReleaseTests.test_tampered_release_digest_detected) ... ok
+test_unmapped_release_asset_detected (test_verify_bundle_release_agent56.VerifyBundleReleaseTests.test_unmapped_release_asset_detected) ... ok
+test_validator_failure_detected (test_verify_bundle_release_agent56.VerifyBundleReleaseTests.test_validator_failure_detected) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 6.940s
+
+OK

@@ -1,0 +1,318 @@
+{
+ "schema": "dgps4.par13.pkg-extract-audit/1",
+ "generated_utc": "2027-01-01T03:23:39Z",
+ "extract_root": "C:\\dgps4-a19\\work\\par13\\interim_dl_c\\extract\\uroot",
+ "checks": [
+  {
+   "name": "pkg_report.extras==computed",
+   "ok": false,
+   "detail": "report=321 computed=318"
+  },
+  {
+   "name": "pkg_report.asset_files==computed",
+   "ok": true,
+   "detail": "report=96 computed=96"
+  },
+  {
+   "name": "eboot.bytes",
+   "ok": false,
+   "detail": "6372928 vs 6904240 (final)"
+  },
+  {
+   "name": "eboot.sha256",
+   "ok": false,
+   "detail": "7922a2a2d695c710905ce5bf7639705bba3fbe6f680b4c6b3022d599732f716f"
+  },
+  {
+   "name": "eboot.clean_app0_shader_token",
+   "ok": false,
+   "detail": "{\"app0_shaders_path\": 1, \"host_mangled_git_path\": 1, \"cdrive_dgps4_path\": 1, \"lf_only\": 7297}"
+  },
+  {
+   "name": "bootpin.analysis/gameplay/blueprint_probe.json",
+   "ok": false,
+   "detail": "ABSENT"
+  },
+  {
+   "name": "bootpin.analysis/gameplay/extracted/event_scripts/title.json",
+   "ok": false,
+   "detail": "ABSENT"
+  },
+  {
+   "name": "bootpin.analysis/video/video_inventory.json",
+   "ok": false,
+   "detail": "ABSENT"
+  },
+  {
+   "name": "shader.clear.frag.sb",
+   "ok": true,
+   "detail": "240 be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630"
+  },
+  {
+   "name": "shader.dg_2d.frag.sb",
+   "ok": true,
+   "detail": "340 411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192"
+  },
+  {
+   "name": "shader.dg_2d.vert.sb",
+   "ok": true,
+   "detail": "228 7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d"
+  },
+  {
+   "name": "shader.dg_scene3d.frag.sb",
+   "ok": true,
+   "detail": "384 3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb"
+  },
+  {
+   "name": "shader.dg_scene3d.vert.sb",
+   "ok": true,
+   "detail": "308 7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3"
+  },
+  {
+   "name": "shader.tri_static.frag.sb",
+   "ok": true,
+   "detail": "248 a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f"
+  },
+  {
+   "name": "shader.tri_static.vert.sb",
+   "ok": true,
+   "detail": "304 dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c"
+  },
+  {
+   "name": "manifest.movies/prepared_movies_manifest.json",
+   "ok": false,
+   "detail": "165744 1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+  },
+  {
+   "name": "manifest.assets/prepared_movies_manifest.json",
+   "ok": false,
+   "detail": "165744 1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+  },
+  {
+   "name": "manifest.analysis/video/prepared_movies_manifest.json",
+   "ok": false,
+   "detail": "165744 1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+  },
+  {
+   "name": "sfo.fields",
+   "ok": true,
+   "detail": "{\"APP_TYPE\": \"01000000\", \"APP_VER\": \"1.00\", \"ATTRIBUTE\": \"00000000\", \"CATEGORY\": \"gd\", \"CONTENT_ID\": \"IV0000-DGOD00001_00-DRUNKENGODDESS00\", \"DOWNLOAD_DATA_SIZE\": \"00000000\", \"PUBTOOLINFO\": \"c_date=20261230,img0_l0_size=2655,img0_l1_size=0,img0_sc_ksize=512,img0_pc_ksize=832\", \"PUBTOOLVER\": \"00008902\", \"SYSTEM_VER\": \"00000000\", \"TITLE\": \"Drunken Goddess Reflux\", \"TITLE_ID\": \"DGOD00001\", \"VERSION\": \"1.00\"}"
+  }
+ ],
+ "mismatches": [
+  {
+   "name": "pkg_report.extras==computed",
+   "detail": "report=321 computed=318"
+  },
+  {
+   "name": "eboot.bytes",
+   "detail": "6372928 vs 6904240 (final)"
+  },
+  {
+   "name": "eboot.sha256",
+   "detail": "7922a2a2d695c710905ce5bf7639705bba3fbe6f680b4c6b3022d599732f716f"
+  },
+  {
+   "name": "eboot.clean_app0_shader_token",
+   "detail": "{\"app0_shaders_path\": 1, \"host_mangled_git_path\": 1, \"cdrive_dgps4_path\": 1, \"lf_only\": 7297}"
+  },
+  {
+   "name": "bootpin.analysis/gameplay/blueprint_probe.json",
+   "detail": "ABSENT"
+  },
+  {
+   "name": "bootpin.analysis/gameplay/extracted/event_scripts/title.json",
+   "detail": "ABSENT"
+  },
+  {
+   "name": "bootpin.analysis/video/video_inventory.json",
+   "detail": "ABSENT"
+  },
+  {
+   "name": "manifest.movies/prepared_movies_manifest.json",
+   "detail": "165744 1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+  },
+  {
+   "name": "manifest.assets/prepared_movies_manifest.json",
+   "detail": "165744 1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+  },
+  {
+   "name": "manifest.analysis/video/prepared_movies_manifest.json",
+   "detail": "165744 1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+  }
+ ],
+ "file_count": 419,
+ "total_bytes": 2761293162,
+ "counts_by_top": {
+  ".": 1,
+  "analysis": 181,
+  "assets": 104,
+  "data": 43,
+  "movies": 86,
+  "sce_module": 2,
+  "sce_sys": 2
+ },
+ "bytes_by_top": {
+  ".": 6372928,
+  "analysis": 64304182,
+  "assets": 2564489267,
+  "data": 7366096,
+  "movies": 118552113,
+  "sce_module": 105616,
+  "sce_sys": 102960
+ },
+ "assets_subcounts": {
+  ".": 2,
+  "packs": 10,
+  "shaders": 7,
+  "video": 85
+ },
+ "computed_packaging": {
+  "extras": 318,
+  "asset_files": 96
+ },
+ "pkg_report": {
+  "staging_file_count": 423,
+  "staging_total_bytes": 2762861862,
+  "asset_file_count": 96,
+  "asset_total_bytes": 2564321471,
+  "extra_asset_file_count": 321,
+  "extra_asset_total_bytes": 191388946,
+  "package_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "package_bytes": 2784952320,
+  "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+  "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+  "sfo_sha256": "f8b6ad254decbdbdddb9cf96baa23f2a96b72efa62ca31181c2f80a991a5925a"
+ },
+ "eboot": {
+  "sha256": "7922a2a2d695c710905ce5bf7639705bba3fbe6f680b4c6b3022d599732f716f",
+  "bytes": 6372928,
+  "tokens": {
+   "app0_shaders_path": 1,
+   "host_mangled_git_path": 1,
+   "cdrive_dgps4_path": 1,
+   "lf_only": 7297
+  }
+ },
+ "boot_pins": {
+  "analysis/gameplay/blueprint_probe.json": {
+   "present": false
+  },
+  "analysis/gameplay/extracted/event_scripts/title.json": {
+   "present": false
+  },
+  "analysis/video/video_inventory.json": {
+   "present": false
+  }
+ },
+ "shaders": {
+  "clear.frag.sb": {
+   "present": true,
+   "bytes": 240,
+   "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+   "ok": true
+  },
+  "dg_2d.frag.sb": {
+   "present": true,
+   "bytes": 340,
+   "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+   "ok": true
+  },
+  "dg_2d.vert.sb": {
+   "present": true,
+   "bytes": 228,
+   "sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+   "ok": true
+  },
+  "dg_scene3d.frag.sb": {
+   "present": true,
+   "bytes": 384,
+   "sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+   "ok": true
+  },
+  "dg_scene3d.vert.sb": {
+   "present": true,
+   "bytes": 308,
+   "sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+   "ok": true
+  },
+  "tri_static.frag.sb": {
+   "present": true,
+   "bytes": 248,
+   "sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+   "ok": true
+  },
+  "tri_static.vert.sb": {
+   "present": true,
+   "bytes": 304,
+   "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c",
+   "ok": true
+  }
+ },
+ "manifests": {
+  "movies/prepared_movies_manifest.json": {
+   "present": true,
+   "bytes": 165744,
+   "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+   "policy": "action",
+   "inputs": 85,
+   "outputs": 85,
+   "passed": 85,
+   "failed": 0,
+   "pack_digest_sha256": "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d",
+   "input_bytes": 484012981,
+   "output_bytes": 376766973
+  },
+  "assets/prepared_movies_manifest.json": {
+   "present": true,
+   "bytes": 165744,
+   "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+   "policy": "action",
+   "inputs": 85,
+   "outputs": 85,
+   "passed": 85,
+   "failed": 0,
+   "pack_digest_sha256": "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d",
+   "input_bytes": 484012981,
+   "output_bytes": 376766973
+  },
+  "analysis/video/prepared_movies_manifest.json": {
+   "present": true,
+   "bytes": 165744,
+   "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+   "policy": "action",
+   "inputs": 85,
+   "outputs": 85,
+   "passed": 85,
+   "failed": 0,
+   "pack_digest_sha256": "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d",
+   "input_bytes": 484012981,
+   "output_bytes": 376766973
+  }
+ },
+ "param_sfo_entry": {
+  "bytes": 1076,
+  "sha256": "5d2ecec769c7686cfacc651d16756afe59d177d08567b5c8eb04778864fa84c6",
+  "parse": {
+   "magic": "\u0000PSF",
+   "version": "0x101",
+   "count": 12,
+   "fields": {
+    "APP_TYPE": "01000000",
+    "APP_VER": "1.00",
+    "ATTRIBUTE": "00000000",
+    "CATEGORY": "gd",
+    "CONTENT_ID": "IV0000-DGOD00001_00-DRUNKENGODDESS00",
+    "DOWNLOAD_DATA_SIZE": "00000000",
+    "PUBTOOLINFO": "c_date=20261230,img0_l0_size=2655,img0_l1_size=0,img0_sc_ksize=512,img0_pc_ksize=832",
+    "PUBTOOLVER": "00008902",
+    "SYSTEM_VER": "00000000",
+    "TITLE": "Drunken Goddess Reflux",
+    "TITLE_ID": "DGOD00001",
+    "VERSION": "1.00"
+   }
+  },
+  "matches_package_report_sfo_sha256": false
+ },
+ "verdict": "MISMATCH"
+}

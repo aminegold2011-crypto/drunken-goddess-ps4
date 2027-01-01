@@ -1,0 +1,108 @@
+==================== 2c594d42
+bundle file count 46
+  branch_heads.json                                  477522 7ed142b26973 2027-01-01T01:17:33Z
+  bundle_reference_verify.txt                          1167 e3a939f76252 
+  components.json                                     50792 4fda8ec01d2b 2027-01-01T01:17:33Z
+  device_evaluator_evidence_agent58.json              38191 e14ece96f0c0 2027-01-01T01:41:25Z
+  device_evaluator_gate_agent26.txt                    1951 c4cb4806a81c 
+  device_evaluator_gate_final.json                    53325 97a626315153 
+  device_evaluator_negatives_agent16.json             16708 e33e5a82003f 
+  device_evaluator_negatives_agent16.txt               6177 aa4f133e49c0 
+  device_selftest.txt                                  3925 c31ba2e07ac7 
+  device_signoff_agent58.txt                            803 c9d3b6e679bb 
+  doc_audit_agent8.json                               44715 657a50813bd8 
+  doc_audit_agent8.txt                                  150 74f91ef0aab6 
+  docs_claims_audit_agent4.json                       14082 ff4db9db062d 2027-01-01T01:48:27Z
+  evidence_manifest.json                               7214 f18c29ee6f20 
+  host_build_ctest.json                                6178 8ed6a874dd54 2027-01-01T01:17:34Z
+  host_build_p95.txt                                 126216 dfa701c5c14c 
+  host_ctest_final.txt                                30858 696e45d9387c 
+  p28_runtime_audit.json                               1165 02e04c2212fc 2027-01-01T01:48:26Z
+  p29_verify.json                                    105160 8268b06281dc 2027-01-01T01:42:59Z
+  p29_verify.txt                                     105297 ea2b7226e807 
+  p30_reference_verify.json                            7887 a5888e4229b5 2027-01-01T01:41:26Z
+  p30_reference_verify.txt                              234 9a0f0bf4fe3e 
+  p31_verify.json                                    114259 11a054883283 2027-01-01T01:42:59Z
+  p31_verify.txt                                        346 1d169367a708 
+  p34_compare_recheck_agent4.json                       302 e70961608927 
+  p34_opt_recheck.json                                53635 c36220d8b9ad 
+  parity_audit_agent4.json                             1740 0100c261a4b9 2027-01-01T01:48:18Z
+  parity_gate_agent4.json                             11096 4df624e2fa46 
+  parity_gate_agent4.txt                               1391 5d7f95224aea 
+  reconcile_release_gaps_agent11.json                 11239 e1c7aeffe83c 
+  reconcile_release_gaps_agent11.txt                  11371 392b3878e2e5 
+  refresh_run_agent4.json                             21836 42ac4b9c6c9d 2027-01-01T01:17:33Z
+  release_artifacts_status_agent4.json                  911 d5c0c397af58 2027-01-01T01:48:34Z
+  release_gate_audit_agent41.json                     14575 8e9ee6c53e05 2027-01-01T01:42:34Z
+  release_gate_audit_agent41.txt                       7283 0eec7497b4eb 
+  release_gate_selftest.txt                            1795 e827cae6ea69 
+  release_gate_selftest_agent35.json                 131772 56f7cf7f0995 2027-01-01T01:42:34Z
+  release_gate_selftest_agent35.txt                     168 179eb8fb3839 
+  release_pipeline_preflight_agent4.json               3074 0d6bf15649e1 2027-01-01T01:48:34Z
+  signoff_12gate_truth_agent58.json                   20145 e1a40cd515af 2027-01-01T01:41:25Z
+  truth_gate.json                                     12121 91a4c1e9d40f 2027-01-01T01:40:52Z
+  truth_gate.txt                                       4468 90e287b8a789 
+  validate_repo_quick.json                            12272 2eafcd6291c8 
+  validate_repo_quick.txt                             20749 d4bcbe298058 
+  wave5_no_placeholders.json                           3497 a0d6cbb85f64 
+  wave5_no_placeholders.txt                             909 60d4b1a8f2af 
+evidence_manifest keys ['schema', 'generated_at', 'file_count', 'files'] gen None
+files type list 44
+evidence_manifest checked=44 mismatches=0
+==================== e6379d3f
+bundle file count 46
+  branch_heads.json                                  477522 7ed142b26973 2027-01-01T01:17:33Z
+  bundle_reference_verify.txt                          1167 e3a939f76252 
+  components.json                                     50792 4fda8ec01d2b 2027-01-01T01:17:33Z
+  device_evaluator_evidence_agent58.json              38191 e14ece96f0c0 2027-01-01T01:41:25Z
+  device_evaluator_gate_agent26.txt                    1951 c4cb4806a81c 
+  device_evaluator_gate_final.json                    53325 97a626315153 
+  device_evaluator_negatives_agent16.json             16708 e33e5a82003f 
+  device_evaluator_negatives_agent16.txt               6177 aa4f133e49c0 
+  device_selftest.txt                                  3925 c31ba2e07ac7 
+  device_signoff_agent58.txt                            803 c9d3b6e679bb 
+  doc_audit_agent8.json                               44715 657a50813bd8 
+  doc_audit_agent8.txt                                  150 74f91ef0aab6 
+  docs_claims_audit_agent4.json                       14082 ff4db9db062d 2027-01-01T01:48:27Z
+  evidence_manifest.json                               7214 f18c29ee6f20 
+  host_build_ctest.json                                6178 8ed6a874dd54 2027-01-01T01:17:34Z
+  host_build_p95.txt                                 126216 dfa701c5c14c 
+  host_ctest_final.txt                                30858 696e45d9387c 
+  p28_runtime_audit.json                               1165 02e04c2212fc 2027-01-01T01:48:26Z
+  p29_verify.json                                    105160 8268b06281dc 2027-01-01T01:42:59Z
+  p29_verify.txt                                     105297 ea2b7226e807 
+  p30_reference_verify.json                            7887 a5888e4229b5 2027-01-01T01:41:26Z
+  p30_reference_verify.txt                              234 9a0f0bf4fe3e 
+  p31_verify.json                                    114259 11a054883283 2027-01-01T01:42:59Z
+  p31_verify.txt                                        346 1d169367a708 
+  p34_compare_recheck_agent4.json                       302 e70961608927 
+  p34_opt_recheck.json                                53635 c36220d8b9ad 
+  parity_audit_agent4.json                             1740 0100c261a4b9 2027-01-01T01:48:18Z
+  parity_gate_agent4.json                             11096 4df624e2fa46 
+  parity_gate_agent4.txt                               1391 5d7f95224aea 
+  reconcile_release_gaps_agent11.json                 11239 e1c7aeffe83c 
+  reconcile_release_gaps_agent11.txt                  11371 392b3878e2e5 
+  refresh_run_agent4.json                             21836 42ac4b9c6c9d 2027-01-01T01:17:33Z
+  release_artifacts_status_agent4.json                  911 d5c0c397af58 2027-01-01T01:48:34Z
+  release_gate_audit_agent41.json                     14575 8e9ee6c53e05 2027-01-01T01:42:34Z
+  release_gate_audit_agent41.txt                       7283 0eec7497b4eb 
+  release_gate_selftest.txt                            1795 e827cae6ea69 
+  release_gate_selftest_agent35.json                 131772 56f7cf7f0995 2027-01-01T01:42:34Z
+  release_gate_selftest_agent35.txt                     168 179eb8fb3839 
+  release_pipeline_preflight_agent4.json               3074 0d6bf15649e1 2027-01-01T01:48:34Z
+  signoff_12gate_truth_agent58.json                   20145 e1a40cd515af 2027-01-01T01:41:25Z
+  truth_gate.json                                     12121 91a4c1e9d40f 2027-01-01T01:40:52Z
+  truth_gate.txt                                       4468 90e287b8a789 
+  validate_repo_quick.json                            12272 2eafcd6291c8 
+  validate_repo_quick.txt                             20749 d4bcbe298058 
+  wave5_no_placeholders.json                           3497 a0d6cbb85f64 
+  wave5_no_placeholders.txt                             909 60d4b1a8f2af 
+evidence_manifest keys ['schema', 'generated_at', 'file_count', 'files'] gen None
+files type list 44
+evidence_manifest checked=44 mismatches=0
+=== committed final_verdict.json at 2c594d42 ===
+tree {'head': 'df88f5dd0d5d06f03e421d0278679261cf76d727', 'branch': 'agent-2/p85', 'dirty': False, 'error': '', 'label': 'agent-2/p85 final candidate'}
+verdict {'status': 'BLOCKED', 'exit_code': 2, 'blocker_count': None, 'release_ready': False}
+blockers ['[release_artifacts] published PKG v2 embeds p21 GNM-ON ELF 796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c (4,212,768 B) with zero p29 device-marker emitters and no p28 runtime: v2.1 repack required', '[release_artifacts] 0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)', '[parity_original] 0 original golden traces / 0 real original-vs-port screenshot pairs; only synthetic fixtures pass', '[parity_original] p14 parity tool not merged into candidate tree; original game cache not present on this host', '[no_placeholder] 44 blocker + 41 warning wave-5 placeholder/stub findings remain (85 total, 10/10 rules triggered)', '[p28_runtime] origin/agent-13/p28 @ 20ad5406c6 is WIP with no reports/tasks/p28.md', '[p28_runtime] ps4_entry.cpp on owner branch does not wire RuntimeEngine / real-flow host driver; entry audit remains 2/10 source (boot/gameplay/ui/story_event real-flow symbols missing)', '[p28_runtime] p28 recovered runtime modules (RuntimeStateTelemetry, bcs_runtime, scene3d, bcs_save) are on owner branch only and absent from the p85 candidate tree', '[p28_runtime] no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test exists only on agent-9/help-p28 and is not integrated', '[p30_release] v2.1 repack with final p29+p28 runtime required (published PKG embeds p21 ELF 796913c1)', '[p30_release] agent-4/p30 @75e5882 unmerged into main 4d32e97', '[docs_claims] 0/12 console gates PASS; 12 PENDING with no PS4 hardware evidence', '[docs_claims] canonical docs/register reconciliation is branch-local; origin/main 4d32e97 (b4cdd43c + 2 fleet doc commits) retains stale wave-4 claims', '[docs_claims] 66-items dispositions: 37 partially addressed, 7 still open, 9 resolved on branch only, 6 hardware pending', '[docs_claims] wave-5 parity vs original and no-placeholder criteria unmet']
+keys ['schema', 'generated_utc', 'tree', 'evidence_dir', 'inputs', 'components', 'console_gates', 'verdict']
+evidence section {}
