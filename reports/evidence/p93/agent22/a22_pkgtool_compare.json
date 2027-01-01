@@ -1,0 +1,154 @@
+{
+ "validate_r2": {
+  "pkg": "C:\\dgps4-a22\\work\\p93\\out_final\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+  "bytes": 2784952320,
+  "sha256": "a51f28fcafb4f480e3843de718a4bcbcca5514cb5c9a4c718581b64001e5c928",
+  "rc": 0,
+  "seconds": 65.5,
+  "ok": 28,
+  "fail": 0,
+  "types": {
+   "Limit": 1,
+   "Hash": 25,
+   "Signature": 2
+  },
+  "fail_lines": [],
+  "tail": [
+   "[OK]    (Hash) SC Entries Hash 2 @ 0x120",
+   "[OK]    (Hash) PKG Header Digest @ 0xFE0",
+   "[OK]    (Signature) PKG Header Signature @ 0x1000",
+   "[OK]    (Signature) Debug RIF Signature @ 0x2CC70"
+  ]
+ },
+ "validate_canon": {
+  "pkg": "C:\\dgps4-a22\\work\\p93\\canon_pkg\\c1d9a22a_IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+  "bytes": 2784952320,
+  "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "rc": 0,
+  "seconds": 166.7,
+  "ok": 28,
+  "fail": 0,
+  "types": {
+   "Limit": 1,
+   "Hash": 25,
+   "Signature": 2
+  },
+  "fail_lines": [],
+  "tail": [
+   "[OK]    (Hash) SC Entries Hash 2 @ 0x120",
+   "[OK]    (Hash) PKG Header Digest @ 0xFE0",
+   "[OK]    (Signature) PKG Header Signature @ 0x1000",
+   "[OK]    (Signature) Debug RIF Signature @ 0x2CC70"
+  ]
+ },
+ "validate_repro": {
+  "pkg": "C:\\dgps4-a22\\work\\p93\\repro_canon\\out\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+  "bytes": 2784952320,
+  "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "rc": 0,
+  "seconds": 63.87,
+  "ok": 28,
+  "fail": 0,
+  "types": {
+   "Limit": 1,
+   "Hash": 25,
+   "Signature": 2
+  },
+  "fail_lines": [],
+  "tail": [
+   "[OK]    (Hash) SC Entries Hash 2 @ 0x120",
+   "[OK]    (Hash) PKG Header Digest @ 0xFE0",
+   "[OK]    (Signature) PKG Header Signature @ 0x1000",
+   "[OK]    (Signature) Debug RIF Signature @ 0x2CC70"
+  ]
+ },
+ "listentries": {
+  "r2": {
+   "rc": 0,
+   "count": 14
+  },
+  "canon": {
+   "rc": 0,
+   "count": 14
+  },
+  "repro": {
+   "rc": 0,
+   "count": 14
+  },
+  "r2_equals_canon": true,
+  "repro_equals_canon": true,
+  "r2_vs_canon_diff": [],
+  "canon_entries": [
+   "0x2C40      0x1C0     40000000   0          DIGESTS",
+   "0x2000      0x800     60000000   1          ENTRY_KEYS",
+   "0x2800      0x100     E0000000   2     3    IMAGE_KEY",
+   "0x2900      0x180     60000000   3          GENERAL_DIGESTS",
+   "0x2A80      0x1C0     60000000   4          METAS",
+   "0x2E00      0x4B      40000000   5          ENTRY_NAMES",
+   "0x2C970     0x400     80000000   6     3    LICENSE_DAT",
+   "0x2CD70     0x200     80000000   7     2    LICENSE_INFO",
+   "0x2D3B0     0x2000    00000000   8          PSRESERVED_DAT",
+   "0x2CF70     0x434     00000000   9          PARAM_SFO",
+   "0x2E50      0x1A0     00000000   10         PLAYGO_CHUNK_DAT",
+   "0x2FF0      0x297FC   00000000   11         PLAYGO_CHUNK_SHA",
+   "0x2C800     0x170     00000000   12         PLAYGO_MANIFEST_XML",
+   "0x2F3B0     0x954D    00000000   13         ICON0_PNG"
+  ]
+ },
+ "extract_r2": {
+  "rc": 0,
+  "seconds": 65.0,
+  "files": 422,
+  "dir": "C:\\dgps4-a22\\work\\p93\\r2_pkg_extract",
+  "stdout_lines": 1,
+  "stdout_tail": [
+   "Extracting in parallel..."
+  ]
+ },
+ "extract_canon": {
+  "rc": 0,
+  "seconds": 47.08,
+  "files": 422,
+  "dir": "C:\\dgps4-a22\\work\\p93\\canon_pkg_extract",
+  "stdout_lines": 1,
+  "stdout_tail": [
+   "Extracting in parallel..."
+  ]
+ },
+ "diff_r2_vs_canon": {
+  "r2_files": 422,
+  "canon_files": 422,
+  "identical": 421,
+  "diff_count": 1,
+  "diffs": [
+   {
+    "path": "eboot.bin",
+    "r2": [
+     6904240,
+     "402d55f2fa3c7a769978af442b591e6cbf2379abf9eb00d6ad5922e9ef08d371"
+    ],
+    "canon": [
+     6904240,
+     "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+    ]
+   }
+  ]
+ },
+ "r2_extract_vs_staging": {
+  "extracted_files": 422,
+  "matched_staged": 421,
+  "mismatched": [],
+  "not_in_staging": [
+   {
+    "path": "sce_sys/keystone",
+    "bytes": 96,
+    "sha256": "d09eb8ab5f3b700164fc8ad85c54c2acbad71244e942aeedf7e3e7eb56408aac"
+   }
+  ],
+  "staged_files": 423,
+  "staged_not_extracted": [
+   "sce_sys/icon0.png",
+   "sce_sys/param.sfo"
+  ]
+ }
+}

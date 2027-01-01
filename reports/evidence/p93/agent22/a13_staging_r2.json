@@ -1,0 +1,29 @@
+{
+  "hash_checked": 227,
+  "hash_mismatches": [
+    {
+      "expected": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+      "got": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "path": "analysis/video/prepared_movies_manifest.json"
+    },
+    {
+      "expected_bytes": 165744,
+      "got_bytes": 292017,
+      "path": "analysis/video/prepared_movies_manifest.json"
+    }
+  ],
+  "input_kind": "stage-dir",
+  "input_ref": "build_final\\package-work\\stage",
+  "label": "r2",
+  "missing_derived": [],
+  "missing_required_fatal": [],
+  "missing_shaders": [],
+  "missing_total": 0,
+  "required_derived_count": 233,
+  "required_fatal_count": 15,
+  "required_shader_count": 7,
+  "required_total": 255,
+  "schema": "dgps4.p93.agent13.runtime_staging_audit/1",
+  "staged_count": 424,
+  "verdict": "INCOMPLETE"
+}

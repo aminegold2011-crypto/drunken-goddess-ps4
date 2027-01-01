@@ -1,0 +1,109 @@
+{
+ "extract_vs_staging": {
+  "extract_files": 422,
+  "extract_total_bytes": 2762823233,
+  "matched_staged": 421,
+  "mismatched": [],
+  "not_in_staging": [
+   {
+    "path": "sce_sys/keystone",
+    "sha256": "d09eb8ab5f3b700164fc8ad85c54c2acbad71244e942aeedf7e3e7eb56408aac",
+    "bytes": 96
+   }
+  ],
+  "staging_files": 423
+ },
+ "boot_pins": {
+  "analysis/gameplay/blueprint_probe.json": {
+   "exists": true,
+   "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+   "bytes": 119926,
+   "matches_pin": true
+  },
+  "analysis/gameplay/extracted/event_scripts/title.json": {
+   "exists": true,
+   "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+   "bytes": 8457,
+   "matches_pin": true
+  },
+  "analysis/video/video_inventory.json": {
+   "exists": true,
+   "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+   "bytes": 491557,
+   "matches_pin": true
+  }
+ },
+ "video_inventory_vs_original": {
+  "inventory_movies": 85,
+  "fresh_original": 85,
+  "matched": 85,
+  "mismatches": [],
+  "total_bytes": 484012981,
+  "fresh_total_bytes": 484012981
+ },
+ "movies": {
+  "prepared_videos": 85,
+  "orig_fresh_files_hashed": 85,
+  "orig_matches_manifest_input": 85,
+  "bundle_matches_manifest_output": 85,
+  "extract_assets_video_matches": 85,
+  "extract_movies_matches": 85,
+  "ffprobe_checked": 85,
+  "ffprobe_1280x720_high_l40": 85,
+  "ffprobe_fail": [],
+  "faststart_ok": 85,
+  "orig_resolution_counts": {
+   "1320x600": 1,
+   "2560x1440": 66,
+   "1920x1080": 18
+  },
+  "orig_profile_level_counts": {
+   "Main@L31": 1,
+   "Main@L50": 66,
+   "High@L42": 17,
+   "Main@L42": 1
+  },
+  "mismatches": [],
+  "input_bytes": 484012981,
+  "output_bytes": 118386369
+ },
+ "elf_scan": {
+  "name": "drunken_goddess.elf",
+  "bytes": 8561560,
+  "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+  "app0_shader_tokens": 1,
+  "app0_shader_occurrences": [
+   {
+    "offset": "0x5459b5",
+    "nul_left": true,
+    "nul_right": true
+   }
+  ],
+  "host_program_files": 0,
+  "host_c_git_program": 0,
+  "c_slash_colon_occurrences": 0,
+  "mangled_git_app0": 0
+ },
+ "eboot_scan": {
+  "name": "drunken_goddess.eboot.bin",
+  "bytes": 6904240,
+  "sha256": "402d55f2fa3c7a769978af442b591e6cbf2379abf9eb00d6ad5922e9ef08d371",
+  "app0_shader_tokens": 1,
+  "app0_shader_occurrences": [
+   {
+    "offset": "0x5452f5",
+    "nul_left": true,
+    "nul_right": true
+   }
+  ],
+  "host_program_files": 0,
+  "host_c_git_program": 0,
+  "c_slash_colon_occurrences": 1,
+  "mangled_git_app0": 0
+ },
+ "eboot_elf_embed": {
+  "primary_load_seg_0x634000_present": true,
+  "secondary_load_seg_0x24000_present": true,
+  "embedded_elf_header_at_0x120_ident": true
+ }
+}

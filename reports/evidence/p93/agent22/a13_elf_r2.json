@@ -1,0 +1,64 @@
+{
+  "elf": {
+    "bytes": 8561560,
+    "exists": true,
+    "expected_bytes": 8424520,
+    "expected_sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+    "pass": false,
+    "path": "canon_elf\\drunken_goddess.elf",
+    "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+  },
+  "gmn_sources": {
+    "files": {
+      "scripts/ps4/ci/build-ps4-runtime.sh": {
+        "bytes": 22449,
+        "exists": true,
+        "expected_bytes": 22426,
+        "expected_sha256": "36b3823cbbf6db5dec263de942818ed0f61dd57588000c6d7672184162c665d3",
+        "origin": "origin/agent-13/p28",
+        "pass": false,
+        "sha256": "e241160b341f3db443424a109bc00949ad07231d237db5297aa0087fb66c9f2b"
+      },
+      "scripts/ps4/ci/gnm_prepare.sh": {
+        "bytes": 6495,
+        "exists": true,
+        "expected_bytes": 6377,
+        "expected_sha256": "8958e4b729334513762e3b138bbcd74d949343e290b3eedf603268705293d1d2",
+        "origin": "origin/agent-13/p28",
+        "pass": false,
+        "sha256": "f55beeb5bb4aea6e7acaa80a701ba423785365e0db32761f9cff280647604011"
+      },
+      "src/render/ps4/scripts/compile_shaders.py": {
+        "bytes": 6778,
+        "exists": true,
+        "expected_bytes": 6778,
+        "expected_sha256": "81b016a38cc20746ae2e746110fea2e7811e3c057de9d5e752b5b5119ce786cc",
+        "origin": "origin/agent-13/p28",
+        "pass": true,
+        "sha256": "81b016a38cc20746ae2e746110fea2e7811e3c057de9d5e752b5b5119ce786cc"
+      },
+      "src/render/ps4/shaders/dg_scene3d.frag.glsl": {
+        "bytes": 1496,
+        "exists": true,
+        "expected_bytes": 1496,
+        "expected_sha256": "92c9523e377cfe80bdd9f2fb7ff6ba9f581abf0c98308157e276354bf95c9b8e",
+        "origin": "origin/agent-13/p28",
+        "pass": true,
+        "sha256": "92c9523e377cfe80bdd9f2fb7ff6ba9f581abf0c98308157e276354bf95c9b8e"
+      },
+      "src/render/ps4/shaders/dg_scene3d.vert.glsl": {
+        "bytes": 2478,
+        "exists": true,
+        "expected_bytes": 2478,
+        "expected_sha256": "7c6532a6d5a034496b8df61abc2ded567a318a121ead64db935f4f53d4c6b50c",
+        "origin": "origin/agent-13/p28",
+        "pass": true,
+        "sha256": "7c6532a6d5a034496b8df61abc2ded567a318a121ead64db935f4f53d4c6b50c"
+      }
+    },
+    "pass": false,
+    "tree": "wt_clean_5ad"
+  },
+  "pass": false,
+  "schema": "dgps4.p93.agent13.final_elf_check/1"
+}

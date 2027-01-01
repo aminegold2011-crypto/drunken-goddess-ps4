@@ -1,0 +1,283 @@
+{
+ "schema": "dgps4.p93.agent48-single-pkg-audit/2",
+ "pkg": {
+  "path": "out_final\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+  "bytes": 2784952320,
+  "sha256": "a51f28fcafb4f480e3843de718a4bcbcca5514cb5c9a4c718581b64001e5c928",
+  "magic": "7f434e54",
+  "expected_bytes": 2784952320,
+  "expected_sha256": "a51f28fcafb4f480e3843de718a4bcbcca5514cb5c9a4c718581b64001e5c928"
+ },
+ "elf": {
+  "path": "canon_elf\\drunken_goddess.elf",
+  "bytes": 8561560,
+  "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+  "expected_bytes": 8561560,
+  "expected_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+  "hygiene": {
+   "bytes": 8561560,
+   "host_token_counts": {
+    "C:/": 0,
+    "C:\\": 0,
+    "D:/": 0,
+    "Program Files": 0,
+    "/Git/": 0,
+    "\\Users\\": 0,
+    "/Users/": 0,
+    "AppData": 0,
+    "OneDrive": 0,
+    "dgps4-a": 0,
+    "/c/": 0
+   },
+   "host_token_total": 0,
+   "shader_dir_occurrences": 1,
+   "shader_dir_offsets": [
+    "0x5459b5"
+   ],
+   "shader_dir_nul_wrapped": 1,
+   "mangled_shader_dir": 0,
+   "app0_refs": 16
+  }
+ },
+ "out_dir": "out_final",
+ "eboot": {
+  "sha256": "402d55f2fa3c7a769978af442b591e6cbf2379abf9eb00d6ad5922e9ef08d371",
+  "bytes": 6904240
+ },
+ "extract_root": "verify_a48_r2_work\\extract_a48\\uroot",
+ "extract_file_count": 422,
+ "extract_total_bytes": 2762823233,
+ "extras_count": 321,
+ "extras_total_bytes": 191388946,
+ "runtime_other_count": 96,
+ "movie_total_bytes": 118386369,
+ "movie_inputs_matched": 85,
+ "atlas_total_bytes": 49283072,
+ "pack_total_bytes": 2444803422,
+ "manifest_entries": 2681,
+ "checks": [
+  {
+   "id": "pkg.identity",
+   "ok": true,
+   "detail": "bytes=2784952320 sha256=a51f28fcafb4f480e3843de718a4bcbcca5514cb5c9a4c718581b64001e5c928 magic=7f434e54 expected_bytes=2784952320 expected_sha256=a51f28fcafb4f480e3843de718a4bcbcca5514cb5c9a4c718581b64001e5c928"
+  },
+  {
+   "id": "pkg.magic",
+   "ok": true,
+   "detail": "magic=7f434e54"
+  },
+  {
+   "id": "pkg.single_file",
+   "ok": true,
+   "detail": "split_parts=[] pkgs_in_out_dir=['IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg'] (PS4_SPLIT_RELEASE=0)"
+  },
+  {
+   "id": "elf.anchor",
+   "ok": true,
+   "detail": "file=canon_elf\\drunken_goddess.elf bytes=8561560 sha256=a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7 expected=a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7/8561560"
+  },
+  {
+   "id": "elf.hygiene",
+   "ok": true,
+   "detail": "host_tokens=0 shader_dir=['0x5459b5'] nul_wrapped=1 mangled=0 app0_refs=16"
+  },
+  {
+   "id": "out.report_core",
+   "ok": true,
+   "detail": "report_present=True build_info_present=True status=ok mode=full dry_run=False extra_count=321 pkg_sha_match=True pkg_bytes=2784952320"
+  },
+  {
+   "id": "out.report_tools",
+   "ok": true,
+   "detail": "pkg_validate={'exit_code': 0, 'fail_checks': 0, 'log': 'full-package.pkg-build.txt', 'log_sha256': '04257bd9e9b36a31441ef1851803a65dbb6ea7eb003b2d81e0ac279329dd5a8b', 'ok_checks': 28, 'ok_types': {'Hash': 25, 'Limit': 1, 'Signature': 2}} pkg_listentries={'entries': 14, 'has_icon0_png': True, 'has_param_sfo': True, 'log': 'pkg-listentries.txt', 'log_sha256': '9176dd00532de5b26d6acae793b7e4f9b20cf17526f41d8f068651656df014b0'}"
+  },
+  {
+   "id": "out.report_validation",
+   "ok": true,
+   "detail": "extract={'exit_code': 0, 'checked_files': 421, 'matched_files': 421} budget={'budget_bytes': 2684354560, 'compliant': True, 'headroom_bytes': 121164769, 'total_bytes': 2563189791} bundle_manifest_exit=0 reference_verified=True staging_files=423 extra_bytes=191388946"
+  },
+  {
+   "id": "out.report_elf",
+   "ok": true,
+   "detail": "report_elf=a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7/8561560 build_info_elf=a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7/8561560 report_eboot=402d55f2fa3c7a769978af442b591e6cbf2379abf9eb00d6ad5922e9ef08d371/6904240 fself=created-from-elf"
+  },
+  {
+   "id": "out.report_sfo",
+   "ok": true,
+   "detail": "fields={'APP_VER': '1.00', 'CATEGORY': 'gd', 'CONTENT_ID': 'IV0000-DGOD00001_00-DRUNKENGODDESS00', 'TITLE': 'Drunken Goddess Reflux', 'TITLE_ID': 'DGOD00001', 'VERSION': '1.00'} sha256=f8b6ad254decbdbdddb9cf96baa23f2a96b72efa62ca31181c2f80a991a5925a"
+  },
+  {
+   "id": "out.build_info",
+   "ok": true,
+   "detail": "packaging=ok split=0 extra=321 list=313 manifest=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f pkg_match=True eboot=402d55f2fa3c7a769978af442b591e6cbf2379abf9eb00d6ad5922e9ef08d371 eboot_meta_consistent=True"
+  },
+  {
+   "id": "out.build_info_bundle",
+   "ok": true,
+   "detail": "manifest=e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953 packs=10 entries=2681 pack_bytes=2444803422 loose_bytes=118386369 total_bytes=2563189791 budget_compliant=true label=bundle-uniform720-v2"
+  },
+  {
+   "id": "out.build_info_extract",
+   "ok": true,
+   "detail": "validate=28/0 listentries=14 extract=421/421 fself=created-from-elf report_status=ok"
+  },
+  {
+   "id": "pkgtool.present",
+   "ok": true,
+   "detail": "openorbis\\OpenOrbis\\PS4Toolchain\\bin\\windows\\PkgTool.Core.exe"
+  },
+  {
+   "id": "pkgtool.validate",
+   "ok": true,
+   "detail": "rc=0 ok=28 fail=0 types={'Limit': 1, 'Hash': 25, 'Signature': 2}"
+  },
+  {
+   "id": "pkgtool.listentries",
+   "ok": true,
+   "detail": "rc=0 parsed_entries=14 has_PARAM_SFO=True has_ICON0_PNG=True"
+  },
+  {
+   "id": "pkgtool.extract",
+   "ok": true,
+   "detail": "rc=0 root=verify_a48_r2_work\\extract_a48\\uroot exists=True"
+  },
+  {
+   "id": "extract.layout",
+   "ok": true,
+   "detail": "extract_dir_top_level=['uroot'] (PARAM_SFO/ICON0_PNG are PKG header entries listed by pkg_listentries)"
+  },
+  {
+   "id": "extract.file_count",
+   "ok": true,
+   "detail": "files=422 keystone_present=True (423 stage files - 2 header entries + extracted keystone = 422)"
+  },
+  {
+   "id": "eboot.fself",
+   "ok": true,
+   "detail": "bytes=6904240 sha256=402d55f2fa3c7a769978af442b591e6cbf2379abf9eb00d6ad5922e9ef08d371 magic=4f153d1d expected=402d55f2fa3c7a769978af442b591e6cbf2379abf9eb00d6ad5922e9ef08d371/6904240"
+  },
+  {
+   "id": "eboot.hygiene",
+   "ok": true,
+   "detail": "host_tokens_total=2 host_token_counts={'C:/': 1, 'C:\\\\': 0, 'D:/': 0, 'Program Files': 0, '/Git/': 0, '\\\\Users\\\\': 0, '/Users/': 0, 'AppData': 0, 'OneDrive': 0, 'dgps4-a': 1, '/c/': 0} metadata_path_benign=True metadata_path=C:/dgps4-a22/work/p93/out_final/drunken_goddess.elf outside_metadata_tokens=0 shader_dir=['0x5452f5'] nul_wrapped=1 mangled=0 app0_refs=16"
+  },
+  {
+   "id": "boot.analysis/gameplay/blueprint_probe.json",
+   "ok": true,
+   "detail": "exists=True bytes=119926 sha256=f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+  },
+  {
+   "id": "boot.analysis/gameplay/extracted/event_scripts/title.json",
+   "ok": true,
+   "detail": "exists=True bytes=8457 sha256=f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+  },
+  {
+   "id": "boot.analysis/video/video_inventory.json",
+   "ok": true,
+   "detail": "exists=True bytes=491557 sha256=a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+  },
+  {
+   "id": "manifest.copies",
+   "ok": true,
+   "detail": "{\"movies/prepared_movies_manifest.json\": \"370f53cf05af/292017\", \"assets/prepared_movies_manifest.json\": \"370f53cf05af/292017\", \"analysis/video/prepared_movies_manifest.json\": \"370f53cf05af/292017\"} expected=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+  },
+  {
+   "id": "manifest.schema",
+   "ok": true,
+   "detail": "schema=dgps4.prepared-movies.v1 policy=uniform720 videos=85"
+  },
+  {
+   "id": "manifest.summary",
+   "ok": true,
+   "detail": "{\"inputs\": 85, \"outputs\": 85, \"passed\": 85, \"failed\": 0, \"actions\": {\"transcode\": 85}, \"escalated\": 0, \"input_audio_tracks\": 84, \"input_bytes\": 484012981, \"output_bytes\": 118386369, \"output_ratio\": 0.244593, \"input_duration_seconds\": 354.18329, \"output_duration_seconds\": 354.183332, \"output_resolutions\": {\"1280x720\": 85}, \"output_video_profiles\": {\"High@L4.0\": 85}, \"checks\": {\"probe_ok\": 85, \"faststart_ok\": 85, \"deco"
+  },
+  {
+   "id": "manifest.original_inputs",
+   "ok": true,
+   "detail": "inventory_movies=85 matched=85 bad=[] inventory_total_bytes=484012981 summary_total=484012981"
+  },
+  {
+   "id": "movies.files",
+   "ok": true,
+   "detail": "videos=85 bad=0 [] total_bytes=118386369"
+  },
+  {
+   "id": "movies.uniform720",
+   "ok": true,
+   "detail": "bad_uniform720=[] count=85 policy=1280x720 High@L4.0 yuv420p h264 faststart"
+  },
+  {
+   "id": "movies.dirs",
+   "ok": true,
+   "detail": "movies_dir=85 assets_video=85 names_match=True"
+  },
+  {
+   "id": "manifest.pack_digest",
+   "ok": true,
+   "detail": "recomputed=a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa manifest=a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa recipe=sha256 over ASCII lines 'index\\taction\\tinput_sha256\\toutput_sha256\\toutput_bytes\\n' for index 0"
+  },
+  {
+   "id": "atlas.pages",
+   "ok": true,
+   "detail": "pages=47 bad=[] bytes=49283072"
+  },
+  {
+   "id": "ui.layouts",
+   "ok": true,
+   "detail": "packages=101 missing=[]"
+  },
+  {
+   "id": "ui.runtime_files",
+   "ok": true,
+   "detail": "screens/widget_inventory/ui_texture_index/p18_flow_bindings"
+  },
+  {
+   "id": "text.tables",
+   "ok": true,
+   "detail": "tables=17 missing=[]"
+  },
+  {
+   "id": "shaders.present",
+   "ok": true,
+   "detail": "present=['clear.frag.sb', 'dg_2d.frag.sb', 'dg_2d.vert.sb', 'dg_scene3d.frag.sb', 'dg_scene3d.vert.sb', 'tri_static.frag.sb', 'tri_static.vert.sb']"
+  },
+  {
+   "id": "shaders.validate_sb",
+   "ok": true,
+   "detail": "rc=0 manifest_sha256=8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2"
+  },
+  {
+   "id": "assets.packs",
+   "ok": true,
+   "detail": "packs=10 bad=[] pack_bytes=2444803422"
+  },
+  {
+   "id": "assets.manifest_entries",
+   "ok": true,
+   "detail": "entries=2681 loose=85 bad_loose=[] loose_bytes=118386369"
+  },
+  {
+   "id": "extras.tsv313",
+   "ok": true,
+   "detail": "tsv_rows=313 unique_dst=313 missing=[]"
+  },
+  {
+   "id": "extras.tsv_source_hashes",
+   "ok": true,
+   "detail": "checked_match=313/313 source_missing=0 [] hash_mismatch=0 []"
+  },
+  {
+   "id": "extras.count321",
+   "ok": true,
+   "detail": "extras=321 missing=[] bytes=191388946"
+  },
+  {
+   "id": "extras.others",
+   "ok": true,
+   "detail": "extras=321 app_files=4 runtime_tree_files=96 keystone=1 total=422"
+  }
+ ],
+ "failed": [],
+ "verdict": "PASS",
+ "note": "Artifact/package-content verification only; PS4 console boot remains PENDING."
+}

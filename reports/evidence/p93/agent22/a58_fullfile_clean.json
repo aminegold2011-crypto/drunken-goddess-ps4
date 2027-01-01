@@ -1,0 +1,52 @@
+{
+  "checks": [
+    {
+      "detail": "out_clean\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "group": "file",
+      "name": "file.exists",
+      "ok": true
+    },
+    {
+      "detail": "got='7f434e54' want='7f434e54'",
+      "group": "file",
+      "name": "file.magic",
+      "ok": true
+    },
+    {
+      "detail": "got=2784952320 want=2784952320",
+      "group": "file",
+      "name": "file.bytes",
+      "ok": true
+    },
+    {
+      "detail": "got='e7c8650feed274902319b5b22dafe27c916a863cf37691a7403a535f73aa7d12' want='e7c8650feed274902319b5b22dafe27c916a863cf37691a7403a535f73aa7d12'",
+      "group": "file",
+      "name": "file.sha256",
+      "ok": true
+    }
+  ],
+  "delivery_metadata": null,
+  "exit_code": 0,
+  "expected": {
+    "bytes": 2784952320,
+    "sha256": "e7c8650feed274902319b5b22dafe27c916a863cf37691a7403a535f73aa7d12"
+  },
+  "failures": [],
+  "generated_utc": "2027-01-01T01:24:41Z",
+  "mode": "generic",
+  "observed": {
+    "bytes": 2784952320,
+    "magic": "7f434e54",
+    "md5": "7bb08fe00c8624bf3a755feacfb297b1",
+    "sha256": "e7c8650feed274902319b5b22dafe27c916a863cf37691a7403a535f73aa7d12"
+  },
+  "schema": "dgps4.p93.agent58-full-file-delivery/1",
+  "subject_label": null,
+  "summary": {
+    "failed": 0,
+    "passed": 4,
+    "total": 4
+  },
+  "tool": "tools/ps4/release_gate/verify_full_file_delivery_agent58.py",
+  "verdict": "FULL_FILE_DELIVERY_PASS"
+}

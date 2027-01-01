@@ -1,0 +1,22 @@
+{
+  "schema": "dgps4.p93.agent22.pathproof.v1",
+  "note": "create-fself -in path is the sole source of eboot/oelf hash variation",
+  "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+  "elf_bytes": 8561560,
+  "input_path_used": "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf",
+  "create_fself_args": [
+    "-in=<canonical path>",
+    "-out=pathproof/drunken_goddess.oelf",
+    "-eboot=pathproof/drunken_goddess.eboot.bin",
+    "--paid",
+    "0x3800000000000011"
+  ],
+  "reproduced_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+  "reproduced_eboot_bytes": 6904240,
+  "canonical_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+  "reproduced_oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+  "reproduced_oelf_bytes": 8797320,
+  "canonical_oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+  "eboot_match_canonical": true,
+  "oelf_match_canonical": true
+}
