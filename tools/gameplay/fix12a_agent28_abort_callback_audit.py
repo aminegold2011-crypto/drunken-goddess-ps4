@@ -467,10 +467,17 @@ def main() -> int:
     check("gameover_call_found", r is not None, detail)
     if r is not None:
         a = r["args"]
-        ok = (len(a) == 5 and a[1] == "true" and a[2] == "on_done" and
-              a[4] == "on_done")
+        # fix12b a21 OnFailed routing: the final integrated tree passes an
+        # explicit 6th on_failed argument (OnCompleted/OnAborted/OnFailed all
+        # converge on the shared @508 block). Accept both the 5-arg fix12a
+        # form and the 6-arg final form; in both, OnFailed must not point at
+        # a decoded-body continuation.
+        ok = (len(a) in (5, 6) and a[1] == "true" and a[2] == "on_done" and
+              a[4] == "on_done" and (len(a) == 5 or a[5] == "on_done"))
         check("gameover_callbacks_shared_completion", ok,
-              f"complete={a[2]} aborted={a[4]} (Kismet all callbacks -> @508)")
+              f"complete={a[2]} aborted={a[4]} "
+              f"failed={a[5] if len(a) > 5 else ''} "
+              "(Kismet all callbacks -> @508)")
         pos, body = find_lambda_body(text, "on_done", offset_of_line(r["line"]))
         check("gameover_completion_real_work",
               pos >= 0 and "run_completion(" in body,
