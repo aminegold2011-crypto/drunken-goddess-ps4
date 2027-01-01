@@ -1,0 +1,625 @@
+{
+  "schema": "dgps4.fix05.agent29.elf-routing-closure/1",
+  "elf": {
+    "path": "C:\\dgps4-a29\\work\\fix05_a29\\out-runtime\\drunken_goddess.elf",
+    "bytes": 10182648,
+    "sha256": "3a982ce84889bb31015687f98eb0472a6c7fb1a5a484f2e6fd07bb6fdbee6101"
+  },
+  "vtable": {
+    "symbol": "_ZTVN2dg6ps4app24MoviePresentationServiceE",
+    "vaddr": "0x79af80",
+    "size_symbol": 112,
+    "address_point_primary": "0x79af90",
+    "address_point_secondary": "0x79afd0",
+    "primary_slots": [
+      {
+        "slot": "+0x00",
+        "vaddr": "0x79af80",
+        "value": "0x0",
+        "symbol": "",
+        "demangled": ""
+      },
+      {
+        "slot": "+0x08",
+        "vaddr": "0x79af88",
+        "value": "0x79b0a0",
+        "symbol": "_ZTIN2dg6ps4app24MoviePresentationServiceE",
+        "demangled": "typeinfo for dg::ps4app::MoviePresentationService"
+      },
+      {
+        "slot": "+0x10",
+        "vaddr": "0x79af90",
+        "value": "0xcb660",
+        "symbol": "_ZN2dg6ps4app24MoviePresentationServiceD2Ev",
+        "demangled": "dg::ps4app::MoviePresentationService::~MoviePresentationService()"
+      },
+      {
+        "slot": "+0x18",
+        "vaddr": "0x79af98",
+        "value": "0xcb7b0",
+        "symbol": "_ZN2dg6ps4app24MoviePresentationServiceD0Ev",
+        "demangled": "dg::ps4app::MoviePresentationService::~MoviePresentationService()"
+      },
+      {
+        "slot": "+0x20",
+        "vaddr": "0x79afa0",
+        "value": "0xcc2e0",
+        "symbol": "_ZN2dg6ps4app24MoviePresentationService21on_presentation_eventENS_13event_runtime13RouteCategoryERKNS_5story11OutputEventE",
+        "demangled": "dg::ps4app::MoviePresentationService::on_presentation_event(dg::event_runtime::RouteCategory, dg::story::OutputEvent const&)"
+      },
+      {
+        "slot": "+0x28",
+        "vaddr": "0x79afa8",
+        "value": "0xcc2b0",
+        "symbol": "_ZNK2dg6ps4app24MoviePresentationService26accepts_presentation_eventENS_13event_runtime13RouteCategoryERKNS_5story11OutputEventE",
+        "demangled": "dg::ps4app::MoviePresentationService::accepts_presentation_event(dg::event_runtime::RouteCategory, dg::story::OutputEvent const&) const"
+      },
+      {
+        "slot": "+0x30",
+        "vaddr": "0x79afb0",
+        "value": "0xcdae0",
+        "symbol": "_ZNK2dg6ps4app24MoviePresentationService22accepts_dialogue_eventERKNS_5story11OutputEventE",
+        "demangled": "dg::ps4app::MoviePresentationService::accepts_dialogue_event(dg::story::OutputEvent const&) const"
+      },
+      {
+        "slot": "+0x38",
+        "vaddr": "0x79afb8",
+        "value": "0xcdbe0",
+        "symbol": "_ZN2dg6ps4app24MoviePresentationService17on_dialogue_eventERKNS_5story11OutputEventE",
+        "demangled": "dg::ps4app::MoviePresentationService::on_dialogue_event(dg::story::OutputEvent const&)"
+      }
+    ],
+    "secondary_slots": [
+      {
+        "slot": "+0x40",
+        "vaddr": "0x79afc0",
+        "value": "0xfffffffffffffff8",
+        "symbol": "",
+        "demangled": ""
+      },
+      {
+        "slot": "+0x48",
+        "vaddr": "0x79afc8",
+        "value": "0x79b0a0",
+        "symbol": "_ZTIN2dg6ps4app24MoviePresentationServiceE",
+        "demangled": "typeinfo for dg::ps4app::MoviePresentationService"
+      },
+      {
+        "slot": "+0x50",
+        "vaddr": "0x79afd0",
+        "value": "0xcb7a0",
+        "symbol": "_ZThn8_N2dg6ps4app24MoviePresentationServiceD1Ev",
+        "demangled": "non-virtual thunk to dg::ps4app::MoviePresentationService::~MoviePresentationService()"
+      },
+      {
+        "slot": "+0x58",
+        "vaddr": "0x79afd8",
+        "value": "0xcb7e0",
+        "symbol": "_ZThn8_N2dg6ps4app24MoviePresentationServiceD0Ev",
+        "demangled": "non-virtual thunk to dg::ps4app::MoviePresentationService::~MoviePresentationService()"
+      },
+      {
+        "slot": "+0x60",
+        "vaddr": "0x79afe0",
+        "value": "0xcdcd0",
+        "symbol": "_ZThn8_N2dg6ps4app24MoviePresentationService17on_dialogue_eventERKNS_5story11OutputEventE",
+        "demangled": "non-virtual thunk to dg::ps4app::MoviePresentationService::on_dialogue_event(dg::story::OutputEvent const&)"
+      },
+      {
+        "slot": "+0x68",
+        "vaddr": "0x79afe8",
+        "value": "0xcdb60",
+        "symbol": "_ZThn8_NK2dg6ps4app24MoviePresentationService22accepts_dialogue_eventERKNS_5story11OutputEventE",
+        "demangled": "non-virtual thunk to dg::ps4app::MoviePresentationService::accepts_dialogue_event(dg::story::OutputEvent const&) const"
+      }
+    ],
+    "notes": "Ctor 0xcb560 stores vtable+0x10 into (%rdi) and vtable+0x50 into 0x8(%rdi). EventRouter::dispatch calls *0x18(vptr) then *0x10(vptr): primary slot +0x28 accepts_presentation_event -> +0x20 on_presentation_event; secondary slot +0x18 (vtable+0x68) accepts_dialogue_event -> +0x10 (vtable+0x60) on_dialogue_event (non-virtual thunks).",
+    "dispatch_slot_check": {
+      "presentation_accepts": "dg::ps4app::MoviePresentationService::accepts_presentation_event(dg::event_runtime::RouteCategory, dg::story::OutputEvent const&) const",
+      "presentation_on": "dg::ps4app::MoviePresentationService::on_presentation_event(dg::event_runtime::RouteCategory, dg::story::OutputEvent const&)",
+      "dialogue_accepts": "non-virtual thunk to dg::ps4app::MoviePresentationService::accepts_dialogue_event(dg::story::OutputEvent const&) const",
+      "dialogue_on": "non-virtual thunk to dg::ps4app::MoviePresentationService::on_dialogue_event(dg::story::OutputEvent const&)"
+    }
+  },
+  "wait_reason_constant": {
+    "vaddr": "0x62f87d",
+    "length_immediate": 21,
+    "string": "wait_fullscreen_movie"
+  },
+  "key_symbols": {
+    "MoviePresentationService": [
+      {
+        "addr": "0xc3980",
+        "size": 55,
+        "symbol": "_ZNSt3__110unique_ptrIN2dg6ps4app24MoviePresentationServiceENS_14default_deleteIS3_EEED2Ev",
+        "demangled": ""
+      },
+      {
+        "addr": "0xc6080",
+        "size": 213,
+        "symbol": "_ZNSt3__111make_uniqueIN2dg6ps4app24MoviePresentationServiceEJRPNS1_7runtime12VideoServiceERNS_8functionIFbNS_17basic_string_viewIcNS_11char_traitsIcEEEEPNS_12basic_stringIcSB_NS_9allocatorIcEEEEEEEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_",
+        "demangled": ""
+      },
+      {
+        "addr": "0xc6160",
+        "size": 60,
+        "symbol": "_ZNSt3__110unique_ptrIN2dg6ps4app24MoviePresentationServiceENS_14default_deleteIS3_EEEaSEOS6_",
+        "demangled": ""
+      },
+      {
+        "addr": "0xcb560",
+        "size": 249,
+        "symbol": "_ZN2dg6ps4app24MoviePresentationServiceC2EPNS_7runtime12VideoServiceENSt3__18functionIFbNS5_17basic_string_viewIcNS5_11char_traitsIcEEEEPNS5_12basic_stringIcS9_NS5_9allocatorIcEEEEEEE",
+        "demangled": ""
+      },
+      {
+        "addr": "0xcb560",
+        "size": 249,
+        "symbol": "_ZN2dg6ps4app24MoviePresentationServiceC1EPNS_7runtime12VideoServiceENSt3__18functionIFbNS5_17basic_string_viewIcNS5_11char_traitsIcEEEEPNS5_12basic_stringIcS9_NS5_9allocatorIcEEEEEEE",
+        "demangled": ""
+      },
+      {
+        "addr": "0xcb660",
+        "size": 311,
+        "symbol": "_ZN2dg6ps4app24MoviePresentationServiceD2Ev",
+        "demangled": "dg::ps4app::MoviePresentationService::~MoviePresentationService()"
+      },
+      {
+        "addr": "0xcb660",
+        "size": 311,
+        "symbol": "_ZN2dg6ps4app24MoviePresentationServiceD1Ev",
+        "demangled": ""
+      },
+      {
+        "addr": "0xcb7a0",
+        "size": 14,
+        "symbol": "_ZThn8_N2dg6ps4app24MoviePresentationServiceD1Ev",
+        "demangled": "non-virtual thunk to dg::ps4app::MoviePresentationService::~MoviePresentationService()"
+      },
+      {
+        "addr": "0xcb7b0",
+        "size": 33,
+        "symbol": "_ZN2dg6ps4app24MoviePresentationServiceD0Ev",
+        "demangled": "dg::ps4app::MoviePresentationService::~MoviePresentationService()"
+      },
+      {
+        "addr": "0xcb7e0",
+        "size": 40,
+        "symbol": "_ZThn8_N2dg6ps4app24MoviePresentationServiceD0Ev",
+        "demangled": "non-virtual thunk to dg::ps4app::MoviePresentationService::~MoviePresentationService()"
+      },
+      {
+        "addr": "0xcb810",
+        "size": 164,
+        "symbol": "_ZN2dg6ps4app24MoviePresentationService11isMovieKindENSt3__117basic_string_viewIcNS2_11char_traitsIcEEEE",
+        "demangled": ""
+      },
+      {
+        "addr": "0xcb8c0",
+        "size": 96,
+        "symbol": "_ZN2dg6ps4app24MoviePresentationService15isMovieWaitKindENSt3__117basic_string_viewIcNS2_11char_traitsIcEEEE",
+        "demangled": ""
+      },
+      {
+        "addr": "0xcb920",
+        "size": 1889,
+        "symbol": "_ZN2dg6ps4app24MoviePresentationService23resolveComicMovieSourceENSt3__117basic_string_viewIcNS2_11char_traitsIcEEEE",
+        "demangled": ""
+      },
+      {
+        "addr": "0xcc190",
+        "size": 280,
+        "symbol": "_ZN2dg6ps4app24MoviePresentationService15resolveMovieKeyENSt3__117basic_string_viewIcNS2_11char_traitsIcEEEE",
+        "demangled": ""
+      },
+      {
+        "addr": "0xcc2b0",
+        "size": 43,
+        "symbol": "_ZNK2dg6ps4app24MoviePresentationService26accepts_presentation_eventENS_13event_runtime13RouteCategoryERKNS_5story11OutputEventE",
+        "demangled": "dg::ps4app::MoviePresentationService::accepts_presentation_event(dg::event_runtime::RouteCategory, dg::story::OutputEvent const&) const"
+      },
+      {
+        "addr": "0xcc2e0",
+        "size": 2037,
+        "symbol": "_ZN2dg6ps4app24MoviePresentationService21on_presentation_eventENS_13event_runtime13RouteCategoryERKNS_5story11OutputEventE",
+        "demangled": "dg::ps4app::MoviePresentationService::on_presentation_event(dg::event_runtime::RouteCategory, dg::story::OutputEvent const&)"
+      },
+      {
+        "addr": "0xccae0",
+        "size": 3752,
+        "symbol": "_ZN2dg6ps4app24MoviePresentationService10startMovieERKNS_5story11OutputEventEPKcb",
+        "demangled": ""
+      },
+      {
+        "addr": "0xcd990",
+        "size": 172,
+        "symbol": "_ZN2dg6ps4app24MoviePresentationService16handleStopOrHideERKNS_5story11OutputEventEPKc",
+        "demangled": ""
+      },
+      {
+        "addr": "0xcda40",
+        "size": 152,
+        "symbol": "_ZN2dg6ps4app24MoviePresentationService11handlePauseEv",
+        "demangled": ""
+      },
+      {
+        "addr": "0xcdae0",
+        "size": 123,
+        "symbol": "_ZNK2dg6ps4app24MoviePresentationService22accepts_dialogue_eventERKNS_5story11OutputEventE",
+        "demangled": "dg::ps4app::MoviePresentationService::accepts_dialogue_event(dg::story::OutputEvent const&) const"
+      },
+      {
+        "addr": "0xcdb60",
+        "size": 123,
+        "symbol": "_ZThn8_NK2dg6ps4app24MoviePresentationService22accepts_dialogue_eventERKNS_5story11OutputEventE",
+        "demangled": "non-virtual thunk to dg::ps4app::MoviePresentationService::accepts_dialogue_event(dg::story::OutputEvent const&) const"
+      },
+      {
+        "addr": "0xcdbe0",
+        "size": 230,
+        "symbol": "_ZN2dg6ps4app24MoviePresentationService17on_dialogue_eventERKNS_5story11OutputEventE",
+        "demangled": "dg::ps4app::MoviePresentationService::on_dialogue_event(dg::story::OutputEvent const&)"
+      },
+      {
+        "addr": "0xcdcd0",
+        "size": 14,
+        "symbol": "_ZThn8_N2dg6ps4app24MoviePresentationService17on_dialogue_eventERKNS_5story11OutputEventE",
+        "demangled": "non-virtual thunk to dg::ps4app::MoviePresentationService::on_dialogue_event(dg::story::OutputEvent const&)"
+      },
+      {
+        "addr": "0xcdce0",
+        "size": 141,
+        "symbol": "_ZN2dg6ps4app24MoviePresentationService25setResumeExternalCallbackENSt3__18functionIFvvEEE",
+        "demangled": ""
+      },
+      {
+        "addr": "0xcdd70",
+        "size": 582,
+        "symbol": "_ZN2dg6ps4app24MoviePresentationService4tickEd",
+        "demangled": ""
+      },
+      {
+        "addr": "0x685c48",
+        "size": 39,
+        "symbol": "_ZTSN2dg6ps4app24MoviePresentationServiceE",
+        "demangled": ""
+      },
+      {
+        "addr": "0x79af80",
+        "size": 112,
+        "symbol": "_ZTVN2dg6ps4app24MoviePresentationServiceE",
+        "demangled": ""
+      },
+      {
+        "addr": "0x79b0a0",
+        "size": 56,
+        "symbol": "_ZTIN2dg6ps4app24MoviePresentationServiceE",
+        "demangled": "typeinfo for dg::ps4app::MoviePresentationService"
+      }
+    ],
+    "EventRouter": [
+      {
+        "addr": "0xc3a00",
+        "size": 55,
+        "symbol": "_ZNSt3__110unique_ptrIN2dg13event_runtime11EventRouterENS_14default_deleteIS3_EEED2Ev",
+        "demangled": ""
+      },
+      {
+        "addr": "0xc9af0",
+        "size": 555,
+        "symbol": "_ZN2dg13event_runtime11EventRouterD2Ev",
+        "demangled": ""
+      },
+      {
+        "addr": "0x298110",
+        "size": 50,
+        "symbol": "_ZN2dg13event_runtime11EventRouter22adopt_dialogue_serviceENSt3__110unique_ptrINS0_15DialogueServiceENS2_14default_deleteIS4_EEEE",
+        "demangled": ""
+      },
+      {
+        "addr": "0x298150",
+        "size": 51,
+        "symbol": "_ZN2dg13event_runtime11EventRouter19adopt_audio_serviceENSt3__110unique_ptrINS0_12AudioServiceENS2_14default_deleteIS4_EEEE",
+        "demangled": ""
+      },
+      {
+        "addr": "0x298190",
+        "size": 51,
+        "symbol": "_ZN2dg13event_runtime11EventRouter26adopt_presentation_serviceENSt3__110unique_ptrINS0_19PresentationServiceENS2_14default_deleteIS4_EEEE",
+        "demangled": ""
+      },
+      {
+        "addr": "0x2981d0",
+        "size": 54,
+        "symbol": "_ZN2dg13event_runtime11EventRouter22adopt_gameplay_serviceENSt3__110unique_ptrINS0_15GameplayServiceENS2_14default_deleteIS4_EEEE",
+        "demangled": ""
+      },
+      {
+        "addr": "0x298210",
+        "size": 63,
+        "symbol": "_ZN2dg13event_runtime11EventRouter18adopt_save_serviceENSt3__110unique_ptrINS0_11SaveServiceENS2_14default_deleteIS4_EEEE",
+        "demangled": ""
+      },
+      {
+        "addr": "0x298250",
+        "size": 686,
+        "symbol": "_ZN2dg13event_runtime11EventRouter21bind_runtime_servicesERNS0_12RuntimeStateEPKNS_8gameplay6search7CatalogE",
+        "demangled": ""
+      },
+      {
+        "addr": "0x298500",
+        "size": 1472,
+        "symbol": "_ZN2dg13event_runtime11EventRouter8dispatchERKNS_5story11OutputEventE",
+        "demangled": ""
+      },
+      {
+        "addr": "0x298ac0",
+        "size": 119,
+        "symbol": "_ZZN2dg13event_runtime11EventRouter8dispatchERKNS_5story11OutputEventEENK3$_0clEv",
+        "demangled": ""
+      },
+      {
+        "addr": "0x29b450",
+        "size": 32,
+        "symbol": "_ZN2dg13event_runtime14RuntimeAdapterC1ERNS_5story8ScriptVmERNS0_12RuntimeStateERNS0_18ConditionEvaluatorERNS0_11EventRouterE",
+        "demangled": ""
+      },
+      {
+        "addr": "0x29b450",
+        "size": 32,
+        "symbol": "_ZN2dg13event_runtime14RuntimeAdapterC2ERNS_5story8ScriptVmERNS0_12RuntimeStateERNS0_18ConditionEvaluatorERNS0_11EventRouterE",
+        "demangled": ""
+      }
+    ],
+    "RuntimeEngine": [],
+    "ps4OpenH264HookCompiled": [
+      {
+        "addr": "0x4d05b0",
+        "size": 8,
+        "symbol": "_ZN2dg5video23ps4OpenH264HookCompiledEv",
+        "demangled": ""
+      }
+    ],
+    "createPs4OpenH264DecodeHook": [
+      {
+        "addr": "0x4d05c0",
+        "size": 372,
+        "symbol": "_ZN2dg5video27createPs4OpenH264DecodeHookEv",
+        "demangled": ""
+      }
+    ],
+    "WelsCreateDecoder": [
+      {
+        "addr": "0x4e3c60",
+        "size": 52,
+        "symbol": "WelsCreateDecoder",
+        "demangled": ""
+      }
+    ],
+    "WelsDestroyDecoder": [
+      {
+        "addr": "0x4e3ca0",
+        "size": 18,
+        "symbol": "WelsDestroyDecoder",
+        "demangled": ""
+      }
+    ]
+  },
+  "excerpts": [
+    {
+      "name": "MoviePresentationService ctor vptr stores",
+      "range": [
+        "0xcb560",
+        "0xcb5c1"
+      ],
+      "lines": [
+        "   cb560:      \tpushq\t%rbp",
+        "   cb561:      \tmovq\t%rsp, %rbp",
+        "   cb564:      \tpushq\t%rbx",
+        "   cb565:      \tpushq\t%rax",
+        "   cb566:      \tleaq\t0x6cfa13(%rip), %rax    # 0x79af80 <vtable for dg::ps4app::MoviePresentationService>",
+        "   cb56d:      \tleaq\t0x10(%rax), %rcx",
+        "   cb571:      \tmovq\t%rcx, (%rdi)",
+        "   cb574:      \taddq\t$0x50, %rax",
+        "   cb578:      \tmovq\t%rax, 0x8(%rdi)",
+        "   cb57c:      \tmovq\t%rsi, 0x10(%rdi)",
+        "   cb580:      \tmovq\t0x20(%rdx), %rax",
+        "   cb584:      \ttestq\t%rax, %rax",
+        "   cb587:      \tje\t0xcb59c <dg::ps4app::MoviePresentationService::MoviePresentationService(dg::runtime::VideoService*, std::__1::function<bool (std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)>)+0x3c>",
+        "   cb589:      \tcmpq\t%rdx, %rax",
+        "   cb58c:      \tje\t0xcb5a6 <dg::ps4app::MoviePresentationService::MoviePresentationService(dg::runtime::VideoService*, std::__1::function<bool (std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)>)+0x46>",
+        "   cb58e:      \tmovq\t%rax, 0x40(%rdi)",
+        "   cb592:      \tmovq\t$0x0, 0x20(%rdx)",
+        "   cb59a:      \tjmp\t0xcb5c1 <dg::ps4app::MoviePresentationService::MoviePresentationService(dg::runtime::VideoService*, std::__1::function<bool (std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)>)+0x61>",
+        "   cb59c:      \tmovq\t$0x0, 0x40(%rdi)",
+        "   cb5a4:      \tjmp\t0xcb5c1 <dg::ps4app::MoviePresentationService::MoviePresentationService(dg::runtime::VideoService*, std::__1::function<bool (std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)>)+0x61>",
+        "   cb5a6:      \tleaq\t0x20(%rdi), %rsi",
+        "   cb5aa:      \tmovq\t%rsi, 0x40(%rdi)",
+        "   cb5ae:      \tmovq\t0x20(%rdx), %rax",
+        "   cb5b2:      \tmovq\t(%rax), %rcx",
+        "   cb5b5:      \tmovq\t%rdi, %rbx",
+        "   cb5b8:      \tmovq\t%rax, %rdi",
+        "   cb5bb:      \tcallq\t*0x18(%rcx)",
+        "   cb5be:      \tmovq\t%rbx, %rdi",
+        "   cb5c1:      \tmovq\t$0x0, 0x70(%rdi)"
+      ]
+    },
+    {
+      "name": "RuntimeEngine::Impl::initialize movie_service wiring",
+      "range": [
+        "0xbe140",
+        "0xbe1fe"
+      ],
+      "lines": [
+        "   be140:      \tcmpq\t$0x0, 0x9a0(%rbx)",
+        "   be148:      \tje\t0xbe1fe <dg::ps4app::RuntimeEngine::Impl::initialize(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)+0x2d6e>",
+        "   be14e:      \tleaq\t0x1538(%rbx), %rsi",
+        "   be155:      \tleaq\t0x80(%rbx), %rdx",
+        "   be15c:      \tleaq\t-0x680(%rbp), %r14",
+        "   be163:      \tmovq\t%r14, %rdi",
+        "   be166:      \tcallq\t0xc6080 <std::__1::__unique_if<dg::ps4app::MoviePresentationService>::__unique_single std::__1::make_unique<dg::ps4app::MoviePresentationService, dg::runtime::VideoService*&, std::__1::function<bool (std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)>&>(dg::runtime::VideoService*&, std::__1::function<bool (std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)>&)>",
+        "   be16b:      \tleaq\t0x9f8(%rbx), %rdi",
+        "   be172:      \tmovq\t%r14, %rsi",
+        "   be175:      \tcallq\t0xc6160 <std::__1::unique_ptr<dg::ps4app::MoviePresentationService, std::__1::default_delete<dg::ps4app::MoviePresentationService>>::operator=(std::__1::unique_ptr<dg::ps4app::MoviePresentationService, std::__1::default_delete<dg::ps4app::MoviePresentationService>>&&)>",
+        "   be17a:      \tmovq\t%r14, %rdi",
+        "   be17d:      \tcallq\t0xc3980 <std::__1::unique_ptr<dg::ps4app::MoviePresentationService, std::__1::default_delete<dg::ps4app::MoviePresentationService>>::~unique_ptr()>",
+        "   be182:      \tmovq\t0x9f8(%rbx), %rdi",
+        "   be189:      \tleaq\t0x6dcc90(%rip), %rax    # 0x79ae20 <vtable for std::__1::__function::__func<dg::ps4app::RuntimeEngine::Impl::initialize(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)::$_1, std::__1::allocator<dg::ps4app::RuntimeEngine::Impl::initialize(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)::$_1>, void ()>+0x10>",
+        "   be190:      \tmovq\t%rax, -0x6c0(%rbp)",
+        "   be197:      \tmovq\t%rbx, -0x6b8(%rbp)",
+        "   be19e:      \tleaq\t-0x6c0(%rbp), %r14",
+        "   be1a5:      \tmovq\t%r14, -0x6a0(%rbp)",
+        "   be1ac:      \tmovq\t%r14, %rsi",
+        "   be1af:      \tcallq\t0xcdce0 <dg::ps4app::MoviePresentationService::setResumeExternalCallback(std::__1::function<void ()>)>",
+        "   be1b4:      \tmovq\t-0x6a0(%rbp), %rdi",
+        "   be1bb:      \tcmpq\t%r14, %rdi",
+        "   be1be:      \tje\t0xbe1cc <dg::ps4app::RuntimeEngine::Impl::initialize(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)+0x2d3c>",
+        "   be1c0:      \tmovl\t$0x28, %eax",
+        "   be1c5:      \ttestq\t%rdi, %rdi",
+        "   be1c8:      \tjne\t0xbe1d1 <dg::ps4app::RuntimeEngine::Impl::initialize(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)+0x2d41>",
+        "   be1ca:      \tjmp\t0xbe1d7 <dg::ps4app::RuntimeEngine::Impl::initialize(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)+0x2d47>",
+        "   be1cc:      \tmovl\t$0x20, %eax",
+        "   be1d1:      \tmovq\t(%rdi), %rcx",
+        "   be1d4:      \tcallq\t*(%rcx,%rax)",
+        "   be1d7:      \tmovq\t0x9e8(%rbx), %rax",
+        "   be1de:      \tmovq\t0x9f8(%rbx), %rcx",
+        "   be1e5:      \tmovq\t%rcx, 0x10(%rax)",
+        "   be1e9:      \tleaq\t0x8(%rcx), %rdx",
+        "   be1ed:      \ttestq\t%rcx, %rcx",
+        "   be1f0:      \tcmoveq\t%rcx, %rdx",
+        "   be1f4:      \tmovq\t%rdx, (%rax)",
+        "   be1f7:      \tmovb\t$0x1, 0x338(%rbx)",
+        "   be1fe:      \tcmpb\t$0x1, 0x177(%rbx)"
+      ]
+    },
+    {
+      "name": "FrameStepper::tick movie_service->tick",
+      "range": [
+        "0xbb2d5",
+        "0xbb2f3"
+      ],
+      "lines": [
+        "   bb2d5:      \tmovq\t0x9f8(%rbx), %rdi",
+        "   bb2dc:      \ttestq\t%rdi, %rdi",
+        "   bb2df:      \tje\t0xbb2f3 <dg::ps4app::RuntimeEngine::Impl::FrameStepper::tick(dg::ps4app::RuntimeEngine::Impl&, double)+0x173>",
+        "   bb2e1:      \tmovsd\t-0x20(%rbp), %xmm0",
+        "   bb2e6:      \tcallq\t0xcdd70 <dg::ps4app::MoviePresentationService::tick(double)>",
+        "   bb2eb:      \tmovq\t%rbx, %rdi",
+        "   bb2ee:      \tcallq\t0xbb300 <dg::ps4app::RuntimeEngine::Impl::sync_story_router_status()>",
+        "   bb2f3:      \taddq\t$0x78, %rsp"
+      ]
+    },
+    {
+      "name": "EventRouter::dispatch dialogue branch",
+      "range": [
+        "0x2988c3",
+        "0x2988fa"
+      ],
+      "lines": [
+        "  2988c3:      \tmovq\t-0x38(%rbp), %rax",
+        "  2988c7:      \tmovq\t(%rax), %rdi",
+        "  2988ca:      \ttestq\t%rdi, %rdi",
+        "  2988cd:      \tje\t0x298a25 <dg::event_runtime::EventRouter::dispatch(dg::story::OutputEvent const&)+0x525>",
+        "  2988d3:      \tmovq\t(%rdi), %rax",
+        "  2988d6:      \tmovq\t%rbx, %rsi",
+        "  2988d9:      \tcallq\t*0x18(%rax)",
+        "  2988dc:      \ttestb\t%al, %al",
+        "  2988de:      \tje\t0x298a25 <dg::event_runtime::EventRouter::dispatch(dg::story::OutputEvent const&)+0x525>",
+        "  2988e4:      \tmovq\t-0x38(%rbp), %rax",
+        "  2988e8:      \tmovq\t(%rax), %rdi",
+        "  2988eb:      \tmovq\t(%rdi), %rax",
+        "  2988ee:      \tmovq\t%rbx, %rsi",
+        "  2988f1:      \tcallq\t*0x10(%rax)",
+        "  2988f4:      \tjmp\t0x29889c <dg::event_runtime::EventRouter::dispatch(dg::story::OutputEvent const&)+0x39c>",
+        "  2988f6:      \tshrl\t%eax",
+        "  2988f8:      \ttestq\t%rax, %rax"
+      ]
+    },
+    {
+      "name": "EventRouter::dispatch presentation branch",
+      "range": [
+        "0x2986b4",
+        "0x2986f0"
+      ],
+      "lines": [
+        "  2986b4:      \tmovq\t-0x38(%rbp), %rax",
+        "  2986b8:      \tmovq\t0x10(%rax), %rdi",
+        "  2986bc:      \ttestq\t%rdi, %rdi",
+        "  2986bf:      \tje\t0x298824 <dg::event_runtime::EventRouter::dispatch(dg::story::OutputEvent const&)+0x324>",
+        "  2986c5:      \tmovq\t(%rdi), %rax",
+        "  2986c8:      \tmovl\t%r12d, %esi",
+        "  2986cb:      \tmovq\t%rbx, %rdx",
+        "  2986ce:      \tcallq\t*0x18(%rax)",
+        "  2986d1:      \ttestb\t%al, %al",
+        "  2986d3:      \tje\t0x298824 <dg::event_runtime::EventRouter::dispatch(dg::story::OutputEvent const&)+0x324>",
+        "  2986d9:      \tmovq\t-0x38(%rbp), %rax",
+        "  2986dd:      \tmovq\t0x10(%rax), %rdi",
+        "  2986e1:      \tmovq\t(%rdi), %rax",
+        "  2986e4:      \tmovl\t%r12d, %esi",
+        "  2986e7:      \tmovq\t%rbx, %rdx",
+        "  2986ea:      \tcallq\t*0x10(%rax)",
+        "  2986ed:      \tjmp\t0x29889c <dg::event_runtime::EventRouter::dispatch(dg::story::OutputEvent const&)+0x39c>"
+      ]
+    },
+    {
+      "name": "resume_external callback lambda",
+      "range": [
+        "0xc33e0",
+        "0xc33ee"
+      ],
+      "lines": [
+        "   c33e0:      \tpushq\t%rbp",
+        "   c33e1:      \tmovq\t%rsp, %rbp",
+        "   c33e4:      \tmovq\t0x8(%rdi), %rdi",
+        "   c33e8:      \tpopq\t%rbp",
+        "   c33e9:      \tjmp\t0xc1b30 <dg::ps4app::RuntimeEngine::Impl::resume_story_after_movie_wait()>",
+        "   c33ee:      \tnop"
+      ]
+    },
+    {
+      "name": "resume_story_after_movie_wait wait_reason check",
+      "range": [
+        "0xc1b30",
+        "0xc1bd1"
+      ],
+      "lines": [
+        "   c1b30:      \tpushq\t%rbp",
+        "   c1b31:      \tmovq\t%rsp, %rbp",
+        "   c1b34:      \tpushq\t%r15",
+        "   c1b36:      \tpushq\t%r14",
+        "   c1b38:      \tpushq\t%r12",
+        "   c1b3a:      \tpushq\t%rbx",
+        "   c1b3b:      \tsubq\t$0x80, %rsp",
+        "   c1b42:      \tmovq\t%rdi, %rbx",
+        "   c1b45:      \tmovq\t0x9a0(%rdi), %rdi",
+        "   c1b4c:      \ttestq\t%rdi, %rdi",
+        "   c1b4f:      \tje\t0xc1d79 <dg::ps4app::RuntimeEngine::Impl::resume_story_after_movie_wait()+0x249>",
+        "   c1b55:      \tcmpq\t$0x0, 0x9f0(%rbx)",
+        "   c1b5d:      \tje\t0xc1d79 <dg::ps4app::RuntimeEngine::Impl::resume_story_after_movie_wait()+0x249>",
+        "   c1b63:      \tcmpq\t$0x0, 0x9e8(%rbx)",
+        "   c1b6b:      \tje\t0xc1d79 <dg::ps4app::RuntimeEngine::Impl::resume_story_after_movie_wait()+0x249>",
+        "   c1b71:      \tcmpl\t$0x5, 0x178(%rdi)",
+        "   c1b78:      \tjne\t0xc1d79 <dg::ps4app::RuntimeEngine::Impl::resume_story_after_movie_wait()+0x249>",
+        "   c1b7e:      \tmovzbl\t0x1c8(%rdi), %eax",
+        "   c1b85:      \ttestb\t$0x1, %al",
+        "   c1b87:      \tje\t0xc1b9b <dg::ps4app::RuntimeEngine::Impl::resume_story_after_movie_wait()+0x6b>",
+        "   c1b89:      \tmovq\t0x1d0(%rdi), %rax",
+        "   c1b90:      \tcmpq\t$0x15, %rax",
+        "   c1b94:      \tje\t0xc1ba7 <dg::ps4app::RuntimeEngine::Impl::resume_story_after_movie_wait()+0x77>",
+        "   c1b96:      \tjmp\t0xc1d79 <dg::ps4app::RuntimeEngine::Impl::resume_story_after_movie_wait()+0x249>",
+        "   c1b9b:      \tshrl\t%eax",
+        "   c1b9d:      \tcmpq\t$0x15, %rax",
+        "   c1ba1:      \tjne\t0xc1d79 <dg::ps4app::RuntimeEngine::Impl::resume_story_after_movie_wait()+0x249>",
+        "   c1ba7:      \taddq\t$0x1c8, %rdi            # imm = 0x1C8",
+        "   c1bae:      \tleaq\t0x56dcc8(%rip), %rcx    # 0x62f87d <num_acb_idx_bits_table+0x13b35>",
+        "   c1bb5:      \tmovl\t$0x15, %r8d",
+        "   c1bbb:      \txorl\t%esi, %esi",
+        "   c1bbd:      \tmovq\t$-0x1, %rdx",
+        "   c1bc4:      \tcallq\t0xad560 <std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::compare(unsigned long, unsigned long, char const*, unsigned long) const>",
+        "   c1bc9:      \ttestl\t%eax, %eax",
+        "   c1bcb:      \tjne\t0xc1d79 <dg::ps4app::RuntimeEngine::Impl::resume_story_after_movie_wait()+0x249>",
+        "   c1bd1:      \tmovq\t0x9a0(%rbx), %rdi"
+      ]
+    }
+  ]
+}

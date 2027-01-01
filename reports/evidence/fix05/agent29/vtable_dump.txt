@@ -1,0 +1,25 @@
+rela entries 9944
+vtable 0x79af80
+sym+0x00 vaddr=0x79af80: 0x0 
+sym+0x08 vaddr=0x79af88: 0x79b0a0 typeinfo for dg::ps4app::MoviePresentationService
+sym+0x10 vaddr=0x79af90: 0xcb660 dg::ps4app::MoviePresentationService::~MoviePresentationService()
+sym+0x18 vaddr=0x79af98: 0xcb7b0 dg::ps4app::MoviePresentationService::~MoviePresentationService()
+sym+0x20 vaddr=0x79afa0: 0xcc2e0 dg::ps4app::MoviePresentationService::on_presentation_event(dg::event_runtime::RouteCategory, dg::story::OutputEvent const&)
+sym+0x28 vaddr=0x79afa8: 0xcc2b0 dg::ps4app::MoviePresentationService::accepts_presentation_event(dg::event_runtime::RouteCategory, dg::story::OutputEvent const&) const
+sym+0x30 vaddr=0x79afb0: 0xcdae0 dg::ps4app::MoviePresentationService::accepts_dialogue_event(dg::story::OutputEvent const&) const
+sym+0x38 vaddr=0x79afb8: 0xcdbe0 dg::ps4app::MoviePresentationService::on_dialogue_event(dg::story::OutputEvent const&)
+sym+0x40 vaddr=0x79afc0: 0xfffffffffffffff8 
+sym+0x48 vaddr=0x79afc8: 0x79b0a0 typeinfo for dg::ps4app::MoviePresentationService
+sym+0x50 vaddr=0x79afd0: 0xcb7a0 non-virtual thunk to dg::ps4app::MoviePresentationService::~MoviePresentationService()
+sym+0x58 vaddr=0x79afd8: 0xcb7e0 non-virtual thunk to dg::ps4app::MoviePresentationService::~MoviePresentationService()
+sym+0x60 vaddr=0x79afe0: 0xcdcd0 non-virtual thunk to dg::ps4app::MoviePresentationService::on_dialogue_event(dg::story::OutputEvent const&)
+sym+0x68 vaddr=0x79afe8: 0xcdb60 non-virtual thunk to dg::ps4app::MoviePresentationService::accepts_dialogue_event(dg::story::OutputEvent const&) const
+sym+0x70 vaddr=0x79aff0: 0x622eb2 
+sym+0x78 vaddr=0x79aff8: 0x65827b 
+sym+0x80 vaddr=0x79b000: 0x61c1a1 
+sym+0x88 vaddr=0x79b008: 0x6461d0 
+sym+0x90 vaddr=0x79b010: 0x66a713 
+sym+0x98 vaddr=0x79b018: 0x629fd1 
+sym+0xa0 vaddr=0x79b020: 0x63a7f1 
+sym+0xa8 vaddr=0x79b028: 0x66f416 
+typeinfo 0x79b0a0 _ZTIN2dg6ps4app24MoviePresentationServiceE

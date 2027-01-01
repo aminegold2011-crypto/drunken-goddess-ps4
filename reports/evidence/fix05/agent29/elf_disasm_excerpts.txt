@@ -1,0 +1,166 @@
+=== MoviePresentationService ctor vptr stores [0xcb560..0xcb5c1] ===
+   cb560:      	pushq	%rbp
+   cb561:      	movq	%rsp, %rbp
+   cb564:      	pushq	%rbx
+   cb565:      	pushq	%rax
+   cb566:      	leaq	0x6cfa13(%rip), %rax    # 0x79af80 <vtable for dg::ps4app::MoviePresentationService>
+   cb56d:      	leaq	0x10(%rax), %rcx
+   cb571:      	movq	%rcx, (%rdi)
+   cb574:      	addq	$0x50, %rax
+   cb578:      	movq	%rax, 0x8(%rdi)
+   cb57c:      	movq	%rsi, 0x10(%rdi)
+   cb580:      	movq	0x20(%rdx), %rax
+   cb584:      	testq	%rax, %rax
+   cb587:      	je	0xcb59c <dg::ps4app::MoviePresentationService::MoviePresentationService(dg::runtime::VideoService*, std::__1::function<bool (std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)>)+0x3c>
+   cb589:      	cmpq	%rdx, %rax
+   cb58c:      	je	0xcb5a6 <dg::ps4app::MoviePresentationService::MoviePresentationService(dg::runtime::VideoService*, std::__1::function<bool (std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)>)+0x46>
+   cb58e:      	movq	%rax, 0x40(%rdi)
+   cb592:      	movq	$0x0, 0x20(%rdx)
+   cb59a:      	jmp	0xcb5c1 <dg::ps4app::MoviePresentationService::MoviePresentationService(dg::runtime::VideoService*, std::__1::function<bool (std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)>)+0x61>
+   cb59c:      	movq	$0x0, 0x40(%rdi)
+   cb5a4:      	jmp	0xcb5c1 <dg::ps4app::MoviePresentationService::MoviePresentationService(dg::runtime::VideoService*, std::__1::function<bool (std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)>)+0x61>
+   cb5a6:      	leaq	0x20(%rdi), %rsi
+   cb5aa:      	movq	%rsi, 0x40(%rdi)
+   cb5ae:      	movq	0x20(%rdx), %rax
+   cb5b2:      	movq	(%rax), %rcx
+   cb5b5:      	movq	%rdi, %rbx
+   cb5b8:      	movq	%rax, %rdi
+   cb5bb:      	callq	*0x18(%rcx)
+   cb5be:      	movq	%rbx, %rdi
+   cb5c1:      	movq	$0x0, 0x70(%rdi)
+
+=== RuntimeEngine::Impl::initialize movie_service wiring [0xbe140..0xbe1fe] ===
+   be140:      	cmpq	$0x0, 0x9a0(%rbx)
+   be148:      	je	0xbe1fe <dg::ps4app::RuntimeEngine::Impl::initialize(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)+0x2d6e>
+   be14e:      	leaq	0x1538(%rbx), %rsi
+   be155:      	leaq	0x80(%rbx), %rdx
+   be15c:      	leaq	-0x680(%rbp), %r14
+   be163:      	movq	%r14, %rdi
+   be166:      	callq	0xc6080 <std::__1::__unique_if<dg::ps4app::MoviePresentationService>::__unique_single std::__1::make_unique<dg::ps4app::MoviePresentationService, dg::runtime::VideoService*&, std::__1::function<bool (std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)>&>(dg::runtime::VideoService*&, std::__1::function<bool (std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)>&)>
+   be16b:      	leaq	0x9f8(%rbx), %rdi
+   be172:      	movq	%r14, %rsi
+   be175:      	callq	0xc6160 <std::__1::unique_ptr<dg::ps4app::MoviePresentationService, std::__1::default_delete<dg::ps4app::MoviePresentationService>>::operator=(std::__1::unique_ptr<dg::ps4app::MoviePresentationService, std::__1::default_delete<dg::ps4app::MoviePresentationService>>&&)>
+   be17a:      	movq	%r14, %rdi
+   be17d:      	callq	0xc3980 <std::__1::unique_ptr<dg::ps4app::MoviePresentationService, std::__1::default_delete<dg::ps4app::MoviePresentationService>>::~unique_ptr()>
+   be182:      	movq	0x9f8(%rbx), %rdi
+   be189:      	leaq	0x6dcc90(%rip), %rax    # 0x79ae20 <vtable for std::__1::__function::__func<dg::ps4app::RuntimeEngine::Impl::initialize(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)::$_1, std::__1::allocator<dg::ps4app::RuntimeEngine::Impl::initialize(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)::$_1>, void ()>+0x10>
+   be190:      	movq	%rax, -0x6c0(%rbp)
+   be197:      	movq	%rbx, -0x6b8(%rbp)
+   be19e:      	leaq	-0x6c0(%rbp), %r14
+   be1a5:      	movq	%r14, -0x6a0(%rbp)
+   be1ac:      	movq	%r14, %rsi
+   be1af:      	callq	0xcdce0 <dg::ps4app::MoviePresentationService::setResumeExternalCallback(std::__1::function<void ()>)>
+   be1b4:      	movq	-0x6a0(%rbp), %rdi
+   be1bb:      	cmpq	%r14, %rdi
+   be1be:      	je	0xbe1cc <dg::ps4app::RuntimeEngine::Impl::initialize(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)+0x2d3c>
+   be1c0:      	movl	$0x28, %eax
+   be1c5:      	testq	%rdi, %rdi
+   be1c8:      	jne	0xbe1d1 <dg::ps4app::RuntimeEngine::Impl::initialize(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)+0x2d41>
+   be1ca:      	jmp	0xbe1d7 <dg::ps4app::RuntimeEngine::Impl::initialize(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)+0x2d47>
+   be1cc:      	movl	$0x20, %eax
+   be1d1:      	movq	(%rdi), %rcx
+   be1d4:      	callq	*(%rcx,%rax)
+   be1d7:      	movq	0x9e8(%rbx), %rax
+   be1de:      	movq	0x9f8(%rbx), %rcx
+   be1e5:      	movq	%rcx, 0x10(%rax)
+   be1e9:      	leaq	0x8(%rcx), %rdx
+   be1ed:      	testq	%rcx, %rcx
+   be1f0:      	cmoveq	%rcx, %rdx
+   be1f4:      	movq	%rdx, (%rax)
+   be1f7:      	movb	$0x1, 0x338(%rbx)
+   be1fe:      	cmpb	$0x1, 0x177(%rbx)
+
+=== FrameStepper::tick movie_service->tick [0xbb2d5..0xbb2f3] ===
+   bb2d5:      	movq	0x9f8(%rbx), %rdi
+   bb2dc:      	testq	%rdi, %rdi
+   bb2df:      	je	0xbb2f3 <dg::ps4app::RuntimeEngine::Impl::FrameStepper::tick(dg::ps4app::RuntimeEngine::Impl&, double)+0x173>
+   bb2e1:      	movsd	-0x20(%rbp), %xmm0
+   bb2e6:      	callq	0xcdd70 <dg::ps4app::MoviePresentationService::tick(double)>
+   bb2eb:      	movq	%rbx, %rdi
+   bb2ee:      	callq	0xbb300 <dg::ps4app::RuntimeEngine::Impl::sync_story_router_status()>
+   bb2f3:      	addq	$0x78, %rsp
+
+=== EventRouter::dispatch dialogue branch [0x2988c3..0x2988fa] ===
+  2988c3:      	movq	-0x38(%rbp), %rax
+  2988c7:      	movq	(%rax), %rdi
+  2988ca:      	testq	%rdi, %rdi
+  2988cd:      	je	0x298a25 <dg::event_runtime::EventRouter::dispatch(dg::story::OutputEvent const&)+0x525>
+  2988d3:      	movq	(%rdi), %rax
+  2988d6:      	movq	%rbx, %rsi
+  2988d9:      	callq	*0x18(%rax)
+  2988dc:      	testb	%al, %al
+  2988de:      	je	0x298a25 <dg::event_runtime::EventRouter::dispatch(dg::story::OutputEvent const&)+0x525>
+  2988e4:      	movq	-0x38(%rbp), %rax
+  2988e8:      	movq	(%rax), %rdi
+  2988eb:      	movq	(%rdi), %rax
+  2988ee:      	movq	%rbx, %rsi
+  2988f1:      	callq	*0x10(%rax)
+  2988f4:      	jmp	0x29889c <dg::event_runtime::EventRouter::dispatch(dg::story::OutputEvent const&)+0x39c>
+  2988f6:      	shrl	%eax
+  2988f8:      	testq	%rax, %rax
+
+=== EventRouter::dispatch presentation branch [0x2986b4..0x2986f0] ===
+  2986b4:      	movq	-0x38(%rbp), %rax
+  2986b8:      	movq	0x10(%rax), %rdi
+  2986bc:      	testq	%rdi, %rdi
+  2986bf:      	je	0x298824 <dg::event_runtime::EventRouter::dispatch(dg::story::OutputEvent const&)+0x324>
+  2986c5:      	movq	(%rdi), %rax
+  2986c8:      	movl	%r12d, %esi
+  2986cb:      	movq	%rbx, %rdx
+  2986ce:      	callq	*0x18(%rax)
+  2986d1:      	testb	%al, %al
+  2986d3:      	je	0x298824 <dg::event_runtime::EventRouter::dispatch(dg::story::OutputEvent const&)+0x324>
+  2986d9:      	movq	-0x38(%rbp), %rax
+  2986dd:      	movq	0x10(%rax), %rdi
+  2986e1:      	movq	(%rdi), %rax
+  2986e4:      	movl	%r12d, %esi
+  2986e7:      	movq	%rbx, %rdx
+  2986ea:      	callq	*0x10(%rax)
+  2986ed:      	jmp	0x29889c <dg::event_runtime::EventRouter::dispatch(dg::story::OutputEvent const&)+0x39c>
+
+=== resume_external callback lambda [0xc33e0..0xc33ee] ===
+   c33e0:      	pushq	%rbp
+   c33e1:      	movq	%rsp, %rbp
+   c33e4:      	movq	0x8(%rdi), %rdi
+   c33e8:      	popq	%rbp
+   c33e9:      	jmp	0xc1b30 <dg::ps4app::RuntimeEngine::Impl::resume_story_after_movie_wait()>
+   c33ee:      	nop
+
+=== resume_story_after_movie_wait wait_reason check [0xc1b30..0xc1bd1] ===
+   c1b30:      	pushq	%rbp
+   c1b31:      	movq	%rsp, %rbp
+   c1b34:      	pushq	%r15
+   c1b36:      	pushq	%r14
+   c1b38:      	pushq	%r12
+   c1b3a:      	pushq	%rbx
+   c1b3b:      	subq	$0x80, %rsp
+   c1b42:      	movq	%rdi, %rbx
+   c1b45:      	movq	0x9a0(%rdi), %rdi
+   c1b4c:      	testq	%rdi, %rdi
+   c1b4f:      	je	0xc1d79 <dg::ps4app::RuntimeEngine::Impl::resume_story_after_movie_wait()+0x249>
+   c1b55:      	cmpq	$0x0, 0x9f0(%rbx)
+   c1b5d:      	je	0xc1d79 <dg::ps4app::RuntimeEngine::Impl::resume_story_after_movie_wait()+0x249>
+   c1b63:      	cmpq	$0x0, 0x9e8(%rbx)
+   c1b6b:      	je	0xc1d79 <dg::ps4app::RuntimeEngine::Impl::resume_story_after_movie_wait()+0x249>
+   c1b71:      	cmpl	$0x5, 0x178(%rdi)
+   c1b78:      	jne	0xc1d79 <dg::ps4app::RuntimeEngine::Impl::resume_story_after_movie_wait()+0x249>
+   c1b7e:      	movzbl	0x1c8(%rdi), %eax
+   c1b85:      	testb	$0x1, %al
+   c1b87:      	je	0xc1b9b <dg::ps4app::RuntimeEngine::Impl::resume_story_after_movie_wait()+0x6b>
+   c1b89:      	movq	0x1d0(%rdi), %rax
+   c1b90:      	cmpq	$0x15, %rax
+   c1b94:      	je	0xc1ba7 <dg::ps4app::RuntimeEngine::Impl::resume_story_after_movie_wait()+0x77>
+   c1b96:      	jmp	0xc1d79 <dg::ps4app::RuntimeEngine::Impl::resume_story_after_movie_wait()+0x249>
+   c1b9b:      	shrl	%eax
+   c1b9d:      	cmpq	$0x15, %rax
+   c1ba1:      	jne	0xc1d79 <dg::ps4app::RuntimeEngine::Impl::resume_story_after_movie_wait()+0x249>
+   c1ba7:      	addq	$0x1c8, %rdi            # imm = 0x1C8
+   c1bae:      	leaq	0x56dcc8(%rip), %rcx    # 0x62f87d <num_acb_idx_bits_table+0x13b35>
+   c1bb5:      	movl	$0x15, %r8d
+   c1bbb:      	xorl	%esi, %esi
+   c1bbd:      	movq	$-0x1, %rdx
+   c1bc4:      	callq	0xad560 <std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::compare(unsigned long, unsigned long, char const*, unsigned long) const>
+   c1bc9:      	testl	%eax, %eax
+   c1bcb:      	jne	0xc1d79 <dg::ps4app::RuntimeEngine::Impl::resume_story_after_movie_wait()+0x249>
+   c1bd1:      	movq	0x9a0(%rbx), %rdi
+

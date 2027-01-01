@@ -1,0 +1,32 @@
+fix05 agent-29 independent host verification (branch agent-29/help-fix05 = origin/fix05-a16 923f2ab5)
+Host compiler: C:/mingw64/bin/g++.exe (MinGW-w64 14.2.0), CMake 3.31.6, Ninja 1.13.2
+Configure: DG_VIDEO_ENABLE_FFMPEG=OFF DG_VIDEO_ENABLE_OPENH264=ON DG_VIDEO_ENABLE_AAC=ON
+Host libs:
+  libdg_openh264.a a3fe5980000321662d3c3baabe3454ca992315cf4fad069473d7c31115fa0c73
+  libdg_aac.a 0e28f4d5e7c3b96d1f4c2c5711f9449bcdad4d384961897ca4a7a973695ffb2e
+Environment: DG_VIDEO_ORIGINAL_DIR=<work>/fix05_a29/orig_videos/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie
+             DG_FIX05_LOGO_MP4=<same>/Logo/T_PRERENDER_OP_EN.mp4
+             DG_VIDEO_ENABLE_OPENH264=ON
+
+dg_event_runtime_tests: rc=0 :: [==========] 91 test(s) run, 0 failed
+dg_movie_audio_playback_tests: rc=0 :: checks=9721 failures=0
+dg_movie_audio_runtime_tests: rc=0 :: [SKIP] DG_MOVIE_AUDIO_PCM_DIR not set
+dg_movie_audio_source_tests: rc=0 :: checks=13316 failures=0
+dg_movie_audio_tests: rc=0 :: PASS 2623 checks, 0 failures
+dg_ps4_app_tests: rc=0 :: dg_ps4_app_tests: all checks passed
+dg_ps4_boot_logo_present_tests: rc=0 :: dg_ps4_boot_logo_present_tests: PASS checks=126
+dg_ps4_boot_logo_video_tests: rc=0 :: dg_ps4_boot_logo_video_tests: PASS checks=168
+dg_ps4_entry_real_flow_tests: rc=0 :: dg_ps4_entry_real_flow_tests: PASS log=C:/Users/RDP/AppData/Local/Temp/dg_p91_entry_flow_2645145982700/entry_telemetry.log
+dg_ps4_runtime_engine_tests: rc=0 :: dg_ps4_runtime_engine_tests: PASS
+dg_ps4_video_presentation_tests: rc=0 :: [PASS] dg_ps4_video_presentation_tests
+dg_runtime_tests: rc=0 :: ALL TESTS PASSED
+dg_video_ps4_tests: rc=0 :: PASS 4837 checks
+dg_video_tests: rc=0 :: PASS: 1117 checks
+dg_ps4_movie_command_routing_tests: rc=0 :: dg_ps4_movie_command_routing_tests: PASS checks=799
+dg_video_ps4_tests key lines:
+  aac-original-movies: movies=85 with_audio=84 without_audio=1 non_lc=0 failed=0 access_units=16642 pcm_frames=16916800 hash64=57d6d32059f9047e elapsed_ms=1391
+  ps4_openh264_real_movies: skipped (DG_VIDEO_MOVIE_DIR unset)
+  [ OK ] ps4_openh264_real_movies
+  original-movies: movies=85 failed_movies=0 bframe_movies=1 frames_decoded=1665 elapsed_ms=72499
+  [ OK ] ps4_openh264_original_movies
+  PASS 4837 checks

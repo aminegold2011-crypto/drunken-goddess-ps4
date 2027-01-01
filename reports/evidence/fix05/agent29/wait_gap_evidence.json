@@ -1,0 +1,88 @@
+{
+  "schema": "dgps4.fix05.agent29.wait-gap/1",
+  "story_bundle": {
+    "path": "analysis/gameplay/story_bundle.json",
+    "sha256": "07185bc0632f4bceee3849624b2385bfb8a5233f96ec7f51a8c7437f9c444e70",
+    "scripts": 126
+  },
+  "non_movie_external_wait_counts": {
+    "BCS_ChobiCommand_WaitPickKeyItems": {
+      "nodes": 2,
+      "scripts": [
+        "cs_event_110_00",
+        "cs_event_goddessfragment_00"
+      ],
+      "vm_wait_reason": "wait_pick_key_items"
+    },
+    "BCS_ChobiCommand_WaitSelectGlass": {
+      "nodes": 4,
+      "scripts": [
+        "cs_battle_glass_wait_select",
+        "cs_event_000_01",
+        "cs_event_230_00",
+        "cs_search_bardrink"
+      ],
+      "vm_wait_reason": "wait_select_glass"
+    },
+    "BCS_ChobiCommand_WaitCameraFade": {
+      "nodes": 3,
+      "scripts": [
+        "cs_event_040_01",
+        "cs_event_070_01",
+        "cs_event_220_01"
+      ],
+      "vm_wait_reason": "wait_camera_fade"
+    },
+    "BCS_ChobiCommand_WaitEvent": {
+      "nodes": 1,
+      "scripts": [
+        "cs_event_000_00"
+      ],
+      "vm_wait_reason": "wait_event"
+    }
+  },
+  "code_references": {
+    "runtime_engine.cpp:992": "policy.auto_resume_external = false;",
+    "runtime_engine.cpp:1038": "if (story_vm->wait_reason() != \"wait_fullscreen_movie\") return;",
+    "movie_presentation_service.cpp:324-327": "accepts_dialogue_event returns isMovieWaitKind(event.kind) (wait_fullscreen_movie | wait_movie_time only)",
+    "vm.cpp:645-664": "WaitEvent/WaitPickKeyItems/WaitSelectGlass/WaitCameraFade enter WaitingExternal with reasons wait_event / wait_pick_key_items / wait_select_glass / wait_camera_fade",
+    "pre_a39_baseline": "50a60f91 RuntimeEngine used default ScriptRunPolicy (auto_resume_external=true per runtime_adapter.hpp:30), so drive_vm_to_completion resumed external waits immediately."
+  },
+  "repro_external_wait": {
+    "source": "reports/evidence/fix05/agent29/repro_external_wait.cpp",
+    "binary_sha256": "8a8cc8930bc2275f73bad8c172eaa360f7c9b003f68c7e229bc08dcb1ec1bae9",
+    "command": "repro_external_wait.exe (RuntimeEngine, repo_root=C:/dgps4-a29/repo, 600 ticks at 1/60s per script)",
+    "output": [
+      "engine: story_loaded=1 scripts=126 movie_routing_enabled=1 video_manifest_loaded=0",
+      "case: script=/Game/Bacchus/EventScript/Event/EVENT_110/CS_EVENT_110_00 expected_wait=wait_pick_key_items ran=1 err='' after_run[waiting=1 reason=wait_pick_key_items finished=0] after_600_ticks[waiting=1 reason=wait_pick_key_items finished=0] progressed_or_resolved=NO(stalled)",
+      "case: script=/Game/Bacchus/EventScript/Event/EVENT_GoddessFragment/CS_EVENT_GoddessFragment_00 expected_wait=wait_pick_key_items ran=1 err='' after_run[waiting=1 reason=wait_pick_key_items finished=0] after_600_ticks[waiting=1 reason=wait_pick_key_items finished=0] progressed_or_resolved=NO(stalled)",
+      "case: script=/Game/Bacchus/EventScript/Battle/CS_Battle_Glass_Wait_Select expected_wait=wait_select_glass ran=1 err='' after_run[waiting=1 reason=wait_select_glass finished=0] after_600_ticks[waiting=1 reason=wait_select_glass finished=0] progressed_or_resolved=NO(stalled)",
+      "case: script=/Game/Bacchus/EventScript/Event/EVENT_000/CS_EVENT_000_01 expected_wait=wait_select_glass ran=1 err='' after_run[waiting=1 reason=wait_select_glass finished=0] after_600_ticks[waiting=1 reason=wait_select_glass finished=0] progressed_or_resolved=NO(stalled)",
+      "case: script=/Game/Bacchus/EventScript/Event/EVENT_230/CS_EVENT_230_00 expected_wait=wait_select_glass ran=1 err='' after_run[waiting=1 reason=wait_select_glass finished=0] after_600_ticks[waiting=1 reason=wait_select_glass finished=0] progressed_or_resolved=NO(stalled)",
+      "case: script=/Game/Bacchus/EventScript/Search/CS_Search_BarDrink expected_wait=wait_select_glass ran=1 err='' after_run[waiting=1 reason=wait_select_glass finished=0] after_600_ticks[waiting=1 reason=wait_select_glass finished=0] progressed_or_resolved=NO(stalled)",
+      "case: script=/Game/Bacchus/EventScript/Event/EVENT_040/CS_EVENT_040_01 expected_wait=wait_camera_fade ran=1 err='' after_run[waiting=1 reason=wait_camera_fade finished=0] after_600_ticks[waiting=1 reason=wait_camera_fade finished=0] progressed_or_resolved=NO(stalled)",
+      "case: script=/Game/Bacchus/EventScript/Event/EVENT_070/CS_EVENT_070_01 expected_wait=wait_camera_fade ran=1 err='' after_run[waiting=1 reason=wait_camera_fade finished=0] after_600_ticks[waiting=1 reason=wait_camera_fade finished=0] progressed_or_resolved=NO(stalled)",
+      "case: script=/Game/Bacchus/EventScript/Event/EVENT_220/CS_EVENT_220_01 expected_wait=wait_camera_fade ran=1 err='' after_run[waiting=1 reason=wait_camera_fade finished=0] after_600_ticks[waiting=1 reason=wait_camera_fade finished=0] progressed_or_resolved=NO(stalled)",
+      "case: script=/Game/Bacchus/EventScript/Event/EVENT_000/CS_EVENT_000_00 expected_wait=wait_event ran=1 err='' after_run[waiting=1 reason=wait_event finished=0] after_600_ticks[waiting=1 reason=wait_event finished=0] progressed_or_resolved=NO(stalled)",
+      "summary: stalled=10/10"
+    ]
+  },
+  "repro_wait_policy": {
+    "source": "reports/evidence/fix05/agent29/repro_wait_policy.cpp",
+    "binary_sha256": "262f62391c5a838c26a1948e368623a5b8b2615cff1f6c07c180cf9e36b02125",
+    "command": "repro_wait_policy.exe (ScriptVm+RuntimeAdapter, fresh VM per policy per script)",
+    "output": [
+      "script=/Game/Bacchus/EventScript/Event/EVENT_110/CS_EVENT_110_00 default_policy[finished=1 status=Finished reason=] engine_policy[finished=0 status=WaitingExternal reason=wait_pick_key_items]",
+      "script=/Game/Bacchus/EventScript/Event/EVENT_GoddessFragment/CS_EVENT_GoddessFragment_00 default_policy[finished=1 status=Finished reason=] engine_policy[finished=0 status=WaitingExternal reason=wait_pick_key_items]",
+      "script=/Game/Bacchus/EventScript/Battle/CS_Battle_Glass_Wait_Select default_policy[finished=1 status=Finished reason=] engine_policy[finished=0 status=WaitingExternal reason=wait_select_glass]",
+      "script=/Game/Bacchus/EventScript/Event/EVENT_000/CS_EVENT_000_01 default_policy[finished=1 status=Finished reason=] engine_policy[finished=0 status=WaitingExternal reason=wait_select_glass]",
+      "script=/Game/Bacchus/EventScript/Event/EVENT_230/CS_EVENT_230_00 default_policy[finished=1 status=Finished reason=] engine_policy[finished=0 status=WaitingExternal reason=wait_select_glass]",
+      "script=/Game/Bacchus/EventScript/Search/CS_Search_BarDrink default_policy[finished=1 status=Finished reason=] engine_policy[finished=0 status=WaitingExternal reason=wait_select_glass]",
+      "script=/Game/Bacchus/EventScript/Event/EVENT_040/CS_EVENT_040_01 default_policy[finished=1 status=Finished reason=] engine_policy[finished=0 status=WaitingExternal reason=wait_camera_fade]",
+      "script=/Game/Bacchus/EventScript/Event/EVENT_070/CS_EVENT_070_01 default_policy[finished=1 status=Finished reason=] engine_policy[finished=0 status=WaitingExternal reason=wait_camera_fade]",
+      "script=/Game/Bacchus/EventScript/Event/EVENT_220/CS_EVENT_220_01 default_policy[finished=1 status=Finished reason=] engine_policy[finished=0 status=WaitingExternal reason=wait_camera_fade]",
+      "script=/Game/Bacchus/EventScript/Event/EVENT_000/CS_EVENT_000_00 default_policy[finished=1 status=Finished reason=] engine_policy[finished=0 status=WaitingExternal reason=wait_event]",
+      "summary: default_auto_resume_finished=10/10 engine_policy_finished=0/10"
+    ]
+  }
+}
