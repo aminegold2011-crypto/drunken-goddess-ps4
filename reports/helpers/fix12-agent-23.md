@@ -230,7 +230,7 @@ Fresh detached worktree of `origin/agent-20/fix12` = `40da1a69ff747ada78e5dd8928
 - Added `reports/evidence/fix12/agent-23/round4/`:
   - `verification.json` (structured baseline/post-refresh counts, hashes, fresh-vs-golden comparisons, commands summary),
   - `probe_40da1a69.json` (61/61 probe v2 output on the fresh 40da1a69 build),
-  - `ctest_baseline_40da1a69.log` + `ctest_baseline_summary.txt`, `ctest_after_pin_refresh_summary.txt`,
+  - `ctest_baseline_40da1a69.txt` + `ctest_baseline_summary.txt`, `ctest_after_pin_refresh_summary.txt`,
   - `p20_audit_before_refresh.json`, `p20_audit_after_refresh.json`, `p07_offline_40da1a69.txt`, `par03_boundary_40da1a69.txt`,
   - `pin_refresh_text.patch` (text-anchor patch for the 8 test files; golden blobs come from `a44c4bd2`),
   - `residuals_round4.txt`, `commands_round4.txt`.
