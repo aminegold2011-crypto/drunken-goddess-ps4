@@ -1,0 +1,54 @@
+=== CS_EVENT_100_00 execution ===
+finished=1 faulted=0 steps=74 timer_steps=68 advances=6 events=35
+  ev[00] kind=script_started
+  ev[01] kind=set_bgm_volume has_volume=1 volume=0.000000 duration=1.500000
+  ev[02] kind=wait seconds=1.500000
+  ev[03] kind=play_se
+  ev[04] kind=wait seconds=1.500000
+  ev[05] kind=change_comic_image
+  ev[06] kind=move_comic_image
+  ev[07] kind=play_bgm
+  ev[08] kind=set_bgm_volume has_volume=0 volume=-1.000000 duration=0.000000
+  ev[09] kind=run_script
+  ev[10] kind=script_started
+  ev[11] kind=hide_comic_black_out
+  ev[12] kind=script_finished
+  ev[13] kind=wait seconds=0.300000
+  ev[14] kind=dialogue auto=0
+  ev[15] kind=dialogue auto=0
+  ev[16] kind=dialogue auto=0
+  ev[17] kind=dialogue auto=0
+  ev[18] kind=run_script
+  ev[19] kind=script_started
+  ev[20] kind=dialogue auto=0
+  ev[21] kind=fade_out duration=0.000000
+  ev[22] kind=end_comic
+  ev[23] kind=wait seconds=1.350000
+  ev[24] kind=script_finished
+  ev[25] kind=achieve_ending ending_id=2
+  ev[26] kind=show_ending
+  ev[27] kind=fade_in duration=0.500000
+  ev[28] kind=set_bgm_volume has_volume=1 volume=0.300000 duration=0.300000
+  ev[29] kind=wait seconds=2.000000
+  ev[30] kind=wait_next
+  ev[31] kind=hide_ending
+  ev[32] kind=retry_from_search_on_retry
+  ev[33] kind=show_growth_screen
+  ev[34] kind=script_finished
+=== tick timeline (tick 2 = script start) ===
+  tick=2 presentation show_widget | WB_Ending_Kari
+  tick=2 presentation set_text | WB_Ending_Kari.EndingID=2
+  tick=2 presentation set_text | WB_Ending_Kari.Message=Ending ID 2
+  tick=2 presentation set_text | WB_Ending_Kari.TextBlock_EndingID=Ending ID 2
+  tick=2 presentation show_widget | WB_GameOver
+  tick=2 presentation hide_widget | WB_Ending_Kari
+  tick=2 presentation bgm_volume | 0.00
+  tick=231 presentation camera_fade | 0.00
+  tick=312 presentation show_widget | WB_Ending
+  tick=312 presentation set_text | WB_Ending.Heading=END_HEADING_BAD
+  tick=312 presentation set_text | WB_Ending.Name=END_010
+  tick=312 presentation audio | END_010_VOICE
+  tick=312 presentation camera_fade | 0.50
+  tick=312 presentation bgm_volume | 0.30
+  tick=438 presentation hide_widget | WB_Ending
+final achieved=[2] top=Ending_02

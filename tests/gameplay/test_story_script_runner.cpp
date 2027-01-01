@@ -1299,3 +1299,134 @@ DG_TEST(fix12_f7_gameover_state_decoded_ending_effects_use_clock) {
     DG_CHECK_EQ(runner->executions().size(), static_cast<std::size_t>(1));
     DG_CHECK_EQ(rig.progress->achieved_endings().size(), static_cast<std::size_t>(1));
 }
+
+// fix12 helper agent-41: independent timing coverage for the decoded ID-2
+// ending script CS_EVENT_100_00 (AchieveEnding 2, ShowEnding END_HEADING_BAD/
+// END_010/END_010_VOICE, T_ENDING_010, FadeIn 0.5, SetBGMVolume 0.3, Wait 2.0,
+// WaitNext, HideEnding). Ending_02 currently records the inherited
+// CS_Battle_GameOver call with decoded effects suppressed
+// (fix12_f7_ending_02_story_runner_matches_memory_runner); running
+// CS_EVENT_100_00 through the same SessionContext proves the wait/dialogue
+// timeline would order the ID-2 ending commands correctly once wired.
+DG_TEST(fix12_f7_event_100_ending_script_effects_timed) {
+    const auto library = bundle_library();
+    DG_CHECK(library != nullptr);
+    if (library == nullptr) {
+        return;
+    }
+    auto runner = std::make_shared<StoryScriptRunner>(library);
+    SessionRig rig(runner);
+    rig.session.enter_ending(rig.machine, 2);
+    rig.step();  // tick 1 (1/60 s)
+
+    auto presentation_count = [](const MemoryPresentationService& service,
+                                 std::string_view kind,
+                                 std::string_view detail) {
+        int count = 0;
+        for (const MemoryPresentationService::Event& event : service.events()) {
+            if (event.kind == kind && event.detail == detail) {
+                ++count;
+            }
+        }
+        return count;
+    };
+    auto presentation_index = [](const MemoryPresentationService& service,
+                                 std::string_view kind,
+                                 std::string_view detail) -> int {
+        const auto& events = service.events();
+        for (std::size_t i = 0; i < events.size(); ++i) {
+            if (events[i].kind == kind && events[i].detail == detail) {
+                return static_cast<int>(i);
+            }
+        }
+        return -1;
+    };
+
+    // Tick 1: decoded CS_EVENT_100_00 runs synchronously; immediate
+    // SetBGMVolume(Volume 0.0, Duration 1.5) fires, everything behind the
+    // waits stays queued.
+    rig.ctx().run_script("CS_EVENT_100_00", false);
+    const ScriptExecution* execution = runner->last_execution("CS_EVENT_100_00");
+    DG_CHECK(execution != nullptr);
+    if (execution != nullptr) {
+        DG_CHECK(execution->finished);
+        DG_CHECK(!execution->faulted);
+        DG_CHECK_EQ(execution->event_count("wait"), 5);
+        DG_CHECK_EQ(execution->event_count("wait_next"), 1);
+        DG_CHECK_EQ(execution->event_count("dialogue"), 5);
+        DG_CHECK_EQ(execution->event_count("achieve_ending"), 1);
+        DG_CHECK_EQ(execution->event_count("show_ending"), 1);
+        DG_CHECK_EQ(execution->event_count("hide_ending"), 1);
+        DG_CHECK_EQ(execution->event_count("set_bgm_volume"), 3);
+    }
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "bgm_volume", "0.00"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "camera_fade", "0.00"), 0);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_Ending"), 0);
+
+    // Wait 1.5 + Wait 1.5 + Wait 0.3 + 4 dialogue steps (4*0.1) + nested
+    // CS_Comic_Exit dialogue step (0.1) = 3.8 s (float32 0.3 adds 1.2e-8 s):
+    // CS_Comic_Exit FadeOut(0) is due at tick 230, not before.
+    rig.step(228);  // tick 229
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "camera_fade", "0.00"), 0);
+    rig.step(1);  // tick 230
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "camera_fade", "0.00"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_Ending"), 0);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "audio", "END_010_VOICE"), 0);
+
+    // Nested CS_Comic_Exit Wait 1.35 -> 5.15 s cumulative: AchieveEnding(2),
+    // ShowEnding (END_HEADING_BAD/END_010/END_010_VOICE), FadeIn(0.5) and
+    // SetBGMVolume(0.3) are due at tick 311 (not at 310).
+    rig.step(80);  // tick 310
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_Ending"), 0);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "audio", "END_010_VOICE"), 0);
+    rig.step(1);  // tick 311
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_Ending"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "set_text",
+                                   "WB_Ending.Heading=END_HEADING_BAD"),
+                1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "set_text",
+                                   "WB_Ending.Name=END_010"),
+                1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "audio", "END_010_VOICE"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "camera_fade", "0.50"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "bgm_volume", "0.30"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 0);
+    DG_CHECK(!rig.presentation->has("audio", "END_000_VOICE"));
+    DG_CHECK(!rig.presentation->has("set_text", "WB_Ending.Name=END_000"));
+    const int show_ending_index =
+        presentation_index(*rig.presentation, "show_widget", "WB_Ending");
+    const int fade_in_index =
+        presentation_index(*rig.presentation, "camera_fade", "0.50");
+    const int bgm_index =
+        presentation_index(*rig.presentation, "bgm_volume", "0.30");
+    DG_CHECK(show_ending_index >= 0);
+    DG_CHECK(show_ending_index < fade_in_index);
+    DG_CHECK(fade_in_index < bgm_index);
+
+    // Wait 2.0 + WaitNext step 0.1 -> HideEnding due at tick 437 (not 436).
+    rig.step(125);  // tick 436
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 0);
+    rig.step(1);  // tick 437
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 1);
+    const int hide_ending_index =
+        presentation_index(*rig.presentation, "hide_widget", "WB_Ending");
+    DG_CHECK(show_ending_index < hide_ending_index);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_Ending"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "audio", "END_010_VOICE"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "camera_fade", "0.50"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "bgm_volume", "0.30"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "bgm_volume", "0.00"), 1);
+    // Idempotence: further ticks/pumps do not re-apply anything.
+    rig.step(20);
+    rig.session.pump(rig.machine);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "bgm_volume", "0.30"), 1);
+    DG_CHECK_EQ(std::string(rig.machine.top_name()), std::string("Ending_02"));
+    DG_CHECK_EQ(runner->executions().size(), static_cast<std::size_t>(2));
+    // Ending_02 explicit AchieveEnding(2) + CS_EVENT_100_00 AchieveEnding(2)
+    // dedupe in MemoryProgressService: only ending 2 recorded.
+    DG_CHECK_EQ(rig.progress->achieved_endings().size(), static_cast<std::size_t>(1));
+    if (!rig.progress->achieved_endings().empty()) {
+        DG_CHECK_EQ(rig.progress->achieved_endings()[0], 2);
+    }
+}

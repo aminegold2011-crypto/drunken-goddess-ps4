@@ -1,0 +1,1323 @@
+{
+  "agent": 41,
+  "task": "fix12",
+  "source": "analysis/gameplay/story_bundle.json",
+  "source_sha256": "07185bc0632f4bceee3849624b2385bfb8a5233f96ec7f51a8c7437f9c444e70",
+  "original_exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "note": "decoded command data is the static recovered bundle; no live capture"
+  },
+  "scripts": {
+    "CS_Battle_GameOver": {
+      "script_id": "cs_battle_gameover",
+      "counts": {
+        "nodes": 20,
+        "roots": 1,
+        "commands": 19,
+        "conditions": 0,
+        "entry_nodes": 19,
+        "properties": 15,
+        "references": 19,
+        "localization_refs": 3
+      },
+      "timeline": [
+        {
+          "top_level_order": 0,
+          "export_index": 6,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 1,
+          "export_index": 7,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 2,
+          "export_index": 8,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 3,
+          "export_index": 11,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 4,
+          "export_index": 12,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 5,
+          "export_index": 0,
+          "class_name": "BCS_ChobiCommand_AchieveEnding",
+          "event_kind": "command",
+          "properties": {
+            "EndingID": 1
+          }
+        },
+        {
+          "top_level_order": 6,
+          "export_index": 13,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 7,
+          "export_index": 4,
+          "class_name": "BCS_ChobiCommand_ShowEnding",
+          "event_kind": "command",
+          "properties": {
+            "FadeSeconds": 0.3,
+            "Heading": "END_HEADING_BAD",
+            "Name": "END_000",
+            "Voice": "END_000_VOICE"
+          }
+        },
+        {
+          "top_level_order": 8,
+          "export_index": 1,
+          "class_name": "BCS_ChobiCommand_FadeIn",
+          "event_kind": "fade_in",
+          "properties": {
+            "Duration": 0.5
+          }
+        },
+        {
+          "top_level_order": 9,
+          "export_index": 14,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 10,
+          "export_index": 15,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 11,
+          "export_index": 3,
+          "class_name": "BCS_ChobiCommand_SetBGMVolume",
+          "event_kind": "set_bgm_volume",
+          "properties": {
+            "Duration": 0.3,
+            "Volume": 0.3
+          }
+        },
+        {
+          "top_level_order": 12,
+          "export_index": 16,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 13,
+          "export_index": 18,
+          "class_name": "CBS_Command_Wait",
+          "event_kind": "wait",
+          "properties": {
+            "Seconds": 2.0
+          }
+        },
+        {
+          "top_level_order": 14,
+          "export_index": 17,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 15,
+          "export_index": 5,
+          "class_name": "BCS_ChobiCommand_WaitNext",
+          "event_kind": "wait_next",
+          "properties": {}
+        },
+        {
+          "top_level_order": 16,
+          "export_index": 9,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 17,
+          "export_index": 10,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 18,
+          "export_index": 2,
+          "class_name": "BCS_ChobiCommand_HideEnding",
+          "event_kind": "command",
+          "properties": {
+            "FadeSeconds": 0.3
+          }
+        }
+      ]
+    },
+    "CS_Battle_Lose": {
+      "script_id": "cs_battle_lose",
+      "counts": {
+        "nodes": 42,
+        "roots": 1,
+        "commands": 38,
+        "conditions": 3,
+        "entry_nodes": 19,
+        "properties": 41,
+        "references": 41,
+        "localization_refs": 7
+      },
+      "timeline": [
+        {
+          "top_level_order": 0,
+          "export_index": 31,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 1,
+          "export_index": 32,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 2,
+          "export_index": 16,
+          "class_name": "BCS_ChobiCommand_RemoveAllGlasses",
+          "event_kind": "command",
+          "properties": {}
+        },
+        {
+          "top_level_order": 3,
+          "export_index": 17,
+          "class_name": "BCS_ChobiCommand_SetBGMVolume",
+          "event_kind": "set_bgm_volume",
+          "properties": {
+            "Duration": 0.3,
+            "Volume": 0.0
+          }
+        },
+        {
+          "top_level_order": 4,
+          "export_index": 14,
+          "class_name": "BCS_ChobiCommand_PlaySE",
+          "event_kind": "play_se",
+          "properties": {}
+        },
+        {
+          "top_level_order": 5,
+          "export_index": 33,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 6,
+          "export_index": 8,
+          "class_name": "BCS_ChobiCommand_EnableDrunkEffect",
+          "event_kind": "command",
+          "properties": {}
+        },
+        {
+          "top_level_order": 7,
+          "export_index": 22,
+          "class_name": "BCS_ChobiCommand_SetDrunkEffectLevel",
+          "event_kind": "command",
+          "properties": {}
+        },
+        {
+          "top_level_order": 8,
+          "export_index": 13,
+          "class_name": "BCS_ChobiCommand_PlayFamAnim",
+          "event_kind": "play_fam_anim",
+          "properties": {
+            "Wait": false
+          }
+        },
+        {
+          "top_level_order": 9,
+          "export_index": 34,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 10,
+          "export_index": 39,
+          "class_name": "CBS_Command_Switch",
+          "event_kind": "switch",
+          "properties": {}
+        },
+        {
+          "top_level_order": 11,
+          "export_index": 15,
+          "class_name": "BCS_ChobiCommand_PlaySE",
+          "event_kind": "play_se",
+          "properties": {}
+        },
+        {
+          "top_level_order": 12,
+          "export_index": 18,
+          "class_name": "BCS_ChobiCommand_SetBGMVolume",
+          "event_kind": "set_bgm_volume",
+          "properties": {
+            "Duration": 1.0,
+            "Volume": 0.0
+          }
+        },
+        {
+          "top_level_order": 13,
+          "export_index": 9,
+          "class_name": "BCS_ChobiCommand_FadeOut",
+          "event_kind": "fade_out",
+          "properties": {}
+        },
+        {
+          "top_level_order": 14,
+          "export_index": 0,
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "event_kind": "dialogue",
+          "properties": {}
+        },
+        {
+          "top_level_order": 15,
+          "export_index": 35,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 16,
+          "export_index": 23,
+          "class_name": "BCS_ChobiCommand_SetDrunkEffectLevel",
+          "event_kind": "command",
+          "properties": {}
+        },
+        {
+          "top_level_order": 17,
+          "export_index": 40,
+          "class_name": "CBS_Command_Wait",
+          "event_kind": "wait",
+          "properties": {
+            "Seconds": 1.0
+          }
+        },
+        {
+          "top_level_order": 18,
+          "export_index": 24,
+          "class_name": "BCS_ChobiCommand_StartSearchMode",
+          "event_kind": "start_search_mode",
+          "properties": {}
+        },
+        {
+          "top_level_order": null,
+          "export_index": 1,
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "event_kind": "dialogue",
+          "properties": {}
+        },
+        {
+          "top_level_order": null,
+          "export_index": 2,
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "event_kind": "dialogue",
+          "properties": {}
+        },
+        {
+          "top_level_order": null,
+          "export_index": 3,
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "event_kind": "dialogue",
+          "properties": {}
+        },
+        {
+          "top_level_order": null,
+          "export_index": 4,
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "event_kind": "dialogue",
+          "properties": {}
+        },
+        {
+          "top_level_order": null,
+          "export_index": 5,
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "event_kind": "dialogue",
+          "properties": {}
+        },
+        {
+          "top_level_order": null,
+          "export_index": 6,
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "event_kind": "dialogue",
+          "properties": {}
+        },
+        {
+          "top_level_order": null,
+          "export_index": 7,
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "event_kind": "dialogue",
+          "properties": {}
+        },
+        {
+          "top_level_order": null,
+          "export_index": 10,
+          "class_name": "BCS_ChobiCommand_PlayBGM",
+          "event_kind": "play_bgm",
+          "properties": {}
+        },
+        {
+          "top_level_order": null,
+          "export_index": 11,
+          "class_name": "BCS_ChobiCommand_PlayBGM",
+          "event_kind": "play_bgm",
+          "properties": {}
+        },
+        {
+          "top_level_order": null,
+          "export_index": 12,
+          "class_name": "BCS_ChobiCommand_PlayBGM",
+          "event_kind": "play_bgm",
+          "properties": {}
+        },
+        {
+          "top_level_order": null,
+          "export_index": 19,
+          "class_name": "BCS_ChobiCommand_SetBGMVolume",
+          "event_kind": "set_bgm_volume",
+          "properties": {
+            "Duration": 1.5
+          }
+        },
+        {
+          "top_level_order": null,
+          "export_index": 20,
+          "class_name": "BCS_ChobiCommand_SetBGMVolume",
+          "event_kind": "set_bgm_volume",
+          "properties": {
+            "Duration": 1.5
+          }
+        },
+        {
+          "top_level_order": null,
+          "export_index": 21,
+          "class_name": "BCS_ChobiCommand_SetBGMVolume",
+          "event_kind": "set_bgm_volume",
+          "properties": {
+            "Duration": 1.5
+          }
+        },
+        {
+          "top_level_order": null,
+          "export_index": 28,
+          "class_name": "CBS_Command_Case",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": null,
+          "export_index": 29,
+          "class_name": "CBS_Command_Case",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": null,
+          "export_index": 30,
+          "class_name": "CBS_Command_Case",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": null,
+          "export_index": 36,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": null,
+          "export_index": 37,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": null,
+          "export_index": 38,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        }
+      ]
+    },
+    "CS_EVENT_010_00": {
+      "script_id": "cs_event_010_00",
+      "counts": {
+        "nodes": 61,
+        "roots": 1,
+        "commands": 59,
+        "conditions": 1,
+        "entry_nodes": 57,
+        "properties": 37,
+        "references": 60,
+        "localization_refs": 10
+      },
+      "timeline": [
+        {
+          "top_level_order": 0,
+          "export_index": 37,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 1,
+          "export_index": 16,
+          "class_name": "BCS_ChobiCommand_PlayFamAnim",
+          "event_kind": "play_fam_anim",
+          "properties": {
+            "Wait": false
+          }
+        },
+        {
+          "top_level_order": 2,
+          "export_index": 22,
+          "class_name": "BCS_ChobiCommand_RemoveAllGlasses",
+          "event_kind": "command",
+          "properties": {}
+        },
+        {
+          "top_level_order": 3,
+          "export_index": 23,
+          "class_name": "BCS_ChobiCommand_SetBGMVolume",
+          "event_kind": "set_bgm_volume",
+          "properties": {
+            "Duration": 0.3,
+            "Volume": 0.0
+          }
+        },
+        {
+          "top_level_order": 4,
+          "export_index": 21,
+          "class_name": "BCS_ChobiCommand_PlaySE",
+          "event_kind": "play_se",
+          "properties": {}
+        },
+        {
+          "top_level_order": 5,
+          "export_index": 38,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 6,
+          "export_index": 39,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 7,
+          "export_index": 55,
+          "class_name": "CBS_Command_If",
+          "event_kind": "if",
+          "properties": {}
+        },
+        {
+          "top_level_order": 8,
+          "export_index": 34,
+          "class_name": "BP_ChobiCommand_AddCoinBattleWin_C",
+          "event_kind": "command",
+          "properties": {}
+        },
+        {
+          "top_level_order": 9,
+          "export_index": 56,
+          "class_name": "CBS_Command_Wait",
+          "event_kind": "wait",
+          "properties": {
+            "Seconds": 0.2
+          }
+        },
+        {
+          "top_level_order": 10,
+          "export_index": 40,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 11,
+          "export_index": 24,
+          "class_name": "BCS_ChobiCommand_SetBGMVolume",
+          "event_kind": "set_bgm_volume",
+          "properties": {
+            "Duration": 0.3
+          }
+        },
+        {
+          "top_level_order": 12,
+          "export_index": 15,
+          "class_name": "BCS_ChobiCommand_PlayBGM",
+          "event_kind": "play_bgm",
+          "properties": {}
+        },
+        {
+          "top_level_order": 13,
+          "export_index": 8,
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "event_kind": "dialogue",
+          "properties": {}
+        },
+        {
+          "top_level_order": 14,
+          "export_index": 17,
+          "class_name": "BCS_ChobiCommand_PlayFamAnim",
+          "event_kind": "play_fam_anim",
+          "properties": {
+            "Wait": false
+          }
+        },
+        {
+          "top_level_order": 15,
+          "export_index": 0,
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "event_kind": "dialogue",
+          "properties": {}
+        },
+        {
+          "top_level_order": 16,
+          "export_index": 41,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 17,
+          "export_index": 18,
+          "class_name": "BCS_ChobiCommand_PlayFamAnim",
+          "event_kind": "play_fam_anim",
+          "properties": {
+            "Wait": false
+          }
+        },
+        {
+          "top_level_order": 18,
+          "export_index": 1,
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "event_kind": "dialogue",
+          "properties": {}
+        },
+        {
+          "top_level_order": 19,
+          "export_index": 42,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 20,
+          "export_index": 35,
+          "class_name": "BP_ChobiCommand_HideCoinUI_C",
+          "event_kind": "command",
+          "properties": {}
+        },
+        {
+          "top_level_order": 21,
+          "export_index": 14,
+          "class_name": "BCS_ChobiCommand_HideOverkillBonus",
+          "event_kind": "command",
+          "properties": {}
+        },
+        {
+          "top_level_order": 22,
+          "export_index": 43,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 23,
+          "export_index": 12,
+          "class_name": "BCS_ChobiCommand_FadeOut",
+          "event_kind": "fade_out",
+          "properties": {}
+        },
+        {
+          "top_level_order": 24,
+          "export_index": 44,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 25,
+          "export_index": 30,
+          "class_name": "BCS_ChobiCommand_StopEffectImmediate",
+          "event_kind": "command",
+          "properties": {
+            "Name": "Firefly"
+          }
+        },
+        {
+          "top_level_order": 26,
+          "export_index": 31,
+          "class_name": "BCS_ChobiCommand_TiltBoard",
+          "event_kind": "command",
+          "properties": {}
+        },
+        {
+          "top_level_order": 27,
+          "export_index": 45,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 28,
+          "export_index": 19,
+          "class_name": "BCS_ChobiCommand_PlayFamAnim",
+          "event_kind": "play_fam_anim",
+          "properties": {
+            "Wait": false
+          }
+        },
+        {
+          "top_level_order": 29,
+          "export_index": 57,
+          "class_name": "CBS_Command_Wait",
+          "event_kind": "wait",
+          "properties": {
+            "Seconds": 0.5
+          }
+        },
+        {
+          "top_level_order": 30,
+          "export_index": 10,
+          "class_name": "BCS_ChobiCommand_FadeIn",
+          "event_kind": "fade_in",
+          "properties": {}
+        },
+        {
+          "top_level_order": 31,
+          "export_index": 20,
+          "class_name": "BCS_ChobiCommand_PlayFamAnim",
+          "event_kind": "play_fam_anim",
+          "properties": {
+            "Wait": false
+          }
+        },
+        {
+          "top_level_order": 32,
+          "export_index": 2,
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "event_kind": "dialogue",
+          "properties": {}
+        },
+        {
+          "top_level_order": 33,
+          "export_index": 3,
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "event_kind": "dialogue",
+          "properties": {}
+        },
+        {
+          "top_level_order": 34,
+          "export_index": 46,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 35,
+          "export_index": 4,
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "event_kind": "dialogue",
+          "properties": {}
+        },
+        {
+          "top_level_order": 36,
+          "export_index": 5,
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "event_kind": "dialogue",
+          "properties": {}
+        },
+        {
+          "top_level_order": 37,
+          "export_index": 47,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 38,
+          "export_index": 58,
+          "class_name": "CBS_Command_Wait",
+          "event_kind": "wait",
+          "properties": {
+            "Seconds": 1.0
+          }
+        },
+        {
+          "top_level_order": 39,
+          "export_index": 13,
+          "class_name": "BCS_ChobiCommand_FadeOut",
+          "event_kind": "fade_out",
+          "properties": {}
+        },
+        {
+          "top_level_order": 40,
+          "export_index": 48,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 41,
+          "export_index": 36,
+          "class_name": "BP_ChobiCommand_HideCoinUI_C",
+          "event_kind": "command",
+          "properties": {}
+        },
+        {
+          "top_level_order": 42,
+          "export_index": 6,
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "event_kind": "dialogue",
+          "properties": {}
+        },
+        {
+          "top_level_order": 43,
+          "export_index": 49,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 44,
+          "export_index": 26,
+          "class_name": "BCS_ChobiCommand_ShowLevelUp",
+          "event_kind": "command",
+          "properties": {}
+        },
+        {
+          "top_level_order": 45,
+          "export_index": 50,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 46,
+          "export_index": 28,
+          "class_name": "BCS_ChobiCommand_StartSearchMode",
+          "event_kind": "start_search_mode",
+          "properties": {}
+        },
+        {
+          "top_level_order": 47,
+          "export_index": 51,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 48,
+          "export_index": 29,
+          "class_name": "BCS_ChobiCommand_StopBGM",
+          "event_kind": "stop_bgm",
+          "properties": {}
+        },
+        {
+          "top_level_order": 49,
+          "export_index": 59,
+          "class_name": "CBS_Command_Wait",
+          "event_kind": "wait",
+          "properties": {
+            "Seconds": 1.0
+          }
+        },
+        {
+          "top_level_order": 50,
+          "export_index": 52,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 51,
+          "export_index": 9,
+          "class_name": "BCS_ChobiCommand_EnablePlayerControl",
+          "event_kind": "command",
+          "properties": {}
+        },
+        {
+          "top_level_order": 52,
+          "export_index": 11,
+          "class_name": "BCS_ChobiCommand_FadeIn",
+          "event_kind": "fade_in",
+          "properties": {}
+        },
+        {
+          "top_level_order": 53,
+          "export_index": 53,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 54,
+          "export_index": 25,
+          "class_name": "BCS_ChobiCommand_ShowBlackBelt",
+          "event_kind": "command",
+          "properties": {}
+        },
+        {
+          "top_level_order": 55,
+          "export_index": 54,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 56,
+          "export_index": 7,
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "event_kind": "dialogue",
+          "properties": {}
+        },
+        {
+          "top_level_order": null,
+          "export_index": 27,
+          "class_name": "BCS_ChobiCommand_ShowOverkillBonus",
+          "event_kind": "command",
+          "properties": {}
+        },
+        {
+          "top_level_order": null,
+          "export_index": 32,
+          "class_name": "BCS_ChobiCommand_TiltBoard",
+          "event_kind": "command",
+          "properties": {}
+        }
+      ]
+    },
+    "CS_EVENT_100_00": {
+      "script_id": "cs_event_100_00",
+      "counts": {
+        "nodes": 42,
+        "roots": 1,
+        "commands": 41,
+        "conditions": 0,
+        "entry_nodes": 41,
+        "properties": 37,
+        "references": 41,
+        "localization_refs": 8
+      },
+      "timeline": [
+        {
+          "top_level_order": 0,
+          "export_index": 18,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 1,
+          "export_index": 19,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 2,
+          "export_index": 27,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 3,
+          "export_index": 28,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 4,
+          "export_index": 29,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 5,
+          "export_index": 30,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 6,
+          "export_index": 31,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 7,
+          "export_index": 12,
+          "class_name": "BCS_ChobiCommand_SetBGMVolume",
+          "event_kind": "set_bgm_volume",
+          "properties": {
+            "Duration": 1.5,
+            "Volume": 0.0
+          }
+        },
+        {
+          "top_level_order": 8,
+          "export_index": 32,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 9,
+          "export_index": 33,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 10,
+          "export_index": 34,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 11,
+          "export_index": 37,
+          "class_name": "CBS_Command_Wait",
+          "event_kind": "wait",
+          "properties": {
+            "Seconds": 1.5
+          }
+        },
+        {
+          "top_level_order": 12,
+          "export_index": 10,
+          "class_name": "BCS_ChobiCommand_PlaySE",
+          "event_kind": "play_se",
+          "properties": {}
+        },
+        {
+          "top_level_order": 13,
+          "export_index": 38,
+          "class_name": "CBS_Command_Wait",
+          "event_kind": "wait",
+          "properties": {
+            "Seconds": 1.5
+          }
+        },
+        {
+          "top_level_order": 14,
+          "export_index": 1,
+          "class_name": "BCS_ChobiCommand_ChangeComicImage",
+          "event_kind": "command",
+          "properties": {}
+        },
+        {
+          "top_level_order": 15,
+          "export_index": 20,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 16,
+          "export_index": 8,
+          "class_name": "BCS_ChobiCommand_MoveComicImage",
+          "event_kind": "command",
+          "properties": {}
+        },
+        {
+          "top_level_order": 17,
+          "export_index": 21,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 18,
+          "export_index": 9,
+          "class_name": "BCS_ChobiCommand_PlayBGM",
+          "event_kind": "play_bgm",
+          "properties": {}
+        },
+        {
+          "top_level_order": 19,
+          "export_index": 13,
+          "class_name": "BCS_ChobiCommand_SetBGMVolume",
+          "event_kind": "set_bgm_volume",
+          "properties": {
+            "Duration": 0.0
+          }
+        },
+        {
+          "top_level_order": 20,
+          "export_index": 35,
+          "class_name": "CBS_Command_RunScript",
+          "event_kind": "run_script",
+          "properties": {
+            "Script": "{'instanced_struct': {'properties': {'Path': '/Game/Bacchus/EventScript/Comic/CS_Comic_ImageIn.CS_Comic_ImageIn'}}}"
+          }
+        },
+        {
+          "top_level_order": 21,
+          "export_index": 39,
+          "class_name": "CBS_Command_Wait",
+          "event_kind": "wait",
+          "properties": {
+            "Seconds": 0.3
+          }
+        },
+        {
+          "top_level_order": 22,
+          "export_index": 2,
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "event_kind": "dialogue",
+          "properties": {}
+        },
+        {
+          "top_level_order": 23,
+          "export_index": 3,
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "event_kind": "dialogue",
+          "properties": {}
+        },
+        {
+          "top_level_order": 24,
+          "export_index": 4,
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "event_kind": "dialogue",
+          "properties": {}
+        },
+        {
+          "top_level_order": 25,
+          "export_index": 5,
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "event_kind": "dialogue",
+          "properties": {}
+        },
+        {
+          "top_level_order": 26,
+          "export_index": 22,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 27,
+          "export_index": 36,
+          "class_name": "CBS_Command_RunScript",
+          "event_kind": "run_script",
+          "properties": {
+            "Script": "{'instanced_struct': {'properties': {'Path': '/Game/Bacchus/EventScript/Comic/CS_Comic_Exit.CS_Comic_Exit'}}}"
+          }
+        },
+        {
+          "top_level_order": 28,
+          "export_index": 23,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 29,
+          "export_index": 24,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 30,
+          "export_index": 0,
+          "class_name": "BCS_ChobiCommand_AchieveEnding",
+          "event_kind": "command",
+          "properties": {
+            "EndingID": 2
+          }
+        },
+        {
+          "top_level_order": 31,
+          "export_index": 15,
+          "class_name": "BCS_ChobiCommand_ShowEnding",
+          "event_kind": "command",
+          "properties": {
+            "FadeSeconds": 0.3,
+            "Heading": "END_HEADING_BAD",
+            "Name": "END_010",
+            "Voice": "END_010_VOICE"
+          }
+        },
+        {
+          "top_level_order": 32,
+          "export_index": 6,
+          "class_name": "BCS_ChobiCommand_FadeIn",
+          "event_kind": "fade_in",
+          "properties": {
+            "Duration": 0.5
+          }
+        },
+        {
+          "top_level_order": 33,
+          "export_index": 14,
+          "class_name": "BCS_ChobiCommand_SetBGMVolume",
+          "event_kind": "set_bgm_volume",
+          "properties": {
+            "Duration": 0.3,
+            "Volume": 0.3
+          }
+        },
+        {
+          "top_level_order": 34,
+          "export_index": 40,
+          "class_name": "CBS_Command_Wait",
+          "event_kind": "wait",
+          "properties": {
+            "Seconds": 2.0
+          }
+        },
+        {
+          "top_level_order": 35,
+          "export_index": 17,
+          "class_name": "BCS_ChobiCommand_WaitNext",
+          "event_kind": "wait_next",
+          "properties": {}
+        },
+        {
+          "top_level_order": 36,
+          "export_index": 7,
+          "class_name": "BCS_ChobiCommand_HideEnding",
+          "event_kind": "command",
+          "properties": {
+            "FadeSeconds": 0.3
+          }
+        },
+        {
+          "top_level_order": 37,
+          "export_index": 25,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 38,
+          "export_index": 11,
+          "class_name": "BCS_ChobiCommand_RetryFromSearchOnRetry",
+          "event_kind": "command",
+          "properties": {}
+        },
+        {
+          "top_level_order": 39,
+          "export_index": 26,
+          "class_name": "CBS_Command_Comment",
+          "event_kind": null,
+          "properties": {}
+        },
+        {
+          "top_level_order": 40,
+          "export_index": 16,
+          "class_name": "BCS_ChobiCommand_ShowGrowthScreen",
+          "event_kind": "command",
+          "properties": {}
+        }
+      ]
+    }
+  },
+  "timeline_expectation": {
+    "CS_Battle_GameOver": {
+      "t0": [
+        "achieve_ending(1)",
+        "show_ending(END_HEADING_BAD/END_000/END_000_VOICE)",
+        "fade_in(0.5)",
+        "set_bgm_volume(0.3, duration 0.3)"
+      ],
+      "t+2.0s": [
+        "CBS_Command_Wait Seconds=2.0 (WaitNext is a UI barrier after it)"
+      ],
+      "t+2.1s": [
+        "hide_ending(FadeSeconds=0.3, KeepBackSeconds=0.2) after Wait(2.0) + one host auto-advance step (0.1 s) for WaitNext; tick 127 when the script starts at tick 1"
+      ],
+      "note": "Under Ending_02 (CDO-only Q2, Ending ID=2), run_ending_family records the inherited sync CS_Battle_GameOver call once but suppresses all of its decoded effects (achieved=[2] from the explicit WB_Ending_Kari AchieveEnding only; no WB_Ending/END_HEADING_BAD/END_000 overlay, no fade_in/set_bgm_volume). Verified on branch agent-41/help-fix12 by fix12_f7_ending_02_story_runner_matches_memory_runner and reports/evidence/fix12d/agent-11 evidence."
+    },
+    "CS_EVENT_100_00": {
+      "t0": [
+        "set_bgm_volume(0.0, duration 1.5)"
+      ],
+      "t+3.3s": [
+        "CBS_Command_Wait 1.5 + 1.5 + 0.3 complete; 4 non-auto dialogues follow (host auto-advance 0.1 s each)"
+      ],
+      "t+3.8s": [
+        "nested CS_Comic_Exit: dialogue (host step 0.1 s), FadeOut(duration 0) at cumulative 3.8 s (tick 230 when script starts at tick 1), EndComic, Wait 1.35"
+      ],
+      "t+5.15s": [
+        "achieve_ending(2)",
+        "show_ending(END_HEADING_BAD/END_010/END_010_VOICE, T_ENDING_010)",
+        "fade_in(0.5)",
+        "set_bgm_volume(0.3, duration 0.3)",
+        "tick 311 when script starts at tick 1 (float32 0.3/1.35 add ~1.2e-8/3.6e-8 s, past the 1e-9 due tolerance)"
+      ],
+      "t+7.25s": [
+        "CBS_Command_Wait 2.0 + WaitNext host step 0.1 -> hide_ending at tick 437 when script starts at tick 1"
+      ],
+      "note": "4.65 s explicit waits (1.5 + 1.5 + 0.3 + nested 1.35) + 5 dialogue host auto-advance steps (0.5 s) = 5.15 s; verified end-to-end by fix12_f7_event_100_ending_script_effects_timed (agent-41) and independently by work/ev41_probe/event100_probe output. Ending_02 does not yet call CS_EVENT_100_00 in this slice (documented residual; state package is CDO-only)."
+    },
+    "CS_Battle_Lose": {
+      "note": "Non-ending script (38 decoded exports, fade_out/set_bgm_volume, no achieve/show/hide_ending). Pre-existing c73 behavior replays its fade/bgm events through the session hook; the F7 slice does not change this and no ending-command gating applies."
+    },
+    "CS_EVENT_010_00": {
+      "note": "Non-ending script (59 decoded exports; fade_out/set_bgm_volume/dialogue, no achieve/show/hide_ending). Same pre-existing replay behavior as CS_Battle_Lose; Ending_01/Ending_02 gating only affects CS_Battle_GameOver."
+    }
+  },
+  "candidate_file_sha256": {
+    "src/gameplay/main_game_session.h": "5b5de6bc3a4403b9b3abbf6c673e9130b9a5486bedb3a89be0058ed9203a0bf8",
+    "src/gameplay/main_game_session.cpp": "9f2615e6d41d51743027f6ca2783a6b40ffccaa0502ae80b3e00313710f57e53",
+    "tests/gameplay/test_story_script_runner.cpp": "25fa44ebba7d7c6f0324236f264f2a9a09f58e9455d820289083ca610c20f47a"
+  },
+  "branch": "agent-41/help-fix12",
+  "base_commit": "b8ea82f7 (c73d1677 + agent-11 F7 slice bb4b8fa6)",
+  "verification_summary": {
+    "branch_base": "b8ea82f7",
+    "source_diff_vs_c73d1677": "src/gameplay/main_game_session.cpp +239/-44 (a11 F7 fix only), src/gameplay/main_game_session.h +39, tests/gameplay/test_story_script_runner.cpp +191 (a11 tests) + agent-41 test appended",
+    "session_tests": "51/53 tests passed, 12 failed checks (all inherited stale r15/p20 pin assertions; 4/4 F7 tests pass incl. agent-41 CS_EVENT_100_00 test)",
+    "ctest": "195/201 passed; 6 failures all stale-pin assertions inherited from c73d1677",
+    "r15_trace": "597 rows, 153 ticks, hash d4693f732f73531a (seed 12345 d0bde3b8aeb579cc)",
+    "a23_lifecycle_probe_v2": "61/61 PASS (f5_gameover 8/8, f7_ending_01 6/6, f1_f7_bustboth_t27 11/11, f2_bustbartender_t26 18/18, f2_bustbartender_t26_fam_already_won 18/18)",
+    "p07_validate_exe": "OVERALL PASS (data 5/5, vectors 414/414, dossier 30/30, constants 111/111, exe fingerprints 88/88 + data_checks 14/14)",
+    "console_live_capture": "BLOCKED (no PS4 hardware or original runtime capture available on this RDP)",
+    "clean_build": "fresh dir work/build_a41_fix12b, cmake Ninja Release C:/mingw64/bin/g++.exe DG_BUILD_TESTS=ON, build steps logged through [666/667], rc=0",
+    "r15_trace_sha256_lf": "b499cc169be185c57c6aa8eddcd22b82dfabdf34d4cad5bda3342a3c99c38c77"
+  }
+}
