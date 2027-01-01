@@ -3,19 +3,19 @@
   "version": 1,
   "entries": [
     {
-      "id": "placeholder_demo",
+      "id": "boot_flow",
       "kind": "replay",
-      "scenario": "placeholder_demo",
-      "input": "placeholder_demo.replay.json",
-      "regenerate": "placeholder_demo",
-      "expected_hash": "9effc228382729f0a78446cf5cb8a55446559b3adfad7df335afb91e5db4dc93",
+      "scenario": "boot_flow",
+      "input": "boot_flow.replay.json",
+      "regenerate": "boot_flow",
+      "expected_hash": "daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a",
       "expected_metrics": {
-        "frames": 33,
-        "events": 54,
-        "ticks": 45,
-        "events_dispatched": 5,
+        "frames": 69,
+        "events": 109,
+        "ticks": 94,
+        "events_dispatched": 19,
         "transitions": 7,
-        "renders": 27,
+        "renders": 62,
         "quit": 1,
         "stack_empty": 1
       }

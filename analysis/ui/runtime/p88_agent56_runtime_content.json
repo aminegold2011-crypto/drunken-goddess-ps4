@@ -1,0 +1,807 @@
+{
+  "schema": "dgps4.p88.agent56_runtime_content/1",
+  "task": "p88",
+  "helper": "agent-56",
+  "branch": "agent-56/help-p88",
+  "base_commit": "486a7c44",
+  "description": "UiFlowRuntime::apply_scenario wiring of ui_runtime_content (apply_settings_content / apply_language_select_content) with recorded original defaults; host render before/after hashes from real bundle+atlas",
+  "recorded_defaults": {
+    "quality": "LOW (index 0)",
+    "window_mode": "BORDERLESS (index 2)",
+    "resolution": "960×720 (U+00D7)",
+    "frame_rate": "30FPS (index 0)",
+    "special_screen_effect": "On (index 1)",
+    "text_speed": "Normal (index 1)",
+    "look_sensitivity": "30",
+    "look_invert": "Off (index 0)",
+    "search_fov": "80",
+    "search_move_speed": "100%",
+    "keyboard_layout": "QWERTY (index 0)",
+    "volumes_master_bgm_se_voice": [
+      100,
+      100,
+      100,
+      100
+    ],
+    "language": "English (index 0)",
+    "active_tabs": {
+      "settings_basic": 0,
+      "settings_sound": 1,
+      "settings_language": 2,
+      "settings_confirm": 0
+    }
+  },
+  "changed_scenarios": [
+    {
+      "scenario": "settings_basic",
+      "baseline_fnv1a64": "0x3B9BFF532F2521A6",
+      "fixed_fnv1a64": "0xEF1D4AE386A6A538",
+      "baseline_png_sha256": "a21a30376e0abd4557edab3f96442b90e47b8cd65cf77ff6428070f64a6891b3",
+      "fixed_png_sha256": "8036ae63b6b811296969fa038fe8183632d7b8a25ad118be4395beb6ec071fd1",
+      "baseline_nodes": [
+        73,
+        191
+      ],
+      "fixed_nodes": [
+        73,
+        266
+      ],
+      "baseline_counters": {
+        "placeholders": 0,
+        "unresolved": 0,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0
+      },
+      "fixed_counters": {
+        "placeholders": 0,
+        "unresolved": 0,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 1,
+        "text_replacement_glyphs": 1,
+        "text_missing_boxes": 0
+      },
+      "glyph_quads_baseline": 411,
+      "glyph_quads_fixed": 411,
+      "draw_calls_baseline": 452,
+      "draw_calls_fixed": 452
+    },
+    {
+      "scenario": "settings_sound",
+      "baseline_fnv1a64": "0xB46BF965C9438713",
+      "fixed_fnv1a64": "0xEE6679A636E51F60",
+      "baseline_png_sha256": "05bedb622cb5c40fdd05d86ffb2433b380d1425e7b2ca9b5ccb45f125a4c4cbf",
+      "fixed_png_sha256": "70122dea360d34353793dc372b9ca90a2b9f056c81f401f8b877f4b8fc54cf77",
+      "baseline_nodes": [
+        73,
+        191
+      ],
+      "fixed_nodes": [
+        73,
+        266
+      ],
+      "baseline_counters": {
+        "placeholders": 0,
+        "unresolved": 0,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0
+      },
+      "fixed_counters": {
+        "placeholders": 0,
+        "unresolved": 0,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0
+      },
+      "glyph_quads_baseline": 261,
+      "glyph_quads_fixed": 263,
+      "draw_calls_baseline": 297,
+      "draw_calls_fixed": 299
+    },
+    {
+      "scenario": "settings_confirm",
+      "baseline_fnv1a64": "0x707F00962835EE6E",
+      "fixed_fnv1a64": "0xD638DF3F3152833A",
+      "baseline_png_sha256": "127d95432d8a65991996078fc2dad25a855bd5a82b3138dea298a3cc2d2a228a",
+      "fixed_png_sha256": "4eaa1eed1eaed39621b4f3ae6df1a2753514f27f02f770e0046306444156a0cc",
+      "baseline_nodes": [
+        73,
+        191,
+        12
+      ],
+      "fixed_nodes": [
+        73,
+        266,
+        12
+      ],
+      "baseline_counters": {
+        "placeholders": 0,
+        "unresolved": 0,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0
+      },
+      "fixed_counters": {
+        "placeholders": 0,
+        "unresolved": 0,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 1,
+        "text_replacement_glyphs": 1,
+        "text_missing_boxes": 0
+      },
+      "glyph_quads_baseline": 426,
+      "glyph_quads_fixed": 430,
+      "draw_calls_baseline": 470,
+      "draw_calls_fixed": 475
+    }
+  ],
+  "unchanged_scenarios": [
+    {
+      "scenario": "boot",
+      "baseline_fnv1a64": "0x0A3C3402444A4290",
+      "fixed_fnv1a64": "0x0A3C3402444A4290",
+      "baseline_png_sha256": "53d88d1d19763d4e9eb57d1e772a1bdd0282b9145bf42a338502b2efa0f7ebf3",
+      "fixed_png_sha256": "53d88d1d19763d4e9eb57d1e772a1bdd0282b9145bf42a338502b2efa0f7ebf3",
+      "baseline_nodes": [
+        12
+      ],
+      "fixed_nodes": [
+        12
+      ],
+      "baseline_counters": {
+        "placeholders": 0,
+        "unresolved": 0,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0
+      },
+      "fixed_counters": {
+        "placeholders": 0,
+        "unresolved": 0,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0
+      },
+      "glyph_quads_baseline": 304,
+      "glyph_quads_fixed": 304,
+      "draw_calls_baseline": 306,
+      "draw_calls_fixed": 306
+    },
+    {
+      "scenario": "language_select",
+      "baseline_fnv1a64": "0xFD49106CA8BAF339",
+      "fixed_fnv1a64": "0xFD49106CA8BAF339",
+      "baseline_png_sha256": "28a09e1ab2b2468cccd46373406de898039fb95bf5c3598ba7d0e3da8a9fa855",
+      "fixed_png_sha256": "28a09e1ab2b2468cccd46373406de898039fb95bf5c3598ba7d0e3da8a9fa855",
+      "baseline_nodes": [
+        84
+      ],
+      "fixed_nodes": [
+        84
+      ],
+      "baseline_counters": {
+        "placeholders": 0,
+        "unresolved": 0,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0
+      },
+      "fixed_counters": {
+        "placeholders": 0,
+        "unresolved": 0,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0
+      },
+      "glyph_quads_baseline": 127,
+      "glyph_quads_fixed": 127,
+      "draw_calls_baseline": 265,
+      "draw_calls_fixed": 265
+    },
+    {
+      "scenario": "settings_language",
+      "baseline_fnv1a64": "0x4851542C66038118",
+      "fixed_fnv1a64": "0x4851542C66038118",
+      "baseline_png_sha256": "cec2b423d30f489232c9dd6c820a6b32bdce7d778d7f87f3cae5b23929419a45",
+      "fixed_png_sha256": "cec2b423d30f489232c9dd6c820a6b32bdce7d778d7f87f3cae5b23929419a45",
+      "baseline_nodes": [
+        73,
+        266
+      ],
+      "fixed_nodes": [
+        73,
+        266
+      ],
+      "baseline_counters": {
+        "placeholders": 0,
+        "unresolved": 0,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0
+      },
+      "fixed_counters": {
+        "placeholders": 0,
+        "unresolved": 0,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0
+      },
+      "glyph_quads_baseline": 332,
+      "glyph_quads_fixed": 332,
+      "draw_calls_baseline": 492,
+      "draw_calls_fixed": 492
+    }
+  ],
+  "all_scenarios_fixed": {
+    "count": 28,
+    "exit_nonzero": [],
+    "scenarios": {
+      "bar_hud": {
+        "fnv1a64": "0xF7B3440E7CF59328",
+        "png_sha256": "1e39ab36773f4c48e8343f469ae722a304b4034b202b4e7ba3114cb52da7f455",
+        "nodes": [
+          65,
+          23
+        ],
+        "counters": {
+          "placeholders": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads_skipped": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "text_missing_boxes": 0
+        },
+        "last_errors": 0
+      },
+      "boot": {
+        "fnv1a64": "0x0A3C3402444A4290",
+        "png_sha256": "53d88d1d19763d4e9eb57d1e772a1bdd0282b9145bf42a338502b2efa0f7ebf3",
+        "nodes": [
+          12
+        ],
+        "counters": {
+          "placeholders": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads_skipped": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "text_missing_boxes": 0
+        },
+        "last_errors": 0
+      },
+      "choice": {
+        "fnv1a64": "0x0FB33EEA84F1363B",
+        "png_sha256": "32e72eeca7ad60d09aaedd6137aaa527f267ab122a98cbc52081ad5f87f931c5",
+        "nodes": [
+          65,
+          76
+        ],
+        "counters": {
+          "placeholders": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads_skipped": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "text_missing_boxes": 0
+        },
+        "last_errors": 0
+      },
+      "choice_simple": {
+        "fnv1a64": "0x5CC7750E9E32DE0C",
+        "png_sha256": "43319034840eeb16f50c81e256f2c95a1f4a933142389f30bd411716da83ca44",
+        "nodes": [
+          73,
+          8
+        ],
+        "counters": {
+          "placeholders": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads_skipped": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "text_missing_boxes": 0
+        },
+        "last_errors": 0
+      },
+      "comic": {
+        "fnv1a64": "0x30B3C6478ACFC1C1",
+        "png_sha256": "ff83401fbd1c958a216b02258d73fecfd8088fdec8f1935ccf4d3db3040a14fb",
+        "nodes": [
+          41
+        ],
+        "counters": {
+          "placeholders": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads_skipped": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "text_missing_boxes": 0
+        },
+        "last_errors": 0
+      },
+      "credits": {
+        "fnv1a64": "0x78507CC00A7C454A",
+        "png_sha256": "4104a12c1f0b7430b4e317ce2a43da3d8dc3d0c8765335bbd813a91c71f83741",
+        "nodes": [
+          73,
+          24
+        ],
+        "counters": {
+          "placeholders": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads_skipped": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "text_missing_boxes": 0
+        },
+        "last_errors": 0
+      },
+      "difficulty_select": {
+        "fnv1a64": "0xE6ACC20C2F520FD7",
+        "png_sha256": "0cd622504ce7b01ec21dc9371fc5cea26bf4c83b5456c9805167f976b71fe5ed",
+        "nodes": [
+          105
+        ],
+        "counters": {
+          "placeholders": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads_skipped": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "text_missing_boxes": 0
+        },
+        "last_errors": 0
+      },
+      "drink_result": {
+        "fnv1a64": "0xEAEBEF272A92B10D",
+        "png_sha256": "867d4c72ca3530851f280e82e99c6993e3ae07a9bdf3783b431a18e6027ebc1a",
+        "nodes": [
+          65,
+          43
+        ],
+        "counters": {
+          "placeholders": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads_skipped": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "text_missing_boxes": 0
+        },
+        "last_errors": 0
+      },
+      "ending": {
+        "fnv1a64": "0xB76E2CB6E3850D08",
+        "png_sha256": "dd7d783b54f6d7d81e60c053ab0b46715bb2390793b003d972aee12f76eb5719",
+        "nodes": [
+          17
+        ],
+        "counters": {
+          "placeholders": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads_skipped": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "text_missing_boxes": 0
+        },
+        "last_errors": 0
+      },
+      "ending_kari": {
+        "fnv1a64": "0xBBEE73D7256CDABB",
+        "png_sha256": "4abc17d47c410ae2f5c2d4d681d955740b5e38f212595efd8639bae186f793aa",
+        "nodes": [
+          6
+        ],
+        "counters": {
+          "placeholders": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads_skipped": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "text_missing_boxes": 0
+        },
+        "last_errors": 0
+      },
+      "game_menu": {
+        "fnv1a64": "0x1C3414C6DC7A1EB9",
+        "png_sha256": "da54a50c96b754ef044222c998a1fe70e55c857f4cba08c49fffb87d1b156730",
+        "nodes": [
+          65,
+          112
+        ],
+        "counters": {
+          "placeholders": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads_skipped": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "text_missing_boxes": 0
+        },
+        "last_errors": 0
+      },
+      "game_menu_quit": {
+        "fnv1a64": "0xF29D9CD43340DE44",
+        "png_sha256": "d7621e5d2c6a6505ce564e6c257148e45754ebf4da85fe5b9dcf6588653490f8",
+        "nodes": [
+          65,
+          112,
+          16
+        ],
+        "counters": {
+          "placeholders": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads_skipped": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "text_missing_boxes": 0
+        },
+        "last_errors": 0
+      },
+      "game_menu_title_confirm": {
+        "fnv1a64": "0xCA7F403E775D94BC",
+        "png_sha256": "14717f7853cd1610a3ab2563719a9b85b386bd502819d6456e8987f9f97f75f7",
+        "nodes": [
+          65,
+          112,
+          12
+        ],
+        "counters": {
+          "placeholders": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads_skipped": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "text_missing_boxes": 0
+        },
+        "last_errors": 0
+      },
+      "game_over": {
+        "fnv1a64": "0xDF740DAFE2F9E376",
+        "png_sha256": "9c190b7726dbbf18f96000c4ab2f4d59d549736998fd831ef2ec95ff84f09f65",
+        "nodes": [
+          65,
+          29
+        ],
+        "counters": {
+          "placeholders": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads_skipped": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "text_missing_boxes": 0
+        },
+        "last_errors": 0
+      },
+      "language_select": {
+        "fnv1a64": "0xFD49106CA8BAF339",
+        "png_sha256": "28a09e1ab2b2468cccd46373406de898039fb95bf5c3598ba7d0e3da8a9fa855",
+        "nodes": [
+          84
+        ],
+        "counters": {
+          "placeholders": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads_skipped": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "text_missing_boxes": 0
+        },
+        "last_errors": 0
+      },
+      "main_hud": {
+        "fnv1a64": "0xF6244F9A7F376A7F",
+        "png_sha256": "1764cda55d882d007ec2a7e4dedfa9c23471f5884b0cad377c66e14631b7b5a4",
+        "nodes": [
+          65
+        ],
+        "counters": {
+          "placeholders": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads_skipped": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "text_missing_boxes": 0
+        },
+        "last_errors": 0
+      },
+      "search_level_round_banner": {
+        "fnv1a64": "0xDE7986F64E347C5B",
+        "png_sha256": "008eccef85acb67c7946e297268db166c06f1a87254b9f0495003370c98f7ae8",
+        "nodes": [
+          6
+        ],
+        "counters": {
+          "placeholders": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads_skipped": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "text_missing_boxes": 0
+        },
+        "last_errors": 0
+      },
+      "search_mode": {
+        "fnv1a64": "0x7A9D910705832F5B",
+        "png_sha256": "e3336c32a392e88a783746fc1dee9a9ef57353d474c7b8f7aa1e4d1bd325a79e",
+        "nodes": [
+          65,
+          24
+        ],
+        "counters": {
+          "placeholders": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads_skipped": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "text_missing_boxes": 0
+        },
+        "last_errors": 0
+      },
+      "settings_basic": {
+        "fnv1a64": "0xEF1D4AE386A6A538",
+        "png_sha256": "8036ae63b6b811296969fa038fe8183632d7b8a25ad118be4395beb6ec071fd1",
+        "nodes": [
+          73,
+          266
+        ],
+        "counters": {
+          "placeholders": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads_skipped": 0,
+          "text_missing_glyphs": 1,
+          "text_replacement_glyphs": 1,
+          "text_missing_boxes": 0
+        },
+        "last_errors": 0
+      },
+      "settings_confirm": {
+        "fnv1a64": "0xD638DF3F3152833A",
+        "png_sha256": "4eaa1eed1eaed39621b4f3ae6df1a2753514f27f02f770e0046306444156a0cc",
+        "nodes": [
+          73,
+          266,
+          12
+        ],
+        "counters": {
+          "placeholders": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads_skipped": 0,
+          "text_missing_glyphs": 1,
+          "text_replacement_glyphs": 1,
+          "text_missing_boxes": 0
+        },
+        "last_errors": 0
+      },
+      "settings_language": {
+        "fnv1a64": "0x4851542C66038118",
+        "png_sha256": "cec2b423d30f489232c9dd6c820a6b32bdce7d778d7f87f3cae5b23929419a45",
+        "nodes": [
+          73,
+          266
+        ],
+        "counters": {
+          "placeholders": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads_skipped": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "text_missing_boxes": 0
+        },
+        "last_errors": 0
+      },
+      "settings_sound": {
+        "fnv1a64": "0xEE6679A636E51F60",
+        "png_sha256": "70122dea360d34353793dc372b9ca90a2b9f056c81f401f8b877f4b8fc54cf77",
+        "nodes": [
+          73,
+          266
+        ],
+        "counters": {
+          "placeholders": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads_skipped": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "text_missing_boxes": 0
+        },
+        "last_errors": 0
+      },
+      "tips": {
+        "fnv1a64": "0x7345FA0D680EFA5D",
+        "png_sha256": "3039e3604b93ef9983fb5775f073f7349a8b3165d9a9a8bb75d3fff43a3484e8",
+        "nodes": [
+          65,
+          25
+        ],
+        "counters": {
+          "placeholders": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads_skipped": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "text_missing_boxes": 0
+        },
+        "last_errors": 0
+      },
+      "title_default": {
+        "fnv1a64": "0xCBEC7AA0624A2798",
+        "png_sha256": "2e7a7306e8c348d864eae28a4ce985407a71dac23122fd9c36aec10b9d4081fe",
+        "nodes": [
+          73
+        ],
+        "counters": {
+          "placeholders": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads_skipped": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "text_missing_boxes": 0
+        },
+        "last_errors": 0
+      },
+      "title_delete_confirm": {
+        "fnv1a64": "0xFBC27985F3281614",
+        "png_sha256": "6e1aceaf184db538559e6380e1e9f2e5535deb0e1a073f77c1774b80541b215f",
+        "nodes": [
+          73,
+          12
+        ],
+        "counters": {
+          "placeholders": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads_skipped": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "text_missing_boxes": 0
+        },
+        "last_errors": 0
+      },
+      "title_exit_confirm": {
+        "fnv1a64": "0xE819BCEBAFFF8C95",
+        "png_sha256": "64ed73dbaa6d08a7e447798923962ec3c163c3d659efbdb9f5caa34b35a1dfdb",
+        "nodes": [
+          73,
+          12
+        ],
+        "counters": {
+          "placeholders": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads_skipped": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "text_missing_boxes": 0
+        },
+        "last_errors": 0
+      },
+      "title_has_save": {
+        "fnv1a64": "0xCBEC7AA0624A2798",
+        "png_sha256": "2e7a7306e8c348d864eae28a4ce985407a71dac23122fd9c36aec10b9d4081fe",
+        "nodes": [
+          73
+        ],
+        "counters": {
+          "placeholders": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads_skipped": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "text_missing_boxes": 0
+        },
+        "last_errors": 0
+      },
+      "trick_list": {
+        "fnv1a64": "0x16D4BD097CB1999D",
+        "png_sha256": "3119fd79be6a83a936e44738588553cc585ff726b0897456b15ab87a9a69b48a",
+        "nodes": [
+          65,
+          22
+        ],
+        "counters": {
+          "placeholders": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "glyph_page_failures": 0,
+          "glyph_quads_skipped": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "text_missing_boxes": 0
+        },
+        "last_errors": 0
+      }
+    }
+  },
+  "notes": [
+    "Host render command: dg_ui_real_flow_demo.exe --scenario <id> --repo C:/dgps4-a56/repo --pack-dir C:/dgps4-cache/bundle --pages-dir C:/dgps4-cache/analysis/fonts/atlas --width 960 --height 540 --clear 0x101018FF --out <png> --json <json>",
+    "All 28 scenarios exit 0 with empty last_errors.",
+    "settings_basic and settings_confirm have text_missing_glyphs=1 / text_replacement_glyphs=1 because the baked font atlas main stack lacks U+00D7 (native GetOptionTexts(2) format '%d×%d'); the renderer draws the replacement '?' for '960×720'. All other counters are 0.",
+    "Baseline bindings at 486a7c44 already populated values via set_text/mount_child ops but used ASCII '960x720', sensitivity 1.0, FOV 90, speed 100; the composer replaces them with the recovered native values and is now the single runtime source for WB_Setting/WB_LanguageSelect content."
+  ]
+}

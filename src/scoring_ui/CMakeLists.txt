@@ -27,6 +27,7 @@ endif()
 
 add_library(dg_scoring_ui STATIC
   scoring_ui.cpp
+  recovered_result_composition.cpp
 )
 add_library(dg::scoring_ui ALIAS dg_scoring_ui)
 target_include_directories(dg_scoring_ui PUBLIC

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstdint>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -24,6 +25,14 @@ struct CliOptions {
   // --no-telemetry disables the on-disk telemetry log.
   bool telemetry_enabled = true;
   std::string telemetry_file;
+  // PS4/device harness switches (task p29): --simulate-fatal exercises the
+  // installed fatal handler/telemetry record path; --console-commands-check
+  // runs the offline console command checks and prints the canonical
+  // `console_commands: RESULT ...` marker; --max-frames bounds the runtime
+  // frame loop (0 = run until system termination).
+  bool simulate_fatal = false;
+  bool console_commands_check = false;
+  std::uint64_t max_frames = 0;
   bool verbose = false;
   std::vector<std::string> passthrough;
 };

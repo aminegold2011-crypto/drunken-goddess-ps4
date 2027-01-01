@@ -1,0 +1,3582 @@
+{
+  "generator": "tools/ui/p18_agent29_parity.py",
+  "method": {
+    "backend": "quad",
+    "changed_pixel_channel_threshold": 16,
+    "clear_colors": {
+      "black": "0x000000FF",
+      "default": "0x101018FF",
+      "white": "0xFFFFFFFF"
+    },
+    "content_changed_definition": "Content pixels = pixels inside the mask whose reference luma or candidate (UI over black) luma exceeds 24.0/255. content_changed_fraction = changed pixels (>16 channel delta) divided by content pixels. Content-only-reference/candidate pixel counts are reported alongside; they expose screens that share a decorative frame while showing different content.",
+    "content_luma_threshold": 24.0,
+    "exact_match_channel_threshold": 2,
+    "framebuffer": [
+      960,
+      540
+    ],
+    "full_frame_comparator": "tools/parity/imgdiff.py compare --out ... --no-heatmap (default profile)",
+    "matte_extraction": "Source-over compositing is affine in the clear colour: white - black = (1 - alpha) * 255 and black = premultiplied UI layer. none: channel-mean delta >= 254; opaque: <= 2; translucent: otherwise (1/255 < alpha < 253/255).",
+    "region_grid": [
+      3,
+      3
+    ],
+    "ui_verdict_scope": "Only pixels fully covered by the candidate UI layer (opaque matte). Translucent and none pixels are reported separately and excluded from the UI-only verdict because they depend on the absent original background/composite.",
+    "ui_verdict_thresholds": {
+      "opaque_changed_pixel_fraction_max": 0.06,
+      "opaque_content_changed_fraction_max": 0.1,
+      "opaque_mae_rgb_max": 8.0
+    }
+  },
+  "pairs": [
+    {
+      "candidate": "title_quad_960",
+      "capture": {
+        "asset": "WB_Title",
+        "backend": "quad",
+        "draw_calls": 131,
+        "drawn": 54,
+        "fnv1a64": "0xCBEC7AA0624A2798",
+        "focus": 29,
+        "focus_path": "Root/VerticalBox_0/Button_NewGame/NavButton",
+        "font_stacks_used": [
+          "main"
+        ],
+        "fonts": {
+          "page_bytes_loaded": null,
+          "page_failures": 0,
+          "pages_loaded": 1,
+          "pages_requested": 1
+        },
+        "json_sha256": "b19298390c740c20bb74c9dc7dc7f66715ba266edd1b82cf54818e493f7afa7e",
+        "library": {
+          "decode_failures": 0,
+          "index_entries": 91,
+          "lookup_misses": 0,
+          "lookups": 13,
+          "read_failures": 0,
+          "upload_failures": 0,
+          "uploaded_bytes": 4425296,
+          "uploads": 6
+        },
+        "live_textures": 8,
+        "material_brush_resources": [],
+        "nodes": 73,
+        "png_bytes": 2074363,
+        "png_sha256": "2e7a7306e8c348d864eae28a4ce985407a71dac23122fd9c36aec10b9d4081fe",
+        "screen": "title",
+        "sprite_brush_resources": [],
+        "stats": {
+          "default_texts_skipped": 0,
+          "fit_text_shrinks": 0,
+          "focus_outlines": 0,
+          "font_stacks": 1,
+          "glyph_page_failures": 0,
+          "glyph_quads": 119,
+          "glyph_quads_skipped": 0,
+          "material_brushes": 0,
+          "placeholders": 0,
+          "rotated_quads": 0,
+          "shadow_glyph_quads": 0,
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "text_blocks": 12,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_paths": 6,
+          "texture_quads": 12,
+          "transformed_nodes": 5,
+          "transformed_quads": 94,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 1,
+          "visited": 54
+        },
+        "texture_paths_used": [
+          "textures/ui/common/texture/base_button_hovered",
+          "textures/ui/common/texture/base_button_normal",
+          "textures/ui/common/texture/fam_serif_wait_icon",
+          "textures/ui/common/texture/title03_button_normal",
+          "textures/ui/logo/bacchus_logo_mihon_en",
+          "textures/ui/maingame/runskill/t_maingame_runskillframe"
+        ],
+        "unresolved_resources": [],
+        "video_brush_resources": [
+          "/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript"
+        ],
+        "viewport": [
+          960,
+          540
+        ]
+      },
+      "changed_decomposition": {
+        "changed_pixel_fraction_of_frame": 0.340052,
+        "changed_pixels_by_mask": {
+          "none": 159257,
+          "opaque": 10973,
+          "translucent": 6053
+        },
+        "frame_fraction_changed_by_mask": {
+          "none": 0.307209,
+          "opaque": 0.021167,
+          "translucent": 0.011676
+        },
+        "total_changed_pixels": 176283
+      },
+      "full_frame": {
+        "failure_reasons": [
+          "global_ssim_below_tolerance",
+          "global_mae_above_tolerance",
+          "psnr_below_tolerance",
+          "changed_pixel_fraction_above_tolerance",
+          "hard_tile_mismatches",
+          "failing_tile_fraction_above_tolerance"
+        ],
+        "metrics": {
+          "changed_pixel_fraction": 0.33135,
+          "edge_ratio": 0.825111,
+          "failing_tile_fraction": 0.34625,
+          "failing_tiles": 4986,
+          "hard_fail_tiles": 4890,
+          "mae_rgb": 15.499617,
+          "max_abs_diff": 229,
+          "psnr_db": 17.223104,
+          "ssim_luma": 0.834989,
+          "tile_reason_counts": {
+            "color_mismatch": 4719,
+            "content_missing": 1495,
+            "structure_mismatch": 96,
+            "unexpected_content": 98,
+            "wrong_structure": 1896
+          }
+        },
+        "profile": "default",
+        "verdict": "FAIL"
+      },
+      "id": "title",
+      "mapping": "aligned",
+      "mapping_note": "Title screen; reference has autosave state (Continue magenta/enabled, Delete Save Data enabled and 'Ver.1.0.2' label) over a candle-lit background (absent in the standalone render); candidate renders the title widget tree in its default state (Continue disabled, 'DEMO' text).",
+      "matte": {
+        "alpha_channel_spread_gt2_fraction": 0.0,
+        "alpha_channel_spread_gt2_pixels": 0,
+        "none_fraction": 0.481424,
+        "none_pixels": 249570,
+        "opaque_fraction": 0.483438,
+        "opaque_pixels": 250614,
+        "translucent_fraction": 0.035139,
+        "translucent_pixels": 18216
+      },
+      "opaque_bbox_xyxy": [
+        0,
+        0,
+        960,
+        540
+      ],
+      "reference": "139_title_after_save_b.png",
+      "reference_info": {
+        "description": "Title screen after autosave: Continue button now enabled (magenta) and Delete Save Data enabled",
+        "golden_manifest_sha256_match": true,
+        "segment": "save_load",
+        "sha256": "85575c7d5d6b3427130bc15cd50bb8ead9fa2e292224f7a8c5371d666a51b002"
+      },
+      "regions_opaque": [
+        {
+          "changed_pixel_fraction": 0.008857,
+          "mae_rgb": 1.119034,
+          "name": "r0c0",
+          "opaque_pixels": 31050
+        },
+        {
+          "changed_pixel_fraction": 0.11158,
+          "mae_rgb": 3.275602,
+          "name": "r0c1",
+          "opaque_pixels": 38887
+        },
+        {
+          "changed_pixel_fraction": 0.007553,
+          "mae_rgb": 1.198074,
+          "name": "r0c2",
+          "opaque_pixels": 30980
+        },
+        {
+          "changed_pixel_fraction": 0.043644,
+          "mae_rgb": 6.895947,
+          "name": "r1c0",
+          "opaque_pixels": 13381
+        },
+        {
+          "changed_pixel_fraction": 0.138957,
+          "mae_rgb": 6.340349,
+          "name": "r1c1",
+          "opaque_pixels": 29268
+        },
+        {
+          "changed_pixel_fraction": 0.016978,
+          "mae_rgb": 1.424238,
+          "name": "r1c2",
+          "opaque_pixels": 13076
+        },
+        {
+          "changed_pixel_fraction": 0.00788,
+          "mae_rgb": 1.94691,
+          "name": "r2c0",
+          "opaque_pixels": 30709
+        },
+        {
+          "changed_pixel_fraction": 0.028417,
+          "mae_rgb": 2.319196,
+          "name": "r2c1",
+          "opaque_pixels": 32797
+        },
+        {
+          "changed_pixel_fraction": 0.00256,
+          "mae_rgb": 1.309482,
+          "name": "r2c2",
+          "opaque_pixels": 30466
+        }
+      ],
+      "screen": "title",
+      "tier": "owner_baseline",
+      "ui_layer": {
+        "none_excluded": {
+          "pixels": 249570,
+          "reason": "No UI coverage: original background (3D scene/movie/backdrop) excluded from UI-only comparison.",
+          "reference_mean_rgb": [
+            56.56,
+            37.27,
+            51.1
+          ]
+        },
+        "opaque": {
+          "changed_pixel_fraction": 0.043784,
+          "changed_pixels": 10973,
+          "content_both_pixels": 150992,
+          "content_changed_fraction": 0.05373,
+          "content_changed_pixels": 8679,
+          "content_only_candidate_pixels": 6967,
+          "content_only_reference_pixels": 3571,
+          "content_pixel_fraction_of_mask": 0.644537,
+          "content_pixels": 161530,
+          "exact_match_fraction": 0.832455,
+          "exact_match_pixels": 208625,
+          "luma_correlation": 0.917587,
+          "mae_rgb": 2.679232,
+          "max_abs_diff": 255,
+          "pixels": 250614,
+          "psnr_db": 25.400268,
+          "rmse_rgb": 13.693888
+        },
+        "translucent": {
+          "changed_pixel_fraction": 0.605676,
+          "changed_pixels": 11033,
+          "content_both_pixels": 5665,
+          "content_changed_fraction": 0.860305,
+          "content_changed_pixels": 7618,
+          "content_only_candidate_pixels": 39,
+          "content_only_reference_pixels": 3151,
+          "content_pixel_fraction_of_mask": 0.486111,
+          "content_pixels": 8855,
+          "exact_match_fraction": 0.127964,
+          "exact_match_pixels": 2331,
+          "excluded_from_verdict": true,
+          "luma_correlation": 0.568209,
+          "mae_rgb": 27.051182,
+          "max_abs_diff": 252,
+          "pixels": 18216,
+          "psnr_db": 15.241362,
+          "reason": "Partial UI coverage: the composite over the original background (3D scene/movie/backdrop) cannot be reproduced by a UI-only frame.",
+          "rmse_rgb": 44.1034
+        }
+      },
+      "ui_only": {
+        "metrics": {
+          "opaque_changed_pixel_fraction": 0.043784,
+          "opaque_content_changed_fraction": 0.05373,
+          "opaque_mae_rgb": 2.679232
+        },
+        "reasons": [],
+        "verdict": "UI_NEAR_MATCH"
+      }
+    },
+    {
+      "candidate": "settings_quad_960",
+      "capture": {
+        "asset": "WB_Setting",
+        "backend": "quad",
+        "draw_calls": 308,
+        "drawn": 130,
+        "fnv1a64": "0x899979B73F7BDE25",
+        "focus": 59,
+        "focus_path": "Root/PanelOverlay/Content/UINavSectionsPanel/TabBasic/Overlay_Root/SectionButton",
+        "font_stacks_used": [
+          "heading",
+          "main"
+        ],
+        "fonts": {
+          "page_bytes_loaded": null,
+          "page_failures": 0,
+          "pages_loaded": 3,
+          "pages_requested": 3
+        },
+        "json_sha256": "07d70b3a0549a67de88ce8e57b1647d230afe6d15c477cd9f94f271a45bbeacb",
+        "library": {
+          "decode_failures": 0,
+          "index_entries": 91,
+          "lookup_misses": 0,
+          "lookups": 21,
+          "read_failures": 0,
+          "upload_failures": 0,
+          "uploaded_bytes": 5745072,
+          "uploads": 8
+        },
+        "live_textures": 12,
+        "material_brush_resources": [],
+        "nodes": 191,
+        "png_bytes": 2074363,
+        "png_sha256": "f6a104e5c8fbd871f37e0ec64c4ba9e181f1537b38d987c78c9ca405df679165",
+        "screen": "settings",
+        "sprite_brush_resources": [],
+        "stats": {
+          "default_texts_skipped": 1,
+          "fit_text_shrinks": 0,
+          "focus_outlines": 0,
+          "font_stacks": 2,
+          "glyph_page_failures": 0,
+          "glyph_quads": 280,
+          "glyph_quads_skipped": 0,
+          "material_brushes": 0,
+          "placeholders": 0,
+          "rotated_quads": 0,
+          "shadow_glyph_quads": 0,
+          "solid_quads": 8,
+          "sprite_brushes": 0,
+          "text_blocks": 44,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_paths": 8,
+          "texture_quads": 20,
+          "transformed_nodes": 2,
+          "transformed_quads": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 130
+        },
+        "texture_paths_used": [
+          "textures/ui/common/texture/base_button_hovered",
+          "textures/ui/common/texture/base_button_normal",
+          "textures/ui/common/texture/fam_serif_wait_icon",
+          "textures/ui/common/texture/frame_heading_normal",
+          "textures/ui/common/texture/title03_button_normal",
+          "textures/ui/maingame/runskill/t_maingame_runskillframe",
+          "textures/ui/setting/texture/dialoguebox_sub",
+          "textures/ui/setting/texture/zabuton_normal"
+        ],
+        "unresolved_resources": [],
+        "video_brush_resources": [],
+        "viewport": [
+          960,
+          540
+        ]
+      },
+      "changed_decomposition": {
+        "changed_pixel_fraction_of_frame": 0.514433,
+        "changed_pixels_by_mask": {
+          "none": 0,
+          "opaque": 199204,
+          "translucent": 67478
+        },
+        "frame_fraction_changed_by_mask": {
+          "none": 0.0,
+          "opaque": 0.384267,
+          "translucent": 0.130166
+        },
+        "total_changed_pixels": 266682
+      },
+      "full_frame": {
+        "failure_reasons": [
+          "global_ssim_below_tolerance",
+          "global_mae_above_tolerance",
+          "psnr_below_tolerance",
+          "changed_pixel_fraction_above_tolerance",
+          "hard_tile_mismatches",
+          "failing_tile_fraction_above_tolerance"
+        ],
+        "metrics": {
+          "changed_pixel_fraction": 0.547001,
+          "edge_ratio": 0.704836,
+          "failing_tile_fraction": 0.800556,
+          "failing_tiles": 11528,
+          "hard_fail_tiles": 10951,
+          "mae_rgb": 34.573838,
+          "max_abs_diff": 255,
+          "psnr_db": 13.143911,
+          "ssim_luma": 0.298849,
+          "tile_reason_counts": {
+            "color_mismatch": 7913,
+            "content_missing": 4226,
+            "structure_mismatch": 577,
+            "unexpected_content": 1920,
+            "wrong_structure": 10598
+          }
+        },
+        "profile": "default",
+        "verdict": "FAIL"
+      },
+      "id": "settings",
+      "mapping": "aligned",
+      "mapping_note": "Settings General tab. Reference shows the opened Settings modal with title banner, three tabs, option values and controls over a dimmed backdrop; candidate renders the standalone WB_Setting tree.",
+      "matte": {
+        "alpha_channel_spread_gt2_fraction": 0.0,
+        "alpha_channel_spread_gt2_pixels": 0,
+        "none_fraction": 0.0,
+        "none_pixels": 0,
+        "opaque_fraction": 0.75885,
+        "opaque_pixels": 393388,
+        "translucent_fraction": 0.24115,
+        "translucent_pixels": 125012
+      },
+      "opaque_bbox_xyxy": [
+        0,
+        0,
+        960,
+        540
+      ],
+      "reference": "010_settings_from_title.png",
+      "reference_info": {
+        "description": "Title Settings -> General Settings tab (Graphics Quality LOW, Display BORDERLESS, Resolution 960x720, Frame Rate 30FPS, Special Effects On, Text Speed Normal, Camera Sensitivity 30, Invert Camera Off, Exploration FOV 80, Movement Speed 100%, Keyboard QWERTY)",
+        "golden_manifest_sha256_match": true,
+        "segment": "title_settings",
+        "sha256": "2caae3dc1d0bef80d9aecdc765f21937298de64fcb4a63acd78dc487a1662faa"
+      },
+      "regions_opaque": [
+        {
+          "changed_pixel_fraction": 0.634732,
+          "mae_rgb": 46.587083,
+          "name": "r0c0",
+          "opaque_pixels": 37671
+        },
+        {
+          "changed_pixel_fraction": 0.528733,
+          "mae_rgb": 48.81081,
+          "name": "r0c1",
+          "opaque_pixels": 57600
+        },
+        {
+          "changed_pixel_fraction": 0.641094,
+          "mae_rgb": 59.243252,
+          "name": "r0c2",
+          "opaque_pixels": 38088
+        },
+        {
+          "changed_pixel_fraction": 0.327417,
+          "mae_rgb": 23.818647,
+          "name": "r1c0",
+          "opaque_pixels": 51158
+        },
+        {
+          "changed_pixel_fraction": 0.73218,
+          "mae_rgb": 44.92493,
+          "name": "r1c1",
+          "opaque_pixels": 52218
+        },
+        {
+          "changed_pixel_fraction": 0.353446,
+          "mae_rgb": 28.373,
+          "name": "r1c2",
+          "opaque_pixels": 51428
+        },
+        {
+          "changed_pixel_fraction": 0.360333,
+          "mae_rgb": 21.524439,
+          "name": "r2c0",
+          "opaque_pixels": 33716
+        },
+        {
+          "changed_pixel_fraction": 0.591139,
+          "mae_rgb": 53.764233,
+          "name": "r2c1",
+          "opaque_pixels": 39385
+        },
+        {
+          "changed_pixel_fraction": 0.368447,
+          "mae_rgb": 24.797036,
+          "name": "r2c2",
+          "opaque_pixels": 32124
+        }
+      ],
+      "screen": "settings",
+      "tier": "owner_baseline",
+      "ui_layer": {
+        "none_excluded": {
+          "pixels": 0,
+          "reason": "No UI coverage: original background (3D scene/movie/backdrop) excluded from UI-only comparison.",
+          "reference_mean_rgb": null
+        },
+        "opaque": {
+          "changed_pixel_fraction": 0.506398,
+          "changed_pixels": 199211,
+          "content_both_pixels": 87692,
+          "content_changed_fraction": 0.740837,
+          "content_changed_pixels": 177538,
+          "content_only_candidate_pixels": 72295,
+          "content_only_reference_pixels": 79658,
+          "content_pixel_fraction_of_mask": 0.609182,
+          "content_pixels": 239645,
+          "exact_match_fraction": 0.269853,
+          "exact_match_pixels": 106157,
+          "luma_correlation": 0.046182,
+          "mae_rgb": 39.366516,
+          "max_abs_diff": 255,
+          "pixels": 393388,
+          "psnr_db": 11.50987,
+          "rmse_rgb": 67.771437
+        },
+        "translucent": {
+          "changed_pixel_fraction": 0.574689,
+          "changed_pixels": 71843,
+          "content_both_pixels": 14280,
+          "content_changed_fraction": 0.834712,
+          "content_changed_pixels": 60343,
+          "content_only_candidate_pixels": 10181,
+          "content_only_reference_pixels": 47831,
+          "content_pixel_fraction_of_mask": 0.57828,
+          "content_pixels": 72292,
+          "exact_match_fraction": 0.068089,
+          "exact_match_pixels": 8512,
+          "excluded_from_verdict": true,
+          "luma_correlation": -0.001759,
+          "mae_rgb": 33.228301,
+          "max_abs_diff": 255,
+          "pixels": 125012,
+          "psnr_db": 13.778721,
+          "reason": "Partial UI coverage: the composite over the original background (3D scene/movie/backdrop) cannot be reproduced by a UI-only frame.",
+          "rmse_rgb": 52.192025
+        }
+      },
+      "ui_only": {
+        "metrics": {
+          "opaque_changed_pixel_fraction": 0.506398,
+          "opaque_content_changed_fraction": 0.740837,
+          "opaque_mae_rgb": 39.366516
+        },
+        "reasons": [
+          "opaque_mae_above_threshold",
+          "opaque_changed_fraction_above_threshold",
+          "opaque_content_changed_fraction_above_threshold"
+        ],
+        "verdict": "UI_RESIDUAL"
+      }
+    },
+    {
+      "candidate": "WB_LanguageSelect_960",
+      "capture": {
+        "asset": "WB_LanguageSelect",
+        "backend": "quad",
+        "draw_calls": 9,
+        "drawn": 9,
+        "fnv1a64": "0xBC1B1C95B7936828",
+        "focus": 7,
+        "focus_path": "Root/Content/DecideButton/NavButton",
+        "font_stacks_used": [
+          "main"
+        ],
+        "fonts": {
+          "page_bytes_loaded": null,
+          "page_failures": 0,
+          "pages_loaded": 1,
+          "pages_requested": 1
+        },
+        "json_sha256": "0432d0ac9ed309d8ab8dc785d292f5cfec5b673d42cac8f7820e32984e20a017",
+        "library": {
+          "decode_failures": 0,
+          "index_entries": 91,
+          "lookup_misses": 0,
+          "lookups": 1,
+          "read_failures": 0,
+          "upload_failures": 0,
+          "uploaded_bytes": 154160,
+          "uploads": 1
+        },
+        "live_textures": 3,
+        "material_brush_resources": [
+          "/Game/Bacchus/Art/UI/Boot/MI_Boot_Fam_ChromaKey.MI_Boot_Fam_ChromaKey"
+        ],
+        "nodes": 9,
+        "png_bytes": 2074363,
+        "png_sha256": "ee07d7cc02aaff526d91d2dca846b86339fee369ad2f933e64302101633bb2eb",
+        "screen": "WB_LanguageSelect",
+        "sprite_brush_resources": [],
+        "stats": {
+          "default_texts_skipped": 0,
+          "fit_text_shrinks": 0,
+          "focus_outlines": 0,
+          "font_stacks": 1,
+          "glyph_page_failures": 0,
+          "glyph_quads": 7,
+          "glyph_quads_skipped": 0,
+          "material_brushes": 1,
+          "placeholders": 0,
+          "rotated_quads": 0,
+          "shadow_glyph_quads": 0,
+          "solid_quads": 1,
+          "sprite_brushes": 0,
+          "text_blocks": 1,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_paths": 1,
+          "texture_quads": 1,
+          "transformed_nodes": 0,
+          "transformed_quads": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 9
+        },
+        "texture_paths_used": [
+          "textures/ui/common/texture/base_button_hovered"
+        ],
+        "unresolved_resources": [],
+        "video_brush_resources": [],
+        "viewport": [
+          960,
+          540
+        ]
+      },
+      "changed_decomposition": {
+        "changed_pixel_fraction_of_frame": 0.807679,
+        "changed_pixels_by_mask": {
+          "none": 0,
+          "opaque": 418701,
+          "translucent": 0
+        },
+        "frame_fraction_changed_by_mask": {
+          "none": 0.0,
+          "opaque": 0.807679,
+          "translucent": 0.0
+        },
+        "total_changed_pixels": 418701
+      },
+      "full_frame": {
+        "failure_reasons": [
+          "global_ssim_below_tolerance",
+          "global_mae_above_tolerance",
+          "psnr_below_tolerance",
+          "changed_pixel_fraction_above_tolerance",
+          "hard_tile_mismatches",
+          "failing_tile_fraction_above_tolerance"
+        ],
+        "metrics": {
+          "changed_pixel_fraction": 0.852747,
+          "edge_ratio": 0.066212,
+          "failing_tile_fraction": 0.990486,
+          "failing_tiles": 14263,
+          "hard_fail_tiles": 14263,
+          "mae_rgb": 43.532704,
+          "max_abs_diff": 250,
+          "psnr_db": 12.657786,
+          "ssim_luma": 0.057412,
+          "tile_reason_counts": {
+            "color_mismatch": 12253,
+            "content_missing": 8776,
+            "structure_mismatch": 0,
+            "unexpected_content": 117,
+            "wrong_structure": 13982
+          }
+        },
+        "profile": "default",
+        "verdict": "FAIL"
+      },
+      "id": "settings_language",
+      "mapping": "mismatch",
+      "mapping_note": "p22 pairing mismatch: 012_settings_language.png is the Settings -> Language Settings tab (WB_Setting state), not the first-run language select modal (WB_LanguageSelect). Correct WB_LanguageSelect reference is the supplementary language_select pair (002_probe_02.png).",
+      "matte": {
+        "alpha_channel_spread_gt2_fraction": 0.0,
+        "alpha_channel_spread_gt2_pixels": 0,
+        "none_fraction": 0.0,
+        "none_pixels": 0,
+        "opaque_fraction": 1.0,
+        "opaque_pixels": 518400,
+        "translucent_fraction": 0.0,
+        "translucent_pixels": 0
+      },
+      "opaque_bbox_xyxy": [
+        0,
+        0,
+        960,
+        540
+      ],
+      "reference": "012_settings_language.png",
+      "reference_info": {
+        "description": "Title Settings -> Language Settings tab (15 languages; English selected)",
+        "golden_manifest_sha256_match": true,
+        "segment": "title_settings",
+        "sha256": "1912b7ed80a5b3efde27ce688624f2d8d336dc62682977e78137651858e7f980"
+      },
+      "regions_opaque": [
+        {
+          "changed_pixel_fraction": 0.77217,
+          "mae_rgb": 46.972135,
+          "name": "r0c0",
+          "opaque_pixels": 57600
+        },
+        {
+          "changed_pixel_fraction": 0.449219,
+          "mae_rgb": 42.104213,
+          "name": "r0c1",
+          "opaque_pixels": 57600
+        },
+        {
+          "changed_pixel_fraction": 0.717014,
+          "mae_rgb": 40.048542,
+          "name": "r0c2",
+          "opaque_pixels": 57600
+        },
+        {
+          "changed_pixel_fraction": 0.979844,
+          "mae_rgb": 43.473953,
+          "name": "r1c0",
+          "opaque_pixels": 57600
+        },
+        {
+          "changed_pixel_fraction": 0.999583,
+          "mae_rgb": 48.496649,
+          "name": "r1c1",
+          "opaque_pixels": 57600
+        },
+        {
+          "changed_pixel_fraction": 0.979236,
+          "mae_rgb": 40.707616,
+          "name": "r1c2",
+          "opaque_pixels": 57600
+        },
+        {
+          "changed_pixel_fraction": 0.739878,
+          "mae_rgb": 33.693461,
+          "name": "r2c0",
+          "opaque_pixels": 57600
+        },
+        {
+          "changed_pixel_fraction": 0.825417,
+          "mae_rgb": 53.930937,
+          "name": "r2c1",
+          "opaque_pixels": 57600
+        },
+        {
+          "changed_pixel_fraction": 0.806753,
+          "mae_rgb": 41.588437,
+          "name": "r2c2",
+          "opaque_pixels": 57600
+        }
+      ],
+      "screen": "WB_LanguageSelect",
+      "tier": "owner_baseline",
+      "ui_layer": {
+        "none_excluded": {
+          "pixels": 0,
+          "reason": "No UI coverage: original background (3D scene/movie/backdrop) excluded from UI-only comparison.",
+          "reference_mean_rgb": null
+        },
+        "opaque": {
+          "changed_pixel_fraction": 0.807679,
+          "changed_pixels": 418701,
+          "content_both_pixels": 21470,
+          "content_changed_fraction": 0.999987,
+          "content_changed_pixels": 310940,
+          "content_only_candidate_pixels": 4,
+          "content_only_reference_pixels": 289470,
+          "content_pixel_fraction_of_mask": 0.599815,
+          "content_pixels": 310944,
+          "exact_match_fraction": 0.021321,
+          "exact_match_pixels": 11053,
+          "luma_correlation": 0.08253,
+          "mae_rgb": 43.446216,
+          "max_abs_diff": 255,
+          "pixels": 518400,
+          "psnr_db": 12.225026,
+          "rmse_rgb": 62.414986
+        },
+        "translucent": {
+          "changed_pixel_fraction": 0.0,
+          "changed_pixels": 0,
+          "content_both_pixels": 0,
+          "content_changed_fraction": 0.0,
+          "content_changed_pixels": 0,
+          "content_only_candidate_pixels": 0,
+          "content_only_reference_pixels": 0,
+          "content_pixel_fraction_of_mask": 0.0,
+          "content_pixels": 0,
+          "exact_match_fraction": 0.0,
+          "exact_match_pixels": 0,
+          "excluded_from_verdict": true,
+          "luma_correlation": null,
+          "mae_rgb": null,
+          "max_abs_diff": 0,
+          "pixels": 0,
+          "psnr_db": null,
+          "reason": "Partial UI coverage: the composite over the original background (3D scene/movie/backdrop) cannot be reproduced by a UI-only frame.",
+          "rmse_rgb": null
+        }
+      },
+      "ui_only": {
+        "metrics": {
+          "opaque_changed_pixel_fraction": 0.807679,
+          "opaque_content_changed_fraction": 0.999987,
+          "opaque_mae_rgb": 43.446216
+        },
+        "reasons": [
+          "opaque_mae_above_threshold",
+          "opaque_changed_fraction_above_threshold",
+          "opaque_content_changed_fraction_above_threshold"
+        ],
+        "verdict": "UI_RESIDUAL"
+      }
+    },
+    {
+      "candidate": "WB_GameMenu_960",
+      "capture": {
+        "asset": "WB_GameMenu",
+        "backend": "quad",
+        "draw_calls": 429,
+        "drawn": 104,
+        "fnv1a64": "0x86183B1DE553A3B8",
+        "focus": 83,
+        "focus_path": "Root/PanelOverlay/Content/MenuButtons/TrickListButton/NavButton",
+        "font_stacks_used": [
+          "amarante_regular",
+          "heading",
+          "main",
+          "mi_sans_demibold"
+        ],
+        "fonts": {
+          "page_bytes_loaded": null,
+          "page_failures": 0,
+          "pages_loaded": 6,
+          "pages_requested": 6
+        },
+        "json_sha256": "1af22f0a04b8bf8982660e004544a7ee90f4b6ef60203de0082cf208e1a6a53d",
+        "library": {
+          "decode_failures": 0,
+          "index_entries": 91,
+          "lookup_misses": 0,
+          "lookups": 19,
+          "read_failures": 0,
+          "upload_failures": 0,
+          "uploaded_bytes": 6910464,
+          "uploads": 13
+        },
+        "live_textures": 20,
+        "material_brush_resources": [],
+        "nodes": 112,
+        "png_bytes": 2074363,
+        "png_sha256": "8a0f7b0162502620ae78705c7b6956c10dbd8c90402ec62c5f447b0191ce7b34",
+        "screen": "WB_GameMenu",
+        "sprite_brush_resources": [
+          "/Game/Bacchus/Art/Prop/Glass/Texture/T_GLASS_A_TYPEA_LOOP/T_GLASS_A_TYPEA_LOOP_0001_Sprite.T_GLASS_A_TYPEA_LOOP_0001_Sprite"
+        ],
+        "stats": {
+          "default_texts_skipped": 1,
+          "fit_text_shrinks": 0,
+          "focus_outlines": 0,
+          "font_stacks": 4,
+          "glyph_page_failures": 0,
+          "glyph_quads": 241,
+          "glyph_quads_skipped": 0,
+          "material_brushes": 0,
+          "placeholders": 0,
+          "rotated_quads": 0,
+          "shadow_glyph_quads": 167,
+          "solid_quads": 3,
+          "sprite_brushes": 1,
+          "text_blocks": 28,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_paths": 13,
+          "texture_quads": 18,
+          "transformed_nodes": 2,
+          "transformed_quads": 4,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 104
+        },
+        "texture_paths_used": [
+          "textures/ui/common/texture/base_button_hovered",
+          "textures/ui/common/texture/base_button_normal",
+          "textures/ui/common/texture/fam_serif_wait_icon",
+          "textures/ui/common/texture/frame_heading_normal",
+          "textures/ui/daialogue/bacchus_gui_08_money_psd/bacchus_gui_08_money_money_obi",
+          "textures/ui/daialogue/dialoguebox_obi_white",
+          "textures/ui/gameover/expbar_negative",
+          "textures/ui/gameover/expbar_positive",
+          "textures/ui/gameover/line_0316",
+          "textures/ui/gameover/obi_0316",
+          "textures/ui/maingame/beforestart/daialgue_0316",
+          "textures/ui/maingame/runskill/t_maingame_runskillframe",
+          "textures/ui/setting/texture/dialoguebox_sub"
+        ],
+        "unresolved_resources": [],
+        "video_brush_resources": [],
+        "viewport": [
+          960,
+          540
+        ]
+      },
+      "changed_decomposition": {
+        "changed_pixel_fraction_of_frame": 0.244641,
+        "changed_pixels_by_mask": {
+          "none": 0,
+          "opaque": 104343,
+          "translucent": 22479
+        },
+        "frame_fraction_changed_by_mask": {
+          "none": 0.0,
+          "opaque": 0.201279,
+          "translucent": 0.043362
+        },
+        "total_changed_pixels": 126822
+      },
+      "full_frame": {
+        "failure_reasons": [
+          "global_ssim_below_tolerance",
+          "global_mae_above_tolerance",
+          "psnr_below_tolerance",
+          "changed_pixel_fraction_above_tolerance",
+          "hard_tile_mismatches",
+          "failing_tile_fraction_above_tolerance"
+        ],
+        "metrics": {
+          "changed_pixel_fraction": 0.259909,
+          "edge_ratio": 0.949173,
+          "failing_tile_fraction": 0.39,
+          "failing_tiles": 5616,
+          "hard_fail_tiles": 5363,
+          "mae_rgb": 15.361442,
+          "max_abs_diff": 253,
+          "psnr_db": 16.829614,
+          "ssim_luma": 0.685909,
+          "tile_reason_counts": {
+            "color_mismatch": 3710,
+            "content_missing": 1380,
+            "structure_mismatch": 253,
+            "unexpected_content": 1570,
+            "wrong_structure": 4809
+          }
+        },
+        "profile": "default",
+        "verdict": "FAIL"
+      },
+      "id": "pause_menu",
+      "mapping": "aligned",
+      "mapping_note": "In-game pause menu. Reference has live round state (stats 84, LEVEL 1 Round 2, blurred bar background); candidate renders the standalone WB_GameMenu tree with layout defaults.",
+      "matte": {
+        "alpha_channel_spread_gt2_fraction": 0.0,
+        "alpha_channel_spread_gt2_pixels": 0,
+        "none_fraction": 0.0,
+        "none_pixels": 0,
+        "opaque_fraction": 0.787913,
+        "opaque_pixels": 408454,
+        "translucent_fraction": 0.212087,
+        "translucent_pixels": 109946
+      },
+      "opaque_bbox_xyxy": [
+        0,
+        0,
+        960,
+        540
+      ],
+      "reference": "127_ingame_pause4.png",
+      "reference_info": {
+        "description": "In-game pause menu: Drunken Deception, Settings, Title Screen, Quit Game, Back; stats 84, 6/30, LEVEL 1, Level 1 Round 2",
+        "golden_manifest_sha256_match": true,
+        "segment": "pause_settings",
+        "sha256": "adb42c5c3869806f4c76e5765707fc5c0858ab899732843c238d25637a4e47d3"
+      },
+      "regions_opaque": [
+        {
+          "changed_pixel_fraction": 0.146634,
+          "mae_rgb": 9.129607,
+          "name": "r0c0",
+          "opaque_pixels": 42405
+        },
+        {
+          "changed_pixel_fraction": 0.592656,
+          "mae_rgb": 30.5257,
+          "name": "r0c1",
+          "opaque_pixels": 57600
+        },
+        {
+          "changed_pixel_fraction": 0.220937,
+          "mae_rgb": 28.58796,
+          "name": "r0c2",
+          "opaque_pixels": 46701
+        },
+        {
+          "changed_pixel_fraction": 0.265872,
+          "mae_rgb": 29.239335,
+          "name": "r1c0",
+          "opaque_pixels": 50923
+        },
+        {
+          "changed_pixel_fraction": 0.656219,
+          "mae_rgb": 35.933533,
+          "name": "r1c1",
+          "opaque_pixels": 52673
+        },
+        {
+          "changed_pixel_fraction": 0.088775,
+          "mae_rgb": 8.64786,
+          "name": "r1c2",
+          "opaque_pixels": 44258
+        },
+        {
+          "changed_pixel_fraction": 0.009726,
+          "mae_rgb": 2.220303,
+          "name": "r2c0",
+          "opaque_pixels": 39892
+        },
+        {
+          "changed_pixel_fraction": 0.018589,
+          "mae_rgb": 2.328909,
+          "name": "r2c1",
+          "opaque_pixels": 28028
+        },
+        {
+          "changed_pixel_fraction": 0.014726,
+          "mae_rgb": 2.49449,
+          "name": "r2c2",
+          "opaque_pixels": 45974
+        }
+      ],
+      "screen": "WB_GameMenu",
+      "tier": "owner_baseline",
+      "ui_layer": {
+        "none_excluded": {
+          "pixels": 0,
+          "reason": "No UI coverage: original background (3D scene/movie/backdrop) excluded from UI-only comparison.",
+          "reference_mean_rgb": null
+        },
+        "opaque": {
+          "changed_pixel_fraction": 0.255334,
+          "changed_pixels": 104292,
+          "content_both_pixels": 232304,
+          "content_changed_fraction": 0.27153,
+          "content_changed_pixels": 77768,
+          "content_only_candidate_pixels": 37366,
+          "content_only_reference_pixels": 16737,
+          "content_pixel_fraction_of_mask": 0.701198,
+          "content_pixels": 286407,
+          "exact_match_fraction": 0.519912,
+          "exact_match_pixels": 212360,
+          "luma_correlation": 0.55049,
+          "mae_rgb": 18.394862,
+          "max_abs_diff": 255,
+          "pixels": 408454,
+          "psnr_db": 14.76177,
+          "rmse_rgb": 46.607055
+        },
+        "translucent": {
+          "changed_pixel_fraction": 0.250496,
+          "changed_pixels": 27541,
+          "content_both_pixels": 40124,
+          "content_changed_fraction": 0.271246,
+          "content_changed_pixels": 14513,
+          "content_only_candidate_pixels": 2402,
+          "content_only_reference_pixels": 10979,
+          "content_pixel_fraction_of_mask": 0.486648,
+          "content_pixels": 53505,
+          "exact_match_fraction": 0.19747,
+          "exact_match_pixels": 21711,
+          "excluded_from_verdict": true,
+          "luma_correlation": 0.52433,
+          "mae_rgb": 12.873223,
+          "max_abs_diff": 249,
+          "pixels": 109946,
+          "psnr_db": 19.672286,
+          "reason": "Partial UI coverage: the composite over the original background (3D scene/movie/backdrop) cannot be reproduced by a UI-only frame.",
+          "rmse_rgb": 26.480483
+        }
+      },
+      "ui_only": {
+        "metrics": {
+          "opaque_changed_pixel_fraction": 0.255334,
+          "opaque_content_changed_fraction": 0.27153,
+          "opaque_mae_rgb": 18.394862
+        },
+        "reasons": [
+          "opaque_mae_above_threshold",
+          "opaque_changed_fraction_above_threshold",
+          "opaque_content_changed_fraction_above_threshold"
+        ],
+        "verdict": "UI_RESIDUAL"
+      }
+    },
+    {
+      "candidate": "WB_GameOver_960",
+      "capture": {
+        "asset": "WB_GameOver",
+        "backend": "quad",
+        "draw_calls": 26,
+        "drawn": 29,
+        "fnv1a64": "0x0D89E92B25B20585",
+        "focus": -1,
+        "focus_path": "",
+        "font_stacks_used": [
+          "amarante_regular",
+          "heading",
+          "main",
+          "mi_sans_demibold"
+        ],
+        "fonts": {
+          "page_bytes_loaded": null,
+          "page_failures": 0,
+          "pages_loaded": 5,
+          "pages_requested": 5
+        },
+        "json_sha256": "226c4630ddebf14352be6da731c306bdd644e963ea97082ef1ecc9ba8ebd347a",
+        "library": {
+          "decode_failures": 0,
+          "index_entries": 91,
+          "lookup_misses": 0,
+          "lookups": 4,
+          "read_failures": 0,
+          "upload_failures": 0,
+          "uploaded_bytes": 2477200,
+          "uploads": 4
+        },
+        "live_textures": 10,
+        "material_brush_resources": [],
+        "nodes": 29,
+        "png_bytes": 2074363,
+        "png_sha256": "19d01d95ce121cd2653bf96eabd1521433277e9c51acf3c808f8c82c462f0aa7",
+        "screen": "WB_GameOver",
+        "sprite_brush_resources": [
+          "/Game/Bacchus/Art/Prop/Glass/Texture/T_GLASS_A_TYPEA_LOOP/T_GLASS_A_TYPEA_LOOP_0001_Sprite.T_GLASS_A_TYPEA_LOOP_0001_Sprite"
+        ],
+        "stats": {
+          "default_texts_skipped": 0,
+          "fit_text_shrinks": 0,
+          "focus_outlines": 0,
+          "font_stacks": 4,
+          "glyph_page_failures": 0,
+          "glyph_quads": 20,
+          "glyph_quads_skipped": 0,
+          "material_brushes": 0,
+          "placeholders": 0,
+          "rotated_quads": 0,
+          "shadow_glyph_quads": 0,
+          "solid_quads": 2,
+          "sprite_brushes": 2,
+          "text_blocks": 8,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_paths": 4,
+          "texture_quads": 4,
+          "transformed_nodes": 2,
+          "transformed_quads": 1,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 29
+        },
+        "texture_paths_used": [
+          "textures/ui/common/texture/help_icon",
+          "textures/ui/gameover/expbar_negative",
+          "textures/ui/gameover/expbar_positive",
+          "textures/ui/maingame/runskill/t_maingame_runskillframe"
+        ],
+        "unresolved_resources": [],
+        "video_brush_resources": [],
+        "viewport": [
+          960,
+          540
+        ]
+      },
+      "changed_decomposition": {
+        "changed_pixel_fraction_of_frame": 0.049487,
+        "changed_pixels_by_mask": {
+          "none": 0,
+          "opaque": 25654,
+          "translucent": 0
+        },
+        "frame_fraction_changed_by_mask": {
+          "none": 0.0,
+          "opaque": 0.049487,
+          "translucent": 0.0
+        },
+        "total_changed_pixels": 25654
+      },
+      "full_frame": {
+        "failure_reasons": [
+          "global_ssim_below_tolerance",
+          "psnr_below_tolerance",
+          "changed_pixel_fraction_above_tolerance",
+          "hard_tile_mismatches",
+          "failing_tile_fraction_above_tolerance"
+        ],
+        "metrics": {
+          "changed_pixel_fraction": 0.063116,
+          "edge_ratio": 0.694336,
+          "failing_tile_fraction": 0.099514,
+          "failing_tiles": 1433,
+          "hard_fail_tiles": 1424,
+          "mae_rgb": 5.506716,
+          "max_abs_diff": 255,
+          "psnr_db": 19.723614,
+          "ssim_luma": 0.914051,
+          "tile_reason_counts": {
+            "color_mismatch": 896,
+            "content_missing": 1034,
+            "structure_mismatch": 9,
+            "unexpected_content": 150,
+            "wrong_structure": 1255
+          }
+        },
+        "profile": "default",
+        "verdict": "FAIL"
+      },
+      "id": "result_gauge",
+      "mapping": "mismatch",
+      "mapping_note": "p22 pairing mismatch: 121_after_level_ok2.png is the level-up result screen; WB_GameOver is the separate game-over/level gauge screen and is not the content of 121.",
+      "matte": {
+        "alpha_channel_spread_gt2_fraction": 0.0,
+        "alpha_channel_spread_gt2_pixels": 0,
+        "none_fraction": 0.0,
+        "none_pixels": 0,
+        "opaque_fraction": 1.0,
+        "opaque_pixels": 518400,
+        "translucent_fraction": 0.0,
+        "translucent_pixels": 0
+      },
+      "opaque_bbox_xyxy": [
+        0,
+        0,
+        960,
+        540
+      ],
+      "reference": "121_after_level_ok2.png",
+      "reference_info": {
+        "description": "Result / LEVEL screen: LEVEL 1/20, 6/30 progress, Max Intoxication 15, Starting Hand Size 00, Max Hand Size 02, Lives (number of candles) 00, OK button",
+        "golden_manifest_sha256_match": true,
+        "segment": "result_screen",
+        "sha256": "f3c64c477abfc2ab846bb71a0a3d648e80fc32e6096da4e188a20f1c04c69683"
+      },
+      "regions_opaque": [
+        {
+          "changed_pixel_fraction": 0.0,
+          "mae_rgb": 0.529809,
+          "name": "r0c0",
+          "opaque_pixels": 57600
+        },
+        {
+          "changed_pixel_fraction": 0.032708,
+          "mae_rgb": 6.065938,
+          "name": "r0c1",
+          "opaque_pixels": 57600
+        },
+        {
+          "changed_pixel_fraction": 0.008299,
+          "mae_rgb": 1.080885,
+          "name": "r0c2",
+          "opaque_pixels": 57600
+        },
+        {
+          "changed_pixel_fraction": 0.0,
+          "mae_rgb": 0.204919,
+          "name": "r1c0",
+          "opaque_pixels": 57600
+        },
+        {
+          "changed_pixel_fraction": 0.30533,
+          "mae_rgb": 31.876499,
+          "name": "r1c1",
+          "opaque_pixels": 57600
+        },
+        {
+          "changed_pixel_fraction": 0.018889,
+          "mae_rgb": 1.627164,
+          "name": "r1c2",
+          "opaque_pixels": 57600
+        },
+        {
+          "changed_pixel_fraction": 1.7e-05,
+          "mae_rgb": 0.522164,
+          "name": "r2c0",
+          "opaque_pixels": 57600
+        },
+        {
+          "changed_pixel_fraction": 0.077969,
+          "mae_rgb": 7.947697,
+          "name": "r2c1",
+          "opaque_pixels": 57600
+        },
+        {
+          "changed_pixel_fraction": 0.00217,
+          "mae_rgb": 0.861285,
+          "name": "r2c2",
+          "opaque_pixels": 57600
+        }
+      ],
+      "screen": "WB_GameOver",
+      "tier": "owner_baseline",
+      "ui_layer": {
+        "none_excluded": {
+          "pixels": 0,
+          "reason": "No UI coverage: original background (3D scene/movie/backdrop) excluded from UI-only comparison.",
+          "reference_mean_rgb": null
+        },
+        "opaque": {
+          "changed_pixel_fraction": 0.049487,
+          "changed_pixels": 25654,
+          "content_both_pixels": 128282,
+          "content_changed_fraction": 0.159747,
+          "content_changed_pixels": 24776,
+          "content_only_candidate_pixels": 13173,
+          "content_only_reference_pixels": 13640,
+          "content_pixel_fraction_of_mask": 0.29918,
+          "content_pixels": 155095,
+          "exact_match_fraction": 0.912247,
+          "exact_match_pixels": 472909,
+          "luma_correlation": 0.554582,
+          "mae_rgb": 5.635151,
+          "max_abs_diff": 255,
+          "pixels": 518400,
+          "psnr_db": 18.470699,
+          "rmse_rgb": 30.409215
+        },
+        "translucent": {
+          "changed_pixel_fraction": 0.0,
+          "changed_pixels": 0,
+          "content_both_pixels": 0,
+          "content_changed_fraction": 0.0,
+          "content_changed_pixels": 0,
+          "content_only_candidate_pixels": 0,
+          "content_only_reference_pixels": 0,
+          "content_pixel_fraction_of_mask": 0.0,
+          "content_pixels": 0,
+          "exact_match_fraction": 0.0,
+          "exact_match_pixels": 0,
+          "excluded_from_verdict": true,
+          "luma_correlation": null,
+          "mae_rgb": null,
+          "max_abs_diff": 0,
+          "pixels": 0,
+          "psnr_db": null,
+          "reason": "Partial UI coverage: the composite over the original background (3D scene/movie/backdrop) cannot be reproduced by a UI-only frame.",
+          "rmse_rgb": null
+        }
+      },
+      "ui_only": {
+        "metrics": {
+          "opaque_changed_pixel_fraction": 0.049487,
+          "opaque_content_changed_fraction": 0.159747,
+          "opaque_mae_rgb": 5.635151
+        },
+        "reasons": [
+          "opaque_content_changed_fraction_above_threshold"
+        ],
+        "verdict": "UI_RESIDUAL"
+      }
+    },
+    {
+      "candidate": "WB_SoulResult_960",
+      "capture": {
+        "asset": "WB_SoulResult",
+        "backend": "quad",
+        "draw_calls": 90,
+        "drawn": 49,
+        "fnv1a64": "0x13088C4346B2A0EE",
+        "focus": 56,
+        "focus_path": "Root/PanelOverlay/Content/OkButton/NavButton",
+        "font_stacks_used": [
+          "main"
+        ],
+        "fonts": {
+          "page_bytes_loaded": null,
+          "page_failures": 0,
+          "pages_loaded": 1,
+          "pages_requested": 1
+        },
+        "json_sha256": "09f4ae4eae18295c156abfadf841768fc3f8b9f469fe0357b1073aa521a4491e",
+        "library": {
+          "decode_failures": 0,
+          "index_entries": 91,
+          "lookup_misses": 0,
+          "lookups": 6,
+          "read_failures": 0,
+          "upload_failures": 0,
+          "uploaded_bytes": 2242256,
+          "uploads": 3
+        },
+        "live_textures": 5,
+        "material_brush_resources": [],
+        "nodes": 63,
+        "png_bytes": 2074363,
+        "png_sha256": "02040d9e3cab5d9328fe7620c988921ff09b751519b59eda4b6a64b0bfca6187",
+        "screen": "WB_SoulResult",
+        "sprite_brush_resources": [],
+        "stats": {
+          "default_texts_skipped": 0,
+          "fit_text_shrinks": 0,
+          "focus_outlines": 0,
+          "font_stacks": 1,
+          "glyph_page_failures": 0,
+          "glyph_quads": 82,
+          "glyph_quads_skipped": 0,
+          "material_brushes": 0,
+          "placeholders": 0,
+          "rotated_quads": 0,
+          "shadow_glyph_quads": 0,
+          "solid_quads": 2,
+          "sprite_brushes": 0,
+          "text_blocks": 12,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_paths": 3,
+          "texture_quads": 6,
+          "transformed_nodes": 0,
+          "transformed_quads": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 49
+        },
+        "texture_paths_used": [
+          "textures/ui/common/texture/base_button_hovered",
+          "textures/ui/gameover/line_0316",
+          "textures/ui/maingame/runskill/t_maingame_runskillframe"
+        ],
+        "unresolved_resources": [],
+        "video_brush_resources": [],
+        "viewport": [
+          960,
+          540
+        ]
+      },
+      "changed_decomposition": {
+        "changed_pixel_fraction_of_frame": 0.049236,
+        "changed_pixels_by_mask": {
+          "none": 0,
+          "opaque": 7401,
+          "translucent": 18123
+        },
+        "frame_fraction_changed_by_mask": {
+          "none": 0.0,
+          "opaque": 0.014277,
+          "translucent": 0.034959
+        },
+        "total_changed_pixels": 25524
+      },
+      "full_frame": {
+        "failure_reasons": [
+          "global_ssim_below_tolerance",
+          "psnr_below_tolerance",
+          "changed_pixel_fraction_above_tolerance",
+          "hard_tile_mismatches",
+          "failing_tile_fraction_above_tolerance"
+        ],
+        "metrics": {
+          "changed_pixel_fraction": 0.061076,
+          "edge_ratio": 0.735116,
+          "failing_tile_fraction": 0.600556,
+          "failing_tiles": 8648,
+          "hard_fail_tiles": 8611,
+          "mae_rgb": 7.392598,
+          "max_abs_diff": 252,
+          "psnr_db": 19.644854,
+          "ssim_luma": 0.60522,
+          "tile_reason_counts": {
+            "color_mismatch": 895,
+            "content_missing": 938,
+            "structure_mismatch": 37,
+            "unexpected_content": 178,
+            "wrong_structure": 8436
+          }
+        },
+        "profile": "default",
+        "verdict": "FAIL"
+      },
+      "id": "result_level",
+      "mapping": "aligned",
+      "mapping_note": "Level-up result stat panel. Reference is the full result composite (LEVEL numeral, progress cup/bar, help icon and stat rows); candidate renders the WB_SoulResult stat list and OK button.",
+      "matte": {
+        "alpha_channel_spread_gt2_fraction": 0.0,
+        "alpha_channel_spread_gt2_pixels": 0,
+        "none_fraction": 0.0,
+        "none_pixels": 0,
+        "opaque_fraction": 0.385127,
+        "opaque_pixels": 199650,
+        "translucent_fraction": 0.614873,
+        "translucent_pixels": 318750
+      },
+      "opaque_bbox_xyxy": [
+        0,
+        0,
+        960,
+        540
+      ],
+      "reference": "121_after_level_ok2.png",
+      "reference_info": {
+        "description": "Result / LEVEL screen: LEVEL 1/20, 6/30 progress, Max Intoxication 15, Starting Hand Size 00, Max Hand Size 02, Lives (number of candles) 00, OK button",
+        "golden_manifest_sha256_match": true,
+        "segment": "result_screen",
+        "sha256": "f3c64c477abfc2ab846bb71a0a3d648e80fc32e6096da4e188a20f1c04c69683"
+      },
+      "regions_opaque": [
+        {
+          "changed_pixel_fraction": 0.0,
+          "mae_rgb": 0.871603,
+          "name": "r0c0",
+          "opaque_pixels": 30385
+        },
+        {
+          "changed_pixel_fraction": 0.0,
+          "mae_rgb": 0.835084,
+          "name": "r0c1",
+          "opaque_pixels": 23040
+        },
+        {
+          "changed_pixel_fraction": 0.0,
+          "mae_rgb": 0.876843,
+          "name": "r0c2",
+          "opaque_pixels": 30384
+        },
+        {
+          "changed_pixel_fraction": 0.0,
+          "mae_rgb": 0.910403,
+          "name": "r1c0",
+          "opaque_pixels": 12240
+        },
+        {
+          "changed_pixel_fraction": 0.979873,
+          "mae_rgb": 106.4134,
+          "name": "r1c1",
+          "opaque_pixels": 7552
+        },
+        {
+          "changed_pixel_fraction": 0.0,
+          "mae_rgb": 0.897141,
+          "name": "r1c2",
+          "opaque_pixels": 12240
+        },
+        {
+          "changed_pixel_fraction": 3.3e-05,
+          "mae_rgb": 0.928243,
+          "name": "r2c0",
+          "opaque_pixels": 30385
+        },
+        {
+          "changed_pixel_fraction": 0.0,
+          "mae_rgb": 0.942622,
+          "name": "r2c1",
+          "opaque_pixels": 23040
+        },
+        {
+          "changed_pixel_fraction": 0.0,
+          "mae_rgb": 0.942667,
+          "name": "r2c2",
+          "opaque_pixels": 30384
+        }
+      ],
+      "screen": "WB_SoulResult",
+      "tier": "owner_baseline",
+      "ui_layer": {
+        "none_excluded": {
+          "pixels": 0,
+          "reason": "No UI coverage: original background (3D scene/movie/backdrop) excluded from UI-only comparison.",
+          "reference_mean_rgb": null
+        },
+        "opaque": {
+          "changed_pixel_fraction": 0.03707,
+          "changed_pixels": 7401,
+          "content_both_pixels": 123130,
+          "content_changed_fraction": 0.054327,
+          "content_changed_pixels": 7401,
+          "content_only_candidate_pixels": 12750,
+          "content_only_reference_pixels": 350,
+          "content_pixel_fraction_of_mask": 0.682344,
+          "content_pixels": 136230,
+          "exact_match_fraction": 0.878743,
+          "exact_match_pixels": 175441,
+          "luma_correlation": 0.672623,
+          "mae_rgb": 4.892006,
+          "max_abs_diff": 255,
+          "pixels": 199650,
+          "psnr_db": 19.334146,
+          "rmse_rgb": 27.531691
+        },
+        "translucent": {
+          "changed_pixel_fraction": 0.057769,
+          "changed_pixels": 18414,
+          "content_both_pixels": 2056,
+          "content_changed_fraction": 0.911912,
+          "content_changed_pixels": 17630,
+          "content_only_candidate_pixels": 891,
+          "content_only_reference_pixels": 16386,
+          "content_pixel_fraction_of_mask": 0.060653,
+          "content_pixels": 19333,
+          "exact_match_fraction": 0.931736,
+          "exact_match_pixels": 296991,
+          "excluded_from_verdict": true,
+          "luma_correlation": 0.142884,
+          "mae_rgb": 6.804141,
+          "max_abs_diff": 255,
+          "pixels": 318750,
+          "psnr_db": 17.442404,
+          "reason": "Partial UI coverage: the composite over the original background (3D scene/movie/backdrop) cannot be reproduced by a UI-only frame.",
+          "rmse_rgb": 34.231032
+        }
+      },
+      "ui_only": {
+        "metrics": {
+          "opaque_changed_pixel_fraction": 0.03707,
+          "opaque_content_changed_fraction": 0.054327,
+          "opaque_mae_rgb": 4.892006
+        },
+        "reasons": [],
+        "verdict": "UI_NEAR_MATCH"
+      }
+    },
+    {
+      "candidate": "WB_MainGame_960",
+      "capture": {
+        "asset": "WB_MainGame",
+        "backend": "quad",
+        "draw_calls": 57,
+        "drawn": 35,
+        "fnv1a64": "0xC9E17659B7A01430",
+        "focus": 43,
+        "focus_path": "CanvasPanel_0/StatusCheckButton/Overlay_Root/OpenButton",
+        "font_stacks_used": [
+          "heading",
+          "main"
+        ],
+        "fonts": {
+          "page_bytes_loaded": null,
+          "page_failures": 0,
+          "pages_loaded": 4,
+          "pages_requested": 4
+        },
+        "json_sha256": "b4e46f434fcf995cc62ac3a0988d2f984097ac935471b4e50f0a4e9d1b692d12",
+        "library": {
+          "decode_failures": 0,
+          "index_entries": 91,
+          "lookup_misses": 0,
+          "lookups": 8,
+          "read_failures": 0,
+          "upload_failures": 0,
+          "uploaded_bytes": 5723136,
+          "uploads": 6
+        },
+        "live_textures": 11,
+        "material_brush_resources": [],
+        "nodes": 65,
+        "png_bytes": 2074363,
+        "png_sha256": "1aa45a77c8e76a47d04589f9cdeef782574e717ab57f75dc7e687ec529eaaf67",
+        "screen": "WB_MainGame",
+        "sprite_brush_resources": [],
+        "stats": {
+          "default_texts_skipped": 1,
+          "fit_text_shrinks": 0,
+          "focus_outlines": 0,
+          "font_stacks": 2,
+          "glyph_page_failures": 0,
+          "glyph_quads": 50,
+          "glyph_quads_skipped": 0,
+          "material_brushes": 0,
+          "placeholders": 0,
+          "rotated_quads": 0,
+          "shadow_glyph_quads": 0,
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "text_blocks": 7,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_paths": 6,
+          "texture_quads": 7,
+          "transformed_nodes": 4,
+          "transformed_quads": 44,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 35
+        },
+        "texture_paths_used": [
+          "textures/ui/common/texture/help_icon",
+          "textures/ui/common/texture/title03_button_hovered",
+          "textures/ui/daialogue/bacchus_gui_01_daialoguebase-01_psd/bacchus_gui_01_daialoguebase-01_dialoguebox",
+          "textures/ui/daialogue/dialoguebox_obi_white",
+          "textures/ui/gamemenu/posemenu",
+          "textures/ui/maingame/statuscheck/t_statuscheckbutton_fill"
+        ],
+        "unresolved_resources": [],
+        "video_brush_resources": [],
+        "viewport": [
+          960,
+          540
+        ]
+      },
+      "changed_decomposition": {
+        "changed_pixel_fraction_of_frame": 0.755068,
+        "changed_pixels_by_mask": {
+          "none": 376855,
+          "opaque": 13468,
+          "translucent": 1104
+        },
+        "frame_fraction_changed_by_mask": {
+          "none": 0.726958,
+          "opaque": 0.02598,
+          "translucent": 0.00213
+        },
+        "total_changed_pixels": 391427
+      },
+      "full_frame": {
+        "failure_reasons": [
+          "global_ssim_below_tolerance",
+          "global_mae_above_tolerance",
+          "psnr_below_tolerance",
+          "changed_pixel_fraction_above_tolerance",
+          "hard_tile_mismatches",
+          "failing_tile_fraction_above_tolerance"
+        ],
+        "metrics": {
+          "changed_pixel_fraction": 0.767365,
+          "edge_ratio": 0.105106,
+          "failing_tile_fraction": 0.841806,
+          "failing_tiles": 12122,
+          "hard_fail_tiles": 12046,
+          "mae_rgb": 58.197924,
+          "max_abs_diff": 241,
+          "psnr_db": 9.267555,
+          "ssim_luma": 0.447746,
+          "tile_reason_counts": {
+            "color_mismatch": 11029,
+            "content_missing": 7717,
+            "structure_mismatch": 76,
+            "unexpected_content": 269,
+            "wrong_structure": 8424
+          }
+        },
+        "profile": "default",
+        "verdict": "FAIL"
+      },
+      "id": "bar_idle",
+      "mapping": "aligned_partial",
+      "mapping_note": "Bar round HUD. Reference is the full in-round screen (3D bar scene, mascot, hand cards, scoreboard, dialogue, Change/Lock In/Challenge Bonus panels); WB_MainGame is the main HUD root and standing alone only covers part of the HUD.",
+      "matte": {
+        "alpha_channel_spread_gt2_fraction": 0.0,
+        "alpha_channel_spread_gt2_pixels": 0,
+        "none_fraction": 0.966935,
+        "none_pixels": 501259,
+        "opaque_fraction": 0.030694,
+        "opaque_pixels": 15912,
+        "translucent_fraction": 0.002371,
+        "translucent_pixels": 1229
+      },
+      "opaque_bbox_xyxy": [
+        21,
+        16,
+        960,
+        329
+      ],
+      "reference": "057_bar_idle_1.png",
+      "reference_info": {
+        "description": "Bar round Level 1 Round 1 TURN 1: Fam Soule on swing with 3 bottles (5 1 1), FEMME 0/6 vs YOU 0/15 scoreboard, Challenge Bonus panel (Base Score 7, Type Bonus x1.5, House Special 0, +10), Change (pink, bottom-left), View Hand, Lock In (bottom-right)",
+        "golden_manifest_sha256_match": true,
+        "segment": "bar_round",
+        "sha256": "d60cbdb9dd69fc0286256bc49845b799efe33178846e99170f217855d34e3b10"
+      },
+      "regions_opaque": [
+        {
+          "changed_pixel_fraction": 0.873265,
+          "mae_rgb": 75.859592,
+          "name": "r0c0",
+          "opaque_pixels": 4900
+        },
+        {
+          "changed_pixel_fraction": null,
+          "mae_rgb": null,
+          "name": "r0c1",
+          "opaque_pixels": 0
+        },
+        {
+          "changed_pixel_fraction": 0.517086,
+          "mae_rgb": 92.718764,
+          "name": "r0c2",
+          "opaque_pixels": 3775
+        },
+        {
+          "changed_pixel_fraction": null,
+          "mae_rgb": null,
+          "name": "r1c0",
+          "opaque_pixels": 0
+        },
+        {
+          "changed_pixel_fraction": null,
+          "mae_rgb": null,
+          "name": "r1c1",
+          "opaque_pixels": 0
+        },
+        {
+          "changed_pixel_fraction": 1.0,
+          "mae_rgb": 98.72917,
+          "name": "r1c2",
+          "opaque_pixels": 7237
+        },
+        {
+          "changed_pixel_fraction": null,
+          "mae_rgb": null,
+          "name": "r2c0",
+          "opaque_pixels": 0
+        },
+        {
+          "changed_pixel_fraction": null,
+          "mae_rgb": null,
+          "name": "r2c1",
+          "opaque_pixels": 0
+        },
+        {
+          "changed_pixel_fraction": null,
+          "mae_rgb": null,
+          "name": "r2c2",
+          "opaque_pixels": 0
+        }
+      ],
+      "screen": "WB_MainGame",
+      "tier": "owner_baseline",
+      "ui_layer": {
+        "none_excluded": {
+          "pixels": 501259,
+          "reason": "No UI coverage: original background (3D scene/movie/backdrop) excluded from UI-only comparison.",
+          "reference_mean_rgb": [
+            89.46,
+            57.81,
+            69.91
+          ]
+        },
+        "opaque": {
+          "changed_pixel_fraction": 0.846405,
+          "changed_pixels": 13468,
+          "content_both_pixels": 10235,
+          "content_changed_fraction": 0.884722,
+          "content_changed_pixels": 13423,
+          "content_only_candidate_pixels": 4441,
+          "content_only_reference_pixels": 496,
+          "content_pixel_fraction_of_mask": 0.953494,
+          "content_pixels": 15172,
+          "exact_match_fraction": 0.128331,
+          "exact_match_pixels": 2042,
+          "luma_correlation": 0.579558,
+          "mae_rgb": 90.260705,
+          "max_abs_diff": 255,
+          "pixels": 15912,
+          "psnr_db": 6.030798,
+          "rmse_rgb": 127.350392
+        },
+        "translucent": {
+          "changed_pixel_fraction": 0.918633,
+          "changed_pixels": 1129,
+          "content_both_pixels": 625,
+          "content_changed_fraction": 0.932985,
+          "content_changed_pixels": 1072,
+          "content_only_candidate_pixels": 323,
+          "content_only_reference_pixels": 201,
+          "content_pixel_fraction_of_mask": 0.934906,
+          "content_pixels": 1149,
+          "exact_match_fraction": 0.002441,
+          "exact_match_pixels": 3,
+          "excluded_from_verdict": true,
+          "luma_correlation": 0.359608,
+          "mae_rgb": 81.885001,
+          "max_abs_diff": 249,
+          "pixels": 1229,
+          "psnr_db": 7.147095,
+          "reason": "Partial UI coverage: the composite over the original background (3D scene/movie/backdrop) cannot be reproduced by a UI-only frame.",
+          "rmse_rgb": 111.991594
+        }
+      },
+      "ui_only": {
+        "metrics": {
+          "opaque_changed_pixel_fraction": 0.846405,
+          "opaque_content_changed_fraction": 0.884722,
+          "opaque_mae_rgb": 90.260705
+        },
+        "reasons": [
+          "opaque_mae_above_threshold",
+          "opaque_changed_fraction_above_threshold",
+          "opaque_content_changed_fraction_above_threshold"
+        ],
+        "verdict": "UI_RESIDUAL"
+      }
+    },
+    {
+      "candidate": "WB_MainGame_Board_960",
+      "capture": {
+        "asset": "WB_MainGame_Board",
+        "backend": "quad",
+        "draw_calls": 17,
+        "drawn": 23,
+        "fnv1a64": "0x6B4551F0E3888976",
+        "focus": -1,
+        "focus_path": "",
+        "font_stacks_used": [
+          "amarante_regular",
+          "heading"
+        ],
+        "fonts": {
+          "page_bytes_loaded": null,
+          "page_failures": 0,
+          "pages_loaded": 2,
+          "pages_requested": 2
+        },
+        "json_sha256": "70a6c5e916cb408719979c41b8bd7da813a0f8fb009862b1f24ce58f35e5ec94",
+        "library": {
+          "decode_failures": 0,
+          "index_entries": 91,
+          "lookup_misses": 0,
+          "lookups": 3,
+          "read_failures": 0,
+          "upload_failures": 0,
+          "uploaded_bytes": 22528,
+          "uploads": 2
+        },
+        "live_textures": 5,
+        "material_brush_resources": [],
+        "nodes": 23,
+        "png_bytes": 2074363,
+        "png_sha256": "8095166387769ab98beb5d64086552ad15e16ded3f0593f8fe57c031879d1a6b",
+        "screen": "WB_MainGame_Board",
+        "sprite_brush_resources": [],
+        "stats": {
+          "default_texts_skipped": 0,
+          "fit_text_shrinks": 0,
+          "focus_outlines": 0,
+          "font_stacks": 2,
+          "glyph_page_failures": 0,
+          "glyph_quads": 14,
+          "glyph_quads_skipped": 0,
+          "material_brushes": 0,
+          "placeholders": 0,
+          "rotated_quads": 0,
+          "shadow_glyph_quads": 0,
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "text_blocks": 6,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_paths": 2,
+          "texture_quads": 3,
+          "transformed_nodes": 0,
+          "transformed_quads": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 23
+        },
+        "texture_paths_used": [
+          "textures/ui/daialogue/bacchus_gui_09_boardlayout_02_psd/bacchus_gui_09_boardlayout_02_line_dup_0",
+          "textures/ui/daialogue/bacchus_gui_09_boardlayout_02_psd/bacchus_gui_09_boardlayout_02_shikiri"
+        ],
+        "unresolved_resources": [],
+        "video_brush_resources": [],
+        "viewport": [
+          960,
+          540
+        ]
+      },
+      "changed_decomposition": {
+        "changed_pixel_fraction_of_frame": 0.856399,
+        "changed_pixels_by_mask": {
+          "none": 440450,
+          "opaque": 2597,
+          "translucent": 910
+        },
+        "frame_fraction_changed_by_mask": {
+          "none": 0.849633,
+          "opaque": 0.00501,
+          "translucent": 0.001755
+        },
+        "total_changed_pixels": 443957
+      },
+      "full_frame": {
+        "failure_reasons": [
+          "global_ssim_below_tolerance",
+          "global_mae_above_tolerance",
+          "psnr_below_tolerance",
+          "changed_pixel_fraction_above_tolerance",
+          "hard_tile_mismatches",
+          "failing_tile_fraction_above_tolerance"
+        ],
+        "metrics": {
+          "changed_pixel_fraction": 0.864918,
+          "edge_ratio": 0.104358,
+          "failing_tile_fraction": 0.940625,
+          "failing_tiles": 13545,
+          "hard_fail_tiles": 13431,
+          "mae_rgb": 63.007231,
+          "max_abs_diff": 245,
+          "psnr_db": 9.098864,
+          "ssim_luma": 0.393395,
+          "tile_reason_counts": {
+            "color_mismatch": 12400,
+            "content_missing": 8082,
+            "structure_mismatch": 114,
+            "unexpected_content": 210,
+            "wrong_structure": 9548
+          }
+        },
+        "profile": "default",
+        "verdict": "FAIL"
+      },
+      "id": "search_bar",
+      "mapping": "aligned_partial",
+      "mapping_note": "Search-mode bar result. Reference includes 3D scene, huge 2D character art, dialogue toast and result icon; WB_MainGame_Board is the scoreboard widget visible at the right of the reference.",
+      "matte": {
+        "alpha_channel_spread_gt2_fraction": 0.0,
+        "alpha_channel_spread_gt2_pixels": 0,
+        "none_fraction": 0.993086,
+        "none_pixels": 514816,
+        "opaque_fraction": 0.005019,
+        "opaque_pixels": 2602,
+        "translucent_fraction": 0.001894,
+        "translucent_pixels": 982
+      },
+      "opaque_bbox_xyxy": [
+        399,
+        187,
+        563,
+        353
+      ],
+      "reference": "162_search_bar_choose5.png",
+      "reference_info": {
+        "description": "Search mode bar drink result: 'That's the stuff!' and scoreboard FEMME 0 vs YOU 0 with crossed-out drink icon",
+        "golden_manifest_sha256_match": true,
+        "segment": "search_mode",
+        "sha256": "4140f374801b0ec8597f3480eb01399f93b814d49066efb86e42db2b56d8f3cb"
+      },
+      "regions_opaque": [
+        {
+          "changed_pixel_fraction": null,
+          "mae_rgb": null,
+          "name": "r0c0",
+          "opaque_pixels": 0
+        },
+        {
+          "changed_pixel_fraction": null,
+          "mae_rgb": null,
+          "name": "r0c1",
+          "opaque_pixels": 0
+        },
+        {
+          "changed_pixel_fraction": null,
+          "mae_rgb": null,
+          "name": "r0c2",
+          "opaque_pixels": 0
+        },
+        {
+          "changed_pixel_fraction": null,
+          "mae_rgb": null,
+          "name": "r1c0",
+          "opaque_pixels": 0
+        },
+        {
+          "changed_pixel_fraction": 0.998078,
+          "mae_rgb": 178.670766,
+          "name": "r1c1",
+          "opaque_pixels": 2602
+        },
+        {
+          "changed_pixel_fraction": null,
+          "mae_rgb": null,
+          "name": "r1c2",
+          "opaque_pixels": 0
+        },
+        {
+          "changed_pixel_fraction": null,
+          "mae_rgb": null,
+          "name": "r2c0",
+          "opaque_pixels": 0
+        },
+        {
+          "changed_pixel_fraction": null,
+          "mae_rgb": null,
+          "name": "r2c1",
+          "opaque_pixels": 0
+        },
+        {
+          "changed_pixel_fraction": null,
+          "mae_rgb": null,
+          "name": "r2c2",
+          "opaque_pixels": 0
+        }
+      ],
+      "screen": "WB_MainGame_Board",
+      "tier": "owner_baseline",
+      "ui_layer": {
+        "none_excluded": {
+          "pixels": 514816,
+          "reason": "No UI coverage: original background (3D scene/movie/backdrop) excluded from UI-only comparison.",
+          "reference_mean_rgb": [
+            94.23,
+            61.64,
+            75.43
+          ]
+        },
+        "opaque": {
+          "changed_pixel_fraction": 0.998078,
+          "changed_pixels": 2597,
+          "content_both_pixels": 1280,
+          "content_changed_fraction": 0.998078,
+          "content_changed_pixels": 2597,
+          "content_only_candidate_pixels": 1322,
+          "content_only_reference_pixels": 0,
+          "content_pixel_fraction_of_mask": 1.0,
+          "content_pixels": 2602,
+          "exact_match_fraction": 0.0,
+          "exact_match_pixels": 0,
+          "luma_correlation": -0.389724,
+          "mae_rgb": 178.670766,
+          "max_abs_diff": 253,
+          "pixels": 2602,
+          "psnr_db": 2.472606,
+          "rmse_rgb": 191.827056
+        },
+        "translucent": {
+          "changed_pixel_fraction": 0.886965,
+          "changed_pixels": 871,
+          "content_both_pixels": 389,
+          "content_changed_fraction": 0.965247,
+          "content_changed_pixels": 861,
+          "content_only_candidate_pixels": 403,
+          "content_only_reference_pixels": 100,
+          "content_pixel_fraction_of_mask": 0.90835,
+          "content_pixels": 892,
+          "exact_match_fraction": 0.0,
+          "exact_match_pixels": 0,
+          "excluded_from_verdict": true,
+          "luma_correlation": -0.12252,
+          "mae_rgb": 89.258316,
+          "max_abs_diff": 255,
+          "pixels": 982,
+          "psnr_db": 7.113795,
+          "reason": "Partial UI coverage: the composite over the original background (3D scene/movie/backdrop) cannot be reproduced by a UI-only frame.",
+          "rmse_rgb": 112.421772
+        }
+      },
+      "ui_only": {
+        "metrics": {
+          "opaque_changed_pixel_fraction": 0.998078,
+          "opaque_content_changed_fraction": 0.998078,
+          "opaque_mae_rgb": 178.670766
+        },
+        "reasons": [
+          "opaque_mae_above_threshold",
+          "opaque_changed_fraction_above_threshold",
+          "opaque_content_changed_fraction_above_threshold"
+        ],
+        "verdict": "UI_RESIDUAL"
+      }
+    },
+    {
+      "candidate": "WB_SearchLevelRoundBanner_960",
+      "capture": {
+        "asset": "WB_SearchLevelRoundBanner",
+        "backend": "quad",
+        "draw_calls": 17,
+        "drawn": 6,
+        "fnv1a64": "0x3D5128229F2C4D9E",
+        "focus": -1,
+        "focus_path": "",
+        "font_stacks_used": [
+          "heading"
+        ],
+        "fonts": {
+          "page_bytes_loaded": null,
+          "page_failures": 0,
+          "pages_loaded": 1,
+          "pages_requested": 1
+        },
+        "json_sha256": "95474e79ac0e16ce8d7969f15a6b41e15d8bd3ac0349242992464022966a7acc",
+        "library": {
+          "decode_failures": 0,
+          "index_entries": 91,
+          "lookup_misses": 0,
+          "lookups": 1,
+          "read_failures": 0,
+          "upload_failures": 0,
+          "uploaded_bytes": 62784,
+          "uploads": 1
+        },
+        "live_textures": 3,
+        "material_brush_resources": [],
+        "nodes": 6,
+        "png_bytes": 2074363,
+        "png_sha256": "141f9579deaf3e308947c76ca98cf64cbde300544dc99af5930ef46491fb185e",
+        "screen": "WB_SearchLevelRoundBanner",
+        "sprite_brush_resources": [],
+        "stats": {
+          "default_texts_skipped": 0,
+          "fit_text_shrinks": 0,
+          "focus_outlines": 0,
+          "font_stacks": 1,
+          "glyph_page_failures": 0,
+          "glyph_quads": 16,
+          "glyph_quads_skipped": 0,
+          "material_brushes": 0,
+          "placeholders": 0,
+          "rotated_quads": 0,
+          "shadow_glyph_quads": 0,
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "text_blocks": 2,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_paths": 1,
+          "texture_quads": 1,
+          "transformed_nodes": 0,
+          "transformed_quads": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 6
+        },
+        "texture_paths_used": [
+          "textures/ui/daialogue/dialoguebox_obi_white"
+        ],
+        "unresolved_resources": [],
+        "video_brush_resources": [],
+        "viewport": [
+          960,
+          540
+        ]
+      },
+      "changed_decomposition": {
+        "changed_pixel_fraction_of_frame": 0.816595,
+        "changed_pixels_by_mask": {
+          "none": 419286,
+          "opaque": 3696,
+          "translucent": 341
+        },
+        "frame_fraction_changed_by_mask": {
+          "none": 0.808808,
+          "opaque": 0.00713,
+          "translucent": 0.000658
+        },
+        "total_changed_pixels": 423323
+      },
+      "full_frame": {
+        "failure_reasons": [
+          "global_ssim_below_tolerance",
+          "global_mae_above_tolerance",
+          "psnr_below_tolerance",
+          "changed_pixel_fraction_above_tolerance",
+          "hard_tile_mismatches",
+          "failing_tile_fraction_above_tolerance"
+        ],
+        "metrics": {
+          "changed_pixel_fraction": 0.811649,
+          "edge_ratio": 0.06505,
+          "failing_tile_fraction": 0.893958,
+          "failing_tiles": 12873,
+          "hard_fail_tiles": 12842,
+          "mae_rgb": 64.036937,
+          "max_abs_diff": 239,
+          "psnr_db": 8.791657,
+          "ssim_luma": 0.438807,
+          "tile_reason_counts": {
+            "color_mismatch": 11611,
+            "content_missing": 7967,
+            "structure_mismatch": 31,
+            "unexpected_content": 84,
+            "wrong_structure": 8654
+          }
+        },
+        "profile": "default",
+        "verdict": "FAIL"
+      },
+      "id": "search_talk",
+      "mapping": "mismatch",
+      "mapping_note": "p22 pairing mismatch: 152_search_talk_d1.png is a search-mode Fam dialogue scene with character CG and dialogue text; the round banner widget is not its subject (it appears in-round e.g. 057/086).",
+      "matte": {
+        "alpha_channel_spread_gt2_fraction": 0.0,
+        "alpha_channel_spread_gt2_pixels": 0,
+        "none_fraction": 0.992197,
+        "none_pixels": 514355,
+        "opaque_fraction": 0.007132,
+        "opaque_pixels": 3697,
+        "translucent_fraction": 0.000671,
+        "translucent_pixels": 348
+      },
+      "opaque_bbox_xyxy": [
+        687,
+        104,
+        933,
+        120
+      ],
+      "reference": "152_search_talk_d1.png",
+      "reference_info": {
+        "description": "Search mode Fam talk dialogue after pressing E (Hurry, let's do it. Hearts racing, he...)",
+        "golden_manifest_sha256_match": true,
+        "segment": "search_mode",
+        "sha256": "c10788a53cbc3f99aa0bf9a9e8c1cb028ce0299b0d2fdabaef466249e640a15d"
+      },
+      "regions_opaque": [
+        {
+          "changed_pixel_fraction": null,
+          "mae_rgb": null,
+          "name": "r0c0",
+          "opaque_pixels": 0
+        },
+        {
+          "changed_pixel_fraction": null,
+          "mae_rgb": null,
+          "name": "r0c1",
+          "opaque_pixels": 0
+        },
+        {
+          "changed_pixel_fraction": 0.99973,
+          "mae_rgb": 120.782977,
+          "name": "r0c2",
+          "opaque_pixels": 3697
+        },
+        {
+          "changed_pixel_fraction": null,
+          "mae_rgb": null,
+          "name": "r1c0",
+          "opaque_pixels": 0
+        },
+        {
+          "changed_pixel_fraction": null,
+          "mae_rgb": null,
+          "name": "r1c1",
+          "opaque_pixels": 0
+        },
+        {
+          "changed_pixel_fraction": null,
+          "mae_rgb": null,
+          "name": "r1c2",
+          "opaque_pixels": 0
+        },
+        {
+          "changed_pixel_fraction": null,
+          "mae_rgb": null,
+          "name": "r2c0",
+          "opaque_pixels": 0
+        },
+        {
+          "changed_pixel_fraction": null,
+          "mae_rgb": null,
+          "name": "r2c1",
+          "opaque_pixels": 0
+        },
+        {
+          "changed_pixel_fraction": null,
+          "mae_rgb": null,
+          "name": "r2c2",
+          "opaque_pixels": 0
+        }
+      ],
+      "screen": "WB_SearchLevelRoundBanner",
+      "tier": "owner_baseline",
+      "ui_layer": {
+        "none_excluded": {
+          "pixels": 514355,
+          "reason": "No UI coverage: original background (3D scene/movie/backdrop) excluded from UI-only comparison.",
+          "reference_mean_rgb": [
+            98.57,
+            57.79,
+            76.16
+          ]
+        },
+        "opaque": {
+          "changed_pixel_fraction": 0.99973,
+          "changed_pixels": 3696,
+          "content_both_pixels": 3275,
+          "content_changed_fraction": 1.0,
+          "content_changed_pixels": 3681,
+          "content_only_candidate_pixels": 215,
+          "content_only_reference_pixels": 191,
+          "content_pixel_fraction_of_mask": 0.995672,
+          "content_pixels": 3681,
+          "exact_match_fraction": 0.0,
+          "exact_match_pixels": 0,
+          "luma_correlation": 0.002172,
+          "mae_rgb": 120.782977,
+          "max_abs_diff": 254,
+          "pixels": 3697,
+          "psnr_db": 5.708502,
+          "rmse_rgb": 132.164574
+        },
+        "translucent": {
+          "changed_pixel_fraction": 0.979885,
+          "changed_pixels": 341,
+          "content_both_pixels": 260,
+          "content_changed_fraction": 0.991176,
+          "content_changed_pixels": 337,
+          "content_only_candidate_pixels": 17,
+          "content_only_reference_pixels": 63,
+          "content_pixel_fraction_of_mask": 0.977011,
+          "content_pixels": 340,
+          "exact_match_fraction": 0.0,
+          "exact_match_pixels": 0,
+          "excluded_from_verdict": true,
+          "luma_correlation": -0.06488,
+          "mae_rgb": 85.844828,
+          "max_abs_diff": 244,
+          "pixels": 348,
+          "psnr_db": 7.868415,
+          "reason": "Partial UI coverage: the composite over the original background (3D scene/movie/backdrop) cannot be reproduced by a UI-only frame.",
+          "rmse_rgb": 103.066954
+        }
+      },
+      "ui_only": {
+        "metrics": {
+          "opaque_changed_pixel_fraction": 0.99973,
+          "opaque_content_changed_fraction": 1.0,
+          "opaque_mae_rgb": 120.782977
+        },
+        "reasons": [
+          "opaque_mae_above_threshold",
+          "opaque_changed_fraction_above_threshold",
+          "opaque_content_changed_fraction_above_threshold"
+        ],
+        "verdict": "UI_RESIDUAL"
+      }
+    },
+    {
+      "candidate": "bar_drink_quad_960",
+      "capture": {
+        "asset": "WB_MainGame_Board",
+        "backend": "quad",
+        "draw_calls": 17,
+        "drawn": 23,
+        "fnv1a64": "0x6B4551F0E3888976",
+        "focus": -1,
+        "focus_path": "",
+        "font_stacks_used": [
+          "amarante_regular",
+          "heading"
+        ],
+        "fonts": {
+          "page_bytes_loaded": null,
+          "page_failures": 0,
+          "pages_loaded": 2,
+          "pages_requested": 2
+        },
+        "json_sha256": "37cd86ed662eed5354905591f4222d893f19d31741250947427a47df80bbd440",
+        "library": {
+          "decode_failures": 0,
+          "index_entries": 91,
+          "lookup_misses": 0,
+          "lookups": 3,
+          "read_failures": 0,
+          "upload_failures": 0,
+          "uploaded_bytes": 22528,
+          "uploads": 2
+        },
+        "live_textures": 5,
+        "material_brush_resources": [],
+        "nodes": 23,
+        "png_bytes": 2074363,
+        "png_sha256": "8095166387769ab98beb5d64086552ad15e16ded3f0593f8fe57c031879d1a6b",
+        "screen": "bar_drink",
+        "sprite_brush_resources": [],
+        "stats": {
+          "default_texts_skipped": 0,
+          "fit_text_shrinks": 0,
+          "focus_outlines": 0,
+          "font_stacks": 2,
+          "glyph_page_failures": 0,
+          "glyph_quads": 14,
+          "glyph_quads_skipped": 0,
+          "material_brushes": 0,
+          "placeholders": 0,
+          "rotated_quads": 0,
+          "shadow_glyph_quads": 0,
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "text_blocks": 6,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_paths": 2,
+          "texture_quads": 3,
+          "transformed_nodes": 0,
+          "transformed_quads": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 23
+        },
+        "texture_paths_used": [
+          "textures/ui/daialogue/bacchus_gui_09_boardlayout_02_psd/bacchus_gui_09_boardlayout_02_line_dup_0",
+          "textures/ui/daialogue/bacchus_gui_09_boardlayout_02_psd/bacchus_gui_09_boardlayout_02_shikiri"
+        ],
+        "unresolved_resources": [],
+        "video_brush_resources": [],
+        "viewport": [
+          960,
+          540
+        ]
+      },
+      "changed_decomposition": {
+        "changed_pixel_fraction_of_frame": 0.708561,
+        "changed_pixels_by_mask": {
+          "none": 363972,
+          "opaque": 2491,
+          "translucent": 855
+        },
+        "frame_fraction_changed_by_mask": {
+          "none": 0.702106,
+          "opaque": 0.004805,
+          "translucent": 0.001649
+        },
+        "total_changed_pixels": 367318
+      },
+      "full_frame": {
+        "failure_reasons": [
+          "global_ssim_below_tolerance",
+          "global_mae_above_tolerance",
+          "psnr_below_tolerance",
+          "changed_pixel_fraction_above_tolerance",
+          "hard_tile_mismatches",
+          "failing_tile_fraction_above_tolerance"
+        ],
+        "metrics": {
+          "changed_pixel_fraction": 0.708702,
+          "edge_ratio": 0.128585,
+          "failing_tile_fraction": 0.803056,
+          "failing_tiles": 11564,
+          "hard_fail_tiles": 11428,
+          "mae_rgb": 45.322532,
+          "max_abs_diff": 239,
+          "psnr_db": 10.851319,
+          "ssim_luma": 0.512536,
+          "tile_reason_counts": {
+            "color_mismatch": 10110,
+            "content_missing": 6969,
+            "structure_mismatch": 136,
+            "unexpected_content": 188,
+            "wrong_structure": 7421
+          }
+        },
+        "profile": "default",
+        "verdict": "FAIL"
+      },
+      "id": "drink_choose",
+      "mapping": "aligned_partial",
+      "mapping_note": "Drink choice screen; catalog screen bar_drink maps to WB_MainGame_Board (identical render to WB_MainGame_Board_960). Reference is dominated by the 3D scene, mascot, three glasses and Choose/View Status overlays; only the right-side scoreboard overlaps the candidate widget.",
+      "matte": {
+        "alpha_channel_spread_gt2_fraction": 0.0,
+        "alpha_channel_spread_gt2_pixels": 0,
+        "none_fraction": 0.993086,
+        "none_pixels": 514816,
+        "opaque_fraction": 0.005019,
+        "opaque_pixels": 2602,
+        "translucent_fraction": 0.001894,
+        "translucent_pixels": 982
+      },
+      "opaque_bbox_xyxy": [
+        399,
+        187,
+        563,
+        353
+      ],
+      "reference": "086_drink_choose_mid.png",
+      "reference_info": {
+        "description": "Drink choice close-up: three pink glasses with ? icons, Choose button, FEMME 0/6 vs YOU 0/15 board",
+        "golden_manifest_sha256_match": true,
+        "segment": "bar_round",
+        "sha256": "1a74a2e13eff49accaedfaea8c9bad9752813c5d0bb935cdf531d42ac77849f0"
+      },
+      "regions_opaque": [
+        {
+          "changed_pixel_fraction": null,
+          "mae_rgb": null,
+          "name": "r0c0",
+          "opaque_pixels": 0
+        },
+        {
+          "changed_pixel_fraction": null,
+          "mae_rgb": null,
+          "name": "r0c1",
+          "opaque_pixels": 0
+        },
+        {
+          "changed_pixel_fraction": null,
+          "mae_rgb": null,
+          "name": "r0c2",
+          "opaque_pixels": 0
+        },
+        {
+          "changed_pixel_fraction": null,
+          "mae_rgb": null,
+          "name": "r1c0",
+          "opaque_pixels": 0
+        },
+        {
+          "changed_pixel_fraction": 0.957341,
+          "mae_rgb": 125.752498,
+          "name": "r1c1",
+          "opaque_pixels": 2602
+        },
+        {
+          "changed_pixel_fraction": null,
+          "mae_rgb": null,
+          "name": "r1c2",
+          "opaque_pixels": 0
+        },
+        {
+          "changed_pixel_fraction": null,
+          "mae_rgb": null,
+          "name": "r2c0",
+          "opaque_pixels": 0
+        },
+        {
+          "changed_pixel_fraction": null,
+          "mae_rgb": null,
+          "name": "r2c1",
+          "opaque_pixels": 0
+        },
+        {
+          "changed_pixel_fraction": null,
+          "mae_rgb": null,
+          "name": "r2c2",
+          "opaque_pixels": 0
+        }
+      ],
+      "screen": "bar_drink",
+      "tier": "owner_baseline",
+      "ui_layer": {
+        "none_excluded": {
+          "pixels": 514816,
+          "reason": "No UI coverage: original background (3D scene/movie/backdrop) excluded from UI-only comparison.",
+          "reference_mean_rgb": [
+            70.48,
+            46.63,
+            54.96
+          ]
+        },
+        "opaque": {
+          "changed_pixel_fraction": 0.957341,
+          "changed_pixels": 2491,
+          "content_both_pixels": 2579,
+          "content_changed_fraction": 0.957341,
+          "content_changed_pixels": 2491,
+          "content_only_candidate_pixels": 23,
+          "content_only_reference_pixels": 0,
+          "content_pixel_fraction_of_mask": 1.0,
+          "content_pixels": 2602,
+          "exact_match_fraction": 0.0,
+          "exact_match_pixels": 0,
+          "luma_correlation": -0.314317,
+          "mae_rgb": 125.752498,
+          "max_abs_diff": 242,
+          "pixels": 2602,
+          "psnr_db": 5.084606,
+          "rmse_rgb": 142.007047
+        },
+        "translucent": {
+          "changed_pixel_fraction": 0.860489,
+          "changed_pixels": 845,
+          "content_both_pixels": 788,
+          "content_changed_fraction": 0.860489,
+          "content_changed_pixels": 845,
+          "content_only_candidate_pixels": 4,
+          "content_only_reference_pixels": 190,
+          "content_pixel_fraction_of_mask": 1.0,
+          "content_pixels": 982,
+          "exact_match_fraction": 0.0,
+          "exact_match_pixels": 0,
+          "excluded_from_verdict": true,
+          "luma_correlation": 0.030847,
+          "mae_rgb": 65.03632,
+          "max_abs_diff": 224,
+          "pixels": 982,
+          "psnr_db": 9.861789,
+          "reason": "Partial UI coverage: the composite over the original background (3D scene/movie/backdrop) cannot be reproduced by a UI-only frame.",
+          "rmse_rgb": 81.931464
+        }
+      },
+      "ui_only": {
+        "metrics": {
+          "opaque_changed_pixel_fraction": 0.957341,
+          "opaque_content_changed_fraction": 0.957341,
+          "opaque_mae_rgb": 125.752498
+        },
+        "reasons": [
+          "opaque_mae_above_threshold",
+          "opaque_changed_fraction_above_threshold",
+          "opaque_content_changed_fraction_above_threshold"
+        ],
+        "verdict": "UI_RESIDUAL"
+      }
+    },
+    {
+      "candidate": "WB_LanguageSelect_960",
+      "capture": {
+        "asset": "WB_LanguageSelect",
+        "backend": "quad",
+        "draw_calls": 9,
+        "drawn": 9,
+        "fnv1a64": "0xBC1B1C95B7936828",
+        "focus": 7,
+        "focus_path": "Root/Content/DecideButton/NavButton",
+        "font_stacks_used": [
+          "main"
+        ],
+        "fonts": {
+          "page_bytes_loaded": null,
+          "page_failures": 0,
+          "pages_loaded": 1,
+          "pages_requested": 1
+        },
+        "json_sha256": "0432d0ac9ed309d8ab8dc785d292f5cfec5b673d42cac8f7820e32984e20a017",
+        "library": {
+          "decode_failures": 0,
+          "index_entries": 91,
+          "lookup_misses": 0,
+          "lookups": 1,
+          "read_failures": 0,
+          "upload_failures": 0,
+          "uploaded_bytes": 154160,
+          "uploads": 1
+        },
+        "live_textures": 3,
+        "material_brush_resources": [
+          "/Game/Bacchus/Art/UI/Boot/MI_Boot_Fam_ChromaKey.MI_Boot_Fam_ChromaKey"
+        ],
+        "nodes": 9,
+        "png_bytes": 2074363,
+        "png_sha256": "ee07d7cc02aaff526d91d2dca846b86339fee369ad2f933e64302101633bb2eb",
+        "screen": "WB_LanguageSelect",
+        "sprite_brush_resources": [],
+        "stats": {
+          "default_texts_skipped": 0,
+          "fit_text_shrinks": 0,
+          "focus_outlines": 0,
+          "font_stacks": 1,
+          "glyph_page_failures": 0,
+          "glyph_quads": 7,
+          "glyph_quads_skipped": 0,
+          "material_brushes": 1,
+          "placeholders": 0,
+          "rotated_quads": 0,
+          "shadow_glyph_quads": 0,
+          "solid_quads": 1,
+          "sprite_brushes": 0,
+          "text_blocks": 1,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_paths": 1,
+          "texture_quads": 1,
+          "transformed_nodes": 0,
+          "transformed_quads": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 9
+        },
+        "texture_paths_used": [
+          "textures/ui/common/texture/base_button_hovered"
+        ],
+        "unresolved_resources": [],
+        "video_brush_resources": [],
+        "viewport": [
+          960,
+          540
+        ]
+      },
+      "changed_decomposition": {
+        "changed_pixel_fraction_of_frame": 0.088385,
+        "changed_pixels_by_mask": {
+          "none": 0,
+          "opaque": 45819,
+          "translucent": 0
+        },
+        "frame_fraction_changed_by_mask": {
+          "none": 0.0,
+          "opaque": 0.088385,
+          "translucent": 0.0
+        },
+        "total_changed_pixels": 45819
+      },
+      "full_frame": {
+        "failure_reasons": [
+          "global_ssim_below_tolerance",
+          "global_mae_above_tolerance",
+          "psnr_below_tolerance",
+          "changed_pixel_fraction_above_tolerance",
+          "hard_tile_mismatches",
+          "failing_tile_fraction_above_tolerance"
+        ],
+        "metrics": {
+          "changed_pixel_fraction": 0.132804,
+          "edge_ratio": 0.116696,
+          "failing_tile_fraction": 0.235625,
+          "failing_tiles": 3393,
+          "hard_fail_tiles": 3391,
+          "mae_rgb": 9.552558,
+          "max_abs_diff": 251,
+          "psnr_db": 17.540819,
+          "ssim_luma": 0.793836,
+          "tile_reason_counts": {
+            "color_mismatch": 1823,
+            "content_missing": 2922,
+            "structure_mismatch": 2,
+            "unexpected_content": 115,
+            "wrong_structure": 3038
+          }
+        },
+        "profile": "default",
+        "verdict": "FAIL"
+      },
+      "id": "language_select",
+      "mapping": "aligned",
+      "mapping_note": "Correct first-run language select pairing: 002_probe_02.png shows the 15 language buttons, Confirm button and mascot on black; the WB_LanguageSelect static layout contains the Confirm button while the 15 language rows are runtime-generated list items.",
+      "matte": {
+        "alpha_channel_spread_gt2_fraction": 0.0,
+        "alpha_channel_spread_gt2_pixels": 0,
+        "none_fraction": 0.0,
+        "none_pixels": 0,
+        "opaque_fraction": 1.0,
+        "opaque_pixels": 518400,
+        "translucent_fraction": 0.0,
+        "translucent_pixels": 0
+      },
+      "opaque_bbox_xyxy": [
+        0,
+        0,
+        960,
+        540
+      ],
+      "reference": "002_probe_02.png",
+      "reference_info": {
+        "description": "Language select on first launch (15 language buttons, Confirm)",
+        "golden_manifest_sha256_match": true,
+        "segment": "boot_title",
+        "sha256": "23833fcbd8a16056945f14e179a9b50eca13966b1aac9d2d3ad98c76935ece95"
+      },
+      "regions_opaque": [
+        {
+          "changed_pixel_fraction": 0.058142,
+          "mae_rgb": 6.330446,
+          "name": "r0c0",
+          "opaque_pixels": 57600
+        },
+        {
+          "changed_pixel_fraction": 0.020712,
+          "mae_rgb": 2.404855,
+          "name": "r0c1",
+          "opaque_pixels": 57600
+        },
+        {
+          "changed_pixel_fraction": 0.01408,
+          "mae_rgb": 1.64136,
+          "name": "r0c2",
+          "opaque_pixels": 57600
+        },
+        {
+          "changed_pixel_fraction": 0.118542,
+          "mae_rgb": 12.826562,
+          "name": "r1c0",
+          "opaque_pixels": 57600
+        },
+        {
+          "changed_pixel_fraction": 0.259757,
+          "mae_rgb": 28.332911,
+          "name": "r1c1",
+          "opaque_pixels": 57600
+        },
+        {
+          "changed_pixel_fraction": 0.06783,
+          "mae_rgb": 8.043559,
+          "name": "r1c2",
+          "opaque_pixels": 57600
+        },
+        {
+          "changed_pixel_fraction": 0.0,
+          "mae_rgb": 0.0,
+          "name": "r2c0",
+          "opaque_pixels": 57600
+        },
+        {
+          "changed_pixel_fraction": 0.157743,
+          "mae_rgb": 11.824369,
+          "name": "r2c1",
+          "opaque_pixels": 57600
+        },
+        {
+          "changed_pixel_fraction": 0.098663,
+          "mae_rgb": 14.776649,
+          "name": "r2c2",
+          "opaque_pixels": 57600
+        }
+      ],
+      "screen": "WB_LanguageSelect",
+      "tier": "supplementary",
+      "ui_layer": {
+        "none_excluded": {
+          "pixels": 0,
+          "reason": "No UI coverage: original background (3D scene/movie/backdrop) excluded from UI-only comparison.",
+          "reference_mean_rgb": null
+        },
+        "opaque": {
+          "changed_pixel_fraction": 0.088385,
+          "changed_pixels": 45819,
+          "content_both_pixels": 7510,
+          "content_changed_fraction": 0.904184,
+          "content_changed_pixels": 45164,
+          "content_only_candidate_pixels": 13964,
+          "content_only_reference_pixels": 28476,
+          "content_pixel_fraction_of_mask": 0.096354,
+          "content_pixels": 49950,
+          "exact_match_fraction": 0.899458,
+          "exact_match_pixels": 466279,
+          "luma_correlation": 0.160682,
+          "mae_rgb": 9.575635,
+          "max_abs_diff": 255,
+          "pixels": 518400,
+          "psnr_db": 16.285307,
+          "rmse_rgb": 39.108831
+        },
+        "translucent": {
+          "changed_pixel_fraction": 0.0,
+          "changed_pixels": 0,
+          "content_both_pixels": 0,
+          "content_changed_fraction": 0.0,
+          "content_changed_pixels": 0,
+          "content_only_candidate_pixels": 0,
+          "content_only_reference_pixels": 0,
+          "content_pixel_fraction_of_mask": 0.0,
+          "content_pixels": 0,
+          "exact_match_fraction": 0.0,
+          "exact_match_pixels": 0,
+          "excluded_from_verdict": true,
+          "luma_correlation": null,
+          "mae_rgb": null,
+          "max_abs_diff": 0,
+          "pixels": 0,
+          "psnr_db": null,
+          "reason": "Partial UI coverage: the composite over the original background (3D scene/movie/backdrop) cannot be reproduced by a UI-only frame.",
+          "rmse_rgb": null
+        }
+      },
+      "ui_only": {
+        "metrics": {
+          "opaque_changed_pixel_fraction": 0.088385,
+          "opaque_content_changed_fraction": 0.904184,
+          "opaque_mae_rgb": 9.575635
+        },
+        "reasons": [
+          "opaque_mae_above_threshold",
+          "opaque_changed_fraction_above_threshold",
+          "opaque_content_changed_fraction_above_threshold"
+        ],
+        "verdict": "UI_RESIDUAL"
+      }
+    },
+    {
+      "candidate": "title_quad_960",
+      "capture": {
+        "asset": "WB_Title",
+        "backend": "quad",
+        "draw_calls": 131,
+        "drawn": 54,
+        "fnv1a64": "0xCBEC7AA0624A2798",
+        "focus": 29,
+        "focus_path": "Root/VerticalBox_0/Button_NewGame/NavButton",
+        "font_stacks_used": [
+          "main"
+        ],
+        "fonts": {
+          "page_bytes_loaded": null,
+          "page_failures": 0,
+          "pages_loaded": 1,
+          "pages_requested": 1
+        },
+        "json_sha256": "b19298390c740c20bb74c9dc7dc7f66715ba266edd1b82cf54818e493f7afa7e",
+        "library": {
+          "decode_failures": 0,
+          "index_entries": 91,
+          "lookup_misses": 0,
+          "lookups": 13,
+          "read_failures": 0,
+          "upload_failures": 0,
+          "uploaded_bytes": 4425296,
+          "uploads": 6
+        },
+        "live_textures": 8,
+        "material_brush_resources": [],
+        "nodes": 73,
+        "png_bytes": 2074363,
+        "png_sha256": "2e7a7306e8c348d864eae28a4ce985407a71dac23122fd9c36aec10b9d4081fe",
+        "screen": "title",
+        "sprite_brush_resources": [],
+        "stats": {
+          "default_texts_skipped": 0,
+          "fit_text_shrinks": 0,
+          "focus_outlines": 0,
+          "font_stacks": 1,
+          "glyph_page_failures": 0,
+          "glyph_quads": 119,
+          "glyph_quads_skipped": 0,
+          "material_brushes": 0,
+          "placeholders": 0,
+          "rotated_quads": 0,
+          "shadow_glyph_quads": 0,
+          "solid_quads": 0,
+          "sprite_brushes": 0,
+          "text_blocks": 12,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_paths": 6,
+          "texture_quads": 12,
+          "transformed_nodes": 5,
+          "transformed_quads": 94,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 1,
+          "visited": 54
+        },
+        "texture_paths_used": [
+          "textures/ui/common/texture/base_button_hovered",
+          "textures/ui/common/texture/base_button_normal",
+          "textures/ui/common/texture/fam_serif_wait_icon",
+          "textures/ui/common/texture/title03_button_normal",
+          "textures/ui/logo/bacchus_logo_mihon_en",
+          "textures/ui/maingame/runskill/t_maingame_runskillframe"
+        ],
+        "unresolved_resources": [],
+        "video_brush_resources": [
+          "/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript"
+        ],
+        "viewport": [
+          960,
+          540
+        ]
+      },
+      "changed_decomposition": {
+        "changed_pixel_fraction_of_frame": 0.316503,
+        "changed_pixels_by_mask": {
+          "none": 143473,
+          "opaque": 14764,
+          "translucent": 5838
+        },
+        "frame_fraction_changed_by_mask": {
+          "none": 0.276761,
+          "opaque": 0.02848,
+          "translucent": 0.011262
+        },
+        "total_changed_pixels": 164075
+      },
+      "full_frame": {
+        "failure_reasons": [
+          "global_ssim_below_tolerance",
+          "global_mae_above_tolerance",
+          "psnr_below_tolerance",
+          "changed_pixel_fraction_above_tolerance",
+          "hard_tile_mismatches",
+          "failing_tile_fraction_above_tolerance"
+        ],
+        "metrics": {
+          "changed_pixel_fraction": 0.311385,
+          "edge_ratio": 0.825424,
+          "failing_tile_fraction": 0.326319,
+          "failing_tiles": 4699,
+          "hard_fail_tiles": 4617,
+          "mae_rgb": 14.575408,
+          "max_abs_diff": 231,
+          "psnr_db": 17.616982,
+          "ssim_luma": 0.838134,
+          "tile_reason_counts": {
+            "color_mismatch": 4423,
+            "content_missing": 1456,
+            "structure_mismatch": 82,
+            "unexpected_content": 110,
+            "wrong_structure": 1903
+          }
+        },
+        "profile": "default",
+        "verdict": "FAIL"
+      },
+      "id": "title_default",
+      "mapping": "aligned",
+      "mapping_note": "Title screen default state (no save: Continue/Delete Save Data disabled, 'Ver.1.0.2') over the candle background; closest p02 state to the standalone title render.",
+      "matte": {
+        "alpha_channel_spread_gt2_fraction": 0.0,
+        "alpha_channel_spread_gt2_pixels": 0,
+        "none_fraction": 0.481424,
+        "none_pixels": 249570,
+        "opaque_fraction": 0.483438,
+        "opaque_pixels": 250614,
+        "translucent_fraction": 0.035139,
+        "translucent_pixels": 18216
+      },
+      "opaque_bbox_xyxy": [
+        0,
+        0,
+        960,
+        540
+      ],
+      "reference": "006_video_05.png",
+      "reference_info": {
+        "description": "Title screen main menu (Ver.1.0.2): New Game, Continue (disabled), Settings, Quit Game, Delete Save Data (disabled)",
+        "golden_manifest_sha256_match": true,
+        "segment": "boot_title",
+        "sha256": "7ceabb62d2ee56e62214db62eff50d7515ddabbdb45e85004c5c4d9d63f53dd3"
+      },
+      "regions_opaque": [
+        {
+          "changed_pixel_fraction": 0.008857,
+          "mae_rgb": 1.12102,
+          "name": "r0c0",
+          "opaque_pixels": 31050
+        },
+        {
+          "changed_pixel_fraction": 0.11158,
+          "mae_rgb": 3.275868,
+          "name": "r0c1",
+          "opaque_pixels": 38887
+        },
+        {
+          "changed_pixel_fraction": 0.007553,
+          "mae_rgb": 1.182806,
+          "name": "r0c2",
+          "opaque_pixels": 30980
+        },
+        {
+          "changed_pixel_fraction": 0.043644,
+          "mae_rgb": 6.985626,
+          "name": "r1c0",
+          "opaque_pixels": 13381
+        },
+        {
+          "changed_pixel_fraction": 0.222359,
+          "mae_rgb": 10.183944,
+          "name": "r1c1",
+          "opaque_pixels": 29268
+        },
+        {
+          "changed_pixel_fraction": 0.016978,
+          "mae_rgb": 1.424238,
+          "name": "r1c2",
+          "opaque_pixels": 13076
+        },
+        {
+          "changed_pixel_fraction": 0.007913,
+          "mae_rgb": 1.954161,
+          "name": "r2c0",
+          "opaque_pixels": 30709
+        },
+        {
+          "changed_pixel_fraction": 0.069549,
+          "mae_rgb": 3.835818,
+          "name": "r2c1",
+          "opaque_pixels": 32797
+        },
+        {
+          "changed_pixel_fraction": 0.00256,
+          "mae_rgb": 1.319963,
+          "name": "r2c2",
+          "opaque_pixels": 30466
+        }
+      ],
+      "screen": "title",
+      "tier": "supplementary",
+      "ui_layer": {
+        "none_excluded": {
+          "pixels": 249570,
+          "reason": "No UI coverage: original background (3D scene/movie/backdrop) excluded from UI-only comparison.",
+          "reference_mean_rgb": [
+            53.13,
+            35.22,
+            48.72
+          ]
+        },
+        "opaque": {
+          "changed_pixel_fraction": 0.058911,
+          "changed_pixels": 14764,
+          "content_both_pixels": 151040,
+          "content_changed_fraction": 0.07413,
+          "content_changed_pixels": 12238,
+          "content_only_candidate_pixels": 6919,
+          "content_only_reference_pixels": 7129,
+          "content_pixel_fraction_of_mask": 0.658734,
+          "content_pixels": 165088,
+          "exact_match_fraction": 0.817612,
+          "exact_match_pixels": 204905,
+          "luma_correlation": 0.901176,
+          "mae_rgb": 3.331933,
+          "max_abs_diff": 255,
+          "pixels": 250614,
+          "psnr_db": 24.849546,
+          "rmse_rgb": 14.590254
+        },
+        "translucent": {
+          "changed_pixel_fraction": 0.593215,
+          "changed_pixels": 10806,
+          "content_both_pixels": 5646,
+          "content_changed_fraction": 0.848848,
+          "content_changed_pixels": 7222,
+          "content_only_candidate_pixels": 58,
+          "content_only_reference_pixels": 2804,
+          "content_pixel_fraction_of_mask": 0.467062,
+          "content_pixels": 8508,
+          "exact_match_fraction": 0.131039,
+          "exact_match_pixels": 2387,
+          "excluded_from_verdict": true,
+          "luma_correlation": 0.57318,
+          "mae_rgb": 26.249634,
+          "max_abs_diff": 252,
+          "pixels": 18216,
+          "psnr_db": 15.365613,
+          "reason": "Partial UI coverage: the composite over the original background (3D scene/movie/backdrop) cannot be reproduced by a UI-only frame.",
+          "rmse_rgb": 43.476997
+        }
+      },
+      "ui_only": {
+        "metrics": {
+          "opaque_changed_pixel_fraction": 0.058911,
+          "opaque_content_changed_fraction": 0.07413,
+          "opaque_mae_rgb": 3.331933
+        },
+        "reasons": [],
+        "verdict": "UI_NEAR_MATCH"
+      }
+    },
+    {
+      "candidate": "settings_quad_960",
+      "capture": {
+        "asset": "WB_Setting",
+        "backend": "quad",
+        "draw_calls": 308,
+        "drawn": 130,
+        "fnv1a64": "0x899979B73F7BDE25",
+        "focus": 59,
+        "focus_path": "Root/PanelOverlay/Content/UINavSectionsPanel/TabBasic/Overlay_Root/SectionButton",
+        "font_stacks_used": [
+          "heading",
+          "main"
+        ],
+        "fonts": {
+          "page_bytes_loaded": null,
+          "page_failures": 0,
+          "pages_loaded": 3,
+          "pages_requested": 3
+        },
+        "json_sha256": "07d70b3a0549a67de88ce8e57b1647d230afe6d15c477cd9f94f271a45bbeacb",
+        "library": {
+          "decode_failures": 0,
+          "index_entries": 91,
+          "lookup_misses": 0,
+          "lookups": 21,
+          "read_failures": 0,
+          "upload_failures": 0,
+          "uploaded_bytes": 5745072,
+          "uploads": 8
+        },
+        "live_textures": 12,
+        "material_brush_resources": [],
+        "nodes": 191,
+        "png_bytes": 2074363,
+        "png_sha256": "f6a104e5c8fbd871f37e0ec64c4ba9e181f1537b38d987c78c9ca405df679165",
+        "screen": "settings",
+        "sprite_brush_resources": [],
+        "stats": {
+          "default_texts_skipped": 1,
+          "fit_text_shrinks": 0,
+          "focus_outlines": 0,
+          "font_stacks": 2,
+          "glyph_page_failures": 0,
+          "glyph_quads": 280,
+          "glyph_quads_skipped": 0,
+          "material_brushes": 0,
+          "placeholders": 0,
+          "rotated_quads": 0,
+          "shadow_glyph_quads": 0,
+          "solid_quads": 8,
+          "sprite_brushes": 0,
+          "text_blocks": 44,
+          "text_missing_boxes": 0,
+          "text_missing_glyphs": 0,
+          "text_replacement_glyphs": 0,
+          "texture_paths": 8,
+          "texture_quads": 20,
+          "transformed_nodes": 2,
+          "transformed_quads": 0,
+          "unresolved": 0,
+          "upload_failures": 0,
+          "video_brushes": 0,
+          "visited": 130
+        },
+        "texture_paths_used": [
+          "textures/ui/common/texture/base_button_hovered",
+          "textures/ui/common/texture/base_button_normal",
+          "textures/ui/common/texture/fam_serif_wait_icon",
+          "textures/ui/common/texture/frame_heading_normal",
+          "textures/ui/common/texture/title03_button_normal",
+          "textures/ui/maingame/runskill/t_maingame_runskillframe",
+          "textures/ui/setting/texture/dialoguebox_sub",
+          "textures/ui/setting/texture/zabuton_normal"
+        ],
+        "unresolved_resources": [],
+        "video_brush_resources": [],
+        "viewport": [
+          960,
+          540
+        ]
+      },
+      "changed_decomposition": {
+        "changed_pixel_fraction_of_frame": 0.515316,
+        "changed_pixels_by_mask": {
+          "none": 0,
+          "opaque": 203248,
+          "translucent": 63892
+        },
+        "frame_fraction_changed_by_mask": {
+          "none": 0.0,
+          "opaque": 0.392068,
+          "translucent": 0.123248
+        },
+        "total_changed_pixels": 267140
+      },
+      "full_frame": {
+        "failure_reasons": [
+          "global_ssim_below_tolerance",
+          "global_mae_above_tolerance",
+          "psnr_below_tolerance",
+          "changed_pixel_fraction_above_tolerance",
+          "hard_tile_mismatches",
+          "failing_tile_fraction_above_tolerance"
+        ],
+        "metrics": {
+          "changed_pixel_fraction": 0.546602,
+          "edge_ratio": 0.706825,
+          "failing_tile_fraction": 0.796944,
+          "failing_tiles": 11476,
+          "hard_fail_tiles": 11002,
+          "mae_rgb": 34.36999,
+          "max_abs_diff": 255,
+          "psnr_db": 13.157067,
+          "ssim_luma": 0.305986,
+          "tile_reason_counts": {
+            "color_mismatch": 7906,
+            "content_missing": 4395,
+            "structure_mismatch": 474,
+            "unexpected_content": 1878,
+            "wrong_structure": 10601
+          }
+        },
+        "profile": "default",
+        "verdict": "FAIL"
+      },
+      "id": "settings_ingame",
+      "mapping": "aligned",
+      "mapping_note": "Second aligned capture of the same WB_Setting General tab opened in-game (focus on Invert Camera, bar scene behind the backdrop); independent cross-check that the settings residual is not caused by the title background or the 010 capture.",
+      "matte": {
+        "alpha_channel_spread_gt2_fraction": 0.0,
+        "alpha_channel_spread_gt2_pixels": 0,
+        "none_fraction": 0.0,
+        "none_pixels": 0,
+        "opaque_fraction": 0.75885,
+        "opaque_pixels": 393388,
+        "translucent_fraction": 0.24115,
+        "translucent_pixels": 125012
+      },
+      "opaque_bbox_xyxy": [
+        0,
+        0,
+        960,
+        540
+      ],
+      "reference": "129_ingame_settings2.png",
+      "reference_info": {
+        "description": "In-game Settings -> General Settings tab (same options as title settings)",
+        "golden_manifest_sha256_match": true,
+        "segment": "pause_settings",
+        "sha256": "ce47b5be797a127ad1a9c89e902e170f1002c1b3198f4d02a4c167b02e58b612"
+      },
+      "regions_opaque": [
+        {
+          "changed_pixel_fraction": 0.625494,
+          "mae_rgb": 46.741207,
+          "name": "r0c0",
+          "opaque_pixels": 37671
+        },
+        {
+          "changed_pixel_fraction": 0.610052,
+          "mae_rgb": 49.173362,
+          "name": "r0c1",
+          "opaque_pixels": 57600
+        },
+        {
+          "changed_pixel_fraction": 0.634609,
+          "mae_rgb": 59.614043,
+          "name": "r0c2",
+          "opaque_pixels": 38088
+        },
+        {
+          "changed_pixel_fraction": 0.321807,
+          "mae_rgb": 22.760826,
+          "name": "r1c0",
+          "opaque_pixels": 51158
+        },
+        {
+          "changed_pixel_fraction": 0.731319,
+          "mae_rgb": 44.753731,
+          "name": "r1c1",
+          "opaque_pixels": 52218
+        },
+        {
+          "changed_pixel_fraction": 0.358987,
+          "mae_rgb": 29.192599,
+          "name": "r1c2",
+          "opaque_pixels": 51428
+        },
+        {
+          "changed_pixel_fraction": 0.360422,
+          "mae_rgb": 21.522838,
+          "name": "r2c0",
+          "opaque_pixels": 33716
+        },
+        {
+          "changed_pixel_fraction": 0.591113,
+          "mae_rgb": 53.384977,
+          "name": "r2c1",
+          "opaque_pixels": 39385
+        },
+        {
+          "changed_pixel_fraction": 0.368478,
+          "mae_rgb": 24.794141,
+          "name": "r2c2",
+          "opaque_pixels": 32124
+        }
+      ],
+      "screen": "settings",
+      "tier": "supplementary",
+      "ui_layer": {
+        "none_excluded": {
+          "pixels": 0,
+          "reason": "No UI coverage: original background (3D scene/movie/backdrop) excluded from UI-only comparison.",
+          "reference_mean_rgb": null
+        },
+        "opaque": {
+          "changed_pixel_fraction": 0.516681,
+          "changed_pixels": 203256,
+          "content_both_pixels": 88282,
+          "content_changed_fraction": 0.741221,
+          "content_changed_pixels": 179895,
+          "content_only_candidate_pixels": 71705,
+          "content_only_reference_pixels": 82714,
+          "content_pixel_fraction_of_mask": 0.616951,
+          "content_pixels": 242701,
+          "exact_match_fraction": 0.269266,
+          "exact_match_pixels": 105926,
+          "luma_correlation": 0.04448,
+          "mae_rgb": 39.378774,
+          "max_abs_diff": 255,
+          "pixels": 393388,
+          "psnr_db": 11.543956,
+          "rmse_rgb": 67.506001
+        },
+        "translucent": {
+          "changed_pixel_fraction": 0.557059,
+          "changed_pixels": 69639,
+          "content_both_pixels": 14250,
+          "content_changed_fraction": 0.826759,
+          "content_changed_pixels": 57282,
+          "content_only_candidate_pixels": 10211,
+          "content_only_reference_pixels": 44824,
+          "content_pixel_fraction_of_mask": 0.554227,
+          "content_pixels": 69285,
+          "exact_match_fraction": 0.085696,
+          "exact_match_pixels": 10713,
+          "excluded_from_verdict": true,
+          "luma_correlation": 0.014758,
+          "mae_rgb": 32.350489,
+          "max_abs_diff": 255,
+          "pixels": 125012,
+          "psnr_db": 13.791522,
+          "reason": "Partial UI coverage: the composite over the original background (3D scene/movie/backdrop) cannot be reproduced by a UI-only frame.",
+          "rmse_rgb": 52.115158
+        }
+      },
+      "ui_only": {
+        "metrics": {
+          "opaque_changed_pixel_fraction": 0.516681,
+          "opaque_content_changed_fraction": 0.741221,
+          "opaque_mae_rgb": 39.378774
+        },
+        "reasons": [
+          "opaque_mae_above_threshold",
+          "opaque_changed_fraction_above_threshold",
+          "opaque_content_changed_fraction_above_threshold"
+        ],
+        "verdict": "UI_RESIDUAL"
+      }
+    }
+  ],
+  "schema": "dgps4.p18_agent29_parity/1",
+  "summary": {
+    "full_frame_fail": 13,
+    "full_frame_pass": 0,
+    "owner_baseline_pairs": 10,
+    "p22_cross_check": {
+      "capture_sha256_matched": 10,
+      "capture_sha256_mismatches": [],
+      "capture_sha256_total": 10,
+      "full_frame_metrics_matched": 10,
+      "full_frame_metrics_total": 10
+    },
+    "pairs_total": 13,
+    "screen_mapping": {
+      "aligned": 7,
+      "aligned_partial": 3,
+      "mismatch": 3
+    },
+    "supplementary_pairs": 3,
+    "ui_near_match_aligned": [
+      "title",
+      "result_level",
+      "title_default"
+    ],
+    "ui_near_match_pairs": [
+      "title",
+      "result_level",
+      "title_default"
+    ],
+    "ui_residual_aligned": [
+      "settings",
+      "pause_menu",
+      "bar_idle",
+      "search_bar",
+      "drink_choose",
+      "language_select",
+      "settings_ingame"
+    ],
+    "ui_residual_pairs": [
+      "settings",
+      "settings_language",
+      "pause_menu",
+      "result_gauge",
+      "bar_idle",
+      "search_bar",
+      "search_talk",
+      "drink_choose",
+      "language_select",
+      "settings_ingame"
+    ]
+  }
+}
