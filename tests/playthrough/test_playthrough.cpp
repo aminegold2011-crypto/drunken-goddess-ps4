@@ -130,20 +130,24 @@ TEST_CASE("playthrough.compose_full_flow") {
                     const auto* counters = rec.find("counters");
                     CHECK(counters != nullptr);
                     if (counters != nullptr) {
-                        CHECK_EQ(counters->get_number("audio_cue_records", 0), 14.0);
-                        CHECK_EQ(counters->get_number("audio_cue_bgm", 0), 5.0);
-                        CHECK_EQ(counters->get_number("audio_cue_one_shot", 0), 9.0);
-                        CHECK_EQ(counters->get_number("audio_cue_scripts", 0), 5.0);
-                        // fix12 helper agent-50 (combined a22+a51+a33 tree):
-                        // playthrough injects StoryScriptRunner and must also
-                        // observe the W1 P03-C FamOverkill bridge: 57 decoded
-                        // scripts, 1096 executed commands (1089 before W1),
-                        // 0 faults, unchanged 568-entry session trace.
-                        CHECK_EQ(counters->get_number("script_executions", 0), 57.0);
+                        // fix12 F2 (agent-25): T26 runs a single async
+                        // CS_Battle_Win (fam_won=false), not the old
+                        // CS_EVENT_010_00 + CS_Battle_Win pair, so the
+                        // CS_EVENT_010_00 cues (bgm130 + me002) drop out.
+                        CHECK_EQ(counters->get_number("audio_cue_records", 0), 12.0);
+                        CHECK_EQ(counters->get_number("audio_cue_bgm", 0), 4.0);
+                        CHECK_EQ(counters->get_number("audio_cue_one_shot", 0), 8.0);
+                        CHECK_EQ(counters->get_number("audio_cue_scripts", 0), 4.0);
+                        // fix12 helper agent-50 (combined a22+a25+a51+a33 tree):
+                        // T26 runs one async CS_Battle_Win (56 session scripts),
+                        // the W1 FamOverkill bridge adds +5 decoded commands
+                        // (1032 -> 1037), and the F1/F2 result flow expands the
+                        // full-round session trace to 577 entries.
+                        CHECK_EQ(counters->get_number("script_executions", 0), 56.0);
                         CHECK_EQ(counters->get_number("script_commands_executed", 0),
-                                 1096.0);
+                                 1037.0);
                         CHECK_EQ(counters->get_number("script_faults", 0), 0.0);
-                        CHECK_EQ(counters->get_number("session_entries", 0), 568.0);
+                        CHECK_EQ(counters->get_number("session_entries", 0), 577.0);
                     }
                 }
             } else if (type == "save") {
@@ -172,15 +176,15 @@ TEST_CASE("playthrough.compose_full_flow") {
         CHECK_EQ(save_records, 8);
         CHECK_EQ(save_digest_records, 6);
         CHECK(state_records >= 10);
-        CHECK_EQ(audio_records, 14);
+        CHECK_EQ(audio_records, 12);
         // Real recovered cue values from analysis/parity/p20_av_cue_table.json.
         CHECK_EQ(audio_by_cue["bgm/bgm010"], 1);
         CHECK_EQ(audio_by_cue["se/ArtNext"], 2);
         CHECK_EQ(audio_by_cue["bgm/bgm070"], 1);
         CHECK_EQ(audio_by_cue["se/CloseBarDoor"], 1);
         CHECK_EQ(audio_by_cue["se/JustLocked"], 1);
-        CHECK_EQ(audio_by_cue["me/me002"], 1);
-        CHECK_EQ(audio_by_cue["bgm/bgm130"], 2);
+        CHECK_EQ(audio_by_cue.count("me/me002"), static_cast<std::size_t>(0));
+        CHECK_EQ(audio_by_cue["bgm/bgm130"], 1);
         CHECK_EQ(audio_by_cue["me/me004"], 2);
         CHECK_EQ(audio_by_cue["se/Playerlimit"], 1);
         CHECK_EQ(audio_by_cue["bgm/bgm200"], 1);
