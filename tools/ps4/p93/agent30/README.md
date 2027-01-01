@@ -87,3 +87,56 @@ usage/IO error. Tests: `python tests/ps4/test_verify_v21_repack_agent30.py -v`
   allowing `analysis/` + `data/` extra prefixes and `--extra-file-list` TSV.
 - Evidence: `analysis/release_gate/p93_agent30_interim_evidence.json`,
   `analysis/release_gate/p93_agent30_interim_staging_manifest.json`.
+
+## Final published v2.1 release audit (agent-30)
+
+`verify_published_v21_agent30.py` is the offline, fail-closed audit of the
+**published** `ps4-fake-pkg-v2.1` release (tag `35e15dee`, PKG `c1d9a22a`,
+ELF `a1b86d9f`, manifest `370f53cf`). It recomputes everything from bytes:
+
+- PKG size/sha256/md5/magic/single-file name (`2,784,952,320` B,
+  `c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755`);
+- release metadata (`SHA256SUMS.txt` 5/5, `release-manifest.json`
+  `dg.ps4-release-single/1`, `build-info.txt` fields, `package-report.json`
+  staging counts, `reproduce.sh` provenance fields);
+- optional GitHub release JSON + downloaded assets: tag/draft/target, 8 asset
+  names, GitHub `digest: sha256:...` vs local bytes, metadata assets equal to
+  the release dir, `final_delivery.json` identity, body claims, live-verifier
+  (64/64) and p30 (160/160) asset verdicts;
+- PkgTool-extracted uroot (422 files): 421 staged files match, `icon0.png` +
+  `param.sfo` are PKG header entries, keystone is the only extra; 3 boot pins
+  exact; 3 identical uniform720 manifests `370f53cf` with recomputed
+  `pack_digest_sha256 = a670e088…` and 85/85 movie payload parity; eboot
+  `38ff5b9e` clean (0 `Program Files`/`Git`, 1 NUL-wrapped
+  `/app0/assets/shaders`, 1 benign `C:/` create-fself metadata);
+- optional `--elf` scan: `a1b86d9f`, 0 host tokens, 1 NUL shader token;
+- optional `--interim-report`: exact staging delta vs the user's crashing
+  interim package `6c411665` (420→423 staged, +3 boot pins only, 3 manifests
+  `1df0c144`→`370f53cf`, eboot `7922a2a2`→`38ff5b9e`, nothing else).
+
+```bash
+python tools/ps4/p93/agent30/verify_published_v21_agent30.py \
+  --pkg <out>/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg \
+  --release-dir <release metadata dir with 5 published assets> \
+  --extract-root <fresh PkgTool pkg_extract uroot> \
+  --elf <out>/drunken_goddess.elf \
+  --interim-report <a30 interim_out>/package-report.json \
+  --gh-release-json <ps4-fake-pkg-v2.1 release API JSON> \
+  --gh-assets-dir <downloaded 8 release assets> \
+  --json-out analysis/release_gate/p93_agent30_published_v21_audit.json
+```
+
+Synthetic unit tests (tiny fixtures, no PKG): `python
+tests/ps4/test_verify_published_v21_agent30.py` -> 10 tests OK (metadata
+positive/tampered, token scans, interim-delta positive/tampered).
+
+Agent-30 result: `AGENT30_PUBLISHED_V21_PASS: total=58 passed=58 failed=0`.
+Consolidated evidence (independent a12 verifier 172/172, owner single-file
+verifier 105/105, GitHub release facts, crash-matrix boot-slice results,
+gofile egress limitation, open items):
+`analysis/release_gate/p93_agent30_final_release_evidence.json`.
+Host boot-slice crash proof on a30: final extract reaches title
+(`ok=true`, `ticks=2482`, `trace_hash=f476557f2ade1144`, `assets 12/12`);
+final extract minus ONLY the 3 boot pins and the interim `6c411665` extract
+both fail with `AssetMissing: missing asset: Boot.umap` at tick 1
+(`trace_hash=8aa089cfd8f274bd`).

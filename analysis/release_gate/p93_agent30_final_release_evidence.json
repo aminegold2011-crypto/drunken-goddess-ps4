@@ -1,0 +1,300 @@
+{
+  "schema": "dgps4.p93.agent30-final-release-evidence/1",
+  "generated_utc": "2027-01-01T01:10:29Z",
+  "agent": "agent-30 (p93 helper)",
+  "canonical_artifact": {
+    "pkg": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "bytes": 2784952320,
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "md5": "2ff15c6578807a96f54cb398f18ca41a",
+    "magic": "7f434e54",
+    "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "elf_bytes": 8561560,
+    "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "eboot_bytes": 6904240,
+    "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "official_url": "https://gofile.io/d/mIkbc6ge",
+    "release_tag": "ps4-fake-pkg-v2.1",
+    "release_target_commit": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+    "owner_branch_head_at_audit": "d8d0a25f634d0058f6997891dc3a73ffde1f6945"
+  },
+  "local_pkg_hashes_recomputed": {
+    "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+    "package_report_sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+    "build_info_sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+    "reproduce_sha256": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c",
+    "release_manifest_sha256": "732400311ee014b32faa07e1c0f5b8e9f8665f1b0a27bd663e92b7624fd87cdf",
+    "release_SHA256SUMS_sha256": "ff70bcb4a9e05008a731c495dda0beeb688d80c46061f2c70627a821096d96b3"
+  },
+  "agent30_published_audit": {
+    "tool": "tools/ps4/p93/agent30/verify_published_v21_agent30.py",
+    "verdict": "PASS",
+    "summary": {
+      "total": 58,
+      "passed": 58,
+      "failed": 0,
+      "verdict": "PASS"
+    },
+    "audit_json_sha256": "657ea4287ead0cbaef490f7bcf093e1bfbf76088e6ff56a117713f08b2aaa3c5",
+    "interim_delta": {
+      "only_final": [
+        "analysis/gameplay/blueprint_probe.json",
+        "analysis/gameplay/extracted/event_scripts/title.json",
+        "analysis/video/video_inventory.json"
+      ],
+      "only_interim": [],
+      "changed": [
+        "analysis/video/prepared_movies_manifest.json",
+        "assets/prepared_movies_manifest.json",
+        "eboot.bin",
+        "movies/prepared_movies_manifest.json"
+      ]
+    },
+    "github_release": {
+      "tag": "ps4-fake-pkg-v2.1",
+      "draft": false,
+      "prerelease": true,
+      "target_commitish": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+      "assets": {
+        "build-info.txt": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+        "final_delivery.json": "c0cc0e1b055ecdb4847fee4ce379b8417e9f89cf97dc56d49c955b2d1e8cc43b",
+        "live_release_verification_v21.json": "d3caf85c06a8aaa51a9cd10a3f1406101ec1dfe735ccebfa565c7e53d6fec3d1",
+        "package-report.json": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+        "release-manifest.json": "732400311ee014b32faa07e1c0f5b8e9f8665f1b0a27bd663e92b7624fd87cdf",
+        "reproduce.sh": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c",
+        "SHA256SUMS.txt": "ff70bcb4a9e05008a731c495dda0beeb688d80c46061f2c70627a821096d96b3",
+        "verify_p30_release_v21_artifact.json": "18245bd2ab5e898c37550461df99c12366eceea06aee5d8465f1062925724127"
+      }
+    }
+  },
+  "independent_verifier_runs": {
+    "agent12_final_v21": {
+      "tool": "origin/agent-12/help-p93:tools/ps4/p93/agent12/verify_final_v21_agent12.py",
+      "unit_tests": "22/22 OK",
+      "verdict": "PASS",
+      "summary": {
+        "total": 172,
+        "passed": 172,
+        "failed": 0,
+        "by_group": {
+          "delivery": {
+            "passed": 24,
+            "failed": 0
+          },
+          "metadata": {
+            "passed": 55,
+            "failed": 0
+          },
+          "label": {
+            "passed": 6,
+            "failed": 0
+          },
+          "pkgtool": {
+            "passed": 19,
+            "failed": 0
+          },
+          "staging": {
+            "passed": 47,
+            "failed": 0
+          },
+          "final": {
+            "passed": 21,
+            "failed": 0
+          }
+        }
+      },
+      "evidence_sha256": "c51ee5668b367f741b967bbba2c367c84a45595fba242f577b2b1c599c18768d",
+      "reproduced_eboot_byte_identical": true,
+      "eboot_repro_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "oelf_repro_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3"
+    },
+    "owner_p30_single_file": {
+      "tool": "origin/agent-51/p93@35e15dee:tools/ps4/release_gate/verify_p30_release.py",
+      "verdict": "PASS",
+      "counts": {
+        "failed": 0,
+        "passed": 105,
+        "total": 105
+      },
+      "single_file": true,
+      "split_mode": "single",
+      "part_count": 0
+    }
+  },
+  "published_release_assets": {
+    "tag": "ps4-fake-pkg-v2.1",
+    "name": "Drunken Goddess Reflux PS4 fake PKG v2.1 - final single-file",
+    "draft": false,
+    "prerelease": true,
+    "target_commitish": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+    "published_at": "2027-01-01T01:00:42Z",
+    "asset_count": 8,
+    "assets": {
+      "build-info.txt": {
+        "bytes": 2776,
+        "digest": "sha256:2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+        "state": "uploaded"
+      },
+      "final_delivery.json": {
+        "bytes": 2383,
+        "digest": "sha256:c0cc0e1b055ecdb4847fee4ce379b8417e9f89cf97dc56d49c955b2d1e8cc43b",
+        "state": "uploaded"
+      },
+      "live_release_verification_v21.json": {
+        "bytes": 14826,
+        "digest": "sha256:d3caf85c06a8aaa51a9cd10a3f1406101ec1dfe735ccebfa565c7e53d6fec3d1",
+        "state": "uploaded"
+      },
+      "package-report.json": {
+        "bytes": 272190,
+        "digest": "sha256:acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+        "state": "uploaded"
+      },
+      "release-manifest.json": {
+        "bytes": 789,
+        "digest": "sha256:732400311ee014b32faa07e1c0f5b8e9f8665f1b0a27bd663e92b7624fd87cdf",
+        "state": "uploaded"
+      },
+      "reproduce.sh": {
+        "bytes": 96268,
+        "digest": "sha256:7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c",
+        "state": "uploaded"
+      },
+      "SHA256SUMS.txt": {
+        "bytes": 646,
+        "digest": "sha256:ff70bcb4a9e05008a731c495dda0beeb688d80c46061f2c70627a821096d96b3",
+        "state": "uploaded"
+      },
+      "verify_p30_release_v21_artifact.json": {
+        "bytes": 38239,
+        "digest": "sha256:18245bd2ab5e898c37550461df99c12366eceea06aee5d8465f1062925724127",
+        "state": "uploaded"
+      }
+    },
+    "body_has_console_pending": true
+  },
+  "gofile_fresh_download_attempt_agent30": {
+    "ok": false,
+    "verdict": "DELIVERY_DOWNLOAD_FAIL",
+    "summary": {
+      "total": 4,
+      "passed": 1,
+      "failed": 3
+    },
+    "environment_limitation": "URLError: <urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected ho",
+    "note": "a30 egress to api.gofile.io / gofile.io timed out (WinError 10060) for both a38 verifier and direct HTTPS probe; GitHub API reachable. Not an artifact defect. Fresh-download PASS of official link mIkbc6ge recorded independently on peers (release asset live_release_verification_v21.json 64/64 by agent-59; peer reports a40/a46/a34/a35/a13)."
+  },
+  "crash_root_cause_matrix": {
+    "boot_slice_cli": {
+      "path": "C:\\\\dgps4-a30\\\\work\\\\dg_boot_slice_cli_a25.exe",
+      "sha256": "42a6821cd98c5fcb5e9e8e85c356981a3dccc634b6db14031d7a55507173773c"
+    },
+    "final_c1d9a22a_extract_uroot": {
+      "root": "C:\\\\dgps4-a30\\\\work\\\\p93_a30_final\\\\agent12_work\\\\extract\\\\uroot",
+      "exit_code": 0,
+      "ok": true,
+      "reached_title": true,
+      "final_phase": "title",
+      "ticks": 2482,
+      "trace_hash": "f476557f2ade1144",
+      "assets_loaded": "12/12"
+    },
+    "final_minus_only_3_boot_pins": {
+      "exit_code": 1,
+      "ok": false,
+      "final_phase": "error",
+      "ticks": 1,
+      "trace_hash": "8aa089cfd8f274bd",
+      "error_code": "AssetMissing",
+      "error": "AssetMissing: missing asset: Boot.umap",
+      "restored_3_pin_hashes_verified": true
+    },
+    "interim_6c411665_extract": {
+      "exit_code": 1,
+      "ok": false,
+      "final_phase": "error",
+      "ticks": 1,
+      "trace_hash": "8aa089cfd8f274bd",
+      "error_code": "AssetMissing",
+      "error": "AssetMissing: missing asset: Boot.umap",
+      "note": "a30 interim_indep_extract had large pack files pruned earlier; boot failure trace identical to pristine final-minus-3-pins control; authoritative interim staging from package-report 201392f8."
+    },
+    "interim_vs_final_package_report_delta": {
+      "interim_report_sha256": "201392f83b25678b4a34cb89c249b348c342e4a09e295756abf2dae2e24e4670",
+      "final_report_sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+      "staged_files": {
+        "interim": 420,
+        "final": 423
+      },
+      "extras": {
+        "interim": 318,
+        "final": 321
+      },
+      "only_final": "analysis/gameplay/blueprint_probe.json, analysis/gameplay/extracted/event_scripts/title.json, analysis/video/video_inventory.json",
+      "only_interim": "none",
+      "changed": "assets/prepared_movies_manifest.json, analysis/video/prepared_movies_manifest.json, movies/prepared_movies_manifest.json (1df0c144 -> 370f53cf), eboot.bin (7922a2a2 -> 38ff5b9e)"
+    },
+    "manifest_stale_vs_uniform720": {
+      "interim_manifest": {
+        "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+        "bytes": 165744,
+        "policy": "action",
+        "actions": {
+          "copy": 18,
+          "remux_faststart": 1,
+          "transcode": 66
+        },
+        "output_bytes": 376766973,
+        "payload_match": 66,
+        "payload_mismatch": 19
+      },
+      "final_manifest": {
+        "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "bytes": 292017,
+        "policy": "uniform720",
+        "actions": {
+          "transcode": 85
+        },
+        "output_bytes": 118386369,
+        "payload_match": 85,
+        "payload_mismatch": 0,
+        "pack_digest_recomputed": true
+      }
+    },
+    "eboot_token_scan": {
+      "final_38ff5b9e": {
+        "C_ProgramFilesGit": 0,
+        "Program Files": 0,
+        "C:/": 1,
+        "nul_wrapped_app0_shaders": 1,
+        "embedded_host_elf_path_only": true
+      },
+      "interim_7922a2a2": {
+        "C_ProgramFilesGit": 1,
+        "Program Files": 1,
+        "C:/": 2,
+        "nul_wrapped_app0_shaders": 0,
+        "mangled_shader_dir": "C:/Program Files/Git/app0/assets/shaders"
+      }
+    }
+  },
+  "release_metadata_notes": [
+    "Published release metadata assets (build-info.txt 2f973fc0, package-report.json acecfb6f, reproduce.sh 7f539d3a, release-manifest.json 73240031, SHA256SUMS.txt ff70bcb4) are byte-identical to a30 release_stage_single and match SHA256SUMS 5/5.",
+    "GitHub release assets final_delivery.json / live_release_verification_v21.json / verify_p30_release_v21_artifact.json are CRLF uploads of committed branch JSON files (semantically identical); metadata assets are byte-identical.",
+    "GitHub release ps4-fake-pkg-v2.1: draft=false, prerelease=true (same prerelease flag convention as v1.0/v2.0), tag is a commit tag at 35e15dee; owner branch head d8d0a25f adds 27 lines of report documentation after the tag.",
+    "release body states supersession of v2.0 9fa31ab5, retires interim 6c411665, includes official link + sha256 + bytes, and explicitly marks PS4 console execution PENDING.",
+    "a30 out/SHA256SUMS.txt (17 entries 769eb36c) is build-output-local; the published release SHA256SUMS.txt is the 5-entry 646 B ff70bcb4 from release_stage_single.",
+    "reproduce.sh records observed hashes and repo_commit_at_build=5ad3c14a and overrides manifest by path, but does not export PS4_ELF (prebuilt ELF was injected via PS4_ELF in a44 run recipe) and references host-local a30 override paths; replay needs those inputs."
+  ],
+  "open_items_honest": [
+    "PS4 console hardware install/boot of c1d9a22a: PENDING (no console evidence anywhere; host boot-to-title 12/12 assets only).",
+    "OPENH264=OFF in canonical ELF a1b86d9f: movie manifest/catalog works but PS4 video decode returns null decode-hook stub; a29 ON ELF 8a3b199b / a19 combined 881542f9 candidates not adopted.",
+    "p16 post-closure search delta (b713d4ef) absent from source tree 5ad3c14a: a19 9f39fd06 / combined 881542f9 PKG 515bfc8f alternatives not adopted in this release.",
+    "Tracked repo analysis/video/prepared_movies_manifest.json on tag and branch head is still stale 1df0c144 (165,744 B) vs shipped 370f53cf (292,017 B).",
+    "a1 audit tool on origin/agent-1/help-p93 still pins 4525faa9 manifest and pre-a1b86d9f ELF set (owner requested pin update at 01:01Z); owner local patched audit reported 86/87 PASS + 1 schema warning.",
+    "a30 could not fresh-download from gofile (egress timeout); peer fresh-download evidence covers the official link."
+  ]
+}

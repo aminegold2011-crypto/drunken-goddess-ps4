@@ -1,0 +1,339 @@
+{
+  "schema": "dgps4.p93.agent30-published-v21-audit/1",
+  "tool": "tools/ps4/p93/agent30/verify_published_v21_agent30.py",
+  "generated_utc": "2027-01-01T01:10:01Z",
+  "verdict": "PASS",
+  "summary": {
+    "total": 58,
+    "passed": 58,
+    "failed": 0,
+    "verdict": "PASS"
+  },
+  "pkg": {
+    "path": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "bytes": 2784952320
+  },
+  "interim_delta": {
+    "only_final": [
+      "analysis/gameplay/blueprint_probe.json",
+      "analysis/gameplay/extracted/event_scripts/title.json",
+      "analysis/video/video_inventory.json"
+    ],
+    "only_interim": [],
+    "changed": [
+      "analysis/video/prepared_movies_manifest.json",
+      "assets/prepared_movies_manifest.json",
+      "eboot.bin",
+      "movies/prepared_movies_manifest.json"
+    ]
+  },
+  "github_release": {
+    "tag": "ps4-fake-pkg-v2.1",
+    "draft": false,
+    "prerelease": true,
+    "target_commitish": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+    "assets": {
+      "build-info.txt": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+      "final_delivery.json": "c0cc0e1b055ecdb4847fee4ce379b8417e9f89cf97dc56d49c955b2d1e8cc43b",
+      "live_release_verification_v21.json": "d3caf85c06a8aaa51a9cd10a3f1406101ec1dfe735ccebfa565c7e53d6fec3d1",
+      "package-report.json": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+      "release-manifest.json": "732400311ee014b32faa07e1c0f5b8e9f8665f1b0a27bd663e92b7624fd87cdf",
+      "reproduce.sh": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c",
+      "SHA256SUMS.txt": "ff70bcb4a9e05008a731c495dda0beeb688d80c46061f2c70627a821096d96b3",
+      "verify_p30_release_v21_artifact.json": "18245bd2ab5e898c37550461df99c12366eceea06aee5d8465f1062925724127"
+    }
+  },
+  "checks": [
+    {
+      "id": "pkg.exists",
+      "status": "PASS",
+      "detail": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg"
+    },
+    {
+      "id": "pkg.single_file_name",
+      "status": "PASS",
+      "detail": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg"
+    },
+    {
+      "id": "pkg.bytes",
+      "status": "PASS",
+      "detail": "2784952320"
+    },
+    {
+      "id": "pkg.magic",
+      "status": "PASS",
+      "detail": "7f434e54"
+    },
+    {
+      "id": "pkg.sha256",
+      "status": "PASS",
+      "detail": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+    },
+    {
+      "id": "pkg.md5",
+      "status": "PASS",
+      "detail": "2ff15c6578807a96f54cb398f18ca41a"
+    },
+    {
+      "id": "meta.build-info.txt.present",
+      "status": "PASS",
+      "detail": "C:\\dgps4-a30\\work\\p93_a30_final\\release_dir\\build-info.txt"
+    },
+    {
+      "id": "meta.package-report.json.present",
+      "status": "PASS",
+      "detail": "C:\\dgps4-a30\\work\\p93_a30_final\\release_dir\\package-report.json"
+    },
+    {
+      "id": "meta.release-manifest.json.present",
+      "status": "PASS",
+      "detail": "C:\\dgps4-a30\\work\\p93_a30_final\\release_dir\\release-manifest.json"
+    },
+    {
+      "id": "meta.reproduce.sh.present",
+      "status": "PASS",
+      "detail": "C:\\dgps4-a30\\work\\p93_a30_final\\release_dir\\reproduce.sh"
+    },
+    {
+      "id": "meta.SHA256SUMS.txt.present",
+      "status": "PASS",
+      "detail": "C:\\dgps4-a30\\work\\p93_a30_final\\release_dir\\SHA256SUMS.txt"
+    },
+    {
+      "id": "sums.entry_count",
+      "status": "PASS",
+      "detail": "['IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg', 'build-info.txt', 'package-report.json', 'release-manifest.json', 'reproduce.sh']"
+    },
+    {
+      "id": "sums.entries_match",
+      "status": "PASS",
+      "detail": "{\"IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg\": \"c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755\", \"build-info.txt\": \"2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc\", \"package-report.json\": \"acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51\", \"release-manifest.json\": \"732400311ee014b32faa07e1c0f5b8e9f8665f1b0a27bd663e92b7624fd87cdf\", \"reproduce.sh\": \"7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c\"}"
+    },
+    {
+      "id": "sums.no_extra",
+      "status": "PASS",
+      "detail": "extra=[] missing=[]"
+    },
+    {
+      "id": "release_manifest.schema",
+      "status": "PASS",
+      "detail": "dg.ps4-release-single/1"
+    },
+    {
+      "id": "release_manifest.package",
+      "status": "PASS",
+      "detail": "{\"bytes\": 2784952320, \"magic\": \"7f434e54\", \"name\": \"IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg\", \"sha256\": \"c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755\"}"
+    },
+    {
+      "id": "release_manifest.files",
+      "status": "PASS",
+      "detail": "3 entries"
+    },
+    {
+      "id": "build_info.fields",
+      "status": "PASS",
+      "detail": "{}"
+    },
+    {
+      "id": "reproduce.checks",
+      "status": "PASS",
+      "detail": "{\"manifest_override\": true, \"mode_full\": true, \"no_unknown_commit\": true, \"observed_bundle_manifest\": true, \"observed_eboot_sha\": true, \"observed_extras_321\": true, \"observed_pkg_sha\": true, \"repo_commit\": true, \"split_zero\": true}"
+    },
+    {
+      "id": "reproduce.prebuilt_elf_env_not_embedded",
+      "status": "PASS",
+      "detail": "reproduce.sh records observed elf/eboot/pkg hashes but does not export PS4_ELF; replay requires supplying the ELF injection env from the build recipe"
+    },
+    {
+      "id": "report.package",
+      "status": "PASS",
+      "detail": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+    },
+    {
+      "id": "report.staging_counts",
+      "status": "PASS",
+      "detail": "files=423 extras=321"
+    },
+    {
+      "id": "extract.file_count",
+      "status": "PASS",
+      "detail": "422"
+    },
+    {
+      "id": "extract.staging_missing_only_header_entries",
+      "status": "PASS",
+      "detail": "['sce_sys/icon0.png', 'sce_sys/param.sfo']"
+    },
+    {
+      "id": "extract.only_keystone_extra",
+      "status": "PASS",
+      "detail": "['sce_sys/keystone']"
+    },
+    {
+      "id": "extract.staging_hashes",
+      "status": "PASS",
+      "detail": "[] count=0"
+    },
+    {
+      "id": "boot_pin.analysis/gameplay/blueprint_probe.json",
+      "status": "PASS",
+      "detail": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+    },
+    {
+      "id": "boot_pin.analysis/gameplay/extracted/event_scripts/title.json",
+      "status": "PASS",
+      "detail": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+    },
+    {
+      "id": "boot_pin.analysis/video/video_inventory.json",
+      "status": "PASS",
+      "detail": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+    },
+    {
+      "id": "manifest.three_identical",
+      "status": "PASS",
+      "detail": "{\"assets/prepared_movies_manifest.json\": \"370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f\", \"analysis/video/prepared_movies_manifest.json\": \"370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f\", \"movies/prepared_movies_manifest.json\": \"370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f\"}"
+    },
+    {
+      "id": "manifest.policy_uniform720",
+      "status": "PASS",
+      "detail": "uniform720"
+    },
+    {
+      "id": "manifest.summary",
+      "status": "PASS",
+      "detail": "{\"actions\": {\"transcode\": 85}, \"checks\": {\"audio_ok\": 85, \"decode_ok\": 85, \"duration_ok\": 85, \"faststart_ok\": 85, \"fps_ok\": 85, \"frames_ok\": 85, \"no_ctts_ok\": 85, \"probe_ok\": 85}, \"escalated\": 0, \"failed\": 0, \"input_audio_tracks\": 84, \"input_bytes\": 484012981, \"input_duration_seconds\": 354.18329, \"i"
+    },
+    {
+      "id": "manifest.pack_digest",
+      "status": "PASS",
+      "detail": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+    },
+    {
+      "id": "manifest.pack_digest_recomputed",
+      "status": "PASS",
+      "detail": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+    },
+    {
+      "id": "manifest.entry_dimensions",
+      "status": "PASS",
+      "detail": "85 x 1280x720 High@L4.0"
+    },
+    {
+      "id": "manifest.movie_payload_parity",
+      "status": "PASS",
+      "detail": "[] count=0"
+    },
+    {
+      "id": "eboot.identity",
+      "status": "PASS",
+      "detail": "{\"bytes\": 6904240, \"c_drive_colon\": 1, \"host_git_shader_path\": 0, \"nul_wrapped_app0_shaders\": 1, \"program_files\": 0, \"sha256\": \"38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70\"}"
+    },
+    {
+      "id": "eboot.clean_shader_dir",
+      "status": "PASS",
+      "detail": "{\"bytes\": 6904240, \"c_drive_colon\": 1, \"host_git_shader_path\": 0, \"nul_wrapped_app0_shaders\": 1, \"program_files\": 0, \"sha256\": \"38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70\"}"
+    },
+    {
+      "id": "elf.identity",
+      "status": "PASS",
+      "detail": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7 8561560"
+    },
+    {
+      "id": "elf.clean_shader_dir",
+      "status": "PASS",
+      "detail": "{\"any_app0_shaders\": 1, \"bytes\": 8561560, \"c_drive_backslash\": 0, \"c_drive_colon\": 0, \"nul_wrapped_app0_shaders\": 1, \"program_files\": 0, \"sha256\": \"a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7\", \"users_dir\": 0}"
+    },
+    {
+      "id": "interim.pkg_identity",
+      "status": "PASS",
+      "detail": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191 2783248384"
+    },
+    {
+      "id": "delta.only_final_three_boot_pins",
+      "status": "PASS",
+      "detail": "['analysis/gameplay/blueprint_probe.json', 'analysis/gameplay/extracted/event_scripts/title.json', 'analysis/video/video_inventory.json']"
+    },
+    {
+      "id": "delta.only_interim_empty",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "delta.changed_exactly",
+      "status": "PASS",
+      "detail": "['analysis/video/prepared_movies_manifest.json', 'assets/prepared_movies_manifest.json', 'eboot.bin', 'movies/prepared_movies_manifest.json']"
+    },
+    {
+      "id": "interim.staging_counts",
+      "status": "PASS",
+      "detail": "files=420 extras=318"
+    },
+    {
+      "id": "interim.stale_manifest_hash",
+      "status": "PASS",
+      "detail": "{\"assets/prepared_movies_manifest.json\": [165744, \"1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab\"], \"analysis/video/prepared_movies_manifest.json\": [165744, \"1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab\"], \"movies/prepared_movies_manifest.json\": [165744, \"1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab\"]}"
+    },
+    {
+      "id": "interim.stale_eboot_hash",
+      "status": "PASS",
+      "detail": "(6372928, '7922a2a2d695c710905ce5bf7639705bba3fbe6f680b4c6b3022d599732f716f')"
+    },
+    {
+      "id": "interim.no_boot_pins",
+      "status": "PASS",
+      "detail": "absent"
+    },
+    {
+      "id": "github.tag",
+      "status": "PASS",
+      "detail": "ps4-fake-pkg-v2.1"
+    },
+    {
+      "id": "github.published",
+      "status": "PASS",
+      "detail": "draft=False"
+    },
+    {
+      "id": "github.target",
+      "status": "PASS",
+      "detail": "35e15deebadc136b9ad76ed51be3d407c6d2afa2"
+    },
+    {
+      "id": "github.asset_names",
+      "status": "PASS",
+      "detail": "['SHA256SUMS.txt', 'build-info.txt', 'final_delivery.json', 'live_release_verification_v21.json', 'package-report.json', 'release-manifest.json', 'reproduce.sh', 'verify_p30_release_v21_artifact.json']"
+    },
+    {
+      "id": "github.asset_digests",
+      "status": "PASS",
+      "detail": "{\"SHA256SUMS.txt\": \"ff70bcb4a9e05008a731c495dda0beeb688d80c46061f2c70627a821096d96b3\", \"build-info.txt\": \"2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc\", \"final_delivery.json\": \"c0cc0e1b055ecdb4847fee4ce379b8417e9f89cf97dc56d49c955b2d1e8cc43b\", \"live_release_verification_v21.json\": \"d3caf85c06a8aaa51a9cd10a3f1406101ec1dfe735ccebfa565c7e53d6fec3d1\", \"package-report.json\": \"acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51\", \"release-manifest.json\": \"732400311ee014b32faa07e1c0f5b8e9f8665f1b0a27bd663e92b7624fd87cdf\", \"reproduce.sh\": \"7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c\", \"verify_p30_release_v21_artifact.json\": \"18245bd2ab5e898c37550461df99c12366eceea06aee5d8465f1062925724127\"}"
+    },
+    {
+      "id": "github.metadata_matches_release_dir",
+      "status": "PASS",
+      "detail": "{\"SHA256SUMS.txt\": true, \"build-info.txt\": true, \"package-report.json\": true, \"release-manifest.json\": true, \"reproduce.sh\": true}"
+    },
+    {
+      "id": "delivery.identity",
+      "status": "PASS",
+      "detail": "https://gofile.io/d/mIkbc6ge ps4-fake-pkg-v2.1 final single-file"
+    },
+    {
+      "id": "github.body_claims",
+      "status": "PASS",
+      "detail": "{\"bytes\": true, \"elf\": true, \"honest_console_pending\": true, \"manifest\": true, \"official_link\": true, \"sha256\": true, \"supersedes_v20\": true}"
+    },
+    {
+      "id": "github.live_verifier_asset",
+      "status": "PASS",
+      "detail": "PASS {'total': 64, 'passed': 64, 'failed': 0}"
+    },
+    {
+      "id": "github.p30_verifier_asset",
+      "status": "PASS",
+      "detail": "PASS {'failed': 0, 'passed': 160, 'total': 160}"
+    }
+  ]
+}
