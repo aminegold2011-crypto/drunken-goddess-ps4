@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-20",
   "branch": "agent-20/session-log",
-  "latest": "20270101T091257Z-sesd2f8b",
-  "updated_at": "2027-01-01T09:12:58Z",
+  "latest": "20270101T101553Z-sesd2f6a",
+  "updated_at": "2027-01-01T10:15:55Z",
   "seasons": [
     {
       "id": "20261231T182259Z-sesd32a8",
@@ -116,6 +116,20 @@
       "json": "history/20270101T091257Z-sesd2f8b.json",
       "md_bytes": 682221,
       "json_bytes": 723608
+    },
+    {
+      "id": "20270101T101553Z-sesd2f6a",
+      "archived_at": "2027-01-01T10:15:53Z",
+      "session_id": "ses_d2f6a566cffe7FQLpMsXI1teO7",
+      "title": "fix12 integration and crash fix",
+      "reason": "free_limit_replace",
+      "run_id": "53118033961",
+      "session_updated": "2027-01-01T10:15:16Z",
+      "message_count": 189,
+      "md": "history/20270101T101553Z-sesd2f6a.md",
+      "json": "history/20270101T101553Z-sesd2f6a.json",
+      "md_bytes": 707139,
+      "json_bytes": 767762
     }
   ]
 }
