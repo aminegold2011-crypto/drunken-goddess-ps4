@@ -1,0 +1,317 @@
+{
+  "task": "par03 helper P03-C (agent-8)",
+  "candidate": {
+    "pin_owner": "origin/agent-2/p95 @ 2c594d42",
+    "newer_tip": "origin/agent-2/p95 @ a520f1f1 (+2 commits ee2d4d54,a520f1f1; p93-only files; scoring paths unchanged)",
+    "p86_commit": "3249452b2fa56f4ab10db2e13459453a72c566f4",
+    "p86_merge_commit": "6ff4cc7c (parents bad1fea7 3249452b)",
+    "p86_ancestor_of_2c594d42": true,
+    "p87_commit": "168298e0f4b349dcbdd6f31104a34a09d2b73638",
+    "p87_merge_commit": "534cdf28 (parents a900566a 385fbe40)",
+    "cand_tree_matches_2c594d42_key_files": "all 24 key src/tests/tools/docs/analysis files SHA-identical"
+  },
+  "fresh_r15_full_round": {
+    "default_seed_20261229": {
+      "path": "logs\\fresh_full_round.txt",
+      "bytes": 33305,
+      "sha256": "67354120b0b0a0e008dce64db2f0f6f3255f35c808c21044056040e29b3da3f2",
+      "lines": 564,
+      "entries": 560,
+      "hash": "hash=be9a6e1aeb039f74",
+      "header": "scenario=full_round",
+      "trailers": [
+        "states=MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver",
+        "hash=be9a6e1aeb039f74"
+      ]
+    },
+    "seed_12345": {
+      "path": "logs\\fresh_full_round_seed12345.txt",
+      "bytes": 33305,
+      "sha256": "f6f61231a14508c0b1504b080050b701679d7255d33ca2e57db0c05d611084f2",
+      "lines": 564,
+      "entries": 560,
+      "hash": "hash=59fceb22cffdb6e5",
+      "header": "scenario=full_round",
+      "trailers": [
+        "states=MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver",
+        "hash=59fceb22cffdb6e5"
+      ]
+    },
+    "committed_r15_trace": {
+      "path": "cand\\analysis\\gameplay\\r15_full_round_trace.txt",
+      "bytes": 33305,
+      "sha256": "67354120b0b0a0e008dce64db2f0f6f3255f35c808c21044056040e29b3da3f2",
+      "lines": 564,
+      "entries": 560,
+      "hash": "hash=be9a6e1aeb039f74",
+      "header": "scenario=full_round",
+      "trailers": [
+        "states=MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver",
+        "hash=be9a6e1aeb039f74"
+      ]
+    }
+  },
+  "fresh_p20_playthrough": {
+    "fresh_run1": {
+      "bytes": 99258,
+      "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+      "records": 733,
+      "summary_counters": {
+        "session_entries": 560,
+        "session_ticks": 32,
+        "session_states": 15,
+        "session_trace_hash": "be9a6e1aeb039f74",
+        "session_score_records": 1,
+        "records": 733,
+        "body_records": 731,
+        "save_profile_bytes": 4623,
+        "save_profile_sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"
+      },
+      "record_types": {
+        "audio": 14,
+        "event": 558,
+        "header": 1,
+        "input": 39,
+        "save": 8,
+        "score": 4,
+        "state": 74,
+        "summary": 1,
+        "ui": 32,
+        "video": 2
+      }
+    },
+    "fresh_run2": {
+      "bytes": 99258,
+      "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+      "records": 733,
+      "summary_counters": {
+        "session_entries": 560,
+        "session_ticks": 32,
+        "session_states": 15,
+        "session_trace_hash": "be9a6e1aeb039f74",
+        "session_score_records": 1,
+        "records": 733,
+        "body_records": 731,
+        "save_profile_bytes": 4623,
+        "save_profile_sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"
+      },
+      "record_types": {
+        "audio": 14,
+        "event": 558,
+        "header": 1,
+        "input": 39,
+        "save": 8,
+        "score": 4,
+        "state": 74,
+        "summary": 1,
+        "ui": 32,
+        "video": 2
+      }
+    },
+    "committed_p20_trace": {
+      "bytes": 99102,
+      "sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+      "records": 732,
+      "summary_counters": {
+        "session_entries": 559,
+        "session_ticks": 32,
+        "session_states": 15,
+        "session_trace_hash": "f142f4eacaa64e57",
+        "session_score_records": 1,
+        "records": 732,
+        "body_records": 730,
+        "save_profile_bytes": 5752,
+        "save_profile_sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7"
+      },
+      "record_types": {
+        "audio": 14,
+        "event": 557,
+        "header": 1,
+        "input": 39,
+        "save": 8,
+        "score": 4,
+        "state": 74,
+        "summary": 1,
+        "ui": 32,
+        "video": 2
+      }
+    },
+    "deterministic_runs_identical": true,
+    "aligned_differences_vs_committed": [
+      "extra event level_runtime at tick 2571 seq 10 (p87 Start-state level/round state) -> 733 vs 732 records",
+      "6 drink event detail changes intoxication denominator 14 -> 6 (p87 L1R1 fam_alcohol_max=6)",
+      "save/load profile size/sha 5752/7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7 -> 4623/7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+      "header evidence text: hash f142f4eacaa64e57 -> be9a6e1aeb039f74 (literal still says 559-entry)",
+      "3 trailing records counters records/body_records/save_profile values changed consistently"
+    ],
+    "p20_trace_tool_check_golden": [
+      "FAIL golden=p20.full_playthrough trace_sha256=47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58 bytes=99258 records=733",
+      "  ERROR trace_sha256: golden='8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8' actual='47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58'",
+      "  ERROR trace_bytes: golden=99102 actual=99258",
+      "  ERROR records: golden=732 actual=733",
+      "  ERROR record_counts: golden={'audio': 14, 'event': 557, 'header': 1, 'input': 39, 'save': 8, 'score': 4, 'state': 74, 'summary': 1, 'ui': 32, 'video': 2} actual={'audio': 14, 'event': 558, 'header': 1, 'input': 39, 'save': 8, 'score': 4, 'state': 74, 'summary': 1, 'ui': 32, 'video': 2}",
+      "  ERROR cues: golden={'audio': 14, 'event': 557, 'input': 39, 'save': 8, 'ui': 32, 'video': 2} actual={'input': 39, 'event': 558, 'audio': 14, 'video': 2, 'ui': 32, 'save': 8}",
+      "  ERROR save_load: digest/matches differ from golden"
+    ]
+  },
+  "p20_agent47_audit": {
+    "constants": {
+      "P86_SESSION_TRACE_HASH": "9b591e95711a7b4e",
+      "P86_SESSION_ENTRIES": 559,
+      "P86_SESSION_TICKS": 32,
+      "P86_SEED12345_HASH": "2107e5fbaadcf063 (unused dead constant)",
+      "P86_SEED12345_ENTRIES": 547
+    },
+    "fresh_trace_default_args": {
+      "ok": false,
+      "checks_passed": 77,
+      "checks_total": 79,
+      "failures": [
+        {
+          "id": "session.entries",
+          "detail": "expected 559, got 560"
+        },
+        {
+          "id": "session.trace_hash",
+          "detail": "expected '9b591e95711a7b4e', got 'be9a6e1aeb039f74'"
+        }
+      ]
+    },
+    "fresh_trace_with_session_trace_hash_be9a6e1aeb039f74": {
+      "ok": false,
+      "checks_passed": 78,
+      "checks_total": 79,
+      "failures": [
+        {
+          "id": "session.entries",
+          "detail": "expected 559, got 560"
+        }
+      ],
+      "note": "no CLI option exists to override the hardcoded P86_SESSION_ENTRIES=559"
+    },
+    "stale_committed_trace_with_flag_f142f4eacaa64e57": {
+      "ok": true,
+      "checks_passed": 79,
+      "checks_total": 79,
+      "note": "PASS only because the committed p20 trace still carries the stale pre-p87 session; not a current-candidate pass"
+    }
+  },
+  "p07_validate_exe": {
+    "command": "python tools/gameplay/p07_validate.py --exe C:/dgps4-cache/original/.../PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "output_tail": [
+      "[data]     hashes 5/5 PASS",
+      "[vectors]  414/414 PASS units=30",
+      "[dossier]  items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=414 PASS",
+      "[constants] 111/111 PASS",
+      "[exe]      sha256/size + image_base + fingerprints 88/88 + data_checks 14/14 PASS",
+      "           sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 size=151393064 image_base=0x140000000",
+      "OVERALL PASS"
+    ],
+    "exit": 0
+  },
+  "native_body_unicorn_probe": {
+    "tool": "work/par03_a8/verify_scoring_exe.py (prior-season P03-A probe rerun fresh)",
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "exe_size": 151393064,
+    "summary": {
+      "native_compared": 100,
+      "native_passed": 100,
+      "native_failed": 0,
+      "na": 1,
+      "table_wrapper_compared": 5,
+      "table_wrapper_passed": 5,
+      "mismatches": [],
+      "stub_hits": {
+        "array_grow": 23,
+        "deck_after_loop": 12,
+        "default_mods": 10,
+        "finite": 72,
+        "get_instance": 12,
+        "get_level_asset": 12,
+        "lookup_start": 214,
+        "make_name": 214,
+        "map_alloc": 25,
+        "map_find": 25,
+        "name_helper": 214,
+        "ret_141188830": 13,
+        "ret_1467ca450": 13,
+        "row_count": 152,
+        "row_lookup": 214
+      },
+      "negative_control_all_detected": true,
+      "verdict": "PASS"
+    }
+  },
+  "tests": {
+    "session_tests": [
+      "[  OK  ] r15_trace_format_and_hash",
+      "Summary: 29/29 tests passed, 0 failed checks"
+    ],
+    "scoring_tests": [
+      "[  OK  ] end_to_end_growth_transition_and_event_helpers",
+      "Summary: 17/17 tests passed, 0 failed checks"
+    ],
+    "facade_tests": [
+      "[  OK  ] p16_agent47_growth_gauge_and_transition_parity",
+      "Summary: 8/8 tests passed, 0 failed checks"
+    ],
+    "scoring_ui_tests": [
+      "[  OK  ] overkill_is_data_only_because_widget_tree_is_empty",
+      "Summary: 11/11 tests passed, 0 failed checks"
+    ],
+    "scoring_recovered_tests": [
+      "scoring recovered conformance vectors: 414/414 matched (0 failed)",
+      "scoring recovered Overkill NaN/SSE behavior checks: 19/19 passed"
+    ],
+    "scoring_ui_p16_agent29_tests": [
+      "[  OK  ] p16_agent29_result_script_plan_coverage",
+      "Summary: 10/10 tests passed, 0 failed checks"
+    ],
+    "ctest_targeted": {
+      "regex": "scoring|session|playthrough|p20",
+      "tail": [
+        "",
+        "100% tests passed, 0 tests failed out of 14",
+        "",
+        "Total Test time (real) =   1.53 sec"
+      ],
+      "exit": 0
+    }
+  },
+  "wiring_evidence": {
+    "win_path": "src/gameplay/main_game_session.cpp:1833-1869 BustBartenderState::on_enter: CS_Battle_Win -> scoring::evaluate_victory_coin_reward(input, ctx.scoring_hooks) -> record victory_coin -> add_coin(reward.coins) -> record add_coin -> update_coin_display/CurveFloat_WinItemDrop -> mark_fam_won",
+    "default_reward_impl": "src/gameplay/scoring.cpp:1868-1907 recovered p07 U08/U11 CalcVictoryCoinReward (0x144ded2b0) + ApplyCoinGainedMultiplier (0x144deb5f0), default resolved=true",
+    "synthetic_hook_removed": "git diff 3249452b^ 3249452b removes deps.scoring_hooks.victory_coin_reward = ... return 100; comment main_game_session.cpp:2421-2425; only test overrides remain in tests/",
+    "gameover_path": "src/gameplay/main_game_session.cpp:1926-1973 GameOverState::on_enter: scoring::result_screen_layout + scoring::simulate_growth_transition(catalog,input,ctx.scoring_hooks) -> record growth_transition/add_battle_xp -> progress->add_battle_xp(xp_granted) -> choice_dialog/growth_layout",
+    "ending_path": "src/gameplay/main_game_session.cpp:2067-2074 run_ending_family: scoring::resolve_ending_presentation",
+    "hooks_forwarded": "main_game_session.cpp:2239 context_->scoring_hooks=std::move(dependencies.scoring_hooks); playthrough.cpp:470,504,904-907 default hooks + scoring_ui::bind_game_over; runtime_engine.cpp:731-741 launch_gameplay -> run_full_round_scenario",
+    "ui_binding": "src/scoring_ui/scoring_ui.cpp:370-426 bind_game_over calls simulate_growth_transition + recovered::resolve_retry_button_text; playthrough.cpp:904-907 invokes it for result stage",
+    "event_runtime_overkill_helper": "src/event_runtime/src/condition_providers.cpp:567-575 apply_fam_overkill calls scoring::evaluate_overkill; condition FamOverkill reads state.battle.fam_overkill",
+    "gap_draw_coin_not_wired": "BustBothState::on_enter (main_game_session.cpp:1884-1906) runs CS_Battle_Draw (trace-only MemoryScriptRunner), clears board and restarts; no evaluate_victory_coin_reward/add_coin call although decoded CS_Battle_Draw commands include AddCoinBattleWin_C and scoring.cpp:1938-1943 plan_battle_coin_flow('CS_Battle_Draw').runs_add_coin_battle_win=true (plan_battle_coin_flow has no production callers; tests only)",
+    "gap_overkill_not_wired": "ctx.overkill_excess (main_game_session.h:647) is never assigned in src; only test sets it. apply_fam_overkill has no src caller (only tests/event_runtime/test_event_conditions.cpp); event_router.cpp:304 only clears fam_overkill=false on apply_battle_start_bonus, so BCS_ChobiCondition_FamOverkill raw state stays false in host runtime",
+    "gap_add_battle_xp_hooks": "MemoryProgressService::add_battle_xp (main_game_session.cpp:357-362) recomputes level with scoring::player_level_for_total_xp default hooks, not ctx.scoring_hooks; default scenario unaffected (hooks empty) but diverges if cumulative_xp_table/max_player_level hooks are installed",
+    "gap_script_side_effects": "win script side-effects HideCoinUI/HideOverkillBonus/ShowLevelUp and AddCoinBattleWin_C PopCoinUI/Delay(0.5) exist only as decoded tables/bytecode in src/scoring_ui/recovered_result_composition.cpp:569-583,648-659; MemoryScriptRunner records script IDs without executing command side effects"
+  },
+  "stale_pins_live": [
+    "tools/parity/p20_agent47_scoring_flow_audit.py:11-16,52-61,262-266,479-483 (9b591e95/559/547/2107e5fb; CLI help f142f4)",
+    "analysis/parity/p20_full_playthrough.trace.jsonl (732 records, 99102 B, sha 8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8; summary 559/f142f4)",
+    "analysis/parity/p20_trace_golden.json (records 732, event 557, save_load 5752/7a3a1ba2...; fresh 733/558/4623/7d65aa32...)",
+    "analysis/parity/p20_agent47_p86_scoring_flow_evidence.json:22,62,93 (p86_ancestor_of_p20:false, 9b591e95/559/547/2107e5fb)",
+    "analysis/parity/p20_agent35_acceptance_audit.json:1196 (f142f4eacaa64e57)",
+    "analysis/parity/p20_agent9_host_integration.json:670,736 (entries=559 f142f4eacaa64e57)",
+    "docs/parity_playthrough.md:26,141,154,266 (559/f142f4)",
+    "src/playthrough/playthrough.cpp:1449 literal '559-entry reference trace hash' (hash computed dynamic; fresh trace header text shows 559-entry + be9a6e1aeb039f74)",
+    "tests/parity/test_p20_agent21_reference_flow.py:243 (559/f142f4)",
+    "tools/parity/p20_agent21_reference_flow/run_reference_flow.py:586,938 (559/f142f4)",
+    "reports/tasks/p86.md:89-90,138-140 (31956 B sha 6100d6d0c920eed9..., 551 lines, 547 entries, 9b591e95, seed 2107e5fb) - stale vs merged p87 trace",
+    "reports/tasks/p20.md:40-44,90,108,143,166 and reports/helpers/p20-agent-47.md:71,97,154 (f142f4/9b591e95/559 historical p20 pins; refresh or mark historical)"
+  ],
+  "stale_pins_historical_or_fixture": [
+    "reports/tasks/r15.md:17,143,145 (547 entries/18ab-ish r15 pre-p86 historical)",
+    "reports/tasks/p15.md:115 (559 entries 1b08c7f87df23b21 historical)",
+    "reports/helpers/p91-agent-15.md:19,205 and reports/helpers/p95-agent-1.md:86,113 (historical mentions)",
+    "tests/parity/test_p20_agent47_scoring_flow_audit.py:110-112 (self-consistent synthetic unit fixture 559/9b591e95; update together with audit defaults)",
+    "tests/gameplay/test_main_game_session_scenario.cpp:92 comment references pre-p87 559 golden (test assertions updated to 560/be9a)"
+  ],
+  "console_status": "host-only evidence; no PS4/console capture available"
+}
