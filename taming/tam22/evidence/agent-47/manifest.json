@@ -1,0 +1,166 @@
+{
+ "task": "tam22",
+ "helper": "agent-47",
+ "role": "helper",
+ "branch": "agent-47/help-tam22",
+ "date_utc": "2027-01-01",
+ "slice": "WRMY/Lobby/StandingFace.cs (full-file clean override; 100 -> 0 errors, 163 -> 0 active markers)",
+ "il_source": {
+  "dll": "Assembly-CSharp.dll recovered by Cpp2IL (host-only, not committed)",
+  "bytes": 3726848,
+  "sha256": "7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9",
+  "tools": [
+   "ilspycmd 11.3.0.10298 IL dump (C:\\dgps4-a47\\work\\StandingFace.il, 3,007 lines) and C# decompile (C:\\taming\\ilspy_all\\WRMY.Lobby\\StandingFace.cs, 1,209 lines)",
+   "raw stripped source baseline_w3\\WRMY\\Lobby\\StandingFace.cs for field/method signatures and custom attributes"
+  ],
+  "methods": {
+   "OnEnable": "0x19cec0",
+   "OnDisable": "0x19cfb0",
+   "BlinkLoop": "0x19d000",
+   "<BlinkLoop>d__14.MoveNext": "0x22c534",
+   "BeginBlink": "0x19d044",
+   "EndBlink": "0x19d840",
+   "SetFace": "0x19d954",
+   "Show": "0x19daa0",
+   "FindDeep": "0x19e4a0",
+   "Pop": "0x19e77c",
+   "<Pop>d__25.MoveNext": "0x22c904",
+   ".ctor": "0x19e7cc"
+  }
+ },
+ "compiler": {
+  "harness": "C:\\taming\\compile_real.py (rebuilt harness copy of taming/tam13/tools/compile_real.py)",
+  "csc": "C:\\Program Files\\dotnet\\sdk\\11.0.101\\Roslyn\\bincore\\csc.dll",
+  "sources": 388,
+  "refs": 271,
+  "refs_dir": "C:\\taming\\unityrefs\\refs2 (270 Unity 6000.0.85f1 DLLs) + real System.Runtime.CompilerServices.Unsafe.dll"
+ },
+ "baseline": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 275,
+  "markers_total": 23496,
+  "hard_markers_total": 0
+ },
+ "after": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12749,
+  "files_with_errors": 110,
+  "files_zero_error": 278,
+  "files_zero_error_zero_markers": 276,
+  "markers_total": 23333,
+  "hard_markers_total": 0
+ },
+ "delta": {
+  "errors": -100,
+  "files_with_errors": -1,
+  "files_zero_error": 1,
+  "files_zero_error_zero_markers": 1,
+  "markers": -163,
+  "hard_markers": 0,
+  "target_errors": -100,
+  "target_markers": -163
+ },
+ "files": [
+  {
+   "file": "WRMY/Lobby/StandingFace.cs",
+   "repo_path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/StandingFace.cs",
+   "helper_copy": "taming/tam22/helpers/agent-47/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/StandingFace.cs",
+   "bytes": 9012,
+   "lines": 309,
+   "sha256": "1101bdfe8d2bfd6d8f8a55a9d4a499140d0e0e8fb6599e5f08c57223716bfe9a",
+   "baseline_errors": 100,
+   "baseline_markers": 163,
+   "after_errors": 0,
+   "after_markers": 0,
+   "active_marker_scan": 0,
+   "hard_marker_scan": 0,
+   "compiler_diagnostics_for_file": 0,
+   "hypothesis_labels": 2,
+   "no_cpp2il_markers": true
+  }
+ ],
+ "regressions": {
+  "per_file_errors": [],
+  "per_file_markers": [],
+  "other_zero_status_changes": []
+ },
+ "conservation": {
+  "all_files_checked": 388,
+  "checks": {
+   "before_totals_match_expected_baseline": true,
+   "after_totals_match_expected": true,
+   "error_delta_conserved": true,
+   "marker_delta_conserved": true,
+   "per_code_delta_matches_target_before_log": true,
+   "zero_error_file_delta_conserved": true,
+   "zero_error_zero_marker_delta_conserved": true,
+   "no_error_regressions_in_any_file": true,
+   "no_marker_regressions_in_any_file": true,
+   "no_other_file_zero_status_changed": true,
+   "target_zero_errors": true,
+   "target_zero_log_diagnostics": true,
+   "target_zero_active_markers": true,
+   "target_zero_hard_markers": true,
+   "override_no_active_marker_text": true,
+   "override_no_hard_marker_text": true,
+   "sources_388_both": true,
+   "refs_271_both": true,
+   "no_parse_error_diags_before": true,
+   "no_parse_error_diags_after": true,
+   "only_target_source_differs_between_trees": true,
+   "override_matches_after_tree_target": true
+  },
+  "all_ok": true
+ },
+ "il_recovered": [
+  "Fields/attributes/defaults: parts={\"Face\"}, [Header(\"Auto blink\")] autoBlink=true, blinkPart=\"Eye\", [Tooltip] closedValue=\"0\", [Tooltip] noBlink=\"0\", blinkIntervalMin=3f, blinkIntervalMax=5f, blinkDuration=0.1f, [Range(0,1)] doubleBlinkChance=0.3f, private Coroutine _blink, private Transform _openEye/_closedEye, [Header(\"Pose pop\")][Tooltip] popPart=\"Pose\", [Tooltip] popSkipValue=\"base\", popDuration=0.25f, [Tooltip] popFrom=0.92f, popPeak=1.05f; .ctor sets the same literals and calls MonoBehaviour..ctor",
+  "OnEnable: if !autoBlink return; closed = transform.Find(blinkPart + \"_\" + closedValue); if closed != null _blink = StartCoroutine(BlinkLoop())",
+  "OnDisable: if _blink != null StopCoroutine(_blink); _blink = null; EndBlink()",
+  "BlinkLoop (HYPOTHESIS iterator shape only; yields/count intact): loop yields WaitForSeconds(Random.Range(blinkIntervalMin, blinkIntervalMax)) first, then count = (Random.value < doubleBlinkChance) ? 2 : 1; for i=0..count-1: if i>0 yield WaitForSeconds(0.1f); if !BeginBlink() break; yield WaitForSeconds(blinkDuration); EndBlink()",
+  "BeginBlink: scan base.transform direct children via Transform.GetEnumerator for name.StartsWith(blinkPart + \"_\") && gameObject.activeSelf (first active match); null -> false; suffix=open.name.Substring(prefix.Length); return false if any trimmed noBlink.Split(',',None) entry equals suffix; closed=transform.Find(prefix + closedValue); null -> false; open inactive, closed active, _openEye/_closedEye set, true",
+  "EndBlink: if _openEye != null && _closedEye != null && _closedEye.gameObject.activeSelf { _closedEye.gameObject.SetActive(false); _openEye.gameObject.SetActive(true); } _openEye=null; _closedEye=null",
+  "SetFace: string.IsNullOrEmpty(spec) return; EndBlink(); values=spec.Split('/',None); for i < parts.Length && i < values.Length { v=values[i].Trim(); if v.Length != 0 Show(parts[i], v) }",
+  "Show: prefix=part+\"_\"; off/\"-\" path disables every GetComponentsInChildren<Transform>(true) child except base.transform whose name starts with prefix; else found=FindDeep(transform, prefix+value), fallback FindDeep(transform, prefix+value.Substring(part.Length)) when found==null && value.Length > part.Length && value.StartsWith(part, OrdinalIgnoreCase); if found != null: record wasActive, foreach sibling in found.parent with sibling.name.StartsWith(prefix) sibling.gameObject.SetActive(sibling == found); if !wasActive && part == popPart && value != popSkipValue && isActiveAndEnabled start Pop((RectTransform)found); if not found Debug.LogWarning(\"[StandingFace] \" + name + \" has no child \\\"\" + prefix + value + \"\\\"\")",
+  "FindDeep: depth-first foreach Transform child in root; return child if child.name == childName; recurse and return first non-null; else null",
+  "Pop (HYPOTHESIS arithmetic; guards/phase split/timing/restore intact): if rt==null || popDuration<=0 yield break; capture baseScale=rt.localScale, basePos=rt.anchoredPosition, rect=rt.rect, pivot=rt.pivot, bottom=pivot.y*rect.height, t=0; while t<popDuration: u=t/popDuration; u<0.4 ? scale=Lerp(popFrom,popPeak,Clamp01(u/0.4)) : scale=Lerp(popPeak,1,Clamp01((u-0.4)/0.6)); rt.localScale=baseScale*scale; rt.anchoredPosition=basePos + (0,(scale-1)*bottom); yield return null; t += Time.unscaledDeltaTime; finally restore localScale and anchoredPosition"
+ ],
+ "hypothesis_notes": [
+  "<Pop>d__25.MoveNext lost the arithmetic temporaries (locals 34/37 uninitialized; popFrom/popPeak never loaded). Preserved: guards, field captures, phase split 0.4/0.6, Clamp01 bounds 0..1, yield-null state 1, unscaled-delta-time accumulation, final restore. Reconstructed blends/anchoring clearly marked HYPOTHESIS inline and in the header.",
+  "<BlinkLoop>d__14.MoveNext lost the state-1/state-2 resume branches (state 1 falls through to return false). Preserved: all WaitForSeconds payloads/state ids, strict < count logic, i>0 pre-wait, BeginBlink/EndBlink order, break to interval wait on BeginBlink false. Reproduced as C# iterator.",
+  "BeginBlink foreach enumerator calls unresolved by Cpp2IL (0x180002430/0x1803EDC40 sites); reproduced as foreach over Transform children preserving lifted name/activeSelf/noBlink/Find/SetActive logic.",
+  "Show pop trigger lifted as val.GetType()==typeof(RectTransform); reproduced as val as RectTransform with null check."
+ ],
+ "evidence_files": {
+  "compile_before.json": {
+   "bytes": 19107,
+   "sha256": "b1b31c4685b2896d64048915b684da877253b1c30dcf5111af9d48c97ac71ecb"
+  },
+  "compile_after.json": {
+   "bytes": 19063,
+   "sha256": "447c38de1f3b22f5f7067223ef7d8919d61d89d2176d3f12c717a7be54cc909b"
+  },
+  "verification.json": {
+   "bytes": 4938,
+   "sha256": "c1a92510563cfb8c0f6e4cc54337f348b288b7b06d4865c7f8ac21d75f10aeda"
+  },
+  "compile_run.txt": {
+   "bytes": 3671,
+   "sha256": "5290682306383d9392c9d595b98045e80d0cb9d7f603a2989d7889f90ff740a0"
+  },
+  "baseline_StandingFace_errors.txt": {
+   "bytes": 14461,
+   "sha256": "6eeace6f6da6edbbf813d539071550e48950120e0924e674749609e8984d49ec"
+  },
+  "build_evidence.py": {
+   "bytes": 29622,
+   "sha256": "49062bdb53fc94df3f876b818d06c1a770b1f00b28a7ea4c26c670c76a57127d"
+  }
+ }
+}

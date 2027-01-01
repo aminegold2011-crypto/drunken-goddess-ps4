@@ -1,0 +1,43 @@
+{
+ "name": "helper_arinnextpanel",
+ "targets": [
+  {
+   "path": "ArinNextPanel.cs",
+   "override_file": "C:\\dgps4-a57\\work\\tam22\\imports\\ArinNextPanel.cs",
+   "override_sha256": "a1a7fdce30a8d7be973497aeb363e1d7998e3789212d162463a7f44e072e0d0e",
+   "baseline_file_sha256": "79040dd99c6f55aa8f39321c76fe2fa94a9d581e48b8abb2f196b7d96cd151b0",
+   "baseline_file_markers": 121,
+   "override_file_markers": 0,
+   "override_hard_markers": 0,
+   "bytes": 16365,
+   "before_errors": 89,
+   "after_errors": 0,
+   "before_markers": 121,
+   "after_markers": 0,
+   "clean": true,
+   "errors_delta": -89,
+   "markers_delta": -121
+  }
+ ],
+ "totals": {
+  "baseline": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 275
+  },
+  "after": {
+   "errors": 12760,
+   "files_with_errors": 110,
+   "files_zero_error": 278,
+   "files_zero_error_zero_markers": 276
+  },
+  "baseline_markers_total": 23496,
+  "after_markers_total": 23375,
+  "hard_markers_total_after": 0,
+  "regressions": [],
+  "non_target_improvements": [],
+  "all_targets_clean": true
+ },
+ "hard_markers_by_file_count": 0
+}

@@ -1,0 +1,163 @@
+{
+ "schema": "tam22-agent-48-roslyn-verification/1",
+ "task": "tam22",
+ "helper": "agent-48",
+ "branch": "agent-48/help-tam22",
+ "date_utc": "2027-01-01",
+ "harness": {
+  "compile_script": "C:\\taming\\compile_real.py (rebuilt harness copy of taming/tam13/tools/compile_real.py)",
+  "csc": "C:\\Program Files\\dotnet\\sdk\\11.0.101\\Roslyn\\bincore\\csc.dll",
+  "csc_flags": "-nologo -noconfig -nostdlib+ -target:library -langversion:latest -unsafe+ -deterministic+ -debug- -optimize- with tam13 warning suppressions",
+  "refs": "C:\\taming\\unityrefs\\refs2",
+  "refs_count": 271,
+  "real_unsafe": "C:\\taming\\System.Runtime.CompilerServices.Unsafe.dll",
+  "real_unsafe_sha256": "01748200f2400c742aa689f1f5101bd6298efdfd92c00c18f4fa473847235ba9",
+  "baseline_tree": "wave-3 merged 388-source baseline (raw388 + fixtures + tam02/09/10/11/12/13 overrides)",
+  "after_tree": "baseline + agent-48 ModeRuleHint.cs override (only ModeRuleHint.cs differs; all other 387 sources byte-identical)"
+ },
+ "before": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 275,
+  "markers_total": 23496,
+  "hard_markers_total": 0,
+  "hard_marker_files": []
+ },
+ "before_per_code_top": {
+  "CS0030": 6795,
+  "CS1061": 1463,
+  "CS0019": 1235,
+  "CS0266": 769,
+  "CS0037": 685,
+  "CS0122": 680,
+  "CS0029": 294,
+  "CS0023": 211,
+  "CS0104": 169,
+  "CS0117": 147,
+  "CS1503": 77,
+  "CS1510": 67
+ },
+ "before_target": {
+  "file": "ModeRuleHint.cs",
+  "errors": 105,
+  "active_markers": 180,
+  "error_codes": {
+   "CS0019": 1,
+   "CS0023": 2,
+   "CS0029": 8,
+   "CS0030": 86,
+   "CS0117": 1,
+   "CS0266": 5,
+   "CS1061": 1,
+   "CS1510": 1
+  }
+ },
+ "after": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12744,
+  "files_with_errors": 110,
+  "files_zero_error": 278,
+  "files_zero_error_zero_markers": 276,
+  "markers_total": 23316,
+  "hard_markers_total": 0,
+  "hard_marker_files": []
+ },
+ "after_per_code_top": {
+  "CS0030": 6709,
+  "CS1061": 1462,
+  "CS0019": 1234,
+  "CS0266": 764,
+  "CS0037": 685,
+  "CS0122": 680,
+  "CS0029": 286,
+  "CS0023": 209,
+  "CS0104": 169,
+  "CS0117": 146,
+  "CS1503": 77,
+  "CS1510": 66
+ },
+ "after_target": {
+  "file": "ModeRuleHint.cs",
+  "errors": 0,
+  "active_markers": 0,
+  "hard_markers": 0
+ },
+ "delta": {
+  "errors": -105,
+  "files_with_errors": -1,
+  "files_zero_error": 1,
+  "files_zero_error_zero_markers": 1,
+  "markers": -180,
+  "hard_markers": 0,
+  "target_errors": -105,
+  "target_markers": -180
+ },
+ "per_code_delta": {
+  "CS0019": -1,
+  "CS0023": -2,
+  "CS0029": -8,
+  "CS0030": -86,
+  "CS0117": -1,
+  "CS0266": -5,
+  "CS1061": -1,
+  "CS1510": -1
+ },
+ "per_code_delta_matches_target_before_codes": true,
+ "error_decreases": [
+  [
+   "ModeRuleHint.cs",
+   105,
+   0
+  ]
+ ],
+ "marker_decreases": [
+  [
+   "ModeRuleHint.cs",
+   180,
+   0
+  ]
+ ],
+ "regressions": {
+  "per_file_errors": [],
+  "per_file_markers": [],
+  "other_zero_status_changes": []
+ },
+ "conservation": {
+  "all_files_checked": 388,
+  "checks": {
+   "before_totals_match_expected_baseline": true,
+   "after_totals_match_expected": true,
+   "error_delta_conserved": true,
+   "marker_delta_conserved": true,
+   "per_code_delta_matches_target_before_log": true,
+   "zero_error_file_delta_conserved": true,
+   "zero_error_zero_marker_delta_conserved": true,
+   "no_error_regressions_in_any_file": true,
+   "no_marker_regressions_in_any_file": true,
+   "no_other_file_zero_status_changed": true,
+   "target_zero_errors": true,
+   "target_zero_active_markers": true,
+   "target_zero_hard_markers": true,
+   "override_no_active_marker_text": true,
+   "override_no_hard_marker_text": true,
+   "sources_388_both": true,
+   "refs_271_both": true
+  },
+  "all_ok": true
+ },
+ "override": {
+  "repo_path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/ModeRuleHint.cs",
+  "bytes": 10306,
+  "lines": 314,
+  "sha256": "ba0719c5f717e870846aa6c63ffdc13efb2614058b5c0ec6e0d5ca74c6d30a5c",
+  "hypothesis_labels": 10,
+  "active_marker_scan": {},
+  "hard_marker_scan": {}
+ }
+}

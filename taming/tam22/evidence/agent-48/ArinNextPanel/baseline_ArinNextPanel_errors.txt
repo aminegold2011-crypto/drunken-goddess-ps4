@@ -1,0 +1,93 @@
+Baseline compiler errors for ArinNextPanel.cs from C:\dgps4-a48\work\tam22\evidence_raw\before.log
+total lines: 89
+per code: CS0019=2, CS0023=1, CS0029=4, CS0030=56, CS0037=2, CS0117=1, CS0266=3, CS1061=20
+
+baseline_w3\ArinNextPanel.cs(89,22): error CS1061: 'List<string>' does not contain a definition for '_version' and no accessible extension method '_version' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\ArinNextPanel.cs(90,8): error CS1061: 'List<string>' does not contain a definition for '_version' and no accessible extension method '_version' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\ArinNextPanel.cs(91,8): error CS1061: 'List<string>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\ArinNextPanel.cs(92,12): error CS1061: 'List<string>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\ArinNextPanel.cs(94,21): error CS1061: 'List<string>' does not contain a definition for '_items' and no accessible extension method '_items' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\ArinNextPanel.cs(94,37): error CS1061: 'List<string>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\ArinNextPanel.cs(106,22): error CS1061: 'List<string>' does not contain a definition for '_version' and no accessible extension method '_version' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\ArinNextPanel.cs(107,8): error CS1061: 'List<string>' does not contain a definition for '_version' and no accessible extension method '_version' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\ArinNextPanel.cs(108,8): error CS1061: 'List<string>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\ArinNextPanel.cs(109,12): error CS1061: 'List<string>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\ArinNextPanel.cs(111,21): error CS1061: 'List<string>' does not contain a definition for '_items' and no accessible extension method '_items' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\ArinNextPanel.cs(111,37): error CS1061: 'List<string>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\ArinNextPanel.cs(135,34): error CS1061: 'List<Image>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<Image>' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\ArinNextPanel.cs(141,18): error CS0030: Cannot convert type 'object*' to 'UnityEngine.Color'
+baseline_w3\ArinNextPanel.cs(143,19): error CS0030: Cannot convert type 'object*' to 'UnityEngine.Color'
+baseline_w3\ArinNextPanel.cs(148,17): error CS0030: Cannot convert type 'object*' to 'UnityEngine.Color'
+baseline_w3\ArinNextPanel.cs(208,16): error CS0030: Cannot convert type 'System.Type' to 'nint'
+baseline_w3\ArinNextPanel.cs(231,59): error CS0030: Cannot convert type 'UnityEngine.Color*' to 'UnityEngine.Color'
+baseline_w3\ArinNextPanel.cs(244,15): error CS0030: Cannot convert type 'UnityEngine.UI.LayoutElement' to 'nint'
+baseline_w3\ArinNextPanel.cs(262,18): error CS0030: Cannot convert type 'UnityEngine.Vector2' to 'float'
+baseline_w3\ArinNextPanel.cs(267,21): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+baseline_w3\ArinNextPanel.cs(271,22): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+baseline_w3\ArinNextPanel.cs(278,18): error CS0030: Cannot convert type 'UnityEngine.Color*' to 'UnityEngine.Color'
+baseline_w3\ArinNextPanel.cs(297,17): error CS0019: Operator '+' cannot be applied to operands of type 'Transform' and 'int'
+baseline_w3\ArinNextPanel.cs(301,49): error CS0030: Cannot convert type 'System.Type' to 'System.RuntimeTypeHandle'
+baseline_w3\ArinNextPanel.cs(304,18): error CS0030: Cannot convert type 'System.Type[]' to 'nint'
+baseline_w3\ArinNextPanel.cs(317,50): error CS0030: Cannot convert type 'System.Type' to 'System.RuntimeTypeHandle'
+baseline_w3\ArinNextPanel.cs(320,18): error CS0030: Cannot convert type 'System.Type[]' to 'nint'
+baseline_w3\ArinNextPanel.cs(330,12): error CS0029: Cannot implicitly convert type 'System.Type' to 'System.Exception'
+baseline_w3\ArinNextPanel.cs(343,23): error CS0030: Cannot convert type 'UnityEngine.Color*' to 'UnityEngine.Color'
+baseline_w3\ArinNextPanel.cs(348,50): error CS0030: Cannot convert type 'System.Type' to 'System.RuntimeTypeHandle'
+baseline_w3\ArinNextPanel.cs(352,18): error CS0030: Cannot convert type 'System.Type[]' to 'nint'
+baseline_w3\ArinNextPanel.cs(358,14): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'
+baseline_w3\ArinNextPanel.cs(359,13): error CS0030: Cannot convert type 'UnityEngine.Vector2' to 'float'
+baseline_w3\ArinNextPanel.cs(366,12): error CS0029: Cannot implicitly convert type 'System.Type' to 'System.Exception'
+baseline_w3\ArinNextPanel.cs(370,50): error CS0030: Cannot convert type 'System.Type' to 'System.RuntimeTypeHandle'
+baseline_w3\ArinNextPanel.cs(373,18): error CS0030: Cannot convert type 'System.Type[]' to 'nint'
+baseline_w3\ArinNextPanel.cs(379,14): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'
+baseline_w3\ArinNextPanel.cs(380,13): error CS0030: Cannot convert type 'UnityEngine.Vector2' to 'float'
+baseline_w3\ArinNextPanel.cs(387,12): error CS0266: Cannot implicitly convert type 'object' to 'System.Exception'. An explicit conversion exists (are you missing a cast?)
+baseline_w3\ArinNextPanel.cs(405,14): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'
+baseline_w3\ArinNextPanel.cs(406,13): error CS0030: Cannot convert type 'UnityEngine.Vector2' to 'float'
+baseline_w3\ArinNextPanel.cs(409,18): error CS0030: Cannot convert type 'System.Type' to 'nint'
+baseline_w3\ArinNextPanel.cs(422,25): error CS0030: Cannot convert type 'float*' to 'UnityEngine.Color'
+baseline_w3\ArinNextPanel.cs(426,55): error CS0030: Cannot convert type 'UnityEngine.Vector2*' to 'UnityEngine.Color'
+baseline_w3\ArinNextPanel.cs(437,58): error CS0030: Cannot convert type 'UnityEngine.Color*' to 'UnityEngine.Color'
+baseline_w3\ArinNextPanel.cs(447,14): error CS0030: Cannot convert type 'UnityEngine.Color' to 'float'
+baseline_w3\ArinNextPanel.cs(449,51): error CS0030: Cannot convert type 'UnityEngine.Color*' to 'UnityEngine.Color'
+baseline_w3\ArinNextPanel.cs(453,31): error CS0019: Operator '+' cannot be applied to operands of type 'Transform' and 'int'
+baseline_w3\ArinNextPanel.cs(454,20): error CS0030: Cannot convert type 'UnityEngine.Transform' to 'nint'
+baseline_w3\ArinNextPanel.cs(460,15): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'
+baseline_w3\ArinNextPanel.cs(479,9): error CS0029: Cannot implicitly convert type 'System.Type' to 'System.Exception'
+baseline_w3\ArinNextPanel.cs(510,20): error CS1061: 'List<Text>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<Text>' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\ArinNextPanel.cs(514,22): error CS1061: 'List<string>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\ArinNextPanel.cs(532,36): error CS1061: 'List<Text>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<Text>' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\ArinNextPanel.cs(536,19): error CS1061: 'List<string>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\ArinNextPanel.cs(582,48): error CS0030: Cannot convert type 'System.Type' to 'System.RuntimeTypeHandle'
+baseline_w3\ArinNextPanel.cs(586,41): error CS0030: Cannot convert type 'System.Type' to 'System.RuntimeTypeHandle'
+baseline_w3\ArinNextPanel.cs(591,17): error CS0030: Cannot convert type 'System.Type[]' to 'nint'
+baseline_w3\ArinNextPanel.cs(593,12): error CS0030: Cannot convert type 'int' to 'string'
+baseline_w3\ArinNextPanel.cs(598,25): error CS0030: Cannot convert type 'System.Type' to 'System.RuntimeTypeHandle'
+baseline_w3\ArinNextPanel.cs(603,12): error CS0029: Cannot implicitly convert type 'System.Type' to 'System.Exception'
+baseline_w3\ArinNextPanel.cs(609,51): error CS0030: Cannot convert type 'System.Type' to 'System.RuntimeTypeHandle'
+baseline_w3\ArinNextPanel.cs(612,18): error CS0030: Cannot convert type 'System.Type[]' to 'nint'
+baseline_w3\ArinNextPanel.cs(624,13): error CS0266: Cannot implicitly convert type 'object' to 'System.Exception'. An explicit conversion exists (are you missing a cast?)
+baseline_w3\ArinNextPanel.cs(632,12): error CS0030: Cannot convert type 'System.Type[]' to 'int'
+baseline_w3\ArinNextPanel.cs(633,21): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'
+baseline_w3\ArinNextPanel.cs(635,26): error CS0030: Cannot convert type 'UnityEngine.GameObject' to 'System.RuntimeTypeHandle'
+baseline_w3\ArinNextPanel.cs(640,13): error CS0030: Cannot convert type 'System.Type[]' to 'int'
+baseline_w3\ArinNextPanel.cs(641,16): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'
+baseline_w3\ArinNextPanel.cs(643,27): error CS0030: Cannot convert type 'UnityEngine.GameObject' to 'System.RuntimeTypeHandle'
+baseline_w3\ArinNextPanel.cs(650,17): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'
+baseline_w3\ArinNextPanel.cs(651,15): error CS0030: Cannot convert type 'int' to 'string'
+baseline_w3\ArinNextPanel.cs(652,28): error CS0030: Cannot convert type 'UnityEngine.GameObject' to 'System.RuntimeTypeHandle'
+baseline_w3\ArinNextPanel.cs(657,27): error CS0030: Cannot convert type 'object*' to 'UnityEngine.Color'
+baseline_w3\ArinNextPanel.cs(698,14): error CS0030: Cannot convert type 'float*' to 'UnityEngine.Color'
+baseline_w3\ArinNextPanel.cs(709,32): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+baseline_w3\ArinNextPanel.cs(712,38): error CS1061: 'GameObject' does not contain a definition for 'Internal_AddComponentWithType' and no accessible extension method 'Internal_AddComponentWithType' accepting a first argument of type 'GameObject' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\ArinNextPanel.cs(713,17): error CS0030: Cannot convert type 'System.Type' to 'nint'
+baseline_w3\ArinNextPanel.cs(714,17): error CS0030: Cannot convert type 'UnityEngine.Component' to 'nint'
+baseline_w3\ArinNextPanel.cs(727,14): error CS0030: Cannot convert type 'System.Type' to 'nint'
+baseline_w3\ArinNextPanel.cs(731,39): error CS0030: Cannot convert type 'float*' to 'UnityEngine.Color'
+baseline_w3\ArinNextPanel.cs(733,50): error CS1061: 'Shadow' does not contain a definition for 'm_UseGraphicAlpha' and no accessible extension method 'm_UseGraphicAlpha' accepting a first argument of type 'Shadow' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\ArinNextPanel.cs(734,5): error CS0023: Operator '++' cannot be applied to operand of type 'object'
+baseline_w3\ArinNextPanel.cs(735,25): error CS1061: 'Shadow' does not contain a definition for 'm_EffectColor' and no accessible extension method 'm_EffectColor' accepting a first argument of type 'Shadow' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\ArinNextPanel.cs(736,9): error CS0030: Cannot convert type 'UnityEngine.Vector2' to 'float'
+baseline_w3\ArinNextPanel.cs(771,16): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'
+baseline_w3\ArinNextPanel.cs(778,18): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'
+baseline_w3\ArinNextPanel.cs(789,8): error CS0117: 'MonoBehaviour' does not contain a definition for '_002Ector'

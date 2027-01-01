@@ -1,0 +1,58 @@
+tam22 helper agent-48 - full-tree Roslyn compile evidence (ArinNextPanel.cs, round 2)
+
+IL source: recovered Cpp2IL Assembly-CSharp.dll (host-only, not committed)
+  3,726,848 bytes
+  SHA-256 7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9
+  ilspycmd 11.3.0.10298 IL dump C:\dgps4-a48\work\tam22\il\ArinNextPanel.il (87,633 B, 2,680 lines)
+  ILSpy C# decompile C:\taming\ilspy_all\ArinNextPanel.cs (29,606 B, 848 lines)
+  Method RVAs from IL dump comments: Awake 0x3c0f0, OnDestroy 0x3c12c,
+    SetActions 0x3c160, SetPicks 0x3c22c, SetActiveRow 0x3c2f8, Build 0x3c470,
+    ApplyTexts 0x3d158, NewText 0x3d510, CopyStyle 0x3d88c, AddLayoutHeight 0x3dab8,
+    Stretch 0x3db34, .ctor 0x3db94
+
+Candidate file:
+  C:\dgps4-a48\repo\taming\tam22\overrides\Assets\Scripts\Assembly-CSharp\ArinNextPanel.cs
+  16007 bytes, 355 lines
+  SHA-256 1e9b9c1e551b0b691bd5cfcedccd03ff0506a8cb384f79db25832b067286cc5c
+  Active marker scan (//IL_, NoteDecompilerIssue, Method not found @): 0
+  Hard marker scan (/*Error, Error near IL_, Stack underflow, void x =): 0
+  HYPOTHESIS-labelled comment lines: 35
+
+Tree construction:
+  baseline_w3 = raw388 + parse_fixtures + tam02/09/10/11/12/13 overrides (388 .cs sources)
+  after       = copy of baseline_w3 with only ArinNextPanel.cs replaced by the override
+  diff check  = 387 other sources byte-identical (full recursive file hash comparison)
+
+Commands:
+  python C:\taming\compile_real.py --src C:\dgps4-a48\work\tam22\baseline_w3 --log C:\dgps4-a48\work\tam22\evidence_raw\before.log --json C:\dgps4-a48\work\tam22\evidence_raw\before.json --out-dll C:\dgps4-a48\work\tam22\evidence_raw\before.dll
+  python C:\taming\compile_real.py --src C:\dgps4-a48\work\tam22\after --log C:\dgps4-a48\work\tam22\evidence_raw\after.log --json C:\dgps4-a48\work\tam22\evidence_raw\after.json --out-dll C:\dgps4-a48\work\tam22\evidence_raw\after.dll
+
+Harness output:
+  before: {"rc": 1, "sources": 388, "refs": 271, "errors": 12849, "files_with_errors": 111, "files_zero_error": 277, "files_zero_error_zero_markers": 275}
+  after:  {"rc": 1, "sources": 388, "refs": 271, "errors": 12760, "files_with_errors": 110, "files_zero_error": 278, "files_zero_error_zero_markers": 276}
+
+Per-file check (ArinNextPanel.cs):
+  before: 89 errors / 121 active markers
+  after:  0 errors / 0 active markers / 0 hard markers
+  baseline error codes fixed: CS0019=2, CS0023=1, CS0029=4, CS0030=56, CS0037=2, CS0117=1, CS0266=3, CS1061=20
+
+Totals:
+  before: 12849 errors / 111 files_with_errors / 277 files_zero_error / 275 zero-error+zero-marker / 23496 active markers / 0 hard markers
+  after:  12760 errors / 110 files_with_errors / 278 files_zero_error / 276 zero-error+zero-marker / 23375 active markers / 0 hard markers
+  delta:  -89 errors / -1 files_with_errors / +1 files_zero_error / +1 zero-error+zero-marker / -121 markers / 0 hard markers
+
+Regression diff over all 388 files (per_file_errors and per_file_markers):
+  error increases: []
+  marker increases: []
+  other zero-status changes: []
+  error decreases: [['ArinNextPanel.cs', 89, 0]]
+  marker decreases: [['ArinNextPanel.cs', 121, 0]]
+
+Conservation checks (18/18 ok):
+  all_ok=True
+  per_code_delta={'CS0019': -2, 'CS0023': -1, 'CS0029': -4, 'CS0030': -56, 'CS0037': -2, 'CS0117': -1, 'CS0266': -3, 'CS1061': -20}
+  target_before_codes={'CS0019': 2, 'CS0023': 1, 'CS0029': 4, 'CS0030': 56, 'CS0037': 2, 'CS0117': 1, 'CS0266': 3, 'CS1061': 20}
+
+Marker scan of the override itself:
+  active: {}
+  hard: {}
