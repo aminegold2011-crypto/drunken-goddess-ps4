@@ -120,6 +120,6 @@
   "notes": [
     "Compile return code remains 1 because unrelated files in the 388-file tree still have 13,931 errors; all six target files have 0 errors and 0 markers in combined6_a37six.",
     "Owner4 delta vs baseline: -35 errors / -3 error-files; helper2 delta: -2 errors / -1 error-file; combined6 delta: -37 errors / -4 error-files.",
-    "out_a37six.log contains 0 diagnostic lines for any of the six mapped target paths; full logs are stored compressed next to this evidence."
+    "out_a37six.log contains 0 diagnostic lines for any of the six mapped target paths; raw out_*.json (per-file maps) and excerpt_*.txt are committed, while full ~2.3 MB csc .log files stayed host-local (gz copies ignored by .gitignore)."
   ]
 }

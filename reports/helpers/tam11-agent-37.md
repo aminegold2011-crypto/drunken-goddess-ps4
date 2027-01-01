@@ -52,7 +52,7 @@ Hashes are of the git-show bytes (LF); source files contain no `//IL_`, `NoteDec
 - Added `taming/overrides/Assets/Scripts/Assembly-CSharp/GambleRoulette.cs` — clean recovered-logic override with explicit HYPOTHESIS notes for `Roll.MoveNext` and `SetNeedle`.
 - Added `taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerHotspot.cs` — clean delegation override removing direct access to `LockerCutscene._state`/`State`/`SetVisible`/nested iterator classes.
 - Added helper copies under `taming/tam11/helpers/agent-37/Assets/Scripts/Assembly-CSharp/`.
-- Added `taming/overrides/MANIFEST.agent-37.json`, `taming/overrides/COMPILE_EVIDENCE.agent-37.json`, and full helper evidence under `taming/tam11/helpers/agent-37/evidence/` (`MANIFEST.json`, `COMPILE_EVIDENCE.json`, `NOTES.md`, raw `out_*.json`, gzipped full `out_*.log.gz`, per-scenario excerpts).
+- Added `taming/overrides/MANIFEST.agent-37.json`, `taming/overrides/COMPILE_EVIDENCE.agent-37.json`, and helper evidence under `taming/tam11/helpers/agent-37/evidence/` (`MANIFEST.json`, `COMPILE_EVIDENCE.json`, `NOTES.md`, raw `out_*.json` per-file maps, `excerpt_*.txt` summaries; full `.log` files stayed host-local because `.gitignore` ignores `*.gz`).
 - Added this report. No peer files were modified; no original binaries or media were committed.
 
 ## Verification
@@ -79,7 +79,7 @@ Results (exact JSON in evidence):
 - `a37two`: `GambleRoulette.cs` errors 0 (2→0), markers 20→0; `LockerHotspot.cs` errors 0, markers 0→0; regressions 0.
 - `a18four`: all four targets errors 0, markers 0 (127/12/40/8→0), regressions 0.
 - `a37six`: all six targets errors 0, markers 0 (20/0/127/12/40/8→0), regressions 0; 0 diagnostic lines in `out_a37six.log` for any of the six mapped paths.
-- Compile rc stays 1 because unrelated files in the 388-file tree still contain 13,931 errors. Full logs are committed gzipped; raw JSONs show per-file error and marker maps.
+- Compile rc stays 1 because unrelated files in the 388-file tree still contain 13,931 errors. Committed evidence includes the raw `out_*.json` (full per-file error/marker maps) and `excerpt_*.txt` summaries. The full csc logs (~2.3 MB each) were kept host-local at `C:\taming\out_*.log` (their gzipped copies are ignored by `.gitignore` `*.gz`) and are not committed.
 - `LockerHotspot.cs` baseline tree-level count was already 0/0 because `C:\taming\combined\LockerCutscene.cs` exposes public `_state`/`State`/`SetVisible`/nested iterators; the standalone-coupling fix is therefore evidenced by the source change and successful compile against both combined and owner `LockerCutscene`, not by a tree-level error delta. No local unpatched raw-388 tree was available to compile against.
 
 ## Handoff / Next steps

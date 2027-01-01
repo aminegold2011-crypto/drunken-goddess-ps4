@@ -74,5 +74,6 @@ Harness: `C:\taming\tools\check.py` -> `compile_real.py`, Roslyn csc `4.14.0-3.2
 | helper 2 (`out_a37two`) | 13,966 | 138 | 250 | 227 |
 | combined 6 (`out_a37six`) | 13,931 | 135 | 253 | 231 |
 
-Mapped six files in `out_a37six`: errors 0, markers 0, 0 regressions. Full JSON and gzipped logs are in this
-evidence directory; host paths in this note are not part of any override source file.
+Mapped six files in `out_a37six`: errors 0, markers 0, 0 regressions. The raw `out_*.json` per-file maps and
+`excerpt_*.txt` summaries are committed in this evidence directory; full `.log` files (~2.3 MB each) stayed
+host-local because `.gitignore` ignores `*.gz`. Host paths in this note are not part of any override source file.
