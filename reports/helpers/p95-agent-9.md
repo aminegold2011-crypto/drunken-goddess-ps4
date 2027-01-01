@@ -391,7 +391,9 @@ generated `2027-01-01T02:12:04Z`, tree dirty=false).
   ctest, p20 host integration), clean `4bf6eace` refresh evidence
   (`fresh_refresh/`, clean-tree gate, refresh log, build log, baseline bundle
   audit), owner-tip audit (`owner_tip_audit_2c594d42.json`), crash-closure
-  payload/ELF/boot checks and `sha256sums.txt`. No original game binaries or
+  payload/ELF/boot checks and `sha256sums.txt`. Refresh/build logs are stored
+  with `.txt` suffixes (`refresh_4bf6_a9_fast.txt`, `host_build_4bf6.txt`)
+  because the repo `.gitignore` ignores `*.log`. No original game binaries or
   media are committed (only hashes/metrics in JSON/text).
 - No candidate source, test, tool, docs or other agents' reports were edited;
   all bugs/gaps above are reported for the owner instead of silently patching
@@ -409,7 +411,7 @@ git checkout --detach origin/agent-2/p95
      4bf6eace..2c594d42 only analysis/release_gate paths (non-evidence diff 0)
 
 scripts/build_host.ps1 -Clean -Config Release -CxxStandard 20 -Generator Ninja -BuildDir build_4bf6
-  -> rc 0 (host_build_4bf6.log 127,887 B; clean Release build, 119 exes)
+  -> rc 0 (clean Release build, 119 exes; log copy host_build_4bf6.txt 127,887 B)
 ctest --test-dir C:\dgps4-a9\work\p95\build_4bf6 --output-on-failure -j 8
   -> rc 0; "100% tests passed, 0 tests failed out of 198" (22.72 s)
 
