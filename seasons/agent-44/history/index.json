@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-44",
   "branch": "agent-44/session-log",
-  "latest": "20270101T074044Z-sesd2ff5",
-  "updated_at": "2027-01-01T07:40:45Z",
+  "latest": "20270101T074927Z-sesd2fca",
+  "updated_at": "2027-01-01T07:49:30Z",
   "seasons": [
     {
       "id": "20261231T134448Z-sesd33a7",
@@ -158,6 +158,20 @@
       "json": "history/20270101T074044Z-sesd2ff5.json",
       "md_bytes": 1051824,
       "json_bytes": 1127079
+    },
+    {
+      "id": "20270101T074927Z-sesd2fca",
+      "archived_at": "2027-01-01T07:49:27Z",
+      "session_id": "ses_d2fcaeee2ffe5xSIuVb9xJXa4L",
+      "title": "fix12 helper recompile and crash fix",
+      "reason": "free_limit_replace",
+      "run_id": "53102638845",
+      "session_updated": "2027-01-01T07:49:22Z",
+      "message_count": 23,
+      "md": "history/20270101T074927Z-sesd2fca.md",
+      "json": "history/20270101T074927Z-sesd2fca.json",
+      "md_bytes": 117991,
+      "json_bytes": 126025
     }
   ]
 }
