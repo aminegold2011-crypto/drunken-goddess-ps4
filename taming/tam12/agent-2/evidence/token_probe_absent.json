@@ -1,0 +1,13 @@
+{
+  "schema": "tam12-publish-dispatch/1",
+  "token_env": "MDRG_FLEET2_TOKEN",
+  "token_present": false,
+  "repo": "aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-iOS",
+  "workflow": "taming-ios.yml",
+  "branch": "tam12/candidate",
+  "mode": "compile",
+  "export_run_id": "52770793666",
+  "overlay_revision": "3",
+  "blocker": "no write token in environment variable MDRG_FLEET2_TOKEN; PROJECT_TOKEN is pull-only on aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-iOS (push=false, admin=false), so push + workflow_dispatch must be run on a fleet2-capable agent/phone with the aminegold1970-bot token",
+  "ok": false
+}

@@ -1,0 +1,126 @@
+{
+  "schema": "tam12-wave2-audit/1",
+  "candidate": "C:\\dgps4-a2\\work\\tam12_agent2\\candidate_build_raw",
+  "pristine": "C:\\dgps4-a2\\work\\tam12_agent2\\pristine707",
+  "overlay_revision": 3,
+  "export_run_id": 52770793666,
+  "summary": {
+    "files": 447,
+    "bytes": 3777935,
+    "add": 95,
+    "replace": 352,
+    "deletions": 6,
+    "by_source": {
+      "tam05": 90,
+      "tam04": 94,
+      "tam02": 233,
+      "tam12-markers-partial": 4,
+      "tam10": 12,
+      "tam11": 10,
+      "tam09": 2,
+      "tam12-shaders": 2
+    }
+  },
+  "checks": {
+    "payload": {
+      "files": 447,
+      "bytes": 3777935,
+      "manifest_files": 447,
+      "missing": 0,
+      "extra": 0,
+      "hash_mismatch": 0,
+      "action_mismatch": 0,
+      "forbidden": 0,
+      "nul": 0
+    },
+    "deletions": {
+      "count": 6,
+      "matches_manifest": true,
+      "supplied_overlap": 0,
+      "not_in_pristine": []
+    },
+    "workflow": {
+      "export_run_id": "52770793666",
+      "env_export_run_id": "52770793666",
+      "overlay_revision": "3",
+      "env_overlay_revision": "3",
+      "mode": "compile",
+      "has_dispatch_inputs": true,
+      "applier_deletions_aware": true,
+      "workflow_sha256": "1afae813703542db2c8ed1275cd7bc92a1d742e9d0619cf31de395d2a7bea15e",
+      "applier_sha256": "8a82c17e327efec0ad0216e0e9a591d8bb0d280d62835f7cfef29deeb27c88a5"
+    },
+    "marker_files": {
+      "present": {
+        "Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs": true,
+        "Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs": true,
+        "Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs": true,
+        "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs": true
+      },
+      "partial_labelled": {
+        "Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs": true,
+        "Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs": true,
+        "Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs": true,
+        "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs": true
+      },
+      "remaining_markers": {
+        "Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs": 187,
+        "Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs": 121,
+        "Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs": 1476,
+        "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs": 412
+      }
+    },
+    "effective_tree": {
+      "cs_files": 396,
+      "hard_marker_files": 0,
+      "hard_markers": {},
+      "decompiler_marker_tokens_total": 24394,
+      "shader_files": 56,
+      "dummy_shader_token_files": []
+    },
+    "applied": {
+      "dir": "C:\\dgps4-a2\\work\\tam12_agent2\\applied_raw",
+      "hard_marker_files": 0,
+      "hard_markers": {},
+      "dummy_shader_token_files": [],
+      "payload_missing": 0,
+      "payload_mismatch": 0,
+      "deletions_still_present": []
+    },
+    "preflight": {
+      "counts": {
+        "all_cs": 396,
+        "dummy_class_cs": 0,
+        "dummy_shader_files": [],
+        "dummy_shaders": 0,
+        "firstpass_cs": 9,
+        "hard_marker_files": 0,
+        "hard_marker_occurrences": 0,
+        "hard_markers": {},
+        "manifest_dependencies": 34,
+        "missing_cs_meta": [],
+        "plugin_dlls": 24,
+        "plugin_metas": 24,
+        "scenes": [
+          "Assets/Scenes/OpeningTitle.unity",
+          "Assets/Scenes/StartMenu.unity",
+          "Assets/Scenes/Opening.unity",
+          "Assets/Scenes/Lobby.unity",
+          "Assets/Scenes/MassageRoom.unity",
+          "Assets/Scenes/Reception.unity",
+          "Assets/Scenes/DateSkip.unity",
+          "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity",
+          "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity"
+        ],
+        "scripts_cs": 386,
+        "shaders": 56,
+        "unity_version": "6000.0.85f1",
+        "zero_byte_cs": []
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  "problems": [],
+  "ok": true
+}

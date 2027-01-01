@@ -1,0 +1,40 @@
+{
+  "task": "tam12",
+  "out": "C:\\dgps4-a2\\work\\tam12_agent2\\candidate_build_raw",
+  "export_run_id": 52770793666,
+  "overlay_revision": 3,
+  "files": 447,
+  "bytes": 3777935,
+  "add": 95,
+  "replace": 352,
+  "deletions": 6,
+  "by_source": {
+    "tam05": 90,
+    "tam04": 94,
+    "tam02": 233,
+    "tam12-markers-partial": 4,
+    "tam10": 12,
+    "tam11": 10,
+    "tam09": 2,
+    "tam12-shaders": 2
+  },
+  "superseded": {
+    "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerHotspot.cs": "tam02 -> tam11",
+    "Assets/Shader/UI_HeartSaturation.shader": "tam05 -> tam12-shaders",
+    "Assets/Shader/UI_Multiply.shader": "tam05 -> tam12-shaders"
+  },
+  "marker_files": [
+    "Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs",
+    "Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs",
+    "Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs",
+    "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs"
+  ],
+  "extra_files": {
+    "tam12-shaders": [
+      "Assets/Shader/UI_HeartSaturation.shader",
+      "Assets/Shader/UI_Multiply.shader"
+    ]
+  },
+  "labels_count": 7,
+  "candidate_tree_sha256": "3375f39263497003df24aa1d471d153f6a8c57a361ae22c1705d8d14e5bc881a"
+}

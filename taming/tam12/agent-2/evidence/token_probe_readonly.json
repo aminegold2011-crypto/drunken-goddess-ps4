@@ -1,0 +1,32 @@
+{
+  "schema": "tam12-publish-dispatch/1",
+  "token_env": "PROJECT_TOKEN",
+  "token_present": true,
+  "repo": "aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-iOS",
+  "workflow": "taming-ios.yml",
+  "branch": "tam12/candidate",
+  "mode": "compile",
+  "export_run_id": "52770793666",
+  "overlay_revision": "3",
+  "probe": {
+    "repo": "aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-iOS",
+    "workflow": "taming-ios.yml",
+    "login": "aminegold2011-crypto",
+    "permissions": {
+      "admin": false,
+      "maintain": false,
+      "push": false,
+      "triage": false,
+      "pull": true
+    },
+    "default_branch": "main",
+    "can_write": false,
+    "workflow_state": "active",
+    "workflow_id": 474306483,
+    "workflow_path": ".github/workflows/taming-ios.yml",
+    "recent_runs": [],
+    "total_runs": 0
+  },
+  "blocker": "token for aminegold2011-crypto has permissions {'admin': False, 'maintain': False, 'push': False, 'triage': False, 'pull': True} (push/admin false); push + workflow_dispatch require the fleet2 aminegold1970-bot admin token (MDRG_FLEET2_TOKEN)",
+  "ok": false
+}
