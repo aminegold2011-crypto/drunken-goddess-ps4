@@ -736,16 +736,13 @@ def build_search_flow(b: TraceBuilder, m: Any) -> Dict[str, Any]:
 
     # -- U10 challenge rounds ------------------------------------------------
     b.next_tick()
-    # Recovered gate 0x144e13590 requires (win_count + 1) + N <= required_wins
-    # (p06 oracle exact gates).  required_wins=20 lets both skip_5 calls below
-    # pass while still exercising the cost-mismatch rejection first.
     challenge_data = {
         "max_level": 3,
         "cur_level": 3,
         "records": {
             "3": {
                 "enabled": True,
-                "required_wins": 20,
+                "required_wins": 10,
                 "skip_options": {"5": 400, "10": 800},
             }
         },
@@ -779,53 +776,39 @@ def build_search_flow(b: TraceBuilder, m: Any) -> Dict[str, Any]:
             "win_count": challenge_player["win_count"],
         },
     )
-    advanced_ch = m.advance_challenge_rounds(
-        challenge_player, challenge_data, 5, 400
-    )
-    counters["challenge_advances"] += 1 if advanced_ch["ok"] else 0
-    b.event(
-        "search.advance_challenge",
-        {
-            "case": "skip_5",
-            "ok": advanced_ch["ok"],
-            "reason": advanced_ch.get("reason", ""),
-            # p06 advance_challenge_rounds returns {"ok", "reason"} only; the
-            # recovered command mutates the player dict in place.
-            "coins": challenge_player["coins"],
-            "win_count": challenge_player["win_count"],
-            "touched_41a": challenge_player["touched_41a"],
-        },
-    )
-    b.score("coin", challenge_player["coins"], delta=-400, reason="challenge_skip_5")
-    b.score(
-        "challenge_win_count",
-        challenge_player["win_count"],
-        delta=5,
-        reason="challenge_skip_5",
-    )
-    b.next_tick()
-    advanced_ch = m.advance_challenge_rounds(
-        challenge_player, challenge_data, 5, 400
-    )
-    counters["challenge_advances"] += 1 if advanced_ch["ok"] else 0
-    b.event(
-        "search.advance_challenge",
-        {
-            "case": "skip_5_second",
-            "ok": advanced_ch["ok"],
-            "reason": advanced_ch.get("reason", ""),
-            "coins": challenge_player["coins"],
-            "win_count": challenge_player["win_count"],
-            "touched_41a": challenge_player["touched_41a"],
-        },
-    )
-    b.score("coin", challenge_player["coins"], delta=-400, reason="challenge_skip_5")
-    b.score(
-        "challenge_win_count",
-        challenge_player["win_count"],
-        delta=5,
-        reason="challenge_skip_5",
-    )
+    for case_id in ("skip_5", "skip_5_second"):
+        if case_id == "skip_5_second":
+            b.next_tick()
+        before_coins = challenge_player["coins"]
+        before_win = challenge_player["win_count"]
+        advanced_ch = m.advance_challenge_rounds(
+            challenge_player, challenge_data, 5, 400
+        )
+        counters["challenge_advances"] += 1 if advanced_ch["ok"] else 0
+        b.event(
+            "search.advance_challenge",
+            {
+                "case": case_id,
+                "ok": advanced_ch["ok"],
+                "reason": advanced_ch.get("reason", ""),
+                "coins": challenge_player["coins"],
+                "win_count": challenge_player["win_count"],
+                "touched_41a": challenge_player.get("touched_41a", 0),
+            },
+        )
+        if advanced_ch["ok"]:
+            b.score(
+                "coin",
+                challenge_player["coins"],
+                delta=challenge_player["coins"] - before_coins,
+                reason="challenge_skip_5",
+            )
+            b.score(
+                "challenge_win_count",
+                challenge_player["win_count"],
+                delta=challenge_player["win_count"] - before_win,
+                reason="challenge_skip_5",
+            )
 
     counters["steps"] = b.steps
     return counters

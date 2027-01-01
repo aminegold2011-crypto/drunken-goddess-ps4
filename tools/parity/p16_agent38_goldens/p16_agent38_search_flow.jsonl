@@ -66,12 +66,10 @@
 {"data":{"case":"gate_not_met","level":1,"ok":false,"reason":"gate","removed":""},"name":"search.advance_level","tick":15,"type":"event"}
 {"data":{"case":"max_level","level":2,"ok":false,"reason":"max_level","removed":""},"name":"search.advance_level","tick":15,"type":"event"}
 {"data":{"n10":800,"n5":400,"n7":-1},"name":"search.challenge_lookup","tick":16,"type":"event"}
-{"data":{"n10":true,"n5":true},"name":"search.can_advance_challenge","tick":16,"type":"event"}
+{"data":{"n10":false,"n5":true},"name":"search.can_advance_challenge","tick":16,"type":"event"}
 {"data":{"case":"cost_mismatch","coins":1000,"ok":false,"reason":"cost_mismatch","win_count":0},"name":"search.advance_challenge","tick":16,"type":"event"}
 {"data":{"case":"skip_5","coins":600,"ok":true,"reason":"","touched_41a":1,"win_count":5},"name":"search.advance_challenge","tick":16,"type":"event"}
 {"delta":-400,"reason":"challenge_skip_5","target":"coin","tick":16,"type":"score","value":600}
 {"delta":5,"reason":"challenge_skip_5","target":"challenge_win_count","tick":16,"type":"score","value":5}
-{"data":{"case":"skip_5_second","coins":200,"ok":true,"reason":"","touched_41a":1,"win_count":10},"name":"search.advance_challenge","tick":17,"type":"event"}
-{"delta":-400,"reason":"challenge_skip_5","target":"coin","tick":17,"type":"score","value":200}
-{"delta":5,"reason":"challenge_skip_5","target":"challenge_win_count","tick":17,"type":"score","value":10}
-{"counters":{"body_records":75,"challenge_advances":2,"key_grants":1,"level_advances":1,"rng_draws":6,"soul_acquisitions":3,"steps":17},"final_screen":"search","result":"ok","tick":17,"type":"summary"}
+{"data":{"case":"skip_5_second","coins":600,"ok":false,"reason":"exceeds_required_wins","touched_41a":1,"win_count":5},"name":"search.advance_challenge","tick":17,"type":"event"}
+{"counters":{"body_records":73,"challenge_advances":1,"key_grants":1,"level_advances":1,"rng_draws":6,"soul_acquisitions":3,"steps":17},"final_screen":"search","result":"ok","tick":17,"type":"summary"}
