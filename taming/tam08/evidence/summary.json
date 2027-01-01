@@ -1,0 +1,222 @@
+{
+ "command_before": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\combined --log C:\\taming\\owner_base.log --json C:\\taming\\owner_base.json",
+ "command_after": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\combined --log C:\\taming\\o2.log --json C:\\taming\\o2.json",
+ "toolchain": "Roslyn csc from dotnet SDK (see compile_real.py); Unity 6000.0.85f1 refs2 (167 refs incl. real Unsafe.dll); 388 sources",
+ "global_before": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 167,
+  "errors": 13968,
+  "files_with_errors": 139,
+  "files_zero_error": 249,
+  "files_zero_error_zero_markers": 226
+ },
+ "global_after": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 167,
+  "errors": 13749,
+  "files_with_errors": 139,
+  "files_zero_error": 249,
+  "files_zero_error_zero_markers": 226
+ },
+ "targets": {
+  "DemoShowcase.cs": {
+   "slug": "DemoShowcase",
+   "file_bytes": 91895,
+   "file_lines": 2966,
+   "file_sha256": "9cb38de0775e1841e59be7cab17bed9a85e0ead29394a6a516ed5ea22c02f206",
+   "before_errors": 575,
+   "after_errors": 356,
+   "before_markers": 679,
+   "after_markers": 49,
+   "marker_kinds_after": {
+    "//IL_": 0,
+    "NoteDecompilerIssue": 40,
+    "Method not found @": 9
+   },
+   "before_error_codes": {
+    "CS0030": 396,
+    "CS1061": 84,
+    "CS0037": 40,
+    "CS0029": 18,
+    "CS0266": 17,
+    "CS0019": 13,
+    "CS0023": 3,
+    "CS1503": 2,
+    "CS0161": 1,
+    "CS1510": 1
+   },
+   "after_error_codes": {
+    "CS0030": 292,
+    "CS0037": 38,
+    "CS0029": 15,
+    "CS0266": 7,
+    "CS1503": 2,
+    "CS1061": 1,
+    "CS0019": 1
+   }
+  },
+  "FacePartTransitions.cs": {
+   "slug": "FacePartTransitions",
+   "file_bytes": 109458,
+   "file_lines": 3458,
+   "file_sha256": "734157b97e0e0e1b0f6a162e7536b08650523022c345c762445980ac8b152018",
+   "before_errors": 423,
+   "after_errors": 423,
+   "before_markers": 446,
+   "after_markers": 446,
+   "marker_kinds_after": {
+    "//IL_": 267,
+    "NoteDecompilerIssue": 160,
+    "Method not found @": 19
+   },
+   "before_error_codes": {
+    "CS0030": 169,
+    "CS1061": 168,
+    "CS0037": 34,
+    "CS0266": 25,
+    "CS0029": 13,
+    "CS0019": 10,
+    "CS0023": 2,
+    "CS1661": 1,
+    "CS1678": 1
+   },
+   "after_error_codes": {
+    "CS0030": 169,
+    "CS1061": 168,
+    "CS0037": 34,
+    "CS0266": 25,
+    "CS0029": 13,
+    "CS0019": 10,
+    "CS0023": 2,
+    "CS1661": 1,
+    "CS1678": 1
+   }
+  },
+  "LockerMiniGame/ChangingRoomManager.cs": {
+   "slug": "LockerMiniGame__ChangingRoomManager",
+   "file_bytes": 183770,
+   "file_lines": 6486,
+   "file_sha256": "4c469033a5713f6dbcaa6c07fa4dc96c15e9e4c3fee72ed532236a5727739d04",
+   "before_errors": 422,
+   "after_errors": 422,
+   "before_markers": 825,
+   "after_markers": 825,
+   "marker_kinds_after": {
+    "//IL_": 517,
+    "NoteDecompilerIssue": 232,
+    "Method not found @": 76
+   },
+   "before_error_codes": {
+    "CS0030": 161,
+    "CS0266": 78,
+    "CS0037": 71,
+    "CS0019": 54,
+    "CS0029": 30,
+    "CS0023": 14,
+    "CS1061": 12,
+    "CS0269": 2
+   },
+   "after_error_codes": {
+    "CS0030": 161,
+    "CS0266": 78,
+    "CS0037": 71,
+    "CS0019": 54,
+    "CS0029": 30,
+    "CS0023": 14,
+    "CS1061": 12,
+    "CS0269": 2
+   }
+  },
+  "Reception/Controllers/CommandExecutor.cs": {
+   "slug": "Reception__Controllers__CommandExecutor",
+   "file_bytes": 528478,
+   "file_lines": 18679,
+   "file_sha256": "cadeaa8bc35be027e5ffe4d0e7baf27757046300f9db9a1d36f8e125f3860c0a",
+   "before_errors": 408,
+   "after_errors": 408,
+   "before_markers": 1480,
+   "after_markers": 1480,
+   "marker_kinds_after": {
+    "//IL_": 890,
+    "NoteDecompilerIssue": 414,
+    "Method not found @": 176
+   },
+   "before_error_codes": {
+    "CS0030": 216,
+    "CS0019": 131,
+    "CS0266": 21,
+    "CS1061": 18,
+    "CS1503": 11,
+    "CS0023": 8,
+    "CS1510": 3
+   },
+   "after_error_codes": {
+    "CS0030": 216,
+    "CS0019": 131,
+    "CS0266": 21,
+    "CS1061": 18,
+    "CS1503": 11,
+    "CS0023": 8,
+    "CS1510": 3
+   }
+  },
+  "WRMY/Lobby/MeasureDetailPage.cs": {
+   "slug": "WRMY__Lobby__MeasureDetailPage",
+   "file_bytes": 165384,
+   "file_lines": 4478,
+   "file_sha256": "f4958bac02e454349a9b936bbafb3aa58195327b379cdceafe214894f40e0e5b",
+   "before_errors": 405,
+   "after_errors": 405,
+   "before_markers": 717,
+   "after_markers": 717,
+   "marker_kinds_after": {
+    "//IL_": 427,
+    "NoteDecompilerIssue": 244,
+    "Method not found @": 46
+   },
+   "before_error_codes": {
+    "CS0030": 242,
+    "CS0019": 40,
+    "CS0266": 25,
+    "CS1503": 22,
+    "CS0037": 19,
+    "CS1061": 16,
+    "CS0029": 15,
+    "CS0177": 11,
+    "CS0716": 7,
+    "CS0234": 3,
+    "CS0165": 2,
+    "CS0023": 2,
+    "CS1510": 1
+   },
+   "after_error_codes": {
+    "CS0030": 242,
+    "CS0019": 40,
+    "CS0266": 25,
+    "CS1503": 22,
+    "CS0037": 19,
+    "CS1061": 16,
+    "CS0029": 15,
+    "CS0177": 11,
+    "CS0716": 7,
+    "CS0234": 3,
+    "CS0165": 2,
+    "CS0023": 2,
+    "CS1510": 1
+   }
+  }
+ },
+ "changed_files": [
+  {
+   "file": "DemoShowcase.cs",
+   "errors_before": 575,
+   "errors_after": 356,
+   "markers_before": 679,
+   "markers_after": 49
+  }
+ ],
+ "regressions": [],
+ "note_on_baseline_paths": "owner_base.json/log were emitted with paths prefixed 'combined\\'; normalized here to tree-relative paths (baseline key 'combined\\DemoShowcase.cs' -> 'DemoShowcase.cs'), consistent with after-run absolute-path relpath normalization."
+}

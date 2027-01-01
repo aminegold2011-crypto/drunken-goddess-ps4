@@ -1,0 +1,166 @@
+{
+ "task": "tam08",
+ "owner": "agent-16",
+ "branch": "agent-16/tam08",
+ "generated_utc": "2027-01-01",
+ "targets": {
+  "DemoShowcase.cs": {
+   "before_errors": 575,
+   "after_errors": 356,
+   "before_markers": 679,
+   "after_markers": 49,
+   "after_sha256": "9cb38de0775e1841e59be7cab17bed9a85e0ead29394a6a516ed5ea22c02f206"
+  },
+  "FacePartTransitions.cs": {
+   "before_errors": 423,
+   "after_errors": 423,
+   "before_markers": 446,
+   "after_markers": 446,
+   "after_sha256": "734157b97e0e0e1b0f6a162e7536b08650523022c345c762445980ac8b152018"
+  },
+  "LockerMiniGame/ChangingRoomManager.cs": {
+   "before_errors": 422,
+   "after_errors": 422,
+   "before_markers": 825,
+   "after_markers": 825,
+   "after_sha256": "4c469033a5713f6dbcaa6c07fa4dc96c15e9e4c3fee72ed532236a5727739d04"
+  },
+  "Reception/Controllers/CommandExecutor.cs": {
+   "before_errors": 408,
+   "after_errors": 408,
+   "before_markers": 1480,
+   "after_markers": 1480,
+   "after_sha256": "cadeaa8bc35be027e5ffe4d0e7baf27757046300f9db9a1d36f8e125f3860c0a"
+  },
+  "WRMY/Lobby/MeasureDetailPage.cs": {
+   "before_errors": 405,
+   "after_errors": 405,
+   "before_markers": 717,
+   "after_markers": 717,
+   "after_sha256": "f4958bac02e454349a9b936bbafb3aa58195327b379cdceafe214894f40e0e5b"
+  }
+ },
+ "global": {
+  "before": {
+   "rc": 1,
+   "sources": 388,
+   "refs": 167,
+   "errors": 13968,
+   "files_with_errors": 139,
+   "files_zero_error": 249,
+   "files_zero_error_zero_markers": 226
+  },
+  "after": {
+   "rc": 1,
+   "sources": 388,
+   "refs": 167,
+   "errors": 13749,
+   "files_with_errors": 139,
+   "files_zero_error": 249,
+   "files_zero_error_zero_markers": 226
+  }
+ },
+ "regressions": 0,
+ "files": [
+  {
+   "path": "wip/DemoShowcase.cs",
+   "bytes": 91895,
+   "sha256": "9cb38de0775e1841e59be7cab17bed9a85e0ead29394a6a516ed5ea22c02f206"
+  },
+  {
+   "path": "wip/patches/apply_demo_patches.py",
+   "bytes": 1204,
+   "sha256": "c90f8801e7c0dc1195715335156ba8f430370e4415d1015c332f1a9619ace100"
+  },
+  {
+   "path": "wip/patches/patch1.py",
+   "bytes": 5859,
+   "sha256": "281642efa0f6de8f19965d7762b9e579e0ecb6ef65ee32bb6a8a0cf65ca776eb"
+  },
+  {
+   "path": "wip/patches/patch2_tail.py",
+   "bytes": 5801,
+   "sha256": "4f239a0de7926d9de8bde4c07151fc13ce24f413a8b4f498cd66faac963f98ca"
+  },
+  {
+   "path": "wip/patches/patch3_safe.py",
+   "bytes": 3162,
+   "sha256": "a39c98b6d261b7d04dcb5634c78fc0f895989a7ac38781ea05e038d58f44a937"
+  },
+  {
+   "path": "wip/patches/patch4.py",
+   "bytes": 12935,
+   "sha256": "88b0be27d29f7e139dd37dd75d09fd556bb643af346482ecd5822ceb2ba998f5"
+  },
+  {
+   "path": "evidence/after_compile.json",
+   "bytes": 20020,
+   "sha256": "d0a74c3e2ed8fbcf2ff90ec1d56dd685631b702ebec26b6dca138eef0f935ea7"
+  },
+  {
+   "path": "evidence/after_DemoShowcase_errors.log",
+   "bytes": 42149,
+   "sha256": "4104fdf0b51a0dc0763f438002834d67a97248d9db16c2c0354589afbfc1637d"
+  },
+  {
+   "path": "evidence/after_FacePartTransitions_errors.log",
+   "bytes": 84487,
+   "sha256": "512ca3b5ad9032c702a49410144b7f6e388939238998ac74e539c63fb7b5ce35"
+  },
+  {
+   "path": "evidence/after_LockerMiniGame__ChangingRoomManager_errors.log",
+   "bytes": 66742,
+   "sha256": "d423fc954a5f9524d10700905ab8c8428bbb18117fb0ea7bba9ec902e647268f"
+  },
+  {
+   "path": "evidence/after_Reception__Controllers__CommandExecutor_errors.log",
+   "bytes": 65210,
+   "sha256": "0ef0f3f2c4a7c67dbe4418919774348f27595bbbbb798474a90f7143a2b10daa"
+  },
+  {
+   "path": "evidence/after_WRMY__Lobby__MeasureDetailPage_errors.log",
+   "bytes": 58447,
+   "sha256": "e684e164c75250777b76b03660d41b168fa6f2276fc15d41a29755964de099bb"
+  },
+  {
+   "path": "evidence/before_compile.json",
+   "bytes": 21559,
+   "sha256": "04f00c3b8ec238e90789c83af07ca495d68987727ad27b92b2cfcda2b0784afa"
+  },
+  {
+   "path": "evidence/before_DemoShowcase_errors.log",
+   "bytes": 78898,
+   "sha256": "d2a8841f8f11ac0bc0b33d3a0a91bf9556f768f4046ccaee9b9e39a6d25d73f7"
+  },
+  {
+   "path": "evidence/before_FacePartTransitions_errors.log",
+   "bytes": 80257,
+   "sha256": "b59f586305bf9be470945b2eb4a4255de563059f8f9ad7b6027e410695bee575"
+  },
+  {
+   "path": "evidence/before_LockerMiniGame__ChangingRoomManager_errors.log",
+   "bytes": 62522,
+   "sha256": "cce6bf0f16c7f489e38813c5c9b3f22c61de2ee961f6dbac2b903d5594adfc6b"
+  },
+  {
+   "path": "evidence/before_Reception__Controllers__CommandExecutor_errors.log",
+   "bytes": 61130,
+   "sha256": "0c69eff5b15ce3976b10f2095ae2b0e8864fb7ed57af991aa3761826ed53f557"
+  },
+  {
+   "path": "evidence/before_WRMY__Lobby__MeasureDetailPage_errors.log",
+   "bytes": 54397,
+   "sha256": "75371bf7ba82570832efe319edfeaad61eed012d77614680874f1272ffbd5e50"
+  },
+  {
+   "path": "evidence/blocker_inventory.json",
+   "bytes": 13154,
+   "sha256": "7d9d0929d501cc2d80b5a931c8440fb97ac52db5dca1e278e0eaf739c224a0a7"
+  },
+  {
+   "path": "evidence/summary.json",
+   "bytes": 5563,
+   "sha256": "5365ec9663ef6b9d9a6031fb8b98e5fc2a56a7142b2e3c9322ff961bbc19d046"
+  }
+ ]
+}

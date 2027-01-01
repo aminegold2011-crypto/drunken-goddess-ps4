@@ -1,0 +1,341 @@
+{
+ "source_of_truth": {
+  "recovered_dll": {
+   "path": "C:\\taming\\dll\\Assembly-CSharp.dll",
+   "bytes": 3724800,
+   "sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d"
+  },
+  "demo_il_dump": {
+   "path": "C:\\taming\\refs_il\\DemoShowcase.il.txt",
+   "bytes": 398392,
+   "sha256": "0556ff453c57cef06f33f1b2169f05ca033b3d5404cdd3556432e924d851432b"
+  },
+  "demo_ilspy_cs": {
+   "path": "C:\\taming\\refs_cs\\DemoShowcase.ilspy.cs",
+   "sha256": "da197db3721b3389c6f01b849cef2db75d05e2bbab6fe104b1d601e76daa0902"
+  },
+  "native_il2cpp_binary_present_on_rdp": false,
+  "note": "No C:\\dgps4-cache\\original or native GameAssembly/libil2cpp binary exists on this RDP; evidence is the recovered Cpp2IL-lifted Assembly-CSharp.dll plus its IL and ILSpy decompile."
+ },
+ "DemoShowcase": {
+  "base": {
+   "source": "origin/agent-59/tam02:taming/tam02/wip_partial/Assets/Scripts/Assembly-CSharp/DemoShowcase.cs",
+   "bytes": 138139,
+   "sha256": "3022949768f85b1254a34f128c7e95bc1161a4c99f053120e380a65ee31d871a"
+  },
+  "after": {
+   "bytes": 88929,
+   "lines": 2966,
+   "sha256": "9cb38de0775e1841e59be7cab17bed9a85e0ead29394a6a516ed5ea22c02f206"
+  },
+  "non_build_errors_after": 0,
+  "build_blocker": {
+   "lines": [
+    1370,
+    2793
+   ],
+   "after_errors": 356,
+   "error_codes": {
+    "CS0030": 292,
+    "CS0266": 7,
+    "CS0037": 38,
+    "CS0029": 15,
+    "CS1503": 2,
+    "CS1061": 1,
+    "CS0019": 1
+   },
+   "note_lines": [
+    1441,
+    1478,
+    1484,
+    1515,
+    1540,
+    1627,
+    1629,
+    1686,
+    1713,
+    1802,
+    1882,
+    1917,
+    2086,
+    2119,
+    2225,
+    2361,
+    2396,
+    2431,
+    2517,
+    2519,
+    2521,
+    2523,
+    2543,
+    2550,
+    2619,
+    2622,
+    2624,
+    2652,
+    2667,
+    2671,
+    2777,
+    2780,
+    2783,
+    2788
+   ],
+   "note_count": 34,
+   "il": {
+    "owner": "DemoShowcase::Build",
+    "rva": "0x16084",
+    "code_size": 12922,
+    "note_calls": [
+     "Method not found @181B8AB00",
+     "Unmanaged memory load: [v1655 @ rdx_v249 (Il2CppClass<System.Type[]>)+40]",
+     "Unmanaged memory load: [v1655 @ rdx_v249 (Il2CppClass<System.Type[]>)+40]",
+     "Unmanaged memory load: [v1923 @ rdx_v247 (Il2CppClass<System.Type[]>)+40]",
+     "Unmanaged memory load: [v2143 @ rdx_v245 (Il2CppClass<System.Type[]>)+40]",
+     "Unmanaged memory load: [v2851 @ r8_v31 (Il2CppClass<UnityEngine.UI.Image>)+2A8]",
+     "Unmanaged memory load: [v2851 @ r8_v31 (Il2CppClass<UnityEngine.UI.Image>)+2B0]",
+     "Unmanaged memory load: [v3247 @ rdx_v238 (Il2CppClass<System.Type[]>)+40]",
+     "Unmanaged memory load: [v3288 @ rdx_v236 (Il2CppClass<System.Type[]>)+40]",
+     "Unmanaged memory load: [v3386 @ rdx_v234 (Il2CppClass<System.Type[]>)+40]",
+     "Unmanaged memory load: [v3547 @ rdx_v232 (Il2CppClass<System.Type[]>)+40]",
+     "Unmanaged memory load: [v3575 @ rdx_v230 (Il2CppClass<System.Type[]>)+40]",
+     "Unmanaged memory load: [v3734 @ rdx_v228 (Il2CppClass<System.Type[]>)+40]",
+     "Unmanaged memory load: [v3762 @ rdx_v226 (Il2CppClass<System.Type[]>)+40]",
+     "Unmanaged memory load: [v3860 @ rdx_v224 (Il2CppClass<System.Type[]>)+40]",
+     "Unmanaged memory load: [v3977 @ rdx_v222 (Il2CppClass<System.Type[]>)+40]",
+     "Unmanaged memory load: [v4005 @ rdx_v220 (Il2CppClass<System.Type[]>)+40]",
+     "Unmanaged memory load: [v4033 @ rdx_v218 (Il2CppClass<System.Type[]>)+40]",
+     "Unmanaged memory load: [181F44AA0]",
+     "Unmanaged memory load: [181F44AA0]",
+     "Unmanaged memory load: [v4133 @ r8_v76 (Il2CppClass<UnityEngine.UI.Image>)+2A8]",
+     "Unmanaged memory load: [v4133 @ r8_v76 (Il2CppClass<UnityEngine.UI.Image>)+2B0]",
+     "Unmanaged memory load: [v4150 @ rdx_v216 (Il2CppClass<UnityEngine.Canvas[]>)+40]",
+     "Unmanaged memory load: [v4150 @ rdx_v216 (Il2CppClass<UnityEngine.Canvas[]>)+40]",
+     "Method not found @18032B9E0",
+     "Method not found @18032B9E0",
+     "Method not found @18032B9E0",
+     "Method not found @18032B9E0",
+     "Method not found @18032B9E0",
+     "Method not found @18032B9E0",
+     "Method not found @18032B9E0",
+     "Method not found @18032B9E0",
+     "Unmanaged memory load: [181F44CC0]",
+     "Unmanaged memory load: [181F44CC0]"
+    ]
+   },
+   "reason": "Cpp2IL collapsed/lost control flow and object types across the whole 12922-byte UI builder (while(true) with bad casts, FindObjectsByType<Canvas> mis-typed, throw array7); 356 Roslyn errors + 34 NoteDecompilerIssue calls remain; body is not reconstructable from the recovered lifted DLL IL without the native binary/cooked layout evidence."
+  },
+  "play_routine_blocker": {
+   "class": "class _003CPlayRoutine_003Ed__53",
+   "method": "MoveNext",
+   "line_start": 450,
+   "line_end": 463,
+   "notes": {
+    "452": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unmanaged memory load: [v47 @ stack_8_v2+10]\");",
+    "454": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unmanaged memory load: [v47 @ stack_8_v2+10]\");",
+    "458": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unmanaged memory load: [v68 @ r8_v1+41C600+v50 @ rax_v4*4]\");",
+    "460": "Cpp2ILHelpers.NoteDecompilerIssue(\"Indirect jump: v70 @ rcx_v3 (should have been resolved before IL gen)\");"
+   },
+   "state_machine_fields": [
+    "_003Cpages_003E5__2",
+    "_003C_003E7__wrap2",
+    "_003Cshots_003E5__4"
+   ],
+   "reason": "127-byte body is only an unresolved indirect-jump loop (NoteDecompilerIssue 'Indirect jump: v70 @ rcx_v3', state -7..-2 in Dispose); true 12-way state machine body is absent from recovered Assembly-CSharp.dll IL. ILSpy output identical.",
+   "il_exact": {
+    "owner": "'<PlayRoutine>d__53'::MoveNext",
+    "rva": "0x1b5860",
+    "code_size": 118,
+    "note_calls": [
+     "Unmanaged memory load: [v68 @ r8_v1+41C600+v50 @ rax_v4*4]",
+     "Indirect jump: v70 @ rcx_v3 (should have been resolved before IL gen)",
+     "Unmanaged memory load: [v47 @ stack_8_v2+10]",
+     "Unmanaged memory load: [v47 @ stack_8_v2+10]"
+    ]
+   }
+  },
+  "show_chapter_blocker": {
+   "class": "class _003CShowChapter_003Ed__55",
+   "method": "MoveNext",
+   "line_start": 633,
+   "line_end": 649,
+   "notes": {
+    "641": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unmanaged memory load: [v52 @ rdx_v1+41D08C+v31 @ rax_v2 (System.Int32)*4]\");",
+    "643": "Cpp2ILHelpers.NoteDecompilerIssue(\"Indirect jump: v54 @ rcx_v3 (should have been resolved before IL gen)\");"
+   },
+   "state_machine_fields": [
+    "_003Cline_003E5__2",
+    "_003Cdraw_003E5__3",
+    "_003Cshrink_003E5__4"
+   ],
+   "reason": "106-byte body is only an unresolved indirect-jump loop (NoteDecompilerIssue 'Indirect jump: v54 @ rcx_v3', 9 states 0..8); true state machine body is absent from recovered Assembly-CSharp.dll IL. ILSpy output identical.",
+   "il_exact": {
+    "owner": "'<ShowChapter>d__55'::MoveNext",
+    "rva": "0x1b5ce4",
+    "code_size": 106,
+    "note_calls": [
+     "Unmanaged memory load: [v52 @ rdx_v1+41D08C+v31 @ rax_v2 (System.Int32)*4]",
+     "Indirect jump: v54 @ rcx_v3 (should have been resolved before IL gen)"
+    ]
+   }
+  },
+  "note_message_counts": {
+   "Method not found @18032B9E0": 8,
+   "Unmanaged memory load: [v47 @ stack_8_v2+10]": 2,
+   "Unmanaged memory load: [v1655 @ rdx_v249 (Il2CppClass<System.Type[]>)+40]": 2,
+   "Unmanaged memory load: [181F44AA0]": 2,
+   "Unmanaged memory load: [v4150 @ rdx_v216 (Il2CppClass<UnityEngine.Canvas[]>)+40]": 2,
+   "Unmanaged memory load: [181F44CC0]": 2,
+   "Unmanaged memory load: [v68 @ r8_v1+41C600+v50 @ rax_v4*4]": 1,
+   "Indirect jump: v70 @ rcx_v3 (should have been resolved before IL gen)": 1,
+   "Unmanaged memory load: [v52 @ rdx_v1+41D08C+v31 @ rax_v2 (System.Int32)*4]": 1,
+   "Indirect jump: v54 @ rcx_v3 (should have been resolved before IL gen)": 1,
+   "Method not found @181B8AB00": 1,
+   "Unmanaged memory load: [v1923 @ rdx_v247 (Il2CppClass<System.Type[]>)+40]": 1,
+   "Unmanaged memory load: [v2143 @ rdx_v245 (Il2CppClass<System.Type[]>)+40]": 1,
+   "Unmanaged memory load: [v2851 @ r8_v31 (Il2CppClass<UnityEngine.UI.Image>)+2A8]": 1,
+   "Unmanaged memory load: [v2851 @ r8_v31 (Il2CppClass<UnityEngine.UI.Image>)+2B0]": 1,
+   "Unmanaged memory load: [v3247 @ rdx_v238 (Il2CppClass<System.Type[]>)+40]": 1,
+   "Unmanaged memory load: [v3288 @ rdx_v236 (Il2CppClass<System.Type[]>)+40]": 1,
+   "Unmanaged memory load: [v3386 @ rdx_v234 (Il2CppClass<System.Type[]>)+40]": 1,
+   "Unmanaged memory load: [v3547 @ rdx_v232 (Il2CppClass<System.Type[]>)+40]": 1,
+   "Unmanaged memory load: [v3575 @ rdx_v230 (Il2CppClass<System.Type[]>)+40]": 1,
+   "Unmanaged memory load: [v3734 @ rdx_v228 (Il2CppClass<System.Type[]>)+40]": 1,
+   "Unmanaged memory load: [v3762 @ rdx_v226 (Il2CppClass<System.Type[]>)+40]": 1,
+   "Unmanaged memory load: [v3860 @ rdx_v224 (Il2CppClass<System.Type[]>)+40]": 1,
+   "Unmanaged memory load: [v3977 @ rdx_v222 (Il2CppClass<System.Type[]>)+40]": 1,
+   "Unmanaged memory load: [v4005 @ rdx_v220 (Il2CppClass<System.Type[]>)+40]": 1,
+   "Unmanaged memory load: [v4033 @ rdx_v218 (Il2CppClass<System.Type[]>)+40]": 1,
+   "Unmanaged memory load: [v4133 @ r8_v76 (Il2CppClass<UnityEngine.UI.Image>)+2A8]": 1,
+   "Unmanaged memory load: [v4133 @ r8_v76 (Il2CppClass<UnityEngine.UI.Image>)+2B0]": 1
+  },
+  "non_build_note_lines": {
+   "452": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unmanaged memory load: [v47 @ stack_8_v2+10]\");",
+   "454": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unmanaged memory load: [v47 @ stack_8_v2+10]\");",
+   "458": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unmanaged memory load: [v68 @ r8_v1+41C600+v50 @ rax_v4*4]\");",
+   "460": "Cpp2ILHelpers.NoteDecompilerIssue(\"Indirect jump: v70 @ rcx_v3 (should have been resolved before IL gen)\");",
+   "641": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unmanaged memory load: [v52 @ rdx_v1+41D08C+v31 @ rax_v2 (System.Int32)*4]\");",
+   "643": "Cpp2ILHelpers.NoteDecompilerIssue(\"Indirect jump: v54 @ rcx_v3 (should have been resolved before IL gen)\");"
+  }
+ },
+ "other_targets": {
+  "FacePartTransitions.cs": {
+   "bytes": 109458,
+   "lines": 3458,
+   "sha256": "734157b97e0e0e1b0f6a162e7536b08650523022c345c762445980ac8b152018",
+   "errors": 423,
+   "markers": 446,
+   "marker_kinds": {
+    "//IL_": 267,
+    "NoteDecompilerIssue": 160,
+    "Method not found @": 19
+   },
+   "note_message_classes": {
+    "Unmanaged memory load": 139,
+    "Method not found": 19
+   },
+   "top_error_codes": {
+    "CS0030": 169,
+    "CS1061": 168,
+    "CS0037": 34,
+    "CS0266": 25,
+    "CS0029": 13,
+    "CS0019": 10,
+    "CS0023": 2,
+    "CS1661": 1,
+    "CS1678": 1
+   },
+   "status": "baseline unchanged on owner tree; helper branch not yet delivered at evidence capture"
+  },
+  "LockerMiniGame/ChangingRoomManager.cs": {
+   "bytes": 183770,
+   "lines": 6486,
+   "sha256": "4c469033a5713f6dbcaa6c07fa4dc96c15e9e4c3fee72ed532236a5727739d04",
+   "errors": 422,
+   "markers": 825,
+   "marker_kinds": {
+    "//IL_": 517,
+    "NoteDecompilerIssue": 232,
+    "Method not found @": 76
+   },
+   "note_message_classes": {
+    "Method not found": 76,
+    "Unmanaged memory load": 141,
+    "Indirect jump": 5,
+    "Other": 4
+   },
+   "top_error_codes": {
+    "CS0030": 161,
+    "CS0266": 78,
+    "CS0037": 71,
+    "CS0019": 54,
+    "CS0029": 30,
+    "CS0023": 14,
+    "CS1061": 12,
+    "CS0269": 2
+   },
+   "status": "baseline unchanged on owner tree; helper branch not yet delivered at evidence capture"
+  },
+  "Reception/Controllers/CommandExecutor.cs": {
+   "bytes": 528478,
+   "lines": 18679,
+   "sha256": "cadeaa8bc35be027e5ffe4d0e7baf27757046300f9db9a1d36f8e125f3860c0a",
+   "errors": 408,
+   "markers": 1480,
+   "marker_kinds": {
+    "//IL_": 890,
+    "NoteDecompilerIssue": 414,
+    "Method not found @": 176
+   },
+   "note_message_classes": {
+    "Unmanaged memory load": 181,
+    "Method not found": 176,
+    "Indirect jump": 9,
+    "Other": 4
+   },
+   "top_error_codes": {
+    "CS0030": 216,
+    "CS0019": 131,
+    "CS0266": 21,
+    "CS1061": 18,
+    "CS1503": 11,
+    "CS0023": 8,
+    "CS1510": 3
+   },
+   "status": "baseline unchanged on owner tree; helper branch not yet delivered at evidence capture"
+  },
+  "WRMY/Lobby/MeasureDetailPage.cs": {
+   "bytes": 165384,
+   "lines": 4478,
+   "sha256": "f4958bac02e454349a9b936bbafb3aa58195327b379cdceafe214894f40e0e5b",
+   "errors": 405,
+   "markers": 717,
+   "marker_kinds": {
+    "//IL_": 427,
+    "NoteDecompilerIssue": 244,
+    "Method not found @": 46
+   },
+   "note_message_classes": {
+    "Unmanaged memory load": 176,
+    "Method not found": 46,
+    "Other": 10,
+    "Indirect jump": 1
+   },
+   "top_error_codes": {
+    "CS0030": 242,
+    "CS0019": 40,
+    "CS0266": 25,
+    "CS1503": 22,
+    "CS0037": 19,
+    "CS1061": 16,
+    "CS0029": 15,
+    "CS0177": 11,
+    "CS0716": 7,
+    "CS0234": 3,
+    "CS0165": 2,
+    "CS0023": 2,
+    "CS1510": 1
+   },
+   "status": "baseline unchanged on owner tree; helper branch not yet delivered at evidence capture"
+  }
+ }
+}
