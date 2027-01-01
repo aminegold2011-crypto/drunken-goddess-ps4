@@ -1549,6 +1549,79 @@ void test_draw_controls_and_clear_color() {
 }
 
 // ---------------------------------------------------------------------------
+// fix05 helper agent-39 (round 2): production frame order (ps4_entry.cpp /
+// ps4_runtime_ports.cpp) invokes RuntimeEngine::tick ->
+// MoviePresentationService::tick inside the overlay callback, after the movie
+// quad was drawn and before endFrame. A fullscreen movie ending with
+// KeepOnEnd=false closes VideoPlayer there -> onVideoClosed() ->
+// destroyTexture() mid-frame. The presenter must finish the current frame
+// cleanly (endFrame still runs) so the GNM backend can defer the device
+// release (see test_gnm_texture_retirement_lifetime in test_ps4_gnm_backend).
+// ---------------------------------------------------------------------------
+void test_overlay_closes_movie_reentrant() {
+  std::cout << "[test] Ps4VideoPresenter overlay callback closes movie mid-frame\n";
+
+  Renderer renderer;
+  CHECK(initSoftware(renderer, 64, 36));
+  std::string error;
+
+  Ps4VideoPresenter presenter(renderer);
+  CHECK(presenter.configureVideo(
+      makeInfo(8, 8, 10.0, 10, PixelFormat::Rgba8), &error));
+  OwnedFrame movie = makeSolidRgba(8, 8, Color(200, 100, 50, 255), 0, 0.0);
+  CHECK(presenter.upload(movie.view(), &error));
+  CHECK_EQ(renderer.stats().live_textures, 1);
+
+  Ps4VideoPresenterRequest req;
+  req.hasMediaTime = true;
+  req.mediaTimeSeconds = 0.0;
+  req.playing = true;
+  req.opacity = 1.0;
+
+  bool overlay_saw_open_frame = false;
+  bool overlay_saw_movie = false;
+  const Ps4VideoOverlayCallback closingOverlay =
+      [&](Renderer& r, const Ps4VideoPresentContext& ctx,
+          std::string*) -> bool {
+    overlay_saw_open_frame = r.inFrame();
+    overlay_saw_movie = ctx.hasVideo && ctx.movieVisible && ctx.opacity > 0.0;
+    presenter.onVideoClosed();  // production: VideoPlayer::close inside tick
+    return true;
+  };
+  error.clear();
+  CHECK(presenter.present(req, closingOverlay, &error));
+  CHECK(error.empty());
+  CHECK(overlay_saw_open_frame);
+  CHECK(overlay_saw_movie);
+
+  // The frame still completed with the movie draw it had already recorded.
+  CHECK_EQ(renderer.stats().frame_index, 1);
+  CHECK(!renderer.inFrame());
+  CHECK(!renderer.stats().in_frame);
+  CHECK_EQ(presenter.stats().overlayCalls, 1);
+  CHECK_EQ(presenter.stats().movieDraws, 1);
+  CHECK_EQ(presenter.stats().closedCalls, 1);
+  CHECK_EQ(presenter.stats().textureDestroys, 1);
+  CHECK_EQ(presenter.stats().presents, 1);
+  CHECK_EQ(presenter.stats().presentFailures, 0);
+  CHECK_EQ(presenter.stats().endFailures, 0);
+
+  // The close is visible to the next tick; the following frame draws no movie.
+  CHECK(!presenter.isConfigured());
+  CHECK(!presenter.hasFrame());
+  CHECK(presenter.textureId() == kInvalidTexture);
+  CHECK_EQ(renderer.stats().live_textures, 0);
+  error.clear();
+  CHECK(presenter.present(req, {}, &error));
+  CHECK(error.empty());
+  CHECK_EQ(renderer.stats().frame_index, 2);
+  CHECK_EQ(presenter.stats().movieSkips, 1);
+  CHECK_EQ(presenter.stats().presents, 2);
+  CHECK_EQ(renderer.stats().live_textures, 0);
+  renderer.shutdown();
+}
+
+// ---------------------------------------------------------------------------
 // onVideoClosed, destructor cleanup, uninitialized renderer, makeReport
 // ---------------------------------------------------------------------------
 void test_lifecycle_and_report() {
@@ -1777,6 +1850,7 @@ int main() {
   test_wall_clock_fallback();
   test_seek_and_reset_paths();
   test_draw_controls_and_clear_color();
+  test_overlay_closes_movie_reentrant();
   test_lifecycle_and_report();
   test_convert_frame_helper_sanity();
 

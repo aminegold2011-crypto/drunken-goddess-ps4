@@ -194,7 +194,37 @@ struct TextureRecord {
   std::uint32_t width = 0;
   std::uint32_t height = 0;
   TextureFormat format = TextureFormat::RGBA8;
+  // Frame serial (1-based submitted-frame count) of the last successful draw
+  // that referenced this texture; 0 means "never drawn". Used by
+  // destroyTexture to defer the device release until the GPU work that
+  // sampled the texture has drained (see RetiredTexture below).
+  std::uint64_t last_use_serial = 0;
 };
+
+// A device texture whose logical handle has been destroyed while GPU work
+// recorded in a submitted command buffer may still sample it.
+struct RetiredTexture {
+  std::uint64_t device_handle = 0;
+  // First submitted-frame count at which the device allocation is safe to
+  // destroy: last_use_serial + kGnmTextureRetireFrameLag.
+  std::uint64_t release_after_frame = 0;
+};
+
+// fix05 agent-39 (round 2): the PS4 GNM device (ps4_gnm_device_ps4.cpp) keeps
+// up to GnmFlipQueueState::max_pending_flips (1..2) flips in flight across 3
+// back buffers, and draw commands copy the GnmTexture descriptor (including
+// its direct-memory base address) into the DCB immediately. Production frame
+// order (ps4_entry.cpp / ps4_runtime_ports.cpp) runs the overlay callback -
+// RuntimeEngine::tick -> MoviePresentationService::tick - after the movie
+// draw and before endFrame, so a fullscreen movie that ends with
+// KeepOnEnd=false (or a resumed script that emits StopMovie/Play*Movie) calls
+// Ps4VideoPresenter::onVideoClosed -> destroyTexture mid-frame. Destroying the
+// device allocation there frees direct memory the open DCB references and
+// that the GPU has not consumed yet. Waiting until two further frames have
+// been submitted and endFrame has returned guarantees, for max_pending_flips
+// 1..2, that the flip carrying the last-use frame has completed before the
+// direct-memory release runs.
+constexpr std::uint64_t kGnmTextureRetireFrameLag = 2;
 
 struct PipelineRecord {
   PipelineDesc desc{};
@@ -242,6 +272,17 @@ class Ps4GnmBackend final : public RenderBackend {
   explicit Ps4GnmBackend(std::unique_ptr<Ps4GnmDevice> device)
       : device_(std::move(device)) {}
 
+  ~Ps4GnmBackend() override {
+    // Release any retired device allocations through the device before its
+    // destructor runs (no-op after shutdown(), which already flushed them).
+    if (device_) {
+      for (const RetiredTexture& retired : retired_textures_) {
+        device_->destroyTexture(retired.device_handle);
+      }
+    }
+    retired_textures_.clear();
+  }
+
   BackendKind kind() const override { return BackendKind::Ps4Gcm; }
   const char* name() const override { return "ps4-gnm"; }
 
@@ -285,6 +326,8 @@ class Ps4GnmBackend final : public RenderBackend {
     height_ = config.height;
     textures_.clear();
     pipelines_.clear();
+    retired_textures_.clear();
+    submitted_frames_ = 0;
     vertex_scratch_.clear();
     upload_scratch_.clear();
     next_texture_id_ = 1;
@@ -298,6 +341,9 @@ class Ps4GnmBackend final : public RenderBackend {
   }
 
   void shutdown() override {
+    // Release deferred device textures while the device is still alive so the
+    // device's own shutdown is the last user of the GNM driver.
+    release_retired_textures(true);
     if (device_) {
       device_->shutdown();
     }
@@ -305,6 +351,8 @@ class Ps4GnmBackend final : public RenderBackend {
     in_frame_ = false;
     textures_.clear();
     pipelines_.clear();
+    retired_textures_.clear();
+    submitted_frames_ = 0;
     vertex_scratch_.clear();
     upload_scratch_.clear();
   }
@@ -329,11 +377,14 @@ class Ps4GnmBackend final : public RenderBackend {
                                             : device_error);
       if (!device_->isInitialized()) {
         // The device tore itself down after a partial resize failure; keep the
-        // backend state consistent with it.
+        // backend state consistent with it. Retired handles are dropped rather
+        // than sent to a torn-down device (its shutdown owns the resources).
         initialized_ = false;
         in_frame_ = false;
         textures_.clear();
         pipelines_.clear();
+        retired_textures_.clear();
+        submitted_frames_ = 0;
       }
       return false;
     }
@@ -429,7 +480,21 @@ class Ps4GnmBackend final : public RenderBackend {
     if (it == textures_.end()) {
       return reject(error, "invalid texture handle");
     }
-    device_->destroyTexture(it->second.device_handle);
+    // Never-drawn textures cannot be referenced by any DCB, so their device
+    // allocation is released right away (matching the historical contract
+    // used by presenter texture-size changes). Textures that were drawn in a
+    // submitted frame - or in the currently open one - are retired instead:
+    // the logical handle is gone immediately (stats.live_textures, handle
+    // validation), while the device allocation is released after
+    // kGnmTextureRetireFrameLag further successful frames (or at shutdown).
+    if (it->second.last_use_serial == 0) {
+      device_->destroyTexture(it->second.device_handle);
+    } else {
+      RetiredTexture retired;
+      retired.device_handle = it->second.device_handle;
+      retired.release_after_frame = it->second.last_use_serial + kGnmTextureRetireFrameLag;
+      retired_textures_.push_back(retired);
+    }
     textures_.erase(it);
     stats_.texture_destroys += 1;
     return true;
@@ -509,6 +574,8 @@ class Ps4GnmBackend final : public RenderBackend {
       return false;
     }
     stats_.frame_index += 1;
+    submitted_frames_ += 1;
+    release_retired_textures();
     return true;
   }
 
@@ -528,12 +595,14 @@ class Ps4GnmBackend final : public RenderBackend {
       return reject(error, "invalid pipeline handle");
     }
     std::uint64_t texture_handle = kGnmFallbackTextureHandle;
+    TextureRecord* drawn_texture = nullptr;
     if (texture != kInvalidTexture) {
       const auto tex_it = textures_.find(texture);
       if (tex_it == textures_.end()) {
         return reject(error, "invalid texture handle");
       }
       texture_handle = tex_it->second.device_handle;
+      drawn_texture = &tex_it->second;
     }
 
     vertex_scratch_.resize(vertex_count);
@@ -549,6 +618,11 @@ class Ps4GnmBackend final : public RenderBackend {
       stats_.rejected_commands += 1;
       set_error(error, device_error.empty() ? std::string("ps4 gnm draw failed") : device_error);
       return false;
+    }
+    // The draw was recorded into the open frame's command buffer; that frame
+    // becomes submitted frame submitted_frames_ + 1 if endFrame succeeds.
+    if (drawn_texture != nullptr) {
+      drawn_texture->last_use_serial = submitted_frames_ + 1;
     }
     stats_.draw_calls += 1;
     stats_.vertices += vertex_count;
@@ -591,6 +665,26 @@ class Ps4GnmBackend final : public RenderBackend {
     return false;
   }
 
+  // Releases retired device textures whose last-use frame has drained. Called
+  // only after a successful endFrame (submitted_frames_ just advanced and the
+  // device's flip wait has run) with release_all=false, and during shutdown
+  // with release_all=true (device shutdown drains every flip).
+  void release_retired_textures(bool release_all = false) {
+    std::size_t keep = 0;
+    for (std::size_t i = 0; i < retired_textures_.size(); ++i) {
+      if (device_ &&
+          (release_all || retired_textures_[i].release_after_frame <= submitted_frames_)) {
+        device_->destroyTexture(retired_textures_[i].device_handle);
+      } else {
+        if (keep != i) {
+          retired_textures_[keep] = retired_textures_[i];
+        }
+        ++keep;
+      }
+    }
+    retired_textures_.resize(keep);
+  }
+
   std::unique_ptr<Ps4GnmDevice> device_;
   bool initialized_ = false;
   bool in_frame_ = false;
@@ -601,6 +695,8 @@ class Ps4GnmBackend final : public RenderBackend {
   Color last_clear_color_ = Color::black();
   std::unordered_map<TextureId, TextureRecord> textures_;
   std::unordered_map<PipelineId, PipelineRecord> pipelines_;
+  std::vector<RetiredTexture> retired_textures_;
+  std::uint64_t submitted_frames_ = 0;
   std::vector<Gnm2DVertex> vertex_scratch_;
   std::vector<std::uint8_t> upload_scratch_;
   RenderStats stats_{};

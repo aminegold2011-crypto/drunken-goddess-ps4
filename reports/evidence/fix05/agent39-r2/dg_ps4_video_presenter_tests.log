@@ -1,0 +1,16 @@
+[test] Ps4VideoPresenter::fitRect
+[test] Ps4VideoPresenter configureVideo validation
+[test] Ps4VideoPresenter uploads + aspect-fit render
+[test] Ps4VideoPresenter YUV conversion options
+[test] Ps4VideoPresenter overlay callback
+[test] Ps4VideoPresenter explicit-time pacing
+[test] Ps4VideoPresenter audio clock priority
+[test] Ps4VideoPresenter wall-clock fallback
+[test] Ps4VideoPresenter seek / reset paths
+[test] Ps4VideoPresenter draw controls + clear color
+[test] Ps4VideoPresenter overlay callback closes movie mid-frame
+[test] Ps4VideoPresenter close/destructor/report
+[test] videoFrameToRgba8 shared helper sanity
+
+Summary: 735 checks, 0 failures
+[PASS] dg_ps4_video_presenter_tests

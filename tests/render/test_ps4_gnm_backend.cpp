@@ -89,6 +89,10 @@ class FakeGnmDevice final : public Ps4GnmDevice {
   int create_texture_calls = 0;
   int update_texture_calls = 0;
   int destroy_texture_calls = 0;
+  // fix05 agent-39 round 2: device-side texture lifetime observation.
+  int destroy_texture_calls_in_frame = 0;
+  int destroy_texture_calls_after_shutdown = 0;
+  std::vector<std::uint64_t> destroyed_handles;
   mutable int capture_calls = 0;
   bool initialized = false;
   bool in_frame = false;
@@ -198,7 +202,14 @@ class FakeGnmDevice final : public Ps4GnmDevice {
 
   void destroyTexture(std::uint64_t handle) override {
     ++destroy_texture_calls;
+    if (in_frame) {
+      ++destroy_texture_calls_in_frame;
+    }
+    if (shutdown_calls > 0) {
+      ++destroy_texture_calls_after_shutdown;
+    }
     last_destroyed_handle = handle;
+    destroyed_handles.push_back(handle);
     textures.erase(handle);
   }
 
@@ -1105,6 +1116,207 @@ void test_gnm_backend_frames_draws_and_resize() {
   CHECK_EQ(f.fake->begin_calls, 5);
 }
 
+// fix05 helper agent-39 (round 2): production frame order in
+// src/ps4_app/ps4_entry.cpp + ps4_runtime_ports.cpp is
+//   beginFrame -> movie draw -> overlay callback (RuntimeEngine::tick ->
+//   MoviePresentationService::tick) -> endFrame.
+// When a fullscreen movie ends with KeepOnEnd=false (or a resumed script emits
+// StopMovie / Play*Movie) inside that overlay callback, VideoPlayer::close()
+// calls Ps4VideoPresenter::onVideoClosed() -> Renderer::destroyTexture() while
+// the current DCB already references the texture and before endFrame submits
+// it. The PS4 GNM device keeps up to max_pending_flips (2) flips in flight, so
+// the backend must keep the device allocation alive until the last frame that
+// sampled the texture has retired (two further submitted frames).
+void test_gnm_texture_retirement_lifetime() {
+  std::cout << "[test] GNM backend deferred device texture retirement across frames\n";
+
+  Fixture f = make_backend();
+  std::string err;
+  CHECK(f.backend->initialize(test_config(64, 32), &err));
+  const PipelineId pipeline = f.backend->createPipeline(PipelineDesc{}, &err);
+  CHECK(pipeline != kInvalidPipeline);
+
+  const std::uint8_t texels[16] = {1,  2,  3,  4,  5,  6,  7,  8,
+                                   9,  10, 11, 12, 13, 14, 15, 16};
+  auto create2x2 = [&](std::uint64_t expected_handle) -> TextureId {
+    TextureDesc d;
+    d.width = 2;
+    d.height = 2;
+    d.format = TextureFormat::RGBA8;
+    d.pixels = texels;
+    d.pixels_size = sizeof(texels);
+    const TextureId id = f.backend->createTexture(d, &err);
+    CHECK(id != kInvalidTexture);
+    CHECK_EQ(f.fake->textures.count(expected_handle), 1);
+    return id;
+  };
+  Vertex tri[3];
+  tri[0].x = 0.0f;
+  tri[0].y = 0.0f;
+  tri[1].x = 64.0f;
+  tri[1].y = 0.0f;
+  tri[2].x = 32.0f;
+  tri[2].y = 32.0f;
+  auto submitEmptyFrame = [&]() {
+    CHECK(f.backend->beginFrame(Color::black(), &err));
+    CHECK(f.backend->endFrame(&err));
+  };
+
+  // --- Case A: destroy inside the active frame after the draw recorded the
+  // texture in the open command buffer (the production overlay pattern). ---
+  {
+    const TextureId t = create2x2(0x100);
+    CHECK(f.backend->beginFrame(Color::black(), &err));
+    CHECK(f.backend->drawTriangles(pipeline, t, tri, 3, &err));
+    CHECK(f.fake->in_frame);
+    CHECK_EQ(f.backend->stats().live_textures, 1);
+    CHECK(f.backend->destroyTexture(t, &err));
+    // Logical texture record is gone immediately (stats + handle validation),
+    // but the device allocation is NOT released while the frame is open.
+    CHECK_EQ(f.backend->stats().live_textures, 0);
+    CHECK_EQ(f.backend->stats().texture_destroys, 1);
+    CHECK_EQ(f.fake->destroy_texture_calls, 0);
+    CHECK_EQ(f.fake->destroy_texture_calls_in_frame, 0);
+    CHECK_EQ(f.fake->textures.count(0x100), 1);
+    CHECK(!f.backend->drawTriangles(pipeline, t, tri, 3, &err));
+    CHECK(err.find("invalid texture handle") != std::string::npos);
+    CHECK(f.backend->endFrame(&err));  // frame 1 submitted (samples 0x100)
+    CHECK_EQ(f.backend->stats().frame_index, 1);
+    CHECK_EQ(f.fake->destroy_texture_calls, 0);
+    CHECK_EQ(f.fake->textures.count(0x100), 1);
+    submitEmptyFrame();  // frame 2
+    CHECK_EQ(f.backend->stats().frame_index, 2);
+    CHECK_EQ(f.fake->destroy_texture_calls, 0);
+    CHECK_EQ(f.fake->textures.count(0x100), 1);
+    submitEmptyFrame();  // frame 3: last_use(1) + 2 == 3 -> retired
+    CHECK_EQ(f.backend->stats().frame_index, 3);
+    CHECK_EQ(f.fake->destroy_texture_calls, 1);
+    CHECK_EQ(f.fake->last_destroyed_handle, 0x100);
+    CHECK_EQ(f.fake->textures.count(0x100), 0);
+    CHECK_EQ(f.fake->destroy_texture_calls_in_frame, 0);
+  }
+
+  // --- Case B: destroy between frames after the last submitted frame. ---
+  {
+    const TextureId t = create2x2(0x101);
+    CHECK(f.backend->beginFrame(Color::black(), &err));
+    CHECK(f.backend->drawTriangles(pipeline, t, tri, 3, &err));
+    CHECK(f.backend->endFrame(&err));  // frame 4
+    CHECK_EQ(f.backend->stats().frame_index, 4);
+    CHECK(f.backend->destroyTexture(t, &err));
+    CHECK_EQ(f.fake->destroy_texture_calls, 1);
+    CHECK_EQ(f.fake->textures.count(0x101), 1);
+    submitEmptyFrame();  // frame 5
+    CHECK_EQ(f.fake->destroy_texture_calls, 1);
+    CHECK_EQ(f.fake->textures.count(0x101), 1);
+    submitEmptyFrame();  // frame 6
+    CHECK_EQ(f.fake->destroy_texture_calls, 2);
+    CHECK_EQ(f.fake->last_destroyed_handle, 0x101);
+    CHECK_EQ(f.fake->textures.count(0x101), 0);
+  }
+
+  // --- Case C: a failed device endFrame does not retire a frame. ---
+  {
+    const TextureId t = create2x2(0x102);
+    CHECK(f.backend->beginFrame(Color::black(), &err));
+    CHECK(f.backend->drawTriangles(pipeline, t, tri, 3, &err));
+    CHECK(f.backend->endFrame(&err));  // frame 7
+    CHECK(f.backend->destroyTexture(t, &err));
+    CHECK(f.backend->beginFrame(Color::black(), &err));
+    f.fake->fail_end = true;
+    CHECK(!f.backend->endFrame(&err));
+    f.fake->fail_end = false;
+    CHECK_EQ(f.backend->stats().frame_index, 7);
+    CHECK_EQ(f.fake->destroy_texture_calls, 2);
+    submitEmptyFrame();  // frame 8
+    CHECK_EQ(f.fake->destroy_texture_calls, 2);
+    submitEmptyFrame();  // frame 9
+    CHECK_EQ(f.backend->stats().frame_index, 9);
+    CHECK_EQ(f.fake->destroy_texture_calls, 3);
+    CHECK_EQ(f.fake->last_destroyed_handle, 0x102);
+  }
+
+  // --- Case D: destroy mid-frame on a texture not drawn in that frame but
+  // sampled by the previous submitted frame. ---
+  {
+    const TextureId t = create2x2(0x103);
+    CHECK(f.backend->beginFrame(Color::black(), &err));
+    CHECK(f.backend->drawTriangles(pipeline, t, tri, 3, &err));
+    CHECK(f.backend->endFrame(&err));  // frame 10
+    CHECK(f.backend->beginFrame(Color::black(), &err));  // frame 11 open
+    CHECK(f.backend->destroyTexture(t, &err));
+    CHECK_EQ(f.fake->destroy_texture_calls_in_frame, 0);
+    CHECK_EQ(f.fake->destroy_texture_calls, 3);
+    CHECK_EQ(f.fake->textures.count(0x103), 1);
+    CHECK(f.backend->endFrame(&err));  // frame 11
+    CHECK_EQ(f.fake->destroy_texture_calls, 3);
+    submitEmptyFrame();  // frame 12
+    CHECK_EQ(f.fake->destroy_texture_calls, 4);
+    CHECK_EQ(f.fake->last_destroyed_handle, 0x103);
+  }
+
+  // --- Case E: every draw refreshes the last-used frame serial. ---
+  {
+    const TextureId t = create2x2(0x104);
+    for (int i = 0; i < 2; ++i) {  // frames 13, 14
+      CHECK(f.backend->beginFrame(Color::black(), &err));
+      CHECK(f.backend->drawTriangles(pipeline, t, tri, 3, &err));
+      CHECK(f.backend->endFrame(&err));
+    }
+    CHECK_EQ(f.backend->stats().frame_index, 14);
+    CHECK(f.backend->destroyTexture(t, &err));
+    CHECK_EQ(f.fake->destroy_texture_calls, 4);
+    submitEmptyFrame();  // frame 15
+    CHECK_EQ(f.fake->destroy_texture_calls, 4);
+    submitEmptyFrame();  // frame 16
+    CHECK_EQ(f.fake->destroy_texture_calls, 5);
+    CHECK_EQ(f.fake->last_destroyed_handle, 0x104);
+    CHECK(!f.backend->destroyTexture(t, &err));  // already retired
+    CHECK_EQ(f.fake->destroy_texture_calls, 5);
+  }
+
+  // --- Case F: resize keeps retired handles; shutdown releases them through
+  // the device before device->shutdown(). ---
+  {
+    const TextureId t6 = create2x2(0x105);
+    CHECK(f.backend->beginFrame(Color::black(), &err));
+    CHECK(f.backend->drawTriangles(pipeline, t6, tri, 3, &err));
+    CHECK(f.backend->endFrame(&err));  // frame 17
+    CHECK(f.backend->destroyTexture(t6, &err));
+    const TextureId t7 = create2x2(0x106);
+    CHECK(f.backend->beginFrame(Color::black(), &err));  // frame 18 open
+    CHECK(f.backend->drawTriangles(pipeline, t7, tri, 3, &err));
+    CHECK(f.backend->destroyTexture(t7, &err));
+    CHECK(f.backend->endFrame(&err));  // frame 18
+    CHECK_EQ(f.fake->destroy_texture_calls, 5);
+    CHECK_EQ(f.fake->textures.count(0x105), 1);
+    CHECK_EQ(f.fake->textures.count(0x106), 1);
+    CHECK(f.backend->resize(128, 64, &err));
+    CHECK_EQ(f.fake->destroy_texture_calls, 5);
+    CHECK_EQ(f.fake->textures.count(0x105), 1);
+    CHECK_EQ(f.fake->textures.count(0x106), 1);
+    f.backend->shutdown();
+    CHECK_EQ(f.fake->shutdown_calls, 1);
+    CHECK_EQ(f.fake->destroy_texture_calls, 7);
+    CHECK_EQ(f.fake->last_destroyed_handle, 0x106);
+    CHECK_EQ(f.fake->destroy_texture_calls_after_shutdown, 0);
+    CHECK_EQ(f.fake->textures.count(0x105), 0);
+    CHECK_EQ(f.fake->textures.count(0x106), 0);
+    CHECK(!f.backend->isInitialized());
+  }
+
+  // No device texture was ever released while a frame was active.
+  CHECK_EQ(f.fake->destroy_texture_calls_in_frame, 0);
+  CHECK_EQ(f.fake->destroyed_handles.size(), 7);
+  const std::uint64_t expected_handles[] = {0x100, 0x101, 0x102, 0x103,
+                                            0x104, 0x105, 0x106};
+  if (f.fake->destroyed_handles.size() == 7) {
+    for (std::size_t i = 0; i < 7; ++i) {
+      CHECK_EQ(f.fake->destroyed_handles[i], expected_handles[i]);
+    }
+  }
+}
+
 void test_gnm_native_texture_formats() {
   std::cout << "[test] GNM native texture formats (BGRA8/R8/BC1/BC3/BC7)\n";
 
@@ -1242,6 +1454,7 @@ int main() {
   test_gnm_backend_textures_pipelines();
   test_gnm_native_texture_formats();
   test_gnm_backend_frames_draws_and_resize();
+  test_gnm_texture_retirement_lifetime();
 
   std::cout << "\nSummary: " << g_checks << " checks, " << g_failures << " failures\n";
   if (g_failures == 0) {

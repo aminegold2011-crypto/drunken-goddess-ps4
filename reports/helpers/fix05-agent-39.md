@@ -140,3 +140,100 @@ Remaining gaps / next probes (not in this slice):
 * **Audio playback:** this service calls `VideoService::preload`/`play`; actual audio output on host/PS4 for these movies depends on the a43/a42/a47 AAC/`AudioOut` path and is covered by those helper slices, not re-verified here beyond `hasAudioTrack()`.
 * **PS4 console/Orbis verification: PENDING/BLOCKED on agent-39.** No Orbis SDK/toolchain on this RDP; only the host OpenH264 software-decode build was built and run. The production PS4 path still needs the Orbis CI build + console run of the movie scripts (the same test binary/flow is host-only; `NOT DG_TARGET_PS4` guard on `add_test`). Provide console evidence (frames presented from real original movies, no crash) before claiming console PASS.
 * **Original runtime comparison:** original Windows shipping build runtime capture of the same three scripts (movie start/end timing, audio presence) was not run here (no interactive original runtime capture); the port numbers are compared against the recovered cooked manifest metadata (85 videos, frame counts/fps/duration/audio flags) and original file hashes, not against captured original-playback timestamps. A capture of original playback timing for `CS_EVENT_END05_00` (9.0 s @30fps, 270 frames) would close that gap.
+
+---
+
+# Round 2 (helper agent-39): GNM device texture lifetime across the production overlay frame boundary
+
+**Base:** `origin/agent-44/fix05` @ `5659cee6` (owner fix05 delivery). **Branch:** `agent-39/help-fix05`.
+**Scope:** `src/render/ps4/ps4_gnm_backend.cpp` + regression tests in `tests/render/test_ps4_gnm_backend.cpp` and `tests/render/test_ps4_video_presenter.cpp`. Does not touch `ps4_video_presenter.{h,cpp}`, `video_service.*`, `movie_presentation_service.*`, `ps4_gnm_device_ps4.cpp` or `runtime_engine.*`.
+
+## Summary
+
+Found and fixed a GPU use-after-free / direct-memory-release hazard in the production PS4 presentation path: the GNM backend destroyed device textures immediately in `destroyTexture()`, even while a GNM frame was open with `GnmTexture` descriptors already copied into the command buffer, and even when submitted flips were still in flight. The production frame order runs the overlay callback (`RuntimeEngine::tick` -> `MoviePresentationService::tick`) **after** the movie draw and **before** `endFrame`, so a fullscreen movie that ends with `KeepOnEnd=false` (or a resumed script that emits `StopMovie`/`Play*Movie`) calls `Ps4VideoPresenter::onVideoClosed()` -> `Renderer::destroyTexture()` -> `sceGnmDirectMemoryRelease()` mid-frame. The fix defers only the **device** release in `Ps4GnmBackend` until `kGnmTextureRetireFrameLag = 2` further frames have been submitted successfully (or `shutdown()`/destructor), while keeping the logical handle erase, `stats().live_textures` and `stats().texture_destroys` semantics unchanged. No presenter or `VideoService` code changes were needed, so all existing presenter/presentation/boot-logo parity tests pass unmodified.
+
+Console/PS4 hardware verification of the real flip timing remains **PENDING** (no PS4 hardware on this RDP); the backend logic is host-tested through `FakeGnmDevice` and the production call path is reproduced by a presenter re-entrancy regression test.
+
+## Findings
+
+1. **Production frame order (confirmed in source on `5659cee6`).**
+   * `src/ps4_app/ps4_runtime_ports.cpp` `stepFrame` and `src/ps4_app/ps4_video_presentation.cpp`: `Ps4VideoPresentation::tick(dt, overlay)` calls `service_->update(dt)` (decode/uploads) and then `presenter_->present(request, overlay)`.
+   * `src/render/ps4/ps4_video_presenter.cpp` `present()` (L248-560): `beginFrame` -> movie `drawRect(texture_)` -> builds `Ps4VideoPresentContext` -> `overlay(*renderer_, context, &overlayError)` (L518) -> `renderer_->endFrame()` (L541). The overlay is called while the frame is open.
+   * `src/ps4_app/ps4_entry.cpp` `RuntimeEntryBridge::handlePortsOverlay` calls `engine->tick(dt)` inside the overlay callback. `RuntimeEngine::Impl::tick` -> `FrameStepper::tick` -> `movie_service->tick(dt)`; when a fullscreen movie ends with `KeepOnEnd=false` (or a resumed VM script emits `StopMovie`/`Play*Movie`), `MoviePresentationService` calls `VideoService::stop()`/`preload()` -> `VideoPlayer::close()` -> `uploader_->onVideoClosed()` -> `Ps4VideoPresenter::onVideoClosed()` (L150-175) -> `renderer_->destroyTexture(texture_)`.
+   * `present()` after the overlay callback only reads `frameFailed`/`lastError_` and calls `endFrame`; state reset in `onVideoClosed()` is therefore safe for the current frame.
+2. **What the old backend did (confirmed on `5659cee6`).**
+   * `Ps4GnmBackend::destroyTexture` called `device_->destroyTexture(handle)` immediately, then erased the map entry.
+   * `Ps4GnmDevicePs4::destroyTexture` (`src/render/ps4/ps4_gnm_device_ps4.cpp` L549) calls `release_texture_resource` -> `release_direct` -> `sceGnmDirectMemoryRelease` immediately.
+   * `Ps4GnmDevicePs4::draw` (L625) copies the live `GnmTexture` (`psdesc->tex = *texture`) into the DCB via `sceGnmCmdAllocInside`; the GPU samples that direct-memory address when the DCB executes after `endFrame` submits it. Releasing the direct memory mid-frame (or between frames while prior flips are still pending) leaves the DCB/GPU referencing freed direct memory (UAF / GPU fault / corrupt movie frames).
+   * The hazard existed both inside an open frame (production overlay path) and between frames: `Ps4GnmDevicePs4::endFrame` submits and flips asynchronously; `GnmFlipQueueState` (`src/render/ps4/ps4_gnm_device.h`) allows `max_pending_flips` 1..2 unretired flips with 3 buffers, so a texture drawn by the last submitted frame may still be sampled by the GPU when `upload()` recreates a texture on a movie size change or a `stop()` happens right after `endFrame`.
+3. **Drain bound used for deferral.** `endFrame` waits while `pending_flips() > max_pending_flips` (`needs_flip_wait()` in `ps4_gnm_device.h`). With `max_pending_flips` in 1..2, after a successful `endFrame` for submitted frame `N`, at most `max_pending_flips` flips remain and FIFO flip completion guarantees frame `N-2`'s flip has completed. Therefore a texture last used by submitted frame `S` is safe to release only after successful `endFrame` of frame `S+2` (`kGnmTextureRetireFrameLag = 2`). `Ps4GnmDevicePs4::shutdown` already waits for all flips (`wait_all_flips_best_effort`), so releasing all retired handles just before `device_->shutdown()` is safe.
+4. **No presenter changes required.** Presenter stats/tests expect `live_textures`/`destroyTexture` results immediately; erasing the logical record immediately in the backend and only deferring the device call preserves every existing presenter/presentation assertion. A renderer-capable capture (`supports_capture=false` on GNM) is not affected.
+
+## Changes
+
+* `src/render/ps4/ps4_gnm_backend.cpp` (L193-227, L275-286, L330, L346-355, L387, L480-501, L569-579, L620-628, L669-700):
+  * `TextureRecord::last_use_serial` (`std::uint64_t`, 0 = never drawn), updated to `submitted_frames_ + 1` on every successful `drawTriangles` that references the texture (the open frame's future submitted-frame serial; conservative if `endFrame` later fails).
+  * `RetiredTexture { device_handle, release_after_frame }` + `kGnmTextureRetireFrameLag = 2` with the production overlay-order / flip-queue rationale comment.
+  * `Ps4GnmBackend::destroyTexture`: erases the logical record and increments `stats_.texture_destroys` immediately. Never-drawn textures (`last_use_serial == 0`) still call `device_->destroyTexture` immediately (preserves the historical contract used by presenter size changes and existing tests). Drawn textures are pushed to `retired_textures_` with `release_after_frame = last_use_serial + 2`.
+  * `endFrame` success path: increments `submitted_frames_` alongside `stats_.frame_index`, then `release_retired_textures()` destroys every retired handle whose `release_after_frame <= submitted_frames_` via `device_->destroyTexture`. Failed device `endFrame` does not advance `submitted_frames_` and does not release retired handles.
+  * `shutdown()`: `release_retired_textures(true)` releases all retired handles through the device **before** `device_->shutdown()`, then clears state; destructor releases any remaining retired handles before `device_` is destroyed. Failed-resize device teardown clears retired handles without calling into the torn-down device (device shutdown owns its resources). `resize()` success keeps retired handles pending (device resize preserves textures and waits flips).
+  * `stats().live_textures` still reflects `textures_.size()` only; `updateTexture`/`drawTriangles` on a destroyed `TextureId` still reject with `invalid texture handle`.
+* `tests/render/test_ps4_gnm_backend.cpp` (`test_gnm_texture_retirement_lifetime`, registered in `main`): new regression function over 7 textures (`0x100`-`0x106`), 6 cases:
+  * `FakeGnmDevice` gains `destroy_texture_calls_in_frame`, `destroy_texture_calls_after_shutdown`, `destroyed_handles` to observe device-side lifetime without changing existing fake behavior/fields.
+  * Case A: draw then `destroyTexture` inside the open frame -> logical `live_textures` 0 / `texture_destroys` 1 immediately, device destroy call count 0, device texture still allocated, handle rejected for further draws; released only after the 3rd `endFrame` (last-use frame 1 + 2).
+  * Case B: destroy between frames after last use -> release after exactly 2 further successful frames.
+  * Case C: a failed `endFrame` does not count toward retirement; release still occurs after frames 8 and 9 (`stats().frame_index` stays 7 on the failure).
+  * Case D: destroy mid-frame on a texture not drawn in the current frame but sampled by the previous submitted frame -> not released while frame open, released after frame 12.
+  * Case E: repeated draws refresh `last_use_serial`; double destroy rejected; release count/timing exact.
+  * Case F: `resize` keeps retired handles; `shutdown()` calls device `destroyTexture` for all retired handles **before** device `shutdown()` (`destroy_texture_calls_after_shutdown == 0`), in handle order; final `destroy_texture_calls_in_frame == 0` across the whole test.
+* `tests/render/test_ps4_video_presenter.cpp` (`test_overlay_closes_movie_reentrant`, registered in `main`): 28 new checks. Drives a configured presenter over the real `Renderer` frame flow (software backend): overlay callback asserts `r.inFrame()` and `ctx.movieVisible`, calls `presenter.onVideoClosed()` mid-frame (the production `MoviePresentationService`/`VideoPlayer::close()` pattern), then verifies `present()` still completes `endFrame` (`frame_index == 1`, not in frame), stats (`overlayCalls=1`, `movieDraws=1`, `closedCalls=1`, `textureDestroys=1`, `presents=1`, `presentFailures=0`, `endFailures=0`), closed state visible to the next tick, and the next `present()` completes frame 2 with `movieSkips=1` and zero live textures.
+* `reports/evidence/fix05/agent39-r2/*.log`: captured host run logs for the 15 test binaries below (text only, no game media).
+* No changes to `src/render/ps4/ps4_video_presenter.{h,cpp}`, `src/render/ps4/ps4_gnm_device_ps4.cpp`, `src/ps4_app/**` or `src/video/**`.
+
+## Verification
+
+Host: Windows, MinGW-w64 g++ 14.2.0, CMake/Ninja, `Release`, `-DDG_BUILD_TESTS=ON -DDG_VIDEO_ENABLE_FFMPEG=OFF -DDG_VIDEO_ENABLE_OPENH264=ON` (pinned v2.6.0 host lib sha256 `a3fe5980000321662d3c3baabe3454ca992315cf4fad069473d7c31115fa0c73`) `-DDG_VIDEO_ENABLE_AAC=ON` (FDK-AAC v2.0.3 host lib sha256 `0e28f4d5e7c3b96d1f4c2c5711f9449bcdad4d384961897ca4a7a973695ffb2e`), worktree `C:\dgps4-a39\work\a39_r2` at base `5659cee6`. Real originals from `DG_VIDEO_ORIGINAL_DIR=C:/dgps4-cache/analysis/video/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie` (85 extracted MP4s, 484,012,981 B); no ffmpeg/ffprobe or prepared uniform720 pack on this RDP, so parity golden/PCM checks that require those stay skipped exactly as in the base logs.
+
+Commands:
+
+```powershell
+cd C:\dgps4-a39\work\a39_r2
+ninja -C build dg_ps4_gnm_tests dg_ps4_video_presenter_tests dg_render_tests dg_software_backend_parity_tests dg_ps4_video_presentation_tests dg_movie_audio_playback_tests dg_ps4_boot_logo_present_tests dg_ps4_movie_command_routing_tests dg_boot_logo_av_integration_tests dg_fix05_av_parity_tests dg_ps4_boot_logo_present_tests dg_ps4_entry_real_flow_tests dg_ps4_runtime_entry_flow_tests dg_ps4_app_tests dg_ps4_runtime_engine_tests dg_ps4_runtime_real_flow_tests dg_runtime_tests
+$env:DG_VIDEO_ORIGINAL_DIR='C:/dgps4-cache/analysis/video/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie'
+.\build\bin\dg_ps4_gnm_tests.exe
+.\build\bin\dg_ps4_video_presenter_tests.exe
+...
+```
+
+Build: clean (`ninja` exit 0; `ps4_gnm_backend.cpp` compiled with `-Wall -Wextra -Wpedantic -std=c++20` with no warnings from the changed code).
+
+| Test binary | Result (log in `reports/evidence/fix05/agent39-r2/`) |
+| --- | --- |
+| `dg_ps4_gnm_tests.exe` | `Summary: 636 checks, 0 failures` / `[PASS] dg_ps4_gnm_tests` (includes the new `test_gnm_texture_retirement_lifetime`: 7 textures, 6 cases) |
+| `dg_ps4_video_presenter_tests.exe` | `Summary: 735 checks, 0 failures` / `[PASS] dg_ps4_video_presenter_tests` (was 707; +28) |
+| `dg_render_tests.exe` | `Summary: 468 checks, 0 failures` / `[PASS] dg_render_tests` |
+| `dg_software_backend_parity_tests.exe` | `software_backend_parity checks=825 failures=0` / `[PASS]` |
+| `dg_ps4_video_presentation_tests.exe` | `Summary: 683 checks, 0 failures` / `[PASS]` |
+| `dg_movie_audio_playback_tests.exe` | `playback_prepared: skipped (DG_VIDEO_MOVIE_DIR not set)`; `playback_originals: logo frames=1946000 grains=7602 sha256=ca3949c3314757d852d583cf57f9c8bd7276e61bba0c37920c0420dfcc2b7ecc`; `checks=9721 failures=0` |
+| `dg_ps4_boot_logo_present_tests.exe` | `dg_ps4_boot_logo_present_tests: PASS checks=126` (real 1920x1080 OpenH264 boot logo: 973 frames, 2433 presents, 1 texture destroy, pass; no log saved in evidence dir) |
+| `dg_ps4_movie_command_routing_tests.exe` | `dg_ps4_movie_command_routing_tests: PASS checks=799` with real originals (42/270/144 frames, real EventScript routing) — see log |
+| `dg_boot_logo_av_integration_tests.exe` | `dg_boot_logo_av_integration_tests: PASS checks=772` (real boot logos EN/JP/SC, movie_00 B-frame, movie_51 no audio) — see log |
+| `dg_fix05_av_parity_tests.exe` | `dg_fix05_av_parity_tests: PASS checks=730 failures=0` (goldens skipped: `DG_FIX05_AV_PARITY_DIR` not set) — see log |
+| `dg_ps4_entry_real_flow_tests.exe` | `dg_ps4_entry_real_flow_tests: PASS ...` |
+| `dg_ps4_runtime_entry_flow_tests.exe` | `dg_ps4_runtime_entry_flow_tests: PASS ...` |
+| `dg_ps4_app_tests.exe` | `dg_ps4_app_tests: all checks passed` |
+| `dg_ps4_runtime_engine_tests.exe` | `dg_ps4_runtime_engine_tests: PASS` |
+| `dg_ps4_runtime_real_flow_tests.exe` | `dg_ps4_runtime_real_flow_tests: all checks passed` |
+| `dg_runtime_tests.exe` | `ALL TESTS PASSED` |
+
+What the new tests prove and what they do not:
+
+* Proven on host: (a) no device texture release is ever issued while a frame is active, even when the production overlay callback closes the movie mid-frame; (b) a texture sampled by frame `S` is released only after successful `endFrame` of `S+2` (with `max_pending_flips` 1..2 semantics per `GnmFlipQueueState`); (c) failed `endFrame` does not retire a frame; (d) never-drawn textures keep immediate release; (e) `shutdown()` flushes retired handles before device shutdown; (f) the presenter tolerates re-entrant `onVideoClosed()` from inside its overlay callback and finishes the current frame; (g) all existing renderer/presenter/video/presentation/boot-logo/A/V parity/routing/runtime host suites pass unchanged on real original media.
+* Not proven here: real hardware GNM/videoout flip completion timing and GPU sampling after `sceGnmDirectMemoryRelease` on a PS4 console (console PENDING); the test fake models frame submission counts and in-frame state, not actual GPU execution. No Orbis build was run on this RDP (no Orbis SDK); the change is portable C++ in shared `ps4_gnm_backend.cpp`, but the Orbis link/console run must be confirmed by the integrator/CI.
+
+## Handoff / Next steps
+
+* Integrate commit on `agent-39/help-fix05` onto `agent-44/fix05` (child of `5659cee6`): only `src/render/ps4/ps4_gnm_backend.cpp`, `tests/render/test_ps4_gnm_backend.cpp`, `tests/render/test_ps4_video_presenter.cpp`, this report and `reports/evidence/fix05/agent39-r2/` logs. Independent of a59/a11/a12/a14/a1/a41 slices (no overlap with those files).
+* PS4 console validation (PENDING): build for Orbis with GNM=ON, run the boot logo (EN/JP/SC) and a fullscreen movie ending with KeepOnEnd=false (e.g. `T_PRERENDER_TOILET_STAIRS_DEATH.mp4` in `CS_EVENT_END05_00`) and a stop/switch path (`CS_Search_FamRoomDocuments`), confirm no GPU fault/crash, no corrupt frames, and record the evidence. If videoout flip semantics differ from `GnmFlipQueueState` on hardware, the single tuning knob is `kGnmTextureRetireFrameLag` (raise to 3 if needed; never below 2 with `max_pending_flips=2`).
+* Note for future presenter/renderer work: `Ps4VideoPresenter::onVideoClosed()` resets `lastContext_`; when it runs inside the overlay callback, `lastContext()` after `present()` reflects the closed state rather than the presented frame. This is cosmetic/telemetry-only (the frame itself completed and `stats_` counters are preserved) and was intentionally left unchanged here.
+* Memory note: at most one retired texture per recently replaced movie frame is retained for 2 frames (e.g. 8 MB for a 1920x1080 RGBA8 movie); `shutdown()`/destructor releases all.
