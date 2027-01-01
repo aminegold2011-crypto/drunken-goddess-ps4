@@ -22,6 +22,7 @@ import argparse
 import hashlib
 import json
 import math
+import re
 import struct
 import sys
 from pathlib import Path
@@ -84,6 +85,14 @@ EVIDENCE_PINS = {
     "analysis/extraction/manifest.part-001.jsonl": (
         4193793,
         "9803edada90463a2082f7dd680e6366155a44605335a093be009adf2ed51f2d1",
+    ),
+    "analysis/input/cooked_input_assets.json": (
+        85085,
+        "183b0a5ae17540b43fe4d90639bb1552c5554a99182eb37507048017a91abe2e",
+    ),
+    "analysis/rev/p16_agent52_input_modifier_probe.json": (
+        86929,
+        "b2c3d5e00f7c7a63210d62373a61109925e949f77225ad90f3c465d9f009e775",
     ),
 }
 
@@ -455,6 +464,271 @@ def set_fam_in_room(prev: bool, new: bool) -> dict:
 
 def set_player_in_fam_room(new: bool) -> dict:
     return {"value": bool(new)}
+
+
+# ---------------------------------------------------------------------------
+# U07 IMC_Search input modifiers (C01 closed, runtime TArray population unknown)
+# ---------------------------------------------------------------------------
+# FInputActionValue: double x@0, y@8, z@0x10; ValueType tag byte@0x18
+# (0 Boolean, 1 Axis1D, 2 Axis2D, 3 Axis3D). IA_Move / IA_Look raw tags are 2,
+# IA_Interact is 0 (UInputAction ValueType +0x40 read at 0x1444c128b).
+# CDO defaults from the constructors pinned in
+# tools/rev/p16_agent52_input_modifier_probe.py (174/174 checks):
+#   DeadZone 0x1444bfe90 Lower=0.2f +0x28, Upper=1.0f +0x2c, Type=1 +0x30
+#   Scalar 0x1444bffe0 X=Y=Z=1.0 double +0x28/+0x30/+0x38
+#   Negate 0x1444bff10 bX=bY=bZ=true +0x28/+0x29/+0x2a
+#   SwizzleAxis 0x1444c0130 Order=0 (YXZ) +0x28
+#   LookSettings 0x144d0ea10 Device=0 (Mouse) +0x28
+# LookSettings state owner is BCS_GameUserSettings (ctor 0x144d0e3f0): indices
+# +0x1d4/+0x1d8 initialized 5/5, invert bytes +0x1e8/+0x1e9 false, sensitivity
+# TArrays +0xd8/+0xe8 not populated by the ctor (both empty at CDO -> 1.0f).
+# Runtime population of the TArrays was not recovered; LookSettings vectors
+# with explicit non-empty tables are labelled configured_test_only.
+
+def _d64_bits(x: float) -> str:
+    return struct.pack("<d", float(x)).hex()
+
+
+def _f32_div(a: float, b: float) -> float:
+    if b == 0.0:
+        if a == 0.0:
+            return float("nan")
+        return math.copysign(float("inf"), a) * math.copysign(1.0, b)
+    return f32(a / b)
+
+
+def _x86_maxss(a: float, b: float) -> float:
+    if math.isnan(a) or math.isnan(b):
+        return b
+    return a if a > b else b
+
+
+def _x86_minss(a: float, b: float) -> float:
+    if math.isnan(a) or math.isnan(b):
+        return b
+    return a if a < b else b
+
+
+def _sign_finish(value: float, ref: float) -> float:
+    if ref > 0.0:
+        return value
+    if ref == 0.0:
+        return 0.0
+    return -value
+
+
+def _dz_axial_component(cf: float, lower: float, inv_range: float) -> float:
+    abs_cf = abs(cf)
+    m = f32(abs_cf - lower)
+    clamped = _x86_maxss(m, 0.0)
+    scale = f32(clamped * inv_range)
+    scale = _x86_minss(scale, 1.0)
+    return _sign_finish(scale, cf)
+
+
+def _dz_radial_scale(len_f: float, lower: float, upper: float) -> float:
+    rng = f32(upper - lower)
+    d = f32(len_f - lower)
+    d = _x86_maxss(d, 0.0)
+    scale = _f32_div(d, rng)
+    scale = _x86_minss(scale, 1.0)
+    return _sign_finish(scale, len_f)
+
+
+def _dz_unscaled_scale(len_f: float, lower: float, upper: float) -> float:
+    if not (len_f >= lower):
+        return 0.0
+    scale = _x86_minss(upper, len_f)
+    return _sign_finish(scale, len_f)
+
+
+def _dz_unscaled_scalar(cf: float, lower: float, upper: float) -> float:
+    abs_cf = abs(cf)
+    if not (abs_cf >= lower):
+        return 0.0
+    scale = _x86_minss(upper, abs_cf)
+    return _sign_finish(scale, cf)
+
+
+def _normalized_dir(inp, dims: int):
+    norm2 = inp[0] * inp[0] + inp[1] * inp[1]
+    if dims == 3:
+        norm2 += inp[2] * inp[2]
+    if norm2 == 1.0:
+        return [inp[0], inp[1], inp[2]]
+    if norm2 >= 1e-8:
+        inv = 1.0 / math.sqrt(norm2)
+        return [inp[0] * inv, inp[1] * inv, inp[2] * inv]
+    return [0.0, 0.0, 0.0]
+
+
+def _apply_dead_zone(lower, upper, dz_type: int, inp):
+    x, y, z, tag = inp
+    if tag == 0:
+        return (x, y, z, tag)
+    if dz_type == 0:
+        inv_range = _f32_div(1.0, f32(upper - lower))
+        cfx, cfy, cfz = f32(x), f32(y), f32(z)
+        return (
+            float(_dz_axial_component(cfx, lower, inv_range)),
+            float(_dz_axial_component(cfy, lower, inv_range)),
+            float(_dz_axial_component(cfz, lower, inv_range)),
+            3,
+        )
+    if dz_type in (1, 2):
+        radial = dz_type == 1
+        if tag == 3:
+            d = _normalized_dir((x, y, z), 3)
+            len_f = f32(math.sqrt(x * x + y * y + z * z))
+            scale = _dz_radial_scale(len_f, lower, upper) if radial else _dz_unscaled_scale(len_f, lower, upper)
+            sd = float(scale)
+            return (d[0] * sd, d[1] * sd, d[2] * sd, 3)
+        if tag == 2:
+            d = _normalized_dir((x, y, 0.0), 2)
+            len_f = f32(math.sqrt(x * x + y * y))
+            scale = _dz_radial_scale(len_f, lower, upper) if radial else _dz_unscaled_scale(len_f, lower, upper)
+            sd = float(scale)
+            return (d[0] * sd, d[1] * sd, 0.0, 3)
+        cf = f32(x)
+        if radial:
+            rng = f32(upper - lower)
+            af = abs(cf)
+            dd = _x86_maxss(f32(af - lower), 0.0)
+            s = _x86_minss(_f32_div(dd, rng), 1.0)
+            scale = _sign_finish(s, cf)
+        else:
+            scale = _dz_unscaled_scalar(cf, lower, upper)
+        return (float(scale), y, z, 3)
+    return (x, y, z, 3)
+
+
+def _apply_negate(bx: bool, by: bool, bz: bool, inp):
+    x, y, z, _tag = inp
+    return (
+        x * (-1.0 if bx else 1.0),
+        y * (-1.0 if by else 1.0),
+        z * (-1.0 if bz else 1.0),
+        3,
+    )
+
+
+def _apply_scalar(sx: float, sy: float, sz: float, inp):
+    x, y, z, tag = inp
+    if tag == 0:
+        return (x, y, z, tag)
+    return (x * sx, y * sy, z * sz, 3)
+
+
+def _apply_swizzle(order: int, inp):
+    x, y, z, tag = inp
+    if order == 0:
+        ox, oy, oz = y, x, z
+    elif order == 1:
+        ox, oy, oz = z, y, x
+    elif order == 2:
+        ox, oy, oz = x, z, y
+    elif order == 3:
+        ox, oy, oz = y, z, x
+    elif order == 4:
+        ox, oy, oz = z, x, y
+    else:
+        ox, oy, oz = x, y, z
+    if tag in (0, 1):
+        oy = 0.0
+        oz = 0.0
+    elif tag == 2:
+        oz = 0.0
+    return (ox, oy, oz, tag)
+
+
+def _look_sensitivity_value(mouse_vals, pad_vals, mouse_index, pad_index, gamepad: bool) -> float:
+    vals = pad_vals if gamepad else mouse_vals
+    idx = pad_index if gamepad else mouse_index
+    if idx > 10:
+        idx = 10
+    if idx < 1:
+        idx = 1
+    element = idx - 1
+    if element >= len(vals):
+        return 1.0
+    return f32(vals[element])
+
+
+def _apply_look_settings(available, device, mouse_vals, pad_vals, mouse_index,
+                         pad_index, mouse_invert, pad_invert, inp):
+    x, y, z, tag = inp
+    if not available:
+        return (x, y, z, tag)
+    gamepad = device == 1
+    sens = _look_sensitivity_value(mouse_vals, pad_vals, mouse_index, pad_index, gamepad)
+    invert = pad_invert if gamepad else mouse_invert
+    factor = -1.0 if invert else 1.0
+    ox = x * float(sens)
+    y_factor = f32(f32(factor) * f32(sens))
+    oy = y * float(y_factor)
+    oz = z
+    if tag in (0, 1):
+        oy = 0.0
+        oz = 0.0
+    elif tag == 2:
+        oz = 0.0
+    return (ox, oy, oz, tag)
+
+
+def _normalize_look_state(spec: dict | None) -> dict:
+    spec = spec or {}
+    return {
+        "available": bool(spec.get("available", True)),
+        "mouse_values": [f32(v) for v in spec.get("mouse_values", [])],
+        "gamepad_values": [f32(v) for v in spec.get("gamepad_values", [])],
+        "mouse_index": int(spec.get("mouse_index", 5)),
+        "gamepad_index": int(spec.get("gamepad_index", 5)),
+        "mouse_invert": bool(spec.get("mouse_invert", False)),
+        "gamepad_invert": bool(spec.get("gamepad_invert", False)),
+    }
+
+
+def input_modifier_chain(chain: list, raw, look: dict | None = None) -> dict:
+    """Apply one IMC modifier chain (serialized order) to a raw FInputActionValue."""
+    state = _normalize_look_state(look)
+    val = (float(raw[0]), float(raw[1]), float(raw[2]), int(raw[3]))
+    for mod in chain:
+        kind = mod["kind"]
+        if kind == "DeadZone":
+            val = _apply_dead_zone(
+                f32(mod.get("lower", 0.2)), f32(mod.get("upper", 1.0)),
+                int(mod.get("type", 1)), val)
+        elif kind == "Scalar":
+            val = _apply_scalar(mod.get("x", 1.0), mod.get("y", 1.0),
+                                mod.get("z", 1.0), val)
+        elif kind == "SwizzleAxis":
+            val = _apply_swizzle(int(mod.get("order", 0)), val)
+        elif kind == "Negate":
+            val = _apply_negate(mod.get("x", True), mod.get("y", True),
+                                mod.get("z", True), val)
+        elif kind == "LookSettings":
+            val = _apply_look_settings(
+                state["available"], int(mod.get("device", 0)),
+                state["mouse_values"], state["gamepad_values"],
+                state["mouse_index"], state["gamepad_index"],
+                state["mouse_invert"], state["gamepad_invert"], val)
+        else:
+            raise ValueError("unknown modifier kind %r" % (kind,))
+    return {
+        "x": val[0], "y": val[1], "z": val[2], "tag": int(val[3]),
+        "bits": [_d64_bits(val[0]), _d64_bits(val[1]), _d64_bits(val[2])],
+    }
+
+
+def input_action_sum(components: list) -> dict:
+    """Sum IA_Move / IA_Look modified components as evaluate_controls does."""
+    sx = 0.0
+    sy = 0.0
+    for comp in components:
+        got = input_modifier_chain(comp["chain"], comp["raw"], comp.get("look_settings"))
+        sx += got["x"]
+        sy += got["y"]
+    return {"x": sx, "y": sy, "bits": [_d64_bits(sx), _d64_bits(sy)]}
 
 
 # ---------------------------------------------------------------------------
@@ -1418,6 +1692,124 @@ def validate_evidence(root: Path) -> dict:
             if not (tex.get("width") == 512 and tex.get("height") == 1 and tex.get("converted_bytes") == 99 and tex.get("sha256") == "11d671d5d086cae69529b514cf18059b3986ce21e9cc0e1b23d977989b2d424e"):
                 errors.append("nogradient_texture_mismatch")
 
+    # U07 IMC_Search input modifiers: recompute cooked manifest digests and
+    # cross-check the agent-52 static probe evidence (C01 closed).
+    cooked_path = root / "analysis/input/cooked_input_assets.json"
+    probe_path = root / "analysis/rev/p16_agent52_input_modifier_probe.json"
+    if cooked_path.is_file():
+        cj = json.loads(cooked_path.read_text(encoding="utf-8"))
+        b0 = cj.get("source_batches", [{}])[0]
+        raw_sha = b0.get("raw_dump_sha256", "")
+        matches = [a for a in cj.get("assets", [])
+                   if a.get("package") == "/Game/Bacchus/Gameplay/Input/IMC_Search"]
+        u07 = {"raw_dump_sha256": raw_sha, "imc_search_matches": len(matches)}
+        if raw_sha != "f82946fecf35ab51642897cd6570f75ed747219c63a0fa25f69e457ad7d28ff0":
+            errors.append("u07_raw_dump_sha")
+        if len(matches) != 1:
+            errors.append("u07_imc_search_lookup")
+        else:
+            asset = matches[0]
+            exports = asset.get("exports", [])
+            exports_norm = [
+                {"index": e.get("export_index"), "name": e.get("name"),
+                 "class": e.get("class"), "properties": e.get("properties", [])}
+                for e in exports
+            ]
+            exports_digest = hashlib.sha256(
+                json.dumps(exports_norm, ensure_ascii=False, sort_keys=True,
+                           separators=(",", ":")).encode("utf-8")).hexdigest()
+            mappings = []
+            imc = next((e for e in exports if e.get("name") == "IMC_Search"), None)
+            if imc is not None:
+                for prop in imc.get("properties", []):
+                    if prop.get("name") != "DefaultKeyMappings":
+                        continue
+                    for item in prop.get("value", {}).get("Mappings", {}).get("items", []):
+                        action_ref = item.get("Action", "")
+                        am = re.search(r"\.([^.'\"]+)'", action_ref)
+                        action = am.group(1) if am else action_ref
+                        mods = []
+                        for ref in item.get("Modifiers", {}).get("items", []):
+                            mm = re.search(r":([^']+)'", ref)
+                            mods.append(mm.group(1) if mm else ref)
+                        mappings.append({
+                            "action": action,
+                            "key": item.get("Key", {}).get("KeyName"),
+                            "modifiers": mods,
+                            "triggers": item.get("Triggers", {}).get("count"),
+                            "behavior": item.get("SettingBehavior"),
+                        })
+            mappings_digest = hashlib.sha256(
+                json.dumps(mappings, ensure_ascii=False, sort_keys=True,
+                           separators=(",", ":")).encode("utf-8")).hexdigest()
+            by_name = {e.get("name"): e for e in exports}
+            ls0 = by_name.get("BCS_InputModifier_LookSettings_0", {}).get("properties", [])
+            ls1 = by_name.get("BCS_InputModifier_LookSettings_1", {}).get("properties", [])
+            neg0 = by_name.get("InputModifierNegate_0", {}).get("properties", [])
+            modifier_names = [
+                "BCS_InputModifier_LookSettings_0", "InputModifierDeadZone_0",
+                "InputModifierDeadZone_1", "InputModifierNegate_1",
+                "InputModifierNegate_2", "InputModifierNegate_3",
+                "InputModifierNegate_4", "InputModifierScalar_0",
+                "InputModifierSwizzleAxis_0", "InputModifierSwizzleAxis_1",
+                "InputModifierSwizzleAxis_2", "InputModifierSwizzleAxis_3",
+            ]
+            empty_modifiers = sorted(
+                name for name in modifier_names
+                if name in by_name and not by_name[name].get("properties"))
+            u07.update({
+                "export_count": len(exports),
+                "cooked_class": asset.get("cooked_class"),
+                "primary_export_index": asset.get("primary_export_index"),
+                "exports_digest": exports_digest,
+                "mapping_count": len(mappings),
+                "mappings_digest": mappings_digest,
+                "looksettings_0_props": ls0,
+                "looksettings_1_props": ls1,
+                "negate_0_props": neg0,
+                "empty_modifiers": empty_modifiers,
+                "mapping_chains": [
+                    {"key": m["key"], "modifiers": m["modifiers"]} for m in mappings
+                ],
+            })
+            if (len(exports) != 15 or asset.get("cooked_class") != "InputMappingContext"
+                    or asset.get("primary_export_index") != 2):
+                errors.append("u07_imc_identity")
+            if exports_digest != "827e06decc4c0be432c49632f916515d31ea7ba35e1791992fd46cf03d031ac3":
+                errors.append("u07_exports_digest")
+            if len(mappings) != 15 or mappings_digest != "0cee87bed71e64ec21786e768fa48602cebbba4b7ed61ffcbbfbd23268ade50c":
+                errors.append("u07_mappings_digest")
+            if ls0 != [] or ls1 != [{"name": "Device", "type": "EnumProperty",
+                                     "value": "EBCS_LookInputDevice::Gamepad"}]:
+                errors.append("u07_looksettings_devices")
+            if neg0 != [{"name": "bX", "type": "BoolProperty", "value": False},
+                        {"name": "bZ", "type": "BoolProperty", "value": False}]:
+                errors.append("u07_negate0_flags")
+            if len(empty_modifiers) != 12 or len(by_name) != 15:
+                errors.append("u07_empty_modifiers")
+        facts["u07_input_modifiers"] = u07
+    if probe_path.is_file():
+        pj = json.loads(probe_path.read_text(encoding="utf-8"))
+        pr = pj.get("result", {})
+        probe_summary = {
+            "schema": pj.get("schema"),
+            "checks_total": pr.get("checks_total"),
+            "checks_passed": pr.get("checks_passed"),
+            "failed": pr.get("failed"),
+            "by_kind": pr.get("by_kind"),
+            "model_vectors": len(pj.get("model_vectors", [])),
+            "configured_test_only": sorted(
+                v["id"] for v in pj.get("model_vectors", []) if v.get("configured_test_only")),
+        }
+        facts.setdefault("u07_input_modifiers", {})["probe"] = probe_summary
+        if (probe_summary["checks_total"] != 174 or probe_summary["checks_passed"] != 174
+                or probe_summary["failed"] != [] or probe_summary["model_vectors"] != 30
+                or probe_summary["configured_test_only"] != [
+                    "imc_rightstick_configured_testonly", "look_mouse_configured_testonly"]):
+            errors.append("u07_probe_summary")
+    else:
+        errors.append("missing:analysis/rev/p16_agent52_input_modifier_probe.json")
+
     if loc_path.is_file():
         lj = json.loads(loc_path.read_text(encoding="utf-8"))
         loc_keys = {e.get("key") for e in lj.get("entries", [])}
@@ -1551,6 +1943,78 @@ def build_vectors() -> list[dict]:
     vs.append(_v("U06_set_fam_change_broadcast", "U06", "set_fam_in_room", {"prev": False, "new": True}, set_fam_in_room(False, True)))
     vs.append(_v("U06_set_fam_no_change", "U06", "set_fam_in_room", {"prev": True, "new": True}, set_fam_in_room(True, True)))
     vs.append(_v("U06_set_player_raw", "U06", "set_player_in_fam_room", {"new": False}, set_player_in_fam_room(False)))
+
+    # U07 IMC_Search input modifiers (C01 closed; 28 chains + 2 action sums)
+    u07_sw0 = {"kind": "SwizzleAxis", "order": 0}
+    u07_neg_all = {"kind": "Negate", "x": True, "y": True, "z": True}
+    u07_neg_y = {"kind": "Negate", "x": False, "y": True, "z": False}
+    u07_dz = {"kind": "DeadZone"}
+    u07_scalar1 = {"kind": "Scalar", "x": 1.0, "y": 1.0, "z": 1.0}
+    u07_look_mouse = {"kind": "LookSettings", "device": 0}
+    u07_look_pad = {"kind": "LookSettings", "device": 1}
+    u07_cfg_table = [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0]
+    u07_cfg_look = {
+        "available": True,
+        "mouse_values": u07_cfg_table,
+        "gamepad_values": u07_cfg_table,
+        "mouse_index": 10,
+        "gamepad_index": 3,
+        "mouse_invert": True,
+        "gamepad_invert": False,
+    }
+    u07_chain_cases = [
+        ("imc_W_tag2", [u07_sw0], (1.0, 0.0, 0.0, 2), None),
+        ("imc_S_tag2", [u07_sw0, u07_neg_all], (1.0, 0.0, 0.25, 2), None),
+        ("imc_A_tag2", [u07_neg_all], (1.0, 0.0, 0.25, 2), None),
+        ("imc_D_tag2", [], (1.0, 0.0, 0.0, 2), None),
+        ("imc_leftstick_default", [u07_dz, u07_scalar1], (0.5, -0.25, 0.0, 2), None),
+        ("imc_rightstick_default", [u07_neg_y, u07_dz, u07_look_pad], (0.25, 0.5, 0.0, 2), None),
+        ("imc_mouse_default", [u07_look_mouse], (3.0, -4.0, 0.5, 2), None),
+        ("imc_E_tag0", [], (1.0, 2.0, 3.0, 0), None),
+        ("look_mouse_configured_testonly", [u07_look_mouse], (2.0, -4.0, 6.0, 3), u07_cfg_look),
+        ("imc_rightstick_configured_testonly", [u07_neg_y, u07_dz, u07_look_pad], (0.25, 0.5, 0.0, 2), u07_cfg_look),
+        ("look_null_settings_tag2", [u07_look_mouse], (1.25, -2.5, 3.75, 2), {"available": False}),
+        ("look_default_tag1", [u07_look_mouse], (1.5, -2.0, 3.0, 1), None),
+        ("look_empty_index0", [u07_look_mouse], (1.0, 2.0, 3.0, 3), {"mouse_index": 0, "gamepad_index": 11}),
+        ("negate_tag0_to_3", [u07_neg_y], (1.0, 2.0, 3.0, 0), None),
+        ("scalar_tag0_copy", [{"kind": "Scalar", "x": 2.0, "y": 3.0, "z": 4.0}], (1.0, 2.0, 3.0, 0), None),
+        ("scalar_tag2_scale", [{"kind": "Scalar", "x": 2.0, "y": 0.5, "z": -1.0}], (1.5, -4.0, 3.0, 2), None),
+        ("swizzle_tag0_mask", [{"kind": "SwizzleAxis", "order": 1}], (1.0, 2.0, 3.0, 0), None),
+        ("swizzle_tag2_mask", [{"kind": "SwizzleAxis", "order": 2}], (1.0, 2.0, 3.0, 2), None),
+        ("swizzle_order3_tag3", [{"kind": "SwizzleAxis", "order": 3}], (1.0, 2.0, 3.0, 3), None),
+        ("swizzle_order4_tag3", [{"kind": "SwizzleAxis", "order": 4}], (1.0, 2.0, 3.0, 3), None),
+        ("swizzle_order5_identity", [{"kind": "SwizzleAxis", "order": 5}], (1.0, 2.0, 3.0, 3), None),
+        ("deadzone_tag0_copy", [u07_dz], (1.0, 2.0, 3.0, 0), None),
+        ("deadzone_tag1_radial", [u07_dz], (0.5, -0.25, 0.75, 1), None),
+        ("deadzone_tag2_radial_inside", [u07_dz], (0.3, 0.4, 0.5, 2), None),
+        ("deadzone_tag3_radial_unit", [u07_dz], (0.6, 0.8, 0.0, 3), None),
+        ("deadzone_axial_type0", [{"kind": "DeadZone", "type": 0}], (0.5, -0.25, 1.5, 2), None),
+        ("deadzone_unscaled_type2", [{"kind": "DeadZone", "type": 2}], (0.3, 0.4, 0.0, 2), None),
+        ("deadzone_type3_passthrough", [{"kind": "DeadZone", "type": 3}], (1.0, 2.0, 3.0, 2), None),
+    ]
+    for vid, chain, raw, look in u07_chain_cases:
+        inp = {"chain": chain, "raw": list(raw)}
+        if look is not None:
+            inp["look_settings"] = look
+        if vid.endswith("_configured_testonly"):
+            inp["configured_test_only"] = True
+        vs.append(_v("U07_" + vid, "U07", "input_modifier_chain", inp,
+                     input_modifier_chain(chain, raw, look)))
+    u07_sum_cases = [
+        ("combined_move_w_d_leftstick", [
+            {"chain": [u07_sw0], "raw": [1.0, 0.0, 0.0, 2]},
+            {"chain": [], "raw": [1.0, 0.0, 0.0, 2]},
+            {"chain": [u07_dz, u07_scalar1], "raw": [0.5, -0.25, 0.0, 2]},
+        ]),
+        ("combined_look_mouse_rightstick", [
+            {"chain": [u07_look_mouse], "raw": [3.0, -4.0, 0.5, 2]},
+            {"chain": [u07_neg_y, u07_dz, u07_look_pad], "raw": [0.25, 0.5, 0.0, 2]},
+        ]),
+    ]
+    for vid, comps in u07_sum_cases:
+        inp = {"components": comps}
+        vs.append(_v("U07_" + vid, "U07", "input_action_sum", inp,
+                     input_action_sum(comps)))
 
     # U08
     for name, dx, dy, fwd, dis, exp in [
@@ -1881,7 +2345,7 @@ def main(argv: list[str] | None = None) -> int:
         print("CHECK OK: %s sha256=%s" % (VECTORS_REL, hashlib.sha256(text.encode("utf-8")).hexdigest()))
     if not ok:
         print("EVIDENCE FAIL: " + "; ".join(ev["errors"]))
-    for u in ("U01", "U02", "U03", "U04", "U05", "U06", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21"):
+    for u in ("U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21"):
         if u not in doc["vectors_by_u"]:
             print("MISSING VECTORS FOR " + u)
             ok = False

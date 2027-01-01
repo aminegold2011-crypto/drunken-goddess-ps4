@@ -11,7 +11,7 @@ and maps each finding to the recovered dossier (p06 search U01-U21, p07 scoring
 H1-H10/U01-U20, p08 Fam runtime/rule-0010/manifest-gaps/open-blockers).
 
 Baseline inventory: `analysis/gameplay/p16_agent57_cleanroom_inventory.json`
-(sha256 `4f8574f7cac31d3a2c255ac5be63b37cae5e922e8fb5516c7cae0444f8e05889`),
+(sha256 `767ab94e09109b174ef797baa8b53c984fe3d03628c130641a2dfc6cefe893c4`),
 generated deterministically by `tools/gameplay/p16_agent57_cleanroom_audit.py`
 at baseline commit `0b1f53703fc81e9db1e57f6b3ee78656155089d7`
 (`origin/agent-60/p16`, 2026-12-30T11:02:01Z).
@@ -56,9 +56,10 @@ committed source files and the three committed recovered JSON dossiers.
   `0b1f53703fc81e9db1e57f6b3ee78656155089d7` (working tree clean before this audit).
 - Recovered dossiers pinned by sha256 in the inventory:
   - `analysis/gameplay/search_rules_recovered.json`
-    `e83403799235707d7496d655d6f12aa9b1836087945d88b2fd19f4202a84d9eb` (73,709 B)
+    `bec992e9f0562d982589718c8dff505b9f2a4962aaf2fef1db0b295608d89360` (82,740 B)
     (refreshed after agent-52 C03 ctor `0x14448f6f0` closure + U10/U06
-    updates; p06 U17 findings now resolve as `recovered`)
+    updates and then U07/C01 input-modifier recovery: `SRCH-UNRES-U07` now
+    resolves as `recovered_with_caveats` / `update_stale_fact`; 14 oracle pins)
   - `analysis/gameplay/scoring_recovered.json`
     `4dd09a445f1672f57a3f031dd1e77973bb3fcfad483d22ec765eb89af6aa8341` (80,687 B)
     (refreshed after agent-45 resolved p07 U18 `MakeSignedNumberText` comma
@@ -124,9 +125,11 @@ python -m pytest tests/gameplay/test_p16_agent57_cleanroom_audit.py -q
    `host_policy`, `reference_only`, `synthetic`, `todo`, `provisional`,
    `unconfirmed`, `fallback`, `assumption`, `heuristic`, `stub`, `hardcoded`,
    `not_implemented`, `reconstruction`) over all target lines. Lines not claimed
-   by a finding must match one of 9 explicit allowlist rules (JSON default-value
+   by a finding must match an explicit allowlist rule (JSON default-value
    helpers, error strings, telemetry field names, section banners, confidence
-   stringifier, fallback telemetry, "never invents a fallback" policy). Any
+   stringifier, fallback telemetry, "never invents a fallback" policy,
+   host-test SplitMix64 note, and recovered-slice caveat notes; 16 rules in the
+   baseline inventory, 17 in the tool after the U07 TArray-caveat note). Any
    leftover is emitted under `generic_sweep.unclassified` and is expected to be
    zero.
 
@@ -136,13 +139,13 @@ python -m pytest tests/gameplay/test_p16_agent57_cleanroom_audit.py -q
 
 | Module | Findings | `replace_with_recovered` | `update_stale_fact` | `keep_explicit_blocker` | `verify_against_recovered` | `remove_clean_room` |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `search` | 70 | 29 | 29 | 1 | 9 | 2 |
+| `search` | 70 | 29 | 30 | 0 | 9 | 2 |
 | `scoring` | 74 | 23 | 35 | 11 | 3 | 2 |
 | `result_ui` | 8 | 3 | 1 | 0 | 4 | 0 |
 | `session` | 49 | 1 | 5 | 27 | 14 | 2 |
 | `fam` | 26 | 1 | 6 | 9 | 6 | 4 |
 | `data_model` | 4 | 1 | 0 | 0 | 3 | 0 |
-| **Total** | **231** | **58** | **76** | **48** | **39** | **10** |
+| **Total** | **231** | **58** | **77** | **47** | **39** | **10** |
 
 Severity: high 77, medium 122, low 27, info 5.
 
@@ -152,7 +155,7 @@ fallback_behavior 7, disabled_asset 3, manifest_gap 2, hook_boundary 1.
 
 Mapped rule families: p06 search 69 findings, p07 scoring 75, p08 Fam 25,
 unmapped (session/Fam headers/result UI) 62. Recovered status distribution:
-recovered 44, resolved 48, recovered_with_caveats 21, partial 31, blocker 13,
+recovered 44, resolved 48, recovered_with_caveats 22, partial 31, blocker 12,
 recovered_missing_asset_resolved 3, manifest-gap summary 5, blocked loop default
 2, disabled placeholder 2, unmapped 62.
 
@@ -162,7 +165,7 @@ All recovered dossier items have at least one mapped finding:
 
 - **p06 search U01-U21** - 21/21. Statuses: recovered U01, U02, U03, U06, U09,
   U10, U13, U15, U16, U17, U20; recovered_missing_asset_resolved U14;
-  recovered_with_caveats U04, U05, U08, U11, U12, U18, U19, U21; blocker U07.
+  recovered_with_caveats U04, U05, U07, U08, U11, U12, U18, U19, U21.
 - **p07 scoring** - 30/30 (H1-H10 and U01-U20). Resolved H1-H5, H7, H8 and
   U01-U09, U15, U18; partial H6, H9, H10 and U10-U14, U16, U17, U19, U20.
 - **p08 Fam** — `rule_0010` (resolved disabled placeholder),
@@ -224,9 +227,15 @@ High-severity findings (all mapped to p06):
   level win-count mirror). Use p06 fixed spots (Gold/Silver -> WallMirror,
   Ice01-03 -> ToiletMirror; 5 guaranteed), recovered rabbit/memo transitions and
   save fields; recent history cap 5 from `ReadFromSaveData 0x144e31ec0`.
-- **U07 remains explicit blocker**: `SRCH-UNRES-U07` at
-  `search_collection.cpp:480` (IMC input modifier parameters), action
-  `keep_explicit_blocker`.
+- **U07 recovered with caveat**: `SRCH-UNRES-U07` at
+  `search_collection.cpp:480` (IMC input modifier parameters), `recovered_status`
+  `recovered_with_caveats`, action `update_stale_fact`. Agent-52 closed C01
+  statically (probe 174/174 checks, 24 exe windows) and by host emulation
+  (25,052 checks / 0 mismatches) for the IMC_Search chains and modifier
+  `ModifyRawValue` math; the unresolved entry now documents the recovered
+  semantics and the remaining caveat (runtime population of the LookSettings
+  sensitivity TArrays `+0xd8`/`+0xe8` is unknown; CDO arrays empty => 1.0f
+  fallback and invert false).
 - `search_collection_data.inc:4074` `catalog.limitations` still repeats b10-era
   stale claims (Kismet not disassembled, PropertyBag floats not decoded, Base
   FText unresolved, EVENT_060 missing).
@@ -359,7 +368,7 @@ High-severity findings (all mapped to p06):
 | Gap | Module | Summary | Handoff |
 | --- | --- | --- | --- |
 | `GAP-FAM-RPMODEL` | fam | p08 recovered runtime rules (eligibility, weight scaling, weighted picker, selector, combiner, activation, gauge, blessing, femme, lock_random_trick_type, costs, alcohol_max, cutin_conditions, script_flow) not ported to C++; only Python model/dossier exists | agent-15 + agent-60 |
-| `GAP-SEARCH-RULES` | search | baseline still uses SplitMix64 host RNG, reference challenge policy, `@text:Base` glass token, `data_move_speed_known=false`, U01-U21 unresolved table | agent-1 + agent-60 |
+| `GAP-SEARCH-RULES` | search | baseline still uses SplitMix64 host RNG, reference challenge policy, `@text:Base` glass token, `data_move_speed_known=false`, U01-U21 unresolved table; U07 IMC_Search modifier semantics are now recovered with the runtime sensitivity-TArray population caveat (CDO 1.0f fallback) | agent-1 + agent-60 |
 | `GAP-SCORING-RULES` | scoring | baseline still defaults `use_money=true`, `cumulative_hypothesis_=true`, provisional display key, H1-H10/U01-U20 hypotheses; recovered `scoring_recovered.{h,cpp}` exists on `agent-36/help-p16` @ `c09d52a` (408/408) but not merged | agent-36 + agent-60 |
 | `GAP-RESULT-UI` | result_ui | `scoring_ui` still clears `+28`, leaves row Collapsed, resolves text via `fallback_en`, treats choice UseMoney/cost as unresolved | agent-48 + agent-4 + agent-36 |
 
@@ -394,6 +403,17 @@ Commands run at baseline `0b1f537`:
   `SRCH-UNRES-U17` / `SRCH-U17-REMAIN` / `SRCH-REMAIN-01` are now `recovered`,
   and `SCOR-HYPO-H5` / `SCOR-UNRES-U05` / `SCOR-EV-LP` / `SCOR-H-LPRESOLVED`
   are `resolved`; summary counts updated above.
+- Agent-52 refresh after p06 U07/C01 closure (surgical update of the pinned
+  baseline inventory; target-file anchors and hashes remain the `0b1f537`
+  baseline): `analysis/gameplay/p16_agent57_cleanroom_inventory.json` sha256
+  `767ab94e09109b174ef797baa8b53c984fe3d03628c130641a2dfc6cefe893c4`
+  (270,625 B). `SRCH-UNRES-U07` is now `recovered_with_caveats` /
+  `update_stale_fact`; `by_action` `keep_explicit_blocker` 48 -> 47 and
+  `update_stale_fact` 76 -> 77; `by_recovered_status` `blocker` 13 -> 12 and
+  `recovered_with_caveats` 21 -> 22. `SRCH-HDR-RECON`, `SRCH-EV-STOOL`
+  next-probe, `GAP-SEARCH-RULES` and the pinned `search_rules_recovered.json`
+  source hash/bytes were updated to the new dossier; the dynamic resolution
+  prefix bug (`p0:` instead of `p06`/`p07`) was fixed in the tool.
 - `--check` at the baseline target snapshot with current dossiers ->
   `OK: analysis/gameplay/p16_agent57_cleanroom_inventory.json matches current scan (findings=231, unclassified=0)`.
   In the merged tree, `--diff` reports drifted target files from other helper
@@ -421,8 +441,9 @@ Commands run at baseline `0b1f537`:
 3. Agent-1: replace SplitMix64 with p06 U02 LCG, port U09 counter, U10
    skip/advance gates, U13 speeds, U14 unreachable branch handling, U16 literal
    `"1"` label, U06 serialized bool, U17 Op=Equal Value=1, U20 key transitions
-   and agent-58 save fields; keep U07 IMC blocker explicit and update
-   `unresolved_mechanics()`/evidence rows.
+   and agent-58 save fields; port U07 IMC_Search modifier semantics (agent-52
+   probe/oracle vectors) with the runtime sensitivity-TArray population caveat
+   explicit and update `unresolved_mechanics()`/evidence rows.
 4. Agent-15: port the 14 p08 `runtime_model` sections from
    `tools/gameplay/fam_runtime_model.py` into `src/gameplay/fam_*`; retain only
    genuine p08 open blockers (blueprint bodies, engine media flipbook, chooser

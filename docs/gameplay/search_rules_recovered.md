@@ -12,16 +12,17 @@
 This dossier replaces the unresolved defaults/hooks for `U01`–`U21` recorded in
 `reports/tasks/g03.md` with behavior recovered from the original shipping
 Windows executable, its cooked data, and emulation of the original x86-64
-bodies. Every item has either recovered rules with exe addresses, pseudocode,
-data chain, and deterministic vectors, or an explicit blocker with a next probe.
+bodies. Every item has recovered rules with exe addresses, pseudocode, data
+chain, and deterministic vectors; residual unknowns are recorded as explicit
+caveats with next probes.
 
 Results at a glance:
 
 | Result | Detail |
 | --- | --- |
 | Recovered | U01, U02, U03, U04, U06, U08, U09, U10, U13, U14, U15, U16, U17, U20 |
-| Recovered with explicit caveats | U05, U11, U12, U18, U19, U21 |
-| Blocker | U07 (cooked IMC/InputAction modifier parameters are data-driven; no exe-native modifier math) |
+| Recovered with explicit caveats | U05, U07, U11, U12, U18, U19, U21 |
+| Resolved blocker | C01/U07 IMC_Search modifiers recovered (agent-52: probe 174/174, host emulation 25,052/0). Residual caveat: runtime LookSettings sensitivity TArray population is unknown; CDO arrays are empty => 1.0f fallback and invert false |
 | Missing packages | `CS_EVENT_060_00` **absent and unreachable as shipped**; `T_SRS_G_NoGradient` **present and resolved** |
 | Console status | Host-side verification only; PS4/Orbis hardware execution is console-PENDING and not claimed |
 
@@ -35,23 +36,30 @@ versions used by owner/helpers: Python 3.12.10, pefile 2024.8.26, capstone
 ## 2. How to reproduce
 
 ```powershell
-# From repo root, with the original exe available for the raw-PE probe:
+# From repo root, with the original exe available for the raw-PE probes:
 python tools/gameplay/p06_search_rules_oracle.py --check
 python tools/gameplay/p06_search_rules_oracle.py --emit
 python tools/rev/p06_search_rules_probe.py --check --expect-json analysis/rev/p06_search_rules_probe.json
-python -m pytest tests/gameplay/test_p06_search_rules.py -q
+python tools/rev/p16_agent52_input_modifier_probe.py --expect-json analysis/rev/p16_agent52_input_modifier_probe.json --check
+python -m pytest tests/gameplay/test_p06_search_rules.py tests/rev/test_p16_agent52_input_modifier_probe.py -q
 ```
 
 Observed verification (owner baseline + agent-52 closure):
 
-- `p06_search_rules_oracle.py --check`: `evidence: PASS pins=12 facts_groups=13`,
-  `vectors: 281 total`, `CHECK OK`.
+- `p06_search_rules_oracle.py --check`: `evidence: PASS pins=14 facts_groups=14`,
+  `vectors: 311 total`, `CHECK OK` (`118,354` bytes, SHA-256
+  `c88d61b3b294c4959b9135150f4f3df66415d7613ac53076b7901821f10c6d61`).
 - `p06_search_rules_probe.py --check --expect-json ...`: generated JSON matches
   `analysis/rev/p06_search_rules_probe.json` (`37,727` bytes), `checks 128/128
   passed; failed=0`.
-- Vector distribution: U01 7, U02 32, U03 2, U04 21, U05 5, U06 4, U08 24, U09
-  21, U10 26, U11 5, U12 5, U13 23, U14 7, U15 10, U16 10, U17 35, U18 16, U19
-  6, U20 9, U21 13 (no vectors for blocked U07).
+- `p16_agent52_input_modifier_probe.py --expect-json ... --check`: `174/174`
+  checks pass (24 window hashes, 30 model vectors, 2 labelled
+  `configured_test_only`), JSON
+  `analysis/rev/p16_agent52_input_modifier_probe.json` (`86,929` bytes, SHA-256
+  `b2c3d5e00f7c7a63210d62373a61109925e949f77225ad90f3c465d9f009e775`).
+- Vector distribution: U01 7, U02 32, U03 2, U04 21, U05 5, U06 4, U07 30, U08
+  24, U09 21, U10 26, U11 5, U12 5, U13 23, U14 7, U15 10, U16 10, U17 35,
+  U18 16, U19 6, U20 9, U21 13.
 
 Conventions: VAs are absolute; field offsets are `+0xNN` from the named object.
 Decoded EventScript JSON uses 0-based `export_index`; property `package_index`
@@ -467,9 +475,116 @@ Cooked script occurrences:
 | `SetFamInRoom` | 5 | `CS_Battle_Start` #3, `CS_EVENT_090_01` #17, `CS_Search_FamRoomDoor` #9 | `CS_EVENT_080_00` #5, `CS_EVENT_110_01` #19 |
 | `SetPlayerInFamRoom` | 3 | `CS_EVENT_END07_01` #35, `CS_Search_FamRoomExit` #4 | `CS_EVENT_090_00` #32 |
 
-### U07 — IMC input modifier parameters (blocker)
+### U07 — IMC_Search input modifier chains and ModifyRawValue semantics
 
-**Status:** blocker C01. **Vectors:** none.
+**Status:** recovered with explicit caveat C01 (runtime sensitivity TArray
+population unknown). **Vectors:** 30 (`input_modifier_chain`,
+`input_action_sum`; 28 modifier chains + 2 action sums; 2 configured-test-only
+vectors are explicitly labelled and are NOT recovered defaults).
+
+Recovered from the original shipping exe by agent-52 (static PE probe
+`tools/rev/p16_agent52_input_modifier_probe.py`, 174/174 checks; host-side
+Unicorn emulation of the recovered bodies 25,052 checks / 0 mismatches,
+temporary harness not committed) plus cooked
+`analysis/input/cooked_input_assets.json`.
+
+Addresses (all pinned in the probe by byte-window or byte-anchor hashes):
+
+- `0x1444bfe90` — `UInputModifierDeadZone` CDO ctor: Lower f32[+0x28] = 0.2,
+  Upper f32[+0x2c] = 1.0, Type byte[+0x30] = 1 (Radial; 0 Axial, 1 Radial,
+  2 UnscaledRadial).
+- `0x1444bffe0` — `UInputModifierScalar` CDO ctor: X/Y/Z doubles
+  [+0x28]/[+0x30]/[+0x38] = 1.0 (constants at `0x14862d288`, `0x14862d298`).
+- `0x1444bff10` — `UInputModifierNegate` CDO ctor: bX/bY/bZ bytes
+  [+0x28]/[+0x29]/[+0x2a] = true.
+- `0x1444c0130` — `UInputModifierSwizzleAxis` CDO ctor: Order byte[+0x28] = 0
+  (YXZ).
+- `0x144d0ea10` — `BCS_InputModifier_LookSettings` CDO ctor: Device byte[+0x28]
+  = 0 (Mouse; 1 Gamepad); registration thunk `0x144cfdf60`, class name
+  `BCS_InputModifier_LookSettings` (UTF-16 at `0x14790d608`, module
+  `/Script/Bacchus`).
+- `0x1444cf350` — DeadZone `ModifyRawValue`: tag 0 copies 32 bytes unchanged;
+  dz_type 0 Axial remaps each float32 component
+  `inv_range = 1/(upper-lower)`, `m = max(|c|-lower, 0)`,
+  `s = min(m*inv_range, 1)`, sign restored, tag=3; dz_type 1 Radial /
+  2 UnscaledRadial normalize direction (`norm2 == 1` keeps, else
+  `inv = 1/sqrt(norm2)` when `norm2 >= 1e-8`, else zero vector) and scale by
+  length remap: Radial `max((len-lower)/(upper-lower), 0)` clamped 1,
+  UnscaledRadial `0 if len < lower else min(upper, len)` sign-restored —
+  tag=3 (3D for tag 3, 2D z=0 for tag 2); tag 1 radial scales x only with y,z
+  preserved (UnscaledRadial x=0 if |x|<lower else min(upper,|x|)); dz_type>2
+  passthrough with tag=3 (after the tag-0 copy). Host emulation 24,480/24,480.
+- `0x1444cfa60` — Negate `ModifyRawValue`:
+  `out.xyz = in.xyz * (bXYZ ? -1.0 : +1.0)` in doubles (+1.0 at
+  `0x146926398`, -1.0 at `0x14693f1e8`); out.tag = 3 always; never masks.
+- `0x1444cfd40` — Scalar `ModifyRawValue`: tag 0 copies 32 bytes unchanged;
+  otherwise per-axis double scale (X,Y,Z); out.tag = 3.
+- `0x1444d0830` — SwizzleAxis `ModifyRawValue`: Order 0 YXZ(y,x,z), 1
+  ZYX(z,y,x), 2 XZY(x,z,y), 3 YZX(y,z,x), 4 ZXY(z,x,y), >=5 identity; tag
+  copied; tag 0/1 masks y=z=0; tag 2 masks z=0.
+- `0x144dc2b30` — LookSettings `ModifyRawValue`: null settings => 32-byte copy
+  unchanged with NO tag masking; non-null reads Device[+0x28], sensitivity via
+  `0x144db78a0`, invert via `0x144db80a0`; `x' = x * double(sens)`,
+  `y' = y * double(f32(f32(factor) * f32(sens)))` with
+  `factor = -1.0f @0x14693de90` if invert else `+1.0f @0x146926338`, `z' = z`;
+  out.tag = input tag then mask y/z per tag (0/1: y=z=0; 2: z=0).
+- `0x144db7280` — LookSettings GetSettings helper (0x4f bytes).
+- `0x144db78a0` — LookSettings sensitivity: singleton accessor `0x144cec630`
+  gives settings at `[+0x118]`; index = `[settings + (gamepad ? 0x1d8 : 0x1d4)]`
+  clamped to [1,10]; tail-jump `0x144db3e00` selects gamepad TArray `+0xe8`
+  else mouse `+0xd8`, returns `element[idx-1]` when in range else fallback
+  float +1.0 at `0x146926338`.
+- `0x144db80a0` — LookSettings invert getter: device 1 => byte[+0x1e9], else
+  byte[+0x1e8].
+- `0x144d0e3f0` — `BCS_GameUserSettings` ctor: `+0x1d4 = 5` (mouse index),
+  `+0x1d8 = 5` (gamepad index), `+0x1e8/+0x1e9 = 0` (invert false both),
+  `+0x1fc = 1.0f`; it does NOT populate the sensitivity TArrays `+0xd8`
+  (mouse) / `+0xe8` (gamepad). Base ctor `0x142870310` zeroes TArray headers
+  `+0xd8/+0xe0` (and relies on zero-init for `+0xe8/+0xf0`). CDO result: both
+  arrays empty => lookup index clamps to element 4 but Num==0 => fallback
+  1.0f and invert false for both devices.
+- `0x1444c128b` — UInputAction ValueType byte[+0x40] read: IA_Move and IA_Look
+  raw tag = 2 (Axis2D), IA_Interact tag = 0 (Boolean).
+- Constants: double +1.0 `0x146926398`, double -1.0 `0x14693f1e8`, float +1.0
+  `0x146926338`, float -1.0 `0x14693de90`.
+
+`FInputActionValue` layout (32 bytes): doubles x@0, y@8, z@0x10; tag
+byte@0x18 (0 Boolean, 1 Axis1D, 2 Axis2D, 3 Axis3D). Tag masking: tag 0/1 =>
+y=z=0; tag 2 => z=0. Applied by SwizzleAxis (tag preserved) and by non-null
+LookSettings; Scalar/DeadZone tag 0 copy unchanged; Negate never masks and
+forces tag 3.
+
+Cooked `IMC_Search` (`/Game/Bacchus/Gameplay/Input/IMC_Search`,
+InputMappingContext, 15 exports, 15 mappings; raw dump sha256
+`f82946fecf35ab51642897cd6570f75ed747219c63a0fa25f69e457ad7d28ff0`,
+normalized exports digest
+`827e06decc4c0be432c49632f916515d31ea7ba35e1791992fd46cf03d031ac3`,
+mappings digest
+`0cee87bed71e64ec21786e768fa48602cebbba4b7ed61ffcbbfbd23268ade50c`):
+
+| Key | Action | Modifier chain (serialized order) |
+| --- | --- | --- |
+| `W` | IA_Move | `SwizzleAxis_0` |
+| `S` | IA_Move | `SwizzleAxis_1`, `Negate_4` |
+| `A` | IA_Move | `Negate_1` |
+| `D` | IA_Move | (none) |
+| `Up` | IA_Move | `SwizzleAxis_2` |
+| `Down` | IA_Move | `SwizzleAxis_3`, `Negate_2` |
+| `Right` | IA_Move | (none) |
+| `Left` | IA_Move | `Negate_3` |
+| `Gamepad_Left2D` | IA_Move | `DeadZone_0`, `Scalar_0` |
+| `E` | IA_Interact | (none) |
+| `Mouse2D` | IA_Look | `LookSettings_0` (propertyless => Device Mouse) |
+| `Gamepad_Right2D` | IA_Look | `Negate_0`, `DeadZone_1`, `LookSettings_1` (Device Gamepad) |
+| `Gamepad_FaceButton_Bottom` | IA_Interact | (none) |
+| `SpaceBar` | IA_Interact | (none) |
+| `Enter` | IA_Interact | (none) |
+
+Only two modifier exports carry serialized properties: `Negate_0` writes
+`bX=false` and `bZ=false` (so Gamepad_Right2D flips Y only), and
+`LookSettings_1` writes `Device=Gamepad`. The other 12 modifier exports are
+propertyless, so their CDO defaults above apply. All mappings are
+`InheritSettingsFromAction`.
 
 Recovered Blueprint bindings (`BP_Player_Search`):
 
@@ -480,13 +595,38 @@ Recovered Blueprint bindings (`BP_Player_Search`):
 - `SetupCommon` adds `IMC_Search` at priority 1 and
   `GA_SearchMode_Player_SearchInteractObject`.
 
-The actual InputAction/InputMappingContext modifier parameters (negate,
-swizzle, scalar, deadzone, modifiers list) live in cooked input assets; no
-exe-native modifier arithmetic body exists to recover. Next probe: decode the
-cooked `IMC_Search` / `IA_Move` / `IA_Look` / `IA_Interact` assets (CUE4Parse
-or equivalent), map every modifier and its parameters, and verify against
-`BP_Player_Search` axis bindings. Agent-56's slice was still pending at bundle
-time; do not invent tuned scalars.
+Example bit-exact vectors (doubles as lowercase hex):
+
+- `W`: raw `(1, 0, 0, tag2)` -> `SwizzleAxis(YXZ)` -> `(0, 1, 0, tag2)`.
+- `S`: raw `(1, 0, 0.25, tag2)` -> `SwizzleAxis(YXZ)` masks z=0 and gives
+  `(0, 1, 0)` -> `Negate(all)` -> `(-0.0, -1.0, -0.0, tag3)`
+  (`0000000000000080`, `000000000000f0bf`, `0000000000000080`).
+- Left stick: raw `(0.5, -0.25, 0, tag2)` -> `DeadZone(0.2..1.0 Radial)` ->
+  `(0.4013932247544035, -0.20069661237720174, 0)` -> `Scalar(1,1,1)` ->
+  tag3, bits `35fe49356db0d93f`, `35fe49356db0c9bf`, `0000000000000000`.
+- Right stick: raw `(0.25, 0.5, 0, tag2)` -> `Negate_0(Y only)` flips Y =>
+  `(0.25, -0.5)` -> DeadZone radial ->
+  `(0.20069661237720174, -0.4013932247544035, 0)` tag3,
+  LookSettings(Gamepad, empty arrays => 1.0f, no invert) leaves x/y, bits
+  `35fe49356db0c93f`, `35fe49356db0d9bf`, `0000000000000000`.
+- Mouse: raw `(3, -4, 0.5, tag2)` -> `LookSettings(Mouse, empty arrays)` ->
+  `(3, -4, 0, tag2)` (tag preserved, z masked).
+- Null LookSettings instance: 32-byte copy, tag/z unchanged.
+- IA sums: `W + D + left stick` -> `(1.4013932247544034, 0.7993033876227983)`
+  bits `8d7f524d1b6cf63f`, `7380adb2e493e93f`; `mouse + right stick` ->
+  `(3.2006966123772016, -4.401393224754403)` bits
+  `e39f54d3069b0940`, `e39f54d3069b11c0`.
+
+Caveat C01 (runtime TArray population): the code that populates
+`BCS_GameUserSettings` sensitivity TArrays `+0xd8` (mouse) / `+0xe8` (gamepad)
+after construction was NOT recovered; the ctor leaves them empty, so the CDO
+path resolves to 1.0f fallback with invert false for both devices. The two
+configured vectors (`look_mouse_configured_testonly`,
+`imc_rightstick_configured_testonly`) use the explicitly test-only fixture
+`[0.5,1.0,...,5.0]` to exercise index clamp/invert math; they are NOT a
+recovered default table. Earlier notes that referenced `0x144db1f30` or a
+10-float LookSettings table were wrong: `0x144db1f30` is an unrelated
+keybinding class and that table was removed from the port code/tests/docs.
 
 ### U08 — Interact targeting preset, filters, and focus selection
 
@@ -1147,7 +1287,7 @@ selection order/counts/localization exactness.
 | --- | --- | --- | --- |
 | B01 | `CS_EVENT_060_00` | Absent; dead branch (DemoBuild false). Do not fabricate. | Optional patch-container search only. |
 | B02 | `T_SRS_G_NoGradient` | Resolved present (512x1 PNG, package `ac42cb88106d1c54`). | Renderer sampling (console-PENDING). |
-| C01 | U07 IMC modifiers | **Blocker** | Decode cooked `IMC_Search`/`IA_*` modifier assets; agent-56 pending. |
+| C01 | U07 IMC modifiers | **Resolved with caveat by agent-52** | IMC_Search chains + all modifier ModifyRawValue bodies/CDO defaults recovered (probe 174/174, host emulation 25,052/0, 30 vectors); runtime population of LookSettings sensitivity TArrays `+0xd8`/`+0xe8` remains unknown (CDO empty => 1.0f fallback, invert false). |
 | C02 | U04 eligibility `obj+0x124` challenge branch | Resolved by agent-46 (C02/B01) | `native_soul_eligibility` + `native_count_unique_special_drinks`; agent-29 strict 73/73. |
 | C03 | U17 `ResultIndex` ctor `0x14448f6f0` (not `0x144479600`, UClass thunk) | Default Op=0/Value=1 inferred | **Resolved by agent-52:** real ctor writes `byte[+0x38]=0` (Op) and `dword[+0x3c]=1` (Value); full 55-byte function pinned in raw-PE probe; covered by U17 default vectors. |
 | C04 | U05/U18 rabbit repeatability | No once-per-rabbit guard found | Agent-35/48: trace interact consumption/reward cleanup on repeat interaction. |
@@ -1165,7 +1305,7 @@ selection order/counts/localization exactness.
 ## 7. Pinned evidence and verification
 
 The owner oracle independently recomputes hashes and decoded facts from these
-committed artifacts (12/12 pins, 13 fact groups):
+committed artifacts (14/14 pins, 14 fact groups):
 
 | Path | Size | SHA-256 |
 | --- | --- | --- |
@@ -1181,10 +1321,22 @@ committed artifacts (12/12 pins, 13 fact groups):
 | `analysis/textures/texture_inventory.json` | 2,333,902 | `d376d1bb8f38792b5fec6933f4f89c56e4b161cb8de81312df60a3087d746f1f` |
 | `analysis/iostore/packages.jsonl` | 2,347,718 | `1e40feb537a887c91263763f2f5f4f7043ff527c775c52416dba523513299b18` |
 | `analysis/extraction/manifest.part-001.jsonl` | 4,193,793 | `9803edada90463a2082f7dd680e6366155a44605335a093be009adf2ed51f2d1` |
+| `analysis/input/cooked_input_assets.json` | 85,085 | `183b0a5ae17540b43fe4d90639bb1552c5554a99182eb37507048017a91abe2e` |
+| `analysis/rev/p16_agent52_input_modifier_probe.json` | 86,929 | `b2c3d5e00f7c7a63210d62373a61109925e949f77225ad90f3c465d9f009e775` |
 
 Raw-PE probe (`tools/rev/p06_search_rules_probe.py`): 128/128 checks
 pass; JSON `analysis/rev/p06_search_rules_probe.json` (37,727 bytes, SHA-256
 `a6983186fc6fcd2841c4b1cbf8c54e035a7dad3d349348da1e9c3849c1938c35`).
+
+U07 input-modifier probe (`tools/rev/p16_agent52_input_modifier_probe.py`,
+agent-52): 174/174 checks pass (by_kind: bytes 91, constant 6,
+cooked_asset 7, exe 1, model_component_sum 2, model_vector 28, rel32 13,
+string 2, window_hash 24; 24 windows, 30 model vectors); JSON
+`analysis/rev/p16_agent52_input_modifier_probe.json` (86,929 bytes, SHA-256
+`b2c3d5e00f7c7a63210d62373a61109925e949f77225ad90f3c465d9f009e775`).
+Host-side Unicorn emulation of the recovered modifier bodies (temporary
+harness, not committed) ran 25,052 checks / 0 failures (Negate 128,
+Scalar 64, SwizzleAxis 128, DeadZone 24,480, LookSettings 252 incl. null).
 
 Static provenance probe (`tools/rev/p16_agent28_search_provenance_probe.py`):
 81/81 checks pass against the original exe (byte anchors, rel32 calls, IAT
@@ -1195,9 +1347,10 @@ It records the `param3 = bIsWon` caller chain and the C09 FixedSeed
 `srand(0)`/global-0 proof.
 
 Deterministic oracle: `analysis/gameplay/p06_search_rules_vectors.json`
-(99,604 bytes, SHA-256
-`f46131ace779669828ec98483b93572a852a6593d96169312a81b5830dd98868`, 281
-vectors). `--check` regenerates and compares byte-for-byte.
+(118,354 bytes, SHA-256
+`c88d61b3b294c4959b9135150f4f3df66415d7613ac53076b7901821f10c6d61`, 311
+vectors, including 30 U07 input-modifier vectors). `--check` regenerates and
+compares byte-for-byte.
 
 ## 8. Helper inputs
 
@@ -1218,6 +1371,7 @@ Independent helper deliveries used (all on origin; not iOS-port derived):
 - `agent-50/help-p41`: 46/46 condition vectors, 189/189 command vectors, 9 native tables, 68 functions.
 - `agent-55/help-p06`: independent verification, 8 tests.
 - `agent-60/help-p41`: U09/U10/U15/U20/persistence probe: 18/18 static checks, 95/95 vectors, 518/518 assertions, 28 function hashes.
+- `agent-52/help-p16`: U07/C01 IMC_Search input-modifier recovery: static probe 174/174 checks, 24 exe byte windows, 30 deterministic vectors (2 labelled configured-test-only), host Unicorn emulation 25,052/0, port runtime + data generator + tests, cleanroom audit update.
 - Interim `#p06` facts: agent-27 (U01 Start/resume wrappers, descriptors) and agent-58 (save field layout, version 19).
 
 ## 9. PS4 console status
@@ -1227,4 +1381,6 @@ and committed cooked/repo data. No PS4 hardware, Orbis SDK, or GNM renderer
 execution was performed, and no console PASS is claimed. The recovered rules
 are directly usable by host runtime and PS4 port code; the NoGradient texture
 must be sampled from the real converted asset, `CS_EVENT_060_00` must remain
-unreachable, and U07 remains data-driven pending cooked input-asset decoding.
+unreachable, and U07 modifier semantics are recovered from the original exe
+and cooked IMC_Search (runtime sensitivity-TArray population remains an explicit
+caveat with CDO 1.0f fallback; console-PENDING).

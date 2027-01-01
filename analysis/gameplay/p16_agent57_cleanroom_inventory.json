@@ -25,8 +25,8 @@
     {
       "path": "analysis/gameplay/search_rules_recovered.json",
       "kind": "search_rules_recovered",
-      "sha256": "e83403799235707d7496d655d6f12aa9b1836087945d88b2fd19f4202a84d9eb",
-      "bytes": 73709
+      "sha256": "bec992e9f0562d982589718c8dff505b9f2a4962aaf2fef1db0b295608d89360",
+      "bytes": 82740
     },
     {
       "path": "analysis/gameplay/scoring_recovered.json",
@@ -233,20 +233,20 @@
       "medium": 122
     },
     "by_action": {
-      "keep_explicit_blocker": 48,
+      "keep_explicit_blocker": 47,
       "remove_clean_room": 10,
       "replace_with_recovered": 58,
-      "update_stale_fact": 76,
+      "update_stale_fact": 77,
       "verify_against_recovered": 39
     },
     "by_recovered_status": {
       "20 gaps surveyed (7 resolved, 5 partial, 8 blocked)": 5,
       "blocked_engine_loop_default": 2,
-      "blocker": 13,
+      "blocker": 12,
       "partial": 31,
       "recovered": 44,
       "recovered_missing_asset_resolved": 3,
-      "recovered_with_caveats": 21,
+      "recovered_with_caveats": 22,
       "resolved": 48,
       "resolved_disabled_placeholder": 2,
       "unmapped": 62
@@ -326,7 +326,7 @@
       "severity": "high",
       "action": "update_stale_fact",
       "resolution": "p06 U14 recovered_missing_asset_resolved: CS_EVENT_060_00 is absent + DemoBuild is hard-coded false (32 c0 c3 cc) => branch unreachable, do not fabricate; CS_EVENT_060_01 exists; T_SRS_G_NoGradient is present (512x1 white); update branch label.",
-      "next_probe": "B01/C01/C02 blocker catalog in search_rules_recovered.json."
+      "next_probe": "B01/B02/C01/C02/C03 blocker/caveat catalog in search_rules_recovered.json."
     },
     {
       "id": "SRCH-EV-FAMDOOR",
@@ -758,11 +758,11 @@
       "symbol": "unresolved_mechanics U07",
       "summary": "U07: IMC input modifier parameters",
       "recovered_rule": "p06:U07",
-      "recovered_status": "blocker",
-      "recovered_title": "IMC input modifier parameters",
+      "recovered_status": "recovered_with_caveats",
+      "recovered_title": "IMC input modifier parameters (IMC_Search chains)",
       "severity": "medium",
-      "action": "keep_explicit_blocker",
-      "resolution": "p06 U07 remains an explicit blocker (IMC input modifier parameters); keep only verified blocker facts and next probe, remove any fallback/stub.",
+      "action": "update_stale_fact",
+      "resolution": "p06 U07 is recovered_with_caveats: update unresolved text to recovered semantics and keep only the documented caveat (IMC input modifier parameters (IMC_Search chains)).",
       "next_probe": "See recovered dossier blocker catalog and next_probe."
     },
     {
@@ -1337,7 +1337,7 @@
       "recovered_title": "Search Blueprint K2 flow (interact reward, player search, HUD/GA)",
       "severity": "medium",
       "action": "update_stale_fact",
-      "resolution": "p06 U12 recovered_with_caveats: search Blueprint K2 flow recovered from native/script evidence; reword header from 'reconstructed' to recovered dossier status and cite remaining U07 blocker only.",
+      "resolution": "p06 U12 recovered_with_caveats: search Blueprint K2 flow recovered from native/script evidence; reword header from 'reconstructed' to recovered dossier status and cite the U07 recovered semantics with its runtime TArray-population caveat (no longer a blocker).",
       "next_probe": ""
     },
     {
@@ -5771,9 +5771,9 @@
       "summary": "Baseline search_collection.cpp/search_runtime.cpp remain the wave-4 clean-room implementation: SplitMix64 host RNG, reference challenge-advance policy (5/10, 400/800), @text:Base glass label token, data_move_speed_known=false, unresolved U01-U21 table.",
       "recovered_rule": "p06:U02",
       "required_rules": [
-        "p06:U01..U21 (recovered except U07 blocker)"
+        "p06:U01..U21 (U07 recovered_with_caveats: runtime LookSettings TArray population unknown; CDO 1.0f fallback)"
       ],
-      "action": "Port p06 recovered logic into search_collection/search_runtime: U02 CRT LCG/pass1/pass2, U09 alcohol->search count, U10 skip table/gates, U13 MoveSpeed 280/camera rate 1.5, U14 unreachable EVENT_060_00/no NoGradient fallback, U16 literal glass label '1', U17 default Op=Equal Value=1, U20 key return/strip, U01 resume/save fields (agent-58), U05 rabbit/memo; keep U07 IMC blocker explicit.",
+      "action": "Port p06 recovered logic into search_collection/search_runtime: U02 CRT LCG/pass1/pass2, U09 alcohol->search count, U10 skip table/gates, U13 MoveSpeed 280/camera rate 1.5, U14 unreachable EVENT_060_00/no NoGradient fallback, U16 literal glass label '1', U17 default Op=Equal Value=1, U20 key return/strip, U01 resume/save fields (agent-58), U05 rabbit/memo, U07 IMC_Search modifier chains + ModifyRawValue math (keep runtime sensitivity-TArray population caveat explicit; CDO 1.0f fallback).",
       "handoff": "agent-1 (search runtime owner) + agent-60 integration"
     },
     {
