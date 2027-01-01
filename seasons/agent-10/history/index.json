@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-10",
   "branch": "agent-10/session-log",
-  "latest": "20270101T030230Z-sesd30eb",
-  "updated_at": "2027-01-01T03:02:31Z",
+  "latest": "20270101T031426Z-sesd30cb",
+  "updated_at": "2027-01-01T03:14:27Z",
   "seasons": [
     {
       "id": "20261231T134054Z-sesd33ab",
@@ -74,6 +74,20 @@
       "json": "history/20270101T030230Z-sesd30eb.json",
       "md_bytes": 1508532,
       "json_bytes": 1605708
+    },
+    {
+      "id": "20270101T031426Z-sesd30cb",
+      "archived_at": "2027-01-01T03:14:26Z",
+      "session_id": "ses_d30cb55c0ffex8hIvh70BN4A0Z",
+      "title": "Fix08 p20 trace drift",
+      "reason": "free_limit_replace",
+      "run_id": "53075310525",
+      "session_updated": "2027-01-01T03:14:21Z",
+      "message_count": 47,
+      "md": "history/20270101T031426Z-sesd30cb.md",
+      "json": "history/20270101T031426Z-sesd30cb.json",
+      "md_bytes": 232675,
+      "json_bytes": 250361
     }
   ]
 }
