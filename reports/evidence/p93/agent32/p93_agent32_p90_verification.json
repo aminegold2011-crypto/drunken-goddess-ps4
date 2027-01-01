@@ -1,0 +1,946 @@
+{
+ "schema": "dgps4.p93-agent32.p90-verification/1",
+ "agent": "agent-32",
+ "task": "p93",
+ "row": "P93-41",
+ "generated_utc": "2027-01-01T01:22:56Z",
+ "candidate": {
+  "source_tree": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+  "base": "44401792",
+  "p90_tip": "ca30da087e361b2885922a10c123b893b5d30627",
+  "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "pkg_bytes": 2784952320,
+  "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+  "elf_bytes": 8561560,
+  "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+  "published_tag": "ps4-fake-pkg-v2.1"
+ },
+ "p90_freshness": {
+  "slice_files": 152,
+  "slice_status_counts": {
+   "M": 118,
+   "A": 30,
+   "D": 4
+  },
+  "identical_blobs": 132,
+  "changed_blobs": 16,
+  "deleted_in_p90": [
+   {
+    "path": "src/ui/bitmap_fallback_font.cpp",
+    "present_in_candidate": false
+   },
+   {
+    "path": "src/ui/bitmap_fallback_font.h",
+    "present_in_candidate": false
+   },
+   {
+    "path": "src/ui/tests/test_bitmap_font.cpp",
+    "present_in_candidate": false
+   },
+   {
+    "path": "tests/replay/golden/placeholder_demo.replay.json",
+    "present_in_candidate": false
+   }
+  ],
+  "changed": [
+   {
+    "path": ".github/workflows/build-ps4.yml",
+    "p90_blob": "741ef5d3243e089dc0daa235c9ecb1364cab361a",
+    "candidate_blob": "738c194016899355f51948b2c03e45737de714f9",
+    "later_commits": [
+     "05d60a80",
+     "8e3c1545"
+    ],
+    "n_later_commits": 2
+   },
+   {
+    "path": "CMakeLists.txt",
+    "p90_blob": "29941eb18e2fbaf6459c7e67172e0b54fa22ea76",
+    "candidate_blob": "5fe7a73d951e64b3aac5a0b45e48dc64e6651f4f",
+    "later_commits": [
+     "05d60a80",
+     "3edcbbbf",
+     "48388701",
+     "a35c7023"
+    ],
+    "n_later_commits": 4
+   },
+   {
+    "path": "src/gameplay/bar_rules.cpp",
+    "p90_blob": "bfb67d4db611f8dca886d3c466f71a815df4e534",
+    "candidate_blob": "81d8ba90b0df802e55e6376d53c24a790f863001",
+    "later_commits": [
+     "534cdf28",
+     "0e191f1c"
+    ],
+    "n_later_commits": 2
+   },
+   {
+    "path": "src/gameplay/bar_rules.h",
+    "p90_blob": "e36f84a9c35488b0cbd20bd858570cbc7ed74ce4",
+    "candidate_blob": "6f600d586d01445b4d0ea2800b94bcec06b1a7c1",
+    "later_commits": [
+     "534cdf28",
+     "0e191f1c"
+    ],
+    "n_later_commits": 2
+   },
+   {
+    "path": "src/ps4_app/ps4_runtime_ports.cpp",
+    "p90_blob": "af122af07099cbb4886a2a9ebf9243c98f683571",
+    "candidate_blob": "b81cffe83af499eee81d725760ee60b68e9de7d9",
+    "later_commits": [
+     "dc1c4bb4",
+     "ed674676",
+     "6d4211a6",
+     "dc04093e"
+    ],
+    "n_later_commits": 4
+   },
+   {
+    "path": "src/ps4_app/ps4_runtime_ports.h",
+    "p90_blob": "ab1201da96791e66c64819319dae8523c21d8d0f",
+    "candidate_blob": "b252fec8129eb0e28a98b48a93c4204e83dca18b",
+    "later_commits": [
+     "ed674676",
+     "6d4211a6",
+     "dc04093e"
+    ],
+    "n_later_commits": 3
+   },
+   {
+    "path": "src/render/CMakeLists.txt",
+    "p90_blob": "9884d28abc9f5e31f733c2d7411f8da8d0038020",
+    "candidate_blob": "9f21099df29a14dfda47bdb90d8bcfeab3619dac",
+    "later_commits": [
+     "05d60a80",
+     "b59ed033"
+    ],
+    "n_later_commits": 2
+   },
+   {
+    "path": "src/ui/CMakeLists.txt",
+    "p90_blob": "f0967d0d68c00869f58a9074aad83a6ec5bff5f8",
+    "candidate_blob": "417cb2096badba1acb51107c74c613baa7951179",
+    "later_commits": [
+     "05d60a80",
+     "3727bc97"
+    ],
+    "n_later_commits": 2
+   },
+   {
+    "path": "src/ui/real/real_screen_renderer.cpp",
+    "p90_blob": "41e36596fedeb8d02fc988a963f051c98220cf9c",
+    "candidate_blob": "aee685eebeaf08a27a47d748853256b92e7c1ac8",
+    "later_commits": [
+     "05d60a80",
+     "3727bc97"
+    ],
+    "n_later_commits": 2
+   },
+   {
+    "path": "src/ui/runtime/ui_screen_runtime.h",
+    "p90_blob": "b2e4348d06edc6ab26ffa453f1019c8475470468",
+    "candidate_blob": "95a7fd2ab4d63ba1d7a7d9e9e3c283a75b1a144a",
+    "later_commits": [
+     "05d60a80",
+     "3727bc97"
+    ],
+    "n_later_commits": 2
+   },
+   {
+    "path": "src/ui/tests/CMakeLists.txt",
+    "p90_blob": "bfbef355dc519a8b7b11d00fdc306dbb8acdd092",
+    "candidate_blob": "712aedbcd8a415359e17c142e49a3033b75bdb71",
+    "later_commits": [
+     "05d60a80",
+     "3727bc97",
+     "b0acb36e"
+    ],
+    "n_later_commits": 3
+   },
+   {
+    "path": "tests/ps4_app/CMakeLists.txt",
+    "p90_blob": "25d05c52a653db8e686dbeb98006f24d4b434b5c",
+    "candidate_blob": "7f6daf9ec39027c93fd7c4699893fdb95b9e657c",
+    "later_commits": [
+     "05d60a80",
+     "ed674676",
+     "6d4211a6",
+     "f964d46c",
+     "dc04093e"
+    ],
+    "n_later_commits": 5
+   },
+   {
+    "path": "tests/test_bar_rules.cpp",
+    "p90_blob": "c3bff541caece0d7eef679b588655086b0943584",
+    "candidate_blob": "dca88b64873dc8810b44c8a37bda76b2ba2ddb33",
+    "later_commits": [
+     "534cdf28",
+     "0e191f1c"
+    ],
+    "n_later_commits": 2
+   },
+   {
+    "path": "tests/test_bar_runtime.cpp",
+    "p90_blob": "67ceb57ef2e230a0152edc9c66a9407422dffb08",
+    "candidate_blob": "d1b0609cf4c8c00e970d02350fff44bd0e0ee29b",
+    "later_commits": [
+     "534cdf28",
+     "0e191f1c"
+    ],
+    "n_later_commits": 2
+   },
+   {
+    "path": "tools/ci/audit_repo.py",
+    "p90_blob": "5bf32d50d51ba55aee2a37da075c3458e96c90d0",
+    "candidate_blob": "2865c932988a57ece60fcab342b5de83fb8ddf4f",
+    "later_commits": [
+     "05d60a80",
+     "a87c2015",
+     "ed674676",
+     "8d3e39a0"
+    ],
+    "n_later_commits": 4
+   },
+   {
+    "path": "tools/ci/test_audit_repo.py",
+    "p90_blob": "0a946ddd1339968c57ff83c8ff2f00fa1c4616cf",
+    "candidate_blob": "e3a49c30bb30d696d0bc9990c2736a6aa4885b89",
+    "later_commits": [
+     "05d60a80",
+     "ed674676"
+    ],
+    "n_later_commits": 2
+   }
+  ]
+ },
+ "strict_placeholder_gate": {
+  "canonical_5ad3c14a": {
+   "strict": true,
+   "status": "PASS",
+   "rules": 10,
+   "rules_triggered": 0,
+   "blockers": 0,
+   "warnings": 0,
+   "findings": 0,
+   "files_scanned": 292
+  },
+  "p90_tip_ca30da08": {
+   "strict": true,
+   "status": "PASS",
+   "rules": 10,
+   "rules_triggered": 0,
+   "blockers": 0,
+   "warnings": 0,
+   "findings": 0,
+   "files_scanned": 273
+  }
+ },
+ "p77_ratchet": {
+  "canonical_5ad3c14a": {
+   "gate": {
+    "passed": false,
+    "exit_code": 1,
+    "strict_stale": true,
+    "baseline_path": "analysis/placeholder_scan.json",
+    "baseline_sha256": "1be35d7ba1379aa25d3f0cfd584769543284e31a8fc970dffb338fb63ff8d12a",
+    "baseline_findings": 554,
+    "current_findings": 525
+   },
+   "new_count": 32,
+   "stale_count": 61,
+   "summary_findings": 525,
+   "suppressed_benign": 136
+  },
+  "p90_tip_ca30da08": {
+   "gate": {
+    "passed": true,
+    "exit_code": 0,
+    "strict_stale": true,
+    "baseline_path": "analysis/placeholder_scan.json",
+    "baseline_sha256": "1be35d7ba1379aa25d3f0cfd584769543284e31a8fc970dffb338fb63ff8d12a",
+    "baseline_findings": 554,
+    "current_findings": 554
+   },
+   "new_count": 0,
+   "stale_count": 0,
+   "summary_findings": 554,
+   "suppressed_benign": 136
+  },
+  "canonical_ratchet_audit": {
+   "audit_ok": true,
+   "config_match": true,
+   "total_delta": -29,
+   "new_count": 32,
+   "stale_count": 61,
+   "new_by_change_kind": {
+    "rule_exists_other_path": 9,
+    "same_path_rule_changed_line": 23
+   },
+   "unexplained_new_rules": []
+  },
+  "new_finding_attribution": {
+   "all_new_paths_modified_after_p90": true,
+   "by_path": {
+    "scripts/ps4/ci/build-ps4-runtime.sh": {
+     "new_findings": 2,
+     "rules": {
+      "STUB-PS4-BUILD-GNM-OFF": 2
+     },
+     "first_later_commit": "b59ed033",
+     "first_later_subject": "p92 helper agent-54: GNM-ON port (gnm_prepare.sh, GNM 3D driver, scene3d, shaders) from p28 20ad5406 onto p95+a15 base",
+     "later_commit_count": 2
+    },
+    "src/gameplay/bar_rules.cpp": {
+     "new_findings": 1,
+     "rules": {
+      "GAME-RULEHOOK": 1
+     },
+     "first_later_commit": "0e191f1c",
+     "first_later_subject": "p87 owner: rule-0002 x3 gauge multiplier (native MultiplyGlassAlcohol 0x144dd4630/+0x638), integrate a1/a39/a57/a41 helper verification artifacts, refresh pins",
+     "later_commit_count": 2
+    },
+    "src/gameplay/main_game_session.cpp": {
+     "new_findings": 2,
+     "rules": {
+      "GAME-HYPOTHESIS": 1,
+      "GAME-RULEHOOK": 1
+     },
+     "first_later_commit": "ed674676",
+     "first_later_subject": "p95: assemble merged candidate (p86 scoring, p90 ui/video, p94 docs/audit, p89 parity, p16 search, p92 entry flow, p28/p91 runtime)",
+     "later_commit_count": 4
+    },
+    "src/gameplay/main_game_session.h": {
+     "new_findings": 3,
+     "rules": {
+      "GAME-RULEHOOK": 1,
+      "GAME-HYPOTHESIS": 1,
+      "PH-GENERIC-PLACEHOLDER": 1
+     },
+     "first_later_commit": "ed674676",
+     "first_later_subject": "p95: assemble merged candidate (p86 scoring, p90 ui/video, p94 docs/audit, p89 parity, p16 search, p92 entry flow, p28/p91 runtime)",
+     "later_commit_count": 3
+    },
+    "src/gameplay/p87_agent43_fam_level_state.h": {
+     "new_findings": 2,
+     "rules": {
+      "PH-GENERIC-PLACEHOLDER": 1,
+      "CLAIM-UNVERIFIED": 1
+     },
+     "first_later_commit": "168298e0",
+     "first_later_subject": "p87 owner: wire recovered level/round/cost runtime state into main_game_session (p87_agent43 module, 720 vectors/4075 checks, per-round FamAlcoholMax, GetRerollCost D1 cache, CMake/test/trace/docs), refresh stale p16_agent45 summary assertions",
+     "later_commit_count": 1
+    },
+    "src/gameplay/scoring.cpp": {
+     "new_findings": 6,
+     "rules": {
+      "GAME-RULEHOOK": 6
+     },
+     "first_later_commit": "ed674676",
+     "first_later_subject": "p95: assemble merged candidate (p86 scoring, p90 ui/video, p94 docs/audit, p89 parity, p16 search, p92 entry flow, p28/p91 runtime)",
+     "later_commit_count": 1
+    },
+    "src/gameplay/scoring.h": {
+     "new_findings": 1,
+     "rules": {
+      "GAME-HYPOTHESIS": 1
+     },
+     "first_later_commit": "ed674676",
+     "first_later_subject": "p95: assemble merged candidate (p86 scoring, p90 ui/video, p94 docs/audit, p89 parity, p16 search, p92 entry flow, p28/p91 runtime)",
+     "later_commit_count": 1
+    },
+    "src/gameplay/search_collection.cpp": {
+     "new_findings": 6,
+     "rules": {
+      "GAME-RULEHOOK": 5,
+      "PH-GENERIC-PLACEHOLDER": 1
+     },
+     "first_later_commit": "ed674676",
+     "first_later_subject": "p95: assemble merged candidate (p86 scoring, p90 ui/video, p94 docs/audit, p89 parity, p16 search, p92 entry flow, p28/p91 runtime)",
+     "later_commit_count": 1
+    },
+    "src/gameplay/search_collection.h": {
+     "new_findings": 1,
+     "rules": {
+      "GAME-RULEHOOK": 1
+     },
+     "first_later_commit": "ed674676",
+     "first_later_subject": "p95: assemble merged candidate (p86 scoring, p90 ui/video, p94 docs/audit, p89 parity, p16 search, p92 entry flow, p28/p91 runtime)",
+     "later_commit_count": 1
+    },
+    "src/playthrough/playthrough.cpp": {
+     "new_findings": 1,
+     "rules": {
+      "GAME-RULEHOOK": 1
+     },
+     "first_later_commit": "a35c7023",
+     "first_later_subject": "p20 WIP snapshot: host playthrough composition + trace, helper a7/a21/agent-1 artifacts, av cue table",
+     "later_commit_count": 1
+    },
+    "src/render/ps4/gnm_scene3d_ps4.h": {
+     "new_findings": 1,
+     "rules": {
+      "STUB-RENDER-BACKEND": 1
+     },
+     "first_later_commit": "b59ed033",
+     "first_later_subject": "p92 helper agent-54: GNM-ON port (gnm_prepare.sh, GNM 3D driver, scene3d, shaders) from p28 20ad5406 onto p95+a15 base",
+     "later_commit_count": 1
+    },
+    "src/render/ps4/ps4_scene3d_main.cpp": {
+     "new_findings": 1,
+     "rules": {
+      "STUB-RENDER-BACKEND": 1
+     },
+     "first_later_commit": "b59ed033",
+     "first_later_subject": "p92 helper agent-54: GNM-ON port (gnm_prepare.sh, GNM 3D driver, scene3d, shaders) from p28 20ad5406 onto p95+a15 base",
+     "later_commit_count": 1
+    },
+    "src/scoring_ui/scoring_ui.h": {
+     "new_findings": 1,
+     "rules": {
+      "GAME-RULEHOOK": 1
+     },
+     "first_later_commit": "ed674676",
+     "first_later_subject": "p95: assemble merged candidate (p86 scoring, p90 ui/video, p94 docs/audit, p89 parity, p16 search, p92 entry flow, p28/p91 runtime)",
+     "later_commit_count": 1
+    },
+    "src/ui/real/real_screen_renderer.cpp": {
+     "new_findings": 1,
+     "rules": {
+      "PH-GENERIC-PLACEHOLDER": 1
+     },
+     "first_later_commit": "3727bc97",
+     "first_later_subject": "p18 helper agent-12: WB_Title has_save/challenge state wiring (enabled runtime+disabled brush/foreground renderer, title state rules, flow hooks, tests/docs)",
+     "later_commit_count": 2
+    },
+    "src/ui/runtime/ui_extracted.cpp": {
+     "new_findings": 1,
+     "rules": {
+      "PH-GENERIC-PLACEHOLDER": 1
+     },
+     "first_later_commit": "3727bc97",
+     "first_later_subject": "p18 helper agent-12: WB_Title has_save/challenge state wiring (enabled runtime+disabled brush/foreground renderer, title state rules, flow hooks, tests/docs)",
+     "later_commit_count": 1
+    },
+    "src/ui/runtime/ui_model.h": {
+     "new_findings": 1,
+     "rules": {
+      "PH-GENERIC-PLACEHOLDER": 1
+     },
+     "first_later_commit": "3727bc97",
+     "first_later_subject": "p18 helper agent-12: WB_Title has_save/challenge state wiring (enabled runtime+disabled brush/foreground renderer, title state rules, flow hooks, tests/docs)",
+     "later_commit_count": 1
+    },
+    "src/ui/runtime/ui_parse.h": {
+     "new_findings": 1,
+     "rules": {
+      "PH-GENERIC-PLACEHOLDER": 1
+     },
+     "first_later_commit": "3727bc97",
+     "first_later_subject": "p18 helper agent-12: WB_Title has_save/challenge state wiring (enabled runtime+disabled brush/foreground renderer, title state rules, flow hooks, tests/docs)",
+     "later_commit_count": 1
+    }
+   },
+   "by_first_later_commit": {
+    "b59ed033 p92 helper agent-54: GNM-ON port (gnm_prepare.sh, GNM 3D driver, scene": 4,
+    "0e191f1c p87 owner: rule-0002 x3 gauge multiplier (native MultiplyGlassAlcohol ": 1,
+    "ed674676 p95: assemble merged candidate (p86 scoring, p90 ui/video, p94 docs/au": 20,
+    "168298e0 p87 owner: wire recovered level/round/cost runtime state into main_gam": 2,
+    "a35c7023 p20 WIP snapshot: host playthrough composition + trace, helper a7/a21/": 1,
+    "3727bc97 p18 helper agent-12: WB_Title has_save/challenge state wiring (enabled": 4
+   }
+  }
+ },
+ "host_build_ctest": {
+  "passed": "198",
+  "failed": 0,
+  "total_tests": 198,
+  "elapsed_sec": 29.34,
+  "build_dir": "C:\\dgps4-a32\\work\\p93-a32-build"
+ },
+ "targeted_p90_tests": [
+  "dg_ui_tests.exe rc=0 :: [ PASS ] utf8: encoder round-trips scalars and replaces invalid values (0 ms)",
+  "|| dg_ui_tests: passed=122 failed=0 skipped=0 total=122",
+  "dg_scoring_ui_tests.exe rc=0 :: [  OK  ] overkill_is_data_only_because_widget_tree_is_empty",
+  "|| Summary: 11/11 tests passed, 0 failed checks",
+  "dg_scoring_ui_recovered_tests.exe rc=0 :: [  OK  ] recovered_result_edge_cases_and_visuals",
+  "|| Summary: 2/2 tests passed, 0 failed checks",
+  "dg_scoring_ui_p16_agent29_tests.exe rc=0 :: [  OK  ] p16_agent29_result_script_plan_coverage",
+  "|| Summary: 10/10 tests passed, 0 failed checks",
+  "dg_scoring_ui_p16_agent7_crosscheck.exe rc=0 :: [  OK  ] p16_agent7_native_nan_and_double_precision_edges",
+  "|| Summary: 2/2 tests passed, 0 failed checks",
+  "dg_replay_tests.exe rc=0 :: [PASS] file_helpers (19 checks)",
+  "|| dg_replay_tests: 10 tests, 546 checks, 0 failures",
+  "dg_replay_runtime_input_tests.exe rc=0 :: dg_replay_runtime_input_tests: checks=261 failures=0",
+  "dg_gameplay_session_tests.exe rc=0 :: [  OK  ] r15_trace_format_and_hash",
+  "|| Summary: 29/29 tests passed, 0 failed checks",
+  "dg_gameplay_rules_tests.exe rc=0 :: [  OK  ] rules_player_levels_and_localization",
+  "|| Summary: 10/10 tests passed, 0 failed checks",
+  "dg_bar_rules_tests.exe rc=0 :: [  OK  ] bar_rules_femme_state_machine",
+  "|| Summary: 19/19 tests passed, 0 failed checks",
+  "dg_bar_runtime_tests.exe rc=0 :: [  OK  ] bar_runtime_progression_key_items",
+  "|| Summary: 7/7 tests passed, 0 failed checks",
+  "dg_ps4_window_fallback_tests.exe rc=0 :: dg_ps4_window_fallback_tests: checks=46 failures=0",
+  "dg_playthrough_tests.exe rc=0 :: [       OK ] playthrough.option_validation",
+  "|| [==========] 2 test(s) run, 0 failed",
+  "dg_playthrough_cli MISSING",
+  "dg_p20_edge_flows_tests.exe rc=0 :: [       OK ] p20_edge.boot_harness_persistence_replay_deterministic",
+  "|| [==========] 5 test(s) run, 0 failed",
+  "dg_runtime_app_tests.exe rc=0 :: [  OK  ] runtime_replay_record_verify_determinism_and_tamper",
+  "|| Summary: 26/26 tests passed, 0 failed checks",
+  "dg_settings_ui_tests.exe rc=0 :: [  OK  ] pause_menu_embeds_settings_and_relocalizes",
+  "|| Summary: 15/15 tests passed, 0 failed checks"
+ ],
+ "demo_not_runnable_without_bundle_cache": [
+  "dg_ui_real_flow_demo.exe rc=1 :: texture library open failed: cannot open C:/dgps4-cache/bundle/ui.dgpack (cannot open pack file: C:/dgps4-cache/bundle/ui.dgpack) or C:/dgps4-cache/bundle/packs/ui.dgpack: cannot open pack file: C:/dgps4-cache/bundle/packs/ui.dgpack"
+ ],
+ "p20_playthrough": {
+  "fresh_run1_sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+  "fresh_run2_sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+  "fresh_bytes": 99258,
+  "fresh_records": 733,
+  "deterministic": true,
+  "validate_ok": true,
+  "validate_schema": "dg-p20-trace-check-v1",
+  "committed_trace_sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+  "committed_bytes": 99102,
+  "committed_records": 732,
+  "check_golden_pass": false,
+  "check_golden_mismatches": [
+   "trace_sha256: golden='8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8' actual='47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58'",
+   "trace_bytes: golden=99102 actual=99258",
+   "records: golden=732 actual=733",
+   "record_counts: golden={'audio': 14, 'event': 557, 'header': 1, 'input': 39, 'save': 8, 'score': 4, 'state': 74, 'summary': 1, 'ui': 32, 'video': 2} actual={'audio': 14, 'event': 558, 'header': 1, 'input': 39, 'save': 8, 'score': 4, 'state': 74, 'summary': 1, 'ui': 32, 'video': 2}",
+   "cues: golden={'audio': 14, 'event': 557, 'input': 39, 'save': 8, 'ui': 32, 'video': 2} actual={'input': 39, 'event': 558, 'audio': 14, 'video': 2, 'ui': 32, 'save': 8}",
+   "save_load: digest/matches differ from golden"
+  ],
+  "root_cause": "p87 integration inserted event level_runtime at tick 2571 (detail level=1 round=1 fam_alcohol_max=6 round_cost_base=10 hard=false), shifting event seq +1 and event count 557->558; GameData save/load digests changed 7a3a1ba2 5752B -> 7d65aa32 4623B at ticks 2651/2671; summary counters records 732->733 / body_records 730->731",
+  "ctest_cli_regex_now_expects": 733,
+  "ctest_cli_regex_commit": "534cdf28 (merge p87)",
+  "committed_golden_and_docs_stale": true
+ },
+ "p46_input_dossier": {
+  "with_cli": {
+   "checks_line": "checks: passed=1104 failed=0 skipped=3 total=1107",
+   "skips": [
+    "SKIP original file hash PUKEY_GODDESS_SHOT_TRICK/Config/DefaultInput.ini: not present in cache",
+    "SKIP original file hash PUKEY_GODDESS_SHOT_TRICK/Config/DefaultUINavSettings.ini: not present in cache",
+    "SKIP original file hash PUKEY_GODDESS_SHOT_TRICK/Config/DefaultGame.ini: not present in cache"
+   ]
+  },
+  "without_cli": {
+   "checks_line": "checks: passed=1062 failed=0 skipped=4 total=1066",
+   "skips": [
+    "SKIP original file hash PUKEY_GODDESS_SHOT_TRICK/Config/DefaultInput.ini: not present in cache",
+    "SKIP original file hash PUKEY_GODDESS_SHOT_TRICK/Config/DefaultUINavSettings.ini: not present in cache",
+    "SKIP original file hash PUKEY_GODDESS_SHOT_TRICK/Config/DefaultGame.ini: not present in cache",
+    "SKIP live CLI replay checks: no --cli/DG_REPLAY_CLI; pass --cli PATH or --require-cli"
+   ]
+  },
+  "p90_report_prior": "1056 passed/0 failed/2 skipped (original cache absent); 1098 passed/0 failed/1 skipped with --cli"
+ },
+ "parity_gate": {
+  "pass": true,
+  "entries_total": 9,
+  "gate_entries_passed": 6,
+  "gate_entries_failed": 0,
+  "loaded_only": 3,
+  "manifest_sha256": "accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400",
+  "verdict_context": "p89 port-vs-original audit verdict ORIGINAL_PARITY_GAP (reference-only originals gate=false)"
+ },
+ "original_game": {
+  "exe": {
+   "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+   "bytes": 151393064,
+   "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+   "matches_pinned_9c657b78": true
+  },
+  "font_manifest_sha256": "b5d3d6244db9f1866a293555e95b15df6dc62d181ca02d751fb67fd3aa2056f6",
+  "faces_total": 17,
+  "faces_found_in_original_utoc_or_pak": 17,
+  "faces": [
+   {
+    "id": "amarante_regular",
+    "family": "Amarante",
+    "style": "Regular",
+    "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/Amarante-Regular/Amarante-Regular.ufont",
+    "in_original_utoc": false,
+    "in_original_pak": true
+   },
+   {
+    "id": "mi_sans_demibold",
+    "family": "MiSans",
+    "style": "Demibold",
+    "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/MiSans-Demibold/MiSans-Demibold.ufont",
+    "in_original_utoc": false,
+    "in_original_pak": true
+   },
+   {
+    "id": "mi_sans_tc_demibold",
+    "family": "MiSans TC",
+    "style": "Demibold",
+    "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/MiSansTC-Demibold/MiSansTC-Demibold.ufont",
+    "in_original_utoc": false,
+    "in_original_pak": true
+   },
+   {
+    "id": "mi_sans_thai_demibold",
+    "family": "MiSans Thai",
+    "style": "Demibold",
+    "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/MiSansThai-Demibold/MiSansThai-Demibold.ufont",
+    "in_original_utoc": false,
+    "in_original_pak": true
+   },
+   {
+    "id": "min_sans_semibold",
+    "family": "Min Sans",
+    "style": "SemiBold",
+    "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/MinSans-SemiBold/MinSans-SemiBold.ufont",
+    "in_original_utoc": false,
+    "in_original_pak": true
+   },
+   {
+    "id": "noto_emoji",
+    "family": "Noto Emoji",
+    "style": "Regular",
+    "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoEmoji/NotoEmoji.ufont",
+    "in_original_utoc": false,
+    "in_original_pak": true
+   },
+   {
+    "id": "noto_sans_symbols",
+    "family": "Noto Sans Symbols",
+    "style": "Regular",
+    "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoSansSymbols/NotoSansSymbols.ufont",
+    "in_original_utoc": false,
+    "in_original_pak": true
+   },
+   {
+    "id": "noto_serif_black",
+    "family": "Noto Serif",
+    "style": "Black",
+    "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoSerif/NotoSerif-Black.ufont",
+    "in_original_utoc": false,
+    "in_original_pak": true
+   },
+   {
+    "id": "noto_serif_jp_black",
+    "family": "Noto Serif JP",
+    "style": "Black",
+    "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoSerif/NotoSerifJP-Black.ufont",
+    "in_original_utoc": false,
+    "in_original_pak": true
+   },
+   {
+    "id": "noto_serif_kr_black",
+    "family": "Noto Serif KR",
+    "style": "Black",
+    "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoSerifKR-Black/NotoSerifKR-Black.ufont",
+    "in_original_utoc": false,
+    "in_original_pak": true
+   },
+   {
+    "id": "noto_serif_sc_black",
+    "family": "Noto Serif SC",
+    "style": "Black",
+    "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoSerifSC-Black/NotoSerifSC-Black.ufont",
+    "in_original_utoc": false,
+    "in_original_pak": true
+   },
+   {
+    "id": "noto_serif_tc_black",
+    "family": "Noto Serif TC",
+    "style": "Black",
+    "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoSerifTC-Black/NotoSerifTC-Black.ufont",
+    "in_original_utoc": false,
+    "in_original_pak": true
+   },
+   {
+    "id": "noto_serif_thai_black",
+    "family": "Noto Serif Thai",
+    "style": "Black",
+    "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoSerifThai-Black/NotoSerifThai-Black.ufont",
+    "in_original_utoc": false,
+    "in_original_pak": true
+   },
+   {
+    "id": "noto_serif_tibetan",
+    "family": "Noto Serif Tibetan",
+    "style": "Bold",
+    "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoSerifTibetan/NotoSerifTibetan.ufont",
+    "in_original_utoc": false,
+    "in_original_pak": true
+   },
+   {
+    "id": "oswald_medium",
+    "family": "Oswald",
+    "style": "Medium",
+    "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/Oswald-Medium/Oswald-Medium.ufont",
+    "in_original_utoc": false,
+    "in_original_pak": true
+   },
+   {
+    "id": "promptfont",
+    "family": "PromptFont",
+    "style": "Regular",
+    "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/promptfont/promptfont.ufont",
+    "in_original_utoc": false,
+    "in_original_pak": true
+   },
+   {
+    "id": "shippori_antique_b1_regular",
+    "family": "Shippori Antique B1",
+    "style": "Regular",
+    "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/ShipporiAntiqueB1/ShipporiAntiqueB1-Regular.ufont",
+    "in_original_utoc": false,
+    "in_original_pak": true
+   }
+  ],
+  "original_state_screen_sequences": {
+   "p49.boot_title": [
+    "boot",
+    "title",
+    "settings",
+    "title",
+    "menu",
+    "cutscene"
+   ],
+   "p49.late_flow": [
+    "title",
+    "bar_round",
+    "search",
+    "bar_round",
+    "cutscene",
+    "bar_round",
+    "result",
+    "pause",
+    "settings",
+    "menu"
+   ],
+   "p02.full_flow": [
+    "boot",
+    "title",
+    "settings",
+    "menu",
+    "cutscene",
+    "bar_round",
+    "result",
+    "pause",
+    "settings",
+    "pause",
+    "title",
+    "load",
+    "bar_round",
+    "menu",
+    "search"
+   ],
+   "port_p20_collapsed": [
+    "boot",
+    "video",
+    "title",
+    "gameplay",
+    "pause",
+    "settings",
+    "pause",
+    "gameplay",
+    "pause",
+    "title",
+    "menu",
+    "bar_round",
+    "search",
+    "result",
+    "save",
+    "load"
+   ]
+  }
+ },
+ "shipped_extract_p90_assets_remote_a30": {
+  "source": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\extract\\uroot",
+  "font_atlas_manifest": {
+   "bytes": 4096679,
+   "sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f",
+   "matches_repo_analysis_fonts_manifest": true
+  },
+  "pages": {
+   "count": 47,
+   "all_sha256_and_size_match_manifest": true,
+   "bad": 0,
+   "missing": 0
+  },
+  "data_ui_font_manifest": {
+   "bytes": 57142,
+   "sha256": "b5d3d6244db9f1866a293555e95b15df6dc62d181ca02d751fb67fd3aa2056f6",
+   "matches_repo_data_ui_manifest": true
+  }
+ },
+ "artifact_metadata": {
+  "source": "scp from agent-30:C:/dgps4-a30/work/p93_a44_final_p95p87/out",
+  "SHA256SUMS_sha256": "769eb36cdfbba95a3f2b825a502f6e9fececa3098af33e4fbda3738407109023",
+  "SHA256SUMS_entries": 17,
+  "copied_checked": 8,
+  "copied_all_match": true,
+  "copied": {
+   "build-info.txt": {
+    "listed": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+    "actual": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+    "match": true,
+    "bytes": 2776
+   },
+   "create-fself.log": {
+    "listed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "match": true,
+    "bytes": 0
+   },
+   "full-package.pkg-build.txt": {
+    "listed": "5ce9906626b6dc2e04d7e5a07acc608fd44de8580aac3f41cef2a2d994db976b",
+    "actual": "5ce9906626b6dc2e04d7e5a07acc608fd44de8580aac3f41cef2a2d994db976b",
+    "match": true,
+    "bytes": 25667
+   },
+   "manifest-validator.log": {
+    "listed": "d84cc3d616faf5af06c3f997648af8e5ee6c5393b9edaffd294eaf5d1e0d6cee",
+    "actual": "d84cc3d616faf5af06c3f997648af8e5ee6c5393b9edaffd294eaf5d1e0d6cee",
+    "match": true,
+    "bytes": 207
+   },
+   "package-report.json": {
+    "listed": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+    "actual": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+    "match": true,
+    "bytes": 272190
+   },
+   "pkg-extract.log": {
+    "listed": "d189eed2cf94c851ba7bb026912d44e421fc851c0d09f6cc758068d5817666b5",
+    "actual": "d189eed2cf94c851ba7bb026912d44e421fc851c0d09f6cc758068d5817666b5",
+    "match": true,
+    "bytes": 69928
+   },
+   "pkg-listentries.txt": {
+    "listed": "9176dd00532de5b26d6acae793b7e4f9b20cf17526f41d8f068651656df014b0",
+    "actual": "9176dd00532de5b26d6acae793b7e4f9b20cf17526f41d8f068651656df014b0",
+    "match": true,
+    "bytes": 842
+   },
+   "reproduce.sh": {
+    "listed": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c",
+    "actual": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c",
+    "match": true,
+    "bytes": 96268
+   }
+  },
+  "not_copied": {
+   "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+   "drunken_goddess.eboot.bin": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+   "drunken_goddess.elf": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+   "drunken_goddess.oelf": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+   "drunken_goddess.oelf-header.txt": "1fbda8f9c9c43dabe28f187430906ca3d797ce33be5d303c39db4a2c22162353",
+   "drunken_goddess.readelf-header.txt": "8703fb54f16395990b1bb3f1772a37ea58986e1db04d26020aa33ebccb2f167c",
+   "icon.log": "1e52c3ef69e8611a189ef79e91a2bf73290f4800efa2acc886a42a85aa16c158",
+   "package-full.log": "1a084cace720334a1127976e720691da4415ef0923c59a1ea029da41f54b8ca2",
+   "pkg.gp4": "5a7e923507cb4799c9a8440f97db4d27e5d89d3f055f06bd983522cb0e54e8b8"
+  },
+  "remote_elf_certutil_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+  "local_p93_a32_final": {
+   "drunken_goddess.elf": {
+    "bytes": 8561560,
+    "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+   },
+   "build-info.txt": {
+    "bytes": 2776,
+    "sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc"
+   },
+   "package-report.json": {
+    "bytes": 272190,
+    "sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51"
+   }
+  },
+  "reconciliation": {
+   "local_stale_SHA256SUMS_sha256": "e7c9cef06b935b60ed32c3caa06f30ce321ff07ef3a445319f5b0d4754fd4e77",
+   "local_vs_remote_sha256sums_diff": "only line 17 reproduce.sh: local stale copy pinned b4e44eb0e1b133184a1d559965fd0289ffacd5f14693169cf9781e8181f4797a; remote final a30 SHA256SUMS 769eb36c pins 7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c, which matches remote reproduce.sh certutil hash 7f539d3a (96,268 B) and owner report",
+   "remote_sha256sums_entries": 17,
+   "remote_reproduce_certutil_sha256": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c",
+   "package_report_pkg_extract": {
+    "checked_files": 421,
+    "matched_files": 421,
+    "mismatches": [],
+    "root": "uroot"
+   },
+   "package_report_staging": {
+    "asset_file_count": 96,
+    "extra_asset_file_count": 321,
+    "extra_asset_total_bytes": 191388946,
+    "file_count": 423
+   },
+   "local_p93_a32_final_note": "local metadata copy from earlier export lacks reproduce.sh/eboot/oelf and carries stale SHA256SUMS e7c9cef0; remote a30 out is authoritative final metadata matching owner report"
+  }
+ },
+ "elf_token_scan_local": {
+  "path": "C:\\dgps4-a32\\work\\p93-a32-final\\drunken_goddess.elf",
+  "bytes": 8561560,
+  "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+  "C_slash_colon": 0,
+  "C_backslash": 0,
+  "Program_Files": 0,
+  "app0_assets_shaders": 1,
+  "app0_assets_shaders_offset": "0x5459b5 (5527989 decimal)",
+  "null_wrapped_shader_token": true,
+  "WelsCreateDecoder": 0
+ },
+ "confirmed_findings": [
+  "p90 slice ca30da08 is integrated in canonical 5ad3c14a: 132/148 non-deleted blobs identical; 16 changed only by later merges (p86/p87/p20/p16/p95/p91/p92/p88/p89); 4 p90 deletions remain absent",
+  "strict wave-5 placeholder gate PASS 0 findings/0 rules/292 files on canonical; p90 tip PASS 0/273",
+  "p90 tests and host ctest PASS on canonical (198/198; ui 122/122, scoring_ui 11/11, replay 546 checks, runtime_input 261 checks, session 29/29, runtime_app 26/26, window 46 checks)",
+  "p77 gate PASS on p90 tip (554 findings new=0 stale=0); FAIL on canonical (525 findings new=32 stale=61); ratchet audit PASS delta -29 unexplained_new_rules=0, 23 same_path_rule_changed_line + 9 rule_exists_other_path; all 32 new findings in files first modified after p90 by integration commits and are comment/string rule-keyword matches, not runtime placeholders",
+  "p20 fresh trace deterministic 47417b66 (733 rec/99,258B) validates rc0; committed golden 8b579471 (732 rec/99,102B) FAIL rc1; root cause p87 level_runtime event tick 2571 + GameData save 5752->4623B; CLI ctest regex expects 733 so ctest passes while golden/docs are stale",
+  "p46 input dossier verifier with original cache now 1104/0/3 (CLI) and 1062/0/4 (no CLI); original exe 9c657b78 matches pinned; 3 skips are Default*.ini configs not in original cache zip",
+  "original game asset comparison: 17/17 p90 real font source_asset .ufont names present in original cooked .pak/.utoc; font_manifest b5d3d624 -> atlas manifest 85f200d7; shipped extract font_atlas_manifest 85f200d7 + 47/47 r8 page hashes match + data/ui/font_manifest b5d3d624",
+  "canonical artifact metadata coherent: remote a30 out SHA256SUMS 769eb36c 17 entries, 8/8 copied files match, ELF a1b86d9f certutil; local copies build-info 2f973fc0, package-report acecfb6f, ELF a1b86d9f",
+  "p90 prior P90-32 artifacts intact on 5ad3c14a: window_ps4.cpp e216639f (10,562 B), boot_flow golden 4399196a (19,977 B, blob b3681720), replay manifest d7f1fa24 expecting daa94841 69 frames/109 events, rank_parameters declaration without hook param, placeholder_demo.replay.json and bitmap_fallback_font.{h,cpp}/test_bitmap_font.cpp absent",
+  "own remote a30 extract check: font_atlas_manifest 85f200d7 4,096,679 B; 47/47 .r8 pages match manifest sha256+bytes; data/ui/font_manifest 57,142 B b5d3d624"
+ ],
+ "open_gaps_and_owner_actions": [
+  "owner: refresh analysis/placeholder_scan.json baseline on integrated candidate (5ad3c14a or post-d8d0a25f) with tools/qa/placeholder_scan.py --write-baseline, then re-run --gate --strict-stale and p90_ratchet_audit.py; current committed baseline 1be35d7b is p90-tip-only (554) vs canonical 525",
+  "owner/p20: regenerate analysis/parity/p20_full_playthrough.trace.jsonl + p20_trace_golden.json + docs/parity_playthrough.md from fresh 47417b66 trace (or document accepted p87 delta) and make check-golden part of CI so ctest cannot pass with stale golden",
+  "original parity remains reference-only ORIGINAL_PARITY_GAP (p89): p20 port trace has no cutscene screen or screenshots and port-only video/gameplay/save screens; not a p90 regression but p20/UI flow parity not achieved",
+  "p90 reset/font runtime uses host sfnt in tests (system Arial/DejaVu) rather than original converted fonts/atlas; real game atlas path covered by manifest/package checks and dg_ui_tests/atlas data, no PS4 console font rendering evidence",
+  "PS4 console boot/render/UI hardware evidence PENDING; OpenH264=OFF movie gap and p16 delta (b713d4ef) absent from 5ad3c14a remain owner-declared gaps; canonical PKG bytes not pulled locally on agent-32 this season (verified via scp metadata + remote a30 out/extract; fresh-download/extract PASS by peers a12/a25/a37/a45/a57/a59)"
+ ],
+ "p90_prior_agent32_work_intact": {
+  "tests/replay/golden/boot_flow.replay.json": {
+   "bytes": 19977,
+   "sha256": "4399196aca675ccba7655f4341e7abd6c8731cb0932cd9503c181f5b0e5025d1"
+  },
+  "tests/replay/golden/manifest.json": {
+   "bytes": 1197,
+   "sha256": "d7f1fa2481970c616abd958dbb9fbd02cf1b41238b841f716b224255a7f817e1"
+  },
+  "src/platform/window_ps4.cpp": {
+   "bytes": 10562,
+   "sha256": "e216639f2976b3c9365dbd0c7b13ee50dc41115606a6dfca003973ba9251e036"
+  },
+  "reports/helpers/p90-agent-32.md": {
+   "bytes": 9220,
+   "sha256": "eacecd554e2c2a63a2fbdbd850345ee435d959bb1fbd3fda3f4cc12fb4671845"
+  },
+  "tests/replay/golden/placeholder_demo.replay.json": {
+   "present_in_candidate": false
+  },
+  "src/ui/bitmap_fallback_font.h": {
+   "present_in_candidate": false
+  },
+  "src/ui/bitmap_fallback_font.cpp": {
+   "present_in_candidate": false
+  },
+  "src/ui/tests/test_bitmap_font.cpp": {
+   "present_in_candidate": false
+  },
+  "rank_parameters_declarations": [
+   "SkillRankParameters rank_parameters(const RulesCatalog& catalog, int skill_id, int rank);"
+  ],
+  "manifest_text": "{\n  \"contract\": \"dg-replay-golden\",\n  \"version\": 1,\n  \"entries\": [\n    {\n      \"id\": \"boot_flow\",\n      \"kind\": \"replay\",\n      \"scenario\": \"boot_flow\",\n      \"input\": \"boot_flow.replay.json\",\n      \"regenerate\": \"boot_flow\",\n      \"expected_hash\": \"daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a\",\n      \"expected_metrics\": {\n        \"frames\": 69,\n        \"events\": 109,\n        \"ticks\": 94,\n        \"events_dispatched\": 19,\n        \"transitions\": 7,\n        \"renders\": 62,\n        \"quit\": 1,\n        \"stack_empty\": 1\n      }\n    },\n    {\n      \"id\": \"avsync_manual_scheduler\",\n      \"kind\": \"avsync\",\n      \"scenario\": \"avsync_manual_scheduler\",\n      \"expected_hash\": \"92342fcab34cb0dbc93b6eea80a9d8bb4da5eade302a736066dbd454fe8180b4\",\n      \"expected_metrics\": {\n        \"ticks\": 90,\n        \"running_ticks\": 86,\n        \"paused_ticks\": 4,\n        \"stalled_ticks\": 10,\n        \"underrun_ticks\": 4,\n        \"clock_updates\": 90,\n        \"audio_driven_updates\": 76,\n        \"platform_fallback_updates\": 10,\n        \"stall_fallbacks\": 1,\n        \"hard_resyncs\": 1,\n        \"rendered_frames\": 27992,\n        \"sim_ticks_run\": 83,\n        \"sim_ticks_dropped\": 0\n      }\n    }\n  ]\n}\n",
+  "boot_flow_blob_same_p90_tip_vs_candidate": true
+ }
+}
