@@ -2,6 +2,8 @@
 
 ## Summary
 
+**Round 2 (unified p16_agent38 slice + independent verification).** Agent-24's round-2 branch (`origin/agent-24/help-fix12` @ `d228ccf6`) unified the two competing p16 fixes by adopting this branch's a36/a29 corpus (`required_wins=10`, 75-record `search_flow`, failure-path exercised) and fixing five host `advance_challenge_rounds` fidelity divergences against the p06 oracle / original `0x144e13590` (empty-present vs absent `skip_options`, `nullptr` `no_data` ordering, raw cost compare then `negative_cost` at `0x144e13637`), adding a 26-case gate-table test. I independently verified `d228ccf6` (29 tests OK with my anchor suite copied in, gate PASS 3/3, anchors pass), then brought its host fixes and gate test onto `agent-36/help-fix12` on top of my anchors: 22 core p16 tests OK, host 7/7 OK, full `tests/parity` 340 OK (4 skipped), anchor tool `status: pass` 7/7. I also checked the owner's early integration head `origin/agent-20/fix12` @ `c73d1677`: it does **not** yet contain the p16 fix (`test_p16_agent38_parity` 11 tests, 3 failures, `KeyError: 'coins'`, old manifest pins `0a69921f...`/`4e11974a...`), so the p16 slice must be merged there. Added a pin note to stale p86 report pins. Round 1 details are below.
+
 On fix12 candidate base `68e0ff0e` (`origin/agent-13/help-fix12`), the fix12 tree had **4 failing parity tests + a failing parity gate** caused by recovered-model corrections that were never propagated to the synthetic `p16_agent38` corpus:
 
 - `tests.parity.test_p16_agent38_parity`: 3/11 failed — replay hash drift (`159be268…` current model vs stale `0a69921f…` golden), `run_parity.py gate` `gate_passed=1 gate_failed=2`, and `--write-corpus` regeneration crashing with `KeyError: 'coins'`.
@@ -30,6 +32,17 @@ Branch: `agent-36/help-fix12` (base `68e0ff0e`). No `src/` runtime code, r15/p20
   - `python -m unittest tests.parity.test_p16_agent38_host -v` → 1 failure: `test_fam_binding_when_recovered_runtime_is_merged` (compiled host output rejected against stale golden).
 - **Dedup / credit:** the same emitter/host/golden fix already existed as part of agent-29's fix06 commit `cd072adf`; this branch ports the `p16_agent38` subset onto fix12 and adds independent original-exe anchors. It does not take ownership of a29's fix06 U11 `has_escape_special_soul`/oracle/vector changes.
 
+### Round 2 findings
+
+- **Full original-exe disassembly of `0x144e13590..0x144e136bd` (49 instructions, Capstone 5.0.7, `reports/evidence/fix12/agent36/r2/exe_0x144e13590_capstone.txt`) settles the host-fidelity questions:**
+  - `0x144e13608..0x144e13614` calls `GetSkipCost` (`0x144e0a690`) and compares the raw result with `cost_arg` (`cmp eax, edi; jne 0x144e136a7`); there is no separate `lookup < 0` gate. `negative_cost` is the later `test edi, edi; js 0x144e136a7` at `0x144e13635..0x144e13637`. Agent-24's unified gate (`lookup != cost_arg`, then `cost_arg < 0`) is therefore closer to native than the a29/a36-r1 early `cost < 0` check (which differed only on the degenerate missing-option + `cost_arg=-1` reason).
+  - Present-but-empty `skip_options`: native `GetSkipCost` walks the record array (`+0x40/+0x48`, returns `-1` at `0x144e0a6cd`), so the p06 default table `{5:400,10:800}` applies only when the key is absent. Agent-24's `ChallengeRecord::has_skip_options` fixes the r1 host wrongly accepting an empty-present map.
+  - Gate order and final check match both hosts and the p06 oracle: `nullptr` data -> `no_data`; `max_level <= 1`; `level == max_level`; record lookup; `enabled`; raw cost compare; `inc r9d/cmp r9d,1/jl` (32-bit `win+1 >= 1`); `test ebp,ebp; jle` (`N > 0`); `test edi,edi; js` (`cost_arg >= 0`); `cmp r8d,edi; jl` (coins); `test edx,edx; jle` (`required_wins > 0`); `movsxd rcx,r9d; add rcx,rbp; cmp rcx,rdx; jg` (`(int64)(win+1) + N <= required_wins`). No mutation happens before `0x144e13654`; success zeroes `+0x1dc`/`+0x1e0` and calls `0x144e0d290` to mark `+0x41a`, matching the oracle's `cleared_1dc/cleared_1e0/touched_41a`.
+  - So the a24-vs-a36 p16 conflict was never a contradiction in the recovered gate formula; both implemented `(win+1)+N <= required_wins`. Only the fixture `required_wins` differed (10 exercises the `exceeds_required_wins` rejection and leaves 75 records; 20 admits both `skip_5` calls and keeps 77 records). a24-r2 adopted the 10-based corpus plus gate-table coverage.
+- **Independent verification of `origin/agent-24/help-fix12` @ `d228ccf6`** (fresh detached worktree with this branch's anchor tool/test copied read-only): 29 tests OK (11 parity + 5 gates + 6 anchors + 7 host compile), `run_parity.py gate --allow-coverage-gaps` -> `PARITY GATE PASS` manifest `15fc9611...` 3/3 entries, 0 mismatches; anchors tool `status: pass` 7/7.
+- **Owner early head `origin/agent-20/fix12` @ `c73d1677`**: p16 still unfixed - `tests.parity.test_p16_agent38_parity` -> 11 tests, 3 failures (`KeyError: 'coins'` in `build_search_flow`; manifest pins still `0a69921f...` / `4e11974a...`). `tests.gameplay.test_p16_agent52_generated_data_literals` -> 20 tests OK with 7 `src/gameplay/*_data.inc` on both my branch and `c73d1677`, so par03's 3-failure note was from older candidate `a520f1f1` and is already resolved.
+- **Stale p86 pins (par03 handoff item):** `reports/tasks/p86.md` numbers are the `agent-5/p86` snapshot; added a 5-line note after the title stating the par03 flag and pointing to `reports/tasks/fix12.md` for current candidate pins, without rewriting historical snapshot values. `p20_agent47_scoring_flow_audit.py`'s `--session-trace-hash` example list (`f142f4eacaa64e57`) is informational, not a pin, and was left unchanged.
+
 ## Changes
 
 - Ported from `cd072adf` (exact files; no fix06 oracle/vector edits):
@@ -46,6 +59,14 @@ Branch: `agent-36/help-fix12` (base `68e0ff0e`). No `src/` runtime code, r15/p20
   - `reports/evidence/fix12/agent36/p16_corpus_anchors.json` — CLI output with exe sha256, all 7 anchors, model + corpus checks (`status: pass`), 5,172 B, sha256 `0cd31ee8a409fa68a145f682ddc53451a02f1398b98d38172527bd242e1efb6d`.
   - `reports/evidence/fix12/agent36/verification_summary.json` and `reports/evidence/fix12/agent36/parity_full_suite_a36.txt`.
 
+### Round 2 changes (on top of `25eabc44`)
+
+- `tools/parity/p16_agent38_host.cpp` - replaced with the unified version from `origin/agent-24/help-fix12` @ `d228ccf6` (89,224 B, sha256 `98a09af40a4cd7238dd4faf1751554c2e9002f5b140e2cbe3a8d2833da20b599`): adds `ChallengeRecord::has_skip_options`, `advance_challenge_rounds(const ChallengeData*)` `no_data` gate, raw `lookup != cost_arg` compare + later `negative_cost`, keeps the a36 fixture `required_wins=10` and 75-record search golden.
+- `tests/parity/test_p16_agent38_gates.py` - new from `d228ccf6` (13,697 B, sha256 `555dfda19c22815948d9ad5312418d50467ef3db726276d52b4392d215c41bc3`): 5 unittest methods (26 gate cases compiled against the real host TU + recovered runtimes and compared to the p06 oracle; empty-present vs absent options, negative-cost ordering, i32 wrap, exact boundary, no-mutation-on-reject).
+- `reports/tasks/p86.md` - 5-line pin note added after the title; no historical numbers changed.
+- `reports/evidence/fix12/agent36/r2/` - `r2_summary.json`, `p16_anchors_a36_branch_r2.json`, `a36_anchors_on_a24_d228ccf6.json`, `exe_0x144e13590_capstone.txt`, logs (`a36_p16_core_r2.txt`, `a36_host_r2.txt`, `a36_parity_full_r2.txt`, `a24_d228ccf6_tests_r2.txt`, `a24_d228ccf6_gate_r2.txt`, `owner_c73d1677_p16_parity_fail.txt`).
+- Unchanged from Round 1: `p16_agent38_emit.py`, goldens, manifest, parity/host test expectations, anchor tool/test.
+
 ## Verification
 
 - `python -m unittest tests.parity.test_p16_agent38_parity -v` → `Ran 11 tests in 1.010s`, `OK` (was 3 failures).
@@ -58,6 +79,21 @@ Branch: `agent-36/help-fix12` (base `68e0ff0e`). No `src/` runtime code, r15/p20
 - Manual emitter probe: `python tools/parity/p16_agent38_emit.py --replay tools/parity/p16_agent38_goldens/replays/p16_agent38_search_flow.replay.json --repo . --out <tmp>` → sha256 `71312167…`, 10,755 B, 75 records, `skip_5_second` = `{ok:false, reason:"exceeds_required_wins", coins:600, win_count:5, touched_41a:1}`, `challenge_advances:1`.
 - `python tools/ci/validate_repo.py --quick --json-out <tmp>/validate_quick_a36.json` → `Summary: 28 passed, 7 failed, 10 skipped (45 checks, 380.8s)`, `RESULT: FAIL`. The parity/markdown/static checks relevant to this slice all pass: `py-compile` PASS (465 Python files), `markdown-reports` PASS (192 task + 134 helper reports), `parity-trace-unittest` PASS (19 tests OK, 1 skipped), `parity-harness-tests` PASS (**335 tests OK, 4 skipped** — includes the 6 new anchor tests), `parity-gate` PASS (9 entries, 6 gate_passed, 0 gate_failed). The 7 failing checks are pre-existing and do not touch this branch's files: `json-files` + `asset-pipeline-gate` + `asset-pipeline-unittest` fail on two untouched BOM JSON files (`analysis/parity/p89_live_capture_a34/run_config.json`, `analysis/release_gate/p95_owner/bootslice_positive.json`); `repo-hygiene-tests`/`repo-hygiene-audit` fail on untouched `board/tasks.json` entries and pre-existing `agent-kit/` iOS-reference violations; `ui-recovery-validate` fails on untouched `tests/ui/goldens/screen_trees.json` determinism hash; `placeholder-gate` fails on stale `analysis/placeholder_scan.json` matches in untouched `src/` files. A line-ending violation (`parity_full_suite_a36.txt` CRLF) was found by the audit and fixed to LF; re-running `audit_repo.py --skip-history` shows **0 violations on this slice's paths**.
 
+### Round 2 verification
+
+- On `agent-36/help-fix12` (working tree after applying a24's host fix + gate test):
+  - `python -m unittest tests.parity.test_p16_agent38_parity tests.parity.test_p16_agent38_gates tests.parity.test_fix12_agent36_p16_corpus_anchors -v` -> `Ran 22 tests in 8.944s`, `OK` (11 parity + 5 gates + 6 anchors).
+  - `python -m unittest tests.parity.test_p16_agent38_host -v` -> `Ran 7 tests in 45.589s`, `OK`.
+  - `python -m unittest discover -s tests/parity -p "test_*.py"` -> `Ran 340 tests in 100.649s`, `OK (skipped=4)`.
+  - `python tools/parity/fix12_agent36_p16_corpus_anchors.py --out reports/evidence/fix12/agent36/r2/p16_anchors_a36_branch_r2.json` -> `status: pass`, 7/7 original-exe anchors, model + corpus checks pass.
+- Independent verification of `origin/agent-24/help-fix12` @ `d228ccf6` in a fresh detached worktree (`C:\Users\RDP\AppData\Local\Temp\opencode\wt_a36_verify_a24`) with this branch's anchor tool/test copied in read-only:
+  - `python -m unittest tests.parity.test_p16_agent38_parity tests.parity.test_p16_agent38_gates tests.parity.test_fix12_agent36_p16_corpus_anchors tests.parity.test_p16_agent38_host -v` -> `Ran 29 tests in 54.301s`, `OK`.
+  - `python tools/parity/run_parity.py gate --manifest tools/parity/p16_agent38_manifest.json --allow-coverage-gaps` -> `PARITY GATE PASS`, manifest sha256 `15fc9611...`, 3/3 entries, `mismatches=0`; `[PASS] p16_agent38.search_flow records=75 compared=74`, `fam_flow records=77 compared=76`, `scoring_flow records=169 compared=168`.
+  - anchor tool -> `status: pass` (JSON `a36_anchors_on_a24_d228ccf6.json`).
+- Owner early integration head `origin/agent-20/fix12` @ `c73d1677` in detached worktree `wt_a36_verify_c73d`:
+  - `python -m unittest tests.parity.test_p16_agent38_parity` -> `Ran 11 tests in 0.510s`, `FAILED (failures=3)` (`KeyError: 'coins'` in `build_search_flow`; manifest pins still `0a69921f...`/`4e11974a...`).
+  - `python -m unittest tests.gameplay.test_p16_agent52_generated_data_literals` -> `Ran 20 tests in 0.135s`, `OK` (7 `src/gameplay/*_data.inc`).
+
 ## Handoff / Next steps
 
 - **Owner a31 / integrator a2 (combined superset) / a52 / a32:** merge or cherry-pick the 7 `p16_agent38` files from this branch (or ensure a29's `cd072adf` p16 subset is already in the combined tree). Expected pins: manifest sha256 `15fc96119375f5d5e25481e8096702153a78d0ed97e0d711e4fe9e5ca2810d5d`; search_flow 75 records / 10,755 B / `71312167b44dfd45a33416897b4fa473622d4196afb14cae76272be414a8f892`; scoring_flow 169 / 19,664 B / `2db2e45eeb224c1a56d0d40fcacfb6cd28d0d735d8ed1e1eec2df98d337c1652`; fam_flow 77 / 11,299 B / `159be26820b3d3301327a5126c8cf5b13d9a56ec5c477739441714407986318d`. If the combined tree regenerates the corpus differently, run `python tools/parity/fix12_agent36_p16_corpus_anchors.py --skip-exe` to see which pin/row drifted.
@@ -65,3 +101,10 @@ Branch: `agent-36/help-fix12` (base `68e0ff0e`). No `src/` runtime code, r15/p20
 - No changes to F1–F8 slices, `src/` C++ runtime, r15/p20 traces/goldens, or other fix12 pins; merging this branch should not require re-pinning r15/p20.
 - **BLOCKED / not claimed:** the `p16_agent38` corpus is explicitly **synthetic** (model-derived, `source: "synthetic"`), not an original runtime capture; live original runtime capture and PS4 console execution remain BLOCKED on this host and are not claimed by this slice. The documented coverage gaps (`boot`, `title`, `menu`, `save`, `load`, `settings`) remain by design.
 - Progress note: `.agent/progress/fix12-agent-36.md`.
+
+### Round 2 handoff
+
+- **Owner agent-20 / integrators (agent-14 / agent-2):** `agent-20/fix12` @ `c73d1677` still lacks the p16 slice. Merge the canonical p16 files from either (a) this branch's updated commit (Round 1 7 files + a24 host fidelity fixes + `test_p16_agent38_gates.py` + anchors tool/test) or (b) `origin/agent-24/help-fix12` @ `d228ccf6`'s p16 files (same 7 corpus files + unified host + gates test). Expected pins remain manifest sha256 `15fc96119375f5d5e25481e8096702153a78d0ed97e0d711e4fe9e5ca2810d5d`; search 75 records / 10,755 B / `71312167b44dfd45a33416897b4fa473622d4196afb14cae76272be414a8f892`; fam 77 / 11,299 B / `159be26820b3d3301327a5126c8cf5b13d9a56ec5c477739441714407986318d`; scoring 169 / 19,664 B / `2db2e45eeb224c1a56d0d40fcacfb6cd28d0d735d8ed1e1eec2df98d337c1652`. Do **not** take a24's round-1 `a9d1d9c7` (`required_wins=20`, 77-record) variant; it is superseded.
+- Keep `tests/parity/test_p16_agent38_gates.py` (5 tests) - it locks the original `0x144e13590` gate ordering including empty-present `skip_options` rejection and negative-cost ordering. The anchors tool/test add 6 tests and skip the exe anchor cleanly when the cache is absent.
+- `reports/tasks/p86.md` now carries a pin note pointing to `reports/tasks/fix12.md`; the final fix12 report should include the final candidate r15/p20 pin block so that reference resolves.
+- Still BLOCKED/PENDING as in Round 1: the p16 corpus is synthetic, live-original runtime capture is BLOCKED, and PS4 console execution was not run.
