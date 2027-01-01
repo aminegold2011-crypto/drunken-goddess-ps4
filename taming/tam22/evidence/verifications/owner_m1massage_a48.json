@@ -1,0 +1,43 @@
+{
+ "name": "m1massage_a48",
+ "targets": [
+  {
+   "path": "M1Massage.cs",
+   "override_file": "C:\\dgps4-a57\\work\\tam22\\candidates\\M1Massage_a48.cs",
+   "override_sha256": "31a0a17393f4d6e44976c11e69ee43ca3b931692d2f3eee8939d0b3922694fa4",
+   "baseline_file_sha256": "7307280039a98ec9692d9d9d55d7c472d7d817dfad7e327e7e576294614b9dcf",
+   "baseline_file_markers": 241,
+   "override_file_markers": 0,
+   "override_hard_markers": 0,
+   "bytes": 17396,
+   "before_errors": 101,
+   "after_errors": 0,
+   "before_markers": 241,
+   "after_markers": 0,
+   "clean": true,
+   "errors_delta": -101,
+   "markers_delta": -241
+  }
+ ],
+ "totals": {
+  "baseline": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 275
+  },
+  "after": {
+   "errors": 12748,
+   "files_with_errors": 110,
+   "files_zero_error": 278,
+   "files_zero_error_zero_markers": 276
+  },
+  "baseline_markers_total": 23496,
+  "after_markers_total": 23255,
+  "hard_markers_total_after": 0,
+  "regressions": [],
+  "non_target_improvements": [],
+  "all_targets_clean": true
+ },
+ "hard_markers_by_file_count": 0
+}
