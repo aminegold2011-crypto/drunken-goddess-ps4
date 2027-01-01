@@ -95,6 +95,10 @@ struct MovieCommandStats {
   std::uint64_t waits_resolved = 0;
   std::uint64_t waits_resolved_after_playback = 0;
   std::uint64_t waits_resolved_immediately = 0;
+  // fix05 agent-59: waits resolved by the recovered MaxWaitSeconds cap
+  // (BCS_ChobiCommand_WaitFullscreenMovie CField MaxWaitSeconds @0x98,
+  //  exe default 15.0f = 0x41700000) while the movie was still playing.
+  std::uint64_t waits_resolved_by_timeout = 0;
 
   std::string last_movie_request;
   std::string last_movie_key;
@@ -114,6 +118,13 @@ class MoviePresentationService final
 
   MoviePresentationService(const MoviePresentationService&) = delete;
   MoviePresentationService& operator=(const MoviePresentationService&) = delete;
+
+  // fix05 agent-59: recovered default of
+  // BCS_ChobiCommand_WaitFullscreenMovie.MaxWaitSeconds (exe CField @0x98,
+  // float32 0x41700000 = 15.0). The original handler arms this max-wait timer
+  // when max_wait_seconds > 0 and the world is valid; the wait resolves when
+  // the movie end delegate fires or when this cap elapses, whichever first.
+  static constexpr double kDefaultWaitMaxSeconds = 15.0;
 
   // Recovered event-kind queries.
   static bool isMovieKind(std::string_view kind);
@@ -153,6 +164,10 @@ class MoviePresentationService final
 
   bool fullscreenMovieActive() const noexcept { return active_fullscreen_; }
   bool waitPending() const noexcept { return wait_pending_; }
+  // Seconds accumulated on the active WaitFullscreenMovie wait and its
+  // effective MaxWaitSeconds cap (0 = timer disabled, as in the original).
+  double waitElapsedSeconds() const noexcept { return wait_elapsed_seconds_; }
+  double waitMaxSeconds() const noexcept { return wait_max_seconds_; }
   bool videoAvailable() const noexcept { return video_ != nullptr; }
   const std::string& fullscreenMovieKey() const noexcept {
     return fullscreen_key_;
@@ -175,6 +190,8 @@ class MoviePresentationService final
 
   bool wait_pending_ = false;
   bool wait_saw_playback_ = false;
+  double wait_elapsed_seconds_ = 0.0;
+  double wait_max_seconds_ = kDefaultWaitMaxSeconds;
 };
 
 }  // namespace dg::ps4app

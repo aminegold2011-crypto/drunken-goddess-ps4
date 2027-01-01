@@ -11,7 +11,8 @@
 //   * deterministic state-machine coverage over a synthetic 10-frame movie
 //     with a fake PS4 decode hook: PlayFullscreenMovie / PlayMovie /
 //     PreloadMovie / PauseMovie / StopMovie / HideFullscreenMovie /
-//     WaitFullscreenMovie / KeepOnEnd / WaitMovieTime, failure reporting;
+//     WaitFullscreenMovie (+ recovered MaxWaitSeconds timer cap, default
+//     15.0 s, 0 disables) / KeepOnEnd / WaitMovieTime, failure reporting;
 //   * env-gated real original movie decode through OpenH264 + VideoService +
 //     RuntimeEngine recovered scripts:
 //       - CS_Battle_FamRule_CutIn (PlayFullscreenMovie T_FAM_RULE_CUTIN)
@@ -556,6 +557,167 @@ void test_synthetic_movie_state_machine() {
     CHECK(service.stats().waits_resolved == 1);
     CHECK(service.stats().waits_resolved_immediately == 1);
     CHECK(service.stats().waits_resolved_after_playback == 0);
+  }
+
+  // 4b. fix05 agent-59: WaitFullscreenMovie MaxWaitSeconds cap (recovered
+  //     BCS_ChobiCommand_WaitFullscreenMovie CField @0x98, exe default 15.0f =
+  //     0x41700000). A 10 s movie with max_wait_seconds=1.0 resolves the wait
+  //     at the cap while the fullscreen movie keeps playing; max_wait_seconds
+  //     =0 disables the timer so the wait resolves only when the movie ends;
+  //     a payload without max_wait_seconds uses the recovered 15.0 s default.
+  {
+    SyntheticMovieFixture fx;
+    fx.hook_state->frameCount = 300;
+    fx.hook_state->fps = 30.0;
+    CHECK_MSG(fx.build(), "synthetic timeout fixture build failed");
+    MemoryFrameUploader mem;
+    auto cfg = fx.serviceConfig();
+    cfg.uploader = &mem;
+    dg::runtime::VideoService video(cfg);
+    video.setCatalog(fx.catalog);
+    MoviePresentationService service(&video);
+    int resumes = 0;
+    service.setResumeExternalCallback([&resumes]() { ++resumes; });
+    EventRouter router;
+    router.set_presentation_service(&service);
+    router.set_dialogue_service(&service);
+
+    CHECK(router.dispatch(makeEvent("play_fullscreen_movie", kFakeMovieKey)) ==
+          RouteCategory::Movie);
+    CHECK(service.fullscreenMovieActive());
+    CHECK(video.state() == dg::runtime::VideoServiceState::Playing);
+
+    OutputEvent wait_event = makeEvent("wait_fullscreen_movie");
+    wait_event.payload.set("max_wait_seconds", Json(1.0));
+    CHECK(router.dispatch(wait_event) == RouteCategory::Wait);
+    CHECK(service.waitPending());
+    CHECK(service.waitMaxSeconds() == 1.0);
+    CHECK(service.stats().waits_armed == 1);
+
+    int steps = 0;
+    while (service.waitPending() && steps < 100) {
+      video.update(0.1);
+      service.tick(0.1);
+      ++steps;
+    }
+    CHECK(steps == 10);
+    CHECK(!service.waitPending());
+    CHECK(resumes == 1);
+    CHECK(service.stats().waits_resolved == 1);
+    CHECK(service.stats().waits_resolved_by_timeout == 1);
+    CHECK(service.stats().waits_resolved_after_playback == 0);
+    CHECK(service.stats().waits_resolved_immediately == 0);
+    // The movie itself is NOT stopped by the wait timer.
+    CHECK(service.fullscreenMovieActive());
+    CHECK(video.state() == dg::runtime::VideoServiceState::Playing ||
+          video.state() == dg::runtime::VideoServiceState::FadingIn);
+    std::cout << "wait-max-default: recovered="
+              << MoviePresentationService::kDefaultWaitMaxSeconds << "\n";
+  }
+  {
+    // VM shape: ScriptVm::handle_external emits the raw `properties` object
+    // (no normalized top-level max_wait_seconds). A serialized MaxWaitSeconds
+    // property must still set the timer cap.
+    SyntheticMovieFixture fx;
+    fx.hook_state->frameCount = 300;
+    fx.hook_state->fps = 30.0;
+    CHECK_MSG(fx.build(), "synthetic vm-payload fixture build failed");
+    MemoryFrameUploader mem;
+    auto cfg = fx.serviceConfig();
+    cfg.uploader = &mem;
+    dg::runtime::VideoService video(cfg);
+    video.setCatalog(fx.catalog);
+    MoviePresentationService service(&video);
+    int resumes = 0;
+    service.setResumeExternalCallback([&resumes]() { ++resumes; });
+    EventRouter router;
+    router.set_presentation_service(&service);
+    router.set_dialogue_service(&service);
+    CHECK(router.dispatch(makeEvent("play_fullscreen_movie", kFakeMovieKey)) ==
+          RouteCategory::Movie);
+    OutputEvent wait_event;
+    wait_event.kind = "wait_fullscreen_movie";
+    wait_event.payload = Json::object();
+    Json::Object props;
+    props["MaxWaitSeconds"] = Json(0.5);
+    wait_event.payload.set("properties", Json(std::move(props)));
+    CHECK(router.dispatch(wait_event) == RouteCategory::Wait);
+    CHECK(service.waitMaxSeconds() == 0.5);
+    int steps = 0;
+    while (service.waitPending() && steps < 100) {
+      video.update(0.1);
+      service.tick(0.1);
+      ++steps;
+    }
+    CHECK(steps == 5);
+    CHECK(!service.waitPending());
+    CHECK(resumes == 1);
+    CHECK(service.stats().waits_resolved_by_timeout == 1);
+    CHECK(service.fullscreenMovieActive());
+  }
+  {
+    SyntheticMovieFixture fx;
+    fx.hook_state->frameCount = 60;
+    fx.hook_state->fps = 30.0;
+    CHECK_MSG(fx.build(), "synthetic default-wait fixture build failed");
+    MemoryFrameUploader mem;
+    auto cfg = fx.serviceConfig();
+    cfg.uploader = &mem;
+    dg::runtime::VideoService video(cfg);
+    video.setCatalog(fx.catalog);
+    MoviePresentationService service(&video);
+    EventRouter router;
+    router.set_presentation_service(&service);
+    router.set_dialogue_service(&service);
+    CHECK(router.dispatch(makeEvent("play_fullscreen_movie", kFakeMovieKey)) ==
+          RouteCategory::Movie);
+    // No max_wait_seconds in the payload -> recovered default 15.0 s; the 2 s
+    // movie ends first, so the wait resolves after playback, not by timeout.
+    CHECK(router.dispatch(makeEvent("wait_fullscreen_movie")) ==
+          RouteCategory::Wait);
+    CHECK(service.waitMaxSeconds() ==
+          MoviePresentationService::kDefaultWaitMaxSeconds);
+    int steps = 0;
+    while (service.waitPending() && steps < 200) {
+      video.update(0.1);
+      service.tick(0.1);
+      ++steps;
+    }
+    CHECK(!service.waitPending());
+    CHECK(service.stats().waits_resolved_by_timeout == 0);
+    CHECK(service.stats().waits_resolved_after_playback == 1);
+  }
+  {
+    SyntheticMovieFixture fx;
+    fx.hook_state->frameCount = 300;
+    fx.hook_state->fps = 30.0;
+    CHECK_MSG(fx.build(), "synthetic timer-off fixture build failed");
+    MemoryFrameUploader mem;
+    auto cfg = fx.serviceConfig();
+    cfg.uploader = &mem;
+    dg::runtime::VideoService video(cfg);
+    video.setCatalog(fx.catalog);
+    MoviePresentationService service(&video);
+    EventRouter router;
+    router.set_presentation_service(&service);
+    router.set_dialogue_service(&service);
+    CHECK(router.dispatch(makeEvent("play_fullscreen_movie", kFakeMovieKey)) ==
+          RouteCategory::Movie);
+    // max_wait_seconds <= 0 disables the timer like bcs_arm_wait_timer's
+    // `max_wait_seconds > 0` guard: the wait only resolves when the movie ends.
+    OutputEvent wait_event = makeEvent("wait_fullscreen_movie");
+    wait_event.payload.set("max_wait_seconds", Json(0.0));
+    CHECK(router.dispatch(wait_event) == RouteCategory::Wait);
+    CHECK(service.waitMaxSeconds() == 0.0);
+    int steps = 0;
+    while (service.waitPending() && steps < 400) {
+      video.update(0.1);
+      service.tick(0.1);
+      ++steps;
+    }
+    CHECK(!service.waitPending());
+    CHECK(service.stats().waits_resolved_by_timeout == 0);
+    CHECK(service.stats().waits_resolved_after_playback == 1);
   }
 
   // 5. PreloadMovie -> PlayMovie (non-fullscreen) -> natural end (held) ->

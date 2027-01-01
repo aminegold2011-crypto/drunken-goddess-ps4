@@ -85,6 +85,41 @@ bool payloadBool(const dg::story::Json& payload, std::string_view key,
   return value->as_bool();
 }
 
+bool jsonNumber(const dg::story::Json& payload, std::string_view key,
+                double* out) {
+  if (!payload.is_object()) {
+    return false;
+  }
+  const dg::story::Json* value = payload.find(key);
+  if (value == nullptr || !value->is_number()) {
+    return false;
+  }
+  *out = value->as_double();
+  return true;
+}
+
+// fix05 agent-59: VM wait_fullscreen_movie events use handle_external() in
+// src/story/src/vm.cpp, which only copies the raw `properties` object (no
+// normalized top-level fields). Other callers/tests pass normalized
+// `max_wait_seconds`. Accept both, then the recovered default.
+double payloadMaxWaitSeconds(const dg::story::Json& payload,
+                             double fallback) {
+  double value = 0.0;
+  if (jsonNumber(payload, "max_wait_seconds", &value) ||
+      jsonNumber(payload, "MaxWaitSeconds", &value)) {
+    return value;
+  }
+  const dg::story::Json* properties =
+      payload.is_object() ? payload.find("properties") : nullptr;
+  if (properties != nullptr && properties->is_object()) {
+    if (jsonNumber(*properties, "MaxWaitSeconds", &value) ||
+        jsonNumber(*properties, "max_wait_seconds", &value)) {
+      return value;
+    }
+  }
+  return fallback;
+}
+
 }  // namespace
 
 MoviePresentationService::MoviePresentationService(
@@ -344,6 +379,16 @@ void MoviePresentationService::on_dialogue_event(
     if (!wait_pending_) {
       wait_pending_ = true;
       wait_saw_playback_ = active_fullscreen_;
+      // fix05 agent-59: recovered BCS_ChobiCommand_WaitFullscreenMovie arms a
+      // MaxWaitSeconds timer (CField @0x98, default 15.0f = 0x41700000). The
+      // event payload carries the serialized MaxWaitSeconds property (or a
+      // normalized max_wait_seconds); a non-positive value disables the timer
+      // exactly like the original `max_wait_seconds > 0` guard in
+      // bcs_arm_wait_timer.
+      wait_elapsed_seconds_ = 0.0;
+      const double max_wait =
+          payloadMaxWaitSeconds(event.payload, kDefaultWaitMaxSeconds);
+      wait_max_seconds_ = max_wait > 0.0 ? max_wait : 0.0;
       ++stats_.waits_armed;
     }
     return;
@@ -355,7 +400,11 @@ void MoviePresentationService::setResumeExternalCallback(
   resume_external_ = std::move(callback);
 }
 
-void MoviePresentationService::tick(double /*delta_seconds*/) {
+void MoviePresentationService::tick(double delta_seconds) {
+  // 0. fix05 agent-59: advance the WaitFullscreenMovie MaxWaitSeconds timer.
+  if (wait_pending_ && delta_seconds > 0.0) {
+    wait_elapsed_seconds_ += delta_seconds;
+  }
   // 1. Observe the active fullscreen movie.
   if (active_fullscreen_) {
     bool ended = false;
@@ -396,8 +445,29 @@ void MoviePresentationService::tick(double /*delta_seconds*/) {
     }
   }
 
-  // 2. Resolve a pending WaitFullscreenMovie once nothing fullscreen plays.
-  if (!wait_pending_ || active_fullscreen_) {
+  // 2. Resolve a pending WaitFullscreenMovie.
+  if (!wait_pending_) {
+    return;
+  }
+  if (active_fullscreen_) {
+    // fix05 agent-59: the original handler's MaxWaitSeconds timer resolves
+    // the wait while the fullscreen movie is still playing once the cap
+    // elapses (0 disables the timer). The movie itself keeps playing and
+    // stays tracked for its own end/hide handling.
+    if (wait_max_seconds_ <= 0.0 ||
+        wait_elapsed_seconds_ + 1e-9 < wait_max_seconds_) {
+      return;
+    }
+    wait_pending_ = false;
+    ++stats_.waits_resolved;
+    ++stats_.waits_resolved_by_timeout;
+    wait_saw_playback_ = false;
+    wait_elapsed_seconds_ = 0.0;
+    wait_max_seconds_ = kDefaultWaitMaxSeconds;
+    if (resume_external_) {
+      const std::function<void()> callback = resume_external_;
+      callback();
+    }
     return;
   }
   wait_pending_ = false;
@@ -408,6 +478,8 @@ void MoviePresentationService::tick(double /*delta_seconds*/) {
     ++stats_.waits_resolved_immediately;
   }
   wait_saw_playback_ = false;
+  wait_elapsed_seconds_ = 0.0;
+  wait_max_seconds_ = kDefaultWaitMaxSeconds;
   if (resume_external_) {
     // The callback may synchronously resume the VM, which can emit further
     // movie commands (including a new wait). It is copied first so the

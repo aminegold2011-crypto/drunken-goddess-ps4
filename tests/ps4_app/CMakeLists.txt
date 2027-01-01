@@ -170,7 +170,6 @@ endif()
 if(NOT DG_TARGET_PS4)
   add_test(NAME dg_ps4_movie_command_routing_tests COMMAND dg_ps4_movie_command_routing_tests)
 endif()
-endif()
 
 # p91 host entry-flow test: drives RuntimeEngine through the same per-frame
 # recovered sequence as ps4_entry.cpp (boot/title from start(), one transition
