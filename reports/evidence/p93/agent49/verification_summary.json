@@ -1,0 +1,203 @@
+{
+  "agent": 49,
+  "task": "p93",
+  "kind": "helper verification summary",
+  "generated_utc": "2027-01-01T00:33:00Z",
+  "manifest_provenance": {
+    "tool": "tools/ps4/p93/agent49/verify_uniform720_manifest_provenance.py",
+    "stable_identity": {
+      "content_sha256": "2775201a7ac9d94cd6f6b937d842ab663a6f6b3c1a5b9bc331141fbabd17a673",
+      "semantic_sha256": "32f4c8351a58371b586af991f3786dcfe5321f2256fdf9c3231f064d8f0c5556",
+      "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+      "manifest_bytes": 292017,
+      "output_bytes": 118386369,
+      "input_bytes": 484012981,
+      "source_manifest_sha256": "5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b",
+      "bundle_v2_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+    },
+    "raw_sha_volatile_observations": {
+      "e10_docs_movie_preparation_raw_sha256": "5ffc4d594c910d855f9014a678ecad405349762e5778ad4d2dedfa93facdb92b",
+      "a48_original_pin_raw_sha256": "4525faa9e8c4c554a95fde7f6988a6722429f819573157cdd5551886eb6903da",
+      "agent12_regenerated_raw_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "a30_final_inputs_regenerated_raw_sha256": "1251bc9d2c718f0ff4e4684568d8d506799031661c1c7e9576852391f98925e9"
+    },
+    "runs": {
+      "agent12_manifest_local": "PASS 34/34",
+      "agent12_manifest_bundle_v2_video": "PASS 37/37 (85/85 payload bytes+sha256, 1280x720 tkhd)",
+      "agent12_manifest_original_game": "PASS 36/36 (85/85 extracted original mp4 inputs bytes+sha256+relpath)",
+      "a30_final_inputs_manifest": "PASS 34/34",
+      "a24_extracted_manifest": "PASS 34/34",
+      "a59_extracted_manifest": "PASS 34/34 (raw sha 370f53cf identical to agent12 manifest)"
+    }
+  },
+  "original_game_comparison": {
+    "original_dir_on_agent22": "C:/dgps4-cache/analysis/video/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie",
+    "manifest_raw_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "matched_inputs": 85,
+    "checks": "PASS 36/36",
+    "evidence": "audit_agent22_original.json"
+  },
+  "bundle_payload_comparison": {
+    "bundle_video_dir_on_agent12": "C:/dgps4-a12/work/bundle_v2/video",
+    "matched_outputs": 85,
+    "output_bytes": 118386369,
+    "checks": "PASS 37/37",
+    "evidence": "audit_agent12_bundle.json"
+  },
+  "agent1_audit_false_fail_repro": {
+    "tool": "origin/agent-1/help-p93:tools/ps4/p93/agent1/audit_p93_release_consistency.py",
+    "fresh_valid_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "fresh_result": {
+      "verdict": "FAIL",
+      "rc": 1,
+      "passed": 76,
+      "total": 79,
+      "failed_ids": [
+        "build_info.prepared_manifest_uniform720"
+      ]
+    },
+    "a48_pin_sha256": "4525faa9e8c4c554a95fde7f6988a6722429f819573157cdd5551886eb6903da",
+    "a48_pin_result": {
+      "verdict": "PASS",
+      "rc": 0,
+      "passed": 77,
+      "total": 79,
+      "failed_ids": []
+    },
+    "note": "audit hard-requires raw pin 4525faa9 although raw sha is run-volatile; fix to semantic/content identity + pack_digest a670e088"
+  },
+  "elf_shader_dir_audit": {
+    "bad_elf_be81fbd2": {
+      "sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+      "bytes": 8424520,
+      "C_slash_strings": 1,
+      "C_slash_offset": "0x531030",
+      "string": "C:/Program Files/Git/app0/assets/shaders",
+      "clean_nul_wrapped_token_count": 0,
+      "note": "/app0/assets/shaders at 0x531044 is only a suffix of the host path string; PS4 GNM load_stage fails at C:/Program Files/Git/app0/assets/shaders/clear.frag.sb"
+    },
+    "fixed_elf_f5f288ed": {
+      "sha256": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd90882208",
+      "bytes": 8424520,
+      "C_slash_strings": 0,
+      "clean_app0_shader_token_count": 1,
+      "clean_token_offset": "0x533a62"
+    },
+    "runtime_chain": "ps4_entry.cpp main -> RuntimeFacade::start -> Ps4RuntimePorts::prepareTitle (p91 fail-fast requires real GNM) -> Ps4GnmBackend::initialize -> default_ps4_shader_dir() (getenv DG_PS4_SHADER_DIR absent in main app) -> DG_PS4_DEFAULT_SHADER_DIR -> Ps4GnmDeviceImpl::load_stage(shader_dir + /clear.frag.sb) fails before engine/title on be81fbd2",
+    "root_cause": "build-ps4-gnm.sh/gnm_prepare.sh passed -DDG_PS4_SHADER_DIR=/app0/assets/shaders through Git Bash/MSYS argv conversion -> C:/Program Files/Git/app0/assets/shaders"
+  },
+  "shader_manifest": {
+    "sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+    "bytes": 3059,
+    "entry_count": 7,
+    "files": {
+      "clear.frag.sb": {
+        "bytes": 240,
+        "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630"
+      },
+      "dg_2d.frag.sb": {
+        "bytes": 340,
+        "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192"
+      },
+      "dg_2d.vert.sb": {
+        "bytes": 228,
+        "sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d"
+      },
+      "dg_scene3d.frag.sb": {
+        "bytes": 384,
+        "sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb"
+      },
+      "dg_scene3d.vert.sb": {
+        "bytes": 308,
+        "sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3"
+      },
+      "tri_static.frag.sb": {
+        "bytes": 248,
+        "sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f"
+      },
+      "tri_static.vert.sb": {
+        "bytes": 304,
+        "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c"
+      }
+    }
+  },
+  "boot_pins": {
+    "analysis/gameplay/blueprint_probe.json": {
+      "bytes": 119926,
+      "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+    },
+    "analysis/gameplay/extracted/event_scripts/title.json": {
+      "bytes": 8457,
+      "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+    },
+    "analysis/video/video_inventory.json": {
+      "bytes": 491557,
+      "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+    }
+  },
+  "candidates": {
+    "a24_fixed_pkg": {
+      "path_on_agent30": "C:/dgps4-a30/work/p93_agent24_fixed/out/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "sha256": "6a334b321d6badcfa4aa125829d0fca527aad26ef36d21b2adb1d6ff81764823",
+      "bytes": 2784821248,
+      "elf_sha256": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208",
+      "eboot_sha256": "5f8b231a956cf839bc745dfd49f6dc66ca99fa8718e5bf9fb9f47ef34c06ec71",
+      "build_info_extra_file_count": 0,
+      "extra_asset_file_count": 321,
+      "verdict": "payload verified; build-info extra_file_count=0 defect; superseded by a59"
+    },
+    "a59_final_pkg": {
+      "path_on_agent30": "C:/dgps4-a30/work/p93_a59_final/out/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "sha256": "85696293147fe7373374c93aed914cef5e0db5ca0f3d7753214d80dc7cba57e0",
+      "bytes": 2784821248,
+      "magic": "7f434e54",
+      "elf_sha256": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208",
+      "eboot_sha256": "75457076f277c82b21415879c6d7fe49c24879d586d97316d5db11254c000436",
+      "oelf_sha256": "a5a46c2557a0998579bf059da9ba6b3a2cff6ecd47e022d767286cd4ab887bfe",
+      "extra_file_count": 321,
+      "extra_asset_file_count": 321,
+      "extra_file_list_count": 313,
+      "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "split_release": "0",
+      "render_ps4_gnm": "ON",
+      "package_report_status": "ok",
+      "pkg_validate": "28 OK / 0 FAIL",
+      "pkg_extract_uroot_files": 422,
+      "pkg_extract_uroot_bytes": 2762705185,
+      "pkg_extract_421_inner_verified": "421/421",
+      "manifest_copies": 3,
+      "boot_pins_present": 3,
+      "movies_mp4": 85,
+      "agent12_verify": {
+        "verdict": "PASS",
+        "total": 162,
+        "passed": 162,
+        "failed": 0,
+        "evidence": "a59_agent12_verify_evidence.json"
+      },
+      "verdict": "PASS as fixed-ELF candidate; canonical ELF decision (f5f288ed vs a1b86d9f) pending owner/integrator at report time"
+    },
+    "canonical_open_candidate_a1b86d9f": {
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "bytes": 8561560,
+      "source": "origin/agent-1/help-p95@5ad3c14a (p95 a900566a + p87)",
+      "note": "reproduced by a14/a44; clean shader dir; different ELF from f5f288ed; requires rebuild+reverify if declared canonical"
+    },
+    "rejected_bad_elf_pkgs": {
+      "a50_interim_incomplete": "79f913b468873d4cd5a5cf17406a156cf561467390b50e641f5aea3fad93aed3",
+      "a13": "14681c9e05af1fd85d83b7b1274821f3b3819f062f16b126caca9472add9ad82",
+      "interim_6c411665": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191"
+    }
+  },
+  "a59_eboot_scan": {
+    "eboot_sha256": "75457076f277c82b21415879c6d7fe49c24879d586d97316d5db11254c000436",
+    "bytes": 6786192,
+    "magic": "4f153d1d",
+    "program_files_token_count": 0,
+    "clean_app0_shader_token_count": 1,
+    "clean_token_offset": "0x5332e2",
+    "only_C_slash_string": "C:/dgps4-a30/work/p93_a59_final/out/drunken_goddess.elf (create-fself input-path metadata at 0x6400c9, not runtime-reachable shader dir)",
+    "create_fself_reproduced_eboot": true
+  },
+  "final_delivery_status": "No final v2.1 gofile link/upload observed by agent-49 at report time; a59 85696293 passed 162/162 independent verification and awaits canonical-ELF decision + upload/fresh-download verification."
+}

@@ -1,0 +1,215 @@
+{
+  "tool": "tools/ps4/p93/agent49/verify_uniform720_manifest_provenance.py",
+  "manifest": "C:\\dgps4-a49\\work\\p93\\manifest_agent12.json",
+  "manifest_bytes": 292017,
+  "manifest_raw_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+  "identities": {
+    "content_sha256": "2775201a7ac9d94cd6f6b937d842ab663a6f6b3c1a5b9bc331141fbabd17a673",
+    "semantic_sha256": "32f4c8351a58371b586af991f3786dcfe5321f2256fdf9c3231f064d8f0c5556",
+    "raw_sha_matches_a48_pin": false,
+    "raw_sha_note": "raw SHA-256 is run-volatile because generated_utc + summary.wall_seconds are inside the hashed bytes; compare content_sha256/semantic_sha256 across regenerations instead",
+    "pinned_a48_raw_sha256": "4525faa9e8c4c554a95fde7f6988a6722429f819573157cdd5551886eb6903da",
+    "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+    "manifest_bytes": 292017,
+    "bundle": null,
+    "original": null,
+    "fragment_sha256": "326d39c7ac0981c70796d58eaac8172d4ac6044018c3a246dbee39a222308972"
+  },
+  "checks_total": 34,
+  "checks_passed": 34,
+  "checks_failed": 0,
+  "failures": [],
+  "checks": [
+    {
+      "name": "manifest.bytes",
+      "ok": true,
+      "detail": 292017
+    },
+    {
+      "name": "manifest.not_stale_action_policy",
+      "ok": true,
+      "detail": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    },
+    {
+      "name": "manifest.schema",
+      "ok": true,
+      "detail": "dgps4.prepared-movies.v1"
+    },
+    {
+      "name": "manifest.policy",
+      "ok": true,
+      "detail": "uniform720"
+    },
+    {
+      "name": "manifest.generator",
+      "ok": true,
+      "detail": "tools/ps4/prepare_movies.py"
+    },
+    {
+      "name": "manifest.generated_utc",
+      "ok": true,
+      "detail": "2026-12-31T23:57:58Z"
+    },
+    {
+      "name": "source_manifest.sha256",
+      "ok": true,
+      "detail": "5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b"
+    },
+    {
+      "name": "source_manifest.videos",
+      "ok": true,
+      "detail": 85
+    },
+    {
+      "name": "source_manifest.path",
+      "ok": true,
+      "detail": "analysis/video/extracted_manifest.json"
+    },
+    {
+      "name": "videos.type_len",
+      "ok": true,
+      "detail": 85
+    },
+    {
+      "name": "videos.index_0_84",
+      "ok": true,
+      "detail": "index order"
+    },
+    {
+      "name": "videos.shape_all_85",
+      "ok": true,
+      "detail": "output_relpath/app0_path/action=transcode/ok=true/errors=[]"
+    },
+    {
+      "name": "videos.verify_flags_all_true",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "videos.output_invariants_1280x720_High_L40",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "summary.inputs_outputs_passed",
+      "ok": true,
+      "detail": {
+        "inputs": 85,
+        "outputs": 85,
+        "passed": 85,
+        "failed": 0
+      }
+    },
+    {
+      "name": "summary.escalated_0",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "summary.actions_transcode_85",
+      "ok": true,
+      "detail": {
+        "transcode": 85
+      }
+    },
+    {
+      "name": "summary.out_resolutions_1280x720_85",
+      "ok": true,
+      "detail": {
+        "1280x720": 85
+      }
+    },
+    {
+      "name": "summary.out_profiles_High_L4.0_85",
+      "ok": true,
+      "detail": {
+        "High@L4.0": 85
+      }
+    },
+    {
+      "name": "summary.checks_all_85",
+      "ok": true,
+      "detail": {
+        "probe_ok": 85,
+        "faststart_ok": 85,
+        "decode_ok": 85,
+        "frames_ok": 85,
+        "fps_ok": 85,
+        "duration_ok": 85,
+        "audio_ok": 85,
+        "no_ctts_ok": 85
+      }
+    },
+    {
+      "name": "summary.output_bytes",
+      "ok": true,
+      "detail": 118386369
+    },
+    {
+      "name": "summary.input_bytes",
+      "ok": true,
+      "detail": 484012981
+    },
+    {
+      "name": "summary.pack_digest_declared",
+      "ok": true,
+      "detail": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+    },
+    {
+      "name": "summary.pack_digest_recomputed",
+      "ok": true,
+      "detail": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+    },
+    {
+      "name": "summary.pack_digest_recipe",
+      "ok": true,
+      "detail": "sha256 over ASCII lines 'index\\taction\\tinput_sha256\\toutput_sha256\\toutput_bytes\\n' for index 0..84 in ascending order"
+    },
+    {
+      "name": "videos.output_bytes_sum",
+      "ok": true,
+      "detail": 118386369
+    },
+    {
+      "name": "videos.input_bytes_sum",
+      "ok": true,
+      "detail": 484012981
+    },
+    {
+      "name": "repo.extracted_manifest.sha256",
+      "ok": true,
+      "detail": "5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b"
+    },
+    {
+      "name": "repo.extracted_manifest.videos",
+      "ok": true,
+      "detail": 85
+    },
+    {
+      "name": "repo.extracted_manifest.inputs_match_all_85",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "repo.fragment.entries_85",
+      "ok": true,
+      "detail": 85
+    },
+    {
+      "name": "repo.fragment.outputs_match_all_85",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "identity.content_sha256",
+      "ok": true,
+      "detail": "2775201a7ac9d94cd6f6b937d842ab663a6f6b3c1a5b9bc331141fbabd17a673"
+    },
+    {
+      "name": "identity.semantic_sha256",
+      "ok": true,
+      "detail": "32f4c8351a58371b586af991f3786dcfe5321f2256fdf9c3231f064d8f0c5556"
+    }
+  ],
+  "verdict": "PASS"
+}
