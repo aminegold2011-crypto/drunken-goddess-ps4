@@ -1,0 +1,87 @@
+{
+ "catalog_checks": 998,
+ "catalog_mismatch_details": [],
+ "catalog_mismatches": 0,
+ "dossier_checks": 837,
+ "dossier_mismatches": 0,
+ "failures": [
+  "wiring audit failed: wiring_pin: CMakeLists.txt: expected=a461781d529fb384468823855ca3d94adeebc9043c2a9403e69acc0a5c6e92a6 actual=53ba1d9a107bddfb822582653a44946d82386dbbaff51251b110155605885327, wiring_pin: src/gameplay/CMakeLists.txt: expected=e119dd2390582e520f8a122bec178bf5da53ab8386654a49b7e4d2aab03f2bd6 actual=6c77e7524b29a3f998cb58cf0eb34862c2a3f8cbe5c81a777a4743f1d488a018, wiring_pin: src/gameplay/main_game_session.cpp: expected=fc8a2f4f406a6a07bcd93946a017392570573e3b88d2d659a64a98885ac0a34c actual=86fca4147274bab1a113fc7e9d02a585eeebf7a0b3038aa4680af6bc2e053d8f, wiring_pin: src/gameplay/main_game_session.h: expected=e155387b71150bee04b319f27213854d416d43be131a89c129488c1110938bca actual=cbeb9294fbc7f218f194d611f24d91345a84b40ea853983a22a8fc801d31c024, wiring_pin: tests/gameplay/CMakeLists.txt: expected=11968dbe05e28fc39adc2744654c3e1b9316f5e2bf029ec095ae0c07ded9e85b actual=f02f84501dd1a61dd65a553563ab99c544a5b33771ca3707ecb9c03ef2c97f71"
+ ],
+ "invariant_checks": 3800,
+ "invariant_mismatches": 0,
+ "localization_ok": true,
+ "model_mismatch_details": [],
+ "model_parity_checks": 4948,
+ "model_parity_mismatches": 0,
+ "negative_controls": {
+  "blessing_oracle_cap_mutation_detected": true,
+  "cpp_dump_rule_mutation_detected": true,
+  "cpp_dump_skill_mutation_detected": true,
+  "gauge_oracle_carry_mutation_detected": true,
+  "malformed_catalog_dump_rejected": true,
+  "model_parity_mutation_detected": true,
+  "pin_mismatch_dossier_fails_closed": true,
+  "pin_mismatch_raw_fails_closed": true,
+  "pin_missing_file_fails_closed": true,
+  "raw_oracle_default_field_mutation_detected": true,
+  "raw_oracle_round_mutation_detected": true,
+  "raw_oracle_skill_mutation_detected": true,
+  "selector_hard_modifier_ignored_detected": true,
+  "stale_d1_oracle_detected": true,
+  "state_blessing_mutation_detected": true,
+  "state_gauge_overflow_mutation_detected": true,
+  "state_selector_rule_mutation_detected": true
+ },
+ "ok": false,
+ "provenance_ok": true,
+ "raw_pins_ok": true,
+ "source_drift": [],
+ "source_pins_ok": true,
+ "state_mismatch_details": [],
+ "state_mismatches": 0,
+ "state_phases": {
+  "activation_contract": {
+   "mismatches": 0,
+   "rows": 264
+  },
+  "alcohol_max": {
+   "mismatches": 0,
+   "rows": 1257
+  },
+  "blessing_sequences": {
+   "mismatches": 0,
+   "rows": 55
+  },
+  "cost_scaler": {
+   "mismatches": 0,
+   "rows": 156
+  },
+  "gauge_sequences": {
+   "mismatches": 0,
+   "rows": 376
+  },
+  "reroll_sequences": {
+   "mismatches": 0,
+   "rows": 152
+  },
+  "rule_change_cost": {
+   "mismatches": 0,
+   "rows": 2048
+  },
+  "selector_contract": {
+   "mismatches": 0,
+   "rows": 884
+  }
+ },
+ "state_rows": 5192,
+ "wiring_checks": 14,
+ "wiring_checks_failed": 0,
+ "wiring_failures": [
+  "wiring_pin: CMakeLists.txt: expected=a461781d529fb384468823855ca3d94adeebc9043c2a9403e69acc0a5c6e92a6 actual=53ba1d9a107bddfb822582653a44946d82386dbbaff51251b110155605885327",
+  "wiring_pin: src/gameplay/CMakeLists.txt: expected=e119dd2390582e520f8a122bec178bf5da53ab8386654a49b7e4d2aab03f2bd6 actual=6c77e7524b29a3f998cb58cf0eb34862c2a3f8cbe5c81a777a4743f1d488a018",
+  "wiring_pin: src/gameplay/main_game_session.cpp: expected=fc8a2f4f406a6a07bcd93946a017392570573e3b88d2d659a64a98885ac0a34c actual=86fca4147274bab1a113fc7e9d02a585eeebf7a0b3038aa4680af6bc2e053d8f",
+  "wiring_pin: src/gameplay/main_game_session.h: expected=e155387b71150bee04b319f27213854d416d43be131a89c129488c1110938bca actual=cbeb9294fbc7f218f194d611f24d91345a84b40ea853983a22a8fc801d31c024",
+  "wiring_pin: tests/gameplay/CMakeLists.txt: expected=11968dbe05e28fc39adc2744654c3e1b9316f5e2bf029ec095ae0c07ded9e85b actual=f02f84501dd1a61dd65a553563ab99c544a5b33771ca3707ecb9c03ef2c97f71"
+ ],
+ "wiring_ok": false
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "fix08-agent2-levels-json-pin-diff/1",
+  "pinned_sha256_expected_by_p87_tools": "a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c",
+  "current_sha256": "51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e",
+  "pin_commit": "bdfe5c67e16c30c0eb29c55dc48d8da4d0bf8c4b",
+  "pin_commit_subject": "Compile gameplay datasets into runtime bundle and asset fragment",
+  "raw_extracted_game_levels_sha256": "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705",
+  "semantic_diffs": [
+    {
+      "json_path": "/source/censusSha256",
+      "old": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+      "new": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576"
+    },
+    {
+      "json_path": "/source/extractedIndexSha256",
+      "old": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad",
+      "new": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+    }
+  ],
+  "all_asset_content_equal": true
+}

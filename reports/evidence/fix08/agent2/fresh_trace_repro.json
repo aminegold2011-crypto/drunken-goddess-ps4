@@ -1,0 +1,217 @@
+{
+  "schema": "fix08-agent2-fresh-trace-repro/1",
+  "generated_utc": "2027-01-01",
+  "candidate": {
+    "branch": "agent-2/help-fix08",
+    "head": "791a1ccd",
+    "merged_candidate": "origin/agent-2/p95 @ a520f1f1",
+    "pristine_worktree": false
+  },
+  "build": {
+    "generator": "Ninja",
+    "config": "Release",
+    "compiler": "C:/Program Files/LLVM/bin/clang++.exe (clang 20.1.8)",
+    "flags": "DG_BUILD_TESTS=OFF, target dg_playthrough",
+    "configure_rc": 0,
+    "build_rc": 0,
+    "binary": "work/fix08_agent2/build/bin/dg_playthrough.exe",
+    "binary_sha256": "2e569a2566bbe0bddeefa669348397741cdf8990417902be2266779c826e1e47"
+  },
+  "runs": {
+    "run1": {
+      "bytes": 99258,
+      "lines": 733,
+      "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+    },
+    "run2": {
+      "bytes": 99258,
+      "lines": 733,
+      "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+    },
+    "identical": true,
+    "stdout": "ok=1 records=733 body_records=731 final_tick=2674 final_screen=load sha256=47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+  },
+  "matches_agent12_and_agent1_fresh_evidence": {
+    "agent12_sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+    "agent12_bytes": 99258,
+    "agent12_records": 733,
+    "agent1_report_quote": "records=733 body=731 bytes=99258 sha256=47417b66",
+    "match": true
+  },
+  "trace_tool": {
+    "validate": "PASS rc=0 records=733 source=port scenario=p20.full_playthrough",
+    "determinism": "PASS rc=0 runs=2 identical=true",
+    "check_golden_committed": {
+      "rc": 1,
+      "failures": [
+        "trace_sha256 golden=8b579471... actual=47417b66...",
+        "trace_bytes golden=99102 actual=99258",
+        "records golden=732 actual=733",
+        "record_counts golden event=557 actual=558",
+        "cues golden event=557 actual=558",
+        "save_load digest/matches differ from golden"
+      ]
+    },
+    "golden_regen": {
+      "bytes": 2595,
+      "sha256": "75341afa11140aff0dffc0bc440c5b224604e93a5a7f62e469166dcc226d1574",
+      "byte_identical_to_agent12_proposal": true,
+      "check_golden_regen_rc": 0
+    }
+  },
+  "header_evidence_defect": {
+    "line": 1,
+    "literal_559_entry_present": true,
+    "contains_fresh_session_hash": true,
+    "source": "src/playthrough/playthrough.cpp:1449",
+    "note": "Header evidence literal says 559-entry while session_trace_hash is be9a6e1aeb039f74 and session_entries is 560. Fixing the literal changes line 1 and therefore the trace sha256; fix before regenerating trace/golden/evidence."
+  },
+  "level_runtime_line": [
+    {
+      "data": {
+        "seq": 10,
+        "state": "Start"
+      },
+      "detail": "level=1 round=1 fam_alcohol_max=6 round_cost_base=10 hard=false",
+      "name": "level_runtime",
+      "tick": 2571,
+      "type": "event",
+      "line": 140
+    }
+  ],
+  "fam_drink_lines": [
+    {
+      "line": 211,
+      "tick": 2575,
+      "seq": 81,
+      "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=1/6"
+    },
+    {
+      "line": 297,
+      "tick": 2580,
+      "seq": 167,
+      "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=2/6"
+    },
+    {
+      "line": 382,
+      "tick": 2585,
+      "seq": 252,
+      "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=3/6"
+    },
+    {
+      "line": 476,
+      "tick": 2590,
+      "seq": 346,
+      "detail": "actor=Fam drink=40 delta=18 outcome=Busted intoxication=118/6"
+    },
+    {
+      "line": 576,
+      "tick": 2596,
+      "seq": 442,
+      "detail": "actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/6"
+    },
+    {
+      "line": 670,
+      "tick": 2601,
+      "seq": 534,
+      "detail": "actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/6"
+    }
+  ],
+  "fam_drink_count_slash6": 6,
+  "fam_drink_count_slash14": 0,
+  "summary_counters": {
+    "audio_cue_bgm": 5,
+    "audio_cue_one_shot": 9,
+    "audio_cue_records": 14,
+    "audio_cue_scripts": 5,
+    "av_cue_table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
+    "body_records": 731,
+    "boot_harness_records": 108,
+    "boot_harness_ticks": 2550,
+    "final_tick": 2674,
+    "menu_bound": 27,
+    "records": 733,
+    "result_bound": 37,
+    "result_status_rows": 4,
+    "save_profile_bytes": 4623,
+    "save_profile_sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+    "save_settings_bytes": 464,
+    "save_settings_sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+    "save_system_bytes": 1869,
+    "save_system_sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+    "script_dispatches": 57,
+    "search_coins": 50,
+    "search_events": 8,
+    "search_log_hash": "6851bd110e522968",
+    "search_log_hash_low32": 240265576,
+    "search_rabbit_coin": 50,
+    "session_entries": 560,
+    "session_score_records": 1,
+    "session_states": 15,
+    "session_ticks": 32,
+    "session_trace_hash": "be9a6e1aeb039f74"
+  },
+  "old_vs_fresh_counter_diffs": {
+    "body_records": {
+      "old": 730,
+      "fresh": 731
+    },
+    "records": {
+      "old": 732,
+      "fresh": 733
+    },
+    "save_profile_bytes": {
+      "old": 5752,
+      "fresh": 4623
+    },
+    "save_profile_sha256": {
+      "old": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+      "fresh": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"
+    },
+    "session_entries": {
+      "old": 559,
+      "fresh": 560
+    },
+    "session_trace_hash": {
+      "old": "f142f4eacaa64e57",
+      "fresh": "be9a6e1aeb039f74"
+    }
+  },
+  "record_count_diffs": {
+    "inserted": "1 event level_runtime at line 140 (tick 2571, seq 10, state Start)"
+  },
+  "agent47_audit_against_fresh_trace": {
+    "default": {
+      "rc": 1,
+      "passed": 77,
+      "total": 79,
+      "failures": [
+        "session.entries expected 559 got 560",
+        "session.trace_hash expected '9b591e95711a7b4e' got 'be9a6e1aeb039f74'"
+      ]
+    },
+    "with_session_trace_hash_be9a6e1aeb039f74": {
+      "rc": 1,
+      "passed": 78,
+      "total": 79,
+      "failures": [
+        "session.entries expected 559 got 560"
+      ]
+    }
+  },
+  "parity_python_tests_current": {
+    "command": "python -m unittest discover -s tests/parity -p 'test_p20*.py'",
+    "result": "Ran 134 tests in 2.354s OK (skipped=2)"
+  },
+  "bar_round_stage_counts_fresh": {
+    "ticks": "2570-2602",
+    "records": 578,
+    "types": {
+      "event": 503,
+      "state": 58,
+      "audio": 14,
+      "score": 1,
+      "ui": 2
+    }
+  }
+}

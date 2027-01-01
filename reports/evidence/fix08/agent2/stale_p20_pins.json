@@ -1,0 +1,903 @@
+{
+  "schema": "fix08-agent2-stale-p20-pins/1",
+  "generated_utc": "2027-01-01",
+  "scanned_head": {
+    "helper_branch": "agent-2/help-fix08",
+    "head": "791a1ccd",
+    "candidate": "origin/agent-2/p95 @ a520f1f1"
+  },
+  "fresh_truth": {
+    "trace_records": 733,
+    "trace_body": 731,
+    "trace_bytes": 99258,
+    "trace_sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+    "record_counts": {
+      "audio": 14,
+      "event": 558,
+      "header": 1,
+      "input": 39,
+      "save": 8,
+      "score": 4,
+      "state": 74,
+      "summary": 1,
+      "ui": 32,
+      "video": 2
+    },
+    "cues": {
+      "audio": 14,
+      "event": 558,
+      "input": 39,
+      "save": 8,
+      "ui": 32,
+      "video": 2
+    },
+    "golden_bytes": 2595,
+    "golden_sha256": "75341afa11140aff0dffc0bc440c5b224604e93a5a7f62e469166dcc226d1574",
+    "save_load_gamedata": {
+      "size": 4623,
+      "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"
+    },
+    "session_entries": 560,
+    "session_ticks": 32,
+    "session_states": 15,
+    "session_trace_hash": "be9a6e1aeb039f74",
+    "seed12345": {
+      "entries": 560,
+      "hash": "59fceb22cffdb6e5"
+    },
+    "bar_round_stage": {
+      "records": 578,
+      "event": 503,
+      "state": 58,
+      "audio": 14,
+      "score": 1,
+      "ui": 2
+    },
+    "test_counts": {
+      "tests_parity_p20": "134 tests OK (skipped=2)",
+      "docs_claim_old": "150 tests, 1 skipped / 185/185 ctest"
+    }
+  },
+  "stale_hash_full_values": {
+    "8b579471": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+    "7a3a1ba2": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+    "48d78693": "48d7869389cc875c0ee6634ab586535c903063040b4636927e3c3acf165bee76",
+    "f142f4ea": "f142f4eacaa64e57",
+    "9b591e95": "9b591e95711a7b4e",
+    "18ab3286": "18ab32864d7c9869",
+    "9e84f08d": "9e84f08d4bc2958c",
+    "2107e5fb": "2107e5fbaadcf063"
+  },
+  "hash_hit_files": {
+    "analysis/parity/p20_agent35_acceptance_audit.json": {
+      "lines": 20,
+      "line_numbers": [
+        216,
+        226,
+        343,
+        443,
+        471,
+        503,
+        542,
+        558,
+        561,
+        563,
+        564,
+        566,
+        905,
+        915,
+        981,
+        1008,
+        1034,
+        1112,
+        1181,
+        1196
+      ]
+    },
+    "reports/tasks/p20.md": {
+      "lines": 16,
+      "line_numbers": [
+        12,
+        15,
+        40,
+        41,
+        42,
+        44,
+        51,
+        90,
+        108,
+        131,
+        135,
+        139,
+        143,
+        148,
+        161,
+        166
+      ]
+    },
+    "analysis/parity/p20_agent9_host_integration.json": {
+      "lines": 15,
+      "line_numbers": [
+        87,
+        128,
+        296,
+        313,
+        330,
+        349,
+        383,
+        636,
+        670,
+        691,
+        695,
+        702,
+        736,
+        757,
+        761
+      ]
+    },
+    "docs/parity_playthrough.md": {
+      "lines": 14,
+      "line_numbers": [
+        26,
+        53,
+        141,
+        154,
+        159,
+        166,
+        171,
+        207,
+        208,
+        214,
+        217,
+        226,
+        266,
+        269
+      ]
+    },
+    "analysis/parity/p20_agent31_full_run_acceptance.json": {
+      "lines": 10,
+      "line_numbers": [
+        35,
+        82,
+        108,
+        109,
+        205,
+        249,
+        268,
+        360,
+        404,
+        423
+      ]
+    },
+    "tools/parity/p20_agent47_scoring_flow_audit.py": {
+      "lines": 9,
+      "line_numbers": [
+        11,
+        12,
+        15,
+        16,
+        31,
+        56,
+        57,
+        60,
+        482
+      ]
+    },
+    "analysis/parity/p20_agent47_p86_scoring_flow_evidence.json": {
+      "lines": 4,
+      "line_numbers": [
+        22,
+        62,
+        77,
+        93
+      ]
+    },
+    "analysis/parity/p20_full_playthrough.trace.jsonl": {
+      "lines": 4,
+      "line_numbers": [
+        1,
+        724,
+        728,
+        732
+      ]
+    },
+    "analysis/parity/p20_trace_golden.json": {
+      "lines": 4,
+      "line_numbers": [
+        65,
+        82,
+        99,
+        121
+      ]
+    },
+    "reports/helpers/p20-agent-47.md": {
+      "lines": 4,
+      "line_numbers": [
+        71,
+        97,
+        116,
+        154
+      ]
+    },
+    "reports/helpers/p91-agent-15.md": {
+      "lines": 4,
+      "line_numbers": [
+        20,
+        55,
+        158,
+        206
+      ]
+    },
+    "docs/ps4/P93_P95_BIG_TEAM_SPLIT.md": {
+      "lines": 3,
+      "line_numbers": [
+        29,
+        63,
+        112
+      ]
+    },
+    "reports/evidence/p93/agent13/closure_a44.json": {
+      "lines": 3,
+      "line_numbers": [
+        10,
+        86,
+        87
+      ]
+    },
+    "reports/helpers/p20-agent-35.md": {
+      "lines": 3,
+      "line_numbers": [
+        89,
+        252,
+        278
+      ]
+    },
+    "reports/helpers/p95-agent-1.md": {
+      "lines": 3,
+      "line_numbers": [
+        110,
+        111,
+        328
+      ]
+    },
+    "agent-kit/files/memory/ACTIVE_TASK.md": {
+      "lines": 2,
+      "line_numbers": [
+        56,
+        65
+      ]
+    },
+    "agent-kit/files/memory/projects/DrunkenGoddess-PS4/status.md": {
+      "lines": 2,
+      "line_numbers": [
+        34,
+        44
+      ]
+    },
+    "analysis/parity/p20_agent9_trace_pre_p86.jsonl": {
+      "lines": 2,
+      "line_numbers": [
+        1,
+        730
+      ]
+    },
+    "reports/helpers/p20-agent-21.md": {
+      "lines": 2,
+      "line_numbers": [
+        108,
+        296
+      ]
+    },
+    "tests/gameplay/test_main_game_session_scenario.cpp": {
+      "lines": 2,
+      "line_numbers": [
+        92,
+        196
+      ]
+    },
+    "tests/parity/test_p20_agent47_scoring_flow_audit.py": {
+      "lines": 2,
+      "line_numbers": [
+        111,
+        160
+      ]
+    },
+    "tools/parity/p20_agent21_reference_flow/run_reference_flow.py": {
+      "lines": 2,
+      "line_numbers": [
+        586,
+        938
+      ]
+    },
+    "analysis/parity/p20_agent21_reference_flow_evidence.json": {
+      "lines": 1,
+      "line_numbers": [
+        101
+      ]
+    },
+    "docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md": {
+      "lines": 1,
+      "line_numbers": [
+        155
+      ]
+    },
+    "reports/tasks/p86.md": {
+      "lines": 1,
+      "line_numbers": [
+        140
+      ]
+    },
+    "tests/parity/test_p20_agent21_reference_flow.py": {
+      "lines": 1,
+      "line_numbers": [
+        243
+      ]
+    }
+  },
+  "patch_list": [
+    {
+      "file": "analysis/parity/p20_full_playthrough.trace.jsonl",
+      "line": 0,
+      "category": "artifact_regenerate",
+      "action": "Regenerate from fixed candidate via dg_playthrough.exe (do NOT hand-edit; mention line 1 literal fix first)",
+      "old": {
+        "records": 732,
+        "body": 730,
+        "bytes": 99102,
+        "sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+        "header_line1": "559-entry ... f142f4eacaa64e57",
+        "session_entries": 559,
+        "save_profile": "5752/7a3a1ba2..."
+      },
+      "new": {
+        "records": 733,
+        "body": 731,
+        "bytes": 99258,
+        "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+        "header_line1": "be9a6e1aeb039f74 with literal '559-entry' until playthrough.cpp:1449 is fixed; fixing it changes sha256",
+        "session_entries": 560,
+        "session_trace_hash": "be9a6e1aeb039f74",
+        "save_profile": "4623/7d65aa32..."
+      },
+      "note": "Fresh trace already produced by agent-2 and agent-12/agent-1 (byte-identical)."
+    },
+    {
+      "file": "analysis/parity/p20_trace_golden.json",
+      "line": 0,
+      "category": "artifact_regenerate",
+      "action": "Regenerate with tools/parity/p20_trace_tool.py golden --trace <fresh> --label p20.full_playthrough --out-golden analysis/parity/p20_trace_golden.json",
+      "old": {
+        "bytes": 2595,
+        "sha256": "48d7869389cc875c0ee6634ab586535c903063040b4636927e3c3acf165bee76",
+        "records": 732,
+        "event": 557,
+        "save_load": "5752 / 7a3a1ba2..."
+      },
+      "new": {
+        "bytes": 2595,
+        "sha256": "75341afa11140aff0dffc0bc440c5b224604e93a5a7f62e469166dcc226d1574",
+        "records": 733,
+        "event": 558,
+        "save_load": "4623 / 7d65aa32..."
+      },
+      "note": "Regenerated golden from agent-2 fresh trace is byte-identical to agent-12 proposed golden and passes check-golden."
+    },
+    {
+      "file": "analysis/parity/p20_agent9_host_integration.json",
+      "line": 0,
+      "category": "artifact_regenerate",
+      "action": "Re-run tools/parity/p20_agent9_host_integration_check.py --repo . --playthrough-exe <build>/bin/dg_playthrough.exe --boot-harness-exe <build>/bin/dg_boot_harness_cli.exe --work-dir <tmp> --build-dir <build> --out analysis/parity/p20_agent9_host_integration.json",
+      "old": {
+        "stale_hash_lines": 15,
+        "pins": [
+          "8b579471...",
+          "7a3a1ba2...",
+          "f142f4ea..."
+        ]
+      },
+      "new": {
+        "pins": [
+          "47417b66...",
+          "7d65aa32...",
+          "be9a6e1aeb039f74",
+          "records=733 bytes=99258"
+        ]
+      },
+      "note": ""
+    },
+    {
+      "file": "analysis/parity/p20_agent31_full_run_acceptance.json",
+      "line": 0,
+      "category": "artifact_regenerate",
+      "action": "Re-run tools/parity/p20_agent31_acceptance.py run --runner-cmd '<binary> --repo-root {repo} --out {out} --trace {out}/trace.jsonl --summary {out}/summary.json' --runs 2 --timeout 240 --out analysis/parity/p20_agent31_full_run_acceptance.json",
+      "old": {
+        "stale_hash_lines": 10
+      },
+      "new": {
+        "pins": [
+          "47417b66...",
+          "733",
+          "99258",
+          "7d65aa32..."
+        ]
+      },
+      "note": ""
+    },
+    {
+      "file": "analysis/parity/p20_agent35_acceptance_audit.json",
+      "line": 0,
+      "category": "artifact_regenerate",
+      "action": "Re-run tools/qa/p20_agent35_acceptance_audit.py --repo-root . --binary <build>/bin/dg_playthrough.exe --work-dir <tmp> --out analysis/parity/p20_agent35_acceptance_audit.json (after golden refresh; previously 17/18 with sole failure deliverables.reference_trace_and_golden)",
+      "old": {
+        "stale_hash_lines": 20
+      },
+      "new": {
+        "pins": [
+          "47417b66...",
+          "733",
+          "99258",
+          "75341afa..."
+        ]
+      },
+      "note": ""
+    },
+    {
+      "file": "analysis/parity/p20_agent47_p86_scoring_flow_evidence.json",
+      "line": 22,
+      "category": "artifact_or_historical_decision",
+      "action": "Owner decision: regenerate with p20_agent47_scoring_flow_audit.py against fresh merged trace after updating tool constants (79/79 expected), or keep as explicitly historical p86 standalone evidence",
+      "old": {
+        "lines": [
+          22,
+          62,
+          93,
+          94,
+          75,
+          77
+        ],
+        "values": "559 / 9b591e95... / 18ab3286..."
+      },
+      "new": {
+        "values": "560 / be9a6e1aeb039f74",
+        "note": "line 93-94 expected 9b591e95/559 vs line 77 observed 18ab3286/559 shows this file is p86-standalone-vs-pre-p87-merged evidence"
+      },
+      "note": ""
+    },
+    {
+      "file": "analysis/parity/p20_agent21_reference_flow_evidence.json",
+      "line": 99,
+      "category": "artifact_or_historical_decision",
+      "action": "Re-run tools/parity/p20_agent21_reference_flow/run_reference_flow.py --build-dir <host-build> --output <trace.jsonl> --evidence analysis/parity/p20_agent21_reference_flow_evidence.json after updating run_reference_flow.py pins; note this is agent-21's own 137,056 B reference trace, not the p20 full trace",
+      "old": {
+        "lines": [
+          99,
+          101,
+          120
+        ],
+        "entries": 559,
+        "trace_hash": "18ab32864d7c9869",
+        "bar_round_steps": 559
+      },
+      "new": {
+        "entries": 560,
+        "trace_hash": "be9a6e1aeb039f74"
+      },
+      "note": "Test tests/parity/test_p20_agent21_reference_flow.py must be updated in lockstep."
+    },
+    {
+      "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+      "line": 57,
+      "category": "tool_pin",
+      "action": "update constant",
+      "old": "P86_SESSION_TRACE_HASH = \"9b591e95711a7b4e\"",
+      "new": "P86_SESSION_TRACE_HASH = \"be9a6e1aeb039f74\"",
+      "note": "Default on merged p95/p87 baseline; p86 standalone 9b591e95 is historical. Renaming optional; keep name for callers."
+    },
+    {
+      "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+      "line": 58,
+      "category": "tool_pin",
+      "action": "update constant",
+      "old": "P86_SESSION_ENTRIES = 559",
+      "new": "P86_SESSION_ENTRIES = 560",
+      "note": "Currently fails session.entries 559 vs 560."
+    },
+    {
+      "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+      "line": 60,
+      "category": "tool_pin",
+      "action": "update constant (currently unused in checks)",
+      "old": "P86_SEED12345_HASH = \"2107e5fbaadcf063\"",
+      "new": "P86_SEED12345_HASH = \"59fceb22cffdb6e5\"",
+      "note": ""
+    },
+    {
+      "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+      "line": 61,
+      "category": "tool_pin",
+      "action": "update constant (currently unused in checks)",
+      "old": "P86_SEED12345_ENTRIES = 547",
+      "new": "P86_SEED12345_ENTRIES = 560",
+      "note": ""
+    },
+    {
+      "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+      "line": 11,
+      "category": "tool_docstring",
+      "action": "update docstring lines 11-16",
+      "old": "p86 pins 559 / 9b591e95 / 547 / 2107e5fb; merged baseline 559 / f142f4ea / 9e84f08d",
+      "new": "fresh merged p95+p87 baseline 560 / be9a6e1aeb039f74 / seed12345 560 / 59fceb22cffdb6e5; p86 standalone historical values as background",
+      "note": ""
+    },
+    {
+      "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+      "line": 55,
+      "category": "tool_comment",
+      "action": "update comment lines 55-56",
+      "old": "559 entries ... 9b591e95...; seed 12345 -> 547 / 2107e5fb",
+      "new": "560 entries ... be9a6e1a...; seed 12345 -> 560 / 59fceb22",
+      "note": ""
+    },
+    {
+      "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+      "line": 482,
+      "category": "tool_help",
+      "action": "update --session-trace-hash help text",
+      "old": "pass the merged agent-44/p20 golden f142f4eacaa64e57 when ...",
+      "new": "default is current merged be9a6e1aeb039f74; f142f4eacaa64e57 is the pre-p87 merged baseline",
+      "note": ""
+    },
+    {
+      "file": "tools/parity/p20_agent21_reference_flow/run_reference_flow.py",
+      "line": 585,
+      "category": "tool_pin",
+      "action": "header evidence string",
+      "old": "bar_round full round seed 20261229 (559 structured entries, trace_hash f142f4eacaa64e57)",
+      "new": "bar_round full round seed 20261229 (560 structured entries, trace_hash be9a6e1aeb039f74)",
+      "note": "line 586 carries the hash"
+    },
+    {
+      "file": "tools/parity/p20_agent21_reference_flow/run_reference_flow.py",
+      "line": 935,
+      "category": "tool_pin",
+      "action": "oracle check",
+      "old": "bar_done[0][\"data\"].get(\"entries\") == 559",
+      "new": "bar_done[0][\"data\"].get(\"entries\") == 560",
+      "note": ""
+    },
+    {
+      "file": "tools/parity/p20_agent21_reference_flow/run_reference_flow.py",
+      "line": 938,
+      "category": "tool_pin",
+      "action": "oracle check",
+      "old": "bar_done[0][\"data\"].get(\"trace_hash\") == \"f142f4eacaa64e57\"",
+      "new": "bar_done[0][\"data\"].get(\"trace_hash\") == \"be9a6e1aeb039f74\"",
+      "note": ""
+    },
+    {
+      "file": "tools/parity/p20_agent21_reference_flow/run_reference_flow.py",
+      "line": 943,
+      "category": "tool_pin",
+      "action": "oracle check",
+      "old": "len(bar_steps) == 559",
+      "new": "len(bar_steps) == 560",
+      "note": ""
+    },
+    {
+      "file": "tests/parity/test_p20_agent47_scoring_flow_audit.py",
+      "line": 110,
+      "category": "test_pin",
+      "action": "synthetic valid-trace fixture",
+      "old": "\"session_entries\": 559, \"session_ticks\": 32,",
+      "new": "\"session_entries\": 560, \"session_ticks\": 32,",
+      "note": ""
+    },
+    {
+      "file": "tests/parity/test_p20_agent47_scoring_flow_audit.py",
+      "line": 111,
+      "category": "test_pin",
+      "action": "synthetic valid-trace fixture",
+      "old": "\"session_trace_hash\": \"9b591e95711a7b4e\",",
+      "new": "\"session_trace_hash\": \"be9a6e1aeb039f74\",",
+      "note": "line 160 negative test uses 18ab3286... which remains rejected against the new default"
+    },
+    {
+      "file": "tests/parity/test_p20_agent21_reference_flow.py",
+      "line": 240,
+      "category": "test_pin",
+      "action": "assertion",
+      "old": "\"entries\": 559,",
+      "new": "\"entries\": 560,",
+      "note": ""
+    },
+    {
+      "file": "tests/parity/test_p20_agent21_reference_flow.py",
+      "line": 243,
+      "category": "test_pin",
+      "action": "assertion",
+      "old": "\"trace_hash\": \"f142f4eacaa64e57\",",
+      "new": "\"trace_hash\": \"be9a6e1aeb039f74\",",
+      "note": ""
+    },
+    {
+      "file": "tests/parity/test_p20_agent21_reference_flow.py",
+      "line": 246,
+      "category": "test_pin",
+      "action": "assertion",
+      "old": "metrics[\"driver_stage_events\"][\"bar_round_steps\"], 559",
+      "new": "metrics[\"driver_stage_events\"][\"bar_round_steps\"], 560",
+      "note": ""
+    },
+    {
+      "file": "src/playthrough/playthrough.cpp",
+      "line": 1449,
+      "category": "src_defect",
+      "action": "replace hardcoded count with dynamic size",
+      "old": "\" (559-entry reference trace hash \" + session_trace_hash +",
+      "new": "\" (\" + std::to_string(round.trace.size()) + \"-entry reference trace hash \" + session_trace_hash +",
+      "note": "round is in scope (used at line 1413). Changing the header literal changes the fresh trace sha256: apply BEFORE final trace/golden/evidence regeneration."
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 26,
+      "category": "doc_current_facts",
+      "action": "update to fresh values",
+      "old": "bar_round stage row: r15 scenario hash f142f4eacaa64e57 (559 entries, 32 ticks, 15 visited states) ... | 577 records, event 502",
+      "new": "hash be9a6e1aeb039f74 (560 entries, 32 ticks, 15 visited states; adds Start-state level_runtime level=1 round=1 fam_alcohol_max=6 round_cost_base=10 hard=false) ... | 578 records, event 503",
+      "note": ""
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 32,
+      "category": "doc_current_facts",
+      "action": "update to fresh values",
+      "old": "`732` records = header + `730` body + summary",
+      "new": "`733` records = header + `731` body + summary",
+      "note": ""
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 38,
+      "category": "doc_current_facts",
+      "action": "update to fresh values",
+      "old": "| `event` | 557 |",
+      "new": "| `event` | 558 |",
+      "note": ""
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 53,
+      "category": "doc_current_facts",
+      "action": "update to fresh values",
+      "old": "| `GameData` | ... | 5752 | `7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7` | 2651 | 2671 |",
+      "new": "| `GameData` | ... | 4623 | `7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851` | 2651 | 2671 |",
+      "note": ""
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 141,
+      "category": "doc_current_facts",
+      "action": "update to fresh values",
+      "old": "r15 trace hash `f142f4eacaa64e57`",
+      "new": "r15 trace hash `be9a6e1aeb039f74` (header evidence literal currently says '559-entry'; fix playthrough.cpp:1449 or describe literal truthfully)",
+      "note": ""
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 151,
+      "category": "doc_current_facts",
+      "action": "update to fresh values",
+      "old": "body_records 730             records 732",
+      "new": "body_records 731             records 733",
+      "note": ""
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 153,
+      "category": "doc_current_facts",
+      "action": "update to fresh values",
+      "old": "session_entries 559",
+      "new": "session_entries 560",
+      "note": ""
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 154,
+      "category": "doc_current_facts",
+      "action": "update to fresh values",
+      "old": "session_trace_hash f142f4eacaa64e57",
+      "new": "session_trace_hash be9a6e1aeb039f74",
+      "note": ""
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 158,
+      "category": "doc_current_facts",
+      "action": "update to fresh values",
+      "old": "save_profile_bytes 5752",
+      "new": "save_profile_bytes 4623",
+      "note": ""
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 159,
+      "category": "doc_current_facts",
+      "action": "update to fresh values",
+      "old": "save_profile_sha256 7a3a1ba2...",
+      "new": "save_profile_sha256 7d65aa32...",
+      "note": ""
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 164,
+      "category": "doc_current_facts",
+      "action": "update to fresh values",
+      "old": "`analysis/parity/p20_full_playthrough.trace.jsonl` - 732 records, 99102 bytes",
+      "new": "733 records, 99258 bytes",
+      "note": ""
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 166,
+      "category": "doc_current_facts",
+      "action": "update to fresh values",
+      "old": "`8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8`",
+      "new": "`47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58`",
+      "note": ""
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 171,
+      "category": "doc_current_facts",
+      "action": "update to fresh values",
+      "old": "`48d7869389cc875c0ee6634ab586535c903063040b4636927e3c3acf165bee76`",
+      "new": "`75341afa11140aff0dffc0bc440c5b224604e93a5a7f62e469166dcc226d1574`",
+      "note": ""
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 207,
+      "category": "doc_current_facts",
+      "action": "update to fresh values",
+      "old": "| `run1` | `8b579471...` | 99102 | 732 | 2674 | `load` |",
+      "new": "| `run1` | `47417b66...` | 99258 | 733 | 2674 | `load` |",
+      "note": ""
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 208,
+      "category": "doc_current_facts",
+      "action": "update to fresh values",
+      "old": "| `run2` | `8b579471...` | 99102 | 732 | 2674 | `load` |",
+      "new": "| `run2` | `47417b66...` | 99258 | 733 | 2674 | `load` |",
+      "note": ""
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 214,
+      "category": "doc_current_facts",
+      "action": "update to fresh values",
+      "old": "records=732 ... sha256=8b579471...",
+      "new": "records=733 ... sha256=47417b66...",
+      "note": ""
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 217,
+      "category": "doc_current_facts",
+      "action": "update to fresh values",
+      "old": "PASS ... sha256=8b579471... bytes=99102 records=732 ...",
+      "new": "PASS ... sha256=47417b66... bytes=99258 records=733 ...",
+      "note": ""
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 226,
+      "category": "doc_current_facts",
+      "action": "update to fresh values",
+      "old": "PASS golden=p20.full_playthrough trace_sha256=8b579471...",
+      "new": "PASS golden=p20.full_playthrough trace_sha256=47417b66...",
+      "note": ""
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 266,
+      "category": "doc_current_facts",
+      "action": "update to fresh values",
+      "old": "`--session-trace-hash f142f4eacaa64e57`: 79/79 checks PASS on the merged trace",
+      "new": "`--session-trace-hash be9a6e1aeb039f74` after updating tool P86_SESSION_ENTRIES 559->560 and default hash: 79/79 checks PASS (currently default 77/79, with hash override 78/79, only session.entries fails)",
+      "note": ""
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 269,
+      "category": "doc_current_facts",
+      "action": "update to fresh values",
+      "old": "identical trace sha256 `8b579471...`",
+      "new": "identical trace sha256 `47417b66...`",
+      "note": ""
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 282,
+      "category": "doc_current_facts",
+      "action": "update to fresh values",
+      "old": "`ok=1 records=732 body_records=730 .* final_screen=load`",
+      "new": "`ok=1 records=733 body_records=731 .* final_screen=load`",
+      "note": ""
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 283,
+      "category": "doc_current_facts",
+      "action": "update to fresh values",
+      "old": "`tests/parity/test_p20*.py` (150 tests, 1 skipped)",
+      "new": "`tests/parity/test_p20*.py` (134 tests, 2 skipped observed on agent-2 fresh run; re-measure)",
+      "note": ""
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 287,
+      "category": "doc_current_facts",
+      "action": "update to fresh values",
+      "old": "**185/185 passed**",
+      "new": "re-run full ctest and record observed count (agent-1 reported 198/198 on a520f1f1 with clang)",
+      "note": ""
+    }
+  ],
+  "patch_list_counts": {
+    "total": 47,
+    "by_category": {
+      "artifact_or_historical_decision": 2,
+      "artifact_regenerate": 5,
+      "doc_current_facts": 23,
+      "src_defect": 1,
+      "test_pin": 5,
+      "tool_comment": 1,
+      "tool_docstring": 1,
+      "tool_help": 1,
+      "tool_pin": 8
+    },
+    "by_file": {
+      "analysis/parity/p20_agent21_reference_flow_evidence.json": 1,
+      "analysis/parity/p20_agent31_full_run_acceptance.json": 1,
+      "analysis/parity/p20_agent35_acceptance_audit.json": 1,
+      "analysis/parity/p20_agent47_p86_scoring_flow_evidence.json": 1,
+      "analysis/parity/p20_agent9_host_integration.json": 1,
+      "analysis/parity/p20_full_playthrough.trace.jsonl": 1,
+      "analysis/parity/p20_trace_golden.json": 1,
+      "docs/parity_playthrough.md": 23,
+      "src/playthrough/playthrough.cpp": 1,
+      "tests/parity/test_p20_agent21_reference_flow.py": 3,
+      "tests/parity/test_p20_agent47_scoring_flow_audit.py": 2,
+      "tools/parity/p20_agent21_reference_flow/run_reference_flow.py": 4,
+      "tools/parity/p20_agent47_scoring_flow_audit.py": 7
+    }
+  },
+  "not_to_edit_and_why": {
+    "board/tasks.json": "forbidden (board) \u2014 brief text mentions stale 8b579471/7a3a1ba2",
+    "agent-kit/files/memory/ACTIVE_TASK.md": "out of scope (share snapshot memory, not durable edits)",
+    "agent-kit/files/memory/projects/DrunkenGoddess-PS4/status.md": "out of scope (share snapshot memory)",
+    "docs/ps4/P93_P95_BIG_TEAM_SPLIT.md": "coordinator brief/historical mention",
+    "docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md": "historical audit mention",
+    "reports/tasks/p20.md": "historical p20 completion report; owner should add an addendum rather than rewrite history (14 stale hash lines; also 185/185 and 732/99,102 values)",
+    "reports/helpers/p20-agent-35.md": "historical helper report (3 stale hash lines)",
+    "reports/helpers/p20-agent-47.md": "historical helper report (3 stale hash lines)",
+    "reports/helpers/p95-agent-1.md": "historical helper report (3 stale hash lines)",
+    "reports/helpers/p20-agent-21.md": "historical helper report (2 hits: 18ab3286 pre-p20-merge baseline)",
+    "reports/helpers/p91-agent-15.md": "historical helper report (4 hits: 18ab3286/559 pre-p87 baseline)",
+    "reports/evidence/p93/agent13/closure_a44.json": "historical p93 closure evidence at pre-p87 candidate (3 hits: gameplay_trace_hash 18ab3286)",
+    "analysis/parity/p20_agent9_trace_pre_p86.jsonl": "explicitly historical pre-p86 trace (98,170 B); keep as-is",
+    "analysis/parity/p20_agent35_verification.json": "matched only on '150'/runtime numbers; no stale p20 trace pins"
+  },
+  "already_fresh_no_change": [
+    "analysis/gameplay/r15_full_round_trace.txt (560 entries, hash=be9a6e1aeb039f74, 33,305 B sha256 67354120b0b0a0e008dce64db2f0f6f3255f35c808c21044056040e29b3da3f2)",
+    "docs/gameplay/session_controller.md (560 entries / be9a6e1aeb039f74 / 59fceb22cffdb6e5)",
+    "tests/gameplay/test_main_game_session_scenario.cpp (560 / be9a6e1aeb039f74 / 59fceb22cffdb6e5; mentions of 559/f142f4ea/9e84f08d are explicitly labelled pre-p87 historical)",
+    "tests/ps4_app/test_runtime_real_flow.cpp (comment says pre-p87 produced 559 entries; historical)",
+    "analysis/parity/p20_trace_golden.json is the ONLY stale item under analysis/parity with golden-format pins; p20_trace_tool.py has no hash constants"
+  ],
+  "h2_coupled_pins_not_changed": [
+    "tools/parity/p20_agent21_reference_flow/run_reference_flow.py:954,1005-1006 soul_assignments=12 / rabbit_assignments=8 (only if H2 SoulAssignments 12->3 changes default catalog)"
+  ]
+}

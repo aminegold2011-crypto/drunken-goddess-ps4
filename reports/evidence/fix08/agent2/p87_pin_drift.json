@@ -1,0 +1,85 @@
+{
+  "schema": "fix08-agent2-p87-pin-drift/1",
+  "generated_utc": "2027-01-01",
+  "levels_json": {
+    "raw_extracted_game_levels_sha256": "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705",
+    "current_data_levels_json_sha256": "51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e",
+    "p87_expected_pin_sha256": "a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c",
+    "content_diff": "only /source/censusSha256 (abc96512...->bd61f6a7...) and /source/extractedIndexSha256 (6d350bec...->1163b513...); all 5 levels/111 rounds data byte-equal; see levels_json_pin_diff.json",
+    "drift_commit": "393df311 p95 owner: refresh data/gameplay source pins from current extracted index/census (P95-30; content unchanged)"
+  },
+  "fresh_original_extraction": {
+    "tool": "tools/gameplay/GameplayExtractor (dotnet build -c Release, rc=0; dotnet run -- --original C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK --out work\\orig_extract_check --clean, rc=0)",
+    "original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "result": "compare vs analysis/gameplay/extracted: 59 non-index files identical, 0 differ, 0 missing",
+    "index_json": "JSON-equal to repo analysis/gameplay/extracted/index.json; differs only CRLF vs LF (fresh CRLF sha 6d350bec... = old pin; LF-normalized sha 1163b513... = current repo index sha256 and current levels.json pin)",
+    "evidence": "reports/evidence/fix08/agent2/fresh_extract_compare.json"
+  },
+  "independent_native_probe": {
+    "tool": "tools/rev/fix08_agent2_fam_level_probe.py",
+    "evidence": "reports/evidence/fix08/agent2/fam_level_native_probe.json",
+    "file_sha256": "7df642a323f91e4a228a07147fa3ce5801d2baffea58c8214e466dd4703f0616",
+    "canonical_json_sha256": "3a71db5eb9e6ace6fd04cb1a39c81cbd878be654b95eee62657a4587f02ae68c",
+    "verdict": "PASS",
+    "checks": 341,
+    "failures_count": 0,
+    "key_findings": [
+      "GetCurrentFamAlcoholMax 0x144df0df0: L1 normal [6,12,18], L1 hard [9,18,27]; matches cooked DA_GameLevel_01 FamAlcoholMax 6/12/18 and x1.5 hard modifiers",
+      "L5 normal==hard (final-level hard modifier selection): first 12 [9,10,12,13,15,16,18,19,34,36,37,39]",
+      "GetRoundCostBase: L1=10 (CDO mov dword [rbx+0x50],0xa @0x144de68a8), L2=20,L3=30,L4=40,L5=50/60 override",
+      "edge mults: nan/inf/-inf/negative->fallback 1.0 (max 6), 0.1->1, 1.25->7, 0.5->3",
+      "L1R1 normal traces to fam_alcohol_max=6 round_cost_base=10 hard=false (old hardcoded 14 wrong)"
+    ]
+  },
+  "p87_tool_runs_on_candidate": {
+    "tools/gameplay/p87_fam_level_conformance.py": {
+      "rc": 1,
+      "log": "p87_fam_level_conformance.log.txt",
+      "error": "source hash changed for data/gameplay/levels.json: expected a5c8bc3e..., got 51dc316c..."
+    },
+    "tools/gameplay/p87_agent43_level_state_vectors.py": {
+      "rc": 1,
+      "log": "p87_agent43_level_state_vectors.log.txt",
+      "error": "data/gameplay/levels.json hash changed: 51dc316c... != a5c8bc3e..."
+    },
+    "tools/rev/p87_agent57_level_cost_native.py --check": {
+      "rc": 1,
+      "log": "p87_agent57_check.log.txt",
+      "error": "pinned input changed: normalized levels.json ... 51dc316c... != a5c8bc3e..."
+    },
+    "tools/rev/p87_agent57_level_cost_native.py --cpp-check": {
+      "rc": 1,
+      "log": "p87_agent57_cpp_check.log.txt",
+      "error": "pinned input changed: normalized levels.json ... 51dc316c... != a5c8bc3e..."
+    },
+    "tools/rev/p87_agent11_level_cost_probe.py --check": {
+      "rc": 0,
+      "note": "CHECK OK functions=13 instructions=553 checks=16 sha256=f3ef6b23069efd1981d4098d35e6107988cb263f96f24b434c9f84f188232572 bytes=101826"
+    },
+    "tools/rev/p87_agent39_level_cost_native.py": {
+      "rc": 0,
+      "note": "CHECK OK levels=5 rounds=111 vectors=875 mismatches=0; JSON sha256 8a362f74c573a729a71f392b6a9ad3243c10d5756b1ee7ffc7b528806d797515 bytes=258555"
+    },
+    "tools/gameplay/p87_agent41_verify.py": {
+      "rc": 1,
+      "note": "118 equal_assertions pass, raw.sha256 d832d43a PASS, dossier sha PASS, 5 level_present PASS; only native.build_dir no --build-dir supplied (levels_sha printed 51dc316c... but not pinned hard)"
+    },
+    "tools/gameplay/p87_agent1_state_contract_verify.py": {
+      "rc": 1,
+      "log": "p87_agent1_state_contract_verify.log.txt",
+      "state_rows": 5192,
+      "wiring_checks": 14,
+      "wiring_checks_failed_reported_field": 0,
+      "wiring_failures_listed": 5,
+      "wiring_failures": [
+        "wiring_pin: CMakeLists.txt: expected=a461781d... actual=53ba1d9a...",
+        "wiring_pin: src/gameplay/CMakeLists.txt: expected=e119dd23... actual=6c77e752...",
+        "wiring_pin: src/gameplay/main_game_session.cpp: expected=fc8a2f4f... actual=86fca414...",
+        "wiring_pin: src/gameplay/main_game_session.h: expected=e155387b... actual=cbeb9294...",
+        "wiring_pin: tests/gameplay/CMakeLists.txt: expected=11968dbe... actual=f02f8450..."
+      ],
+      "root_cause": "files changed after owner p87 wiring commit 168298e0 by later merges (5cd12da0 newline fixes + p20/p86/p95 assembly); diffstat 168298e0..HEAD = 5 files, +333/-190 (not whitespace-only in files overall; content changes from merged p86/p20 slices)",
+      "pin_refresh_test": "importing tool, replacing PINS_WIRING with current sha256 and calling audit_wiring(Path('.')) -> ok=True, checks_total=14, checks_failed=0, failures=[] => only hash refresh needed, presence/absence checks still pass"
+    }
+  }
+}
