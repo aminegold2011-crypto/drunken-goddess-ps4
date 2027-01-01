@@ -101,7 +101,7 @@ Helper-only; no candidate source/data/tool files were modified and nothing in `b
 
 - Added `tools/rev/fix08_a58_soul_draw_probe.py` — deterministic Capstone/pefile static probe (CDO ctor stores, reflection metadata, `DrawSearchAssignments` accesses/clamps, LCG constants, cooked `game_levels.json` omission, port projection); `--tree`, `--tree-commit`, `--out`.
 - Added `tools/rev/fix08_a58_stale_pin_scan.py` — regex scan for old p20 hash/count/size pins; `--tree`, `--tree-commit`, `--out`.
-- Added `reports/evidence/fix08/agent58/soul_draw_probe.json` (36/36, 10,804 B), `stale_pin_scan.json` (87 hits, 16,935 B), `verification_summary.json` (15,300 B, sha256 `d5bc41dfaa0265be89853d729f90c684582eb45cabb0cf6369ffc9b7802ff6d9`) and `logs/probe_*.log` (4 tiny probe outputs).
+- Added `reports/evidence/fix08/agent58/soul_draw_probe.json` (36/36, 10,804 B), `stale_pin_scan.json` (87 hits, 16,935 B) and `verification_summary.json` (15,300 B, sha256 `d5bc41dfaa0265be89853d729f90c684582eb45cabb0cf6369ffc9b7802ff6d9`). Probe stdout summaries are folded into `verification_summary.json` (`tool_reruns.probes_rerun_on_e536140f`); `*.log` scratch files are gitignored by `.gitignore:179` and were intentionally not force-added.
 - Added this report `reports/helpers/fix08-agent-58.md`.
 
 ## Verification
@@ -140,7 +140,7 @@ python tools\gameplay\bcs_save_codec.py info run_fin1\save_state\GameData.sav ->
 python tools\gameplay\bcs_save_codec.py roundtrip run_fin1\save_state\GameData.sav -> ROUNDTRIP_OK size=4623 sha256=7d65aa32...; TYPED_ROUNDTRIP_OK unknown=0
 ```
 
-Probe logs are archived under `reports/evidence/fix08/agent58/logs/`; the full consolidated record (artifact hashes, tool verdicts, decode, original live save, scan classification, residual gaps) is `reports/evidence/fix08/agent58/verification_summary.json`.
+The full consolidated record (artifact hashes, tool verdicts, decode, original live save, scan classification, residual gaps) is `reports/evidence/fix08/agent58/verification_summary.json`; every command in the block above is deterministic and can be rerun to reproduce the quoted lines.
 
 ## Handoff / Next steps
 
