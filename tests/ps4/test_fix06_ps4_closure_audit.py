@@ -492,6 +492,57 @@ add_library(dg_extra_ps4 STATIC src/extra/ps4_only.cpp)
         self.assertFalse(result["pass"])
         self.assertTrue(any("dg_ps4_app is not in" in v for v in result["violations"]))
 
+    def test_semicolon_variable_source_lists_are_split(self) -> None:
+        cmake = CLEAN_CMAKELISTS + """\
+set(DG_EXTRA_SOURCES src/extra/a.cpp;src/extra/b.cpp)
+add_library(dg_extra STATIC ${DG_EXTRA_SOURCES})
+target_link_libraries(drunken_goddess PRIVATE dg_extra)
+"""
+        tree = make_tree(self.tmp, cmake=cmake)
+        write_file(tree / "src" / "extra" / "a.cpp", "void a() {}\n")
+        write_file(tree / "src" / "extra" / "b.cpp", "void b() {}\n")
+        result = audit.analyze_cmake(tree)
+        self.assertTrue(result["pass"], result["violations"])
+        self.assertIn("src/extra/a.cpp", result["closure_cpp_sources"])
+        self.assertIn("src/extra/b.cpp", result["closure_cpp_sources"])
+        self.assertEqual(result["closure_source_count"], 6)  # 4 clean + 2 extra
+
+    def test_semicolon_list_sources_are_scanned_for_blocking_tokens(self) -> None:
+        cmake = CLEAN_CMAKELISTS + """\
+set(DG_EXTRA_SOURCES src/extra/a.cpp;src/extra/b.cpp)
+add_library(dg_extra STATIC ${DG_EXTRA_SOURCES})
+target_link_libraries(drunken_goddess PRIVATE dg_extra)
+"""
+        tree = make_tree(self.tmp, cmake=cmake)
+        write_file(tree / "src" / "extra" / "a.cpp", "void a() {}\n")
+        write_file(tree / "src" / "extra" / "b.cpp", "void b() { MemoryProgressService s; }\n")
+        cmake_result = audit.analyze_cmake(tree)
+        self.assertTrue(cmake_result["pass"], cmake_result["violations"])
+        path_result = audit.analyze_default_gameplay_path(
+            tree, cmake_result["closure_cpp_sources"]
+        )
+        self.assertFalse(path_result["pass"])
+        self.assertTrue(
+            any("src/extra/b.cpp" in v for v in path_result["violations"]),
+            path_result["violations"],
+        )
+
+    def test_foreach_over_semicolon_list(self) -> None:
+        cmake = CLEAN_CMAKELISTS + """\
+set(DG_LIB_NAMES dg_first;dg_second)
+foreach(name IN LISTS DG_LIB_NAMES)
+  add_library(${name} STATIC src/extra/${name}.cpp)
+  target_link_libraries(drunken_goddess PRIVATE ${name})
+endforeach()
+"""
+        tree = make_tree(self.tmp, cmake=cmake)
+        write_file(tree / "src" / "extra" / "dg_first.cpp", "void f() {}\n")
+        write_file(tree / "src" / "extra" / "dg_second.cpp", "void g() {}\n")
+        result = audit.analyze_cmake(tree)
+        self.assertTrue(result["pass"], result["violations"])
+        self.assertIn("dg_first", result["closure"])
+        self.assertIn("dg_second", result["closure"])
+
     def test_foreach_and_function_macros_are_evaluated(self) -> None:
         cmake = CLEAN_CMAKELISTS + """\
 function(dg_link_ps4 target)

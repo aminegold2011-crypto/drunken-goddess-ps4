@@ -6,6 +6,10 @@
 #   1. Obtain the app binary: prebuilt PS4_EBOOT, prebuilt PS4_ELF, or build
 #      the CMake target (default drunken_goddess) with the verified OpenOrbis
 #      v0.5.4 headers/libs/link.x and host LLVM clang/clang++/ld.lld.
+#   1b. fix06 PS4 closure/no-mock gate (scripts/ps4/ci/fix06_ps4_closure_gate.sh):
+#      fail before packaging if the ELF/source tree still contains Memory*/
+#      Synthetic*/Mock*/run_full_round_scenario fixture code or a disabled/
+#      synthetic default PS4 gameplay path; writes fix06-ps4-closure-audit.*.
 #   2. Convert ELF -> fSELF eboot.bin + oelf with create-fself (unless a
 #      prebuilt PS4_EBOOT was supplied or PS4_PACKAGE_DRY_RUN=1).
 #   3. Run scripts/ps4/package_full.py:
@@ -369,6 +373,39 @@ if [[ "$HAVE_ELF" == 1 ]]; then
     grep -q 'ELF64' "$OUT_DIR/drunken_goddess.readelf-header.txt" || die "$APP_ELF is not an ELF64 file"
     grep -q 'X86-64' "$OUT_DIR/drunken_goddess.readelf-header.txt" || die "$APP_ELF is not x86-64"
     grep -q 'DYN' "$OUT_DIR/drunken_goddess.readelf-header.txt" || die "$APP_ELF is not a PIE/DYN executable"
+fi
+
+# ---------------------------------------------------------------------------
+# 1b. fix06 PS4 closure / no-mock gate (agent-59 independent audit)
+# ---------------------------------------------------------------------------
+if [[ "$HAVE_ELF" == 1 ]]; then
+    log "running fix06 PS4 closure / no-mock gate"
+    gate_args=(
+        --repo "$(native "$REPO_ROOT")"
+        --elf "$(native "$APP_ELF")"
+        --out-dir "$(native "$OUT_DIR")"
+        --python "$PYTHON_BIN"
+    )
+    if [[ -n "${CMAKE_BUILD_DIR:-}" && -d "$CMAKE_BUILD_DIR" ]]; then
+        gate_args+=(--build-dir "$(native "$CMAKE_BUILD_DIR")")
+    fi
+    bash "$SCRIPT_DIR/fix06_ps4_closure_gate.sh" "${gate_args[@]}" \
+        || die "fix06 PS4 closure/no-mock gate failed (see $OUT_DIR/fix06-ps4-closure-audit.md)"
+elif [[ "$HAVE_EBOOT" == 1 ]]; then
+    # A supplied fSELF eboot without its ELF cannot be symbol-audited; still run
+    # the CMake closure, default-gameplay-path and source scans fail-closed so
+    # a regressed tree cannot be packaged even from a prebuilt eboot.
+    log "WARNING: prebuilt eboot supplied without ELF; symbol audit skipped, running source-tree fix06 audit"
+    set +e
+    "$PYTHON_BIN" "$(native "$REPO_ROOT/tools/ps4/fix06/audit_fix06_ps4_closure.py")" \
+        --tree "$(native "$REPO_ROOT")" \
+        --json-out "$(native "$OUT_DIR/fix06-ps4-closure-audit.json")" \
+        --md-out "$(native "$OUT_DIR/fix06-ps4-closure-audit.md")" \
+        2>&1 | tee "$OUT_DIR/fix06-source-audit.log"
+    audit_rc=${PIPESTATUS[0]}
+    set -e
+    [[ "$audit_rc" -eq 0 ]] \
+        || die "fix06 source-tree audit failed (see $OUT_DIR/fix06-ps4-closure-audit.md)"
 fi
 
 CREATE_FSELF="$TOOLCHAIN/bin/$CDIR/create-fself$EXE"

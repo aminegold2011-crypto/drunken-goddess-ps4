@@ -53,7 +53,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-TOOL_VERSION = "fix06-agent59-audit-v2"
+TOOL_VERSION = "fix06-agent59-audit-v3"
 
 # ---------------------------------------------------------------------------
 # Blocking symbol / identifier definitions
@@ -440,8 +440,16 @@ class CmakeGraph:
         out: list[str] = []
         for a in args:
             v = self._expand(a)
-            if v != "" or "${" not in a:
-                out.append(v)
+            if v == "":
+                if "${" not in a:
+                    out.append(v)
+                continue
+            # CMake variables hold ';'-separated lists: expanding
+            # ${DG_X_SOURCES} into add_library/target_sources yields one
+            # argument per list element, not one semicolon-joined path.
+            for part in v.split(";"):
+                if part != "":
+                    out.append(part)
         return out
 
     def _list_expand(self, args: list[str]) -> list[str]:
