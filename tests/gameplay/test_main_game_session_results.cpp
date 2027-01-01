@@ -3380,3 +3380,126 @@ DG_TEST(fix12a_result_script_command_order_matches_decoded) {
         DG_CHECK(!rig.presentation->has("show_widget", "WB_CoinFlipResult"));
     }
 }
+
+// fix12 helper agent-30: original exe IsFamOverkill 0x144df26b0 reads
+// PlayerStatus.byte_0x120 at 0x144df273c (cmp byte ptr [rdx+0x120],0) and
+// returns false when the player is busted (0x144df2765 jne). Original
+// CalcVictoryCoinReward 0x144ded2b0 calls it at 0x144ded350, so the
+// +Rule.OverkillCoinPerAlcohol(5)*FamExcess term is suppressed on a BustBoth
+// cheer (T27 CS_Battle_Draw AddCoinBattleWin) even when excess >= margin 10.
+DG_TEST(fix12_agent30_overkill_player_busted_gate_unit) {
+    // excess 10 >= margin 10: overkill only while the player is not busted.
+    const scoring::OverkillEvaluation safe =
+        scoring::evaluate_overkill(24, 14, scoring::ScoringHooks{}, false);
+    DG_CHECK_EQ(safe.excess, 10);
+    DG_CHECK(safe.overkill);
+    const scoring::OverkillEvaluation busted =
+        scoring::evaluate_overkill(24, 14, scoring::ScoringHooks{}, true);
+    DG_CHECK_EQ(busted.excess, 10);
+    DG_CHECK_EQ(busted.reference_margin, 10);
+    DG_CHECK(!busted.overkill);
+    DG_CHECK(busted.resolved);
+    // Predicate hook receives the recovered reference (false for busted player).
+    bool seen_reference = true;
+    scoring::ScoringHooks hooks;
+    hooks.overkill_predicate = [&seen_reference](int, int, bool reference) {
+        seen_reference = reference;
+        return reference;
+    };
+    const scoring::OverkillEvaluation hooked =
+        scoring::evaluate_overkill(24, 14, hooks, true);
+    DG_CHECK(!seen_reference);
+    DG_CHECK(!hooked.overkill);
+
+    // VictoryCoinInput.player_busted suppresses the +5*excess term:
+    // 2*42 + 5*12 = 144 (player safe) vs 2*42 = 84 (player busted).
+    scoring::VictoryCoinInput safe_input;
+    safe_input.alcohol_score = 42;
+    safe_input.overkill_excess = 12;
+    safe_input.player_busted = false;
+    DG_CHECK_EQ(scoring::evaluate_victory_coin_reward(safe_input,
+                                                      scoring::ScoringHooks{})
+                    .coins,
+                144);
+    scoring::VictoryCoinInput busted_input = safe_input;
+    busted_input.player_busted = true;
+    const scoring::VictoryCoinReward busted_reward =
+        scoring::evaluate_victory_coin_reward(busted_input,
+                                              scoring::ScoringHooks{});
+    DG_CHECK(busted_reward.resolved);
+    DG_CHECK_EQ(busted_reward.coins_before_multipliers, 84);
+    DG_CHECK_EQ(busted_reward.coins, 84);
+    // Multipliers still apply on the busted base: (2*42) * 2 * 2 = 336.
+    busted_input.fam_rule_coin_multiplier = 2;
+    busted_input.has_miser_soul = true;
+    DG_CHECK_EQ(scoring::evaluate_victory_coin_reward(busted_input,
+                                                      scoring::ScoringHooks{})
+                    .coins,
+                336);
+}
+
+DG_TEST(fix12_agent30_overkill_player_busted_gate_session_bustboth) {
+    // BustBoth: Player 8/14 + drink 40 (delta 9) -> 17/14 busted; Fam 8/6 +
+    // drink 40 (delta 9) -> 17/6 excess 11 >= margin 10. Original
+    // IsFamOverkill=false because PlayerStatus.byte_0x120 != 0 -> CS_Battle_Draw
+    // AddCoinBattleWin gives base = 2*34 = 68 (no +55 overkill term).
+    {
+        Rig rig;
+        rig.progress->set_coin(0);
+        rig.ctx().active_fam_rule_id = 0;
+        rig.ctx().has_miser_soul = false;
+        rig.ctx().player_intoxication = 8;
+        rig.ctx().fam_intoxication = 8;
+        rig.ctx().player_drink_id = 40;
+        rig.ctx().fam_drink_id = 40;
+        rig.enter(StateIndex::Cheer);
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(trace_has(ctx, "busted_select", "Cheer",
+                           "isBustedPlayer=true isBustedBartender=true"));
+        DG_CHECK(ctx.last_player_busted);
+        DG_CHECK(ctx.last_fam_busted);
+        DG_CHECK_EQ(ctx.player_intoxication, 17);
+        DG_CHECK_EQ(ctx.fam_intoxication, 17);
+        DG_CHECK_EQ(ctx.overkill_excess, 0);
+        DG_CHECK_EQ(ctx.battle_alcohol_score, 34);
+        DG_CHECK(trace_has(ctx, "overkill", "Cheer",
+                           "player=17/14 fam=17/6 excess=11 margin=10 "
+                           "overkill=false alcohol_score=34"));
+        DG_CHECK(trace_has(ctx, "transition", "Cheer", "to=BustBoth T22"));
+        DG_CHECK(trace_has(ctx, "victory_coin", "BustBoth",
+                           "base=68 coins=68 resolved=true"));
+        DG_CHECK(trace_has(ctx, "add_coin", "BustBoth", "amount=68 coin=0->68"));
+        DG_CHECK_EQ(rig.progress->coin(), 68);
+        DG_CHECK_EQ(ctx.last_coin_delta, 68);
+        DG_CHECK(trace_has(ctx, "overkill", "Cheer",
+                           "overkill=true") == false);
+    }
+    // Control: same Fam excess 11 on a BustBartender cheer (player safe
+    // 0/14 + drink 10 -> 1/14): overkill stays true and +5*11 applies:
+    // base = 2*18 + 55 = 91.
+    {
+        Rig rig;
+        rig.progress->set_coin(0);
+        rig.ctx().active_fam_rule_id = 0;
+        rig.ctx().has_miser_soul = false;
+        rig.ctx().player_intoxication = 0;
+        rig.ctx().fam_intoxication = 8;
+        rig.ctx().player_drink_id = 10;
+        rig.ctx().fam_drink_id = 40;
+        rig.enter(StateIndex::Cheer);
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(!ctx.last_player_busted);
+        DG_CHECK(ctx.last_fam_busted);
+        DG_CHECK_EQ(ctx.fam_intoxication, 17);
+        DG_CHECK_EQ(ctx.overkill_excess, 11);
+        DG_CHECK_EQ(ctx.battle_alcohol_score, 18);
+        DG_CHECK(trace_has(ctx, "overkill", "Cheer",
+                           "player=1/14 fam=17/6 excess=11 margin=10 "
+                           "overkill=true alcohol_score=18"));
+        DG_CHECK(trace_has(ctx, "victory_coin", "BustBartender",
+                           "base=91 coins=91 resolved=true"));
+        DG_CHECK(trace_has(ctx, "add_coin", "BustBartender",
+                           "amount=91 coin=0->91"));
+        DG_CHECK_EQ(rig.progress->coin(), 91);
+    }
+}

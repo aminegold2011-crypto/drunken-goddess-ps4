@@ -358,6 +358,13 @@ struct VictoryCoinInput {
   int game_level_index = 1;
   int player_level = 1;
   int overkill_excess = 0;
+  // PlayerStatus.byte_0x120 (busted) at CalcVictoryCoinReward time. Live
+  // original exe 0x144ded2b0 calls IsFamOverkill 0x144df26b0 at 0x144ded350,
+  // which returns false whenever PlayerStatus.byte_0x120 != 0 (0x144df273c
+  // cmp byte ptr [rdx+0x120],0 / jne false at 0x144df2765). A BustBoth cheer
+  // marks the player busted, so the +OverkillCoinPerAlcohol*excess term is
+  // NOT added to CS_Battle_Draw's AddCoinBattleWin reward.
+  bool player_busted = false;
   Difficulty difficulty = Difficulty::Normal;
   int fam_rule_coin_multiplier = 1;
   bool has_miser_soul = false;
@@ -904,8 +911,11 @@ struct OverkillEvaluation {
   std::vector<ScoringEvent> events;
 };
 
+// Original exe IsFamOverkill 0x144df26b0: excess >= max(1, Rule+0xec) AND
+// PlayerStatus.byte_0x120 == 0 (0x144df273c). player_busted feeds that byte.
 OverkillEvaluation evaluate_overkill(int intoxication, int alcohol_max,
-                                     const ScoringHooks& hooks = ScoringHooks{});
+                                     const ScoringHooks& hooks = ScoringHooks{},
+                                     bool player_busted = false);
 
 // ---------------------------------------------------------------------------
 // WB_MainGame_Board_Score
