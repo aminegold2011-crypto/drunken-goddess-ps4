@@ -12,7 +12,10 @@
 #include "core/selftest.h"
 #include "core/telemetry.h"
 #include "core/version.h"
+#include "platform/fatal.h"
 #include "platform/platform.h"
+#include "ps4_app/device_markers.h"
+#include "runtime/runtime_app.h"
 
 namespace {
 
@@ -67,6 +70,12 @@ int main(int argc, char** argv) {
       break;
   }
 
+  if (options.console_commands_check) {
+    // Device harness mode (p29): runs the console command checks before any
+    // logger/telemetry owner exists and prints/logs the canonical marker.
+    return dg::ps4app::run_console_commands_check_cli(options.log_file);
+  }
+
   auto logger = std::make_shared<dg::core::Logger>(options.log_level);
   const dg::core::LogSink stderr_sink = dg::core::make_stderr_sink();
   if (!options.log_file.empty()) {
@@ -115,17 +124,43 @@ int main(int argc, char** argv) {
   }
 
   dg::core::log_info("app", "drunken_goddess " + dg::core::version_string() + " starting");
+  if (options.simulate_fatal) {
+    // Fatal-path fixture (p29): use the installed handler + telemetry sink.
+    // Run with a dedicated --telemetry-file so crash evidence is never mixed
+    // into the normal session log.
+    dg::core::log_info("app", "simulating fatal error (--simulate-fatal)");
+    telemetry.flush();
+    dg::platform::fatalError(dg::ps4app::kSimulatedFatalMessage);
+  }
   dg::core::log_debug("app", "debug logging enabled");
   if (!options.passthrough.empty()) {
     dg::core::log_info("app",
                        "passthrough arguments: " + std::to_string(options.passthrough.size()));
   }
-  dg::core::log_info("app", "runtime skeleton ready (no game content loaded)");
+  // Drive the real recovered host runtime session (localization, BootFlow,
+  // input, audio cue runtime, renderer and deterministic trace) instead of
+  // exiting after startup logging. This is the same dg::app runtime used by
+  // the dg_runtime executable and its host tests.
+  dg::app::AppOptions runtime_options;
+  runtime_options.telemetry_enabled = options.telemetry_enabled;
+  runtime_options.telemetry_file = options.telemetry_file;
+  const dg::app::RuntimeRunResult runtime = dg::app::run_runtime_session(
+      runtime_options, telemetry.enabled() ? telemetry.telemetry() : nullptr);
+  dg::core::log_info(
+      "app",
+      "runtime session ticks=" + std::to_string(runtime.ticks_run) +
+          " final_state=" + runtime.final_state +
+          " boot_title_reached=" + (runtime.boot_title_reached ? "1" : "0") +
+          " score=" + std::to_string(runtime.score) +
+          " framebuffer_sha256=" + runtime.framebuffer_sha256);
+  if (!runtime.ok) {
+    dg::core::log_error("app", "runtime session failed: " + runtime.error);
+  }
   dg::core::log_info("app", "startup complete");
   telemetry.milestone(dg::core::StartupMilestone::StartupComplete);
   telemetry.flush();
 
   dg::platform::shutdown();
   telemetry.shutdown();
-  return 0;
+  return runtime.ok ? 0 : (runtime.exit_code != 0 ? runtime.exit_code : 1);
 }

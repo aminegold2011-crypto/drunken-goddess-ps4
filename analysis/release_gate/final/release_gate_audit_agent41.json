@@ -1,0 +1,614 @@
+{
+  "schema": "dgps4.p85.release-gate-independent-audit.v1",
+  "generated_utc": "2026-12-30T14:25:37Z",
+  "agent": "agent-41",
+  "task": "p85",
+  "role": "helper",
+  "gate": {
+    "path": "tools/ps4/release_gate/release_gate.py",
+    "sha256": "a5e74a95fa1fb16d4a5565f3d50a9240d1b60321436f3fcff50ebbc097d76a23",
+    "ref": "origin/agent-2/p85@21941ba2f35aac351bf7cf1c9632696402fa1878 (tools/ps4/release_gate/release_gate.py)"
+  },
+  "summary": {
+    "selftest_checks": 3,
+    "selftest_passed": 3,
+    "contract_checks": 51,
+    "contract_passed": 51,
+    "contract_failed": 0,
+    "hardening_probes": 11,
+    "hardening_gaps_open": 11,
+    "strict_hardened": false,
+    "result": "CONTRACT_OK",
+    "hardening_verdict": "HARDENING_GAPS_OPEN"
+  },
+  "checks": [
+    {
+      "id": "gate_selftest",
+      "category": "selftest",
+      "ok": true,
+      "expected": "exit=0 SELFTEST n/n",
+      "observed": "exit=0 SELFTEST 14/14 checks passed",
+      "detail": ""
+    },
+    {
+      "id": "gate_help_cli",
+      "category": "selftest",
+      "ok": true,
+      "expected": "exit=0 with --evidence-dir in help",
+      "observed": "exit=0",
+      "detail": ""
+    },
+    {
+      "id": "cli_human_summary_and_json_out",
+      "category": "selftest",
+      "ok": true,
+      "expected": "exit=3 human verdict line + json file",
+      "observed": "exit=3 human_line=True json_file=True",
+      "detail": ""
+    },
+    {
+      "id": "missing_evidence_dir",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "missing_components_json",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "malformed_components_json",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "wrong_components_schema",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "missing_required_component",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "failing_host_component",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "pending_host_component",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "no_hash_anchor",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "tampered_evidence_file",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "host_path_traversal_dotdot",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "host_path_absolute_rejected",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "host_path_backslash_traversal",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "host_path_drive_prefix",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "duplicate_manifest_entry",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "component_evidence_sha_mismatch",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "manifest_size_mismatch",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "host_pass_12_pending",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=3 status=PENDING_CONSOLE",
+      "observed": "exit=3 status=PENDING_CONSOLE",
+      "detail": ""
+    },
+    {
+      "id": "extra_unlisted_host_file_allowed",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=3 status=PENDING_CONSOLE",
+      "observed": "exit=3 status=PENDING_CONSOLE",
+      "detail": ""
+    },
+    {
+      "id": "anchor_components_only",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=3 status=PENDING_CONSOLE",
+      "observed": "exit=3 status=PENDING_CONSOLE",
+      "detail": ""
+    },
+    {
+      "id": "anchor_manifest_only",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=3 status=PENDING_CONSOLE",
+      "observed": "exit=3 status=PENDING_CONSOLE",
+      "detail": ""
+    },
+    {
+      "id": "anchor_components_mapping",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=3 status=PENDING_CONSOLE",
+      "observed": "exit=3 status=PENDING_CONSOLE",
+      "detail": ""
+    },
+    {
+      "id": "console_fail_row",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "console_invalid_status",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "console_gate_key_mismatch",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "signoff_table_11_rows",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "signoff_doc_missing",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "fabricated_pass_no_run_dir",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "pass_row_missing_run_dir_path",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "partial_pass_verified_run",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=3 status=PENDING_CONSOLE",
+      "observed": "exit=3 status=PENDING_CONSOLE",
+      "detail": ""
+    },
+    {
+      "id": "run_tampered_file_rejected",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "run_extra_unlisted_file_rejected",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "run_manifest_traversal_rejected",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "run_record_overall_not_pass",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "run_record_full_startup_false",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "run_record_one_subsystem_pending",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "run_record_summary_mismatch",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "run_record_manifest_bad_status",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "run_record_manifest_sha_mismatch",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "run_manifest_file_count_mismatch",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "release_ready_fixture",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=0 status=RELEASE_READY",
+      "observed": "exit=0 status=RELEASE_READY",
+      "detail": ""
+    },
+    {
+      "id": "release_ready_control_files_allowed",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=0 status=RELEASE_READY",
+      "observed": "exit=0 status=RELEASE_READY",
+      "detail": "DEVICE_CONTROL_FILES (checklist.md/signoff.md) are intentionally excluded from manifest hashing"
+    },
+    {
+      "id": "pass_incomplete_record_placeholder",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "pass_record_missing_expected_field",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "artifact_dir_missing_blocked",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "bundle_dir_missing_blocked",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "artifact_and_bundle_dirs_recorded",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=3 status=PENDING_CONSOLE",
+      "observed": "exit=3 status=PENDING_CONSOLE",
+      "detail": ""
+    },
+    {
+      "id": "duplicate_component_id",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "invalid_component_status",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "host_evidence_file_missing",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "run_dir_not_a_directory",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "run_manifest_missing",
+      "category": "contract",
+      "ok": true,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
+    },
+    {
+      "id": "h01_empty_components_evidence_files_anchor",
+      "category": "hardening",
+      "ok": false,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=3 status=PENDING_CONSOLE reason=",
+      "detail": "observed PENDING_CONSOLE with empty evidence_files anchor and no evidence files"
+    },
+    {
+      "id": "h02_empty_manifest_anchor",
+      "category": "hardening",
+      "ok": false,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=3 status=PENDING_CONSOLE reason=",
+      "detail": "observed PENDING_CONSOLE with zero-file evidence_manifest anchor"
+    },
+    {
+      "id": "h03_component_evidence_path_missing_unverified",
+      "category": "hardening",
+      "ok": false,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=3 status=PENDING_CONSOLE reason=",
+      "detail": "observed PENDING_CONSOLE with nonexistent unhashed component evidence path"
+    },
+    {
+      "id": "h04_run_record_manifest_sha_absent_accepted",
+      "category": "hardening",
+      "ok": false,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=0 status=RELEASE_READY reason=",
+      "detail": "observed RELEASE_READY when run_record.manifest.sha256 is absent"
+    },
+    {
+      "id": "h05_record_manifest_sha_not_cross_checked",
+      "category": "hardening",
+      "ok": false,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=0 status=RELEASE_READY reason=",
+      "detail": "observed RELEASE_READY with record manifest SHA != actual manifest SHA"
+    },
+    {
+      "id": "h06_record_run_id_not_cross_checked",
+      "category": "hardening",
+      "ok": false,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=0 status=RELEASE_READY reason=",
+      "detail": "observed RELEASE_READY with record Run ID != run_record.run_id"
+    },
+    {
+      "id": "h07_record_missing_4_canonical_fields",
+      "category": "hardening",
+      "ok": false,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=0 status=RELEASE_READY reason=",
+      "detail": "observed RELEASE_READY when 4 canonical record fields are absent"
+    },
+    {
+      "id": "h08_run_record_extra_failing_subsystem",
+      "category": "hardening",
+      "ok": false,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=0 status=RELEASE_READY reason=",
+      "detail": "observed RELEASE_READY with extra failing subsystem in run_record"
+    },
+    {
+      "id": "h09_run_record_summary_total_ignored",
+      "category": "hardening",
+      "ok": false,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=0 status=RELEASE_READY reason=",
+      "detail": "observed RELEASE_READY with run_record.summary.total=99"
+    },
+    {
+      "id": "h10_manifest_record_run_id_mismatch",
+      "category": "hardening",
+      "ok": false,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=0 status=RELEASE_READY reason=",
+      "detail": "observed RELEASE_READY with manifest.run_id != run_record.run_id"
+    },
+    {
+      "id": "h11_pass_rows_without_manifest_sha_column",
+      "category": "hardening",
+      "ok": false,
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=0 status=RELEASE_READY reason=",
+      "detail": "observed RELEASE_READY when PASS rows carry '-' instead of run/manifest SHA"
+    }
+  ],
+  "hardening_gaps": [
+    {
+      "id": "h01_empty_components_evidence_files_anchor",
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=3 status=PENDING_CONSOLE reason=",
+      "detail": "observed PENDING_CONSOLE with empty evidence_files anchor and no evidence files"
+    },
+    {
+      "id": "h02_empty_manifest_anchor",
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=3 status=PENDING_CONSOLE reason=",
+      "detail": "observed PENDING_CONSOLE with zero-file evidence_manifest anchor"
+    },
+    {
+      "id": "h03_component_evidence_path_missing_unverified",
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=3 status=PENDING_CONSOLE reason=",
+      "detail": "observed PENDING_CONSOLE with nonexistent unhashed component evidence path"
+    },
+    {
+      "id": "h04_run_record_manifest_sha_absent_accepted",
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=0 status=RELEASE_READY reason=",
+      "detail": "observed RELEASE_READY when run_record.manifest.sha256 is absent"
+    },
+    {
+      "id": "h05_record_manifest_sha_not_cross_checked",
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=0 status=RELEASE_READY reason=",
+      "detail": "observed RELEASE_READY with record manifest SHA != actual manifest SHA"
+    },
+    {
+      "id": "h06_record_run_id_not_cross_checked",
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=0 status=RELEASE_READY reason=",
+      "detail": "observed RELEASE_READY with record Run ID != run_record.run_id"
+    },
+    {
+      "id": "h07_record_missing_4_canonical_fields",
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=0 status=RELEASE_READY reason=",
+      "detail": "observed RELEASE_READY when 4 canonical record fields are absent"
+    },
+    {
+      "id": "h08_run_record_extra_failing_subsystem",
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=0 status=RELEASE_READY reason=",
+      "detail": "observed RELEASE_READY with extra failing subsystem in run_record"
+    },
+    {
+      "id": "h09_run_record_summary_total_ignored",
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=0 status=RELEASE_READY reason=",
+      "detail": "observed RELEASE_READY with run_record.summary.total=99"
+    },
+    {
+      "id": "h10_manifest_record_run_id_mismatch",
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=0 status=RELEASE_READY reason=",
+      "detail": "observed RELEASE_READY with manifest.run_id != run_record.run_id"
+    },
+    {
+      "id": "h11_pass_rows_without_manifest_sha_column",
+      "expected": "exit=2 status=BLOCKED",
+      "observed": "exit=0 status=RELEASE_READY reason=",
+      "detail": "observed RELEASE_READY when PASS rows carry '-' instead of run/manifest SHA"
+    }
+  ]
+}

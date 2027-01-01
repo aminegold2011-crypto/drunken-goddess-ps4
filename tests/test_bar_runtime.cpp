@@ -60,17 +60,6 @@ bool same_ctx(const bar::RuleContext& a, const bar::RuleContext& b) {
          a.combo_pick == b.combo_pick;
 }
 
-bar::DrinkStrength test_classify(int drink_id) {
-  return (drink_id == 10 || drink_id == 30) ? bar::DrinkStrength::Weak
-                                           : bar::DrinkStrength::Strong;
-}
-
-bar::RuleHooks classify_hooks() {
-  bar::RuleHooks hooks;
-  hooks.classify_drink = [](int drink_id) { return test_classify(drink_id); };
-  return hooks;
-}
-
 int count_events(const std::vector<bar::BarEvent>& events, bar::EventType type) {
   int count = 0;
   for (const bar::BarEvent& event : events) {
@@ -276,7 +265,7 @@ struct ScriptSummary {
 
 ScriptSummary run_scripted_session(const BarDataBundle& bundle,
                                    std::uint64_t seed) {
-  BarRuntime rt(bundle, classify_hooks());
+  BarRuntime rt(bundle);
   rt.state().ctx = base_ctx();
   bar::DeterministicRng rng(seed);
 
@@ -641,38 +630,38 @@ DG_TEST(bar_runtime_hooks_rng_and_event_log) {
   std::string error;
   DG_REQUIRE(load_bar_data(DG_GAMEPLAY_DATA_DIR, bundle, &error));
 
-  // Missing classify_drink hook propagates g01's U01 failure unchanged.
+  // U01 resolved: default hooks alone build a deck using Alcohol >= 4.
   {
     BarRuntime plain(bundle);
     plain.state().ctx = base_ctx();
     bar::DeterministicRng rng(1);
-    const bar::DeckBuildResult blocked = plain.build_turn_glasses(rng);
-    DG_CHECK(!blocked.ok);
-    DG_CHECK_EQ(S(blocked.unresolved_id), std::string("U01"));
-    DG_CHECK(!blocked.error.empty());
-    DG_CHECK(blocked.glasses.empty());
-    DG_CHECK_EQ(blocked.pattern_index, -1);
-    DG_CHECK(plain.state().event_log.empty());
-    DG_CHECK_EQ(plain.event_hash(), kFnv1aOffset);
+    const bar::DeckBuildResult deck = plain.build_turn_glasses(rng);
+    DG_CHECK(deck.ok);
+    DG_CHECK(deck.unresolved_id.empty());
+    DG_REQUIRE(deck.glasses.size() == 3u);
+    DG_CHECK(deck.pattern_index >= 0 && deck.pattern_index < 4);
+    for (const bar::BuiltGlass& glass : deck.glasses) {
+      const bar::DrinkDef* drink = bundle.catalog.find_drink(glass.final_drink_id);
+      DG_REQUIRE(drink != nullptr);
+      DG_CHECK(glass.strength == bar::drink_strength(drink->alcohol));
+    }
+    DG_CHECK(!plain.state().event_log.empty());
     DG_CHECK_EQ(plain.event_hash(), bar::hash_event_log(plain.state().event_log));
   }
 
-  // Hooks U02..U14 are passed through to g01 untouched.
-  int divide_num = -1;
-  int divide_den = -1;
+  // Remaining hooks are passed through to g01 untouched. Double-Fist halving
+  // is proven (multiply_alcohol_result, no hook); the only U04 hook left is
+  // the unproven Fam 0006 activation halving.
+  int halve_arg = -1;
   int weight_skill = -1;
   int weight_copies = -1;
   int weight_hand = -1;
   double weight_reference = -1.0;
-  int base_drink = -1;
-  bar::Actor base_actor = bar::Actor::Player;
-  int base_reference = -1;
 
-  bar::RuleHooks hooks = classify_hooks();
-  hooks.divide_round = [&](int numerator, int denominator) {
-    divide_num = numerator;
-    divide_den = denominator;
-    return numerator / denominator + 1;
+  bar::RuleHooks hooks;
+  hooks.fam_activation_halve = [&](int fam_intoxication) {
+    halve_arg = fam_intoxication;
+    return fam_intoxication / 2 + 1;
   };
   hooks.draw_weight = [&](const bar::SkillItemDef& skill, int copies,
                           int hand_size, double reference) {
@@ -682,21 +671,13 @@ DG_TEST(bar_runtime_hooks_rng_and_event_log) {
     weight_reference = reference;
     return reference * 2.0;
   };
-  hooks.resolve_base_abv = [&](const bar::DrinkDef& drink, bar::Actor actor,
-                               const bar::RuleContext&, int reference) {
-    base_drink = drink.drink_id;
-    base_actor = actor;
-    base_reference = reference;
-    return reference + 2;
-  };
 
   BarRuntime rt(bundle, hooks);
   rt.state().ctx = base_ctx();
   rt.state().ctx.fam_intoxication = 9;
   std::size_t before = rt.state().event_log.size();
   const bar::FamActivationResult act = rt.activate_fam_rule(6);
-  DG_CHECK_EQ(divide_num, 9);
-  DG_CHECK_EQ(divide_den, 2);
+  DG_CHECK_EQ(halve_arg, 9);
   DG_CHECK_EQ(act.fam_intoxication_after, 5);
   DG_CHECK_EQ(rt.state().active_fam_rule_id, 6);
   DG_CHECK_EQ(rt.state().ctx.fam_intoxication, 5);
@@ -716,14 +697,13 @@ DG_TEST(bar_runtime_hooks_rng_and_event_log) {
   input.actor = bar::Actor::Fam;
   before = rt.state().event_log.size();
   const bar::GlassResolution resolution = rt.resolve_glass(input);
-  DG_CHECK_EQ(base_drink, 120);
-  DG_CHECK(base_actor == bar::Actor::Fam);
-  DG_CHECK_EQ(base_reference, 7);
-  DG_CHECK_EQ(resolution.base_abv, 9);
-  DG_CHECK_EQ(resolution.delta, 9);
+  // U10 hook removed: follows-bartender drink 0120 uses the recovered
+  // bartender ABV consumer (live Fam current 7, no blessing) for any actor.
+  DG_CHECK_EQ(resolution.base_abv, 7);
+  DG_CHECK_EQ(resolution.delta, 7);
   expect_logged_exactly(rt, before, resolution.events);
 
-  // classify_drink hook makes deck construction succeed and matches direct g01.
+  // Deck construction uses the proven classification and matches direct g01.
   rt.state().ctx = base_ctx();
   rt.state().active_fam_rule_id = 0;
   before = rt.state().event_log.size();
@@ -737,7 +717,9 @@ DG_TEST(bar_runtime_hooks_rng_and_event_log) {
     DG_CHECK(glass.base_drink_id == 10 || glass.base_drink_id == 20);
     DG_CHECK_EQ(glass.final_drink_id, glass.base_drink_id);
     DG_CHECK(!glass.transformed);
-    DG_CHECK(glass.strength == test_classify(glass.final_drink_id));
+    const bar::DrinkDef* drink = bundle.catalog.find_drink(glass.final_drink_id);
+    DG_REQUIRE(drink != nullptr);
+    DG_CHECK(glass.strength == bar::drink_strength(drink->alcohol));
   }
   DG_CHECK_EQ(count_events(deck.events, bar::EventType::DeckPatternSelected), 1);
   DG_CHECK_EQ(count_events(deck.events, bar::EventType::GlassDraw), 3);
@@ -796,7 +778,7 @@ DG_TEST(bar_runtime_bar_flow) {
   BarDataBundle bundle;
   std::string error;
   DG_REQUIRE(load_bar_data(DG_GAMEPLAY_DATA_DIR, bundle, &error));
-  const bar::RuleHooks hooks = classify_hooks();
+  const bar::RuleHooks hooks;
   BarRuntime rt(bundle, hooks);
   rt.state().ctx = base_ctx();
 
@@ -918,10 +900,14 @@ DG_TEST(bar_runtime_bar_flow) {
 
   rt.activate_fam_rule(2);
   rt.state().fam_gauge_progress = 0;
+  before = rt.state().event_log.size();
   gauge = rt.advance_fam_rule_gauge(1);
-  DG_CHECK_EQ(gauge.progress_after, 1);
+  // Rule 0002 ships MultiplyGlassAlcohol 3.0: 0 + 1*3 = 3 -> trigger.
+  DG_CHECK_EQ(gauge.progress_after, 0);
+  DG_CHECK(gauge.trigger_due);
   DG_CHECK(gauge.forced_next_turn);
-  DG_CHECK_EQ(rt.state().fam_gauge_progress, 1);
+  DG_CHECK_EQ(rt.state().fam_gauge_progress, 0);
+  expect_logged_exactly(rt, before, gauge.events);
 
   // resolve_glass uses state's active rule and buff cards, overriding caller
   // supplied stale copies.
@@ -1059,7 +1045,7 @@ DG_TEST(bar_runtime_skills_cards_draw) {
   BarDataBundle bundle;
   std::string error;
   DG_REQUIRE(load_bar_data(DG_GAMEPLAY_DATA_DIR, bundle, &error));
-  const bar::RuleHooks hooks = classify_hooks();
+  const bar::RuleHooks hooks;
   BarRuntime rt(bundle, hooks);
   rt.state().ctx = base_ctx();
 
@@ -1086,13 +1072,11 @@ DG_TEST(bar_runtime_skills_cards_draw) {
   DG_CHECK_EQ(req.active_rank, 0);
   DG_CHECK(req.can_use);
 
-  // rank_parameters returns bridged params and propagates g01 unresolved ids.
+  // rank_parameters returns bridged params for every recovered skill rank.
   const int check_chance[4] = {0, 30, 60, 90};
   for (int rank = 0; rank < 4; ++rank) {
-    std::string_view unresolved = "sentinel";
-    const bar::SkillRankParameters params = rt.rank_parameters(1, rank, &unresolved);
+    const bar::SkillRankParameters params = rt.rank_parameters(1, rank);
     DG_CHECK_EQ(params.extra_check_chance, check_chance[rank]);
-    DG_CHECK(unresolved.empty());
     DG_CHECK_EQ(params.effects.size(), 1u);
     if (params.effects.size() == 1u) {
       DG_CHECK_EQ(params.effects[0].param, check_chance[rank]);
@@ -1101,26 +1085,19 @@ DG_TEST(bar_runtime_skills_cards_draw) {
     }
   }
   {
-    std::string_view unresolved;
-    bar::SkillRankParameters params = rt.rank_parameters(9, 0, &unresolved);
-    DG_CHECK_EQ(S(unresolved), std::string("U15"));
+    // U15/U22 resolved: rank parameters bridge without unresolved ids.
+    bar::SkillRankParameters params = rt.rank_parameters(9, 0);
     DG_CHECK(params.shifts_gain_to_fam);
     DG_CHECK_EQ(params.forced_check_cards, 0);
-    unresolved = "sentinel";
-    params = rt.rank_parameters(4, 0, &unresolved);
-    DG_CHECK_EQ(S(unresolved), std::string("U22"));
+    params = rt.rank_parameters(4, 0);
     DG_CHECK_EQ(params.glass_abv_multiplier, 2);
-    params = rt.rank_parameters(4, 1, &unresolved);
-    DG_CHECK(unresolved.empty());
+    params = rt.rank_parameters(4, 1);
     DG_CHECK_EQ(params.glass_abv_multiplier, 3);
-    params = rt.rank_parameters(8, 0, &unresolved);
-    DG_CHECK_EQ(S(unresolved), std::string("U22"));
+    params = rt.rank_parameters(8, 0);
     DG_CHECK_EQ(params.coin_spin_speed_percent, 100);
-    params = rt.rank_parameters(8, 1, &unresolved);
-    DG_CHECK(unresolved.empty());
+    params = rt.rank_parameters(8, 1);
     DG_CHECK_EQ(params.coin_spin_speed_percent, 50);
-    params = rt.rank_parameters(999, 0, &unresolved);
-    DG_CHECK(unresolved.empty());
+    params = rt.rank_parameters(999, 0);
     DG_CHECK(params.effects.empty());
   }
 
@@ -1283,30 +1260,32 @@ DG_TEST(bar_runtime_progression_key_items) {
   BarDataBundle bundle;
   std::string error;
   DG_REQUIRE(load_bar_data(DG_GAMEPLAY_DATA_DIR, bundle, &error));
-  BarRuntime rt(bundle, classify_hooks());
+  BarRuntime rt(bundle);
   rt.state().ctx = base_ctx();
 
-  // Level lookup uses ctx.hard_mode for the hard XP thresholds.
+  // Level lookup uses cumulative XP thresholds (U23 resolved).
   rt.state().ctx.hard_mode = false;
-  DG_CHECK(rt.level_for_xp(-1) == nullptr);
+  DG_CHECK(rt.level_for_xp(-1) != nullptr);
+  DG_CHECK_EQ(rt.level_for_xp(-1)->level, 1);
   const bar::LevelRowDef* level = rt.level_for_xp(0);
   DG_REQUIRE(level != nullptr);
   DG_CHECK_EQ(level->level, 1);
   DG_CHECK_EQ(rt.level_for_xp(29)->level, 1);
   DG_CHECK_EQ(rt.level_for_xp(30)->level, 2);
-  DG_CHECK_EQ(rt.level_for_xp(32)->level, 2);
-  DG_CHECK_EQ(rt.level_for_xp(33)->level, 3);
-  DG_CHECK_EQ(rt.level_for_xp(124)->level, 19);
-  DG_CHECK_EQ(rt.level_for_xp(125)->level, 20);
+  DG_CHECK_EQ(rt.level_for_xp(62)->level, 2);
+  DG_CHECK_EQ(rt.level_for_xp(63)->level, 3);
+  DG_CHECK_EQ(rt.level_for_xp(1247)->level, 19);
+  DG_CHECK_EQ(rt.level_for_xp(1371)->level, 19);
+  DG_CHECK_EQ(rt.level_for_xp(1372)->level, 20);
   DG_CHECK_EQ(rt.level_for_xp(9999)->level, 20);
 
   rt.state().ctx.hard_mode = true;
-  DG_CHECK(rt.level_for_xp(-1) == nullptr);
+  DG_CHECK(rt.level_for_xp(-1) != nullptr);
   DG_CHECK_EQ(rt.level_for_xp(32)->level, 1);
   DG_CHECK_EQ(rt.level_for_xp(33)->level, 2);
-  DG_CHECK_EQ(rt.level_for_xp(37)->level, 2);
-  DG_CHECK_EQ(rt.level_for_xp(38)->level, 3);
-  DG_CHECK_EQ(rt.level_for_xp(191)->level, 20);
+  DG_CHECK_EQ(rt.level_for_xp(70)->level, 2);
+  DG_CHECK_EQ(rt.level_for_xp(71)->level, 3);
+  DG_CHECK_EQ(rt.level_for_xp(1934)->level, 20);
   rt.state().ctx.hard_mode = false;
 
   // Key item linked to defeating the Fam with skill 0009 Pukey Kiss.

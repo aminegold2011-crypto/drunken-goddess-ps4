@@ -1,12 +1,15 @@
 // Host test for the shared 2D UI scene used by dg_ps4_ui2d (compiled only when
-// the d04 renderer adapter is available).
+// the d04 renderer adapter is available). Text lines are rendered from real
+// host TrueType/OpenType fonts; there is no embedded fallback font.
 #include "test_framework.h"
 
 #include <cstdint>
+#include <cstdio>
 #include <string>
 #include <vector>
 
 #include "render/renderer.h"
+#include "ui/system_fonts.h"
 #include "ui/ui2d_scene.h"
 
 using namespace dg::ui;
@@ -21,6 +24,31 @@ Rgba pixel_at(const std::vector<uint8_t>& fb, uint32_t width, uint32_t x, uint32
 {
     const std::size_t off = (static_cast<std::size_t>(y) * width + x) * 4u;
     return Rgba{fb[off + 0], fb[off + 1], fb[off + 2], fb[off + 3]};
+}
+
+// Same face order as testhelpers::make_default_stack: 1 Latin, up to 6 CJK,
+// 1 symbol face. Returns an empty list when the host has no system fonts.
+std::vector<Ui2dFontFile> system_font_files()
+{
+    const SystemFontSet fonts = discover_system_fonts();
+    std::vector<Ui2dFontFile> out;
+    for (const FontCandidate& c : fonts.latin) {
+        out.push_back(Ui2dFontFile{c.path, c.face_index});
+        break;
+    }
+    int cjk = 0;
+    for (const FontCandidate& c : fonts.cjk) {
+        if (cjk >= 6) {
+            break;
+        }
+        out.push_back(Ui2dFontFile{c.path, c.face_index});
+        ++cjk;
+    }
+    for (const FontCandidate& c : fonts.symbols) {
+        out.push_back(Ui2dFontFile{c.path, c.face_index});
+        break;
+    }
+    return out;
 }
 
 }  // namespace
@@ -48,11 +76,41 @@ TEST_CASE("ui2d scene: uninitialized renderer / invalid config fail cleanly")
     CHECK(!valid_scene.initialize(bad_cfg, &error));
     CHECK_EQ(renderer.stats().live_textures, 0u);
     CHECK_EQ(renderer.stats().live_pipelines, 0u);
+
+    // Explicit real fonts are required: empty font list fails cleanly without
+    // creating any renderer resources (no implicit fallback font exists).
+    Ui2dSceneConfig no_font_cfg;
+    no_font_cfg.width = 320;
+    no_font_cfg.height = 180;
+    error.clear();
+    CHECK(!valid_scene.initialize(no_font_cfg, &error));
+    CHECK(!error.empty());
+    CHECK(error.find("font") != std::string::npos);
+    CHECK(!valid_scene.isInitialized());
+    CHECK_EQ(renderer.stats().live_textures, 0u);
+    CHECK_EQ(renderer.stats().live_pipelines, 0u);
+
+    // A nonexistent font file is reported explicitly, not replaced by a stub.
+    Ui2dSceneConfig missing_font_cfg;
+    missing_font_cfg.width = 320;
+    missing_font_cfg.height = 180;
+    missing_font_cfg.fonts.push_back(Ui2dFontFile{"Z:/no/such/font.ttf", 0});
+    error.clear();
+    CHECK(!valid_scene.initialize(missing_font_cfg, &error));
+    CHECK(error.find("Z:/no/such/font.ttf") != std::string::npos);
+    CHECK(!valid_scene.isInitialized());
+    CHECK_EQ(renderer.stats().live_textures, 0u);
+    CHECK_EQ(renderer.stats().live_pipelines, 0u);
     renderer.shutdown();
 }
 
-TEST_CASE("ui2d scene: two deterministic frames exercise texture create/update and bitmap text")
+TEST_CASE("ui2d scene: two deterministic frames exercise texture create/update and real font text")
 {
+    const std::vector<Ui2dFontFile> fonts = system_font_files();
+    if (fonts.empty()) {
+        std::printf("         [note] no system TrueType fonts; ui2d scene render test skipped\n");
+        return;
+    }
     dg::render::RendererConfig rcfg;
     rcfg.backend = dg::render::BackendKind::Software;
     rcfg.width = 640;
@@ -65,8 +123,11 @@ TEST_CASE("ui2d scene: two deterministic frames exercise texture create/update a
     Ui2dSceneConfig scfg;
     scfg.width = 640;
     scfg.height = 360;
-    CHECK(scene.initialize(scfg, &error));
+    scfg.fonts = fonts;
+    CHECK_MSG(scene.initialize(scfg, &error), error);
     CHECK(scene.isInitialized());
+    CHECK_EQ(scene.font_count(), fonts.size());
+    CHECK_EQ(scene.font_stack().size(), fonts.size());
     CHECK_EQ(renderer.stats().live_textures, 1u);   // checker texture
     CHECK_EQ(renderer.stats().live_pipelines, 2u);  // quad + D04RenderSink pipelines
 
@@ -74,10 +135,8 @@ TEST_CASE("ui2d scene: two deterministic frames exercise texture create/update a
     Ui2dFrameMetrics frame0;
     CHECK(scene.renderFrame(0, clear, &frame0, &error));
     CHECK_EQ(frame0.frame_index, 1u);
-    CHECK_EQ(frame0.line1.quad_count, 20u);
-    CHECK_EQ(frame0.line2.quad_count, 22u);
-    CHECK_EQ(frame0.line1.bitmap_fallback_count, 20u);
-    CHECK_EQ(frame0.line2.bitmap_fallback_count, 22u);
+    CHECK_EQ(frame0.line1.quad_count, 20u);  // non-space glyphs in line 1
+    CHECK_EQ(frame0.line2.quad_count, 22u);  // non-space glyphs in line 2
     CHECK_EQ(frame0.line1.missing_glyph_count, 0u);
     CHECK_EQ(frame0.line2.missing_glyph_count, 0u);
     CHECK_EQ(frame0.line1.overflow_count, 0u);

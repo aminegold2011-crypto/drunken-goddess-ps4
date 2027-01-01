@@ -86,12 +86,12 @@ void check_packing(const GlyphAtlas& atlas, const std::vector<GlyphSlot>& slots,
 TEST_CASE("glyph_atlas: packing, gutter padding, UVs and determinism")
 {
     auto face = testhelpers::load_primary();
-    FontStack stack;
-    if (face) {
-        stack.add_face(face, "primary");
-    } else {
-        std::printf("         [note] no system font; packing test uses embedded bitmap font\n");
+    if (!face) {
+        std::printf("         [note] no system TrueType font; packing test skipped\n");
+        return;
     }
+    FontStack stack;
+    stack.add_face(face, "primary");
     const char* text = "Sphinx of black quartz, judge my vow! 0123456789";
     GlyphAtlas::Config cfg;
     cfg.page_width = 128;
@@ -246,22 +246,40 @@ TEST_CASE("glyph_atlas: oversized glyph reports overflow and reset clears cache"
     CHECK_EQ(atlas.pages().size(), static_cast<std::size_t>(1));
 }
 
-TEST_CASE("glyph_atlas: missing codepoint maps to replacement and counts missing")
+TEST_CASE("glyph_atlas: missing codepoint maps to replacement or stays invalid")
 {
     auto face = testhelpers::load_primary();
-    FontStack stack;
-    if (face) {
-        stack.add_face(face, "primary");
+    if (!face) {
+        std::printf("         [note] no system TrueType font; missing-glyph test skipped\n");
+        return;
     }
+    FontStack stack;
+    stack.add_face(face, "primary");
     GlyphAtlas atlas;
     const GlyphSlot missing = atlas.ensure(stack, 0x10FFFF, 20.0f);  // noncharacter never in a cmap
-    CHECK(missing.valid);
     CHECK(missing.missing);
-    if (face && face->has_codepoint(0xFFFD)) {
-        CHECK(!missing.via_bitmap);
-        CHECK_EQ(missing.render_codepoint, 0xFFFDu);
+    CHECK_EQ(missing.render_codepoint, 0xFFFDu);
+    if (face->has_codepoint(0xFFFD)) {
+        CHECK(missing.valid);
+        CHECK_EQ(missing.face_index, 0u);
+        CHECK_EQ(missing.codepoint, 0x10FFFFu);
     } else {
-        CHECK(missing.via_bitmap);
-        CHECK_EQ(missing.render_codepoint, static_cast<uint32_t>('?'));
+        CHECK(!missing.valid);
+        CHECK_EQ(missing.face_index, kInvalidFaceIndex);
+        CHECK(!missing.has_bitmap);
+        CHECK_EQ(missing.advance, 0.0f);
     }
+
+    // An empty stack has no glyph and no replacement face at all.
+    FontStack empty;
+    GlyphAtlas empty_atlas;
+    const GlyphSlot none = empty_atlas.ensure(empty, U'A', 20.0f);
+    CHECK(!none.valid);
+    CHECK(none.missing);
+    CHECK(!none.has_bitmap);
+    CHECK_EQ(none.face_index, kInvalidFaceIndex);
+    CHECK_EQ(none.render_codepoint, 0xFFFDu);
+    CHECK_EQ(none.advance, 0.0f);
+    CHECK_EQ(empty_atlas.pages().size(), static_cast<std::size_t>(0));
+    CHECK_EQ(empty_atlas.rasterized_count(), 0u);
 }

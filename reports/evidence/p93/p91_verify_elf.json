@@ -1,0 +1,78 @@
+{
+  "command": "elf",
+  "passed": true,
+  "checks_passed": 2,
+  "checks_total": 2,
+  "checks": [
+    {
+      "name": "elf_header",
+      "ok": true,
+      "detail": "e_type=3 e_machine=62 entry=0xb9658"
+    },
+    {
+      "name": "elf_real_flow_symbols",
+      "ok": true,
+      "detail": "10/10 groups: assets,audio,boot,gameplay,input,persistence,render,story_event,ui,video missing_critical=none missing=none"
+    }
+  ],
+  "details": {
+    "elf": "C:\\dgps4-a51\\v21\\final_cand2_out\\drunken_goddess.elf",
+    "bytes": 8424520,
+    "needed": [
+      "libSceAudioOut.so",
+      "libSceGnmDriver.so",
+      "libScePad.so",
+      "libSceUserService.so",
+      "libSceVideoOut.so",
+      "libkernel.so"
+    ],
+    "defined_symbols": 18590,
+    "flow_groups": {
+      "boot": [
+        "BootFlow",
+        "BootSlice",
+        "boot_slice"
+      ],
+      "gameplay": [
+        "MainGameSession",
+        "SearchRuntime",
+        "search_runtime"
+      ],
+      "ui": [
+        "UiFlowRuntime",
+        "RealScreenRenderer",
+        "UiFlow"
+      ],
+      "story_event": [
+        "ScriptVm",
+        "ScriptRunner"
+      ],
+      "persistence": [
+        "PersistenceService",
+        "SaveSlot"
+      ],
+      "video": [
+        "VideoService",
+        "Ps4VideoPresentation"
+      ],
+      "audio": [
+        "Ps4AudioRuntime",
+        "Mixer",
+        "CueController"
+      ],
+      "input": [
+        "RuntimeInput",
+        "InputManager",
+        "ReplayRuntimeInput"
+      ],
+      "render": [
+        "Renderer",
+        "Ps4VideoPresenter"
+      ],
+      "assets": [
+        "AssetRegistry"
+      ]
+    },
+    "missing_flow_groups": []
+  }
+}
