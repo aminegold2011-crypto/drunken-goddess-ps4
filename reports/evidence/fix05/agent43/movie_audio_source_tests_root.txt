@@ -1,0 +1,10 @@
+mp4_movie_audio_source_contract: OK
+[ OK ] mp4_movie_audio_source_contract
+mp4_movie_audio_source_originals: movies=85 withAudio=84 withoutAudio=1 logos=3 totalFrames=16916800 totalAUs=16642 tailZeroFrames=0 seekComparisons=333 elapsed=3.37601s logoPcmSha256=ca3949c3314757d852d583cf57f9c8bd7276e61bba0c37920c0420dfcc2b7ecc
+[ OK ] mp4_movie_audio_source_originals
+prepared: movie_00.mp4 frames=52000 headTrim=2048 tailZeroFrames=1600 hash=65f1b509c0659983
+prepared: movie_01.mp4 frames=112000 headTrim=2048 tailZeroFrames=768 hash=a2d00c698de50b83
+prepared: movie_68.mp4 frames=1946000 headTrim=2048 tailZeroFrames=400 hash=b0ce52ee0aa98ed8
+mp4_movie_audio_source_prepared: files=3 checked=3 seekComparisons=12
+[ OK ] mp4_movie_audio_source_prepared
+checks=16306 failures=0

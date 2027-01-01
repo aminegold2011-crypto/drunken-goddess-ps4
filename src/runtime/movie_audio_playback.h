@@ -1,12 +1,11 @@
-// Production movie audio playback chain for PS4 (task fix05, agent-43 helper;
-// adapted to the owner 58eb89f8 Mp4MovieAudioPcmSource API by agent-59).
+// Production movie audio playback chain for PS4 (task fix05, agent-43).
 //
 // Wires the pieces delivered for fix05 into the runtime:
 //
 //   Mp4MovieAudioPcmSource            (src/video/mp4_movie_audio_source.*)
-//     owns an Mp4Demuxer + FDK-AAC wrapper; presents the movie timeline
-//     directly (head trim outputDelay + audio edit-list media_time applied by
-//     the source, clip / zero-pad to the track presentation duration, seek
+//     Mp4Demuxer + FDK-AAC wrapper; presents the movie timeline directly
+//     (head trim outputDelay + audio edit-list media_time applied by the
+//     source, clip / zero-pad to the track presentation duration, seek
 //     reproduces the continuous decode bit-exactly)
 //        |
 //        v
@@ -26,9 +25,7 @@
 //
 // Threading: prepare()/stop()/start()/seek()/setClock() run on the game
 // thread; renderFloat() runs on the audio thread. The feeder serializes PCM
-// source access internally; attached_/clock_ are atomics. prepare()/stop()
-// open/close the owned Mp4Demuxer only while no PCM source is attached to the
-// feeder (detach first; the feeder lock waits out an in-flight grain).
+// source access internally; attached_/clock_ are atomics.
 #pragma once
 
 #include <atomic>
@@ -37,7 +34,6 @@
 #include <string>
 
 #include "video/movie_audio_output.h"
-#include "video/mp4_demuxer.h"
 #include "video/mp4_movie_audio_source.h"
 #include "video/ps4_audio_clock.h"
 
@@ -61,9 +57,8 @@ class MovieAudioPlayback {
   // why (never silently falls back to silence).
   bool prepare(const std::string& mp4Path, std::string* error = nullptr);
 
-  // Detaches and closes the PCM source (and its owned demuxer). Safe to call
-  // from the game thread while the audio thread renders (waits for an
-  // in-flight grain).
+  // Detaches and closes the PCM source. Safe to call from the game thread
+  // while the audio thread renders (waits for an in-flight grain).
   void stop() noexcept;
 
   bool isPrepared() const noexcept {
@@ -111,7 +106,6 @@ class MovieAudioPlayback {
   const dg::video::Mp4MovieAudioPcmSource& source() const noexcept {
     return source_;
   }
-  const dg::video::Mp4Demuxer& demuxer() const noexcept { return demux_; }
 
   dg::video::MovieAudioGrainFeederStats stats() const noexcept {
     return feeder_.stats();
@@ -126,9 +120,6 @@ class MovieAudioPlayback {
   }
 
  private:
-  // Declared before source_ so the demuxer outlives the PCM source that keeps
-  // a pointer to it (the source must not read a destroyed demuxer).
-  dg::video::Mp4Demuxer demux_;
   dg::video::Mp4MovieAudioPcmSource source_;
   dg::video::MovieAudioGrainFeeder feeder_;
   std::atomic<bool> attached_{false};

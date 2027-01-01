@@ -1,6 +1,4 @@
-// Production movie audio playback chain implementation (task fix05, agent-43
-// helper; adapted to the owner 58eb89f8 Mp4MovieAudioPcmSource API by
-// agent-59).
+// Production movie audio playback chain implementation (task fix05, agent-43).
 #include "runtime/movie_audio_playback.h"
 
 #include <cstring>
@@ -39,34 +37,25 @@ bool MovieAudioPlayback::prepare(const std::string& mp4Path,
   lastError_.clear();
 
   std::string openError;
-  if (!demux_.openFile(mp4Path, &openError)) {
-    lastError_ = "movie audio open failed: " +
-                 (openError.empty() ? mp4Path : openError);
-    setError(error, lastError_);
-    return false;
-  }
-  if (!source_.open(demux_, &openError)) {
-    lastError_ = "movie audio source open failed: " +
-                 (openError.empty() ? mp4Path : openError);
-    source_.close();
-    demux_.close();
+  if (!source_.open(mp4Path, &openError)) {
+    lastError_ = openError.empty() ? std::string("movie audio open failed")
+                                   : openError;
     setError(error, lastError_);
     return false;
   }
   std::string attachError;
   if (!feeder_.setSource(&source_, &attachError)) {
-    lastError_ = "movie audio feeder attach failed: " +
-                 (attachError.empty() ? mp4Path : attachError);
+    lastError_ = attachError.empty()
+                     ? std::string("movie audio feeder attach failed")
+                     : attachError;
     source_.close();
-    demux_.close();
     setError(error, lastError_);
     return false;
   }
-  const uint64_t frames = source_.totalPresentationFrames();
-  durationSeconds_ =
-      static_cast<double>(frames) /
-      static_cast<double>(dg::video::kMovieAudioSampleRate);
-  presentedFrames_.store(frames, std::memory_order_release);
+  durationSeconds_ = static_cast<double>(source_.info().presentedFrames) /
+                     static_cast<double>(dg::video::kMovieAudioSampleRate);
+  presentedFrames_.store(source_.info().presentedFrames,
+                         std::memory_order_release);
   attached_.store(true, std::memory_order_release);
   return true;
 }
@@ -75,7 +64,6 @@ void MovieAudioPlayback::stop() noexcept {
   attached_.store(false, std::memory_order_release);
   (void)feeder_.setSource(nullptr);
   source_.close();
-  demux_.close();
   presentedFrames_.store(0, std::memory_order_release);
   durationSeconds_ = 0.0;
 }
@@ -89,8 +77,10 @@ bool MovieAudioPlayback::start(double mediaSeconds, std::string* error) {
   std::string restartError;
   if (!feeder_.restart(mediaSeconds, /*applyPrimingTrim=*/false,
                        &restartError)) {
-    lastError_ = "movie audio restart failed: " +
-                 (restartError.empty() ? path_ : restartError);
+    lastError_ =
+        restartError.empty()
+            ? std::string("movie audio restart failed")
+            : restartError;
     setError(error, lastError_);
     return false;
   }
@@ -105,8 +95,8 @@ bool MovieAudioPlayback::seek(double mediaSeconds, std::string* error) {
   }
   std::string seekError;
   if (!feeder_.seek(mediaSeconds, &seekError)) {
-    lastError_ = "movie audio seek failed: " +
-                 (seekError.empty() ? path_ : seekError);
+    lastError_ = seekError.empty() ? std::string("movie audio seek failed")
+                                   : seekError;
     setError(error, lastError_);
     return false;
   }

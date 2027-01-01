@@ -115,24 +115,17 @@ std::filesystem::path findMovie(const std::filesystem::path& root,
 
 bool loadReferencePcm(const std::filesystem::path& path, uint64_t expectFrames,
                       std::vector<int16_t>* out, std::string* error) {
-  // Owner 58eb89f8 adapter: the demuxer is owned by the caller and must stay
-  // alive/open while Mp4MovieAudioPcmSource reads it.
-  dg::video::Mp4Demuxer demuxer;
   Mp4MovieAudioPcmSource source;
   std::string localError;
-  if (!demuxer.openFile(path.string(), &localError)) {
-    if (error != nullptr) *error = "demux: " + localError;
-    return false;
-  }
-  if (!source.open(demuxer, &localError)) {
+  if (!source.open(path.string(), &localError)) {
     if (error != nullptr) *error = "open: " + localError;
     return false;
   }
-  if (source.totalPresentationFrames() != expectFrames) {
+  if (source.info().presentedFrames != expectFrames) {
     if (error != nullptr) {
       *error = "presentedFrames=" +
-               std::to_string(source.totalPresentationFrames()) +
-               " expected=" + std::to_string(expectFrames);
+               std::to_string(source.info().presentedFrames) + " expected=" +
+               std::to_string(expectFrames);
     }
     return false;
   }
@@ -223,10 +216,8 @@ void testPlaybackPreparedPack() {
   };
   // 52 AUs*1024 - headTrim 2048 = 51200 raw frames -> 800 zero-padded frames
   // of the 52000-frame presentation; movie_01: 111 AUs -> 384; movie_68:
-  // 1902 AUs - 2048 = 1945600 raw -> 400. The owner 58eb89f8 adapter exposes
-  // cumulative raw decode frames via stats().decodedRawFrames instead of a
-  // tailZeroFrames() counter, so the tail zero count is derived from the
-  // nodecoded raw frames minus headTrim vs the presented length.
+  // 1902 AUs - 2048 = 1945600 raw -> 400. (tailZeroFrames is cumulative over
+  // deliveries, so these are the full-drain values.)
   const Expected expected[] = {
       {"movie_00.mp4", 52000, 800, "65f1b509c0659983"},
       {"movie_01.mp4", 112000, 384, "a2d00c698de50b83"},
@@ -253,15 +244,16 @@ void testPlaybackPreparedPack() {
     std::string err;
     CHECK_MSG(pb.prepare(path.string(), &err), std::string(e.name) + ": " + err);
     if (!pb.isPrepared()) continue;
-    CHECK_MSG(pb.demuxer().audio().editMediaTime == 1024,
+    const auto info = pb.source().info();
+    CHECK_MSG(info.editMediaTime == 1024u,
               std::string(e.name) + ": editMediaTime=" +
-                  std::to_string(pb.demuxer().audio().editMediaTime));
-    CHECK_MSG(pb.source().headTrimFrames() == 2048u,
+                  std::to_string(info.editMediaTime));
+    CHECK_MSG(info.headTrimFrames == 2048u,
               std::string(e.name) + ": headTrim=" +
-                  std::to_string(pb.source().headTrimFrames()));
-    CHECK_MSG(pb.source().totalPresentationFrames() == e.frames,
+                  std::to_string(info.headTrimFrames));
+    CHECK_MSG(info.presentedFrames == e.frames,
               std::string(e.name) + ": presentedFrames=" +
-                  std::to_string(pb.source().totalPresentationFrames()));
+                  std::to_string(info.presentedFrames));
     CHECK(pb.durationSeconds() ==
           static_cast<double>(e.frames) / kMovieAudioSampleRate);
     CHECK(pb.presentedFrames() == e.frames);
@@ -293,19 +285,9 @@ void testPlaybackPreparedPack() {
               std::string(e.name) + ": PCM fnv=" + hex64(hash) +
                   " expected=" + e.fnv);
     CHECK_MSG(pb.atEnd(), std::string(e.name) + ": atEnd false");
-    const auto srcStats = pb.source().stats();
-    const uint64_t rawPresented = srcStats.decodedRawFrames >=
-                                          pb.source().headTrimFrames()
-                                      ? srcStats.decodedRawFrames -
-                                            pb.source().headTrimFrames()
-                                      : 0;
-    const uint64_t derivedTailZeros =
-        rawPresented < e.frames ? e.frames - rawPresented : 0;
-    CHECK_MSG(derivedTailZeros == e.tailZeros,
-              std::string(e.name) + ": decodedRawFrames=" +
-                  std::to_string(srcStats.decodedRawFrames) +
-                  " derivedTailZeros=" + std::to_string(derivedTailZeros) +
-                  " expected=" + std::to_string(e.tailZeros));
+    CHECK_MSG(pb.source().tailZeroFrames() == e.tailZeros,
+              std::string(e.name) + ": tailZeroFrames=" +
+                  std::to_string(pb.source().tailZeroFrames()));
     CHECK_MSG(pb.feeder().stats().primingFramesTrimmed == 0,
               std::string(e.name) + ": feeder trimmed " +
                   std::to_string(
@@ -318,7 +300,7 @@ void testPlaybackPreparedPack() {
     CHECK(stats.eofGrains >= 1);
     std::cout << "playback_prepared: " << e.name << " frames=" << content
               << " pad=" << zeros << " fnv=" << hex64(hash)
-              << " derivedTailZeros=" << derivedTailZeros << "\n";
+              << " tailZeroFrames=" << pb.source().tailZeroFrames() << "\n";
   }
   CHECK_MSG(checked == 3, "prepared files checked=" +
                               std::to_string(checked));
@@ -376,8 +358,8 @@ void testPlaybackOriginals() {
     CHECK(pb.durationSeconds() ==
           static_cast<double>(kLogoFrames) / kMovieAudioSampleRate);
     CHECK(pb.presentedFrames() == kLogoFrames);
-    CHECK(pb.source().totalPresentationFrames() == kLogoFrames);
-    CHECK(pb.source().headTrimFrames() == 1024u);
+    CHECK(pb.source().info().presentedFrames == kLogoFrames);
+    CHECK(pb.source().info().headTrimFrames == 1024u);
     CHECK(pb.feeder().config().primingTrimFrames == 0u);
     CHECK(!pb.atEnd());
     CHECK_MSG(pb.start(0.0, &err), err);
@@ -389,7 +371,7 @@ void testPlaybackOriginals() {
     CHECK(allZero(fb));
     CHECK(pb.stats().grainsRendered == 0);
     CHECK(pb.stats().pausedGrains == 0);
-    CHECK(pb.stats().contentFrames == 0);
+    CHECK(pb.source().framesDelivered() == 0);
 
     CHECK(clock.anchor(0.0));
     CHECK(clock.available());
@@ -399,7 +381,7 @@ void testPlaybackOriginals() {
     CHECK(allZero(fb));
     CHECK(pb.stats().pausedGrains == 1);
     CHECK(pb.stats().contentFrames == 0);
-    CHECK(pb.source().stats().decodedAccessUnits == 0);
+    CHECK(pb.source().framesDelivered() == 0);
 
     clock.setPlaying(true);
     const uint64_t totalGrains = (kLogoFrames + kGrain - 1) / kGrain;
@@ -446,7 +428,7 @@ void testPlaybackOriginals() {
     // (counted in framesRendered/silenceFrames, not in grainsRendered).
     CHECK(stats.silenceFrames == totalGrains * kGrain - kLogoFrames + kGrain);
     CHECK(stats.framesRendered == totalGrains * kGrain + kGrain);
-    CHECK(pb.source().stats().decodeErrors == 0);
+    CHECK(pb.source().decodeErrors() == 0);
 
     // Past EOF: starved silence grain, clock keeps advancing.
     const uint32_t got = pb.feeder().renderGrain(grain, kGrain, &clock);
@@ -505,7 +487,7 @@ void testPlaybackOriginals() {
     CHECK(pb.stats().silenceFrames == totalGrains * kGrain - kMovie0Frames);
     CHECK(pb.stats().partialGrains == 1);
     CHECK(clock.hardwareFrames() == totalGrains * kGrain);
-    CHECK(pb.source().stats().decodeErrors == 0);
+    CHECK(pb.source().decodeErrors() == 0);
   }
 
   // --- Gating, pause/resume, seek, restart, underrun repayment -----------
@@ -521,7 +503,7 @@ void testPlaybackOriginals() {
     pb.renderFloat(fb.data(), kGrain);
     CHECK(allZero(fb));
     CHECK(pb.stats().grainsRendered == 0);
-    CHECK(pb.stats().contentFrames == 0);
+    CHECK(pb.source().framesDelivered() == 0);
 
     CHECK(clock.anchor(0.0));
     clock.setPlaying(true);
@@ -546,6 +528,7 @@ void testPlaybackOriginals() {
     CHECK(pb.stats().pausedGrains == 4);
     CHECK(clock.hardwareFrames() == hwBeforePause);
     CHECK(pb.stats().contentFrames == 2560u);
+    CHECK(pb.source().framesDelivered() == 2560u);
     CHECK_NEAR(clock.mediaTimeSeconds(), 2560.0 / 48000.0, 1e-9);
 
     // Resume: cursor continues exactly where it paused.
@@ -583,7 +566,7 @@ void testPlaybackOriginals() {
       }
       CHECK_NEAR(clock.mediaTimeSeconds(),
                  t + static_cast<double>(grains * kGrain) / 48000.0, 1e-9);
-      CHECK(pb.source().stats().seeks >= expectedSeeks);
+      CHECK(pb.source().seeks() >= expectedSeeks);
       CHECK(pb.stats().seeks == expectedSeeks);
       CHECK(clock.stats().seeks == expectedSeeks);
     }
@@ -897,7 +880,7 @@ void testServiceMovieAudioIntegration() {
     CHECK(allZero(fb));
     CHECK(svc.movieAudio().stats().pausedGrains == 1);
     CHECK(clock.hardwareFrames() == 0);
-    CHECK(svc.movieAudio().stats().contentFrames == 0);
+    CHECK(svc.movieAudio().source().framesDelivered() == 0);
 
     // Play from Ready: source starts at frame 0, clock runs.
     CHECK(svc.play(0.0));
@@ -938,8 +921,8 @@ void testServiceMovieAudioIntegration() {
     const auto statsAfterPause = svc.movieAudio().stats();
     CHECK(statsAfterPause.pausedGrains == statsBeforePause.pausedGrains + 3);
     CHECK(statsAfterPause.contentFrames == statsBeforePause.contentFrames);
-    CHECK(statsAfterPause.contentFrames == 12032u);
     CHECK(clock.hardwareFrames() == 12032u);
+    CHECK(svc.movieAudio().source().framesDelivered() == 12032u);
 
     // Resume from Paused: no restart, cursor continues at 12032.
     CHECK(svc.play(0.0));
@@ -987,8 +970,7 @@ void testServiceMovieAudioIntegration() {
     }
     CHECK(svc.movieAudio().stats().pausedGrains == pausedBefore + 2);
     CHECK(clock.hardwareFrames() == 0);
-    // Owner adapter has no timelinePositionFrames() accessor; the seek is
-    // verified by the exact PCM match at frame 12000 on resume below.
+    CHECK(svc.movieAudio().source().timelinePositionFrames() == 12000u);
     CHECK(svc.play(0.0));
     CHECK(clock.playing());
     for (uint32_t g = 0; g < 2; ++g) {
@@ -1018,7 +1000,7 @@ void testServiceMovieAudioIntegration() {
     // remaining grains were starved (zero-filled) while the clock advanced.
     CHECK(svc.movieAudio().stats().contentFrames ==
           contentBeforeEof + (kMovie0Frames - 12512u));
-    CHECK(svc.movieAudio().source().atEnd());
+    CHECK(svc.movieAudio().source().timelinePositionFrames() == kMovie0Frames);
     CHECK(svc.movieAudio().stats().starvedGrains >= 1);
     CHECK_NEAR(clock.mediaTimeSeconds(), 2.0046667, 1e-4);
     r = svc.update(0.001);
