@@ -1,0 +1,22 @@
+--- a/taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/LobbyEasterEggs.cs
++++ b/taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/LobbyEasterEggs.cs
+@@ -264,9 +264,16 @@
+ 			_potPivot.sizeDelta = Vector2.zero;
+ 			normal.SetParent(_potPivot, true);
+ 			broken.SetParent(_potPivot, true);
+-			// UNRECOVERED sprite path (see Init); reconstruction estimate only.
+-			GameObject outline = CreateOutline("PotOutline", _potPivot, PotBox, potPos, "LobbyProps/pot_outline");
+-			_potHit = CreateHit("PotHit", _potPivot, PotBox, potPos, OnPotClick, outline);
++			// Recovered IL (RVA 0x15bcfc, code size 681) contains NO CreateOutline
++			// call in SetUpPot and no "PotOutline" string (assembly #US strings:
++			// only "LampOutline" and "LobbyProps/pot_sparkle"). Local 19 (outline)
++			// is uninitialized at the CreateHit call (IL_012e; ldstr "PotHit" at
++			// IL_0113), so
++			// pass null instead of an invented outline object / nonexistent
++			// Resources path. Exported Resources/lobbyprops holds lamp_ptover.png
++			// and pot_ptover.png (both unreferenced by any recovered string) -
++			// candidate only, not proof.
++			_potHit = CreateHit("PotHit", _potPivot, PotBox, potPos, OnPotClick, null);
+ 			RectTransform sparkleRt = NewRect("PotSparkle", _potPivot);
+ 			sparkleRt.anchoredPosition = Vector2.zero;
+ 			sparkleRt.sizeDelta = new Vector2(SparkleBox.width, SparkleBox.height);

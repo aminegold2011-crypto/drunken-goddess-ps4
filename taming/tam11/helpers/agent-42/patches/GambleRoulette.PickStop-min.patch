@@ -1,0 +1,14 @@
+--- a/taming/overrides/Assets/Scripts/Assembly-CSharp/GambleRoulette.cs
++++ b/taming/overrides/Assets/Scripts/Assembly-CSharp/GambleRoulette.cs
+@@ -121,7 +121,10 @@
+ 	{
+ 		if (success)
+ 		{
+-			float margin = Mathf.Max(0.02f, (zoneMax - zoneMin) * 0.25f);
++			// Recovered IL (RVA 0x60480, IL_00f1..IL_011a): flag = !(0.02 > m);
++			// num12 = 0.02; if (!flag) num12 = m;  =>  min(0.02, width * 0.25),
++			// NOT Mathf.Max (corrected from agent-42 tam11 IL audit).
++			float margin = Mathf.Min(0.02f, (zoneMax - zoneMin) * 0.25f);
+ 			return Random.Range(zoneMin + margin, zoneMax - margin);
+ 		}
+ 		float before = Mathf.Max(0f, zoneMin - 0.02f);

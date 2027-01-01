@@ -1,0 +1,2038 @@
+{
+ "agent": 42,
+ "task": "tam11",
+ "harness": {
+  "src_tree": "C:/taming/combined (388 .cs)",
+  "refs": "C:/taming/unityrefs/refs2 (166 Unity 6000.0.85f1/netstandard/plugin DLLs) + real System.Runtime.CompilerServices.Unsafe.dll = 167",
+  "compiler": "C:/taming/tools/compile_real.py (Roslyn csc; see work logs host-local)",
+  "baseline": "C:/taming/a42_base.json (pristine 388-src combined tree; 13968 errors)",
+  "builds": "each entry is a full 388-source Roslyn compile; *_patched_a37 uses the two patches in taming/tam11/helpers/agent-42/patches applied on top of origin/agent-18/tam11 @bcb6b6e8 plus a37 overrides"
+ },
+ "compile_matrix_main": {
+  "owner6_old": {
+   "errors": 13806,
+   "errors_delta": -162,
+   "files_with_errors": 134,
+   "files_zero_error": 254,
+   "files_zero_error_zero_markers": 232,
+   "regressions": [],
+   "newly_fixed": [
+    {
+     "file": "LockerMiniGame\\LockerCutscene.cs",
+     "base": 32,
+     "now": 0
+    },
+    {
+     "file": "Reception\\Controllers\\TouchMenuBuilder.cs",
+     "base": 2,
+     "now": 0
+    },
+    {
+     "file": "Reception\\UI\\HeartGauge.cs",
+     "base": 1,
+     "now": 0
+    },
+    {
+     "file": "WRMY\\Lobby\\HintTooltip.cs",
+     "base": 75,
+     "now": 0
+    },
+    {
+     "file": "WRMY\\Lobby\\LobbyEasterEggs.cs",
+     "base": 52,
+     "now": 0
+    }
+   ],
+   "marker_regressions": [],
+   "marker_fixes": [
+    {
+     "file": "LockerMiniGame/LockerCutscene.cs",
+     "base": 127,
+     "now": 0
+    },
+    {
+     "file": "Reception/Controllers/TouchMenuBuilder.cs",
+     "base": 8,
+     "now": 0
+    },
+    {
+     "file": "Reception/UI/HeartGauge.cs",
+     "base": 12,
+     "now": 0
+    },
+    {
+     "file": "Reception/UI/StatusHeartsUI.cs",
+     "base": 40,
+     "now": 0
+    },
+    {
+     "file": "WRMY/Lobby/HintTooltip.cs",
+     "base": 167,
+     "now": 0
+    },
+    {
+     "file": "WRMY/Lobby/LobbyEasterEggs.cs",
+     "base": 119,
+     "now": 0
+    }
+   ],
+   "targets": {
+    "GambleRoulette.cs": {
+     "errors_baseline": 2,
+     "errors_now": 2,
+     "markers_baseline": 20,
+     "markers_now": 20
+    },
+    "Reception/Controllers/TouchMenuBuilder.cs": {
+     "errors_baseline": 2,
+     "errors_now": 0,
+     "markers_baseline": 8,
+     "markers_now": 0
+    },
+    "WRMY/VersionLabel.cs": {
+     "errors_baseline": 32,
+     "errors_now": 32,
+     "markers_baseline": 47,
+     "markers_now": 47
+    },
+    "WRMY/Lobby/LobbyEasterEggs.cs": {
+     "errors_baseline": 52,
+     "errors_now": 0,
+     "markers_baseline": 119,
+     "markers_now": 0
+    },
+    "WRMY/Lobby/HintTooltip.cs": {
+     "errors_baseline": 75,
+     "errors_now": 0,
+     "markers_baseline": 167,
+     "markers_now": 0
+    },
+    "PoseChangeTalk.cs": {
+     "errors_baseline": 10,
+     "errors_now": 10,
+     "markers_baseline": 53,
+     "markers_now": 53
+    },
+    "LockerMiniGame/LockerHotspot.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 0,
+     "markers_now": 0
+    },
+    "Reception/UI/StatusHeartsUI.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 40,
+     "markers_now": 0
+    },
+    "Reception/UI/HeartGauge.cs": {
+     "errors_baseline": 1,
+     "errors_now": 0,
+     "markers_baseline": 12,
+     "markers_now": 0
+    },
+    "LockerMiniGame/LockerCutscene.cs": {
+     "errors_baseline": 32,
+     "errors_now": 0,
+     "markers_baseline": 127,
+     "markers_now": 0
+    }
+   }
+  },
+  "a55pair": {
+   "errors": 13967,
+   "errors_delta": -1,
+   "files_with_errors": 138,
+   "files_zero_error": 250,
+   "files_zero_error_zero_markers": 228,
+   "regressions": [],
+   "newly_fixed": [
+    {
+     "file": "Reception\\UI\\HeartGauge.cs",
+     "base": 1,
+     "now": 0
+    }
+   ],
+   "marker_regressions": [],
+   "marker_fixes": [
+    {
+     "file": "Reception/UI/HeartGauge.cs",
+     "base": 12,
+     "now": 0
+    },
+    {
+     "file": "Reception/UI/StatusHeartsUI.cs",
+     "base": 40,
+     "now": 0
+    }
+   ],
+   "targets": {
+    "GambleRoulette.cs": {
+     "errors_baseline": 2,
+     "errors_now": 2,
+     "markers_baseline": 20,
+     "markers_now": 20
+    },
+    "Reception/Controllers/TouchMenuBuilder.cs": {
+     "errors_baseline": 2,
+     "errors_now": 2,
+     "markers_baseline": 8,
+     "markers_now": 8
+    },
+    "WRMY/VersionLabel.cs": {
+     "errors_baseline": 32,
+     "errors_now": 32,
+     "markers_baseline": 47,
+     "markers_now": 47
+    },
+    "WRMY/Lobby/LobbyEasterEggs.cs": {
+     "errors_baseline": 52,
+     "errors_now": 52,
+     "markers_baseline": 119,
+     "markers_now": 119
+    },
+    "WRMY/Lobby/HintTooltip.cs": {
+     "errors_baseline": 75,
+     "errors_now": 75,
+     "markers_baseline": 167,
+     "markers_now": 167
+    },
+    "PoseChangeTalk.cs": {
+     "errors_baseline": 10,
+     "errors_now": 10,
+     "markers_baseline": 53,
+     "markers_now": 53
+    },
+    "LockerMiniGame/LockerHotspot.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 0,
+     "markers_now": 0
+    },
+    "Reception/UI/StatusHeartsUI.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 40,
+     "markers_now": 0
+    },
+    "Reception/UI/HeartGauge.cs": {
+     "errors_baseline": 1,
+     "errors_now": 0,
+     "markers_baseline": 12,
+     "markers_now": 0
+    },
+    "LockerMiniGame/LockerCutscene.cs": {
+     "errors_baseline": 32,
+     "errors_now": 32,
+     "markers_baseline": 127,
+     "markers_now": 127
+    }
+   }
+  },
+  "owner6_old_plus_a55pair": {
+   "errors": 13806,
+   "errors_delta": -162,
+   "files_with_errors": 134,
+   "files_zero_error": 254,
+   "files_zero_error_zero_markers": 232,
+   "regressions": [],
+   "newly_fixed": [
+    {
+     "file": "LockerMiniGame\\LockerCutscene.cs",
+     "base": 32,
+     "now": 0
+    },
+    {
+     "file": "Reception\\Controllers\\TouchMenuBuilder.cs",
+     "base": 2,
+     "now": 0
+    },
+    {
+     "file": "Reception\\UI\\HeartGauge.cs",
+     "base": 1,
+     "now": 0
+    },
+    {
+     "file": "WRMY\\Lobby\\HintTooltip.cs",
+     "base": 75,
+     "now": 0
+    },
+    {
+     "file": "WRMY\\Lobby\\LobbyEasterEggs.cs",
+     "base": 52,
+     "now": 0
+    }
+   ],
+   "marker_regressions": [],
+   "marker_fixes": [
+    {
+     "file": "LockerMiniGame/LockerCutscene.cs",
+     "base": 127,
+     "now": 0
+    },
+    {
+     "file": "Reception/Controllers/TouchMenuBuilder.cs",
+     "base": 8,
+     "now": 0
+    },
+    {
+     "file": "Reception/UI/HeartGauge.cs",
+     "base": 12,
+     "now": 0
+    },
+    {
+     "file": "Reception/UI/StatusHeartsUI.cs",
+     "base": 40,
+     "now": 0
+    },
+    {
+     "file": "WRMY/Lobby/HintTooltip.cs",
+     "base": 167,
+     "now": 0
+    },
+    {
+     "file": "WRMY/Lobby/LobbyEasterEggs.cs",
+     "base": 119,
+     "now": 0
+    }
+   ],
+   "targets": {
+    "GambleRoulette.cs": {
+     "errors_baseline": 2,
+     "errors_now": 2,
+     "markers_baseline": 20,
+     "markers_now": 20
+    },
+    "Reception/Controllers/TouchMenuBuilder.cs": {
+     "errors_baseline": 2,
+     "errors_now": 0,
+     "markers_baseline": 8,
+     "markers_now": 0
+    },
+    "WRMY/VersionLabel.cs": {
+     "errors_baseline": 32,
+     "errors_now": 32,
+     "markers_baseline": 47,
+     "markers_now": 47
+    },
+    "WRMY/Lobby/LobbyEasterEggs.cs": {
+     "errors_baseline": 52,
+     "errors_now": 0,
+     "markers_baseline": 119,
+     "markers_now": 0
+    },
+    "WRMY/Lobby/HintTooltip.cs": {
+     "errors_baseline": 75,
+     "errors_now": 0,
+     "markers_baseline": 167,
+     "markers_now": 0
+    },
+    "PoseChangeTalk.cs": {
+     "errors_baseline": 10,
+     "errors_now": 10,
+     "markers_baseline": 53,
+     "markers_now": 53
+    },
+    "LockerMiniGame/LockerHotspot.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 0,
+     "markers_now": 0
+    },
+    "Reception/UI/StatusHeartsUI.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 40,
+     "markers_now": 0
+    },
+    "Reception/UI/HeartGauge.cs": {
+     "errors_baseline": 1,
+     "errors_now": 0,
+     "markers_baseline": 12,
+     "markers_now": 0
+    },
+    "LockerMiniGame/LockerCutscene.cs": {
+     "errors_baseline": 32,
+     "errors_now": 0,
+     "markers_baseline": 127,
+     "markers_now": 0
+    }
+   }
+  },
+  "owner6_bcb6b6e8": {
+   "errors": 13806,
+   "errors_delta": -162,
+   "files_with_errors": 134,
+   "files_zero_error": 254,
+   "files_zero_error_zero_markers": 232,
+   "regressions": [],
+   "newly_fixed": [
+    {
+     "file": "LockerMiniGame\\LockerCutscene.cs",
+     "base": 32,
+     "now": 0
+    },
+    {
+     "file": "Reception\\Controllers\\TouchMenuBuilder.cs",
+     "base": 2,
+     "now": 0
+    },
+    {
+     "file": "Reception\\UI\\HeartGauge.cs",
+     "base": 1,
+     "now": 0
+    },
+    {
+     "file": "WRMY\\Lobby\\HintTooltip.cs",
+     "base": 75,
+     "now": 0
+    },
+    {
+     "file": "WRMY\\Lobby\\LobbyEasterEggs.cs",
+     "base": 52,
+     "now": 0
+    }
+   ],
+   "marker_regressions": [],
+   "marker_fixes": [
+    {
+     "file": "LockerMiniGame/LockerCutscene.cs",
+     "base": 127,
+     "now": 0
+    },
+    {
+     "file": "Reception/Controllers/TouchMenuBuilder.cs",
+     "base": 8,
+     "now": 0
+    },
+    {
+     "file": "Reception/UI/HeartGauge.cs",
+     "base": 12,
+     "now": 0
+    },
+    {
+     "file": "Reception/UI/StatusHeartsUI.cs",
+     "base": 40,
+     "now": 0
+    },
+    {
+     "file": "WRMY/Lobby/HintTooltip.cs",
+     "base": 167,
+     "now": 0
+    },
+    {
+     "file": "WRMY/Lobby/LobbyEasterEggs.cs",
+     "base": 119,
+     "now": 0
+    }
+   ],
+   "targets": {
+    "GambleRoulette.cs": {
+     "errors_baseline": 2,
+     "errors_now": 2,
+     "markers_baseline": 20,
+     "markers_now": 20
+    },
+    "Reception/Controllers/TouchMenuBuilder.cs": {
+     "errors_baseline": 2,
+     "errors_now": 0,
+     "markers_baseline": 8,
+     "markers_now": 0
+    },
+    "WRMY/VersionLabel.cs": {
+     "errors_baseline": 32,
+     "errors_now": 32,
+     "markers_baseline": 47,
+     "markers_now": 47
+    },
+    "WRMY/Lobby/LobbyEasterEggs.cs": {
+     "errors_baseline": 52,
+     "errors_now": 0,
+     "markers_baseline": 119,
+     "markers_now": 0
+    },
+    "WRMY/Lobby/HintTooltip.cs": {
+     "errors_baseline": 75,
+     "errors_now": 0,
+     "markers_baseline": 167,
+     "markers_now": 0
+    },
+    "PoseChangeTalk.cs": {
+     "errors_baseline": 10,
+     "errors_now": 10,
+     "markers_baseline": 53,
+     "markers_now": 53
+    },
+    "LockerMiniGame/LockerHotspot.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 0,
+     "markers_now": 0
+    },
+    "Reception/UI/StatusHeartsUI.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 40,
+     "markers_now": 0
+    },
+    "Reception/UI/HeartGauge.cs": {
+     "errors_baseline": 1,
+     "errors_now": 0,
+     "markers_baseline": 12,
+     "markers_now": 0
+    },
+    "LockerMiniGame/LockerCutscene.cs": {
+     "errors_baseline": 32,
+     "errors_now": 0,
+     "markers_baseline": 127,
+     "markers_now": 0
+    }
+   }
+  },
+  "a37two": {
+   "errors": 13966,
+   "errors_delta": -2,
+   "files_with_errors": 138,
+   "files_zero_error": 250,
+   "files_zero_error_zero_markers": 227,
+   "regressions": [],
+   "newly_fixed": [
+    {
+     "file": "GambleRoulette.cs",
+     "base": 2,
+     "now": 0
+    }
+   ],
+   "marker_regressions": [],
+   "marker_fixes": [
+    {
+     "file": "GambleRoulette.cs",
+     "base": 20,
+     "now": 0
+    }
+   ],
+   "targets": {
+    "GambleRoulette.cs": {
+     "errors_baseline": 2,
+     "errors_now": 0,
+     "markers_baseline": 20,
+     "markers_now": 0
+    },
+    "Reception/Controllers/TouchMenuBuilder.cs": {
+     "errors_baseline": 2,
+     "errors_now": 2,
+     "markers_baseline": 8,
+     "markers_now": 8
+    },
+    "WRMY/VersionLabel.cs": {
+     "errors_baseline": 32,
+     "errors_now": 32,
+     "markers_baseline": 47,
+     "markers_now": 47
+    },
+    "WRMY/Lobby/LobbyEasterEggs.cs": {
+     "errors_baseline": 52,
+     "errors_now": 52,
+     "markers_baseline": 119,
+     "markers_now": 119
+    },
+    "WRMY/Lobby/HintTooltip.cs": {
+     "errors_baseline": 75,
+     "errors_now": 75,
+     "markers_baseline": 167,
+     "markers_now": 167
+    },
+    "PoseChangeTalk.cs": {
+     "errors_baseline": 10,
+     "errors_now": 10,
+     "markers_baseline": 53,
+     "markers_now": 53
+    },
+    "LockerMiniGame/LockerHotspot.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 0,
+     "markers_now": 0
+    },
+    "Reception/UI/StatusHeartsUI.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 40,
+     "markers_now": 40
+    },
+    "Reception/UI/HeartGauge.cs": {
+     "errors_baseline": 1,
+     "errors_now": 1,
+     "markers_baseline": 12,
+     "markers_now": 12
+    },
+    "LockerMiniGame/LockerCutscene.cs": {
+     "errors_baseline": 32,
+     "errors_now": 32,
+     "markers_baseline": 127,
+     "markers_now": 127
+    }
+   }
+  },
+  "owner6_bcb6b6e8_plus_a37two": {
+   "errors": 13804,
+   "errors_delta": -164,
+   "files_with_errors": 133,
+   "files_zero_error": 255,
+   "files_zero_error_zero_markers": 233,
+   "regressions": [],
+   "newly_fixed": [
+    {
+     "file": "GambleRoulette.cs",
+     "base": 2,
+     "now": 0
+    },
+    {
+     "file": "LockerMiniGame\\LockerCutscene.cs",
+     "base": 32,
+     "now": 0
+    },
+    {
+     "file": "Reception\\Controllers\\TouchMenuBuilder.cs",
+     "base": 2,
+     "now": 0
+    },
+    {
+     "file": "Reception\\UI\\HeartGauge.cs",
+     "base": 1,
+     "now": 0
+    },
+    {
+     "file": "WRMY\\Lobby\\HintTooltip.cs",
+     "base": 75,
+     "now": 0
+    },
+    {
+     "file": "WRMY\\Lobby\\LobbyEasterEggs.cs",
+     "base": 52,
+     "now": 0
+    }
+   ],
+   "marker_regressions": [],
+   "marker_fixes": [
+    {
+     "file": "GambleRoulette.cs",
+     "base": 20,
+     "now": 0
+    },
+    {
+     "file": "LockerMiniGame/LockerCutscene.cs",
+     "base": 127,
+     "now": 0
+    },
+    {
+     "file": "Reception/Controllers/TouchMenuBuilder.cs",
+     "base": 8,
+     "now": 0
+    },
+    {
+     "file": "Reception/UI/HeartGauge.cs",
+     "base": 12,
+     "now": 0
+    },
+    {
+     "file": "Reception/UI/StatusHeartsUI.cs",
+     "base": 40,
+     "now": 0
+    },
+    {
+     "file": "WRMY/Lobby/HintTooltip.cs",
+     "base": 167,
+     "now": 0
+    },
+    {
+     "file": "WRMY/Lobby/LobbyEasterEggs.cs",
+     "base": 119,
+     "now": 0
+    }
+   ],
+   "targets": {
+    "GambleRoulette.cs": {
+     "errors_baseline": 2,
+     "errors_now": 0,
+     "markers_baseline": 20,
+     "markers_now": 0
+    },
+    "Reception/Controllers/TouchMenuBuilder.cs": {
+     "errors_baseline": 2,
+     "errors_now": 0,
+     "markers_baseline": 8,
+     "markers_now": 0
+    },
+    "WRMY/VersionLabel.cs": {
+     "errors_baseline": 32,
+     "errors_now": 32,
+     "markers_baseline": 47,
+     "markers_now": 47
+    },
+    "WRMY/Lobby/LobbyEasterEggs.cs": {
+     "errors_baseline": 52,
+     "errors_now": 0,
+     "markers_baseline": 119,
+     "markers_now": 0
+    },
+    "WRMY/Lobby/HintTooltip.cs": {
+     "errors_baseline": 75,
+     "errors_now": 0,
+     "markers_baseline": 167,
+     "markers_now": 0
+    },
+    "PoseChangeTalk.cs": {
+     "errors_baseline": 10,
+     "errors_now": 10,
+     "markers_baseline": 53,
+     "markers_now": 53
+    },
+    "LockerMiniGame/LockerHotspot.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 0,
+     "markers_now": 0
+    },
+    "Reception/UI/StatusHeartsUI.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 40,
+     "markers_now": 0
+    },
+    "Reception/UI/HeartGauge.cs": {
+     "errors_baseline": 1,
+     "errors_now": 0,
+     "markers_baseline": 12,
+     "markers_now": 0
+    },
+    "LockerMiniGame/LockerCutscene.cs": {
+     "errors_baseline": 32,
+     "errors_now": 0,
+     "markers_baseline": 127,
+     "markers_now": 0
+    }
+   }
+  },
+  "owner6_bcb6b6e8_patched_a37": {
+   "errors": 13804,
+   "errors_delta": -164,
+   "files_with_errors": 133,
+   "files_zero_error": 255,
+   "files_zero_error_zero_markers": 233,
+   "regressions": [],
+   "newly_fixed": [
+    {
+     "file": "GambleRoulette.cs",
+     "base": 2,
+     "now": 0
+    },
+    {
+     "file": "LockerMiniGame\\LockerCutscene.cs",
+     "base": 32,
+     "now": 0
+    },
+    {
+     "file": "Reception\\Controllers\\TouchMenuBuilder.cs",
+     "base": 2,
+     "now": 0
+    },
+    {
+     "file": "Reception\\UI\\HeartGauge.cs",
+     "base": 1,
+     "now": 0
+    },
+    {
+     "file": "WRMY\\Lobby\\HintTooltip.cs",
+     "base": 75,
+     "now": 0
+    },
+    {
+     "file": "WRMY\\Lobby\\LobbyEasterEggs.cs",
+     "base": 52,
+     "now": 0
+    }
+   ],
+   "marker_regressions": [],
+   "marker_fixes": [
+    {
+     "file": "GambleRoulette.cs",
+     "base": 20,
+     "now": 0
+    },
+    {
+     "file": "LockerMiniGame/LockerCutscene.cs",
+     "base": 127,
+     "now": 0
+    },
+    {
+     "file": "Reception/Controllers/TouchMenuBuilder.cs",
+     "base": 8,
+     "now": 0
+    },
+    {
+     "file": "Reception/UI/HeartGauge.cs",
+     "base": 12,
+     "now": 0
+    },
+    {
+     "file": "Reception/UI/StatusHeartsUI.cs",
+     "base": 40,
+     "now": 0
+    },
+    {
+     "file": "WRMY/Lobby/HintTooltip.cs",
+     "base": 167,
+     "now": 0
+    },
+    {
+     "file": "WRMY/Lobby/LobbyEasterEggs.cs",
+     "base": 119,
+     "now": 0
+    }
+   ],
+   "targets": {
+    "GambleRoulette.cs": {
+     "errors_baseline": 2,
+     "errors_now": 0,
+     "markers_baseline": 20,
+     "markers_now": 0
+    },
+    "Reception/Controllers/TouchMenuBuilder.cs": {
+     "errors_baseline": 2,
+     "errors_now": 0,
+     "markers_baseline": 8,
+     "markers_now": 0
+    },
+    "WRMY/VersionLabel.cs": {
+     "errors_baseline": 32,
+     "errors_now": 32,
+     "markers_baseline": 47,
+     "markers_now": 47
+    },
+    "WRMY/Lobby/LobbyEasterEggs.cs": {
+     "errors_baseline": 52,
+     "errors_now": 0,
+     "markers_baseline": 119,
+     "markers_now": 0
+    },
+    "WRMY/Lobby/HintTooltip.cs": {
+     "errors_baseline": 75,
+     "errors_now": 0,
+     "markers_baseline": 167,
+     "markers_now": 0
+    },
+    "PoseChangeTalk.cs": {
+     "errors_baseline": 10,
+     "errors_now": 10,
+     "markers_baseline": 53,
+     "markers_now": 53
+    },
+    "LockerMiniGame/LockerHotspot.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 0,
+     "markers_now": 0
+    },
+    "Reception/UI/StatusHeartsUI.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 40,
+     "markers_now": 0
+    },
+    "Reception/UI/HeartGauge.cs": {
+     "errors_baseline": 1,
+     "errors_now": 0,
+     "markers_baseline": 12,
+     "markers_now": 0
+    },
+    "LockerMiniGame/LockerCutscene.cs": {
+     "errors_baseline": 32,
+     "errors_now": 0,
+     "markers_baseline": 127,
+     "markers_now": 0
+    }
+   }
+  },
+  "owner_bcb6b6e8_heartgauge_only": {
+   "errors": 13969,
+   "errors_delta": 1,
+   "files_with_errors": 139,
+   "files_zero_error": 249,
+   "files_zero_error_zero_markers": 227,
+   "regressions": [
+    {
+     "file": "Reception\\UI\\StatusHeartsUI.cs",
+     "base": 0,
+     "now": 2
+    }
+   ],
+   "newly_fixed": [
+    {
+     "file": "Reception\\UI\\HeartGauge.cs",
+     "base": 1,
+     "now": 0
+    }
+   ],
+   "marker_regressions": [],
+   "marker_fixes": [
+    {
+     "file": "Reception/UI/HeartGauge.cs",
+     "base": 12,
+     "now": 0
+    }
+   ],
+   "targets": {
+    "GambleRoulette.cs": {
+     "errors_baseline": 2,
+     "errors_now": 2,
+     "markers_baseline": 20,
+     "markers_now": 20
+    },
+    "Reception/Controllers/TouchMenuBuilder.cs": {
+     "errors_baseline": 2,
+     "errors_now": 2,
+     "markers_baseline": 8,
+     "markers_now": 8
+    },
+    "WRMY/VersionLabel.cs": {
+     "errors_baseline": 32,
+     "errors_now": 32,
+     "markers_baseline": 47,
+     "markers_now": 47
+    },
+    "WRMY/Lobby/LobbyEasterEggs.cs": {
+     "errors_baseline": 52,
+     "errors_now": 52,
+     "markers_baseline": 119,
+     "markers_now": 119
+    },
+    "WRMY/Lobby/HintTooltip.cs": {
+     "errors_baseline": 75,
+     "errors_now": 75,
+     "markers_baseline": 167,
+     "markers_now": 167
+    },
+    "PoseChangeTalk.cs": {
+     "errors_baseline": 10,
+     "errors_now": 10,
+     "markers_baseline": 53,
+     "markers_now": 53
+    },
+    "LockerMiniGame/LockerHotspot.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 0,
+     "markers_now": 0
+    },
+    "Reception/UI/StatusHeartsUI.cs": {
+     "errors_baseline": 0,
+     "errors_now": 2,
+     "markers_baseline": 40,
+     "markers_now": 40
+    },
+    "Reception/UI/HeartGauge.cs": {
+     "errors_baseline": 1,
+     "errors_now": 0,
+     "markers_baseline": 12,
+     "markers_now": 0
+    },
+    "LockerMiniGame/LockerCutscene.cs": {
+     "errors_baseline": 32,
+     "errors_now": 32,
+     "markers_baseline": 127,
+     "markers_now": 127
+    }
+   }
+  }
+ },
+ "standalone_subsets_owner676b2f8f": {
+  "owner6": {
+   "errors": 13806,
+   "errors_delta": -162,
+   "files_with_errors": 134,
+   "files_zero_error": 254,
+   "files_zero_error_zero_markers": 232,
+   "regressions": [],
+   "newly_fixed": [
+    {
+     "file": "LockerMiniGame\\LockerCutscene.cs",
+     "base": 32,
+     "now": 0
+    },
+    {
+     "file": "Reception\\Controllers\\TouchMenuBuilder.cs",
+     "base": 2,
+     "now": 0
+    },
+    {
+     "file": "Reception\\UI\\HeartGauge.cs",
+     "base": 1,
+     "now": 0
+    },
+    {
+     "file": "WRMY\\Lobby\\HintTooltip.cs",
+     "base": 75,
+     "now": 0
+    },
+    {
+     "file": "WRMY\\Lobby\\LobbyEasterEggs.cs",
+     "base": 52,
+     "now": 0
+    }
+   ],
+   "marker_regressions": [],
+   "marker_fixes": [
+    {
+     "file": "LockerMiniGame/LockerCutscene.cs",
+     "base": 127,
+     "now": 0
+    },
+    {
+     "file": "Reception/Controllers/TouchMenuBuilder.cs",
+     "base": 8,
+     "now": 0
+    },
+    {
+     "file": "Reception/UI/HeartGauge.cs",
+     "base": 12,
+     "now": 0
+    },
+    {
+     "file": "Reception/UI/StatusHeartsUI.cs",
+     "base": 40,
+     "now": 0
+    },
+    {
+     "file": "WRMY/Lobby/HintTooltip.cs",
+     "base": 167,
+     "now": 0
+    },
+    {
+     "file": "WRMY/Lobby/LobbyEasterEggs.cs",
+     "base": 119,
+     "now": 0
+    }
+   ],
+   "targets": {
+    "GambleRoulette.cs": {
+     "errors_baseline": 2,
+     "errors_now": 2,
+     "markers_baseline": 20,
+     "markers_now": 20
+    },
+    "Reception/Controllers/TouchMenuBuilder.cs": {
+     "errors_baseline": 2,
+     "errors_now": 0,
+     "markers_baseline": 8,
+     "markers_now": 0
+    },
+    "WRMY/VersionLabel.cs": {
+     "errors_baseline": 32,
+     "errors_now": 32,
+     "markers_baseline": 47,
+     "markers_now": 47
+    },
+    "WRMY/Lobby/LobbyEasterEggs.cs": {
+     "errors_baseline": 52,
+     "errors_now": 0,
+     "markers_baseline": 119,
+     "markers_now": 0
+    },
+    "WRMY/Lobby/HintTooltip.cs": {
+     "errors_baseline": 75,
+     "errors_now": 0,
+     "markers_baseline": 167,
+     "markers_now": 0
+    },
+    "PoseChangeTalk.cs": {
+     "errors_baseline": 10,
+     "errors_now": 10,
+     "markers_baseline": 53,
+     "markers_now": 53
+    },
+    "LockerMiniGame/LockerHotspot.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 0,
+     "markers_now": 0
+    },
+    "Reception/UI/StatusHeartsUI.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 40,
+     "markers_now": 0
+    },
+    "Reception/UI/HeartGauge.cs": {
+     "errors_baseline": 1,
+     "errors_now": 0,
+     "markers_baseline": 12,
+     "markers_now": 0
+    },
+    "LockerMiniGame/LockerCutscene.cs": {
+     "errors_baseline": 32,
+     "errors_now": 0,
+     "markers_baseline": 127,
+     "markers_now": 0
+    }
+   }
+  },
+  "a55pair": {
+   "errors": 13967,
+   "errors_delta": -1,
+   "files_with_errors": 138,
+   "files_zero_error": 250,
+   "files_zero_error_zero_markers": 228,
+   "regressions": [],
+   "newly_fixed": [
+    {
+     "file": "Reception\\UI\\HeartGauge.cs",
+     "base": 1,
+     "now": 0
+    }
+   ],
+   "marker_regressions": [],
+   "marker_fixes": [
+    {
+     "file": "Reception/UI/HeartGauge.cs",
+     "base": 12,
+     "now": 0
+    },
+    {
+     "file": "Reception/UI/StatusHeartsUI.cs",
+     "base": 40,
+     "now": 0
+    }
+   ],
+   "targets": {
+    "GambleRoulette.cs": {
+     "errors_baseline": 2,
+     "errors_now": 2,
+     "markers_baseline": 20,
+     "markers_now": 20
+    },
+    "Reception/Controllers/TouchMenuBuilder.cs": {
+     "errors_baseline": 2,
+     "errors_now": 2,
+     "markers_baseline": 8,
+     "markers_now": 8
+    },
+    "WRMY/VersionLabel.cs": {
+     "errors_baseline": 32,
+     "errors_now": 32,
+     "markers_baseline": 47,
+     "markers_now": 47
+    },
+    "WRMY/Lobby/LobbyEasterEggs.cs": {
+     "errors_baseline": 52,
+     "errors_now": 52,
+     "markers_baseline": 119,
+     "markers_now": 119
+    },
+    "WRMY/Lobby/HintTooltip.cs": {
+     "errors_baseline": 75,
+     "errors_now": 75,
+     "markers_baseline": 167,
+     "markers_now": 167
+    },
+    "PoseChangeTalk.cs": {
+     "errors_baseline": 10,
+     "errors_now": 10,
+     "markers_baseline": 53,
+     "markers_now": 53
+    },
+    "LockerMiniGame/LockerHotspot.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 0,
+     "markers_now": 0
+    },
+    "Reception/UI/StatusHeartsUI.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 40,
+     "markers_now": 0
+    },
+    "Reception/UI/HeartGauge.cs": {
+     "errors_baseline": 1,
+     "errors_now": 0,
+     "markers_baseline": 12,
+     "markers_now": 0
+    },
+    "LockerMiniGame/LockerCutscene.cs": {
+     "errors_baseline": 32,
+     "errors_now": 32,
+     "markers_baseline": 127,
+     "markers_now": 127
+    }
+   }
+  },
+  "mixed": {
+   "errors": 13806,
+   "errors_delta": -162,
+   "files_with_errors": 134,
+   "files_zero_error": 254,
+   "files_zero_error_zero_markers": 232,
+   "regressions": [],
+   "newly_fixed": [
+    {
+     "file": "LockerMiniGame\\LockerCutscene.cs",
+     "base": 32,
+     "now": 0
+    },
+    {
+     "file": "Reception\\Controllers\\TouchMenuBuilder.cs",
+     "base": 2,
+     "now": 0
+    },
+    {
+     "file": "Reception\\UI\\HeartGauge.cs",
+     "base": 1,
+     "now": 0
+    },
+    {
+     "file": "WRMY\\Lobby\\HintTooltip.cs",
+     "base": 75,
+     "now": 0
+    },
+    {
+     "file": "WRMY\\Lobby\\LobbyEasterEggs.cs",
+     "base": 52,
+     "now": 0
+    }
+   ],
+   "marker_regressions": [],
+   "marker_fixes": [
+    {
+     "file": "LockerMiniGame/LockerCutscene.cs",
+     "base": 127,
+     "now": 0
+    },
+    {
+     "file": "Reception/Controllers/TouchMenuBuilder.cs",
+     "base": 8,
+     "now": 0
+    },
+    {
+     "file": "Reception/UI/HeartGauge.cs",
+     "base": 12,
+     "now": 0
+    },
+    {
+     "file": "Reception/UI/StatusHeartsUI.cs",
+     "base": 40,
+     "now": 0
+    },
+    {
+     "file": "WRMY/Lobby/HintTooltip.cs",
+     "base": 167,
+     "now": 0
+    },
+    {
+     "file": "WRMY/Lobby/LobbyEasterEggs.cs",
+     "base": 119,
+     "now": 0
+    }
+   ],
+   "targets": {
+    "GambleRoulette.cs": {
+     "errors_baseline": 2,
+     "errors_now": 2,
+     "markers_baseline": 20,
+     "markers_now": 20
+    },
+    "Reception/Controllers/TouchMenuBuilder.cs": {
+     "errors_baseline": 2,
+     "errors_now": 0,
+     "markers_baseline": 8,
+     "markers_now": 0
+    },
+    "WRMY/VersionLabel.cs": {
+     "errors_baseline": 32,
+     "errors_now": 32,
+     "markers_baseline": 47,
+     "markers_now": 47
+    },
+    "WRMY/Lobby/LobbyEasterEggs.cs": {
+     "errors_baseline": 52,
+     "errors_now": 0,
+     "markers_baseline": 119,
+     "markers_now": 0
+    },
+    "WRMY/Lobby/HintTooltip.cs": {
+     "errors_baseline": 75,
+     "errors_now": 0,
+     "markers_baseline": 167,
+     "markers_now": 0
+    },
+    "PoseChangeTalk.cs": {
+     "errors_baseline": 10,
+     "errors_now": 10,
+     "markers_baseline": 53,
+     "markers_now": 53
+    },
+    "LockerMiniGame/LockerHotspot.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 0,
+     "markers_now": 0
+    },
+    "Reception/UI/StatusHeartsUI.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 40,
+     "markers_now": 0
+    },
+    "Reception/UI/HeartGauge.cs": {
+     "errors_baseline": 1,
+     "errors_now": 0,
+     "markers_baseline": 12,
+     "markers_now": 0
+    },
+    "LockerMiniGame/LockerCutscene.cs": {
+     "errors_baseline": 32,
+     "errors_now": 0,
+     "markers_baseline": 127,
+     "markers_now": 0
+    }
+   }
+  },
+  "only_hg_owner": {
+   "errors": 13967,
+   "errors_delta": -1,
+   "files_with_errors": 138,
+   "files_zero_error": 250,
+   "files_zero_error_zero_markers": 227,
+   "regressions": [],
+   "newly_fixed": [
+    {
+     "file": "Reception\\UI\\HeartGauge.cs",
+     "base": 1,
+     "now": 0
+    }
+   ],
+   "marker_regressions": [],
+   "marker_fixes": [
+    {
+     "file": "Reception/UI/HeartGauge.cs",
+     "base": 12,
+     "now": 0
+    }
+   ],
+   "targets": {
+    "GambleRoulette.cs": {
+     "errors_baseline": 2,
+     "errors_now": 2,
+     "markers_baseline": 20,
+     "markers_now": 20
+    },
+    "Reception/Controllers/TouchMenuBuilder.cs": {
+     "errors_baseline": 2,
+     "errors_now": 2,
+     "markers_baseline": 8,
+     "markers_now": 8
+    },
+    "WRMY/VersionLabel.cs": {
+     "errors_baseline": 32,
+     "errors_now": 32,
+     "markers_baseline": 47,
+     "markers_now": 47
+    },
+    "WRMY/Lobby/LobbyEasterEggs.cs": {
+     "errors_baseline": 52,
+     "errors_now": 52,
+     "markers_baseline": 119,
+     "markers_now": 119
+    },
+    "WRMY/Lobby/HintTooltip.cs": {
+     "errors_baseline": 75,
+     "errors_now": 75,
+     "markers_baseline": 167,
+     "markers_now": 167
+    },
+    "PoseChangeTalk.cs": {
+     "errors_baseline": 10,
+     "errors_now": 10,
+     "markers_baseline": 53,
+     "markers_now": 53
+    },
+    "LockerMiniGame/LockerHotspot.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 0,
+     "markers_now": 0
+    },
+    "Reception/UI/StatusHeartsUI.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 40,
+     "markers_now": 40
+    },
+    "Reception/UI/HeartGauge.cs": {
+     "errors_baseline": 1,
+     "errors_now": 0,
+     "markers_baseline": 12,
+     "markers_now": 0
+    },
+    "LockerMiniGame/LockerCutscene.cs": {
+     "errors_baseline": 32,
+     "errors_now": 32,
+     "markers_baseline": 127,
+     "markers_now": 127
+    }
+   }
+  },
+  "only_sh_owner": {
+   "errors": 13968,
+   "errors_delta": 0,
+   "files_with_errors": 139,
+   "files_zero_error": 249,
+   "files_zero_error_zero_markers": 227,
+   "regressions": [],
+   "newly_fixed": [],
+   "marker_regressions": [],
+   "marker_fixes": [
+    {
+     "file": "Reception/UI/StatusHeartsUI.cs",
+     "base": 40,
+     "now": 0
+    }
+   ],
+   "targets": {
+    "GambleRoulette.cs": {
+     "errors_baseline": 2,
+     "errors_now": 2,
+     "markers_baseline": 20,
+     "markers_now": 20
+    },
+    "Reception/Controllers/TouchMenuBuilder.cs": {
+     "errors_baseline": 2,
+     "errors_now": 2,
+     "markers_baseline": 8,
+     "markers_now": 8
+    },
+    "WRMY/VersionLabel.cs": {
+     "errors_baseline": 32,
+     "errors_now": 32,
+     "markers_baseline": 47,
+     "markers_now": 47
+    },
+    "WRMY/Lobby/LobbyEasterEggs.cs": {
+     "errors_baseline": 52,
+     "errors_now": 52,
+     "markers_baseline": 119,
+     "markers_now": 119
+    },
+    "WRMY/Lobby/HintTooltip.cs": {
+     "errors_baseline": 75,
+     "errors_now": 75,
+     "markers_baseline": 167,
+     "markers_now": 167
+    },
+    "PoseChangeTalk.cs": {
+     "errors_baseline": 10,
+     "errors_now": 10,
+     "markers_baseline": 53,
+     "markers_now": 53
+    },
+    "LockerMiniGame/LockerHotspot.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 0,
+     "markers_now": 0
+    },
+    "Reception/UI/StatusHeartsUI.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 40,
+     "markers_now": 0
+    },
+    "Reception/UI/HeartGauge.cs": {
+     "errors_baseline": 1,
+     "errors_now": 1,
+     "markers_baseline": 12,
+     "markers_now": 12
+    },
+    "LockerMiniGame/LockerCutscene.cs": {
+     "errors_baseline": 32,
+     "errors_now": 32,
+     "markers_baseline": 127,
+     "markers_now": 127
+    }
+   }
+  },
+  "only_hg_a55": {
+   "errors": 13969,
+   "errors_delta": 1,
+   "files_with_errors": 139,
+   "files_zero_error": 249,
+   "files_zero_error_zero_markers": 227,
+   "regressions": [
+    {
+     "file": "Reception\\UI\\StatusHeartsUI.cs",
+     "base": 0,
+     "now": 2
+    }
+   ],
+   "newly_fixed": [
+    {
+     "file": "Reception\\UI\\HeartGauge.cs",
+     "base": 1,
+     "now": 0
+    }
+   ],
+   "marker_regressions": [],
+   "marker_fixes": [
+    {
+     "file": "Reception/UI/HeartGauge.cs",
+     "base": 12,
+     "now": 0
+    }
+   ],
+   "targets": {
+    "GambleRoulette.cs": {
+     "errors_baseline": 2,
+     "errors_now": 2,
+     "markers_baseline": 20,
+     "markers_now": 20
+    },
+    "Reception/Controllers/TouchMenuBuilder.cs": {
+     "errors_baseline": 2,
+     "errors_now": 2,
+     "markers_baseline": 8,
+     "markers_now": 8
+    },
+    "WRMY/VersionLabel.cs": {
+     "errors_baseline": 32,
+     "errors_now": 32,
+     "markers_baseline": 47,
+     "markers_now": 47
+    },
+    "WRMY/Lobby/LobbyEasterEggs.cs": {
+     "errors_baseline": 52,
+     "errors_now": 52,
+     "markers_baseline": 119,
+     "markers_now": 119
+    },
+    "WRMY/Lobby/HintTooltip.cs": {
+     "errors_baseline": 75,
+     "errors_now": 75,
+     "markers_baseline": 167,
+     "markers_now": 167
+    },
+    "PoseChangeTalk.cs": {
+     "errors_baseline": 10,
+     "errors_now": 10,
+     "markers_baseline": 53,
+     "markers_now": 53
+    },
+    "LockerMiniGame/LockerHotspot.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 0,
+     "markers_now": 0
+    },
+    "Reception/UI/StatusHeartsUI.cs": {
+     "errors_baseline": 0,
+     "errors_now": 2,
+     "markers_baseline": 40,
+     "markers_now": 40
+    },
+    "Reception/UI/HeartGauge.cs": {
+     "errors_baseline": 1,
+     "errors_now": 0,
+     "markers_baseline": 12,
+     "markers_now": 0
+    },
+    "LockerMiniGame/LockerCutscene.cs": {
+     "errors_baseline": 32,
+     "errors_now": 32,
+     "markers_baseline": 127,
+     "markers_now": 127
+    }
+   }
+  },
+  "only_sh_a55": {
+   "errors": 13968,
+   "errors_delta": 0,
+   "files_with_errors": 139,
+   "files_zero_error": 249,
+   "files_zero_error_zero_markers": 227,
+   "regressions": [],
+   "newly_fixed": [],
+   "marker_regressions": [],
+   "marker_fixes": [
+    {
+     "file": "Reception/UI/StatusHeartsUI.cs",
+     "base": 40,
+     "now": 0
+    }
+   ],
+   "targets": {
+    "GambleRoulette.cs": {
+     "errors_baseline": 2,
+     "errors_now": 2,
+     "markers_baseline": 20,
+     "markers_now": 20
+    },
+    "Reception/Controllers/TouchMenuBuilder.cs": {
+     "errors_baseline": 2,
+     "errors_now": 2,
+     "markers_baseline": 8,
+     "markers_now": 8
+    },
+    "WRMY/VersionLabel.cs": {
+     "errors_baseline": 32,
+     "errors_now": 32,
+     "markers_baseline": 47,
+     "markers_now": 47
+    },
+    "WRMY/Lobby/LobbyEasterEggs.cs": {
+     "errors_baseline": 52,
+     "errors_now": 52,
+     "markers_baseline": 119,
+     "markers_now": 119
+    },
+    "WRMY/Lobby/HintTooltip.cs": {
+     "errors_baseline": 75,
+     "errors_now": 75,
+     "markers_baseline": 167,
+     "markers_now": 167
+    },
+    "PoseChangeTalk.cs": {
+     "errors_baseline": 10,
+     "errors_now": 10,
+     "markers_baseline": 53,
+     "markers_now": 53
+    },
+    "LockerMiniGame/LockerHotspot.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 0,
+     "markers_now": 0
+    },
+    "Reception/UI/StatusHeartsUI.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 40,
+     "markers_now": 0
+    },
+    "Reception/UI/HeartGauge.cs": {
+     "errors_baseline": 1,
+     "errors_now": 1,
+     "markers_baseline": 12,
+     "markers_now": 12
+    },
+    "LockerMiniGame/LockerCutscene.cs": {
+     "errors_baseline": 32,
+     "errors_now": 32,
+     "markers_baseline": 127,
+     "markers_now": 127
+    }
+   }
+  },
+  "only_hint": {
+   "errors": 13893,
+   "errors_delta": -75,
+   "files_with_errors": 138,
+   "files_zero_error": 250,
+   "files_zero_error_zero_markers": 227,
+   "regressions": [],
+   "newly_fixed": [
+    {
+     "file": "WRMY\\Lobby\\HintTooltip.cs",
+     "base": 75,
+     "now": 0
+    }
+   ],
+   "marker_regressions": [],
+   "marker_fixes": [
+    {
+     "file": "WRMY/Lobby/HintTooltip.cs",
+     "base": 167,
+     "now": 0
+    }
+   ],
+   "targets": {
+    "GambleRoulette.cs": {
+     "errors_baseline": 2,
+     "errors_now": 2,
+     "markers_baseline": 20,
+     "markers_now": 20
+    },
+    "Reception/Controllers/TouchMenuBuilder.cs": {
+     "errors_baseline": 2,
+     "errors_now": 2,
+     "markers_baseline": 8,
+     "markers_now": 8
+    },
+    "WRMY/VersionLabel.cs": {
+     "errors_baseline": 32,
+     "errors_now": 32,
+     "markers_baseline": 47,
+     "markers_now": 47
+    },
+    "WRMY/Lobby/LobbyEasterEggs.cs": {
+     "errors_baseline": 52,
+     "errors_now": 52,
+     "markers_baseline": 119,
+     "markers_now": 119
+    },
+    "WRMY/Lobby/HintTooltip.cs": {
+     "errors_baseline": 75,
+     "errors_now": 0,
+     "markers_baseline": 167,
+     "markers_now": 0
+    },
+    "PoseChangeTalk.cs": {
+     "errors_baseline": 10,
+     "errors_now": 10,
+     "markers_baseline": 53,
+     "markers_now": 53
+    },
+    "LockerMiniGame/LockerHotspot.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 0,
+     "markers_now": 0
+    },
+    "Reception/UI/StatusHeartsUI.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 40,
+     "markers_now": 40
+    },
+    "Reception/UI/HeartGauge.cs": {
+     "errors_baseline": 1,
+     "errors_now": 1,
+     "markers_baseline": 12,
+     "markers_now": 12
+    },
+    "LockerMiniGame/LockerCutscene.cs": {
+     "errors_baseline": 32,
+     "errors_now": 32,
+     "markers_baseline": 127,
+     "markers_now": 127
+    }
+   }
+  },
+  "only_lobby": {
+   "errors": 13916,
+   "errors_delta": -52,
+   "files_with_errors": 138,
+   "files_zero_error": 250,
+   "files_zero_error_zero_markers": 227,
+   "regressions": [],
+   "newly_fixed": [
+    {
+     "file": "WRMY\\Lobby\\LobbyEasterEggs.cs",
+     "base": 52,
+     "now": 0
+    }
+   ],
+   "marker_regressions": [],
+   "marker_fixes": [
+    {
+     "file": "WRMY/Lobby/LobbyEasterEggs.cs",
+     "base": 119,
+     "now": 0
+    }
+   ],
+   "targets": {
+    "GambleRoulette.cs": {
+     "errors_baseline": 2,
+     "errors_now": 2,
+     "markers_baseline": 20,
+     "markers_now": 20
+    },
+    "Reception/Controllers/TouchMenuBuilder.cs": {
+     "errors_baseline": 2,
+     "errors_now": 2,
+     "markers_baseline": 8,
+     "markers_now": 8
+    },
+    "WRMY/VersionLabel.cs": {
+     "errors_baseline": 32,
+     "errors_now": 32,
+     "markers_baseline": 47,
+     "markers_now": 47
+    },
+    "WRMY/Lobby/LobbyEasterEggs.cs": {
+     "errors_baseline": 52,
+     "errors_now": 0,
+     "markers_baseline": 119,
+     "markers_now": 0
+    },
+    "WRMY/Lobby/HintTooltip.cs": {
+     "errors_baseline": 75,
+     "errors_now": 75,
+     "markers_baseline": 167,
+     "markers_now": 167
+    },
+    "PoseChangeTalk.cs": {
+     "errors_baseline": 10,
+     "errors_now": 10,
+     "markers_baseline": 53,
+     "markers_now": 53
+    },
+    "LockerMiniGame/LockerHotspot.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 0,
+     "markers_now": 0
+    },
+    "Reception/UI/StatusHeartsUI.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 40,
+     "markers_now": 40
+    },
+    "Reception/UI/HeartGauge.cs": {
+     "errors_baseline": 1,
+     "errors_now": 1,
+     "markers_baseline": 12,
+     "markers_now": 12
+    },
+    "LockerMiniGame/LockerCutscene.cs": {
+     "errors_baseline": 32,
+     "errors_now": 32,
+     "markers_baseline": 127,
+     "markers_now": 127
+    }
+   }
+  },
+  "only_touch": {
+   "errors": 13966,
+   "errors_delta": -2,
+   "files_with_errors": 138,
+   "files_zero_error": 250,
+   "files_zero_error_zero_markers": 227,
+   "regressions": [],
+   "newly_fixed": [
+    {
+     "file": "Reception\\Controllers\\TouchMenuBuilder.cs",
+     "base": 2,
+     "now": 0
+    }
+   ],
+   "marker_regressions": [],
+   "marker_fixes": [
+    {
+     "file": "Reception/Controllers/TouchMenuBuilder.cs",
+     "base": 8,
+     "now": 0
+    }
+   ],
+   "targets": {
+    "GambleRoulette.cs": {
+     "errors_baseline": 2,
+     "errors_now": 2,
+     "markers_baseline": 20,
+     "markers_now": 20
+    },
+    "Reception/Controllers/TouchMenuBuilder.cs": {
+     "errors_baseline": 2,
+     "errors_now": 0,
+     "markers_baseline": 8,
+     "markers_now": 0
+    },
+    "WRMY/VersionLabel.cs": {
+     "errors_baseline": 32,
+     "errors_now": 32,
+     "markers_baseline": 47,
+     "markers_now": 47
+    },
+    "WRMY/Lobby/LobbyEasterEggs.cs": {
+     "errors_baseline": 52,
+     "errors_now": 52,
+     "markers_baseline": 119,
+     "markers_now": 119
+    },
+    "WRMY/Lobby/HintTooltip.cs": {
+     "errors_baseline": 75,
+     "errors_now": 75,
+     "markers_baseline": 167,
+     "markers_now": 167
+    },
+    "PoseChangeTalk.cs": {
+     "errors_baseline": 10,
+     "errors_now": 10,
+     "markers_baseline": 53,
+     "markers_now": 53
+    },
+    "LockerMiniGame/LockerHotspot.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 0,
+     "markers_now": 0
+    },
+    "Reception/UI/StatusHeartsUI.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 40,
+     "markers_now": 40
+    },
+    "Reception/UI/HeartGauge.cs": {
+     "errors_baseline": 1,
+     "errors_now": 1,
+     "markers_baseline": 12,
+     "markers_now": 12
+    },
+    "LockerMiniGame/LockerCutscene.cs": {
+     "errors_baseline": 32,
+     "errors_now": 32,
+     "markers_baseline": 127,
+     "markers_now": 127
+    }
+   }
+  },
+  "only_cut": {
+   "errors": 13936,
+   "errors_delta": -32,
+   "files_with_errors": 138,
+   "files_zero_error": 250,
+   "files_zero_error_zero_markers": 227,
+   "regressions": [],
+   "newly_fixed": [
+    {
+     "file": "LockerMiniGame\\LockerCutscene.cs",
+     "base": 32,
+     "now": 0
+    }
+   ],
+   "marker_regressions": [],
+   "marker_fixes": [
+    {
+     "file": "LockerMiniGame/LockerCutscene.cs",
+     "base": 127,
+     "now": 0
+    }
+   ],
+   "targets": {
+    "GambleRoulette.cs": {
+     "errors_baseline": 2,
+     "errors_now": 2,
+     "markers_baseline": 20,
+     "markers_now": 20
+    },
+    "Reception/Controllers/TouchMenuBuilder.cs": {
+     "errors_baseline": 2,
+     "errors_now": 2,
+     "markers_baseline": 8,
+     "markers_now": 8
+    },
+    "WRMY/VersionLabel.cs": {
+     "errors_baseline": 32,
+     "errors_now": 32,
+     "markers_baseline": 47,
+     "markers_now": 47
+    },
+    "WRMY/Lobby/LobbyEasterEggs.cs": {
+     "errors_baseline": 52,
+     "errors_now": 52,
+     "markers_baseline": 119,
+     "markers_now": 119
+    },
+    "WRMY/Lobby/HintTooltip.cs": {
+     "errors_baseline": 75,
+     "errors_now": 75,
+     "markers_baseline": 167,
+     "markers_now": 167
+    },
+    "PoseChangeTalk.cs": {
+     "errors_baseline": 10,
+     "errors_now": 10,
+     "markers_baseline": 53,
+     "markers_now": 53
+    },
+    "LockerMiniGame/LockerHotspot.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 0,
+     "markers_now": 0
+    },
+    "Reception/UI/StatusHeartsUI.cs": {
+     "errors_baseline": 0,
+     "errors_now": 0,
+     "markers_baseline": 40,
+     "markers_now": 40
+    },
+    "Reception/UI/HeartGauge.cs": {
+     "errors_baseline": 1,
+     "errors_now": 1,
+     "markers_baseline": 12,
+     "markers_now": 12
+    },
+    "LockerMiniGame/LockerCutscene.cs": {
+     "errors_baseline": 32,
+     "errors_now": 0,
+     "markers_baseline": 127,
+     "markers_now": 0
+    }
+   }
+  }
+ },
+ "files": {
+  "owner_bcb6b6e8": {
+   "LockerMiniGame/LockerCutscene.cs": {
+    "sha256": "243c176dc81cbf41774eccc55211b53efc0490925228dc6fce6a3936bca74e50",
+    "bytes": 22629
+   },
+   "Reception/Controllers/TouchMenuBuilder.cs": {
+    "sha256": "ed12e1020a5178282362a256f5efdf7a7b3831e681bd31130dd6731fb914155d",
+    "bytes": 3388
+   },
+   "Reception/UI/HeartGauge.cs": {
+    "sha256": "9558028946052556b35d62cb6bdf8edb0a043d04a2d05150808937db46bdceb0",
+    "bytes": 3327
+   },
+   "Reception/UI/StatusHeartsUI.cs": {
+    "sha256": "e2ec6b83191468886b0e5d2a768c9726e8a235b147ce938e4655db0b4db97862",
+    "bytes": 6871
+   },
+   "WRMY/Lobby/HintTooltip.cs": {
+    "sha256": "892de066d28fed0fa1eb4030d9f701aa8d54ebd3e4ee45362123dd4210d0b95d",
+    "bytes": 6478
+   },
+   "WRMY/Lobby/LobbyEasterEggs.cs": {
+    "sha256": "a68d18cb8d2e5671dd53e0ecab9d67d1949d4ffbe9429d2e365b3a466068a9f2",
+    "bytes": 16995
+   }
+  },
+  "a55_help_tam11": {
+   "Reception/UI/HeartGauge.cs": {
+    "sha256": "9558028946052556b35d62cb6bdf8edb0a043d04a2d05150808937db46bdceb0",
+    "bytes": 3327
+   },
+   "Reception/UI/StatusHeartsUI.cs": {
+    "sha256": "e2ec6b83191468886b0e5d2a768c9726e8a235b147ce938e4655db0b4db97862",
+    "bytes": 6871
+   }
+  },
+  "a37_help_tam11": {
+   "GambleRoulette.cs": {
+    "sha256": "5eb019cfd7f51ed44b9d95fd0c61e31ed86eb5cf88b67d6ee3180595b00a83b8",
+    "bytes": 5052
+   },
+   "LockerMiniGame/LockerHotspot.cs": {
+    "sha256": "cbbec6b15d00e7f492fe26c9793cb58bb6692a1b6816d9b8102cd100be8b902c",
+    "bytes": 1465
+   }
+  }
+ },
+ "baseline_totals": {
+  "errors": 13968,
+  "files_with_errors": 139,
+  "files_zero_error": 249,
+  "files_zero_error_zero_markers": 226
+ },
+ "a36_status": {
+  "branch": "agent-36/help-tam11",
+  "pushed_on_origin": false,
+  "checked": "git ls-remote origin refs/heads/agent-36/* returned no help-tam11 ref (only b12, g03, help-p07, help-p15, help-p16, help-p17, help-p18, help-p92, help-p93, help-p95, help-par01, help-par07, help-par14, help-tam02, help-tam05, help-tam07, p47, session-log, tam03)",
+  "consequence": "VersionLabel.cs (32 err/47 mk) and PoseChangeTalk.cs (10 err/53 mk) remain at baseline; helper a36 claimed local 0/0 in #tam11 chat 2027-01-01T04:47:46Z but delivered nothing independently verifiable by agent-42"
+ },
+ "notes": {
+  "heartgauge_pairing": "owner bcb6b6e8 HeartGauge.cs is SHA-256 identical to agent-55 HeartGauge.cs (9558028946052556...): both make shownValue private and add public ShownValue. Overlaying it alone on the combined baseline (whose StatusHeartsUI reads heartGauge.shownValue directly) regresses 2 CS0122 in Reception/UI/StatusHeartsUI.cs. The owner branch ships both HeartGauge.cs and StatusHeartsUI.cs (StatusHeartsUI uses ShownValue), and together they compile 0/0. Integrators must merge the pair together."
+ }
+}

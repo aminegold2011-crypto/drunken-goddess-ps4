@@ -1,0 +1,165 @@
+{
+ "agent": 42,
+ "task": "tam11",
+ "role": "helper",
+ "branch": "agent-42/help-tam11",
+ "generated_utc": "2027-01-01T05:07:03Z",
+ "origin_refs_at_capture": {
+  "refs/heads/agent-18/tam11": "bcb6b6e8f5770950e2f1604b70a86df5d3367e5f",
+  "refs/heads/agent-37/help-tam11": "d1edef513ee438cb69ba12358d158b27b7a921d9",
+  "refs/heads/agent-55/help-tam11": "61df69ec2b7a8e47831c32055a5d7a5d088935fc",
+  "refs/heads/main": "c51e21314b54c6527e39877aeffbe926511fe54d",
+  "agent-36/help-tam11": null
+ },
+ "committed_artifacts": {
+  "taming/tam11/helpers/agent-42/evidence/compile_matrix.json": {
+   "sha256": "50ac4f62ea997684490ca193e2ccad6ab955fbc1314e7132dbaefad66dac2d7e",
+   "bytes": 48422
+  },
+  "taming/tam11/helpers/agent-42/evidence/IL_evidence.md": {
+   "sha256": "0b2a15ce894e61ea857ac73380135fc9c317f4866356c8897572ca99c4b5a856",
+   "bytes": 13567
+  },
+  "taming/tam11/helpers/agent-42/patches/GambleRoulette.PickStop-min.patch": {
+   "sha256": "4d646ee3e7f944e5d7b6af13e7703045986512b2616d4d09af9145a1c326a50a",
+   "bytes": 647
+  },
+  "taming/tam11/helpers/agent-42/patches/LobbyEasterEggs.SetUpPot-remove-invented-outline.patch": {
+   "sha256": "c30d8fbd9bf84f0e1b6b3c7966272c41842e890e57d97d7a0dd3ccf4d8887de0",
+   "bytes": 1407
+  },
+  "taming/tam11/helpers/agent-42/tools/analyze.py": {
+   "sha256": "3a515384bb5a494d4622ec2d38b2b0811c3d8c09e8ab8cf7b19da23470f7064b",
+   "bytes": 3398
+  },
+  "taming/tam11/helpers/agent-42/tools/audit_touch.py": {
+   "sha256": "9a7b27851229fd9c82b9117709bc4a9f7c932ca485ed19820e62e4c4775ee70f",
+   "bytes": 1010
+  },
+  "taming/tam11/helpers/agent-42/tools/cmp_locker.py": {
+   "sha256": "99efa08c34fa5306ec3a249e52f31c4f48d041b06ee9a1e3640a74db1fac4520",
+   "bytes": 1410
+  },
+  "taming/tam11/helpers/agent-42/tools/compile_real.py": {
+   "sha256": "101a38303a8f81ca349fdee1a0266b06362cbecda771893ddf6b567691f378f7",
+   "bytes": 4107
+  },
+  "taming/tam11/helpers/agent-42/tools/fieldrva.py": {
+   "sha256": "621f368ad07c85a0ce81638e04643568cb4b9cb5034fb30de2baf168a64d59a3",
+   "bytes": 1726
+  },
+  "taming/tam11/helpers/agent-42/tools/ilmethod.py": {
+   "sha256": "ecfa2a56f4156c1fe7b7bca4e31557d8efa3bf3e298c63b7c700208f903ab1bb",
+   "bytes": 841
+  },
+  "reports/helpers/tam11-agent-42.md": {
+   "sha256": "47d98b6c003384070e5eee44c892e33f30a7604c8579ee66eec7ddb87b98fed8",
+   "bytes": 12030
+  }
+ },
+ "input_refs": {
+  "recovered_dll": {
+   "path": "C:\\taming\\dll\\Assembly-CSharp.dll",
+   "sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+   "bytes": 3724800
+  },
+  "il/GambleRoulette.il": {
+   "path": "C:\\taming\\refs_42\\GambleRoulette.il",
+   "sha256": "7c061c63be086fe498a50d6b0dfd52072659de91f8856da9628a55796e53ce6e",
+   "bytes": 37031
+  },
+  "il/LockerHotspot.il": {
+   "path": "C:\\taming\\refs_42\\LockerHotspot.il",
+   "sha256": "00c377c1fee5ed5f1facca8e04ad51f294398cd5c0fe50a46ef7c87e1a59f5a3",
+   "bytes": 11380
+  },
+  "il/HeartGauge.il": {
+   "path": "C:\\taming\\refs_42\\HeartGauge.il",
+   "sha256": "7f4ab8003181a232412cf8be32d78dfcd9e60a8ab8c3b1c2ea303fcdc7d967ca",
+   "bytes": 22047
+  },
+  "il/StatusHeartsUI.il": {
+   "path": "C:\\taming\\refs_42\\StatusHeartsUI.il",
+   "sha256": "bb0f7395f0ad5e66fa6b5ce5852257611885a2b3912c39469d11e8dc4caf86fb",
+   "bytes": 48786
+  },
+  "il/TouchMenuBuilder.il": {
+   "path": "C:\\taming\\refs_42\\TouchMenuBuilder.il",
+   "sha256": "dfc7013bc43c96fe712a5f6a73406d92f567949bde3ae3aa4bb32744e89f35c4",
+   "bytes": 10487
+  },
+  "il/LockerCutscene.il": {
+   "path": "C:\\taming\\refs_42\\LockerCutscene.il",
+   "sha256": "b0634465ec081cfceddace825e4394dd019c2935f653dace46990583687f1625",
+   "bytes": 163901
+  },
+  "il/LobbyEasterEggs.il": {
+   "path": "C:\\taming\\refs_tam11\\LobbyEasterEggs.il",
+   "sha256": "dbe2d3de25d08d532e000ebb9a2a447624a7ac8d7562a27b07ec82a4f0c587a6",
+   "bytes": 146294
+  },
+  "il/HintTooltip.il": {
+   "path": "C:\\taming\\refs_tam11\\HintTooltip.il",
+   "sha256": "1938983702ce70d1694c16534a51a1f42b33189857aaf6f9cc0b9ac52827198b",
+   "bytes": 72539
+  },
+  "il/VersionLabel.il": {
+   "path": "C:\\taming\\refs_tam11\\VersionLabel.il",
+   "sha256": "3f13c094a7452ac7064cd0dfaeaee4ce47008df50770f6f477d846b409a6a048",
+   "bytes": 44616
+  },
+  "il/PoseChangeTalk.il": {
+   "path": "C:\\taming\\refs_tam11\\PoseChangeTalk.il",
+   "sha256": "5cd21dd847acbad31bd001ea7e7a5270b8128924e7c33faca00972083e926fda",
+   "bytes": 71423
+  },
+  "baseline_full_build_json": {
+   "path": "C:\\taming\\a42_base.json",
+   "sha256": "1f7944037f0f1f12d0d96d873992a874fb8b29bcb59f30ce8d99193d8c6c6d84",
+   "bytes": 21559
+  },
+  "build/work_42_owner3.json": {
+   "path": "C:\\taming\\work_42_owner3.json",
+   "sha256": "8ca6489c259d2c4fe0263169fba4da10f335acd324015d0006f78049940fb979",
+   "bytes": 22090
+  },
+  "build/work_42_a37two.json": {
+   "path": "C:\\taming\\work_42_a37two.json",
+   "sha256": "9117a8e0b83d0088fbc6c0cb468300e9fd9512f103f1447b4c516e296581a35a",
+   "bytes": 22349
+  },
+  "build/work_42_owner6_a37two.json": {
+   "path": "C:\\taming\\work_42_owner6_a37two.json",
+   "sha256": "ea9ca9b328323f20b7bf8248e8e663b5c813e82928d6ec71ef90ed71c79f006d",
+   "bytes": 22977
+  },
+  "build/work_42_ownerpatched8.json": {
+   "path": "C:\\taming\\work_42_ownerpatched8.json",
+   "sha256": "b98014d84649def78de62198bfd6e5f6d31789a41cb4c41bce331cf456a9909f",
+   "bytes": 22977
+  },
+  "build/work_42_hgcheck.json": {
+   "path": "C:\\taming\\work_42_hgcheck.json",
+   "sha256": "aa8d9c73df5bfa6bfa6d1ac4d52f212ed3da4f37570e98527685928c6db3876d",
+   "bytes": 22535
+  }
+ },
+ "patch_apply_checks": {
+  "GambleRoulette.PickStop-min.patch": {
+   "target": "origin/agent-37/help-tam11:taming/overrides/Assets/Scripts/Assembly-CSharp/GambleRoulette.cs",
+   "git_apply_check_rc": 0,
+   "git_apply_rc": 0,
+   "result_bytes": 5444,
+   "result_errors": 0,
+   "result_markers": 0
+  },
+  "LobbyEasterEggs.SetUpPot-remove-invented-outline.patch": {
+   "target": "origin/agent-18/tam11:taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/LobbyEasterEggs.cs",
+   "git_apply_check_rc": 0,
+   "git_apply_rc": 0,
+   "result_bytes": 18008,
+   "result_errors": 0,
+   "result_markers": 0
+  }
+ }
+}
