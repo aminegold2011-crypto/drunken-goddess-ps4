@@ -1,0 +1,199 @@
+{
+  "path": "C:\\dgps4-a52\\work\\tam16\\baseline_work\\after_src\\WRMY\\Lobby\\MeasureDetailPage.cs",
+  "throw_statements": 23,
+  "return_statements": 50,
+  "return_null_or_default": 2,
+  "bytes": 165655,
+  "lines": 4482,
+  "parse_errors": [],
+  "parse_error_count": 0,
+  "types": [
+    "WRMY.Lobby.MeasureDetailPage",
+    "WRMY.Lobby.MeasureDetailPage._003C_003Ec__DisplayClass75_0",
+    "WRMY.Lobby.MeasureDetailPage.Marker"
+  ],
+  "methods": [
+    "WRMY.Lobby.MeasureDetailPage::Animate()",
+    "WRMY.Lobby.MeasureDetailPage::Back()",
+    "WRMY.Lobby.MeasureDetailPage::Bind()",
+    "WRMY.Lobby.MeasureDetailPage::Breast(float,int,bool)",
+    "WRMY.Lobby.MeasureDetailPage::CreateLayout(Font)",
+    "WRMY.Lobby.MeasureDetailPage::CreateMarker(RectTransform,string,Vector2)",
+    "WRMY.Lobby.MeasureDetailPage::FindImage(Transform,string)",
+    "WRMY.Lobby.MeasureDetailPage::FindText(Transform,string)",
+    "WRMY.Lobby.MeasureDetailPage::FitColumns()",
+    "WRMY.Lobby.MeasureDetailPage::Format(float)",
+    "WRMY.Lobby.MeasureDetailPage::Left(Text,float)",
+    "WRMY.Lobby.MeasureDetailPage::Local(Vector3)",
+    "WRMY.Lobby.MeasureDetailPage::MakeSprite(Shape)",
+    "WRMY.Lobby.MeasureDetailPage::MakeTexture(Shape)",
+    "WRMY.Lobby.MeasureDetailPage::NewImage(string,RectTransform,float,float,float,float,float,float,Sprite)",
+    "WRMY.Lobby.MeasureDetailPage::NewText(string,RectTransform,float,float,float,float,float,float,int,Color,TextAnchor,string)",
+    "WRMY.Lobby.MeasureDetailPage::OnClick(Image,Action)",
+    "WRMY.Lobby.MeasureDetailPage::OnEvent(GameObject,EventTriggerType,Action)",
+    "WRMY.Lobby.MeasureDetailPage::Open(int)",
+    "WRMY.Lobby.MeasureDetailPage::PageOpen(int)",
+    "WRMY.Lobby.MeasureDetailPage::Place(string,RectTransform,float,float,float,float,float,float)",
+    "WRMY.Lobby.MeasureDetailPage::PlaceLine()",
+    "WRMY.Lobby.MeasureDetailPage::Refresh()",
+    "WRMY.Lobby.MeasureDetailPage::Rows(Part)",
+    "WRMY.Lobby.MeasureDetailPage::Segment(RectTransform,Vector2,Vector2)",
+    "WRMY.Lobby.MeasureDetailPage::Set(Text,string)",
+    "WRMY.Lobby.MeasureDetailPage::SetPage(int)",
+    "WRMY.Lobby.MeasureDetailPage::SetPart(Part)",
+    "WRMY.Lobby.MeasureDetailPage::Setup()",
+    "WRMY.Lobby.MeasureDetailPage::Step(Vector2,int)",
+    "WRMY.Lobby.MeasureDetailPage::Update()",
+    "WRMY.Lobby.MeasureDetailPage::Value(Part,int,bool,string)",
+    "WRMY.Lobby.MeasureDetailPage::WithAlpha(Color,float)",
+    "WRMY.Lobby.MeasureDetailPage::WithSize(Part,int,float,string)",
+    "WRMY.Lobby.MeasureDetailPage._003C_003Ec__DisplayClass75_0::_003CBind_003Eb__2()",
+    "WRMY.Lobby.MeasureDetailPage._003C_003Ec__DisplayClass75_0::_003CBind_003Eb__3()",
+    "WRMY.Lobby.MeasureDetailPage._003C_003Ec__DisplayClass75_0::_003CBind_003Eb__4()"
+  ],
+  "constructors": [
+    "WRMY.Lobby.MeasureDetailPage::.ctor()",
+    "WRMY.Lobby.MeasureDetailPage::.ctor()"
+  ],
+  "properties": [],
+  "fields": [
+    "WRMY.Lobby.MeasureDetailPage::_age",
+    "WRMY.Lobby.MeasureDetailPage::_analPulse",
+    "WRMY.Lobby.MeasureDetailPage::_baseX",
+    "WRMY.Lobby.MeasureDetailPage::_cells",
+    "WRMY.Lobby.MeasureDetailPage::_fileName",
+    "WRMY.Lobby.MeasureDetailPage::_font",
+    "WRMY.Lobby.MeasureDetailPage::_head",
+    "WRMY.Lobby.MeasureDetailPage::_hover",
+    "WRMY.Lobby.MeasureDetailPage::_lineDiag",
+    "WRMY.Lobby.MeasureDetailPage::_lineFlat",
+    "WRMY.Lobby.MeasureDetailPage::_list",
+    "WRMY.Lobby.MeasureDetailPage::_markers",
+    "WRMY.Lobby.MeasureDetailPage::_name",
+    "WRMY.Lobby.MeasureDetailPage::_page",
+    "WRMY.Lobby.MeasureDetailPage::_pageNext",
+    "WRMY.Lobby.MeasureDetailPage::_pagePrev",
+    "WRMY.Lobby.MeasureDetailPage::_pageText",
+    "WRMY.Lobby.MeasureDetailPage::_part",
+    "WRMY.Lobby.MeasureDetailPage::_partName",
+    "WRMY.Lobby.MeasureDetailPage::_popTime",
+    "WRMY.Lobby.MeasureDetailPage::_popupLower",
+    "WRMY.Lobby.MeasureDetailPage::_popupUpper",
+    "WRMY.Lobby.MeasureDetailPage::_root",
+    "WRMY.Lobby.MeasureDetailPage::_swapTime",
+    "WRMY.Lobby.MeasureDetailPage::_zoom",
+    "WRMY.Lobby.MeasureDetailPage::AnalRows",
+    "WRMY.Lobby.MeasureDetailPage::BreastRows",
+    "WRMY.Lobby.MeasureDetailPage::circle",
+    "WRMY.Lobby.MeasureDetailPage::Cream",
+    "WRMY.Lobby.MeasureDetailPage::DefaultSpots",
+    "WRMY.Lobby.MeasureDetailPage::H",
+    "WRMY.Lobby.MeasureDetailPage::LayoutName",
+    "WRMY.Lobby.MeasureDetailPage::Navy",
+    "WRMY.Lobby.MeasureDetailPage::Pages",
+    "WRMY.Lobby.MeasureDetailPage::PartIds",
+    "WRMY.Lobby.MeasureDetailPage::PartKeys",
+    "WRMY.Lobby.MeasureDetailPage::photoLarge",
+    "WRMY.Lobby.MeasureDetailPage::Pink",
+    "WRMY.Lobby.MeasureDetailPage::popupLower",
+    "WRMY.Lobby.MeasureDetailPage::popupUpper",
+    "WRMY.Lobby.MeasureDetailPage::PussyRows",
+    "WRMY.Lobby.MeasureDetailPage::ring",
+    "WRMY.Lobby.MeasureDetailPage::RingPink",
+    "WRMY.Lobby.MeasureDetailPage::RingSize",
+    "WRMY.Lobby.MeasureDetailPage::table",
+    "WRMY.Lobby.MeasureDetailPage::triangle",
+    "WRMY.Lobby.MeasureDetailPage::W",
+    "WRMY.Lobby.MeasureDetailPage::zoomAnal",
+    "WRMY.Lobby.MeasureDetailPage::zoomBreastLeft",
+    "WRMY.Lobby.MeasureDetailPage::zoomBreastRight",
+    "WRMY.Lobby.MeasureDetailPage::zoomPussy",
+    "WRMY.Lobby.MeasureDetailPage._003C_003Ec__DisplayClass75_0::_003C_003E4__this",
+    "WRMY.Lobby.MeasureDetailPage._003C_003Ec__DisplayClass75_0::part",
+    "WRMY.Lobby.MeasureDetailPage.Marker::dot",
+    "WRMY.Lobby.MeasureDetailPage.Marker::ring",
+    "WRMY.Lobby.MeasureDetailPage.Marker::root"
+  ],
+  "empty_like_methods": [
+    {
+      "key": "WRMY.Lobby.MeasureDetailPage::OnClick(Image,Action)",
+      "type": "WRMY.Lobby.MeasureDetailPage",
+      "kind": "empty-body",
+      "statements": 0,
+      "ilspy_error": true,
+      "has_comments": true,
+      "has_markers": false,
+      "line": 3281
+    },
+    {
+      "key": "WRMY.Lobby.MeasureDetailPage::OnEvent(GameObject,EventTriggerType,Action)",
+      "type": "WRMY.Lobby.MeasureDetailPage",
+      "kind": "empty-body",
+      "statements": 0,
+      "ilspy_error": true,
+      "has_comments": true,
+      "has_markers": false,
+      "line": 3302
+    }
+  ],
+  "methods_with_markers": 24,
+  "markers": {
+    "total": 717,
+    "line_hits": {
+      "//IL_": 427,
+      "NoteDecompilerIssue": 244,
+      "Method not found @": 46
+    }
+  },
+  "preprocessor": {},
+  "suspicious_tokens": {
+    "ILSpy could not decompile": {
+      "count": 2,
+      "lines": [
+        3283,
+        3304
+      ]
+    },
+    "Error decompiling": {
+      "count": 4,
+      "lines": [
+        3283,
+        3286,
+        3304,
+        3307
+      ]
+    },
+    "NotImplementedException": {
+      "count": 0,
+      "lines": []
+    },
+    "TODO": {
+      "count": 0,
+      "lines": []
+    },
+    "FIXME": {
+      "count": 0,
+      "lines": []
+    },
+    "placeholder": {
+      "count": 0,
+      "lines": []
+    },
+    "stub": {
+      "count": 0,
+      "lines": []
+    }
+  },
+  "hypothesis_lines": [],
+  "hypothesis_count": 0,
+  "summary": {
+    "types": 3,
+    "methods": 37,
+    "constructors": 2,
+    "properties": 0,
+    "fields": 56,
+    "empty_like_methods": 2,
+    "methods_with_markers": 24,
+    "parse_errors": 0
+  }
+}

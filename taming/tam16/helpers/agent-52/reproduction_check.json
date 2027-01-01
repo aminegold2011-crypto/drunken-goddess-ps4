@@ -1,0 +1,20 @@
+{
+ "schema": "tam16-baseline-reproduction-check/1",
+ "fresh_compile": "out/verify_selftest/compile_after.json",
+ "published_tam13_evidence": "evidence/tam13/compile_after.json",
+ "fresh_sha256": "54516de436d2e512c3f9aea77e530ddfa980584a410a83bd624e8a9165b4c19f",
+ "published_sha256": "9330d1e18faf8f83a3ae01195b5d4b4d62dc5f09ea25ebfaa13f4bb77f852aca",
+ "metrics_equal": {
+  "rc": true,
+  "sources": true,
+  "refs": true,
+  "errors": true,
+  "files_with_errors": true,
+  "files_zero_error": true,
+  "files_zero_error_zero_markers": true,
+  "per_code": true
+ },
+ "per_file_errors_diff_count": 0,
+ "per_file_markers_diff_count": 0,
+ "hard_markers_equal": true
+}
