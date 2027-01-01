@@ -1,0 +1,182 @@
+{
+ "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+ "count": 11,
+ "cases": [
+  {
+   "id": "V125",
+   "unit": "U21",
+   "fn": "is_fam_overkill",
+   "args": [
+    10,
+    true,
+    true,
+    true,
+    false,
+    false,
+    0
+   ],
+   "expect": true,
+   "note": "0x144df26b0: overflow(famStatus)>= (item?max([item+0xec],1):10) && famStatus && [subsys+0xb0] && [subsys+0xb0]->+0x340 && !busted"
+  },
+  {
+   "id": "V126",
+   "unit": "U21",
+   "fn": "is_fam_overkill",
+   "args": [
+    9,
+    true,
+    true,
+    true,
+    false,
+    false,
+    0
+   ],
+   "expect": false,
+   "note": "0x144df26b0: overflow(famStatus)>= (item?max([item+0xec],1):10) && famStatus && [subsys+0xb0] && [subsys+0xb0]->+0x340 && !busted"
+  },
+  {
+   "id": "V127",
+   "unit": "U21",
+   "fn": "is_fam_overkill",
+   "args": [
+    11,
+    true,
+    true,
+    true,
+    false,
+    false,
+    0
+   ],
+   "expect": true,
+   "note": "0x144df26b0: overflow(famStatus)>= (item?max([item+0xec],1):10) && famStatus && [subsys+0xb0] && [subsys+0xb0]->+0x340 && !busted"
+  },
+  {
+   "id": "V128",
+   "unit": "U21",
+   "fn": "is_fam_overkill",
+   "args": [
+    10,
+    true,
+    true,
+    true,
+    true,
+    false,
+    0
+   ],
+   "expect": false,
+   "note": "0x144df26b0: overflow(famStatus)>= (item?max([item+0xec],1):10) && famStatus && [subsys+0xb0] && [subsys+0xb0]->+0x340 && !busted"
+  },
+  {
+   "id": "V129",
+   "unit": "U21",
+   "fn": "is_fam_overkill",
+   "args": [
+    10,
+    false,
+    true,
+    true,
+    false,
+    false,
+    0
+   ],
+   "expect": false,
+   "note": "0x144df26b0: overflow(famStatus)>= (item?max([item+0xec],1):10) && famStatus && [subsys+0xb0] && [subsys+0xb0]->+0x340 && !busted"
+  },
+  {
+   "id": "V130",
+   "unit": "U21",
+   "fn": "is_fam_overkill",
+   "args": [
+    10,
+    true,
+    true,
+    false,
+    false,
+    false,
+    0
+   ],
+   "expect": false,
+   "note": "0x144df26b0: overflow(famStatus)>= (item?max([item+0xec],1):10) && famStatus && [subsys+0xb0] && [subsys+0xb0]->+0x340 && !busted"
+  },
+  {
+   "id": "V131",
+   "unit": "U21",
+   "fn": "is_fam_overkill",
+   "args": [
+    6,
+    true,
+    true,
+    true,
+    false,
+    true,
+    6
+   ],
+   "expect": true,
+   "note": "0x144df26b0: overflow(famStatus)>= (item?max([item+0xec],1):10) && famStatus && [subsys+0xb0] && [subsys+0xb0]->+0x340 && !busted"
+  },
+  {
+   "id": "V132",
+   "unit": "U21",
+   "fn": "is_fam_overkill",
+   "args": [
+    5,
+    true,
+    true,
+    true,
+    false,
+    true,
+    6
+   ],
+   "expect": false,
+   "note": "0x144df26b0: overflow(famStatus)>= (item?max([item+0xec],1):10) && famStatus && [subsys+0xb0] && [subsys+0xb0]->+0x340 && !busted"
+  },
+  {
+   "id": "V133",
+   "unit": "U21",
+   "fn": "is_fam_overkill",
+   "args": [
+    1,
+    true,
+    true,
+    true,
+    false,
+    true,
+    0
+   ],
+   "expect": true,
+   "note": "0x144df26b0: overflow(famStatus)>= (item?max([item+0xec],1):10) && famStatus && [subsys+0xb0] && [subsys+0xb0]->+0x340 && !busted"
+  },
+  {
+   "id": "V134",
+   "unit": "U21",
+   "fn": "is_fam_overkill",
+   "args": [
+    0,
+    true,
+    true,
+    true,
+    false,
+    true,
+    -5
+   ],
+   "expect": false,
+   "note": "0x144df26b0: overflow(famStatus)>= (item?max([item+0xec],1):10) && famStatus && [subsys+0xb0] && [subsys+0xb0]->+0x340 && !busted"
+  },
+  {
+   "id": "V135",
+   "unit": "U21",
+   "fn": "is_fam_overkill",
+   "args": [
+    1,
+    true,
+    true,
+    true,
+    false,
+    true,
+    -5
+   ],
+   "expect": true,
+   "note": "0x144df26b0: overflow(famStatus)>= (item?max([item+0xec],1):10) && famStatus && [subsys+0xb0] && [subsys+0xb0]->+0x340 && !busted"
+  }
+ ]
+}

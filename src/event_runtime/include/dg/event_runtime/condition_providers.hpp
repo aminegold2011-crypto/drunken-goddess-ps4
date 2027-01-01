@@ -330,7 +330,8 @@ bool apply_fam_rule_alcohol_requirement(RuntimeState& state,
 // Evaluates g02 overkill for the Fam actor and stores battle.fam_overkill.
 bool apply_fam_overkill(RuntimeState& state, int fam_intoxication,
                         int fam_alcohol_max,
-                        const gameplay::scoring::ScoringHooks& hooks = {});
+                        const gameplay::scoring::ScoringHooks& hooks = {},
+                        bool player_busted = false);
 
 // Computes integer fam alcohol percent and optional required threshold.
 void apply_fam_alcohol_percent(RuntimeState& state, int fam_intoxication,

@@ -275,6 +275,7 @@ struct OverkillUiResult {
 // analysis/ui/layouts), so no ScreenRuntime binding is attempted; the recovered
 // ctor/CDO layout, brush and 4 native children are exposed in the result.
 OverkillUiResult bind_overkill(const ScoringUiBinder& texts, int intoxication, int alcohol_max,
-                               const scoring::ScoringHooks& hooks = {});
+                               const scoring::ScoringHooks& hooks = {},
+                               bool player_busted = false);
 
 }  // namespace dg::scoring_ui
