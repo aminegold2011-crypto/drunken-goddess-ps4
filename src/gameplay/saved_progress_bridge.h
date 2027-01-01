@@ -6,7 +6,13 @@
 //   * bHasWonAgainstFam (BoolProperty, required/persisted; save byte +0x1b8):
 //     MarkFamWon 0x144e0d530 reads/writes this byte via [subsystem+0x3d8] and
 //     returns TRUE only when the byte changes 0->1. ResetProgressForNewGame /
-//     StartNewGameWithDifficulty reset 0x144e106f0 clears it at 0x144e1075a;
+//     StartNewGameWithDifficulty reset 0x144e106f0 clears it only on the
+//     ClearedToNewGame path, by discarding the old save (DeleteOldSave
+//     0x144e11540 drops [subsystem+0x3d8] at 0x144e115d7) and rebuilding a
+//     fresh save with +0x1b8=0; the retry-restore early returns preserve it,
+//     and the Challenge tail 0x144e0ea8a writes save+0x1b8=1. The earlier
+//     "clears at 0x144e1075a" note was a subobject misattribution: 0x144e1075a
+//     writes [subsystem+0x1b8], not [save+0x1b8] (fix12 helper a49 audit).
 //     Continue (PrepareNormalContinueFromTitle) does NOT clear it. Therefore
 //     Continue from a save with bHasWonAgainstFam=true must seed session
 //     fam_won=true so the next T26 selects CS_Battle_Win (MarkFamWon=false)
@@ -126,7 +132,10 @@ inline SavedProgressBridge saved_progress_from_profile_save(
 
 // Seeds a session MemoryProgressService from a loaded save (call before
 // entering/continuing the round; prepare_normal_continue_from_title() leaves
-// the restored fields untouched and New Game/Retry resets fam_won only).
+// the restored fields untouched). New Game and Retry's ClearedToNewGame
+// rebuild recreate the save (fam_won -> false); Retry's retry-restore
+// branches (0x144e106f0 early returns) preserve fam_won and the progress
+// baseline, and the Challenge tail sets save+0x1b8=1 (0x144e0ea8a).
 inline void restore_saved_progress(MemoryProgressService& progress,
                                    const SavedProgressBridge& saved) {
     progress.restore_saved_progress(saved.has_won_against_fam, saved.achieved_ending_ids);
