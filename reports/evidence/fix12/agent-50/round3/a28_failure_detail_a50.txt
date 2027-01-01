@@ -1,0 +1,14 @@
+OUTPUT fix12a_agent28_abort_callback_audit.py on af2ddd78
+passed=44 total=45 failed=1
+FAIL gameover_callbacks_shared_completion: complete=on_done aborted=on_done (Kismet all callbacks -> @508)
+tool.py:468:     if r is not None:
+tool.py:469:         a = r["args"]
+tool.py:470:         ok = (len(a) == 5 and a[1] == "true" and a[2] == "on_done" and
+tool.py:471:               a[4] == "on_done")
+tool.py:472:         check("gameover_callbacks_shared_completion", ok,
+tool.py:473:               f"complete={a[2]} aborted={a[4]} (Kismet all callbacks -> @508)")
+tool.py:474:         pos, body = find_lambda_body(text, "on_done", offset_of_line(r["line"]))
+src/gameplay/main_game_session.cpp:3096: ctx.run_script("CS_Battle_GameOver", true, on_done, ScriptRunArgs{}, on_done,
+src/gameplay/main_game_session.cpp:3097: on_done);
+
+History: 15b513af (fix12b owner a13 integrating a21 029976d6 F5 distinct OnFailed routing) changed GameOver run_script from 5-arg to 6-arg (failed=on_done), matching original GA_MainGameState_GameOver OnFailed @384 -> @489 -> @508; existing ctest fix12_f5_gameover_missing_script_runs_on_failed_shared_completion passes; audit tool/evidence stale from pre-F5 tree.

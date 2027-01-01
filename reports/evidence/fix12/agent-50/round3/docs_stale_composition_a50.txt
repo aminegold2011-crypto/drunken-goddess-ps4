@@ -1,0 +1,18 @@
+OUTPUT docs/parity_playthrough.md stale composition lines vs actual committed trace
+
+docs/parity_playthrough.md:32: Record composition of the full trace (`769` records = header + `767` body +
+docs/parity_playthrough.md:33: summary):
+docs/parity_playthrough.md:34: 
+docs/parity_playthrough.md:35: | type | count |
+docs/parity_playthrough.md:36: | --- | ---: |
+docs/parity_playthrough.md:37: | `state` | 74 |
+docs/parity_playthrough.md:38: | `event` | 595 |
+docs/parity_playthrough.md:39: | `input` | 39 |
+docs/parity_playthrough.md:40: | `ui` | 32 |
+docs/parity_playthrough.md:41: | `audio` | 13 |
+docs/parity_playthrough.md:42: | `save` | 8 |
+docs/parity_playthrough.md:43: | `score` | 4 |
+docs/parity_playthrough.md:44: | `video` | 2 |
+
+ACTUAL analysis/parity/p20_full_playthrough.trace.jsonl: records=770 body=768 types={'audio': 13, 'event': 596, 'input': 39, 'save': 8, 'score': 4, 'state': 74, 'ui': 32, 'video': 2}
+STALE: docs says 769 records = header + 767 body, event 595; actual 770 records = header + 768 body, event 596

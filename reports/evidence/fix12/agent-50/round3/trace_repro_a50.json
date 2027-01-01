@@ -1,0 +1,42 @@
+{
+ "head": "af2ddd78458ae5eb3d7feb75f4518c10e05eeb44",
+ "r15_seed20261229": {
+  "bytes_lf": 37580,
+  "sha256": "4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2",
+  "committed_bytes": 37580,
+  "committed_sha256": "4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2",
+  "identical_to_committed": true
+ },
+ "r15_seed12345": {
+  "bytes_lf": 37580,
+  "sha256": "d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b",
+  "owner_claimed_sha256": "d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b",
+  "matches_claim": true
+ },
+ "p20_playthrough": {
+  "run1_bytes": 106429,
+  "run1_sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+  "run2_sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+  "run1_eq_run2": true,
+  "committed_bytes": 106429,
+  "committed_sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+  "run1_eq_committed": true
+ },
+ "reference_flow_trace": {
+  "bytes": 146463,
+  "sha256": "e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219",
+  "expected_sha256": "e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219"
+ },
+ "reference_flow_evidence": {
+  "bytes": 7960,
+  "sha256": "00012d1fdae07d327da79cf9060c80b3dc6c37619cb7e9d19f3761b8f4906ec5",
+  "committed_bytes": 7960,
+  "committed_sha256": "00012d1fdae07d327da79cf9060c80b3dc6c37619cb7e9d19f3761b8f4906ec5",
+  "identical_to_committed": true
+ },
+ "golden": {
+  "sha256": "7e396fa501613d6c7bd70723d2026c204c309f67a7c47ab559c87c05d5f3e107",
+  "bytes": 2624
+ },
+ "r15_output_note": "tool stdout captured by PowerShell redirection had CRLF; normalized LF bytes equal the committed LF trace exactly"
+}

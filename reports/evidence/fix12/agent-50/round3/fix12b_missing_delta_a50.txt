@@ -1,0 +1,33 @@
+OUTPUT fix12b final head vs owner final tree af2ddd78
+
+$ git ls-remote origin refs/heads/agent-13/fix12b refs/heads/agent-20/fix12
+2d999c83975e515d1347e8ab9c3c07e83e239575	refs/heads/agent-13/fix12b
+af2ddd78458ae5eb3d7feb75f4518c10e05eeb44	refs/heads/agent-20/fix12
+git merge-base --is-ancestor 40c8da8b af2ddd78 -> exit 0 (ANCESTOR)
+git merge-base --is-ancestor 2d999c83 af2ddd78 -> exit 1 (NOT-ANCESTOR)
+git merge-base --is-ancestor 91579662 af2ddd78 -> exit 0 (ANCESTOR)
+git merge-base --is-ancestor 04cb1fcf af2ddd78 -> exit 0 (ANCESTOR)
+git merge-base --is-ancestor df3e2406 af2ddd78 -> exit 0 (ANCESTOR)
+git merge-base --is-ancestor bd369576 af2ddd78 -> exit 0 (ANCESTOR)
+
+$ git log --oneline -4 2d999c83
+2d999c83 fix12b owner a13: add duplicate-DG_TEST guard (a42), correct report IsLevelUpOnly exe evidence summary (a45/a42 discrepancy noted, do-not-wire stands), document F5 audit static-list limitation (a44) and pre-existing ShowLevelUp/ShowGrowthScreen/generated-data residuals, record a39/a42/a44 exact-fix-tree verification
+e3bfee98 fix12b owner a13: refresh stale bar_round row in docs/parity_playthrough.md (16 scripts, 56 pairs, 614 records, r15 d4693f732f73531a) caught by a44
+1ea063f7 fix12b owner a13: remove duplicate fix12_f5_gameover_missing_script test block (a39 exact-head catch), record a45 IsLevelUpOnly exe correction in report; clean build-a13-fix12b2 667/667, ctest 201/201, session 53/53, probe 61/61, audit 154/154
+40c8da8b fix12b owner a13: F3/F4/F5 lifecycle fixes - a44 F5 status-up old==new, a21 OnFailed routing/pause seam, refreshed r15/p20 pins+goldens+evidence, helper tools, report
+
+$ git diff --stat 40c8da8b 2d999c83
+ docs/parity_playthrough.md                  |   2 +-
+ reports/tasks/fix12b.md                     | 247 +++++++++++++++++++++++-----
+ tests/gameplay/test_story_script_runner.cpp |  45 -----
+ tools/gameplay/check_duplicate_dg_tests.py  |  94 +++++++++++
+ 4 files changed, 299 insertions(+), 89 deletions(-)
+
+$ git cat-file -e af2ddd78:tools/gameplay/check_duplicate_dg_tests.py
+fatal: path 'tools/gameplay/check_duplicate_dg_tests.py' does not exist in 'af2ddd78'
+exit=128
+
+$ git show af2ddd78:tests/gameplay/test_story_script_runner.cpp | count DG_TEST(fix12_f5_gameover_missing_script_runs_on_failed_shared_completion)
+occurrences=1 (duplicate already removed in final tree)
+
+missing from final tree (present on a13 final 2d999c83): tools/gameplay/check_duplicate_dg_tests.py; reports/tasks/fix12b.md corrected revision (1ea063f7/e3bfee98/2d999c83 post-delivery correction: duplicate incident, a39/a42/a44/a45 evidence, do-NOT-wire ShowLevelUp/IsLevelUpOnly note, audit scope limitation)

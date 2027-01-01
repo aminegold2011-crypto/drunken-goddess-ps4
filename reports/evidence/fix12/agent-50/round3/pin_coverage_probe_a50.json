@@ -1,0 +1,450 @@
+{
+ "head": "af2ddd78458ae5eb3d7feb75f4518c10e05eeb44",
+ "PINS_file_count": 9,
+ "PINS_files": [
+  "tests/gameplay/test_main_game_session_scenario.cpp",
+  "tests/gameplay/test_story_script_runner.cpp",
+  "tests/parity/test_p20_agent47_scoring_flow_audit.py",
+  "tests/playthrough/CMakeLists.txt",
+  "tests/playthrough/test_playthrough.cpp",
+  "tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp",
+  "tests/ps4_app/test_runtime_engine.cpp",
+  "tests/ps4_app/test_runtime_real_flow.cpp",
+  "tools/parity/p20_agent47_scoring_flow_audit.py"
+ ],
+ "REFERENCE_FLOW_PINS_files": [
+  "tests/parity/test_p20_agent21_reference_flow.py",
+  "tools/parity/p20_agent21_reference_flow/run_reference_flow.py"
+ ],
+ "refresh_pins_iterates_only_PINS": true,
+ "refresh_artifacts_only": [
+  "analysis/gameplay/r15_full_round_trace.txt",
+  "analysis/parity/p20_full_playthrough.trace.jsonl",
+  "analysis/parity/p20_trace_golden.json"
+ ],
+ "sites": [
+  {
+   "label": "bridge.fresh_entries",
+   "file": "tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
+   "line": 397,
+   "needle": "598",
+   "file_listed_in_PINS": false,
+   "matched_by_PINS_pattern": false,
+   "hits": [],
+   "covered_by_refresh_pins": false,
+   "covered_by_REFRESH_artifacts": false,
+   "line_preview": "CHECK_EQ(fresh.trace.size(), static_cast<std::size_t>(598));"
+  },
+  {
+   "label": "bridge.fresh_hash",
+   "file": "tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
+   "line": 398,
+   "needle": "84d8b725fc947348",
+   "file_listed_in_PINS": false,
+   "matched_by_PINS_pattern": false,
+   "hits": [],
+   "covered_by_refresh_pins": false,
+   "covered_by_REFRESH_artifacts": false,
+   "line_preview": "CHECK_STR(fresh.trace_hash, std::string(\"84d8b725fc947348\"));"
+  },
+  {
+   "label": "bridge.fresh_executions",
+   "file": "tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
+   "line": 399,
+   "needle": "56",
+   "file_listed_in_PINS": false,
+   "matched_by_PINS_pattern": false,
+   "hits": [],
+   "covered_by_refresh_pins": false,
+   "covered_by_REFRESH_artifacts": false,
+   "line_preview": "CHECK_EQ(fresh_runner->executions().size(), static_cast<std::size_t>(56));"
+  },
+  {
+   "label": "bridge.fresh_commands",
+   "file": "tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
+   "line": 411,
+   "needle": "974LL",
+   "file_listed_in_PINS": false,
+   "matched_by_PINS_pattern": false,
+   "hits": [],
+   "covered_by_refresh_pins": false,
+   "covered_by_REFRESH_artifacts": false,
+   "line_preview": "CHECK_EQ(fresh_total_commands, 974LL);"
+  },
+  {
+   "label": "bridge.seeded_entries",
+   "file": "tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
+   "line": 435,
+   "needle": "597",
+   "file_listed_in_PINS": false,
+   "matched_by_PINS_pattern": false,
+   "hits": [],
+   "covered_by_refresh_pins": false,
+   "covered_by_REFRESH_artifacts": false,
+   "line_preview": "CHECK_EQ(seeded.trace.size(), static_cast<std::size_t>(597));"
+  },
+  {
+   "label": "bridge.seeded_executions",
+   "file": "tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
+   "line": 437,
+   "needle": "56",
+   "file_listed_in_PINS": false,
+   "matched_by_PINS_pattern": false,
+   "hits": [],
+   "covered_by_refresh_pins": false,
+   "covered_by_REFRESH_artifacts": false,
+   "line_preview": "CHECK_EQ(seeded_runner->executions().size(), static_cast<std::size_t>(56));"
+  },
+  {
+   "label": "bridge.status_executions",
+   "file": "tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
+   "line": 503,
+   "needle": "56",
+   "file_listed_in_PINS": false,
+   "matched_by_PINS_pattern": false,
+   "hits": [],
+   "covered_by_refresh_pins": false,
+   "covered_by_REFRESH_artifacts": false,
+   "line_preview": "CHECK_EQ(status.gameplay_script_executions, 56);"
+  },
+  {
+   "label": "bridge.status_commands",
+   "file": "tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
+   "line": 504,
+   "needle": "974LL",
+   "file_listed_in_PINS": false,
+   "matched_by_PINS_pattern": false,
+   "hits": [],
+   "covered_by_refresh_pins": false,
+   "covered_by_REFRESH_artifacts": false,
+   "line_preview": "CHECK_EQ(status.gameplay_script_commands, 974LL);"
+  },
+  {
+   "label": "bridge.status_hash_1",
+   "file": "tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
+   "line": 565,
+   "needle": "84d8b725fc947348",
+   "file_listed_in_PINS": false,
+   "matched_by_PINS_pattern": false,
+   "hits": [],
+   "covered_by_refresh_pins": false,
+   "covered_by_REFRESH_artifacts": false,
+   "line_preview": "std::string(\"84d8b725fc947348\"));"
+  },
+  {
+   "label": "bridge.status_hash_2",
+   "file": "tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
+   "line": 600,
+   "needle": "84d8b725fc947348",
+   "file_listed_in_PINS": false,
+   "matched_by_PINS_pattern": false,
+   "hits": [],
+   "covered_by_refresh_pins": false,
+   "covered_by_REFRESH_artifacts": false,
+   "line_preview": "std::string(\"84d8b725fc947348\"));"
+  },
+  {
+   "label": "bridge.status_hash_3",
+   "file": "tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
+   "line": 646,
+   "needle": "84d8b725fc947348",
+   "file_listed_in_PINS": false,
+   "matched_by_PINS_pattern": false,
+   "hits": [],
+   "covered_by_refresh_pins": false,
+   "covered_by_REFRESH_artifacts": false,
+   "line_preview": "std::string(\"84d8b725fc947348\"));"
+  },
+  {
+   "label": "bridge.status_hash_4",
+   "file": "tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
+   "line": 668,
+   "needle": "84d8b725fc947348",
+   "file_listed_in_PINS": false,
+   "matched_by_PINS_pattern": false,
+   "hits": [],
+   "covered_by_refresh_pins": false,
+   "covered_by_REFRESH_artifacts": false,
+   "line_preview": "std::string(\"84d8b725fc947348\"));"
+  },
+  {
+   "label": "bridge.all_final_hash_lines",
+   "file": "tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
+   "lines": [
+    29,
+    398,
+    502,
+    565,
+    600,
+    646,
+    668
+   ],
+   "file_listed_in_PINS": false,
+   "covered_by_refresh_pins": false
+  },
+  {
+   "label": "playthrough.session_ticks",
+   "file": "tests/playthrough/test_playthrough.cpp",
+   "line": 155,
+   "needle": "153",
+   "file_listed_in_PINS": true,
+   "matched_by_PINS_pattern": false,
+   "hits": [],
+   "covered_by_refresh_pins": false,
+   "covered_by_REFRESH_artifacts": false,
+   "line_preview": "CHECK_EQ(counters->get_number(\"session_ticks\", 0), 153.0);"
+  },
+  {
+   "label": "a9_audit.FRESH_TRACE_HASH",
+   "file": "tools/parity/fix12_agent9_save_load_f2_f7_audit.py",
+   "line": 66,
+   "needle": "84d8b725fc947348",
+   "file_listed_in_PINS": false,
+   "matched_by_PINS_pattern": false,
+   "hits": [],
+   "covered_by_refresh_pins": false,
+   "covered_by_REFRESH_artifacts": false,
+   "line_preview": "FRESH_TRACE_HASH = \"84d8b725fc947348\""
+  },
+  {
+   "label": "a9_audit.ALT_TRACE_HASH",
+   "file": "tools/parity/fix12_agent9_save_load_f2_f7_audit.py",
+   "line": 67,
+   "needle": "e8295db5d337a882",
+   "file_listed_in_PINS": false,
+   "matched_by_PINS_pattern": false,
+   "hits": [],
+   "covered_by_refresh_pins": false,
+   "covered_by_REFRESH_artifacts": false,
+   "line_preview": "ALT_TRACE_HASH = \"e8295db5d337a882\""
+  },
+  {
+   "label": "a9_audit.PLAYTHROUGH_SHA",
+   "file": "tools/parity/fix12_agent9_save_load_f2_f7_audit.py",
+   "line": 68,
+   "needle": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+   "file_listed_in_PINS": false,
+   "matched_by_PINS_pattern": false,
+   "hits": [],
+   "covered_by_refresh_pins": false,
+   "covered_by_REFRESH_artifacts": false,
+   "line_preview": "PLAYTHROUGH_SHA = \"a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77\""
+  },
+  {
+   "label": "a9_audit.records_assert",
+   "file": "tools/parity/fix12_agent9_save_load_f2_f7_audit.py",
+   "line": 568,
+   "needle": "records=770",
+   "file_listed_in_PINS": false,
+   "matched_by_PINS_pattern": false,
+   "hits": [],
+   "covered_by_refresh_pins": false,
+   "covered_by_REFRESH_artifacts": false,
+   "line_preview": "and \"records=770\" in out_line"
+  },
+  {
+   "label": "a9_audit.body_records_assert",
+   "file": "tools/parity/fix12_agent9_save_load_f2_f7_audit.py",
+   "line": 569,
+   "needle": "body_records=768",
+   "file_listed_in_PINS": false,
+   "matched_by_PINS_pattern": false,
+   "hits": [],
+   "covered_by_refresh_pins": false,
+   "covered_by_REFRESH_artifacts": false,
+   "line_preview": "and \"body_records=768\" in out_line"
+  },
+  {
+   "label": "a9_audit.bridge_grep",
+   "file": "tools/parity/fix12_agent9_save_load_f2_f7_audit.py",
+   "line": 477,
+   "needle": "84d8b725fc947348",
+   "file_listed_in_PINS": false,
+   "matched_by_PINS_pattern": false,
+   "hits": [],
+   "covered_by_refresh_pins": false,
+   "covered_by_REFRESH_artifacts": false,
+   "line_preview": "r\"84d8b725fc947348\","
+  },
+  {
+   "label": "a19_postfix_evidence.hash",
+   "file": "reports/evidence/fix12a/agent-19/result_command_audit_postfix.json",
+   "value": "84d8b725fc947348",
+   "trace_sha256": "4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2",
+   "file_listed_in_PINS": false,
+   "covered_by_refresh_pins": false
+  },
+  {
+   "label": "a19_test.postfix_hash_assert",
+   "file": "tests/parity/test_fix12a_agent19_result_command_audit.py",
+   "line": 185,
+   "needle": "84d8b725fc947348",
+   "file_listed_in_PINS": false,
+   "matched_by_PINS_pattern": false,
+   "hits": [],
+   "covered_by_refresh_pins": false,
+   "covered_by_REFRESH_artifacts": false,
+   "line_preview": "self.assertEqual(postfix[\"trace_summary\"][\"hash\"], \"84d8b725fc947348\")"
+  },
+  {
+   "label": "ref_flow.local_tick_offset",
+   "file": "tests/parity/test_p20_agent21_reference_flow.py",
+   "line": 325,
+   "matched_by_REFERENCE_FLOW_PINS": false,
+   "covered_by_refresh_pins": false,
+   "line_preview": "self.assertEqual(saves[0][\"tick\"], metrics[\"tick_offset\"] + 627)"
+  },
+  {
+   "label": "ref_flow.local_tick_offset",
+   "file": "tests/parity/test_p20_agent21_reference_flow.py",
+   "line": 326,
+   "matched_by_REFERENCE_FLOW_PINS": false,
+   "covered_by_refresh_pins": false,
+   "line_preview": "self.assertEqual(loads[0][\"tick\"], metrics[\"tick_offset\"] + 629)"
+  }
+ ],
+ "other_evidence": [
+  {
+   "file": "reports/evidence/fix12a/agent-52/fix12a_agent52_polarity_bridge_audit.json",
+   "file_listed_in_PINS": false,
+   "contains_final_hash": false,
+   "contains_old_hash_a6ce": false
+  },
+  {
+   "file": "reports/evidence/fix12/agent-53/f2_markfamwon_polarity_audit.json",
+   "file_listed_in_PINS": false,
+   "contains_final_hash": false,
+   "contains_old_hash_a6ce": false
+  }
+ ],
+ "uncovered_trace_derived_sites": [
+  {
+   "label": "bridge.fresh_entries",
+   "file": "tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
+   "line": 397
+  },
+  {
+   "label": "bridge.fresh_hash",
+   "file": "tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
+   "line": 398
+  },
+  {
+   "label": "bridge.fresh_executions",
+   "file": "tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
+   "line": 399
+  },
+  {
+   "label": "bridge.fresh_commands",
+   "file": "tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
+   "line": 411
+  },
+  {
+   "label": "bridge.seeded_entries",
+   "file": "tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
+   "line": 435
+  },
+  {
+   "label": "bridge.seeded_executions",
+   "file": "tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
+   "line": 437
+  },
+  {
+   "label": "bridge.status_executions",
+   "file": "tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
+   "line": 503
+  },
+  {
+   "label": "bridge.status_commands",
+   "file": "tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
+   "line": 504
+  },
+  {
+   "label": "bridge.status_hash_1",
+   "file": "tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
+   "line": 565
+  },
+  {
+   "label": "bridge.status_hash_2",
+   "file": "tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
+   "line": 600
+  },
+  {
+   "label": "bridge.status_hash_3",
+   "file": "tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
+   "line": 646
+  },
+  {
+   "label": "bridge.status_hash_4",
+   "file": "tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
+   "line": 668
+  },
+  {
+   "label": "bridge.all_final_hash_lines",
+   "file": "tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
+   "line": [
+    29,
+    398,
+    502,
+    565,
+    600,
+    646,
+    668
+   ]
+  },
+  {
+   "label": "playthrough.session_ticks",
+   "file": "tests/playthrough/test_playthrough.cpp",
+   "line": 155
+  },
+  {
+   "label": "a9_audit.FRESH_TRACE_HASH",
+   "file": "tools/parity/fix12_agent9_save_load_f2_f7_audit.py",
+   "line": 66
+  },
+  {
+   "label": "a9_audit.ALT_TRACE_HASH",
+   "file": "tools/parity/fix12_agent9_save_load_f2_f7_audit.py",
+   "line": 67
+  },
+  {
+   "label": "a9_audit.PLAYTHROUGH_SHA",
+   "file": "tools/parity/fix12_agent9_save_load_f2_f7_audit.py",
+   "line": 68
+  },
+  {
+   "label": "a9_audit.records_assert",
+   "file": "tools/parity/fix12_agent9_save_load_f2_f7_audit.py",
+   "line": 568
+  },
+  {
+   "label": "a9_audit.body_records_assert",
+   "file": "tools/parity/fix12_agent9_save_load_f2_f7_audit.py",
+   "line": 569
+  },
+  {
+   "label": "a9_audit.bridge_grep",
+   "file": "tools/parity/fix12_agent9_save_load_f2_f7_audit.py",
+   "line": 477
+  },
+  {
+   "label": "a19_postfix_evidence.hash",
+   "file": "reports/evidence/fix12a/agent-19/result_command_audit_postfix.json",
+   "line": null
+  },
+  {
+   "label": "a19_test.postfix_hash_assert",
+   "file": "tests/parity/test_fix12a_agent19_result_command_audit.py",
+   "line": 185
+  },
+  {
+   "label": "ref_flow.local_tick_offset",
+   "file": "tests/parity/test_p20_agent21_reference_flow.py",
+   "line": 325
+  },
+  {
+   "label": "ref_flow.local_tick_offset",
+   "file": "tests/parity/test_p20_agent21_reference_flow.py",
+   "line": 326
+  }
+ ]
+}

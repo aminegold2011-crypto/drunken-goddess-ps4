@@ -1,0 +1,312 @@
+{
+ "schema": "fix12.agent50.r3.verification-summary.v1",
+ "agent": "agent-50",
+ "task": "fix12",
+ "role": "helper round 3",
+ "verified_tree": {
+  "branch": "origin/agent-20/fix12",
+  "head": "af2ddd78458ae5eb3d7feb75f4518c10e05eeb44",
+  "source_content_commit": "628b8e40 (identical to 5cb71c28; af2ddd78 adds only reports/tasks/fix12.md + reports/tasks/fix12a.md + 3 agent-25 evidence txt files; git diff --quiet 628b8e40 af2ddd78 -- src tests tools docs analysis CMakeLists.txt exit 0)"
+ },
+ "local_build": {
+  "worktree": "C:\\dgps4-a50\\work\\v-fix12a",
+  "build_dir": "C:\\dgps4-a50\\work\\v-fix12a-build",
+  "config": "cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe -DCMAKE_C_COMPILER=C:/mingw64/bin/gcc.exe",
+  "build_command": "cmake --build C:\\dgps4-a50\\work\\v-fix12a-build -j 4",
+  "build_exit": 0
+ },
+ "checks": [
+  {
+   "id": "ctest",
+   "command": "ctest --test-dir C:\\dgps4-a50\\work\\v-fix12a-build --output-on-failure -j 4",
+   "result": "100% tests passed out of 205",
+   "evidence": "ctest_final_a50.txt"
+  },
+  {
+   "id": "session_tests",
+   "command": "dg_gameplay_session_tests.exe",
+   "result": "69/69 tests passed, 0 failed checks",
+   "evidence": "session_tests_final_a50.txt"
+  },
+  {
+   "id": "r15_full_round",
+   "command": "dg_gameplay_session_trace.exe full_round --seed 20261229",
+   "result": "598 entries / 153 ticks / hash 84d8b725fc947348 / 37580 LF bytes sha256 4417b1ab... identical to committed trace"
+  },
+  {
+   "id": "r15_seed12345",
+   "command": "dg_gameplay_session_trace.exe full_round --seed 12345",
+   "result": "598 entries / 153 ticks / hash e8295db5d337a882 / 37580 LF bytes sha256 d59f5e2c..."
+  },
+  {
+   "id": "p20_playthrough",
+   "command": "dg_playthrough.exe --repo-root . --out ... --trace ... --summary ... x2",
+   "result": "both runs ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77; run1==run2==committed trace"
+  },
+  {
+   "id": "p20_trace_validate",
+   "command": "python tools/parity/p20_trace_tool.py validate --trace analysis/parity/p20_full_playthrough.trace.jsonl",
+   "result": "PASS records=770 sha256=a079ce1b...",
+   "evidence": "p20_validate_final_a50.txt"
+  },
+  {
+   "id": "p20_check_golden",
+   "command": "python tools/parity/p20_trace_tool.py check-golden --trace ... --golden analysis/parity/p20_trace_golden.json",
+   "result": "PASS trace_sha256=a079ce1b... records=770",
+   "evidence": "p20_check_golden_final_a50.txt"
+  },
+  {
+   "id": "p20_scoring_flow_a47",
+   "command": "python tools/parity/p20_agent47_scoring_flow_audit.py --trace analysis/parity/p20_full_playthrough.trace.jsonl",
+   "result": "79/79 checks passed, RESULT: PASS",
+   "evidence": "p20_scoring_flow_final_a50.txt"
+  },
+  {
+   "id": "run_parity_validate",
+   "command": "python tools/parity/run_parity.py validate --trace ...",
+   "result": "VALID records=770 sha256=a079ce1b..."
+  },
+  {
+   "id": "av_cue_table",
+   "command": "python tools/parity/p20_build_av_cue_table.py --check",
+   "result": "OK sha256=5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 bytes=25213"
+  },
+  {
+   "id": "pin_consistency",
+   "command": "python tools/parity/fix12_pin_consistency_audit.py --repo-root . --build-dir ... --json-out ...",
+   "result": "verdict=PASS 40 checked, 0 stale/missing, 3 artifacts OK; advisory legacy 10; ref-flow advisory pins ok",
+   "evidence": "pin_consistency_audit_final_a50.json"
+  },
+  {
+   "id": "pin_refresh_coverage_probe",
+   "command": "python pin_coverage_probe_a50.py . ...",
+   "result": "24 uncovered trace-derived literals/sites across bridge test (not listed in PINS), test_playthrough session_ticks 153.0, a9 audit constants/asserts, a19 postfix evidence+test, ref-flow local tick offsets 627/629",
+   "evidence": "pin_coverage_probe_a50.json"
+  },
+  {
+   "id": "par03_independent_exe_audit",
+   "command": "python tools/parity/par03_independent_exe_audit.py --exe <original shipping exe> --candidate-root . --data-dir analysis/gameplay/extracted/data",
+   "result": "216/216 passed, 0 failed, verdict=PASS (all 8 groups)",
+   "evidence": "par03_independent_exe_audit_final_a50.txt"
+  },
+  {
+   "id": "par03_boundary_audit",
+   "command": "python tools/parity/par03_boundary_audit.py --vectors analysis/parity/par03_boundary_vectors.json --harness dg_p16_agent5_scoring_conformance.exe",
+   "result": "171/171 boundary + 7/7 defect probes fixed, verdict=BOUNDARY_PASS",
+   "evidence": "par03_boundary_audit_final_a50.txt"
+  },
+  {
+   "id": "p07_validate_exe",
+   "command": "python tools/gameplay/p07_validate.py --exe <original shipping exe>",
+   "result": "data 5/5, vectors 476/476, dossier 30/30, constants 111/111, exe 88/88+14/14 -> OVERALL PASS",
+   "evidence": "p07_validate_exe_final_a50.txt"
+  },
+  {
+   "id": "original_kismet_probe",
+   "command": "dotnet run --project tools/gameplay/state_probe -c Release --no-build -- --out state_probe_a50.json --assets <5 original uassets>; python tools/parity/fix12a_agent47_original_kismet_probe.py",
+   "result": "loaded=5 failed=0; 22/22 PASS (all checks identical to a47 digest)",
+   "evidence": "original_kismet_probe_digest_a50.json"
+  },
+  {
+   "id": "a53_f2_polarity_audit",
+   "command": "python tools/parity/fix12_agent53_f2_markfamwon_polarity_audit.py --repo . --exe <original exe>",
+   "result": "checked=36 passed=36 failed=0 skipped=0 PASS",
+   "evidence": "a53_polarity_audit_final_a50.txt"
+  },
+  {
+   "id": "a52_polarity_bridge_audit",
+   "command": "python tools/parity/fix12a_agent52_polarity_bridge_audit.py --repo-root . --original-root C:\\dgps4-cache\\original",
+   "result": "checked=42 passed=42 failed=0 PASS",
+   "evidence": "a52_polarity_bridge_audit_final_a50.txt"
+  },
+  {
+   "id": "a19_result_command_audit",
+   "command": "python tools/parity/fix12a_agent19_result_command_audit.py --repo . --scripts-json analysis/gameplay/event_scripts_decoded.json --trace analysis/gameplay/r15_full_round_trace.txt",
+   "result": "PASS 7 checks 0 mismatches trace hash 84d8b725fc947348",
+   "evidence": "a19_result_command_audit_final_a50.txt"
+  },
+  {
+   "id": "a28_abort_callback_audit",
+   "command": "python tools/gameplay/fix12a_agent28_abort_callback_audit.py --json ...",
+   "result": "passed=44 total=45 failed=1: gameover_callbacks_shared_completion expects 5-arg call but final tree has 6-arg with failed=on_done (a21 F5 distinct OnFailed routing 15b513af); audit tool/evidence stale, port behavior matches original @508",
+   "evidence": "a28_abort_callback_audit_final_a50.json",
+   "status": "FINDING"
+  },
+  {
+   "id": "a6_coin_flow_order",
+   "command": "python tools/parity/fix12_agent6_coin_flow_order_audit.py --repo . --json ...",
+   "result": "PASS 93/93 checks",
+   "evidence": "a6_coin_flow_order_final_a50.txt"
+  },
+  {
+   "id": "a56_restart_audit",
+   "command": "python tools/gameplay/fix12a_agent56_restart_audit.py --repo . --exe <original exe>",
+   "result": "26/26 checks passed, 0 failed",
+   "evidence": "a56_restart_audit_final_a50.txt"
+  },
+  {
+   "id": "a57_overkill_branch",
+   "command": "python tools/parity/fix12_agent57_overkill_branch_audit.py --scripts-json analysis/gameplay/event_scripts_decoded.json",
+   "result": "PASS 17/17",
+   "evidence": "a57_overkill_branch_final_a50.txt"
+  },
+  {
+   "id": "a57_overkill_exe",
+   "command": "python tools/parity/fix12_agent57_overkill_exe_audit.py --exe <original exe>",
+   "result": "PASS 8/8",
+   "evidence": "a57_overkill_exe_final_a50.txt"
+  },
+  {
+   "id": "a57_event_id",
+   "command": "python tools/parity/fix12_agent57_event_id_audit.py",
+   "result": "checks=7 passed=7 failed=0 verdict=PASS",
+   "evidence": "a57_event_id_final_a50.txt"
+  },
+  {
+   "id": "a49_ending_fade_dedup_exe",
+   "command": "python tools/parity/fix12d_agent49_ending_fade_dedup_exe.py --exe <original exe>",
+   "result": "22/22 passed, 0 failed RESULT: PASS",
+   "evidence": "a49_ending_fade_dedup_final_a50.txt"
+  },
+  {
+   "id": "a6_retry_state_probe",
+   "command": "python tools/parity/fix12_agent6_retry_state_probe.py --exe <original exe> --out ...",
+   "result": "model_cases 23/23 bundle_commands_ok True VERDICT PASS",
+   "evidence": "a6_retry_state_probe_final_a50.txt"
+  },
+  {
+   "id": "a40_retry_writers_probe",
+   "command": "python tools/parity/fix12_agent40_retry_writers_probe.py --repo . --exe <original exe> --json-out ...",
+   "result": "PASS named_entries=7/7 byte_anchors=115/115 call_checks=19/19 pdata_chunks=9/9 xrefs=10/10 writer_scan=CHECKED(10/10)",
+   "evidence": "a40_retry_writers_final_a50.txt"
+  },
+  {
+   "id": "f5_evidence_audit",
+   "command": "python tools/gameplay/fix12_f5_evidence_audit.py",
+   "result": "TOTAL 154/154 passed, 0 failed VERDICT PASS",
+   "evidence": "f5_evidence_audit_final_a50.txt"
+  },
+  {
+   "id": "unittest_parity",
+   "command": "python -m unittest discover -s tests/parity -p test_*.py",
+   "result": "Ran 407 tests in 153.6s OK (skipped=4)",
+   "evidence": "unittest_parity_final_a50.txt"
+  },
+  {
+   "id": "a9_save_load_f2_f7_audit",
+   "command": "python tools/parity/fix12_agent9_save_load_f2_f7_audit.py --repo-root . --build-dir ... --out ...",
+   "result": "pass=1 checks=26/26 skipped=0 errors=0",
+   "evidence": "a9_save_load_f2_f7_audit_final_a50.json"
+  },
+  {
+   "id": "duplicate_dg_test_scan",
+   "command": "python check_duplicate_dg_tests.py (copied from 2d999c83) --tests-dir tests --repo-root . --json",
+   "result": "ok=true files_scanned=143 tests=459 distinct_names=459 duplicates={}",
+   "evidence": "duplicate_dg_tests_a50.json"
+  },
+  {
+   "id": "reference_flow",
+   "command": "python tools/parity/p20_agent21_reference_flow/run_reference_flow.py --repo-root . --build-dir ... --output ... --evidence ... --cxx C:/mingw64/bin/g++.exe",
+   "result": "records=818 bytes=146463 sha256=e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219 runs=2 deterministic=true checks=63/63; evidence JSON identical to committed analysis/parity/p20_agent21_reference_flow_evidence.json (sha256 00012d1f...)",
+   "evidence": "reference_flow_final_a50.txt"
+  },
+  {
+   "id": "p20_agent9_host_integration",
+   "command": "python tools/parity/p20_agent9_host_integration_check.py --repo . --playthrough-exe ... --boot-harness-exe ... --build-dir ... --out ...",
+   "result": "PASS checks=10 failed=[] skipped=[] gaps=[] trace_sha256=a079ce1b... records=770",
+   "evidence": "p20_agent9_host_integration_final_a50.txt"
+  },
+  {
+   "id": "p20_agent31_acceptance",
+   "command": "python tools/parity/p20_agent31_acceptance.py run --runner-cmd [dg_playthrough.exe --repo-root {repo} --out {out}] --runs 2 --json --out ...",
+   "result": "pass=True runs_completed/determinism/acceptance_all_runs=True identical traces a079ce1b...",
+   "evidence": "p20_agent31_acceptance_final_a50.txt"
+  },
+  {
+   "id": "p20_agent35_acceptance_audit",
+   "command": "python tools/qa/p20_agent35_acceptance_audit.py --repo-root . --binary dg_playthrough.exe --out ... --json",
+   "result": "verdict=PASS",
+   "evidence": "p20_agent35_acceptance_audit_final_a50.txt (40KB) + json"
+  }
+ ],
+ "trace_repro": {
+  "head": "af2ddd78458ae5eb3d7feb75f4518c10e05eeb44",
+  "r15_seed20261229": {
+   "bytes_lf": 37580,
+   "sha256": "4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2",
+   "committed_bytes": 37580,
+   "committed_sha256": "4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2",
+   "identical_to_committed": true
+  },
+  "r15_seed12345": {
+   "bytes_lf": 37580,
+   "sha256": "d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b",
+   "owner_claimed_sha256": "d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b",
+   "matches_claim": true
+  },
+  "p20_playthrough": {
+   "run1_bytes": 106429,
+   "run1_sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+   "run2_sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+   "run1_eq_run2": true,
+   "committed_bytes": 106429,
+   "committed_sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+   "run1_eq_committed": true
+  },
+  "reference_flow_trace": {
+   "bytes": 146463,
+   "sha256": "e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219",
+   "expected_sha256": "e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219"
+  },
+  "reference_flow_evidence": {
+   "bytes": 7960,
+   "sha256": "00012d1fdae07d327da79cf9060c80b3dc6c37619cb7e9d19f3761b8f4906ec5",
+   "committed_bytes": 7960,
+   "committed_sha256": "00012d1fdae07d327da79cf9060c80b3dc6c37619cb7e9d19f3761b8f4906ec5",
+   "identical_to_committed": true
+  },
+  "golden": {
+   "sha256": "7e396fa501613d6c7bd70723d2026c204c309f67a7c47ab559c87c05d5f3e107",
+   "bytes": 2624
+  },
+  "r15_output_note": "tool stdout captured by PowerShell redirection had CRLF; normalized LF bytes equal the committed LF trace exactly"
+ },
+ "findings": [
+  {
+   "id": "R3-F1",
+   "severity": "medium",
+   "status": "reported to a20",
+   "summary": "fix12b final head 2d999c83 (3 commits after 40c8da8b) not merged; missing tools/gameplay/check_duplicate_dg_tests.py and corrected reports/tasks/fix12b.md; source duplicate test already gone in final tree (single copy)",
+   "evidence": "fix12b_missing_delta_a50.txt"
+  },
+  {
+   "id": "R3-F2",
+   "severity": "medium",
+   "status": "reported to a20",
+   "summary": "tools/gameplay/fix12a_agent28_abort_callback_audit.py fails 44/45 on final tree: gameover_callbacks_shared_completion still expects 5-arg call; final tree has 6-arg failed=on_done from a21 F5 (15b513af); stale a25/a28/a47 PASS evidence",
+   "evidence": "a28_failure_detail_a50.txt"
+  },
+  {
+   "id": "R3-F3",
+   "severity": "low",
+   "status": "reported to a20",
+   "summary": "docs/parity_playthrough.md:32,38 stale composition counts (769/767/event 595) vs actual 770/768/event 596",
+   "evidence": "docs_stale_composition_a50.txt"
+  },
+  {
+   "id": "R3-F4",
+   "severity": "medium",
+   "status": "reported to a20",
+   "summary": "pin refresh coverage gaps: 24 uncovered trace-derived sites (bridge test file not in PINS; session_ticks 153.0; a9 audit constants/asserts; a19 postfix evidence/test; ref-flow local ticks 627/629). Current final-tree values are all correct, but next --refresh would leave these stale and fail ctest/unittests",
+   "evidence": "pin_coverage_probe_a50.json"
+  }
+ ],
+ "blocked": [
+  "B_RUNTIME_CAPTURE live original/PS4 capture",
+  "B_BP_BYTECODE remaining bytecode cross-checks",
+  "B_RETRY_OPTION_BYTES live byte state",
+  "PS4 hardware 0/12",
+  "Ending_02 CS_EVENT_100_00 optional follow-up"
+ ],
+ "console": "BLOCKED (no PS4 hardware/live capture on this RDP)"
+}
