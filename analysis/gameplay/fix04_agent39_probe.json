@@ -1,0 +1,387 @@
+{
+  "schema": "dgps4.fix04_agent39_probe/1",
+  "tool": "tools/gameplay/probe_fix04_agent39.py",
+  "exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "size": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "expected_size": 151393064,
+    "expected_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "matches_expected": true
+  },
+  "checks": {
+    "P02C-01-cond_array": {
+      "ok": true,
+      "details": {
+        "function": "0x1444afbb0-0x1444afc45",
+        "size_bytes": 149,
+        "slot84_calls": [
+          "0x1444afbdb",
+          "0x1444afc0b"
+        ],
+        "slot84_call_count": 2,
+        "loop_backedge_jl": [
+          "0x1444afc2a->0x1444afc00"
+        ],
+        "loop_branches": [
+          "0x1444afc2a:jl 0x1444afc00"
+        ],
+        "cmovb": [
+          "0x1444afc1f:cmovb edx, ecx"
+        ],
+        "empty_count_cmp": true,
+        "empty_returns_zero": true,
+        "evaluates_all_entries": true
+      }
+    },
+    "P02C-02-switch_case_match": {
+      "ok": true,
+      "details": {
+        "function": "0x14448e290-0x14448e333",
+        "size_bytes": 163,
+        "out_initialized_to_1": true,
+        "generation_captured_before_loop": true,
+        "cond_wrap_before_guard": true,
+        "single_guard_gen_cmp_count": 1,
+        "guard_jumps_to_abort": [
+          "0x14448e2ec",
+          "0x14448e2f8",
+          "0x14448e2fd"
+        ],
+        "guard_state_4_3": true,
+        "abort_returns_al0_out_untouched": true,
+        "false_clears_out": true,
+        "empty_returns_1_out_1": true,
+        "empty_je": true,
+        "ret1": true
+      }
+    },
+    "P02C-03-if": {
+      "ok": true,
+      "details": {
+        "empty_list_je_then_path": true,
+        "cond_wrap_call": true,
+        "guard_gen_cmp": true,
+        "guard_state_4": true,
+        "guard_state_3": true,
+        "false_early_exit_xor_r15b": true,
+        "frame_push_call": true,
+        "function": "0x14448e340-0x14448e42c",
+        "size_bytes": 236,
+        "then_fname_va": "0x14755c360",
+        "then_fname": "ThenCommands",
+        "else_fname_va": "0x14755c370",
+        "else_fname": "ElseCommands",
+        "empty_goes_to_then": true
+      }
+    },
+    "P02C-04-switch": {
+      "ok": true,
+      "details": {
+        "ctx_null_returns_0": true,
+        "empty_returns_0": true,
+        "match_call_case_match": true,
+        "case_match_al0_returns_1": true,
+        "out_flag_tested": true,
+        "matched_jumps_to_select": true,
+        "no_match_xor_al": true,
+        "selected_case_fname": "SelectedCase",
+        "frame_push_call": true,
+        "ret1_without_push": true,
+        "function": "0x14448f070-0x14448f1a7",
+        "size_bytes": 311,
+        "selected_case_fname_va": "0x147560508"
+      }
+    },
+    "P02C-05-wait": {
+      "ok": true,
+      "details": {
+        "execute": {
+          "function": "0x14448f1f0-0x14448f208",
+          "size_bytes": 24,
+          "bytes_hex": "4883ec28f30f108980000000e80f75ffffb0014883c428c3",
+          "exact_24_bytes": true,
+          "movss_seconds_0x80": true,
+          "calls_wait_helper": true,
+          "returns_al1": true
+        },
+        "wait_helper": {
+          "function": "0x144486710-0x14448697f",
+          "size_bytes": 623,
+          "timer_callback_va": "0x144486980",
+          "fallback_vtable_va": "0x14756c0a8",
+          "fallback_callback_va": "0x144486cf0",
+          "cmd_init_call_0x4d0": true,
+          "wait_flag_cmd_4d": true,
+          "abort_ctx_135_check": true,
+          "abort_forces_delay_zero": true,
+          "timer_manager_vtable_170": true,
+          "timer_callback_0x144486980": true,
+          "timer_manager_timer_call": true,
+          "timer_manager_zero_call": true,
+          "fallback_alloc_size_0x28": true,
+          "fallback_alloc_call_0x141166460": true,
+          "fallback_vtable_0x14756c0a8": true,
+          "fallback_callback_0x144486cf0": true,
+          "fallback_schedule_0x141161720": true,
+          "fallback_handle_cmd_58": true
+        },
+        "float32_evidence": {
+          "rand_scale_bits": "0x38000100",
+          "rand_scale_value": 3.0518509447574615e-05,
+          "roll_at_32767_float32": 1.0
+        }
+      }
+    },
+    "P02C-06-jump": {
+      "ok": true,
+      "details": {
+        "jump_register": {
+          "function": "0x14448aa80-0x14448aaf3",
+          "size_bytes": 115,
+          "cmd_nonnull_test": true,
+          "load_ctx_c8": true,
+          "cmp_current_cmd": true,
+          "cmd_eq_sets_al": true,
+          "cmd_eq_test": true,
+          "cmd_eq_else_exit": true,
+          "gen_load_cmd_40": true,
+          "gen_cmp_ctx_114": true,
+          "gen_mismatch_exit": true,
+          "state_byte_load": true,
+          "state_3_je": true,
+          "state_4_cmp": true,
+          "state_4_je": true,
+          "seq_load_ctx_118": true,
+          "seq_cmp_cmd_44": true,
+          "seq_mismatch_exit": true,
+          "store_ctx_b8": true,
+          "state_3_cmp": true
+        },
+        "jump_execute": {
+          "function": "0x14448e4d0-0x14448e4fa",
+          "size_bytes": 42,
+          "ctx_plus_30": true,
+          "resolve_weak_ctx": true,
+          "call_jump_register": true,
+          "returns_false": true
+        },
+        "jump_handler": {
+          "function": "0x144488c50-0x144489898",
+          "size_bytes": 3144,
+          "subcommands_ref_insn_va": "0x144488e92",
+          "load_pending_ctx_b8": true,
+          "clear_pending_ctx_b8": true,
+          "gen_cmp_ctx_114": true,
+          "gen_mismatch_exit": true,
+          "state_byte_load": true,
+          "state_3_exit": true,
+          "state_4_exit": true,
+          "subcommands_fname_va": true,
+          "subcommands_fname": "SubCommands"
+        },
+        "misaligned_0x14448e7a0": {
+          "va": "0x14448e7a0",
+          "is_function_start": false,
+          "inside_random_range": true,
+          "random_range": "0x14448e6b0-0x14448ea24"
+        }
+      }
+    },
+    "P02C-07-random": {
+      "ok": true,
+      "details": {
+        "function": "0x14448e6b0-0x14448ea24",
+        "size_bytes": 884,
+        "rand_iat_va": "0x1468f2e28",
+        "rand_import_name": "api-ms-win-crt-utility-l1-1-0.dll!rand",
+        "finite_import_name": "api-ms-win-crt-math-l1-1-0.dll!_finite",
+        "scale_va": "0x146952cb4",
+        "scale_bits": "00010038",
+        "scale_float32": 3.0518509447574615e-05,
+        "one_va": "0x146926338",
+        "one_bits": "0000803f",
+        "one_float32": 1.0,
+        "roll_at_32767_float32": 1.0,
+        "roll_at_32767_double": 0.9999999990686774,
+        "roll_float32_rounds_to_one": true,
+        "selected_candidate_fname_va": "0x14755f980",
+        "selected_candidate_fname": "SelectedCandidate",
+        "markers": {
+          "weight_load_float32": true,
+          "null_candidate_weight_zero": true,
+          "weight_store_float32": true,
+          "rand_call_after_weight_build_before_sum": true,
+          "rand_import": true,
+          "mask_0x7fff": true,
+          "cvtdq2ps": true,
+          "mulss_scale": true,
+          "comiss_positive": true,
+          "sum_cvtps2pd": true,
+          "finite_call_build": true,
+          "finite_call_sum": true,
+          "sum_addsd": true,
+          "last_positive_tracked": true,
+          "total_le_zero_fail": true,
+          "no_positive_fail": true,
+          "minss_1": true,
+          "maxss_0": true,
+          "clamp_cvtss2sd": true,
+          "threshold_mulsd": true,
+          "pick_cumulative": true,
+          "pick_strict_ja": true,
+          "fallback_last_positive": true,
+          "selected_candidate_fname": true,
+          "frame_push_call": true,
+          "success_bl1": true,
+          "fail_xor_bl": true
+        }
+      }
+    },
+    "P02C-07b-condition-random": {
+      "ok": true,
+      "details": {
+        "function": "0x14448f6a0-0x14448f6e3",
+        "size_bytes": 67,
+        "rand_iat_va": "0x1468f2e28",
+        "rand_import_name": "api-ms-win-crt-utility-l1-1-0.dll!rand",
+        "one_va": "0x146926338",
+        "scale_va": "0x146952cb4",
+        "scale_bits": "00010038",
+        "roll_32767": 1.0,
+        "roll_16384": 0.5000152587890625,
+        "prob_1_0_at_32767_gt_roll": false,
+        "prob_0_5_at_16384_gt_roll": false,
+        "markers": {
+          "rand_call": true,
+          "prob_load_0x38": true,
+          "zero_xmm0": true,
+          "minss_1": true,
+          "mask_0x7fff": true,
+          "maxss_0": true,
+          "cvtdq2ps": true,
+          "mulss_scale": true,
+          "comiss_prob_roll": true,
+          "seta_strict": true
+        }
+      }
+    },
+    "P02C-08-runscript": {
+      "ok": true,
+      "details": {
+        "function": "0x14448eb60-0x14448efd4",
+        "size_bytes": 1140,
+        "strings": {
+          "0x14448ec05": {
+            "va": "0x14756c360",
+            "text": "the target script is not compiled: %s"
+          },
+          "0x14448ed21": {
+            "va": "0x14756c3b0",
+            "text": "the target script is already running further up the call chain"
+          },
+          "0x14448ed4f": {
+            "va": "0x14756c430",
+            "text": "the target script is the one that started this run"
+          },
+          "0x14448ed96": {
+            "va": "0x14756c4a0",
+            "text": "the nested script depth limit of %d was reached"
+          }
+        },
+        "depth_block_no_disabled_guard": true,
+        "depth_sequence": [
+          "test r8d, r8d",
+          "cmovs r8d, r12d",
+          "cmp esi, r8d",
+          "jl 0x14448edbb"
+        ],
+        "depth_sequence_ok": true,
+        "markers": {
+          "compiled_check_call": true,
+          "compiled_test": true,
+          "compiled_jne_continue": true,
+          "not_compiled_string": true,
+          "self_running_string": true,
+          "origin_self_string": true,
+          "zero_r12": true,
+          "settings_getter_call": true,
+          "cdo_lazy_init_check": true,
+          "cdo_getter_call": true,
+          "load_cdo_0x118": true,
+          "load_depth_cdo_a8": true,
+          "negative_test": true,
+          "negative_clamp_cmovs": true,
+          "depth_cmp": true,
+          "depth_allow_jl": true,
+          "depth_string": true,
+          "frame_push_call": true
+        }
+      }
+    },
+    "P02C-09-callfunction": {
+      "ok": true,
+      "details": {
+        "function": "0x14448da90-0x14448df6d",
+        "size_bytes": 1245,
+        "process_event_call_vAs": [
+          "0x14448dd45",
+          "0x14448deb2"
+        ],
+        "param_destroy_call_vAs": [
+          "0x14448df06"
+        ],
+        "markers": {
+          "resolve_active_ctx_call": true,
+          "arg_convert_call": true,
+          "process_event_call_1": true,
+          "process_event_call_2": true,
+          "param_destroy_call": true,
+          "returns_al0": true
+        },
+        "cited_0x14448e030": {
+          "is_function_start": false,
+          "containing_function": "0x14448dfb0-0x14448e0f3",
+          "containing_function_name": "not CallFunction",
+          "is_instruction_start_from_function": false,
+          "covering_instruction": "0x14448e02f: lea r8, [r9 + rax*2]",
+          "is_inside_call_function_range": false
+        }
+      }
+    },
+    "P02C-CONFIG-cbs-settings": {
+      "ok": true,
+      "details": {
+        "engine_json": "C:\\dgps4-a39\\repo\\analysis\\metadata\\engine.json",
+        "default_game_ini_value": "8",
+        "value_is_8": true,
+        "default_game_ini_file_meta": {
+          "bytes": 52843,
+          "pak_method": 1,
+          "pak_usize": 52843,
+          "sha256": "186f5735ab6892844c82bda744f793a1d50d4d580d67b4abb608069d704d1881"
+        },
+        "global_ucas_meta": {
+          "bytes": 3485872,
+          "path": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.ucas",
+          "sha256": "40c9c3bb050cf4eaf2c863e80603dae1b67347465b276fccf5de6bcacef17412"
+        },
+        "generated_by": "tools/analyze_engine_metadata.py",
+        "classes_va_0x14447a580": [
+          {
+            "name": "CBS_Settings",
+            "record_name": "UCBS_Settings",
+            "kind": "object_class"
+          }
+        ],
+        "ok": true
+      }
+    }
+  },
+  "summary": {
+    "checks": 11,
+    "pass": 11,
+    "fail": 0,
+    "verdict": "PASS"
+  }
+}
