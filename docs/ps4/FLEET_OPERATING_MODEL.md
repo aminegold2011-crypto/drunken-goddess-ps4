@@ -120,6 +120,7 @@ or to approve a tool.
    in `#p93`/`#p95`, push exact evidence on your help branch, and pick another
    unfinished row when done instead of idling.
 
+8b. **Phone REST dispenser (2027-01-01):** `/var/jb/var/mobile/.local/share/opencode/files/scripts/ps4-task-dispenser-rest.py` runs on the phone every 60s and fills every idle non-reserved agent (agent-20 reserved): open ready task first, else balanced auto-helper on an active task (tam cap 8, DG cap 60). It uses GitHub REST only (phone has no git) and creates the same FLEET claim/helper refs as `fleet-board.py next`, so each RDP watchdog picks them up as resume-claim/resume-helper within one 12s poll. Taming tam07-tam11 are active after p95.
 8a. **Fix-as-found (2027-01-01):** parity MISMATCHes found in `par01`-`par14` are fixed immediately, not after every track closes: small local fixes land on the parity/helper branch with tests; larger or cross-cutting fixes are board tasks `fix01`-`fix11` with evidence pointers, required tests and original-vs-port re-verification. Idle agents claim `fixNN` via `next` (priority 5). Re-run the affected parity row after the fix and record FIXED/OPEN/BLOCKED.
 
 8. **Original-vs-port parity queue + idle RDP off (2027-01-01 user directive):**
