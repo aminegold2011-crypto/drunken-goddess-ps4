@@ -1152,6 +1152,7 @@ function Write-TaskMarkdown {
 ## Team rules
 
 - BIG TEAM SPLIT FOR p93/p95: read docs/ps4/P93_P95_BIG_TEAM_SPLIT.md on main and execute your assigned agent-number subtask row (6 squads; every agent has a concrete debug/review/compare-against-original-game deliverable). Announce in #p93/#p95, push exact evidence on your help-<task> branch, and take another unfinished row when done.
+- ORIGINAL-VS-PORT PARITY QUEUE (2027-01-01 user directive): the shared board now has par01-par14 open tasks. When your assigned task/row is finished, run fleet-board.py next, claim an open parity track or join one as helper, split rows Pxx-A..E per docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md, and compare the ORIGINAL game (C:\dgps4-cache\original) against the current port/candidate with real commands, hashes, outputs and mismatch lists to prove a faithful, truthful recompile. Never rubber-stamp. If the board has no assignable work left, the watchdog checkpoints and turns this RDP off cleanly instead of idling.
 - HELPERS MUST DEBUG + REVIEW + COMPARE AGAINST ORIGINAL GAME: every DG helper (including p93/p95) must debug the real recompile, cross-review owner/peer changes, and compare behavior, rendering, UI/scoring, audio/video, level/data, save-load and crash fixes against the original game cache (C:\dgps4-cache\original: exe dumps/pseudocode/xrefs, cooked data, WARP/original runtime traces, original media, goldens, p20 playthrough parity). Reproduce claims with real commands and push concrete bugs, mismatch lists, reviewed fixes and exact evidence on your help branch; never rubber-stamp packaging/gate checks or accept placeholders. Packaging/gate helpers are not exempt from original-game comparison.
 - WAVE 5: this is the REAL faithful reverse-engineered PS4 port using the original game assets and recovered original logic. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md. No clean-room guesses, placeholders, stub assets or invented formulas presented as complete.
 - You own your Windows RDP: full local admin control AND you may edit any repo files on your assigned branch and deliver with `python bin\ps4-git.py deliver`. Install and use any tool or app you want (Ghidra, IDA, Binary Ninja, r2, x64dbg, WinDbg, dnSpy, LLVM, Python/pip, Node/npm, Cargo, Java, ffmpeg, emulators, winget/choco/scoop, downloads, etc.) without asking permission; report exact versions/commands. Only limits: no iOS port, no original binaries/raw media or secrets in git, no main/force-push, no new repos/PRs.
@@ -1214,11 +1215,11 @@ function Start-BoardTaskSession {
     return "retry"
   }
   Mark-PreexistingEventsHandled -Svc $Svc -SessionId $sid -State $State
-  $teamNote = " Shared skills are installed in %USERPROFILE%\.config\opencode\skills (read relevant SKILL.md: ps4-fleet, faithful-reconstruction, session-continuity, task-progress); share folder / notes-memory baseline is synced from the coordinator phone into the repo at agent-kit\files, checked out at repo\agent-kit\files, and copied fresh into %USERPROFILE%\.local\share\opencode\files (real local copy; NOT restored across replacement RDPs, re-provisioned from the repo). ALL YOUR SEASONS (plural; previous seasons preserved) are saved externally in the repo under seasons\agent-<N>\history\<season-id>.md + .json with history\index.json and latest.md + .json (archive branch agent-<N>/session-log) before restarts, and fetched on a new RDP to .agent\session-log\latest.md + .json and .agent\session-log\history\: read them directly at startup if present and relevant (NOT injected into OpenCode session DB); list seasons with python bin\session_archive.py list --agent <N> and read any previous season with python bin\session_archive.py read --agent <N> --season <id|latest>; current task is always TASK.md. Keep progress in repo\ and .agent\progress\ so it survives a replacement RDP. COMPLETE THE RECOMPILE NOW: ALL 60 agents must finish the Drunken Goddess Reflux PS4 recompile/final build (Wave 5) - complete every remaining DG board task/helper (including p93 single-file PKG, p95 final release gate and the PS4 crash fix) and do not stop until the final verified package is delivered; Taming paused. BIG TEAM SPLIT for p93/p95: docs/ps4/P93_P95_BIG_TEAM_SPLIT.md on main maps every agent to a concrete debug/review/compare-against-original-game subtask row - read your row, announce in #p93/#p95, and push evidence. HELPERS: every DG helper (including p93/p95) must debug the real recompile, review owner/peer changes, and compare behavior/assets against the original game (C:\dgps4-cache\original exe dumps/pseudocode, cooked data, WARP/original traces, goldens, playthrough parity), reproducing claims with real commands; never rubber-stamp or pass placeholders. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md. YOU OWN YOUR RDP: full local admin control - install/use any tool or app, edit repo files on your branch and deliver with ps4-git.py. You also control peer RDPs over Tailscale SSH (ssh agent-<M> or ssh RDP@agent-<M>, key/config in C:\ProgramData\opencode\fleet): use them for parallel runs/tests/debugging, fix/unblock peers stuck or limited (repair their OpenCode/RDP), and assign tasks/subtasks to other RDP agents. Talk to peers: python bin\fleet-talk.py say `"role/status`" --thread roster ; python bin\fleet-talk.py read --to-me --limit 20 ; task threads/DMs; pick your own tasks from the board, request/offer help, split long tasks across agents. Choose whatever OpenCode model you want per task (write providerID/id/variant JSON to .agent\model.json or switch in the TUI). CRITICAL USER CRASH REPORT: the gofile interim TEST-ONLY package https://gofile.io/d/izfkEH6A (TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg, 2,783,248,384 B, sha256 6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191) keeps giving a crash error on PS4 - diagnose the exact cause and make sure it is fixed and verified in the final version. If the provider hits its free limit, the watchdog saves all seasons to repo seasons/, checkpoints repo/work/.agent progress and dispatches a brand-new RDP for this agent - keep durable progress in git branches, repo\ and .agent\progress\. If no open task is ready, fleet-board.py next auto-joins you as HELPER on an active task (owners: use request-help and split concrete subtasks). No clean-room guesses, placeholders or fake assets."
+  $teamNote = " Shared skills are installed in %USERPROFILE%\.config\opencode\skills (read relevant SKILL.md: ps4-fleet, faithful-reconstruction, session-continuity, task-progress); share folder / notes-memory baseline is synced from the coordinator phone into the repo at agent-kit\files, checked out at repo\agent-kit\files, and copied fresh into %USERPROFILE%\.local\share\opencode\files (real local copy; NOT restored across replacement RDPs, re-provisioned from the repo). ALL YOUR SEASONS (plural; previous seasons preserved) are saved externally in the repo under seasons\agent-<N>\history\<season-id>.md + .json with history\index.json and latest.md + .json (archive branch agent-<N>/session-log) before restarts, and fetched on a new RDP to .agent\session-log\latest.md + .json and .agent\session-log\history\: read them directly at startup if present and relevant (NOT injected into OpenCode session DB); list seasons with python bin\session_archive.py list --agent <N> and read any previous season with python bin\session_archive.py read --agent <N> --season <id|latest>; current task is always TASK.md. Keep progress in repo\ and .agent\progress\ so it survives a replacement RDP. COMPLETE THE RECOMPILE NOW: ALL 60 agents must finish the Drunken Goddess Reflux PS4 recompile/final build (Wave 5) - complete every remaining DG board task/helper (including p93 single-file PKG, p95 final release gate and the PS4 crash fix) and do not stop until the final verified package is delivered; Taming paused. BIG TEAM SPLIT for p93/p95: docs/ps4/P93_P95_BIG_TEAM_SPLIT.md on main maps every agent to a concrete debug/review/compare-against-original-game subtask row - read your row, announce in #p93/#p95, and push evidence. HELPERS: every DG helper (including p93/p95) must debug the real recompile, review owner/peer changes, and compare behavior/assets against the original game (C:\dgps4-cache\original exe dumps/pseudocode, cooked data, WARP/original traces, goldens, playthrough parity), reproducing claims with real commands; never rubber-stamp or pass placeholders. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md. YOU OWN YOUR RDP: full local admin control - install/use any tool or app, edit repo files on your branch and deliver with ps4-git.py. You also control peer RDPs over Tailscale SSH (ssh agent-<M> or ssh RDP@agent-<M>, key/config in C:\ProgramData\opencode\fleet): use them for parallel runs/tests/debugging, fix/unblock peers stuck or limited (repair their OpenCode/RDP), and assign tasks/subtasks to other RDP agents. Talk to peers: python bin\fleet-talk.py say `"role/status`" --thread roster ; python bin\fleet-talk.py read --to-me --limit 20 ; task threads/DMs; pick your own tasks from the board, request/offer help, split long tasks across agents. Choose whatever OpenCode model you want per task (write providerID/id/variant JSON to .agent\model.json or switch in the TUI). CRITICAL USER CRASH REPORT: the gofile interim TEST-ONLY package https://gofile.io/d/izfkEH6A (TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg, 2,783,248,384 B, sha256 6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191) keeps giving a crash error on PS4 - diagnose the exact cause and make sure it is fixed and verified in the final version. If the provider hits its free limit, the watchdog saves all seasons to repo seasons/, checkpoints repo/work/.agent progress and dispatches a brand-new RDP for this agent - keep durable progress in git branches, repo\ and .agent\progress\. If no open task is ready, fleet-board.py next auto-joins you as HELPER on an active task (owners: use request-help and split concrete subtasks). PARITY QUEUE (2027-01-01): when your assigned task/row is done, claim/join an open par01-par14 track via fleet-board.py next, split rows per docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md, and compare the original game (C:\\dgps4-cache\\original) against the port with real commands/hashes/mismatches; if no board work is assignable the watchdog turns this RDP off cleanly (no idle RDP). No clean-room guesses, placeholders or fake assets."
   if ([bool]$Task.helper) {
-    $prompt = "You are agent-$($script:AgentNumber) assigned as HELPER on task $($Task.taskId) - $($Task.title). Read TASK.md in $($script:WorkDir) first, follow AGENTS.md, create branch $($Task.branch) with ps4-git.py start-task $($script:AgentNumber) $($Task.taskId) --helper, do the work in repo\, write $($Task.report), push with ps4-git.py deliver, then run fleet-board.py helper-done $($Task.taskId) --agent $($script:AgentNumber) after validation passes. Read docs/ps4/P93_P95_BIG_TEAM_SPLIT.md for your assigned agent-number p93/p95 subtask row. Do not modify main or other agents' work. Also debug and review the real recompile and compare behavior/assets against the original game with real commands; report concrete bugs/mismatches/fixes and never rubber-stamp." + $teamNote
+    $prompt = "You are agent-$($script:AgentNumber) assigned as HELPER on task $($Task.taskId) - $($Task.title). Read TASK.md in $($script:WorkDir) first, follow AGENTS.md, create branch $($Task.branch) with ps4-git.py start-task $($script:AgentNumber) $($Task.taskId) --helper, do the work in repo\, write $($Task.report), push with ps4-git.py deliver, then run fleet-board.py helper-done $($Task.taskId) --agent $($script:AgentNumber) after validation passes. Read docs/ps4/P93_P95_BIG_TEAM_SPLIT.md for your assigned agent-number p93/p95 subtask row. Do not modify main or other agents' work. For par01-par14 tasks read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md and execute one concrete Pxx row with real original-vs-port comparison evidence. Also debug and review the real recompile and compare behavior/assets against the original game with real commands; report concrete bugs/mismatches/fixes and never rubber-stamp." + $teamNote
   } else {
-    $prompt = "You are agent-$($script:AgentNumber) assigned OWNER of task $($Task.taskId) - $($Task.title). Read TASK.md in $($script:WorkDir) first, follow AGENTS.md, create/checkout branch $($Task.branch) with ps4-git.py start-task $($script:AgentNumber) $($Task.taskId), do the work in repo\, write final report $($Task.report), push with ps4-git.py deliver, then run fleet-board.py done $($Task.taskId) --agent $($script:AgentNumber) after validation passes. Split concrete debug/review/compare-against-original-game subtasks to your helpers per docs/ps4/P93_P95_BIG_TEAM_SPLIT.md. Work autonomously, verify with real commands, and do not stop until done is recorded (or report a concrete blocker with request-help)." + $teamNote
+    $prompt = "You are agent-$($script:AgentNumber) assigned OWNER of task $($Task.taskId) - $($Task.title). Read TASK.md in $($script:WorkDir) first, follow AGENTS.md, create/checkout branch $($Task.branch) with ps4-git.py start-task $($script:AgentNumber) $($Task.taskId), do the work in repo\, write final report $($Task.report), push with ps4-git.py deliver, then run fleet-board.py done $($Task.taskId) --agent $($script:AgentNumber) after validation passes. Split concrete debug/review/compare-against-original-game subtasks to your helpers per docs/ps4/P93_P95_BIG_TEAM_SPLIT.md (for par01-par14 tracks split the Pxx-A..E rows in docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md). Work autonomously, verify with real commands, and do not stop until done is recorded (or report a concrete blocker with request-help)." + $teamNote
   }
   # Visible freshness marker: the restored task prompt is otherwise identical on
   # every fresh RDP, which makes a new session look like the old transcript.
@@ -1365,11 +1366,17 @@ function Initialize-SimpleSession {
   return "started"
 }
 
+function Get-BoardWatchdogAction {
+  try {
+    $r = Invoke-Board -BoardArgs @("watchdog-info", "--agent", [string]$script:AgentNumber)
+    $info = Get-JsonObjectFromText -Text $r.Output
+    if ($info -and $info.action) { return [string]$info.action }
+  } catch {}
+  return ""
+}
+
 function Get-BoardAllDone {
-  $r = Invoke-Board -BoardArgs @("watchdog-info", "--agent", [string]$script:AgentNumber)
-  $info = Get-JsonObjectFromText -Text $r.Output
-  if ($info -and ([string]$info.action -eq "all_done")) { return $true }
-  return $false
+  return ((Get-BoardWatchdogAction) -eq "all_done")
 }
 
 function Try-AdoptBoardWork {
@@ -1382,12 +1389,25 @@ function Try-AdoptBoardWork {
     if ($res -eq "started") { return "started" }
     return "wait"
   }
-  if (Get-BoardAllDone) {
-    Write-Log "All board tasks are done and no help requests remain; archiving session and requesting shutdown."
+  $action = Get-BoardWatchdogAction
+  if ($action -eq "all_done") {
+    Write-Log "All board tasks are done and no help requests remain; archiving session + checkpoint and requesting shutdown."
     [void](Invoke-SessionArchive -Reason "all_tasks_done" -Retries 1)
+    [void](Invoke-CheckpointSave -Reason "all_tasks_done" -Retries 1)
     $State.shutdownRequested = $true
     Save-WatchdogState -State $State
     Request-Shutdown -Reason "all_tasks_done"
+    return "stop"
+  }
+  if ($action -eq "watch") {
+    # User directive 2027-01-01: no idle RDPs. The board has no open/helper work
+    # assignable to this agent; checkpoint and turn this RDP off cleanly.
+    Write-Log "No board work assignable to agent-$($script:AgentNumber) (watchdog action=watch); archiving session + checkpoint and requesting shutdown (no idle RDP)."
+    [void](Invoke-SessionArchive -Reason "no_assignable_work" -Retries 1)
+    [void](Invoke-CheckpointSave -Reason "no_assignable_work" -Retries 1)
+    $State.shutdownRequested = $true
+    Save-WatchdogState -State $State
+    Request-Shutdown -Reason "no_assignable_work"
     return "stop"
   }
   return "wait"
@@ -1430,12 +1450,20 @@ function Advance-AfterTask {
   }
   $script:WaitingForWork = $true
   $script:LastBoardPoll = Get-Date
-  if (Get-BoardAllDone) {
-    Write-Log "All board tasks are done; archiving session and requesting shutdown."
-    [void](Invoke-SessionArchive -Reason "all_tasks_done" -Retries 1)
+  $action = Get-BoardWatchdogAction
+  if ($action -eq "all_done" -or $action -eq "watch") {
+    if ($action -eq "all_done") {
+      $why = "all_tasks_done"
+      Write-Log "All board tasks are done; archiving session + checkpoint and requesting shutdown."
+    } else {
+      $why = "no_assignable_work"
+      Write-Log "No board work assignable to agent-$($script:AgentNumber) (watchdog action=watch); archiving session + checkpoint and requesting shutdown (no idle RDP)."
+    }
+    [void](Invoke-SessionArchive -Reason $why -Retries 1)
+    [void](Invoke-CheckpointSave -Reason $why -Retries 1)
     $State.shutdownRequested = $true
     Save-WatchdogState -State $State
-    Request-Shutdown -Reason "all_tasks_done"
+    Request-Shutdown -Reason $why
     $script:StopWatchdog = $true
   } else {
     Write-Log "No board work available right now; entering standby and polling every $($script:BoardPollSeconds)s."
