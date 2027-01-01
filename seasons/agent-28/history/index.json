@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-28",
   "branch": "agent-28/session-log",
-  "latest": "20270101T025913Z-sesd30e6",
-  "updated_at": "2027-01-01T02:59:13Z",
+  "latest": "20270101T032927Z-sesd30ce",
+  "updated_at": "2027-01-01T03:29:28Z",
   "seasons": [
     {
       "id": "20261231T134116Z-sesd33aa",
@@ -88,6 +88,20 @@
       "json": "history/20270101T025913Z-sesd30e6.json",
       "md_bytes": 514031,
       "json_bytes": 552992
+    },
+    {
+      "id": "20270101T032927Z-sesd30ce",
+      "archived_at": "2027-01-01T03:29:27Z",
+      "session_id": "ses_d30ce46d0ffezHcLw4YJ0H575i",
+      "title": "fix06 synthetic path and PS4 crash",
+      "reason": "free_limit_replace",
+      "run_id": "53075851671",
+      "session_updated": "2027-01-01T03:29:26Z",
+      "message_count": 142,
+      "md": "history/20270101T032927Z-sesd30ce.md",
+      "json": "history/20270101T032927Z-sesd30ce.json",
+      "md_bytes": 1461772,
+      "json_bytes": 1542052
     }
   ]
 }
