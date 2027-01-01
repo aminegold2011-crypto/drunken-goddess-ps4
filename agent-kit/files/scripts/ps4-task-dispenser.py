@@ -95,8 +95,13 @@ def api(tok, method, path, body=None, timeout=25, retries=3):
                 parsed = json.loads(raw) if raw.strip() else None
             except Exception:
                 parsed = raw
-            # 4xx (except rate-limit 403/429) are terminal for this call
+            # 4xx (except rate-limit 403/429) are terminal for this call.
+            # A 403 "account was suspended" is also terminal: retrying wastes
+            # 3 calls + 6s every loop while the account stays suspended.
             if e.code in (400, 404, 409, 422):
+                return e.code, parsed, dict(e.headers)
+            if (e.code == 403 and isinstance(parsed, dict)
+                    and "suspended" in str(parsed.get("message", "")).lower()):
                 return e.code, parsed, dict(e.headers)
             last = (e.code, parsed)
         except Exception as e:
@@ -211,8 +216,15 @@ def fetch_board(state, tok):
 
 
 def active_agents():
-    """Agents with queued/in-progress windows-rdp runs across the 3 fleets."""
+    """Agents with queued/in-progress windows-rdp runs across reachable fleets.
+
+    Suspended fleet accounts (403 "Your account was suspended") are skipped:
+    only canonical agents 41-60 remain dispatchable. Keep the old conservative
+    all-60 fallback only when every fleet lookup failed (e.g. network outage),
+    never when at least one fleet answered.
+    """
     out = set()
+    reachable = 0
 
     def one(entry):
         repo, tpath, rng = entry
@@ -220,8 +232,10 @@ def active_agents():
         res = set()
         status, data, _h = api(tok, "GET", "/repos/" + repo +
                                "/actions/workflows/windows-rdp.yml/runs?per_page=100")
+        if status == 403 and isinstance(data, dict) and "suspended" in str(data.get("message", "")).lower():
+            return None, "suspended"
         if status != 200 or not isinstance(data, dict):
-            return None
+            return None, "error"
         for r in data.get("workflow_runs", []):
             if r.get("status") not in ("in_progress", "queued", "waiting", "pending", "requested"):
                 continue
@@ -232,14 +246,16 @@ def active_agents():
             # API worked but no active run titles matched; treat whole fleet active
             # so we never starve idle agents waiting on known-live RDPs.
             res.update(rng)
-        return res
+        return res, "ok"
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
-        for res in ex.map(one, FLEETS):
+        for res, state in ex.map(one, FLEETS):
             if res:
                 out.update(res)
-    if len(out) < 10:
-        out = set(range(1, 61))
+            if state == "ok":
+                reachable += 1
+    if reachable == 0:
+        return set(range(1, 61))
     return out
 
 
