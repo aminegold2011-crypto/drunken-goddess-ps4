@@ -98,13 +98,13 @@ DG_TEST(r15_full_round_scenario_golden) {
     //  * fix12 F3/F4 (a13): BustPlayer StartCoinFlip -> WB_CoinFlip waits for
     //    OnPressed (kCoinFlipPressed 1023) -> WB_CoinFlipResult + WaitDelay
     //    2.0 -> T24/T25; adds 120 ticks and 21 rows -> 598 entries / 153 ticks,
-    //    hash ef22a5309b82f4c4.
+    //    hash cceae237e5051ddf.
     //  * a48 LP residual: reset_progress_for_new_game recomputes LP from the
     //    DT row (lp=0) instead of the old hard-coded lp=3.
     //  * T26 reward from the decoded AddCoinBattleWin command: turn-4 Fam
     //    118/6, excess 112, alcohol score 120, rule 1 x2 => base=800
     //    coins=1600 (coin 0->1600), matching the recovered p07/p86 model.
-    DG_CHECK_EQ(first.trace_hash, std::string("ef22a5309b82f4c4"));
+    DG_CHECK_EQ(first.trace_hash, std::string("cceae237e5051ddf"));
     DG_CHECK_EQ(second.trace_hash, first.trace_hash);
     DG_CHECK_EQ(first.trace_text, second.trace_text);
     DG_CHECK_EQ(first.visited_states, second.visited_states);
@@ -204,8 +204,8 @@ DG_TEST(r15_full_round_scenario_golden) {
     DG_CHECK_EQ(other_seed.ticks, 153ULL);
     DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(598));
     // Seed 12345 golden on the combined superset (598 entries / 153 ticks,
-    // hash 26a32c240b57c95e; pre-a13 577-entry a53 hash was 38aade8232eb8e72).
-    DG_CHECK_EQ(other_seed.trace_hash, std::string("26a32c240b57c95e"));
+    // hash 3125f8a0ffcb1ae5; pre-a13 577-entry a53 hash was 38aade8232eb8e72).
+    DG_CHECK_EQ(other_seed.trace_hash, std::string("3125f8a0ffcb1ae5"));
     DG_CHECK(other_seed.trace_hash != first.trace_hash);
     DG_CHECK(other_seed.trace_text != first.trace_text);
     const ScenarioResult other_seed_again = run_full_round_scenario(12345);

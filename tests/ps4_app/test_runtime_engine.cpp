@@ -199,8 +199,8 @@ int main() {
   // CS_EVENT_010_00 (fresh save fam_won=false -> MarkFamWon=true -> original
   // SwitchValue @4546 true branch) instead of the old pair (57 -> 56), and
   // the combined superset trace (a13 async BustPlayer coin flip + a48 LP
-  // residual) is 598 entries / 153 ticks with hash ef22a5309b82f4c4.
-  CHECK_STR(status.gameplay_trace_hash, std::string("ef22a5309b82f4c4"));
+  // residual) is 598 entries / 153 ticks with hash cceae237e5051ddf.
+  CHECK_STR(status.gameplay_trace_hash, std::string("cceae237e5051ddf"));
   CHECK_EQ(status.gameplay_script_executions, 56);
   // fix12 helper agent-49 round 2: the default StoryScriptRunner condition
   // evaluator reads a dg::event_runtime RuntimeState (game_level=1,

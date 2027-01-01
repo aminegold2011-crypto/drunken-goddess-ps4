@@ -810,12 +810,25 @@ struct BattleCoinFlowPlan {
   bool known_script = false;
   bool runs_add_coin_battle_win = false; // unresolved BP_ChobiCommand_AddCoinBattleWin_C
   bool runs_hide_coin_ui = false;
+  // Decoded BP_ChobiCommand_HideCoinUI_C export count in the script's top-level
+  // execution order: CS_Battle_Win #53 (1), CS_Battle_Draw #30 (1),
+  // CS_EVENT_010_00 #20 and #41 (2), CS_Search_GetKey_Gold/Silver #10 (1).
+  // The command itself enumerates WB_MainGame_C and calls the WB_MainGame
+  // "Out Coin UI" function (ubergraph pc15 -> WB_Coin.End()), i.e. it ends the
+  // coin widget, not the whole HUD.
+  int hide_coin_ui_count = 0;
   bool runs_restart_main_game = false;
   bool runs_start_search_mode = false;
   bool start_search_mode_win = false;
   bool direct_script_coin_amount = false;
   int direct_coin_amount = 0; // CS_Search_Rabbit AddCoin 50
+  // Decoded top-level result-script commands: ShowOverkillBonus is nested
+  // behind the recovered FamOverkill If (CS_Battle_Win If_9, CS_EVENT_010_00
+  // If_1, CS_EVENT_110_00 ShowOverkillBonus_0). HideOverkillBonus is a
+  // separate unconditional top-level command (CS_Battle_Win #54,
+  // CS_EVENT_010_00 #21; absent from CS_EVENT_110_00), so it has its own flag.
   bool runs_show_overkill_bonus = false;
+  bool runs_hide_overkill_bonus = false;
   bool runs_show_level_up = false;
   bool coin_award_unresolved = true;
   std::vector<ScoringEvent> events;

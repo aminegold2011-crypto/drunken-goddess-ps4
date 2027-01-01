@@ -374,12 +374,12 @@ int main() {
   // Combined superset golden (a4/a60/a13/a53/a18/a48) on p95 merged + fix12
   // (p20 recovered bar rules/state machine + p86 scoring + p87 level runtime
   // + P03-C overkill wiring + F1/F2/F5/F7): 598 trace entries, 153 ticks,
-  // hash ef22a5309b82f4c4. The 577-entry / 32-tick a53 F2 tree
+  // hash cceae237e5051ddf. The 577-entry / 32-tick a53 F2 tree
   // (c98f26a4ad3313af) gains a13's async BustPlayer StartCoinFlip ->
   // kCoinFlipPressed -> WB_CoinFlipResult -> WaitDelay(2.0 s) chain (+120
   // ticks, +21 rows); a48's reset_progress_for_new_game row recomputes lp=0.
   CHECK(round.trace.size() == 598);
-  CHECK(round.trace_hash == std::string("ef22a5309b82f4c4"));
+  CHECK(round.trace_hash == std::string("cceae237e5051ddf"));
   CHECK(round.visited_states.size() == 15);
   CHECK(round.visited_states.front() == std::string("MapEntry"));
   CHECK(round.visited_states.back() == std::string("GameOver"));

@@ -9,7 +9,7 @@ against the recovered p86 evidence:
   hand_limit 2, level 1, max_level 20) and real localized English labels.
 * bar round session golden: ``run_full_round_scenario(20261229)`` must match
   the combined superset pins (598 entries, 153 ticks, trace hash
-  ef22a5309b82f4c4; seed 12345 => 598 entries / 26a32c240b57c95e; a13 async
+  cceae237e5051ddf; seed 12345 => 598 entries / 3125f8a0ffcb1ae5; a13 async
   BustPlayer coin flip + a53 corrected MarkFamWon polarity; agent-53
   corrected agent-25's inverted MarkFamWon polarity, which produced the
   previous 9f4a407c8322093e / c8e8f9c22cebcee7). fix12
@@ -66,11 +66,11 @@ AUDIT_VERSION = "p20-agent47-scoring-flow-v1"
 #  * tests/gameplay/test_scoring.cpp (lv1 level_stat_rows == 4 descriptors)
 #  * tests/scoring_ui/test_scoring_ui.cpp (bind_game_over status_rows == 4)
 #  * tests/gameplay/test_main_game_session_scenario.cpp (598 entries, 153 ticks,
-#    trace_hash ef22a5309b82f4c4; seed 12345 -> 598 / 26a32c240b57c95e)
-P86_SESSION_TRACE_HASH = "ef22a5309b82f4c4"
+#    trace_hash cceae237e5051ddf; seed 12345 -> 598 / 3125f8a0ffcb1ae5)
+P86_SESSION_TRACE_HASH = "cceae237e5051ddf"
 P86_SESSION_ENTRIES = 598
 P86_SESSION_TICKS = 153
-P86_SEED12345_HASH = "26a32c240b57c95e"
+P86_SEED12345_HASH = "3125f8a0ffcb1ae5"
 P86_SEED12345_ENTRIES = 598
 
 DIFFICULTY_SELECTED = {
@@ -492,7 +492,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--session-trace-hash", default=P86_SESSION_TRACE_HASH,
         help="expected r15 session trace hash (default: current merged "
-             "combined p95+fix12 golden ef22a5309b82f4c4 (a13 async coin flip + "
+             "combined p95+fix12 golden cceae237e5051ddf (a13 async coin flip + "
              "a53 polarity); "
              "pass an older golden "
              "such as f142f4eacaa64e57 only when auditing that older trace)")

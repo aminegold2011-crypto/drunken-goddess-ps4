@@ -312,7 +312,7 @@ DG_TEST(agent20_resume_search_mode_is_not_a_start_request) {
 // merged-tree snapshot observed at delivery was: trace 568 entries
 // aa251774ca587d40; on the combined superset (a13 async BustPlayer coin flip
 // + a53 corrected F2 polarity + a60/a4/a18/a48) the fresh-save round is 598
-// entries / 153 ticks / ef22a5309b82f4c4, 56 executions, 974 commands, 658
+// entries / 153 ticks / cceae237e5051ddf, 56 executions, 974 commands, 658
 // events / 333 routed / 0 unrouted (CS_Battle_Win is not run at T26 under the
 // corrected MarkFamWon polarity; W1 overkill proof on the round is
 // CS_EVENT_010_00's If_1: 1 ShowOverkillBonus + 2 TiltBoard), 78 dialogue, 54

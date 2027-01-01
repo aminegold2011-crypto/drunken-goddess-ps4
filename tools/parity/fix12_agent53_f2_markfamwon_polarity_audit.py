@@ -414,7 +414,16 @@ def audit_port(repo: Path, audit: Audit, kismet_mapping) -> dict:
     )
     if block is None:
         return {}
-    sample_idx = block.find("const bool newly_fam_won = !ctx.progress->fam_won();")
+    # Round-3 combined tree: agent-25 r3 Kismet gate (bIsRecoverCoinFlip)
+    # renamed the sampled bool to newly_won; agent-53's standalone branch used
+    # newly_fam_won. Both name the MarkFamWon return value (newly won 0->1).
+    import re as _re
+    m = _re.search(
+        r"const bool (newly_fam_won|newly_won) = !ctx\.progress->fam_won\(\);",
+        block,
+    )
+    var = m.group(1) if m else "newly_fam_won"
+    sample_idx = m.start() if m else -1
     mark_idx = block.find("ctx.progress->mark_fam_won();")
     audit.add(
         "port.newly_won_sampled_before_mark",
@@ -422,15 +431,15 @@ def audit_port(repo: Path, audit: Audit, kismet_mapping) -> dict:
         and block.count("ctx.progress->mark_fam_won()") == 1,
         "sampling !fam_won() immediately before the single mark_fam_won() call",
         expected="sample_index < mark_index",
-        actual=f"sample={sample_idx} mark={mark_idx}",
+        actual=f"sample={sample_idx} mark={mark_idx} var={var}",
     )
     selector_ok = (
-        'newly_fam_won ? "CS_EVENT_010_00" : "CS_Battle_Win"' in block
+        f'{var} ? "CS_EVENT_010_00" : "CS_Battle_Win"' in block
     )
     audit.add(
         "port.selector_newly_won_true_cs_event_010_00",
         selector_ok,
-        'script_id = newly_fam_won ? "CS_EVENT_010_00" : "CS_Battle_Win"',
+        f'script_id = {var} ? "CS_EVENT_010_00" : "CS_Battle_Win"',
     )
     inverted_patterns = [
         'was_fam_won ? "CS_EVENT_010_00"',
@@ -446,8 +455,19 @@ def audit_port(repo: Path, audit: Audit, kismet_mapping) -> dict:
     )
     audit.add(
         "port.trace_uses_markfamwon_return",
-        '"MarkFamWon=" + bool_text(newly_fam_won)' in block,
+        f'"MarkFamWon=" + bool_text({var})' in block,
         'script_select trace records MarkFamWon=<newly won> -> <script>',
+    )
+    # agent-25 r3 / a30 Kismet gate: WB_CoinFlip_C @4963 is created only on
+    # the bIsRecoverCoinFlip=true Start CoinFlip @6153 path, not the default
+    # Bust -> MarkFamWon -> RunScriptAsync path.
+    audit.add(
+        "port.recover_coin_flip_gate_present",
+        "if (ctx.b_is_recover_coin_flip)" in block
+        and block.count('show_widget("WB_CoinFlip")') == 1,
+        "bIsRecoverCoinFlip gate owns the only WB_CoinFlip show_widget call",
+        expected=1,
+        actual=block.count('show_widget("WB_CoinFlip")'),
     )
     port_mapping = None
     if selector_ok:

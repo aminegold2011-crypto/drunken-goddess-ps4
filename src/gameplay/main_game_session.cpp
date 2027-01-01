@@ -2342,30 +2342,40 @@ int award_victory_coin(SessionContext& ctx, std::string_view state, std::uint64_
                "amount=" + std::to_string(reward.coins) + " coin=" +
                    std::to_string(before_coin) + "->" + std::to_string(after_coin));
     if (ctx.presentation) {
+        // BP_ChobiCommand_AddCoinBattleWin_C: Pop Coin UI (WB_MainGame::Pop
+        // Coin UI ubergraph pc60 = WB_Coin.Start) -> Delay(0.5) ->
+        // CalcVictoryCoinReward -> AddCoin(reward). The host performs the
+        // award synchronously and mirrors the coin count-up through
+        // update_coin_display. It must not play CurveFloat_WinItemDrop:
+        // TimelineFloat_WinItemDrop @3758 sits in the Start Select Reward Item
+        // @7302 subgraph (never called internally), not on the
+        // AddCoinBattleWin / CS_Battle_Draw / CS_Battle_Win path.
         ctx.presentation->update_coin_display(before_coin, after_coin);
-        // fix12 agent-4: no CurveFloat_WinItemDrop here. The original timeline
-        // (TimelineFloat @3758 in GA_MainGameState_BustBartender, a46 CFG
-        // digest) runs inside "Start Select Reward Item" @7302 to drop the
-        // spawned BP_SkillItem reward actors, not in CalcVictoryCoinReward
-        // @1596 / AddCoin @1646 nor in BP_ChobiCommand_AddCoinBattleWin_C
-        // (Pop Coin UI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin).
     }
     return reward.coins;
 }
 
 // Decoded result-script command effects shared by the BustBartender result
 // scripts (CS_Battle_Win / CS_EVENT_010_00) and CS_Battle_Draw (BustBoth).
-// The command booleans come from scoring::plan_battle_coin_flow (decoded
-// event_scripts.json / event_handler_contract.json), never host guesses:
-//   * ShowOverkillBonus / HideOverkillBonus -> WB_OverkillBonus
-//     (ShowOverkillBonus sits behind the decoded FamOverkill If, so it only
-//     shows when ctx.overkill_excess > 0; HideOverkillBonus is unconditional).
+// The command booleans/counts come from scoring::plan_battle_coin_flow
+// (decoded event_scripts.json / event_scripts_decoded.json), never host
+// guesses:
+//   * ShowOverkillBonus -> WB_OverkillBonus (nested behind the decoded
+//     FamOverkill If: CS_Battle_Win If_9 @25, CS_EVENT_010_00 If_1 @7; it
+//     only shows when ctx.overkill_excess > 0).
 //   * AddCoinBattleWin -> Pop Coin UI -> Delay(0.5) -> CalcVictoryCoinReward
 //     -> AddCoin(reward) (awarded once, see award_victory_coin).
-//   * HideCoinUI -> WB_MainGame_C Out Coin UI() (decoded
-//     BP_ChobiCommand_HideCoinUI_C: GetAllWidgetsOfClass(WB_MainGame_C) ->
-//     Array_IsNotEmpty -> Array_Get[0] -> local virtual Out Coin UI(); NOT a
-//     hide_widget(WB_MainGame)).
+//   * HideCoinUI -> BP_ChobiCommand_HideCoinUI_C enumerates
+//     GetAllWidgetsOfClass(WB_MainGame_C), takes [0] and calls its
+//     "Out Coin UI" function; WB_MainGame::Out Coin UI ubergraph pc15 is
+//     WB_Coin.End() — it ends/collapses the coin widget, NOT the whole
+//     WB_MainGame HUD. CS_EVENT_010_00 carries two HideCoinUI commands
+//     (export orders 20 and 41) with HideOverkillBonus #21 in between;
+//     CS_Battle_Win #53, CS_Battle_Draw #30 and CS_Search_GetKey_* #10 have
+//     one each.
+//   * HideOverkillBonus -> WB_OverkillBonus (unconditional top-level command
+//     in CS_Battle_Win #54 / CS_EVENT_010_00 #21; absent from CS_EVENT_110_00,
+//     so it uses its own plan flag and is not tied to ShowOverkillBonus).
 //   * ShowLevelUp -> WB_LevelUpOk result dialog.
 //   * StartSearchMode(win) -> SearchModeService::start(win, false).
 void apply_battle_result_script_commands(SessionContext& ctx, std::string_view state,
@@ -2382,17 +2392,28 @@ void apply_battle_result_script_commands(SessionContext& ctx, std::string_view s
                    "AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin");
         award_victory_coin(ctx, state, tick);
     }
-    if (plan.runs_hide_coin_ui) {
+    const int hide_coin_runs =
+        plan.hide_coin_ui_count > 0 ? plan.hide_coin_ui_count
+                                    : (plan.runs_hide_coin_ui ? 1 : 0);
+    auto run_hide_coin_ui = [&]() {
         ctx.record("script_command", state, tick, "HideCoinUI");
         if (ctx.presentation) {
+            // WB_MainGame::Out Coin UI ubergraph pc15 -> WB_Coin.End();
+            // modeled by the dedicated out_coin_ui sink (agent-4).
             ctx.presentation->out_coin_ui("WB_MainGame");
         }
+    };
+    if (hide_coin_runs > 0) {
+        run_hide_coin_ui();
     }
-    if (plan.runs_show_overkill_bonus) {
+    if (plan.runs_hide_overkill_bonus) {
         ctx.record("script_command", state, tick, "HideOverkillBonus");
         if (ctx.presentation) {
             ctx.presentation->hide_widget("WB_OverkillBonus");
         }
+    }
+    for (int i = 1; i < hide_coin_runs; ++i) {
+        run_hide_coin_ui();
     }
     if (plan.runs_show_level_up) {
         ctx.record("script_command", state, tick, "ShowLevelUp");
@@ -2428,44 +2449,101 @@ public:
         begin_gameplay_state(ctx, StateIndex::BustBartender, sm);
         ctx.last_bust_outcome = "BustBartender";
 
-        // fix12 F2 (agent-23/agent-46 Kismet evidence, original
-        // GA_MainGameState_BustBartender): K2_ActivateAbility @6117 gate ->
-        // Bust @6909 -> @4319 PlayerProgress->MarkFamWon() @4349 ->
-        // SwitchValue @4546 selects exactly ONE script. Original MarkFamWon
-        // impl 0x144e0d530 (thunk 0x144d248f0, BCS_PlayerProgressSubsystem
-        // name->exec table 0x7918510 entry #101) returns TRUE iff it newly set
-        // save bFamWon (+0x1b8) 0->1, FALSE when already set (reset
-        // 0x144e106f0 clears +0x1b8); @4391 Temp_bool_Variable =
-        // MarkFamWon_ReturnValue; SwitchValue: true -> CS_EVENT_010_00
-        // (@4410), false -> CS_Battle_Win (@4429). Hence FIRST win
-        // (fam_won false before the call -> MarkFamWon=true) runs
-        // CS_EVENT_010_00 and a repeat win (already fam_won -> MarkFamWon=
-        // false) runs CS_Battle_Win (fix12 agent-53 polarity correction of
-        // agent-25 0bec5b2a) -> RunScriptAsync @4546 ->
-        // Activate @4926 -> Create WB_CoinFlip_C @4963 + AddToViewport(0)
-        // @5035. CalcVictoryCoinReward @1596 / AddCoin @1646 / Delay(3.0)
-        // @1687 / Out Coin UI @1485 / OnPressedAccept @1521 live in the later
-        // coin-UI continuation, so no coin is awarded before the script runs.
-        // The port drives that continuation from the script completion
-        // callback (a23 lifecycle probe contract) and executes the decoded
-        // result-script commands through scoring::plan_battle_coin_flow.
-        // Original MarkFamWon() returns true iff bFamWon was 0 before the call
-        // (newly won). Port ProgressService::mark_fam_won() keeps its void
-        // interface (a23 lifecycle probe overrides it), so model the return
-        // value by sampling fam_won() immediately before the call.
-        const bool newly_fam_won = !ctx.progress->fam_won();
-        ctx.progress->mark_fam_won();
-        ctx.record("mark_fam_won", name(), sm.tick_index(), "fam_won=true");
-        const std::string script_id =
-            newly_fam_won ? "CS_EVENT_010_00" : "CS_Battle_Win";
-        ctx.record("script_select", name(), sm.tick_index(),
-                   "MarkFamWon=" + bool_text(newly_fam_won) + " -> " + script_id +
-                       " (SwitchValue @4546)");
-        if (ctx.presentation) {
-            ctx.presentation->show_widget("WB_CoinFlip");
+        // fix12 F2 (agent-25 round 3; original GA_MainGameState_BustBartender
+        // Kismet from the original-cache StateProbe dump, a25_r3_probe.json):
+        // K2_ActivateAbility @6087 -> @6117 JumpIfNot
+        // BCS_MainGameSubsystem.bIsRecoverCoinFlip (CodeOffset=6168):
+        //   * false (original live-snapshot default): @6168 localcall Bust ->
+        //     @6909 Jump 6183 -> @4319 GetGameInstanceSubsystem ->
+        //     @4349 MarkFamWon() -> @4391 Temp_bool_Variable = MarkFamWon
+        //     return. Native BCS_PlayerProgressSubsystem::MarkFamWon
+        //     0x144e0d530 compares byte [progress+0x1b8] with 0: already set
+        //     returns FALSE, unset sets 1 and returns TRUE (newly won).
+        //     @4546 SwitchValue(IndexTerm=Temp_bool_Variable) Cases: False ->
+        //     Temp_object_Variable_2 @4429 CS_Battle_Win; True ->
+        //     Temp_object_Variable_1 @4410 CS_EVENT_010_00. Single
+        //     RunScriptAsync @4546 with empty CBS_ScriptArgs @4448 -> Activate
+        //     @4926 -> PopExecutionFlow @4962. WB_CoinFlip_C @4963 /
+        //     AddToViewport @5035 is NOT on this path; the four RunScriptAsync
+        //     callbacks (@4239/@4259/@4279/@4299) are 2-statement no-op pops.
+        //   * true: @6153 localcall Start CoinFlip -> @7297 Jump 7160 (push
+        //     @7170; @7165 Jump 4963 -> Create WB_CoinFlip_C @4963 -> @5016
+        //     store -> @5035 AddToViewport(0)) -> @7170 BindDelegate
+        //     OnPressed_Event -> @7193 AddMulticastDelegate -> @7235
+        //     RemoveFromParent -> @7271 null -> @7282 localcall Result ->
+        //     @6919 RandomBool -> @6939 CoinFlip Result -> @6959 Create
+        //     WB_CoinFlipResult_C -> @7012 SetBoolPropertyByName IsFront ->
+        //     @7100 Delay(2.0, resume@15) -> @51 JumpIfNot CoinFlip Result
+        //     (CodeOffset=830): true -> @95 Shuffle(false) -> glass Restart
+        //     loop @150/@793/@1293 -> @875 SendGameplayEventToAll
+        //     Bacchus.Event.Turn.End -> @1088 GiveAbilityAndActivateOnce
+        //     GA_MainGameState_ChoiseSkillItem_C -> @1278 K2_EndAbility;
+        //     false -> @830 Bust (same flow as above).
+        // The port keeps the PopCoin coin-UI continuation driven by script
+        // completion so the round can advance: static CFG does not link
+        // Delay(3.0) @1687 / Out Coin UI @1485 / OnPressedAccept @1521 /
+        // CalcVictoryCoinReward @1596 / AddCoin @1646 to @6117->Bust, so
+        // wait_delay/coin_ui are a documented host model and the double-award
+        // question stays BLOCKED on original runtime capture.
+        if (ctx.b_is_recover_coin_flip) {
+            // @6117 falls through -> @6153 Start CoinFlip -> @4963/@5035.
+            ctx.record("coin_flip_ui", name(), sm.tick_index(),
+                       "Start CoinFlip @6153 -> WB_CoinFlip Create @4963 -> "
+                       "AddToViewport(0) @5035");
+            if (ctx.presentation) {
+                ctx.presentation->show_widget("WB_CoinFlip");
+            }
+            // @7170 OnPressed_Event -> RemoveFromParent @7235 -> @7282 Result.
+            bool coin_result = ctx.recover_coin_flip_result;
+            const char* coin_source = "fixed";
+            if (!ctx.recover_coin_flip_fix_result) {
+                coin_result = (ctx.rng.next_u64() & 1u) != 0u; // RandomBool @6919
+                ctx.recover_coin_flip_result = coin_result;
+                coin_source = "rng";
+            }
+            if (ctx.presentation) {
+                ctx.presentation->hide_widget("WB_CoinFlip");
+                ctx.presentation->show_widget("WB_CoinFlipResult");
+            }
+            ctx.record("coin_flip_result", name(), sm.tick_index(),
+                       "CoinFlipResult=" + bool_text(coin_result) +
+                           " source=" + coin_source);
+            // @7012 WB_CoinFlipResult IsFront -> @7100 Delay(2.0) resume@15.
+            ctx.record("wait_delay", name(), sm.tick_index(),
+                       "WaitDelay=2.000000 IsFront=" + bool_text(coin_result));
+            if (coin_result) {
+                // @51 JumpIfNot CoinFlip Result falls through: @95
+                // Shuffle(false) -> Restart loop -> @875 Turn.End -> @1088
+                // ChoiseSkillItem_C (T26) -> @1278 K2_EndAbility. No MarkFamWon
+                // and no result script on this branch.
+                ctx.last_bust_transition = "T26";
+                ctx.record("shuffle", name(), sm.tick_index(), "Shuffle(false)@95");
+                ctx.record("restart_glasses", name(), sm.tick_index(),
+                           "RestartGlassLoop@150");
+                broadcast(sm, ctx, name(), session_events::kTurnEnd); // @875
+                replace_with(sm, ctx_, StateIndex::BustBartender,
+                             StateIndex::ChoiseSkillItem, "T26",
+                             "recover coin flip true: Shuffle(false)@95 -> "
+                             "Restart@150 -> Turn.End@875 -> ChoiseSkillItem_C@1088");
+                return;
+            }
+            // CoinFlip Result false -> @830 localcall Bust, falls through to
+            // @6909 -> @4319 MarkFamWon @4349 (Bust path below).
         }
-        ctx.record("coin_flip_ui", name(), sm.tick_index(),
-                   "WB_CoinFlip Create @4963 -> AddToViewport(0) @5035");
+
+        // @4319 -> @4349 MarkFamWon() returns TRUE when this is the first win
+        // (native 0x144e0d530: byte [save+0x1b8]==0 -> set 1, al=1, fires the
+        // win event at +0x41a; already set -> al=0); @4546 SwitchValue True ->
+        // CS_EVENT_010_00, False -> CS_Battle_Win.
+        const bool newly_won = !ctx.progress->fam_won();
+        ctx.progress->mark_fam_won(); // @4349
+        ctx.record("mark_fam_won", name(), sm.tick_index(),
+                   "MarkFamWon=" + bool_text(newly_won) + " fam_won=true");
+        const std::string script_id =
+            newly_won ? "CS_EVENT_010_00" : "CS_Battle_Win";
+        ctx.record("script_select", name(), sm.tick_index(),
+                   "MarkFamWon=" + bool_text(newly_won) + " -> " + script_id +
+                       " (SwitchValue @4546)");
 
         StateMachine* machine = &sm;
         const std::shared_ptr<SessionContext> self = ctx_;
@@ -2480,9 +2558,9 @@ public:
             const scoring::BattleCoinFlowPlan plan =
                 scoring::plan_battle_coin_flow(script_id, c.scoring_hooks);
             apply_battle_result_script_commands(c, "BustBartender", tick, script_id, plan);
-            // Coin-UI continuation: Delay(3.0) @1687 (SkipOffset=1367) ->
-            // WB_MainGame Out Coin UI @1485 -> OnPressedAccept @1521 -> fade /
-            // Turn.End @875 -> ChoiseSkillItem (T26).
+            // PopCoin coin-UI continuation (host model, see above): Delay(3.0)
+            // @1687 (SkipOffset=1367) -> WB_MainGame Out Coin UI @1485 ->
+            // OnPressedAccept @1521 -> Turn.End @875 -> ChoiseSkillItem (T26).
             c.record("wait_delay", "BustBartender", tick,
                      "Delay=3.000000 SkipOffset=1367");
             c.record("coin_ui", "BustBartender", tick,
@@ -2492,11 +2570,12 @@ public:
             replace_with(*machine, self, StateIndex::BustBartender,
                          StateIndex::ChoiseSkillItem, "T26",
                          "after " + script_id +
-                             " completion (MarkFamWon -> RunScriptAsync -> WB_CoinFlip)");
+                             " completion (MarkFamWon @4349 -> RunScriptAsync @4546; "
+                             "port result continuation)");
         };
-        // Original OnCompleted/OnAborted/OnFailed callbacks are equivalent
-        // no-op pops; the port routes all three to the same continuation so a
-        // faulted/missing script cannot stall the turn.
+        // Original OnCompleted/OnAborted/OnFailed callbacks are no-op pops
+        // (@4239/@4259/@4279/@4299); the port routes all three to the same
+        // continuation so a faulted/missing script cannot stall the turn.
         ctx.run_script(script_id, true, on_script_finished, ScriptRunArgs{},
                        on_script_finished);
     }

@@ -637,10 +637,10 @@ DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
     const ScenarioResult memory_runner = run_full_round_scenario(20261229);
     // Combined superset (a60+a4+a13+a53+a18+a48): a13's async BustPlayer
     // coin flip adds 120 WaitDelay ticks (32 -> 153) and the F1/F2/F7 result
-    // flow keeps 56 scripts; 598 trace rows, hash ef22a5309b82f4c4.
+    // flow keeps 56 scripts; 598 trace rows, hash cceae237e5051ddf.
     DG_CHECK_EQ(with_runner.ticks, 153ULL);
     DG_CHECK_EQ(with_runner.trace.size(), static_cast<std::size_t>(598));
-    DG_CHECK_EQ(with_runner.trace_hash, std::string("ef22a5309b82f4c4"));
+    DG_CHECK_EQ(with_runner.trace_hash, std::string("cceae237e5051ddf"));
     DG_CHECK(with_runner.trace_text == memory_runner.trace_text);
     // The decoded runner does not alter the observed session trace, while the
     // 56 dispatched session scripts really execute through ScriptVm. fix12 F2
