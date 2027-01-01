@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-52",
   "branch": "agent-52/session-log",
-  "latest": "20270101T185135Z-sesd2d8d",
-  "updated_at": "2027-01-01T18:51:38Z",
+  "latest": "20270101T193006Z-sesd2d5f",
+  "updated_at": "2027-01-01T19:30:11Z",
   "seasons": [
     {
       "id": "20261231T134242Z-sesd33a9",
@@ -396,6 +396,20 @@
       "json": "history/20270101T185135Z-sesd2d8d.json",
       "md_bytes": 2105551,
       "json_bytes": 2274045
+    },
+    {
+      "id": "20270101T193006Z-sesd2d5f",
+      "archived_at": "2027-01-01T19:30:06Z",
+      "session_id": "ses_d2d5f97fcffe9YKC5rbQ8DZJ3N",
+      "title": "DG recompile and crash fix",
+      "reason": "free_limit_replace",
+      "run_id": "53183524805",
+      "session_updated": "2027-01-01T19:30:05Z",
+      "message_count": 240,
+      "md": "history/20270101T193006Z-sesd2d5f.md",
+      "json": "history/20270101T193006Z-sesd2d5f.json",
+      "md_bytes": 1818125,
+      "json_bytes": 1976938
     }
   ]
 }
