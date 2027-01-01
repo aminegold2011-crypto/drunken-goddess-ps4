@@ -1,310 +1,313 @@
-# fix12 — agent-20 helper: R2-3 bridge integration, independent cross-review and StartSearchMode fix
+# fix12 — agent-20 helper (round 2): F1/F2 semantic integration, HideCoinUI fix, refreshed pins/goldens and verification
 
 ## Summary
 
-HELPER slice on board task `fix12`, branch `agent-20/help-fix12`: integrate and
-independently cross-review agent-49's R2-3 decoded EventScript event bridge
-(`1758eedc`) on top of the already-merged helper baseline (owner `e2019bb3` +
-agent-22 `bfffe9f8` F6/current_game_level + agent-33 `30310232` OnAborted +
-agent-51 `62699dbe` W1 FamOverkill bridge), audit it against the original
-shipping exe and decoded scripts, fix any real mismatch, and independently
-re-run the fix12 verification matrix.
+HELPER round 2 on board task `fix12`, branch `agent-20/help-fix12`. Round 1
+(`d6bb21d9`/`bf31797d`, already helper-done) integrated agent-49's R2-3 bridge
+and fixed the StartSearchMode `Win`/`EventScene`/already-active guard. This
+round integrates the two independent F1/F2 slices, resolves their semantic
+conflict in favour of the original-exe MarkFamWon polarity, fixes a decoded
+Blueprint mismatch in HideCoinUI, regenerates every affected trace/golden/pin,
+and re-runs the fix12 verification matrix.
 
-- Integration merge `accfae15` merges `1758eedc` (a49 R2-3) into `3583d83a`
-  (my baseline = `e2019bb3` + a22 + a33 + a51). The merge was clean with no
-  conflicts (merge-base `e2019bb3`; a49's commit is the only incoming change).
-- **Review defect found and fixed:** `RuntimeGameplayService` set
-  `state.search.search_active = true` / `profile.search.in_progress = true`
-  for every `start_search_mode` event and discarded the decoded `Win` /
-  `EventScene` arguments and the recovered `[0x1f1]` entry guard. The original
-  `SearchMode::Start 0x144e200f0` rejects `EventScene=true` (`RejectedArg2`)
-  before resolving the subsystem, so `CS_EVENT_000_00` export 29 (EventScene=true)
-  was fabricating active search state. Fixed in
-  `src/event_runtime/src/event_router.cpp` with a new transient
-  `RuntimeSearchCommandState` (`RuntimeState::search_command`) and covered by
-  three new tests in `tests/gameplay/test_fix12_agent20_r23_bridge.cpp`
-  (ctest `gameplay.fix12_agent20_r23_bridge`, #139).
-- **Verification on the merged+fixed tree:** Release build clean; ctest
-  **201/201**; `dg_fix12_agent20_r23_bridge_tests` 3/3;
-  `dg_story_event_bridge_tests` 4/4; W1 overkill bridge tests PASS; runtime
-  engine tests PASS; `full_round` trace unchanged (568 entries, ticks=32, hash
-  `aa251774ca587d40`, byte-identical to pre-fix); playthrough `ok=1 records=741
-  body_records=739 final_tick=2674 final_screen=load` sha256
-  `c3cb6e6180cdb8f03bbc902079ac2948b25ffbf18fe802c9a425116a1df9984a`;
-  `p07_validate.py --exe` OVERALL PASS (414/414 vectors, 111/111 constants,
-  88/88 fingerprints, 14/14 data checks); par03 boundary audit 171/171
-  boundary pass (7 fix03 defect probes still open, out of scope);
-  par03 independent exe audit **216/216 PASS**; agent52 generated-literal
-  unittest 20 tests OK.
-- Console / PS4 hardware execution and live-original capture remain **BLOCKED**
-  (host/static evidence only).
+- Integrated agent-50 `e3669f6b` (merge `db87daf9`, parent `bf31797d`) and
+  agent-30 `29e276e0` (merge `bf5aa90d`). a50 carries the corrected
+  `MarkFamWon` polarity (fresh save TRUE -> `CS_EVENT_010_00` @4410; repeat
+  win FALSE -> `CS_Battle_Win` @4429) and refreshed pins; a30 carries the
+  Kismet cross-review (`bIsRecoverCoinFlip` default gate, no `WB_CoinFlip_C`
+  @4963 on the default path, opt-in recover path, `HideOverkillBonus` as its
+  own unconditional flag, removal of the unreachable `CurveFloat_WinItemDrop`
+  @3758 sequence, BustBartender result-continuation tests).
+- **Defect fixed (HideCoinUI):** `apply_battle_result_script_commands` hid the
+  `WB_MainGame` widget. The decoded `BP_ChobiCommand_HideCoinUI_C` instead
+  enumerates `WB_MainGame_C` widgets, tests the array is non-empty, and calls
+  `Out Coin UI()` on the widget (it does not hide the widget). Added
+  `PresentationService::call_widget_function(widget, function)` +
+  `MemoryPresentationService` recording `("widget_function", widget + "." + function)`
+  and call `WB_MainGame.OutCoinUI` from HideCoinUI.
+- **Verified pins on this integrated tree:** r15 `full_round` = 576 entries,
+  32 ticks, FNV hash `3a80607ffc002bcb` (seed 12345: 576 entries,
+  `4e4b5d9d06901372`), 56 script dispatches / 974 decoded commands / 0 faults,
+  CLI 34,823 bytes LF sha256
+  `081074fbe5c543b3be4dd3cd0e8341715676f68e8a5cd002140c4deebffeab7e`;
+  p20 playthrough = 748 records / 746 body / 102,233 bytes / sha256
+  `b4422c30a78f493ab985f260ba1e7420dd216bd249787661c225c0e9d9d0e7dc`
+  (two byte-identical fresh runs), golden
+  `analysis/parity/p20_trace_golden.json` sha256
+  `2304957bf944d25a7c028d88541a63f91979eceb3146b7e3e717f5f9c298f1cb`.
+- **Verification:** Release Ninja build clean; ctest **201/201 passed**;
+  `dg_gameplay_session_tests` 40/40; `dg_fix12_agent20_r23_bridge_tests` 3/3;
+  `dg_story_event_bridge_tests` 4/4; `p20_trace_tool.py validate` and
+  `check-golden` PASS; `p20_agent47_scoring_flow_audit.py` 79/79 PASS;
+  offline `p07_validate.py` PASS (414/414 vectors, 111/111 constants);
+  `fix12_script_command_spec.py --skip-exe` 81/81 script checks;
+  `fix12_condition_default_probe.py --skip-exe` 11/11; four parity unittest
+  modules 77 tests OK (2 skipped).
+- **BLOCKED / honest limits:** the original cache `C:\dgps4-cache\original` is
+  absent on this restored RDP, so exe-dependent checks were skipped
+  (`--skip-exe` / no `--exe`); original-exe facts below are from committed
+  derived evidence and prior verified extracts. The F2 double-award question
+  (script `AddCoinBattleWin` vs PopCoin `CalcVictoryCoinReward`@1596 /
+  `AddCoin`@1646) remains BLOCKED on live-original runtime capture, and PS4
+  console execution remains PENDING/BLOCKED (host evidence only).
 
 ## Findings
 
-### 1. Merge composition (verified with `git log` / `git diff`)
+### 1. Merge composition and polarity conflict
 
-`accfae15` parents: `3583d83a` (baseline) and `1758eedc` (a49 R2-3, parent
-`e2019bb3`). Incoming a49 changes (16 files):
+- `db87daf9` merged `origin/agent-50/help-fix12` (`e3669f6b`, parent
+  `140da67b`) into round-1 `bf31797d`; conflicts in
+  `src/gameplay/main_game_session.cpp`, `main_game_session.h`,
+  `tests/gameplay/test_main_game_session_results.cpp`, `tests/playthrough/*`,
+  `tests/ps4_app/test_runtime_*.cpp`, and pins were resolved by taking a50's
+  polarity-correct session/tests and a50's refreshed trees as the base.
+- `bf5aa90d` merged `origin/agent-30/help-fix12` (`29e276e0`, parent
+  `140da67b`-lineage). a30 carried an **inverted** MarkFamWon polarity from
+  agent-25, so its `main_game_session.cpp` could not be taken raw. Resolved by
+  taking a30's structural corrections (default `bIsRecoverCoinFlip=false`
+  gating, opt-in recover path, `runs_hide_overkill_bonus` /
+  `runs_show_overkill_bonus` flags, `CurveFloat_WinItemDrop` removal, dropped
+  `WinItemDrop` from the result plan) while keeping a50's polarity:
+  `script_id = mark_fam_won_result ? CS_EVENT_010_00 : CS_Battle_Win`.
+- `tests/gameplay/test_main_game_session_results.cpp` was re-authored on the
+  merged semantics: fresh-save default path expects `MarkFamWon=true` ->
+  `CS_EVENT_010_00`, repeat-win expects `CS_Battle_Win`; a30's extra recover
+  path tests (`bIsRecoverCoinFlip=true`: result true -> `ChoiseSkillItem`, no
+  script; result false -> `CS_EVENT_010_00`; RNG default) and the assertions
+  that `WB_CoinFlip` is absent / `CurveFloat_WinItemDrop` is absent are kept.
+- WARNING for integrators: `origin/agent-30/help-fix12` `29e276e0` and
+  `origin/agent-55/help-fix12` `80fff40e` still carry the inverted polarity
+  (agent-53 `c0a1ebed` and agent-4 `d842066f` fixed it on different bases);
+  do not merge either branch raw into a candidate without a50/a53's polarity.
 
-- `condition_providers.hpp`: transient `RuntimeDialogueState` /
-  `RuntimeAudioState` / `RuntimePresentationState` inside `RuntimeState`
-  (not part of the r28 save import/export).
-- `event_router.hpp/.cpp`: `RuntimeDialogueService`, extended
-  `RuntimeAudioService`, new `RuntimePresentationService`, `bind_runtime_services`
-  adopting all five runtime services (preserving caller-installed
-  dialogue/audio/presentation services and recreating owned ones on rebind),
-  `runtime_dialogue()/runtime_audio()/runtime_presentation()` accessors.
-- `story_event_bridge.{h,cpp}`: `route_script_events()` replays recorded
-  `ScriptExecution.events` through `EventRouter::dispatch()` and returns
-  routed/unrouted/kind/category deltas.
-- `runtime_engine.{h,cpp}`: `launch_gameplay` routes the 57 session script
-  executions through the bridge into the engine's shared `story_state` and
-  publishes 11 `gameplay_*` status counters.
-- `playthrough.cpp`: routes the scenario executions through a fresh
-  `RuntimeState`/`EventRouter` and exports 13 `script_*` summary counters
-  (trace body unchanged).
-- `trace_harness.cpp`: uses the concrete `RuntimeDialogue/Presentation`
-  services instead of recording mocks.
-- Tests: `tests/event_runtime/test_event_router.cpp` (+229),
-  `tests/gameplay/test_story_event_bridge.cpp` (new, 4 tests),
-  `tests/gameplay/CMakeLists.txt`, `tests/ps4_app/test_runtime_engine.cpp`.
+### 2. HideCoinUI decoded mismatch and fix
 
-### 2. Defect fixed — StartSearchMode ignored original Win/EventScene/[0x1f1] semantics
+- Decoded `BP_ChobiCommand_HideCoinUI_C` (agent-49
+  `reports/evidence/fix12/agent-49/fix12_script_command_spec.json`, command
+  `HideCoinUI` occurrences in `CS_EVENT_010_00` @20/@41 and `CS_Battle_Draw`
+  @30): `GetAllWidgetsOfClass(WB_MainGame_C)` -> `Array_IsNotEmpty` guard ->
+  `Array_Get[0]` -> `Item.Out Coin UI()`; bytecode program in
+  `src/story/src/recovered_core_handlers.cpp::make_hide_coin_ui` (`Out Coin UI`,
+  `FinishExecute`). It never calls `RemoveFromParent`/sets visibility.
+- Pre-fix port (`main_game_session.cpp` `apply_battle_result_script_commands`)
+  called `presentation->hide_widget("WB_MainGame")`, which fabricates a widget
+  hide not present in the original command. Fixed with a generic
+  `PresentationService::call_widget_function(std::string_view widget,
+  std::string_view function)` pure virtual + `MemoryPresentationService`
+  implementation pushing `("widget_function", "WB_MainGame.OutCoinUI")`, and
+  the result-command path now calls
+  `call_widget_function("WB_MainGame", "OutCoinUI")`. Tests assert
+  `has("widget_function", "WB_MainGame.OutCoinUI")` and
+  `!has("hide_widget", "WB_MainGame")` on completed paths, and that neither is
+  present before the async script completes.
+- Cross-branch note: agent-4 `d842066f` independently implemented the same
+  semantic fix as `PresentationService::out_coin_ui("WB_MainGame")` on a55's
+  branch. Both are behaviorally equivalent for this command; an integrator
+  merging both must keep one API (no duplicate presentation events).
 
-Original-exe evidence:
+### 3. Verified F1/F2 result semantics on the integrated tree
 
-- `analysis/rev/p15_agent52_startsearchmode_q3.json` and
-  `src/gameplay/native_script_effects.h`: wrapper
-  `BCS_ChobiCommand_StartSearchMode 0x144d74b00` reads `cmd+0x98 Win -> arg1`
-  and `cmd+0x99 EventScene -> arg2`; ctor `0x144d74ad0` defaults are
-  `Win=true, EventScene=false`.
-- `src/gameplay/native_script_effects.cpp::start_search_mode` models
-  `BCS_SearchModeSubsystem::Start 0x144e200f0`: if `[0x1f1] != 0` return
-  `RejectedAlreadyActive`; clear `[0x1f0]`; record `arg1`; if `arg2 != 0`
-  return `RejectedArg2` **before** resolving the subsystem; otherwise register
-  delegates / initialize runtime (`Started`).
-- Decoded payloads (`story_bundle.json`, dumped with the probe described below):
-  `CS_EVENT_000_00` exp 29 carries `EventScene=true` (Win omitted -> default
-  true; rejected); `CS_EVENT_010_00` exp 28 omits both (Win=true,
-  EventScene=false; accepted); `CS_Battle_Win` exp 70 omits both (defaults);
-  `CS_Battle_Lose` exp 24 carries `Win=false` (`Start(false,false)`).
+- Original-exe facts used (committed derived evidence; not re-probed here
+  because the original cache is absent on this RDP):
+  `BCS_PlayerProgressSubsystem::MarkFamWon` `0x144e0d530` (thunk
+  `0x144d248f0`) returns TRUE only on the 0->1 transition of save+`0x1b8`
+  (`bHasWonAgainstFam`), FALSE if already set; Kismet `GA_MainGameState_BustBartender`
+  `@4349 MarkFamWon` -> `@4391 Temp_bool` -> `SwitchValue @4546`:
+  True -> `CS_EVENT_010_00` `@4410`, False -> `CS_Battle_Win` `@4429`. Default
+  `bIsRecoverCoinFlip=false` enters `Bust @6168` and does not create
+  `WB_CoinFlip_C` (`@4963` belongs to the recover/Start path `@6153`);
+  `bIsRecoverCoinFlip=true` creates `WB_CoinFlip`, result true loops to
+  `ChoiseSkillItem`/`Turn.End`, result false falls to Bust. `CurveFloat_WinItemDrop`
+  `@3758` is on the unreachable Start Select Reward Item `@7302` subgraph, not
+  on `AddCoinBattleWin`/`CS_Battle_Draw`. `HideOverkillBonus` is unconditional
+  on the result path/own plan flag while `ShowOverkillBonus` is gated on the
+  FamOverkill condition (`ctx.overkill_excess > 0`).
+- Trace witnesses on the committed 576-entry golden: line 360
+  `mark_fam_won|BustBartender|MarkFamWon=true fam_won=true (bHasWonAgainstFam @0x1b8)`;
+  line 361 `script_select|BustBartender|MarkFamWon=true -> CS_EVENT_010_00 (SwitchValue @4546)`;
+  line 362 `script|BustBartender|CS_EVENT_010_00 async`; line 371
+  `script_command|BustBartender|StartSearchMode win=true`; line 372
+  `search_mode_start|... <- CS_EVENT_010_00 StartSearchMode`; line 376
+  transition to `ChoiseSkillItem` T26; no `coin_flip_ui` at BustBartender.
+- Script totals on the full round: 56 executions, 974 decoded commands
+  (`dg_playthrough` counters `script_dispatches=56`,
+  `script_commands_executed=974`, `script_faults=0`,
+  `script_events_dispatched=658`, `script_events_routed=333`,
+  `script_events_control=158`, `script_events_lifecycle=167`,
+  `script_events_unrouted=0`, endings 1/1/1, dialogue 78, waits 13,
+  audio cues 13 = bgm 4 + one-shot 9 (scripts 4), script bgm plays 6 / stops 2,
+  se plays 17). This supersedes a30's 576/`b4a8abc94d70b79f`/1037 run because
+  the merged HideCoinUI widget-function call changes the T26 text/hash and
+  a30's 1037 counted its 577-row trace shape; a50's 577/`52befc0c...` also
+  included the now-removed `WB_CoinFlip_C` row at BustBartender.
+- The full round's 333 routed events are lower than the pre-F2 round-1
+  snapshot (369) because the T26 result now runs `CS_EVENT_010_00` (59 cmds /
+  fewer events) instead of `CS_Battle_Win`; unrouted stays 0 and all bridge
+  tests pass.
 
-Pre-fix behavior in `event_router.cpp`: both `start_search_mode` and
-`resume_search_mode` unconditionally did
-`state_.search.search_active = true; state_.profile.search.in_progress = true;`.
-Consequences: the rejected `CS_EVENT_000_00` export 29 (event-scene transition)
-set search active / in-progress; decoded `Win` was discarded; repeated
-StartSearchMode requests were never guarded. In the full round the final
-`search_active` flag happened to be true anyway because `CS_EVENT_010_00`
-started search, so existing tests did not catch it — the state mutation on the
-event-scene path and the lost `Win`/guard accounting were wrong.
+### 4. Residual issues observed but not owned in this slice
 
-Fix (`src/event_runtime/include/dg/event_runtime/condition_providers.hpp`,
-`src/event_runtime/src/event_router.cpp`):
-
-- New transient `RuntimeSearchCommandState` (`start_requests`, `started`,
-  `rejected_already_active`, `rejected_event_scene`, `last_win`,
-  `last_event_scene`, `last_outcome`) stored as `RuntimeState::search_command`
-  (not in the r28 save mapping).
-- `start_search_mode` branch reads `win` (default true) and `event_scene`
-  (default false) from the payload, resolves exactly one outcome in original
-  order (`search_active` -> `rejected_already_active`; else `event_scene` ->
-  `rejected_event_scene`; else set `search_active` / `profile.search.in_progress`
-  -> `started`), and keeps `resume_search_mode` as its own independent branch.
-- On the full round the four StartSearchMode events now resolve as
-  1 started (`CS_EVENT_010_00`), 1 event-scene rejection (`CS_EVENT_000_00`),
-  2 already-active rejections (`CS_Battle_Win`, `CS_Battle_Lose`);
-  final `search_active`/`profile.search.in_progress` stay true because the
-  first accepted Start(false,false) activates search.
-
-### 3. a49 R2-3 cross-review — verified correct (no further defects)
-
-- Payload mapping in `RuntimeDialogue/Audio/Presentation/Save` services
-  matches the decoded VM handlers (`src/story/src/vm.cpp`): `show_ending`
-  heading_key/name_key/voice_key/image/fade_seconds; `hide_ending`
-  fade_seconds/keep_back_seconds; `fade_in`/`fade_out` duration;
-  `play_bgm`/`stop_bgm`/`play_se` sound_path; `set_bgm_volume` volume (omitted
-  volume does not fabricate a value); `dialogue` text_key/auto; wait_*
-  seconds/duration; `achieve_ending` recorded in profile/search state.
-- `bind_runtime_services()` service adoption/rebind logic and accessor
-  nulling were read and exercised by a49's tests plus the full ctest run.
-- Blueprint two-stage events are intentional, not duplicate VM execution:
-  `emit_bp_event()` emits the synchronous Execute stage (`latent_resume_ran=false`,
-  `add_coin_invoked=false`) and, after the recovered `Delay(0.5)` linkage, the
-  completion stage (`latent_resume_ran=true`, `add_coin_invoked=true`)
-  (`src/story/src/vm.cpp` lines 1354/1361). `bp_addcoinbattlewin` appears 2x
-  per command occurrence: `CS_EVENT_010_00` exp 34 and `CS_Battle_Win` exp 125
-  give the 4 `bp_addcoinbattlewin` events in the full round. R2-3 routes them
-  as `ui` presentation events only; they do not mutate coin balances, so F1
-  coin-flow wiring remains with the F1 owner.
-- Minor non-blocking observations for owner (no code change made):
-  - `RuntimePresentationService` overwrites `presentation.ending_fade_seconds`
-    with `HideEnding.FadeSeconds`; in `CS_Battle_GameOver` both ShowEnding and
-    HideEnding carry 0.3 so the observed value is right, but a future script
-    with different show/hide fades would lose the ShowEnding fade. A separate
-    `ending_hide_fade_seconds` field would be safer if that matters.
-  - `RuntimeEngineStatus::gameplay_endings_recorded` counts `achieve_ending`
-    events dispatched, not deduplicated new save entries; the save state itself
-    dedupes (`profile.achieved_ending_ids`, `search.endings_achieved`).
-  - a49's playthrough routing uses a fresh `play_state` not shared with the
-    scenario runner's condition state; this is counters-only and keeps the
-    trace body unchanged by design.
-
-### 4. Observed merged-tree snapshot and pending pin changes
-
-- `dg_gameplay_session_trace full_round`: 572 stdout lines (568 trace entries),
-  34,635 B, ticks=32, hash `aa251774ca587d40` — identical before/after my fix,
-  and unchanged by R2-3 (R2-3 is read-only over recorded events).
-- Playthrough on merged tree: `ok=1 records=741 body_records=739
-  final_tick=2674 final_screen=load`, trace sha256
-  `c3cb6e6180cdb8f03bbc902079ac2948b25ffbf18fe802c9a425116a1df9984a`
-  (100,998 B summary 2,716 B). Counters: `script_executions=57`,
-  `script_commands_executed=1096`, `script_faults=0`,
-  `script_events_dispatched=721`, `script_events_routed=369`,
-  `script_events_unrouted=0`, `script_events_lifecycle=169`,
-  `script_events_control=183`, `script_endings_recorded=1`,
-  `script_ending_shows=1`, `script_ending_hides=1`, `script_bgm_plays=7`,
-  `script_bgm_stops=3`, `script_se_plays=19`, `script_dialogue_events=85`,
-  `script_wait_events=13`.
-- W1 on top of a49: 721 events / 369 routed vs a49-alone 715 / 364 (+6 events /
-  +5 routed: 2 `show_overkill_bonus`, 4 `tilt_board`); lifecycle 169,
-  control 183, typed 369.
-- `test_runtime_engine.cpp` still carries a51's pins (hash
-  `aa251774ca587d40`, commands 1096) and a49's relational bridge-counter
-  asserts; it passes on this merged tree.
-- a25 has announced F1+F2 on top of `e2019bb3` with new pins (r15 577 entries /
-  `9f4a407c8322093e`, p20 748 records / `96f5f5e8...`), and a15 is integrating
-  fix03 (`0aafad13`); final golden/pin refresh by a32/a52 must be done after
-  those plus F5 (a21) and F7 (a60) land. My new tests are relational except for
-  the four decoded StartSearchMode events' export indexes (29, 28, 70, 24).
+- **Decoded vs flat-plan command counts (agent-26 slice):** the decoded
+  `CS_EVENT_010_00` executes `HideCoinUI` twice (occurrences #35/#36, exec@20
+  and @41), while the flat `BattleCoinFlowPlan` emits one HideCoinUI; and
+  decoded `CS_EVENT_110_00` gates `AddCoin` (#28) and `ShowOverkillBonus`
+  (#17) on FamOverkill while the plan marks AddCoin unconditional. Not changed
+  here (agent-26 owns plan-fidelity); this branch fixes the HideCoinUI effect
+  semantics.
+- **Aborted/failed result-script continuation (agent-28/a34/a46):** on this
+  merged tree BustBoth/BustBartender route `on_aborted`/`on_failed` through
+  the same result continuation as completion (award + restart), whereas
+  original Kismet `OnAborted`/`OnFailed` callbacks only store `Instance` and
+  end ability; agent-28 owns fixing that slice. The full decoded bundle
+  completes normally, so these tests do not fire on the defaults.
+- **F2 double-award (BLOCKED):** original has two statically distinct coin
+  paths (script `AddCoinBattleWin_C` plus PopCoin `@1596 CalcVictoryCoinReward
+  -> @1646 AddCoin`, called from Start Select Reward Item `@7302` via
+  `WaitGameplayEvent(SkillItem.Selected)`); whether both execute in one
+  runtime win needs live-original capture, which is BLOCKED.
+- **Agent-4 duplicate API / agent-13 seq 1023:** agent-13 `79316381` already
+  renumbered `kCoinFlipPressed` to 1023 so a18's F5 `kGameOverSkipGrowth`
+  1022 is collision-free; on this branch neither F5 nor OnFailed split is
+  present yet (a13/a18 merge separately). Agent-53 `c0a1ebed` fixes polarity
+  on a25's base; integrator should prefer this branch's combined tree.
 
 ## Changes
 
-On `agent-20/help-fix12` (on top of merge `accfae15`):
+On `agent-20/help-fix12` (commits `db87daf9`, `bf5aa90d`, plus the commit
+carrying this report; all on top of round-1 `bf31797d`):
 
-- `src/event_runtime/include/dg/event_runtime/condition_providers.hpp` —
-  add transient `RuntimeSearchCommandState` + `RuntimeState::search_command`
-  with original-exe/decoded-script documentation.
-- `src/event_runtime/src/event_router.cpp` — implement StartSearchMode
-  `win`/`event_scene`/already-active guard outcomes; split `resume_search_mode`
-  into its own branch; record `RuntimeSearchCommandState`.
-- `tests/gameplay/test_fix12_agent20_r23_bridge.cpp` (new) —
-  3 tests: (1) `agent20_start_search_mode_events_match_native_model` collects
-  the real decoded StartSearchMode events from the full round, checks raw
-  payload properties and compares each routed outcome/state against
-  `NativeScriptEffects::start_search_mode(arg1, arg2)` (EventScene rejection,
-  defaults accepted, Win=false accepted with arg1 retained, second start
-  rejected already-active); (2)
-  `agent20_resume_search_mode_is_not_a_start_request`; (3)
-  `agent20_merged_full_round_bridge_integration` relational full-round bridge
-  invariants (events/routed/typed/lifecycle/control consistency, unrouted=0,
-  W1 overkill proof events, ending/audio/dialogue state mirroring, StartSearchMode
-  accounting 1 started + 1 event-scene + >=2 already-active).
-- `tests/gameplay/CMakeLists.txt` — register target
-  `dg_fix12_agent20_r23_bridge_tests` (links `dg_gameplay_session`,
-  `dg_event_runtime`, `dg_native_script_effects`) and ctest
-  `gameplay.fix12_agent20_r23_bridge`.
-- `reports/evidence/fix12/agent20/par03_boundary_audit.json` (sha256
-  `cc1f570eb6749bdcaeb077212715257f327948d494d9980a231e5778514c3797`) and
-  `par03_independent_exe_audit.json` (sha256
-  `4ae9a453e6cf4c0055a9e375b050adf800497723cd346fb8237844e10d06899e`) —
-  derived audit outputs from the commands below.
-- `reports/helpers/fix12-agent-20.md` — this report.
+- `src/gameplay/main_game_session.h` — add pure virtual
+  `PresentationService::call_widget_function(widget, function)` and
+  `MemoryPresentationService` override.
+- `src/gameplay/main_game_session.cpp` — implement
+  `MemoryPresentationService::call_widget_function` (`widget_function` event,
+  detail `widget.function`); HideCoinUI result command invokes
+  `WB_MainGame.OutCoinUI` instead of `hide_widget("WB_MainGame")`; merged a50
+  polarity + a30 Kismet gate/flags/plan wiring (`award_victory_coin` without
+  `play_sequence("CurveFloat_WinItemDrop")`, gate on `bIsRecoverCoinFlip`).
+- `tests/gameplay/test_main_game_session_results.cpp` — polarity-corrected
+  expectations, recover-CoinFlip path tests, no-WB_CoinFlip/no-WinItemDrop
+  assertions, `widget_function` + no `hide_widget` assertions, r15 trace index
+  pin updates.
+- Golden/pin updates to 576 / `3a80607ffc002bcb` / seed12345
+  `4e4b5d9d06901372` / p20 748-746 `b4422c30...`:
+  `tests/gameplay/test_main_game_session_scenario.cpp`,
+  `tests/gameplay/test_story_script_runner.cpp`,
+  `tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp`,
+  `tests/ps4_app/test_runtime_engine.cpp`,
+  `tests/ps4_app/test_runtime_real_flow.cpp`,
+  `tests/playthrough/test_playthrough.cpp`,
+  `tests/playthrough/CMakeLists.txt` (CLI regex `records=748
+  body_records=746`), `tests/parity/test_p20_agent47_scoring_flow_audit.py`,
+  `tools/parity/p20_agent47_scoring_flow_audit.py`,
+  `tests/gameplay/test_fix12_agent20_r23_bridge.cpp` (comment updated from
+  577/`52befc0c...` to 576/`3a80607ffc002bcb`).
+- Regenerated committed traces/goldens: `analysis/gameplay/r15_full_round_trace.txt`
+  (576 entries, 34,823 B LF, sha256 `081074...`), `analysis/parity/p20_full_playthrough.trace.jsonl`
+  (748 records, 102,233 B, sha256 `b4422c30...`), `analysis/parity/p20_trace_golden.json`
+  (sha256 `2304957b...`).
+- `docs/gameplay/session_controller.md` — updated state 17 BustBartender row,
+  test table row, trace table (576 / `3a80607ffc002bcb` / seed 12345
+  `4e4b5d9d06901372` / 34,823 B / sha256 `081074...`), and F1/F2/F8 narrative
+  (56 scripts, 974 commands, no WinItemDrop, HideCoinUI widget function).
+- New evidence under `reports/evidence/fix12/agent20/`:
+  `r2_ctest.txt`, `r2_r15_full_round_trace.txt`, `r2_playthrough_summary.json`,
+  `r2_p20_validate.txt`, `r2_p20_check_golden.txt`,
+  `r2_p20_agent47_audit.{txt,json}`, `r2_script_command_spec.txt`,
+  `r2_condition_default_probe.txt`, `r2_p07_validate.txt`,
+  `r2_parity_unittest.txt`.
+- `reports/helpers/fix12-agent-20.md` — this report (round-1 report content
+  replaced by round-2 record; round-1 summary retained below).
 
-No original game files, secrets, or iOS artifacts were read or committed. No
-changes to `main`, other agents' branches, or ending classes
-(`run_ending_family` / `Ending01State` / `Ending02State`) were made (a60 owns F7).
+No original game files, secrets, or iOS-port artifacts were read or committed.
+No changes to `main`, other agents' branches, board/`bin`, or watchdog state.
 
 ## Verification
 
-All commands run from `C:\dgps4-a20` on Windows with the original exe at
-`C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`
-(151,393,064 B, sha256
-`9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`).
+All commands run from `C:\dgps4-a20` on Windows (MinGW g++ 14.2 Ninja build in
+`work\build-fix12-a20`; Python 3.12.10). Original cache
+`C:\dgps4-cache\original` was **not present** on this restored RDP
+(`Test-Path` false), so exe-dependent checks were explicitly skipped.
 
-- Build (`Release` Ninja, ctest enabled, `work\build-fix12-a20`, g++ 14.2):
-  `cmake --build work\build-fix12-a20 -j 8` — clean, no warnings in the new
-  test after removing unused helpers.
+- `cmake --build work\build-fix12-a20 -j 8` — clean (last build relinked
+  `dg_fix12_agent20_r23_bridge_tests` after comment edit); exit 0.
 - `ctest --test-dir work\build-fix12-a20 -j 8 --output-on-failure` —
-  `100% tests passed, 0 tests failed out of 201` (includes
-  `gameplay.fix12_agent20_r23_bridge` #139 PASS and
-  `gameplay.story_event_bridge` #138 PASS; also
-  `gameplay.fix12_agent51_overkill_bridge` and runtime engine/playthrough
-  suites PASS).
-- `work\build-fix12-a20\bin\dg_fix12_agent20_r23_bridge_tests.exe` —
-  `Summary: 3/3 tests passed, 0 failed checks` (failed checks 0).
-- `work\build-fix12-a20\bin\dg_story_event_bridge_tests.exe` —
-  `Summary: 4/4 tests passed, 0 failed checks`; printed
-  `full-round bridge: executions=57 events=721 routed=369 lifecycle=169 control=183 typed=369 unrouted=0 endings=1 ending_shows=1 ending_hides=1 bgm_plays=7 bgm_stops=3 se_plays=19 dialogue=85 wait=13`.
-- `work\build-fix12-a20\bin\dg_fix12_agent51_overkill_bridge_tests.exe` —
-  `dg_fix12_agent51_overkill_bridge_tests: PASS`.
-- `work\build-fix12-a20\bin\dg_ps4_runtime_engine_tests.exe` —
-  `dg_ps4_runtime_engine_tests: PASS`.
-- `work\build-fix12-a20\bin\dg_gameplay_session_trace.exe full_round >
-  work\trace_merged_a20_after_fix.txt` — 572 lines, 34,635 B, `ticks=32`,
-  `hash=aa251774ca587d40`; `Compare-Object` against the pre-fix capture
-  (`work\trace_merged_a20.txt`) reports IDENTICAL.
-- `work\build-fix12-a20\bin\dg_playthrough.exe --repo-root C:/dgps4-a20/repo
-  --out work\a20_play_merged2 --trace work\a20_play_merged2\trace.jsonl
-  --summary work\a20_play_merged2\summary.json` —
-  `ok=1 records=741 body_records=739 final_tick=2674 final_screen=load
-  sha256=c3cb6e6180cdb8f03bbc902079ac2948b25ffbf18fe802c9a425116a1df9984a`;
-  summary counters listed in Findings §4.
-- `python repo\tools\gameplay\p07_validate.py --exe "<original exe>"` —
-  `[data] hashes 5/5 PASS`, `[vectors] 414/414 PASS units=30`,
-  `[dossier] items 30/30 ... PASS`, `[constants] 111/111 PASS`,
-  `[exe] sha256/size + image_base + fingerprints 88/88 + data_checks 14/14 PASS`,
-  `OVERALL PASS` (exit 0).
-- `python work\par03_agent60\par03_boundary_audit.py --harness
-  work\build-fix12-a20\bin\dg_p16_agent5_scoring_conformance.exe --vectors
-  work\par03_agent60\par03_boundary_vectors.json --out
-  work\par03_a20_boundary.json` — `vectors=171 checks=178 boundary=171/171 pass
-  (0 fail) defect_probes_fixed=0/7 open=7
-  verdict=BOUNDARY_PASS_KNOWN_DEFECTS_OPEN` (exit 0). Open probes: M1 (1),
-  M2 (1), M3 (1), M5 (3), M6 (1) — these are the known fix03 defects being
-  integrated by agent-15 from agent-37's `0aafad13`, not a regression here.
-- `python -m pip install capstone` (5.0.7; Python 3.12.10 env lacked the
-  module) then `python work\par03_agent60\par03_independent_exe_audit.py --exe
-  "<original exe>" --candidate-root C:/dgps4-a20/repo --data-dir
-  C:/dgps4-a20/repo/analysis/gameplay/extracted/data --out
-  work\par03_a20_independent.json` — `checks=216 passed=216 failed=0
-  verdict=PASS` (groups: candidate_metadata 17/17, cooked_data 93/93,
-  defect_anchor 4/4, exe_identity 5/5, fresh_data_hash 24/24,
-  instruction_anchor 32/32, rodata 31/31, source_of_truth 10/10; exit 0).
-- `python -m unittest tests.gameplay.test_p16_agent52_generated_data_literals`
-  (cwd `repo`) — `Ran 20 tests ... OK` (exit 0).
-- Probe: `work\probe_events.cpp` compiled against the `work\build-fix12-a20`
-  libraries (`work\probe_events_full.txt`) enumerated the 57 executions,
-  1096 commands, decoded payloads and category/class counts used for the
-  review above.
-- Console/PS4 hardware run and live-original runtime capture: **BLOCKED**
-  (no PS4 console or live game process used; all evidence is host/static).
+  `100% tests passed, 0 tests failed out of 201` (log:
+  `reports/evidence/fix12/agent20/r2_ctest.txt`).
+- Targeted binaries: `dg_gameplay_session_tests.exe` — `Summary: 40/40 tests
+  passed, 0 failed checks`; `dg_fix12_agent20_r23_bridge_tests.exe` — `Summary:
+  3/3 tests passed, 0 failed checks`; `dg_story_event_bridge_tests.exe` —
+  `Summary: 4/4 tests passed, 0 failed checks`;
+  `dg_fix12_agent51_overkill_bridge_tests.exe` — `PASS`.
+- `work\build-fix12-a20\bin\dg_gameplay_session_trace.exe full_round > work\r15_ev.txt` —
+  576 entries, 32 ticks, hash `3a80607ffc002bcb`; committed LF copy 34,823 B
+  sha256 `081074fbe5c543b3be4dd3cd0e8341715676f68e8a5cd002140c4deebffeab7e`.
+- `work\build-fix12-a20\bin\dg_playthrough.exe --repo-root repo --out work\p20_run1 --trace work\p20_run1\trace.jsonl --summary work\p20_run1\summary.json`
+  (and `p20_run2`) — both `ok=1 records=748 body_records=746 final_tick=2674
+  final_screen=load sha256=b4422c30a78f493ab985f260ba1e7420dd216bd249787661c225c0e9d9d0e7dc`;
+  two traces byte-identical (102,233 B each, LF). Copied run1 trace to
+  `analysis/parity/p20_full_playthrough.trace.jsonl`.
+- `python -X utf8 repo\tools\parity\p20_trace_tool.py golden --trace repo\analysis\parity\p20_full_playthrough.trace.jsonl --out-golden repo\analysis\parity\p20_trace_golden.json` —
+  `GOLDEN ... sha256=b4422c30... bytes=102233 records=748`.
+- `python -X utf8 repo\tools\parity\p20_trace_tool.py validate --trace repo\analysis\parity\p20_full_playthrough.trace.jsonl` —
+  `PASS trace=... sha256=b4422c30... bytes=102233 records=748 ... covered=boot,title,menu,bar_round,search,result,pause,settings,save,load`.
+- `python -X utf8 repo\tools\parity\p20_trace_tool.py check-golden --trace repo\analysis\parity\p20_full_playthrough.trace.jsonl --golden repo\analysis\parity\p20_trace_golden.json` —
+  `PASS golden=... trace_sha256=b4422c30... bytes=102233 records=748`.
+- `python -X utf8 repo\tools\parity\p20_agent47_scoring_flow_audit.py --trace repo\analysis\parity\p20_full_playthrough.trace.jsonl --json-out repo\reports\evidence\fix12\agent20\r2_p20_agent47_audit.json` —
+  `checks passed: 79/79`, `RESULT: PASS (p86 scoring/result transitions conform)`.
+- `python -X utf8 repo\tools\gameplay\p07_validate.py` (no `--exe`) —
+  `[data] hashes 5/5 PASS`, `[vectors] 414/414 PASS units=30`, `[dossier]
+  items 30/30 resolved=18 partial=12 blocked=0 ... PASS`, `[constants]
+  111/111 PASS`, `OVERALL PASS` (exit 0).
+- `python -X utf8 repo\tools\parity\fix12_script_command_spec.py --repo repo --skip-exe --json-out work\spec_new.json` —
+  `script_checks=81/81 exe_checks=0/0
+  spec_canonical_sha256=e0b38ab08613db958f0aabc12a68b6c77181b73812d4198d2f5d83f21d62c32f`,
+  `PASS: 81 script checks, 0 exe checks (exe checks skipped)`; structural diff
+  against agent-49's committed spec is limited to `exe` metadata/checks
+  (skipped) and the dependent canonical hash.
+- `python -X utf8 repo\tools\parity\fix12_condition_default_probe.py --repo repo --skip-exe` —
+  `offline_checks=11/11 ... PASS: 11/11 offline checks, 0/0 exe checks`.
+- `python -X utf8 -m unittest repo.tests.parity.test_fix12_condition_default_probe repo.tests.parity.test_fix12_script_command_spec repo.tests.parity.test_p20_agent47_scoring_flow_audit repo.tests.parity.test_p20_trace_tool` —
+  `Ran 77 tests ... OK (skipped=2)` (exit 0).
+- `python -X utf8 bin\ps4-fetch.py` was **not** run to fetch the ~1.2 GB
+  original cache in this session; no original-exe disassembly was re-run, so
+  exe anchors/quotes are cited from committed derived evidence only.
+- Console/PS4 hardware execution and live-original capture: **BLOCKED**
+  (host/static evidence only).
 
 ## Handoff / Next steps
 
-- Owner `agent-31` / integrator: merge or cherry-pick `agent-20/help-fix12`
-  (merge `accfae15` + the fix/report commit). My only code touch shared with
-  other pending work is `condition_providers.hpp` / `event_router.cpp`
-  (additive to a49; no expected conflict with F1/F2/F5/F7/fix03). I did not
-  touch `main_game_session.*`, so a60's F7 `SessionContext::run_script`
-  `dynamic_cast<StoryScriptRunner*>` hook remains conflict-free.
-- Keep a49's R2-3 bridge and my StartSearchMode guard when resolving merges;
-  do not revert `RuntimeSearchCommandState` to the unconditional
-  `search_active = true` write.
-- Pin refresh (a32/a52) after F1/F2 (a25; a4 has also announced F1 — owner
-  should coordinate to avoid duplicate F1 work), F5 (a21 unless a18), F7 (a60)
-  and fix03 (a15) are merged: recompute r15 trace/golden, p20 records/body
-  sha/golden, `test_runtime_engine.cpp` (currently 1096/`aa251774ca587d40`),
-  `test_fix12_agent51_overkill_bridge.cpp` and playthrough CLI golden tests.
-  Observed snapshot on this branch: r15 568 entries / `aa251774ca587d40`;
-  p20 741/739 / `c3cb6e61...`; expected to move again once F2/F5/F7/fix03 land.
-- If later script work changes the four StartSearchMode exports used by
-  `agent20_start_search_mode_events_match_native_model`
-  (`CS_EVENT_000_00` exp 29, `CS_EVENT_010_00` exp 28, `CS_Battle_Win` exp 70,
-  `CS_Battle_Lose` exp 24), update that lookup accordingly; the full-round
-  integration test itself is relational and needs no count edits.
-- Remaining par03 defect probes M1/M2/M3/M5/M6 belong to fix03 (`agent-37`
-  `0aafad13`, being integrated by agent-15); after that merge re-run
-  `par03_boundary_audit.py` and confirm `defect_probes_fixed=7/7`.
-- Console/PS4 verification and live-original capture remain **BLOCKED** in
-  this host-only slice; do not claim hardware PASS.
+- **Integrator (agent-31 owner, agent-2/agent-42/agent-14):** take
+  `agent-20/help-fix12` on top of round-1 `bf31797d` (merge commits
+  `db87daf9` + `bf5aa90d` + report commit). Keep a50's MarkFamWon polarity
+  (fresh -> `CS_EVENT_010_00`, repeat -> `CS_Battle_Win`), a30's default
+  `bIsRecoverCoinFlip=false` gate/recover path/flags, and the HideCoinUI
+  `widget_function`/`WB_MainGame.OutCoinUI` fix. Do **not** merge a30 `29e276e0`
+  or a55 `80fff40e` raw (inverted polarity); agent-4 `d842066f` and agent-53
+  `c0a1ebed` are polarity-corrected on different bases.
+- **Dedup with agent-4:** `a4`'s `PresentationService::out_coin_ui` and this
+  branch's `call_widget_function("WB_MainGame","OutCoinUI")` express the same
+  decoded HideCoinUI call. Pick one when merging both; keep the
+  `!hide_widget("WB_MainGame")` assertion either way.
+- **Open slices to integrate afterward:** agent-28's abort/fail no-op routing
+  for BustBoth/BustBartender; agent-26's decoded-vs-plan CS_EVENT_010_00
+  HideCoinUI count (2 decoded occurrences vs 1 flat plan) and CS_EVENT_110_00
+  conditional AddCoin/ShowOverkillBonus; agent-13 `79316381` F3/F4 OnFailed
+  split + seq 1023; agent-18/58 F5; agent-60 `1f013c9d` F7; agent-15 fix03 /
+  agent-14 par03 closure. Each will move r15/p20 pins again — regenerate with
+  the exact commands above after the final merge, do not hand-edit hashes.
+- **Blocked items:** F2 double-award (`AddCoinBattleWin_C` + PopCoin
+  `CalcVictoryCoinReward`/`AddCoin`) needs live-original runtime capture
+  (`B_RUNTIME_CAPTURE`/`B_BP_BYTECODE` dynamic caller); PS4 console run and
+  console video/audio verification remain PENDING/BLOCKED. Re-run exe checks
+  (`p07_validate.py --exe`, `fix12_script_command_spec.py` without
+  `--skip-exe`, `fix12_condition_default_probe.py` without `--skip-exe`) on a
+  host that has `C:\dgps4-cache\original` populated.
+- **Round 1 (historical, already helper-done at `bf31797d`):** merged a49
+  R2-3 event bridge (`1758eedc`) into the owner baseline and fixed
+  `RuntimeGameplayService` start-search-mode payload/guard handling
+  (`RuntimeSearchCommandState`: `Win`/`EventScene`/already-active outcomes);
+  verified 201/201 ctest, 568-entry trace `aa251774ca587d40`, playthrough
+  741/739, p07 validate `--exe` PASS, par03 boundary 171/171, par03
+  independent exe audit 216/216. Those earlier numbers are superseded by the
+  F1/F2 pins above.
