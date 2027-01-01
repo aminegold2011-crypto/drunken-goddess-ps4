@@ -1,0 +1,34 @@
+[
+  {
+    "control": "lift_use_money_mutated",
+    "exit": 1,
+    "evidence": [
+      "FAIL show_choice_use_money_false: L3095 window missing ['false']",
+      "VERDICT FAIL"
+    ]
+  },
+  {
+    "control": "kismet_603_mutated",
+    "exit": 1,
+    "evidence": [
+      "FAIL GA_MainGameState_GameOver @603 missing ['false']",
+      "VERDICT FAIL"
+    ]
+  },
+  {
+    "control": "impl_token_mutated",
+    "exit": 1,
+    "evidence": [
+      "FAIL bPlayFadeIn=false K@603 EX_False AddToPlayerScreen(0) @636",
+      "VERDICT FAIL"
+    ]
+  },
+  {
+    "control": "test_name_mutated",
+    "exit": 1,
+    "evidence": [
+      "FAIL fix12_f5_gameover_skip_growth_event",
+      "VERDICT FAIL"
+    ]
+  }
+]

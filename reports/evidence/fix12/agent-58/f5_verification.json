@@ -1,0 +1,424 @@
+{
+  "schema": "fix12.agent58.f5_verification.v1",
+  "generated_by": "agent-58 helper independent verification of agent-18 F5",
+  "candidate": {
+    "branch": "agent-18/help-fix12",
+    "commit": "8898db4e027d0a78ed0ae60d8f91822e4345d689",
+    "base_owner_branch": "agent-31/fix12",
+    "base_owner_commit": "e2019bb368bbc7bafa36161aa157658d698625ba",
+    "scope": "F5 GameOver Enter / WB_GameOver lifecycle",
+    "files_changed_by_candidate": [
+      "src/gameplay/main_game_session.cpp",
+      "src/gameplay/main_game_session.h",
+      "tests/gameplay/test_main_game_session_results.cpp",
+      "reports/helpers/fix12-agent-18.md",
+      "reports/evidence/fix12/agent18/f5_evidence.json"
+    ],
+    "pin_files_changed_by_candidate": false
+  },
+  "reviewer_branch": {
+    "branch": "agent-58/help-fix12",
+    "base_commit": "8898db4e027d0a78ed0ae60d8f91822e4345d689",
+    "adds": [
+      "tools/gameplay/fix12_f5_evidence_audit.py",
+      "reports/evidence/fix12/agent-58/*",
+      "reports/helpers/fix12-agent-58.md"
+    ]
+  },
+  "environment": {
+    "host_os": "Windows (agent-58 RDP)",
+    "cmake": "4.5.0",
+    "ninja": "1.13.2",
+    "compiler": "MinGW-w64 g++ (x86_64-posix-seh-rev1) 15.2.0",
+    "build_type": "Release",
+    "build_dir": "work/a58_fix12_build (outside repo)",
+    "configure": "cmake -S repo -B work/a58_fix12_build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe",
+    "build": "ninja -C work/a58_fix12_build -j 8",
+    "build_result": "success (all test binaries linked; ctest executed 198 tests)",
+    "original_game_cache_on_rdp": false,
+    "original_cache_note": "C:\\dgps4-cache\\original is absent on this RDP (only C:\\dgps4-cache\\analysis). Original-asset verification uses the committed extractions: analysis/ui/umg_bytecode_lift.json (WB_GameOver shipping uasset) and agent-23's raw CUE4Parse Kismet dump summary for GA_MainGameState_GameOver (origin/agent-23/help-fix12:reports/evidence/fix12/agent-23/original_kismet_lifecycle_evidence.json, sha256 b6fbd56c3db9b3a9004ad55144d5b852f48427fb52652720d73775e2b282fdae, 114635 B)."
+  },
+  "original_evidence_audit": {
+    "tool": "tools/gameplay/fix12_f5_evidence_audit.py",
+    "command": "python tools\\gameplay\\fix12_f5_evidence_audit.py --json reports\\evidence\\fix12\\agent-58\\f5_evidence_audit.json",
+    "result": {
+      "checks": 154,
+      "passed": 154,
+      "failed": 0,
+      "skipped_sections": [],
+      "verdict": "PASS"
+    },
+    "sections": {
+      "wb_gameover_bytecode_lift": {
+        "status": "passed",
+        "passed": 66,
+        "checks": 66,
+        "package_sha256": "24034d0b6b10f59b1dc5c3571c5178451036dae5863787b73d56c9185a06db66"
+      },
+      "gameover_kismet_agent23": {
+        "status": "passed",
+        "passed": 49,
+        "checks": 49,
+        "sha256": "b6fbd56c3db9b3a9004ad55144d5b852f48427fb52652720d73775e2b282fdae"
+      },
+      "candidate_implementation": {
+        "status": "passed",
+        "passed": 33,
+        "checks": 33,
+        "sha256": "49d55494a9a5ed915c785bae269fca1ed9a22f68c182db56c4097c0dbe966a8c"
+      },
+      "candidate_tests": {
+        "status": "passed",
+        "passed": 6,
+        "checks": 6,
+        "sha256": "b49b77d6c3c30fea9b17d8623c1820692cad426a801aaaa036334e216f1c2ba8"
+      }
+    },
+    "negative_controls": [
+      {
+        "control": "lift_use_money_mutated",
+        "exit": 1,
+        "evidence": [
+          "FAIL show_choice_use_money_false: L3095 window missing ['false']",
+          "VERDICT FAIL"
+        ]
+      },
+      {
+        "control": "kismet_603_mutated",
+        "exit": 1,
+        "evidence": [
+          "FAIL GA_MainGameState_GameOver @603 missing ['false']",
+          "VERDICT FAIL"
+        ]
+      },
+      {
+        "control": "impl_token_mutated",
+        "exit": 1,
+        "evidence": [
+          "FAIL bPlayFadeIn=false K@603 EX_False AddToPlayerScreen(0) @636",
+          "VERDICT FAIL"
+        ]
+      },
+      {
+        "control": "test_name_mutated",
+        "exit": 1,
+        "evidence": [
+          "FAIL fix12_f5_gameover_skip_growth_event",
+          "VERDICT FAIL"
+        ]
+      }
+    ],
+    "negative_control_note": "4/4 mutated inputs are rejected with exit 1 (lift UseMoney false->true; Kismet @603 false->true; implementation token K@603 EX_False removed; test fix12_f5_gameover_skip_growth_event renamed).",
+    "audit_file": "reports/evidence/fix12/agent-58/f5_evidence_audit.json"
+  },
+  "build_and_tests": {
+    "ctest": {
+      "command": "ctest --output-on-failure -j 8 (work/a58_fix12_build)",
+      "total": 198,
+      "passed": 194,
+      "failed": 4,
+      "failed_tests": [
+        "137 gameplay.session_controller",
+        "183 dg_ps4_runtime_real_flow_tests",
+        "184 dg_ps4_runtime_engine_tests",
+        "197 dg_playthrough_cli"
+      ],
+      "failure_assertion_lines": [
+        "FAIL C:/dgps4-a58/repo/tests/gameplay/test_story_script_runner.cpp:514: with_runner.trace.size() == static_cast<std::size_t>(562) (got 581 vs 562)",
+        "FAIL C:/dgps4-a58/repo/tests/gameplay/test_story_script_runner.cpp:515: with_runner.trace_hash == std::string(\"0518e3a233655d38\") (got 090192b9b954a3d9 vs 0518e3a233655d38)",
+        "FAIL C:/dgps4-a58/repo/tests/gameplay/test_main_game_session_scenario.cpp:84: first.trace.size() == static_cast<std::size_t>(562) (got 581 vs 562)",
+        "FAIL C:/dgps4-a58/repo/tests/gameplay/test_main_game_session_scenario.cpp:85: second.trace.size() == static_cast<std::size_t>(562) (got 581 vs 562)",
+        "FAIL C:/dgps4-a58/repo/tests/gameplay/test_main_game_session_scenario.cpp:101: first.trace_hash == std::string(\"0518e3a233655d38\") (got 090192b9b954a3d9 vs 0518e3a233655d38)",
+        "FAIL C:/dgps4-a58/repo/tests/gameplay/test_main_game_session_scenario.cpp:114: first.trace_text.compare(first.trace_text.size() - last_line.size(), last_line.size(), last_line) == 0",
+        "FAIL C:/dgps4-a58/repo/tests/gameplay/test_main_game_session_scenario.cpp:172: scenario_has(first, \"victory_coin\", \"BustBartender\", \"base=0 coins=0 resolved=true\")",
+        "FAIL C:/dgps4-a58/repo/tests/gameplay/test_main_game_session_scenario.cpp:174: scenario_has(first, \"add_coin\", \"BustBartender\", \"amount=0 coin=0->0\")",
+        "FAIL C:/dgps4-a58/repo/tests/gameplay/test_main_game_session_scenario.cpp:199: other_seed.trace.size() == static_cast<std::size_t>(562) (got 581 vs 562)",
+        "FAIL C:/dgps4-a58/repo/tests/gameplay/test_main_game_session_scenario.cpp:203: other_seed.trace_hash == std::string(\"41db792585b3d4c9\") (got dcf65f02bf92e7c2 vs 41db792585b3d4c9)",
+        "FAIL C:/dgps4-a58/repo/tests/ps4_app/test_runtime_engine.cpp:195: status.gameplay_trace_hash == std::string(\"0518e3a233655d38\")",
+        "FAIL C:/dgps4-a58/repo/tests/ps4_app/test_runtime_real_flow.cpp:380: round.trace.size() == 562"
+      ],
+      "interpretation": "All 4 failures are inherited stale-pin failures: the committed tests still expect base-before-owner trace 562 rows / hash 0518e3a233655d38 / playthrough records=735 body_records=733, while owner e2019bb3 already produced 568 rows / aa251774ca587d40 (agent-23 report) and F5 adds 13 GameOver rows -> 581 / 090192b9b954a3d9 / playthrough records=754 body_records=752."
+    },
+    "session_tests": {
+      "command": "dg_gameplay_session_tests.exe",
+      "exit": 1,
+      "summary": "Summary: 42/44 tests passed, 10 failed checks",
+      "failed_tests": [
+        "fix12_full_round_scenario_executes_decoded_scripts_via_story_runner (2 failed checks)",
+        "r15_full_round_scenario_golden (8 failed checks)"
+      ],
+      "failed_check_lines": [
+        "    FAIL C:/dgps4-a58/repo/tests/gameplay/test_story_script_runner.cpp:514: with_runner.trace.size() == static_cast<std::size_t>(562) (got 581 vs 562)",
+        "    FAIL C:/dgps4-a58/repo/tests/gameplay/test_story_script_runner.cpp:515: with_runner.trace_hash == std::string(\"0518e3a233655d38\") (got 090192b9b954a3d9 vs 0518e3a233655d38)",
+        "    FAIL C:/dgps4-a58/repo/tests/gameplay/test_main_game_session_scenario.cpp:84: first.trace.size() == static_cast<std::size_t>(562) (got 581 vs 562)",
+        "    FAIL C:/dgps4-a58/repo/tests/gameplay/test_main_game_session_scenario.cpp:85: second.trace.size() == static_cast<std::size_t>(562) (got 581 vs 562)",
+        "    FAIL C:/dgps4-a58/repo/tests/gameplay/test_main_game_session_scenario.cpp:101: first.trace_hash == std::string(\"0518e3a233655d38\") (got 090192b9b954a3d9 vs 0518e3a233655d38)",
+        "    FAIL C:/dgps4-a58/repo/tests/gameplay/test_main_game_session_scenario.cpp:114: first.trace_text.compare(first.trace_text.size() - last_line.size(), last_line.size(), last_line) == 0",
+        "    FAIL C:/dgps4-a58/repo/tests/gameplay/test_main_game_session_scenario.cpp:172: scenario_has(first, \"victory_coin\", \"BustBartender\", \"base=0 coins=0 resolved=true\")",
+        "    FAIL C:/dgps4-a58/repo/tests/gameplay/test_main_game_session_scenario.cpp:174: scenario_has(first, \"add_coin\", \"BustBartender\", \"amount=0 coin=0->0\")",
+        "    FAIL C:/dgps4-a58/repo/tests/gameplay/test_main_game_session_scenario.cpp:199: other_seed.trace.size() == static_cast<std::size_t>(562) (got 581 vs 562)",
+        "    FAIL C:/dgps4-a58/repo/tests/gameplay/test_main_game_session_scenario.cpp:203: other_seed.trace_hash == std::string(\"41db792585b3d4c9\") (got dcf65f02bf92e7c2 vs 41db792585b3d4c9)",
+        "[ FAIL ] fix12_full_round_scenario_executes_decoded_scripts_via_story_runner (2 failed checks)",
+        "[ FAIL ] r15_full_round_scenario_golden (8 failed checks)"
+      ],
+      "new_f5_tests": [
+        "fix12_f5_gameover_waits_for_script_completion",
+        "fix12_f5_gameover_growth_lifecycle_order_and_level_up",
+        "fix12_f5_gameover_level_up_only_notifies_without_choice",
+        "fix12_f5_gameover_challenge_choice_only_lifecycle",
+        "fix12_f5_gameover_skip_growth_event",
+        "fix12_f5_gameover_retry_title_use_both_fade_fields"
+      ],
+      "note": "44 total = 38 base tests + 6 new fix12_f5_* tests; only the 2 inherited stale-pin tests failed, so all 6 new tests pass."
+    },
+    "stale_pin_inheritance": {
+      "owner_base_a23_report": {
+        "source": "origin/agent-23/help-fix12:reports/helpers/fix12-agent-23.md",
+        "session_tests": "owner e2019bb3: 36/38 tests, 10 failed checks across the same two tests",
+        "runtime_engine_tests": "test_runtime_engine.cpp:195 gameplay_trace_hash == 0518e3a233655d38 (rc=1)",
+        "runtime_real_flow_tests": "test_runtime_real_flow.cpp:380 round.trace.size() == 562 (rc=1)",
+        "base_trace": "568 rows / hash aa251774ca587d40"
+      },
+      "candidate_pin_refresh_values": {
+        "tests/gameplay/test_story_script_runner.cpp:514-515": [
+          "581",
+          "090192b9b954a3d9"
+        ],
+        "tests/gameplay/test_main_game_session_scenario.cpp:84,85,101,112,199,203": [
+          "581",
+          "090192b9b954a3d9",
+          "dcf65f02bf92e7c2",
+          "581|32|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?"
+        ],
+        "tests/ps4_app/test_runtime_real_flow.cpp:380": "581",
+        "tests/ps4_app/test_runtime_engine.cpp:195": "090192b9b954a3d9",
+        "playthrough cli ctest regex": "ok=1 records=754 body_records=752 .* final_screen=load"
+      }
+    }
+  },
+  "full_round_trace": {
+    "default_seed": {
+      "rows": 581,
+      "ticks": 32,
+      "hash": "090192b9b954a3d9",
+      "last_row": "581|32|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?",
+      "stdout_sha256": "a2247c0aea55abc79470783248f0f33e06255daf4ccabbadda021b00844489b0"
+    },
+    "seed_12345": {
+      "rows": 581,
+      "hash": "dcf65f02bf92e7c2",
+      "stdout_sha256": "227f94a73bcdb1e189fe11dba57a791da63c90cfc6ab4097d38576206d19c39e"
+    },
+    "gameover_rows_count": 25,
+    "gameover_rows": [
+      "557|31|script|GameOver|CS_Battle_GameOver async",
+      "558|31|script_completed|GameOver|CS_Battle_GameOver",
+      "559|31|wb_gameover_create|GameOver|K@508 Create WB_GameOver_C SetupChallengeGameOver@561 changed=false widget_byte_0x341=0 bPlayFadeIn=false K@603 EX_False AddToPlayerScreen(0) @636",
+      "560|31|skip_button|GameOver|SetSkipAvailable(false) K@2338 skip_available=false",
+      "561|31|gauge_init|GameOver|WB_GameOver_Gauge.Init(GetTotalXP()=0, GetPlayerLevel()=1) L2466-2471 bPlayFadeIn=false @603",
+      "562|31|delay|GameOver|K@2660 Delay(self,0.2) -> main flow entry 85",
+      "563|31|status_up_item|GameOver|phase=GetLevelParams@131 AddStatusUpItem@611 category=SYS_05BTN_MNU_020 param=AlcoholMax old=15 new=15 arrow=false new_visible=false",
+      "564|31|status_up_item|GameOver|phase=GetLevelParams@131 AddStatusUpItem@611 category=SYS_05BTN_MNU_022 param=TrickCount old=0 new=0 arrow=false new_visible=false",
+      "565|31|status_up_item|GameOver|phase=GetLevelParams@131 AddStatusUpItem@611 category=SYS_05BTN_MNU_023 param=HandLimit old=2 new=2 arrow=false new_visible=false",
+      "566|31|status_up_item|GameOver|phase=GetLevelParams@131 AddStatusUpItem@611 category=SYS_05BTN_MNU_021 param=LP old=0 new=0 arrow=false new_visible=false",
+      "567|31|growth_transition|GameOver|xp_granted=0 total_xp=0->0 level=1->1 ticks=1 finished=true",
+      "568|31|add_battle_xp|GameOver|xp=0 total_xp=0 level=1",
+      "569|31|gauge_update|GameOver|Start Update() @846 BindDelegate OnFinishUpdate @882/905 BindDelegate OnLevelUp @946/969",
+      "570|31|async_save_data|GameOver|K[32] AsyncSaveData",
+      "571|31|skip_button|GameOver|ResetSkip @1082 SetSkipAvailable(true) @1114 skip_available=true",
+      "572|31|finish_update|GameOver|OnFinishUpdate @4367 SkipButton.SetSkipAvailable(false) @4367",
+      "573|31|delay|GameOver|OnFinishUpdate Delay(self,0.2) @4400 -> entry 1650 IsLevelUpOnly",
+      "574|31|choice_ui|GameOver|K@1695 ShowChoiseUI @2771 Create WB_Choise_C Text_Left=SYS_05BTN_END_000 Text_Right=ResolveRetryButtonText(\"SYS_05BTN_TTL_000\")=SYS_05BTN_TTL_000 UseMoney=false K@3095 AddToPlayerScreen(0) @3275",
+      "575|31|choice_dialog|GameOver|left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true",
+      "576|31|growth_layout|GameOver|retry_map=/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame title_map=/Game/Bacchus/Maps/Boot.Boot title_option=From=Menu? fade_out_delay=0.600000 fade_out_choice=0.500000 init_delay=0.200000 b_play_fade_in=false bPlayFadeIn_source=K@603_EX_False growth_controls_hidden=false skip_button_available=true challenge_choice_only=false",
+      "577|32|gameover_retry|GameOver|On Retry WB_Choise right button fade_out_delay=0.600000 fade_out_choice=0.500000 K@3956 FadeOut K@4276 WB_Choise.FadeOut K@4312 Delay",
+      "578|32|reset_progress_for_new_game|GameOver|K[40] @1252 lp=3",
+      "579|32|async_save_data|GameOver|K[42] @1324 AsyncSaveData",
+      "580|32|set_b_start_new_game|GameOver|value=true K[44]-K[45] Not_PreBool(bChallengeChoiceOnly)",
+      "581|32|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?"
+    ],
+    "f5_new_rows": 13,
+    "f5_new_row_summary": [
+      "wb_gameover_create K@508",
+      "skip_button SetSkipAvailable(false) K@2338",
+      "gauge_init L2466-2471",
+      "delay K@2660 Delay(self,0.2)",
+      "status_up_item x4 phase=GetLevelParams@131 AddStatusUpItem@611 (old==new)",
+      "gauge_update Start Update() @846 + binds @882/905/@946/969",
+      "skip_button ResetSkip @1082 SetSkipAvailable(true) @1114",
+      "finish_update OnFinishUpdate @4367",
+      "delay OnFinishUpdate Delay(self,0.2) @4400",
+      "choice_ui K@1695 ShowChoiseUI @2771 UseMoney=false @3095"
+    ],
+    "delta_check": "base 568 rows / aa251774ca587d40 (a23 base run) + 13 = 581 rows / 090192b9b954a3d9 (matches observed)"
+  },
+  "playthrough_cli": {
+    "command": "dg_playthrough.exe --repo-root C:\\dgps4-a58\\repo --out <tmp> (from work/a58_fix12_build)",
+    "line": "ok=1 records=754 body_records=752 final_tick=2674 final_screen=load sha256=8b838760789c137226580c33f219e041cfb3454af87d4ce0afe811e5c5285258 trace=<out>/trace.jsonl",
+    "records": 754,
+    "body_records": 752,
+    "final_tick": 2674,
+    "final_screen": "load",
+    "sha256": "8b838760789c137226580c33f219e041cfb3454af87d4ce0afe811e5c5285258",
+    "matches_agent18_report": true
+  },
+  "lifecycle_probe": {
+    "source": "origin/agent-23/help-fix12:tools/gameplay/fix12_lifecycle_probe/run_probe.ps1",
+    "invocation": "run_probe.ps1 -BuildDir C:\\dgps4-a58\\work\\a58_fix12_build -CandidateRoot C:\\dgps4-a58\\repo -OutJson <tmp>\\probe_a18_8898db4e.json",
+    "probe_compiled_against_candidate_libs": true,
+    "candidate_summary": {
+      "checks": 36,
+      "passed": 17,
+      "failed": 19
+    },
+    "candidate_scenarios": {
+      "f5_gameover": {
+        "passed": 8,
+        "total": 8
+      },
+      "f7_ending_01": {
+        "passed": 3,
+        "total": 6
+      },
+      "f1_f7_bustboth_t27": {
+        "passed": 2,
+        "total": 6
+      },
+      "f2_bustbartender_t26": {
+        "passed": 2,
+        "total": 8
+      },
+      "f2_bustbartender_t26_fam_already_won": {
+        "passed": 2,
+        "total": 8
+      }
+    },
+    "f5_gameover": {
+      "passed": 8,
+      "total": 8,
+      "checks": [
+        {
+          "name": "gameover_script_called_once_async",
+          "expected": "CS_Battle_GameOver calls==1 (async=true) [@108 RunScriptAsync]",
+          "actual": "calls=1 async=1 sync=0",
+          "pass": true
+        },
+        {
+          "name": "pending_async_after_enter",
+          "expected": "pending async script after enter (deferred runner)",
+          "actual": "pending=true",
+          "pass": true
+        },
+        {
+          "name": "wb_gameover_absent_before_completion",
+          "expected": "show_widget WB_GameOver count==0 before script completion (OnStarted @736->780 no-op)",
+          "actual": "count=0",
+          "pass": true
+        },
+        {
+          "name": "growth_absent_before_completion",
+          "expected": "no add_battle_xp / show_choice_dialog / async_save_data before completion",
+          "actual": "xp=0 dialog=0 save=0",
+          "pass": true
+        },
+        {
+          "name": "wb_gameover_shown_after_completion",
+          "expected": "show_widget WB_GameOver count>=1 after OnCompleted (create @508)",
+          "actual": "count=1",
+          "pass": true
+        },
+        {
+          "name": "wb_gameover_shown_once",
+          "expected": "show_widget WB_GameOver count==1",
+          "actual": "count=1",
+          "pass": true
+        },
+        {
+          "name": "growth_after_completion",
+          "expected": "WB_GameOver lifecycle (add_battle_xp / choice dialog / async_save_data) after completion",
+          "actual": "xp=1 dialog=1 save=1",
+          "pass": true
+        },
+        {
+          "name": "gameover_no_extra_script_call",
+          "expected": "CS_Battle_GameOver total calls==1 after completion",
+          "actual": "total=1",
+          "pass": true
+        }
+      ],
+      "event_log": [
+        "script:CS_Battle_GameOver:async",
+        "script_complete:CS_Battle_GameOver",
+        "presentation.show_widget:WB_GameOver",
+        "progress.add_battle_xp:0",
+        "progress.async_save_data",
+        "presentation.show_choice_dialog:Title Screen|New Game"
+      ]
+    },
+    "base_owner_e2019bb3": {
+      "source_file": "reports/evidence/fix12/agent-23/lifecycle_probe_owner_e2019bb3.json (from origin/agent-23/help-fix12, copied to probe_owner_e2019bb3.json)",
+      "summary": {
+        "checks": 36,
+        "passed": 14,
+        "failed": 22
+      },
+      "scenarios": {
+        "f5_gameover": {
+          "passed": 6,
+          "total": 8
+        },
+        "f7_ending_01": {
+          "passed": 2,
+          "total": 6
+        },
+        "f1_f7_bustboth_t27": {
+          "passed": 2,
+          "total": 6
+        },
+        "f2_bustbartender_t26": {
+          "passed": 2,
+          "total": 8
+        },
+        "f2_bustbartender_t26_fam_already_won": {
+          "passed": 2,
+          "total": 8
+        }
+      },
+      "f5_failed_checks_before_fix": [
+        {
+          "name": "wb_gameover_absent_before_completion",
+          "expected": "show_widget WB_GameOver count==0 before script completion (OnStarted @736->780 no-op)",
+          "actual": "count=1"
+        },
+        {
+          "name": "growth_absent_before_completion",
+          "expected": "no add_battle_xp / show_choice_dialog / async_save_data before completion",
+          "actual": "xp=1 dialog=1 save=1"
+        }
+      ]
+    },
+    "other_scenarios_note": "f7_ending_01 3/6 on candidate vs 2/6 on base: only ending_wb_gameover_shown_once flips PASS because GameOver no longer shows WB_GameOver before script completion; F7 checks ending_script_once/sync/no_gameover_state_transition still fail (F7 open, not part of F5). f1_f7_bustboth_t27 2/6, f2 2/8 x2 are F1/F2/F7 out of scope; probe WB_CoinFlip expectation is stale per a30/a40/a46.",
+    "candidate_probe_file": "reports/evidence/fix12/agent-58/probe_a18_8898db4e.json",
+    "base_probe_file": "reports/evidence/fix12/agent-58/probe_owner_e2019bb3.json"
+  },
+  "cross_review": {
+    "verified_claims": [
+      "GA_MainGameState_GameOver K2_ActivateAbility @108 RunScriptAsync(CS_Battle_GameOver); OnStarted @736->755->780 is a no-op; OnCompleted @712/@731, OnAborted @688/@707 and OnFailed @489 reach shared @508 Create WB_GameOver_C -> @561 SetupChallengeGameOver -> @603 EX_False bPlayFadeIn -> @636 AddToPlayerScreen(0) (agent-23 Kismet dump + audit).",
+      "WB_GameOver Construct @2338 SkipButton.SetSkipAvailable(false) -> @2371 bChallengeChoiceOnly branch (true: collapse VerticalBox_67 @2385 + SkipButton @2423, Delay 0.2 @15, ShowChoiseUI @70, bypassing Init/GetLevelParams/AddBattleXP/AsyncSaveData; false: Init Gauge.Init(GetTotalXP, GetPlayerLevel) -> Delay 0.2 @2660 -> entry 85).",
+      "Entry 85 order: GetLevelParams/Add Status Up Item @131/@611 (OldValue/NewValue) -> GetRunAlcoholConsumed @710 -> AddBattleXP @760 -> Status Up Param @819 -> Start Update @846 -> bind OnFinishUpdate @882/905 and OnLevelUp @946/969 -> AsyncSaveData @1010/1040 -> ResetSkip @1082 -> SetSkipAvailable(true) @1114.",
+      "OnFinishUpdate @4367 SetSkipAvailable(false) -> Delay 0.2 @4400 -> IsLevelUpOnly @1650 (true: NotifyGrowthFinished @1684 no choice UI; false: ShowChoiseUI @1695). ShowChoiseUI @2771 creates WB_Choise_C, Text_Left SYS_05BTN_END_000, Text_Right ResolveRetryButtonText(MakeLiteralText(SYS_05BTN_TTL_000)), UseMoney=false @3095, binds Title/Retry @3147-3234, AddToPlayerScreen(0) @3275.",
+      "On Retry @3956 and On Title @4116 both play 0.5 s FadeOut -> Finished @4276/@1710 WB_Choise.FadeOut -> Delay 0.6 @4312/@1746; Retry then ResetProgressForNewGame @1252 -> AsyncSaveData @1324 -> bStartNewGame=Not(bChallengeChoiceOnly) @1396/1425 -> GetRetryOpenLevelOptions @1466 -> OpenLevel(Sandbox MainGame) @1494; Title opens Boot From=Menu? @1594.",
+      "SkipGrowth @4460 (and SkipGrowth function body) calls Gauge.SkipToEnd + SetSkipAvailable(false); Gauge.Init verified in Init() pseudocode.",
+      "Kismet @603 EX_False bPlayFadeIn=false contradicts legacy analysis/gameplay/scoring.json L1806/L1816/L1982 and docs/gameplay/scoring.md lines 100-117 bPlayFadeIn=true/UseMoney=true claims; candidate follows the shipping uasset.",
+      "scoring::simulate_growth_transition still seeds add_or_update(category, 0, row.value) at src/gameplay/scoring.cpp:2486 (old=0); candidate GameOver records old==new initial rows per recovered MakeLevelParamsFromRow and leaves the pre-existing scoring helper untouched (flagged, out of F5 scope). scoring::result_screen_layout keeps b_play_fade_in=true (src/gameplay/scoring.cpp ~1674) with existing test contract; GameOver overrides trace to K@603 EX_False."
+    ],
+    "gaps_and_limits": [
+      "growth_is_level_up_only has no production writer in src/ (grep: only SessionContext field + GameOverState read + tests). The native +0x328 flag is set by ShowGrowthScreen/ShowLevelUp (ChobiCommands in CS_EVENT_110_00 / CS_Battle_Win); routing those script commands into the session flag is a separate wiring gap; F5 only covers GameOver's reaction when the flag is set (tested) and the challenge branch.",
+      "kGameOverSkipGrowth (1022) is only produced in tests; same pre-existing seam as kGameOverRetry (1019) / kGameOverTitle (1020), which are also dispatched via session events/tests/driver in this repo (no production pad/UI button mapping).",
+      "ScriptRunner exposes run_script(request, on_complete, on_aborted) only; there is no on_failed channel, so OnFailed @489 shares the on_aborted continuation (candidate passes on_done for both). StoryScriptRunner always completes/aborts, so OnFailed is not separately exercised; documented rather than faked.",
+      "growth_pause_after_start is a default-off host test seam (not an original field) so SkipButton-available window is testable with the synchronous growth simulation; default production flow finishes growth immediately on completion in the original order.",
+      "a23 probe F7 remains open (3/6); F5 does not fix Ending_01 duplicate script/WB_GameOver (assigned to agent-11 / F7). a18 branch does not include F1/F2/F7/R2-3/fix03; owner must merge and refresh pins once.",
+      "PS4 console and live-original runtime capture remain BLOCKED (never PASS): verification is static shipping-asset extraction audit + host build/probe/tests, no console run and no live original capture."
+    ]
+  }
+}
