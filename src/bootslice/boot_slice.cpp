@@ -577,7 +577,20 @@ bool load_boot_config_from_repo(const std::string& repo_root,
                              ": notice_timeline fade_in+hold+fade_out != total_seconds");
         return false;
     }
+    std::string timeline_fam_clip;
+    if (!get_nonempty_string_field(*timeline, "fam_clip", &timeline_fam_clip, &why)) {
+        set_error(error, std::string(kBootConfigRel) + ": notice_timeline: " + why);
+        return false;
+    }
+    if (timeline_fam_clip != "T_FAM_STANDBY_A_TYPEC_07") {
+        set_error(error, std::string(kBootConfigRel) +
+                             ": notice_timeline.fam_clip '" + timeline_fam_clip +
+                             "' is not the confirmed WB_Boot Fam clip "
+                             "T_FAM_STANDBY_A_TYPEC_07");
+        return false;
+    }
     cfg.confirmed_notice_timeline = tl;
+    cfg.notice_movie = "Movie/Fam/" + timeline_fam_clip + ".mp4";
 
     // logo_media (localized movie metadata cross-checked against logo_movies)
     const JsonValue* logo_media = doc.find("logo_media");
@@ -634,6 +647,43 @@ bool load_boot_config_from_repo(const std::string& repo_root,
                                  vm.variant + ".relative_path '" + rel +
                                  "' does not match logo_movies." + vm.variant + " ('" +
                                  *vm.uri + "')");
+            return false;
+        }
+    }
+
+    // logo_media.fam_clip: confirmed WB_Boot notice-phase Fam standby clip
+    // (b18 RequestStart / Start_INST; 2560x1440 H.264 Main@L5.0 1.0 s).
+    const JsonValue* fam_clip = logo_media->find("fam_clip");
+    if (fam_clip == nullptr || !fam_clip->is_object()) {
+        set_error(error, std::string(kBootConfigRel) + ": logo_media.fam_clip is missing");
+        return false;
+    }
+    {
+        std::string fam_name, fam_rel, fam_sha, fam_video, fam_audio;
+        double fam_bytes = 0.0, fam_duration = 0.0;
+        if (!get_nonempty_string_field(*fam_clip, "name", &fam_name, &why) ||
+            fam_name != timeline_fam_clip ||
+            !get_nonempty_string_field(*fam_clip, "relative_path", &fam_rel, &why) ||
+            fam_rel != "Fam/" + timeline_fam_clip + ".mp4" ||
+            !get_number_field(*fam_clip, "bytes", &fam_bytes, &why) ||
+            fam_bytes <= 0.0 || std::floor(fam_bytes) != fam_bytes ||
+            !get_nonempty_string_field(*fam_clip, "sha256", &fam_sha, &why) ||
+            !is_lower_hex_sha256(fam_sha) ||
+            !get_number_field(*fam_clip, "duration_seconds", &fam_duration, &why) ||
+            fam_duration <= 0.0 ||
+            std::fabs(fam_duration - tl.fam_clip_seconds) > 1.0e-6 ||
+            !get_nonempty_string_field(*fam_clip, "video", &fam_video, &why) ||
+            !get_nonempty_string_field(*fam_clip, "audio", &fam_audio, &why)) {
+            set_error(error, std::string(kBootConfigRel) +
+                                 ": logo_media.fam_clip invalid (" +
+                                 (why.empty() ? std::string("metadata mismatch") : why) +
+                                 ")");
+            return false;
+        }
+        if ("Movie/" + fam_rel != cfg.notice_movie) {
+            set_error(error, std::string(kBootConfigRel) +
+                                 ": logo_media.fam_clip.relative_path '" + fam_rel +
+                                 "' does not match notice_movie ('" + cfg.notice_movie + "')");
             return false;
         }
     }
@@ -1054,8 +1104,9 @@ struct ConvertedBootMediaPlayer::Impl {
     std::string metadata_error;
 
     bool fail = false;
-    std::string failure_message = "logo media playback failed";
+    std::string failure_message = "boot media playback failed";
     int play_calls = 0;
+    std::map<std::string, int> play_counts;
     int stop_calls = 0;
     boot::BootMediaStatus status = boot::BootMediaStatus::Stopped;
     std::string current_uri;
@@ -1123,15 +1174,39 @@ struct ConvertedBootMediaPlayer::Impl {
             record_metadata_error(std::string(kBootConfigRel) + ": missing logo_movies");
             return;
         }
+        const JsonValue* cfg_fam = logo_media->find("fam_clip");
+        if (cfg_fam == nullptr || !cfg_fam->is_object()) {
+            record_metadata_error(std::string(kBootConfigRel) + ": missing logo_media.fam_clip");
+            return;
+        }
+        double cfg_fam_duration = 0.0;
+        if (!get_number_field(*cfg_fam, "duration_seconds", &cfg_fam_duration, &why) ||
+            cfg_fam_duration <= 0.0) {
+            record_metadata_error(std::string(kBootConfigRel) +
+                                  ": logo_media.fam_clip.duration_seconds invalid");
+            return;
+        }
+        const JsonValue* cfg_timeline = cfg.find("notice_timeline");
+        double cfg_timeline_fam_seconds = 0.0;
+        if (cfg_timeline == nullptr || !cfg_timeline->is_object() ||
+            !get_number_field(*cfg_timeline, "fam_clip_seconds", &cfg_timeline_fam_seconds, &why) ||
+            std::fabs(cfg_timeline_fam_seconds - cfg_fam_duration) > 1.0e-6) {
+            record_metadata_error(std::string(kBootConfigRel) +
+                                  ": notice_timeline.fam_clip_seconds disagrees with "
+                                  "logo_media.fam_clip.duration_seconds");
+            return;
+        }
 
         struct VariantSpec {
             std::string variant;
             std::string name;
+            std::string category;
         };
         const VariantSpec variants[] = {
-            {"EN", "T_PRERENDER_OP_EN"},
-            {"JP", "T_PRERENDER_OP_JP"},
-            {"SC", "T_PRERENDER_OP_SC"},
+            {"EN", "T_PRERENDER_OP_EN", "Logo"},
+            {"JP", "T_PRERENDER_OP_JP", "Logo"},
+            {"SC", "T_PRERENDER_OP_SC", "Logo"},
+            {"FAM", "T_FAM_STANDBY_A_TYPEC_07", "Fam"},
         };
 
         bool all_ok = true;
@@ -1152,7 +1227,8 @@ struct ConvertedBootMediaPlayer::Impl {
                 local_error = std::string("missing video inventory record for ") + spec.name;
             } else {
                 const std::string expected_rel =
-                    std::string("Logo/") + spec.name + ".mp4";
+                    spec.category + "/" + spec.name + ".mp4";
+                const bool is_fam = spec.variant == "FAM";
                 std::string category, relative_path, compression, sha, video_codec,
                     audio_codec;
                 double data_size = 0.0;
@@ -1169,8 +1245,8 @@ struct ConvertedBootMediaPlayer::Impl {
                 const JsonValue* audio = movie->find("audio");
 
                 if (!get_nonempty_string_field(*movie, "category", &category, &local_why) ||
-                    category != "Logo") {
-                    local_error = spec.name + ": category is not Logo";
+                    category != spec.category) {
+                    local_error = spec.name + ": category is not " + spec.category;
                 } else if (!get_nonempty_string_field(*movie, "relative_path", &relative_path,
                                                       &local_why) ||
                            relative_path != expected_rel) {
@@ -1206,6 +1282,54 @@ struct ConvertedBootMediaPlayer::Impl {
                     if (!get_int_field(*video, "width", &width, &local_why) || width <= 0 ||
                         !get_int_field(*video, "height", &height, &local_why) || height <= 0) {
                         local_error = spec.name + ": invalid video dimensions";
+                    } else if (is_fam) {
+                        // Cross-check the confirmed notice-phase Fam clip
+                        // metadata in data/config/boot_config.json
+                        // (logo_media.fam_clip + notice_timeline.fam_clip).
+                        std::string fam_name, fam_rel, fam_sha, fam_video, fam_audio;
+                        double fam_bytes = 0.0, fam_duration = 0.0;
+                        const std::string timeline_clip =
+                            cfg_timeline->get_string("fam_clip");
+                        if (!get_nonempty_string_field(*cfg_fam, "name", &fam_name, &local_why) ||
+                            fam_name != spec.name || timeline_clip != spec.name) {
+                            local_error = spec.name + ": boot_config fam_clip name mismatch";
+                        } else if (!get_nonempty_string_field(*cfg_fam, "relative_path",
+                                                              &fam_rel, &local_why) ||
+                                   fam_rel != relative_path) {
+                            local_error = spec.name + ": boot_config fam_clip relative_path mismatch";
+                        } else if (!get_number_field(*cfg_fam, "bytes", &fam_bytes, &local_why) ||
+                                   fam_bytes != data_size) {
+                            local_error = spec.name + ": boot_config fam_clip bytes mismatch";
+                        } else if (!get_nonempty_string_field(*cfg_fam, "sha256", &fam_sha,
+                                                              &local_why) ||
+                                   fam_sha != sha) {
+                            local_error = spec.name + ": boot_config fam_clip sha256 mismatch";
+                        } else if (!get_number_field(*cfg_fam, "duration_seconds",
+                                                     &fam_duration, &local_why) ||
+                                   std::fabs(fam_duration - container_duration) > 1.0e-6) {
+                            local_error = spec.name + ": boot_config fam_clip duration mismatch";
+                        } else if (!get_nonempty_string_field(*cfg_fam, "video", &fam_video,
+                                                              &local_why) ||
+                                   !get_nonempty_string_field(*cfg_fam, "audio", &fam_audio,
+                                                              &local_why)) {
+                            local_error = spec.name + ": boot_config fam_clip video/audio missing";
+                        } else {
+                            (void)dummy;
+                            info.relative_path = relative_path;
+                            info.uri = "Movie/" + relative_path;
+                            info.data_size = static_cast<std::uint64_t>(data_size);
+                            info.sha256 = sha;
+                            info.duration_seconds = container_duration;
+                            info.width = width;
+                            info.height = height;
+                            info.video_codec = video_codec;
+                            info.audio_codec = audio_codec;
+                            info.metadata_verified = true;
+                            info.payload_present = false;
+                            info.detail =
+                                "metadata verified from video_inventory.json + "
+                                "boot_config.json; MP4 payload is original media and not committed";
+                        }
                     } else {
                         // Cross-check against data/config/boot_config.json.
                         const std::string cfg_uri =
@@ -1258,7 +1382,8 @@ struct ConvertedBootMediaPlayer::Impl {
             }
             logos.push_back(std::move(info));
         }
-        metadata_ok = all_ok && logos.size() == 3;
+        metadata_ok = all_ok && logos.size() == 4;
+        if (metadata_ok && metadata_error.empty()) metadata_error.clear();
         if (metadata_ok && metadata_error.empty()) metadata_error.clear();
     }
 };
@@ -1285,11 +1410,15 @@ void ConvertedBootMediaPlayer::set_failure(bool fail, std::string message) {
     if (!message.empty()) {
         impl_->failure_message = std::move(message);
     } else if (fail) {
-        impl_->failure_message = "logo media playback failed";
+        impl_->failure_message = "boot media playback failed";
     }
 }
 
 int ConvertedBootMediaPlayer::play_calls() const { return impl_->play_calls; }
+int ConvertedBootMediaPlayer::play_calls_for(std::string_view uri) const {
+    const auto it = impl_->play_counts.find(std::string(uri));
+    return it == impl_->play_counts.end() ? 0 : it->second;
+}
 int ConvertedBootMediaPlayer::stop_calls() const { return impl_->stop_calls; }
 boot::BootMediaStatus ConvertedBootMediaPlayer::status() const { return impl_->status; }
 const std::string& ConvertedBootMediaPlayer::current_uri() const {
@@ -1303,10 +1432,12 @@ bool ConvertedBootMediaPlayer::play(std::string_view uri,
                                     std::string* error) {
     Impl& d = *impl_;
     ++d.play_calls;
+    ++d.play_counts[std::string(uri)];
     if (error != nullptr) error->clear();
     if (d.fail) {
         d.status = boot::BootMediaStatus::Failed;
         d.current_uri = std::string(uri);
+        d.duration = 0.0;
         d.elapsed = 0.0;
         set_error(error, d.failure_message);
         return false;
@@ -1314,9 +1445,10 @@ bool ConvertedBootMediaPlayer::play(std::string_view uri,
     if (!d.metadata_ok) {
         d.status = boot::BootMediaStatus::Failed;
         d.current_uri = std::string(uri);
+        d.duration = 0.0;
         d.elapsed = 0.0;
         set_error(error, d.metadata_error.empty()
-                             ? std::string("logo media metadata is not verified")
+                             ? std::string("boot media metadata is not verified")
                              : d.metadata_error);
         return false;
     }
@@ -1330,8 +1462,9 @@ bool ConvertedBootMediaPlayer::play(std::string_view uri,
     if (found == nullptr) {
         d.status = boot::BootMediaStatus::Failed;
         d.current_uri = std::string(uri);
+        d.duration = 0.0;
         d.elapsed = 0.0;
-        set_error(error, "no verified logo media metadata for " + std::string(uri));
+        set_error(error, "no verified boot media metadata for " + std::string(uri));
         return false;
     }
     d.current_uri = std::string(uri);
@@ -1343,9 +1476,10 @@ bool ConvertedBootMediaPlayer::play(std::string_view uri,
         if (!d.video_backend->start(found->variant, found->uri,
                                     fallback_duration_seconds, &backend_error)) {
             d.status = boot::BootMediaStatus::Failed;
+            d.duration = 0.0;
             d.elapsed = 0.0;
             set_error(error, backend_error.empty()
-                                 ? std::string("boot logo playback backend failed")
+                                 ? std::string("boot media playback backend failed")
                                  : backend_error);
             return false;
         }
@@ -1376,7 +1510,7 @@ boot::BootMediaStatus ConvertedBootMediaPlayer::update(double dt, std::string* e
         d.status = status;
         if (status == boot::BootMediaStatus::Failed && error != nullptr) {
             *error = backend_error.empty()
-                         ? std::string("boot logo playback backend failed")
+                         ? std::string("boot media playback backend failed")
                          : backend_error;
         }
         return d.status;
@@ -1548,7 +1682,12 @@ std::string build_summary_json(const BootSliceResult& r) {
       << ", \"body_key\": " << json_quote(r.notice_body_key)
       << ", \"heading\": " << json_quote(r.notice_heading)
       << ", \"body\": " << json_quote(r.notice_body)
-      << ", \"text\": " << json_quote(r.notice_text) << "},\n";
+      << ", \"text\": " << json_quote(r.notice_text)
+      << ", \"movie_uri\": " << json_quote(r.notice_movie_uri)
+      << ", \"media_played\": " << json_bool(r.notice_media_played)
+      << ", \"media_finished\": " << json_bool(r.notice_media_finished)
+      << ", \"media_duration_seconds\": "
+      << format_fixed(r.notice_media_duration_seconds, 6) << "},\n";
 
     o << "  \"title\": {"
       << "\"new_game_label\": " << json_quote(r.title_new_game_label)
@@ -1712,6 +1851,10 @@ std::vector<std::pair<std::string, std::string>> boot_slice_golden_entries(
     add("notice.heading", one_line(r.notice_heading));
     add("notice.body_sha256", sha256_of(r.notice_body));
     add("notice.text_sha256", sha256_of(r.notice_text));
+    add("notice.movie_uri", one_line(r.notice_movie_uri));
+    add("notice.media_played", b(r.notice_media_played));
+    add("notice.media_finished", b(r.notice_media_finished));
+    add("notice.media_duration_seconds", format_fixed(r.notice_media_duration_seconds, 6));
 
     add("title.new_game_label", one_line(r.title_new_game_label));
     add("title.continue_label", one_line(r.title_continue_label));
@@ -2296,11 +2439,28 @@ BootSliceResult run_boot_slice(const BootSliceOptions& options) {
             result.error_detail = "max_ticks=" + std::to_string(options.max_ticks);
         }
 
+        result.notice_movie_uri = config.notice_movie;
+        result.notice_media_played = media->play_calls_for(config.notice_movie) > 0;
+        for (const boot::BootTraceEntry& entry : ctx.trace) {
+            if (entry.action == "notice_media_finished") {
+                result.notice_media_finished = true;
+                break;
+            }
+        }
+        for (const ConvertedLogoMediaInfo& info : result.media) {
+            if (info.uri == config.notice_movie) {
+                result.notice_media_duration_seconds = info.duration_seconds;
+                break;
+            }
+        }
         result.logo_uri = ctx.logo_uri;
         result.logo_variant = played_logo_variant(config, ctx.logo_uri);
-        result.logo_played = media->play_calls() > 0;
-        result.logo_finished = media->status() == boot::BootMediaStatus::Finished;
-        result.logo_duration_seconds = media->duration_seconds();
+        result.logo_played =
+            !ctx.logo_uri.empty() && media->play_calls_for(ctx.logo_uri) > 0;
+        result.logo_finished = result.logo_played &&
+                               media->status() == boot::BootMediaStatus::Finished;
+        result.logo_duration_seconds =
+            result.logo_played ? media->duration_seconds() : 0.0;
 
         if (want_persistence) {
             const boot::BootSaveLoadResult final_load = persistence_store->load();

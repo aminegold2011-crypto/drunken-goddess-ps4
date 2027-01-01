@@ -1550,6 +1550,11 @@ void test_boot_bridge() {
     cfg.timing.min_input_seconds = 0.2;
     cfg.timing.timeout_seconds = 0.5;
     cfg.timing.logo_fallback_duration_seconds = 0.1;
+    cfg.confirmed_notice_timeline.fam_clip_seconds = 0.1;
+    cfg.confirmed_notice_timeline.fade_in_seconds = 0.0;
+    cfg.confirmed_notice_timeline.hold_seconds = 0.1;
+    cfg.confirmed_notice_timeline.fade_out_seconds = 0.0;
+    cfg.confirmed_notice_timeline.total_seconds = 0.1;
     return cfg;
   };
   auto run_until = [](dg::core::StateMachine& machine, auto predicate,

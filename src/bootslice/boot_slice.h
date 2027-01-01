@@ -121,14 +121,14 @@ struct ConvertedAssetMappingRow {
 std::vector<ConvertedAssetMappingRow> converted_boot_asset_mappings();
 
 // ---------------------------------------------------------------------------
-// Converted logo media player (metadata-verified deterministic timer)
+// Converted boot media player (metadata-verified deterministic timer)
 // ---------------------------------------------------------------------------
 
 struct ConvertedLogoMediaInfo {
-    std::string name;           // e.g. T_PRERENDER_OP_EN
-    std::string variant;        // EN, JP, SC
+    std::string name;           // e.g. T_PRERENDER_OP_EN, T_FAM_STANDBY_A_TYPEC_07
+    std::string variant;        // EN, JP, SC (logos) or FAM (notice clip)
     std::string relative_path;  // inventory path, e.g. Logo/T_PRERENDER_OP_EN.mp4
-    std::string uri;            // BootConfig-style URI, Movie/Logo/T_PRERENDER_OP_EN.mp4
+    std::string uri;            // BootConfig-style URI, Movie/...mp4
     std::uint64_t data_size = 0;
     std::string sha256;
     double duration_seconds = 0.0;
@@ -141,19 +141,22 @@ struct ConvertedLogoMediaInfo {
     std::string detail;
 };
 
-// Optional real decoded-video backend for the localized boot logo (fix05).
-// ConvertedBootMediaPlayer alone only verifies the metadata records and times
-// the logo from the inventory duration because the original MP4 payloads are
-// not committed to the repository. When a backend is injected (the runtime
-// passes a VideoService-backed one), play()/update()/stop() delegate to it:
-// the shipped MP4 payload is really opened, decoded and uploaded, and the
-// elapsed time / Finished transition derive from decoded playback.
+// Optional real decoded-video backend for the boot notice clip and localized
+// logo movies (fix05). ConvertedBootMediaPlayer alone only verifies the
+// metadata records and times playback from the inventory duration because the
+// original MP4 payloads are not committed to the repository. When a backend is
+// injected (the runtime passes a VideoService-backed one), play()/update()/
+// stop() delegate to it: the shipped MP4 payload is really opened, decoded and
+// uploaded, and the elapsed time / Finished transition derive from decoded
+// playback.
 class BootLogoVideoBackend {
 public:
     virtual ~BootLogoVideoBackend() = default;
-    // Starts real playback for logo `variant` ("EN"/"JP"/"SC") and inventory
-    // `uri` ("Movie/Logo/T_PRERENDER_OP_EN.mp4"). Returns false + *error when
-    // the payload is missing or cannot be decoded (never fakes success).
+    // Starts real playback for boot media `variant` ("FAM" for the WB_Boot
+    // notice clip, "EN"/"JP"/"SC" for the localized logo movies) and inventory
+    // `uri` ("Movie/Fam/T_FAM_STANDBY_A_TYPEC_07.mp4" or
+    // "Movie/Logo/T_PRERENDER_OP_EN.mp4"). Returns false + *error when the
+    // payload is missing or cannot be decoded (never fakes success).
     virtual bool start(const std::string& variant, const std::string& uri,
                        double fallback_duration_seconds, std::string* error) = 0;
     // Advances playback by dt. Writes the current decoded elapsed position and
@@ -164,12 +167,13 @@ public:
     virtual void stop() = 0;
 };
 
-// Verifies the T_PRERENDER_OP_{EN,JP,SC} records in
-// analysis/video/video_inventory.json. Without a video backend it plays them
-// as a deterministic metadata timer (actual MP4 payloads are original media
-// and are not committed); with an injected BootLogoVideoBackend the real MP4
-// is decoded/played through that backend. play() fails if the requested URI
-// has no verified metadata record.
+// Verifies the T_FAM_STANDBY_A_TYPEC_07 notice clip and the
+// T_PRERENDER_OP_{EN,JP,SC} logo records in
+// analysis/video/video_inventory.json + data/config/boot_config.json. Without
+// a video backend it plays them as a deterministic metadata timer (actual MP4
+// payloads are original media and are not committed); with an injected
+// BootLogoVideoBackend the real MP4 is decoded/played through that backend.
+// play() fails if the requested URI has no verified metadata record.
 class ConvertedBootMediaPlayer final : public dg::gameplay::boot::BootMediaPlayer {
 public:
     explicit ConvertedBootMediaPlayer(
@@ -191,6 +195,8 @@ public:
 
     void set_failure(bool fail, std::string message = {});
     int play_calls() const;
+    // Number of play() attempts for exactly `uri` (includes failed attempts).
+    int play_calls_for(std::string_view uri) const;
     int stop_calls() const;
     dg::gameplay::boot::BootMediaStatus status() const;
     const std::string& current_uri() const;
@@ -291,6 +297,11 @@ struct BootSliceResult {
     std::string notice_heading;
     std::string notice_body;
     std::string notice_text;
+    // Confirmed WB_Boot notice-phase Fam clip (b18 RequestStart/Start_INST).
+    std::string notice_movie_uri;
+    bool notice_media_played = false;
+    bool notice_media_finished = false;
+    double notice_media_duration_seconds = 0.0;
 
     std::string title_new_game_label;
     std::string title_continue_label;

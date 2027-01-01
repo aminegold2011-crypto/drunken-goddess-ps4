@@ -221,8 +221,11 @@ CardSpec card_for_state(const std::string& top_name,
     const std::string notice_line = first_line(ctx->notice_text);
     card.line1 = notice_line.empty() ? "BOOT NOTICE" : notice_line;
     card.line2 = "LANG " + lang;
-    card.progress = clamped_progress(ctx->phase_elapsed,
-                                     ctx->config.timing.hold_seconds);
+    card.progress = clamped_progress(
+        ctx->phase_elapsed,
+        ctx->config.notice_auto_advance
+            ? ctx->config.confirmed_notice_timeline.total_seconds
+            : ctx->config.timing.timeout_seconds);
     return card;
   }
   if (top_name == std::string(dg::gameplay::boot::states::kLogo)) {

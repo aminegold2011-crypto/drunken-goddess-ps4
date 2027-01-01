@@ -40,7 +40,7 @@ const char* kUsage =
     "  --select-language <code>  Navigate to and confirm this language at LanguageSelect\n"
     "  --missing-asset <id>      Inject a missing converted asset (e.g. WB_Title)\n"
     "  --failing-asset <id>      Inject a converted asset load failure\n"
-    "  --media-failure           Inject a logo media playback failure\n"
+    "  --media-failure           Inject a boot media playback failure\n"
     "  --max-ticks <n>           Fixed-step tick budget (default: 12000)\n"
     "  --emit-golden <path>      Write the deterministic golden file to <path>\n"
     "  --verify-golden <path>    Verify the run result against a golden file\n"

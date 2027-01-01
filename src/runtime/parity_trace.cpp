@@ -378,7 +378,30 @@ std::size_t ParityTraceEmitter::record_boot_entries(
   std::size_t index = start_index;
   for (; index < entries.size(); ++index) {
     const dg::gameplay::boot::BootTraceEntry& entry = entries[index];
-    if (entry.action == "play_media") {
+    if (entry.action == "play_notice_media") {
+      notice_video_uri_ = parse_detail_token(entry.detail, "uri");
+      notice_video_active_ = true;
+      record_video_cue(entry.tick, "play", notice_video_uri_, "FAM",
+                       entry.state, entry.detail, entry.sequence);
+    } else if (entry.action == "notice_media_finished") {
+      if (notice_video_active_) {
+        record_video_cue(entry.tick, "complete", notice_video_uri_, "FAM",
+                         entry.state, entry.detail, entry.sequence);
+        notice_video_active_ = false;
+      }
+    } else if (entry.action == "notice_media_failed") {
+      if (notice_video_active_) {
+        record_video_cue(entry.tick, "stop", notice_video_uri_, "FAM",
+                         entry.state, entry.detail, entry.sequence);
+        notice_video_active_ = false;
+      }
+    } else if (entry.action == "skip" && entry.state == "boot_notice") {
+      if (notice_video_active_) {
+        record_video_cue(entry.tick, "stop", notice_video_uri_, "FAM",
+                         entry.state, entry.detail, entry.sequence);
+        notice_video_active_ = false;
+      }
+    } else if (entry.action == "play_media") {
       last_video_uri_ = parse_detail_token(entry.detail, "uri");
       last_video_variant_ = parse_detail_token(entry.detail, "variant");
       record_video_cue(entry.tick, "play", last_video_uri_, last_video_variant_,

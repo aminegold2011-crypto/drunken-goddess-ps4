@@ -16,7 +16,9 @@
 // BootMediaPlayer adapter and r01 drives the resulting StateMachine.
 //
 // BootTiming values other than the confirmed T_PRERENDER_OP_* movie duration
-// remain synthetic defaults for deterministic host runs (b18 u2/u5).
+// remain synthetic defaults for deterministic host runs (b18 u2/u5).  The
+// boot_notice auto-advance gate and its Fam standby clip come from the
+// confirmed WB_Boot Start_INST timeline / RequestStart evidence (b18).
 #pragma once
 
 #include <array>
@@ -98,10 +100,12 @@ BootSwitches parse_boot_switches(const std::vector<std::string>& args);
 // Configuration and timing
 // ---------------------------------------------------------------------------
 
-// Confirmed WB_Boot Start_INST animation timeline (b18).  This records the
-// original widget evidence; BootTiming below remains the deterministic
-// clean-room scheduling policy because the BCS_BootNoticeWidget CDO float
-// defaults (HoldTime/FadeInEndTime/MinInputTime/TimeoutSeconds) are unresolved.
+// Confirmed WB_Boot Start_INST animation timeline (b18).  The notice phase
+// shows the Fam standby clip inside this 1.0 s clip / 5.5 s timeline
+// (fade_in 0.5 + hold 4.5 + fade_out 0.5) and auto-advances to the logo when
+// the confirmed total elapses; BootTiming below remains the deterministic
+// host scheduling policy for the unresolved BCS_BootNoticeWidget CDO float
+// defaults (HoldTime/FadeInEndTime/MinInputTime/TimeoutSeconds).
 struct BootNoticeTimelineEvidence {
     double fam_clip_seconds = 1.0;
     int ticks_per_second = 60000;
@@ -117,8 +121,10 @@ struct BootNoticeTimelineEvidence {
 struct BootTiming {
     // Scheduling defaults (seconds); fade_in_seconds is the ramp portion of
     // hold_seconds.  Only logo_fallback_duration_seconds is confirmed from the
-    // original containers (T_PRERENDER_OP_* = 40.541667 s, b18); the remaining
-    // values are synthetic host defaults (u2/u5).
+    // original containers (T_PRERENDER_OP_* = 40.541667 s, b18) and the
+    // boot_notice timeline comes from confirmed_notice_timeline (5.5 s); the
+    // remaining values (including hold_seconds, which no longer gates the
+    // notice auto-advance) are synthetic host defaults (u2/u5).
     double splash_seconds = 0.10;
     double min_loading_seconds = 0.05;
     double load_timeout_seconds = 10.0;
@@ -145,6 +151,13 @@ struct BootConfig {
     // Logical asset identifiers consumed by BootAssetSource; these mirror the
     // b15 asset names and localized logo MP4 paths (not raw Windows paths).
     std::vector<std::string> required_assets = default_required_assets();
+    // Confirmed WB_Boot notice-phase movie: RequestStart checks
+    // FamMediaPlayer.IsPlaying and otherwise opens
+    // '/Game/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEC_07'; BeginLogoMovie calls
+    // FamMediaPlayer.Close() before opening the localized logo movie.  The
+    // source container is 2560x1440 H.264 Main@L5.0 24 fps 24 frames, 1.0 s,
+    // AAC-LC 48 kHz stereo (video_inventory.json / b18 logo_media.fam_clip).
+    std::string notice_movie = "Movie/Fam/T_FAM_STANDBY_A_TYPEC_07.mp4";
     std::string logo_movie_en = "Movie/Logo/T_PRERENDER_OP_EN.mp4";
     std::string logo_movie_jp = "Movie/Logo/T_PRERENDER_OP_JP.mp4";
     std::string logo_movie_sc = "Movie/Logo/T_PRERENDER_OP_SC.mp4";

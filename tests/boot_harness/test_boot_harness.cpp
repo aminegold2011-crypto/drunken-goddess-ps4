@@ -490,6 +490,14 @@ TEST_CASE("boot_harness.first_run_flow") {
     CHECK_EQ(result.notice_language, std::string("ja"));
     CHECK(!result.notice_heading.empty());
     CHECK(!result.notice_body.empty());
+    CHECK_EQ(result.notice_media_asset, std::string("T_FAM_STANDBY_A_TYPEC_07"));
+    CHECK_EQ(result.notice_media_uri,
+             std::string("Movie/Fam/T_FAM_STANDBY_A_TYPEC_07.mp4"));
+    CHECK_EQ(result.notice_media_duration_ticks, 60);
+    CHECK_EQ(result.notice_media_play_tick, 31);
+    CHECK_EQ(result.notice_media_finish_tick, 61);
+    CHECK_EQ(result.notice_media_finish_reason, std::string("input_skip"));
+    CHECK_EQ(result.notice_auto_gate_ticks, 330);
     CHECK_EQ(result.logo_asset, std::string("T_PRERENDER_OP_JP"));
     CHECK_EQ(result.logo_variant, std::string("JP"));
     CHECK_EQ(result.logo_uri, std::string("Movie/Logo/T_PRERENDER_OP_JP.mp4"));
@@ -550,8 +558,8 @@ TEST_CASE("boot_harness.replay_boot_flow") {
     if (!result.ok) return;
     CHECK_EQ(result.result, std::string("quit"));
     CHECK_EQ(result.final_state, std::string("title"));
-    CHECK_EQ(result.ticks, 2556);
-    CHECK_EQ(result.last_tick, 2555);
+    CHECK_EQ(result.ticks, 2841);
+    CHECK_EQ(result.last_tick, 2840);
     CHECK_EQ(result.save_mode, std::string("memory"));
     CHECK_EQ(result.active_language, std::string("en"));
     CHECK_EQ(result.settings_final_language, std::string("en"));
@@ -565,11 +573,19 @@ TEST_CASE("boot_harness.replay_boot_flow") {
     CHECK_EQ(result.notice_language, std::string("en"));
     CHECK_EQ(result.notice_heading, std::string("A Request from Hell's Bar"));
     CHECK(contains_text(result.notice_body, "This game contains depictions of alcohol"));
+    CHECK_EQ(result.notice_media_asset, std::string("T_FAM_STANDBY_A_TYPEC_07"));
+    CHECK_EQ(result.notice_media_uri,
+             std::string("Movie/Fam/T_FAM_STANDBY_A_TYPEC_07.mp4"));
+    CHECK_EQ(result.notice_media_duration_ticks, 60);
+    CHECK_EQ(result.notice_media_play_tick, 11);
+    CHECK_EQ(result.notice_media_finish_tick, 71);
+    CHECK_EQ(result.notice_media_finish_reason, std::string("media_end"));
+    CHECK_EQ(result.notice_auto_gate_ticks, 330);
     CHECK_EQ(result.logo_asset, std::string("T_PRERENDER_OP_EN"));
     CHECK_EQ(result.logo_variant, std::string("EN"));
     CHECK_EQ(result.logo_finish_reason, std::string("media_end"));
-    CHECK_EQ(result.logo_play_tick, 56);
-    CHECK_EQ(result.logo_finish_tick, 2489);
+    CHECK_EQ(result.logo_play_tick, 341);
+    CHECK_EQ(result.logo_finish_tick, 2774);
     CHECK_EQ(counter_value(result, "notice_skips"), 0);
     CHECK_EQ(counter_value(result, "logo_skips"), 0);
     CHECK_EQ(counter_value(result, "pause_opens"), 2);
@@ -613,6 +629,13 @@ TEST_CASE("boot_harness.returning_player_persistence") {
     CHECK_EQ(result.title_actions, 2);
     CHECK(result.notice_heading.empty());
     CHECK(result.notice_body.empty());
+    CHECK(result.notice_media_asset.empty());
+    CHECK(result.notice_media_uri.empty());
+    CHECK_EQ(result.notice_media_duration_ticks, 0);
+    CHECK_EQ(result.notice_media_play_tick, -1);
+    CHECK_EQ(result.notice_media_finish_tick, -1);
+    CHECK(result.notice_media_finish_reason.empty());
+    CHECK_EQ(result.notice_auto_gate_ticks, 330);
     CHECK(result.logo_asset.empty());
     CHECK(result.system_save_present);
     CHECK_EQ(result.system_save_bytes, static_cast<std::uint64_t>(172));

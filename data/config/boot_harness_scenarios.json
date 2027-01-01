@@ -149,7 +149,7 @@
     },
     {
       "name": "replay_boot_flow",
-      "description": "Returning profile with game save, ShouldPlayBootFlow forced true: no language select -> notice auto-advances (0.75 s gate) -> EN logo media_end (40.541667 s, 2433 updates) -> Title -> Continue -> gameplay boundary -> Pause (Trick List, embedded Settings then cancel/resync, ReturnToTitle confirm Cancel, Back resume, reopen Pause, ReturnToTitle OK) -> Title -> Quit Game.",
+      "description": "Returning profile with game save, ShouldPlayBootFlow=true: no language select -> notice plays Fam clip T_FAM_STANDBY_A_TYPEC_07 (1.0 s), auto-advances on Start_INST 5.5 s (330 tick) timeline -> EN logo media_end (40.541667 s, 2433 updates) -> Title -> Continue -> gameplay -> Pause (Trick List, Settings cancel/resync, ReturnToTitle Cancel, resume, reopen, ReturnToTitle OK) -> Title -> Quit Game.",
       "seed": {
         "has_played_boot_flow": true,
         "has_saved_language": true,
@@ -170,7 +170,7 @@
         },
         {
           "wait": "boot_logo",
-          "note": "notice auto-advances after the 0.75 s (45 tick) auto gate"
+          "note": "notice plays T_FAM_STANDBY_A_TYPEC_07 (60 ticks) and auto-advances after the Start_INST 5.5 s (330 tick) gate"
         },
         {
           "wait": "title",

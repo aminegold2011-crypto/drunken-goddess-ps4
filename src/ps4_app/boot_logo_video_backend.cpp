@@ -13,8 +13,9 @@ void setError(std::string* error, const std::string& message) {
   }
 }
 
-// "Movie/Logo/T_PRERENDER_OP_EN.mp4" -> "T_PRERENDER_OP_EN.mp4" (catalog
-// filename lookup key). Keeps any directory prefix out of the key.
+// "Movie/Logo/T_PRERENDER_OP_EN.mp4" -> "T_PRERENDER_OP_EN.mp4" and
+// "Movie/Fam/T_FAM_STANDBY_A_TYPEC_07.mp4" -> "T_FAM_STANDBY_A_TYPEC_07.mp4"
+// (catalog filename lookup key). Keeps any directory prefix out of the key.
 std::string catalogKeyFromUri(const std::string& uri) {
   const std::size_t slash = uri.find_last_of('/');
   return slash == std::string::npos ? uri : uri.substr(slash + 1);
@@ -58,7 +59,7 @@ bool VideoServiceBootLogoBackend::start(const std::string& variant,
   }
 
   dg::video::PlaybackOptions options;
-  options.loopCount = 0;  // boot logo plays once
+  options.loopCount = 0;  // boot notice clip / logo play once (no loop)
   std::string preload_error;
   bool preloaded = false;
   if (preload_) {

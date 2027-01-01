@@ -163,8 +163,10 @@ class ParityTraceEmitter final : public dg::core::StateObserver {
                          const std::string& detail, std::uint64_t save_writes,
                          std::uint64_t boot_seq = 0);
   // Consumes BootFlow trace entries starting at start_index, emitting
-  // video_cue for play_media / logo_finished / skipped logo and save_event for
-  // BootFlow save entries. Returns the new consumed cursor.
+  // video_cue for the notice Fam clip (play_notice_media /
+  // notice_media_finished / notice_media_failed / skipped notice), for the
+  // localized logo (play_media / logo_finished / skipped logo) and save_event
+  // for BootFlow save entries. Returns the new consumed cursor.
   std::size_t record_boot_entries(
       const std::vector<dg::gameplay::boot::BootTraceEntry>& entries,
       std::size_t start_index, std::uint64_t save_writes);
@@ -182,6 +184,8 @@ class ParityTraceEmitter final : public dg::core::StateObserver {
   std::string last_top_;
   std::string last_video_uri_;
   std::string last_video_variant_;
+  std::string notice_video_uri_;
+  bool notice_video_active_ = false;
   std::map<std::string, std::uint64_t> counts_;
   std::string document_;
 };

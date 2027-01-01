@@ -201,6 +201,15 @@ struct BootHarnessResult {
     std::string notice_heading;
     std::string notice_body;
     std::string notice_language;
+    // Confirmed WB_Boot notice-phase Fam clip (T_FAM_STANDBY_A_TYPEC_07) and
+    // the Start_INST timeline auto-advance gate (5.5 s = 330 ticks @ 60 Hz).
+    std::string notice_media_asset;
+    std::string notice_media_uri;
+    int notice_media_duration_ticks = 0;
+    int notice_media_play_tick = -1;
+    int notice_media_finish_tick = -1;
+    std::string notice_media_finish_reason;
+    int notice_auto_gate_ticks = 0;
     std::string logo_asset;
     std::string logo_variant;
     std::string logo_uri;

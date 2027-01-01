@@ -341,7 +341,7 @@ TEST_CASE("bootslice.converted_media_player") {
     REQUIRE(player.metadata_ok());
     CHECK(player.metadata_error().empty());
     const auto& logos = player.logos();
-    REQUIRE(logos.size() == 3);
+    REQUIRE(logos.size() == 4); // EN/JP/SC localized logos + confirmed Fam notice clip
 
     struct Expected {
         const char* variant;
@@ -376,6 +376,28 @@ TEST_CASE("bootslice.converted_media_player") {
         CHECK(!logo.detail.empty());
     }
 
+    // Confirmed WB_Boot notice-phase Fam clip record (RequestStart opens
+    // /Game/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEC_07).
+    {
+        const auto& fam = logos[3];
+        CHECK_EQ(fam.variant, std::string("FAM"));
+        CHECK_EQ(fam.name, std::string("T_FAM_STANDBY_A_TYPEC_07"));
+        CHECK_EQ(fam.relative_path, std::string("Fam/T_FAM_STANDBY_A_TYPEC_07.mp4"));
+        CHECK_EQ(fam.uri, std::string("Movie/Fam/T_FAM_STANDBY_A_TYPEC_07.mp4"));
+        CHECK_EQ(fam.data_size, std::uint64_t{445146});
+        CHECK_EQ(fam.sha256,
+                 std::string("b57ec5a2016607b621cbc5a67393239d507b7798499c686ae933e189ccb62550"));
+        CHECK(fam.duration_seconds > 0.99);
+        CHECK(fam.duration_seconds < 1.01);
+        CHECK_EQ(fam.width, 2560);
+        CHECK_EQ(fam.height, 1440);
+        CHECK_EQ(fam.video_codec, std::string("h264"));
+        CHECK_EQ(fam.audio_codec, std::string("aac"));
+        CHECK(fam.metadata_verified);
+        CHECK(!fam.payload_present);
+        CHECK(!fam.detail.empty());
+    }
+
     CHECK(player.status() == boot::BootMediaStatus::Stopped);
     std::string error;
     CHECK(player.play("Movie/Logo/T_PRERENDER_OP_EN.mp4", 1.0, &error));
@@ -396,6 +418,22 @@ TEST_CASE("bootslice.converted_media_player") {
     CHECK(!error.empty());
     CHECK(player.status() == boot::BootMediaStatus::Failed);
     CHECK_EQ(player.play_calls(), 2);
+
+    // The verified Fam notice clip is playable headlessly as well (timer only).
+    error.clear();
+    CHECK(player.play("Movie/Fam/T_FAM_STANDBY_A_TYPEC_07.mp4", 1.0, &error));
+    CHECK(error.empty());
+    CHECK_EQ(player.play_calls(), 3);
+    CHECK_EQ(player.play_calls_for("Movie/Fam/T_FAM_STANDBY_A_TYPEC_07.mp4"), 1);
+    CHECK_EQ(player.play_calls_for("Movie/Logo/T_PRERENDER_OP_EN.mp4"), 1);
+    // Play calls are counted per URI, including failed attempts (one above).
+    CHECK_EQ(player.play_calls_for("Movie/Logo/NoSuchMovie.mp4"), 1);
+    CHECK_EQ(player.current_uri(), std::string("Movie/Fam/T_FAM_STANDBY_A_TYPEC_07.mp4"));
+    CHECK(player.status() == boot::BootMediaStatus::Playing);
+    CHECK(player.duration_seconds() > 0.99);
+    CHECK(player.duration_seconds() < 1.01);
+    CHECK(player.update(0.5, &error) == boot::BootMediaStatus::Playing);
+    CHECK(player.update(0.5, &error) == boot::BootMediaStatus::Finished);
 
     dg::bootslice::ConvertedBootMediaPlayer failing(kRepoRoot);
     failing.set_failure(true, "injected failure");
@@ -464,6 +502,12 @@ TEST_CASE("bootslice.fresh_asset_backed_run") {
     CHECK(contains_text(result.notice_body, "This game contains depictions of alcohol"));
     CHECK(contains_text(result.notice_text, "A Request from Hell's Bar\n\n"));
     CHECK(contains_text(result.notice_text, "This game contains depictions of alcohol"));
+    CHECK_EQ(result.notice_movie_uri,
+             std::string("Movie/Fam/T_FAM_STANDBY_A_TYPEC_07.mp4"));
+    CHECK(result.notice_media_played);
+    CHECK(result.notice_media_finished);
+    CHECK(result.notice_media_duration_seconds > 0.99);
+    CHECK(result.notice_media_duration_seconds < 1.01);
 
     // Logo media timer (metadata only; payload not committed).
     CHECK_EQ(result.logo_variant, std::string("EN"));
@@ -471,7 +515,7 @@ TEST_CASE("bootslice.fresh_asset_backed_run") {
     CHECK(result.logo_played);
     CHECK(result.logo_finished);
     CHECK(result.logo_duration_seconds > 40.54);
-    REQUIRE(result.media.size() == 3);
+    REQUIRE(result.media.size() == 4); // EN/JP/SC logos + Fam notice clip
     for (const auto& media : result.media) {
         CHECK(media.metadata_verified);
         CHECK(!media.payload_present);
@@ -852,6 +896,12 @@ TEST_CASE("bootslice.faults_and_error_contract") {
         CHECK_EQ(result.error_code, std::string("MediaPlaybackFailed"));
         CHECK(contains_text(result.error_detail, "Movie/Logo/T_PRERENDER_OP_EN.mp4"));
         CHECK(contains_text(result.error_detail, "injected media playback failure"));
+        // The notice-phase Fam clip failure is non-fatal: the flow still
+        // reaches the logo, whose failure is fatal.
+        CHECK_EQ(result.notice_movie_uri,
+                 std::string("Movie/Fam/T_FAM_STANDBY_A_TYPEC_07.mp4"));
+        CHECK(result.notice_media_played);
+        CHECK(!result.notice_media_finished);
         CHECK(result.logo_played);
         CHECK(!result.logo_finished);
         CHECK(!result.system_save_present);

@@ -59,6 +59,7 @@ using dg::runtime::test::writeSyntheticDgfv;
 
 constexpr const char* kLogoUri = "Movie/Logo/T_PRERENDER_OP_EN.mp4";
 constexpr const char* kLogoKey = "T_PRERENDER_OP_EN.mp4";
+constexpr const char* kFamKey = "T_FAM_STANDBY_A_TYPEC_07.mp4";
 constexpr double kLogoDuration = 40.541667;
 
 // Independently measured by agent-8 (OpenH264 2.6.0 hook, RGBA8, BT.709
@@ -278,7 +279,19 @@ void test_boot_media_player_backend_delegation() {
   dg::bootslice::ConvertedBootMediaPlayer player(DG_BOOT_LOGO_TEST_REPO_ROOT,
                                                  backend);
   CHECK(player.metadata_ok());
-  CHECK(player.logos().size() == 3u);
+  CHECK(player.logos().size() == 4u);
+  const dg::bootslice::ConvertedLogoMediaInfo* fam_info = nullptr;
+  for (const auto& info : player.logos()) {
+    if (info.variant == "FAM") {
+      fam_info = &info;
+    }
+  }
+  CHECK(fam_info != nullptr);
+  if (fam_info != nullptr) {
+    CHECK(fam_info->name == "T_FAM_STANDBY_A_TYPEC_07");
+    CHECK(fam_info->uri == "Movie/Fam/T_FAM_STANDBY_A_TYPEC_07.mp4");
+    CHECK_NEAR(fam_info->duration_seconds, 1.0, 1e-9);
+  }
   std::string error;
   CHECK_MSG(player.play(kLogoUri, kLogoDuration, &error), error);
   CHECK(backend->start_calls == 1);
@@ -594,9 +607,35 @@ std::string findRealLogoPath() {
       }
     }
   }
-  const std::filesystem::path cache_default =
+  const std::filesystem::path cache_defaults[] = {
+      "C:/dgps4-cache/analysis/video/Logo/T_PRERENDER_OP_EN.mp4",
       "C:/dgps4-cache/analysis/video/PUKEY_GODDESS_SHOT_TRICK/Content/"
-      "Bacchus/Movie/Logo/T_PRERENDER_OP_EN.mp4";
+      "Bacchus/Movie/Logo/T_PRERENDER_OP_EN.mp4",
+  };
+  for (const auto& candidate : cache_defaults) {
+    if (std::filesystem::exists(candidate)) {
+      return candidate.generic_string();
+    }
+  }
+  return {};
+}
+
+std::string findRealFamPath() {
+  if (const char* original_dir = std::getenv("DG_VIDEO_ORIGINAL_DIR");
+      original_dir != nullptr && original_dir[0] != '\0') {
+    const std::filesystem::path base(original_dir);
+    const std::filesystem::path candidates[] = {
+        base / "Fam" / kFamKey,
+        base / kFamKey,
+    };
+    for (const auto& candidate : candidates) {
+      if (std::filesystem::exists(candidate)) {
+        return candidate.generic_string();
+      }
+    }
+  }
+  const std::filesystem::path cache_default =
+      "C:/dgps4-cache/analysis/video/Fam/T_FAM_STANDBY_A_TYPEC_07.mp4";
   if (std::filesystem::exists(cache_default)) {
     return cache_default.generic_string();
   }
@@ -631,6 +670,25 @@ void test_real_original_logo_decode() {
   }
   CHECK(!ec);
 
+  // Notice phase: WB_Boot first opens/plays the Fam standby clip
+  // (T_FAM_STANDBY_A_TYPEC_07, prepared movie_60.mp4). When the original clip
+  // is present it must decode through the same shared VideoService; otherwise
+  // its preload fails non-fatally and the boot still reaches the logo/title.
+  const std::string fam_path = findRealFamPath();
+  const bool have_fam = !fam_path.empty();
+  if (have_fam) {
+    std::filesystem::copy_file(
+        std::filesystem::path(fam_path), app0 / "movies" / "movie_60.mp4",
+        std::filesystem::copy_options::overwrite_existing, ec);
+    if (ec) {
+      std::cout << "real-logo: FAM copy failed: " << ec.message() << "\n";
+    }
+    CHECK(!ec);
+  } else {
+    std::cout << "real-logo: notice FAM clip not found; exercising non-fatal "
+                 "notice preload failure\n";
+  }
+
   MemoryFrameUploader mem;
   dg::runtime::VideoServiceConfig cfg;
   cfg.backend = dg::runtime::VideoBackendKind::Ps4Decode;
@@ -654,22 +712,38 @@ void test_real_original_logo_decode() {
   dg::video::VideoInfo video_info;
   double preload_duration = 0.0;
   std::string frame0_sha;
+  std::string notice_backend;
+  dg::video::VideoInfo notice_info;
+  double notice_duration = 0.0;
+  std::string notice_frame0_sha;
   int preload_calls = 0;
+  int notice_preloads = 0;
 
   dg::ps4app::RuntimeEngineConfig config = baseEngineConfig(dir, "real");
   config.shared_video_service = &service;
   config.shared_video_preload =
       [&service, &mem, &backend_name, &video_info, &preload_duration,
-       &frame0_sha, &preload_calls](std::string_view key, std::string* err) {
+       &frame0_sha, &notice_backend, &notice_info, &notice_duration,
+       &notice_frame0_sha, &preload_calls, &notice_preloads](
+          std::string_view key, std::string* err) {
         ++preload_calls;
         if (!service.preload(key, err)) {
           return false;
         }
+        const std::string frame0 =
+            dg::runtime::sha256Hex(mem.pixels.data(), mem.pixels.size());
+        if (key == kFamKey) {
+          ++notice_preloads;
+          notice_backend = service.player().backendName();
+          notice_info = service.player().info();
+          notice_duration = service.durationSeconds();
+          notice_frame0_sha = frame0;
+          return true;
+        }
         backend_name = service.player().backendName();
         video_info = service.player().info();
         preload_duration = service.durationSeconds();
-        frame0_sha = dg::runtime::sha256Hex(mem.pixels.data(),
-                                           mem.pixels.size());
+        frame0_sha = frame0;
         return true;
       };
   dg::ps4app::RuntimeEngine engine(config);
@@ -694,7 +768,19 @@ void test_real_original_logo_decode() {
   CHECK(engine.status().boot_ticks > 2400);
   CHECK(engine.status().boot_logo_uri == kLogoUri);
   CHECK(engine.currentState() == dg::ps4app::RuntimeFlowState::Title);
-  CHECK(preload_calls == 1);
+  // Notice clip preload attempt + localized logo preload attempt.
+  CHECK(preload_calls == 2);
+  if (have_fam) {
+    CHECK(notice_preloads == 1);
+    CHECK(notice_backend == "ps4-openh264-software-decode");
+    CHECK(notice_info.width == 2560u && notice_info.height == 1440u);
+    CHECK_NEAR(notice_info.fps, 24.0, 1e-6);
+    CHECK(notice_info.frameCount == 24u);
+    CHECK_NEAR(notice_duration, 1.0, 1e-5);
+    CHECK(!notice_frame0_sha.empty());
+  } else {
+    CHECK(notice_preloads == 0);
+  }
   CHECK(backend_name == "ps4-openh264-software-decode");
   CHECK(video_info.width == 1920u && video_info.height == 1080u);
   CHECK_NEAR(video_info.fps, 24.0, 1e-6);
@@ -703,12 +789,12 @@ void test_real_original_logo_decode() {
   CHECK(frame0_sha == kLogoFrame0RgbaSha256);
 
   const dg::runtime::VideoServiceStats& stats = service.stats();
-  CHECK(stats.preloads == 1);
-  CHECK(stats.preloadFailures == 0);
-  CHECK(stats.playCalls == 1);
+  CHECK(stats.preloads == 2);
+  CHECK(stats.preloadFailures == (have_fam ? 0u : 1u));
+  CHECK(stats.playCalls == (have_fam ? 2u : 1u));
   CHECK(stats.uploadFailures == 0);
-  CHECK(stats.ends == 1);
-  CHECK(stats.framesPresented >= 973);
+  CHECK(stats.ends == (have_fam ? 2u : 1u));
+  CHECK(stats.framesPresented >= (have_fam ? 997u : 973u));
   CHECK(stats.framesPresented == mem.uploadCount);
   CHECK(service.state() == dg::runtime::VideoServiceState::Idle);
   CHECK(mem.width == 1920u && mem.height == 1080u);
@@ -721,6 +807,13 @@ void test_real_original_logo_decode() {
             << " fps=" << video_info.fps
             << " frames=" << video_info.frameCount
             << " duration=" << preload_duration
+            << " notice_played=" << (have_fam ? 1 : 0)
+            << " notice_backend=" << notice_backend
+            << " notice_video=" << notice_info.width << "x"
+            << notice_info.height
+            << " notice_frames=" << notice_info.frameCount
+            << " notice_duration=" << notice_duration
+            << " notice_frame0_rgba_sha256=" << notice_frame0_sha
             << " boot_ticks=" << engine.status().boot_ticks
             << " presented=" << stats.framesPresented
             << " uploads=" << mem.uploadCount << " ends=" << stats.ends

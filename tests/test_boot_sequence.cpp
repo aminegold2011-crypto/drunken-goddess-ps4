@@ -67,6 +67,14 @@ BootConfig fast_config() {
     config.timing.min_input_seconds = 0.1;
     config.timing.timeout_seconds = 0.5;
     config.timing.logo_fallback_duration_seconds = 0.1;
+    // Keep the confirmed WB_Boot Start_INST timeline internally consistent but
+    // short enough for deterministic unit tests (the game_defaults() 5.5 s /
+    // 1.0 s values are asserted separately by the default-config test).
+    config.confirmed_notice_timeline.fam_clip_seconds = 0.1;
+    config.confirmed_notice_timeline.fade_in_seconds = 0.0;
+    config.confirmed_notice_timeline.hold_seconds = 0.1;
+    config.confirmed_notice_timeline.fade_out_seconds = 0.0;
+    config.confirmed_notice_timeline.total_seconds = 0.1;
     return config;
 }
 
@@ -325,6 +333,8 @@ DG_TEST(default_config_matches_b15_b18_evidence_and_validates) {
     DG_CHECK_EQ(timeline.hold_seconds, 4.5);
     DG_CHECK_EQ(timeline.fade_out_seconds, 0.5);
     DG_CHECK_EQ(timeline.total_seconds, 5.5);
+    DG_CHECK_EQ(config.notice_movie,
+                std::string("Movie/Fam/T_FAM_STANDBY_A_TYPEC_07.mp4"));
     DG_CHECK_EQ(config.logo_movie_en, std::string("Movie/Logo/T_PRERENDER_OP_EN.mp4"));
     DG_CHECK_EQ(config.logo_movie_jp, std::string("Movie/Logo/T_PRERENDER_OP_JP.mp4"));
     DG_CHECK_EQ(config.logo_movie_sc, std::string("Movie/Logo/T_PRERENDER_OP_SC.mp4"));
@@ -390,6 +400,11 @@ DG_TEST(default_config_matches_b15_b18_evidence_and_validates) {
     {
         BootConfig c = config;
         c.default_language = "xx";
+        expect_invalid(c);
+    }
+    {
+        BootConfig c = config;
+        c.notice_movie.clear();
         expect_invalid(c);
     }
     {
@@ -654,7 +669,7 @@ DG_TEST(first_run_full_sequence_and_saves) {
     DG_CHECK_EQ(ctx->save_writes, std::uint64_t{1});
     DG_CHECK(rig.save->stored_data().has_played_boot_flow);
     DG_CHECK(!rig.save->stored_data().has_saved_language);
-    DG_CHECK_EQ(rig.media->play_calls(), 1);
+    DG_CHECK_EQ(rig.media->play_calls(), 2); // notice Fam clip + localized logo
     DG_CHECK_EQ(rig.media->stop_calls(), 0);
     DG_CHECK(rig.media->status() == BootMediaStatus::Finished);
     DG_CHECK_EQ(ctx->logo_uri, config.logo_movie_en);
@@ -667,6 +682,9 @@ DG_TEST(first_run_full_sequence_and_saves) {
     DG_CHECK(has_trace(*ctx, "notice_text", "boot_notice",
                        "table=DA_LocalizeTextData_UI heading=SYS_ATTENTION_010 "
                        "body=SYS_ATTENTION_020"));
+    DG_CHECK(has_trace(*ctx, "play_notice_media", "boot_notice",
+                       "uri=" + config.notice_movie));
+    DG_CHECK(has_trace(*ctx, "notice_media_finished", "boot_notice"));
     DG_CHECK(has_trace(*ctx, "advance", "boot_notice", "hold_time"));
     DG_CHECK(has_trace(*ctx, "play_media", "boot_logo", "variant=EN"));
     DG_CHECK(has_trace(*ctx, "logo_finished", "boot_logo"));
@@ -745,7 +763,7 @@ DG_TEST(replay_switch_replays_logo_without_language_picker) {
     DG_CHECK_EQ(ctx->selected_language_index, 6);
     DG_CHECK(ctx->logo_variant == LogoVariant::EN);
     DG_CHECK_EQ(ctx->logo_uri, config.logo_movie_en);
-    DG_CHECK_EQ(rig.media->play_calls(), 1);
+    DG_CHECK_EQ(rig.media->play_calls(), 2); // notice Fam clip + localized logo
     DG_CHECK_EQ(rig.save->save_calls(), 1);
     DG_CHECK(rig.save->stored_data().has_played_boot_flow);
     DG_CHECK_EQ(rig.save->stored_data().language_code, std::string("fr"));
@@ -1091,7 +1109,7 @@ DG_TEST(notice_early_input_ignored_then_skip_advances_to_logo) {
     DG_CHECK(ctx->phase == BootPhase::Logo);
     DG_CHECK_EQ(ctx->notice_skips, std::uint64_t{1});
     DG_CHECK_EQ(ctx->ignored_inputs, std::uint64_t{1});
-    DG_CHECK_EQ(rig.media->play_calls(), 1);
+    DG_CHECK_EQ(rig.media->play_calls(), 2); // notice Fam clip + localized logo
     DG_CHECK_EQ(rig.save->save_calls(), 0);
     DG_CHECK(has_trace(*ctx, "skip", "boot_notice", "input"));
 }
@@ -1496,7 +1514,9 @@ DG_TEST(media_play_failure_enters_error) {
     DG_CHECK(ctx->phase == BootPhase::Error);
     DG_CHECK(ctx->error.code == BootErrorCode::MediaPlaybackFailed);
     DG_CHECK(ctx->error.detail.find("decoder unavailable") != std::string::npos);
-    DG_CHECK_EQ(rig.media->play_calls(), 1);
+    DG_CHECK_EQ(rig.media->play_calls(), 2); // failed notice clip + failed logo
+    DG_CHECK(has_trace(*ctx, "notice_media_failed", "boot_notice",
+                       "decoder unavailable"));
     DG_CHECK_EQ(rig.save->save_calls(), 0);
     DG_CHECK_EQ(errors.size(), std::size_t{1});
     DG_CHECK(errors[0] == BootErrorCode::MediaPlaybackFailed);
@@ -1799,7 +1819,7 @@ DG_TEST(default_dependencies_drive_a_full_first_run) {
         DG_CHECK_EQ(save->stored_data().language_code, std::string("en"));
     }
     if (media != nullptr) {
-        DG_CHECK_EQ(media->play_calls(), 1);
+        DG_CHECK_EQ(media->play_calls(), 2); // notice Fam clip + localized logo
         DG_CHECK_EQ(media->current_uri(), config.logo_movie_en);
     }
 }
@@ -1826,6 +1846,102 @@ DG_TEST(online_init_runs_only_when_offline_is_false_and_is_non_fatal) {
     DG_CHECK(!online_failed.available);
     DG_CHECK(online_failed.reached_title);
     DG_CHECK_EQ(online_failed.init_detail, std::string("non_fatal_failure"));
+}
+
+// ---------------------------------------------------------------------------
+// WB_Boot notice-phase Fam clip parity (b18 RequestStart / Start_INST)
+// ---------------------------------------------------------------------------
+
+DG_TEST(notice_auto_advance_uses_confirmed_start_inst_timeline) {
+    BootConfig config = fast_config();
+    const BootNoticeTimelineEvidence defaults = BootConfig::game_defaults().confirmed_notice_timeline;
+    config.confirmed_notice_timeline = defaults; // 1.0 s clip, 5.5 s timeline
+    Rig rig = make_rig(config);
+    BootFlow flow(config, BootOptions{}, std::move(rig.deps));
+    auto ctx = flow.context();
+    StateMachine machine;
+    flow.install(machine);
+
+    run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Notice; }, 50);
+    DG_CHECK(ctx->phase == BootPhase::Notice);
+    DG_CHECK_EQ(rig.media->play_calls(), 1);
+    DG_CHECK_EQ(rig.media->current_uri(), config.notice_movie);
+    DG_CHECK(rig.media->status() == BootMediaStatus::Playing);
+    DG_CHECK(has_trace(*ctx, "play_notice_media", "boot_notice",
+                       "uri=" + config.notice_movie));
+
+    for (int i = 0; i < 60; ++i) machine.step(kDt); // 1.0 s Fam clip ends
+    DG_CHECK(ctx->phase == BootPhase::Notice);
+    DG_CHECK(has_trace(*ctx, "notice_media_finished", "boot_notice"));
+    DG_CHECK(rig.media->status() == BootMediaStatus::Finished);
+    DG_CHECK_EQ(rig.media->play_calls(), 1); // stays on notice until Start_INST end
+
+    int remaining = 0;
+    while (ctx->phase == BootPhase::Notice && remaining < 400) {
+        machine.step(kDt);
+        ++remaining;
+    }
+    DG_CHECK(ctx->phase == BootPhase::Logo);
+    DG_CHECK_EQ(remaining, 270); // 330 ticks total at 60 Hz = 5.5 s
+    DG_CHECK(has_trace(*ctx, "advance", "boot_notice", "hold_time"));
+    DG_CHECK_EQ(rig.media->play_calls(), 2);
+    DG_CHECK_EQ(rig.media->current_uri(), config.logo_movie_en);
+}
+
+DG_TEST(notice_media_play_failure_is_non_fatal) {
+    BootConfig config = fast_config();
+    BootSystemData seed;
+    seed.has_played_boot_flow = false; // boot flow still runs
+    seed.has_saved_language = true;    // saved language skips the picker
+    seed.language_code = "en";
+    auto store = std::make_shared<MemoryBootSaveStore>(seed);
+    Rig rig = make_rig(config, store);
+    rig.media->fail_next_play("notice clip missing");
+    BootFlow flow(config, BootOptions{}, std::move(rig.deps));
+    auto ctx = flow.context();
+    StateMachine machine;
+    flow.install(machine);
+
+    run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Title; }, 100);
+    DG_CHECK(ctx->phase == BootPhase::Title);
+    DG_CHECK(ctx->error.ok());
+    DG_CHECK(has_trace(*ctx, "notice_media_failed", "boot_notice",
+                       "notice clip missing"));
+    DG_CHECK(!has_trace(*ctx, "play_notice_media", "boot_notice"));
+    DG_CHECK(has_trace(*ctx, "play_media", "boot_logo", "variant=EN"));
+    DG_CHECK_EQ(rig.media->play_calls(), 2);
+}
+
+DG_TEST(notice_skip_stops_active_clip_before_logo) {
+    BootConfig config = fast_config();
+    config.timing.min_input_seconds = 0.05;
+    config.confirmed_notice_timeline.fam_clip_seconds = 1.0;
+    config.confirmed_notice_timeline.fade_in_seconds = 0.0;
+    config.confirmed_notice_timeline.hold_seconds = 5.5;
+    config.confirmed_notice_timeline.fade_out_seconds = 0.0;
+    config.confirmed_notice_timeline.total_seconds = 5.5;
+    Rig rig = make_rig(config);
+    BootFlow flow(config, BootOptions{}, std::move(rig.deps));
+    auto ctx = flow.context();
+    StateMachine machine;
+    flow.install(machine);
+
+    run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Notice; }, 50);
+    DG_CHECK_EQ(rig.media->current_uri(), config.notice_movie);
+    DG_CHECK(rig.media->status() == BootMediaStatus::Playing);
+    run_until(machine,
+              [&ctx, &config]() {
+                  return ctx->phase == BootPhase::Notice &&
+                         ctx->phase_elapsed + kEps >= config.timing.min_input_seconds;
+              },
+              20);
+    DG_CHECK(rig.media->status() == BootMediaStatus::Playing);
+    send_event(machine, boot_events::kConfirm);
+    DG_CHECK(ctx->phase == BootPhase::Logo);
+    DG_CHECK_EQ(rig.media->stop_calls(), 1);
+    DG_CHECK_EQ(rig.media->current_uri(), config.logo_movie_en);
+    DG_CHECK_EQ(rig.media->play_calls(), 2);
+    DG_CHECK(has_trace(*ctx, "skip", "boot_notice", "input"));
 }
 
 // ---------------------------------------------------------------------------

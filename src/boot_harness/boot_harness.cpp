@@ -483,7 +483,7 @@ private:
     int assets_launched_ = 0;
     int highlighted_language_ = 0;
     int min_input_ticks_ = 30;
-    int auto_gate_ticks_ = 45;
+    int auto_gate_ticks_ = 330;
     int splash_ticks_ = 6;
 
     std::unique_ptr<input::InputManager> input_;
@@ -499,6 +499,13 @@ private:
     std::string decide_focus_path_;
     std::string notice_heading_;
     std::string notice_body_;
+    std::string notice_media_asset_;
+    std::string notice_media_uri_;
+    int notice_media_duration_ticks_ = 0;
+    int notice_media_play_tick_ = -1;
+    int notice_media_finish_tick_ = -1;
+    std::string notice_media_finish_reason_;
+    bool notice_media_playing_ = false;
 
     std::string logo_asset_;
     std::string logo_variant_;
@@ -819,8 +826,9 @@ bool Harness::setup(std::string* error) {
         1, static_cast<int>(std::ceil(config_.timing.splash_seconds * kTickRate)));
     auto_gate_ticks_ = std::max(
         1, static_cast<int>(std::llround(
-               (config_.notice_auto_advance ? config_.timing.hold_seconds
-                                            : config_.timing.timeout_seconds) *
+               (config_.notice_auto_advance
+                    ? config_.confirmed_notice_timeline.total_seconds
+                    : config_.timing.timeout_seconds) *
                kTickRate)));
     return true;
 }
@@ -1224,7 +1232,6 @@ void Harness::update_splash(int tick, const std::vector<input::LogicalAction>& p
 }
 
 void Harness::enter_notice(int tick) {
-    (void)tick;
     dg::ui::InstantiateOptions inst;
     inst.language = loc_->selected_language();
     std::string load_error;
@@ -1252,6 +1259,37 @@ void Harness::enter_notice(int tick) {
     notice_heading_ = heading;
     notice_body_ = body;
 
+    // WB_Boot.RequestStart opens the confirmed Fam standby clip for the notice
+    // widget; failure is non-fatal (no error-handling branch is evidenced) and
+    // the Start_INST 5.5 s timeline still drives the auto-advance gate.
+    notice_media_uri_ = config_.notice_movie;
+    notice_media_asset_ = asset_name_from_uri(config_.notice_movie);
+    notice_media_duration_ticks_ = 0;
+    notice_media_play_tick_ = -1;
+    notice_media_finish_tick_ = -1;
+    notice_media_finish_reason_.clear();
+    notice_media_playing_ = false;
+    std::string media_err;
+    if (media_->play(config_.notice_movie,
+                     config_.confirmed_notice_timeline.fam_clip_seconds, &media_err)) {
+        notice_media_playing_ = true;
+        notice_media_duration_ticks_ = static_cast<int>(std::llround(
+            media_->duration_seconds() * static_cast<double>(kTickRate)));
+        if (notice_media_duration_ticks_ <= 0) {
+            notice_media_duration_ticks_ = static_cast<int>(std::llround(
+                config_.confirmed_notice_timeline.fam_clip_seconds * kTickRate));
+        }
+        notice_media_play_tick_ = tick;
+        add_video("play", notice_media_asset_, notice_media_duration_ticks_, 0);
+    } else {
+        notice_media_finish_tick_ = tick;
+        notice_media_finish_reason_ = "play_failed";
+        std::map<std::string, JVal> media_data;
+        media_data["uri"] = JVal::str(config_.notice_movie);
+        media_data["error"] = JVal::str(trim_detail(media_err, 400));
+        add_event("notice_media_failed", std::move(media_data));
+    }
+
     std::map<std::string, JVal> data;
     data["heading_key"] = JVal::str(config_.notice_heading_key);
     data["body_key"] = JVal::str(config_.notice_body_key);
@@ -1259,12 +1297,15 @@ void Harness::enter_notice(int tick) {
     data["auto_gate_ticks"] = JVal::integer(auto_gate_ticks_);
     data["auto_advance"] = JVal::boolean(config_.notice_auto_advance);
     data["language"] = JVal::str(loc_->selected_language());
+    data["media_asset"] = JVal::str(notice_media_asset_);
+    data["media_uri"] = JVal::str(notice_media_uri_);
+    data["media_duration_ticks"] = JVal::integer(notice_media_duration_ticks_);
+    data["media_playing"] = JVal::boolean(notice_media_playing_);
     add_event("notice_entered", std::move(data));
     capture_snapshot("boot_notice", "boot", notice_screen_);
 }
 
 void Harness::update_notice(int tick, const std::vector<input::LogicalAction>& pressed) {
-    (void)tick;
     for (input::LogicalAction action : pressed) {
         if (action != input::LogicalAction::Confirm &&
             action != input::LogicalAction::Cancel) {
@@ -1281,6 +1322,13 @@ void Harness::update_notice(int tick, const std::vector<input::LogicalAction>& p
             return;
         }
         ++counters_["notice_skips"];
+        if (notice_media_playing_) {
+            media_->stop();
+            notice_media_playing_ = false;
+            notice_media_finish_tick_ = tick;
+            notice_media_finish_reason_ = "input_skip";
+            add_video("skip", notice_media_asset_, tick_in_phase_, -1);
+        }
         std::map<std::string, JVal> data;
         data["source"] = JVal::str("input");
         data["action"] = JVal::str(input::logical_action_name(action));
@@ -1289,7 +1337,36 @@ void Harness::update_notice(int tick, const std::vector<input::LogicalAction>& p
         go(TransitionKind::Replace, Phase::BootLogo);
         return;
     }
+    if (notice_media_playing_) {
+        std::string media_err;
+        const gameplay::boot::BootMediaStatus status = media_->update(kFixedDt, &media_err);
+        if (status == gameplay::boot::BootMediaStatus::Failed) {
+            notice_media_playing_ = false;
+            notice_media_finish_tick_ = tick;
+            notice_media_finish_reason_ = "media_failed";
+            std::map<std::string, JVal> data;
+            data["uri"] = JVal::str(notice_media_uri_);
+            data["error"] = JVal::str(trim_detail(media_err, 400));
+            add_event("notice_media_failed", std::move(data));
+        } else if (status == gameplay::boot::BootMediaStatus::Finished) {
+            notice_media_playing_ = false;
+            notice_media_finish_tick_ = tick;
+            notice_media_finish_reason_ = "media_end";
+            add_video("end", notice_media_asset_, tick_in_phase_, -1);
+            std::map<std::string, JVal> data;
+            data["asset"] = JVal::str(notice_media_asset_);
+            data["ticks_in_state"] = JVal::integer(tick_in_phase_);
+            add_event("notice_media_finished", std::move(data));
+        }
+    }
     if (tick_in_phase_ >= auto_gate_ticks_) {
+        if (notice_media_playing_) {
+            media_->stop();
+            notice_media_playing_ = false;
+            notice_media_finish_tick_ = tick;
+            notice_media_finish_reason_ = "auto_advance";
+            add_video("skip", notice_media_asset_, tick_in_phase_, -1);
+        }
         std::map<std::string, JVal> data;
         data["source"] = JVal::str("auto");
         data["ticks_in_state"] = JVal::integer(tick_in_phase_);
@@ -2050,6 +2127,13 @@ void Harness::finalize_result() {
     result_.notice_heading = notice_heading_;
     result_.notice_body = notice_body_;
     result_.notice_language = loc_ ? loc_->selected_language() : std::string();
+    result_.notice_media_asset = notice_media_asset_;
+    result_.notice_media_uri = notice_media_uri_;
+    result_.notice_media_duration_ticks = notice_media_duration_ticks_;
+    result_.notice_media_play_tick = notice_media_play_tick_;
+    result_.notice_media_finish_tick = notice_media_finish_tick_;
+    result_.notice_media_finish_reason = notice_media_finish_reason_;
+    result_.notice_auto_gate_ticks = auto_gate_ticks_;
     result_.logo_asset = logo_asset_;
     result_.logo_variant = logo_variant_;
     result_.logo_uri = logo_uri_;
@@ -2116,7 +2200,10 @@ void Harness::finalize_result() {
         "GetLocalizedLogoMovie 0x144cce4a0 ja->JP zh-Hans/zh-CN/zh-SG->SC else EN). "
         "Fresh-launch observed order (p02): language select -> Alliance Arts splash -> "
         "notice SYS_ATTENTION_010/020 -> localized logo -> title. Timings from "
-        "data/config/boot_config.json (u2/u5 synthetic except logo 40.541667 s). "
+        "data/config/boot_config.json (u2/u5 synthetic except logo 40.541667 s and "
+        "the confirmed WB_Boot Start_INST 5.5 s notice auto-advance timeline with "
+        "the 1.0 s Fam clip T_FAM_STANDBY_A_TYPEC_07 opened by RequestStart and "
+        "closed before the logo). "
         "r23 settings/pause screens are code-generated with real localization keys and "
         "no true-type fonts (5x7 fallback); snapshots are structural, not pixel captures.");
     header["capture_tool"] = JVal::str("dg_boot_harness_cli (p75 host, fixed 60 Hz)");
@@ -2252,6 +2339,13 @@ std::string format_summary_json(const BootHarnessResult& result) {
     notice["heading"] = JVal::str(result.notice_heading);
     notice["body"] = JVal::str(result.notice_body);
     notice["language"] = JVal::str(result.notice_language);
+    notice["media_asset"] = JVal::str(result.notice_media_asset);
+    notice["media_uri"] = JVal::str(result.notice_media_uri);
+    notice["media_duration_ticks"] = JVal::integer(result.notice_media_duration_ticks);
+    notice["media_play_tick"] = JVal::integer(result.notice_media_play_tick);
+    notice["media_finish_tick"] = JVal::integer(result.notice_media_finish_tick);
+    notice["media_finish_reason"] = JVal::str(result.notice_media_finish_reason);
+    notice["auto_gate_ticks"] = JVal::integer(result.notice_auto_gate_ticks);
     root["notice"] = JVal::object(std::move(notice));
 
     std::map<std::string, JVal> logo;
@@ -2483,6 +2577,13 @@ std::string format_harness_golden(const BootHarnessResult& result) {
     entries["notice.heading"] = result.notice_heading;
     entries["notice.body"] = result.notice_body;
     entries["notice.language"] = result.notice_language;
+    entries["notice.media_asset"] = result.notice_media_asset;
+    entries["notice.media_uri"] = result.notice_media_uri;
+    entries["notice.media_duration_ticks"] = std::to_string(result.notice_media_duration_ticks);
+    entries["notice.media_play_tick"] = std::to_string(result.notice_media_play_tick);
+    entries["notice.media_finish_tick"] = std::to_string(result.notice_media_finish_tick);
+    entries["notice.media_finish_reason"] = result.notice_media_finish_reason;
+    entries["notice.auto_gate_ticks"] = std::to_string(result.notice_auto_gate_ticks);
     entries["logo.asset"] = result.logo_asset;
     entries["logo.variant"] = result.logo_variant;
     entries["logo.uri"] = result.logo_uri;

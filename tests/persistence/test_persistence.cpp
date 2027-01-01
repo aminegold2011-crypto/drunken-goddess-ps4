@@ -316,6 +316,11 @@ boot::BootConfig fast_boot_config() {
     config.timing.min_input_seconds = 0.1;
     config.timing.timeout_seconds = 0.5;
     config.timing.logo_fallback_duration_seconds = 0.1;
+    config.confirmed_notice_timeline.fam_clip_seconds = 0.1;
+    config.confirmed_notice_timeline.fade_in_seconds = 0.0;
+    config.confirmed_notice_timeline.hold_seconds = 0.1;
+    config.confirmed_notice_timeline.fade_out_seconds = 0.0;
+    config.confirmed_notice_timeline.total_seconds = 0.1;
     return config;
 }
 

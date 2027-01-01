@@ -50,12 +50,12 @@ using bh::detail::JVal;
 using bh::detail::Sha256;
 using Obj = std::map<std::string, JVal>;
 
-constexpr long long kBaseMenu = 2550;    // harness prefix ends at 2549
-constexpr long long kBaseBar = 2570;     // r15 session ticks 1..32 -> 2571..2602
-constexpr long long kBaseSearch = 2610;
-constexpr long long kBaseResult = 2630;
-constexpr long long kBaseSave = 2650;
-constexpr long long kBaseLoad = 2670;
+constexpr long long kBaseMenu = 2835;    // harness prefix ends at 2834 (5.5 s notice Start_INST gate)
+constexpr long long kBaseBar = 2855;     // r15 session ticks 1..32 -> 2856..2887
+constexpr long long kBaseSearch = 2895;
+constexpr long long kBaseResult = 2915;
+constexpr long long kBaseSave = 2935;
+constexpr long long kBaseLoad = 2955;
 
 // Canonical screen id order from tools/parity/schema.py.
 const std::vector<std::string>& canonical_screens() {
@@ -1437,7 +1437,7 @@ PlaythroughResult run_playthrough(const PlaythroughOptions& options) {
             "-> bar_round -> search -> result -> save -> load) composed from the recovered "
             "port modules and the real extracted UI layouts/localization, with real audio "
             "cue records projected from the recovered p13 EventScript cue table. The p75 "
-            "harness exit tail after the final title_entered record (tick 2549) is omitted "
+            "harness exit tail after the final title_entered record (tick 2834) is omitted "
             "because play continues Title -> menu. Reference port trace, not an original "
             "capture; see docs/parity_playthrough.md.");
         header["evidence"] = JVal::str(

@@ -236,10 +236,11 @@ bool validate_boot_config(const BootConfig& config, std::string* error) {
         set_error(error, "default_language must name a supported language");
         return false;
     }
-    if (config.logo_movie_en.empty() || config.logo_movie_jp.empty() ||
-        config.logo_movie_sc.empty() || config.notice_text_table.empty() ||
-        config.notice_heading_key.empty() || config.notice_body_key.empty()) {
-        set_error(error, "logo movie ids and notice text table/keys must be non-empty");
+    if (config.notice_movie.empty() || config.logo_movie_en.empty() ||
+        config.logo_movie_jp.empty() || config.logo_movie_sc.empty() ||
+        config.notice_text_table.empty() || config.notice_heading_key.empty() ||
+        config.notice_body_key.empty()) {
+        set_error(error, "notice/logo movie ids and notice text table/keys must be non-empty");
         return false;
     }
     const BootTiming& t = config.timing;
@@ -924,6 +925,25 @@ public:
                        : ("text=" + ctx.notice_text));
         ctx.record("auto_advance", name(), sm.tick_index(),
                    ctx.config.notice_auto_advance ? "on" : "off");
+        // WB_Boot.RequestStart opens the confirmed Fam standby clip for the
+        // notice widget.  Media failure is non-fatal here: no error-handling
+        // branch for the notice clip is evidenced in the original, and the
+        // Start_INST timeline still drives the transition to the logo.
+        if (ctx.media) {
+            std::string error;
+            if (ctx.media->play(
+                    ctx.config.notice_movie,
+                    ctx.config.confirmed_notice_timeline.fam_clip_seconds, &error)) {
+                media_play_started_ = true;
+                ctx.record("play_notice_media", name(), sm.tick_index(),
+                           "uri=" + ctx.config.notice_movie);
+            } else {
+                media_terminal_ = true;
+                ctx.record("notice_media_failed", name(), sm.tick_index(),
+                           "uri=" + ctx.config.notice_movie + " error=" +
+                               (error.empty() ? std::string("play returned false") : error));
+            }
+        }
     }
 
     dg::core::EventResult handle_event(dg::core::StateMachine& sm,
@@ -938,6 +958,7 @@ public:
             } else {
                 ++ctx_->notice_skips;
                 ctx_->record("skip", name(), sm.tick_index(), "input");
+                stop_media_if_active();
                 sm.request_replace(make_logo_state(ctx_));
             }
             return dg::core::EventResult::Consumed;
@@ -947,16 +968,49 @@ public:
 
     void update(dg::core::StateMachine& sm, const dg::core::TickContext& tick) override {
         BootContext& ctx = *ctx_;
-        ctx.phase_elapsed += positive_dt(tick.dt);
+        const double dt = positive_dt(tick.dt);
+        ctx.phase_elapsed += dt;
+        if (media_play_started_ && !media_terminal_ && ctx.media) {
+            std::string error;
+            const BootMediaStatus status = ctx.media->update(dt, &error);
+            if (status == BootMediaStatus::Finished) {
+                media_terminal_ = true;
+                ctx.record("notice_media_finished", name(), sm.tick_index(),
+                           "elapsed=" + std::to_string(ctx.phase_elapsed));
+            } else if (status == BootMediaStatus::Failed) {
+                media_terminal_ = true;
+                ctx.record("notice_media_failed", name(), sm.tick_index(),
+                           error.empty() ? "media player reported failure" : error);
+            } else if (status == BootMediaStatus::Stopped) {
+                media_terminal_ = true;
+                ctx.record("notice_media_failed", name(), sm.tick_index(),
+                           "media player stopped before notice clip completed");
+            }
+        }
         const BootTiming& timing = ctx.config.timing;
         const bool auto_advance = ctx.config.notice_auto_advance;
-        const double gate = auto_advance ? timing.hold_seconds : timing.timeout_seconds;
+        const double gate = auto_advance
+                                ? ctx.config.confirmed_notice_timeline.total_seconds
+                                : timing.timeout_seconds;
         if (ctx.phase_elapsed + kTimeEpsilon >= gate) {
             ctx.record("advance", name(), sm.tick_index(),
                        auto_advance ? "hold_time" : "timeout");
+            stop_media_if_active();
             sm.request_replace(make_logo_state(ctx_));
         }
     }
+
+private:
+    void stop_media_if_active() {
+        if (ctx_->media && media_play_started_ && !media_terminal_) {
+            ctx_->media->stop();
+        }
+        media_play_started_ = false;
+        media_terminal_ = true;
+    }
+
+    bool media_play_started_ = false;
+    bool media_terminal_ = false;
 };
 
 // ---------------------------------------------------------------------------

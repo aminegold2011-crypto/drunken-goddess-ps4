@@ -1,13 +1,15 @@
-// Real decoded-video boot logo backend for the shared runtime VideoService
+// Real decoded-video boot media backend for the shared runtime VideoService
 // (task fix05).
 //
-// The headless boot slice (ConvertedBootMediaPlayer) only verifies the logo
-// metadata records and plays a deterministic timer when no payload is
+// The headless boot slice (ConvertedBootMediaPlayer) only verifies the boot
+// media metadata records and plays a deterministic timer when no payload is
 // available. On the runtime path RuntimeEngine injects this backend so the
-// localized boot logo (T_PRERENDER_OP_EN/JP/SC) is actually resolved through
-// the prepared movie catalog, opened by the PS4 decode backend (OpenH264) and
-// stepped through VideoService::update(); elapsed/duration/Finished therefore
-// come from real decoded playback, not from the inventory timer.
+// notice-phase Fam clip (T_FAM_STANDBY_A_TYPEC_07) and the localized boot logo
+// (T_PRERENDER_OP_EN/JP/SC) are actually resolved through the prepared movie
+// catalog, opened by the PS4 decode backend (OpenH264) and stepped through
+// VideoService::update(); elapsed/duration/Finished therefore come from real
+// decoded playback, not from the inventory timer. Variant "FAM" selects the
+// notice clip; "EN"/"JP"/"SC" select the localized logo movie.
 #pragma once
 
 #include <cstdint>

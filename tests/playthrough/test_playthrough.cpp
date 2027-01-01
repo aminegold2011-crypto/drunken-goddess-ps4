@@ -78,7 +78,7 @@ TEST_CASE("playthrough.compose_full_flow") {
     CHECK(result.records > 500);
     CHECK(result.body_records + 2 == result.records);
     CHECK_EQ(result.final_screen, std::string("load"));
-    CHECK(result.final_tick >= 2674);
+    CHECK(result.final_tick >= 2959);
     CHECK(has_screen(result.screens, "boot"));
     CHECK(has_screen(result.screens, "title"));
     CHECK(has_screen(result.screens, "menu"));
