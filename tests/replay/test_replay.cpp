@@ -14,7 +14,6 @@
 
 #include "core/event.h"
 #include "core/game_loop.h"
-#include "core/placeholder_states.h"
 #include "core/state_machine.h"
 #include "dg/replay/harness.hpp"
 #include "dg/replay/player.hpp"
@@ -22,6 +21,7 @@
 #include "dg/replay/replay.hpp"
 #include "dg/replay/replay_codec.hpp"
 #include "dg/replay/replay_types.hpp"
+#include "gameplay/boot_sequence.h"
 #include "dg/replay/sha256.hpp"
 #include "dg/replay/trace.hpp"
 #include "input/actions.hpp"
@@ -409,39 +409,44 @@ void test_state_observer_callbacks() {
     CHECK(machine.observer() == nullptr);
 }
 
-void test_demo_record_and_replay() {
-    DemoRecordResult rec = record_placeholder_demo();
+void test_boot_flow_record_and_replay() {
+    BootFlowRecordResult rec = record_boot_flow_scenario();
     CHECK_MSG(rec.ok, rec.error);
     if (!rec.ok) {
         return;
     }
-    CHECK(rec.frames == 33);
-    CHECK(rec.data.frames.size() == 33);
-    CHECK(rec.data.event_count() == 54);
+    CHECK(rec.frames == 69);
+    CHECK(rec.data.frames.size() == 69);
+    CHECK(rec.data.event_count() == 109);
     CHECK(rec.live_trace_hash.size() == 64);
     CHECK(rec.data.header.expected_trace_hash == rec.live_trace_hash);
-    CHECK(rec.data.header.scenario == "placeholder_demo");
+    CHECK(rec.data.header.scenario == "boot_flow");
     CHECK(rec.quit_requested);
     CHECK(rec.stack_empty);
     CHECK(!rec.trace_text.empty());
-    CHECK(rec.ticks > 40);
-    CHECK(rec.renders > 20);
+    CHECK(rec.ticks == 94);
+    CHECK(rec.events_dispatched == 19);
+    CHECK(rec.transitions_applied == 7);
+    CHECK(rec.renders == 62);
 
     const std::string& trace = rec.trace_text;
     auto has = [&trace](const std::string& needle) {
         return trace.find(needle) != std::string::npos;
     };
-    CHECK(has("HDR trace=1 format=1 scenario=placeholder_demo"));
+    CHECK(has("HDR trace=1 format=1 scenario=boot_flow"));
     CHECK(has("FB frame=0 "));
-    CHECK(has("FE frame=32 "));
-    CHECK(has("kind=Replace subject=title replaced=boot"));
-    CHECK(has("kind=Replace subject=gameplay replaced=title"));
-    CHECK(has("kind=Push subject=pause replaced=- depth=1->2"));
-    CHECK(has("kind=Pop subject=pause replaced=- depth=2->1"));
-    CHECK(has("kind=Clear subject=title replaced=- depth=1->0"));
+    CHECK(has("FE frame=68 "));
+    CHECK(has("TXN frame=1 kind=Push subject=boot_checks replaced=- depth=0->1"));
+    CHECK(has("kind=Replace subject=loading replaced=boot_checks"));
+    CHECK(has("kind=Replace subject=boot_notice replaced=loading"));
+    CHECK(has("kind=Replace subject=boot_logo replaced=boot_notice"));
+    CHECK(has("kind=Replace subject=language_select replaced=boot_logo"));
+    CHECK(has("kind=Replace subject=title replaced=language_select"));
+    CHECK(has("TXN frame=65 kind=Clear subject=title"));
+    CHECK(has("state=boot_notice"));
+    CHECK(has("state=boot_logo"));
+    CHECK(has("state=language_select"));
     CHECK(has("state=title"));
-    CHECK(has("state=gameplay"));
-    CHECK(has("state=pause"));
     CHECK(has("kind=action_set set=SearchControls"));
     CHECK(has("kind=action_set set=GameControls"));
     CHECK(has("action=MoveStick"));
@@ -452,9 +457,10 @@ void test_demo_record_and_replay() {
     CHECK(has("paused=1"));
     CHECK(has("dropped=4"));
     CHECK(has("EVT frame=11 type=10 "));
-    CHECK(has("END frames=33 "));
+    CHECK(has("EVT frame=65 type=10 "));
+    CHECK(has("END frames=69 "));
 
-    DemoReplayResult rep = replay_placeholder_demo(rec.data);
+    BootFlowReplayResult rep = replay_boot_flow_scenario(rec.data);
     CHECK_MSG(rep.ok, rep.error);
     CHECK(rep.hash_matches);
     CHECK(rep.actual_trace_hash == rec.live_trace_hash);
@@ -469,7 +475,7 @@ void test_demo_record_and_replay() {
     CHECK(rep.stack_empty);
 
     // Re-recording the same timeline is bit-deterministic.
-    DemoRecordResult rec2 = record_placeholder_demo();
+    BootFlowRecordResult rec2 = record_boot_flow_scenario();
     CHECK_MSG(rec2.ok, rec2.error);
     CHECK(rec2.live_trace_hash == rec.live_trace_hash);
     CHECK(replay_data_equal(rec2.data, rec.data));
@@ -477,7 +483,7 @@ void test_demo_record_and_replay() {
 }
 
 void test_binary_codec_roundtrip() {
-    DemoRecordResult rec = record_placeholder_demo();
+    BootFlowRecordResult rec = record_boot_flow_scenario();
     CHECK_MSG(rec.ok, rec.error);
     if (!rec.ok) {
         return;
@@ -497,7 +503,7 @@ void test_binary_codec_roundtrip() {
         const std::vector<std::uint8_t> bytes2 = encode_replay_binary(loaded.data, &err2);
         CHECK_MSG(!bytes2.empty(), err2);
         CHECK(bytes2 == bytes);
-        DemoReplayResult rep = replay_placeholder_demo(loaded.data);
+        BootFlowReplayResult rep = replay_boot_flow_scenario(loaded.data);
         CHECK_MSG(rep.ok, rep.error);
         CHECK(rep.actual_trace_hash == rec.live_trace_hash);
         CHECK(rep.trace_text == rec.trace_text);
@@ -512,7 +518,7 @@ void test_binary_codec_roundtrip() {
 }
 
 void test_json_codec_roundtrip() {
-    DemoRecordResult rec = record_placeholder_demo();
+    BootFlowRecordResult rec = record_boot_flow_scenario();
     CHECK_MSG(rec.ok, rec.error);
     if (!rec.ok) {
         return;
@@ -530,7 +536,7 @@ void test_json_codec_roundtrip() {
         const std::string json2 = encode_replay_json(loaded.data, &err2);
         CHECK_MSG(!json2.empty(), err2);
         CHECK(json2 == json);
-        DemoReplayResult rep = replay_placeholder_demo(loaded.data);
+        BootFlowReplayResult rep = replay_boot_flow_scenario(loaded.data);
         CHECK_MSG(rep.ok, rep.error);
         CHECK(rep.actual_trace_hash == rec.live_trace_hash);
         CHECK(rep.trace_text == rec.trace_text);
@@ -792,7 +798,7 @@ void test_low_level_recorder_rules() {
 }
 
 void test_malformed_inputs() {
-    DemoRecordResult rec = record_placeholder_demo();
+    BootFlowRecordResult rec = record_boot_flow_scenario();
     CHECK_MSG(rec.ok, rec.error);
     if (!rec.ok) {
         return;
@@ -1202,7 +1208,7 @@ void test_malformed_inputs() {
 }
 
 void test_changed_replay_detection() {
-    DemoRecordResult rec = record_placeholder_demo();
+    BootFlowRecordResult rec = record_boot_flow_scenario();
     CHECK_MSG(rec.ok, rec.error);
     if (!rec.ok) {
         return;
@@ -1220,7 +1226,7 @@ void test_changed_replay_detection() {
         }
         std::string validation;
         CHECK_MSG(validate_replay(changed, &validation), validation);
-        DemoReplayResult r = replay_placeholder_demo(changed);
+        BootFlowReplayResult r = replay_boot_flow_scenario(changed);
         CHECK(!r.ok);
         CHECK(!r.hash_matches);
         CHECK(r.actual_trace_hash != rec.live_trace_hash);
@@ -1233,7 +1239,7 @@ void test_changed_replay_detection() {
         ReplayData rebased = changed;
         rebased.header.expected_trace_hash = r.actual_trace_hash;
         CHECK_MSG(validate_replay(rebased, &validation), validation);
-        DemoReplayResult r2 = replay_placeholder_demo(rebased);
+        BootFlowReplayResult r2 = replay_boot_flow_scenario(rebased);
         CHECK_MSG(r2.ok, r2.error);
         CHECK(r2.hash_matches);
         CHECK(r2.actual_trace_hash == r.actual_trace_hash);
@@ -1249,7 +1255,7 @@ void test_changed_replay_detection() {
         ev.keyboard_bits ^= input::key_bit(input::Key::Z);
         std::string validation;
         CHECK_MSG(validate_replay(changed, &validation), validation);
-        DemoReplayResult r = replay_placeholder_demo(changed);
+        BootFlowReplayResult r = replay_boot_flow_scenario(changed);
         CHECK(!r.ok);
         CHECK(!r.hash_matches);
         CHECK(r.actual_trace_hash != rec.live_trace_hash);
@@ -1267,7 +1273,7 @@ void test_changed_replay_detection() {
         ev.action_state.just_pressed = !ev.action_state.just_pressed;
         std::string validation;
         CHECK_MSG(validate_replay(changed, &validation), validation);
-        DemoReplayResult r = replay_placeholder_demo(changed);
+        BootFlowReplayResult r = replay_boot_flow_scenario(changed);
         CHECK(!r.ok);
         CHECK(r.error.find("logical input mismatch") != std::string::npos);
         CHECK(r.actual_trace_hash != rec.live_trace_hash);
@@ -1275,15 +1281,15 @@ void test_changed_replay_detection() {
         CHECK(r.frames < rec.frames); // stopped at the tampered frame
     }
 
-    // (d) Timing change on a gameplay frame: replay stays self-consistent but
-    // produces a different state/event timeline and hash.
+    // (d) Timing change on a boot_logo frame: replay stays self-consistent but
+    // produces a different tick count, state/event timeline and hash.
     {
         ReplayData changed = baseline;
-        CHECK(changed.frames.size() > 23);
-        changed.frames[23].real_dt = 0.020;
+        CHECK(changed.frames.size() > 28);
+        changed.frames[28].real_dt = 0.060;
         std::string validation;
         CHECK_MSG(validate_replay(changed, &validation), validation);
-        DemoReplayResult r = replay_placeholder_demo(changed);
+        BootFlowReplayResult r = replay_boot_flow_scenario(changed);
         CHECK(!r.ok);
         CHECK(!r.hash_matches);
         CHECK(r.actual_trace_hash != rec.live_trace_hash);
@@ -1298,13 +1304,13 @@ void test_changed_replay_detection() {
         const std::string json = encode_replay_json(baseline, &err);
         CHECK_MSG(!json.empty(), err);
         const std::string tampered =
-            replace_first(json, "\"scenario\":\"placeholder_demo\"",
+            replace_first(json, "\"scenario\":\"boot_flow\"",
                           "\"scenario\":\"tampered_demo\"");
         CHECK(tampered != json);
         ReplayLoadResult loaded = decode_replay_json(tampered);
         CHECK_MSG(loaded.ok, loaded.error);
         if (loaded.ok) {
-            DemoReplayResult r = replay_placeholder_demo(loaded.data);
+            BootFlowReplayResult r = replay_boot_flow_scenario(loaded.data);
             CHECK(!r.ok);
             CHECK(!r.hash_matches);
             CHECK(r.actual_trace_hash != rec.live_trace_hash);
@@ -1319,10 +1325,10 @@ void test_changed_replay_detection() {
         changed.frames[10].real_dt += 1.0e-6;
         std::string validation;
         CHECK_MSG(validate_replay(changed, &validation), validation);
-        auto ctx = std::make_shared<core::placeholder::PlaceholderContext>();
+        auto flow = std::make_unique<gameplay::boot::BootFlow>();
         core::StateMachine machine;
-        core::placeholder::install_placeholder_boot(machine, ctx);
-        ReplayPlayer player(changed, machine);
+        flow->install(machine);
+        ReplayPlayer player(changed, machine, boot_flow_input_bridge);
         CHECK(player.play());
         const std::string h1 = player.trace_hash();
         const std::string h2 = player.trace_hash();
@@ -1334,7 +1340,7 @@ void test_changed_replay_detection() {
 }
 
 void test_file_helpers() {
-    DemoRecordResult rec = record_placeholder_demo();
+    BootFlowRecordResult rec = record_boot_flow_scenario();
     CHECK_MSG(rec.ok, rec.error);
     if (!rec.ok) {
         return;
@@ -1398,7 +1404,7 @@ int main() {
     const TestCase tests[] = {
         {"sha256_vectors", test_sha256_vectors},
         {"state_observer_callbacks", test_state_observer_callbacks},
-        {"demo_record_and_replay", test_demo_record_and_replay},
+        {"boot_flow_record_and_replay", test_boot_flow_record_and_replay},
         {"binary_codec_roundtrip", test_binary_codec_roundtrip},
         {"json_codec_roundtrip", test_json_codec_roundtrip},
         {"dt_mapping_ticks_pause_and_runtime_pause",

@@ -1,0 +1,58 @@
+=== par03_boundary_audit.py --harness
+vectors=171 checks=178 boundary=171/171 pass (0 fail) defect_probes_fixed=7/7 open=0 verdict=BOUNDARY_PASS
+defect_by_class={"M1": {"open": 0, "pass": 1, "total": 1}, "M2": {"open": 0, "pass": 1, "total": 1}, "M3": {"open": 0, "pass": 1, "total": 1}, "M5": {"open": 0, "pass": 3, "total": 3}, "M6": {"open": 0, "pass": 1, "total": 1}}
+rc=0
+=== p07_validate.py --exe
+[data]     hashes 5/5 PASS
+[vectors]  476/476 PASS units=30
+[dossier]  items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=476 PASS
+[constants] 111/111 PASS
+[exe]      sha256/size + image_base + fingerprints 88/88 + data_checks 14/14 PASS
+           sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 size=151393064 image_base=0x140000000
+OVERALL PASS
+rc=0
+=== p20_agent47_scoring_flow_audit.py --trace fresh
+p20-agent47-scoring-flow-v1: trace=..\work\a26_play_out\trace.jsonl bytes=106311 sha256=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7 records=769
+checks passed: 79/79
+RESULT: PASS (p86 scoring/result transitions conform)
+rc=0
+=== trace/playthrough equality
+r15 fresh bytes 37533 162868c6aa1799742baa4dbeb8f8048dc503aab3677f6fff164ceae44257bc8c committed 37533 162868c6aa1799742baa4dbeb8f8048dc503aab3677f6fff164ceae44257bc8c equal True
+p20 fresh bytes 106311 a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7 committed 106311 a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7 equal True
+=== ctest after (summary)
+100% tests passed, 0 tests failed out of 201
+Total Test time (real) =  17.64 sec
+=== p87_agent1_state_contract summary
+ok False
+state_rows 5192
+state_mismatches 0
+catalog_mismatches 0
+dossier_mismatches 0
+model_parity_checks 4948
+model_parity_mismatches 0
+wiring_checks 14
+wiring_checks_failed 0
+source_pins_ok True
+raw_pins_ok True
+provenance_ok True
+localization_ok True
+wiring_ok False wiring_pin_failures 5
+negative_controls_all_true True n 17
+
+=== fresh extraction: pwsh tools\gameplay\run_extract.ps1 -OutDir work\a26_ge_out
+EXTRACT_EXIT=0; [write] 59 data files + index.json; inScope=1294; [3/3] validate_extracted: checks passed 11778 OK
+fresh game_levels.json sha256=d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705 (identical to analysis/gameplay/extracted/data/game_levels.json)
+=== par03_independent_exe_audit.py --data-dir work\a26_ge_out\data (fresh extraction)
+group candidate_metadata 17/17 pass
+group cooked_data        93/93 pass
+group defect_anchor      4/4 pass
+group exe_identity       5/5 pass
+group fresh_data_hash    24/24 pass
+group instruction_anchor 32/32 pass
+group rodata             31/31 pass
+group source_of_truth    10/10 pass
+checks=216 passed=216 failed=0 verdict=PASS
+=== unittest tests/parity after changes
+Ran 343 tests in 138.498s
+
+OK (skipped=4)

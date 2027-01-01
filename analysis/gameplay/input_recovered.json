@@ -1,0 +1,789 @@
+{
+  "schema": "dgps4.input_recovered.v1",
+  "task": "p11",
+  "agent": "agent-45",
+  "title": "Recovered input mapping, UINavigation defaults/repeat timers, pause/hotkeys, and replay semantics",
+  "generated_utc": "2026-12-30",
+  "evidence_labels": {
+    "confirmed_exe": "Read directly from the original shipping UE 5.8 executable (addresses are image virtual addresses, ImageBase 0x140000000; sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082)",
+    "confirmed_config": "Parsed from cooked/staged original config by prior committed generators (analysis/input/input_map.json, analysis/input/ps4_mapping.json, data/config/input_map.json)",
+    "confirmed_cooked_asset": "Decoded from cooked Enhanced Input / VDF assets and recorded in analysis/input/*.json",
+    "project_defined": "Host-port policy/format selected by this project, not an original game value",
+    "hypothesis": "Plausible runtime behavior not yet confirmed by runtime trace",
+    "blocker": "Not yet located/proven; exact next probe recorded"
+  },
+  "provenance": {
+    "shipping_exe": {
+      "file": "PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "bytes": 151393064,
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    },
+    "configs": {
+      "Config/DefaultInput.ini": {
+        "bytes": 8954,
+        "sha256": "846ec0925e84ef78b0e1390b87b846c2efa2fd1401c3e84da4890765b107b1cb"
+      },
+      "Config/DefaultUINavSettings.ini": {
+        "bytes": 194,
+        "sha256": "caaceb01e1b06acef0345d18dd6a331e73b48da835a472bf17ea1627a9a6a817"
+      },
+      "Config/DefaultEngine.ini": {
+        "bytes": 31594,
+        "sha256": "ac22925ab4df4e7d8af1da520c006d22429ddb55fe28f8a6248a4077972c98f8"
+      },
+      "Config/DefaultGame.ini": {
+        "bytes": 52843,
+        "sha256": "186f5735ab6892844c82bda744f793a1d50d4d580d67b4abb608069d704d1881"
+      },
+      "Config/SteamInput/game_actions_4150720.vdf": {
+        "bytes": 2961,
+        "sha256": "008b6a2eb3fdcb00e7524b8034a604c5dd355b1ea40fbb19983433328a1e55b4"
+      },
+      "Config/SteamInput/ps4_controller.vdf": {
+        "bytes": 7989,
+        "sha256": "5cf4468388333de4d2f38412456e804faac6e7d9b9a11ccc03b4cfaf6cf7af17"
+      }
+    },
+    "input_map_config": {
+      "path": "data/config/input_map.json",
+      "bytes": 255568,
+      "sha256": "7325183073d51c4aff0d45801d813f870d674fa25d15689745eb897036f18f3b"
+    },
+    "analysis_input_map": {
+      "path": "analysis/input/input_map.json",
+      "bytes": 701169,
+      "sha256": "26189d1c3826cfc3be2b68d73a665d7c35c1a612a118febadc18308883485add"
+    },
+    "analysis_ps4_mapping": {
+      "path": "analysis/input/ps4_mapping.json",
+      "bytes": 114364,
+      "sha256": "bf5fc7b252fc914a1cce62bce5fac2ffcfcf64a63afa1af1ce7ba3e0f7a2bd75"
+    },
+    "cooked_input_assets": {
+      "path": "analysis/input/cooked_input_assets.json",
+      "bytes": 85085,
+      "sha256": "183b0a5ae17540b43fe4d90639bb1552c5554a99182eb37507048017a91abe2e"
+    },
+    "replay_version_config": {
+      "path": "data/config/replay_version.json",
+      "bytes": 13496,
+      "sha256": "68c9660a3aa3d7363501da804d0f2fc787583a5f4fc07c2731d889ad22fcc358"
+    },
+    "docs_replay_format": {
+      "path": "docs/replay_format.md",
+      "bytes": 19193,
+      "sha256": "32476d499848705015b530cf3dfc82a342a9b1765c2190d1918331daa043108f"
+    },
+    "docs_input_ps4": {
+      "path": "docs/ps4/input_ps4.md",
+      "bytes": 46395,
+      "sha256": "244df5f2882b6b00ef3c64aa9cef901653895f7111502248f2b14039a2f4c763"
+    }
+  },
+  "exe": {
+    "module": "/Script/UINavigation",
+    "address_note": "All addresses are virtual addresses with PE ImageBase 0x140000000. Subtract 0x140000000 for RVA.",
+    "uinav_settings": {
+      "wide_name": "UINavSettings",
+      "wide_name_va": "0x14783a7c0",
+      "class_z_construct_va": "0x144c84f50",
+      "class_storage_va": "0x148af9340",
+      "cd_object_size": 280,
+      "cd_object_size_hex": "0x118",
+      "cdo_ctor_va": "0x144c88940",
+      "property_descriptor_array_va": "0x147829ec0",
+      "property_descriptor_count": 28,
+      "getter_va": "0x144c95ac0",
+      "getter_direct_callers": 18,
+      "defaults": {
+        "bForceNavigation": {
+          "offset": "0x28",
+          "value": true
+        },
+        "bUseFocusSystemNavigationInputs": {
+          "offset": "0x29",
+          "value": true
+        },
+        "bAllowNavigationWhilePressing": {
+          "offset": "0x2a",
+          "value": false
+        },
+        "bSetFocusOnRelease": {
+          "offset": "0x2b",
+          "value": true
+        },
+        "bPlayOnNavigatedSoundOnFirstUINavComponent": {
+          "offset": "0x2c",
+          "value": false
+        },
+        "WidgetTransitionInputCooldown": {
+          "offset": "0x30",
+          "value": 0.2,
+          "raw_f32_hex": "0x3e4ccccd"
+        },
+        "bStopNextPreviousNavigation": {
+          "offset": "0x34",
+          "value": true
+        },
+        "bIgnoreDisabledButton": {
+          "offset": "0x35",
+          "value": true
+        },
+        "bReturnOnPress": {
+          "offset": "0x36",
+          "value": false
+        },
+        "bRemoveWidgetOnReturn": {
+          "offset": "0x37",
+          "value": true
+        },
+        "bRemoveActiveWidgetsOnEndPlay": {
+          "offset": "0x38",
+          "value": true
+        },
+        "bAllowFocusOnViewportInGameAndUI": {
+          "offset": "0x39",
+          "value": false
+        },
+        "bLoadInputIconsAsync": {
+          "offset": "0x3a",
+          "value": false
+        },
+        "MouseMoveRebindThreshold": {
+          "offset": "0x3c",
+          "value": 2.0,
+          "raw_f32_hex": "0x40000000"
+        },
+        "HoldRebindThreshold": {
+          "offset": "0x40",
+          "value": 0.5,
+          "raw_f32_hex": "0x3f000000"
+        },
+        "MouseInputChangeThreshold": {
+          "offset": "0x44",
+          "value": 0.5,
+          "raw_f32_hex": "0x3f000000"
+        },
+        "AnalogInputChangeThreshold": {
+          "offset": "0x48",
+          "value": 0.1,
+          "raw_f32_hex": "0x3dcccccd"
+        },
+        "MoveMouseToButtonPosition": {
+          "offset": "0x4c",
+          "value": 0,
+          "note": "CDO writes raw byte 0; DefaultUINavSettings.ini overrides to Position_Center"
+        },
+        "MoveMouseToButtonOffset": {
+          "offset": "0x50",
+          "value": [-1.0, 1.0],
+          "note": "FVector2D-like pair of doubles at +0x50 and +0x58 (raw 0xbff0000000000000, 0x3ff0000000000000); DefaultUINavSettings.ini overrides to (X=0,Y=0)"
+        },
+        "CurrentInputVersion": {
+          "offset": "0x70",
+          "value": 0
+        }
+      },
+      "additional_confirmed_fields": {
+        "AllowedWidgetTypesToFocus": {
+          "offset": "0x60",
+          "note": "fixed array of 6 entries initialized by CDO constructor"
+        },
+        "PlatformConfigData": {
+          "offset": "0x78",
+          "size": "0x50",
+          "note": "TMap-like 0x50-byte container at 0x78..0xc7 zero-initialized by CDO constructor (descriptor q30=0x780001); next property EnhancedInputContext starts at 0xc8"
+        },
+        "EnhancedInputContext": {
+          "offset": "0xc8",
+          "size": "0x28",
+          "offset_range": "0xc8..0xf0",
+          "note": "FSoftObjectPath initialized to /UINavigation/Input/IC_UINav.IC_UINav (descriptor q30=0xc80001)"
+        },
+        "EnhancedInputActions": {
+          "offset": "0xf0",
+          "size": "0x28",
+          "offset_range": "0xf0..0x118",
+          "note": "FSoftObjectPath initialized to /UINavigation/Input/UINavEnhancedInputActions.UINavEnhancedInputActions (descriptor q30=0xf00001); object size 0x118"
+        }
+      },
+      "enhanced_input_defaults": {
+        "EnhancedInputContext": "/UINavigation/Input/IC_UINav.IC_UINav",
+        "EnhancedInputActions": "/UINavigation/Input/UINavEnhancedInputActions.UINavEnhancedInputActions"
+      },
+      "config_overrides": {
+        "file": "Config/DefaultUINavSettings.ini",
+        "bytes": 194,
+        "sha256": "caaceb01e1b06acef0345d18dd6a331e73b48da835a472bf17ea1627a9a6a817",
+        "values": {
+          "EnhancedInputContext": "/Game/Bacchus/Gameplay/Input/IMC_Menu.IMC_Menu",
+          "MoveMouseToButtonPosition": "Position_Center",
+          "MoveMouseToButtonOffset": "(X=0,Y=0)"
+        }
+      },
+      "property_setters": {
+        "bForceNavigation": "0x14447a470",
+        "bUseFocusSystemNavigationInputs": "0x14447a480",
+        "bAllowNavigationWhilePressing": "0x144b11e80",
+        "bSetFocusOnRelease": "0x144c842d0",
+        "bPlayOnNavigatedSoundOnFirstUINavComponent": "0x144b80960",
+        "bStopNextPreviousNavigation": "0x144c842e0",
+        "bIgnoreDisabledButton": "0x144c842f0",
+        "bReturnOnPress": "0x144c84300",
+        "bRemoveWidgetOnReturn": "0x144c84310",
+        "bRemoveActiveWidgetsOnEndPlay": "0x144479170",
+        "bAllowFocusOnViewportInGameAndUI": "0x144c84320",
+        "bLoadInputIconsAsync": "0x144c84330"
+      },
+      "confidence": "confirmed_exe (constructor bytes + 28-entry property descriptor array + verified setters)"
+    },
+    "uinav_pc_component": {
+      "wide_name": "UINavPCComponent",
+      "wide_name_va": "0x147839e00",
+      "class_z_construct_va": "0x144c84a90",
+      "class_z_construct_end_va": "0x144c84b71",
+      "cd_object_size": 1072,
+      "cd_object_size_hex": "0x430",
+      "property_descriptor_array_va": "0x147830ec0",
+      "property_descriptor_count": 33,
+      "cdo_ctor_va": "0x144ca7090",
+      "cdo_ctor_end_va": "0x144ca8bcb",
+      "defaults": {
+        "CurrentInputType": {
+          "offset": "0x378",
+          "value": 2
+        },
+        "bUseAnalogDirectionalInput": {
+          "offset": "0x379",
+          "value": true
+        },
+        "bChainNavigation": {
+          "offset": "0x37a",
+          "value": true
+        },
+        "InputHeldWaitTime": {
+          "offset": "0x37c",
+          "value": 0.5,
+          "raw_f32_hex": "0x3f000000"
+        },
+        "NavigationChainFrequency": {
+          "offset": "0x380",
+          "value": 0.15,
+          "raw_f32_hex": "0x3e19999a"
+        },
+        "UseThumbstickAsMouse": {
+          "offset": "0x384",
+          "value": false
+        },
+        "ThumbstickCursorSensitivity": {
+          "offset": "0x388",
+          "value": 10.0,
+          "raw_f32_hex": "0x41200000"
+        },
+        "ThumbstickCursorDeadzone": {
+          "offset": "0x38c",
+          "value": 0.1,
+          "raw_f32_hex": "0x3dcccccd"
+        },
+        "bScrollWithRightThumbstick": {
+          "offset": "0x398",
+          "value": true
+        },
+        "RightThumbstickScrollDeadzone": {
+          "offset": "0x39c",
+          "value": 0.1,
+          "raw_f32_hex": "0x3dcccccd"
+        },
+        "AutoHideMouse": {
+          "offset": "0x3a0",
+          "value": false
+        },
+        "RightThumbstickScrollSensitivity": {
+          "offset": "0x3a4",
+          "value": 20.0,
+          "raw_f32_hex": "0x41a00000"
+        },
+        "RebindThreshold": {
+          "offset": "0x3a8",
+          "value": 0.5,
+          "raw_f32_hex": "0x3f000000"
+        }
+      },
+      "property_setters": {
+        "bUseAnalogDirectionalInput": "0x144c86b30",
+        "bChainNavigation": "0x144c86b40",
+        "UseThumbstickAsMouse": "0x144c84b80",
+        "bScrollWithRightThumbstick": "0x144c86b50",
+        "AutoHideMouse": "0x144c82600"
+      },
+      "chain_repeat": {
+        "tick_va": "0x144cb37a9",
+        "tick_end_va": "0x144cb3993",
+        "gate_offset": "0x37a",
+        "state_offset": "0x110",
+        "timer_offset": "0x124",
+        "wait_time_offset": "0x37c",
+        "frequency_offset": "0x380",
+        "states": {
+          "waiting_for_initial_hold": 1,
+          "repeating": 2
+        },
+        "first_repeat_delay_seconds": 0.5,
+        "subsequent_interval_seconds": 0.15,
+        "behavior": "If bChainNavigation (+0x37a) is 0, no chain repeat. State byte +0x110 == 1: accumulate delta (xmm7) into float timer +0x124; when timer >= InputHeldWaitTime (+0x37c, 0.5f), invoke navigation callback 0x144cb06f0 with direction byte +0x120, subtract 0.5f from timer, and set state=2. State == 2: accumulate delta; when timer >= NavigationChainFrequency (+0x380, 0.15f), invoke 0x144cb06f0, subtract 0.15f. State 2 does not transition back inside this block.",
+        "confidence": "confirmed_exe (disassembly 0x144cb37a9-0x144cb3993 plus CDO constructor constants)"
+      },
+      "confidence": "confirmed_exe"
+    }
+  },
+  "navigation": {
+    "source": "exe UINavSettings/UINavPCComponent defaults plus data/config/input_map.json host policy",
+    "consumers": [
+      {
+        "setting": "WidgetTransitionInputCooldown",
+        "setting_offset": "0x30",
+        "value": 0.2,
+        "consumer_va": "0x144cb10e4",
+        "evidence": "0x144cb10f8 compare against [r9+0x30] (UINavSettings CDO returned by 0x144c95ac0); when > 0 sets byte [r13+0xe3]=1 and caches 0.2f at [r13+0x128]",
+        "confidence": "confirmed_exe"
+      },
+      {
+        "setting": "AnalogInputChangeThreshold",
+        "setting_offset": "0x48",
+        "value": 0.1,
+        "consumer_function_start": "0x144cadfc0",
+        "compare_va": "0x144cae0ab",
+        "evidence": "0x144cae07c loads previous threshold/value from [r8+0x48]; 0x144cae0ab compares against [rax+0x48] where rax is UINavSettings CDO from 0x144c95ac0; change triggers 0x144cb09f0 with dl=3",
+        "confidence": "confirmed_exe"
+      },
+      {
+        "setting": "bIgnoreDisabledButton",
+        "setting_offset": "0x35",
+        "value": true,
+        "evidence": "read at 0x144c98690+0x33 (0x144c986c3)",
+        "confidence": "confirmed_exe"
+      },
+      {
+        "setting": "bUseFocusSystemNavigationInputs",
+        "setting_offset": "0x29",
+        "value": true,
+        "evidence": "read at 0x144c9c390+0xbf (0x144c9c44f) and 0x144cb116a after CDO getter in cooldown consumer",
+        "confidence": "confirmed_exe"
+      },
+      {
+        "setting": "bLoadInputIconsAsync",
+        "setting_offset": "0x3a",
+        "value": false,
+        "evidence": "checked in functions around 0x144ca1320 and 0x144ca42ab; exe also has branch at 0x144ca42ab comparing byte [rax+0x378] to 3",
+        "confidence": "confirmed_exe"
+      },
+      {
+        "setting": "CurrentInputVersion",
+        "setting_offset": "0x70",
+        "value": 0,
+        "evidence": "read at 0x144ca5149",
+        "confidence": "confirmed_exe"
+      }
+    ],
+    "host_policy": {
+      "source_ref": "data/config/input_map.json hold_repeat + input_config_defaults; src/input/input_manager.cpp",
+      "status": "project-defined host policy (clean-room d07 implementation), NOT original UINavigation timing",
+      "repeat_delay_frames": 12,
+      "repeat_interval_frames": 4,
+      "at_60hz_seconds": [0.2, 0.06666666666666667],
+      "host_algorithm": "held_frames counts fixed simulation frames; repeated = held && !just_pressed && held_frames > delay && ((held_frames - delay - 1) % interval == 0); disabled if either repeat value is 0.",
+      "comparison_to_original": "Original UINavPCComponent uses seconds: first chain repeat at 0.5 s (InputHeldWaitTime), then every 0.15 s (NavigationChainFrequency), gated by bChainNavigation. The host default (12/4 frames at 60 Hz = 0.2 s / 0.0667 s) is faster; parity work should migrate menu/navigation consumers to recovered 0.5 s / 0.15 s timing or make it configurable."
+    }
+  },
+  "input_mapping": {
+    "summary": {
+      "steam_action_sets": 2,
+      "steam_actions": 21,
+      "steam_canonical_bindings_per_controller": 25,
+      "logical_actions": 15,
+      "vdf_logical_actions": 11,
+      "native_input_actions": 21,
+      "native_gameplay_actions": 13,
+      "native_uinavigation_actions": 8,
+      "native_mapping_contexts": 7,
+      "native_mappings": 83,
+      "ds4_mapped_controls": 11,
+      "ds4_unbound_controls": 9,
+      "ds4_unavailable_system_buttons": 1
+    },
+    "action_sets": {
+      "GameControls": {
+        "title": "GameControls",
+        "bindings": [
+          ["Camera", "StickPadGyro", "CameraStick", ["right_stick"]],
+          ["Up", "Button", "Up", ["dpad_north", "left_stick"]],
+          ["Down", "Button", "Down", ["dpad_south", "left_stick"]],
+          ["Left", "Button", "Left", ["dpad_west", "left_stick"]],
+          ["Right", "Button", "Right", ["dpad_east", "left_stick"]],
+          ["Interact", "Button", "Confirm", ["button_a"]],
+          ["Back", "Button", "Cancel", ["button_b"]],
+          ["Menu", "Button", "Menu", ["button_escape"]],
+          ["TabLeft", "Button", "TabLeft", ["left_bumper"]],
+          ["TabRight", "Button", "TabRight", ["right_bumper"]]
+        ]
+      },
+      "SearchControls": {
+        "title": "Exploration",
+        "bindings": [
+          ["Move", "StickPadGyro", "MoveStick", ["left_stick"]],
+          ["Search_Camera", "StickPadGyro", "CameraStick", ["right_stick"]],
+          ["Search_Up", "Button", "Up", ["dpad_north"]],
+          ["Search_Down", "Button", "Down", ["dpad_south"]],
+          ["Search_Left", "Button", "Left", ["dpad_west"]],
+          ["Search_Right", "Button", "Right", ["dpad_east"]],
+          ["Search_Interact", "Button", "Confirm", ["button_a"]],
+          ["Search_Back", "Button", "Cancel", ["button_b"]],
+          ["Search_Menu", "Button", "Menu", ["button_escape"]],
+          ["Search_TabLeft", "Button", "TabLeft", ["left_bumper"]],
+          ["Search_TabRight", "Button", "TabRight", ["right_bumper"]]
+        ]
+      },
+      "switch_rule": "Default GameControls. SearchControls activates in Search mode (BP_Player_Search SetupCommon adds IMC_Search priority 1 with bIgnoreAllPressedKeysUntilRelease=true; EndSearch removes it). DefaultGame.ini SIB_SteamInputSettings sets InGameActionSetName=GameControls, MenuActionSetName=GameControls, SearchActionSetName=SearchControls."
+    },
+    "ds4_mapping": [
+      {
+        "vdf_source": "button_a",
+        "control_id": "cross",
+        "ps4_control": "Cross",
+        "openorbis_constant": "ORBIS_PAD_BUTTON_CROSS",
+        "openorbis_mask_hex": "0x00004000",
+        "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_CROSS",
+        "actions": ["GameControls.Interact", "SearchControls.Search_Interact"],
+        "logical": "Confirm"
+      },
+      {
+        "vdf_source": "button_b",
+        "control_id": "circle",
+        "ps4_control": "Circle",
+        "openorbis_constant": "ORBIS_PAD_BUTTON_CIRCLE",
+        "openorbis_mask_hex": "0x00002000",
+        "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_CIRCLE",
+        "actions": ["GameControls.Back", "SearchControls.Search_Back"],
+        "logical": "Cancel"
+      },
+      {
+        "vdf_source": "dpad_north",
+        "control_id": "dpad_up",
+        "ps4_control": "D-pad Up",
+        "openorbis_constant": "ORBIS_PAD_BUTTON_UP",
+        "openorbis_mask_hex": "0x00000010",
+        "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_UP",
+        "actions": ["GameControls.Up", "SearchControls.Search_Up"],
+        "logical": "Up"
+      },
+      {
+        "vdf_source": "dpad_south",
+        "control_id": "dpad_down",
+        "ps4_control": "D-pad Down",
+        "openorbis_constant": "ORBIS_PAD_BUTTON_DOWN",
+        "openorbis_mask_hex": "0x00000040",
+        "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_DOWN",
+        "actions": ["GameControls.Down", "SearchControls.Search_Down"],
+        "logical": "Down"
+      },
+      {
+        "vdf_source": "dpad_east",
+        "control_id": "dpad_right",
+        "ps4_control": "D-pad Right",
+        "openorbis_constant": "ORBIS_PAD_BUTTON_RIGHT",
+        "openorbis_mask_hex": "0x00000020",
+        "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_RIGHT",
+        "actions": ["GameControls.Right", "SearchControls.Search_Right"],
+        "logical": "Right"
+      },
+      {
+        "vdf_source": "dpad_west",
+        "control_id": "dpad_left",
+        "ps4_control": "D-pad Left",
+        "openorbis_constant": "ORBIS_PAD_BUTTON_LEFT",
+        "openorbis_mask_hex": "0x00000080",
+        "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_LEFT",
+        "actions": ["GameControls.Left", "SearchControls.Search_Left"],
+        "logical": "Left"
+      },
+      {
+        "vdf_source": "left_bumper",
+        "control_id": "l1",
+        "ps4_control": "L1",
+        "openorbis_constant": "ORBIS_PAD_BUTTON_L1",
+        "openorbis_mask_hex": "0x00000400",
+        "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_L1",
+        "actions": ["GameControls.TabLeft", "SearchControls.Search_TabLeft"],
+        "logical": "TabLeft"
+      },
+      {
+        "vdf_source": "right_bumper",
+        "control_id": "r1",
+        "ps4_control": "R1",
+        "openorbis_constant": "ORBIS_PAD_BUTTON_R1",
+        "openorbis_mask_hex": "0x00000800",
+        "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_R1",
+        "actions": ["GameControls.TabRight", "SearchControls.Search_TabRight"],
+        "logical": "TabRight"
+      },
+      {
+        "vdf_source": "button_escape",
+        "control_id": "options",
+        "ps4_control": "Options",
+        "openorbis_constant": "ORBIS_PAD_BUTTON_OPTIONS",
+        "openorbis_mask_hex": "0x00000008",
+        "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_OPTIONS",
+        "actions": ["GameControls.Menu", "SearchControls.Search_Menu"],
+        "logical": "Menu"
+      },
+      {
+        "vdf_source": "left_stick",
+        "control_id": "left_stick",
+        "ps4_control": "Left stick (analog)",
+        "openorbis_constant": null,
+        "openorbis_mask_hex": null,
+        "openorbis_read": "state.leftStick.x, state.leftStick.y (uint8 0..255)",
+        "actions": ["GameControls.Up/Down/Left/Right", "SearchControls.Move"],
+        "logical": "Up/Down/Left/Right (digital stick_as_dpad threshold 0.5) or MoveStick (analog)"
+      },
+      {
+        "vdf_source": "right_stick",
+        "control_id": "right_stick",
+        "ps4_control": "Right stick (analog)",
+        "openorbis_constant": null,
+        "openorbis_mask_hex": null,
+        "openorbis_read": "state.rightStick.x, state.rightStick.y (uint8 0..255)",
+        "actions": ["GameControls.Camera", "SearchControls.Search_Camera"],
+        "logical": "CameraStick"
+      }
+    ],
+    "unbound_ds4_controls": ["square", "triangle", "l3", "r3", "l2", "r2", "touchpad_click", "touchpad_surface", "motion_gyro_accel"],
+    "unbound_policy": "All 9 are exposed by DS4/OpenOrbis but referenced by no shipped VDF action; preserve them in raw input state and do not invent bindings.",
+    "unavailable_system_buttons": ["share_ps"],
+    "keyboard_mouse_menu_notes": [
+      "IMC_SettingMenu (priority -10): Escape, O, Gamepad_Special_Right -> IA_OpenSettingMenu.",
+      "IMC_Common (20 mappings): LeftMouseButton/Enter/SpaceBar/Gamepad_FaceButton_Bottom -> IA_Common_Next; W/S/A/D + arrows + dpad + left stick -> IA_Select_*; Mouse2D -> IA_MouseMove.",
+      "IMC_Menu (18 mappings): W/S/A/D and Gamepad_DPad_* -> IA_MenuUp/Down/Left/Right; Enter/SpaceBar/Gamepad_FaceButton_Bottom -> IA_MenuSelect; Escape/Tab/Gamepad_FaceButton_Right -> IA_MenuReturn; E/R1 -> IA_MenuNext; Q/L1 -> IA_MenuPrevious.",
+      "DefaultInput.ini AxisConfig: Gamepad_LeftX/LeftY/RightX/RightY DeadZone=0.25; MouseX/MouseY/Mouse2D Sensitivity=0.07; all Exponent=1.0.",
+      "DefaultInput.ini CommonUI CommonButtonAcceptKeyHandling=TriggerClick (line 2)."
+    ],
+    "native_enhanced_input": {
+      "mapping_contexts": {
+        "IMC_Common": 20,
+        "IMC_MainGame": 6,
+        "IMC_Search": 15,
+        "IMC_Menu": 18,
+        "IC_UINav": 18,
+        "IMC_SettingMenu": 3,
+        "IMC_Debug": 3
+      },
+      "IC_UINav_note": "Plugin default context (/UINavigation/Input/IC_UINav) with 18 mappings identical to IMC_Menu; not referenced by game config/cooked packages and replaced at runtime by DefaultUINavSettings.ini EnhancedInputContext=IMC_Menu.",
+      "IMC_Search_note": "IA_Look uses BCS_InputModifier_LookSettings with Device=Gamepad (serialized) vs Mouse default; IA_LookGamepad in IMC_MainGame has no cooked-asset consumer (b19)."
+    }
+  },
+  "pause_and_hotkeys": {
+    "open_setting_menu": {
+      "action": "IA_OpenSettingMenu",
+      "mapping_context": "IMC_SettingMenu",
+      "mapping_priority": -10,
+      "config_section": "/Script/Bacchus.BCS_DeveloperSettings_UserSettings",
+      "config_file": "Config/DefaultGame.ini",
+      "config_lines": [528, 529, 530],
+      "config_keys": {
+        "OpenSettingMenuAction": "/Game/Bacchus/Gameplay/Input/IA_OpenSettingMenu.IA_OpenSettingMenu",
+        "OpenSettingMenuMappingContext": "/Game/Bacchus/Gameplay/Input/IMC_SettingMenu.IMC_SettingMenu",
+        "OpenSettingMenuMappingPriority": "-10"
+      },
+      "keyboard_keys": ["Escape", "O"],
+      "gamepad_key": "Gamepad_Special_Right",
+      "confidence": "confirmed_config_and_cooked_asset; native handler body not located"
+    },
+    "ds4_menu": {
+      "logical_action": "Menu",
+      "vdf_action": "GameControls.Menu / SearchControls.Search_Menu",
+      "vdf_source": "button_escape",
+      "control": "Options",
+      "openorbis_constant": "ORBIS_PAD_BUTTON_OPTIONS",
+      "openorbis_mask_hex": "0x00000008",
+      "confidence": "confirmed_VDF_and_OpenOrbis; physical press unverified on PS4 hardware"
+    },
+    "debug_chord": {
+      "action": "IA_ToggleDebugMenu_Trigger",
+      "hold_action": "IA_ToggleDebugMenu_Hold",
+      "mapping_context": "IMC_Debug",
+      "mapping_priority": 100,
+      "config_lines": [531, 532],
+      "hold_keys": ["LeftShift", "RightShift"],
+      "trigger_key": "Enter",
+      "trigger_class": "InputTriggerChordAction(chord_action=IA_ToggleDebugMenu_Hold) + InputTriggerPressed",
+      "hold_class": "InputTriggerHold(HoldTimeThreshold=0.0)",
+      "confidence": "confirmed_config_and_cooked_asset"
+    },
+    "game_menu_widget": {
+      "widget_class": "/Game/Bacchus/Art/UI/GameMenu/WB_GameMenu.WB_GameMenu_C",
+      "setting_widget_class": "/Game/Bacchus/Art/UI/Setting/WB_Setting.WB_Setting_C",
+      "config_file": "Config/DefaultGame.ini",
+      "config_lines": {"SettingMenuWidgetClass": 524, "GameMenuWidgetClass": 525},
+      "native_parent": "BCS_GameMenuWidget",
+      "opening_command": "BCS_ChobiCommand_EnableGameMenu / DisableGameMenu",
+      "menu_script": "CS_Battle_Pose (WB_GameMenu RunGameMenuScript)",
+      "blocked_states": ["DrawCard", "Cheer"],
+      "blocked_flag": "bBlocksGameMenu",
+      "evidence_refs": ["analysis/gameplay/classes.json", "analysis/gameplay/state_machine.json", "analysis/gameplay/boot_sequence.json"],
+      "confidence": "confirmed_config_and_cooked_asset"
+    },
+    "native_pause_handler": {
+      "status": "blocker",
+      "summary": "Exact native function/notification that handles IA_OpenSettingMenu and pauses/sets game menu is not yet located in the stripped exe. The config binding (BCS_DeveloperSettings_UserSettings -> IA_OpenSettingMenu / IMC_SettingMenu) and the WB_GameMenu/BCS_GameMenuWidget UI path are confirmed; bBlocksGameMenu on Cheer/DrawCard is confirmed from StateAbility CDOs. Host menu/pause routing uses logical Menu/IA_OpenSettingMenu edge-triggered semantics as a policy.",
+      "next_probe": "Find BCS_DeveloperSettings_UserSettings CDO accessors/offsets for OpenSettingMenuAction/OpenSettingMenuMappingContext in exe reflection; xref the setter/handler that consumes IA_OpenSettingMenu, or runtime-probe OnStartGamePhase/OpenSettingMenu in the original build."
+    }
+  },
+  "ue_replay_semantics": {
+    "summary": "The shipping exe contains generic UE engine replay/network-replay classes and console variables (UReplaySubsystem, NetworkReplayStreaming, LocalFileNetworkReplayStreaming, DemoNetDriver, ReplayStreamerOverride/DemoPath). No game-specific replay config, asset, package reference, or game action was found; treat UE replay as shipped engine functionality, not an observed game feature.",
+    "engine_classes_present_in_shipping_exe": {
+      "UReplaySubsystem": {
+        "wide_text": "UReplaySubsystem",
+        "utf16le": ["0x14708dcb2", "0x1470a41a0"],
+        "confidence": "confirmed_exe_strings"
+      },
+      "NetworkReplayStreaming": {
+        "ascii": ["0x146c95239", "0x1470860f0", "0x14752d461", "0x14752e64c"],
+        "utf16le": ["0x146c94de0", "0x14752c480", "0x14752caa2", "0x14752d402", "0x14752ddd2", "0x14752e508"],
+        "confidence": "confirmed_exe_strings"
+      },
+      "LocalFileNetworkReplayStreaming": {
+        "ascii": ["0x146c95230", "0x14752d458"],
+        "utf16le": ["0x14752ca90", "0x14752d3f0", "0x14752ddc0"],
+        "confidence": "confirmed_exe_strings"
+      },
+      "NullNetworkReplayStreaming": {
+        "utf16le": ["0x14752c478"], "confidence": "confirmed_exe_strings"
+      },
+      "DemoNetDriver": {
+        "ascii": ["0x1469640d8", "0x146eb9179"],
+        "utf16le": ["0x146963200", "0x146eb1c32"],
+        "confidence": "confirmed_exe_strings"
+      },
+      "ReplayStreamerInternal": {
+        "ascii": ["0x146cb77d2"], "confidence": "confirmed_exe_strings"
+      },
+      "engine_replay_config_strings": {
+        "ReplayStreamerOverride=": "0x147086588",
+        "ReplayStreamerDemoPath=": "0x1470865b8",
+        "DemoFriendlyName=": "0x1470865e8",
+        "Demos/": "0x14752c9b8",
+        "confidence": "confirmed_exe_strings"
+      }
+    },
+    "game_use": {
+      "status": "no_game_specific_replay_config_or_asset_found",
+      "boot_sequence_replay_mentions": 0,
+      "checked": [
+        "analysis/gameplay/boot_sequence.json (0 Replay mentions)",
+        "analysis/input/input_map.json default config evidence (no Replay section/keys)",
+        "repo grep for ReplaySubsystem/NetworkReplayStreaming/DemoNetDriver in analysis/data: only analysis/metadata/engine.json engine class metadata and unrelated Bacchus.FamAnim.ReopenOnReplay console var",
+        "data/config/replay_version.json is the project's own host replay spec, not a game asset"
+      ],
+      "interpretation": "Original game save/settings schemas (analysis/config/config_fragment.json) do not reference replays; no game replay asset or replay menu action is present in the 21 VDF/21 native actions. Assume original game does not expose a replay feature unless a future probe finds gameplay code using UReplaySubsystem/DemoNetDriver.",
+      "confidence": "confirmed_exe_strings / no_evidence_of_game_use"
+    }
+  },
+  "host_replay_dgrp_v1": {
+    "definition_status": "project-defined host deterministic replay format (DGRP v1), NOT an original game replay format",
+    "source_of_truth": ["docs/replay_format.md", "data/config/replay_version.json", "src/replay/**"],
+    "format_version": 1,
+    "magic": "DGRP",
+    "end_magic": "DGRPEND\\0",
+    "end_magic_hex": "44475250454e4400",
+    "endianness": "little-endian",
+    "event_kinds": [
+      {"id": 1, "enum": "RawKeyboard", "json_kind": "keyboard", "binary_payload": "u64 keyboard_bits"},
+      {"id": 2, "enum": "RawGamepad", "json_kind": "gamepad", "binary_payload": "u32 buttons, f32 lx/ly/rx/ry/lt/rt, u8 connected"},
+      {"id": 3, "enum": "ActionSet", "json_kind": "action_set", "binary_payload": "u8 action_set (0=GameControls, 1=SearchControls)"},
+      {"id": 4, "enum": "LogicalAction", "json_kind": "logical", "binary_payload": "u8 logical_action, u8 action_set, u8 flags, u32 held_frames, f32 x, f32 y, f32 magnitude"},
+      {"id": 5, "enum": "CoreEvent", "json_kind": "core_event", "binary_payload": "u32 type, u8 payload_size, payload bytes"}
+    ],
+    "header_fields": ["magic", "format_version", "reserved", "scenario", "fixed_dt", "max_fixed_steps_per_frame", "max_frame_dt", "stop_on_empty_stack", "stick_deadzone", "stick_outer_deadzone", "stick_as_dpad_threshold", "trigger_deadzone", "repeat_delay_frames", "repeat_interval_frames", "expected_trace_hash", "frame_count", "body_size", "body_crc32"],
+    "body_crc32": "standard CRC-32 (polynomial 0xEDB88320) over body bytes only",
+    "json_root_keys": ["format", "version", "scenario", "config", "expected_trace_hash", "frames"],
+    "trace": "canonical ASCII trace (HDR/FB/IN/LOG/EVT/TXN/RND/FE/END) hashed with SHA-256; expected_trace_hash is empty or 64 lowercase hex chars",
+    "limits": {"max_frames": 1000000, "max_events_per_frame": 4096, "max_scenario_length": 128, "max_core_event_payload_bytes": 32},
+    "golden": {
+      "scenario": "boot_flow",
+      "frames": 69,
+      "events": 109,
+      "event_counts": {"keyboard": 40, "gamepad": 3, "action_set": 2, "logical": 64, "core_event": 0},
+      "trace_hash": "daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a"
+    },
+    "input_config": {
+      "source": "src/input/mappings.hpp InputConfig f32 defaults (host policy)",
+      "stick_deadzone": 0.2,
+      "stick_outer_deadzone": 0.95,
+      "stick_as_dpad_threshold": 0.5,
+      "trigger_deadzone": 0.1,
+      "repeat_delay_frames": 12,
+      "repeat_interval_frames": 4
+    }
+  },
+  "verification": {
+    "test_script": "tests/gameplay/test_input_replay_recovered.py",
+    "tool_versions": {
+      "python": "3.13 (stdlib only test)",
+      "cmake": "4.x (Ninja generator)",
+      "compiler": "GNU 14.2.0 (C:/mingw64/bin/c++.exe)"
+    },
+    "commands": [
+      "cmake -S tests/replay -B build/replay-p11 -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/c++.exe",
+      "cmake --build build/replay-p11 --parallel 8",
+      "ctest --test-dir build/replay-p11 --output-on-failure",
+      "python tests/gameplay/test_input_replay_recovered.py --cli build/replay-p11/dg_replay_build/dg_replay.exe"
+    ],
+    "results": {
+      "status": "pass",
+      "ctest": "5/5 passed (dg_replay_tests, dg_replay_cli_e2e, dg_regression_tests, dg_regression_runner_verify, dg_regression_cli_e2e) in 0.48 s",
+      "test_script_checks": 359,
+      "test_script_output": "PASS: 359 checks (input mapping + recovered UINav evidence + DGRP v1 CLI)",
+      "golden_trace_hash": "daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a",
+      "recorded_json_equals_golden": true,
+      "binary_layout_roundtrip": "recorded DGRP v1 binary independently parsed (header 18 fields, 69 frames, 109 events: keyboard=40 gamepad=3 action_set=2 logical=64 core_event=0, CRC-32 match, end marker DGRPEND\\0); replayed binary trace byte-identical to recorded trace",
+      "negative_cases": [
+        "binary version=2 -> exit 1 (unsupported version)",
+        "binary body byte flip -> exit 1 (CRC-32 mismatch)",
+        "binary end marker flip -> exit 1 (end marker)",
+        "binary reserved != 0 -> exit 1 (reserved field)",
+        "JSON version=2 -> exit 1 (unsupported version)",
+        "JSON unknown root key / extra root key / missing root key / missing event kind -> exit 1",
+        "JSON core_event type 0 -> exit 1",
+        "JSON tampered scenario with non-empty expected hash -> exit 1 (hash mismatch, hash_match=no)",
+        "replay --expect-hash wrong -> exit 1 (mismatch)",
+        "unknown CLI command -> exit 2"
+      ]
+    }
+  },
+  "open_blockers": [
+    {
+      "id": "native_pause_handler",
+      "status": "blocker",
+      "summary": "Location of the native handler for IA_OpenSettingMenu / pause menu open in the shipping exe is not yet resolved; config + UI assets confirm the action/context/widget path.",
+      "next_probe": "Xref BCS_DeveloperSettings_UserSettings OpenSettingMenuAction field and IA_OpenSettingMenu asset reference in exe/usmap; runtime-probe menu open."
+    },
+    {
+      "id": "original_repeat_timing_in_host_consumers",
+      "status": "follow_up",
+      "summary": "Host InputManager still uses 12/4-frame repeat defaults, while original UINavPCComponent uses 0.5 s initial wait then 0.15 s chain frequency. Original values are recovered; host runtime migration is follow-up work.",
+      "next_probe": "Update host menu/navigation consumer timing or add configurable seconds-based policy in a UI/navigation task."
+    },
+    {
+      "id": "ps4_hardware_pad_verification",
+      "status": "blocker",
+      "summary": "DS4 mapping is complete from shipped VDF/OpenOrbis headers and host tests, but no PS4 hardware/SDK run was performed in p11 on this Windows host.",
+      "next_probe": "Compile and run the pad sampler in PS4 CI/hardware and confirm OpenOrbis masks and button presses."
+    },
+    {
+      "id": "move_mouse_enum_0_name",
+      "status": "minor_open",
+      "summary": "UINavSettings CDO writes raw byte 0 at MoveMouseToButtonPosition (+0x4c); DefaultUINavSettings.ini overrides it to Position_Center. The enum value 0 is not independently proved to be Position_Center because the ini overrides it.",
+      "next_probe": "Dump UINavSettings usmap/enum values for MoveMouseToButtonPosition or read it at runtime."
+    }
+  ]
+}

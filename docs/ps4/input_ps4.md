@@ -1,5 +1,11 @@
 # PS4 DualShock 4 mapping and input implementation plan (task c07)
 
+> **Historical wave 1-4 clean-room input design.** Wave 5 recovers original
+> input/navigation/replay behavior on branch `agent-45/p11` / `p46` and wires the
+> real PS4 input path on branch `p27` (all unmerged at snapshot; console PENDING).
+> Current status: [project_status.md](../project_status.md); wave-5 plan:
+> [real_port_plan.md](real_port_plan.md).
+
 This document derives the **direct** DualShock 4 (DS4) input mapping for the clean-room PS4
 port from the original Windows release's shipped Steam Input VDFs, defines the host-testable
 input-processing policy that aligns with the merged `d07` input library, and lays out the
@@ -8,8 +14,9 @@ artifact is `analysis/input/ps4_mapping.json`, generated and validated by
 `tools/input/ps4_mapping.py` (which reuses the deterministic VDF parser from
 `tools/input/extract_steaminput_manifest.py`).
 
-Target: clean-room PS4 port of **Drunken Goddess Reflux** (original Windows UE 5.5.x build,
-`PUKEY_GODDESS_SHOT_TRICK`). Nothing here is derived from the iOS port; everything is either
+Target: clean-room PS4 port baseline for **Drunken Goddess Reflux** (original Windows
+**UE 5.8** shipping build, `PUKEY_GODDESS_SHOT_TRICK`; the earlier "UE 5.5.x" label was
+stale). Nothing here is derived from the iOS port; everything is either
 read from the original PC release in the local cache, read from public OpenOrbis `v0.5.4`
 sources, or labelled as a clean-room design default.
 

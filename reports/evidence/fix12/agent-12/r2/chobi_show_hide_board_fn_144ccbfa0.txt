@@ -1,0 +1,51 @@
+
+C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe:     file format pei-x86-64
+
+
+Disassembly of section .text:
+
+0000000144ccbfa0 <.text+0x4ccafa0>:
+   144ccbfa0:	40 53                	rex push %rbx
+   144ccbfa2:	48 83 ec 20          	sub    $0x20,%rsp
+   144ccbfa6:	48 8b 15 f3 e9 e2 03 	mov    0x3e2e9f3(%rip),%rdx        # 0x148afa9a0
+   144ccbfad:	48 8b d9             	mov    %rcx,%rbx
+   144ccbfb0:	f3 0f 11 4c 24 38    	movss  %xmm1,0x38(%rsp)
+   144ccbfb6:	e8 65 e6 7f fc       	call   0x1414ca620
+   144ccbfbb:	48 8b 13             	mov    (%rbx),%rdx
+   144ccbfbe:	4c 8d 44 24 38       	lea    0x38(%rsp),%r8
+   144ccbfc3:	48 8b cb             	mov    %rbx,%rcx
+   144ccbfc6:	4c 8b 8a 50 02 00 00 	mov    0x250(%rdx),%r9
+   144ccbfcd:	48 8b d0             	mov    %rax,%rdx
+   144ccbfd0:	41 ff d1             	call   *%r9
+   144ccbfd3:	48 83 c4 20          	add    $0x20,%rsp
+   144ccbfd7:	5b                   	pop    %rbx
+   144ccbfd8:	c3                   	ret
+   144ccbfd9:	cc                   	int3
+   144ccbfda:	cc                   	int3
+   144ccbfdb:	cc                   	int3
+   144ccbfdc:	cc                   	int3
+   144ccbfdd:	cc                   	int3
+   144ccbfde:	cc                   	int3
+   144ccbfdf:	cc                   	int3
+   144ccbfe0:	40 53                	rex push %rbx
+   144ccbfe2:	48 83 ec 20          	sub    $0x20,%rsp
+   144ccbfe6:	48 8b 15 bb e9 e2 03 	mov    0x3e2e9bb(%rip),%rdx        # 0x148afa9a8
+   144ccbfed:	48 8b d9             	mov    %rcx,%rbx
+   144ccbff0:	f3 0f 11 4c 24 38    	movss  %xmm1,0x38(%rsp)
+   144ccbff6:	e8 25 e6 7f fc       	call   0x1414ca620
+   144ccbffb:	48 8b 13             	mov    (%rbx),%rdx
+   144ccbffe:	4c 8d 44 24 38       	lea    0x38(%rsp),%r8
+   144ccc003:	48 8b cb             	mov    %rbx,%rcx
+   144ccc006:	4c 8b 8a 50 02 00 00 	mov    0x250(%rdx),%r9
+   144ccc00d:	48 8b d0             	mov    %rax,%rdx
+   144ccc010:	41 ff d1             	call   *%r9
+   144ccc013:	48 83 c4 20          	add    $0x20,%rsp
+   144ccc017:	5b                   	pop    %rbx
+   144ccc018:	c3                   	ret
+   144ccc019:	cc                   	int3
+   144ccc01a:	cc                   	int3
+   144ccc01b:	cc                   	int3
+   144ccc01c:	cc                   	int3
+   144ccc01d:	cc                   	int3
+   144ccc01e:	cc                   	int3
+   144ccc01f:	cc                   	int3

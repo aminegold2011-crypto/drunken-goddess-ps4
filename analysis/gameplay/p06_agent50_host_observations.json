@@ -1,0 +1,18 @@
+{
+  "schema": "dgps4.p06_agent50_host_observations/2",
+  "probe": "tools/gameplay/p06_agent50_host_probe.cpp",
+  "host_sources": ["src/gameplay/search_collection.cpp", "src/gameplay/search_collection.h", "src/gameplay/search_runtime.h"],
+  "base_host": "6ed57ab (clean-room clean host; historical divergence values are preserved in p06_agent50_conformance_vectors.json rng_comparison and divergence_cases)",
+  "rng_native_lcg_uniform100_seed_0x12345678": [58,86,47,67,30],
+  "acquire_rate_case": {"base_required_coin":33, "native_rate":1.5, "native_expected_required":49, "host_ok":true, "host_coin_spent":49, "host_coins_after":51, "host_error":"None"},
+  "unique_reacquire_case": {"first_ok":true, "second_ok":true, "second_error":"None", "host_coins_after":40, "second_acquired_count":2},
+  "affordability_case": {"base_required_coin":100, "native_rate":1.25, "native_expected_required":125, "coins_before":120, "host_ok":false, "host_coin_spent":0, "host_coins_after":120, "host_error":"InsufficientCoins"},
+  "appear_gate_case": {"appear_on":"Win", "state_result":"Lose", "host_ok":true, "host_error":"None", "host_available":true, "host_affordable":true, "host_reasons":[]},
+  "draw_souls_case": {"weights":[15,5], "seed":305419896, "count":1, "legacy_host_only":true, "host_picked":["ProbeA"]},
+  "runtime_options": {"recent_soul_history_limit":5, "native_recent_soul_cap":5, "draw_seed_hex":"0x4452415731380001"},
+  "default_catalog_first_soul_when_result_none": {"soul_id":"SOULS_COMMON_BLESSED01", "available":false, "affordable":false, "reasons":["insufficient_coins"]},
+  "default_catalog": {"souls":54, "spots":29, "rabbit_spots":8, "levels":5, "key_items":3, "drinks":12},
+  "stool_flow": {"demo_gold_missing_asset":false, "demo_gold_event_script":"", "demo_gold_branch":"FamTalkNormal", "live_state_event_script":"", "live_state_branch":"FamTalkNormal", "demo_branch_removed":true},
+  "p08_native_counters": {"alcohol_12_denom_5_max_4": [3,3], "reduce_from_1": 0, "clear_from_2": 0, "can_resume_v7_inprogress": true, "can_resume_v6": false},
+  "host_checks_ok": true
+}

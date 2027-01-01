@@ -1,0 +1,3541 @@
+{
+ "schema": "dgps4-input-rev-dossier-v1",
+ "task": "p46",
+ "agent": "agent-47",
+ "title": "Independent native RE dossier: input action map, UINav navigation/repeat, menu/pause hotkeys, and replay semantics",
+ "generated_utc": "2026-12-30",
+ "scope": "Independent reverse-engineering dossier for p46, cross-checked against p11 (agent-45). Host DGRP v1 replay is project-defined; original UE replay machinery is present in the shipping exe but has no observed game use.",
+ "confidence_labels": {
+  "confirmed_exe": "Directly observed in decompiled shipping-exe code (Ghidra headless, noanalysis) or direct E8/byte scan; addresses included.",
+  "confirmed_config_and_cooked": "Directly parsed from committed derived config/cooked manifests sourced from original DefaultGame.ini/DefaultInput.ini/DefaultUINavSettings.ini and cooked input assets; original assets not committed.",
+  "confirmed_exe_and_config": "Both native handler evidence and config/cooked asset evidence exist; explicit note is given where a direct asset-reference-to-handler xref is not present.",
+  "project_defined": "Host port design/spec (DGRP v1 replay, DS4 host policy), not original game behavior unless corroborated by original data.",
+  "blocker": "Unresolved; next probe or required evidence stated explicitly."
+ },
+ "provenance": {
+  "exe": {
+   "file": "PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+   "bytes": 151393064,
+   "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+   "note": "Shipping exe; original game binary is never committed to git."
+  },
+  "original_config_and_vdf": [
+   {
+    "file": "PUKEY_GODDESS_SHOT_TRICK/Config/SteamInput/game_actions_4150720.vdf",
+    "bytes": 2961,
+    "sha256": "008b6a2eb3fdcb00e7524b8034a604c5dd355b1ea40fbb19983433328a1e55b4"
+   },
+   {
+    "file": "PUKEY_GODDESS_SHOT_TRICK/Config/SteamInput/ps4_controller.vdf",
+    "bytes": 7989,
+    "sha256": "5cf4468388333de4d2f38412456e804faac6e7d9b9a11ccc03b4cfaf6cf7af17"
+   },
+   {
+    "file": "PUKEY_GODDESS_SHOT_TRICK/Config/DefaultInput.ini",
+    "bytes": 8954,
+    "sha256": "846ec0925e84ef78b0e1390b87b846c2efa2fd1401c3e84da4890765b107b1cb"
+   },
+   {
+    "file": "PUKEY_GODDESS_SHOT_TRICK/Config/DefaultUINavSettings.ini",
+    "bytes": 194,
+    "sha256": "caaceb01e1b06acef0345d18dd6a331e73b48da835a472bf17ea1627a9a6a817"
+   },
+   {
+    "file": "PUKEY_GODDESS_SHOT_TRICK/Config/DefaultGame.ini",
+    "bytes": 52843,
+    "sha256": "186f5735ab6892844c82bda744f793a1d50d4d580d67b4abb608069d704d1881"
+   }
+  ],
+  "original_files_not_committed": true,
+  "tooling": {
+   "decompiler": "Ghidra 12.2 PUBLIC 20261016 (Ghidra headless analyzeHeadless.bat -noanalysis, p01 DecompileTargets.java)",
+   "jdk": "Temurin OpenJDK 25.0.5.1+2 LTS",
+   "python": "3.12.10",
+   "build_and_test": {
+    "compiler": "MinGW-w64 g++ 14.2.0",
+    "cmake": "3.31.6 (Ninja generator)",
+    "cli": "C:/dgps4-cache/p46-work/replay-build/dg_replay_build/dg_replay.exe (built from repo tests/replay)"
+   },
+   "method": "Ghidra decompilation of 40 functions across three p46 batches (out_test 6, out2 29, out3 5); E8 direct-call scans over .text for menu/pause/replay targets; comparison with committed input/replay manifests and p11 dossier."
+  },
+  "decompiled_functions_batches": {
+   "out_test": [
+    "open_setting_exec",
+    "open_setting_body",
+    "set_game_paused",
+    "uinav_tick",
+    "uinav_fire",
+    "settings_ctor"
+   ],
+   "out2_count": 29,
+   "out3_count": 5,
+   "note": "Decompile source files stay in the local work cache; essential addresses/pseudocode are transcribed in this dossier."
+  },
+  "repo_inputs": [
+   {
+    "path": "analysis/input/input_map.json",
+    "bytes": 701169,
+    "sha256": "26189d1c3826cfc3be2b68d73a665d7c35c1a612a118febadc18308883485add"
+   },
+   {
+    "path": "analysis/input/ps4_mapping.json",
+    "bytes": 114364,
+    "sha256": "bf5fc7b252fc914a1cce62bce5fac2ffcfcf64a63afa1af1ce7ba3e0f7a2bd75"
+   },
+   {
+    "path": "analysis/input/cooked_input_assets.json",
+    "bytes": 85085,
+    "sha256": "183b0a5ae17540b43fe4d90639bb1552c5554a99182eb37507048017a91abe2e"
+   },
+   {
+    "path": "data/config/input_map.json",
+    "bytes": 255568,
+    "sha256": "7325183073d51c4aff0d45801d813f870d674fa25d15689745eb897036f18f3b"
+   },
+   {
+    "path": "data/config/replay_version.json",
+    "bytes": 13496,
+    "sha256": "68c9660a3aa3d7363501da804d0f2fc787583a5f4fc07c2731d889ad22fcc358"
+   },
+   {
+    "path": "docs/replay_format.md",
+    "bytes": 19859,
+    "sha256": "b3cbc22135d7608e7985657016d43a519f254e1efdc21fa452bd5306dc59697c"
+   },
+   {
+    "path": "tests/replay/golden/boot_flow.replay.json",
+    "bytes": 19977,
+    "sha256": "4399196aca675ccba7655f4341e7abd6c8731cb0932cd9503c181f5b0e5025d1"
+   },
+   {
+    "path": "tests/replay/golden/manifest.json",
+    "bytes": 1197,
+    "sha256": "d7f1fa2481970c616abd958dbb9fbd02cf1b41238b841f716b224255a7f817e1"
+   },
+   {
+    "path": "src/input/actions.hpp",
+    "bytes": 3724,
+    "sha256": "c5a0627466bb3df83d50bda7cfec9a2dbc7a41e9ef972f6f6270485cb93075f3"
+   },
+   {
+    "path": "src/input/mappings.hpp",
+    "bytes": 4396,
+    "sha256": "c8afbb410efdc30229c324bc1172a0c95d3523292e807922c57774bfa1374195"
+   },
+   {
+    "path": "src/input/input_manager.hpp",
+    "bytes": 3756,
+    "sha256": "ba73d56cae366eda0349b65e2947e6753a87e00a29bd5e6e2020af2a6ebfeade"
+   },
+   {
+    "path": "src/input/input_manager.cpp",
+    "bytes": 5705,
+    "sha256": "cd4efd8e5ac47bae20f31ec2972729ecbbbbc4da0e8e3af783ae69bb27296653"
+   },
+   {
+    "path": "src/input/deadzone.cpp",
+    "bytes": 1365,
+    "sha256": "0a3a97ed9b92681e2dc833f0c92d2737edeb3c0d1132d7185f2d1cbdcd42a6fe"
+   },
+   {
+    "path": "src/input/raw_input.hpp",
+    "bytes": 3669,
+    "sha256": "219a5496211c0d2377748a2b6c88599c8cb0a714de91fd0b2271920c008a61f5"
+   },
+   {
+    "path": "src/replay/src/replay_codec.cpp",
+    "bytes": 54567,
+    "sha256": "3e6a3af28ca3692e8fe50d924a2e477734204dd3f53769d7990ea64b914b10d8"
+   },
+   {
+    "path": "src/replay/include/dg/replay/replay_types.hpp",
+    "bytes": 4761,
+    "sha256": "ff26bc133c7b0737c92caab187693da99b5f950b8d4f6249aba4480dcbf7065f"
+   }
+  ]
+ },
+ "functions": [
+  {
+   "id": "open_setting_menu_exec",
+   "symbol": "BCS_UserSettingsSubsystem::OpenSettingMenu (exec thunk)",
+   "role": "Reflected UFunction exec thunk: unmarshals the object and two parameters, tail-calls body 0x144dc0e80.",
+   "entry_va": "0x144d36040",
+   "body_va": "0x144dc0e80",
+   "reflection": {
+    "class": "BCS_UserSettingsSubsystem",
+    "exec_thunk_va": "0x144d36040",
+    "getter_thunk_va": "0x144d2e9e0",
+    "class_ctor_va": "0x144d2cbf0",
+    "method_metadata_va": "0x14874e338",
+    "name_va": "0x14792a1d8",
+    "function_table_va": "0x1479346d0",
+    "note": "Field names follow p01 reflection_callgraph.jsonl (c,n,e,g,m,t,nv)."
+   },
+   "confidence": "confirmed_exe",
+   "pseudocode": [
+    "uStackX_18[0]=0; FUN_14149e3e0(); read object/params from FFrame param_2 into auStackX_18[0] and aiStackX_10[0];",
+    "advance FFrame code pointer (+0x20 += 1);",
+    "return FUN_144dc0e80(param_1, auStackX_18[0], aiStackX_10[0] != 0);"
+   ],
+   "callers": [
+    "engine reflection dispatch (exec thunk)"
+   ]
+  },
+  {
+   "id": "open_setting_menu_body",
+   "symbol": "BCS_UserSettingsSubsystem::OpenSettingMenu (body)",
+   "role": "Open settings/pause menu widget, optionally set game paused, bind UI focus, honour reopen cooldown; rollback on failure.",
+   "entry_va": "0x144dc0e80",
+   "body_va": "0x144dc0e80",
+   "confidence": "confirmed_exe",
+   "pseudocode": [
+    "if (FUN_144de52f0() && FUN_144de5330(self)) return 0; // gate helpers",
+    "if (softptr(self+0x78) valid) return softptr_get(self+0x78); // already open",
+    "if (*(double*)(self+0xa0) >= 0.0 && (QPC*scale + _UNK_1469263e0) - *(double*)(self+0xa0) < _UNK_146926360) return 0; // reopen cooldown",
+    "if (!pc) return 0; if (!pc->vtable[+0x7c8](pc)) return 0; // valid PC gate",
+    "class = soft class at FUN_144db6930()+0x218; resolve/verify via FUN_1414ae5b0 and FUN_1413dfda0(0), then require class is-a FUN_143dbe0a0(0);",
+    "widget = FUN_143dc77f0(pc, class, 0); if (!widget) return 0;",
+    "store softptr widget at self+0x78; clear self+0x90;",
+    "if (param_3 != 0 && FUN_14288de20(pc) == 0) { // not already paused",
+    "  self+0xa8 = FUN_14289b5d0(pc, 1); // SetGamePaused(pc, true), returns bool",
+    "}",
+    "uinav_widget = (widget class == FUN_144c83940(0)) ? widget : null;",
+    "nav_obj = FUN_144d61b70(pc); old_focus = null;",
+    "if (nav_obj) { old_focus = *(nav_obj+200) ?: *(nav_obj+0xc0); if (old_focus && FUN_144dbfb50(old_focus)==0) { FUN_144cb2700(nav_obj, 0); old_focus = null; } }",
+    "self+0xa9 = (nav_obj == null || *(nav_obj+0xc0) == null);",
+    "if (uinav_widget == null || nav_obj == null) { FUN_143dc5110(widget, 100); } // non-UINav/fallback focus",
+    "else {",
+    "  if (!FUN_144cad970(nav_obj, uinav_widget, 0, 0, 100)) { // priority 100",
+    "    self+0x78=0; if (self+0xa8) { self+0xa8=0; FUN_14289b5d0(pc, 0); } self+0xa9=0;",
+    "    widget->vtable[+0x2c0](widget); return 0; }",
+    "  if (param_3 != 0 && !softptr(self+0xac) valid) FUN_144cb2c00(nav_obj, uinav_widget);",
+    "}",
+    "self+0x88 = softptr(old_focus); self+0x98 = softptr(pc); return widget;"
+   ],
+   "callers": [
+    "0x144d360f7 (exec thunk tail-call)",
+    "0x144dba03a (FUN_144db9e90)",
+    "0x144e60d19 (FUN_144e60ce0, non-pausing path param_3=0)"
+   ]
+  },
+  {
+   "id": "open_setting_menu_caller_144e60ce0",
+   "symbol": "FUN_144e60ce0",
+   "role": "Non-pausing OpenSettingMenu invocation path (passes param_3=0) from widget/controller helper.",
+   "entry_va": "0x144e60ce0",
+   "body_va": "0x144e60ce0",
+   "confidence": "confirmed_exe",
+   "pseudocode": [
+    "if (*(byte*)(self+0x6ca) != 0) return;",
+    "subsystem = FUN_144dbdc30(); if (!subsystem) return;",
+    "widget = FUN_144dc0e80(subsystem, self->vtable[0x2c8](self), 0); // param_3 = 0: do not pause",
+    "if (widget) { FUN_143d9e310(self, 0); ... }"
+   ],
+   "callers": [
+    "engine/UI event path (not a UFunction exec thunk)"
+   ]
+  },
+  {
+   "id": "open_setting_menu_caller_144db9e90",
+   "symbol": "FUN_144db9e90",
+   "role": "Menu-open handler: if setting or game menu is already open, adds the UINavSettings EnhancedInputActions mapping contexts to the player controller; otherwise opens game menu or setting menu through the subsystem.",
+   "entry_va": "0x144db9e90",
+   "body_va": "0x144db9e90",
+   "confidence": "confirmed_exe",
+   "pseudocode": [
+    "subsystem = FUN_144dbdc30(); if (!subsystem) return;",
+    "if (softptr(subsystem+0xac) valid || softptr(subsystem+0x78) valid) { // a menu is already open: bind menu UINav contexts",
+    "  uinav_pc = param_1->vtable[+0x710](param_1, UINavPCComponent::StaticClass 0x144c84a90);",
+    "  settings_cdo = FUN_144c84f50(0)->CDO(+0x118); actions = softptr(settings_cdo+0xf0);",
+    "  resolve its mapping-context array via FUN_144cac420 and add each context to uinav_pc via FUN_142f8f7e0(uinav_pc+0x84, context) when uinav_pc[0x84] is non-null;",
+    "  FUN_144cb31b0(uinav_pc); return;",
+    "}",
+    "if (FUN_142c81320(param_1)) return;",
+    "compare a count derived from pc world/class lookup (FUN_1424009c0, FUN_1414f3f50, FUN_144db6930()+0x270) against a small integer;",
+    "if count < 2 -> FUN_144dc0aa0(subsystem, param_1) (OpenGameMenu body);",
+    "otherwise toggle path: when conditions hold (FUN_1411a8eb0 comparison or count sum == 1) and FUN_144e48ba0(param_1)==0 -> FUN_144dc0e80(subsystem, param_1, 1) (OpenSettingMenu body with pause=true);"
+   ],
+   "callers": [
+    "E8 scan for OpenSettingMenu body: 0x144dba03a; OpenGameMenu body: 0x144dba087"
+   ]
+  },
+  {
+   "id": "open_game_menu_body",
+   "symbol": "BCS_UserSettingsSubsystem::OpenGameMenu",
+   "role": "Reflected UObject method: open game menu widget, pause game if not paused, focus widget, cooldown, rollback.",
+   "entry_va": "0x144d35ef0",
+   "body_va": "0x144dc0aa0",
+   "reflection": {
+    "class": "BCS_UserSettingsSubsystem",
+    "exec_thunk_va": "0x144d35ef0",
+    "getter_thunk_va": "0x144d2e860",
+    "class_ctor_va": "0x144d2cbf0",
+    "method_metadata_va": "0x14874e308",
+    "name_va": "0x1478f5560",
+    "function_table_va": "0x1479346d0"
+   },
+   "confidence": "confirmed_exe",
+   "pseudocode": [
+    "if (FUN_144de52f0() && FUN_144de5330(self)) return 0;",
+    "if (softptr(self+0xac) valid || softptr(self+0x78) valid) return 0; // a menu is already open",
+    "if (*(double*)(self+0xd8) >= 0.0 && (QPC*scale + _UNK_1469263e0) - *(double*)(self+0xd8) < _UNK_146926360) return 0; // reopen cooldown",
+    "if (!pc || !pc->vtable[+0x7c8](pc)) return 0;",
+    "world_ctx = FUN_1424009c0(pc); if (global != 0 && world_ctx != 0) { w = func_0x14304a470(global, world_ctx); if (w != 0 && *(int*)(w+0xb0) > 1) return 0; } // reject net mode > 1",
+    "if (FUN_144dbe630(self, pc)) return 0;",
+    "nav_obj = FUN_144d61b70(pc); if (!nav_obj) return 0;",
+    "old_focus = *(nav_obj+200) ?: *(nav_obj+0xc0); if (old_focus && FUN_144dbfb50()==0) { FUN_144cb2700(nav_obj, 0); old_focus = null; }",
+    "class = soft class at FUN_144db6930()+0x240; resolve/verify via FUN_1414ae5b0, class is-a FUN_1413dfda0(0), then class == FUN_144d0a580(0) (BCS_GameMenuWidget);",
+    "widget = FUN_143dc77f0(pc, class, 0); if (!widget || widget class != FUN_144d0a580(0)) return 0;",
+    "store softptr widget at self+0xac; clear *(self+0xc8) (decompile writes param_1+200);",
+    "if (FUN_14288de20(pc) == 0) self+0xe0 = FUN_14289b5d0(pc, 1); // pause if not already paused",
+    "self+0xe1 = (old_focus == null);",
+    "if (FUN_144cad970(nav_obj, widget, 0, 0, 0x5a) != 0) { // priority 90",
+    "  FUN_144cb2c00(nav_obj, widget); self+0xc0 = softptr(old_focus); self+0xd0 = softptr(pc); return widget;",
+    "}",
+    "self+0xac = null; if (self+0xe0) { self+0xe0 = 0; FUN_14289b5d0(pc, 0); } self+0xe1 = 0; widget->vtable[+0x2c0](widget); return 0;"
+   ],
+   "callers": [
+    "0x144d35f68 (exec thunk)",
+    "0x144dba087 (FUN_144db9e90)",
+    "0x144e52999",
+    "0x144e531ce",
+    "0x144e5dd01",
+    "0x144e6eea9",
+    "0x144e7275e"
+   ]
+  },
+  {
+   "id": "close_game_menu_144dc0790",
+   "symbol": "FUN_144dc0790 (game menu close handler)",
+   "role": "Close game menu widget, restore focus, set reopen timestamp, unpause only if this handler paused the game.",
+   "entry_va": "0x144dc0790",
+   "body_va": "0x144dc0790",
+   "confidence": "confirmed_exe",
+   "pseudocode": [
+    "if (softptr(self+0xac) != closing_widget) return; // only the tracked game-menu widget closes",
+    "FUN_144dbc940(self, &UNK_14793ac00);",
+    "pc = softptr(self+0xd0); if (pc) { nav = FUN_144d61b70(pc); if (nav) func_0x144caacd0(nav); }",
+    "self+0xac = 0; QueryPerformanceCounter; *(double*)(self+0xd8) = QPC*scale + _UNK_1469263e0; // reopen timestamp",
+    "FUN_144dc1b20(self, pc, closing_widget, old_focus_from_0xc0);",
+    "clear softptrs +0xd0, +0xc0, and qword +0xc8;",
+    "if (*(byte*)(self+0xe0) != 0) { self+0xe0 = 0; owner = FUN_142f057b0(self); if (owner) { world = func_0x1428861c0(owner); if (world) FUN_14289b5d0(world, 0); } } // unpause only if this menu paused",
+    "if (*(byte*)(self+0xe1) != 0) { self+0xe1 = 0; g = plRam_148946490; if (g) { construct event with arg 2; g->vtable[+0x160](g, event, 2); } }"
+   ],
+   "callers": [
+    "0x144e6073e (E8 scan)"
+   ]
+  },
+  {
+   "id": "close_setting_menu_144dc08f0",
+   "symbol": "FUN_144dc08f0 (setting menu close handler)",
+   "role": "Close setting menu widget, restore prior focus and UINav settings, set reopen timestamp, unpause only if this handler paused the game.",
+   "entry_va": "0x144dc08f0",
+   "body_va": "0x144dc08f0",
+   "confidence": "confirmed_exe",
+   "pseudocode": [
+    "if (softptr(self+0x78) != closing_widget) return; // only the tracked setting-menu widget closes",
+    "pc = softptr(self+0x98); if (pc) { nav = FUN_144d61b70(pc); if (nav) {",
+    "  game_widget = softptr(self+0xac);",
+    "  if (game_widget != 0 && game_widget class == FUN_144c83940(0)) FUN_144cb2c00(nav, game_widget); // rebind UINav to open game menu",
+    "  else func_0x144caacd0(nav);",
+    "} }",
+    "self+0x78 = 0; QueryPerformanceCounter; *(double*)(self+0xa0) = QPC*scale + _UNK_1469263e0; // reopen timestamp",
+    "FUN_144dbca00(self, &UNK_14793ac00); FUN_144dc1b20(self, pc, closing_widget, old_focus_from_0x88, qword_from_0x90, 0);",
+    "clear softptrs +0x98, +0x88, +0x90;",
+    "if (*(byte*)(self+0xa8) != 0) { self+0xa8 = 0; owner = FUN_142f057b0(self); if (owner) { world = func_0x1428861c0(owner); if (world) FUN_14289b5d0(world, 0); } } // unpause only if this menu paused",
+    "if (*(byte*)(self+0xa9) != 0) { self+0xa9 = 0; if (plRam_148946490) FUN_14179a6c0(plRam_148946490, 2); }"
+   ],
+   "callers": [
+    "0x144e78b40 (E8 scan)"
+   ]
+  },
+  {
+   "id": "set_game_paused_exec",
+   "symbol": "GameplayStatics::SetGamePaused (exec thunk)",
+   "role": "Reflected UFunction exec thunk for GameplayStatics::SetGamePaused(world, bool): unmarshals world + bool and calls viewport client vtable +0xbb0, writes bool result.",
+   "entry_va": "0x1428b1370",
+   "body_va": "0x14289b5d0",
+   "reflection": {
+    "class": "GameplayStatics",
+    "exec_thunk_va": "0x1428b1370",
+    "getter_thunk_va": "0x142862be0",
+    "method_metadata_va": "0x14869f9f8",
+    "name_va": "0x146ef12b0",
+    "function_table_va": "0x146f100b0"
+   },
+   "confidence": "confirmed_exe",
+   "pseudocode": [
+    "unmarshal uStackX_18 (world) and aiStackX_10[0] (bool); bVar6 = aiStackX_10[0] != 0;",
+    "world = FUN_14304a500(uRam_1489a1348, uStackX_18, 1); if (!world) { *param_3=0; return; }",
+    "client_list = *(longlong*)(world+0x228); if (client_list == 0) { *param_3=0; return; }",
+    "data = *(longlong**)(client_list+0x38); count = *(int*)(client_list+0x40); iterate data[0..count):",
+    "  entry = data[i]; if (entry && (client = *(longlong*)(entry+0x30)) != 0) {",
+    "    *param_3 = client->vtable[+0xbb0](client, bVar6, &out); return; }",
+    "*param_3 = 0;"
+   ],
+   "callers": [
+    "engine reflection dispatch (exec thunk)"
+   ]
+  },
+  {
+   "id": "set_game_paused_impl",
+   "symbol": "GameplayStatics::SetGamePaused (native body 0x14289b5d0)",
+   "role": "Non-reflected pause setter used by menu handlers: resolves world and calls viewport client vtable +0xbb0(bool,&out).",
+   "entry_va": "0x14289b5d0",
+   "body_va": "0x14289b5d0",
+   "confidence": "confirmed_exe",
+   "pseudocode": [
+    "world = FUN_14304a500(uRam_1489a1348, param_1); if (!world) return false;",
+    "client_list = world[0x45] (world+0x228); if (!client_list) return false;",
+    "data = *(longlong**)(client_list+0x38); count = *(int*)(client_list+0x40); iterate data[0..count):",
+    "  entry = data[i]; if (entry && (client = *(longlong*)(entry+0x30)) != 0) return client->vtable[+0xbb0](client, param_2, &out);",
+    "return false;"
+   ],
+   "callers": [
+    "0x144d72cc5 (FUN_144d72c20)",
+    "0x144d73a17 (FUN_144d73970)",
+    "0x144dc08b6 (setting menu close 0x144dc0790? close helper region)",
+    "0x144dc0a64 (FUN_144dc0aa0? OpenGameMenu? body call site in OpenSettingMenu/OpenGameMenu wrapper region)",
+    "0x144dc0d80 (FUN_144dc0e80 OpenSettingMenu body? call site region)",
+    "0x144dc0dd1 (FUN_144dc0e80 OpenSettingMenu body rollback)",
+    "0x144dc1099 (close/setting menu helper)",
+    "0x144dc116c (close/setting menu helper)",
+    "0x144e5e852 (FUN_144e5e7e0)"
+   ],
+   "note": "Direct E8 call scan to 0x14289b5d0. Call-site context descriptions in parentheses are approximate address-region labels; only the addresses are confirmed by the scan."
+  },
+  {
+   "id": "already_paused_helper",
+   "symbol": "FUN_14288de20 (IsGamePaused-like helper)",
+   "role": "Checks whether a world/PIE instance is already paused so menu open handlers do not pause twice and close handlers know whether to unpause.",
+   "entry_va": "0x14288de20",
+   "body_va": "0x14288de20",
+   "confidence": "confirmed_exe",
+   "pseudocode": [
+    "world = FUN_14304a500(uRam_1489a1348, param_1, 1); if (!world) return 0;",
+    "obj = FUN_142fb1980(world,0,0);",
+    "if (obj != 0 && *(longlong*)(obj+0x4a8) != 0 && !(world+0x858 <= world+0x880 && world+0x880 != world+0x858)) return 1;",
+    "if ((*(byte*)(world+0x18c) & 0x10) != 0 && FUN_142fb51f0(world) == 3) return 1;",
+    "if (func_0x143059d10(uRam_1489a1348, world) != 0) return 1;",
+    "if (func_0x142fb5be0(world) != 0 && (*(byte*)(world+0x18d) & 0x20) != 0) return 1;",
+    "return 0;"
+   ],
+   "callers": [
+    "0x144d72cb7 (FUN_144d72c20)",
+    "0x144d73a09 (FUN_144d73970)",
+    "0x144dc0d72 (menu open/close helper region)",
+    "0x144dc108b (menu open/close helper region)"
+   ]
+  },
+  {
+   "id": "is_game_paused_exec",
+   "symbol": "GameplayStatics::IsGamePaused (exec thunk)",
+   "role": "Reflected UFunction exec thunk; resolves world then calls FUN_1429fca30(world) and writes bool.",
+   "entry_va": "0x1428ac750",
+   "reflection": {
+    "class": "GameplayStatics",
+    "exec_thunk_va": "0x1428ac750",
+    "getter_thunk_va": "0x142866260",
+    "method_metadata_va": "0x14869f4b8",
+    "name_va": "0x146f02a08",
+    "function_table_va": "0x146f100b0"
+   },
+   "confidence": "confirmed_exe",
+   "pseudocode": [
+    "unmarshal world; world = FUN_14304a500(uRam_1489a1348, uStackX_10, 1);",
+    "if (!world) { *param_3 = 0; return; } *param_3 = FUN_1429fca30(world);"
+   ],
+   "callers": [
+    "engine reflection dispatch (exec thunk)"
+   ]
+  },
+  {
+   "id": "menu_gate_helpers",
+   "symbol": "FUN_144de52f0 + FUN_144de5330",
+   "role": "Early-out gates at the start of OpenSettingMenu and OpenGameMenu: reject if debug/global state is active or if a BCS widget is already active.",
+   "entry_va": "0x144de52f0; 0x144de5330",
+   "confidence": "confirmed_exe",
+   "pseudocode": [
+    "FUN_144de52f0(): if (piRam_148b00d10 == null) return plRam_148b00d08->vtable[+200]() != 0; else return *piRam_148b00d10 != 0;",
+    "FUN_144de5330(self): if (!self || global==0) return 0;",
+    "  world = FUN_14304a500(global, self, 0); if (world) target = *(longlong*)(world+0x228);",
+    "  else { target = self only if self is-a FUN_142863990(0); }",
+    "  if (!target) return 0; widget_class = FUN_144d08b40(0); if (!widget_class) return 0;",
+    "  found = FUN_142f072e0(target+0x100, widget_class); return found != 0 && *(int*)(found+0x38) >= 1;"
+   ],
+   "callers": [
+    "called at the top of OpenSettingMenu body 0x144dc0e80 and OpenGameMenu body 0x144dc0aa0"
+   ]
+  },
+  {
+   "id": "uinav_tick",
+   "symbol": "UINavPCComponent::Tick (native tick 0x144cb3780)",
+   "role": "Per-frame UI navigation tick: processes chain/repeat timers for held directional input and cooldown/input state.",
+   "entry_va": "0x144cb3780",
+   "confidence": "confirmed_exe",
+   "pseudocode": [
+    "if (*(byte*)(this+0x37a) != 0) { // bChainNavigation default true",
+    "  if (*(byte*)(this+0x110) == 1) {",
+    "    f = dt + *(float*)(this+0x124); *(float*)(this+0x124) = f;",
+    "    if (*(float*)(this+0x37c) <= f) { // InputHeldWaitTime = 0.5",
+    "      FUN_144cb06f0(this, *(byte*)(this+0x120), 0);",
+    "      *(float*)(this+0x124) = f - *(float*)(this+0x37c);",
+    "      *(byte*)(this+0x110) = 2;",
+    "    }",
+    "  } else if (*(byte*)(this+0x110) == 2) {",
+    "    f = dt + *(float*)(this+0x124); *(float*)(this+0x124) = f;",
+    "    if (*(float*)(this+0x380) <= f) { // NavigationChainFrequency = 0.15",
+    "      FUN_144cb06f0(this, *(byte*)(this+0x120), 0);",
+    "      *(float*)(this+0x124) = f - *(float*)(this+0x380);",
+    "    }",
+    "  }",
+    "}"
+   ],
+   "note": "Only the chain block is quoted; the full decompile (UINavPCComponent_tick.c, 12966 chars) also consumes cooldown at +0x128 and handles other analog/cursor paths."
+  },
+  {
+   "id": "uinav_fire",
+   "symbol": "FUN_144cb06f0",
+   "role": "Fires a UI navigation event for a stored direction/action byte when a focus widget is valid.",
+   "entry_va": "0x144cb06f0",
+   "confidence": "confirmed_exe",
+   "pseudocode": [
+    "*(byte*)(this+0x111) = param_2; // remember last fired direction/action byte",
+    "if (*(longlong*)(this+0xc0) != 0) validate the focused widget's class and its +0x358 object via class-flag checks and FUN_143d84bd0;",
+    "if that focused target is valid (bVar6=false): set this+0xe1 = 1, construct an event carrying param_2 and param_3, and dispatch via global plRam_148946490->vtable[+0x20] / FUN_141791640."
+   ],
+   "callers": [
+    "0x144cb3990 region in Tick (repeat fire)",
+    "0x144c91300 NavigateInDirection exec/body"
+   ]
+  },
+  {
+   "id": "uinav_pc_ctor",
+   "symbol": "UINavPCComponent constructor (CDO defaults)",
+   "role": "Initializes UINavPCComponent property defaults used by Tick/analog/cursor logic.",
+   "entry_va": "0x144ca7090",
+   "confidence": "confirmed_exe",
+   "pseudocode": [
+    "*(u16*)(this+0x378) = 0x102; // byte 0x378 CurrentInputType=2, byte 0x379 bUseAnalogDirectionalInput=1",
+    "*(byte*)(this+0x37a) = 1; *(f32*)(this+0x37c) = 0x3f000000 (0.5);",
+    "*(f32*)(this+0x380) = 0x3e19999a (0.15); *(byte*)(this+0x384) = 0; // UseThumbstickAsMouse",
+    "*(f32*)(this+0x388) = 0x41200000 (10.0); *(f32*)(this+0x38c) = 0x3dcccccd (0.1);",
+    "*(byte*)(this+0x398) = 1; *(f32*)(this+0x39c) = 0x3dcccccd (0.1);",
+    "*(byte*)(this+0x3a0) = 0; *(f32*)(this+0x3a4) = 0x41a00000 (20.0);",
+    "*(f32*)(this+0x3a8) = 0x3f000000 (0.5);"
+   ],
+   "callers": [
+    "engine UObject class construction (CDO)"
+   ]
+  },
+  {
+   "id": "uinav_settings_ctor",
+   "symbol": "UINavSettings constructor (CDO defaults)",
+   "role": "Initializes UINavSettings defaults: navigation flags, cooldown, thresholds, mouse-to-button settings.",
+   "entry_va": "0x144c88940",
+   "confidence": "confirmed_exe",
+   "pseudocode": [
+    "*(u32*)(this+0x28) = 0x1000101; *(byte*)(this+0x2c)=0; *(f32*)(this+0x30)=0x3e4ccccd (0.2);",
+    "*(u32*)(this+0x34) = 0x1000101; *(u16*)(this+0x38)=1; *(byte*)(this+0x3a)=0;",
+    "*(f32*)(this+0x3c)=0x40000000 (2.0); *(f32*)(this+0x40)=0x3f000000 (0.5);",
+    "*(f32*)(this+0x44)=0x3f000000 (0.5); *(f32*)(this+0x48)=0x3dcccccd (0.1);",
+    "*(byte*)(this+0x4c)=0; *(double*)(this+0x50)=0xbff0000000000000 (-1.0); *(double*)(this+0x58)=0x3ff0000000000000 (1.0);",
+    "*(TArray<FName> at +0x60) = 6 entries; *(u8*)(this+0x70) = 0;"
+   ],
+   "callers": [
+    "engine UObject class construction (CDO); getter FUN_144c95ac0 returns CDO+0x118"
+   ]
+  },
+  {
+   "id": "uinav_cooldown_consumer",
+   "symbol": "FUN_144cb0b00 (focus/cooldown consumer)",
+   "role": "Handles focus transitions and reads WidgetTransitionInputCooldown; arms +0x128 cooldown timer and +0xe3 cooldown flag.",
+   "entry_va": "0x144cb0b00",
+   "confidence": "confirmed_exe",
+   "pseudocode": [
+    "settings = FUN_144c95ac0(); // returns UINavSettings CDO's +0x118",
+    "if (*(float*)(settings+0x30) > 0.0) { *(byte*)(this+0xe3)=1; *(float*)(this+0x128)=*(float*)(settings+0x30); }",
+    "if (*(byte*)(settings+0x29)==0 && *(byte*)(this+0xe3)==0) { ... } // bUseFocusSystemNavigationInputs",
+    "reads bIgnoreDisabledButton at settings+0x35 and bUseFocusSystemNavigationInputs at settings+0x29"
+   ],
+   "callers": [
+    "focus/UI nav subsystem"
+   ]
+  },
+  {
+   "id": "uinav_analog_consumer",
+   "symbol": "FUN_144cadff0 (analog navigation consumer)",
+   "role": "Processes analog stick navigation and right-stick scroll using UINavSettings/AnalogInputChangeThreshold and UINavPCComponent scroll fields.",
+   "entry_va": "0x144cadff0",
+   "confidence": "confirmed_exe",
+   "pseudocode": [
+    "tests CurrentInputType at this+0x378 against 3;",
+    "reads UINavSettings via FUN_144c95ac0(); compares previous/current settings+0x48 (AnalogInputChangeThreshold=0.1) -> FUN_144cb09f0(this,3,1) when changed;",
+    "if (*(byte*)(this+0x398) bScrollWithRightThumbstick != 0 && cVar8 != 2 && *(float*)(this+0x39c) (deadzone 0.1) <= abs(value)) uses *(float*)(this+0x3a4) (scroll sensitivity 20.0);"
+   ],
+   "callers": [
+    "analog input delegate/UI nav path"
+   ]
+  },
+  {
+   "id": "uinav_input_key",
+   "symbol": "UINavPCComponent::InputKey (body 0x144caf440, exec 0x144c90990)",
+   "role": "Handles key/button input passed to UINavPCComponent; forwards to EnhancedInput component when key is not an axis-style key.",
+   "entry_va": "0x144c90990",
+   "body_va": "0x144caf440",
+   "confidence": "confirmed_exe",
+   "pseudocode": [
+    "if (*(longlong*)(this+0xe8) == 0) return; // EnhancedInputComponent?",
+    "if key metadata flags satisfy axis test -> return;",
+    "call (*(code**)(*component+0xd98))(... FUN_1429245d0(...)) to inject key event;"
+   ],
+   "callers": [
+    "engine input plumbing"
+   ]
+  },
+  {
+   "id": "uinav_add_input_context",
+   "symbol": "UINavPCComponent::AddInputContext (body 0x144ca9230, exec 0x144c8d140)",
+   "role": "Adds an input mapping context to the component's enhanced input component and runs a mapping-change callback.",
+   "entry_va": "0x144c8d140",
+   "body_va": "0x144ca9230",
+   "reflection": {
+    "class": "UINavPCComponent",
+    "exec_thunk_va": "0x144c8d140",
+    "getter_thunk_va": "0x144c827b0",
+    "method_metadata_va": "0x14873bcf0",
+    "name_va": "0x147825870",
+    "function_table_va": "0x1478399d0"
+   },
+   "confidence": "confirmed_exe",
+   "pseudocode": [
+    "component = FUN_142c7c150(*(this+0xe8)); if (!component) return;",
+    "resolve context class via FUN_1444b5660(0), find mapping on component+0x140 via FUN_142f072e0,",
+    "invoke callback via vtable+0x98 with param_2/param_3 and flags&1."
+   ],
+   "callers": [
+    "UINavPCComponent mappings / FUN_144db9e90"
+   ]
+  },
+  {
+   "id": "uinav_remove_input_context",
+   "symbol": "UINavPCComponent::RemoveInputContext (body 0x144cb2020, exec 0x144c929c0)",
+   "role": "Removes a mapping context and cleans up buffered input references.",
+   "entry_va": "0x144c929c0",
+   "body_va": "0x144cb2020",
+   "reflection": {
+    "class": "UINavPCComponent",
+    "exec_thunk_va": "0x144c929c0",
+    "getter_thunk_va": "0x144c85e90",
+    "method_metadata_va": "0x14873c5f0",
+    "name_va": "0x14782e7b8",
+    "function_table_va": "0x1478399d0"
+   },
+   "confidence": "confirmed_exe",
+   "pseudocode": [
+    "decompile in uinav_remove_input_context_body.c; removes supplied context from enhanced input component"
+   ],
+   "callers": [
+    "focus/input-context transition code"
+   ]
+  },
+  {
+   "id": "uinav_get_enhanced_input_component",
+   "symbol": "UINavPCComponent::GetEnhancedInputComponent (body 0x144cabe30, exec 0x144c8e0c0)",
+   "role": "Resolves the EnhancedInputComponent from the owning PlayerController.",
+   "entry_va": "0x144c8e0c0",
+   "body_va": "0x144cabe30",
+   "reflection": {
+    "class": "UINavPCComponent",
+    "exec_thunk_va": "0x144c8e0c0",
+    "getter_thunk_va": "0x144c83f20",
+    "method_metadata_va": "0x14873bfc0",
+    "name_va": "0x1478283a0",
+    "function_table_va": "0x1478399d0"
+   },
+   "confidence": "confirmed_exe",
+   "pseudocode": [
+    "reads owner PC +0xe8 / component reference; decompile in uinav_get_enhanced_input_component_body.c"
+   ],
+   "callers": [
+    "UINav input plumbing"
+   ]
+  },
+  {
+   "id": "uinav_navigate_in_direction",
+   "symbol": "UINavPCComponent::NavigateInDirection (exec 0x144c91300)",
+   "role": "Blueprint/reflected wrapper: unmarshals direction byte and extra arg then calls FUN_144cb06f0(this, direction, extra).",
+   "entry_va": "0x144c91300",
+   "reflection": {
+    "class": "UINavPCComponent",
+    "exec_thunk_va": "0x144c91300",
+    "getter_thunk_va": "0x144c85c30",
+    "method_metadata_va": "0x14873c560",
+    "name_va": "0x14782e408",
+    "function_table_va": "0x1478399d0"
+   },
+   "confidence": "confirmed_exe",
+   "pseudocode": [
+    "unmarshal direction (byte) and extra (u32) from FFrame;",
+    "FUN_144cb06f0(param_1, direction, extra);"
+   ],
+   "callers": [
+    "engine reflection dispatch"
+   ]
+  },
+  {
+   "id": "uinav_get_settings",
+   "symbol": "FUN_144c95ac0 + UINavSettings::StaticClass (0x144c84f50) + UINavPCComponent::StaticClass (0x144c84a90)",
+   "role": "Returns the UINavSettings CDO object: gets class via 0x144c84f50, ensures CDO, returns *(class+0x118).",
+   "entry_va": "0x144c95ac0",
+   "confidence": "confirmed_exe",
+   "pseudocode": [
+    "lVar1 = FUN_144c84f50(0); if (*(longlong*)(lVar1+0x118)==0) func_0x1413ee610(lVar1); return *(longlong*)(lVar1+0x118);"
+   ],
+   "callers": [
+    "UINavSettings consumers (cooldown/analog/input code)"
+   ]
+  },
+  {
+   "id": "replay_subsystem_registration",
+   "symbol": "ReplaySubsystem registration/static class (0x142d64f50) + reflected methods",
+   "role": "Engine UReplaySubsystem class registration and API surface present in shipping exe; no direct gameplay call sites found.",
+   "entry_va": "0x142d64f50",
+   "confidence": "confirmed_exe",
+   "pseudocode": [
+    "if (param_1 == 0) { if (lRam_14898f758 == 0) FUN_1413ec640(&UNK_146c57938, &UNK_1470a41a0, &lRam_14898f758, FUN_142d97620, 0x40, 8, 0x10000000, 0, &UNK_1469550c8, &UNK_142d68960, &UNK_14113cb10, ..., &UNK_142d953c0, &UNK_14297d260); return lRam_14898f758; }",
+    "else { if (lRam_14898f760 == 0) func_0x0001414edc40(&lRam_14898f760, &UNK_14708a6d0); return lRam_14898f760; } // default object"
+   ],
+   "reflection_methods": [
+    {
+     "name": "GetActiveReplayName",
+     "exec_va": "0x142d9a200",
+     "getter_va": "0x142d63680",
+     "metadata_va": "0x1486c6158",
+     "name_va": "0x147087e60"
+    },
+    {
+     "name": "GetReplayCurrentTime",
+     "exec_va": "0x142d9a350",
+     "getter_va": "0x142d637b0",
+     "metadata_va": "0x1486c6188",
+     "name_va": "0x1470883f0"
+    },
+    {
+     "name": "GetReplayTotalTime",
+     "exec_va": "0x142d9a3e0",
+     "getter_va": "0x142d63880",
+     "metadata_va": "0x1486c61b8",
+     "name_va": "0x147088920"
+    },
+    {
+     "name": "IsPlaying",
+     "exec_va": "0x142d9a470",
+     "getter_va": "0x142d63980",
+     "metadata_va": "0x1486c61e8",
+     "name_va": "0x146d66b20"
+    },
+    {
+     "name": "IsRecording",
+     "exec_va": "0x142d9a4c0",
+     "getter_va": "0x142d63a30",
+     "metadata_va": "0x1486c6218",
+     "name_va": "0x147089760"
+    },
+    {
+     "name": "RequestCheckpoint",
+     "exec_va": "0x142d9a530",
+     "getter_va": null,
+     "metadata_va": null,
+     "name_va": null
+    }
+   ],
+   "direct_e8_callers_of_registration": [
+    "0x1428697df",
+    "0x142869806",
+    "0x142d97626",
+    "0x14301a5bf",
+    "0x14301a5e6"
+   ],
+   "direct_e8_callers_of_reflected_method_execs": 0
+  },
+  {
+   "id": "demo_net_driver_registration",
+   "symbol": "DemoNetDriver registration (0x1427c1780) + internal fn 0x1427f24b0",
+   "role": "Engine UDemoNetDriver class registration (size 0x1618, align 0x10, vtable 0x1427f1b50) and internal implementation; engine-only presence.",
+   "entry_va": "0x1427c1780",
+   "confidence": "confirmed_exe",
+   "pseudocode": [
+    "if (param_1 == 0) { if (lRam_14896c900 == 0) FUN_1413ec640(&UNK_146c57938, &UNK_146963200, &lRam_14896c900, 0, 0x1618, 0x10, 0x1000000c, 0, &UNK_1469550c8, FUN_1427c6e40, &UNK_14113cb10, apcStackX_10, &UNK_1427f1b50, &UNK_1413a0860); return lRam_14896c900; }",
+    "else { if (lRam_14896c908 == 0) func_0x0001414edc40(&lRam_14896c908, &UNK_146eb17c0); return lRam_14896c908; } // default object"
+   ],
+   "direct_e8_callers_of_registration": [
+    "0x1423f5cb0",
+    "0x142d61033",
+    "0x142d8ae30",
+    "0x142d8d7b1",
+    "0x142fc19b5"
+   ],
+   "internal_fn": {
+    "entry_va": "0x1427f24b0",
+    "direct_e8_callers": [
+     "0x1427f47fd"
+    ],
+    "decompile_output_bytes": 16275
+   }
+  },
+  {
+   "id": "replay_stream_factory_string",
+   "symbol": "FUN_142374210 (LocalFileNetworkReplayStreaming init)",
+   "role": "Initializes replay streamer string/name from ASCII 'LocalFileNetworkReplayStreaming' at 0x146c95230 and related replay config strings; no direct callers found.",
+   "entry_va": "0x142374210",
+   "confidence": "confirmed_exe",
+   "pseudocode": [
+    "if (guard) { FUN_14115eb50(0x148958078, &UNK_146c95230); ... } // ascii 'LocalFileNetworkReplayStreaming'",
+    "uses wide strings UNK_146c94de0, UNK_146c95250, UNK_146c95278, UNK_146c952a0"
+   ],
+   "direct_e8_callers": []
+  },
+  {
+   "id": "key_fname_inits",
+   "symbol": "FUN_140fa9770 + FUN_140fa8a70 (FName key initializers)",
+   "role": "Initialize FName objects for Gamepad_Special_Right (0x1469d3c70 -> 0x14891cba0) and Escape (0x1469d37a4 -> 0x14891e818).",
+   "entry_va": "0x140fa9770; 0x140fa8a70",
+   "confidence": "confirmed_exe",
+   "pseudocode": [
+    "FUN_141304350(&slot, &UNK_1469d3c70); // Gamepad_Special_Right",
+    "FUN_141304350(&slot2, &UNK_1469d37a4); // Escape"
+   ],
+   "callers": [
+    "engine FName table initialization"
+   ]
+  }
+ ],
+ "input_action_map": {
+  "steam_input": {
+   "manifest": {
+    "file": "PUKEY_GODDESS_SHOT_TRICK/Config/SteamInput/game_actions_4150720.vdf",
+    "bytes": 2961,
+    "sha256": "008b6a2eb3fdcb00e7524b8034a604c5dd355b1ea40fbb19983433328a1e55b4"
+   },
+   "controller_vdf": {
+    "file": "PUKEY_GODDESS_SHOT_TRICK/Config/SteamInput/ps4_controller.vdf",
+    "bytes": 7989,
+    "sha256": "5cf4468388333de4d2f38412456e804faac6e7d9b9a11ccc03b4cfaf6cf7af17"
+   },
+   "action_sets": [
+    "GameControls",
+    "SearchControls"
+   ],
+   "action_count": 21,
+   "canonical_bindings_per_controller": 25,
+   "controller_vdfs_compared": 9,
+   "logical_action_count": 15,
+   "vdf_logical_action_count": 11
+  },
+  "native_enhanced_input": {
+   "summary": {
+    "asset_count": 31,
+    "class_counts": {
+     "BCS_InputConfig": 1,
+     "InputAction": 21,
+     "InputMappingContext": 7,
+     "SIB_SteamInputActionMappings": 1,
+     "UINavEnhancedInputActions": 1
+    },
+    "input_actions": {
+     "total": 21,
+     "gameplay": 13,
+     "uinavigation": 8,
+     "gameplay_names": [
+      "IA_Common_Next",
+      "IA_Interact",
+      "IA_Look",
+      "IA_LookGamepad",
+      "IA_MouseMove",
+      "IA_Move",
+      "IA_OpenSettingMenu",
+      "IA_Select_Down",
+      "IA_Select_Left",
+      "IA_Select_Right",
+      "IA_Select_Up",
+      "IA_ToggleDebugMenu_Hold",
+      "IA_ToggleDebugMenu_Trigger"
+     ],
+     "uinavigation_names": [
+      "IA_MenuDown",
+      "IA_MenuLeft",
+      "IA_MenuNext",
+      "IA_MenuPrevious",
+      "IA_MenuReturn",
+      "IA_MenuRight",
+      "IA_MenuSelect",
+      "IA_MenuUp"
+     ]
+    },
+    "mapping_contexts": {
+     "total": 7,
+     "gameplay": 6,
+     "uinavigation": 1,
+     "mapping_counts": {
+      "IMC_Common": 20,
+      "IMC_MainGame": 6,
+      "IMC_Search": 15,
+      "IMC_Menu": 18,
+      "IC_UINav": 18,
+      "IMC_SettingMenu": 3,
+      "IMC_Debug": 3
+     },
+     "mapping_total": 83,
+     "ic_uinav_equals_imc_menu": true
+    },
+    "bridge_mappings": {
+     "action_set_names": [
+      "GameControls",
+      "SearchControls"
+     ],
+     "digital": 18,
+     "analog": 3,
+     "total": 21
+    }
+   },
+   "actions": [
+    {
+     "name": "IA_Common_Next",
+     "domain": "gameplay",
+     "package": "/Game/Bacchus/Gameplay/Input/IA_Common_Next",
+     "value_type_effective": "Boolean",
+     "value_type_confidence": "engine_default",
+     "bTriggerWhenPaused_serialized": null,
+     "bConsumeInput_serialized": null,
+     "trigger_classes": [
+      "InputTriggerDown"
+     ],
+     "modifier_classes": [],
+     "legacy_bytes": 943,
+     "legacy_sha256": "b64ebf0b186f044732d3a27f06ed111042c0857a2fbb3b893f981417f57917ba"
+    },
+    {
+     "name": "IA_Interact",
+     "domain": "gameplay",
+     "package": "/Game/Bacchus/Gameplay/Input/IA_Interact",
+     "value_type_effective": "Boolean",
+     "value_type_confidence": "engine_default",
+     "bTriggerWhenPaused_serialized": null,
+     "bConsumeInput_serialized": null,
+     "trigger_classes": [],
+     "modifier_classes": [],
+     "legacy_bytes": 695,
+     "legacy_sha256": "4a8f53db4944a93b4cf360c3710ecab55c79a3201d3a53162cb1c708771136fe"
+    },
+    {
+     "name": "IA_Look",
+     "domain": "gameplay",
+     "package": "/Game/Bacchus/Gameplay/Input/IA_Look",
+     "value_type_effective": "EInputActionValueType::Axis2D",
+     "value_type_confidence": "confirmed",
+     "bTriggerWhenPaused_serialized": null,
+     "bConsumeInput_serialized": null,
+     "trigger_classes": [],
+     "modifier_classes": [],
+     "legacy_bytes": 683,
+     "legacy_sha256": "8fbd2f0a9684f97be015ff3486acb52d081dfb75f02b054ebd638bcc5c4d2410"
+    },
+    {
+     "name": "IA_LookGamepad",
+     "domain": "gameplay",
+     "package": "/Game/Bacchus/Gameplay/Input/IA_LookGamepad",
+     "value_type_effective": "EInputActionValueType::Axis2D",
+     "value_type_confidence": "confirmed",
+     "bTriggerWhenPaused_serialized": null,
+     "bConsumeInput_serialized": null,
+     "trigger_classes": [],
+     "modifier_classes": [
+      "InputModifierSmooth"
+     ],
+     "legacy_bytes": 949,
+     "legacy_sha256": "4c01ba9b9325863d873adddd5fdc0dc63f9b9c9799c72c23fe82a557f41b78d0"
+    },
+    {
+     "name": "IA_MouseMove",
+     "domain": "gameplay",
+     "package": "/Game/Bacchus/Gameplay/Input/IA_MouseMove",
+     "value_type_effective": "EInputActionValueType::Axis2D",
+     "value_type_confidence": "confirmed",
+     "bTriggerWhenPaused_serialized": null,
+     "bConsumeInput_serialized": null,
+     "trigger_classes": [],
+     "modifier_classes": [],
+     "legacy_bytes": 698,
+     "legacy_sha256": "d0466b5909b95c5f72c7fcc3876598dfd1c45e7483c1c55a5951b309aec414e1"
+    },
+    {
+     "name": "IA_Move",
+     "domain": "gameplay",
+     "package": "/Game/Bacchus/Gameplay/Input/IA_Move",
+     "value_type_effective": "EInputActionValueType::Axis2D",
+     "value_type_confidence": "confirmed",
+     "bTriggerWhenPaused_serialized": null,
+     "bConsumeInput_serialized": null,
+     "trigger_classes": [],
+     "modifier_classes": [],
+     "legacy_bytes": 683,
+     "legacy_sha256": "496296cd7e86262ac93587ab9ba03993b34db36c93ddc5174ce1dc3d8afa1d41"
+    },
+    {
+     "name": "IA_OpenSettingMenu",
+     "domain": "gameplay",
+     "package": "/Game/Bacchus/Gameplay/Input/IA_OpenSettingMenu",
+     "value_type_effective": "Boolean",
+     "value_type_confidence": "engine_default",
+     "bTriggerWhenPaused_serialized": true,
+     "bConsumeInput_serialized": false,
+     "trigger_classes": [],
+     "modifier_classes": [],
+     "legacy_bytes": 716,
+     "legacy_sha256": "63b246d8495966a3535c97eeb6d1ac8cc465de7a7ed7c7ed5bcf236dea114dee"
+    },
+    {
+     "name": "IA_Select_Down",
+     "domain": "gameplay",
+     "package": "/Game/Bacchus/Gameplay/Input/IA_Select_Down",
+     "value_type_effective": "Boolean",
+     "value_type_confidence": "engine_default",
+     "bTriggerWhenPaused_serialized": null,
+     "bConsumeInput_serialized": null,
+     "trigger_classes": [],
+     "modifier_classes": [],
+     "legacy_bytes": 704,
+     "legacy_sha256": "7f6e65796df19085afbe80fe62e346ea9b0777c82b2053d5b12b9d2e5b8df680"
+    },
+    {
+     "name": "IA_Select_Left",
+     "domain": "gameplay",
+     "package": "/Game/Bacchus/Gameplay/Input/IA_Select_Left",
+     "value_type_effective": "Boolean",
+     "value_type_confidence": "engine_default",
+     "bTriggerWhenPaused_serialized": null,
+     "bConsumeInput_serialized": null,
+     "trigger_classes": [],
+     "modifier_classes": [],
+     "legacy_bytes": 704,
+     "legacy_sha256": "1c411ff76b7c416f919849b00d8a8bf595307fd19226859a3b83b3878e83e9d7"
+    },
+    {
+     "name": "IA_Select_Right",
+     "domain": "gameplay",
+     "package": "/Game/Bacchus/Gameplay/Input/IA_Select_Right",
+     "value_type_effective": "Boolean",
+     "value_type_confidence": "engine_default",
+     "bTriggerWhenPaused_serialized": null,
+     "bConsumeInput_serialized": null,
+     "trigger_classes": [],
+     "modifier_classes": [],
+     "legacy_bytes": 707,
+     "legacy_sha256": "4f60662a856f8f73be9f944c0d15293778773aecb376ad6775548ee686c40f82"
+    },
+    {
+     "name": "IA_Select_Up",
+     "domain": "gameplay",
+     "package": "/Game/Bacchus/Gameplay/Input/IA_Select_Up",
+     "value_type_effective": "Boolean",
+     "value_type_confidence": "engine_default",
+     "bTriggerWhenPaused_serialized": null,
+     "bConsumeInput_serialized": null,
+     "trigger_classes": [],
+     "modifier_classes": [],
+     "legacy_bytes": 698,
+     "legacy_sha256": "1b8a75966fb4957570b594e921e54f9d3a55b93f3d7f5db129d815083927c016"
+    },
+    {
+     "name": "IA_ToggleDebugMenu_Hold",
+     "domain": "gameplay",
+     "package": "/Game/Bacchus/Gameplay/Input/IA_ToggleDebugMenu_Hold",
+     "value_type_effective": "Boolean",
+     "value_type_confidence": "engine_default",
+     "bTriggerWhenPaused_serialized": true,
+     "bConsumeInput_serialized": null,
+     "trigger_classes": [],
+     "modifier_classes": [],
+     "legacy_bytes": 731,
+     "legacy_sha256": "d7b55810b4e7060199b544938eca74e5545db80abc64b9efe71a555d9b68e734"
+    },
+    {
+     "name": "IA_ToggleDebugMenu_Trigger",
+     "domain": "gameplay",
+     "package": "/Game/Bacchus/Gameplay/Input/IA_ToggleDebugMenu_Trigger",
+     "value_type_effective": "Boolean",
+     "value_type_confidence": "engine_default",
+     "bTriggerWhenPaused_serialized": true,
+     "bConsumeInput_serialized": null,
+     "trigger_classes": [],
+     "modifier_classes": [],
+     "legacy_bytes": 740,
+     "legacy_sha256": "b28d18426ae065f8f4f2f8398689a79b626d0519bd841bfbcc0e21a21beb113f"
+    },
+    {
+     "name": "IA_MenuDown",
+     "domain": "uinavigation",
+     "package": "/UINavigation/Input/IA_MenuDown",
+     "value_type_effective": "Boolean",
+     "value_type_confidence": "engine_default",
+     "bTriggerWhenPaused_serialized": true,
+     "bConsumeInput_serialized": false,
+     "trigger_classes": [
+      "InputTriggerDown"
+     ],
+     "modifier_classes": [],
+     "legacy_bytes": 916,
+     "legacy_sha256": "65b89c7009063ada84e549dbf08a619d9fddbab3c5ebbd2ecebbdfad9d81b1f5"
+    },
+    {
+     "name": "IA_MenuLeft",
+     "domain": "uinavigation",
+     "package": "/UINavigation/Input/IA_MenuLeft",
+     "value_type_effective": "Boolean",
+     "value_type_confidence": "engine_default",
+     "bTriggerWhenPaused_serialized": true,
+     "bConsumeInput_serialized": false,
+     "trigger_classes": [
+      "InputTriggerDown"
+     ],
+     "modifier_classes": [],
+     "legacy_bytes": 916,
+     "legacy_sha256": "6ca77afed078cfa9768616c146de19f47ec05a34a2623547275fdcb2e1363360"
+    },
+    {
+     "name": "IA_MenuNext",
+     "domain": "uinavigation",
+     "package": "/UINavigation/Input/IA_MenuNext",
+     "value_type_effective": "Boolean",
+     "value_type_confidence": "engine_default",
+     "bTriggerWhenPaused_serialized": true,
+     "bConsumeInput_serialized": false,
+     "trigger_classes": [
+      "InputTriggerDown"
+     ],
+     "modifier_classes": [],
+     "legacy_bytes": 916,
+     "legacy_sha256": "433d4f6a5cef3295aaa34eeb5c5caf3abedaa0f8b55d1ef41f55267d793a8e7f"
+    },
+    {
+     "name": "IA_MenuPrevious",
+     "domain": "uinavigation",
+     "package": "/UINavigation/Input/IA_MenuPrevious",
+     "value_type_effective": "Boolean",
+     "value_type_confidence": "engine_default",
+     "bTriggerWhenPaused_serialized": true,
+     "bConsumeInput_serialized": false,
+     "trigger_classes": [
+      "InputTriggerDown"
+     ],
+     "modifier_classes": [],
+     "legacy_bytes": 928,
+     "legacy_sha256": "8194c898547a4aac4dbd1b5b047e9f6999524fb373a530cf841b0a8b93901dfd"
+    },
+    {
+     "name": "IA_MenuReturn",
+     "domain": "uinavigation",
+     "package": "/UINavigation/Input/IA_MenuReturn",
+     "value_type_effective": "Boolean",
+     "value_type_confidence": "engine_default",
+     "bTriggerWhenPaused_serialized": true,
+     "bConsumeInput_serialized": false,
+     "trigger_classes": [
+      "InputTriggerDown"
+     ],
+     "modifier_classes": [],
+     "legacy_bytes": 922,
+     "legacy_sha256": "abd02d63b50b8572df1ef5aa906a15284fcd4bbd451a9df58a031ef23aac6459"
+    },
+    {
+     "name": "IA_MenuRight",
+     "domain": "uinavigation",
+     "package": "/UINavigation/Input/IA_MenuRight",
+     "value_type_effective": "Boolean",
+     "value_type_confidence": "engine_default",
+     "bTriggerWhenPaused_serialized": true,
+     "bConsumeInput_serialized": false,
+     "trigger_classes": [
+      "InputTriggerDown"
+     ],
+     "modifier_classes": [],
+     "legacy_bytes": 919,
+     "legacy_sha256": "deb0b918e43a0d367d55f5c92de357f88ebd1ebc16507c276114eafbc48ce2ba"
+    },
+    {
+     "name": "IA_MenuSelect",
+     "domain": "uinavigation",
+     "package": "/UINavigation/Input/IA_MenuSelect",
+     "value_type_effective": "Boolean",
+     "value_type_confidence": "engine_default",
+     "bTriggerWhenPaused_serialized": true,
+     "bConsumeInput_serialized": false,
+     "trigger_classes": [
+      "InputTriggerDown"
+     ],
+     "modifier_classes": [],
+     "legacy_bytes": 922,
+     "legacy_sha256": "4cf1d2154dce6d7ecd955cb804d54214597fd26115bb362e4c35cc99035dbe1f"
+    },
+    {
+     "name": "IA_MenuUp",
+     "domain": "uinavigation",
+     "package": "/UINavigation/Input/IA_MenuUp",
+     "value_type_effective": "Boolean",
+     "value_type_confidence": "engine_default",
+     "bTriggerWhenPaused_serialized": true,
+     "bConsumeInput_serialized": false,
+     "trigger_classes": [
+      "InputTriggerDown"
+     ],
+     "modifier_classes": [],
+     "legacy_bytes": 910,
+     "legacy_sha256": "4ff6bb1ff8b24eb6fa5f35e5bf415c75ad42e9d7cefcb5991627a05dd79d62dc"
+    }
+   ],
+   "contexts": [
+    {
+     "name": "IC_UINav",
+     "domain": "uinavigation",
+     "package": "/UINavigation/Input/IC_UINav",
+     "file": "Plugins/UINavigation/Content/Input/IC_UINav.uasset",
+     "legacy_bytes": 2089,
+     "legacy_sha256": "c142f5238b1a832cbe7610d821bdcf51d6dd1ef66eb9903cd8c815252c453056",
+     "mapping_count": 18,
+     "mappings": [
+      {
+       "key": "W",
+       "action": "IA_MenuUp"
+      },
+      {
+       "key": "S",
+       "action": "IA_MenuDown"
+      },
+      {
+       "key": "A",
+       "action": "IA_MenuLeft"
+      },
+      {
+       "key": "D",
+       "action": "IA_MenuRight"
+      },
+      {
+       "key": "Enter",
+       "action": "IA_MenuSelect"
+      },
+      {
+       "key": "Escape",
+       "action": "IA_MenuReturn"
+      },
+      {
+       "key": "E",
+       "action": "IA_MenuNext"
+      },
+      {
+       "key": "Q",
+       "action": "IA_MenuPrevious"
+      },
+      {
+       "key": "SpaceBar",
+       "action": "IA_MenuSelect"
+      },
+      {
+       "key": "Tab",
+       "action": "IA_MenuReturn"
+      },
+      {
+       "key": "Gamepad_DPad_Up",
+       "action": "IA_MenuUp"
+      },
+      {
+       "key": "Gamepad_DPad_Down",
+       "action": "IA_MenuDown"
+      },
+      {
+       "key": "Gamepad_DPad_Left",
+       "action": "IA_MenuLeft"
+      },
+      {
+       "key": "Gamepad_DPad_Right",
+       "action": "IA_MenuRight"
+      },
+      {
+       "key": "Gamepad_FaceButton_Bottom",
+       "action": "IA_MenuSelect"
+      },
+      {
+       "key": "Gamepad_FaceButton_Right",
+       "action": "IA_MenuReturn"
+      },
+      {
+       "key": "Gamepad_RightShoulder",
+       "action": "IA_MenuNext"
+      },
+      {
+       "key": "Gamepad_LeftShoulder",
+       "action": "IA_MenuPrevious"
+      }
+     ]
+    },
+    {
+     "name": "IMC_Common",
+     "domain": "gameplay",
+     "package": "/Game/Bacchus/Gameplay/Input/IMC_Common",
+     "file": "Bacchus/Gameplay/Input/IMC_Common.uasset",
+     "legacy_bytes": 1991,
+     "legacy_sha256": "d1a4d6e2e0c4ae5c4d686266eaeb991dd48a29a4748a0936a5b427b71fa50f62",
+     "mapping_count": 20,
+     "mappings": [
+      {
+       "key": "LeftMouseButton",
+       "action": "IA_Common_Next"
+      },
+      {
+       "key": "Enter",
+       "action": "IA_Common_Next"
+      },
+      {
+       "key": "SpaceBar",
+       "action": "IA_Common_Next"
+      },
+      {
+       "key": "Gamepad_FaceButton_Bottom",
+       "action": "IA_Common_Next"
+      },
+      {
+       "key": "W",
+       "action": "IA_Select_Up"
+      },
+      {
+       "key": "Gamepad_LeftStick_Up",
+       "action": "IA_Select_Up"
+      },
+      {
+       "key": "Gamepad_DPad_Up",
+       "action": "IA_Select_Up"
+      },
+      {
+       "key": "D",
+       "action": "IA_Select_Right"
+      },
+      {
+       "key": "S",
+       "action": "IA_Select_Down"
+      },
+      {
+       "key": "A",
+       "action": "IA_Select_Left"
+      },
+      {
+       "key": "Right",
+       "action": "IA_Select_Right"
+      },
+      {
+       "key": "Down",
+       "action": "IA_Select_Down"
+      },
+      {
+       "key": "Left",
+       "action": "IA_Select_Left"
+      },
+      {
+       "key": "Gamepad_DPad_Right",
+       "action": "IA_Select_Right"
+      },
+      {
+       "key": "Gamepad_DPad_Down",
+       "action": "IA_Select_Down"
+      },
+      {
+       "key": "Gamepad_LeftStick_Right",
+       "action": "IA_Select_Right"
+      },
+      {
+       "key": "Gamepad_LeftStick_Down",
+       "action": "IA_Select_Down"
+      },
+      {
+       "key": "Gamepad_DPad_Left",
+       "action": "IA_Select_Left"
+      },
+      {
+       "key": "Gamepad_LeftStick_Left",
+       "action": "IA_Select_Left"
+      },
+      {
+       "key": "Mouse2D",
+       "action": "IA_MouseMove"
+      }
+     ]
+    },
+    {
+     "name": "IMC_Debug",
+     "domain": "gameplay",
+     "package": "/Game/Bacchus/Gameplay/Input/IMC_Debug",
+     "file": "Bacchus/Gameplay/Input/IMC_Debug.uasset",
+     "legacy_bytes": 1961,
+     "legacy_sha256": "07bd81dc46b4d2ebfdd04ba42371799818638fe7fa7fa203d88d8afb516d54c5",
+     "mapping_count": 3,
+     "mappings": [
+      {
+       "key": "Enter",
+       "action": "IA_ToggleDebugMenu_Trigger",
+       "triggers": [
+        "InputTriggerChordAction",
+        "InputTriggerPressed"
+       ],
+       "chord_action": "IA_ToggleDebugMenu_Hold"
+      },
+      {
+       "key": "LeftShift",
+       "action": "IA_ToggleDebugMenu_Hold",
+       "triggers": [
+        "InputTriggerHold"
+       ],
+       "hold_threshold": 0.0
+      },
+      {
+       "key": "RightShift",
+       "action": "IA_ToggleDebugMenu_Hold",
+       "triggers": [
+        "InputTriggerHold"
+       ],
+       "hold_threshold": 0.0
+      }
+     ]
+    },
+    {
+     "name": "IMC_MainGame",
+     "domain": "gameplay",
+     "package": "/Game/Bacchus/Gameplay/Input/IMC_MainGame",
+     "file": "Bacchus/Gameplay/Input/IMC_MainGame.uasset",
+     "legacy_bytes": 2384,
+     "legacy_sha256": "9b4914e68dde33fcce390872b5c1ea3a90bdd203dbffa0ae4968b9700245c10b",
+     "mapping_count": 6,
+     "mappings": [
+      {
+       "key": "Mouse2D",
+       "action": "IA_Look"
+      },
+      {
+       "key": "Gamepad_Right2D",
+       "action": "IA_LookGamepad",
+       "modifiers": [
+        "InputModifierDeadZone",
+        "InputModifierResponseCurveExponential",
+        "InputModifierScalar"
+       ]
+      },
+      {
+       "key": "Gamepad_FaceButton_Bottom",
+       "action": "IA_Interact"
+      },
+      {
+       "key": "Gamepad_Right2D",
+       "action": "IA_Look",
+       "modifiers": [
+        "InputModifierNegate",
+        "InputModifierDeadZone"
+       ]
+      },
+      {
+       "key": "SpaceBar",
+       "action": "IA_Interact"
+      },
+      {
+       "key": "Enter",
+       "action": "IA_Interact"
+      }
+     ]
+    },
+    {
+     "name": "IMC_Menu",
+     "domain": "gameplay",
+     "package": "/Game/Bacchus/Gameplay/Input/IMC_Menu",
+     "file": "Bacchus/Gameplay/Input/IMC_Menu.uasset",
+     "legacy_bytes": 2107,
+     "legacy_sha256": "31120ab251adcf7f52355f7147c36a43db7cf02966082050954d1deb619d839f",
+     "mapping_count": 18,
+     "mappings": [
+      {
+       "key": "W",
+       "action": "IA_MenuUp"
+      },
+      {
+       "key": "S",
+       "action": "IA_MenuDown"
+      },
+      {
+       "key": "A",
+       "action": "IA_MenuLeft"
+      },
+      {
+       "key": "D",
+       "action": "IA_MenuRight"
+      },
+      {
+       "key": "Enter",
+       "action": "IA_MenuSelect"
+      },
+      {
+       "key": "Escape",
+       "action": "IA_MenuReturn"
+      },
+      {
+       "key": "E",
+       "action": "IA_MenuNext"
+      },
+      {
+       "key": "Q",
+       "action": "IA_MenuPrevious"
+      },
+      {
+       "key": "SpaceBar",
+       "action": "IA_MenuSelect"
+      },
+      {
+       "key": "Tab",
+       "action": "IA_MenuReturn"
+      },
+      {
+       "key": "Gamepad_DPad_Up",
+       "action": "IA_MenuUp"
+      },
+      {
+       "key": "Gamepad_DPad_Down",
+       "action": "IA_MenuDown"
+      },
+      {
+       "key": "Gamepad_DPad_Left",
+       "action": "IA_MenuLeft"
+      },
+      {
+       "key": "Gamepad_DPad_Right",
+       "action": "IA_MenuRight"
+      },
+      {
+       "key": "Gamepad_FaceButton_Bottom",
+       "action": "IA_MenuSelect"
+      },
+      {
+       "key": "Gamepad_FaceButton_Right",
+       "action": "IA_MenuReturn"
+      },
+      {
+       "key": "Gamepad_RightShoulder",
+       "action": "IA_MenuNext"
+      },
+      {
+       "key": "Gamepad_LeftShoulder",
+       "action": "IA_MenuPrevious"
+      }
+     ]
+    },
+    {
+     "name": "IMC_Search",
+     "domain": "gameplay",
+     "package": "/Game/Bacchus/Gameplay/Input/IMC_Search",
+     "file": "Bacchus/Gameplay/Input/IMC_Search.uasset",
+     "legacy_bytes": 3713,
+     "legacy_sha256": "bfcac0491bcab1185f8e603abc12f1181308083872c9d00434cff5dd77b24761",
+     "mapping_count": 15,
+     "mappings": [
+      {
+       "key": "W",
+       "action": "IA_Move",
+       "modifiers": [
+        "InputModifierSwizzleAxis"
+       ]
+      },
+      {
+       "key": "S",
+       "action": "IA_Move",
+       "modifiers": [
+        "InputModifierSwizzleAxis",
+        "InputModifierNegate"
+       ]
+      },
+      {
+       "key": "A",
+       "action": "IA_Move",
+       "modifiers": [
+        "InputModifierNegate"
+       ]
+      },
+      {
+       "key": "D",
+       "action": "IA_Move"
+      },
+      {
+       "key": "Up",
+       "action": "IA_Move",
+       "modifiers": [
+        "InputModifierSwizzleAxis"
+       ]
+      },
+      {
+       "key": "Down",
+       "action": "IA_Move",
+       "modifiers": [
+        "InputModifierSwizzleAxis",
+        "InputModifierNegate"
+       ]
+      },
+      {
+       "key": "Right",
+       "action": "IA_Move"
+      },
+      {
+       "key": "Left",
+       "action": "IA_Move",
+       "modifiers": [
+        "InputModifierNegate"
+       ]
+      },
+      {
+       "key": "Gamepad_Left2D",
+       "action": "IA_Move",
+       "modifiers": [
+        "InputModifierDeadZone",
+        "InputModifierScalar"
+       ]
+      },
+      {
+       "key": "E",
+       "action": "IA_Interact"
+      },
+      {
+       "key": "Mouse2D",
+       "action": "IA_Look",
+       "modifiers": [
+        "BCS_InputModifier_LookSettings"
+       ]
+      },
+      {
+       "key": "Gamepad_Right2D",
+       "action": "IA_Look",
+       "modifiers": [
+        "InputModifierNegate",
+        "InputModifierDeadZone",
+        "BCS_InputModifier_LookSettings"
+       ]
+      },
+      {
+       "key": "Gamepad_FaceButton_Bottom",
+       "action": "IA_Interact"
+      },
+      {
+       "key": "SpaceBar",
+       "action": "IA_Interact"
+      },
+      {
+       "key": "Enter",
+       "action": "IA_Interact"
+      }
+     ]
+    },
+    {
+     "name": "IMC_SettingMenu",
+     "domain": "gameplay",
+     "package": "/Game/Bacchus/Gameplay/Input/IMC_SettingMenu",
+     "file": "Bacchus/Gameplay/Input/IMC_SettingMenu.uasset",
+     "legacy_bytes": 949,
+     "legacy_sha256": "b031ca56602b706b9383f5e3cc9d382120e4aebd07eb1fcb6d7462a44cf08456",
+     "mapping_count": 3,
+     "mappings": [
+      {
+       "key": "Escape",
+       "action": "IA_OpenSettingMenu"
+      },
+      {
+       "key": "Gamepad_Special_Right",
+       "action": "IA_OpenSettingMenu"
+      },
+      {
+       "key": "O",
+       "action": "IA_OpenSettingMenu"
+      }
+     ]
+    }
+   ],
+   "setting_menu_action": {
+    "name": "IA_OpenSettingMenu",
+    "mapping_context": "IMC_SettingMenu",
+    "keys": [
+     {
+      "key": "Escape",
+      "source": "IC_UINav/IMC_Menu; DefaultGame.ini OpenSettingMenuAction/Context/Priority"
+     },
+     {
+      "key": "Gamepad_Special_Right",
+      "source": "IMC_SettingMenu mapping (DS4 OPTIONS by VDF/OpenOrbis convention)"
+     },
+     {
+      "key": "O",
+      "source": "IMC_SettingMenu mapping (keyboard O)"
+     }
+    ],
+    "value_type_effective": "Boolean",
+    "bTriggerWhenPaused": true,
+    "bConsumeInput": false,
+    "legacy_asset": "/Game/Bacchus/Gameplay/Input/IA_OpenSettingMenu.uasset",
+    "legacy_bytes": 716,
+    "legacy_sha256": "63b246d8495966a3535c97eeb6d1ac8cc465de7a7ed7c7ed5bcf236dea114dee"
+   },
+   "debug_chord": {
+    "context": "IMC_Debug",
+    "trigger_mapping": "Enter -> IA_ToggleDebugMenu_Trigger with InputTriggerChordAction(ChordAction=IA_ToggleDebugMenu_Hold) + InputTriggerPressed",
+    "hold_mappings": "LeftShift/RightShift -> IA_ToggleDebugMenu_Hold with InputTriggerHold(HoldTimeThreshold=0.0)",
+    "flags": "IA_ToggleDebugMenu_Trigger/Hold have bTriggerWhenPaused=true"
+   },
+   "config_evidence": {
+    "DefaultGame.ini": {
+     "file": "Config/DefaultGame.ini",
+     "bytes": 52843,
+     "sha256": "186f5735ab6892844c82bda744f793a1d50d4d580d67b4abb608069d704d1881",
+     "lines": [
+      {
+       "line": 528,
+       "raw": "OpenSettingMenuAction=/Game/Bacchus/Gameplay/Input/IA_OpenSettingMenu.IA_OpenSettingMenu"
+      },
+      {
+       "line": 529,
+       "raw": "OpenSettingMenuMappingContext=/Game/Bacchus/Gameplay/Input/IMC_SettingMenu.IMC_SettingMenu"
+      },
+      {
+       "line": 530,
+       "raw": "OpenSettingMenuMappingPriority=-10"
+      },
+      {
+       "line": 531,
+       "raw": "DebugMappingContext=/Game/Bacchus/Gameplay/Input/IMC_Debug.IMC_Debug"
+      },
+      {
+       "line": 532,
+       "raw": "DebugMappingPriority=100"
+      }
+     ]
+    },
+    "DefaultInput.ini": {
+     "sha256": "846ec0925e84ef78b0e1390b87b846c2efa2fd1401c3e84da4890765b107b1cb",
+     "DefaultPlayerInputClass": "/Script/EnhancedInput.EnhancedPlayerInput",
+     "DefaultInputComponentClass": "/Script/EnhancedInput.EnhancedInputComponent",
+     "bUseMouseForTouch": false,
+     "DefaultTouchInterface": "None"
+    },
+    "DefaultUINavSettings.ini": {
+     "sha256": "caaceb01e1b06acef0345d18dd6a331e73b48da835a472bf17ea1627a9a6a817",
+     "EnhancedInputContext": "/Game/Bacchus/Gameplay/Input/IMC_Menu.IMC_Menu",
+     "MoveMouseToButtonPosition": "Position_Center",
+     "MoveMouseToButtonOffset": "(X=0,Y=0)"
+    }
+   }
+  }
+ },
+ "uinav_navigation": {
+  "source_confidence": "confirmed_exe defaults and consumers from UINavSettings CDO ctor 0x144c88940 and UINavPCComponent ctor 0x144ca7090; class descriptors noted in p11/p01.",
+  "settings_cdo_getter": {
+   "va": "0x144c95ac0",
+   "returns": "UINavSettings CDO object (class+0x118 via 0x144c84f50)"
+  },
+  "settings_class_size_hex": "0x118",
+  "settings_class_property_descriptors": {
+   "va": "0x147829ec0",
+   "count": 28,
+   "confidence": "reported by p11/p01 descriptor scan; not re-enumerated in p46"
+  },
+  "settings_defaults": [
+   {
+    "offset": "0x28",
+    "name": "bForceNavigation",
+    "type": "bool(u8)",
+    "value": true,
+    "raw_hex": "0x01",
+    "source": "u32 0x01000101 at +0x28"
+   },
+   {
+    "offset": "0x29",
+    "name": "bUseFocusSystemNavigationInputs",
+    "type": "bool(u8)",
+    "value": true,
+    "raw_hex": "0x01",
+    "consumer_va": "0x144c9c44f; 0x144cb116a"
+   },
+   {
+    "offset": "0x2a",
+    "name": "bAllowNavigationWhilePressing",
+    "type": "bool(u8)",
+    "value": false,
+    "raw_hex": "0x00"
+   },
+   {
+    "offset": "0x2b",
+    "name": "bSetFocusOnRelease",
+    "type": "bool(u8)",
+    "value": true,
+    "raw_hex": "0x01"
+   },
+   {
+    "offset": "0x2c",
+    "name": "bLoadInputIconsAsync?",
+    "type": "u8",
+    "value": 0,
+    "raw_hex": "0x00",
+    "note": "offset 0x2c written 0; p11 labels 0x3a bLoadInputIconsAsync=false"
+   },
+   {
+    "offset": "0x30",
+    "name": "WidgetTransitionInputCooldown",
+    "type": "f32",
+    "value": 0.2,
+    "raw_hex": "0x3e4ccccd",
+    "consumer_va": "0x144cb10e4 (FUN_144cb0b00)"
+   },
+   {
+    "offset": "0x34",
+    "name": "bStopNextPreviousNavigation",
+    "type": "bool(u8)",
+    "value": true,
+    "raw_hex": "0x01",
+    "source": "u32 0x01000101 at +0x34"
+   },
+   {
+    "offset": "0x35",
+    "name": "bIgnoreDisabledButton",
+    "type": "bool(u8)",
+    "value": true,
+    "raw_hex": "0x01",
+    "consumer_va": "0x144c986c3"
+   },
+   {
+    "offset": "0x36",
+    "name": "bReturnOnPress",
+    "type": "bool(u8)",
+    "value": false,
+    "raw_hex": "0x00"
+   },
+   {
+    "offset": "0x37",
+    "name": "bRemoveWidgetOnReturn",
+    "type": "bool(u8)",
+    "value": true,
+    "raw_hex": "0x01"
+   },
+   {
+    "offset": "0x38",
+    "name": "unknown_word",
+    "type": "u16",
+    "value": 1,
+    "raw_hex": "0x0001"
+   },
+   {
+    "offset": "0x3a",
+    "name": "bLoadInputIconsAsync",
+    "type": "bool(u8)",
+    "value": false,
+    "raw_hex": "0x00"
+   },
+   {
+    "offset": "0x3c",
+    "name": "MouseMoveRebindThreshold",
+    "type": "f32",
+    "value": 2.0,
+    "raw_hex": "0x40000000"
+   },
+   {
+    "offset": "0x40",
+    "name": "HoldRebindThreshold",
+    "type": "f32",
+    "value": 0.5,
+    "raw_hex": "0x3f000000"
+   },
+   {
+    "offset": "0x44",
+    "name": "MouseInputChangeThreshold",
+    "type": "f32",
+    "value": 0.5,
+    "raw_hex": "0x3f000000"
+   },
+   {
+    "offset": "0x48",
+    "name": "AnalogInputChangeThreshold",
+    "type": "f32",
+    "value": 0.1,
+    "raw_hex": "0x3dcccccd",
+    "consumer_va": "0x144cae0ab (FUN_144cadff0)"
+   },
+   {
+    "offset": "0x4c",
+    "name": "MoveMouseToButtonPosition",
+    "type": "u8 enum",
+    "value": 0,
+    "raw_hex": "0x00",
+    "note": "DefaultUINavSettings.ini overrides to Position_Center; enum name of 0 not independently proved"
+   },
+   {
+    "offset": "0x50",
+    "name": "MoveMouseToButtonOffset.X",
+    "type": "f64",
+    "value": -1.0,
+    "raw_hex": "0xbff0000000000000"
+   },
+   {
+    "offset": "0x58",
+    "name": "MoveMouseToButtonOffset.Y",
+    "type": "f64",
+    "value": 1.0,
+    "raw_hex": "0x3ff0000000000000"
+   },
+   {
+    "offset": "0x60",
+    "name": "AllowedWidgets array (6 entries)",
+    "type": "TArray size",
+    "value": 6,
+    "raw_hex": "0x00000006"
+   },
+   {
+    "offset": "0x70",
+    "name": "CurrentInputVersion",
+    "type": "u8",
+    "value": 0,
+    "raw_hex": "0x00",
+    "consumer_va": "0x144ca5149"
+   }
+  ],
+  "pc_component_class_size_hex": "0x430",
+  "pc_component_property_descriptors": {
+   "va": "0x147830ec0",
+   "count": 33,
+   "confidence": "reported by p11/p01 descriptor scan; not re-enumerated in p46"
+  },
+  "pc_component_defaults": [
+   {
+    "offset": "0x378",
+    "name": "CurrentInputType",
+    "type": "u8",
+    "value": 2,
+    "raw_hex": "0x02",
+    "source": "u16 0x0102 at +0x378"
+   },
+   {
+    "offset": "0x379",
+    "name": "bUseAnalogDirectionalInput",
+    "type": "bool(u8)",
+    "value": true,
+    "raw_hex": "0x01"
+   },
+   {
+    "offset": "0x37a",
+    "name": "bChainNavigation",
+    "type": "bool(u8)",
+    "value": true,
+    "raw_hex": "0x01"
+   },
+   {
+    "offset": "0x37c",
+    "name": "InputHeldWaitTime",
+    "type": "f32",
+    "value": 0.5,
+    "raw_hex": "0x3f000000"
+   },
+   {
+    "offset": "0x380",
+    "name": "NavigationChainFrequency",
+    "type": "f32",
+    "value": 0.15,
+    "raw_hex": "0x3e19999a"
+   },
+   {
+    "offset": "0x384",
+    "name": "bUseThumbstickAsMouse",
+    "type": "bool(u8)",
+    "value": false,
+    "raw_hex": "0x00"
+   },
+   {
+    "offset": "0x388",
+    "name": "ThumbstickCursorSensitivity",
+    "type": "f32",
+    "value": 10.0,
+    "raw_hex": "0x41200000"
+   },
+   {
+    "offset": "0x38c",
+    "name": "ThumbstickCursorDeadzone",
+    "type": "f32",
+    "value": 0.1,
+    "raw_hex": "0x3dcccccd"
+   },
+   {
+    "offset": "0x398",
+    "name": "bScrollWithRightThumbstick",
+    "type": "bool(u8)",
+    "value": true,
+    "raw_hex": "0x01"
+   },
+   {
+    "offset": "0x39c",
+    "name": "RightThumbstickScrollDeadzone",
+    "type": "f32",
+    "value": 0.1,
+    "raw_hex": "0x3dcccccd"
+   },
+   {
+    "offset": "0x3a0",
+    "name": "bAutoHideMouse",
+    "type": "bool(u8)",
+    "value": false,
+    "raw_hex": "0x00"
+   },
+   {
+    "offset": "0x3a4",
+    "name": "RightThumbstickScrollSensitivity",
+    "type": "f32",
+    "value": 20.0,
+    "raw_hex": "0x41a00000"
+   },
+   {
+    "offset": "0x3a8",
+    "name": "RebindThreshold",
+    "type": "f32",
+    "value": 0.5,
+    "raw_hex": "0x3f000000"
+   },
+   {
+    "offset": "0x390",
+    "name": "Param curve pointer",
+    "type": "softptr/pointer",
+    "value": null,
+    "note": "initialized later in constructor; not a scalar default"
+   },
+   {
+    "offset": "0x110",
+    "name": "nav state machine byte",
+    "type": "u8",
+    "value": 0,
+    "note": "runtime state: 0 idle, 1 initial-wait, 2 repeating"
+   },
+   {
+    "offset": "0x120",
+    "name": "pending chain action/direction byte",
+    "type": "u8",
+    "value": null,
+    "note": "set by nav input; passed to FUN_144cb06f0"
+   },
+   {
+    "offset": "0x124",
+    "name": "chain timer",
+    "type": "f32",
+    "value": null,
+    "note": "seconds accumulator for 0.5/0.15 thresholds"
+   },
+   {
+    "offset": "0x128",
+    "name": "cooldown timer",
+    "type": "f32",
+    "value": null,
+    "note": "set from UINavSettings.WidgetTransitionInputCooldown at cooldown consumer 0x144cb10e4"
+   }
+  ],
+  "repeat_state_machine": {
+   "function_va": "0x144cb3780",
+   "gate": "*(u8*)(this+0x37a) bChainNavigation != 0 (default 1)",
+   "fields": {
+    "state": {
+     "offset": "0x110",
+     "values": {
+      "0": "idle",
+      "1": "initial hold wait",
+      "2": "chain repeat"
+     }
+    },
+    "direction_or_action": {
+     "offset": "0x120",
+     "type": "u8",
+     "consumer": "FUN_144cb06f0(this, byte, 0)"
+    },
+    "timer": {
+     "offset": "0x124",
+     "type": "f32",
+     "unit": "seconds"
+    },
+    "cooldown_timer": {
+     "offset": "0x128",
+     "type": "f32",
+     "unit": "seconds",
+     "set_from": "UINavSettings.WidgetTransitionInputCooldown 0.2"
+    }
+   },
+   "thresholds": {
+    "InputHeldWaitTime": {
+     "offset": "0x37c",
+     "hex": "0x3f000000",
+     "value": 0.5,
+     "role": "first repeat delay"
+    },
+    "NavigationChainFrequency": {
+     "offset": "0x380",
+     "hex": "0x3e19999a",
+     "value": 0.15,
+     "role": "subsequent repeat interval"
+    }
+   },
+   "algorithm": [
+    "State 1: timer = f32(timer + dt); if timer >= 0.5f: fire FUN_144cb06f0(this, byte@0x120, 0); timer = f32(timer - 0.5f); state = 2.",
+    "State 2: timer = f32(timer + dt); if timer >= 0.15f: fire FUN_144cb06f0(this, byte@0x120, 0); timer = f32(timer - 0.15f); stay state 2.",
+    "Threshold subtraction preserves remainder; comparisons and arithmetic are IEEE-754 f32 in the original code."
+   ],
+   "cooldown_consumer": {
+    "function_va": "0x144cb0b00",
+    "settings_offset": "0x30",
+    "value": 0.2,
+    "behavior": "when >0 sets byte +0xe3=1 and caches 0.2f at +0x128"
+   },
+   "analog_threshold_consumer": {
+    "function_va": "0x144cadff0",
+    "settings_offset": "0x48",
+    "value": 0.1,
+    "compare_va": "0x144cae0ab"
+   },
+   "host_comparison": {
+    "host_source_ref": "src/input/mappings.hpp; src/input/input_manager.cpp; data/config/input_map.json hold_repeat",
+    "host_defaults": {
+     "repeat_delay_frames": 12,
+     "repeat_interval_frames": 4
+    },
+    "host_algorithm": "frame-counted: repeated = held && !just_pressed && held_frames > delay && ((held_frames - delay - 1) % interval == 0)",
+    "mismatch": "Original UINav uses seconds 0.5/0.15; host 12/4 frames at 60 Hz = 0.2/0.0667 s and is faster. Migration is a p46/p11 follow-up (outside this dossier's safe edit scope)."
+   }
+  },
+  "host_repeat_fixtures": {
+   "note": "Full fixtures and independent float32 recomputation live in analysis/rev/input_vectors.json and tools/rev/verify_input_dossier.py.",
+   "cases": [
+    {
+     "dt": 0.016666666666666666,
+     "dt_f32_hex": "0x3c888889",
+     "ticks": 120,
+     "fire_count": 11,
+     "first_fire_ticks": [
+      29,
+      38,
+      47,
+      56,
+      65,
+      74,
+      83,
+      92
+     ],
+     "final_state": 2,
+     "final_timer_hex": "0x34400000"
+    },
+    {
+     "dt": 0.02,
+     "dt_f32_hex": "0x3ca3d70a",
+     "ticks": 120,
+     "fire_count": 13,
+     "first_fire_ticks": [
+      24,
+      32,
+      39,
+      47,
+      55,
+      62,
+      70,
+      77
+     ],
+     "final_state": 2,
+     "final_timer_hex": "0x3dccccb0"
+    },
+    {
+     "dt": 0.01,
+     "dt_f32_hex": "0x3c23d70a",
+     "ticks": 120,
+     "fire_count": 5,
+     "first_fire_ticks": [
+      50,
+      65,
+      80,
+      95,
+      110
+     ],
+     "final_state": 2,
+     "final_timer_hex": "0x3dccccb2"
+    },
+    {
+     "dt": 0.03333333333333333,
+     "dt_f32_hex": "0x3d088889",
+     "ticks": 120,
+     "fire_count": 24,
+     "first_fire_ticks": [
+      14,
+      19,
+      23,
+      28,
+      32,
+      37,
+      41,
+      46
+     ],
+     "final_state": 2,
+     "final_timer_hex": "0x3d4ccccd"
+    },
+    {
+     "dt": 0.05,
+     "dt_f32_hex": "0x3d4ccccd",
+     "ticks": 40,
+     "fire_count": 11,
+     "first_fire_ticks": [
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+     ],
+     "final_state": 2,
+     "final_timer_hex": "0x33800000"
+    },
+    {
+     "dt": 0.5,
+     "dt_f32_hex": "0x3f000000",
+     "ticks": 12,
+     "fire_count": 12,
+     "first_fire_ticks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "final_state": 2,
+     "final_timer_hex": "0x40766664"
+    },
+    {
+     "dt": 0.15,
+     "dt_f32_hex": "0x3e19999a",
+     "ticks": 30,
+     "fire_count": 27,
+     "first_fire_ticks": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "final_state": 2,
+     "final_timer_hex": "0x3dccccd0"
+    }
+   ]
+  }
+ },
+ "pause_and_hotkeys": {
+  "config_binding": {
+   "section": "/Script/Bacchus.BCS_DeveloperSettings_UserSettings",
+   "file": "Config/DefaultGame.ini",
+   "lines": {
+    "OpenSettingMenuAction": 528,
+    "OpenSettingMenuMappingContext": 529,
+    "OpenSettingMenuMappingPriority": 530
+   },
+   "values": {
+    "OpenSettingMenuAction": "/Game/Bacchus/Gameplay/Input/IA_OpenSettingMenu.IA_OpenSettingMenu",
+    "OpenSettingMenuMappingContext": "/Game/Bacchus/Gameplay/Input/IMC_SettingMenu.IMC_SettingMenu",
+    "OpenSettingMenuMappingPriority": "-10"
+   },
+   "confidence": "confirmed_config_and_cooked"
+  },
+  "action_and_context": {
+   "IA_OpenSettingMenu": {
+    "bTriggerWhenPaused": true,
+    "bConsumeInput": false,
+    "value_type": "Boolean",
+    "legacy_asset_sha256": "63b246d8495966a3535c97eeb6d1ac8cc465de7a7ed7c7ed5bcf236dea114dee"
+   },
+   "IMC_SettingMenu": {
+    "legacy_bytes": 949,
+    "legacy_sha256": "b031ca56602b706b9383f5e3cc9d382120e4aebd07eb1fcb6d7462a44cf08456",
+    "mappings": [
+     "Escape -> IA_OpenSettingMenu",
+     "Gamepad_Special_Right -> IA_OpenSettingMenu",
+     "O -> IA_OpenSettingMenu"
+    ]
+   },
+   "IC_UINav": {
+    "legacy_bytes": 2089,
+    "legacy_sha256": "c142f5238b1a832cbe7610d821bdcf51d6dd1ef66eb9903cd8c815252c453056",
+    "mapping_count": 18,
+    "identical_mappings_to_IMC_Menu": true
+   },
+   "IMC_Menu": {
+    "legacy_bytes": 2107,
+    "legacy_sha256": "31120ab251adcf7f52355f7147c36a43db7cf02966082050954d1deb619d839f",
+    "mapping_count": 18
+   },
+   "confidence": "confirmed_config_and_cooked"
+  },
+  "ds4_menu": {
+   "vdf_actions": [
+    "GameControls.Menu",
+    "SearchControls.Search_Menu"
+   ],
+   "vdf_source": "button_escape",
+   "control": "Options",
+   "openorbis_constant": "ORBIS_PAD_BUTTON_OPTIONS",
+   "openorbis_mask_hex": "0x00000008",
+   "confidence": "confirmed_VDF_and_OpenOrbis; physical press unverified on PS4 hardware"
+  },
+  "open_setting_menu": {
+   "entry_va": "0x144d36040",
+   "body_va": "0x144dc0e80",
+   "param_3_semantics": "bool: true requests pause when not already paused; false opens without pausing (see caller 0x144e60ce0).",
+   "fields": {
+    "widget_softptr": "0x78",
+    "old_focus_softptr": "0x88",
+    "pc_softptr": "0x98",
+    "old_focus_zero_flag": "0xa9",
+    "pause_set_flag": "0xa8",
+    "reopen_timestamp": "0xa0",
+    "unknown_cleared": "0x90"
+   },
+   "cooldown_constant_va": "0x146926360/_UNK_146926360 (also 0x1469263e0 referenced in close timestamp; p46 reports both symbols without asserting numeric value)",
+   "priority": 100,
+   "callers_e8": [
+    "0x144d360f7",
+    "0x144dba03a",
+    "0x144e60d19"
+   ],
+   "confidence": "confirmed_exe"
+  },
+  "open_game_menu": {
+   "entry_va": "0x144d35ef0",
+   "body_va": "0x144dc0aa0",
+   "fields": {
+    "widget_softptr": "0xac",
+    "focus_restore": "0xc0",
+    "pc_softptr": "0xd0",
+    "reopen_timestamp": "0xd8",
+    "pause_set_flag": "0xe0",
+    "unlock_mouse_flag": "0xe1",
+    "unknown_cleared": "0xc8"
+   },
+   "priority": 90,
+   "net_mode_reject": "rejects when world net mode *(int*)(world+0xb0) > 1 (FUN_1424009c0 + func_0x14304a470)",
+   "callers_e8": [
+    "0x144d35f68",
+    "0x144dba087",
+    "0x144e52999",
+    "0x144e531ce",
+    "0x144e5dd01",
+    "0x144e6eea9",
+    "0x144e7275e"
+   ],
+   "confidence": "confirmed_exe"
+  },
+  "close_handlers": {
+   "game_menu": {
+    "va": "0x144dc0790",
+    "e8_callers": [
+     "0x144e6073e"
+    ],
+    "restores_pause_if": "0xe0",
+    "reopen_timestamp": "0xd8",
+    "clears": [
+     "0xac",
+     "0xc0",
+     "0xd0",
+     "0xc8"
+    ]
+   },
+   "setting_menu": {
+    "va": "0x144dc08f0",
+    "e8_callers": [
+     "0x144e78b40"
+    ],
+    "restores_pause_if": "0xa8",
+    "reopen_timestamp": "0xa0",
+    "clears": [
+     "0x78",
+     "0x88",
+     "0x98",
+     "0x90"
+    ]
+   }
+  },
+  "set_game_paused": {
+   "reflection": {
+    "class": "GameplayStatics",
+    "exec_va": "0x1428b1370",
+    "getter_va": "0x142862be0",
+    "metadata_va": "0x14869f9f8",
+    "name_va": "0x146ef12b0",
+    "function_table_va": "0x146f100b0"
+   },
+   "impl_va": "0x14289b5d0",
+   "mechanism": "resolve world via FUN_14304a500(uRam_1489a1348, world, 1); take world+0x228 viewport client array; first client calls vtable+0xbb0(bool,&out); result written to *param_3; missing world/client -> false",
+   "direct_e8_callers_of_impl": [
+    "0x144d72cc5",
+    "0x144d73a17",
+    "0x144dc08b6",
+    "0x144dc0a64",
+    "0x144dc0d80",
+    "0x144dc0dd1",
+    "0x144dc1099",
+    "0x144dc116c",
+    "0x144e5e852"
+   ],
+   "already_paused_helper": {
+    "va": "0x14288de20",
+    "checks": [
+     "world+0x18c & 0x10 and FUN_142fb51f0(world)==3",
+     "func_0x143059d10",
+     "func_0x142fb5be0 and world+0x18d & 0x20",
+     "FUN_142fb1980 world +0x4a8 and time compare"
+    ],
+    "direct_e8_callers": [
+     "0x144d72cb7",
+     "0x144d73a09",
+     "0x144dc0d72",
+     "0x144dc108b"
+    ]
+   },
+   "is_game_paused": {
+    "exec_va": "0x1428ac750",
+    "getter_va": "0x142866260",
+    "metadata_va": "0x14869f4b8",
+    "name_va": "0x146f02a08",
+    "calls": "FUN_1429fca30(world)"
+   }
+  },
+  "other_pause_callers": {
+   "FUN_144d72c20": "checks already-paused; if paused calls SetGamePaused(pc,false); then calls FUN_142892ed0(..., 1, ...) to resume/enter gameplay",
+   "FUN_144d73970": "checks already-paused; if paused calls SetGamePaused(pc,false); then FUN_142892ed0(..., 1, ...)",
+   "FUN_144e5e7e0": "large UI/script handler with pause restore call at 0x144e5e852 and menu-related strings"
+  },
+  "key_fname_initializers": {
+   "Gamepad_Special_Right": {
+    "fn_va": "0x140fa9770",
+    "string_va": "0x1469d3c70"
+   },
+   "Escape": {
+    "fn_va": "0x140fa8a70",
+    "string_va": "0x1469d37a4"
+   }
+  },
+  "run_script_functions": {
+   "RunSettingMenuScript": {
+    "exec_va": "0x144d36530",
+    "body_va": "0x144dc1620",
+    "watch_string": "SettingMenuOpened wide string UNK_14793ac18 xref at 0x144dc1645"
+   },
+   "RunGameMenuScript": {
+    "exec_va": "0x144d36460",
+    "body_va": "0x144dc1330",
+    "watch_string": "wide string UNK_14793ac00 xref in run_game_menu_script_body.c"
+   }
+  },
+  "linkage_assessment": {
+   "confirmed": [
+    "IA_OpenSettingMenu is mapped in IMC_SettingMenu (Escape, Gamepad_Special_Right, O), has bTriggerWhenPaused=true/bConsumeInput=false, and is configured in DefaultGame.ini lines 528-530.",
+    "BCS_UserSettingsSubsystem::OpenSettingMenu/OpenGameMenu and GameplayStatics::SetGamePaused handlers are confirmed in the shipping exe with full pause/close behavior.",
+    "Close handlers restore pause only when their own open path set pause, preventing accidental unpause of unrelated pause state."
+   ],
+   "not_confirmed": "No direct native xref was found from the cooked IA_OpenSettingMenu / IMC_SettingMenu asset binding into BCS_UserSettingsSubsystem::OpenSettingMenu (asset references are cooked data, not native code pointers). The action-to-handler link is config/cooked-supported and handler-side confirmed, not a direct native xref.",
+   "confidence": "handler chain confirmed_exe; binding->handler direct xref unresolved (blocker carried from p11, substantially narrowed)"
+  }
+ },
+ "replay_semantics": {
+  "ue_engine_replay": {
+   "status": "engine replay machinery present in shipping exe; no evidence of game replay feature",
+   "confirmed_exe": {
+    "ReplaySubsystem": {
+     "registration_va": "0x142d64f50",
+     "size_hex": "0x40",
+     "align": 8,
+     "reflected_methods": [
+      "GetActiveReplayName",
+      "GetReplayCurrentTime",
+      "GetReplayTotalTime",
+      "IsPlaying",
+      "IsRecording",
+      "RequestCheckpoint"
+     ],
+     "reflection_exec_vas": {
+      "GetActiveReplayName": "0x142d9a200",
+      "GetReplayCurrentTime": "0x142d9a350",
+      "GetReplayTotalTime": "0x142d9a3e0",
+      "IsPlaying": "0x142d9a470",
+      "IsRecording": "0x142d9a4c0",
+      "RequestCheckpoint": "0x142d9a530"
+     }
+    },
+    "DemoNetDriver": {
+     "registration_va": "0x1427c1780",
+     "size_hex": "0x1618",
+     "align": 16,
+     "vtable_va": "0x1427f1b50",
+     "ctor_va": "0x1427c6e40",
+     "internal_fn_va": "0x1427f24b0"
+    },
+    "LocalFileNetworkReplayStreaming": {
+     "string_init_fn_va": "0x142374210",
+     "ascii_string_va": "0x146c95230"
+    }
+   },
+   "direct_call_scan": {
+    "ReplaySubsystem_registration_callers": [
+     "0x1428697df",
+     "0x142869806",
+     "0x142d97626",
+     "0x14301a5bf",
+     "0x14301a5e6"
+    ],
+    "ReplaySubsystem_reflected_method_exec_direct_callers": 0,
+    "ReplayStreamFactory_init_direct_callers": 0,
+    "DemoNetDriver_registration_callers": [
+     "0x1423f5cb0",
+     "0x142d61033",
+     "0x142d8ae30",
+     "0x142d8d7b1",
+     "0x142fc19b5"
+    ],
+    "DemoNetDriver_internal_fn_callers": [
+     "0x1427f47fd"
+    ]
+   },
+   "game_use": {
+    "finding": "No game-specific replay config, cooked asset/action, or gameplay caller was found in the shipping exe or committed input/config scans.",
+    "checked": [
+     "p11 analysis/gameplay/boot_sequence.json (0 Replay mentions)",
+     "input_map.json 21 VDF/21 native actions contain no replay action",
+     "committed repo grep/data scans (only generic engine metadata/console variable)",
+     "p46 direct E8 scans of replay method execs and stream init"
+    ],
+    "confidence": "confirmed_exe_presence; no_evidence_of_game_use"
+   }
+  },
+  "host_dgrp_v1": {
+   "definition_status": "project-defined host deterministic replay format, NOT an original game replay format",
+   "source_of_truth": [
+    "docs/replay_format.md",
+    "data/config/replay_version.json",
+    "src/replay/**"
+   ],
+   "magic_ascii": "DGRP",
+   "magic_hex": "44475250",
+   "format_version": 1,
+   "reserved": 0,
+   "end_magic_ascii": "DGRPEND\\u0000",
+   "end_magic_hex": "44475250454e4400",
+   "endianness": "little-endian",
+   "header_fields": [
+    "magic",
+    "format_version",
+    "reserved",
+    "scenario(str u16 len)",
+    "fixed_dt(f64)",
+    "max_fixed_steps_per_frame(u32)",
+    "max_frame_dt(f64)",
+    "stop_on_empty_stack(u8)",
+    "stick_deadzone(f32)",
+    "stick_outer_deadzone(f32)",
+    "stick_as_dpad_threshold(f32)",
+    "trigger_deadzone(f32)",
+    "repeat_delay_frames(u32)",
+    "repeat_interval_frames(u32)",
+    "expected_trace_hash(str u16 len)",
+    "frame_count(u32)",
+    "body_size(u32)",
+    "body_crc32(u32 standard CRC-32 over body only)"
+   ],
+   "event_kinds": [
+    {
+     "id": 1,
+     "enum": "RawKeyboard",
+     "json_kind": "keyboard",
+     "payload": "u64 bits"
+    },
+    {
+     "id": 2,
+     "enum": "RawGamepad",
+     "json_kind": "gamepad",
+     "payload": "u32 buttons, f32 lx/ly/rx/ry/lt/rt, u8 connected"
+    },
+    {
+     "id": 3,
+     "enum": "ActionSet",
+     "json_kind": "action_set",
+     "payload": "u8 set (0 GameControls, 1 SearchControls)"
+    },
+    {
+     "id": 4,
+     "enum": "LogicalAction",
+     "json_kind": "logical",
+     "payload": "u8 action, u8 set, u8 flags(held1/just_pressed2/just_released4/repeated8), u32 held_frames, f32 x/y/magnitude"
+    },
+    {
+     "id": 5,
+     "enum": "CoreEvent",
+     "json_kind": "core_event",
+     "payload": "u32 type (>=1), u8 len (0..32), bytes"
+    }
+   ],
+   "logical_action_order": [
+    "Up",
+    "Down",
+    "Left",
+    "Right",
+    "Confirm",
+    "Cancel",
+    "Menu",
+    "TabLeft",
+    "TabRight",
+    "CameraStick",
+    "MoveStick"
+   ],
+   "action_set_order": [
+    "GameControls",
+    "SearchControls"
+   ],
+   "json_root_keys_exact": [
+    "format",
+    "version",
+    "scenario",
+    "config",
+    "expected_trace_hash",
+    "frames"
+   ],
+   "limits": {
+    "max_frames": 1000000,
+    "max_events_per_frame": 4096,
+    "max_scenario_length": 128,
+    "max_core_event_payload": 32
+   },
+   "validation": "ReplayPlayer/simulation validates derived logical events against raw input timeline; hash_match=no is reported only for expected_trace_hash mismatch (still exit 1 in CLI). Paused frames sample input/freeze simulation. Binary decoder checks magic/version/reserved/CRC/end marker/trailing bytes; JSON parser enforces exact root keys and validation rules.",
+   "golden_vector": {
+    "json": "tests/replay/golden/boot_flow.replay.json",
+    "binary_sha256": "ff9a1543507a17983b0d760d0498d586b835e07e82b97335cb12b03193e4c463",
+    "binary_bytes": 4067,
+    "expected_trace_hash": "daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a",
+    "frames": 69,
+    "events": 109,
+    "paused_frames": 2,
+    "cli_metrics": {
+     "ticks": 94,
+     "events_dispatched": 19,
+     "transitions": 7,
+     "renders": 62,
+     "quit": 1,
+     "stack_empty": 1
+    }
+   },
+   "pause_vector": {
+    "json": "analysis/rev/vectors/p46_pause_frames.replay.json",
+    "scenario": "p46_pause_frames",
+    "frames": 4,
+    "events": 0,
+    "expected_trace_hash": "d8ea74e016583c11829baf227a356e8673ec974e5630c3537bf86e2b1f77cd33",
+    "binary_sha256": "ecfc3cd0a913f0e7a24264cf6f7bd070c4150f5c57dbf59ce6f228a8502b2bf8",
+    "binary_bytes": 233,
+    "cli_metrics": {
+     "ticks": 2,
+     "events": 0,
+     "transitions": 2,
+     "renders": 1,
+     "quit": 0,
+     "stack_empty": 0
+    },
+    "assertion": "paused frames 0 and 2 do not advance simulation; only unpaused frames 1 and 3 advance ticks (total 2 ticks, 2 transitions, 1 render)."
+   }
+  }
+ },
+ "ds4_mapping_proposal": {
+  "status": "complete proposal from shipped VDF/OpenOrbis data preserving all 21 VDF actions; physical PS4 hardware verification pending",
+  "policy": [
+   "Preserve every shipped VDF action and action set mapping; do not invent bindings for unbound controls.",
+   "Use PS4 native dpad/face/options/L1/R1 masks from OpenOrbis and shipped VDF conventions; all digital buttons use Full_Press (no Hold/Chord/Toggle in ps4_controller.vdf).",
+   "Left stick: GameControls digital D-pad source after radial deadzone 0.20/0.95 and per-axis 0.50 threshold (diagonals may assert two directions); SearchControls analog Move (x=(raw-120? formula below), y up).",
+   "Right stick: analog Camera in both action sets; SearchControls also VDF Search_Camera; preserve x right / y up normalization from PS4 sample.",
+   "Options (button_escape, ORBIS_PAD_BUTTON_OPTIONS 0x8): Menu in GameControls and Search_Menu in SearchControls. Native IMC_SettingMenu maps Gamepad_Special_Right to IA_OpenSettingMenu (Escape/O also mapped).",
+   "Unbound controls stay unbound; L2/R2 analog bytes may be preserved but trigger no action and no UI action.",
+   "Use action sets GameControls and SearchControls; menus reuse GameControls (no third menu set). Do not invent a MenuControls set.",
+   "DS4 host hook: Ps4PadLayout -> PadButton neutral mapping; keep DS4 hardware masks in one table shared with host tests."
+  ],
+  "counts": {
+   "action_set_actions": 21,
+   "action_set_bindings": 25,
+   "action_sets": 2,
+   "ds4_mapped_controls": 11,
+   "ds4_physical_disposition": 16,
+   "ds4_unavailable_controls": 1,
+   "ds4_unbound_controls": 9,
+   "logical_actions": 15,
+   "native_only_logical_actions": 4,
+   "source_vdf_bindings_total": 25,
+   "vdf_logical_actions": 11
+  },
+  "mapped_controls": [
+   {
+    "control_id": "cross",
+    "ds4_control": "Cross (south/bottom face button)",
+    "kind": "button",
+    "openorbis_constant": "ORBIS_PAD_BUTTON_CROSS",
+    "openorbis_mask_hex": "0x00004000",
+    "vdf_source": "button_a",
+    "used_by": [
+     "GameControls.Interact",
+     "SearchControls.Search_Interact"
+    ],
+    "ps4_pad_sample_fields": [
+     "buttons"
+    ],
+    "hook_mapping": "Ps4PadLayout::cross (0x00004000) -> PadButton::ButtonA",
+    "confidence": "VDF source button_a is confirmed; button_a = south face button = Cross follows the Steam Input DS4 convention and d07's hook (Ps4PadLayout::cross -> ButtonA); raw native string Gamepad_FaceButton_Bottom corroborates Cross for confirm. Physical press still unverified on PS4 hardware."
+   },
+   {
+    "control_id": "circle",
+    "ds4_control": "Circle (east/right face button)",
+    "kind": "button",
+    "openorbis_constant": "ORBIS_PAD_BUTTON_CIRCLE",
+    "openorbis_mask_hex": "0x00002000",
+    "vdf_source": "button_b",
+    "used_by": [
+     "GameControls.Back",
+     "SearchControls.Search_Back"
+    ],
+    "ps4_pad_sample_fields": [
+     "buttons"
+    ],
+    "hook_mapping": "Ps4PadLayout::circle (0x00002000) -> PadButton::ButtonB",
+    "confidence": "VDF source button_b is confirmed; button_b = east face button = Circle follows the Steam Input DS4 convention (east -> Back/Cancel) and d07's hook (Ps4PadLayout::circle -> ButtonB). Physical press still unverified on PS4 hardware."
+   },
+   {
+    "control_id": "dpad_up",
+    "ds4_control": "D-pad Up",
+    "kind": "button",
+    "openorbis_constant": "ORBIS_PAD_BUTTON_UP",
+    "openorbis_mask_hex": "0x00000010",
+    "vdf_source": "dpad_north",
+    "used_by": [
+     "GameControls.Up",
+     "SearchControls.Search_Up"
+    ],
+    "ps4_pad_sample_fields": [
+     "buttons"
+    ],
+    "hook_mapping": "Ps4PadLayout::up (0x00000010) -> PadButton::DpadNorth",
+    "confidence": "VDF dpad_north is confirmed in dpad groups 3/8; D-pad Up = ORBIS_PAD_BUTTON_UP (0x0010) follows OpenOrbis naming and d07 hook/test. Physical press still unverified on PS4 hardware."
+   },
+   {
+    "control_id": "dpad_down",
+    "ds4_control": "D-pad Down",
+    "kind": "button",
+    "openorbis_constant": "ORBIS_PAD_BUTTON_DOWN",
+    "openorbis_mask_hex": "0x00000040",
+    "vdf_source": "dpad_south",
+    "used_by": [
+     "GameControls.Down",
+     "SearchControls.Search_Down"
+    ],
+    "ps4_pad_sample_fields": [
+     "buttons"
+    ],
+    "hook_mapping": "Ps4PadLayout::down (0x00000040) -> PadButton::DpadSouth",
+    "confidence": "VDF dpad_south is confirmed in dpad groups 3/8; D-pad Down = ORBIS_PAD_BUTTON_DOWN (0x0040) follows OpenOrbis naming and d07 hook/test. Physical press still unverified on PS4 hardware."
+   },
+   {
+    "control_id": "dpad_right",
+    "ds4_control": "D-pad Right",
+    "kind": "button",
+    "openorbis_constant": "ORBIS_PAD_BUTTON_RIGHT",
+    "openorbis_mask_hex": "0x00000020",
+    "vdf_source": "dpad_east",
+    "used_by": [
+     "GameControls.Right",
+     "SearchControls.Search_Right"
+    ],
+    "ps4_pad_sample_fields": [
+     "buttons"
+    ],
+    "hook_mapping": "Ps4PadLayout::right (0x00000020) -> PadButton::DpadEast",
+    "confidence": "VDF dpad_east is confirmed in dpad groups 3/8; D-pad Right = ORBIS_PAD_BUTTON_RIGHT (0x0020) follows OpenOrbis naming and d07 hook/test. Physical press still unverified on PS4 hardware."
+   },
+   {
+    "control_id": "dpad_left",
+    "ds4_control": "D-pad Left",
+    "kind": "button",
+    "openorbis_constant": "ORBIS_PAD_BUTTON_LEFT",
+    "openorbis_mask_hex": "0x00000080",
+    "vdf_source": "dpad_west",
+    "used_by": [
+     "GameControls.Left",
+     "SearchControls.Search_Left"
+    ],
+    "ps4_pad_sample_fields": [
+     "buttons"
+    ],
+    "hook_mapping": "Ps4PadLayout::left (0x00000080) -> PadButton::DpadWest",
+    "confidence": "VDF dpad_west is confirmed in dpad groups 3/8; D-pad Left = ORBIS_PAD_BUTTON_LEFT (0x0080) follows OpenOrbis naming and d07 hook/test. Physical press still unverified on PS4 hardware."
+   },
+   {
+    "control_id": "l1",
+    "ds4_control": "L1 (left shoulder button)",
+    "kind": "button",
+    "openorbis_constant": "ORBIS_PAD_BUTTON_L1",
+    "openorbis_mask_hex": "0x00000400",
+    "vdf_source": "left_bumper",
+    "used_by": [
+     "GameControls.TabLeft",
+     "SearchControls.Search_TabLeft"
+    ],
+    "ps4_pad_sample_fields": [
+     "buttons"
+    ],
+    "hook_mapping": "Ps4PadLayout::l1 (0x00000400) -> PadButton::LeftBumper",
+    "confidence": "VDF switch left_bumper is confirmed in groups 4/9; left_bumper = L1 follows the Steam Input DS4 convention, with ORBIS_PAD_BUTTON_L1 (0x0400) and d07 hook/test. Physical press still unverified on PS4 hardware."
+   },
+   {
+    "control_id": "r1",
+    "ds4_control": "R1 (right shoulder button)",
+    "kind": "button",
+    "openorbis_constant": "ORBIS_PAD_BUTTON_R1",
+    "openorbis_mask_hex": "0x00000800",
+    "vdf_source": "right_bumper",
+    "used_by": [
+     "GameControls.TabRight",
+     "SearchControls.Search_TabRight"
+    ],
+    "ps4_pad_sample_fields": [
+     "buttons"
+    ],
+    "hook_mapping": "Ps4PadLayout::r1 (0x00000800) -> PadButton::RightBumper",
+    "confidence": "VDF switch right_bumper is confirmed in groups 4/9; right_bumper = R1 follows the Steam Input DS4 convention, with ORBIS_PAD_BUTTON_R1 (0x0800) and d07 hook/test. Physical press still unverified on PS4 hardware."
+   },
+   {
+    "control_id": "options",
+    "ds4_control": "OPTIONS (Start/Menu button)",
+    "kind": "button",
+    "openorbis_constant": "ORBIS_PAD_BUTTON_OPTIONS",
+    "openorbis_mask_hex": "0x00000008",
+    "vdf_source": "button_escape",
+    "used_by": [
+     "GameControls.Menu",
+     "SearchControls.Search_Menu"
+    ],
+    "ps4_pad_sample_fields": [
+     "buttons"
+    ],
+    "hook_mapping": "Ps4PadLayout::options (0x00000008) -> PadButton::ButtonEscape",
+    "confidence": "VDF switch button_escape -> Menu is confirmed; button_escape = OPTIONS follows Steam Input's DS4 convention, OpenOrbis ORBIS_PAD_BUTTON_OPTIONS (0x0008) and d07 hook; raw native name Gamepad_Special_Right corroborates the menu/special role. Physical press still unverified on PS4 hardware."
+   },
+   {
+    "control_id": "left_stick",
+    "ds4_control": "Left stick (analog; L3 click is a separate unbound control)",
+    "kind": "stick",
+    "openorbis_constant": null,
+    "openorbis_mask_hex": null,
+    "vdf_source": "left_stick",
+    "used_by": [
+     "GameControls.Up",
+     "GameControls.Down",
+     "GameControls.Left",
+     "GameControls.Right",
+     "SearchControls.Move"
+    ],
+    "ps4_pad_sample_fields": [
+     "left_x",
+     "left_y"
+    ],
+    "hook_mapping": "Ps4PadSample.left_x/left_y -> GamepadState.left_stick (x=(raw-128)/127, y=(128-raw)/127; +x right, +y up)",
+    "confidence": "VDF left-stick roles are confirmed (group 1 digital D-pad in GameControls; group 6 analog Move in SearchControls); OpenOrbis leftStick field and d07 normalization are confirmed in code/tests. Raw byte range, center drift and GameControls threshold feel need PS4 hardware measurement."
+   },
+   {
+    "control_id": "right_stick",
+    "ds4_control": "Right stick (analog; R3 click is a separate unbound control)",
+    "kind": "stick",
+    "openorbis_constant": null,
+    "openorbis_mask_hex": null,
+    "vdf_source": "right_stick",
+    "used_by": [
+     "GameControls.Camera",
+     "SearchControls.Search_Camera"
+    ],
+    "ps4_pad_sample_fields": [
+     "right_x",
+     "right_y"
+    ],
+    "hook_mapping": "Ps4PadSample.right_x/right_y -> GamepadState.right_stick (same normalization as left stick)",
+    "confidence": "VDF right-stick role is confirmed (groups 2/7 analog Camera/Search_Camera); OpenOrbis rightStick field and d07 normalization are confirmed in code/tests. Raw byte range, center drift and camera sensitivity need PS4 hardware validation."
+   }
+  ],
+  "unbound_controls": [
+   {
+    "control_id": "square",
+    "ds4_control": "Square (west/left face button)",
+    "status": "unbound_in_all_shipped_vdfs",
+    "vdf_source": "button_x (VDF input name, never bound)",
+    "openorbis_constant": "ORBIS_PAD_BUTTON_SQUARE",
+    "openorbis_mask_hex": "0x00008000",
+    "ps4_pad_sample_fields": [
+     "buttons"
+    ],
+    "port_policy": "converted by d07 hook for completeness; no VDF/logical action; do not invent a binding"
+   },
+   {
+    "control_id": "triangle",
+    "ds4_control": "Triangle (north/top face button)",
+    "status": "unbound_in_all_shipped_vdfs",
+    "vdf_source": "button_y (VDF input name, never bound)",
+    "openorbis_constant": "ORBIS_PAD_BUTTON_TRIANGLE",
+    "openorbis_mask_hex": "0x00001000",
+    "ps4_pad_sample_fields": [
+     "buttons"
+    ],
+    "port_policy": "converted by d07 hook for completeness; no VDF/logical action; do not invent a binding"
+   },
+   {
+    "control_id": "l3",
+    "ds4_control": "L3 (left stick click)",
+    "status": "unbound_in_all_shipped_vdfs",
+    "vdf_source": "left_stick_click / VDF L3 click (never bound)",
+    "openorbis_constant": "ORBIS_PAD_BUTTON_L3",
+    "openorbis_mask_hex": "0x00000002",
+    "ps4_pad_sample_fields": [
+     "buttons"
+    ],
+    "port_policy": "converted by d07 hook for completeness; no VDF/logical action; do not invent a binding"
+   },
+   {
+    "control_id": "r3",
+    "ds4_control": "R3 (right stick click)",
+    "status": "unbound_in_all_shipped_vdfs",
+    "vdf_source": "right_stick_click / VDF R3 click (never bound)",
+    "openorbis_constant": "ORBIS_PAD_BUTTON_R3",
+    "openorbis_mask_hex": "0x00000004",
+    "ps4_pad_sample_fields": [
+     "buttons"
+    ],
+    "port_policy": "converted by d07 hook for completeness; no VDF/logical action; do not invent a binding"
+   },
+   {
+    "control_id": "l2",
+    "ds4_control": "L2 (analog trigger + digital button bit)",
+    "status": "unbound_in_all_shipped_vdfs",
+    "vdf_source": "left_trigger / VDF L2 (never bound)",
+    "openorbis_constant": "ORBIS_PAD_BUTTON_L2",
+    "openorbis_mask_hex": "0x00000100",
+    "ps4_pad_sample_fields": [
+     "l2"
+    ],
+    "port_policy": "preserve analog trigger byte for future consumers; apply InputConfig trigger deadzone 0.10 only if a future consumer requests it; no VDF action in this port"
+   },
+   {
+    "control_id": "r2",
+    "ds4_control": "R2 (analog trigger + digital button bit)",
+    "status": "unbound_in_all_shipped_vdfs",
+    "vdf_source": "right_trigger / VDF R2 (never bound)",
+    "openorbis_constant": "ORBIS_PAD_BUTTON_R2",
+    "openorbis_mask_hex": "0x00000200",
+    "ps4_pad_sample_fields": [
+     "r2"
+    ],
+    "port_policy": "preserve analog trigger byte for future consumers; apply InputConfig trigger deadzone 0.10 only if a future consumer requests it; no VDF action in this port"
+   },
+   {
+    "control_id": "touchpad_click",
+    "ds4_control": "Touchpad click",
+    "status": "unbound_in_all_shipped_vdfs",
+    "vdf_source": "not referenced by any VDF",
+    "openorbis_constant": "ORBIS_PAD_BUTTON_TOUCH_PAD",
+    "openorbis_mask_hex": "0x00100000",
+    "ps4_pad_sample_fields": [
+     "buttons"
+    ],
+    "port_policy": "not converted to GamepadState (d07 test asserts this); reserved for an optional future menu pointer, disabled by default"
+   },
+   {
+    "control_id": "touchpad_surface",
+    "ds4_control": "Touchpad surface (up to 2 touches)",
+    "status": "unbound_in_all_shipped_vdfs",
+    "vdf_source": "not referenced by any VDF",
+    "openorbis_constant": null,
+    "openorbis_mask_hex": null,
+    "ps4_pad_sample_fields": [],
+    "port_policy": "not polled/mapped by core input; optional future menu-only pointer behind a feature flag (touch resolution from scePadGetControllerInformation); never required for parity"
+   },
+   {
+    "control_id": "motion_gyro_accel",
+    "ds4_control": "Motion sensors (gyroscope orientation/angular velocity + accelerometer)",
+    "status": "unbound_in_all_shipped_vdfs",
+    "vdf_source": "not referenced by any VDF (the StickPadGyro action kind is satisfied by sticks only)",
+    "openorbis_constant": null,
+    "openorbis_mask_hex": null,
+    "ps4_pad_sample_fields": [],
+    "port_policy": "ignored; no motion enable/calibration calls (several Pad.h motion setters are unreversed, Pad.h:39-108); no VDF action"
+   }
+  ],
+  "unavailable_controls": [
+   {
+    "control_id": "share_ps",
+    "ds4_control": "SHARE and PS buttons",
+    "status": "unavailable_via_public_pad_state",
+    "port_policy": "not mapped; PS button is reserved by the system UI, SHARE is not tracked by the pad library"
+   }
+  ],
+  "input_config_defaults": {
+   "repeat_delay_frames": 12,
+   "repeat_interval_frames": 4,
+   "stick_as_dpad_threshold": 0.5,
+   "stick_deadzone": 0.2,
+   "stick_outer_deadzone": 0.95,
+   "trigger_deadzone": 0.1
+  },
+  "input_processing": {
+   "digital_buttons": {
+    "activation": "all PS4 VDF button/stick_digital bindings use the Full_Press activator; generator verifies there are no Hold/Chord/Toggle activators in ps4_controller.vdf",
+    "debounce": "no timer debounce; edge logic and release-based re-arm prevent duplicate confirmation",
+    "sampling": "level sampled once per simulation frame; held/just_pressed/just_released edges computed by InputManager"
+   },
+   "left_stick_as_dpad": {
+    "applied_after_deadzone": true,
+    "conditions": {
+     "down": "post-deadzone y <= -0.50",
+     "left": "post-deadzone x <= -0.50",
+     "right": "post-deadzone x >= +0.50",
+     "up": "post-deadzone y >= +0.50"
+    },
+    "diagonal": "two directions can be active on the same frame (e.g. Up + Right); no 8-way quantization in InputManager",
+    "per_axis": true,
+    "source_ref": "src/input/mappings.cpp:235-258; src/input/mappings.hpp:18-20",
+    "threshold": 0.5
+   },
+   "reference_implementation": "src/input/mappings.hpp (InputConfig), src/input/deadzone.cpp, src/input/ps4_pad_hook.cpp (d07)",
+   "status": "clean-room design/policy aligned with d07; configurable; NOT extracted from original game files",
+   "stick_normalization": {
+    "convention": "+x = right, +y = up; raw byte 0 = left/up, 128 = center, 255 = right/down",
+    "source_refs": [
+     "OpenOrbis include/orbis/_types/pad.h:56-60 (stick), :85-86 (OrbisPadData.leftStick/rightStick)",
+     "src/input/ps4_pad_hook.cpp:6-15, :45-58 (d07 conversion)"
+    ],
+    "x": "clamp((raw_x - 128) / 127.0, -1.0, 1.0)",
+    "y": "clamp((128 - raw_y) / 127.0, -1.0, 1.0)"
+   },
+   "sticks": {
+    "inner_deadzone": 0.2,
+    "left_stick": {
+     "GameControls": "Digital D-pad source (VDF group 1 mode dpad, requires_click=0): after radial deadzone/rescale, per-axis threshold 0.50 selects Up/Down/Left/Right; analog vector is not exposed as Move in this set.",
+     "SearchControls": "Analog Move (VDF group 6 mode joystick_move -> logical MoveStick): continuous post-deadzone x/y and magnitude; no repeat."
+    },
+    "outer_deadzone": 0.95,
+    "rescale": "if |raw| <= 0.20 -> (0,0); if 0.20 < |raw| < 0.95 -> direction * ((|raw| - 0.20) / (0.95 - 0.20)); if |raw| >= 0.95 -> unit direction vector",
+    "right_stick": {
+     "GameControls": "Analog Camera (VDF group 2 mode joystick_move -> logical CameraStick).",
+     "SearchControls": "Analog Camera (VDF group 7 mode joystick_move -> logical CameraStick / VDF Search_Camera)."
+    },
+    "shape": "radial (Euclidean magnitude in the normalized 2D stick plane)",
+    "source_refs": [
+     "src/input/mappings.hpp:13-26 (InputConfig defaults)",
+     "src/input/deadzone.cpp (apply_radial_deadzone)",
+     "sanity check: public OpenOrbis ootk sample default stickDeadzone = 0.2f (samples/_common/ootk/ootk_InputManager.hpp:44) - simple radial magnitude cutoff without angle-aware scaling"
+    ]
+   },
+   "triggers": {
+    "deadzone": 0.1,
+    "normalization": "raw byte / 255.0 -> [0.0, 1.0]",
+    "policy": "copy analogButtons.l2/r2 to left_trigger/right_trigger for future consumers; map no action and never trigger a UI action from a trigger in this port",
+    "rescale_helper": "apply_trigger_deadzone: v <= 0.10 -> 0; else (v - 0.10) / (1 - 0.10); NOT applied by Ps4PadSample -> GamepadState conversion",
+    "source_ref": "src/input/mappings.hpp:21-23; src/input/deadzone.cpp (apply_trigger_deadzone); src/input/ps4_pad_hook.cpp:17-19, :60-61",
+    "vdf_bindings": "none (L2/R2 unbound in every shipped controller VDF)"
+   }
+  },
+  "sticks_summary": [
+   {
+    "native_bindings": [
+     {
+      "action": "IA_Move",
+      "context": "IMC_Search",
+      "modifier_classes": [
+       "InputModifierDeadZone",
+       "InputModifierScalar"
+      ],
+      "semantic": "analog move (left stick)",
+      "trigger_classes": []
+     },
+     {
+      "action": "IA_Select_Up",
+      "context": "IMC_Common",
+      "modifier_classes": [],
+      "semantic": "UI select up",
+      "trigger_classes": []
+     },
+     {
+      "action": "IA_Select_Down",
+      "context": "IMC_Common",
+      "modifier_classes": [],
+      "semantic": "UI select down",
+      "trigger_classes": []
+     },
+     {
+      "action": "IA_Select_Left",
+      "context": "IMC_Common",
+      "modifier_classes": [],
+      "semantic": "UI select left",
+      "trigger_classes": []
+     },
+     {
+      "action": "IA_Select_Right",
+      "context": "IMC_Common",
+      "modifier_classes": [],
+      "semantic": "UI select right",
+      "trigger_classes": []
+     }
+    ],
+    "note": "GameControls: stick-in-D-pad (dpad group sourced from joystick, requires_click=0), producing digital Up/Down/Left/Right. SearchControls: analog Move. Native IMC_Common binds Gamepad_LeftStick_* to IA_Select_* and IMC_Search binds Gamepad_Left2D to IA_Move.",
+    "physical": "Left Stick (analog + digital D-pad in GameControls)",
+    "vdf_analog": [
+     {
+      "action": "Move",
+      "group": "6",
+      "mode": "joystick_move",
+      "preset": "SearchControls"
+     }
+    ],
+    "vdf_digital": [
+     {
+      "action": "Up",
+      "direction": "up",
+      "group": "1",
+      "mode": "dpad",
+      "preset": "GameControls",
+      "settings": {
+       "requires_click": "0"
+      }
+     },
+     {
+      "action": "Down",
+      "direction": "down",
+      "group": "1",
+      "mode": "dpad",
+      "preset": "GameControls",
+      "settings": {
+       "requires_click": "0"
+      }
+     },
+     {
+      "action": "Right",
+      "direction": "right",
+      "group": "1",
+      "mode": "dpad",
+      "preset": "GameControls",
+      "settings": {
+       "requires_click": "0"
+      }
+     },
+     {
+      "action": "Left",
+      "direction": "left",
+      "group": "1",
+      "mode": "dpad",
+      "preset": "GameControls",
+      "settings": {
+       "requires_click": "0"
+      }
+     }
+    ]
+   },
+   {
+    "native_bindings": [
+     {
+      "action": "IA_LookGamepad",
+      "context": "IMC_MainGame",
+      "modifier_classes": [
+       "InputModifierDeadZone",
+       "InputModifierResponseCurveExponential",
+       "InputModifierScalar"
+      ],
+      "semantic": "gameplay camera look (gamepad processed path: deadzone, exp curve, scalar)",
+      "trigger_classes": []
+     },
+     {
+      "action": "IA_Look",
+      "context": "IMC_MainGame",
+      "modifier_classes": [
+       "InputModifierNegate",
+       "InputModifierDeadZone"
+      ],
+      "semantic": "gameplay camera look (gamepad alternate path: Y negated, deadzone)",
+      "trigger_classes": []
+     },
+     {
+      "action": "IA_Look",
+      "context": "IMC_Search",
+      "modifier_classes": [
+       "InputModifierNegate",
+       "InputModifierDeadZone",
+       "BCS_InputModifier_LookSettings"
+      ],
+      "semantic": "search camera look (gamepad: Y negated, deadzone, LookSettings Gamepad)",
+      "trigger_classes": []
+     }
+    ],
+    "note": "Camera / Search_Camera in VDFs (emulated as Gamepad_RightX/Y with deadzone 0.05, invert Y); native IMC_MainGame Gamepad_Right2D feeds IA_LookGamepad and IA_Look; IMC_Search Gamepad_Right2D feeds IA_Look with LookSettings(Gamepad). b19: IA_LookGamepad has zero consumer references in cooked assets and its InputModifierSmooth has zero reflected properties; IA_Look is consumed by BP_Player_Search for the search camera, while the main-game camera consumer remains a native/engine path.",
+    "physical": "Right Stick (analog)",
+    "vdf_analog": [
+     {
+      "action": "Camera",
+      "group": "2",
+      "mode": "joystick_move",
+      "preset": "GameControls"
+     },
+     {
+      "action": "Search_Camera",
+      "group": "7",
+      "mode": "joystick_move",
+      "preset": "SearchControls"
+     }
+    ]
+   }
+  ],
+  "host_action_set_policy": {
+   "default_set": "GameControls",
+   "edge_suppression": "If at least one update has run, set_action_set() suppresses just_pressed/just_released/repeated on the next update (held state carries, held_frames restarts at 1 or 0). Switch before the first update does not suppress first-frame edges.",
+   "hotplug": "On read error or state.connected == 0, call InputManager::update() with an idle frame so held->released edges fire, close/reopen the handle with backoff, and never skip update().",
+   "menu_behavior": "The action manifest defines no third menu set; menus reuse GameControls actions. Do not invent MenuControls actions not present in the VDF.",
+   "native_bridge_hint": "Shipping exe contains ActionSet:%s plus Steam Input settings names; manifests expose only GameControls and SearchControls.",
+   "search_transition": "Call InputManager::set_action_set(ActionSetId::SearchControls) when entering exploration/search mode (VDF SearchControls title_english is 'Exploration'), and switch back to GameControls on exit.",
+   "sets": [
+    "GameControls",
+    "SearchControls"
+   ],
+   "source_ref": "src/input/input_manager.cpp:23-31, :65-77; src/input/input_manager.hpp"
+  },
+  "vdf_action_set_summary": {
+   "action_set_names": [
+    "GameControls",
+    "SearchControls"
+   ],
+   "checks": {
+    "binding_count_matches_source_coverage": true,
+    "binding_masks_match_ds4_disposition": true,
+    "control_map_ids_match_logical_actions": true,
+    "mapped_control_used_by_resolves": true,
+    "ps4_control_masks_match_ds4_disposition": true,
+    "steam_actions_resolve_to_action_sets": true,
+    "vdf_logical_action_consistent_per_logical_action": true
+   },
+   "counts": {
+    "action_set_actions": 21,
+    "action_set_bindings": 25,
+    "action_sets": 2,
+    "ds4_mapped_controls": 11,
+    "ds4_physical_disposition": 16,
+    "ds4_unavailable_controls": 1,
+    "ds4_unbound_controls": 9,
+    "logical_actions": 15,
+    "native_only_logical_actions": 4,
+    "source_vdf_bindings_total": 25,
+    "vdf_logical_actions": 11
+   },
+   "logical_action_ids": [
+    "up",
+    "down",
+    "left",
+    "right",
+    "interact",
+    "back",
+    "menu",
+    "tab_previous",
+    "tab_next",
+    "camera",
+    "move",
+    "ui_common_next",
+    "ui_menu_select",
+    "ui_mouse_move",
+    "debug_toggle_menu"
+   ],
+   "native_only_logical_actions": [
+    "debug_toggle_menu",
+    "ui_common_next",
+    "ui_menu_select",
+    "ui_mouse_move"
+   ],
+   "steam_action_ids": [
+    "GameControls/Back",
+    "GameControls/Camera",
+    "GameControls/Down",
+    "GameControls/Interact",
+    "GameControls/Left",
+    "GameControls/Menu",
+    "GameControls/Right",
+    "GameControls/TabLeft",
+    "GameControls/TabRight",
+    "GameControls/Up",
+    "SearchControls/Move",
+    "SearchControls/Search_Back",
+    "SearchControls/Search_Camera",
+    "SearchControls/Search_Down",
+    "SearchControls/Search_Interact",
+    "SearchControls/Search_Left",
+    "SearchControls/Search_Menu",
+    "SearchControls/Search_Right",
+    "SearchControls/Search_TabLeft",
+    "SearchControls/Search_TabRight",
+    "SearchControls/Search_Up"
+   ],
+   "vdf_logical_action_names": [
+    "CameraStick",
+    "Cancel",
+    "Confirm",
+    "Down",
+    "Left",
+    "Menu",
+    "MoveStick",
+    "Right",
+    "TabLeft",
+    "TabRight",
+    "Up"
+   ]
+  },
+  "openorbis_reference": {
+   "repository": "https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain",
+   "release": "v0.5.4",
+   "commit": "b458dfd9d2f5c40aa249b127c9b9b4488afdc686",
+   "master_crosscheck_commit": "0a1aaf9dd4a92695538bdeb09fb056d06dd11725",
+   "cited_files": {
+    "pad_api": {
+     "path": "include/orbis/Pad.h",
+     "sha256": "aba1a03c45155d6a4a926ee78f3cc8261a270e4254b6d0e4ba81b552e9448c0c",
+     "url": "https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/blob/v0.5.4/include/orbis/Pad.h"
+    },
+    "pad_types": {
+     "path": "include/orbis/_types/pad.h",
+     "sha256": "4b71d30c7f070bd8574c0b9b5d00a876fa7767501aa033fbb67402fa871151fc",
+     "url": "https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/blob/v0.5.4/include/orbis/_types/pad.h"
+    },
+    "pad_docs": {
+     "path": "docs/MD/PS4 Libraries/Pad.md",
+     "sha256": "e1ece4b53955e23a6d8a82c513b8678413c6bd98582e7f16cc5fecc60f9ddaa7",
+     "url": "https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/blob/v0.5.4/docs/MD/PS4%20Libraries/Pad.md"
+    },
+    "sample_controller": {
+     "path": "samples/input/input/controller.cpp",
+     "sha256": "c91c83928d47d04996099d9c34a1eba1f0e37664f303ed556df7be916f5784ca",
+     "url": "https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/blob/v0.5.4/samples/input/input/controller.cpp"
+    },
+    "sample_ootk_cpp": {
+     "path": "samples/_common/ootk/ootk_InputManager.cpp",
+     "sha256": "062f32e53eb17f7c4c62e96db4bed39033e084749216c3b8dbf8af2b98e10b2f",
+     "url": "https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/blob/v0.5.4/samples/_common/ootk/ootk_InputManager.cpp"
+    },
+    "sample_ootk_hpp": {
+     "path": "samples/_common/ootk/ootk_InputManager.hpp",
+     "sha256": "5241cba1ddfa4d74c2050b3c332a7c4725436a96eedbd88344f70f333f88b8bb",
+     "url": "https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/blob/v0.5.4/samples/_common/ootk/ootk_InputManager.hpp"
+    }
+   },
+   "platform_layer": "PS4-only translation unit under src/platform/ps4/ (c05 isolation rule) includes <orbis/Pad.h> and calls the OpenOrbis scePad* API; shared src/input/ never includes PS4 headers. The exact OpenOrbis link library/archive name is not verified by this task (repo only references lib/libkernel.so and lib/libSceVideoOut.so in scripts/ps4/ci/install-openorbis-ci.sh) and must be confirmed in the CI sysroot.",
+   "include": "<orbis/Pad.h> (OpenOrbis v0.5.4; matches samples/_common/ootk/ootk_InputManager.hpp:3)",
+   "api_calls": [
+    {
+     "name": "scePadInit",
+     "prototype": "int32_t scePadInit(void);",
+     "header_ref": "include/orbis/Pad.h:22",
+     "doc_ref": "docs/MD/PS4 Libraries/Pad.md:70-76",
+     "sample_ref": "samples/input/input/controller.cpp:15; samples/_common/ootk/ootk_InputManager.cpp:6-10",
+     "call": "if (scePadInit() != 0) { log error; keep feeding idle frames; retry/disable }",
+     "notes": "Call once at startup after the Pad system module is loaded (c05 runtime rule). Pad.md says 0=success, non-zero=failure; public samples inconsistently test != 0 vs < 0, so treat any non-zero as failure and log the return code."
+    },
+    {
+     "name": "scePadOpen",
+     "prototype": "int32_t scePadOpen(int32_t userID, int32_t type, int32_t index, void *param);",
+     "header_ref": "include/orbis/Pad.h:23",
+     "doc_ref": "docs/MD/PS4 Libraries/Pad.md:78-84",
+     "sample_ref": "samples/input/input/controller.cpp:22-41; samples/_common/ootk/ootk_InputManager.cpp:27-43",
+     "call": "handle = scePadOpen(userId, ORBIS_PAD_PORT_TYPE_STANDARD, 0, nullptr);",
+     "notes": "Resolve userId via sceUserServiceGetInitialUser (sample controller.cpp:27; ootk sample :31) or foreground user when c03/c09 user-service flow exists. ORBIS_PAD_PORT_TYPE_STANDARD == 0 (include/orbis/_types/pad.h:5); sample controller.cpp:35 passes literal 0. index 0 = first standard DualShock 4. Returns negative on failure; keep handle int32_t, retry with backoff on hotplug. scePadGetHandle(userID, controller_type, controller_index) also exists (Pad.h:32, Pad.md:126-132) but Pad.md says it is 'not clear when this is invoked', so use scePadOpen for a deterministic open/close lifecycle."
+    },
+    {
+     "name": "scePadReadState",
+     "prototype": "int32_t scePadReadState(int32_t handle, OrbisPadData *data);",
+     "header_ref": "include/orbis/Pad.h:27",
+     "doc_ref": "docs/MD/PS4 Libraries/Pad.md:102-108",
+     "sample_ref": "samples/input/input/controller.cpp:54; samples/_common/ootk/ootk_InputManager.cpp:46-55, :77-116",
+     "call": "OrbisPadData state{}; if (scePadReadState(handle, &state) == 0) { copy fields } else { treat as disconnected }",
+     "notes": "Zero state before each call (ootk sample does std::memset at :50). The ootk sample reads sticks and analogButtons.l2/r2 from the state filled by scePadReadState (:51 then :83-110), while Pad.md:108 claims scePadReadState 'only reads the button state, not any of the analogue data' - documentation drift. Verify on hardware/CI; if sticks/triggers stay zero, switch to scePadRead(handle, &state, 1) (same fields, batched count 1) without changing the rest of the pipeline."
+    },
+    {
+     "name": "scePadRead",
+     "prototype": "int32_t scePadRead(int32_t handle, OrbisPadData *data, int32_t count);",
+     "header_ref": "include/orbis/Pad.h:26",
+     "doc_ref": "docs/MD/PS4 Libraries/Pad.md:94-100",
+     "sample_ref": "none in public OpenOrbis input/ootk samples",
+     "call": "OrbisPadData state{}; scePadRead(handle, &state, 1);",
+     "notes": "Documented fallback if scePadReadState does not populate analog fields. ORBIS_PAD_MAX_DATA_NUM is 0x40 (include/orbis/_types/pad.h:39); pass count=1 for per-frame state."
+    },
+    {
+     "name": "scePadClose",
+     "prototype": "int32_t scePadClose(int32_t handle);",
+     "header_ref": "include/orbis/Pad.h:25",
+     "doc_ref": "docs/MD/PS4 Libraries/Pad.md:86-92",
+     "sample_ref": "samples/_common/ootk/ootk_InputManager.cpp:14",
+     "call": "if (handle >= 0) { scePadClose(handle); handle = -1; }",
+     "notes": "Call on shutdown and before reopening a dead handle after a disconnect."
+    },
+    {
+     "name": "scePadGetControllerInformation",
+     "prototype": "int32_t scePadGetControllerInformation(int32_t handle, OrbisPadInformation *info);",
+     "header_ref": "include/orbis/Pad.h:30",
+     "doc_ref": "none specific in Pad.md",
+     "sample_ref": "none",
+     "call": "OrbisPadInformation info{}; scePadGetControllerInformation(handle, &info);",
+     "notes": "Optional startup diagnostic: log stickDeadzoneL/R, connectionType, deviceClass, touchpadDensity and touchResolutionX/Y (include/orbis/_types/pad.h:121-132). Do not replace InputConfig deadzones with these values without hardware evidence."
+    },
+    {
+     "name": "scePadSetVibration",
+     "prototype": "int32_t scePadSetVibration(int32_t handle, const OrbisPadVibeParam *param);",
+     "header_ref": "include/orbis/Pad.h:34",
+     "doc_ref": "docs/MD/PS4 Libraries/Pad.md:142-148",
+     "sample_ref": "none",
+     "call": "optional: OrbisPadVibeParam vibe{lg, sm}; scePadSetVibration(handle, &vibe);",
+     "notes": "Optional output feature only; no VDF action triggers rumble in this port. OrbisPadVibeParam fields are lgMotor/smMotor (uint8) in _types/pad.h:108-111; Pad.md:64-68 calls them largeMotor/smallMotor (doc drift, trust the header). Stop with {0,0} on disconnect/shutdown. Value range is not documented in Pad.md; treat as unverified."
+    },
+    {
+     "name": "scePadSetLightBar",
+     "prototype": "int32_t scePadSetLightBar(int32_t handle, OrbisPadColor *inputColor);",
+     "header_ref": "include/orbis/Pad.h:29",
+     "doc_ref": "docs/MD/PS4 Libraries/Pad.md:118-124",
+     "sample_ref": "none",
+     "call": "optional: OrbisPadColor color{r,g,b,a}; scePadSetLightBar(handle, &color);",
+     "notes": "Optional cosmetic output (e.g. neutral player color); OrbisPadColor {r,g,b,a} per _types/pad.h:100-106. Reset with scePadResetLightBar(handle) (Pad.h:28) on shutdown. No VDF binding."
+    }
+   ],
+   "frame_flow": [
+    "Startup: load/ensure Pad system module; call scePadInit(); get userId (sceUserServiceGetInitialUser); call scePadOpen(userId, ORBIS_PAD_PORT_TYPE_STANDARD, 0, nullptr); handle < 0 => log and retry with backoff while feeding idle frames.",
+    "Each simulation frame on the main thread: OrbisPadData state{}; call scePadReadState(handle, &state); if return != 0 or state.connected == 0 => sample.connected = false, close/reopen after threshold, and still call InputManager::update() with an idle frame.",
+    "If read OK: copy state.buttons, state.leftStick.x/.y, state.rightStick.x/.y, state.analogButtons.l2/.r2 (NOT state.l2/.r2), state.connected into dg::input::Ps4PadSample.",
+    "Call dg::input::ps4_pad_sample_to_gamepad(sample) -> RawInputFrame.gamepad -> InputManager::update(raw). Do not apply deadzone/threshold a second time in platform code.",
+    "Switch action set only at gameplay/search mode boundaries (InputManager::set_action_set); suppress edges on the switch frame by d07 behavior.",
+    "Shutdown: optional vibration {0,0} / lightbar reset, then scePadClose(handle)."
+   ],
+   "hotplug_and_disconnect": [
+    "A failed read or connected == 0 produces an idle sample; never skip InputManager::update(), so held buttons release cleanly and all just_released edges fire.",
+    "After a failed read/open, close the stale handle and retry scePadOpen with a small backoff (e.g. every 60 frames / 1 s at 60 FPS); log once per state transition.",
+    "Only slot index 0 (first standard pad) is modeled; multiple controllers would require extending RawInputFrame/InputManager in a future task."
+   ],
+   "optional_outputs": {
+    "vibration": "Optional only; no VDF action; OrbisPadVibeParam{lgMotor,smMotor} via scePadSetVibration; zero motors on disconnect/shutdown.",
+    "lightbar": "Optional cosmetic/player color via scePadSetLightBar(OrbisPadColor{r,g,b,a}); reset with scePadResetLightBar on shutdown.",
+    "touchpad_gyro": "Not required; touchpad/gyro/accel fields are returned in OrbisPadData but unbound by VDF and ignored by the core mapping."
+   },
+   "corrections_to_existing_d07_docs": [
+    "docs/input_ps4_hookup.md adapter sketch uses ScePadData/SCE_PAD_PORT_TYPE_STANDARD and data.l2/data.r2. Public OpenOrbis v0.5.4 uses OrbisPadData, ORBIS_PAD_PORT_TYPE_STANDARD (0), and state.analogButtons.l2/.r2; fix the sketch before compiling it in CI.",
+    "The sketch includes <pad.h>; OpenOrbis sample includes <orbis/Pad.h>. Verify the include prefix in the CI sysroot.",
+    "Pad.md:108 says scePadReadState does not read analogue data, but OpenOrbis samples use it for buttons + analog; hardware/CI must settle this and fall back to scePadRead(handle,&state,1) if needed.",
+    "d07 Ps4PadLayout masks and Ps4PadSample conversion match OpenOrbis v0.5.4 headers in this review; no mask override is needed for v0.5.4."
+   ],
+   "hardware_verification_required": [
+    "Compile the PS4 adapter in the pinned OpenOrbis v0.5.4 CI sysroot (c01/c03) and resolve any stub/link differences.",
+    "On real hardware, verify: Cross/Circle/Options -> Confirm/Cancel/Menu; D-pad; left stick dpad directions in GameControls; left stick analog Move in SearchControls; right stick Camera in both sets.",
+    "Measure raw stick byte range, center drift and trigger byte range; confirm 0.20/0.95 and 0.50 thresholds feel acceptable or tune InputConfig.",
+    "Confirm whether scePadReadState fills analog sticks/triggers on the pinned firmware; otherwise switch to scePadRead(handle,&state,1).",
+    "Confirm OPTIONS press arrives in state.buttons & 0x00000008 and that VDF button_escape physical correspondence is correct."
+   ]
+  },
+  "hardware_and_sdk_status": {
+   "vdf_extraction": "verified against original cache by this generator",
+   "ds4_mapping": "complete for all 21 VDF actions with bitmasks/API fields and citations",
+   "openorbis_headers": "read from public OpenOrbis v0.5.4; constants cross-checked against d07 tests/headers",
+   "hardware_and_sdk_compile": "NOT run in c07: no PS4 hardware and no OpenOrbis compile on this Windows host; see implementation.hardware_verification_required"
+  },
+  "blockers": [
+   {
+    "id": "ps4_hardware_pad_verification",
+    "status": "blocker",
+    "detail": "No PS4 hardware/SDK run was performed on this Windows host; physical DS4 masks/presses pending PS4 CI/hardware."
+   },
+   {
+    "id": "move_mouse_enum_0_name",
+    "status": "minor_open",
+    "detail": "UINavSettings CDO writes raw byte 0 at +0x4c MoveMouseToButtonPosition; DefaultUINavSettings.ini overrides it to Position_Center, so the enum name for 0 is not independently proved."
+   }
+  ]
+ },
+ "vectors": {
+  "manifest_path": "analysis/rev/input_vectors.json",
+  "verifier_path": "tools/rev/verify_input_dossier.py",
+  "golden": {
+   "json_path": "tests/replay/golden/boot_flow.replay.json",
+   "binary_sha256": "ff9a1543507a17983b0d760d0498d586b835e07e82b97335cb12b03193e4c463",
+   "binary_bytes": 4067,
+   "expected_trace_hash": "daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a"
+  },
+  "pause_vector": {
+   "json_path": "analysis/rev/vectors/p46_pause_frames.replay.json",
+   "binary_sha256": "ecfc3cd0a913f0e7a24264cf6f7bd070c4150f5c57dbf59ce6f228a8502b2bf8",
+   "binary_bytes": 233,
+   "expected_trace_hash": "d8ea74e016583c11829baf227a356e8673ec974e5630c3537bf86e2b1f77cd33"
+  },
+  "repeat_fixture_count": 7,
+  "negative_codec_case_count": 14
+ },
+ "blockers_and_followups": [
+  {
+   "id": "config_to_native_handler_direct_xref",
+   "status": "blocker_narrowed",
+   "confidence": "handler confirmed_exe; asset->handler xref unresolved",
+   "summary": "Config/cooked assets confirm IA_OpenSettingMenu -> IMC_SettingMenu (Escape/OPTIONS/O) with bTriggerWhenPaused=true; native handlers OpenSettingMenu/OpenGameMenu/SetGamePaused and close/unpause chains are now decompiled and confirmed. No direct native xref links the cooked asset reference to the native handler; runtime probe or asset-reference xref in native code would close it.",
+   "next_probe": "Runtime-probe key press with Windows debugger breakpoint on OpenSettingMenu body 0x144dc0e80 while IMC_SettingMenu is active, or find a native code reference to the BCS_DeveloperSettings_UserSettings OpenSettingMenuAction soft object property."
+  },
+  {
+   "id": "ps4_hardware_pad_verification",
+   "status": "blocker",
+   "confidence": "confirmed_mapping_from_vdf_openorbis; hardware pending",
+   "summary": "DS4 mapping proposal is complete from shipped VDF/OpenOrbis headers but not compiled/run on PS4 hardware.",
+   "next_probe": "Compile pad sampler and run on PS4 CI/hardware to confirm ScePadData button masks and analog ranges."
+  },
+  {
+   "id": "host_repeat_timing_migration",
+   "status": "follow_up",
+   "confidence": "confirmed_exe_vs_host_mismatch",
+   "summary": "Original UINavPCComponent repeats directional navigation after 0.5 s hold then every 0.15 s (f32 subtraction). Host InputManager still uses 12/4 frame defaults (0.2 s / 0.0667 s at 60 Hz).",
+   "next_probe": "Update host menu/navigation consumer timing or add configurable seconds-based UINav repeat policy in a UI/navigation or input task."
+  },
+  {
+   "id": "move_mouse_enum_0_name",
+   "status": "minor_open",
+   "confidence": "confirmed_raw_byte_0",
+   "summary": "MoveMouseToButtonPosition CDO byte 0 is overridden by ini Position_Center; enum name unresolved.",
+   "next_probe": "Dump UINavSettings usmap enum values or read property at runtime."
+  },
+  {
+   "id": "ue_replay_game_usage",
+   "status": "resolved_as_no_evidence",
+   "confidence": "confirmed_exe_presence_no_game_use",
+   "summary": "UE ReplaySubsystem/DemoNetDriver/LocalFileNetworkReplayStreaming are registered engine machinery (0 reflected-method direct callers, 0 stream-factory callers) and no game config/asset/action uses replay. Host DGRP v1 is project-defined, not original replay.",
+   "next_probe": "None unless future evidence finds a gameplay reference to ReplaySubsystem/DemoNetDriver; if so, re-open with that xref."
+  }
+ ],
+ "p11_cross_check": {
+  "peer_task": "p11 (agent-45)",
+  "compared_documents": [
+   "docs/gameplay/input_recovered.md",
+   "analysis/gameplay/input_recovered.json (read from peer branch/temp copy; not edited by p46)"
+  ],
+  "agreement": [
+   "2 VDF action sets / 21 VDF actions / 25 bindings; 21 native actions (13 gameplay + 8 UINav) / 7 contexts / 83 mappings",
+   "UINav defaults 0.5 s / 0.15 s, cooldown 0.2, analog change threshold 0.1, host 12/4 mismatch",
+   "UE replay presence without gameplay use; DGRP v1 project-defined",
+   "DS4 mapping counts 11 mapped / 9 unbound / 1 unavailable"
+  ],
+  "p46_contribution": "Resolved p11's native pause-handler blocker substantially by decompiling OpenSettingMenu/OpenGameMenu/SetGamePaused/close handlers and callers; added independent vectors, verifier, and DS4 proposal dossier.",
+  "remaining_p11_mismatch": "p11 calls native pause handler unresolved as of its report; p46 supplies the handler chain addresses above while retaining the narrower asset->handler xref blocker."
+ }
+}

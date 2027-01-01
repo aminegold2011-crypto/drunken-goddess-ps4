@@ -1,10 +1,11 @@
-# Bar runtime adapter and r15 hook contract (r16)
+# Bar runtime adapter and session hook contract
 
 `dg::gameplay::bar_runtime` (`src/gameplay/bar_runtime.h`, static library
 `dg_bar_runtime`, alias `dg::gameplay::bar_runtime`) is the integration layer
-between the x05 gameplay JSON datasets in `data/gameplay/` and the g01 rule
-module in `src/gameplay/bar_rules.h`. It contains no game formulas: every rule
-decision is delegated to g01 and every returned event is forwarded unchanged.
+between the x05 gameplay JSON datasets in `data/gameplay/` and the bar_rules
+module in `src/gameplay/bar_rules.h` (g01 is the legacy task alias). It contains
+no game formulas: every rule decision is delegated to bar_rules and every
+returned event is forwarded unchanged.
 
 ## Data loading and validation
 
@@ -20,9 +21,9 @@ bridge. On failure it returns `false` with a `file: path: detail` message and
 leaves the output bundle untouched. `BarDataBundle` owns a stable string pool so
 all `std::string_view` fields in its `RulesCatalog` survive moves.
 
-Three g01 fields are absent from x05 (they originate in b09/e08 extracts) and
-are bridged from g01 `default_catalog()` by stable key, failing closed if a
-reference has no default entry:
+Three bar_rules fields are absent from x05 (they originate in b09/e08 extracts)
+and are bridged from bar_rules `default_catalog()` by stable key, failing closed
+if a reference has no default entry:
 
 1. `SkillEffectRef::param / param2 / has_param` (matched by skill id + kind +
    rank + effect index + effect class).
@@ -65,15 +66,20 @@ halves `ctx.fam_intoxication` when rule 0006 applies), `advance_fam_rule_gauge`,
 and `draw_random_skill` consume the caller's `bar::RandomSource`; the adapter
 never owns or seeds an RNG.
 
-## r15 contract (v1)
+## Session hook contract (v1) (legacy r15 wording; authoritative comment in `src/gameplay/bar_runtime.h`)
 
 The authoritative contract lives above `BarRuntimeState` in
 `src/gameplay/bar_runtime.h`; summary:
 
 1. Load data once; false from `load_bar_data` is a fatal data error.
-2. Provide `hooks.classify_drink` before `build_turn_glasses()`. Without it g01
-   returns `ok=false, unresolved_id="U01"` unchanged. Hooks U02..U14 are
-   optional pass-throughs.
+2. No hook is needed for strong/weak classification: U01 is resolved
+   (`Alcohol >= 4` at `0x144df2217`), `RuleHooks` has no `classify_drink`, and
+   `build_turn_glasses()` uses `drink_strength()` directly. Optional
+   pass-through hooks are the 9 `ActiveBlocked` bindings:
+   `resolve_transform` (U03), `fam_activation_halve` (U04),
+   `resolve_alcohol_delta` (U05), `evaluate_bust` (U06/U21),
+   `effective_rank_thresholds` (U07), `draw_weight` (U08), `fam_rule_weight`
+   (U09), `fam_rule_trigger` (U12), `sample_drinks` (U14).
 3. r15 owns scene flow, input, save/load and progression; `BarRuntime` owns bar
    rule state. Copy session values into `state().ctx` before calls and read back
    ctx/state after calls.
@@ -87,8 +93,12 @@ The authoritative contract lives above `BarRuntimeState` in
 8. For each `resolve_skill_use(...).buff_cards_to_add` entry call
    `add_buff_card(skill_id)`; call `tick_buff_cards()` at the turn boundary
    chosen by r15.
-9. No unresolved mechanic is guessed: `unresolved_id` values (U01..U24) and
-   g01 hook-dependent reference values are returned verbatim.
+9. No unresolved mechanic is guessed: `unresolved_id` values are limited to the
+   16 unresolved ids (`U03`, `U04`, `U05`, `U06`, `U07`, `U08`, `U09`, `U12`,
+   `U14`, `U16`, `U17`, `U18`, `U19`, `U20`, `U21`, `U24`); resolved ids (`U01`,
+   `U02`, `U10`, `U11`, `U13`, `U15`, `U22`, `U23`) are not returned as
+   `unresolved_id`. Bar-rules hook-dependent reference values are returned
+   verbatim.
 
 ## Dataset fingerprints
 
@@ -112,3 +122,16 @@ comparison, hooks/RNG/event-log discipline, bar flow (bottles, Fam selection and
 activation, gauge, glass resolution, bust/Last Call, Femme's Blessing), skills,
 buff cards, draw, levels and key items. Tests use only a temporary copy of the
 eight JSON files for mutation cases; no game binaries are required.
+`RuleHooks::classify_drink` was removed (it is not part of the 9 pass-through
+hooks); hook tests instead exercise the remaining `fam_activation_halve` (U04).
+
+Related rule/parity checks:
+
+- `dg_bar_rules_tests` (`tests/test_bar_rules.cpp` 18 `DG_TEST` +
+  `tests/test_bar_rule_vectors.cpp` 1 `DG_TEST`, 19 test cases): 159 p39
+  vectors + 472 p04 vectors across 66 functions, blocker register and
+  removed-hook assertions.
+- p14 parity corpus (merged on `agent-20/p15` from agent-26 helper work):
+  `python tools\gameplay\p15_bar_parity.py check` pins 472 bar-rule + 46
+  state-machine vectors under `tools/parity/goldens/p15/`; observed result
+  `PASS ... entries=2 passed=2 compared=520 mismatches=0`.

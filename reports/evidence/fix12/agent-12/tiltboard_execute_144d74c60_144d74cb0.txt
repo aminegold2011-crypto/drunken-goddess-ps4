@@ -1,0 +1,33 @@
+
+C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe:     file format pei-x86-64
+
+
+Disassembly of section .text:
+
+0000000144d74c60 <.text+0x4d73c60>:
+   144d74c60:	40 53                	rex push %rbx
+   144d74c62:	48 83 ec 20          	sub    $0x20,%rsp
+   144d74c66:	48 8b d9             	mov    %rcx,%rbx
+   144d74c69:	e8 d2 1a fe ff       	call   0x144d56740
+   144d74c6e:	48 85 c0             	test   %rax,%rax
+   144d74c71:	74 34                	je     0x144d74ca7
+   144d74c73:	48 8b c8             	mov    %rax,%rcx
+   144d74c76:	e8 25 20 fe ff       	call   0x144d56ca0
+   144d74c7b:	48 85 c0             	test   %rax,%rax
+   144d74c7e:	74 27                	je     0x144d74ca7
+   144d74c80:	48 8b 88 a8 02 00 00 	mov    0x2a8(%rax),%rcx
+   144d74c87:	48 85 c9             	test   %rcx,%rcx
+   144d74c8a:	74 1b                	je     0x144d74ca7
+   144d74c8c:	80 bb 98 00 00 00 00 	cmpb   $0x0,0x98(%rbx)
+   144d74c93:	74 0d                	je     0x144d74ca2
+   144d74c95:	e8 a6 e2 0c 00       	call   0x144e42f40
+   144d74c9a:	32 c0                	xor    %al,%al
+   144d74c9c:	48 83 c4 20          	add    $0x20,%rsp
+   144d74ca0:	5b                   	pop    %rbx
+   144d74ca1:	c3                   	ret
+   144d74ca2:	e8 09 dc 0c 00       	call   0x144e428b0
+   144d74ca7:	32 c0                	xor    %al,%al
+   144d74ca9:	48 83 c4 20          	add    $0x20,%rsp
+   144d74cad:	5b                   	pop    %rbx
+   144d74cae:	c3                   	ret
+   144d74caf:	cc                   	int3

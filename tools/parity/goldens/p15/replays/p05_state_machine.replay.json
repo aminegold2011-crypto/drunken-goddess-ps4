@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "python3",
+    "tools/gameplay/p15_bar_parity.py",
+    "emit",
+    "--kind",
+    "p05",
+    "--replay",
+    "{replay}",
+    "--out",
+    "{out}",
+    "--repo",
+    "{repo}"
+  ],
+  "description": "p15 helper model replay for the 46 recovered p05 state-machine trace vectors; command producer runs the committed Python trace simulator and emits dg-parity-trace-v1 JSONL for diffing against the recovered golden trace.",
+  "id": "p15.p05_bar_state_machine",
+  "producer": "command",
+  "scenario": "p05_bar_state_machine",
+  "schema": "dg-parity-replay-v1",
+  "screens": [
+    "boot",
+    "title",
+    "bar_round",
+    "other"
+  ],
+  "session": "p15.p05_bar_state_machine",
+  "tick_rate": 60,
+  "ticks": 47
+}

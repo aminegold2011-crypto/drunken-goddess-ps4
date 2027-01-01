@@ -1,0 +1,31 @@
+Owner base origin/agent-31/fix12 e2019bb3 clean worktree build (C:\dgps4-a22\work\fix12_agent22\owner_clean)
+Commit: e2019bb368bbc7bafa36161aa157658d698625ba
+
+== dg_gameplay_session_tests ==
+    FAIL C:/dgps4-a22/work/fix12_agent22/owner_clean/tests/gameplay/test_story_script_runner.cpp:514: with_runner.trace.size() == static_cast<std::size_t>(562) (got 568 vs 562)
+    FAIL C:/dgps4-a22/work/fix12_agent22/owner_clean/tests/gameplay/test_story_script_runner.cpp:515: with_runner.trace_hash == std::string("0518e3a233655d38") (got aa251774ca587d40 vs 0518e3a233655d38)
+    FAIL C:/dgps4-a22/work/fix12_agent22/owner_clean/tests/gameplay/test_main_game_session_scenario.cpp:84: first.trace.size() == static_cast<std::size_t>(562) (got 568 vs 562)
+    FAIL C:/dgps4-a22/work/fix12_agent22/owner_clean/tests/gameplay/test_main_game_session_scenario.cpp:85: second.trace.size() == static_cast<std::size_t>(562) (got 568 vs 562)
+    FAIL C:/dgps4-a22/work/fix12_agent22/owner_clean/tests/gameplay/test_main_game_session_scenario.cpp:101: first.trace_hash == std::string("0518e3a233655d38") (got aa251774ca587d40 vs 0518e3a233655d38)
+    FAIL C:/dgps4-a22/work/fix12_agent22/owner_clean/tests/gameplay/test_main_game_session_scenario.cpp:114: first.trace_text.compare(first.trace_text.size() - last_line.size(), last_line.size(), last_line) == 0
+    FAIL C:/dgps4-a22/work/fix12_agent22/owner_clean/tests/gameplay/test_main_game_session_scenario.cpp:172: scenario_has(first, "victory_coin", "BustBartender", "base=0 coins=0 resolved=true")
+    FAIL C:/dgps4-a22/work/fix12_agent22/owner_clean/tests/gameplay/test_main_game_session_scenario.cpp:174: scenario_has(first, "add_coin", "BustBartender", "amount=0 coin=0->0")
+    FAIL C:/dgps4-a22/work/fix12_agent22/owner_clean/tests/gameplay/test_main_game_session_scenario.cpp:199: other_seed.trace.size() == static_cast<std::size_t>(562) (got 568 vs 562)
+    FAIL C:/dgps4-a22/work/fix12_agent22/owner_clean/tests/gameplay/test_main_game_session_scenario.cpp:203: other_seed.trace_hash == std::string("41db792585b3d4c9") (got 11582cb9482299e1 vs 41db792585b3d4c9)
+[ FAIL ] fix12_full_round_scenario_executes_decoded_scripts_via_story_runner (2 failed checks)
+[ FAIL ] r15_full_round_scenario_golden (8 failed checks)
+Summary: 36/38 tests passed, 10 failed checks
+
+== dg_ps4_runtime_engine_tests ==
+FAIL C:/dgps4-a22/work/fix12_agent22/owner_clean/tests/ps4_app/test_runtime_engine.cpp:195: status.gameplay_trace_hash == std::string("0518e3a233655d38")
+  actual:   aa251774ca587d40
+  expected: 0518e3a233655d38
+dg_ps4_runtime_engine_tests: 1 failure(s)
+
+== dg_ps4_runtime_real_flow_tests ==
+FAIL C:/dgps4-a22/work/fix12_agent22/owner_clean/tests/ps4_app/test_runtime_real_flow.cpp:380: round.trace.size() == 562
+[real-flow] boot=Title boot_writes=2 flow_final=gameplay score=30 pause_opens=1 settings_opens=1 round_hash=aa251774ca587d40 search_result=2 save_loads=1 telemetry_coverage=9/9
+dg_ps4_runtime_real_flow_tests: 1 failure(s)
+
+== dg_playthrough (owner clean build) ==
+ok=1 records=741 body_records=739 final_tick=2674 final_screen=load sha256=f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926

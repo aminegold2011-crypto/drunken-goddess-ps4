@@ -128,9 +128,8 @@ bar::CardRequirement BarRuntime::evaluate_card_requirement(int skill_id) const {
       state_.ctx.player_alcohol_max, state_.active_fam_rule_id, hooks_);
 }
 
-bar::SkillRankParameters BarRuntime::rank_parameters(
-    int skill_id, int rank, std::string_view* unresolved_id) const {
-  return bar::rank_parameters(catalog(), skill_id, rank, unresolved_id);
+bar::SkillRankParameters BarRuntime::rank_parameters(int skill_id, int rank) const {
+  return bar::rank_parameters(catalog(), skill_id, rank);
 }
 
 bar::SkillUseOutcome BarRuntime::resolve_skill_use(

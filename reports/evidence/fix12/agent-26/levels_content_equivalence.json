@@ -1,0 +1,36 @@
+{
+  "canonical_sans_source_bytes": 31168,
+  "canonical_sans_source_equal": true,
+  "canonical_sans_source_sha256": "0a7fba89710ccd25171b8242073e064847996cf96359c7abbaaa0964657a9f90",
+  "new_bytes": 31352,
+  "new_ref": "HEAD:data/gameplay/levels.json (working tree unchanged vs HEAD)",
+  "new_sha256": "51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e",
+  "new_source": {
+    "censusSha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+    "extractedIndexSha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+  },
+  "new_top_level_keys": [
+    "counts",
+    "data",
+    "generator",
+    "schema",
+    "schemaVersion",
+    "source"
+  ],
+  "old_bytes": 31352,
+  "old_ref": "393df311^:data/gameplay/levels.json",
+  "old_sha256": "a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c",
+  "old_source": {
+    "censusSha256": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+    "extractedIndexSha256": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad"
+  },
+  "old_top_level_keys": [
+    "counts",
+    "data",
+    "generator",
+    "schema",
+    "schemaVersion",
+    "source"
+  ],
+  "only_source_changed": true
+}

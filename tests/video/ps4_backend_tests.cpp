@@ -1,21 +1,28 @@
 // Host tests for PS4 decode backend selection, FFmpeg hook contract/config,
 // the heap VideoOut allocator, the Ps4VideoOutUploader lifecycle and the
 // mirror of OpenOrbis VideoOut struct layouts/constants.
+#include <algorithm>
 #include <array>
+#include <chrono>
+#include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <cstdlib>
+#include <filesystem>
 #include <limits>
 #include <memory>
 #include <string>
 #include <vector>
 
+#include "mp4_demuxer.h"
 #include "ps4_decode_hook.h"
 #include "ps4_ffmpeg_hook.h"
+#include "ps4_openh264_hook.h"
 #include "ps4_timing.h"
 #include "ps4_video_decoder_selection.h"
 #include "ps4_video_test_support.h"
 #include "ps4_videoout.h"
+#include "video_convert.h"
 
 namespace {
 using namespace dg::video;
@@ -82,6 +89,8 @@ void testPs4DecoderSelectionPolicy() {
   CHECK(std::string(ps4DecodeBackendName(Ps4DecodeBackend::Auto)) == "auto");
   CHECK(std::string(ps4DecodeBackendName(Ps4DecodeBackend::SoftwareFfmpeg)) ==
         "software-ffmpeg");
+  CHECK(std::string(ps4DecodeBackendName(Ps4DecodeBackend::SoftwareOpenH264)) ==
+        "software-openh264");
   CHECK(std::string(ps4DecodeBackendName(Ps4DecodeBackend::HardwareVideodec2)) ==
         "hardware-videodec2");
   CHECK(std::string(ps4DecodeBackendName(Ps4DecodeBackend::AvPlayer)) ==
@@ -91,6 +100,7 @@ void testPs4DecoderSelectionPolicy() {
 
   Ps4VideoBackendAvailability none;
   none.softwareDetail = "sw-detail";
+  none.softwareOpenH264Detail = "oh-detail";
   none.hardwareDetail = "hw-detail";
   none.avPlayerDetail = "av-detail";
 
@@ -101,7 +111,7 @@ void testPs4DecoderSelectionPolicy() {
   CHECK(!sel.usedFallback);
   CHECK(contains(sel.reason, "no PS4 decode backend available"));
 
-  // Auto with software only -> software.
+  // Auto with software only -> software (FFmpeg preferred when both exist).
   Ps4VideoBackendAvailability sw = none;
   sw.softwareFfmpeg = true;
   sel = selectPs4DecodeBackend(Ps4DecodeBackend::Auto, sw, true);
@@ -111,8 +121,25 @@ void testPs4DecoderSelectionPolicy() {
   CHECK(contains(sel.reason, "sw-detail"));
   CHECK(contains(sel.reason, "hw-detail"));
 
+  // Auto with only the self-contained OpenH264 subset -> OpenH264.
+  Ps4VideoBackendAvailability oh = none;
+  oh.softwareOpenH264 = true;
+  sel = selectPs4DecodeBackend(Ps4DecodeBackend::Auto, oh, true);
+  CHECK(sel.backend == Ps4DecodeBackend::SoftwareOpenH264);
+  CHECK(!sel.usedFallback);
+  CHECK(contains(sel.reason, "auto selected software-openh264"));
+  CHECK(contains(sel.reason, "oh-detail"));
+  CHECK(contains(sel.reason, "hw-detail"));
+
+  // Auto with both software decoders keeps FFmpeg first (c09 primary).
+  Ps4VideoBackendAvailability swBoth = sw;
+  swBoth.softwareOpenH264 = true;
+  sel = selectPs4DecodeBackend(Ps4DecodeBackend::Auto, swBoth, true);
+  CHECK(sel.backend == Ps4DecodeBackend::SoftwareFfmpeg);
+
   // Auto prefers hardware only when it is actually available.
   Ps4VideoBackendAvailability both = sw;
+  both.softwareOpenH264 = true;
   both.hardwareVideodec2 = true;
   sel = selectPs4DecodeBackend(Ps4DecodeBackend::Auto, both, true);
   CHECK(sel.backend == Ps4DecodeBackend::HardwareVideodec2);
@@ -140,6 +167,19 @@ void testPs4DecoderSelectionPolicy() {
                  "built/available"));
   CHECK(contains(sel.reason, "sw-detail"));
 
+  // Explicit OpenH264 request never upgrades or switches to FFmpeg/hardware.
+  sel = selectPs4DecodeBackend(Ps4DecodeBackend::SoftwareOpenH264, both, true);
+  CHECK(sel.backend == Ps4DecodeBackend::SoftwareOpenH264);
+  CHECK(!sel.usedFallback);
+  CHECK(contains(sel.reason, "explicit software-openh264 request is available"));
+  CHECK(contains(sel.reason, "oh-detail"));
+  sel = selectPs4DecodeBackend(Ps4DecodeBackend::SoftwareOpenH264, sw, true);
+  CHECK(sel.backend == Ps4DecodeBackend::Unavailable);
+  CHECK(contains(sel.reason,
+                 "software-openh264 decoder was requested but is not "
+                 "built/available"));
+  CHECK(contains(sel.reason, "oh-detail"));
+
   // Explicit hardware request succeeds when available.
   sel = selectPs4DecodeBackend(Ps4DecodeBackend::HardwareVideodec2, both,
                                false);
@@ -149,19 +189,34 @@ void testPs4DecoderSelectionPolicy() {
 
   // Hardware unavailable + software available -> configurable fallback.
   Ps4VideoBackendAvailability hwMissing = sw;
-  hwMissing.hardwareDetail = "hw-unproven";
+  hwMissing.hardwareDetail = "hw-detail-missing";
   sel = selectPs4DecodeBackend(Ps4DecodeBackend::HardwareVideodec2, hwMissing,
                                true);
   CHECK(sel.backend == Ps4DecodeBackend::SoftwareFfmpeg);
   CHECK(sel.usedFallback);
   CHECK(contains(sel.reason, "fell back to software-ffmpeg"));
-  CHECK(contains(sel.reason, "hw-unproven"));
+  CHECK(contains(sel.reason, "hw-detail-missing"));
   sel = selectPs4DecodeBackend(Ps4DecodeBackend::HardwareVideodec2, hwMissing,
                                false);
   CHECK(sel.backend == Ps4DecodeBackend::Unavailable);
   CHECK(!sel.usedFallback);
   CHECK(contains(sel.reason, "software fallback was disabled by the caller"));
-  CHECK(contains(sel.reason, "hw-unproven"));
+  CHECK(contains(sel.reason, "hw-detail-missing"));
+
+  // Hardware unavailable + only OpenH264 available -> falls back to OpenH264.
+  Ps4VideoBackendAvailability ohOnly = oh;
+  ohOnly.hardwareDetail = "hw-detail-missing";
+  sel = selectPs4DecodeBackend(Ps4DecodeBackend::HardwareVideodec2, ohOnly,
+                               true);
+  CHECK(sel.backend == Ps4DecodeBackend::SoftwareOpenH264);
+  CHECK(sel.usedFallback);
+  CHECK(contains(sel.reason, "fell back to software-openh264"));
+  CHECK(contains(sel.reason, "hw-detail-missing"));
+  sel = selectPs4DecodeBackend(Ps4DecodeBackend::HardwareVideodec2, ohOnly,
+                               false);
+  CHECK(sel.backend == Ps4DecodeBackend::Unavailable);
+  CHECK(!sel.usedFallback);
+  CHECK(contains(sel.reason, "software fallback was disabled by the caller"));
 
   // Hardware unavailable + software unavailable -> Unavailable either way.
   sel = selectPs4DecodeBackend(Ps4DecodeBackend::HardwareVideodec2, none, true);
@@ -186,47 +241,65 @@ void testPs4DecoderSelectionPolicy() {
   CHECK(sel.reason == "invalid decode backend request");
 }
 
-void testPs4DecodeHookSelectionAndStub() {
+void testPs4DecodeHookSelectionAndFallback() {
   const bool ffmpeg = ps4FfmpegHookCompiled();
+  const bool openh264 = ps4OpenH264HookCompiled();
 
-  // The default host factory keeps returning the deterministic stub expected by
-  // the existing test suite (video_tests.cpp testPs4DecodeHook).
-  std::unique_ptr<Ps4VideoDecodeHook> stub = createPs4VideoDecodeHook();
-  CHECK(stub != nullptr);
-  if (stub != nullptr) {
-    CHECK(std::string(stub->backendName()) == "ps4-decode-hook-stub");
-    const Ps4DecodeCapabilities caps = stub->queryCapabilities();
-    CHECK(!caps.hardwareDecodeAvailable);
-    CHECK(!caps.softwareDecodeAvailable);
-    CHECK(!caps.supportsSeek);
-    CHECK(caps.outputsRgba8);
-    CHECK(contains(caps.detail, "DGPS4_PLATFORM_PS4"));
-    CHECK(!stub->isOpen());
-    Ps4DecoderConfig config;
-    config.streamUri = "asset://Movies/intro.dgfv";
-    VideoInfo info;
-    info.width = 99;
-    std::string error;
-    CHECK(!stub->open(config, &info, &error));
-    CHECK(info.width == 0u);
-    CHECK(contains(error, "not configured"));
-    std::vector<uint8_t> rgba;
-    CHECK(!stub->readFrame(0, rgba, &error));
-    CHECK(contains(error, "not open"));
-    stub->close();
-    CHECK(!stub->isOpen());
+  // Without any compiled software decoder the default factory returns nullptr
+  // (no hook object that cannot decode). When FFmpeg or OpenH264 is compiled
+  // in, the default factory resolves through the selection policy to that real
+  // software decoder.
+  std::unique_ptr<Ps4VideoDecodeHook> defaultHook = createPs4VideoDecodeHook();
+  if (!ffmpeg && !openh264) {
+    CHECK(defaultHook == nullptr);
+  } else {
+    CHECK(defaultHook != nullptr);
+    if (defaultHook != nullptr) {
+      CHECK(std::string(defaultHook->backendName()) ==
+            (ffmpeg ? "ps4-ffmpeg-software-decode"
+                    : "ps4-openh264-software-decode"));
+      const Ps4DecodeCapabilities caps = defaultHook->queryCapabilities();
+      CHECK(!caps.hardwareDecodeAvailable);
+      CHECK(caps.softwareDecodeAvailable);
+      CHECK(caps.supportsSeek);
+      CHECK(caps.outputsRgba8);
+      CHECK(!defaultHook->isOpen());
+      Ps4DecoderConfig config;
+      config.streamUri = "asset://Movies/intro.dgfv";
+      VideoInfo info;
+      info.width = 99;
+      std::string error;
+      CHECK(!defaultHook->open(config, &info, &error));
+      CHECK(info.width == 0u);
+      CHECK(contains(error, "asset://"));
+      std::vector<uint8_t> rgba;
+      CHECK(!defaultHook->readFrame(0, rgba, &error));
+      CHECK(contains(error, "not open"));
+      defaultHook->close();
+      CHECK(!defaultHook->isOpen());
+    }
   }
 
   const Ps4VideoBackendAvailability availability =
       queryPs4VideoBackendAvailability();
   CHECK(availability.softwareFfmpeg == ffmpeg);
+  CHECK(availability.softwareOpenH264 == openh264);
   CHECK(!availability.hardwareVideodec2);
   CHECK(!availability.avPlayer);
   if (ffmpeg) {
     CHECK(contains(availability.softwareDetail, "FFmpeg"));
     CHECK(contains(availability.softwareDetail, "DG_VIDEO_ENABLE_FFMPEG=ON"));
   } else {
-    CHECK(contains(availability.softwareDetail, "DG_VIDEO_ENABLE_FFMPEG=OFF"));
+    CHECK(contains(availability.softwareDetail, "FFmpeg"));
+    CHECK(contains(availability.softwareDetail, "not compiled"));
+  }
+  if (openh264) {
+    CHECK(contains(availability.softwareOpenH264Detail, "OpenH264"));
+    CHECK(contains(availability.softwareOpenH264Detail,
+                   "DG_VIDEO_ENABLE_OPENH264=ON"));
+  } else {
+    CHECK(contains(availability.softwareOpenH264Detail,
+                   "DG_VIDEO_ENABLE_OPENH264=OFF"));
   }
   CHECK(contains(availability.hardwareDetail, "sceVideodec2"));
   CHECK(contains(availability.hardwareDetail, "GoldHEN"));
@@ -239,7 +312,7 @@ void testPs4DecodeHookSelectionAndStub() {
         createPs4VideoDecodeHook(Ps4DecodeBackend::AvPlayer, true);
     CHECK(hook != nullptr);
     if (hook != nullptr) {
-      CHECK(std::string(hook->backendName()) == "ps4-decode-hook-unavailable");
+      CHECK(std::string(hook->backendName()) == "ps4-decode-hook-unresolved");
       const Ps4DecodeCapabilities caps = hook->queryCapabilities();
       CHECK(!caps.hardwareDecodeAvailable);
       CHECK(!caps.softwareDecodeAvailable);
@@ -269,10 +342,10 @@ void testPs4DecodeHookSelectionAndStub() {
         createPs4VideoDecodeHook(Ps4DecodeBackend::HardwareVideodec2, false);
     CHECK(hook != nullptr);
     if (hook != nullptr) {
-      CHECK(std::string(hook->backendName()) == "ps4-decode-hook-unavailable");
+      CHECK(std::string(hook->backendName()) == "ps4-decode-hook-unresolved");
       CHECK(contains(hook->queryCapabilities().detail,
-                     "hardware-videodec2 unavailable/unproven"));
-      if (ffmpeg) {
+                     "hardware-videodec2 not enabled"));
+      if (ffmpeg || openh264) {
         CHECK(contains(hook->queryCapabilities().detail,
                        "fallback was disabled"));
       } else {
@@ -282,7 +355,8 @@ void testPs4DecodeHookSelectionAndStub() {
     }
   }
 
-  // Hardware requested with fallback enabled -> FFmpeg when compiled in.
+  // Hardware requested with fallback enabled -> FFmpeg, else OpenH264, when
+  // compiled in.
   {
     std::unique_ptr<Ps4VideoDecodeHook> hook =
         createPs4VideoDecodeHook(Ps4DecodeBackend::HardwareVideodec2, true);
@@ -296,9 +370,18 @@ void testPs4DecodeHookSelectionAndStub() {
         CHECK(caps.supportsSeek);
         CHECK(caps.outputsRgba8);
         CHECK(contains(caps.detail, "FFmpeg"));
+      } else if (openh264) {
+        CHECK(std::string(hook->backendName()) ==
+              "ps4-openh264-software-decode");
+        const Ps4DecodeCapabilities caps = hook->queryCapabilities();
+        CHECK(caps.softwareDecodeAvailable);
+        CHECK(!caps.hardwareDecodeAvailable);
+        CHECK(caps.supportsSeek);
+        CHECK(caps.outputsRgba8);
+        CHECK(contains(caps.detail, "OpenH264"));
       } else {
         CHECK(std::string(hook->backendName()) ==
-              "ps4-decode-hook-unavailable");
+              "ps4-decode-hook-unresolved");
         CHECK(contains(hook->queryCapabilities().detail,
                        "software-ffmpeg is not available"));
       }
@@ -313,9 +396,21 @@ void testPs4DecodeHookSelectionAndStub() {
     if (sw != nullptr) {
       CHECK(std::string(sw->backendName()) ==
             (ffmpeg ? "ps4-ffmpeg-software-decode"
-                    : "ps4-decode-hook-unavailable"));
+                    : "ps4-decode-hook-unresolved"));
       if (!ffmpeg) {
         CHECK(contains(sw->queryCapabilities().detail,
+                       "not built/available"));
+      }
+    }
+    std::unique_ptr<Ps4VideoDecodeHook> oh =
+        createPs4VideoDecodeHook(Ps4DecodeBackend::SoftwareOpenH264);
+    CHECK(oh != nullptr);
+    if (oh != nullptr) {
+      CHECK(std::string(oh->backendName()) ==
+            (openh264 ? "ps4-openh264-software-decode"
+                      : "ps4-decode-hook-unresolved"));
+      if (!openh264) {
+        CHECK(contains(oh->queryCapabilities().detail,
                        "not built/available"));
       }
     }
@@ -323,10 +418,13 @@ void testPs4DecodeHookSelectionAndStub() {
         createPs4VideoDecodeHook(Ps4DecodeBackend::Auto, true);
     CHECK(automatic != nullptr);
     if (automatic != nullptr) {
-      CHECK(std::string(automatic->backendName()) ==
-            (ffmpeg ? "ps4-ffmpeg-software-decode"
-                    : "ps4-decode-hook-unavailable"));
-      if (!ffmpeg) {
+      const char* expected = ffmpeg
+                                 ? "ps4-ffmpeg-software-decode"
+                                 : (openh264
+                                        ? "ps4-openh264-software-decode"
+                                        : "ps4-decode-hook-unresolved");
+      CHECK(std::string(automatic->backendName()) == expected);
+      if (!ffmpeg && !openh264) {
         CHECK(contains(automatic->queryCapabilities().detail,
                        "no PS4 decode backend available"));
       }
@@ -336,7 +434,7 @@ void testPs4DecodeHookSelectionAndStub() {
     CHECK(invalid != nullptr);
     if (invalid != nullptr) {
       CHECK(std::string(invalid->backendName()) ==
-            "ps4-decode-hook-unavailable");
+            "ps4-decode-hook-unresolved");
       CHECK(contains(invalid->queryCapabilities().detail,
                      "invalid decode backend request"));
     }
@@ -447,6 +545,273 @@ void testPs4FfmpegHookConfigContract() {
       CHECK(contains(error, "not open"));
     }
   }
+}
+
+// FNV-1a-style 64-bit digest over 8-byte words (deterministic evidence hash
+// for decoded frame buffers; not a cryptographic hash).
+uint64_t digestBytes(uint64_t hash, const uint8_t* data, size_t size) {
+  constexpr uint64_t kPrime = 1099511628211ULL;
+  size_t i = 0;
+  for (; i + 8 <= size; i += 8) {
+    uint64_t word = 0;
+    for (size_t j = 0; j < 8; ++j) {
+      word |= static_cast<uint64_t>(data[i + j]) << (8 * j);
+    }
+    hash ^= word;
+    hash *= kPrime;
+  }
+  for (; i < size; ++i) {
+    hash ^= data[i];
+    hash *= kPrime;
+  }
+  return hash;
+}
+
+std::string hex64(uint64_t value) {
+  static const char kHex[] = "0123456789abcdef";
+  std::string out(16, '0');
+  for (int i = 15; i >= 0; --i) {
+    out[static_cast<size_t>(i)] = kHex[value & 0xFu];
+    value >>= 4;
+  }
+  return "0x" + out;
+}
+
+// Env-gated real-movie validation (p25): decodes every frame of every
+// movie_*.mp4 in DG_VIDEO_MOVIE_DIR through the OpenH264 software hook
+// (Yuv420p), verifies dimensions/format/frame size, hashes the decoded
+// stream, exercises cache repeat + keyframe seek + frame-0 re-decode
+// determinism, and runs RGBA8/NV12 output checks on the first movie.
+// Skipped when DG_VIDEO_MOVIE_DIR is unset or OpenH264 is not compiled in.
+void testPs4OpenH264RealMovies() {
+  const bool openh264 = ps4OpenH264HookCompiled();
+  const char* dirEnv = std::getenv("DG_VIDEO_MOVIE_DIR");
+  if (!openh264 || dirEnv == nullptr || dirEnv[0] == '\0') {
+    std::cout << "ps4_openh264_real_movies: skipped ("
+              << (!openh264 ? "DG_VIDEO_ENABLE_OPENH264=OFF"
+                            : "DG_VIDEO_MOVIE_DIR unset")
+              << ")\n";
+    return;
+  }
+
+  namespace fs = std::filesystem;
+  const auto start = std::chrono::steady_clock::now();
+  std::error_code ec;
+  const fs::path dir(dirEnv);
+  CHECK_MSG(fs::is_directory(dir, ec),
+            std::string("DG_VIDEO_MOVIE_DIR is not a directory: ") + dirEnv);
+  if (!fs::is_directory(dir, ec)) {
+    return;
+  }
+
+  std::vector<fs::path> movies;
+  for (const fs::directory_entry& entry :
+       fs::directory_iterator(dir, ec)) {
+    if (!entry.is_regular_file(ec)) {
+      continue;
+    }
+    const std::string filename = entry.path().filename().string();
+    if (filename.rfind("movie_", 0) == 0 &&
+        entry.path().extension() == ".mp4") {
+      movies.push_back(entry.path());
+    }
+  }
+  CHECK_MSG(ec.value() == 0, "directory_iterator error: " + ec.message());
+  std::sort(movies.begin(), movies.end());
+  CHECK_MSG(!movies.empty(),
+            std::string("no movie_*.mp4 files in DG_VIDEO_MOVIE_DIR: ") +
+                dirEnv);
+  if (movies.empty()) {
+    return;
+  }
+
+  uint64_t totalFrames = 0;
+  uint64_t totalBytes = 0;
+  uint64_t overallHash = 1469598103934665603ULL;
+  size_t failedMovies = 0;
+  size_t movies24Fps = 0;
+  size_t movies30Fps = 0;
+
+  for (size_t movieIndex = 0; movieIndex < movies.size(); ++movieIndex) {
+    const fs::path& path = movies[movieIndex];
+    const std::string name = path.filename().string();
+    const int failuresBefore = g_failures;
+    std::string error;
+    std::unique_ptr<Ps4VideoDecodeHook> hook =
+        createPs4OpenH264DecodeHook();
+    CHECK(hook != nullptr);
+    if (hook == nullptr) {
+      ++failedMovies;
+      continue;
+    }
+
+    Ps4DecoderConfig cfg;
+    cfg.streamUri = path.string();
+    cfg.outputFormat = PixelFormat::Yuv420p;
+    VideoInfo info;
+    const bool opened = hook->open(cfg, &info, &error);
+    CHECK_MSG(opened, name + ": " + error);
+    if (!opened) {
+      ++failedMovies;
+      continue;
+    }
+    CHECK(info.valid());
+    CHECK(info.width == 1280u);
+    CHECK(info.height == 720u);
+    // The prepared uniform720 pack matches the original 24 fps / 30 fps mix
+    // (75 movies at 24 fps, 10 at 30 fps per docs/ps4/video_playback.md).
+    const bool is24 = std::fabs(info.fps - 24.0) <= 1e-6;
+    const bool is30 = std::fabs(info.fps - 30.0) <= 1e-6;
+    CHECK_MSG(is24 || is30, name + " fps=" + std::to_string(info.fps));
+    if (is24) {
+      ++movies24Fps;
+    } else if (is30) {
+      ++movies30Fps;
+    }
+    CHECK(info.format == PixelFormat::Yuv420p);
+    CHECK(info.frameCount > 0u);
+    const size_t expectedBytes = info.frameBytes();
+    CHECK(expectedBytes ==
+          static_cast<size_t>(1280u) * 720u * 3u / 2u);
+
+    std::vector<uint8_t> frame;
+    std::vector<uint8_t> firstFrame;
+    std::vector<uint8_t> lastFrame;
+    uint64_t movieHash = 1469598103934665603ULL;
+    uint32_t decoded = 0;
+    bool decodeOk = true;
+    for (uint32_t i = 0; i < info.frameCount; ++i) {
+      error.clear();
+      const bool ok = hook->readFrame(i, frame, &error);
+      CHECK_MSG(ok, name + " frame " + std::to_string(i) + ": " + error);
+      if (!ok) {
+        decodeOk = false;
+        break;
+      }
+      CHECK(frame.size() == expectedBytes);
+      if (frame.size() != expectedBytes) {
+        decodeOk = false;
+        break;
+      }
+      movieHash = digestBytes(movieHash, frame.data(), frame.size());
+      if (i == 0u) {
+        firstFrame = frame;
+      }
+      if (i + 1u == info.frameCount) {
+        lastFrame = frame;
+      }
+      ++decoded;
+    }
+    if (!decodeOk || decoded != info.frameCount) {
+      ++failedMovies;
+      ++g_failures;  // Count the movie failure even if all checks passed.
+      continue;
+    }
+
+    // Repeat of the last decoded frame is served from the cache.
+    std::vector<uint8_t> repeat;
+    error.clear();
+    const bool lastRepeatOk =
+        hook->readFrame(info.frameCount - 1u, repeat, &error);
+    CHECK_MSG(lastRepeatOk, name + " last repeat: " + error);
+    CHECK(repeat == lastFrame);
+
+    // Random access to the middle rewinds to the preceding sync sample (or
+    // decodes forward), yielding identical pixels.
+    const uint32_t mid = info.frameCount / 2u;
+    std::vector<uint8_t> midA;
+    error.clear();
+    const bool midOk = hook->readFrame(mid, midA, &error);
+    CHECK_MSG(midOk, name + " mid seek: " + error);
+    std::vector<uint8_t> midB;
+    error.clear();
+    const bool midAgainOk = hook->readFrame(mid, midB, &error);
+    CHECK_MSG(midAgainOk, name + " mid repeat: " + error);
+    CHECK(midA == midB);
+
+    // Seeking back to frame 0 re-decodes from the sync sample; the result must
+    // match the sequential decode bit-for-bit (determinism check).
+    std::vector<uint8_t> frameZeroAgain;
+    error.clear();
+    const bool zeroOk = hook->readFrame(0u, frameZeroAgain, &error);
+    CHECK_MSG(zeroOk, name + " frame 0 reseek: " + error);
+    CHECK(frameZeroAgain == firstFrame);
+
+    std::vector<uint8_t> outOfRange;
+    CHECK(!hook->readFrame(info.frameCount, outOfRange, &error));
+    hook->close();
+    CHECK(!hook->isOpen());
+
+    // Output format coverage on the first movie: RGBA8 and NV12 sizes and
+    // alpha handling through the same OpenH264 decoder.
+    if (movieIndex == 0u) {
+      Ps4DecoderConfig rgbaCfg = cfg;
+      rgbaCfg.outputFormat = PixelFormat::Rgba8;
+      std::unique_ptr<Ps4VideoDecodeHook> rgbaHook =
+          createPs4OpenH264DecodeHook();
+      VideoInfo rgbaInfo;
+      error.clear();
+      const bool rgbaOpened =
+          rgbaHook != nullptr && rgbaHook->open(rgbaCfg, &rgbaInfo, &error);
+      CHECK_MSG(rgbaOpened, name + " rgba8 open: " + error);
+      if (rgbaOpened) {
+        std::vector<uint8_t> rgba;
+        error.clear();
+        const bool rgbaOk = rgbaHook->readFrame(0, rgba, &error);
+        CHECK_MSG(rgbaOk, name + " rgba8 frame 0: " + error);
+        CHECK(rgbaInfo.format == PixelFormat::Rgba8);
+        CHECK(rgba.size() == static_cast<size_t>(1280u) * 720u * 4u);
+        if (rgba.size() >= 4u) {
+          CHECK(rgba[3] == 0xFFu);
+        }
+        rgbaHook->close();
+      }
+
+      Ps4DecoderConfig nv12Cfg = cfg;
+      nv12Cfg.outputFormat = PixelFormat::Nv12;
+      std::unique_ptr<Ps4VideoDecodeHook> nv12Hook =
+          createPs4OpenH264DecodeHook();
+      VideoInfo nv12Info;
+      error.clear();
+      const bool nv12Opened =
+          nv12Hook != nullptr && nv12Hook->open(nv12Cfg, &nv12Info, &error);
+      CHECK_MSG(nv12Opened, name + " nv12 open: " + error);
+      if (nv12Opened) {
+        std::vector<uint8_t> nv12;
+        error.clear();
+        const bool nv12Ok = nv12Hook->readFrame(0, nv12, &error);
+        CHECK_MSG(nv12Ok, name + " nv12 frame 0: " + error);
+        CHECK(nv12Info.format == PixelFormat::Nv12);
+        CHECK(nv12.size() == expectedBytes);
+        nv12Hook->close();
+      }
+    }
+
+    if (g_failures != failuresBefore) {
+      ++failedMovies;
+    }
+    totalFrames += decoded;
+    totalBytes += static_cast<uint64_t>(decoded) * expectedBytes;
+    overallHash ^= movieHash;
+    overallHash *= 1099511628211ULL;
+    std::cout << "real-movie: " << name << " frames=" << info.frameCount
+              << " fps=" << info.fps
+              << " bytes=" << static_cast<uint64_t>(decoded) * expectedBytes
+              << " hash64=" << hex64(movieHash)
+              << (g_failures == failuresBefore ? " OK" : " FAIL") << "\n";
+  }
+
+  const auto elapsedMs =
+      std::chrono::duration_cast<std::chrono::milliseconds>(
+          std::chrono::steady_clock::now() - start)
+          .count();
+  std::cout << "real-movies: movies=" << movies.size()
+            << " failed_movies=" << failedMovies
+            << " fps24=" << movies24Fps << " fps30=" << movies30Fps
+            << " frames=" << totalFrames << " bytes=" << totalBytes
+            << " hash64=" << hex64(overallHash) << " elapsed_ms=" << elapsedMs
+            << "\n";
+  CHECK(failedMovies == 0u);
 }
 
 void testPs4HeapAllocator() {
