@@ -1,0 +1,3 @@
+FAIL (dg-p20-acceptance-golden-check-v1)
+  ok: current_trace_pass
+  FAIL: golden_schema [golden schema must be 'dg-p20-acceptance-golden-v1' (got 'dg-p20-trace-golden-v1'); golden.trace must be an object; golden.screens_entered must be a list; golden.cues_present must be an object; golden.save_load_pairs must be a list]

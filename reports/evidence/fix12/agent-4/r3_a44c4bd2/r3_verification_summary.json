@@ -1,0 +1,303 @@
+{
+  "schema": "dgps4.fix12.agent4.r3-verification.v1",
+  "generated_utc": "2027-01-01T10:16:46Z",
+  "agent": "agent-4",
+  "task": "fix12",
+  "role": "helper",
+  "branch": "agent-4/help-fix12",
+  "candidate": {
+    "head": "a44c4bd2f81ce3f570ad813041687c2d500094db",
+    "source_ref": "origin/agent-16/help-fix12",
+    "tree_label": "fix12 interim candidate a44c4bd2 (verification candidate, not final)",
+    "is_final": false,
+    "note": "Verified interim superset candidate; owner origin/agent-20/fix12 advanced c73d1677 -> 40da1a69 during this round. Final verification must be re-run on the final integrated head after fix12a-e merge and pin refresh."
+  },
+  "results": [
+    {
+      "id": "p95_host_build_ctest",
+      "status": "PASS",
+      "command": "scripts/build_host.ps1 -Clean -Config Release -CxxStandard 20 -Generator Ninja -BuildDir C:\\dgps4-a4\\work\\build-a4-r3 (MinGW GCC 14.2.0 + Ninja, run inside P95 refresh)",
+      "detail": "build rc=0, steps=667; ctest 201/201 passed, 0 failed (62.39 s)",
+      "evidence": "p95_12_a44c4bd2/host_ctest_final.txt"
+    },
+    {
+      "id": "independent_ctest",
+      "status": "PASS",
+      "command": "ctest --test-dir work\\build-a4-r3 -j 8",
+      "detail": "201/201 tests passed, 0 failed (38.78 s; independent Release/C++20 Ninja build, MSVC 14.44.35207)",
+      "evidence": "r3_a44c4bd2/ctest.txt"
+    },
+    {
+      "id": "dg_gameplay_session_tests",
+      "status": "PASS",
+      "command": "work\\build-a4-r3\\bin\\dg_gameplay_session_tests.exe",
+      "detail": "Summary: 51/51 tests passed, 0 failed checks",
+      "evidence": "r3_a44c4bd2/session_tests.txt"
+    },
+    {
+      "id": "r15_full_round",
+      "status": "PASS",
+      "command": "dg_gameplay_session_trace.exe full_round",
+      "detail": "597 entries, 153 ticks, trace_hash=d4693f732f73531a, 37533 bytes; LF-normalized sha256=162868c6aa1799742baa4dbeb8f8048dc503aab3677f6fff164ceae44257bc8c equals committed analysis/gameplay/r15_full_round_trace.txt",
+      "evidence": "r3_a44c4bd2/r15_full_round.txt; r3_a44c4bd2/r15_full_round_lf.txt"
+    },
+    {
+      "id": "r15_seed12345",
+      "status": "PASS",
+      "command": "dg_gameplay_session_trace.exe full_round --seed 12345",
+      "detail": "597 entries, trace_hash=d0bde3b8aeb579cc",
+      "evidence": "r3_a44c4bd2/r15_full_round_seed12345.txt"
+    },
+    {
+      "id": "dg_playthrough_x2",
+      "status": "PASS",
+      "command": "dg_playthrough.exe --repo-root . --out work\\verify-a4\\pt1 and pt2",
+      "detail": "both runs: ok=1 records=769 body_records=767 final_tick=2795 final_screen=load bytes=106311 sha256=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7; identical to each other and committed p20 golden",
+      "evidence": "r3_a44c4bd2/pt1_stdout.txt; r3_a44c4bd2/pt2_stdout.txt"
+    },
+    {
+      "id": "p20_trace_tool",
+      "status": "PASS",
+      "command": "p20_trace_tool.py validate / check-golden / determinism",
+      "detail": "validate PASS; check-golden PASS (trace sha256=a419bbc5...8dd7 bytes=106311 records=769); determinism PASS runs=2 identical=true",
+      "evidence": "r3_a44c4bd2/p20_validate.txt; p20_check_golden.txt; p20_determinism.txt"
+    },
+    {
+      "id": "p20_agent47_scoring_flow_audit",
+      "status": "PASS",
+      "detail": "checks passed 79/79; RESULT PASS (p86 scoring/result transitions conform)",
+      "evidence": "r3_a44c4bd2/p20_agent47.txt; p20_agent47_audit.json"
+    },
+    {
+      "id": "p20_agent35_acceptance_audit",
+      "status": "PASS",
+      "detail": "verdict=PASS",
+      "evidence": "r3_a44c4bd2/p20_agent35.txt"
+    },
+    {
+      "id": "p20_agent9_host_integration",
+      "status": "PASS",
+      "detail": "PASS checks=10 failed=[] skipped=['linkage']",
+      "evidence": "r3_a44c4bd2/p20_agent9.txt"
+    },
+    {
+      "id": "p20_agent31_acceptance_check",
+      "status": "PASS",
+      "detail": "PASS (dg-p20-acceptance-check-v1)",
+      "evidence": "r3_a44c4bd2/p20_agent31_check.txt"
+    },
+    {
+      "id": "p20_agent31_check_golden",
+      "status": "FAIL_KNOWN_SCHEMA_MISMATCH",
+      "detail": "FAIL: golden schema must be dg-p20-acceptance-golden-v1 (got dg-p20-trace-golden-v1; golden.trace must be an object; golden.screens_entered must be a list; golden.cues_present must be an object; golden.save_load_pairs must be a list). Tool expects a different golden schema than the committed trace golden; not treated as a product regression.",
+      "evidence": "r3_a44c4bd2/p20_agent31.txt"
+    },
+    {
+      "id": "par03_boundary_audit",
+      "status": "PASS",
+      "command": "python tools/parity/par03_boundary_audit.py --harness work\\build-a4-r3\\bin\\dg_p16_agent5_scoring_conformance.exe",
+      "detail": "vectors=171 checks=178 boundary=171/171 defect_probes_fixed=7/7 open=0 verdict=BOUNDARY_PASS; defect classes M1=1/1, M2=1/1, M3=1/1, M5=3/3, M6=1/1 all PASS",
+      "evidence": "r3_a44c4bd2/par03_boundary.txt; par03_boundary_summary.json"
+    },
+    {
+      "id": "p07_validate_offline",
+      "status": "PASS",
+      "command": "python tools/gameplay/p07_validate.py (no exe)",
+      "detail": "OVERALL PASS; hashes 5/5, vectors 476/476 units=30, dossier items 30/30 (resolved=18 partial=12 blocked=0), constants 111/111",
+      "evidence": "r3_a44c4bd2/p07_validate.txt"
+    },
+    {
+      "id": "a23_lifecycle_probe_v2",
+      "status": "PASS",
+      "command": "MSVC-compiled work\\verify-a4\\fix12_lifecycle_probe.exe",
+      "detail": "checks=61 passed=61 failed=0; scenarios f5_gameover, f7_ending_01, f1_f7_bustboth_t27, f2_bustbartender_t26, f2_bustbartender_t26_fam_already_won",
+      "evidence": "r3_a44c4bd2/a23_probe_v2.txt; a23_probe_v2.json"
+    },
+    {
+      "id": "fix12_script_command_spec",
+      "status": "PASS",
+      "command": "fix12_script_command_spec.py --skip-exe",
+      "detail": "script_checks=81/81 PASS, exe_checks=0/0 skipped, spec_canonical_sha256=e0b38ab08613db958f0aabc12a68b6c77181b73812d4198d2f5d83f21d62c32f",
+      "evidence": "r3_a44c4bd2/fix12_script_spec.txt"
+    },
+    {
+      "id": "fix12_condition_default_probe",
+      "status": "PASS",
+      "command": "fix12_condition_default_probe.py --skip-exe",
+      "detail": "offline_checks=11/11 PASS, exe_checks=0/0 skipped, propertyless_total=10, probe_canonical_sha256=01ab026c8ed91178dfc7090912eb217fc1d94645673e078b39bc9fb3aa84262e",
+      "evidence": "r3_a44c4bd2/fix12_condition.txt"
+    },
+    {
+      "id": "fix12_agent57_event_id_audit",
+      "status": "PASS",
+      "detail": "exit 0; PASS all 24 numeric session event IDs distinct, every constant named/case declared, 28 trace tags distinct, pinned IDs hold",
+      "evidence": "r3_a44c4bd2/fix12_event_id.txt"
+    },
+    {
+      "id": "fix12_agent57_overkill_branch_audit",
+      "status": "PASS",
+      "detail": "checks=17 passed=17 failed=0 verdict=PASS",
+      "evidence": "r3_a44c4bd2/fix12_overkill.txt"
+    },
+    {
+      "id": "fix12_agent22_retry_open_level_options",
+      "status": "BLOCKED",
+      "command": "fix12_agent22_retry_open_level_options.py --skip-vectors",
+      "detail": "FAIL: exe not found: C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe (needs cache-bearing peer)",
+      "evidence": "r3_a44c4bd2/fix12_f6_retry_options.txt"
+    },
+    {
+      "id": "parity_unittest_discover",
+      "status": "PASS",
+      "command": "python -X utf8 -m unittest discover -s tests/parity",
+      "detail": "Ran 343 tests in 326.427s, OK (skipped=7)",
+      "evidence": "r3_a44c4bd2/parity_unittest.txt"
+    },
+    {
+      "id": "p16_agent52_generated_data_literals",
+      "status": "PASS",
+      "detail": "20 tests OK",
+      "evidence": "r3_a44c4bd2/p16_generated_literals.txt"
+    },
+    {
+      "id": "p16_agent38_gates_original_test",
+      "status": "FAIL",
+      "detail": "tests/parity/test_p16_agent38_gates.py does not compile against a44 p16_agent38_host.cpp: ChallengeRecord has no member has_skip_options; advance_challenge_rounds takes const ChallengeData& not ChallengeData*; Ran 0 tests, FAILED (errors=1)",
+      "evidence": "r3_a44c4bd2/a44_p16_gates.txt"
+    },
+    {
+      "id": "p16_agent38_gate_adapted_probe",
+      "status": "FAIL",
+      "detail": "same 26 CASES + p06 oracle run against a44 host via adapted harness: cases=26 matched=20 mismatches=6",
+      "mismatches": [
+        {"case": "no_data", "oracle": "ok=false reason=no_data", "a44_host": "ok=false reason=max_level_le_1"},
+        {"case": "missing_option_cost_minus1", "oracle": "ok=false reason=negative_cost", "a44_host": "ok=false reason=cost_mismatch"},
+        {"case": "empty_options_present_default_5", "oracle": "ok=false reason=cost_mismatch", "a44_host": "ok=true coins=600 win_count=5 touched=1"},
+        {"case": "empty_options_present_cost_minus1", "oracle": "ok=false reason=negative_cost", "a44_host": "ok=false reason=cost_mismatch"},
+        {"case": "option_negative_cost_match", "oracle": "ok=false reason=negative_cost", "a44_host": "ok=false reason=cost_mismatch"},
+        {"case": "absent_options_n7_cost_minus1", "oracle": "ok=false reason=negative_cost", "a44_host": "ok=false reason=cost_mismatch"}
+      ],
+      "evidence": "r3_a44c4bd2/a44_p16_gate_probe.txt; a44_p16_gate_probe.json; run_a44_gate_probe.py"
+    },
+    {
+      "id": "abort_fail_routing_probe",
+      "status": "FAIL",
+      "command": "MinGW g++ 14.2.0 build of work\\verify-a4\\fix12_abort_probe.cpp against a44c4bd2 sources + libdg_*.a; probe_exit=0",
+      "detail": "BustBoth: pending CS_Battle_Draw aborted via MemoryScriptRunner(false); after script_aborted, still runs AddCoinBattleWin -> victory_coin/add_coin, HideCoinUI, RestartMainGame, transitions to Start T27 then PlayDrinkToBoard (coin 5->5, last_bust_transition empty). BustBartender: pending CS_EVENT_010_00 aborted; after script_aborted, still runs AddCoinBattleWin -> victory_coin/add_coin, HideCoinUI, HideOverkillBonus, ShowLevelUp, StartSearchMode, wait_delay, coin_ui, Turn.End, transitions to ChoiseSkillItem T26 (last_bust_transition=T26). Original Kismet OnAborted/OnFailed callbacks only store Instance + PopExecutionFlow / K2_EndAbility; no commands/coins/UI/restart/transition.",
+      "evidence": "r3_a44c4bd2/fix12_abort_probe.txt; fix12_abort_probe.cpp; build_abort_gcc.bat"
+    },
+    {
+      "id": "p20_agent21_reference_flow",
+      "status": "FAIL",
+      "command": "python -X utf8 tools\\parity\\p20_agent21_reference_flow\\run_reference_flow.py --repo-root . --build-dir C:\\dgps4-a4\\work\\build-a4-r3 ...",
+      "detail": "exit 1: oracle assertions failed (2): bar_round.completed expected entries==589 got 597; bar_round.step_events expected 589 got 597; trace_hash d4693f732f73531a matches. Stale expected entry count in run_reference_flow.py lines 944/952 and tests/parity/test_p20_agent21_reference_flow.py lines 240/246; no evidence JSON written.",
+      "evidence": "r3_a44c4bd2/p20_agent21.txt"
+    }
+  ],
+  "confirmed_gaps_on_candidate": [
+    {
+      "id": "a28_abort_fail_routing",
+      "status": "OPEN",
+      "detail": "a28 commit 8d488152d4c2d2d20662f0c738d449c8c3256098 is not an ancestor of a44c4bd2 (nor 40da1a69). BustBartenderState (~line 2503) and BustBothState (~line 2569) pass on_script_finished as the on_aborted callback, so aborted/faulted result scripts still run the completion continuation (runtime probe confirms). tests/gameplay/test_main_game_session_results.cpp ~lines 2087 and ~2366 pin the wrong continuation."
+    },
+    {
+      "id": "a34_decoded_command_ordering",
+      "status": "OPEN",
+      "detail": "a34 commit e604718c is not an ancestor of a44c4bd2 (nor 40da1a69). SessionContext::run_script records script_completed (and abort/fail events) before apply_script_execution_effects(); on 40da1a69 finish/abort/fail lambdas exist but still record before apply_script_execution_effects()."
+    },
+    {
+      "id": "a24_r2_p16_host",
+      "status": "OPEN",
+      "detail": "a44c4bd2 tools/parity/p16_agent38_host.cpp blob=8f26c0ef96f74702f3e2f2f373c61b1ce6476d65 (=a36 25eabc44), not a24 r2 d228ccf618b8c46baa3e80527150edb61f604b81 blob=c308b5a7952c6b2f1cdf6318b62e8f6440c4077f (present in 40da1a69 via 9cf43998). a24 gates test fails compile on a44; adapted 26-case probe yields 20 match / 6 mismatch."
+    },
+    {
+      "id": "p20_agent21_oracle_pin",
+      "status": "OPEN",
+      "detail": "Oracle run_reference_flow.py and test_p20_agent21_reference_flow.py expect 589 entries/steps; a44c4bd2 produces 597 entries / 153 ticks with matching hash d4693f732f73531a. Refresh expected count with final pins."
+    }
+  ],
+  "blocked": [
+    {
+      "id": "original_cache_exe_checks",
+      "status": "BLOCKED",
+      "detail": "C:\\dgps4-cache\\original is absent on agent-4's RDP; no exe-dependent check could run locally.",
+      "affected": [
+        "par03_independent_exe_audit.py --exe",
+        "p07_validate.py --exe",
+        "a43 C++-vs-exe conformance",
+        "fresh cooked-data extraction compare",
+        "fix12_agent22_retry_open_level_options.py"
+      ]
+    },
+    {
+      "id": "console_live_original_capture",
+      "status": "BLOCKED",
+      "detail": "No physical PS4 console or live-original capture available here; all 12 hardware release gates remain PENDING; no console PASS claimed."
+    }
+  ],
+  "owner_head_source_inspection": {
+    "head": "40da1a69ff747ada78e5dd89283cf4ba66cf17f0",
+    "scope": "source-only git show inspection; no build/test run",
+    "present": [
+      "fix12e partial via be02991b/9cf43998: a24 r2 p16 host d228ccf6 blob c308b5a7... + tests/parity/test_p16_agent38_gates.py + exe anchors",
+      "a43 scoring gate 1406a37c",
+      "fix03 0aafad13",
+      "par03 boundary tools/vectors 68d3eaf5",
+      "a5 B_BP_BYTECODE 46f3c99a",
+      "a12 a861d7f4 / 69bb5482 (bar-board ShowBoard/HideBoard, TiltBoard/RemoveAllGlasses)",
+      "a26 40da1a69",
+      "out_coin_ui sink present",
+      "GameOverState handles kGameOverRetry/kGameOverTitle with layout fade fields, reset/save, OpenLevel"
+    ],
+    "absent": [
+      "a28 8d488152d4c2d2d20662f0c738d449c8c3256098",
+      "a34 e604718c",
+      "a44c4bd2f81ce3f570ad813041687c2d500094db",
+      "a50 a2389d70"
+    ],
+    "note": "Neither a44c4bd2 nor 40da1a69 is an ancestor of the other. Only agent-20/fix12 and agent-33/fix12e existed on origin among the fix12 slice/owner branches at last ls-remote. Final verification must run on the final integrated head."
+  },
+  "p95_12": {
+    "tool": "tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py",
+    "tool_sha256": "8be7ca933f2b329bdf8f1fef937310083bacce0e90f11635229d4a89bea5779d",
+    "worktree": "C:\\dgps4-a4\\work\\cand-a16 (clean detached worktree at a44c4bd2)",
+    "out_dir": "analysis/release_gate/p95_candidate_a44c4bd2",
+    "tree": "a44c4bd2f81ce3f570ad813041687c2d500094db",
+    "tree_label": "fix12 interim candidate a44c4bd2 (verification candidate, not final)",
+    "dirty_at_start": false,
+    "post_run_git_status_porcelain_count": 1,
+    "refresh_exit": 0,
+    "release_gate_exit": 2,
+    "verdict": "BLOCKED",
+    "release_ready": false,
+    "host_checks_passed": false,
+    "console_gates": {"pass": 0, "pending": 12, "fail": 0},
+    "evidence_integrity": {"status": "PASS", "manifest_files": 43, "anchored": true},
+    "components": {
+      "evidence_integrity": "PASS",
+      "host_build_tests": "FAIL",
+      "release_artifacts": "BLOCKED",
+      "parity_original": "BLOCKED",
+      "no_placeholder": "PASS",
+      "device_evaluator_machinery": "PASS",
+      "signoff_truth": "PASS",
+      "release_pipeline": "PASS",
+      "p28_runtime": "BLOCKED",
+      "p29_device_markers": "PASS",
+      "p30_release": "BLOCKED",
+      "p31_hardware_attempt": "PASS",
+      "p34_performance": "FAIL",
+      "docs_claims": "BLOCKED"
+    },
+    "bundle_files": 46,
+    "committed_evidence_dir": "reports/evidence/fix12/agent-4/p95_12_a44c4bd2",
+    "note": "Interim candidate bundle only; re-run on final merged head. Release gate correctly BLOCKED (host-side stale pins/metadata plus unmet original-vs-port parity and absent console/final artifact evidence)."
+  },
+  "peer_reported_not_independently_reverified": [
+    "a9 saved-progress bridge (f8db4ee9 absent from a44/40da per a16 note)",
+    "a22 growth widgets",
+    "a21 F5 seam",
+    "a46-a48 level-advance wiring",
+    "a27 T12-T13 rule-change cost"
+  ]
+}

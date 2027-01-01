@@ -1,0 +1,120 @@
+{
+  "schema": "dgps4.par03.boundary-audit.v1",
+  "task": "par03",
+  "row": "P03-D",
+  "owner": "agent-60",
+  "pinned_candidate": "origin/agent-2/p95 @ a520f1f10b4615923f5560f90e2937974afea171",
+  "original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "vectors_file": "C:\\dgps4-a4\\repo\\analysis\\parity\\par03_boundary_vectors.json",
+  "vectors_sha256": "c960b677c6358d666e32e2ea9999e8d999313c67b7762f3b2965c5dee790de14",
+  "vector_count": 171,
+  "actual_source": "harness:C:\\dgps4-a4\\work\\build-a4-r3\\bin\\dg_p16_agent5_scoring_conformance.exe rc:0 stdout_sha256:eedf80bb36a122d975bd7eaed5f4a96b1d32f8eb478cc681f8afb4dd4fafde16",
+  "harness_command": [
+    "C:\\dgps4-a4\\work\\build-a4-r3\\bin\\dg_p16_agent5_scoring_conformance.exe",
+    "--vectors",
+    "C:\\dgps4-a4\\repo\\analysis\\parity\\par03_boundary_vectors.json"
+  ],
+  "parse_errors": [],
+  "missing_outputs": [],
+  "unknown_check_vectors": [],
+  "run_errors": {},
+  "uninspected_vectors": [],
+  "summary": {
+    "boundary_total": 171,
+    "boundary_passed": 171,
+    "boundary_failed": 0,
+    "defect_probes_total": 7,
+    "defect_probes_fixed": 7,
+    "defect_probes_open": 0,
+    "defect_by_class": {
+      "M1": {
+        "total": 1,
+        "pass": 1,
+        "open": 0
+      },
+      "M5": {
+        "total": 3,
+        "pass": 3,
+        "open": 0
+      },
+      "M6": {
+        "total": 1,
+        "pass": 1,
+        "open": 0
+      },
+      "M2": {
+        "total": 1,
+        "pass": 1,
+        "open": 0
+      },
+      "M3": {
+        "total": 1,
+        "pass": 1,
+        "open": 0
+      }
+    },
+    "checks_total": 178,
+    "mismatch_count": 0,
+    "verdict": "BOUNDARY_PASS"
+  },
+  "mismatches": [],
+  "defect_checks": [
+    {
+      "check": "B29_effective_xp_diff257_hard15::defect_M1",
+      "group": "defect",
+      "kind": "fields",
+      "defect": "M1",
+      "status": "PASS",
+      "note": "exe uint8 difficulty: 0x101 low byte 1 -> Hard -> 55"
+    },
+    {
+      "check": "B32_add_coin_clamp_zero::defect_M5",
+      "group": "defect",
+      "kind": "fields",
+      "defect": "M5",
+      "status": "PASS",
+      "note": "exe AddCoinHelper mov r8d,1 at 0x144e128c6 -> COIN_ZERO save-stat value 1; port emits 0"
+    },
+    {
+      "check": "B37_set_coin_negative::defect_M5",
+      "group": "defect",
+      "kind": "fields",
+      "defect": "M5",
+      "status": "PASS",
+      "note": "exe SetCoin wrapper mov r8b,1 -> COIN_ZERO value 1; port emits 0"
+    },
+    {
+      "check": "B40_set_coin_intmin::defect_M5",
+      "group": "defect",
+      "kind": "fields",
+      "defect": "M5",
+      "status": "PASS",
+      "note": "exe COIN_ZERO payload value 1; port emits 0"
+    },
+    {
+      "check": "B64_deck_special_byte256::defect_M6",
+      "group": "defect",
+      "kind": "fields",
+      "defect": "M6",
+      "status": "PASS",
+      "note": "exe cmp byte ptr [rsi+0x48],0 at 0x144deceb6 tests low byte: is_special=256 is NOT special; port emits special_count 1 bonus 35"
+    },
+    {
+      "check": "B144_apply_row6::defect_M2",
+      "group": "defect",
+      "kind": "fields",
+      "defect": "M2",
+      "status": "PASS",
+      "note": "exe ApplyLevelRow sets +0x41a and broadcasts +0xb0 byte 1 even when called directly; port leaves broadcast_flag 0"
+    },
+    {
+      "check": "B148_xp_exact_level2::defect_M3",
+      "group": "defect",
+      "kind": "fields",
+      "defect": "M3",
+      "status": "PASS",
+      "note": "exe order with harness default cached_alcohol_flag=0 (emulated 0x144e05570: 0x158, 0xb0, 0xa0, 0x148): +0x158 effective, +0xb0 one-shot (inside ApplyLevelRow), +0xa0 cached-alcohol {0,16}, +0x148 level; port put one_shot last, lacked cached state, and injected synthetic alcohol_max_changed"
+    }
+  ],
+  "defect_count": 7
+}

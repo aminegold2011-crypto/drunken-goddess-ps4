@@ -1,0 +1,589 @@
+{
+ "schema": "dgps4.fix12.condition_default_probe/1",
+ "generator": "tools/parity/fix12_condition_default_probe.py",
+ "source": {
+  "event_scripts_decoded": {
+   "path": "analysis/gameplay/event_scripts_decoded.json",
+   "bytes": 3447156,
+   "sha256": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c",
+   "sha256_match": true,
+   "assets": 126
+  },
+  "exe": {
+   "status": "SKIPPED"
+  }
+ },
+ "offline": {
+  "event_scripts_decoded": {
+   "path": "analysis/gameplay/event_scripts_decoded.json",
+   "bytes": 3447156,
+   "sha256": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c",
+   "sha256_match": true,
+   "assets": 126
+  },
+  "tracked_classes": [
+   "BCS_ChobiCondition_RemainLife",
+   "BCS_ChobiCondition_GameLevel",
+   "BCS_ChobiCondition_ChallengeBGMLevel",
+   "BCS_ChobiCondition_CurrentPhase",
+   "BCS_ChobiCondition_FamTableLevel"
+  ],
+  "occurrences": {
+   "BCS_ChobiCondition_RemainLife": {
+    "total": 6,
+    "propertyless": 2
+   },
+   "BCS_ChobiCondition_GameLevel": {
+    "total": 31,
+    "propertyless": 2
+   },
+   "BCS_ChobiCondition_ChallengeBGMLevel": {
+    "total": 3,
+    "propertyless": 1
+   },
+   "BCS_ChobiCondition_CurrentPhase": {
+    "total": 30,
+    "propertyless": 5
+   },
+   "BCS_ChobiCondition_FamTableLevel": {
+    "total": 14,
+    "propertyless": 0
+   }
+  },
+  "propertyless_total": 10,
+  "propertyless": [
+   {
+    "asset_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Bottle_Cancel",
+    "export_index": 14,
+    "export_name": "BCS_ChobiCondition_CurrentPhase_0",
+    "class_name": "BCS_ChobiCondition_CurrentPhase",
+    "properties": {
+     "Op": "ECBS_CompareOp::LessOrEqual"
+    }
+   },
+   {
+    "asset_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Bottle_Confirm",
+    "export_index": 14,
+    "export_name": "BCS_ChobiCondition_CurrentPhase_0",
+    "class_name": "BCS_ChobiCondition_CurrentPhase",
+    "properties": {
+     "Op": "ECBS_CompareOp::LessOrEqual"
+    }
+   },
+   {
+    "asset_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Bottle_Wait_Select",
+    "export_index": 91,
+    "export_name": "BCS_ChobiCondition_CurrentPhase_0",
+    "class_name": "BCS_ChobiCondition_CurrentPhase",
+    "properties": {}
+   },
+   {
+    "asset_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Cheers",
+    "export_index": 18,
+    "export_name": "BCS_ChobiCondition_CurrentPhase_0",
+    "class_name": "BCS_ChobiCondition_CurrentPhase",
+    "properties": {
+     "Op": "ECBS_CompareOp::LessOrEqual"
+    }
+   },
+   {
+    "asset_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Lose",
+    "export_index": 25,
+    "export_name": "BCS_ChobiCondition_RemainLife_0",
+    "class_name": "BCS_ChobiCondition_RemainLife",
+    "properties": {}
+   },
+   {
+    "asset_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Trick_Wait_Select",
+    "export_index": 14,
+    "export_name": "BCS_ChobiCondition_CurrentPhase_0",
+    "class_name": "BCS_ChobiCondition_CurrentPhase",
+    "properties": {
+     "Op": "ECBS_CompareOp::LessOrEqual"
+    }
+   },
+   {
+    "asset_path": "/Game/Bacchus/EventScript/Search/CS_Search_BarDrinkTalk",
+    "export_index": 843,
+    "export_name": "BCS_ChobiCondition_GameLevel_0",
+    "class_name": "BCS_ChobiCondition_GameLevel",
+    "properties": {}
+   },
+   {
+    "asset_path": "/Game/Bacchus/EventScript/Search/CS_Search_DoorToBar",
+    "export_index": 44,
+    "export_name": "BCS_ChobiCondition_RemainLife_0",
+    "class_name": "BCS_ChobiCondition_RemainLife",
+    "properties": {}
+   },
+   {
+    "asset_path": "/Game/Bacchus/EventScript/Search/CS_Search_FamTalk_Normal",
+    "export_index": 144,
+    "export_name": "BCS_ChobiCondition_ChallengeBGMLevel_0",
+    "class_name": "BCS_ChobiCondition_ChallengeBGMLevel",
+    "properties": {
+     "Op": "ECBS_CompareOp::GreaterOrEqual"
+    }
+   },
+   {
+    "asset_path": "/Game/Bacchus/EventScript/Search/CS_Serach_ConfirmFinishSearch",
+    "export_index": 12,
+    "export_name": "BCS_ChobiCondition_GameLevel_0",
+    "class_name": "BCS_ChobiCondition_GameLevel",
+    "properties": {}
+   }
+  ],
+  "key_uses": [
+   {
+    "expected": {
+     "asset_suffix": "CS_Battle_Lose",
+     "export_index": 25,
+     "class_name": "BCS_ChobiCondition_RemainLife",
+     "Op": null,
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Lose",
+     "export_index": 25,
+     "export_name": "BCS_ChobiCondition_RemainLife_0",
+     "class_name": "BCS_ChobiCondition_RemainLife",
+     "properties": {},
+     "value_property_present": false
+    },
+    "ok": true
+   },
+   {
+    "expected": {
+     "asset_suffix": "CS_Search_DoorToBar",
+     "export_index": 44,
+     "class_name": "BCS_ChobiCondition_RemainLife",
+     "Op": null,
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Search/CS_Search_DoorToBar",
+     "export_index": 44,
+     "export_name": "BCS_ChobiCondition_RemainLife_0",
+     "class_name": "BCS_ChobiCondition_RemainLife",
+     "properties": {},
+     "value_property_present": false
+    },
+    "ok": true
+   },
+   {
+    "expected": {
+     "asset_suffix": "CS_Search_BarDrinkTalk",
+     "export_index": 843,
+     "class_name": "BCS_ChobiCondition_GameLevel",
+     "Op": null,
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Search/CS_Search_BarDrinkTalk",
+     "export_index": 843,
+     "export_name": "BCS_ChobiCondition_GameLevel_0",
+     "class_name": "BCS_ChobiCondition_GameLevel",
+     "properties": {},
+     "value_property_present": false
+    },
+    "ok": true
+   },
+   {
+    "expected": {
+     "asset_suffix": "CS_Serach_ConfirmFinishSearch",
+     "export_index": 12,
+     "class_name": "BCS_ChobiCondition_GameLevel",
+     "Op": null,
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Search/CS_Serach_ConfirmFinishSearch",
+     "export_index": 12,
+     "export_name": "BCS_ChobiCondition_GameLevel_0",
+     "class_name": "BCS_ChobiCondition_GameLevel",
+     "properties": {},
+     "value_property_present": false
+    },
+    "ok": true
+   },
+   {
+    "expected": {
+     "asset_suffix": "CS_Search_FamTalk_Normal",
+     "export_index": 144,
+     "class_name": "BCS_ChobiCondition_ChallengeBGMLevel",
+     "Op": "ECBS_CompareOp::GreaterOrEqual",
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Search/CS_Search_FamTalk_Normal",
+     "export_index": 144,
+     "export_name": "BCS_ChobiCondition_ChallengeBGMLevel_0",
+     "class_name": "BCS_ChobiCondition_ChallengeBGMLevel",
+     "properties": {
+      "Op": "ECBS_CompareOp::GreaterOrEqual"
+     },
+     "value_property_present": false
+    },
+    "ok": true
+   },
+   {
+    "expected": {
+     "asset_suffix": "CS_Battle_Bottle_Wait_Select",
+     "export_index": 91,
+     "class_name": "BCS_ChobiCondition_CurrentPhase",
+     "Op": null,
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Bottle_Wait_Select",
+     "export_index": 91,
+     "export_name": "BCS_ChobiCondition_CurrentPhase_0",
+     "class_name": "BCS_ChobiCondition_CurrentPhase",
+     "properties": {},
+     "value_property_present": false
+    },
+    "ok": true
+   }
+  ],
+  "checks": [
+   {
+    "id": "offline.occurrences.BCS_ChobiCondition_RemainLife",
+    "ok": true,
+    "expected": {
+     "total": 6,
+     "propertyless": 2
+    },
+    "actual": {
+     "total": 6,
+     "propertyless": 2
+    }
+   },
+   {
+    "id": "offline.occurrences.BCS_ChobiCondition_GameLevel",
+    "ok": true,
+    "expected": {
+     "total": 31,
+     "propertyless": 2
+    },
+    "actual": {
+     "total": 31,
+     "propertyless": 2
+    }
+   },
+   {
+    "id": "offline.occurrences.BCS_ChobiCondition_ChallengeBGMLevel",
+    "ok": true,
+    "expected": {
+     "total": 3,
+     "propertyless": 1
+    },
+    "actual": {
+     "total": 3,
+     "propertyless": 1
+    }
+   },
+   {
+    "id": "offline.occurrences.BCS_ChobiCondition_CurrentPhase",
+    "ok": true,
+    "expected": {
+     "total": 30,
+     "propertyless": 5
+    },
+    "actual": {
+     "total": 30,
+     "propertyless": 5
+    }
+   },
+   {
+    "id": "offline.occurrences.BCS_ChobiCondition_FamTableLevel",
+    "ok": true,
+    "expected": {
+     "total": 14,
+     "propertyless": 0
+    },
+    "actual": {
+     "total": 14,
+     "propertyless": 0
+    }
+   },
+   {
+    "id": "offline.key_use.CS_Battle_Lose.25",
+    "ok": true,
+    "expected": {
+     "class_name": "BCS_ChobiCondition_RemainLife",
+     "Op": null,
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Lose",
+     "export_index": 25,
+     "export_name": "BCS_ChobiCondition_RemainLife_0",
+     "class_name": "BCS_ChobiCondition_RemainLife",
+     "properties": {},
+     "value_property_present": false
+    }
+   },
+   {
+    "id": "offline.key_use.CS_Search_DoorToBar.44",
+    "ok": true,
+    "expected": {
+     "class_name": "BCS_ChobiCondition_RemainLife",
+     "Op": null,
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Search/CS_Search_DoorToBar",
+     "export_index": 44,
+     "export_name": "BCS_ChobiCondition_RemainLife_0",
+     "class_name": "BCS_ChobiCondition_RemainLife",
+     "properties": {},
+     "value_property_present": false
+    }
+   },
+   {
+    "id": "offline.key_use.CS_Search_BarDrinkTalk.843",
+    "ok": true,
+    "expected": {
+     "class_name": "BCS_ChobiCondition_GameLevel",
+     "Op": null,
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Search/CS_Search_BarDrinkTalk",
+     "export_index": 843,
+     "export_name": "BCS_ChobiCondition_GameLevel_0",
+     "class_name": "BCS_ChobiCondition_GameLevel",
+     "properties": {},
+     "value_property_present": false
+    }
+   },
+   {
+    "id": "offline.key_use.CS_Serach_ConfirmFinishSearch.12",
+    "ok": true,
+    "expected": {
+     "class_name": "BCS_ChobiCondition_GameLevel",
+     "Op": null,
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Search/CS_Serach_ConfirmFinishSearch",
+     "export_index": 12,
+     "export_name": "BCS_ChobiCondition_GameLevel_0",
+     "class_name": "BCS_ChobiCondition_GameLevel",
+     "properties": {},
+     "value_property_present": false
+    }
+   },
+   {
+    "id": "offline.key_use.CS_Search_FamTalk_Normal.144",
+    "ok": true,
+    "expected": {
+     "class_name": "BCS_ChobiCondition_ChallengeBGMLevel",
+     "Op": "ECBS_CompareOp::GreaterOrEqual",
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Search/CS_Search_FamTalk_Normal",
+     "export_index": 144,
+     "export_name": "BCS_ChobiCondition_ChallengeBGMLevel_0",
+     "class_name": "BCS_ChobiCondition_ChallengeBGMLevel",
+     "properties": {
+      "Op": "ECBS_CompareOp::GreaterOrEqual"
+     },
+     "value_property_present": false
+    }
+   },
+   {
+    "id": "offline.key_use.CS_Battle_Bottle_Wait_Select.91",
+    "ok": true,
+    "expected": {
+     "class_name": "BCS_ChobiCondition_CurrentPhase",
+     "Op": null,
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Bottle_Wait_Select",
+     "export_index": 91,
+     "export_name": "BCS_ChobiCondition_CurrentPhase_0",
+     "class_name": "BCS_ChobiCondition_CurrentPhase",
+     "properties": {},
+     "value_property_present": false
+    }
+   }
+  ]
+ },
+ "exe": {
+  "status": "SKIPPED",
+  "checks": []
+ },
+ "checks": {
+  "offline_checks": [
+   {
+    "id": "offline.occurrences.BCS_ChobiCondition_RemainLife",
+    "ok": true,
+    "expected": {
+     "total": 6,
+     "propertyless": 2
+    },
+    "actual": {
+     "total": 6,
+     "propertyless": 2
+    }
+   },
+   {
+    "id": "offline.occurrences.BCS_ChobiCondition_GameLevel",
+    "ok": true,
+    "expected": {
+     "total": 31,
+     "propertyless": 2
+    },
+    "actual": {
+     "total": 31,
+     "propertyless": 2
+    }
+   },
+   {
+    "id": "offline.occurrences.BCS_ChobiCondition_ChallengeBGMLevel",
+    "ok": true,
+    "expected": {
+     "total": 3,
+     "propertyless": 1
+    },
+    "actual": {
+     "total": 3,
+     "propertyless": 1
+    }
+   },
+   {
+    "id": "offline.occurrences.BCS_ChobiCondition_CurrentPhase",
+    "ok": true,
+    "expected": {
+     "total": 30,
+     "propertyless": 5
+    },
+    "actual": {
+     "total": 30,
+     "propertyless": 5
+    }
+   },
+   {
+    "id": "offline.occurrences.BCS_ChobiCondition_FamTableLevel",
+    "ok": true,
+    "expected": {
+     "total": 14,
+     "propertyless": 0
+    },
+    "actual": {
+     "total": 14,
+     "propertyless": 0
+    }
+   },
+   {
+    "id": "offline.key_use.CS_Battle_Lose.25",
+    "ok": true,
+    "expected": {
+     "class_name": "BCS_ChobiCondition_RemainLife",
+     "Op": null,
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Lose",
+     "export_index": 25,
+     "export_name": "BCS_ChobiCondition_RemainLife_0",
+     "class_name": "BCS_ChobiCondition_RemainLife",
+     "properties": {},
+     "value_property_present": false
+    }
+   },
+   {
+    "id": "offline.key_use.CS_Search_DoorToBar.44",
+    "ok": true,
+    "expected": {
+     "class_name": "BCS_ChobiCondition_RemainLife",
+     "Op": null,
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Search/CS_Search_DoorToBar",
+     "export_index": 44,
+     "export_name": "BCS_ChobiCondition_RemainLife_0",
+     "class_name": "BCS_ChobiCondition_RemainLife",
+     "properties": {},
+     "value_property_present": false
+    }
+   },
+   {
+    "id": "offline.key_use.CS_Search_BarDrinkTalk.843",
+    "ok": true,
+    "expected": {
+     "class_name": "BCS_ChobiCondition_GameLevel",
+     "Op": null,
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Search/CS_Search_BarDrinkTalk",
+     "export_index": 843,
+     "export_name": "BCS_ChobiCondition_GameLevel_0",
+     "class_name": "BCS_ChobiCondition_GameLevel",
+     "properties": {},
+     "value_property_present": false
+    }
+   },
+   {
+    "id": "offline.key_use.CS_Serach_ConfirmFinishSearch.12",
+    "ok": true,
+    "expected": {
+     "class_name": "BCS_ChobiCondition_GameLevel",
+     "Op": null,
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Search/CS_Serach_ConfirmFinishSearch",
+     "export_index": 12,
+     "export_name": "BCS_ChobiCondition_GameLevel_0",
+     "class_name": "BCS_ChobiCondition_GameLevel",
+     "properties": {},
+     "value_property_present": false
+    }
+   },
+   {
+    "id": "offline.key_use.CS_Search_FamTalk_Normal.144",
+    "ok": true,
+    "expected": {
+     "class_name": "BCS_ChobiCondition_ChallengeBGMLevel",
+     "Op": "ECBS_CompareOp::GreaterOrEqual",
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Search/CS_Search_FamTalk_Normal",
+     "export_index": 144,
+     "export_name": "BCS_ChobiCondition_ChallengeBGMLevel_0",
+     "class_name": "BCS_ChobiCondition_ChallengeBGMLevel",
+     "properties": {
+      "Op": "ECBS_CompareOp::GreaterOrEqual"
+     },
+     "value_property_present": false
+    }
+   },
+   {
+    "id": "offline.key_use.CS_Battle_Bottle_Wait_Select.91",
+    "ok": true,
+    "expected": {
+     "class_name": "BCS_ChobiCondition_CurrentPhase",
+     "Op": null,
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Bottle_Wait_Select",
+     "export_index": 91,
+     "export_name": "BCS_ChobiCondition_CurrentPhase_0",
+     "class_name": "BCS_ChobiCondition_CurrentPhase",
+     "properties": {},
+     "value_property_present": false
+    }
+   }
+  ],
+  "exe_checks": []
+ },
+ "probe_canonical_sha256": "01ab026c8ed91178dfc7090912eb217fc1d94645673e078b39bc9fb3aa84262e"
+}

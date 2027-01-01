@@ -1,0 +1,120 @@
+{
+  "cases": 26,
+  "matched": 20,
+  "mismatches": [
+    {
+      "case": "no_data",
+      "oracle": {
+        "name": "no_data",
+        "ok": false,
+        "reason": "no_data",
+        "coins": 1000,
+        "win_count": 0,
+        "touched": 0
+      },
+      "a44_host": {
+        "name": "no_data",
+        "ok": false,
+        "reason": "max_level_le_1",
+        "coins": 1000,
+        "win_count": 0,
+        "touched": 0
+      }
+    },
+    {
+      "case": "missing_option_cost_minus1",
+      "oracle": {
+        "name": "missing_option_cost_minus1",
+        "ok": false,
+        "reason": "negative_cost",
+        "coins": 1000,
+        "win_count": 0,
+        "touched": 0
+      },
+      "a44_host": {
+        "name": "missing_option_cost_minus1",
+        "ok": false,
+        "reason": "cost_mismatch",
+        "coins": 1000,
+        "win_count": 0,
+        "touched": 0
+      }
+    },
+    {
+      "case": "empty_options_present_default_5",
+      "oracle": {
+        "name": "empty_options_present_default_5",
+        "ok": false,
+        "reason": "cost_mismatch",
+        "coins": 1000,
+        "win_count": 0,
+        "touched": 0
+      },
+      "a44_host": {
+        "name": "empty_options_present_default_5",
+        "ok": true,
+        "reason": "",
+        "coins": 600,
+        "win_count": 5,
+        "touched": 1
+      }
+    },
+    {
+      "case": "empty_options_present_cost_minus1",
+      "oracle": {
+        "name": "empty_options_present_cost_minus1",
+        "ok": false,
+        "reason": "negative_cost",
+        "coins": 1000,
+        "win_count": 0,
+        "touched": 0
+      },
+      "a44_host": {
+        "name": "empty_options_present_cost_minus1",
+        "ok": false,
+        "reason": "cost_mismatch",
+        "coins": 1000,
+        "win_count": 0,
+        "touched": 0
+      }
+    },
+    {
+      "case": "option_negative_cost_match",
+      "oracle": {
+        "name": "option_negative_cost_match",
+        "ok": false,
+        "reason": "negative_cost",
+        "coins": 1000,
+        "win_count": 0,
+        "touched": 0
+      },
+      "a44_host": {
+        "name": "option_negative_cost_match",
+        "ok": false,
+        "reason": "cost_mismatch",
+        "coins": 1000,
+        "win_count": 0,
+        "touched": 0
+      }
+    },
+    {
+      "case": "absent_options_n7_cost_minus1",
+      "oracle": {
+        "name": "absent_options_n7_cost_minus1",
+        "ok": false,
+        "reason": "negative_cost",
+        "coins": 1000,
+        "win_count": 0,
+        "touched": 0
+      },
+      "a44_host": {
+        "name": "absent_options_n7_cost_minus1",
+        "ok": false,
+        "reason": "cost_mismatch",
+        "coins": 1000,
+        "win_count": 0,
+        "touched": 0
+      }
+    }
+  ]
+}
