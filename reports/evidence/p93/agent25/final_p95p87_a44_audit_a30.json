@@ -1,0 +1,134 @@
+{
+  "schema": "dgps4.p93.agent25.final-artifact-audit/1",
+  "captured_utc": "2027-01-01T00:32:55Z",
+  "captured_by": "agent-25 (helper p93)",
+  "host": "agent-30 (C:/dgps4-a30, Tailscale SSH, read-only)",
+  "artifact": {
+    "label": "canonical p95+p87 fixed-ELF single-file v2.1 candidate (agent-44 build on a30)",
+    "path_on_a30": "C:/dgps4-a30/work/p93_a44_final_p95p87/out/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "bytes": 2784952320,
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "sha256_sources_agreeing": [
+      "direct Get-FileHash -LiteralPath",
+      "out/SHA256SUMS.txt",
+      "out/build-info.txt pkg_sha256",
+      "out/package-report.json (pkg)"
+    ],
+    "split_release": 0,
+    "single_file": true,
+    "name_has_test_label": false
+  },
+  "embedded_elf": {
+    "path": "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf",
+    "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "bytes": 8561560,
+    "source_tree": "origin/agent-1/help-p95@5ad3c14a = origin/agent-2/p95@a900566a (p95 merged: p86 scoring, p20 session, p90, p92 entry, p28/p91 runtime, p54 GNM) + p87",
+    "host_c_strings": 0,
+    "clean_app0_shader_dir_tokens": 1,
+    "note": "independent byte audit by a44/a29/a46: byte-identical rebuilds on 3 RDPs (a45, a14, a29); zero Windows host path tokens; exactly one NUL-delimited /app0/assets/shaders"
+  },
+  "eboot": {
+    "extracted_uroot_path": "uroot/eboot.bin",
+    "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "bytes": 6904240,
+    "equals_out_eboot": true,
+    "host_mangled_shader_string_count": 0,
+    "clean_app0_shader_dir_count": 1,
+    "only_C_slash_string": "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf",
+    "only_C_slash_note": "create-fself -in path metadata at SELF offset ~0x66f? (benign; path-dependent eboot sha, not used at runtime)"
+  },
+  "build_info": {
+    "path": "out/build-info.txt",
+    "sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+    "packaging": "ok",
+    "report_status": "ok",
+    "package_mode": "full",
+    "package_dry_run": "0",
+    "render_ps4_gnm": "ON",
+    "split_release": "0",
+    "extra_file_count": 321,
+    "extra_file_list_count": 313,
+    "extra_asset_file_count": 321,
+    "prepared_movies_manifest": "C:/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.agent12-370f53cf.json",
+    "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "shader_dir": "C:/dgps4-a30/work/p93_a48/shaders",
+    "pkg_validate_ok_checks": 28,
+    "pkg_validate_fail_checks": 0,
+    "pkg_extract_checked_files": 421,
+    "pkg_extract_matched_files": 421,
+    "bundle_build_id": "game-bundle-v2",
+    "bundle_packs": 10,
+    "bundle_reference_label": "bundle-uniform720-v2"
+  },
+  "extracted_uroot": {
+    "path": "C:/dgps4-a30/work/p93_a44_final_p95p87/build/package-work/extract/uroot",
+    "files": 422,
+    "boot_pins": {
+      "analysis/gameplay/blueprint_probe.json": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9 (119926 B)",
+      "analysis/gameplay/extracted/event_scripts/title.json": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d (8457 B)",
+      "analysis/video/video_inventory.json": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817 (491557 B)"
+    },
+    "prepared_movies_manifest_copies": {
+      "movies/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f (292017 B)",
+      "assets/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f (292017 B)",
+      "analysis/video/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f (292017 B)"
+    },
+    "shaders": {
+      "clear.frag.sb": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+      "dg_2d.frag.sb": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+      "dg_2d.vert.sb": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+      "dg_scene3d.frag.sb": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+      "dg_scene3d.vert.sb": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+      "tri_static.frag.sb": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+      "tri_static.vert.sb": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13383c"
+    },
+    "host_boot_slice": {
+      "evidence_file": "reports/evidence/p93/agent25/boot_slice_crash_proof_final_a44.json",
+      "cli": "C:/dgps4-a30/work/dg_boot_slice_cli_a25.exe (agent-25 gcc/ninja build of repo HEAD src/bootslice)",
+      "args": "--repo-root <uroot> --no-write-outputs --replay-boot-flow",
+      "exit_code": 0,
+      "reached_title": "true",
+      "final_phase": "title",
+      "entered_states": "boot_checks,loading,boot_notice,boot_logo,language_select,title",
+      "ticks": "2482",
+      "trace_lines": "35",
+      "trace_hash": "f476557f2ade1144",
+      "assets_loaded": "12/12",
+      "logo_played": "true (Movie/Logo/T_PRERENDER_OP_EN.mp4)",
+      "expectation": "title_ok",
+      "result": "PASS"
+    }
+  },
+  "data_compatibility": {
+    "source_compatible_with_321_extras": true,
+    "basis": "agent-6 P93-07 hash comparison (184 analysis + 43 data staged files vs git blobs at ef7b95f4, p95 a900566a, 5ad3c14a): 179 identical, 1 deliberate canonical manifest 370f53cf replace, 47 untracked generated font atlas rasters; 43/43 data files byte-match 5ad3c14a; no new /app0 files required"
+  },
+  "gofile_upload": {
+    "uploaded_utc": "2027-01-01T00:39:47Z",
+    "uploaded_by": "agent-25 (curl.exe from agent-30, server store-eu-par-22)",
+    "download_page": "https://gofile.io/d/shdjU7So",
+    "file_code": "RaahfQic",
+    "parent_folder_code": "shdjU7So",
+    "gofile_id": "f57a35be-86df-45b7-ac72-e65309bafde8",
+    "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "size": 2784952320,
+    "gofile_md5": "2ff15c6578807a96f54cb398f18ca41a",
+    "local_md5_matches": true,
+    "status": "ok",
+    "curl_exit_code": 0,
+    "withdrawn_links_not_final": [
+      "https://gofile.io/d/bVwEg0pt (a50, bad be81fbd2 pkg md5 068c5fb7...)",
+      "https://gofile.io/d/3riUYlij (a50, bad be81fbd2 pkg md5 068c5fb7...)",
+      "https://gofile.io/d/dww6Xc9S (a14 withdrawn, bad be81fbd2)",
+      "https://gofile.io/d/N2uNRxCH (a14 withdrawn, bad be81fbd2)"
+    ],
+    "fresh_download_verification": "PENDING: independent fresh download of https://gofile.io/d/shdjU7So must confirm sha256 c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 / 2,784,952,320 B, then PkgTool validate 28/0, extract 421/421, boot slice title_ok"
+  },
+  "superseded_candidates": {
+    "a50_79f913b4": "be81fbd2 BAD ELF (host shader path); unshippable",
+    "a13_14681c9e": "be81fbd2 BAD ELF; unshippable",
+    "a14_2f3fd939_and_9619874f": "be81fbd2 BAD ELF; withdrawn by a14",
+    "a24_6a334b32": "f5f288ed clean shader path but ef7-era tree (no p95/p86/p20/p90/p87); build-info missing manifest sha and extra_file_count=0",
+    "a59_85696293": "f5f288ed clean shader path but ef7-era tree; metadata-clean build-info"
+  }
+}

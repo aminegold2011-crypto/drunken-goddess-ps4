@@ -1,0 +1,198 @@
+{
+  "schema": "dgps4.p93.agent25.artifact-audit/1",
+  "captured_utc": "2027-01-01T00:23:30Z",
+  "captured_by": "agent-25 (helper p93)",
+  "host": "agent-30 (C:/dgps4-a30, Tailscale SSH, read-only PowerShell/SHA-256)",
+  "interim_test_pkg": {
+    "name": "TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg",
+    "sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191",
+    "bytes": 2783248384,
+    "extracted_uroot": "C:/dgps4-a30/work/p93/livetest/extract/uroot",
+    "uroot_files": 415,
+    "eboot": {
+      "sha256": "7922a2a2d695c710905ce5bf7639705bba3fbe6f680b4c6b3022d599732f716f",
+      "bytes": 6372928,
+      "host_mangled_shader_string_count": 1,
+      "host_mangled_context": "C1.renderer dimensions must be non-zero.C:/Program Files/Git/app0/assets/shaders.ps4 gnm device: sceGnmCreateFetchShader failed",
+      "clean_app0_shader_string_count": 1,
+      "note": "the interim ELF d6942f9a embeds the host-mangled default shader dir; on PS4 Ps4GnmBackend::initialize loads shader_dir + '/clear.frag.sb' and fails before engine start"
+    },
+    "boot_pins_present": {
+      "analysis/gameplay/blueprint_probe.json": false,
+      "analysis/gameplay/extracted/event_scripts/title.json": false,
+      "analysis/video/video_inventory.json": false
+    },
+    "prepared_movies_manifest": {
+      "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+      "bytes": 165744,
+      "policy": "action (stale; superseded by uniform720 370f53cf)",
+      "copies_present": [
+        "analysis/video/prepared_movies_manifest.json",
+        "assets/prepared_movies_manifest.json",
+        "movies/prepared_movies_manifest.json"
+      ]
+    },
+    "boot_slice": {
+      "tool": "dg_boot_slice_cli.exe built from repo HEAD src/bootslice (gcc 11, ninja)",
+      "args": "--repo-root <uroot> --no-write-outputs --replay-boot-flow",
+      "exit_code": 1,
+      "ticks": "1",
+      "error_code": "AssetMissing",
+      "error": "AssetMissing: missing asset: Boot.umap",
+      "trace_hash": "8aa089cfd8f274bd",
+      "assets_loaded": "0/12"
+    }
+  },
+  "unshippable_candidates_rejected": {
+    "a50_final_a50_pkg": {
+      "path": "C:/dgps4-a30/work/p93_a48/final_a50_build/package-work/pkg-out/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "sha256": "79f913b468873d4cd5a5cf17406a156cf561467390b50e641f5aea3fad93aed3",
+      "bytes": 2784821248,
+      "elf_sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+      "eboot_sha256": "ccda518aa22c0c279c39e8d8fc048f33a89804c1296c87b1debc376fd2889cb4",
+      "reason": "ELF be81fbd2 contains the single host path 'C:/Program Files/Git/app0/assets/shaders' (MSYS-mangled -DDG_PS4_SHADER_DIR); unshippable on PS4"
+    },
+    "a13_final_a13_pkg": {
+      "path": "C:/dgps4-a30/work/p93_a13_final/out/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "sha256": "14681c9e05af1fd85d83b7b1274821f3b3819f062f16b126caca9472add9ad82",
+      "bytes": 2784821248,
+      "elf_sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+      "eboot_sha256": "2f68c5f5cb12a0d495fb630d84c19f2b60619ee4b5a2712a954d6a803b98f126",
+      "build_info": "packaging=ok pkg_validate 28/0 pkg_extract 421/421 extra_asset_file_count=321 extra_file_count=0 extra_file_list_count=313",
+      "reason": "same bad ELF be81fbd2; rejected for ship by a41/a44/a45/a46/a47/a59 and this helper"
+    }
+  },
+  "fixed_elf_candidates_verified_by_agent25": {
+    "elf_f5f288ed": {
+      "sha256": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208",
+      "bytes": 8424520,
+      "source": "ef7b95f4 + 5 p28 GNM files, built with DG_PS4_SHADER_DIR=/app0/assets/shaders (no MSYS mangling)",
+      "host_c_strings": 0,
+      "clean_app0_shader_dir_tokens": 1,
+      "copies_on_a30": [
+        "C:/dgps4-a30/work/p93_fix_agent45/drunken_goddess.elf",
+        "C:/dgps4-a30/work/p93/fixed_elf/drunken_goddess.elf"
+      ]
+    },
+    "a24_6a334b32": {
+      "pkg_path": "C:/dgps4-a30/work/p93_agent24_fixed/out/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "pkg_sha256": "6a334b321d6badcfa4aa125829d0fca527aad26ef36d21b2adb1d6ff81764823",
+      "pkg_bytes": 2784821248,
+      "elf_sha256": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208",
+      "eboot_sha256": "5f8b231a956cf839bc745dfd49f6dc66ca99fa8718e5bf9fb9f47ef34c06ec71",
+      "eboot_bytes": 6786192,
+      "build_info": {
+        "packaging": "ok",
+        "report_status": "ok",
+        "pkg_validate_ok_checks": 28,
+        "pkg_validate_fail_checks": 0,
+        "pkg_extract_checked_files": 421,
+        "pkg_extract_matched_files": 421,
+        "extra_file_count": 0,
+        "extra_file_list_count": 313,
+        "extra_asset_file_count": 321,
+        "split_release": 0,
+        "prepared_movies_manifest_sha256": null
+      },
+      "extracted_uroot": {
+        "files": 422,
+        "boot_pins": {
+          "analysis/gameplay/blueprint_probe.json": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9 (119926 B)",
+          "analysis/gameplay/extracted/event_scripts/title.json": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d (8457 B)",
+          "analysis/video/video_inventory.json": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817 (491557 B)"
+        },
+        "prepared_movies_manifest_copies": {
+          "movies/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f (292017 B)",
+          "assets/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f (292017 B)",
+          "analysis/video/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f (292017 B)"
+        },
+        "shaders_in_assets_shaders": {
+          "clear.frag.sb": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+          "dg_2d.frag.sb": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+          "dg_2d.vert.sb": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+          "dg_scene3d.frag.sb": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+          "dg_scene3d.vert.sb": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+          "tri_static.frag.sb": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+          "tri_static.vert.sb": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13383c"
+        },
+        "eboot_tokens": {
+          "bytes": 6786192,
+          "host_mangled_shader_string_count": 0,
+          "clean_NUL_wrapped_app0_shader_dir_count": 1,
+          "note": "the single 'C:/' in this SELF is create-fself's embedded -in path metadata: C:/dgps4-a30/work/p93_agent24_fixed/out/drunken_goddess.elf @6553801 (benign, path-dependent eboot sha)"
+        },
+        "boot_slice": {
+          "exit_code": 0,
+          "reached_title": "true",
+          "final_phase": "title",
+          "ticks": "2482",
+          "trace_hash": "f476557f2ade1144",
+          "assets_loaded": "12/12",
+          "logo_playback": "played=true (Movie/Logo/T_PRERENDER_OP_EN.mp4)"
+        }
+      },
+      "caveats": [
+        "build-info.txt lacks prepared_movies_manifest_sha256 and records extra_file_count=0 (EXTRA_HOSTS only) while extra_asset_file_count=321",
+        "ELF f5f288ed derives from ef7b95f4+5 p28 files; does not include p95 merged fixes (p86 recovered victory coin scoring, p20, p90, p87)"
+      ]
+    },
+    "a59_85696293": {
+      "pkg_path": "C:/dgps4-a30/work/p93_a59_final/out/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "pkg_sha256": "85696293147fe7373374c93aed914cef5e0db5ca0f3d7753214d80dc7cba57e0",
+      "pkg_bytes": 2784821248,
+      "elf_sha256": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208",
+      "eboot_sha256": "75457076f277c82b21415879c6d7fe49c24879d586d97316d5db11254c000436",
+      "eboot_bytes": 6786192,
+      "build_info": {
+        "packaging": "ok",
+        "report_status": "ok",
+        "pkg_validate_ok_checks": 28,
+        "pkg_validate_fail_checks": 0,
+        "pkg_extract_checked_files": 421,
+        "pkg_extract_matched_files": 421,
+        "extra_file_count": 321,
+        "extra_file_list_count": 313,
+        "extra_asset_file_count": 321,
+        "split_release": 0,
+        "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+      },
+      "extracted_uroot": {
+        "files": 422,
+        "boot_pins_match": true,
+        "manifest_3_copies_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "shaders_7_sha256_prefixes": [
+          "be391a2b",
+          "411de9fa",
+          "7a93aa8f",
+          "3bde9545",
+          "78423400",
+          "a85b5ac8",
+          "dbc2c7f4"
+        ],
+        "eboot_tokens": {
+          "bytes": 6786192,
+          "host_mangled_shader_string_count": 0,
+          "clean_app0_shader_dir_count": 1
+        },
+        "boot_slice": {
+          "exit_code": 0,
+          "reached_title": "true",
+          "final_phase": "title",
+          "ticks": "2482",
+          "trace_hash": "f476557f2ade1144",
+          "assets_loaded": "12/12",
+          "logo_playback": "played=true (Movie/Logo/T_PRERENDER_OP_EN.mp4)"
+        }
+      },
+      "caveat": "ELF f5f288ed derives from ef7b95f4+5 p28 files; p95 merged tree (a900566a / 5ad3c14a) not included; build uses a patched copy of scripts/ps4/ci/build-ps4-full-package.sh (emits extra_file_count=staging.extra_asset_file_count and prepared_movies_manifest_sha256)"
+    }
+  },
+  "canonical_source_note": {
+    "ef7b95f4_based_elf": "f5f288ed (8,424,520 B) - clean shader default, but still carries the ef7-era tree (synthetic victory_coin_reward hook; pre-p90/p87)",
+    "p95_based_elfs": {
+      "p95_a900566a": "950c7ed01da72b40268826968eca36d7fdfcbfb4eff0fd9558c3f1b8835ca3f8 (8,539,832 B, built by a44/a14)",
+      "p95_plus_p87_5ad3c14a": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7 (8,561,560 B, staged on a30 at work/p93/fixed_elf_p95p87/drunken_goddess.elf)"
+    },
+    "decision": "owner/integrator must declare canonical ELF; any ELF swap requires a fresh single-file 321-extra rebuild + re-verification because elf/eboot/pkg hashes change"
+  }
+}

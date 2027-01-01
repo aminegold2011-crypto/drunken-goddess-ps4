@@ -1,0 +1,369 @@
+{
+  "schema": "dgps4.p93.agent25.boot-slice-proof/1",
+  "generated_utc": "2027-01-01T00:24:28Z",
+  "cli": {
+    "path": "C:\\dgps4-a30\\work\\dg_boot_slice_cli_a25.exe",
+    "sha256": "42a6821cd98c5fcb5e9e8e85c356981a3dccc634b6db14031d7a55507173773c",
+    "bytes": 2691189
+  },
+  "boot3_pins": {
+    "files": {
+      "analysis/gameplay/blueprint_probe.json": {
+        "present": true,
+        "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+        "bytes": 119926,
+        "expected_sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+        "expected_bytes": 119926,
+        "ok": true
+      },
+      "analysis/gameplay/extracted/event_scripts/title.json": {
+        "present": true,
+        "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+        "bytes": 8457,
+        "expected_sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+        "expected_bytes": 8457,
+        "ok": true
+      },
+      "analysis/video/video_inventory.json": {
+        "present": true,
+        "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+        "bytes": 491557,
+        "expected_sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+        "expected_bytes": 491557,
+        "ok": true
+      }
+    },
+    "all_ok": true
+  },
+  "matrix": {
+    "A_318_only": {
+      "root": null,
+      "added_boot_files": [],
+      "run": {
+        "command": [
+          "C:\\dgps4-a30\\work\\dg_boot_slice_cli_a25.exe",
+          "--repo-root",
+          "C:\\dgps4-a30\\work\\a25_bootproof_tmp\\a25_bootproof_rcwi04t6\\A_318_only",
+          "--no-write-outputs",
+          "--replay-boot-flow"
+        ],
+        "exit_code": 1,
+        "timeout": false,
+        "summary": {
+          "ok": "false",
+          "reached_title": "false",
+          "final_phase": "error",
+          "entered_states": "boot_checks,loading,error",
+          "ticks": "1",
+          "trace_lines": "9",
+          "trace_hash": "8aa089cfd8f274bd",
+          "assets_loaded": "0/12",
+          "active_language": "en",
+          "ui_language": "en",
+          "logo_uri": "",
+          "logo_played": "false",
+          "save_mode": "memory",
+          "save_recovered": "false",
+          "save_writes": "0",
+          "error_code": "AssetMissing",
+          "error": "AssetMissing: missing asset: Boot.umap"
+        },
+        "stdout_sha256": "8fdfd190e247357f77f5f56a58dbc7b5bc08812399bbc28b87861fd0fad37357",
+        "stdout_lines": 17,
+        "stderr_tail": "",
+        "video_inventory_present": false
+      },
+      "expected": {
+        "exit_nonzero": true,
+        "error_code": "AssetMissing",
+        "error_contains": "Boot.umap",
+        "ticks": "1"
+      },
+      "check": {
+        "ok": true,
+        "failures": []
+      }
+    },
+    "B_plus_blueprint_probe": {
+      "root": null,
+      "added_boot_files": [
+        "analysis/gameplay/blueprint_probe.json"
+      ],
+      "run": {
+        "command": [
+          "C:\\dgps4-a30\\work\\dg_boot_slice_cli_a25.exe",
+          "--repo-root",
+          "C:\\dgps4-a30\\work\\a25_bootproof_tmp\\a25_bootproof_rcwi04t6\\B_plus_blueprint_probe",
+          "--no-write-outputs",
+          "--replay-boot-flow"
+        ],
+        "exit_code": 1,
+        "timeout": false,
+        "summary": {
+          "ok": "false",
+          "reached_title": "false",
+          "final_phase": "error",
+          "entered_states": "boot_checks,loading,error",
+          "ticks": "1",
+          "trace_lines": "9",
+          "trace_hash": "7a16c07247bdba74",
+          "assets_loaded": "0/12",
+          "active_language": "en",
+          "ui_language": "en",
+          "logo_uri": "",
+          "logo_played": "false",
+          "save_mode": "memory",
+          "save_recovered": "false",
+          "save_writes": "0",
+          "error_code": "AssetMissing",
+          "error": "AssetMissing: missing asset: CS_Title_NewGame"
+        },
+        "stdout_sha256": "cbeb82169ae39a18efb8c4a2fed5fd7c62e35bd9cbf8d967046527d9f4828c3b",
+        "stdout_lines": 17,
+        "stderr_tail": "",
+        "video_inventory_present": false
+      },
+      "expected": {
+        "exit_nonzero": true,
+        "error_code": "AssetMissing",
+        "error_contains": "CS_Title_NewGame"
+      },
+      "check": {
+        "ok": true,
+        "failures": []
+      }
+    },
+    "C_plus_title_json": {
+      "root": null,
+      "added_boot_files": [
+        "analysis/gameplay/blueprint_probe.json",
+        "analysis/gameplay/extracted/event_scripts/title.json"
+      ],
+      "run": {
+        "command": [
+          "C:\\dgps4-a30\\work\\dg_boot_slice_cli_a25.exe",
+          "--repo-root",
+          "C:\\dgps4-a30\\work\\a25_bootproof_tmp\\a25_bootproof_rcwi04t6\\C_plus_title_json",
+          "--no-write-outputs",
+          "--replay-boot-flow"
+        ],
+        "exit_code": 1,
+        "timeout": false,
+        "summary": {
+          "ok": "false",
+          "reached_title": "false",
+          "final_phase": "error",
+          "entered_states": "boot_checks,loading,boot_notice,boot_logo,error",
+          "ticks": "48",
+          "trace_lines": "26",
+          "trace_hash": "808bd8f947220585",
+          "assets_loaded": "12/12",
+          "active_language": "en",
+          "ui_language": "en",
+          "logo_uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+          "logo_played": "true",
+          "save_mode": "memory",
+          "save_recovered": "false",
+          "save_writes": "0",
+          "error_code": "MediaPlaybackFailed",
+          "error": "MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: C:/dgps4-a30/work/a25_bootproof_tmp/a25_bootproof_rcwi04t6/C_plus_title_json/analysis/video/video_inventory.json"
+        },
+        "stdout_sha256": "c9305bc63f7c1afa50272f100ff82482e166b728cd73dfc65e12567836b59995",
+        "stdout_lines": 17,
+        "stderr_tail": "",
+        "video_inventory_present": false
+      },
+      "expected": {
+        "exit_nonzero": true,
+        "error_code": "MediaPlaybackFailed",
+        "error_contains": "video_inventory"
+      },
+      "check": {
+        "ok": true,
+        "failures": []
+      }
+    },
+    "D_plus_all_three": {
+      "root": null,
+      "added_boot_files": [
+        "analysis/gameplay/blueprint_probe.json",
+        "analysis/gameplay/extracted/event_scripts/title.json",
+        "analysis/video/video_inventory.json"
+      ],
+      "run": {
+        "command": [
+          "C:\\dgps4-a30\\work\\dg_boot_slice_cli_a25.exe",
+          "--repo-root",
+          "C:\\dgps4-a30\\work\\a25_bootproof_tmp\\a25_bootproof_rcwi04t6\\D_plus_all_three",
+          "--no-write-outputs",
+          "--replay-boot-flow"
+        ],
+        "exit_code": 0,
+        "timeout": false,
+        "summary": {
+          "ok": "true",
+          "reached_title": "true",
+          "final_phase": "title",
+          "entered_states": "boot_checks,loading,boot_notice,boot_logo,language_select,title",
+          "ticks": "2482",
+          "trace_lines": "35",
+          "trace_hash": "f476557f2ade1144",
+          "assets_loaded": "12/12",
+          "active_language": "en",
+          "ui_language": "en",
+          "logo_uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+          "logo_played": "true",
+          "save_mode": "memory",
+          "save_recovered": "false",
+          "save_writes": "2",
+          "error_code": "",
+          "error": ""
+        },
+        "stdout_sha256": "c455c0cf8f8d4ca2c5c305f0515d7bac7c7f947c924f7ca19e77a889a0d058ff",
+        "stdout_lines": 17,
+        "stderr_tail": "",
+        "video_inventory_present": true
+      },
+      "expected": {
+        "exit_zero": true,
+        "reached_title": "true",
+        "ticks": "2482",
+        "trace_hash": "f476557f2ade1144",
+        "assets_loaded": "12/12"
+      },
+      "check": {
+        "ok": true,
+        "failures": []
+      }
+    }
+  },
+  "samples": {
+    "interim_uroot": {
+      "root": "C:\\dgps4-a30\\work\\p93\\livetest\\extract\\uroot",
+      "expect": "interim_fail",
+      "run": {
+        "command": [
+          "C:\\dgps4-a30\\work\\dg_boot_slice_cli_a25.exe",
+          "--repo-root",
+          "C:\\dgps4-a30\\work\\p93\\livetest\\extract\\uroot",
+          "--no-write-outputs",
+          "--replay-boot-flow"
+        ],
+        "exit_code": 1,
+        "timeout": false,
+        "summary": {
+          "ok": "false",
+          "reached_title": "false",
+          "final_phase": "error",
+          "entered_states": "boot_checks,loading,error",
+          "ticks": "1",
+          "trace_lines": "9",
+          "trace_hash": "8aa089cfd8f274bd",
+          "assets_loaded": "0/12",
+          "active_language": "en",
+          "ui_language": "en",
+          "logo_uri": "",
+          "logo_played": "false",
+          "save_mode": "memory",
+          "save_recovered": "false",
+          "save_writes": "0",
+          "error_code": "AssetMissing",
+          "error": "AssetMissing: missing asset: Boot.umap"
+        },
+        "stdout_sha256": "8fdfd190e247357f77f5f56a58dbc7b5bc08812399bbc28b87861fd0fad37357",
+        "stdout_lines": 17,
+        "stderr_tail": "",
+        "video_inventory_present": false
+      },
+      "check": {
+        "ok": true,
+        "failures": []
+      }
+    },
+    "final_a24_6a334b32": {
+      "root": "C:\\dgps4-a30\\work\\p93_agent24_fixed\\build\\package-work\\extract\\uroot",
+      "expect": "title_ok",
+      "run": {
+        "command": [
+          "C:\\dgps4-a30\\work\\dg_boot_slice_cli_a25.exe",
+          "--repo-root",
+          "C:\\dgps4-a30\\work\\p93_agent24_fixed\\build\\package-work\\extract\\uroot",
+          "--no-write-outputs",
+          "--replay-boot-flow"
+        ],
+        "exit_code": 0,
+        "timeout": false,
+        "summary": {
+          "ok": "true",
+          "reached_title": "true",
+          "final_phase": "title",
+          "entered_states": "boot_checks,loading,boot_notice,boot_logo,language_select,title",
+          "ticks": "2482",
+          "trace_lines": "35",
+          "trace_hash": "f476557f2ade1144",
+          "assets_loaded": "12/12",
+          "active_language": "en",
+          "ui_language": "en",
+          "logo_uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+          "logo_played": "true",
+          "save_mode": "memory",
+          "save_recovered": "false",
+          "save_writes": "2",
+          "error_code": "",
+          "error": ""
+        },
+        "stdout_sha256": "c455c0cf8f8d4ca2c5c305f0515d7bac7c7f947c924f7ca19e77a889a0d058ff",
+        "stdout_lines": 17,
+        "stderr_tail": "",
+        "video_inventory_present": true
+      },
+      "check": {
+        "ok": true,
+        "failures": []
+      }
+    },
+    "final_a59_85696293": {
+      "root": "C:\\dgps4-a30\\work\\p93_a59_final\\build\\package-work\\extract\\uroot",
+      "expect": "title_ok",
+      "run": {
+        "command": [
+          "C:\\dgps4-a30\\work\\dg_boot_slice_cli_a25.exe",
+          "--repo-root",
+          "C:\\dgps4-a30\\work\\p93_a59_final\\build\\package-work\\extract\\uroot",
+          "--no-write-outputs",
+          "--replay-boot-flow"
+        ],
+        "exit_code": 0,
+        "timeout": false,
+        "summary": {
+          "ok": "true",
+          "reached_title": "true",
+          "final_phase": "title",
+          "entered_states": "boot_checks,loading,boot_notice,boot_logo,language_select,title",
+          "ticks": "2482",
+          "trace_lines": "35",
+          "trace_hash": "f476557f2ade1144",
+          "assets_loaded": "12/12",
+          "active_language": "en",
+          "ui_language": "en",
+          "logo_uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+          "logo_played": "true",
+          "save_mode": "memory",
+          "save_recovered": "false",
+          "save_writes": "2",
+          "error_code": "",
+          "error": ""
+        },
+        "stdout_sha256": "c455c0cf8f8d4ca2c5c305f0515d7bac7c7f947c924f7ca19e77a889a0d058ff",
+        "stdout_lines": 17,
+        "stderr_tail": "",
+        "video_inventory_present": true
+      },
+      "check": {
+        "ok": true,
+        "failures": []
+      }
+    }
+  },
+  "overall_ok": true
+}

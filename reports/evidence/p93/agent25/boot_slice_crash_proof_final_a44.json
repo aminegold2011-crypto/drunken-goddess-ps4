@@ -1,0 +1,56 @@
+{
+  "schema": "dgps4.p93.agent25.boot-slice-proof/1",
+  "generated_utc": "2027-01-01T00:33:03Z",
+  "cli": {
+    "path": "C:\\dgps4-a30\\work\\dg_boot_slice_cli_a25.exe",
+    "sha256": "42a6821cd98c5fcb5e9e8e85c356981a3dccc634b6db14031d7a55507173773c",
+    "bytes": 2691189
+  },
+  "boot3_pins": null,
+  "matrix": {},
+  "samples": {
+    "final_a44_c1d9a22a": {
+      "root": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\extract\\uroot",
+      "expect": "title_ok",
+      "run": {
+        "command": [
+          "C:\\dgps4-a30\\work\\dg_boot_slice_cli_a25.exe",
+          "--repo-root",
+          "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\extract\\uroot",
+          "--no-write-outputs",
+          "--replay-boot-flow"
+        ],
+        "exit_code": 0,
+        "timeout": false,
+        "summary": {
+          "ok": "true",
+          "reached_title": "true",
+          "final_phase": "title",
+          "entered_states": "boot_checks,loading,boot_notice,boot_logo,language_select,title",
+          "ticks": "2482",
+          "trace_lines": "35",
+          "trace_hash": "f476557f2ade1144",
+          "assets_loaded": "12/12",
+          "active_language": "en",
+          "ui_language": "en",
+          "logo_uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+          "logo_played": "true",
+          "save_mode": "memory",
+          "save_recovered": "false",
+          "save_writes": "2",
+          "error_code": "",
+          "error": ""
+        },
+        "stdout_sha256": "c455c0cf8f8d4ca2c5c305f0515d7bac7c7f947c924f7ca19e77a889a0d058ff",
+        "stdout_lines": 17,
+        "stderr_tail": "",
+        "video_inventory_present": true
+      },
+      "check": {
+        "ok": true,
+        "failures": []
+      }
+    }
+  },
+  "overall_ok": true
+}
