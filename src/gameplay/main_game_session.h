@@ -867,6 +867,17 @@ struct SessionContext {
     bool bust_coin_flip_fix_result = false;
     // G09: Level=Conv_BoolToInt(FinishedOpening) on the Start grant.
     bool start_game_phase_finished_opening = false;
+    // fix12a helper agent-56: native RestartMainGame 0x144df5ed0 sets the
+    // subsystem restart byte +0x459=1 (0x144df5ef8) for the duration of the
+    // StartGamePhase override 0x144df8240 call and restores it to 0 at
+    // 0x144df5f88. While +0x459!=0 StartGamePhase jumps at 0x144df831b/
+    // 0x144df8322 to 0x144df8600, skipping 0x144df8328..0x144df85dc: the
+    // round/level parameter block (progress+0x274+1 read at 0x144df836c,
+    // TryAdvanceGameLevelOnRoundStart 0x144e35b20 at 0x144df8428) and the
+    // 0x144e06a30/[0x644] reset. StartState consumes this flag on entry so a
+    // BustBoth T27 restart keeps the current round_index and level-runtime
+    // mirrors instead of advancing to round+1.
+    bool start_game_phase_restart = false;
 
     // Trace.
     std::uint64_t trace_sequence = 0;

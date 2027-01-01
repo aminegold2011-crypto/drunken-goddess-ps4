@@ -2202,6 +2202,152 @@ DG_TEST(fix12_bust_both_draw_coin_flow_deferred) {
     DG_CHECK(!draw.runs_start_search_mode);
 }
 
+DG_TEST(fix12a_bust_both_restart_keeps_round_and_level_runtime) {
+    // fix12a helper agent-56 (original exe evidence in
+    // reports/evidence/fix12a/agent-56):
+    //   RestartMainGame 0x144df5ed0 sets subsystem +0x459=1 at 0x144df5ef8
+    //   before calling StartGamePhase override 0x144df8240 and clears it at
+    //   0x144df5f88. StartGamePhase checks [rdi+0x459] at 0x144df831b /
+    //   jne 0x144df8600 at 0x144df8322, skipping 0x144df8328..0x144df85dc:
+    //   the round/level parameter block that reads progress+0x274 and adds 1
+    //   (0x144df836c inc esi), caches +0x45a/+0x45c and calls
+    //   TryAdvanceGameLevelOnRoundStart 0x144e35b20 (0x144df8428), plus the
+    //   0x144e06a30/[0x644] reset (0x144df8608..0x144df8653). Progress
+    //   +0x274 (CurrentLevelWinCount) itself is only advanced by the
+    //   search-round clear path 0x144e05c10, not by RestartMainGame, so a
+    //   BustBoth draw restarts the SAME round.
+    // The old port StartState unconditionally did round_index += 1 and
+    // refresh_recovered_level_state, so a real round-1 session that hit
+    // BustBoth/T27 entered Start as round 2 (fam_alcohol_max 6 -> 12).
+    {
+        Rig rig;
+        rig.enter(StateIndex::Start);
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(top_name(rig), std::string("PlayDrinkToBoard"));
+        DG_CHECK_EQ(ctx.round_index, 1);
+        DG_CHECK_EQ(ctx.game_level_index, 1);
+        DG_CHECK_EQ(ctx.fam_alcohol_max, 6);
+        DG_CHECK_EQ(ctx.level_fam_alcohol_max, 6);
+        DG_CHECK_EQ(ctx.level_round_count, 3);
+        DG_CHECK(!trace_has(ctx, "start_game_phase_restart", "Start"));
+        DG_CHECK(trace_has(ctx, "init", "Start",
+                           "round_index=1 max_alcohol=14 event_scene=false"));
+        DG_CHECK(trace_has(ctx, "level_runtime", "Start",
+                           "level=1 round=1 fam_alcohol_max=6"));
+        const int round1_reroll_cost = ctx.reroll_cost;
+
+        // Organic both-bust: Cheer T22 -> BustBoth -> decoded CS_Battle_Draw
+        // (AddCoinBattleWin -> HideCoinUI -> RestartMainGame) -> T27 Start.
+        rig.ctx().player_intoxication = 8;
+        rig.ctx().fam_intoxication = 8;
+        rig.ctx().player_drink_id = 40;
+        rig.ctx().fam_drink_id = 40;
+        rig.enter(StateIndex::Cheer);
+        const SessionContext& done = rig.ctx();
+        DG_CHECK_EQ(top_name(rig), std::string("PlayDrinkToBoard"));
+        DG_CHECK_EQ(done.last_bust_outcome, std::string("BustBoth"));
+        DG_CHECK(trace_has(done, "busted_select", "Cheer",
+                           "isBustedPlayer=true isBustedBartender=true"));
+        DG_CHECK_EQ(done.round_index, 1);
+        DG_CHECK_EQ(done.fam_alcohol_max, 6);
+        DG_CHECK_EQ(done.level_fam_alcohol_max, 6);
+        DG_CHECK_EQ(done.level_round_count, 3);
+        DG_CHECK_EQ(done.reroll_cost, round1_reroll_cost);
+        DG_CHECK(!done.start_game_phase_restart);
+        DG_CHECK(trace_has(done, "restart_main_game", "BustBoth",
+                           "RestartMainGame 0x144df5ed0"));
+        DG_CHECK(trace_has(done, "start_game_phase", "BustBoth",
+                           "StartGamePhase 0x144df8240"));
+        DG_CHECK(trace_has(done, "transition", "BustBoth",
+                           "to=Start T27"));
+        DG_CHECK(trace_has(done, "start_game_phase_restart", "Start",
+                           "RestartMainGame [0x459]=1 -> skip round_index advance/level refresh"));
+        DG_CHECK(trace_has(done, "start_game_phase_restart", "Start",
+                           "0x144df831b/0x144df8322 jne 0x144df8600"));
+        DG_CHECK_EQ(trace_count(done, "start_game_phase_restart", "Start"), 1);
+        DG_CHECK_EQ(trace_count(done, "init", "Start", "round_index=1"), 2);
+        DG_CHECK(!trace_has(done, "init", "Start", "round_index=2"));
+        DG_CHECK_EQ(trace_count(done, "level_runtime", "Start",
+                                "fam_alcohol_max=6"),
+                     2);
+        DG_CHECK(!trace_has(done, "level_runtime", "Start",
+                            "fam_alcohol_max=12"));
+        const int restart_idx = trace_index(done, "restart_main_game", "BustBoth");
+        const int t27_idx =
+            trace_index(done, "transition", "BustBoth", "to=Start T27");
+        const int skip_idx =
+            trace_index(done, "start_game_phase_restart", "Start");
+        int last_t01_idx = -1;
+        for (std::size_t i = 0; i < done.trace.size(); ++i) {
+            const SessionTraceEntry& entry = done.trace[i];
+            if (entry.action == "transition" && entry.state == "Start" &&
+                entry.detail.find("to=PlayDrinkToBoard T01") !=
+                    std::string::npos) {
+                last_t01_idx = static_cast<int>(i);
+            }
+        }
+        DG_CHECK(restart_idx >= 0);
+        DG_CHECK(restart_idx < t27_idx);
+        DG_CHECK(t27_idx < skip_idx);
+        DG_CHECK(skip_idx < last_t01_idx);
+    }
+    {
+        // Deferred decoded runner: nothing changes while CS_Battle_Draw is
+        // pending; the completion callback sets the restart flag before
+        // requesting T27 and Start consumes it/witnesses the skipped block.
+        Rig rig({}, false);
+        rig.enter(StateIndex::Start);
+        DG_CHECK_EQ(top_name(rig), std::string("PlayDrinkToBoard"));
+        DG_CHECK_EQ(rig.ctx().round_index, 1);
+        DG_CHECK_EQ(rig.ctx().fam_alcohol_max, 6);
+        rig.enter(StateIndex::BustBoth);
+        DG_CHECK_EQ(top_name(rig), std::string("BustBoth"));
+        DG_CHECK_EQ(rig.scripts->pending_count(), static_cast<std::size_t>(1));
+        DG_CHECK_EQ(rig.ctx().round_index, 1);
+        DG_CHECK_EQ(rig.ctx().fam_alcohol_max, 6);
+        DG_CHECK(!rig.ctx().start_game_phase_restart);
+        DG_CHECK(!trace_has(rig.ctx(), "start_game_phase_restart", "Start"));
+        rig.session.pump(rig.machine);
+        DG_CHECK(rig.ctx().start_game_phase_restart);
+        DG_CHECK(trace_has(rig.ctx(), "script_completed", "BustBoth",
+                           "CS_Battle_Draw"));
+        DG_CHECK(trace_has(rig.ctx(), "restart_main_game", "BustBoth"));
+        DG_CHECK(!trace_has(rig.ctx(), "start_game_phase_restart", "Start"));
+        rig.step(2);
+        const SessionContext& done = rig.ctx();
+        DG_CHECK_EQ(top_name(rig), std::string("PlayDrinkToBoard"));
+        DG_CHECK_EQ(done.round_index, 1);
+        DG_CHECK_EQ(done.fam_alcohol_max, 6);
+        DG_CHECK_EQ(done.level_fam_alcohol_max, 6);
+        DG_CHECK(!done.start_game_phase_restart);
+        DG_CHECK_EQ(trace_count(done, "start_game_phase_restart", "Start"), 1);
+        DG_CHECK_EQ(trace_count(done, "init", "Start", "round_index=1"), 2);
+        DG_CHECK(trace_has(done, "transition", "BustBoth", "to=Start T27"));
+    }
+    {
+        // Hard difficulty round 1 FamAlcoholMax = 6*1.5 = 9 must also stay 9
+        // across T27 (round 2 would be 12*1.5 = 18 if round_index advanced).
+        Rig rig;
+        rig.progress->start_new_game_with_difficulty(scoring::Difficulty::Hard);
+        rig.enter(StateIndex::Start);
+        DG_CHECK_EQ(top_name(rig), std::string("PlayDrinkToBoard"));
+        DG_CHECK_EQ(rig.ctx().round_index, 1);
+        DG_CHECK_EQ(rig.ctx().fam_alcohol_max, 9);
+        DG_CHECK_EQ(rig.ctx().level_fam_alcohol_max, 6);
+        rig.ctx().player_intoxication = 8;
+        rig.ctx().fam_intoxication = 8;
+        rig.ctx().player_drink_id = 40;
+        rig.ctx().fam_drink_id = 40;
+        rig.enter(StateIndex::Cheer);
+        const SessionContext& done = rig.ctx();
+        DG_CHECK_EQ(top_name(rig), std::string("PlayDrinkToBoard"));
+        DG_CHECK_EQ(done.round_index, 1);
+        DG_CHECK_EQ(done.fam_alcohol_max, 9);
+        DG_CHECK_EQ(done.level_fam_alcohol_max, 6);
+        DG_CHECK_EQ(trace_count(done, "start_game_phase_restart", "Start"), 1);
+    }
+}
+
 DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
     // fix12 F2 (agent-25): original GA_MainGameState_BustBartender
     // K2_ActivateAbility @6117 gate -> Bust @6909 -> MarkFamWon @4349 ->
