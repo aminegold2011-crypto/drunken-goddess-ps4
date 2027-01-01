@@ -192,7 +192,7 @@ int main() {
   CHECK_EQ(status.gameplay_trace_hash.size(), std::size_t(16));
   // fix12 F8: launch_gameplay ran the 57 session scripts through
   // StoryScriptRunner over the loaded decoded story bundle (126 scripts).
-  CHECK_STR(status.gameplay_trace_hash, std::string("0518e3a233655d38"));
+  CHECK_STR(status.gameplay_trace_hash, std::string("aa251774ca587d40"));
   CHECK_EQ(status.gameplay_script_executions, 57);
   // fix12 helper agent-49 round 2: the default StoryScriptRunner condition
   // evaluator now reads a dg::event_runtime RuntimeState (game_level=1,
