@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-58",
   "branch": "agent-58/session-log",
-  "latest": "20270101T152200Z-sesd2e4d",
-  "updated_at": "2027-01-01T15:22:02Z",
+  "latest": "20270101T154638Z-sesd2e1b",
+  "updated_at": "2027-01-01T15:46:40Z",
   "seasons": [
     {
       "id": "20261231T134245Z-sesd33a9",
@@ -368,6 +368,20 @@
       "json": "history/20270101T152200Z-sesd2e4d.json",
       "md_bytes": 1744791,
       "json_bytes": 1885369
+    },
+    {
+      "id": "20270101T154638Z-sesd2e1b",
+      "archived_at": "2027-01-01T15:46:38Z",
+      "session_id": "ses_d2e1b3a61ffew3CbYO6QqXHd7C",
+      "title": "tam17 cluster C error fixes",
+      "reason": "task_complete:tam17",
+      "run_id": "53158176098",
+      "session_updated": "2027-01-01T15:45:13Z",
+      "message_count": 17,
+      "md": "history/20270101T154638Z-sesd2e1b.md",
+      "json": "history/20270101T154638Z-sesd2e1b.json",
+      "md_bytes": 93009,
+      "json_bytes": 99312
     }
   ]
 }
