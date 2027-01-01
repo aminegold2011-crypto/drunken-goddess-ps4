@@ -1,0 +1,230 @@
+{
+  "counts": {
+    "iostore": {
+      "all_chunks_bytes": 1317846607,
+      "all_chunks_extracted": 5971,
+      "all_main_bytes": 1314360749,
+      "all_main_chunks_extracted": 5970,
+      "directory_index_entries": 5365,
+      "global_bytes": 3485858,
+      "global_chunks_extracted": 1,
+      "global_chunks_failed": 0,
+      "global_hash_mismatches": 0,
+      "global_toc_entries": 1,
+      "indexed_bytes": 1308801261,
+      "indexed_files_by_chunk_type": {
+        "BulkData": 1162,
+        "ExportBundleData": 4201,
+        "ShaderCodeLibrary": 2
+      },
+      "indexed_files_by_extension": {
+        ".uasset": 4179,
+        ".ubulk": 1162,
+        ".umap": 22,
+        ".ushaderbytecode": 2
+      },
+      "indexed_files_extracted": 5365,
+      "indexed_files_failed": 0,
+      "indexed_hash_mismatches": 0,
+      "main_toc_entries": 5970,
+      "unindexed_main_by_chunk_type": {
+        "ContainerHeader": 1,
+        "ShaderCode": 604
+      },
+      "unindexed_main_bytes": 5559488,
+      "unindexed_main_chunks_extracted": 605,
+      "unindexed_main_chunks_failed": 0,
+      "unindexed_main_hash_mismatches": 0
+    },
+    "pak": {
+      "entries_by_extension": {
+        ".bin": 2,
+        ".brk": 12,
+        ".cfu": 1,
+        ".dict": 5,
+        ".icu": 4,
+        ".ini": 70,
+        ".locmeta": 4,
+        ".locres": 49,
+        ".mp4": 85,
+        ".nrm": 3,
+        ".png": 429,
+        ".res": 3438,
+        ".stinfo": 2,
+        ".svg": 345,
+        ".tps": 3,
+        ".ttf": 15,
+        ".ufont": 32,
+        ".uplugin": 132,
+        ".upluginmanifest": 1,
+        ".uproject": 1
+      },
+      "entries_by_method": {
+        "None": 3041,
+        "Oodle": 1592
+      },
+      "entries_extracted": 4633,
+      "entries_failed": 0,
+      "entries_resolved": 4633,
+      "extracted_bytes": 733145783,
+      "hash_mismatches": 0,
+      "stored_bytes_resolved": 590311970,
+      "uncompressed_bytes_resolved": 733145783
+    },
+    "total_bytes_extracted": 2050992390,
+    "total_files_extracted": 10604
+  },
+  "failures": [],
+  "generator": "tools/ue5/extract_all.py",
+  "hash_mismatches": [],
+  "inputs": {
+    "analysis_iostore": {
+      "packages.jsonl": {
+        "bytes": 2347718,
+        "records": 4201,
+        "sha256": "1e40feb537a887c91263763f2f5f4f7043ff527c775c52416dba523513299b18"
+      },
+      "summary_bytes": 37203,
+      "summary_sha256": "b9b6d2f4200ee2eda5f36f3a56c3eeeb34b1b312c7452a381350cfffcb4a3a90",
+      "unindexed_chunks.jsonl": {
+        "bytes": 147706,
+        "records": 606,
+        "sha256": "c0b8a6b5ec4e80dc506a3de2cbe896f096302c01e323fd1e521f2d5d36b28486"
+      }
+    },
+    "analysis_pak": {
+      "matches_analysis": true,
+      "pak_sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+      "pak_size_bytes": 592471391,
+      "pak_summary_bytes": 18807,
+      "pak_summary_sha256": "bb300c3600516376f9928e6138d13fc4869c0cc1986b9452541a5813744b82b9"
+    },
+    "oodle_runtime": {
+      "file": "oodle-data-shared.dll",
+      "sha256": "1f28ffecd7ad1b75be89ea5a85ad74b4e7f998994d7dcf5f69eddfd3bca4aeb2",
+      "size_bytes": 616448,
+      "symbol": "OodleLZ_Decompress"
+    },
+    "source_files": {
+      "PUKEY_GODDESS_SHOT_TRICK-Windows.pak": {
+        "matches_analysis": true,
+        "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+        "size_bytes": 592471391
+      },
+      "PUKEY_GODDESS_SHOT_TRICK-Windows.ucas": {
+        "matches_analysis": true,
+        "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b",
+        "size_bytes": 390163568
+      },
+      "PUKEY_GODDESS_SHOT_TRICK-Windows.utoc": {
+        "matches_analysis": true,
+        "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0",
+        "size_bytes": 849459
+      },
+      "global.ucas": {
+        "matches_analysis": true,
+        "sha256": "40c9c3bb050cf4eaf2c863e80603dae1b67347465b276fccf5de6bcacef17412",
+        "size_bytes": 3485872
+      },
+      "global.utoc": {
+        "matches_analysis": true,
+        "sha256": "df13f8e852adcf1deefc024e1507c7e576e9f81c246750a4428d9696ff2d6ada",
+        "size_bytes": 842
+      }
+    }
+  },
+  "manifest": {
+    "bytes": 10406847,
+    "fields": "path, output_path, container, size, sha256, sha1, blake3, source{kind,indexed,container_file,container_id,toc_index,chunk_id,chunk_type,logical_offset,length,compressed,compression_class,compression_methods,blocks | pak: directory_index,entry_offset,data_offset,header_size,stored_size,compression,compression_method_index,block_count,block_size}, verification{algorithm,expected,actual,ok}",
+    "file_pattern": "manifest.part-NNN.jsonl",
+    "parts": [
+      {
+        "bytes": 4194251,
+        "file": "manifest.part-000.jsonl",
+        "records": 3645,
+        "sha256": "0be74b2177440b643d159a8b9504125b684bd83f47ec93b5d99e20c7d75444ac"
+      },
+      {
+        "bytes": 4193793,
+        "file": "manifest.part-001.jsonl",
+        "records": 4543,
+        "sha256": "9803edada90463a2082f7dd680e6366155a44605335a093be009adf2ed51f2d1"
+      },
+      {
+        "bytes": 2018803,
+        "file": "manifest.part-002.jsonl",
+        "records": 2416,
+        "sha256": "37e77af76a4402715d38ca14974ac14b20e6d08646c21e31a11d1eca82f3028d"
+      }
+    ],
+    "records": 10604,
+    "schema": "dgps4-full-extraction-manifest-v1",
+    "sha256": "e81eca7fcc3332decfbd75685e7379c4d8a8a7087845b7689e1f2459a2fa3772",
+    "split": {
+      "max_part_bytes": 4194304,
+      "rule": "line-boundary chunks; concatenating parts in numeric order is byte-identical to the canonical manifest JSONL"
+    }
+  },
+  "output_layout": {
+    "iostore/": "5,365 IoStore directory-index files at their relative pak paths",
+    "iostore_unindexed/global/": "1 global-container chunk named <toc_index:04d>_<chunk_id>_<chunk_type>.bin",
+    "iostore_unindexed/main/": "605 unindexed main-container chunks named <toc_index:04d>_<chunk_id>_<chunk_type>.bin",
+    "manifest.part-*.jsonl": "deterministic JSONL manifest split at 4 MiB line boundaries, one record per line; concatenating parts in order reproduces the canonical 10,604-record manifest",
+    "pak/": "4,633 legacy pak entries at their directory-index relative paths",
+    "summary.json": "this summary"
+  },
+  "project": "PUKEY_GODDESS_SHOT_TRICK",
+  "schema": "dgps4-full-extraction-summary-v1",
+  "verification": {
+    "iostore_fiohash_blake3_160": {
+      "algorithm": "BLAKE3-160 (first 20 bytes of BLAKE3-256)",
+      "bytes_checked": 1317846607,
+      "checked": 5971,
+      "matched": 5971,
+      "mismatches": 0,
+      "scope": "all 5,971 main+global chunks: 5,365 indexed files + 605 unindexed main chunks + 1 global ScriptObjects chunk"
+    },
+    "pak_header_sha1_raw_stored_bytes": {
+      "algorithm": "SHA-1 over raw stored bytes (header hash)",
+      "checked": 4633,
+      "decompressed_oodle_entries": 1592,
+      "matched": 4633,
+      "mismatches": 0,
+      "scope": "all 4633 pak entries (1592 Oodle streams decompressed, 3041 stored)",
+      "stored_bytes_checked": 590311970,
+      "stored_entries": 3041
+    },
+    "pak_index_sha1_and_headers": {
+      "full_directory_index_sha1_ok": true,
+      "index_sha1_ok": true,
+      "pak_legacy_parser_validation": {
+        "block_size_field_ok": 4633,
+        "collision_map_matches_directory": true,
+        "compressed_block_tables_ok": 1592,
+        "compressed_entries": 1592,
+        "data_in_data_region_ok": 4633,
+        "encoded_entries_contiguous": true,
+        "entries_total": 4633,
+        "footer_magic_ok": true,
+        "full_directory_index_parsed_exact": true,
+        "full_directory_index_sha1_ok": true,
+        "index_sha1_ok": true,
+        "local_headers_matched": 4633,
+        "offset_bounds_ok": 4633,
+        "ok": true,
+        "path_hash_index_parsed_exact": true,
+        "path_hash_index_sha1_ok": true,
+        "path_hash_offsets_match_directory": true,
+        "primary_index_parsed_exact": true,
+        "uncompressed_entries": 3041,
+        "uncompressed_sha1_verified": 3041
+      },
+      "path_hash_index_sha1_ok": true
+    },
+    "source_container_sha256": {
+      "files_checked": 5,
+      "matched": 5,
+      "mismatches": 0
+    }
+  }
+}
