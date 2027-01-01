@@ -1,0 +1,60 @@
+{
+ "name": "pair_dateskip",
+ "targets": [
+  {
+   "path": "Lobby/DateSkip/DateSkipController.cs",
+   "override_file": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/Lobby/DateSkip/DateSkipController.cs",
+   "override_sha256": "92080a76fac16e888023e82186485125ba2b97e34601a2e6d7f9ea952a3ba609",
+   "baseline_file_sha256": "de6d2bb1f788f5c80c6813c2b8817b0015c5c0d738e8096665cc5a1525a14ab8",
+   "baseline_file_markers": 195,
+   "override_file_markers": 0,
+   "override_hard_markers": 0,
+   "bytes": 27528,
+   "before_errors": 105,
+   "after_errors": 0,
+   "before_markers": 195,
+   "after_markers": 0,
+   "clean": true,
+   "errors_delta": -105,
+   "markers_delta": -195
+  },
+  {
+   "path": "Lobby/DateSkip/DateSkipSidePanel.cs",
+   "override_file": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/Lobby/DateSkip/DateSkipSidePanel.cs",
+   "override_sha256": "7c11781822cdc04bd78f8bf2973a1b27dfb6b29b8459dd0e6075c08810376161",
+   "baseline_file_sha256": "fb153a112e15cda52abd23482cd95b122818cd5e4028cb3c137dfad1b4d7cd8f",
+   "baseline_file_markers": 174,
+   "override_file_markers": 0,
+   "override_hard_markers": 0,
+   "bytes": 19707,
+   "before_errors": 102,
+   "after_errors": 0,
+   "before_markers": 174,
+   "after_markers": 0,
+   "clean": true,
+   "errors_delta": -102,
+   "markers_delta": -174
+  }
+ ],
+ "totals": {
+  "baseline": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 275
+  },
+  "after": {
+   "errors": 12642,
+   "files_with_errors": 109,
+   "files_zero_error": 279,
+   "files_zero_error_zero_markers": 277
+  },
+  "baseline_markers_total": 23496,
+  "after_markers_total": 23127,
+  "hard_markers_total_after": 0,
+  "regressions": [],
+  "non_target_improvements": [],
+  "all_targets_clean": true
+ },
+ "hard_markers_by_file_count": 0
+}
