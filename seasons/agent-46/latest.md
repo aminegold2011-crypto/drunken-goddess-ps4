@@ -4,8 +4,8 @@
 - Title: Tam23 low-error tail helper
 - Directory: `C:/dgps4-a46`
 - Session updated: 2027-01-01T17:57:16Z
-- Exported: 2027-01-01T17:58:14Z
-- Reason: task_complete:tam23
+- Exported: 2027-01-01T18:01:58Z
+- Reason: no_assignable_work
 - Run: 53170923424
 - Messages: 231 (assistant=220, compaction=5, idle=2, synthetic=3, user=1)
 - Repo archive: `seasons/agent-46/latest.md` + `seasons/agent-46/history/` (previous seasons; branch `agent-46/session-log`)
