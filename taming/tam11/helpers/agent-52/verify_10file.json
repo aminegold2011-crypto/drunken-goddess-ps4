@@ -1,0 +1,310 @@
+{
+ "agent": 52,
+ "task": "tam11",
+ "role": "helper",
+ "date": "2026-01-01",
+ "dll": {
+  "path": "C:\\taming\\dll\\Assembly-CSharp.dll",
+  "bytes": 3724800,
+  "sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d"
+ },
+ "harness": {
+  "tools": "C:\\taming\\tools\\compile_real.py",
+  "refs_dir": "C:\\taming\\unityrefs\\refs2",
+  "sources": 388,
+  "refs": 167,
+  "owner_branch": "origin/agent-18/tam11",
+  "owner_commit": "5478b0fc",
+  "note": "Harness rebuilt locally from agent-18 C:/taming/harness_tam08.zip (14,221,058 B) because this fresh RDP had no C:/taming. Baseline reproduced exactly: 13968 err / 139 files / 249 zero / 226 clean."
+ },
+ "owner_overrides_sha256_verified": {
+  "WRMY/VersionLabel.cs": {
+   "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/VersionLabel.cs",
+   "bytes": 8080,
+   "sha256": "e4aeef7de80d23cdb2dbf12b8c3f5e73da0b4a875208cf2f560c73463f069989"
+  },
+  "PoseChangeTalk.cs": {
+   "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/PoseChangeTalk.cs",
+   "bytes": 10680,
+   "sha256": "8c739cea804373c325ac69814e4edb5462c7881db72e24c5f202d74364eaa75f"
+  },
+  "GambleRoulette.cs": {
+   "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/GambleRoulette.cs",
+   "bytes": 5258,
+   "sha256": "918f6f655bbf10723a49b54c3b79e63c46decc58ed7c587636c7199cd926a3cd"
+  },
+  "LockerMiniGame/LockerCutscene.cs": {
+   "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerCutscene.cs",
+   "bytes": 23101,
+   "sha256": "928e6f47051d1bb805edd78b36844173025c0c46d0b10447923233ce14402cab"
+  },
+  "LockerMiniGame/LockerHotspot.cs": {
+   "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerHotspot.cs",
+   "bytes": 1465,
+   "sha256": "cbbec6b15d00e7f492fe26c9793cb58bb6692a1b6816d9b8102cd100be8b902c"
+  },
+  "Reception/Controllers/TouchMenuBuilder.cs": {
+   "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/TouchMenuBuilder.cs",
+   "bytes": 3427,
+   "sha256": "db6f30c61d4706af80a772000aca68b5b7dee67afd2839cc30569c0ac4c280f6"
+  },
+  "Reception/UI/HeartGauge.cs": {
+   "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/HeartGauge.cs",
+   "bytes": 3327,
+   "sha256": "9558028946052556b35d62cb6bdf8edb0a043d04a2d05150808937db46bdceb0"
+  },
+  "Reception/UI/StatusHeartsUI.cs": {
+   "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/StatusHeartsUI.cs",
+   "bytes": 6871,
+   "sha256": "e2ec6b83191468886b0e5d2a768c9726e8a235b147ce938e4655db0b4db97862"
+  },
+  "WRMY/Lobby/HintTooltip.cs": {
+   "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HintTooltip.cs",
+   "bytes": 6704,
+   "sha256": "88eb6145067c3d0b099a08ca63271b60cf295a3bc5884606bceda365c43f18ce"
+  },
+  "WRMY/Lobby/LobbyEasterEggs.cs": {
+   "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/LobbyEasterEggs.cs",
+   "bytes": 17892,
+   "sha256": "0a0edadf6f5785c5016661bec1f63f56caa7e24f35aee25a45041c6af7c665a1"
+  }
+ },
+ "checks": {
+  "baseline": {
+   "baseline": {
+    "sources": 388,
+    "refs": 167,
+    "errors": 13968,
+    "files_with_errors": 139,
+    "files_zero_error": 249,
+    "files_zero_error_zero_markers": 226
+   },
+   "after": {
+    "sources": 388,
+    "refs": 167,
+    "errors": 13968,
+    "files_with_errors": 139,
+    "files_zero_error": 249,
+    "files_zero_error_zero_markers": 226
+   },
+   "targets": {},
+   "error_regressions": [],
+   "marker_regressions": [],
+   "changed_files_by_counts": []
+  },
+  "VersionLabel_only": {
+   "baseline": {
+    "sources": 388,
+    "refs": 167,
+    "errors": 13968,
+    "files_with_errors": 139,
+    "files_zero_error": 249,
+    "files_zero_error_zero_markers": 226
+   },
+   "after": {
+    "sources": 388,
+    "refs": 167,
+    "errors": 13936,
+    "files_with_errors": 138,
+    "files_zero_error": 250,
+    "files_zero_error_zero_markers": 227
+   },
+   "targets": {
+    "WRMY/VersionLabel.cs": {
+     "baseline_errors": 32,
+     "after_errors": 0,
+     "baseline_markers": 47,
+     "after_markers": 0
+    }
+   },
+   "error_regressions": [],
+   "marker_regressions": [],
+   "changed_files_by_counts": [
+    "WRMY/VersionLabel.cs"
+   ]
+  },
+  "PoseChangeTalk_only": {
+   "baseline": {
+    "sources": 388,
+    "refs": 167,
+    "errors": 13968,
+    "files_with_errors": 139,
+    "files_zero_error": 249,
+    "files_zero_error_zero_markers": 226
+   },
+   "after": {
+    "sources": 388,
+    "refs": 167,
+    "errors": 13958,
+    "files_with_errors": 138,
+    "files_zero_error": 250,
+    "files_zero_error_zero_markers": 227
+   },
+   "targets": {
+    "PoseChangeTalk.cs": {
+     "baseline_errors": 10,
+     "after_errors": 0,
+     "baseline_markers": 53,
+     "after_markers": 0
+    }
+   },
+   "error_regressions": [],
+   "marker_regressions": [],
+   "changed_files_by_counts": [
+    "PoseChangeTalk.cs"
+   ]
+  },
+  "owner_10_files": {
+   "baseline": {
+    "sources": 388,
+    "refs": 167,
+    "errors": 13968,
+    "files_with_errors": 139,
+    "files_zero_error": 249,
+    "files_zero_error_zero_markers": 226
+   },
+   "after": {
+    "sources": 388,
+    "refs": 167,
+    "errors": 13762,
+    "files_with_errors": 131,
+    "files_zero_error": 257,
+    "files_zero_error_zero_markers": 235
+   },
+   "targets": {
+    "WRMY/VersionLabel.cs": {
+     "baseline_errors": 32,
+     "after_errors": 0,
+     "baseline_markers": 47,
+     "after_markers": 0
+    },
+    "PoseChangeTalk.cs": {
+     "baseline_errors": 10,
+     "after_errors": 0,
+     "baseline_markers": 53,
+     "after_markers": 0
+    },
+    "GambleRoulette.cs": {
+     "baseline_errors": 2,
+     "after_errors": 0,
+     "baseline_markers": 20,
+     "after_markers": 0
+    },
+    "LockerMiniGame/LockerCutscene.cs": {
+     "baseline_errors": 32,
+     "after_errors": 0,
+     "baseline_markers": 127,
+     "after_markers": 0
+    },
+    "LockerMiniGame/LockerHotspot.cs": {
+     "baseline_errors": 0,
+     "after_errors": 0,
+     "baseline_markers": 0,
+     "after_markers": 0
+    },
+    "Reception/Controllers/TouchMenuBuilder.cs": {
+     "baseline_errors": 2,
+     "after_errors": 0,
+     "baseline_markers": 8,
+     "after_markers": 0
+    },
+    "Reception/UI/HeartGauge.cs": {
+     "baseline_errors": 1,
+     "after_errors": 0,
+     "baseline_markers": 12,
+     "after_markers": 0
+    },
+    "Reception/UI/StatusHeartsUI.cs": {
+     "baseline_errors": 0,
+     "after_errors": 0,
+     "baseline_markers": 40,
+     "after_markers": 0
+    },
+    "WRMY/Lobby/HintTooltip.cs": {
+     "baseline_errors": 75,
+     "after_errors": 0,
+     "baseline_markers": 167,
+     "after_markers": 0
+    },
+    "WRMY/Lobby/LobbyEasterEggs.cs": {
+     "baseline_errors": 52,
+     "after_errors": 0,
+     "baseline_markers": 119,
+     "after_markers": 0
+    }
+   },
+   "error_regressions": [],
+   "marker_regressions": [],
+   "changed_files_by_counts": [
+    "GambleRoulette.cs",
+    "LockerMiniGame/LockerCutscene.cs",
+    "PoseChangeTalk.cs",
+    "Reception/Controllers/TouchMenuBuilder.cs",
+    "Reception/UI/HeartGauge.cs",
+    "Reception/UI/StatusHeartsUI.cs",
+    "WRMY/Lobby/HintTooltip.cs",
+    "WRMY/Lobby/LobbyEasterEggs.cs",
+    "WRMY/VersionLabel.cs"
+   ]
+  },
+  "owner_10_files_with_proposed_TowelOffer_cleanup": {
+   "baseline": {
+    "sources": 388,
+    "refs": 167,
+    "errors": 13968,
+    "files_with_errors": 139,
+    "files_zero_error": 249,
+    "files_zero_error_zero_markers": 226
+   },
+   "after": {
+    "sources": 388,
+    "refs": 167,
+    "errors": 13762,
+    "files_with_errors": 131,
+    "files_zero_error": 257,
+    "files_zero_error_zero_markers": 235
+   },
+   "targets": {
+    "WRMY/VersionLabel.cs": {
+     "baseline_errors": 32,
+     "after_errors": 0,
+     "baseline_markers": 47,
+     "after_markers": 0
+    },
+    "PoseChangeTalk.cs": {
+     "baseline_errors": 10,
+     "after_errors": 0,
+     "baseline_markers": 53,
+     "after_markers": 0
+    }
+   },
+   "error_regressions": [],
+   "marker_regressions": [],
+   "changed_files_by_counts": [
+    "GambleRoulette.cs",
+    "LockerMiniGame/LockerCutscene.cs",
+    "PoseChangeTalk.cs",
+    "Reception/Controllers/TouchMenuBuilder.cs",
+    "Reception/UI/HeartGauge.cs",
+    "Reception/UI/StatusHeartsUI.cs",
+    "WRMY/Lobby/HintTooltip.cs",
+    "WRMY/Lobby/LobbyEasterEggs.cs",
+    "WRMY/VersionLabel.cs"
+   ]
+  }
+ },
+ "proposed_patch": {
+  "file": "PROPOSED_TowelOffer_cleanup.diff",
+  "against": "origin/agent-18/tam11:taming/overrides/Assets/Scripts/Assembly-CSharp/PoseChangeTalk.cs",
+  "patched_posechangetalk_bytes": 11106,
+  "patched_posechangetalk_sha256": "07de5aaf32678946b0089cadbfe85315e813078e18239893a57c2ca664fcc915",
+  "compile_result": "13762 errors / 131 files / 257 zero / 235 clean; PoseChangeTalk 10->0 errors, 53->0 markers; no regressions"
+ },
+ "independent_agent10_wip_crosscheck": {
+  "source": "agent-10 local overrides_10 copied 06:0xZ (not pushed to origin at time of review)",
+  "VersionLabel_sha256_12": "9A939C3F773E",
+  "PoseChangeTalk_sha256_12": "5353D3979532",
+  "agent10_full_compile": "13762 errors / 131 files / 235 clean (from agent-10 out_a10_full.json seen via SSH)",
+  "note": "Independent WIP pair compiles to the same totals as the owner pair; both differ only in HYPOTHESIS/UNRECOVERED mappings; agent-10 WIP TowelOffer guesses a dialogue body and resets playing, owner no-op leaves playing/IsUILocked latched."
+ }
+}

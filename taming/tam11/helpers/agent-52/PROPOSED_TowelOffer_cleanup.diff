@@ -1,0 +1,21 @@
+--- a/PoseChangeTalk.cs (origin/agent-18/tam11)
++++ b/PoseChangeTalk.cs (proposed agent-52 cleanup)
+@@ -183,7 +183,17 @@
+ 		// and state transitions are not recoverable from the available artifact.
+ 		// This override intentionally does not invent that flow: it ends immediately so
+ 		// TalkRoutine can still run ArinRequest.Instance.IssueAfterPoseChange().
+-		Debug.LogWarning("[PoseChangeTalk] TowelOffer body is unrecovered (IL lost its jump table); skipping towel offer.");
++		// HYPOTHESIS (state restoration only; dialogue content unrecovered):
++		// TalkRoutine sets playing = true (IL_04f8) and skips rage.Finish(true) on the
++		// nextPose == 2 path, so this lost coroutine is the only place that can clear
++		// the re-entrancy latch and end the RageReaction talk lock. Without cleanup
++		// RageReaction.IsUILocked stays true (BodyPoseController.ShowCurrentTargets
++		// returns early while locked) and TryPlay() returns false for every later pose.
++		if (rage != null)
++		{
++			rage.Finish(true);
++		}
++		playing = false;
+ 		yield break;
+ 	}
+ 
