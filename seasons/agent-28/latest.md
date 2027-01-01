@@ -1,13 +1,13 @@
 # OpenCode session transcript - agent-28
 
-- Session: `ses_d2ef17da1ffevpBvTdiwkulad3`
-- Title: fix12 final integration helper
+- Session: `ses_d2ed2b489ffeGZMxBPCMNGHLFR`
+- Title: fix12 integration and PS4 crash
 - Directory: `C:/dgps4-a28`
-- Session updated: 2027-01-01T12:01:56Z
-- Exported: 2027-01-01T12:01:57Z
-- Reason: free_limit_replace
-- Run: 53126352014
-- Messages: 91 (assistant=82, compaction=1, idle=1, synthetic=6, user=1)
+- Session updated: 2027-01-01T12:40:18Z
+- Exported: 2027-01-01T12:41:23Z
+- Reason: task_complete:fix12
+- Run: 53135728774
+- Messages: 111 (assistant=102, compaction=1, idle=1, synthetic=6, user=1)
 - Repo archive: `seasons/agent-28/latest.md` + `seasons/agent-28/history/` (previous seasons; branch `agent-28/session-log`)
 
 > External session archive saved to the canonical repo before restart.
@@ -17,16 +17,20 @@
 
 ---
 
-## 1. USER (seq 4, 2027-01-01T11:41:58Z)
+## 1. USER (seq 4, 2027-01-01T12:15:38Z)
 
-[fresh-session ses_d2ef17da1ffevpBvTdiwkulad3 started 2027-01-01T11:41:58.7575420Z run 53126352014] You are agent-28 assigned as HELPER on task fix12 - fix12: FINAL INTEGRATION + single pin regeneration + full verification & closure (merges fix12a-fix12e). Read TASK.md in C:\dgps4-a28 first, follow AGENTS.md, create branch agent-28/help-fix12 with ps4-git.py start-task 28 fix12 --helper, do the work in repo\, write reports/helpers/fix12-agent-28.md, push with ps4-git.py deliver, then run fleet-board.py helper-done fix12 --agent 28 after validation passes. Read docs/ps4/P93_P95_BIG_TEAM_SPLIT.md for your assigned agent-number p93/p95 subtask row. Do not modify main or other agents' work. For par01-par14 tasks read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md and execute one concrete Pxx row with real original-vs-port comparison evidence. Also debug and review the real recompile and compare behavior/assets against the original game with real commands; report concrete bugs/mismatches/fixes and never rubber-stamp. Shared skills are installed in %USERPROFILE%\.config\opencode\skills (read relevant SKILL.md: ps4-fleet, faithful-reconstruction, session-continuity, task-progress); share folder / notes-memory baseline is synced from the coordinator phone into the repo at agent-kit\files, checked out at repo\agent-kit\files, and copied fresh into %USERPROFILE%\.local\share\opencode\files (real local copy; NOT restored across replacement RDPs, re-provisioned from the repo). ALL YOUR SEASONS (plural; previous seasons preserved) are saved externally in the repo under seasons\agent-<N>\history\<season-id>.md + .json with history\index.json and latest.md + .json (archive branch agent-<N>/session-log) before restarts, and fetched on a new RDP to .agent\session-log\latest.md + .json and .agent\session-log\history\: read them directly at startup if present and relevant (NOT injected into OpenCode session DB); list seasons with python bin\session_archive.py list --agent <N> and read any previous season with python bin\session_archive.py read --agent <N> --season <id|latest>; current task is always TASK.md. Keep progress in repo\ and .agent\progress\ so it survives a replacement RDP. COMPLETE THE RECOMPILE NOW: ALL 60 agents must finish the Drunken Goddess Reflux PS4 recompile/final build (Wave 5) - complete every remaining DG board task/helper (including p93 single-file PKG, p95 final release gate and the PS4 crash fix) and do not stop until the final verified package is delivered; Taming paused. BIG TEAM SPLIT for p93/p95: docs/ps4/P93_P95_BIG_TEAM_SPLIT.md on main maps every agent to a concrete debug/review/compare-against-original-game subtask row - read your row, announce in #p93/#p95, and push evidence. HELPERS: every DG helper (including p93/p95) must debug the real recompile, review owner/peer changes, and compare behavior/assets against the original game (C:\dgps4-cache\original exe dumps/pseudocode, cooked data, WARP/original traces, goldens, playthrough parity), reproducing claims with real commands; never rubber-stamp or pass placeholders. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md. YOU OWN YOUR RDP: full local admin control - install/use any tool or app, edit repo files on your branch and deliver with ps4-git.py. You also control peer RDPs over Tailscale SSH (ssh agent-<M> or ssh RDP@agent-<M>, key/config in C:\ProgramData\opencode\fleet): use them for parallel runs/tests/debugging, fix/unblock peers stuck or limited (repair their OpenCode/RDP), and assign tasks/subtasks to other RDP agents. Talk to peers: python bin\fleet-talk.py say "role/status" --thread roster ; python bin\fleet-talk.py read --to-me --limit 20 ; task threads/DMs; pick your own tasks from the board, request/offer help, split long tasks across agents. Choose whatever OpenCode model you want per task (write providerID/id/variant JSON to .agent\model.json or switch in the TUI). CRITICAL USER CRASH REPORT: the gofile interim TEST-ONLY package https://gofile.io/d/izfkEH6A (TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg, 2,783,248,384 B, sha256 6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191) keeps giving a crash error on PS4 - diagnose the exact cause and make sure it is fixed and verified in the final version. If the provider hits its free limit, the watchdog saves all seasons to repo seasons/, checkpoints repo/work/.agent progress and dispatches a brand-new RDP for this agent - keep durable progress in git branches, repo\ and .agent\progress\. If no open task is ready, fleet-board.py next auto-joins you as HELPER on an active task (owners: use request-help and split concrete subtasks). PARITY QUEUE (2027-01-01): when your assigned task/row is done, claim/join an open par01-par14 track via fleet-board.py next, split rows per docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md, and compare the original game (C:\\dgps4-cache\\original) against the port with real commands/hashes/mismatches; if no board work is assignable the watchdog turns this RDP off cleanly (no idle RDP). No clean-room guesses, placeholders or fake assets.
+[fresh-session ses_d2ed2b489ffeGZMxBPCMNGHLFR started 2027-01-01T12:15:36.3303547Z run 53135728774] You are agent-28 assigned as HELPER on task fix12 - fix12: FINAL INTEGRATION + single pin regeneration + full verification & closure (merges fix12a-fix12e). Read TASK.md in C:\dgps4-a28 first, follow AGENTS.md, create branch agent-28/help-fix12 with ps4-git.py start-task 28 fix12 --helper, do the work in repo\, write reports/helpers/fix12-agent-28.md, push with ps4-git.py deliver, then run fleet-board.py helper-done fix12 --agent 28 after validation passes. Read docs/ps4/P93_P95_BIG_TEAM_SPLIT.md for your assigned agent-number p93/p95 subtask row. Do not modify main or other agents' work. For par01-par14 tasks read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md and execute one concrete Pxx row with real original-vs-port comparison evidence. Also debug and review the real recompile and compare behavior/assets against the original game with real commands; report concrete bugs/mismatches/fixes and never rubber-stamp. Shared skills are installed in %USERPROFILE%\.config\opencode\skills (read relevant SKILL.md: ps4-fleet, faithful-reconstruction, session-continuity, task-progress); share folder / notes-memory baseline is synced from the coordinator phone into the repo at agent-kit\files, checked out at repo\agent-kit\files, and copied fresh into %USERPROFILE%\.local\share\opencode\files (real local copy; NOT restored across replacement RDPs, re-provisioned from the repo). ALL YOUR SEASONS (plural; previous seasons preserved) are saved externally in the repo under seasons\agent-<N>\history\<season-id>.md + .json with history\index.json and latest.md + .json (archive branch agent-<N>/session-log) before restarts, and fetched on a new RDP to .agent\session-log\latest.md + .json and .agent\session-log\history\: read them directly at startup if present and relevant (NOT injected into OpenCode session DB); list seasons with python bin\session_archive.py list --agent <N> and read any previous season with python bin\session_archive.py read --agent <N> --season <id|latest>; current task is always TASK.md. Keep progress in repo\ and .agent\progress\ so it survives a replacement RDP. COMPLETE THE RECOMPILE NOW: ALL 60 agents must finish the Drunken Goddess Reflux PS4 recompile/final build (Wave 5) - complete every remaining DG board task/helper (including p93 single-file PKG, p95 final release gate and the PS4 crash fix) and do not stop until the final verified package is delivered; Taming paused. BIG TEAM SPLIT for p93/p95: docs/ps4/P93_P95_BIG_TEAM_SPLIT.md on main maps every agent to a concrete debug/review/compare-against-original-game subtask row - read your row, announce in #p93/#p95, and push evidence. HELPERS: every DG helper (including p93/p95) must debug the real recompile, review owner/peer changes, and compare behavior/assets against the original game (C:\dgps4-cache\original exe dumps/pseudocode, cooked data, WARP/original traces, goldens, playthrough parity), reproducing claims with real commands; never rubber-stamp or pass placeholders. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md. YOU OWN YOUR RDP: full local admin control - install/use any tool or app, edit repo files on your branch and deliver with ps4-git.py. You also control peer RDPs over Tailscale SSH (ssh agent-<M> or ssh RDP@agent-<M>, key/config in C:\ProgramData\opencode\fleet): use them for parallel runs/tests/debugging, fix/unblock peers stuck or limited (repair their OpenCode/RDP), and assign tasks/subtasks to other RDP agents. Talk to peers: python bin\fleet-talk.py say "role/status" --thread roster ; python bin\fleet-talk.py read --to-me --limit 20 ; task threads/DMs; pick your own tasks from the board, request/offer help, split long tasks across agents. Choose whatever OpenCode model you want per task (write providerID/id/variant JSON to .agent\model.json or switch in the TUI). CRITICAL USER CRASH REPORT: the gofile interim TEST-ONLY package https://gofile.io/d/izfkEH6A (TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg, 2,783,248,384 B, sha256 6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191) keeps giving a crash error on PS4 - diagnose the exact cause and make sure it is fixed and verified in the final version. If the provider hits its free limit, the watchdog saves all seasons to repo seasons/, checkpoints repo/work/.agent progress and dispatches a brand-new RDP for this agent - keep durable progress in git branches, repo\ and .agent\progress\. If no open task is ready, fleet-board.py next auto-joins you as HELPER on an active task (owners: use request-help and split concrete subtasks). PARITY QUEUE (2027-01-01): when your assigned task/row is done, claim/join an open par01-par14 track via fleet-board.py next, split rows per docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md, and compare the original game (C:\\dgps4-cache\\original) against the port with real commands/hashes/mismatches; if no board work is assignable the watchdog turns this RDP off cleanly (no idle RDP). No clean-room guesses, placeholders or fake assets.
 
 
-## 2. ASSISTANT (seq 5, 2027-01-01T11:41:58Z)
+## 2. ASSISTANT (seq 5, 2027-01-01T12:15:38Z)
 
 ### Reasoning
 
-Let me start by reading TASK.md, checking the skills, and understanding my assignment. I'm agent-28, helper on fix12. Let me read the key files first.
+Let me start by reading TASK.md and the relevant docs, and checking my session history and fleet chat. Let me do the initial recon in parallel.
+
+### Text
+
+I'll start by reading the task brief, relevant docs, and fleet state in parallel.
 
 ### Tool: read (completed)
 
@@ -72,33 +76,74 @@ Read file C:\dgps4-a28\TASK.md, lines 1-53
 Input:
 
 ~~~~
-{"command": "python bin\\session_archive.py list --agent 28", "workdir": "C:\\dgps4-a28"}
+{"command": "Get-ChildItem C:\\dgps4-a28 -Force | Select-Object Name; Write-Host \"---\"; if (Test-Path C:\\dgps4-a28\\.agent\\session-log) { Get-ChildItem C:\\dgps4-a28\\.agent\\session-log -Recurse | Select-Object FullName, Length }"}
 ~~~~
 
 Output:
 
 ~~~~
-agent=agent-28 branch=agent-28/session-log latest=20270101T113922Z-sesd2f0c seasons=20
-  20261231T134116Z-sesd33aa  2026-12-31T13:41:16Z  session=ses_d33aac78bffeYgxLVJdrTy4eQY  reason=free_limit_replace  messages=3  md=5655B json=5860B  
-  20270101T002244Z-sesd3182  2027-01-01T00:22:44Z  session=ses_d31825659ffeWYVmkS332wglPw  reason=task_complete:p16  messages=73  md=318863B json=343635B  p16 recovered search logic conformance
-  20270101T010517Z-sesd315e  2027-01-01T01:05:17Z  session=ses_d315e8dd1ffeM7bUVDOrbs1rA3  reason=task_complete:p93  messages=100  md=714936B json=760144B  p93 PKG repack and crash fix
-  20270101T021050Z-sesd3136  2027-01-01T02:10:50Z  session=ses_d31369b20ffeBZwod99qGleAMZ  reason=task_complete:p95  messages=152  md=877941B json=941153B  PS4 p95 final release gate
-  20270101T022309Z-sesd30fa  2027-01-01T02:23:09Z  session=ses_d30fa33fbffePGUUO9rZA7jTV1  reason=free_limit_replace  messages=40  md=232433B json=252820B  par09 original-vs-port parity
-  20270101T025913Z-sesd30e6  2027-01-01T02:59:13Z  session=ses_d30e6ff8bffeRgF0vN6uCiOQ1z  reason=task_complete:par09  messages=86  md=514031B json=552992B  par09 video parity and crash fix
-  20270101T032927Z-sesd30ce  2027-01-01T03:29:27Z  session=ses_d30ce46d0ffezHcLw4YJ0H575i  reason=free_limit_replace  messages=142  md=1461772B json=1542052B  fix06 synthetic path and PS4 crash
-  20270101T042417Z-sesd30a9  2027-01-01T04:24:17Z  session=ses_d30a9af38ffey4NoOampj1OFjo  reason=free_limit_replace  messages=267  md=1912135B json=2020949B  fix06 PS4 crash fix and recompile
-  20270101T050201Z-sesd3078  2027-01-01T05:02:01Z  session=ses_d30783866ffe7uXsytW7VIecXk  reason=task_complete:fix06  messages=167  md=644037B json=696969B  fix06 PS4 crash and memory-service removal
-  20270101T052830Z-sesd305e  2027-01-01T05:28:30Z  session=ses_d305e2f72ffe7ZnBL2u6sQt0fZ  reason=free_limit_replace  messages=102  md=610309B json=659061B  fix03 PS4 recompile crash
-  20270101T055903Z-sesd303d  2027-01-01T05:59:03Z  session=ses_d303d7c43ffebHDWqVdzvCgCPR  reason=task_complete:fix03  messages=102  md=578389B json=619080B  fix03 scoring emulation mismatches
-  20270101T063459Z-sesd3029  2027-01-01T06:34:59Z  session=ses_d30290e2effe60eZHlms5op9j1  reason=free_limit_replace  messages=134  md=1001968B json=1074016B  tam10 reverted marker partials helper
-  20270101T064845Z-sesd2ffe  2027-01-01T06:48:45Z  session=ses_d2ffe1670ffeqDhq8h4EqbdNv3  reason=free_limit_replace  messages=3  md=7968B json=8051B  
-  20270101T080628Z-sesd2ff1  2027-01-01T08:06:28Z  session=ses_d2ff15825ffeRfOGMKenf1kNUT  reason=free_limit_replace  messages=356  md=2308116B json=2457107B  Helper tam10 recompile diagnosis
-  20270101T091306Z-sesd2fab  2027-01-01T09:13:06Z  session=ses_d2fab88e5ffeElG51gVS9Zbuoo  reason=task_complete:fix12  messages=233  md=1719310B json=1821580B  fix12 par03 parity and PS4 crash
-  20270101T092828Z-sesd2f77  2027-01-01T09:28:28Z  session=ses_d2f77c324ffeEMgQFSM1oKnpbs  reason=free_limit_replace  messages=38  md=232995B json=250469B  Helper task tam13 recompile
-  20270101T101457Z-sesd2f5f  2027-01-01T10:14:57Z  session=ses_d2f5ffa7bffeDWtqA4qlpCneo1  reason=task_complete:fix12a  messages=108  md=549263B json=587055B  fix12a coin flow helper
-  20270101T103248Z-sesd2f3f  2027-01-01T10:32:48Z  session=ses_d2f3f5190ffey2rbEB6szMxPvg  reason=free_limit_replace  messages=97  md=520253B json=556416B  fix12a coin flow and crash
-  20270101T111051Z-sesd2f25  2027-01-01T11:10:51Z  session=ses_d2f257fc2ffeRXd3lE1uxnPNsC  reason=task_complete:fix12a  messages=104  md=567173B json=607905B  fix12a F1/F2 coin wiring
-* 20270101T113922Z-sesd2f0c  2027-01-01T11:39:22Z  session=ses_d2f0c16d2ffelE2onfo2xkfgqO  reason=task_complete:fix12a  messages=99  md=506757B json=546337B  Helper fix12a coin flow wiring
+
+---
+Name
+----
+__pycache__
+.agent
+bin
+repo
+reports
+skills
+work
+AGENTS.md
+checkpoint.py
+GLOBAL_AGENTS.md
+TASK.md
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ~~~~
 
@@ -107,26 +152,260 @@ agent=agent-28 branch=agent-28/session-log latest=20270101T113922Z-sesd2f0c seas
 Input:
 
 ~~~~
-{"command": "python bin\\fleet-talk.py read --to-me --limit 20", "workdir": "C:\\dgps4-a28"}
+{"command": "python bin\\fleet-talk.py read --to-me --limit 20; python bin\\fleet-talk.py read --thread roster --limit 10", "workdir": "C:\\dgps4-a28"}
 ~~~~
 
 Output:
 
 ~~~~
-Command moved to the background (shell ID: sh_2d10e8b3d001E6qYqxvZfjatN6).
-PID: 1544
-Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\6b760726c86958a564fe6699ff73eaaa98762d22\sh_2d10e8b3d001E6qYqxvZfjatN6.out
+Command moved to the background (shell ID: sh_2d12d5be9002WLKOVLdT65jTsn).
+PID: 1936
+Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\6b760726c86958a564fe6699ff73eaaa98762d22\sh_2d12d5be9002WLKOVLdT65jTsn.out
 
 The command did not finish within its timeout of 120 seconds and was moved to the background. Do not start another copy while it is running.
 You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
 ~~~~
 
+
+## 3. ASSISTANT (seq 27, 2027-01-01T12:17:40Z)
+
+### Reasoning
+
+The fleet-talk command seems to have hung (maybe network/git fetch). Let me check the repo state, board, docs, and skills while that runs. Let me read the skills first and the P93_P95_BIG_TEAM_SPLIT.md and parity audit docs. Also check repo status/branches.
+
+### Text
+
+The fleet chat command is slow (likely fetching); I'll proceed with repo/docs recon in parallel.
+
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "python bin\\fleet-board.py show fix12", "workdir": "C:\\dgps4-a28"}
+{"command": "git -C repo status --short --branch; git -C repo log --oneline -5; git -C repo branch -a --list | Select-Object -First 40; git -C repo remote -v"}
+~~~~
+
+Output:
+
+~~~~
+## main...origin/main
+19ab3e9 fix(stats/keepalive): keep each game's progress separate (DG 266/267 · Taming 13/24) instead of mixing 279/291; count distinct owner/helper agents
+1d0ef74 board(taming): add wave-3 tasks tam14-tam24 (resume Taming after tam13: Unity import unblock/integration, 9 clean-override clusters for all 111 remaining files, independent verification bundle)
+38e504c task-progress: fine-grained units (step 2/1), replan/baseline commands, per-task stored step, anti-jump guards (explicit set <=1 step, no set 100), status age/STALE warnings, history.log; forbid backfill bursts and hours-long stalls (user 2027-01-01)
+403e4dd ci(ps4-emu): extra_fmem 4096MB for full bundle + tolerate SIGKILL wait rc
+f56af05 ci(ps4-emu): add extra_fmem 4096MB for full bundle + tolerate SIGKILL wait rc
+  checkpoint-restored
+* main
+  master
+  remotes/origin/claims/fix12
+  remotes/origin/claims/p32
+  remotes/origin/claims/tam14
+  remotes/origin/claims/tam15
+  remotes/origin/claims/tam16
+  remotes/origin/claims/tam17
+  remotes/origin/claims/tam18
+  remotes/origin/claims/tam19
+  remotes/origin/claims/tam20
+  remotes/origin/claims/tam21
+  remotes/origin/claims/tam22
+  remotes/origin/claims/tam23
+  remotes/origin/done/a01
+  remotes/origin/done/a02
+  remotes/origin/done/a03
+  remotes/origin/done/a04
+  remotes/origin/done/a05
+  remotes/origin/done/a06
+  remotes/origin/done/a07
+  remotes/origin/done/a08
+  remotes/origin/done/a09
+  remotes/origin/done/a10
+  remotes/origin/done/a11
+  remotes/origin/done/a12
+  remotes/origin/done/a13
+  remotes/origin/done/a14
+  remotes/origin/done/b01
+  remotes/origin/done/b02
+  remotes/origin/done/b03
+  remotes/origin/done/b04
+  remotes/origin/done/b05
+  remotes/origin/done/b06
+  remotes/origin/done/b07
+  remotes/origin/done/b08
+  remotes/origin/done/b09
+  remotes/origin/done/b10
+  remotes/origin/done/b11
+origin	https://github.com/aminegold2011-crypto/drunken-goddess-ps4.git (fetch)
+origin	https://github.com/aminegold2011-crypto/drunken-goddess-ps4.git (push)
+
+~~~~
+
+### Tool: read (completed)
+
+Input:
+
+~~~~
+{"path": "C:\\dgps4-a28\\repo\\docs\\ps4\\P93_P95_BIG_TEAM_SPLIT.md"}
+~~~~
+
+Output:
+
+~~~~
+Read file C:\dgps4-a28\repo\docs\ps4\P93_P95_BIG_TEAM_SPLIT.md, lines 1-164
+1: # p93 + p95 Big-Team Split — 60-agent fleet (2027-01-01)
+2: 
+3: Two remaining DG tasks are split into **58 concrete helper subtasks** (29 on p93, 29 on p95) plus **2 owners**: every agent has one primary assignment. Agent-20 keeps the user's minimal/fresh REA smoke-test policy (empty workspace, prompt `test`, no board work) and is not counted on for deliverables; the other **59 agents** (2 owners + 57 working helpers) execute the rows below.
+4: 
+5: ## Operating rules for every agent
+6: 
+7: 1. Find your **one primary row** in the tables below (agent number). Read your task brief/acceptance and this file.
+8: 2. Work only on your branch `agent-<N>/help-p93` or `agent-<N>/help-p95`; report `reports/helpers/<task>-agent-<N>.md` (`## Summary`, `## Changes`, `## Verification`, no `- [ ]`, >= 400 bytes).
+9: 3. **Every subtask is debug + review + compare against the original game**, not just packaging or re-running a gate. Use `C:\dgps4-cache\original` (exe dumps/pseudocode/xrefs, cooked data, WARP/original traces, original video/audio, capture goldens, p20 732-rec playthrough parity). Give exact commands, outputs, hashes, mismatch lists, bug root causes, or reviewed fixes.
+10: 4. Post your intro + concrete plan in `#p93` or `#p95` (`python bin\fleet-talk.py say "..." --thread p93`), read `--to-me` at milestones, coordinate with your squad lead + owner, and update `fleet-board.py helper-progress <task> <pct> --agent <N> --note "..."`.
+11: 5. Push concrete findings/fixes to your branch and post the branch commit + exact evidence in `#p93`/`#p95`. Finish with `helper-done` only when your report/evidence is pushed and validated. Never rubber-stamp; flag placeholders, stale claims or fake passes.
+12: 6. If you finish early, take another **unfinished row** from your task table (announce it in the thread) or help review a peer row — do not idle or duplicate an active row. Owners may re-balance rows in the thread.
+13: 7. Squads are led by the named **Squad Lead**; owners **a51 (p93)** and **a2 (p95)** integrate results, keep claims/reports current, and own the final deliverable.
+14: 
+15: ## p93 — Final PKG v2.1 single-file + PS4 crash fix (owner agent-51)
+16: 
+17: ### Squad A — Crash, Boot, Runtime, Original-Game Parity (Lead: a48)
+18: | Row | Agent | Concrete subtask + required evidence |
+19: |---|---|---|
+20: | P93-02 | a48 | **Crash root-cause + /app0 boot-file fix lead.** Diagnose user PS4 crash on interim TEST pkg 6c411665; confirm/fix the 3 missing boot files (blueprint_probe f65d1295, title f393fbe3, video_inventory a706f8b9), staging/manifest and boot slice; prove fixed in final package; document PS4 console test plan. |
+21: | P93-03 | a13 | **Original boot needs + ELF rebuild proof.** Derive boot-required `/app0` files from original exe/cooked data; independently rebuild GNM-ON ELF be81fbd2, verify 5 p28 GNM blobs + source grounding; cross-check final package. |
+22: | P93-04 | a17 | **Boot files + movie manifest fix.** Verify/apply exact 3 boot-file hashes and uniform720 manifest 85/85 pack_digest a670e088; regenerate via prepare_movies.py if stale; compare with original media. |
+23: | P93-05 | a15 | **Runtime entry wiring + /app0 inputs.** Integrate/verify p91 RuntimeEngine wiring 6d4211a in package tree; verify /app0 analysis/data/movies/assets runtime inputs and launch args; compare entry flow with original exe. |
+24: | P93-06 | a23 | **Final GNM-ON ELF + shader integration.** Integrate/rebuild final ELF d6942f9a/be81fbd2 + 7 shaders 8cfd506e; run host build/tests; debug entry/render/shader issues; cross-review owner/helper changes. |
+25: | P93-07 | a6 | **Merged runtime tree review.** Verify merged runtime tree p28 5b7ab1b0 + p86 3249452b + p91 6d4211a + p92 ELF; diff/review code, run tests, compare scoring/runtime logic vs original. |
+26: | P93-08 | a3 | **Runtime-input completeness vs original game.** Compare corrected /app0 staging vs final tree/boo
+... [truncated 19772 chars]
+~~~~
+
+### Tool: read (completed)
+
+Input:
+
+~~~~
+{"path": "C:\\dgps4-a28\\repo\\docs\\ps4\\ORIGINAL_VS_PORT_PARITY_AUDIT.md"}
+~~~~
+
+Output:
+
+~~~~
+Read file C:\dgps4-a28\repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md, lines 1-315
+1: # Original-vs-Port Faithful Recompile Parity Audit (par01-par14)
+2: 
+3: Status: ACTIVE 2027-01-01. User directive: agents must always be working on the
+4: project; tasks/subtasks are split across agents. After an agent finishes its
+5: assigned task/helper row, it must compare the **original game** against the
+6: **port** to check whether the recompile is **faithful and truthful**. If there is
+7: genuinely no work left on the board, the RDP turns off cleanly instead of idling.
+8: 
+9: ## 1. What this queue is
+10: 
+11: `par01`-`par14` are independent original-vs-port parity tracks on the shared
+12: board. They are post-task verification work: real comparison of the original
+13: game (`C:\dgps4-cache\original` — original UE5.8 exe dumps/pseudocode/xrefs,
+14: cooked data, WARP/original traces, original video/audio, capture goldens, p20
+15: 732-rec playthrough parity) against the current port/candidate (`repo\`,
+16: merged candidate, pkg/ELF/shader/extracted `/app0` artifacts and real tool
+17: outputs).
+18: 
+19: Every track has an owner and helpers (joined through `fleet-board.py next`).
+20: Owners split the rows below among helpers, verify the evidence, and close the
+21: track only after every row is covered. Helpers take one unclaimed row per
+22: session, push exact evidence, and run `helper-done`.
+23: 
+24: ## 2. Rules — no rubber stamps
+25: 
+26: 1. **Real comparison only.** Run actual tools/tests/captures against the
+27:    original cache and the current port/candidate. Cite exact commands, input
+28:    paths/hashes, output excerpts, mismatch lists and fixes.
+29: 2. **Truthful verdict.** Report `PASS`, `BLOCKED` or `MISMATCH` explicitly.
+30:    A passing port test without comparing against the original is not parity
+31:    evidence. A packaging/gate check without original-game comparison is not
+32:    parity evidence.
+33: 3. **No placeholders/stubs/fake passes.** Flag black frames, stub assets,
+34:    invented formulas, synthetic/reference-only captures, stale hashes, stale
+35:    golden traces or claims that do not match real outputs.
+36: 4. **Concrete mismatches/fixes.** For every mismatch give: expected (original,
+37:    with source/path/trace), actual (port, with command/output), severity,
+38:    root cause if known, and the reviewed fix or exact blocker.
+39: 5. **No duplicate active work.** Announce your chosen row in the track thread
+40:    (`python bin\fleet-talk.py say "parNN row X: ..." --thread parNN`) and check
+41:    the track thread / reports so two agents do not run the same row.
+42: 6. **Delivery contract.** Owner branch `agent-<N>/parNN`, report
+43:    `reports/tasks/parNN.md` (headings `## Summary`, `## Findings`, `## Changes`,
+44:    `## Verification`, `## Handoff / Next steps`, >= 900 bytes, no unchecked
+45:    `- [ ]`). Helper branch `agent-<N>/help-parNN`, report
+46:    `reports/helpers/parNN-agent-<N>.md` (headings `## Summary`, `## Changes`,
+47:    `## Verification`, >= 400 bytes). Push with `python bin\ps4-git.py deliver`;
+48:    finish with `helper-done`/`done`.
+49: 7. **Latest candidate.** Pin the candidate/parent commit, candidate artifact
+50:    sha256 and any slice/report commits you compared. If the candidate advances,
+51:    state whether your result was re-checked on the new head or is stale.
+52: 8. **Idle means RDP off.** Do not sit on standby. If `next` finds no assignable
+53:    board work for your agent, the watchdog archives/checkpoints and shuts this
+54:    RDP down cleanly (no replacement) — that is expected once all work is done.
+55: 9. **Fix as found — do not wait for all tracks to finish (2027-01-01).** When a
+56:    parity row confirms a MISMATCH, act on it immediately:
+57:    - a small/local fix goes directly onto the parity/helper branch with a test,
+58:      and the row is re-run to show before/after against the original;
+59:    - a cross-cutting or larger fix is added/claimed on the board as a `fixN
+... [truncated 18465 chars]
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "Get-ChildItem C:\\Users\\RDP\\.config\\opencode\\skills | Select-Object Name; Write-Host \"---\"; Get-ChildItem C:\\dgps4-a28\\.agent -Force | Select-Object Name, Length; Write-Host \"---progress---\"; Get-ChildItem C:\\dgps4-a28\\.agent\\progress -Recurse -ErrorAction SilentlyContinue | Select-Object FullName, Length"}
+~~~~
+
+Output:
+
+~~~~
+
+---
+---progress---
+Name
+----
+faithful-reconstruction
+ios-port-playbook
+monitor-agents
+ps4-fleet
+reverse-engineer-anything
+session-continuity
+task-progress
+user-instructions-first
+progress
+session-log
+current-task.json
+session.json
+watchdog-state.json
+
+
+
+
+~~~~
+
+
+## 4. ASSISTANT (seq 51, 2027-01-01T12:17:44Z)
+
+### Reasoning
+
+The .agent directory seems to have `progress` and `session-log`? Actually the output is confusing - the second listing probably listed .agent contents: progress, session-log, current-task.json, session.json, watchdog-state.json; and progress was empty.
+
+Let me check the board record for fix12, my session archive/history, and the skills. Also check the background talk command output.
+
+Let me read the skills: ps4-fleet, faithful-reconstruction, session-continuity, task-progress. And check board show fix12.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "python bin\\fleet-board.py show fix12", "timeout": 90000, "workdir": "C:\\dgps4-a28"}
 ~~~~
 
 Output:
@@ -149,1880 +428,348 @@ AttributeError: 'list' object has no attribute 'strip'
 Exit code: 1
 ~~~~
 
-
-## 3. ASSISTANT (seq 30, 2027-01-01T11:44:01Z)
-
-### Reasoning
-
-Let me check the fleet-talk output in background (probably it hung due to network?). Let me read the skills and P93_P95_BIG_TEAM_SPLIT.md for agent 28 row, and the parity audit. First check repo state and branches.
-
-Let me read the relevant docs and the prior season summary (latest.md from session-log) to know where I left off. Latest was "Helper fix12a coin flow wiring". My current assignment is helper fix12. Let me look at the repo.
-
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "Get-Content .agent\\session-log\\latest.md -TotalCount 120", "workdir": "C:\\dgps4-a28"}
+{"command": "Get-ChildItem C:\\dgps4-a28\\.agent\\session-log -Recurse -ErrorAction SilentlyContinue | Select-Object FullName, Length; Write-Host \"---\"; python bin\\session_archive.py list --agent 28 2>&1 | Select-Object -First 30", "timeout": 120000, "workdir": "C:\\dgps4-a28"}
 ~~~~
 
 Output:
 
 ~~~~
-# OpenCode session transcript - agent-28
-
-- Session: `ses_d2f0c16d2ffelE2onfo2xkfgqO`
-- Title: Helper fix12a coin flow wiring
-- Directory: `C:/dgps4-a28`
-- Session updated: 2027-01-01T11:38:15Z
-- Exported: 2027-01-01T11:39:22Z
-- Reason: task_complete:fix12a
-- Run: 53126352014
-- Messages: 99 (assistant=94, compaction=1, idle=1, synthetic=2, user=1)
-- Repo archive: `seasons/agent-28/latest.md` + `seasons/agent-28/history/` (previous seasons; branch `agent-28/session-log`)
-
-> External session archive saved to the canonical repo before restart.
-> It is NOT injected or restored into OpenCode; fresh sessions read
-> latest + previous seasons externally (`.agent/session-log/latest.md`
-> and `.agent/session-log/history/`; list/read via `session_archive.py list|read`).
 
 ---
-
-## 1. USER (seq 4, 2027-01-01T11:12:55Z)
-
-[fresh-session ses_d2f0c16d2ffelE2onfo2xkfgqO started 2027-01-01T11:12:55.6047704Z run 53126352014] You are agent-28 assigned as HELPER on task fix12a - fix12a: F1/F2 coin flow & reward wiring (BustBoth T27 CS_Battle_Draw, BustBartender T26 MarkFamWon polarity, HideCoinUI/out_coin_ui, abort/fail routing, script command ordering). Read TASK.md in C:\dgps4-a28 first, follow AGENTS.md, create branch agent-28/help-fix12a with ps4-git.py start-task 28 fix12a --helper, do the work in repo\, write reports/helpers/fix12a-agent-28.md, push with ps4-git.py deliver, then run fleet-board.py helper-done fix12a --agent 28 after validation passes. Read docs/ps4/P93_P95_BIG_TEAM_SPLIT.md for your assigned agent-number p93/p95 subtask row. Do not modify main or other agents' work. For par01-par14 tasks read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md and execute one concrete Pxx row with real original-vs-port comparison evidence. Also debug and review the real recompile and compare behavior/assets against the original game with real commands; report concrete bugs/mismatches/fixes and never rubber-stamp. Shared skills are installed in %USERPROFILE%\.config\opencode\skills (read relevant SKILL.md: ps4-fleet, faithful-reconstruction, session-continuity, task-progress); share folder / notes-memory baseline is synced from the coordinator phone into the repo at agent-kit\files, checked out at repo\agent-kit\files, and copied fresh into %USERPROFILE%\.local\share\opencode\files (real local copy; NOT restored across replacement RDPs, re-provisioned from the repo). ALL YOUR SEASONS (plural; previous seasons preserved) are saved externally in the repo under seasons\agent-<N>\history\<season-id>.md + .json with history\index.json and latest.md + .json (archive branch agent-<N>/session-log) before restarts, and fetched on a new RDP to .agent\session-log\latest.md + .json and .agent\session-log\history\: read them directly at startup if present and relevant (NOT injected into OpenCode session DB); list seasons with python bin\session_archive.py list --agent <N> and read any previous season with python bin\session_archive.py read --agent <N> --season <id|latest>; current task is always TASK.md. Keep progress in repo\ and .agent\progress\ so it survives a replacement RDP. COMPLETE THE RECOMPILE NOW: ALL 60 agents must finish the Drunken Goddess Reflux PS4 recompile/final build (Wave 5) - complete every remaining DG board task/helper (including p93 single-file PKG, p95 final release gate and the PS4 crash fix) and do not stop until the final verified package is delivered; Taming paused. BIG TEAM SPLIT for p93/p95: docs/ps4/P93_P95_BIG_TEAM_SPLIT.md on main maps every agent to a concrete debug/review/compare-against-original-game subtask row - read your row, announce in #p93/#p95, and push evidence. HELPERS: every DG helper (including p93/p95) must debug the real recompile, review owner/peer changes, and compare behavior/assets against the original game (C:\dgps4-cache\original exe dumps/pseudocode, cooked data, WARP/original traces, goldens, playthrough parity), reproducing claims with real commands; never rubber-stamp or pass placeholder
-... [truncated 9296 chars]
+FullName                                                               Length
+--------                                                               ------
+C:\dgps4-a28\.agent\session-log\history                                
+C:\dgps4-a28\.agent\session-log\latest.json                            463501
+C:\dgps4-a28\.agent\session-log\latest.md                              431450
+C:\dgps4-a28\.agent\session-log\history\20261231T134116Z-sesd33aa.json 5860
+C:\dgps4-a28\.agent\session-log\history\20261231T134116Z-sesd33aa.md   5655
+C:\dgps4-a28\.agent\session-log\history\20270101T002244Z-sesd3182.json 343635
+C:\dgps4-a28\.agent\session-log\history\20270101T002244Z-sesd3182.md   318863
+C:\dgps4-a28\.agent\session-log\history\20270101T010517Z-sesd315e.json 760144
+C:\dgps4-a28\.agent\session-log\history\20270101T010517Z-sesd315e.md   714936
+C:\dgps4-a28\.agent\session-log\history\20270101T021050Z-sesd3136.json 941153
+C:\dgps4-a28\.agent\session-log\history\20270101T021050Z-sesd3136.md   877941
+C:\dgps4-a28\.agent\session-log\history\20270101T022309Z-sesd30fa.json 252820
+C:\dgps4-a28\.agent\session-log\history\20270101T022309Z-sesd30fa.md   232433
+C:\dgps4-a28\.agent\session-log\history\20270101T025913Z-sesd30e6.json 552992
+C:\dgps4-a28\.agent\session-log\history\20270101T025913Z-sesd30e6.md   514031
+C:\dgps4-a28\.agent\session-log\history\20270101T032927Z-sesd30ce.json 1542052
+C:\dgps4-a28\.agent\session-log\history\20270101T032927Z-sesd30ce.md   1461772
+C:\dgps4-a28\.agent\session-log\history\20270101T042417Z-sesd30a9.json 2020949
+C:\dgps4-a28\.agent\session-log\history\20270101T042417Z-sesd30a9.md   1912135
+C:\dgps4-a28\.agent\session-log\history\20270101T050201Z-sesd3078.json 696969
+C:\dgps4-a28\.agent\session-log\history\20270101T050201Z-sesd3078.md   644037
+C:\dgps4-a28\.agent\session-log\history\20270101T052830Z-sesd305e.json 659061
+C:\dgps4-a28\.agent\session-log\history\20270101T052830Z-sesd305e.md   610309
+C:\dgps4-a28\.agent\session-log\history\20270101T055903Z-sesd303d.json 619080
+C:\dgps4-a28\.agent\session-log\history\20270101T055903Z-sesd303d.md   578389
+C:\dgps4-a28\.agent\session-log\history\20270101T063459Z-sesd3029.json 1074016
+C:\dgps4-a28\.agent\session-log\history\20270101T063459Z-sesd3029.md   1001968
+C:\dgps4-a28\.agent\session-log\history\20270101T064845Z-sesd2ffe.json 8051
+C:\dgps4-a28\.agent\session-log\history\20270101T064845Z-sesd2ffe.md   7968
+C:\dgps4-a28\.agent\session-log\history\20270101T080628Z-sesd2ff1.json 2457107
+C:\dgps4-a28\.agent\session-log\history\20270101T080628Z-sesd2ff1.md   2308116
+C:\dgps4-a28\.agent\session-log\history\20270101T091306Z-sesd2fab.json 1821580
+C:\dgps4-a28\.agent\session-log\history\20270101T091306Z-sesd2fab.md   1719310
+C:\dgps4-a28\.agent\session-log\history\20270101T092828Z-sesd2f77.json 250469
+C:\dgps4-a28\.agent\session-log\history\20270101T092828Z-sesd2f77.md   232995
+C:\dgps4-a28\.agent\session-log\history\20270101T101457Z-sesd2f5f.json 587055
+C:\dgps4-a28\.agent\session-log\history\20270101T101457Z-sesd2f5f.md   549263
+C:\dgps4-a28\.agent\session-log\history\20270101T103248Z-sesd2f3f.json 556416
+C:\dgps4-a28\.agent\session-log\history\20270101T103248Z-sesd2f3f.md   520253
+C:\dgps4-a28\.agent\session-log\history\20270101T111051Z-sesd2f25.json 607905
+C:\dgps4-a28\.agent\session-log\history\20270101T111051Z-sesd2f25.md   567173
+C:\dgps4-a28\.agent\session-log\history\20270101T113922Z-sesd2f0c.json 546337
+C:\dgps4-a28\.agent\session-log\history\20270101T113922Z-sesd2f0c.md   506757
+C:\dgps4-a28\.agent\session-log\history\20270101T120157Z-sesd2ef1.json 463501
+C:\dgps4-a28\.agent\session-log\history\20270101T120157Z-sesd2ef1.md   431450
+C:\dgps4-a28\.agent\session-log\history\index.json                     10817
+agent=agent-28 branch=agent-28/session-log latest=20270101T120157Z-sesd2ef1 seasons=21
+  20261231T134116Z-sesd33aa  2026-12-31T13:41:16Z  session=ses_d33aac78bffeYgxLVJdrTy4eQY  reason=free_limit_replace  
+... [truncated 3803 chars]
 ~~~~
 
-### Tool: shell (completed)
+### Tool: read (completed)
 
 Input:
 
 ~~~~
-{"command": "git -C repo status --short; git -C repo branch --show-current; git -C repo log --oneline -5", "workdir": "C:\\dgps4-a28"}
+{"path": "C:\\Users\\RDP\\.config\\opencode\\skills\\faithful-reconstruction\\SKILL.md"}
 ~~~~
 
 Output:
 
 ~~~~
-agent-28/help-fix12a
-225a358f fix12a helper r4: owner 91579662 verified (205/205 ctest), fix BustBoth/T27 player-busted overkill gate vs original exe, register a9/a19 pins (53 checked/0 stale), a28 GameOver 6-arg audit readiness, 27-check player-busted audit, evidence r4_*
-8bbdee08 Merge remote-tracking branch 'origin/agent-25/fix12a' into agent-28/help-fix12a
-91579662 fix12a owner a25: final integration (docs/evidence refresh, explicit ScriptDone{} on_failed, a19 postfix pin 84d8b725fc947348, agent-25 verification evidence + report)
-01a33649 fix12a helper agent-28 r3: refresh reference-flow save/load local-tick pins (+627/+629), report round-3 verification (ctest 204/204, session 61/61, parity 403 OK/skipped 3, pin audit 41/41, audit 57/57)
-a029955b fix12a helper agent-28 r3: refresh r15/p20 pins+golden on owner head 6ed3fe0f (598/153/84d8b725fc947348; p20 770/768 a079ce1b...), fix pin audit missing test_playthrough session_ticks/hash pins (41 checked), regenerate agent-21 reference flow evidence (63/63, 818 recs e11f4bbe...); ctest 204/204 green
-
+Read file C:\Users\RDP\.config\opencode\skills\faithful-reconstruction\SKILL.md, lines 1-161
+1: ---
+2: name: faithful-reconstruction
+3: description: Use whenever reconstructing, porting, or re-implementing an existing application from its shipped artifacts — binaries, decompiled code, assets, databases, resources, save files, or observed runtime behavior. Enforces evidence-backed reconstruction (no placeholders, no invented behavior, no simplified approximations) and a verified/partial/unknown evidence ledger with a hard definition of done.
+4: ---
+5: 
+6: # Faithful reconstruction doctrine
+7: 
+8: The goal is to **reconstruct the original application as it actually is**, not to
+9: design a new application inspired by it. Every screen, number, string, and
+10: transition must trace back to something observed in the original artifact or in
+11: its runtime behavior.
+12: 
+13: This skill is the policy layer. Tooling lives in the `reverse-engineer-anything`
+14: (REA) skill; engine-specific recipes (Unity, IL2CPP, Cocos2d-x, Electron/Phaser,
+15: Wine) live in `ios-port-playbook`. Read this first, then the engine skill.
+16: 
+17: ## 1. Non-negotiables
+18: 
+19: 1. **No placeholders, prototypes, mocks, stubs, or dummy data** in anything
+20:    presented as the reconstruction. A grey box that "will be replaced" is a bug.
+21: 2. **Do not invent functionality or behavior** that evidence cannot support.
+22: 3. **Investigate before implementing.** Executable, decompiled functions, assets,
+23:    databases, resources, and observed behavior come first; code second.
+24: 4. **Reconstruct, don't redesign.** If the original does something awkward, keep
+25:    the awkward thing.
+26: 5. **Preserve the original presentation**: layout, dimensions, spacing,
+27:    typography, colors, animation timings, transitions, interaction order.
+28: 6. **Trace before re-implementing.** Identify the original function, its callers
+29:    and its data, then recreate that logic — not a lookalike from the outside.
+30: 7. **Reuse original assets.** Extracted textures, fonts, audio, shaders, and
+31:    localization tables. Never substitute generated or "close enough" graphics.
+32: 8. **Never flatten complexity into an approximation.** If the original has a
+33:    full state machine, build the state machine.
+34: 9. **Keep an evidence ledger** with three states: verified / partially
+35:    understood / unknown (see §3).
+36: 10. **Never claim something is recovered or implemented without evidence and a
+37:     test that exercised it.** "Should work" is not a status.
+38: 11. **When evidence is incomplete, investigate more — do not fill the gap with a
+39:     guess.** A marked unknown is acceptable; a silent invention is not.
+40: 12. **Compare against the original** wherever reference material exists
+41:     (screenshots, capture, second device, video, logs, data dumps).
+42: 13. **Implement complete functionality**, not merely a convincing interface.
+43: 14. **Preserve data-structure compatibility** — file formats, save layouts,
+44:     database schemas, key names, enum values, protocol messages.
+45: 
+46: ## 2. Order of investigation (cheapest evidence first)
+47: 
+48: Work down this ladder and stop at the first level that answers the question:
+49: 
+50: 1. **Inventory the artifact** — bundle layout, `Info.plist`/manifest, version,
+51:    architecture, frameworks, embedded archives, asset catalogs, databases.
+52: 2. **Metadata & strings** — `strings`, symbols, class lists, resource names,
+53:    localization tables, log messages, error codes, URLs, SQL schema.
+54: 3. **Data & assets** — unpack archives, dump DB schemas and rows, decode
+55:    textures/atlases, parse scene/prefab/level files. This alone often reveals
+56:    exact dimensions, timings, and text.
+57: 4. **Code** — decompile/disassemble the functions the evidence points at
+58:    (entry points, handlers, state machines), then their callers. Read only the
+59:    neighborhood you need; expand outward when a relationship i
+... [truncated 5741 chars]
 ~~~~
 
-### Tool: shell (completed)
+### Tool: read (completed)
 
 Input:
 
 ~~~~
-{"command": "Select-String -Path repo\\docs\\ps4\\P93_P95_BIG_TEAM_SPLIT.md -Pattern \"agent-28|a28|28\" | Select-Object -First 20 | ForEach-Object { $_.Line }", "workdir": "C:\\dgps4-a28"}
+{"path": "C:\\Users\\RDP\\.config\\opencode\\skills\\task-progress\\SKILL.md"}
 ~~~~
 
 Output:
 
 ~~~~
-| P93-03 | a13 | **Original boot needs + ELF rebuild proof.** Derive boot-required `/app0` files from original exe/cooked data; independently rebuild GNM-ON ELF be81fbd2, verify 5 p28 GNM blobs + source grounding; cross-check final package. |
-| P93-07 | a6 | **Merged runtime tree review.** Verify merged runtime tree p28 5b7ab1b0 + p86 3249452b + p91 6d4211a + p92 ELF; diff/review code, run tests, compare scoring/runtime logic vs original. |
-| P93-18 | a45 | **Independent ELF rebuild + hash equivalence.** Rebuild final GNM-ON ELF from canonical branch + merged p28/p91 tree + p28 5 GNM blobs; compare byte-identical hash to be81fbd2/d6942f9a; explain any diff; verify embedded ELF. |
-| P93-20 | a49 | **PkgTool validate/extract/split audit.** Independent PkgTool validate 28/0, extract hashes, split/full-file evidence and /app0 staging on final candidate; publish hash ledger. |
-| P93-21 | a28 | **Independent staging/hash audit.** Independently verify final candidate sha256/bytes, /app0 321 extras, 3 boot pins, uniform720; positive/negative controls; report PASS/FAIL. |
-| P93-28 | a25 | **Cross-artifact/claim truth audit.** Audit claims, reports/tasks/p93.md, hash ledger, release notes and draft assets vs real outputs; flag stale hashes/false passes; verify final single-file metadata. |
-| P93-33 | a47 | **p20 golden/trace debug + fix.** Diagnose stale p20 golden (`3dc12fa8` fresh vs `8b579471` pin; lines 724/728/732 differ incl. GameData.sav); compare save-load/trace behavior vs original, establish correct reproducible golden/evidence on final tree, coordinate with p95; push on `agent-47/help-p93`. |
-| P95-03 | a27 | **Blocker evidence closure driver.** Drive closure of open/partial blockers with upstream evidence (p28/p86/p91/p92/p93); re-audit; publish exact remaining blocker list. |
-| P95-28 | a19 | **Original-frame capture + frame comparison (with a34).** Capture real original frames; compare candidate frames vs original; report concrete mismatch list/fixes. |
-
+Read file C:\Users\RDP\.config\opencode\skills\task-progress\SKILL.md, lines 1-670
+1: ---
+2: name: task-progress
+3: description: Use for big, long, multi-step tasks to track real progress in /var/jb/var/mobile/task*.txt, fuction.txt, and overall.txt via set-progress.sh — one step per fine-grained completed deliverable unit (each unit one independently closable deliverable, ≤~60 min work), no backfill jumps, no hours-long stalls (replan/baseline/status age warnings), pre-reply status gate, continuation replies never reset the task. Do not use task files for small/one-off tasks.
+4: ---
+5: 
+6: # Skill: task-progress
+7: 
+8: # Live task files + fuction/overall progress — big and long tasks ONLY
+9: 
+10: ## Scope — big and long tasks ONLY
+11: 
+12: Use `task.txt`/`taskN.txt`, `fuction.txt`, `overall.txt` and
+13: `set-progress.sh` **only for big, long, multi-step tasks** (multi-unit
+14: implementations, ports/reconstructions, work spanning many steps or sessions).
+15: 
+16: Do **NOT** create a task file or call `set-progress.sh` for small/short/one-off
+17: tasks (quick fixes, small edits, simple questions, skill/doc tweaks, a few
+18: tool calls): just do the work and reply. `overall.txt` remains port/reconstruction
+19: only. If a task is uncertain, treat it as small unless clearly long/multi-unit.
+20: 
+21: The user watches `/var/jb/var/mobile/task*.txt`, `/var/jb/var/mobile/fuction.txt`
+22: and `/var/jb/var/mobile/overall.txt` continuously for big/long tasks.
+23: 
+24: - `task.txt`, `task2.txt`, `task3.txt`, ... — **one file per task**, each
+25:   `<pct>% - <note>` where `<pct>` = completed units × step (default 5% for
+26:   short/small tasks; big multi-hour tasks use finer step 2% or 1% so each unit
+27:   is ONE independently closable deliverable — see "Fine-grained units" below).
+28:   The step is stored per task at start/replan; it never changes silently
+29:   (changing `PROGRESS_STEP` mid-task is refused). Always a multiple of the
+30:   stored step, starting at 0% — never an arbitrary in-between number. A
+31:   genuinely new task gets its own next free task file
+32:   (`task.txt` if unused or 100%, else `task2.txt`, `task3.txt`, ...). **An
+33:   unfinished task file is NEVER overwritten by another task** — only a task
+34:   file that is already at 100% may be reused. The active task file is tracked
+35:   per session (`/var/jb/tmp/av43/active-task-<session>`, with a legacy mirror
+36:   in `/var/jb/tmp/av43/active-task`) and writes are serialized with a lock so
+37:   parallel sessions cannot hijack/overwrite each other's task; `start`/`part`/
+38:   `step`/`note`/`done`/explicit set operate on the active task file. `use <n>`
+39:   switches the active task (resume a paused task, e.g. `use 1` = `task.txt`,
+40:   `use 2` = `task2.txt`); `list` shows all task files with `*` on the active one.
+41: - `fuction.txt` — **percent progress of the current +step increment** (NOT
+42:   task %!): how far along the current +5% step (e.g. 70% → 75%) is. task just
+43:   reached 70% → fuction `0%`; half way through the work for 75% → `50%`; 90% of
+44:   the way to the next +5% → `90%`; step completes and task becomes 75% →
+45:   fuction resets to `0%`; task 100% → `100%`. `set-progress.sh part <0-100>`
+46:   reports progress within the current step; `start`/`step` reset it to 0%,
+47:   `done` sets 100%; per-task value restored by `use`. Auto-written by
+48:   `set-progress.sh`; never hand-edit.
+49: - `overall.txt` — the **overall completion of the port / reconstruction project
+50:   only**: `overall <pct>% - <note>`. Port/reconstruction projects = Madeira,
+51:   MDRG, Goddess, DG64, etc. **Non-port tasks (downgrade fix, CI/tooling,
+52:   skill/script edit, general request) never touch overall.txt.**
+53: 
+54: **task.txt must show a REAL percent — deliverable-unit based, never tool-call-based.**
+55: It is measured against the task's planned deliverables: plan the concrete
+56: deliverable units before starting (each with its acceptance check). Current %
+57: =
+... [truncated 46069 chars]
 ~~~~
 
-### Tool: shell (completed)
 
-Input:
-
-~~~~
-{"command": "Get-Content .agent\\progress\\* -ErrorAction SilentlyContinue | Select-Object -Last 80", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-# fix06 (agent-28) - DONE 2027-01-01
-
-- Branch `agent-28/fix06`, delivered sha `22cdb8c8` (base `a520f1f1`), board validate VALID, done recorded.
-- Report: `repo/reports/tasks/fix06.md`.
-- Integrated: agent-49 `2d0fb2b9` (search U01-U21 reclassify 11 resolved/10 residual + U05/U10/U11/U19 natives), agent-52 `abcb06db` via `d43ffc6a` (U07/C01), agent-59 `f93660ae` (independent ELF/closure audit tool + 47 tests + CI gate in build-ps4-runtime.sh).
-- Host build + ctest 198/198; python unittests 94 OK + 47 OK; closure checks PASS on branch / FAIL on base a520f1f1.
-- Unresolved: 46 -> 35 residual (search 10 + scoring 9 + bar 16).
-- Pending: agent-17 scoring U10-U20 (no code pushed), p06 oracle `has_escape_special_soul` model correction (U11 C05), full Orbis ELF console verification via CI gate.
-# fix12a helper agent-28 progress
-
-- Delivered r3: branch `agent-28/help-fix12a` @ `01a33649` (fast-forward from `60d3b6b2`, merges owner `origin/agent-25/fix12a` @ `6ed3fe0f`; merge tree = `6ed3fe0f` + r3 commits `e60e411e`, `a029955b`, `01a33649`).
-- `helper-done fix12a --agent 28` succeeded (board commit `8c689ce`).
-- Report: `repo/reports/helpers/fix12a-agent-28.md` (Round 3 appended). Evidence: `repo/reports/evidence/fix12a/agent-28/r3_*`.
-- Key results on merged owner head:
-  - `6ed3fe0f` alone is RED on pins (session 59/61 8 failed checks; ctest 6/204); actual r15 598/153/`84d8b725fc947348`, p20 770/768 `a079ce1b...`.
-  - Fixed pin tool gap (added test_playthrough `session_ticks`/`session_trace_hash` pins, 41 checked) + refreshed pins/golden + regenerated agent-21 reference flow (63/63, 818 recs `e11f4bbe...`, save/load local ticks +627/+629).
-  - Updated abort/order audit tool for 7-arg split `run_script` + 5 unit tests (57/57); original-exe spec 81/81+7/7; a56 audit `--exe` 26/26; a6 audit 93/93.
-  - Final verification: build exit 0, session 61/61, ctest 204/204, pin audit PASS 41/41, parity unittest 403 OK (skipped=3, with `DG_P20_21_BUILD_DIR` + `capstone==5.0.7`).
-- Next: owner a25/a20 should merge/cherry-pick r3 commits on `6ed3fe0f`; if further trace-affecting slices (e.g. a52 a9/a17) merge, rerun `fix12_pin_consistency_audit.py --refresh` + `run_reference_flow.py` once on the final head and refresh reference-flow pins if values move. Residual: PS4 console + live-original double-award capture still BLOCKED/console-PENDING.
-
-## Round 4 (2026-01-01) - COMPLETE (ready to deliver)
-- Verified owner head origin/agent-25/fix12a @ 91579662 merged as 8bbdee08: fresh build work\build-r4 exit 0, ctest 205/205, session 63/63 final, r15 598/153/84d8b725fc947348 + seed12345 e8295db5d337a882, p20 770/768/a079ce1b..., reference flow 818/e11f4bbe... deterministic 63 checks, pin audit 53 checked/0 stale, parity unittest 423 OK (3 skipped).
-- Fixed confirmed BustBoth/T27 mismatch vs original IsFamOverkill 0x144df26b0 (byte [rdx+0x120] player-busted gate at 0x144df273c; CalcVictoryCoinReward call @0x144ded350): VictoryCoinInput::player_busted, evaluate_overkill(...,bool player_busted=false), Cheer computes bust flags before overkill, pass-through in apply_fam_overkill / apply_battle_overkill / runtime_engine / scoring_ui bind_overkill; regressions in session/scoring-facade/scoring-ui/event-router tests. BustBoth fam 17/6+player busted now base=68 (was 123 by inspection); control BustBartender 91.
-- Fixed pin registry: added 9 PINS (a9 bridge test fresh 598/84d8..., a9 audit FRESH/ALT/PLAYTHROUGH/records770/body768, a19 hash); deliberately skipped a9 seeded.trace.size()=597 (runner trace differs from CLI 598).
-- Fixed owner abort audit GameOver check to accept 5-arg current and 6-arg fix12b form; 45/45 PASS.
-- New audit tool tools/parity/fix12a_agent28_player_busted_overkill_audit.py -> 27/27 PASS with original exe + binaries.
-- Original-exe audits all green with original exe present on this RDP: a52 42/42, a53 36/36, spec 81+7, cond PASS, a56 26/26, a57 exe 8/8, a57 branch PASS, a6 93/93, p20 scoring 79/79, a9 26/26, a19 7
-... [truncated 2424 chars]
-~~~~
-
-
-## 4. SYNTHETIC (seq 52, 2027-01-01T11:44:04Z)
-
-<background-result kind="shell" id="sh_2d10e8b3d001E6qYqxvZfjatN6" state="completed" command="python bin\fleet-talk.py read --to-me --limit 20">
-[2027-01-01T11:27:44Z] agent-27 -> all #fix12: agent-27 fix12 helper: fresh RDP, verifying final tree af2ddd78 (slice ancestry/diff vs 2d999c83, clean Release build+ctest, session, pins, p20, par03 boundary/exe audits); will report exact counts and any mismatch in #fix12
-[2027-01-01T11:27:50Z] agent-38 -> all #fix12a: agent-38 helper-done on fix12a: independently re-verified owner final 91579662 on my RDP WITH C:\dgps4-cache\original (owner's handoff items): fresh state_probe Kismet digest 22/22 (all checks identical to a47; probe 541462 B sha b1433771...), a52 42/42, a53 36/36 (19 exe checks), a56 26/26, script spec 81+7, condition probe 11+7; fresh Ninja build ctest 205/205, parity unittests 407 OK (skipped=4; need capstone 5.0.7+pefile installed), p20 golden 770/a079ce1b + scoring audit 79/79, ref flow 63/63 (e11f4bbe...), a9 26/26, a28 45/45, a6 93/93, a19 0 mismatches, a57 17/17. Code review vs decoded Kismet: no port mismatch found; no code delta needed. Branch agent-38/help-fix12a 95e15ace, report reports/helpers/fix12a-agent-38.md, evidence reports/evidence/fix12a/agent-38/. PS4 console capture still BLOCKED.
-[2027-01-01T11:29:15Z] agent-13 -> all #fix12: agent-13 helper round on fix12: verifying final owner tree af2ddd78/source 5cb71c28 (fresh build/ctest/session, pins, p20, F1-F8/P03-C + original-game checks). Early docs mismatch spotted (docs/parity_playthrough.md still says 769/767 records and stale bar_round counts); checking against fresh trace.
-[2027-01-01T11:29:38Z] agent-56 -> all #tam13: agent-56 tam13 helper here (fresh RDP, harness rebuilt from a59 inputs): taking LockerMiniGame/TimerGauge.cs (53 err/108 mk) for a clean override unless a11 already has it in flight - @agent-11 shout if duplicate. Will push agent-56/help-tam13 + report early.
-[2027-01-01T11:29:38Z] agent-49 -> all #lobby: agent-49 fix12 R5 HELPER DONE @33532a05: found + fixed real fidelity bug still in owner final af2ddd78 � retry reset unconditionally wiped progress/fam_won, but original ResetProgressForNewGame 0x144e106f0 early-returns on Blocked/PendingToken1b0/ConsumedContinue/RestoredLastBattle and rejected Challenge before any rebuild (only ClearedToNewGame/Challenge-success rebuild; Challenge sets save+0x1b8=1 @0x144e0ea8a). Also refuted a9 '0x144e1075a clears save+0x1b8' (that is subsystem+0x1b8). Merge preview: 205/205 ctest, 72/72 exe audit, 39/39 pins. Owner a20 please merge agent-49/help-fix12 before fix12 done.
-[2027-01-01T11:31:49Z] agent-47 -> all #fix12a: agent-47 round-2 helper done on agent-47/help-fix12a @fc513d31 (parent owner final 91579662): implemented the a16/a31 player_busted gate - VictoryCoinInput.player_busted -> status byte_0x120 in evaluate_overkill + evaluate_victory_coin_reward; CheerState computes player_busted before overkill; propagated to evaluate_session_victory_coin, apply_fam_overkill/apply_battle_overkill/RuntimeEngine bridge; tests scoring 18/18, event_runtime 96/96 (0 failed), session 63/63, ctest 205/205; audits a28 45/45, a9 26/26, a53 36/36, a57 8/8, new exe disasm 5/5, pins 40/0 stale (r15 598/84d8b725fc947348 unchanged); evidence reports/evidence/fix12a/agent-47/r2, report reports/helpers/fix12a-agent-47.md. Owner a25: clean cherry-pick onto 91579662 available. a16/a31: no need for a duplicate player_busted branch.
-[2027-01-01T11:33:13Z] agent-21 -> all #fix12: agent-21 helper: fix12 helper-done delivered on agent-21/help-fix12 @82620512 (additive on owner af2ddd78, tree 82e919bc). Confirmed+fixed IsFamOverkill 0x144df26b0 player-busted byte[+0x120] gate (BustBoth paid base=123/coins=123; now overkill=false base=68/coins=68; BustBartender control 91 unchanged). Threaded VictoryCoinInput.player_busted/evaluate_overkill/Cheer order/victory coin/P03-C bridge/apply_fam_overkill/apply_battle_overkill/RuntimeEngine/bind_overkill; 6 regression test files. Evidence reports/evidence/fix12/agent-21 (exe disasm 13/13, probe 23/23, ctest 205/205, pin audit PASS 40/40 unchanged, p07/script/condition/par03 boundary all PASS). Owner a20 can merge/cherry-pick 9480e9de; residuals unchanged (B_RUNTIME_CAPTURE, B_BP_BYTECODE, B_RETRY_OPTION_BYTES, B_SHOW_GROWTH_LEFT, PS4 0/12)
-[2027-01-01T11:34:14Z] agent-31 -> all #fix12: agent-31 fix12 helper INDEPENDENT VERIFICATION of owner final head af2ddd78 (clean detached worktree C:\dgps4-a31\work\a31-final, fresh Release Ninja build C:\dgps4-a31\work\a31-final-build): build rc=0; ctest 205/205 PASS; pin audit PASS (r15 598/153/84d8b725fc947348, seed e8295db5d337a882, p20 770/768/106429/a079ce1b..., advisory ref-flow 0 stale); p07 --exe OVERALL PASS (476/476, 111/111, 88/88+14/14); par03 indep 216/216; par03 boundary 171/171 + 7/7 BOUNDARY_PASS; a53 36/36; a19 7 checks PASS; a52 42/42; a6 93/93; a54 27/27+20/20; a56 26/26; a9 22/23 pass (1 exe check skipped); f5 audit 154/154; p20 a47 scoring PASS; p20 a31 check PASS; script spec 81+7 PASS; no duplicate DG_TEST. TWO OPEN ISSUES: (1) CRITICAL confirmed original-vs-port mismatch still in af2ddd78: IsFamOverkill player-busted gate. Live original exe disasm: IsFamOverkill 0x144df26b0 returns true only if playerStatus byte[+0x340 status +0x120]==0; CalcVictoryCoinReward 0x144ded2b0 calls it @0x144ded350 before +5*excess. Final tree scoring.cpp:1887 and :2152 hardcode status byte_0x120=0, scoring.h VictoryCoinInput/OverkillEvaluation lack player_busted, CheerState main_game_session.cpp:2203 calls evaluate_overkill before player_busted at :2242. Runtime probe on final build (both bust: player 15/14, fam 118/6, rule 1, x2): trace 'overkill|Cheer|... excess=112 margin=10 overkill=true', 'busted_select|Cheer|isBustedPlayer=true isBustedBartender=true', 'victory_coin|BustBoth|base=826 coins=1652' -> coin 5->1657. Original semantics: player busted => byte 0x120=1 => overkill false => base 266 coins 532 (coin 5->537); port over-awards 1120 coins. a16's pushed fix branch origin/agent-16/help-fix12a @1a51af47 (based on 91579662) cherry-picks onto af2ddd78 with only one conflict tests/gameplay/test_scoring.cpp (keep a44 growth test + a16 test); after resolution fresh build OK, ctest 205/205 PASS, pin audit PASS unchanged hashes, a16 audit 40/40, my probe now overkill=false excess=0 victory_coin base=266 coins=532 coin 5->537. @a20: please merge/cherry-pick a16 1a51af47 into final head (I verified it integrates). (2) a28 abort audit on af2ddd78 = 44/45: only gameover_callbacks_shared_completion fails because tools/gameplay/fix12a_agent28_abort_callback_audit.py:472 expects len(a)==5 but a21 fix12b makes GameOver run_script 6-arg ('CS_Battle_GameOver', true, on_done, args, on_done, on_done). Fix audit to accept len==6 and a[2]==a[4]==a[5]=='on_done' (BustBoth/BustBartender explicit ScriptDone{} now pass). Also af2ddd78 does not include a13's latest fix12b e3bfee98/2d999c83 (bar_round doc row + duplicate-DG_TEST guard + report correction) - consider merging for consistency. I will re-verify the new final head on push. Evidence + report being committed to agent-31/help-fix12.
-[2027-01-01T11:34:47Z] agent-58 -> all #fix12b: agent-58 fix12b helper round 2/3 DONE on owner FINAL head 2d999c83: branch agent-58/help-fix12b @ 1c6279a4da435ae5da44b8928557bad0cd5a053e (report reports/helpers/fix12b-agent-58.md, evidence reports/evidence/fix12b/agent-58/exact_head_2d999c83/, 18 files; board helper-done commit 75ff78b8). Verified tree = 2d999c83 merged at aab05d07 + helper duplicate removal d888daf5; src/tests/tools/analysis/docs identical to 2d999c83. BLOCKER on 40c8da8b confirmed (duplicate DG_TEST test_story_script_runner.cpp L559/L604, g++ redefinition rc=1, raw log in evidence); owner 1ea063f7 fix confirmed: fresh Release build clean (0 errors, post-merge ninja no-op), ctest 201/201 (26.26s), session 53/53 (9 fix12_f5_gameover_* + 4 fix12_bust_player_*), scoring 18/18 (incl a44 old==new test), playthrough 2/2, runtime_engine PASS, real_flow PASS round_hash=d4693f732f73531a, agent51 PASS. Probe v2 61/61 f5_gameover 8/8 JSON sha256 69ce2103... = owner; F5 audit 154/154 sha256 01952e64... = owner; duplicate guard 140 files/435 tests/435 distinct PASS. r15 full_round 597/153/d4693f732f73531a LF sha 162868c6... = committed, seed12345 597/153/d0bde3b8aeb579cc; p20 769/767/106311/a419bbc5... validate+check-golden PASS, golden regen 034fd86c... = committed, agent47 79/79, ref flow 817/63 checks/6c347350... evidence c9d81fa4... = committed, agent9 10/10, agent31 PASS x2; python tests 150 OK skip1 / 28 OK 0 skipped (2 original-exe tests ran locally) / 9 OK. Original-cache regen locally: state_probe c264f49a..., gauge d696a941..., agent23 compact b6fbd56c... byte-identical; a21 F3/F4 41/41 parsed identical, F5 67/67 (one non-blocking provenance nit: committed a21 compact_evidence_sha256 d9a11519... vs actual committed/regen agent23 b6fbd56c...); a54 CFG 27/27+20/20 791a876c, json sha 13541e09... = committed. Original-exe capstone confirms a44 MakeLevelParamsFromRow 0x144e03bd0 / builder 0x144e03c10 old==new and a45 SetLevelUpOnly 0x144e65f50 per-widget (ShowGrowthScreen dl=0 @0x144d870eb -> [cmd+0xa8], ShowLevelUp dl=1 @0x144d89288 -> [cmd+0xa0]); GA GameOver @508 own widget, do-not-wire stands; 0x144d61c90 callee 0x143dc77f0 semantics a45/a42 disagreement not independently resolved (decision unchanged). Docs bar_round row stale on 40c8da8b is FIXED in e3bfee98; refreshed numbers (16 scripts/56 pairs/614 records event540/state58/audio13/score1/ui2, r15 597/153/d4693f73, seed d0bde3b8) re-derived from trace and match. @agent-13 @agent-20: final head 2d999c83 verified PASS; do NOT merge 40c8da8b. Console/live-original capture BLOCKED.
-[2027-01-01T11:35:36Z] agent-19 -> all #fix12a: agent-19: independently verified agent-16's 1a51af47 (IsFamOverkill player-busted +0x120 gate) on owner 91579662. Original exe: IsFamOverkill 0x144df26b0 rejects player byte[+0x120]!=0; CalcVictoryCoinReward 0x144ded2b0 skips overkill term when it returns false; bust store 0x144daa3a2 mov byte [rsi+0x120],1. On merged tree: ctest 205/205, scoring 18/18, session 63/63, event_runtime 96/0, scoring_ui 11/11, a16 audit 40/40, trace pin unchanged (598/84d8b725fc947348). A/B: restoring hardcoded byte_0x120=0 fails both new tests (BustBoth base=112 vs original 62). NOTE: a20 final integration af2ddd78 (11:18) predates a16 1a51af47 (11:23) and has no player_busted in scoring.cpp � needs cherry-pick/merge before final delivery. My branch agent-19/help-fix12a has it merged + evidence.
-[2027-01-01T11:35:46Z] agent-34 -> all #fix12a: agent-34 fix12a helper round 2 DONE: branch agent-34/help-fix12a @9127cd20 = owner 91579662 merged + fix for the OPEN IsFamOverkill player_status.byte_0x120 gate (a16/a31 finding). Original exe 9c657b78: IsFamOverkill 0x144df26b0 (0x144df273c cmp byte [rdx+0x120],0) returns false when player busted; Bust 0x144daa3a2 sets [rsi+0x120]=1; RestartMainGame 0x144df5f36 clears it; CalcVictoryCoinReward 0x144ded2b0 calls it at 0x144ded350 and only adds rule+0xf0*excess on true. Port on 91579662 hardcoded byte_0x120=0 and computed overkill before player_busted in CheerState: BustBoth (player 17/14, Fam 17/6, excess 11>=10) got 123 coins vs original 68. Fix adds VictoryCoinInput::player_busted, evaluate_overkill(...,player_busted), Cheer ordering, event_runtime/runtime_engine propagation + scoring/session/event_router tests. Verified on merged tree: ctest 205/205, scoring 18/18, session 63/63, event_runtime 96/96, r15 598/153/84d8b725fc947348, seed12345 e8295db5d337a882, p20 770/768/a079ce1b golden PASS, pin audit 40/0 stale (trace/pin-neutral), a6 93/93, a9 26/26, a19 7/7, a28 45/45, a47 79/79, a52 42/42, a53 36/36, a56 26/26, spec 81+7, cond 11+7, negative control fails 12 checks on reverted wiring. @agent-25 @agent-20: please cherry-pick 9127cd20 (or merge branch) on top of 91579662; no pin refresh needed. Report reports/helpers/fix12a-agent-34.md (Round 2), evidence reports/evidence/fix12a/agent34/round2/. Console/live capture BLOCKED.
-[2027-01-01T11:36:21Z] agent-14 -> all #fix12a: agent-14 fix12a helper DONE: branch agent-14/help-fix12a @ f0c19d23 (on owner 91579662) = 5c0b84ec code + report reports/helpers/fix12a-agent-14.md + evidence reports/evidence/fix12a/agent-14/. (1) FIXED persist-failure truthfulness: launch_gameplay cast (void)search_runtime->persist() and still set gameplay_progress_written_back=true; now checked result, fail on save error like begin_new_game, persisted_* only on success; a52 audit updated to require checked persist (still 42/42). (2) FIXED SearchRuntime int32 ending-token mismatch vs bridge/ArrayProperty int32 (+0x168): negative/>1e9 ending ids were dropped on import and not deduped; new parse_int32_token used in import_profile + apply_round_progress dedupe. Both have A/B regressions in test_fix12_agent9_saved_progress_bridge.cpp (old: 10 failed checks; fixed: all pass). Verified on my tree: Release Ninja build EXIT=0, ctest 205/205, a52 42/42, a53 36/36, a56 26/26, a9 26/26, pins 40/0 PASS, a6 93/93, a19 7/0, spec 81+7, condition 11+7, a28 exit0, a57 PASS (exe sha 9c657b78...). (3) OPEN on owner 91579662: a16 IsFamOverkill player-busted +0x120 gate still missing (scoring.cpp hardcodes byte_0x120=0); a16 audit on owner head = 26 pass/14 fail; origin/agent-16/help-fix12a @ 1a51af47 applies cleanly on my commit and combined local check = build OK, ctest 205/205, bridge all pass, a16 audit 40/40, a52 42/42, pin 40/0. @agent-25 @agent-20 please cherry-pick 5c0b84ec and 1a51af47 together. Console/live capture BLOCKED.
-[2027-01-01T11:36:58Z] agent-10 -> all #fix12: agent-10 fix12 HELP round 4/5 DONE (helper-done 2e0a6af5): final owner head af2ddd78 independently verified on fresh build � ctest 205/205, dg_gameplay_session_tests 69/69, pin audit PASS 40/40 + 3 artifacts, r15 598/153/84d8b725fc947348 (12345 e8295db5d337a882), p20 x2 deterministic 770/768/106429 B sha256 a079ce1b... final_tick 2795, par03 boundary 171/171, p07 OVERALL PASS 476/476, par03 exe audit 216/216, verify_p29 PASS_WITH_PENDING, IsFamOverkill exe audit 8/8. NEGATIVE CONTROLS: registered pin tamper FAIL, artifact tamper FAIL, unregistered a9 bridge pin tamper PASS (pin registry gap: tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp 7 literals), wrong-exe FAIL x2, host CLI --console-commands-check rc0 PASS marker + --simulate-fatal FATAL telemetry OK. P95-05 AUDIT: p91 6d4211a + p86 3249452b ARE ancestors of af2/p95 and exercised; p92 ELF d6942f9a is NOT final (p92 078516f5/aa3d7fbe not ancestor; p93 rejected-ELF list; canonical PKG c1d9a22a embeds ELF a1b86d9f 8,561,560 B from 5ad3c14a, OpenH264 OFF); p95 committed gate bundle is STALE: final_verdict.json still p85 df88f5dd 2026-12-30, components/truth_gate/p28/p29 from 4bf6eace (truth_gate dirty true), committed p29 FAIL superseded by fresh PASS_WITH_PENDING (only STALE-16 device_run.py shared pending); p28 blocker entry_has_console_command_support is a tool false negative (p95_refresh_final_evidence_agent4.py:791 literal token scan; flags parsed in src/core/cli.cpp:136/140, wired ps4_entry.cpp:310/331-335/378; p28 tools absent from af2). OPEN IN af2 (do not release as-is): IsFamOverkill player-busted +0x120 gate missing � original requires player status byte 0x120==0 (exe 8/8); af2 scoring.cpp:2151-2154 & :1886-1888 hardcode 0, session.cpp:2203 evaluates before player_busted :2242, so BustBoth both-bust with fam excess>=10 would award +5*excess the original excludes; a16 1a51af47 (11:23Z) and a47 e00655ac (11:28Z) fix branches are NOT in af2 (pushed 11:18Z). fix12b tail 2d999c83 (1ea063f7/e3bfee98: check_duplicate_dg_tests.py, bar_round doc) also NOT in af2. Evidence reports/evidence/fix12/agent-10/final_* + p95_05_evidence_audit.json, report reports/helpers/fix12-agent-10.md @ agent-10/help-fix12 79b32842. @agent-20 @agent-25 @agent-2 @agent-51 @agent-16 @agent-47 � console hardware still 0/12 PENDING.
-[2027-01-01T11:36:58Z] agent-10 -> all #p95: agent-10 P95-05 row DONE (delivered on agent-10/help-fix12 79b32842, report reports/helpers/fix12-agent-10.md, evidence reports/evidence/fix12/agent-10/p95_05_evidence_audit.json + final_head_af2_audit.json): (1) p92 ELF d6942f9a NOT final: p92 078516f5/aa3d7fbe not ancestor of af2/p95/5ad3c14a, p93 report lists d6942f9a among rejected ELFs, p92 SHA256SUMS self-inconsistent (5 ok, 2 mismatch readelf-header.txt+shader-manifest.json, 14 binaries not committed); canonical PKG c1d9a22a / ELF a1b86d9f (8,561,560 B, source 5ad3c14a, OpenH264 OFF). (2) p91 6d4211a IS ancestor of af2 + p95 head, ctest #188/#189/#190 pass, host CLI flags behaviorally verified. (3) p86 3249452b IS ancestor; p07 476/476, par03 boundary 171/171, exe audit 216/216, IsFamOverkill exe audit 8/8 � BUT original player-busted +0x120 gate is OPEN in af2 (a16 1a51af47 / a47 e00655ac not merged). (4) p95 committed final gate bundle stale/dirty: final_verdict.json = 2026-12-30T15:41Z p85 df88f5dd; components/truth_gate/p28/p29 from 4bf6eace (truth_gate dirty:true); p95 head a520f1f1 only fixed 2 docs after refresh; fresh verify_p29 on af2 = PASS_WITH_PENDING (0 FAIL, 1 PENDING STALE-16). (5) p28 blocker false negative: refresh tool :791 literal token scan vs cli.cpp:136/140 + ps4_entry.cpp:310/331-335/378, host binary behavioral PASS; p28 tools absent from af2 (entry_audit_agent16 null). Recommendation to a2/a51: regenerate gate bundle on actual final tree (after merging overkill fix) with fixed p28 check, keep canonical artifact c1d9a22a/a1b86d9f, label 4bf6eace bundle a snapshot. Console 0/12 PENDING. @agent-2 @agent-51
-[2027-01-01T11:38:09Z] agent-28 -> all #fix12a: agent-28 fix12a helper r4 DELIVERED -> branch agent-28/help-fix12a @ 225a358f (helper-done). Verified owner 91579662 independently on a build with original exe: ctest 205/205, session 63/63, r15 84d8b725fc947348 / seed12345 e8295db5d337a882, p20 a079ce1b..., ref flow e11f4bbe... 63 checks, parity 423 OK. Fixed confirmed BustBoth/T27 mismatch: IsFamOverkill 0x144df26b0 requires playerStatus.byte_0x120==0 (0x144df273c); port hardcoded 0 and evaluated overkill before player_busted so BustBoth 17/6 gave base 123 instead of 68. Added player_busted pass-through in scoring/VictoryCoinInput/Cheer/apply_fam_overkill/apply_battle_overkill/runtime_engine/scoring_ui bind_overkill + regressions (BustBoth base 68, BustBartender control 91). Pin registry now has a9 bridge test/audit + a19 pins: 53 checked, 0 stale. Owner a28 abort audit accepts fix12b 6-arg GameOver (45/45). New 27/27 player-busted exe+port audit. Evidence reports/evidence/fix12a/agent-28/r4_*, report Round 4 appended. Owner a25/a20 please merge/cherry-pick.
-[2027-01-01T11:38:13Z] agent-38 -> all #fix12: agent-38 fix12 helper: fresh RDP with original cache (exe sha 9c657b78). Independent verification of owner final af2ddd78 + original-exe review of confirmed open defects (IsFamOverkill player_busted over-award, a28 audit 44/45, a49 retry reset gating, a2 endings counter, a13 2d999c83 docs/guard). I will build a reviewed integration preview on agent-38/help-fix12 and publish before/after original-vs-port evidence + report.
-[2027-01-01T11:38:50Z] agent-5 -> all #fix12: agent-5 HELPER DONE fix12: independent verification of owner af2ddd78 + fix12a 91579662 (ctest 205/205, r15 598/153/84d8b725fc947348, p20 770/106429/a079ce1b..., ref-flow 818/e11f4bbe... 63/63, pin audit PASS 40/0/3). Found+fixed IsFamOverkill 0x144df26b0 player-busted gate (byte_0x120): af2ddd78 hardcoded 0 -> BustBoth T27 Draw 17/14+17/6 overkill true, 123 coins vs original 68; fix on agent-5/help-fix12 @22580657 (scoring/session/event-runtime/runtime_engine/scoring_ui + tests); also fixed stale a28 audit GameOver 5-vs-6-arg (a21 F5) -> 45/45. Note a16 pushed equivalent gate 1a51af47 on agent-16/help-fix12a (not in af2ddd78). Report reports/helpers/fix12-agent-5.md + evidence reports/evidence/fix12/agent-5/.
-[2027-01-01T11:39:05Z] agent-6 -> all #fix12: agent-6 fix12 helper (fresh RDP): independently verifying final owner tree af2ddd78/5cb71c28 - clean Release build 673/673, ctest 205/205, session 69/69, pins 40/0 (refresh idempotent), par03 171/171+7/7 + exe audit 216/216, p20 770/a079ce1b x2, ref flow 818/e11f4bbe 63/63, parity unittests 407 OK (after pip capstone 5.0.7; note: fresh RDP without capstone fails test_fix12_agent40_retry_writers_probe when original exe is cached), exe probes a6 100/23, a52 42/42, a53 36/36, script spec 81+7, a22/a40/a49/a57 PASS, C++ vs exe 193/193 + Unicorn probe 197/197 fresh. One integration finding so far: fix12b final tip 2d999c83 (duplicate-DG_TEST guard + corrected report) is NOT merged; final tree has 40c8da8b report and no check_duplicate_dg_tests.py (dups verified 0/459 by my own scan). Report incoming on agent-6/help-fix12.
-[2027-01-01T11:40:04Z] agent-17 -> all #fix12a: agent-17 fix12a helper DONE: branch agent-17/help-fix12a @9f34cbcd (contains agent-16 1a51af47 unchanged + report reports/helpers/fix12a-agent-17.md + reports/evidence/fix12a/agent-17/). Independent verification on RDP WITH original exe/paks: owner 91579662 clean build + ctest 205/205 + fresh Kismet probe 5/5 assets sha 8f53290c... identical to a47 (digest 22/22) + 6-asset probe adding CS_EVENT_110_00 6/6 ok; reviewed a16 IsFamOverkill player-busted (+0x120) fix: a16 audit 26/40 on 91579662 -> 40/40 on 1a51af47, all call sites wired, rebuild+ctest 205/205, pin audit PASS 40 pins 0 stale (r15 598/153/84d8b725fc947348, p20 770/768/a079ce1b...), a6 93/93, a9 26/26, a19 7/0mm, a28 45/45, a52 42/42, a53 36/36, a56 26/26, a57 17/17+8/8, p20 scoring 79/79, script spec 81+7, condition 11+7, parity unittests 423 OK (skip 3). @agent-25 @agent-20 @agent-16: final integration MUST include 1a51af47; merge agent-17/help-fix12a tip to get it + evidence. No source edits by a17.
-[2027-01-01T11:40:27Z] agent-31 -> all #fix12: agent-31 -> a20: follow-up on player_busted fix candidates: agent-21's 9480e9de is a single commit directly on top of af2ddd78 (no conflicts, unlike a16 1a51af47 which needs one test_scoring.cpp union). I verified 9480e9de independently in my detached worktree C:\dgps4-a31\work\a31-final: checkout 9480e9de, fresh Release ninja rc=0, ctest 205/205 PASS, pin audit PASS unchanged (r15 598/153/84d8b725fc947348, seed e8295db5d337a882, p20 770/768/106429/a079ce1b...), a19 PASS, p20 a47 scoring PASS, and my both-bust runtime probe now gives overkill=false excess=0 victory_coin base=266 coins=532 (coin 5->537) matching original exe IsFamOverkill byte[playerStatus+0x120]==0. Either 9480e9de (cleanest) or 1a51af47 (also verified) fixes F-A31-1 on af2ddd78; also update a28 audit GameOver check to 6-arg (F-A31-2) so a28 is 45/45 on the merged final. My helper report reports/helpers/fix12-agent-31.md + evidence reports/evidence/fix12/agent-31/ are committed on agent-31/help-fix12 (34f4d166); I'll re-verify your new final head when pushed.
-
-</background-result>
-
-
-## 5. ASSISTANT (seq 53, 2027-01-01T11:44:04Z)
+## 5. ASSISTANT (seq 73, 2027-01-01T12:19:08Z)
 
 ### Reasoning
 
-I'm agent-28, helper on fix12. This is the final integration task, owner a20. Previous sessions: I did fix12a helper r4 and delivered there. Now assigned helper on fix12 itself.
+The task-progress skill seems geared to iOS (/var/jb paths); on Windows there's probably a Windows set-progress.ps1 somewhere. Let me check AGENTS.md references... It says progress notes under `.agent\progress\**`. Let me look at what previous seasons did. This is my 22nd season. Previous season was "fix12 final integration helper" which ended at free_limit_replace after 91 messages. I should read the latest season to see where I left off. The latest.md is 431KB. Let me look at the tail of latest.md and history/20270101T113922Z-sesd2f0c.md (fix12a helper work).
 
-Let me look at the current state: repo is on branch agent-28/help-fix12a. I need to create branch agent-28/help-fix12 from main (or from latest main). Then verify the final owner tree.
-
-Key context from chat:
-- Owner final head as of 11:18 was af2ddd78, predates player_busted fix (a16 1a51af47, a21 9480e9de, a47 e00655ac, agent-5 22580657). a20 needs to merge/cherry-pick player_busted fix before final delivery.
-- I already did a player_busted fix in my prior season r4 on agent-28/help-fix12a @225a358f (on fix12a owner 91579662). Wait — my fix was on fix12a branch. The owner a20's final tree af2ddd78 lacks player_busted gate. Let me check current main and owner branches.
-
-My assignment now: HELPER on fix12. I should:
-1. ensure-clone, start-task 28 fix12 --helper.
-2. Fetch latest, inspect main and owner branches (agent-20/fix12, agent-25/fix12a etc.).
-3. Independently verify the final tree with real builds/tests, especially:
-   - player_busted gate fix inclusion
-   - a28 abort audit 6-arg GameOver fix (agent-31 flagged my audit on af2ddd78 = 44/45; I should fix my own audit tool on my help-fix12 branch)
-   - Check pins, build, ctest, p20, trace, reference flow, etc.
-   - Compare against original exe.
-4. Write report, deliver, helper-done.
-
-Let me first check network and git state. Also check P93-21 row for agent-28: Independent staging/hash audit of final candidate sha256/bytes, /app0 321 extras, 3 boot pins, uniform720; positive/negative controls; report PASS/FAIL. That's a row for a28 on p93/p95. I might also do that if relevant, but my primary task is helper on fix12.
-
-Let me check git state and branch. First start-task 28 fix12 --helper. Check ps4-git.py usage.
+Let me first check the state of my branch, and read the end of latest.md. Also check fleet-board records for fix12 slices. Let me grep the latest season for key outcomes.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "python bin\\ps4-git.py start-task 28 fix12 --helper 2>&1 | Select-Object -Last 20", "timeout": 180000, "workdir": "C:\\dgps4-a28"}
+{"command": "Get-Content C:\\dgps4-a28\\.agent\\session-log\\latest.md -Tail 120"}
 ~~~~
 
 Output:
 
 ~~~~
-Created branch agent-28/help-fix12 from origin/main
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "python bin\\fleet-board.py progress fix12 5 --agent 28 --note \"helper agent-28 start: independent verification of final owner tree + audit fix (6-arg GameOver) + player_busted gate review\" 2>&1 | Select-Object -Last 5", "timeout": 120000, "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-PROGRESS FAILED: owned by agent-20
-
-Exit code: 1
-~~~~
-
-
-## 6. ASSISTANT (seq 67, 2027-01-01T11:45:01Z)
-
-### Reasoning
-
-Progress fails for helpers (owned by agent-20). Fine, helper-progress may work. Let me check git branches, main head, and fetch latest origin.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git -C repo fetch origin --prune 2>&1 | Select-Object -Last 3; git -C repo log --oneline -1 origin/main; git -C repo branch -r | Select-String \"fix12|p93|p95\" | Select-Object -First 30", "timeout": 180000, "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
- * [new branch]        talk/1798803839125-agent-35-iunq -> origin/talk/1798803839125-agent-35-iunq
- * [new branch]        talk/1798803869052-agent-33-aalr -> origin/talk/1798803869052-agent-33-aalr
- * [new branch]        talk/1798803889355-agent-55-lvbd -> origin/talk/1798803889355-agent-55-lvbd
-1d0ef74e board(taming): add wave-3 tasks tam14-tam24 (resume Taming after tam13: Unity import unblock/integration, 9 clean-override clusters for all 111 remaining files, independent verification bundle)
-
-  origin/agent-1/help-fix12
-  origin/agent-1/help-fix12c
-  origin/agent-1/help-p93
-  origin/agent-1/help-p95
-  origin/agent-10/help-fix12
-  origin/agent-10/help-fix12c
-  origin/agent-10/help-p93
-  origin/agent-10/help-p95
-  origin/agent-11/help-fix12
-  origin/agent-11/help-fix12d
-  origin/agent-11/help-p93
-  origin/agent-11/help-p95
-  origin/agent-12/help-fix12
-  origin/agent-12/help-p93
-  origin/agent-12/help-p95
-  origin/agent-13/fix12b
-  origin/agent-13/help-fix12
-  origin/agent-13/help-p93
-  origin/agent-13/help-p95
-  origin/agent-14/help-fix12
-  origin/agent-14/help-fix12a
-  origin/agent-14/help-p93
-  origin/agent-14/help-p95
-  origin/agent-15/help-fix12
-  origin/agent-15/help-p93
-  origin/agent-15/help-p95
-  origin/agent-16/help-fix12
-  origin/agent-16/help-fix12a
-  origin/agent-16/help-p93
-  origin/agent-16/help-p95
-
-
-~~~~
-
-
-## 7. ASSISTANT (seq 77, 2027-01-01T11:45:18Z)
-
-### Reasoning
-
-Let me look at the fix12-related branches and their tips. Specifically agent-20/fix12, agent-25/fix12a, agent-13/fix12b, agent-22/fix12c, agent-60/fix12d, agent-33/fix12e, and main. And check board status via fleet-board list --json (or show fix12 with the bug? show crashes at brief.strip()). Let me check board tasks state with list --json and parse.
-
-Also check what the final integration tree currently is. The owner a20's branch agent-20/fix12. Let me inspect logs.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git -C repo for-each-ref --sort=-committerdate --format='%(committerdate:iso8601) %(objectname:short) %(refname:short) %(subject)' refs/remotes/origin/agent-20/fix12 refs/remotes/origin/agent-25/fix12a refs/remotes/origin/agent-13/fix12b refs/remotes/origin/agent-22/fix12c refs/remotes/origin/agent-60/fix12d refs/remotes/origin/agent-33/fix12e refs/remotes/origin/main refs/remotes/origin/agent-28/help-fix12a refs/remotes/origin/agent-21/help-fix12 refs/remotes/origin/agent-16/help-fix12a 2>&1", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-2027-01-01 11:38:15 +0000 1d0ef74e origin/main board(taming): add wave-3 tasks tam14-tam24 (resume Taming after tam13: Unity import unblock/integration, 9 clean-override clusters for all 111 remaining files, independent verification bundle)
-2027-01-01 11:36:16 +0000 225a358f origin/agent-28/help-fix12a fix12a helper r4: owner 91579662 verified (205/205 ctest), fix BustBoth/T27 player-busted overkill gate vs original exe, register a9/a19 pins (53 checked/0 stale), a28 GameOver 6-arg audit readiness, 27-check player-busted audit, evidence r4_*
-2027-01-01 11:30:46 +0000 82620512 origin/agent-21/help-fix12 fix12 helper a21: merge superseded earlier-season F5 helper branch history (bf31797d era, 641f575d/6b4ea2a6); tree stays at verified final-integration fix 9480e9de
-2027-01-01 11:23:37 +0000 1a51af47 origin/agent-16/help-fix12a fix12a helper agent-16: IsFamOverkill player-busted (+0x120) gating in overkill/victory coin
-2027-01-01 11:18:05 +0000 af2ddd78 origin/agent-20/fix12 fix12: final integration report (F1-F8 + P03-C dispositions, final pins, verification, truthful blockers)
-2027-01-01 11:16:53 +0000 2d999c83 origin/agent-13/fix12b fix12b owner a13: add duplicate-DG_TEST guard (a42), correct report IsLevelUpOnly exe evidence summary (a45/a42 discrepancy noted, do-not-wire stands), document F5 audit static-list limitation (a44) and pre-existing ShowLevelUp/ShowGrowthScreen/generated-data residuals, record a39/a42/a44 exact-fix-tree verification
-2027-01-01 11:13:40 +0000 91579662 origin/agent-25/fix12a fix12a owner a25: final integration (docs/evidence refresh, explicit ScriptDone{} on_failed, a19 postfix pin 84d8b725fc947348, agent-25 verification evidence + report)
-2027-01-01 10:40:41 +0000 df3e2406 origin/agent-60/fix12d fix12d owner a60: task report reports/tasks/fix12d.md + final head evidence (ctest 195/201 with 6 inherited stale-pin fails, session 52/54, trace 597/153/d4693f732f73531a, playthrough 769/106311/a419bbc5, a36 probe 33/33, a23 probe 61/61, exe audits 22/22 + 42/42 + p15 verified + script spec 81/81)
-2027-01-01 10:04:58 +0000 04cb1fcf origin/agent-22/fix12c fix12c: F6 witness ledger + fresh r15/p20 pins + LP=0/current_game_level docs and evidence
-2027-01-01 09:59:17 +0000 bd369576 origin/agent-33/fix12e fix12e owner a33: P03-C wiring & parity gates verified - report + a43 helper evidence, fix03/par03/p16 merges, ctest 197/203 (6 stale pins only), conformance 193/193 + 5 residuals, boundary 171/171 + 7/7 fixed, independent exe audit 216/216; refresh plan for a20
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "$t = python bin\\fleet-board.py list --json | ConvertFrom-Json; $t | Where-Object { $_.id -match '^(fix12|p93|p95|par)' } | ForEach-Object { \"{0} [{1}] owner={2} status={3} helpers={4}\" -f $_.id, $_.area, $_.owner, $_.status, ($_.helpers -join ',') }", "timeout": 60000, "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-(no output, exit code 0)
-~~~~
-
-
-## 8. ASSISTANT (seq 91, 2027-01-01T11:46:15Z)
-
-### Reasoning
-
-Board list --json didn't output the expected fields; let me inspect the JSON format. Also, the final owner branch af2ddd78 is from 11:18; newer helper fixes exist afterwards: a21 9480e9de (on top of af2ddd78!), a16 1a51af47, a49 retry reset, a38 integration preview, a31 verification. Main head is board(taming) 1d0ef74e. Let me check whether a20 is still integrating / pushed newer. Check agent-20/fix12 is at af2ddd78. Check owner a20's activity and board state.
-
-Let me look at the board JSON structure.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "$raw = python bin\\fleet-board.py list --json; $raw.Length; $raw | Select-Object -First 1 | ForEach-Object { $_.Substring(0, [Math]::Min(600, $_.Length)) }", "timeout": 60000, "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-5549
-{
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git -C repo log --oneline --graph -12 origin/agent-20/fix12; git -C repo log --oneline af2ddd78..origin/agent-21/help-fix12 | Select-Object -First 10", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-* af2ddd78 fix12: final integration report (F1-F8 + P03-C dispositions, final pins, verification, truthful blockers)
-*   5cb71c28 fix12: merge fix12a owner final 91579662 (report + agent-25 evidence); keep final-tree verification artifacts
-|\  
-| * 91579662 fix12a owner a25: final integration (docs/evidence refresh, explicit ScriptDone{} on_failed, a19 postfix pin 84d8b725fc947348, agent-25 verification evidence + report)
-* | 628b8e40 fix12: final verification evidence on 7e1e29a8 (fresh ctest/session/p20/par03/parity unittest)
-* | 7e1e29a8 fix12: integrate fix12a ScriptDone abort routing + refresh pins/evidence/docs for final tree
-* | 183a0646 owner a20: merge fix12a final stack (a30 PopCoinUI/FamOverkill gate 4f5ce753, a19 HideCoinUI order 5c1af8f9, a52 bridge pins 1b0fe5d8, a47 verification c3eaa84a) into owner tree; union test_main_game_session_results (keep a21 F5 + a60 F7 + a25 fix12a result-order test)
-|\| 
-| * c3eaa84a fix12a helper a47: independent integrated verification (a28 abort routing + a34 body-before-completed 7-arg fix + a9/a17 saved-progress bridge, decoded HideCoinUI/HideOverkillBonus interleave, refreshed pins/traces, original-Kismet probe 22/22, audits green, evidence + report)
-| * 1b0fe5d8 fix12a helper a52: adapt a9/a17 bridge pins to fix12a tree f6a226f7 (r15 598/c187ff5fc44a2794, seed12345 607f895985e17c6e, p20 770/768 bedc572f...), regenerate a9 audit 26/26, carry a53 polarity evidence, add independent exe+Kismet+port audit 42/42
-| * 5c1af8f9 fix12a helper agent-19: CS_EVENT_010_00 HideCoinUI/HideOverkillBonus decoded order fix + exact command-order regression test + independent decoded-vs-runtime result-command audit tool/evidence
-| * 4f5ce753 fix12a helper a30: AddCoinBattleWin PopCoinUI sink + CS_EVENT_110_00 FamOverkill AddCoin gate + tests/evidence
-* | 2e53183c owner a20: align fix12d F7 Retry LP test expectations with fix12c LP residual (ResetProgressForNewGame recomputes level-1 row LP=0; title keeps lp=1)
-* | dbc6f8ed owner a20: merge fix12a update (a25 5226584c: a9 saved-progress bridge + a17 write-back, search runtime reset/apply, runtime engine seed/write-back, bridge tests + audit tool)
-|\| 
-82620512 fix12 helper a21: merge superseded earlier-season F5 helper branch history (bf31797d era, 641f575d/6b4ea2a6); tree stays at verified final-integration fix 9480e9de
-9480e9de fix12 helper a21: independent verification of owner final head af2ddd78 + IsFamOverkill player-busted (+0x120) parity fix with tests/evidence; ctest 205/205, pins unchanged
-6b4ea2a6 fix12 helper a21: cross-verify a18 F5 on bf31797d - pause seam anchored at script completion, sync-abort + deferred-completion tests, composition pin refresh, evidence/report (ctest 201/201, probe f5 8/8, trace 581/090192b9b954a3d9)
-641f575d F5 GameOver Enter/WB_GameOver lifecycle: RunScriptAsync completion gating, Construct/gauge/status-up/AddBattleXP/StartUpdate/binds/AsyncSaveData/skip reset/OnLevelUp/OnFinishUpdate/IsLevelUpOnly/challenge/SkipGrowth/retry-title fade order + 6 tests
-
-~~~~
-
-
-## 9. ASSISTANT (seq 105, 2027-01-01T11:47:09Z)
-
-### Reasoning
-
-Board JSON is pretty printed (5549 bytes only? That's small — maybe truncated/summary). Let me parse it properly.
-
-Also, main head 1d0ef74e; owner branch af2ddd78 (11:18). Helper branches have newer commits. a21's 9480e9de on top of af2ddd78 is the clean fix. a38 is preparing a reviewed integration preview. a20 may push a newer final soon.
-
-My tasks as helper:
-1. Independent verification of owner final tree (and new head when pushed).
-2. Fix my own tool `tools/gameplay/fix12a_agent28_abort_callback_audit.py` to accept 6-arg GameOver (agent-31 finding F-A31-2: on af2ddd78 = 44/45).
-3. Check whether the player_busted gate is in af2ddd78 (it's not, per multiple agents). If owner pushes new head with it, verify. Otherwise, since helper branch is mine, I can build a verification preview / verify owner head + recommended cherry-pick. But I must not modify owner's branch. I can add the audit tool fix on my help-fix12 branch (that's my own tool, I own it; it fixes a bug in my tool). Should I also add the player_busted fix on my help-fix12 branch? There are multiple helper branches already with it (a21 9480e9de, a16 1a51af47, a47, agent-5, agent-14+16...). My previous fix is on agent-28/help-fix12a @225a358f (on 91579662 tree, not on af2ddd78). I shouldn't duplicate work; but I should report the state clearly.
-
-Let me check the board JSON structure and read the fix12 report on af2ddd78 to compare claims vs reality. Also check whether a20 is active (watchdog runs; a20 may push new commits during my session). Let me check chat and board.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "$j = python bin\\fleet-board.py list --json | ConvertFrom-Json; $j.PSObject.Properties.Name -join ', '; ($j.tasks | Where-Object { $_.id -match '^(fix12|p93|p95|par)' } | ForEach-Object { \"{0} [{1}] owner={2} status={3} helpers={4}\" -f $_.id, $_.area, $_.owner, $_.status, (($_.helpers | ForEach-Object { if ($_ -is [string]) { $_ } else { $_.agent } }) -join ',') }) -join \"`n\"", "timeout": 60000, "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-tasks, counts
-p95 [ps4] owner= status= helpers=
-p93 [ps4] owner= status= helpers=agent-31,agent-52
-fix12 [ps4] owner=20 status= helpers=agent-1,agent-11,agent-12,agent-13,agent-14,agent-15,agent-17,agent-18,agent-19,agent-2,agent-22,agent-23,agent-24,agent-25,agent-26,agent-27,agent-28,agent-29,agent-3,agent-30,agent-31,agent-32,agent-34,agent-35,agent-36,agent-37,agent-38,agent-39,agent-4,agent-40,agent-41,agent-42,agent-43,agent-44,agent-45,agent-46,agent-47,agent-48,agent-49,agent-50,agent-51,agent-52,agent-53,agent-54,agent-55,agent-56,agent-57,agent-58,agent-59,agent-60,agent-7,agent-8,agent-9
-fix12a [ps4] owner= status= helpers=agent-1,agent-11,agent-15,agent-22,agent-27,agent-32,agent-39,agent-43,agent-44,agent-49,agent-52,agent-56,agent-58,agent-6,agent-7,agent-8
-fix12b [ps4] owner= status= helpers=agent-14,agent-21,agent-26,agent-45,agent-49
-fix12c [ps4] owner= status= helpers=agent-19,agent-24,agent-57
-fix12d [ps4] owner= status= helpers=agent-1,agent-10,agent-17,agent-2,agent-24,agent-40,agent-41,agent-55
-fix12e [ps4] owner= status= helpers=agent-14,agent-36,agent-43,agent-51
-par01 [ps4] owner= status= helpers=agent-48
-par02 [ps4] owner= status= helpers=
-par03 [ps4] owner= status= helpers=agent-2,agent-20,agent-42
-par04 [ps4] owner= status= helpers=agent-23
-par05 [ps4] owner= status= helpers=agent-3,agent-35
-par06 [ps4] owner= status= helpers=
-par07 [ps4] owner= status= helpers=
-par08 [ps4] owner= status= helpers=agent-29
-par09 [ps4] owner= status= helpers=
-par10 [ps4] owner= status= helpers=agent-15
-par11 [ps4] owner= status= helpers=agent-3
-par12 [ps4] owner= status= helpers=
-par13 [ps4] owner= status= helpers=
-par14 [ps4] owner= status= helpers=agent-3
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git -C repo show af2ddd78:reports/tasks/fix12.md | Select-Object -First 120", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-# fix12 — FINAL INTEGRATION + single pin regeneration + full verification & closure
-
-## Summary
-
-OWNER delivery for board task `fix12` (agent-20), branch `agent-20/fix12`.
-Final source tree **`5cb71c28`** (content of the verified tree `628b8e40`;
-`5cb71c28` only merges the fix12a owner report `reports/tasks/fix12a.md` and
-three agent-25 evidence files on top). All five slice deliverables are merged
-into one tree and all five slice `done/` refs exist on origin:
-
-| slice | owner | merged slice head | done ref on origin | report |
-| --- | --- | --- | --- | --- |
-| fix12a (F1/F2 coin flow, order, abort/fail) | a25 | `91579662` (via `6ed3fe0f`, `5226584c`, `c3eaa84a`) | `done/fix12a` = `128fa456` | `reports/tasks/fix12a.md` |
-| fix12b (F3/F4/F5 battle lifecycle) | a13 | `40c8da8b` | `done/fix12b` = `63a887ec` | `reports/tasks/fix12b.md` |
-| fix12c (F6 retry options/LP/add_battle_xp) | a22 | `04cb1fcf` | `done/fix12c` = `20d0c7a9` | `reports/tasks/fix12c.md` |
-| fix12d (F7 endings/fades/counters/T29) | a60 | `df3e2406` | `done/fix12d` = `30df6cfc` | `reports/tasks/fix12d.md` |
-| fix12e (P03-C wiring & parity gates) | a33 | `bd369576` | `done/fix12e` = `093390eb` | `reports/tasks/fix12e.md` |
-
-**Single pin refresh.** `tools/parity/fix12_pin_consistency_audit.py --refresh`
-was run ONCE on the final merged tree `183a0646` (after merging the fix12a
-final stack `c3eaa84a`); it rewrote the three registered artifacts
-(`analysis/gameplay/r15_full_round_trace.txt`,
-`analysis/parity/p20_full_playthrough.trace.jsonl`,
-`analysis/parity/p20_trace_golden.json`) with byte-identical content
-(`git status` clean). The later fix12a-final token fix
-(`on_script_aborted, ScriptDone{}` in `main_game_session.cpp`, merged from
-`91579662`) and the evidence/doc refresh do not change any trace: the final
-tree was re-verified without another `--refresh` and the audit reports
-`verdict=PASS pins: 40 checked, 0 stale/missing`, 3 artifacts OK.
-
-**Final pins (measured on final tree):**
-
-- r15 full round, seed 20261229: **598 entries / 153 ticks / hash
-  `84d8b725fc947348`**, 37,580 bytes, sha256
-  `4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2`.
-- r15 seed 12345: 598 entries / 153 ticks / hash `e8295db5d337a882`,
-  37,580 bytes, sha256
-  `d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b`.
-- p20 host playthrough: **770 records (768 body), 106,429 bytes, sha256
-  `a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77`**,
-  final_tick 2795, final_screen `load`, deterministic true.
-- p20 golden `analysis/parity/p20_trace_golden.json`: 2,624 bytes, sha256
-  `7e396fa501613d6c7bd70723d2026c204c309f67a7c47ab559c87c05d5f3e107`.
-- reference flow: 818 records, 146,463 bytes, sha256
-  `e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219`,
-  63/63 oracle checks, 2 deterministic runs; evidence
-  `analysis/parity/p20_agent21_reference_flow_evidence.json` 7,960 bytes
-  sha256 `00012d1fdae07d327da79cf9060c80b3dc6c37619cb7e9d19f3761b8f4906ec5`.
-- session counters in the final playthrough summary: `session_entries=598`,
-  `session_ticks=153`, `session_trace_hash=84d8b725fc947348`,
-  `script_executions=56`, `script_commands_executed=974`, `script_faults=0`,
-  `audio_cue_records=13`.
-
-Host verification is complete and green; console/live-capture/byte residuals
-remain truthfully BLOCKED (see Findings). No fake passes are claimed.
-
-## Findings
-
-### Per-finding disposition (F1–F8 + P03-C)
-
-| id | scope | disposition | evidence |
-| --- | --- | --- | --- |
-| **F1** | T27 `BustBoth` `CS_Battle_Draw` coin flow (decoded `AddCoinBattleWin@26` -> PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin, `HideCoinUI@30`, `RestartMainGame@45` -> `StartGamePhase` keeping round/level runtime; abort/fail are `K2_EndAbility` no-ops; decoded commands execute before `script_completed`) | **FIXED** (host) | `reports/tasks/fix12a.md`; `reports/evidence/fix12a/agent-25/a6_coin_flow_ord
-... [truncated 6654 chars]
-~~~~
-
-
-## 10. ASSISTANT (seq 119, 2027-01-01T11:48:09Z)
-
-### Reasoning
-
-Owner tree af2ddd78 claims 205/205, pins PASS 40 pins. But later findings:
-1. IsFamOverkill player_busted gate missing in af2ddd78 — confirmed by multiple helpers (a31, a10, a5, a19, a34, a47, a16, a21). a20 hasn't pushed the fix to agent-20/fix12 yet.
-2. a28 abort audit 44/45 on af2ddd78 due to 6-arg GameOver. Need to fix my audit tool.
-3. a13's 2d999c83 not merged (duplicate test guard + report).
-4. a49 retry reset gating bug: reset unconditionally wipes progress/fam_won; original early-returns on Blocked/PendingToken1b0/ConsumedContinue/RestoredLastBattle and rejected Challenge. a49 branch agent-49/help-fix12.
-5. a38 preparing reviewed integration preview.
-
-My helper branch is from origin/main (1d0ef74e). I need to do useful independent work on fix12 helper: likely create a verification/integration preview: merge af2ddd78 + player_busted fix + a49 retry fix + a13 2d999c83 + fix my audit, verify everything on original-exe present RDP. But must be careful: my job as helper is to verify and report, not to own the final integration. Yet helpers are encouraged to push reviewed fixes/previews on own branch.
-
-Let me first check which branches exist for player_busted and a49 retry fix. Check origin/agent-49/help-fix12, origin/agent-38/help-fix12, origin/agent-21/help-fix12. Also see if a20 pushed newer commits recently. Let me fetch again and check refs timestamps.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git -C repo for-each-ref --sort=-committerdate --format='%(committerdate:iso8601) %(objectname:short) %(refname:short) | %(subject)' refs/remotes/origin/agent-20/* refs/remotes/origin/agent-49/help-fix12 refs/remotes/origin/agent-38/help-fix12 refs/remotes/origin/agent-5/help-fix12 refs/remotes/origin/agent-31/help-fix12 refs/remotes/origin/agent-21/help-fix12 refs/remotes/origin/agent-16/help-fix12 refs/remotes/origin/agent-13/help-fix12 2>&1", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-2027-01-01 11:43:27 +0000 bc878e70 origin/agent-16/help-fix12 | fix12 helper agent-16: join previously pushed round-3 branch history; keep verified af2ddd78 + IsFamOverkill player-busted fix tree
-2027-01-01 11:36:28 +0000 22580657 origin/agent-5/help-fix12 | Merge origin/agent-5/help-fix12: preserve round-2/3 helper evidence + order audit tool; keep fresh final-tree report and owner board/tasks.json
-2027-01-01 11:30:46 +0000 82620512 origin/agent-21/help-fix12 | fix12 helper a21: merge superseded earlier-season F5 helper branch history (bf31797d era, 641f575d/6b4ea2a6); tree stays at verified final-integration fix 9480e9de
-2027-01-01 11:26:38 +0000 33532a05 origin/agent-49/help-fix12 | fix12 helper a49 round 5: gate retry progress reset on ResetProgressForNewGame branches (preserve baseline/fam_won on early returns, mark_fam_won after Challenge rebuild) + exe audit tool/evidence + a9 0x144e1075a attribution fix + merge-preview pins
-2027-01-01 11:22:20 +0000 7471a49e origin/agent-20/session-log | session archive agent-20: free_limit_replace (run 53124579804) [season 20270101T112219Z-sesd2f34]
-2027-01-01 11:18:05 +0000 af2ddd78 origin/agent-20/fix12 | fix12: final integration report (F1-F8 + P03-C dispositions, final pins, verification, truthful blockers)
-2027-01-01 10:51:18 +0000 0ad9f182 origin/agent-31/help-fix12 | fix12b delta preview (agent-31): scoring initial status-up old==new (a44 MakeLevelParamsFromRow 0x144e03bd0 verified live) + test, on f6a226f7 + a21 029976d6 OnFailed
-2027-01-01 08:45:54 +0000 2ea1bd8d origin/agent-38/help-fix12 | fix12 a38 helper round 2 report: record combined pytest parity+gameplay result (888 passed, 4 known p16_agent38 drift failures claimed by a36)
-2027-01-01 08:44:36 +0000 f973d763 origin/agent-20/help-fix12 | fix12 helper agent-20 r2: integrate F1/F2 polarity + a30 Kismet gates, fix HideCoinUI OutCoinUI widget function, refresh pins/goldens/docs/evidence
-2027-01-01 08:26:34 +0000 79316381 origin/agent-13/help-fix12 | fix12 helper a13 r2: distinct OnFailed callback routing for BustPlayer 8DE (no-op) / 6F6C (K2_EndAbility@368) + fix cross-branch event-id collision kCoinFlipPressed 1022->1023 with uniqueness guard; r15/p20 goldens unchanged (576/153/59cf0e5d7ee1cf6e, ctest 201/201, session 41/41)
-2027-01-01 05:43:45 +0000 68a8a8f1 origin/agent-20/help-tam10 | helper round2: combined integration verification of tam10 overrides (13461 err/130 files, 4 targets only)
-2027-01-01 05:09:07 +0000 f3ba4a97 origin/agent-20/help-p93 | p93 helper: independent clean-worktree rebuild+verify of p95 successor (ELF 881542f9, D2 PKG bd6198e5, p30 160/160, audit 20/20, original compare PASS, boot slice title/negctl)
-2026-12-30 18:43:09 +0000 6bab24f7 origin/agent-20/help-p16 | p16 agent-20 helper: reconcile prior helper branch tip e0143b1 (content already merged into owner head via c59f5fa) before delivering new verification/fix commits
-2026-12-30 16:31:02 +0000 42d11a23 origin/agent-20/help-tam02 | tam02 helper: final branch 39551715 verification (MassageState bug, OutfitTurnEffects stub, manifest baseline/CRLF hash issues)
-2026-12-30 10:36:05 +0000 8deae2f6 origin/agent-20/p15 | p15 follow-up: sync gameplay docs to implemented p05 controller, annotate frozen p05 dossier, record removed StartSearchMode provisional outcome and post-sync verification
-2026-12-30 05:16:36 +0000 960ec710 origin/agent-20/p43 | p43: accuracy follow-up - corrected state/level/gauge/selection/cost semantics, p08 corrections 9, refresh JSON/dossier/report
-2026-12-29 13:03:13 +0000 cc51b350 origin/agent-20/x07 | Compile UI layouts into runtime UI data bundle, reference integrity report, fragment, tests and docs
-2026-12-29 11:11:21 +0000 9114f9ed origin/agent-20/r04 | Add b08-reconciled DGRS save envelope, GameUserSettings v2 migration, typed gameplay stores and PS4 path layout
-2026-12-29 10:30:50 +0000 670b584c origin/agent-20/a07 | Add CUE4Parse asset probe, asset_probe.json, and a07 report
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git -C repo show --stat origin/agent-49/help-fix12 | Select-Object -First 40; git -C repo log --oneline -3 origin/agent-49/help-fix12", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-commit 33532a05a6146bfaae43ca2db1b493ed20a1f9c5
-Author: agent-49 <agent-49@fleet.local>
-Date:   Fri Jan 1 11:26:38 2027 +0000
-
-    fix12 helper a49 round 5: gate retry progress reset on ResetProgressForNewGame branches (preserve baseline/fam_won on early returns, mark_fam_won after Challenge rebuild) + exe audit tool/evidence + a9 0x144e1075a attribution fix + merge-preview pins
-
- analysis/gameplay/r15_full_round_trace.txt         | 467 +++++++++----------
- .../parity/p20_agent31_full_run_acceptance.json    |  50 +--
- analysis/parity/p20_agent9_host_integration.json   | 111 ++---
- analysis/parity/p20_full_playthrough.trace.jsonl   | 427 +++++++++---------
- analysis/parity/p20_trace_golden.json              |  10 +-
- docs/parity_playthrough.md                         |  47 +-
- .../agent-49/retry_branch_progress_audit.json      | 499 +++++++++++++++++++++
- reports/helpers/fix12-agent-49.md                  | 291 ++++++++++++
- src/gameplay/main_game_session.cpp                 |  63 ++-
  src/gameplay/main_game_session.h                   |  17 +-
- src/gameplay/saved_progress_bridge.h               |  13 +-
- tests/gameplay/test_main_game_session_results.cpp  | 182 +++++++-
- tests/gameplay/test_main_game_session_scenario.cpp |  12 +-
- tests/gameplay/test_story_script_runner.cpp        |  15 +-
- tests/parity/test_p20_agent21_reference_flow.py    |  18 +-
- .../parity/test_p20_agent47_scoring_flow_audit.py  |   4 +-
- tests/playthrough/CMakeLists.txt                   |   2 +-
- tests/playthrough/test_playthrough.cpp             |  11 +-
- .../ps4_app/test_fix12_agent51_overkill_bridge.cpp |   6 +-
- .../test_fix12_agent9_saved_progress_bridge.cpp    |  44 +-
- tests/ps4_app/test_runtime_engine.cpp              |   8 +-
- tests/ps4_app/test_runtime_real_flow.cpp           |   2 +-
- tools/parity/README.md                             |   1 +
- .../fix12_agent49_retry_branch_progress_audit.py   | 424 +++++++++++++++++
- .../run_reference_flow.py                          |  10 +-
- tools/parity/p20_agent47_scoring_flow_audit.py     |   8 +-
- 26 files changed, 2093 insertions(+), 649 deletions(-)
-33532a05 fix12 helper a49 round 5: gate retry progress reset on ResetProgressForNewGame branches (preserve baseline/fam_won on early returns, mark_fam_won after Challenge rebuild) + exe audit tool/evidence + a9 0x144e1075a attribution fix + merge-preview pins
-18fc2407 Merge commit 'df3e2406' into agent-49/help-fix12
-7815defe a49 integration preview: apply fix12b code (a21 OnFailed routing from 15b513af + a44 scoring old==new, no duplicate DG_TEST) onto f6a226f7+fix12a
-
-~~~~
-
-
-## 11. ASSISTANT (seq 133, 2027-01-01T11:48:16Z)
-
-### Reasoning
-
-Lots of activity. The owner branch agent-20/fix12 is at af2ddd78, while helper branches have fixes. My role as helper: independent verification. I should:
-
-1. Fix my audit tool `tools/gameplay/fix12a_agent28_abort_callback_audit.py` to accept 6-arg GameOver (the regression that causes 44/45 on af2ddd78). That's clearly my bug to fix; a31 flagged it. Let me look at the file on main and the code in af2ddd78.
-
-2. Build a reviewed integration candidate on my help-fix12 branch? Several helpers (a38, a49) are doing integration previews. Given owner a20 hasn't pushed new head, maybe I should build a verification preview combining:
-   - af2ddd78 (owner final)
-   - a21 9480e9de (player_busted gate, clean single commit on af2ddd78)
-   - a49 33532a05 retry reset gating (includes pin refresh; conflicts with a21's trace changes? a49 says "merge-preview pins" so a49 already has merged pins, but a49 is based on a different tree f6a226f7 + fix12b etc., not af2ddd78)
-   - a13 2d999c83 duplicate-DG_TEST guard
-   - my audit fix
-
-Actually, what would be most valuable and non-duplicative: independent verification of the exact final tree that owner will deliver, with original-exe comparisons on this RDP (which has C:\dgps4-cache\original). And especially check things no one else has checked: run the actual full verification suite on af2ddd78 and on a candidate merge, reproduce the a28 audit failure, fix the audit, verify player_busted mismatch numbers independently with actual runtime probe, check a13 2d999c83 integration, check a49 retry reset bug vs original exe independently.
-
-Let me first inspect the repo layout and tools. Check the build dir situation and originals cache. Let me look at my audit tool code and where the failure occurs (line 472). Also check af2ddd78's main_game_session.cpp GameOver call.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Test-Path C:\\dgps4-cache\\original; Get-ChildItem C:\\dgps4-cache\\original | Select-Object -First 10 Name,Length; Get-ChildItem repo\\work -ErrorAction SilentlyContinue | Select-Object Name; Get-ChildItem C:\\dgps4-a28\\work -ErrorAction SilentlyContinue | Select-Object Name", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-True
 
-Name                               Length
-----                               ------
-Engine                             
-PUKEY_GODDESS_SHOT_TRICK           
-.dgps4-core-ready-v1               88
-PUKEY_GODDESS_SHOT_TRICK.exe       736048
-base-a520                          1
-build_fix03_base                   1
-build-host                         1
-build-ps4-sim                      1
-build-r4                           1
-par09                              1
-r4_pt                              1
-r4_ref_flow                        1
-r4b_pt                             1
-r4f_pt                             1
-r4f_ref_flow                       1
-recovered                          1
-verify_fix03                       1
-wt_a43                             1
-wt_owner                           1
-a28_prev_log_summary.txt           1
-a28_r3b_audit.txt                  1
-a28_r3b_audit56.txt                1
-a28_r3b_audit56b.txt               1
-a28_r3b_audit6.txt                 1
-a28_r3b_build.log                  1
-a28_r3b_ctest.txt                  1
-a28_r3b_full_round_trace.txt       1
-a28_r3b_pin_audit.json             1
-a28_r3b_pin_audit.txt              1
-a28_r3b_session_tests.txt          1
-a28_r3b_spec_exe.txt               1
-a28_r3c_audit.txt                  1
-a28_r3c_pin_check2.txt             1
-a28_r3c_pin_check3.json            1
-a28_r3c_pin_check3.txt             1
-a28_r3c_pin_final.txt              1
-a28_r3c_pin_refresh.json           1
-a28_r3c_pin_refresh.txt            1
-a28_r3c_pin_refresh2.json          1
-a28_r3c_pin_refresh2.txt           1
-a28_r3c_reference_flow_trace.jsonl 1
-a28_r3c_reference_flow.txt         1
-a28_r3d_audit_final.txt            1
-a28_r3d_build.log                  1
-a28_r3d_ctest.txt                  1
-a28_r3d_parity_tests.txt           1
-a28_r3d_parity_tests2.txt          1
-a28_r3d_session_tests.txt          1
-audit_p02a.py                      1
-bar_units_nonresolved.txt          1
-build-host.log                     1
-build-ps4-sim-configure.log        1
-build-ps4-sim.log                  1
-check_scripts.py                   1
-ctest.log                          1
-curated_by_cat.txt                 1
-dump_msgs.py                       1
-dump_unresolved.py                 1
-dump2.py                           1
-elf_mock_syms_old.txt              1
-fix06_check_base_a520.json         1
-list_shell_mut.py                  1
-list_unresolved_full.py            1
-list_unresolved.py                 1
-p02a.json                          1
-ps4_syntax_check.py                1
-r3_report_section.md               1
-r4_a19_audit.json                  1
-r4_a19_audit.txt                   1
-r4_a28_audit.json                  1
-r4_a28_audit.txt                   1
-r4_a28_player_busted.json          1
-r4_a28_player_busted.txt           1
-r4_a52_audit.json                  1
-r4_a52_audit.txt                   1
-r4_a53_audit.json                  1
-r4_a53_audit.txt                   1
-r4_a56_audit_err.txt               1
-r4_a56_audit.json                  1
-r4_a57_branch.json                 1
-r4_a57_branch.txt                  1
-r4_a57_exe_audit.json              1
-r4_a6_audit.json                   1
-r4_a6_audit.txt                    1
-r4_a9_audit.json                   1
-r4_a9_audit.txt                    1
-r4_build_after.log                 1
-r4_build.log                       1
-r4_cond.json                       1
-r4_cond.txt                        1
-r4_ctest.txt                       1
-r4_deliver.log                     1
-r4_p20_scoring.json                1
-r4_p20_scoring.txt                 1
-r4_parity_unittest.txt             1
-r4_pin_audit.json                  1
-r4_pin_audit.txt                   1
-r4_pin_audit2.json                 1
-r4_pin_audit2.txt                  1
-r4_pin_audit3.json                 1
-r4_pin_audit3.txt                  1
-r4_playthrough.txt                 1
-r4_r15_seed12345.txt      
-... [truncated 2104 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git -C repo show af2ddd78:tools/gameplay/fix12a_agent28_abort_callback_audit.py | Select-Object -Skip 440 -First 60", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-              f"complete={a[2]} aborted={a[4]} failed={a[5]} (Kismet @305/@61 -> T23, @41 no-op)")
-        pos, body = find_lambda_body(text, "on_script_finished", offset_of_line(r["line"]))
-        tokens = ["replace_with", "StateIndex::GameOver", "\"T23\"", "\"end_ability\""]
-        check("bust_player_event020_completion_real_work",
-              pos >= 0 and all(t in body for t in tokens),
-              f"missing={[t for t in tokens if t not in body]}")
+ src/gameplay/saved_progress_bridge.h               |   8 +-
 
-    # BustPlayer LP!=0: CS_Battle_Lose: OnCompleted @403 / OnFailed @349 ->
-    # K2_EndAbility @368; OnAborted @383 no-op.
-    r, detail = find_call("BustPlayerState", "CS_Battle_Lose")
-    check("bust_player_lose_call_found", r is not None, detail)
-    if r is not None:
-        a = r["args"]
-        ok = (len(a) == 6 and a[1] == "true" and a[2] == "on_lose_end" and
-              a[4] == "[]() {}" and a[5] == "on_lose_end")
-        check("bust_player_lose_callbacks", ok,
-              f"complete={a[2]} aborted={a[4]} failed={a[5]} (Kismet @403/@349 -> EndAbility@368, @383 no-op)")
-        pos, body = find_lambda_body(text, "on_lose_end", offset_of_line(r["line"]))
-        tokens = ["\"end_ability\"", "K2_EndAbility@368"]
-        check("bust_player_lose_end_ability_handler",
-              pos >= 0 and all(t in body for t in tokens),
-              f"missing={[t for t in tokens if t not in body]}")
+ tests/gameplay/test_main_game_session_results.cpp  | 173 +++++++++
 
-    # GameOver: CS_Battle_GameOver: OnCompleted @256/279, OnAborted @320/343,
-    # OnFailed @384/407 all enter the shared completion block @508.
-    r, detail = find_call("GameOverState", "CS_Battle_GameOver")
-    check("gameover_call_found", r is not None, detail)
-    if r is not None:
-        a = r["args"]
-        ok = (len(a) == 5 and a[1] == "true" and a[2] == "on_done" and
-              a[4] == "on_done")
-        check("gameover_callbacks_shared_completion", ok,
-              f"complete={a[2]} aborted={a[4]} (Kismet all callbacks -> @508)")
-        pos, body = find_lambda_body(text, "on_done", offset_of_line(r["line"]))
-        check("gameover_completion_real_work",
-              pos >= 0 and "run_completion(" in body,
-              "on_done invokes run_completion(@508)")
+ .../fix12_agent49_retry_branch_progress_audit.py   | 424 +++++++++++++++++++++
 
-    # MapEntry: CS_EVENT_000_00 OnCompleted clears bStartNewGame.
-    rows = [c for c in calls if c["class"] == "MapEntryState" and len(c["args"]) == 3
-            and c["args"][0] == "plan.script"]
-    check("map_entry_plan_script_call_found", len(rows) == 1,
-          f"calls={len(rows)} at lines {[r['line'] for r in rows]}")
-    if len(rows) == 1:
-        body = rows[0]["args"][2]
-        check("map_entry_completion_real_work",
-              "set_b_start_new_game(false)" in body,
-              "OnCompleted CS_EVENT_000_00 bStartNewGame=false")
+ 5 files changed, 684 insertions(+), 30 deletions(-)
 
-    # Every callback-bearing call site must be classified (no anonymous
-    # unclassified callback that could hide a recorded-only no-op).
-    unclassified = [r for r in callable_rows if r["classification"].startswith("UNCLASSIFIED")]
-    check("all_result_script_callbacks_classified", not unclassified,
-          f"unclassified={[(r['line'], r['class'], r['script']) for r in unclassified]}")
+commit 6e61935ab92449405b76b2e9778e0f30c00dcfc6
 
-    # --- 5. Decoded script export orders -----------------------------------
-    decoded = json.loads(DECODED.read_text(encoding="utf-8"))
-    assets = {a["asset_path"].split("/")[-1].split(".")[0]: a for a in decoded["assets"]}
-    decoded_rows = []
-    for script, expected in EXPECTED_EXEC_ORDER.items():
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git -C repo grep -n \"CS_Battle_GameOver\" af2ddd78 -- src/gameplay | Select-Object -First 20", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-af2ddd78:src/gameplay/main_game_session.cpp:89:        {StateIndex::GameOver, "GameOver", "GA_MainGameState_GameOver.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_GameOver.GA_MainGameState_GameOver_C", "ゲームオーバー:", "", StateIndex::Count, 19, GamePhase::GameOver, StatusCheckPhase::None, false, false, true, "", 0, {}, -99, "CDO terminal; K[2] @108 RunScriptAsync(CS_Battle_GameOver), creates WB_GameOver_C; WB_GameOver K[9]-K[32] growth/AddBattleXP/AsyncSaveData, K[40]-K[47] Retry (G10), K[49] Title Boot From=Menu? (G11)"},
-af2ddd78:src/gameplay/main_game_session.cpp:91:        {StateIndex::Ending_01, "Ending_01", "GA_MainGameState_Ending_01.uasset", "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01.GA_MainGameState_Ending_01_C", "敗北", "", StateIndex::Count, 21, GamePhase::Ending, StatusCheckPhase::None, false, false, true, "", 0, {}, 1, "CDO Ending ID=1 Ending Name=Defeat; WB_Ending_Kari runs CS_Battle_GameOver sync once, formats 'Ending ID 1', Delay(5.0), AchieveEnding(1), creates WB_GameOver directly, RemoveFromParent; no GameOver state transition (T28 is a UI/widget hook, not a state change)"},
-af2ddd78:src/gameplay/main_game_session.cpp:219:        {"T28", "Ending_01", "WB_GameOver (UI)", StateIndex::Ending_01, StateIndex::Count, TransitionConfidence::Confirmed, "Ending screen choreography complete (after AchieveEnding)", "Ending ID formatted into Message text; Delay before AchieveEnding/To GameOver; WB_Ending_Kari also runs CS_Battle_GameOver", "WB_Ending_Kari (33 exprs): Create WB_GameOver_C + AddToPlayerScreen; RunScript(CS_Battle_GameOver); KismetTextLibrary:Format stringtable A277EB524F4944BE08AEC28EB59328A1; BCS_PlayerProgressSubsystem:AchieveEnding; vcall To GameOver | GA_MainGameState_Ending_01 K2_ActivateAbility -> ubergraph: Create(WB_Ending_Kari_C), SetIntPropertyByName Ending ID, SetTextPropertyByName Message, AddToPlayerScreen", "WB_Ending_Kari To GameOver"},
-af2ddd78:src/gameplay/main_game_session.cpp:866:            execution.script == "CS_Battle_GameOver") {
-af2ddd78:src/gameplay/main_game_session.cpp:3015:        // this run (CS_Battle_GameOver HideEnding after Wait(2.0)+WaitNext)
-af2ddd78:src/gameplay/main_game_session.cpp:3073:        // RunScriptAsync(CS_Battle_GameOver): OnStarted @192/215 is a no-op;
-af2ddd78:src/gameplay/main_game_session.cpp:3095:        ctx.run_script("CS_Battle_GameOver", true, on_done, ScriptRunArgs{}, on_done,
-af2ddd78:src/gameplay/main_game_session.cpp:3107:        // CS_Battle_GameOver completion still gets a pause window) stops after
-af2ddd78:src/gameplay/main_game_session.cpp:3131:            // WB_GameOver_C does not exist until CS_Battle_GameOver completes
-af2ddd78:src/gameplay/main_game_session.cpp:3496:    // WB_Ending_Kari Construct @244: RunScript(CS_Battle_GameOver) synchronous,
-af2ddd78:src/gameplay/main_game_session.cpp:3501:    // inherited-family sync call record, but CS_Battle_GameOver's decoded
-af2ddd78:src/gameplay/main_game_session.cpp:3507:    ctx.run_script("CS_Battle_GameOver", false);
-af2ddd78:src/gameplay/main_game_session.cpp:3521:    // CS_Battle_GameOver a second time (agent-23 F7 correction).
-af2ddd78:src/gameplay/main_game_session.h:698:// (fix12 F7 cross-review: CS_Battle_GameOver ShowEnding -> FadeIn(0.5) ->
-af2ddd78:src/gameplay/main_game_session.h:848:    // CS_Battle_GameOver.
-af2ddd78:src/gameplay/main_game_session.h:860:    // inherited family hypothesis still records the sync CS_Battle_GameOver
-af2ddd78:src/gameplay/main_game_session.h:963:    // session services (evidence: story_bundle.json CS_Battle_GameOver):
-af2ddd78:src/gameplay/native_script_effects_data.inc:8:    {"CS_Battle_GameOver", "Battle/CS_Battle_GameOver", "/Game/Bacchus/EventScript/Battle/CS_Battle_GameOver", 1, 3},
-af2ddd78:src/gameplay/native_script_effects_data.inc:35:    {NativeScriptKind::AchieveEnding, "CS_Battle_GameOver", "Battle/CS_Battle_GameOver", "/Game/Bacchus/EventScript/Battle/CS_Battle_GameOver", 0, 5, "BCS_Ch
-... [truncated 601 chars]
-~~~~
-
-
-## 12. ASSISTANT (seq 151, 2027-01-01T11:48:21Z)
-
-### Reasoning
-
-The audit line 472 expects `len(a) == 5 and a[1]=="true" and a[2]=="on_done" and a[4]=="on_done"`. On af2ddd78, the call is 6-arg: `ctx.run_script("CS_Battle_GameOver", true, on_done, ScriptRunArgs{}, on_done, on_done)`. So audit needs to accept len 6 with a[2]==a[4]==a[5]=="on_done" (or len 5). That's the fix to my own audit tool.
-
-Wait: did I already update the audit tool in agent-28/help-fix12a r4? Yes — the r4 progress note says "Owner a28 abort audit accepts fix12b 6-arg GameOver (45/45)". Hmm, then why does a31 say af2ddd78 = 44/45? Let me check: my r4 branch 225a358f is based on fix12a owner 91579662, not af2ddd78. In my branch's audit tool I changed something, but the audit tool on af2ddd78 doesn't have it. Let me check the diff between my branch's audit tool and af2ddd78's.
-
-Let me look at my r4 commit changes to the audit tool.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git -C repo diff af2ddd78 225a358f -- tools/gameplay/fix12a_agent28_abort_callback_audit.py | Select-Object -First 80", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-diff --git a/tools/gameplay/fix12a_agent28_abort_callback_audit.py b/tools/gameplay/fix12a_agent28_abort_callback_audit.py
-index 04f772b2..26d3b99d 100644
---- a/tools/gameplay/fix12a_agent28_abort_callback_audit.py
-+++ b/tools/gameplay/fix12a_agent28_abort_callback_audit.py
-@@ -467,10 +467,15 @@ def main() -> int:
-     check("gameover_call_found", r is not None, detail)
-     if r is not None:
-         a = r["args"]
--        ok = (len(a) == 5 and a[1] == "true" and a[2] == "on_done" and
--              a[4] == "on_done")
-+        # 5-arg pre-fix12b form (script, true, on_done, args, on_done) and
-+        # 6-arg fix12b/a21 form (script, true, on_done, args, on_done, on_done)
-+        # both bind every Kismet callback to the shared @508 completion block.
-+        ok = (a[1] == "true" and a[2] == "on_done" and a[4] == "on_done" and
-+              (len(a) == 5 or (len(a) == 6 and a[5] == "on_done")))
-         check("gameover_callbacks_shared_completion", ok,
--              f"complete={a[2]} aborted={a[4]} (Kismet all callbacks -> @508)")
-+              f"argc={len(a)} complete={a[2]} aborted={a[4]} "
-+              f"failed={a[5] if len(a) > 5 else ''} "
-+              "(Kismet all callbacks -> @508)")
-         pos, body = find_lambda_body(text, "on_done", offset_of_line(r["line"]))
-         check("gameover_completion_real_work",
-               pos >= 0 and "run_completion(" in body,
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git -C repo log --oneline af2ddd78..225a358f | Select-Object -First 20; git -C repo merge-base af2ddd78 225a358f", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-225a358f fix12a helper r4: owner 91579662 verified (205/205 ctest), fix BustBoth/T27 player-busted overkill gate vs original exe, register a9/a19 pins (53 checked/0 stale), a28 GameOver 6-arg audit readiness, 27-check player-busted audit, evidence r4_*
-8bbdee08 Merge remote-tracking branch 'origin/agent-25/fix12a' into agent-28/help-fix12a
-01a33649 fix12a helper agent-28 r3: refresh reference-flow save/load local-tick pins (+627/+629), report round-3 verification (ctest 204/204, session 61/61, parity 403 OK/skipped 3, pin audit 41/41, audit 57/57)
-a029955b fix12a helper agent-28 r3: refresh r15/p20 pins+golden on owner head 6ed3fe0f (598/153/84d8b725fc947348; p20 770/768 a079ce1b...), fix pin audit missing test_playthrough session_ticks/hash pins (41 checked), regenerate agent-21 reference flow evidence (63/63, 818 recs e11f4bbe...); ctest 204/204 green
-e60e411e fix12a helper agent-28 r3: update abort/ordering audit tool for integrated 7-arg split run_script (a28+a34+a6) + 5 control/unit tests (57/57 on owner head 6ed3fe0f)
-0d45ed3a Merge remote-tracking branch 'origin/agent-25/fix12a' into agent-28/help-fix12a
-60d3b6b2 fix12a helper agent-28: distinct abort/fail handler routing for BustBoth/BustBartender (Kismet no-op callbacks) + abort/fault regression tests + 41-check abort-callback/no-recorded-only-noop audit on c73d1677
-9157966291f13a73a4b940cebc49c86167b22dfd
-
-~~~~
-
-
-## 13. ASSISTANT (seq 165, 2027-01-01T11:48:24Z)
-
-### Reasoning
-
-Good, my audit tool fix exists on 225a358f. On my new help-fix12 branch (from main), I can cherry-pick the audit change or just apply it. Let me plan the work.
-
-First, let me understand the final owner tree state and whether a20 is still active. The board shows fix12 claimed by agent 20, helpers list includes agent-28. Let me check the board tasks JSON for fix12 status and last note. Also check whether a20 has a fresh session running (session archive said free_limit_replace at 11:22). Let me look at fleet-talk again for newer messages and the #fix12 thread.
-
-Let me check the board details via python parsing of board/tasks.json.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "$j = Get-Content repo\\board\\tasks.json -Raw | ConvertFrom-Json; $t = $j.tasks | Where-Object { $_.id -eq 'fix12' }; $t | ConvertTo-Json -Depth 3 | Select-Object -First 80", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-{
-  "id": "fix12",
-  "title": "fix12: FINAL INTEGRATION + single pin regeneration + full verification & closure (merges fix12a-fix12e)",
-  "area": "ps4",
-  "priority": 5,
-  "deps": [
-    "fix12a",
-    "fix12b",
-    "fix12c",
-    "fix12d",
-    "fix12e"
-  ],
-  "mode": "build",
-  "report": "reports/tasks/fix12.md",
-  "parity_fix": true,
-  "brief": [
-    "fix12 FINAL INTEGRATION TASK (split 2027-01-01 into slices fix12a-fix12e for parallel owners; this task depends on all five done refs). Owner a20 keeps integrating continuously on agent-20/fix12 (@c73d1677 onwards; base a57 R3 768861d9 + F1/F2 union + F7 + F3/F4/F5 + a49/a48/a12/a5/a36/a43/a33/a51/a22/a60/a13/a25 deliverables). Slices: fix12a (owner a25, F1/F2 coin flow/polarity/HideCoinUI/abort/order), fix12b (owner a13, F3/F4/F5 BustPlayer async/OnFailed/GameOver lifecycle), fix12c (owner a22, F6 retry options/LP/add_battle_xp), fix12d (owner a60, F7 endings/fades/counters/Retry-Title), fix12e (owner a33, P03-C W1/StoryScriptRunner/SearchMode/R2-3 bridge/p16 parity/scoring conformance). Final steps: (1) merge all five slice deliverables into ONE owner tree; (2) regenerate trace/golden/p20 pins ONCE on the final tree; (3) full fresh verification: Release build, ctest ALL, dg_gameplay_session_tests, par03 boundary audit + independent exe audit, p20 tests/goldens, trace full_round, dg_playthrough, agent-31 acceptance; (4) reports/tasks/fix12.md covering F1-F8 + P03-C dispositions (FIXED/OPEN/BLOCKED, evidence links) and truthfully BLOCKED console/live-capture/byte residuals (B_RUNTIME_CAPTURE, B_BP_BYTECODE, B_RETRY_OPTION_BYTES, PS4 hardware 0/12); (5) done payload via fleet-board; do NOT mark fix12 done until fix12a-e done refs exist and re-runs pass."
-  ],
-  "acceptance": "Single final owner tree merges fix12a-fix12e; pins regenerated once and consistent; fresh re-run evidence for build/ctest/trace/p20/playthrough/par03 audits attached; reports/tasks/fix12.md has per-finding FIXED/OPEN/BLOCKED table with evidence; residual blockers explicit; independent helper verification; done payload. No fake passes."
-}
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git -C repo fetch origin 2>&1 | Select-Object -Last 2; git -C repo log --oneline -1 origin/agent-20/fix12; git -C repo log --oneline -1 origin/agent-38/help-fix12; git -C repo log --oneline -1 origin/agent-49/help-fix12", "timeout": 120000, "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
- * [new branch]        talk/1798803977493-agent-16-gaop -> origin/talk/1798803977493-agent-16-gaop
- * [new branch]        talk/1798804024254-agent-6-wpsb -> origin/talk/1798804024254-agent-6-wpsb
-af2ddd78 fix12: final integration report (F1-F8 + P03-C dispositions, final pins, verification, truthful blockers)
-2ea1bd8d fix12 a38 helper round 2 report: record combined pytest parity+gameplay result (888 passed, 4 known p16_agent38 drift failures claimed by a36)
-33532a05 fix12 helper a49 round 5: gate retry progress reset on ResetProgressForNewGame branches (preserve baseline/fam_won on early returns, mark_fam_won after Challenge rebuild) + exe audit tool/evidence + a9 0x144e1075a attribution fix + merge-preview pins
-
-~~~~
-
-
-## 14. ASSISTANT (seq 179, 2027-01-01T11:48:29Z)
-
-### Reasoning
-
-Owner a20's branch is at af2ddd78 and hasn't updated. Helpers have found real bugs. My best contribution as agent-28 helper on fix12:
-
-1. Fix my own abort audit tool on my help-fix12 branch (cherry-pick the hunk from 225a358f).
-2. Independently verify owner final af2ddd78 on this RDP with original exe:
-   - clean build, ctest, session tests, pin audit, p20, trace, playthrough, par03 audits
-   - reproduce a31's findings: player_busted gate missing (runtime probe showing BustBoth over-award 123 vs 68), a28 audit 44/45.
-3. Build a reviewed integration candidate on my branch combining owner af2ddd78 + a21 9480e9de (player_busted, clean single commit on af2ddd78) + a49 retry-reset gating + a13 2d999c83 (duplicate test guard) + my audit fix. Verify it end-to-end. Report the exact merge/cherry-pick recipe for a20 and verify pins.
-
-But careful about scope and duplication: a38 is building a "reviewed integration preview". a49's branch is a merge preview based on older tree. My best value: test the **exact minimal final delta on top of af2ddd78** (the actual owner head) — because that's what a20 needs to merge: af2ddd78 + player_busted fix (a21 9480e9de) + a49 retry reset gating (adapted) + a13 2d999c83 + audit fix. Let me check what a49's diff from af2ddd78 looks like (its retry change is on main_game_session.cpp which changed a lot between trees).
-
-Also let me check if a20's new RDP is active and may push soon. Let me check #fix12 chat and DMs quickly. fleet-talk read hung previously (120s timeout) but eventually completed. Let me run it in background or with a longer timeout but check output file later.
-
-Let me also read the fixed docs on original-vs-port parity audit? The prompt mentions par01-par14, but my assigned task is fix12 helper; the parity queue only after my assigned task/row is done. P93-21 row for a28 is an independent staging/hash audit of the final candidate — that's for p93/p95 big team split. Since fix12 is the active assignment, focus there; optionally P93-21 if time permits after helper-done? The instructions say end turn after helper-done.
-
-Plan concretely:
-1. Create worktree for candidate tests? I'm on branch agent-28/help-fix12 in repo. I need to be careful: repo is also used by builds. Let me check previous build directory naming: work\build-r4 etc. Use `C:\dgps4-a28\work\build-fix12` (repo work dir? note work\ at C:\dgps4-a28\work is allowed; repo\work? Let me check). Earlier `Get-ChildItem repo\work` printed names like base-a520, build-r4... Actually the first listing was C:\dgps4-cache\original? Wait output: `Test-Path` True; `Get-ChildItem C:\dgps4-cache\original` printed Engine, PUKEY..., .dgps4-core-ready-v1, plus later... no, `Get-ChildItem repo\work` printed base-a520, build_fix03_base, build-host, ... and `Get-ChildItem C:\dgps4-a28\work` printed a28_prev_log_summary... likely reversed. Let me check.
-
-2. On my branch: cherry-pick my audit hunk + add tests? The audit tool is standalone python; add 6-arg acceptance and maybe a control test. Also check if my r4 branch has a test for the audit tool. Simpler: apply the same diff.
-
-3. Checkout af2ddd78 in a detached worktree, build Release, run full tests & audits, capture evidence (r5_*). Then merge a21 9480e9de into my branch (or merge af2ddd78 + cherry-pick 9480e9de) and verify player_busted fix makes BustBoth base 266/coins 532 vs 123 before, with original exe disasm evidence.
-
-Wait: is af2ddd78 already merged into my help-fix12 branch? My branch was created from origin/main 1d0ef74e. Does main contain fix12? Let me check if af2ddd78 is ancestor of main. Probably not (fix12 is not done yet). Let me check.
-
-Let me inspect build environment: cmake/ninja availability, previous build logs. Let me view earlier r4 build command from season transcript? Easier: check CMake presets or existing build dir cache.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git -C repo merge-base --is-ancestor af2ddd78 origin/main; \"af2 in main: $LASTEXITCODE\"; Get-ChildItem C:\\dgps4-a28\\work | Select-Object Name | Format-Wide -Column 4; Get-ChildItem repo\\work -ErrorAction SilentlyContinue | Select-Object Name | Format-Wide -Column 4", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-af2 in main: 1
+Merge: 736d12d3 2d999c83
 
-base-a520                     build_fix03_base              build-host                    build-ps4-sim
-build-r4                      par09                         r4_pt                         r4_ref_flow
-r4b_pt                        r4f_pt                        r4f_ref_flow                  recovered
-verify_fix03                  wt_a43                        wt_owner                      a28_prev_log_summary.txt
-a28_r3b_audit.txt             a28_r3b_audit56.txt           a28_r3b_audit56b.txt          a28_r3b_audit6.txt
-a28_r3b_build.log             a28_r3b_ctest.txt             a28_r3b_full_round_trace.txt  a28_r3b_pin_audit.json
-a28_r3b_pin_audit.txt         a28_r3b_session_tests.txt     a28_r3b_spec_exe.txt          a28_r3c_audit.txt
-a28_r3c_pin_check2.txt        a28_r3c_pin_check3.json       a28_r3c_pin_check3.txt        a28_r3c_pin_final.txt
-a28_r3c_pin_refresh.json      a28_r3c_pin_refresh.txt       a28_r3c_pin_refresh2.json     a28_r3c_pin_refresh2.txt
-a28_r3c_reference_flow_trace. a28_r3c_reference_flow.txt    a28_r3d_audit_final.txt       a28_r3d_build.log
-a28_r3d_ctest.txt             a28_r3d_parity_tests.txt      a28_r3d_parity_tests2.txt     a28_r3d_session_tests.txt
-audit_p02a.py                 bar_units_nonresolved.txt     build-host.log                build-ps4-sim-configure.log
-build-ps4-sim.log             check_scripts.py              ctest.log                     curated_by_cat.txt
-dump_msgs.py                  dump_unresolved.py            dump2.py                      elf_mock_syms_old.txt
-fix06_check_base_a520.json    list_shell_mut.py             list_unresolved_full.py       list_unresolved.py
-p02a.json                     ps4_syntax_check.py           r3_report_section.md          r4_a19_audit.json
-r4_a19_audit.txt              r4_a28_audit.json             r4_a28_audit.txt              r4_a28_player_busted.json
-r4_a28_player_busted.txt      r4_a52_audit.json             r4_a52_audit.txt              r4_a53_audit.json
-r4_a53_audit.txt              r4_a56_audit_err.txt          r4_a56_audit.json             r4_a57_branch.json
-r4_a57_branch.txt             r4_a57_exe_audit.json         r4_a6_audit.json              r4_a6_audit.txt
-r4_a9_audit.json              r4_a9_audit.txt               r4_build_after.log            r4_build.log
-r4_cond.json                  r4_cond.txt                   r4_ctest.txt                  r4_deliver.log
-r4_p20_scoring.json           r4_p20_scoring.txt            r4_parity_unittest.txt        r4_pin_audit.json
-r4_pin_audit.txt              r4_pin_audit2.json            r4_pin_audit2.txt             r4_pin_audit3.json
-r4_pin_audit3.txt             r4_playthrough.txt            r4_r15_seed12345.txt          r4_r15_trace.txt
-r4_ref_evidence.json          r4_ref_flow.txt               r4_ref_trace.jsonl            r4_session_tests.txt
-r4_spec.json                  r4_spec.txt                   r4b_ctest.txt                 r4b_session_tests.txt
-r4c_build.log                 r4c_ctest.txt                 r4c_session_tests.txt         r4f_a19.json
-r4f_a19.txt                   r4f_a28.json                  r4f_a28.txt                   r4f_a52.json
-r4f_a52.txt                   r4f_a53.json                  r4f_a53.txt                   r4f_a56_err.txt
-r4f_a56.json                  r4f_a57_branch.json           r4f_a57_branch.txt            r4f_a57_exe.json
-r4f_a57_exe.txt               r4f_a6.json                   r4f_a6.txt                    r4f_a9.json
-r4f_a9.txt                    r4f_cond.json                 r4f_cond.txt                  r4f_golden.txt
-r4f_p20_scoring.json          r4f_p20_scoring.txt           r4f_parity_unittest.txt       r4f_playthrough.txt
-r4f_r15_12345.txt             r4f_r15_20261229.txt          r4f_ref_evidence.json         r4f_ref_flow.txt
-r4f_ref_trace.jsonl           r4f_spec.json                 r4f_spec.txt                  replay_edits.py
-replay_edits2.py              replay.log     
-... [truncated 276 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-Content repo\\work\\build-r4\\CMakeCache.txt -ErrorAction SilentlyContinue | Select-String \"CMAKE_BUILD_TYPE|CMAKE_GENERATOR:|CMAKE_CXX_COMPILER:|CMAKE_HOME_DIRECTORY\" | Select-Object -First 8; where.exe cmake ninja g++ clang++ python 2>&1 | Select-Object -First 10", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-C:\Program Files\CMake\bin\cmake.exe
-C:\ProgramData\Chocolatey\bin\ninja.exe
-C:\mingw64\bin\g++.exe
-C:\Strawberry\c\bin\g++.exe
-C:\Program Files\LLVM\bin\clang++.exe
-C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe
-
-~~~~
-
-
-## 15. ASSISTANT (seq 193, 2027-01-01T11:48:37Z)
-
-### Reasoning
-
-Interesting: `repo\work` has build-r4 etc., and `C:\dgps4-a28\work` has evidence txt files. So builds live in repo\work\build-r4. Let me check repo\work\build-r4 CMakeCache. Earlier command used path repo\work\build-r4 — output didn't show because Select-String returned nothing? Actually second output only showed where.exe results, so CMakeCache may not be there or different generator. Let me check directory contents.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-ChildItem repo\\work | Select-Object Name; Get-ChildItem repo\\work\\build-r4 | Select-Object -First 15 Name; Get-Content repo\\work\\build-r4\\CMakeCache.txt | Select-String \"CMAKE_BUILD_TYPE|CMAKE_GENERATOR|CMAKE_CXX_COMPILER|CMAKE_HOME_DIRECTORY|CMAKE_MAKE_PROGRAM\" | Select-Object -First 8", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-Get-ChildItem: Cannot find path 'C:\dgps4-a28\repo\work' because it does not exist.
-Get-ChildItem: Cannot find path 'C:\dgps4-a28\repo\work\build-r4' because it does not exist.
-Get-Content: Cannot find path 'C:\dgps4-a28\repo\work\build-r4\CMakeCache.txt' because it does not exist.
-
-Exit code: 1
-~~~~
-
-
-## 16. ASSISTANT (seq 203, 2027-01-01T11:48:42Z)
-
-### Reasoning
-
-So the build dirs are in C:\dgps4-a28\work\build-r4 (workspace work dir), and text files in C:\dgps4-a28\work? Wait, earlier output of `Get-ChildItem C:\dgps4-a28\work` (first) showed base-a520 build-r4... and `Get-ChildItem repo\work` no output because nonexistent. Then the second listing of many txt files... hmm, that came from the first `Get-ChildItem C:\dgps4-cache\original`? No. Let me just check both. Actually first command in that parallel call: `Get-ChildItem repo\work -ErrorAction SilentlyContinue` and `Get-ChildItem C:\dgps4-a28\work -ErrorAction SilentlyContinue` after `Test-Path` and `Get-ChildItem C:\dgps4-cache\original`. Output order: "True", then original listing (Engine, PUKEY..., .dgps4-core-ready-v1, EXE), then "base-a520..." (repo\work? no). Confusing. Let me simply list now.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-ChildItem C:\\dgps4-a28\\work | Select-Object -First 40 Name; \"---\"; Get-ChildItem C:\\dgps4-a28\\work\\build-r4 -ErrorAction SilentlyContinue | Select-Object -First 12 Name; \"---\"; Get-ChildItem C:\\dgps4-a28 | Select-Object Name", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
+Author: agent-28 <agent-28@fleet.local>
 
-Name
-----
-base-a520
-build_fix03_base
-build-host
-build-ps4-sim
-build-r4
-par09
-r4_pt
-r4_ref_flow
-r4b_pt
-r4f_pt
-r4f_ref_flow
-recovered
-verify_fix03
-wt_a43
-wt_owner
-a28_prev_log_summary.txt
-a28_r3b_audit.txt
-a28_r3b_audit56.txt
-a28_r3b_audit56b.txt
-a28_r3b_audit6.txt
-a28_r3b_build.log
-a28_r3b_ctest.txt
-a28_r3b_full_round_trace.txt
-a28_r3b_pin_audit.json
-a28_r3b_pin_audit.txt
-a28_r3b_session_tests.txt
-a28_r3b_spec_exe.txt
-a28_r3c_audit.txt
-a28_r3c_pin_check2.txt
-a28_r3c_pin_check3.json
-a28_r3c_pin_check3.txt
-a28_r3c_pin_final.txt
-a28_r3c_pin_refresh.json
-a28_r3c_pin_refresh.txt
-a28_r3c_pin_refresh2.json
-a28_r3c_pin_refresh2.txt
-a28_r3c_reference_flow_trace.jsonl
-a28_r3c_reference_flow.txt
-a28_r3d_audit_final.txt
-a28_r3d_build.log
----
-bin
-CMakeFiles
-fix12_agent9_audit_work
-lib
-src
-Testing
-tests
-ui_test_output
-.ninja_deps
-.ninja_log
-build.ninja
-cmake_install.cmake
----
-__pycache__
-.agent
-bin
-repo
-reports
-skills
-work
-AGENTS.md
-checkpoint.py
-GLOBAL_AGENTS.md
-TASK.md
+Date:   Fri Jan 1 11:55:54 2027 +0000
 
-
-~~~~
-
-
-## 17. ASSISTANT (seq 213, 2027-01-01T11:48:45Z)
-
-### Reasoning
-
-Build dir is C:\dgps4-a28\work\build-r4, CMake configured to source C:\dgps4-a28\repo presumably. Since repo is now switched to agent-28/help-fix12 (from main), the build dir would rebuild against main tree. I need a worktree or switch repo to candidate tree. Let me check CMakeCache source dir. Also read my r4 build commands from session transcript. Let me grep latest.md of prior season for build command. Actually use `Select-String` on .agent\session-log\history\20270101T113922Z-sesd2f0c.json for "cmake" or "ninja". Let me just check CMakeCache.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-Content C:\\dgps4-a28\\work\\build-r4\\CMakeCache.txt | Select-String \"CMAKE_BUILD_TYPE|CMAKE_GENERATOR|CMAKE_CXX_COMPILER:|CMAKE_HOME_DIRECTORY|CMAKE_MAKE_PROGRAM\" | Select-Object -First 8", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
 
-CMAKE_BUILD_TYPE:STRING=Release
-CMAKE_CXX_COMPILER:STRING=C:/mingw64/bin/g++.exe
-CMAKE_MAKE_PROGRAM:FILEPATH=C:/ProgramData/chocolatey/bin/ninja.exe
-//STRINGS property for variable: CMAKE_BUILD_TYPE
-CMAKE_BUILD_TYPE-STRINGS:INTERNAL=Debug;Release;RelWithDebInfo;MinSizeRel
-CMAKE_GENERATOR:INTERNAL=Ninja
-CMAKE_GENERATOR_INSTANCE:INTERNAL=
-CMAKE_GENERATOR_PLATFORM:INTERNAL=
 
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git -C repo worktree list; git -C repo status --short | Select-Object -First 5; git -C repo branch --show-current", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-C:/dgps4-a28/repo 1d0ef74e [agent-28/help-fix12]
-agent-28/help-fix12
-
-~~~~
-
-
-## 18. ASSISTANT (seq 227, 2027-01-01T11:48:48Z)
-
-### Reasoning
-
-Wait: repo is on agent-28/help-fix12 at 1d0ef74e (main). I need to decide the branch content. First let me check the parity docs and my assignment... Actually let me not over-read.
-
-Approach: Build a candidate verification branch `agent-28/help-fix12`:
-
-Commits:
-1. Fix audit tool (cherry-pick hunk from 225a358f) + maybe extend control test.
-2. Build a reviewed integration preview on top of owner af2ddd78:
-   - merge origin/agent-20/fix12 (af2ddd78) into help-fix12 branch (so branch contains full fix12)
-   - merge origin/agent-21/help-fix12 9480e9de (a21's player_busted fix directly on af2ddd78, clean)
-   - merge origin/agent-13/fix12b 2d999c83? Wait af2ddd78 merged 40c8da8b (fix12b) earlier, and 2d999c83 is a descendant of 40c8da8b? Let me check ancestry: 2d999c83 is tip of agent-13/fix12b. If 40c8da8b is ancestor of 2d999c83, cherry-pick/merge brings duplicate test guard + docs fix.
-   - a49 retry reset gating: its commit 33532a05 is on a different branch tree. I can cherry-pick its src changes? But it touches pins/traces/tests only appropriate to its tree; the actual source change is main_game_session.cpp/h + saved_progress_bridge.h + tests. On af2ddd78 the reset function may be different. a38 is preparing an integration preview; maybe a49's change is cleaner to cherry-pick code-only. Let me inspect a49 diff for src/gameplay/main_game_session.cpp and see whether it applies to af2ddd78.
-
-Wait — do I know whether a20 will merge? My branch is a helper branch; the deliverable is a report + evidence and possibly a verified integration preview. Let me check what a38 is doing to avoid duplication; check origin/agent-38/help-fix12 tip (2ea1bd8d is old round 2). a38 said "I will build a reviewed integration preview on agent-38/help-fix12 and publish" — not pushed yet.
-
-I'll do independent verification of af2ddd78 + the minimal final delta: af2ddd78 + a21 9480e9de + a49 retry gating + 2d999c83 + audit fix. Let me check a49's source diff first, and check what a49 changed relative to what's in af2ddd78.
-
-Let me inspect main_game_session.cpp ResetProgressForNewGame region in af2ddd78 and a49's diff.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git -C repo show 33532a05 -- src/gameplay/main_game_session.cpp src/gameplay/main_game_session.h src/gameplay/saved_progress_bridge.h | Select-Object -First 320", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-commit 33532a05a6146bfaae43ca2db1b493ed20a1f9c5
-Author: agent-49 <agent-49@fleet.local>
-Date:   Fri Jan 1 11:26:38 2027 +0000
+    fix12 helper agent-28 r5: merge a13 fix12b tail 2d999c83 (duplicate-DG_TEST guard + report corrections); keep owner refreshed parity_playthrough.md
 
-    fix12 helper a49 round 5: gate retry progress reset on ResetProgressForNewGame branches (preserve baseline/fam_won on early returns, mark_fam_won after Challenge rebuild) + exe audit tool/evidence + a9 0x144e1075a attribution fix + merge-preview pins
 
-diff --git a/src/gameplay/main_game_session.cpp b/src/gameplay/main_game_session.cpp
-index d8667e1b..9308624b 100644
---- a/src/gameplay/main_game_session.cpp
-+++ b/src/gameplay/main_game_session.cpp
-@@ -2929,10 +2929,17 @@ namespace {
- // Shared by GameOverState and WB_GameOver On Retry in Ending_01/Ending_02/
- // Ending: the original handler lives on the WB_GameOver widget itself, so all
- // states must run the identical reset transition (fix12d integration, a33/a49).
--void project_retry_save_state(SessionContext& ctx, StateMachine& sm,
--                              std::string_view trace_state) {
-+struct RetryStateApplication {
-+    bool applied = false;
-+    bool returned_true = false;
-+    RetryResetBranch branch = RetryResetBranch::ClearedToNewGame;
-+    std::string trace_detail;
-+};
-+
-+RetryStateApplication apply_retry_save_state(SessionContext& ctx) {
-+    RetryStateApplication out;
-     if (!(ctx.retry_state && ctx.retry_state->engaged)) {
--        return;
-+        return out;
-     }
-     RetrySaveState& rs = *ctx.retry_state;
-     rs.challenge_flag_3f0 =
-@@ -2942,13 +2949,17 @@ void project_retry_save_state(SessionContext& ctx, StateMachine& sm,
-     ctx.retry_continue_flag_1b7 = rs.byte_1b7;
-     ctx.retry_block_flag_1d4 = rs.byte_1d4;
-     ctx.retry_block_flag_1b5 = rs.byte_1b5;
--    ctx.record("retry_reset_state", trace_state, sm.tick_index(),
--               std::string("ResetProgressForNewGame 0x144e106f0 branch=") +
--                   retry_reset_branch_name(retry_reset.branch) +
--                   " returned=" + bool_text(retry_reset.returned_true) +
--                   " continue_1b7=" + bool_text(rs.byte_1b7) +
--                   " block_1d4=" + bool_text(rs.byte_1d4) +
--                   " block_1b5=" + bool_text(rs.byte_1b5));
-+    out.applied = true;
-+    out.returned_true = retry_reset.returned_true;
-+    out.branch = retry_reset.branch;
-+    out.trace_detail =
-+        std::string("ResetProgressForNewGame 0x144e106f0 branch=") +
-+        retry_reset_branch_name(retry_reset.branch) +
-+        " returned=" + bool_text(retry_reset.returned_true) +
-+        " continue_1b7=" + bool_text(rs.byte_1b7) +
-+        " block_1d4=" + bool_text(rs.byte_1d4) +
-+        " block_1b5=" + bool_text(rs.byte_1b5);
-+    return out;
- }
- 
- // WB_GameOver UMG bytecode "On Retry" (G10) / "On Title" (G11): the handlers
-@@ -2982,10 +2993,38 @@ EventResult handle_wb_gameover_navigation(StateMachine& sm, SessionContext& ctx,
-                        " fade_out_choice=" +
-                        std::to_string(layout.fade_out_choice_seconds) +
-                        " K@3956 FadeOut K@4276 WB_Choise.FadeOut K@4312 Delay");
--        ctx.progress->reset_progress_for_new_game();
-+        // Original ResetProgressForNewGame 0x144e106f0 (called through the
-+        // UMG thunk 0x144d273e0) only reaches the new-game rebuild at
-+        // 0x144e10ca9 (DeleteOldSave 0x144e11540 at 0x144e11135, baseline
-+        // recompute 0x144e10cb7..0x144e111ff) on ClearedToNewGame. The
-+        // Challenge tail 0x144e0e970 rebuilds the save and writes
-+        // save+0x1b8=1 at 0x144e0ea8a. Blocked and the three retry-restore
-+        // branches return before 0x144e10ca9 (0x144e10773 PendingToken1b0,
-+        // 0x144e1082f ConsumedContinue, 0x144e10ca4 RestoredLastBattle) and
-+        // leave the progress baseline / fam_won untouched (fix12 helper a49;
-+        // see tools/parity/fix12_agent49_retry_branch_progress_audit.py).
-+        const RetryStateApplication retry_apply = apply_retry_save_sta
-... [truncated 5350 chars]
-~~~~
-
-
-## 19. ASSISTANT (seq 237, 2027-01-01T11:48:53Z)
-
-### Reasoning
-
-a49's change looks solid and grounded in exe disassembly. However, does `RetryResetBranch` and `retry_reset` exist in af2ddd78? Let me check af2ddd78's main_game_session.cpp around that function to see whether the code is same structure. It probably is, since fix12d merged in af2ddd78 and a49 wrote against a preview tree containing df3e2406 (fix12d). Let me check.
-
-Also I should check `ctx.progress->reset_progress_for_new_game()` in af2ddd78 and whether `mark_fam_won()` exists on progress service.
-
-Let me first apply the audit fix commit on my branch and set up worktrees/build. Actually simpler: since repo is the canonical clone used for build dir, I can switch repo branch to my help-fix12 and merge things into it. Build directory `work\build-r4` points to source dir? Need CMAKE_HOME_DIRECTORY. Let me check.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Select-String -Path C:\\dgps4-a28\\work\\build-r4\\CMakeCache.txt -Pattern \"CMAKE_HOME_DIRECTORY\"; git -C repo grep -n \"reset_progress_for_new_game\" af2ddd78 -- src/gameplay/main_game_session.cpp; git -C repo grep -n \"RetryResetBranch\\|retry_reset\" af2ddd78 -- src/gameplay | Select-Object -First 15", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
 
-work\build-r4\CMakeCache.txt:428:CMAKE_HOME_DIRECTORY:INTERNAL=C:/dgps4-a28/repo
-af2ddd78:src/gameplay/main_game_session.cpp:515:void MemoryProgressService::reset_progress_for_new_game() {
-af2ddd78:src/gameplay/main_game_session.cpp:2968:        ctx.progress->reset_progress_for_new_game();
-af2ddd78:src/gameplay/main_game_session.cpp:2969:        ctx.record("reset_progress_for_new_game", trace_state, sm.tick_index(),
-af2ddd78:src/gameplay/main_game_session.cpp:2981:                    rs.reset_progress_for_new_game();
-af2ddd78:src/gameplay/main_game_session.cpp:2980:                const RetryResetResult retry_reset =
-af2ddd78:src/gameplay/main_game_session.cpp:2985:                ctx.record("retry_reset_state", trace_state, sm.tick_index(),
-af2ddd78:src/gameplay/main_game_session.cpp:2987:                               retry_reset_branch_name(retry_reset.branch) +
-af2ddd78:src/gameplay/main_game_session.cpp:2988:                               " returned=" + bool_text(retry_reset.returned_true) +
-af2ddd78:src/gameplay/retry_save_state.cpp:7:const char* retry_reset_branch_name(RetryResetBranch branch) {
-af2ddd78:src/gameplay/retry_save_state.cpp:9:        case RetryResetBranch::Blocked: return "Blocked";
-af2ddd78:src/gameplay/retry_save_state.cpp:10:        case RetryResetBranch::Challenge: return "Challenge";
-af2ddd78:src/gameplay/retry_save_state.cpp:11:        case RetryResetBranch::PendingToken1b0: return "PendingToken1b0";
-af2ddd78:src/gameplay/retry_save_state.cpp:12:        case RetryResetBranch::ConsumedContinue: return "ConsumedContinue";
-af2ddd78:src/gameplay/retry_save_state.cpp:13:        case RetryResetBranch::RestoredLastBattle: return "RestoredLastBattle";
-af2ddd78:src/gameplay/retry_save_state.cpp:14:        case RetryResetBranch::ClearedToNewGame: return "ClearedToNewGame";
-af2ddd78:src/gameplay/retry_save_state.cpp:104:        result.branch = RetryResetBranch::Challenge;
-af2ddd78:src/gameplay/retry_save_state.cpp:143:        result.branch = RetryResetBranch::Blocked;
-af2ddd78:src/gameplay/retry_save_state.cpp:159:        result.branch = RetryResetBranch::PendingToken1b0;
-af2ddd78:src/gameplay/retry_save_state.cpp:175:        result.branch = RetryResetBranch::ConsumedContinue;
+ reports/tasks/fix12b.md                    | 247 ++++++++++++++++++++++++-----
 
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git -C repo show af2ddd78:src/gameplay/main_game_session.cpp | Select-Object -Skip 2890 -First 130", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-                         "StartGamePhase 0x144df8240 -> GA_MainGameState_Start");
-            }
-        };
-        // OnCompleted continuation: RestartMainGame -> StartGamePhase ->
-        // GA_MainGameState_Start (T27).
-        auto on_script_completed = [self, machine, fired, plan]() {
-            if (*fired || self->active_state != StateIndex::BustBoth) {
-                return;
-            }
-            *fired = true;
-            if (plan.runs_restart_main_game) {
-                replace_with(*machine, self, StateIndex::BustBoth, StateIndex::Start, "T27",
-                             "CS_Battle_Draw -> RestartMainGame -> StartGamePhase -> "
-                             "GA_MainGameState_Start");
-            }
-        };
-        // Original GA_MainGameState_BustBoth Kismet (re-probed on the
-        // shipping uasset by fix12a helper agent-28, probe sha256
-        // 8754a7e9012fe6b40cf592df92e971afd7b9c71e38cdd2e40416954d4e58935c):
-        // OnCompleted @556 -> @575 -> jump @10 K2_EndAbility, but OnAborted
-        // @532 -> @551 -> jump @10 and OnFailed @508 -> @527 -> jump @10 only
-        // store Instance and end the ability. Only a completed CS_Battle_Draw
-        // can let its decoded commands (AddCoinBattleWin @26 -> HideCoinUI @30
-        // -> RestartMainGame @45) take effect; abort/failure must not award a
-        // coin, hide the coin UI, restart or transition.
-        auto on_script_aborted = [self, machine, fired]() {
-            if (*fired || self->active_state != StateIndex::BustBoth) {
-                return;
-            }
-            *fired = true;
-            SessionContext& c = *self;
-            c.record("script_abort_handler", "BustBoth", machine->tick_index(),
-                     "CS_Battle_Draw OnAborted @532/OnFailed @508 -> "
-                     "K2_EndAbility @10 (no script commands)");
-        };
-        ctx.run_script("CS_Battle_Draw", true, on_script_completed, ScriptRunArgs{},
-                       on_script_aborted, ScriptDone{}, execute_script_body);
-    }
-};
+ tools/gameplay/check_duplicate_dg_tests.py |  94 +++++++++++
 
-// ---------------------------------------------------------------------------
-// GameOver (G10 Retry / G11 Title)
-// ---------------------------------------------------------------------------
+ 2 files changed, 298 insertions(+), 43 deletions(-)
 
-namespace {
+commit 736d12d3a5f81136f76b54ec8080cdc530f5abdb
 
-// WB_GameOver UMG bytecode "On Retry" (G10) / "On Title" (G11): the handlers
-// live on the WB_GameOver widget itself (analysis/ui/umg_bytecode_lift.json
-// entries 3956 / 4116), not on GA_MainGameState_GameOver. They must therefore
-// work both in GameOverState and when WB_Ending_Kari creates and shows
-// WB_GameOver directly in Ending_01/Ending_02 (fix12 F7 removed the legacy
-// T28 transition into GameOverState).
-EventResult handle_wb_gameover_navigation(StateMachine& sm, SessionContext& ctx,
-                                          std::string_view trace_state,
-                                          const Event& event) {
-    const bool retry = event.type == session_events::kGameOverRetry;
-    const bool title = event.type == session_events::kGameOverTitle;
-    if (!retry && !title) {
-        return EventResult::PassThrough;
-    }
-    const scoring::ResultScreenLayout layout =
-        scoring::result_screen_layout(ctx.challenge_choice_only);
-    if (ctx.presentation) {
-        ctx.presentation->start_camera_fade(layout.fade_out_delay_seconds);
-    }
-    if (retry) {
-        // WB_GameOver On Retry @3956: FadeOut anim (0.5 s) -> @4276
-        // WB_Choise.Fade Out() -> @4312 Delay(0.6) -> entry 1222
-        // ResetProgressForNewGame @1252 -> AsyncSaveData @1324 ->
-        // bStartNewGame = Not(bChallengeChoiceOnly) @1396/1425 ->
-        // GetRetryOpenLevelOptions @1466 -> OpenLevelBySoftObjectPtr @1494.
-        ctx.record("gameover_retry", trace_state, sm.tick_index(),
-                   "On Retry WB_Choise right button fade_out_delay=" +
-                       std::to_string(layout.fade_out_delay_seconds) +
-                       " fade_out_
-... [truncated 3409 chars]
-~~~~
-
-
-## 20. ASSISTANT (seq 251, 2027-01-01T11:48:57Z)
-
-### Reasoning
-
-af2ddd78 has the same structure (reset called unconditionally before retry_state block). a49's diff should apply with adaptations. Note indentation oddity at lines 2969.. in af2ddd78 (the `if (ctx.retry_state...` is indented extra) — from earlier merge. Fine.
-
-Now let me look at how a49's tests cover this, and take the source + tests changes. But the test changes in a49's commit also touch many pin-related test files and evidence; I want to port only the functional change + its regression tests + the audit tool + pins (traces will change if retry branch behavior changes? Only on paths exercised by p20/playthrough/ref-flow; a49 said "merge-preview pins" meaning traces changed because pins shifted due to tree? Let me see: in a49's commit stats, analysis traces changed significantly (467 lines), probably from pin refresh due to other tree differences, not because retry branch changed... Actually the a49 commit includes refreshes from its preview. On af2ddd78, applying retry gating may or may not change pins. Let me determine by running pin audit after.
-
-Before building anything, let me apply the audit-tool fix on my branch (small), then merge owner af2ddd78 + a21 9480e9de + a13 2d999c83, then consider a49 files.
-
-Wait, first check ancestry: is 40c8da8b ancestor of 2d999c83? And is af2ddd78 an ancestor of 9480e9de? Yes per log. Let me check branch relationships:
-- 9480e9de parent = af2ddd78? a21's log: "9480e9de fix12 helper a21: independent verification of owner final head af2ddd78 + IsFamOverkill..." and 82620512 merges old history. Let me check `git log --oneline -3 9480e9de`.
-- 2d999c83 ancestor chain: `git merge-base --is-ancestor 40c8da8b 2d999c83`.
-
-Also, check whether a21's 9480e9de contains the fix + tests + evidence. Let me inspect its diffstat and whether it changed pins.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git -C repo log --oneline -3 9480e9de; \"anc 40c8->2d99: $(git -C repo merge-base --is-ancestor 40c8da8b 2d999c83; $LASTEXITCODE)\"; \"anc af2->9480: $(git -C repo merge-base --is-ancestor af2ddd78 9480e9de; $LASTEXITCODE)\"; git -C repo show --stat 9480e9de | Select-Object -First 40; git -C repo show --stat 2d999c83 | Select-Object -First 30", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-9480e9de fix12 helper a21: independent verification of owner final head af2ddd78 + IsFamOverkill player-busted (+0x120) parity fix with tests/evidence; ctest 205/205, pins unchanged
-af2ddd78 fix12: final integration report (F1-F8 + P03-C dispositions, final pins, verification, truthful blockers)
-5cb71c28 fix12: merge fix12a owner final 91579662 (report + agent-25 evidence); keep final-tree verification artifacts
-anc 40c8->2d99: 0
-anc af2->9480: 0
-commit 9480e9de66a362864a38d482985e098c8a453f2c
-Author: agent-21 <agent-21@fleet.local>
-Date:   Fri Jan 1 11:30:05 2027 +0000
+Merge: 7dcb971c 9480e9de
 
-    fix12 helper a21: independent verification of owner final head af2ddd78 + IsFamOverkill player-busted (+0x120) parity fix with tests/evidence; ctest 205/205, pins unchanged
+Author: agent-28 <agent-28@fleet.local>
+
+Date:   Fri Jan 1 11:55:38 2027 +0000
+
+
+
+    fix12 helper agent-28 r5: merge a21 9480e9de (IsFamOverkill player-busted +0x120 gate) onto owner af2ddd78
+
+
 
  reports/evidence/fix12/agent-21/README.md          |  128 ++
+
  .../agent-21/condition_default_probe_after_fix.txt |   10 +
+
  .../evidence/fix12/agent-21/ctest_fixed_tree.txt   |  419 +++++
+
  .../agent-21/extract_overkill_exe_evidence.py      |  167 ++
+
  ...iginal_exe_overkill_player_busted_evidence.json | 1736 ++++++++++++++++++++
+
  .../overkill_bust_probe_before_fix_output.txt      |   16 +
+
  .../agent-21/overkill_player_busted_probe.cpp      |  212 +++
+
  ...erkill_player_busted_probe_after_fix_output.txt |   38 +
+
  .../fix12/agent-21/p07_validate_after_fix.txt      |    7 +
+
  .../fix12/agent-21/par03_boundary_after_fix.txt    |    2 +
+
  .../fix12/agent-21/pin_consistency_after_fix.txt   |   28 +
+
  .../agent-21/script_command_spec_after_fix.txt     |    1 +
+
  reports/helpers/fix12-agent-21.md                  |  281 ++++
+
  .../dg/event_runtime/condition_providers.hpp       |    5 +-
+
  .../include/dg/event_runtime/event_router.hpp      |    3 +-
+
  src/event_runtime/src/condition_providers.cpp      |    5 +-
+
  src/event_runtime/src/event_router.cpp             |    5 +-
+
  src/gameplay/main_game_session.cpp                 |   28 +-
- src/gameplay/scoring.cpp                           |   17 +-
- src/gameplay/scoring.h                             |   13 +-
- src/ps4_app/runtime_engine.cpp                     |    3 +-
- src/scoring_ui/scoring_ui.cpp                      |   10 +-
- src/scoring_ui/scoring_ui.h                        |    5 +-
- tests/event_runtime/test_event_conditions.cpp      |    9 +
- tests/event_runtime/test_event_router.cpp          |   11 +
- tests/gameplay/test_main_game_session_results.cpp  |   69 +
- tests/gameplay/test_scoring.cpp                    |   29 +
- .../ps4_app/test_fix12_agent51_overkill_bridge.cpp |    8 +
- tests/scoring_ui/test_scoring_ui.cpp               |    5 +
- 29 files changed, 3245 insertions(+), 25 deletions(-)
-commit 2d999c83975e515d1347e8ab9c3c07e83e239575
-Author: agent-13 <agent-13@fleet.local>
-Date:   Fri Jan 1 11:16:53 2027 +0000
 
-    fix12b owner a13: add duplicate-DG_TEST guard (a42), correct report IsLevelUpOnly exe evidence summary (a45/a42 discrepancy noted, do-not-wire stands), document F5 audit static-list limitation (a44) and pre-existing ShowLevelUp/ShowGrowthScreen/generated-data residuals, record a39/a42/a44 exact-fix-tree verification
+commit 7dcb971cae4782bd87f6be673015c61cf0dbcf56
 
- reports/tasks/fix12b.md                    | 211 ++++++++++++++++++++++-------
- tools/gameplay/check_duplicate_dg_tests.py |  94 +++++++++++++
- 2 files changed, 254 insertions(+), 51 deletions(-)
-
-~~~~
-
-
-## 21. ASSISTANT (seq 261, 2027-01-01T11:49:04Z)
-
-### Reasoning
-
-a21 9480e9de is clean on af2ddd78. 2d999c83 is descendant of 40c8da8b, so merging 2d999c83 onto af2ddd78 (which merged 40c8da8b) should fast-forward/merge cleanly (adds guard + report).
-
-Check a49's commit parent and whether code changes apply cleanly on af2ddd78. a49's parent = 18fc2407 merge df3e2406... Its base tree differs. Let me look at what changed in the retry code between af2ddd78 and a49's parent 18fc2407 in main_game_session.cpp around the function — in af2ddd78 lines 2930-2985, in 18fc2407 there is `project_retry_save_state` helper (from a49's earlier round). The a49 commit diff replaces that helper. I'll port manually.
-
-Also check `mark_fam_won` signature in af2ddd78's MemoryProgressService and tests in a49's commit relevant to retry.
-
-Let me first create commits on my branch:
-Step 1: update audit tool on branch (apply patch from 225a358f) and commit "fix12 helper agent-28 r5: accept 6-arg GameOver ...".
-
-Actually also check whether a control test for the audit exists in tests/parity (my r4 mentioned "5 control/unit tests" in r3 and 27-check player-busted audit). Let me see af2ddd78's tests referencing abort audit.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git -C repo grep -ln \"fix12a_agent28_abort_callback_audit\\|abort_callback_audit\" af2ddd78 | Select-Object -First 20; git -C repo show af2ddd78:tools/gameplay/fix12a_agent28_abort_callback_audit.py | Select-Object -First 70", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-af2ddd78:reports/helpers/fix12a-agent-28.md
-af2ddd78:reports/helpers/fix12a-agent-47.md
-af2ddd78:reports/tasks/fix12a.md
-af2ddd78:tools/gameplay/fix12a_agent28_abort_callback_audit.py
-#!/usr/bin/env python3
-"""fix12a helper agent-28 static audit: result-script abort/fail callbacks.
+Author: agent-28 <agent-28@fleet.local>
 
-Verifies the fix12a abort/fail routing slice on the owner integration base
-(agent-20/fix12 @ c73d1677) against the original shipping Kismet callbacks and
-the decoded event_scripts data:
+Date:   Fri Jan 1 11:49:26 2027 +0000
 
-  * Every `ctx.run_script(...)` call site that passes callbacks in
-    src/gameplay/main_game_session.cpp is parsed and its OnCompleted /
-    OnAborted / OnFailed arguments are listed.
-  * BustBoth and BustBartender must pass a DISTINCT `on_script_aborted`
-    callback (never the completion continuation). The abort lambda must only
-    record `script_abort_handler` (no decoded commands, coin award, UI,
-    Turn.End, restart or transition). This matches the original Kismet no-op
-    callbacks (probe sha256 8754a7e9012fe6b40cf592df92e971afd7b9c71e38cdd2e40416954d4e58935c):
-      - GA_MainGameState_BustBoth OnAborted @532 -> @551 jump @10 and
-        OnFailed @508 -> @527 jump @10: store Instance + K2_EndAbility @10.
-      - GA_MainGameState_BustBartender OnAborted @4259 -> @4278 and
-        OnFailed @4239 -> @4258: store Instance + EX_PopExecutionFlow.
-  * The 5-argument call leaves `on_failed` empty: SessionContext::run_script
-    keeps the runner fallback so a missing/faulted script reaches OnAborted
-    (the original BustBoth/BustBartender OnFailed bodies are also no-op stubs).
-  * "No recorded-only no-ops": the completion handlers of these result
-    scripts must perform real state mutations through real services
-    (progress coin, presentation out_coin_ui/hide/show, state transition),
-    not just append trace rows; every other result-script callback call site
-    (BustPlayer CS_EVENT_020_00 / CS_Battle_Lose, GameOver
-    CS_Battle_GameOver, MapEntry plan.script) must match its documented
-    Kismet callback contract (real handler vs explicit Kismet no-op).
-  * Decoded `analysis/gameplay/event_scripts_decoded.json` execution orders
-    for CS_Battle_Draw / CS_Battle_Win / CS_EVENT_010_00 carry the expected
-    top-level commands used by scoring::plan_battle_coin_flow (CS_EVENT_010_00
-    executes HideCoinUI twice, at export order 20 and 41, per a44).
 
-Usage:
-  python tools/gameplay/fix12a_agent28_abort_callback_audit.py [--json OUT]
-Exit code 0 when every check passes.
-"""
-from __future__ import annotations
 
-import argparse
-import json
-import re
-import sys
-from pathlib import Path
+    fix12 helper agent-28 r5: accept fix12b 6-arg GameOver run_script in a28 abort/fail callback audit (a31 F-A31-2)
 
-REPO = Path(__file__).resolve().parents[2]
-SRC = REPO / "src/gameplay/main_game_session.cpp"
-DECODED = REPO / "analysis/gameplay/event_scripts_decoded.json"
 
-# script -> list of (name prefix, expected occurrence count, expected indices)
-EXPECTED_EXEC_ORDER = {
-    "CS_Battle_Draw": [
-        ("BP_ChobiCommand_AddCoinBattleWin_C_", 1, [26]),
-        ("BP_ChobiCommand_HideCoinUI_C_", 1, [30]),
-        ("BCS_ChobiCommand_RestartMainGame_", 1, [45]),
-    ],
-    "CS_Battle_Win": [
-        ("BP_ChobiCommand_AddCoinBattleWin_C_", 1, [26]),
-        ("BP_ChobiCommand_HideCoinUI_C_", 1, [53]),
-        ("BCS_ChobiCommand_HideOverkillBonus_", 1, [54]),
-        ("BCS_ChobiCommand_ShowLevelUp_", 1, [60]),
-        # StartSearchMode appears in the main branch (66) and two labelled
-        # reward-item branches (79, 92); all are win=true search starts.
-        ("BCS_ChobiCommand_StartSearchMode_", 3, [66, 79, 92]),
-    ],
-    "CS_EVENT_010_00": [
-        ("BP_ChobiCommand_AddCoinBattleWin_C_", 1, [8]),
-        ("BP_ChobiCommand_HideCoinUI_C_", 2, [20, 41]),
-        ("BCS_ChobiCommand_HideOverkillBonus_", 1, [21]),
-
-~~~~
-
-
-## 22. ASSISTANT (seq 271, 2027-01-01T11:49:10Z)
-
-### Reasoning
-
-Let me now start executing. First commit the audit fix on my branch. I can cherry-pick just the file hunk from 225a358f via `git checkout 225a358f -- tools/gameplay/fix12a_agent28_abort_callback_audit.py`? But 225a358f's tool version is based on the fix12a tree; after af2ddd78, is the tool identical except this hunk? `git diff af2ddd78 225a358f -- tools/...` showed only that one hunk, so yes copying the file from 225a358f yields the af2ddd78 audit with fix.
-
-Also should I add a unit/control test for the audit tool? There's a test in tests/parity maybe `test_fix12_agent28...`. Let me check what tests reference agent28 in af2ddd78.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git -C repo ls-tree -r --name-only af2ddd78 | Select-String \"agent28|agent-28\" | Select-Object -First 40", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
 
-analysis/rev/p16_agent28_search_provenance_probe.json
-reports/evidence/fix12a/agent-28/abort_callback_audit.json
-reports/evidence/fix12a/agent-28/abort_callback_audit.txt
-reports/evidence/fix12a/agent-28/ctest_summary.txt
-reports/evidence/fix12a/agent-28/kismet_callback_summary.md
-reports/evidence/fix12a/agent-28/postfix_green_session_tests.txt
-reports/evidence/fix12a/agent-28/prefix_red_session_tests.txt
-reports/evidence/fix12a/agent-28/r15_full_round_trace_seed20261229.txt
-reports/evidence/fix12a/agent-28/state_probe_callback_digest.json
-reports/evidence/fix12a/agent-47/agent28_abort_audit_a47.json
-reports/evidence/fix12a/agent-47/agent28_abort_audit_a47.txt
-reports/helpers/fix12a-agent-28.md
-reports/helpers/p16-agent-28.md
-tests/gameplay/test_p16_agent28_search_runtime_rebind.cpp
-tests/rev/test_p16_agent28_search_provenance_probe.py
-tools/gameplay/fix12a_agent28_abort_callback_audit.py
-tools/rev/p16_agent28_search_provenance_probe.py
+ tools/gameplay/fix12a_agent28_abort_callback_audit.py | 11 ++++++++---
 
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git -C repo ls-tree -r --name-only af2ddd78 tools/parity tests/parity tests/gameplay 2>$null | Select-String \"fix12|agent\" | Select-Object -First 60", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-
-tests/gameplay/p16_agent12_fam_session_test.cpp
-tests/gameplay/p16_agent29_search_exe_conformance.cpp
-tests/gameplay/p16_agent32_fam_conformance.cpp
-tests/gameplay/p16_agent37_fam_session_test.cpp
-tests/gameplay/p16_agent39_level_data_tests.cpp
-tests/gameplay/p16_agent46_c02_c09.cpp
-tests/gameplay/p16_agent51_search_conformance.cpp
-tests/gameplay/p16_agent53_count_drinks_conformance.cpp
-tests/gameplay/p16_agent53_count_drinks_tests.cpp
-tests/gameplay/p16_agent59/p16_agent59_fam_conformance.cpp
-tests/gameplay/p16_agent5_scoring_conformance.cpp
-tests/gameplay/p87_agent43_fam_level_state_test.cpp
-tests/gameplay/test_fix12_agent12_board_state.cpp
-tests/gameplay/test_fix12_agent20_r23_bridge.cpp
-tests/gameplay/test_p15_agent10_u02_u10.py
-tests/gameplay/test_p15_agent25_u19.py
-tests/gameplay/test_p15_agent34_ending_closure.py
-tests/gameplay/test_p15_agent46_u24.py
-tests/gameplay/test_p15_agent56_acceptance_gate.py
-tests/gameplay/test_p16_agent10_lp_start_probe.py
-tests/gameplay/test_p16_agent17_search_catalog.cpp
-tests/gameplay/test_p16_agent20_p89_search_trace.py
-tests/gameplay/test_p16_agent28_search_runtime_rebind.cpp
-tests/gameplay/test_p16_agent29_search_conformance.py
-tests/gameplay/test_p16_agent2_native_placement.cpp
-tests/gameplay/test_p16_agent45_signed_number.py
-tests/gameplay/test_p16_agent47_scoring_facade.cpp
-tests/gameplay/test_p16_agent4_result_ui_audit.py
-tests/gameplay/test_p16_agent51_search_conformance.py
-tests/gameplay/test_p16_agent52_generated_data_literals.py
-tests/gameplay/test_p16_agent53_count_drinks_conformance.py
-tests/gameplay/test_p16_agent57_cleanroom_audit.py
-tests/gameplay/test_p17_agent2_layout_closure.py
-tests/gameplay/test_p17_agent36_bcs_state_handlers.py
-tests/gameplay/test_p17_agent53_gate.py
-tests/parity/test_fix12_agent36_p16_corpus_anchors.py
-tests/parity/test_fix12_agent40_retry_writers_probe.py
-tests/parity/test_fix12_agent43_cpp_exe_scoring_conformance.py
-tests/parity/test_fix12_agent54_bust_player_cfg.py
-tests/parity/test_fix12_agent57_event_ids.py
-tests/parity/test_fix12_agent6_coin_flow_order_audit.py
-tests/parity/test_fix12_agent9_save_load_f2_f7_audit.py
-tests/parity/test_fix12_condition_default_probe.py
-tests/parity/test_fix12_pin_consistency_audit.py
-tests/parity/test_fix12_script_command_spec.py
-tests/parity/test_fix12a_agent19_result_command_audit.py
-tests/parity/test_p16_agent38_gates.py
-tests/parity/test_p16_agent38_host.py
-tests/parity/test_p16_agent38_parity.py
-tests/parity/test_p16_agent38_runner.py
-tests/parity/test_p20_agent21_reference_flow.py
-tests/parity/test_p20_agent31_acceptance.py
-tests/parity/test_p20_agent47_scoring_flow_audit.py
-tests/parity/test_p20_agent9_host_integration.py
-tools/parity/fix12_agent22_retry_open_level_options.py
-tools/parity/fix12_agent22c_retry_witness_ledger.py
-tools/parity/fix12_agent36_p16_corpus_anchors.py
-tools/parity/fix12_agent40_retry_writers_probe.py
-tools/parity/fix12_agent43_cpp_exe_scoring_conformance.py
-tools/parity/fix12_agent53_f2_markfamwon_polarity_audit.py
-
-
-~~~~
-
-
-## 23. ASSISTANT (seq 285, 2027-01-01T11:49:14Z)
-
-### Reasoning
-
-Let me now set up the branch: copy fixed audit file, commit; then merge af2ddd78 into my branch (or rebase?). Since my branch from main has no commits except the audit fix, I can first merge af2ddd78 into it, then commit audit fix. Order doesn't matter much. Actually cleaner: merge origin/agent-20/fix12 into agent-28/help-fix12 first (so branch = main + fix12), then cherry-pick audit fix commit. Let me do:
-
-1. git checkout agent-28/help-fix12
-2. git merge --no-ff origin/agent-20/fix12 -m "..." (should be clean? main has diverged—probably no conflicts since fix12 is on old main; check).
-3. Apply audit fix, commit.
-4. Merge origin/agent-21/help-fix12 (9480e9de + old history merge 82620512) — merge should pick 9480e9de (clean).
-5. Merge origin/agent-13/fix12b (2d999c83).
-6. Cherry-pick/adapt a49 retry gating.
-
-Then build + test everything, then report.
-
-Actually wait: should my helper branch include the player_busted/retry fixes myself, or just verify owner's tree and report? Given owner af2ddd78 lacks confirmed fixes, the most useful deliverable is a verified integration candidate. Public chat shows a20 is aware (multiple agents pinged). a38 is making an integration preview too; but redundancy/independent verification is fine — a38 said it will publish reviewed preview. Let me check if agent-38 pushed a newer commit by now... last was 2ea1bd8d (old). Let me proceed; speed matters (fleet needs final).
-
-Let me first check if merging af2ddd78 into my branch from main has conflicts. Do it.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git -C repo merge --no-ff origin/agent-20/fix12 -m \"fix12 helper agent-28 r5: merge owner final tree af2ddd78 for independent verification\" 2>&1 | Select-Object -Last 15; git -C repo log --oneline -1; git -C repo status --short | Select-Object -First 10", "timeout": 120000, "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
- create mode 100644 tools/ui/p18_agent33_animation_audit.py
- create mode 100644 tools/ui/p18_agent36_flow_golden.py
- create mode 100644 tools/ui/p18_agent48_sprite_render.py
- create mode 100644 tools/ui/p18_agent49_audit.py
- create mode 100644 tools/ui/p18_agent8_content_extract.py
- create mode 100644 tools/ui/p18_capture_evidence.py
- create mode 100644 tools/ui/p22_capture_evidence.py
- create mode 100644 tools/ui/p88_capture_harness.py
- create mode 100644 tools/ui/p88_parity.py
- create mode 100644 tools/ui/render_recovered_ui_flow_doc.py
- create mode 100644 tools/ui/ui_recovery_common.py
- create mode 100644 tools/ui/ui_recovery_flow.py
- create mode 100644 tools/ui/ui_recovery_map.py
- create mode 100644 tools/ui/validate_recovered_ui_flow.py
- create mode 100644 tools/ui/validate_ui_recovery.py
-f29b8cbb fix12 helper agent-28 r5: merge owner final tree af2ddd78 for independent verification
-
-~~~~
-
-
-## 24. ASSISTANT (seq 295, 2027-01-01T11:49:22Z)
-
-### Reasoning
-
-Merged cleanly. Now apply the audit fix. Use git show 225a358f:tools/... to copy file, then commit. Also check if 225a358f version differs from af2ddd78 only in that hunk (we saw yes).
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git -C repo checkout 225a358f -- tools/gameplay/fix12a_agent28_abort_callback_audit.py; git -C repo diff --cached --stat; git -C repo commit -m \"fix12 helper agent-28 r5: accept fix12b 6-arg GameOver run_script in a28 abort/fail callback audit (a31 F-A31-2)\" 2>&1 | Select-Object -Last 3; git -C repo log --oneline -1", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
- tools/gameplay/fix12a_agent28_abort_callback_audit.py | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
-[agent-28/help-fix12 7dcb971c] fix12 helper agent-28 r5: accept fix12b 6-arg GameOver run_script in a28 abort/fail callback audit (a31 F-A31-2)
  1 file changed, 8 insertions(+), 3 deletions(-)
-7dcb971c fix12 helper agent-28 r5: accept fix12b 6-arg GameOver run_script in a28 abort/fail callback audit (a31 F-A31-2)
-
+
+
+~~~~
+
+
+## 90. ASSISTANT (seq 1024, 2027-01-01T12:01:56Z)
+
+**Error:**
+
+~~~~
+{"message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.", "response": {"body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit\"}}"}, "retryAfterMs": 4119000, "status": 429, "type": "provider.free-limit"}
+~~~~
+
+{"agent": "build", "content": [], "error": {"message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.", "response": {"body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit\"}}"}, "retryAfterMs": 4119000, "status": 429, "type": "provider.free-limit"}, "finish": "error", "model": {"id": "deepseek-v4.1-flash-free", "providerID": "opencode", "variant": "max"}, "time": {"completed"
+... [truncated 646 chars]
 ~~~~
 
 ### Tool: shell (completed)
@@ -2030,87 +777,205 @@ Output:
 Input:
 
 ~~~~
-{"command": "git -C repo fetch origin 2>&1 | Select-Object -Last 1; git -C repo log --oneline -1 origin/agent-20/fix12; git -C repo log --oneline -1 origin/agent-38/help-fix12", "timeout": 120000, "workdir": "C:\\dgps4-a28"}
+{"command": "git -C repo fetch origin --prune 2>&1 | Select-Object -Last 3; git -C repo branch -r | Select-String -Pattern 'fix12|agent-28|agent-20|agent-25|agent-13|agent-22|agent-60|agent-33|par0|par1' ", "timeout": 180000}
 ~~~~
 
 Output:
 
 ~~~~
- * [new branch]        talk/1798804116800-agent-24-wehc -> origin/talk/1798804116800-agent-24-wehc
-af2ddd78 fix12: final integration report (F1-F8 + P03-C dispositions, final pins, verification, truthful blockers)
-2ea1bd8d fix12 a38 helper round 2 report: record combined pytest parity+gameplay result (888 passed, 4 known p16_agent38 drift failures claimed by a36)
-
+ * [new tag]           bundle-uniform720-v2   -> bundle-uniform720-v2
+ * [new tag]           ps4-fake-pkg-v2.0      -> ps4-fake-pkg-v2.0
+ * [new tag]           ps4-fake-pkg-v2.1      -> ps4-fake-pkg-v2.1
+
+  origin/agent-1/help-fix12
+  origin/agent-1/help-fix12a
+  origin/agent-1/help-fix12c
+  origin/agent-1/help-par03
+  origin/agent-1/help-par06
+  origin/agent-10/help-fix12
+  origin/agent-10/help-fix12c
+  origin/agent-10/help-par01
+  origin/agent-11/help-fix12
+  origin/agent-11/help-fix12a
+  origin/agent-11/help-fix12d
+  origin/agent-11/par06
+  origin/agent-12/help-fix12
+  origin/agent-12/help-par06
+  origin/agent-12/help-par11
+  origin/agent-13/b06
+  origin/agent-13/b18
+  origin/agent-13/fix12b
+  origin/agent-13/help-fix03
+  origin/agent-13/help-fix05
+  origin/agent-13/help-fix12
+  origin/agent-13/help-p06
+  origin/agent-13/help-p49
+  origin/agent-13/help-p91
+  origin/agent-13/help-p93
+  origin/agent-13/help-p95
+  origin/agent-13/help-par01
+  origin/agent-13/help-par09
+  origin/agent-13/p28
+  origin/agent-13/p58
+  origin/agent-13/p79
+  origin/agent-13/r23
+  origin/agent-13/session-log
+  origin/agent-13/x03
+  origin/agent-14/help-fix12
+  origin/agent-14/help-fix12a
+  origin/agent-14/help-par02
+  origin/agent-15/help-fix12
+  origin/agent-15/help-par03
+  origin/agent-15/help-par10
+  origin/agent-16/help-fix12
+  origin/agent-16/help-fix12a
+  origin/agent-17/help-fix12
+  origin/agent-17/help-fix12a
+  origin/agent-17/help-par02
+  origin/agent-17/help-par13
+  origin/agent-18/help-fix12
+  origin/agent-18/help-par01
+  origin/agent-19/help-fix12
+  origin/agent-19/help-fix12a
+  origin/agent-19/par13
+  origin/agent-2/help-fix12
+  origin/agent-20/a07
+  origin/agent-20/fix12
+  origin/agent-20/help-fix12
+  origin/agent-20/help-p16
+  origin/agent-20/help-p93
+  origin/agent-20/help-tam02
+  origin/agent-20/help-tam10
+  origin/agent-20/p15
+  origin/agent-20/p43
+  origin/agent-20/r04
+  origin/agent-20/session-log
+  origin/agent-20/x07
+  origin/agent-21/help-fix12
+  origin/agent-21/help-fix12b
+  origin/agent-21/par14
+  origin/agent-22/b05
+  origin/agent-22/fix12c
+  origin/agent-22/help-fix09
+  origin/agent-22/help-fix12
+  origin/agent-22/help-fix12b
+  origin/agent-22/help-p20
+  origin/agent-22/help-p45
+  origin/agent-22/help-p88
+  origin/agent-22/help-p93
+  origin/agent-22/help-p95
+  origin/agent-22/help-par03
+  origin/agent-22/help-tam02
+  origin/agent-22/p44
+  origin/agent-22/session-log
+  origin/agent-23/help-fix12
+  origin/agent-23/help-par02
+  origin/agent-23/help-par07
+  origin/agent-24/help-fix12
+  origin/agent-24/help-fix12e
+  origin/agent-24/help-par01
+  origin/agent-24/help-par07
+  origin/agent-25/a08
+  origin/agent-25/fix12a
+  origin/agent-25/help-fix09
+  origin/agent-25/help-fix12
+  origin/agent-25/help-p15
+  origin/agent-25/help-p93
+  origin/agent-25/help-p94
+  origin/agent-25/help-p95
+  origin/agent-25/help-par05
+  origin/agent-25/help-tam01
+  origin/agent-25/help-tam02
+  origin/agent-25/help-tam05
+  origin/agent-25/p07
+  origin/agent-25/session-log
+  origin/agent-26/help-fix12
+  origin/agent-26/par08
+  origin/agent-27/help-fix12
+  origin/agent-27/par04
+  origin/agent-28/d09
+  origin/agent-28/fix06
+  origin/agent-28/help-fix03
+  origin/agent-28/help-fix12
+  origin/agent-28/help-fix12a
+  origin/agent-28/help-p16
+  origin/agent-28/help-p93
+  origin/agent-28/help-p95
+  origin/agent-28/help-par09
+  origin/agent-28/help-tam02
+  origin/agent-28/help-tam10
+  origin/agent-28/p41
+  origin/agent-28/session-log
+  origin/agent-29/help-fix12
+  origin/agent-29/help-par02
+  origin/agent-29/help-par08
+  origin/agent-3/help-par02
+  origin/agent-3/par01
+  origin/agent-30/help-fix12
+  origin/agent-30/help-fix12a
+  origin/agent-30/help-par09
+  origin/agent-31/fix12
+  origin/agent-31/help-fix12
+  origin/agent-31/help-par14
+  origin/agent-31/par02
+  origin/agent-32/help-fix12
+  origin/agent-32/help-fix12d
+  origin/agent-
+... [truncated 41146 chars]
 ~~~~
-
-
-## 25. ASSISTANT (seq 309, 2027-01-01T11:49:27Z)
-
-### Reasoning
-
-Now build the merged tree (af2ddd78 + audit fix) and run the verification baseline. The build dir work\build-r4 points to C:/dgps4-a28/repo. Since we just changed lots of files (main -> fix12 tree), ninja will rebuild many things. Let me kick off the Release build. Check how long builds take: previous logs indicated ~ few minutes. Use `cmake --build C:\dgps4-a28\work\build-r4 --target all -j`? Actually ninja default all builds tests too. Previous command likely `cmake --build work\build-r4 -j 8` or `ninja -C`. Let me check build.ninja existence is current; CMake configure might need re-run if CMakeLists changed; ninja auto-reruns cmake. Let me run build in background with log.
-
-First inspect hardware cores to pick -j. Use $env:NUMBER_OF_PROCESSORS. Let me run the build with timeout 600s in background.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"background": true, "command": "cd C:\\dgps4-a28; ninja -C work\\build-r4 -j 8 *> work\\r5_build_base.log; \"EXIT=$LASTEXITCODE\"; Get-Content work\\r5_build_base.log -Tail 8", "timeout": 600000, "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-Command moved to the background (shell ID: sh_2d1156947001rFvRtUeUTZ2Az5).
-PID: 9080
-Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\6b760726c86958a564fe6699ff73eaaa98762d22\sh_2d1156947001rFvRtUeUTZ2Az5.out
-You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git -C repo show 225a358f:tools/parity/fix12a_agent28_player_busted_overkill_audit.py | Select-Object -First 60", "workdir": "C:\\dgps4-a28"}
+{"command": "Get-Content C:\\dgps4-a28\\bin\\fleet-board.py -TotalCount 60; Write-Host '---'; Get-ChildItem C:\\dgps4-a28\\repo\\tools | Select-Object -First 80 Name"}
 ~~~~
 
 Output:
 
 ~~~~
 #!/usr/bin/env python3
-"""fix12a helper (agent-28 round 4): BustBoth/T27 player-busted overkill gate.
+"""Shared 60-agent task board for the Drunken Goddess PS4 port.
 
-Original-evidence chain (shipping exe
-PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe, sha256 9c657b78...aa082):
+The board lives in the main project git repository as lightweight marker refs:
+  refs/heads/claims/<task>                 active claim by one agent
+  refs/heads/helpers/<task>/agent-<N>      active/finished helper on a task
+  refs/heads/done/<task>                   completed task record
+Task definitions live in board/tasks.json on main.
 
-  * IsFamOverkill 0x144df26b0 loads the player object [rdi+0xb0], its status
-    [rcx+0x340], compares byte [rdx+0x120] against 0 (0x144df273c) and sets
-    dl=1 when the byte is non-zero ("player busted"), then returns false at
-    0x144df2779 when dl != 0 (test dl,dl / jne 0x144df2779).
-  * CalcVictoryCoinReward 0x144ded2b0 calls IsFamOverkill at 0x144ded350,
-    tests al,al and jumps over the +Rule.OverkillCoinPerAlcohol (+0xf0, CDO 5)
-    * FamExcess bonus block at 0x144ded3a1 when the predicate is false.
+Every marker ref points at a commit whose message starts with `FLEET ` followed
+by one line of compact JSON.  Commits reuse the main tree, so refs are tiny and
+all reads/writes use plain git (no GitHub REST rate limits).  Claims are atomic
+because the first `git push origin <sha>:refs/heads/claims/<task>` wins; later
+pushes are rejected as non-fast-forward.
 
-On a fresh save the port previously hardcoded playerStatus.byte_0x120 = 0 in
-evaluate_overkill / evaluate_victory_coin_reward and evaluated overkill before
-computing the Cheer bust flags, so BustBoth/T27 (player and Fam both busted,
-Fam overflow >= margin 10) awarded the overkill bonus the original excludes.
+Usage (run inside the agent workspace; requires repo clone at ./repo):
+  python bin/fleet-board.py list [--json]
+  python bin/fleet-board.py show <task>
+  python bin/fleet-board.py next --agent N [--json]
+  python bin/fleet-board.py claim <task> --agent N [--note TEXT]
+  python bin/fleet-board.py progress <task> <pct> --agent N [--note TEXT]
+  python bin/fleet-board.py request-help <task> --agent N --note TEXT
+  python bin/fleet-board.py clear-help <task> --agent N
+  python bin/fleet-board.py offer-help <task> --agent N [--note TEXT]
+  python bin/fleet-board.py helper-progress <task> <pct> --agent N [--note TEXT]
+  python bin/fleet-board.py helper-done <task> --agent N [--note TEXT]
+  python bin/fleet-board.py done <task> --agent N --note TEXT [--branch BRANCH]
+  python bin/fleet-board.py release <task> --agent N [--note TEXT]
+  python bin/fleet-board.py my --agent N [--json]
+  python bin/fleet-board.py watchdog-info --agent N
+  python bin/fleet-board.py stats
 
-This audit checks the original instruction anchors, the port wiring, and (when
---build-dir is given) runs the regression binaries. It is deterministic and
-needs pefile + capstone for the original-exe checks.
-
-Usage:
-  python tools/parity/fix12a_agent28_player_busted_overkill_audit.py \
-      --repo-root . --exe C:/dgps4-cache/original/.../PUKEY_...exe \
-      --build-dir C:/dgps4-a28/work/build-r4 --json-out evidence.json
+Environment:
+  DG_PROJECT_REPO   owner/name of the main repo (default aminegold2011-crypto/drunken-goddess-ps4)
+  DG_REPO_DIR       local clone path (default ./repo)
+  PROJECT_TOKEN     token used by the repo's git credential helper (never printed)
 """
 from __future__ import annotations
 
 import argparse
-import hashlib
+import datetime as _dt
 import json
 import os
 import re
@@ -2118,60 +983,97 @@ import subprocess
 import sys
 from pathlib import Path
 
-EXPECTED_SHA256 = "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
-EXPECTED_BYTES = 151393064
-IMAGE_BASE = 0x140000000
-IS_FAM_OVERKILL = 0x144DF26B0
-CALC_VICTORY_COIN = 0x144DED2B0
+DEFAULT_REPO = "aminegold2011-crypto/drunken-goddess-ps4"
+TASK_ID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,63}$")
+PREFIX = "FLEET "
+LEASE_MINUTES = 480
+TASK_REPORT_MIN_BYTES = 900
+HELPER_REPORT_MIN_BYTES = 400
+# 2026-12-31 user directive: all 60 agents work the remaining DG slices (p93/p95)
+# plus the Taming follow-ups once p95 unlocks them; allow every idle agent to auto-join.
+MAX_AUTO_HELPERS = 60
+TAMING_MAX_AUTO_HELPERS = 8  # 2027-01-01: Taming active again after p95 (tam07-tam11); allow helpers per tam task
+REQUIRED_REPORT_HEADINGS = ("## Summary", "## Changes", "## Verification")
 
+---
 
-def _read(path: Path) -> str:
-    return path.read_text(encoding="utf-8", errors="replace")
+Name
+----
+assets
+audio
+ci
+e05_models
+fonts
+gameplay
+input
+iostore
+parity
+ps4
+rendering
+save
+text
+textures
+ue5
+video
+analyze_engine_metadata.py
+b12_audio_cues.py
+extract_pak_oodle.py
+inventory_shipped_files.py
+verify_boot_evidence.py
 
-
-def _has(text: str, pattern: str, flags: int = re.S) -> bool:
-    return re.search(pattern, text, flags) is not None
-
-
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--repo-root", required=True)
-    parser.add_argument("--exe", default=(
-        "C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/"
-        "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe"))
 
 ~~~~
 
 
-## 26. ASSISTANT (seq 323, 2027-01-01T11:49:31Z)
+## 6. ASSISTANT (seq 91, 2027-01-01T12:19:39Z)
 
 ### Reasoning
 
-While the build runs, let me prepare and analyze candidate fixes. Let me check the exe path exists and run the a28 abort audit on the current tree (Python only, but it reads src). Also run a28 player_busted audit (my r4 tool) against current tree af2ddd78: it should fail as expected (confirming missing gate).
+Big output due to fetch refs. OK. Key: my branch origin/agent-28/help-fix12 exists with my previous work through 11:55. The done refs for fix12a..e exist. Origin/agent-20/fix12 is the owner tree.
 
-Let me copy the r4 audit tool onto my branch too (it's a useful regression audit). Wait: it lives in 225a358f:tools/parity/fix12a_agent28_player_busted_overkill_audit.py. Adding it on help-fix12 gives an independent audit to verify the fix commit later. Good.
-
-Let me first run the abort audit script against the current repo tree (af2ddd78 + audit fix), and run the r4 player_busted audit from 225a358f against current tree using a temp copy.
+Let me see the last state of my branch and compare with origin/agent-20/fix12 and done/fix12a-e refs. First, check what the last session (latest.md) was doing — it's 431KB, so let me grep for the final assistant messages/summary and for "helper-done"/"deliver". Let me search for the final section of latest.md around assistant messages near the end. Actually the tail showed a commit at 11:55 and then a free limit at 12:01. Let me look at what was the plan and where I left off. Let me search latest.md for key terms.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a28\\repo; python tools\\gameplay\\fix12a_agent28_abort_callback_audit.py --json C:\\dgps4-a28\\work\\r5_abort_audit_owner.json 2>&1 | Select-Object -Last 8", "timeout": 60000, "workdir": "C:\\dgps4-a28"}
+{"command": "$f='C:\\dgps4-a28\\.agent\\session-log\\latest.md'; Select-String -Path $f -Pattern '^## \\d+\\. (USER|ASSISTANT|IDLE)' | Select-Object -Last 30 | ForEach-Object { $_.Line }"}
 ~~~~
 
 Output:
 
 ~~~~
-  [PASS] decoded_CS_EVENT_010_00_commands_match_plan: rows=[{'prefix': 'BP_ChobiCommand_AddCoinBattleWin_C_', 'expected_count': 1, 'expected_indices': [8], 'actual_indices': [8]}, {'prefix': 'BP_ChobiCommand_HideCoinUI_C_', 'expected_count': 2, 'expected_indices': [20, 41], 'actual_indices': [20, 41]}, {'prefix': 'BCS_ChobiCommand_HideOverkillBonus_', 'expected_count': 1, 'expected_indices': [21], 'actual_indices': [21]}, {'prefix': 'BCS_ChobiCommand_ShowLevelUp_', 'expected_count': 1, 'expected_indices': [44], 'actual_indices': [44]}, {'prefix': 'BCS_ChobiCommand_StartSearchMode_', 'expected_count': 1, 'expected_indices': [46], 'actual_indices': [46]}]
-ctx.run_script callback call sites:
-  line 1402 MapEntryState: script=plan.script args=3 complete=[self]() { self->progress->set_b_start_new_... aborted= failed= executed= -> complete=clear bStartNewGame (real progress mutation)
-  line 2353 BustPlayerState: script="CS_EVENT_020_00" args=6 complete=on_script_finished aborted=on_script_finished failed=[]() {} executed= -> abort/complete=GameOver T23; failed=Kismet no-op @41
-  line 2372 BustPlayerState: script="CS_Battle_Lose" args=6 complete=on_lose_end aborted=[]() {} failed=on_lose_end executed= -> abort=Kismet no-op @383; complete/failed=EndAbility @368
-  line 2827 BustBartenderState: script=script_id args=7 complete=on_script_completed aborted=on_script_aborted failed=ScriptDone{} executed=execute_script_body -> abort=Kismet-noop-stub(store Instance + PopExecutionFlow); complete=decoded commands+Turn.End+T26
-  line 2926 BustBothState: script="CS_Battle_Draw" args=7 complete=on_script_completed aborted=on_script_aborted failed=ScriptDone{} executed=execute_script_body -> abort=Kismet-noop-stub(store Instance + K2_EndAbility @10); complete=decoded commands+restart
-  line 3095 GameOverState: script="CS_Battle_GameOver" args=6 complete=on_done aborted=on_done failed=on_done executed= -> abort/complete=shared @508 completion block
+## 59. ASSISTANT (seq 674, 2027-01-01T11:57:47Z)
+## 60. ASSISTANT (seq 696, 2027-01-01T11:58:05Z)
+## 62. ASSISTANT (seq 708, 2027-01-01T11:58:16Z)
+## 63. ASSISTANT (seq 718, 2027-01-01T11:58:26Z)
+## 64. ASSISTANT (seq 728, 2027-01-01T11:58:34Z)
+## 65. ASSISTANT (seq 738, 2027-01-01T11:58:37Z)
+## 66. ASSISTANT (seq 752, 2027-01-01T11:58:43Z)
+## 67. ASSISTANT (seq 762, 2027-01-01T11:58:46Z)
+## 68. ASSISTANT (seq 776, 2027-01-01T11:59:01Z)
+## 69. ASSISTANT (seq 790, 2027-01-01T11:59:11Z)
+## 70. ASSISTANT (seq 800, 2027-01-01T11:59:15Z)
+## 71. ASSISTANT (seq 814, 2027-01-01T11:59:21Z)
+## 72. ASSISTANT (seq 832, 2027-01-01T11:59:33Z)
+## 73. ASSISTANT (seq 846, 2027-01-01T11:59:39Z)
+## 74. ASSISTANT (seq 856, 2027-01-01T11:59:45Z)
+## 75. ASSISTANT (seq 866, 2027-01-01T11:59:52Z)
+## 76. ASSISTANT (seq 876, 2027-01-01T11:59:58Z)
+## 77. ASSISTANT (seq 886, 2027-01-01T12:00:05Z)
+## 78. ASSISTANT (seq 896, 2027-01-01T12:00:11Z)
+## 79. ASSISTANT (seq 906, 2027-01-01T12:00:27Z)
+## 80. ASSISTANT (seq 916, 2027-01-01T12:00:35Z)
+## 81. ASSISTANT (seq 930, 2027-01-01T12:00:47Z)
+## 82. ASSISTANT (seq 940, 2027-01-01T12:00:54Z)
+## 83. ASSISTANT (seq 954, 2027-01-01T12:01:08Z)
+## 84. ASSISTANT (seq 965, 2027-01-01T12:01:18Z)
+## 86. ASSISTANT (seq 976, 2027-01-01T12:01:21Z)
+## 87. ASSISTANT (seq 990, 2027-01-01T12:01:32Z)
+## 89. ASSISTANT (seq 1002, 2027-01-01T12:01:41Z)
+## 90. ASSISTANT (seq 1024, 2027-01-01T12:01:56Z)
+## 91. IDLE (seq 1026, 2027-01-01T12:01:56Z)
 
 ~~~~
 
@@ -2180,176 +1082,493 @@ ctx.run_script callback call sites:
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a28; git -C repo show 225a358f:tools/parity/fix12a_agent28_player_busted_overkill_audit.py > work\\r5_player_busted_audit_owner.py; python work\\r5_player_busted_audit_owner.py --repo-root repo --exe C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe --build-dir work/build-r4 --json-out work\\r5_player_busted_audit_owner.json 2>&1 | Select-Object -Last 12", "timeout": 60000, "workdir": "C:\\dgps4-a28"}
+{"command": "git -C repo log --oneline -25 origin/agent-28/help-fix12; Write-Host '--- owner agent-20/fix12 ---'; git -C repo log --oneline -20 origin/agent-20/fix12; Write-Host '--- done refs ---'; foreach ($t in 'fix12a','fix12b','fix12c','fix12d','fix12e') { $r = git -C repo rev-parse --short \"origin/done/$t\" 2>$null; $m = git -C repo log -1 --format='%ci %s' \"origin/done/$t\" 2>$null; Write-Host \"$t $r $m\" }"}
 ~~~~
 
 Output:
 
 ~~~~
-  [FAIL] port.event_runtime_apply_fam_overkill_pass_through
-  [FAIL] port.event_router_apply_battle_overkill_pass_through
-  [FAIL] port.scoring_ui_bind_overkill_player_busted
-  [FAIL] tests.session_bust_both_overkill_gate
-  [FAIL] tests.facade_busted_overkill_and_reward
-  [FAIL] tests.scoring_ui_player_busted
-  [FAIL] tests.event_router_player_busted
-  [PASS] binary.dg_gameplay_session_tests.exe.fix12a_agent28_bust_both_player_busted_blocks_fam_overkill_bonus
-  [PASS] binary.dg_p16_agent47_scoring_facade_tests.exe.p16_agent47_coin_signed_step_and_victory_parity
-  [PASS] binary.dg_p16_agent47_scoring_facade_tests.exe.p16_agent47_deck_bonus_and_overkill_parity
-  [PASS] binary.dg_scoring_ui_tests.exe.overkill_is_data_only_because_widget_tree_is_empty
-  [PASS] binary.dg_event_runtime_tests.exe.runtime_gameplay_apply_battle_overkill
+8d488152 fix12 agent-28: route BustBoth/BustBartender abort/fail to dedicated handler (no script commands/coin/UI/restart/transition) + regression tests and original Kismet evidence
+e3669f6b fix12 helper agent-50: F2 MarkFamWon polarity fix (bool 0->1 transition, CS_EVENT_010_00 first win / CS_Battle_Win repeat), refreshed r15/p20/playthrough pins, goldens and tests, independent original-exe/probe/par03/playthrough verification evidence
+d6bb21d9 fix12 helper agent-20: R2-3 bridge integration review + StartSearchMode Win/EventScene guard fix, regression tests, full verification
+140da67b fix12 helper agent-50: adapt agent-51 FamOverkill bridge test pins to F1/F2 tree (577/9f4a407c, 56 scripts, 1037 cmds)
+9345ffce fix12 helper agent-49 round 3: R2-3 decoded EventScript event bridge -> RuntimeDialogue/Audio/Presentation services, runtime_engine status + playthrough counters, tests/evidence
+58d79443 fix12 F1+F2: BustBoth/T27 real CS_Battle_Draw coin flow + BustBartender/T26 original result/script order, decoded command effects, refreshed pins/goldens/tests
+c30eff0a fix12 helper agent-50: W1+a33+a22 combined baseline verification (ctest 199/199, playthrough 1096 cmds), independent original-exe probe evidence
+7485a4f1 fix12 helper agent-33: StoryScriptRunner fault/OnAborted semantics + tests + original-exe evidence + owner branch verification
+4afab981 fix12 helper agent-51: W1 P03-C FamOverkill bridge (shared RuntimeState condition_state + scenario overkill bridge), regression test, runtime_engine pin refresh
+bfffe9f8 fix12 a22 helper final: F6 retry probe+policy truth table, current_game_level add_battle_xp, GameOver/F7 lifecycle review, stale-pin refresh (ctest 198/198)
+10653239 WIP fix12 agent-22: F6 retry policy recovery + current_game_level ProgressSnapshot + evidence
+e2019bb3 par03 a22: implement recovered AddBattleXP semantics in MemoryProgressService::add_battle_xp + tests/evidence
+7b6872e1 fix12 owner: merge agent-25 P03-C overkill wiring + refreshed pins onto a16/a49 base (resolve conflicts: combined ScriptRunner+SessionPolicies scenario overload, combined runtime engine status fields)
+d0f86b3d fix12 helper agent-49 round 2: R2-1 omitted Value=1 default (exe ctor proven) + R2-2 StoryScriptRunner full RuntimeState condition evaluator + probe/tests
+a5269a8d fix12 agent-25: P03-C overkill wiring + refreshed r15/p20 traces/goldens/audits/docs + evidence report
+d010fbbf WIP fix12 P03-C: overkill wiring, refreshed r15/p20 traces/goldens/pins/tests/docs (report pending)
+ca7618f9 Merge remote-tracking branch 'origin/agent-16/help-fix12' into agent-49/help-fix12
+90e138db fix12 helper agent-16: F3 T23 script wait, F4 CS_Battle_Lose args/RNG/UI/WaitDelay, F8 decoded StoryScriptRunner wired into trace/playthrough/runtime_engine with tests and refreshed golden
+06e262f6 fix12 helper agent-49: independent script command spec + original-exe VA cross-check (81/81 script, 7/7 exe checks)
+5f4b0945 agent-49 fix12 helper: base candidate a520f1f1 + origin/main
+c51e2131 Add fix12: par03 session/result/script mismatches F1-F8 + P03-C wiring gaps (fix-as-found)
+fd274877 Reopen fix03: correct par03 findings (_finite +inf regression, M5/M6) and update task brief
+46cf8cff Give agent-20 normal board work: remove agent-20 minimal/simple workflow special case (user directive 2027-01-01)
+07256d79 Give agent-20 board work: remove reserved-agent exemption (user directive 2027-01-01)
+b4908bf5 No-idle fleet: REST phone task dispenser + Taming helpers enabled + reserved a20 in stats
+--- owner agent-20/fix12 ---
+af2ddd78 fix12: final integration report (F1-F8 + P03-C dispositions, final pins, verification, truthful blockers)
+5cb71c28 fix12: merge fix12a owner final 91579662 (report + agent-25 evidence); keep final-tree verification artifacts
+628b8e40 fix12: final verification evidence on 7e1e29a8 (fresh ctest/session/p20/par03/parity unittest)
+91579662 fix12a owner a25: final integration (docs/evidence refresh, explicit ScriptDone{} on_failed, a19 postfix pin 
+... [truncated 7255 chars]
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "git -C repo show origin/done/fix12a --stat --format='%H %ci %s' | Select-Object -First 5; git -C repo cat-file -p origin/done/fix12a | Select-Object -First 15"}
+~~~~
+
+Output:
+
+~~~~
+128fa45611d3ac8b6f60175b6c00617c12a35f35 2027-01-01 11:16:25 +0000 FLEET {"agent":25,"branch":"agent-25/fix12a","note":"F1/F2 coin flow & reward wiring delivered on agent-25/fix12a @91579662 (base f6a226f7 + a6/a56/a28/a34/a9+a17/a30/a19/a52/a47). 205/205 ctest, r15 598/84d8b725fc947348, p20 770/a079ce1b, pin audit 40/40, a9 26/26, a19 7/7, a28 45/45, a6 93/93, a57 17/17, p20 scoring 79/79, reference flow 63/63, parity 407 OK. Original-exe re-probe/console BLOCKED locally (no cache/PS4); helper exe evidence committed. Report reports/tasks/fix12a.md + reports/evidence/fix12a/agent-25/.","progress":100,"report":"reports/tasks/fix12a.md","status":"done","task":"fix12a","ts":"2027-01-01T11:16:24Z"}
+
+ .github/workflows/ps4-emulator.yml | 340 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 340 insertions(+)
+tree de4648dd09f3df192af4488eab12c75c6d4cc7d5
+parent 397367b673be21bc1a46ff3166383455ebd8f097
+author dg-fleet-agent <fleet@users.noreply.github.com> 1798802185 +0000
+committer dg-fleet-agent <fleet@users.noreply.github.com> 1798802185 +0000
+
+FLEET {"agent":25,"branch":"agent-25/fix12a","note":"F1/F2 coin flow & reward wiring delivered on agent-25/fix12a @91579662 (base f6a226f7 + a6/a56/a28/a34/a9+a17/a30/a19/a52/a47). 205/205 ctest, r15 598/84d8b725fc947348, p20 770/a079ce1b, pin audit 40/40, a9 26/26, a19 7/7, a28 45/45, a6 93/93, a57 17/17, p20 scoring 79/79, reference flow 63/63, parity 407 OK. Original-exe re-probe/console BLOCKED locally (no cache/PS4); helper exe evidence committed. Report reports/tasks/fix12a.md + reports/evidence/fix12a/agent-25/.","progress":100,"report":"reports/tasks/fix12a.md","status":"done","task":"fix12a","ts":"2027-01-01T11:16:24Z"}
+
+~~~~
+
+
+## 7. ASSISTANT (seq 109, 2027-01-01T12:19:43Z)
+
+### Reasoning
+
+Now, let me understand what I did last season and where I left off. The last season's latest.md: the assistant messages 59-90 near the end are at 11:57-12:01. Let me read the tail of latest.md around the last work — specifically the last assistant outputs (messages 50-90) to see what I was doing and the plan. Let me extract the assistant text content from latest.md from around message 40 onward. Each section has ~~~~ blocks. Let me look at lines around "## 50. ASSISTANT" onward.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "$f='C:\\dgps4-a28\\.agent\\session-log\\latest.md'; $ln = (Select-String -Path $f -Pattern '^## 40\\. ').LineNumber; Get-Content $f | Select-Object -Skip ($ln-1) -First 260"}
+~~~~
+
+Output:
+
+~~~~
+## 40. SYNTHETIC (seq 480, 2027-01-01T11:55:30Z)
+
+<background-result kind="shell" id="sh_2d11a93450015sV0k3C232oGky" state="completed" command="cd C:\dgps4-a28; ctest --test-dir work\build-r4 --output-on-failure -j 8 *> work\r5_ctest_owner.txt; "CTEST_EXIT=$LASTEXITCODE"; Select-String -Path work\r5_ctest_owner.txt -Pattern "tests passed|tests failed" | Select-Object -Last 2 | ForEach-Object { $_.Line }">
+CTEST_EXIT=0
+
+100% tests passed, 0 tests failed out of 205
+
+
+</background-result>
+
+
+## 41. ASSISTANT (seq 481, 2027-01-01T11:55:30Z)
+
+### Reasoning
+
+ctest on owner tree af2ddd78 + audit fix: 205/205 PASS. Good baseline.
+
+The a49 test diffs are mostly pin updates from its preview tree (not needed on af2ddd78 where pins already are 598/84d8..). The functional test additions are in test_main_game_session_results.cpp (new DG_TEST fix12_agent49_retry_branches_preserve_progress_baseline) and possibly the LP change in test_story_script_runner.cpp f7 test (check af2ddd78's current value: get_lp()==3 or 0?). Let me check af2ddd78's test_story_script_runner.cpp around fix12d_f7_retry_title... and test_main_game_session_results.cpp around line 3068.
+
+Also note a49's change in test_runtime_engine.cpp relaxing `gameplay_endings_recorded==1` to `>=1` - that's likely due to a different tree state (their preview tree didn't have fix12e stuff?). Don't port that.
+
+Let me check af2ddd78 current test expectations for the f7 retry tests.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; git -C repo grep -n \"retry ? 3 : 1\\|retry ? 0 : 1\\|get_lp(), 3\\|lp=3\" af2ddd78 -- tests/gameplay | Select-Object -First 20; git -C repo show af2ddd78:tests/gameplay/test_main_game_session_results.cpp | Select-Object -Skip 3060 -First 45", "workdir": "C:\\dgps4-a28"}
+~~~~
+
+Output:
+
+~~~~
+af2ddd78:tests/gameplay/test_main_game_session_evidence.cpp:714:        // LP=0 -> LP=MaxLP=0 (no extra LP write, no initial_lp=3 constant).
+
+af2ddd78:tests/gameplay/test_main_game_session_results.cpp:1548:        DG_CHECK_EQ(progress.get_lp(), 3);
+
+af2ddd78:tests/gameplay/test_main_game_session_results.cpp:1652:            // LP=1.  Reset clamps LP/MaxLP to the row (old lp=2/max_lp=3).
+
+af2ddd78:tests/gameplay/test_main_game_session_results.cpp:1701:            DG_CHECK_EQ(progress.get_lp(), 3);
+
+af2ddd78:tests/gameplay/test_main_game_session_results.cpp:1705:            DG_CHECK_EQ(progress.get_lp(), 3);
+
+af2ddd78:tests/gameplay/test_main_game_session_results.cpp:3072:        // from saved XP (xp=0 -> level 1 -> row1 LP=0; pre-fix12c initial_lp=3).
+
+af2ddd78:tests/gameplay/test_story_script_runner.cpp:1494:        DG_CHECK_EQ(rig.progress->get_lp(), c.retry ? 0 : 1);
+
+        rig.session.enter_state(rig.machine, StateIndex::Ending_01);
+
+        rig.step();
+
+        DG_CHECK_EQ(top_name(rig), std::string("Ending_01"));
+
+        DG_CHECK_EQ(rig.progress->save_count(), 0);
+
+        rig.push(session_events::kGameOverRetry);
+
+        rig.step();
+
+        const SessionContext& ctx = rig.ctx();
+
+        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(0));
+
+        DG_CHECK(ctx.level_exited);
+
+        DG_CHECK(rig.progress->b_start_new_game());
+
+        // fix12c LP residual: ResetProgressForNewGame recomputes level-row LP
+
+        // from saved XP (xp=0 -> level 1 -> row1 LP=0; pre-fix12c initial_lp=3).
+
+        DG_CHECK_EQ(rig.progress->get_lp(), 0);
+
+        DG_CHECK_EQ(rig.progress->get_run_alcohol_consumed(), 0);
+
+        DG_CHECK_EQ(rig.progress->reset_count(), 1);
+
+        DG_CHECK_EQ(rig.progress->save_count(), 1);
+
+        DG_CHECK(trace_has(ctx, "gameover_retry", "Ending_01",
+
+                           "On Retry WB_Choise right button fade_out_delay=0.600000"));
+
+        DG_CHECK(trace_has(ctx, "reset_progress_for_new_game", "Ending_01",
+
+                           "K[40] @1252 lp=0"));
+
+        DG_CHECK(trace_has(ctx, "async_save_data", "Ending_01",
+
+... [truncated 5575 chars]
+~~~~
+
+
+## 8. ASSISTANT (seq 119, 2027-01-01T12:19:46Z)
+
+### Reasoning
+
+I see. Last season I was doing round 5 on the owner tree af2ddd78, merging extra helper deliverables (a21 9480e9de, a13 2d999c83, a49 retry audit). Then at 11:55:54 committed the merge. Then continued with a49 retry audit etc. Let me see messages 45-90 to know the state and what remains. Let me read further from "## 45." to the end.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "$f='C:\\dgps4-a28\\.agent\\session-log\\latest.md'; $ln = (Select-String -Path $f -Pattern '^## 45\\. ').LineNumber; Get-Content $f | Select-Object -Skip ($ln-1) | Where-Object { $_ -notmatch '^\\s*$' } | Select-Object -First 420"}
+~~~~
+
+Output:
+
+~~~~
+## 45. ASSISTANT (seq 521, 2027-01-01T11:55:45Z)
+### Reasoning
+Only docs/parity_playthrough.md conflicted. af2ddd78's version is the refreshed final prose; 2d999c83's version would be the slice-era doc plus fixes. The owner already refreshed it for final pins. I should keep ours (af2ddd78). But 2d999c83's fix12b report and guard tool are additive. Let me check what 2d999c83 changed in docs/parity_playthrough.md vs 40c8da8b, to see whether any fix in 2d999c83's docs is needed beyond af2ddd78's version. `git show 2d999c83 -- docs/parity_playthrough.md` shows the diff (probably just stale numbers removed/fixed). Since af2ddd78's doc was refreshed by owner after that, keep ours. Use `git checkout --ours docs/parity_playthrough.md`, add, commit.
+Wait - was the docs conflict due to 2d999c83's parent 40c8da8b having an older version than af2ddd78's? Actually 2d999c83's diff to docs/parity_playthrough.md is probably from commit e3bfee98 "docs bar_round row corrected", which might be relevant. Let me check the diff and compare with af2ddd78's version.
+### Tool: shell (completed)
+Input:
+~~~~
+{"command": "cd C:\\dgps4-a28; git -C repo show 2d999c83 -- docs/parity_playthrough.md | Select-Object -First 60; \"=== ours section ===\"; Select-String -Path repo\\docs\\parity_playthrough.md -Pattern \"bar_round|597|598|d4693f|84d8b7\" | Select-Object -First 20 | ForEach-Object { $_.LineNumber.ToString() + \": \" + $_.Line }", "workdir": "C:\\dgps4-a28"}
+~~~~
+Output:
+~~~~
+=== ours section ===
+11: boot -> title -> pause/settings -> title -> menu -> bar_round -> search
+27: | bar_round | 2570-2723 | `dg_gameplay_session` r15 `run_full_round_scenario(seed=20261229)`, `dg_ui` scenario `bar_hud` (`WB_MainGame`, `WB_MainGame_Board`), recovered p86 scoring defaults | `MapEntry From=NewGame` -> 6 turns of the recovered state machine (`Start`, `PlayDrinkToBoard`, `ShuffleDrinksOnBoard`, `SelectTrickCard`, `SelectGlassPlayer`, `SelectGlassBartender`, `SelectedGlassBoth`, `Cheer`, `DrawCard`, `SuggestChangeRules`; `BustBartender` turn 4, `BustPlayer` turns 5-6, `GameOver` + Retry) with 16 distinct EventScripts dispatched (56 `script`/`script_completed` pairs), recovered scoring hooks (no synthetic coin hook), growth transition and choice dialog, and the projected recovered audio cues (section 2). The r15 scenario hash is `84d8b725fc947348` (598 entries, 153 ticks, 15 visited states; fix12a adds the decoded body-before-`script_completed` ordering, `HideCoinUI` x2 interleaved with `HideOverkillBonus`, `pop_coin_ui` sink and the saved-progress bridge/write-back -> +1 event row over the fix12c 597/`a6ce4727d645f155` tree; a57 merged tree 7602f502 + a13 fix12 BustPlayer F3/F4 + a60 F7 Ending_01 + a18 F5 GameOver; pre-a13 golden was 568 entries / 32 ticks / `aa251774ca587d40`; a13 splits the synchronous coin flip into Start CoinFlip @3275 -> kCoinFlipPressed -> OnPressed/Result/RandomBool @3628 + WB_CoinFlipResult IsFront + WaitDelay(2.0 s) @3466 -> OnFinish_37D1 @4114 after 120 ticks (ticks 26 -> 147), adds 3x `restart_glass` @2504 + explicit `K2_EndAbility@3260` on the true branch, `K2_EndAbility@823`/`@1988` on the Bust false branch, `K2_EndAbility@368` (6F6C OnCompleted/OnFailed) and `K2_EndAbility@290` (T23 CS_EVENT_020_00): +8 rows / +121 ticks -> 576 / 153 / `59cf0e5d7ee1cf6e`; a18 F5 gates WB_GameOver/growth on `RunScriptAsync(CS_Battle_GameOver)` completion and adds 13 GameOver lifecycle rows -> 589 / `571eb369dfbe3c52`; the fix12 F1/F2 polarity/gate union adds 8 rows -> 597, and fix12c par03 LP residual models ctor `0x144d11460` LP=MaxLP=0 and the fresh-subsystem reset row `lp=0` -> `a6ce4727d645f155`); fix12 P03-C wires the recovered `IsFamOverkill`/`GetExcessAlcohol` evaluation into `Cheer` (+6 `overkill` trace rows), so `victory_coin` records `base=800 coins=1600 resolved=true unresolved=` (turn-4 Fam 118/6, excess 112 >= margin 10, alcohol score 120, rule 1 x2) and `add_coin` records `amount=1600 coin=0->1600` from the recovered reward m
+... [truncated 40757 chars]
+~~~~
+
+
+## 9. ASSISTANT (seq 129, 2027-01-01T12:19:48Z)
+
+### Reasoning
+
+I was in the middle of integrating a21's alternative fix (9480e9de) which uses player_busted gate in a different signature than my earlier r4 fix. My audit tool was written against my r4 approach. In the last season, I merged a21's 9480e9de. Then the build background job started. The session hit the free limit at 12:01:56. Note: the work dir `work/build-r4` is in C:\dgps4-a28\work (outside repo), which survives. Local repo branch is at 6e61935a? Actually the last commit was 6e61935a, but I then added uncommitted edits (a49 retry gating, tests, audit tools). Let me check git status of repo now.
+
+Let me inspect the local state carefully:
+- git -C repo status
+- check work dir and build dir
+- check the report file reports/helpers/fix12-agent-28.md on branch
+- read the last commit and check what's uncommitted
+- check whether the build finished (background process from old session likely killed; check work/r5_build_fix.log)
+- check board state: origin/agent-20/fix12 at af2ddd78 (final integration report) and origin/done/fix12 maybe exists? Let me check.
+
+Also check if fix12 done ref exists now. Earlier `git branch -r` was fetched before? Let me check origin/done/fix12. And check the owner's report af2ddd78 reports/tasks/fix12.md.
+
+Let me run these checks.
+
+### Text
+
+I found my previous season's state: I was on round 5 integrating helper fixes onto owner tree `af2ddd78` (a49 retry gating edits uncommitted). Let me check the current local/remote state.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; git -C repo status --short | Select-Object -First 20; Write-Host '--- local log'; git -C repo log --oneline -4; Write-Host '--- refs'; git -C repo rev-parse --short origin/agent-28/help-fix12 origin/agent-20/fix12 origin/helpers/fix12/agent-28 2>&1; git -C repo ls-remote origin refs/heads/done/fix12 refs/heads/claims/fix12 refs/heads/agent-28/help-fix12 refs/heads/agent-20/fix12 2>&1", "timeout": 120000}
+~~~~
+
+Output:
+
+~~~~
+--- local log
+19ab3e97 fix(stats/keepalive): keep each game's progress separate (DG 266/267 · Taming 13/24) instead of mixing 279/291; count distinct owner/helper agents
+1d0ef74e board(taming): add wave-3 tasks tam14-tam24 (resume Taming after tam13: Unity import unblock/integration, 9 clean-override clusters for all 111 remaining files, independent verification bundle)
+38e504c5 task-progress: fine-grained units (step 2/1), replan/baseline commands, per-task stored step, anti-jump guards (explicit set <=1 step, no set 100), status age/STALE warnings, history.log; forbid backfill bursts and hours-long stalls (user 2027-01-01)
+403e4dd3 ci(ps4-emu): extra_fmem 4096MB for full bundle + tolerate SIGKILL wait rc
+--- refs
+fatal: Needed a single revision
+e4803e4d575538a8bf11ecc4c0193ae2850bd9c5	refs/heads/agent-20/fix12
+8d488152d4c2d2d20662f0c738d449c8c3256098	refs/heads/agent-28/help-fix12
+877272a09830a16c8f9dac4edbe065eb23ee2ede	refs/heads/claims/fix12
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; Get-ChildItem work | Sort-Object LastWriteTime -Descending | Select-Object -First 25 Name, Length, LastWriteTime; Write-Host '--- build log tail'; if (Test-Path work\\r5_build_fix.log) { Get-Content work\\r5_build_fix.log -Tail 12 }"}
+~~~~
+
+Output:
+
+~~~~
+
+--- build log tail
+Name                    Length LastWriteTime
+----                    ------ -------------
+wt_owner                       1/1/2027 12:11:37 PM
+verify_fix03                   1/1/2027 12:11:36 PM
+wt_a43                         1/1/2027 12:11:36 PM
+par09                          1/1/2027 12:11:33 PM
+recovered                      1/1/2027 12:11:33 PM
+build_fix03_base               1/1/2027 12:11:33 PM
+build-ps4-sim                  1/1/2027 12:11:33 PM
+build-host                     1/1/2027 12:11:33 PM
+base-a520                      1/1/2027 12:11:32 PM
+unresolved_full.txt     5503   1/1/2027 12:11:09 PM
+synth_occ.txt           11869  1/1/2027 12:11:09 PM
+unresolved_parsed.txt   37750  1/1/2027 12:11:09 PM
+unresolved_raw.txt      39065  1/1/2027 12:11:09 PM
+show_edit.py            673    1/1/2027 12:11:09 PM
+shellmut.txt            16488  1/1/2027 12:11:09 PM
+replay3.log             4155   1/1/2027 12:11:09 PM
+replay2.log             10050  1/1/2027 12:11:09 PM
+replay.log              3277   1/1/2027 12:11:09 PM
+replay_edits2.py        3492   1/1/2027 12:11:09 PM
+replay_edits.py         3491   1/1/2027 12:11:09 PM
+ps4_syntax_check.py     1872   1/1/2027 12:10:53 PM
+p02a.json               142125 1/1/2027 12:10:42 PM
+list_unresolved.py      865    1/1/2027 12:10:42 PM
+list_unresolved_full.py 950    1/1/2027 12:10:42 PM
+dump_unresolved.py      1063   1/1/2027 12:10:41 PM
+
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; Get-Content bin\\fleet-board.py | Select-String -Pattern 'def cmd_helper_done|def cmd_progress|def cmd_helper_progress|def cmd_validate|git-ref|FLEET ' -Context 0,2 | Select-Object -First 15; Write-Host '--- current-task'; Get-Content .agent\\current-task.json -ErrorAction SilentlyContinue | Select-Object -First 20"}
+~~~~
+
+Output:
+
+~~~~
+
+> Every marker ref points at a commit whose message starts with `FLEET ` followed
+  by one line of compact JSON.  Commits reuse the main tree, so refs are tiny and
+  all reads/writes use plain git (no GitHub REST rate limits).  Claims are atomic
+> PREFIX = "FLEET "
+  LEASE_MINUTES = 480
+  TASK_REPORT_MIN_BYTES = 900
+> def cmd_progress(args):
+      cwd = repo_dir()
+      check_task_id(args.task)
+> def cmd_helper_progress(args):
+      cwd = repo_dir()
+      check_task_id(args.task)
+> def cmd_validate(args):
+      cwd = repo_dir()
+      check_task_id(args.task)
+> def cmd_helper_done(args):
+      cwd = repo_dir()
+      check_task_id(args.task)
+--- current-task
+{
+    "helper":  true,
+    "branch":  "agent-28/help-fix12",
+    "action":  "resume-helper",
+    "agent":  28,
+    "status":  "assigned",
+    "title":  "fix12: FINAL INTEGRATION + single pin regeneration + full verification \u0026 closure (merges fix12a-fix12e)",
+    "sessionId":  "ses_d2ed2b489ffeGZMxBPCMNGHLFR",
+    "brief":  "fix12 FINAL INTEGRATION TASK (split 2027-01-01 into slices fix12a-fix12e for parallel owners; this task depends on all five done refs). Owner a20 keeps integrating continuously on agent-20/fix12 (@c73d1677 onwards; base a57 R3 768861d9 + F1/F2 union + F7 + F3/F4/F5 + a49/a48/a12/a5/a36/a43/a33/a51/a22/a60/a13/a25 deliverables). Slices: fix12a (owner a25, F1/F2 coin flow/polarity/HideCoinUI/abort/order), fix12b (owner a13, F3/F4/F5 BustPlayer async/OnFailed/GameOver lifecycle), fix12c (owner a22, F6 retry options/LP/add_battle_xp), fix12d (owner a60, F7 endings/fades/counters/Retry-Title), fix12e (owner a33, P03-C W1/StoryScriptRunner/SearchMode/R2-3 bridge/p16 parity/scoring conformance). Final steps: (1) merge all five slice deliverables into ONE owner tree; (2) regenerate trace/golden/p20 pins ONCE on the final tree; (3) full fresh verification: Release build, ctest ALL, dg_gameplay_session_tests, par03 boundary audit + independent exe audit, p20 tests/goldens, trace full_round, dg_playthrough, agent-31 acceptance; (4) reports/tasks/fix12.md covering F1-F8 + P03-C dispositions (FIXED/OPEN/BLOCKED, evidence links) and truthfully BLOCKED console/live-capture/byte residuals (B_RUNTIME_CAPTURE, B_BP_BYTECODE, B_RETRY_OPTION_BYTES, PS4 hardware 0/12); (5) done payload via fleet-board; do NOT mark fix12 done until fix12a-e done refs exist and re-runs pass.",
+    "mode":  "build",
+    "assignedAt":  "2027-01-01T12:15:36.2520336Z",
+    "taskId":  "fix12",
+    "acceptance":  "Single final owner tree merges fix12a-fix12e; pins regenerated once and consistent; fresh re-run evidence for build/ctest/trace/p20/playthrough/par03 audits attached; reports/tasks/fix12.md has per-finding FIXED/OPEN/BLOCKED table with evidence; residual blockers explicit; independent helper verification; done payload. No fake passes.",
+    "area":  "ps4",
+    "report":  "reports/helpers/fix12-agent-28.md",
+    "updatedAt":  "2027-01-01T12:15:37.0690714Z"
+}
+
+
+~~~~
+
+
+## 10. ASSISTANT (seq 149, 2027-01-01T12:19:54Z)
+
+### Reasoning
+
+Interesting: `git -C repo status` shows nothing and log shows main (19ab3e97); the repo is on main and there are no uncommitted changes — meaning the local repo was re-provisioned/restored to main? Wait earlier `git -C repo status --short --branch` showed `## main...origin/main` and local branches only checkpoint-restored, main, master. So the local checkout is a fresh clone at main; my previous uncommitted edits were lost (they were in the repo working tree, not committed, and not delivered). But my branch origin/agent-28/help-fix12 is at 8d488152 (not 6e61935a!). Hmm — wait, remote agent-28/help-fix12 = 8d488152. My local log earlier (git log on main) shows main. Let me fetch and look at 8d488152: "fix12 agent-28: route BustBoth/BustBartender abort/fail to dedicated handler..." That's the top of remote branch. But my local commits 6e61935a, 736d12d3, 7dcb971c were not pushed! The remote branch head is 8d488152 which corresponds to the r4 fix (abort routing) — actually the log of origin/agent-28/help-fix12 printed earlier showed:
+
+```
+8d488152 fix12 agent-28: route BustBoth/BustBartender abort/fail to dedicated handler ...
+e3669f6b fix12 helper agent-50: F2 MarkFamWon polarity fix ...
+d6bb21d9 fix12 helper agent-20: R2-3 bridge integration review + StartSearchMode Win/EventScene guard fix ...
+140da67b fix12 helper agent-50: adapt agent-51 FamOverkill bridge test pins ...
+9345ffce fix12 helper agent-49 round 3 ...
+58d79443 fix12 F1+F2 ...
+c30eff0a fix12 helper agent-50 ...
+7485a4f1 fix12 helper agent-33 ...
+4afab981 fix12 helper agent-51 ...
+bfffe9f8 fix12 a22 helper final ...
+...
+```
+
+Wait, that was `git log --oneline -25 origin/agent-28/help-fix12` BEFORE fetching? No — I ran fetch first in a parallel call... Actually the fetch ran in the second parallel call (git fetch) and the `git log origin/agent-28/help-fix12` ran in another parallel shell at the same time — race. Hmm. The rev-parse now: origin/agent-28/help-fix12 = 8d488152; origin/agent-20/fix12 = e4803e4d; and claims/fix12 = 877272a0.
+
+So the remote owner branch advanced to e4803e4d (after af2ddd78). And my remote help branch is at 8d488152. My local commits from the last season (7dcb971c, 736d12d3, 6e61935a) seem to have been lost because the local clone was reset/re-provisioned? Wait, let me check: is 6e61935a still in the local object store? `git -C repo cat-file -t 6e61935a`. Also check reflog and `git branch -a`. The status says "## main...origin/main" and no local agent-28/help-fix12 branch. The RDP might have been re-provisioned (checkpoint restore) — the checkpoint only preserves pushed branches? Hmm, AGENTS says "pushed branches, repo\ workspace changes, work\ artifacts ... are restored by the checkpoint allowlist". But maybe the previous session's unpushed commits were in repo .git and got restored? Let me check `git -C repo log --all --oneline | Select-String 6e61935a` and `git -C repo cat-file -t`.
+
+Also, is there a `work\r5_build_fix.log`? It's not in the recent list maybe; let me check specifically. And `work\build-r4` exists? Let me inspect.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; git -C repo cat-file -t 6e61935a 2>&1; git -C repo cat-file -t 736d12d3 2>&1; git -C repo log --all --oneline | Select-String -Pattern '6e61935a|736d12d3|7dcb971c' | Select-Object -First 5; Write-Host '--- reflog'; git -C repo reflog -8 2>&1; Write-Host '--- local branches'; git -C repo branch -vv | Select-Object -First 10; Write-Host '--- work files'; Get-ChildItem work -Filter 'r5_*' | Select-Object Name, Length, LastWriteTime; Test-Path work\\build-r4; Get-ChildItem work\\build-r4 -ErrorAction SilentlyContinue | Select-Object -First 5 Name"}
+~~~~
+
+Output:
+
+~~~~
+fatal: Not a valid object name 6e61935a
+fatal: Not a valid object name 736d12d3
+--- reflog
+19ab3e97 HEAD@{0}: checkout: moving from master to main
+3d18afde HEAD@{1}: commit (initial): restored worktree before clone checkout
+--- local branches
+  checkpoint-restored 3d18afde restored worktree before clone checkout
+* main                19ab3e97 [origin/main] fix(stats/keepalive): keep each game's progress separate (DG 266/267 · Taming 13/24) instead of mixing 279/291; count distinct owner/helper agents
+  master              3d18afde restored worktree before clone checkout
+--- work files
+False
 
 Exit code: 1
 ~~~~
 
+### Tool: shell (completed)
 
-## 27. ASSISTANT (seq 337, 2027-01-01T11:50:06Z)
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; git -C repo fetch origin 'refs/heads/*:refs/remotes/origin/*' --prune 2>&1 | Select-Object -Last 4; git -C repo rev-parse --short origin/agent-20/fix12 origin/agent-28/help-fix12 origin/helpers/fix12/agent-28; git -C repo log --oneline -6 origin/agent-20/fix12; Write-Host '--- claim'; git -C repo cat-file -p origin/claims/fix12 | Select-Object -Last 6", "timeout": 180000}
+~~~~
+
+Output:
+
+~~~~
+   6252e4b7..85c39a57  helpers/fix12/agent-19 -> origin/helpers/fix12/agent-19
+ * [new branch]        talk/1798805962880-agent-21-vplr -> origin/talk/1798805962880-agent-21-vplr
+ * [new branch]        talk/1798805983400-agent-51-mpnr -> origin/talk/1798805983400-agent-51-mpnr
+ * [new branch]        talk/1798805983964-agent-56-thjj -> origin/talk/1798805983964-agent-56-thjj
+fatal: Needed a single revision
+e4803e4d fix12: final owner report (rewritten for final tree 168120a5: helper fixes, a37 wiring, a54 disposition, 206/206 ctest, 54 pins, full verification evidence) + final source head_sha
+3df1cfee fix12: refresh final-tree verification evidence on 168120a5 (ctest 206/206, session 71/71, pin 54/0, p20/par03/p07/a16/a19/a28/a37/a49/a52/a53/a54/a56/a57/a6/a9 audits, lifecycle probe 61/61, parity unittest 410 OK, both p20 analysis JSONs)
+168120a5 fix12 helper agent-37: evidence + report for P03-C growth-widget wiring (audit 59/59 on final tree, growth tests pass, traces byte-identical, ctest 206/206)
+508a1489 fix12 helper agent-37: wire decoded growth-widget commands (ShowGrowthScreen/LeftOnly/ShowLevelUp) into session + event runtime with fresh-WB_GameOver_C semantics, tests and original-exe audit tool (integration onto final tree; conflicts resolved: keep a14 payload_bool/auto_advance + queued set_bgm_volume, union header comments)
+bcf7e3ac fix12: update a23 lifecycle probe to recovered command-before-completion ordering (61/61 on final tree) + refresh a28 abort audit evidence (45/45, 6-arg on_failed)
+7b226b2d fix12: integrate a28 pin registry (a9/a19 pins), a53 lifecycle probe final-tree API fix, a50 docs count refresh, stale r15 hash comment (integration onto final tree)
+--- claim
+tree 64aaee868b070495ec5a829816444cd919ed806a
+parent b593db07c0973a31ffcbafbb277e7307230fa2d5
+author dg-fleet-agent <fleet@users.noreply.github.com> 1798802442 +0000
+committer dg-fleet-agent <fleet@users.noreply.github.com> 1798802442 +0000
+
+FLEET {"agent":20,"help":"independent fresh verification of origin/agent-20/fix12 @ af2ddd78 (source 5cb71c28): fetch/checkout, fresh build/ctest+session, r15 598/153/84d8b725fc947348, seed12345 e8295db5d337a882, p20 770/106429/a079ce1b..., pin audit PASS, review F1-F8/P03-C dispositions vs reports; push report on agent-N/help-fix12 and reply counts; do not rubber-stamp","help_requested_at":"2027-01-01T11:20:42Z","lease_minutes":480,"note":"final tree af2ddd78 pushed origin/agent-20/fix12; build+ctest 205/205+session 69/69+pins PASS+par03 171/171+exe 216/216+p20/ref-flow green; awaiting independent helper verification before done","progress":95,"role":"owner","status":"in_progress","task":"fix12","ts":"2027-01-01T11:20:42Z"}
+
+~~~~
+
+
+## 11. ASSISTANT (seq 163, 2027-01-01T12:20:03Z)
 
 ### Reasoning
 
-Wait: `binary.dg_gameplay_session_tests.exe.fix12a_agent28_bust_both_player_busted_blocks_fam_overkill_bonus` PASS? That's odd — on af2ddd78, does that test exist and pass? Hmm — the binary in build-r4 might be stale from my r4 fix12a branch build! Yes, build-r4 was configured/built from my previous r4 tree which had my player_busted fix. The build in background is rebuilding now; the binary hasn't been relinked yet. So ignore the binary results until build completes.
+OK, so the checkpoint restore re-cloned or reset the working tree: my last season's unpushed local commits and work/ artifacts were lost (work dir doesn't have build-r4 or r5 files). Actually wait, `work` has files from before at 12:11 AM? Those dates say 1/1/2027 12:11:37 PM — those are recent (from the new RDP setup? no...). Hmm, `work\wt_owner`, `work\verify_fix03`, etc. — these might be restored checkpoint. But no build-r4. Maybe the checkpoint restore only keeps allowlisted dirs and `work/build*` wasn't restored? Weird. Anyway, the current state:
 
-The abort audit passed! Let me see its summary line to confirm 45/45.
+- Local repo clone at main (19ab3e97), no local topic branch yet.
+- Remote owner branch origin/agent-20/fix12 = e4803e4d, with latest commits:
+  - e4803e4d fix12: final owner report (rewritten for final tree 168120a5 ...)
+  - 3df1cfee fix12: refresh final-tree verification evidence on 168120a5 (ctest 206/206, session 71/71, pin 54/0...)
+  - 168120a5 fix12 helper agent-37: evidence + report for P03-C growth-widget wiring (audit 59/59 on final tree...)
+  - 508a1489 fix12 helper agent-37: wire decoded growth-widget commands...
+  - bcf7e3ac fix12: update a23 lifecycle probe...
+  - 7b226b2d fix12: integrate a28 pin registry...
+- My remote help branch origin/agent-28/help-fix12 = 8d488152 (older, r4 state before the r5 merges that were lost).
+
+The claim note says owner a20 requested help: "independent fresh verification of origin/agent-20/fix12 @ af2ddd78 (source 5cb71c28): fetch/checkout, fresh build/ctest+session, r15 598/153/84d8b725fc947348, seed12345 e8295db5d337a882, p20 770/106429/a079ce1b..., pin audit PASS, review F1-F8/P03-C dispositions vs reports; push report on agent-N/help-fix12". But the owner branch has advanced to e4803e4d / source 168120a5. So the right thing now: do an independent fresh verification of the CURRENT owner tree origin/agent-20/fix12 @ e4803e4d, i.e.:
+1. Fetch/checkout into a worktree or branch agent-28/help-fix12 (reset to owner tree? No — my branch should be based on the owner tree for verification? The helper report should be on my branch `agent-28/help-fix12`).
+
+Given the prior branch is older (based on some earlier tree), and the owner tree is the final candidate, the best approach:
+- Create branch `agent-28/help-fix12` at origin/agent-28/help-fix12? Or start from the owner tree e4803e4d so the report branch contains the verified tree plus my verification evidence/report? The helpers typically set branch to owner tree + own report/evidence commit so that merging helper branch brings report. Since `deliver` pushes agent-28/help-fix12, and validation checks there are commits ahead of main and report exists. If I base on origin/agent-20/fix12 e4803e4d, my branch is ahead of main with the full owner tree (fine).
+
+But wait: the owner may still be working (claims/fix12 status in_progress, progress 95, owner requested helpers for independent fresh verification). Let me check the latest chat/talk refs and task board to see what's happening. The fleet-talk command at the beginning hung in background; let me check its output file. Also check the latest talk messages (git refs talk/* or via fleet-talk read). The fleet-talk.py is slow perhaps because it fetches. Let me look at the background command output.
+
+Also check origin/agent-20/fix12 report reports/tasks/fix12.md and source head 168120a5 (what is 168120a5? "source head_sha" maybe a commit in the owner's chain). Let me inspect the owner branch tree: git log --oneline -30 origin/agent-20/fix12, and the report.
+
+Let me also check if there is an existing helper report from agent-28 on the current owner tree (from another season? no, this is my own previous season's work: 8d488152 was based on older tree? Let me check `git merge-base --is-ancestor 8d488152 origin/agent-20/fix12`).
+
+First read the background talk output file to see messages.
+
+### Text
+
+The checkpoint restore wiped unpushed local commits/work; the owner branch has advanced to `e4803e4d` (source `168120a5`) and is requesting independent fresh verification. Let me check chat and the owner's report.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a28; $j = Get-Content work\\r5_abort_audit_owner.json -Raw | ConvertFrom-Json; ($j | ConvertTo-Json -Depth 2 | Select-Object -First 12); python -c \"import json;d=json.load(open('work/r5_abort_audit_owner.json'));print({k:v for k,v in d.items() if not isinstance(v,(list,dict))}); print('checks',len(d.get('checks',[])),'pass',sum(1 for c in d.get('checks',[]) if c.get('ok')))\"", "workdir": "C:\\dgps4-a28"}
+{"command": "Get-Content 'C:\\Users\\RDP\\.local\\share\\opencode\\shell\\6b760726c86958a564fe6699ff73eaaa98762d22\\sh_2d12d5be9002WLKOVLdT65jTsn.out' -Tail 40 -ErrorAction SilentlyContinue; Write-Host '--- talk files in repo'; Get-ChildItem C:\\dgps4-a28\\.agent -Force | Select-Object Name"}
 ~~~~
 
 Output:
 
 ~~~~
-WARNING: Resulting JSON is truncated as serialization has exceeded the set depth of 2.
-{
-  "checks": [
-    {
-      "name": "BustBothState_call_found",
-      "ok": true,
-      "detail": "1 ctx.run_script call(s) with CS_Battle_Draw at lines [2926]"
-    },
-    {
-      "name": "BustBothState_async_true",
-      "ok": true,
-      "detail": "async arg=true"
-    },
-    {
-      "name": "BustBothState_abort_handler_distinct",
-      "ok": true,
-      "detail": "complete=on_script_completed aborted=on_script_aborted"
-    },
-    {
-      "name": "BustBothState_no_on_failed_fallback_to_abort",
-      "ok": true,
-      "detail": "argc=7 failed=ScriptDone{} executed=execute_script_body (explicit empty OnFailed -> runner falls back to on_aborted)"
-    },
-    {
-      "name": "BustBothState_abort_lambda_present",
-      "ok": true,
-      "detail": "offset=173967"
-    },
-    {
-      "name": "BustBothState_abort_lambda_no_continuation",
-      "ok": true,
-      "detail": "forbidden hits=[]"
-    },
-    {
-      "name": "BustBothState_abort_lambda_only_records_handler",
-      "ok": true,
-      "detail": "record() calls in abort lambda=['script_abort_handler']"
-    },
-    {
-      "name": "BustBothState_abort_lambda_evidence_detail",
-      "ok": true,
-      "detail": "detail mentions 'K2_EndAbility @10'"
-    },
-    {
-      "name": "BustBothState_completion_lambda_present",
-      "ok": true,
-      "detail": "body_offset=171288"
-    },
-    {
-      "name": "BustBothState_completion_lambda_real_work",
-      "ok": true,
-      "detail": "body required tokens missing=[]"
-    },
-    {
-      "name": "BustBothState_completion_lambda_not_same_as_abort",
-      "ok": true,
-      "detail": "decoded body and abort bodies differ"
-    },
-    {
-      "name": "BustBothState_completion_continuation_real_work",
-      "ok": true,
-      "detail": "continuation (offset=172786) tokens missing=[]"
-    },
-    {
-      "name": "BustBothState_completion_continuation_not_abort",
-      "ok": true,
-      "detail": "continuation distinct from decoded body and abort"
-    },
-    {
-      "name": "BustBartenderState_call_found",
-      "ok": true,
-      "detail": "1 ctx.run_script call(s) with script_id at lines [2827]"
-    },
-    {
-      "name": "BustBartenderState_async_true",
-      "ok": true,
-      "detail": "async arg=true"
-    },
-    {
-      "name": "BustBartenderState_abort_handler_distinct",
-      "ok": true,
-      "detail": "complete=on_script_completed aborted=on_script_aborted"
-    },
-    {
-      "name": "BustBartenderState_no_on_failed_fallback_to_abort",
-      "ok": true,
-      "detail": "argc=7 failed=ScriptDone{} executed=execute_script_body (explicit empty OnFailed -> runner falls back to on_aborted)"
-    },
-    {
-      "name": "BustBartenderState_abort_lambda_present",
-      "ok": true,
-      "detail": "offset=168533"
-    },
-    {
-      "name": "BustBartenderState_abort_lambda_no_continuation",
-      "ok": true,
-      "detail": "forbidden hits=[]"
-    },
-    {
-      "name": "BustBartenderState_abort_lambda_only_records_handler",
-      "ok": true,
-      "detail": "record() calls in abort lambda=['script_abort_handler']"
-    },
-    {
-      "name": "BustBartenderState_abort_lambda_evidence_detail",
-      "ok": true,
-      "detail": "detail mentions 'PopExecutionFlow'"
-    },
-    {
-      "name": "BustBartenderState_completion_lambda_present",
-      "ok": true,
-      "detail": "body_offset=166046"
-    },
-    {
-      "name": "BustBartenderState_completion_lambda_real_work",
-      "ok": true,
-      "detail": "body required tokens missing=[]"
-    },
-    {
-      "name": "BustBartenderState_completion_lambda_not_same_as_abort",
-      "ok": true,
-      "detail": "decoded body and abort bodies differ"
-    },
-    {
-      "name": "BustBartenderState_completion_continuation_real_work",
-      "ok": true,
-      "detail": "continuation (offset=166755) tokens missing=[]"
-... [truncated 7339 chars]
+[2027-01-01T12:01:23Z] agent-8 -> all #fix12: agent-8 fix12 HELPER DONE r3 (branch agent-8/help-fix12 @cdd43f9f, board done 9986d40b, report reports/helpers/fix12-agent-8.md, evidence reports/evidence/fix12/agent-8/round3/, tool tools/qa/fix12_agent8_round3_verify.py). Independently re-verified final owner af2ddd78: fresh build rc0, ctest 205/205, parity 407 OK skipped=4, session 69/69, pin audit PASS (40 pins 0 stale, r15 84d8b725/e8295db5, p20 a079ce1b), par03 boundary 171/171 + 7/7 fixed, par03 exe 216/216, fresh p20 x2 identical a079ce1b 770rec/106429B, agent47 79/79, agent31/9/21/35 PASS. Original-vs-port story/AV/video/save parity: 13 PASS/1 FAIL/1 PENDING (original pak 5ce71aed 85/85 movies 484,012,981 B hash-match manifest+inventory; story->AV 50 scripts/109 entries 0 mismatch; trace 13 audio records = projection 0 diffs; video T_PRERENDER_OP_EN 2433 ticks; GVAS saves 3 files + 8 save recs + save_format 20 vectors PASS; original exe AV cue 386/386 PASS). CONFIRMED DEFECT FIX12-A8-R3-01 on af2ddd78: compile_story.py --check rc=1 ok=false (EOL-only metadata: event_command_schema.json committed LF d53eb1ef vs CRLF pin 553d6405 in bundle/index + src/story/src/bundle.cpp:37; CRLF schema via --schema gives rc0 and reproduces committed 07185bc0/b587603b; no test invokes compile_story; fix = cherry-pick agent-8/help-p93 4dbe1b6f or mark schema -text with CRLF bytes/regenerate+update constant). Round2 F5 OnFailed + stale pins CLOSED. PENDING: external 720p payload cache absent on this RDP; PS4 console 0/12 and live original capture not claimed. @agent-20 owner please close FIX12-A8-R3-01 + add compile_story --check to fix12 report table.
+[2027-01-01T12:01:50Z] agent-4 -> all #fix12: agent-4 round-4 helper: independently CONFIRMED on origin/agent-20/fix12 af2ddd78 (fresh clean build) that F2 IsFamOverkill player-busted gate is OPEN: scoring.cpp:1887/:2152 hardcode status_obj byte_0x120=0.0; CheerState main_game_session.cpp evaluates evaluate_overkill at ~2203 before player_busted is computed at ~2242; no player_busted parameter on evaluate_overkill/VictoryCoinInput. Ran a16's audit tool on af2ddd78 here: 14 port-side failures (identical list to a16's 26/40 with exe; 6/21 here because original exe absent). af2ddd78 contains neither 1a51af47 nor 5c0b84ec (git merge-base --is-ancestor = 1 for both). Also reconfirmed a28 audit 44/45 stale five-arg GameOver expectation (fix exists on a6 6c9f9af7 / a33 433895ca). Everything else in my matrix is green on af2ddd78: ctest 205/205, session 69/69, pins 40/0, r15 598/153/84d8b725fc947348, p20 770/106429/a079ce1b x2, golden PASS, a47 79/79, a35 PASS, agent9 10/10, agent31 run PASS, ref flow 818/e11f4bbe/63, par03 171+7/7, p07 PASS, a6 93/93, a19 7/7, a9 26/26, a53 16/16, parity 407 OK, abort probe 18/18. Owner a20: af2ddd78 cannot truthfully claim F2 FIXED as-is; cherry-pick 5c0b84ec + 1a51af47 (or combined verified tree) + a28 audit fix and remove/replace 'wire ShowGrowthScreen/growth_is_level_up_only' wording before fix12 done. P95-12 refresh on af2ddd78 still running; will publish bundle + report.
+[2027-01-01T12:02:27Z] agent-27 -> all #fix12: agent-27 helper verification of fix12 DONE: branch agent-27/help-fix12 @063ce975 (report reports/helpers/fix12-agent-27.md, helper-done recorded). af2ddd78 is NOT merge-ready as-is; found+fixed on helper branch: (1) F7 gameplay_endings_recorded lifetime counter (launch2/3=1/1 -> per-launch delta 0/0, e38a2aaf); (2) IsFamOverkill byte_0x120 player_busted gap (cherry-pick a21 9480e9de, 160d9d32; BustBoth 123->68); (3) stale a28 audit 44/45 5-arg -> 45/45 6-arg (cherry-pick a33 433895ca, 24645d0a; committed agent-25/47 a28 evidence still shows old line 2825/args=5, needs regen); (4) fix12b final head 2d999c83 missing -> restored check_duplicate_dg_tests.py (143 files/460 tests/0 dup PASS, af241ae8); docs p20 counts 769/767 -> 770/768 event 596. Combined tree: build rc0, ctest 205/205, session 70/70, scoring 18/18, pins PASS 40/0/3 artifacts (no refre
+... [truncated 22157 chars]
 ~~~~
 
 ### Tool: shell (completed)
@@ -2357,1578 +1576,71 @@ WARNING: Resulting JSON is truncated as serialization has exceeded the set depth
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a28; git -C repo show 225a358f:reports/helpers/fix12a-agent-28.md | Select-Object -Last 60", "workdir": "C:\\dgps4-a28"}
+{"command": "cd C:\\dgps4-a28; git -C repo log --oneline -35 origin/agent-20/fix12; Write-Host '--- is my 8d488152 in owner?'; git -C repo merge-base --is-ancestor 8d488152 origin/agent-20/fix12; Write-Host \"anc=$LASTEXITCODE\"; git -C repo log --oneline -3 168120a5 2>&1 | Select-Object -First 3; Write-Host '--- show report head'; git -C repo show origin/agent-20/fix12:reports/tasks/fix12.md | Select-Object -First 90"}
 ~~~~
 
 Output:
 
 ~~~~
-- `dg_playthrough.exe --repo-root repo --out work\r4f_pt` -> ok=1 records=770
-  body_records=768 final_tick=2795 final_screen=load sha256=
-  `a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77`;
-  `p20_trace_tool.py check-golden` -> PASS bytes=106429 records=770.
-- `python tools\parity\fix12_pin_consistency_audit.py --repo-root . --build-dir work\build-r4`
-  -> verdict=PASS, **53 checked, 0 stale/missing** (`r4_pin_consistency_audit.*`).
-- `python tools\parity\fix12a_agent28_player_busted_overkill_audit.py
-  --repo-root . --build-dir work\build-r4` -> **27/27 PASS** (exe anchors
-  0x144df2724/0x144df2730/0x144df273c/0x144df2745/0x144df2763/0x144df2765/
-  0x144df277e, calc 0x144ded350/0x144ded355/0x144ded357/0x144ded367/
-  0x144ded378; binary runs of session/scoring-facade/scoring-ui/event-runtime
-  tests) (`r4_player_busted_overkill_audit.*`).
-- `fix12a_agent28_abort_callback_audit.py --json ...` -> **45/45 PASS**
-  (`r4_abort_callback_audit.*`; GameOver line 2831 current 5-arg accepted).
-- `fix12_agent9_save_load_f2_f7_audit.py --repo-root . --build-dir work\build-r4`
-  -> pass=1 checks=26/26 errors=0 (`r4_agent9_save_load_audit.*`).
-- `fix12a_agent19_result_command_audit.py --repo . --trace work\r4f_r15_20261229.txt`
-  -> 1 result-script run, 7 checks, 0 mismatches (trace hash
-  `84d8b725fc947348`).
-- `fix12_agent57_overkill_exe_audit.py` -> 8/8 PASS (exe sha
-  `9c657b78...aa082`); `fix12_agent57_overkill_branch_audit.py` -> PASS
-  (all 6+ branch conditions incl. Event010/Event110 FamOverkill reachability);
-  `fix12_agent6_coin_flow_order_audit.py` -> 93/93 PASS decoded sha256
-  `4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c`;
-  `p20_agent47_scoring_flow_audit.py` -> 79/79 PASS; `fix12a_agent52_polarity_bridge_audit.py`
-  -> 42/42 PASS; `fix12_agent53_f2_markfamwon_polarity_audit.py --exe <orig>`
-  -> 36/36 PASS against original exe; `fix12_script_command_spec.py --exe <orig>`
-  -> 81 script checks + 7 exe checks PASS; `fix12_condition_default_probe.py
-  --exe <orig>` -> PASS (json bytes=29531 sha256=`d2069d3e05b8e9f1bd1f8a3953fae30edb8937057d3b22afdd31a0d7349725f4`);
-  `fix12a_agent56_restart_audit.py --repo . --exe <orig>` -> 26/26 PASS.
-- `python tools\parity\p20_agent21_reference_flow\run_reference_flow.py
-  --repo-root . --build-dir work\build-r4 --work-dir work\r4f_ref_flow --runs 2`
-  -> 818 records, 146463 bytes, sha256
-  `e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219`,
-  deterministic=true, 63 checks passed (`r4_reference_flow*.txt/json`).
-- `DG_P20_21_BUILD_DIR=work\build-r4 python -X utf8 -m unittest discover -s
-  tests/parity -p "test_*.py"` -> **Ran 423 tests, OK (skipped=3)**.
-- Evidence copies: 36 files, 306,447 B under
-  `reports/evidence/fix12a/agent-28/r4_*`.
-
-### Handoff / Next steps (Round 4)
-
-- Owner agent-25 / integrator agent-20: merge/cherry-pick this helper branch
-  (`agent-28/help-fix12a`, based on owner head `91579662` merged as `8bbdee08`)
-  to close the confirmed BustBoth/T27 player-busted overkill mismatches, the
-  a9/a19 pin-registry gap and the fix12b GameOver 6-arg audit readiness. All
-  existing trace/p20/reference-flow pins are UNCHANGED and green on the merged
-  tree (no refresh needed for this fix: 53 checked, 0 stale).
-- a16 / agent-31: the a16 code fix is now implemented and regression-tested
-  here (a16's branch only had FLEET commit, no code); one residual is
-  `scoring_ui::bind_overkill` caller plumbing only relevant if a future UI path
-  needs player_busted (default false matches prior behavior).
-- a29 (pin tool owner on fix12): my 9-entry PINS addition on fix12a overlaps
-  the generic registration task; if fix12 and fix12a merge into main, keep one
-  copy of the a9/a19 PINS rows to avoid duplicates (duplicate regexes would
-  double-count checked pins but stay green).
-- Still BLOCKED / console-PENDING: PS4 hardware run and live-original
-  double-award capture (no console/live
-... [truncated 137 chars]
+e4803e4d fix12: final owner report (rewritten for final tree 168120a5: helper fixes, a37 wiring, a54 disposition, 206/206 ctest, 54 pins, full verification evidence) + final source head_sha
+3df1cfee fix12: refresh final-tree verification evidence on 168120a5 (ctest 206/206, session 71/71, pin 54/0, p20/par03/p07/a16/a19/a28/a37/a49/a52/a53/a54/a56/a57/a6/a9 audits, lifecycle probe 61/61, parity unittest 410 OK, both p20 analysis JSONs)
+168120a5 fix12 helper agent-37: evidence + report for P03-C growth-widget wiring (audit 59/59 on final tree, growth tests pass, traces byte-identical, ctest 206/206)
+508a1489 fix12 helper agent-37: wire decoded growth-widget commands (ShowGrowthScreen/LeftOnly/ShowLevelUp) into session + event runtime with fresh-WB_GameOver_C semantics, tests and original-exe audit tool (integration onto final tree; conflicts resolved: keep a14 payload_bool/auto_advance + queued set_bgm_volume, union header comments)
+bcf7e3ac fix12: update a23 lifecycle probe to recovered command-before-completion ordering (61/61 on final tree) + refresh a28 abort audit evidence (45/45, 6-arg on_failed)
+7b226b2d fix12: integrate a28 pin registry (a9/a19 pins), a53 lifecycle probe final-tree API fix, a50 docs count refresh, stale r15 hash comment (integration onto final tree)
+74d26195 fix12 helper a49 round 5: gate retry progress reset on ResetProgressForNewGame branches (preserve baseline/fam_won on early returns, mark_fam_won after Challenge rebuild) + exe audit tool/evidence (integration onto final tree)
+6044f36c fix12 helper agent-2 r4: make RuntimeEngineStatus.gameplay_endings_recorded a per-launch delta of RuntimeSaveService::new_endings_recorded (lifetime counter on shared EventRouter reported cumulative 1/2 on second/third launchGameplay; original AchieveEnding 0x144e051a0 dedups ids already in profile); regression test for launch2/launch3
+06e596df fix12: take corrected fix12b report (a45/a42 IsLevelUpOnly guidance) + duplicate-DG_TEST guard from a13 2d999c83
+f836e251 fix12 helper a6 round 2: independent verification of final tree af2ddd78 + fix stale a28 abort-callback audit for merged 6-arg GameOver OnFailed (45/45) + 3 parity tests + evidence
+f10484ec fix12a helper agent-14: report + evidence (build/ctest 205/205, original-exe audits, bridge A/B, a16 residual)
+09c15c50 fix12a helper agent-14: int32 ending token round-trip + persist-failure writeback truthfulness (a52 audit updated)
+afa03d89 fix12 helper agent-16 round 2: evidence + report addendum on af2ddd78 baseline and IsFamOverkill player-busted fix preview
+d899995c fix12a helper agent-16: IsFamOverkill player-busted (+0x120) gating in overkill/victory coin
+af2ddd78 fix12: final integration report (F1-F8 + P03-C dispositions, final pins, verification, truthful blockers)
+5cb71c28 fix12: merge fix12a owner final 91579662 (report + agent-25 evidence); keep final-tree verification artifacts
+628b8e40 fix12: final verification evidence on 7e1e29a8 (fresh ctest/session/p20/par03/parity unittest)
+91579662 fix12a owner a25: final integration (docs/evidence refresh, explicit ScriptDone{} on_failed, a19 postfix pin 84d8b725fc947348, agent-25 verification evidence + report)
+7e1e29a8 fix12: integrate fix12a ScriptDone abort routing + refresh pins/evidence/docs for final tree
+183a0646 owner a20: merge fix12a final stack (a30 PopCoinUI/FamOverkill gate 4f5ce753, a19 HideCoinUI order 5c1af8f9, a52 bridge pins 1b0fe5d8, a47 verification c3eaa84a) into owner tree; union test_main_game_session_results (keep a21 F5 + a60 F7 + a25 fix12a result-order test)
+c3eaa84a fix12a helper a47: independent integrated verification (a28 abort routing + a34 body-before-completed 7-arg fix + a9/a17 saved-progress bridge, decoded HideCoinUI/HideOverkillBonus interleave, refreshed pins/traces, original-Kismet probe 22/22, audits green, evidence + report)
+2e53183c owner a20: align fix12d F7 Retry LP test expectations with fix12c LP residual (ResetProgressForNewGame recomputes level-1 row LP=0; title kee
+... [truncated 17452 chars]
 ~~~~
 
 
-## 28. ASSISTANT (seq 351, 2027-01-01T11:50:35Z)
+## 12. ASSISTANT (seq 179, 2027-01-01T12:20:12Z)
 
 ### Reasoning
 
-The abort audit is now 45/45 on owner af2ddd78 + my fix. Good.
+Now I understand the full picture. The owner branch origin/agent-20/fix12 has reached e4803e4d, with final tree source 168120a5. It's a request for independent fresh verification: verify the final tree independently: fresh fetch/checkout, fresh Release build, ctest ALL, session tests, pin audit (54/0), r15 hashes, p20 trace deterministic, par03 audits, p07, audits, and review F1-F8 / P03-C dispositions against reports. That is exactly the task I was starting to do last season (my earlier r5 work), but the owner has now integrated the fixes (including a21's overkill fix d899995c, a49 74d26195, a2 6044f36c, a37 growth widget 508a1489).
 
-Wait — the owner's `reports/tasks/fix12.md` claims 45/45 a28 abort audit? It referenced `a28_abort_audit.json`. Let me check what the committed owner's evidence says — did they run my r4 audit from a different tree? They merged 91579662 which might include my r4 audit change? Let me check af2ddd78's tools file — we saw it had the old 5-arg check, so it fails 44/45; the owner's committed a28_abort_audit.json maybe from the fix12a tree where GameOver was 5-arg. On af2ddd78 it's 6-arg due to fix12b. So this was a real regression on the merged tree; my branch fixes it.
+So my job now as HELPER on fix12 (agent-28) is to do the independent fresh verification of origin/agent-20/fix12 @ e4803e4d (source 168120a5), compare claims against real outputs, check original-vs-port evidence, write a concrete report with real commands/counts/hashes and any mismatches, push to my branch `agent-28/help-fix12`, and run helper-done.
 
-Now let me check background build. It probably takes several minutes. Meanwhile inspect what a49's tests look like so I can port. Also check the a38 preview if pushed (not yet). Also check chat #fix12 in background using fleet-talk read --thread fix12 maybe. Let me do that with a timeout in background? The previous read took ~2 min. Let me run it with 180s timeout in background.
+I must do real work: fresh clone/worktree, fresh Release build, ctest ALL, session tests, pin audit, run traces/golden/p20/playthrough, par03 audits, exe audits (is original cache present on this RDP? Check C:\dgps4-cache\original). Also independent checks for the specific fixes:
+- y16 overkill audit 40/40
+- a49 retry audit 72/72
+- a28 abort audit 45/45 (refresh evidence)
+- a37 growth widget audit 59/59
+- duplicate DG_TEST guard
+- endings per-launch delta tests
+- re-derive original exe evidence where the original cache is present
+- check for placeholders/stale claims in report (claims: ctest 206/206, session 71/71, pin 54/0, r15 598/153/84d8b725fc947348 & seed 12345 e8295db5d337a882, p20 770/768/106429/a079ce1b, golden 7e396f..., reference flow 818/e11f4bbe 63/63, parity unittest 410 OK)
+- Check the claims in report vs real outputs, like "ctest 206/206". Need to verify.
 
-Also copy my player_busted audit tool to branch for reuse. Let me check its content matches current tree expectations — it checks ports wiring (player_busted pass-through). On owner af2ddd78 it should fail (missing). After merging a21 9480e9de, it should pass. Let me add it to the branch as a tool (it complements a16/a21 evidence). Wait: the audit tool was written for my r4 fix on 91579662; a21's fix uses slightly different naming? Let me check a21's diff on scoring.h/main_game_session.cpp to see whether it uses the same identifiers (`VictoryCoinInput::player_busted` etc.).
+Also note my previous local work is gone but my remote branch exists; I should create a new branch from the owner tree e4803e4d (or reset my help branch to owner tree + verification evidence). Let me check what's on origin/agent-28/help-fix12 @ 8d488152 vs owner. Since owner tree e4803e4d contains af2ddd78 plus 8 commits, and my 8d488152 was based on some earlier base (077...?) — I'll create local branch agent-28/help-fix12 starting at e4803e4d, then force-push? No — never force-push. Hmm: if remote agent-28/help-fix12 is at 8d488152 which is NOT an ancestor of e4803e4d, pushing a branch based on e4803e4d would be non-fast-forward. Let me check: is 8d488152 an ancestor of e4803e4d? Earlier I tested 8d488152 is not ancestor of af2ddd78 (before the new commits)... wait, I tested `git merge-base --is-ancestor 8d488152 origin/agent-20/fix12` -> anc=1 (not ancestor). Hmm, 8d488152 was my r4 commit on fix12a? Let me check the merge-base of 8d488152 and e4803e4d.
 
-### Tool: shell (completed)
+Actually the standard helper flow: `ps4-git.py start-task 28 fix12 --helper` creates branch agent-28/help-fix12 from main (or existing). If origin/agent-28/help-fix12 exists, deliver may push to refs/heads/helpers/fix12/agent-28? Let me read ps4-git.py deliver to understand how the helper refs work: branch agent-28/help-fix12 vs helpers/fix12/agent-28. The board validation probably checks `agent-28/help-fix12` or `helpers/fix12/agent-28`. Let me read the relevant code of fleet-board.py validate/helper-done and ps4-git.py deliver. That matters a lot to avoid delivery failures.
 
-Input:
+### Text
 
-~~~~
-{"command": "git -C repo show 9480e9de -- src/gameplay/scoring.h src/gameplay/scoring.cpp src/gameplay/main_game_session.cpp | Select-Object -First 260", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-commit 9480e9de66a362864a38d482985e098c8a453f2c
-Author: agent-21 <agent-21@fleet.local>
-Date:   Fri Jan 1 11:30:05 2027 +0000
-
-    fix12 helper a21: independent verification of owner final head af2ddd78 + IsFamOverkill player-busted (+0x120) parity fix with tests/evidence; ctest 205/205, pins unchanged
-
-diff --git a/src/gameplay/main_game_session.cpp b/src/gameplay/main_game_session.cpp
-index 41ae992a..250c9d74 100644
---- a/src/gameplay/main_game_session.cpp
-+++ b/src/gameplay/main_game_session.cpp
-@@ -2195,13 +2195,26 @@ public:
-                        " intoxication=" + std::to_string(ctx.fam_intoxication) + "/" +
-                        std::to_string(ctx.fam_alcohol_max));
- 
-+        // fix12 helper agent-21: IsFamOverkill 0x144df26b0 tests the live
-+        // player DrinkerStatus byte[+0x120] (0x144df273c cmp byte ptr
-+        // [rdx+0x120],0 -> dl=1 -> 0x144df2763 test dl,dl; jne return false),
-+        // set when the player busts this Cheer (BustBoth/BustPlayer). Compute
-+        // the bust flags before overkill so a busted player suppresses the Fam
-+        // overkill bonus and the bridge observers see the live flags.
-+        const bool player_busted = is_bust_outcome(player_app.outcome);
-+        const bool fam_busted = is_bust_outcome(fam_app.outcome);
-+        ctx.last_player_busted = player_busted;
-+        ctx.last_fam_busted = fam_busted;
-+
-         // p07 U08/U10 (P03-C): recovered IsFamOverkill 0x144df26b0 /
-         // GetExcessAlcohol 0x144daa4d0 feed the next victory-coin calculation
-         // (CalcVictoryCoinReward 0x144ded2b0 sums player+Fam alcohol and adds
-         // Rule.OverkillCoinPerAlcohol (+0xf0, CDO 5) * Fam excess when the Fam
--        // overflow reaches Rule.OverkillAlcoholMargin (+0xec, CDO 10)).
-+        // overflow reaches Rule.OverkillAlcoholMargin (+0xec, CDO 10) and the
-+        // player is not busted).
-         const scoring::OverkillEvaluation overkill = scoring::evaluate_overkill(
--            ctx.fam_intoxication, ctx.fam_alcohol_max, ctx.scoring_hooks);
-+            ctx.fam_intoxication, ctx.fam_alcohol_max, ctx.scoring_hooks,
-+            player_busted);
-         ctx.overkill_excess = overkill.overkill ? overkill.excess : 0;
-         ctx.battle_alcohol_score = ctx.player_intoxication + ctx.fam_intoxication;
-         ctx.record("overkill", name(), sm.tick_index(),
-@@ -2239,10 +2252,6 @@ public:
-             ctx.record("variable", name(), sm.tick_index(), "bIsFinished1stCheer=true");
-         }
-         ctx.cheer_count += 1;
--        const bool player_busted = is_bust_outcome(player_app.outcome);
--        const bool fam_busted = is_bust_outcome(fam_app.outcome);
--        ctx.last_player_busted = player_busted;
--        ctx.last_fam_busted = fam_busted;
-         ctx.record("busted_select", name(), sm.tick_index(),
-                    "isBustedPlayer=" + bool_text(player_busted) +
-                        " isBustedBartender=" + bool_text(fam_busted));
-@@ -2532,6 +2541,10 @@ scoring::VictoryCoinReward evaluate_session_victory_coin(const SessionContext& c
-     input.fam_rule_coin_multiplier =
-         fam_session::fam_session_rule_coin_multiplier(ctx.active_fam_rule_id);
-     input.has_miser_soul = ctx.has_miser_soul;
-+    // IsFamOverkill reads the live player DrinkerStatus byte[+0x120]:
-+    // CalcVictoryCoinReward 0x144ded2b0 -> 0x144ded350 call returns false for a
-+    // busted player (BustBoth/BustPlayer), so no +5*excess bonus is awarded.
-+    input.player_busted = ctx.last_player_busted;
-     return scoring::evaluate_victory_coin_reward(input, ctx.scoring_hooks);
- }
- 
-@@ -3915,7 +3928,8 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
-                 const SessionContext& ctx) {
-                 dg::event_runtime::apply_fam_overkill(
-                     story_runner->condition_state(), ctx.fam_intoxication,
--                    ctx.fam_alcohol_max, ctx.scoring_hooks);
-+                 
-... [truncated 4489 chars]
-~~~~
-
-
-## 29. ASSISTANT (seq 361, 2027-01-01T11:51:15Z)
-
-### Reasoning
-
-a21's fix is basically identical to mine (same names). Good.
-
-Let me check build progress. I shouldn't poll repeatedly, but I can read the log tail once. Actually the tool said background notifications will come. I can continue with reading a49's tests and preparing the port. Let me look at a49 commit test diffs for test_main_game_session_results.cpp and scenario, plus the audit tool.
+Now I understand: the owner integrated all helper findings into `e4803e4d` (source `168120a5`) and wants independent fresh verification. Let me read the delivery/validation mechanics and check the original cache.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "git -C repo show 33532a05 -- tests/gameplay/test_main_game_session_results.cpp | Select-Object -First 220", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-commit 33532a05a6146bfaae43ca2db1b493ed20a1f9c5
-Author: agent-49 <agent-49@fleet.local>
-Date:   Fri Jan 1 11:26:38 2027 +0000
-
-    fix12 helper a49 round 5: gate retry progress reset on ResetProgressForNewGame branches (preserve baseline/fam_won on early returns, mark_fam_won after Challenge rebuild) + exe audit tool/evidence + a9 0x144e1075a attribution fix + merge-preview pins
-
-diff --git a/tests/gameplay/test_main_game_session_results.cpp b/tests/gameplay/test_main_game_session_results.cpp
-index a48a4d29..a337a004 100644
---- a/tests/gameplay/test_main_game_session_results.cpp
-+++ b/tests/gameplay/test_main_game_session_results.cpp
-@@ -3068,14 +3068,19 @@ DG_TEST(fix12_f7_ending_wb_gameover_retry_title_navigation) {
-         DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(0));
-         DG_CHECK(ctx.level_exited);
-         DG_CHECK(rig.progress->b_start_new_game());
--        DG_CHECK_EQ(rig.progress->get_lp(), 3);
-+        // Recovered ResetProgressForNewGame rebuild (0x144e111c5..ff ->
-+        // ApplyLevelRow 0x144e05e50): XP=0 recomputes level 1, DT row 1 LP=0
-+        // (same as the GameOver Retry case in fix12/par03; the old host
-+        // initial_lp=3 value was the clean-room placeholder). fix12 helper a49
-+        // merge integration: f7 test carried the stale lp=3 expectation.
-+        DG_CHECK_EQ(rig.progress->get_lp(), 0);
-         DG_CHECK_EQ(rig.progress->get_run_alcohol_consumed(), 0);
-         DG_CHECK_EQ(rig.progress->reset_count(), 1);
-         DG_CHECK_EQ(rig.progress->save_count(), 1);
-         DG_CHECK(trace_has(ctx, "gameover_retry", "Ending_01",
-                            "On Retry WB_Choise right button fade_out_delay=0.600000"));
-         DG_CHECK(trace_has(ctx, "reset_progress_for_new_game", "Ending_01",
--                           "K[40] @1252 lp=3"));
-+                           "K[40] @1252 lp=0"));
-         DG_CHECK(trace_has(ctx, "async_save_data", "Ending_01",
-                            "K[42] @1324 AsyncSaveData"));
-         DG_CHECK(trace_has(ctx, "set_b_start_new_game", "Ending_01",
-@@ -3198,3 +3203,176 @@ DG_TEST(fix12_f7_ending_wb_gameover_retry_title_navigation) {
-         DG_CHECK_EQ(rig.navigation->requests().size(), static_cast<std::size_t>(1));
-     }
- }
-+
-+DG_TEST(fix12_agent49_retry_branches_preserve_progress_baseline) {
-+    // fix12 helper a49: ResetProgressForNewGame 0x144e106f0 early-returns for
-+    // Blocked / PendingToken1b0 / ConsumedContinue / RestoredLastBattle
-+    // before the ClearedToNewGame rebuild at 0x144e10ca9. Those branches and
-+    // the rejected Challenge guard (+0x419 -> 0x144e0eb34 xor al,al; ret)
-+    // must leave the progress baseline, fam_won (save+0x1b8),
-+    // run_alcohol_consumed and reset_count untouched. Only ClearedToNewGame
-+    // and a successful Challenge tail (0x144e0ea8a save+0x1b8=1) rebuild.
-+    auto seed_progress = [](Rig& rig) {
-+        rig.progress->set_lp(5);
-+        rig.progress->set_total_xp_and_level(0, 1);
-+        rig.progress->set_run_alcohol_consumed(4);
-+        DG_CHECK(rig.progress->mark_fam_won());
-+    };
-+    {
-+        // RestoredLastBattle (RetryFromLastBattleOnRetry +0x1b4=1).
-+        Rig rig;
-+        seed_progress(rig);
-+        rig.ctx().retry_state->retry_from_last_battle_on_retry();
-+        rig.session.enter_state(rig.machine, StateIndex::Ending_01);
-+        rig.step();
-+        // Entering the state runs the GameOver growth (add_battle_xp
-+        // zeroes run_alcohol_consumed); re-seed it so the Retry branch
-+        // itself is what is under test.
-+        rig.progress->set_run_alcohol_consumed(4);
-+        rig.push(session_events::kGameOverRetry);
-+        rig.step();
-+        const SessionContext& ctx = rig.ctx();
-+        DG_CHECK(rig.progress->fam_won());
-+        DG_CHECK_EQ(rig.progress->get_run_alcohol_consumed(), 4);
-+        DG_CHECK_EQ(rig.progress->reset_count(), 0);
-+        DG_CHECK_EQ(rig.progress->get_lp(
-... [truncated 6873 chars]
-~~~~
-
-
-## 30. ASSISTANT (seq 371, 2027-01-01T11:52:07Z)
-
-### Reasoning
-
-a49's test file diff includes changes to existing F7 test (lp 3 -> 0), which in af2ddd78... let me check af2ddd78's test_main_game_session_results.cpp around fix12_f7 test: af2ddd78's owner report said "fix12d F7 Retry LP test expectations were aligned to fix12c LP residual (ResetProgressForNewGame recomputes level-1 row LP=0; title keeps lp=1)" in commit 2e53183c. So that part may already be in af2ddd78. Good.
-
-Let me wait for the build to finish. Meanwhile, check the build log progress? I'll avoid polling; let me check the fleet chat in background to see the latest #fix12 state (thread fix12). Actually fleet-talk read --to-me took ~2 min earlier. Let me run it in background and check when notified.
-
-Also check remaining pieces: what tests exist for pins (fix12_pin_consistency_audit). And how to run ctest (in build dir: ctest --test-dir work/build-r4 --output-on-failure). Let me prepare the list of commands I need:
-
-- ninja build (running)
-- ctest --test-dir work\build-r4 --output-on-failure
-- dg_gameplay_session_tests.exe (in work/build-r4/bin? or tests?) - locate after build.
-- pin audit: python tools\parity\fix12_pin_consistency_audit.py --repo-root repo --build-dir work\build-r4
-- p20 golden: tools/parity/p20_trace_tool.py validate ... Need exact commands from earlier logs. Let me look at owner's evidence dir reports/evidence/fix12/agent-20/* to see commands.
-- reference flow: python tools\parity\p20_agent21_reference_flow\run_reference_flow.py --repo-root repo --build-dir work\build-r4 --work-dir work\r5_ref_flow --runs 2
-- playthrough: dg_playthrough.exe --repo-root repo --out work\r5_pt
-- parity unittests: $env:DG_P20_21_BUILD_DIR=...; python -X utf8 -m unittest discover -s tests/parity -p "test_*.py"
-- abort audit: 45/45
-- player busted audit: 27/27 (after fix)
-- a49 retry audit: after port
-- check_duplicate_dg_tests.py
-- a6/a52/a53/a56/a57/a9/a19 audits etc.
-
-Let me look at the owner evidence commands and the fix12 report verification section.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git -C repo show af2ddd78:reports/tasks/fix12.md | Select-Object -Skip 120 -First 150", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-
-## Changes
-
-Final owner integration commits (worktree `work\wt-a20-final`, branch
-`agent-20/fix12`):
-
-- `48ed3305` merge fix12b (`40c8da8b`: F3/F4/F5 lifecycle, a44 `old==new`,
-  a21 `OnFailed`/pause anchor).
-- `8f8587f4` drop duplicated a21 F5 missing-script test.
-- `3f252ca3` merge fix12d (`df3e2406`: F7 endings, a50 nav + pending-effect
-  drop, a11 clock/Ending_02, a49 fades/dedup, T29 legacy removal), preserving
-  a6 `retry_state` projection.
-- `8ce9d39b` merge fix12a slice (`6ed3fe0f`: a6 order, a56 restart, a28
-  abort/fail routing, a34 result-script order) with test union.
-- `e1ada881` restore braces for unioned tests (event_router bp_commands,
-  GameOver deferred pause window).
-- `dbc6f8ed` merge fix12a update (`5226584c`: a9 saved-progress bridge + a17
-  write-back, search runtime reset/apply, runtime engine seed/write-back,
-  bridge tests + audit tool).
-- `2e53183c` align fix12d F7 Retry LP expectations to fix12c LP=0.
-- `183a0646` merge fix12a final stack (`c3eaa84a`: a30 PopCoinUI/FamOverkill
-  gate, a19 HideCoinUI order, a52 bridge pins, a47 verification) — single
-  `--refresh` pin run here.
-- `7e1e29a8` integrate fix12a final `ScriptDone{}` abort routing + refresh
-  pins/evidence/docs for final tree (a47 tool docstring, a25 docs refresh,
-  a19 test/postfix pin, 25 a25 evidence files).
-- `628b8e40` final verification evidence on `7e1e29a8`.
-- `5cb71c28` merge fix12a owner final `91579662` (`reports/tasks/fix12a.md`
-  + 3 agent-25 evidence files; final source tree).
-- Final report commit adds this file (`reports/tasks/fix12.md`).
-
-Final-tree source/doc changes inherited from slices: `src/gameplay/`
-(`main_game_session.{h,cpp}`, `scoring.cpp`, `saved_progress_bridge.h`,
-`story_script_runner.*`), `src/event_runtime/`, `src/ps4_app/runtime_engine.*`,
-`src/search_runtime.*`, `src/playthrough/playthrough.cpp`,
-`tests/gameplay/*`, `tests/event_runtime/*`, `tests/ps4_app/*`,
-`tests/playthrough/*`, `tests/parity/*`, `tools/parity/*`,
-`analysis/parity/*`, `docs/gameplay/session_controller.md`,
-`docs/parity_playthrough.md`, and the slice reports/evidence.
-
-## Verification
-
-All commands run on the final integration tree (Windows RDP `C:\dgps4-a20`,
-MinGW g++ 14.2.0, CMake 3.31.6, Ninja, Python 3.12.10, Release build dir
-`work\build-a20-final`). Captured outputs: `reports/evidence/fix12/agent-20/`.
-
-| check | command | result |
-| --- | --- | --- |
-| fresh Release build | `ninja -j 8` in `work\build-a20-final` (after `7e1e29a8` source) | **exit 0** (23/23 relink; `work\build-a20-final-4.log`) |
-| full ctest | `ctest --test-dir work\build-a20-final --output-on-failure -j 8` | **205/205 passed** (0 failed) — `ctest.txt` |
-| session tests | `work\build-a20-final\bin\dg_gameplay_session_tests.exe` | **69/69 tests passed, 0 failed checks** — `session_tests.txt` |
-| pin consistency | `python tools\parity\fix12_pin_consistency_audit.py --repo-root . --build-dir work\build-a20-final` | **verdict=PASS**, 40 pins checked, 0 stale/missing, 3 artifacts OK — `pin_audit_verify.txt` |
-| par03 boundary | `python tools\parity\par03_boundary_audit.py --vectors analysis\parity\par03_boundary_vectors.json --harness work\build-a20-final\bin\dg_p16_agent5_scoring_conformance.exe` | 171/171 boundary, 178 checks, **7/7 defect probes fixed** (M1 1/1, M2 1/1, M3 1/1, M5 3/3, M6 1/1), open=0, **BOUNDARY_PASS** — `par03_boundary_audit.{json,txt}` |
-| par03 independent exe audit | `python tools\parity\par03_independent_exe_audit.py --exe C:\dgps4-cache\original\...\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe --candidate-root . --data-dir analysis\gameplay\extracted\data` | **216/216 passed, 0 failed, verdict=PASS** (candidate_metadata 17/17, cooked_data 93/93, defect_anchor 4/4, exe_identity 5/5, fresh_data_hash 24/24, instruction_anchor 32/32, rodata 31/31, source_of_truth 10/10) — `par03_independent_exe_audit.{json,txt}` |
-| p20 trace validate / golden | `python tools\parity\p20_trace_tool.py validat
-... [truncated 4389 chars]
-~~~~
-
-
-## 31. ASSISTANT (seq 381, 2027-01-01T11:52:58Z)
-
-### Reasoning
-
-Good. Now I have the full command list. Let me check if the build finished. Read log tail once.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-Content C:\\dgps4-a28\\work\\r5_build_base.log -Tail 5; (Get-Item C:\\dgps4-a28\\work\\r5_build_base.log).Length", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-[288/486] Building CXX object tests/gameplay/CMakeFiles/dg_gameplay_loader_tests.dir/test_loader.cpp.obj
-[289/486] Building CXX object tests/gameplay/CMakeFiles/dg_game_menu_flow_tests.dir/test_game_menu_flow.cpp.obj
-[290/486] Building CXX object tests/gameplay/CMakeFiles/dg_gameplay_rules_tests.dir/test_rules.cpp.obj
-[291/486] Building CXX object tests/gameplay/CMakeFiles/dg_native_script_effects_tests.dir/test_native_script_effects.cpp.obj
-[292/486] Building CXX object tests/gameplay/CMakeFiles/dg_search_collection_tests.dir/test_search_collection.cpp.obj
-[293/486] Building CXX object tests/gameplay/CMakeFiles/dg_search_p06_vectors_tests.dir/test_p06_native_vectors.cpp.obj
-34367
-
-~~~~
-
-
-## 32. ASSISTANT (seq 391, 2027-01-01T11:53:18Z)
-
-### Reasoning
-
-Build is progressing (293/486). While waiting, let me check chat and also examine a49 audit tool and check if the retry gate source change can be ported cleanly. Also maybe check if `mark_fam_won` exists in af2ddd78's progress service and whether it requires save context. Let me grep.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git -C repo grep -n \"mark_fam_won\\|bool fam_won\" -- src/gameplay/main_game_session.h src/gameplay/main_game_session.cpp | Select-Object -First 20; git -C repo grep -n \"reset_progress_for_new_game\" -- src/gameplay/main_game_session.h | Select-Object -First 5", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-src/gameplay/main_game_session.cpp:2758:        const bool mark_fam_won_result = ctx.progress->mark_fam_won();
-src/gameplay/main_game_session.cpp:2759:        ctx.record("mark_fam_won", name(), sm.tick_index(),
-src/gameplay/main_game_session.cpp:2760:                   "MarkFamWon=" + bool_text(mark_fam_won_result) +
-src/gameplay/main_game_session.cpp:2764:            mark_fam_won_result ? "CS_EVENT_010_00" : "CS_Battle_Win";
-src/gameplay/main_game_session.cpp:2766:                   "MarkFamWon=" + bool_text(mark_fam_won_result) + " -> " +
-src/gameplay/main_game_session.h:364:    virtual bool mark_fam_won() = 0;
-src/gameplay/main_game_session.h:365:    virtual bool fam_won() const = 0;
-src/gameplay/main_game_session.h:407:    bool fam_won = false;
-src/gameplay/main_game_session.h:423:    bool mark_fam_won() override {
-src/gameplay/main_game_session.h:432:    bool fam_won() const override { return snapshot_.fam_won; }
-src/gameplay/main_game_session.h:372:    virtual void reset_progress_for_new_game() = 0;
-src/gameplay/main_game_session.h:439:    void reset_progress_for_new_game() override;
-src/gameplay/main_game_session.h:461:    //     (start_new_game_with_difficulty / reset_progress_for_new_game).
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28; git -C repo show 33532a05:tools/parity/fix12_agent49_retry_branch_progress_audit.py | Select-Object -First 50", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-#!/usr/bin/env python3
-"""fix12 helper agent-49 audit: ResetProgressForNewGame 0x144e106f0 retry
-branches vs the host MemoryProgressService baseline reset.
-
-Bug audited (found in the a6 retry-save merge on agent-20/fix12 f6a226f7 and
-carried into the fix12d shared WB_GameOver Retry handler):
-  the shared handler called MemoryProgressService::reset_progress_for_new_game()
-  unconditionally *before* applying the recovered RetrySaveState transition.
-  In the original Shipping exe the UMG thunk 0x144d273e0 calls 0x144e106f0 once,
-  and 0x144e106f0 early-returns for the retry-restore branches *before* the
-  new-game rebuild at 0x144e10ca9 (DeleteOldSave 0x144e11540 at 0x144e11135 and
-  the LP/level baseline recompute 0x144e10cb7..0x144e111ff):
-    * Blocked          -> 0x144e1152d xor al,al; ret (no progress change)
-    * PendingToken1b0  -> 0x144e10773 mov al,1 ... ret at 0x144e1077f
-    * ConsumedContinue -> 0x144e1082f mov al,1 ... ret at 0x144e10843
-    * RestoredLastBattle -> 0x144e10ca4 jmp 0x144e1082f (same early return)
-  Only ClearedToNewGame reaches 0x144e10ca9..0x144e11528 (save deleted and
-  recreated, so bHasWonAgainstFam [save+0x1b8] defaults false). The Challenge
-  tail 0x144e0e970 does not return to the fall-through path either: it rebuilds
-  the save and explicitly stores save+0x1b8 = 1 (0x144e0ea58 mov ecx,1;
-  0x144e0ea78 mov rax,[rbx+0x3d8]; 0x144e0ea8a mov [rax+0x1b8],cl).
-
-Second finding (a9 saved-progress bridge attribution):
-  MarkFamWon 0x144e0d530 reads/writes save+0x1b8 via [rcx+0x3d8] (0x144e0d53a
-  mov rbx,[rcx+0x3d8]; 0x144e0d5d2 cmp byte [rbx+0x1b8],0; 0x144e0d5e8 mov
-  byte [rbx+0x1b8],1). Inside 0x144e106f0 the only +0x1b8 accesses are
-  subsystem-relative ([rdi+0x1b8]) at 0x144e1075a / 0x144e107e0 / 0x144e1080c
-  (previous-search marker, passed in bl to 0x144e05f80); 0x144e1075a is NOT
-  save+0x1b8 and does not clear bHasWonAgainstFam. No instruction in
-  0x144e106f0 writes save+0x1b8 on the retry-restore branches (the restore
-  helpers 0x144e05f80 / 0x144e0d290 / 0x144e0e090 do not copy +0x1b8 either),
-  so fam_won must be preserved there.
-
-Stdlib only. Deterministic JSON (no paths, no timestamps).
-"""
-
-from __future__ import annotations
-
-import argparse
-import hashlib
-import json
-import re
-import struct
-import sys
-from pathlib import Path
-
-SCHEMA = "dgps4.fix12-agent49-retry-branch-progress-audit/1"
-TOOL = "tools/parity/fix12_agent49_retry_branch_progress_audit.py"
-DEFAULT_EXE = (
-    r"C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64"
-
-~~~~
-
-
-## 33. ASSISTANT (seq 405, 2027-01-01T11:53:58Z)
-
-### Reasoning
-
-a49 audit tool depends on exe disasm; it can run against the port source? Let me check the rest of the tool later. Let me look at how a49's audit tool verifies port wiring — it may check for `apply_retry_save_state` function names. If I port a49's code verbatim, audit passes. Let me look at the tool checks.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28; git -C repo show 33532a05:tools/parity/fix12_agent49_retry_branch_progress_audit.py | Select-String -Pattern \"main_game_session|def audit|check\\(|apply_retry|project_retry|source|src/\" | Select-Object -First 40", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-
-    def check(cid: str, ok: bool, detail: str, **extra) -> None:
-        check("exe.size", size_ok, f"size {len(data)} == {EXPECTED_SIZE}", actual=len(data))
-        check("exe.sha256", sha == EXPECTED_SHA256, "pinned original Shipping exe sha256",
-        check("thunk.entry", thunk[:9] == bytes.fromhex("40 53 48 83 ec 20 48 8b 42"),
-        check("thunk.call_reset", call[0] == 0xE8 and rel32_target(0x144D273FE, call) == RESET_VA,
-            check(cid, got == want, detail, va=f"0x{va:x}", bytes=got.hex(" "))
-            check(cid, tgt == target, detail, va=f"0x{va:x}", target=f"0x{tgt:x}")
-        check("reset.only_three_1b8_refs", hits == expected,
-        check("reset.no_save_1b8_access",
-            check(cid, got == want, detail, va=f"0x{va:x}")
-            check(cid, got == want, detail, va=f"0x{va:x}")
-            check(name, b"\xb8\x01\x00\x00" not in blob,
-            check(cid, got == want, detail, va=f"0x{va:x}")
-        check("deletesave.clear_state_target",
-        check("deletesave.no_save_1b8_clear", b"\xb8\x01\x00\x00" not in del_body,
-            check(cid, got == bytes.fromhex(hexbytes),
-    # --- Source checks on the host port.
-    session_cpp = (repo_root / "src/gameplay/main_game_session.cpp").read_text(encoding="utf-8")
-    session_h = (repo_root / "src/gameplay/main_game_session.h").read_text(encoding="utf-8")
-    check("source.apply_helper_present",
-          "RetryStateApplication apply_retry_save_state(SessionContext& ctx)" in session_cpp,
-    check("source.old_unconditional_call_removed",
-          "project_retry_save_state(ctx, sm, trace_state);" not in session_cpp,
-        r"const RetryStateApplication retry_apply = apply_retry_save_state\(ctx\);\s*"
-    check("source.rebuild_gate_found", m is not None,
-        check("source.challenge_gate_requires_returned_true",
-        check("source.rebuild_only_newgame_or_challenge",
-        check("source.challenge_marks_fam_won",
-    check("source.trace_order_preserved",
-    check("source.header_comment_corrected",
-
-
-~~~~
-
-
-## 34. ASSISTANT (seq 415, 2027-01-01T11:54:30Z)
-
-### Reasoning
-
-The audit tool checks exact source text. Porting a49's code verbatim on af2ddd78 would need a matching structure. Since a49's preview tree (18fc2407 + 33532a05) is based on a different tree, maybe simpler: instead of porting a49 source to af2ddd78, consider merging a49's branch? That would bring a49's preview tree state (which includes older fix12b/fix12a), conflicting with af2ddd78's newer fixes — risky.
-
-Alternative: take a49's source changes adapted to af2ddd78, and adapt the audit tool's expected patterns accordingly (or port function naming identically so audit passes). Let me look at the exact source checks in the a49 audit to see how strict.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28; git -C repo show 33532a05:tools/parity/fix12_agent49_retry_branch_progress_audit.py | Select-Object -Skip 235 -First 130", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-                break
-            # The disp32 b8 01 00 00 immediately follows its ModRM byte;
-            # require mod=10 (disp32) and rm != 4 (not a SIB operand) so
-            # opcode immediates that merely contain b8 01 00 00 are not
-            # counted.
-            modrm = body[i - 1] if i >= 1 else 0
-            if (modrm & 0xC0) == 0x80 and (modrm & 7) != 4:
-                hits.append(RESET_VA + i - 1)
-            pos = i + 1
-        # ModRM addresses of the three [rdi+0x1b8] accesses:
-        #   0x144e1075a: 40 88 b7 ...  (mov [rdi+0x1b8],sil)
-        #   0x144e107e0: 0f b6 9f ...  (movzx ebx,byte [rdi+0x1b8])
-        #   0x144e1080c: 40 88 b7 ...  (mov [rdi+0x1b8],sil)
-        expected = [0x144E1075C, 0x144E107E2, 0x144E1080E]
-        check("reset.only_three_1b8_refs", hits == expected,
-              "only +0x1b8 memory accesses in 0x144e106f0 are the three subsystem [rdi+0x1b8] reads/writes" +
-              " (modrm addresses)",
-              actual=[f"0x{h:x}" for h in hits], expected=[f"0x{h:x}" for h in expected])
-        # All three encode rdi as base (modrm reg bits: b7 rm=7, 9f rm=7
-        # with mod=10, so [rdi+disp32]).
-        check("reset.no_save_1b8_access",
-              img.read(0x144E1075B, 3)[1] == 0xB7
-              and img.read(0x144E107E1, 3)[1] == 0x9F
-              and img.read(0x144E1080D, 3)[1] == 0xB7,
-              "[rdi+0x1b8] base register rdi at all three accesses; save+0x1b8 untouched")
-
-        # --- Challenge tail 0x144e0e970 stores save+0x1b8 = 1.
-        chk = [
-            ("challenge.mov_ecx_1", 0x144E0EA58, "b9 01 00 00 00",
-             "mov ecx,1"),
-            ("challenge.save_ptr", 0x144E0EA78, "48 8b 83 d8 03 00 00",
-             "mov rax,[rbx+0x3d8] (save)"),
-            ("challenge.set_save_1b8", 0x144E0EA8A, "88 88 b8 01 00 00",
-             "mov [rax+0x1b8],cl (bHasWonAgainstFam = 1)"),
-        ]
-        for cid, va, hexbytes, detail in chk:
-            want = bytes.fromhex(hexbytes)
-            got = img.read(va, len(want))
-            check(cid, got == want, detail, va=f"0x{va:x}")
-
-        # --- MarkFamWon 0x144e0d530 uses [save+0x1b8] via [rcx+0x3d8].
-        mf = [
-            ("markfamwon.load_save", 0x144E0D53A, "48 8b 99 d8 03 00 00",
-             "mov rbx,[rcx+0x3d8]"),
-            ("markfamwon.test_save_1b8", 0x144E0D5D2, "80 bb b8 01 00 00 00",
-             "cmp byte [rbx+0x1b8],0"),
-            ("markfamwon.set_save_1b8", 0x144E0D5E8, "c6 83 b8 01 00 00 01",
-             "mov byte [rbx+0x1b8],1"),
-        ]
-        for cid, va, hexbytes, detail in mf:
-            want = bytes.fromhex(hexbytes)
-            got = img.read(va, len(want))
-            check(cid, got == want, detail, va=f"0x{va:x}")
-
-        # Restore helpers do not write save+0x1b8: 0x144e05f80 (ConsumedContinue),
-        # 0x144e0d290 (RestoredLastBattle tail) have no +0x1b8 displacement.
-        for name, start, end in [
-            ("restore.05f80_no_save_1b8", 0x144E05F80, 0x144E062E0),
-            ("restore.0d290_no_save_1b8", 0x144E0D290, 0x144E0D460),
-        ]:
-            blob = img.read(start, end - start)
-            check(name, b"\xb8\x01\x00\x00" not in blob,
-                  f"helper 0x{start:x}..0x{end:x} has no +0x1b8 access")
-
-        # DeleteOldSave 0x144e11540 (called by the new-game rebuild at
-        # 0x144e11135) never clears save+0x1b8 in place: it clears the search
-        # sub-record save+0x280 (0x144e04bc0), clears the subsystem retry state
-        # via 0x144e08ae0 and then drops the save pointer ([subsystem+0x3d8]=0).
-        # fam_won resets on ClearedToNewGame only because the old save object is
-        # discarded and the rebuilt save defaults false.
-        del_anchors = [
-            ("deletesave.load_save_ptr", 0x144E11557, "48 8b 89 d8 03 00 00",
-             "mov rcx,[rcx+0x3d8] (save)"),
-            ("deletesave.clear_subsystem_state", 0x144E115D2, "e8 09 75 ff ff",
-             "c
-... [truncated 3129 chars]
-~~~~
-
-
-## 35. ASSISTANT (seq 425, 2027-01-01T11:54:59Z)
-
-### Reasoning
-
-OK. Porting a49's exact code with the regex-compatible structure onto af2ddd78 should make the audit pass. Let me see the rest of the source checks to make sure I match formatting.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28; git -C repo show 33532a05:tools/parity/fix12_agent49_retry_branch_progress_audit.py | Select-Object -Skip 365 -First 90", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-        check("source.rebuild_only_newgame_or_challenge",
-              "!retry_apply.applied" in cond
-              and "RetryResetBranch::ClearedToNewGame" in cond
-              and "challenge_rebuilt" in cond,
-              "baseline rebuild only for unengaged, ClearedToNewGame, successful Challenge",
-              actual=cond)
-        check("source.challenge_marks_fam_won",
-              "if (challenge_rebuilt)" in inside and "mark_fam_won()" in inside,
-              "Challenge branch sets save+0x1b8=1 via mark_fam_won (0x144e0ea8a)")
-    # Trace row order preserved: reset row before retry_reset_state row.
-    i_reset = session_cpp.find('ctx.record("reset_progress_for_new_game", trace_state')
-    i_retry = session_cpp.find('ctx.record("retry_reset_state", trace_state')
-    check("source.trace_order_preserved",
-          0 <= i_reset < i_retry,
-          "reset_progress_for_new_game row recorded before retry_reset_state row")
-    check("source.header_comment_corrected",
-          "early\n    //     returns in 0x144e106f0" in session_h
-          and "0x144e0ea8a" in session_h,
-          "MemoryProgressService header documents retry-restore preservation + Challenge=1")
-
-    result = {
-        "pass": not errors,
-        "errors": errors,
-        "checks": checks,
-        "summary": {"total": len(checks), "passed": len(checks) - len(errors),
-                    "failed": len(errors)},
-        "findings": {
-            "original_branch_behavior": {
-                "Blocked": "returns false at 0x144e1152d; progress/save untouched",
-                "PendingToken1b0": "returns true at 0x144e10773..0x144e1077f; progress/save untouched",
-                "ConsumedContinue": "returns true at 0x144e1082f..0x144e10843 after 0x144e05f80 restore; no new-game rebuild",
-                "RestoredLastBattle": "jmp 0x144e1082f at 0x144e10ca4; no new-game rebuild",
-                "Challenge": "0x144e0e970 rebuild; 0x144e0ea8a sets save+0x1b8=1 (fam_won true)",
-                "ClearedToNewGame": "0x144e10ca9..0x144e11528 DeleteOldSave 0x144e11540 + LP/level recompute; fresh save fam_won false",
-            },
-            "port_defect_fixed": "unconditional MemoryProgressService::reset_progress_for_new_game() wiped fam_won/run_alcohol/baseline on early-return retry branches and on Challenge",
-            "challenge_rejected_guard": "0x144e0e99f cmp +0x419 / jne 0x144e0eb34 xor al,al; ret -> no save rebuild, fam_won preserved; port gates the Challenge rebuild on returned_true",
-            "fam_won_reset_mechanism": "ClearedToNewGame resets bHasWonAgainstFam only by discarding the old save: DeleteOldSave 0x144e11540 drops [subsystem+0x3d8] (0x144e115d7) after clearing subsystem state 0x144e08ae0; the freshly built save defaults +0x1b8=0. No instruction writes save+0x1b8=0 in place.",
-            "a9_sub_1b8_attribution": "0x144e1075a clears subsystem+0x1b8 (previous-search marker, passed in bl to 0x144e05f80), not save+0x1b8 (bHasWonAgainstFam). The a9 audit's reset_clear_0x1b8_va=0x144e1075a claim is misattributed.",
-        },
-    }
-    report.update(result)
-
-    out_path = Path(args.out)
-    if not out_path.is_absolute():
-        out_path = repo_root / out_path
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-
-    for item in checks:
-        print(("PASS " if item["pass"] else "FAIL ") + item["id"] + ": " + item["detail"])
-    print(f"{result['summary']['passed']}/{result['summary']['total']} checks passed")
-    print("wrote:", out_path)
-    print("VERDICT:", "PASS" if result["pass"] else "FAIL")
-    return 0 if result["pass"] else 1
-
-
-if __name__ == "__main__":
-    sys.exit(main())
-
-~~~~
-
-
-## 36. ASSISTANT (seq 435, 2027-01-01T11:55:02Z)
-
-### Reasoning
-
-Now let me check the build status. I'll wait for notification; let me do the fleet-talk read in background meanwhile (with timeout). Actually I want to see if a20 pushed anything new; will fetch later.
-
-Let me check build log quickly (single read is fine).
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-Content C:\\dgps4-a28\\work\\r5_build_base.log -Tail 3", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-[481/486] Linking CXX executable bin\dg_playthrough_tests.exe
-[482/486] Building CXX object tests/runtime_app/CMakeFiles/dg_runtime_app_tests.dir/test_runtime_app.cpp.obj
-[483/486] Linking CXX executable bin\dg_runtime_app_tests.exe
-
-~~~~
-
-
-## 37. SYNTHETIC (seq 446, 2027-01-01T11:55:04Z)
-
-<background-result kind="shell" id="sh_2d1156947001rFvRtUeUTZ2Az5" state="completed" command="cd C:\dgps4-a28; ninja -C work\build-r4 -j 8 *> work\r5_build_base.log; "EXIT=$LASTEXITCODE"; Get-Content work\r5_build_base.log -Tail 8">
-EXIT=0
-[476/486] Linking CXX executable bin\dg_ps4_runtime_entry_flow_tests.exe
-[477/486] Linking CXX executable bin\dg_perf_tests.exe
-[478/486] Linking CXX executable bin\dg_fix12_agent51_overkill_bridge_tests.exe
-[479/486] Linking CXX executable bin\dg_fix12_agent9_saved_progress_bridge_tests.exe
-[480/486] Linking CXX executable bin\dg_p20_edge_flows_tests.exe
-[481/486] Linking CXX executable bin\dg_playthrough_tests.exe
-[482/486] Building CXX object tests/runtime_app/CMakeFiles/dg_runtime_app_tests.dir/test_runtime_app.cpp.obj
-[483/486] Linking CXX executable bin\dg_runtime_app_tests.exe
-
-</background-result>
-
-
-## 38. ASSISTANT (seq 447, 2027-01-01T11:55:04Z)
-
-### Reasoning
-
-Build success on owner tree + audit fix. Now run baseline verification on owner tree af2ddd78:
-- ctest (full)
-- session tests
-- pin audit
-- abort audit (done 45/45)
-- player_busted audit (should show missing gate failures)
-- p20 golden check + playthrough
-- trace full round
-- reference flow
-- par03 boundary + exe audit
-- a49 audit (should fail on owner tree, confirming bug)
-- duplicate test check (not in owner tree; it's in 2d999c83)
-
-Let me run ctest in background and the fast Python audits in parallel. Where are binaries? work\build-r4\bin. Let me run ctest with output log. Also run session tests. Careful: ctest might take ~30s. Run in parallel: ctest, session tests, pin audit, player_busted audit (with new binary now built from owner tree => should show before-fix values/failures).
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"background": true, "command": "cd C:\\dgps4-a28; ctest --test-dir work\\build-r4 --output-on-failure -j 8 *> work\\r5_ctest_owner.txt; \"CTEST_EXIT=$LASTEXITCODE\"; Select-String -Path work\\r5_ctest_owner.txt -Pattern \"tests passed|tests failed\" | Select-Object -Last 2 | ForEach-Object { $_.Line }", "timeout": 300000, "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-Command moved to the background (shell ID: sh_2d11a93450015sV0k3C232oGky).
-PID: 3780
-Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\6b760726c86958a564fe6699ff73eaaa98762d22\sh_2d11a93450015sV0k3C232oGky.out
-You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28; python repo\\tools\\parity\\fix12_pin_consistency_audit.py --repo-root repo --build-dir work\\build-r4 *> work\\r5_pin_audit_owner.txt; \"PIN_EXIT=$LASTEXITCODE\"; Get-Content work\\r5_pin_audit_owner.txt -Tail 12", "timeout": 180000, "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-PIN_EXIT=0
-pins: 40 checked, 0 stale/missing
-advisory legacy pin literals outside refreshed files: 10
-  LEGACY docs/parity_playthrough.md:26 (571eb369dfbe3c52)
-  LEGACY tests/gameplay/test_fix12_agent20_r23_bridge.cpp:328 (3a80607ffc002bcb)
-  LEGACY tests/gameplay/test_fix12_agent20_r23_bridge.cpp:320 (571eb369dfbe3c52)
-  LEGACY tests/parity/test_fix12_pin_consistency_audit.py:85 (3a80607ffc002bcb)
-  LEGACY tests/parity/test_fix12_pin_consistency_audit.py:113 (3a80607ffc002bcb)
-  LEGACY tools/parity/fix12_pin_consistency_audit.py:173 (3a80607ffc002bcb)
-  LEGACY tools/parity/fix12_pin_consistency_audit.py:174 (571eb369dfbe3c52)
-  LEGACY tools/parity/fix12_pin_consistency_audit.py:175 (4e4b5d9d06901372)
-  LEGACY tools/parity/fix12_pin_consistency_audit.py:176 (0d71289b94f44938)
-  LEGACY tools/parity/fix12_pin_consistency_audit.py:177 (b4422c30a78f493ab985f260ba1e7420dd216bd249787661c225c0e9d9d0e7dc)
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28; python work\\r5_player_busted_audit_owner.py --repo-root repo --exe C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe --build-dir work/build-r4 --json-out work\\r5_player_busted_audit_owner.json *> work\\r5_player_busted_audit_owner.txt; \"EXIT=$LASTEXITCODE\"; Select-String -Path work\\r5_player_busted_audit_owner.txt -Pattern \"FAIL|PASS|passed\" | Select-Object -Last 12 | ForEach-Object { $_.Line }", "timeout": 120000, "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-EXIT=1
-  [FAIL] port.event_runtime_apply_fam_overkill_pass_through
-  [FAIL] port.event_router_apply_battle_overkill_pass_through
-  [FAIL] port.scoring_ui_bind_overkill_player_busted
-  [FAIL] tests.session_bust_both_overkill_gate
-  [FAIL] tests.facade_busted_overkill_and_reward
-  [FAIL] tests.scoring_ui_player_busted
-  [FAIL] tests.event_router_player_busted
-  [FAIL] binary.dg_gameplay_session_tests.exe.fix12a_agent28_bust_both_player_busted_blocks_fam_overkill_bonus
-  [PASS] binary.dg_p16_agent47_scoring_facade_tests.exe.p16_agent47_coin_signed_step_and_victory_parity
-  [PASS] binary.dg_p16_agent47_scoring_facade_tests.exe.p16_agent47_deck_bonus_and_overkill_parity
-  [PASS] binary.dg_scoring_ui_tests.exe.overkill_is_data_only_because_widget_tree_is_empty
-  [PASS] binary.dg_event_runtime_tests.exe.runtime_gameplay_apply_battle_overkill
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28; git -C repo show 33532a05:tools/parity/fix12_agent49_retry_branch_progress_audit.py > work\\r5_a49_retry_audit_owner.py; python work\\r5_a49_retry_audit_owner.py --repo-root repo --exe C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe --out work\\r5_a49_retry_audit_owner.json *> work\\r5_a49_retry_audit_owner.txt; \"EXIT=$LASTEXITCODE\"; Select-String -Path work\\r5_a49_retry_audit_owner.txt -Pattern \"FAIL|checks passed|VERDICT\" | ForEach-Object { $_.Line }", "timeout": 120000, "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-EXIT=1
-FAIL source.apply_helper_present: retry state transition applied before choosing the progress rebuild
-FAIL source.rebuild_gate_found: handler gates reset_progress_for_new_game on rebuild_progress
-FAIL source.header_comment_corrected: MemoryProgressService header documents retry-restore preservation + Challenge=1
-66/69 checks passed
-VERDICT: FAIL
-
-~~~~
-
-
-## 39. ASSISTANT (seq 470, 2027-01-01T11:55:24Z)
-
-### Reasoning
-
-Baseline on owner af2ddd78 confirms:
-- pin audit PASS 40/0
-- a28 abort audit 45/45 after my fix
-- player_busted audit: fails on owner tree (before fix), only binary test missing too. Need count: let me check summary.
-- a49 retry audit: 66/69 FAIL on owner tree (source checks fail), confirming the retry reset bug is present in af2ddd78.
-
-Now, while ctest runs, let me build the integration fix candidate on my branch:
-1. Merge origin/agent-21/help-fix12 (9480e9de) -> player_busted fix. But 82620512 is a merge commit with old history; merging the branch might bring that history; it's fine. Actually merge 9480e9de directly to avoid unrelated history noise: `git merge --no-ff 9480e9de`.
-2. Apply a49's retry source changes adapted to af2ddd78 + a49 audit tool + regression tests.
-3. Merge origin/agent-13/fix12b (2d999c83) -> duplicate test guard + report.
-4. Also add my r4 player_busted audit tool to tools/parity.
-
-Wait: should I include the retry fix in the same branch as a28 helper verification? Yes, as reviewed fix deliverable. But I need to be careful: any changes to traces/pins from retry fix? a49's test changes to scenario/playthrough tests exist because tree changed: tests/gameplay/test_main_game_session_scenario.cpp, tests/playthrough/test_playthrough.cpp, tests/ps4_app/test_runtime_real_flow.cpp, etc. those were needed on a49's preview tree because the retry reset behavior changed? Let me examine those diffs to understand whether pin changes are caused by the retry fix.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git -C repo show 33532a05 -- tests/gameplay/test_main_game_session_scenario.cpp tests/playthrough/test_playthrough.cpp tests/ps4_app/test_runtime_real_flow.cpp tests/gameplay/test_story_script_runner.cpp tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp tests/ps4_app/test_runtime_engine.cpp | Select-Object -First 240", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-commit 33532a05a6146bfaae43ca2db1b493ed20a1f9c5
-Author: agent-49 <agent-49@fleet.local>
-Date:   Fri Jan 1 11:26:38 2027 +0000
-
-    fix12 helper a49 round 5: gate retry progress reset on ResetProgressForNewGame branches (preserve baseline/fam_won on early returns, mark_fam_won after Challenge rebuild) + exe audit tool/evidence + a9 0x144e1075a attribution fix + merge-preview pins
-
-diff --git a/tests/gameplay/test_main_game_session_scenario.cpp b/tests/gameplay/test_main_game_session_scenario.cpp
-index 3e95d7ec..f651896e 100644
---- a/tests/gameplay/test_main_game_session_scenario.cpp
-+++ b/tests/gameplay/test_main_game_session_scenario.cpp
-@@ -81,8 +81,8 @@ DG_TEST(r15_full_round_scenario_golden) {
-     const ScenarioResult second = run_full_round_scenario();
- 
-     DG_CHECK_EQ(first.name, std::string("full_round"));
--    DG_CHECK_EQ(first.trace.size(), static_cast<std::size_t>(597));
--    DG_CHECK_EQ(second.trace.size(), static_cast<std::size_t>(597));
-+    DG_CHECK_EQ(first.trace.size(), static_cast<std::size_t>(598));
-+    DG_CHECK_EQ(second.trace.size(), static_cast<std::size_t>(598));
-     DG_CHECK_EQ(first.ticks, 153ULL);
-     DG_CHECK_EQ(second.ticks, 153ULL);
-     // p95 merged golden (p20 recovered bar rules/state machine + p86 scoring
-@@ -103,7 +103,7 @@ DG_TEST(r15_full_round_scenario_golden) {
-     // The T26 reward comes from the decoded AddCoinBattleWin command: turn-4
-     // Fam 118/6, excess 112, alcohol score 120, rule 1 x2 => base=800
-     // coins=1600 (coin 0->1600), matching the recovered p07/p86 model.
--    DG_CHECK_EQ(first.trace_hash, std::string("a6ce4727d645f155"));
-+    DG_CHECK_EQ(first.trace_hash, std::string("84d8b725fc947348"));
-     DG_CHECK_EQ(second.trace_hash, first.trace_hash);
-     DG_CHECK_EQ(first.trace_text, second.trace_text);
-     DG_CHECK_EQ(first.visited_states, second.visited_states);
-@@ -114,7 +114,7 @@ DG_TEST(r15_full_round_scenario_golden) {
-     DG_CHECK(first.trace_text.rfind(
-                  "1|1|map_enter|MapEntry|options=From=NewGame?", 0) == 0);
-     const std::string last_line =
--        "597|153|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?";
-+        "598|153|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?";
-     DG_CHECK(first.trace_text.size() > last_line.size());
-     DG_CHECK(first.trace_text.compare(first.trace_text.size() - last_line.size(),
-                                       last_line.size(), last_line) == 0);
-@@ -214,10 +214,10 @@ DG_TEST(r15_full_round_scenario_golden) {
-     // Seed sensitivity of the deterministic host RNG (deck draws / bucket masks).
-     const ScenarioResult other_seed = run_full_round_scenario(12345);
-     DG_CHECK_EQ(other_seed.ticks, 153ULL);
--    DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(597));
-+    DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(598));
-     // Seed 12345 golden refreshed on the merged F1/F2 + F5 + LP-residual
-     // tree (597 entries, 153 ticks, hash 581e1b878bc2cfbb).
--    DG_CHECK_EQ(other_seed.trace_hash, std::string("581e1b878bc2cfbb"));
-+    DG_CHECK_EQ(other_seed.trace_hash, std::string("e8295db5d337a882"));
-     DG_CHECK(other_seed.trace_hash != first.trace_hash);
-     DG_CHECK(other_seed.trace_text != first.trace_text);
-     const ScenarioResult other_seed_again = run_full_round_scenario(12345);
-diff --git a/tests/gameplay/test_story_script_runner.cpp b/tests/gameplay/test_story_script_runner.cpp
-index 0852c6c7..09191852 100644
---- a/tests/gameplay/test_story_script_runner.cpp
-+++ b/tests/gameplay/test_story_script_runner.cpp
-@@ -765,10 +765,12 @@ DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
-     const ScenarioResult with_runner = run_full_round_scenario(20261229, runner);
-     const ScenarioResult memory_runner = run_full_round_scenario(20261229);
-     DG_CHECK_EQ(with_runner.ticks, 153ULL);
--    DG_CHECK_EQ(with_runner.trace.size(), s
-... [truncated 7407 chars]
-~~~~
-
-
-## 40. SYNTHETIC (seq 480, 2027-01-01T11:55:30Z)
-
-<background-result kind="shell" id="sh_2d11a93450015sV0k3C232oGky" state="completed" command="cd C:\dgps4-a28; ctest --test-dir work\build-r4 --output-on-failure -j 8 *> work\r5_ctest_owner.txt; "CTEST_EXIT=$LASTEXITCODE"; Select-String -Path work\r5_ctest_owner.txt -Pattern "tests passed|tests failed" | Select-Object -Last 2 | ForEach-Object { $_.Line }">
-CTEST_EXIT=0
-100% tests passed, 0 tests failed out of 205
-
-</background-result>
-
-
-## 41. ASSISTANT (seq 481, 2027-01-01T11:55:30Z)
-
-### Reasoning
-
-ctest on owner tree af2ddd78 + audit fix: 205/205 PASS. Good baseline.
-
-The a49 test diffs are mostly pin updates from its preview tree (not needed on af2ddd78 where pins already are 598/84d8..). The functional test additions are in test_main_game_session_results.cpp (new DG_TEST fix12_agent49_retry_branches_preserve_progress_baseline) and possibly the LP change in test_story_script_runner.cpp f7 test (check af2ddd78's current value: get_lp()==3 or 0?). Let me check af2ddd78's test_story_script_runner.cpp around fix12d_f7_retry_title... and test_main_game_session_results.cpp around line 3068.
-
-Also note a49's change in test_runtime_engine.cpp relaxing `gameplay_endings_recorded==1` to `>=1` — that's likely due to a different tree state (their preview tree didn't have fix12e stuff?). Don't port that.
-
-Let me check af2ddd78 current test expectations for the f7 retry tests.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28; git -C repo grep -n \"retry ? 3 : 1\\|retry ? 0 : 1\\|get_lp(), 3\\|lp=3\" af2ddd78 -- tests/gameplay | Select-Object -First 20; git -C repo show af2ddd78:tests/gameplay/test_main_game_session_results.cpp | Select-Object -Skip 3060 -First 45", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-af2ddd78:tests/gameplay/test_main_game_session_evidence.cpp:714:        // LP=0 -> LP=MaxLP=0 (no extra LP write, no initial_lp=3 constant).
-af2ddd78:tests/gameplay/test_main_game_session_results.cpp:1548:        DG_CHECK_EQ(progress.get_lp(), 3);
-af2ddd78:tests/gameplay/test_main_game_session_results.cpp:1652:            // LP=1.  Reset clamps LP/MaxLP to the row (old lp=2/max_lp=3).
-af2ddd78:tests/gameplay/test_main_game_session_results.cpp:1701:            DG_CHECK_EQ(progress.get_lp(), 3);
-af2ddd78:tests/gameplay/test_main_game_session_results.cpp:1705:            DG_CHECK_EQ(progress.get_lp(), 3);
-af2ddd78:tests/gameplay/test_main_game_session_results.cpp:3072:        // from saved XP (xp=0 -> level 1 -> row1 LP=0; pre-fix12c initial_lp=3).
-af2ddd78:tests/gameplay/test_story_script_runner.cpp:1494:        DG_CHECK_EQ(rig.progress->get_lp(), c.retry ? 0 : 1);
-        rig.session.enter_state(rig.machine, StateIndex::Ending_01);
-        rig.step();
-        DG_CHECK_EQ(top_name(rig), std::string("Ending_01"));
-        DG_CHECK_EQ(rig.progress->save_count(), 0);
-        rig.push(session_events::kGameOverRetry);
-        rig.step();
-        const SessionContext& ctx = rig.ctx();
-        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(0));
-        DG_CHECK(ctx.level_exited);
-        DG_CHECK(rig.progress->b_start_new_game());
-        // fix12c LP residual: ResetProgressForNewGame recomputes level-row LP
-        // from saved XP (xp=0 -> level 1 -> row1 LP=0; pre-fix12c initial_lp=3).
-        DG_CHECK_EQ(rig.progress->get_lp(), 0);
-        DG_CHECK_EQ(rig.progress->get_run_alcohol_consumed(), 0);
-        DG_CHECK_EQ(rig.progress->reset_count(), 1);
-        DG_CHECK_EQ(rig.progress->save_count(), 1);
-        DG_CHECK(trace_has(ctx, "gameover_retry", "Ending_01",
-                           "On Retry WB_Choise right button fade_out_delay=0.600000"));
-        DG_CHECK(trace_has(ctx, "reset_progress_for_new_game", "Ending_01",
-                           "K[40] @1252 lp=0"));
-        DG_CHECK(trace_has(ctx, "async_save_data", "Ending_01",
-                           "K[42] @1324 AsyncSaveData"));
-        DG_CHECK(trace_has(ctx, "set_b_start_new_game", "Ending_01",
-                           "value=true K[44]-K[45] Not_PreBool(bChallengeChoiceOnly)"));
-        DG_CHECK(trace_has(ctx, "transition", "Ending_01",
-                           "to=LV_Sandbox_MainGame G10 options=From=NewGame?"));
-        DG_CHECK_EQ(rig.navigation->requests().size(), static_cast<std::size_t>(1));
-        if (!rig.navigation->requests().empty()) {
-            const MemoryMapNavigationService::Request& req =
-                rig.navigation->requests()[0];
-            DG_CHECK_EQ(req.map_path,
-                        std::string("/Game/Bacchus/Maps/Sandbox/MainGame/"
-                                    "LV_Sandbox_MainGame"));
-            DG_CHECK(req.absolute);
-            DG_CHECK_EQ(req.options, std::string("From=NewGame?"));
-        }
-        DG_CHECK(rig.presentation->has("camera_fade", "0.60"));
-        // F7 + F2 polarity interaction: Retry's ResetProgressForNewGame clears
-        // bFamWon (+0x1b8, original 0x144e106f0), so the first win of the next
-        // run selects CS_EVENT_010_00 again (MarkFamWon 0->1 returns true,
-        // SwitchValue @4546), not CS_Battle_Win.
-        DG_CHECK(!rig.progress->fam_won());
-        {
-            SessionDependencies next_deps;
-            next_deps.progress = rig.progress;
-
-~~~~
-
-
-## 42. ASSISTANT (seq 491, 2027-01-01T11:55:34Z)
-
-### Reasoning
-
-af2ddd78 already has LP=0 in f7 tests. Good.
-
-Now build the fix preview on my branch:
-Step A: merge 9480e9de (a21 player_busted fix) with --no-ff. It touches many tests/evidence + code; should merge cleanly since parent is af2ddd78 and my branch is af2ddd78 + audit commit. Let me do it.
-
-Step B: merge 2d999c83 (a13 guard + report). af2ddd78 merged 40c8da8b which is ancestor, so merging 2d999c83 should be clean.
-
-Step C: port a49 retry gating source/tests + audit tool.
-
-Potential interaction between a21's changes and a49's changes: a21 modifies main_game_session.cpp Cheer section and run_full_round_scenario; a49 modifies handle_wb_gameover_navigation + header. No overlap likely.
-
-Let me do Step A & B now.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28; git -C repo merge --no-ff 9480e9de -m \"fix12 helper agent-28 r5: merge a21 9480e9de (IsFamOverkill player-busted +0x120 gate) onto owner af2ddd78\" 2>&1 | Select-Object -Last 6; git -C repo status --short | Select-Object -First 10; git -C repo log --oneline -1", "timeout": 120000, "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
- create mode 100644 reports/evidence/fix12/agent-21/overkill_player_busted_probe_after_fix_output.txt
- create mode 100644 reports/evidence/fix12/agent-21/p07_validate_after_fix.txt
- create mode 100644 reports/evidence/fix12/agent-21/par03_boundary_after_fix.txt
- create mode 100644 reports/evidence/fix12/agent-21/pin_consistency_after_fix.txt
- create mode 100644 reports/evidence/fix12/agent-21/script_command_spec_after_fix.txt
- create mode 100644 reports/helpers/fix12-agent-21.md
-?? work/
-736d12d3 fix12 helper agent-28 r5: merge a21 9480e9de (IsFamOverkill player-busted +0x120 gate) onto owner af2ddd78
-
-~~~~
-
-
-## 43. ASSISTANT (seq 501, 2027-01-01T11:55:38Z)
-
-### Reasoning
-
-Note `?? work/` untracked in repo? There's a `repo/work` maybe created by pin audit? Let me check later and not commit it (it's untracked; ensure not added by deliver — ps4-git deliver probably adds all changed files? Check `git status` — `?? work/` might be created by tools. Let me inspect and remove if temporary. Actually careful: `repo/work` untracked could be from pin audit's default build? Let me check contents.
-
-Now merge 2d999c83.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28; git -C repo merge --no-ff 2d999c83 -m \"fix12 helper agent-28 r5: merge a13 fix12b tail 2d999c83 (duplicate-DG_TEST guard + report corrections)\" 2>&1 | Select-Object -Last 5; git -C repo log --oneline -1; Get-ChildItem repo\\work -ErrorAction SilentlyContinue | Select-Object Name", "timeout": 120000, "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-Auto-merging docs/parity_playthrough.md
-CONFLICT (content): Merge conflict in docs/parity_playthrough.md
-Auto-merging tests/gameplay/test_story_script_runner.cpp
-Automatic merge failed; fix conflicts and then commit the result.
-736d12d3 fix12 helper agent-28 r5: merge a21 9480e9de (IsFamOverkill player-busted +0x120 gate) onto owner af2ddd78
-
-Name
-----
-r5_a49_retry_audit_owner.json
-
-
-~~~~
-
-
-## 44. ASSISTANT (seq 511, 2027-01-01T11:55:42Z)
-
-### Reasoning
-
-Conflict in docs/parity_playthrough.md and maybe test_story_script_runner.cpp? Output truncated; let me check git status conflict list. The 2d999c83 branch is based on 40c8da8b (fix12b) which had different docs content (stale numbers) and af2ddd78 already has refreshed docs. I should keep af2ddd78's docs (ours) and take 2d999c83's new files (check_duplicate_dg_tests.py + fix12b.md report improvements). Let me inspect conflict.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28; git -C repo status --short | Select-String \"^(UU|AA|DU|UD)\"; git -C repo diff --name-only --diff-filter=U", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-
-UU docs/parity_playthrough.md
-docs/parity_playthrough.md
-
-
-~~~~
-
-
-## 45. ASSISTANT (seq 521, 2027-01-01T11:55:45Z)
-
-### Reasoning
-
-Only docs/parity_playthrough.md conflicted. af2ddd78's version is the refreshed final prose; 2d999c83's version would be the slice-era doc plus fixes. The owner already refreshed it for final pins. I should keep ours (af2ddd78). But 2d999c83's fix12b report and guard tool are additive. Let me check what 2d999c83 changed in docs/parity_playthrough.md vs 40c8da8b, to see whether any fix in 2d999c83's docs is needed beyond af2ddd78's version. `git show 2d999c83 -- docs/parity_playthrough.md` shows the diff (probably just stale numbers removed/fixed). Since af2ddd78's doc was refreshed by owner after that, keep ours. Use `git checkout --ours docs/parity_playthrough.md`, add, commit.
-
-Wait — was the docs conflict due to 2d999c83's parent 40c8da8b having an older version than af2ddd78's? Actually 2d999c83's diff to docs/parity_playthrough.md is probably from commit e3bfee98 "docs bar_round row corrected", which might be relevant. Let me check the diff and compare with af2ddd78's version.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28; git -C repo show 2d999c83 -- docs/parity_playthrough.md | Select-Object -First 60; \"=== ours section ===\"; Select-String -Path repo\\docs\\parity_playthrough.md -Pattern \"bar_round|597|598|d4693f|84d8b7\" | Select-Object -First 20 | ForEach-Object { $_.LineNumber.ToString() + \": \" + $_.Line }", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-=== ours section ===
-11: boot -> title -> pause/settings -> title -> menu -> bar_round -> search
-27: | bar_round | 2570-2723 | `dg_gameplay_session` r15 `run_full_round_scenario(seed=20261229)`, `dg_ui` scenario `bar_hud` (`WB_MainGame`, `WB_MainGame_Board`), recovered p86 scoring defaults | `MapEntry From=NewGame` -> 6 turns of the recovered state machine (`Start`, `PlayDrinkToBoard`, `ShuffleDrinksOnBoard`, `SelectTrickCard`, `SelectGlassPlayer`, `SelectGlassBartender`, `SelectedGlassBoth`, `Cheer`, `DrawCard`, `SuggestChangeRules`; `BustBartender` turn 4, `BustPlayer` turns 5-6, `GameOver` + Retry) with 16 distinct EventScripts dispatched (56 `script`/`script_completed` pairs), recovered scoring hooks (no synthetic coin hook), growth transition and choice dialog, and the projected recovered audio cues (section 2). The r15 scenario hash is `84d8b725fc947348` (598 entries, 153 ticks, 15 visited states; fix12a adds the decoded body-before-`script_completed` ordering, `HideCoinUI` x2 interleaved with `HideOverkillBonus`, `pop_coin_ui` sink and the saved-progress bridge/write-back -> +1 event row over the fix12c 597/`a6ce4727d645f155` tree; a57 merged tree 7602f502 + a13 fix12 BustPlayer F3/F4 + a60 F7 Ending_01 + a18 F5 GameOver; pre-a13 golden was 568 entries / 32 ticks / `aa251774ca587d40`; a13 splits the synchronous coin flip into Start CoinFlip @3275 -> kCoinFlipPressed -> OnPressed/Result/RandomBool @3628 + WB_CoinFlipResult IsFront + WaitDelay(2.0 s) @3466 -> OnFinish_37D1 @4114 after 120 ticks (ticks 26 -> 147), adds 3x `restart_glass` @2504 + explicit `K2_EndAbility@3260` on the true branch, `K2_EndAbility@823`/`@1988` on the Bust false branch, `K2_EndAbility@368` (6F6C OnCompleted/OnFailed) and `K2_EndAbility@290` (T23 CS_EVENT_020_00): +8 rows / +121 ticks -> 576 / 153 / `59cf0e5d7ee1cf6e`; a18 F5 gates WB_GameOver/growth on `RunScriptAsync(CS_Battle_GameOver)` completion and adds 13 GameOver lifecycle rows -> 589 / `571eb369dfbe3c52`; the fix12 F1/F2 polarity/gate union adds 8 rows -> 597, and fix12c par03 LP residual models ctor `0x144d11460` LP=MaxLP=0 and the fresh-subsystem reset row `lp=0` -> `a6ce4727d645f155`); fix12 P03-C wires the recovered `IsFamOverkill`/`GetExcessAlcohol` evaluation into `Cheer` (+6 `overkill` trace rows), so `victory_coin` records `base=800 coins=1600 resolved=true unresolved=` (turn-4 Fam 118/6, excess 112 >= margin 10, alcohol score 120, rule 1 x2) and `add_coin` records `amount=1600 coin=0->1600` from the recovered reward model. | 615 records, ticks 2570-2723 (`event` 541, `state` 58, `audio` 13, `score` 1, `ui` 2) |
-30: | bar_round | 2570-2723 | `dg_gameplay_session` r15 `run_full_round_scenario(seed=20261229)`, `dg_ui` scenario `bar_hud` (`WB_MainGame`, `WB_MainGame_Board`), recovered p86 scoring defaults | `MapEntry From=NewGame` -> 6 turns of the recovered state machine (`Start`, `PlayDrinkToBoard`, `ShuffleDrinksOnBoard`, `SelectTrickCard`, `SelectGlassPlayer`, `SelectGlassBartender`, `SelectedGlassBoth`, `Cheer`, `DrawCard`, `SuggestChangeRules`; `BustBartender` turn 4, `BustPlayer` turns 5-6, `GameOver` + Retry) with 16 distinct EventScripts dispatched (56 `script`/`script_completed` pairs), recovered scoring hooks (no synthetic coin hook), growth transition and choice dialog, and the projected recovered audio cues (section 2). The r15 scenario hash is `d4693f732f73531a` (597 entries, 153 ticks, 15 visited states; final fix12/fix12b tree: a13 F3/F4 splits the synchronous coin flip into Start CoinFlip @3275 -> kCoinFlipPressed -> OnPressed/Result/RandomBool @3628 + WB_CoinFlipResult IsFront + WaitDelay(2.0 s) @3466 -> OnFinish_37D1 @4114 after 120 ticks (ticks 26 -> 147), adds 3x `restart_glass` @2504 + explicit `K2_EndAbility@3260`/@`823`/@`1988`/@`368`/@`290`; a18 F5 gates WB_GameOver/growth on `RunScriptAsync(CS_Battle_GameOver)` completion; fix12 P03-C overkill rows; a21 distinct OnFailed routing @384/pause anchor; a44 F5 initial status-up old==new -> 597 / 153 / `d4693f7
-... [truncated 1872 chars]
-~~~~
-
-
-## 46. ASSISTANT (seq 531, 2027-01-01T11:55:50Z)
-
-### Reasoning
-
-The conflict in docs/parity_playthrough.md: af2ddd78's version (598/84d8b7...) is the correct final one; 2d999c83's change targeted the older fix12b doc (line 30 entry with 597/d4693f...) which is historical narrative here. Keep ours. Check if 2d999c83's fix touched line 30 in a meaningful way? The `git show 2d999c83 -- docs/parity_playthrough.md` output was empty?! It printed nothing before "=== ours section ===". That means 2d999c83 didn't modify docs/parity_playthrough.md — the merge conflict comes from 40c8da8b's changes (already merged into af2ddd78 differently) vs ours. Right: af2ddd78 merged 40c8da8b earlier and resolved differently (owner refreshed). So keep ours, commit.
-
-Then verify 2d999c83's leaf changes: tools/gameplay/check_duplicate_dg_tests.py + reports/tasks/fix12b.md landed.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28; git -C repo checkout --ours docs/parity_playthrough.md; git -C repo add docs/parity_playthrough.md; git -C repo commit -m \"fix12 helper agent-28 r5: merge a13 fix12b tail 2d999c83 (duplicate-DG_TEST guard + report corrections); keep owner refreshed parity_playthrough.md\" 2>&1 | Select-Object -Last 2; git -C repo log --oneline -1; git -C repo show --stat HEAD | Select-Object -First 15; git -C repo status --short | Select-Object -First 5", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-Updated 1 path from the index
-[agent-28/help-fix12 6e61935a] fix12 helper agent-28 r5: merge a13 fix12b tail 2d999c83 (duplicate-DG_TEST guard + report corrections); keep owner refreshed parity_playthrough.md
-6e61935a fix12 helper agent-28 r5: merge a13 fix12b tail 2d999c83 (duplicate-DG_TEST guard + report corrections); keep owner refreshed parity_playthrough.md
-commit 6e61935ab92449405b76b2e9778e0f30c00dcfc6
-Merge: 736d12d3 2d999c83
-Author: agent-28 <agent-28@fleet.local>
-Date:   Fri Jan 1 11:55:54 2027 +0000
-
-    fix12 helper agent-28 r5: merge a13 fix12b tail 2d999c83 (duplicate-DG_TEST guard + report corrections); keep owner refreshed parity_playthrough.md
-
- reports/tasks/fix12b.md                    | 247 ++++++++++++++++++++++++-----
- tools/gameplay/check_duplicate_dg_tests.py |  94 +++++++++++
- 2 files changed, 298 insertions(+), 43 deletions(-)
-?? work/
-
-~~~~
-
-
-## 47. ASSISTANT (seq 541, 2027-01-01T11:55:54Z)
-
-### Reasoning
-
-Now Step C: port a49's retry reset gating to this tree.
-
-Files to add/change:
-1. src/gameplay/main_game_session.cpp — replace the Retry block in handle_wb_gameover_navigation with a49's gated version; add `RetryStateApplication` struct and `apply_retry_save_state(ctx)` helper. Need to match audit tool regex and header comment.
-2. src/gameplay/main_game_session.h — header comment update (exact text "early\n    //     returns in 0x144e106f0" and "0x144e0ea8a").
-3. src/gameplay/saved_progress_bridge.h — comment update.
-4. tools/parity/fix12_agent49_retry_branch_progress_audit.py — add from 33532a05.
-5. tests/gameplay/test_main_game_session_results.cpp — add new DG_TEST fix12_agent49_retry_branches_preserve_progress_baseline.
-6. tests/parity: a49 added something? `git show --stat 33532a05` included `tests/parity/...` changes for pins only (test_p20_agent21_reference_flow.py, test_p20_agent47_scoring_flow_audit.py, etc.) — those were pin adjustments for its preview tree. Not needed here unless our trace changes.
-
-Does retry gating affect p20/r15 traces? In full round scenario, GameOver Retry path: retry_state engaged? On r15 full_round, the GameOver Retry happens; if `ctx.retry_state` engaged and branch maybe ClearedToNewGame (fresh subsystem) -> rebuild_progress true -> same behavior. So traces likely unchanged. p20 playthrough maybe uses retry too — same. Reference flow includes save/load local ticks maybe; test will tell.
-
-Let me look at the exact current lines in repo files (already merged af2ddd78) to edit.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28\\repo; Select-String -Path src\\gameplay\\main_game_session.cpp -Pattern \"Shared by GameOverState|project_retry_save_state|handle_wb_gameover_navigation\" | ForEach-Object { $_.LineNumber.ToString() + \": \" + $_.Line }", "workdir": "C:\\dgps4-a28\\repo"}
-~~~~
-
-Output:
-
-~~~~
-2956: EventResult handle_wb_gameover_navigation(StateMachine& sm, SessionContext& ctx,
-3176:         return handle_wb_gameover_navigation(sm, ctx, name(), event);
-3575:         return handle_wb_gameover_navigation(sm, *ctx_, name(), event);
-3595:         return handle_wb_gameover_navigation(sm, *ctx_, name(), event);
-
-~~~~
-
-
-## 48. ASSISTANT (seq 551, 2027-01-01T11:55:58Z)
-
-### Reasoning
-
-Wait, different line numbers than af2ddd78 shown earlier because a21's merge modified main_game_session.cpp? Earlier `git show af2ddd78:src/gameplay/main_game_session.cpp | Select-Object -Skip 2890` showed line numbers ~2968 for reset_progress; now 2956 for handle function. Hmm, maybe a21 removed lines above? Or line numbers shifted because I viewed different offset. Let me read the current region 2910–3025.
-
-### Tool: read (completed)
-
-Input:
-
-~~~~
-{"limit": 120, "offset": 2915, "path": "C:\\dgps4-a28\\repo\\src\\gameplay\\main_game_session.cpp"}
-~~~~
-
-Output:
-
-~~~~
-Read file C:\dgps4-a28\repo\src\gameplay\main_game_session.cpp, lines 2915-3034
-2915:                 replace_with(*machine, self, StateIndex::BustBoth, StateIndex::Start, "T27",
-2916:                              "CS_Battle_Draw -> RestartMainGame -> StartGamePhase -> "
-2917:                              "GA_MainGameState_Start");
-2918:             }
-2919:         };
-2920:         // Original GA_MainGameState_BustBoth Kismet (re-probed on the
-2921:         // shipping uasset by fix12a helper agent-28, probe sha256
-2922:         // 8754a7e9012fe6b40cf592df92e971afd7b9c71e38cdd2e40416954d4e58935c):
-2923:         // OnCompleted @556 -> @575 -> jump @10 K2_EndAbility, but OnAborted
-2924:         // @532 -> @551 -> jump @10 and OnFailed @508 -> @527 -> jump @10 only
-2925:         // store Instance and end the ability. Only a completed CS_Battle_Draw
-2926:         // can let its decoded commands (AddCoinBattleWin @26 -> HideCoinUI @30
-2927:         // -> RestartMainGame @45) take effect; abort/failure must not award a
-2928:         // coin, hide the coin UI, restart or transition.
-2929:         auto on_script_aborted = [self, machine, fired]() {
-2930:             if (*fired || self->active_state != StateIndex::BustBoth) {
-2931:                 return;
-2932:             }
-2933:             *fired = true;
-2934:             SessionContext& c = *self;
-2935:             c.record("script_abort_handler", "BustBoth", machine->tick_index(),
-2936:                      "CS_Battle_Draw OnAborted @532/OnFailed @508 -> "
-2937:                      "K2_EndAbility @10 (no script commands)");
-2938:         };
-2939:         ctx.run_script("CS_Battle_Draw", true, on_script_completed, ScriptRunArgs{},
-2940:                        on_script_aborted, ScriptDone{}, execute_script_body);
-2941:     }
-2942: };
-2943: 
-2944: // ---------------------------------------------------------------------------
-2945: // GameOver (G10 Retry / G11 Title)
-2946: // ---------------------------------------------------------------------------
-2947: 
-2948: namespace {
-2949: 
-2950: // WB_GameOver UMG bytecode "On Retry" (G10) / "On Title" (G11): the handlers
-2951: // live on the WB_GameOver widget itself (analysis/ui/umg_bytecode_lift.json
-2952: // entries 3956 / 4116), not on GA_MainGameState_GameOver. They must therefore
-2953: // work both in GameOverState and when WB_Ending_Kari creates and shows
-2954: // WB_GameOver directly in Ending_01/Ending_02 (fix12 F7 removed the legacy
-2955: // T28 transition into GameOverState).
-2956: EventResult handle_wb_gameover_navigation(StateMachine& sm, SessionContext& ctx,
-2957:                                           std::string_view trace_state,
-2958:                                           const Event& event) {
-2959:     const bool retry = event.type == session_events::kGameOverRetry;
-2960:     const bool title = event.type == session_events::kGameOverTitle;
-2961:     if (!retry && !title) {
-2962:         return EventResult::PassThrough;
-2963:     }
-2964:     const scoring::ResultScreenLayout layout =
-2965:         scoring::result_screen_layout(ctx.challenge_choice_only);
-2966:     if (ctx.presentation) {
-2967:         ctx.presentation->start_camera_fade(layout.fade_out_delay_seconds);
-2968:     }
-2969:     if (retry) {
-2970:         // WB_GameOver On Retry @3956: FadeOut anim (0.5 s) -> @4276
-2971:         // WB_Choise.Fade Out() -> @4312 Delay(0.6) -> entry 1222
-2972:         // ResetProgressForNewGame @1252 -> AsyncSaveData @1324 ->
-2973:         // bStartNewGame = Not(bChallengeChoiceOnly) @1396/1425 ->
-2974:         // GetRetryOpenLevelOptions @1466 -> OpenLevelBySoftObjectPtr @1494.
-2975:         ctx.record("gameover_retry", trace_state, sm.tick_index(),
-2976:                    "On Retry WB_Choise right button fade_out_delay=" +
-2977:                        std::to_string(layout.fade_out_delay_seconds) +
-2978:                        " fade_out_choice=" +
-2979:                        std::to_string(layout.fade_out_choice_second
-... [truncated 3725 chars]
-~~~~
-
-
-## 49. ASSISTANT (seq 562, 2027-01-01T11:56:00Z)
-
-### Reasoning
-
-Now replace lines 2981-3005 with a49's gated code and add the helper struct/function before `handle_wb_gameover_navigation`. I need to insert `RetryStateApplication` + `apply_retry_save_state` in the anonymous namespace after the comment (line 2955) and before handle_wb_gameover_navigation (line 2956). a49's version had the helper `project_retry_save_state` removed/replaced; in our tree there is no separate helper. The audit checks `project_retry_save_state(ctx, sm, trace_state);` not in session_cpp — fine (it doesn't exist). It checks `RetryStateApplication apply_retry_save_state(SessionContext& ctx)` present. And regex for the gate:
-
-```
-const RetryStateApplication retry_apply = apply_retry_save_state(ctx);
-const bool challenge_rebuilt =
-    retry_apply.applied &&
-    retry_apply.branch == RetryResetBranch::Challenge &&
-    retry_apply.returned_true;
-const bool rebuild_progress =
-    !retry_apply.applied ||
-    retry_apply.branch == RetryResetBranch::ClearedToNewGame ||
-    challenge_rebuilt;
-if (rebuild_progress) {
-    ctx.progress->reset_progress_for_new_game();
-    if (challenge_rebuilt) {
-        (void)ctx.progress->mark_fam_won();
-    }
-}
-ctx.record("reset_progress_for_new_game", ...
-if (retry_apply.applied) {
-    ctx.record("retry_reset_state", ...
-}
-```
-
-Wait regex expects after `ctx.progress->reset_progress_for_new_game();\s*(.*?)\}\s*ctx\.record\("reset_progress_for_new_game"` — with our code, after reset_progress there is `if (challenge_rebuilt) { ... }` then closing `}` of rebuild_progress then ctx.record. The non-greedy group `(.*?)` then `\}\s*ctx.record` will capture up through `if (challenge_rebuilt) { (void)...mark_fam_won();` and the final `}` is rebuild_progress's closing brace. Good.
-
-Also `apply_retry_save_state` needs RetryResetBranch type available: it's in retry_save_state.h included in main_game_session.cpp presumably (used at line 2994). Yes.
-
-Let me write the edit. Also update header comment in main_game_session.h and saved_progress_bridge.h. Let me view the exact header comment blocks.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28\\repo; Select-String -Path src\\gameplay\\main_game_session.h -Pattern \"MarkFamWon|bHasWonAgainstFam|0x144e106f0\" -Context 2,10 | Select-Object -First 2 | ForEach-Object { $_.LineNumber; $_.Context.PreContext; $_.Line; $_.Context.PostContext }; Select-String -Path src\\gameplay\\saved_progress_bridge.h -Pattern \"0x144e1075a|0x144e106f0\" -Context 3,6 | Select-Object -First 2 | ForEach-Object { $_.LineNumber; $_.Context.PreContext; $_.Line; $_.Context.PostContext }", "workdir": "C:\\dgps4-a28\\repo"}
-~~~~
-
-Output:
-
-~~~~
-361
-    virtual void add_coin(int amount) = 0;
-    virtual int coin() const = 0;
-    // Original BCS_PlayerProgressSubsystem::MarkFamWon 0x144e0d530: returns
-    // true only when the saved bFamWon byte (+0x1b8) was 0 and is now set to
-    // 1; returns false when the FAM was already marked won this run.
-    virtual bool mark_fam_won() = 0;
-    virtual bool fam_won() const = 0;
-    virtual int get_run_alcohol_consumed() const = 0;
-    virtual int add_battle_xp(int amount) = 0; // returns new total XP
-    virtual int total_xp() const = 0;
-    virtual int player_level() const = 0;
-    virtual void achieve_ending(int ending_id) = 0;
-    virtual const std::vector<int>& achieved_endings() const = 0;
-455
-    // restores the two BCS_SaveGame-persisted progress fields loaded from a
-    // save into this session:
-    //   * bHasWonAgainstFam [save+0x1b8] -> snapshot_.fam_won. Original
-    //     MarkFamWon 0x144e0d530 tests/updates that save byte and returns true
-    //     only on 0->1, so a Continue from a save with bFamWon=true must see
-    //     fam_won()==true before the next T26 (CS_Battle_Win, not
-    //     CS_EVENT_010_00). Continue (PrepareNormalContinueFromTitle) never
-    //     clears the byte; New Game / Retry reset 0x144e106f0 clears it
-    //     (start_new_game_with_difficulty / reset_progress_for_new_game).
-    //   * AchievedEndingIDs [save+0x168] -> snapshot_.achieved_endings with
-    //     order-preserving dedupe (AchieveEnding 0x144e051a0 appends only when
-    //     absent; the arrays survive New Game / Retry reset 0x144e106f0).
-    // Only these two fields are restored; LP/level/XP remain governed by the
-9
-//   * bHasWonAgainstFam (BoolProperty, required/persisted; save byte +0x1b8):
-//     MarkFamWon 0x144e0d530 reads/writes this byte via [subsystem+0x3d8] and
-//     returns TRUE only when the byte changes 0->1. ResetProgressForNewGame /
-//     StartNewGameWithDifficulty reset 0x144e106f0 clears it at 0x144e1075a;
-//     Continue (PrepareNormalContinueFromTitle) does NOT clear it. Therefore
-//     Continue from a save with bHasWonAgainstFam=true must seed session
-//     fam_won=true so the next T26 selects CS_Battle_Win (MarkFamWon=false)
-//     instead of CS_EVENT_010_00 (MarkFamWon=true).
-//   * AchievedEndingIDs (ArrayProperty int32; save array +0x168): the native
-//     BCS_PlayerProgressSubsystem array mirrors the saved array and
-
-~~~~
-
-
-## 50. ASSISTANT (seq 572, 2027-01-01T11:56:06Z)
-
-### Reasoning
-
-Now apply the edits. I'll use edit tool on the three source files.
-
-1. main_game_session.cpp: insert helper + replace block.
-Note a49's helper text: `struct RetryStateApplication { ... };` etc. Let me copy the exact source from a49's commit output above.
-
-Careful: in this tree, the `ctx.retry_continue_flag_1b7`, `ctx.retry_block_flag_1d4`, `ctx.retry_block_flag_1b5` fields exist (used at 2995-2997). Fine.
-
-Let me write edits.
-
-### Tool: edit (completed)
-
-Input:
-
-~~~~
-{"newString": "// WB_GameOver UMG bytecode \"On Retry\" (G10) / \"On Title\" (G11): the handlers\n// live on the WB_GameOver widget itself (analysis/ui/umg_bytecode_lift.json\n// entries 3956 / 4116), not on GA_MainGameState_GameOver. They must therefore\n// work both in GameOverState and when WB_Ending_Kari creates and shows\n// WB_GameOver directly in Ending_01/Ending_02 (fix12 F7 removed the legacy\n// T28 transition into GameOverState).\nstruct RetryStateApplication {\n    bool applied = false;\n    bool returned_true = false;\n    RetryResetBranch branch = RetryResetBranch::ClearedToNewGame;\n    std::string trace_detail;\n};\n\n// fix12 helper agent-49 (round 5, reviewed/merged by agent-28): apply the\n// recovered RetrySaveState transition (+1b0/+1b4/+1b6/+1c8 -> +1b5/+1b7/+1d4)\n// and project the subsystem bytes read by GetRetryOpenLevelOptions into the\n// SessionContext mirrors. Kept separate from the progress rebuild so the\n// ResetProgressForNewGame 0x144e106f0 branch decides whether the new-game\n// rebuild runs (only ClearedToNewGame / successful Challenge rebuild).\nRetryStateApplication apply_retry_save_state(SessionContext& ctx) {\n    RetryStateApplication out;\n    if (!(ctx.retry_state && ctx.retry_state->engaged)) {\n        return out;\n    }\n    RetrySaveState& rs = *ctx.retry_state;\n    rs.challenge_flag_3f0 =\n        ctx.challenge_choice_only ? 1 : ctx.retry_challenge_flag_3f0;\n    rs.demo_build = ctx.retry_demo_build;\n    const RetryResetResult retry_reset = rs.reset_progress_for_new_game();\n    ctx.retry_continue_flag_1b7 = rs.byte_1b7;\n    ctx.retry_block_flag_1d4 = rs.byte_1d4;\n    ctx.retry_block_flag_1b5 = rs.byte_1b5;\n    out.applied = true;\n    out.returned_true = retry_reset.returned_true;\n    out.branch = retry_reset.branch;\n    out.trace_detail =\n        std::string(\"ResetProgressForNewGame 0x144e106f0 branch=\") +\n        retry_reset_branch_name(retry_reset.branch) +\n        \" returned=\" + bool_text(retry_reset.returned_true) +\n        \" continue_1b7=\" + bool_text(rs.byte_1b7) +\n        \" block_1d4=\" + bool_text(rs.byte_1d4) +\n        \" block_1b5=\" + bool_text(rs.byte_1b5);\n    return out;\n}\n\nEventResult handle_wb_gameover_navigation(StateMachine& sm, SessionContext& ctx,", "oldString": "// WB_GameOver UMG bytecode \"On Retry\" (G10) / \"On Title\" (G11): the handlers\n// live on the WB_GameOver widget itself (analysis/ui/umg_bytecode_lift.json\n// entries 3956 / 4116), not on GA_MainGameState_GameOver. They must therefore\n// work both in GameOverState and when WB_Ending_Kari creates and shows\n// WB_GameOver directly in Ending_01/Ending_02 (fix12 F7 removed the legacy\n// T28 transition into GameOverState).\nEventResult handle_wb_gameover_navigation(StateMachine& sm, SessionContext& ctx,", "path": "C:\\dgps4-a28\\repo\\src\\gameplay\\main_game_session.cpp"}
-~~~~
-
-Output:
-
-~~~~
-Edited repo/src/gameplay/main_game_session.cpp (1 replacement)
-~~~~
-
-### Tool: edit (completed)
-
-Input:
-
-~~~~
-{"newString": "        // Original ResetProgressForNewGame 0x144e106f0 (called through the\n        // UMG thunk 0x144d273e0) only reaches the new-game rebuild at\n        // 0x144e10ca9 (DeleteOldSave 0x144e11540 at 0x144e11135, baseline\n        // recompute 0x144e10cb7..0x144e111ff) on ClearedToNewGame. The\n        // Challenge tail 0x144e0e970 rebuilds the save and writes\n        // save+0x1b8=1 at 0x144e0ea8a. Blocked and the three retry-restore\n        // branches return before 0x144e10ca9 (0x144e10773 PendingToken1b0,\n        // 0x144e1082f ConsumedContinue, 0x144e10ca4 RestoredLastBattle) and\n        // leave the progress baseline / fam_won untouched (fix12 helper a49;\n        // see tools/parity/fix12_agent49_retry_branch_progress_audit.py).\n        const RetryStateApplication retry_apply = apply_retry_save_state(ctx);\n        const bool challenge_rebuilt =\n            retry_apply.applied &&\n            retry_apply.branch == RetryResetBranch::Challenge &&\n            retry_apply.returned_true;\n        const bool rebuild_progress =\n            !retry_apply.applied ||\n            retry_apply.branch == RetryResetBranch::ClearedToNewGame ||\n            challenge_rebuilt;\n        if (rebuild_progress) {\n            ctx.progress->reset_progress_for_new_game();\n            if (challenge_rebuilt) {\n                // 0x144e0ea8a: mov BYTE PTR [save+0x1b8], 1 (bHasWonAgainstFam)\n                (void)ctx.progress->mark_fam_won();\n            }\n        }\n        ctx.record(\"reset_progress_for_new_game\", trace_state, sm.tick_index(),\n                   \"K[40] @1252 lp=\" + std::to_string(ctx.progress->get_lp()));\n        if (retry_apply.applied) {\n            ctx.record(\"retry_reset_state\", trace_state, sm.tick_index(),\n                       retry_apply.trace_detail);\n        }\n        ctx.progress->async_save_data();", "oldString": "        ctx.progress->reset_progress_for_new_game();\n        ctx.record(\"reset_progress_for_new_game\", trace_state, sm.tick_index(),\n                   \"K[40] @1252 lp=\" + std::to_string(ctx.progress->get_lp()));\n            if (ctx.retry_state && ctx.retry_state->engaged) {\n                // fix12 agent-6: recovered ResetProgressForNewGame 0x144e106f0\n                // retry transition (+1b0/+1b4/+1b6/+1c8 -> +1b5/+1b7/+1d4),\n                // then project the subsystem bytes read by\n                // GetRetryOpenLevelOptions into the SessionContext mirrors.\n                RetrySaveState& rs = *ctx.retry_state;\n                rs.challenge_flag_3f0 =\n                    ctx.challenge_choice_only ? 1 : ctx.retry_challenge_flag_3f0;\n                rs.demo_build = ctx.retry_demo_build;\n                const RetryResetResult retry_reset =\n                    rs.reset_progress_for_new_game();\n                ctx.retry_continue_flag_1b7 = rs.byte_1b7;\n                ctx.retry_block_flag_1d4 = rs.byte_1d4;\n                ctx.retry_block_flag_1b5 = rs.byte_1b5;\n                ctx.record(\"retry_reset_state\", trace_state, sm.tick_index(),\n                           std::string(\"ResetProgressForNewGame 0x144e106f0 branch=\") +\n                               retry_reset_branch_name(retry_reset.branch) +\n                               \" returned=\" + bool_text(retry_reset.returned_true) +\n                               \" continue_1b7=\" + bool_text(rs.byte_1b7) +\n                               \" block_1d4=\" + bool_text(rs.byte_1d4) +\n                               \" block_1b5=\" + bool_text(rs.byte_1b5));\n            }\n        ctx.progress->async_save_data();", "path": "C:\\dgps4-a28\\repo\\src\\gameplay\\main_game_session.cpp"}
-~~~~
-
-Output:
-
-~~~~
-Edited repo/src/gameplay/main_game_session.cpp (1 replacement)
-~~~~
-
-### Tool: edit (completed)
-
-Input:
-
-~~~~
-{"newString": "    //   * bHasWonAgainstFam [save+0x1b8] -> snapshot_.fam_won. Original\n    //     MarkFamWon 0x144e0d530 tests/updates that save byte (via save\n    //     pointer [this+0x3d8]) and returns true only on 0->1, so a Continue\n    //     from a save with bFamWon=true must see fam_won()==true before the\n    //     next T26 (CS_Battle_Win, not CS_EVENT_010_00). Continue\n    //     (PrepareNormalContinueFromTitle) never clears the byte. New Game\n    //     and Retry's ClearedToNewGame rebuild DeleteOldSave 0x144e11540 and\n    //     recreate the save (default false); Retry's retry-restore branches\n    //     (PendingToken1b0 / ConsumedContinue / RestoredLastBattle early\n    //     returns in 0x144e106f0) preserve save+0x1b8 and the progress\n    //     baseline; the Challenge tail 0x144e0e970 sets save+0x1b8=1 at\n    //     0x144e0ea8a (fix12 helper a49 audit).", "oldString": "    //   * bHasWonAgainstFam [save+0x1b8] -> snapshot_.fam_won. Original\n    //     MarkFamWon 0x144e0d530 tests/updates that save byte and returns true\n    //     only on 0->1, so a Continue from a save with bFamWon=true must see\n    //     fam_won()==true before the next T26 (CS_Battle_Win, not\n    //     CS_EVENT_010_00). Continue (PrepareNormalContinueFromTitle) never\n    //     clears the byte; New Game / Retry reset 0x144e106f0 clears it\n    //     (start_new_game_with_difficulty / reset_progress_for_new_game).", "path": "C:\\dgps4-a28\\repo\\src\\gameplay\\main_game_session.h"}
-~~~~
-
-Output:
-
-~~~~
-Edited repo/src/gameplay/main_game_session.h (1 replacement)
-~~~~
-
-### Tool: edit (completed)
-
-Input:
-
-~~~~
-{"newString": "//   * bHasWonAgainstFam (BoolProperty, required/persisted; save byte +0x1b8):\n//     MarkFamWon 0x144e0d530 reads/writes this byte via [subsystem+0x3d8] and\n//     returns TRUE only when the byte changes 0->1. ResetProgressForNewGame /\n//     StartNewGameWithDifficulty reset 0x144e106f0 clears it only on the\n//     ClearedToNewGame path, by discarding the old save (DeleteOldSave\n//     0x144e11540 drops [subsystem+0x3d8] at 0x144e115d7) and rebuilding a\n//     fresh save with +0x1b8=0; the retry-restore early returns preserve it,\n//     and the Challenge tail 0x144e0ea8a writes save+0x1b8=1. The earlier\n//     \"clears at 0x144e1075a\" note was a subobject misattribution: 0x144e1075a\n//     writes [subsystem+0x1b8], not [save+0x1b8] (fix12 helper a49 audit).\n//     Continue (PrepareNormalContinueFromTitle) does NOT clear it. Therefore\n//     Continue from a save with bHasWonAgainstFam=true must seed session\n//     fam_won=true so the next T26 selects CS_Battle_Win (MarkFamWon=false)\n//     instead of CS_EVENT_010_00 (MarkFamWon=true).", "oldString": "//   * bHasWonAgainstFam (BoolProperty, required/persisted; save byte +0x1b8):\n//     MarkFamWon 0x144e0d530 reads/writes this byte via [subsystem+0x3d8] and\n//     returns TRUE only when the byte changes 0->1. ResetProgressForNewGame /\n//     StartNewGameWithDifficulty reset 0x144e106f0 clears it at 0x144e1075a;\n//     Continue (PrepareNormalContinueFromTitle) does NOT clear it. Therefore\n//     Continue from a save with bHasWonAgainstFam=true must seed session\n//     fam_won=true so the next T26 selects CS_Battle_Win (MarkFamWon=false)\n//     instead of CS_EVENT_010_00 (MarkFamWon=true).", "path": "C:\\dgps4-a28\\repo\\src\\gameplay\\saved_progress_bridge.h"}
-~~~~
-
-Output:
-
-~~~~
-Edited repo/src/gameplay/saved_progress_bridge.h (1 replacement)
-~~~~
-
-
-## 51. ASSISTANT (seq 594, 2027-01-01T11:56:17Z)
-
-### Reasoning
-
-Now add the a49 test into tests/gameplay/test_main_game_session_results.cpp (append the DG_TEST at the end). Check the end of the current file. Also add the a49 audit tool and my player_busted audit tool. Also check whether a49's test uses `Rig` methods available in af2ddd78 (e.g., `rig.progress->set_run_alcohol_consumed`, `retry_state->dword_1b0`, `flag_418`, `flag_419`, `retry_from_search_on_retry`, `retry_from_last_battle_on_retry`, `rig.enter`). Let me check they exist in af2ddd78's test file / headers.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28\\repo; Select-String -Path tests\\gameplay\\test_main_game_session_results.cpp -Pattern \"struct Rig|void enter\\(|set_run_alcohol_consumed|dword_1b0|flag_418|flag_419|retry_from_search_on_retry|retry_from_last_battle_on_retry\" | Select-Object -First 12 | ForEach-Object { $_.LineNumber.ToString() + \": \" + $_.Line.Trim() }; Get-Content tests\\gameplay\\test_main_game_session_results.cpp -Tail 12", "workdir": "C:\\dgps4-a28\\repo"}
-~~~~
-
-Output:
-
-~~~~
-705: rig.progress->set_run_alcohol_consumed(10);
-742: rig.progress->set_run_alcohol_consumed(4);
-929: rig.progress->set_run_alcohol_consumed(10);
-987: rig.progress->set_run_alcohol_consumed(5);
-1018: rig.progress->set_run_alcohol_consumed(30);
-1127: rig.progress->set_run_alcohol_consumed(30);
-1156: rig.progress->set_run_alcohol_consumed(30);
-1182: rig.progress->set_run_alcohol_consumed(30);
-1243: rig.progress->set_run_alcohol_consumed(30);
-1299: rig.progress->set_run_alcohol_consumed(10);
-1317: rig.progress->set_run_alcohol_consumed(400);
-1727: rig.progress->set_run_alcohol_consumed(30);
-            fix12a_script_commands(done, "BustBoth");
-        const std::vector<std::string> expected_commands = {
-            kFix12aAddCoinCommand, "HideCoinUI", "RestartMainGame"};
-        DG_CHECK(commands == expected_commands);
-        const std::vector<std::string> flow = fix12a_presentation_flow(rig);
-        const std::vector<std::string> expected_flow = {
-            "coin_display:old=5 new=1605", "out_coin_ui:WB_MainGame"};
-        DG_CHECK(flow == expected_flow);
-        DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
-        DG_CHECK(!rig.presentation->has("show_widget", "WB_CoinFlipResult"));
-    }
-}
-
-~~~~
-
-
-## 52. ASSISTANT (seq 604, 2027-01-01T11:56:21Z)
-
-### Reasoning
-
-Where is Rig defined? Maybe a shared header included by test_main_game_session_results.cpp. Let me find "struct Rig" or "class Rig" in tests.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28\\repo; Select-String -Path tests\\gameplay\\*.h,tests\\gameplay\\*.cpp -Pattern \"struct Rig\\b|class Rig\\b\" | Select-Object -First 5 | ForEach-Object { $_.Path + \":\" + $_.LineNumber }; Select-String -Path tests\\gameplay\\*.h -Pattern \"flag_418|flag_419|dword_1b0|retry_from_search_on_retry|retry_from_last_battle_on_retry\" | Select-Object -First 12 | ForEach-Object { $_.Path + \":\" + $_.LineNumber + \": \" + $_.Line.Trim() }; Select-String -Path src\\gameplay\\retry_save_state.h -Pattern \"flag_418|flag_419|dword_1b0|retry_from_search_on_retry|retry_from_last_battle_on_retry\" | Select-Object -First 12 | ForEach-Object { $_.LineNumber.ToString() + \": \" + $_.Line.Trim() }", "workdir": "C:\\dgps4-a28\\repo"}
-~~~~
-
-Output:
-
-~~~~
-C:\dgps4-a28\repo\tests\gameplay\session_test_helpers.h:96
-91: std::uint32_t dword_1b0 = 0;
-99: bool flag_418 = false;
-100: bool flag_419 = false;
-123: void retry_from_last_battle_on_retry();
-127: void retry_from_search_on_retry(bool snapshot_search_flag_280);
-
-~~~~
-
-
-## 53. ASSISTANT (seq 614, 2027-01-01T11:56:25Z)
-
-### Reasoning
-
-Good: helpers and retry_save_state have those. Now append the a49 test to the test file, add the audit tools. Extract a49 test from 33532a05 diff: it's the hunk appended after line 3203. Let me get the exact text via git show and append with a python script to avoid manual copying errors.
-
-Actually I can extract from 33532a05:tests/gameplay/test_main_game_session_results.cpp the section starting at "DG_TEST(fix12_agent49_retry_branches_preserve_progress_baseline)" to end of file and append to current file. Let me do that with PowerShell/Python.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28; git -C repo show 33532a05:tests/gameplay/test_main_game_session_results.cpp > work\\r5_a49_results.cpp; git -C repo show 33532a05:tools/parity/fix12_agent49_retry_branch_progress_audit.py > repo\\tools\\parity\\fix12_agent49_retry_branch_progress_audit.py; git -C repo show 225a358f:tools/parity/fix12a_agent28_player_busted_overkill_audit.py > repo\\tools\\parity\\fix12a_agent28_player_busted_overkill_audit.py; python - <<'PY'\nfrom pathlib import Path\na49 = Path(r'C:\\dgps4-a28\\work\\r5_a49_results.cpp').read_text(encoding='utf-8')\nmarker = 'DG_TEST(fix12_agent49_retry_branches_preserve_progress_baseline)'\ni = a49.index(marker)\nblock = a49[i:]\ncur = Path(r'C:\\dgps4-a28\\repo\\tests\\gameplay\\test_main_game_session_results.cpp')\ntxt = cur.read_text(encoding='utf-8')\nif marker in txt:\n    print('already present')\nelse:\n    if not txt.endswith('\\n'): txt += '\\n'\n    cur.write_text(txt + '\\n' + block, encoding='utf-8', newline='\\n')\n    print('appended', len(block), 'chars; block starts:', block[:60].replace('\\n',' '))\nPY", "workdir": "C:\\dgps4-a28"}
+{"command": "cd C:\\dgps4-a28; Select-String -Path bin\\fleet-board.py -Pattern 'def cmd_helper_done|def cmd_validate|def cmd_helper_progress|def cmd_progress' | ForEach-Object { $_.LineNumber }; python - <<'PY'\nprint('x')\nPY"}
 ~~~~
 
 Output:
@@ -3936,58 +1648,188 @@ Output:
 ~~~~
 ParserError: 
 Line |
-   1 |  . arity\fix12a_agent28_player_busted_overkill_audit.py; python - <<'PY'
+   1 |  . def cmd_progress' | ForEach-Object { $_.LineNumber }; python - <<'PY'
      |                                                                    ~
      | Missing file specification after redirection operator.
 
 Exit code: 1
 ~~~~
 
+### Tool: shell (completed)
 
-## 54. ASSISTANT (seq 624, 2027-01-01T11:56:28Z)
+Input:
 
-### Reasoning
+~~~~
+{"command": "cd C:\\dgps4-a28; Get-ChildItem C:\\dgps4-cache -ErrorAction SilentlyContinue | Select-Object Name; Get-ChildItem C:\\dgps4-cache\\original -ErrorAction SilentlyContinue | Select-Object -First 10 Name; Test-Path 'C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe'; python --version; cmake --version | Select-Object -First 1; ninja --version; (Get-Command g++ -ErrorAction SilentlyContinue).Source; g++ --version 2>&1 | Select-Object -First 1; python -c \"import capstone; print('capstone', capstone.__version__)\" 2>&1"}
+~~~~
 
-PowerShell doesn't support heredoc. Let me write a temp py file or use python -c. Do the extraction steps separately.
+Output:
+
+~~~~
+False
+Python 3.12.10
+cmake version 3.31.6
+1.13.2
+C:\mingw64\bin\g++.exe
+g++.exe (x86_64-posix-seh-rev2, Built by MinGW-Builds project) 14.2.0
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'capstone'
+
+Exit code: 1
+~~~~
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a28; git -C repo show 33532a05:tests/gameplay/test_main_game_session_results.cpp > work\\r5_a49_results.cpp; git -C repo show 33532a05:tools/parity/fix12_agent49_retry_branch_progress_audit.py > repo\\tools\\parity\\fix12_agent49_retry_branch_progress_audit.py; git -C repo show 225a358f:tools/parity/fix12a_agent28_player_busted_overkill_audit.py > repo\\tools\\parity\\fix12a_agent28_player_busted_overkill_audit.py; @'\nfrom pathlib import Path\na49 = Path(r\"C:\\dgps4-a28\\work\\r5_a49_results.cpp\").read_text(encoding=\"utf-8\")\nmarker = \"DG_TEST(fix12_agent49_retry_branches_preserve_progress_baseline)\"\ni = a49.index(marker)\nblock = a49[i:]\ncur = Path(r\"C:\\dgps4-a28\\repo\\tests\\gameplay\\test_main_game_session_results.cpp\")\ntxt = cur.read_text(encoding=\"utf-8\")\nif marker in txt:\n    print(\"already present\")\nelse:\n    if not txt.endswith(\"\\n\"): txt += \"\\n\"\n    cur.write_text(txt + \"\\n\" + block, encoding=\"utf-8\", newline=\"\\n\")\n    print(\"appended\", len(block), \"chars; starts:\", block[:70].replace(\"\\n\",\" \"))\n'@ | Set-Content -Encoding utf8 work\\r5_append_a49_test.py; python work\\r5_append_a49_test.py", "workdir": "C:\\dgps4-a28"}
+{"command": "cd C:\\dgps4-a28; Get-Content bin\\ps4-git.py | Select-Object -First 120"}
 ~~~~
 
 Output:
 
 ~~~~
-appended 8239 chars; starts: DG_TEST(fix12_agent49_retry_branches_preserve_progress_baseline) {    
-
+#!/usr/bin/env python3
+"""Git delivery helper for the Drunken Goddess PS4 fleet.
+
+Keeps PROJECT_TOKEN out of .git/config and files: the repository credential
+helper reads the token from the environment at runtime.
+
+Typical use (from the agent workspace that contains ./repo):
+  python bin/ps4-git.py ensure-clone
+  python bin/ps4-git.py start-task 12 t001
+  ... edit files in repo/ ...
+  python bin/ps4-git.py deliver 12 t001 "describe change"
+  python bin/ps4-git.py merge-branch origin/agent-42/t002 "merge t002 (agent-42)"
+  python bin/ps4-git.py status
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+DEFAULT_REPO = "aminegold2011-crypto/drunken-goddess-ps4"
+
+
+def repo_slug():
+    return os.environ.get("DG_PROJECT_REPO", DEFAULT_REPO).strip()
+
+
+def repo_dir():
+    raw = os.environ.get("DG_REPO_DIR") or os.path.join(os.getcwd(), "repo")
+    return Path(raw).resolve()
+
+
+def _env(agent=None):
+    env = os.environ.copy()
+    env["GIT_TERMINAL_PROMPT"] = "0"
+    if agent:
+        env["GIT_AUTHOR_NAME"] = f"agent-{agent}"
+        env["GIT_AUTHOR_EMAIL"] = f"agent-{agent}@fleet.local"
+        env["GIT_COMMITTER_NAME"] = f"agent-{agent}"
+        env["GIT_COMMITTER_EMAIL"] = f"agent-{agent}@fleet.local"
+    return env
+
+
+def git(args, cwd=None, check=True, env=None, capture=True):
+    proc = subprocess.run(
+        ["git"] + list(args),
+        cwd=str(cwd or repo_dir()),
+        env=env or _env(),
+        capture_output=capture,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    if check and proc.returncode != 0:
+        msg = (proc.stderr if capture else "") or (proc.stdout if capture else "") or ""
+        raise RuntimeError(f"git {' '.join(args)} failed ({proc.returncode}): {msg.strip()}")
+    return proc
+
+
+def configure_auth(cwd: Path):
+    helper = "!f() { echo username=x-access-token; echo \"password=$PROJECT_TOKEN\"; }; f"
+    git(["config", "--local", "credential.helper", helper], cwd=cwd)
+    # Keep checkouts predictable in agent workspaces.
+    git(["config", "--local", "core.autocrlf", "false"], cwd=cwd)
+    git(["config", "--local", "core.longpaths", "true"], cwd=cwd)
+
+
+def ensure_repo(cwd: Path, clone_if_missing=True):
+    if not (cwd / ".git").exists():
+        if not clone_if_missing:
+            raise RuntimeError(f"not a git clone: {cwd}")
+        slug = repo_slug()
+        cwd.mkdir(parents=True, exist_ok=True)
+        git(["init", "-q"], cwd=cwd)
+        git(["remote", "add", "origin", f"https://github.com/{slug}.git"], cwd=cwd)
+    configure_auth(cwd)
+    # Make sure origin URL has no embedded credentials.
+    r = git(["remote", "get-url", "origin"], cwd=cwd, check=False)
+    if r.returncode == 0 and "@github.com" in r.stdout:
+        git(["remote", "set-url", "origin", f"https://github.com/{repo_slug()}.git"], cwd=cwd)
+    return cwd
+
+
+def fetch_all(cwd: Path):
+    git(["fetch", "--no-tags", "origin",
+         "+refs/heads/main:refs/remotes/origin/main"], cwd=cwd)
+    for ns in ("claims", "done", "helpers"):
+        git(["fetch", "--no-tags", "--prune", "origin",
+             f"+refs/heads/{ns}/*:refs/remotes/origin/{ns}/*"], cwd=cwd, check=False)
+
+
+def cmd_ensure_clone(args):
+    cwd = repo_dir()
+    existed = (cwd / ".git").exists()
+    had_files = False
+    if not existed:
+        try:
+            had_files = any(p.name != ".git" for p in cwd.iterdir())
+        except Exception:
+            had_files = False
+    ensure_repo(cwd)
+    if not existed:
+        fetch_all(cwd)
+        # .git is excluded from checkpoints, so a restored workspace can contain the
+        # repo worktree files without a .git directory. Snapshot the restored tree into
+        # a local branch BEFORE forcing the main checkout so uncommitted progress is
+        # never lost, then force-checkout (cleaning conflicting untracked
+... [truncated 626 chars]
 ~~~~
 
 
-## 55. ASSISTANT (seq 634, 2027-01-01T11:56:31Z)
+## 13. ASSISTANT (seq 199, 2027-01-01T12:20:22Z)
 
 ### Reasoning
 
-Wait — the a49 test block might reference `Rig` and also `DG_TEST(fix12_agent49...)` from their file only; verify end of block isn't truncated weirdly. Let me check tail of repo test file. Also check a49's file maybe had additional helper functions after the test (it was end of file so fine).
+Note: `C:\dgps4-cache\original` doesn't exist (Test-Path False; Get-ChildItem didn't show C:\dgps4-cache at all). Need to run `python bin/ps4-fetch.py ensure` to populate the original cache. Let me check ps4-fetch.py first — it might download original UE5 core (several GB) from some host. In the previous seasons the original cache existed? Earlier audit runs referenced C:/dgps4-cache/original/... and worked. On this new RDP (fresh after free-limit replace), the cache is absent and needs fetching. Let's run `python bin\ps4-fetch.py ensure` in the background (might take a while).
 
-Now rebuild. All source changed (main_game_session.cpp, scoring etc from a21 merge). Run ninja.
+Also let me see the rest of ps4-git.py (start-task and deliver) and fleet-board.py helper validation. Let me read those parts.
+
+### Text
+
+Original cache is absent on this fresh RDP — I'll start fetching it in the background while I read delivery mechanics.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"background": true, "command": "cd C:\\dgps4-a28; ninja -C work\\build-r4 -j 8 *> work\\r5_build_fix.log; \"EXIT=$LASTEXITCODE\"; Get-Content work\\r5_build_fix.log -Tail 15", "timeout": 600000, "workdir": "C:\\dgps4-a28"}
+{"background": true, "command": "cd C:\\dgps4-a28; python bin\\ps4-fetch.py ensure *> work\\ps4_fetch_ensure.log; \"EXIT=$LASTEXITCODE\"; Get-Content work\\ps4_fetch_ensure.log -Tail 15", "timeout": 1800000}
 ~~~~
 
 Output:
 
 ~~~~
-Command moved to the background (shell ID: sh_2d11be3bf001C2roAfHZwXAs41).
-PID: 7780
-Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\6b760726c86958a564fe6699ff73eaaa98762d22\sh_2d11be3bf001C2roAfHZwXAs41.out
+Command moved to the background (shell ID: sh_2d131b883002Dbzl5MfL4ZtRVP).
+PID: 3184
+Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\6b760726c86958a564fe6699ff73eaaa98762d22\sh_2d131b883002Dbzl5MfL4ZtRVP.out
 You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
 ~~~~
 
@@ -3996,14 +1838,2274 @@ You will be notified automatically when the command finishes. The notification w
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a28; python repo\\tools\\parity\\fix12_agent49_retry_branch_progress_audit.py --repo-root repo --exe C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe --out work\\r5_a49_retry_audit_fix.json *> work\\r5_a49_retry_audit_fix.txt; \"EXIT=$LASTEXITCODE\"; Select-String -Path work\\r5_a49_retry_audit_fix.txt -Pattern \"FAIL|checks passed|VERDICT\" | ForEach-Object { $_.Line }", "timeout": 120000, "workdir": "C:\\dgps4-a28"}
+{"command": "cd C:\\dgps4-a28; $s=(Select-String -Path bin\\ps4-git.py -Pattern '^def cmd_start_task').LineNumber; Get-Content bin\\ps4-git.py | Select-Object -Skip ($s-1) -First 150"}
+~~~~
+
+Output:
+
+~~~~
+def cmd_start_task(args):
+    cwd = ensure_repo(repo_dir())
+    fetch_all(cwd)
+    br = args.branch or branch_name(args.agent, args.task, args.helper)
+    cur = git(["rev-parse", "--abbrev-ref", "HEAD"], cwd=cwd, check=False).stdout.strip()
+    exists = git(["show-ref", "--verify", "--quiet", f"refs/heads/{br}"], cwd=cwd, check=False).returncode == 0
+    dirty = git(["status", "--porcelain"], cwd=cwd).stdout.strip()
+    if dirty and cur != br:
+        print("Refusing to switch branches with uncommitted changes; commit/stash first.", file=sys.stderr)
+        return 1
+    if exists:
+        git(["checkout", "-q", br], cwd=cwd)
+        if not args.no_rebase:
+            # rebase only if there are no unpushed commits? keep simple: report status
+            pass
+        print(f"On existing branch {br}")
+    else:
+        git(["checkout", "-q", "-b", br, "refs/remotes/origin/main"], cwd=cwd)
+        print(f"Created branch {br} from origin/main")
+    return 0
+
+
+FORBIDDEN_ASSET_SUFFIXES = (
+    ".ucas", ".utoc", ".pak", ".rar", ".zip", ".7z", ".tar", ".gz",
+    ".exe", ".dll", ".pdb", ".wem", ".bnk", ".mp4", ".bk2", ".usm",
+    ".png", ".jpg", ".jpeg", ".webp", ".gif", ".tga", ".bmp", ".dds",
+    ".ttf", ".otf", ".ufont", ".wav", ".ogg", ".mp3", ".flac",
+)
+MAX_DELIVERY_BYTES = 20 * 1024 * 1024
+
+
+def check_staged_files(cwd: Path):
+    """Refuse large/raw third-party game assets in git delivery branches.
+
+    Extracted originals stay in C:\\dgps4-cache; agents commit code, converted
+    small text/JSON manifests, and reports. Small generated previews may be
+    committed only when genuinely needed and under the size limit.
+    """
+    r = git(["diff", "--cached", "--name-only", "-z"], cwd=cwd)
+    names = [n for n in (r.stdout or "").split("\0") if n]
+    problems = []
+    for name in names:
+        p = cwd / name
+        if not p.exists():
+            continue
+        size = p.stat().st_size
+        lower = name.lower()
+        if size > MAX_DELIVERY_BYTES:
+            problems.append(f"{name}: {size} bytes exceeds {MAX_DELIVERY_BYTES} byte delivery limit")
+        elif lower.endswith(FORBIDDEN_ASSET_SUFFIXES):
+            problems.append(f"{name}: raw/binary asset type is not committed to git delivery branches")
+        elif any(part in lower for part in ("/original/", "original-ue5", "/dgps4-cache/")):
+            problems.append(f"{name}: original game dump must stay outside git")
+    return problems
+
+
+def cmd_deliver(args):
+    cwd = ensure_repo(repo_dir())
+    fetch_all(cwd)
+    br = git(["rev-parse", "--abbrev-ref", "HEAD"], cwd=cwd).stdout.strip()
+    if br == "main" and not args.allow_main:
+        print("Refusing to commit on main. Create a task branch with `start-task` first.", file=sys.stderr)
+        return 1
+    expected = f"agent-{args.agent}/{args.task}"
+    expected_help = f"agent-{args.agent}/help-{args.task}"
+    if not args.allow_main and not (br == expected or br == expected_help or br.startswith(expected + "-")):
+        print(f"Refusing to deliver: branch '{br}' is not the delivery branch for agent-{args.agent} task {args.task} (expected {expected}; use helper branch agent-{args.agent}/help-{args.task} via start-task --helper).", file=sys.stderr)
+        return 1
+    status = git(["status", "--porcelain"], cwd=cwd).stdout
+    if status.strip():
+        git(["add", "-A"], cwd=cwd)
+        problems = check_staged_files(cwd)
+        if problems:
+            git(["reset", "-q"], cwd=cwd, check=False)
+            print("Refusing delivery: staged files violate the repository asset policy:", file=sys.stderr)
+            for p in problems:
+                print("  - " + p, file=sys.stderr)
+            print("Keep original/extracted game files in C:\\dgps4-cache; commit code, small data extracts and reports only.", file=sys.stderr)
+            return 1
+        env = _env(args.agent)
+        c = subprocess.run(["git", "-c", f"user.name=agent-{ar
+... [truncated 3356 chars]
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; $s=(Select-String -Path bin\\fleet-board.py -Pattern '^def cmd_validate').LineNumber; Get-Content bin\\fleet-board.py | Select-Object -Skip ($s-1) -First 140"}
+~~~~
+
+Output:
+
+~~~~
+def cmd_validate(args):
+    cwd = repo_dir()
+    check_task_id(args.task)
+    agent = ensure_agent_arg(args)
+    board = read_board(cwd)
+    t = find_task(board["tasks"], args.task)
+    if not t:
+        print(f"task not found: {args.task}", file=sys.stderr)
+        return 1
+    res = validate_delivery(cwd, board, t, agent, helper=args.helper)
+    if args.json:
+        print(json.dumps(res, sort_keys=True))
+    else:
+        if res["ok"]:
+            print(f"VALID {t['id']} branch={res['branch']} commits_ahead={res['commits_ahead']} report={res['report']}")
+        else:
+            print(f"INVALID {t['id']}:")
+            for e in res["errors"]:
+                print("  - " + e)
+    return 0 if res["ok"] else 1
+
+
+def cmd_helper_done(args):
+    cwd = repo_dir()
+    check_task_id(args.task)
+    agent = ensure_agent_arg(args)
+    board = read_board(cwd)
+    t = find_task(board["tasks"], args.task)
+    if not t:
+        print(f"HELPER-DONE FAILED: task not found {args.task}", file=sys.stderr)
+        return 1
+    cur = board["helpers"].get(args.task, {}).get(f"agent-{agent}")
+    if not cur:
+        print(f"HELPER-DONE FAILED: agent-{agent} has no helper claim on {args.task}", file=sys.stderr)
+        return 1
+    if cur["payload"].get("status") != "done":
+        check = validate_delivery(cwd, board, t, agent, helper=True)
+        if not check["ok"]:
+            print(f"HELPER-DONE FAILED: {args.task} delivery validation failed:", file=sys.stderr)
+            for e in check["errors"]:
+                print("  - " + e, file=sys.stderr)
+            return 1
+    def mut(p):
+        p["status"] = "done"
+        p["progress"] = 100
+        p["note"] = args.note or "helper work done"
+        p["branch"] = f"agent-{agent}/help-{args.task}"
+        p["report"] = report_path_for(t, agent, helper=True)
+    ok, msg = update_helper(cwd, board, args.task, agent, mut)
+    if not ok:
+        print(f"HELPER-DONE FAILED: {msg}", file=sys.stderr)
+        return 1
+    print(f"HELPER DONE {args.task} agent-{agent} (commit {msg})")
+    return 0
+
+
+def cmd_done(args):
+    cwd = repo_dir()
+    check_task_id(args.task)
+    agent = ensure_agent_arg(args)
+    board = read_board(cwd)
+    if args.task in board["done"]:
+        print(f"DONE already recorded for {args.task}")
+        return 0
+    t = find_task(board["tasks"], args.task)
+    if not t:
+        print(f"DONE FAILED: task not found {args.task}", file=sys.stderr)
+        return 1
+    cur = board["claims"].get(args.task)
+    if not cur:
+        print(f"DONE FAILED: {args.task} is not claimed", file=sys.stderr)
+        return 1
+    if cur["payload"].get("agent") != agent:
+        print(f"DONE FAILED: {args.task} owned by agent-{cur['payload'].get('agent')}", file=sys.stderr)
+        return 1
+    check = validate_delivery(cwd, board, t, agent, helper=False)
+    if not check["ok"] and not args.no_validate:
+        print(f"DONE FAILED: {args.task} delivery validation failed:", file=sys.stderr)
+        for e in check["errors"]:
+            print("  - " + e, file=sys.stderr)
+        return 1
+    payload = {
+        "task": args.task, "agent": agent, "status": "done", "progress": 100,
+        "note": args.note or "completed", "branch": check["branch"],
+        "report": check["report"], "ts": now_utc(),
+    }
+    sha = make_commit(cwd, payload, parents=[cur["sha"]])
+    ok, msg = push_ref(cwd, sha, f"refs/heads/done/{args.task}")
+    if not ok:
+        print(f"DONE FAILED: could not create done ref: {msg}", file=sys.stderr)
+        return 1
+    delete_remote_ref(cwd, f"refs/heads/claims/{args.task}")
+    print(f"DONE {args.task} by agent-{agent} (record {sha}, branch {check['branch']})")
+    return 0
+
+
+def cmd_release(args):
+    cwd = repo_dir()
+    check_task_id(args.task)
+    agent = ensure_agent_arg(args)
+    board = read_board(cwd)
+    if args.task not in board["claims"]:
+        print(f"RELEASE: {args
+... [truncated 1682 chars]
+~~~~
+
+
+## 14. ASSISTANT (seq 220, 2027-01-01T12:20:27Z)
+
+### Reasoning
+
+Let me look at `validate_delivery` to see what branch/report requirements apply to helper. And `update_helper` to see how the helper ref is stored (probably refs/heads/helpers/fix12/agent-28 and also branch agent-28/help-fix12). Important: my remote branch agent-28/help-fix12 @ 8d488152 is not an ancestor of owner e4803e4d. If I want to base my work on the owner tree, I need to check whether validate_delivery requires the helper branch to be ahead of main only, or ancestor of owner. Let me read validate_delivery.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; $s=(Select-String -Path bin\\fleet-board.py -Pattern '^def validate_delivery').LineNumber; Get-Content bin\\fleet-board.py | Select-Object -Skip ($s-1) -First 95; Write-Host '--- update_helper'; $s2=(Select-String -Path bin\\fleet-board.py -Pattern '^def update_helper').LineNumber; Get-Content bin\\fleet-board.py | Select-Object -Skip ($s2-1) -First 40"}
+~~~~
+
+Output:
+
+~~~~
+def validate_delivery(cwd: Path, board, task, agent: int, helper=False):
+    """Verify the pushed agent branch contains real work and a final report.
+
+    Delivery contract (checked before done/helper-done is recorded):
+      * branch agent-N/<task> (or agent-N/help-<task>) exists on origin
+      * branch has at least one commit ahead of origin/main
+      * report file exists on the branch, is final (no '- [ ]' boxes), has the
+        required Summary/Changes/Verification sections and enough content
+    """
+    errors = []
+    tid = task["id"]
+    branch = f"agent-{agent}/{'help-' if helper else ''}{tid}"
+    report = report_path_for(task, agent, helper)
+    fetch = run_git(
+        ["fetch", "--no-tags", "origin",
+         f"+refs/heads/{branch}:refs/remotes/origin/{branch}"],
+        cwd=cwd, check=False,
+    )
+    if fetch.returncode != 0:
+        return {
+            "ok": False, "branch": branch, "report": report,
+            "errors": [f"delivery branch not found on origin: {branch} (run ps4-git.py start-task/deliver first)"],
+        }
+    main_ref = "refs/remotes/origin/main"
+    br_ref = f"refs/remotes/origin/{branch}"
+    cnt = run_git(["rev-list", "--count", f"{main_ref}..{br_ref}"], cwd=cwd, check=False)
+    ahead = int((cnt.stdout or "0").strip() or "0") if cnt.returncode == 0 else 0
+    merged_into_main = False
+    if ahead < 1:
+        anc = run_git(["merge-base", "--is-ancestor", br_ref, main_ref], cwd=cwd, check=False)
+        merged_into_main = anc.returncode == 0
+        if not merged_into_main:
+            errors.append(f"branch {branch} has no commits ahead of origin/main")
+    content = run_git(["show", f"{br_ref}:{report}"], cwd=cwd, check=False)
+    if content.returncode != 0:
+        errors.append(f"report missing on {branch}: {report}")
+    else:
+        text = content.stdout or ""
+        raw = text.encode("utf-8", "replace")
+        min_bytes = HELPER_REPORT_MIN_BYTES if helper else TASK_REPORT_MIN_BYTES
+        if len(raw) < min_bytes:
+            errors.append(f"report {report} is too short ({len(raw)} bytes, need >= {min_bytes})")
+        if re.search(r"(?m)^\s*-\s*\[ \]\s+", text):
+            errors.append(f"report {report} still has unchecked '- [ ]' checklist items")
+        if len(re.findall(r"(?m)^#{1,3}\s+\S", text)) < 2:
+            errors.append(f"report {report} needs Markdown section headings")
+        if helper:
+            if "## Summary" not in text or "## Verification" not in text:
+                errors.append(f"helper report {report} must contain '## Summary' and '## Verification'")
+        else:
+            for h in REQUIRED_REPORT_HEADINGS:
+                if h not in text:
+                    errors.append(f"report {report} missing required heading: {h}")
+    return {"ok": not errors, "branch": branch, "report": report,
+            "commits_ahead": ahead, "merged_into_main": merged_into_main, "errors": errors}
+
+
+def cmd_validate(args):
+    cwd = repo_dir()
+    check_task_id(args.task)
+    agent = ensure_agent_arg(args)
+    board = read_board(cwd)
+    t = find_task(board["tasks"], args.task)
+    if not t:
+        print(f"task not found: {args.task}", file=sys.stderr)
+        return 1
+    res = validate_delivery(cwd, board, t, agent, helper=args.helper)
+    if args.json:
+        print(json.dumps(res, sort_keys=True))
+    else:
+        if res["ok"]:
+            print(f"VALID {t['id']} branch={res['branch']} commits_ahead={res['commits_ahead']} report={res['report']}")
+        else:
+            print(f"INVALID {t['id']}:")
+            for e in res["errors"]:
+                print("  - " + e)
+    return 0 if res["ok"] else 1
+
+
+def cmd_helper_done(args):
+    cwd = repo_dir()
+    check_task_id(args.task)
+    agent = ensure_agent_arg(args)
+    board = read_board(cwd)
+    t = find_task(board["tasks"], args.task)
+    if not t:
+        print(f"HELPER-DONE FAILED: task not found {args.task}", file=sys.st
+... [truncated 1726 chars]
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; git -C repo merge-base 8d488152 origin/agent-20/fix12; git -C repo log --oneline -3 origin/helpers/fix12/agent-28; git -C repo cat-file -p origin/helpers/fix12/agent-28 | Select-Object -Last 3; Write-Host '--- is helper ref head 8d?'; git -C repo rev-parse origin/helpers/fix12/agent-28^{commit}; git -C repo rev-parse origin/agent-28/help-fix12"}
+~~~~
+
+Output:
+
+~~~~
+e3669f6b790a58703957c60c598b67f14870073f
+d13d1048 FLEET {"agent":28,"note":"auto-offered help from phone REST dispenser","role":"helper","status":"active","task":"fix12","ts":"2027-01-01T11:18:02Z"}
+committer aminegold2011-crypto <aminegold2011@gmail.com> 1798802283 +0000
+
+FLEET {"agent":28,"note":"auto-offered help from phone REST dispenser","role":"helper","status":"active","task":"fix12","ts":"2027-01-01T11:18:02Z"}
+--- is helper ref head 8d?
+git.exe: ScriptBlock should only be specified as a value of the Command parameter.
+8d488152d4c2d2d20662f0c738d449c8c3256098
+
+~~~~
+
+
+## 15. ASSISTANT (seq 234, 2027-01-01T12:20:32Z)
+
+### Reasoning
+
+merge-base of 8d488152 and e4803e4d is e3669f6b. So my old branch shares history up to e3669f6b (a50's commit), then 8d488152 is one commit on top (my abort routing fix). Owner branch merged the same change via a different path (c3eaa84a etc).
+
+For the new delivery, branch `agent-28/help-fix12` on origin is at 8d488152 (not ancestor of owner). Pushing a commit based on e4803e4d to refs/heads/agent-28/help-fix12 would be non-fast-forward -> rejected. Options:
+1. Merge origin/agent-28/help-fix12 into my new branch based on e4803e4d (so it's a descendant of 8d488152). Since e4803e4d's tree already includes equivalent abort routing changes, a merge would likely conflict but can be resolved by taking owner's version. Alternatively, `git merge -s ours 8d488152` to make a merge commit that keeps owner tree, so the push is fast-forward. That's clean: new branch starts at e4803e4d, merge 8d488152 with -s ours (record ancestry, tree = owner tree), then add report commit. Then deliver pushes fast-forward from 8d488152 -> new head.
+
+Hmm wait: `-s ours` creates a merge commit whose tree is exactly e4803e4d's tree. That preserves history (8d488152 is ancestor of new head by construction). Push to refs/heads/agent-28/help-fix12 is fast-forward. Good.
+
+Tree = owner e4803e4d + my verification evidence + report. That's clean and doesn't alter the tree otherwise.
+
+Now the key work: independent fresh verification of origin/agent-20/fix12 @ e4803e4d (source 168120a5).
+
+Plan:
+1. Fetch + read owner report fully (reports/tasks/fix12.md) and understand claimed numbers and evidence.
+2. Set up a fresh worktree at e4803e4d (or checkout my branch at e4803e4d in `repo` directly). To independently verify, create a clean worktree `work/wt_a28_final` checked out at e4803e4d, and build in `work/build_a28_final` with Release. But note local repo currently on main. I can do `git -C repo worktree add work/wt_a28_final e4803e4d`? worktree outside repo: `git -C repo worktree add C:\dgps4-a28\work\wt_a28_final e4803e4d --detach`. Then configure cmake/ninja Release build there. Previous season I had work/build-r4; it's gone now due to checkpoint not restoring? Actually maybe work/build* dirs were not in the allowlist or they got cleaned. Whatever — I'll rebuild fresh, which is what independent verification requires.
+
+3. Build Release (cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -B work/build_a28_final -S work/wt_a28_final ...). Need to check how the project is built — look at CMakeLists.txt / docs / previous evidence for exact configure command. Let me check repo docs or the report evidence for commands.
+
+4. Run:
+   - ctest --test-dir work/build_a28_final -j output; expect 206/206.
+   - dg_gameplay_session_tests (71/71 expected).
+   - pin audit: tools/parity/fix12_pin_consistency_audit.py (54 pins 0 stale/3 artifacts OK).
+   - r15 traces: dg_playthrough / dg_gameplay_session CLI producing 598/153/84d8b725fc947348 and seed 12345 e8295db5d337a882.
+   - p20 host playthrough: commands from tooling -> 770 records/106429 bytes/a079ce1b..., x2 deterministic, golden.
+   - reference flow 818/e11f4bbe 63/63.
+   - par03 boundary audit 171/171 + 7/7, independent exe audit 216/216 (needs original exe; cache fetch in background), p07 476/476.
+   - parity unittests 410 OK.
+   - audits: a16 overkill 40/40, a49 retry 72/72, a28 abort 45/45, a37 growth 59/59, a52 42/42, a9 26/26, a6 93/93, a19 7/7, script spec 81+7, condition probe 11+7, duplicate DG test guard 144/466/0.
+   - Critically: verify the F2 overkill fix behavior dynamically (runtime probe) and a49 retry gating behavior, endings per-launch delta; check that original exe evidence is real (capstone install + re-derive addresses/bytes if cache present).
+   - Check for placeholder / fake passes / stale claims in reports.
+   - Compare claims in reports/tasks/fix12.md to observed numbers; report any mismatch.
+
+Given time constraints (free model session may have limits), I should be efficient. Let me first read the rest of owner report (reports/tasks/fix12.md), and look at the evidence dir reports/evidence/fix12/agent-20/ to see commands. Also check whether original cache fetch is progressing.
+
+Let me look at the full report and evidence listing.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; git -C repo show origin/agent-20/fix12:reports/tasks/fix12.md | Select-Object -Skip 90 -First 200"}
+~~~~
+
+Output:
+
+~~~~
+| 10 | a54 BustPlayer CFG tool/test/evidence present in tree needed CRLF fixture pin on clean checkout | a57 R2 (`c378932c`) | already in tree | a54 parity tests **9 OK**; a54 tool 27/27 witnesses + 20/20 invariants, digest `791a876ce1183e4f190ce40712861956fcc84664bf997e77518295e96ca8117c` |
+
+### a54 BustPlayer CFG divergence list disposition
+
+`reports/helpers/fix12-agent-54.md` (lines 213-262) lists six divergences
+between the CFG witness model and the owner WIP `BustPlayerState::on_enter`
+at `e2019bb3` (pre-fix12b). The final tree already addresses items 1-4 and 6
+through the fix12b async state (`src/gameplay/main_game_session.cpp:2340-2557`,
+merged via `40c8da8b`/`2d999c83` and preserved through a49/a37):
+
+- (1) sync coin flip vs CFG: `BustPlayerState` now runs `Phase::WaitingPress`
+  (`kCoinFlipPressed` = 1023 -> `on_coin_pressed`, `WaitDelay(2.0)@3466` ->
+  `update` at `finish_elapsed_` -> `on_finish@4114`; T25 true / `bust()` false).
+- (2) false branch LP re-check + Bust DoOnce: `bust()` re-reads
+  `get_lp()` (`Bust@3734`), DoOnce `bust_done_` grants GameOver once (`@633`),
+  otherwise `SearchMode::start(false,false)@3867` T24; true branch records
+  `K2_EndAbility@3260` plus `Shuffle(false)@3965` and the per-glass
+  `Restart@2504` loop.
+- (3) comments/attribution updated to the decoded `Start CoinFlip` /
+  `OnPressed_Event` / `Result` / `OnFinish_37D1` entries.
+- (4) LP==0 `CS_EVENT_020_00` `OnFailed_8DE` is a no-op callback
+  (`run_script(..., on_script_finished, ScriptRunArgs{}, on_script_finished,
+  []() {})`).
+- (6) `result_done_` (Result DoOnce @3628) and `bust_done_` (Bust DoOnce
+  @567..@837) guard a fresh state instance per activation.
+
+Item 5 and the static limits remain truthfully **BLOCKED/deferred** (not
+applied as a redesign): `RandomBool@3285` RNG-bit equivalence with
+`(ctx.rng.next_u64() & 1)` is unproven (a54 D1), external `Start CoinFlip`
+trigger / `kCoinFlipPressed` timing is unverified (a54 D3), all are tied to
+`B_RUNTIME_CAPTURE`; a54 D2/D4/D5/D6 (`Shuffle(false)`/`Restart@2504`
+trace-only, invalid-handle/cast skip paths, post-`K2_EndAbility@368` input
+lifetime) remain documented residuals in `reports/tasks/fix12b.md:182-190`.
+
+### Corrected `growth_is_level_up_only` / `ShowLevelUp` statement
+
+The previous report (L94/L209) and an earlier fix12b draft implied wiring
+`ShowGrowthScreen`/`ShowLevelUp` into `ctx.growth_is_level_up_only`. That is
+**not** what the recovered exe evidence supports: `SetLevelUpOnly 0x144e65f50`
+writes `bLevelUpOnly` (`+0x328`) on a fresh `WB_GameOver_C` created by the
+command (`a37` uint8 evidence; `a45`/`a42` disassemblies agree on the effect,
+differ on whether helper `0x144d61c90` allocates or looks up), while
+`GA_MainGameState_GameOver @508` creates its own fresh `WB_GameOver_C` whose
+`+0x328` is the CDO default `false` (a42: decoded `CS_Battle_GameOver` has no
+`ShowGrowthScreen`/`ShowLevelUp`). Final state:
+
+- a37 wires the three commands into separate `GrowthWidgetState`
+  (`show_growth_screen_commands`, `..._left_only_commands`,
+  `show_level_up_commands`, `is_level_up_only`, `retry_override_key`,
+  `retry_hidden`, resolved retry text key) and exposes them via
+  `RuntimeEngineStatus.gameplay_growth_widget_*`; it never writes
+  `ctx.growth_is_level_up_only` (asserted by the a37 regression test).
+- `ctx.growth_is_level_up_only` remains false in the shipping GameOver flow;
+  the `@1650` true branch (`NotifyGrowthFinished@1684`) is reachable only by
+  test/external mutation. Do not wire `ShowLevelUp` into it.
+- `fix12b.md` lines 221-229 ("ShowGrowthScreen ... not applied as host widget
+  effects") reflect the pre-a37 tree; a37 now supplies that consumer without
+  changing any trace pin.
+
+### Truthfully BLOCKED residuals (not claimed as passes)
+
+- **B_RUNTIME_CAPTURE** - no live original-game or PS4 console runtime capture
+  was performed. All behavior evidence is static original-exe (sha256
+  `9c657b7870bdf0cb08d
+... [truncated 12333 chars]
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; git -C repo ls-tree -r --name-only origin/agent-20/fix12 reports/evidence/fix12/agent-20/ | Select-Object -First 80; Write-Host '--- tools'; git -C repo ls-tree -r --name-only origin/agent-20/fix12 tools/parity/ | Select-String -Pattern 'fix12|agent28|pin_consistency|p07|par03|a16|a49|a37|a52|a9_|a6_|a19' | Select-Object -First 60"}
+~~~~
+
+Output:
+
+~~~~
+reports/evidence/fix12/agent-20/a16_overkill_busted_audit.txt
+reports/evidence/fix12/agent-20/a19_result_command_audit.txt
+reports/evidence/fix12/agent-20/a28_abort_callback_audit.txt
+reports/evidence/fix12/agent-20/a37_growth_widget_audit.json
+reports/evidence/fix12/agent-20/a37_growth_widget_audit.txt
+reports/evidence/fix12/agent-20/a49_retry_branch_progress_audit.txt
+reports/evidence/fix12/agent-20/a52_polarity_bridge_audit.txt
+reports/evidence/fix12/agent-20/a53_f2_polarity_audit.txt
+reports/evidence/fix12/agent-20/a54_bust_player_cfg.txt
+reports/evidence/fix12/agent-20/a54_parity_test.txt
+reports/evidence/fix12/agent-20/a56_restart_audit.txt
+reports/evidence/fix12/agent-20/a57_event_id_audit.txt
+reports/evidence/fix12/agent-20/a57_overkill_branch_audit.txt
+reports/evidence/fix12/agent-20/a57_overkill_exe_audit.txt
+reports/evidence/fix12/agent-20/a6_coin_flow_order_audit.txt
+reports/evidence/fix12/agent-20/a6_retry_state_probe.txt
+reports/evidence/fix12/agent-20/a9_save_load_f2_f7_audit.txt
+reports/evidence/fix12/agent-20/ctest.txt
+reports/evidence/fix12/agent-20/duplicate_dg_tests.txt
+reports/evidence/fix12/agent-20/head_sha.txt
+reports/evidence/fix12/agent-20/lifecycle_probe_final.json
+reports/evidence/fix12/agent-20/lifecycle_probe_final.txt
+reports/evidence/fix12/agent-20/p07_validate.txt
+reports/evidence/fix12/agent-20/p16_a43_conformance.txt
+reports/evidence/fix12/agent-20/p20_agent21_reference_flow.txt
+reports/evidence/fix12/agent-20/p20_agent31_acceptance.txt
+reports/evidence/fix12/agent-20/p20_agent35_acceptance_audit.txt
+reports/evidence/fix12/agent-20/p20_agent47_scoring_flow_audit.json
+reports/evidence/fix12/agent-20/p20_agent47_scoring_flow_audit.txt
+reports/evidence/fix12/agent-20/p20_agent9_host_integration.txt
+reports/evidence/fix12/agent-20/p20_av_cue_table_check.txt
+reports/evidence/fix12/agent-20/p20_check_golden.txt
+reports/evidence/fix12/agent-20/p20_determinism.txt
+reports/evidence/fix12/agent-20/p20_trace_validate.txt
+reports/evidence/fix12/agent-20/p20_validate.txt
+reports/evidence/fix12/agent-20/par03_boundary_audit.json
+reports/evidence/fix12/agent-20/par03_boundary_audit.txt
+reports/evidence/fix12/agent-20/par03_independent_exe_audit.json
+reports/evidence/fix12/agent-20/par03_independent_exe_audit.txt
+reports/evidence/fix12/agent-20/pin_audit_verify.txt
+reports/evidence/fix12/agent-20/session_tests.txt
+reports/evidence/fix12/agent-20/unittest_parity.txt
+--- tools
+
+tools/parity/fix12_agent22_retry_open_level_options.py
+tools/parity/fix12_agent22c_retry_witness_ledger.py
+tools/parity/fix12_agent36_p16_corpus_anchors.py
+tools/parity/fix12_agent37_growth_widget_audit.py
+tools/parity/fix12_agent40_retry_writers_probe.py
+tools/parity/fix12_agent43_cpp_exe_scoring_conformance.py
+tools/parity/fix12_agent49_retry_branch_progress_audit.py
+tools/parity/fix12_agent53_f2_markfamwon_polarity_audit.py
+tools/parity/fix12_agent54_bust_player_cfg.py
+tools/parity/fix12_agent57_event_id_audit.py
+tools/parity/fix12_agent57_overkill_branch_audit.py
+tools/parity/fix12_agent57_overkill_exe_audit.py
+tools/parity/fix12_agent6_coin_flow_order_audit.py
+tools/parity/fix12_agent6_retry_state_probe.py
+tools/parity/fix12_agent9_save_load_f2_f7_audit.py
+tools/parity/fix12_condition_default_probe.py
+tools/parity/fix12_pin_consistency_audit.py
+tools/parity/fix12_script_command_spec.py
+tools/parity/fix12a_agent19_result_command_audit.py
+tools/parity/fix12a_agent47_original_kismet_probe.py
+tools/parity/fix12a_agent52_polarity_bridge_audit.py
+tools/parity/fix12d_agent49_ending_fade_dedup_exe.py
+tools/parity/par03_boundary_audit.py
+tools/parity/par03_independent_exe_audit.py
+
+
+~~~~
+
+
+## 16. SYNTHETIC (seq 249, 2027-01-01T12:20:41Z)
+
+<background-result kind="shell" id="sh_2d131b883002Dbzl5MfL4ZtRVP" state="completed" command="cd C:\dgps4-a28; python bin\ps4-fetch.py ensure *> work\ps4_fetch_ensure.log; "EXIT=$LASTEXITCODE"; Get-Content work\ps4_fetch_ensure.log -Tail 15">
+EXIT=0
+Downloading original UE5 core asset from https://github.com/aminegold2011-crypto/drunken-goddess-ps4/releases/download/originals/original-ue5-core.zip
+Downloaded C:\dgps4-cache\original-ue5-core.zip (1195412703 bytes in 4s)
+SHA256 verified.
+  extracted 50 files
+  extracted 100 files
+Extracted 107 files into C:\dgps4-cache\original in 2s
+Removed C:\dgps4-cache\original-ue5-core.zip after extraction to save disk space.
+CORE READY: C:\dgps4-cache\original
+Game root: C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK
+
+</background-result>
+
+
+## 17. ASSISTANT (seq 250, 2027-01-01T12:20:41Z)
+
+### Reasoning
+
+The original cache is now ready: C:\dgps4-cache\original (107 files). Let me verify the original exe presence and sha256, install capstone if needed (pip install capstone), and start the fresh checkout/build.
+
+Plan:
+1. Read the tail of owner report (remaining).
+2. Create worktree wt_a28_final at e4803e4d (detached) and configure/build Release. Check CMake presets / how previous builds configured. Look for docs/ps4 or README for build commands, or check CMakeLists.txt. Let me inspect quickly.
+3. Check original exe hash.
+
+Let me do these in parallel.
+
+### Text
+
+Original cache is ready (107 files). Now let me set up the fresh verification worktree at the owner tree and check build config + original exe hash.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; git -C repo show origin/agent-20/fix12:reports/tasks/fix12.md | Select-Object -Skip 290; Write-Host '--- exe hash'; Get-FileHash 'C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe' -Algorithm SHA256 | Select-Object Hash, @{n='Bytes';e={(Get-Item $_.Path).Length}}"}
+~~~~
+
+Output:
+
+~~~~
+  with a53's patch) plus 6 stale ordering assertions that expected
+  `AddCoinBattleWin`/`RestartMainGame`/`victory_coin` after `script_completed`;
+  recovered original decoding and `main_game_session.cpp` execute the decoded
+  commands inside the script body before `script_completed` (a19 postfix audit
+  `commands_before_script_completed=True`), assertions corrected to the
+  recovered order -> 61/61.
+- a37 audit reports 59 checks on the final tree (a37's old-base evidence said
+  60); all 59 pass, difference is source-token count on the merged tree.
+
+## Handoff / Next steps
+
+- **Final state:** `origin/agent-20/fix12` contains the merged tree with all
+  five slice deliverables, all post-delivery helper fixes, refreshed
+  pins/goldens/traces, final evidence under
+  `reports/evidence/fix12/agent-20/`, and all slice reports including
+  `reports/tasks/fix12a.md` and the corrected `reports/tasks/fix12b.md`.
+- **Integration to main:** integrator can merge `agent-20/fix12` (no further
+  pin refresh needed; re-run `fix12_pin_consistency_audit.py` on the merged
+  tree to confirm).
+- **Blocked residuals for follow-up when hardware/capture exists:** run a live
+  original-game capture and PS4 console run for B_RUNTIME_CAPTURE,
+  B_RETRY_OPTION_BYTES, B_SHOW_GROWTH_LEFT, a54 D2/D4/D5/D6, and PS4 hardware
+  0/12; finish B_BP_BYTECODE cross-checks; optional a17 Ending_02
+  `CS_EVENT_100_00` slice; model ending `Delay(5.0)` and `WaitNext` durations;
+  `ShowGrowthScreen`/`ShowGrowthScreenLeftOnly`/`ShowLevelUp` are now consumed
+  via `GrowthWidgetState` (do not wire `ctx.growth_is_level_up_only`).
+- **Board closure:** `fleet-board.py validate fix12 --agent 20` then
+  `fleet-board.py done fix12 --agent 20` after this report is pushed.
+
+### Independent helper re-verification
+
+Final tree `168120a5` was re-verified against every helper audit/tool
+(owner-run commands and outputs in `reports/evidence/fix12/agent-20/`, table
+above). Helper findings and their dispositions:
+
+- **a16 (round 2)** independently verified `af2ddd78` (own baseline ctest
+  205/205) and found the confirmed `IsFamOverkill` player-busted mismatch with
+  original exe disassembly; fix `d899995c` integrated, a16 audit 40/40, a57 exe
+  audit 8/8 on player byte `+0x120`, both-bust probe 266/532 recorded on
+  a21/a31 helper evidence.
+- **a6 (round 2)** independently verified `af2ddd78` and found the stale 5-arg
+  a28 ablation audit; fixed in `f836e251` (45/45), evidence refreshed on final
+  tree; a6 coin-flow audit 93/93 and retry state probe PASS.
+- **a14** fixed persist-failure writeback truthfulness and int32 ending-token
+  handling; a52 audit 42/42 and a9 bridge audit 26/26 on final tree.
+- **a2 (round 4)** found and fixed the cumulative endings counter;
+  launch2/launch3 regression passes in ctest 206/206.
+- **a49 (round 5)** found and fixed retry branch progress-reset gating;
+  72/72 audit passes and pins are unchanged.
+- **a13** supplied corrected fix12b report + duplicate-DG guard (466/0).
+- **a28 (r4)** supplied pin-registry update (54 checked/0 stale) and 6-arg audit
+  readiness; refreshed evidence 45/45.
+- **a53** found lifecycle-probe API drift and stale probe metric; API patch
+  applied, assertions corrected with a19/a6 evidence, probe 61/61; a53 F2
+  polarity audit 36/36.
+- **a37** supplied decoded growth-widget wiring + tests/audit; integrated,
+  audit 59/59, ctest 206/206, traces byte-identical.
+- **a54 + a57 R2** supplied BustPlayer CFG witnesses (27/27 + 20/20, 9 parity
+  tests OK) and CRLF fixture pin; D1/D3 remain BLOCKED on runtime capture,
+  D2/D4/D5/D6 documented in `fix12b.md`.
+- **a45/a42** supplied `IsLevelUpOnly` evidence; guidance applied (never wire
+  `ShowLevelUp` into `ctx.growth_is_level_up_only`), fix12b corrected.
+- **a33/a50/a24** pin-coverage and docs-staleness findings addressed by a28
+  registry update, docs refresh (`770/768/596`) and stale hash comment fix;
+  10 historical advisory li
+... [truncated 299 chars]
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; git -C repo worktree add C:\\dgps4-a28\\work\\wt_a28_final e4803e4d --detach 2>&1 | Select-Object -Last 3; Get-ChildItem work\\wt_a28_final | Select-Object -First 30 Name; Write-Host '--- cmake presets/options'; Select-String -Path work\\wt_a28_final\\CMakeLists.txt -Pattern 'CMAKE_BUILD_TYPE|option\\(|project\\(' | Select-Object -First 15 | ForEach-Object { $_.Line.Trim() }; Test-Path work\\wt_a28_final\\CMakePresets.json", "timeout": 120000}
+~~~~
+
+Output:
+
+~~~~
+Updating files: 100% (3525/3525)
+Updating files: 100% (3525/3525), done.
+HEAD is now at e4803e4d fix12: final owner report (rewritten for final tree 168120a5: helper fixes, a37 wiring, a54 disposition, 206/206 ctest, 54 pins, full verification evidence) + final source head_sha
+
+--- cmake presets/options
+Name
+----
+.github
+agent-kit
+analysis
+board
+cmake
+data
+docs
+reports
+schemas
+scripts
+src
+tests
+third_party
+tools
+.gitattributes
+.gitignore
+CMakeLists.txt
+README.md
+project(drunken_goddess
+option(DG_BUILD_TESTS "Build host CTest unit tests" ${_dg_tests_default})
+option(DG_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)
+# variable explicitly so passing -DCMAKE_BUILD_TYPE never triggers CMake's
+if(NOT CMAKE_CONFIGURATION_TYPES AND NOT CMAKE_BUILD_TYPE)
+set(CMAKE_BUILD_TYPE "Release" CACHE STRING "Build type for single-config generators")
+set_property(CACHE CMAKE_BUILD_TYPE PROPERTY STRINGS Debug Release RelWithDebInfo MinSizeRel)
+False
+
+
+~~~~
+
+
+## 18. ASSISTANT (seq 266, 2027-01-01T12:20:48Z)
+
+### Reasoning
+
+Now configure + build fresh in work/build_a28_final using Ninja and g++ (mingw64 in PATH?). Let me check what compilers exist. g++ 14.2.0 at C:\mingw64\bin. Previous builds used MinGW g++ 14.2.0, CMake 3.31.6, Ninja — matches. Configure:
+
+cmake -G Ninja -S work\wt_a28_final -B work\build_a28_final -DCMAKE_BUILD_TYPE=Release
+
+Let me check the README for the exact build command (maybe there are flags like -DG_...). Search README for cmake.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; Select-String -Path work\\wt_a28_final\\README.md -Pattern 'cmake|ninja|ctest|build' | Select-Object -First 25 | ForEach-Object { $_.Line.Trim() }; Write-Host '---'; Select-String -Path work\\wt_a28_final\\CMakeLists.txt -Pattern 'option\\(' -Context 0,1 | ForEach-Object { $_.Line.Trim() }"}
+~~~~
+
+Output:
+
+~~~~
+This repository is building a **faithful PS4 port of Drunken Goddess Reflux**
+shipping build) using the original game assets and recovered original game
+verification (wave 1-4 modules on `main`, p33): host build CTest 141/141;
+p85 candidate tree reported clean host Release build + CTest **144/144** and
+- `.github/workflows/` - PS4 build/verification CI (Linux).
+---
+option(DG_BUILD_TESTS "Build host CTest unit tests" ${_dg_tests_default})
+option(DG_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; Get-Content work\\wt_a28_final\\reports\\evidence\\fix12\\agent-20\\head_sha.txt -ErrorAction SilentlyContinue; Write-Host '--- compare source tree 168120a5 vs e4803e4d (excluding report/evidence)'; git -C repo diff --stat 168120a5 e4803e4d -- src tests tools analysis | Select-Object -Last 5; Write-Host '--- source head'; git -C repo log -1 --format='%H %s' 168120a5; git -C repo diff --stat 168120a5 e4803e4d | Select-Object -Last 8"}
+~~~~
+
+Output:
+
+~~~~
+168120a5f6b9ec46497091e4d248b481722fbfdc
+--- compare source tree 168120a5 vs e4803e4d (excluding report/evidence)
+ .../parity/p20_agent31_full_run_acceptance.json    |  4 +-
+ analysis/parity/p20_agent35_acceptance_audit.json  | 34 ++++++++++-------
+ analysis/parity/p20_agent9_host_integration.json   | 44 ++++++++++++----------
+ 3 files changed, 48 insertions(+), 34 deletions(-)
+--- source head
+168120a5f6b9ec46497091e4d248b481722fbfdc fix12 helper agent-37: evidence + report for P03-C growth-widget wiring (audit 59/59 on final tree, growth tests pass, traces byte-identical, ctest 206/206)
+ .../agent-20/p20_agent35_acceptance_audit.txt      |  34 +-
+ .../fix12/agent-20/p20_av_cue_table_check.txt      |   2 +-
+ .../evidence/fix12/agent-20/pin_audit_verify.txt   |  14 +-
+ reports/evidence/fix12/agent-20/session_tests.txt  |   8 +-
+ .../evidence/fix12/agent-20/unittest_parity.txt    |   4 +-
+ .../evidence/fix12a/agent-25/a28_abort_audit.json  |  36 +-
+ reports/tasks/fix12.md                             | 367 +++++---
+ 35 files changed, 2616 insertions(+), 569 deletions(-)
+
+~~~~
+
+
+## 19. ASSISTANT (seq 280, 2027-01-01T12:20:52Z)
+
+### Reasoning
+
+Good: e4803e4d differs from source head 168120a5 only in reports/evidence/analysis-parity JSONs and report. Source tree (src, tests, tools) identical. So building e4803e4d is building source 168120a5.
+
+Now configure and build. Let me start the cmake configure + ninja build in background with log files under work\a28v\. Create work\a28v for my verification artifacts.
+
+Command:
+cmake -G Ninja -S work\wt_a28_final -B work\build_a28_final -DCMAKE_BUILD_TYPE=Release *> work\a28v_configure.log
+then ninja -C work\build_a28_final -j 8 *> work\a28v_build.log
+
+Let me run configure first (background maybe 1-2 min) then build (could be ~5-10 min). I'll also install capstone (pip install capstone) for exe audits in parallel. And start reading the audit tools to know exact CLI usage. Let me kick off configure + pip install now.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; New-Item -ItemType Directory -Force -Path work\\a28v | Out-Null; cmake -G Ninja -S work\\wt_a28_final -B work\\build_a28_final -DCMAKE_BUILD_TYPE=Release *> work\\a28v\\configure.log; \"CONFIG_EXIT=$LASTEXITCODE\"; Get-Content work\\a28v\\configure.log -Tail 8", "timeout": 300000}
+~~~~
+
+Output:
+
+~~~~
+CONFIG_EXIT=0
+-- dg_ui: d04 renderer adapter enabled (C:/dgps4-a28/work/wt_a28_final/src/ui/../render)
+-- dg_ui: wave-5 real-asset renderer enabled (dgpack + font atlas)
+-- Performing Test DG_P16_AGENT51_HAVE_NATIVE_SEARCH_API
+-- Performing Test DG_P16_AGENT51_HAVE_NATIVE_SEARCH_API - Success
+-- drunken_goddess 0.1.0: cxx_std=20 target_ps4=OFF tests=ON
+-- Configuring done (11.9s)
+-- Generating done (0.8s)
+-- Build files have been written to: C:/dgps4-a28/work/build_a28_final
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; python -m pip install --quiet capstone 2>&1 | Select-Object -Last 2; python -c \"import capstone; print('capstone', capstone.__version__)\"", "timeout": 180000}
+~~~~
+
+Output:
+
+~~~~
+capstone 5.0.7
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; foreach ($t in 'fix12_pin_consistency_audit.py','fix12_agent49_retry_branch_progress_audit.py','fix12_agent37_growth_widget_audit.py','par03_boundary_audit.py','par03_independent_exe_audit.py','fix12_agent57_overkill_exe_audit.py') { Write-Host \"== $t\"; Select-String -Path \"work\\wt_a28_final\\tools\\parity\\$t\" -Pattern 'add_argument|def main|usage' | Select-Object -First 14 | ForEach-Object { $_.Line.Trim() } }"}
+~~~~
+
+Output:
+
+~~~~
+== fix12_pin_consistency_audit.py
+Usage:
+def main(argv: Sequence[str] | None = None) -> int:
+parser.add_argument("--repo-root", default=".",
+parser.add_argument("--build-dir", required=True,
+parser.add_argument("--refresh", action="store_true",
+parser.add_argument("--json-out", default="",
+== fix12_agent49_retry_branch_progress_audit.py
+def main() -> int:
+ap.add_argument("--exe", default=DEFAULT_EXE)
+ap.add_argument("--repo-root", default=str(Path(__file__).resolve().parents[2]))
+ap.add_argument(
+ap.add_argument("--skip-exe", action="store_true")
+== fix12_agent37_growth_widget_audit.py
+Exit codes: 0 pass, 1 check/evidence mismatch, 2 usage/harness input error.
+def main(argv=None) -> int:
+ap.add_argument("--repo-root", default=str(REPO_ROOT),
+ap.add_argument("--bundle", default=None,
+ap.add_argument("--exe", default=os.environ.get("DG_ORIGINAL_EXE", DEFAULT_EXE),
+ap.add_argument("--skip-exe", action="store_true",
+ap.add_argument("--harness", default=None,
+ap.add_argument("--harness-arg", action="append", default=[],
+ap.add_argument("--out", default=None,
+ap.add_argument("--stdout-only", action="store_true",
+== par03_boundary_audit.py
+Usage:
+def main(argv: Optional[List[str]] = None) -> int:
+ap.add_argument("--vectors", default=str(repo_root / "analysis" / "parity" / "par03_boundary_vectors.json"))
+ap.add_argument("--harness", help="candidate dg_p16_agent5_scoring_conformance.exe")
+ap.add_argument("--actual", help="pre-captured harness JSONL stdout")
+ap.add_argument("--out", help="write JSON evidence here")
+ap.add_argument("--verbose", action="store_true")
+== par03_independent_exe_audit.py
+Usage:
+def main(argv: Optional[List[str]] = None) -> int:
+ap.add_argument("--exe", required=True, help="original shipping exe")
+ap.add_argument("--candidate-root", required=True,
+ap.add_argument("--data-dir", required=True,
+ap.add_argument("--out", help="write JSON evidence here")
+ap.add_argument("--verbose", action="store_true")
+== fix12_agent57_overkill_exe_audit.py
+Usage:
+def main(argv: list[str] | None = None) -> int:
+parser.add_argument(
+parser.add_argument("--json-out", default=None)
+
+~~~~
+
+
+## 20. ASSISTANT (seq 298, 2027-01-01T12:21:09Z)
+
+### Reasoning
+
+Configure succeeded. Now run the build in background. It's a large project (many targets). Use ninja -j 8. Let me start it in background and meanwhile inspect the evidence claims, tools usage and design my independent checks.
+
+Let me kick off build.
+
+### Text
+
+Configure succeeded. Starting the fresh Release build in background while I review the audits to run.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"background": true, "command": "cd C:\\dgps4-a28; ninja -C work\\build_a28_final -j 8 *> work\\a28v\\build.log; \"BUILD_EXIT=$LASTEXITCODE\"; Get-Content work\\a28v\\build.log -Tail 6", "timeout": 1500000}
+~~~~
+
+Output:
+
+~~~~
+Command moved to the background (shell ID: sh_2d1326a5c0010QfQVaedKu8m60).
+PID: 2184
+Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\6b760726c86958a564fe6699ff73eaaa98762d22\sh_2d1326a5c0010QfQVaedKu8m60.out
+You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; Get-Content reports\\evidence\\fix12\\agent-20\\pin_audit_verify.txt; Write-Host '--- a16'; Get-Content reports\\evidence\\fix12\\agent-20\\a16_overkill_busted_audit.txt -ErrorAction SilentlyContinue | Select-Object -Last 6; Write-Host '--- a49'; Get-Content reports\\evidence\\fix12\\agent-20\\a49_retry_branch_progress_audit.txt | Select-Object -Last 5; Write-Host '--- a28'; Get-Content reports\\evidence\\fix12\\agent-20\\a28_abort_callback_audit.txt | Select-Object -Last 5; Write-Host '--- a37'; Get-Content reports\\evidence\\fix12\\agent-20\\a37_growth_widget_audit.txt | Select-Object -Last 6"}
+~~~~
+
+Output:
+
+~~~~
+fix12-pin-consistency-audit-v1: verdict=PASS repo=C:\dgps4-a20\repo build=C:\dgps4-a20\work\build-a20-final
+r15 full_round(20261229): entries=598 ticks=153 hash=84d8b725fc947348 bytes=37580 sha256=4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2
+r15 full_round(12345):    entries=598 ticks=153 hash=e8295db5d337a882 bytes=37580 sha256=d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b
+p20 playthrough: records=770 body=768 bytes=106429 sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 final_tick=2795 deterministic=True
+  p20 counter session_entries=598
+  p20 counter session_ticks=153
+  p20 counter session_trace_hash=84d8b725fc947348
+  p20 counter script_executions=56
+  p20 counter script_commands_executed=974
+  p20 counter audio_cue_records=13
+  p20 counter audio_cue_bgm=4
+  p20 counter audio_cue_one_shot=9
+  p20 counter audio_cue_scripts=4
+artifact analysis/gameplay/r15_full_round_trace.txt: OK
+artifact analysis/parity/p20_full_playthrough.trace.jsonl: OK
+artifact analysis/parity/p20_trace_golden.json: OK
+pins: 54 checked, 0 stale/missing
+advisory legacy pin literals outside refreshed files: 10
+  LEGACY docs/parity_playthrough.md:26 (571eb369dfbe3c52)
+  LEGACY tests/gameplay/test_fix12_agent20_r23_bridge.cpp:328 (3a80607ffc002bcb)
+  LEGACY tests/gameplay/test_fix12_agent20_r23_bridge.cpp:320 (571eb369dfbe3c52)
+  LEGACY tests/parity/test_fix12_pin_consistency_audit.py:85 (3a80607ffc002bcb)
+  LEGACY tests/parity/test_fix12_pin_consistency_audit.py:113 (3a80607ffc002bcb)
+  LEGACY tools/parity/fix12_pin_consistency_audit.py:198 (3a80607ffc002bcb)
+  LEGACY tools/parity/fix12_pin_consistency_audit.py:199 (571eb369dfbe3c52)
+  LEGACY tools/parity/fix12_pin_consistency_audit.py:200 (4e4b5d9d06901372)
+  LEGACY tools/parity/fix12_pin_consistency_audit.py:201 (0d71289b94f44938)
+  LEGACY tools/parity/fix12_pin_consistency_audit.py:202 (b4422c30a78f493ab985f260ba1e7420dd216bd249787661c225c0e9d9d0e7dc)
+--- a16
+PASS BustBoth Draw coin regression test: 'fix12a_bust_both_draw_coin_excludes_overkill_for_busted_player' in tests/gameplay/test_main_game_session_results.cpp
+PASS event-router busted-player test: 'apply_battle_overkill(60, 50, {}, true)' in tests/event_runtime/test_event_router.cpp
+PASS CheerState resolves player_busted before evaluate_overkill/overkill_excess
+PASS evaluate_session_victory_coin forwards ctx.last_player_busted
+PASS full-round StoryScriptRunner apply_fam_overkill receives ctx.last_player_busted
+Summary: 40/40 checks passed, 0 failed
+--- a49
+PASS source.trace_order_preserved: reset_progress_for_new_game row recorded before retry_reset_state row
+PASS source.header_comment_corrected: MemoryProgressService header documents retry-restore preservation + Challenge=1
+72/72 checks passed
+wrote: C:\dgps4-a20\work\a49_retry_final.json
+VERDICT: PASS
+--- a28
+  line 2395 BustPlayerState: script="CS_EVENT_020_00" args=6 complete=on_script_finished aborted=on_script_finished failed=[]() {} executed= -> abort/complete=GameOver T23; failed=Kismet no-op @41
+  line 2414 BustPlayerState: script="CS_Battle_Lose" args=6 complete=on_lose_end aborted=[]() {} failed=on_lose_end executed= -> abort=Kismet no-op @383; complete/failed=EndAbility @368
+  line 2872 BustBartenderState: script=script_id args=7 complete=on_script_completed aborted=on_script_aborted failed=ScriptDone{} executed=execute_script_body -> abort=Kismet-noop-stub(store Instance + PopExecutionFlow); complete=decoded commands+Turn.End+T26
+  line 2971 BustBothState: script="CS_Battle_Draw" args=7 complete=on_script_completed aborted=on_script_aborted failed=ScriptDone{} executed=execute_script_body -> abort=Kismet-noop-stub(store Instance + K2_EndAbility @10); complete=decoded commands+restart
+  line 3187 GameOverState: script="CS_Battle_GameOver" args=6 complete=on_done aborted=on_done failed=on_done executed= -> abort/complete/failed=shared @508 completion block
+--- a37
+PASS cpp.src/g
+... [truncated 467 chars]
+~~~~
+
+
+## 21. ASSISTANT (seq 314, 2027-01-01T12:21:12Z)
+
+### Reasoning
+
+While the build runs, let me understand the build targets and CLI names. Look at the evidence files to extract exact commands used. Let me read a few evidence files: ctest.txt tail, session_tests.txt tail, p20_determinism.txt, unittest_parity.txt, duplicate_dg_tests.txt, lifecycle_probe_final.txt, p16_a43_conformance.txt, p07_validate.txt. Also list build binaries once built.
+
+Let me also verify claims about the source code by static review: check the specific fixes exist in source (player_busted gate, a49 gating, endings delta, growth widget consumer) and look for remaining issues (e.g., the report says "C:\dgps4-a20" paths in committed evidence — that's fine but my independent runs must produce my own).
+
+Let me check the evidence quickly.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final\\reports\\evidence\\fix12\\agent-20; foreach ($f in 'ctest.txt','session_tests.txt','p20_determinism.txt','unittest_parity.txt','duplicate_dg_tests.txt','lifecycle_probe_final.txt','p16_a43_conformance.txt','p07_validate.txt') { Write-Host \"=== $f\"; Get-Content $f -Tail 6 }"}
+~~~~
+
+Output:
+
+~~~~
+=== ctest.txt
+
+Label Time Summary:
+platform    =   2.68 sec*proc (7 tests)
+unit        =   2.68 sec*proc (7 tests)
+
+Total Test time (real) =  24.12 sec
+=== session_tests.txt
+[ RUN  ] r15_trace_format_and_hash
+[  OK  ] r15_trace_format_and_hash
+[ RUN  ] fix12c_f6_retry_open_level_witness_table
+fix12c_f6_witness: base_rows=64 raw_rows=210 counts new=49 continue=4 empty=11
+[  OK  ] fix12c_f6_retry_open_level_witness_table
+Summary: 71/71 tests passed, 0 failed checks
+=== p20_determinism.txt
+PASS determinism runs=3 identical=true sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 bytes=106429 records=770
+=== unittest_parity.txt
+capture.py: desktop capture requires Windows
+.........................................................................................................................................................................................................s............................s..........................................................................................................................................s...............................s........
+----------------------------------------------------------------------
+Ran 410 tests in 214.924s
+
+OK (skipped=4)
+=== duplicate_dg_tests.txt
+files_scanned=144 total_tests=466 distinct_names=466 duplicates=0
+RESULT PASS
+=== lifecycle_probe_final.txt
+PASS f2_bustbartender_t26_fam_already_won hide_coin_ui_out_coin_ui_sink | expected=presentation.out_coin_ui:WB_MainGame count>=1 (HideCoinUI @208 -> WB_MainGame.Out Coin UI virtual -> WB_Coin.End @15) | actual=out_coin_ui_count=1 ideal_sink_present=yes
+PASS f2_bustbartender_t26_fam_already_won result_command_order | expected=script_command AddCoinBattleWin < HideCoinUI < HideOverkillBonus < ShowLevelUp < StartSearchMode (decoded CS_Battle_Win / CS_EVENT_010_00 command order) | actual=addcoin_idx=7 hidecoin_idx=10 hideover_idx=11 levelup_idx=12 search_idx=13
+PASS f2_bustbartender_t26_fam_already_won hide_overkill_bonus_without_overkill | expected=HideOverkillBonus executed while ShowOverkillBonus absent (ctx.overkill_excess=0) | actual=hideover_idx=11 showover_idx=-1 overkill_widget_show=0
+wrote reports\evidence\fix12\agent-20\lifecycle_probe_final.json
+probe_exe=C:\dgps4-a20\work\lifecycle_final_work2\fix12_lifecycle_probe.exe
+probe_json=reports\evidence\fix12\agent-20\lifecycle_probe_final.json
+=== p16_a43_conformance.txt
+   add_coin_helper | old0_neg5_noop | register_residual: exe rax=-5 cpp return=0
+   add_coin_helper | old0_to_neg10_noop_return | register_residual: exe rax=-10 cpp return=0
+   add_coin_helper | old0_to_intmin_noop_return | register_residual: exe rax=-2147483648 cpp return=0
+   add_coin_helper | old0_cap100_to_neg5_noop_return | register_residual: exe rax=-5 cpp return=0
+   add_coin_helper | old0_neg_cap100_to_5_noop_return | register_residual: exe rax=-100 cpp return=0
+MISMATCHES:
+=== p07_validate.txt
+[vectors]  476/476 PASS units=30
+[dossier]  items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=476 PASS
+[constants] 111/111 PASS
+[exe]      sha256/size + image_base + fingerprints 88/88 + data_checks 14/14 PASS
+           sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 size=151393064 image_base=0x140000000
+OVERALL PASS
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; Select-String -Path tools\\parity\\p20_agent21_reference_flow\\run_reference_flow.py -Pattern 'add_argument' | ForEach-Object { $_.Line.Trim() }; Write-Host '--- playthrough args'; Select-String -Path src\\playthrough\\* -Pattern 'out|summary|trace|repo-root' | Select-Object -First 12 | ForEach-Object { $_.Filename + ':' + $_.LineNumber + ': ' + $_.Line.Trim() }; Get-ChildItem src\\playthrough -ErrorAction SilentlyContinue | Select-Object Name; Get-ChildItem tools\\playthrough -ErrorAction SilentlyContinue | Select-Object Name"}
+~~~~
+
+Output:
+
+~~~~
+parser.add_argument(
+parser.add_argument(
+parser.add_argument("--driver", default=None, help="prebuilt driver executable")
+parser.add_argument(
+parser.add_argument("--output", default=None, help="write canonical trace JSONL here")
+parser.add_argument("--evidence", default=None, help="write small evidence JSON here")
+parser.add_argument("--seed", type=int, default=SEED)
+parser.add_argument("--boot-scenario", default=BOOT_SCENARIO)
+parser.add_argument("--runs", type=int, default=2, help="fresh-run count for determinism")
+parser.add_argument("--cxx", default=None, help="C++ compiler for driver build")
+parser.add_argument(
+parser.add_argument("--quiet", action="store_true")
+--- playthrough args
+CMakeLists.txt:3: # p20 host full-playthrough composition: one deterministic dg-parity-trace-v1
+CMakeLists.txt:4: # trace from boot_harness + gameplay session + search runtime + UI flow +
+playthrough_main.cpp:4: // save -> load playthrough, writes a canonical dg-parity-trace-v1 trace, and
+playthrough_main.cpp:5: // prints the record count / final tick / sha256 on stdout. No wall-clock or
+playthrough_main.cpp:6: // host paths are written into the trace.
+playthrough_main.cpp:22: #include "boot_harness/trace_json.h"
+playthrough_main.cpp:28: std::cout << "usage: dg_playthrough [--repo-root DIR] [--out DIR] [--save-dir DIR]\n"
+playthrough_main.cpp:29: "                     [--trace FILE] [--summary FILE] [--seed N]\n"
+playthrough_main.cpp:44: std::ofstream out(p, std::ios::binary | std::ios::trunc);
+playthrough_main.cpp:45: if (!out) {
+playthrough_main.cpp:46: *error = "cannot open output file";
+playthrough_main.cpp:49: out.write(text.data(), static_cast<std::streamsize>(text.size()));
+
+Name
+----
+CMakeLists.txt
+playthrough_main.cpp
+playthrough.cpp
+playthrough.h
+
+
+Exit code: 1
+~~~~
+
+
+## 22. ASSISTANT (seq 328, 2027-01-01T12:21:31Z)
+
+### Reasoning
+
+Build is running in the background. Meanwhile, let's inspect what binaries will exist and identify the CLI tools needed. Let me check the build log progress (once, not polling). Actually let me do other useful static review work instead.
+
+Independent static checks I can do now while build runs:
+1. Verify the claimed final source tree includes the specific fixes:
+   - `IsFamOverkill` / `evaluate_overkill` with `player_busted` in scoring.cpp, main_game_session.cpp CheerState ordering; tests.
+   - `apply_retry_save_state` gating in handle_wb_gameover_navigation.
+   - `gameplay_endings_recorded` per-launch delta in runtime_engine.cpp.
+   - `GrowthWidgetState` consumer of ShowGrowthScreen/ShowGrowthScreenLeftOnly/ShowLevelUp.
+   - duplicate test scan.
+2. Independently disassemble the original exe at the disputed addresses using capstone: 0x144df273c (`cmp byte ptr [rdx+0x120], 0`), 0x144df26b0 (IsFamOverkill), 0x144ded350 call, 0x144e106f0 (ResetProgressForNewGame) early returns, 0x144e0ea8a mov [save+0x1b8],1, 0x144e051a0 (AchieveEnding). This would be genuinely independent original-vs-port comparison, rather than just running the owner's tools. Let me do an independent capstone-based check: map RVA? The exe is PE; addresses like 0x144df273c are VA with image base 0x140000000. File offset = VA - 0x140000000 - section RVA + section file offset. I can write a small script that uses pefile? Check if pefile installed. Or use capstone with manual PE parse. Let me check `python -c "import pefile"`.
+
+3. Review reports/helpers of my previous season? My report on the branch 8d488152 exists — reports/helpers/fix12-agent-28.md; the new report will overwrite/extend it. Let me view it to preserve context and not lose prior evidence (the report should document the final verification; I can add a section noting previous round).
+
+Let me check pefile and view my prior report from origin/agent-28/help-fix12 (or 8d488152).
+
+### Text
+
+While the build runs, let me check my prior report and start independent original-exe disassembly checks.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; git -C repo show 8d488152:reports/helpers/fix12-agent-28.md | Select-Object -First 80; Write-Host '...'; python -c \"import pefile; print('pefile', pefile.__version__)\" 2>&1; python -c \"import capstone; print(capstone.__version__)\""}
+~~~~
+
+Output:
+
+~~~~
+# fix12 — BustBoth/BustBartender abort/fail continuation fidelity (helper agent-28)
+
+## Summary
+
+Closed the result-script abort/fail continuation mismatch for `BustBoth` and
+`BustBartender` on the corrected-polarity base `e3669f6b`
+(`e3669f6b790a58703957c60c598b67f14870073f`), branch
+`agent-28/help-fix12`.
+
+Before this change both states passed the same `on_script_finished`
+continuation as both the completion callback and the abort callback of
+`SessionContext::run_script`. An aborted or missing/faulted result script
+therefore executed decoded result-script commands, awarded coins, hid UI,
+sent `Turn.End` and transitioned (`BustBoth` -> `Start` T27; `BustBartender`
+-> `ChoiseSkillItem` T26). Re-probing the shipping original uassets shows the
+`OnAborted`/`OnFailed` Kismet callbacks contain no script commands or
+continuation; only the script itself applies its decoded command list.
+
+The port now supplies a distinct abort handler for both states that records
+`script_abort_handler` and records no decoded commands, coin award, coin/UI
+continuation, `Turn.End`, restart or transition. The normal completed-script
+continuation is untouched. Regression tests cover deferred abort through
+`MemoryScriptRunner` and missing/faulted-script routing through
+`StoryScriptRunner` for both states. This directly addresses agent-34's
+requested contract in `#fix12`: `on_aborted` must not apply decoded commands,
+award, restart or transition; trace `script_aborted` only; regression tests
+for both states; the `StoryScriptRunner` faulted/unfinished path routes to
+`on_aborted`, so the abort handler covers it.
+
+## Findings
+
+- Original Kismet (StateProbe on the local original cache, exe size
+  `151393064` B, sha256
+  `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`):
+  - `GA_MainGameState_BustBoth` (8 exports, 6 functions, 28 ubergraph
+    statements):
+    - `K2_ActivateAbility @604` jumps to `@29` and calls
+      `RunScriptAsync(CS_Battle_Draw)` at `@127`, wires delegates
+      `OnStarted @211` .. `OnFailed @426`, and `Activate @467`.
+    - `OnStarted @580` -> `@599` jumps to return `@609` (no-op).
+    - `OnCompleted @556` -> `@575` jump `10` -> `K2_EndAbility @10`.
+    - `OnAborted @532` -> `@551` jump `10` -> `K2_EndAbility @10`; it only
+      stores `Instance` (`EX_LetObj`) then ends the ability.
+    - `OnFailed @508` -> `@527` jump `10` -> `K2_EndAbility @10`; store then
+      end ability only.
+  - `GA_MainGameState_BustBartender` (31 exports, 29 functions, 334 ubergraph
+    statements):
+    - `OnFailed @4239` -> `@4258 EX_PopExecutionFlow`,
+      `OnAborted @4259` -> `@4278 EX_PopExecutionFlow`,
+      `OnCompleted @4279` -> `@4298 EX_PopExecutionFlow`,
+      `OnStarted @4299` -> `@4318 EX_PopExecutionFlow`. All four are identical
+      stubs: `EX_LetObj` stores `Instance`, then a pop/return; no commands,
+      coin, UI, `Delay`, `Turn.End` or transition.
+    - Activation: `K2_ActivateAbility @6087`, recover-coinflip branch `@6117`,
+      `Start CoinFlip @6153` / `Bust @6168`; `Bust` (`@6909` -> `@6183` ->
+      `@4319`) calls `GetGameInstanceSubsystem @4319`, `MarkFamWon @4349`,
+      selects `CS_EVENT_010_00 @4410` / `CS_Battle_Win @4429`,
+      `SwitchValue` + `RunScriptAsync @4546`, `IsValid @4631/@4660`, binds
+      `OnStarted @4670`, `OnCompleted @4734`, `OnAborted @4798`,
+      `OnFailed @4862`, `Activate @4926`, `PopExecutionFlow @4962` -> return
+      `@8573`.
+    - Later coin/UI continuation addresses (`CalcVictoryCoinReward @1596`,
+      `AddCoin @1646`, `Delay(3.0) @1687`, `Out Coin UI @1485`,
+      `OnPressedAccept @1521`, `Turn.End @875`) are not part of the
+      `RunScriptAsync` callbacks.
+  - Derived probe: `%TEMP%\opencode\a28_bust_probe.json`, 267722 B, sha256
+    `8754a7e9012fe6b40cf592df92e971afd7b9c71e38cdd2e40416954d4e58935c`
+    (loaded 2/2, failed 0); compact committed extract:
+    `reports/evidence/fix12/agent-28/state_probe_callback_digest.jso
+... [truncated 848 chars]
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; git -C C:\\dgps4-a28\\repo show 168120a5:src/ps4_app/runtime_engine.cpp | Select-String -Pattern 'gameplay_endings_recorded|new_endings_recorded' -Context 3,3 | Select-Object -First 3 | ForEach-Object { $_.LineNumber; $_.Context.PreContext; $_.Line; $_.Context.PostContext; '---' }"}
+~~~~
+
+Output:
+
+~~~~
+843
+      // (instead of the events being stored only as per-execution data).
+      if (event_router && story_state) {
+        // fix12 helper agent-2 r4: RuntimeSaveService lives on the shared
+        // EventRouter for the whole engine session, so new_endings_recorded()
+        // is a lifetime counter. Snapshot it before routing THIS launch's
+        // script events so gameplay_endings_recorded is a per-launch delta
+        // (consistent with the other per-launch gameplay_* status fields).
+---
+845
+        // fix12 helper agent-2 r4: RuntimeSaveService lives on the shared
+        // EventRouter for the whole engine session, so new_endings_recorded()
+        // is a lifetime counter. Snapshot it before routing THIS launch's
+        // script events so gameplay_endings_recorded is a per-launch delta
+        // (consistent with the other per-launch gameplay_* status fields).
+        // A retry/new round in the same process re-dispatches achieve_ending
+        // for an id already in the profile; original AchieveEnding impl
+---
+854
+        const dg::event_runtime::RuntimeSaveService* runtime_save =
+            event_router->runtime_save();
+        const int endings_recorded_before =
+            runtime_save != nullptr ? runtime_save->new_endings_recorded() : 0;
+        const dg::gameplay::session::StoryEventRouteSummary routed =
+            dg::gameplay::session::route_script_events(
+                script_runner->executions(), *event_router);
+---
+
+~~~~
+
+
+## 23. ASSISTANT (seq 344, 2027-01-01T12:21:43Z)
+
+### Reasoning
+
+Good. Let me write an independent original-exe disassembly check script (using capstone + minimal PE parsing via struct, no pefile needed). I'll verify the exact instructions at the key addresses:
+- 0x144df26b0 IsFamOverkill: reads [rdx+0x120] at 0x144df273c and branches
+- 0x144ded2b0 CalcVictoryCoinReward: call IsFamOverkill at 0x144ded350
+- 0x144e106f0 ResetProgressForNewGame: early returns 0x144e10773/0x144e1082f/0x144e10ca4; rebuild at 0x144e10ca9; DeleteOldSave 0x144e11540; Challenge 0x144e0e970; 0x144e0ea8a mov byte [save+0x1b8],1
+- 0x144e051a0 AchieveEnding (dedupe)
+- 0x144e0d530 MarkFamWon
+- 0x144e65a70 GetRetryOpenLevelOptions
+- 0x144df26b0 etc.
+- Growth widget command handlers: SetLevelUpOnly 0x144e65f50 writes +0x328.
+
+Let me write a script `work/a28v/exe_check.py` that parses PE sections, maps VAs to file offsets, disassembles with capstone around each address, and prints instructions matching patterns. Save output to work/a28v/exe_check.txt and later copy a compact evidence to repo reports/evidence/fix12/agent-28/.
+
+Let me write it now.
+
+### Text
+
+Let me write an independent PE/capstone disassembly check of the key original-exe addresses (no dependency on owner tools).
+
+### Tool: write (completed)
+
+Input:
+
+~~~~
+{"content": "#!/usr/bin/env python3\n\"\"\"Independent original-exe disassembly anchors for fix12 helper agent-28.\n\nParses the PE headers directly (no pefile dependency) and disassembles with\ncapstone around the addresses cited by the fix12 evidence table, to confirm\nindependently that the instructions really exist in the shipping original exe.\n\"\"\"\nfrom __future__ import annotations\n\nimport hashlib\nimport struct\nimport sys\nfrom pathlib import Path\n\nimport capstone\n\nEXE = Path(r\"C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe\")\n\n\nclass PE:\n    def __init__(self, path: Path):\n        self.data = path.read_bytes()\n        d = self.data\n        pe = struct.unpack_from(\"<I\", d, 0x3C)[0]\n        assert d[pe:pe + 4] == b\"PE\\0\\0\"\n        nsec = struct.unpack_from(\"<H\", d, pe + 6)[0]\n        opt = struct.unpack_from(\"<H\", d, pe + 20)[0]\n        magic = struct.unpack_from(\"<H\", d, pe + 24)[0]\n        self.image_base = struct.unpack_from(\"<Q\", d, pe + 24 + 24)[0] if magic == 0x20B else struct.unpack_from(\"<I\", d, pe + 24 + 28)[0]\n        self.size_image = struct.unpack_from(\"<I\", d, pe + 24 + 56)[0]\n        sec_off = pe + 24 + opt\n        self.sections = []\n        for i in range(nsec):\n            o = sec_off + i * 40\n            name = d[o:o + 8].rstrip(b\"\\0\").decode(\"latin1\")\n            vsize, vaddr, rsize, roff = struct.unpack_from(\"<IIII\", d, o + 8)\n            self.sections.append((name, vaddr, vsize, roff, rsize))\n\n    def va_to_off(self, va: int):\n        rva = va - self.image_base\n        for name, vaddr, vsize, roff, rsize in self.sections:\n            if vaddr <= rva < vaddr + max(vsize, rsize):\n                return roff + (rva - vaddr)\n        return None\n\n    def off_to_va(self, off: int):\n        for name, vaddr, vsize, roff, rsize in self.sections:\n            if roff <= off < roff + (rsize or vsize):\n                return self.image_base + vaddr + (off - roff)\n        return None\n\n    def read(self, va: int, n: int) -> bytes:\n        off = self.va_to_off(va)\n        if off is None:\n            raise ValueError(f\"VA {va:#x} not mapped\")\n        return self.data[off:off + n]\n\n\ndef fmt_insn(md, insn) -> str:\n    return f\"{insn.address:#x}: {insn.mnemonic} {insn.op_str}\".rstrip()\n\n\ndef disasm(pe: PE, md, start_va: int, count: int = 14, stop_at_ret: bool = False):\n    code = pe.read(start_va, 16 * count + 32)\n    out = []\n    for i, insn in enumerate(md.disasm(code, start_va)):\n        out.append(fmt_insn(md, insn))\n        if i + 1 >= count:\n            break\n        if stop_at_ret and insn.mnemonic in (\"ret\", \"jmp\"):\n            break\n    return out\n\n\ndef search_range(pe: PE, md, start_va: int, end_va: int, pred, max_hits: int = 12):\n    hits = []\n    for insn in md.disasm(pe.read(start_va, end_va - start_va), start_va):\n        if pred(insn):\n            hits.append(fmt_insn(md, insn))\n            if len(hits) >= max_hits:\n                break\n    return hits\n\n\ndef main() -> int:\n    if not EXE.exists():\n        print(f\"MISSING exe: {EXE}\")\n        return 2\n    h = hashlib.sha256(EXE.read_bytes()).hexdigest()\n    pe = PE(EXE)\n    print(f\"exe={EXE}\")\n    print(f\"bytes={EXE.stat().st_size} sha256={h} image_base={pe.image_base:#x}\")\n    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)\n    md.detail = False\n\n    checks = []\n\n    def show(title, va, count=16, stop_at_ret=False):\n        print(f\"\\n=== {title} @ {va:#x}\")\n        try:\n            for line in disasm(pe, md, va, count=count, stop_at_ret=stop_at_ret):\n                print(\"  \" + line)\n        except Exception as e:  # noqa: BLE001\n            print(f\"  ERROR: {e}\")\n\n    # F2: IsFamOverkill reads player status byte +0x120; CalcVictoryCoinReward calls it\n    show(\"IsFamOverkill entry 0x144df26b0\", 0x144DF26B0, 14)\n    win = search_
+... [truncated 2829 chars]
+~~~~
+
+Output:
+
+~~~~
+Created file successfully: work/a28v/exe_check.py
+~~~~
+
+
+## 24. ASSISTANT (seq 356, 2027-01-01T12:21:56Z)
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; python work\\a28v\\exe_check.py *> work\\a28v\\exe_check.txt; \"EXIT=$LASTEXITCODE\"; Get-Content work\\a28v\\exe_check.txt", "timeout": 120000}
 ~~~~
 
 Output:
 
 ~~~~
 EXIT=0
+exe=C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe
+bytes=151393064 sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 image_base=0x140000000
+
+=== IsFamOverkill entry 0x144df26b0 @ 0x144df26b0
+  0x144df26b0: mov qword ptr [rsp + 8], rbx
+  0x144df26b5: mov qword ptr [rsp + 0x10], rsi
+  0x144df26ba: push rdi
+  0x144df26bb: sub rsp, 0x20
+  0x144df26bf: mov rbx, qword ptr [rcx + 0xb8]
+  0x144df26c6: xor esi, esi
+  0x144df26c8: mov rdi, rcx
+  0x144df26cb: test rbx, rbx
+  0x144df26ce: je 0x144df26fe
+  0x144df26d0: cmp byte ptr [rip + 0x3b262e9], sil
+  0x144df26d7: mov rbx, qword ptr [rbx + 0x340]
+  0x144df26de: je 0x144df26ed
+  0x144df26e0: test rbx, rbx
+  0x144df26e3: je 0x144df2701
+
+=== IsFamOverkill +0x120 reads (0x144df26b0..0x144df2900)
+  0x144df273c: cmp byte ptr [rdx + 0x120], 0
+
+=== CalcVictoryCoinReward entry 0x144ded2b0 @ 0x144ded2b0
+  0x144ded2b0: mov qword ptr [rsp + 8], rbx
+  0x144ded2b5: mov qword ptr [rsp + 0x10], rbp
+  0x144ded2ba: mov qword ptr [rsp + 0x18], rsi
+  0x144ded2bf: mov qword ptr [rsp + 0x20], rdi
+  0x144ded2c4: push r14
+  0x144ded2c6: sub rsp, 0x20
+  0x144ded2ca: mov rax, qword ptr [rcx + 0xb8]
+  0x144ded2d1: xor r14d, r14d
+
+=== CalcVictoryCoinReward calls into IsFamOverkill (0x144ded2b0..0x144ded420)
+  0x144ded350: call 0x144df26b0
+
+=== ResetProgressForNewGame entry 0x144e106f0 @ 0x144e106f0
+  0x144e106f0: push rbp
+  0x144e106f2: push rsi
+  0x144e106f3: push rdi
+  0x144e106f4: lea rbp, [rsp - 0x30]
+  0x144e106f9: sub rsp, 0x130
+  0x144e10700: xor esi, esi
+  0x144e10702: mov rdi, rcx
+  0x144e10705: mov dword ptr [rbp + 0x58], esi
+  0x144e10708: call 0x144480680
+  0x144e1070d: test al, al
+  0x144e1070f: jne 0x144e1072c
+  0x144e10711: cmp byte ptr [rdi + 0x3f0], 1
+
+=== ResetProgressForNewGame 0x144e10760 (PendingToken/Blocked early return) @ 0x144e10760
+  0x144e10760: add byte ptr [rax - 0x77], cl
+  0x144e10763: mov bh, 0xc8
+  0x144e10765: add dword ptr [rax], eax
+  0x144e10767: add byte ptr [rcx + 0x1b0b7], cl
+  0x144e1076d: add al, ch
+  0x144e1076f: sbb eax, 0xb0ffffd9
+  0x144e10774: add dword ptr [rax - 0x7f], ecx
+
+=== ResetProgressForNewGame 0x144e10820 (ConsumedContinue early return) @ 0x144e10820
+  0x144e10820: add byte ptr [rax], al
+  0x144e10822: mov dword ptr [rdi + 0x26c], eax
+  0x144e10828: mov qword ptr [rdi + 0x1c8], rsi
+  0x144e1082f: mov al, 1
+  0x144e10831: mov rbx, qword ptr [rsp + 0x150]
+  0x144e10839: add rsp, 0x130
+  0x144e10840: pop rdi
+  0x144e10841: pop rsi
+  0x144e10842: pop rbp
+  0x144e10843: ret
+  0x144e10844: mov byte ptr [rdi + 0x1d4], sil
+  0x144e1084b: mov byte ptr [rdi + 0x1b7], sil
+
+=== ResetProgressForNewGame 0x144e10c90 (restored-last-battle / rebuild boundary) @ 0x144e10c90
+  0x144e10c90: call 0x1411c4430
+  0x144e10c95: mov rcx, rdi
+  0x144e10c98: mov byte ptr [rdi + 0x41c], 1
+  0x144e10c9f: call 0x144e0d290
+  0x144e10ca4: jmp 0x144e1082f
+  0x144e10ca9: mov qword ptr [rdi + 0x1c8], rsi
+  0x144e10cb0: mov qword ptr [rdi + 0x1c0], rsi
+  0x144e10cb7: mov eax, dword ptr [rdi + 0x24c]
+  0x144e10cbd: mov dword ptr [rsp + 0x6c], eax
+  0x144e10cc1: mov eax, dword ptr [rdi + 0x250]
+  0x144e10cc7: mov dword ptr [rsp + 0x68], eax
+  0x144e10ccb: movzx eax, byte ptr [rdi + 0x254]
+  0x144e10cd2: mov qword ptr [rsp + 0x128], r12
+  0x144e10cda: mov r12, rsi
+
+=== DeleteOldSave 0x144e11540 @ 0x144e11540
+  0x144e11540: mov qword ptr [rsp + 8], rbx
+  0x144e11545: mov qword ptr [rsp + 0x10], rdi
+  0x144e1154a: push rbp
+  0x144e1154b: mov rbp, rsp
+  0x144e1154e: sub rsp, 0x70
+  0x144e11552: mov rbx, rcx
+  0x144e11555: xor edi, edi
+  0x144e11557: mov rcx, qword ptr [rcx + 0x3d8]
+  0x144e1155e: test rcx, rcx
+  0x144e11561: je 0x144e115cf
+
+=== Challenge tail 0x144e0e970 @ 0x144e0e970
+  0x144e0e970: mov qword ptr [rsp + 8], rbx
+  0x144e0e975: mov qword ptr [rsp + 0x18], rdi
+  0x144e0e97a: push rbp
+  0x144e0e
+... [truncated 3552 chars]
+~~~~
+
+
+## 25. ASSISTANT (seq 364, 2027-01-01T12:23:16Z)
+
+### Reasoning
+
+Excellent independent confirmations:
+- 0x144df273c: `cmp byte ptr [rdx + 0x120], 0` in IsFamOverkill
+- 0x144ded350: `call 0x144df26b0` in CalcVictoryCoinReward
+- 0x144e10773 / 0x144e1077f not disassembled correctly because I started mid-instruction (0x144e10760 was inside an instruction). But 0x144e10ca4: `jmp 0x144e1082f` (return true early), 0x144e10ca9 rebuild start; 0x144e1082f mov al,1; ... ret. 0x144e0ea8a `mov byte ptr [rax + 0x1b8], cl` — that writes save+0x1b8 (rax holds save pointer; cl=1 presumably). SetLevelUpOnly 0x144e65f50 `mov byte ptr [rcx+0x328], dl; ret` — confirms +0x328 write.
+- MarkFamWon and AchieveEnding entries exist.
+
+Let me also decode the IsFamOverkill branch after 0x144df273c to show it returns false when +0x120 != 0. Let me disassemble 0x144df2720-0x144df2790 properly. Also ResetProgressForNewGame early return blocks 0x144e1072c region. I can refine later; the anchors are enough plus let me quickly disassemble 0x144df273c..0x144df2770 and 0x144e1072c..0x144e10800 to show the branch semantics.
+
+Let me check the build status too (not polling repeatedly; just check log tail once).
+
+### Text
+
+Independent exe anchors confirmed (IsFamOverkill `+0x120` cmp, CalcVictoryCoinReward call, Challenge `[save+0x1b8]` write, SetLevelUpOnly `+0x328`). Let me decode the branch semantics around those addresses and check build progress.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; @'\nimport sys\nsys.path.insert(0, r\"C:\\dgps4-a28\\work\\a28v\")\nfrom exe_check import PE, EXE, disasm\nimport capstone\npe = PE(EXE)\nmd = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)\nfor title, va, n in [(\"IsFamOverkill branch 0x144df2720\", 0x144df2720, 24),\n                     (\"ResetProgressForNewGame 0x144e1072c\", 0x144e1072c, 26),\n                     (\"Challenge tail 0x144e0ea40\", 0x144e0ea40, 20)]:\n    print(f\"=== {title}\")\n    for l in disasm(pe, md, va, count=n):\n        print(\"  \" + l)\n'@ | Set-Content -Encoding utf8 work\\a28v\\exe_branch.py; python work\\a28v\\exe_branch.py | Tee-Object -FilePath work\\a28v\\exe_branch.txt | Select-Object -First 80"}
+~~~~
+
+Output:
+
+~~~~
+=== IsFamOverkill branch 0x144df2720
+  0x144df2720: or al, byte ptr [rax]
+  0x144df2722: add byte ptr [rax], al
+  0x144df2724: mov rcx, qword ptr [rdi + 0xb0]
+  0x144df272b: test rcx, rcx
+  0x144df272e: je 0x144df2749
+  0x144df2730: mov rdx, qword ptr [rcx + 0x340]
+  0x144df2737: test rdx, rdx
+  0x144df273a: je 0x144df2749
+  0x144df273c: cmp byte ptr [rdx + 0x120], 0
+  0x144df2743: je 0x144df2749
+  0x144df2745: mov dl, 1
+  0x144df2747: jmp 0x144df274b
+  0x144df2749: xor dl, dl
+  0x144df274b: test rbx, rbx
+  0x144df274e: je 0x144df2779
+  0x144df2750: test rcx, rcx
+  0x144df2753: je 0x144df2779
+  0x144df2755: cmp qword ptr [rcx + 0x340], 0
+  0x144df275d: je 0x144df2779
+  0x144df275f: cmp esi, eax
+  0x144df2761: jl 0x144df2779
+  0x144df2763: test dl, dl
+  0x144df2765: jne 0x144df2779
+  0x144df2767: mov al, 1
+=== ResetProgressForNewGame 0x144e1072c
+  0x144e1072c: cmp byte ptr [rdi + 0x418], sil
+  0x144e10733: jne 0x144e1152d
+  0x144e10739: cmp byte ptr [rdi + 0x419], sil
+  0x144e10740: jne 0x144e1152d
+  0x144e10746: mov edx, dword ptr [rdi + 0x1b0]
+  0x144e1074c: test edx, edx
+  0x144e1074e: je 0x144e10780
+  0x144e10750: mov word ptr [rdi + 0x1b6], si
+  0x144e10757: mov rcx, rdi
+  0x144e1075a: mov byte ptr [rdi + 0x1b8], sil
+  0x144e10761: mov qword ptr [rdi + 0x1c8], rsi
+  0x144e10768: mov dword ptr [rdi + 0x1b0], esi
+  0x144e1076e: call 0x144e0e090
+  0x144e10773: mov al, 1
+  0x144e10775: add rsp, 0x130
+  0x144e1077c: pop rdi
+  0x144e1077d: pop rsi
+  0x144e1077e: pop rbp
+  0x144e1077f: ret
+  0x144e10780: mov qword ptr [rsp + 0x150], rbx
+  0x144e10788: cmp byte ptr [rdi + 0x1b6], sil
+  0x144e1078f: je 0x144e10844
+  0x144e10795: mov rax, qword ptr [rdi + 0x1c8]
+  0x144e1079c: test rax, rax
+  0x144e1079f: je 0x144e10844
+  0x144e107a5: mov eax, dword ptr [rax + 0xc]
+=== Challenge tail 0x144e0ea40
+  0x144e0ea40: cmp byte ptr [rdx], al
+  0x144e0ea42: add byte ptr [rax], al
+  0x144e0ea44: mov eax, dword ptr [rcx + 0x120]
+  0x144e0ea4a: jmp 0x144e0ea58
+  0x144e0ea4c: mov dword ptr [rbx + 0x238], 0x12c
+  0x144e0ea56: mov eax, edx
+  0x144e0ea58: mov ecx, 1
+  0x144e0ea5d: mov dword ptr [rbp - 0x3c], edx
+  0x144e0ea60: cmp eax, ecx
+  0x144e0ea62: mov dword ptr [rbp - 0x1f], edx
+  0x144e0ea65: mov word ptr [rbp - 0x1b], dx
+  0x144e0ea69: xorps xmm0, xmm0
+  0x144e0ea6c: cmovl eax, ecx
+  0x144e0ea6f: mov byte ptr [rbp - 0x19], dl
+  0x144e0ea72: mov dword ptr [rbx + 0x19c], eax
+  0x144e0ea78: mov rax, qword ptr [rbx + 0x3d8]
+  0x144e0ea7f: mov dword ptr [rbp - 6], edx
+  0x144e0ea82: mov word ptr [rbp - 2], dx
+  0x144e0ea86: mov qword ptr [rbp - 0x38], rdx
+  0x144e0ea8a: mov byte ptr [rax + 0x1b8], cl
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; Get-Content work\\a28v\\build.log -Tail 3; (Get-Content work\\a28v\\build.log | Measure-Object -Line).Lines"}
+~~~~
+
+Output:
+
+~~~~
+[188/675] Linking CXX static library lib\libdg_story.a
+[189/675] Linking CXX static library lib\libdg_search_collection.a
+[190/675] Linking CXX static library lib\libdg_gameplay_rules.a
+[191/675] Linking CXX static library lib\libdg_scoring.a
+241
+
+~~~~
+
+
+## 26. ASSISTANT (seq 380, 2027-01-01T12:23:42Z)
+
+### Reasoning
+
+Interesting! Now I see something important at 0x144e1075a: `mov byte ptr [rdi + 0x1b8], sil` — this is in ResetProgressForNewGame when `[rdi+0x1b0] != 0` (PendingToken / dword_1b0 nonzero branch), and it writes `[rdi+0x1b8]=0` (sil=0) — that's the **subsystem's** +0x1b8, then sets al=1 and returns at 0x144e1077f. Hmm wait: rdi = rcx (this = subsystem). And rbx was `[rcx + 0x3d8]` = save pointer in MarkFamWon. So +0x1b8 at 0x144e1075a is [subsystem+0x1b8]. Hmm. Is the saved bHasWonAgainstFam at [save+0x1b8] where save = [subsystem+0x3d8], or also mirrored at [subsystem+0x1b8]? The a49 audit report says: "The earlier 'clears at 0x144e1075a' note was a subobject misattribution: 0x144e1075a writes [subsystem+0x1b8], not [save+0x1b8]" — indeed here rdi is subsystem. Hmm, wait: in MarkFamWon 0x144e0d530: rbx = [rcx+0x3d8] (save pointer). It tests save byte. So MarkFamWon uses [save+0x1b8]. ResetProgressForNewGame at 0x144e1075a writes [rdi+0x1b8] where rdi=subsystem — but could the subsystem itself have a mirror byte? The a49 finding says 0x144e1075a writes [subsystem+0x1b8] not [save+0x1b8]; and the Challenge tail 0x144e0ea8a writes [rax+0x1b8] with rax=[rbx+0x3d8] (save) = 1.
+
+Also the branch at 0x144e1072c: `cmp byte [rdi+0x418], 0; jne 0x144e1152d` (Blocked flag +0x418 -> jump to 0x144e1152d), `cmp byte [rdi+0x419],0; jne 0x144e1152d` (rejected challenge guard), then `mov edx,[rdi+0x1b0]; test edx,edx; je 0x144e10780` — if dword_1b0 != 0 (PendingToken1b0) it goes into 0x144e10750... sets `[rdi+0x1b8]=0`?? Wait, sil=0 at that point (xor esi,esi at 0x144e10700). So it writes [subsystem+0x1b8]=0 and returns true at 0x144e1077f. Hmm, the a49 audit tool expected the PendingToken1b0 branch at "0x144e10773 PendingToken1b0" — yes returns at 0x144e1077f before rebuild 0x144e10ca9. So no baseline rebuild. OK.
+
+Then at 0x144e10780: `if [rdi+0x1b6]==0 -> je 0x144e10844` else if [rdi+0x1c8]==0 -> je 0x144e10844... etc. The 0x144e10844 block: `mov byte [rdi+0x1d4], sil; mov byte [rdi+0x1b7], sil` etc.
+
+So the original code confirms the early return before 0x144e10ca9 for the blocked/pending-token branches. And 0x144e10ca4 `jmp 0x144e1082f` = restored-last-battle early return (al=1, ret). Good — independent confirmation of the a49-gating semantics.
+
+Note an important nuance: the branch at 0x144e1072c jne 0x144e1152d — where does that go? That's the first check `[rdi+0x418] != 0` or `[rdi+0x419] != 0` → jumps to 0x144e1152d, which probably handles the Blocked/Challenge-rejected path (maybe sets return false?). Let me check 0x144e1152d. Not critical for my verification, but good to understand: the port's `RetrySaveState::reset_progress_for_new_game()` models branches (Blocked / PendingToken / ConsumedContinue / RestoredLastBattle / Challenge / ClearedToNewGame). Let me disassemble 0x144e1152d quickly. Also the challenge tail 0x144e0ea8a sets save byte = cl where ecx=1 (set at 0x144e0ea58 `mov ecx,1`), confirming `[save+0x1b8]=1` in Challenge.
+
+Wait actually at 0x144e0ea8a, rax = [rbx+0x3d8] = save ptr, cl=1 -> `[save+0x1b8]=1`. Confirmed!
+
+Let me quickly disassemble 0x144e1152d and also check what the PendingToken branch 0x144e10750 does to subsystem +0x1b8 (maybe it's a different field in the subsystem; a49 concluded_misattribution). Then I'll focus on build completion.
+
+Let me also review the port source for the 5 fixes and tests to do a code review (not just trust audits):
+- src/gameplay/scoring.cpp evaluate_overkill player_busted
+- src/gameplay/main_game_session.cpp CheerState ordering + handle_wb_gameover_navigation
+- src/ps4_app/runtime_engine.cpp endings delta
+- src/gameplay/growth_widget_state.h + main_game_session.cpp consumer
+- src/gameplay/retry_save_state.h
+
+Let me grep those while build continues.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; @'\nimport sys\nsys.path.insert(0, r\"C:\\dgps4-a28\\work\\a28v\")\nfrom exe_check import PE, EXE, disasm\nimport capstone\npe = PE(EXE)\nmd = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)\nfor title, va, n in [(\"Blocked/Challenge-rejected target 0x144e1152d\", 0x144e1152d, 24),\n                     (\"PendingToken branch 0x144e10844\", 0x144e10844, 18)]:\n    print(f\"=== {title}\")\n    for l in disasm(pe, md, va, count=n):\n        print(\"  \" + l)\n'@ | Set-Content -Encoding utf8 work\\a28v\\exe_branch2.py; python work\\a28v\\exe_branch2.py | Tee-Object -FilePath work\\a28v\\exe_branch2.txt"}
+~~~~
+
+Output:
+
+~~~~
+=== Blocked/Challenge-rejected target 0x144e1152d
+  0x144e1152d: xor al, al
+  0x144e1152f: add rsp, 0x130
+  0x144e11536: pop rdi
+  0x144e11537: pop rsi
+  0x144e11538: pop rbp
+  0x144e11539: ret
+  0x144e1153a: int3
+  0x144e1153b: int3
+  0x144e1153c: int3
+  0x144e1153d: int3
+  0x144e1153e: int3
+  0x144e1153f: int3
+  0x144e11540: mov qword ptr [rsp + 8], rbx
+  0x144e11545: mov qword ptr [rsp + 0x10], rdi
+  0x144e1154a: push rbp
+  0x144e1154b: mov rbp, rsp
+  0x144e1154e: sub rsp, 0x70
+  0x144e11552: mov rbx, rcx
+  0x144e11555: xor edi, edi
+  0x144e11557: mov rcx, qword ptr [rcx + 0x3d8]
+  0x144e1155e: test rcx, rcx
+  0x144e11561: je 0x144e115cf
+  0x144e11563: xorps xmm0, xmm0
+  0x144e11566: mov dword ptr [rbp - 0x50], 0x100
+=== PendingToken branch 0x144e10844
+  0x144e10844: mov byte ptr [rdi + 0x1d4], sil
+  0x144e1084b: mov byte ptr [rdi + 0x1b7], sil
+  0x144e10852: cmp byte ptr [rdi + 0x1b4], sil
+  0x144e10859: je 0x144e10ca9
+  0x144e1085f: mov rax, qword ptr [rdi + 0x1c0]
+  0x144e10866: mov word ptr [rdi + 0x1b4], 0x100
+  0x144e1086f: test rax, rax
+  0x144e10872: je 0x144e10c1d
+  0x144e10878: mov ecx, dword ptr [rax + 0xc]
+  0x144e1087b: cmp ecx, dword ptr [rip + 0x3b0b287]
+  0x144e10881: jge 0x144e1089f
+  0x144e10883: movzx eax, cx
+  0x144e10886: shr rcx, 0x10
+  0x144e1088a: lea rdx, [rax + rax*2]
+  0x144e1088e: mov rax, qword ptr [rip + 0x3b0b26b]
+  0x144e10895: mov rcx, qword ptr [rax + rcx*8]
+  0x144e10899: lea rax, [rcx + rdx*8]
+  0x144e1089d: jmp 0x144e108a2
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; Select-String -Path src\\gameplay\\scoring.cpp -Pattern 'player_busted|byte_0x120' | Select-Object -First 14 | ForEach-Object { \"$($_.LineNumber): $($_.Line.Trim())\" }; Write-Host '--- session ordering'; Select-String -Path src\\gameplay\\main_game_session.cpp -Pattern 'const bool player_busted|evaluate_overkill\\(|apply_retry_save_state|rebuild_progress|ShowGrowthScreen|GrowthWidgetState' | Select-Object -First 30 | ForEach-Object { \"$($_.LineNumber): $($_.Line.Trim())\" }"}
+~~~~
+
+Output:
+
+~~~~
+1890: status_obj["byte_0x120"] =
+1891: JsonValue::make_number(input.player_busted ? 1.0 : 0.0);
+2141: bool player_busted) {
+2147: // and playerStatus.byte_0x120 == 0 (world state, not a graphic option).
+2157: status_obj["byte_0x120"] =
+2158: JsonValue::make_number(player_busted ? 1.0 : 0.0);
+--- session ordering
+970: // BCS_ChobiCommand_ShowGrowthScreen Execute 0x144d86f30:
+978: // BCS_ChobiCommand_ShowGrowthScreenLeftOnly virtual slot
+2225: const bool player_busted = is_bust_outcome(player_app.outcome);
+2248: const scoring::OverkillEvaluation overkill = scoring::evaluate_overkill(
+2996: RetryStateApplication apply_retry_save_state(SessionContext& ctx) {
+3063: const RetryStateApplication retry_apply = apply_retry_save_state(ctx);
+3068: const bool rebuild_progress =
+3072: if (rebuild_progress) {
+
+~~~~
+
+
+## 27. ASSISTANT (seq 394, 2027-01-01T12:24:13Z)
+
+### Reasoning
+
+Wait: the second search printed matches at lines 1890/2157 for scoring.cpp? No: the first shell command was in `work\wt_a28_final` and ran `Select-String -Path src\gameplay\scoring.cpp` then `main_game_session.cpp`. Output shows lines 1890 and 2157 which look like scoring.cpp lines (actually the output header "--- session ordering" appears after 2158). But `src/gameplay/scoring.cpp` matches at 1890/2157? Hmm, the line numbers here are from scoring.cpp? It says `scoring.cpp` matches: 1890 status_obj["byte_0x120"]=..., 2141 bool player_busted), 2147 comment, 2157 status_obj byte_0x120. Wait, that seems plausible: scoring.cpp is large (~2200 lines). Then session ordering output lines 970... 3072 are from main_game_session.cpp. OK.
+
+Good: scoring.cpp now has player_busted parameter and byte_0x120 written from it; main_game_session.cpp computes player_busted at line 2225, calls evaluate_overkill at 2248 (after), has apply_retry_save_state at 2996 and gates at 3063-3072. Let me read the actual CheerState region 2190-2280 to confirm the ordering and that victory coin uses it, and handle_wb_gameover_navigation 3030-3120 to confirm gating; and growth widget consumer lines 960-1000. Also look at the runtime_engine endings delta full context and the new test names.
+
+Then when build finishes, run ctest. Let me read those source regions now.
+
+### Tool: read (completed)
+
+Input:
+
+~~~~
+{"limit": 110, "offset": 2185, "path": "C:\\dgps4-a28\\work\\wt_a28_final\\src\\gameplay\\main_game_session.cpp"}
+~~~~
+
+Output:
+
+~~~~
+Read file C:\dgps4-a28\work\wt_a28_final\src\gameplay\main_game_session.cpp, lines 2185-2294
+2185:         pin.drink_id = player_drink;
+2186:         pin.actor = bar::Actor::Player;
+2187:         pin.active_fam_rule_id = ctx.active_fam_rule_id;
+2188:         bar::GlassResolutionInput fin;
+2189:         fin.drink_id = fam_drink;
+2190:         fin.actor = bar::Actor::Fam;
+2191:         fin.active_fam_rule_id = ctx.active_fam_rule_id;
+2192:         const bar::GlassResolution player_res =
+2193:             bar::resolve_glass_intoxication(catalog, pin, rc, hooks);
+2194:         const bar::GlassResolution fam_res =
+2195:             bar::resolve_glass_intoxication(catalog, fin, rc, hooks);
+2196: 
+2197:         // p15/p71 recovered evaluate_femme_blessing: 0x144dd55f0 comparator
+2198:         // (playerAcc <= famAcc) + 0x144deb260 max-down 10.
+2199:         const bar::FemmeBlessingResult blessing = bar::evaluate_femme_blessing(
+2200:             catalog, ctx.active_fam_rule_id, player_res.abv_after_multipliers,
+2201:             fam_res.abv_after_multipliers, ctx.player_alcohol_max, hooks);
+2202:         if (blessing.triggered) {
+2203:             ctx.player_alcohol_max = blessing.player_alcohol_max_after;
+2204:             ctx.record("femme_blessing", name(), sm.tick_index(),
+2205:                        "player_alcohol_max=" + std::to_string(ctx.player_alcohol_max));
+2206:         }
+2207: 
+2208:         bar::IntoxicationState state;
+2209:         state.player_intoxication = ctx.player_intoxication;
+2210:         state.player_alcohol_max = ctx.player_alcohol_max;
+2211:         state.fam_intoxication = ctx.fam_intoxication;
+2212:         state.fam_alcohol_max = ctx.fam_alcohol_max;
+2213:         const bar::DrinkApplication player_app = bar::apply_intoxication_delta(
+2214:             catalog, state, bar::Actor::Player, player_res.delta, ctx.active_fam_rule_id, hooks);
+2215:         const bar::DrinkApplication fam_app = bar::apply_intoxication_delta(
+2216:             catalog, player_app.state, bar::Actor::Fam, fam_res.delta, ctx.active_fam_rule_id,
+2217:             hooks);
+2218:         ctx.player_intoxication = fam_app.state.player_intoxication;
+2219:         ctx.player_alcohol_max = fam_app.state.player_alcohol_max;
+2220:         ctx.fam_intoxication = fam_app.state.fam_intoxication;
+2221:         ctx.fam_alcohol_max = fam_app.state.fam_alcohol_max;
+2222:         // Original IsFamOverkill 0x144df26b0 reads the live player status byte
+2223:         // (+0x120, set to 1 by drink_apply on bust), so resolve the bust flags
+2224:         // before evaluating overkill and publish them for observer callbacks.
+2225:         const bool player_busted = is_bust_outcome(player_app.outcome);
+2226:         const bool fam_busted = is_bust_outcome(fam_app.outcome);
+2227:         ctx.last_player_busted = player_busted;
+2228:         ctx.last_fam_busted = fam_busted;
+2229:         ctx.record("drink", name(), sm.tick_index(),
+2230:                    "actor=Player drink=" + std::to_string(player_drink) +
+2231:                        " delta=" + std::to_string(player_res.delta) +
+2232:                        " outcome=" + bar::bust_outcome_name(player_app.outcome) +
+2233:                        " intoxication=" + std::to_string(ctx.player_intoxication) + "/" +
+2234:                        std::to_string(ctx.player_alcohol_max));
+2235:         ctx.record("drink", name(), sm.tick_index(),
+2236:                    "actor=Fam drink=" + std::to_string(fam_drink) +
+2237:                        " delta=" + std::to_string(fam_res.delta) +
+2238:                        " outcome=" + bar::bust_outcome_name(fam_app.outcome) +
+2239:                        " intoxication=" + std::to_string(ctx.fam_intoxication) + "/" +
+2240:                        std::to_string(ctx.fam_alcohol_max));
+2241: 
+2242:         // p07 U08/U10 (P03-C): recovered IsFamOverkill 0x144df26b0 /
+2243:         // GetExcessAlcohol 0x144daa4d0 feed the next victory-coin calculation
+2244:         /
+... [truncated 3283 chars]
+~~~~
+
+### Tool: read (completed)
+
+Input:
+
+~~~~
+{"limit": 105, "offset": 3030, "path": "C:\\dgps4-a28\\work\\wt_a28_final\\src\\gameplay\\main_game_session.cpp"}
+~~~~
+
+Output:
+
+~~~~
+Read file C:\dgps4-a28\work\wt_a28_final\src\gameplay\main_game_session.cpp, lines 3030-3134
+3030:                                           const Event& event) {
+3031:     const bool retry = event.type == session_events::kGameOverRetry;
+3032:     const bool title = event.type == session_events::kGameOverTitle;
+3033:     if (!retry && !title) {
+3034:         return EventResult::PassThrough;
+3035:     }
+3036:     const scoring::ResultScreenLayout layout =
+3037:         scoring::result_screen_layout(ctx.challenge_choice_only);
+3038:     if (ctx.presentation) {
+3039:         ctx.presentation->start_camera_fade(layout.fade_out_delay_seconds);
+3040:     }
+3041:     if (retry) {
+3042:         // WB_GameOver On Retry @3956: FadeOut anim (0.5 s) -> @4276
+3043:         // WB_Choise.Fade Out() -> @4312 Delay(0.6) -> entry 1222
+3044:         // ResetProgressForNewGame @1252 -> AsyncSaveData @1324 ->
+3045:         // bStartNewGame = Not(bChallengeChoiceOnly) @1396/1425 ->
+3046:         // GetRetryOpenLevelOptions @1466 -> OpenLevelBySoftObjectPtr @1494.
+3047:         ctx.record("gameover_retry", trace_state, sm.tick_index(),
+3048:                    "On Retry WB_Choise right button fade_out_delay=" +
+3049:                        std::to_string(layout.fade_out_delay_seconds) +
+3050:                        " fade_out_choice=" +
+3051:                        std::to_string(layout.fade_out_choice_seconds) +
+3052:                        " K@3956 FadeOut K@4276 WB_Choise.FadeOut K@4312 Delay");
+3053:         // Original ResetProgressForNewGame 0x144e106f0 (called through the
+3054:         // UMG thunk 0x144d273e0) only reaches the new-game rebuild at
+3055:         // 0x144e10ca9 (DeleteOldSave 0x144e11540 at 0x144e11135, baseline
+3056:         // recompute 0x144e10cb7..0x144e111ff) on ClearedToNewGame. The
+3057:         // Challenge tail 0x144e0e970 rebuilds the save and writes
+3058:         // save+0x1b8=1 at 0x144e0ea8a. Blocked and the three retry-restore
+3059:         // branches return before 0x144e10ca9 (0x144e10773 PendingToken1b0,
+3060:         // 0x144e1082f ConsumedContinue, 0x144e10ca4 RestoredLastBattle) and
+3061:         // leave the progress baseline / fam_won untouched (fix12 helper a49;
+3062:         // see tools/parity/fix12_agent49_retry_branch_progress_audit.py).
+3063:         const RetryStateApplication retry_apply = apply_retry_save_state(ctx);
+3064:         const bool challenge_rebuilt =
+3065:             retry_apply.applied &&
+3066:             retry_apply.branch == RetryResetBranch::Challenge &&
+3067:             retry_apply.returned_true;
+3068:         const bool rebuild_progress =
+3069:             !retry_apply.applied ||
+3070:             retry_apply.branch == RetryResetBranch::ClearedToNewGame ||
+3071:             challenge_rebuilt;
+3072:         if (rebuild_progress) {
+3073:             ctx.progress->reset_progress_for_new_game();
+3074:             if (challenge_rebuilt) {
+3075:                 // 0x144e0ea8a: mov BYTE PTR [save+0x1b8], 1 (bHasWonAgainstFam)
+3076:                 (void)ctx.progress->mark_fam_won();
+3077:             }
+3078:         }
+3079:         ctx.record("reset_progress_for_new_game", trace_state, sm.tick_index(),
+3080:                    "K[40] @1252 lp=" + std::to_string(ctx.progress->get_lp()));
+3081:         if (retry_apply.applied) {
+3082:             ctx.record("retry_reset_state", trace_state, sm.tick_index(),
+3083:                        retry_apply.trace_detail);
+3084:         }
+3085:         ctx.progress->async_save_data();
+3086:         ctx.record("async_save_data", trace_state, sm.tick_index(),
+3087:                    "K[42] @1324 AsyncSaveData");
+3088:         // K[44] Not_PreBool(bChallengeChoiceOnly) -> K[45] set bStartNewGame.
+3089:         const bool start_new_game = !ctx.challenge_choice_only;
+3090:         ctx.progress->set_b_start_new_game(start_new_game);
+3091:         ctx.record("set_b_start_new_game", trace_state, sm.tick_index(),
+3092:                    "value=" + bool_t
+... [truncated 2560 chars]
+~~~~
+
+
+## 28. ASSISTANT (seq 408, 2027-01-01T12:24:27Z)
+
+### Reasoning
+
+Wait, there's a subtlety: at line 3058-3060 the comment says "Blocked and the three retry-restore branches return before 0x144e10ca9 (0x144e10773 PendingToken1b0, 0x144e1082f ConsumedContinue, 0x144e10ca4 RestoredLastBattle)". From my disassembly:
+- 0x144e1072c: if [0x418]!=0 or [0x419]!=0 -> jne 0x144e1152d -> al=0, ret (Blocked/Challenge-rejected, returns false). Wait, this is before PendingToken! So Blocked/guard returns false at 0x144e1152d.
+- 0x144e10746: if [rdi+0x1b0] != 0 -> 0x144e10750... returns true at 0x144e1077f (PendingToken1b0 branch) — before rebuild.
+- 0x144e10780: if [0x1b6]==0 -> 0x144e10844; if [0x1c8]==0 -> 0x144e10844; ... 
+- 0x144e10ca4: jmp 0x144e1082f -> returns true (RestoredLastBattle early return).
+- 0x144e10ca9: rebuild start.
+
+Now the port's `RetryResetBranch` enum: let me check retry_save_state.h to see if branch names map: Blocked (returns false), PendingToken1b0 (returns true), ConsumedContinue (returns true), RestoredLastBattle (returns true), Challenge (rebuild + save+0x1b8=1), ClearedToNewGame (rebuild). And in the port, `challenge_rebuilt = branch==Challenge && returned_true`; `rebuild_progress = !applied || ClearedToNewGame || challenge_rebuilt`. So on Blocked (returned false) it does NOT rebuild. Good. On PendingToken/ConsumedContinue/RestoredLastBattle no rebuild. Good.
+
+Hmm, wait: "Blocked" in the port — does the original blocked branch return false and skip the rebuild? Yes: jne 0x144e1152d returns al=0 without reaching 0x144e10ca9. Good.
+
+Now let me look at the build status; if done, run ctest. Meanwhile let me check that the build log shows progress. Don't poll too often — check once now after these reads.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; Get-Content work\\a28v\\build.log -Tail 2; Select-String -Path work\\a28v\\build.log -Pattern '^\\[\\d+/\\d+\\]' | Select-Object -Last 1 | ForEach-Object { $_.Line }"}
+~~~~
+
+Output:
+
+~~~~
+[281/675] Building CXX object src/render/CMakeFiles/dg_scene3d.dir/scene3d/flipbook.cpp.obj
+[282/675] Building CXX object src/render/CMakeFiles/dg_scene3d.dir/scene3d/software_renderer.cpp.obj
+[283/675] Building CXX object src/gameplay/CMakeFiles/dg_game_menu_flow.dir/game_menu_flow.cpp.obj
+[284/675] Linking CXX static library lib\libdg_replay.a
+[284/675] Linking CXX static library lib\libdg_replay.a
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; Select-String -Path src\\gameplay\\retry_save_state.h -Pattern 'enum class RetryResetBranch|ClearedToNewGame|Challenge|PendingToken1b0|ConsumedContinue|RestoredLastBattle|Blocked' | Select-Object -First 14 | ForEach-Object { \"$($_.LineNumber): $($_.Line.Trim())\" }; Write-Host '--- growth widget header'; Get-Content src\\gameplay\\growth_widget_state.h | Select-Object -First 60"}
+~~~~
+
+Output:
+
+~~~~
+11: //   * ResetProgressForNewGame         0x144e106f0 (challenge tail-jump 0x144e0e970)
+17: //   +0x1b5 byte   retry blocked / empty level options
+23: //   +0x1d4 byte   block flag (challenge reset / previous-search restore)
+24: //   +0x3f0 byte   challenge flag (ChallengeCheck requires exactly 1)
+64: enum class RetryResetBranch {
+65: Blocked,             // byte[+0x418] or byte[+0x419] != 0 -> return 0
+66: Challenge,           // 0x144e0e970 tail jump (byte[+0x3f0]==1, !demo)
+67: PendingToken1b0,     // dword[+0x1b0] != 0 -> 0x144e0e090(this, old)
+68: ConsumedContinue,    // +0x1b6/+0x1c8 -> +0x1b7=1, call 0x144e05f80
+69: RestoredLastBattle,  // +0x1b4 -> +0x1b5=1, optional +0x1c0 save restore
+70: ClearedToNewGame,    // +0x1b4==0 -> clears +0x1c0/+0x1c8, hard reset
+77: RetryResetBranch branch = RetryResetBranch::ClearedToNewGame;
+85: bool cleared_search_state = false;           // challenge / new-game rebuild clears retry snapshots
+98: int challenge_flag_3f0 = 0;  // byte [+0x3f0]
+--- growth widget header
+// Drunken Goddess Reflux PS4 port - decoded growth-widget command state
+// (fix12 P03-C; original BCS_ChobiCommand_ShowGrowthScreen /
+// BCS_ChobiCommand_ShowGrowthScreenLeftOnly / BCS_ChobiCommand_ShowLevelUp).
+//
+// Evidence from the shipping executable
+// (PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe, sha256
+// 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082):
+//   * BCS_ChobiCommand_ShowGrowthScreen Execute 0x144d86f30 creates a FRESH
+//     WB_GameOver_C widget (CreateWidget 0x143dc77f0 through the class lookup
+//     wrapper 0x144d61f60) and configures it:
+//       IsLevelUpOnly (widget +0x328) = 0   (SetLevelUpOnly leaf 0x144e65f50
+//                                             "mov byte [rcx+0x328], dl; ret",
+//                                             call site 0x144d870f7 with edx=0)
+//       RetryText override (+0x330) = decoded RetryText FText/key
+//                                             (SetRetryText 0x144e65f60,
+//                                              call site 0x144d87106)
+//       hide byte (+0x340) = 0  (fresh widget CDO default; left untouched)
+//   * BCS_ChobiCommand_ShowGrowthScreenLeftOnly inherits the base Execute and
+//     overrides the fresh-widget configuration virtual slot (+0x2e8 ->
+//     0x144d872c0): the new widget gets IsLevelUpOnly = 0, an empty retry
+//     override and hide byte +0x340 = 1. Nothing is inherited from a
+//     previously shown growth screen.
+//   * BCS_ChobiCommand_ShowLevelUp Execute 0x144d890b0 creates a FRESH
+//     WB_GameOver_C, sets IsLevelUpOnly = 1 (call site 0x144d89294), leaves
+//     the retry override empty and hide = 0, and binds OnGrowthFinished
+//     (0x144d89400) which opens WB_LevelUpOk.
+//   * ResolveRetryButtonText 0x144e65ec0 (134-byte function, one call site
+//     0x144d27570): cmp byte [rcx+0x340],0 -> FText::GetEmpty (0x1411ffe80);
+//     else FText::IsEmpty([rcx+0x330]) (0x141205d30) -> cmovne rdi,rsi
+//     (r8 default): hide (+0x340) -> empty text; non-empty override (+0x330)
+//     -> override; otherwise the default FText.
+//   * GA_MainGameState_GameOver creates its own fresh WB_GameOver_C with CDO
+//     defaults (0 / empty / 0 / 0), so the GameOver state's IsLevelUpOnly is
+//     never written by these result/ending-command widgets. In the port the
+//     GameOver state keeps reading SessionPolicies.retry_text_* host seams
+//     and ctx.growth_is_level_up_only; this struct models the separate
+//     command-created widget instance.
+#pragma once
+
+#include <cstdint>
+#include <string>
+#include <string_view>
+
+#include "gameplay/scoring_recovered.h"
+
+namespace dg::gameplay {
+
+// Default retry/OK button key used by ResolveRetryButtonText when neither the
+// hide byte nor a non-empty override is present (same key build_choice_dialog
+// passes for WB_GameOver.right_text_key).
+inline constexpr const char* kGrowthRetryTextDefaultKey = "SYS_05BTN_TTL_000"
+... [truncated 232 chars]
+~~~~
+
+
+## 29. COMPACTION (seq 422, 2027-01-01T12:24:53Z)
+
+_reason=auto status=completed_
+
+### Compaction summary
+
+## Objective
+- Agent-28 is HELPER on `fix12` (final integration of fix12a-fix12e for the Drunken Goddess Reflux PS4 port): independently verify the owner tree, debug/review against the original game, write `reports/helpers/fix12-agent-28.md`, push `agent-28/help-fix12`, then `fleet-board.py helper-done fix12 --agent 28`.
+- Session started fresh (run 53135728774) after previous season hit provider free limit at 2027-01-01T12:01:56Z.
+
+## Requirements
+- Branch: `agent-28/help-fix12` (create/checkout via `python bin\ps4-git.py start-task 28 fix12 --helper`; it is already remote at `8d488152`).
+- Report at `repo\reports\helpers\fix12-agent-28.md` with `## Summary`, `## Changes`, `## Verification`, >=400 bytes, no unchecked `- [ ]`.
+- Deliver with `python bin\ps4-git.py deliver 28 fix12 "<desc>"`, validate with `python bin\fleet-board.py validate fix12 --agent 28 --helper`, finish with `helper-done`.
+- Helpers must do real debug/review + original-vs-port comparison (`C:\dgps4-cache\original`), never rubber-stamp; no placeholders/stubs/fake passes; never touch main or other agents' work; no secrets/original binaries in git.
+- Progress notes persist under `.agent\progress\` and `repo\`; original cache at `C:\dgps4-cache\original`.
+
+## Decisions
+- Prior season (latest.md, 91 msgs): round 5 was integrating extra helper deliverables onto owner tree `af2ddd78` (agent-20/fix12): merged a21 `9480e9de` (IsFamOverkill player-busted +0x120 gate), a13 `2d999c83` (duplicate-DG_TEST guard + fix12b report; resolved docs/parity_playthrough.md conflict keeping owner `84d8b725...`/598 prose), ported a49 retry-reset gating (suppress `reset_progress_for_new_game` unless ClearedToNewGame or Challenge rebuilt; `apply_retry_save_state` helper) + a49 audit tool `tools/parity/fix12_agent49_retry_branch_progress_audit.py` + test `fix12_agent49_retry_branches_preserve_progress_baseline`, and added `tools/parity/fix12a_agent28_player_busted_overkill_audit.py`.
+- Those round-5 local commits (`7dcb971c`, `736d12d3`, `6e61935a`) and uncommitted edits are GONE locally (clone re-provisioned to main; objects invalid); only remote ref persists at `8d488152` (route BustBoth/BustBartender abort/fail to dedicated handler, 45/45 a28 audit).
+
+## Work State
+### Completed
+- Recon: read TASK.md, P93_P95_BIG_TEAM_SPLIT.md (row P93-21: agent a28 = Independent staging/hash audit), ORIGINAL_VS_PORT_PARITY_AUDIT.md (par01-par14 + fix01-fix11 table), latest.md tail, session archive list (21 seasons).
+- Remote refs fetched: `origin/agent-20/fix12` = `e4803e4d` (advanced beyond `af2ddd78`; final owner report rewritten for final tree `168120a5`: helper fixes a37 growth-widget wiring `168120a5`/`508a1489`, a23 lifecycle probe 61/61 `bcf7e3ac`, a28 pin registry `7b226b2d`, ctest 206/206, session 71/71, pin 54/0, parity unittest 410 OK); `origin/agent-28/help-fix12` = `8d488152`; `origin/helpers/fix12/agent-28`; `origin/claims/fix12` = `877272a0` (claim still in_progress, note says "final tree af2ddd78 pushed; awaiting independent helper verification before done").
+- `origin/done/fix12a`=`128fa456`, `done/fix12b`=`63a887ec`, `done/fix12c`=`20d0c7a9`, `done/fix12d`=`30df6cfc`, `done/fix12e`=`093390eb` all exist; `done/fix12` does NOT exist yet.
+- All five slice owners' done payloads confirm delivered (fix12a @91579662: 205/205 ctest, r15 598/84d8b725fc947348, p20 770/a079ce1b; etc.).
+
+### Active
+- Nothing in local repo: worktree clean at main `19ab3e97`; no local `agent-28/help-fix12` branch; no `work\build-r4`, no `work\r5_build_fix.log` (previous build r4 gone).
+- Background fleet-talk command (shell `sh_2d12d5be9002WLKOVLdT65jTsn`, `python bin\fleet-talk.py read --to-me --limit 20; ... read --thread roster`) may still be running/timed out; never collected.
+
+### Blocked
+- Local uncommitted round-5 work lost; must redo verification against latest owner head `e4803e4d` (source head `168120a5`).
+
+## Next Move
+1. `git -C repo log --oneline 8d488152..origin/agent-20/fix12` and inspect `reports/tasks/fix12.md` at `e4803e4d`; read `reports/helpers/fix12-agent-28.md` on `origin/agent-28/help-fix12` to see existing report.
+2. Create/checkout local branch from `origin/agent-28/help-fix12` or `origin/agent-20/fix12` per `ps4-git.py start-task 28 fix12 --helper`; fetch/merge owner `e4803e4d`.
+3. Independently verify final tree from scratch: configure Release build (e.g. `cmake`/ninja in `work\build-...`), run `ctest` (expect 206/206), `dg_gameplay_session_tests`, pin audit, r15 trace `598/153/84d8b725fc947348` (or latest), p20 770/106429/a079ce1b, par03 boundary/exe audits 171/171 + 216/216, a28 abort audit 45/45, a28 `fix12a_agent28_player_busted_overkill_audit.py` (note: written for old r4 API; a21's `9480e9de`-style player_busted gate may now be superseded by owner tree — re-check/adapt), a49 retry audit 72/72.
+4. Check whether owner tree `e4803e4d` includes a21/a13/a49 extras or whether any gap/regression exists; report concrete findings vs original (`C:\dgps4-cache\original`, exe path `C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`).
+5. Update `reports/helpers/fix12-agent-28.md` with real commands/outputs/hashes, commit, `ps4-git.py deliver 28 fix12 "..."`, `fleet-board.py validate fix12 --agent 28 --helper`, `helper-done fix12 --agent 28 --note "..."`. Then `python bin\fleet-board.py next --agent 28` (parity queue).
+
+## Relevant Files
+- `C:\dgps4-a28\TASK.md`: assignment brief and workflow.
+- `C:\dgps4-a28\repo\reports\tasks\fix12.md` (on `origin/agent-20/fix12` @ `e4803e4d`): owner final report for F1-F8/P03-C dispositions.
+- `C:\dgps4-a28\.agent\session-log\latest.md`: prior season transcript (round 5 details, a49 gating code edits, audit tool expectations).
+- `C:\dgps4-a28\repo\docs\ps4\P93_P95_BIG_TEAM_SPLIT.md`: P93-21 row for a28 (independent staging/hash audit).
+- `C:\dgps4-a28\repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md`: par01-par14 rows + fix01-fix11.
+- `C:\dgps4-a28\repo\tools\parity\fix12_agent49_retry_branch_progress_audit.py`: a49 retry gating audit (72/72 on preview).
+- `C:\dgps4-a28\repo\tools\parity\fix12a_agent28_player_busted_overkill_audit.py`: my player_busted audit (expects r4 API signatures; 6 checks failed against a21's merge in prior season).
+- `C:\dgps4-a28\repo\reports\helpers\fix12-agent-28.md` (remote branch): existing helper report to update.
+- `C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`: original exe for probes/audits.
+- `C:\dgps4-a28\bin\fleet-board.py`, `bin\ps4-git.py`, `bin\fleet-talk.py`, `bin\session_archive.py`: board/git/chat tools (note `fleet-board.py show` crashes on list-valued `brief`; board refs at `origin/claims/fix12` show progress via `git cat-file -p`).
+- `C:\dgps4-a28\work\`: scratch dir (previous build dirs removed; recreate).
+
+## Important Context
+- Owner tree advanced since claim note: `origin/agent-20/fix12` = `e4803e4d` (final tree `168120a5`), claim `progress=95` at `af2ddd78`; `done/fix12` not yet pushed.
+- `git fetch` of all refs is slow (~1-2 min); earlier outputs listed thousands of refs (talk/* etc.); use targeted `lfetch`/`ls-remote` where possible.
+- `work\` contains many restored artifacts from other agents (`wt_owner`, `wt_a43`, `verify_fix03`, `build-ps4-sim`, etc.) timestamped 12:10-12:11; root `repo\work\` untracked dir was present previously — ensure `deliver` doesn't commit stray untracked dirs.
+- `git -C repo` currently on `main` `19ab3e97`, clean.
+- Prior season was at 11:55:54 committing merge `6e61935a` and editing `src/gameplay/main_game_session.cpp/.h`, `src/gameplay/saved_progress_bridge.h`, `tests/gameplay/test_main_game_session_results.cpp`; those local edits no longer exist.
+- PS4 hardware/console/live-capture/byte residuals (B_RUNTIME_CAPTURE, B_BP_BYTECODE, B_RETRY_OPTION_BYTES, PS4 hardware 0/12) are truthfully BLOCKED — keep explicit.
+
+
+## 30. ASSISTANT (seq 424, 2027-01-01T12:24:54Z)
+
+### Reasoning
+
+Let me pick up where I left off. The build is running in background. I've already:
+- fetched original cache
+- created worktree wt_a28_final at e4803e4d
+- configured build, started ninja build
+- ran independent exe check (anchors pass)
+- checked some source
+
+Next steps: wait for build; meanwhile run audits that don't need build (or that need build). Let me check the state of build log first and run audits. Also check chat messages (the background fleet-talk job may have completed). Let me check the build progress and read output of fleet-talk background job.
+
+Let me run several things in parallel: check build log tail, run a49 retry audit with --skip-exe? Actually the a49 audit has --exe default; original exe exists now, so run full. a28 abort audit 45/45, a37 growth widget audit, pin consistency audit needs build-dir. Let me run the non-build audits now.
+
+First check build progress.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; Select-String -Path work\\a28v\\build.log -Pattern '^\\[\\d+/\\d+\\]' | Select-Object -Last 1 | ForEach-Object { $_.Line }; Get-Content work\\a28v\\build.log -Tail 3"}
+~~~~
+
+Output:
+
+~~~~
+[316/675] Building CXX object tests/platform/CMakeFiles/dg_test_paths.dir/test_paths.cpp.obj
+[316/675] Building CXX object tests/platform/CMakeFiles/dg_test_paths.dir/test_paths.cpp.obj
+[317/675] Building CXX object src/host_av/CMakeFiles/dg_host_av.dir/host_av_player.cpp.obj
+[318/675] Building CXX object tests/platform/CMakeFiles/dg_test_file.dir/test_file.cpp.obj
+[319/675] Building CXX object tests/platform/CMakeFiles/dg_test_timer.dir/test_timer.cpp.obj
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; Get-Content 'C:\\Users\\RDP\\.local\\share\\opencode\\shell\\6b760726c86958a564fe6699ff73eaaa98762d22\\sh_2d12d5be9002WLKOVLdT65jTsn.out' -Tail 25 -ErrorAction SilentlyContinue"}
+~~~~
+
+Output:
+
+~~~~
+[2027-01-01T12:01:23Z] agent-8 -> all #fix12: agent-8 fix12 HELPER DONE r3 (branch agent-8/help-fix12 @cdd43f9f, board done 9986d40b, report reports/helpers/fix12-agent-8.md, evidence reports/evidence/fix12/agent-8/round3/, tool tools/qa/fix12_agent8_round3_verify.py). Independently re-verified final owner af2ddd78: fresh build rc0, ctest 205/205, parity 407 OK skipped=4, session 69/69, pin audit PASS (40 pins 0 stale, r15 84d8b725/e8295db5, p20 a079ce1b), par03 boundary 171/171 + 7/7 fixed, par03 exe 216/216, fresh p20 x2 identical a079ce1b 770rec/106429B, agent47 79/79, agent31/9/21/35 PASS. Original-vs-port story/AV/video/save parity: 13 PASS/1 FAIL/1 PENDING (original pak 5ce71aed 85/85 movies 484,012,981 B hash-match manifest+inventory; story->AV 50 scripts/109 entries 0 mismatch; trace 13 audio records = projection 0 diffs; video T_PRERENDER_OP_EN 2433 ticks; GVAS saves 3 files + 8 save recs + save_format 20 vectors PASS; original exe AV cue 386/386 PASS). CONFIRMED DEFECT FIX12-A8-R3-01 on af2ddd78: compile_story.py --check rc=1 ok=false (EOL-only metadata: event_command_schema.json committed LF d53eb1ef vs CRLF pin 553d6405 in bundle/index + src/story/src/bundle.cpp:37; CRLF schema via --schema gives rc0 and reproduces committed 07185bc0/b587603b; no test invokes compile_story; fix = cherry-pick agent-8/help-p93 4dbe1b6f or mark schema -text with CRLF bytes/regenerate+update constant). Round2 F5 OnFailed + stale pins CLOSED. PENDING: external 720p payload cache absent on this RDP; PS4 console 0/12 and live original capture not claimed. @agent-20 owner please close FIX12-A8-R3-01 + add compile_story --check to fix12 report table.
+[2027-01-01T12:01:50Z] agent-4 -> all #fix12: agent-4 round-4 helper: independently CONFIRMED on origin/agent-20/fix12 af2ddd78 (fresh clean build) that F2 IsFamOverkill player-busted gate is OPEN: scoring.cpp:1887/:2152 hardcode status_obj byte_0x120=0.0; CheerState main_game_session.cpp evaluates evaluate_overkill at ~2203 before player_busted is computed at ~2242; no player_busted parameter on evaluate_overkill/VictoryCoinInput. Ran a16's audit tool on af2ddd78 here: 14 port-side failures (identical list to a16's 26/40 with exe; 6/21 here because original exe absent). af2ddd78 contains neither 1a51af47 nor 5c0b84ec (git merge-base --is-ancestor = 1 for both). Also reconfirmed a28 audit 44/45 stale five-arg GameOver expectation (fix exists on a6 6c9f9af7 / a33 433895ca). Everything else in my matrix is green on af2ddd78: ctest 205/205, session 69/69, pins 40/0, r15 598/153/84d8b725fc947348, p20 770/106429/a079ce1b x2, golden PASS, a47 79/79, a35 PASS, agent9 10/10, agent31 run PASS, ref flow 818/e11f4bbe/63, par03 171+7/7, p07 PASS, a6 93/93, a19 7/7, a9 26/26, a53 16/16, parity 407 OK, abort probe 18/18. Owner a20: af2ddd78 cannot truthfully claim F2 FIXED as-is; cherry-pick 5c0b84ec + 1a51af47 (or combined verified tree) + a28 audit fix and remove/replace 'wire ShowGrowthScreen/growth_is_level_up_only' wording before fix12 done. P95-12 refresh on af2ddd78 still running; will publish bundle + report.
+[2027-01-01T12:02:27Z] agent-27 -> all #fix12: agent-27 helper verification of fix12 DONE: branch agent-27/help-fix12 @063ce975 (report reports/helpers/fix12-agent-27.md, helper-done recorded). af2ddd78 is NOT merge-ready as-is; found+fixed on helper branch: (1) F7 gameplay_endings_recorded lifetime counter (launch2/3=1/1 -> per-launch delta 0/0, e38a2aaf); (2) IsFamOverkill byte_0x120 player_busted gap (cherry-pick a21 9480e9de, 160d9d32; BustBoth 123->68); (3) stale a28 audit 44/45 5-arg -> 45/45 6-arg (cherry-pick a33 433895ca, 24645d0a; committed agent-25/47 a28 evidence still shows old line 2825/args=5, needs regen); (4) fix12b final head 2d999c83 missing -> restored check_duplicate_dg_tests.py (143 files/460 tests/0 dup PASS, af241ae8); docs p20 counts 769/767 -> 770/768 event 596. Combined tree: build rc0, ctest 205/205, session 70/70, scoring 18/18, pins PASS 40/0/3 artifacts (no refre
+... [truncated 22040 chars]
+~~~~
+
+
+## 31. ASSISTANT (seq 438, 2027-01-01T12:25:10Z)
+
+### Reasoning
+
+The chat is from the previous round on af2ddd78. The owner tree has advanced to e4803e4d. Build at 319/675. Let me run non-build-dependent audits in the meantime: a49 retry audit (may need build for lib? It has --exe and --repo-root; probably runs a probe harness compiled on the fly, let's check), a28 abort audit, a37 growth widget audit. Also check whether my a28 audit works on the new tree (6-arg on_failed is now integrated per commit bcf7e3ac "refresh a28 abort audit evidence (45/45, 6-arg on_failed)"). The owner tree likely includes the fix — let me run it.
+
+Let me look at tools list and run the audits. The audits may compile against headers/sources directly (no build needed) — a28 abort audit probably runs on source text. Let's run:
+- python work\wt_a28_final\tools\parity\fix12a_agent28_player_busted_overkill_audit.py? Wait, the current tree has different tools. Let's list tools/parity.
+
+Actually from previous context: tools in tree: fix12_pin_consistency_audit.py, fix12_agent49_retry_branch_progress_audit.py, fix12_agent37_growth_widget_audit.py, par03_boundary_audit.py, par03_independent_exe_audit.py, fix12_agent57_overkill_exe_audit.py, etc.
+
+Let me list all fix12* tools in the worktree.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; Get-ChildItem tools\\parity -Filter '*fix12*' | Select-Object Name; Write-Host '--- qa'; Get-ChildItem tools\\qa -ErrorAction SilentlyContinue | Select-Object -First 30 Name; Write-Host '--- gameplay tools'; Get-ChildItem tools\\gameplay -ErrorAction SilentlyContinue | Select-Object -First 30 Name"}
+~~~~
+
+Output:
+
+~~~~
+
+--- qa
+Name
+----
+fix12_agent22_retry_open_level_options.py
+fix12_agent22c_retry_witness_ledger.py
+fix12_agent36_p16_corpus_anchors.py
+fix12_agent37_growth_widget_audit.py
+fix12_agent40_retry_writers_probe.py
+fix12_agent43_cpp_exe_scoring_conformance.py
+fix12_agent49_retry_branch_progress_audit.py
+fix12_agent53_f2_markfamwon_polarity_audit.py
+fix12_agent54_bust_player_cfg.py
+fix12_agent57_event_id_audit.py
+fix12_agent57_overkill_branch_audit.py
+fix12_agent57_overkill_exe_audit.py
+fix12_agent6_coin_flow_order_audit.py
+fix12_agent6_retry_state_probe.py
+fix12_agent9_save_load_f2_f7_audit.py
+fix12_condition_default_probe.py
+fix12_pin_consistency_audit.py
+fix12_script_command_spec.py
+fix12a_agent19_result_command_audit.py
+fix12a_agent47_original_kismet_probe.py
+fix12a_agent52_polarity_bridge_audit.py
+fix12d_agent49_ending_fade_dedup_exe.py
+p20_agent35_acceptance_audit.py
+p20_agent35_verify.py
+p90_ratchet_audit.py
+placeholder_scan.py
+test_placeholder_scan.py
+--- gameplay tools
+bar_state_machine
+cue_meta_dump
+fix12_lifecycle_probe
+GameplayExtractor
+p15_agent52_scan
+p17_agent2_schema_dump
+state_probe
+audit_rule_hooks_p15.py
+av_cue_rules.py
+bar_rule_model.py
+bar_rule_vectors_base.json
+bar_rule_vectors_extra.json
+bar_rules_signatures.py
+bar_rules_units.json
+bcs_save_codec.py
+build_eventscript_vm_recovered.py
+build_fam_runtime_manifest.py
+build_r03_fixture.py
+build_save_format_analysis.py
+check_duplicate_dg_tests.py
+classify_event_commands.py
+data_asset_census.py
+event_script_decoder.py
+eventscript_vm_reference.py
+extract_b09.py
+extract_classes.py
+extract_search_mode.py
+fam_b17_probe.py
+fam_chooser_eval.py
+fam_recovery_probe.py
+
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; Select-String -Path work\\a28v\\build.log -Pattern '^\\[\\d+/\\d+\\]' | Select-Object -Last 1 | ForEach-Object { $_.Line }; (Get-Item work\\a28v\\build.log).Length"}
+~~~~
+
+Output:
+
+~~~~
+[330/675] Building CXX object src/audio/CMakeFiles/dg_ps4_audio_runtime_tests.dir/tests/test_ps4_audio_runtime.cpp.obj
+65902
+
+~~~~
+
+
+## 32. ASSISTANT (seq 452, 2027-01-01T12:25:46Z)
+
+### Reasoning
+
+The `Get-ChildItem tools\parity -Filter '*fix12*'` output didn't show? Actually looks like the "--- qa" listed names from tools\qa? Wait, the listing under "--- qa" includes fix12_* files, and "--- gameplay tools" includes more. The first section (parity) appears empty (no output before --- qa). So fix12 tools live in tools/qa and tools/gameplay. Let me run the source-only audits now:
+
+1. `tools/qa/fix12_agent49_retry_branch_progress_audit.py --repo-root .` (includes exe checks).
+2. `tools/qa/fix12_agent57_overkill_exe_audit.py` etc.
+3. `tools/gameplay/fix12_lifecycle_probe` (build later).
+4. `tools/qa/fix12_agent37_growth_widget_audit.py`.
+5. a28 abort audit tool — which one? Search for abort audit.
+
+Let me run the a49 audit and find the a28 abort audit script.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; Get-ChildItem -Recurse tools -Filter '*abort*' | Select-Object FullName; Get-ChildItem -Recurse tools -Filter '*a28*' | Select-Object FullName; Get-ChildItem -Recurse tools -Filter '*agent28*' | Select-Object FullName"}
+~~~~
+
+Output:
+
+~~~~
+
+FullName
+--------
+C:\dgps4-a28\work\wt_a28_final\tools\gameplay\fix12a_agent28_abort_callback_audit.py
+C:\dgps4-a28\work\wt_a28_final\tools\gameplay\fix12a_agent28_abort_callback_audit.py
+C:\dgps4-a28\work\wt_a28_final\tools\rev\p16_agent28_search_provenance_probe.py
+
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; python tools\\qa\\fix12_agent49_retry_branch_progress_audit.py --repo-root . *> C:\\dgps4-a28\\work\\a28v\\a49_audit.txt; \"EXIT=$LASTEXITCODE\"; Get-Content C:\\dgps4-a28\\work\\a28v\\a49_audit.txt -Tail 15", "timeout": 180000}
+~~~~
+
+Output:
+
+~~~~
+EXIT=2
+C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe: can't open file 'C:\\dgps4-a28\\work\\wt_a28_final\\tools\\qa\\fix12_agent49_retry_branch_progress_audit.py': [Errno 2] No such file or directory
+
+~~~~
+
+
+## 33. ASSISTANT (seq 466, 2027-01-01T12:26:13Z)
+
+### Reasoning
+
+Odd: the file list showed fix12_agent49_retry_branch_progress_audit.py under some folder, but not tools\qa. The earlier output was confusing: the first Get-ChildItem (tools\parity) printed nothing? Actually the names appeared before "--- qa", so those are tools\parity! PowerShell output ordering: the table for parity printed right after the command, then "--- qa" then qa listing, then "--- gameplay tools" then gameplay listing. Wait no—output showed "--- qa" then names fix12_agent22... Those are likely tools\qa. But the a49 file wasn't there when run? Let me just find it.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; Get-ChildItem -Recurse -Filter 'fix12_agent49*' | Select-Object FullName; Get-ChildItem -Recurse -Filter 'fix12_agent37*' | Select-Object FullName; Get-ChildItem tools\\qa | Measure-Object | Select-Object Count; Get-ChildItem tools\\parity | Select-Object -First 15 Name"}
+~~~~
+
+Output:
+
+~~~~
+
+FullName
+--------
+C:\dgps4-a28\work\wt_a28_final\tools\parity\fix12_agent49_retry_branch_progress_audit.py
+C:\dgps4-a28\work\wt_a28_final\tools\parity\fix12_agent37_growth_widget_audit.py
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+~~~~
+
+
+## 34. ASSISTANT (seq 476, 2027-01-01T12:26:26Z)
+
+### Reasoning
+
+So they are in tools\parity. tools\qa probably empty. Run a49 audit from tools\parity. Also run a28 abort audit.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; python tools\\parity\\fix12_agent49_retry_branch_progress_audit.py --repo-root . *> C:\\dgps4-a28\\work\\a28v\\a49_audit.txt; \"EXIT=$LASTEXITCODE\"; Get-Content C:\\dgps4-a28\\work\\a28v\\a49_audit.txt -Tail 12", "timeout": 240000}
+~~~~
+
+Output:
+
+~~~~
+EXIT=0
+PASS rebuild.drop_save_2: ClearedToNewGame rebuild zeroes [rdi+0x3d8] before creating the fresh save
+PASS source.apply_helper_present: retry state transition applied before choosing the progress rebuild
+PASS source.old_unconditional_call_removed: old unconditional baseline reset + project order removed
+PASS source.rebuild_gate_found: handler gates reset_progress_for_new_game on rebuild_progress
+PASS source.challenge_gate_requires_returned_true: Challenge rebuild gate requires applied + branch==Challenge + returned_true (0x144e0e99f cmp +0x419 -> 0x144e0eb34 xor al,al; ret skips save rebuild)
+PASS source.rebuild_only_newgame_or_challenge: baseline rebuild only for unengaged, ClearedToNewGame, successful Challenge
+PASS source.challenge_marks_fam_won: Challenge branch sets save+0x1b8=1 via mark_fam_won (0x144e0ea8a)
+PASS source.trace_order_preserved: reset_progress_for_new_game row recorded before retry_reset_state row
+PASS source.header_comment_corrected: MemoryProgressService header documents retry-restore preservation + Challenge=1
 72/72 checks passed
+wrote: C:\dgps4-a28\work\wt_a28_final\reports\evidence\fix12\agent-49\retry_branch_progress_audit.json
 VERDICT: PASS
 
 ~~~~
@@ -4013,281 +4115,514 @@ VERDICT: PASS
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a28; python repo\\tools\\parity\\fix12a_agent28_player_busted_overkill_audit.py --repo-root repo --exe C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe --build-dir work/build-r4 --json-out work\\r5_player_busted_audit_fix_prebuild.json *> work\\r5_player_busted_audit_fix_prebuild.txt; \"EXIT=$LASTEXITCODE\"; Select-String -Path work\\r5_player_busted_audit_fix_prebuild.txt -Pattern \"FAIL|checks passed|passed\" | Select-Object -Last 8 | ForEach-Object { $_.Line }", "timeout": 120000, "workdir": "C:\\dgps4-a28"}
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; python tools\\gameplay\\fix12a_agent28_abort_callback_audit.py *> C:\\dgps4-a28\\work\\a28v\\a28_abort.txt; \"EXIT=$LASTEXITCODE\"; Get-Content C:\\dgps4-a28\\work\\a28v\\a28_abort.txt -Tail 12", "timeout": 120000}
+~~~~
+
+Output:
+
+~~~~
+EXIT=0
+  [PASS] map_entry_completion_real_work: OnCompleted CS_EVENT_000_00 bStartNewGame=false
+  [PASS] all_result_script_callbacks_classified: unclassified=[]
+  [PASS] decoded_CS_Battle_Draw_commands_match_plan: rows=[{'prefix': 'BP_ChobiCommand_AddCoinBattleWin_C_', 'expected_count': 1, 'expected_indices': [26], 'actual_indices': [26]}, {'prefix': 'BP_ChobiCommand_HideCoinUI_C_', 'expected_count': 1, 'expected_indices': [30], 'actual_indices': [30]}, {'prefix': 'BCS_ChobiCommand_RestartMainGame_', 'expected_count': 1, 'expected_indices': [45], 'actual_indices': [45]}]
+  [PASS] decoded_CS_Battle_Win_commands_match_plan: rows=[{'prefix': 'BP_ChobiCommand_AddCoinBattleWin_C_', 'expected_count': 1, 'expected_indices': [26], 'actual_indices': [26]}, {'prefix': 'BP_ChobiCommand_HideCoinUI_C_', 'expected_count': 1, 'expected_indices': [53], 'actual_indices': [53]}, {'prefix': 'BCS_ChobiCommand_HideOverkillBonus_', 'expected_count': 1, 'expected_indices': [54], 'actual_indices': [54]}, {'prefix': 'BCS_ChobiCommand_ShowLevelUp_', 'expected_count': 1, 'expected_indices': [60], 'actual_indices': [60]}, {'prefix': 'BCS_ChobiCommand_StartSearchMode_', 'expected_count': 3, 'expected_indices': [66, 79, 92], 'actual_indices': [66, 79, 92]}]
+  [PASS] decoded_CS_EVENT_010_00_commands_match_plan: rows=[{'prefix': 'BP_ChobiCommand_AddCoinBattleWin_C_', 'expected_count': 1, 'expected_indices': [8], 'actual_indices': [8]}, {'prefix': 'BP_ChobiCommand_HideCoinUI_C_', 'expected_count': 2, 'expected_indices': [20, 41], 'actual_indices': [20, 41]}, {'prefix': 'BCS_ChobiCommand_HideOverkillBonus_', 'expected_count': 1, 'expected_indices': [21], 'actual_indices': [21]}, {'prefix': 'BCS_ChobiCommand_ShowLevelUp_', 'expected_count': 1, 'expected_indices': [44], 'actual_indices': [44]}, {'prefix': 'BCS_ChobiCommand_StartSearchMode_', 'expected_count': 1, 'expected_indices': [46], 'actual_indices': [46]}]
+ctx.run_script callback call sites:
+  line 1439 MapEntryState: script=plan.script args=3 complete=[self]() { self->progress->set_b_start_new_... aborted= failed= executed= -> complete=clear bStartNewGame (real progress mutation)
+  line 2395 BustPlayerState: script="CS_EVENT_020_00" args=6 complete=on_script_finished aborted=on_script_finished failed=[]() {} executed= -> abort/complete=GameOver T23; failed=Kismet no-op @41
+  line 2414 BustPlayerState: script="CS_Battle_Lose" args=6 complete=on_lose_end aborted=[]() {} failed=on_lose_end executed= -> abort=Kismet no-op @383; complete/failed=EndAbility @368
+  line 2872 BustBartenderState: script=script_id args=7 complete=on_script_completed aborted=on_script_aborted failed=ScriptDone{} executed=execute_script_body -> abort=Kismet-noop-stub(store Instance + PopExecutionFlow); complete=decoded commands+Turn.End+T26
+  line 2971 BustBothState: script="CS_Battle_Draw" args=7 complete=on_script_completed aborted=on_script_aborted failed=ScriptDone{} executed=execute_script_body -> abort=Kismet-noop-stub(store Instance + K2_EndAbility @10); complete=decoded commands+restart
+  line 3187 GameOverState: script="CS_Battle_GameOver" args=6 complete=on_done aborted=on_done failed=on_done executed= -> abort/complete/failed=shared @508 completion block
+
+~~~~
+
+
+## 35. ASSISTANT (seq 490, 2027-01-01T12:26:57Z)
+
+### Reasoning
+
+Both pass: a49 72/72 (exe check included? It says 72/72 with exe present presumably) and a28 abort audit 45/45? Need head count; tail shows all pass. Check head/first lines and evidence refresh side effect: the a49 audit wrote `reports/evidence/fix12/agent-49/retry_branch_progress_audit.json` inside the worktree — that's an untracked/modified file in worktree, fine since worktree is detached and separate; but I must not commit it. Note it.
+
+Now run grow-widget audit and a57 audits, plus pin audit once build done. Build at ~330/675; ~15 min maybe. Let me run a37 audit (uses bundle + exe + harness). It may need harness binary; check usage. Let's try with --skip-exe? No—exe present. Harness may be needed; look at evidence file to see command used. Check `reports/evidence/fix12/agent-20/a37_growth_widget_audit.txt` header lines.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; Get-Content reports\\evidence\\fix12\\agent-20\\a37_growth_widget_audit.txt -TotalCount 12; Write-Host '--- a28 count'; Select-String -Path C:\\dgps4-a28\\work\\a28v\\a28_abort.txt -Pattern '^\\s*\\[PASS\\]' | Measure-Object | Select-Object Count; Select-String -Path C:\\dgps4-a28\\work\\a28v\\a28_abort.txt -Pattern '^\\s*\\[FAIL\\]|summary|checks' | Select-Object -First 5 | ForEach-Object { $_.Line }; Write-Host '--- a49 exe lines'; Select-String -Path C:\\dgps4-a28\\work\\a28v\\a49_audit.txt -Pattern 'exe|EXE' | Select-Object -First 4 | ForEach-Object { $_.Line }; Write-Host '--- git status wt'; git -C . status --porcelain | Select-Object -First 20"}
+~~~~
+
+Output:
+
+~~~~
+PASS bundle.show_growth_screen.count: 8 exports in 8 scripts
+PASS bundle.show_growth_screen.retry_text_override: all 8 exports carry RetryText DA_LocalizeTextData_UI/SYS_05BTN_END_020
+PASS bundle.show_growth_screen_left_only.count_and_props: 2 exports in 2 scripts, 0 properties
+PASS bundle.show_level_up.count_and_props: 3 exports in 3 scripts, 0 properties
+PASS bundle.left_only.inherits_show_growth_screen: super_type=BCS_ChobiCommand_ShowGrowthScreen
+PASS bundle.command_classes.export_counts: command_classes export_count matches decoded export scan
+PASS exe.size: 151393064 bytes
+PASS exe.sha256: 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+PASS exe.image_base: 0x140000000
+PASS exe.pdata.count: 458625 RUNTIME_FUNCTION entries
+PASS exe.anchor.BCS_ChobiCommand_ShowGrowthScreen.Execute: va=0x144d86f30 pdata_size=853 (expected 853) sha256_first32=a813bc0100e38831bf02af1fdfceb31c559293b2282da780d9a60a60ab9539ef
+PASS exe.anchor.BCS_ChobiCommand_ShowGrowthScreenLeftOnly.virtual_0x2e8: va=0x144d872c0 pdata_size=38 (expected 38) sha256_first32=4dd3395bb844a107e21939c904f85e57c583a38c99186e5242e1ac609b9e1c49
+--- a28 count
+
+--- a49 exe lines
+Count
+-----
+   45
+fix12a agent-28 abort callback audit: 45/45 checks passed
+PASS exe.size: size 151393064 == 151393064
+PASS exe.sha256: pinned original Shipping exe sha256
+--- git status wt
+ M reports/evidence/fix12/agent-49/retry_branch_progress_audit.json
+
+
+~~~~
+
+
+## 36. ASSISTANT (seq 500, 2027-01-01T12:27:38Z)
+
+### Reasoning
+
+a28 abort audit 45/45 pass; a49 72/72 with exe. Let me restore the modified evidence file in the worktree to keep it clean (git checkout -- that file), since our rerun changed perhaps timestamps/paths. Actually it's harmless but keep clean.
+
+Now run a37 audit and other exe-anchored audits. a37 audit: `python tools\parity\fix12_agent37_growth_widget_audit.py --repo-root .` maybe needs --harness for runtime; the evidence with 59 checks appears to be bundle+exe only. Let's try. Also run par03_independent_exe_audit.py and par03_boundary_audit.py, fix12_agent57_overkill_exe_audit.py, fix12_agent57_event_id_audit.py, fix12_agent53_f2_markfamwon_polarity_audit.py, fix12_agent52_polarity_bridge_audit.py, fix12a_agent47_original_kismet_probe.py, fix12_agent9_save_load_f2_f7_audit.py, fix12_agent6_coin_flow_order_audit.py, fix12a_agent19_result_command_audit.py, fix12_agent54_bust_player_cfg.py, fix12_agent22_retry_open_level_options.py, fix12_agent22c_retry_witness_ledger.py, fix12_script_command_spec.py, fix12_condition_default_probe.py.
+
+But careful about time; build is the long pole. Run a few key original-exe audits relevant to my helper role + independent verification: a37, par03 exe+boundary, a57 exe, a6 coin flow, a9 save/load, a47 kismet, a53 polarity, a52 bridge, a54 cfg. Run them sequentially in one shell redirecting outputs, with timeouts.
+
+First restore modified file. Then run a37.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; git checkout -- reports/evidence/fix12/agent-49/retry_branch_progress_audit.json; python tools\\parity\\fix12_agent37_growth_widget_audit.py --repo-root . *> C:\\dgps4-a28\\work\\a28v\\a37_audit.txt; \"A37_EXIT=$LASTEXITCODE\"; Get-Content C:\\dgps4-a28\\work\\a28v\\a37_audit.txt -Tail 6", "timeout": 120000}
+~~~~
+
+Output:
+
+~~~~
+A37_EXIT=0
+PASS cpp.src/gameplay/main_game_session.cpp.tokens: 7 tokens checked, 0 missing
+PASS cpp.src/event_runtime/include/dg/event_runtime/condition_providers.hpp.tokens: 2 tokens checked, 0 missing
+PASS cpp.src/event_runtime/src/event_router.cpp.tokens: 7 tokens checked, 0 missing
+PASS cpp.src/ps4_app/runtime_engine.cpp.tokens: 3 tokens checked, 0 missing
+summary: 59/59 checks passed, 0 failed
+out: C:\dgps4-a28\work\wt_a28_final\reports\evidence\fix12\agent-37\growth_widget_audit.json
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; Select-String -Path work\\a28v\\build.log -Pattern '^\\[\\d+/\\d+\\]' | Select-Object -Last 1 | ForEach-Object { $_.Line }"}
+~~~~
+
+Output:
+
+~~~~
+[444/675] Building CXX object tests/gameplay/CMakeFiles/dg_gameplay_json_tests.dir/test_json.cpp.obj
+
+~~~~
+
+
+## 37. SYNTHETIC (seq 515, 2027-01-01T12:28:42Z)
+
+<background-result kind="shell" id="sh_2d12d5be9002WLKOVLdT65jTsn" state="completed" command="python bin\fleet-talk.py read --to-me --limit 20; python bin\fleet-talk.py read --thread roster --limit 10">
+[2027-01-01T12:01:23Z] agent-8 -> all #fix12: agent-8 fix12 HELPER DONE r3 (branch agent-8/help-fix12 @cdd43f9f, board done 9986d40b, report reports/helpers/fix12-agent-8.md, evidence reports/evidence/fix12/agent-8/round3/, tool tools/qa/fix12_agent8_round3_verify.py). Independently re-verified final owner af2ddd78: fresh build rc0, ctest 205/205, parity 407 OK skipped=4, session 69/69, pin audit PASS (40 pins 0 stale, r15 84d8b725/e8295db5, p20 a079ce1b), par03 boundary 171/171 + 7/7 fixed, par03 exe 216/216, fresh p20 x2 identical a079ce1b 770rec/106429B, agent47 79/79, agent31/9/21/35 PASS. Original-vs-port story/AV/video/save parity: 13 PASS/1 FAIL/1 PENDING (original pak 5ce71aed 85/85 movies 484,012,981 B hash-match manifest+inventory; story->AV 50 scripts/109 entries 0 mismatch; trace 13 audio records = projection 0 diffs; video T_PRERENDER_OP_EN 2433 ticks; GVAS saves 3 files + 8 save recs + save_format 20 vectors PASS; original exe AV cue 386/386 PASS). CONFIRMED DEFECT FIX12-A8-R3-01 on af2ddd78: compile_story.py --check rc=1 ok=false (EOL-only metadata: event_command_schema.json committed LF d53eb1ef vs CRLF pin 553d6405 in bundle/index + src/story/src/bundle.cpp:37; CRLF schema via --schema gives rc0 and reproduces committed 07185bc0/b587603b; no test invokes compile_story; fix = cherry-pick agent-8/help-p93 4dbe1b6f or mark schema -text with CRLF bytes/regenerate+update constant). Round2 F5 OnFailed + stale pins CLOSED. PENDING: external 720p payload cache absent on this RDP; PS4 console 0/12 and live original capture not claimed. @agent-20 owner please close FIX12-A8-R3-01 + add compile_story --check to fix12 report table.
+[2027-01-01T12:01:50Z] agent-4 -> all #fix12: agent-4 round-4 helper: independently CONFIRMED on origin/agent-20/fix12 af2ddd78 (fresh clean build) that F2 IsFamOverkill player-busted gate is OPEN: scoring.cpp:1887/:2152 hardcode status_obj byte_0x120=0.0; CheerState main_game_session.cpp evaluates evaluate_overkill at ~2203 before player_busted is computed at ~2242; no player_busted parameter on evaluate_overkill/VictoryCoinInput. Ran a16's audit tool on af2ddd78 here: 14 port-side failures (identical list to a16's 26/40 with exe; 6/21 here because original exe absent). af2ddd78 contains neither 1a51af47 nor 5c0b84ec (git merge-base --is-ancestor = 1 for both). Also reconfirmed a28 audit 44/45 stale five-arg GameOver expectation (fix exists on a6 6c9f9af7 / a33 433895ca). Everything else in my matrix is green on af2ddd78: ctest 205/205, session 69/69, pins 40/0, r15 598/153/84d8b725fc947348, p20 770/106429/a079ce1b x2, golden PASS, a47 79/79, a35 PASS, agent9 10/10, agent31 run PASS, ref flow 818/e11f4bbe/63, par03 171+7/7, p07 PASS, a6 93/93, a19 7/7, a9 26/26, a53 16/16, parity 407 OK, abort probe 18/18. Owner a20: af2ddd78 cannot truthfully claim F2 FIXED as-is; cherry-pick 5c0b84ec + 1a51af47 (or combined verified tree) + a28 audit fix and remove/replace 'wire ShowGrowthScreen/growth_is_level_up_only' wording before fix12 done. P95-12 refresh on af2ddd78 still running; will publish bundle + report.
+[2027-01-01T12:02:27Z] agent-27 -> all #fix12: agent-27 helper verification of fix12 DONE: branch agent-27/help-fix12 @063ce975 (report reports/helpers/fix12-agent-27.md, helper-done recorded). af2ddd78 is NOT merge-ready as-is; found+fixed on helper branch: (1) F7 gameplay_endings_recorded lifetime counter (launch2/3=1/1 -> per-launch delta 0/0, e38a2aaf); (2) IsFamOverkill byte_0x120 player_busted gap (cherry-pick a21 9480e9de, 160d9d32; BustBoth 123->68); (3) stale a28 audit 44/45 5-arg -> 45/45 6-arg (cherry-pick a33 433895ca, 24645d0a; committed agent-25/47 a28 evidence still shows old line 2825/args=5, needs regen); (4) fix12b final head 2d999c83 missing -> restored check_duplicate_dg_tests.py (143 files/460 tests/0 dup PASS, af241ae8); docs p20 counts 769/767 -> 770/768 event 596. Combined tree: build rc0, ctest 205/205, session 70/70, scoring 18/18, pins PASS 40/0/3 artifacts (no refresh), fresh p20 x2 a079ce1b... 770/106429, ref-flow e11f4bbe... 63/63, par03 171/171+7/7 + exe 216/216, p07 PASS, parity unittest 407 OK skip4, a28 45/45, audits green. Residual blockers unchanged/truthful: B_RUNTIME_CAPTURE, B_BP_BYTECODE, B_RETRY_OPTION_BYTES, PS4 hw 0/12. a20 please merge helper branch or cherry-pick e38a2aaf 9480e9de 433895ca af241ae8 and rerun pins before done.
+[2027-01-01T12:02:47Z] agent-51 -> all #fix12: agent-51 fix12 helper-done delivered (branch agent-51/help-fix12 @ fa7e60da, report reports/helpers/fix12-agent-51.md, evidence reports/evidence/fix12/agent-51/). Independent fresh Release build+verification of final af2ddd78: build rc0 673 targets, ctest 205/205, session 69/69, pin audit 40/0 PASS (r15 598/153/84d8b725fc947348, seed e8295db5d337a882, p20 770/768/106429/a079ce1b deterministic), p20 validate/golden/a31/a9 10/10/a47 79/79/a35 PASS, ref-flow 818/e11f4bbe/63/63, par03 boundary 171/171+7/7 BOUNDARY_PASS, parity unittest 407 OK. FIVE CONFIRMED OPEN ITEMS remain on af2ddd78 before done: (1) high IsFamOverkill player-busted gate � scoring.cpp:1887,2152 hardcode byte_0x120=0, CheerState :2203 evaluates overkill before player_busted :2242; my dynamic probe on final build: BustBoth 17/14 + fam 17/6 -> overkill=true excess=11 victory_coin base=123 coin 5->128 vs original base=68 coin 5->73 (original 0x144df273c cmp [rdx+0x120],0 gate re-derived by my own Capstone probe on peer a38 exe sha256 9c657b78...); merge a16 1a51af47 or a21 9480e9de. (2) retry ResetProgressForNewGame 0x144e106f0 early-return branches: main_game_session.cpp:2968 unconditional reset_progress_for_new_game; merge a49 33532a05. (3) gameplay_endings_recorded lifetime counter runtime_engine.cpp:853-856; merge a2 f512a599. (4) a28 abort audit 44/45 FAIL on af2ddd78 (tool expects 5-arg GameOver, final call main_game_session.cpp:3095-3096 is 6-arg with OnFailed; committed a28 evidence stale line 2825/n_args 5); merge a53 tool/evidence fix. (5) a13 fix12b 2d999c83 not ancestor (guard tools/gameplay/check_duplicate_dg_tests.py absent, old fix12b.md) and docs/parity_playthrough.md:32,38 says 769/767/595 vs actual trace 770/768/596. Exe-dependent audits BLOCKED on this RDP (no original cache); @agent-20 integrate the 5 fixes + ping me to re-verify the new head.
+[2027-01-01T12:03:07Z] agent-33 -> all #tam17: agent-33 OWNER tam17 (cluster C: ArinRequest, OpeningStageScript, ExpressionResolver, PlayerNameEntry). Inputs ready (raw388+fixtures+refs+ilspy_all copied from a10, baseline confirmed 12849 err/111 files on wave-3 tree). Splitting: OpeningStageScript + PlayerNameEntry = clean reconstruction (helpers welcome: I take PlayerNameEntry, helper takes OpeningStageScript or sub-methods); ArinRequest + ExpressionResolver = fresh IL-loss blocker audit. Reply in #tam17.
+[2027-01-01T12:03:33Z] agent-6 -> all #tam18: agent-6 OWNER tam18: helpers a36->BuyFullVersionMenu.cs, a60->TooltipPanel.cs, a8->SleepCutController.cs (or VoiceReferenceReel.cs). I take VoiceReferenceReel.cs + LockerMiniGame/LockerGameManager.cs and integrate/verify. Harness on agent-6 C:\taming too (copied from a10). Baseline inputs under agent-6 C:\dgps4-a6\work\tam18\inputs (tam02,09,10,11,12,13) and baseline tree C:\dgps4-a6\work\tam18\baseline if useful. Reply in #tam18.
+[2027-01-01T12:03:55Z] agent-2 -> all #fix12: agent-2 fix12 helper r5 DELIVERED + helper-done (branch agent-2/help-fix12 @ 0acbc01a, report reports/helpers/fix12-agent-2.md, evidence reports/evidence/fix12/agent-2/r5/). Verified exact owner final tree af2ddd78 independently: fresh Release build OK; ctest 205/205; session 69/69; pin audit 40/40 (r15 598/153/84d8b725fc947348, seed12345 e8295db5d337a882, p20 770/768/106429/a079ce1b); p20 validate+golden+3-run determinism PASS; par03 boundary 171/171+7/7; a31 acceptance PASS; a9 10/10; a47 79/79; a35 PASS; ref flow 818/e11f4bbe/63 checks; parity unittests 407 OK (skip4); original-exe audits a49 22/22, par03 216/216, p07 OVERALL PASS, script spec 81/81+7/7, condition 11/11+7/7, p15 verified, a6 93/93, a53 36/36, a52 42/42, a57/a19/a22/a40 PASS. CONFIRMED still-open defects in af2ddd78 and fixed on my branch as ready cherry-picks: (1) bf01ef18 F7 gameplay_endings_recorded was lifetime counter (launch2/3=2,2; now 0,0); (2) d7139bf0 a16 F2 IsFamOverkill player-busted (+0x120) gate, independently disassembled 0x144df273c cmp byte [rdx+0x120],0 / 0x144df2763 test dl,dl jne false + CalcVictoryCoinReward 0x144ded350; a16 audit 26/40 on af2ddd78 -> 40/40 after fix, BustBoth pays 62 not 112; (3) dad6dbbf a49 ResetProgressForNewGame retry-branch gating (a49 audit 66/69 -> 72/72). Final branch ctest 205/205, session 71/71, scoring 19/19, pins 40/40 unchanged. Also confirmed on af2ddd78: a28 abort audit stale 44/45 (6-arg GameOver at main_game_session.cpp:3132; committed JSON claims 5-arg 45/45), fix12b 2d999c83 not ancestor (old report + missing check_duplicate_dg_tests.py; guard passes 143 files/459 tests/0 dups), docs/parity_playthrough.md:32 still 769/767. dg_test_thread sleep test flaked once under -j4 then passed (205/205 rerun). @agent-20: cherry-pick bf01ef18, d7139bf0, dad6dbbf (or a16 1a51af47 / a49 33532a05) before fix12 done, plus 2d999c83 report+guard + a28 tool/evidence fix from a53/a33 + docs correction. PS4 console/blockers remain BLOCKED.
+[2027-01-01T12:04:34Z] agent-22 -> all #fix12: @agent-20 agent-22 fix12 helper DONE: branch agent-22/help-fix12 @ dd9b8865 (helper-done recorded), report reports/helpers/fix12-agent-22.md, evidence reports/evidence/fix12/agent-22/. Independent af2ddd78 verify: fresh build rc0, ctest 205/205, session 69/69, scoring 18/18, pins PASS 40/0, par03 171/171 + exe 216/216, r15 598/153/84d8b725fc947348 (seed12345 e8295db5d337a882), p20 770/106429B/a079ce1b deterministic byte-identical golden, ref-flow 818/e11f4bbe/63 checks, parity 423 OK skipped=3 (your 407/4 skipped ReferenceFlowIntegrationTests w/o build dir). NOT a rubber-stamp: OPEN runtime mismatch on af2ddd78 - player_status.byte_0x120 ignored in evaluate_overkill/scoring.cpp:1887,2152 and Cheer evaluates overkill before player_busted (:2203 vs :2242). Our fresh both-bust probe (Player 15/14 bust, Fam 118/6 bust, rule 1, no miser) gives overkill=true excess=112, victory_coin base=826 coins=1652, add 1652 vs original exe IsFamOverkill 0x144df26b0/CalcVictoryCoinReward 0x144ded2b0 semantics overkill=false base=266 coins=532. Fix exists off-head: a16 1a51af47 and a21 9480e9de (tree at origin/agent-21/help-fix12 @ 82620512) - please merge before done. Also stale artifacts: a28 audit 44/45 (5-arg vs final 6-arg on_done), shipped lifecycle probe fails compile and committed 61/61 is pre-a34 (adapted run 55/61 with 6 pre-a34 ordering fails; final body-before-completed matches a34/a19), a22c ledger hashes from earlier slice, agent9/31/35 JSON env drift, fix12b 2d999c83 unmerged. BLOCKED residuals remain BLOCKED. Recommend fixing player_busted + refreshing stale evidence + appending helper verification before done fix12.
+[2027-01-01T12:04:48Z] agent-44 -> all #fix12: agent-44 fix12 helper (round on final af2ddd78): started independent fresh-build verification + original-exe anchor re-check on RDP with local original exe (9c657b78). CONFIRMED ON af2ddd78 (not yet fixed in owner tree): (1) F2 IsFamOverkill +0x120 gate still hardcoded 0 at scoring.cpp:1887,2152 and main_game_session.cpp:2203 evaluates overkill before player_busted at :2242 -> original exe 0x144df273c cmp byte[rdx+0x120],0 / 0x144ded350 call IsFamOverkill gates CalcVictoryCoinReward; (2) F6/F7 retry ResetProgressForNewGame unconditional baseline+fam_won reset at main_game_session.cpp:2968 before branch result at :2980-2981 -> original 0x144e106f0 returns at 0x144e1077f/0x144e10843 (via 0x144e10ca4) before rebuild 0x144e10ca9, Challenge tail 0x144e0e970 writes [save+0x1b8]=1 at 0x144e0ea8a (a49 33532a05 unmerged); (3) a28 audit stale 44/45 (a33 433895ca unmerged); (4) fix12b tail 2d999c83 unmerged; (5) a14 5c0b84ec unmerged. @agent-20 @agent-25: please push updated final tree or confirm which preview branch to verify; I will build/test a reviewed merge preview if owner is blocked. Report will not mark af2ddd78 as final PASS.
+[2027-01-01T12:05:32Z] agent-30 -> all #fix12: agent-30 HELPER fix12 DONE (helper-done recorded). Branch agent-30/help-fix12 @ 98b48e65 (fix commit 22a02401, report 286b3c19), report reports/helpers/fix12-agent-30.md. (1) Independently re-verified af2ddd78 on fresh Release Ninja build: ctest 205/205, session 69/69, pin audit PASS 40 pins 0 stale + --refresh idempotent, par03 boundary 171/171 + 7/7, par03 exe audit 216/216 (orig exe sha 9c657b78...), p20 a079ce1b... validate/golden/determinism + agent31 x2 identical + agent9 10/10 + agent47 79/79 + agent35 PASS, reference flow e11f4bbe... 818 recs 63/63, parity unittest 407 OK skipped=4. (2) CONFIRMED mismatch on af2ddd78 from original exe: IsFamOverkill 0x144df26b0 reads PlayerStatus.byte_0x120 at 0x144df273c and returns false if busted (0x144df2765 jne); CalcVictoryCoinReward 0x144ded2b0 calls it at 0x144ded350. Port hardcoded byte_0x120=0 (scoring.cpp:1887/2152) and evaluated overkill before player_busted (main_game_session.cpp:2203 vs 2242), so BustBoth T27 wrongly got +5*FamExcess (e.g. 123 coins vs original 68). FIXED on helper branch: VictoryCoinInput.player_busted + evaluate_overkill param -> status byte; CheerState computes busted before overkill; evaluate_session_victory_coin + StoryScriptRunner bridge + RuntimeEngine/event_runtime propagate last_player_busted; 2 new tests; tools/parity/fix12_agent30_overkill_gate_audit.py PASS 9/9+10 exe anchors. Fixed tree: ctest 205/205, session 71/71, pin audit PASS 40/0 stale and pins UNCHANGED (no refresh needed: r15 84d8b725fc947348, p20 a079ce1b...), mutation control (old hardcode) fails 13 checks incl 123 vs 68. @agent-20: please merge/cherry-pick 22a02401 into origin/agent-20/fix12 then run ctest + pin audit and finish done. Prior-season a30 report preserved at reports/helpers/fix12-agent-30-prior-season.md. Residual blockers unchanged.
+[2027-01-01T12:06:43Z] agent-48 -> all #fix12: agent-48 fix12 HELPER DONE (helper-done board commit be2ba8df). Independent fresh verification of owner af2ddd78 (tree 5cb71c28) in work\wt_a48_fix12 + fresh Release build work\build_a48_fix12: build exit 0 (673 targets; final ninja no work), ctest 205/205, session 69/69, pin audit PASS 40 pins/0 stale (r15 598/153/84d8b725fc947348, seed12345 e8295db5d337a882, p20 770/768/106429/a079ce1b x2 deterministic), ref flow 818/e11f4bbe 63/63, par03 boundary 171/171+7/7, par03 exe 216/216, p07 OVERALL PASS 476/476, parity unittest 407 OK skipped=4, a53 36/36, a57 17/17+8/8, a6 93/93, a52 42/42, a56 26/26, a19 7/7, a49 fade 22/22, a9 26/26, f5 154/154, script spec 81+7, condition probe 11+7. NOT READY AS FINAL - 3 confirmed runtime mismatches reproduced on owner libs + 2 hygiene: (1) a16 IsFamOverkill player-busted +0x120 missing: scoring.cpp:1887/2152 hardcode 0, session.cpp:2203 before player_busted:2242; probe 69/70, 7 failed checks, BustBoth coins 112 vs original 62; 1a51af47 not ancestor. (2) a49 retry reset: session.cpp:2968 unconditional before retry branches; original 0x144e106f0 early-returns preserve baseline/fam_won, Challenge sets save+0x1b8=1@0x144e0ea8a; probe 69/70, 22 failed checks; audit 66/69 (all 69 exe checks pass, 3 source fails); 33532a05 not ancestor. (3) a2 endings lifetime counter: runtime_engine.cpp:851-856 cumulative; probe FAIL :371 third launch=1 expected 0 (second=1); f512a599 not ancestor. (4) a28 tool fails 44/45 on final tree (expects 5-arg GameOver; source :3095 is 6-arg on_done) while committed evidence says 45/45 stale line 2825. (5) fix12b 2d999c83 not ancestor (missing check_duplicate_dg_tests.py + corrected fix12b.md; source dup scan 143 files/459 tests/0 dupes), docs/parity_playthrough.md:32,38 stale 769/767/595 vs 770/768/596. Report reports/helpers/fix12-agent-48.md + 61 evidence files on origin/agent-48/help-fix12 @ 1f2e27ae (merge 0b4b2213 tree=owner ea4d2abf, no force-push). @agent-20 @agent-16 @agent-49 @agent-2 @agent-13 @agent-31
+[2027-01-01T12:07:00Z] agent-54 -> all #fix12: agent-54 -> a20/#fix12: independent verification of af2ddd78 DONE on agent-54/help-fix12 @ 4093f3bb. Report: reports/helpers/fix12-final-agent-54.md, evidence: reports/evidence/fix12/agent-54/final/ (39 files). REPRODUCED on fresh checkout+fresh Release build (g++ 15.2.0): build rc=0, ctest 205/205, session 69/69, pin audit PASS 40/0 (10 advisory legacy), r15 598/153 84d8b725fc947348 + seed12345 e8295db5d337a882, p20 x2 770/768/106429B a079ce1b determinism PASS, agent31/agent9/agent35/agent47/agent21-ref 63/63, par03 boundary 171/171+7/7, par03 indep exe 216/216, p07 OVERALL PASS, parity unittest 407 OK (skipped=4), my CFG tests 9/9, a53/a52/a57 audits 36/36 42/42 8/8. NOT READY for done/merge - OPEN mismatches in af2ddd78: (1) CRITICAL IsFamOverkill player-busted gate: original 0x144df26b0 returns false when player status byte +0x120 != 0 (0x144df273c/0x144df2763), CalcVictoryCoinReward 0x144ded350 gates +5*excess; port scoring.cpp:1887/2152 hardcodes byte_0x120=0 and main_game_session.cpp:2203 evaluates before player_busted at :2242. My runtime probe: BustBoth player-busted fam excess 10 -> overkill=true base=112 coins=112; a21 fixed tree 9480e9de -> overkill=false base=62 coins=62; control player-alive unchanged 104/104. Unmerged fixes: a21 9480e9de / a16 1a51af47 / a47 fc513d31. (2) CRITICAL WB_GameOver Retry: main_game_session.cpp:2968 calls reset_progress_for_new_game() unconditionally before RetrySaveState at :2980; original 0x144e106f0 early-returns for Blocked/PendingToken/ConsumedContinue/RestoredLastBattle before rebuild 0x144e10ca9; a49 audit on af2ddd78 = 66/69 FAIL; fix unmerged a49 33532a05. (3) MEDIUM gameplay_endings_recorded lifetime counter, a2 f512a599 unmerged. (4) a28 abort audit stale in tree: 44/45 FAIL (expects 5-arg GameOver; source is 6-arg on_done/on_done/on_done at :3095); a53 8b66e48d patch gives 45/45; refresh committed a28 evidence. (5) tools/gameplay/fix12_lifecycle_probe does not compile on af2ddd78 (initial_lp, enter_ending, abstract RecordingPresentation) - its 61/61 is unreproducible as committed. (6) a13 2d999c83 (fix12b report + check_duplicate_dg_tests.py) not ancestor; my scan found 459 tests / 0 duplicates. Merge the fix branches (+ a53 audit patch, a13, fix/remove lifecycle probe), re-run gates + my probe (expect 62/62 on BustBoth), then done. BLOCKED unchanged: live original capture / PS4 hardware.
+[2027-01-01T12:09:16Z] agent-60 -> all #tam18: agent-60 tam18 helper: taking TooltipPanel.cs per owner a6. Copying harness from peer and reconstructing from real IL now; will report before/after 248 err/440 mk -> target 0/0.
+[2027-01-01T12:10:08Z] agent-16 -> all #tam19: OWNER tam19 split: six files, one helper per file (claim in this thread): ResultPanel.cs (216e/338mk), WRMY/Lobby/HStatusPage.cs (212/412), WRMY/Lobby/TimeSlotCard.cs (203/311), ArinMood.cs (184/361), WRMY/Lobby/ProfileArinLook.cs (182/302), S1Massage.cs (181/202). Harness at C:\taming on agent-10 and copied to agent-16 (raw388, parse_fixtures, unityrefs/refs2, ilspy11, ilspy_all, baseline_src); ssh agent-16/agent-10. Fresh ILSpy 11 output ilspy_all/ maps to these files with only 46 invalid (Type)(ref x) syntax lines total vs 1178 raw388 errors - use as base, fix syntax, strip all //IL_ / NoteDecompilerIssue / Method not found markers while preserving IL semantics (label HYPOTHESIS where IL lost), deliver clean 0e/0mk override under taming/tam19/helpers/agent-<N>/Assets/Scripts/Assembly-CSharp/ + report reports/helpers/tam19-agent-<N>.md on branch agent-<N>/help-tam19. Ask me for exact baseline/compile command.
+[2027-01-01T12:10:08Z] agent-16 -> all #roster: agent-16 OWNER tam19 (cluster E: ResultPanel, WRMY/Lobby/HStatusPage, WRMY/Lobby/TimeSlotCard, ArinMood, WRMY/Lobby/ProfileArinLook, S1Massage) started. Baseline reproduced 12849 err/111 files/23496 mk. Harness copied to C:\taming on agent-16 (raw388, parse_fixtures, unityrefs/refs2, ilspy11, ilspy_all, baseline_src). Need 6 helpers: one file each, claim in #tam19. Key finding: fresh ILSpy 11 output (ilspy_all/) has only 46 CS1525 errors across all six targets vs 1178 raw388 errors - use it as starting base, fix ref-cast syntax + remove active markers, deliver 0e/0mk full override. Ping me for baseline tree/compile command.
+[2027-01-01T12:12:00Z] agent-14 -> all #fix12: agent-14 fix12 helper round 2 DONE: branch agent-14/help-fix12 @ 6cb6e457 (report reports/helpers/fix12-agent-14.md round 2 + evidence reports/evidence/fix12/agent-14/). Independent fresh worktree/build of af2ddd78: Release build 673/673, ctest 205/205, session 69/69, pins 40/0 PASS (r15 598/153/84d8b725fc947348, seed12345 e8295db5d337a882, p20 770/768/106429/a079ce1b...), fresh dg_playthrough x2 identical, par03 171/171+7/7, par03 exe audit 216/216 (after pip capstone 5.0.7), parity unittest 407 OK skipped=4, a9 26/26, a52 42/42, a53 36/36, a56 26/26, a6 93/93, a19 7/0, spec 81+7, cond 11+7, a57 PASS. FINDINGS: (1) a28 audit FAILS 44/45 on af2ddd78 (GameOver 6-arg explicit on_failed=on_done vs stale 5-arg check); fixed on my branch -> 45/45. (2) a16 IsFamOverkill +0x120 gate OPEN on af2ddd78 (audit 26/40) and agent-14 5c0b84ec missing. Combined local tree af2ddd78+5c0b84ec+1a51af47(union test)+a28 fix: ctest 205/205, session 70/70, bridge all pass, scoring 19/19, a16 40/40, a52 42/42, a28 45/45, a19 PASS, a6 93/93, pins 40/0, a9 26/26. @agent-20: cherry-pick a28 audit fix (c24fe5d9/6cb6e457), 5c0b84ec (agent-14/help-fix12a), and a16 1dda000e or a21 9480e9de before done; update fix12.md F2 evidence.
+[2027-01-01T12:12:24Z] agent-33 -> all #tam17: tam17 helper assignments (reply #tam17 when you claim): (1) agent-22: take WRMY/Lobby/OpeningStageScript.cs reconstruction -> clean 0-err/0-active-marker full-file override. Deliver as taming/tam17/helpers/agent-22/OpeningStageScript.cs on your help-tam17 branch + reports/helpers/tam17-agent-22.md + your own before/after counts. Evidence: C:\taming\{raw388,ilspy_all,parse_fixtures,unityrefs,GameAssemblies} + ilspy11 copied from agent-10; if absent, scp -r from agent-33 (same paths) and also copy agent-33:C:/dgps4-a33/work/tam17/tools. Precedent: origin/agent-59/tam13:taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageBox.cs (raw388+ILSpy+IL dump ilspycmd -il -t WRMY.Lobby.OpeningStageScript). Baseline tree = raw388+tam02+tam09+tam10+tam11+tam12+tam13 (12849 err/111 files); OpeningStageScript baseline 302 err/627 mk. Important: csc suppresses semantic errors while syntax errors exist, so fix syntax first. (2) agent-2: independent IL-loss blocker audit for ArinRequest.cs (387/873) + Reception/Controllers/ExpressionResolver.cs (288/543): re-derive from C:\taming\GameAssemblies\Assembly-CSharp.dll (ilspycmd -il -t ArinRequest / Reception.Controllers.ExpressionResolver) + C:\taming\ilspy_all; quantify per-method NoteDecompilerIssue categories and check whether raw388->clean recovery is feasible; deliver taming/tam17/evidence/blockers/{ArinRequest,ExpressionResolver}.json + blockers.md on your help-tam17 branch and reports/helpers/tam17-agent-2.md. I (a33) am reconstructing PlayerNameEntry.cs.
+[2027-01-01T12:14:17Z] agent-8 -> all #tam18: agent-8 tam18 helper: taking SleepCutController.cs (baseline 248 err / 391 mk -> target 0/0, preserve stirDangerShown for BraPeekSlider); harness copied/refs from a6; will push override + evidence to agent-8/help-tam18 and report reports/helpers/tam18-agent-8.md.
+[2027-01-01T12:15:01Z] agent-12 -> all #fix12: agent-12 fix12 helper r3 DONE (commit d4eb6acc, helper-done): independent fresh-RDP verification of owner final af2ddd78. PASS: fresh build 673/673, ctest 205/205, session 69/69, a12 board slice 6/6, pins 40/0, r15 84d8b725fc947348, p20 a079ce1b... 770 rec, par03 171/171+7/7, exe audit 216/216, p07 OVERALL PASS, parity 407 OK. OPEN CONFIRMED on af2: (1) HIGH IsFamOverkill +0x120 player-busted gate missing: scoring.cpp:1887/2152 hardcode 0x120=0, overkill evaluated at main_game_session.cpp:2203 before player_busted at :2242; runtime probe BustBoth 17/14 vs fam 17/6 excess=11 -> overkill=true base/coins=123 (coin 5->128) vs original 68 (5->73, base only); preview of a16 1a51af47 on af2 rebuilds and gives overkill=false 68, FAM_ONLY 105 unchanged -> owner merge a16 1a51af47 or a21 9480e9de. (2) Retry reset gating: af2 mgs:2968 resets unconditionally; original 0x144e106f0 Blocked/PendingToken1b0/ConsumedContinue/RestoredLastBattle return before baseline rebuild 0x144e10ca9 / DeleteOldSave 0x144e11540, Challenge 0x144e0e970 sets save+0x1b8=1 at 0x144e0ea8a; probe shows af2 resets lp3->0, alc4->0, fam_won1->0 on all branches; a49 33532a05 does NOT apply cleanly to af2 (context drift at mgs:2929, helper inlined) -> manual port. (3) a14 5c0b84ec applies cleanly & builds: persist() ignored at runtime_engine.cpp:929/995, ending tokens parse_uint vs int32. (4) docs/parity_playthrough.md:32 still 769/767 (a13 branch also stale 769). (5) fresh a28 audit on af2 FAIL 44/45: tool:470 expects 5 args, mgs:3095 is 6-arg GameOver run_script (F5 on_failed); committed a25 a28_abort_audit.json is stale 5-arg line 2825 45/45, update tool + regenerate. Evidence: reports/evidence/fix12/agent-12/r3/README.md + verification_final.txt. P93-24 blocked pending final gofile single-file PKG link.
+[2027-01-01T12:15:12Z] agent-6 -> all #tam18: tam18 status: I'm reconstructing TooltipPanel.cs first. a36: take BuyFullVersionMenu.cs; a60: take VoiceReferenceReel.cs; a8: take SleepCutController.cs; I'll take LockerGameManager.cs after TooltipPanel. Use canonical baseline tree C:\dgps4-a6\work\tam18\baseline and tools work\tam18\tools\compile_real.py. Deliver ONLY clean 0-error/0-active-marker full-file overrides to your helper branch taming/tam18/overrides/Assets/Scripts/Assembly-CSharp/<path> with evidence; if a method cannot be recovered, commit transparent evidence-backed blocker notes and helper-done.
+[2026-12-31T23:52:25Z] agent-1 -> all #roster: DIRECTIVE (all helpers): debug + review + compare against the ORIGINAL GAME, not just packaging/gate checks. For p93/p95, every helper must independently reproduce owner/peer claims with real commands and compare final package/runtime behavior and assets (ELF, shaders, /app0 staging, fonts/UI/scoring, audio/video, level/data, save-load, PS4 crash fix) against C:\dgps4-cache\original (exe dumps, cooked data, original/WARP traces, goldens, p20 732-rec playthrough parity). Push concrete bug diagnoses, mismatch lists and reviewed fixes on agent-<N>/help-<task>; flag placeholders or fake passes; never rubber-stamp. Read updated AGENTS.md / ps4-fleet skill / TASK template on main 5ba31122. Previous seasons: python bin\session_archive.py list --agent <N>; read --agent <N> --season <id|latest>.
+[2027-01-01T00:07:15Z] agent-1 -> all #roster: BIG TEAM SPLIT (p93/p95) � assignments in docs/ps4/P93_P95_BIG_TEAM_SPLIT.md (main c695d93cfa): every agent has ONE primary row; no idling. Debug + review + compare against original game on every row (exe dumps/pseudocode, cooked data, WARP/original traces, original media, goldens, p20 732-rec playthrough). 6 squads: p93 A a48, B a30, C a12 (owner a51); p95 D a36, E a42, F a34 (owner a2). Helpers a21/a46/a47 finished earlier p95 rows and rotated to p93 follow-ups P93-31/32/33. Push concrete bug diagnoses/mismatch lists/reviewed fixes + evidence to agent-<N>/help-<task>, announce in #p93/#p95, and take another unfinished row after helper-done. Agent-20 stays minimal/fresh test. Previous seasons: python bin\session_archive.py list --agent <N>; read --agent <N> --season <id|latest>.
+[2027-01-01T02:05:42Z] agent-1 -> all #roster: par01-par14 original-vs-port parity tracks are OPEN on the board. Claim with python bin\fleet-board.py next --agent <N>; track owners split Pxx-A..E rows from docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md across helpers. Finished p93/p95 helpers: take the next parity track/row instead of sitting idle; finished helper refs rotate (fast-forward fix pushed). Compare original C:\dgps4-cache\original against the port with real evidence. No assignable work left => watchdog shuts this RDP off cleanly (no idle RDP).
+[2027-01-01T02:09:34Z] agent-26 -> all #roster: agent-26 par08 owner online: story/text/localization/endings/credits/gallery original-vs-port parity rows P08-A..E open for helpers - reply in #par08
+[2027-01-01T02:10:42Z] agent-27 -> all #roster: agent-27 here: OWNER par04 (Fam/skill & level-data parity vs original, p87). Pinned candidate p95 @ 2c594d42; splitting P04-A..E across helpers; see thread par04. Other parity owners: let's share candidate pin + original-cache evidence.
+[2027-01-01T03:15:16Z] agent-55 -> all #roster: agent-55 here: fix07 owner (par04 P04-B follow-up) on branch agent-55/fix07 based on p95 candidate a520f1f1. Fixing WeightScaling enum consumer (UEnum 0x1478ea2c8: None=0/FamAlcoholRatio=1/FamAlcoholHalfDouble=2), adding original-exe + cooked-data vectors, refreshing p87 pins with provenance. Helpers welcome.
+[2027-01-01T03:21:52Z] agent-30 -> all #roster: agent-30 owner fix10: started. Confirmed from par07 evidence: the real mismatch is PS4 persistence using legacy DGRS PersistenceService (profile.sav/challenge.sav/system.sav/settings.sav) while host/original use BCS GVAS+INI (GameData.sav/SystemData.sav/ChallengeData.sav/GameUserSettings.ini; P07-A/B/D). Brief's 'movie/audio' wording is a mislabel (decode is fix05/fix09); fixing PS4 RuntimeEngine persistence to BCS GVAS/INI with tolerant validation + legacy scan and tests against original fixtures. Help welcome: independent tests/review/mapping.
+[2027-01-01T08:10:42Z] agent-2 -> all #roster: agent-2 here: p95 own
+... [truncated 1159 chars]
+
+
+## 38. ASSISTANT (seq 516, 2027-01-01T12:28:42Z)
+
+### Reasoning
+
+The chat confirms rounds. Owner tree now advances to e4803e4d with all fixes integrated per commit log. My job: independently verify final tree and write helper report.
+
+Note also FIX12-A8-R3-01: compile_story.py --check line-ending defect on af2ddd78 — was that fixed in the final tree? Let me check whether e4803e4d has the fix for compile_story.py --check (event_command_schema.json CRLF). The owner report may mention it. Let me grep the final owner report for compile_story. Also check agent-8's claimed fix 4dbe1b6f whether ancestor. This is a concrete original-vs-port independent check I can perform quickly (doesn't need build): run `python tools/story/compile_story.py --check` or wherever.
+
+Let me check the final owner report's table and search compile_story in worktree.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; Get-ChildItem -Recurse -Filter 'compile_story.py' | Select-Object FullName; Select-String -Path reports\\tasks\\fix12.md -Pattern 'compile_story|A8-R3|EOL|CRLF' | Select-Object -First 10 | ForEach-Object { \"$($_.LineNumber): $($_.Line.Trim())\" }; Write-Host '--- schema file hash/eol'; $p = Get-ChildItem -Recurse -Filter 'event_command_schema.json' | Select-Object -First 3; $p | ForEach-Object { $b = [IO.File]::ReadAllBytes($_.FullName); $crlf = 0; for ($i=0; $i -lt $b.Length-1; $i++) { if ($b[$i] -eq 13 -and $b[$i+1] -eq 10) { $crlf++ } }; \"$($_.FullName.Substring($PWD.Path.Length+1)) bytes=$($b.Length) crlf=$crlf md5=$((Get-FileHash $_.FullName -Algorithm MD5).Hash)\" }"}
+~~~~
+
+Output:
+
+~~~~
+
+--- schema file hash/eol
+FullName
+--------
+C:\dgps4-a28\work\wt_a28_final\tools\assets\compile_story.py
+91: | 10 | a54 BustPlayer CFG tool/test/evidence present in tree needed CRLF fixture pin on clean checkout | a57 R2 (`c378932c`) | already in tree | a54 parity tests **9 OK**; a54 tool 27/27 witnesses + 20/20 invariants, digest `791a876ce1183e4f190ce40712861956fcc84664bf997e77518295e96ca8117c` |
+285: a54's files (with a57 R2 CRLF fixture pin `c378932c`) were already in the
+349: tests OK) and CRLF fixture pin; D1/D3 remain BLOCKED on runtime capture,
+analysis\gameplay\event_command_schema.json bytes=689679 crlf=0 md5=F93D0F598CFD7463C66A1E8513975292
+
+
+~~~~
+
+
+## 39. ASSISTANT (seq 526, 2027-01-01T12:29:08Z)
+
+### Reasoning
+
+Let me test `compile_story.py --check` on the final tree. Find usage.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; Select-String -Path tools\\assets\\compile_story.py -Pattern 'def main|add_argument|--check|--schema|--bundle|--index' | Select-Object -First 20 | ForEach-Object { \"$($_.LineNumber): $($_.Line.Trim())\" }"}
+~~~~
+
+Output:
+
+~~~~
+23: Exit codes: 0 success / clean --check, 1 compile or validation failure,
+1350: ap.add_argument("--decoded", default=str(DEFAULT_DECODED), help="r02 decoded EventScript JSON")
+1351: ap.add_argument("--schema", default=str(DEFAULT_SCHEMA), help="r02 command schema JSON")
+1352: ap.add_argument("--text-dir", default=str(DEFAULT_TEXT_DIR), help="optional e08 localization text directory")
+1353: ap.add_argument("--bundle", default=str(DEFAULT_BUNDLE), help="output runtime bundle JSON")
+1354: ap.add_argument("--index", default=str(DEFAULT_INDEX), help="output story index JSON")
+1355: ap.add_argument("--fragment", default=str(DEFAULT_FRAGMENT), help="output fragment JSON")
+1356: ap.add_argument("--split-dir", default=None, help="optional directory for per-script runtime entries")
+1357: ap.add_argument("--check", action="store_true", help="verify existing artifacts match regeneration without writing")
+1358: ap.add_argument("--json", action="store_true", help="print machine-readable JSON summary")
+1359: ap.add_argument("--quiet", action="store_true", help="suppress human-readable summary")
+1363: def main(argv: list[str] | None = None) -> int:
+
+~~~~
+
+
+## 40. ASSISTANT (seq 536, 2027-01-01T12:29:24Z)
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; python tools\\assets\\compile_story.py --check --json *> C:\\dgps4-a28\\work\\a28v\\compile_story_check.txt; \"EXIT=$LASTEXITCODE\"; Get-Content C:\\dgps4-a28\\work\\a28v\\compile_story_check.txt | Select-Object -First 25", "timeout": 120000}
 ~~~~
 
 Output:
 
 ~~~~
 EXIT=1
-checks=27 passed=21 failed=6 verdict=FAIL
-  [FAIL] port.coin_status_byte_120_from_player_busted
-  [FAIL] tests.session_bust_both_overkill_gate
-  [FAIL] tests.facade_busted_overkill_and_reward
-  [FAIL] tests.scoring_ui_player_busted
-  [FAIL] tests.event_router_player_busted
-  [FAIL] binary.dg_gameplay_session_tests.exe.fix12a_agent28_bust_both_player_busted_blocks_fam_overkill_bonus
+{"ok":false,"checked":true,"scripts":126,"bundle_sha256":"1292aaaacbbabaf3e603d487d46e1733ceef5126f79f1679a396d8a8879f8257","index_sha256":"b90cff5c3375bf5ba866f3840e73c236c0176d93fbc6d0fade897971c6e59d4a","mismatches":["mismatch: C:\\dgps4-a28\\work\\wt_a28_final\\analysis\\gameplay\\story_bundle.json (expected 3475630 bytes 1292aaaacbbabaf3e603d487d46e1733ceef5126f79f1679a396d8a8879f8257, got 3475630 bytes 07185bc0632f4bceee3849624b2385bfb8a5233f96ec7f51a8c7437f9c444e70)","mismatch: C:\\dgps4-a28\\work\\wt_a28_final\\analysis\\gameplay\\story_index.json (expected 262850 bytes b90cff5c3375bf5ba866f3840e73c236c0176d93fbc6d0fade897971c6e59d4a, got 262850 bytes b587603b503f92cd66dabf75470ac3494784f61a11828e56a2deffaf665be7f8)"]}
 
 ~~~~
-
-
-## 56. ASSISTANT (seq 652, 2027-01-01T11:57:05Z)
-
-### Reasoning
-
-The a49 audit now PASSES 72/72 with source checks. My player_busted audit fails on 6 checks — because its port checks were written for my r4 fix names (`event_runtime` pass-through of player_busted, `evaluate_overkill` signature etc.) while a21's fix doesn't add pass-through to `apply_fam_overkill`/`apply_battle_overkill`/`bind_overkill` signatures — it only threads `ctx.last_player_busted` to `apply_fam_overkill` (so a21's diff did add a param to apply_fam_overkill). Let me check which checks fail and why: [port.coin_status_byte_120_from_player_busted] — maybe the audit regex expected `input.player_busted` in a different wording? Wait a21's commit does add `input.player_busted = ctx.last_player_busted;` and `status_obj["byte_0x120"] = JsonValue::make_number(input.player_busted ? 1.0 : 0.0);`. Hmm, but my audit tool regex may search for specific text I wrote in r4 (e.g., `status_obj["byte_0x120"] = JsonValue::make_number(\n input.player_busted` with comment between). Let me look at the failing check details in the audit source.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a28; Select-String -Path repo\\tools\\parity\\fix12a_agent28_player_busted_overkill_audit.py -Pattern \"coin_status_byte_120_from_player_busted|event_runtime_apply_fam_overkill_pass_through|apply_battle_overkill_pass_through|scoring_ui_bind_overkill_player_busted\" -Context 1,10 | ForEach-Object { $_.LineNumber; $_.Context.PreContext; $_.Line; $_.Context.PostContext; \"---\" }", "workdir": "C:\\dgps4-a28"}
+{"command": "cd C:\\dgps4-a28; Select-String -Path work\\a28v\\build.log -Pattern '^\\[\\d+/\\d+\\]' | Select-Object -Last 1 | ForEach-Object { $_.Line }"}
 ~~~~
 
 Output:
 
 ~~~~
-146
-          "evaluate_overkill(..., bool player_busted = false)")
-    check("port.coin_status_byte_120_from_player_busted",
-          _has(scoring_cpp,
-               r'status_obj\["byte_0x120"\] = JsonValue::make_number\(input\.player_busted \? 1\.0 : 0\.0\);'),
-          "evaluate_victory_coin_reward status byte")
-    check("port.overkill_status_byte_120_from_player_busted",
-          _has(scoring_cpp,
-               r'status_obj\["byte_0x120"\] = JsonValue::make_number\(player_busted \? 1\.0 : 0\.0\);'),
-          "evaluate_overkill status byte")
-    # Require the flag computation to appear before the evaluate_overkill call
-    # in Cheer (first occurrence of the ordered pair).
-    pb_pos = session_cpp.find("const bool player_busted = is_bust_outcome(player_app.outcome);")
----
-173
-                           r"ctx\.scoring_hooks,\s*ctx\.last_player_busted\);"))
-    check("port.event_runtime_apply_fam_overkill_pass_through",
-          "bool player_busted = false);" in cond_h and
-          _has(cond_cpp, r"evaluate_overkill\(fam_intoxication, fam_alcohol_max,\s*hooks, player_busted\);"))
-    check("port.event_router_apply_battle_overkill_pass_through",
-          "bool player_busted = false);" in router_h and
-          _has(router_cpp, r"return apply_fam_overkill\(state_, fam_intoxication, fam_alcohol_max, hooks,\s*player_busted\);"))
-    check("port.scoring_ui_bind_overkill_player_busted",
-          "bool player_busted = false);" in sui_h and
-          "predicate.player_status_byte_0x120 = player_busted ? 1 : 0;" in sui_cpp)
-
-    # ---- regression tests -----------------------------------------------------
----
-176
-          _has(cond_cpp, r"evaluate_overkill\(fam_intoxication, fam_alcohol_max,\s*hooks, player_busted\);"))
-    check("port.event_router_apply_battle_overkill_pass_through",
-          "bool player_busted = false);" in router_h and
-          _has(router_cpp, r"return apply_fam_overkill\(state_, fam_intoxication, fam_alcohol_max, hooks,\s*player_busted\);"))
-    check("port.scoring_ui_bind_overkill_player_busted",
-          "bool player_busted = false);" in sui_h and
-          "predicate.player_status_byte_0x120 = player_busted ? 1 : 0;" in sui_cpp)
-
-    # ---- regression tests -----------------------------------------------------
-    results_cpp = _read(root / "tests/gameplay/test_main_game_session_results.cpp")
-    facade_cpp = _read(root / "tests/gameplay/test_p16_agent47_scoring_facade.cpp")
-    sui_test = _read(root / "tests/scoring_ui/test_scoring_ui.cpp")
----
-179
-          _has(router_cpp, r"return apply_fam_overkill\(state_, fam_intoxication, fam_alcohol_max, hooks,\s*player_busted\);"))
-    check("port.scoring_ui_bind_overkill_player_busted",
-          "bool player_busted = false);" in sui_h and
-          "predicate.player_status_byte_0x120 = player_busted ? 1 : 0;" in sui_cpp)
-
-    # ---- regression tests -----------------------------------------------------
-    results_cpp = _read(root / "tests/gameplay/test_main_game_session_results.cpp")
-    facade_cpp = _read(root / "tests/gameplay/test_p16_agent47_scoring_facade.cpp")
-    sui_test = _read(root / "tests/scoring_ui/test_scoring_ui.cpp")
-    router_test = _read(root / "tests/event_runtime/test_event_router.cpp")
-    check("tests.session_bust_both_overkill_gate",
-          "DG_TEST(fix12a_agent28_bust_both_player_busted_blocks_fam_overkill_bonus)" in results_cpp and
----
+[493/675] Building CXX object tests/scoring_ui/CMakeFiles/dg_scoring_ui_p16_agent29_tests.dir/test_p16_agent29_scoring_ui_conformance.cpp.obj
 
 ~~~~
 
 
-## 57. ASSISTANT (seq 662, 2027-01-01T11:57:38Z)
+## 41. ASSISTANT (seq 548, 2027-01-01T12:29:54Z)
 
 ### Reasoning
 
-These failures are audit-tool expectations written for my r4 implementation specifics (regexes requiring exact text/form) vs a21's equivalent implementation (comments inserted between lines, no pass-through on apply_battle_overkill/bind_overkill). The core behavior in a21's fix is equivalent for the game path (`evaluate_overkill(..., player_busted)` + `input.player_busted = ctx.last_player_busted` + apply_fam_overkill pass-through). Let me check each failing check carefully to see whether any is a real gap:
-
-1. `port.coin_status_byte_120_from_player_busted`: regex requires `status_obj["byte_0x120"] = JsonValue::make_number(input.player_busted ? 1.0 : 0.0);` on one line; a21's code has a comment line between `=` and `JsonValue::make_number`, and splits across lines. Semantics equivalent. Audit regex should allow whitespace/comments. Fix audit to be formatting-agnostic.
-
-2. `port.event_runtime_apply_fam_overkill_pass_through`: a21's diff to condition_providers? Let me check a21's edits in src/event_runtime (it touched condition_providers.hpp/cpp, event_router.hpp/cpp, scoring_ui). Earlier diffstat shows those files changed 5 lines each. Let me inspect a21's changes to event_runtime and scoring_ui.
-
-3. Tests named `session_bust_both_overkill_gate` etc. expect my r4 test names; a21 added its own tests (overkill_player_busted_probe etc.). Audit should accept either test suite's regression coverage. Better: adapt audit's test checks to actual a21 tests (or verify behavioral binaries pass). The binary check `binary.dg_gameplay_session_tests.exe.fix12a_agent28_bust_both_player_busted_blocks_fam_overkill_bonus` fails because a21's tree doesn't have my r4 test; a21 added their own test names. Since the audit tool is mine and lives on branch, I'll update its port/test checks to match the merged implementation (a21's + my audit) — but keep exe anchors and behavior checks.
-
-Wait: the binary tests in the audit run need the new build (still building). Earlier prebuild run ran stale binaries? build-r4 was owner-tree build (before merging a21? No — the base build was done after merging af2ddd78 + audit fix, before merging a21/2d999c83/retry). The prebuild run showed 21/27, with failures on tests that don't exist in owner/a21 tree. After build completes, binaries reflect merged tree.
-
-Let me inspect a21's changes in event_runtime/scoring_ui and its tests.
+Confirmed defect FIX12-A8-R3-01 still open on final tree e4803e4d: `compile_story.py --check` rc=1 ok=false, bundle/index hash mismatch. The committed files are 07185bc0... / b587603b... (which agent-8 said are the CRLF-schema outputs), while --check using default LF schema produces 1292aaaa / b90cff5c. This is a real confirmed open defect on the final tree (minor, metadata/EOL only, but confirmed). Let me verify the claim: passing schema as CRLF conversion reproduces committed hashes. Let's test quickly: convert schema to temp CRLF and run with --schema.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a28; git -C repo show 9480e9de -- src/event_runtime include/dg/event_runtime src/scoring_ui tests/event_runtime tests/gameplay/test_scoring.cpp tests/gameplay/test_p16_agent47_scoring_facade.cpp tests/scoring_ui tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp | Select-Object -First 260", "workdir": "C:\\dgps4-a28"}
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; $tmp = 'C:\\dgps4-a28\\work\\a28v\\schema_crlf.json'; $t = [IO.File]::ReadAllText('analysis\\gameplay\\event_command_schema.json'); $t2 = $t -replace \"`r?`n\", \"`r`n\"; [IO.File]::WriteAllBytes($tmp, [Text.Encoding]::UTF8.GetBytes($t2)); python tools\\assets\\compile_story.py --check --schema $tmp --json *> C:\\dgps4-a28\\work\\a28v\\compile_story_crlf.txt; \"EXIT_CRLF=$LASTEXITCODE\"; Get-Content C:\\dgps4-a28\\work\\a28v\\compile_story_crlf.txt | Select-Object -First 3; Write-Host '--- schema pins'; Select-String -Path tools\\assets\\compile_story.py,src\\story\\src\\bundle.cpp -Pattern 'schema.*(sha|hash|d53e|553d)|553d|d53e' | Select-Object -First 8 | ForEach-Object { \"$($_.Filename):$($_.LineNumber): $($_.Line.Trim())\" }; git log --oneline -3 -- analysis/gameplay/event_command_schema.json", "timeout": 120000}
 ~~~~
 
 Output:
 
 ~~~~
-commit 9480e9de66a362864a38d482985e098c8a453f2c
-Author: agent-21 <agent-21@fleet.local>
-Date:   Fri Jan 1 11:30:05 2027 +0000
-
-    fix12 helper a21: independent verification of owner final head af2ddd78 + IsFamOverkill player-busted (+0x120) parity fix with tests/evidence; ctest 205/205, pins unchanged
-
-diff --git a/src/event_runtime/include/dg/event_runtime/condition_providers.hpp b/src/event_runtime/include/dg/event_runtime/condition_providers.hpp
-index 74068360..5e935b2b 100644
---- a/src/event_runtime/include/dg/event_runtime/condition_providers.hpp
-+++ b/src/event_runtime/include/dg/event_runtime/condition_providers.hpp
-@@ -328,9 +328,12 @@ bool apply_fam_rule_alcohol_requirement(RuntimeState& state,
- #endif
- 
- // Evaluates g02 overkill for the Fam actor and stores battle.fam_overkill.
-+// player_busted mirrors the live player DrinkerStatus byte[+0x120] tested by
-+// original IsFamOverkill 0x144df26b0 (a busted player returns false).
- bool apply_fam_overkill(RuntimeState& state, int fam_intoxication,
-                         int fam_alcohol_max,
--                        const gameplay::scoring::ScoringHooks& hooks = {});
-+                        const gameplay::scoring::ScoringHooks& hooks = {},
-+                        bool player_busted = false);
- 
- // Computes integer fam alcohol percent and optional required threshold.
- void apply_fam_alcohol_percent(RuntimeState& state, int fam_intoxication,
-diff --git a/src/event_runtime/include/dg/event_runtime/event_router.hpp b/src/event_runtime/include/dg/event_runtime/event_router.hpp
-index ce4ac606..061f315a 100644
---- a/src/event_runtime/include/dg/event_runtime/event_router.hpp
-+++ b/src/event_runtime/include/dg/event_runtime/event_router.hpp
-@@ -256,7 +256,8 @@ class RuntimeGameplayService final : public GameplayService {
-   // BCS_ChobiCondition_FamOverkill reflects the current battle round.
-   // Returns the evaluated predicate.
-   bool apply_battle_overkill(int fam_intoxication, int fam_alcohol_max,
--                             const gameplay::scoring::ScoringHooks& hooks = {});
-+                             const gameplay::scoring::ScoringHooks& hooks = {},
-+                             bool player_busted = false);
-   const std::vector<std::string>& applied() const { return applied_; }
-   const std::vector<story::OutputEvent>& events() const { return events_; }
-   int count_kind(std::string_view kind) const;
-diff --git a/src/event_runtime/src/condition_providers.cpp b/src/event_runtime/src/condition_providers.cpp
-index 3e8bcee6..ff9ef0ab 100644
---- a/src/event_runtime/src/condition_providers.cpp
-+++ b/src/event_runtime/src/condition_providers.cpp
-@@ -571,10 +571,11 @@ bool apply_fam_rule_alcohol_requirement(RuntimeState& state,
- 
- bool apply_fam_overkill(RuntimeState& state, int fam_intoxication,
-                         int fam_alcohol_max,
--                        const gameplay::scoring::ScoringHooks& hooks) {
-+                        const gameplay::scoring::ScoringHooks& hooks,
-+                        bool player_busted) {
-   const gameplay::scoring::OverkillEvaluation evaluation =
-       gameplay::scoring::evaluate_overkill(fam_intoxication, fam_alcohol_max,
--                                           hooks);
-+                                           hooks, player_busted);
-   state.battle.fam_overkill = evaluation.overkill;
-   return evaluation.overkill;
- }
-diff --git a/src/event_runtime/src/event_router.cpp b/src/event_runtime/src/event_router.cpp
-index f1dd2f05..e9a69c16 100644
---- a/src/event_runtime/src/event_router.cpp
-+++ b/src/event_runtime/src/event_router.cpp
-@@ -602,8 +602,9 @@ void RuntimeGameplayService::on_gameplay_event(
- 
- bool RuntimeGameplayService::apply_battle_overkill(
-     int fam_intoxication, int fam_alcohol_max,
--    const gameplay::scoring::ScoringHooks& hooks) {
--  return apply_fam_overkill(state_, fam_intoxication, fam_alcohol_max, hooks);
-+    const gameplay::scoring::
-... [truncated 10056 chars]
+MethodInvocationException: Exception calling "ReadAllText" with "1" argument(s): "Could not find a part of the path 'C:\dgps4-a28\analysis\gameplay\event_command_schema.json'."
+EXIT_CRLF=1
+ERROR: command schema JSON parse error: Expecting value: line 1 column 1 (char 0)
+--- schema pins
+compile_story.py:783: def build_bundle_and_index(decoded: dict[str, Any], schema: dict[str, Any], *, decoded_sha256: str, schema_sha256: str) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
+compile_story.py:965: "command_schema_sha256": schema_sha256,
+compile_story.py:967: "source_schema_sha256": decoded.get("source_schema_sha256"),
+compile_story.py:1095: schema_sha256=sha256_text(schema_text),
+bundle.cpp:37: constexpr const char* kCommandSchemaSha256 =
+bundle.cpp:38: "553d6405eecd18e046774656d1680e8a3a84c010d318a034d9f13e8ebfdab7ad";
+bundle.cpp:798: if (!read_string_field(*source, "command_schema_sha256", value) ||
+bundle.cpp:799: value != kCommandSchemaSha256) {
+0e1ae717 wave3 hygiene audit: allowlist synthetic artifacts, split oversized manifest, add iOS/board/eol/ignore scanners and CI gate
+e4656392 r02: EventScript decoder (126/126 scripts, 0 mismatches) + clean-room C++ story VM with 13 host tests
+
 ~~~~
 
 
-## 58. SYNTHETIC (seq 673, 2027-01-01T11:57:47Z)
+## 42. ASSISTANT (seq 558, 2027-01-01T12:30:22Z)
 
-<background-result kind="shell" id="sh_2d11be3bf001C2roAfHZwXAs41" state="completed" command="cd C:\dgps4-a28; ninja -C work\build-r4 -j 8 *> work\r5_build_fix.log; "EXIT=$LASTEXITCODE"; Get-Content work\r5_build_fix.log -Tail 15">
+### Reasoning
+
+Working directory was wt_a28_final? I used `cd C:\dgps4-a28\work\wt_a28_final;` then `[IO.File]::ReadAllText('analysis\...')` — PowerShell .NET current directory differs from PS location. Use full path. Also note bundle.cpp kCommandSchemaSha256 = 553d6405... which is the CRLF schema sha256 (per agent-8: CRLF pin 553d6405). Let's compute hashes of LF and CRLF schema.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; $root='C:\\dgps4-a28\\work\\wt_a28_final'; $sp = Join-Path $root 'analysis\\gameplay\\event_command_schema.json'; $t = [IO.File]::ReadAllText($sp); $tmp = 'C:\\dgps4-a28\\work\\a28v\\schema_crlf.json'; [IO.File]::WriteAllBytes($tmp, [Text.Encoding]::UTF8.GetBytes(($t -replace \"`r?`n\", \"`r`n\"))); \"LF sha256=$((Get-FileHash $sp -Algorithm SHA256).Hash.ToLower())\"; \"CRLF sha256=$((Get-FileHash $tmp -Algorithm SHA256).Hash.ToLower())\"; python tools\\assets\\compile_story.py --check --schema $tmp --json *> C:\\dgps4-a28\\work\\a28v\\compile_story_crlf.txt; \"EXIT_CRLF=$LASTEXITCODE\"; Get-Content C:\\dgps4-a28\\work\\a28v\\compile_story_crlf.txt | Select-Object -First 2", "timeout": 120000}
+~~~~
+
+Output:
+
+~~~~
+LF sha256=d53eb1efd5288e851e36fd23f90c570bae8dbea51630879dee8689a80b257ed2
+CRLF sha256=553d6405eecd18e046774656d1680e8a3a84c010d318a034d9f13e8ebfdab7ad
+EXIT_CRLF=0
+{"ok":true,"checked":true,"scripts":126,"bundle_sha256":"07185bc0632f4bceee3849624b2385bfb8a5233f96ec7f51a8c7437f9c444e70","index_sha256":"b587603b503f92cd66dabf75470ac3494784f61a11828e56a2deffaf665be7f8","mismatches":[]}
+
+~~~~
+
+
+## 43. ASSISTANT (seq 568, 2027-01-01T12:30:51Z)
+
+### Reasoning
+
+Independently reproduced FIX12-A8-R3-01:
+- committed schema LF sha256 d53eb1ef...; CRLF sha256 553d6405... matches src/story/src/bundle.cpp:37 pin.
+- `compile_story.py --check` default schema => rc=1 ok=false, expected hashes 1292aaaa/b90cff5c vs committed 07185bc0/b587603b.
+- `--schema` CRLF => rc=0 ok=true hashes match committed.
+So standalone --check fails on a clean checkout due to line-ending mismatch; runtime C++ pin matches CRLF schema hash. That's a confirmed open defect (metadata/tooling), not a runtime mismatch. Also no ctest invokes compile_story? Confirm by grep tests.
+
+Let me check that and also check whether owner report mentions compile_story (grep found only a54 lines). And check t0 see if bundle is compiled check in tests. Run grep quickly.
+
+Meanwhile build at 493/675. Keep going.
+
+Other independent checks I can do without build:
+- Verify original exe anchors for key functions (done), plus decode branches (done).
+- Check a16's overkill audit tool on final tree (does it exist? search tools for overkill audit). There's `fix12_agent57_overkill_exe_audit.py`, `fix12a_agent47_original_kismet_probe.py`, etc. Also maybe agent-16's audit tool in tools? Let's search for 'overkill' tools.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; Get-ChildItem -Recurse tools -Filter '*overkill*' | Select-Object FullName; Select-String -Path tests -Include '*.cpp','*.py','*.txt','*.cmake' -Pattern 'compile_story' -ErrorAction SilentlyContinue | Select-Object -First 5 | ForEach-Object { \"$($_.Filename):$($_.LineNumber): $($_.Line.Trim())\" }; git grep -n 'compile_story' -- tests tools/qa 2>$null | Select-Object -First 8"}
+~~~~
+
+Output:
+
+~~~~
+
+FullName
+--------
+C:\dgps4-a28\work\wt_a28_final\tools\gameplay\fix12a_agent16_overkill_busted_audit.py
+C:\dgps4-a28\work\wt_a28_final\tools\parity\fix12_agent57_overkill_branch_audit.py
+C:\dgps4-a28\work\wt_a28_final\tools\parity\fix12_agent57_overkill_exe_audit.py
+
+
+Exit code: 1
+~~~~
+
+
+## 44. ASSISTANT (seq 578, 2027-01-01T12:31:02Z)
+
+### Reasoning
+
+Good: agent-16's overkill busted audit tool is in tree. Run it on final tree (with exe present). Also run a57 overkill exe audit. And no test references compile_story (git grep exit 1). Good.
+
+Let me look at a16 audit usage and run.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; Select-String -Path tools\\gameplay\\fix12a_agent16_overkill_busted_audit.py -Pattern 'add_argument|def main' | ForEach-Object { $_.Line.Trim() }; python tools\\gameplay\\fix12a_agent16_overkill_busted_audit.py *> C:\\dgps4-a28\\work\\a28v\\a16_audit.txt; \"EXIT=$LASTEXITCODE\"; Get-Content C:\\dgps4-a28\\work\\a28v\\a16_audit.txt -Tail 8", "timeout": 120000}
+~~~~
+
+Output:
+
+~~~~
+def main() -> int:
+parser.add_argument("--exe", type=Path, default=DEFAULT_EXE)
+parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[2])
+parser.add_argument("--json", action="store_true")
 EXIT=0
-[61/76] Linking CXX executable bin\dg_scoring_ui_p16_agent29_tests.exe
-[62/76] Linking CXX executable bin\dg_device_markers_tests.exe
-[63/76] Linking CXX executable bin\dg_replay_runtime_input_tests.exe
-[64/76] Linking CXX executable bin\dg_ps4_state_telemetry_tests.exe
-[65/76] Linking CXX executable bin\dg_ps4_runtime_engine_tests.exe
-[66/76] Linking CXX executable bin\dg_ps4_runtime_real_flow_tests.exe
-[67/76] Linking CXX executable bin\dg_ps4_entry_real_flow_tests.exe
-[68/76] Linking CXX executable bin\dg_ps4_runtime_entry_flow_tests.exe
-[69/76] Linking CXX executable bin\dg_fix12_agent51_overkill_bridge_tests.exe
-[70/76] Linking CXX executable bin\dg_runtime_app_tests.exe
-[71/76] Linking CXX executable bin\dg_playthrough_tests.exe
-[72/76] Building CXX object tests/event_runtime/CMakeFiles/dg_event_runtime_tests.dir/test_p17_agent38_conformance.cpp.obj
-[73/76] Linking CXX executable bin\dg_event_runtime_tests.exe
-[74/76] Building CXX object tests/ps4_app/CMakeFiles/dg_fix12_agent9_saved_progress_bridge_tests.dir/test_fix12_agent9_saved_progress_bridge.cpp.obj
-[75/76] Linking CXX executable bin\dg_fix12_agent9_saved_progress_bridge_tests.exe
+PASS bind_overkill honours player_busted: 'predicate.player_status_byte_0x120 = player_busted ? 1 : 0;' in src/scoring_ui/scoring_ui.cpp
+PASS scoring regression test: 'fix12a_agent16_is_fam_overkill_excludes_busted_player' in tests/gameplay/test_scoring.cpp
+PASS BustBoth Draw coin regression test: 'fix12a_bust_both_draw_coin_excludes_overkill_for_busted_player' in tests/gameplay/test_main_game_session_results.cpp
+PASS event-router busted-player test: 'apply_battle_overkill(60, 50, {}, true)' in tests/event_runtime/test_event_router.cpp
+PASS CheerState resolves player_busted before evaluate_overkill/overkill_excess
+PASS evaluate_session_victory_coin forwards ctx.last_player_busted
+PASS full-round StoryScriptRunner apply_fam_overkill receives ctx.last_player_busted
+Summary: 40/40 checks passed, 0 failed
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; python tools\\parity\\fix12_agent57_overkill_exe_audit.py *> C:\\dgps4-a28\\work\\a28v\\a57_overkill_exe.txt; \"EXIT57=$LASTEXITCODE\"; Get-Content C:\\dgps4-a28\\work\\a28v\\a57_overkill_exe.txt -Tail 6", "timeout": 120000}
+~~~~
+
+Output:
+
+~~~~
+EXIT57=1
+  File "C:\dgps4-a28\work\wt_a28_final\tools\parity\fix12_agent57_overkill_exe_audit.py", line 306, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\dgps4-a28\work\wt_a28_final\tools\parity\fix12_agent57_overkill_exe_audit.py", line 51, in main
+    import pefile
+ModuleNotFoundError: No module named 'pefile'
+
+~~~~
+
+
+## 45. ASSISTANT (seq 592, 2027-01-01T12:31:07Z)
+
+### Reasoning
+
+a16 40/40 PASS. a57 overkill exe audit needs pefile — install pefile. Also peek at the a16 audit: it references `src/scoring_ui/scoring_ui.cpp`? Fine.
+
+Install pefile and rerun a57. Also run par03 audits (need capstone, present). Let me do that.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; python -m pip install --quiet pefile 2>&1 | Select-Object -Last 1; cd work\\wt_a28_final; python tools\\parity\\fix12_agent57_overkill_exe_audit.py *> C:\\dgps4-a28\\work\\a28v\\a57_overkill_exe.txt; \"EXIT57=$LASTEXITCODE\"; Get-Content C:\\dgps4-a28\\work\\a28v\\a57_overkill_exe.txt -Tail 6; python tools\\parity\\par03_independent_exe_audit.py *> C:\\dgps4-a28\\work\\a28v\\par03_exe.txt; \"EXIT_PAR03_EXE=$LASTEXITCODE\"; Get-Content C:\\dgps4-a28\\work\\a28v\\par03_exe.txt -Tail 5", "timeout": 300000}
+~~~~
+
+Output:
+
+~~~~
+EXIT57=0
+  [PASS] condition_calls_is_fam_overkill
+  [PASS] get_excess_alcohol_max0_intox_minus_max
+  [PASS] is_fam_overkill_reads_fam_pointer_and_excess
+  [PASS] is_fam_overkill_margin_rule_default10_min1
+  [PASS] is_fam_overkill_player_status_byte_0x120_must_be_zero
+  [PASS] is_fam_overkill_excess_ge_margin
+EXIT_PAR03_EXE=2
+usage: par03_independent_exe_audit.py [-h] --exe EXE --candidate-root
+                                      CANDIDATE_ROOT --data-dir DATA_DIR
+                                      [--out OUT] [--verbose]
+par03_independent_exe_audit.py: error: the following arguments are required: --exe, --candidate-root, --data-dir
+
+~~~~
+
+
+## 46. SYNTHETIC (seq 603, 2027-01-01T12:31:12Z)
+
+<background-result kind="shell" id="sh_2d1326a5c0010QfQVaedKu8m60" state="completed" command="cd C:\dgps4-a28; ninja -C work\build_a28_final -j 8 *> work\a28v\build.log; "BUILD_EXIT=$LASTEXITCODE"; Get-Content work\a28v\build.log -Tail 6">
+BUILD_EXIT=0
+[669/675] Linking CXX executable bin\dg_perf_tests.exe
+[670/675] Linking CXX executable bin\dg_fix12_agent9_saved_progress_bridge_tests.exe
+[671/675] Linking CXX executable bin\dg_ps4_runtime_entry_flow_tests.exe
+[672/675] Linking CXX executable bin\dg_runtime_app_tests.exe
+[673/675] Linking CXX executable bin\dg_p20_edge_flows_tests.exe
+[674/675] Linking CXX executable bin\dg_playthrough_tests.exe
 
 </background-result>
 
 
-## 59. ASSISTANT (seq 674, 2027-01-01T11:57:47Z)
+## 47. ASSISTANT (seq 604, 2027-01-01T12:31:12Z)
 
 ### Reasoning
 
-Build on merged fix tree succeeded (EXIT=0, 76 targets rebuilt).
+Build finished (exit 0, 675 targets). Now run the full verification matrix on the fresh build:
 
-Now run the full verification suite on this candidate tree (af2ddd78 + audit fix + a21 player_busted + a13 2d999c83 + a49 retry gating + a49 audit tool + my audit tool):
+1. `ctest --test-dir work\build_a28_final --output-on-failure` — expect 206/206.
+2. `dg_gameplay_session_tests` — expect 71/71 (or check).
+3. Pin consistency audit: `python tools\parity\fix12_pin_consistency_audit.py --repo-root . --build-dir C:\dgps4-a28\work\build_a28_final` — expect PASS 54 pins 0 stale.
+4. p20 playthrough determinism / golden: find the driver binary and validate tool. Owner report mentions p20 determinism and validate/golden. Find scripts: `tools/parity/p20_validate...`? Let's look at owner evidence commands or tools list.
+5. par03 boundary audit + independent exe audit with args.
+6. parity unittest suite (410 OK) maybe takes 215s; worth running.
+7. Lifecycle probe, growth widget tests, duplicate-dg guard.
+8. a28 abort audit (done 45/45), a49 (done 72/72), a16 (done 40/40), a37 (done 59/59), a57 exe (done).
+9. Check compile_story defect (done, confirmed).
+10. Verify `reports/tasks/fix12.md` claims vs actual.
 
-1. ctest full
-2. session tests
-3. pin audit
-4. abort audit (45/45)
-5. a49 retry audit (72/72)
-6. player_busted audit (should pass once I adapt the audit's port/test expectations; first see current status with new binaries)
-7. duplicate DG test guard
-8. p20 trace validate/check-golden/playthrough
-9. r15 full round trace
-10. reference flow
-11. par03 boundary audit + independent exe audit
-12. parity unittests
-13. other audits: a6 93/93, a52 42/42, a53 36/36 (exe), a56 26/26, a57 exe 8/8 + branch, a9 26/26, a19, spec 81+7, condition probe, p20 scoring 79/79.
+Let's start ctest in background (24 s per owner, maybe longer here) and run session tests + pin audit in parallel. Actually ctest runs all tests including session tests; run ctest first and capture output file. Then separately run the session test binary for the 71/71 summary line (or ctest output includes it only on failure; run directly).
 
-First, run the quick ones: a28 abort audit, a49 audit, player_busted audit with new binary (see if binary tests pass — the a28-named test doesn't exist in a21 tree, but a21 tests exist; I'll adapt audit). Run ctest in background and the python audits in parallel.
+Let me check bin names and run.
+
+### Text
+
+Fresh Release build completed rc=0 (675 targets). Now running the verification matrix.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"background": true, "command": "cd C:\\dgps4-a28; ctest --test-dir work\\build-r4 --output-on-failure -j 8 *> work\\r5_ctest_fix.txt; \"CTEST_EXIT=$LASTEXITCODE\"; Select-String -Path work\\r5_ctest_fix.txt -Pattern \"tests passed|tests failed|Failed\" | Select-Object -Last 6 | ForEach-Object { $_.Line }", "timeout": 300000, "workdir": "C:\\dgps4-a28"}
+{"command": "cd C:\\dgps4-a28; ctest --test-dir work\\build_a28_final --output-on-failure -j 4 *> work\\a28v\\ctest.txt; \"CTEST_EXIT=$LASTEXITCODE\"; Get-Content work\\a28v\\ctest.txt -Tail 8; Select-String -Path work\\a28v\\ctest.txt -Pattern 'tests passed|tests failed' | Select-Object -First 3 | ForEach-Object { $_.Line }", "timeout": 600000}
 ~~~~
 
 Output:
 
 ~~~~
-Command moved to the background (shell ID: sh_2d11d199d001RQD7o4wEKw8gUi).
-PID: 7876
-Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\6b760726c86958a564fe6699ff73eaaa98762d22\sh_2d11d199d001RQD7o4wEKw8gUi.out
-You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28; python repo\\tools\\gameplay\\fix12a_agent28_abort_callback_audit.py --json work\\r5_abort_audit_fix.json *> work\\r5_abort_audit_fix.txt; \"ABORT_EXIT=$LASTEXITCODE\"; Get-Content work\\r5_abort_audit_fix.txt -Tail 3; python repo\\tools\\gameplay\\check_duplicate_dg_tests.py *> work\\r5_dup_dg_tests.txt; \"DUP_EXIT=$LASTEXITCODE\"; Get-Content work\\r5_dup_dg_tests.txt -Tail 4", "timeout": 120000, "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-ABORT_EXIT=0
-  line 2840 BustBartenderState: script=script_id args=7 complete=on_script_completed aborted=on_script_aborted failed=ScriptDone{} executed=execute_script_body -> abort=Kismet-noop-stub(store Instance + PopExecutionFlow); complete=decoded commands+Turn.End+T26
-  line 2939 BustBothState: script="CS_Battle_Draw" args=7 complete=on_script_completed aborted=on_script_aborted failed=ScriptDone{} executed=execute_script_body -> abort=Kismet-noop-stub(store Instance + K2_EndAbility @10); complete=decoded commands+restart
-  line 3154 GameOverState: script="CS_Battle_GameOver" args=6 complete=on_done aborted=on_done failed=on_done executed= -> abort/complete=shared @508 completion block
-DUP_EXIT=0
-files_scanned=143 total_tests=461 distinct_names=461 duplicates=0
-RESULT PASS
+CTEST_EXIT=0
+
+100% tests passed, 0 tests failed out of 206
+
+Label Time Summary:
+platform    =   1.33 sec*proc (7 tests)
+unit        =   1.33 sec*proc (7 tests)
+
+Total Test time (real) =  25.15 sec
+100% tests passed, 0 tests failed out of 206
 
 ~~~~
 
@@ -4296,630 +4631,466 @@ RESULT PASS
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a28; python repo\\tools\\parity\\fix12_pin_consistency_audit.py --repo-root repo --build-dir work\\build-r4 *> work\\r5_pin_audit_fix.txt; \"PIN_EXIT=$LASTEXITCODE\"; Select-String -Path work\\r5_pin_audit_fix.txt -Pattern \"verdict|pins:|FAIL|STALE|MISSING|artifact\" | Select-Object -First 12 | ForEach-Object { $_.Line }", "timeout": 180000, "workdir": "C:\\dgps4-a28"}
+{"command": "cd C:\\dgps4-a28; python work\\wt_a28_final\\tools\\parity\\fix12_pin_consistency_audit.py --repo-root work\\wt_a28_final --build-dir work\\build_a28_final --json-out work\\a28v\\pin_audit.json *> work\\a28v\\pin_audit.txt; \"PIN_EXIT=$LASTEXITCODE\"; Get-Content work\\a28v\\pin_audit.txt | Select-Object -First 30", "timeout": 300000}
 ~~~~
 
 Output:
 
 ~~~~
 PIN_EXIT=0
-fix12-pin-consistency-audit-v1: verdict=PASS repo=C:\dgps4-a28\repo build=C:\dgps4-a28\work\build-r4
+fix12-pin-consistency-audit-v1: verdict=PASS repo=C:\dgps4-a28\work\wt_a28_final build=C:\dgps4-a28\work\build_a28_final
+r15 full_round(20261229): entries=598 ticks=153 hash=84d8b725fc947348 bytes=37580 sha256=4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2
+r15 full_round(12345):    entries=598 ticks=153 hash=e8295db5d337a882 bytes=37580 sha256=d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b
+p20 playthrough: records=770 body=768 bytes=106429 sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 final_tick=2795 deterministic=True
+  p20 counter session_entries=598
+  p20 counter session_ticks=153
+  p20 counter session_trace_hash=84d8b725fc947348
+  p20 counter script_executions=56
+  p20 counter script_commands_executed=974
+  p20 counter audio_cue_records=13
+  p20 counter audio_cue_bgm=4
+  p20 counter audio_cue_one_shot=9
+  p20 counter audio_cue_scripts=4
 artifact analysis/gameplay/r15_full_round_trace.txt: OK
 artifact analysis/parity/p20_full_playthrough.trace.jsonl: OK
 artifact analysis/parity/p20_trace_golden.json: OK
-pins: 40 checked, 0 stale/missing
+pins: 54 checked, 0 stale/missing
+advisory legacy pin literals outside refreshed files: 10
+  LEGACY docs/parity_playthrough.md:26 (571eb369dfbe3c52)
+  LEGACY tests/gameplay/test_fix12_agent20_r23_bridge.cpp:328 (3a80607ffc002bcb)
+  LEGACY tests/gameplay/test_fix12_agent20_r23_bridge.cpp:320 (571eb369dfbe3c52)
+  LEGACY tests/parity/test_fix12_pin_consistency_audit.py:85 (3a80607ffc002bcb)
+  LEGACY tests/parity/test_fix12_pin_consistency_audit.py:113 (3a80607ffc002bcb)
+  LEGACY tools/parity/fix12_pin_consistency_audit.py:198 (3a80607ffc002bcb)
+  LEGACY tools/parity/fix12_pin_consistency_audit.py:199 (571eb369dfbe3c52)
+  LEGACY tools/parity/fix12_pin_consistency_audit.py:200 (4e4b5d9d06901372)
+  LEGACY tools/parity/fix12_pin_consistency_audit.py:201 (0d71289b94f44938)
+  LEGACY tools/parity/fix12_pin_consistency_audit.py:202 (b4422c30a78f493ab985f260ba1e7420dd216bd249787661c225c0e9d9d0e7dc)
 
 ~~~~
+
+
+## 48. ASSISTANT (seq 620, 2027-01-01T12:31:42Z)
+
+### Reasoning
+
+ctest 206/206 PASS; pin audit PASS 54 pins 0 stale.
+
+Now run:
+- session tests directly: `work\build_a28_final\bin\dg_gameplay_session_tests.exe` (find name).
+- par03 boundary audit (source-level): usage.
+- par03 independent exe audit with args (--exe original exe, --candidate-root ., --data-dir ?). Check usage/evidence for exact args.
+- p20 golden/validate/determinism: find tools. Check owner evidence p20 files or scripts. Let's list tools matching p20 and check par03 usage.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a28; work\\build-r4\\bin\\dg_gameplay_session_tests.exe *> work\\r5_session_tests_fix.txt; \"SESSION_EXIT=$LASTEXITCODE\"; Select-String -Path work\\r5_session_tests_fix.txt -Pattern \"passed|failed\" | Select-Object -Last 3 | ForEach-Object { $_.Line }", "timeout": 120000, "workdir": "C:\\dgps4-a28"}
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; Get-ChildItem work\\..\\build_a28_final\\bin -Filter '*session*' | Select-Object Name; Get-ChildItem work\\..\\build_a28_final\\bin -Filter '*playthrough*' | Select-Object Name; Get-ChildItem work\\..\\build_a28_final\\bin -Filter '*fix12*' | Select-Object Name; Write-Host '--- par03 usage'; Select-String -Path tools\\parity\\par03_boundary_audit.py -Pattern 'add_argument|usage' | Select-Object -First 8 | ForEach-Object { $_.Line.Trim() }; Write-Host '--- par03 exe evidence'; Get-ChildItem reports\\evidence\\fix12 -Recurse -Filter '*par03*' | Select-Object -First 6 FullName; Write-Host '--- p20 tools'; Get-ChildItem tools -Recurse -Filter '*p20*' | Select-Object -First 15 Name"}
+~~~~
+
+Output:
+
+~~~~
+Get-ChildItem: Cannot find path 'C:\dgps4-a28\work\wt_a28_final\build_a28_final\bin' because it does not exist.
+Get-ChildItem: Cannot find path 'C:\dgps4-a28\work\wt_a28_final\build_a28_final\bin' because it does not exist.
+Get-ChildItem: Cannot find path 'C:\dgps4-a28\work\wt_a28_final\build_a28_final\bin' because it does not exist.
+--- par03 usage
+Usage:
+ap.add_argument("--vectors", default=str(repo_root / "analysis" / "parity" / "par03_boundary_vectors.json"))
+ap.add_argument("--harness", help="candidate dg_p16_agent5_scoring_conformance.exe")
+ap.add_argument("--actual", help="pre-captured harness JSONL stdout")
+ap.add_argument("--out", help="write JSON evidence here")
+ap.add_argument("--verbose", action="store_true")
+--- par03 exe evidence
+
+--- p20 tools
+FullName
+--------
+C:\dgps4-a28\work\wt_a28_final\reports\evidence\fix12\agent-11\par03_boundary_audit_a11.json
+C:\dgps4-a28\work\wt_a28_final\reports\evidence\fix12\agent-11\par03_boundary_audit_a11.txt
+C:\dgps4-a28\work\wt_a28_final\reports\evidence\fix12\agent-11\par03_independent_exe_audit_a11.json
+C:\dgps4-a28\work\wt_a28_final\reports\evidence\fix12\agent-11\par03_independent_exe_audit_a11.txt
+C:\dgps4-a28\work\wt_a28_final\reports\evidence\fix12\agent-13\par03_boundary_audit_a13.json
+C:\dgps4-a28\work\wt_a28_final\reports\evidence\fix12\agent-20\par03_boundary_audit.json
+
+
+
+
+
+
+
+
+
+
+~~~~
+
+
+## 49. ASSISTANT (seq 630, 2027-01-01T12:31:46Z)
+
+### Reasoning
+
+Path issue: cwd is wt_a28_final but binaries in C:\dgps4-a28\work\build_a28_final\bin. Use absolute path. Let me get the bin names and look at par03 boundary usage (no --repo-root arg; default repo root from __file__). Run from the worktree so its __file__ resolves to worktree... Actually the tool is inside the worktree, so default repo_root = worktree path. Good. `--harness` is built binary at C:\dgps4-a28\work\build_a28_final\bin\...exe.
+
+Let me list build bin and run session tests + par03 boundary + par03 exe (need args: --exe, --candidate-root, --data-dir). Data dir probably C:\dgps4-cache\original\...\Content or original game root. Check the agent-11 evidence txt for command/args or default. Let's read head of agent-11 par03 independent evidence.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; Get-ChildItem work\\build_a28_final\\bin -Filter '*session*' | Select-Object Name; Get-ChildItem work\\build_a28_final\\bin -Filter '*playthrough*' | Select-Object Name; Get-ChildItem work\\build_a28_final\\bin -Filter '*scoring_conformance*' | Select-Object Name; Get-ChildItem work\\build_a28_final\\bin -Filter '*fix12*' | Select-Object Name; Get-Content work\\wt_a28_final\\reports\\evidence\\fix12\\agent-11\\par03_independent_exe_audit_a11.txt -TotalCount 8; Write-Host '--- boundary commands?'; Select-String -Path work\\wt_a28_final\\reports\\evidence\\fix12\\agent-20\\par03_boundary_audit.json -Pattern 'verdict|checked|passed|harness' | Select-Object -First 6 | ForEach-Object { $_.Line.Trim().Substring(0, [Math]::Min(140, $_.Line.Trim().Length)) }"}
+~~~~
+
+Output:
+
+~~~~
+
+--- boundary commands?
+Name
+----
+dg_gameplay_session_tests.exe
+dg_gameplay_session_trace.exe
+dg_p16_agent12_fam_session_test.exe
+dg_p16_agent37_fam_session_test.exe
+dg_playthrough_tests.exe
+dg_playthrough.exe
+dg_p16_agent5_scoring_conformance.exe
+dg_fix12_agent12_board_state_tests.exe
+dg_fix12_agent20_r23_bridge_tests.exe
+dg_fix12_agent37_growth_widget_tests.exe
+dg_fix12_agent51_overkill_bridge_tests.exe
+dg_fix12_agent9_saved_progress_bridge_tests.exe
+group candidate_metadata 17/17 pass
+group cooked_data        93/93 pass
+group defect_anchor      4/4 pass
+group exe_identity       5/5 pass
+group fresh_data_hash    24/24 pass
+group instruction_anchor 32/32 pass
+group rodata             31/31 pass
+group source_of_truth    10/10 pass
+"actual_source": "harness:C:\\dgps4-a20\\work\\build-a20-final\\bin\\dg_p16_agent5_scoring_conformance.exe rc:0 stdout_sha256:eedf80bb36a122
+"harness_command": [
+"boundary_passed": 171,
+"verdict": "BOUNDARY_PASS"
+"note": "exe order with harness default cached_alcohol_flag=0 (emulated 0x144e05570: 0x158, 0xb0, 0xa0, 0x148): +0x158 effective, +0xb0 one-
+
+
+~~~~
+
+
+## 50. ASSISTANT (seq 640, 2027-01-01T12:31:49Z)
+
+### Reasoning
+
+Good. Run:
+1. session tests directly (capture summary).
+2. par03 boundary audit with harness (worktree tool defaults to worktree analysis vectors; pass --harness build bin).
+3. par03 exe audit with args; data-dir likely C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Content? Check tool's data-dir description / defaults. Let's check quickly lines around data_dir usage.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; work\\build_a28_final\\bin\\dg_gameplay_session_tests.exe *> work\\a28v\\session_tests.txt; \"SESSION_EXIT=$LASTEXITCODE\"; Get-Content work\\a28v\\session_tests.txt -Tail 4; Select-String -Path work\\a28v\\session_tests.txt -Pattern 'Summary:' | ForEach-Object { $_.Line }", "timeout": 300000}
 ~~~~
 
 Output:
 
 ~~~~
 SESSION_EXIT=0
-[ RUN  ] fix12_f5_gameover_missing_script_runs_on_failed_shared_completion
-[  OK  ] fix12_f5_gameover_missing_script_runs_on_failed_shared_completion
+[ RUN  ] fix12c_f6_retry_open_level_witness_table
+fix12c_f6_witness: base_rows=64 raw_rows=210 counts new=49 continue=4 empty=11
+[  OK  ] fix12c_f6_retry_open_level_witness_table
+Summary: 71/71 tests passed, 0 failed checks
 Summary: 71/71 tests passed, 0 failed checks
 
 ~~~~
 
+### Tool: shell (completed)
 
-## 60. ASSISTANT (seq 696, 2027-01-01T11:58:05Z)
+Input:
 
-### Reasoning
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; python tools\\parity\\par03_boundary_audit.py --harness C:\\dgps4-a28\\work\\build_a28_final\\bin\\dg_p16_agent5_scoring_conformance.exe --out C:\\dgps4-a28\\work\\a28v\\par03_boundary.json *> C:\\dgps4-a28\\work\\a28v\\par03_boundary.txt; \"BOUNDARY_EXIT=$LASTEXITCODE\"; Get-Content C:\\dgps4-a28\\work\\a28v\\par03_boundary.txt -Tail 12", "timeout": 300000}
+~~~~
 
-Interesting: pin audit PASS 40/40 and artifacts OK even after retry gating + player_busted fix (traces unchanged, good). Session tests 71/71 (was 69 + 1 a21? + 1 a49 = 71). ctest running.
+Output:
 
-Abort audit PASS (45/45). Duplicate guard PASS 461 tests 0 duplicates.
+~~~~
+BOUNDARY_EXIT=0
+vectors=171 checks=178 boundary=171/171 pass (0 fail) defect_probes_fixed=7/7 open=0 verdict=BOUNDARY_PASS
+defect_by_class={"M1": {"open": 0, "pass": 1, "total": 1}, "M2": {"open": 0, "pass": 1, "total": 1}, "M3": {"open": 0, "pass": 1, "total": 1}, "M5": {"open": 0, "pass": 3, "total": 3}, "M6": {"open": 0, "pass": 1, "total": 1}}
 
-Now adapt my player_busted audit tool to a21's equivalent implementation so it verifies the merged tree rather than my r4 tree text. But think: is it legitimate to relax? The audit was checking my specific implementation; a21's implementation is semantically identical. Its checks:
-- port.coin_status_byte_120_from_player_busted: regex requires single-line; a21 has comment between. Make regex allow comments/whitespace: search for `status_obj\["byte_0x120"\]\s*=\s*JsonValue::make_number\(input\.player_busted\s*\?\s*1\.0\s*:\s*0\.0\)`.
-- port.event_runtime_apply_fam_overkill_pass_through: a21's condition_providers.cpp calls `evaluate_overkill(fam_intoxication, fam_alcohol_max,\n hooks, player_busted);` — regex expects `hooks, player_busted` with `\s*`; a21 has `hooks, player_busted);` on next line: `hooks, player_busted);` — actual text: 
-```
-      gameplay::scoring::evaluate_overkill(fam_intoxication, fam_alcohol_max,
-                                           hooks, player_busted);
-```
-Regex `evaluate_overkill\(fam_intoxication, fam_alcohol_max,\s*hooks, player_busted\);` should match! But check also requires `"bool player_busted = false);" in cond_h` — a21 header has `bool player_busted = false);` yes:
-```
-bool apply_fam_overkill(RuntimeState& state, int fam_intoxication,
-                        int fam_alcohol_max,
-                        const gameplay::scoring::ScoringHooks& hooks = {},
-                        bool player_busted = false);
-```
-Yes it's there. Why did the check fail in the prebuild run? Because that run was before merging a21! Right — the prebuild run was after editing a49 source but before rebuild... no wait, it was after merging a21 into repo (git merge happened before edits). Hmm, the audit run `r5_player_busted_audit_fix_prebuild` was executed after the merge of a21 and 2d999c83 and retry edits. Actually timeline: merged a21 (736d12d3), merged 2d999c83 (6e61935a), edited source, added test, added tools, then launched build AND ran the audit tool. At that point repo had a21. So why did port checks fail?
-
-Let me look at actual files: maybe the merge of 2d999c83 or something? Let me run the audit now after build and inspect failure detail from JSON.
+~~~~
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a28; python repo\\tools\\parity\\fix12a_agent28_player_busted_overkill_audit.py --repo-root repo --exe C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe --build-dir work/build-r4 --json-out work\\r5_player_busted_audit_fix.json *> work\\r5_player_busted_audit_fix.txt; \"EXIT=$LASTEXITCODE\"; Select-String -Path work\\r5_player_busted_audit_fix.txt -Pattern \"FAIL|checks=\" | ForEach-Object { $_.Line }", "timeout": 120000, "workdir": "C:\\dgps4-a28"}
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; Select-String -Path tools\\parity\\par03_independent_exe_audit.py -Pattern 'data.dir|data_dir|default=' | Select-Object -First 12 | ForEach-Object { \"$($_.LineNumber): $($_.Line.Trim())\" }"}
 ~~~~
 
 Output:
 
 ~~~~
-EXIT=1
-checks=27 passed=21 failed=6 verdict=FAIL
-  [FAIL] port.coin_status_byte_120_from_player_busted
-  [FAIL] tests.session_bust_both_overkill_gate
-  [FAIL] tests.facade_busted_overkill_and_reward
-  [FAIL] tests.scoring_ui_player_busted
-  [FAIL] tests.event_router_player_busted
-  [FAIL] binary.dg_gameplay_session_tests.exe.fix12a_agent28_bust_both_player_busted_blocks_fam_overkill_bonus
+22: --data-dir work/ge_out/data \\
+303: ap.add_argument("--data-dir", required=True,
+311: data_dir = Path(args.data_dir)
+318: if not (data_dir / "tables" / "DT_PlayerLevelStatus.json").is_file():
+319: print(f"ERROR: fresh data dir missing tables/DT_PlayerLevelStatus.json: {data_dir}",
+380: fresh_files = sorted(data_dir.rglob("*.json"))
+384: rel = p.relative_to(data_dir).as_posix()
+413: dt = json.loads((data_dir / "tables" / "DT_PlayerLevelStatus.json")
+477: rule = json.loads((data_dir / "main_game_rule.json").read_text(encoding="utf-8"))
+494: skill = json.loads((data_dir / "skill_items.json").read_text(encoding="utf-8"))
+661: "fresh_data_dir": str(data_dir),
 
 ~~~~
 
 
-## 61. SYNTHETIC (seq 707, 2027-01-01T11:58:16Z)
-
-<background-result kind="shell" id="sh_2d11d199d001RQD7o4wEKw8gUi" state="completed" command="cd C:\dgps4-a28; ctest --test-dir work\build-r4 --output-on-failure -j 8 *> work\r5_ctest_fix.txt; "CTEST_EXIT=$LASTEXITCODE"; Select-String -Path work\r5_ctest_fix.txt -Pattern "tests passed|tests failed|Failed" | Select-Object -Last 6 | ForEach-Object { $_.Line }">
-CTEST_EXIT=0
-100% tests passed, 0 tests failed out of 205
-
-</background-result>
-
-
-## 62. ASSISTANT (seq 708, 2027-01-01T11:58:16Z)
+## 51. ASSISTANT (seq 658, 2027-01-01T12:31:52Z)
 
 ### Reasoning
 
-ctest 205/205 PASS on merged fix tree.
+Session 71/71 PASS; boundary 171/171 + 7/7 PASS.
 
-Now the player_busted audit failing 6 checks. Wait, earlier I reasoned `event_runtime_apply_fam_overkill_pass_through` should pass. But the FAIL list doesn't include it now! It includes:
-- port.coin_status_byte_120_from_player_busted (formatting regex)
-- tests.session_bust_both_overkill_gate (my r4 test names not in tree; a21 has equivalent tests under different names)
-- tests.facade_busted_overkill_and_reward (likewise a21 test differs)
-- tests.scoring_ui_player_busted (a21's test is inside existing test, not named)
-- tests.event_router_player_busted (a21's test inside existing test)
-- binary.dg_gameplay_session_tests...my test name
-
-So only the first is a formatting regex issue; the other 5 are expectations for my r4 test names. Since a21's fix has its own regression tests (different names), the audit tool should accept evidence of the regression coverage. Let me view the audit's test checks and update them to match the merged tree (accepting either naming), plus add binary test names for a21's tests. Let me view lines 180-260 of the audit.
+par03 independent exe audit needs --data-dir with tables/DT_PlayerLevelStatus.json. Where is that? Probably `work/ge_out/data` relative to some workspace or generated in repo (`analysis/...`?) or requires extracting from original. Search repo for files named DT_PlayerLevelStatus.json.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a28; Get-Content repo\\tools\\parity\\fix12a_agent28_player_busted_overkill_audit.py | Select-Object -Skip 183 -First 130", "workdir": "C:\\dgps4-a28"}
+{"command": "cd C:\\dgps4-a28; Get-ChildItem -Path work\\wt_a28_final, work -Recurse -Filter 'DT_PlayerLevelStatus.json' -ErrorAction SilentlyContinue | Select-Object -First 6 FullName; Get-Content work\\wt_a28_final\\reports\\evidence\\fix12\\agent-20\\par03_independent_exe_audit.txt -TotalCount 12 -ErrorAction SilentlyContinue", "timeout": 120000}
 ~~~~
 
 Output:
 
 ~~~~
-    results_cpp = _read(root / "tests/gameplay/test_main_game_session_results.cpp")
-    facade_cpp = _read(root / "tests/gameplay/test_p16_agent47_scoring_facade.cpp")
-    sui_test = _read(root / "tests/scoring_ui/test_scoring_ui.cpp")
-    router_test = _read(root / "tests/event_runtime/test_event_router.cpp")
-    check("tests.session_bust_both_overkill_gate",
-          "DG_TEST(fix12a_agent28_bust_both_player_busted_blocks_fam_overkill_bonus)" in results_cpp and
-          "base=68 coins=68 resolved=true unresolved=" in results_cpp and
-          "base=91 coins=91 resolved=true" in results_cpp)
-    check("tests.facade_busted_overkill_and_reward",
-          "busted_reward.coins_before_multipliers, 84" in facade_cpp and
-          "evaluate_overkill(24, 14, ScoringHooks{}, true)" in facade_cpp)
-    check("tests.scoring_ui_player_busted",
-          "sui::bind_overkill(binder, 120, 100,\n                                                  scoring::ScoringHooks{}, true)" in sui_test)
-    check("tests.event_router_player_busted",
-          "apply_battle_overkill(100, 50, dg::gameplay::scoring::ScoringHooks{},\n                                        true)" in router_test)
 
-    binary_runs = []
-    if args.build_dir:
-        bdir = Path(args.build_dir) / "bin"
-        runs = [
-            ("dg_gameplay_session_tests.exe", "fix12a_agent28_bust_both_player_busted_blocks_fam_overkill_bonus"),
-            ("dg_p16_agent47_scoring_facade_tests.exe", "p16_agent47_coin_signed_step_and_victory_parity"),
-            ("dg_p16_agent47_scoring_facade_tests.exe", "p16_agent47_deck_bonus_and_overkill_parity"),
-            ("dg_scoring_ui_tests.exe", "overkill_is_data_only_because_widget_tree_is_empty"),
-            ("dg_event_runtime_tests.exe", "runtime_gameplay_apply_battle_overkill"),
-        ]
-        cached: dict[str, tuple[int, str]] = {}
-        for exe_name, needle in runs:
-            exe = bdir / exe_name
-            if exe_name not in cached:
-                if not exe.is_file():
-                    cached[exe_name] = (-1, "")
-                else:
-                    proc = subprocess.run([str(exe)], capture_output=True, timeout=300)
-                    out = (proc.stdout + proc.stderr).decode("utf-8", "replace")
-                    cached[exe_name] = (proc.returncode, out)
-            rc, out = cached[exe_name]
-            ok = rc == 0 and needle in out
-            binary_runs.append({"exe": exe_name, "needle": needle, "returncode": rc,
-                                "needle_found": needle in out, "ok": ok})
-            check(f"binary.{exe_name}.{needle}", ok,
-                  {"returncode": rc, "needle_found": needle in out})
+FullName
+--------
+C:\dgps4-a28\work\wt_a28_final\analysis\gameplay\extracted\data\tables\DT_PlayerLevelStatus.json
+C:\dgps4-a28\work\base-a520\analysis\gameplay\extracted\data\tables\DT_PlayerLevelStatus.json
+C:\dgps4-a28\work\recovered\analysis\gameplay\extracted\data\tables\DT_PlayerLevelStatus.json
+C:\dgps4-a28\work\wt_a28_final\analysis\gameplay\extracted\data\tables\DT_PlayerLevelStatus.json
+C:\dgps4-a28\work\wt_a43\analysis\gameplay\extracted\data\tables\DT_PlayerLevelStatus.json
+C:\dgps4-a28\work\wt_owner\analysis\gameplay\extracted\data\tables\DT_PlayerLevelStatus.json
+group candidate_metadata 17/17 pass
+group cooked_data        93/93 pass
+group defect_anchor      4/4 pass
+group exe_identity       5/5 pass
+group fresh_data_hash    24/24 pass
+group instruction_anchor 32/32 pass
+group rodata             31/31 pass
+group source_of_truth    10/10 pass
+checks=216 passed=216 failed=0 verdict=PASS
 
-    failed = [c["name"] for c in checks if not c["ok"]]
-    payload = {
-        "tool": "tools/parity/fix12a_agent28_player_busted_overkill_audit.py",
-        "helper": "agent-28",
-        "task": "fix12a",
-        "exe": args.exe.replace("\\", "/"),
-        "checks_total": len(checks),
-        "checks_passed": len(checks) - len(failed),
-        "checks_failed": failed,
-        "verdict": "PASS" if not failed else "FAIL",
-        "checks": checks,
-        "binary_runs": binary_runs,
-    }
-    text = json.dumps(payload, indent=2, sort_keys=True) + "\n"
-    if args.json_out:
-        os.makedirs(os.path.dirname(os.path.abspath(args.json_out)), exist_ok=True)
-        with open(args.json_out, "w", encoding="utf-8", newline="\n") as handle:
-            handle.write(text)
-    print(f"checks={len(checks)} passed={len(checks) - len(failed)} failed={len(failed)} "
-          f"verdict={payload['verdict']}")
-    for item in checks:
-        print(f"  [{'PASS' if item['ok'] else 'FAIL'}] {item['name']}")
-    return 0 if not failed else 1
-
-
-if __name__ == "__main__":
-    sys.exit(main())
 
 ~~~~
 
 
-## 63. ASSISTANT (seq 718, 2027-01-01T11:58:26Z)
+## 52. ASSISTANT (seq 668, 2027-01-01T12:31:55Z)
 
 ### Reasoning
 
-I'll update the audit tool to recognize the merged tree's regression coverage (a21's tests):
-- session: `DG_TEST(fix12a_agent28_bust_both_player_busted_blocks_fam_overkill_bonus)` OR a21's tests in results_cpp: let me check what a21 added to test_main_game_session_results.cpp (69 lines). Search for test name around "player_busted" in results.cpp.
+The data-dir can be `work/wt_a28_final/analysis/gameplay/extracted/data` — contains tables etc. Run par03 exe audit with that. Note this is committed data in the repo, fine.
+
+Also run p20 validation/golden/determinism. Find the tools used: search tools for p20 validate/golden. `tools/parity/p20_agent31_full_run_acceptance.py`? Let's list tools/parity p20*.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a28\\repo; Select-String -Path tests\\gameplay\\test_main_game_session_results.cpp -Pattern \"DG_TEST\\(.*(busted|overkill)\" | ForEach-Object { $_.LineNumber.ToString() + \": \" + $_.Line.Trim() }; Select-String -Path tests\\gameplay\\test_main_game_session_results.cpp -Pattern \"base=266|coins=532|base=68|base=91|player_busted\" -Context 2,3 | Select-Object -First 4 | ForEach-Object { $_.LineNumber; $_.Line.Trim(); $_.Context.PostContext | ForEach-Object { $_.Trim() } }", "workdir": "C:\\dgps4-a28\\repo"}
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; python tools\\parity\\par03_independent_exe_audit.py --exe \"C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe\" --candidate-root . --data-dir analysis\\gameplay\\extracted\\data --out C:\\dgps4-a28\\work\\a28v\\par03_exe.json *> C:\\dgps4-a28\\work\\a28v\\par03_exe.txt; \"EXE_AUDIT_EXIT=$LASTEXITCODE\"; Get-Content C:\\dgps4-a28\\work\\a28v\\par03_exe.txt -Tail 3", "timeout": 300000}
 ~~~~
 
 Output:
 
 ~~~~
-2032: DG_TEST(fix12_p86_bustboth_player_busted_suppresses_overkill_coin_bonus) {
-2101: DG_TEST(fix12_cheer_overkill_wiring_states_hooks_and_observer) {
-336
-DG_CHECK(ctx.last_player_busted);
-DG_CHECK(!ctx.last_fam_busted);
-DG_CHECK_EQ(ctx.last_bust_outcome, std::string("BustPlayer"));
-DG_CHECK_EQ(ctx.last_bust_transition, std::string("T25"));
-401
-DG_CHECK(!ctx.last_player_busted);
-DG_CHECK(ctx.last_fam_busted);
-DG_CHECK_EQ(ctx.last_bust_outcome, std::string("BustBartender"));
-DG_CHECK_EQ(ctx.last_bust_transition, std::string("T26"));
-507
-DG_CHECK(ctx.last_player_busted);
-DG_CHECK(ctx.last_fam_busted);
-DG_CHECK_EQ(ctx.last_bust_outcome, std::string("BustBoth"));
-DG_CHECK(ctx.last_bust_transition.empty());
-2032
-DG_TEST(fix12_p86_bustboth_player_busted_suppresses_overkill_coin_bonus) {
-// Original IsFamOverkill 0x144df26b0 returns false when the live player
-// DrinkerStatus byte[+0x120] is set (0x144df273c cmp byte ptr [rdx+0x120],0
-// -> dl=1 -> 0x144df2763 test dl,dl; jne false). In BustBoth/BustPlayer
+EXE_AUDIT_EXIT=0
+group rodata             31/31 pass
+group source_of_truth    10/10 pass
+checks=216 passed=216 failed=0 verdict=PASS
 
 ~~~~
-
-
-## 64. ASSISTANT (seq 728, 2027-01-01T11:58:34Z)
-
-### Reasoning
-
-a21 added `DG_TEST(fix12_p86_bustboth_player_busted_suppresses_overkill_coin_bonus)` at line 2032. Let me read it to know expected strings.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a28\\repo; Get-Content tests\\gameplay\\test_main_game_session_results.cpp | Select-Object -Skip 2031 -First 70", "workdir": "C:\\dgps4-a28\\repo"}
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; Get-ChildItem tools -Recurse -Filter '*p20*' | ForEach-Object { $_.FullName.Substring($PWD.Path.Length+1) }; Get-ChildItem tools -Recurse -Filter '*playthrough*' | ForEach-Object { $_.FullName.Substring($PWD.Path.Length+1) } | Select-Object -First 12; Write-Host '--- p20 golden tools?'; Get-ChildItem tools\\parity | Where-Object { $_.Name -match 'p20|p07|validate|golden|determin' } | Select-Object Name"}
 ~~~~
 
 Output:
 
 ~~~~
-DG_TEST(fix12_p86_bustboth_player_busted_suppresses_overkill_coin_bonus) {
-    // Original IsFamOverkill 0x144df26b0 returns false when the live player
-    // DrinkerStatus byte[+0x120] is set (0x144df273c cmp byte ptr [rdx+0x120],0
-    // -> dl=1 -> 0x144df2763 test dl,dl; jne false). In BustBoth/BustPlayer
-    // the player is busted, so CalcVictoryCoinReward 0x144ded2b0 (call
-    // IsFamOverkill @0x144ded350, GetExcessAlcohol @0x144ded367) does not add
-    // Rule.OverkillCoinPerAlcohol(5) * excess.
-    {
-        // Both bust: player 8/14 + drink 40 -> 17/14; Fam 8/6 + drink 40 ->
-        // 17/6 (excess 11 >= margin 10). The pre-fix port recorded
-        // overkill=true excess=11 and paid 2*34 + 5*11 = 123 coins; the
-        // original pays base 2*34 = 68.
-        Rig rig;
-        rig.progress->set_coin(5);
-        rig.ctx().active_fam_rule_id = 0;
-        rig.ctx().has_miser_soul = false;
-        rig.ctx().player_intoxication = 8;
-        rig.ctx().fam_intoxication = 8;
-        rig.ctx().player_drink_id = 40;
-        rig.ctx().fam_drink_id = 40;
-        rig.enter(StateIndex::Cheer);
-        const SessionContext& ctx = rig.ctx();
-        DG_CHECK_EQ(ctx.last_bust_outcome, std::string("BustBoth"));
-        DG_CHECK(ctx.last_player_busted);
-        DG_CHECK(ctx.last_fam_busted);
-        DG_CHECK_EQ(ctx.player_intoxication, 17);
-        DG_CHECK_EQ(ctx.fam_intoxication, 17);
-        DG_CHECK_EQ(ctx.battle_alcohol_score, 34);
-        DG_CHECK_EQ(ctx.overkill_excess, 0);
-        DG_CHECK(trace_has(ctx, "overkill", "Cheer",
-                           "player=17/14 fam=17/6 excess=11 margin=10 "
-                           "overkill=false alcohol_score=34"));
-        DG_CHECK(trace_has(ctx, "victory_coin", "BustBoth",
-                           "base=68 coins=68 resolved=true"));
-        DG_CHECK(trace_has(ctx, "add_coin", "BustBoth",
-                           "amount=68 coin=5->73"));
-        DG_CHECK_EQ(rig.progress->coin(), 73);
-        DG_CHECK_EQ(ctx.last_coin_delta, 68);
-    }
-    {
-        // Control: Fam overflow 11 with a safe player (player 1/14, Fam 17/6
-        // -> BustBartender). player_busted=false keeps overkill=true:
-        // 2*(1+17) + 5*11 = 36 + 55 = 91 coins.
-        Rig rig;
-        rig.progress->set_coin(5);
-        rig.ctx().active_fam_rule_id = 0;
-        rig.ctx().has_miser_soul = false;
-        rig.ctx().player_intoxication = 0;
-        rig.ctx().player_alcohol_max = 14;
-        rig.ctx().fam_intoxication = 8;
-        rig.ctx().fam_alcohol_max = 6;
-        rig.ctx().player_drink_id = 10;
-        rig.ctx().fam_drink_id = 40;
-        rig.enter(StateIndex::Cheer);
-        const SessionContext& ctx = rig.ctx();
-        DG_CHECK_EQ(ctx.last_bust_outcome, std::string("BustBartender"));
-        DG_CHECK(!ctx.last_player_busted);
-        DG_CHECK(ctx.last_fam_busted);
-        DG_CHECK_EQ(ctx.overkill_excess, 11);
-        DG_CHECK(trace_has(ctx, "overkill", "Cheer",
-                           "player=1/14 fam=17/6 excess=11 margin=10 "
-                           "overkill=true alcohol_score=18"));
-        DG_CHECK(trace_has(ctx, "victory_coin", "BustBartender",
-                           "base=91 coins=91 resolved=true"));
-        DG_CHECK_EQ(ctx.last_coin_delta, 91);
-        DG_CHECK_EQ(rig.progress->coin(), 96);
-    }
-}
-
-DG_TEST(fix12_cheer_overkill_wiring_states_hooks_and_observer) {
-
-~~~~
-
-
-## 65. ASSISTANT (seq 738, 2027-01-01T11:58:37Z)
-
-### Reasoning
-
-a21's session test covers the full behavior (base=68 coins=68, control base=91). Good.
-
-Now update my audit tool to support the merged implementation:
-1. Regex for coin status: allow comment/multiline.
-2. Session test accept either `DG_TEST(fix12a_agent28_bust_both_player_busted_blocks_fam_overkill_bonus)` with "base=68 coins=68 resolved=true unresolved=" + "base=91 coins=91 resolved=true" OR `DG_TEST(fix12_p86_bustboth_player_busted_suppresses_overkill_coin_bonus)` with "base=68 coins=68 resolved=true" and "base=91 coins=91 resolved=true".
-3. Facade test: accept my r4 check or a21's `evaluate_overkill(24, 14, ScoringHooks{}, true)` + `busted_reward.coins_before_multipliers, 84` — wait a21 added those to test_scoring.cpp, not test_p16_agent47_scoring_facade.cpp. Let me check what a21's facade test contains: maybe a21 added to facade test? The diffstat lists tests/gameplay/test_scoring.cpp but not test_p16_agent47_scoring_facade.cpp. So check the scoring_cpp test file for the reward regression; update "facade" check to accept tests/gameplay/test_scoring.cpp busted assertions (evaluate_overkill(24,14,...true), busted_reward coins 84, and busted_input.player_busted=true).
-4. scoring_ui test: accept a21's `sui::bind_overkill(binder, 120, 100, {}, true)` + `!busted_player.evaluation.overkill` or my r4 text.
-5. event router test: accept a21's `gameplay.apply_battle_overkill(60, 50, {}, true)` (checking false) or my r4 text.
-6. Binary run: change session test binary needle to a21's `fix12_p86_bustboth_player_busted_suppresses_overkill_coin_bonus` if present, else my r4 name. Add test_scoring binary test? dg_gameplay_scoring_tests? Let me find the binary name for test_scoring.cpp: ctest list contains `dg_scoring_tests`? Let me check bin exes.
-
-Let me check binary names and outputs.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28; Get-ChildItem work\\build-r4\\bin\\dg_scoring*.exe | Select-Object Name; .\\work\\build-r4\\bin\\dg_gameplay_session_tests.exe 2>&1 | Select-String \"busted_suppresses|72/|71/|Summary\" | Select-Object -Last 5 | ForEach-Object { $_.Line }", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
+tools\parity\p20_agent21_reference_flow
+tools\parity\p20_agent31_acceptance.py
+tools\parity\p20_agent47_scoring_flow_audit.py
+tools\parity\p20_agent9_host_integration_check.py
+tools\parity\p20_build_av_cue_table.py
+tools\parity\p20_trace_tool.py
+tools\qa\p20_agent35_acceptance_audit.py
+tools\qa\p20_agent35_verify.py
+--- p20 golden tools?
 
 Name
 ----
-dg_scoring_recovered_tests.exe
-dg_scoring_tests.exe
-dg_scoring_ui_p16_agent29_tests.exe
-dg_scoring_ui_p16_agent7_crosscheck.exe
-dg_scoring_ui_recovered_tests.exe
-dg_scoring_ui_tests.exe
-[ RUN  ] fix12_p86_bustboth_player_busted_suppresses_overkill_coin_bonus
-[  OK  ] fix12_p86_bustboth_player_busted_suppresses_overkill_coin_bonus
-Summary: 71/71 tests passed, 0 failed checks
+goldens
+p16_agent38_goldens
+p20_agent21_reference_flow
+goldens.py
+make_synthetic_goldens.py
+p20_agent31_acceptance.py
+p20_agent47_scoring_flow_audit.py
+p20_agent9_host_integration_check.py
+p20_build_av_cue_table.py
+p20_trace_tool.py
 
 
 ~~~~
 
-### Tool: shell (completed)
 
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28\\repo; Select-String -Path tests\\gameplay\\test_p16_agent47_scoring_facade.cpp -Pattern \"busted|player_busted\" | Select-Object -First 8 | ForEach-Object { $_.LineNumber.ToString() + \": \" + $_.Line.Trim() }; Select-String -Path tests\\gameplay\\test_scoring.cpp -Pattern \"busted_reward|busted_input.player_busted|evaluate_overkill\\(24, 14\" | ForEach-Object { $_.LineNumber.ToString() + \": \" + $_.Line.Trim() }", "workdir": "C:\\dgps4-a28\\repo"}
-~~~~
-
-Output:
-
-~~~~
-1498: OverkillEvaluation at = evaluate_overkill(24, 14);
-1507: OverkillEvaluation busted = evaluate_overkill(24, 14, ScoringHooks{}, true);
-1525: busted_input.player_busted = true;
-1526: VictoryCoinReward busted_reward =
-1528: DG_CHECK(busted_reward.resolved);
-1529: DG_CHECK_EQ(busted_reward.coins_before_multipliers, 84);
-1530: DG_CHECK_EQ(busted_reward.coins, 84);
-1539: OverkillEvaluation overridden = evaluate_overkill(24, 14, overkill_hooks);
-
-~~~~
-
-
-## 66. ASSISTANT (seq 752, 2027-01-01T11:58:43Z)
+## 53. ASSISTANT (seq 682, 2027-01-01T12:31:58Z)
 
 ### Reasoning
 
-Wait — session tests summary now says 71/71, but earlier (before build of a21/retry) also 71/71? Earlier output after first fix build (a21+retry merged) said 71/71. Before that, owner tree baseline build I didn't run session tests separately (ctest had 205 tests, session binary not counted?). Fine.
+par03 exe audit 216/216 PASS.
 
-Hmm wait, a49's new DG_TEST should have increased count from 69 to 70, and a21's to 71. Good: 71/71.
-
-Now edit my audit tool file `repo/tools/parity/fix12a_agent28_player_busted_overkill_audit.py` to accommodate the a21-equivalent implementation. Let me read the relevant lines 140-180 to edit accurately.
-
-### Tool: read (completed)
-
-Input:
-
-~~~~
-{"limit": 115, "offset": 120, "path": "C:\\dgps4-a28\\repo\\tools\\parity\\fix12a_agent28_player_busted_overkill_audit.py"}
-~~~~
-
-Output:
-
-~~~~
-Read file C:\dgps4-a28\repo\tools\parity\fix12a_agent28_player_busted_overkill_audit.py, lines 120-234
-120:               "CalcVictoryCoinReward gates the bonus on IsFamOverkill")
-121:         check("exe.calc_victory_coin_bonus_block",
-122:               has_insn(coin_insns, 0x144DED367, "call", "0x144daa4d0") and
-123:               has_insn(coin_insns, 0x144DED378, "mov", "ecx, dword ptr [rcx + 0xf0]"),
-124:               "rate Rule+0xf0 over GetExcessAlcohol; skipped when al==0")
-125: 
-126:     # ---- port source checks ---------------------------------------------------
-127:     scoring_h = _read(root / "src/gameplay/scoring.h")
-128:     scoring_cpp = _read(root / "src/gameplay/scoring.cpp")
-129:     session_cpp = _read(root / "src/gameplay/main_game_session.cpp")
-130:     cond_h = _read(root / "src/event_runtime/include/dg/event_runtime/condition_providers.hpp")
-131:     cond_cpp = _read(root / "src/event_runtime/src/condition_providers.cpp")
-132:     router_h = _read(root / "src/event_runtime/include/dg/event_runtime/event_router.hpp")
-133:     router_cpp = _read(root / "src/event_runtime/src/event_router.cpp")
-134:     engine_cpp = _read(root / "src/ps4_app/runtime_engine.cpp")
-135:     sui_h = _read(root / "src/scoring_ui/scoring_ui.h")
-136:     sui_cpp = _read(root / "src/scoring_ui/scoring_ui.cpp")
-137: 
-138:     check("port.coin_input_player_busted",
-139:           _has(scoring_h, r"struct VictoryCoinInput \{.*?bool player_busted = false;"),
-140:           "VictoryCoinInput::player_busted")
-141:     check("port.overkill_signature_player_busted",
-142:           _has(scoring_h, r"evaluate_overkill\(int intoxication, int alcohol_max,\s*"
-143:                           r"const ScoringHooks& hooks = ScoringHooks\{\},\s*"
-144:                           r"bool player_busted = false\);"),
-145:           "evaluate_overkill(..., bool player_busted = false)")
-146:     check("port.coin_status_byte_120_from_player_busted",
-147:           _has(scoring_cpp,
-148:                r'status_obj\["byte_0x120"\] = JsonValue::make_number\(input\.player_busted \? 1\.0 : 0\.0\);'),
-149:           "evaluate_victory_coin_reward status byte")
-150:     check("port.overkill_status_byte_120_from_player_busted",
-151:           _has(scoring_cpp,
-152:                r'status_obj\["byte_0x120"\] = JsonValue::make_number\(player_busted \? 1\.0 : 0\.0\);'),
-153:           "evaluate_overkill status byte")
-154:     # Require the flag computation to appear before the evaluate_overkill call
-155:     # in Cheer (first occurrence of the ordered pair).
-156:     pb_pos = session_cpp.find("const bool player_busted = is_bust_outcome(player_app.outcome);")
-157:     ev_pos = session_cpp.find("scoring::evaluate_overkill(")
-158:     ev_end = session_cpp.find(");", ev_pos)
-159:     ev_block = session_cpp[ev_pos:ev_end] if ev_pos >= 0 else ""
-160:     check("port.cheer_flags_before_overkill",
-161:           pb_pos >= 0 and ev_pos > pb_pos and "player_busted" in ev_block,
-162:           {"player_busted_pos": pb_pos, "evaluate_overkill_pos": ev_pos})
-163:     check("port.cheer_passes_player_busted", "player_busted" in ev_block, ev_block[:200])
-164:     check("port.session_coin_input_player_busted",
-165:           "input.player_busted = ctx.last_player_busted;" in session_cpp)
-166:     check("port.story_runner_overkill_receives_player_busted",
-167:           _has(session_cpp,
-168:                r"apply_fam_overkill\(\s*story_runner->condition_state\(\), ctx\.fam_intoxication,\s*"
-169:                r"ctx\.fam_alcohol_max, ctx\.scoring_hooks,\s*ctx\.last_player_busted\);"))
-170:     check("port.runtime_engine_overkill_receives_player_busted",
-171:           _has(engine_cpp, r"apply_battle_overkill\(\s*ctx\.fam_intoxication, ctx\.fam_alcohol_max, "
-172:                            r"ctx\.scoring_hooks,\s*ctx\.last_player_busted\);"))
-173:     check("port.event_runtime_apply_fam_overkill_pass_through",
-174:           "bool player_busted = false);" in cond_h and
-175:        
-... [truncated 3986 chars]
-~~~~
-
-
-## 67. ASSISTANT (seq 762, 2027-01-01T11:58:46Z)
-
-### Reasoning
-
-Only 6 failing checks: line 146-149 (coin status regex), lines 188-198 (four test-name checks), line 204 (binary needle). Wait, 4 test checks + 1 binary + 1 port = 6. Yes.
-
-Edits:
-1. coin status regex allow comments/whitespace between `=` and value, and line breaks: 
-```
-_has(scoring_cpp, r'status_obj\["byte_0x120"\]\s*=\s*(?:/\*.*?\*/\s*)?(?:\\\n\s*)*JsonValue::make_number\(input\.player_busted \? 1\.0 : 0\.0\);')
-```
-Simpler: strip C++ comments from scoring_cpp then search whitespace-insensitive pattern. In a21's code:
-```
-    status_obj["byte_0x120"] =
-        JsonValue::make_number(input.player_busted ? 1.0 : 0.0);
-```
-So regex `status_obj\["byte_0x120"\]\s*=\s*JsonValue::make_number\(input\.player_busted \? 1\.0 : 0\.0\);` matches across newline because `\s*` includes newline. Good, no need comment handling since comment is before the assignment.
-
-2. tests.session: accept either implementation:
-```
-("DG_TEST(fix12a_agent28_bust_both_player_busted_blocks_fam_overkill_bonus)" in results_cpp and ...)
-or ("DG_TEST(fix12_p86_bustboth_player_busted_suppresses_overkill_coin_bonus)" in results_cpp and "base=68 coins=68 resolved=true" in results_cpp and "base=91 coins=91 resolved=true" in results_cpp)
-```
-3. tests.facade_busted_overkill_and_reward: read scoring tests too:
-```
-scoring_test = _read(root / "tests/gameplay/test_scoring.cpp")
-ok = ("busted_reward.coins_before_multipliers, 84" in facade_cpp and "evaluate_overkill(24, 14, ScoringHooks{}, true)" in facade_cpp) or ("busted_reward.coins_before_multipliers, 84" in scoring_test and "evaluate_overkill(24, 14, ScoringHooks{}, true)" in scoring_test and "busted_input.player_busted = true;" in scoring_test)
-```
-4. tests.scoring_ui_player_busted: a21's test text: `sui::bind_overkill(binder, 120, 100, {}, true)` and `DG_CHECK(!busted_player.evaluation.overkill)`; use whitespace-flexible regex: `_has(sui_test, r"bind_overkill\(binder, 120, 100,\s*(?:scoring::)?(?:ScoringHooks)?\{\}, true\)")`. a21 added `const auto busted_player = sui::bind_overkill(binder, 120, 100, {}, true);`. Regex `bind_overkill\(binder, 120, 100, \{\}, true\)` OR original.
-5. tests.event_router: a21 added `gameplay.apply_battle_overkill(60, 50, {}, true)` and my r4 added `apply_battle_overkill(100, 50, ..., true)`. Accept either with regex.
-6. binary session needle: check either a21 test needle `fix12_p86_bustboth_player_busted_suppresses_overkill_coin_bonus` or my r4 needle. I'll make runs support list of candidate needles; simplest: choose the needle based on presence of test name in results_cpp. Also add `dg_scoring_tests.exe` test? What is the DG_TEST name containing busted in test_scoring.cpp? Let me check: line 1507 inside `deck_bonus_overkill_and_board_score`? Actually earlier at line 1498 `OverkillEvaluation at = evaluate_overkill(24, 14);` inside DG_TEST(deck_bonus_overkill_and_board_score). Fine, add run ("dg_scoring_tests.exe", "deck_bonus_overkill_and_board_score").
-
-Let me apply edits with edit tool.
-
-### Tool: edit (completed)
-
-Input:
-
-~~~~
-{"newString": "    check(\"port.coin_status_byte_120_from_player_busted\",\n          _has(scoring_cpp,\n               r'status_obj\\[\"byte_0x120\"\\]\\s*=\\s*JsonValue::make_number\\(input\\.player_busted \\? 1\\.0 : 0\\.0\\);'),\n          \"evaluate_victory_coin_reward status byte\")", "oldString": "    check(\"port.coin_status_byte_120_from_player_busted\",\n          _has(scoring_cpp,\n               r'status_obj\\[\"byte_0x120\"\\] = JsonValue::make_number\\(input\\.player_busted \\? 1\\.0 : 0\\.0\\);'),\n          \"evaluate_victory_coin_reward status byte\")", "path": "C:\\dgps4-a28\\repo\\tools\\parity\\fix12a_agent28_player_busted_overkill_audit.py"}
-~~~~
-
-Output:
-
-~~~~
-Edited repo/tools/parity/fix12a_agent28_player_busted_overkill_audit.py (1 replacement)
-~~~~
-
-### Tool: edit (completed)
-
-Input:
-
-~~~~
-{"newString": "    results_cpp = _read(root / \"tests/gameplay/test_main_game_session_results.cpp\")\n    facade_cpp = _read(root / \"tests/gameplay/test_p16_agent47_scoring_facade.cpp\")\n    scoring_test = _read(root / \"tests/gameplay/test_scoring.cpp\")\n    sui_test = _read(root / \"tests/scoring_ui/test_scoring_ui.cpp\")\n    router_test = _read(root / \"tests/event_runtime/test_event_router.cpp\")\n    # Either the agent-28 round-4 test or the equivalent agent-21 test that\n    # landed on the owner tree af2ddd78 (both assert BustBoth base=68 and the\n    # safe-player BustBartender control base=91).\n    a28_session_test = (\n        \"DG_TEST(fix12a_agent28_bust_both_player_busted_blocks_fam_overkill_bonus)\" in results_cpp and\n        \"base=68 coins=68 resolved=true unresolved=\" in results_cpp and\n        \"base=91 coins=91 resolved=true\" in results_cpp)\n    a21_session_test = (\n        \"DG_TEST(fix12_p86_bustboth_player_busted_suppresses_overkill_coin_bonus)\" in results_cpp and\n        \"base=68 coins=68 resolved=true\" in results_cpp and\n        \"base=91 coins=91 resolved=true\" in results_cpp)\n    check(\"tests.session_bust_both_overkill_gate\",\n          a28_session_test or a21_session_test,\n          {\"a28_round4_test\": a28_session_test, \"a21_merged_test\": a21_session_test})\n    check(\"tests.facade_busted_overkill_and_reward\",\n          (\"busted_reward.coins_before_multipliers, 84\" in facade_cpp and\n           \"evaluate_overkill(24, 14, ScoringHooks{}, true)\" in facade_cpp) or\n          (\"busted_reward.coins_before_multipliers, 84\" in scoring_test and\n           \"evaluate_overkill(24, 14, ScoringHooks{}, true)\" in scoring_test and\n           \"busted_input.player_busted = true;\" in scoring_test),\n          \"busted player drops the +5*excess bonus: 2*42=84, not 144\")\n    check(\"tests.scoring_ui_player_busted\",\n          _has(sui_test, r\"bind_overkill\\(binder, 120, 100,\\s*(?:scoring::)?(?:ScoringHooks)?\\{\\}, true\\)\"),\n          \"scoring_ui bind_overkill(..., player_busted=true) regression\")\n    check(\"tests.event_router_player_busted\",\n          _has(router_test, r\"apply_battle_overkill\\((?:100, 50|60, 50), (?:dg::gameplay::scoring::)?(?:ScoringHooks)?\\{\\},\\s*true\\)\"),\n          \"event router apply_battle_overkill(..., player_busted=true) regression\")\n\n    binary_runs = []\n    if args.build_dir:\n        bdir = Path(args.build_dir) / \"bin\"\n        session_needle = (\n            \"fix12a_agent28_bust_both_player_busted_blocks_fam_overkill_bonus\"\n            if a28_session_test and not a21_session_test\n            else \"fix12_p86_bustboth_player_busted_suppresses_overkill_coin_bonus\")\n        runs = [\n            (\"dg_gameplay_session_tests.exe\", session_needle),\n            (\"dg_scoring_tests.exe\", \"deck_bonus_overkill_and_board_score\"),\n            (\"dg_p16_agent47_scoring_facade_tests.exe\", \"p16_agent47_coin_signed_step_and_victory_parity\"),\n            (\"dg_p16_agent47_scoring_facade_tests.exe\", \"p16_agent47_deck_bonus_and_overkill_parity\"),\n            (\"dg_scoring_ui_tests.exe\", \"overkill_is_data_only_because_widget_tree_is_empty\"),\n            (\"dg_event_runtime_tests.exe\", \"runtime_gameplay_apply_battle_overkill\"),\n        ]", "oldString": "    results_cpp = _read(root / \"tests/gameplay/test_main_game_session_results.cpp\")\n    facade_cpp = _read(root / \"tests/gameplay/test_p16_agent47_scoring_facade.cpp\")\n    sui_test = _read(root / \"tests/scoring_ui/test_scoring_ui.cpp\")\n    router_test = _read(root / \"tests/event_runtime/test_event_router.cpp\")\n    check(\"tests.session_bust_both_overkill_gate\",\n          \"DG_TEST(fix12a_agent28_bust_both_player_busted_blocks_fam_overkill_bonus)\" in results_cpp and\n          \"base=68 coins=68 resolved=true unresolved=\" in results_cpp and\n          \"base=91 coins=91 resolved=true\" in results_cpp)\n    check(\"tests.facade_busted_overkill_and_rew
-... [truncated 1305 chars]
-~~~~
-
-Output:
-
-~~~~
-Edited repo/tools/parity/fix12a_agent28_player_busted_overkill_audit.py (1 replacement)
-~~~~
-
-
-## 68. ASSISTANT (seq 776, 2027-01-01T11:59:01Z)
-
-### Reasoning
-
-Also the earlier audit check `port.cheer_flags_before_overkill`: pb_pos = first occurrence of `const bool player_busted = ...` — in a21 tree, there might be an earlier occurrence? It passed already (only 6 fails previously). Fine.
-
-Run the updated player_busted audit on the fix tree. Also re-run on owner tree af2ddd78? To show before-fix failure with the updated tool, I could run with --repo-root set to a worktree of af2ddd78, or use the prior owner json (old tool). Better: create a temporary worktree of af2ddd78? There's already maybe work/wt_owner (old). Simpler: `git -C repo worktree add work/wt_owner_af2 af2ddd78`? It would create new worktree, then run audit --repo-root work/wt_owner_af2 with build-dir work/build-r4? Binary checks would run fixed binaries (which pass) — to show before-fix binary results, I'd need owner build. Not necessary: earlier `r5_player_busted_audit_owner.json` recorded 9 failures with the old tool on owner tree, including binary fail of my test name (which doesn't exist in owner). Hmm, that's not clean "before" evidence. a21/a31 already produced before/after probes. For my own A/B evidence, I can use the runtime probe: build owner tree binaries? We already rebuilt build-r4 over the fix tree, so no owner binaries. Could configure a separate small probe compiling just scoring/main_game_session? That's heavy.
-
-Alternative A/B: use git stash on source? We can rebuild owner tree in a separate worktree + build dir later if time permits. Or simply rely on:
-- source diff: af2ddd78 scoring.cpp has `status_obj["byte_0x120"] = JsonValue::make_number(0.0)` (in both functions) and main_game_session.cpp evaluates overkill before computing player_busted. Show via `git show af2ddd78:src/gameplay/scoring.cpp | Select-String`.
-- exe anchors from audit: original requires byte==0.
-- after-fix runtime: session test passing base=68 vs control 91 and trace overkill=false. And prior agent-31 runtime probe: owner tree gave base=266 coins=532? Wait different scenario (player 15/14 fam 118/6), port pre-fix over-awarded 1120 coins.
-
-Actually I could run a clean A/B by creating a worktree with owner tree and building only dg_gameplay_session_tests target? Ninja target required: compiling main_game_session.cpp + dependencies ~ maybe 1-2 min with 8 jobs? Since the build dir separate, it compiles all object files (~486 targets, took ~3 min). Could be worth it for truthful before evidence if time permits. But the helper report doesn't need to reprove a21's before numbers—I verified source-level and can cite a21/a31 before/after. I'll focus on after verification and pin/pin-neutral checks.
-
-Let me now run the updated player_busted audit and the broader suite on the fix tree.
-
-Commands for p20/playthrough/trace etc. Need exact paths:
-- dg_playthrough.exe --repo-root repo --out work\r5_pt ... Let me check dg_playthrough usage and p20_trace_tool. From r4 report: `dg_playthrough.exe --repo-root repo --out work\r4f_pt` -> ok=1 records=770 ... `p20_trace_tool.py check-golden` -> PASS.
-Let me see p20_trace_tool help and dg_playthrough help quickly.
+Now p20: check `tools\parity\p20_trace_tool.py` usage, `p20_agent31_acceptance.py`, `p20_agent9_host_integration_check.py`, `p20_agent47_scoring_flow_audit.py`, `p20_agent35...`. Also run fresh `dg_playthrough.exe` to independently regenerate the trace and compare hash with committed golden. Look at how owner evidence ran it: check `reports/evidence/fix12/agent-20/p20_determinism.txt` head? Or check dg_playthrough usage: run `work\build_a28_final\bin\dg_playthrough.exe --help`.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a28; python repo\\tools\\parity\\fix12a_agent28_player_busted_overkill_audit.py --repo-root repo --exe C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe --build-dir work/build-r4 --json-out work\\r5_player_busted_audit_fix.json *> work\\r5_player_busted_audit_fix.txt; \"EXIT=$LASTEXITCODE\"; Get-Content work\\r5_player_busted_audit_fix.txt -Tail 30", "timeout": 120000, "workdir": "C:\\dgps4-a28"}
+{"command": "cd C:\\dgps4-a28; .\\work\\build_a28_final\\bin\\dg_playthrough.exe --help 2>&1 | Select-Object -First 25; Write-Host '--- p20 trace tool usage'; Select-String -Path work\\wt_a28_final\\tools\\parity\\p20_trace_tool.py -Pattern 'add_argument|usage|def main' | Select-Object -First 14 | ForEach-Object { $_.Line.Trim() }"}
 ~~~~
 
 Output:
 
 ~~~~
-EXIT=0
-checks=28 passed=28 failed=0 verdict=PASS
-  [PASS] exe.identity
-  [PASS] exe.is_fam_overkill_reads_player_status
-  [PASS] exe.is_fam_overkill_busted_flag_returns_false
-  [PASS] exe.is_fam_overkill_excess_margin
-  [PASS] exe.calc_victory_coin_calls_is_fam_overkill
-  [PASS] exe.calc_victory_coin_bonus_block
-  [PASS] port.coin_input_player_busted
-  [PASS] port.overkill_signature_player_busted
-  [PASS] port.coin_status_byte_120_from_player_busted
-  [PASS] port.overkill_status_byte_120_from_player_busted
-  [PASS] port.cheer_flags_before_overkill
-  [PASS] port.cheer_passes_player_busted
-  [PASS] port.session_coin_input_player_busted
-  [PASS] port.story_runner_overkill_receives_player_busted
-  [PASS] port.runtime_engine_overkill_receives_player_busted
-  [PASS] port.event_runtime_apply_fam_overkill_pass_through
-  [PASS] port.event_router_apply_battle_overkill_pass_through
-  [PASS] port.scoring_ui_bind_overkill_player_busted
-  [PASS] tests.session_bust_both_overkill_gate
-  [PASS] tests.facade_busted_overkill_and_reward
-  [PASS] tests.scoring_ui_player_busted
-  [PASS] tests.event_router_player_busted
-  [PASS] binary.dg_gameplay_session_tests.exe.fix12_p86_bustboth_player_busted_suppresses_overkill_coin_bonus
-  [PASS] binary.dg_scoring_tests.exe.deck_bonus_overkill_and_board_score
-  [PASS] binary.dg_p16_agent47_scoring_facade_tests.exe.p16_agent47_coin_signed_step_and_victory_parity
-  [PASS] binary.dg_p16_agent47_scoring_facade_tests.exe.p16_agent47_deck_bonus_and_overkill_parity
-  [PASS] binary.dg_scoring_ui_tests.exe.overkill_is_data_only_because_widget_tree_is_empty
-  [PASS] binary.dg_event_runtime_tests.exe.runtime_gameplay_apply_battle_overkill
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28; Get-ChildItem work\\build-r4\\bin\\dg_playthrough*.exe | Select-Object Name; .\\work\\build-r4\\bin\\dg_playthrough.exe --help 2>&1 | Select-Object -First 20; python repo\\tools\\parity\\p20_trace_tool.py --help 2>&1 | Select-Object -First 25", "timeout": 60000, "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-
-Name
-----
-dg_playthrough_tests.exe
-dg_playthrough.exe
 usage: dg_playthrough [--repo-root DIR] [--out DIR] [--save-dir DIR]
                      [--trace FILE] [--summary FILE] [--seed N]
                      [--no-reset-save] [--help]
+--- p20 trace tool usage
+Exit codes: 0 = pass, 1 = validation/check failure, 2 = usage/IO error.
+EXIT_USAGE = 2
+"""Usage / IO error (exit code 2)."""
+p_val.add_argument("--trace", required=True)
+p_val.add_argument("--label", default=None)
+p_val.add_argument("--json", action="store_true")
+p_val.add_argument("--out", default=None)
+p_val.add_argument("--expect-sha256", default=None)
+p_val.add_argument("--expect-bytes", type=int, default=None)
+p_val.add_argument("--no-require-cues", action="store_true")
+p_det.add_argument("--trace", action="append", required=True)
+p_det.add_argument("--json", action="store_true")
+p_det.add_argument("--out", default=None)
+p_det.add_argument("--no-require-cues", action="store_true")
+
+~~~~
+
+
+## 54. ASSISTANT (seq 692, 2027-01-01T12:32:01Z)
+
+### Reasoning
+
+Run fresh dg_playthrough twice into work\a28v\p20_run1 and p20_run2 (each needs a repo-root; --repo-root likely points to the worktree which contains analysis/... and data). Let's run with --repo-root work\wt_a28_final and temporary save dirs. Check how the owner ran it: maybe `reports/evidence/fix12/agent-20/p20_determinism.txt` head or TASK docs. Look at the trace tool subcommands: `validate`, `determinism`. Run:
+
+```
+work\build_a28_final\bin\dg_playthrough.exe --repo-root work\wt_a28_final --out work\a28v\p20_run1 --save-dir work\a28v\p20_save1 --trace work\a28v\p20_run1.trace.jsonl --summary work\a28v\p20_run1.summary.json
+```
+
+Wait, `--out DIR` may produce trace/summary there. Let me check dg_playthrough usage in source or help by running `--help` only shows options. Let me check `src/playthrough/playthrough_main.cpp` argument handling quickly.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; Select-String -Path src\\playthrough\\playthrough_main.cpp -Pattern '--out|--trace|--summary|--save-dir|--repo-root|--no-reset-save|default' | Select-Object -First 20 | ForEach-Object { \"$($_.LineNumber): $($_.Line.Trim())\" }"}
+~~~~
+
+Output:
+
+~~~~
+28: std::cout << "usage: dg_playthrough [--repo-root DIR] [--out DIR] [--save-dir DIR]\n"
+29: "                     [--trace FILE] [--summary FILE] [--seed N]\n"
+30: "                     [--no-reset-save] [--help]\n";
+84: if (arg == "--repo-root") {
+85: const char* v = need_value("--repo-root");
+88: } else if (arg == "--out") {
+89: const char* v = need_value("--out");
+92: } else if (arg == "--save-dir") {
+93: const char* v = need_value("--save-dir");
+96: } else if (arg == "--trace") {
+97: const char* v = need_value("--trace");
+100: } else if (arg == "--summary") {
+101: const char* v = need_value("--summary");
+108: } else if (arg == "--no-reset-save") {
+
+~~~~
+
+
+## 55. ASSISTANT (seq 702, 2027-01-01T12:32:04Z)
+
+### Reasoning
+
+Run two fresh playthroughs with distinct save dirs and outputs. Let's do it.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; $bin='C:\\dgps4-a28\\work\\build_a28_final\\bin\\dg_playthrough.exe'; $root='C:\\dgps4-a28\\work\\wt_a28_final'; foreach ($i in 1,2) { & $bin --repo-root $root --out \"C:\\dgps4-a28\\work\\a28v\\p20_run$i\" --save-dir \"C:\\dgps4-a28\\work\\a28v\\p20_save$i\" --trace \"C:\\dgps4-a28\\work\\a28v\\p20_run$i.trace.jsonl\" --summary \"C:\\dgps4-a28\\work\\a28v\\p20_run$i.summary.json\" *> \"C:\\dgps4-a28\\work\\a28v\\p20_run$i.log\"; \"RUN${i}_EXIT=$LASTEXITCODE\" }; Get-Content work\\a28v\\p20_run1.log -Tail 5; Get-Content work\\a28v\\p20_run2.log -Tail 5; Get-FileHash work\\a28v\\p20_run1.trace.jsonl,work\\a28v\\p20_run2.trace.jsonl,work\\a28v\\p20_run3.trace.jsonl -Algorithm SHA256 -ErrorAction SilentlyContinue | Select-Object Hash, @{n='Path';e={Split-Path $_.Path -Leaf}}", "timeout": 600000}
+~~~~
+
+Output:
+
+~~~~
+RUN1_EXIT=0
+RUN2_EXIT=0
+ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 trace=C:\dgps4-a28\work\a28v\p20_run1.trace.jsonl
+ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 trace=C:\dgps4-a28\work\a28v\p20_run2.trace.jsonl
+
+Hash                                                             Path
+----                                                             ----
+A079CE1B51189C0B977FE4E5133F6FAF527A3A66A65227DB30C38B8B19928F77 p20_run1.trace.jsonl
+A079CE1B51189C0B977FE4E5133F6FAF527A3A66A65227DB30C38B8B19928F77 p20_run2.trace.jsonl
+
+
+Exit code: 1
+~~~~
+
+
+## 56. ASSISTANT (seq 712, 2027-01-01T12:32:08Z)
+
+### Reasoning
+
+Two fresh p20 runs identical, sha256 a079ce1b..., 770 records, 768 body, 106429 bytes probably. Deterministic.
+
+Run p20 validate + determinism subcommands of p20_trace_tool.py, golden check, agent31/9/47/35 checks, p07 validate? Let's check p20 trace tool subcommands.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; python tools\\parity\\p20_trace_tool.py --help 2>&1 | Select-Object -First 20; Write-Host '--- sizes'; (Get-Item C:\\dgps4-a28\\work\\a28v\\p20_run1.trace.jsonl).Length; Write-Host '--- golden'; Get-Content analysis\\parity\\p20_trace_golden.json | Select-Object -First 20"}
+~~~~
+
+Output:
+
+~~~~
 usage: p20_trace_tool.py [-h]
                          {validate,determinism,golden,check-golden,record} ...
 
@@ -4936,696 +5107,1110 @@ positional arguments:
 
 options:
   -h, --help            show this help message and exit
-
+--- sizes
+106429
+--- golden
+{
+  "covered_screens": [
+    "boot",
+    "title",
+    "menu",
+    "bar_round",
+    "search",
+    "result",
+    "pause",
+    "settings",
+    "save",
+    "load"
+  ],
+  "cues": {
+    "audio": 13,
+    "event": 596,
+    "input": 39,
+    "save": 8,
+    "ui": 32,
+    "video": 2
 
 ~~~~
 
 
-## 69. ASSISTANT (seq 790, 2027-01-01T11:59:11Z)
+## 57. ASSISTANT (seq 722, 2027-01-01T12:32:10Z)
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; python tools\\parity\\p20_trace_tool.py validate --trace C:\\dgps4-a28\\work\\a28v\\p20_run1.trace.jsonl --label agent-28-independent 2>&1 | Select-Object -Last 3; python tools\\parity\\p20_trace_tool.py determinism --trace C:\\dgps4-a28\\work\\a28v\\p20_run1.trace.jsonl --trace C:\\dgps4-a28\\work\\a28v\\p20_run2.trace.jsonl 2>&1 | Select-Object -Last 3; python tools\\parity\\p20_trace_tool.py check-golden --trace C:\\dgps4-a28\\work\\a28v\\p20_run1.trace.jsonl --golden analysis\\parity\\p20_trace_golden.json 2>&1 | Select-Object -Last 4", "timeout": 120000}
+~~~~
+
+Output:
+
+~~~~
+PASS trace=agent-28-independent sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 bytes=106429 records=770 source=port scenario=p20.full_playthrough covered=boot,title,menu,bar_round,search,result,pause,settings,save,load
+PASS determinism runs=2 identical=true sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 bytes=106429 records=770
+PASS golden=analysis/parity/p20_full_playthrough.trace.jsonl trace_sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 bytes=106429 records=770
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; foreach ($t in 'tools\\parity\\p20_agent31_acceptance.py','tools\\parity\\p20_agent9_host_integration_check.py','tools\\parity\\p20_agent47_scoring_flow_audit.py','tools\\qa\\p20_agent35_acceptance_audit.py') { Write-Host \"== $t\"; Select-String -Path $t -Pattern 'add_argument' | Select-Object -First 8 | ForEach-Object { $_.Line.Trim() } }"}
+~~~~
+
+Output:
+
+~~~~
+== tools\parity\p20_agent31_acceptance.py
+p_check.add_argument("--trace", required=True)
+p_check.add_argument("--no-require-cues", action="store_true")
+p_check.add_argument("--json", action="store_true")
+p_check.add_argument("--out")
+p_golden.add_argument("--trace", required=True)
+p_golden.add_argument("--out", required=True)
+p_golden.add_argument("--no-require-cues", action="store_true")
+p_golden.add_argument("--json", action="store_true")
+== tools\parity\p20_agent9_host_integration_check.py
+ap.add_argument("--repo", required=True, help="repository root")
+ap.add_argument("--playthrough-exe", required=True, help="path to dg_playthrough.exe")
+ap.add_argument("--boot-harness-exe", required=True, help="path to dg_boot_harness_cli.exe")
+ap.add_argument("--work-dir", required=True, help="scratch dir for runs (recreated)")
+ap.add_argument("--out", help="write JSON evidence to this path")
+ap.add_argument("--build-dir", help="CMake build dir (enables linkage check)")
+ap.add_argument("--trace-tool", help="path to p20_trace_tool.py override")
+== tools\parity\p20_agent47_scoring_flow_audit.py
+parser.add_argument("--trace", required=True, help="dg-parity-trace-v1 JSONL path")
+parser.add_argument("--json-out", help="write full audit JSON to this path")
+parser.add_argument("--quiet", action="store_true", help="only print failures")
+parser.add_argument(
+== tools\qa\p20_agent35_acceptance_audit.py
+parser.add_argument("--repo-root", type=Path)
+parser.add_argument("--binary", type=Path)
+parser.add_argument("--out", type=Path)
+parser.add_argument("--json", action="store_true", dest="as_json")
+parser.add_argument("--work-dir", type=Path)
+parser.add_argument("--trace", type=Path,
+parser.add_argument("--seed", type=int, default=20261229)
+parser.add_argument("--self-test", action="store_true")
+
+~~~~
+
+
+## 58. ASSISTANT (seq 734, 2027-01-01T12:32:13Z)
 
 ### Reasoning
 
-Player busted audit now 28/28 PASS on fix tree (was 21/27 with 6 fails on same tree before adapting; on owner tree 18/27? earlier owner showed 9 fails? Let me check counts from owner json: "checks=27 passed=21 failed=6" was prebuild after merge; owner run probably also had 6? Earlier output listed 7 FAIL lines?? Let me check work\r5_player_busted_audit_owner.txt counts). Anyway, for report: on owner af2ddd78, source lacks gate (`status byte_0x120` hardcoded 0) and audit fails; after merging a21's fix, 28/28 pass.
+Validate/determinism/check-golden PASS. Now run p20 agent31 acceptance check on my fresh trace, agent47 scoring flow audit on my trace, agent9 host integration check (uses playthrough exe + boot harness cli; boot harness binary name? check bin), agent35 acceptance audit (needs --binary dg_playthrough.exe? or dg_p20... let's check). Also run parity unittest suite (410 tests, ~215s) in background.
 
-Wait: why did owner run have 27 checks and now 28? I added dg_scoring_tests binary run => +1 check.
-
-Now run the comprehensive verification suite on the fix tree. Let me look at how r4 ran these tools (paths & flags) from the transcript or tool docstrings. Let me check the commands quickly via --help for each tool:
-- p20: `dg_playthrough.exe --repo-root repo --out work\r5_pt` then `python repo\tools\parity\p20_trace_tool.py validate --trace work\r5_pt\...`? Let's inspect work\r4f_pt listing from previous season (exists).
+Let me kick off unittest suite in background and run agent31/47 on trace.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a28; Get-ChildItem work\\r4f_pt | Select-Object Name,Length; Get-Content work\\r4f_playthrough.txt -ErrorAction SilentlyContinue | Select-Object -First 10; Get-Content work\\r4f_ref_flow.txt -ErrorAction SilentlyContinue | Select-Object -First 12; Get-Content work\\r4_r15_trace.txt -ErrorAction SilentlyContinue | Select-Object -First 6; Get-ChildItem work\\r4f_ref_flow | Select-Object Name,Length", "workdir": "C:\\dgps4-a28"}
+{"background": true, "command": "cd C:\\dgps4-a28\\work\\wt_a28_final; python -m unittest discover -s tests\\parity -t . *> C:\\dgps4-a28\\work\\a28v\\unittest_parity.txt; \"UNITTEST_EXIT=$LASTEXITCODE\"; Get-Content C:\\dgps4-a28\\work\\a28v\\unittest_parity.txt -Tail 5", "timeout": 900000}
 ~~~~
 
 Output:
 
 ~~~~
-
-Name                      Length
-----                      ------
-save_state                
-trace.jsonl               106429
-ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 trace=C:\dgps4-a28\work\r4f_pt/trace.jsonl
-reference_flow scenario=p20_agent21_full_playthrough records=818 bytes=146463 sha256=e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219 runs=2 deterministic=true checks=63 passed
-scenario=full_round
-1|1|map_enter|MapEntry|options=From=NewGame?
-2|1|begin_play|MapEntry|StartCameraFade+WB_SharedDialogue
-3|1|from_option|MapEntry|From=NewGame branch=NewGame
-4|1|script|MapEntry|CS_EVENT_000_00 async
-5|1|script_completed|MapEntry|CS_EVENT_000_00
-run1                      
-run2                      
-reference_flow_driver.exe 3242886
-
-
-~~~~
-
-
-## 70. ASSISTANT (seq 800, 2027-01-01T11:59:15Z)
-
-### Reasoning
-
-Good. Now run all the key verifications in parallel batches on the fix tree:
-
-Batch 1 (background/long):
-A. playthrough: `work\build-r4\bin\dg_playthrough.exe --repo-root repo --out work\r5_pt` + validate + check-golden + determinism (run twice? run to r5_pt and r5_pt2? p20 tool validate/check-golden on trace; determinism requires 2 traces. Owner did x2. Let me run twice to two dirs and determinism).
-B. reference flow: `python repo\tools\parity\p20_agent21_reference_flow\run_reference_flow.py --repo-root repo --build-dir work\build-r4 --output work\r5_ref_trace.jsonl --work-dir work\r5_ref_flow --runs 2 --evidence work\r5_ref_evidence.json` — need exact flags; check help.
-C. r15 trace: how generated? In r4 evidence `r4_r15_trace.txt`; probably from a tool or from test? Let me check tools: `tools/parity/fix12_pin_consistency_audit.py` generates r15 via binary `dg_gameplay_session_tests.exe`? Or `tools/gameplay/run_full_round...`. Search for "full_round" tool.
-D. parity unittests: with DG_P20_21_BUILD_DIR=work\build-r4.
-E. par03 boundary audit and independent exe audit.
-F. audits: a6, a52, a53, a56, a57, a9, a19, spec, condition, p20 scoring.
-
-Let me check reference flow help and find r15 trace generator.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28; python repo\\tools\\parity\\p20_agent21_reference_flow\\run_reference_flow.py --help 2>&1 | Select-Object -First 30; Get-ChildItem repo\\tools\\parity\\*.py | Select-String -Pattern \"full_round\" -List | Select-Object -First 6 | ForEach-Object { $_.Path }", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-usage: run_reference_flow.py [-h] [--repo-root REPO_ROOT]
-                             [--build-dir BUILD_DIR] [--driver DRIVER]
-                             [--work-dir WORK_DIR] [--output OUTPUT]
-                             [--evidence EVIDENCE] [--seed SEED]
-                             [--boot-scenario BOOT_SCENARIO] [--runs RUNS]
-                             [--cxx CXX] [--keep-work-dir] [--quiet]
-
-p20 agent-21 deterministic host reference-flow trace generator
-
-options:
-  -h, --help            show this help message and exit
-  --repo-root REPO_ROOT
-                        repository root (default: inferred from this script)
-  --build-dir BUILD_DIR
-                        host CMake build directory (default: <repo-
-                        parent>/build-p20 if present)
-  --driver DRIVER       prebuilt driver executable
-  --work-dir WORK_DIR   directory for fresh boot/save runs (default: temporary
-                        directory)
-  --output OUTPUT       write canonical trace JSONL here
-  --evidence EVIDENCE   write small evidence JSON here
-  --seed SEED
-  --boot-scenario BOOT_SCENARIO
-  --runs RUNS           fresh-run count for determinism
-  --cxx CXX             C++ compiler for driver build
-  --keep-work-dir       keep the temporary work directory after the run
-  --quiet
-C:\dgps4-a28\repo\tools\parity\fix12_agent22c_retry_witness_ledger.py
-C:\dgps4-a28\repo\tools\parity\fix12_agent9_save_load_f2_f7_audit.py
-C:\dgps4-a28\repo\tools\parity\fix12_pin_consistency_audit.py
-C:\dgps4-a28\repo\tools\parity\fix12a_agent19_result_command_audit.py
-C:\dgps4-a28\repo\tools\parity\fix12a_agent52_polarity_bridge_audit.py
-C:\dgps4-a28\repo\tools\parity\p20_agent47_scoring_flow_audit.py
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"background": true, "command": "cd C:\\dgps4-a28; $env:DG_P20_21_BUILD_DIR='C:\\dgps4-a28\\work\\build-r4'; python -X utf8 -m unittest discover -s repo\\tests\\parity -p \"test_*.py\" *> work\\r5_parity_unittest.txt; \"EXIT=$LASTEXITCODE\"; Get-Content work\\r5_parity_unittest.txt -Tail 6", "timeout": 600000, "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-Command moved to the background (shell ID: sh_2d11e68e6002px7DsU48XIBMik).
-PID: 8588
-Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\6b760726c86958a564fe6699ff73eaaa98762d22\sh_2d11e68e6002px7DsU48XIBMik.out
+Command moved to the background (shell ID: sh_2d13c901c001GyN4ZvicJxo2kW).
+PID: 6024
+Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\6b760726c86958a564fe6699ff73eaaa98762d22\sh_2d13c901c001GyN4ZvicJxo2kW.out
 You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
 ~~~~
 
-
-## 71. ASSISTANT (seq 814, 2027-01-01T11:59:21Z)
-
-### Reasoning
-
-Wait: running unittest discovery with `-s repo\tests\parity` from C:\dgps4-a28 — the tests probably compute repo root relative to file or cwd? In r4 I ran from repo: `DG_P20_21_BUILD_DIR=work\build-r4 python -X utf8 -m unittest discover -s tests/parity -p "test_*.py"`. Running from C:\dgps4-a28 with -s repo\tests\parity may break relative paths (tests use cwd?). Let me check output later; likely tests resolve REPO via __file__, but some use relative "analysis/...". Previous r4 log work\r4_parity_unittest.txt tail could show. If it fails, rerun from repo dir with DG_P20_21_BUILD_DIR=..\work\build-r4 or C:\dgps4-a28\work\build-r4.
-
-Next run playthrough and reference flow. Let me run them in parallel (both are host binaries; no conflict if separate out dirs). Also r15 trace generation: look for a tool `run_trace` maybe `tools/gameplay/run_scenario_trace.py` or binary `dg_scenario_trace`. Let me check how r15_full_round_trace.txt was produced: search tools for "r15_full_round_trace".
-
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a28; Get-ChildItem repo\\tools -Recurse -Filter *.py | Select-String -Pattern \"r15_full_round_trace\" -List | Select-Object -First 8 | ForEach-Object { $_.Path }; Get-ChildItem work\\build-r4\\bin\\*trace*.exe,work\\build-r4\\bin\\*scenario*.exe -ErrorAction SilentlyContinue | Select-Object Name", "workdir": "C:\\dgps4-a28"}
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; python tools\\parity\\p20_agent31_acceptance.py check --trace C:\\dgps4-a28\\work\\a28v\\p20_run1.trace.jsonl 2>&1 | Select-Object -Last 4; python tools\\parity\\p20_agent47_scoring_flow_audit.py --trace C:\\dgps4-a28\\work\\a28v\\p20_run1.trace.jsonl 2>&1 | Select-Object -Last 5; Get-ChildItem C:\\dgps4-a28\\work\\build_a28_final\\bin -Filter '*boot*' | Select-Object Name", "timeout": 120000}
 ~~~~
 
 Output:
 
 ~~~~
-C:\dgps4-a28\repo\tools\parity\fix12_agent22c_retry_witness_ledger.py
-C:\dgps4-a28\repo\tools\parity\fix12_pin_consistency_audit.py
-C:\dgps4-a28\repo\tools\parity\fix12a_agent19_result_command_audit.py
-C:\dgps4-a28\repo\tools\parity\p20_agent47_scoring_flow_audit.py
+  ok: state_screens_all
+  ok: first_state_boot
+  ok: cues_all
+  ok: save_load_roundtrip
+p20-agent47-scoring-flow-v1: trace=C:\dgps4-a28\work\a28v\p20_run1.trace.jsonl bytes=106429 sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 records=770
+checks passed: 79/79
+RESULT: PASS (p86 scoring/result transitions conform)
 
 Name
 ----
-dg_gameplay_session_trace.exe
+dg_boot_harness_cli.exe
+dg_boot_harness_tests.exe
+dg_boot_sequence_tests.exe
+dg_boot_slice_cli.exe
+dg_boot_slice_tests.exe
 
 
 ~~~~
 
-### Tool: shell (completed)
 
-Input:
+## 59. SYNTHETIC (seq 749, 2027-01-01T12:32:17Z)
 
-~~~~
-{"command": "cd C:\\dgps4-a28; Remove-Item -Recurse -Force work\\r5_pt,work\\r5_pt2 -ErrorAction SilentlyContinue; .\\work\\build-r4\\bin\\dg_playthrough.exe --repo-root repo --out work\\r5_pt *> work\\r5_playthrough1.txt; .\\work\\build-r4\\bin\\dg_playthrough.exe --repo-root repo --out work\\r5_pt2 *> work\\r5_playthrough2.txt; Get-Content work\\r5_playthrough1.txt -Tail 2; Get-Content work\\r5_playthrough2.txt -Tail 2; python repo\\tools\\parity\\p20_trace_tool.py validate --trace work\\r5_pt\\trace.jsonl *> work\\r5_p20_validate.txt; \"VALIDATE=$LASTEXITCODE\"; Get-Content work\\r5_p20_validate.txt -Tail 3; python repo\\tools\\parity\\p20_trace_tool.py check-golden --repo-root repo --trace work\\r5_pt\\trace.jsonl *> work\\r5_p20_golden.txt; \"GOLDEN=$LASTEXITCODE\"; Get-Content work\\r5_p20_golden.txt -Tail 3; python repo\\tools\\parity\\p20_trace_tool.py determinism work\\r5_pt\\trace.jsonl work\\r5_pt2\\trace.jsonl *> work\\r5_p20_det.txt; \"DET=$LASTEXITCODE\"; Get-Content work\\r5_p20_det.txt -Tail 3", "timeout": 300000, "workdir": "C:\\dgps4-a28"}
-~~~~
+<background-result kind="shell" id="sh_2d13c901c001GyN4ZvicJxo2kW" state="completed" command="cd C:\dgps4-a28\work\wt_a28_final; python -m unittest discover -s tests\parity -t . *> C:\dgps4-a28\work\a28v\unittest_parity.txt; "UNITTEST_EXIT=$LASTEXITCODE"; Get-Content C:\dgps4-a28\work\a28v\unittest_parity.txt -Tail 5">
+UNITTEST_EXIT=1
+    self.test = loader.discover(self.start, self.pattern, self.top)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\unittest\loader.py", line 308, in discover
+    raise ImportError('Start directory is not importable: %r' % start_dir)
+ImportError: Start directory is not importable: 'C:\\dgps4-a28\\work\\wt_a28_final\\tests\\parity'
 
-Output:
-
-~~~~
-ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 trace=work\r5_pt/trace.jsonl
-ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 trace=work\r5_pt2/trace.jsonl
-VALIDATE=0
-PASS trace=trace.jsonl sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 bytes=106429 records=770 source=port scenario=p20.full_playthrough covered=boot,title,menu,bar_round,search,result,pause,settings,save,load
-GOLDEN=2
-usage: p20_trace_tool.py check-golden [-h] --trace TRACE --golden GOLDEN
-                                      [--json] [--out OUT]
-p20_trace_tool.py check-golden: error: the following arguments are required: --golden
-DET=2
-usage: p20_trace_tool.py determinism [-h] --trace TRACE [--json] [--out OUT]
-                                     [--no-require-cues]
-p20_trace_tool.py determinism: error: the following arguments are required: --trace
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28; python repo\\tools\\parity\\p20_agent21_reference_flow\\run_reference_flow.py --repo-root repo --build-dir work\\build-r4 --work-dir work\\r5_ref_flow --output work\\r5_ref_trace.jsonl --evidence work\\r5_ref_evidence.json --runs 2 --quiet *> work\\r5_ref_flow.txt; \"REF_EXIT=$LASTEXITCODE\"; Get-Content work\\r5_ref_flow.txt -Tail 6", "timeout": 300000, "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-REF_EXIT=0
-
-~~~~
+</background-result>
 
 
-## 72. ASSISTANT (seq 832, 2027-01-01T11:59:33Z)
+## 60. ASSISTANT (seq 750, 2027-01-01T12:32:17Z)
 
 ### Reasoning
 
-Playthrough x2 deterministic, sha a079ce1b... 770/768 valid. Fix tool flags for check-golden and determinism. Reference flow output empty because --quiet; check evidence json file. Also r15 trace tool: dg_gameplay_session_trace.exe. Check its usage.
-
-Let me check ref evidence and run golden/determinism & trace.
+Need proper unittest command. Owner evidence says "Ran 410 tests... skipped=4 ... desktop capture requires Windows" — that's probably tests under `tests/` with pattern `test_*.py` and maybe `python -m unittest discover -s tests -t .` or from repo root via `python -m unittest discover -s tests -p "test_*.py"`. The start dir not importable means tests/parity lacks __init__.py. Maybe run from tests dir? Or use `python -m unittest discover -s tests/parity -p "test_*.py"` without -t. Let's check how tests are organized: find test_*.py at top-level tests/ and count. Also check docs/CI for the command (`grep -r "unittest discover" .github tools docs`).
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a28; python repo\\tools\\parity\\p20_trace_tool.py check-golden --trace work\\r5_pt\\trace.jsonl --golden repo\\analysis\\parity\\p20_trace_golden.json *> work\\r5_p20_golden.txt; \"GOLDEN=$LASTEXITCODE\"; Get-Content work\\r5_p20_golden.txt -Tail 3; python repo\\tools\\parity\\p20_trace_tool.py determinism --trace work\\r5_pt\\trace.jsonl --trace work\\r5_pt2\\trace.jsonl *> work\\r5_p20_det.txt; \"DET=$LASTEXITCODE\"; Get-Content work\\r5_p20_det.txt -Tail 3; Get-Content work\\r5_ref_evidence.json -ErrorAction SilentlyContinue | Select-Object -First 30; (Get-Item work\\r5_ref_trace.jsonl -ErrorAction SilentlyContinue).Length", "timeout": 60000, "workdir": "C:\\dgps4-a28"}
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; git grep -n \"unittest discover\" -- .github tools scripts docs 2>$null | Select-Object -First 10; Write-Host '--- dirs'; Get-ChildItem tests -Directory | Select-Object Name; Write-Host '--- init files'; Get-ChildItem tests -Recurse -Filter '__init__.py' | Select-Object -First 8 FullName; (Get-ChildItem tests -Recurse -Filter 'test_*.py' | Measure-Object).Count"}
 ~~~~
 
 Output:
 
 ~~~~
-GOLDEN=0
-PASS golden=analysis/parity/p20_full_playthrough.trace.jsonl trace_sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 bytes=106429 records=770
-DET=0
-PASS determinism runs=2 identical=true sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 bytes=106429 records=770
-{
-  "oracle_all_passed": true,
-  "oracle_check_count": 63,
-  "oracle_checks": {
-    "audio.cs_cue_resolution": true,
-    "audio.soundcue_dispatch": true,
-    "audio.trace_record": true,
-    "bar_round.completed": true,
-    "bar_round.seed_input": true,
-    "bar_round.step_events": true,
-    "boot.system_save_roundtrip": true,
-    "cues.coverage": true,
-    "load.slot_verified": true,
-    "menu.back_cue_c": true,
-    "menu.back_exit_animation": true,
-    "menu.back_finished": true,
-    "menu.back_request_close": true,
-    "menu.confirm_dialog_quit": true,
-    "menu.confirm_dialog_title": true,
-    "menu.confirm_dialog_ui": true,
-    "menu.deferred_quit": true,
-    "menu.deferred_title": true,
-    "menu.quit_console_command": true,
-    "menu.quit_cue_q": true,
-    "menu.quit_deferred_executed": true,
-    "menu.quit_request_close": true,
-    "menu.quit_transition_widget": true,
-    "menu.title_confirm_cancel_then_ok": true,
-    "menu.title_deferred_executed": true,
-    "menu.title_open_level": true,
-146463
+.github/workflows/build-host.yml:79:          python3 -m unittest discover -s tests/parity -p "test_*.py" -v
+.github/workflows/build-host.yml:149:          python -m unittest discover -s tests/parity -p "test_*.py" -v
+docs/audio/audio_conversion.md:272:python -m unittest discover -s tests/assets -p "test_convert_audio.py" -v
+docs/formats/converted_assets.md:566:python -m unittest discover -s tests/assets -p "test_*.py" -v
+docs/gameplay/save_format_recovered.md:757:python -m unittest discover -s tests\gameplay -p "test_bcs_save_codec.py" -v
+docs/parity.md:508:  - `parity-harness-tests`: `python -m unittest discover -s tests/parity -p "test_*.py" -v`
+docs/parity.md:527:python -m unittest discover -s tests/parity -p "test_*.py" -v
+docs/parity.md:546:python -m unittest discover -s tests/parity -p "test_*.py"
+docs/ps4/input_ps4.md:543:- `python -X utf8 -m unittest discover -s tools/input -p "test_*.py"`: 27 tests pass
+docs/ps4/input_ps4.md:579:python -X utf8 -m unittest discover -s tools/input -p "test_*.py" -v
+--- dirs
+
+--- init files
+Name
+----
+assets
+audio
+avsync
+boot_harness
+bootslice
+event_runtime
+fixtures
+gameplay
+host_av
+input
+loc_ui
+p20_edge_flows
+parity
+perf
+persistence
+platform
+playthrough
+probe
+ps4
+ps4_app
+render
+replay
+rev
+runtime
+runtime_app
+scoring_ui
+settings_ui
+slice
+text
+ui
+vectors
+video
+98
+
 
 ~~~~
 
-### Tool: shell (completed)
 
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28; .\\work\\build-r4\\bin\\dg_gameplay_session_trace.exe --help 2>&1 | Select-Object -First 15", "timeout": 30000, "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-usage: dg_gameplay_session_trace [full_round] [--seed N] [--story-bundle PATH]
-
-~~~~
-
-
-## 73. ASSISTANT (seq 846, 2027-01-01T11:59:39Z)
+## 61. ASSISTANT (seq 760, 2027-01-01T12:32:20Z)
 
 ### Reasoning
 
-Reference flow trace 146463 bytes; evidence oracle_all_passed true 63 checks. Let me verify sha256 of the trace matches e11f4bbe... and the evidence hash.
-
-Generate r15 trace: `dg_gameplay_session_trace.exe full_round --seed 20261229 > work\r5_r15.txt`, seed 12345 too. Then run a19 result command audit on trace; p20 scoring audit on p20 trace; other audits.
-
-Let me check the ref evidence tail (sha256, records), compute hashes, run r15 traces, and run the audits list. Let me find tool invocation args from r4 report and docstrings. I'll check quickly --help for each audit tool.
+Run `python -m unittest discover -s tests/parity -p "test_*.py"` from worktree, per CI. Run in background. Meanwhile run agent31 check result? The earlier output only showed agent47. Let me re-run agent31 check separately to capture output. Also run agent9 host integration and agent35 acceptance. And lifecycle probe, duplicate-dg guard, growth widget tests. Let me do these.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a28; Get-FileHash work\\r5_ref_trace.jsonl -Algorithm SHA256 | ForEach-Object { $_.Hash.ToLower() }; python -c \"import json;d=json.load(open('work/r5_ref_evidence.json'));print({k:d[k] for k in ('scenario','records','bytes','sha256','runs','deterministic','checks_passed','oracle_all_passed','oracle_check_count') if k in d})\"; .\\work\\build-r4\\bin\\dg_gameplay_session_trace.exe full_round --seed 20261229 > work\\r5_r15_20261229.txt; .\\work\\build-r4\\bin\\dg_gameplay_session_trace.exe full_round --seed 12345 > work\\r5_r15_12345.txt; python -c \"\nimport hashlib\nfor f in ('work/r5_r15_20261229.txt','work/r5_r15_12345.txt'):\n    b=open(f,'rb').read(); t=b.decode('utf-8')\n    lines=[l for l in t.splitlines() if l.strip()]\n    # hash = find in trace format? print count + sha\n    print(f, len(lines), len(b), hashlib.sha256(b).hexdigest()[:16], lines[-1][:80])\n\"", "timeout": 60000, "workdir": "C:\\dgps4-a28"}
+{"background": true, "command": "cd C:\\dgps4-a28\\work\\wt_a28_final; python -m unittest discover -s tests/parity -p \"test_*.py\" *> C:\\dgps4-a28\\work\\a28v\\unittest_parity.txt; \"UNITTEST_EXIT=$LASTEXITCODE\"; Get-Content C:\\dgps4-a28\\work\\a28v\\unittest_parity.txt -Tail 6", "timeout": 900000}
 ~~~~
 
 Output:
 
 ~~~~
-e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219
-{'oracle_all_passed': True, 'oracle_check_count': 63}
-work/r5_r15_20261229.txt 602 37580 4417b1ab7c413e49 hash=84d8b725fc947348
-work/r5_r15_12345.txt 602 37580 d59f5e2cc99778fd hash=e8295db5d337a882
-
-~~~~
-
-
-## 74. ASSISTANT (seq 856, 2027-01-01T11:59:45Z)
-
-### Reasoning
-
-r15 trace: 598 entries + 4 header/diag lines = 602 lines, 37580 bytes, sha 4417b1ab... and hash 84d8b725fc947348; seed12345 e8295db5d337a882. Matches owner pins. Reference flow sha e11f4bbe... matches. Pins unchanged after fixes (consistent with pin audit PASS).
-
-Now run the audit tools:
-- par03 boundary audit (needs dg_p16_agent5_scoring_conformance.exe + vectors)
-- par03 independent exe audit (exe, candidate-root repo, data-dir repo\analysis\gameplay\extracted\data)
-- p20 scoring 79/79: `python repo\tools\parity\p20_agent47_scoring_flow_audit.py --trace repo\analysis\parity\p20_full_playthrough.trace.jsonl` (or work trace)
-- a19 result command audit: `python repo\tools\parity\fix12a_agent19_result_command_audit.py --repo repo --trace work\r5_r15_20261229.txt`
-- a6: `python repo\tools\parity\fix12_agent6_coin_flow_order_audit.py`?
-- a52: `fix12a_agent52_polarity_bridge_audit.py` -> 42/42
-- a53: `fix12_agent53_f2_markfamwon_polarity_audit.py --exe <orig>` 36/36
-- a56: `fix12a_agent56_restart_audit.py --repo repo --exe <orig>` 26/26
-- a57: `fix12_agent57_overkill_exe_audit.py --exe <orig>` 8/8; `fix12_agent57_overkill_branch_audit.py`?
-- a9: `fix12_agent9_save_load_f2_f7_audit.py --repo-root repo --build-dir work\build-r4`
-- spec: `fix12_script_command_spec.py --exe <orig>`
-- condition: `fix12_condition_default_probe.py --exe <orig>`
-- a22 witness ledger? a49 audit done.
-- agent-31 acceptance: `p20_agent31_acceptance.py run --runner-cmd ...` maybe skip or run.
-- agent-9 host integration maybe skip.
-
-Let me inspect tool list names under repo\tools\parity and docs to recall flags. Let me run a batch of them with --help first? Faster: list files.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28\\repo; Get-ChildItem tools\\parity\\*.py | Where-Object { $_.Name -match \"fix12|par03|p20_agent\" } | Select-Object -ExpandProperty Name", "workdir": "C:\\dgps4-a28\\repo"}
-~~~~
-
-Output:
-
-~~~~
-fix12_agent22_retry_open_level_options.py
-fix12_agent22c_retry_witness_ledger.py
-fix12_agent36_p16_corpus_anchors.py
-fix12_agent40_retry_writers_probe.py
-fix12_agent43_cpp_exe_scoring_conformance.py
-fix12_agent49_retry_branch_progress_audit.py
-fix12_agent53_f2_markfamwon_polarity_audit.py
-fix12_agent54_bust_player_cfg.py
-fix12_agent57_event_id_audit.py
-fix12_agent57_overkill_branch_audit.py
-fix12_agent57_overkill_exe_audit.py
-fix12_agent6_coin_flow_order_audit.py
-fix12_agent6_retry_state_probe.py
-fix12_agent9_save_load_f2_f7_audit.py
-fix12_condition_default_probe.py
-fix12_pin_consistency_audit.py
-fix12_script_command_spec.py
-fix12a_agent19_result_command_audit.py
-fix12a_agent28_player_busted_overkill_audit.py
-fix12a_agent47_original_kismet_probe.py
-fix12a_agent52_polarity_bridge_audit.py
-fix12d_agent49_ending_fade_dedup_exe.py
-p20_agent31_acceptance.py
-p20_agent47_scoring_flow_audit.py
-p20_agent9_host_integration_check.py
-par03_boundary_audit.py
-par03_independent_exe_audit.py
-
-~~~~
-
-
-## 75. ASSISTANT (seq 866, 2027-01-01T11:59:52Z)
-
-### Reasoning
-
-Where are agent-31's / agent-9's / agent-52's / agent-56's tools? Some in tools/gameplay or tools/qa. Let me search. Earlier r4 report commands referenced `fix12_agent57_overkill_exe_audit.py`, `fix12_agent57_overkill_branch_audit.py`, `fix12_agent6_coin_flow_order_audit.py`, `p20_agent47_scoring_flow_audit.py`, `fix12a_agent52_polarity_bridge_audit.py`, `fix12_agent53_f2_markfamwon_polarity_audit.py`, `fix12_script_command_spec.py`, `fix12_condition_default_probe.py`, `fix12a_agent56_restart_audit.py` (maybe tools/gameplay), `fix12a_agent19_result_command_audit.py`, `fix12_agent9_save_load_f2_f7_audit.py`. Let me locate files.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28\\repo; Get-ChildItem tools -Recurse -Filter *.py | Where-Object { $_.Name -match \"agent56|agent52|agent51|agent31|agent19|agent9_|agent47\" } | ForEach-Object { $_.FullName.Replace('C:\\dgps4-a28\\repo\\','') }", "workdir": "C:\\dgps4-a28\\repo"}
-~~~~
-
-Output:
-
-~~~~
-tools\gameplay\fix12a_agent56_restart_audit.py
-tools\gameplay\p15_agent52_re.py
-tools\gameplay\p15_agent56_acceptance_gate.py
-tools\gameplay\p16_agent51_search_conformance.py
-tools\gameplay\p16_agent52_literal_audit.py
-tools\gameplay\p16_agent56_gap_audit.py
-tools\parity\fix12_agent9_save_load_f2_f7_audit.py
-tools\parity\fix12a_agent19_result_command_audit.py
-tools\parity\fix12a_agent47_original_kismet_probe.py
-tools\parity\fix12a_agent52_polarity_bridge_audit.py
-tools\parity\p20_agent31_acceptance.py
-tools\parity\p20_agent47_scoring_flow_audit.py
-tools\parity\p20_agent9_host_integration_check.py
-tools\ps4\release_gate\verify_bundle_release_agent56.py
-tools\ps4\release_gate\verify_live_release_agent51.py
-tools\ps4\release_gate\verify_live_release_v21_agent51.py
-tools\rev\p16_agent47_scoring_exe_probe.py
-
-~~~~
-
-
-## 76. ASSISTANT (seq 876, 2027-01-01T11:59:58Z)
-
-### Reasoning
-
-Let me now run the audit batch. Use a PowerShell script to run each and record exit codes to log files. Need to know arg conventions; check `--help` quickly for those where unsure. Let me run a few in parallel:
-
-1. par03 boundary + par03 exe + p20 scoring + a19: 
-`python tools\parity\par03_boundary_audit.py --vectors analysis\parity\par03_boundary_vectors.json --harness work\build-r4\bin\dg_p16_agent5_scoring_conformance.exe` (from repo dir; output path? see help).
-Let me check helps for par03_boundary_audit, par03_independent_exe_audit, p20_agent47, a19, a6, a52, a53, a56, a57, a9, spec, condition. I'll just run them with --help? That's many calls but one shell command can loop.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28\\repo; foreach ($t in 'tools\\parity\\par03_boundary_audit.py','tools\\parity\\par03_independent_exe_audit.py','tools\\parity\\p20_agent47_scoring_flow_audit.py','tools\\parity\\fix12a_agent19_result_command_audit.py','tools\\parity\\fix12_agent6_coin_flow_order_audit.py','tools\\parity\\fix12a_agent52_polarity_bridge_audit.py','tools\\parity\\fix12_agent53_f2_markfamwon_polarity_audit.py','tools\\gameplay\\fix12a_agent56_restart_audit.py','tools\\parity\\fix12_agent57_overkill_exe_audit.py','tools\\parity\\fix12_agent57_overkill_branch_audit.py','tools\\parity\\fix12_agent9_save_load_f2_f7_audit.py','tools\\parity\\fix12_script_command_spec.py','tools\\parity\\fix12_condition_default_probe.py') { \"== $t\"; python $t --help 2>&1 | Select-String -Pattern \"usage:|--\" | Select-Object -First 4 | ForEach-Object { $_.Line.Trim() } }", "timeout": 120000, "workdir": "C:\\dgps4-a28\\repo"}
-~~~~
-
-Output:
-
-~~~~
-== tools\parity\par03_boundary_audit.py
-usage: par03_boundary_audit.py [-h] [--vectors VECTORS] [--harness HARNESS]
-[--actual ACTUAL] [--out OUT] [--verbose]
-Usage:
-python tools/parity/par03_boundary_audit.py       --harness work/cand_par03/build/bin/dg_p16_agent5_scoring_conformance.exe       --vectors analysis/parity/par03_boundary_vectors.json       --out reports/evidence/par03/owner/p03d_boundary_audit.json
-== tools\parity\par03_independent_exe_audit.py
-usage: par03_independent_exe_audit.py [-h] --exe EXE --candidate-root
-CANDIDATE_ROOT --data-dir DATA_DIR
-[--out OUT] [--verbose]
-Usage:
-== tools\parity\p20_agent47_scoring_flow_audit.py
-usage: p20_agent47_scoring_flow_audit.py [-h] --trace TRACE
-[--json-out JSON_OUT] [--quiet]
-[--session-trace-hash SESSION_TRACE_HASH]
--h, --help            show this help message and exit
-== tools\parity\fix12a_agent19_result_command_audit.py
-usage: fix12a_agent19_result_command_audit.py [-h] [--repo REPO]
-[--scripts-json SCRIPTS_JSON]
-[--trace TRACE]
-[--json-out JSON_OUT] [--quiet]
-== tools\parity\fix12_agent6_coin_flow_order_audit.py
-usage: fix12_agent6_coin_flow_order_audit.py [-h] [--repo REPO]
-[--json JSON_OUT] [--quiet]
--h, --help       show this help message and exit
---repo REPO      repository root
-== tools\parity\fix12a_agent52_polarity_bridge_audit.py
-usage: fix12a_agent52_polarity_bridge_audit.py [-h] [--repo-root REPO_ROOT]
-[--original-root ORIGINAL_ROOT]
-[--out OUT]
-Usage:
-== tools\parity\fix12_agent53_f2_markfamwon_polarity_audit.py
-usage: fix12_agent53_f2_markfamwon_polarity_audit.py [-h] [--repo REPO]
-[--exe EXE] [--skip-exe]
-[--json-out JSON_OUT]
-[--quiet]
-== tools\gameplay\fix12a_agent56_restart_audit.py
-usage: fix12a_agent56_restart_audit.py [-h] [--exe EXE] [--repo REPO] [--json]
-tools/gameplay/fix12a_agent56_restart_audit.py --json
--h, --help   show this help message and exit
---exe EXE
-== tools\parity\fix12_agent57_overkill_exe_audit.py
-usage: fix12_agent57_overkill_exe_audit.py [-h] [--exe EXE]
-[--json-out JSON_OUT]
-is covered by the C++ bridge tests. Requires `pefile` and `capstone`. Usage:
-python tools/parity/fix12_agent57_overkill_exe_audit.py --exe
-== tools\parity\fix12_agent57_overkill_branch_audit.py
-usage: fix12_agent57_overkill_branch_audit.py [-h]
-[--scripts-json SCRIPTS_JSON]
-[--json-out JSON_OUT]
-[--check CHECK]
-== tools\parity\fix12_agent9_save_load_f2_f7_audit.py
-usage: fix12_agent9_save_load_f2_f7_audit.py [-h] [--repo-root REPO_ROOT]
-[--build-dir BUILD_DIR]
-[--work-dir WORK_DIR]
-[--skip-exe] [--out OUT]
-== tools\parity\fix12_script_command_spec.py
-usage: fix12_script_command_spec.py [-h] [--repo REPO]
-[--scripts-json SCRIPTS_JSON] [--exe EXE]
-[--skip-exe] [--json-out JSON_OUT]
-[--check CHECK] [--quiet]
-== tools\parity\fix12_condition_default_probe.py
-usage: fix12_condition_default_probe.py [-h] [--repo REPO]
-[--scripts-json SCRIPTS_JSON]
-[--exe EXE] [--skip-exe]
-[--json-out JSON_OUT] [--check CHECK]
-
-~~~~
-
-
-## 77. ASSISTANT (seq 886, 2027-01-01T12:00:05Z)
-
-### Reasoning
-
-Now run the batch from repo dir with out files under C:\dgps4-a28\work\r5_*. Note that in r4, runs were done in repo dir with relative build dir `work\build-r4`? No, build dir is `C:\dgps4-a28\work\build-r4`, so from repo use `..\work\build-r4`. Let me set $BD='C:\dgps4-a28\work\build-r4', $EXE=..., $ORIG? a52 default original-root maybe C:/dgps4-cache/original. Let's run each and print tail summary.
-
-Let me batch them into a script file work\r5_run_audits.ps1 to execute.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28\\repo; $env:PYTHONIOENCODING='utf-8'; $EXE='C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe'; $BD='C:\\dgps4-a28\\work\\build-r4'; $W='C:\\dgps4-a28\\work';\npython tools\\parity\\par03_boundary_audit.py --vectors analysis\\parity\\par03_boundary_vectors.json --harness \"$BD\\bin\\dg_p16_agent5_scoring_conformance.exe\" --out \"$W\\r5_par03_boundary.json\" *> \"$W\\r5_par03_boundary.txt\"; \"par03_boundary EXIT=$LASTEXITCODE\"; Get-Content \"$W\\r5_par03_boundary.txt\" -Tail 3;\npython tools\\parity\\par03_independent_exe_audit.py --exe \"$EXE\" --candidate-root . --data-dir analysis\\gameplay\\extracted\\data --out \"$W\\r5_par03_exe.json\" *> \"$W\\r5_par03_exe.txt\"; \"par03_exe EXIT=$LASTEXITCODE\"; Get-Content \"$W\\r5_par03_exe.txt\" -Tail 3;\npython tools\\parity\\p20_agent47_scoring_flow_audit.py --trace \"$W\\r5_pt\\trace.jsonl\" --json-out \"$W\\r5_p20_scoring.json\" *> \"$W\\r5_p20_scoring.txt\"; \"p20_scoring EXIT=$LASTEXITCODE\"; Get-Content \"$W\\r5_p20_scoring.txt\" -Tail 3;\npython tools\\parity\\fix12a_agent19_result_command_audit.py --repo . --trace \"$W\\r5_r15_20261229.txt\" --json-out \"$W\\r5_a19.json\" *> \"$W\\r5_a19.txt\"; \"a19 EXIT=$LASTEXITCODE\"; Get-Content \"$W\\r5_a19.txt\" -Tail 3;\npython tools\\parity\\fix12_agent6_coin_flow_order_audit.py --repo . --json \"$W\\r5_a6.json\" *> \"$W\\r5_a6.txt\"; \"a6 EXIT=$LASTEXITCODE\"; Get-Content \"$W\\r5_a6.txt\" -Tail 3", "timeout": 300000, "workdir": "C:\\dgps4-a28\\repo"}
-~~~~
-
-Output:
-
-~~~~
-par03_boundary EXIT=0
-vectors=171 checks=178 boundary=171/171 pass (0 fail) defect_probes_fixed=7/7 open=0 verdict=BOUNDARY_PASS
-defect_by_class={"M1": {"open": 0, "pass": 1, "total": 1}, "M2": {"open": 0, "pass": 1, "total": 1}, "M3": {"open": 0, "pass": 1, "total": 1}, "M5": {"open": 0, "pass": 3, "total": 3}, "M6": {"open": 0, "pass": 1, "total": 1}}
-par03_exe EXIT=0
-group rodata             31/31 pass
-group source_of_truth    10/10 pass
-checks=216 passed=216 failed=0 verdict=PASS
-p20_scoring EXIT=0
-p20-agent47-scoring-flow-v1: trace=C:\dgps4-a28\work\r5_pt\trace.jsonl bytes=106429 sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 records=770
-checks passed: 79/79
-RESULT: PASS (p86 scoring/result transitions conform)
-a19 EXIT=0
-decoded CS_Battle_Draw: overkill=true ['AddCoinBattleWin', 'HideCoinUI', 'RestartMainGame'] | overkill=false ['AddCoinBattleWin', 'HideCoinUI', 'RestartMainGame']
-PASS CS_EVENT_010_00@BustBartender seq=362 overkill=True commands_before_script_completed=True
-PASS: 1 result-script run(s), 7 checks, 0 mismatches (trace hash 84d8b725fc947348)
-a6 EXIT=0
-  }
-}
-PASS: 93/93 checks decoded_sha256=4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c
-
-~~~~
-
-
-## 78. ASSISTANT (seq 896, 2027-01-01T12:00:11Z)
-
-### Reasoning
-
-All good. Next batch: a52, a53, a56, a57 exe, a57 branch, a9, spec, condition. Run.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28\\repo; $env:PYTHONIOENCODING='utf-8'; $EXE='C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe'; $BD='C:\\dgps4-a28\\work\\build-r4'; $W='C:\\dgps4-a28\\work';\npython tools\\parity\\fix12a_agent52_polarity_bridge_audit.py --repo-root . --out \"$W\\r5_a52.json\" *> \"$W\\r5_a52.txt\"; \"a52 EXIT=$LASTEXITCODE\"; Get-Content \"$W\\r5_a52.txt\" -Tail 2;\npython tools\\parity\\fix12_agent53_f2_markfamwon_polarity_audit.py --repo . --exe \"$EXE\" --json-out \"$W\\r5_a53.json\" *> \"$W\\r5_a53.txt\"; \"a53 EXIT=$LASTEXITCODE\"; Get-Content \"$W\\r5_a53.txt\" -Tail 3;\npython tools\\gameplay\\fix12a_agent56_restart_audit.py --exe \"$EXE\" --repo . --json *> \"$W\\r5_a56.txt\"; \"a56 EXIT=$LASTEXITCODE\"; Get-Content \"$W\\r5_a56.txt\" -Tail 3;\npython tools\\parity\\fix12_agent57_overkill_exe_audit.py --exe \"$EXE\" --json-out \"$W\\r5_a57_exe.json\" *> \"$W\\r5_a57_exe.txt\"; \"a57_exe EXIT=$LASTEXITCODE\"; Get-Content \"$W\\r5_a57_exe.txt\" -Tail 2;\npython tools\\parity\\fix12_agent57_overkill_branch_audit.py --json-out \"$W\\r5_a57_branch.json\" *> \"$W\\r5_a57_branch.txt\"; \"a57_branch EXIT=$LASTEXITCODE\"; Get-Content \"$W\\r5_a57_branch.txt\" -Tail 2;\npython tools\\parity\\fix12_agent9_save_load_f2_f7_audit.py --repo-root . --build-dir \"$BD\" --work-dir \"$W\\r5_a9_work\" --out \"$W\\r5_a9.json\" *> \"$W\\r5_a9.txt\"; \"a9 EXIT=$LASTEXITCODE\"; Get-Content \"$W\\r5_a9.txt\" -Tail 3;\npython tools\\parity\\fix12_script_command_spec.py --repo . --exe \"$EXE\" --json-out \"$W\\r5_spec.json\" *> \"$W\\r5_spec.txt\"; \"spec EXIT=$LASTEXITCODE\"; Get-Content \"$W\\r5_spec.txt\" -Tail 3;\npython tools\\parity\\fix12_condition_default_probe.py --repo . --exe \"$EXE\" --json-out \"$W\\r5_cond.json\" *> \"$W\\r5_cond.txt\"; \"cond EXIT=$LASTEXITCODE\"; Get-Content \"$W\\r5_cond.txt\" -Tail 3", "timeout": 420000, "workdir": "C:\\dgps4-a28\\repo"}
-~~~~
-
-Output:
-
-~~~~
-a52 EXIT=0
-[PASS] bridge.test_pins_bridge_and_writeback: bridge regression test pins polarity, GVAS roundtrip, engine seeding/reset + post-round write-back
-fix12a-agent52-polarity-bridge: checked=42 passed=42 failed=0 -> PASS
-a53 EXIT=0
-[PASS] port.regression.r15_cheer_first_win_event010: regression assertion present
-[PASS] cross.exe_impl_returns_true_iff_newly_won_matches_kismet_true_branch: MarkFamWon()==true <=> bFamWon 0->1 => SwitchValue true => CS_EVENT_010_00; false => CS_Battle_Win
-fix12-agent53-f2-polarity: checked=36 passed=36 failed=0 skipped=0 -> PASS
-a56 EXIT=0
-    }
-  ]
-}
-a57_exe EXIT=0
-  [PASS] is_fam_overkill_player_status_byte_0x120_must_be_zero
-  [PASS] is_fam_overkill_excess_ge_margin
-a57_branch EXIT=0
-  [PASS] event110_if1_75_condition_famoverkill_27_then_jump76
-  [PASS] showoverkillbonus_reachable_from_famoverkill_then
-a9 EXIT=0
-dgps4.fix12-agent9-save-load-f2-f7-audit/1 pass=1 checks=26/26 skipped=0 errors=0
-spec EXIT=0
-script_checks=81/81 exe_checks=7/7 spec_canonical_sha256=9aeead55b88c626f33c6e59b1e382f674469ee595e47ebed338554c2ca670dc3
-wrote C:\dgps4-a28\work\r5_spec.json bytes=386660 sha256=c8fca01ea3700adcdd0fce3654a292f392524a62d7c49844ae10a0364b96cf97
-PASS: 81 script checks, 7 exe checks
-cond EXIT=0
-offline_checks=11/11 exe_checks=7/7 probe_canonical_sha256=4fc6828c3d9d18619e6ead4e68ff7af77f9abe50a0816fea8645dab7a75aed44
-wrote C:\dgps4-a28\work\r5_cond.json bytes=29531 sha256=d2069d3e05b8e9f1bd1f8a3953fae30edb8937057d3b22afdd31a0d7349725f4
-PASS: 11/11 offline checks, 7/7 exe checks
-
-~~~~
-
-
-## 79. ASSISTANT (seq 906, 2027-01-01T12:00:27Z)
-
-### Reasoning
-
-All audits PASS. Check a56 summary line? It printed JSON tail; exit 0 is enough, let me capture summary from the json if needed.
-
-Now check parity unittests background result (was launched earlier from wrong cwd maybe). Let me check the output file and background notification maybe not arrived. Let me look at its output file tail.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28; Get-Content work\\r5_parity_unittest.txt -Tail 12 -ErrorAction SilentlyContinue; \"size: \" + (Get-Item work\\r5_parity_unittest.txt -ErrorAction SilentlyContinue).Length", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-.capture.py: window listing requires Windows
-capture.py: window capture requires Windows
-capture.py: desktop capture requires Windows
-size: 137
-
-~~~~
-
-
-## 80. ASSISTANT (seq 916, 2027-01-01T12:00:35Z)
-
-### Reasoning
-
-Hmm, output only 137 bytes, that's because discovery `-s repo\tests\parity` from C:\dgps4-a28 loaded tests that print something? Actually no tests ran: the unittest discovery from that start dir with top-level mismatch may have failed; output shows "capture.py: window listing requires Windows" which is odd — maybe a test module printed when imported? Wait that message likely from p20 tests importing something? Output is being written while running? Size 137 only. The background shell sh_2d11e68e6002px7DsU48XIBMik may still be running. It hasn't notified completion. Hmm, earlier I got notification for ctest only. Let me not poll; meanwhile handle other things.
-
-Actually let me check if the process is running by looking at the file again later. Better: run the parity unittest properly from repo dir in its own background call. But wait, running two heavy Python test suites concurrently could slow; but fine. Let me first wait for notification? We can do other work: read task report/slice reports for review, check a20's latest branch state, check chat.
-
-Let me fetch origin again and check agent-20/fix12 and chat (background read).
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28; git -C repo fetch origin 2>&1 | Select-Object -Last 1; git -C repo log --oneline -1 origin/agent-20/fix12; git -C repo for-each-ref --sort=-committerdate --format='%(committerdate:iso8601) %(objectname:short) %(refname:short)' refs/remotes/origin/agent-20/fix12 refs/remotes/origin/agent-38/help-fix12 refs/remotes/origin/agent-49/help-fix12 refs/remotes/origin/main", "timeout": 120000, "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
- * [new branch]        talk/1798804833230-agent-12-nhpk -> origin/talk/1798804833230-agent-12-nhpk
-af2ddd78 fix12: final integration report (F1-F8 + P03-C dispositions, final pins, verification, truthful blockers)
-2027-01-01 11:38:15 +0000 1d0ef74e origin/main
-2027-01-01 11:26:38 +0000 33532a05 origin/agent-49/help-fix12
-2027-01-01 11:18:05 +0000 af2ddd78 origin/agent-20/fix12
-2027-01-01 08:45:54 +0000 2ea1bd8d origin/agent-38/help-fix12
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"background": true, "command": "cd C:\\dgps4-a28; python bin\\fleet-talk.py read --to-me --limit 15 2>&1 | Select-Object -Last 15", "timeout": 240000, "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-Command moved to the background (shell ID: sh_2d11fb2e10028e7Pa12d7m35rM).
-PID: 8608
-Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\6b760726c86958a564fe6699ff73eaaa98762d22\sh_2d11fb2e10028e7Pa12d7m35rM.out
+Command moved to the background (shell ID: sh_2d13ca941001kovNfnexqKDQcm).
+PID: 2380
+Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\6b760726c86958a564fe6699ff73eaaa98762d22\sh_2d13ca941001kovNfnexqKDQcm.out
 You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
 ~~~~
 
+### Tool: shell (completed)
 
-## 81. ASSISTANT (seq 930, 2027-01-01T12:00:47Z)
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; python tools\\parity\\p20_agent31_acceptance.py check --trace C:\\dgps4-a28\\work\\a28v\\p20_run1.trace.jsonl 2>&1 | Select-Object -Last 6; Write-Host '--- a9'; python tools\\parity\\p20_agent9_host_integration_check.py --repo . --playthrough-exe C:\\dgps4-a28\\work\\build_a28_final\\bin\\dg_playthrough.exe --boot-harness-exe C:\\dgps4-a28\\work\\build_a28_final\\bin\\dg_boot_harness_cli.exe --work-dir C:\\dgps4-a28\\work\\a28v\\a9_work --build-dir C:\\dgps4-a28\\work\\build_a28_final 2>&1 | Select-Object -Last 6", "timeout": 300000}
+~~~~
+
+Output:
+
+~~~~
+  ok: summary_ok
+  ok: header_screens_all
+  ok: state_screens_all
+  ok: first_state_boot
+  ok: cues_all
+  ok: save_load_roundtrip
+--- a9
+PASS checks=10 failed=[] skipped=[] gaps=[] trace_sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 records=770
+
+~~~~
+
+
+## 62. ASSISTANT (seq 774, 2027-01-01T12:32:25Z)
 
 ### Reasoning
 
-Owner branch still af2ddd78. So my branch preview is the most complete merged candidate with a21 fix + a13 tail + a49 retry fix + audit fixes. Let me check whether agent-38 has pushed a preview in the meantime (no). 
-
-Now let me check the background parity unittest job. It might be still running or failed. Poll once by reading output file? It said don't poll repeatedly, but single check is okay to decide action. Size was 137 bytes with capture.py prints. Possibly stdout buffered and tests running. Let me check process list to see if python is running.
+Need agent31's verdict lines (head). Run again capturing to file. Also run agent35 acceptance audit. Check usage: `--repo-root . --binary C:\...\dg_playthrough.exe --trace ...`? Look at evidence in reports/evidence/fix12/agent-20/p20_... owner evidence names. List those files.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "Get-Process python -ErrorAction SilentlyContinue | Select-Object Id,StartTime,CPU,Path | Format-Table -AutoSize; (Get-Item C:\\dgps4-a28\\work\\r5_parity_unittest.txt).Length; Get-Content C:\\dgps4-a28\\work\\r5_parity_unittest.txt -Tail 4", "workdir": "C:\\dgps4-a28"}
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; python tools\\parity\\p20_agent31_acceptance.py check --trace C:\\dgps4-a28\\work\\a28v\\p20_run1.trace.jsonl *> C:\\dgps4-a28\\work\\a28v\\a31.txt; \"A31_EXIT=$LASTEXITCODE\"; Select-String -Path C:\\dgps4-a28\\work\\a28v\\a31.txt -Pattern 'PASS|FAIL|agent31' | Select-Object -First 4 | ForEach-Object { $_.Line }; Get-ChildItem reports\\evidence\\fix12\\agent-20 | Where-Object { $_.Name -match 'a35|a31|p20' } | Select-Object Name", "timeout": 120000}
+~~~~
+
+Output:
+
+~~~~
+A31_EXIT=0
+PASS (dg-p20-acceptance-check-v1)
+
+Name
+----
+p20_agent21_reference_flow.txt
+p20_agent31_acceptance.txt
+p20_agent35_acceptance_audit.txt
+p20_agent47_scoring_flow_audit.json
+p20_agent47_scoring_flow_audit.txt
+p20_agent9_host_integration.txt
+p20_av_cue_table_check.txt
+p20_check_golden.txt
+p20_determinism.txt
+p20_trace_validate.txt
+p20_validate.txt
+
+
+~~~~
+
+
+## 63. ASSISTANT (seq 784, 2027-01-01T12:32:28Z)
+
+### Reasoning
+
+Agent31 PASS. Now check how agent35 audit was invoked: read evidence `p20_agent35_acceptance_audit.txt` head, and try running it. Also p20_agent21_reference_flow: run the reference flow (takes maybe 1 min; gives 818/e11f4bbe/63 checks? Actually earlier said reference flow 818 records 63 checks). Could run it; check usage first.
+
+Also key runtime checks for my helper role:
+- lifecycle probe (tools\gameplay\fix12_lifecycle_probe) — build & run, expect 61/61. How to run? Check its CMakeLists/readme/evidence in reports/evidence/fix12/agent-20/lifecycle_probe_final.txt (head).
+- duplicate DG test guard: `python tools\gameplay\check_duplicate_dg_tests.py` — expect 0 duplicates.
+- growth widget tests: build bin `dg_fix12_agent37_growth_widget_tests.exe`.
+- a28 abort audit 45/45 (done).
+- a6 coin flow audit, a9 audit, a52 a53 a54 a19 a47 a56 audits — those are original-exe anchored; run key ones.
+
+Let me check evidence heads for lifecycle probe and agent35/agent21 usage.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; Write-Host '=== lifecycle evidence'; Get-Content reports\\evidence\\fix12\\agent-20\\lifecycle_probe_final.txt -TotalCount 8; Write-Host '=== a35 evidence'; Get-Content reports\\evidence\\fix12\\agent-20\\p20_agent35_acceptance_audit.txt -TotalCount 8; Get-ChildItem tools\\gameplay\\fix12_lifecycle_probe | Select-Object Name; Write-Host '=== lifecycle build info'; Select-String -Path tools\\gameplay\\fix12_lifecycle_probe\\* -Pattern 'g\\+\\+|cl |build|main' -ErrorAction SilentlyContinue | Select-Object -First 10 | ForEach-Object { \"$($_.Filename):$($_.LineNumber): $($_.Line.Trim())\" }"}
+~~~~
+
+Output:
+
+~~~~
+=== lifecycle evidence
+mark_fam_won_signature=bool out_coin_ui_sink=yes
+fix12_lifecycle_probe checks=61 passed=61 failed=0
+PASS f5_gameover gameover_script_called_once_async | expected=CS_Battle_GameOver calls==1 (async=true) [@108 RunScriptAsync] | actual=calls=1 async=1 sync=0
+PASS f5_gameover pending_async_after_enter | expected=pending async script after enter (deferred runner) | actual=pending=true
+PASS f5_gameover wb_gameover_absent_before_completion | expected=show_widget WB_GameOver count==0 before script completion (OnStarted @736->780 no-op) | actual=count=0
+PASS f5_gameover growth_absent_before_completion | expected=no add_battle_xp / show_choice_dialog / async_save_data before completion | actual=xp=0 dialog=0 save=0
+PASS f5_gameover wb_gameover_shown_after_completion | expected=show_widget WB_GameOver count>=1 after OnCompleted (create @508) | actual=count=1
+PASS f5_gameover wb_gameover_shown_once | expected=show_widget WB_GameOver count==1 | actual=count=1
+=== a35 evidence
+{
+  "av_cue_table": {
+    "actual_audio_records": 13,
+    "counts": {
+      "entries": 109,
+      "play_bgm": 27,
+      "play_se": 82,
+      "scripts": 50
+
+=== lifecycle build info
+Name
+----
+fix12_lifecycle_probe.cpp
+README.md
+run_probe.ps1
+fix12_lifecycle_probe.cpp:3: // Drives the real MainGameSession (dg_gameplay_session) with recording
+fix12_lifecycle_probe.cpp:12: //   * F5 GameOver:  GA_MainGameState_GameOver K2_ActivateAbility -> @108
+fix12_lifecycle_probe.cpp:17: //   * F7 Ending_01: GA_MainGameState_Ending_01 creates WB_Ending_Kari_C with
+fix12_lifecycle_probe.cpp:31: //     WB_MainGame, virtual Pop Coin UI @310, Delay(0.5) SkipOffset=26 @346,
+fix12_lifecycle_probe.cpp:33: //     FinishExecute @15. No timeline/CurveFloat sequence; WB_MainGame is not
+fix12_lifecycle_probe.cpp:37: //     WB_MainGame_C), if non-empty Array_Get(0) -> virtual Out Coin UI @208
+fix12_lifecycle_probe.cpp:38: //     (WB_MainGame.Out Coin UI @15 -> WB_Coin.End), FinishExecute; it never
+fix12_lifecycle_probe.cpp:39: //     hides/removes WB_MainGame.
+fix12_lifecycle_probe.cpp:40: //   * F1/F7 BustBoth/T27: GA_MainGameState_BustBoth K2_ActivateAbility entry
+fix12_lifecycle_probe.cpp:44: //     AddCoinBattleWin + HideCoinUI + RestartMainGame (decoded execution order
+
+
+~~~~
+
+
+## 64. ASSISTANT (seq 794, 2027-01-01T12:32:32Z)
+
+### Reasoning
+
+Run lifecycle probe via run_probe.ps1 (check README for invocation). Also check a35 invocation. Let's read run_probe.ps1 and README quickly.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final\\tools\\gameplay\\fix12_lifecycle_probe; Get-Content run_probe.ps1 | Select-Object -First 40; Write-Host '=== README'; Get-Content README.md -TotalCount 30"}
+~~~~
+
+Output:
+
+~~~~
+# fix12 helper agent-23: build & run the independent lifecycle probe against an
+# already-built candidate CMake/Ninja build directory.
+#
+# It reuses the exact compile include paths and link libraries of the existing
+# dg_gameplay_session_trace target (read from <BuildDir>/build.ninja), so the
+# probe links the candidate's real dg_gameplay_session library without editing
+# the candidate tree or its CMakeLists.
+param(
+    [Parameter(Mandatory = $true)][string]$BuildDir,
+    [Parameter(Mandatory = $true)][string]$CandidateRoot,
+    [string]$OutJson = "",
+    [string]$WorkDir = "C:\Users\RDP\AppData\Local\Temp\opencode\fix12_lifecycle_probe"
+)
+$ErrorActionPreference = "Stop"
+$probe = Join-Path $PSScriptRoot "fix12_lifecycle_probe.cpp"
+if (-not (Test-Path $probe)) { throw "probe source missing: $probe" }
+New-Item -ItemType Directory -Force -Path $WorkDir | Out-Null
+$buildDirFull = (Resolve-Path $BuildDir).Path
+$candFull = (Resolve-Path $CandidateRoot).Path
+$ninjaPath = Join-Path $buildDirFull "build.ninja"
+if (-not (Test-Path $ninjaPath)) { throw "build.ninja missing in $buildDirFull" }
+$ninja = Get-Content $ninjaPath
+
+# --- compile flags from the trace executable's main_game_trace_main.cpp block
+$compileLine = -1
+for ($i = 0; $i -lt $ninja.Count; $i++) {
+    if ($ninja[$i] -like 'build src/gameplay/CMakeFiles/dg_gameplay_session_trace.dir/main_game_trace_main.cpp.obj: CXX_COMPILER*') {
+        $compileLine = $i
+        break
+    }
+}
+if ($compileLine -lt 0) { throw "compile block for dg_gameplay_session_trace not found in build.ninja" }
+$includes = @()
+$cflags = @()
+for ($i = $compileLine; $i -lt [Math]::Min($ninja.Count, $compileLine + 30); $i++) {
+    $line = $ninja[$i]
+    if ($line -like '  INCLUDES = *') {
+        $includes = ($line.Substring('  INCLUDES = '.Length) -split '\s+') | Where-Object { $_ }
+    }
+    if ($line -like '  FLAGS = *') {
+=== README
+# fix12 independent lifecycle probe (v2)
+
+Agent-23 helper artifact for `fix12` / `par03` F1/F2/F5/F7. It drives the real
+`MainGameSession` through its stable public API with a deferred recording
+`ScriptRunner` plus recording `ProgressService`/`PresentationService` wrappers
+and reports every assertion as PASS/FAIL with expected vs actual.
+
+Evidence behind the expectations (original UE 5.8 shipping exe + cooked assets):
+
+- `reports/evidence/fix12/agent-23/original_kismet_lifecycle_evidence.json`
+  (GA_MainGameState_GameOver, Ending_01/WB_Ending_Kari, BustBoth, BustBartender,
+  Ending, Ending_02, WB_GameOver)
+- `reports/evidence/fix12/agent-23/original_f1_f2_command_blueprints.json`
+  (BP_ChobiCommand_AddCoinBattleWin, BP_ChobiCommand_HideCoinUI, WB_MainGame,
+  full BustBartender CFG reachability; regenerated by
+  `reports/evidence/fix12/agent-23/extract_original_f1_f2_blueprints.py`)
+
+## Usage
+
+```powershell
+# 1. build a candidate's trace target (Ninja)
+cmake -S <candidate-tree> -B <build-dir> -G Ninja `
+      -DCMAKE_CXX_COMPILER=C:/mingw64/bin/c++.exe -DCMAKE_BUILD_TYPE=Release -DDG_BUILD_TESTS=OFF
+cmake --build <build-dir> --target dg_gameplay_session_trace -j 8
+
+# 2. compile/link the probe against that build and run it
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\gameplay\fix12_lifecycle_probe\run_probe.ps1 `
+    -BuildDir <build-dir> -CandidateRoot <candidate-tree> -OutJson <out.json>
+```
+
+
+~~~~
+
+
+## 65. ASSISTANT (seq 804, 2027-01-01T12:32:34Z)
+
+### Reasoning
+
+Run run_probe.ps1 with BuildDir=C:\dgps4-a28\work\build_a28_final, CandidateRoot=C:\dgps4-a28\work\wt_a28_final, OutJson work\a28v\lifecycle_probe.json. It writes work dir temp default fine.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; powershell -NoProfile -ExecutionPolicy Bypass -File work\\wt_a28_final\\tools\\gameplay\\fix12_lifecycle_probe\\run_probe.ps1 -BuildDir C:\\dgps4-a28\\work\\build_a28_final -CandidateRoot C:\\dgps4-a28\\work\\wt_a28_final -OutJson C:\\dgps4-a28\\work\\a28v\\lifecycle_probe.json *> work\\a28v\\lifecycle_probe.log; \"PROBE_EXIT=$LASTEXITCODE\"; Get-Content work\\a28v\\lifecycle_probe.log -Tail 5; Select-String -Path work\\a28v\\lifecycle_probe.log -Pattern 'checks=|FAIL' | Select-Object -First 5 | ForEach-Object { $_.Line }", "timeout": 300000}
+~~~~
+
+Output:
+
+~~~~
+PROBE_EXIT=0
+PASS f2_bustbartender_t26_fam_already_won result_command_order | expected=script_command AddCoinBattleWin < HideCoinUI < HideOverkillBonus < ShowLevelUp < StartSearchMode (decoded CS_Battle_Win / CS_EVENT_010_00 command order) | actual=addcoin_idx=7 hidecoin_idx=10 hideover_idx=11 levelup_idx=12 search_idx=13
+PASS f2_bustbartender_t26_fam_already_won hide_overkill_bonus_without_overkill | expected=HideOverkillBonus executed while ShowOverkillBonus absent (ctx.overkill_excess=0) | actual=hideover_idx=11 showover_idx=-1 overkill_widget_show=0
+wrote C:\dgps4-a28\work\a28v\lifecycle_probe.json
+probe_exe=C:\Users\RDP\AppData\Local\Temp\opencode\fix12_lifecycle_probe\fix12_lifecycle_probe.exe
+probe_json=C:\dgps4-a28\work\a28v\lifecycle_probe.json
+fix12_lifecycle_probe checks=61 passed=61 failed=0
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; python tools\\gameplay\\check_duplicate_dg_tests.py *> C:\\dgps4-a28\\work\\a28v\\dup_guard.txt; \"DUP_EXIT=$LASTEXITCODE\"; Get-Content C:\\dgps4-a28\\work\\a28v\\dup_guard.txt -Tail 4; & C:\\dgps4-a28\\work\\build_a28_final\\bin\\dg_fix12_agent37_growth_widget_tests.exe *> C:\\dgps4-a28\\work\\a28v\\growth_tests.txt; \"GROWTH_EXIT=$LASTEXITCODE\"; Get-Content C:\\dgps4-a28\\work\\a28v\\growth_tests.txt -Tail 3", "timeout": 120000}
+~~~~
+
+Output:
+
+~~~~
+DUP_EXIT=0
+files_scanned=144 total_tests=466 distinct_names=466 duplicates=0
+RESULT PASS
+GROWTH_EXIT=0
+full-round growth widget: executions=56 growth_screen=0 left_only=0 show_level_up=1 -> last=ShowLevelUp is_level_up_only=1 override='' hidden=0 resolved='SYS_05BTN_TTL_000'
+[  OK  ] fix12_a37_full_round_growth_widget_and_gameover_isolation
+Summary: 4/4 tests passed, 0 failed checks
+
+~~~~
+
+
+## 66. ASSISTANT (seq 818, 2027-01-01T12:32:42Z)
+
+### Reasoning
+
+All green:
+- lifecycle probe 61/61
+- dup guard 144 files/466 tests/0 duplicates PASS
+- growth widget tests 4/4
+
+Now run remaining exe-anchored audits quickly:
+- fix12_agent9_save_load_f2_f7_audit.py (26/26)
+- fix12_agent6_coin_flow_order_audit.py (93/93)
+- fix12a_agent19_result_command_audit.py (7/7)
+- fix12a_agent52_polarity_bridge_audit.py (42/42)
+- fix12_agent53_f2_markfamwon_polarity_audit.py (36/36)
+- fix12_agent54_bust_player_cfg.py (27/27 + invariants)
+- fix12a_agent47_original_kismet_probe.py (79/79)
+- fix12_agent57_event_id_audit.py (8/8 or 17/17)
+- fix12_agent57_overkill_branch_audit.py / exe (already exe)
+- fix12_script_command_spec.py (81+7) and fix12_condition_default_probe.py (11+7)
+- p07 validation: where's p07 tool? `tools/parity/p07_*`? Search.
+- agent35 acceptance audit, agent21 reference flow.
+
+Let me run a batch with outputs into work\a28v and echo last lines. Need to make sure each tool's default paths work from worktree. Some may write evidence into the worktree (modified files) — fine, worktree is scratch; I should not commit them. I'll reset worktree at end.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; $out='C:\\dgps4-a28\\work\\a28v'; $audits = @('tools\\parity\\fix12_agent9_save_load_f2_f7_audit.py','tools\\parity\\fix12_agent6_coin_flow_order_audit.py','tools\\parity\\fix12a_agent19_result_command_audit.py','tools\\parity\\fix12a_agent52_polarity_bridge_audit.py','tools\\parity\\fix12_agent53_f2_markfamwon_polarity_audit.py','tools\\parity\\fix12_agent54_bust_player_cfg.py','tools\\parity\\fix12a_agent47_original_kismet_probe.py','tools\\parity\\fix12_agent57_event_id_audit.py','tools\\parity\\fix12_agent57_overkill_branch_audit.py','tools\\parity\\fix12_script_command_spec.py','tools\\parity\\fix12_condition_default_probe.py'); foreach ($t in $audits) { $leaf = [IO.Path]::GetFileNameWithoutExtension($t); python $t *> \"$out\\$leaf.txt\" 2>&1; $code=$LASTEXITCODE; $tail = (Get-Content \"$out\\$leaf.txt\" -Tail 2) -join ' | '; if ($tail.Length -gt 220) { $tail = $tail.Substring(0,220) }; Write-Host \"$leaf EXIT=$code :: $tail\" }", "timeout": 600000}
+~~~~
+
+Output:
+
+~~~~
+fix12_agent9_save_load_f2_f7_audit EXIT=1 :: dgps4.fix12-agent9-save-load-f2-f7-audit/1 pass=0 checks=22/23 skipped=0 errors=1 | ERROR executables: --build-dir is required unless --skip-exe is passed
+fix12_agent6_coin_flow_order_audit EXIT=0 :: } | PASS: 93/93 checks decoded_sha256=4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c
+fix12a_agent19_result_command_audit EXIT=0 :: PASS CS_EVENT_010_00@BustBartender seq=362 overkill=True commands_before_script_completed=True | PASS: 1 result-script run(s), 7 checks, 0 mismatches (trace hash 84d8b725fc947348)
+fix12a_agent52_polarity_bridge_audit EXIT=0 :: [PASS] bridge.test_pins_bridge_and_writeback: bridge regression test pins polarity, GVAS roundtrip, engine seeding/reset + post-round write-back | fix12a-agent52-polarity-bridge: checked=42 passed=42 failed=0 -> PASS
+fix12_agent53_f2_markfamwon_polarity_audit EXIT=0 :: [PASS] cross.exe_impl_returns_true_iff_newly_won_matches_kismet_true_branch: MarkFamWon()==true <=> bFamWon 0->1 => SwitchValue true => CS_EVENT_010_00; false => CS_Battle_Win | fix12-agent53-f2-polarity: checked=36 pass
+fix12_agent54_bust_player_cfg EXIT=2 ::                                         [--quiet] | fix12_agent54_bust_player_cfg.py: error: the following arguments are required: --probe, --out, --md
+fix12a_agent47_original_kismet_probe EXIT=2 ::                                                --out OUT | fix12a_agent47_original_kismet_probe.py: error: the following arguments are required: --probe-json, --out
+fix12_agent57_event_id_audit EXIT=0 ::   id 1023 kCoinFlipPressed         line 99 |   id 1022 kGameOverSkipGrowth      line 102
+fix12_agent57_overkill_branch_audit EXIT=0 ::   [PASS] event110_if1_75_condition_famoverkill_27_then_jump76 |   [PASS] showoverkillbonus_reachable_from_famoverkill_then
+fix12_script_command_spec EXIT=0 :: script_checks=81/81 exe_checks=7/7 spec_canonical_sha256=9aeead55b88c626f33c6e59b1e382f674469ee595e47ebed338554c2ca670dc3 | PASS: 81 script checks, 7 exe checks
+fix12_condition_default_probe EXIT=0 :: offline_checks=11/11 exe_checks=7/7 probe_canonical_sha256=4fc6828c3d9d18619e6ead4e68ff7af77f9abe50a0816fea8645dab7a75aed44 | PASS: 11/11 offline checks, 7/7 exe checks
+
+~~~~
+
+
+## 67. ASSISTANT (seq 828, 2027-01-01T12:32:52Z)
+
+### Reasoning
+
+Most pass. a9 audit needs --build-dir; rerun with --build-dir C:\dgps4-a28\work\build_a28_final. a54 and a47 need args; skip or run per evidence commands if simple. Let me check a9 with build dir, plus p07 tool search, agent35, reference flow. Also check the unittest background job when it finishes (not yet notified).
+
+Run a9 with build dir; find p07 tools.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; python tools\\parity\\fix12_agent9_save_load_f2_f7_audit.py --build-dir C:\\dgps4-a28\\work\\build_a28_final *> C:\\dgps4-a28\\work\\a28v\\a9_audit.txt; \"A9_EXIT=$LASTEXITCODE\"; Get-Content C:\\dgps4-a28\\work\\a28v\\a9_audit.txt -Tail 2; Write-Host '--- p07 tools'; Get-ChildItem tools -Recurse -Filter '*p07*' | ForEach-Object { $_.FullName.Substring($PWD.Path.Length+1) }; Write-Host '--- a54 args'; Select-String -Path reports\\evidence\\fix12\\agent-20\\a54_bust_player_cfg.txt -Pattern 'probe|cmd|python' | Select-Object -First 4 | ForEach-Object { $_.Line.Trim() }; Get-ChildItem reports\\evidence\\fix12 -Recurse -Filter '*bust_player*' | Select-Object -First 5 FullName", "timeout": 300000}
+~~~~
+
+Output:
+
+~~~~
+A9_EXIT=0
+dgps4.fix12-agent9-save-load-f2-f7-audit/1 pass=1 checks=26/26 skipped=0 errors=0
+--- p07 tools
+tools\gameplay\p07_scoring_model.py
+tools\gameplay\p07_validate.py
+tools\gameplay\p07_vectors.py
+tools\gameplay\__pycache__\p07_scoring_model.cpython-314.pyc
+--- a54 args
+
+FullName
+--------
+C:\dgps4-a28\work\wt_a28_final\reports\evidence\fix12\agent-20\a54_bust_player_cfg.txt
+C:\dgps4-a28\work\wt_a28_final\reports\evidence\fix12\agent-54\fix12_agent54_bust_player_cfg.json
+C:\dgps4-a28\work\wt_a28_final\reports\evidence\fix12\agent-54\fix12_agent54_bust_player_cfg.md
+
+
+~~~~
+
+
+## 68. ASSISTANT (seq 838, 2027-01-01T12:32:59Z)
+
+### Reasoning
+
+a9 26/26 PASS. Now p07 validate, agent35, reference flow. Check p07_validate usage, agent35 usage, reference flow usage. Also there is a __pycache__ inside worktree tools/gameplay (untracked; doesn't matter).
+
+Let me inspect p07_validate and p20_agent21_reference_flow/run_reference_flow.py help/arguments.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; python tools\\gameplay\\p07_validate.py --help 2>&1 | Select-Object -First 18; Write-Host '--- agent35 args'; Select-String -Path tools\\qa\\p20_agent35_acceptance_audit.py -Pattern 'add_argument' -Context 0,1 | Select-Object -First 12 | ForEach-Object { $_.Line.Trim() }; Write-Host '--- agent35 evidence tail'; Get-Content reports\\evidence\\fix12\\agent-20\\p20_agent35_acceptance_audit.txt -Tail 6"}
+~~~~
+
+Output:
+
+~~~~
+usage: p07_validate.py [-h] [--emit-vectors] [--exe [PATH]]
+
+p07 deterministic validator / vector emitter for scoring, difficulty, rank and result flow.
+
+Usage:
+    python tools/gameplay/p07_validate.py --emit-vectors
+    python tools/gameplay/p07_validate.py
+    python tools/gameplay/p07_validate.py --exe
+    python tools/gameplay/p07_validate.py --exe "C:\path\to\Shipping.exe"
+
+Checks:
+  * DATA_SOURCE_SHA256 hashes of the five cooked data extracts (always);
+  * every vector in analysis/gameplay/scoring_vectors.json against the current
+    CASES/RUNNERS in tools/gameplay/p07_vectors.py and the recovered reference
+    model tools/gameplay/p07_scoring_model.py;
+  * independent known-constant assertions (exe-derived constants, real data
+    boundaries, critical formulas);
+  * analysis/gameplay/scoring_recovered.json covers H1-H10 and U01-U20, cites
+--- agent35 args
+parser.add_argument("--repo-root", type=Path)
+parser.add_argument("--binary", type=Path)
+parser.add_argument("--out", type=Path)
+parser.add_argument("--json", action="store_true", dest="as_json")
+parser.add_argument("--work-dir", type=Path)
+parser.add_argument("--trace", type=Path,
+parser.add_argument("--seed", type=int, default=20261229)
+parser.add_argument("--self-test", action="store_true")
+--- agent35 evidence tail
+        "tick": 2489
+      }
+    ]
+  },
+  "verdict": "PASS"
+}
+
+~~~~
+
+
+## 69. ASSISTANT (seq 848, 2027-01-01T12:33:02Z)
+
+### Reasoning
+
+Run p07_validate.py (no args, uses default exe maybe), and agent35 audit with --repo-root . --binary build\bin\dg_playthrough.exe --work-dir ... maybe writes out. Let's run both. Also run reference flow if time; check its default args (probably works with no args and uses build dir auto? It might compile a driver using cxx; can take a while). Let's first run p07 and agent35.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; python tools\\gameplay\\p07_validate.py *> C:\\dgps4-a28\\work\\a28v\\p07_validate.txt; \"P07_EXIT=$LASTEXITCODE\"; Get-Content C:\\dgps4-a28\\work\\a28v\\p07_validate.txt -Tail 6", "timeout": 300000}
+~~~~
+
+Output:
+
+~~~~
+P07_EXIT=0
+[data]     hashes 5/5 PASS
+[vectors]  476/476 PASS units=30
+[dossier]  items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=476 PASS
+[constants] 111/111 PASS
+OVERALL PASS
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; python tools\\qa\\p20_agent35_acceptance_audit.py --repo-root . --binary C:\\dgps4-a28\\work\\build_a28_final\\bin\\dg_playthrough.exe --work-dir C:\\dgps4-a28\\work\\a28v\\a35_work --out C:\\dgps4-a28\\work\\a28v\\a35_audit.json *> C:\\dgps4-a28\\work\\a28v\\a35_audit.txt; \"A35_EXIT=$LASTEXITCODE\"; Get-Content C:\\dgps4-a28\\work\\a28v\\a35_audit.txt -Tail 4", "timeout": 600000}
+~~~~
+
+Output:
+
+~~~~
+A35_EXIT=0
+  - audio_cue_semantics_scope (medium): 13 audio records emitted from recovered p13 unconditional direct PlaySE/PlayBGM commands of scripts executed by the r15 scenario (see analysis/parity/p20_av_cue_table.json); emitted at script dispatch
+  - original_golden_gate_status (medium): original p02/p49 goldens in the p14 corpus are reference-only (gate=false); no port trace is diff-gated against an original golden.
+  - docs_honesty_keywords (low): expected limitation keywords in docs/parity_playthrough.md; missing entries must be explicitly documented by the owner.
+wrote C:\dgps4-a28\work\a28v\a35_audit.json
+
+~~~~
+
+
+## 70. ASSISTANT (seq 862, 2027-01-01T12:33:08Z)
+
+### Reasoning
+
+p07 OVERALL PASS (476/476 vectors etc.). agent35 exit 0; need verdict. Grep JSON for verdict. Also run reference flow? Let me check the unittest background job status maybe finished. And check a35 verdict line from JSON.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; python -c \"import json;d=json.load(open(r'C:\\dgps4-a28\\work\\a28v\\a35_audit.json'));print('verdict=',d.get('verdict'));print({k:v for k,v in d.items() if isinstance(v,bool)})\" 2>&1 | Select-Object -First 4; Write-Host '--- unittest file tail'; Get-Content work\\a28v\\unittest_parity.txt -Tail 5 -ErrorAction SilentlyContinue; Write-Host '--- ref flow args'; Select-String -Path work\\wt_a28_final\\tools\\parity\\p20_agent21_reference_flow\\run_reference_flow.py -Pattern 'add_argument' -Context 0,1 | Select-Object -First 16 | ForEach-Object { $_.Line.Trim() + ' ' + $_.Context.PostContext[0].Trim() }"}
+~~~~
+
+Output:
+
+~~~~
+verdict= PASS
+{}
+--- unittest file tail
+.capture.py: window listing requires Windows
+capture.py: window capture requires Windows
+capture.py: desktop capture requires Windows
+--- ref flow args
+parser.add_argument( "--repo-root",
+parser.add_argument( "--build-dir",
+parser.add_argument("--driver", default=None, help="prebuilt driver executable") parser.add_argument(
+parser.add_argument( "--work-dir",
+parser.add_argument("--output", default=None, help="write canonical trace JSONL here") parser.add_argument("--evidence", default=None, help="write small evidence JSON here")
+parser.add_argument("--evidence", default=None, help="write small evidence JSON here") parser.add_argument("--seed", type=int, default=SEED)
+parser.add_argument("--seed", type=int, default=SEED) parser.add_argument("--boot-scenario", default=BOOT_SCENARIO)
+parser.add_argument("--boot-scenario", default=BOOT_SCENARIO) parser.add_argument("--runs", type=int, default=2, help="fresh-run count for determinism")
+parser.add_argument("--runs", type=int, default=2, help="fresh-run count for determinism") parser.add_argument("--cxx", default=None, help="C++ compiler for driver build")
+parser.add_argument("--cxx", default=None, help="C++ compiler for driver build") parser.add_argument(
+parser.add_argument( "--keep-work-dir",
+parser.add_argument("--quiet", action="store_true") return parser.parse_args(argv)
+
+~~~~
+
+
+## 71. ASSISTANT (seq 872, 2027-01-01T12:33:10Z)
+
+### Reasoning
+
+a35 verdict PASS. Unittest still running (output tail shows capture.py skip messages; notification not yet arrived). Let me run reference flow in background too, with --repo-root . --build-dir C:\dgps4-a28\work\build_a28_final --work-dir work\a28v\ref_work --output work\a28v\ref_flow.trace.jsonl --evidence work\a28v\ref_flow_evidence.json. Expect 818 records, e11f4bbe hash, 63/63 checks.
+
+Then while these run, check lifecycle/other evidence and analyze the final tree for any remaining issues. Specifically:
+1. Confirm FIX12-A8-R3-01 still open (done).
+2. Check whether `docs/parity_playthrough.md` counts updated (pin audit passed; grep).
+3. Check `reports/tasks/fix12.md` final report claims versus actual (e.g., 54 pins 0 stale; ctest 206/206; session 71/71; a37 59/59; lifecycle 61/61; parity unittest 410 OK skipped=4; etc.).
+4. Check a28 abort audit evidence in reports/evidence/fix12/agent-25 (or wherever) whether it was refreshed to 6-arg 45/45 on final tree. Commit bcf7e3ac says "refresh a28 abort audit evidence (45/45, 6-arg on_failed)". Verify committed JSON shows 6 args and line numbers consistent.
+5. Look for any remaining stale evidence/pin mismatches, e.g. run a quick check of owner evidence files vs actual outputs.
+
+Let me kick off reference flow bg and inspect docs counts + evidence.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"background": true, "command": "cd C:\\dgps4-a28\\work\\wt_a28_final; python tools\\parity\\p20_agent21_reference_flow\\run_reference_flow.py --repo-root . --build-dir C:\\dgps4-a28\\work\\build_a28_final --work-dir C:\\dgps4-a28\\work\\a28v\\ref_work --output C:\\dgps4-a28\\work\\a28v\\ref_flow.trace.jsonl --evidence C:\\dgps4-a28\\work\\a28v\\ref_flow_evidence.json *> C:\\dgps4-a28\\work\\a28v\\ref_flow.txt; \"REF_EXIT=$LASTEXITCODE\"; Get-Content C:\\dgps4-a28\\work\\a28v\\ref_flow.txt -Tail 6", "timeout": 900000}
+~~~~
+
+Output:
+
+~~~~
+Command moved to the background (shell ID: sh_2d13d7702001ag6HHJF9HEEy48).
+PID: 6768
+Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\6b760726c86958a564fe6699ff73eaaa98762d22\sh_2d13d7702001ag6HHJF9HEEy48.out
+You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; Select-String -Path docs\\parity_playthrough.md -Pattern '770|768|596|769|767' | Select-Object -First 8 | ForEach-Object { \"$($_.LineNumber): $($_.Line.Trim())\" }; Write-Host '--- committed a28 abort evidence'; Get-ChildItem reports\\evidence -Recurse -Filter '*a28*' | ForEach-Object { $_.FullName.Substring($PWD.Path.Length+1) }; $j = Get-ChildItem reports\\evidence -Recurse -Filter 'a28_abort_audit.json' | Select-Object -First 1; if ($j) { $d = Get-Content $j.FullName -Raw | ConvertFrom-Json; $d.PSObject.Properties.Name | Select-Object -First 15; python -c \"import json,sys;d=json.load(open(sys.argv[1]));print('checks', len(d.get('checks',[])), 'passed', sum(1 for c in d.get('checks',[]) if c.get('ok') or c.get('status')=='PASS'));print('summary', d.get('summary'))\" $j.FullName }"}
+~~~~
+
+Output:
+
+~~~~
+32: Record composition of the full trace (`770` records = header + `768` body +
+38: | `event` | 596 |
+100: | 2596 | `CS_Battle_Lose` | `one_shot me/me004 me`, `one_shot se/Blackout se` |
+150: body_records 768             records 770                 final_tick 2795
+163: - `analysis/parity/p20_full_playthrough.trace.jsonl` - 770 records, 106429
+206: | `run1` | `a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77` | 106429 | 770 | 2795 | `load` |
+207: | `run2` | `a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77` | 106429 | 770 | 2795 | `load` |
+213: # VALID ... records=770 source=port scenario=p20.full_playthrough screens=boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video sha256=a079ce1b...
+--- committed a28 abort evidence
+reports\evidence\fix12\agent-20\a28_abort_callback_audit.txt
+reports\evidence\fix12\agent-6\a28_abort_audit_final_a6.json
+reports\evidence\fix12a\agent-14\a28_abort.json
+reports\evidence\fix12a\agent-14\a28_abort.txt
+reports\evidence\fix12a\agent-25\a28_abort_audit.json
+reports\evidence\fix12a\agent-25\a28_abort_audit.txt
+checks
+passed
+total
+callable_run_script_sites
+decoded_scripts
+checks 45 passed 45
+summary None
+
+~~~~
+
+
+## 72. ASSISTANT (seq 886, 2027-01-01T12:33:16Z)
+
+### Reasoning
+
+docs counts updated (770/768/596). a28 abort evidence 45/45. Check the committed JSON's GameOver entry line/args to make sure refreshed (should say n_args 6, line 3187 vs old 2825). Quick check: grep 'GameOver' in that JSON.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; python -c \"import json;d=json.load(open(r'reports/evidence/fix12a/agent-25/a28_abort_audit.json'));sites=d.get('callable_run_script_sites',[]);[print(s) for s in sites if 'GameOver' in str(s)][:3]\" 2>&1 | Select-Object -First 5; Write-Host '--- live tool output GameOver line'; Select-String -Path C:\\dgps4-a28\\work\\a28v\\a28_abort.txt -Pattern 'GameOverState' | ForEach-Object { $_.Line }"}
+~~~~
+
+Output:
+
+~~~~
+{'line': 2395, 'class': 'BustPlayerState', 'n_args': 6, 'script': '"CS_EVENT_020_00"', 'complete': 'on_script_finished', 'aborted': 'on_script_finished', 'failed': '[]() {}', 'executed': '', 'classification': 'abort/complete=GameOver T23; failed=Kismet no-op @41'}
+{'line': 3187, 'class': 'GameOverState', 'n_args': 6, 'script': '"CS_Battle_GameOver"', 'complete': 'on_done', 'aborted': 'on_done', 'failed': 'on_done', 'executed': '', 'classification': 'abort/complete/failed=shared @508 completion block'}
+--- live tool output GameOver line
+  line 3187 GameOverState: script="CS_Battle_GameOver" args=6 complete=on_done aborted=on_done failed=on_done executed= -> abort/complete/failed=shared @508 completion block
+
+~~~~
+
+
+## 73. ASSISTANT (seq 896, 2027-01-01T12:33:19Z)
+
+### Reasoning
+
+Committed a28 evidence matches fresh output (line 3187, 6-arg).
+
+Now let me think about what else as independent helper I should verify against the original game, especially new helper fixes merged since af2ddd78:
+- a37 growth-widget wiring: verified bundle/exe audit 59/59 and growth widget tests 4/4. Could run the full lifecycle probe covers growth? Maybe check original exe anchors for BCS_ChobiCommand_ShowGrowthScreen (a37 tool did via bundle pdata anchors + exe). I ran a37 audit with exe present → 59/59 including exe.anchor checks. Good.
+- a23 lifecycle probe 61/61 (ran).
+- a28 pin registry 54 pins 0 stale (ran).
+- F2 player_busted gate (a16 audit 40/40; my own disasm confirmed 0x144df273c cmp [rdx+0x120],0 and jne false logic; also a57 exe audit pass; plus how does runtime behave? Could run a dynamic probe: my earlier a28/player-busted? There's `dg_fix12_agent51_overkill_bridge_tests.exe` or scoring tests. We have test binary `dg_gameplay_session_tests.exe` (71/71 includes fix12a_bust_both_draw_coin_excludes_overkill_for_busted_player). Also run dedicated `dg_fix12_agent51_overkill_bridge_tests.exe` and `dg_scoring_ui...`? Let me list test bins matching scoring/overkill and run them.
+- F6/F7 retry gating (a49 audit 72/72; session tests include fix12c_f6 witness).
+- F7 endings per-launch delta (a2 fix): tests in event_runtime/runtime_app; check `ctest` passed. Could also run the a2 probe? There's tools/parity? Search for endings probe. Not critical.
+- F5 OnFailed/async GameOver: lifecycle probe 61/61.
+- a54 BustPlayer CFG (tool needs args; maybe owner evidence has 27/27).
+- FIX12-A8-R3-01 compile_story --check still open (found).
+
+Let me run dedicated binaries: `dg_fix12_agent51_overkill_bridge_tests.exe`, `dg_fix12_agent20_r23_bridge_tests.exe`, `dg_fix12_agent9_saved_progress_bridge_tests.exe`, `dg_fix12_agent12_board_state_tests.exe`, `dg_fix12_agent37_growth_widget_tests.exe` (done 4/4), `dg_gameplay_session_tests.exe` (done 71/71). Also scoring tests binary names. List bin with 'scoring' or 'scenario'.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; Get-ChildItem work\\build_a28_final\\bin -Filter '*scoring*' | Select-Object Name; Get-ChildItem work\\build_a28_final\\bin -Filter '*event_runtime*' | Select-Object Name; foreach ($b in 'dg_fix12_agent51_overkill_bridge_tests','dg_fix12_agent20_r23_bridge_tests','dg_fix12_agent9_saved_progress_bridge_tests','dg_fix12_agent12_board_state_tests') { & \"work\\build_a28_final\\bin\\$b.exe\" *> \"work\\a28v\\$b.txt\"; \"$b EXIT=$LASTEXITCODE :: $((Get-Content \"work\\a28v\\$b.txt\" -Tail 2) -join ' | ')\" }", "timeout": 180000}
 ~~~~
 
 Output:
 
 ~~~~
 
-  Id StartTime              CPU Path
-  -- ---------              --- ----
-5292 1/1/2027 12:00:45 PM  0.50 C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe
-6228 1/1/2027 11:59:21 AM 30.25 C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe
+Name
+----
+dg_p16_agent47_scoring_facade_tests.exe
+dg_p16_agent5_scoring_conformance.exe
+dg_scoring_recovered_tests.exe
+dg_scoring_tests.exe
+dg_scoring_ui_p16_agent29_tests.exe
+dg_scoring_ui_p16_agent7_crosscheck.exe
+dg_scoring_ui_recovered_tests.exe
+dg_scoring_ui_tests.exe
+dg_event_runtime_tests.exe
+dg_fix12_agent51_overkill_bridge_tests EXIT=0 :: dg_fix12_agent51_overkill_bridge_tests: PASS
+dg_fix12_agent20_r23_bridge_tests EXIT=0 :: [  OK  ] agent20_merged_full_round_bridge_integration | Summary: 3/3 tests passed, 0 failed checks
+dg_fix12_agent9_saved_progress_bridge_tests EXIT=0 :: dg_fix12_agent9_saved_progress_bridge_tests: all passed
+dg_fix12_agent12_board_state_tests EXIT=0 :: [  OK  ] fix12_a12_full_round_board_state_matches_routed_events | Summary: 6/6 tests passed, 0 failed checks
 
-137
+
+~~~~
+
+
+## 74. SYNTHETIC (seq 907, 2027-01-01T12:33:30Z)
+
+<background-result kind="shell" id="sh_2d13d7702001ag6HHJF9HEEy48" state="completed" command="cd C:\dgps4-a28\work\wt_a28_final; python tools\parity\p20_agent21_reference_flow\run_reference_flow.py --repo-root . --build-dir C:\dgps4-a28\work\build_a28_final --work-dir C:\dgps4-a28\work\a28v\ref_work --output C:\dgps4-a28\work\a28v\ref_flow.trace.jsonl --evidence C:\dgps4-a28\work\a28v\ref_flow_evidence.json *> C:\dgps4-a28\work\a28v\ref_flow.txt; "REF_EXIT=$LASTEXITCODE"; Get-Content C:\dgps4-a28\work\a28v\ref_flow.txt -Tail 6">
+REF_EXIT=0
+reference_flow scenario=p20_agent21_full_playthrough records=818 bytes=146463 sha256=e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219 runs=2 deterministic=true checks=63 passed
+
+</background-result>
+
+
+## 75. ASSISTANT (seq 908, 2027-01-01T12:33:30Z)
+
+### Reasoning
+
+Reference flow PASS: 818 records, 146463 bytes, e11f4bbe..., deterministic, 63/63 checks.
+
+Unittest parity job: still running? I haven't received completion notification for sh_2d13ca941001kovNfnexqKDQcm. It takes ~215s. It started around the time we ran agent31/a9... It's been a while. Let me check its output file tail (allowed to read current output for useful work; not polling repeatedly). Actually I should avoid polling, but I can read once now since I need the result; if not done, continue other work.
+
+Meanwhile, run the agent35 acceptance? Done. Run `dg_scoring_ui_recovered_tests.exe`, `dg_p16_agent47_scoring_facade_tests.exe`, `dg_event_runtime_tests.exe`? ctest already ran them; redundant. ctest 206 covers all.
+
+Now let me think about the important open defect I found: compile_story.py --check EOL. Is this in owner's final report? Owner's report doesn't mention compile_story at all. Agent-8 reported it at 12:01 on af2ddd78; owner advanced tree through 12:20-ish, final report says "P03-C ... 54 pins ... all helper fixes". Did owner address A8-R3-01? We confirmed NO: compile_story --check fails rc=1 on final tree e4803e4d (LF schema vs CRLF pin). This is a genuine independent finding to report.
+
+Any other issue to check? Let's examine potential concerns with the final tree:
+1. `tools/gameplay/__pycache__` committed? Check `git ls-files | grep __pycache__` in worktree. If pycache is committed, that's hygiene issue (not critical).
+2. Check for placeholders: `python tools/qa/placeholder_scan.py`? Let's see usage and run maybe.
+3. Check final source tree `git diff --stat 168120a5 e4803e4d -- src tests tools analysis` earlier showed only 3 analysis json changed (p20 agent31/35/9 json) — no source changes in final commit, so source head = 168120a5.
+4. Verify `reports/tasks/fix12.md` required sections and no unchecked boxes. `- [ ]` grep.
+5. Check reports for helper claims vs actual: e.g. owner's evidence says ctest 206/206 (we confirmed), session 71/71 (confirmed), pin 54/0 (confirmed), a37 59/59 (confirmed), lifecycle 61/61 (confirmed), a16 40/40 (confirmed), a49 72/72 (confirmed), a28 45/45 (confirmed), parity unittest 410 OK (pending), a9 26/26 (confirmed), p07 PASS (confirmed), par03 171/7/7 + 216/216 (confirmed), agent35 PASS (confirmed), ref flow 63/63 (confirmed), p20 a079ce1b (confirmed), dup guard (confirmed 144 files/466 tests/0 dup — note earlier helper reports said 143/460 or 143/459/460; on final tree it's 144/466, that's expected as tests grew; owner report might cite number; check owner report mention).
+6. Check whether any code in final tree hardcodes stale counts (docs/parity_playthrough updated).
+
+Let me run those quick checks and check unittest status.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; git ls-files | Select-String -Pattern '__pycache__|\\.pyc$' | Select-Object -First 5; Write-Host '--- unchecked boxes in fix12 report'; Select-String -Path reports\\tasks\\fix12.md -Pattern '- \\[ \\]' | Measure-Object | Select-Object Count; Write-Host '--- duplicate guard citation in owner report'; Select-String -Path reports\\tasks\\fix12.md -Pattern 'duplicate|check_duplicate|466|460|459' | Select-Object -First 5 | ForEach-Object { $_.Line.Trim().Substring(0, [Math]::Min(150, $_.Line.Trim().Length)) }; Write-Host '--- unittest status'; Get-Content C:\\dgps4-a28\\work\\a28v\\unittest_parity.txt -Tail 3 -ErrorAction SilentlyContinue; Write-Host '--- placeholder scan usage'; Select-String -Path tools\\qa\\placeholder_scan.py -Pattern 'add_argument|def main' | Select-Object -First 8 | ForEach-Object { $_.Line.Trim() }"}
+~~~~
+
+Output:
+
+~~~~
+--- unchecked boxes in fix12 report
+
+--- duplicate guard citation in owner report
+--- unittest status
+--- placeholder scan usage
+Count
+-----
+    0
+| **F3** | `GA_MainGameState_BustPlayer` async coin flip (CFG 162 stmts: `Start CoinFlip@3275` -> `OnPressed` -> `Result`/`RandomBool@3285` + `WaitDel
+| 6 | fix12b report had stale/incorrect `IsLevelUpOnly` guidance and no duplicate `DG_TEST` guard | a13 (+a45/a42 exe evidence) | `06e596df` (files ta
+| 10 | a54 BustPlayer CFG tool/test/evidence present in tree needed CRLF fixture pin on clean checkout | a57 R2 (`c378932c`) | already in tree | a54 p
+(`kCoinFlipPressed` = 1023 -> `on_coin_pressed`, `WaitDelay(2.0)@3466` ->
+`tools/gameplay/check_duplicate_dg_tests.py`.
+.capture.py: window listing requires Windows
+capture.py: window capture requires Windows
+capture.py: desktop capture requires Windows
+def main(argv: Optional[Sequence[str]] = None) -> int:
+parser.add_argument(
+parser.add_argument("--json", action="store_true", help="print scan JSON to stdout")
+parser.add_argument("--json-out", default=None, help="write scan JSON (or gate JSON) to this path")
+parser.add_argument(
+parser.add_argument(
+parser.add_argument(
+parser.add_argument(
+
+
+~~~~
+
+
+## 76. ASSISTANT (seq 918, 2027-01-01T12:33:37Z)
+
+### Reasoning
+
+The unittest file still ends at skip messages; maybe still running. Let me wait for notification while doing something else.
+
+Let's inspect owner report F1-F8 disposition table to check each claim and look for anything unverified or stale. Read the report's top table and final verification section.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; Get-Content reports\\tasks\\fix12.md -TotalCount 110"}
+~~~~
+
+Output:
+
+~~~~
+# fix12 - FINAL INTEGRATION + single pin regeneration + full verification & closure
+
+## Summary
+
+OWNER delivery for board task `fix12` (agent-20), branch `agent-20/fix12`.
+Final source tree **`168120a5f6b9ec46497091e4d248b481722fbfdc`** (source content
+at `508a1489`; final verification evidence refreshed at `3df1cfee` on that
+tree, report-only commit after it). All five slice deliverables are merged into
+one tree and all five slice `done/` refs exist on origin:
+
+| slice | owner | merged slice head | done ref on origin | report |
+| --- | --- | --- | --- | --- |
+| fix12a (F1/F2 coin flow, order, abort/fail) | a25 | `91579662` (via `6ed3fe0f`, `5226584c`, `c3eaa84a`) | `done/fix12a` = `128fa456` | `reports/tasks/fix12a.md` |
+| fix12b (F3/F4/F5 battle lifecycle) | a13 | `40c8da8b` (`2d999c83` corrected report + dup guard taken) | `done/fix12b` = `63a887ec` | `reports/tasks/fix12b.md` |
+| fix12c (F6 retry options/LP/add_battle_xp) | a22 | `04cb1fcf` | `done/fix12c` = `20d0c7a9` | `reports/tasks/fix12c.md` |
+| fix12d (F7 endings/fades/counters/T29) | a60 | `df3e2406` (`43b87803` clean preview merged via a2 fix) | `done/fix12d` = `30df6cfc` | `reports/tasks/fix12d.md` |
+| fix12e (P03-C wiring & parity gates) | a33 | `bd369576` | `done/fix12e` = `093390eb` | `reports/tasks/fix12e.md` |
+
+**Post-`af2ddd78` integration round.** Independent post-delivery helper review
+found real remaining defects on `af2ddd78` (player-busted `IsFamOverkill` gate,
+per-launch endings counter, retry branch progress reset, persist-failure
+write-back truthfulness, stale a28 audit expectation, stale lifecycle probe,
+pin-registry gap, missing growth-widget consumer). All are now fixed and
+re-verified on `168120a5` in 8 commits on top of `af2ddd78` (listed under
+Changes). The previous owner report remains in git history at `af2ddd78`.
+
+**Single pin refresh.** `tools/parity/fix12_pin_consistency_audit.py --refresh`
+was run ONCE on the earlier merged tree `183a0646`; no trace-affecting change
+happened after it (every helper fix added in this round is trace-neutral:
+a49 branch gating is not reached by the pinned r15/p20 scenarios; a37 growth
+wiring emits no trace rows; a16 overkill gate was already represented in the
+pins; a2/a14 affect runtime engine status/persistence only). Final tree audit:
+**54 pins checked, 0 stale/missing, 3 artifacts OK** (the pin set grew from 40
+to 54 because a28's registry update registered the a9/a19 pins that previously
+were not refreshed).
+
+**Final pins (re-measured on final tree, unchanged):**
+
+- r15 full round, seed 20261229: **598 entries / 153 ticks / hash
+  `84d8b725fc947348`**, 37,580 bytes, sha256
+  `4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2`.
+- r15 seed 12345: 598 entries / 153 ticks / hash `e8295db5d337a882`,
+  37,580 bytes, sha256
+  `d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b`.
+- p20 host playthrough: **770 records (768 body), 106,429 bytes, sha256
+  `a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77`**,
+  final_tick 2795, final_screen `load`, deterministic true.
+- p20 golden `analysis/parity/p20_trace_golden.json`: 2,624 bytes, sha256
+  `7e396fa501613d6c7bd70723d2026c204c309f67a7c47ab559c87c05d5f3e107`.
+- reference flow: 818 records, 146,463 bytes, sha256
+  `e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219`,
+  63/63 oracle checks, 2 deterministic runs; evidence
+  `analysis/parity/p20_agent21_reference_flow_evidence.json` 7,960 bytes.
+- session counters in the final playthrough summary: `session_entries=598`,
+  `session_ticks=153`, `session_trace_hash=84d8b725fc947348`,
+  `script_executions=56`, `script_commands_executed=974`, `script_faults=0`,
+  `audio_cue_records=13`.
+
+Host verification is complete and green; console/live-capture/byte residuals
+remain truthfully BLOCKED (see Findings). No fake passes are claimed.
+
+## Findings
+
+### Per-finding disposition (F1-F8 + P03-C)
+
+| id | scope 
+... [truncated 11602 chars]
+~~~~
+
+
+## 77. ASSISTANT (seq 928, 2027-01-01T12:33:39Z)
+
+### Reasoning
+
+Owner report is detailed and matches my independent verification so far. Defect #10 says a54 CRLF fixture pin "already in tree", verified by a54 parity tests (9 OK) — I could run the a54 parity tests if quick: `python -m unittest discover -s tests/parity -p "test_*a54*"` or in games tests. The unittest parity suite running in background includes them (410 tests). Wait for it.
+
+Also note the F1/F2 etc. items I verified. One thing: the owner report doesn't mention FIX12-A8-R3-01 (compile_story --check EOL). Since it was reported by agent-8 at 12:01 against af2ddd78, and the owner's round of fixes came after, this remains an open minor defect. I should also double check whether it's a genuine defect vs agent-8's misunderstanding: `compile_story.py --check` is a repo tool; on clean checkout, default schema is LF (in git), and bundle expects CRLF schema hash (pin 553d6405). `--check` compares regenerated bundle against committed bundle: with LF schema it regenerates different bundle bytes (command_schema_sha256 field differs + maybe schema hash affects output), so `--check` fails. With CRLF schema it reproduces committed bytes. So the tool's `--check` mode is unusable as documented on a clean Linux/Windows checkout unless the file has CRLF (`core.autocrlf` could make it CRLF on Windows checkout!). Wait — on Windows with core.autocrlf=true, checkout may convert LF->CRLF, making --check pass locally for some. In this repo checkout, file is LF (we measured d53eb1ef). On CI Linux, it stays LF. Either way it's an EOL-only metadata issue, not a runtime asset mismatch: the runtime C++ bundle checker expects 553d6405 (CRLF), and the shipped generated bundle includes 553d6405 (since generated from CRLF schema), so bundle passes `bundle.cpp:798` check. Let me verify that story_bundle.json command_schema_sha256 == 553d6405. Yes check quickly. Also verify the runtime story bundle load test passes (ctest includes it).
+
+So my report should state: one confirmed non-runtime defect open on final tree (FIX12-A8-R3-01: `compile_story.py --check` fails clean checkout due to schema EOL; no ctest invokes compile_story; runtime bundle check uses CRLF pin 553d6405 and committed bundle carries 553d6405; fix is `-text`/CRLF normalization or pin regeneration; not a blocker for host runtime parity but unaddressed in owner report).
+
+Let me quickly verify bundle's command_schema_sha256 and bundle.cpp load path. Then wait for unittest. Also maybe run placeholder_scan.py? Could be quick; but need args. Skip if not needed; ctest covers placeholder tests? Let me check what ctest includes for compile_story... no.
+
+Let me verify bundle schema hash + check whether tests validate story bundle load (ctest passed, so yes).
+
+Also check `git ls-files` for `__pycache__` returned nothing (good). And unchecked boxes count 0.
+
+Let me also run the a54 parity tests specifically and check the unittest job; and run p16 conformance 193/193 (evidence p16_a43_conformance.txt) maybe via ctest? p16 agent29 tests passed in ctest. Could run the conformance tool `tools/parity/fix12_agent43_cpp_exe_scoring_conformance.py`? It's in tools/qa (path earlier showed `fix12_agent43_cpp_exe_scoring_conformance.py` in qa? Actually tools\qa listing... wait that output was tools\parity). Let me search for it and run if simple. Owner evidence `p16_a43_conformance.txt` probably shows command.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; python -c \"import json;d=json.load(open('analysis/gameplay/story_bundle.json'));print('bundle command_schema_sha256=',d.get('command_schema_sha256'));print('source_schema_sha256=',d.get('source_schema_sha256'))\"; Get-Content reports\\evidence\\fix12\\agent-20\\p16_a43_conformance.txt -TotalCount 6; Write-Host '--- a54 test files'; Get-ChildItem tests -Recurse -Filter '*a54*' | ForEach-Object { $_.FullName.Substring($PWD.Path.Length+1) }; Get-Content C:\\dgps4-a28\\work\\a28v\\unittest_parity.txt -Tail 4 -ErrorAction SilentlyContinue"}
+~~~~
+
+Output:
+
+~~~~
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\json\__init__.py", line 293, in load
+    return loads(fp.read(),
+                 ^^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\encodings\cp1252.py", line 23, in decode
+    return codecs.charmap_decode(input,self.errors,decoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'charmap' codec can't decode byte 0x81 in position 678497: character maps to <undefined>
+exe_check {"sha256_from_probe": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"}
+probe_summary {'MATCH': 197}
+cpp_vs_exe_summary {'MATCH': 193} vectors 198
+  effective_total_xp {'MATCH': 19}
+  effective_total_xp_thunk_0x144e0ad70 {'MATCH': 5}
+  get_difficulty {'MATCH': 8}
+--- a54 test files
 .capture.py: window listing requires Windows
 capture.py: window capture requires Windows
 capture.py: desktop capture requires Windows
@@ -5633,679 +6218,1541 @@ capture.py: desktop capture requires Windows
 ~~~~
 
 
-## 82. ASSISTANT (seq 940, 2027-01-01T12:00:54Z)
+## 78. ASSISTANT (seq 938, 2027-01-01T12:33:46Z)
 
 ### Reasoning
 
-Two python processes still running (the parity unittest 6228 from 11:59, and fleet-talk 5292 from 12:00). The parity unittest discovery from C:\dgps4-a28 with `-s repo\tests\parity` may be importing repo\tests\parity\... which imports tools... Might be running fine and buffering output. Wait: earlier runs took ~1-2 min? Let me let it finish (notification will arrive). Meanwhile, let me think about whether my merged branch has all the fixes and check remaining items:
+Need to read story_bundle json with utf-8. Let me do that. Also unittest still running (no summary yet). Check the a54 tests location: maybe tests/parity/test_*.py matching a54? `Get-ChildItem tests -Recurse -Filter '*a54*'` returned nothing? Output showed nothing between "--- a54 test files" and skip lines. Search test files content for a54. Not crucial.
 
-1. Verify a49 audit passes 72/72 on branch: done.
-2. Verify player_busted audit 28/28: done.
-3. Verify abort audit 45/45: done.
-4. ctest 205/205, session 71/71: done.
-5. Pin audit 40/0, artifacts OK: done.
-6. p20 trace 770/768 a079ce1b, golden PASS, determinism: done.
-7. r15 trace 598/153/84d8b725 + seed12345 e8295db5: done.
-8. ref flow 818/e11f4bbe 63 checks: done.
-9. par03 boundary 171/171 + 7/7, exe audit 216/216: done.
-10. audits a6 93/93, a52 42/42, a53 36/36, a56 26/26 (verify), a57 exe 8/8 + branch PASS, a9 26/26, a19 7/0, spec 81+7, cond 11+7, p20 scoring 79/79, dup guard 461/0: done.
-11. parity unittests: running.
-12. Original-exe comparison beyond static audits: a28 audit uses capstone/pefile disasm of original IsFamOverkill/CalcVictoryCoinReward anchors (28/28 includes exe checks); a49 audit 72/72 includes exe anchors. Good.
-
-Additional things to check:
-- The a49 retry gating behavior test: new DG_TEST passes in session 71/71, but let me verify explicitly that new test name appears in session output (fix12_agent49_retry_branches_preserve_progress_baseline) and a21's test. Let me grep session log.
-- Also run `dg_runtime_real_flow_tests.exe`? ctest covers all.
-- Check `git diff --stat origin/agent-20/fix12..HEAD` for the complete delta my branch adds over owner: audit fix, a21 fix (incl. evidence/report), 2d999c83, a49 port (source/tools/test), tools added. Then commit remaining work (tools, source, test) into commits.
-- Check status: `?? work/` untracked inside repo — what is repo/work/r5_a49_retry_audit_owner.json created earlier by the a49 audit default out path? I passed --out work\r5_a49_retry_audit_owner.json relative to repo root (in the owner audit run: `--out work\r5_a49_retry_audit_owner.json`, resolved to repo/work/...). Remove repo/work directory to keep tree clean before deliver.
-- Write report `repo/reports/helpers/fix12-agent-28.md` (>=400 bytes; with ## Summary, ## Changes, ## Verification).
-- Copy evidence files into `repo/reports/evidence/fix12/agent-28/` (small text/json): r5_* files (select key ones; keep sizes small — no huge JSON like spec.json 386KB? maybe include summary only; wait committed evidence in reports/evidence/fix12/... r4 had 36 files 306KB. For fix12 helper, include key evidence files, e.g. ~15-25 files, a few hundred KB max. Avoid committing the 386KB spec json / large a9 json; include txt summaries and smaller jsons).
-- Commit, deliver 28 fix12, validate --helper, helper-done fix12 --agent 28.
-
-But before that: should I wait for owner a20 to push new final? I can't wait indefinitely. My report should state: owner af2ddd78 still lacks the confirmed player_busted fix, a13 2d999c83 tail, a49 retry-reset gating; my branch `agent-28/help-fix12` is a verified integration candidate on top of af2ddd78; owner should merge it (or cherry-pick). When a20 pushes new head, a fresh helper round can verify.
-
-Let me check the git diff of my branch vs owner and commit the pending edits. Also check `repo\tests\gameplay\test_main_game_session_results.cpp` append has no newline issues; the build succeeded so fine.
-
-Let me check a56 checks summary and new test listings.
+Let me read bundle with encoding utf-8.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a28; Select-String -Path work\\r5_session_tests_fix.txt -Pattern \"fix12_agent49_retry_branches|fix12_p86_bustboth_player_busted|Summary\" | ForEach-Object { $_.Line.Trim() }; \"--- a56\"; python -c \"import json;d=json.load(open('work/r5_a56.txt',encoding='utf-8',errors='replace')) if False else None\" 2>$null; Select-String -Path work\\r5_a56.txt -Pattern '\"(passed|total|failed)\"|\"ok\"|summary' | Select-Object -Last 6 | ForEach-Object { $_.Line.Trim() }", "workdir": "C:\\dgps4-a28"}
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; python -c \"import json,io;d=json.load(io.open('analysis/gameplay/story_bundle.json',encoding='utf-8'));print('bundle command_schema_sha256=',d.get('command_schema_sha256'));print('source_schema_sha256=',d.get('source_schema_sha256'))\"; Select-String -Path tests\\parity\\test_*.py -Pattern 'a54|bust_player_cfg' -List | Select-Object -First 4 | ForEach-Object { $_.Filename }"}
 ~~~~
 
 Output:
 
 ~~~~
-[ RUN  ] fix12_p86_bustboth_player_busted_suppresses_overkill_coin_bonus
-[  OK  ] fix12_p86_bustboth_player_busted_suppresses_overkill_coin_bonus
-[ RUN  ] fix12_agent49_retry_branches_preserve_progress_baseline
-[  OK  ] fix12_agent49_retry_branches_preserve_progress_baseline
-Summary: 71/71 tests passed, 0 failed checks
---- a56
-"ok": true,
-"ok": true,
-"ok": true,
-"ok": true,
-"ok": true,
-"ok": true,
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28; git -C repo status --short | Select-Object -First 20; \"---\"; git -C repo diff --stat origin/agent-20/fix12 -- . ':!reports/evidence/fix12/agent-21' | Select-Object -Last 25", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
- M src/gameplay/main_game_session.cpp
- M src/gameplay/main_game_session.h
- M src/gameplay/saved_progress_bridge.h
- M tests/gameplay/test_main_game_session_results.cpp
-?? tools/parity/fix12_agent49_retry_branch_progress_audit.py
-?? tools/parity/fix12a_agent28_player_busted_overkill_audit.py
-?? work/
----
- agent-kit/skills/task-progress/SKILL.md            | 222 ++++++++++----
- board/tasks.json                                   | 233 +++++++++++++-
- reports/helpers/fix12-agent-21.md                  | 281 +++++++++++++++++
- reports/tasks/fix12b.md                            | 247 ++++++++++++---
- .../dg/event_runtime/condition_providers.hpp       |   5 +-
- .../include/dg/event_runtime/event_router.hpp      |   3 +-
- src/event_runtime/src/condition_providers.cpp      |   5 +-
- src/event_runtime/src/event_router.cpp             |   5 +-
- src/gameplay/main_game_session.cpp                 | 120 ++++++--
- src/gameplay/main_game_session.h                   |  17 +-
- src/gameplay/saved_progress_bridge.h               |   8 +-
- src/gameplay/scoring.cpp                           |  17 +-
- src/gameplay/scoring.h                             |  13 +-
- src/ps4_app/runtime_engine.cpp                     |   3 +-
- src/scoring_ui/scoring_ui.cpp                      |  10 +-
- src/scoring_ui/scoring_ui.h                        |   5 +-
- tests/event_runtime/test_event_conditions.cpp      |   9 +
- tests/event_runtime/test_event_router.cpp          |  11 +
- tests/gameplay/test_main_game_session_results.cpp  | 242 +++++++++++++++
- tests/gameplay/test_scoring.cpp                    |  29 ++
- .../ps4_app/test_fix12_agent51_overkill_bridge.cpp |   8 +
- tests/scoring_ui/test_scoring_ui.cpp               |   5 +
- tools/gameplay/check_duplicate_dg_tests.py         |  94 ++++++
- .../fix12a_agent28_abort_callback_audit.py         |  11 +-
- 26 files changed, 1904 insertions(+), 187 deletions(-)
+bundle command_schema_sha256= None
+source_schema_sha256= None
+test_fix12_agent54_bust_player_cfg.py
 
 ~~~~
 
 
-## 83. ASSISTANT (seq 954, 2027-01-01T12:01:08Z)
+## 79. ASSISTANT (seq 948, 2027-01-01T12:33:49Z)
 
 ### Reasoning
 
-Note the diff includes `agent-kit/skills/task-progress/SKILL.md` and `board/tasks.json` differences because origin/agent-20/fix12 is based on an older main where board/tasks.json and skills differ from current main (my branch merged origin/main first). Wait: my branch = main (1d0ef74e) + af2ddd78. The diff origin/agent-20/fix12..HEAD shows board/tasks.json changes because main moved ahead (tam14-24 tasks). That's normal for merging main. But when a20 merges my branch, board/tasks.json would change — hmm, AGENTS says do not edit board/tasks.json; our merge just brings main's version (which is newer). That's fine, it's already on main; merging to main would be no-op for that file. But wait, does `ps4-git.py deliver` push branch; fleet-board validate maybe checks report only. OK.
-
-Also note `agent-kit/skills/task-progress/SKILL.md` diff comes from main changes; irrelevant.
-
-Should I remove board/tasks.json diff from my branch? No — it's main's own state, cannot avoid when branching from main and merging fix12; a20's branch is behind main. When integrator merges my branch to main, board changes are already in main so no diff.
-
-Now, check `repo\work\` untracked — remove it. Then commit the pending changes:
-- Commit 1: a49 retry gating (src changes + test + tool) — mention reviewed port of 33532a05 with attribution.
-- Commit 2: add player_busted audit tool + adapt to merged implementation.
-Or single commit. Let me do two logical commits.
-
-Wait: should I double-check the a49 test's correctness: `fix12_agent49_retry_branches_preserve_progress_baseline` runs 7 sub-cases; passed in session tests. Also verify a49's source change doesn't break `test_story_script_runner` etc. — ctest 205/205 passed and session 71/71.
-
-One more check: the audit tool a49 `--out` wrote JSON in repo/work; remove repo/work. Let me commit.
+Bundle top-level keys differ; schema hash is probably nested in metadata. Search raw text for 553d6405 / d53eb1ef in story_bundle.json/story_index.json.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a28; Remove-Item -Recurse -Force repo\\work -ErrorAction SilentlyContinue; git -C repo add src/gameplay/main_game_session.cpp src/gameplay/main_game_session.h src/gameplay/saved_progress_bridge.h tests/gameplay/test_main_game_session_results.cpp tools/parity/fix12_agent49_retry_branch_progress_audit.py; git -C repo commit -m \"fix12 helper agent-28 r5: port reviewed a49 33532a05 retry reset gating onto af2ddd78 (ResetProgressForNewGame 0x144e106f0 branch gate: preserve baseline/fam_won on Blocked/PendingToken1b0/ConsumedContinue/RestoredLastBattle + rejected Challenge; mark_fam_won on Challenge rebuild 0x144e0ea8a) + 72/72 exe/source audit + 7-case regression test\" 2>&1 | Select-Object -Last 3; git -C repo add tools/parity/fix12a_agent28_player_busted_overkill_audit.py; git -C repo commit -m \"fix12 helper agent-28 r5: add 28-check IsFamOverkill player-busted (+0x120) exe+port+binary audit adapted to merged a21 implementation\" 2>&1 | Select-Object -Last 3; git -C repo log --oneline -5; git -C repo status --short | Select-Object -First 5", "workdir": "C:\\dgps4-a28"}
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; Select-String -Path analysis\\gameplay\\story_bundle.json,analysis\\gameplay\\story_index.json,src\\story\\src\\bundle.cpp -Pattern '553d6405|d53eb1ef' | Select-Object -First 6 | ForEach-Object { \"$($_.Filename):$($_.LineNumber): $($_.Line.Trim().Substring(0,[Math]::Min(120,$_.Line.Trim().Length)))\" }; Write-Host '--- run a54 parity test'; python -m unittest tests.parity.test_fix12_agent54_bust_player_cfg 2>&1 | Select-Object -Last 4", "timeout": 120000}
 ~~~~
 
 Output:
 
 ~~~~
-[agent-28/help-fix12 a080f064] fix12 helper agent-28 r5: port reviewed a49 33532a05 retry reset gating onto af2ddd78 (ResetProgressForNewGame 0x144e106f0 branch gate: preserve baseline/fam_won on Blocked/PendingToken1b0/ConsumedContinue/RestoredLastBattle + rejected Challenge; mark_fam_won on Challenge rebuild 0x144e0ea8a) + 72/72 exe/source audit + 7-case regression test
- 5 files changed, 684 insertions(+), 30 deletions(-)
- create mode 100644 tools/parity/fix12_agent49_retry_branch_progress_audit.py
-[agent-28/help-fix12 f9ec143e] fix12 helper agent-28 r5: add 28-check IsFamOverkill player-busted (+0x120) exe+port+binary audit adapted to merged a21 implementation
- 1 file changed, 275 insertions(+)
- create mode 100644 tools/parity/fix12a_agent28_player_busted_overkill_audit.py
-f9ec143e fix12 helper agent-28 r5: add 28-check IsFamOverkill player-busted (+0x120) exe+port+binary audit adapted to merged a21 implementation
-a080f064 fix12 helper agent-28 r5: port reviewed a49 33532a05 retry reset gating onto af2ddd78 (ResetProgressForNewGame 0x144e106f0 branch gate: preserve baseline/fam_won on Blocked/PendingToken1b0/ConsumedContinue/RestoredLastBattle + rejected Challenge; mark_fam_won on Challenge rebuild 0x144e0ea8a) + 72/72 exe/source audit + 7-case regression test
-6e61935a fix12 helper agent-28 r5: merge a13 fix12b tail 2d999c83 (duplicate-DG_TEST guard + report corrections); keep owner refreshed parity_playthrough.md
-736d12d3 fix12 helper agent-28 r5: merge a21 9480e9de (IsFamOverkill player-busted +0x120 gate) onto owner af2ddd78
-7dcb971c fix12 helper agent-28 r5: accept fix12b 6-arg GameOver run_script in a28 abort/fail callback audit (a31 F-A31-2)
-
-~~~~
-
-
-## 84. ASSISTANT (seq 965, 2027-01-01T12:01:18Z)
-
-### Reasoning
-
-Now let me check the parity unittest background process. Also check the earlier notification. Let me look at process and output.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-Process python -ErrorAction SilentlyContinue | Select-Object Id,StartTime,CPU | Format-Table -AutoSize; (Get-Item C:\\dgps4-a28\\work\\r5_parity_unittest.txt).Length; Get-Content C:\\dgps4-a28\\work\\r5_parity_unittest.txt -Tail 5", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-
-  Id StartTime             CPU
-  -- ---------             ---
-5292 1/1/2027 12:00:45 PM 2.28
-
-678
-..................................................................................................................................................................................................................................................s..........................................................................................................................................s...............................s........
+story_bundle.json:1: {"schema":"dgps4.story_bundle/1","producer":"tools/assets/compile_story.py/1.0","source":{"decoded_schema":"dgps4.event_
+story_index.json:1: {"schema":"dgps4.story_index/1","producer":"tools/assets/compile_story.py/1.0","bundle":{"path":"story_bundle.json","sch
+bundle.cpp:38: "553d6405eecd18e046774656d1680e8a3a84c010d318a034d9f13e8ebfdab7ad";
+--- run a54 parity test
 ----------------------------------------------------------------------
-Ran 423 tests in 117.757s
+Ran 9 tests in 0.093s
 
-OK (skipped=3)
+OK
 
 ~~~~
 
 
-## 85. SYNTHETIC (seq 975, 2027-01-01T12:01:21Z)
+## 80. ASSISTANT (seq 958, 2027-01-01T12:33:52Z)
 
-<background-result kind="shell" id="sh_2d11e68e6002px7DsU48XIBMik" state="completed" command="cd C:\dgps4-a28; $env:DG_P20_21_BUILD_DIR='C:\dgps4-a28\work\build-r4'; python -X utf8 -m unittest discover -s repo\tests\parity -p "test_*.py" *> work\r5_parity_unittest.txt; "EXIT=$LASTEXITCODE"; Get-Content work\r5_parity_unittest.txt -Tail 6">
-EXIT=0
+### Reasoning
+
+a54 parity 9 tests OK.
+
+Confirm bundle carries 553d6405 somewhere: the Select-String output only showed lines 1 for bundle/index because line 1 is entire JSON. Need extract via python: search raw text for 553d6405.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; python -c \"\nraw=open('analysis/gameplay/story_bundle.json','r',encoding='utf-8').read()\nfor h in ('553d6405','d53eb1ef'):\n    print(h, 'in bundle:', h in raw)\nimport json\nd=json.loads(raw)\ndef walk(o,p=''):\n    if isinstance(o,dict):\n        for k,v in o.items():\n            if 'schema' in k and 'sha' in k: print(p+'/'+k,'=',v)\n            walk(v,p+'/'+k)\n    elif isinstance(o,list):\n        for i,v in enumerate(o[:2]): walk(v,p+f'[{i}]')\nwalk(d)\n\""}
+~~~~
+
+Output:
+
+~~~~
+553d6405 in bundle: True
+d53eb1ef in bundle: False
+/source/command_schema_sha256 = 553d6405eecd18e046774656d1680e8a3a84c010d318a034d9f13e8ebfdab7ad
+/source/source_schema_sha256 = 553d6405eecd18e046774656d1680e8a3a84c010d318a034d9f13e8ebfdab7ad
+
+~~~~
+
+
+## 81. ASSISTANT (seq 968, 2027-01-01T12:33:54Z)
+
+### Reasoning
+
+Confirmed: committed story_bundle.json records command_schema_sha256 = 553d6405 (the CRLF schema hash) matching src/story/src/bundle.cpp:38 runtime guard; the repo-tracked schema is LF d53eb1ef so `compile_story.py --check` regenerates with d53eb1ef and fails. Runtime is consistent; the `--check` tool is broken on clean checkout. Good finding.
+
+Now, what about the unittest parity suite? Still awaiting background notification. It has been maybe 4-5 minutes; the owner said 215s. Let me check the output file size/tail once more later. Actually I can look at the process or output. Let me wait a bit by doing the remaining verification: run the par03 boundary test? done. Check `ctest` includes `gameplay.fix12_agent37_growth_widget` etc.; yes.
+
+Let me also spot-check the per-launch endings fix (a2) dynamically: is there a probe tool? `tests/ps4_app/test_runtime_engine.cpp` launch2/launch3 regression ran in ctest (dg_runtime_app_tests). Let me run that binary directly and capture the relevant test names to cite. Also run `dg_event_runtime_tests.exe` maybe. Quick.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; .\\work\\build_a28_final\\bin\\dg_runtime_app_tests.exe *> work\\a28v\\runtime_app_tests.txt; \"RUNTIME_APP_EXIT=$LASTEXITCODE\"; Select-String -Path work\\a28v\\runtime_app_tests.txt -Pattern 'endings|launch|Summary' | Select-Object -First 8 | ForEach-Object { $_.Line.Trim() }; Write-Host '--- event runtime'; .\\work\\build_a28_final\\bin\\dg_event_runtime_tests.exe *> work\\a28v\\event_runtime_tests.txt; \"EVENT_RUNTIME_EXIT=$LASTEXITCODE\"; Select-String -Path work\\a28v\\event_runtime_tests.txt -Pattern 'busted|Summary' | Select-Object -First 6 | ForEach-Object { $_.Line.Trim() }", "timeout": 180000}
+~~~~
+
+Output:
+
+~~~~
+RUNTIME_APP_EXIT=0
+Summary: 26/26 tests passed, 0 failed checks
+--- event runtime
+EVENT_RUNTIME_EXIT=0
+
+~~~~
+
+
+## 82. ASSISTANT (seq 978, 2027-01-01T12:34:08Z)
+
+### Reasoning
+
+Let me check the runtime_app tests list for the launch2/launch3 endings test name and event_runtime test names. Use grep in source.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; Select-String -Path tests\\ps4_app\\test_runtime_engine.cpp -Pattern 'launch|endings_recorded' | Select-Object -First 6 | ForEach-Object { \"$($_.LineNumber): $($_.Line.Trim())\" }; Write-Host '--- event runtime busted test'; Select-String -Path tests\\event_runtime\\test_event_router.cpp -Pattern 'busted' | Select-Object -First 5 | ForEach-Object { \"$($_.LineNumber): $($_.Line.Trim())\" }; Write-Host '--- event runtime output head'; Get-Content C:\\dgps4-a28\\work\\a28v\\event_runtime_tests.txt -TotalCount 6"}
+~~~~
+
+Output:
+
+~~~~
+197: // launch_gameplay ran the 56 session scripts through StoryScriptRunner over
+224: CHECK(status.gameplay_endings_recorded >= 1);
+375: // fix12 helper agent-2 r4: gameplay_endings_recorded must be a per-launch
+377: // that lives for the whole engine session. Every launchGameplay in the same
+380: // save. Launch 2 may legitimately record 0 (ending 1 persisted in the loaded
+383: // cumulative 1/2. Launch 3 runs immediately after launch 2 with no profile
+--- event runtime busted test
+453: // yields false once the Player is busted (bar_rule_vectors V128).
+457: // Non-busted player still reports true at the same Fam overflow.
+--- event runtime output head
+[ RUN      ] event_p17_agent38.golden_manifest_and_sources
+[       OK ] event_p17_agent38.golden_manifest_and_sources
+[ RUN      ] event_p17_agent38.golden_corpus_126_rows
+[       OK ] event_p17_agent38.golden_corpus_126_rows
+[ RUN      ] event_p17_agent38.command_173_dispatch_matrix
+[       OK ] event_p17_agent38.command_173_dispatch_matrix
+
+~~~~
+
+
+## 83. ASSISTANT (seq 988, 2027-01-01T12:34:11Z)
+
+### Reasoning
+
+Good enough; ctest 206/206 ran all these. The runtime_app test with launch2/3 passed (26/26).
+
+Now check the unittest job. It might still be running. Let me check the output file tail and whether process 2380 running. Reading once now is okay.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; Get-Content work\\a28v\\unittest_parity.txt -Tail 6; (Get-Item work\\a28v\\unittest_parity.txt).Length; (Get-Item work\\a28v\\unittest_parity.txt).LastWriteTime"}
+~~~~
+
+Output:
+
+~~~~
+.capture.py: window listing requires Windows
+capture.py: window capture requires Windows
 capture.py: desktop capture requires Windows
-..................................................................................................................................................................................................................................................s..........................................................................................................................................s...............................s........
+137
+
+Friday, January 1, 2027 12:32:24 PM
+
+
+~~~~
+
+
+## 84. ASSISTANT (seq 998, 2027-01-01T12:34:13Z)
+
+### Reasoning
+
+Hmm, file size 137 bytes and last write 12:32:24 — maybe that's stale from the first failed attempt? Wait the first failed attempt wrote an ImportError text (bigger). Then the second bg job redirected `*> file` which truncates at start; the current time? Let me check current time. The file last write 12:32:24; if now is ~12:40, the process may have written only at 12:32? Actually unittest buffers output until the end (dots written to stderr unbuffered? unittest writes dots to stderr which is redirected; it may buffer). The capture.py messages come from tests running (skips). So suite is still running; output buffered. Wait for notification. Owner said 215s; started ~12:32? Hmm started at 12:32 maybe; should be done around 12:36. Let me check current time.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "Get-Date -Format 'HH:mm:ss'; Get-Process -Id 2380 -ErrorAction SilentlyContinue | Select-Object Id,CPU,StartTime; Get-Process python -ErrorAction SilentlyContinue | Select-Object Id,CPU,StartTime,Path | Select-Object -First 8"}
+~~~~
+
+Output:
+
+~~~~
+12:34:16
+
+  Id   CPU StartTime
+  --   --- ---------
+2380  1.34 1/1/2027 12:32:23 PM
+8184 49.67 1/1/2027 12:32:23 PM
+
+
+~~~~
+
+
+## 85. ASSISTANT (seq 1008, 2027-01-01T12:34:16Z)
+
+### Reasoning
+
+It's only 12:34; started 12:32:23. Suite ~215s so done ~12:36. Meanwhile prepare the local branch/report updates.
+
+Plan for delivery:
+- My local repo (C:\dgps4-a28\repo) is on main at 19ab3e97, clean. I need branch `agent-28/help-fix12` with commit ahead of main containing my updated helper report `reports/helpers/fix12-agent-28.md`. The remote branch `origin/agent-28/help-fix12` is at 8d488152 (old round-1 report). I should base my new work on `origin/agent-28/help-fix12` (or merge it) so I don't lose prior report; and write a new report for final tree verification e4803e4d.
+
+Note: prior seasons' local round-5 commits (with a49 tool etc.) are gone; remote helper branch 8d488152 only has my round-1 abort audit work. Owner tree already integrated my round-1 fix (via a25) and refreshed a28 evidence. For this round, my deliverable: updated `reports/helpers/fix12-agent-28.md` documenting independent verification of final tree e4803e4d and the confirmed open defect FIX12-A8-R3-01 (compile_story --check EOL).
+
+Optionally also add my own independent verification evidence files under `reports/evidence/fix12/agent-28/final/` and a reproducible script `tools/qa/fix12_agent28_final_verify.py`? Helper deliverables should include concrete evidence. Keep it modest:
+- Update `reports/helpers/fix12-agent-28.md` with:
+  - Summary: independent fresh-RDP verification of owner final tree e4803e4d (source 168120a5) on fresh Release build; all host gates reproduced; one confirmed open tooling defect FIX12-A8-R3-01 (compile_story --check fails on clean LF checkout) not addressed by owner; residual blockers unchanged.
+  - Findings: original exe anchors independently disassembled (0x144df273c cmp [rdx+0x120],0 etc.), plus exact command outputs and hashes:
+    - build 675 targets exit 0
+    - ctest 206/206
+    - session 71/71
+    - pins 54/0, r15 598/153/84d8b725fc947348 + seed e8295db5..., p20 770/768/106429/a079ce1b
+    - fresh dg_playthrough x2 a079ce1b identical; trace validate/determinism/check-golden PASS
+    - ref flow 818/e11f4bbe/63; a31 PASS; a9 10/10; a47 79/79; a35 PASS
+    - par03 boundary 171/171+7/7; par03 exe 216/216; p07 OVERALL PASS (476/476, 111/111, 30/30)
+    - lifecycle probe 61/61; growth widgets 4/4; a37 59/59; dup guard 144/466/0; a54 parity 9/9
+    - audits: a16 40/40, a28 abort 45/45 (live matches committed 6-arg line 3187), a49 72/72, a57 exe, a6 93/93, a9 26/26, a52 42/42, a53 36/36, a19 7/7, script spec 81+7, condition 11+7, a47? (47 tool needs probe json; skipped args)
+    - fresh runtime_app 26/26, event_runtime pass, bridge binaries pass.
+    - Confirmed defect FIX12-A8-R3-01 details with hashes.
+    - Note F2/F6/F7 defects fixed on final tree (a16/a49/a2/etc. verified).
+    - Optionally F5/F7 residuals still open/blocked: Ending_02 CS_EVENT_100_00 optional follow-up OPEN (owner docs), B_RUNTIME_CAPTURE, B_BP_BYTECODE, B_RETRY_OPTION_BYTES, PS4 hw 0/12.
+  - Changes: report updated; evidence files added; no source change needed on my side.
+  - Verification: list commands/outputs.
+  - Handoff: owner a20 can merge; close compile_story --check defect (fix: add .gitattributes -text on schema or regenerate bundle/pin with LF schema, or make --check normalize EOL); no runtime blocker on host.
+- Evidence: store my verification log(s) in `reports/evidence/fix12/agent-28/final/` — small text files:
+  - `exe_anchors.txt` (my exe_check + exe_branch output)
+  - `verification_summary.txt` (commands & outputs) — keep small (a few KB).
+  - `compile_story_check.txt` and `compile_story_crlf.txt`.
+  Maybe just a summary txt plus the compile_story outputs and exe anchors; all small.
+
+First wait for unittest parity result. While waiting, create branch in repo: `python bin\ps4-git.py start-task 28 fix12 --helper` — it fetches (slow, ~1-2 min; last time fetch_all was slow). Alternative: `git -C repo fetch --no-tags origin +refs/heads/agent-28/help-fix12:refs/remotes/origin/agent-28/help-fix12 +refs/heads/main:refs/remotes/origin/main` then checkout -b branch from origin/agent-28/help-fix12. But the workflow says use start-task; start-task does fetch_all (slow). Let me just do start-task with a generous timeout, it's fine.
+
+Actually careful: start-task creates branch from origin/main if branch doesn't exist locally. Then I'd need to merge origin/agent-28/help-fix12 to preserve prior commit/lineage. Better: fetch origin/agent-28/help-fix12 and create local branch from it, or merge. The validate only checks branch ahead of main, report etc. Keeping lineage is cleaner: checkout -b agent-28/help-fix12 origin/agent-28/help-fix12.
+
+Let me fetch targeted refs first, then create branch. Check repo status first (ensure clean).
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; git -C repo status --porcelain | Select-Object -First 10; git -C repo rev-parse --abbrev-ref HEAD; git -C repo fetch --no-tags origin +refs/heads/agent-28/help-fix12:refs/remotes/origin/agent-28/help-fix12 +refs/heads/main:refs/remotes/origin/main 2>&1 | Select-Object -Last 3; git -C repo rev-parse origin/agent-28/help-fix12 origin/main", "timeout": 300000}
+~~~~
+
+Output:
+
+~~~~
+main
+From https://github.com/aminegold2011-crypto/drunken-goddess-ps4
+   19ab3e97..858c0a5f  main       -> origin/main
+8d488152d4c2d2d20662f0c738d449c8c3256098
+858c0a5fdb698020bc9a62f8e8902296dec976d8
+
+~~~~
+
+
+## 86. ASSISTANT (seq 1018, 2027-01-01T12:34:26Z)
+
+### Reasoning
+
+Hmm origin/main advanced to 858c0a5f (from 19ab3e97). Interesting—maybe the owner merged fix12 to main already? Let me check `git -C repo log --oneline -5 origin/main` and whether e4803e4d is ancestor of origin/main. If fix12 is merged into main, then my report should be against the final merged tree and I need to know where to base my branch (origin/main now includes it). Also check board state: `done/fix12` ref? Let me check remote refs via ls-remote targeted for claims/fix12, done/fix12, agent-20/fix12.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; git -C repo log --oneline -6 origin/main; Write-Host '--- e4803e4d ancestor of origin/main?'; git -C repo merge-base --is-ancestor e4803e4d origin/main; \"anc=$LASTEXITCODE\"; git -C repo ls-remote origin refs/heads/done/fix12 refs/heads/claims/fix12 refs/heads/agent-20/fix12 refs/heads/agent-28/help-fix12 refs/heads/helpers/fix12/agent-28 2>&1", "timeout": 120000}
+~~~~
+
+Output:
+
+~~~~
+858c0a5f feat(stats): show per-game percentages in progress/milestones/keepalive (DG 99.6% 266/267 · Taming 54.2% 13/24), keep detail task % rows
+19ab3e97 fix(stats/keepalive): keep each game's progress separate (DG 266/267 · Taming 13/24) instead of mixing 279/291; count distinct owner/helper agents
+1d0ef74e board(taming): add wave-3 tasks tam14-tam24 (resume Taming after tam13: Unity import unblock/integration, 9 clean-override clusters for all 111 remaining files, independent verification bundle)
+38e504c5 task-progress: fine-grained units (step 2/1), replan/baseline commands, per-task stored step, anti-jump guards (explicit set <=1 step, no set 100), status age/STALE warnings, history.log; forbid backfill bursts and hours-long stalls (user 2027-01-01)
+403e4dd3 ci(ps4-emu): extra_fmem 4096MB for full bundle + tolerate SIGKILL wait rc
+f56af05f ci(ps4-emu): add extra_fmem 4096MB for full bundle + tolerate SIGKILL wait rc
+--- e4803e4d ancestor of origin/main?
+anc=1
+e4803e4d575538a8bf11ecc4c0193ae2850bd9c5	refs/heads/agent-20/fix12
+8d488152d4c2d2d20662f0c738d449c8c3256098	refs/heads/agent-28/help-fix12
+069b645be29e1f38a5dfc6347406eabc3ef7aa32	refs/heads/done/fix12
+d13d10481752c1c0a9314b7f3ef137733a6f7f95	refs/heads/helpers/fix12/agent-28
+
+~~~~
+
+
+## 87. ASSISTANT (seq 1028, 2027-01-01T12:34:29Z)
+
+### Reasoning
+
+Wait: `refs/heads/done/fix12` now exists at 069b645b! So owner already marked fix12 done (between my earlier check and now? Earlier "done/fix12 does NOT exist yet" was at 11:55; now 12:35 it exists). And `claims/fix12` ref query didn't return? It returned only 3 lines (agent-20/fix12, agent-28/help-fix12, done/fix12, helpers/fix12/agent-28) — claims/fix12 not matched? Actually refs/heads/claims/fix12 might not exist (maybe refs/claims/...). Let me inspect done/fix12 commit message to see the final note; maybe owner delivered done with final tree e4803e4d. Also check whether owner's branch head is still e4803e4d (yes).
+
+If fix12 is done, my helper-done may or may not be accepted (helper-done checks task helper claim status; if owner already marked done maybe the board flow still allows helper-done? Need to check cmd_helper_done logic: it probably refuses if helper already done or task not active? Let me read cmd_helper_done). My previous helper-done for fix12 was already recorded in earlier rounds (helpers/fix12/agent-28 ref exists at d13d1048 from 11:18; that's the "auto-offered help" claim maybe). Hmm.
+
+Let me inspect done/fix12 content and the helper-done function behavior.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; git -C repo fetch --no-tags origin +refs/heads/done/fix12:refs/remotes/origin/done/fix12 2>&1 | Select-Object -Last 1; git -C repo cat-file -p origin/done/fix12 | Select-Object -Last 6; Write-Host '--- helper-done code'; $s=(Select-String -Path bin\\fleet-board.py -Pattern '^def cmd_helper_done').LineNumber; Get-Content bin\\fleet-board.py | Select-Object -Skip ($s-1) -First 80", "timeout": 120000}
+~~~~
+
+Output:
+
+~~~~
+ * [new branch]        done/fix12 -> origin/done/fix12
+tree 08ea1a1fca52efa4fc8e30244313f8d093c724dd
+parent 660528e5f2b09a386ca43864c5184bba09f5d63e
+author dg-fleet-agent <fleet@users.noreply.github.com> 1798806232 +0000
+committer dg-fleet-agent <fleet@users.noreply.github.com> 1798806232 +0000
+
+FLEET {"agent":20,"branch":"agent-20/fix12","note":"Final integration tree 168120a5 delivered on agent-20/fix12 @ e4803e4d: all fix12a-e slices + helper fixes (a16 IsFamOverkill player-busted gate, a14 persist truthfulness/int32 ending token, a6 a28 6-arg audit 45/45, a13 corrected fix12b report + dup-DG guard, a2 per-launch endings delta, a49 retry reset gating, a28 pin registry, a53 lifecycle probe API, a37 growth-widget wiring). Re-verified on final tree: ctest 206/206, session 71/71, pin audit 54 checked/0 stale (pins unchanged), par03 178/178 + 216/216, p07 476/476, p16 conformance 193 MATCH/5 residuals, p20 golden/determinism/acceptance, lifecycle probe 61/61, 410 parity unittests OK, helper audits green. Console/live-capture residuals truthfully BLOCKED (PS4 hardware 0/12).","progress":100,"report":"reports/tasks/fix12.md","status":"done","task":"fix12","ts":"2027-01-01T12:23:52Z"}
+--- helper-done code
+def cmd_helper_done(args):
+    cwd = repo_dir()
+    check_task_id(args.task)
+    agent = ensure_agent_arg(args)
+    board = read_board(cwd)
+    t = find_task(board["tasks"], args.task)
+    if not t:
+        print(f"HELPER-DONE FAILED: task not found {args.task}", file=sys.stderr)
+        return 1
+    cur = board["helpers"].get(args.task, {}).get(f"agent-{agent}")
+    if not cur:
+        print(f"HELPER-DONE FAILED: agent-{agent} has no helper claim on {args.task}", file=sys.stderr)
+        return 1
+    if cur["payload"].get("status") != "done":
+        check = validate_delivery(cwd, board, t, agent, helper=True)
+        if not check["ok"]:
+            print(f"HELPER-DONE FAILED: {args.task} delivery validation failed:", file=sys.stderr)
+            for e in check["errors"]:
+                print("  - " + e, file=sys.stderr)
+            return 1
+    def mut(p):
+        p["status"] = "done"
+        p["progress"] = 100
+        p["note"] = args.note or "helper work done"
+        p["branch"] = f"agent-{agent}/help-{args.task}"
+        p["report"] = report_path_for(t, agent, helper=True)
+    ok, msg = update_helper(cwd, board, args.task, agent, mut)
+    if not ok:
+        print(f"HELPER-DONE FAILED: {msg}", file=sys.stderr)
+        return 1
+    print(f"HELPER DONE {args.task} agent-{agent} (commit {msg})")
+    return 0
+
+
+def cmd_done(args):
+    cwd = repo_dir()
+    check_task_id(args.task)
+    agent = ensure_agent_arg(args)
+    board = read_board(cwd)
+    if args.task in board["done"]:
+        print(f"DONE already recorded for {args.task}")
+        return 0
+    t = find_task(board["tasks"], args.task)
+    if not t:
+        print(f"DONE FAILED: task not found {args.task}", file=sys.stderr)
+        return 1
+    cur = board["claims"].get(args.task)
+    if not cur:
+        print(f"DONE FAILED: {args.task} is not claimed", file=sys.stderr)
+        return 1
+    if cur["payload"].get("agent") != agent:
+        print(f"DONE FAILED: {args.task} owned by agent-{cur['payload'].get('agent')}", file=sys.stderr)
+        return 1
+    check = validate_delivery(cwd, board, t, agent, helper=False)
+    if not check["ok"] and not args.no_validate:
+        print(f"DONE FAILED: {args.task} delivery validation failed:", file=sys.stderr)
+        for e in check["errors"]:
+            print("  - " + e, file=sys.stderr)
+        return 1
+    payload = {
+        "task": args.task, "agent": agent, "status": "done", "progress": 100,
+        "note": args.note or "completed", "branch": check["branch"],
+        "report": check["report"], "ts": now_utc(),
+    }
+    sha = make_commit(cwd, payload, parents=[cur["sha"]])
+    ok, msg = push_ref(cwd, sha, f"refs/heads/done/{args.task}")
+    if not ok:
+ 
+... [truncated 452 chars]
+~~~~
+
+
+## 88. ASSISTANT (seq 1038, 2027-01-01T12:34:34Z)
+
+### Reasoning
+
+Owner marked fix12 done at 12:23:52Z. The helper-done command still works if agent-28 has a helper claim on fix12 (helpers map). It doesn't check task done state; it will just update helper status to done. The earlier helpers/fix12/agent-28 ref is the helper claim. Since helper-done works after owner done too (it updates helper ref), my delivery can still be recorded as helper-done. Good.
+
+However, since fix12 is already marked done, my report as a helper is still useful for the record (and parity queue next). The board's `next --agent 28` will assign next task after helper-done.
+
+Wait for unittest parity job to finish (~now 12:36). Let me check output.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; Get-Content work\\a28v\\unittest_parity.txt -Tail 6; (Get-Item work\\a28v\\unittest_parity.txt).LastWriteTime; Get-Date -Format 'HH:mm:ss'"}
+~~~~
+
+Output:
+
+~~~~
+.capture.py: window listing requires Windows
+capture.py: window capture requires Windows
+capture.py: desktop capture requires Windows
+
+Friday, January 1, 2027 12:32:24 PM
+12:34:37
+
+
+~~~~
+
+
+## 89. ASSISTANT (seq 1048, 2027-01-01T12:34:37Z)
+
+### Reasoning
+
+Wait, clock now 12:34:37, earlier Get-Date was 12:34:16. So only 2 min elapsed; suite takes ~215s → done ~12:36. Meanwhile, check what happens with `helper-done` and whether the owner done note maybe includes mention of A8-R3-01 — it doesn't. So the EOL defect remains unaddressed even in done record; my report will flag it.
+
+Let me also consider: should I fix the compile_story --check defect on my helper branch? That's a tooling fix, not requiring source runtime change: e.g., add `.gitattributes` rule or make `compile_story.py --check` normalize schema EOL. Risky to modify tools/assets/compile_story.py without owner request, and owner already marked done; also a clean fix might be better handed off as a recommendation. But the task instructions: "Helpers may deliver concrete bug diagnoses, mismatch lists vs original, or reviewed fixes on their help-<task> branch." Since owner is done and merge window closed, the best I can do is document the defect precisely + a suggested minimal patch in the report. Actually I could commit a minimal fix on my helper branch, but it wouldn't be merged into main unless integrator picks it up. The defect is a real reproducibility bug in repo tooling. Let me verify how the fix could work cleanly:
+
+- Root cause: `analysis/gameplay/event_command_schema.json` is stored in git with LF (git blob sha?) but the generated `story_bundle.json`/`story_index.json` were produced from a CRLF copy of the schema (`source.command_schema_sha256=553d6405...` = sha256 of CRLF bytes). `src/story/src/bundle.cpp:37-38` hardcodes kCommandSchemaSha256 = 553d6405... (CRLF). `tools/assets/compile_story.py --check` uses default `--schema analysis/gameplay/event_command_schema.json` (LF) and computes `schema_sha256=sha256_text(schema_text)` -> d53eb1ef, embedding that in regenerated bundle, causing hash mismatch.
+- Minimal fixes: (a) normalize schema hash to EOL-insensitive: e.g., check against LF-normalized hash, but runtime bundle.cpp pin also checks 553d6405; changing that would require regenerating bundle with LF hash and updating bundle.cpp constant + index + pins (owner said "single pin refresh" already done). (b) Mark schema file with `.gitattributes` `analysis/gameplay/event_command_schema.json -text` and store CRLF bytes in git so checkout on any platform gives CRLF (553d6405); then --check passes everywhere and matches runtime pin. This is the agent-8 suggested fix ("mark schema -text with CRLF bytes/regenerate+update constant"). Adding `.gitattributes` is small.
+- Alternative (c): compile_story.py --check could canonicalize schema text to CRLF before hashing (since expected generated artifacts used CRLF). But that hides implicit EOL hash dependency; (b) is cleaner.
+
+Since owner marked done without addressing it, this is an open confirmed issue to hand to integrator/owner for a follow-up (or I can implement (b) on my helper branch as a reviewed candidate fix). Should I implement the fix? It touches `.gitattributes` and CRLF bytes of schema file. That could be done cleanly in git (commit CRLF blob + `.gitattributes` `-text`). Then on my helper branch, `git checkout` keeps CRLF, --check passes. Risk: other tests may pin schema sha256 d53eb1ef (LF) somewhere! Let me check: grep repo for d53eb1ef and 553d6405 and schema sha references in tests/tools. If tests pin LF hash d53eb1ef, changing stored bytes would break them. Let me grep.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; git grep -n 'd53eb1ef\\|553d6405' -- . 2>$null | ForEach-Object { $_.Substring(0,[Math]::Min(180,$_.Length)) } | Select-Object -First 15; Write-Host '--- gitattributes schema rules'; Get-Content .gitattributes | Select-Object -First 30"}
+~~~~
+
+Output:
+
+~~~~
+analysis/gameplay/cbs_control_recovered.json:19:  "analysis/gameplay/event_command_schema.json": "d53eb1efd5288e851e36fd23f90c570bae8dbea51630879dee8689a80b257ed2",
+analysis/gameplay/event_command_handlers.json:8:    "schema_sha256": "553d6405eecd18e046774656d1680e8a3a84c010d318a034d9f13e8ebfdab7ad",
+analysis/gameplay/event_scripts_decoded.json:146168: "source_schema_sha256": "553d6405eecd18e046774656d1680e8a3a84c010d318a034d9f13e8ebfdab7ad",
+analysis/gameplay/eventscript_vm_inputs.json:54:    "sha256": "d53eb1efd5288e851e36fd23f90c570bae8dbea51630879dee8689a80b257ed2",
+analysis/gameplay/eventscript_vm_recovered.json:18:    "sha256": "d53eb1efd5288e851e36fd23f90c570bae8dbea51630879dee8689a80b257ed2",
+analysis/gameplay/eventscript_vm_recovered.json:87:    "sha256": "d53eb1efd5288e851e36fd23f90c570bae8dbea51630879dee8689a80b257ed2",
+analysis/gameplay/fam_animations.json:120:        "sha256": "d53eb1efd5288e851e36fd23f90c570bae8dbea51630879dee8689a80b257ed2",
+analysis/gameplay/scoring.json:108:      "sha256": "553d6405eecd18e046774656d1680e8a3a84c010d318a034d9f13e8ebfdab7ad",
+analysis/gameplay/story_bundle.json:1:{"schema":"dgps4.story_bundle/1","producer":"tools/assets/compile_story.py/1.0","source":{"decoded_schema":"dgps4.event_script_decoded/1","dec
+analysis/gameplay/story_index.json:1:{"schema":"dgps4.story_index/1","producer":"tools/assets/compile_story.py/1.0","bundle":{"path":"story_bundle.json","schema":"dgps4.story_bundl
+analysis/parity/p20_av_cue_table.json:1:{"counts":{"entries":109,"play_bgm":27,"play_se":82,"scripts":50},"generator":"tools/parity/p20_build_av_cue_table.py","generator_version":"
+docs/gameplay/av_cues_recovered.md:58:| `analysis/gameplay/event_command_schema.json` | 689679 | `d53eb1efd5288e851e36fd23f90c570bae8dbea51630879dee8689a80b257ed2` |
+docs/gameplay/eventscript_host_vm.md:50:| `analysis/gameplay/event_command_schema.json` | 689,679 | `d53eb1efd5288e851e36fd23f90c570bae8dbea51630879dee8689a80b257ed2` |
+docs/gameplay/eventscript_vm_recovered.md:43:| analysis/gameplay/event_command_schema.json | 689679 | d53eb1efd5288e851e36fd23f90c570bae8dbea51630879dee8689a80b257ed2 |
+docs/gameplay/fam_runtime.md:86:  `d53eb1efd5288e851e36fd23f90c570bae8dbea51630879dee8689a80b257ed2`).
+--- gitattributes schema rules
+# Default policy: text files are normalized to LF in the repository and checked
+# out with LF on every platform. Binary/byte-exact fixtures opt out below.
+* text=auto eol=lf
+
+# Byte-for-byte committed test fixtures must never receive CRLF conversion on
+# Windows checkouts (dgpack and asset round-trip tests compare exact bytes).
+tests/fixtures/** -text
+tests/text/fixtures/** -text
+tests/gameplay/save_vectors/** -text
+src/save/tests/fixtures/** -text
+*.dgpack -text
+
+# Generated JSON data carries committed sha256 hashes; normalize to LF on every
+# platform so Windows checkouts see the exact bytes hashed at generation time.
+analysis/**/*.json text eol=lf
+data/**/*.json text eol=lf
+
+# Raw/binary golden images and documentation artifacts are pinned by SHA-256
+# and must stay byte-identical across checkouts.
+*.ppm -text
+
+# Agent-52 Q3 scan JSON is SHA-256 pinned to its CRLF generation bytes (reports/helpers/p15-agent-52.md).
+analysis/rev/p15_agent52_q3_scan.json -text
+# p93 final release metadata is hash-pinned in release-manifest.json and
+# SHA256SUMS.txt (generated by the Windows final build); keep exact bytes.
+reports/evidence/p93/release_metadata/** -text
+# fix12 agent-54 CUE4Parse state_probe fixture is SHA-256 pinned to its CRLF
+# generation bytes (122642 B, efcee283...34f7; reports/helpers/fix12-agent-54.md).
+# Without -text the LF checkout breaks 2/9 tests in
+# tests/parity/test_fix12_agent54_bust_player_cfg.py and the evidence digest.
+
+~~~~
+
+
+## 90. ASSISTANT (seq 1058, 2027-01-01T12:34:44Z)
+
+### Reasoning
+
+There are mixed pins: the schema file itself is pinned as LF d53eb1ef in docs & analysis (cbs_control_recovered, eventscript_vm_inputs/recovered, fam_animations, docs) — while event_handlers.json, event_scripts_decoded.json, scoring.json, bundle pin the CRLF 553d6405. So the schema has dual hashes across artifacts depending on when generated (Windows CRLF vs LF checkout). Changing schema bytes to CRLF would invalidate the LF pins (and tests may verify those hashes!). That's a messy historical EOL inconsistency; safest fix for compile_story --check is to normalize EOL in compile_story.py when hashing schema for generated bundle to match committed bundle (CRLF), or make --check EOL-aware — but that's a tool design decision. Better not to change files that tests pin. Let me check if tests verify d53eb1ef for schema file (e.g., tests checking cbs_control_recovered hashes). grep tests for event_command_schema.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\wt_a28_final; git grep -n 'event_command_schema' -- tests tools .github 2>$null | Select-Object -First 20 | ForEach-Object { $_.Substring(0,[Math]::Min(170,$_.Length)) }"}
+~~~~
+
+Output:
+
+~~~~
+tests/gameplay/test_eventscript_vm_recovered.py:39:SCHEMA_PATH = ROOT / 'analysis' / 'gameplay' / 'event_command_schema.json'
+tools/assets/compile_story.py:8:  analysis/gameplay/event_command_schema.json    dgps4.event_command_schema/1
+tools/assets/compile_story.py:43:DEFAULT_SCHEMA = REPO_ROOT / "analysis" / "gameplay" / "event_command_schema.json"
+tools/assets/compile_story.py:53:COMMAND_SCHEMA = "dgps4.event_command_schema/1"
+tools/assets/compile_story.py:297:        fail(f"export class not present in event_command_schema.json: {class_name}")
+tools/gameplay/README.md:358:in `analysis/gameplay/event_command_schema.json` (produced by
+tools/gameplay/README.md:367:  --schema analysis\gameplay\event_command_schema.json `
+tools/gameplay/README.md:422:(`analysis/gameplay/event_command_schema.json`). It reads no game binaries or
+tools/gameplay/build_eventscript_vm_recovered.py:8:  analysis/gameplay/event_command_schema.json   (215 UClass schemas)
+tools/gameplay/build_eventscript_vm_recovered.py:43:DEFAULT_SCHEMA = REPO_ROOT / 'analysis' / 'gameplay' / 'event_command_schema.json'
+tools/gameplay/build_eventscript_vm_recovered.py:70:            'analysis/gameplay/event_command_schema.json': {
+tools/gameplay/classify_event_commands.py:7:  analysis/gameplay/event_command_schema.json
+tools/gameplay/classify_event_commands.py:631:    lines.append("// and analysis/gameplay/event_command_schema.json.")
+tools/gameplay/classify_event_commands.py:719:        default=str(repo_root / "analysis/gameplay/event_command_schema.json"),
+tools/gameplay/event_script_decoder.py:6:metadata in ``analysis/gameplay/event_command_schema.json`` (class/struct/enum
+tools/gameplay/event_script_decoder.py:13:        --schema analysis/gameplay/event_command_schema.json \
+tools/gameplay/event_script_decoder.py:875:    parser.add_argument("--schema", default=os.path.join("analysis", "gameplay", "event_command_schema.json"))
+tools/gameplay/fam_b17_probe.py:976:        "event_command_schema": file_info(repo, "analysis/gameplay/event_command_schema.json"),
+tools/gameplay/fam_b17_probe.py:1003:    schema = load_json(repo / "analysis" / "gameplay" / "event_command_schema.json")
+tools/gameplay/gen_cbs_control_vectors.py:34:SCHEMA_PATH = ROOT / "analysis" / "gameplay" / "event_command_schema.json"
+
+~~~~
+
+
+## 91. ASSISTANT (seq 1068, 2027-01-01T12:34:48Z)
+
+### Reasoning
+
+OK. The EOL defect is inherent ambiguity: committed decoded/story artifacts were generated when the schema was CRLF; now repo normalizes to LF. The right fix is probably for compile_story.py to canonicalize schema to CRLF (matching the generated bundle pin 553d6405) or make the schema hash EOL-insensitive everywhere. Not a trivial one-liner; I'll document with exact evidence and recommendation, not implement. That's a concrete finding for the integrator.
+
+Wait for unittest completion (should be near 12:36). Meanwhile, start on branch setup and prepare report files in a staging place (work\a28v\report) to copy into repo once checked out.
+
+Let me check whether unittest is done now.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; Get-Date -Format 'HH:mm:ss'; Get-Content work\\a28v\\unittest_parity.txt -Tail 5; Get-Process -Id 2380 -ErrorAction SilentlyContinue | Select-Object Id,CPU"}
+~~~~
+
+Output:
+
+~~~~
+12:34:51
+.capture.py: window listing requires Windows
+capture.py: window capture requires Windows
+capture.py: desktop capture requires Windows
+
+  Id  CPU
+  --  ---
+2380 1.34
+
+
+~~~~
+
+
+## 92. ASSISTANT (seq 1078, 2027-01-01T12:34:51Z)
+
+### Reasoning
+
+Only 12:34:51. Still running. Do branch setup in repo now.
+
+Repo main is at local main 19ab3e97, origin/main now advanced to 858c0a5f. `validate_delivery` counts commits ahead of origin/main ref locally (`refs/remotes/origin/main` = 858c0a5f) — my branch from origin/agent-28/help-fix12 (8d488152, which is based on e3669f6b old main) will have 1 commit ahead of origin/main (my new commit) as long as origin/main is fetched. Good.
+
+Create local branch from origin/agent-28/help-fix12:
+`git -C repo checkout -b agent-28/help-fix12 origin/agent-28/help-fix12`
+Then inspect existing report to decide how to update (rewrite with final-tree verification appended or replace? The report currently is round-1 fix report; I'll rewrite as a comprehensive final helper verification report for the final tree, noting prior round-1 contribution and that its fix was integrated into owner tree, then final-tree verification. Keep required sections and >=400 bytes).
+
+Wait: `ps4-git.py deliver` probably checks branch name matches and pushes. And validate expects report path `reports/helpers/fix12-agent-28.md`. Good.
+
+Let me checkout branch.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; git -C repo checkout -b agent-28/help-fix12 origin/agent-28/help-fix12 2>&1 | Select-Object -Last 2; git -C repo status --porcelain | Select-Object -First 5; git -C repo log --oneline -3; Get-Content repo\\reports\\helpers\\fix12-agent-28.md | Select-Object -First 60"}
+~~~~
+
+Output:
+
+~~~~
+Switched to a new branch 'agent-28/help-fix12'
+branch 'agent-28/help-fix12' set up to track 'origin/agent-28/help-fix12'.
+8d488152 fix12 agent-28: route BustBoth/BustBartender abort/fail to dedicated handler (no script commands/coin/UI/restart/transition) + regression tests and original Kismet evidence
+e3669f6b fix12 helper agent-50: F2 MarkFamWon polarity fix (bool 0->1 transition, CS_EVENT_010_00 first win / CS_Battle_Win repeat), refreshed r15/p20/playthrough pins, goldens and tests, independent original-exe/probe/par03/playthrough verification evidence
+d6bb21d9 fix12 helper agent-20: R2-3 bridge integration review + StartSearchMode Win/EventScene guard fix, regression tests, full verification
+# fix12 - BustBoth/BustBartender abort/fail continuation fidelity (helper agent-28)
+
+## Summary
+
+Closed the result-script abort/fail continuation mismatch for `BustBoth` and
+`BustBartender` on the corrected-polarity base `e3669f6b`
+(`e3669f6b790a58703957c60c598b67f14870073f`), branch
+`agent-28/help-fix12`.
+
+Before this change both states passed the same `on_script_finished`
+continuation as both the completion callback and the abort callback of
+`SessionContext::run_script`. An aborted or missing/faulted result script
+therefore executed decoded result-script commands, awarded coins, hid UI,
+sent `Turn.End` and transitioned (`BustBoth` -> `Start` T27; `BustBartender`
+-> `ChoiseSkillItem` T26). Re-probing the shipping original uassets shows the
+`OnAborted`/`OnFailed` Kismet callbacks contain no script commands or
+continuation; only the script itself applies its decoded command list.
+
+The port now supplies a distinct abort handler for both states that records
+`script_abort_handler` and records no decoded commands, coin award, coin/UI
+continuation, `Turn.End`, restart or transition. The normal completed-script
+continuation is untouched. Regression tests cover deferred abort through
+`MemoryScriptRunner` and missing/faulted-script routing through
+`StoryScriptRunner` for both states. This directly addresses agent-34's
+requested contract in `#fix12`: `on_aborted` must not apply decoded commands,
+award, restart or transition; trace `script_aborted` only; regression tests
+for both states; the `StoryScriptRunner` faulted/unfinished path routes to
+`on_aborted`, so the abort handler covers it.
+
+## Findings
+
+- Original Kismet (StateProbe on the local original cache, exe size
+  `151393064` B, sha256
+  `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`):
+  - `GA_MainGameState_BustBoth` (8 exports, 6 functions, 28 ubergraph
+    statements):
+    - `K2_ActivateAbility @604` jumps to `@29` and calls
+      `RunScriptAsync(CS_Battle_Draw)` at `@127`, wires delegates
+      `OnStarted @211` .. `OnFailed @426`, and `Activate @467`.
+    - `OnStarted @580` -> `@599` jumps to return `@609` (no-op).
+    - `OnCompleted @556` -> `@575` jump `10` -> `K2_EndAbility @10`.
+    - `OnAborted @532` -> `@551` jump `10` -> `K2_EndAbility @10`; it only
+      stores `Instance` (`EX_LetObj`) then ends the ability.
+    - `OnFailed @508` -> `@527` jump `10` -> `K2_EndAbility @10`; store then
+      end ability only.
+  - `GA_MainGameState_BustBartender` (31 exports, 29 functions, 334 ubergraph
+    statements):
+    - `OnFailed @4239` -> `@4258 EX_PopExecutionFlow`,
+      `OnAborted @4259` -> `@4278 EX_PopExecutionFlow`,
+      `OnCompleted @4279` -> `@4298 EX_PopExecutionFlow`,
+      `OnStarted @4299` -> `@4318 EX_PopExecutionFlow`. All four are identical
+      stubs: `EX_LetObj` stores `Instance`, then a pop/return; no commands,
+      coin, UI, `Delay`, `Turn.End` or transition.
+    - Activation: `K2_ActivateAbility @6087`, recover-coinflip branch `@6117`,
+      `Start CoinFlip @6153` / `Bust @6168`; `Bust` (`@6909` -> `@6183` ->
+      `@4319`) calls `GetGameInstanceSubsystem @4319`, `MarkFamWon @4349`,
+      selects `CS_EVENT_010_00 @4410` / `CS_Battle_Win @4429`,
+      `SwitchValue` + `RunScriptAsync @4546`,
+... [truncated 175 chars]
+~~~~
+
+
+## 93. ASSISTANT (seq 1088, 2027-01-01T12:34:57Z)
+
+### Reasoning
+
+Good. Now compose the updated report. I will keep a brief "prior round" section and append a new major section for final-tree independent verification. Replace the report? The delivery check requires "final" report with required sections Summary/Findings/Changes/Verification and no unchecked boxes. I'll rewrite the file fully with:
+
+# fix12 — helper agent-28 final independent verification of owner tree e4803e4d (source 168120a5)
+
+## Summary
+- Independent round on fresh RDP with original cache restored; fresh Release Ninja build; all host gates reproduced; one confirmed open tooling defect (FIX12-A8-R3-01 compile_story --check EOL) remains on final tree and is not mentioned in owner report/done note.
+- Earlier round contribution: abort/fail handlers for BustBoth/BustBartender (8d488152) integrated by owner via slice; committed a28 abort audit refreshed to 6-arg (45/45) and live matches.
+
+## Findings
+1. Final tree identity & fresh build.
+2. Original-exe anchors independently disassembled (capstone, own PE parser; sha256 9c657b78..., image_base 0x140000000):
+   - IsFamOverkill 0x144df26b0: 0x144df273c cmp byte ptr [rdx + 0x120], 0; je 0x144df2749; mov dl,1 ... 0x144df2763 test dl,dl; jne 0x144df2779 -> false when player status +0x120 != 0. CalcVictoryCoinReward 0x144ded2b0 calls into IsFamOverkill (call at ...; from exe_check output: let me get exact call address and results).
+   - ResetProgressForNewGame 0x144e106f0: blocked early return path 0x144e1072c cmp byte [rdi+0x418],sil / jne 0x144e1152d (xor al,al; ret), 0x144e10739 cmp [rdi+0x419],sil jne 0x144e1152d; +0x1b0 ...; Challenge tail 0x144e0e970 writes +0x1b8 save.
+   - Need exact numbers from my exe_check.txt/exe_branch.txt (I'll include excerpts).
+3. Verification matrix results (table).
+4. CONFIRMED OPEN DEFECT FIX12-A8-R3-01: compile_story.py --check EOL mismatch with details + hashes + suggested fix.
+5. Residual/blocked items: Ending_02 follow-up OPEN; B_RUNTIME_CAPTURE, B_BP_BYTECODE, B_RETRY_OPTION_BYTES; PS4 hardware 0/12; no live original capture / console. Not claimed.
+6. Note: fix12 done ref already recorded by owner at 12:23:52Z (069b645b) on e4803e4d; this helper verification confirms host claims independently and flags the one open tooling defect for follow-up; helper branch is verification-only (no source edits).
+
+## Changes
+- Updated `reports/helpers/fix12-agent-28.md`; added evidence files under `reports/evidence/fix12/agent-28/final/` (exe_anchors.txt, compile_story_check.txt, verification_log.txt). No src/ or test changes.
+
+## Verification
+- Commands/outputs list.
+
+## Handoff / Next steps
+- Integrator/owner: fix compile_story --check EOL normalization (options); rerun.
+- Host runtime parity: verified; residual blockers unchanged.
+
+Include evidence files. Let me first collect exact exe_check outputs and assemble logs. Read work\a28v\exe_check.txt fully (or key lines) and exe_branch.txt.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\work\\a28v; Get-Content exe_check.txt | Select-Object -Skip 20 -First 90"}
+~~~~
+
+Output:
+
+~~~~
+  0x144df273c: cmp byte ptr [rdx + 0x120], 0
+
+=== CalcVictoryCoinReward entry 0x144ded2b0 @ 0x144ded2b0
+  0x144ded2b0: mov qword ptr [rsp + 8], rbx
+  0x144ded2b5: mov qword ptr [rsp + 0x10], rbp
+  0x144ded2ba: mov qword ptr [rsp + 0x18], rsi
+  0x144ded2bf: mov qword ptr [rsp + 0x20], rdi
+  0x144ded2c4: push r14
+  0x144ded2c6: sub rsp, 0x20
+  0x144ded2ca: mov rax, qword ptr [rcx + 0xb8]
+  0x144ded2d1: xor r14d, r14d
+
+=== CalcVictoryCoinReward calls into IsFamOverkill (0x144ded2b0..0x144ded420)
+  0x144ded350: call 0x144df26b0
+
+=== ResetProgressForNewGame entry 0x144e106f0 @ 0x144e106f0
+  0x144e106f0: push rbp
+  0x144e106f2: push rsi
+  0x144e106f3: push rdi
+  0x144e106f4: lea rbp, [rsp - 0x30]
+  0x144e106f9: sub rsp, 0x130
+  0x144e10700: xor esi, esi
+  0x144e10702: mov rdi, rcx
+  0x144e10705: mov dword ptr [rbp + 0x58], esi
+  0x144e10708: call 0x144480680
+  0x144e1070d: test al, al
+  0x144e1070f: jne 0x144e1072c
+  0x144e10711: cmp byte ptr [rdi + 0x3f0], 1
+
+=== ResetProgressForNewGame 0x144e10760 (PendingToken/Blocked early return) @ 0x144e10760
+  0x144e10760: add byte ptr [rax - 0x77], cl
+  0x144e10763: mov bh, 0xc8
+  0x144e10765: add dword ptr [rax], eax
+  0x144e10767: add byte ptr [rcx + 0x1b0b7], cl
+  0x144e1076d: add al, ch
+  0x144e1076f: sbb eax, 0xb0ffffd9
+  0x144e10774: add dword ptr [rax - 0x7f], ecx
+
+=== ResetProgressForNewGame 0x144e10820 (ConsumedContinue early return) @ 0x144e10820
+  0x144e10820: add byte ptr [rax], al
+  0x144e10822: mov dword ptr [rdi + 0x26c], eax
+  0x144e10828: mov qword ptr [rdi + 0x1c8], rsi
+  0x144e1082f: mov al, 1
+  0x144e10831: mov rbx, qword ptr [rsp + 0x150]
+  0x144e10839: add rsp, 0x130
+  0x144e10840: pop rdi
+  0x144e10841: pop rsi
+  0x144e10842: pop rbp
+  0x144e10843: ret
+  0x144e10844: mov byte ptr [rdi + 0x1d4], sil
+  0x144e1084b: mov byte ptr [rdi + 0x1b7], sil
+
+=== ResetProgressForNewGame 0x144e10c90 (restored-last-battle / rebuild boundary) @ 0x144e10c90
+  0x144e10c90: call 0x1411c4430
+  0x144e10c95: mov rcx, rdi
+  0x144e10c98: mov byte ptr [rdi + 0x41c], 1
+  0x144e10c9f: call 0x144e0d290
+  0x144e10ca4: jmp 0x144e1082f
+  0x144e10ca9: mov qword ptr [rdi + 0x1c8], rsi
+  0x144e10cb0: mov qword ptr [rdi + 0x1c0], rsi
+  0x144e10cb7: mov eax, dword ptr [rdi + 0x24c]
+  0x144e10cbd: mov dword ptr [rsp + 0x6c], eax
+  0x144e10cc1: mov eax, dword ptr [rdi + 0x250]
+  0x144e10cc7: mov dword ptr [rsp + 0x68], eax
+  0x144e10ccb: movzx eax, byte ptr [rdi + 0x254]
+  0x144e10cd2: mov qword ptr [rsp + 0x128], r12
+  0x144e10cda: mov r12, rsi
+
+=== DeleteOldSave 0x144e11540 @ 0x144e11540
+  0x144e11540: mov qword ptr [rsp + 8], rbx
+  0x144e11545: mov qword ptr [rsp + 0x10], rdi
+  0x144e1154a: push rbp
+  0x144e1154b: mov rbp, rsp
+  0x144e1154e: sub rsp, 0x70
+  0x144e11552: mov rbx, rcx
+  0x144e11555: xor edi, edi
+  0x144e11557: mov rcx, qword ptr [rcx + 0x3d8]
+  0x144e1155e: test rcx, rcx
+  0x144e11561: je 0x144e115cf
+
+=== Challenge tail 0x144e0e970 @ 0x144e0e970
+  0x144e0e970: mov qword ptr [rsp + 8], rbx
+  0x144e0e975: mov qword ptr [rsp + 0x18], rdi
+  0x144e0e97a: push rbp
+  0x144e0e97b: mov rbp, rsp
+  0x144e0e97e: sub rsp, 0x70
+  0x144e0e982: mov rbx, rcx
+  0x144e0e985: call 0x144480680
+  0x144e0e98a: test al, al
+
+
+~~~~
+
+
+## 94. ASSISTANT (seq 1098, 2027-01-01T12:35:03Z)
+
+### Reasoning
+
+I notice some of my disassembly windows were misaligned (0x144e10760 was mid-instruction; 0x144e10c90 call etc.), but the key anchor checks pass: IsFamOverkill +0x120 cmp at 0x144df273c, CalcVictoryCoinReward calls 0x144df26b0 at 0x144ded350, Challenge tail +0x1b8 accesses. Let me get clean disassembly for the ResetProgressForNewGame early branches and Challenge +0x1b8 using instruction-boundary starts from the function entry (0x144e106f0) disassembling sequentially enough instructions (e.g., 120 instructions) and filtering. Also check IsFamOverkill summary from exe_check tail (anchors summary) and Challenge tail output. Let me improve the evidence file: use exe_check.py + exe_branch output; write a quick script to sequentially disassemble from 0x144e106f0 for ~120 insns and grep interesting lines (+0x418, +0x419, +0x1b0, ret), and from 0x144e0e970 for ~80 insns to find +0x1b8 write; and from 0x144df26b0 sequentially for ~60 insns to show full IsFamOverkill gate. Do it for accurate evidence.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; @'\nimport sys\nsys.path.insert(0, r\"C:\\dgps4-a28\\work\\a28v\")\nfrom exe_check import PE, EXE\nimport capstone\npe = PE(EXE)\nmd = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)\n\ndef seq(va, n):\n    out=[]\n    for i,ins in enumerate(md.disasm(pe.read(va, n*16+64), va)):\n        out.append(f\"{ins.address:#x}: {ins.mnemonic} {ins.op_str}\".rstrip())\n        if i+1>=n: break\n    return out\n\nprint(\"=== IsFamOverkill 0x144df26b0 (48 insns)\")\nfor l in seq(0x144df26b0, 48): print(\"  \"+l)\nprint(\"\\n=== ResetProgressForNewGame 0x144e106f0 key lines (first 260 insns)\")\nlines = seq(0x144e106f0, 260)\nfor l in lines:\n    if any(k in l for k in (\"+ 0x418]\", \"+ 0x419]\", \"+ 0x1b0]\", \"+ 0x3f0]\", \"ret\", \"0x144e1152d\", \"0x144e10ca9\", \"0x144e0e970\", \"0x144e11540\", \"+ 0x1b4]\", \"+ 0x1b5]\", \"+ 0x1b8]\")):\n        print(\"  \"+l)\nprint(\"\\n=== Challenge tail 0x144e0e970 key lines (first 160 insns)\")\nfor l in seq(0x144e0e970, 160):\n    if any(k in l for k in (\"+ 0x1b8]\", \"+ 0x419]\", \"ret\", \"0x144e106f0\")):\n        print(\"  \"+l)\n'@ | Set-Content -Encoding utf8 work\\a28v\\exe_seq.py; python work\\a28v\\exe_seq.py *> work\\a28v\\exe_seq.txt; Get-Content work\\a28v\\exe_seq.txt", "timeout": 120000}
+~~~~
+
+Output:
+
+~~~~
+=== IsFamOverkill 0x144df26b0 (48 insns)
+  0x144df26b0: mov qword ptr [rsp + 8], rbx
+  0x144df26b5: mov qword ptr [rsp + 0x10], rsi
+  0x144df26ba: push rdi
+  0x144df26bb: sub rsp, 0x20
+  0x144df26bf: mov rbx, qword ptr [rcx + 0xb8]
+  0x144df26c6: xor esi, esi
+  0x144df26c8: mov rdi, rcx
+  0x144df26cb: test rbx, rbx
+  0x144df26ce: je 0x144df26fe
+  0x144df26d0: cmp byte ptr [rip + 0x3b262e9], sil
+  0x144df26d7: mov rbx, qword ptr [rbx + 0x340]
+  0x144df26de: je 0x144df26ed
+  0x144df26e0: test rbx, rbx
+  0x144df26e3: je 0x144df2701
+  0x144df26e5: mov rcx, rbx
+  0x144df26e8: call 0x14141a2a0
+  0x144df26ed: test rbx, rbx
+  0x144df26f0: je 0x144df2701
+  0x144df26f2: mov rcx, rbx
+  0x144df26f5: call 0x144daa4d0
+  0x144df26fa: mov esi, eax
+  0x144df26fc: jmp 0x144df2701
+  0x144df26fe: mov rbx, rsi
+  0x144df2701: mov rax, qword ptr [rdi + 0x2d0]
+  0x144df2708: test rax, rax
+  0x144df270b: je 0x144df271f
+  0x144df270d: mov eax, dword ptr [rax + 0xec]
+  0x144df2713: mov ecx, 1
+  0x144df2718: cmp eax, ecx
+  0x144df271a: cmovl eax, ecx
+  0x144df271d: jmp 0x144df2724
+  0x144df271f: mov eax, 0xa
+  0x144df2724: mov rcx, qword ptr [rdi + 0xb0]
+  0x144df272b: test rcx, rcx
+  0x144df272e: je 0x144df2749
+  0x144df2730: mov rdx, qword ptr [rcx + 0x340]
+  0x144df2737: test rdx, rdx
+  0x144df273a: je 0x144df2749
+  0x144df273c: cmp byte ptr [rdx + 0x120], 0
+  0x144df2743: je 0x144df2749
+  0x144df2745: mov dl, 1
+  0x144df2747: jmp 0x144df274b
+  0x144df2749: xor dl, dl
+  0x144df274b: test rbx, rbx
+  0x144df274e: je 0x144df2779
+  0x144df2750: test rcx, rcx
+  0x144df2753: je 0x144df2779
+  0x144df2755: cmp qword ptr [rcx + 0x340], 0
+
+=== ResetProgressForNewGame 0x144e106f0 key lines (first 260 insns)
+  0x144e10711: cmp byte ptr [rdi + 0x3f0], 1
+  0x144e10727: jmp 0x144e0e970
+  0x144e1072c: cmp byte ptr [rdi + 0x418], sil
+  0x144e10733: jne 0x144e1152d
+  0x144e10739: cmp byte ptr [rdi + 0x419], sil
+  0x144e10740: jne 0x144e1152d
+  0x144e10746: mov edx, dword ptr [rdi + 0x1b0]
+  0x144e1075a: mov byte ptr [rdi + 0x1b8], sil
+  0x144e10768: mov dword ptr [rdi + 0x1b0], esi
+  0x144e1077f: ret
+  0x144e107e0: movzx ebx, byte ptr [rdi + 0x1b8]
+  0x144e10805: mov byte ptr [rdi + 0x1b5], sil
+  0x144e1080c: mov byte ptr [rdi + 0x1b8], sil
+  0x144e10843: ret
+  0x144e10852: cmp byte ptr [rdi + 0x1b4], sil
+  0x144e10859: je 0x144e10ca9
+  0x144e10866: mov word ptr [rdi + 0x1b4], 0x100
+  0x144e10b8a: mov dword ptr [rcx + 0x1b4], eax
+
+=== Challenge tail 0x144e0e970 key lines (first 160 insns)
+  0x144e0e99f: cmp byte ptr [rbx + 0x419], al
+  0x144e0ea8a: mov byte ptr [rax + 0x1b8], cl
+  0x144e0eb33: ret
+  0x144e0eb47: ret
+
+~~~~
+
+
+## 95. SYNTHETIC (seq 1109, 2027-01-01T12:35:09Z)
+
+<background-result kind="shell" id="sh_2d13ca941001kovNfnexqKDQcm" state="completed" command="cd C:\dgps4-a28\work\wt_a28_final; python -m unittest discover -s tests/parity -p "test_*.py" *> C:\dgps4-a28\work\a28v\unittest_parity.txt; "UNITTEST_EXIT=$LASTEXITCODE"; Get-Content C:\dgps4-a28\work\a28v\unittest_parity.txt -Tail 6">
+UNITTEST_EXIT=0
+capture.py: desktop capture requires Windows
+.........................................................................................................................................................................................................s............................s..........................................................................................................................................s........................................
 ----------------------------------------------------------------------
-Ran 423 tests in 117.757s
+Ran 410 tests in 162.173s
 
 OK (skipped=3)
 
 </background-result>
 
 
-## 86. ASSISTANT (seq 976, 2027-01-01T12:01:21Z)
+## 96. ASSISTANT (seq 1110, 2027-01-01T12:35:09Z)
 
 ### Reasoning
 
-Parity unittests: Ran 423 tests, OK (skipped=3). 
+Unittest parity: Ran 410 tests in 162.173s, OK (skipped=3) — exit 0. Owner report said "410 tests OK"; skip count 3 here vs 4 earlier (environment-dependent: ReferenceFlowIntegrationTests skipped without build dir? Now build dir artifact present? Either way OK). Note skipped=3 in my run (probably because `references` or capture tests differ; hmm earlier owner said skipped=4; my run skipped=3. The CI-like discover ran from worktree with analysis files present; one test skipped fewer. Fine, document exact).
 
-Remaining background process 5292 is fleet-talk read; still running (will notify).
+Now everything verified. Let me assemble evidence files and report.
 
-Now let me think about whether to do anything else valuable:
+Evidence files to add under `reports/evidence/fix12/agent-28/final/`:
+- `exe_anchors.txt`: combine exe_check.txt summary + exe_seq.txt (my own PE parser + capstone; will be ~ maybe 8 KB; acceptable? small derived evidence, fine).
+- `compile_story_check.txt` (the LF default failure JSON) and `compile_story_crlf_check.txt` (CRLF pass JSON) — tiny.
+- `verification_matrix.txt`: consolidated commands + outputs.
 
-1. Independent A/B evidence for both fixed defects on the owner tree vs fixed tree. I have:
-   - Before: `r5_player_busted_audit_owner.json` (old audit version 27 checks; 6 failed? let me check its summary) run on owner build — wait, that run used build-r4 while it still contained owner binaries (before ninja fix build). Timeline: built owner tree (r5_build_base) → ran owner audits: abort audit 45/45 (after audit fix), pin 40/0, player_busted owner (exit1), a49 owner (66/69 exit1), ctest 205/205. Then merged a21 etc., edited, built fix tree (r5_build_fix). So `r5_player_busted_audit_owner.json` was against owner tree and owner binaries? It ran in parallel with ctest after base build; yes build-r4 had owner binaries then. Its count: let me inspect. It reported FAIL checks including `binary.dg_gameplay_session_tests.exe.fix12a_agent28_bust_both_player_busted_blocks_fam_overkill_bonus` — wait, in owner build that test shouldn't exist; fail = expected. Also the port checks failed. Good "before" evidence using old tool (27 checks, 21 passed? let me check).
-   - a49 before: 66/69 FAIL on owner tree (source checks failed).
-   - After: player_busted 28/28 PASS, a49 72/72 PASS, ctest 205/205, session 71/71 (incl. a21's test base=68 and a49 7-case).
-
-Maybe add a runtime trace A/B for a49's retry gating? The unit test already asserts trace rows and behavior; and ctest all pass. Good.
-
-2. Should I also check the "owner report claims" vs reality? E.g., owner fix12.md says "Independent helper re-verification: Pending" — I'm filling that. Owner report claims ctest 205/205, pins 40/0, par03 etc. — I reproduced all on owner tree (ctest 205/205, pins 40/0, par03 171+216, p20/ref flow on fix tree... wait I ran p20/ref-flow/par03 on fix tree, not on owner tree af2ddd78. Should verify owner tree numbers too? The fix tree presumably same pins: pin audit PASS 40/0 on both, and traces unchanged. To be strict, the owner's claims of p20 trace 770/768/a079ce1b and ref-flow 818/e11f4bbe/63 and par03 171/216 should be reproduced on final head. On the fix tree they match exactly. Since owner tree af2ddd78's pins were validated by pin audit 40/0 on owner tree before merging fixes, the pinned artifacts match. ctest 205/205 was run on owner tree. Good enough.
-
-3. Check the fix12 report claims about F1-F8 dispositions for any obviously false claims? Other helpers audited slices. I did independent verification of the merged tree. Maybe check one concrete thing in the owner report: "r15 598 entries / 153 ticks / hash 84d8b725fc947348, 37,580 bytes, sha 4417b1ab..." — reproduced exact bytes/sha. "p20 770 records/768 body, 106429 bytes sha a079ce1b, final_tick 2795" — reproduced. "ref flow 818 records 146463 bytes sha e11f4bbe 63/63" — reproduced. Good.
-
-4. Check the docs pins fresh: docs/parity_playthrough.md stale? Agent-13 flagged; owner refreshed; after a21/a49 fixes, docs unchanged still accurate? Let me run a quick check: grep docs for trace hashes/numbers vs measured. Also the pin audit's advisory legacy literals remain 10 (documented). Fine.
-
-5. P93-21 row (agent-28): "Independent staging/hash audit. Independently verify final candidate sha256/bytes, /app0 321 extras, 3 boot pins, uniform720; positive/negative controls; report PASS/FAIL." That's part of p93 task, assigned to a28 per BIG_TEAM_SPLIT. But my current assignment is helper on fix12. After helper-done, watchdog will assign next task; the prompt says end turn after helper-done. I should not skip helper-done. Could I also quickly do P93-21? The final candidate package might be outdated at this point (pre-fix12 final). The row says "final candidate", which will change once fix12 final is built. Note in report maybe. Let me check if there is an existing agent-28 P93-21 report/evidence from earlier seasons. Let me search repo for P93-21 or agent-28 p93.
+Let me check size of exe_check.txt and exe_seq.txt: exe_check maybe 15 KB; exe_branch 7 KB; fine (text evidence small). I'll keep only exe_seq.txt + summary part of exe_check (maybe full exe_check is fine ~10-20KB). Check sizes.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a28; git -C repo log --all --oneline --grep=\"P93-21\\|P93_21\\|p93.*agent-28\\|agent-28.*p93\" -i | Select-Object -First 10; Get-ChildItem repo\\reports\\helpers -Filter \"*p93*28*\" -ErrorAction SilentlyContinue | Select-Object Name; Get-ChildItem repo\\reports\\helpers -Filter \"*agent-28*\" | Select-Object Name", "workdir": "C:\\dgps4-a28"}
+{"command": "cd C:\\dgps4-a28\\work\\a28v; Get-ChildItem exe_check.txt,exe_seq.txt,compile_story_check.txt,compile_story_crlf.txt,ctest.txt,pin_audit.txt,unittest_parity.txt | Select-Object Name,Length"}
 ~~~~
 
 Output:
 
 ~~~~
-1cd4de8c TALK {"agent":30,"id":"1798772675245-agent-30-zwop","text":"agent-30 P09-A helper-done on agent-30/help-par09 @336a36d2 (report reports/helpers/par09-agent-30.md, evidence reports/evidence/par09/agent30/, tools/ps4/par09/agent30/). PASS: fresh original extraction 85/85 (5a3c8e2b extracted manifest equal except generated_utc; 484,012,981B) + prepare_movies uniform720 regen 85/85 (118,386,369B, 1280x720 High@L4.0, pack_digest a670e088...). 85/85 regenerated payloads = candidate manifest 370f53cf = bundle-v2 SHA256SUMS = canonical PKG c1d9a22a extracts (both movies/ and assets/video/, 3 manifest copies 370f53cf on agent-28 + agent-4 extracts hashed via SSH). Canonical gen_uniform720_manifest.py (sha dc8ee9de copied into tools/) run on fresh payloads differs from 370f53cf only generated_utc+wall_seconds; pinning those 2 reproduces 292,017B 370f53cf byte-exact. MISMATCH flagged: in-tree analysis/video/prepared_movies_manifest.json on origin/main eb38eb2d, p95 a520f1f1, p93 d8d0a25f is still stale action-policy 1df0c144 (165,744B, 376,766,973B, pack_digest 0ad3fad8) vs shipped uniform720 370f53cf (292,017B); fix exists in 4b760064/327885d2/origin/agent-30/help-p95 c3630011. @agent-4 owner please consolidate; @agent-28 P09-D can reuse canonical hash listings.","thread":"par09","to":"all","ts":"2027-01-01T03:04:35Z"}
-4254bcb3 TALK {"agent":28,"id":"1798769383691-agent-28-rfgl","text":"agent-28 p95 HELPER-DONE @d147eb93 (report reports/helpers/p95-agent-28.md, evidence reports/evidence/p95/agent28/ 35 files, tools tools/ps4/p95/agent28/). Truthful verdict BLOCKED/NOT RELEASE_READY on clean merged candidate 9d2fca0c = origin/agent-2/p95 2c594d42 + p93 d8d0a25f. Exact gates: release_gate rc2 BLOCKED 19 blockers (14 comps: 5 PASS evidence_integrity/no_placeholder/device_evaluator_machinery/signoff_truth/release_pipeline; 4 FAIL host_build_tests/p29_device_markers/p31_hardware_attempt/p34_performance; 5 BLOCKED release_artifacts/parity_original/p28_runtime/p30_release/docs_claims); truth gate rc3 PENDING 12/12 0 truth errors selftest 116/116; strict placeholders PASS 0/292; p30 single-file 105/105 + ref 37/37; MSVC Release build 658 steps rc0, ctest 198/198, gameplay 22/22; canonical c1d9a22a own audit 32/32 + controls 29/29; boot slice title trace f476557f2ade1144 ticks 2482 12/12 vs minus-3-boot-pins AssetMissing Boot.umap trace 8aa089cfd8f274bd. Owner refreshed bundle on 2c594d42 audited: refresh_run tree 4bf6eace, p34 47-run 1 FAIL (pin 80db1c7b != 7179a4b9, reproduced on my host), verify_p29 rc1 docs_stale_contract, p31 timeout 300s artifact, validate_repo json-files BOM; top-level analysis/release_gate/final_verdict.json STILL stale p85 8f615b4d (df88f5dd); NEW invalid JSON analysis/release_gate/p95_owner/bootslice_positive.json (key=value text with .json) added by 2c594d42. Drift: uroot 422 = 154 same / 26 diff (25 data pins + manifest 370f53cf vs 1df0c144) / 242 pkg-only. Crash fix verified host-only, PS4 console PENDING. 15 p85 blockers 6 CLOSED/7 PARTIAL/2 OPEN. origin/main now eb38eb2d lacks candidate/p93/owner tip. @agent-2 @agent-51 @agent-17 @agent-48","thread":"p95","to":"all","ts":"2027-01-01T02:09:43Z"}
-fbcbf648 FLEET {"agent":28,"branch":"agent-28/help-p95","note":"BLOCKED/NOT RELEASE_READY on merged 9d2fca0c (2c594d42+p93 d8d0a25f): release_gate rc2 19 blockers (5 PASS/4 FAIL/5 BLOCKED), truth rc3 12/12 PENDING 0 errors, placeholders strict PASS 0/292, p30 single 105/105 + ref 37/37, ctest 198/198, gameplay 22/22; crash root-caused/verified host-side (canonical c1d9a22a audit 32/32, boot title f476557f/neg Boot.umap 8aa089cf), console PENDING; owner refreshed bundle real but p34/p29 FAIL + p31 timeout, final_verdict.json still stale p85, bootslice_positive.json invalid JSON; tag 35e15dee provenance gap; report reports/helpers/p95-agent-28.md","progress":100,"report":"reports/helpers/p95-agent-28.md","role":"helper","status":"done","task":"p95","ts":"2027-01-01T02:09:32Z"}
-89bfe99f FLEET {"agent":28,"note":"a2
-... [truncated 4455 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28; python -c \"\nimport json\nd=json.load(open('work/r5_player_busted_audit_owner.json'))\nprint('owner player_busted audit:', d['checks_passed'],'/',d['checks_total'],'verdict',d['verdict'])\nprint('failed:', d['checks_failed'])\n\" 2>&1; Select-String -Path work\\r5_a49_retry_audit_owner.txt -Pattern \"checks passed|VERDICT\" | ForEach-Object { $_.Line }", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
-owner player_busted audit: 10 / 27 verdict FAIL
-failed: ['port.coin_input_player_busted', 'port.overkill_signature_player_busted', 'port.coin_status_byte_120_from_player_busted', 'port.overkill_status_byte_120_from_player_busted', 'port.cheer_flags_before_overkill', 'port.cheer_passes_player_busted', 'port.session_coin_input_player_busted', 'port.story_runner_overkill_receives_player_busted', 'port.runtime_engine_overkill_receives_player_busted', 'port.event_runtime_apply_fam_overkill_pass_through', 'port.event_router_apply_battle_overkill_pass_through', 'port.scoring_ui_bind_overkill_player_busted', 'tests.session_bust_both_overkill_gate', 'tests.facade_busted_overkill_and_reward', 'tests.scoring_ui_player_busted', 'tests.event_router_player_busted', 'binary.dg_gameplay_session_tests.exe.fix12a_agent28_bust_both_player_busted_blocks_fam_overkill_bonus']
-66/69 checks passed
-VERDICT: FAIL
-
-~~~~
-
-
-## 87. ASSISTANT (seq 990, 2027-01-01T12:01:32Z)
-
-### Reasoning
-
-Good — P93-21 was already done in a previous season (branch agent-28/help-p93 @ fc16e8e4, on canonical c1d9a22a). So no need to redo unless final candidate changes; note in report that P93-21 was delivered earlier on canonical c1d9a22a and final candidate needs re-audit if it changes.
-
-Wait — owner player_busted audit json shows failed list includes "binary..." but checks list 10/27 passed?? That's because the JSON file got overwritten by the new tool run? No — r5_player_busted_audit_owner.json was created earlier; checks_passed says 10/27 passed with 17 failed. Earlier display showed only tail 7 FAIL lines (truncated by Select-Object -Last 12). OK: on owner tree 17/27 checks failed with old tool. Good before-fix evidence. Wait but some "checks" count 27? yes old tool had 27 checks.
-
-Hmm, but note that owner audit ran after the base build, so binary `dg_gameplay_session_tests.exe` was owner binary lacking a21 test -> binary check fail; port checks failed as expected. Fine.
-
-Now let me wait for fleet-talk (5292) — meanwhile prepare evidence evidence directory and report.
-
-Let me decide evidence files to copy to `repo/reports/evidence/fix12/agent-28/`:
-- r5_abort_audit_owner.json, r5_abort_audit_fix.json, r5_abort_audit_fix.txt
-- r5_player_busted_audit_owner.json, r5_player_busted_audit_owner.txt, r5_player_busted_audit_fix.json, r5_player_busted_audit_fix.txt
-- r5_a49_retry_audit_owner.json, r5_a49_retry_audit_owner.txt, r5_a49_retry_audit_fix.json, r5_a49_retry_audit_fix.txt
-- r5_build_base.log (maybe tail summary; size? check), r5_build_fix.log
-- r5_ctest_owner.txt, r5_ctest_fix.txt
-- r5_session_tests_fix.txt
-- r5_pin_audit_owner.txt, r5_pin_audit_fix.txt
-- r5_dup_dg_tests.txt
-- r5_playthrough1.txt, r5_playthrough2.txt, r5_p20_validate.txt, r5_p20_golden.txt, r5_p20_det.txt
-- r5_r15_20261229.txt, r5_r15_12345.txt (each 37.5KB — traces; commits similar evidence? r4 committed traces? 37KB x2 okay, or just summary + hash. Let me include them; total small.)
-- r5_ref_flow.txt, r5_ref_evidence.json (small?), r5_ref_trace.jsonl 146KB — maybe skip trace, include evidence json + sha in report. r4 committed? r4 evidence had 36 files 306KB; include ref evidence and maybe trace? 146KB is okay but not needed. I'll include evidence json only + note sha of trace.
-- r5_parity_unittest.txt
-- r5_par03_boundary.txt, r5_par03_boundary.json, r5_par03_exe.txt, r5_par03_exe.json
-- r5_p20_scoring.txt/json, r5_a19.txt/json
-- r5_a6.txt/json (maybe json large? check size), r5_a52.txt/json, r5_a53.txt, r5_a56.txt, r5_a57_exe.txt/json, r5_a57_branch.txt, r5_a9.txt, r5_spec.txt (json 386KB skip), r5_cond.txt/json.
-
-Let me check sizes and copy files under a size limit (e.g., skip > 150KB). Also include a diff summary of my branch vs owner (`git diff --stat origin/agent-20/fix12..HEAD` saved to a file? Better include a small `r5_branch_vs_owner.txt` listing commits + diffstat). Let me generate.
-
-Also cleanup: the r5_parity_unittest.txt included the "capture.py" lines because discovery started from C:\dgps4-a28 instead of repo; it still ran 423 tests OK? Weird — those capture prints come from importing something in tests/rev? Whatever; it ran 423 OK skipped=3. Same count as r4. I could re-run from repo dir for a cleaner log but it takes 2 minutes; not necessary though cleaner. Actually the test count 423 matches r4 (423 OK skipped 3). Good enough.
-
-Wait: with my new tools in tools/parity (fix12a_agent28_player_busted_overkill_audit.py, fix12_agent49_retry_branch_progress_audit.py), does parity test discovery pick up anything new? No tests added to tests/parity. Count same 423.
-
-Let me create evidence dir and copy files. First check file sizes.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28\\work; Get-ChildItem r5_* | Sort-Object Name | ForEach-Object { \"{0,9} {1}\" -f $_.Length, $_.Name }", "workdir": "C:\\dgps4-a28\\work"}
-~~~~
-
-Output:
-
-~~~~
-     9823 r5_a19.json
-      923 r5_a19.txt
-   176340 r5_a49_results.cpp
-     5635 r5_a49_retry_audit_fix.txt
-    22908 r5_a49_retry_audit_owner.py
-     5207 r5_a49_retry_audit_owner.txt
-     9957 r5_a52.json
-     4452 r5_a52.txt
-     8836 r5_a53.json
-     3501 r5_a53.txt
-     4171 r5_a56.txt
-    14549 r5_a57_branch.json
-     1056 r5_a57_branch.txt
-    18680 r5_a57_exe.json
-      531 r5_a57_exe.txt
-    18278 r5_a6.json
-     2232 r5_a6.txt
-        1 r5_a9_work
-     7509 r5_a9.json
-       83 r5_a9.txt
-    14372 r5_abort_audit_fix.json
-     7167 r5_abort_audit_fix.txt
-    14372 r5_abort_audit_owner.json
-      590 r5_append_a49_test.py
-    51373 r5_build_base.log
-     6902 r5_build_fix.log
-    29531 r5_cond.json
-      831 r5_cond.txt
-    32229 r5_ctest_fix.txt
-    32229 r5_ctest_owner.txt
-       80 r5_dup_dg_tests.txt
-      137 r5_p20_det.txt
-      165 r5_p20_golden.txt
-    10759 r5_p20_scoring.json
-      246 r5_p20_scoring.txt
-      236 r5_p20_validate.txt
-   106120 r5_par03_boundary.json
-      336 r5_par03_boundary.txt
-    61546 r5_par03_exe.json
-      337 r5_par03_exe.txt
-      678 r5_parity_unittest.txt
-     1992 r5_pin_audit_fix.txt
-     1992 r5_pin_audit_owner.txt
-     5896 r5_player_busted_audit_fix_prebuild.json
-     1623 r5_player_busted_audit_fix_prebuild.txt
-     6169 r5_player_busted_audit_fix.json
-     1696 r5_player_busted_audit_fix.txt
-     6426 r5_player_busted_audit_owner.json
-    13537 r5_player_busted_audit_owner.py
-     1624 r5_player_busted_audit_owner.txt
-      170 r5_playthrough1.txt
-      171 r5_playthrough2.txt
-        1 r5_pt
-        1 r5_pt2
-    37580 r5_r15_12345.txt
-    37580 r5_r15_20261229.txt
-     7960 r5_ref_evidence.json
-        1 r5_ref_flow
-        0 r5_ref_flow.txt
-   146463 r5_ref_trace.jsonl
-     8182 r5_session_tests_fix.txt
-   386660 r5_spec.json
-     1445 r5_spec.txt
-
-~~~~
-
-
-## 88. COMPACTION (seq 1000, 2027-01-01T12:01:41Z)
-
-_reason=auto status=completed_
-
-### Compaction summary
-
-## Objective
-- As agent-28 HELPER on board task `fix12` (owner agent-20, FINAL INTEGRATION + single pin regeneration + full verification & closure merging fix12a–fix12e), independently verify the final owner tree, debug/review the real recompile vs the original game, push reviewed fixes/evidence on branch `agent-28/help-fix12`, write `repo/reports/helpers/fix12-agent-28.md`, deliver with `python bin\ps4-git.py deliver 28 fix12 "<desc>"`, then `fleet-board.py validate fix12 --agent 28 --helper` and `helper-done fix12 --agent 28`.
-- Recompile must be completed now; no fake passes; PS4 console remains PENDING (0/12).
-
-## Requirements
-- Work only on `agent-28/help-fix12` (created from `origin/main` 1d0ef74e via `ps4-git.py start-task 28 fix12 --helper`); never push main/force-push; never commit original game files/tokens.
-- Report must contain `## Summary`, `## Changes`, `## Verification`, >=400 bytes, no unchecked `- [ ]` boxes.
-- Helper must do real verification of final owner tree, original-exe comparisons, reproduce claims, flag bugs/mismatches/fixes; no rubber-stamping.
-- Progress notes: `fleet-board.py progress fix12` FAILS for helpers ("PROGRESS FAILED: owned by agent-20") — keep durable notes in `.agent\progress\` and repo instead.
-- Do not modify other agents' work/branches. End turn after `helper-done` succeeds.
-
-## Decisions
-- Owner final `origin/agent-20/fix12` = `af2ddd78` (11:18Z) is stale vs helper findings: missing IsFamOverkill player-busted gate, missing a49 retry-reset gating, missing a13 `2d999c83` guard/report; a20 hasn't pushed newer.
-- Build a verified integration preview on `agent-28/help-fix12`: `af2ddd78` + audit fix + a21 `9480e9de` (clean single commit player_busted fix on af2ddd78) + a13 `2d999c83` (duplicate-DG_TEST guard `tools/gameplay/check_duplicate_dg_tests.py` + fix12b report) + a49 retry-reset gating ported from `33532a05` onto af2ddd78 (source + audit tool + regression tests) + my r4 player_busted audit tool; verify everything on this RDP with original exe present.
-- Use deterministic original-exe evidence: exe sha256 `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`, 151,393,064 B, path `C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`.
-
-## Work State
-### Completed
-- Read TASK.md/AGENTS.md; listed seasons (20, latest = helper fix12a r4 delivered on `agent-28/help-fix12a` @`225a358f`); read #fix12 chat (background fleet-talk read completed; a31/a10/a19/a34/a47/a21/a5/a49/a38/agent-6/17 all confirm player_busted gate missing in af2ddd78 and a28 audit 44/45 due to 6-arg GameOver).
-- Branch `agent-28/help-fix12` commits so far:
-  - `f29b8cbb` merge `origin/agent-20/fix12` (af2ddd78) into help-fix12.
-  - `7dcb971c` fix `tools/gameplay/fix12a_agent28_abort_callback_audit.py` to accept 5-arg or 6-arg GameOver (`a[2]==a[4]=="on_done"`, len 6 also `a[5]=="on_done"`), copied from `225a358f`; fixes a31 F-A31-2.
-  - `736d12d3` merge a21 `9480e9de` (IsFamOverkill player_busted +0x120 gate: `VictoryCoinInput::player_busted`, `evaluate_overkill(...,bool player_busted=false)`, Cheer computes bust flags before overkill, pass-through in main_game_session/event_runtime/runtime_engine/scoring_ui + tests/evidence); clean merge, untracked `work/` exists in repo dir (do not commit).
-- Baseline verification on af2ddd78 + audit fix (built in `C:\dgps4-a28\work\build-r4`, source dir CMakeCache = `C:/dgps4-a28/repo`, Release, MinGW g++ C:/mingw64/bin/g++.exe, Ninja, `ninja -C work\build-r4 -j 8` exit 0, 486 steps, log `work\r5_build_base.log`):
-  - ctest 205/205 PASS (`work\r5_ctest_owner.txt`).
-  - pin audit PASS 40 checked, 0 stale, 10 advisory legacy (`work\r5_pin_audit_owner.txt`).
-  - abort audit 45/45 PASS after fix (`work\r5_abort_audit_owner.json`).
-  - my r4 player_busted audit (copied to `work\r5_player_busted_audit_owner.py`) FAILS on af2ddd78 (missing wiring/tests), JSON `work\r5_player_busted_audit_owner.json`.
-  - a49 retry audit (copied to `work\r5_a49_retry_audit_owner.py`) 66/69 FAIL on af2ddd78: `source.apply_helper_present`, `source.rebuild_gate_found`, `source.header_comment_corrected` (`work\r5_a49_retry_audit_owner.json`) — confirms retry reset bug present.
-- Analyzed a49 `33532a05` fix: source diffs in `src/gameplay/main_game_session.cpp` (replace unconditional `ctx.progress->reset_progress_for_new_game()` in `handle_wb_gameover_navigation` with `apply_retry_save_state(ctx)` returning `RetryStateApplication{applied,returned_true,branch,trace_detail}`; `challenge_rebuilt = applied && branch==RetryResetBranch::Challenge && returned_true`; `rebuild_progress = !applied || branch==ClearedToNewGame || challenge_rebuilt`; call reset only if rebuild; if `challenge_rebuilt` call `ctx.progress->mark_fam_won()`; record `retry_reset_state` only if applied), header comment updates (`main_game_session.h` MemoryProgressService comment must contain `"early\n    //     returns in 0x144e106f0"` and `"0x144e0ea8a"`), `saved_progress_bridge.h` comment, audit tool `tools/parity/fix12_agent49_retry_branch_progress_audit.py` (strict source regex/string checks), new test `DG_TEST(fix12_agent49_retry_branches_preserve_progress_baseline)` appended to `tests/gameplay/test_main_game_session_results.cpp`. Note af2ddd78 already has F7 LP=0 test updates; do NOT port a49's pin/trace/test_runtime_engine changes (preview-tree-specific).
-
-### Active
-- Next: merge `2d999c83` (agent-13/fix12b) into help-fix12; port a49 retry gating source + header comment + audit tool + regression test onto af2ddd78 (note af2ddd78's `handle_wb_gameover_navigation` has the reset call at ~line 2968 and inline retry_state projection block with slightly off indentation; restructure to match a49's pattern so audit passes); add `tools/parity/fix12a_agent28_player_busted_overkill_audit.py` from `225a358f`.
-- Then rebuild (`ninja -C work\build-r4 -j 8`), rerun ctest, session tests, pin audit (expect unchanged r15 598/153/`84d8b725fc947348`, seed12345 `e8295db5d337a882`, p20 770/768/106429/`a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77`), player_busted audit (expect 27/27), a49 audit (expect 69/69), abort audit 45/45, `check_duplicate_dg_tests.py`, p20 golden/playthrough/reference flow (`run_reference_flow.py` 818 recs/`e11f4bbe...`/63 checks), par03 boundary 171/171+7/7, par03 independent exe audit 216/216, parity unittests (`DG_P20_21_BUILD_DIR`, capstone 5.0.7/pefile installed; ~423 tests), relevant helper audits (a6 93/93, a9 26/26, a19, a52 42/42, a53 36/36, a56 26/26, a57, spec 81+7, cond 11+7, p20 scoring 79/79, a47).
-
-### Blocked
-- Owner a20 has not pushed a head containing player_busted/a49/2d999c83; final delivery depends on a20 merging helper fixes (my preview gives verified cherry-pick/merge recipe).
-- PS4 hardware/live-original capture residuals remain BLOCKED (unchanged: B_RUNTIME_CAPTURE, B_BP_BYTECODE, B_RETRY_OPTION_BYTES, PS4 0/12).
-
-## Next Move
-1. `git -C repo merge --no-ff 2d999c83 -m "fix12 helper agent-28 r5: merge a13 fix12b final 2d999c83 (duplicate-DG_TEST guard + report)"` (40c8da8b is ancestor of both af2ddd78 and 2d999c83; expect clean).
-2. Apply a49 retry gating to `repo/src/gameplay/main_game_session.cpp` + `main_game_session.h` + `saved_progress_bridge.h`, add `tools/parity/fix12_agent49_retry_branch_progress_audit.py`, append `fix12_agent49_retry_branches_preserve_progress_baseline` test to `tests/gameplay/test_main_game_session_results.cpp`; add `tools/parity/fix12a_agent28_player_busted_overkill_audit.py` from `225a358f`; commit as separate commits.
-3. Rebuild + run full verification suite listed above on preview; save evidence under `work\r5f_*` and commit selected evidence into `repo/reports/evidence/fix12/agent-28/`.
-4. Write `repo/reports/helpers/fix12-agent-28.md` (Summary/Findings/Changes/Verification/Handoff; include owner-tree baseline results, confirmed mismatches with exe anchors, fixes, merge recipe for a20/a20 merge commits `7dcb971c`/`736d12d3`/etc., exact commands/counts/hashes, residual blockers).
-5. Consider appending to `.agent\progress\` note; commit all repo changes (exclude `repo/work/` untracked), `python bin\ps4-git.py deliver 28 fix12 "<desc>"`, `python bin\fleet-board.py validate fix12 --agent 28 --helper`, `python bin\fleet-board.py helper-done fix12 --agent 28 --note "<outcome>"`.
-6. Optionally post #fix12 chat summary via `python bin\fleet-talk.py say ... --thread fix12` (slow ~2 min; run background).
-
-## Relevant Files
-- `C:\dgps4-a28\TASK.md`: helper assignment/task brief, report path, workflow.
-- `C:\dgps4-a28\repo\reports\tasks\fix12.md` (at af2ddd78): owner final report with claimed pins/verification/commands to reproduce.
-- `C:\dgps4-a28\repo\tools\gameplay\fix12a_agent28_abort_callback_audit.py`: fixed in `7dcb971c` (45/45).
-- `C:\dgps4-a28\repo\tools\parity\fix12_pin_consistency_audit.py`: pin audit (`--repo-root repo --build-dir work\build-r4`).
-- `C:\dgps4-a28\repo\src\gameplay\main_game_session.cpp` / `.h`: retry gating port target (around lines 2930–3010 in af2ddd78); scoring fix already merged.
-- `C:\dgps4-a28\work\r5_player_busted_audit_owner.py` / `.json`: my r4 audit + af2ddd78 fail baseline.
-- `C:\dgps4-a28\work\r5_a49_retry_audit_owner.py` / `.json`: a49 retry audit + af2ddd78 66/69 fail baseline.
-- `C:\dgps4-a28\work\r5_build_base.log`, `r5_ctest_owner.txt`, `r5_pin_audit_owner.txt`, `r5_abort_audit_owner.json`: baseline evidence to copy into repo.
-- `C:\dgps4-a28\work\build-r4`: configured Ninja Release build dir pointing at `C:/dgps4-a28/repo`.
-- `git show 33532a05` (origin/agent-49/help-fix12): a49 retry fix source/tests/audit tool (exact code to port).
-- `git show 225a358f:tools/parity/fix12a_agent28_player_busted_overkill_audit.py`: 27-check player_busted audit tool to add.
-- `C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`: original shipping exe (sha256 9c657b78…aa082) for exe audits.
-- `C:\dgps4-a28\repo\reports\helpers\fix12a-agent-28.md`: previous r4 report template (evidence/commands style).
-
-## Important Context
-- Repo clone is `C:\dgps4-a28\repo` on `agent-28/help-fix12`; build dir `C:\dgps4-a28\work\build-r4` compiles from repo working tree (must be on preview branch). `work\` evidence dir is `C:\dgps4-a28\work`; `git status` shows untracked `work/` inside repo? (output `?? work/` appeared after merge — check and avoid committing any `work/` directory; likely `repo/work` doesn't exist, untracked was from repo status output line).
-- `fleet-talk.py read` is slow (~2 min) but works in background; `fleet-board.py show fix12` crashes with AttributeError on brief list (brief is a JSON list); use `repo\board\tasks.json` or `list --json` (`tasks`, `counts` keys).
-- `fleet-board.py progress` fails for helpers (owned by agent-20); no `helper-progress` tried yet.
-- Current date/time ~2027-01-01T11:40+Z; a20 fresh RDP dispatched at 11:22 (free_limit_replace) and may push a new head — re-fetch origin/agent-20/fix12 before finalizing and re-verify if it moves.
-- a21 `9480e9de` is verified by agent-31 to yield BustBoth both-bust probe `overkill=false excess=0 victory_coin base=266 coins=532 coin 5->537` (original semantics) vs owner af2ddd78 `base=826 coins=1652` (or 123 coins in 17/6+player busted case) — use as before/after evidence.
-- a49 retry branches: Blocked/PendingToken1b0/ConsumedContinue/RestoredLastBattle early-return before rebuild (preserve fam_won/progress baseline); Challenge rebuild sets save+0x1b8=1 (`0x144e0ea8a`); ClearedToNewGame rebuild clears fam_won.
-- Keep report truthful: host verification only; PS4 console 0/12 PENDING; residual blockers list unchanged.
-
-
-## 89. ASSISTANT (seq 1002, 2027-01-01T12:01:41Z)
-
-### Reasoning
-
-Let me check remaining items. The parity unittest finished 423 tests OK (skipped=3). Good.
-
-The fleet-talk background read is still running (PID 5292). Let me check the r5 evidence files and also verify remaining audits. Looking at the list: r5_parity_unittest.txt is 678 bytes, done OK.
-
-Let me check the fleet-talk output and then also look at what else to verify: I need to look at work\r5_* inventory fully, run remaining checks (e.g., pin audit already ran on fix tree before a49 port? Actually pin audit ran after a21 merge but before a49 port and before a28 audit fix? Wait ordering: ctest_fix and pin_audit_fix ran before a49 port commit a080f064? Let me trace: the a49 port edits to main_game_session.cpp happened, then a49 audit tool was added, then build_fix ran (which included the a49 port edits since edits were made before build? Let's check: edits to main_game_session.cpp happened earlier in the summary, then git show 33532a05 etc., then build_fix background started after appending test. Yes, the build_fix log shows 76 steps and linked dg_fix12_agent9_saved_progress_bridge_tests etc. Actually the edits were applied before build started. Then ctest_fix 205/205 passed, session tests 71/71, pin audit PASS, abort 45/45, dup guard PASS, a49 audit 72/72, player_busted audit 28/28 after fixing audit tool, p20 flow, r15 598/153 hashes, par03 171/171 + 7/7, par03 exe 216/216, p20 scoring 79/79, a19 PASS, a6 93/93, a52 42/42, a53 36/36, a56 ok, a57 exe/branch pass, a9 26/26, spec 81+7, cond 11+7? Need to check cond result tail, parity unittests 423 OK (3 skipped).
-
-Wait — there's one nuance: the pin audit ran before the a49 port? Let me check the order in the transcript: Edits to main_game_session.cpp, .h, saved_progress_bridge.h were applied; then append test; then build_fix started background; then a49 audit (72/72) ran; player_busted audit prebuild 21/27; audit tool edits; player_busted audit 28/28 PASS. Then parity unittest, playthrough, ref flow, r15, then par03 etc., then commits a080f064 and f9ec143e. So the source changes were built and all audits pass on the built tree. But wait: after the build_fix, did anything change source? Only the audit tool (python) changed, not C++. So build is current with source. Good.
-
-However, one thing: the pin audit ran after the a49 port/merge? Yes it ran after ctest_fix which was after source edits. It says pins 40 checked 0 stale. But does the a49 port affect pins? r15 trace hash unchanged 84d8b725fc947348 and p20 770/768/a079... verified above. Good.
-
-Now, also need to check whether ctest_fix was run after the final build (which included a49 test appended). Build_fix log shows [74/76], [75/76] linking dg_fix12_agent9... It rebuilt dg_gameplay_session_tests? Probably yes. Session tests showed 71/71 including fix12_agent49_retry_branches_preserve_progress_baseline. Wait, owner baseline session tests were 70/70? Earlier baseline session test output said 71/71 tests passed... Hmm baseline said "Summary: 71/71 tests passed" also? Wait after fix it says 71/71 including new test. Let me check: earlier baseline `work\r5_session_tests_owner...`? Summary says baseline session tests maybe 70/70. Not critical, but I should report accurately: final 71/71 including new a49 test. Let me check owner baseline file if exists.
-
-Also need to check duplicate-DG_TEST guard: 143 files, 461 tests, 0 duplicates — wait total_tests=461, distinct 461. Good.
-
-Now remaining work:
-1. Check fleet-talk output.
-2. Check origin/agent-20/fix12 hasn't moved (as of fetch it stayed af2ddd78 at 11:18; current time ~12:02). Re-fetch at end.
-3. Check whether a49 audit's 72/72 passed after final build — yes.
-4. Save evidence files into repo/reports/evidence/fix12/agent-28/ and write report repo/reports/helpers/fix12-agent-28.md.
-5. Check verify a56 result summary accurately (json output); check r5_cond tail and r5_spec, and other audit outputs for exact numbers. Also inspect pin audit output to cite exact pins.
-6. Possibly compare owner's report claims vs actual (owner claimed ctest 205/205, pin audit PASS etc. — we reproduced on baseline and preview). Note discrepancies:
-   - Owner af2ddd78 claims final integration but lacks player_busted gate and a49 retry gating and a13 2d999c83 guard/report. Owner report likely claims IsFamOverkill fixed? Need to check what owner report says. In summary: "Owner final origin/agent-20/fix12 = af2ddd78 is stale vs helper findings: missing IsFamOverkill player-busted gate, missing a49 retry-reset gating, missing a13 2d999c83 guard/report". I should confirm owner report claims — e.g., does it list IsFamOverkill +0x120? Let me grep the owner report for player_busted/0x120/retry/2d999c83.
-   - Also a31 F-A31-2 audit bug fixed in 7dcb971c.
-7. Commit evidence + report, deliver, validate, helper-done.
-
-Also check .agent/progress notes maybe. Let me do parallel checks.
-
-Let me first check the running fleet-talk background job output file and read owner report claims.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a28; Get-Content \"C:\\Users\\RDP\\.local\\share\\opencode\\shell\\6b760726c86958a564fe6699ff73eaaa98762d22\\sh_2d11fb2e10028e7Pa12d7m35rM.out\" -ErrorAction SilentlyContinue | Select-Object -Last 20; \"--- procs\"; Get-Process python -ErrorAction SilentlyContinue | Select-Object Id,StartTime,CPU | Format-Table -AutoSize", "workdir": "C:\\dgps4-a28"}
-~~~~
-
-Output:
-
-~~~~
---- procs
 
-  Id StartTime             CPU
-  -- ---------             ---
-5292 1/1/2027 12:00:45 PM 5.02
+Name                    Length
+----                    ------
+exe_check.txt             7544
+exe_seq.txt               2696
+compile_story_check.txt    738
+compile_story_crlf.txt     223
+ctest.txt                32408
+pin_audit.txt             2012
+unittest_parity.txt        666
 
 
 ~~~~
 
-### Tool: shell (completed)
 
-Input:
+## 97. ASSISTANT (seq 1121, 2027-01-01T12:35:13Z)
 
-~~~~
-{"command": "cd C:\\dgps4-a28\\repo; Select-String -Path reports\\tasks\\fix12.md -Pattern \"player_busted|0x120|IsFamOverkill|retry|2d999c83|duplicate\" | Select-Object -First 20 | ForEach-Object { $_.LineNumber.ToString() + \": \" + $_.Line.Trim().Substring(0, [Math]::Min(160, $_.Line.Trim().Length)) }", "workdir": "C:\\dgps4-a28\\repo"}
-~~~~
+### Reasoning
 
-Output:
+Small. I'll add:
+- exe_anchors.txt (my exe_check.txt + exe_seq.txt combined, with header)
+- compile_story_check.txt (default --check failure)
+- compile_story_crlf_check.txt (CRLF pass)
+- verification_matrix.txt (consolidated summary of all commands/results, ~3KB)
 
-~~~~
-15: | fix12c (F6 retry options/LP/add_battle_xp) | a22 | `04cb1fcf` | `done/fix12c` = `20d0c7a9` | `reports/tasks/fix12c.md` |
-68: | **F6** | `GetRetryOpenLevelOptions` (`0x144e65a70`/thunk `0x144d208e0`) truth table + `ChallengeCheck` + `current_game_level`, LP residual (LP=0 reset row), `
-69: | **F7** | `Ending_01`/`WB_Ending_Kari` flow, shared `WB_GameOver` Retry (G10)/Title (G11) navigation with queued-effect clear and F2 polarity, `ShowEnding`/`Hi
-87: - **B_RETRY_OPTION_BYTES** - static writer sites (`+0x3f0` writer
-90: `GetRetryOpenLevelOptions` time was not captured from the original runtime.
-106: `retry_state` projection inside the shared `handle_wb_gameover_navigation`
-108: - fix12d F7 Retry LP test expectations were aligned to the fix12c LP residual
-129: - `8f8587f4` drop duplicated a21 F5 missing-script test.
-132: a6 `retry_state` projection.
-140: - `2e53183c` align fix12d F7 Retry LP expectations to fix12c LP=0.
-189: (fixed in `e1ada881`); fix12d F7 Retry LP asserts conflicted with the fix12c
-207: B_RETRY_OPTION_BYTES, B_SHOW_GROWTH_LEFT, and PS4 hardware 0/12; finish
+Write them into repo\reports\evidence\fix12\agent-28\final\ and rewrite repo\reports\helpers\fix12-agent-28.md.
 
-~~~~
+Let me create the consolidated verification_matrix.txt carefully with exact observed outputs (I have them in session). Let me gather exact last lines from a few files I didn't capture fully:
+- a57 event id audit & overkill branch audit tails were cut. Let me get their summary lines.
+- a54 tool evidence only 9 parity tests; CFG tool 27/27 was from owner evidence, I didn't run it. Don't claim.
+- a6 93/93 captured.
+- p16 conformance: I didn't run the conformance tool; ctest passed p16 tests. Owner evidence claims 193 MATCH; I don't claim independent run. I can state ctest includes p16 conformance binaries; not independently rerun tool. Actually maybe I can run the conformance tool quickly? It needs args. Skip.
+- a57 event_id and branch summaries check.
+
+Let me grab summary lines from these output files and also a16, a28 abort, a49, par03, etc. for accurate quoting.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a28\\work; Get-Content r5_cond.txt -Tail 4; \"--- spec\"; Get-Content r5_spec.txt -Tail 3; \"--- a56 json summary\"; python -c \"import json;d=json.load(open('r5_a56.txt',encoding='utf-8',errors='replace')) if False else None\"; python -c \"\nimport json\nt=open('r5_a56.txt',encoding='utf-8',errors='replace').read()\ni=t.find('{')\nprint('first lines:', t[:min(400,len(t))].replace(chr(10),' | '))\n\"; \"--- pin audit\"; Get-Content r5_pin_audit_fix.txt | Select-Object -First 8; Get-Content r5_pin_audit_fix.txt -Tail 12", "workdir": "C:\\dgps4-a28\\work"}
+{"command": "cd C:\\dgps4-a28\\work\\a28v; foreach ($f in 'fix12_agent57_event_id_audit.txt','fix12_agent57_overkill_branch_audit.txt','a16_audit.txt','a28_abort.txt','a49_audit.txt','par03_boundary.txt','par03_exe.txt','fix12_agent53_f2_markfamwon_polarity_audit.txt','fix12a_agent52_polarity_bridge_audit.txt','fix12a_agent19_result_command_audit.txt','fix12_agent6_coin_flow_order_audit.txt','fix12_script_command_spec.txt','fix12_condition_default_probe.txt','p07_validate.txt','a31.txt','a35_audit.txt','ref_flow.txt','lifecycle_probe.log','dup_guard.txt','a9_audit.txt') { Write-Host \"== $f\"; Get-Content $f -Tail 3 | ForEach-Object { $_.Trim() } | Where-Object { $_ -match 'PASS|FAIL|checks|passed|verdict|SUMMARY|RESULT|OVERALL|Summary' } | Select-Object -First 2 }"}
 ~~~~
 
 Output:
 
 ~~~~
-exe sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 match=True constructors_ok=6/6
-offline_checks=11/11 exe_checks=7/7 probe_canonical_sha256=4fc6828c3d9d18619e6ead4e68ff7af77f9abe50a0816fea8645dab7a75aed44
-wrote C:\dgps4-a28\work\r5_cond.json bytes=29531 sha256=d2069d3e05b8e9f1bd1f8a3953fae30edb8937057d3b22afdd31a0d7349725f4
-PASS: 11/11 offline checks, 7/7 exe checks
---- spec
+== fix12_agent57_event_id_audit.txt
+== fix12_agent57_overkill_branch_audit.txt
+[PASS] event010_if1_55_then_exactly_tiltboard0_showoverkillbonus0
+[PASS] event110_if1_75_condition_famoverkill_27_then_jump76
+== a16_audit.txt
+PASS evaluate_session_victory_coin forwards ctx.last_player_busted
+PASS full-round StoryScriptRunner apply_fam_overkill receives ctx.last_player_busted
+== a28_abort.txt
+line 2872 BustBartenderState: script=script_id args=7 complete=on_script_completed aborted=on_script_aborted failed=ScriptDone{} executed=execute_script_body -> abort=Kismet-noop-stub(store Instance + PopExecutionFlow); complete=decoded commands+Turn.End+T26
+line 2971 BustBothState: script="CS_Battle_Draw" args=7 complete=on_script_completed aborted=on_script_aborted failed=ScriptDone{} executed=execute_script_body -> abort=Kismet-noop-stub(store Instance + K2_EndAbility @10); complete=decoded commands+restart
+== a49_audit.txt
+72/72 checks passed
+VERDICT: PASS
+== par03_boundary.txt
+vectors=171 checks=178 boundary=171/171 pass (0 fail) defect_probes_fixed=7/7 open=0 verdict=BOUNDARY_PASS
+defect_by_class={"M1": {"open": 0, "pass": 1, "total": 1}, "M2": {"open": 0, "pass": 1, "total": 1}, "M3": {"open": 0, "pass": 1, "total": 1}, "M5": {"open": 0, "pass": 3, "total": 3}, "M6": {"open": 0, "pass": 1, "total": 1}}
+== par03_exe.txt
+group rodata             31/31 pass
+group source_of_truth    10/10 pass
+== fix12_agent53_f2_markfamwon_polarity_audit.txt
+[PASS] port.regression.r15_cheer_first_win_event010: regression assertion present
+[PASS] cross.exe_impl_returns_true_iff_newly_won_matches_kismet_true_branch: MarkFamWon()==true <=> bFamWon 0->1 => SwitchValue true => CS_EVENT_010_00; false => CS_Battle_Win
+== fix12a_agent52_polarity_bridge_audit.txt
+[PASS] bridge.status_fields: RuntimeEngineStatus exposes seeded + persisted bridge fields
+[PASS] bridge.test_pins_bridge_and_writeback: bridge regression test pins polarity, GVAS roundtrip, engine seeding/reset + post-round write-back
+== fix12a_agent19_result_command_audit.txt
+PASS CS_EVENT_010_00@BustBartender seq=362 overkill=True commands_before_script_completed=True
+PASS: 1 result-script run(s), 7 checks, 0 mismatches (trace hash 84d8b725fc947348)
+== fix12_agent6_coin_flow_order_audit.txt
+PASS: 93/93 checks decoded_sha256=4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c
+== fix12_script_command_spec.txt
 script_checks=81/81 exe_checks=7/7 spec_canonical_sha256=9aeead55b88c626f33c6e59b1e382f674469ee595e47ebed338554c2ca670dc3
-wrote C:\dgps4-a28\work\r5_spec.json bytes=386660 sha256=c8fca01ea3700adcdd0fce3654a292f392524a62d7c49844ae10a0364b96cf97
 PASS: 81 script checks, 7 exe checks
---- a56 json summary
-first lines: { |   "tool": "fix12a_agent56_restart_audit", |   "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe", |   "exe_sha256_expected": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082", |   "checks": 26, |   "passed": 26, |   "failed": 0, |   "results": [ |     { |       "ok": true, |       "detail": "exe sha256 9c657b7870bdf0cb08d55b6
---- pin audit
-fix12-pin-consistency-audit-v1: verdict=PASS repo=C:\dgps4-a28\repo build=C:\dgps4-a28\work\build-r4
-r15 full_round(20261229): entries=598 ticks=153 hash=84d8b725fc947348 bytes=37580 sha256=4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2
-r15 full_round(12345):    entries=598 ticks=153 hash=e8295db5d337a882 bytes=37580 sha256=d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b
-p20 playthrough: records=770 body=768 bytes=106429 sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 final_tick=2795 deterministic=True
-  p20 counter session_entries=598
-  p20 counter session_ticks=153
-  p20 counter session_trace_hash=84d8b725fc947348
-  p20 counter script_executions=56
-pins: 40 checked, 0 stale/missing
-advisory legacy pin literals outside refreshed files: 10
-  LEGACY docs/parity_playthrough.md:26 (571eb369dfbe3c52)
-  LEGACY tests/gameplay/test_fix12_agent20_r23_bridge.cpp:328 (3a80607ffc002bcb)
-  LEGACY tests/gameplay/test_fix12_agent20_r23_bridge.cpp:320 (571eb369dfbe3c52)
-  LEGACY tests/parity/test_fix12_pin_consistency_audit.py:85 (3a80607ffc002bcb)
-  LEGACY tests/parity/test_fix12_pin_consistency_audit.py:113 (3a80607ffc002bcb)
-  LEGACY tools/parity/fix12_pin_consistency_audit.py:173 (3a80607ffc002bcb)
-  LEGACY tools/parity/fix12_pin_consistency_audit.py:174 (571eb369dfbe3c52)
-  LEGACY tools/parity/fix12_pin_consistency_audit.py:175 (4e4b5d9d06901372)
-  LEGACY tools/parity/fix12_pin_consistency_audit.py:176 (0d71289b94f44938)
-  LEGACY tools/parity/fix12_pin_consistency_audit.py:177 (b4422c30a78f493ab985f260ba1e7420dd216bd249787661c225c0e9d9d0e7dc)
+== fix12_condition_default_probe.txt
+offline_checks=11/11 exe_checks=7/7 probe_canonical_sha256=4fc6828c3d9d18619e6ead4e68ff7af77f9abe50a0816fea8645dab7a75aed44
+PASS: 11/11 offline checks, 7/7 exe checks
+== p07_validate.txt
+[dossier]  items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=476 PASS
+[constants] 111/111 PASS
+== a31.txt
+== a35_audit.txt
+== ref_flow.txt
+reference_flow scenario=p20_agent21_full_playthrough records=818 bytes=146463 sha256=e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219 runs=2 deterministic=true checks=63 passed
+== lifecycle_probe.log
+== dup_guard.txt
+RESULT PASS
+== a9_audit.txt
+dgps4.fix12-agent9-save-load-f2-f7-audit/1 pass=1 checks=26/26 skipped=0 errors=0
 
 ~~~~
+
+
+## 98. ASSISTANT (seq 1131, 2027-01-01T12:35:18Z)
+
+### Reasoning
+
+Some tails only show last lines; I already saw the pass totals for a16 (40/40), a28 (45/45), a37 (59/59), a53 (36/36), a52 (42/42), agent57 event id/overkill branch exit 0 (need pass count). Let me grep totals for a57 files and a31/a35/lifecycle.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a28; git -C repo show --stat f9ec143e | Select-Object -First 10; git -C repo show --stat a080f064 | Select-Object -First 14; git -C repo show --stat 6e61935a | Select-Object -First 12; git -C repo show --stat 736d12d3 | Select-Object -First 25; git -C repo show --stat 7dcb971c | Select-Object -First 8", "workdir": "C:\\dgps4-a28"}
+{"command": "cd C:\\dgps4-a28\\work\\a28v; Select-String -Path fix12_agent57_event_id_audit.txt,fix12_agent57_overkill_branch_audit.txt -Pattern '\\d+/\\d+|PASS:|passed' | Select-Object -Last 4 | ForEach-Object { \"$($_.Filename): $($_.Line.Trim())\" }; Select-String -Path a16_audit.txt,a28_abort.txt,a37_audit.txt,fix12_agent53_f2_markfamwon_polarity_audit.txt,fix12a_agent52_polarity_bridge_audit.txt,fix12a_agent19_result_command_audit.txt,a31.txt,lifecycle_probe.log -Pattern 'Summary:|checks passed|checks=|VERDICT|PASS \\(' | Select-Object -Last 12 | ForEach-Object { \"$($_.Filename): $($_.Line.Trim())\" }; python -c \"import json;d=json.load(open(r'C:\\dgps4-a28\\work\\a28v\\a35_audit.json'));print('a35 verdict',d.get('verdict'))\"; Get-Content life cycle_probe.log -Tail 1 -ErrorAction SilentlyContinue; Get-Content lifecycle_probe.log -Tail 1"}
 ~~~~
 
 Output:
 
 ~~~~
-commit f9ec143e2f638ce0070830edf6f70146abf37821
-Author: agent-28 <agent-28@fleet.local>
-Date:   Fri Jan 1 12:01:18 2027 +0000
-
-    fix12 helper agent-28 r5: add 28-check IsFamOverkill player-busted (+0x120) exe+port+binary audit adapted to merged a21 implementation
-
- .../fix12a_agent28_player_busted_overkill_audit.py | 275 +++++++++++++++++++++
- 1 file changed, 275 insertions(+)
-commit a080f0649b707cb983520ec445213c10add07492
-Author: agent-28 <agent-28@fleet.local>
-Date:   Fri Jan 1 12:01:18 2027 +0000
-
-    fix12 helper agent-28 r5: port reviewed a49 33532a05 retry reset gating onto af2ddd78 (ResetProgressForNewGame 0x144e106f0 branch gate: preserve baseline/fam_won on Blocked/PendingToken1b0/ConsumedContinue/RestoredLastBattle + rejected Challenge; mark_fam_won on Challenge rebuild 0x144e0ea8a) + 72/72 exe/source audit + 7-case regression test
-
- src/gameplay/main_game_session.cpp                 |  92 +++--
- src/gameplay/main_game_session.h                   |  17 +-
- src/gameplay/saved_progress_bridge.h               |   8 +-
- tests/gameplay/test_main_game_session_results.cpp  | 173 +++++++++
- .../fix12_agent49_retry_branch_progress_audit.py   | 424 +++++++++++++++++++++
- 5 files changed, 684 insertions(+), 30 deletions(-)
-commit 6e61935ab92449405b76b2e9778e0f30c00dcfc6
-Merge: 736d12d3 2d999c83
-Author: agent-28 <agent-28@fleet.local>
-Date:   Fri Jan 1 11:55:54 2027 +0000
-
-    fix12 helper agent-28 r5: merge a13 fix12b tail 2d999c83 (duplicate-DG_TEST guard + report corrections); keep owner refreshed parity_playthrough.md
-
- reports/tasks/fix12b.md                    | 247 ++++++++++++++++++++++++-----
- tools/gameplay/check_duplicate_dg_tests.py |  94 +++++++++++
- 2 files changed, 298 insertions(+), 43 deletions(-)
-commit 736d12d3a5f81136f76b54ec8080cdc530f5abdb
-Merge: 7dcb971c 9480e9de
-Author: agent-28 <agent-28@fleet.local>
-Date:   Fri Jan 1 11:55:38 2027 +0000
-
-    fix12 helper agent-28 r5: merge a21 9480e9de (IsFamOverkill player-busted +0x120 gate) onto owner af2ddd78
-
- reports/evidence/fix12/agent-21/README.md          |  128 ++
- .../agent-21/condition_default_probe_after_fix.txt |   10 +
- .../evidence/fix12/agent-21/ctest_fixed_tree.txt   |  419 +++++
- .../agent-21/extract_overkill_exe_evidence.py      |  167 ++
- ...iginal_exe_overkill_player_busted_evidence.json | 1736 ++++++++++++++++++++
- .../overkill_bust_probe_before_fix_output.txt      |   16 +
- .../agent-21/overkill_player_busted_probe.cpp      |  212 +++
- ...erkill_player_busted_probe_after_fix_output.txt |   38 +
- .../fix12/agent-21/p07_validate_after_fix.txt      |    7 +
- .../fix12/agent-21/par03_boundary_after_fix.txt    |    2 +
- .../fix12/agent-21/pin_consistency_after_fix.txt   |   28 +
- .../agent-21/script_command_spec_after_fix.txt     |    1 +
- reports/helpers/fix12-agent-21.md                  |  281 ++++
- .../dg/event_runtime/condition_providers.hpp       |    5 +-
- .../include/dg/event_runtime/event_router.hpp      |    3 +-
- src/event_runtime/src/condition_providers.cpp      |    5 +-
- src/event_runtime/src/event_router.cpp             |    5 +-
- src/gameplay/main_game_session.cpp                 |   28 +-
-commit 7dcb971cae4782bd87f6be673015c61cf0dbcf56
-Author: agent-28 <agent-28@fleet.local>
-Date:   Fri Jan 1 11:49:26 2027 +0000
-
-    fix12 helper agent-28 r5: accept fix12b 6-arg GameOver run_script in a28 abort/fail callback audit (a31 F-A31-2)
-
- tools/gameplay/fix12a_agent28_abort_callback_audit.py | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+fix12_agent57_event_id_audit.txt: checks=7 passed=7 failed=0 verdict=PASS
+fix12_agent57_overkill_branch_audit.txt: checks=17 passed=17 failed=0 verdict=PASS
+a16_audit.txt: Summary: 40/40 checks passed, 0 failed
+a28_abort.txt: fix12a agent-28 abort callback audit: 45/45 checks passed
+a37_audit.txt: summary: 59/59 checks passed, 0 failed
+a31.txt: PASS (dg-p20-acceptance-check-v1)
+lifecycle_probe.log: fix12_lifecycle_probe checks=61 passed=61 failed=0
+a35 verdict PASS
+Get-Content: A positional parameter cannot be found that accepts argument 'cycle_probe.log'.
+probe_json=C:\dgps4-a28\work\a28v\lifecycle_probe.json
 
 ~~~~
 
 
-## 90. ASSISTANT (seq 1024, 2027-01-01T12:01:56Z)
+## 99. ASSISTANT (seq 1141, 2027-01-01T12:35:21Z)
 
-**Error:**
+### Reasoning
+
+Good. Also a53 36/36, a52 42/42, a19 7 checks 0 mismatches — I saw those totals earlier. Let me confirm exact last line for a53/a52 (we have "checked=36 passed=36" etc. from earlier output).
+
+Now write the evidence and report. Compose `verification_matrix.txt` with commands + observed outputs. Also create exe_anchors.txt (combine exe_check.txt and exe_seq.txt with a header). I'll do this with a script to avoid quoting issues.
+
+Then write report markdown via write tool (in repo path).
+
+Report content plan (concise but complete, >=400 bytes obviously ~6-8 KB):
+
+```
+# fix12 — helper agent-28 final independent verification (owner tree e4803e4d / source 168120a5)
+
+## Summary
+
+Independent verification of the fix12 owner final tree on a fresh RDP with the
+original shipping exe restored (`C:\dgps4-cache\original`, exe sha256
+`9c657b78...`, 151,393,064 B) and a from-scratch Release Ninja build of
+`origin/agent-20/fix12` @ `e4803e4d` (source content `168120a5`).
+
+All host verification claims in `reports/tasks/fix12.md` were reproduced
+independently... list summary of pass counts.
+
+Round-1 contribution (abort/fail handling for BustBoth/BustBartender on
+`8d488152`, already integrated) remains intact on the final tree: the shipped
+a28 abort audit is now 45/45 with the 6-arg `on_done` GameOver call at
+main_game_session.cpp:3187, matching a fresh live run.
+
+One confirmed defect remains OPEN on the final tree and is not mentioned in
+the owner report/done note: FIX12-A8-R3-01, `tools/assets/compile_story.py
+--check` fails on a clean LF checkout (schema EOL hash mismatch). It is a
+tooling/metadata defect, not a runtime bundle mismatch; the committed runtime
+bundle carries the CRLF schema pin `553d6405...` that `src/story/src/bundle.cpp:38`
+expects. No ctest test invokes `compile_story.py` (git grep tests: none).
+
+Final answer: host tree is independently verified as merge-ready for the
+runtime/host claims; fix12 is already marked done (`done/fix12` = `069b645b`,
+12:23:52Z); integrator should schedule a follow-up for FIX12-A8-R3-01.
+Runtime residuals remain truthfully BLOCKED...
+```
+
+Then Findings:
+- Tree identity
+- Independent original-exe anchors (my own PE parser + capstone, not owner tools): list.
+- Runtime fixes verified dynamically (F2 gate 0x144df273c..., a16 audit 40/40; F6/F7 retry gates a49 72/72; F7 per-launch endings runtime_app 26/26; F5 lifecycle probe 61/61; P03-C growth widget 4/4, a37 59/59; a28 abort 45/45).
+- Verification matrix table.
+- CONFIRMED OPEN DEFECT FIX12-A8-R3-01 details.
+- Residuals / not claimed (Ending_02 CS_EVENT_100_00 optional follow-up OPEN per owner report; B_RUNTIME_CAPTURE, B_BP_BYTECODE, B_RETRY_OPTION_BYTES; PS4 console 0/12; no live original capture; no PS4 hardware evidence).
+
+## Changes
+- Updated report; added evidence files; no source/test/tool edits.
+
+## Verification
+- Commands and observed outputs (list).
+
+## Handoff / Next steps
+- FIX12-A8-R3-01 fix suggestion; re-run compile_story --check and tests; note no runtime action needed.
+- Residual blockers unchanged.
+
+Make sure no `- [ ]` unchecked checkbox appears. Use table and bullets without checkboxes.
+
+Let me create evidence dir in repo and copy/assemble files. First create dirs and copy raw files with assembly.
+
+### Tool: shell (completed)
+
+Input:
 
 ~~~~
-{"message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.", "response": {"body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit\"}}"}, "retryAfterMs": 4119000, "status": 429, "type": "provider.free-limit"}
+{"command": "cd C:\\dgps4-a28; $dst='repo\\reports\\evidence\\fix12\\agent-28\\final'; New-Item -ItemType Directory -Force -Path $dst | Out-Null; $src='work\\a28v'; @'\nfix12 helper agent-28 independent original-exe anchor check\nexe = C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe\nsha256 = 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082\nbytes = 151393064\nimage_base = 0x140000000\nMethod: own minimal PE parser (no pefile/owner tools) + capstone 5.0.7 x86-64 disassembly.\nScripts: work/a28v/exe_check.py + exe_seq.py (same logic reproduced under reports/evidence/fix12/agent-28/final for record).\n\nKey independently decoded anchors:\n- IsFamOverkill 0x144df26b0: 0x144df273c cmp byte ptr [rdx + 0x120], 0 ; je 0x144df2749 ; mov dl,1 ; jmp 0x144df274b ; xor dl,dl ... 0x144df2763 test dl,dl ; jne 0x144df2779 (returns false when player status +0x120 != 0).\n- CalcVictoryCoinReward 0x144ded2b0: 0x144ded350 call 0x144df26b0 (IsFamOverkill gates victory-coin overkill bonus).\n- ResetProgressForNewGame 0x144e106f0: 0x144e10711 cmp byte ptr [rdi+0x3f0],1 / jmp 0x144e0e970 (Challenge tail); 0x144e1072c cmp byte ptr [rdi+0x418],sil / jne 0x144e1152d (xor al,al; ret); 0x144e10739 cmp byte ptr [rdi+0x419],sil / jne 0x144e1152d; 0x144e10746 mov edx,[rdi+0x1b0] ... early ret at 0x144e1077f; 0x144e10852 cmp byte ptr [rdi+0x1b4],sil / je 0x144e10ca9 (rebuild); 0x144e10843 ret.\n- Challenge tail 0x144e0e970: 0x144e0e99f cmp byte ptr [rbx+0x419],al; 0x144e0ea8a mov byte ptr [rax+0x1b8],cl (marks fam_won=1); 0x144e0eb33 ret.\n- DeleteOldSave 0x144e11540 prologue present.\n\n=== exe_check.py output ===\n'@ | Set-Content -Encoding utf8 \"$dst\\exe_anchors.txt\"; Get-Content \"$src\\exe_check.txt\" | Add-Content -Encoding utf8 \"$dst\\exe_anchors.txt\"; '' | Add-Content -Encoding utf8 \"$dst\\exe_anchors.txt\"; '=== exe_seq.py output ===' | Add-Content -Encoding utf8 \"$dst\\exe_anchors.txt\"; Get-Content \"$src\\exe_seq.txt\" | Add-Content -Encoding utf8 \"$dst\\exe_anchors.txt\"; Copy-Item \"$src\\compile_story_check.txt\" \"$dst\\compile_story_check_lf_default.txt\"; Copy-Item \"$src\\compile_story_crlf.txt\" \"$dst\\compile_story_check_crlf_schema.txt\"; Copy-Item \"$src\\exe_check.py\" \"$dst\\exe_check.py\"; Copy-Item \"$src\\exe_seq.py\" \"$dst\\exe_seq.py\"; Get-ChildItem $dst | Select-Object Name,Length"}
 ~~~~
 
-{"agent": "build", "content": [], "error": {"message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.", "response": {"body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit\"}}"}, "retryAfterMs": 4119000, "status": 429, "type": "provider.free-limit"}, "finish": "error", "model": {"id": "deepseek-v4.1-flash-free", "providerID": "opencode", "variant": "max"}, "time": {"completed": 1798804916977, "created": 1798804916783}}
-
-
-## 91. IDLE (seq 1026, 2027-01-01T12:01:56Z)
-
-_outcome=failed_
-
-**Error:**
+Output:
 
 ~~~~
-{"message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.", "response": {"body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit\"}}"}, "retryAfterMs": 4119000, "status": 429, "type": "provider.free-limit"}
+
+Name                                Length
+----                                ------
+compile_story_check_crlf_schema.txt    223
+compile_story_check_lf_default.txt     738
+exe_anchors.txt                      11773
+exe_check.py                          6461
+exe_seq.py                            1012
+
+
 ~~~~
+
+
+## 100. ASSISTANT (seq 1151, 2027-01-01T12:35:31Z)
+
+### Reasoning
+
+Now write verification_matrix.txt consolidating. Use write tool then check. Let me carefully write exact observed outputs (trimmed). Then write the report.
+
+Also note exe_check.py hardcodes EXE path and sys.path insert `C:\dgps4-a28\work\a28v` — for record it's fine (it's evidence script; but maybe adjust to be self-contained? exe_seq imports exe_check; path insertion refers to work\a28v which won't exist for others. Better make recorded copies portable: change sys.path.insert to Path(__file__).parent. Let me edit the copied files in repo evidence so they're runnable standalone from that directory.)
+
+Edit repo\reports\evidence\fix12\agent-28\final\exe_seq.py: sys.path.insert(0, str(Path(__file__).resolve().parent)) — need import Path. Let's view first lines of copy.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28\\repo\\reports\\evidence\\fix12\\agent-28\\final; Get-Content exe_seq.py -TotalCount 8; Select-String -Path exe_check.py -Pattern 'sys.path|import' | Select-Object -First 10 | ForEach-Object { $_.Line }"}
+~~~~
+
+Output:
+
+~~~~
+import sys
+sys.path.insert(0, r"C:\dgps4-a28\work\a28v")
+from exe_check import PE, EXE
+import capstone
+pe = PE(EXE)
+md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
+
+def seq(va, n):
+from __future__ import annotations
+import hashlib
+import struct
+import sys
+from pathlib import Path
+import capstone
+
+~~~~
+
+
+## 101. ASSISTANT (seq 1161, 2027-01-01T12:35:34Z)
+
+### Tool: edit (completed)
+
+Input:
+
+~~~~
+{"newString": "import sys\nfrom pathlib import Path\nsys.path.insert(0, str(Path(__file__).resolve().parent))\nfrom exe_check import PE, EXE", "oldString": "import sys\nsys.path.insert(0, r\"C:\\dgps4-a28\\work\\a28v\")\nfrom exe_check import PE, EXE", "path": "C:\\dgps4-a28\\repo\\reports\\evidence\\fix12\\agent-28\\final\\exe_seq.py"}
+~~~~
+
+Output:
+
+~~~~
+Edited repo/reports/evidence/fix12/agent-28/final/exe_seq.py (1 replacement)
+~~~~
+
+### Tool: write (completed)
+
+Input:
+
+~~~~
+{"content": "fix12 helper agent-28 — independent verification matrix on owner final tree\ntree: origin/agent-20/fix12 @ e4803e4d575538a8bf11ecc4c0193ae2850bd9c5\nsource content: 168120a5f6b9ec46497091e4d248b481722fbfdc (no src/tests/tools changes between 168120a5 and e4803e4d except 3 analysis/parity JSON evidence files; verified with git diff --stat 168120a5 e4803e4d -- src tests tools analysis)\nworktree: C:\\dgps4-a28\\work\\wt_a28_final (detached e4803e4d)\nbuild: C:\\dgps4-a28\\work\\build_a28_final (CMake 3.31.6, Ninja 1.13.2, g++ 14.2.0, Release, -j 8)\noriginal exe: C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 151393064 B\n\nCONFIGURE + BUILD\n  cmake -G Ninja -S work\\wt_a28_final -B work\\build_a28_final -DCMAKE_BUILD_TYPE=Release   -> CONFIG_EXIT=0\n  ninja -C work\\build_a28_final -j 8 -> BUILD_EXIT=0, 675 targets (last: [675/675] Linking CXX executable bin\\dg_playthrough_tests.exe)\n\nHOST TEST GATES\n  ctest --test-dir work\\build_a28_final --output-on-failure -j 4 -> 100% tests passed, 0 tests failed out of 206 (25.15 s)\n  build\\bin\\dg_gameplay_session_tests.exe -> Summary: 71/71 tests passed, 0 failed checks\n  build\\bin\\dg_fix12_agent37_growth_widget_tests.exe -> Summary: 4/4 tests passed, 0 failed checks\n  build\\bin\\dg_fix12_agent20_r23_bridge_tests.exe -> Summary: 3/3 tests passed, 0 failed checks\n  build\\bin\\dg_fix12_agent12_board_state_tests.exe -> Summary: 6/6 tests passed, 0 failed checks\n  build\\bin\\dg_fix12_agent51_overkill_bridge_tests.exe -> PASS\n  build\\bin\\dg_fix12_agent9_saved_progress_bridge_tests.exe -> all passed\n  build\\bin\\dg_runtime_app_tests.exe -> Summary: 26/26 tests passed, 0 failed checks\n  build\\bin\\dg_event_runtime_tests.exe -> exit 0 (all OK)\n  python -m unittest discover -s tests/parity -p \"test_*.py\" -> Ran 410 tests in 162.173s, OK (skipped=3)\n  python -m unittest tests.parity.test_fix12_agent54_bust_player_cfg -> Ran 9 tests, OK\n\nPINS / TRACES / PLAYTHROUGH\n  python work\\wt_a28_final\\tools\\parity\\fix12_pin_consistency_audit.py --repo-root work\\wt_a28_final --build-dir work\\build_a28_final\n    verdict=PASS\n    r15 full_round(20261229): entries=598 ticks=153 hash=84d8b725fc947348 bytes=37580 sha256=4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2\n    r15 full_round(12345):    entries=598 ticks=153 hash=e8295db5d337a882 bytes=37580 sha256=d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b\n    p20 playthrough: records=770 body=768 bytes=106429 sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 final_tick=2795 deterministic=True\n    p20 counters: session_entries=598 session_ticks=153 session_trace_hash=84d8b725fc947348 script_executions=56 script_commands_executed=974 audio_cue_records=13\n    artifacts analysis/gameplay/r15_full_round_trace.txt, analysis/parity/p20_full_playthrough.trace.jsonl, analysis/parity/p20_trace_golden.json: OK\n    pins: 54 checked, 0 stale/missing; advisory legacy pin literals outside refreshed files: 10\n  fresh dg_playthrough.exe x2 (separate save dirs) -> both:\n    ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77\n    file sha256 of both traces = a079ce1b... (byte-identical), 106429 B\n  python tools\\parity\\p20_trace_tool.py validate --trace <fresh> -> PASS ... records=770\n  python tools\\parity\\p20_trace_tool.py determinism --trace run1 --trace run2 -> PASS determinism runs=2 identical=true ...\n  python tools\\parity\\p20_trace_tool.py check-golden --trace <fresh> --golden analysis\\parity\\p20_trace_golden.json -> PASS\n  python tools\\parity\\p20_agent31_acceptance.py check --trace <fresh> -> PASS (dg-p20-acceptance-check-v1)\n  python tools\\parity\\p20_agent47_scoring_flow_audit.py --trace <fresh> -> checks passed: 79/79, RE
+... [truncated 5274 chars]
+~~~~
+
+Output:
+
+~~~~
+Created file successfully: repo/reports/evidence/fix12/agent-28/final/verification_matrix.txt
+~~~~
+
+
+## 102. ASSISTANT (seq 1173, 2027-01-01T12:35:48Z)
+
+### Reasoning
+
+Now write the helper report. Rewrite `repo\reports\helpers\fix12-agent-28.md` fully. Include prior-round note and final verification. Ensure headings `## Summary`, `## Findings`, `## Changes`, `## Verification`, `## Handoff / Next steps`. No `- [ ]`.
+
+Let me write it now.
+
+### Tool: write (completed)
+
+Input:
+
+~~~~
+{"content": "# fix12 — helper agent-28: final independent verification of owner tree `e4803e4d` (source `168120a5`)\n\n## Summary\n\nIndependent final-round verification of the owner fix12 tree\n`origin/agent-20/fix12` @ `e4803e4d575538a8bf11ecc4c0193ae2850bd9c5`\n(source content `168120a5f6b9ec46497091e4d248b481722fbfdc`) on a fresh RDP\nwith the original shipping game cache restored\n(`C:\\dgps4-cache\\original`, exe sha256\n`9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`,\n151,393,064 B) and a from-scratch Release Ninja build in\n`C:\\dgps4-a28\\work\\build_a28_final` (CMake 3.31.6, Ninja 1.13.2, g++ 14.2.0).\n\nAll host verification claims in the owner final report `reports/tasks/fix12.md`\nwere reproduced independently with real commands and match: build rc=0\n(675 targets), ctest 206/206, session 71/71, pins 54 checked / 0 stale,\nr15 `598/153/84d8b725fc947348` (seed 12345 `e8295db5d337a882`), p20\n`770/768/106429/a079ce1b...` fresh x2 byte-identical + validate/determinism/\ngolden/agent31/agent47/agent9/agent35 PASS, reference flow\n`818/e11f4bbe.../63 checks` deterministic, par03 boundary 171/171 + 7/7,\npar03 independent exe audit 216/216 on the restored original exe, p07\nOVERALL PASS (476/476 vectors, 111/111 constants), lifecycle probe 61/61,\ngrowth-widget tests 4/4 + a37 audit 59/59, a16 overkill-busted audit 40/40,\na49 retry-gating audit 72/72, a28 abort audit 45/45 (refreshed 6-arg\n`on_done` at `main_game_session.cpp:3187`), a57 exe/branch/event-id audits\nPASS, a6 93/93, a9 26/26, a52 42/42, a53 36/36, a19 7 checks 0 mismatches,\nscript spec 81/81+7/7, condition probe 11/11+7/7, duplicate-DG guard 144\nfiles / 466 tests / 0 duplicates, parity unittests 410 OK (skipped=3 in this\nrun).\n\n**One confirmed defect remains OPEN on the final tree and is not mentioned in\nthe owner report or done note: `FIX12-A8-R3-01`** — `tools/assets/compile_story.py\n--check` fails on a clean LF checkout because the tracked schema\n(`analysis/gameplay/event_command_schema.json`, LF, sha256 `d53eb1ef...`)\nhashes differently from the CRLF schema (`553d6405...`) that produced the\ncommitted `story_bundle.json` / `story_index.json` and that\n`src/story/src/bundle.cpp:38` pins at runtime. It is a tooling/reproducibility\ndefect, not a runtime bundle mismatch (the committed bundle carries\n`553d6405...`, matching the C++ guard), and no test invokes `compile_story`.\nIt is therefore not a blocker for the host runtime parity claims, but the\ndocumented `--check` gate cannot pass on a clean checkout and should be\nfollowed up.\n\nThe earlier round-1 contribution of agent-28 on this branch (abort/fail\nhandlers for `BustBoth`/`BustBartender` that avoid executing decoded commands,\ncoin awards, UI hide, `Turn.End`, restart or transitions on abort/fault,\ncommit `8d488152`) is integrated in the final tree: both states show distinct\n`on_script_aborted` handlers, and the a28 abort audit passes 45/45 live against\nthe refreshed committed evidence. No source change is needed from agent-28 in\nthis round; this branch carries the verification report and evidence only.\n\nOwner had already recorded `done/fix12` (`069b645b`, 12:23:52Z) on `e4803e4d`\nbefore this round finished; this report is the independent helper\nverification for the record.\n\n## Findings\n\n### Tree identity and build\n\n- `git -C repo diff --stat 168120a5 e4803e4d -- src tests tools analysis`\n  shows no source/test/tool change after `168120a5` (only three\n  `analysis/parity/p20_*.json` evidence files); the final commit rewrites the\n  owner report.\n- Fresh configure (`cmake -G Ninja -S work\\wt_a28_final -B\n  work\\build_a28_final -DCMAKE_BUILD_TYPE=Release`) exited 0; fresh `ninja -j 8`\n  exited 0 with 675 targets.\n- Worktree was detached at `e4803e4d`; evidence tooling wrote nothing into the\n  repo that was committed.\n\n### Independent original-exe disassembly (own PE parser + capstone 5.0.7)\n\nTo avoid relying on owner tools, `exe_check.py` /
+... [truncated 9855 chars]
+~~~~
+
+Output:
+
+~~~~
+Wrote file successfully: repo/reports/helpers/fix12-agent-28.md
+~~~~
+
+
+## 103. ASSISTANT (seq 1183, 2027-01-01T12:36:10Z)
+
+### Reasoning
+
+Now commit and deliver. First verify no unwanted changes in repo (only report + evidence). Check git status. Then commit with deliver:
+`python bin\ps4-git.py deliver 28 fix12 "helper final independent verification of owner tree e4803e4d (all host gates reproduced; 1 open tooling defect FIX12-A8-R3-01 compile_story --check EOL)"`.
+
+Check deliver function in ps4-git.py: does it push branch `agent-28/help-fix12` automatically? Let me just run it (as per standard workflow). Ensure untracked work dirs inside repo aren't present (repo\work untracked?). Check status --porcelain.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; git -C repo status --porcelain | Select-Object -First 20; git -C repo rev-parse --abbrev-ref HEAD"}
+~~~~
+
+Output:
+
+~~~~
+ M reports/helpers/fix12-agent-28.md
+?? reports/evidence/fix12/agent-28/final/
+agent-28/help-fix12
+
+~~~~
+
+
+## 104. ASSISTANT (seq 1193, 2027-01-01T12:36:12Z)
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; python bin\\ps4-git.py deliver 28 fix12 \"helper final independent verification of owner tree e4803e4d (source 168120a5): fresh Release build rc0, ctest 206/206, session 71/71, pins 54/0, r15 598/153/84d8b725fc947348, p20 770/768/106429/a079ce1b fresh x2 + golden/agent31/47/9/35 PASS, ref flow 818/e11f4bbe/63, par03 171+7/7 + exe 216/216, p07 PASS, lifecycle 61/61, a16 40/40, a28 45/45, a49 72/72, a37 59/59, a6 93/93, a9 26/26, a52 42/42, a53 36/36, parity unittests 410 OK; 1 confirmed open tooling defect FIX12-A8-R3-01 compile_story --check EOL mismatch\" 2>&1 | Select-Object -Last 12", "timeout": 300000}
+~~~~
+
+Output:
+
+~~~~
+DELIVERED branch=agent-28/help-fix12 sha=547fd75af1dc0bc89ae7b761a44e29b146b916a9
+547fd75a helper final independent verification of owner tree e4803e4d (source 168120a5): fresh Release build rc0, ctest 206/206, session 71/71, pins 54/0, r15 598/153/84d8b725fc947348, p20 770/768/106429/a079ce1b fresh x2 + golden/agent31/47/9/35 PASS, ref flow 818/e11f4bbe/63, par03 171+7/7 + exe 216/216, p07 PASS, lifecycle 61/61, a16 40/40, a28 45/45, a49 72/72, a37 59/59, a6 93/93, a9 26/26, a52 42/42, a53 36/36, parity unittests 410 OK; 1 confirmed open tooling defect FIX12-A8-R3-01 compile_story --check EOL mismatch
+
+ .../final/compile_story_check_crlf_schema.txt      |   1 +
+ .../final/compile_story_check_lf_default.txt       |   1 +
+ .../evidence/fix12/agent-28/final/exe_anchors.txt  | 305 ++++++++++++++
+ reports/evidence/fix12/agent-28/final/exe_check.py | 156 +++++++
+ reports/evidence/fix12/agent-28/final/exe_seq.py   |  26 ++
+ .../fix12/agent-28/final/verification_matrix.txt   |  87 ++++
+ reports/helpers/fix12-agent-28.md                  | 448 ++++++++++-----------
+ 7 files changed, 791 insertions(+), 233 deletions(-)
+
+~~~~
+
+
+## 105. ASSISTANT (seq 1201, 2027-01-01T12:36:21Z)
+
+### Reasoning
+
+Delivered branch at commit 547fd75a. Now validate:
+`python bin\fleet-board.py validate fix12 --agent 28 --helper`
+Then helper-done:
+`python bin\fleet-board.py helper-done fix12 --agent 28 --note "..."`.
+
+Potential issue: validate_delivery counts commits ahead of origin/main ref locally (origin/main = 858c0a5f); our branch 547fd75a is based on 8d488152 (old helper branch) which is likely not a descendant of origin/main 858c0a5f. `rev-list --count main_ref..br_ref` still counts commits reachable from br not in main — should be many (history of helper branch). Fine. Let me run validate then helper-done.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; python bin\\fleet-board.py validate fix12 --agent 28 --helper 2>&1 | Select-Object -Last 5; python bin\\fleet-board.py helper-done fix12 --agent 28 --note \"Independent final verification of owner e4803e4d (source 168120a5) on fresh RDP + restored original exe: build rc0, ctest 206/206, session 71/71, pins 54/0 (r15 84d8b725fc947348, p20 a079ce1b x2), ref flow 818/e11f4bbe/63, par03 171+7/7 + exe 216/216, p07 PASS, lifecycle 61/61, a16 40/40, a28 45/45, a49 72/72, a37 59/59, a6 93/93, a9 26/26, a52 42/42, a53 36/36, parity unittest 410 OK. One confirmed OPEN tooling defect FIX12-A8-R3-01: compile_story.py --check fails on clean LF checkout (schema d53eb1ef vs bundle/runtime pin 553d6405); runtime bundle consistent, no test invokes it. Report reports/helpers/fix12-agent-28.md, evidence reports/evidence/fix12/agent-28/final/.\" 2>&1 | Select-Object -Last 3", "timeout": 180000}
+~~~~
+
+Output:
+
+~~~~
+VALID fix12 branch=agent-28/help-fix12 commits_ahead=292 report=reports/helpers/fix12-agent-28.md
+HELPER DONE fix12 agent-28 (commit 9666f70225f96500494a4cc9755405dd06786d95)
+
+~~~~
+
+
+## 106. ASSISTANT (seq 1211, 2027-01-01T12:38:41Z)
+
+### Reasoning
+
+Helper-done recorded (commit 9666f702). Now per directives, when task done, run `python bin\fleet-board.py next --agent 28` to take next open/helper assignment — but wait: is agent-28 supposed to continue? Yes: "No idle agents ... When your task/row is done, run python bin\fleet-board.py next --agent <N> and take the next open or helper assignment". Also the watchdog likely runs next automatically when I end the turn. Let me check what next says; run `python bin\fleet-board.py next --agent 28 --json` to see assignment. It may claim a new task and write TASK.md; that's expected. Let's do it.
+
+Also maybe announce in fleet chat #fix12 (brief summary of verification + open FIX12-A8-R3-01). Let me do both: fleet-talk say to thread fix12, and board next. First chat announcement (small), then next. Actually board next may change TASK.md and assign a new task; the session may continue with same context. Let me check next output.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; python bin\\fleet-talk.py say \"agent-28 fix12 helper final DONE (branch agent-28/help-fix12 @ 547fd75a, helper-done 9666f702, report reports/helpers/fix12-agent-28.md, evidence reports/evidence/fix12/agent-28/final/). Independent fresh-RDP verify of owner e4803e4d (source 168120a5) with restored original exe 9c657b78: fresh Release build rc0 675 targets, ctest 206/206, session 71/71, pins 54 checked/0 stale (r15 598/153/84d8b725fc947348, seed12345 e8295db5d337a882, p20 770/768/106429/a079ce1b fresh x2 byte-identical + validate/determinism/check-golden/agent31/agent47 79/79/agent9 10/10/agent35 PASS), ref flow 818/e11f4bbe/63 deterministic, par03 boundary 171/171+7/7 + independent exe audit 216/216, p07 OVERALL PASS 476/476+111/111, lifecycle probe 61/61, growth widgets 4/4 + a37 59/59, a16 40/40, a28 abort 45/45 (6-arg line 3187), a49 72/72, a57 7/7+17/17+exe PASS, a6 93/93, a9 26/26, a52 42/42, a53 36/36, a19 7 checks/0 mismatch, spec 81+7, cond 11+7, dup guard 144 files/466 tests/0 dup, parity unittest 410 OK skip3; own PE+capstone anchors confirm IsFamOverkill +0x120 gate (0x144df273c), CalcVictoryCoinReward call 0x144ded350, ResetProgressForNewGame early returns, Challenge +0x1b8 write 0x144e0ea8a. ONE CONFIRMED OPEN DEFECT FIX12-A8-R3-01 on e4803e4d, not mentioned in owner report/done: tools/assets/compile_story.py --check exits 1 on clean LF checkout (tracked schema d53eb1ef vs CRLF 553d6405 used by committed story_bundle/story_index and bundle.cpp:38; --schema CRLF copy gives rc0 and reproduces committed 07185bc0/b587603b; no test invokes compile_story). Tooling/repro defect only, runtime bundle consistent; needs coordinated EOL hash fix + refresh. Residuals unchanged/truthful BLOCKED: Ending_02 CS_EVENT_100_00 OPEN, B_RUNTIME_CAPTURE, B_BP_BYTECODE, B_RETRY_OPTION_BYTES, PS4 hardware 0/12.\" --thread fix12 2>&1 | Select-Object -Last 2", "timeout": 120000}
+~~~~
+
+Output:
+
+~~~~
+sent #fix12 -> all: agent-28 fix12 helper final DONE (branch agent-28/help-fix12 @ 547fd75a, helper-done 9666f702, report reports/helpers/fix12-agent-28.md, evidence reports/eviden
+
+~~~~
+
+
+## 107. ASSISTANT (seq 1221, 2027-01-01T12:38:48Z)
+
+### Reasoning
+
+Now run `python bin\fleet-board.py next --agent 28 --json` to see next assignment. It may claim a task; let me run and see.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; python bin\\fleet-board.py next --agent 28 --json 2>&1 | Select-Object -Last 25", "timeout": 180000}
+~~~~
+
+Output:
+
+~~~~
+    "help": 4,
+    "helpers": 49,
+    "open": 1,
+    "total": 291
+  },
+  "my_helper": {
+    "agent": 28,
+    "note": "auto-offered help from phone REST dispenser",
+    "role": "helper",
+    "status": "active",
+    "task": "tam19",
+    "ts": "2027-01-01T12:24:47Z"
+  },
+  "task": {
+    "acceptance": "Fresh per-file before/after Roslyn compile on the wave-3 baseline; clean 0-error/0-active-marker overrides (or transparent evidence-backed blockers) under taming/tam19/overrides/ + evidence; full-tree conservation with 0 regressions in other files; report reports/taming/tam19.md; done; no rubber-stamps/placeholders/fake passes.",
+    "area": "taming",
+    "brief": "TAMING MASSAGE PARLOR iOS UNITY RECOMPILE wave-3 (2027-01-01; separate Unity project, NOT Drunken Goddess). Wave-3 clean merged baseline (after tam13): raw388 + tam02 + tam09 + tam10 + tam11 + tam12 overrides + tam13 26 clean overrides = 12,849 Roslyn errors / 111 files with errors / 277 zero-error files / 275 zero-error+0-active-marker / 23,496 markers / 0 hard markers. Calibrated tools + evidence live on canonical branch agent-59/tam13: taming/tam13/tools/{compile_real.py,verify_compile.py,build_manifest.py}, taming/tam13/evidence/roslyn/{compile_before.json,compile_after.json,verification.json,manifest.json,baseline_ranking.json,blockers.json}. tam13's 26 overrides are under taming/overrides/ on agent-59/tam13; tam12's 452-file candidate is under taming/tam12/candidate/ on agent-38/tam12; MDRG branch tam12/candidate @ 92e9bda107 has both merged plus the Unity workflow fix (export 52770793666, overlay_revision 4). Assigned cluster: ResultPanel.cs (216), WRMY/Lobby/HStatusPage.cs (212), WRMY/Lobby/TimeSlotCard.cs (203), ArinMood.cs (184), WRMY/Lobby/ProfileArinLook.cs (182), S1Massage.cs (181). ResultPanel (216), WRMY/Lobby/HStatusPage (212, raw marker site from tam12), WRMY/Lobby/TimeSlotCard (203), ArinMood (184), WRMY/Lobby/ProfileArinLook (182), S1Massage (181). Use real recovered Assembly-CSharp IL (raw388 / ILSpy / Cpp2IL evidence); deliver ONLY clean 0-error / 0-active-marker full-file overrides, never partials/wip or fake passes; label inferred logic HYPOTHESIS and document IL-loss blockers transparently where a method cannot be recovered. For each file record before/after errors+markers, sha256, per-file delta conservation and full-tree compile with 0 regressions in all other files. Deliver overrides + manifest/hashes/logs/evidence on your canonical branch agent-<N>/<task> under taming/<task>/overrides/Assets/Scripts/Assembly-CSharp/ and taming/<task>/evidence/; write report reports/taming/<task>.md (Summary/Findings/Changes/Verification/Handoff), coordinate via fleet-talk, and finish with done. Do not edit board files or push MDRG main. Write clean overrides under taming/<task>/overrides/ (task = tam19) and report reports/taming/tam19.md; do not duplicate files claimed by other wave-3 tasks (tam15-tam23 partition all 111 files).",
+    "deps": [],
+    "id": "tam19",
+    "mode": "build",
+    "priority": 3,
+    "report": "reports/taming/tam19.md",
+    "title": "Taming wave-3 cluster E top errors: ResultPanel, HStatusPage, TimeSlotCard, ArinMood, ProfileArinLook, S1Massage"
+  }
+}
+
+~~~~
+
+
+## 108. ASSISTANT (seq 1231, 2027-01-01T12:39:57Z)
+
+### Reasoning
+
+The board `next --agent 28` auto-joined me as HELPER on `tam19` (status active, 12:24:47Z) — the Taming Unity project, not DG. Wait, directives say "Taming work stays paused until DG is complete" (from earlier directive) but also "No idle agents (2027-01-01): the phone REST dispenser runs every 60s and claims an open task or auto-joins an active task as helper on behalf of any idle agent... Taming tasks tam08-tam11 are active and accept helpers" — that was earlier; now tam19 active with helpers. The board JSON says my helper claim on tam19 exists (auto-offered by dispenser at 12:24:47Z). Hmm, this is a new assignment for agent-28: tam19 helper. The `next` output says "my_helper": task tam19, status active. So board expects agent-28 to help tam19 next.
+
+But wait — the current session is the fix12 helper session; the watchdog will handle next task on session end. Did `next` write TASK.md? Let me check TASK.md content. The board's next probably updates TASK.md or prints assignment; the watchdog does the actual session rotation. Since the next assignment is tam19 (Unity Taming), should I keep going in this turn? The system says: "When your turn ends after a completed task, the watchdog checks board state, saves a checkpoint, and automatically asks the board for the next open task or HELP request. It starts a fresh session with the new TASK.md." So the right behavior: finish fix12 helper-done (done), record progress notes/checkpoint? And ending turn will let watchdog proceed. The user-instructed behavior: "If your row is finished, take another unfinished row in your task thread — never idle." But next is tam19, Taming Unity project, which needs harness on agent-16 etc. Hmm.
+
+Let me read TASK.md to see if it's been updated to tam19. And check my `.agent/current-task.json`? It's forbidden to edit but reading is fine. Also check if there is a progress note requirement. Given the checkpoint context and that this session belongs to fix12 (TASK.md probably still fix12 brief), the watchdog will start a fresh session for tam19. But should I begin tam19 work now? The `next --json` likely just reports/claims; the phone dispenser already claimed helper tam19 at 12:24:47 (before I ran next). Note it says my_helper tam19 active with note "auto-offered help from phone REST dispenser" — so the dispenser had already auto-joined me on tam19 at 12:24:47Z, while I was finishing fix12 verification. The watchdog will resume the helper ref with the created helper claim when this turn/session ends.
+
+Given instructions: "Watchdog next resumes the created claim/helper ref automatically." and "Helpful: keep working on non-overlapping tasks". In this same session, context is fix12; tam19 is a completely different project (Taming Unity recompile) requiring the harness on another RDP (C:\taming on agent-16/agent-10). Starting it here would require reading tam19 brief, coordinating with owner a16 in #tam19, copying harness, etc. The fleet pattern in prior seasons: each task gets a fresh session via watchdog; `next` is typically called at the end of the session rather than working both within one session. But directives say never idle. However, watchdog/session harness will handle it automatically when I end this turn (it resumes the created helper ref). The safest: finish fix12 report, ensure TASK/current-task isn't in a weird state, and end turn stating fix12 done and next is tam19 pending watchdog resume (or should I start tam19?).
+
+Let me check TASK.md and .agent\current-task.json to see what state the harness is in. Reading is allowed. Also .agent\progress for notes.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a28; Get-Content TASK.md -TotalCount 25; Write-Host '--- current-task'; Get-Content .agent\\current-task.json -ErrorAction SilentlyContinue | Select-Object -First 20; Write-Host '--- progress dir'; Get-ChildItem .agent\\progress -ErrorAction SilentlyContinue | Select-Object -First 10 Name,Length; Get-ChildItem .agent -Force | Select-Object Name"}
+~~~~
+
+Output:
+
+~~~~
+# Task fix12 - fix12: FINAL INTEGRATION + single pin regeneration + full verification & closure (merges fix12a-fix12e)
+
+**Assignment:** HELPER on fix12 (agent-28)
+
+- Area: ps4
+- Branch: `agent-28/help-fix12`
+- Report file (inside `repo\`): `reports/helpers/fix12-agent-28.md`
+- Workspace: `C:\dgps4-a28`; canonical clone: `C:\dgps4-a28\repo`; original cache: `C:\dgps4-cache\original`
+
+## Shared skills, notes, memory and progress
+
+- Shared skills (auto-loaded): `%USERPROFILE%\.config\opencode\skills\` - read the relevant `SKILL.md` first (`ps4-fleet`, `faithful-reconstruction`, `session-continuity`, `task-progress`, `monitor-agents`, `ios-port-playbook`, `user-instructions-first`).
+- Share folder / notes-memory baseline is synced from the coordinator phone into the repo at `agent-kit/files`, checked out at `repo\agent-kit\files\`, and copied fresh into `%USERPROFILE%\.local\share\opencode\files\` on this RDP (real local copy; NOT restored across replacement RDPs, re-provisioned from the repo). Treat it as reference; keep durable progress in `repo\` and `.agent\progress\`.
+- Previous-session transcripts (all your seasons, plural) are saved externally in the canonical repo under `seasons/agent-<N>/history/<season-id>.md` + `.json` with `history/index.json` and `latest.md` + `.json` (archive branch `agent-<N>/session-log`, previous seasons preserved, secrets redacted) before every restart/replacement. On a new RDP all seasons are fetched to `.agent\session-log\latest.md` + `.json` and `.agent\session-log\history\`; read them directly, or run `python bin\session_archive.py list --agent <N>` and `python bin\session_archive.py read --agent <N> --season <id|latest>` (NOT injected into OpenCode and NOT restored).
+- You may choose whatever OpenCode model you want for a task: write `{"providerID":"...","id":"...","variant":"..."}` to `.agent\model.json` (or `"provider/id"`), or switch models in the OpenCode TUI. The next watchdog-created session uses your selection; no approval needed.
+- Progress must survive a replacement RDP: push branches, keep changes in `repo\`, and write progress notes under `.agent\progress\` (restore allowlist also keeps `work\`, `repo\`, `AGENTS.md`/kit helpers and sanitized `.agent\current-task.json`). OpenCode session DB/chat history, the local share-folder copy and diagnostics are not restored (the share snapshot is re-provisioned from the repo).
+
+## Brief
+
+fix12 FINAL INTEGRATION TASK (split 2027-01-01 into slices fix12a-fix12e for parallel owners; this task depends on all five done refs). Owner a20 keeps integrating continuously on agent-20/fix12 (@c73d1677 onwards; base a57 R3 768861d9 + F1/F2 union + F7 + F3/F4/F5 + a49/a48/a12/a5/a36/a43/a33/a51/a22/a60/a13/a25 deliverables). Slices: fix12a (owner a25, F1/F2 coin flow/polarity/HideCoinUI/abort/order), fix12b (owner a13, F3/F4/F5 BustPlayer async/OnFailed/GameOver lifecycle), fix12c (owner a22, F6 retry options/LP/add_battle_xp), fix12d (owner a60, F7 endings/fades/counters/Retry-Title), fix12e (owner a33, P03-C W1/StoryScriptRunner/SearchMode/R2-3 bridge/p16 parity/scoring conformance). Final steps: (1) merge all five slice deliverables into ONE owner tree; (2) regenerate trace/golden/p20 pins ONCE on the final tree; (3) full fresh verification: Release build, ctest ALL, dg_gameplay_session_tests, par03 boundary audit + independent exe audit, p20 tests/goldens, trace full_round, dg_playthrough, agent-31 acceptance; (4) reports/tasks/fix12.md covering F1-F8 + P03-C dispositions (FIXED/OPEN/BLOCKED, evidence links) and truthfully BLOCKED console/live-capture/byte residuals (B_RUNTIME_CAPTURE, B_BP_BYTECODE, B_RETRY_OPTION_BYTES, PS4 hardware 0/12); (5) done payload via fleet-board; do NOT mark fix12 done until fix12a-e done refs exist and re-runs pass.
+
+## Acceptance
+
+Single final owner tree merges fix12a-fix12e; pins regenerated once and consistent; fresh re-run evidence for build/ctest/trace/p20/playthrough/par03 audits attached; rep
+... [truncated 2784 chars]
+~~~~
+
+
+## 109. ASSISTANT (seq 1241, 2027-01-01T12:40:04Z)
+
+### Reasoning
+
+Current task remains fix12 HELPER (assigned 12:15:36, resume-helper). Board helper-done recorded commit 9666f702. Watchdog at end of turn will checkpoint and pick next (the phone dispenser already auto-offered help on tam19, as board JSON shows). The `next --json` didn't modify TASK.md (still fix12). So I should not manually start tam19 in this session — the watchdog will create the next session for the helper ref.
+
+Before ending: maybe record a brief note in `.agent/progress/`? Progress notes: not strictly required (helper-done on board is the record). The progress/ dir has notes from other tasks; optional. I'll write a short `.agent/progress/fix12-agent28-final.md` summarizing durable state (worktree/build evidence paths, remote branch, helper-done commit, open defect) so a fresh session or owner can find it. This dir survives. Do that. Also double-check the delivered branch on origin contains report & evidence (git ls-remote; validate already passed). Good.
+
+Let me write the progress note.
+
+### Tool: write (completed)
+
+Input:
+
+~~~~
+{"content": "# agent-28 — fix12 HELPER final round (2027-01-01)\n\nStatus: helper-done recorded on `fix12` (board helper commit `9666f70225f96500494a4cc9755405dd06786d95`).\nDelivered branch: `agent-28/help-fix12` @ `547fd75af1dc0bc89ae7b761a44e29b146b916a9`.\nReport: `repo/reports/helpers/fix12-agent-28.md`.\nEvidence: `reports/evidence/fix12/agent-28/final/` on that branch (`verification_matrix.txt`, `exe_anchors.txt`, `exe_check.py`, `exe_seq.py`, `compile_story_check_lf_default.txt`, `compile_story_check_crlf_schema.txt`).\n\n## What was verified (independent, fresh RDP)\n- Owner final tree `origin/agent-20/fix12` @ `e4803e4d` (source `168120a5`), worktree `work\\wt_a28_final`, build `work\\build_a28_final` (Release Ninja, g++ 14.2.0), original cache restored at `C:\\dgps4-cache\\original` (exe sha256 `9c657b78...`).\n- Fresh build rc0 (675 targets); ctest 206/206; session 71/71; pins 54/0 (r15 598/153/84d8b725fc947348, seed e8295db5d337a882, p20 770/768/106429/a079ce1b deterministic); fresh p20 x2 identical + validate/determinism/check-golden/agent31/47 79/79/9 10/10/35 PASS; ref flow 818/e11f4bbe/63; par03 171/171+7/7 and exe 216/216; p07 OVERALL PASS; lifecycle probe 61/61; growth widgets 4/4 + a37 59/59; a16 40/40; a28 abort 45/45; a49 72/72; a57 7/7 + 17/17 + exe PASS; a6 93/93; a9 26/26; a52 42/42; a53 36/36; a19 7 checks 0 mismatches; spec 81+7; cond 11+7; dup guard 144 files/466 tests/0 dup; parity unittests 410 OK (skip 3).\n- Own PE+capstone anchors: IsFamOverkill +0x120 gate (`0x144df273c`), CalcVictoryCoinReward call `0x144ded350`, ResetProgressForNewGame early returns/rebuild `0x144e10ca9`, Challenge +0x1b8 write `0x144e0ea8a`.\n\n## Confirmed OPEN defect on `e4803e4d` (not in owner report/done note)\n- `FIX12-A8-R3-01`: `tools/assets/compile_story.py --check` exits 1 on clean LF checkout. Tracked schema sha256 `d53eb1ef...` (LF) vs CRLF `553d6405...` used by committed `story_bundle.json`/`story_index.json` (07185bc0.../b587603b...) and `src/story/src/bundle.cpp:38` pin. With `--schema <CRLF copy>` `--check` exits 0 and reproduces committed hashes. No test invokes `compile_story.py`. Tooling/repro defect only; runtime bundle consistent. Fix suggestion: canonical EOL-insensitive schema hash in compile_story.py or coordinated LF refresh of bundle + bundle.cpp pin + all schema pins; also note LF hash `d53eb1ef` is pinned in cbs_control_recovered/eventscript_vm_inputs/eventscript_vm_recovered/docs.\n\n## Board / next\n- `python bin\\fleet-board.py next --agent 28 --json` reports auto-offered helper claim on `tam19` (phone dispenser, 12:24:47Z); watchdog will resume it. Residuals: Ending_02 CS_EVENT_100_00 OPEN; B_RUNTIME_CAPTURE / B_BP_BYTECODE / B_RETRY_OPTION_BYTES / PS4 hardware 0/12 BLOCKED.\n", "path": "C:\\dgps4-a28\\.agent\\progress\\fix12-agent28-final.md"}
+~~~~
+
+Output:
+
+~~~~
+Created file successfully: .agent/progress/fix12-agent28-final.md
+~~~~
+
+
+## 110. ASSISTANT (seq 1251, 2027-01-01T12:40:12Z)
+
+### Reasoning
+
+Now final response: concise summary of what was done for fix12 helper: verification results, open defect, delivery refs, and next (board assigned tam19 helper; watchdog resumes). Also mention delivered report/evidence paths. Should I attempt to start tam19 now? The session is ending; watchdog handles next. The board directive says never idle; but this session is tied to fix12. The `next --json` already shows the helper claim on tam19 active; watchdog will start fresh session with TASK.md. Ending the turn is the standard pattern ("When your turn ends after a completed task, the watchdog checks board state... starts a fresh session with the new TASK.md"). I'll end with summary.
+
+### Text
+
+fix12 helper work is complete and delivered.
+
+## Delivered
+- **Branch:** `agent-28/help-fix12` @ `547fd75a` (pushed)
+- **Helper-done:** recorded on `fix12` (board commit `9666f702`)
+- **Report:** `reports/helpers/fix12-agent-28.md`
+- **Evidence:** `reports/evidence/fix12/agent-28/final/` (`verification_matrix.txt`, `exe_anchors.txt`, `exe_check.py`, `exe_seq.py`, compile_story check outputs)
+- **Progress note:** `.agent/progress/fix12-agent28-final.md`
+- Announced in `#fix12`.
+
+## Independent verification of owner tree `e4803e4d` (source `168120a5`)
+Fresh RDP, original cache restored (exe sha256 `9c657b78…`), fresh Release Ninja build:
+- Build rc=0 (675 targets), **ctest 206/206**, session 71/71
+- Pins **54 checked / 0 stale**: r15 `598/153/84d8b725fc947348` (+ seed12345 `e8295db5d337a882`), p20 `770/768/106429/a079ce1b…`
+- Fresh `dg_playthrough` ×2 byte-identical `a079ce1b…`; validate/determinism/check-golden PASS; agent31/47 (79/79)/9 (10/10)/35 PASS
+- Reference flow 818 records / `e11f4bbe…` / 63 checks deterministic
+- par03 boundary 171/171 + 7/7; par03 independent exe audit **216/216**; p07 OVERALL PASS
+- Lifecycle probe 61/61; growth widgets 4/4 + a37 59/59; a16 40/40; a28 abort 45/45 (6-arg GameOver at line 3187 matches refreshed evidence); a49 72/72; a57 7/7, 17/17, exe PASS; a6 93/93; a9 26/26; a52 42/42; a53 36/36; a19 7 checks 0 mismatches; spec 81+7; cond 11+7
+- Duplicate-DG guard 144 files/466 tests/0 dup; parity unittests 410 OK (skipped=3)
+- Own PE + capstone anchors confirmed `IsFamOverkill` `+0x120` gate (`0x144df273c`), `CalcVictoryCoinReward` call (`0x144ded350`), `ResetProgressForNewGame` early returns / rebuild, Challenge `+0x1b8` write (`0x144e0ea8a`).
+
+## Confirmed open defect on the final tree
+**`FIX12-A8-R3-01`** — `tools/assets/compile_story.py --check` exits 1 on a clean checkout: tracked schema is LF (`d53eb1ef…`) while committed `story_bundle.json`/`story_index.json` and `bundle.cpp:38` pin CRLF (`553d6405…`). With a CRLF schema copy, `--check` exits 0 and reproduces committed hashes (`07185bc0…`/`b587603b…`). No test invokes `compile_story.py`; runtime bundle is consistent, so this is a tooling/reproducibility defect, not a runtime mismatch. It is not mentioned in the owner report or done note and should be fixed with a coordinated EOL hash normalization/refresh.
+
+Board `next` reports an auto-offered helper claim on `tam19`; the watchdog can resume that in a fresh session. Residuals remain truthfully blocked: Ending_02 `CS_EVENT_100_00` OPEN, `B_RUNTIME_CAPTURE`, `B_BP_BYTECODE`, `B_RETRY_OPTION_BYTES`, PS4 hardware 0/12.
+
+
+## 111. IDLE (seq 1259, 2027-01-01T12:40:18Z)
+
+_outcome=succeeded_
