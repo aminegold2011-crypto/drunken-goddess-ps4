@@ -1,0 +1,9 @@
+head=d5f5df9b
+command: .\work\build-fix12d\bin\dg_playthrough.exe --repo-root C:\dgps4-a60\repo --out work\final-playN --save-dir work\final-playN\save (N=1,2)
+
+ok=1 records=769 body_records=767 final_tick=2795 final_screen=load sha256=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7 trace=work\final-play1/trace.jsonl
+ok=1 records=769 body_records=767 final_tick=2795 final_screen=load sha256=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7 trace=work\final-play2/trace.jsonl
+
+trace.jsonl bytes=106311 each
+sha256 play1=A419BBC5C4E0046E30C4CAB21078041A25FC5AF0B9642301750FFC682F8E8DD7
+sha256 play2=A419BBC5C4E0046E30C4CAB21078041A25FC5AF0B9642301750FFC682F8E8DD7

@@ -1740,9 +1740,11 @@ DG_TEST(r15_ending_family_flows) {
         // GA_MainGameState_GameOver transition (no T28 "to=GameOver" row, no
         // GameOver enter/growth_transition, no second CS_Battle_GameOver).
         Rig rig;
-        rig.session.enter_ending(rig.machine, 1);
-        DG_CHECK(trace_has(rig.ctx(), "ending_trigger", "Ending",
-                           "ending_id=1 -> Ending_01 T29 blocked_reclassified"));
+        rig.session.enter_state(rig.machine, StateIndex::Ending_01);
+        // fix12d requirement (4): the legacy T29 enter_ending hook is removed;
+        // entering the ending state does not emit an ending_trigger/T29 row.
+        DG_CHECK(!trace_has(rig.ctx(), "ending_trigger", "Ending",
+                            "T29 blocked_reclassified"));
         rig.step();
         const SessionContext& ctx = rig.ctx();
         DG_CHECK_EQ(top_name(rig), std::string("Ending_01"));
@@ -1799,7 +1801,7 @@ DG_TEST(r15_ending_family_flows) {
         // Ending_02 is CDO-only (Q2): same widget family, Ending ID 2,
         // message falls back to "Ending ID 2", no GameOver transition either.
         Rig rig;
-        rig.session.enter_ending(rig.machine, 2);
+        rig.session.enter_state(rig.machine, StateIndex::Ending_02);
         rig.step();
         const SessionContext& ctx = rig.ctx();
         DG_CHECK_EQ(top_name(rig), std::string("Ending_02"));
@@ -1839,7 +1841,7 @@ DG_TEST(r15_ending_family_flows) {
     {
         // Unknown ending id -> Ending template, no successor (terminal).
         Rig rig;
-        rig.session.enter_ending(rig.machine, 99);
+        rig.session.enter_state(rig.machine, StateIndex::Ending);
         rig.step();
         const SessionContext& ctx = rig.ctx();
         DG_CHECK_EQ(top_name(rig), std::string("Ending"));
@@ -1848,8 +1850,7 @@ DG_TEST(r15_ending_family_flows) {
         DG_CHECK_EQ(ctx.last_ending_id, -1);
         DG_CHECK(ctx.ending_message.empty());
         DG_CHECK(rig.progress->achieved_endings().empty());
-        DG_CHECK(trace_has(ctx, "ending_trigger", "Ending",
-                           "ending_id=99 -> Ending T29 blocked_reclassified"));
+        DG_CHECK(!trace_has(ctx, "ending_trigger", "Ending"));
         DG_CHECK(trace_has(ctx, "enter", "Ending"));
         DG_CHECK(trace_has(ctx, "ending_template", "Ending",
                            "Ending ID=-1 GetDisplayText formats Name/ID; "
@@ -2637,5 +2638,154 @@ DG_TEST(fix12_f5_gameover_deferred_completion_pause_window) {
         DG_CHECK_EQ(trace_count(ctx, "finish_update", "GameOver"), 1);
         DG_CHECK_EQ(trace_count(ctx, "choice_dialog", "GameOver"), 1);
         DG_CHECK_EQ(rig.progress->save_count(), 1);
+
+DG_TEST(fix12_f7_ending_wb_gameover_retry_title_navigation) {
+    {
+        // Ending_01 shows WB_GameOver directly without a GameOver state
+        // transition (fix12 F7). The widget's On Retry/On Title handlers
+        // (WB_GameOver UMG bytecode 3956/4116) must stay live: G10 fade ->
+        // reset -> save -> bStartNewGame -> OpenLevel(LV_Sandbox_MainGame).
+        Rig rig;
+        rig.progress->set_lp(1);
+        rig.progress->set_run_alcohol_consumed(4);
+        DG_CHECK(rig.progress->mark_fam_won());
+        rig.session.enter_state(rig.machine, StateIndex::Ending_01);
+        rig.step();
+        DG_CHECK_EQ(top_name(rig), std::string("Ending_01"));
+        DG_CHECK_EQ(rig.progress->save_count(), 0);
+        rig.push(session_events::kGameOverRetry);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(0));
+        DG_CHECK(ctx.level_exited);
+        DG_CHECK(rig.progress->b_start_new_game());
+        DG_CHECK_EQ(rig.progress->get_lp(), 3);
+        DG_CHECK_EQ(rig.progress->get_run_alcohol_consumed(), 0);
+        DG_CHECK_EQ(rig.progress->reset_count(), 1);
+        DG_CHECK_EQ(rig.progress->save_count(), 1);
+        DG_CHECK(trace_has(ctx, "gameover_retry", "Ending_01",
+                           "On Retry WB_Choise right button fade_out_delay=0.600000"));
+        DG_CHECK(trace_has(ctx, "reset_progress_for_new_game", "Ending_01",
+                           "K[40] @1252 lp=3"));
+        DG_CHECK(trace_has(ctx, "async_save_data", "Ending_01",
+                           "K[42] @1324 AsyncSaveData"));
+        DG_CHECK(trace_has(ctx, "set_b_start_new_game", "Ending_01",
+                           "value=true K[44]-K[45] Not_PreBool(bChallengeChoiceOnly)"));
+        DG_CHECK(trace_has(ctx, "transition", "Ending_01",
+                           "to=LV_Sandbox_MainGame G10 options=From=NewGame?"));
+        DG_CHECK_EQ(rig.navigation->requests().size(), static_cast<std::size_t>(1));
+        if (!rig.navigation->requests().empty()) {
+            const MemoryMapNavigationService::Request& req =
+                rig.navigation->requests()[0];
+            DG_CHECK_EQ(req.map_path,
+                        std::string("/Game/Bacchus/Maps/Sandbox/MainGame/"
+                                    "LV_Sandbox_MainGame"));
+            DG_CHECK(req.absolute);
+            DG_CHECK_EQ(req.options, std::string("From=NewGame?"));
+        }
+        DG_CHECK(rig.presentation->has("camera_fade", "0.60"));
+        // F7 + F2 polarity interaction: Retry's ResetProgressForNewGame clears
+        // bFamWon (+0x1b8, original 0x144e106f0), so the first win of the next
+        // run selects CS_EVENT_010_00 again (MarkFamWon 0->1 returns true,
+        // SwitchValue @4546), not CS_Battle_Win.
+        DG_CHECK(!rig.progress->fam_won());
+        {
+            SessionDependencies next_deps;
+            next_deps.progress = rig.progress;
+            Rig next_rig(std::move(next_deps), false);
+            next_rig.progress->set_coin(5);
+            next_rig.ctx().active_fam_rule_id = 1;
+            next_rig.ctx().has_miser_soul = false;
+            next_rig.ctx().battle_alcohol_score = 120;
+            next_rig.ctx().overkill_excess = 112;
+            next_rig.enter(StateIndex::BustBartender);
+            DG_CHECK_EQ(next_rig.scripts->calls().size(), static_cast<std::size_t>(1));
+            if (!next_rig.scripts->calls().empty()) {
+                DG_CHECK_EQ(next_rig.scripts->calls().front().script,
+                            std::string("CS_EVENT_010_00"));
+                DG_CHECK(next_rig.scripts->calls().front().async);
+            }
+            DG_CHECK(!next_rig.scripts->has_call("CS_Battle_Win"));
+            DG_CHECK(next_rig.progress->fam_won());
+            DG_CHECK(trace_has(next_rig.ctx(), "script_select", "BustBartender",
+                               "MarkFamWon=true -> CS_EVENT_010_00 (SwitchValue @4546)"));
+        }
+    }
+    {
+        // Ending_01 On Title (G11): fade, navigation to Boot, clear, no reset/save.
+        Rig rig;
+        rig.progress->set_lp(1);
+        DG_CHECK(rig.progress->mark_fam_won());
+        rig.session.enter_state(rig.machine, StateIndex::Ending_01);
+        rig.step();
+        rig.push(session_events::kGameOverTitle);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(0));
+        DG_CHECK(ctx.level_exited);
+        DG_CHECK_EQ(rig.progress->reset_count(), 0);
+        DG_CHECK_EQ(rig.progress->save_count(), 0);
+        DG_CHECK_EQ(rig.progress->get_lp(), 1);
+        DG_CHECK(!rig.progress->b_start_new_game());
+        DG_CHECK(trace_has(ctx, "gameover_title", "Ending_01",
+                           "On Title WB_Choise left button fade_out_delay=0.600000"));
+        DG_CHECK(trace_has(ctx, "transition", "Ending_01",
+                           "to=Boot G11 options=From=Menu?"));
+        DG_CHECK(!trace_has(ctx, "gameover_retry", "Ending_01"));
+        DG_CHECK_EQ(rig.navigation->requests().size(), static_cast<std::size_t>(1));
+        if (!rig.navigation->requests().empty()) {
+            const MemoryMapNavigationService::Request& req =
+                rig.navigation->requests()[0];
+            DG_CHECK_EQ(req.map_path, std::string("/Game/Bacchus/Maps/Boot.Boot"));
+            DG_CHECK(req.absolute);
+            DG_CHECK_EQ(req.options, std::string("From=Menu?"));
+        }
+        DG_CHECK(rig.presentation->has("camera_fade", "0.60"));
+        // On Title (G11) opens Boot From=Menu? without ResetProgressForNewGame
+        // (original @4116/@1710/@1593), so bFamWon stays true and a later win
+        // keeps the repeat-win polarity (MarkFamWon false -> CS_Battle_Win).
+        DG_CHECK(rig.progress->fam_won());
+        {
+            SessionDependencies next_deps;
+            next_deps.progress = rig.progress;
+            Rig next_rig(std::move(next_deps), false);
+            next_rig.progress->set_coin(5);
+            next_rig.ctx().active_fam_rule_id = 1;
+            next_rig.ctx().has_miser_soul = false;
+            next_rig.ctx().battle_alcohol_score = 120;
+            next_rig.ctx().overkill_excess = 112;
+            next_rig.enter(StateIndex::BustBartender);
+            DG_CHECK_EQ(next_rig.scripts->calls().size(), static_cast<std::size_t>(1));
+            if (!next_rig.scripts->calls().empty()) {
+                DG_CHECK_EQ(next_rig.scripts->calls().front().script,
+                            std::string("CS_Battle_Win"));
+                DG_CHECK(next_rig.scripts->calls().front().async);
+            }
+            DG_CHECK(!next_rig.scripts->has_call("CS_EVENT_010_00"));
+            DG_CHECK(next_rig.progress->fam_won());
+            DG_CHECK(trace_has(next_rig.ctx(), "script_select", "BustBartender",
+                               "MarkFamWon=false -> CS_Battle_Win (SwitchValue @4546)"));
+        }
+    }
+    {
+        // Ending_02 inherits the WB_GameOver widget flow (Q2 hypothesis) and
+        // must route the same widget events.
+        Rig rig;
+        DG_CHECK(rig.progress->mark_fam_won());
+        rig.session.enter_state(rig.machine, StateIndex::Ending_02);
+        rig.step();
+        DG_CHECK_EQ(top_name(rig), std::string("Ending_02"));
+        rig.push(session_events::kGameOverRetry);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(0));
+        DG_CHECK(ctx.level_exited);
+        DG_CHECK(!rig.progress->fam_won());
+        DG_CHECK_EQ(rig.progress->reset_count(), 1);
+        DG_CHECK(trace_has(ctx, "gameover_retry", "Ending_02",
+                           "On Retry WB_Choise right button fade_out_delay=0.600000"));
+        DG_CHECK(trace_has(ctx, "transition", "Ending_02",
+                           "to=LV_Sandbox_MainGame G10 options=From=NewGame?"));
+        DG_CHECK_EQ(rig.navigation->requests().size(), static_cast<std::size_t>(1));
     }
 }
