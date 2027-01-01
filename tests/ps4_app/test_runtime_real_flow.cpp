@@ -370,22 +370,19 @@ int main() {
   const dg::gameplay::session::ScenarioResult round_again =
       dg::gameplay::session::run_full_round_scenario();
   CHECK_STR(round.name, std::string("full_round"));
-  CHECK(round.ticks == 32);
-  // p95 merged golden + fix12 (p20 recovered bar rules/state machine + p86
-  // scoring + p87 level runtime + fix12 P03-C overkill wiring + F1/F2 result
-  // flow with corrected MarkFamWon polarity and default bIsRecoverCoinFlip
-  // gate): 576 trace entries, 32 ticks, hash 3a80607ffc002bcb. fix12 F1/F2
-  // rebuilds T26/T27 from the original
-  // Kismet and decoded scripts (+9 rows vs the 568-entry pre-F1/F2 trace:
-  // single async CS_EVENT_010_00 on the fresh first win at T26, decoded result
-  // commands, Delay(3.0)/Out Coin UI/Turn.End; CS_Battle_Draw completion drives
-  // AddCoinBattleWin/HideCoinUI/RestartMainGame at T27).
-  CHECK(round.trace.size() == 576);
+  // fix12b (F3/F4/F5): a13 BustPlayer async coin flip (Start CoinFlip ->
+  // press -> Result/RandomBool + WaitDelay(2.0) -> OnFinish) takes the round
+  // from 32 to 153 ticks; a18/a44/a21 F5 GameOver lifecycle adds 13 rows to
+  // the 576-entry F1/F2 tree: 597 trace entries / 153 ticks / hash
+  // d4693f732f73531a (seed 20261229).
+  CHECK(round.ticks == 153);
+  CHECK(round.trace.size() == 597);
   CHECK(round.visited_states.size() == 15);
   CHECK(round.visited_states.front() == std::string("MapEntry"));
   CHECK(round.visited_states.back() == std::string("GameOver"));
   CHECK(round.trace_hash ==
         dg::gameplay::session::MainGameSession::hash_trace(round.trace));
+  CHECK_STR(round.trace_hash, std::string("d4693f732f73531a"));
   CHECK_STR(round_again.trace_hash, round.trace_hash);
   CHECK_STR(round_again.trace_text, round.trace_text);
   CHECK(round.trace_text.rfind(

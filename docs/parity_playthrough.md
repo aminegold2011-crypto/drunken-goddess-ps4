@@ -29,19 +29,21 @@ real extracted UI layouts/localization. The trace is a reference port trace,
 | save | 2771-2774 | recovered p73 `dg_save` serializers (`src/save`, GVAS UE 5.8 format + INI) | Writes `save_state/GameData.sav` (GVAS `BCS_SaveGame`: level 1, coins 50, 1 soul, 2 unlocked drinks, `en-US`, save data version 3), `save_state/SystemData.sav` (GVAS `BCS_SystemSaveGame`), and `save_state/GameUserSettings.ini` (`[/Script/Bacchus.BCS_GameUserSettings]`, master volume 100) into a fresh per-run directory; digests/sizes are computed from the bytes written by the recovered serializers. | 4 records, ticks 2771-2774 (`state` 1, `save` 3) |
 | load | 2791-2795 | recovered p73 `dg_save` loaders | Fresh loaders re-read and parse all three files from disk; decoded values and file digests/sizes match the saved files (`save_load_verified`, `format: "GVAS+INI"`). | 5 records, ticks 2791-2795 (`state` 1, `save` 3, `event` 1) |
 
-Record composition of the full trace (`762` records = header + `760` body +
-summary):
+Record composition of the full trace (`769` records = header + `767` body +
+summary; fix12/fix12b merged tree):
 
 | type | count |
 | --- | ---: |
 | `state` | 74 |
-| `event` | 587 |
+| `event` | 595 |
 | `input` | 39 |
 | `ui` | 32 |
-| `audio` | 14 |
+| `audio` | 13 |
 | `save` | 8 |
 | `score` | 4 |
 | `video` | 2 |
+| header | 1 |
+| summary | 1 |
 
 All ten screens required by the p20 profile are entered through `state`
 records: `boot, title, menu, bar_round, search, result, pause, settings, save,
@@ -138,7 +140,7 @@ Header (`source: "port"`, `scenario: "p20.full_playthrough"`,
 `capture_tool: "dg_playthrough (p20 host composition)"`, `tick_rate: 60`,
 `screens: [boot, title, menu, bar_round, gameplay, search, result, save, load,
 settings, pause, video]`) records staged provenance and pins the recovered
-evidence (r15 trace hash `571eb369dfbe3c52`, r18 event-log digest
+evidence (r15 trace hash `d4693f732f73531a`, r18 event-log digest
 `6851bd110e522968`, audio cue table sha256 `5c38fa85...`, original shipping
 exe sha256 `9c657b78...`; the original executable is not re-executed by this
 host run).
@@ -146,12 +148,14 @@ host run).
 Summary `counters` (all values emitted by the run, none hand-written):
 
 ```
-audio_cue_bgm 5              audio_cue_one_shot 9        audio_cue_records 14
-audio_cue_scripts 5          script_dispatches 57        av_cue_table_sha256 5c38fa85...
-body_records 760             records 762                 final_tick 2795
+audio_cue_bgm 4              audio_cue_one_shot 9        audio_cue_records 13
+audio_cue_scripts 4          script_dispatches 56        av_cue_table_sha256 5c38fa85...
+body_records 767             records 769                 final_tick 2795
 boot_harness_records 108     boot_harness_ticks 2550     menu_bound 27
-session_entries 589          session_ticks 153           session_states 15
-session_score_records 1      session_trace_hash 571eb369dfbe3c52
+session_entries 597          session_ticks 153           session_states 15
+session_score_records 1      session_trace_hash d4693f732f73531a
+script_commands_executed 974 script_executions 56       script_faults 0
+script_events_unrouted 0
 result_bound 37              result_status_rows 4
 search_coins 50              search_events 8             search_log_hash 6851bd110e522968
 search_rabbit_coin 50        search_log_hash_low32 240265576
@@ -161,14 +165,14 @@ save_profile_sha256 7d65aa32...  save_settings_sha256 e57b3c0a...  save_system_s
 
 Reference artifact committed with this task (byte-identical to a fresh run):
 
-- `analysis/parity/p20_full_playthrough.trace.jsonl` - 762 records, 105076
+- `analysis/parity/p20_full_playthrough.trace.jsonl` - 769 records, 106311
   bytes, sha256
-  `1f0bf01b7fbc39bfd44ece7d404c380e2380e86ae2c3cc48d3d27862476c3db6`.
+  `a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7`.
 - `analysis/parity/p20_trace_golden.json` - p20 golden summary produced by
   `tools/parity/p20_trace_tool.py golden` (label `p20.full_playthrough`,
-  covered screens, cue counts, save/load pairs, sha256/bytes/records); 2596
+  covered screens, cue counts, save/load pairs, sha256/bytes/records); 2624
   bytes, sha256
-  `35958d2fdbd807754f7b78e4d763648b2273438145124ae4ad661305b2a84852`.
+  `034fd86cfe0b787e9b0e70973603829a97e8aa2c48cdfe4fd4a8f688d5d41228`.
 
 ## 4. Building and running
 
@@ -204,17 +208,17 @@ produce byte-identical traces and save files:
 
 | run | sha256 | bytes | records | final tick | final screen |
 | --- | --- | ---: | ---: | ---: | --- |
-| `run1` | `1f0bf01b7fbc39bfd44ece7d404c380e2380e86ae2c3cc48d3d27862476c3db6` | 105076 | 762 | 2795 | `load` |
-| `run2` | `1f0bf01b7fbc39bfd44ece7d404c380e2380e86ae2c3cc48d3d27862476c3db6` | 105076 | 762 | 2795 | `load` |
+| `run1` | `a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7` | 106311 | 769 | 2795 | `load` |
+| `run2` | `a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7` | 106311 | 769 | 2795 | `load` |
 
 Validation commands and expected output:
 
 ```powershell
 python tools\parity\run_parity.py validate --trace analysis\parity\p20_full_playthrough.trace.jsonl
-# VALID ... records=762 source=port scenario=p20.full_playthrough screens=boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video sha256=1f0bf01b...
+# VALID ... records=769 source=port scenario=p20.full_playthrough screens=boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video sha256=a419bbc5...
 
 python tools\parity\p20_trace_tool.py validate --trace analysis\parity\p20_full_playthrough.trace.jsonl
-# PASS ... sha256=1f0bf01b... bytes=105076 records=762 covered=boot,title,menu,bar_round,search,result,pause,settings,save,load
+# PASS ... sha256=a419bbc5... bytes=106311 records=769 covered=boot,title,menu,bar_round,search,result,pause,settings,save,load
 
 python tools\parity\p20_trace_tool.py determinism `
   --trace out\run1\trace.jsonl --trace out\run2\trace.jsonl
@@ -223,7 +227,7 @@ python tools\parity\p20_trace_tool.py determinism `
 python tools\parity\p20_trace_tool.py check-golden `
   --trace analysis\parity\p20_full_playthrough.trace.jsonl `
   --golden analysis\parity\p20_trace_golden.json
-# PASS golden=p20.full_playthrough trace_sha256=1f0bf01b...
+# PASS golden=p20.full_playthrough trace_sha256=a419bbc5...
 
 # regenerate the cue table and verify it matches the committed one
 python tools\parity\p20_build_av_cue_table.py --check
@@ -262,18 +266,19 @@ Helper acceptance/integration audits are rerun against this branch:
   stage transitions at fixed tick bases, growth-transition result inputs,
   audio cue projection scope, original golden gate status); evidence in
   `analysis/parity/p20_agent35_acceptance_audit.json`.
-- `tools/parity/p20_agent47_scoring_flow_audit.py` (helper agent-47; fix12
-  merged-tree pins refreshed by helper agent-57 for the a57+a13+a60+a18 tree:
-  589 / 153 ticks / `571eb369dfbe3c52` / seed12345 589 / `0d71289b94f44938` /
+- `tools/parity/p20_agent47_scoring_flow_audit.py` (helper agent-47; fix12b
+  merged-tree pins refreshed by owner agent-13 on the c73d1677 tree:
+  597 / 153 ticks / `d4693f732f73531a` / seed12345 597 / `d0bde3b8aeb579cc` /
   `base=800 coins=1600` / `amount=1600 coin=0->1600`): 79/79 checks PASS on the
   merged trace with default pins; `tools/parity/p20_agent31_acceptance.py run`
   with the `dg_playthrough.exe` runner: PASS on two fresh runs (identical trace
-  sha256 `1f0bf01b...`, 762 records / 105076 B), evidence in
+  sha256 `a419bbc5...`, 769 records / 106311 B), evidence in
   `analysis/parity/p20_agent31_full_run_acceptance.json`; agent-9 host
   integration 10/10 PASS (`analysis/parity/p20_agent9_host_integration.json`),
   agent-35 acceptance audit PASS (`analysis/parity/p20_agent35_acceptance_audit.json`),
-  agent-21 reference flow 63/63 checks / 809 records deterministic
-  (a57+a13+a60+a18 refresh: 589 bar_round steps, trace sha256 `ead743e4...`;
+  agent-21 reference flow 63/63 checks / 817 records deterministic
+  (fix12b refresh: 597 bar_round steps, 146,282 bytes, trace sha256
+  `6c3473508a39fdd9eaa91c5a23838f7bbf27089fee054db6d5c7307edb670125`;
   `analysis/parity/p20_agent21_reference_flow_evidence.json`).
 
 ## 6. Tests
@@ -286,12 +291,15 @@ Helper acceptance/integration audits are rerun against this branch:
   bytes) across two runs; `playthrough.option_validation` checks that a
   missing repo root fails with a non-empty error.
 - `dg_playthrough_cli` (ctest): runs the binary end-to-end and matches
-  `ok=1 records=762 body_records=760 .* final_screen=load`.
-- `tests/parity/test_p20*.py` (150 tests, 1 skipped): helper tooling
+  `ok=1 records=769 body_records=767 .* final_screen=load`.
+- `tests/parity/test_p20*.py` (134 tests, 2 skipped standalone; 150 tests,
+  1 skipped with `DG_P20_21_BUILD_DIR` pointing at the host build, which runs
+  the 16 agent-21 reference-flow integration tests): helper tooling
   (trace tool, import capture, agent-9 host integration, agent-21 reference
   flow, agent-31 acceptance, agent-47 scoring flow, etc.).
-- Full host matrix on the a57 merged tree + a13 BustPlayer + a60 F7 + a18 F5:
-  `ctest --test-dir C:\dgps4-a57\work\a57_build -C Release --output-on-failure -j 4` =
+- Full host matrix on the fix12b tree (`c73d1677` + a13 F3/F4/F5 + a21
+  distinct OnFailed routing/pause seam + a44 F5 old==new):
+  `ctest --test-dir work\build-a13-fix12b --output-on-failure -j 8` =
   **201/201 passed**.
 
 ## 7. Limitations

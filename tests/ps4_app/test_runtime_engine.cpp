@@ -193,14 +193,14 @@ int main() {
   CHECK_EQ(status.gameplay_round_ticks, std::uint64_t(153));
   CHECK_EQ(status.gameplay_visited_states, std::size_t(15));
   CHECK_EQ(status.gameplay_trace_hash.size(), std::size_t(16));
-  // fix12 F8 + F2 (polarity corrected per original MarkFamWon 0x144e0d530):
-  // launch_gameplay ran the 56 session scripts through StoryScriptRunner over
-  // the loaded decoded story bundle (126 scripts). T26 runs a single async
-  // CS_EVENT_010_00 (first win -> MarkFamWon TRUE) instead of the old
-  // CS_EVENT_010_00 + CS_Battle_Win pair (57 -> 56), and the F1/F2 result flow
-  // with default bIsRecoverCoinFlip=false produces the 576-entry trace
-  // 3a80607ffc002bcb.
-  CHECK_STR(status.gameplay_trace_hash, std::string("3a80607ffc002bcb"));
+  // fix12 F8 + F1/F2 + F3/F4/F5 (fix12b): launch_gameplay ran the 56 session
+  // scripts through StoryScriptRunner over the loaded decoded story bundle
+  // (126 scripts). T26 runs a single async CS_EVENT_010_00 (first win ->
+  // MarkFamWon TRUE); a13 F3/F4 BustPlayer async coin flip extends the round
+  // to 153 ticks; a18/a44/a21 F5 GameOver lifecycle adds 13 rows: 597-entry
+  // trace d4693f732f73531a (seed 20261229; pre-a13 576 entries / 32 ticks /
+  // 3a80607ffc002bcb).
+  CHECK_STR(status.gameplay_trace_hash, std::string("d4693f732f73531a"));
   CHECK_EQ(status.gameplay_script_executions, 56);
   // fix12 helper agent-49 round 2: the default StoryScriptRunner condition
   // evaluator reads a dg::event_runtime RuntimeState (game_level=1,

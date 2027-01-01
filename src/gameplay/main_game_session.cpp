@@ -2637,11 +2637,13 @@ public:
         if (!flow || !flow->paused_after_start || flow->finished) {
             return;
         }
-        // Host seam growth_pause_after_start: the entry tick (started_tick)
-        // stops after WB_GameOver_Gauge Start Update/bind/AsyncSaveData/
-        // ResetSkip/SetSkipAvailable(true). A kGameOverSkipGrowth event is
-        // dispatched in the event phase before this update, so SkipGrowth wins
-        // when requested; otherwise OnFinishUpdate runs on the next tick.
+        // Host seam growth_pause_after_start: the completion tick (started_tick
+        // is anchored in run_completion, not at entry, so a deferred
+        // CS_Battle_GameOver completion still gets a pause window) stops after
+        // WB_GameOver_Gauge Start Update/bind/AsyncSaveData/ResetSkip/
+        // SetSkipAvailable(true). A kGameOverSkipGrowth event is dispatched in
+        // the event phase before this update, so SkipGrowth wins when
+        // requested; otherwise OnFinishUpdate runs on the next tick.
         if (sm.tick_index() <= flow->started_tick) {
             return;
         }
