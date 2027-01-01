@@ -1,0 +1,10 @@
+movie0 presentedFrames=52000 seekTrials=60
+MISMATCH trial=0 targetFrame=12800 clockHw=15360 srcPos=28672 expected=28160 delta=512
+MISMATCH trial=3 targetFrame=12800 clockHw=15360 srcPos=28672 expected=28160 delta=512
+MISMATCH trial=4 targetFrame=12800 clockHw=15360 srcPos=28672 expected=28160 delta=512
+MISMATCH trial=6 targetFrame=12800 clockHw=15104 srcPos=28416 expected=27904 delta=512
+MISMATCH trial=7 targetFrame=12800 clockHw=15360 srcPos=28672 expected=28160 delta=512
+MISMATCH trial=8 targetFrame=12800 clockHw=13568 srcPos=26880 expected=26368 delta=512
+MISMATCH trial=9 targetFrame=12800 clockHw=15360 srcPos=28672 expected=28160 delta=512
+MISMATCH trial=10 targetFrame=12800 clockHw=15360 srcPos=28672 expected=28160 delta=512
+RESULT trials=60 mismatches=53 maxDelta=1024 audioGrains=3840 clockGrains=3840 contentFrames=983040 repayDropped=0 partial=0 starved=0

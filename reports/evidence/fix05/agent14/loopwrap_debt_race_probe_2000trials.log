@@ -1,0 +1,3 @@
+OLD restart+clearDebt+clearRepayment: trials=2000 bugTrials=2 repaidTrials=2 dropTrials=2 maxDroppedFrames=240 callFailures=0
+NEW restartAndClearClockDebt:         trials=2000 bugTrials=0 repaidTrials=0 dropTrials=0 pcmBad=0 callFailures=0
+RESULT old_bug_reproduced=1 new_clean=1 -> PASS

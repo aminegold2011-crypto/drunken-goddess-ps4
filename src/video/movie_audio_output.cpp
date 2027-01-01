@@ -140,6 +140,77 @@ bool MovieAudioGrainFeeder::seek(double mediaSeconds, std::string* error) {
   return ok;
 }
 
+bool MovieAudioGrainFeeder::seekAndResetClock(double mediaSeconds,
+                                              Ps4AudioOutClock* clock,
+                                              std::string* error) {
+  if (!std::isfinite(mediaSeconds) || mediaSeconds < 0.0) {
+    setError(error, "movie audio seek requires a finite non-negative time");
+    return false;
+  }
+  lock();
+  if (source_ == nullptr) {
+    unlock();
+    setError(error, "movie audio seek requires an attached PCM source");
+    return false;
+  }
+  std::string seekError;
+  if (!source_->seekTo(mediaSeconds, &seekError)) {
+    unlock();
+    setError(error, seekError.empty() ? std::string("PCM source seek failed")
+                                      : seekError);
+    return false;
+  }
+  pendingRepay_ = 0;
+  trimRemaining_ = 0;
+  ++stats_.restarts;
+  ++stats_.seeks;
+  // Reset the device clock epoch while still holding the feeder lock. The
+  // audio thread blocks on this lock for the whole grain, so no grain can
+  // submit new-position PCM into the old epoch (or old-epoch repayment debt
+  // into the new epoch). Lock order feeder -> clock matches the audio
+  // thread's renderGrainLocked() -> submitGrain() order (no deadlock).
+  if (clock != nullptr) {
+    clock->onSeek(mediaSeconds);
+  }
+  unlock();
+  return true;
+}
+
+bool MovieAudioGrainFeeder::restartAndClearClockDebt(double mediaSeconds,
+                                                     bool applyPrimingTrim,
+                                                     Ps4AudioOutClock* clock,
+                                                     std::string* error) {
+  if (!std::isfinite(mediaSeconds) || mediaSeconds < 0.0) {
+    setError(error, "movie audio restart requires a finite non-negative time");
+    return false;
+  }
+  lock();
+  if (source_ == nullptr) {
+    unlock();
+    setError(error, "movie audio restart requires an attached PCM source");
+    return false;
+  }
+  std::string seekError;
+  if (!source_->seekTo(mediaSeconds, &seekError)) {
+    unlock();
+    setError(error, seekError.empty() ? std::string("PCM source seek failed")
+                                      : seekError);
+    return false;
+  }
+  pendingRepay_ = 0;
+  trimRemaining_ = applyPrimingTrim ? config_.primingTrimFrames : 0u;
+  ++stats_.restarts;
+  // Clear previous-lap underrun debt while the audio thread is excluded, so
+  // no new-lap grain can be submitted against the stale debt (clock would
+  // return repay > 0) and leave a pending repayment drop behind. Lock order
+  // feeder -> clock matches renderGrainLocked() -> submitGrain().
+  if (clock != nullptr) {
+    clock->clearDebt();
+  }
+  unlock();
+  return true;
+}
+
 void MovieAudioGrainFeeder::clearRepayment() noexcept {
   lock();
   pendingRepay_ = 0;

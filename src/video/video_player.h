@@ -50,8 +50,11 @@ class VideoPlayer {
 
   // Seeks to `seconds`, clamped to [0, duration]. The new frame is uploaded on
   // the next update() (even while paused). Seeking out of Ended returns to
-  // Paused. Returns false if closed or seconds is not finite.
-  bool seek(double seconds);
+  // Paused. Returns false if closed or seconds is not finite. When
+  // `notifyAudio` is false the caller has already re-anchored the shared
+  // audio clock atomically with its PCM reposition (VideoService::seek with
+  // movie audio); otherwise the audio clock gets onSeek(clamped).
+  bool seek(double seconds, bool notifyAudio = true);
 
   // Convenience wrappers around options().loopCount.
   void setLooping(bool enabled) noexcept;

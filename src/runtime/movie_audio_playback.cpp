@@ -103,6 +103,46 @@ bool MovieAudioPlayback::seek(double mediaSeconds, std::string* error) {
   return true;
 }
 
+bool MovieAudioPlayback::seekAndResetClock(double mediaSeconds,
+                                           dg::video::Ps4AudioOutClock* clock,
+                                           std::string* error) {
+  if (!attached_.load(std::memory_order_acquire)) {
+    lastError_ = "movie audio is not prepared";
+    setError(error, lastError_);
+    return false;
+  }
+  std::string seekError;
+  if (!feeder_.seekAndResetClock(mediaSeconds, clock, &seekError)) {
+    lastError_ = seekError.empty() ? std::string("movie audio seek failed")
+                                   : seekError;
+    setError(error, lastError_);
+    return false;
+  }
+  return true;
+}
+
+bool MovieAudioPlayback::startAndClearClockDebt(
+    double mediaSeconds, dg::video::Ps4AudioOutClock* clock,
+    std::string* error) {
+  if (!attached_.load(std::memory_order_acquire)) {
+    lastError_ = "movie audio is not prepared";
+    setError(error, lastError_);
+    return false;
+  }
+  std::string restartError;
+  if (!feeder_.restartAndClearClockDebt(mediaSeconds,
+                                        /*applyPrimingTrim=*/false, clock,
+                                        &restartError)) {
+    lastError_ =
+        restartError.empty()
+            ? std::string("movie audio restart failed")
+            : restartError;
+    setError(error, lastError_);
+    return false;
+  }
+  return true;
+}
+
 void MovieAudioPlayback::clearRepayment() noexcept {
   feeder_.clearRepayment();
 }

@@ -708,13 +708,21 @@ bool VideoService::seek(double seconds) {
   const bool fromEnded = state_ == VideoServiceState::Ended;
   const double clamped =
       std::min(std::max(seconds, 0.0), player_.durationSeconds());
-  // Reposition the decoded movie audio before player_.seek() resets the PTS
-  // clock (onSeek) so the audio thread cannot mix old-position PCM into the
-  // new clock epoch. The feeder lock waits out an in-flight grain.
-  if (currentHasAudio_ && config_.movieAudioEnabled &&
-      movieAudio_.isPrepared()) {
+  const bool movieAudioActive =
+      currentHasAudio_ && config_.movieAudioEnabled &&
+      movieAudio_.isPrepared();
+  if (movieAudioActive) {
+    // Reposition the decoded PCM source AND reset the shared device clock
+    // epoch (ps4AudioClock_.onSeek) in one feeder critical section. Doing the
+    // source seek first and player_.seek()'s onSeek afterwards left a window
+    // where the audio callback thread could render a grain of new-position
+    // PCM into the old clock epoch; onSeek then zeroed hardwareFrames, so
+    // those 256..N content frames vanished from the device timeline and the
+    // audio content cursor stayed permanently ahead of the video clock (plus
+    // old-epoch repayment debt could drop frames of new-position PCM).
     std::string audioError;
-    if (!movieAudio_.seek(clamped, &audioError)) {
+    if (!movieAudio_.seekAndResetClock(clamped, &ps4AudioClock_,
+                                       &audioError)) {
       lastError_ = "seek failed: " +
                    (audioError.empty()
                         ? std::string("movie audio seek failed")
@@ -722,13 +730,13 @@ bool VideoService::seek(double seconds) {
       return false;
     }
   }
-  if (!player_.seek(seconds)) {
+  if (!player_.seek(seconds, /*notifyAudio=*/!movieAudioActive)) {
     lastError_ = player_.lastError();
     return false;
   }
   if (config_.movieAudioEnabled && movieAudio_.isPrepared()) {
-    // Together with player_.seek() -> clock.onSeek(): drop pending underrun
-    // repayment for the new epoch.
+    // Defense in depth: seekAndResetClock already cleared pending repayment
+    // under the feeder lock together with the source/clock reset.
     movieAudio_.clearRepayment();
   }
   ++stats_.seeks;
@@ -946,13 +954,20 @@ VideoServiceUpdateResult VideoService::update(double deltaSeconds) {
       config_.movieAudioEnabled && movieAudio_.isPrepared()) {
     const double loopPosition = player_.positionSeconds();
     std::string audioError;
-    if (!movieAudio_.start(loopPosition, &audioError)) {
+    // Reposition the PCM source and clear previous-lap underrun debt in one
+    // feeder critical section (a12). Doing start() then clock.clearDebt() as
+    // separate steps left a window where a new-lap grain could render against
+    // the old lap's debt: submitGrain() returned repay=16, and a following
+    // grain could drop 16 frames of new-lap PCM before clearRepayment().
+    if (!movieAudio_.startAndClearClockDebt(loopPosition, &ps4AudioClock_,
+                                            &audioError)) {
       lastError_ = "loop restart failed: " +
                    (audioError.empty()
                         ? std::string("movie audio restart failed")
                         : audioError);
     } else {
-      ps4AudioClock_.clearDebt();
+      // Defense in depth: startAndClearClockDebt already cleared pending
+      // repayment under the feeder lock together with source seek + debt.
       movieAudio_.clearRepayment();
     }
   }

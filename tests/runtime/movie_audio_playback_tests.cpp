@@ -16,6 +16,8 @@
 #endif
 
 #include <algorithm>
+#include <atomic>
+#include <chrono>
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
@@ -25,6 +27,7 @@
 #include <iostream>
 #include <memory>
 #include <string>
+#include <thread>
 #include <vector>
 
 #include "runtime/movie_audio_playback.h"
@@ -35,6 +38,7 @@
 namespace dg::runtime::test {
 namespace {
 
+using dg::video::MovieAudioGrainFeeder;
 using dg::video::Mp4MovieAudioPcmSource;
 using dg::video::Ps4AudioOutClock;
 using dg::video::kMovieAudioChannels;
@@ -165,6 +169,12 @@ void testPlaybackContract() {
   CHECK(!pb.start(0.0, &err));
   CHECK(containsText(err, "not prepared"));
   CHECK(!pb.seek(0.1, &err));
+  CHECK(containsText(err, "not prepared"));
+  Ps4AudioOutClock unattachedClock;
+  CHECK(!pb.seekAndResetClock(0.1, &unattachedClock, &err));
+  CHECK(containsText(err, "not prepared"));
+  CHECK(unattachedClock.stats().seeks == 0);
+  CHECK(!pb.startAndClearClockDebt(0.1, &unattachedClock, &err));
   CHECK(containsText(err, "not prepared"));
 
   // Empty path and non-MP4 garbage never attach a source.
@@ -1191,6 +1201,256 @@ void testServiceMovieAudioIntegration() {
   }
 }
 
+// ---------------------------------------------------------------------------
+// fix05 agent-14: seek vs audio-callback atomicity
+//
+// VideoService::seek must reposition the PCM source and reset the shared
+// Ps4AudioOutClock epoch atomically with respect to the audio callback.
+// Before the fix, MovieAudioPlayback::seek() released the feeder lock after
+// source->seekTo() and VideoPlayer::seek() called clock.onSeek() later, so an
+// audio grain rendered in between consumed 256 frames of NEW-position PCM and
+// submitted them to the OLD clock epoch; onSeek then zeroed hardwareFrames,
+// leaving the audio content cursor ahead of the device timeline. After each
+// seek the invariant is (target 12800 frames and <= 64*256 frames consumed per
+// trial stays well below movie0's 52000-frame presentation, so every grain is
+// full content):
+//   source.timelinePositionFrames() == targetFrame + clock.hardwareFrames()
+// ---------------------------------------------------------------------------
+void testSeekAudioThreadAtomicity() {
+  const char* env = std::getenv("DG_VIDEO_ORIGINAL_DIR");
+  if (env == nullptr || env[0] == '\0') {
+    std::cout << "seek_audio_thread: skipped (DG_VIDEO_ORIGINAL_DIR not set)\n";
+    return;
+  }
+  if (!aacDecoderCompiled()) {
+    std::cout << "seek_audio_thread: skipped (DG_VIDEO_ENABLE_AAC=OFF)\n";
+    return;
+  }
+  namespace fs = std::filesystem;
+  std::error_code ec;
+  const fs::path root(env);
+  const fs::path movie0File = findMovie(root, "T_EVENT_010_090.mp4");
+  CHECK_MSG(!movie0File.empty(), "T_EVENT_010_090.mp4 not found");
+  if (movie0File.empty()) return;
+
+  ServiceFixture fx;
+  CHECK_MSG(fx.buildCatalog(), "buildCompactCatalog failed");
+  const fs::path moviesDir = fx.dir.path() / "app0" / "movies";
+  fs::create_directories(moviesDir, ec);
+  fs::copy_file(movie0File, fx.moviePath(0),
+                fs::copy_options::overwrite_existing, ec);
+  CHECK_MSG(!ec, "copy movie0 failed: " + ec.message());
+  if (ec) return;
+
+  VideoServiceConfig cfg = fx.makeConfig(20);  // fake video 2.0 s
+  VideoService svc(cfg);
+  svc.setCatalog(fx.catalog);
+  std::string err;
+  CHECK_MSG(svc.preload("T_EVENT_010_090.mp4", &err), err);
+  CHECK_MSG(svc.play(0.0), svc.lastError());
+  auto& clock = svc.ps4AudioClock();
+  CHECK(clock.available());
+  CHECK(clock.playing());
+
+  constexpr uint64_t targetFrame = 12800;  // 0.266666... s, 50 * 256
+  const double target = static_cast<double>(targetFrame) / 48000.0;
+  constexpr int kTrials = 24;
+  constexpr uint64_t kGrainsPerTrial = 64;
+  const uint64_t baseMovieSeeks = svc.movieAudio().stats().seeks;
+  const uint64_t baseClockSeeks = clock.stats().seeks;
+  const uint64_t baseSourceSeeks = svc.movieAudio().source().seeks();
+  const uint64_t basePartial = svc.movieAudio().stats().partialGrains;
+  const uint64_t baseStarved = svc.movieAudio().stats().starvedGrains;
+  const uint64_t baseRepay = svc.movieAudio().stats().repayFramesDropped;
+
+  for (int t = 0; t < kTrials; ++t) {
+    std::atomic<bool> ready{false};
+    std::atomic<uint64_t> grains{0};
+    std::thread audio([&]() {
+      std::vector<float> buf(kGrain * kMovieAudioChannels);
+      ready.store(true, std::memory_order_release);
+      // Bounded hammer: keeps the audio thread contending on the feeder lock
+      // while seek() runs, then stops so the cursor/hw invariant can be read
+      // after join() without racing the audio thread.
+      while (grains.load(std::memory_order_relaxed) < kGrainsPerTrial) {
+        svc.movieAudio().renderFloat(buf.data(), kGrain);
+        grains.fetch_add(1, std::memory_order_relaxed);
+      }
+    });
+    while (!ready.load(std::memory_order_acquire)) std::this_thread::yield();
+    while (grains.load(std::memory_order_relaxed) < 1) std::this_thread::yield();
+    const bool ok = svc.seek(target);
+    audio.join();
+    CHECK_MSG(ok, svc.lastError());
+    if (!ok) break;
+    const uint64_t srcPos = svc.movieAudio().source().timelinePositionFrames();
+    const uint64_t hw = clock.hardwareFrames();
+    CHECK_MSG(srcPos == targetFrame + hw,
+              "trial " + std::to_string(t) + " srcPos=" +
+                  std::to_string(srcPos) + " target+hw=" +
+                  std::to_string(targetFrame + hw) + " clockHw=" +
+                  std::to_string(hw));
+    CHECK_NEAR(clock.mediaTimeSeconds(),
+               target + static_cast<double>(hw) / 48000.0, 1e-9);
+  }
+  const auto st = svc.movieAudio().stats();
+  CHECK(st.seeks == baseMovieSeeks + kTrials);
+  CHECK(clock.stats().seeks == baseClockSeeks + kTrials);
+  CHECK(svc.movieAudio().source().seeks() == baseSourceSeeks + kTrials);
+  CHECK(st.partialGrains == basePartial);
+  CHECK(st.starvedGrains == baseStarved);
+  CHECK(st.repayFramesDropped == baseRepay);
+  CHECK(st.pendingRepayFrames == 0);
+  CHECK(svc.stop());
+}
+
+// ---------------------------------------------------------------------------
+// fix05 agent-14: loop-wrap debt clear atomicity (a12 follow-up)
+//
+// a12's loop-wrap fix restarted the PCM source at the loop-local position and
+// then cleared previous-lap underrun debt (clock.clearDebt) + pending feeder
+// repayment (feeder.clearRepayment) as three separate steps. If an audio
+// callback grain rendered in between, submitGrain() returned repay=16 from the
+// old lap's debt and the next grain dropped 16 frames of new-lap PCM. The
+// atomic feeder.restartAndClearClockDebt() repositions the source and clears
+// the debt in one critical section: a callback grain blocked on the feeder
+// lock during the restart must observe debt 0 and deliver contiguous new-lap
+// PCM with zero repayments/drops.
+// ---------------------------------------------------------------------------
+class RampPcmSource final : public dg::video::MovieAudioPcmSource {
+ public:
+  explicit RampPcmSource(uint64_t frames) : frames_(frames) {}
+
+  bool seekTo(double mediaSeconds, std::string* error) override {
+    if (!std::isfinite(mediaSeconds) || mediaSeconds < 0.0) {
+      if (error != nullptr) *error = "ramp source: bad seek time";
+      return false;
+    }
+    const uint64_t target =
+        static_cast<uint64_t>(std::llround(mediaSeconds * 48000.0));
+    pos_ = std::min(target, frames_);
+    ++seekCount;
+    if (seekGate != nullptr) {
+      seekGate->store(true, std::memory_order_release);
+      while (!hammerEntered->load(std::memory_order_acquire)) {
+        std::this_thread::yield();
+      }
+      // Give the callback thread time to block on the feeder lock while this
+      // seek (and the atomic debt clear inside the same critical section) is
+      // still in progress.
+      std::this_thread::sleep_for(std::chrono::milliseconds(2));
+    }
+    return true;
+  }
+
+  size_t readPcm(int16_t* dstStereo, size_t maxFrames) override {
+    size_t n = 0;
+    while (n < maxFrames && pos_ < frames_) {
+      dstStereo[n * 2] = rampL(pos_);
+      dstStereo[n * 2 + 1] = rampR(pos_);
+      ++pos_;
+      ++n;
+    }
+    return n;
+  }
+
+  bool atEnd() const override { return pos_ >= frames_; }
+
+  static int16_t rampL(uint64_t frame) {
+    return static_cast<int16_t>((frame * 7u) & 0x7fffu);
+  }
+  static int16_t rampR(uint64_t frame) {
+    return static_cast<int16_t>((frame * 13u) & 0x7fffu);
+  }
+
+  uint64_t position() const { return pos_; }
+  uint64_t seekCount = 0;
+  std::atomic<bool>* seekGate = nullptr;
+  std::atomic<bool>* hammerEntered = nullptr;
+
+ private:
+  uint64_t frames_;
+  uint64_t pos_ = 0;
+};
+
+void testLoopWrapDebtAtomicity() {
+  constexpr uint32_t kGrains = 64;
+  constexpr uint64_t kLoopStartFrame = 512;
+  for (int t = 0; t < 16; ++t) {
+    Ps4AudioOutClock clock;
+    CHECK(clock.anchor(0.0));
+    clock.setPlaying(true);
+    RampPcmSource source(48000 * 8);
+    MovieAudioGrainFeeder feeder;
+    CHECK(feeder.setSource(&source));
+
+    // Previous-lap tail underrun: one silent grain creates 256 frames of debt;
+    // a full grain then repays 16 frames and leaves pendingRepay_=16, which is
+    // the feeder/clock state at loop wrap when audio is shorter than video.
+    std::vector<int16_t> grain(kGrain * kMovieAudioChannels, 0);
+    CHECK(clock.submitGrain(kGrain, 0) == 0);
+    CHECK(clock.debtFrames() == kGrain);
+    CHECK(feeder.renderGrain(grain.data(), kGrain, &clock) == kGrain);
+    CHECK(clock.debtFrames() == kGrain - 16);
+    CHECK(feeder.stats().pendingRepayFrames == 16);
+
+    std::atomic<bool> gate{false};
+    std::atomic<bool> entered{false};
+    source.seekGate = &gate;
+    source.hammerEntered = &entered;
+    std::vector<int16_t> hammerAll(kGrains * kGrain * kMovieAudioChannels, 0);
+    std::atomic<uint64_t> hammerContent{0};
+    std::thread audio([&]() {
+      while (!gate.load(std::memory_order_acquire)) {
+        std::this_thread::yield();
+      }
+      entered.store(true, std::memory_order_release);
+      for (uint32_t g = 0; g < kGrains; ++g) {
+        const uint32_t content = feeder.renderGrain(
+            hammerAll.data() + static_cast<size_t>(g) * kGrain *
+                                    kMovieAudioChannels,
+            kGrain, &clock);
+        hammerContent.fetch_add(content, std::memory_order_relaxed);
+      }
+    });
+
+    const uint64_t repaidBefore = clock.stats().repaidFrames;
+    const uint64_t repayGrainsBefore = clock.stats().repaymentGrains;
+    const uint64_t droppedBefore = feeder.stats().repayFramesDropped;
+    std::string err;
+    CHECK_MSG(feeder.restartAndClearClockDebt(
+                  static_cast<double>(kLoopStartFrame) / 48000.0,
+                  /*applyPrimingTrim=*/false, &clock, &err),
+              err);
+    audio.join();
+
+    CHECK(clock.debtFrames() == 0);
+    CHECK(feeder.stats().pendingRepayFrames == 0);
+    CHECK(feeder.stats().restarts == 1);
+    CHECK(hammerContent.load() == kGrains * kGrain);
+    CHECK(source.position() == kLoopStartFrame + kGrains * kGrain);
+    // No callback grain (all blocked during the restart) may observe old-lap
+    // debt or inherit a pending repayment drop.
+    CHECK(clock.stats().repaidFrames == repaidBefore);
+    CHECK(clock.stats().repaymentGrains == repayGrainsBefore);
+    CHECK(feeder.stats().repayFramesDropped == droppedBefore);
+    bool pcmOk = true;
+    for (uint64_t f = 0; f < kGrains * kGrain; ++f) {
+      const uint64_t srcFrame = kLoopStartFrame + f;
+      if (hammerAll[f * 2] != RampPcmSource::rampL(srcFrame) ||
+          hammerAll[f * 2 + 1] != RampPcmSource::rampR(srcFrame)) {
+        pcmOk = false;
+        break;
+      }
+    }
+    CHECK(pcmOk);
+    CHECK_MSG(hammerAll[(kGrains * kGrain - 1) * 2] ==
+                  RampPcmSource::rampL(kLoopStartFrame + kGrains * kGrain -
+                                       1),
+              "trial " + std::to_string(t) + ": last grain PCM mismatch");
+  }
+}
+
 }  // namespace
 
 void runMovieAudioPlaybackTests() {
@@ -1198,6 +1458,8 @@ void runMovieAudioPlaybackTests() {
   testPlaybackPreparedPack();
   testPlaybackOriginals();
   testServiceMovieAudioIntegration();
+  testSeekAudioThreadAtomicity();
+  testLoopWrapDebtAtomicity();
 }
 
 }  // namespace dg::runtime::test

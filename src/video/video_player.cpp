@@ -169,7 +169,7 @@ void VideoPlayer::pause() {
   }
 }
 
-bool VideoPlayer::seek(double seconds) {
+bool VideoPlayer::seek(double seconds, bool notifyAudio) {
   if (!source_ || state_ == PlaybackState::Closed) {
     lastError_ = "seek failed: player is not open";
     return false;
@@ -178,7 +178,7 @@ bool VideoPlayer::seek(double seconds) {
     lastError_ = "seek failed: seconds must be finite";
     return false;
   }
-  resetEpoch(seconds, /*notifyAudio=*/true);
+  resetEpoch(seconds, notifyAudio);
   ++stats_.seeks;
   if (state_ == PlaybackState::Ended) {
     state_ = PlaybackState::Paused;

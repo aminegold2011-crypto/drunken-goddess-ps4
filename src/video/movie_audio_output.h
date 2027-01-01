@@ -126,6 +126,22 @@ class MovieAudioGrainFeeder final {
                std::string* error = nullptr);
   // Mid-stream seek: restart(mediaSeconds, applyPrimingTrim=false).
   bool seek(double mediaSeconds, std::string* error = nullptr);
+  // Mid-stream seek that also resets the device clock epoch (clock->onSeek)
+  // under the same feeder lock as source->seekTo(). Audio grains therefore
+  // observe either the old source+epoch or the new source+epoch, never the
+  // new source with the old epoch (which would drop newly rendered content
+  // frames from the device timeline and offset audio from the clock).
+  bool seekAndResetClock(double mediaSeconds, Ps4AudioOutClock* clock,
+                         std::string* error = nullptr);
+  // Loop-wrap restart: repositions the source like restart(mediaSeconds,
+  // applyPrimingTrim) AND clears any device underrun debt (clock->clearDebt())
+  // under the same feeder lock. The audio thread therefore cannot render a
+  // new-lap grain while old-lap debt is still live (clock.repaidFrames) or
+  // inherit a pending repayment drop for the next new-lap grain. Does not
+  // reset the clock timeline (no onSeek): the loop timeline stays monotonic.
+  bool restartAndClearClockDebt(double mediaSeconds, bool applyPrimingTrim,
+                                Ps4AudioOutClock* clock,
+                                std::string* error = nullptr);
   // Drops any pending repayment (call together with clock.onSeek()).
   void clearRepayment() noexcept;
 

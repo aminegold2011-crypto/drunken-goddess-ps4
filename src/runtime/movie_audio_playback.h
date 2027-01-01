@@ -86,6 +86,20 @@ class MovieAudioPlayback {
   // Mid-stream seek: feeder.seek(mediaSeconds) (= restart with no priming
   // trim); call together with clock onSeek (VideoService::seek does).
   bool seek(double mediaSeconds, std::string* error = nullptr);
+  // Atomic mid-stream seek for the shared device clock: repositions the PCM
+  // source and resets `clock`'s epoch (onSeek) under one feeder critical
+  // section, so the audio callback cannot render a grain of new-position PCM
+  // into the old clock epoch (or inherit old-epoch repayment debt).
+  bool seekAndResetClock(double mediaSeconds,
+                         dg::video::Ps4AudioOutClock* clock,
+                         std::string* error = nullptr);
+  // Atomic mid-stream restart for the shared device clock (loop wrap):
+  // repositions the source and clears the clock's previous-lap underrun debt
+  // (clock->clearDebt()) under one feeder critical section. The clock
+  // timeline is not reset; the caller keeps the loop timeline monotonic.
+  bool startAndClearClockDebt(double mediaSeconds,
+                              dg::video::Ps4AudioOutClock* clock,
+                              std::string* error = nullptr);
   // Clears pending underrun repayment (for callers that seek the clock
   // without repositioning the source).
   void clearRepayment() noexcept;
