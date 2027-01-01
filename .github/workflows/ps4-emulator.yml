@@ -42,9 +42,9 @@ on:
         default: shadps4-linux-sdl-0.21.0.zip
         type: string
       gnm:
-        description: "DG_RENDER_PS4_GNM value (ON/OFF)"
+        description: "DG_RENDER_PS4_GNM value (ON/OFF; ON needs OpenGNM include/lib)"
         required: false
-        default: "ON"
+        default: "OFF"
         type: string
       run_seconds:
         description: "Seconds to keep shadPS4 running before stopping it"
@@ -299,6 +299,7 @@ jobs:
         run: |
           set -uo pipefail
           EMU_OUT="$GITHUB_WORKSPACE/emulator-out"
+          mkdir -p "$EMU_OUT"
           echo "### Screenshots" | tee -a "$GITHUB_STEP_SUMMARY"
           echo '```text' | tee -a "$GITHUB_STEP_SUMMARY"
           for f in "$EMU_OUT"/screen-*.png; do
