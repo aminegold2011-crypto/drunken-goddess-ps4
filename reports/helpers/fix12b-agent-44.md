@@ -232,8 +232,8 @@ Trace tool checks: `p20_trace_tool.py validate` -> PASS
   - `proposed_duplicate_test_fix.diff` (3,264 B, one-hunk 45-line deletion
     fixing the blocker);
   - `negative_controls.txt` (3,836 B, NC1/NC2/NC3 mutations and results);
-  - `nc1_scoring_tests.log` (2,567 B), `nc2_session_tests.log` (6,416 B),
-    `scratchfix_session_tests.log` (5,790 B),
+  - `nc1_scoring_tests.txt` (2,567 B), `nc2_session_tests.txt` (6,416 B),
+    `scratchfix_session_tests.txt` (5,790 B),
     `scratchfix_ctest_summary.txt` (923 B).
 - No `src/`, `tests/`, `tools/`, or `docs/` files were changed by agent-44
   this round; the helper branch is `40c8da8b` + report/evidence only so the
