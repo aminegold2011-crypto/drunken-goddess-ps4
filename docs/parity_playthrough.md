@@ -29,13 +29,13 @@ real extracted UI layouts/localization. The trace is a reference port trace,
 | save | 2771-2774 | recovered p73 `dg_save` serializers (`src/save`, GVAS UE 5.8 format + INI) | Writes `save_state/GameData.sav` (GVAS `BCS_SaveGame`: level 1, coins 50, 1 soul, 2 unlocked drinks, `en-US`, save data version 3), `save_state/SystemData.sav` (GVAS `BCS_SystemSaveGame`), and `save_state/GameUserSettings.ini` (`[/Script/Bacchus.BCS_GameUserSettings]`, master volume 100) into a fresh per-run directory; digests/sizes are computed from the bytes written by the recovered serializers. | 4 records, ticks 2771-2774 (`state` 1, `save` 3) |
 | load | 2791-2795 | recovered p73 `dg_save` loaders | Fresh loaders re-read and parse all three files from disk; decoded values and file digests/sizes match the saved files (`save_load_verified`, `format: "GVAS+INI"`). | 5 records, ticks 2791-2795 (`state` 1, `save` 3, `event` 1) |
 
-Record composition of the full trace (`769` records = header + `767` body +
+Record composition of the full trace (`770` records = header + `768` body +
 summary):
 
 | type | count |
 | --- | ---: |
 | `state` | 74 |
-| `event` | 595 |
+| `event` | 596 |
 | `input` | 39 |
 | `ui` | 32 |
 | `audio` | 13 |

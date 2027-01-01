@@ -85,6 +85,7 @@ $candIncludes = @("-I$($candFull -replace '\\','/')/src", "-I$($candFull -replac
 # matching override for RecordingProgress.
 $markFamWonBool = 0
 $hasOutCoinUi = 0
+$hasPopCoinUi = 0
 $sessionHeader = Join-Path $candFull "src\gameplay\main_game_session.h"
 if (Test-Path $sessionHeader) {
     $hdrText = Get-Content $sessionHeader -Raw
@@ -94,10 +95,13 @@ if (Test-Path $sessionHeader) {
     if ($hdrText -match 'virtual\s+void\s+out_coin_ui\s*\(') {
         $hasOutCoinUi = 1
     }
+    if ($hdrText -match 'virtual\s+void\s+pop_coin_ui\s*\(') {
+        $hasPopCoinUi = 1
+    }
 }
 Write-Output "mark_fam_won_signature=$(if ($markFamWonBool -eq 1) { 'bool' } else { 'void' }) out_coin_ui_sink=$(if ($hasOutCoinUi -eq 1) { 'yes' } else { 'no' })"
 
-& $cxx @cflags @($candIncludes + $includes) -DDG_PLATFORM_WINDOWS=1 "-DFIX12_PROBE_MARK_FAM_WON_BOOL=$markFamWonBool" "-DFIX12_PROBE_HAS_OUT_COIN_UI=$hasOutCoinUi" -c $probe -o $obj
+& $cxx @cflags @($candIncludes + $includes) -DDG_PLATFORM_WINDOWS=1 "-DFIX12_PROBE_MARK_FAM_WON_BOOL=$markFamWonBool" "-DFIX12_PROBE_HAS_OUT_COIN_UI=$hasOutCoinUi" "-DFIX12_PROBE_HAS_POP_COIN_UI=$hasPopCoinUi" -c $probe -o $obj
 if ($LASTEXITCODE -ne 0) { throw "probe compile failed rc=$LASTEXITCODE" }
 & $cxx @linkFlags $obj -o $exe @libArgs
 if ($LASTEXITCODE -ne 0) { throw "probe link failed rc=$LASTEXITCODE" }

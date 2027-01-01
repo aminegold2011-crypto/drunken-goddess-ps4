@@ -280,6 +280,14 @@ public:
         inner_->out_coin_ui(widget);
     }
 #endif
+#if defined(FIX12_PROBE_HAS_POP_COIN_UI) && FIX12_PROBE_HAS_POP_COIN_UI
+    // Candidates that mirror BP_ChobiCommand_AddCoinBattleWin Pop Coin UI() with
+    // a dedicated PresentationService::pop_coin_ui() sink expose this override.
+    void pop_coin_ui(std::string_view widget) override {
+        log_->add("presentation.pop_coin_ui:" + std::string(widget));
+        inner_->pop_coin_ui(widget);
+    }
+#endif
     void set_text(std::string_view target, std::string_view value) override {
         log_->add("presentation.set_text:" + std::string(target) + "=" + std::string(value));
         inner_->set_text(target, value);
@@ -345,7 +353,7 @@ ProgressSnapshot make_snapshot(int coin, int lp, int total_xp, int player_level,
     ProgressSnapshot snap;
     snap.coin = coin;
     snap.lp = lp;
-    snap.initial_lp = lp;
+    snap.max_lp = lp; // fix12c removed initial_lp; max_lp mirrors it
     snap.total_xp = total_xp;
     snap.player_level = player_level;
     snap.run_alcohol_consumed = run_alcohol_consumed;
@@ -395,7 +403,12 @@ struct Rig {
     }
 
     void enter_ending(int id) {
-        session.enter_ending(machine, id);
+        // fix12d removed the legacy T29 MainGameSession::enter_ending hook;
+        // ending tests enter the concrete ending state through enter_state.
+        const StateIndex index = id == 1 ? StateIndex::Ending_01
+                               : id == 2 ? StateIndex::Ending_02
+                                         : StateIndex::Ending;
+        session.enter_state(machine, index);
         step();
     }
 
