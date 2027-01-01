@@ -254,15 +254,22 @@ def main():
                   file=sys.stderr)
             return 1
         runs_by_name = {}
+        unavailable_runners = set()
         for name, fut in fut_runs.items():
             try:
                 runs = fut.result()
             except Exception:
                 runs = None
             if runs is None:
-                print(f"snapshot incomplete ({name} runs fetch failed); keeping previous stats.txt",
-                      file=sys.stderr)
-                return 1
+                if name == "canonical":
+                    print(f"snapshot incomplete ({name} runs fetch failed); keeping previous stats.txt",
+                          file=sys.stderr)
+                    return 1
+                # 2027-01-01: fleet1/fleet2 GitHub accounts suspended (403) -> runner list
+                # unavailable, but keep stats.txt fresh from the canonical fleet instead.
+                unavailable_runners.add(name)
+                runs_by_name[name] = []
+                continue
             runs_by_name[name] = runs
 
     # Owners from claims/<task> (open tasks only).
@@ -446,12 +453,13 @@ def main():
         lines.append(
             f"Active: {owner_agent_count} owners · {helper_agent_count} helpers · {len(unclaimed)} unclaimed"
         )
-    lines.append(
-        f"Runners: {total_runners}/{total_agents} active — "
-        + " · ".join(
-            f"{name} {len(runners[name])}/20" for name in ("fleet1", "fleet2", "canonical")
-        )
-    )
+    runner_bits = []
+    for name in ("fleet1", "fleet2", "canonical"):
+        if name in unavailable_runners:
+            runner_bits.append(f"{name} n/a (account suspended)")
+        else:
+            runner_bits.append(f"{name} {len(runners[name])}/20")
+    lines.append(f"Runners: {total_runners}/{total_agents} active — " + " · ".join(runner_bits))
     if any(failures.values()):
         lines.append(
             "Failed runs (6h): "
