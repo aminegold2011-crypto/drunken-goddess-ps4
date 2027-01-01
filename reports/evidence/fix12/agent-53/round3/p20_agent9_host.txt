@@ -1,0 +1,9 @@
+cmd: C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe tools/parity/p20_agent9_host_integration_check.py --repo . --playthrough-exe C:\dgps4-a53\work\build_a53_final\bin\dg_playthrough.exe --boot-harness-exe C:\dgps4-a53\work\build_a53_final\bin\dg_boot_harness_cli.exe --work-dir C:\dgps4-a53\work\a53_r3\a9_host_work --out C:\dgps4-a53\work\a53_r3\owner_final_evidence\p20_agent9_host_integration.json --build-dir C:\dgps4-a53\work\build_a53_final
+cwd: C:\dgps4-a53\work\wt_a53_final
+rc: 0
+elapsed: 1.8s
+--- stdout ---
+PASS checks=10 failed=[] skipped=[] gaps=[] trace_sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 records=770
+
+--- stderr ---
+

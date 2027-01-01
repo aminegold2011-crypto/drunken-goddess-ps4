@@ -1,0 +1,11 @@
+cmd: C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe tools/parity/p20_agent47_scoring_flow_audit.py --trace analysis/parity/p20_full_playthrough.trace.jsonl
+cwd: C:\dgps4-a53\work\wt_a53_final
+rc: 0
+elapsed: 0.1s
+--- stdout ---
+p20-agent47-scoring-flow-v1: trace=analysis/parity/p20_full_playthrough.trace.jsonl bytes=106429 sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 records=770
+checks passed: 79/79
+RESULT: PASS (p86 scoring/result transitions conform)
+
+--- stderr ---
+

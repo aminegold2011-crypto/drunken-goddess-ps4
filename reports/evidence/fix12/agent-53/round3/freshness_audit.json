@@ -1,0 +1,973 @@
+{
+  "build_dir": "C:\\dgps4-a53\\work\\build_a53_final",
+  "checks": {
+    "p20_playthrough": {
+      "committed": {
+        "bytes": 106429,
+        "kinds": {
+          "audio": 13,
+          "event": 596,
+          "header": 1,
+          "input": 39,
+          "save": 8,
+          "score": 4,
+          "state": 74,
+          "summary": 1,
+          "ui": 32,
+          "video": 2
+        },
+        "raw_sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+        "records": 770,
+        "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+        "sha256_lf": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
+      },
+      "deterministic": true,
+      "exe": "C:\\dgps4-a53\\work\\build_a53_final\\bin\\dg_playthrough.exe",
+      "fresh": {
+        "bytes": 106429,
+        "kinds": {
+          "audio": 13,
+          "event": 596,
+          "header": 1,
+          "input": 39,
+          "save": 8,
+          "score": 4,
+          "state": 74,
+          "summary": 1,
+          "ui": 32,
+          "video": 2
+        },
+        "records": 770,
+        "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+        "sha256_lf": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
+      },
+      "golden_bytes_equal": true,
+      "golden_sha256_equal": true,
+      "runs": [
+        {
+          "rc": 0,
+          "run": 1,
+          "stderr_tail": "",
+          "stdout": "ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 trace=C:\\dgps4-a53\\work\\a53_r3\\freshness_work\\p20_run1\\trace.jsonl",
+          "summary": {
+            "body_records": 768,
+            "counters": {
+              "audio_cue_bgm": 4,
+              "audio_cue_one_shot": 9,
+              "audio_cue_records": 13,
+              "audio_cue_scripts": 4,
+              "body_records": 768,
+              "boot_harness_records": 108,
+              "boot_harness_ticks": 2550,
+              "final_tick": 2795,
+              "menu_bound": 27,
+              "records": 770,
+              "result_bound": 37,
+              "result_status_rows": 4,
+              "save_profile_bytes": 4623,
+              "save_settings_bytes": 464,
+              "save_system_bytes": 1869,
+              "script_bgm_plays": 6,
+              "script_bgm_stops": 2,
+              "script_commands_executed": 974,
+              "script_dialogue_events": 78,
+              "script_dispatches": 56,
+              "script_ending_hides": 1,
+              "script_ending_shows": 1,
+              "script_endings_recorded": 1,
+              "script_events_control": 158,
+              "script_events_dispatched": 658,
+              "script_events_lifecycle": 167,
+              "script_events_routed": 333,
+              "script_events_unrouted": 0,
+              "script_executions": 56,
+              "script_faults": 0,
+              "script_se_plays": 17,
+              "script_wait_events": 13,
+              "search_coins": 50,
+              "search_events": 8,
+              "search_log_hash_low32": 240265576,
+              "search_rabbit_coin": 50,
+              "session_entries": 598,
+              "session_score_records": 1,
+              "session_states": 15,
+              "session_ticks": 153
+            },
+            "final_screen": "load",
+            "final_tick": 2795,
+            "notes": [
+              "boot/title/pause/settings prefix = dg_boot_harness replay_boot_flow records 0..2549; the scripted Quit Game tail after the final title_entered event is omitted so the playthrough continues Title -> menu (no title_action exit record)",
+              "menu = extracted WB_DifficultySelect driven by UiFlowRuntime scenario difficulty_select + scoring_ui::bind_difficulty_select",
+              "bar_round = r15 run_full_round_scenario(seed=20261229) entries=598 ticks=153 fnv_hash=84d8b725fc947348; WB_MainGame/WB_MainGame_Board mounted from extracted layouts; 13 audio cue records from 4 executed scripts via recovered p13 table; session scripts executed via StoryScriptRunner over decoded story_bundle.json (56 executions, 974 commands, 0 faults)",
+              "search = r18 SearchRuntime(default_catalog): start_search_from_lose, execute_interaction(ToiletMirror), collect_soul_at_spot(WallMirror, SOULS_SPECIAL_SILVER01), resolve_rabbit(RabbitBarTable) +50 coins, reduce_search_count; events=8 hash=6851bd110e522968",
+              "result = WB_GameOver + WB_Choise mounted over real WB_MainGame layout; growth transition input matches the r15 GameOver trace (xp 0, level 1, run alcohol 0); status rows=4 bound=37",
+              "save/load = recovered p73 dg_save format: GVAS BCS_SaveGame (GameData.sav), GVAS BCS_SystemSaveGame (SystemData.sav), GameUserSettings.ini [/Script/Bacchus.BCS_GameUserSettings]; bytes written by the recovered serializers, re-read from disk and parsed by the recovered loaders; digests/sizes read from the written files"
+            ],
+            "ok": true,
+            "records": 770,
+            "screens": [
+              "boot",
+              "title",
+              "menu",
+              "bar_round",
+              "gameplay",
+              "search",
+              "result",
+              "save",
+              "load",
+              "settings",
+              "pause",
+              "video"
+            ],
+            "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
+          },
+          "trace": {
+            "bytes": 106429,
+            "kinds": {
+              "audio": 13,
+              "event": 596,
+              "header": 1,
+              "input": 39,
+              "save": 8,
+              "score": 4,
+              "state": 74,
+              "summary": 1,
+              "ui": 32,
+              "video": 2
+            },
+            "records": 770,
+            "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+            "sha256_lf": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
+          }
+        },
+        {
+          "rc": 0,
+          "run": 2,
+          "stderr_tail": "",
+          "stdout": "ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 trace=C:\\dgps4-a53\\work\\a53_r3\\freshness_work\\p20_run2\\trace.jsonl",
+          "summary": {
+            "body_records": 768,
+            "counters": {
+              "audio_cue_bgm": 4,
+              "audio_cue_one_shot": 9,
+              "audio_cue_records": 13,
+              "audio_cue_scripts": 4,
+              "body_records": 768,
+              "boot_harness_records": 108,
+              "boot_harness_ticks": 2550,
+              "final_tick": 2795,
+              "menu_bound": 27,
+              "records": 770,
+              "result_bound": 37,
+              "result_status_rows": 4,
+              "save_profile_bytes": 4623,
+              "save_settings_bytes": 464,
+              "save_system_bytes": 1869,
+              "script_bgm_plays": 6,
+              "script_bgm_stops": 2,
+              "script_commands_executed": 974,
+              "script_dialogue_events": 78,
+              "script_dispatches": 56,
+              "script_ending_hides": 1,
+              "script_ending_shows": 1,
+              "script_endings_recorded": 1,
+              "script_events_control": 158,
+              "script_events_dispatched": 658,
+              "script_events_lifecycle": 167,
+              "script_events_routed": 333,
+              "script_events_unrouted": 0,
+              "script_executions": 56,
+              "script_faults": 0,
+              "script_se_plays": 17,
+              "script_wait_events": 13,
+              "search_coins": 50,
+              "search_events": 8,
+              "search_log_hash_low32": 240265576,
+              "search_rabbit_coin": 50,
+              "session_entries": 598,
+              "session_score_records": 1,
+              "session_states": 15,
+              "session_ticks": 153
+            },
+            "final_screen": "load",
+            "final_tick": 2795,
+            "notes": [
+              "boot/title/pause/settings prefix = dg_boot_harness replay_boot_flow records 0..2549; the scripted Quit Game tail after the final title_entered event is omitted so the playthrough continues Title -> menu (no title_action exit record)",
+              "menu = extracted WB_DifficultySelect driven by UiFlowRuntime scenario difficulty_select + scoring_ui::bind_difficulty_select",
+              "bar_round = r15 run_full_round_scenario(seed=20261229) entries=598 ticks=153 fnv_hash=84d8b725fc947348; WB_MainGame/WB_MainGame_Board mounted from extracted layouts; 13 audio cue records from 4 executed scripts via recovered p13 table; session scripts executed via StoryScriptRunner over decoded story_bundle.json (56 executions, 974 commands, 0 faults)",
+              "search = r18 SearchRuntime(default_catalog): start_search_from_lose, execute_interaction(ToiletMirror), collect_soul_at_spot(WallMirror, SOULS_SPECIAL_SILVER01), resolve_rabbit(RabbitBarTable) +50 coins, reduce_search_count; events=8 hash=6851bd110e522968",
+              "result = WB_GameOver + WB_Choise mounted over real WB_MainGame layout; growth transition input matches the r15 GameOver trace (xp 0, level 1, run alcohol 0); status rows=4 bound=37",
+              "save/load = recovered p73 dg_save format: GVAS BCS_SaveGame (GameData.sav), GVAS BCS_SystemSaveGame (SystemData.sav), GameUserSettings.ini [/Script/Bacchus.BCS_GameUserSettings]; bytes written by the recovered serializers, re-read from disk and parsed by the recovered loaders; digests/sizes read from the written files"
+            ],
+            "ok": true,
+            "records": 770,
+            "screens": [
+              "boot",
+              "title",
+              "menu",
+              "bar_round",
+              "gameplay",
+              "search",
+              "result",
+              "save",
+              "load",
+              "settings",
+              "pause",
+              "video"
+            ],
+            "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
+          },
+          "trace": {
+            "bytes": 106429,
+            "kinds": {
+              "audio": 13,
+              "event": 596,
+              "header": 1,
+              "input": 39,
+              "save": 8,
+              "score": 4,
+              "state": 74,
+              "summary": 1,
+              "ui": 32,
+              "video": 2
+            },
+            "records": 770,
+            "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+            "sha256_lf": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
+          }
+        }
+      ]
+    },
+    "p20_tools": {
+      "agent31_acceptance_check": {
+        "cmd": [
+          "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+          "C:\\dgps4-a53\\work\\wt_a53_final\\tools\\parity\\p20_agent31_acceptance.py",
+          "check",
+          "--trace",
+          "C:\\dgps4-a53\\work\\a53_r3\\freshness_work\\p20_run1\\trace.jsonl"
+        ],
+        "rc": 0,
+        "stderr_tail": "",
+        "stdout_tail": "PASS (dg-p20-acceptance-check-v1)\r\n  ok: schema\r\n  ok: canonical_bytes\r\n  ok: source_port\r\n  ok: summary_ok\r\n  ok: header_screens_all\r\n  ok: state_screens_all\r\n  ok: first_state_boot\r\n  ok: cues_all\r\n  ok: save_load_roundtrip\r\n"
+      },
+      "agent47_scoring_flow_audit": {
+        "cmd": [
+          "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+          "C:\\dgps4-a53\\work\\wt_a53_final\\tools\\parity\\p20_agent47_scoring_flow_audit.py",
+          "--trace",
+          "C:\\dgps4-a53\\work\\a53_r3\\freshness_work\\p20_run1\\trace.jsonl"
+        ],
+        "rc": 0,
+        "stderr_tail": "",
+        "stdout_tail": "p20-agent47-scoring-flow-v1: trace=C:\\dgps4-a53\\work\\a53_r3\\freshness_work\\p20_run1\\trace.jsonl bytes=106429 sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 records=770\r\nchecks passed: 79/79\r\nRESULT: PASS (p86 scoring/result transitions conform)\r\n"
+      },
+      "trace_tool_check_golden": {
+        "cmd": [
+          "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+          "C:\\dgps4-a53\\work\\wt_a53_final\\tools\\parity\\p20_trace_tool.py",
+          "check-golden",
+          "--trace",
+          "C:\\dgps4-a53\\work\\a53_r3\\freshness_work\\p20_run1\\trace.jsonl",
+          "--golden",
+          "C:\\dgps4-a53\\work\\wt_a53_final\\analysis\\parity\\p20_trace_golden.json"
+        ],
+        "rc": 0,
+        "stderr_tail": "",
+        "stdout_tail": "PASS golden=analysis/parity/p20_full_playthrough.trace.jsonl trace_sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 bytes=106429 records=770\r\n"
+      },
+      "trace_tool_validate": {
+        "cmd": [
+          "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+          "C:\\dgps4-a53\\work\\wt_a53_final\\tools\\parity\\p20_trace_tool.py",
+          "validate",
+          "--trace",
+          "C:\\dgps4-a53\\work\\a53_r3\\freshness_work\\p20_run1\\trace.jsonl"
+        ],
+        "rc": 0,
+        "stderr_tail": "",
+        "stdout_tail": "PASS trace=trace.jsonl sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 bytes=106429 records=770 source=port scenario=p20.full_playthrough covered=boot,title,menu,bar_round,search,result,pause,settings,save,load\r\n"
+      }
+    },
+    "pin_scan": {
+      "count_hits": [
+        {
+          "file": "docs/parity_playthrough.md",
+          "fresh_equal": true,
+          "gating": false,
+          "line": 289,
+          "pattern": "session_entries",
+          "text": "`session_entries=598`, `session_ticks=153`, `session_trace_hash=84d8b725fc947348`),",
+          "value": "598"
+        },
+        {
+          "file": "docs/parity_playthrough.md",
+          "fresh_equal": true,
+          "gating": false,
+          "line": 294,
+          "pattern": "records_cli",
+          "text": "`ok=1 records=770 body_records=768 .* final_screen=load`.",
+          "value": "770"
+        },
+        {
+          "file": "reports/tasks/fix12.md",
+          "fresh_equal": true,
+          "gating": false,
+          "line": 49,
+          "pattern": "session_entries",
+          "text": "- session counters in the final playthrough summary: `session_entries=598`,",
+          "value": "598"
+        },
+        {
+          "file": "reports/tasks/fix12.md",
+          "fresh_equal": true,
+          "gating": false,
+          "line": 177,
+          "pattern": "records_cli",
+          "text": "| dg_playthrough x2 + determinism | `dg_playthrough.exe --repo-root . --out ... --trace ... --summary ...` twice; `p20_trace_tool.py determinism` across 3 files | both `ok=1 records=770 body_records=7",
+          "value": "770"
+        },
+        {
+          "file": "tests/parity/test_fix12_pin_consistency_audit.py",
+          "fresh_equal": false,
+          "gating": true,
+          "line": 54,
+          "pattern": "sessions_entries_json",
+          "text": "\"counters\": {\"session_entries\": 597, \"session_ticks\": 153,",
+          "value": "597"
+        },
+        {
+          "file": "tests/parity/test_p20_agent47_scoring_flow_audit.py",
+          "fresh_equal": true,
+          "gating": true,
+          "line": 110,
+          "pattern": "sessions_entries_json",
+          "text": "\"session_entries\": 598, \"session_ticks\": 153,",
+          "value": "598"
+        },
+        {
+          "file": "tests/playthrough/CMakeLists.txt",
+          "fresh_equal": true,
+          "gating": true,
+          "line": 29,
+          "pattern": "records_cli",
+          "text": "PASS_REGULAR_EXPRESSION \"ok=1 records=770 body_records=768 .* final_screen=load\"",
+          "value": "770"
+        },
+        {
+          "file": "tools/parity/fix12_agent9_save_load_f2_f7_audit.py",
+          "fresh_equal": true,
+          "gating": true,
+          "line": 46,
+          "pattern": "records_cli",
+          "text": "ok=1 records=770 body_records=768 sha256=a079ce1b...",
+          "value": "770"
+        },
+        {
+          "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+          "fresh_equal": true,
+          "gating": true,
+          "line": 82,
+          "pattern": "P86_SESSION_ENTRIES",
+          "text": "P86_SESSION_ENTRIES = 598",
+          "value": "598"
+        }
+      ],
+      "fresh_count_hits": [
+        {
+          "file": "docs/parity_playthrough.md",
+          "fresh_equal": true,
+          "gating": false,
+          "line": 289,
+          "pattern": "session_entries",
+          "text": "`session_entries=598`, `session_ticks=153`, `session_trace_hash=84d8b725fc947348`),",
+          "value": "598"
+        },
+        {
+          "file": "docs/parity_playthrough.md",
+          "fresh_equal": true,
+          "gating": false,
+          "line": 294,
+          "pattern": "records_cli",
+          "text": "`ok=1 records=770 body_records=768 .* final_screen=load`.",
+          "value": "770"
+        },
+        {
+          "file": "reports/tasks/fix12.md",
+          "fresh_equal": true,
+          "gating": false,
+          "line": 49,
+          "pattern": "session_entries",
+          "text": "- session counters in the final playthrough summary: `session_entries=598`,",
+          "value": "598"
+        },
+        {
+          "file": "reports/tasks/fix12.md",
+          "fresh_equal": true,
+          "gating": false,
+          "line": 177,
+          "pattern": "records_cli",
+          "text": "| dg_playthrough x2 + determinism | `dg_playthrough.exe --repo-root . --out ... --trace ... --summary ...` twice; `p20_trace_tool.py determinism` across 3 files | both `ok=1 records=770 body_records=7",
+          "value": "770"
+        },
+        {
+          "file": "tests/parity/test_p20_agent47_scoring_flow_audit.py",
+          "fresh_equal": true,
+          "gating": true,
+          "line": 110,
+          "pattern": "sessions_entries_json",
+          "text": "\"session_entries\": 598, \"session_ticks\": 153,",
+          "value": "598"
+        },
+        {
+          "file": "tests/playthrough/CMakeLists.txt",
+          "fresh_equal": true,
+          "gating": true,
+          "line": 29,
+          "pattern": "records_cli",
+          "text": "PASS_REGULAR_EXPRESSION \"ok=1 records=770 body_records=768 .* final_screen=load\"",
+          "value": "770"
+        },
+        {
+          "file": "tools/parity/fix12_agent9_save_load_f2_f7_audit.py",
+          "fresh_equal": true,
+          "gating": true,
+          "line": 46,
+          "pattern": "records_cli",
+          "text": "ok=1 records=770 body_records=768 sha256=a079ce1b...",
+          "value": "770"
+        },
+        {
+          "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+          "fresh_equal": true,
+          "gating": true,
+          "line": 82,
+          "pattern": "P86_SESSION_ENTRIES",
+          "text": "P86_SESSION_ENTRIES = 598",
+          "value": "598"
+        }
+      ],
+      "fresh_hits": [
+        {
+          "file": "analysis/parity/p20_trace_golden.json",
+          "fresh_equal": true,
+          "kind": "p20_sha_prefix",
+          "line": 121,
+          "text": "\"trace_sha256\": \"a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77\"",
+          "token": "a079ce1b"
+        },
+        {
+          "file": "docs/parity_playthrough.md",
+          "fresh_equal": true,
+          "kind": "p20_sha_prefix",
+          "line": 165,
+          "text": "`a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77`.",
+          "token": "a079ce1b"
+        },
+        {
+          "file": "docs/parity_playthrough.md",
+          "fresh_equal": true,
+          "kind": "p20_sha_prefix",
+          "line": 206,
+          "text": "| `run1` | `a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77` | 106429 | 770 | 2795 | `load` |",
+          "token": "a079ce1b"
+        },
+        {
+          "file": "docs/parity_playthrough.md",
+          "fresh_equal": true,
+          "kind": "p20_sha_prefix",
+          "line": 207,
+          "text": "| `run2` | `a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77` | 106429 | 770 | 2795 | `load` |",
+          "token": "a079ce1b"
+        },
+        {
+          "file": "docs/parity_playthrough.md",
+          "fresh_equal": true,
+          "kind": "p20_sha_prefix",
+          "line": 213,
+          "text": "# VALID ... records=770 source=port scenario=p20.full_playthrough screens=boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video sha256=a079ce1b...",
+          "token": "a079ce1b"
+        },
+        {
+          "file": "docs/parity_playthrough.md",
+          "fresh_equal": true,
+          "kind": "p20_sha_prefix",
+          "line": 216,
+          "text": "# PASS ... sha256=a079ce1b... bytes=106429 records=770 covered=boot,title,menu,bar_round,search,result,pause,settings,save,load",
+          "token": "a079ce1b"
+        },
+        {
+          "file": "docs/parity_playthrough.md",
+          "fresh_equal": true,
+          "kind": "p20_sha_prefix",
+          "line": 225,
+          "text": "# PASS golden=p20.full_playthrough trace_sha256=a079ce1b...",
+          "token": "a079ce1b"
+        },
+        {
+          "file": "docs/parity_playthrough.md",
+          "fresh_equal": true,
+          "kind": "p20_sha_prefix",
+          "line": 270,
+          "text": "sha256 `a079ce1b...`, 770 records / 106429 B; evidence",
+          "token": "a079ce1b"
+        },
+        {
+          "file": "docs/parity_playthrough.md",
+          "fresh_equal": true,
+          "kind": "p20_sha_prefix",
+          "line": 273,
+          "text": "`a079ce1b...`, 770 records (`analysis/parity/p20_agent9_host_integration.json`);",
+          "token": "a079ce1b"
+        },
+        {
+          "file": "reports/tasks/fix12.md",
+          "fresh_equal": true,
+          "kind": "p20_sha_prefix",
+          "line": 40,
+          "text": "`a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77`**,",
+          "token": "a079ce1b"
+        },
+        {
+          "file": "reports/tasks/fix12.md",
+          "fresh_equal": true,
+          "kind": "p20_sha_prefix",
+          "line": 175,
+          "text": "| p20 trace validate / golden | `python tools\\parity\\p20_trace_tool.py validate` + `check-golden` | PASS sha256 `a079ce1b...`, 770 records, 106,429 B \u2014 `p20_trace_validate.txt`, `p20_check_golden.txt` |",
+          "token": "a079ce1b"
+        },
+        {
+          "file": "reports/tasks/fix12.md",
+          "fresh_equal": true,
+          "kind": "p20_sha_prefix",
+          "line": 177,
+          "text": "| dg_playthrough x2 + determinism | `dg_playthrough.exe --repo-root . --out ... --trace ... --summary ...` twice; `p20_trace_tool.py determinism` across 3 files | both `ok=1 records=770 body_records=768 final_tick=2795 f",
+          "token": "a079ce1b"
+        },
+        {
+          "file": "reports/tasks/fix12.md",
+          "fresh_equal": true,
+          "kind": "p20_sha_prefix",
+          "line": 178,
+          "text": "| agent-31 acceptance | `python tools\\parity\\p20_agent31_acceptance.py run --runner-cmd '[...dg_playthrough.exe...]' --runs 2 --out analysis\\parity\\p20_agent31_full_run_acceptance.json` | **PASS** runs_completed/determin",
+          "token": "a079ce1b"
+        },
+        {
+          "file": "reports/tasks/fix12.md",
+          "fresh_equal": true,
+          "kind": "p20_sha_prefix",
+          "line": 179,
+          "text": "| agent-9 host integration | `python tools\\parity\\p20_agent9_host_integration_check.py --repo . --playthrough-exe ... --boot-harness-exe ... --out analysis\\parity\\p20_agent9_host_integration.json` | **PASS checks=10 fail",
+          "token": "a079ce1b"
+        },
+        {
+          "file": "tools/parity/fix12_agent9_save_load_f2_f7_audit.py",
+          "fresh_equal": true,
+          "kind": "p20_sha_prefix",
+          "line": 46,
+          "text": "ok=1 records=770 body_records=768 sha256=a079ce1b...",
+          "token": "a079ce1b"
+        },
+        {
+          "file": "tools/parity/fix12_agent9_save_load_f2_f7_audit.py",
+          "fresh_equal": true,
+          "kind": "p20_sha_prefix",
+          "line": 68,
+          "text": "PLAYTHROUGH_SHA = \"a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77\"",
+          "token": "a079ce1b"
+        }
+      ],
+      "stale_count_hits": [
+        {
+          "file": "tests/parity/test_fix12_pin_consistency_audit.py",
+          "fresh_equal": false,
+          "gating": true,
+          "line": 54,
+          "pattern": "sessions_entries_json",
+          "text": "\"counters\": {\"session_entries\": 597, \"session_ticks\": 153,",
+          "value": "597"
+        }
+      ],
+      "stale_hits": [
+        {
+          "file": "docs/parity_playthrough.md",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 26,
+          "text": "| bar_round | 2570-2723 | `dg_gameplay_session` r15 `run_full_round_scenario(seed=20261229)`, `dg_ui` scenario `bar_hud` (`WB_MainGame`, `WB_MainGame_Board`), recovered p86 scoring defaults | `MapEntry From=NewGame` -> 6",
+          "token": "571eb369dfbe3c52"
+        },
+        {
+          "file": "docs/parity_playthrough.md",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 26,
+          "text": "| bar_round | 2570-2723 | `dg_gameplay_session` r15 `run_full_round_scenario(seed=20261229)`, `dg_ui` scenario `bar_hud` (`WB_MainGame`, `WB_MainGame_Board`), recovered p86 scoring defaults | `MapEntry From=NewGame` -> 6",
+          "token": "59cf0e5d7ee1cf6e"
+        },
+        {
+          "file": "docs/parity_playthrough.md",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 26,
+          "text": "| bar_round | 2570-2723 | `dg_gameplay_session` r15 `run_full_round_scenario(seed=20261229)`, `dg_ui` scenario `bar_hud` (`WB_MainGame`, `WB_MainGame_Board`), recovered p86 scoring defaults | `MapEntry From=NewGame` -> 6",
+          "token": "a6ce4727d645f155"
+        },
+        {
+          "file": "docs/parity_playthrough.md",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 26,
+          "text": "| bar_round | 2570-2723 | `dg_gameplay_session` r15 `run_full_round_scenario(seed=20261229)`, `dg_ui` scenario `bar_hud` (`WB_MainGame`, `WB_MainGame_Board`), recovered p86 scoring defaults | `MapEntry From=NewGame` -> 6",
+          "token": "aa251774ca587d40"
+        },
+        {
+          "file": "docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md",
+          "fresh_equal": false,
+          "kind": "p20_sha_prefix",
+          "line": 155,
+          "text": "- **P06-A p20 732-rec trace:** run the p20 732-rec trace/golden (8b579471 or",
+          "token": "8b579471"
+        },
+        {
+          "file": "docs/ps4/P93_P95_BIG_TEAM_SPLIT.md",
+          "fresh_equal": false,
+          "kind": "p20_sha_prefix",
+          "line": 29,
+          "text": "| P93-11 | a44 | **p20 playthrough parity vs original.** Run p20 732-rec trace (sha 8b579471), ctest 185/185, docs/parity_playthrough.md inside candidate; compare behavior/goldens vs original reference; report exact mism",
+          "token": "8b579471"
+        },
+        {
+          "file": "docs/ps4/P93_P95_BIG_TEAM_SPLIT.md",
+          "fresh_equal": false,
+          "kind": "p20_sha_prefix",
+          "line": 63,
+          "text": "| P93-33 | a47 | **p20 golden/trace debug + fix.** Diagnose stale p20 golden (`3dc12fa8` fresh vs `8b579471` pin; lines 724/728/732 differ incl. GameData.sav); compare save-load/trace behavior vs original, establish corr",
+          "token": "8b579471"
+        },
+        {
+          "file": "docs/ps4/P93_P95_BIG_TEAM_SPLIT.md",
+          "fresh_equal": false,
+          "kind": "p20_sha_prefix",
+          "line": 112,
+          "text": "| P95-23 | a47 | **p20 playthrough/trace verification.** Rerun p20 732-rec trace 8b579471 + tests/ctest and verify p20 evidence freshness in final gate; compare runtime/trace vs original. |",
+          "token": "8b579471"
+        },
+        {
+          "file": "tests/gameplay/test_fix12_agent20_r23_bridge.cpp",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 316,
+          "text": "// aa251774ca587d40, 57 executions, 1096 commands, 721 events / 369 routed /",
+          "token": "aa251774ca587d40"
+        },
+        {
+          "file": "tests/gameplay/test_fix12_agent20_r23_bridge.cpp",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 318,
+          "text": "// aa251774ca587d40 (a13 fix12 BustPlayer F3/F4 async coin flip moves this to",
+          "token": "aa251774ca587d40"
+        },
+        {
+          "file": "tests/gameplay/test_fix12_agent20_r23_bridge.cpp",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 319,
+          "text": "// 576 entries / 153 ticks / 59cf0e5d7ee1cf6e; a18 F5 GameOver moves it to",
+          "token": "59cf0e5d7ee1cf6e"
+        },
+        {
+          "file": "tests/gameplay/test_fix12_agent20_r23_bridge.cpp",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 320,
+          "text": "// 589 entries / 153 ticks / 571eb369dfbe3c52, script totals unchanged),",
+          "token": "571eb369dfbe3c52"
+        },
+        {
+          "file": "tests/gameplay/test_fix12_agent20_r23_bridge.cpp",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 328,
+          "text": "// 3a80607ffc002bcb; on the merged fix12c F1/F2 + LP-residual tree the same",
+          "token": "3a80607ffc002bcb"
+        },
+        {
+          "file": "tests/gameplay/test_fix12_agent20_r23_bridge.cpp",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 329,
+          "text": "// counts hold with trace 597 entries / 153 ticks / a6ce4727d645f155), whose",
+          "token": "a6ce4727d645f155"
+        },
+        {
+          "file": "tests/gameplay/test_main_game_session_scenario.cpp",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 90,
+          "text": "// entries / 32 ticks (hash aa251774ca587d40). fix12 F1+F2 (agent-25,",
+          "token": "aa251774ca587d40"
+        },
+        {
+          "file": "tests/gameplay/test_main_game_session_scenario.cpp",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 102,
+          "text": "// ticks, hash a6ce4727d645f155.",
+          "token": "a6ce4727d645f155"
+        },
+        {
+          "file": "tests/gameplay/test_main_game_session_scenario.cpp",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 219,
+          "text": "// tree (597 entries, 153 ticks, hash 581e1b878bc2cfbb).",
+          "token": "581e1b878bc2cfbb"
+        },
+        {
+          "file": "tests/parity/test_fix12_pin_consistency_audit.py",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 55,
+          "text": "\"session_trace_hash\": \"d4693f732f73531a\",",
+          "token": "d4693f732f73531a"
+        },
+        {
+          "file": "tests/parity/test_fix12_pin_consistency_audit.py",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 85,
+          "text": "'CHECK_HASH(\"3a80607ffc002bcb\");\\n'",
+          "token": "3a80607ffc002bcb"
+        },
+        {
+          "file": "tests/parity/test_fix12_pin_consistency_audit.py",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 98,
+          "text": "\"r15.hash\": \"d4693f732f73531a\",",
+          "token": "d4693f732f73531a"
+        },
+        {
+          "file": "tests/parity/test_fix12_pin_consistency_audit.py",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 113,
+          "text": "self.assertIn((\"tests/pins.cpp\", 3, \"3a80607ffc002bcb\",",
+          "token": "3a80607ffc002bcb"
+        },
+        {
+          "file": "tests/parity/test_fix12_pin_consistency_audit.py",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 114,
+          "text": "\"d4693f732f73531a\"), stale)",
+          "token": "d4693f732f73531a"
+        },
+        {
+          "file": "tests/parity/test_fix12_pin_consistency_audit.py",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 123,
+          "text": "self.assertIn('CHECK_HASH(\"d4693f732f73531a\");', text)",
+          "token": "d4693f732f73531a"
+        },
+        {
+          "file": "tests/parity/test_p20_agent21_reference_flow.py",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 323,
+          "text": "# / 153 ticks / 84d8b725fc947348 (was 597 / a6ce4727d645f155 before a47),",
+          "token": "a6ce4727d645f155"
+        },
+        {
+          "file": "tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 240,
+          "text": "//    is 597 entries / 153 ticks / a6ce4727d645f155 after the a57/a60/a18 union",
+          "token": "a6ce4727d645f155"
+        },
+        {
+          "file": "tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 289,
+          "text": "//    597 entries / 153 ticks / a6ce4727d645f155.",
+          "token": "a6ce4727d645f155"
+        },
+        {
+          "file": "tests/ps4_app/test_runtime_engine.cpp",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 192,
+          "text": "// ticks (was 32) and adds 8 trace rows (was 568 / aa251774ca587d40).",
+          "token": "aa251774ca587d40"
+        },
+        {
+          "file": "tests/ps4_app/test_runtime_engine.cpp",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 203,
+          "text": "// a6ce4727d645f155.",
+          "token": "a6ce4727d645f155"
+        },
+        {
+          "file": "tests/ps4_app/test_runtime_real_flow.cpp",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 377,
+          "text": "// gate): 597 trace entries, 153 ticks, hash a6ce4727d645f155 (a57/a60/a18",
+          "token": "a6ce4727d645f155"
+        },
+        {
+          "file": "tools/parity/fix12_pin_consistency_audit.py",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 173,
+          "text": "\"3a80607ffc002bcb\",",
+          "token": "3a80607ffc002bcb"
+        },
+        {
+          "file": "tools/parity/fix12_pin_consistency_audit.py",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 174,
+          "text": "\"571eb369dfbe3c52\",",
+          "token": "571eb369dfbe3c52"
+        },
+        {
+          "file": "tools/parity/fix12_pin_consistency_audit.py",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 176,
+          "text": "\"0d71289b94f44938\",",
+          "token": "0d71289b94f44938"
+        },
+        {
+          "file": "tools/parity/fix12_pin_consistency_audit.py",
+          "fresh_equal": false,
+          "kind": "p20_sha_prefix",
+          "line": 177,
+          "text": "\"b4422c30a78f493ab985f260ba1e7420dd216bd249787661c225c0e9d9d0e7dc\",",
+          "token": "b4422c30"
+        },
+        {
+          "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 19,
+          "text": "562 / 0518e3a233655d38); a13 splits BustPlayer's synchronous coin flip into",
+          "token": "0518e3a233655d38"
+        },
+        {
+          "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 23,
+          "text": "59cf0e5d7ee1cf6e; previously 568 / 32 ticks / aa251774ca587d40); a18 F5",
+          "token": "59cf0e5d7ee1cf6e"
+        },
+        {
+          "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 23,
+          "text": "59cf0e5d7ee1cf6e; previously 568 / 32 ticks / aa251774ca587d40); a18 F5",
+          "token": "aa251774ca587d40"
+        },
+        {
+          "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 25,
+          "text": "and adds 13 GameOver lifecycle rows (+13 -> 589 / 571eb369dfbe3c52), then",
+          "token": "571eb369dfbe3c52"
+        },
+        {
+          "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 27,
+          "text": "refresh the hash -> 597 / a6ce4727d645f155; the fix12a slices + final owner",
+          "token": "a6ce4727d645f155"
+        },
+        {
+          "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 80,
+          "text": "#    trace_hash a6ce4727d645f155; seed 12345 -> 597 / 581e1b878bc2cfbb)",
+          "token": "a6ce4727d645f155"
+        },
+        {
+          "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 80,
+          "text": "#    trace_hash a6ce4727d645f155; seed 12345 -> 597 / 581e1b878bc2cfbb)",
+          "token": "581e1b878bc2cfbb"
+        },
+        {
+          "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+          "fresh_equal": false,
+          "kind": "r15_hash",
+          "line": 507,
+          "text": "\"such as 571eb369dfbe3c52, 1f78bbcd77032a08 or f142f4eacaa64e57 \"",
+          "token": "571eb369dfbe3c52"
+        }
+      ]
+    },
+    "r15_full_round": {
+      "bytes": 37580,
+      "committed": {
+        "bytes": 37580,
+        "entries": 598,
+        "hash": "84d8b725fc947348",
+        "lf_sha256": "4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2",
+        "raw_sha256": "4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2",
+        "sha256_lf": "4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2",
+        "states": "MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver",
+        "ticks": 153
+      },
+      "entries": 598,
+      "exe": "C:\\dgps4-a53\\work\\build_a53_final\\bin\\dg_gameplay_session_trace.exe",
+      "golden_bytes_equal_lf": true,
+      "golden_entries_equal": true,
+      "golden_hash_equal": true,
+      "golden_ticks_equal": true,
+      "hash": "84d8b725fc947348",
+      "rc": 0,
+      "sha256_lf": "4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2",
+      "states": "MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver",
+      "stderr_tail": "",
+      "ticks": 153
+    },
+    "r15_seed12345": {
+      "bytes": 37580,
+      "committed_path": null,
+      "entries": 598,
+      "exe": "C:\\dgps4-a53\\work\\build_a53_final\\bin\\dg_gameplay_session_trace.exe",
+      "hash": "e8295db5d337a882",
+      "rc": 0,
+      "sha256_lf": "d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b",
+      "states": "MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver",
+      "ticks": 153
+    }
+  },
+  "fresh_values": {
+    "p20_records": 770,
+    "p20_sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+    "r15_entries": 598,
+    "r15_hash": "84d8b725fc947348",
+    "r15_seed12345_hash": "e8295db5d337a882"
+  },
+  "problems": [
+    "stale pin tokens in gating files: 33",
+    "stale count pins in gating files: 1"
+  ],
+  "root": "C:\\dgps4-a53\\work\\wt_a53_final",
+  "tool": "fix12_agent53_freshness_audit",
+  "verdict": "FAIL"
+}

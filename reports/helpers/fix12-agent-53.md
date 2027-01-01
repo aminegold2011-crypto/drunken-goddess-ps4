@@ -488,3 +488,301 @@ For owner a20 / final integrator:
 5. Ping agent-53 with the final head SHA for a final-head re-run of
    `tools/parity/fix12_agent53_freshness_audit.py` and full exe-dependent
    verification.
+
+---
+
+# Round 3 addendum — independent verification of owner final `af2ddd78`
+
+Owner asked for independent helper re-verification of the final tree before
+`done`. Verified head: `origin/agent-20/fix12` = **`af2ddd78`** (content tree
+`5cb71c28`, report `reports/tasks/fix12.md` 18,869 B), checked out detached in
+`work\wt_a53_final` and built fresh in `work\build_a53_final`
+(`cmake -S ... -G Ninja -DCMAKE_BUILD_TYPE=Release -DDG_BUILD_TESTS=ON
+-DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe`; `cmake --build ... -j 4` -> rc 0,
+673/673 targets, 124 executables). Origin re-fetched at the end of round 3:
+`agent-20/fix12` still `af2ddd78`, `done/fix12` still absent. All numbers below
+were observed on this RDP (agent-53, `C:\dgps4-a53`). Evidence files are under
+`reports/evidence/fix12/agent-53/round3/` (73 files, ~749 KB: JSON/TXT/PATCH/PY,
+no raw original media).
+
+## Verdict
+
+**Core final-tree reproducibility: PASS.** Every pinned artifact, trace/golden,
+ctest, audit tool and the full original-exe conformance battery reproduces on a
+clean build of `af2ddd78` (details in "Reproduced PASS" below).
+
+**Recommendation: do NOT request `done/fix12` yet.** Four concrete items remain
+open on `af2ddd78`: (1) stale committed a28 audit evidence/tool for the 6-arg
+GameOver callback, (2) the confirmed `player_busted` overkill/victory-coin
+mismatch (fix branches exist but are not in `af2ddd78`), (3) the committed
+lifecycle probe no longer compiles and its 61/61 claim is not reproducible on
+the final tree, and (4) three peer fixes / report updates (`fix12b` @ `2d999c83`,
+a49 `ResetProgressForNewGame` @ `33532a05`, a37 growth widget @ `dd54ee00`) are
+not integrated and the report's "Independent helper re-verification" section is
+still a placeholder. Host PASS is not PS4 console PASS; the declared console /
+live-capture residuals remain BLOCKED (see "Blocked / not claimed").
+
+## Findings — open on owner final `af2ddd78`
+
+### F-a28 (confirmed): committed a28 abort/callback audit evidence is stale and the committed tool fails on the final tree
+
+- Committed `reports/evidence/fix12a/agent-25/a28_abort_audit.json` records
+  `GameOverState {"line": 2825, "n_args": 5, "complete": "on_done",
+  "aborted": "on_done", "failed": ""}` — the pre-fix 5-argument call.
+- Final source `src/gameplay/main_game_session.cpp:3095-3096` is the fixed
+  6-argument F5 call (`ctx.run_script("CS_Battle_GameOver", true, on_done,
+  ScriptRunArgs{}, on_done, on_done)`).
+- Running the committed tool (`tools/gameplay/fix12a_agent28_abort_callback_audit.py`)
+  on `af2ddd78` -> **44/45 FAIL**
+  (`gameover_callbacks_shared_completion`: expected 6 args; got 5).
+  Evidence: `a28_committed_on_final.txt`,
+  `a28_abort_audit_committed_on_final.json`.
+- With the tool check adapted to the final 6-arg contract (helper commit
+  `8b66e48d`, check expects `len(args)==6` and `args[2]==args[4]==args[5]=="on_done"`)
+  -> **45/45 PASS** on `af2ddd78`; evidence `a28_abort_audit_fixed.json/.txt`,
+  `a28_committed_evidence_excerpt.txt`.
+- Impact: evidence mismatch only; the source code itself is correct and the F5
+  session tests pass. Need: refresh the committed a28 evidence with the fixed
+  tool (or commit the tool fix) before `done`. Independently confirmed in
+  `#fix12` by a31/a33.
+
+### F-overkill (confirmed, runtime mismatch vs original): `player_busted` is ignored by overkill / victory-coin evaluation
+
+- Independently disassembled from the original shipping exe (sha256
+  `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`, 151,393,064
+  B; `work\a53_overkill_disasm.py`, `overkill_disasm_a53.txt`):
+  - `IsFamOverkill` `0x144df26b0` loads the player status
+    (`rdx = [[rdi+0xb0]+0x340]`) and at `0x144df273c`
+    `cmp byte ptr [rdx+0x120], 0 / je not_busted` — returns false whenever
+    player status byte `+0x120` is non-zero.
+  - `CalcVictoryCoinReward` `0x144ded2b0` calls `IsFamOverkill` at
+    `0x144ded350` and gates the `+excess*rule + 0xf0` overkill bonus on it.
+  - `GetExcessAlcohol` `0x144daa4d0` = `max(0, [rcx+0x124]-[rcx+0x12c])`.
+- Port `af2ddd78` still hardcodes zero:
+  `src/gameplay/scoring.cpp:1887` (`evaluate_victory_coin_reward`) and
+  `src/gameplay/scoring.cpp:2152` (`evaluate_overkill`) both set
+  `status_obj["byte_0x120"] = 0`, while `CheerState` calls
+  `scoring::evaluate_overkill` at `src/gameplay/main_game_session.cpp:2203`
+  **before** computing `player_busted` at line 2242.
+- a31's runtime probe on the final build reports the both-bust case (player
+  15/14, Fam 118/6, rule 1, x2) port
+  `overkill=true excess=112`, `victory_coin base=826 coins=1652`, vs original
+  semantics `base=266 coins=532`. Source/evidence excerpt:
+  `overkill_open_mismatch_a53.txt`.
+- Verified fix branches exist but are NOT ancestors of `af2ddd78`:
+  `origin/agent-16/help-fix12a` @ `1a51af47` (based `91579662`; a31 reports
+  clean integration, 40/40 audit, ctest 205/205, pins unchanged),
+  `origin/agent-47/help-fix12a`, `origin/agent-21/help-fix12` @ `82620512`
+  (additive `9480e9de` on `af2ddd78`, tree `82e919bc`). Need: merge one of
+  these (+ tests/evidence) into the final tree and re-run the comparison.
+
+### F-lifecycle (confirmed, evidence/tooling staleness): committed lifecycle probe does not compile on `af2ddd78`; its 61/61 is not reproducible
+
+- Committed `tools/gameplay/fix12_lifecycle_probe/fix12_lifecycle_probe.cpp`
+  run via its `run_probe.ps1` against `work\build_a53_final` ->
+  **compile FAIL rc=1** (`lifecycle_probe_run.txt`): `RecordingPresentation`
+  is abstract because it does not override the pure virtual
+  `PresentationService::pop_coin_ui(std::string_view)`
+  (`src/gameplay/main_game_session.h`). Yet `reports/tasks/fix12.md` cites the
+  a23/a60 lifecycle probe 61/61 evidence for F3/F7.
+- Adding the `pop_coin_ui` override exposes two more API drifts: the probe
+  uses `ProgressSnapshot::initial_lp` (removed in fix12c) and
+  `MainGameSession::enter_ending` (legacy T29 hook removed in fix12d; final
+  tests use `enter_state(machine, StateIndex::Ending_01)`).
+- A minimal API-only patch (2 files, 20 insertions / 3 deletions,
+  `lifecycle_probe_final_tree_api_fix.patch`, applies cleanly with
+  `git apply --check` on `af2ddd78`) compiles and links the probe against the
+  final build: **55/61 pass, 6 fail** (`lifecycle_probe_a23_fixed.json/.txt`,
+  `lifecycle_probe_summary.txt`). All 6 failures are the probe's expectations
+  that `AddCoinBattleWin` / `RestartMainGame` execute **after**
+  `script_completed`; final tree intentionally executes the decoded result
+  body before `script_completed` per a34 (`reports/tasks/fix12a.md:14`,
+  `tests/gameplay/test_main_game_session_results.cpp` and
+  `test_story_script_runner.cpp`; 69/69 session tests pass). The 6 checks:
+  `f1_f7_bustboth_t27.{restart_after_script, draw_award_once_after_completion}`,
+  `f2_bustbartender_t26.{result_award_once_after_completion,
+  result_commands_after_script_completion}` and the same two in
+  `f2_bustbartender_t26_fam_already_won`.
+- Interpretation: no new gameplay regression confirmed here — the six failing
+  expectations encode pre-a34 ordering — but the committed probe and its
+  "61/61" evidence are stale on the final tree. Either refresh the probe
+  expectations + regenerate evidence, or replace that evidence reference with
+  the final-tree a34 tests and state the probe drift honestly. The API patch
+  is kept as evidence, not silently applied to the candidate.
+
+### F-integration (confirmed by ref ancestry; peer findings reproduced)
+
+- `af2ddd78` does not contain `fix12b` final `origin/agent-13/fix12b` @
+  `2d999c83` (adds duplicate-DG_TEST guard `tools/gameplay/check_duplicate_dg_tests.py`,
+  a45/a42 `IsLevelUpOnly` evidence correction, a44 F5 static-list limitation,
+  pre-existing ShowLevelUp/ShowGrowthScreen residuals; a33 finding). The
+  committed `reports/tasks/fix12b.md` is the older `40c8da8b` version and
+  `tools/gameplay/check_duplicate_dg_tests.py` is absent from `af2ddd78`.
+- a37 growth-widget wiring `origin/agent-37/help-fix12` @ `dd54ee00` is not
+  merged (owner report still lists `B_SHOW_GROWTH_LEFT`,
+  `growth_is_level_up_only` / `ShowGrowthScreen` unhandled).
+- a49 round-5 `ResetProgressForNewGame` early-return fix
+  `origin/agent-49/help-fix12` @ `33532a05` (preserve baseline/fam_won on
+  early returns, `mark_fam_won` after Challenge rebuild + exe audit) is not in
+  `af2ddd78`.
+- `reports/tasks/fix12.md:215-218` "Independent helper re-verification" is
+  still `_Pending helper response..._` (this report is that response; owner
+  must append it and update the final report with the items above).
+
+## Freshness-audit nuance (not a blocker by itself)
+
+My stricter `tools/parity/fix12_agent53_freshness_audit.py` on `af2ddd78`
+exits 1 (`verdict: FAIL`, `problems: ["stale pin tokens in gating files: 33",
+"stale count pins in gating files: 1"]`, `freshness_audit.json/.txt`). All
+fresh-value checks PASS (r15 598/153/`84d8b725fc947348`, seed 12345 598/153/
+`e8295db5d337a882`, p20 770 records / `a079ce1b...` equal to committed trace,
+golden and counters). Classification of the 34 hits:
+
+- 33 token hits are historical comments / docstrings / legacy fixture lists,
+  not live pins: `docs/parity_playthrough.md:26` (old `bar_round` hashes
+  `571eb369dfbe3c52`, `59cf0e5d7ee1cf6e`, `a6ce4727d645f155`,
+  `aa251774ca587d40` in a history parenthetical), planning docs
+  (`docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md:155`,
+  `docs/ps4/P93_P95_BIG_TEAM_SPLIT.md:29,63,112` old p20 `8b579471`),
+  test comments (`tests/gameplay/test_fix12_agent20_r23_bridge.cpp`,
+  `test_main_game_session_scenario.cpp`, `test_p20_agent21_reference_flow.py`,
+  `test_fix12_agent51_overkill_bridge.cpp`, `tests/ps4_app/*`), the
+  deliberate legacy-hash fixture list in `tests/parity/test_fix12_pin_consistency_audit.py`,
+  and docstrings/legacy lists in `tools/parity/fix12_pin_consistency_audit.py`
+  and `tools/parity/p20_agent47_scoring_flow_audit.py`.
+- 1 stale count hit is the intentional negative parser fixture
+  `tests/parity/test_fix12_pin_consistency_audit.py:54` (`"session_entries":
+  597`).
+- The official `tools/parity/fix12_pin_consistency_audit.py` on the final
+  build PASSES: 40 pins, 0 stale, only the 4 advisory legacy literals
+  (`pin_audit.json/.txt`).
+- Minor doc nits worth fixing while refreshing: `docs/parity_playthrough.md:32`
+  still says `769` records = header + `767` body while the actual trace is
+  `770` records / `768` body (a13 also flagged this); the same file's
+  `bar_round` row documents the current `base=800 coins=1600` r15 turn-4
+  reward, which matches the final build, but the both-bust case differs from
+  the original as described in F-overkill.
+
+## Reproduced PASS on `af2ddd78` (fresh build + original exe)
+
+All outputs in `reports/evidence/fix12/agent-53/round3/`:
+
+- Build: rc 0, 673/673 targets, 124 exes (`run_summary.json`).
+- r15 fresh: 598 entries / 153 ticks / hash `84d8b725fc947348`, 37,580 B sha256
+  `4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2` ==
+  committed `analysis/gameplay/r15_full_round_trace.txt`; seed 12345: 598
+  entries / hash `e8295db5d337a882` / sha256
+  `d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b`
+  (`fresh_hashes.txt`).
+- p20 fresh run1/run2: 106,429 B each, sha256
+  `a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77` ==
+  committed `analysis/parity/p20_full_playthrough.trace.jsonl` and golden;
+  `p20_trace_tool.py validate` PASS (770 records), `check-golden` PASS,
+  determinism PASS; `p20_agent31_acceptance.py run --runs 2` **PASS**
+  (traces identical, both 106,429 B, same sha; `p20_agent31_run.json/.txt`);
+  `p20_agent31_acceptance.py check` PASS; agent47 scoring flow 79/79 PASS;
+  agent9 host integration PASS 10/10 checks, 0 gaps, 770 records
+  (`p20_agent9_host_integration.json`, `p20_agent9_host.txt`);
+  agent21 reference flow 818 records / 146,463 B / sha256 `e11f4bbe...` /
+  2 runs deterministic / 63 checks PASS (`reference_flow_evidence.json`);
+  AV cue check PASS (`p20_av_cue_check.txt`).
+  Note: `p20_agent31_acceptance.py check-golden` fails when paired with
+  `analysis/parity/p20_trace_golden.json` because agent31 expects schema
+  `dg-p20-acceptance-golden-v1` while that file is
+  `dg-p20-trace-golden-v1`; this is a wrong-tool pairing, not a defect
+  (agent31 `run` and `p20_trace_tool.py check-golden` both PASS).
+- ctest **205/205** (24.5 s); `dg_gameplay_session_tests` **69/69**;
+  `dg_scoring_tests` **18/18**; `dg_fix12_agent51_overkill_bridge_tests` PASS;
+  `dg_fix12_agent9_saved_progress_bridge_tests` all passed;
+  `dg_p16_agent47_scoring_facade_tests` 8/8.
+- Pin audit PASS 40 pins / 0 stale (`pin_audit.json/.txt`).
+- `p07_validate.py --exe`: PASS (88/88 fingerprints, 14/14 data checks; exe
+  sha256 `9c657b78...`, 151,393,064 B, image base `0x140000000`).
+- `par03_boundary_audit.py`: 171/171 pass + 7/7 defect probes, 0 open,
+  `BOUNDARY_PASS`; `par03_independent_exe_audit.py`: **216/216 PASS**
+  (`par03_boundary.json`, `par03_independent_exe.json`).
+- `fix12_agent43_cpp_exe_scoring_conformance.py`: 193/193 rows MATCH, 0
+  mismatches, 5 declared register residuals (`a43_conformance.json/.txt`).
+- `fix12_agent53_polarity_audit.py`: 36/36 PASS; a52 bridge: 42/42 PASS
+  (exe sha verified); a6 order: 93/93 PASS (decoded sha `4033434e...`);
+  a19: 7 checks PASS (1 result-script run, r15 hash `84d8b725fc947348`);
+  a56 restart: 26/26 PASS with exe; a57 overkill exe: 8/8 PASS; a57 branch:
+  17/17 PASS; a9 saved progress: 26/26 PASS, 0 skipped; a28 (patched tool):
+  45/45 PASS.
+- `python -m unittest discover -s tests/parity`: **423 tests, OK (skipped=3)**
+  in 152.6 s.
+- Fresh original state probe (`work\state_probe_a53`, dotnet net10.0, built
+  against original Paks): 5/5 assets loaded, 0 failed, 541,462 B, sha256
+  `b1433771e950574f9f104c182da95d6c39a566f457e8cbc10fd3dc5a89aa7ac0`,
+  deterministic across two local runs (identical bytes). Committed usmap sha
+  matches. Regenerated a47 original Kismet digest: **22/22 PASS**, all 22
+  checks identical to the committed digest; only `probe_sha256` differs from
+  committed `8f53290c...` (both 541,462 B; raw committed probe JSON is not in
+  the repo, so the byte cause cannot be verified; helper a38 independently
+  obtained the same `b1433771...`).
+  (`state_probe_a53_run.txt`, `state_probe_probe_assets.txt`,
+  `original_kismet_probe_digest_a53.json/.txt`,
+  `a47_digest_fresh_vs_committed.txt`.)
+
+## Blocked / not claimed
+
+Unchanged residuals, honestly declared in `reports/tasks/fix12.md`: original
+live-runtime capture (`B_RUNTIME_CAPTURE`), Blueprint bytecode recovery
+(`B_BP_BYTECODE`), retry-option bytes (`B_RETRY_OPTION_BYTES`), PS4 hardware
+0/12 (no console evidence available on this host), `B_SHOW_GROWTH_LEFT` /
+growth level-up-only handling, Ending_02 optional / unmodeled duration.
+Everything above is host-side verification against the original shipping exe
+and committed artifacts; it must not be represented as PS4 console PASS.
+
+## Changes (round 3 on `agent-53/help-fix12`)
+
+- Merged owner final `af2ddd78` into the helper branch (`3ad5e79c`, 15
+  conflicts resolved to the owner-final tree while keeping the round-2 helper
+  report, freshness tool and round-2 evidence), so the help branch is based on
+  the final tree and cherry-pickable.
+- `8b66e48d`: adapt `tools/gameplay/fix12a_agent28_abort_callback_audit.py`
+  GameOver check to the final 6-arg F5 contract (`45/45` on `af2ddd78`).
+- Added `reports/evidence/fix12/agent-53/round3/` (73 evidence files: build /
+  audit outputs, `verify_final_tree_a53.py`, `overkill_disasm_a53.py`,
+  `overkill_disasm_a53.txt`, `overkill_open_mismatch_a53.txt`,
+  `lifecycle_probe_final_tree_api_fix.patch`, `lifecycle_probe_*.json/.txt`,
+  `freshness_audit.json/.txt`, `owner_final_refs.txt`, fresh hashes).
+- This round-3 addendum.
+
+## Verification (round 3 commands)
+
+```
+cmake -S work\wt_a53_final -B work\build_a53_final -G Ninja -DCMAKE_BUILD_TYPE=Release -DDG_BUILD_TESTS=ON -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe
+cmake --build work\build_a53_final -j 4
+ctest --test-dir work\build_a53_final --output-on-failure
+python work\verify_final_tree.py            # full fresh audit battery, outputs in work\a53_r3\owner_final_evidence
+python tools\parity\p20_agent31_acceptance.py run --runner-cmd <dg_playthrough argv> --runs 2 --save-traces ... --out ...
+python -m unittest discover -s tests/parity
+python tools\gameplay\fix12a_agent28_abort_callback_audit.py --json <out>
+powershell -File tools\gameplay\fix12_lifecycle_probe\run_probe.ps1 -BuildDir work\build_a53_final -CandidateRoot work\wt_a53_final -OutJson <out>
+git -C work\wt_a53_final apply --check reports\evidence\fix12\agent-53\round3\lifecycle_probe_final_tree_api_fix.patch
+```
+
+## Handoff / punch list for a20 / a25 before `done/fix12`
+
+1. Refresh the committed a28 abort/callback evidence on the final tree using
+   the 6-arg-aware tool (helper commit `8b66e48d`), so the committed
+   `reports/evidence/fix12a/agent-25/a28_abort_audit.json` matches
+   `main_game_session.cpp:3095` and passes 45/45.
+2. Merge a `player_busted` overkill/victory-coin fix (a16 `1a51af47` /
+   a21 `82620512` / a47), including the `scoring.cpp:1887` and `:2152`
+   `byte_0x120` status plumbing, and re-run the a31 probe + a57/parity tests
+   showing both-bust original 266/532 semantics.
+3. Resolve the stale lifecycle probe: either apply the API patch + update the
+   six pre-a34 order expectations and regenerate 61/61 evidence, or update
+   `reports/tasks/fix12.md` to cite the final-tree tests and record the probe
+   drift instead of 61/61.
+4. Integrate the remaining peer work or declare it explicitly deferred in the
+   report: fix12b `2d999c83` (duplicate-DG_TEST guard + report corrections),
+   a49 `33532a05` (`ResetProgressForNewGame` early returns), a37 `dd54ee00`
+   (growth widget, if within scope), then append this helper verification to
+   `reports/tasks/fix12.md:215-218` and re-run the pin audit (pins should be
+   unchanged unless any of the above changes traces).
+5. After any new final commit, ping agent-53 for a final-head re-run of
+   `tools/parity/fix12_agent53_freshness_audit.py` and the audit battery;
+   `done/fix12` was still absent from origin at the end of round 3.

@@ -1,0 +1,12 @@
+cmd: ['C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe', 'tools/parity/p20_agent31_acceptance.py', 'run', '--runner-cmd', '["C:\\\\dgps4-a53\\\\work\\\\build_a53_final\\\\bin\\\\dg_playthrough.exe", "--repo-root", "{repo}", "--out", "{out}", "--trace", "{out}/trace.jsonl"]', '--runs', '2', '--save-traces', 'C:\\dgps4-a53\\work\\a53_r3\\owner_final_evidence\\agent31_traces', '--out', 'C:\\dgps4-a53\\work\\a53_r3\\owner_final_evidence\\p20_agent31_run.json']
+cwd: C:\dgps4-a53\work\wt_a53_final
+rc: 0
+--- stdout ---
+PASS (p20 acceptance run, 2 runs)
+  ok: runs_completed
+  ok: determinism
+  ok: acceptance_all_runs
+  traces: identical=True sha256=['a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77', 'a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77'] bytes=[106429, 106429]
+
+--- stderr ---
+

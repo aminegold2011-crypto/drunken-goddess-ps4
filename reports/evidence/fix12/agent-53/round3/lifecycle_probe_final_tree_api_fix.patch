@@ -1,0 +1,65 @@
+--- a/tools/gameplay/fix12_lifecycle_probe/fix12_lifecycle_probe.cpp
++++ b/tools/gameplay/fix12_lifecycle_probe/fix12_lifecycle_probe.cpp
+@@ -280,6 +280,14 @@
+         inner_->out_coin_ui(widget);
+     }
+ #endif
++#if defined(FIX12_PROBE_HAS_POP_COIN_UI) && FIX12_PROBE_HAS_POP_COIN_UI
++    // Candidates that mirror BP_ChobiCommand_AddCoinBattleWin Pop Coin UI() with
++    // a dedicated PresentationService::pop_coin_ui() sink expose this override.
++    void pop_coin_ui(std::string_view widget) override {
++        log_->add("presentation.pop_coin_ui:" + std::string(widget));
++        inner_->pop_coin_ui(widget);
++    }
++#endif
+     void set_text(std::string_view target, std::string_view value) override {
+         log_->add("presentation.set_text:" + std::string(target) + "=" + std::string(value));
+         inner_->set_text(target, value);
+@@ -345,7 +353,7 @@
+     ProgressSnapshot snap;
+     snap.coin = coin;
+     snap.lp = lp;
+-    snap.initial_lp = lp;
++    snap.max_lp = lp; // fix12c removed initial_lp; max_lp mirrors it
+     snap.total_xp = total_xp;
+     snap.player_level = player_level;
+     snap.run_alcohol_consumed = run_alcohol_consumed;
+@@ -395,7 +403,12 @@
+     }
+ 
+     void enter_ending(int id) {
+-        session.enter_ending(machine, id);
++        // fix12d removed the legacy T29 MainGameSession::enter_ending hook;
++        // ending tests enter the concrete ending state through enter_state.
++        const StateIndex index = id == 1 ? StateIndex::Ending_01
++                               : id == 2 ? StateIndex::Ending_02
++                                         : StateIndex::Ending;
++        session.enter_state(machine, index);
+         step();
+     }
+ 
+--- a/tools/gameplay/fix12_lifecycle_probe/run_probe.ps1
++++ b/tools/gameplay/fix12_lifecycle_probe/run_probe.ps1
+@@ -85,6 +85,7 @@
+ # matching override for RecordingProgress.
+ $markFamWonBool = 0
+ $hasOutCoinUi = 0
++$hasPopCoinUi = 0
+ $sessionHeader = Join-Path $candFull "src\gameplay\main_game_session.h"
+ if (Test-Path $sessionHeader) {
+     $hdrText = Get-Content $sessionHeader -Raw
+@@ -94,10 +95,13 @@
+     if ($hdrText -match 'virtual\s+void\s+out_coin_ui\s*\(') {
+         $hasOutCoinUi = 1
+     }
++    if ($hdrText -match 'virtual\s+void\s+pop_coin_ui\s*\(') {
++        $hasPopCoinUi = 1
++    }
+ }
+ Write-Output "mark_fam_won_signature=$(if ($markFamWonBool -eq 1) { 'bool' } else { 'void' }) out_coin_ui_sink=$(if ($hasOutCoinUi -eq 1) { 'yes' } else { 'no' })"
+ 
+-& $cxx @cflags @($candIncludes + $includes) -DDG_PLATFORM_WINDOWS=1 "-DFIX12_PROBE_MARK_FAM_WON_BOOL=$markFamWonBool" "-DFIX12_PROBE_HAS_OUT_COIN_UI=$hasOutCoinUi" -c $probe -o $obj
++& $cxx @cflags @($candIncludes + $includes) -DDG_PLATFORM_WINDOWS=1 "-DFIX12_PROBE_MARK_FAM_WON_BOOL=$markFamWonBool" "-DFIX12_PROBE_HAS_OUT_COIN_UI=$hasOutCoinUi" "-DFIX12_PROBE_HAS_POP_COIN_UI=$hasPopCoinUi" -c $probe -o $obj
+ if ($LASTEXITCODE -ne 0) { throw "probe compile failed rc=$LASTEXITCODE" }
+ & $cxx @linkFlags $obj -o $exe @libArgs
+ if ($LASTEXITCODE -ne 0) { throw "probe link failed rc=$LASTEXITCODE" }

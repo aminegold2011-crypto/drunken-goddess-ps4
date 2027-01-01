@@ -1,0 +1,9 @@
+cmd: C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe tools/parity/p20_trace_tool.py check-golden --trace analysis/parity/p20_full_playthrough.trace.jsonl --golden analysis/parity/p20_trace_golden.json
+cwd: C:\dgps4-a53\work\wt_a53_final
+rc: 0
+elapsed: 0.1s
+--- stdout ---
+PASS golden=analysis/parity/p20_full_playthrough.trace.jsonl trace_sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 bytes=106429 records=770
+
+--- stderr ---
+

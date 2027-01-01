@@ -1,0 +1,114 @@
+cmd: C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe tools/parity/fix12_agent6_coin_flow_order_audit.py --repo . --json C:\dgps4-a53\work\a53_r3\owner_final_evidence\a6_order.json
+cwd: C:\dgps4-a53\work\wt_a53_final
+rc: 0
+elapsed: 0.1s
+--- stdout ---
+{
+  "CS_Battle_Draw": {
+    "hide_after_overkill": 0,
+    "hide_coin_ui": [
+      30
+    ],
+    "hide_coin_ui_exports": [
+      27
+    ],
+    "hide_overkill": null,
+    "nested_show_overkill": false,
+    "order": [
+      "AddCoinBattleWin@26",
+      "HideCoinUI@30",
+      "RestartMainGame@45"
+    ],
+    "restart": 45
+  },
+  "CS_Battle_Lose": {
+    "hide_after_overkill": 0,
+    "hide_coin_ui": [],
+    "hide_coin_ui_exports": [],
+    "hide_overkill": null,
+    "nested_show_overkill": false,
+    "order": [
+      "StartSearchMode@18"
+    ],
+    "restart": null
+  },
+  "CS_Battle_Win": {
+    "hide_after_overkill": 0,
+    "hide_coin_ui": [
+      53
+    ],
+    "hide_coin_ui_exports": [
+      126
+    ],
+    "hide_overkill": 54,
+    "nested_show_overkill": true,
+    "order": [
+      "ShowOverkillBonus@25",
+      "AddCoinBattleWin@26",
+      "HideCoinUI@53",
+      "HideOverkillBonus@54",
+      "ShowLevelUp@60",
+      "StartSearchMode@66",
+      "StartSearchMode@79",
+      "StartSearchMode@92"
+    ],
+    "restart": null
+  },
+  "CS_EVENT_010_00": {
+    "hide_after_overkill": 1,
+    "hide_coin_ui": [
+      20,
+      41
+    ],
+    "hide_coin_ui_exports": [
+      35,
+      36
+    ],
+    "hide_overkill": 21,
+    "nested_show_overkill": true,
+    "order": [
+      "ShowOverkillBonus@7",
+      "AddCoinBattleWin@8",
+      "HideCoinUI@20",
+      "HideOverkillBonus@21",
+      "HideCoinUI@41",
+      "ShowLevelUp@44",
+      "StartSearchMode@46"
+    ],
+    "restart": null
+  },
+  "CS_Search_GetKey_Gold": {
+    "hide_after_overkill": 0,
+    "hide_coin_ui": [
+      10
+    ],
+    "hide_coin_ui_exports": [
+      32
+    ],
+    "hide_overkill": null,
+    "nested_show_overkill": false,
+    "order": [
+      "HideCoinUI@10"
+    ],
+    "restart": null
+  },
+  "CS_Search_GetKey_Silver": {
+    "hide_after_overkill": 0,
+    "hide_coin_ui": [
+      10
+    ],
+    "hide_coin_ui_exports": [
+      29
+    ],
+    "hide_overkill": null,
+    "nested_show_overkill": false,
+    "order": [
+      "HideCoinUI@10"
+    ],
+    "restart": null
+  }
+}
+PASS: 93/93 checks decoded_sha256=4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c
+
+--- stderr ---
+

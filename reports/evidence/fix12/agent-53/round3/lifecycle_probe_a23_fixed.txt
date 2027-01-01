@@ -1,0 +1,66 @@
+mark_fam_won_signature=bool out_coin_ui_sink=yes
+fix12_lifecycle_probe checks=61 passed=55 failed=6
+PASS f5_gameover gameover_script_called_once_async | expected=CS_Battle_GameOver calls==1 (async=true) [@108 RunScriptAsync] | actual=calls=1 async=1 sync=0
+PASS f5_gameover pending_async_after_enter | expected=pending async script after enter (deferred runner) | actual=pending=true
+PASS f5_gameover wb_gameover_absent_before_completion | expected=show_widget WB_GameOver count==0 before script completion (OnStarted @736->780 no-op) | actual=count=0
+PASS f5_gameover growth_absent_before_completion | expected=no add_battle_xp / show_choice_dialog / async_save_data before completion | actual=xp=0 dialog=0 save=0
+PASS f5_gameover wb_gameover_shown_after_completion | expected=show_widget WB_GameOver count>=1 after OnCompleted (create @508) | actual=count=1
+PASS f5_gameover wb_gameover_shown_once | expected=show_widget WB_GameOver count==1 | actual=count=1
+PASS f5_gameover growth_after_completion | expected=WB_GameOver lifecycle (add_battle_xp / choice dialog / async_save_data) after completion | actual=xp=1 dialog=1 save=1
+PASS f5_gameover gameover_no_extra_script_call | expected=CS_Battle_GameOver total calls==1 after completion | actual=total=1
+PASS f7_ending_01 ending_script_once | expected=CS_Battle_GameOver calls==1 (WB_Ending_Kari @244 only) | actual=calls=1
+PASS f7_ending_01 ending_script_sync | expected=CS_Battle_GameOver sync=1 async=0 (RunScript @244, not Async) | actual=sync=1 async=0
+PASS f7_ending_01 ending_widget_shown | expected=show_widget WB_Ending_Kari count>=1 | actual=count=1
+PASS f7_ending_01 ending_achieves_id_1 | expected=AchieveEnding(1) recorded | actual=yes
+PASS f7_ending_01 ending_wb_gameover_shown_once | expected=show_widget WB_GameOver count==1 (WB_Ending_Kari @45/@98 direct create) | actual=count=1
+PASS f7_ending_01 ending_no_gameover_state_transition | expected=no transition to=GameOver (WB_Ending_Kari creates WB_GameOver directly, no GA_GameOver state) | actual=top=Ending_01 transition=no
+PASS f1_f7_bustboth_t27 draw_script_called_once_async | expected=CS_Battle_Draw calls==1 async=true (@127 RunScriptAsync) | actual=calls=1 async=1 sync=0
+PASS f1_f7_bustboth_t27 no_restart_before_script_completion | expected=no restart_main_game/start_game_phase and state!=Start before script completion | actual=restart_trace=no top=BustBoth coin=5
+PASS f1_f7_bustboth_t27 no_ending_widget_in_bustboth | expected=WB_Ending_Kari not shown by BustBoth/T27 (CS_Battle_Draw has no ending widget) | actual=count=0
+PASS f1_f7_bustboth_t27 draw_coin_award_after_script | expected=F1: CS_Battle_Draw AddCoinBattleWin -> victory_coin/add_coin trace or coin increase | actual=victory_coin_trace=yes coin=5->5
+PASS f1_f7_bustboth_t27 draw_hide_coin_ui_after_script | expected=F1: HideCoinUI executed when CS_Battle_Draw runs | actual=hide_ui=yes before_pump=0
+FAIL f1_f7_bustboth_t27 restart_after_script | expected=RestartMainGame -> Start reached only after script_completed(CS_Battle_Draw) (OnCompleted @275 -> K2_EndAbility @10; RestartMainGame is a decoded CS_Battle_Draw command) | actual=top=PlayDrinkToBoard script_completed_idx=11 restart_idx=9
+FAIL f1_f7_bustboth_t27 draw_award_once_after_completion | expected=victory_coin trace count==1 after script_completed (AddCoinBattleWin @26: CalcVictoryCoinReward @56 -> AddCoin @136) | actual=victory_coin_count=1 victory_idx=5 completed_idx=11 add_coin_log=0
+PASS f1_f7_bustboth_t27 draw_no_win_itemdrop_sequence | expected=play_sequence containing WinItemDrop count==0 (CurveFloat_WinItemDrop belongs only to Start Select Reward Item @7302 -> @3758) | actual=sequences=<none> winitemdrop_count=0
+PASS f1_f7_bustboth_t27 draw_hide_coin_ui_not_hide_wb_maingame | expected=presentation.hide_widget:WB_MainGame count==0 (HideCoinUI @208 calls WB_MainGame.Out Coin UI -> WB_Coin.End @15) | actual=hide_wb_maingame_count=0
+PASS f1_f7_bustboth_t27 draw_hide_coin_ui_out_coin_ui_sink | expected=presentation.out_coin_ui:WB_MainGame count>=1 (HideCoinUI @208 -> WB_MainGame.Out Coin UI virtual -> WB_Coin.End @15) | actual=out_coin_ui_count=1 ideal_sink_present=yes
+PASS f1_f7_bustboth_t27 draw_command_order_addcoin_hidecoin_restart | expected=script_command AddCoinBattleWin < HideCoinUI < RestartMainGame (decoded CS_Battle_Draw execution order @26 -> @30 -> @45) | actual=addcoin_idx=4 hidecoin_idx=7 restart_idx=9
+PASS f2_bustbartender_t26 single_script_call_at_entry | expected=script calls==1 at T26 entry (one of CS_EVENT_010_00/CS_Battle_Win) | actual=calls=1 cs_event=yes cs_win=no
+PASS f2_bustbartender_t26 script_choice_not_both | expected=CS_EVENT_010_00 and CS_Battle_Win are mutually exclusive (SwitchValue @4546 on MarkFamWon) | actual=event=yes win=no
+PASS f2_bustbartender_t26 script_call_is_async | expected=RunScriptAsync @4546 -> async=true | actual=async=true
+PASS f2_bustbartender_t26 script_polarity_matches_mark_fam_won | expected=initial fam_won=false -> MarkFamWon returns true -> CS_EVENT_010_00 (SwitchValue true case @4410/@4546) | actual=initial_fam_won=false selected=CS_EVENT_010_00
+PASS f2_bustbartender_t26 mark_fam_won_before_script | expected=MarkFamWon (@4349) before first script invocation (@4546) | actual=mark_idx=1 script_idx=2 mark_calls=1
+PASS f2_bustbartender_t26 mark_fam_won_called_once | expected=progress.mark_fam_won count==1 total (after script completion/pump) | actual=before=1 after=1
+PASS f2_bustbartender_t26 mark_fam_won_before_add_coin | expected=MarkFamWon (@4349) before AddCoin (script AddCoinBattleWin @136 / PopCoin @1646) | actual=mark_idx=1 coin_idx=-1
+PASS f2_bustbartender_t26 no_wb_coinflip_on_default_entry | expected=show_widget WB_CoinFlip/WB_CoinFlipResult count==0 (Start CoinFlip @6153 only when bIsRecoverCoinFlip=true; default @6117 -> Bust @6168) | actual=before_pump=0 after_pump=0
+PASS f2_bustbartender_t26 coin_not_awarded_before_pump | expected=no coin award before script runs/completes (AddCoin @1646 later path) | actual=coin=5 (start 5) -> after_pump=5
+PASS f2_bustbartender_t26 state_before_pump | expected=state stays BustBartender before RunScriptAsync completes | actual=BustBartender
+PASS f2_bustbartender_t26 result_no_extra_script_call | expected=total script calls==1 after pump (single RunScriptAsync @4546) | actual=before=1 after=1
+FAIL f2_bustbartender_t26 result_award_once_after_completion | expected=victory_coin trace count==1 after script_completed (AddCoinBattleWin @26: CalcVictoryCoinReward @56 -> AddCoin @136) | actual=victory_coin_count=1 victory_idx=8 completed_idx=16 add_coin_log=0
+FAIL f2_bustbartender_t26 result_commands_after_script_completion | expected=script_command AddCoinBattleWin executes after script_completed | actual=completed_idx=16 addcoin_idx=7
+PASS f2_bustbartender_t26 result_no_win_itemdrop_sequence | expected=play_sequence containing WinItemDrop count==0 (CurveFloat_WinItemDrop belongs only to Start Select Reward Item @7302 -> @3758) | actual=sequences=<none> winitemdrop_count=0
+PASS f2_bustbartender_t26 hide_coin_ui_not_hide_wb_maingame | expected=presentation.hide_widget:WB_MainGame count==0 (HideCoinUI @208 calls WB_MainGame.Out Coin UI -> WB_Coin.End @15) | actual=hide_wb_maingame_count=0
+PASS f2_bustbartender_t26 hide_coin_ui_out_coin_ui_sink | expected=presentation.out_coin_ui:WB_MainGame count>=1 (HideCoinUI @208 -> WB_MainGame.Out Coin UI virtual -> WB_Coin.End @15) | actual=out_coin_ui_count=2 ideal_sink_present=yes
+PASS f2_bustbartender_t26 result_command_order | expected=script_command AddCoinBattleWin < HideCoinUI < HideOverkillBonus < ShowLevelUp < StartSearchMode (decoded CS_Battle_Win / CS_EVENT_010_00 command order) | actual=addcoin_idx=7 hidecoin_idx=10 hideover_idx=11 levelup_idx=13 search_idx=14
+PASS f2_bustbartender_t26 hide_overkill_bonus_without_overkill | expected=HideOverkillBonus executed while ShowOverkillBonus absent (ctx.overkill_excess=0) | actual=hideover_idx=11 showover_idx=-1 overkill_widget_show=0
+PASS f2_bustbartender_t26_fam_already_won single_script_call_at_entry | expected=script calls==1 at T26 entry (one of CS_EVENT_010_00/CS_Battle_Win) | actual=calls=1 cs_event=no cs_win=yes
+PASS f2_bustbartender_t26_fam_already_won script_choice_not_both | expected=CS_EVENT_010_00 and CS_Battle_Win are mutually exclusive (SwitchValue @4546 on MarkFamWon) | actual=event=no win=yes
+PASS f2_bustbartender_t26_fam_already_won script_call_is_async | expected=RunScriptAsync @4546 -> async=true | actual=async=true
+PASS f2_bustbartender_t26_fam_already_won script_polarity_matches_mark_fam_won | expected=initial fam_won=true -> MarkFamWon returns false -> CS_Battle_Win (SwitchValue false case @4429/@4546) | actual=initial_fam_won=true selected=CS_Battle_Win
+PASS f2_bustbartender_t26_fam_already_won mark_fam_won_before_script | expected=MarkFamWon (@4349) before first script invocation (@4546) | actual=mark_idx=1 script_idx=2 mark_calls=1
+PASS f2_bustbartender_t26_fam_already_won mark_fam_won_called_once | expected=progress.mark_fam_won count==1 total (after script completion/pump) | actual=before=1 after=1
+PASS f2_bustbartender_t26_fam_already_won mark_fam_won_before_add_coin | expected=MarkFamWon (@4349) before AddCoin (script AddCoinBattleWin @136 / PopCoin @1646) | actual=mark_idx=1 coin_idx=-1
+PASS f2_bustbartender_t26_fam_already_won no_wb_coinflip_on_default_entry | expected=show_widget WB_CoinFlip/WB_CoinFlipResult count==0 (Start CoinFlip @6153 only when bIsRecoverCoinFlip=true; default @6117 -> Bust @6168) | actual=before_pump=0 after_pump=0
+PASS f2_bustbartender_t26_fam_already_won coin_not_awarded_before_pump | expected=no coin award before script runs/completes (AddCoin @1646 later path) | actual=coin=5 (start 5) -> after_pump=5
+PASS f2_bustbartender_t26_fam_already_won state_before_pump | expected=state stays BustBartender before RunScriptAsync completes | actual=BustBartender
+PASS f2_bustbartender_t26_fam_already_won result_no_extra_script_call | expected=total script calls==1 after pump (single RunScriptAsync @4546) | actual=before=1 after=1
+FAIL f2_bustbartender_t26_fam_already_won result_award_once_after_completion | expected=victory_coin trace count==1 after script_completed (AddCoinBattleWin @26: CalcVictoryCoinReward @56 -> AddCoin @136) | actual=victory_coin_count=1 victory_idx=8 completed_idx=15 add_coin_log=0
+FAIL f2_bustbartender_t26_fam_already_won result_commands_after_script_completion | expected=script_command AddCoinBattleWin executes after script_completed | actual=completed_idx=15 addcoin_idx=7
+PASS f2_bustbartender_t26_fam_already_won result_no_win_itemdrop_sequence | expected=play_sequence containing WinItemDrop count==0 (CurveFloat_WinItemDrop belongs only to Start Select Reward Item @7302 -> @3758) | actual=sequences=<none> winitemdrop_count=0
+PASS f2_bustbartender_t26_fam_already_won hide_coin_ui_not_hide_wb_maingame | expected=presentation.hide_widget:WB_MainGame count==0 (HideCoinUI @208 calls WB_MainGame.Out Coin UI -> WB_Coin.End @15) | actual=hide_wb_maingame_count=0
+PASS f2_bustbartender_t26_fam_already_won hide_coin_ui_out_coin_ui_sink | expected=presentation.out_coin_ui:WB_MainGame count>=1 (HideCoinUI @208 -> WB_MainGame.Out Coin UI virtual -> WB_Coin.End @15) | actual=out_coin_ui_count=1 ideal_sink_present=yes
+PASS f2_bustbartender_t26_fam_already_won result_command_order | expected=script_command AddCoinBattleWin < HideCoinUI < HideOverkillBonus < ShowLevelUp < StartSearchMode (decoded CS_Battle_Win / CS_EVENT_010_00 command order) | actual=addcoin_idx=7 hidecoin_idx=10 hideover_idx=11 levelup_idx=12 search_idx=13
+PASS f2_bustbartender_t26_fam_already_won hide_overkill_bonus_without_overkill | expected=HideOverkillBonus executed while ShowOverkillBonus absent (ctx.overkill_excess=0) | actual=hideover_idx=11 showover_idx=-1 overkill_widget_show=0
+wrote C:\dgps4-a53\work\a53_r3\owner_final_evidence\lifecycle_probe_a23_fixed.json
+probe_exe=C:\dgps4-a53\work\a53_r3\lifecycle_work_fixed\fix12_lifecycle_probe.exe
+probe_json=C:\dgps4-a53\work\a53_r3\owner_final_evidence\lifecycle_probe_a23_fixed.json

@@ -1,0 +1,56 @@
+cmd: C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe C:\dgps4-a53\work\wt_a53_help\tools\parity\fix12_agent53_freshness_audit.py --root C:\dgps4-a53\work\wt_a53_final --build-dir C:\dgps4-a53\work\build_a53_final --out C:\dgps4-a53\work\a53_r3\owner_final_evidence\freshness_audit.json --work C:\dgps4-a53\work\a53_r3\freshness_work
+cwd: C:\dgps4-a53\work\wt_a53_final
+rc: 1
+elapsed: 2.6s
+--- stdout ---
+r15 fresh: entries=598 ticks=153 hash=84d8b725fc947348 golden_match=True
+r15 seed12345 fresh: entries=598 ticks=153 hash=e8295db5d337a882 golden_match=None
+p20 fresh: records=770 bytes=106429 sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 deterministic=True golden_match=True
+p20 tools: agent31_acceptance_check=rc0, agent47_scoring_flow_audit=rc0, trace_tool_check_golden=rc0, trace_tool_validate=rc0
+pin scan: stale_hits=41 fresh_hits=16 count_hits=9
+  STALE docs/parity_playthrough.md:26 [r15_hash] 571eb369dfbe3c52: | bar_round | 2570-2723 | `dg_gameplay_session` r15 `run_full_round_scenario(seed=20261229)`, `dg_ui` scenario `bar_hud` (`WB_MainGame`, `WB
+  STALE docs/parity_playthrough.md:26 [r15_hash] 59cf0e5d7ee1cf6e: | bar_round | 2570-2723 | `dg_gameplay_session` r15 `run_full_round_scenario(seed=20261229)`, `dg_ui` scenario `bar_hud` (`WB_MainGame`, `WB
+  STALE docs/parity_playthrough.md:26 [r15_hash] a6ce4727d645f155: | bar_round | 2570-2723 | `dg_gameplay_session` r15 `run_full_round_scenario(seed=20261229)`, `dg_ui` scenario `bar_hud` (`WB_MainGame`, `WB
+  STALE docs/parity_playthrough.md:26 [r15_hash] aa251774ca587d40: | bar_round | 2570-2723 | `dg_gameplay_session` r15 `run_full_round_scenario(seed=20261229)`, `dg_ui` scenario `bar_hud` (`WB_MainGame`, `WB
+  STALE docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md:155 [p20_sha_prefix] 8b579471: - **P06-A p20 732-rec trace:** run the p20 732-rec trace/golden (8b579471 or
+  STALE docs/ps4/P93_P95_BIG_TEAM_SPLIT.md:29 [p20_sha_prefix] 8b579471: | P93-11 | a44 | **p20 playthrough parity vs original.** Run p20 732-rec trace (sha 8b579471), ctest 185/185, docs/parity_playthrough.md ins
+  STALE docs/ps4/P93_P95_BIG_TEAM_SPLIT.md:63 [p20_sha_prefix] 8b579471: | P93-33 | a47 | **p20 golden/trace debug + fix.** Diagnose stale p20 golden (`3dc12fa8` fresh vs `8b579471` pin; lines 724/728/732 differ i
+  STALE docs/ps4/P93_P95_BIG_TEAM_SPLIT.md:112 [p20_sha_prefix] 8b579471: | P95-23 | a47 | **p20 playthrough/trace verification.** Rerun p20 732-rec trace 8b579471 + tests/ctest and verify p20 evidence freshness in
+  STALE tests/gameplay/test_fix12_agent20_r23_bridge.cpp:316 [r15_hash] aa251774ca587d40: // aa251774ca587d40, 57 executions, 1096 commands, 721 events / 369 routed /
+  STALE tests/gameplay/test_fix12_agent20_r23_bridge.cpp:318 [r15_hash] aa251774ca587d40: // aa251774ca587d40 (a13 fix12 BustPlayer F3/F4 async coin flip moves this to
+  STALE tests/gameplay/test_fix12_agent20_r23_bridge.cpp:319 [r15_hash] 59cf0e5d7ee1cf6e: // 576 entries / 153 ticks / 59cf0e5d7ee1cf6e; a18 F5 GameOver moves it to
+  STALE tests/gameplay/test_fix12_agent20_r23_bridge.cpp:320 [r15_hash] 571eb369dfbe3c52: // 589 entries / 153 ticks / 571eb369dfbe3c52, script totals unchanged),
+  STALE tests/gameplay/test_fix12_agent20_r23_bridge.cpp:328 [r15_hash] 3a80607ffc002bcb: // 3a80607ffc002bcb; on the merged fix12c F1/F2 + LP-residual tree the same
+  STALE tests/gameplay/test_fix12_agent20_r23_bridge.cpp:329 [r15_hash] a6ce4727d645f155: // counts hold with trace 597 entries / 153 ticks / a6ce4727d645f155), whose
+  STALE tests/gameplay/test_main_game_session_scenario.cpp:90 [r15_hash] aa251774ca587d40: // entries / 32 ticks (hash aa251774ca587d40). fix12 F1+F2 (agent-25,
+  STALE tests/gameplay/test_main_game_session_scenario.cpp:102 [r15_hash] a6ce4727d645f155: // ticks, hash a6ce4727d645f155.
+  STALE tests/gameplay/test_main_game_session_scenario.cpp:219 [r15_hash] 581e1b878bc2cfbb: // tree (597 entries, 153 ticks, hash 581e1b878bc2cfbb).
+  STALE tests/parity/test_fix12_pin_consistency_audit.py:55 [r15_hash] d4693f732f73531a: "session_trace_hash": "d4693f732f73531a",
+  STALE tests/parity/test_fix12_pin_consistency_audit.py:85 [r15_hash] 3a80607ffc002bcb: 'CHECK_HASH("3a80607ffc002bcb");\n'
+  STALE tests/parity/test_fix12_pin_consistency_audit.py:98 [r15_hash] d4693f732f73531a: "r15.hash": "d4693f732f73531a",
+  STALE tests/parity/test_fix12_pin_consistency_audit.py:113 [r15_hash] 3a80607ffc002bcb: self.assertIn(("tests/pins.cpp", 3, "3a80607ffc002bcb",
+  STALE tests/parity/test_fix12_pin_consistency_audit.py:114 [r15_hash] d4693f732f73531a: "d4693f732f73531a"), stale)
+  STALE tests/parity/test_fix12_pin_consistency_audit.py:123 [r15_hash] d4693f732f73531a: self.assertIn('CHECK_HASH("d4693f732f73531a");', text)
+  STALE tests/parity/test_p20_agent21_reference_flow.py:323 [r15_hash] a6ce4727d645f155: # / 153 ticks / 84d8b725fc947348 (was 597 / a6ce4727d645f155 before a47),
+  STALE tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:240 [r15_hash] a6ce4727d645f155: //    is 597 entries / 153 ticks / a6ce4727d645f155 after the a57/a60/a18 union
+  STALE tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:289 [r15_hash] a6ce4727d645f155: //    597 entries / 153 ticks / a6ce4727d645f155.
+  STALE tests/ps4_app/test_runtime_engine.cpp:192 [r15_hash] aa251774ca587d40: // ticks (was 32) and adds 8 trace rows (was 568 / aa251774ca587d40).
+  STALE tests/ps4_app/test_runtime_engine.cpp:203 [r15_hash] a6ce4727d645f155: // a6ce4727d645f155.
+  STALE tests/ps4_app/test_runtime_real_flow.cpp:377 [r15_hash] a6ce4727d645f155: // gate): 597 trace entries, 153 ticks, hash a6ce4727d645f155 (a57/a60/a18
+  STALE tools/parity/fix12_pin_consistency_audit.py:173 [r15_hash] 3a80607ffc002bcb: "3a80607ffc002bcb",
+  STALE tools/parity/fix12_pin_consistency_audit.py:174 [r15_hash] 571eb369dfbe3c52: "571eb369dfbe3c52",
+  STALE tools/parity/fix12_pin_consistency_audit.py:176 [r15_hash] 0d71289b94f44938: "0d71289b94f44938",
+  STALE tools/parity/fix12_pin_consistency_audit.py:177 [p20_sha_prefix] b4422c30: "b4422c30a78f493ab985f260ba1e7420dd216bd249787661c225c0e9d9d0e7dc",
+  STALE tools/parity/p20_agent47_scoring_flow_audit.py:19 [r15_hash] 0518e3a233655d38: 562 / 0518e3a233655d38); a13 splits BustPlayer's synchronous coin flip into
+  STALE tools/parity/p20_agent47_scoring_flow_audit.py:23 [r15_hash] 59cf0e5d7ee1cf6e: 59cf0e5d7ee1cf6e; previously 568 / 32 ticks / aa251774ca587d40); a18 F5
+  STALE tools/parity/p20_agent47_scoring_flow_audit.py:23 [r15_hash] aa251774ca587d40: 59cf0e5d7ee1cf6e; previously 568 / 32 ticks / aa251774ca587d40); a18 F5
+  STALE tools/parity/p20_agent47_scoring_flow_audit.py:25 [r15_hash] 571eb369dfbe3c52: and adds 13 GameOver lifecycle rows (+13 -> 589 / 571eb369dfbe3c52), then
+  STALE tools/parity/p20_agent47_scoring_flow_audit.py:27 [r15_hash] a6ce4727d645f155: refresh the hash -> 597 / a6ce4727d645f155; the fix12a slices + final owner
+  STALE tools/parity/p20_agent47_scoring_flow_audit.py:80 [r15_hash] a6ce4727d645f155: #    trace_hash a6ce4727d645f155; seed 12345 -> 597 / 581e1b878bc2cfbb)
+  STALE tools/parity/p20_agent47_scoring_flow_audit.py:80 [r15_hash] 581e1b878bc2cfbb: #    trace_hash a6ce4727d645f155; seed 12345 -> 597 / 581e1b878bc2cfbb)
+PROBLEM: stale pin tokens in gating files: 33
+PROBLEM: stale count pins in gating files: 1
+VERDICT: FAIL
+
+--- stderr ---
+

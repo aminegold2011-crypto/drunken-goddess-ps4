@@ -1,0 +1,17 @@
+cmd: C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe tools/parity/par03_independent_exe_audit.py --exe C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe --candidate-root . --data-dir analysis/gameplay/extracted/data --out C:\dgps4-a53\work\a53_r3\owner_final_evidence\par03_independent_exe.json
+cwd: C:\dgps4-a53\work\wt_a53_final
+rc: 0
+elapsed: 0.3s
+--- stdout ---
+group candidate_metadata 17/17 pass
+group cooked_data        93/93 pass
+group defect_anchor      4/4 pass
+group exe_identity       5/5 pass
+group fresh_data_hash    24/24 pass
+group instruction_anchor 32/32 pass
+group rodata             31/31 pass
+group source_of_truth    10/10 pass
+checks=216 passed=216 failed=0 verdict=PASS
+
+--- stderr ---
+

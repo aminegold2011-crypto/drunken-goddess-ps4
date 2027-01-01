@@ -1,0 +1,114 @@
+=== IsFamOverkill 0x144df26b0 body (until first ret + tail) ===
+0x144df26b0: mov      qword ptr [rsp + 8], rbx
+0x144df26b5: mov      qword ptr [rsp + 0x10], rsi
+0x144df26ba: push     rdi
+0x144df26bb: sub      rsp, 0x20
+0x144df26bf: mov      rbx, qword ptr [rcx + 0xb8]
+0x144df26c6: xor      esi, esi
+0x144df26c8: mov      rdi, rcx
+0x144df26cb: test     rbx, rbx
+0x144df26ce: je       0x144df26fe
+0x144df26d0: cmp      byte ptr [rip + 0x3b262e9], sil
+0x144df26d7: mov      rbx, qword ptr [rbx + 0x340]
+0x144df26de: je       0x144df26ed
+0x144df26e0: test     rbx, rbx
+0x144df26e3: je       0x144df2701
+0x144df26e5: mov      rcx, rbx
+0x144df26e8: call     0x14141a2a0
+0x144df26ed: test     rbx, rbx
+0x144df26f0: je       0x144df2701
+0x144df26f2: mov      rcx, rbx
+0x144df26f5: call     0x144daa4d0
+0x144df26fa: mov      esi, eax
+0x144df26fc: jmp      0x144df2701
+0x144df26fe: mov      rbx, rsi
+0x144df2701: mov      rax, qword ptr [rdi + 0x2d0]
+0x144df2708: test     rax, rax
+0x144df270b: je       0x144df271f
+0x144df270d: mov      eax, dword ptr [rax + 0xec]
+0x144df2713: mov      ecx, 1
+0x144df2718: cmp      eax, ecx
+0x144df271a: cmovl    eax, ecx
+0x144df271d: jmp      0x144df2724
+0x144df271f: mov      eax, 0xa
+0x144df2724: mov      rcx, qword ptr [rdi + 0xb0]
+0x144df272b: test     rcx, rcx
+0x144df272e: je       0x144df2749
+0x144df2730: mov      rdx, qword ptr [rcx + 0x340]
+0x144df2737: test     rdx, rdx
+0x144df273a: je       0x144df2749
+0x144df273c: cmp      byte ptr [rdx + 0x120], 0
+0x144df2743: je       0x144df2749
+0x144df2745: mov      dl, 1
+0x144df2747: jmp      0x144df274b
+0x144df2749: xor      dl, dl
+0x144df274b: test     rbx, rbx
+0x144df274e: je       0x144df2779
+0x144df2750: test     rcx, rcx
+0x144df2753: je       0x144df2779
+0x144df2755: cmp      qword ptr [rcx + 0x340], 0
+0x144df275d: je       0x144df2779
+0x144df275f: cmp      esi, eax
+0x144df2761: jl       0x144df2779
+0x144df2763: test     dl, dl
+0x144df2765: jne      0x144df2779
+0x144df2767: mov      al, 1
+0x144df2769: mov      rbx, qword ptr [rsp + 0x30]
+0x144df276e: mov      rsi, qword ptr [rsp + 0x38]
+0x144df2773: add      rsp, 0x20
+0x144df2777: pop      rdi
+0x144df2778: ret      
+
+=== IsFamOverkill region 0x144df2700..0x144df2770 ===
+0x144df2700: fimul    word ptr [rax - 0x75]
+0x144df2703: xchg     eax, edx
+0x144df2705: add      al, byte ptr [rax]
+0x144df2707: add      byte ptr [rax - 0x7b], cl
+0x144df270a: sal      byte ptr [rdx + rdx - 0x75], 0x80
+0x144df270f: in       al, dx
+0x144df2710: add      byte ptr [rax], al
+0x144df2712: add      byte ptr [rcx + 1], bh
+0x144df2718: cmp      eax, ecx
+0x144df271a: cmovl    eax, ecx
+0x144df271d: jmp      0x144df2724
+0x144df271f: mov      eax, 0xa
+0x144df2724: mov      rcx, qword ptr [rdi + 0xb0]
+0x144df272b: test     rcx, rcx
+0x144df272e: je       0x144df2749
+0x144df2730: mov      rdx, qword ptr [rcx + 0x340]
+0x144df2737: test     rdx, rdx
+0x144df273a: je       0x144df2749
+0x144df273c: cmp      byte ptr [rdx + 0x120], 0
+0x144df2743: je       0x144df2749
+0x144df2745: mov      dl, 1
+0x144df2747: jmp      0x144df274b
+0x144df2749: xor      dl, dl
+0x144df274b: test     rbx, rbx
+0x144df274e: je       0x144df2779
+0x144df2750: test     rcx, rcx
+0x144df2753: je       0x144df2779
+0x144df2755: cmp      qword ptr [rcx + 0x340], 0
+0x144df275d: je       0x144df2779
+0x144df275f: cmp      esi, eax
+0x144df2761: jl       0x144df2779
+0x144df2763: test     dl, dl
+0x144df2765: jne      0x144df2779
+0x144df2767: mov      al, 1
+0x144df2769: mov      rbx, qword ptr [rsp + 0x30]
+
+=== CalcVictoryCoinReward 0x144ded2b0 calls / key instructions ===
+0x144ded2e8: mov      esi, dword ptr [rax + 0x124]
+0x144ded30b: mov      edi, dword ptr [rcx + 0x124]
+0x144ded319: call     0x144df17e0
+0x144ded326: call     0x144e0a880
+0x144ded350: call     0x144df26b0
+0x144ded367: call     0x144daa4d0
+0x144ded378: mov      ecx, dword ptr [rcx + 0xf0]
+
+=== GetExcessAlcohol 0x144daa4d0 (first 60 bytes) ===
+0x144daa4d0: mov      edx, dword ptr [rcx + 0x124]
+0x144daa4d6: xor      eax, eax
+0x144daa4d8: sub      edx, dword ptr [rcx + 0x12c]
+0x144daa4de: test     edx, edx
+0x144daa4e0: cmovg    eax, edx
+0x144daa4e3: ret      

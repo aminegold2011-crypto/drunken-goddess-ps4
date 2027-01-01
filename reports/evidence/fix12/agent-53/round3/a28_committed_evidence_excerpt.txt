@@ -1,0 +1,19 @@
+committed reports/evidence/fix12a/agent-25/a28_abort_audit.json on af2ddd78:
+  passed=45 total=45
+  GameOverState: {"aborted": "on_done", "class": "GameOverState", "classification": "abort/complete=shared @508 completion block", "complete": "on_done", "executed": "", "failed": "", "line": 2825, "n_args": 5, "script": "\"CS_Battle_GameOver\""}
+
+fresh fixed tool on af2ddd78 (tool fix on agent-53/help-fix12 commit 8b66e48d):
+  passed=45 total=45
+  GameOverState: {"aborted": "on_done", "class": "GameOverState", "classification": "abort/complete=shared @508 completion block", "complete": "on_done", "executed": "", "failed": "on_done", "line": 3095, "n_args": 6, "script": "\"CS_Battle_GameOver\""}
+
+final source src/gameplay/main_game_session.cpp:3095-3096:
+  3090:         // Distinct OnCompleted @279 / OnAborted @343 / OnFailed @407 handlers
+  3091:         // all converge on @508; pass on_done for both OnAborted and OnFailed
+  3092:         // so a missing/faulted script records script_failed (OnFailed @384 ->
+  3093:         // @489 fall-through @508) while an abort records script_aborted
+  3094:         // (@688 -> @707 -> @508). The one-shot guard runs the block once.
+  3095:         ctx.run_script("CS_Battle_GameOver", true, on_done, ScriptRunArgs{}, on_done,
+  3096:                        on_done);
+  3097:     }
+
+committed tool on af2ddd78: 44/45 (fails gameover_callbacks_shared_completion)

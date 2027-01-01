@@ -1,0 +1,9 @@
+cmd: C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe tools/parity/p20_agent21_reference_flow/run_reference_flow.py --repo-root . --build-dir C:\dgps4-a53\work\build_a53_final --work-dir C:\dgps4-a53\work\a53_r3\ref_flow_work --output C:\dgps4-a53\work\a53_r3\owner_final_evidence\reference_flow_trace.jsonl --evidence C:\dgps4-a53\work\a53_r3\owner_final_evidence\reference_flow_evidence.json
+cwd: C:\dgps4-a53\work\wt_a53_final
+rc: 0
+elapsed: 5.4s
+--- stdout ---
+reference_flow scenario=p20_agent21_full_playthrough records=818 bytes=146463 sha256=e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219 runs=2 deterministic=true checks=63 passed
+
+--- stderr ---
+

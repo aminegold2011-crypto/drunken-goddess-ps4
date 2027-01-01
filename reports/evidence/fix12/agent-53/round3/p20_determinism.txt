@@ -1,0 +1,9 @@
+cmd: C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe tools/parity/p20_trace_tool.py determinism --trace C:\dgps4-a53\work\a53_r3\owner_final_evidence\p20_run1_trace.jsonl --trace C:\dgps4-a53\work\a53_r3\owner_final_evidence\p20_run2_trace.jsonl --trace analysis/parity/p20_full_playthrough.trace.jsonl
+cwd: C:\dgps4-a53\work\wt_a53_final
+rc: 0
+elapsed: 0.1s
+--- stdout ---
+PASS determinism runs=3 identical=true sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 bytes=106429 records=770
+
+--- stderr ---
+

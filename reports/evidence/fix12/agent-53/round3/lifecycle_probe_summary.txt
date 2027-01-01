@@ -1,0 +1,20 @@
+fix12 lifecycle probe (agent-23) on owner final af2ddd78 (build work\build_a53_final)
+Original committed tool run_probe.ps1 -> FAIL rc=1: probe compile failed
+  - RecordingPresentation missing pure virtual PresentationService::pop_coin_ui (a30)
+  - added override -> next errors: ProgressSnapshot has no member 'initial_lp' (fix12c LP residual),
+    MainGameSession has no member 'enter_ending' (fix12d removed legacy T29 hook)
+Patch licensed under evidence file lifecycle_probe_final_tree_api_fix.patch (API-only drift fixes;
+expectations left as the original tool wrote them).
+Fixed-API probe result: checks=61 passed=55 failed=6
+Failed checks (all assert post-script_completed execution order superseded by a34 body-before-completed):
+  - f1_f7_bustboth_t27.restart_after_script: actual=top=PlayDrinkToBoard script_completed_idx=11 restart_idx=9
+  - f1_f7_bustboth_t27.draw_award_once_after_completion: actual=victory_coin_count=1 victory_idx=5 completed_idx=11 add_coin_log=0
+  - f2_bustbartender_t26.result_award_once_after_completion: actual=victory_coin_count=1 victory_idx=8 completed_idx=16 add_coin_log=0
+  - f2_bustbartender_t26.result_commands_after_script_completion: actual=completed_idx=16 addcoin_idx=7
+  - f2_bustbartender_t26_fam_already_won.result_award_once_after_completion: actual=victory_coin_count=1 victory_idx=8 completed_idx=15 add_coin_log=0
+  - f2_bustbartender_t26_fam_already_won.result_commands_after_script_completion: actual=completed_idx=15 addcoin_idx=7
+Final-tree tests assert the new order, e.g. tests/gameplay/test_main_game_session_results.cpp:2168-2223
+('decoded script body executes in order before script_completed ... -> RestartMainGame ->
+script_completed -> Start', a34) and 69/69 dg_gameplay_session_tests pass.
+See also: fake payment completion is verified by committed final-tree tests; FRESH probe evidence
+on the final tree cannot be 61/61 without updating the six a34-order expectations.

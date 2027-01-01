@@ -1,0 +1,140 @@
+cmd: powershell -NoProfile -ExecutionPolicy Bypass -File C:\dgps4-a53\work\wt_a53_final\tools\gameplay\fix12_lifecycle_probe\run_probe.ps1 -BuildDir C:\dgps4-a53\work\build_a53_final -CandidateRoot C:\dgps4-a53\work\wt_a53_final -OutJson C:\dgps4-a53\work\a53_r3\owner_final_evidence\lifecycle_probe_a23.json -WorkDir C:\dgps4-a53\work\a53_r3\lifecycle_work
+cwd: C:\dgps4-a53\work\wt_a53_final
+rc: 1
+elapsed: 1.9s
+--- stdout ---
+mark_fam_won_signature=bool out_coin_ui_sink=yes
+
+--- stderr ---
+C:\dgps4-a53\work\wt_a53_final\tools\gameplay\fix12_lifecycle_probe\fix12_lifecycle_probe.cpp: In function 'dg::gameplay::session::ProgressSnapshot {anonymous}::make_snapshot(int, int, int, int, int, bool)':
+C:\dgps4-a53\work\wt_a53_final\tools\gameplay\fix12_lifecycle_probe\fix12_lifecycle_probe.cpp:348:10: error: 'struct dg::gameplay::session::ProgressSnapshot' has no member named 'initial_lp'
+  348 |     snap.initial_lp = lp;
+      |          ^~~~~~~~~~
+C:\dgps4-a53\work\wt_a53_final\tools\gameplay\fix12_lifecycle_probe\fix12_lifecycle_probe.cpp: In member function 'void {anonymous}::Rig::enter_ending(int)':
+C:\dgps4-a53\work\wt_a53_final\tools\gameplay\fix12_lifecycle_probe\fix12_lifecycle_probe.cpp:398:17: error: 'class dg::gameplay::session::MainGameSession' has no member named 'enter_ending'
+  398 |         session.enter_ending(machine, id);
+      |                 ^~~~~~~~~~~~
+In file included from C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stl_iterator.h:78,
+                 from C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stl_algobase.h:67,
+                 from C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/algorithm:62,
+                 from C:\dgps4-a53\work\wt_a53_final\tools\gameplay\fix12_lifecycle_probe\fix12_lifecycle_probe.cpp:60:
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stl_construct.h: In instantiation of 'constexpr void std::_Construct(_Tp*, _Args&& ...) [with _Tp = {anonymous}::RecordingPresentation; _Args = {shared_ptr<dg::gameplay::session::MemoryPresentationService>&, {anonymous}::EventLog*}]':
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/alloc_traits.h:805:19:   required from 'static constexpr void std::allocator_traits<std::allocator<void> >::construct(allocator_type&, _Up*, _Args&& ...) [with _Up = {anonymous}::RecordingPresentation; _Args = {std::shared_ptr<dg::gameplay::session::MemoryPresentationService>&, {anonymous}::EventLog*}; allocator_type = std::allocator<void>]'
+  805 |         { std::_Construct(__p, std::forward<_Args>(__args)...); }
+      |           ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/shared_ptr_base.h:606:39:   required from 'std::_Sp_counted_ptr_inplace<_Tp, _Alloc, _Lp>::_Sp_counted_ptr_inplace(_Alloc, _Args&& ...) [with _Args = {std::shared_ptr<dg::gameplay::session::MemoryPresentationService>&, {anonymous}::EventLog*}; _Tp = {anonymous}::RecordingPresentation; _Alloc = std::allocator<void>; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]'
+  606 |           allocator_traits<_Alloc>::construct(__a, _M_ptr(),
+      |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+  607 |               std::forward<_Args>(__args)...); // might throw
+      |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/shared_ptr_base.h:969:16:   required from 'std::__shared_count<_Lp>::__shared_count(_Tp*&, std::_Sp_alloc_shared_tag<_Alloc>, _Args&& ...) [with _Tp = {anonymous}::RecordingPresentation; _Alloc = std::allocator<void>; _Args = {std::shared_ptr<dg::gameplay::session::MemoryPresentationService>&, {anonymous}::EventLog*}; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]'
+  969 |           auto __pi = ::new (__mem)
+      |                       ^~~~~~~~~~~~~
+  970 |             _Sp_cp_type(__a._M_a, std::forward<_Args>(__args)...);
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/shared_ptr_base.h:1719:14:   required from 'std::__shared_ptr<_Tp, _Lp>::__shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::shared_ptr<dg::gameplay::session::MemoryPresentationService>&, {anonymous}::EventLog*}; _Tp = {anonymous}::RecordingPresentation; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]'
+ 1719 |         : _M_ptr(), _M_refcount(_M_ptr, __tag, std::forward<_Args>(__args)...)
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/shared_ptr.h:463:59:   required from 'std::shared_ptr<_Tp>::shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::shared_ptr<dg::gameplay::session::MemoryPresentationService>&, {anonymous}::EventLog*}; _Tp = {anonymous}::RecordingPresentation]'
+  463 |         : __shared_ptr<_Tp>(__tag, std::forward<_Args>(__args)...)
+      |                                                                  ^
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/shared_ptr.h:1007:14:   required from 'std::shared_ptr<std::_NonArray<_Tp> > std::make_shared(_Args&& ...) [with _Tp = {anonymous}::RecordingPresentation; _Args = {shared_ptr<dg::gameplay::session::MemoryPresentationService>&, {anonymous}::EventLog*}; _NonArray<_Tp> = {anonymous}::RecordingPresentation]'
+ 1007 |       return shared_ptr<_Tp>(_Sp_alloc_shared_tag<_Alloc>{__a},
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1008 |                              std::forward<_Args>(__args)...);
+      |                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\dgps4-a53\work\wt_a53_final\tools\gameplay\fix12_lifecycle_probe\fix12_lifecycle_probe.cpp:375:63:   required from here
+  375 |           presentation(std::make_shared<RecordingPresentation>(presentation_inner, &log)),
+      |                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stl_construct.h:129:28: error: no matching function for call to 'construct_at({anonymous}::RecordingPresentation*&, std::shared_ptr<dg::gameplay::session::MemoryPresentationService>&, {anonymous}::EventLog*)'
+  129 |           std::construct_at(__p, std::forward<_Args>(__args)...);
+      |           ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stl_construct.h:129:28: note: there is 1 candidate
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stl_construct.h:96:5: note: candidate 1: 'template<class _Tp, class ... _Args>  requires !(is_unbounded_array_v<_Tp>) && requires{::new(void*(0)) _Tp;} constexpr _Tp* std::construct_at(_Tp*, _Args&& ...)'
+   96 |     construct_at(_Tp* __location, _Args&&... __args)
+      |     ^~~~~~~~~~~~
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stl_construct.h:96:5: note: template argument deduction/substitution failed:
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stl_construct.h:96:5: note: constraints not satisfied
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stl_construct.h: In substitution of 'template<class _Tp, class ... _Args>  requires !(is_unbounded_array_v<_Tp>) && requires{::new(void*(0)) _Tp;} constexpr _Tp* std::construct_at(_Tp*, _Args&& ...) [with _Tp = {anonymous}::RecordingPresentation; _Args = {std::shared_ptr<dg::gameplay::session::MemoryPresentationService>&, {anonymous}::EventLog*}]':
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stl_construct.h:129:21:   required from 'constexpr void std::_Construct(_Tp*, _Args&& ...) [with _Tp = {anonymous}::RecordingPresentation; _Args = {shared_ptr<dg::gameplay::session::MemoryPresentationService>&, {anonymous}::EventLog*}]'
+  129 |           std::construct_at(__p, std::forward<_Args>(__args)...);
+      |           ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/alloc_traits.h:805:19:   required from 'static constexpr void std::allocator_traits<std::allocator<void> >::construct(allocator_type&, _Up*, _Args&& ...) [with _Up = {anonymous}::RecordingPresentation; _Args = {std::shared_ptr<dg::gameplay::session::MemoryPresentationService>&, {anonymous}::EventLog*}; allocator_type = std::allocator<void>]'
+  805 |         { std::_Construct(__p, std::forward<_Args>(__args)...); }
+      |           ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/shared_ptr_base.h:606:39:   required from 'std::_Sp_counted_ptr_inplace<_Tp, _Alloc, _Lp>::_Sp_counted_ptr_inplace(_Alloc, _Args&& ...) [with _Args = {std::shared_ptr<dg::gameplay::session::MemoryPresentationService>&, {anonymous}::EventLog*}; _Tp = {anonymous}::RecordingPresentation; _Alloc = std::allocator<void>; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]'
+  606 |           allocator_traits<_Alloc>::construct(__a, _M_ptr(),
+      |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+  607 |               std::forward<_Args>(__args)...); // might throw
+      |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/shared_ptr_base.h:969:16:   required from 'std::__shared_count<_Lp>::__shared_count(_Tp*&, std::_Sp_alloc_shared_tag<_Alloc>, _Args&& ...) [with _Tp = {anonymous}::RecordingPresentation; _Alloc = std::allocator<void>; _Args = {std::shared_ptr<dg::gameplay::session::MemoryPresentationService>&, {anonymous}::EventLog*}; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]'
+  969 |           auto __pi = ::new (__mem)
+      |                       ^~~~~~~~~~~~~
+  970 |             _Sp_cp_type(__a._M_a, std::forward<_Args>(__args)...);
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/shared_ptr_base.h:1719:14:   required from 'std::__shared_ptr<_Tp, _Lp>::__shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::shared_ptr<dg::gameplay::session::MemoryPresentationService>&, {anonymous}::EventLog*}; _Tp = {anonymous}::RecordingPresentation; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]'
+ 1719 |         : _M_ptr(), _M_refcount(_M_ptr, __tag, std::forward<_Args>(__args)...)
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/shared_ptr.h:463:59:   required from 'std::shared_ptr<_Tp>::shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::shared_ptr<dg::gameplay::session::MemoryPresentationService>&, {anonymous}::EventLog*}; _Tp = {anonymous}::RecordingPresentation]'
+  463 |         : __shared_ptr<_Tp>(__tag, std::forward<_Args>(__args)...)
+      |                                                                  ^
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/shared_ptr.h:1007:14:   required from 'std::shared_ptr<std::_NonArray<_Tp> > std::make_shared(_Args&& ...) [with _Tp = {anonymous}::RecordingPresentation; _Args = {shared_ptr<dg::gameplay::session::MemoryPresentationService>&, {anonymous}::EventLog*}; _NonArray<_Tp> = {anonymous}::RecordingPresentation]'
+ 1007 |       return shared_ptr<_Tp>(_Sp_alloc_shared_tag<_Alloc>{__a},
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1008 |                              std::forward<_Args>(__args)...);
+      |                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\dgps4-a53\work\wt_a53_final\tools\gameplay\fix12_lifecycle_probe\fix12_lifecycle_probe.cpp:375:63:   required from here
+  375 |           presentation(std::make_shared<RecordingPresentation>(presentation_inner, &log)),
+      |                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stl_construct.h:96:5:   required by the constraints of 'template<class _Tp, class ... _Args>  requires !(is_unbounded_array_v<_Tp>) && requires{::new(void*(0)) _Tp;} constexpr _Tp* std::construct_at(_Tp*, _Args&& ...)'
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stl_construct.h:94:10:   in requirements  [with _Tp = <unnamed>::RecordingPresentation; _Args = {std::shared_ptr<dg::gameplay::session::MemoryPresentationService>&, <unnamed>::EventLog*}]
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stl_construct.h:94:21: note: the required expression '::new(void*(0)) _Tp' is invalid
+   94 |       && requires { ::new((void*)0) _Tp(std::declval<_Args>()...); }
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stl_construct.h: In instantiation of 'constexpr void std::_Construct(_Tp*, _Args&& ...) [with _Tp = {anonymous}::RecordingPresentation; _Args = {shared_ptr<dg::gameplay::session::MemoryPresentationService>&, {anonymous}::EventLog*}]':
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/alloc_traits.h:805:19:   required from 'static constexpr void std::allocator_traits<std::allocator<void> >::construct(allocator_type&, _Up*, _Args&& ...) [with _Up = {anonymous}::RecordingPresentation; _Args = {std::shared_ptr<dg::gameplay::session::MemoryPresentationService>&, {anonymous}::EventLog*}; allocator_type = std::allocator<void>]'
+  805 |         { std::_Construct(__p, std::forward<_Args>(__args)...); }
+      |           ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/shared_ptr_base.h:606:39:   required from 'std::_Sp_counted_ptr_inplace<_Tp, _Alloc, _Lp>::_Sp_counted_ptr_inplace(_Alloc, _Args&& ...) [with _Args = {std::shared_ptr<dg::gameplay::session::MemoryPresentationService>&, {anonymous}::EventLog*}; _Tp = {anonymous}::RecordingPresentation; _Alloc = std::allocator<void>; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]'
+  606 |           allocator_traits<_Alloc>::construct(__a, _M_ptr(),
+      |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+  607 |               std::forward<_Args>(__args)...); // might throw
+      |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/shared_ptr_base.h:969:16:   required from 'std::__shared_count<_Lp>::__shared_count(_Tp*&, std::_Sp_alloc_shared_tag<_Alloc>, _Args&& ...) [with _Tp = {anonymous}::RecordingPresentation; _Alloc = std::allocator<void>; _Args = {std::shared_ptr<dg::gameplay::session::MemoryPresentationService>&, {anonymous}::EventLog*}; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]'
+  969 |           auto __pi = ::new (__mem)
+      |                       ^~~~~~~~~~~~~
+  970 |             _Sp_cp_type(__a._M_a, std::forward<_Args>(__args)...);
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/shared_ptr_base.h:1719:14:   required from 'std::__shared_ptr<_Tp, _Lp>::__shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::shared_ptr<dg::gameplay::session::MemoryPresentationService>&, {anonymous}::EventLog*}; _Tp = {anonymous}::RecordingPresentation; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]'
+ 1719 |         : _M_ptr(), _M_refcount(_M_ptr, __tag, std::forward<_Args>(__args)...)
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/shared_ptr.h:463:59:   required from 'std::shared_ptr<_Tp>::shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::shared_ptr<dg::gameplay::session::MemoryPresentationService>&, {anonymous}::EventLog*}; _Tp = {anonymous}::RecordingPresentation]'
+  463 |         : __shared_ptr<_Tp>(__tag, std::forward<_Args>(__args)...)
+      |                                                                  ^
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/shared_ptr.h:1007:14:   required from 'std::shared_ptr<std::_NonArray<_Tp> > std::make_shared(_Args&& ...) [with _Tp = {anonymous}::RecordingPresentation; _Args = {shared_ptr<dg::gameplay::session::MemoryPresentationService>&, {anonymous}::EventLog*}; _NonArray<_Tp> = {anonymous}::RecordingPresentation]'
+ 1007 |       return shared_ptr<_Tp>(_Sp_alloc_shared_tag<_Alloc>{__a},
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1008 |                              std::forward<_Args>(__args)...);
+      |                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\dgps4-a53\work\wt_a53_final\tools\gameplay\fix12_lifecycle_probe\fix12_lifecycle_probe.cpp:375:63:   required from here
+  375 |           presentation(std::make_shared<RecordingPresentation>(presentation_inner, &log)),
+      |                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+cc1plus.exe: note: set '-fconcepts-diagnostics-depth=' to at least 2 for more detail
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stl_construct.h:133:7: error: invalid new-expression of abstract class type '{anonymous}::RecordingPresentation'
+  133 |       ::new(static_cast<void*>(__p)) _Tp(std::forward<_Args>(__args)...);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\dgps4-a53\work\wt_a53_final\tools\gameplay\fix12_lifecycle_probe\fix12_lifecycle_probe.cpp:262:7: note:   because the following virtual functions are pure within '{anonymous}::RecordingPresentation':
+  262 | class RecordingPresentation final : public PresentationService {
+      |       ^~~~~~~~~~~~~~~~~~~~~
+In file included from C:\dgps4-a53\work\wt_a53_final\tools\gameplay\fix12_lifecycle_probe\fix12_lifecycle_probe.cpp:74:
+C:/dgps4-a53/work/wt_a53_final/src/gameplay/main_game_session.h:521:18: note:     'virtual void dg::gameplay::session::PresentationService::pop_coin_ui(std::string_view)'
+  521 |     virtual void pop_coin_ui(std::string_view widget) = 0;
+      |                  ^~~~~~~~~~~
+probe compile failed rc=1
+At C:\dgps4-a53\work\wt_a53_final\tools\gameplay\fix12_lifecycle_probe\run_probe.ps1:101 char:28
++ ... LASTEXITCODE -ne 0) { throw "probe compile failed rc=$LASTEXITCODE" }
++                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (probe compile failed rc=1:String) [], RuntimeException
+    + FullyQualifiedErrorId : probe compile failed rc=1
+ 
+

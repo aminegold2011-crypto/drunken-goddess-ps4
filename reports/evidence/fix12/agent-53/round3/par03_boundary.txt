@@ -1,0 +1,10 @@
+cmd: C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe tools/parity/par03_boundary_audit.py --vectors analysis/parity/par03_boundary_vectors.json --harness C:\dgps4-a53\work\build_a53_final\bin\dg_p16_agent5_scoring_conformance.exe --out C:\dgps4-a53\work\a53_r3\owner_final_evidence\par03_boundary.json
+cwd: C:\dgps4-a53\work\wt_a53_final
+rc: 0
+elapsed: 0.1s
+--- stdout ---
+vectors=171 checks=178 boundary=171/171 pass (0 fail) defect_probes_fixed=7/7 open=0 verdict=BOUNDARY_PASS
+defect_by_class={"M1": {"open": 0, "pass": 1, "total": 1}, "M2": {"open": 0, "pass": 1, "total": 1}, "M3": {"open": 0, "pass": 1, "total": 1}, "M5": {"open": 0, "pass": 3, "total": 3}, "M6": {"open": 0, "pass": 1, "total": 1}}
+
+--- stderr ---
+

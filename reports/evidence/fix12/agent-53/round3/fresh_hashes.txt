@@ -1,0 +1,13 @@
+== agent-53 round 3 fresh outputs on owner final af2ddd78 ==
+r15 full_round seed 20261229: 
+  ticks=153
+  states=MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver
+  hash=84d8b725fc947348
+p20_run1_trace.jsonl: bytes=106429 sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77
+p20_run2_trace.jsonl: bytes=106429 sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77
+analysis/parity/p20_full_playthrough.trace.jsonl (committed): bytes=106429 sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77
+analysis/gameplay/r15_full_round_trace.txt (committed): bytes=37580 sha256=4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2
+state_probe_a53.json (fresh): bytes=541462 sha256=b1433771e950574f9f104c182da95d6c39a566f457e8cbc10fd3dc5a89aa7ac0 deterministic_2_runs=true
+analysis/parity/p20_trace_golden.json (committed): bytes=2624 sha256=7e396fa501613d6c7bd70723d2026c204c309f67a7c47ab559c87c05d5f3e107
+reference_flow fresh evidence sha256=00012d1fdae07d327da79cf9060c80b3dc6c37619cb7e9d19f3761b8f4906ec5
+reference_flow fresh trace bytes=146463 sha256=e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219

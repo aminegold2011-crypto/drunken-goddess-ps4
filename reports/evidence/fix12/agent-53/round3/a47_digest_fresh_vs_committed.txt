@@ -1,0 +1,53 @@
+committed a47 digest probe metadata:
+{
+ "source": "tools/gameplay/state_probe + original shipping exe usmap",
+ "probe_sha256": "8f53290c025558b668f1f49caf4f09140d47edbb3c6d33f974a725201bfb608f",
+ "probe_bytes": 541462,
+ "state_probe_schema": "dgps4.state_probe/1",
+ "cue4parse_version": "1.2.2.202612",
+ "engine": {
+  "egame": "GAME_UE5_8"
+ },
+ "mappings": {
+  "source": "generated_from_shipping_executable",
+  "usmap_bytes": 1651197,
+  "usmap_sha256": "d43af4f51953947968efc9240a9eb132e35e58495910d6eb671f879fc08ad0de",
+  "committed": false
+ },
+ "assets": [
+  "CS_Battle_Draw.uasset",
+  "CS_Battle_Win.uasset",
+  "CS_EVENT_010_00.uasset",
+  "GA_MainGameState_BustBartender.uasset",
+  "GA_MainGameState_BustBoth.uasset"
+ ]
+}
+fresh regenerated digest probe metadata:
+{
+ "source": "tools/gameplay/state_probe + original shipping exe usmap",
+ "probe_sha256": "b1433771e950574f9f104c182da95d6c39a566f457e8cbc10fd3dc5a89aa7ac0",
+ "probe_bytes": 541462,
+ "state_probe_schema": "dgps4.state_probe/1",
+ "cue4parse_version": "1.2.2.202612",
+ "engine": {
+  "egame": "GAME_UE5_8"
+ },
+ "mappings": {
+  "source": "generated_from_shipping_executable",
+  "usmap_bytes": 1651197,
+  "usmap_sha256": "d43af4f51953947968efc9240a9eb132e35e58495910d6eb671f879fc08ad0de",
+  "committed": false
+ },
+ "assets": [
+  "CS_Battle_Draw.uasset",
+  "CS_Battle_Win.uasset",
+  "CS_EVENT_010_00.uasset",
+  "GA_MainGameState_BustBartender.uasset",
+  "GA_MainGameState_BustBoth.uasset"
+ ]
+}
+checks identical: True
+summary identical: True ({'total': 22, 'passed': 22, 'failed': 0, 'result': 'PASS'})
+Only difference: probe_sha256 (8f53290c... vs b1433771...); probe_bytes identical 541462;
+raw probe JSON was not committed by a47 so byte diff is not possible; two fresh local runs and
+an independent fresh probe by helper agent-38 (chat 11:27:50) also report sha256 b1433771...
