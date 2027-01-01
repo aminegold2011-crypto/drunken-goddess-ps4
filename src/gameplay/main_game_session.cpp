@@ -2338,7 +2338,13 @@ void apply_battle_result_script_commands(SessionContext& ctx, std::string_view s
                    "AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin");
         award_victory_coin(ctx, state, tick);
     }
-    if (plan.runs_hide_coin_ui) {
+    // CS_EVENT_010_00 runs HideCoinUI twice on its linear path (export 35 @20
+    // and export 36 @41); Win/Draw run it once. Run the decoded occurrence
+    // count so the session trace/presentation matches the decoded script flow.
+    const int hide_coin_ui_runs =
+        plan.hide_coin_ui_count > 0 ? plan.hide_coin_ui_count
+                                    : (plan.runs_hide_coin_ui ? 1 : 0);
+    for (int i = 0; i < hide_coin_ui_runs; ++i) {
         ctx.record("script_command", state, tick, "HideCoinUI");
         if (ctx.presentation) {
             // BP_ChobiCommand_HideCoinUI_C: enumerate WB_MainGame_C widgets
