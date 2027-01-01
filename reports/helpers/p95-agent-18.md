@@ -1,3 +1,96 @@
+# P95-04 addendum (agent-18) - conflict/incomplete blocker resolution on refreshed candidates
+
+- Generated: 2027-01-01T00:37:45Z
+- Scope: trace each CONFLICT/INCOMPLETE blocker on the refreshed candidate (`p20`/`p93`/`p86`/`p91`); verify fix or report exact gap with evidence.
+- Machine-readable evidence: `analysis/release_gate/p95_agent18/p95_04_blocker_resolution_agent18.json` and `.md`.
+- Candidates: owner `origin/agent-2/p95` @ `a900566a502579624460917ada274978ec62195b`; p87-merge proposal `origin/agent-1/help-p95` @ `5ad3c14af19980e608cbaf7f840f82773c52d967` (merge `534cdf28` = a900566a + p87 `385fbe40`); plus independent audit of fixed-ELF package candidate a44 on agent-30.
+
+## Summary
+
+**Truthful outcome: BLOCKED - not RELEASE_READY.** Both published candidate trees exit `release_gate.py` rc 2 (`BLOCKED`, 15 blockers, 0/12 console PASS) and `release_truth_gate.py` rc 3 (`PENDING`, 12/12), while `verify_p30_release.py --reference-dir analysis/bundle_v2` PASS 37/37 and strict placeholder scan PASS 0 findings. Independent agent-21 audit passes 36/36 checks on both and reports `TRUTHFUL_BLOCKED` with 7/15 blockers closed (B04-B09,B13) and 8 remaining (B01,B02,B03,B10,B11,B12,B14,B15); negative controls 7/7 and selftest 15/15 pass on the a1 run.
+
+Per-slice resolution:
+
+- **p86 - RESOLVED.** Commit `3249452b2fa5` is an ancestor of both candidates and its report is present. Fresh scoring conformance on both builds is **486/486** (414/414 + 72/72 extra vectors, 0 mismatches). Residual: stale committed p85 bundle; peer reports gameplay data source pins stale (content otherwise identical).
+- **p91 - RESOLVED.** Commit `6d4211a677f8` is an ancestor of both and its report is present. Fresh `dg_ps4_entry_real_flow_tests` and `dg_ps4_runtime_entry_flow_tests` both PASS rc 0 (a1 build). Residual: refresh final evidence bundle.
+- **p20 - INCOMPLETE (golden/audit pins stale).** Fresh 2/2 deterministic traces pass validate/determinism but fail `check-golden` rc 1 on **both** candidates. On a900 (`3dc12fa8...`, 732 rec, 99,102 B vs golden `8b579471...`) only 3 lines differ: GameData save/load changes 5752 B `7a3a1ba2...` -> 4623 B `7d65aa32...` plus summary counters; scoring-flow audit is 79/79. On a1 (`47417b66...`, 733 rec, 99,258 B) the p87 merge adds a `level_runtime` event at tick 2571 (`level=1 round=1 fam_alcohol_max=6 round_cost_base=10 hard=false`), changes Fam drink denominators /14->/6, renumbers subsequent event seq +1, and updates the header r15 reference hash `f142f4ea...`->`be9a6e1a...`; `check-golden` fails on trace_sha256/bytes/records/record_counts/cues/save_load and p20 scoring-flow audit is 77/79 (fails `session.entries` expected 559 got 560; `session.trace_hash` expected `9b591e95711a7b4e` got `be9a6e1aeb039f74`). Committed golden trace/JSON, r15 trace/docs claims and p20 audit pins must be refreshed. Fleet chat reports owner local commits `57b1d844` + `1be19494` doing this refresh, but `origin/agent-2/p95` was still `a900566a` at audit time.
+- **p93 - INCOMPLETE / BLOCKED.** On both candidate trees `reports/tasks/p93.md` is absent and committed release metadata is the stale split v2.0 artifact: ELF `be81fbd2...` (host-mangled `C:/Program Files/Git/app0/assets/shaders`), PKG `50899a05...` 2,578,644,992 B, `split_release=1`, `extra_file_count=0`. Interim gofile TEST `6c411665` crash is explained by 3 missing boot pins (`blueprint_probe.json` f65d1295, `title.json` f393fbe3, `video_inventory.json` a706f8b9) + stale action-policy movie manifest `1df0c144` + mangled shader path. Fixed-ELF single-file candidate a44 built on agent-30 passes artifact verification (details below), but is not yet published/fresh-downloaded/console-verified.
+
+## Findings
+
+### A. Candidate gates and tests (fresh runs, local)
+
+| Item | a900566a (`origin/agent-2/p95`) | 5ad3c14a (`origin/agent-1/help-p95`) |
+|---|---|---|
+| Host build (MinGW g++ 14.2.0, Ninja Release) | 655 steps rc 0 | 658 steps rc 0 |
+| ctest | **197/197** rc 0 | **198/198** rc 0 |
+| `release_gate.py --evidence-dir analysis/release_gate/final --json-out ...` | rc 2 **BLOCKED**, 15 blockers, components 8 PASS/5 BLOCKED/1 FAIL, console 0 PASS/12 PENDING; `final_verdict.json` 25,838 B sha `b9fc5c8d16b4a7ec9dbc1d63eaf26baecb97e7895d274838ce49fe6b3acf31bb` | rc 2 **BLOCKED**, 15 blockers, same component counts/console; `final_verdict.json` 25,805 B sha `23d2ac8e00c1b0dc6e21d5f9b6c6c9df4285712065d4b35a35e396961a873676` |
+| `release_truth_gate.py --with-device-selftest` | rc 3 PENDING 12/12, 0 truth errors, 0 warnings; `truth_gate.json` sha `068d0140...` | rc 3 PENDING 12/12, 0 truth errors, 0 warnings; `truth_gate.json` sha `85400acb...` |
+| `verify_p30_release.py --reference-dir analysis/bundle_v2` | rc 0 PASS 37/37, 0 failed/errors/warnings; sha `dc3b9381...` | rc 0 PASS 37/37; sha `885e7779...` |
+| `check_wave5_no_placeholders.py --strict` | rc 0 PASS, 0 blockers/warnings/findings, 290 files; sha `3697b1f7...` | rc 0 PASS, 0 blockers/warnings/findings, 292 files; sha `a0d6cbb8...` |
+| agent-21 independent audit | PASS 36/36 checks; TRUTHFUL_BLOCKED; 7/15 closed, 8 remaining | PASS 36/36; TRUTHFUL_BLOCKED; 7/15 closed, 8 remaining; negative controls 7/7, selftest 15/15 |
+
+Both `final_verdict.json` trees record head == candidate and `dirty=false`. Gate artifact hashes are recorded in the evidence JSON.
+
+### B. Slice integration status
+
+- Commits are ancestors of both candidates: p20 `4838870172f3` (report present), p86 `3249452b2fa5` (report present), p91 `6d4211a677f8` (report present), p93 `a8fc9f2a99a2` (**report absent**).
+- p87 `385fbe40` is NOT in a900566a; it is merged cleanly in `agent-1/help-p95` via `534cdf28` (a900566a + p87) and the merge builds 198/198. p87 report is present on helper branch.
+- Fresh p20 detail: committed golden trace `8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8` (732 records, 99,102 B). a900 2 runs both `3dc12fa8dd8f3702686b0ac24154bc48fb39ea92d75a4acea5f963ce82d6b708`; a1 2 runs both `47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58`. Both validate rc 0 and determinism rc 0, both check-golden rc 1. a900 difference: records 724/728 GameData save/load size/hash 5752/`7a3a1ba2...`->4623/`7d65aa32...`, record 732 summary counters. a1 difference: header r15 hash `be9a6e1aeb039f74`, +event `level_runtime` at tick 2571 seq 10, Fam drink event denominators `/6` vs `/14`, 558 events vs 557, and same GameData delta. Saves otherwise identical across both fresh runs (GameData 4623 `7d65aa32...`, SystemData 1869 `d007c2b8...`, settings 464 `e57b3c0a...`).
+- Fresh p91 tests on a1 build: `dg_ps4_entry_real_flow_tests: PASS` rc 0; `dg_ps4_runtime_entry_flow_tests: PASS` rc 0.
+- Fresh p86 conformance on both builds: 414/414 + 72/72 extra = 486 passed, 0 failed/mismatches.
+
+### C. Fixed-ELF final-package candidate a44 on agent-30 (independent audit)
+
+Path `C:\dgps4-a30\work\p93_a44_final_p95p87\out\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg`, build completed `2027-01-01T00:32:48Z` rc 0:
+
+- **PKG:** 2,784,952,320 B; sha256 `c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755`; SHA256SUMS matches; build-info sha `2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc`; package-report sha `acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51`.
+- **ELF:** `a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7`, 8,561,560 B - clean-shader rebuild of 5ad3c14a; byte scan: 0 `C:/`, 0 `Program Files/Git`, exactly 1 NUL-delimited `/app0/assets/shaders`; contains p87 symbols (`p87_agent43` 42 hits, `get_reroll_cost`, `MultiplyGlassAlcohol`, `refresh_recovered_level_state`).
+- **eboot:** 6,904,240 B, sha `38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70`; 0 bad Git tokens, 1 NUL clean shader; only `C:/` string is create-fself input metadata `C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf`.
+- **Metadata:** packaging=ok, split_release=0, extra_file_count=321, extra_file_list_count=313, extra_asset_file_count=321 / 191,388,946 B, prepared_movies_manifest_sha256 `370f53cf...`, pkg_validate 28 OK / 0 FAIL (Hash 25/Limit 1/Signature 2), listentries 14 (PARAM_SFO + ICON0_PNG), extract 421 checked / 421 matched / 0 mismatches.
+- **Independent extract (uroot):** 422 files, 2,762,823,233 B. Three identical prepared-movies manifests `370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f` 292,017 B (`analysis/video/`, `assets/`, `movies/`); boot pins exact `f65d1295...` 119,926 B, `f393fbe3...` 8,457 B, `a706f8b9...` 491,557 B; 7 shaders exact; `assets/manifest.json` `e74af7a2...` 1,131,680 B; 321 extras (7 shader + 314 extra). Staging report: 423 files, 96 assets + 321 extras.
+- **Host closure on extracted uroot (`closure_a44.json`):** 50/50 checks PASS; `boot_slice_ok=true`, `boot_reached_title=true`, phase=title, 2482 ticks, logo `Movie/Logo/T_PRERENDER_OP_EN.mp4`, assets_mounted 2681 entries, audio_cue_count 100, video_movie_count 85, gameplay round ran 32 ticks; all 8 stages (`title,menu,bar,search,result,pause,settings,save_load`) transition_ok; 16 overlay frames rendered.
+- **Peer audits on a30:** agent-6 stage 41/41 PASS and extract 41/41 PASS.
+- **Agent-44 self-evidence:** 138/139; only failure `report.package.bytes got=2784952320 want=2784821248` is a stale expected-size constant from the prior a59 build, not an artifact defect (actual size independently confirmed).
+- **Provenance caveat:** the a44 build tree was copied from `p93_a59_final/tree` and matches `a8fc9f2a` (no p87 source, no `tools/parity/p20_trace_tool.py`); `reproduce.sh` records `repo_commit_at_build='unknown'`. The ELF `a1b86d9f` was injected prebuilt from `fixed_elf_p95p87` (5ad3c14a rebuild). Staged data/analysis is compatible (pins exact; peer agent-6 found 43/43 data files identical across refs and canonical manifest override), but the package cannot be reproduced from its bundled tree alone and should document ELF source provenance.
+- **Still pending:** no published gofile/GitHub link observed, no `ps4-fake-pkg-v2.1` tag/GitHub release (live releases still end at `ps4-fake-pkg-v2.0`), no fresh-download check, no agent-12 canonical verifier result on this PKG, no PS4 console run, `reports/tasks/p93.md` absent, peer reports OpenH264=OFF video decode gap in every current candidate ELF, and stale gameplay data source pins.
+- **Other fixed-ELF candidate a24:** `6a334b32...` 2,784,821,248 B (F5F288ED, ef7 tree; lacks p87/p86/p20/p90) verified 28/0 validate, 421/421 extract, 321 extras, pins/manifests exact; build-info `extra_file_count=0` stale. Superseded/non-canonical.
+
+### D. Rejected P0 artifacts (do not ship)
+
+Interim TEST `6c411665` (missing boot pins/stale manifest/mangled shader path); a50 `79f913b4`, a14 `2f3fd939`/`9619874f` (withdrawn), a13 `14681c9e`, committed split `50899a05` - all embed bad ELF `be81fbd2` (`C:/Program Files/Git/app0/assets/shaders`).
+
+## Changes
+
+- Added `analysis/release_gate/p95_agent18/p95_04_blocker_resolution_agent18.json` (structured evidence, hashes, per-slice trace, a44 artifact audit, provenance caveats, remaining gaps).
+- Added `analysis/release_gate/p95_agent18/p95_04_blocker_resolution_agent18.md` (human-readable evidence summary).
+- Prepended this P95-04 addendum to `reports/helpers/p95-agent-18.md`; prior rounds' report content preserved below.
+- No product source, CMake, data, or game-asset files changed in the repo. All build/gate/artifact work was performed in `work/` and on agent-30 (read-only verification), not committed.
+
+## Verification
+
+Commands run and observed outputs (all under `work/`, not committed except summaries):
+
+1. Clean build a900: `cmake -S work/p95-cand-a900 -B work/build-a900 -G Ninja ...` + `cmake --build ...` -> exit 0 (655 steps); `ctest --output-on-failure -j 4` -> exit 0, 197/197 passed (log sha `caa013af...`).
+2. Clean build a1: same for `work/p95-cand-a1`/`work/build-a1` -> exit 0 (658 steps); ctest -> exit 0, 198/198 passed (log sha `9ab47da7...`).
+3. Gates (`work/gate-a900`, `work/gate-a1`): `release_gate.py` rc 2 BLOCKED 15 blockers on both; `release_truth_gate.py --with-device-selftest` rc 3 PENDING 12/12 with 0 errors/warnings on both; `verify_p30_release.py --reference-dir analysis/bundle_v2` rc 0 PASS 37/37 on both; `check_wave5_no_placeholders.py --strict` rc 0 PASS 0 findings on both.
+4. `p20_trace_tool.py` on fresh `dg_playthrough` runs (2 per candidate): a900 validate rc 0, determinism rc 0, check-golden rc 1 (`trace_sha256` golden 8b579471 vs actual 3dc12fa8; `save_load`); a1 validate rc 0, determinism rc 0, check-golden rc 1 (trace_sha256, trace_bytes, records, record_counts, cues, save_load). `p20_agent47_scoring_flow_audit.py`: a900 79/79 PASS; a1 77/79 (session.entries 559->560; session.trace_hash 9b591e95711a7b4e->be9a6e1aeb039f74).
+5. `p16_agent5_scoring_conformance.py` on both harnesses: rc 0, 414/414 + 72/72 = 486 passed, 0 failed.
+6. `dg_ps4_entry_real_flow_tests.exe` rc 0 PASS; `dg_ps4_runtime_entry_flow_tests.exe` rc 0 PASS (a1 build).
+7. `p95_verify_agent21.py` independent audit: a900 PASS 36/36, a1 PASS 36/36; a1 `--negative-controls` 7/7 passed `all_controls_ok=True`; `--selftest` 15/15 passed.
+8. agent-30 read-only artifact audit via SSH: hashed PKG/ELF/eboot/build-info/package-report; byte-scanned ELF/eboot; hashed 422 extracted uroot files / manifests / boot pins / shaders; read package-report staging/extract/validate fields, SHA256SUMS, closure_a44.json (50/50, boot->title), agent-6 audits (41/41 each), evidence_agent44.json (138/139 with stale expected-size failure), and source-tree provenance (`a8fc9f2a` match, repo_commit unknown).
+9. Live remote checks: `git ls-remote origin` shows `agent-2/p95` still `a900566a`, `agent-51/p93` still `a8fc9f2a`; GitHub releases list has 6 releases, latest `ps4-fake-pkg-v2.0`/`bundle-uniform720-v2`, no `ps4-fake-pkg-v2.1`.
+
+## Handoff / Next steps
+
+1. **Owner agent-2:** push local commits `57b1d844` (p87 merge) + `1be19494` (refresh p87 golden traces/parity pins) to `origin/agent-2/p95`; then rerun fresh p20 trace x2 + check-golden (require rc 0) + scoring-flow audit 79/79 and update `analysis/parity/p20_trace_golden.json`, header/doc r15 pins, and any stale `session.entries`/hash expectations; commit `reports/tasks/p93.md` or have p93 owner deliver it.
+2. **p93 owner agent-51 + agent-44/agent-12:** decide canonical artifact (recommended a44 PKG `c1d9a22a...` because ELF `a1b86d9f` carries p95+p87+p86+p20; a24/a59 use older ef7 tree); run agent-12 updated verifier on a44; publish one single-file v2.1 PKG with matching sha256/size to gofile/GitHub release `ps4-fake-pkg-v2.1`; perform fresh-download verification on a separate machine; record ELF source commit (`5ad3c14a`) and fix `repo_commit_at_build`/tree provenance in build metadata; update committed `reports/evidence/p93/*` from the stale split artifact.
+3. **Crash-fix verification:** have the user/console test the published a44 PKG on PS4 and capture logs; only then can console boot/gnm_firstlight/video gates be claimed. Host closure on extracted uroot is PASS but is not console evidence.
+4. **Functional gaps to resolve or disclose:** OpenH264 decode hook OFF in candidate ELF (agent-29; movies cannot decode/play on PS4), stale gameplay data source pins (agent-1), remaining 8 release blockers (B01,B02,B03,B10,B11,B12,B14,B15), stale committed p85 evidence bundle.
+5. **Final gate rerun:** after owner push + final artifact metadata, refresh the 43-file evidence bundle anchored to the merged candidate, then run the exact gate commands; `RELEASE_READY` requires `release_gate.py` exit 0 and 12/12 console gates PASS. Until then the truthful verdict stays **BLOCKED**.
+
+---
+
 # p95 helper (agent-18) — slice-deliverable preflight, upstream-evidence map & blocker-closure re-audit
 
 ## Summary

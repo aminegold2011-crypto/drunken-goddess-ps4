@@ -1,0 +1,1009 @@
+{
+  "schema": "dgps4.p95.agent18.blocker-resolution.v1",
+  "generated_utc": "2027-01-01T00:37:45Z",
+  "helper": "agent-18",
+  "task": "p95",
+  "slice": "P95-04",
+  "scope": "Trace each CONFLICT/INCOMPLETE blocker on the refreshed candidate (p20/p93/p86/p91) and verify fixes or report exact gaps with evidence.",
+  "candidates": {
+    "a900": {
+      "ref": "origin/agent-2/p95",
+      "head": "a900566a502579624460917ada274978ec62195b",
+      "worktree": "work/p95-cand-a900",
+      "build": {
+        "dir": "work/build-a900",
+        "steps": 655,
+        "rc": 0,
+        "toolchain": "MinGW g++ 14.2.0, CMake 3.31.6, Ninja Release"
+      },
+      "ctest": {
+        "result": "197/197 passed",
+        "rc": 0,
+        "log": "work/gate-a900/ctest.txt",
+        "log_bytes": 30900,
+        "log_sha256": "caa013afec42f4096b951ae644959572c18124389d2a54e179429cff89863c1d"
+      },
+      "gates": {
+        "release_gate": {
+          "command": "python tools/ps4/release_gate/release_gate.py --root . --evidence-dir analysis\\release_gate\\final --json-out work/gate-a900/final_verdict.json",
+          "rc": 2,
+          "verdict": "BLOCKED",
+          "release_ready": false,
+          "blockers": 15,
+          "components": {
+            "PASS": 8,
+            "BLOCKED": 5,
+            "FAIL": 1
+          },
+          "component_status": {
+            "evidence_integrity": "PASS",
+            "host_build_tests": "PASS",
+            "release_artifacts": "BLOCKED",
+            "parity_original": "BLOCKED",
+            "no_placeholder": "FAIL",
+            "device_evaluator_machinery": "PASS",
+            "signoff_truth": "PASS",
+            "release_pipeline": "PASS",
+            "p28_runtime": "BLOCKED",
+            "p29_device_markers": "PASS",
+            "p30_release": "BLOCKED",
+            "p31_hardware_attempt": "PASS",
+            "p34_performance": "PASS",
+            "docs_claims": "BLOCKED"
+          },
+          "console": "0 PASS / 12 PENDING / 0 FAIL",
+          "tree_head": "a900566a502579624460917ada274978ec62195b",
+          "tree_dirty": false,
+          "final_verdict_json": {
+            "bytes": 25838,
+            "sha256": "b9fc5c8d16b4a7ec9dbc1d63eaf26baecb97e7895d274838ce49fe6b3acf31bb"
+          },
+          "note": "committed p85 evidence bundle is stale; the gate still truthfully returns BLOCKED 15 blockers"
+        },
+        "release_truth_gate": {
+          "command": "python tools/ci/release_truth_gate.py --root . --with-device-selftest --out work/gate-a900/truth_gate.json --md work/gate-a900/truth_gate.md",
+          "rc": 3,
+          "verdict": "PENDING",
+          "summary": "PENDING: 12 gate(s) documented PENDING, 0 verified PASS; truthful, not release-signed-off",
+          "doc_counts": {
+            "pass": 0,
+            "pending": 12,
+            "fail": 0,
+            "unknown": 0
+          },
+          "verified_passes": 0,
+          "truth_errors": 0,
+          "warnings": 0,
+          "gate_count": 12,
+          "json": {
+            "bytes": 11978,
+            "sha256": "068d01407899d64eeaf61d62207626e393684fa38127d7ae94311b75f76b9dee"
+          }
+        },
+        "verify_p30_release": {
+          "command": "python tools/ps4/release_gate/verify_p30_release.py --reference-dir analysis\\bundle_v2 --json-out work/gate-a900/p30_reference.json",
+          "rc": 0,
+          "mode": "reference",
+          "verdict": "PASS",
+          "checks": "37/37",
+          "failed": 0,
+          "errors": 0,
+          "warnings": 0,
+          "json": {
+            "bytes": 8136,
+            "sha256": "dc3b93812e3b03e17cafd6cc7971e0be56e14811de9a97a453f24bd813831f5f"
+          },
+          "note": "reference-only validation; no release dir/full PKG passed"
+        },
+        "check_wave5_no_placeholders": {
+          "command": "python tools/ci/check_wave5_no_placeholders.py --root . --strict --json-out work/gate-a900/w5_strict.json",
+          "rc": 0,
+          "status": "PASS",
+          "summary": {
+            "strict": true,
+            "status": "PASS",
+            "rules": 10,
+            "rules_triggered": 0,
+            "blockers": 0,
+            "warnings": 0,
+            "findings": 0,
+            "files_scanned": 290
+          },
+          "json": {
+            "bytes": 3497,
+            "sha256": "3697b1f7c1dbc8bb5573fe616a72e65370fa87228bdc786f2af3d7f16cf33af3"
+          }
+        }
+      },
+      "p86_conformance": {
+        "command": "python tools/gameplay/p16_agent5_scoring_conformance.py --harness build-a900/bin/dg_p16_agent5_scoring_conformance.exe --extra-vectors analysis/gameplay/p16_agent5_extra_vectors.json --json-out work/gate-a900/p86_conformance.json",
+        "rc": 0,
+        "conformance": {
+          "total": 414,
+          "passed": 414,
+          "failed": 0
+        },
+        "extra": {
+          "total": 72,
+          "passed": 72,
+          "failed": 0
+        },
+        "total_passed": 486,
+        "json": {
+          "bytes": 10023,
+          "sha256": "b98c6b7761ac83cfe67cef889b62641280cc2f6a7701f567ac1539ecf72a675b"
+        }
+      },
+      "p20_scoring_flow": {
+        "checks_passed": 79,
+        "checks_total": 79,
+        "ok": true,
+        "json": {
+          "bytes": 10730,
+          "sha256": "b190acab29aec246c075903d95481638221651dfe6577e2fe2969aef2403ba8f"
+        }
+      },
+      "p20": {
+        "fresh_runs": 2,
+        "deterministic": true,
+        "trace_sha256": "3dc12fa8dd8f3702686b0ac24154bc48fb39ea92d75a4acea5f963ce82d6b708",
+        "trace_bytes": 99102,
+        "records": 732,
+        "record_counts": {
+          "audio": 14,
+          "event": 557,
+          "header": 1,
+          "input": 39,
+          "save": 8,
+          "score": 4,
+          "state": 74,
+          "summary": 1,
+          "ui": 32,
+          "video": 2
+        },
+        "validate_rc": 0,
+        "determinism_rc": 0,
+        "check_golden_rc": 1,
+        "check_golden_errors": [
+          "trace_sha256: golden=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8 actual=3dc12fa8dd8f3702686b0ac24154bc48fb39ea92d75a4acea5f963ce82d6b708",
+          "save_load: digest/matches differ from golden"
+        ],
+        "diff_vs_golden": {
+          "replace_ops": 3,
+          "changed_lines_1based": [
+            724,
+            728,
+            732
+          ],
+          "game_save_before": {
+            "size": 5752,
+            "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7"
+          },
+          "game_save_after": {
+            "size": 4623,
+            "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"
+          },
+          "note": "GameData save/load records and summary counters differ; all other records byte-identical"
+        }
+      },
+      "agent21_audit": {
+        "verdict": "TRUTHFUL_BLOCKED",
+        "checks_passed": 36,
+        "checks_failed": 0,
+        "blockers_closed": 7,
+        "blockers_remaining": 8,
+        "closed_ids": [
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B09",
+          "B13"
+        ],
+        "remaining_ids": [
+          "B01",
+          "B02",
+          "B03",
+          "B10",
+          "B11",
+          "B12",
+          "B14",
+          "B15"
+        ],
+        "remaining": [
+          {
+            "id": "B01",
+            "component": "release_artifacts",
+            "slice": "p93+p92",
+            "status": "REMAINING",
+            "reason": "no verified new PKG v2.1+ artifact with packaged ELF != p21 796913c1 found in candidate evidence",
+            "p85_blocker": "published PKG v2 embeds p21 GNM-ON ELF 796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c (4,212,768 B) with zero p29 device-marker emitters and no p28 runtime: v2.1 repack required",
+            "closure_requirement": "published PKG v2.1+ release with final p29+p28 runtime ELF"
+          },
+          {
+            "id": "B02",
+            "component": "release_artifacts",
+            "slice": "console-hardware",
+            "status": "REMAINING",
+            "reason": "no PS4 console evidence: console gates not 12/12 PASS",
+            "p85_blocker": "0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+            "closure_requirement": "0/12 console hardware sign-off gates PASS"
+          },
+          {
+            "id": "B03",
+            "component": "parity_original",
+            "slice": "p89+p88",
+            "status": "REMAINING",
+            "reason": "parity_original component is not PASS",
+            "p85_blocker": "0 original golden traces / 0 real original-vs-port screenshot pairs; only synthetic fixtures pass",
+            "closure_requirement": "original golden traces + real original-vs-port screenshot pairs"
+          },
+          {
+            "id": "B10",
+            "component": "p30_release",
+            "slice": "p93",
+            "status": "REMAINING",
+            "reason": "no verified new PKG v2.1+ artifact with packaged ELF != p21 796913c1 found in candidate evidence",
+            "p85_blocker": "v2.1 repack with final p29+p28 runtime required (published PKG embeds p21 ELF 796913c1)",
+            "closure_requirement": "PKG v2.1 repack with final runtime"
+          },
+          {
+            "id": "B11",
+            "component": "p30_release",
+            "slice": "p30+p93",
+            "status": "REMAINING",
+            "reason": "p30 deliverables merged in candidate tree but p30_release component=BLOCKED",
+            "p85_blocker": "agent-4/p30 @75e5882 unmerged into main 4d32e97",
+            "closure_requirement": "p30 branch merged into candidate"
+          },
+          {
+            "id": "B12",
+            "component": "docs_claims",
+            "slice": "console-hardware",
+            "status": "REMAINING",
+            "reason": "no PS4 console evidence: console gates not 12/12 PASS",
+            "p85_blocker": "0/12 console gates PASS; 12 PENDING with no PS4 hardware evidence",
+            "closure_requirement": "0/12 console gates PASS (docs truth)"
+          },
+          {
+            "id": "B14",
+            "component": "docs_claims",
+            "slice": "p94",
+            "status": "REMAINING",
+            "reason": "p94 disposition evidence still reports open items: analysis/release_gate/p94_p85_blocker_audit.json:blockers[13].supporting_facts[0].expected.still_open=7; analysis/release_gate/p94_p85_blocker_audit.json:blockers[13].supporting_facts[0].actual.still_open=7; analysis/release_gate/p94_p85_blocker_audit.json:blockers[13].supporting_facts[12].expected.still_open=7; analysis/release_gate/p94_p85_blocker_audit.json:blockers[13].supporting_facts[12].actual.still_open=7",
+            "p85_blocker": "66-items dispositions: 37 partially addressed, 7 still open, 9 resolved on branch only, 6 hardware pending",
+            "closure_requirement": "66-item disposition reconciliation"
+          },
+          {
+            "id": "B15",
+            "component": "docs_claims",
+            "slice": "p89+p90",
+            "status": "REMAINING",
+            "reason": "requires parity_original (B03) AND no_placeholder (B05) both closed",
+            "p85_blocker": "wave-5 parity vs original and no-placeholder criteria unmet",
+            "closure_requirement": "wave-5 parity and no-placeholder criteria met"
+          }
+        ],
+        "json": {
+          "bytes": 25427,
+          "sha256": "62b517cb1526bf7d2c53bb187aa60e6901aaada33701f71e15ed7b59a54c188c"
+        },
+        "md": {
+          "bytes": 8087,
+          "sha256": "0a05c22fa0c0ae51234b038f3def86dd1177d0df7227b99fc6db5f64900064b9"
+        }
+      }
+    },
+    "a1": {
+      "ref": "origin/agent-1/help-p95",
+      "head": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "merge_commit": "534cdf28",
+      "merge_parents": [
+        "a900566a502579624460917ada274978ec62195b",
+        "385fbe40a29e (p87 owner, rule-0002 x3 + recovered level/round/cost state)"
+      ],
+      "worktree": "work/p95-cand-a1",
+      "build": {
+        "dir": "work/build-a1",
+        "steps": 658,
+        "rc": 0,
+        "toolchain": "MinGW g++ 14.2.0, CMake 3.31.6, Ninja Release"
+      },
+      "ctest": {
+        "result": "198/198 passed",
+        "rc": 0,
+        "log": "work/gate-a1/ctest.txt",
+        "log_bytes": 30995,
+        "log_sha256": "9ab47da701ffc1c328c864ef972d84895bab03a2396c115865f93753a6345a45"
+      },
+      "gates": {
+        "release_gate": {
+          "command": "python tools/ps4/release_gate/release_gate.py --root . --evidence-dir analysis\\release_gate\\final --json-out work/gate-a1/final_verdict.json",
+          "rc": 2,
+          "verdict": "BLOCKED",
+          "release_ready": false,
+          "blockers": 15,
+          "components": {
+            "PASS": 8,
+            "BLOCKED": 5,
+            "FAIL": 1
+          },
+          "component_status": {
+            "evidence_integrity": "PASS",
+            "host_build_tests": "PASS",
+            "release_artifacts": "BLOCKED",
+            "parity_original": "BLOCKED",
+            "no_placeholder": "FAIL",
+            "device_evaluator_machinery": "PASS",
+            "signoff_truth": "PASS",
+            "release_pipeline": "PASS",
+            "p28_runtime": "BLOCKED",
+            "p29_device_markers": "PASS",
+            "p30_release": "BLOCKED",
+            "p31_hardware_attempt": "PASS",
+            "p34_performance": "PASS",
+            "docs_claims": "BLOCKED"
+          },
+          "console": "0 PASS / 12 PENDING / 0 FAIL",
+          "tree_head": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+          "tree_dirty": false,
+          "final_verdict_json": {
+            "bytes": 25805,
+            "sha256": "23d2ac8e00c1b0dc6e21d5f9b6c6c9df4285712065d4b35a35e396961a873676"
+          },
+          "note": "committed p85 evidence bundle is stale; the gate still truthfully returns BLOCKED 15 blockers"
+        },
+        "release_truth_gate": {
+          "command": "python tools/ci/release_truth_gate.py --root . --with-device-selftest --out work/gate-a1/truth_gate.json --md work/gate-a1/truth_gate.md",
+          "rc": 3,
+          "verdict": "PENDING",
+          "summary": "PENDING: 12 gate(s) documented PENDING, 0 verified PASS; truthful, not release-signed-off",
+          "doc_counts": {
+            "pass": 0,
+            "pending": 12,
+            "fail": 0,
+            "unknown": 0
+          },
+          "verified_passes": 0,
+          "truth_errors": 0,
+          "warnings": 0,
+          "gate_count": 12,
+          "json": {
+            "bytes": 12136,
+            "sha256": "85400acb9f84d088d356cee202054e57a347f0abc8a2dfd6d29b6b11ff10c0f9"
+          }
+        },
+        "verify_p30_release": {
+          "command": "python tools/ps4/release_gate/verify_p30_release.py --reference-dir analysis\\bundle_v2 --json-out work/gate-a1/p30_reference.json",
+          "rc": 0,
+          "mode": "reference",
+          "verdict": "PASS",
+          "checks": "37/37",
+          "failed": 0,
+          "errors": 0,
+          "warnings": 0,
+          "json": {
+            "bytes": 8136,
+            "sha256": "885e7779be4bcb8111db95fc818a9cdb02d2be1b0884a47431a91bbd0e54f6d2"
+          },
+          "note": "reference-only validation; no release dir/full PKG passed"
+        },
+        "check_wave5_no_placeholders": {
+          "command": "python tools/ci/check_wave5_no_placeholders.py --root . --strict --json-out work/gate-a1/w5_strict.json",
+          "rc": 0,
+          "status": "PASS",
+          "summary": {
+            "strict": true,
+            "status": "PASS",
+            "rules": 10,
+            "rules_triggered": 0,
+            "blockers": 0,
+            "warnings": 0,
+            "findings": 0,
+            "files_scanned": 292
+          },
+          "json": {
+            "bytes": 3497,
+            "sha256": "a0d6cbb85f6409db9b3d408eb8ffcb41b2fc9f5385331f1ebc86d7914dcbbf52"
+          }
+        }
+      },
+      "p86_conformance": {
+        "command": "python tools/gameplay/p16_agent5_scoring_conformance.py --harness build-a1/bin/dg_p16_agent5_scoring_conformance.exe --extra-vectors analysis/gameplay/p16_agent5_extra_vectors.json --json-out work/gate-a1/p86_conformance.json",
+        "rc": 0,
+        "conformance": {
+          "total": 414,
+          "passed": 414,
+          "failed": 0
+        },
+        "extra": {
+          "total": 72,
+          "passed": 72,
+          "failed": 0
+        },
+        "total_passed": 486,
+        "json": {
+          "bytes": 10023,
+          "sha256": "b98c6b7761ac83cfe67cef889b62641280cc2f6a7701f567ac1539ecf72a675b"
+        }
+      },
+      "p91_entry_tests": {
+        "dg_ps4_entry_real_flow_tests": {
+          "rc": 0,
+          "output_sha256": "66b36a098e602161f23c4a30680bdd7bad67f9e181951166f909d27634aa0720",
+          "output": "dg_ps4_entry_real_flow_tests: PASS log=C:/Users/RDP/AppData/Local/Temp/dg_p91_entry_flow_3522798843600/entry_telemetry.log"
+        },
+        "dg_ps4_runtime_entry_flow_tests": {
+          "rc": 0,
+          "output_sha256": "650fbfb747c269a571fdea20b6368a23b4d23222f989434d3dcca8c3cc2f4c1a",
+          "output": "dg_ps4_runtime_entry_flow_tests: PASS (telemetry log: C:\\Users\\RDP\\AppData\\Local\\Temp\\dg_p92_entry_flow_telemetry.log)"
+        }
+      },
+      "p20_scoring_flow": {
+        "checks_passed": 77,
+        "checks_total": 79,
+        "ok": false,
+        "failures": [
+          {
+            "detail": "expected 559, got 560",
+            "id": "session.entries",
+            "ok": false
+          },
+          {
+            "detail": "expected '9b591e95711a7b4e', got 'be9a6e1aeb039f74'",
+            "id": "session.trace_hash",
+            "ok": false
+          }
+        ],
+        "json": {
+          "bytes": 10983,
+          "sha256": "064162699a97b062e613214e15fd89b9aa58ab2643e1e5afe39e98aec7b5edcb"
+        }
+      },
+      "p20": {
+        "fresh_runs": 2,
+        "deterministic": true,
+        "trace_sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+        "trace_bytes": 99258,
+        "records": 733,
+        "record_counts": {
+          "audio": 14,
+          "event": 558,
+          "header": 1,
+          "input": 39,
+          "save": 8,
+          "score": 4,
+          "state": 74,
+          "summary": 1,
+          "ui": 32,
+          "video": 2
+        },
+        "validate_rc": 0,
+        "determinism_rc": 0,
+        "check_golden_rc": 1,
+        "check_golden_errors": [
+          "trace_sha256: golden=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8 actual=47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+          "trace_bytes: golden=99102 actual=99258",
+          "records: golden=732 actual=733",
+          "record_counts: golden event=557 actual event=558",
+          "cues: golden event=557 actual event=558",
+          "save_load: digest/matches differ from golden"
+        ],
+        "diff_vs_golden": {
+          "added_event": {
+            "type": "event",
+            "name": "level_runtime",
+            "tick": 2571,
+            "state": "Start",
+            "seq": 10,
+            "detail": "level=1 round=1 fam_alcohol_max=6 round_cost_base=10 hard=false"
+          },
+          "header_evidence_r15_hash": {
+            "golden": "f142f4eacaa64e57",
+            "fresh": "be9a6e1aeb039f74"
+          },
+          "fam_alcohol_max_change": "Fam drink event denominators change from /14 to /6 (recovered per-round FamAlcoholMax); player events remain /14; subsequent event seq values shift by +1",
+          "game_save_unchanged_vs_a900_fresh": {
+            "size": 4623,
+            "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"
+          }
+        }
+      },
+      "audit_agent21_negative_controls": {
+        "command": "python C:\\dgps4-a18\\work\\agent21_tools\\p95_verify_agent21.py --root work/p95-cand-a1 --baseline-blockers ... --negative-controls --json-out work/gate-a1/negatives_agent21.json --md-out work/gate-a1/negatives_agent21.md",
+        "rc": 0,
+        "result": "7/7 negative controls passed, all_controls_ok=true"
+      },
+      "audit_agent21_selftest": {
+        "command": "... p95_verify_agent21.py --selftest",
+        "rc": 0,
+        "result": "SELFTEST 15/15 checks passed"
+      },
+      "agent21_audit": {
+        "verdict": "TRUTHFUL_BLOCKED",
+        "checks_passed": 36,
+        "checks_failed": 0,
+        "blockers_closed": 7,
+        "blockers_remaining": 8,
+        "closed_ids": [
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B09",
+          "B13"
+        ],
+        "remaining_ids": [
+          "B01",
+          "B02",
+          "B03",
+          "B10",
+          "B11",
+          "B12",
+          "B14",
+          "B15"
+        ],
+        "remaining": [
+          {
+            "id": "B01",
+            "component": "release_artifacts",
+            "slice": "p93+p92",
+            "status": "REMAINING",
+            "reason": "no verified new PKG v2.1+ artifact with packaged ELF != p21 796913c1 found in candidate evidence",
+            "p85_blocker": "published PKG v2 embeds p21 GNM-ON ELF 796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c (4,212,768 B) with zero p29 device-marker emitters and no p28 runtime: v2.1 repack required",
+            "closure_requirement": "published PKG v2.1+ release with final p29+p28 runtime ELF"
+          },
+          {
+            "id": "B02",
+            "component": "release_artifacts",
+            "slice": "console-hardware",
+            "status": "REMAINING",
+            "reason": "no PS4 console evidence: console gates not 12/12 PASS",
+            "p85_blocker": "0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+            "closure_requirement": "0/12 console hardware sign-off gates PASS"
+          },
+          {
+            "id": "B03",
+            "component": "parity_original",
+            "slice": "p89+p88",
+            "status": "REMAINING",
+            "reason": "parity_original component is not PASS",
+            "p85_blocker": "0 original golden traces / 0 real original-vs-port screenshot pairs; only synthetic fixtures pass",
+            "closure_requirement": "original golden traces + real original-vs-port screenshot pairs"
+          },
+          {
+            "id": "B10",
+            "component": "p30_release",
+            "slice": "p93",
+            "status": "REMAINING",
+            "reason": "no verified new PKG v2.1+ artifact with packaged ELF != p21 796913c1 found in candidate evidence",
+            "p85_blocker": "v2.1 repack with final p29+p28 runtime required (published PKG embeds p21 ELF 796913c1)",
+            "closure_requirement": "PKG v2.1 repack with final runtime"
+          },
+          {
+            "id": "B11",
+            "component": "p30_release",
+            "slice": "p30+p93",
+            "status": "REMAINING",
+            "reason": "p30 deliverables merged in candidate tree but p30_release component=BLOCKED",
+            "p85_blocker": "agent-4/p30 @75e5882 unmerged into main 4d32e97",
+            "closure_requirement": "p30 branch merged into candidate"
+          },
+          {
+            "id": "B12",
+            "component": "docs_claims",
+            "slice": "console-hardware",
+            "status": "REMAINING",
+            "reason": "no PS4 console evidence: console gates not 12/12 PASS",
+            "p85_blocker": "0/12 console gates PASS; 12 PENDING with no PS4 hardware evidence",
+            "closure_requirement": "0/12 console gates PASS (docs truth)"
+          },
+          {
+            "id": "B14",
+            "component": "docs_claims",
+            "slice": "p94",
+            "status": "REMAINING",
+            "reason": "p94 disposition evidence still reports open items: analysis/release_gate/p94_p85_blocker_audit.json:blockers[13].supporting_facts[0].expected.still_open=7; analysis/release_gate/p94_p85_blocker_audit.json:blockers[13].supporting_facts[0].actual.still_open=7; analysis/release_gate/p94_p85_blocker_audit.json:blockers[13].supporting_facts[12].expected.still_open=7; analysis/release_gate/p94_p85_blocker_audit.json:blockers[13].supporting_facts[12].actual.still_open=7",
+            "p85_blocker": "66-items dispositions: 37 partially addressed, 7 still open, 9 resolved on branch only, 6 hardware pending",
+            "closure_requirement": "66-item disposition reconciliation"
+          },
+          {
+            "id": "B15",
+            "component": "docs_claims",
+            "slice": "p89+p90",
+            "status": "REMAINING",
+            "reason": "requires parity_original (B03) AND no_placeholder (B05) both closed",
+            "p85_blocker": "wave-5 parity vs original and no-placeholder criteria unmet",
+            "closure_requirement": "wave-5 parity and no-placeholder criteria met"
+          }
+        ],
+        "json": {
+          "bytes": 25417,
+          "sha256": "70ef81e9bd87c2af3ce2f44a81ef7fa940a5983fb90f2d18959fb4a637a3becb"
+        },
+        "md": {
+          "bytes": 8079,
+          "sha256": "b5d37e48cec047fa64c38b53bcf73063136e81b9d0ef8b141318572cb626d8c8"
+        }
+      }
+    }
+  },
+  "slice_trace": {
+    "p86": {
+      "status": "RESOLVED_VERIFIED",
+      "commit": "3249452b2fa5 (p86 owner)",
+      "ancestor_of": {
+        "a900": true,
+        "a1": true
+      },
+      "report_present": {
+        "a900": true,
+        "a1": true
+      },
+      "verification": "fresh host conformance 414/414 + extra vectors 72/72 = 486/486, 0 mismatches on both candidates",
+      "residual_gaps": [
+        "committed p85 evidence bundle is stale and still references old p86 state; final bundle must be refreshed",
+        "peer agent-1 P95-30 reports data/gameplay source pins stale (compile_gameplay_data --check fails 25 datasets; content otherwise identical) - data provenance gap, not scoring conformance regression"
+      ]
+    },
+    "p91": {
+      "status": "RESOLVED_VERIFIED",
+      "commit": "6d4211a677f8 (p91 owner)",
+      "ancestor_of": {
+        "a900": true,
+        "a1": true
+      },
+      "report_present": {
+        "a900": true,
+        "a1": true
+      },
+      "verification": "dg_ps4_entry_real_flow_tests PASS rc0; dg_ps4_runtime_entry_flow_tests PASS rc0 on freshly built a1 binaries; source uses dispatchEntryFlowInput/just_pressed without auto-advance (prior audit PASS)",
+      "residual_gaps": [
+        "committed p85 evidence bundle still carries stale p28_runtime/console token entries; refresh with fresh bundle after final candidate merge"
+      ]
+    },
+    "p20": {
+      "status": "INCOMPLETE_GOLDEN_AND_AUDIT_PINS_STALE",
+      "commit": "4838870172f3 (p20 owner)",
+      "ancestor_of": {
+        "a900": true,
+        "a1": true
+      },
+      "report_present": {
+        "a900": true,
+        "a1": true
+      },
+      "committed_golden": {
+        "file": "analysis/parity/p20_full_playthrough.trace.jsonl",
+        "bytes": 99102,
+        "records": 732,
+        "sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+        "golden_json": "analysis/parity/p20_trace_golden.json (sha256 48d7869389cc875c0ee6634ab586535c903063040b4636927e3c3acf165bee76)"
+      },
+      "a900": "fresh deterministic 2/2 trace 3dc12fa8... (732 records, 99,102 B) differs from committed golden in 3 lines only (GameData save/load 5752/7a3a1ba2 -> 4623/7d65aa32, summary counters); check-golden rc1; p20 scoring-flow audit 79/79 PASS",
+      "a1": "fresh deterministic 2/2 trace 47417b66... (733 records, 99,258 B) differs from committed golden: adds level_runtime event at tick 2571 (fam_alcohol_max=6, round_cost_base=10), Fam drink denominators 14->6, event seq shift +1, r15 header hash f142f4ea -> be9a6e1a, plus same GameData save delta; check-golden rc1 (6 error classes); p20 scoring-flow audit 77/79 fails session.entries (expected 559 got 560) and session.trace_hash (expected 9b591e95711a7b4e got be9a6e1aeb039f74)",
+      "gap": "Committed golden trace/JSON, p20 scoring-flow expected session pins, r15 trace/doc claims and release evidence must be refreshed for the merged candidate (and for a900 save delta). Fleet chat reports owner agent-2 local commits 57b1d844 (p87 merge) + 1be19494 (refresh p87 golden traces/parity pins), not pushed to origin/agent-2/p95 as of audit.",
+      "verify_next": "After owner pushes, rerun fresh dg_playthrough x2, p20_trace_tool validate/determinism/check-golden, and p20_agent47_scoring_flow_audit; require check-golden rc0 and audit 79/79"
+    },
+    "p93": {
+      "status": "INCOMPLETE_AND_BLOCKED",
+      "commit_in_tree": "a8fc9f2a99a2 (p93 owner)",
+      "ancestor_of": {
+        "a900": true,
+        "a1": true
+      },
+      "report_present": {
+        "a900": false,
+        "a1": false
+      },
+      "committed_metadata_on_both_candidates": {
+        "elf_sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+        "elf_forbidden_reason": "contains 1x 'C:/Program Files/Git/app0/assets/shaders' (MSYS-mangled shader dir); GNM initialize would try host path on PS4",
+        "pkg_name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "pkg_bytes": 2578644992,
+        "pkg_sha256": "50899a05d768fdf0506a2ab271d79dea1bc23dc1eeebfa0601ae2f2c126e9d2e",
+        "packaging": "ok",
+        "split_release": 1,
+        "extra_file_count": 0,
+        "status": "STALE split v2.0 artifact metadata (bad ELF + no 321 extras/boot-pin release); must not ship"
+      },
+      "mlr": false,
+      "root_cause_summary": [
+        "interim gofile TEST package 6c411665 (2,783,248,384 B, sha256 6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191) crashed because it lacked 3 boot pins (blueprint_probe.json f65d1295, title.json f393fbe3, video_inventory.json a706f8b9) and used stale action-policy prepared_movies_manifest 1df0c144; boot-slice reproducer reaches title when pins added",
+        "all interim and earlier candidate ELFs be81fbd2/d6942f9a also carry host-mangled shader path C:/Program Files/Git/app0/assets/shaders due to MSYS conversion of -DDG_PS4_SHADER_DIR in gnm_prepare.sh:131/build-ps4-gnm.sh:404",
+        "clean fixed ELF needed: 0 host tokens and exactly 1 NUL-delimited /app0/assets/shaders plus boot pins + canonical uniform720 manifest + 321 extras in a single-file split=0 PKG"
+      ],
+      "final_candidate_a44_on_a30": {
+        "build_dir": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87",
+        "built_utc": "2027-01-01T00:32:48Z",
+        "build_rc": 0,
+        "pkg_path": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "pkg_bytes": 2784952320,
+        "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+        "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+        "elf_bytes": 8561560,
+        "elf_token_scan": {
+          "C:/Program_files_Git": 0,
+          "host_C_slash": 0,
+          "NUL_delimited_clean_shader_tokens": 1,
+          "any_clean_shader_tokens": 1
+        },
+        "elf_contains_p87_symbols": {
+          "p87_agent43_strings": 42,
+          "get_reroll_cost": 1,
+          "MultiplyGlassAlcohol": 4,
+          "refresh_recovered_level_state": 1
+        },
+        "elf_provenance": "clean-shader rebuild of origin/agent-1/help-p95@5ad3c14a by agent-44/agent-14; byte-identical across independent builds; copied into fixed_elf_p95p87/drunken_goddess.elf",
+        "eboot_bytes": 6904240,
+        "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+        "eboot_token_scan": {
+          "C:/Program_files_Git": 0,
+          "host_C_slash": 1,
+          "only_C_slash_value": "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf",
+          "note": "create-fself build-input metadata, not runtime shader path",
+          "NUL_delimited_clean_shader_tokens": 1
+        },
+        "build_info": {
+          "bytes": 2776,
+          "sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+          "packaging": "ok",
+          "split_release": 0,
+          "extra_file_count": 321,
+          "extra_file_list_count": 313,
+          "extra_asset_file_count": 321,
+          "extra_asset_total_bytes": 191388946,
+          "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+          "app_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+          "pkg_validate_ok_checks": 28,
+          "pkg_validate_fail_checks": 0,
+          "pkg_listentries_entries": 14,
+          "pkg_extract_checked_files": 421,
+          "pkg_extract_matched_files": 421,
+          "bundle_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+          "bundle_packs": 10,
+          "bundle_entries": 2681,
+          "bundle_total_bytes": 2563189791
+        },
+        "package_report": {
+          "bytes": 272190,
+          "sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+          "status": "ok",
+          "mode": "full",
+          "dry_run": false,
+          "pkg_validate": {
+            "exit_code": 0,
+            "ok_checks": 28,
+            "fail_checks": 0,
+            "ok_types": {
+              "Hash": 25,
+              "Limit": 1,
+              "Signature": 2
+            }
+          },
+          "pkg_listentries": {
+            "entries": 14,
+            "has_param_sfo": true,
+            "has_icon0_png": true
+          },
+          "pkg_extract": {
+            "exit_code": 0,
+            "checked_files": 421,
+            "matched_files": 421,
+            "mismatches": []
+          },
+          "staging": {
+            "staging_dir": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\stage",
+            "file_count": 423,
+            "asset_file_count": 96,
+            "extra_asset_file_count": 321,
+            "extras_by_kind": {
+              "shader": 7,
+              "extra": 314
+            },
+            "total_bytes": 2762743814
+          }
+        },
+        "sha256sums_pkg_match": {
+          "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg"
+        },
+        "independent_extract_audit": {
+          "root": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\extract\\uroot",
+          "file_count": 422,
+          "total_bytes": 2762823233,
+          "prepared_movies_manifest_copies": [
+            {
+              "path": "analysis/video/prepared_movies_manifest.json",
+              "bytes": 292017,
+              "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+            },
+            {
+              "path": "assets/prepared_movies_manifest.json",
+              "bytes": 292017,
+              "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+            },
+            {
+              "path": "movies/prepared_movies_manifest.json",
+              "bytes": 292017,
+              "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+            }
+          ],
+          "boot_pins": [
+            {
+              "path": "analysis/gameplay/blueprint_probe.json",
+              "bytes": 119926,
+              "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+            },
+            {
+              "path": "analysis/gameplay/extracted/event_scripts/title.json",
+              "bytes": 8457,
+              "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+            },
+            {
+              "path": "analysis/video/video_inventory.json",
+              "bytes": 491557,
+              "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+            }
+          ],
+          "shaders": [
+            {
+              "name": "clear.frag.sb",
+              "bytes": 240,
+              "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630"
+            },
+            {
+              "name": "dg_2d.frag.sb",
+              "bytes": 340,
+              "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192"
+            },
+            {
+              "name": "dg_2d.vert.sb",
+              "bytes": 228,
+              "sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d"
+            },
+            {
+              "name": "dg_scene3d.frag.sb",
+              "bytes": 384,
+              "sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb"
+            },
+            {
+              "name": "dg_scene3d.vert.sb",
+              "bytes": 308,
+              "sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3"
+            },
+            {
+              "name": "tri_static.frag.sb",
+              "bytes": 248,
+              "sha256": "a85b5ac8f4fd4089d3a8943e11f2c597705de02da05ea24567d046bdb93200f"
+            },
+            {
+              "name": "tri_static.vert.sb",
+              "bytes": 304,
+              "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c"
+            }
+          ],
+          "assets_manifest": {
+            "path": "assets/manifest.json",
+            "bytes": 1131680,
+            "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+          },
+          "extras_count": 321
+        },
+        "closure_on_extracted_uroot": {
+          "file": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\closure_a44.json",
+          "schema": "dgps4.p93.runtime_package_closure.v1",
+          "passed": true,
+          "checks_passed": 50,
+          "checks_total": 50,
+          "boot_slice_ok": true,
+          "boot_reached_title": true,
+          "boot_phase": "title",
+          "boot_ticks": 2482,
+          "boot_logo_uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+          "assets_mounted": true,
+          "asset_entries": 2681,
+          "audio_cue_count": 100,
+          "video_movie_count": 85,
+          "gameplay_round_ran": true,
+          "gameplay_round_ticks": 32,
+          "overlay_rendered_frames": 16,
+          "stages_all_transition_ok": true,
+          "stages": [
+            "title",
+            "menu",
+            "bar",
+            "search",
+            "result",
+            "pause",
+            "settings",
+            "save_load"
+          ]
+        },
+        "agent6_audits_on_a30": {
+          "stage": {
+            "verdict": "PASS",
+            "passed": 41,
+            "total": 41
+          },
+          "extract": {
+            "verdict": "PASS",
+            "passed": 41,
+            "total": 41
+          }
+        },
+        "agent44_self_evidence": {
+          "file": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\evidence_agent44.json",
+          "generated_utc": "2027-01-01T00:33:42Z",
+          "passed": false,
+          "checks_passed": 138,
+          "checks_total": 139,
+          "only_failure": {
+            "group": "report",
+            "id": "report.package.bytes",
+            "detail": "got=2784952320 want=2784821248"
+          },
+          "interpretation": "stale expected-size constant (from earlier F5F288ED a59 build) in agent-44 verifier; actual PKG/report size 2,784,952,320 independently confirmed by our audit; not an artifact defect"
+        },
+        "provenance_caveats": [
+          "build tree at C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\tree was copied from p93_a59_final/tree; our source hash comparison matches origin/agent-51/p93@a8fc9f2a (no p87 source files, no tools/parity/p20_trace_tool.py), so the tree is NOT the 5ad3c14a source tree",
+          "reproduce.sh records repo_commit_at_build='unknown' and build-info does not state the ELF source commit",
+          "ELF a1b86d9f was injected prebuilt from fixed_elf_p95p87 (clean rebuild of 5ad3c14a, contains p87 symbols) and is functional, but a from-source reproducible rebuild of the package is not demonstrated by this tree",
+          "agent-6 peer byte comparison found staged data/analysis compatible across ef7/a900/5ad3c14a (43/43 data identical; 179 analysis files identical; canonical 370f53cf manifest deliberate override); our extract hashes match required pins"
+        ],
+        "pending": [
+          "no published/downloadable link (gofile or GitHub release) observed as of audit; no ps4-fake-pkg-v2.1 tag or release (live GitHub releases still end at ps4-fake-pkg-v2.0)",
+          "no fresh-download verification (download + sha256 + validate/extract on separate machine)",
+          "agent-12 updated canonical verifier (165d518f) not yet reported PASS on this a44 PKG",
+          "no PS4 hardware console verification; 0/12 console gates PASS",
+          "reports/tasks/p93.md absent; reports/evidence/p93 committed metadata still stale split v2.0",
+          "peer agent-29 reports all current clean ELFs built with DG_VIDEO_ENABLE_OPENH264=OFF (and FFmpeg hook unavailable): PS4 video decode hook factory returns null so movies cannot decode/play (boot-to-title still reaches title in host closure)",
+          "peer agent-1 reports data/gameplay source pins stale (compile_gameplay_data --check fails 25 datasets; content otherwise identical)"
+        ]
+      },
+      "other_fixed_elf_artifact_a24": {
+        "path": "C:\\dgps4-a30\\work\\p93_agent24_fixed\\out\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "pkg_bytes": 2784821248,
+        "pkg_sha256": "6a334b321d6badcfa4aa125829d0fca527aad26ef36d21b2adb1d6ff81764823",
+        "elf_sha256": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208",
+        "elf_note": "ef7-tree fixed ELF; lacks p87/p86/p20/p90/p92 etc.; build-info extra_file_count=0 stale vs package-report 321; not canonical",
+        "verified": "pkg validate 28/0; extract 421/421; 3 manifests 370f53cf; boot pins + 7 shaders exact; 321 extras"
+      },
+      "rejected_artifacts": [
+        {
+          "name": "interim TEST 6c411665",
+          "bytes": 2783248384,
+          "sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191",
+          "reason": "missing 3 boot pins + stale manifest 1df0c144 + mangled shader path"
+        },
+        {
+          "name": "a50 79f913b4",
+          "reason": "embeds be81fbd2 with host-mangled shader dir"
+        },
+        {
+          "name": "a14 2f3fd939 / 9619874f",
+          "reason": "embeds be81fbd2; 9619874f withdrawn"
+        },
+        {
+          "name": "a13 14681c9e",
+          "reason": "embeds be81fbd2"
+        },
+        {
+          "name": "committed p93 split 50899a05",
+          "reason": "split=1, extra_file_count=0, 2,578,644,992 B, embeds be81fbd2"
+        },
+        {
+          "name": "a59 85696293",
+          "reason": "F5F288ED ef7-tree (lacks p87/p86/p20/p90); fixed-ELF payload verified but superseded by a44 p95+p87 candidate"
+        }
+      ]
+    }
+  },
+  "verdict": {
+    "status": "BLOCKED",
+    "release_ready": false,
+    "summary": "No RELEASE_READY. Both published candidates exit release_gate rc2 BLOCKED (15 blockers, 0/12 console PASS) and release_truth_gate rc3 PENDING (12/12). p86/p91 verified resolved; p20 golden/audit pins remain stale; p87 merge only on helper branch; p93 has no published final single-file v2.1 PKG and tree metadata/report stale. Independent verification of a30 a44 fixed-ELF candidate passes artifact/closure checks, but publication/fresh-download/PS4 console verification is still pending.",
+    "fresh_final_gate_command_requirement": "Only a published final single-file v2.1 PKG + refreshed evidence bundle + release_gate.py exit 0 + 12/12 console gates PASS permits RELEASE_READY; do not sign off earlier."
+  }
+}
