@@ -1,0 +1,20 @@
+{
+  "schema": "dg.asset-fragment/1",
+  "producer": "c06-shaders/1.0",
+  "notes": "synthetic fixture shader payload (not game content)",
+  "entries": [
+    {
+      "path": "shaders/gnm_fullscreen",
+      "type": "shader",
+      "format": "gnm_fetch_bin",
+      "source": "../source/shaders/gnm_fullscreen.bin",
+      "residency": "resident",
+      "priority": 2,
+      "meta": {
+        "stage": "fetch",
+        "dialect": "gnm-fetch-v1"
+      },
+      "note": "synthetic shader blob"
+    }
+  ]
+}
