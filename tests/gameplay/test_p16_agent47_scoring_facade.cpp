@@ -476,6 +476,12 @@ DG_TEST(p16_agent47_coin_signed_step_and_victory_parity) {
   below_margin.alcohol_score = 42;
   below_margin.overkill_excess = 8;
   DG_CHECK_EQ(evaluate_victory_coin_reward(below_margin, ScoringHooks{}).coins, 84);
+  // IsFamOverkill 0x144df273c requires player status byte +0x120 (IsBusted)
+  // == 0: a busted player (BustBoth) drops the +5*excess bonus, leaving
+  // 2*42 = 84 coins even though the Fam excess 12 >= margin 10.
+  VictoryCoinInput busted_input = base_input;
+  busted_input.player_busted = true;
+  DG_CHECK_EQ(evaluate_victory_coin_reward(busted_input, ScoringHooks{}).coins, 84);
   VictoryCoinInput double_input = base_input;
   double_input.fam_rule_coin_multiplier = 2;
   double_input.has_miser_soul = true;

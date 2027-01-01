@@ -1,0 +1,437 @@
+{
+  "a28_abort_callback_audit": {
+    "after_helper_fix": {
+      "evidence": [
+        "a28_audit_after.txt",
+        "a28_audit_after.json"
+      ],
+      "passed": 45,
+      "rc": 0,
+      "total": 45
+    },
+    "before_on_af2ddd78": {
+      "evidence": "a28_audit_before.txt",
+      "failure": "gameover_callbacks_shared_completion (tool expected len(args)==5; merged fix12b call is 6-arg on_done/on_done/on_done)",
+      "passed": 44,
+      "rc": 1,
+      "total": 45
+    }
+  },
+  "base_tree": {
+    "commit": "af2ddd78",
+    "note": "helper branch agent-36/help-fix12 starts at owner final tree af2ddd78",
+    "ref": "origin/agent-20/fix12"
+  },
+  "blocked_residuals_unchanged": [
+    "B_RUNTIME_CAPTURE live original runtime capture",
+    "B_BP_BYTECODE cross-checks",
+    "B_RETRY_OPTION_BYTES",
+    "PS4 hardware 0/12 (console-PENDING, no hardware run)",
+    "B_SHOW_GROWTH_LEFT growth_is_level_up_only/ShowGrowthScreen",
+    "WB_Ending_Kari Delay(5.0)/WaitNext 0.1s; Ending_02 CS_EVENT_100_00 optional open",
+    "HideEnding/SetBGMVolume durations"
+  ],
+  "changed_files": {
+    "src/event_runtime/include/dg/event_runtime/condition_providers.hpp": {
+      "sha256": "ecb9d62c0689b9a22b6005128da9aa93636c91c2d2a084fe0ded3e93d189c909"
+    },
+    "src/event_runtime/include/dg/event_runtime/event_router.hpp": {
+      "sha256": "b5e9ff69d928dc146b18317b9a8c7f3685477329d52da71a795f1859f096a878"
+    },
+    "src/event_runtime/src/condition_providers.cpp": {
+      "sha256": "b4a1f8b51735cd70da790e2469970a686b4a336023e9902959a16d3189baed7f"
+    },
+    "src/event_runtime/src/event_router.cpp": {
+      "sha256": "77d9f8a3510370d04c4e850717d079b33161991d471f9cf69fd3eebe886b87be"
+    },
+    "src/gameplay/main_game_session.cpp": {
+      "sha256": "9b008163c09a9591408d57dcb97bf13e558fdfa68703bf7683fc52727e82f15b"
+    },
+    "src/gameplay/main_game_session.h": {
+      "sha256": "6a1fad495301564c6627114362b7700a69a3dce15c43dd747133e26a5c3bc44e"
+    },
+    "src/gameplay/scoring.cpp": {
+      "sha256": "a9ea2765bcd9ce24669ddfaadd22c10d3fba984a90da1d2f06fb0c350f153f91"
+    },
+    "src/gameplay/scoring.h": {
+      "sha256": "f74c628801b2f4a705fcd7ec7c64e54b88fb26eebf71b44159e0b2734df423ec"
+    },
+    "src/ps4_app/runtime_engine.cpp": {
+      "sha256": "75b037ff6a1bd10a2e452bf11ede7656abcf172170997bc15f564486358bb6c6"
+    },
+    "tests/event_runtime/test_event_conditions.cpp": {
+      "sha256": "fa7b453480567f0685a9286167e51d244d7e280c843b6d2f26fad3f4aa4bd3ac"
+    },
+    "tests/gameplay/test_main_game_session_results.cpp": {
+      "sha256": "a9a3254448b3d7583df01f15332f94662c7823e718ad628520c9ae34df4a297c"
+    },
+    "tests/gameplay/test_p16_agent47_scoring_facade.cpp": {
+      "sha256": "61e68315e759554e74e3032a4ede0c4fb2ef2c765ea1fba670e75b99c6cf7b5c"
+    },
+    "tests/gameplay/test_scoring.cpp": {
+      "sha256": "7c6657f3ccca681ce065bcfb1450246e98276403c02ac3948e0da090638c270a"
+    },
+    "tools/gameplay/fix12a_agent28_abort_callback_audit.py": {
+      "sha256": "4a8a1dfb0a18ba6f6d14ad64228214788a0b9f6a870ffd6a7d7558672c248184"
+    },
+    "tools/parity/fix12_pin_consistency_audit.py": {
+      "sha256": "27e1980cf969926ae59083a99c85fcc22c3bcafde30ec2e6878ed9f20458917f"
+    }
+  },
+  "ctest": {
+    "evidence": "ctest_player_busted.txt",
+    "rc": 0,
+    "result": "100% tests passed, 0 tests failed out of 205"
+  },
+  "evidence_dir": "reports/evidence/fix12/agent36/r3",
+  "evidence_files": {
+    "a19_audit_fix.txt": {
+      "bytes": 946,
+      "sha256": "8551909ae1dd92c138bf4677d6ab41ff72c2e134af81937438124159c1c6b0fb"
+    },
+    "a28_audit_after.json": {
+      "bytes": 13960,
+      "sha256": "88dcea0a367ebc4a94d52d42d2576b790bdf24314ef7c36e9cd72d0ec6f53fb7"
+    },
+    "a28_audit_after.txt": {
+      "bytes": 7157,
+      "sha256": "009a737284324cf5efaf88aeea5f4b17cffc095618e7482310a2262767d86f40"
+    },
+    "a28_audit_before.txt": {
+      "bytes": 7092,
+      "sha256": "af6deb34324213bea8f411d80286000c740677092f33ef57c280c752e827f6f9"
+    },
+    "a47_player_busted.txt": {
+      "bytes": 921,
+      "sha256": "6b864255290e0bfbb82195420687df7cd4e08cc03788a50c23dd9f1fcc1e333d"
+    },
+    "a52_audit_fix.txt": {
+      "bytes": 4409,
+      "sha256": "f25a00eea80918c7444008a8ea5182b89414825d717b58e0e6e501b08725fa19"
+    },
+    "a53_audit_fix.txt": {
+      "bytes": 3464,
+      "sha256": "cc259259be69c46e8e44225dc345c7710bee318a224efa0714ad59d9f8dfd732"
+    },
+    "a56_restart_audit_fix.txt": {
+      "bytes": 4057,
+      "sha256": "56cd9d94f4eb5565009fc1375c270c6418e150e442f0d226e85c31199aa49d96"
+    },
+    "a57_event_id_fix.txt": {
+      "bytes": 1667,
+      "sha256": "30f23491b091b4f8bd602e97b1abcb8ff715681e2c82702ad17ce4b69acd6031"
+    },
+    "a57_overkill_branch_fix.txt": {
+      "bytes": 1069,
+      "sha256": "ccd7d56174836b7f9d6066d30c8d241a177922adb58b69920b7dc52daacbad54"
+    },
+    "a57_overkill_exe_fix.txt": {
+      "bytes": 553,
+      "sha256": "80adf8abcafd5c8c555c53ccd98519d50a9a9198eddef68a256e7197ea394a1d"
+    },
+    "a6_audit_fix.txt": {
+      "bytes": 2126,
+      "sha256": "d7a8eebe3469d83a110e3490980939a6308e87155449394a363c65c04772bbe3"
+    },
+    "a9_audit_fix.txt": {
+      "bytes": 82,
+      "sha256": "85eb13caded596806adf7ff7dd232d05a87712734185d023f2353351c301c52b"
+    },
+    "anchors_fix.txt": {
+      "bytes": 5172,
+      "sha256": "0cd31ee8a409fa68a145f682ddc53451a02f1398b98d38172527bd242e1efb6d"
+    },
+    "ctest_player_busted.txt": {
+      "bytes": 31835,
+      "sha256": "d338095fd16a5ce90574200b19d8856ea97b22ef682593d5d28d34a8f6f44cf6"
+    },
+    "dg_fix12_agent12_board_state_tests.txt": {
+      "bytes": 1835,
+      "sha256": "9cf50ed9903e9c25d6b403a3f660586995f7a73b07dca4e922dfa3b54dff83ef"
+    },
+    "dg_fix12_agent20_r23_bridge_tests.txt": {
+      "bytes": 435,
+      "sha256": "1119cfd9a317c23e3a930eb9142f7ed1ae869a3769c20b48b086be0ccfd1a162"
+    },
+    "dg_fix12_agent51_overkill_bridge_tests.txt": {
+      "bytes": 45,
+      "sha256": "26877e573f4061996cf7278153e196818848b9a1ca11f2a5b6860c9065fa567f"
+    },
+    "dg_fix12_agent9_saved_progress_bridge_tests.txt": {
+      "bytes": 56,
+      "sha256": "d6bb5a1bd9abbe40dc541b3ea287f68a9b77d58176d6e7ae77bc702b351cf804"
+    },
+    "event_runtime_player_busted.txt": {
+      "bytes": 13218,
+      "sha256": "db2e129c454edb31d36ff6c0e2a6aca46f667dd2674d38f8e41dda9cdd092e3c"
+    },
+    "exe_calcvictorycoin_0x144ded2b0.asm": {
+      "bytes": 3996,
+      "sha256": "594dc3c69016c0f68441a8ff690e9c641024b6a7a452937e7271c181675a7fb4"
+    },
+    "exe_isfamoverkill_0x144df26b0.asm": {
+      "bytes": 3726,
+      "sha256": "0257cf0c51f56d6ac1b14f464250429f5c55d31df39dfd479a432123609aeff6"
+    },
+    "f5_audit_fix.txt": {
+      "bytes": 251,
+      "sha256": "f9fd20fa36bc2dfc27a30cefc17462bf63fee6f785db5afc5fb898bf7262cf1a"
+    },
+    "gameover_kismet_statements.txt": {
+      "bytes": 9300,
+      "sha256": "bcd24e1104174a53d0c1911704b23733568513ff0ad4912a2bd0dea2e86c347c"
+    },
+    "helper_code_changes.diff": {
+      "bytes": 22318,
+      "sha256": "76c205bf780d38f7978f1dde7928188f0520d30cd3225c63ef52b8856c15f3ac"
+    },
+    "p07_validate_exe_fix.txt": {
+      "bytes": 385,
+      "sha256": "a706cc531f56a91711c11d6ebcde527ba67fe5d03f9c7ca1868ff4fd737a0ecc"
+    },
+    "p20_a47_fix.json": {
+      "bytes": 10320,
+      "sha256": "330047731cb7c7f08b4364c9799ba91b1a74f5cb1984ea1c986079acd8ff34d1"
+    },
+    "p20_a47_fix.txt": {
+      "bytes": 240,
+      "sha256": "95c5e82f6d61dd0d2f59f9292e0affe64289c614e2d4074d14f710cb2ef0666b"
+    },
+    "p20_check_golden_fix.txt": {
+      "bytes": 164,
+      "sha256": "a49d245f20fc24dd61e17aee711bc674d959d9471a7653475daf80808744fac8"
+    },
+    "p20_determinism_fix.txt": {
+      "bytes": 136,
+      "sha256": "63a8dbad38cdf5a64c8de241457f55d9be48bf5cd668e19babd3788e295608da"
+    },
+    "p20_validate_fix.txt": {
+      "bytes": 217,
+      "sha256": "b5630fbe0b7bd3a443796d75a3d80253f15bb6aec60125b02e30aeecafe8055e"
+    },
+    "par03_boundary_fix.txt": {
+      "bytes": 334,
+      "sha256": "abde82148ae45f5ffc354d3607abc8e297a7335c6bffc873d7560451f44cb9f1"
+    },
+    "par03_independent_fix.txt": {
+      "bytes": 328,
+      "sha256": "196d07d121ad3bec1c2af7e162d12d4ed67b41d4fbd26cebf6cdf975aa5c83e3"
+    },
+    "pin_audit_fix.json": {
+      "bytes": 10499,
+      "sha256": "7f1b45de604e7794d986f26398d34c8b027f72cee00a2c283fe195de3920da74"
+    },
+    "pin_audit_fix.txt": {
+      "bytes": 1993,
+      "sha256": "0e71ca4ad3e78327730e472cbbf3c5bb1e4a94a5e6d4afcdc99487ec8af3adb3"
+    },
+    "pin_audit_refresh_fix.txt": {
+      "bytes": 2150,
+      "sha256": "6aa515cf36bff34f997da2abbaf7a442c878a90d26e69f5bc324ac7325d36cf1"
+    },
+    "pin_coverage_scan.json": {
+      "bytes": 8068,
+      "sha256": "20c3a1c7845a7380ad8d9e71a3f51f7c9ad85c924ae8c7251e573c7667efb142"
+    },
+    "pin_coverage_scan.py": {
+      "bytes": 2823,
+      "sha256": "dea3054f8b3bdde1d85bd325b8340e75cad72d33c57ead74342d653c0cc8b30b"
+    },
+    "pin_coverage_scan_after.json": {
+      "bytes": 5150,
+      "sha256": "9543cecdddd000af19825d51b7198b960ed1cb0fcf4b4638d5144a50f2bf106b"
+    },
+    "pt_fix1.log": {
+      "bytes": 179,
+      "sha256": "9db8c4d374417729ca0685ed8938e83989dcf9a02358cd7a14bbe9a4fcf7f0ee"
+    },
+    "pt_fix2.log": {
+      "bytes": 179,
+      "sha256": "fa31eaa6cab8d458201c186ff0025c6550d4163efe6a518cd559e523ea211615"
+    },
+    "ref_flow_fix.txt": {
+      "bytes": 350,
+      "sha256": "fe247f2d7b3a83c3190390226998a6f7538ec95fee834c6c2494736845203979"
+    },
+    "ref_flow_fix_evidence.json": {
+      "bytes": 7960,
+      "sha256": "00012d1fdae07d327da79cf9060c80b3dc6c37619cb7e9d19f3761b8f4906ec5"
+    },
+    "refresh_idempotent.txt": {
+      "bytes": 477,
+      "sha256": "aee4647d7e412708ff1000d7f901dc18b62505f72aa877a5cd91f627932efa45"
+    },
+    "scoring_ui_player_busted.txt": {
+      "bytes": 3916,
+      "sha256": "70a96b4249281bd903e37b679d5feefa12f2c9b207dff1045a35abc9d4047fd8"
+    },
+    "session_tests_player_busted.txt": {
+      "bytes": 7761,
+      "sha256": "7c91d8100e6cfc6813ce84d9ce58609eaa72d60ba5b1b4de0fe1490627e519d2"
+    },
+    "unittest_parity_fix.txt": {
+      "bytes": 670,
+      "sha256": "46c56334dfda57241593d7a4fcdd94e164e17048018587ea28272e0be20a5cb2"
+    }
+  },
+  "fresh_base_build": {
+    "log": "build_final_a36.log (kept in work dir)",
+    "rc": 0,
+    "targets": 673,
+    "work_dir": "C:/dgps4-a36/work/fix12-final-a36"
+  },
+  "helper_fixes": {
+    "a28_stale_audit_check": "updated tools/gameplay/fix12a_agent28_abort_callback_audit.py to expect the 6-arg GameOver call (true, on_done, ..., on_done, on_done) per fix12b run_script signature and original Kismet OnFailed @384/407 -> shared @508 (gameover_kismet_statements.txt)",
+    "isfamoverkill_player_busted_gate": {
+      "fix": "VictoryCoinInput.player_busted, evaluate_overkill(..., bool player_busted=false), apply_fam_overkill(..., bool player_busted=false), RuntimeGameplayService::apply_battle_overkill(..., bool player_busted=false); session sets last_player_busted before overkill, passes to evaluate_overkill, evaluate_session_victory_coin, StoryScriptRunner bridge and RuntimeEngine bridge",
+      "original_semantics": "IsFamOverkill 0x144df26b0 reads player status byte +0x120 at 0x144df273c (cmpb $0x0,0x120(%rdx)); non-zero makes it false; CalcVictoryCoinReward 0x144ded350 calls it to gate +OverkillCoinPerAlcohol(excess)",
+      "port_before": "CheerState evaluate_overkill before player_busted computed; scoring.cpp hardcoded player_status.byte_0x120=0 in evaluate_overkill and evaluate_victory_coin_reward; VictoryCoinInput had no player_busted",
+      "tests_added": [
+        "test_scoring.cpp: evaluate_overkill(24,14,hooks,true) -> overkill false; test_p16_agent47_scoring_facade.cpp: busted input coins 84 (no +60 bonus)",
+        "test_event_conditions.cpp: apply_fam_overkill(...,true) -> fam_overkill false",
+        "test_main_game_session_results.cpp: BustBoth player=17/14 fam=17/6 excess=11 -> overkill=false, victory_coin base=68 coins=68"
+      ],
+      "trace_impact": "none: r15 full_round trace byte-identical hash 84d8b725fc947348; p20 fresh trace sha a079ce1b... unchanged"
+    },
+    "pin_registration": "registered 12 new a9 bridge/audit/test pin patterns in fix12_pin_consistency_audit.py (23 new capture checks, 40 -> 63 checked)"
+  },
+  "helper_rebuild": {
+    "log_local": "build_player_busted_fix.log",
+    "rc": 0,
+    "targets": 76
+  },
+  "original_exe": {
+    "image_base": "0x140000000",
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "size": 151393064
+  },
+  "original_exe_audits": {
+    "a57_event_id": "rc=0",
+    "a57_overkill_branch": "PASS 17/17",
+    "a57_overkill_exe": "PASS 8/8 (incl. is_fam_overkill_player_status_byte_0x120_must_be_zero)",
+    "p07_validate_exe": "OVERALL PASS (data 5/5, vectors 476/476, constants 111/111, exe fingerprints 88/88 + data checks 14/14)",
+    "par03_boundary": "BOUNDARY_PASS boundary=171/171 checks=178 defect_probes_fixed=7/7 open=0",
+    "par03_independent_exe": "PASS 216/216"
+  },
+  "other_audits": {
+    "a19_result_commands": "PASS 1 run/7 checks 0 mismatches (trace hash 84d8b725fc947348)",
+    "a52_polarity_bridge": "PASS 42/42",
+    "a53_f2_polarity": "PASS 36/36",
+    "a56_restart": "rc=0 PASS (exe sha256 + RestartMainGame/StartGamePhase anchors)",
+    "a6_coin_flow_order": "PASS 93/93",
+    "a9_saved_progress": "pass=1 checks=26/26 errors=0 (rc=0)",
+    "f5_evidence": "VERDICT PASS 154/154",
+    "p16_corpus_anchors": "status=pass"
+  },
+  "p20_fresh_playthrough": {
+    "a47_audit": "PASS 79/79",
+    "body_records": 768,
+    "bytes": 106429,
+    "check_golden": "PASS golden=analysis/parity/p20_full_playthrough.trace.jsonl",
+    "determinism_3_files": "PASS identical=true",
+    "evidence": [
+      "p20_validate_fix.txt",
+      "p20_check_golden_fix.txt",
+      "p20_determinism_fix.txt",
+      "p20_a47_fix.txt",
+      "p20_a47_fix.json",
+      "pt_fix1.log",
+      "pt_fix2.log"
+    ],
+    "final_tick": 2795,
+    "rc": [
+      0,
+      0
+    ],
+    "records": 770,
+    "runs": 2,
+    "sha256_run1": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+    "sha256_run2": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+    "validate": "PASS (dg-p20-acceptance-check-v1)"
+  },
+  "parity_unittest": {
+    "delta_note": "owner report said 407 tests OK (skipped=4) on their environment; this host has optional deps installed so 423 run with 2 skips; 0 failures",
+    "evidence": "unittest_parity_fix.txt",
+    "rc": 0,
+    "result": "Ran 423 tests, OK (skipped=2)"
+  },
+  "pin_audit": {
+    "artifacts_ok": "3/3",
+    "evidence": [
+      "pin_audit_fix.txt",
+      "pin_audit_fix.json",
+      "pin_audit_refresh_fix.txt",
+      "refresh_idempotent.txt"
+    ],
+    "p20": {
+      "body_records": 768,
+      "bytes": 106429,
+      "deterministic": true,
+      "final_tick": 2795,
+      "records": 770,
+      "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
+    },
+    "pins_checked": 63,
+    "r15_default": {
+      "bytes": 37580,
+      "entries": 598,
+      "hash": "84d8b725fc947348",
+      "sha256": "4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2",
+      "ticks": 153
+    },
+    "r15_seed12345": {
+      "bytes": 37580,
+      "entries": 598,
+      "hash": "e8295db5d337a882",
+      "sha256": "d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b",
+      "ticks": 153
+    },
+    "rc": 0,
+    "refresh": {
+      "diff_sha256_before_after": "76c205bf780d38f7978f1dde7928188f0520d30cd3225c63ef52b8856c15f3ac",
+      "idempotent": true,
+      "rc": 0
+    },
+    "stale_missing": 0,
+    "verdict": "PASS"
+  },
+  "pin_coverage": {
+    "after_helper_registration": {
+      "evidence": "pin_coverage_scan_after.json",
+      "registry_entries_rules": 48,
+      "registry_files": 12,
+      "remaining_note": "all 18 remaining occurrences are prose docs/ (docs/gameplay/session_controller.md, docs/parity_playthrough.md), explicitly out of scope in the pin tool docstring",
+      "token_occurrences": 53,
+      "uncovered_occurrences": 18
+    },
+    "before": {
+      "evidence": "pin_coverage_scan.json",
+      "registry_entries_rules": 36,
+      "registry_files": 9,
+      "token_occurrences": 53,
+      "uncovered_occurrences": 33
+    }
+  },
+  "reference_flow": {
+    "bytes": 146463,
+    "committed_evidence_match": true,
+    "deterministic": true,
+    "evidence": [
+      "ref_flow_fix.txt",
+      "ref_flow_fix_evidence.json"
+    ],
+    "evidence_sha256": "00012d1fdae07d327da79cf9060c80b3dc6c37619cb7e9d19f3761b8f4906ec5",
+    "oracle_checks_passed": 63,
+    "rc": 0,
+    "records": 818,
+    "runs": 2,
+    "scenario": "p20_agent21_full_playthrough",
+    "trace_sha256": "e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219"
+  },
+  "session_tests": {
+    "evidence": "session_tests_player_busted.txt",
+    "rc": 0,
+    "result": "69/69 tests passed, 0 failed checks"
+  }
+}

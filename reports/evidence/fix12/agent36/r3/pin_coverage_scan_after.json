@@ -1,0 +1,133 @@
+{
+  "pin_registry_files": [
+    "tests/gameplay/test_main_game_session_scenario.cpp",
+    "tests/gameplay/test_story_script_runner.cpp",
+    "tests/parity/test_fix12a_agent19_result_command_audit.py",
+    "tests/parity/test_p20_agent47_scoring_flow_audit.py",
+    "tests/playthrough/CMakeLists.txt",
+    "tests/playthrough/test_playthrough.cpp",
+    "tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp",
+    "tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
+    "tests/ps4_app/test_runtime_engine.cpp",
+    "tests/ps4_app/test_runtime_real_flow.cpp",
+    "tools/parity/fix12_agent9_save_load_f2_f7_audit.py",
+    "tools/parity/p20_agent47_scoring_flow_audit.py"
+  ],
+  "pin_registry_entries": 48,
+  "reference_flow_files": [
+    "tests/parity/test_p20_agent21_reference_flow.py",
+    "tools/parity/p20_agent21_reference_flow/run_reference_flow.py"
+  ],
+  "token_occurrences": 53,
+  "uncovered_occurrences": 18,
+  "uncovered": [
+    {
+      "file": "docs/gameplay/session_controller.md",
+      "line": 61,
+      "token": "84d8b725fc947348",
+      "text": "| `tests/gameplay/test_main_game_session_scenario.cpp` | Deterministic full-round golden (`598` trace entries, `153` ticks, hash `84d8b725fc947348`, other seed "
+    },
+    {
+      "file": "docs/gameplay/session_controller.md",
+      "line": 61,
+      "token": "e8295db5d337a882",
+      "text": "| `tests/gameplay/test_main_game_session_scenario.cpp` | Deterministic full-round golden (`598` trace entries, `153` ticks, hash `84d8b725fc947348`, other seed "
+    },
+    {
+      "file": "docs/gameplay/session_controller.md",
+      "line": 65,
+      "token": "84d8b725fc947348",
+      "text": "| `analysis/gameplay/r15_full_round_trace.txt` | Committed current merged reference trace (598 entries, 153 ticks, hash `84d8b725fc947348`, LF file 37,580 bytes"
+    },
+    {
+      "file": "docs/gameplay/session_controller.md",
+      "line": 65,
+      "token": "4417b1ab7c413e49",
+      "text": "| `analysis/gameplay/r15_full_round_trace.txt` | Committed current merged reference trace (598 entries, 153 ticks, hash `84d8b725fc947348`, LF file 37,580 bytes"
+    },
+    {
+      "file": "docs/gameplay/session_controller.md",
+      "line": 355,
+      "token": "84d8b725fc947348",
+      "text": "| Trace hash (FNV-1a 64) | `84d8b725fc947348` |"
+    },
+    {
+      "file": "docs/gameplay/session_controller.md",
+      "line": 356,
+      "token": "4417b1ab7c413e49",
+      "text": "| CLI file size / SHA-256 (committed LF) | 37,580 bytes / `4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2` |"
+    },
+    {
+      "file": "docs/gameplay/session_controller.md",
+      "line": 357,
+      "token": "e8295db5d337a882",
+      "text": "| Seed 12345 hash | `e8295db5d337a882` (same 598 entries/153 ticks) |"
+    },
+    {
+      "file": "docs/gameplay/session_controller.md",
+      "line": 416,
+      "token": "84d8b725fc947348",
+      "text": "with 598 entries/153 ticks/hash `84d8b725fc947348`, seed sensitivity, all 57"
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 26,
+      "token": "84d8b725fc947348",
+      "text": "| bar_round | 2570-2723 | `dg_gameplay_session` r15 `run_full_round_scenario(seed=20261229)`, `dg_ui` scenario `bar_hud` (`WB_MainGame`, `WB_MainGame_Board`), r"
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 140,
+      "token": "84d8b725fc947348",
+      "text": "evidence (r15 trace hash `84d8b725fc947348`, r18 event-log digest"
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 153,
+      "token": "84d8b725fc947348",
+      "text": "session_score_records 1      session_trace_hash 84d8b725fc947348"
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 165,
+      "token": "a079ce1b51189c0b",
+      "text": "`a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77`."
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 206,
+      "token": "a079ce1b51189c0b",
+      "text": "| `run1` | `a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77` | 106429 | 770 | 2795 | `load` |"
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 207,
+      "token": "a079ce1b51189c0b",
+      "text": "| `run2` | `a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77` | 106429 | 770 | 2795 | `load` |"
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 266,
+      "token": "84d8b725fc947348",
+      "text": "598 / 153 ticks / `84d8b725fc947348` / seed12345 598 / `e8295db5d337a882` /"
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 266,
+      "token": "e8295db5d337a882",
+      "text": "598 / 153 ticks / `84d8b725fc947348` / seed12345 598 / `e8295db5d337a882` /"
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 278,
+      "token": "e11f4bbe26791542",
+      "text": "`e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219`;"
+    },
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 289,
+      "token": "84d8b725fc947348",
+      "text": "`session_entries=598`, `session_ticks=153`, `session_trace_hash=84d8b725fc947348`),"
+    }
+  ]
+}

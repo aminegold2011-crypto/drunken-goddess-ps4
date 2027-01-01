@@ -1,0 +1,386 @@
+diff --git a/src/event_runtime/include/dg/event_runtime/condition_providers.hpp b/src/event_runtime/include/dg/event_runtime/condition_providers.hpp
+index 74068360..3e046690 100644
+--- a/src/event_runtime/include/dg/event_runtime/condition_providers.hpp
++++ b/src/event_runtime/include/dg/event_runtime/condition_providers.hpp
+@@ -328,9 +328,13 @@ bool apply_fam_rule_alcohol_requirement(RuntimeState& state,
+ #endif
+ 
+ // Evaluates g02 overkill for the Fam actor and stores battle.fam_overkill.
++// player_busted mirrors the live player status byte +0x120 (IsBusted): the
++// original IsFamOverkill 0x144df273c disables overkill while the player is
++// busted (BustBoth), even when the Fam excess reaches the margin.
+ bool apply_fam_overkill(RuntimeState& state, int fam_intoxication,
+                         int fam_alcohol_max,
+-                        const gameplay::scoring::ScoringHooks& hooks = {});
++                        const gameplay::scoring::ScoringHooks& hooks = {},
++                        bool player_busted = false);
+ 
+ // Computes integer fam alcohol percent and optional required threshold.
+ void apply_fam_alcohol_percent(RuntimeState& state, int fam_intoxication,
+diff --git a/src/event_runtime/include/dg/event_runtime/event_router.hpp b/src/event_runtime/include/dg/event_runtime/event_router.hpp
+index ce4ac606..36c00a4c 100644
+--- a/src/event_runtime/include/dg/event_runtime/event_router.hpp
++++ b/src/event_runtime/include/dg/event_runtime/event_router.hpp
+@@ -254,9 +254,12 @@ class RuntimeGameplayService final : public GameplayService {
+   // actor (IsFamOverkill 0x144df26b0 / GetExcessAlcohol 0x144daa4d0, margin
+   // Rule+0xec CDO 10) and stores state.battle.fam_overkill so
+   // BCS_ChobiCondition_FamOverkill reflects the current battle round.
+-  // Returns the evaluated predicate.
++  // Returns the evaluated predicate. player_busted mirrors the live player
++  // status byte +0x120 (IsBusted): IsFamOverkill 0x144df273c is false while
++  // the player is busted (BustBoth), even when the Fam excess reaches margin.
+   bool apply_battle_overkill(int fam_intoxication, int fam_alcohol_max,
+-                             const gameplay::scoring::ScoringHooks& hooks = {});
++                             const gameplay::scoring::ScoringHooks& hooks = {},
++                             bool player_busted = false);
+   const std::vector<std::string>& applied() const { return applied_; }
+   const std::vector<story::OutputEvent>& events() const { return events_; }
+   int count_kind(std::string_view kind) const;
+diff --git a/src/event_runtime/src/condition_providers.cpp b/src/event_runtime/src/condition_providers.cpp
+index 3e8bcee6..ff9ef0ab 100644
+--- a/src/event_runtime/src/condition_providers.cpp
++++ b/src/event_runtime/src/condition_providers.cpp
+@@ -571,10 +571,11 @@ bool apply_fam_rule_alcohol_requirement(RuntimeState& state,
+ 
+ bool apply_fam_overkill(RuntimeState& state, int fam_intoxication,
+                         int fam_alcohol_max,
+-                        const gameplay::scoring::ScoringHooks& hooks) {
++                        const gameplay::scoring::ScoringHooks& hooks,
++                        bool player_busted) {
+   const gameplay::scoring::OverkillEvaluation evaluation =
+       gameplay::scoring::evaluate_overkill(fam_intoxication, fam_alcohol_max,
+-                                           hooks);
++                                           hooks, player_busted);
+   state.battle.fam_overkill = evaluation.overkill;
+   return evaluation.overkill;
+ }
+diff --git a/src/event_runtime/src/event_router.cpp b/src/event_runtime/src/event_router.cpp
+index f1dd2f05..e9a69c16 100644
+--- a/src/event_runtime/src/event_router.cpp
++++ b/src/event_runtime/src/event_router.cpp
+@@ -602,8 +602,9 @@ void RuntimeGameplayService::on_gameplay_event(
+ 
+ bool RuntimeGameplayService::apply_battle_overkill(
+     int fam_intoxication, int fam_alcohol_max,
+-    const gameplay::scoring::ScoringHooks& hooks) {
+-  return apply_fam_overkill(state_, fam_intoxication, fam_alcohol_max, hooks);
++    const gameplay::scoring::ScoringHooks& hooks, bool player_busted) {
++  return apply_fam_overkill(state_, fam_intoxication, fam_alcohol_max, hooks,
++                            player_busted);
+ }
+ 
+ int RuntimeGameplayService::count_kind(std::string_view kind) const {
+diff --git a/src/gameplay/main_game_session.cpp b/src/gameplay/main_game_session.cpp
+index 41ae992a..072a80bb 100644
+--- a/src/gameplay/main_game_session.cpp
++++ b/src/gameplay/main_game_session.cpp
+@@ -2200,8 +2200,16 @@ public:
+         // (CalcVictoryCoinReward 0x144ded2b0 sums player+Fam alcohol and adds
+         // Rule.OverkillCoinPerAlcohol (+0xf0, CDO 5) * Fam excess when the Fam
+         // overflow reaches Rule.OverkillAlcoholMargin (+0xec, CDO 10)).
++        // IsFamOverkill 0x144df273c also requires player status byte +0x120
++        // (IsBusted) == 0: a busted player (BustBoth) disables overkill, so
++        // the player_busted outcome is resolved before evaluating it.
++        const bool player_busted = is_bust_outcome(player_app.outcome);
++        const bool fam_busted = is_bust_outcome(fam_app.outcome);
++        ctx.last_player_busted = player_busted;
++        ctx.last_fam_busted = fam_busted;
+         const scoring::OverkillEvaluation overkill = scoring::evaluate_overkill(
+-            ctx.fam_intoxication, ctx.fam_alcohol_max, ctx.scoring_hooks);
++            ctx.fam_intoxication, ctx.fam_alcohol_max, ctx.scoring_hooks,
++            player_busted);
+         ctx.overkill_excess = overkill.overkill ? overkill.excess : 0;
+         ctx.battle_alcohol_score = ctx.player_intoxication + ctx.fam_intoxication;
+         ctx.record("overkill", name(), sm.tick_index(),
+@@ -2239,10 +2247,6 @@ public:
+             ctx.record("variable", name(), sm.tick_index(), "bIsFinished1stCheer=true");
+         }
+         ctx.cheer_count += 1;
+-        const bool player_busted = is_bust_outcome(player_app.outcome);
+-        const bool fam_busted = is_bust_outcome(fam_app.outcome);
+-        ctx.last_player_busted = player_busted;
+-        ctx.last_fam_busted = fam_busted;
+         ctx.record("busted_select", name(), sm.tick_index(),
+                    "isBustedPlayer=" + bool_text(player_busted) +
+                        " isBustedBartender=" + bool_text(fam_busted));
+@@ -2532,6 +2536,9 @@ scoring::VictoryCoinReward evaluate_session_victory_coin(const SessionContext& c
+     input.fam_rule_coin_multiplier =
+         fam_session::fam_session_rule_coin_multiplier(ctx.active_fam_rule_id);
+     input.has_miser_soul = ctx.has_miser_soul;
++    // Original IsFamOverkill 0x144df273c gates the +5/excess bonus on the live
++    // player status byte +0x120 (IsBusted); BustBoth therefore gets no bonus.
++    input.player_busted = ctx.last_player_busted;
+     return scoring::evaluate_victory_coin_reward(input, ctx.scoring_hooks);
+ }
+ 
+@@ -3915,7 +3922,8 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
+                 const SessionContext& ctx) {
+                 dg::event_runtime::apply_fam_overkill(
+                     story_runner->condition_state(), ctx.fam_intoxication,
+-                    ctx.fam_alcohol_max, ctx.scoring_hooks);
++                    ctx.fam_alcohol_max, ctx.scoring_hooks,
++                    ctx.last_player_busted);
+                 if (previous) {
+                     previous(ctx);
+                 }
+diff --git a/src/gameplay/main_game_session.h b/src/gameplay/main_game_session.h
+index 77bfbd8d..5b1eb6bf 100644
+--- a/src/gameplay/main_game_session.h
++++ b/src/gameplay/main_game_session.h
+@@ -831,7 +831,8 @@ struct SessionContext {
+     // (Hard modifier x1.5 applies on Hard or the final level).
+     int fam_alcohol_max = 6;
+ 
+-    // Results.
++    // Results. last_player_busted is the player status byte +0x120 (IsBusted)
++    // that IsFamOverkill 0x144df273c requires to be 0 (cleared next round).
+     bool last_player_busted = false;
+     bool last_fam_busted = false;
+     std::string last_bust_outcome = "None";
+diff --git a/src/gameplay/scoring.cpp b/src/gameplay/scoring.cpp
+index aa333132..6583ec07 100644
+--- a/src/gameplay/scoring.cpp
++++ b/src/gameplay/scoring.cpp
+@@ -1884,7 +1884,11 @@ VictoryCoinReward evaluate_victory_coin_reward(const VictoryCoinInput& input,
+     const JsonValue player = JsonValue::make_object(std::move(player_obj));
+     const JsonValue level_multiplier;  // Null -> recovered default 2
+     JsonValue::Object status_obj;
+-    status_obj["byte_0x120"] = JsonValue::make_number(0.0);
++    // IsFamOverkill 0x144df273c reads the live player status byte +0x120
++    // (IsBusted): CalcVictoryCoinReward 0x144ded350 skips the +5*excess bonus
++    // when the player busted (BustBoth), even if the Fam excess >= margin.
++    status_obj["byte_0x120"] =
++        JsonValue::make_number(input.player_busted ? 1.0 : 0.0);
+     const JsonValue status = JsonValue::make_object(std::move(status_obj));
+     const double fam_multiplier =
+         input.fam_rule_coin_multiplier > 0
+@@ -2133,13 +2137,15 @@ DeckBonusDisplay build_deck_bonus_display(const DeckBonusInputs& inputs,
+ }
+ 
+ OverkillEvaluation evaluate_overkill(int intoxication, int alcohol_max,
+-                                     const ScoringHooks& hooks) {
++                                     const ScoringHooks& hooks,
++                                     bool player_busted) {
+   OverkillEvaluation out;
+   out.intoxication = intoxication;
+   out.alcohol_max = alcohol_max;
+   // Recovered p07 U10: GetExcessAlcohol(Fam) clamps negative excess to 0;
+-  // IsFamOverkill requires excess >= Rule.OverkillAlcoholMargin (+0xec, CDO 10)
+-  // and playerStatus.byte_0x120 == 0 (world state, not a graphic option).
++  // IsFamOverkill (0x144df26b0) requires excess >= Rule.OverkillAlcoholMargin
++  // (+0xec, CDO 10) and playerStatus.byte_0x120 == 0 (player not busted;
++  // cmpb $0,0x120(%rdx) at 0x144df273c, world state, not a graphic option).
+   const rec::Rule rule;
+   JsonValue::Object fam_obj;
+   fam_obj["alcohol"] = JsonValue::make_number(static_cast<double>(intoxication));
+@@ -2149,7 +2155,8 @@ OverkillEvaluation evaluate_overkill(int intoxication, int alcohol_max,
+   out.reference_margin = static_cast<int>(std::max(1LL, rule.overkill_margin()));
+   out.widget_text_key = "SYS_05BTN_ING_070";
+   JsonValue::Object status_obj;
+-  status_obj["byte_0x120"] = JsonValue::make_number(0.0);
++  status_obj["byte_0x120"] =
++      JsonValue::make_number(player_busted ? 1.0 : 0.0);
+   const JsonValue status = JsonValue::make_object(std::move(status_obj));
+   const bool reference = rec::is_fam_overkill(&fam, &status, &rule);
+   if (hooks.overkill_predicate) {
+diff --git a/src/gameplay/scoring.h b/src/gameplay/scoring.h
+index 31247c78..c44f37a5 100644
+--- a/src/gameplay/scoring.h
++++ b/src/gameplay/scoring.h
+@@ -361,6 +361,11 @@ struct VictoryCoinInput {
+   Difficulty difficulty = Difficulty::Normal;
+   int fam_rule_coin_multiplier = 1;
+   bool has_miser_soul = false;
++  // Live player status byte +0x120 (IsBusted 0x144cf8d45): set by the drink
++  // update when the player busts (0x144da9b50). IsFamOverkill 0x144df273c
++  // requires it to be 0, so a busted player (BustBoth) invalidates the
++  // overkill +5/excess coin bonus in CalcVictoryCoinReward 0x144ded350.
++  bool player_busted = false;
+ };
+ 
+ struct LevelProgress {
+@@ -905,7 +910,8 @@ struct OverkillEvaluation {
+ };
+ 
+ OverkillEvaluation evaluate_overkill(int intoxication, int alcohol_max,
+-                                     const ScoringHooks& hooks = ScoringHooks{});
++                                     const ScoringHooks& hooks = ScoringHooks{},
++                                     bool player_busted = false);
+ 
+ // ---------------------------------------------------------------------------
+ // WB_MainGame_Board_Score
+diff --git a/src/ps4_app/runtime_engine.cpp b/src/ps4_app/runtime_engine.cpp
+index 29343a44..6276c2cd 100644
+--- a/src/ps4_app/runtime_engine.cpp
++++ b/src/ps4_app/runtime_engine.cpp
+@@ -776,7 +776,8 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
+       session_policies.on_overkill_evaluated =
+           [this](const dg::gameplay::session::SessionContext& ctx) {
+             const bool overkill = runtime_gameplay->apply_battle_overkill(
+-                ctx.fam_intoxication, ctx.fam_alcohol_max, ctx.scoring_hooks);
++                ctx.fam_intoxication, ctx.fam_alcohol_max, ctx.scoring_hooks,
++                ctx.last_player_busted);
+             ++status.gameplay_overkill_evaluations;
+             if (overkill) {
+               ++status.gameplay_overkill_true_count;
+diff --git a/tests/event_runtime/test_event_conditions.cpp b/tests/event_runtime/test_event_conditions.cpp
+index d7bfb8cd..d389b2d2 100644
+--- a/tests/event_runtime/test_event_conditions.cpp
++++ b/tests/event_runtime/test_event_conditions.cpp
+@@ -575,6 +575,12 @@ TEST_CASE("event_conditions.level_and_fam_bridges") {
+   CHECK(!er::apply_fam_overkill(state, 60, 50, hooks));
+   CHECK(er::apply_fam_overkill(state, 101, 50, hooks));
+   CHECK(eval(state, "BCS_ChobiCondition_FamOverkill"));
++  // IsFamOverkill 0x144df273c requires player status byte +0x120 == 0: a
++  // busted player (BustBoth) disables overkill despite Fam excess >= margin.
++  CHECK(er::apply_fam_overkill(state, 60, 50));
++  CHECK(!er::apply_fam_overkill(state, 60, 50, gscoring::ScoringHooks{}, true));
++  CHECK(!state.battle.fam_overkill);
++  CHECK(!eval(state, "BCS_ChobiCondition_FamOverkill"));
+ 
+   er::apply_fam_alcohol_percent(state, 30, 60, 50);
+   CHECK_EQ(state.battle.fam_alcohol_percent, 50);
+diff --git a/tests/gameplay/test_main_game_session_results.cpp b/tests/gameplay/test_main_game_session_results.cpp
+index 5ee3ec2e..e8d555bc 100644
+--- a/tests/gameplay/test_main_game_session_results.cpp
++++ b/tests/gameplay/test_main_game_session_results.cpp
+@@ -513,6 +513,15 @@ DG_TEST(r15_cheer_bust_routing_bartender_and_both) {
+         DG_CHECK_EQ(ctx.fam_intoxication, 17);
+         DG_CHECK(trace_has(ctx, "busted_select", "Cheer",
+                            "isBustedPlayer=true isBustedBartender=true"));
++        // IsFamOverkill 0x144df273c requires player status byte +0x120
++        // (IsBusted) == 0: in BustBoth the Fam excess 11 >= margin 10 does NOT
++        // grant overkill; alcohol score 34 * level 2 = 68 coins (no +5*11).
++        DG_CHECK_EQ(ctx.overkill_excess, 0);
++        DG_CHECK(trace_has(ctx, "overkill", "Cheer",
++                           "player=17/14 fam=17/6 excess=11 margin=10 "
++                           "overkill=false alcohol_score=34"));
++        DG_CHECK(trace_has(ctx, "victory_coin", "BustBoth",
++                           "base=68 coins=68 resolved=true"));
+         DG_CHECK(trace_has(ctx, "transition", "Cheer",
+                            "to=BustBoth T22 (K2Node_Select Busted)"));
+         DG_CHECK(trace_has(ctx, "enter", "BustBoth"));
+diff --git a/tests/gameplay/test_p16_agent47_scoring_facade.cpp b/tests/gameplay/test_p16_agent47_scoring_facade.cpp
+index 13082dc9..2dcd515c 100644
+--- a/tests/gameplay/test_p16_agent47_scoring_facade.cpp
++++ b/tests/gameplay/test_p16_agent47_scoring_facade.cpp
+@@ -476,6 +476,12 @@ DG_TEST(p16_agent47_coin_signed_step_and_victory_parity) {
+   below_margin.alcohol_score = 42;
+   below_margin.overkill_excess = 8;
+   DG_CHECK_EQ(evaluate_victory_coin_reward(below_margin, ScoringHooks{}).coins, 84);
++  // IsFamOverkill 0x144df273c requires player status byte +0x120 (IsBusted)
++  // == 0: a busted player (BustBoth) drops the +5*excess bonus, leaving
++  // 2*42 = 84 coins even though the Fam excess 12 >= margin 10.
++  VictoryCoinInput busted_input = base_input;
++  busted_input.player_busted = true;
++  DG_CHECK_EQ(evaluate_victory_coin_reward(busted_input, ScoringHooks{}).coins, 84);
+   VictoryCoinInput double_input = base_input;
+   double_input.fam_rule_coin_multiplier = 2;
+   double_input.has_miser_soul = true;
+diff --git a/tests/gameplay/test_scoring.cpp b/tests/gameplay/test_scoring.cpp
+index 23845a39..8099d23c 100644
+--- a/tests/gameplay/test_scoring.cpp
++++ b/tests/gameplay/test_scoring.cpp
+@@ -1499,6 +1499,12 @@ DG_TEST(deck_bonus_overkill_and_board_score) {
+   DG_CHECK_EQ(at.excess, 10);
+   DG_CHECK(at.overkill);
+   DG_CHECK(at.resolved);
++  // IsFamOverkill 0x144df273c: player status byte +0x120 must be 0; a busted
++  // player (BustBoth) disables overkill despite Fam excess >= margin.
++  OverkillEvaluation busted = evaluate_overkill(24, 14, ScoringHooks{}, true);
++  DG_CHECK_EQ(busted.excess, 10);
++  DG_CHECK(!busted.overkill);
++  DG_CHECK(busted.resolved);
+ 
+   bool predicate_seen = false;
+   ScoringHooks overkill_hooks;
+diff --git a/tools/gameplay/fix12a_agent28_abort_callback_audit.py b/tools/gameplay/fix12a_agent28_abort_callback_audit.py
+index 04f772b2..1bb05010 100644
+--- a/tools/gameplay/fix12a_agent28_abort_callback_audit.py
++++ b/tools/gameplay/fix12a_agent28_abort_callback_audit.py
+@@ -17,9 +17,12 @@ the decoded event_scripts data:
+         OnFailed @508 -> @527 jump @10: store Instance + K2_EndAbility @10.
+       - GA_MainGameState_BustBartender OnAborted @4259 -> @4278 and
+         OnFailed @4239 -> @4258: store Instance + EX_PopExecutionFlow.
+-  * The 5-argument call leaves `on_failed` empty: SessionContext::run_script
+-    keeps the runner fallback so a missing/faulted script reaches OnAborted
+-    (the original BustBoth/BustBartender OnFailed bodies are also no-op stubs).
++  * BustBoth/BustBartender pass an explicit empty `ScriptDone{}` on_failed so
++    SessionContext::run_script keeps the runner fallback and a missing/faulted
++    script reaches OnAborted (the original OnFailed bodies are no-op stubs).
++    GameOver passes 6 arguments with `on_failed=on_done`, matching the
++    original Kismet where OnCompleted @279, OnAborted @343 and OnFailed @407
++    all enter the shared completion block @508.
+   * "No recorded-only no-ops": the completion handlers of these result
+     scripts must perform real state mutations through real services
+     (progress coin, presentation out_coin_ui/hide/show, state transition),
+@@ -467,10 +470,16 @@ def main() -> int:
+     check("gameover_call_found", r is not None, detail)
+     if r is not None:
+         a = r["args"]
+-        ok = (len(a) == 5 and a[1] == "true" and a[2] == "on_done" and
+-              a[4] == "on_done")
++        # fix12b: SessionContext::run_script gained the 6th on_failed argument
++        # (OnStarted/OnFailed @384/407); GameOver routes OnFailed to the same
++        # shared @508 completion as OnCompleted/OnAborted.
++        ok = (len(a) == 6 and a[1] == "true" and a[2] == "on_done" and
++              a[4] == "on_done" and a[5] == "on_done")
+         check("gameover_callbacks_shared_completion", ok,
+-              f"complete={a[2]} aborted={a[4]} (Kismet all callbacks -> @508)")
++              f"argc={len(a)} complete={a[2] if len(a) > 2 else ''} "
++              f"aborted={a[4] if len(a) > 4 else ''} "
++              f"failed={a[5] if len(a) > 5 else ''} "
++              "(Kismet OnCompleted @279 / OnAborted @343 / OnFailed @407 -> @508)")
+         pos, body = find_lambda_body(text, "on_done", offset_of_line(r["line"]))
+         check("gameover_completion_real_work",
+               pos >= 0 and "run_completion(" in body,
+@@ -553,7 +562,7 @@ def describe_callbacks(call: dict, row: dict, text: str) -> str:
+     if cls == "BustPlayerState" and script == "CS_Battle_Lose":
+         return "abort=Kismet no-op @383; complete/failed=EndAbility @368"
+     if cls == "GameOverState" and script == "CS_Battle_GameOver":
+-        return "abort/complete=shared @508 completion block"
++        return "complete/abort/failed=shared @508 completion block"
+     if cls == "MapEntryState" and script == "plan.script":
+         return "complete=clear bStartNewGame (real progress mutation)"
+     return "UNCLASSIFIED"
+diff --git a/tools/parity/fix12_pin_consistency_audit.py b/tools/parity/fix12_pin_consistency_audit.py
+index 5cc01f54..7c1cf519 100644
+--- a/tools/parity/fix12_pin_consistency_audit.py
++++ b/tools/parity/fix12_pin_consistency_audit.py
+@@ -151,6 +151,36 @@ PINS: Tuple[Tuple[str, str, Sequence[str], int], ...] = (
+      r'P86_SEED12345_HASH = "([0-9a-f]{16})"', ["r15.seed_hash"], 0),
+     ("tools/parity/p20_agent47_scoring_flow_audit.py",
+      r"P86_SEED12345_ENTRIES = (\d+)", ["r15.seed_entries"], 0),
++    # ---- fix12 helper agent-9 saved-progress bridge / audit pins ------------
++    # (owner final omitted these; current-value pins were consistent but not
++    # refreshed by --refresh, so register the executable/audit literals.)
++    ("tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
++     r"fresh\.trace\.size\(\), static_cast<std::size_t>\((\d+)\)",
++     ["r15.entries"], 0),
++    ("tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
++     r'std::string\("([0-9a-f]{16})"\)', ["r15.hash"], 0),
++    ("tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
++     r"gameplay_script_executions, (\d+)\)", ["p20.script_executions"], 0),
++    ("tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
++     r"gameplay_script_commands, (\d+)LL\)", ["p20.script_commands"], 0),
++    ("tools/parity/fix12_agent9_save_load_f2_f7_audit.py",
++     r'FRESH_TRACE_HASH = "([0-9a-f]{16})"', ["r15.hash"], 0),
++    ("tools/parity/fix12_agent9_save_load_f2_f7_audit.py",
++     r'ALT_TRACE_HASH = "([0-9a-f]{16})"', ["r15.seed_hash"], 0),
++    ("tools/parity/fix12_agent9_save_load_f2_f7_audit.py",
++     r'PLAYTHROUGH_SHA = "([0-9a-f]{64})"', ["p20.sha256"], 0),
++    ("tools/parity/fix12_agent9_save_load_f2_f7_audit.py",
++     r'r"([0-9a-f]{16})",', ["r15.hash"], 0),
++    ("tools/parity/fix12_agent9_save_load_f2_f7_audit.py",
++     r'and "records=(\d+)" in out_line', ["p20.records"], 0),
++    ("tools/parity/fix12_agent9_save_load_f2_f7_audit.py",
++     r'and "body_records=(\d+)" in out_line', ["p20.body_records"], 0),
++    ("tools/parity/fix12_agent9_save_load_f2_f7_audit.py",
++     r"host full playthrough \((\d+)/(\d+) records",
++     ["p20.records", "p20.body_records"], 0),
++    ("tests/parity/test_fix12a_agent19_result_command_audit.py",
++     r'self\.assertEqual\(postfix\["trace_summary"\]\["hash"\], "([0-9a-f]{16})"\)',
++     ["r15.hash"], 0),
+ )
+ 
+ # p20 agent-21 reference-flow pins are refreshed together with its evidence on

@@ -328,9 +328,13 @@ bool apply_fam_rule_alcohol_requirement(RuntimeState& state,
 #endif
 
 // Evaluates g02 overkill for the Fam actor and stores battle.fam_overkill.
+// player_busted mirrors the live player status byte +0x120 (IsBusted): the
+// original IsFamOverkill 0x144df273c disables overkill while the player is
+// busted (BustBoth), even when the Fam excess reaches the margin.
 bool apply_fam_overkill(RuntimeState& state, int fam_intoxication,
                         int fam_alcohol_max,
-                        const gameplay::scoring::ScoringHooks& hooks = {});
+                        const gameplay::scoring::ScoringHooks& hooks = {},
+                        bool player_busted = false);
 
 // Computes integer fam alcohol percent and optional required threshold.
 void apply_fam_alcohol_percent(RuntimeState& state, int fam_intoxication,

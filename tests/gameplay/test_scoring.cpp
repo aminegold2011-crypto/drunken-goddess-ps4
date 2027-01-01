@@ -1499,6 +1499,12 @@ DG_TEST(deck_bonus_overkill_and_board_score) {
   DG_CHECK_EQ(at.excess, 10);
   DG_CHECK(at.overkill);
   DG_CHECK(at.resolved);
+  // IsFamOverkill 0x144df273c: player status byte +0x120 must be 0; a busted
+  // player (BustBoth) disables overkill despite Fam excess >= margin.
+  OverkillEvaluation busted = evaluate_overkill(24, 14, ScoringHooks{}, true);
+  DG_CHECK_EQ(busted.excess, 10);
+  DG_CHECK(!busted.overkill);
+  DG_CHECK(busted.resolved);
 
   bool predicate_seen = false;
   ScoringHooks overkill_hooks;

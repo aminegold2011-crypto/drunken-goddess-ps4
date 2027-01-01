@@ -1,0 +1,6 @@
+fix12 pin consistency audit --refresh idempotency (helper agent-36 r3)
+command: python tools/parity/fix12_pin_consistency_audit.py --repo-root . --build-dir build --refresh
+exit=0
+before_refresh_git_diff_sha256=76c205bf780d38f7978f1dde7928188f0520d30cd3225c63ef52b8856c15f3ac
+after_refresh_git_diff_sha256=76c205bf780d38f7978f1dde7928188f0520d30cd3225c63ef52b8856c15f3ac
+result=REFRESH_IDEMPOTENT (zero tracked-file changes; 63 pins checked, 0 stale/missing; 3/3 artifacts OK)

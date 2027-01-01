@@ -361,6 +361,11 @@ struct VictoryCoinInput {
   Difficulty difficulty = Difficulty::Normal;
   int fam_rule_coin_multiplier = 1;
   bool has_miser_soul = false;
+  // Live player status byte +0x120 (IsBusted 0x144cf8d45): set by the drink
+  // update when the player busts (0x144da9b50). IsFamOverkill 0x144df273c
+  // requires it to be 0, so a busted player (BustBoth) invalidates the
+  // overkill +5/excess coin bonus in CalcVictoryCoinReward 0x144ded350.
+  bool player_busted = false;
 };
 
 struct LevelProgress {
@@ -905,7 +910,8 @@ struct OverkillEvaluation {
 };
 
 OverkillEvaluation evaluate_overkill(int intoxication, int alcohol_max,
-                                     const ScoringHooks& hooks = ScoringHooks{});
+                                     const ScoringHooks& hooks = ScoringHooks{},
+                                     bool player_busted = false);
 
 // ---------------------------------------------------------------------------
 // WB_MainGame_Board_Score

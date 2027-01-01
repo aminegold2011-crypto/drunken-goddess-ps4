@@ -776,7 +776,8 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
       session_policies.on_overkill_evaluated =
           [this](const dg::gameplay::session::SessionContext& ctx) {
             const bool overkill = runtime_gameplay->apply_battle_overkill(
-                ctx.fam_intoxication, ctx.fam_alcohol_max, ctx.scoring_hooks);
+                ctx.fam_intoxication, ctx.fam_alcohol_max, ctx.scoring_hooks,
+                ctx.last_player_busted);
             ++status.gameplay_overkill_evaluations;
             if (overkill) {
               ++status.gameplay_overkill_true_count;

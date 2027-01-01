@@ -513,6 +513,15 @@ DG_TEST(r15_cheer_bust_routing_bartender_and_both) {
         DG_CHECK_EQ(ctx.fam_intoxication, 17);
         DG_CHECK(trace_has(ctx, "busted_select", "Cheer",
                            "isBustedPlayer=true isBustedBartender=true"));
+        // IsFamOverkill 0x144df273c requires player status byte +0x120
+        // (IsBusted) == 0: in BustBoth the Fam excess 11 >= margin 10 does NOT
+        // grant overkill; alcohol score 34 * level 2 = 68 coins (no +5*11).
+        DG_CHECK_EQ(ctx.overkill_excess, 0);
+        DG_CHECK(trace_has(ctx, "overkill", "Cheer",
+                           "player=17/14 fam=17/6 excess=11 margin=10 "
+                           "overkill=false alcohol_score=34"));
+        DG_CHECK(trace_has(ctx, "victory_coin", "BustBoth",
+                           "base=68 coins=68 resolved=true"));
         DG_CHECK(trace_has(ctx, "transition", "Cheer",
                            "to=BustBoth T22 (K2Node_Select Busted)"));
         DG_CHECK(trace_has(ctx, "enter", "BustBoth"));

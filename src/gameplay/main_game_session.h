@@ -831,7 +831,8 @@ struct SessionContext {
     // (Hard modifier x1.5 applies on Hard or the final level).
     int fam_alcohol_max = 6;
 
-    // Results.
+    // Results. last_player_busted is the player status byte +0x120 (IsBusted)
+    // that IsFamOverkill 0x144df273c requires to be 0 (cleared next round).
     bool last_player_busted = false;
     bool last_fam_busted = false;
     std::string last_bust_outcome = "None";

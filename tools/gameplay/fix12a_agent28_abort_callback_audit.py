@@ -17,9 +17,12 @@ the decoded event_scripts data:
         OnFailed @508 -> @527 jump @10: store Instance + K2_EndAbility @10.
       - GA_MainGameState_BustBartender OnAborted @4259 -> @4278 and
         OnFailed @4239 -> @4258: store Instance + EX_PopExecutionFlow.
-  * The 5-argument call leaves `on_failed` empty: SessionContext::run_script
-    keeps the runner fallback so a missing/faulted script reaches OnAborted
-    (the original BustBoth/BustBartender OnFailed bodies are also no-op stubs).
+  * BustBoth/BustBartender pass an explicit empty `ScriptDone{}` on_failed so
+    SessionContext::run_script keeps the runner fallback and a missing/faulted
+    script reaches OnAborted (the original OnFailed bodies are no-op stubs).
+    GameOver passes 6 arguments with `on_failed=on_done`, matching the
+    original Kismet where OnCompleted @279, OnAborted @343 and OnFailed @407
+    all enter the shared completion block @508.
   * "No recorded-only no-ops": the completion handlers of these result
     scripts must perform real state mutations through real services
     (progress coin, presentation out_coin_ui/hide/show, state transition),
@@ -467,10 +470,16 @@ def main() -> int:
     check("gameover_call_found", r is not None, detail)
     if r is not None:
         a = r["args"]
-        ok = (len(a) == 5 and a[1] == "true" and a[2] == "on_done" and
-              a[4] == "on_done")
+        # fix12b: SessionContext::run_script gained the 6th on_failed argument
+        # (OnStarted/OnFailed @384/407); GameOver routes OnFailed to the same
+        # shared @508 completion as OnCompleted/OnAborted.
+        ok = (len(a) == 6 and a[1] == "true" and a[2] == "on_done" and
+              a[4] == "on_done" and a[5] == "on_done")
         check("gameover_callbacks_shared_completion", ok,
-              f"complete={a[2]} aborted={a[4]} (Kismet all callbacks -> @508)")
+              f"argc={len(a)} complete={a[2] if len(a) > 2 else ''} "
+              f"aborted={a[4] if len(a) > 4 else ''} "
+              f"failed={a[5] if len(a) > 5 else ''} "
+              "(Kismet OnCompleted @279 / OnAborted @343 / OnFailed @407 -> @508)")
         pos, body = find_lambda_body(text, "on_done", offset_of_line(r["line"]))
         check("gameover_completion_real_work",
               pos >= 0 and "run_completion(" in body,
@@ -553,7 +562,7 @@ def describe_callbacks(call: dict, row: dict, text: str) -> str:
     if cls == "BustPlayerState" and script == "CS_Battle_Lose":
         return "abort=Kismet no-op @383; complete/failed=EndAbility @368"
     if cls == "GameOverState" and script == "CS_Battle_GameOver":
-        return "abort/complete=shared @508 completion block"
+        return "complete/abort/failed=shared @508 completion block"
     if cls == "MapEntryState" and script == "plan.script":
         return "complete=clear bStartNewGame (real progress mutation)"
     return "UNCLASSIFIED"
