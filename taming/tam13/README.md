@@ -94,3 +94,7 @@ Priority clusters still blocked with raw unchanged (see `evidence/blockers.json`
 `TouchPermissionTable.cs` (5), `TMPro/TMP_PhoneNumberValidator.cs` (3), `PCManager.cs`
 (2), `Cpp2ILInjected/Cpp2ILHelpers.cs` (1, structural). tam12's 4 marker files were
 not touched.
+
+## Legacy WIP baseline evidence (preserved from earlier agent-59 session)
+
+The merge also preserves the earlier WIP commit's files under 	aming/tam13/evidence/{compile_combined_before.json,compile_merged_baseline.json,ranking.json} and 	aming/tam13/tools/{gen_ranking,method_map,norm_ilspy,notes_dist,split_il}.py. Those describe the older legacy baseline (raw388 + tam02 overrides + 110 tam02 wip_partial files + tam09/10/11 = 12245 err/118 files) that helpers a11/a27/a18 etc. used; the canonical baseline for this delivery is 13389 err/122 files as described above (compiled with the fixed csc path in 	ools/compile_real.py).
