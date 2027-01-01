@@ -165,6 +165,7 @@ if(TARGET dg_gameplay_session)
   target_link_libraries(dg_gameplay_session_tests PRIVATE
     dg_gameplay_session
     dg_gameplay_data
+    dg_scoring_ui
     dg_warnings)
 
   # fix12 R2-3: decoded EventScript event bridge over StoryScriptRunner ->
