@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-48",
   "branch": "agent-48/session-log",
-  "latest": "20270101T051349Z-sesd306f",
-  "updated_at": "2027-01-01T05:13:50Z",
+  "latest": "20270101T060012Z-sesd304a",
+  "updated_at": "2027-01-01T06:00:14Z",
   "seasons": [
     {
       "id": "20261231T134122Z-sesd33aa",
@@ -130,6 +130,20 @@
       "json": "history/20270101T051349Z-sesd306f.json",
       "md_bytes": 1151065,
       "json_bytes": 1214892
+    },
+    {
+      "id": "20270101T060012Z-sesd304a",
+      "archived_at": "2027-01-01T06:00:12Z",
+      "session_id": "ses_d304a0a20ffeRh13WLGdmSoWGY",
+      "title": "Fix04 EventScript VM mismatches",
+      "reason": "free_limit_replace",
+      "run_id": "53093173077",
+      "session_updated": "2027-01-01T06:00:09Z",
+      "message_count": 223,
+      "md": "history/20270101T060012Z-sesd304a.md",
+      "json": "history/20270101T060012Z-sesd304a.json",
+      "md_bytes": 1634052,
+      "json_bytes": 1720289
     }
   ]
 }
