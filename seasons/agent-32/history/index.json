@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-32",
   "branch": "agent-32/session-log",
-  "latest": "20270101T063456Z-sesd3022",
-  "updated_at": "2027-01-01T06:34:58Z",
+  "latest": "20270101T071522Z-sesd3002",
+  "updated_at": "2027-01-01T07:15:24Z",
   "seasons": [
     {
       "id": "20261231T134329Z-sesd33a8",
@@ -172,6 +172,20 @@
       "json": "history/20270101T063456Z-sesd3022.json",
       "md_bytes": 389390,
       "json_bytes": 415738
+    },
+    {
+      "id": "20270101T071522Z-sesd3002",
+      "archived_at": "2027-01-01T07:15:22Z",
+      "session_id": "ses_d30020182ffe1YJfSW7jUF9Vde",
+      "title": "fix12 PS4 recompile and crash",
+      "reason": "task_complete:fix12",
+      "run_id": "53101500437",
+      "session_updated": "2027-01-01T07:13:39Z",
+      "message_count": 122,
+      "md": "history/20270101T071522Z-sesd3002.md",
+      "json": "history/20270101T071522Z-sesd3002.json",
+      "md_bytes": 975246,
+      "json_bytes": 1041660
     }
   ]
 }
