@@ -1,0 +1,1600 @@
+{
+ "DemoShowcase.cs": {
+  "bytes": 92024,
+  "lines": 2968,
+  "sha256": "b6ffca3e8fb63fde6f80d3c389901f225fe59d1df0953b6b417919a65a962aea",
+  "before_errors": 575,
+  "after_errors": 356,
+  "marker_counts": {
+   "//IL_": 0,
+   "NoteDecompilerIssue_lines": 40,
+   "Method not found @ occurrences": 9
+  },
+  "note_categories": {
+   "Unmanaged memory load": 29,
+   "Indirect jump": 2,
+   "Method not found": 9
+  },
+  "unique_method_not_found_addresses": 2,
+  "method_not_found_top": [
+   [
+    "18032B9E0",
+    8
+   ],
+   [
+    "181B8AB00",
+    1
+   ]
+  ],
+  "unmanaged_load_count": 29,
+  "unmanaged_target_types_top": [
+   [
+    "System.Type[]",
+    15
+   ],
+   [
+    "absolute/other",
+    8
+   ],
+   [
+    "UnityEngine.UI.Image",
+    4
+   ],
+   [
+    "UnityEngine.Canvas[]",
+    2
+   ]
+  ],
+  "indirect_jumps": [
+   "Indirect jump: v70 @ rcx_v3 (should have been resolved before IL gen)",
+   "Indirect jump: v54 @ rcx_v3 (should have been resolved before IL gen)"
+  ],
+  "indirect_calls": 0,
+  "not_implemented_instructions": [],
+  "methods_with_errors_or_notes": 3,
+  "top_methods": [
+   {
+    "name": "Build",
+    "lines": [
+     1372,
+     2795
+    ],
+    "errors": 356,
+    "notes": 34,
+    "error_codes": {
+     "CS0030": 292,
+     "CS0037": 38,
+     "CS0029": 15,
+     "CS0266": 7,
+     "CS1503": 2,
+     "CS1061": 1,
+     "CS0019": 1
+    },
+    "note_samples": [
+     "Method not found @181B8AB00",
+     "Unmanaged memory load: [v1655 @ rdx_v249 (Il2CppClass<System.Type[]>)+40]",
+     "Unmanaged memory load: [v1655 @ rdx_v249 (Il2CppClass<System.Type[]>)+40]",
+     "Unmanaged memory load: [v1923 @ rdx_v247 (Il2CppClass<System.Type[]>)+40]"
+    ]
+   },
+   {
+    "name": "MoveNext",
+    "lines": [
+     450,
+     463
+    ],
+    "errors": 0,
+    "notes": 4,
+    "error_codes": {},
+    "note_samples": [
+     "Unmanaged memory load: [v47 @ stack_8_v2+10]",
+     "Unmanaged memory load: [v47 @ stack_8_v2+10]",
+     "Unmanaged memory load: [v68 @ r8_v1+41C600+v50 @ rax_v4*4]",
+     "Indirect jump: v70 @ rcx_v3 (should have been resolved before IL gen)"
+    ]
+   },
+   {
+    "name": "MoveNext",
+    "lines": [
+     633,
+     649
+    ],
+    "errors": 0,
+    "notes": 2,
+    "error_codes": {},
+    "note_samples": [
+     "Unmanaged memory load: [v52 @ rdx_v1+41D08C+v31 @ rax_v2 (System.Int32)*4]",
+     "Indirect jump: v54 @ rcx_v3 (should have been resolved before IL gen)"
+    ]
+   }
+  ],
+  "refs_il": {
+   "path": "C:\\taming\\refs_il\\DemoShowcase.il.txt",
+   "bytes": 398392,
+   "sha256": "0556ff453c57cef06f33f1b2169f05ca033b3d5404cdd3556432e924d851432b",
+   "note_calls": 142,
+   "indirect_jump": 3,
+   "unmanaged_load": 59
+  }
+ },
+ "FacePartTransitions.cs": {
+  "bytes": 109458,
+  "lines": 3458,
+  "sha256": "734157b97e0e0e1b0f6a162e7536b08650523022c345c762445980ac8b152018",
+  "before_errors": 423,
+  "after_errors": 423,
+  "marker_counts": {
+   "//IL_": 267,
+   "NoteDecompilerIssue_lines": 158,
+   "Method not found @ occurrences": 19
+  },
+  "note_categories": {
+   "Unmanaged memory load": 139,
+   "Method not found": 19
+  },
+  "unique_method_not_found_addresses": 5,
+  "method_not_found_top": [
+   [
+    "18101C140",
+    10
+   ],
+   [
+    "180ED5740",
+    5
+   ],
+   [
+    "1812489B0",
+    2
+   ],
+   [
+    "18032B9C0",
+    1
+   ],
+   [
+    "18032B9E0",
+    1
+   ]
+  ],
+  "unmanaged_load_count": 139,
+  "unmanaged_target_types_top": [
+   [
+    "absolute/other",
+    123
+   ],
+   [
+    "Spine.AttachmentTimeline",
+    6
+   ],
+   [
+    "Spine.VertexAttachment",
+    4
+   ],
+   [
+    "Spine.Attachment",
+    4
+   ],
+   [
+    "Spine.DeformTimeline",
+    2
+   ]
+  ],
+  "indirect_jumps": [],
+  "indirect_calls": 0,
+  "not_implemented_instructions": [],
+  "methods_with_errors_or_notes": 28,
+  "top_methods": [
+   {
+    "name": "OnUpdateLocal",
+    "lines": [
+     1731,
+     2947
+    ],
+    "errors": 178,
+    "notes": 41,
+    "error_codes": {
+     "CS0030": 87,
+     "CS1061": 43,
+     "CS0037": 30,
+     "CS0029": 8,
+     "CS0266": 6,
+     "CS0019": 4
+    },
+    "note_samples": [
+     "Unmanaged memory load: [1829A7182]",
+     "Method not found @18101C140",
+     "Unmanaged memory load: [v1526 @ rax_v281 (Spine.AnimationState)+20+v2983 @ rdi_v64 (Spine.TrackEntry)*8]",
+     "Unmanaged memory load: [v1526 @ rax_v281 (Spine.AnimationState)+20+v2983 @ rdi_v64 (Spine.TrackEntry)*8]"
+    ]
+   },
+   {
+    "name": "OnBeforeApply",
+    "lines": [
+     1480,
+     1709
+    ],
+    "errors": 35,
+    "notes": 21,
+    "error_codes": {
+     "CS0030": 14,
+     "CS1061": 14,
+     "CS0266": 5,
+     "CS0029": 2
+    },
+    "note_samples": [
+     "Method not found @18101C140",
+     "Unmanaged memory load: [v147 @ stack_-68+28]",
+     "Unmanaged memory load: [v147 @ stack_-68+10]",
+     "Unmanaged memory load: [v147 @ stack_-68+20]"
+    ]
+   },
+   {
+    "name": "Init",
+    "lines": [
+     131,
+     486
+    ],
+    "errors": 34,
+    "notes": 13,
+    "error_codes": {
+     "CS1061": 14,
+     "CS0266": 11,
+     "CS0030": 5,
+     "CS0019": 3,
+     "CS0023": 1
+    },
+    "note_samples": [
+     "Method not found @180ED5740",
+     "Unmanaged memory load: [v1637 @ stack_-68+10]",
+     "Unmanaged memory load: [v1637 @ stack_-68+10]",
+     "Unmanaged memory load: [v1637 @ stack_-68+20]"
+    ]
+   },
+   {
+    "name": "StartTransitions",
+    "lines": [
+     699,
+     896
+    ],
+    "errors": 30,
+    "notes": 2,
+    "error_codes": {
+     "CS0030": 14,
+     "CS1061": 9,
+     "CS0037": 4,
+     "CS0029": 3
+    },
+    "note_samples": [
+     "Unmanaged memory load: [1829A7182]",
+     "Method not found @18101C140"
+    ]
+   },
+   {
+    "name": "ShapeOf",
+    "lines": [
+     1107,
+     1247
+    ],
+    "errors": 23,
+    "notes": 14,
+    "error_codes": {
+     "CS0030": 11,
+     "CS1061": 10,
+     "CS0019": 1,
+     "CS0266": 1
+    },
+    "note_samples": [
+     "Unmanaged memory load: [v58 @ r8_v4 (Il2CppClass<Spine.VertexAttachment>)+130]",
+     "Unmanaged memory load: [v228 @ r9_v1 (Il2CppClass<Spine.Attachment>)+130]",
+     "Unmanaged memory load: [v58 @ r8_v4 (Il2CppClass<Spine.VertexAttachment>)+130]",
+     "Unmanaged memory load: [v228 @ r9_v1 (Il2CppClass<Spine.Attachment>)+C8]"
+    ]
+   },
+   {
+    "name": "AddSlot",
+    "lines": [
+     488,
+     535
+    ],
+    "errors": 17,
+    "notes": 0,
+    "error_codes": {
+     "CS1061": 17
+    },
+    "note_samples": []
+   },
+   {
+    "name": "FirstKey",
+    "lines": [
+     3050,
+     3167
+    ],
+    "errors": 10,
+    "notes": 11,
+    "error_codes": {
+     "CS0030": 9,
+     "CS1061": 1
+    },
+    "note_samples": [
+     "Method not found @180ED5740",
+     "Unmanaged memory load: [v108 @ r8_v12 (Il2CppClass<Spine.AttachmentTimeline>)+130]",
+     "Unmanaged memory load: [v110 @ r9_v12+130]",
+     "Unmanaged memory load: [v108 @ r8_v12 (Il2CppClass<Spine.AttachmentTimeline>)+130]"
+    ]
+   },
+   {
+    "name": "EyeDetailsChange",
+    "lines": [
+     948,
+     1048
+    ],
+    "errors": 10,
+    "notes": 8,
+    "error_codes": {
+     "CS1061": 5,
+     "CS0030": 3,
+     "CS0266": 2
+    },
+    "note_samples": [
+     "Method not found @18101C140",
+     "Unmanaged memory load: [v63 @ stack_-50+10]",
+     "Unmanaged memory load: [v63 @ stack_-50+10]",
+     "Unmanaged memory load: [v63 @ stack_-50+10]"
+    ]
+   },
+   {
+    "name": "KeyedByOtherTrack",
+    "lines": [
+     2977,
+     3048
+    ],
+    "errors": 10,
+    "notes": 4,
+    "error_codes": {
+     "CS0030": 4,
+     "CS1061": 3,
+     "CS0019": 2,
+     "CS0023": 1
+    },
+    "note_samples": [
+     "Unmanaged memory load: [v130 @ rcx_v6 (FacePartTransitions)+20+v79 @ rbx_v4*8]",
+     "Unmanaged memory load: [v130 @ rcx_v6 (FacePartTransitions)+20+v79 @ rbx_v4*8]",
+     "Unmanaged memory load: [v32 @ rcx_v1 (FacePartTransitions)+20+v79 @ rbx_v4*8]",
+     "Unmanaged memory load: [v130 @ rcx_v6 (FacePartTransitions)+20+v79 @ rbx_v4*8]"
+    ]
+   },
+   {
+    "name": "OnStart",
+    "lines": [
+     558,
+     638
+    ],
+    "errors": 9,
+    "notes": 1,
+    "error_codes": {
+     "CS1061": 9
+    },
+    "note_samples": [
+     "Unmanaged memory load: [1829A7181]"
+    ]
+   },
+   {
+    "name": "Deforms",
+    "lines": [
+     3254,
+     3371
+    ],
+    "errors": 7,
+    "notes": 14,
+    "error_codes": {
+     "CS0030": 6,
+     "CS1061": 1
+    },
+    "note_samples": [
+     "Unmanaged memory load: [v50 @ rdx_v3 (Il2CppClass<Spine.VertexAttachment>)+130]",
+     "Unmanaged memory load: [v49 @ r8_v3 (Il2CppClass<Spine.Attachment>)+130]",
+     "Unmanaged memory load: [v50 @ rdx_v3 (Il2CppClass<Spine.VertexAttachment>)+130]",
+     "Unmanaged memory load: [v49 @ r8_v3 (Il2CppClass<Spine.Attachment>)+C8]"
+    ]
+   },
+   {
+    "name": "PlayTransition",
+    "lines": [
+     1272,
+     1373
+    ],
+    "errors": 7,
+    "notes": 0,
+    "error_codes": {
+     "CS1061": 7
+    },
+    "note_samples": []
+   },
+   {
+    "name": "Overlay",
+    "lines": [
+     2949,
+     2959
+    ],
+    "errors": 7,
+    "notes": 0,
+    "error_codes": {
+     "CS1061": 7
+    },
+    "note_samples": []
+   },
+   {
+    "name": "FirstAttachmentName",
+    "lines": [
+     3373,
+     3448
+    ],
+    "errors": 5,
+    "notes": 9,
+    "error_codes": {
+     "CS0030": 3,
+     "CS1061": 2
+    },
+    "note_samples": [
+     "Method not found @180ED5740",
+     "Unmanaged memory load: [v92 @ r8_v5 (Il2CppClass<Spine.AttachmentTimeline>)+130]",
+     "Unmanaged memory load: [v74 @ r9_v4+130]",
+     "Unmanaged memory load: [v92 @ r8_v5 (Il2CppClass<Spine.AttachmentTimeline>)+130]"
+    ]
+   },
+   {
+    "name": "Handles",
+    "lines": [
+     3169,
+     3252
+    ],
+    "errors": 5,
+    "notes": 8,
+    "error_codes": {
+     "CS0030": 4,
+     "CS1061": 1
+    },
+    "note_samples": [
+     "Method not found @180ED5740",
+     "Unmanaged memory load: [v232 @ r8_v6 (Il2CppClass<Spine.AttachmentTimeline>)+130]",
+     "Unmanaged memory load: [v195 @ r9_v5+130]",
+     "Unmanaged memory load: [v232 @ r8_v6 (Il2CppClass<Spine.AttachmentTimeline>)+130]"
+    ]
+   }
+  ],
+  "refs_il": {
+   "path": "C:\\taming\\refs_il\\FacePartTransitions.il.txt",
+   "bytes": 314918,
+   "sha256": "d324408261e1653915e8af0a76cb7484cc7ae6098c357ec65fcf122e82bb932c",
+   "note_calls": 168,
+   "indirect_jump": 0,
+   "unmanaged_load": 139
+  }
+ },
+ "LockerMiniGame/ChangingRoomManager.cs": {
+  "bytes": 183770,
+  "lines": 6486,
+  "sha256": "4c469033a5713f6dbcaa6c07fa4dc96c15e9e4c3fee72ed532236a5727739d04",
+  "before_errors": 422,
+  "after_errors": 422,
+  "marker_counts": {
+   "//IL_": 517,
+   "NoteDecompilerIssue_lines": 226,
+   "Method not found @ occurrences": 76
+  },
+  "note_categories": {
+   "Method not found": 76,
+   "Unmanaged memory load": 141,
+   "Indirect jump": 5,
+   "Indirect call": 4
+  },
+  "unique_method_not_found_addresses": 5,
+  "method_not_found_top": [
+   [
+    "18032C750",
+    32
+   ],
+   [
+    "18032B9C0",
+    21
+   ],
+   [
+    "18032C370",
+    21
+   ],
+   [
+    "1803F2F90",
+    1
+   ],
+   [
+    "181B31120",
+    1
+   ]
+  ],
+  "unmanaged_load_count": 141,
+  "unmanaged_target_types_top": [
+   [
+    "absolute/other",
+    124
+   ],
+   [
+    "System.Object[]",
+    14
+   ],
+   [
+    "UnityEngine.Vector2",
+    2
+   ],
+   [
+    "UnityEngine.UI.Text",
+    1
+   ]
+  ],
+  "indirect_jumps": [
+   "Indirect jump: v54 @ rcx_v3 (should have been resolved before IL gen)",
+   "Indirect jump: v62 @ rcx_v3 (should have been resolved before IL gen)",
+   "Indirect jump: v54 @ rcx_v3 (should have been resolved before IL gen)",
+   "Indirect jump: v61 @ rcx_v3 (should have been resolved before IL gen)",
+   "Indirect jump: v605 @ rcx_v37 (should have been resolved before IL gen)"
+  ],
+  "indirect_calls": 4,
+  "not_implemented_instructions": [],
+  "methods_with_errors_or_notes": 45,
+  "top_methods": [
+   {
+    "name": "Start",
+    "lines": [
+     2469,
+     3489
+    ],
+    "errors": 111,
+    "notes": 28,
+    "error_codes": {
+     "CS0030": 49,
+     "CS0037": 21,
+     "CS0019": 21,
+     "CS0029": 12,
+     "CS0266": 8
+    },
+    "note_samples": [
+     "Unmanaged memory load: [v309 @ rcx_v36 (UnityEngine.Object)+18]",
+     "Unmanaged memory load: [v305 @ rcx_v37 (UnityEngine.Object)+18]",
+     "Unmanaged memory load: [v305 @ rcx_v37 (UnityEngine.Object)+20+v124 @ rbx_v15 (System.Int32)*8]",
+     "Unmanaged memory load: [v305 @ rcx_v37 (UnityEngine.Object)+20+v124 @ rbx_v15 (System.Int32)*8]"
+    ]
+   },
+   {
+    "name": "HideArin",
+    "lines": [
+     5351,
+     5870
+    ],
+    "errors": 75,
+    "notes": 18,
+    "error_codes": {
+     "CS0266": 39,
+     "CS0037": 24,
+     "CS0023": 7,
+     "CS0029": 5
+    },
+    "note_samples": [
+     "Unmanaged memory load: [v1453 @ rdx_v52+40]",
+     "Method not found @18032B9C0",
+     "Method not found @18032C370",
+     "Unmanaged memory load: [v1523 @ rdx_v50+40]"
+    ]
+   },
+   {
+    "name": "MoveNext",
+    "lines": [
+     950,
+     1221
+    ],
+    "errors": 27,
+    "notes": 39,
+    "error_codes": {
+     "CS0030": 16,
+     "CS0037": 7,
+     "CS0019": 3,
+     "CS0029": 1
+    },
+    "note_samples": [
+     "Unmanaged memory load: [v32 @ rsi_v1 (UnityEngine.MonoBehaviour)+2B0]",
+     "Unmanaged memory load: [v32 @ rsi_v1 (UnityEngine.MonoBehaviour)+2B0]",
+     "Unmanaged memory load: [v32 @ rsi_v1 (UnityEngine.MonoBehaviour)+2B0]",
+     "Unmanaged memory load: [v32 @ rsi_v1 (UnityEngine.MonoBehaviour)+2B8]"
+    ]
+   },
+   {
+    "name": "RefreshAwarenessText",
+    "lines": [
+     4766,
+     5035
+    ],
+    "errors": 26,
+    "notes": 21,
+    "error_codes": {
+     "CS0030": 18,
+     "CS0029": 4,
+     "CS0019": 3,
+     "CS0266": 1
+    },
+    "note_samples": [
+     "Unmanaged memory load: [1829B3678]",
+     "Unmanaged memory load: [v71 @ rdx_v58 (Il2CppClass<System.Object[]>)+40]",
+     "Method not found @18032B9C0",
+     "Method not found @18032C370"
+    ]
+   },
+   {
+    "name": "SetUpExtendButton",
+    "lines": [
+     3958,
+     4215
+    ],
+    "errors": 26,
+    "notes": 5,
+    "error_codes": {
+     "CS0030": 16,
+     "CS0037": 9,
+     "CS0029": 1
+    },
+    "note_samples": [
+     "Unmanaged memory load: [v367 @ rcx_v38 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+     "Unmanaged memory load: [v367 @ rcx_v38 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+     "Unmanaged memory load: [v972 @ rdx_v53 (Il2CppClass<System.Object[]>)+40]",
+     "Unmanaged memory load: [v972 @ rdx_v53 (Il2CppClass<System.Object[]>)+40]"
+    ]
+   },
+   {
+    "name": "BeginTurn",
+    "lines": [
+     3705,
+     3828
+    ],
+    "errors": 18,
+    "notes": 6,
+    "error_codes": {
+     "CS0030": 10,
+     "CS0037": 7,
+     "CS0266": 1
+    },
+    "note_samples": [
+     "Unmanaged memory load: [this @ rcx (LockerMiniGame.ChangingRoomManager)+40]",
+     "Unmanaged memory load: [this @ rcx (LockerMiniGame.ChangingRoomManager)+48]",
+     "Unmanaged memory load: [1829A6C19]",
+     "Unmanaged memory load: [v434 @ rdx_v22 (Il2CppClass<System.Object[]>)+40]"
+    ]
+   },
+   {
+    "name": "ShowOnly",
+    "lines": [
+     5872,
+     6004
+    ],
+    "errors": 17,
+    "notes": 12,
+    "error_codes": {
+     "CS0266": 7,
+     "CS0030": 4,
+     "CS0029": 3,
+     "CS0037": 2,
+     "CS0023": 1
+    },
+    "note_samples": [
+     "Unmanaged memory load: [v117 @ rdx_v33+40]",
+     "Method not found @18032B9C0",
+     "Method not found @18032C370",
+     "Unmanaged memory load: [v290 @ rdx_v31+40]"
+    ]
+   },
+   {
+    "name": "ShowSit",
+    "lines": [
+     4375,
+     4516
+    ],
+    "errors": 15,
+    "notes": 13,
+    "error_codes": {
+     "CS0266": 6,
+     "CS0030": 5,
+     "CS0029": 3,
+     "CS0023": 1
+    },
+    "note_samples": [
+     "Unmanaged memory load: [v219 @ rdx_v33+40]",
+     "Method not found @18032B9C0",
+     "Method not found @18032C370",
+     "Unmanaged memory load: [v366 @ rdx_v31+40]"
+    ]
+   },
+   {
+    "name": "RefreshDex",
+    "lines": [
+     5116,
+     5198
+    ],
+    "errors": 11,
+    "notes": 2,
+    "error_codes": {
+     "CS0266": 8,
+     "CS0030": 1,
+     "CS0019": 1,
+     "CS0023": 1
+    },
+    "note_samples": [
+     "Unmanaged memory load: [v65 @ rbx_v1 (UnityEngine.Object)+28]",
+     "Unmanaged memory load: [v100 @ rax_v47+258]"
+    ]
+   },
+   {
+    "name": "AddLog",
+    "lines": [
+     6184,
+     6251
+    ],
+    "errors": 11,
+    "notes": 1,
+    "error_codes": {
+     "CS0266": 5,
+     "CS0019": 3,
+     "CS0030": 2,
+     "CS0023": 1
+    },
+    "note_samples": [
+     "Indirect call: [v506 @ r8_v6 (Il2CppClass<UnityEngine.Object>)+5E8] (should have been resolved before IL gen)"
+    ]
+   },
+   {
+    "name": "ReadGameData",
+    "lines": [
+     3491,
+     3610
+    ],
+    "errors": 10,
+    "notes": 10,
+    "error_codes": {
+     "CS0019": 5,
+     "CS1061": 3,
+     "CS0269": 2
+    },
+    "note_samples": [
+     "Unmanaged memory load: [v68 @ rbp_v1 (UnityEngine.Object)+28]",
+     "Unmanaged memory load: [v113 @ rbp_v5+14C]",
+     "Unmanaged memory load: [v113 @ rbp_v5+14C]",
+     "Unmanaged memory load: [v113 @ rbp_v5+1C]"
+    ]
+   },
+   {
+    "name": "ApplySitFace",
+    "lines": [
+     4525,
+     4623
+    ],
+    "errors": 8,
+    "notes": 0,
+    "error_codes": {
+     "CS0030": 4,
+     "CS0019": 3,
+     "CS0023": 1
+    },
+    "note_samples": []
+   },
+   {
+    "name": "EditorNote",
+    "lines": [
+     4660,
+     4685
+    ],
+    "errors": 8,
+    "notes": 0,
+    "error_codes": {
+     "CS1061": 8
+    },
+    "note_samples": []
+   },
+   {
+    "name": "MoveNext",
+    "lines": [
+     1732,
+     1819
+    ],
+    "errors": 6,
+    "notes": 3,
+    "error_codes": {
+     "CS0030": 4,
+     "CS0019": 1,
+     "CS0266": 1
+    },
+    "note_samples": [
+     "Unmanaged memory load: [v288 @ rdx_v16 (Il2CppClass<System.Object[]>)+40]",
+     "Method not found @18032B9C0",
+     "Method not found @18032C370"
+    ]
+   },
+   {
+    "name": "MoveNext",
+    "lines": [
+     1364,
+     1476
+    ],
+    "errors": 6,
+    "notes": 1,
+    "error_codes": {
+     "CS0019": 5,
+     "CS0030": 1
+    },
+    "note_samples": [
+     "Unmanaged memory load: [1829A6C1A]"
+    ]
+   }
+  ],
+  "refs_il": {
+   "path": "C:\\taming\\refs_il\\ChangingRoomManager.il.txt",
+   "bytes": 619464,
+   "sha256": "a470b455e68473ccf8fe3cf097de0f7565daf4fe5e2444dd5cc8749b15f0c972",
+   "note_calls": 284,
+   "indirect_jump": 6,
+   "unmanaged_load": 141
+  }
+ },
+ "Reception/Controllers/CommandExecutor.cs": {
+  "bytes": 528478,
+  "lines": 18679,
+  "sha256": "cadeaa8bc35be027e5ffe4d0e7baf27757046300f9db9a1d36f8e125f3860c0a",
+  "before_errors": 408,
+  "after_errors": 408,
+  "marker_counts": {
+   "//IL_": 890,
+   "NoteDecompilerIssue_lines": 370,
+   "Method not found @ occurrences": 176
+  },
+  "note_categories": {
+   "Unmanaged memory load": 181,
+   "Method not found": 176,
+   "Indirect jump": 9,
+   "Indirect call": 4
+  },
+  "unique_method_not_found_addresses": 15,
+  "method_not_found_top": [
+   [
+    "18032C750",
+    102
+   ],
+   [
+    "1804332D0",
+    12
+   ],
+   [
+    "180427E70",
+    10
+   ],
+   [
+    "1803EDE40",
+    7
+   ],
+   [
+    "18041E250",
+    7
+   ],
+   [
+    "18032B9C0",
+    7
+   ],
+   [
+    "18032C370",
+    7
+   ],
+   [
+    "180482B60",
+    6
+   ],
+   [
+    "180433420",
+    5
+   ],
+   [
+    "180405B20",
+    4
+   ]
+  ],
+  "unmanaged_load_count": 181,
+  "unmanaged_target_types_top": [
+   [
+    "absolute/other",
+    174
+   ],
+   [
+    "System.Object[]",
+    6
+   ],
+   [
+    "Reception.Controllers.GameStateManager",
+    1
+   ]
+  ],
+  "indirect_jumps": [
+   "Indirect jump: v46 @ rcx_v3 (should have been resolved before IL gen)",
+   "Indirect jump: v68 @ rcx_v3 (should have been resolved before IL gen)",
+   "Indirect jump: v52 @ rax_v5 (System.IntPtr) (should have been resolved before IL gen)",
+   "Indirect jump: v52 @ rax_v5 (System.IntPtr) (should have been resolved before IL gen)",
+   "Indirect jump: v265 @ rcx_v19 (should have been resolved before IL gen)",
+   "Indirect jump: v189 @ rcx_v22 (should have been resolved before IL gen)"
+  ],
+  "indirect_calls": 4,
+  "not_implemented_instructions": [],
+  "methods_with_errors_or_notes": 140,
+  "top_methods": [
+   {
+    "name": "GetRefusalWarningTokens",
+    "lines": [
+     13171,
+     13461
+    ],
+    "errors": 36,
+    "notes": 0,
+    "error_codes": {
+     "CS0030": 32,
+     "CS0019": 4
+    },
+    "note_samples": []
+   },
+   {
+    "name": "ExecuteOrder",
+    "lines": [
+     11379,
+     11955
+    ],
+    "errors": 22,
+    "notes": 39,
+    "error_codes": {
+     "CS0030": 12,
+     "CS0266": 7,
+     "CS0019": 2,
+     "CS1510": 1
+    },
+    "note_samples": [
+     "Method not found @18041E250",
+     "Unmanaged memory load: [v1247 @ rax_v103+20]",
+     "Method not found @18041E250",
+     "Unmanaged memory load: [v166 @ rax_v107+20]"
+    ]
+   },
+   {
+    "name": "ExecuteTouch",
+    "lines": [
+     14280,
+     14536
+    ],
+    "errors": 18,
+    "notes": 14,
+    "error_codes": {
+     "CS0030": 12,
+     "CS0019": 6
+    },
+    "note_samples": [
+     "Method not found @18041E250",
+     "Unmanaged memory load: [v308 @ rax_v11+20]",
+     "Unmanaged memory load: [v308 @ rax_v11+20]",
+     "Unmanaged memory load: [1829A69E8]"
+    ]
+   },
+   {
+    "name": "StartOutfitChangeFlow",
+    "lines": [
+     10538,
+     10680
+    ],
+    "errors": 16,
+    "notes": 6,
+    "error_codes": {
+     "CS0019": 10,
+     "CS1061": 6
+    },
+    "note_samples": [
+     "Indirect call: v117.invoke_impl (System.IntPtr) (should have been resolved before IL gen)",
+     "Indirect call: v118.invoke_impl (System.IntPtr) (should have been resolved before IL gen)",
+     "Indirect call: v4.invoke_impl (System.IntPtr) (should have been resolved before IL gen)",
+     "Indirect jump: v52 @ rax_v5 (System.IntPtr) (should have been resolved before IL gen)"
+    ]
+   },
+   {
+    "name": "ApplyAutoRedressTurn",
+    "lines": [
+     10696,
+     11046
+    ],
+    "errors": 16,
+    "notes": 1,
+    "error_codes": {
+     "CS0019": 15,
+     "CS0030": 1
+    },
+    "note_samples": [
+     "Unmanaged memory load: [v950 @ rax_v13 (System.ValueTuple`3<System.Boolean, System.Boolean, System.Boolean>)+2]"
+    ]
+   },
+   {
+    "name": "MoveNext",
+    "lines": [
+     3055,
+     3173
+    ],
+    "errors": 13,
+    "notes": 0,
+    "error_codes": {
+     "CS0030": 11,
+     "CS0266": 1,
+     "CS0023": 1
+    },
+    "note_samples": []
+   },
+   {
+    "name": "OnSexTick",
+    "lines": [
+     15400,
+     15655
+    ],
+    "errors": 10,
+    "notes": 4,
+    "error_codes": {
+     "CS0019": 4,
+     "CS0030": 4,
+     "CS0266": 1,
+     "CS0023": 1
+    },
+    "note_samples": [
+     "Unmanaged memory load: [1829A69F6]",
+     "Method not found @1803EDE40",
+     "Method not found @1803EDE40",
+     "Unmanaged memory load: [1829A69CC]"
+    ]
+   },
+   {
+    "name": "MoveNext",
+    "lines": [
+     8406,
+     8702
+    ],
+    "errors": 10,
+    "notes": 2,
+    "error_codes": {
+     "CS0030": 9,
+     "CS0019": 1
+    },
+    "note_samples": [
+     "Method not found @18101C140",
+     "Unmanaged memory load: [v258 @ rcx_v42 (System.Collections.Generic.List`1<System.Object>+Enumerator<System.Object>)+38]"
+    ]
+   },
+   {
+    "name": "GetRageQuitTokens",
+    "lines": [
+     13069,
+     13169
+    ],
+    "errors": 8,
+    "notes": 9,
+    "error_codes": {
+     "CS0030": 4,
+     "CS1061": 2,
+     "CS1503": 2
+    },
+    "note_samples": [
+     "Unmanaged memory load: [methodInfo @ r9 (Il2CppMethodInfo)+60]",
+     "Unmanaged memory load: [v8 @ rbp_v1-1]",
+     "Unmanaged memory load: [v8 @ rbp_v1-51]",
+     "Unmanaged memory load: [v8 @ rbp_v1-61]"
+    ]
+   },
+   {
+    "name": "MoveNext",
+    "lines": [
+     1211,
+     1349
+    ],
+    "errors": 8,
+    "notes": 0,
+    "error_codes": {
+     "CS0030": 7,
+     "CS0019": 1
+    },
+    "note_samples": []
+   },
+   {
+    "name": "TriggerOrderExpression",
+    "lines": [
+     13589,
+     13734
+    ],
+    "errors": 6,
+    "notes": 5,
+    "error_codes": {
+     "CS0030": 4,
+     "CS0019": 1,
+     "CS1503": 1
+    },
+    "note_samples": [
+     "Unmanaged memory load: [v10 @ rbp_v1+77]",
+     "Unmanaged memory load: [cmd @ rdx (Reception.Data.CommandDefinition)+30]",
+     "Unmanaged memory load: [v10 @ rbp_v1-49]",
+     "Unmanaged memory load: [v10 @ rbp_v1-59]"
+    ]
+   },
+   {
+    "name": "MoveNext",
+    "lines": [
+     587,
+     737
+    ],
+    "errors": 6,
+    "notes": 4,
+    "error_codes": {
+     "CS0030": 5,
+     "CS0019": 1
+    },
+    "note_samples": [
+     "Method not found @180433BF0",
+     "Method not found @180433BF0",
+     "Method not found @180433420",
+     "Method not found @180433420"
+    ]
+   },
+   {
+    "name": "MoveNext",
+    "lines": [
+     1817,
+     1943
+    ],
+    "errors": 6,
+    "notes": 4,
+    "error_codes": {
+     "CS1061": 3,
+     "CS0030": 2,
+     "CS0019": 1
+    },
+    "note_samples": [
+     "Unmanaged memory load: [v170 @ rsi_v11 (System.Object)+20]",
+     "Unmanaged memory load: [v170 @ rsi_v11 (System.Object)+20]",
+     "Method not found @180433BF0",
+     "Method not found @180427E70"
+    ]
+   },
+   {
+    "name": "TickProgressLog",
+    "lines": [
+     16427,
+     16581
+    ],
+    "errors": 6,
+    "notes": 3,
+    "error_codes": {
+     "CS0019": 6
+    },
+    "note_samples": [
+     "Unmanaged memory load: [1829A6A07]",
+     "Unmanaged memory load: [1829A69CD]",
+     "Unmanaged memory load: [1829A6A08]"
+    ]
+   },
+   {
+    "name": "MoveNext",
+    "lines": [
+     5185,
+     5337
+    ],
+    "errors": 6,
+    "notes": 2,
+    "error_codes": {
+     "CS1061": 3,
+     "CS0030": 2,
+     "CS0019": 1
+    },
+    "note_samples": [
+     "Method not found @1804332D0",
+     "Unmanaged memory load: [v85 @ rsi_v12 (System.Object)+18]"
+    ]
+   }
+  ],
+  "refs_il": {
+   "path": "C:\\taming\\refs_il\\CommandExecutor.il.txt",
+   "bytes": 2064316,
+   "sha256": "40c680f30e906a4e37b0df381e5b8a6e239917601450e9852966d0a613132222",
+   "note_calls": 583,
+   "indirect_jump": 9,
+   "unmanaged_load": 179
+  }
+ },
+ "WRMY/Lobby/MeasureDetailPage.cs": {
+  "bytes": 165384,
+  "lines": 4478,
+  "sha256": "f4958bac02e454349a9b936bbafb3aa58195327b379cdceafe214894f40e0e5b",
+  "before_errors": 405,
+  "after_errors": 405,
+  "marker_counts": {
+   "//IL_": 427,
+   "NoteDecompilerIssue_lines": 233,
+   "Method not found @ occurrences": 46
+  },
+  "note_categories": {
+   "Unmanaged memory load": 176,
+   "Method not found": 46,
+   "Indirect call": 10,
+   "Indirect jump": 1
+  },
+  "unique_method_not_found_addresses": 13,
+  "method_not_found_top": [
+   [
+    "18032B9C0",
+    14
+   ],
+   [
+    "18032C370",
+    14
+   ],
+   [
+    "18032B9E0",
+    7
+   ],
+   [
+    "1803B1308",
+    2
+   ],
+   [
+    "1803B1560",
+    1
+   ],
+   [
+    "180C6BDF0",
+    1
+   ],
+   [
+    "1803B1F0C",
+    1
+   ],
+   [
+    "1803B1E84",
+    1
+   ],
+   [
+    "1803EDE40",
+    1
+   ],
+   [
+    "1803B3778",
+    1
+   ]
+  ],
+  "unmanaged_load_count": 176,
+  "unmanaged_target_types_top": [
+   [
+    "absolute/other",
+    145
+   ],
+   [
+    "UnityEngine.Object",
+    10
+   ],
+   [
+    "UnityEngine.UI.Image",
+    9
+   ],
+   [
+    "WRMY.Lobby.MeasureDetailPage",
+    4
+   ],
+   [
+    "System.Type[]",
+    3
+   ],
+   [
+    "UnityEngine.Vector3",
+    1
+   ],
+   [
+    "UnityEngine.Mathf",
+    1
+   ],
+   [
+    "System.Math",
+    1
+   ]
+  ],
+  "indirect_jumps": [
+   "Indirect jump: v230 @ rax_v14 (should have been resolved before IL gen)"
+  ],
+  "indirect_calls": 10,
+  "not_implemented_instructions": [],
+  "methods_with_errors_or_notes": 23,
+  "top_methods": [
+   {
+    "name": "Bind",
+    "lines": [
+     1749,
+     3245
+    ],
+    "errors": 118,
+    "notes": 99,
+    "error_codes": {
+     "CS0030": 67,
+     "CS1061": 16,
+     "CS0019": 11,
+     "CS0029": 10,
+     "CS0266": 10,
+     "CS0037": 2,
+     "CS0716": 2
+    },
+    "note_samples": [
+     "Unmanaged memory load: [v250 @ rax_v281 (Il2CppClass<WRMY.Lobby.MeasureDetailPage>)+B8]",
+     "Indirect call: [v2138 @ r8_v86 (Il2CppClass<UnityEngine.Object>)+2A8] (should have been resolved before IL gen)",
+     "Unmanaged memory load: [v2761 @ rdx_v194 (Il2CppClass<UnityEngine.UI.Text[]>)+40]",
+     "Method not found @18032B9C0"
+    ]
+   },
+   {
+    "name": "CreateLayout",
+    "lines": [
+     3321,
+     4099
+    ],
+    "errors": 107,
+    "notes": 25,
+    "error_codes": {
+     "CS0030": 79,
+     "CS0037": 17,
+     "CS1503": 8,
+     "CS0266": 2,
+     "CS0019": 1
+    },
+    "note_samples": [
+     "Method not found @18032B9E0",
+     "Unmanaged memory load: [v1634 @ rdx_v120 (Il2CppClass<System.Type[]>)+40]",
+     "Method not found @18032B9C0",
+     "Method not found @18032B9E0"
+    ]
+   },
+   {
+    "name": "Refresh",
+    "lines": [
+     811,
+     1290
+    ],
+    "errors": 42,
+    "notes": 37,
+    "error_codes": {
+     "CS0030": 23,
+     "CS1503": 14,
+     "CS0266": 4,
+     "CS0165": 1
+    },
+    "note_samples": [
+     "Unmanaged memory load: [v59 @ rbx_v1 (UnityEngine.Object)+28]",
+     "Unmanaged memory load: [v8 @ rbp_v1+77]",
+     "Indirect call: [v1758 @ r8_v87 (Il2CppClass<UnityEngine.Object>)+5E8] (should have been resolved before IL gen)",
+     "Indirect call: [v2090 @ r8_v76 (Il2CppClass<UnityEngine.Object>)+5E8] (should have been resolved before IL gen)"
+    ]
+   },
+   {
+    "name": "FitColumns",
+    "lines": [
+     1292,
+     1517
+    ],
+    "errors": 35,
+    "notes": 36,
+    "error_codes": {
+     "CS0030": 24,
+     "CS0029": 5,
+     "CS0266": 4,
+     "CS0019": 1,
+     "CS0023": 1
+    },
+    "note_samples": [
+     "Unmanaged memory load: [v769 @ rdx_v55+40]",
+     "Unmanaged memory load: [v769 @ rdx_v55+40]",
+     "Unmanaged memory load: [v173 @ rcx_v21 (UnityEngine.UI.Text[2])+20]",
+     "Unmanaged memory load: [v846 @ rdx_v53+40]"
+    ]
+   },
+   {
+    "name": "Step",
+    "lines": [
+     510,
+     629
+    ],
+    "errors": 25,
+    "notes": 6,
+    "error_codes": {
+     "CS0019": 11,
+     "CS0030": 8,
+     "CS0234": 3,
+     "CS0266": 2,
+     "CS0716": 1
+    },
+    "note_samples": [
+     "Unmanaged memory load: [v203 @ rbp_v4 (System.Int32Enum[])+20+v197 @ rdi_v4 (System.Nullable`1<WRMY.Lobby.MeasureDetailPage+Part>)*4]",
+     "Unmanaged memory load: [v203 @ rbp_v4 (System.Int32Enum[])+20+v197 @ rdi_v4 (System.Nullable`1<WRMY.Lobby.MeasureDetailPage+Part>)*4]",
+     "Unmanaged memory load: [v456 @ rdx_v14 (UnityEngine.Vector2)+10]",
+     "Unmanaged memory load: [181F44CD0]"
+    ]
+   },
+   {
+    "name": "Animate",
+    "lines": [
+     631,
+     800
+    ],
+    "errors": 17,
+    "notes": 3,
+    "error_codes": {
+     "CS0030": 9,
+     "CS0019": 3,
+     "CS0266": 2,
+     "CS0716": 2,
+     "CS0023": 1
+    },
+    "note_samples": [
+     "Method not found @1803B1560",
+     "Unmanaged memory load: [v315 @ rcx_v49 (Il2CppClass<UnityEngine.Vector3>)+B8]",
+     "Unmanaged memory load: [v234 @ rdx_v25 (Il2CppStaticFields<UnityEngine.Vector3>)+14]"
+    ]
+   },
+   {
+    "name": "Value",
+    "lines": [
+     199,
+     282
+    ],
+    "errors": 13,
+    "notes": 0,
+    "error_codes": {
+     "CS0177": 11,
+     "CS0030": 2
+    },
+    "note_samples": []
+   },
+   {
+    "name": "Place",
+    "lines": [
+     4144,
+     4237
+    ],
+    "errors": 9,
+    "notes": 5,
+    "error_codes": {
+     "CS0030": 8,
+     "CS0266": 1
+    },
+    "note_samples": [
+     "Unmanaged memory load: [v137 @ rdx_v19 (Il2CppClass<System.Type[]>)+40]",
+     "Method not found @18032B9C0",
+     "Unmanaged memory load: [v137 @ rdx_v19 (Il2CppClass<System.Type[]>)+40]",
+     "Method not found @18032C370"
+    ]
+   },
+   {
+    "name": "Format",
+    "lines": [
+     1532,
+     1623
+    ],
+    "errors": 8,
+    "notes": 9,
+    "error_codes": {
+     "CS0019": 6,
+     "CS0030": 1,
+     "CS1510": 1
+    },
+    "note_samples": [
+     "Method not found @1803B1308",
+     "Method not found @1803B1F0C",
+     "Method not found @1803B1308",
+     "Method not found @1803B1E84"
+    ]
+   },
+   {
+    "name": "CreateMarker",
+    "lines": [
+     4101,
+     4142
+    ],
+    "errors": 8,
+    "notes": 5,
+    "error_codes": {
+     "CS0030": 8
+    },
+    "note_samples": [
+     "Unmanaged memory load: [181F44DC0]",
+     "Unmanaged memory load: [v249 @ r8_v7 (Il2CppClass<UnityEngine.UI.Image>)+2A8]",
+     "Unmanaged memory load: [v254 @ r8_v9 (Il2CppClass<UnityEngine.UI.Image>)+2C8]",
+     "Unmanaged memory load: [v254 @ r8_v9 (Il2CppClass<UnityEngine.UI.Image>)+2D0]"
+    ]
+   },
+   {
+    "name": "Segment",
+    "lines": [
+     1711,
+     1747
+    ],
+    "errors": 6,
+    "notes": 2,
+    "error_codes": {
+     "CS0019": 3,
+     "CS0030": 3
+    },
+    "note_samples": [
+     "Unmanaged memory load: [v154 @ rcx_v5 (Il2CppClass<System.Math>)+E4]",
+     "Method not found @1803B3778"
+    ]
+   },
+   {
+    "name": "PlaceLine",
+    "lines": [
+     1633,
+     1694
+    ],
+    "errors": 5,
+    "notes": 1,
+    "error_codes": {
+     "CS0030": 4,
+     "CS0019": 1
+    },
+    "note_samples": [
+     "Unmanaged memory load: [181F44CD0]"
+    ]
+   },
+   {
+    "name": "_003CBind_003Eb__3",
+    "lines": [
+     54,
+     72
+    ],
+    "errors": 3,
+    "notes": 0,
+    "error_codes": {
+     "CS0716": 2,
+     "CS0019": 1
+    },
+    "note_samples": []
+   },
+   {
+    "name": "MakeTexture",
+    "lines": [
+     4301,
+     4420
+    ],
+    "errors": 2,
+    "notes": 2,
+    "error_codes": {
+     "CS0019": 1,
+     "CS0030": 1
+    },
+    "note_samples": [
+     "Method not found @1803B36D8",
+     "Unmanaged memory load: [181F44CD0]"
+    ]
+   },
+   {
+    "name": "Local",
+    "lines": [
+     1696,
+     1709
+    ],
+    "errors": 2,
+    "notes": 0,
+    "error_codes": {
+     "CS0030": 2
+    },
+    "note_samples": []
+   }
+  ],
+  "refs_il": {
+   "path": "C:\\taming\\refs_il\\MeasureDetailPage.il.txt",
+   "bytes": 413509,
+   "sha256": "4bc1f2355127c8516397b7608e1c776a7eb60a1a7008b6647d53051118d75ee6",
+   "note_calls": 255,
+   "indirect_jump": 3,
+   "unmanaged_load": 176
+  }
+ }
+}

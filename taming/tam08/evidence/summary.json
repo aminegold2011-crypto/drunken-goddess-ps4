@@ -1,6 +1,8 @@
 {
  "command_before": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\combined --log C:\\taming\\owner_base.log --json C:\\taming\\owner_base.json",
+ "command_before_path_note": "baseline JSON/log paths are relative ('combined\\...') as emitted by csc for its cwd; normalized to tree-relative paths in evidence",
  "command_after": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\combined --log C:\\taming\\o3.log --json C:\\taming\\o3.json",
+ "command_after_path_note": "after JSON/log paths are absolute C:\\taming\\combined\\...; compile_real.py relpath-normalizes them to tree-relative paths",
  "toolchain": "Roslyn csc from dotnet SDK (see compile_real.py); Unity 6000.0.85f1 refs2 (167 refs incl. real Unsafe.dll); 388 sources",
  "global_before": {
   "rc": 1,
