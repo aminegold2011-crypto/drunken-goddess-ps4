@@ -16,10 +16,10 @@
     "rc": 1,
     "sources": 388,
     "refs": 167,
-    "errors": 12126,
-    "files_with_errors": 113,
-    "files_zero_error": 275,
-    "files_zero_error_zero_markers": 254
+    "errors": 12096,
+    "files_with_errors": 108,
+    "files_zero_error": 280,
+    "files_zero_error_zero_markers": 259
   },
   "files": [
     {
@@ -61,6 +61,46 @@
       "after_errors": 0,
       "after_markers": 0,
       "sha256": "8918a265e030846e65301fa9448fb69b92e16082f09ddf14eb11c8cb54bac80c"
+    },
+    {
+      "file": "TMPro/Examples/Benchmark04.cs",
+      "baseline_errors": 6,
+      "baseline_markers": 12,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "96d9f490089182fb30d5e4f01d7326524c582d790417b4e86184afd196d29ce9"
+    },
+    {
+      "file": "TMPro/Examples/TMP_UiFrameRateCounter.cs",
+      "baseline_errors": 1,
+      "baseline_markers": 10,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "854e4d32a612a64b1241b3def829a521be0a58e9ae8362f1eaff74b34857d856"
+    },
+    {
+      "file": "WRMY/Lobby/MapHitArea.cs",
+      "baseline_errors": 10,
+      "baseline_markers": 31,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "02e9085363409ca0de667d48b2a1a29aad0d96bff700a39b67340fbe7cd1f2c9"
+    },
+    {
+      "file": "SoundManager.cs",
+      "baseline_errors": 2,
+      "baseline_markers": 18,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "1f50009ff39079f8928a91f8857dd51df9da97e0efbd8915d8deae76a7258c8d"
+    },
+    {
+      "file": "Reception/Controllers/StrainResolver.cs",
+      "baseline_errors": 11,
+      "baseline_markers": 38,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "00b5ab430b365cb0e206391a7234af11941f999c812cb4fc0af30ff68222ef79"
     }
   ],
   "regressions": [],

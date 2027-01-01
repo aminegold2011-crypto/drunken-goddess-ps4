@@ -2,7 +2,7 @@
 
 ## Summary
 
-Delivered five clean full-file overrides reconstructed from the recovered `Assembly-CSharp.dll` IL on branch `agent-11/help-tam13`, under `taming/tam13/helpers/agent-11/Assets/Scripts/Assembly-CSharp/`.
+Delivered ten clean full-file overrides reconstructed from the recovered `Assembly-CSharp.dll` IL on branch `agent-11/help-tam13`, under `taming/tam13/helpers/agent-11/Assets/Scripts/Assembly-CSharp/`.
 
 | Override | Before (errors / markers) | After (errors / markers) |
 | --- | ---: | ---: |
@@ -11,12 +11,17 @@ Delivered five clean full-file overrides reconstructed from the recovered `Assem
 | `WRMY/Lobby/ArinChat.cs` | 22 / 25 | 0 / 0 |
 | `LineFormat.cs` | 21 / 37 | 0 / 0 |
 | `WRMY/Lobby/LaundryBasketTalk.cs` | 29 / 31 | 0 / 0 |
+| `TMPro/Examples/Benchmark04.cs` | 6 / 12 | 0 / 0 |
+| `TMPro/Examples/TMP_UiFrameRateCounter.cs` | 1 / 10 | 0 / 0 |
+| `WRMY/Lobby/MapHitArea.cs` | 10 / 31 | 0 / 0 |
+| `SoundManager.cs` | 2 / 18 | 0 / 0 |
+| `Reception/Controllers/StrainResolver.cs` | 11 / 38 | 0 / 0 |
 
-Full-tree Roslyn compile of the 388-source merged tree with these five files swapped in:
+Full-tree Roslyn compile of the 388-source merged tree with these ten files swapped in:
 
 - Baseline (`C:\taming\logs\merged.json`): 388 sources, 12245 errors, 118 files with errors, 270 zero-error files, 249 zero-error + 0 markers.
-- After (`taming/tam13/helpers/agent-11/evidence/manifest.json`): 388 sources, 12126 errors, 113 files with errors, 275 zero-error files, 254 zero-error + 0 markers.
-- Delta: -119 errors, -5 files with errors, +5 clean files. Regression diff against baseline for every other file: **0** error regressions and **0** marker regressions.
+- After (`taming/tam13/helpers/agent-11/evidence/manifest.json`): 388 sources, 12096 errors, 108 files with errors, 280 zero-error files, 259 zero-error + 0 markers.
+- Delta: -149 errors, -10 files with errors, +10 clean files. Regression diff against baseline for every other file: **0** error regressions and **0** marker regressions.
 
 No files outside `taming/tam13/helpers/agent-11/` and this report were touched; none of tam12's four marker files were edited.
 
@@ -67,6 +72,41 @@ Recovered methods: `Play` (RVA 0x1587a8), `Routine` (0x158944), `StandingCG` (0x
 - **HYPOTHESIS:** `Routine` loads `arinSD` from unassigned local slot 3; kept as `null` (default value), consistent with the other non-Arin `OpeningStageScript.Events` callers (e.g. `WomenRoomGate.cs` passes `null`). The scene-validity check is lifted on the previous scene slot before the new `gameObject.scene` store; restored as `array[i].gameObject.scene.IsValid()`, matching the `GameObject::get_scene` + `Scene::IsValid` call pair.
 - The lifted `Play` reads `EventSystem::m_CurrentSelected` directly; that field is non-public in the reference assembly, so the override uses the public `currentSelectedGameObject` property (same backing field) to compile with 0 errors.
 
+### `TMPro/Examples/Benchmark04.cs`
+
+Recovered methods: `Start` (RVA 0xbd324), `.ctor` (0xbd620).
+
+- Reconstructed the TextMesh Pro public `Benchmark04` sample: `m_Transform = transform`, `lineHeight = 0`, `orthoSize = Camera.main.orthographicSize = Screen.height / 2f`, `ratio = Screen.width / Screen.height`, loop `i = MinPointSize..MaxPointSize += Steps`, only `SpawnType == 0` spawns, early return once `lineHeight > orthoSize * 2f`, creates `"Text - " + i + " Pts"`, places it at `m_Transform.position + (ratio * -orthoSize * 0.975f, orthoSize * 0.975f - lineHeight, 0)`, adds `TextMeshPro`, pivot `(0, 0.5)`, `NoWrap`, `extraPadding`, `isOrthographic`, `fontSize = i`, text `i + " pts - Lorem ipsum dolor sit..."`, white `Color32`, `lineHeight += i`.
+- **HYPOTHESIS:** the lifted IL folded the width/height division, the 0.975f placement constants, the pivot `Vector2(0, 0.5f)` and the Color32 operands into uninitialized locals / placeholder loads; restored from the intact upstream `TMP Examples & Extras` package source (`Benchmark04.cs`, public TextMesh Pro sample) cross-checked against the surviving IL call sequence, and matching the current package's `textWrappingMode`/`TextWrappingModes.NoWrap` API.
+
+### `TMPro/Examples/TMP_UiFrameRateCounter.cs`
+
+Recovered methods: `Awake` (RVA 0xc3960), `Start` (0xc3ac8), `Update` (0xc3af4), `Set_FrameCounter_Position` (0xc3d04), `.ctor` (0xc3f34).
+
+- Reconstructed the frame-counter UI component: `Awake` enabled guard, `Application.targetFrameRate = 1000`, `"Frame Counter"` object with `RectTransform` + `TextMeshProUGUI`, `Resources.Load` of `LiberationSans SDF` font/material, `NoWrap`, `fontSize = 36`, `isOverlay`, `Set_FrameCounter_Position(AnchorPosition)`; `Start` sets `m_LastInterval`/`m_Frames`; `Update` re-anchors on change, increments frames, and after `UpdateInterval` computes fps/ms, chooses the colour tag (`fps > 30f` yellow, `fps < 10f` red, else green), `SetText(tag + fpsLabel, fps, ms)`, resets interval/frames; `Set_FrameCounter_Position` switch for the four anchor enum cases with `TextAlignmentOptions` 257/1025/260/1028.
+- **HYPOTHESIS:** the lifted IL lost the `30f`/`10f`/`0.00001f` float constants (folded to 0) and collapsed every `new Vector2(...)` in `Set_FrameCounter_Position` into one uninitialized local. Colour thresholds follow the game's own sibling `TMP_FrameRateCounter.cs` and the public TMP example (`fps > 30f` yellow, `fps < 10f` red, else green; note the current needle-mirror upstream `TMP_UiFrameRateCounter` has a dead `fps < 30 -> yellow` branch which contradicts the IL); pivot/anchors/anchoredPosition values (0,1 / 0,0 / 1,1 / 1,0; 0.01/0.99 vs 0.99/0.01; 0,1 / 0,0 / 1,1 / 1,0) restored from the upstream sample.
+
+### `WRMY/Lobby/MapHitArea.cs`
+
+Recovered methods: `OnPopulateMesh` (RVA 0x16181c), `IsRaycastLocationValid` (0x161834), `.ctor` (0x161b60).
+
+- Reconstructed the polygon raycast filter (`[RequireComponent(typeof(CanvasRenderer))]`, `Graphic`, `ICanvasRaycastFilter`): `OnPopulateMesh` clears the `VertexHelper`; `IsRaycastLocationValid` returns true for null or fewer-than-3 `points`, converts `screenPoint` to local space via `RectTransformUtility.ScreenPointToLocalPointInRectangle`, then runs the edge-crossing parity loop (`(pi.y > p.y) != (pj.y > p.y)` and `p.x < (pj.x - pi.x) * (p.y - pi.y) / (pj.y - pi.y) + pi.x`, toggling `inside`), returning the parity.
+- **HYPOTHESIS:** the lifter replaced the float point/localPoint operands with constant 0 and an uninitialized local (reading `Vector2[]` elements at offsets +0x20 x / +0x24 y); restored as the standard point-in-polygon ray cast matching those offsets, comparisons and toggles. The always-throwing lifted null check after the array assignment is dropped.
+
+### `SoundManager.cs`
+
+Recovered methods: `Start` (RVA 0xb9248), `Update` (0xb930c), `SetBgmVolume` (0xb9514), `SetSeVolume` (0xb9564), `SetVoiceVolume` (0xb9580), `PlayBGM(int)` (0xb959c), `PlayBGM(AudioClip)` (0xb9620), `StopBGM` (0xb9648), `PauseBGM` (0xb9660), `ResumeBGM` (0xb9678), `PlaySE(int)` (0xb9690), `OnConfirmButtonClick` (0xb9714), `PlayComputerBGM` (0xb97b4), `PlayLobbyBGM` (0xb9810), `.ctor` (0xb98e4).
+
+- Reconstructed the audio manager: `Start` loads `PlayerPrefs` `"BGM"`/`"SE"`/`"Voice"` (default 0.5f) into `bgmVolume` and the three `AudioSource.volume`s; `Update` moves `duck` toward 0.5f at 3.3333333f/s while `Voice.isPlaying` else toward 1f at 1.25f/s via `Mathf.MoveTowards(duck, target, Time.unscaledDeltaTime * speed)` and sets `BGM.volume = duck * bgmVolume * bgmFade`; setters and `PlayBGM`/`PlaySE`/`Stop`/`Pause`/`Resume` wrappers; `OnConfirmButtonClick` persists the three values and `PlayerPrefs.Save()`; `PlayComputerBGM` plays `bgmClips[7]` when `Length > 7`; `PlayLobbyBGM` picks `(shopState == 2) ? 1 : 2` (same idiom as `MapManager.cs:910`) and plays if in range.
+- **HYPOTHESIS:** each `Play*` method has an unresolved native call at `0x181B31120` just before `AudioSource.Play()`, restored as the `AudioSource.clip` setter with the bounds-checked clip. The lifted `Update` lost the `Mathf` move operands (comparisons against 0 with an uninitialized object local); restored as `Mathf.MoveTowards`. The lifted `PlayComputerBGM` lost the element load after the `Length > 7` guard, restored as `bgmClips[7]`. Always-true constant placeholder branches were omitted.
+
+### `Reception/Controllers/StrainResolver.cs`
+
+Recovered methods: `TryStrain` (RVA 0x11bd38), `GetSuccessProbability` (0x11c1f4).
+
+- Reconstructed the strain roll: `GetSuccessProbability` computes `distance = threshold.strainTier - currentTier` and maps `distance < 0 -> 0.5f`, `distance == 0 -> 0.25f`, `distance == 1 -> 0.1f`, else `0.05f`; `TryStrain` rolls `Random.value`, succeeds when `chance > roll`, logs `"[Strain] distance={0}, chance={1:F2}, roll={2:F2}, success={3}"` through `string.Format` + `Debug.Log`, and calls `ReceptionSfxManager.Instance.MarkStrainSuccess()` when successful and the instance exists.
+- **HYPOTHESIS:** the lifted `GetSuccessProbability`/`TryStrain` lost both predicate registers (reads the same uninitialized flag twice and renders the last test as `(distance - 1) == 1`) while keeping the subtraction and all four float constants; restored as the monotonic tier ladder above. The four boxed log arguments dropped by the lifter are restored as `distance, chance, roll, success` in the format's own order. `TryStrain` reads the 64-bit `refuseTier`/`strainTier` pair and shifts right by 32 to obtain `strainTier` (consistent with `ReactionThreshold` layout).
+
 ## Changes
 
 Added under `taming/tam13/helpers/agent-11/`:
@@ -76,6 +116,11 @@ Added under `taming/tam13/helpers/agent-11/`:
 - `Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ArinChat.cs` (sha256 `8baeac183dd934913c24a63f7eeb3665625457a2162111ba168fdeb81265e2e1`)
 - `Assets/Scripts/Assembly-CSharp/LineFormat.cs` (sha256 `ed4856cf835d9d1d1d7065821e804978c90e552e0da74f496470da15c31919b2`)
 - `Assets/Scripts/Assembly-CSharp/WRMY/Lobby/LaundryBasketTalk.cs` (sha256 `8918a265e030846e65301fa9448fb69b92e16082f09ddf14eb11c8cb54bac80c`)
+- `Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark04.cs` (sha256 `96d9f490089182fb30d5e4f01d7326524c582d790417b4e86184afd196d29ce9`)
+- `Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_UiFrameRateCounter.cs` (sha256 `854e4d32a612a64b1241b3def829a521be0a58e9ae8362f1eaff74b34857d856`)
+- `Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MapHitArea.cs` (sha256 `02e9085363409ca0de667d48b2a1a29aad0d96bff700a39b67340fbe7cd1f2c9`)
+- `Assets/Scripts/Assembly-CSharp/SoundManager.cs` (sha256 `1f50009ff39079f8928a91f8857dd51df9da97e0efbd8915d8deae76a7258c8d`)
+- `Assets/Scripts/Assembly-CSharp/Reception/Controllers/StrainResolver.cs` (sha256 `00b5ab430b365cb0e206391a7234af11941f999c812cb4fc0af30ff68222ef79`)
 - `evidence/manifest.json` — baseline/after totals, per-file counts and hashes, zero-regression list.
 - `README.md` — integration pointer for owner a59.
 
@@ -83,7 +128,7 @@ No original binaries, media, or game assets were committed. No other repo files 
 
 ## Verification
 
-1. Per-file static scan on the five repo files: 0 occurrences of `//IL_`, `NoteDecompilerIssue`, `Method not found @`; 0 `new NullReferenceException` artifacts.
+1. Per-file static scan on the ten repo files: 0 occurrences of `//IL_`, `NoteDecompilerIssue`, `Method not found @`; 0 `new NullReferenceException` artifacts.
 2. Full-tree compile command:
 
 ```powershell
@@ -95,20 +140,25 @@ python -X utf8 C:\taming\tools\compile_real.py --src C:\taming\trial_batch `
 Observed output:
 
 ```text
-{"rc": 1, "sources": 388, "refs": 167, "errors": 12126, "files_with_errors": 113, "files_zero_error": 275, "files_zero_error_zero_markers": 254}
+{"rc": 1, "sources": 388, "refs": 167, "errors": 12096, "files_with_errors": 108, "files_zero_error": 280, "files_zero_error_zero_markers": 259}
 LockerMiniGame/ArinFaceScript.cs errors 0 markers 0
 MassageActionTable.cs errors 0 markers 0
 WRMY/Lobby/ArinChat.cs errors 0 markers 0
 LineFormat.cs errors 0 markers 0
 WRMY/Lobby/LaundryBasketTalk.cs errors 0 markers 0
+TMPro/Examples/Benchmark04.cs errors 0 markers 0
+TMPro/Examples/TMP_UiFrameRateCounter.cs errors 0 markers 0
+WRMY/Lobby/MapHitArea.cs errors 0 markers 0
+SoundManager.cs errors 0 markers 0
+Reception/Controllers/StrainResolver.cs errors 0 markers 0
 regressions [] 0
 ```
 
 3. Regression diff compared every baseline `per_file_errors` and `per_file_markers` entry against the new JSON: 0 increases in any other file.
-4. Trial tree retained at `C:\taming\trial_batch`; raw logs at `C:\taming\logs\batch_trial.{json,log}`, baseline at `C:\taming\logs\merged.json`, IL dumps at `C:\taming\logs\{afs,arinchat,laundry,lineformat,mat}.il.txt`.
+4. Trial tree retained at `C:\taming\trial_batch`; raw logs at `C:\taming\logs\batch_trial.{json,log}`, baseline at `C:\taming\logs\merged.json`, IL dumps at `C:\taming\logs\{afs,arinchat,laundry,lineformat,mat,bench04,maphit,uifps,soundmgr,strain}.il.txt`.
 
 ## Handoff / Next steps
 
-- Owner a59: integrate the five files from `taming/tam13/helpers/agent-11/Assets/Scripts/Assembly-CSharp/` into the tam13 override tree / report; rerun the tam13 validation harness and inspect the `HYPOTHESIS` comments above (ArinFaceScript blush/contempt booleans, LineFormat modulo/particle table, LaundryBasketTalk y-distance/arinSD/scene check, ArinChat `WentHomeVisitDays` y value).
-- No blockers remain for these five files. Unclaimed candidates still open for further helpers if wanted: `Reception/Controllers/GameStateManager.cs` (24 errors), `WRMY/Lobby/ChatTable.cs` (76 errors), `LockerMiniGame/TimerGauge.cs` (51 errors); `ChangingRoomManager.cs` was intentionally dropped as too large (6486 lines, 232 markers, ILSpy crash on `AddTrigger`).
+- Owner a59: integrate the ten files from `taming/tam13/helpers/agent-11/Assets/Scripts/Assembly-CSharp/` into the tam13 override tree / report; rerun the tam13 validation harness and inspect the `HYPOTHESIS` comments above (ArinFaceScript blush/contempt booleans, LineFormat modulo/particle table, LaundryBasketTalk y-distance/arinSD/scene check, ArinChat `WentHomeVisitDays` y value, Benchmark04/TMP_UiFrameRateCounter float constants and anchor vectors restored from the upstream TMP sample, MapHitArea point-in-polygon operands, SoundManager `MoveTowards`/clip index, StrainResolver probability ladder and log argument order).
+- No blockers remain for these ten files. Unclaimed candidates still open for further helpers if wanted: `Reception/Controllers/GameStateManager.cs` (24 errors), `WRMY/Lobby/ChatTable.cs` (76 errors), `LockerMiniGame/TimerGauge.cs` (51 errors); `ChangingRoomManager.cs` was intentionally dropped as too large (6486 lines, 232 markers, ILSpy crash on `AddTrigger`).
 - Integration validation already confirmed on the assistant's side that swapping these files into `C:\taming\trial_batch` introduces no regressions anywhere else in the 388-source tree.
