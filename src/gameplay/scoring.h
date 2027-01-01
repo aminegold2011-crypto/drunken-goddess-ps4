@@ -834,6 +834,14 @@ struct BattleCoinFlowPlan {
   // is a separate unconditional top-level command (CS_Battle_Win #54,
   // CS_EVENT_010_00 #21; absent from CS_EVENT_110_00), so it has its own flag.
   bool runs_show_overkill_bonus = false;
+  // Decoded CS_EVENT_110_00 places both ShowOverkillBonus_0 (export 17,
+  // exec @39) and BP_ChobiCommand_AddCoinBattleWin_C_0 (export 28, exec @40)
+  // inside the FamOverkill branch: If_1 (export 75) -> Jump_0 to Label_2
+  // "オーバーキルの嘔吐", while the false path reaches Jump_1 -> Label_3
+  // and skips both commands. CS_Battle_Win (@26) and CS_EVENT_010_00 (@8)
+  // keep AddCoinBattleWin at top level (outside their FamOverkill If), so
+  // only CS_EVENT_110_00 sets this gate.
+  bool add_coin_battle_win_requires_overkill = false;
   bool runs_hide_overkill_bonus = false;
   bool runs_show_level_up = false;
   bool coin_award_unresolved = true;
@@ -842,6 +850,11 @@ struct BattleCoinFlowPlan {
 
 BattleCoinFlowPlan plan_battle_coin_flow(std::string_view script_name,
                                          const ScoringHooks& hooks = ScoringHooks{});
+
+// Applies the decoded FamOverkill gate for AddCoinBattleWin: unconditional
+// for CS_Battle_Win / CS_EVENT_010_00 / CS_Battle_Draw, only when
+// overkill_excess > 0 for CS_EVENT_110_00.
+bool battle_coin_flow_runs_add_coin(const BattleCoinFlowPlan& plan, int overkill_excess);
 
 // ---------------------------------------------------------------------------
 // WB_MainGame_DrinkDeckBonus and WB_OverkillBonus
