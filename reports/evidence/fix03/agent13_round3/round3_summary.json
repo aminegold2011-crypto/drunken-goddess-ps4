@@ -1,0 +1,162 @@
+{
+ "agent": "agent-13",
+ "task": "fix03",
+ "round": 3,
+ "role": "helper",
+ "owner_head": "0aafad13",
+ "helper_branch": "agent-13/help-fix03",
+ "evidence_dir": "reports/evidence/fix03/agent13_round3",
+ "original_exe": {
+  "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "size": 151393064
+ },
+ "hashes": {
+  "tools/gameplay/p07_scoring_model.py": "0dc5ea197ecb6a7e8e04917ba07cb7189ea619b67783a409e2999be121ce6511",
+  "src/gameplay/scoring_recovered.cpp": "d08d32bafd36f6ea0475d1c9f9bfcb0dc5a67e20c8f6b1111796079b31523fcd",
+  "analysis/gameplay/scoring_vectors.json": "3df4a2a2fb585db27a084adda73b59541c6ab95deddc90718cbfde491e9c6c2f",
+  "tests/gameplay/test_p07_scoring_int32_wrap.py": "f148d6ed4b42084be317e504e1690ea99c6ad1a875954533a5eef589d4e89056",
+  "tests/gameplay/test_scoring_recovered_vectors.cpp": "f3a2fa665dc9244010218b0f64047101cb9fd424f34c58ad80cb1e4d8c376b5e",
+  "reports/evidence/fix03/par03_emu43.py": "355d95e0217a253d32a3b4c8f49bb0e22f80f0295032e0180ed2d5754744d794",
+  "reports/evidence/fix03/agent13_round3/scoring_emu_ext.py": "d32c6074b292367f895a18dd7420feee6d0abd1074da69580ccc0444e974e5b8"
+ },
+ "exe_wrap_sites": [
+  {
+   "function": "GetCumulativeXPTable",
+   "va": "0x144e0a7b0",
+   "ops": [
+    "0x144e0a828 add edi,ecx (int32 wrap)",
+    "0x144e0a84e mov [rax+rcx*4],edi (dword store)"
+   ],
+   "fix": "accumulator s32 each row"
+  },
+  {
+   "function": "CalcLevelForXP",
+   "va": "0x144e07fb0",
+   "ops": [
+    "0x144e080c3 add esi,eax (int32 wrap)",
+    "0x144e080c5 cmp dword [rsp+0x88],esi; jl signed 32-bit"
+   ],
+   "fix": "xp s32 + accumulator s32"
+  },
+  {
+   "function": "GetDifficultyPreview",
+   "va": "0x144e0abb0",
+   "ops": [
+    "0x144e0acc6 sub edx,ecx; 0x144e0accb cmovs 0 (AlcoholMax bonus)",
+    "0x144e0acce sub eax,[r8+0x1c]; 0x144e0acd5 cmovs (LP bonus)",
+    "0x144e0acde sub eax,[r8+0x14]; 0x144e0ace2 cmovs (Trick bonus)",
+    "0x144e0acf1 sub ecx,eax; 0x144e0acf3 cmovs (Hand bonus)"
+   ],
+   "fix": "max(0, s32(a-b)) for out[8..11]"
+  },
+  {
+   "function": "AddBattleXP",
+   "va": "0x144e05570",
+   "ops": [
+    "0x144e05691 sub eax,ebx; 0x144e05693 cmovs 0",
+    "0x144e05697 add eax,r8d (int32 wrap)",
+    "0x144e0569a cmp/cmovl signed min new_max_lp",
+    "0x144e056a2 test/cmovg floor 0"
+   ],
+   "fix": "gain=max(0,s32(new_max-old_max)); lp=s32(old_lp+gain); min(lp,new_max); max(lp,0)"
+  }
+ ],
+ "fuzz": {
+  "seed": 20270101,
+  "cases": 632,
+  "vectors": 580,
+  "pre_fix": {
+   "model_sha256": "6cd5664296fea3a5d3b5a02ba162217d958420434b0ce9bb03c3df6607160081",
+   "summary": {
+    "MATCH": 630,
+    "MISMATCH": 2
+   },
+   "mismatch_ids": [
+    "A13R3_cumulative_012",
+    "A13R3_preview_032"
+   ]
+  },
+  "post_fix": {
+   "model_sha256": "0dc5ea197ecb6a7e8e04917ba07cb7189ea619b67783a409e2999be121ce6511",
+   "summary": {
+    "MATCH": 632
+   },
+   "mismatch_ids": []
+  }
+ },
+ "targeted_boundary": {
+  "counts": {
+   "cumulative": 162,
+   "calc_level": 490,
+   "preview": 196,
+   "excess": 81,
+   "add_xp_lp": 125
+  },
+  "total_cases": 1054,
+  "pre_fix_mismatches": 177,
+  "pre_fix_by_group": {
+   "cumulative": 92,
+   "calc_level": 50,
+   "preview": 20,
+   "add_xp_lp": 15
+  },
+  "post_fix_mismatches": 0
+ },
+ "cpp_fuzz_cross_check": {
+  "vectors": 580,
+  "cpp_lines": 580,
+  "exact_json_matches": 579,
+  "double_equivalent_matches": 1,
+  "cpp_runner_errors": 0,
+  "real_mismatches": 0,
+  "difference_ids": [
+   "A13R3_victory_030"
+  ],
+  "difference_note": "A13R3_victory_030 intermediate int64 base > 2^53 serialized through JsonValue double; reward/pre_multiplier_reward (2147483647) match exe"
+ },
+ "adaptive_probe": {
+  "adapted_197": {
+   "MATCH": 197
+  },
+  "adapted_197_total": 197,
+  "adapted_model_sha256": "0dc5ea197ecb6a7e8e04917ba07cb7189ea619b67783a409e2999be121ce6511",
+  "adapted_vectors_sha256": "3df4a2a2fb585db27a084adda73b59541c6ab95deddc90718cbfde491e9c6c2f",
+  "extra_m5_m6": {
+   "total": 6,
+   "match": 6,
+   "mismatch": 0
+  }
+ },
+ "verification": {
+  "python_unittest_int32_wrap": "9/9 OK",
+  "cpp_dg_scoring_recovered_tests": "476/476 vectors matched; Overkill/int32 behavior checks 27/27 passed",
+  "cpp_dg_p16_agent47_scoring_facade_tests": "8/8 passed",
+  "cpp_dg_scoring_tests": "17/17 passed",
+  "p07_validate_exe": "476/476 vectors, dossier 30/30, constants 111/111, exe 88/88 + data 14/14, OVERALL PASS",
+  "p16_agent5_conformance": "self-reference 476/476; harness p07 476/476 + extra 72/72 PASS",
+  "fixtures_exe_diff": "pre-fix 10/10 mismatched; post-fix 10/10 exact MATCH"
+ },
+ "commands": [
+  "python -X utf8 tools/gameplay/p07_validate.py --emit-vectors",
+  "python -X utf8 tools/gameplay/p07_validate.py --exe",
+  "python -X utf8 -m unittest tests.gameplay.test_p07_scoring_int32_wrap -v",
+  "python -X utf8 reports/evidence/fix03/agent13_round3/fuzz_exe_diff.py --candidate <repo> --emu-dir <repo>/reports/evidence/fix03 --out ... --vectors-out ...",
+  "python -X utf8 reports/evidence/fix03/agent13_round3/targeted_probe.py --candidate <repo> --emu-dir <repo>/reports/evidence/fix03 --out ...",
+  "dg_p16_agent5_scoring_conformance.exe --vectors fuzz_vectors_final.json > cpp_outputs_final.jsonl",
+  "python -X utf8 reports/evidence/fix03/agent13_round3/compare_cpp_fuzz.py --candidate <repo> --vectors ... --cpp-outputs ... --fuzz-results ... --out ...",
+  "python -X utf8 tools/gameplay/p16_agent5_scoring_conformance.py --harness <build>/bin/dg_p16_agent5_scoring_conformance.exe --extra-vectors analysis/gameplay/p16_agent5_extra_vectors.json --self-reference",
+  "python -X utf8 reports/evidence/fix03/par03_probe43_fix03b.py",
+  "python -X utf8 reports/evidence/fix03/extra_m5_m6.py"
+ ],
+ "fixture_check": {
+  "pre_fix_mismatched": 10,
+  "pre_fix_total": 10,
+  "post_fix_mismatched": 0,
+  "post_fix_total": 10,
+  "logs": [
+   "verify_fixtures_prefix.out",
+   "verify_fixtures_final.out"
+  ]
+ }
+}

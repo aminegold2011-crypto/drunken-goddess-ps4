@@ -1,4 +1,4 @@
-// Vector adapter for the 474 committed p07 scoring vectors
+// Vector adapter for the 476 committed p07 scoring vectors
 // (analysis/gameplay/scoring_vectors.json).  Mirrors tools/gameplay/p07_vectors.py
 // runner semantics on top of the recovered C++ scoring runtime.
 #include "gameplay/scoring_vector_runner.h"

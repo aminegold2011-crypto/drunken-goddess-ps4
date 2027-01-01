@@ -193,12 +193,17 @@ class Probe:
             cases.append((label, {"difficulty": diff, "total_xp": total, "rule": ov}, emu, port))
         for label, inputs, emu, port in cases:
             note = ""
-            if label.startswith("hard_posinf") or label.startswith("hard_nan") or label.startswith("hard_neginf"):
-                note = ("exe 0x144e07f57 call qword ptr [rip+0x1aea9b3] via IAT 0x1468f2910 "
-                        "(CRT _finite): non-finite (+inf/NaN/-inf) takes je 0x144e07f69 to "
-                        "movss xmm6,1.0f (0x146926338); finite then comiss>=0 at 0x144e07f61")
+            if label.startswith("hard_posinf"):
+                note = ("exe 0x144e07f57 call qword [rip+0x1aea9b3] -> IAT 0x1468f2910 "
+                        "_finite: _finite(+inf)=0 -> je 0x144e07f69 loads 1.0f at 0x146926338; "
+                        "port f32_finite_nonneg_or_one also replaces +inf with 1.0f")
+            elif label.startswith("hard_nan") or label.startswith("hard_neginf"):
+                note = ("exe _finite(NaN/-inf)=0 -> fallback 1.0f; port f32_finite_nonneg_or_one -> 1.0f")
+            elif label.startswith("hard_negzero"):
+                note = ("exe _finite(-0.0)=1 then comiss/jae keeps -0.0; product floors to 0; "
+                        "port isfinite && >=0 keeps -0.0")
             elif label.startswith("difficulty_0x"):
-                note = "exe movzx ebx,dl (uint8 difficulty); port masks & 0xFF"
+                note = "exe reads uint8 difficulty (dl / r8b); port masks & 0xFF"
             self.add("effective_total_xp", label, inputs, emu, port, note=note)
 
     def probe_calc_level(self):
@@ -230,7 +235,7 @@ class Probe:
             st, _ = self.setup(rows=self.rows, rule=rule)
             emu = self.e.call("calc_level_for_xp", (st, xp, diff)) & 0xFFFFFFFF
             port = M.calc_level_for_xp(xp, diff, self.rows, rule)
-            note = "exe uses r8b (low byte) for difficulty; port masks & 0xFF" if diff > 1 else ""
+            note = "exe uses r8b (low byte) for difficulty; port uses full integer == 1" if diff > 1 else ""
             self.add("calc_level_for_xp", label, {"xp": xp, "difficulty": diff, "rule": ov}, emu, port, note=note)
         # rows null
         st, _ = self.setup(rows=None, table=False)
@@ -258,7 +263,7 @@ class Probe:
         port = M.get_cumulative_xp_table(rows, difficulty, rule)
         note = ""
         if difficulty > 1:
-            note = "exe reads r8b (low byte) for difficulty; port masks & 0xFF"
+            note = "exe reads r8b (low byte) for difficulty; port compares full integer == 1"
         if rows is not None and rows and rows[0]["XPToThisLevel"] != 0:
             note = (note + " " if note else "") + "row1 XP nonzero: both emit row1 sum as first element (no hardcoded 0 prefix)"
         self.add("get_cumulative_xp_table", label, {"difficulty": difficulty, "row_count": None if rows is None else len(rows)}, emu, port, note=note)
@@ -400,7 +405,7 @@ class Probe:
             if label.startswith("difficulty_0x"):
                 note = "exe truncates difficulty to r8b (low byte); port model masks & 0xFF"
             if label.startswith("posinf_mult"):
-                note = "non-finite XPMultiplier falls back to 1.0f at 0x144e07f57 (_finite via IAT 0x1468f2910) before preview math"
+                note = "+inf XPMultiplier: real _finite(+inf)=0 -> 1.0f fallback; effective_total_xp=total propagated into preview"
             self.add("get_difficulty_preview", label, {"difficulty": diff, "state": state_d, "rule": ov}, emu, port, note=note)
 
     def set_progress(self, p2b0=0, p248=0):

@@ -724,17 +724,18 @@ std::vector<long long> get_cumulative_xp_table(
 
 long long effective_total_xp(long long total_xp, long long difficulty,
                              const Rule* rule) {
-  // 0x144e07f17 movzx ebx, dl (uint8 difficulty). 0x144e07f57 call qword ptr
-  // [rip+0x1aea9b3] -> IAT 0x1468f2910 = CRT _finite: non-finite (+inf, NaN,
-  // -inf) falls through to movss xmm6, 1.0f (0x146926338). Finite values then
-  // hit 0x144e07f61 xorps xmm0,xmm0; comiss xmm6,xmm0; jae which keeps -0.0
-  // and replaces negatives with 1.0f.
+  // 0x144e07f17 movzx ebx, dl. 0x144e07f57 call qword ptr [rip+0x1aea9b3]
+  // -> IAT 0x1468f2910 = api-ms-win-crt-math-l1-1-0.dll!_finite(double(m));
+  // 0x144e07f5d test eax,eax; je 0x144e07f69 replaces non-finite values
+  // (+inf, -inf, NaN) with 1.0f (0x146926338). Otherwise 0x144e07f61 xorps
+  // xmm0,xmm0; comiss xmm6,xmm0; jae keeps finite values >= 0.0 (-0.0
+  // included); negative finite values fall through to 1.0f.
   const int diff = static_cast<int>(difficulty) & 0xFF;
   double m = 1.0;
   if (diff == 1 && rule != nullptr) m = rule->xp_multiplier();
   m = f32_finite_nonneg_or_one(m);
   const double raw = total_xp >= 0 ? static_cast<double>(total_xp) : 0.0;
-  const double prod = raw * m;  // double(raw) * cvtps2pd(m)
+  const double prod = raw * m;  // double(raw) * cvtps2pd(m); 0 * +inf = NaN
   // 0x144e07f91 roundpd floor; minsd(_, 2147483647.0) returns src on NaN and
   // caps +inf; maxsd(_, 0.0); cvttsd2si.
   if (std::isnan(prod) || std::isinf(prod) ||
@@ -1008,8 +1009,9 @@ int add_coin_helper(PlayerState& state, long long edx, const Rule* rule,
       event2("coin_changed_0x40", pair_num(old, new_coin)));
   if (old > 0 && new_coin == 0) {
     JsonValue::Object o;
-    // 0x144e128c6 mov r8d, 1 before AddSaveStat 0x144dd9de0 (COIN_ZERO FName).
     o["fname_va"] = jint(0x14793CBD8LL);
+    // 0x144e128c6 mov r8d,1 (AddSaveStat value); SetCoin wrapper
+    // 0x144e12810 also sets r8b=1.
     o["value"] = jint(1);
     state.events.push_back(event2("COIN_ZERO", jobj(std::move(o))));
   }
@@ -1149,7 +1151,8 @@ DrinkDeckBonus calc_drink_deck_bonus(const JsonValue& components, double mult_a,
       if (is_special != nullptr && !is_special->is_null()) {
         special_v = to_ll(is_special);
       }
-      // 0x144deceb6 cmp byte ptr [rsi+0x48], 0 tests only the low byte.
+      // 0x144deceb6 cmp byte ptr [rsi+0x48], 0: only the low 8 bits count
+      // (256/512/0x10000 -> 0, 257 -> 1).
       if ((special_v & 0xFF) != 0) ++special;
       counts[alc] += 1;
     }

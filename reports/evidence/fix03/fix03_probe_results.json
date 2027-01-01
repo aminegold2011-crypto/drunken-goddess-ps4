@@ -276,7 +276,7 @@
    "port_model": 37,
    "equal": true,
    "status": "MATCH",
-   "note": "exe 0x144e07f57 call qword ptr [rip+0x1aea9b3] via IAT 0x1468f2910 (CRT _finite): non-finite (+inf/NaN/-inf) takes je 0x144e07f69 to movss xmm6,1.0f (0x146926338); finite then comiss>=0 at 0x144e07f61"
+   "note": "exe _finite(NaN/-inf)=0 -> fallback 1.0f; port f32_finite_nonneg_or_one -> 1.0f"
   },
   {
    "group": "effective_total_xp",
@@ -294,7 +294,7 @@
    "port_model": 37,
    "equal": true,
    "status": "MATCH",
-   "note": "exe 0x144e07f57 call qword ptr [rip+0x1aea9b3] via IAT 0x1468f2910 (CRT _finite): non-finite (+inf/NaN/-inf) takes je 0x144e07f69 to movss xmm6,1.0f (0x146926338); finite then comiss>=0 at 0x144e07f61"
+   "note": "exe 0x144e07f57 call qword [rip+0x1aea9b3] -> IAT 0x1468f2910 _finite: _finite(+inf)=0 -> je 0x144e07f69 loads 1.0f at 0x146926338; port f32_finite_nonneg_or_one also replaces +inf with 1.0f"
   },
   {
    "group": "effective_total_xp",
@@ -312,7 +312,7 @@
    "port_model": 0,
    "equal": true,
    "status": "MATCH",
-   "note": "exe 0x144e07f57 call qword ptr [rip+0x1aea9b3] via IAT 0x1468f2910 (CRT _finite): non-finite (+inf/NaN/-inf) takes je 0x144e07f69 to movss xmm6,1.0f (0x146926338); finite then comiss>=0 at 0x144e07f61"
+   "note": "exe 0x144e07f57 call qword [rip+0x1aea9b3] -> IAT 0x1468f2910 _finite: _finite(+inf)=0 -> je 0x144e07f69 loads 1.0f at 0x146926338; port f32_finite_nonneg_or_one also replaces +inf with 1.0f"
   },
   {
    "group": "effective_total_xp",
@@ -330,7 +330,7 @@
    "port_model": 0,
    "equal": true,
    "status": "MATCH",
-   "note": "exe 0x144e07f57 call qword ptr [rip+0x1aea9b3] via IAT 0x1468f2910 (CRT _finite): non-finite (+inf/NaN/-inf) takes je 0x144e07f69 to movss xmm6,1.0f (0x146926338); finite then comiss>=0 at 0x144e07f61"
+   "note": "exe 0x144e07f57 call qword [rip+0x1aea9b3] -> IAT 0x1468f2910 _finite: _finite(+inf)=0 -> je 0x144e07f69 loads 1.0f at 0x146926338; port f32_finite_nonneg_or_one also replaces +inf with 1.0f"
   },
   {
    "group": "effective_total_xp",
@@ -348,7 +348,7 @@
    "port_model": 37,
    "equal": true,
    "status": "MATCH",
-   "note": "exe 0x144e07f57 call qword ptr [rip+0x1aea9b3] via IAT 0x1468f2910 (CRT _finite): non-finite (+inf/NaN/-inf) takes je 0x144e07f69 to movss xmm6,1.0f (0x146926338); finite then comiss>=0 at 0x144e07f61"
+   "note": "exe _finite(NaN/-inf)=0 -> fallback 1.0f; port f32_finite_nonneg_or_one -> 1.0f"
   },
   {
    "group": "effective_total_xp",
@@ -366,7 +366,7 @@
    "port_model": 0,
    "equal": true,
    "status": "MATCH",
-   "note": ""
+   "note": "exe _finite(-0.0)=1 then comiss/jae keeps -0.0; product floors to 0; port isfinite && >=0 keeps -0.0"
   },
   {
    "group": "effective_total_xp",
@@ -438,7 +438,7 @@
    "port_model": 55,
    "equal": true,
    "status": "MATCH",
-   "note": "exe movzx ebx,dl (uint8 difficulty); port masks & 0xFF"
+   "note": "exe reads uint8 difficulty (dl / r8b); port masks & 0xFF"
   },
   {
    "group": "effective_total_xp",
@@ -456,7 +456,7 @@
    "port_model": 37,
    "equal": true,
    "status": "MATCH",
-   "note": "exe movzx ebx,dl (uint8 difficulty); port masks & 0xFF"
+   "note": "exe reads uint8 difficulty (dl / r8b); port masks & 0xFF"
   },
   {
    "group": "effective_total_xp",
@@ -474,7 +474,7 @@
    "port_model": 55,
    "equal": true,
    "status": "MATCH",
-   "note": "exe movzx ebx,dl (uint8 difficulty); port masks & 0xFF"
+   "note": "exe reads uint8 difficulty (dl / r8b); port masks & 0xFF"
   },
   {
    "group": "effective_total_xp",
@@ -492,7 +492,7 @@
    "port_model": 37,
    "equal": true,
    "status": "MATCH",
-   "note": "exe movzx ebx,dl (uint8 difficulty); port masks & 0xFF"
+   "note": "exe reads uint8 difficulty (dl / r8b); port masks & 0xFF"
   },
   {
    "group": "effective_total_xp",
@@ -510,7 +510,7 @@
    "port_model": 0,
    "equal": true,
    "status": "MATCH",
-   "note": "exe 0x144e07f57 call qword ptr [rip+0x1aea9b3] via IAT 0x1468f2910 (CRT _finite): non-finite (+inf/NaN/-inf) takes je 0x144e07f69 to movss xmm6,1.0f (0x146926338); finite then comiss>=0 at 0x144e07f61"
+   "note": "exe _finite(NaN/-inf)=0 -> fallback 1.0f; port f32_finite_nonneg_or_one -> 1.0f"
   },
   {
    "group": "effective_total_xp",
@@ -528,7 +528,7 @@
    "port_model": 0,
    "equal": true,
    "status": "MATCH",
-   "note": "exe 0x144e07f57 call qword ptr [rip+0x1aea9b3] via IAT 0x1468f2910 (CRT _finite): non-finite (+inf/NaN/-inf) takes je 0x144e07f69 to movss xmm6,1.0f (0x146926338); finite then comiss>=0 at 0x144e07f61"
+   "note": "exe _finite(NaN/-inf)=0 -> fallback 1.0f; port f32_finite_nonneg_or_one -> 1.0f"
   },
   {
    "group": "effective_total_xp",
@@ -546,7 +546,7 @@
    "port_model": 0,
    "equal": true,
    "status": "MATCH",
-   "note": "exe 0x144e07f57 call qword ptr [rip+0x1aea9b3] via IAT 0x1468f2910 (CRT _finite): non-finite (+inf/NaN/-inf) takes je 0x144e07f69 to movss xmm6,1.0f (0x146926338); finite then comiss>=0 at 0x144e07f61"
+   "note": "exe _finite(NaN/-inf)=0 -> fallback 1.0f; port f32_finite_nonneg_or_one -> 1.0f"
   },
   {
    "group": "effective_total_xp",
@@ -564,7 +564,7 @@
    "port_model": 0,
    "equal": true,
    "status": "MATCH",
-   "note": ""
+   "note": "exe _finite(-0.0)=1 then comiss/jae keeps -0.0; product floors to 0; port isfinite && >=0 keeps -0.0"
   },
   {
    "group": "effective_total_xp",
@@ -596,7 +596,7 @@
    "port_model": 0,
    "equal": true,
    "status": "MATCH",
-   "note": "exe 0x144e07f57 call qword ptr [rip+0x1aea9b3] via IAT 0x1468f2910 (CRT _finite): non-finite (+inf/NaN/-inf) takes je 0x144e07f69 to movss xmm6,1.0f (0x146926338); finite then comiss>=0 at 0x144e07f61"
+   "note": "exe _finite(NaN/-inf)=0 -> fallback 1.0f; port f32_finite_nonneg_or_one -> 1.0f"
   },
   {
    "group": "calc_level_for_xp",
@@ -892,7 +892,7 @@
    "port_model": 2,
    "equal": true,
    "status": "MATCH",
-   "note": "exe uses r8b (low byte) for difficulty; port masks & 0xFF"
+   "note": "exe uses r8b (low byte) for difficulty; port uses full integer == 1"
   },
   {
    "group": "calc_level_for_xp",
@@ -906,7 +906,7 @@
    "port_model": 1,
    "equal": true,
    "status": "MATCH",
-   "note": "exe uses r8b (low byte) for difficulty; port masks & 0xFF"
+   "note": "exe uses r8b (low byte) for difficulty; port uses full integer == 1"
   },
   {
    "group": "calc_level_for_xp",
@@ -920,7 +920,7 @@
    "port_model": 2,
    "equal": true,
    "status": "MATCH",
-   "note": "exe uses r8b (low byte) for difficulty; port masks & 0xFF"
+   "note": "exe uses r8b (low byte) for difficulty; port uses full integer == 1"
   },
   {
    "group": "calc_level_for_xp",
@@ -934,7 +934,7 @@
    "port_model": 2,
    "equal": true,
    "status": "MATCH",
-   "note": "exe uses r8b (low byte) for difficulty; port masks & 0xFF"
+   "note": "exe uses r8b (low byte) for difficulty; port uses full integer == 1"
   },
   {
    "group": "calc_level_for_xp",
@@ -948,7 +948,7 @@
    "port_model": 2,
    "equal": true,
    "status": "MATCH",
-   "note": "exe uses r8b (low byte) for difficulty; port masks & 0xFF"
+   "note": "exe uses r8b (low byte) for difficulty; port uses full integer == 1"
   },
   {
    "group": "calc_level_for_xp",
@@ -962,7 +962,7 @@
    "port_model": 2,
    "equal": true,
    "status": "MATCH",
-   "note": "exe uses r8b (low byte) for difficulty; port masks & 0xFF"
+   "note": "exe uses r8b (low byte) for difficulty; port uses full integer == 1"
   },
   {
    "group": "calc_level_for_xp",
@@ -1178,7 +1178,7 @@
    ],
    "equal": true,
    "status": "MATCH",
-   "note": "exe reads r8b (low byte) for difficulty; port masks & 0xFF"
+   "note": "exe reads r8b (low byte) for difficulty; port compares full integer == 1"
   },
   {
    "group": "get_cumulative_xp_table",
@@ -1381,7 +1381,7 @@
    ],
    "equal": true,
    "status": "MATCH",
-   "note": "exe reads r8b (low byte) for difficulty; port masks & 0xFF"
+   "note": "exe reads r8b (low byte) for difficulty; port compares full integer == 1"
   },
   {
    "group": "get_cumulative_xp_table",
@@ -1436,7 +1436,7 @@
    ],
    "equal": true,
    "status": "MATCH",
-   "note": "exe reads r8b (low byte) for difficulty; port masks & 0xFF"
+   "note": "exe reads r8b (low byte) for difficulty; port compares full integer == 1"
   },
   {
    "group": "get_cumulative_xp_table",
@@ -1491,7 +1491,7 @@
    ],
    "equal": true,
    "status": "MATCH",
-   "note": "exe reads r8b (low byte) for difficulty; port masks & 0xFF"
+   "note": "exe reads r8b (low byte) for difficulty; port compares full integer == 1"
   },
   {
    "group": "get_cumulative_xp_table",
@@ -1546,7 +1546,7 @@
    ],
    "equal": true,
    "status": "MATCH",
-   "note": "exe reads r8b (low byte) for difficulty; port masks & 0xFF"
+   "note": "exe reads r8b (low byte) for difficulty; port compares full integer == 1"
   },
   {
    "group": "get_cumulative_xp_table",
@@ -2445,7 +2445,7 @@
    ],
    "equal": true,
    "status": "MATCH",
-   "note": "non-finite XPMultiplier falls back to 1.0f at 0x144e07f57 (_finite via IAT 0x1468f2910) before preview math"
+   "note": "+inf XPMultiplier: real _finite(+inf)=0 -> 1.0f fallback; effective_total_xp=total propagated into preview"
   },
   {
    "group": "get_difficulty_preview",
@@ -2493,7 +2493,7 @@
    ],
    "equal": true,
    "status": "MATCH",
-   "note": "non-finite XPMultiplier falls back to 1.0f at 0x144e07f57 (_finite via IAT 0x1468f2910) before preview math"
+   "note": "+inf XPMultiplier: real _finite(+inf)=0 -> 1.0f fallback; effective_total_xp=total propagated into preview"
   },
   {
    "group": "get_difficulty_preview",
@@ -2541,7 +2541,7 @@
    ],
    "equal": true,
    "status": "MATCH",
-   "note": "non-finite XPMultiplier falls back to 1.0f at 0x144e07f57 (_finite via IAT 0x1468f2910) before preview math"
+   "note": "+inf XPMultiplier: real _finite(+inf)=0 -> 1.0f fallback; effective_total_xp=total propagated into preview"
   },
   {
    "group": "get_difficulty_preview",

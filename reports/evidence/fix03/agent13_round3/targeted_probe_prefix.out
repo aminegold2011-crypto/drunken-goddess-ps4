@@ -1,0 +1,59 @@
+COUNTS {'cumulative': 162, 'calc_level': 490, 'preview': 196, 'excess': 81, 'add_xp_lp': 125}
+MISMATCHES 177
+BY GROUP Counter({'cumulative': 92, 'calc_level': 50, 'preview': 20, 'add_xp_lp': 15})
+CANDIDATE C:\dgps4-a13\work\r3_owner
+EMU_DIR C:\dgps4-a13\work\r3_owner\reports\evidence\fix03
+--- calc_level cl_-2147483648_-2147483648_0_-2147483648 {"a": -2147483648, "b": -2147483648, "diff": 0, "xp": -2147483648}
+ exe: 1
+ port: 2
+--- calc_level cl_-2147483648_-2147483648_0_-1 {"a": -2147483648, "b": -2147483648, "diff": 0, "xp": -1}
+ exe: 1
+ port: 2
+--- calc_level cl_-2147483648_-2147483648_1_-2147483648 {"a": -2147483648, "b": -2147483648, "diff": 1, "xp": -2147483648}
+ exe: 1
+ port: 2
+--- calc_level cl_-2147483648_-2147483648_1_-1 {"a": -2147483648, "b": -2147483648, "diff": 1, "xp": -1}
+ exe: 1
+ port: 2
+--- calc_level cl_-2147483648_-1000000000_0_-2147483648 {"a": -2147483648, "b": -1000000000, "diff": 0, "xp": -2147483648}
+ exe: 1
+ port: 2
+--- calc_level cl_-2147483648_-1000000000_0_-1 {"a": -2147483648, "b": -1000000000, "diff": 0, "xp": -1}
+ exe: 1
+ port: 2
+--- preview pv_LP_-2147483648_0 {"field": "LP", "a": -2147483648, "b": 0}
+ exe: [2, 2, 2000, 0, 10, 0, 0, 0, 0, 0, 0, 0]
+ port: [2, 2, 2000, 0, 10, 0, 0, 0, 0, 2147483648, 0, 0]
+--- preview pv_LP_-2147483648_1 {"field": "LP", "a": -2147483648, "b": 1}
+ exe: [2, 2, 2000, 0, 10, 1, 0, 0, 0, 0, 0, 0]
+ port: [2, 2, 2000, 0, 10, 1, 0, 0, 0, 2147483649, 0, 0]
+--- preview pv_LP_-2147483648_1000000000 {"field": "LP", "a": -2147483648, "b": 1000000000}
+ exe: [2, 2, 2000, 0, 10, 1000000000, 0, 0, 0, 0, 0, 0]
+ port: [2, 2, 2000, 0, 10, 1000000000, 0, 0, 0, 3147483648, 0, 0]
+--- preview pv_LP_-2147483648_2147483647 {"field": "LP", "a": -2147483648, "b": 2147483647}
+ exe: [2, 2, 2000, 0, 10, 2147483647, 0, 0, 0, 0, 0, 0]
+ port: [2, 2, 2000, 0, 10, 2147483647, 0, 0, 0, 4294967295, 0, 0]
+--- preview pv_LP_-1000000000_2147483647 {"field": "LP", "a": -1000000000, "b": 2147483647}
+ exe: [2, 2, 2000, 0, 10, 2147483647, 0, 0, 0, 0, 0, 0]
+ port: [2, 2, 2000, 0, 10, 2147483647, 0, 0, 0, 3147483647, 0, 0]
+--- preview pv_LP_-1_2147483647 {"field": "LP", "a": -1, "b": 2147483647}
+ exe: [2, 2, 2000, 0, 10, 2147483647, 0, 0, 0, 0, 0, 0]
+ port: [2, 2, 2000, 0, 10, 2147483647, 0, 0, 0, 2147483648, 0, 0]
+--- add_xp_lp xp_-2147483648_-2147483648_1 {"old_lp": -2147483648, "old_max": -2147483648, "new_max": 1}
+ exe: {"state": {"total_xp": 2000, "level": 2, "coin": 300, "lp": 0, "max_lp": 1, "alcohol_max": 10, "trick_count": 0, "hand_limit": 0, "soul_capacity": 1, "soul_variety": 7, "difficulty": 0, "current_game_level": 1, "run_alcohol_consumed": 0, "broadcast_flag": 1, "cached_alcohol_flag": 1, "cached_alcohol": 0, "alcohol_max_base": 0}, "seq": ["0x158", "0xc0", "0x148"]}
+ port: {"state": {"total_xp": 2000, "level": 2, "coin": 300, "lp": 1, "max_lp": 1, "alcohol_max": 10, "trick_count": 0, "hand_limit": 0, "soul_capacity": 1, "soul_variety": 7, "difficulty": 0, "current_game_level": 1, "run_alcohol_consumed": 0, "broadcast_flag": 1, "cached_alcohol_flag": 1, "cached_alcohol": 0, "alcohol_max_base": 0}, "seq": ["0x158", "0xc0", "0x148"]}
+--- add_xp_lp xp_-2147483648_-2147483648_2147483647 {"old_lp": -2147483648, "old_max": -2147483648, "new_max": 2147483647}
+ exe: {"state": {"total_xp": 2000, "level": 2, "coin": 300, "lp": 0, "max_lp": 2147483647, "alcohol_max": 10, "trick_count": 0, "hand_limit": 0, "soul_capacity": 1, "soul_variety": 7, "difficulty": 0, "current_game_level": 1, "run_alcohol_consumed": 0, "broadcast_flag": 1, "cached_alcohol_flag": 1, "cached_alcohol": 0, "alcohol_max_base": 0}, "seq": ["0x158", "0xc0", "0x148"]}
+ port: {"state": {"total_xp": 2000, "level": 2, "coin": 300, "lp": 2147483647, "max_lp": 2147483647, "alcohol_max": 10, "trick_count": 0, "hand_limit": 0, "soul_capacity": 1, "soul_variety": 7, "difficulty": 0, "current_game_level": 1, "run_alcohol_consumed": 0, "broadcast_flag": 1, "cached_alcohol_flag": 1, "cached_alcohol": 0, "alcohol_max_base": 0}, "seq": ["0x158", "0xc0", "0x148"]}
+--- add_xp_lp xp_-1_-2147483648_1 {"old_lp": -1, "old_max": -2147483648, "new_max": 1}
+ exe: {"state": {"total_xp": 2000, "level": 2, "coin": 300, "lp": 0, "max_lp": 1, "alcohol_max": 10, "trick_count": 0, "hand_limit": 0, "soul_capacity": 1, "soul_variety": 7, "difficulty": 0, "current_game_level": 1, "run_alcohol_consumed": 0, "broadcast_flag": 1, "cached_alcohol_flag": 1, "cached_alcohol": 0, "alcohol_max_base": 0}, "seq": ["0x158", "0xc0", "0x148"]}
+ port: {"state": {"total_xp": 2000, "level": 2, "coin": 300, "lp": 1, "max_lp": 1, "alcohol_max": 10, "trick_count": 0, "hand_limit": 0, "soul_capacity": 1, "soul_variety": 7, "difficulty": 0, "current_game_level": 1, "run_alcohol_consumed": 0, "broadcast_flag": 1, "cached_alcohol_flag": 1, "cached_alcohol": 0, "alcohol_max_base": 0}, "seq": ["0x158", "0xc0", "0x148"]}
+--- add_xp_lp xp_-1_-2147483648_2147483647 {"old_lp": -1, "old_max": -2147483648, "new_max": 2147483647}
+ exe: {"state": {"total_xp": 2000, "level": 2, "coin": 300, "lp": 0, "max_lp": 2147483647, "alcohol_max": 10, "trick_count": 0, "hand_limit": 0, "soul_capacity": 1, "soul_variety": 7, "difficulty": 0, "current_game_level": 1, "run_alcohol_consumed": 0, "broadcast_flag": 1, "cached_alcohol_flag": 1, "cached_alcohol": 0, "alcohol_max_base": 0}, "seq": ["0x158", "0xc0", "0x148"]}
+ port: {"state": {"total_xp": 2000, "level": 2, "coin": 300, "lp": 2147483647, "max_lp": 2147483647, "alcohol_max": 10, "trick_count": 0, "hand_limit": 0, "soul_capacity": 1, "soul_variety": 7, "difficulty": 0, "current_game_level": 1, "run_alcohol_consumed": 0, "broadcast_flag": 1, "cached_alcohol_flag": 1, "cached_alcohol": 0, "alcohol_max_base": 0}, "seq": ["0x158", "0xc0", "0x148"]}
+--- add_xp_lp xp_-1_-1_2147483647 {"old_lp": -1, "old_max": -1, "new_max": 2147483647}
+ exe: {"state": {"total_xp": 2000, "level": 2, "coin": 300, "lp": 0, "max_lp": 2147483647, "alcohol_max": 10, "trick_count": 0, "hand_limit": 0, "soul_capacity": 1, "soul_variety": 7, "difficulty": 0, "current_game_level": 1, "run_alcohol_consumed": 0, "broadcast_flag": 1, "cached_alcohol_flag": 1, "cached_alcohol": 0, "alcohol_max_base": 0}, "seq": ["0x158", "0xc0", "0x148"]}
+ port: {"state": {"total_xp": 2000, "level": 2, "coin": 300, "lp": 2147483647, "max_lp": 2147483647, "alcohol_max": 10, "trick_count": 0, "hand_limit": 0, "soul_capacity": 1, "soul_variety": 7, "difficulty": 0, "current_game_level": 1, "run_alcohol_consumed": 0, "broadcast_flag": 1, "cached_alcohol_flag": 1, "cached_alcohol": 0, "alcohol_max_base": 0}, "seq": ["0x158", "0xc0", "0x148"]}
+--- add_xp_lp xp_0_-2147483648_1 {"old_lp": 0, "old_max": -2147483648, "new_max": 1}
+ exe: {"state": {"total_xp": 2000, "level": 2, "coin": 300, "lp": 0, "max_lp": 1, "alcohol_max": 10, "trick_count": 0, "hand_limit": 0, "soul_capacity": 1, "soul_variety": 7, "difficulty": 0, "current_game_level": 1, "run_alcohol_consumed": 0, "broadcast_flag": 1, "cached_alcohol_flag": 1, "cached_alcohol": 0, "alcohol_max_base": 0}, "seq": ["0x158", "0x148"]}
+ port: {"state": {"total_xp": 2000, "level": 2, "coin": 300, "lp": 1, "max_lp": 1, "alcohol_max": 10, "trick_count": 0, "hand_limit": 0, "soul_capacity": 1, "soul_variety": 7, "difficulty": 0, "current_game_level": 1, "run_alcohol_consumed": 0, "broadcast_flag": 1, "cached_alcohol_flag": 1, "cached_alcohol": 0, "alcohol_max_base": 0}, "seq": ["0x158", "0xc0", "0x148"]}

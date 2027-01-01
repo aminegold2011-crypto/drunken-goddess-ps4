@@ -38,7 +38,13 @@ M3_early_amount0_run8: run=0 flag=1 events=[["one_shot_flag_broadcast",true]]
 M3_posinf_hard: total=47 eff=47 level=2 events=[["effective_xp_changed",47],["one_shot_flag_broadcast",true],["level_changed",[1,2]]]
 M3_difficulty_0x101_xp30: total=30 level=1 events=[["effective_xp_changed",30],["one_shot_flag_broadcast",true]]
 M3_xp50_flag1_f1ec0_base5: f1e8=21 events=[["effective_xp_changed",50],["cached_alcohol_changed",[0,21]],["level_changed",[1,2]]]
-M5_coin_zero: coin=0 ret=0 events=[["coin_changed_0x40",[100,0]],["COIN_ZERO",{"fname_va":5495835608,"value":1}],["one_shot_flag_broadcast",true]]
-M6_deck_special_255: sum=30 special=1 same=1 bonus=35
-M6_deck_special_256: sum=30 special=0 same=1 bonus=30
-M6_deck_special_257: sum=30 special=1 same=1 bonus=35
+M5_add_50_to_0_flag1: coin=0 flag=1 events=[["coin_changed_0x40",[50,0]],["COIN_ZERO",{"fname_va":5495835608,"value":1}]]
+M5_add_100_to_0_gain_false_flag0: coin=0 flag=1 events=[["coin_changed_0x40",[100,0]],["COIN_ZERO",{"fname_va":5495835608,"value":1}],["one_shot_flag_broadcast",true]]
+M5_set_300_to_0_flag1: coin=0 events=[["coin_changed_0x40",[300,0]],["COIN_ZERO",{"fname_va":5495835608,"value":1}]]
+M6_deck_raw0: sum=30 special=0 same=1 bonus=30
+M6_deck_raw1: sum=30 special=1 same=1 bonus=35
+M6_deck_raw256_byte0: sum=30 special=0 same=1 bonus=30
+M6_deck_raw257_byte1: sum=30 special=1 same=1 bonus=35
+M6_deck_raw512_byte0: sum=30 special=0 same=1 bonus=30
+M6_deck_rawneg1_byte255: sum=30 special=1 same=1 bonus=35
+M6_deck_raw65537_byte1: sum=30 special=1 same=1 bonus=35

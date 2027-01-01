@@ -1,0 +1,36 @@
+{
+ "agent": "agent-13",
+ "task": "fix03 round-3 C++ recovered runtime cross-check on fuzz vectors",
+ "vectors": 580,
+ "cpp_lines": 580,
+ "exact_json_matches": 579,
+ "double_equivalent_matches": 1,
+ "cpp_runner_errors": 0,
+ "real_mismatches": 0,
+ "errors": [],
+ "mismatches": [],
+ "differences": [
+  {
+   "id": "A13R3_victory_030",
+   "runner": "calc_victory_coin_reward",
+   "kind": "int64_json_double_rounding_only",
+   "python": {
+    "multiplier": 2147483647,
+    "alcohol_sum": 2147483546,
+    "base": 4611685797236572262,
+    "overkill": false,
+    "pre_multiplier_reward": 2147483647,
+    "reward": 2147483647
+   },
+   "cpp": {
+    "alcohol_sum": 2147483546,
+    "base": 4.611685797236572e+18,
+    "multiplier": 2147483647,
+    "overkill": false,
+    "pre_multiplier_reward": 2147483647,
+    "reward": 2147483647
+   },
+   "fuzz_exe": 2147483647
+  }
+ ]
+}

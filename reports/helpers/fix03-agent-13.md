@@ -414,3 +414,262 @@ All builds on this RDP: CMake 3.31/Ninja + `C:/mingw64/bin/g++.exe` 14.2.0 Relea
 * My helper branch `agent-13/help-fix03` carries the exe-verified repaired
   `p16_agent5_extra_vectors.json` (same blob as `8a4bf131`) plus round-2 evidence;
   it can be merged or ignored since the owner already has the identical file.
+
+## Round 3 - exe differential fuzz finds and fixes four int32 wrap mismatches
+
+### Summary (round 3)
+
+Owner head `0aafad13` (`origin/agent-37/fix03`) was independently re-verified on
+this RDP (adapted 197/197 MATCH, `p07_validate --exe` PASS, 476/476 C++ vectors,
+8/8 facade, 17/17 legacy, 6/6 extra M5/M6), then tested with a NEW deterministic
+randomized + boundary differential fuzz against the original shipping exe. The
+fuzz and a targeted int32-boundary probe found **real exe-vs-port mismatches at
+four int32-overflow sites**, all present in the unmodified owner head
+(`tools/gameplay/p07_scoring_model.py` sha256
+`6cd5664296fea3a5d3b5a02ba162217d958420434b0ce9bb03c3df6607160081`, model run
+from a fresh detached worktree at `0aafad13`):
+
+* `GetCumulativeXPTable` prefix-sum accumulator wraps at 32 bits.
+* `CalcLevelForXP` accumulator and stored `xp` compare are signed int32.
+* `GetDifficultyPreview` bonus deltas are 32-bit `sub` + `cmovs`, i.e. wrap first,
+  then clamp negatives to 0 (not a 64-bit subtraction).
+* `AddBattleXP` level-up LP update (`old_lp + max(0, new_max_lp - old_max_lp)`,
+  signed min with `new_max_lp`, floor 0) is int32 wrap-then-clamp.
+
+I merged owner head `0aafad13` into `agent-13/help-fix03` and fixed all four
+sites in the Python model and C++ recovered runtime with exe-disassembly backing,
+added exe-recorded regression tests, and re-ran every check. No committed vector
+expected value was changed to match the port; `analysis/gameplay/scoring_vectors.json`
+was regenerated with `--emit-vectors` and differs from owner only in
+`model_sha256` (476/476 outputs identical). Against owner head the helper branch
+now differs only in the two source files, two test files, the model hash pin, this
+report, and `reports/evidence/fix03/agent13_round3/`.
+
+| Check (round 3) | Pre-fix (owner `0aafad13`) | Post-fix (helper branch) |
+| --- | --- | --- |
+| New randomized/boundary fuzz (632 cases, seed 20270101, 15 groups) | 630 MATCH / 2 MISMATCH | **632 MATCH / 0 MISMATCH** |
+| Targeted int32 boundary probe (1054 cases) | 177 MISMATCH (cum 92, calc 50, preview 20, add_xp 15) | **0 MISMATCH** |
+| `verify_fixtures.py` exe-vs-model fixtures (10) | 10/10 mismatched fixtures | **10/10 MATCH** |
+| Adapted agent-43 probe (197 cases) | 197/197 MATCH | **197/197 MATCH** |
+| Extra M5/M6 probe (6 cases) | 6/6 MATCH | **6/6 MATCH** |
+| Python int32 regression unittest (new) | n/a | **9/9 OK** |
+| `dg_scoring_recovered_tests` | 476/476 + behavior 19/19 | **476/476 + behavior 27/27** |
+| `dg_p16_agent47_scoring_facade_tests` / `dg_scoring_tests` | 8/8 / 17/17 | **8/8 / 17/17** |
+| `p07_validate.py --exe` | PASS 476/476 | **PASS 476/476**, dossier 30/30, constants 111/111, exe 88/88 + data 14/14 |
+| p16 agent-5 conformance (`--self-reference --extra-vectors`) | PASS 476/476 + 72/72 | **PASS 476/476 + 72/72** |
+| C++ runner on 580 fuzz vectors vs Python runner | n/a | **579 exact JSON + 1 double-rounding-only, 0 real mismatch** |
+
+### Findings (round 3)
+
+Exe under test: `C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`
+sha256 `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`
+(151,393,064 B, image base `0x140000000`). Full disassembly dumps are in
+`reports/evidence/fix03/agent13_round3/disasm_{cumulative,calc_level,preview,add_xp}.txt`.
+
+1. **`GetCumulativeXPTable` `0x144e0a7b0`** - `0x144e0a828 add edi, ecx`
+   accumulates in 32 bits and `0x144e0a84e mov dword ptr [rax+rcx*4], edi`
+   stores the wrapped dword. Owner model accumulated in unbounded Python/int64.
+   Targeted example (`cum_-2147483648_-2147483648_0`): exe
+   `[-2147483648, 0, -2147483648]` vs owner port
+   `[-2147483648, -4294967296, -6442450944]`.
+2. **`CalcLevelForXP` `0x144e07fb0`** - `0x144e080c3 add esi, eax` wraps the
+   prefix accumulator in 32 bits; `0x144e080c5 cmp dword ptr [rsp+0x88], esi;
+   jl` is a signed 32-bit compare against the stored `xp` argument. Examples:
+   rows `[INT_MIN, -1]`, `xp=-1` -> exe level 1 vs owner 2; rows `[1, INT_MAX]`,
+   `xp=1` -> exe level 2 vs owner 1.
+3. **`GetDifficultyPreview` `0x144e0abb0`** - the four bonus deltas use 32-bit
+   `sub` followed by `cmovs` with 0:
+   `0x144e0acc6 sub edx, ecx; 0x144e0accb cmovs` (AlcoholMax out[8]),
+   `0x144e0acce sub eax,[r8+0x1c]; 0x144e0acd5 cmovs` (LP out[9]),
+   `0x144e0acde sub eax,[r8+0x14]; 0x144e0ace2 cmovs` (Trick out[10]),
+   `0x144e0acf1 sub ecx, eax; 0x144e0acf3 cmovs` (Hand out[11]).
+   So the exact semantic is `max(0, s32(a - b))`: wrap to signed int32 first,
+   then replace negative sign-bit results with 0. Examples: preview LP row2=0,
+   row1=`INT_MIN` -> exe out[9]=0 vs owner 2147483648; row2=`INT_MIN`,
+   row1=1 -> exe out[9]=2147483647 vs owner 0; same wrap for TrickCount
+   out[10].
+4. **`AddBattleXP` `0x144e05570` LP update** - after `ApplyLevelRow`, with
+   `edx = new_max_lp` (row.LP), `ebx = old_max_lp`, `r8d = old_lp`:
+   `0x144e05691 sub eax, ebx; 0x144e05693 cmovs eax, 0` (gain),
+   `0x144e05697 add eax, r8d` (int32 wrap),
+   `0x144e0569a cmp eax, edx; cmovl edx, eax` (signed min with `new_max_lp`),
+   `0x144e056a2 test edx, edx; cmovg edx, 0` (floor 0).
+   Formula: `lp = max(0, min_signed(new_max_lp, s32(old_lp + max(0, s32(new_max_lp - old_max_lp)))))`.
+   Examples: `old_lp=INT_MIN, old_max=INT_MIN, new_max=1` -> exe `lp=0` vs
+   owner 1; `old_lp=INT_MAX, old_max=0, new_max=1` -> exe `lp=0` vs owner 1.
+   The `+0xc0` LP event sequence matches exe once `lp` is fixed (previously 15
+   combos also had extra/missing `+0xc0` events).
+
+The randomized fuzz also exposed an **emulator fixture gap only** (not a scoring
+mismatch): `par03_emu43.py` leaves VCRUNTIME/ucrt import slots as raw PE
+import-by-name RVAs (`0x862ae74` etc.). `CalcDrinkDeckBonus` grows a `TSet` and
+calls `memmove`/`memset` through them when >3 alcohols are played.
+`reports/evidence/fix03/agent13_round3/scoring_emu_ext.py` subclasses `Emu43`
+and wires IAT slots `0x1468f2448` memmove, `0x1468f24a8` memcpy, `0x1468f2450`
+memset, `0x1468f2488` memcmp, `0x1468f2820` malloc, `0x1468f2858` calloc,
+`0x1468f2830` realloc, `0x1468f2818` free; the original exe function bodies run
+unmodified. Fuzz group breakdown: 632 cases = effective 56, calc_level 52,
+cumulative 36, preview 44, get_difficulty 28, apply_level_row 52, add_battle_xp
+52, add_coin_helper 52, set_coin 32, add_coin 32, excess 24, overkill 40,
+coin_mult 44, victory 44, deck 44. Pre-fix mismatch IDs:
+`A13R3_cumulative_012` and `A13R3_preview_032`.
+Targeted probe counts: cumulative 162, calc_level 490, preview 196, excess 81,
+add_xp_lp 125 (1054 total); pre-fix 177 mismatches by group: cumulative 92,
+calc_level 50, preview 20, add_xp_lp 15; `excess` 81/81 and `apply_level_row`
+0 mismatches both before and after.
+
+### Changes (round 3)
+
+* `tools/gameplay/p07_scoring_model.py` (sha256 `0dc5ea197ecb...`):
+  `get_cumulative_xp_table` uses `acc = s32(acc + s32(inc))`;
+  `calc_level_for_xp` casts `xp = s32(int(xp))` and uses `acc = s32(acc + s32(inc))`;
+  `add_battle_xp` uses the exe int32 gain/wrap/signed-min/floor sequence;
+  `get_difficulty_preview` computes out[8..11] as `max(0, s32(a - b))`.
+* `src/gameplay/scoring_recovered.cpp` (sha256 `d08d32bafd36...`): matching
+  fixes using the existing `s32()` helper for all four functions.
+* `tests/gameplay/test_p07_scoring_int32_wrap.py` (new, 9 unittest cases with
+  exe-recorded expected values; standalone, no exe/Unicorn needed at test time).
+* `tests/gameplay/test_scoring_recovered_vectors.cpp`: added 8 direct C++
+  behavior checks for the same wrap cases (behavior checks 19 -> 27, committed
+  476-vector corpus unchanged).
+* `analysis/gameplay/scoring_vectors.json`: regenerated by
+  `python tools\gameplay\p07_validate.py --emit-vectors`; only `model_sha256`
+  changed (`6cd56642...` -> `3df4a2a2...` is the file hash; model hash line is
+  `0dc5ea197ecb...`); 476 vectors and expected values unchanged. Owner's
+  `p07_vectors.py`, dossier/docs, `p16_agent5_extra_vectors.json`, and shared
+  evidence were kept at `0aafad13` to avoid vector-ID drift (owner uses
+  `H8_U09_014/015_*_lowbyte0/1`, helper's older branch had a duplicate two-vector
+  naming variant that I dropped in the merge resolution).
+* Evidence directory `reports/evidence/fix03/agent13_round3/` (2.1 MB derived
+  data, no original game binaries): `fuzz_exe_diff.py`, `scoring_emu_ext.py`,
+  `targeted_probe.py`, `verify_fixtures.py`, `compare_cpp_fuzz.py`,
+  `fuzz_results_{prefix,final}.json`, `fuzz_vectors_final.json`,
+  `fuzz_std{out,err}_{prefix,final}.txt`, `targeted_mismatches_{prefix,final}.json`,
+  `targeted_probe_{prefix,final}.out`, `verify_fixtures_{prefix,final}.out`,
+  `cpp_outputs_final.jsonl`, `cpp_fuzz_compare.json`, `adapted_197_final.{json,txt}`,
+  `extra_m5_m6_final.json`, `p07_validate_final.txt`, `conformance_final.txt`,
+  `py_unittest_final.txt`, `recovered_tests_final.txt`, `facade_tests_final.txt`,
+  `scoring_tests_final.txt`, `disasm_*.txt`, and `round3_summary.json`.
+  `par03_agent43_results_fix03b.json` (owner-shared tracked file) was left at its
+  owner content; this branch's regenerated copy with final hashes is
+  `adapted_197_final.json`.
+
+### Verification (round 3)
+
+All C++ builds on this RDP used CMake 3.31 + Ninja + `C:/mingw64/bin/g++.exe`
+14.2.0 Release, `-DDG_BUILD_TESTS=ON`, fresh build directory
+`work\r3_build_fixed` configured from this repo. Exact commands and outputs:
+
+1. **Model hash/vector pin and validator** (run from repo):
+   ```powershell
+   python -X utf8 tools\gameplay\p07_validate.py --emit-vectors
+   python -X utf8 tools\gameplay\p07_validate.py --exe
+   ```
+   ```text
+   WROTE analysis\gameplay\scoring_vectors.json vectors=476 bytes=288776
+   [data] hashes 5/5 PASS
+   [vectors] 476/476 PASS units=30
+   [dossier] items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=476 PASS
+   [constants] 111/111 PASS
+   [exe] sha256/size + image_base + fingerprints 88/88 + data_checks 14/14 PASS
+   OVERALL PASS
+   ```
+2. **New randomized/boundary fuzz** (ported alias diffs; run from repo root
+   using evidence scripts; external exe at `C:\dgps4-cache\original`):
+   ```powershell
+   python -X utf8 reports\evidence\fix03\agent13_round3\fuzz_exe_diff.py `
+     --candidate . --emu-dir reports\evidence\fix03 `
+     --out reports\evidence\fix03\agent13_round3\fuzz_results_final.json `
+     --vectors-out reports\evidence\fix03\agent13_round3\fuzz_vectors_final.json
+   ```
+   Pre-fix run against detached `work\r3_owner` (`0aafad13`, model sha
+   `6cd56642...`): `total 632`, `summary {'MATCH': 630, 'MISMATCH': 2}`,
+   mismatch IDs `A13R3_cumulative_012`, `A13R3_preview_032`.
+   Post-fix run against this repo (model sha `0dc5ea19...`): `total 632`,
+   `summary {'MATCH': 632}`, `vector_count 580`, `mismatch_ids []`.
+   Logs: `fuzz_stdout_{prefix,final}.txt`, `fuzz_stderr_{prefix,final}.txt`.
+3. **Targeted int32 boundary probe** (1054 cases):
+   ```powershell
+   python -X utf8 reports\evidence\fix03\agent13_round3\targeted_probe.py `
+     --candidate <owner-worktree> --emu-dir <owner>/reports/evidence/fix03 `
+     --out reports\evidence\fix03\agent13_round3\targeted_mismatches_prefix.json
+   python -X utf8 reports\evidence\fix03\agent13_round3\targeted_probe.py `
+     --candidate . --emu-dir reports\evidence\fix03 `
+     --out reports\evidence\fix03\agent13_round3\targeted_mismatches_final.json
+   ```
+   ```text
+   pre : COUNTS {'cumulative': 162, 'calc_level': 490, 'preview': 196, 'excess': 81, 'add_xp_lp': 125}
+         MISMATCHES 177
+         BY GROUP Counter({'cumulative': 92, 'calc_level': 50, 'preview': 20, 'add_xp_lp': 15})
+   post: COUNTS {'cumulative': 162, 'calc_level': 490, 'preview': 196, 'excess': 81, 'add_xp_lp': 125}
+         MISMATCHES 0
+         BY GROUP Counter()
+   ```
+4. **Fixture check** (`verify_fixtures.py`, 10 fixtures): pre-fix (owner
+   `0aafad13`) all 10 fixtures mismatched (`MISMATCH_FIXTURES` lists all ten:
+   `cumulative_wrap`, `calc_level_{neg,pos}_wrap`, `preview_{lp,trick}_{neg,pos}`,
+   `add_xp_lp_{neg_gain,pos_wrap,oldmax_neg}`); post-fix all 10 lines exe == port,
+   `MISMATCH_FIXTURES []`; logs `verify_fixtures_{prefix,final}.out`.
+5. **Adapted 197-case probe** (`python reports\evidence\fix03\par03_probe43_fix03b.py`):
+   `SUMMARY {'MATCH': 197} total 197`, 16 groups all MATCH
+   (`adapted_197_final.txt` / `adapted_197_final.json`); extra M5/M6 probe
+   `extra_m5_m6.py`: `{'total': 6, 'match': 6, 'mismatch': 0}`.
+6. **Python regression test**:
+   ```powershell
+   python -X utf8 -m unittest tests.gameplay.test_p07_scoring_int32_wrap -v
+   ```
+   `Ran 9 tests in 0.001s`, `OK`.
+7. **C++ recovered tests** (built via
+   `cmake -S <repo> -B <work>\r3_build_fixed -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe -DDG_BUILD_TESTS=ON`
+   and `ninja dg_scoring_recovered_tests dg_p16_agent5_scoring_conformance dg_p16_agent47_scoring_facade_tests dg_scoring_tests`):
+   ```text
+   dg_scoring_recovered_tests.exe -> 476/476 matched (0 failed); behavior checks 27/27 passed
+   dg_p16_agent47_scoring_facade_tests.exe -> 8/8 passed, 0 failed checks
+   dg_scoring_tests.exe -> 17/17 passed, 0 failed checks
+   ```
+8. **Independent p16 agent-5 conformance**:
+   ```powershell
+   python -X utf8 tools\gameplay\p16_agent5_scoring_conformance.py `
+     --harness <work>\r3_build_fixed\bin\dg_p16_agent5_scoring_conformance.exe `
+     --extra-vectors analysis\gameplay\p16_agent5_extra_vectors.json --self-reference
+   ```
+   ```text
+   [reference] checked=476 passed=476 failed=0
+   [compare:p07_476] total=476 passed=476 failed=0 ... PASS
+   [compare:extra] total=72 passed=72 failed=0 ... PASS
+   [result] PASS
+   ```
+9. **C++ runtime fuzz cross-check**: ran `dg_p16_agent5_scoring_conformance.exe
+   --vectors fuzz_vectors_final.json` -> 580 JSONL records (0 errors), then
+   `compare_cpp_fuzz.py` against the Python runner outputs:
+   `vectors 580, cpp_lines 580, exact_json_matches 579,
+   double_equivalent_matches 1, cpp_runner_errors 0, real_mismatches 0`.
+   The single non-exact record `A13R3_victory_030` differs only in the
+   intermediate `base` field (`4611685797236572262` vs C++ `JsonValue` double
+   `4.611685797236572e+18`, since `JsonValue` stores all numbers as double);
+   its `reward` and `pre_multiplier_reward` (2147483647) equal the exe result.
+   This is a runner JSON representation limitation for >2^53 int64 intermediates,
+   not a scoring formula mismatch in the fixed wrap sites.
+10. **No regressions in owner checks**: adapted 197/197, extra vectors 72/72,
+    p07 476/476, C++ recovered/facade/legacy pass as above. No original exe,
+    media, or raw game dumps were committed.
+
+### Handoff / Next steps (round 3)
+
+* Owner agent-37 / board `fix03`: owner head `0aafad13` was marked DONE after
+  197/197 adapted and 476/476 vectors, but the new random/boundary exe
+  differential proved four int32 wrap mismatches still existed there. Please
+  integrate this helper branch (`agent-13/help-fix03`, which merges `0aafad13`
+  and adds only the round-3 fixes/tests/evidence) or cherry-pick the source/test
+  changes and refreshed `scoring_vectors.json` model hash; then re-run
+  `p07_validate.py --exe`, `p16_agent5_scoring_conformance.py --self-reference
+  --extra-vectors`, and C++ tests. Do not close fix03 as full parity while the
+  four wrap sites remain unfixed on the integrated branch.
+* PS4 console validation is still PENDING for this host-testable scoring-core
+  fix; no console PASS is claimed here. Pre-existing emulator limitation:
+  `MakeLevelUpParamDiff` is hooked to empty TArray in the par03 harness (round-2
+  note); the 197/197 adapted probe and 632-case fuzz cover all observable outputs,
+  and `extra_m5_m6` remains 6/6 MATCH.
+* Durable progress and exact rerun commands are in
+  `reports/evidence/fix03/agent13_round3/round3_summary.json`; the helper branch
+  is ready to deliver after this report commit.

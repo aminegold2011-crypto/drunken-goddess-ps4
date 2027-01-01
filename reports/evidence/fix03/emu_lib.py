@@ -51,13 +51,9 @@ V_CALC_CACHED = 0x144E07E80
 V_PROGRESS_LOOKUP = 0x144E0B870  # external BCS progress-object lookup (returns ptr or null)
 V_MAKE_PARAM_DIFF = 0x144E03BF0
 V_ARRAY_FREE = 0x144D0D7D0
-# 0x144E07F57 is `ff15b3a9ae01` = call qword ptr [rip+0x1aea9b3] through the
-# real import slot FINITE_IAT (api-ms-win-crt-math-l1-1-0.dll!_finite).  The
-# slot is redirected to a hooked stub that mirrors CRT _finite(xmm0 double).
-# The stub lives on its own page so the FAKE_BASE allocator layout is unchanged.
-FINITE_IAT = 0x1468F2910
-FINITE_STUB_PAGE = 0x51000000
-FINITE_STUB = FINITE_STUB_PAGE + 0x100
+V_SSE_CALL = 0x144E07F57  # call qword ptr [rip+0x1aea9b3] -> IAT _finite
+V_FINITE_IAT = 0x1468F2910  # api-ms-win-crt-math-l1-1-0.dll!_finite
+FINITE_STUB = 0x61000000  # hooked `ret` stub installed into the IAT slot
 
 # function ranges (start, length covering body)
 FUNCS = {
@@ -126,15 +122,13 @@ class Emu:
         self._install_hook(V_PROGRESS_LOOKUP, self._h_progress_lookup)
         self._install_hook(V_MAKE_PARAM_DIFF, self._h_make_param_diff)
         self._install_hook(V_ARRAY_FREE, self._h_array_free)
-        # real CRT _finite at IAT 0x1468F2910: point the import slot at a
-        # hooked `ret` stub; 0x144E07F57 call qword ptr [rip+0x1aea9b3]
-        # invokes _h_finite(xmm0) -> eax (1 finite, 0 NaN/+-inf).
-        self._map_page(FINITE_IAT)
-        self.uc.mem_map(FINITE_STUB_PAGE, 0x1000, UC_PROT_ALL)
-        self.mapped_pages.add(FINITE_STUB_PAGE)
+        # real _finite(double) hook: leave 0x144E07F57 unmodified and point the
+        # IAT slot 0x1468F2910 at a `ret` stub handled by _h_finite.
+        self._map_page(V_FINITE_IAT)
+        self._map_page(FINITE_STUB)
         self.uc.mem_write(FINITE_STUB, b"\xc3")
+        self.w64(V_FINITE_IAT, FINITE_STUB)
         self.hooked[FINITE_STUB] = self._h_finite
-        self.w64(FINITE_IAT, FINITE_STUB)
 
         self.uc.hook_add(UC_HOOK_CODE, self._code_hook)
         self.uc.hook_add(UC_HOOK_MEM_UNMAPPED, self._unmapped_hook)
@@ -228,6 +222,12 @@ class Emu:
         return struct.unpack("<Q", self.uc.mem_read(addr, 8))[0]
 
     # ---- helper hooks ---------------------------------------------------
+    def _h_finite(self, uc):
+        """api-ms-win-crt-math-l1-1-0.dll!_finite(double xmm0) -> eax 0/1."""
+        bits = uc.reg_read(UC_X86_REG_XMM0)
+        d = struct.unpack("<d", struct.pack("<Q", bits & 0xFFFFFFFFFFFFFFFF))[0]
+        uc.reg_write(UC_X86_REG_RAX, 1 if math.isfinite(d) else 0)
+
     def _h_shipping_demo(self, uc):
         uc.reg_write(UC_X86_REG_RAX, 0)
 
@@ -306,12 +306,6 @@ class Emu:
             except Exception as e:  # pragma: no cover
                 rec["err"] = str(e)
         self.broadcasts.append(rec)
-
-    def _h_finite(self, uc):
-        # CRT _finite(double xmm0) -> eax 1 when finite, 0 for NaN/+-inf.
-        bits = uc.reg_read(UC_X86_REG_XMM0) & 0xFFFFFFFFFFFFFFFF
-        x = struct.unpack("<d", struct.pack("<Q", bits))[0]
-        uc.reg_write(UC_X86_REG_RAX, 1 if math.isfinite(x) else 0)
 
     def _h_calc_cached(self, uc):
         self.cached_calc_calls.append(uc.reg_read(UC_X86_REG_RCX))

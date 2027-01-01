@@ -1,0 +1,14 @@
+test_gain_negative_wrap_is_zero (tests.gameplay.test_p07_scoring_int32_wrap.AddBattleXpInt32WrapTests.test_gain_negative_wrap_is_zero) ... ok
+test_old_lp_plus_gain_positive_wrap_floors_zero (tests.gameplay.test_p07_scoring_int32_wrap.AddBattleXpInt32WrapTests.test_old_lp_plus_gain_positive_wrap_floors_zero) ... ok
+test_negative_prefix_wrap_returns_level_one (tests.gameplay.test_p07_scoring_int32_wrap.CalcLevelForXpInt32WrapTests.test_negative_prefix_wrap_returns_level_one) ... ok
+test_positive_prefix_wrap_returns_max_level (tests.gameplay.test_p07_scoring_int32_wrap.CalcLevelForXpInt32WrapTests.test_positive_prefix_wrap_returns_max_level) ... ok
+test_int_min_prefix_sum_wraps_to_zero (tests.gameplay.test_p07_scoring_int32_wrap.CumulativeXpTableInt32WrapTests.test_int_min_prefix_sum_wraps_to_zero) ... ok
+test_prefix_sum_wraps_int32 (tests.gameplay.test_p07_scoring_int32_wrap.CumulativeXpTableInt32WrapTests.test_prefix_sum_wraps_int32) ... ok
+test_lp_delta_negative_wrap_stays_zero (tests.gameplay.test_p07_scoring_int32_wrap.DifficultyPreviewInt32WrapTests.test_lp_delta_negative_wrap_stays_zero) ... ok
+test_lp_delta_positive_wrap_survives (tests.gameplay.test_p07_scoring_int32_wrap.DifficultyPreviewInt32WrapTests.test_lp_delta_positive_wrap_survives) ... ok
+test_trick_delta_positive_wrap_survives (tests.gameplay.test_p07_scoring_int32_wrap.DifficultyPreviewInt32WrapTests.test_trick_delta_positive_wrap_survives) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK

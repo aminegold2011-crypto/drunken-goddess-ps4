@@ -13,7 +13,7 @@
  },
  "generated_by": "tools/gameplay/p07_validate.py --emit-vectors",
  "model": "tools/gameplay/p07_scoring_model.py",
- "model_sha256": "25dbf3011f7c41008da4debdff853401d6eeff43792fa0875b37988394d4b952",
+ "model_sha256": "0dc5ea197ecb6a7e8e04917ba07cb7189ea619b67783a409e2999be121ce6511",
  "schema": "dgps4.p07.scoring-vectors.v1",
  "summary": {
   "by_unit": {
@@ -5356,50 +5356,6 @@
       "alcohol": 4
      },
      null
-    ]
-   },
-   "runner": "calc_drink_deck_bonus",
-   "units": [
-    "H8",
-    "U09"
-   ]
-  },
-  {
-   "expected": {
-    "bonus": 30,
-    "same_alcohol_count": 1,
-    "special_count": 0,
-    "sum_alcohol": 30
-   },
-   "id": "H8_U09_014_deck_special_raw_256_low_byte_zero",
-   "inputs": {
-    "components": [
-     {
-      "alcohol": 30,
-      "is_special": 256
-     }
-    ]
-   },
-   "runner": "calc_drink_deck_bonus",
-   "units": [
-    "H8",
-    "U09"
-   ]
-  },
-  {
-   "expected": {
-    "bonus": 35,
-    "same_alcohol_count": 1,
-    "special_count": 1,
-    "sum_alcohol": 30
-   },
-   "id": "H8_U09_015_deck_special_raw_257_low_byte_one",
-   "inputs": {
-    "components": [
-     {
-      "alcohol": 30,
-      "is_special": 257
-     }
     ]
    },
    "runner": "calc_drink_deck_bonus",
@@ -15616,6 +15572,56 @@
    "units": [
     "H5",
     "U05"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 30,
+    "same_alcohol_count": 1,
+    "special_count": 0,
+    "sum_alcohol": 30
+   },
+   "id": "H8_U09_014_deck_special_raw_256_lowbyte0",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 10
+     },
+     {
+      "alcohol": 20,
+      "is_special": 256
+     }
+    ]
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "H8",
+    "U09"
+   ]
+  },
+  {
+   "expected": {
+    "bonus": 35,
+    "same_alcohol_count": 1,
+    "special_count": 1,
+    "sum_alcohol": 30
+   },
+   "id": "H8_U09_015_deck_special_raw_257_lowbyte1",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 10
+     },
+     {
+      "alcohol": 20,
+      "is_special": 257
+     }
+    ]
+   },
+   "runner": "calc_drink_deck_bonus",
+   "units": [
+    "H8",
+    "U09"
    ]
   }
  ],
