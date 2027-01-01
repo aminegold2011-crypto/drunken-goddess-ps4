@@ -1,0 +1,192 @@
+{
+  "candidate_ref": "a900566a",
+  "checks": {
+    "crash_fix_boot_inputs": {
+      "files": [
+        {
+          "actual_sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+          "bytes": 119926,
+          "ok": true,
+          "path": "analysis/gameplay/blueprint_probe.json",
+          "pinned_sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+          "present": true
+        },
+        {
+          "actual_sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+          "bytes": 8457,
+          "ok": true,
+          "path": "analysis/gameplay/extracted/event_scripts/title.json",
+          "pinned_sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+          "present": true
+        },
+        {
+          "actual_sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+          "bytes": 491557,
+          "ok": true,
+          "path": "analysis/video/video_inventory.json",
+          "pinned_sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+          "present": true
+        }
+      ],
+      "ok": true
+    },
+    "p20_playthrough_golden": {
+      "check_golden_output": [
+        "FAIL golden=p20.full_playthrough trace_sha256=3dc12fa8dd8f3702686b0ac24154bc48fb39ea92d75a4acea5f963ce82d6b708 bytes=99102 records=732",
+        "  ERROR trace_sha256: golden='8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8' actual='3dc12fa8dd8f3702686b0ac24154bc48fb39ea92d75a4acea5f963ce82d6b708'",
+        "  ERROR save_load: digest/matches differ from golden"
+      ],
+      "check_golden_rc": 1,
+      "committed_matches_golden": true,
+      "committed_records": 732,
+      "committed_trace_sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+      "diff_line_count": 3,
+      "diff_line_numbers": [
+        724,
+        728,
+        732
+      ],
+      "first_diff": {
+        "committed": "{\"action\":\"save\",\"result\":\"ok\",\"sha256\":\"7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7\",\"size\":5752,\"slot\":\"GameData\",\"tick\":2651,\"type\":\"save\"}",
+        "fresh": "{\"action\":\"save\",\"result\":\"ok\",\"sha256\":\"7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851\",\"size\":4623,\"slot\":\"GameData\",\"tick\":2651,\"type\":\"save\"}",
+        "line": 724
+      },
+      "fresh_matches_golden": false,
+      "fresh_trace": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\a29_p20_run\\trace.jsonl",
+      "fresh_trace_bytes": 99102,
+      "fresh_trace_sha256": "3dc12fa8dd8f3702686b0ac24154bc48fb39ea92d75a4acea5f963ce82d6b708",
+      "golden_trace_sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+      "ok": false
+    },
+    "p87_slice": {
+      "files": [
+        {
+          "candidate_sha256": null,
+          "identical": false,
+          "in_candidate": false,
+          "in_p87_ref": true,
+          "p87_sha256": "e46df6a04c39438cff26ee54f142f749c7a0e437835833b2591c0387989191c7",
+          "path": "src/gameplay/p87_agent43_fam_level_state.cpp"
+        },
+        {
+          "candidate_sha256": null,
+          "identical": false,
+          "in_candidate": false,
+          "in_p87_ref": true,
+          "p87_sha256": "19b9cac0db382f5b3769b5860c34d14260fd570f13294a288c6eeec40f24376f",
+          "path": "src/gameplay/p87_agent43_fam_level_state.h"
+        },
+        {
+          "candidate_sha256": null,
+          "identical": false,
+          "in_candidate": false,
+          "in_p87_ref": true,
+          "p87_sha256": "266a4f82c48f8e06f686cb5a193daeb544c37a6cadced0a04865351125728fa6",
+          "path": "tests/gameplay/p87_agent43_fam_level_state_test.cpp"
+        },
+        {
+          "candidate_sha256": null,
+          "identical": false,
+          "in_candidate": false,
+          "in_p87_ref": true,
+          "p87_sha256": "f4df8be335288e84bc726984b0c5540f745ef0c662b39cbc055e73846470e39a",
+          "path": "analysis/gameplay/p87_agent43_level_state_vectors.json"
+        },
+        {
+          "candidate_sha256": null,
+          "identical": false,
+          "in_candidate": false,
+          "in_p87_ref": true,
+          "p87_sha256": "e5dc68578cb54737040b5cb5c819e534ed745388d90bd784c991df0167c6d7e5",
+          "path": "reports/tasks/p87.md"
+        },
+        {
+          "candidate_sha256": null,
+          "identical": false,
+          "in_candidate": false,
+          "in_p87_ref": true,
+          "p87_sha256": "563c0bb34cf22e7fdc0df3cb74c6e688fc34ffb029bc823e148c26278cad3395",
+          "path": "reports/helpers/p87-agent-43.md"
+        }
+      ],
+      "identical_to_p87": 0,
+      "key_paths_checked": 6,
+      "ok": false,
+      "present_in_candidate": 0
+    },
+    "p93_final_artifact": {
+      "artifact_present": true,
+      "build_info": {
+        "bundle_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+        "elf_bytes": "8424520",
+        "elf_sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+        "extra_asset_file_count": "8",
+        "extra_file_count": "0",
+        "shader_dir": "C:/dgps4-a51/v21/rt_baseline_out/app0/assets/shaders",
+        "split_release": "1"
+      },
+      "counts": {
+        "failed": 0,
+        "passed": 161,
+        "total": 161
+      },
+      "elf_info_present": true,
+      "final_elf_source_tree": {
+        "base_commit": "6d4211a677f80b335d576c0be6a12a5e36df1bd3",
+        "integration_commit": "ef7b95f43dca79f0469ef2de3903aa1245cfa03c",
+        "upstream_base_p95": "44401792 (p95 candidate)"
+      },
+      "ok": false,
+      "ok_flag": true,
+      "pkg": {
+        "bytes": 2578644992,
+        "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "sha256": "50899a05d768fdf0506a2ab271d79dea1bc23dc1eeebfa0601ae2f2c126e9d2e"
+      },
+      "references_any_boot_input": false,
+      "references_boot_inputs": {
+        "analysis/gameplay/blueprint_probe.json": false,
+        "analysis/gameplay/extracted/event_scripts/title.json": false,
+        "analysis/video/video_inventory.json": false
+      },
+      "single_file": false,
+      "split": {
+        "chunk_bytes": 1992294400,
+        "joined_sha256": "50899a05d768fdf0506a2ab271d79dea1bc23dc1eeebfa0601ae2f2c126e9d2e",
+        "part_count": 2
+      },
+      "verdict": "PASS"
+    },
+    "required_reports": {
+      "ok": false,
+      "reports": [
+        {
+          "bytes": null,
+          "path": "reports/tasks/p87.md",
+          "present": false
+        },
+        {
+          "bytes": null,
+          "path": "reports/tasks/p93.md",
+          "present": false
+        },
+        {
+          "bytes": null,
+          "path": "reports/tasks/p95.md",
+          "present": false
+        }
+      ]
+    }
+  },
+  "gap_count": 4,
+  "gaps": [
+    "committed p93 v2.1 artifact evidence is not a single-file PASS referencing the 3 boot inputs",
+    "p87 slice not integrated (0/6 key paths identical)",
+    "p20 playthrough trace does not match committed golden",
+    "required reports missing: reports/tasks/p87.md, reports/tasks/p93.md, reports/tasks/p95.md"
+  ],
+  "generated_utc": "2027-01-01T00:03:40Z",
+  "schema": "dgps4.p95.reaudit-gaps.agent29.v1",
+  "verdict": "GAPS_REMAIN",
+  "worktree": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\p95cand_a900566a"
+}
