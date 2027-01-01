@@ -2193,4 +2193,54 @@ DG_TEST(end_to_end_growth_transition_and_event_helpers) {
   }
 }
 
+DG_TEST(fix12a_agent16_is_fam_overkill_excludes_busted_player) {
+  // Original IsFamOverkill 0x144df26b0 (reports/evidence/fix12a/agent-16):
+  //   0x144df273c cmp byte ptr [rdx+0x120], 0   ; playerStatus.busted
+  //   0x144df2745 mov dl, 1 / 0x144df2763 test dl, dl / jne false
+  // Bar-rule vector V128 (analysis/gameplay/bar_rule_vectors.json) pins
+  // args [10,true,true,true,true,false,0] => false: a busted player makes the
+  // reference predicate false even when Fam overflow >= margin.
+  OverkillEvaluation busted = evaluate_overkill(24, 14, ScoringHooks{}, true);
+  DG_CHECK_EQ(busted.excess, 10);
+  DG_CHECK(!busted.overkill);
+  DG_CHECK(busted.resolved);
+  OverkillEvaluation alive = evaluate_overkill(24, 14, ScoringHooks{}, false);
+  DG_CHECK_EQ(alive.excess, 10);
+  DG_CHECK(alive.overkill);
+  DG_CHECK(alive.resolved);
+
+  // Hooks receive the predicate reference already gated by the busted byte.
+  bool seen_reference = true;
+  ScoringHooks hooks;
+  hooks.overkill_predicate = [&seen_reference](int, int, bool reference) {
+    seen_reference = reference;
+    return reference;
+  };
+  OverkillEvaluation hooked = evaluate_overkill(24, 14, hooks, true);
+  DG_CHECK(!seen_reference);
+  DG_CHECK(!hooked.overkill);
+
+  // CalcVictoryCoinReward 0x144ded2b0 calls IsFamOverkill 0x144df26b0 at
+  // 0x144ded350 with the live subsystem; when the player is busted the
+  // +5*excess overkill term is skipped. alcohol_score 42, excess 12:
+  //   player not busted: 2*42 + 5*12 = 144
+  //   player busted:     2*42        = 84
+  VictoryCoinInput input;
+  input.alcohol_score = 42;
+  input.overkill_excess = 12;
+  VictoryCoinReward normal = evaluate_victory_coin_reward(input);
+  DG_CHECK_EQ(normal.coins_before_multipliers, 144);
+  VictoryCoinInput busted_input = input;
+  busted_input.player_busted = true;
+  VictoryCoinReward busted_reward = evaluate_victory_coin_reward(busted_input);
+  DG_CHECK_EQ(busted_reward.coins_before_multipliers, 84);
+  DG_CHECK_EQ(busted_reward.coins, 84);
+  // Coin multipliers still apply to the non-overkill base.
+  busted_input.fam_rule_coin_multiplier = 2;
+  busted_input.has_miser_soul = true;
+  VictoryCoinReward busted_mult = evaluate_victory_coin_reward(busted_input);
+  DG_CHECK_EQ(busted_mult.coins_before_multipliers, 84);
+  DG_CHECK_EQ(busted_mult.coins, 84 * 2 * 2);
+}
+
 int main() { return run_gameplay_test_suite("dg_scoring"); }
