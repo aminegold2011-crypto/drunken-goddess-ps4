@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-42",
   "branch": "agent-42/session-log",
-  "latest": "20270101T002307Z-sesd317a",
-  "updated_at": "2027-01-01T00:23:08Z",
+  "latest": "20270101T011006Z-sesd315d",
+  "updated_at": "2027-01-01T01:10:06Z",
   "seasons": [
     {
       "id": "20261231T134449Z-sesd33a7",
@@ -46,6 +46,20 @@
       "json": "history/20270101T002307Z-sesd317a.json",
       "md_bytes": 546897,
       "json_bytes": 585189
+    },
+    {
+      "id": "20270101T011006Z-sesd315d",
+      "archived_at": "2027-01-01T01:10:06Z",
+      "session_id": "ses_d315d712dffePrViYe3p4Y6Pdy",
+      "title": "p93 PS4 PKG crash fix",
+      "reason": "task_complete:p93",
+      "run_id": "53057279454",
+      "session_updated": "2027-01-01T01:09:15Z",
+      "message_count": 158,
+      "md": "history/20270101T011006Z-sesd315d.md",
+      "json": "history/20270101T011006Z-sesd315d.json",
+      "md_bytes": 1296825,
+      "json_bytes": 1369324
     }
   ]
 }
