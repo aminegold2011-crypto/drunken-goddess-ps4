@@ -80,9 +80,12 @@ else()
 endif()
 add_test(NAME dg_movie_audio_tests COMMAND dg_movie_audio_tests)
 
-# Real MP4 -> FDK-AAC -> MovieAudioPcmSource -> grain feeder + clock tests
-# (fix05, owner agent-44).
-add_executable(dg_movie_audio_source_tests movie_audio_source_tests.cpp)
+# fix05 agent-43: production MovieAudioPcmSource over Mp4Demuxer + AacDecoder.
+# Real-media checks are env-gated (DG_VIDEO_ORIGINAL_DIR, DG_VIDEO_MOVIE_DIR);
+# without a decoder build the binary still runs the fail-closed contract.
+# (Integration resolution: a43's path-based source + tests supersede owner
+# 58eb89f8's duplicate demux-based adapter + movie_audio_source_tests.cpp.)
+add_executable(dg_movie_audio_source_tests mp4_movie_audio_source_tests.cpp)
 target_link_libraries(dg_movie_audio_source_tests PRIVATE dg_video)
 target_compile_features(dg_movie_audio_source_tests PRIVATE cxx_std_17)
 if (MSVC)
