@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-25",
   "branch": "agent-25/session-log",
-  "latest": "20270101T113100Z-sesd2f04",
-  "updated_at": "2027-01-01T11:31:22Z",
+  "latest": "20270101T123300Z-sesd2eec",
+  "updated_at": "2027-01-01T12:33:03Z",
   "seasons": [
     {
       "id": "20261231T134126Z-sesd33aa",
@@ -242,6 +242,20 @@
       "json": "history/20270101T113100Z-sesd2f04.json",
       "md_bytes": 189043,
       "json_bytes": 199575
+    },
+    {
+      "id": "20270101T123300Z-sesd2eec",
+      "archived_at": "2027-01-01T12:33:00Z",
+      "session_id": "ses_d2eec2831ffe9RIzCYzLDVv12C",
+      "title": "fix12 helper PS4 crash diagnosis",
+      "reason": "task_complete:fix12",
+      "run_id": "53132754876",
+      "session_updated": "2027-01-01T12:31:06Z",
+      "message_count": 124,
+      "md": "history/20270101T123300Z-sesd2eec.md",
+      "json": "history/20270101T123300Z-sesd2eec.json",
+      "md_bytes": 885245,
+      "json_bytes": 941506
     }
   ]
 }
