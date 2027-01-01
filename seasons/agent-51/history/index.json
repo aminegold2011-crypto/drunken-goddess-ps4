@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-51",
   "branch": "agent-51/session-log",
-  "latest": "20270101T013845Z-sesd3135",
-  "updated_at": "2027-01-01T01:39:11Z",
+  "latest": "20270101T024449Z-sesd3107",
+  "updated_at": "2027-01-01T02:44:50Z",
   "seasons": [
     {
       "id": "20261231T134205Z-sesd33aa",
@@ -46,6 +46,20 @@
       "json": "history/20270101T013845Z-sesd3135.json",
       "md_bytes": 604096,
       "json_bytes": 646071
+    },
+    {
+      "id": "20270101T024449Z-sesd3107",
+      "archived_at": "2027-01-01T02:44:49Z",
+      "session_id": "ses_d31079fdeffenSv2I3I2S6uyuf",
+      "title": "Debugging PS4 p95 release gate",
+      "reason": "task_complete:p95",
+      "run_id": "53070589755",
+      "session_updated": "2027-01-01T02:33:32Z",
+      "message_count": 141,
+      "md": "history/20270101T024449Z-sesd3107.md",
+      "json": "history/20270101T024449Z-sesd3107.json",
+      "md_bytes": 1077847,
+      "json_bytes": 1148856
     }
   ]
 }
