@@ -504,13 +504,22 @@ DG_TEST(r15_cheer_bust_routing_bartender_and_both) {
         DG_CHECK_EQ(top_name(rig), std::string("PlayDrinkToBoard"));
         DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(1));
         DG_CHECK(ctx.active_state == StateIndex::PlayDrinkToBoard);
-        DG_CHECK(ctx.last_player_busted);
-        DG_CHECK(ctx.last_fam_busted);
+        // fix12a helper agent-1: synchronously rig.enter(Cheer) runs Cheer T14
+        // -> BustBoth T22 -> CS_Battle_Draw (RestartMainGame 0x144df5ed0) ->
+        // T27 Start -> PlayDrinkToBoard. Native RestartMainGame resets both
+        // actor statuses before StartGamePhase: status.byte[+0x120]=0
+        // (0x144df5f36) and 0x144dab010(status,0,0) (0x144df5f49) sets
+        // current alcohol +0x124 = 0, so the live mirrors are cleared here,
+        // not left at the pre-restart bust values (17/17).
+        DG_CHECK(!ctx.last_player_busted);
+        DG_CHECK(!ctx.last_fam_busted);
         DG_CHECK_EQ(ctx.last_bust_outcome, std::string("BustBoth"));
         DG_CHECK(ctx.last_bust_transition.empty());
         DG_CHECK(!ctx.menu_blocked);
-        DG_CHECK_EQ(ctx.player_intoxication, 17);
-        DG_CHECK_EQ(ctx.fam_intoxication, 17);
+        DG_CHECK_EQ(ctx.player_intoxication, 0);
+        DG_CHECK_EQ(ctx.fam_intoxication, 0);
+        DG_CHECK_EQ(ctx.overkill_excess, 0);
+        DG_CHECK_EQ(ctx.battle_alcohol_score, 0);
         DG_CHECK(trace_has(ctx, "busted_select", "Cheer",
                            "isBustedPlayer=true isBustedBartender=true"));
         DG_CHECK(trace_has(ctx, "transition", "Cheer",
@@ -3379,4 +3388,131 @@ DG_TEST(fix12a_result_script_command_order_matches_decoded) {
         DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
         DG_CHECK(!rig.presentation->has("show_widget", "WB_CoinFlipResult"));
     }
+}
+
+DG_TEST(fix12a_bust_both_draw_coin_excludes_overkill_for_busted_player) {
+    // fix12a agent-16: original IsFamOverkill 0x144df26b0 requires
+    // playerStatus.byte[+0x120] == 0 (0x144df273c cmp byte ptr [rdx+0x120], 0;
+    // 0x144df2745 mov dl,1; 0x144df2763 test dl,dl; jne -> false), and
+    // CalcVictoryCoinReward 0x144ded2b0 calls it at 0x144ded350 before adding
+    // Rule.OverkillCoinPerAlcohol(+0xf0, CDO 5) * GetExcessAlcohol(Fam).
+    // A Cheer where both Player and Fam bust (T22 BustBoth -> T27 CS_Battle_Draw
+    // -> AddCoinBattleWin) therefore excludes the overkill term even when Fam
+    // overflow >= Rule.OverkillAlcoholMargin(+0xec, CDO 10), because the live
+    // Player status byte is already 1 (busted). Bar-rule vector V128
+    // (target_busted=true) expects false.
+    Rig rig({}, false);  // deferred MemoryScriptRunner: async waits for pump
+    rig.progress->set_coin(0);
+    rig.ctx().active_fam_rule_id = 0;
+    rig.ctx().has_miser_soul = false;
+    // Rule 0 drink 10 adds +1 to both actors (see p86 tests above):
+    // Player 14/14 + 1 = 15/14 (busted); Fam 15/6 + 1 = 16/6 (overflow 10).
+    rig.ctx().player_intoxication = 14;
+    rig.ctx().player_alcohol_max = 14;
+    rig.ctx().fam_intoxication = 15;
+    rig.ctx().fam_alcohol_max = 6;
+    rig.ctx().player_drink_id = 10;
+    rig.ctx().fam_drink_id = 10;
+    rig.enter(StateIndex::Cheer);
+    const SessionContext& ctx = rig.ctx();
+    DG_CHECK_EQ(top_name(rig), std::string("BustBoth"));
+    DG_CHECK(ctx.last_player_busted);
+    DG_CHECK(ctx.last_fam_busted);
+    DG_CHECK(ctx.last_bust_outcome == "BustBoth");
+    // Original: overkill=false because player status is busted => excess 0.
+    DG_CHECK_EQ(ctx.overkill_excess, 0);
+    DG_CHECK_EQ(ctx.battle_alcohol_score, 31);
+    DG_CHECK(trace_has(ctx, "overkill", "Cheer",
+                       "player=15/14 fam=16/6 excess=10 margin=10 overkill=false "
+                       "alcohol_score=31"));
+    DG_CHECK(trace_has(ctx, "busted_select", "Cheer",
+                       "isBustedPlayer=true isBustedBartender=true"));
+    // Deferred CS_Battle_Draw: nothing awarded until the script body runs.
+    DG_CHECK(!trace_has(ctx, "victory_coin", "BustBoth"));
+    DG_CHECK_EQ(rig.progress->coin(), 0);
+    rig.session.pump(rig.machine);
+    rig.step();
+    const SessionContext& done = rig.ctx();
+    // Base = recovered level multiplier 2 * alcohol_score 31 = 62; no +5*10.
+    // Pre-fix this was base=112 (2*31 + 5*10) and coin 112.
+    DG_CHECK(trace_has(done, "victory_coin", "BustBoth",
+                       "base=62 coins=62 resolved=true unresolved="));
+    DG_CHECK(!trace_has(done, "victory_coin", "BustBoth", "base=112"));
+    DG_CHECK(trace_has(done, "add_coin", "BustBoth",
+                       "amount=62 coin=0->62"));
+    DG_CHECK_EQ(rig.progress->coin(), 62);
+    DG_CHECK_EQ(done.last_coin_delta, 62);
+    DG_CHECK(trace_has(done, "script_command", "BustBoth", "HideCoinUI"));
+    DG_CHECK(trace_has(done, "restart_main_game", "BustBoth"));
+}
+
+DG_TEST(fix12a_agent1_bust_both_restart_resets_actor_alcohol_and_bust_flags) {
+    // fix12a helper agent-1: original RestartMainGame 0x144df5ed0 resets both
+    // actor status objects before StartGamePhase (0x144df5ef0..0x144df5f5a):
+    //   mov byte ptr [rax+0x120], 0       ; 0x144df5f36 clears the bust flag
+    //   call 0x144dab010(status, 0, 0)    ; 0x144df5f49 clears alcohol
+    // 0x144dab016..0x144dab03b stores prev(+0x128)=old and current(+0x124)=
+    // max(edx=0,0)=0, then recomputes pct(+0x130) and state(+0x1a0).
+    // CS_Battle_Draw @45 -> RestartMainGame -> T27 Start must therefore clear
+    // the live Player/Fam alcohol and IsFamOverkill(+0x120) mirrors instead of
+    // carrying the bust values into the restarted round.
+    Rig rig({}, false);  // deferred CS_Battle_Draw so the reset point is observable
+    rig.progress->set_coin(0);
+    rig.ctx().active_fam_rule_id = 0;
+    rig.ctx().has_miser_soul = false;
+    // Rule 0 drink 10 adds +1 to both actors (see a16 test above):
+    // Player 14/14 +1 = 15/14 bust; Fam 15/6 +1 = 16/6 overflow 10.
+    rig.ctx().player_intoxication = 14;
+    rig.ctx().player_alcohol_max = 14;
+    rig.ctx().fam_intoxication = 15;
+    rig.ctx().fam_alcohol_max = 6;
+    rig.ctx().player_drink_id = 10;
+    rig.ctx().fam_drink_id = 10;
+    rig.enter(StateIndex::Cheer);
+    DG_CHECK_EQ(top_name(rig), std::string("BustBoth"));
+    DG_CHECK(rig.ctx().last_player_busted);
+    DG_CHECK(rig.ctx().last_fam_busted);
+    DG_CHECK_EQ(rig.ctx().player_intoxication, 15);
+    DG_CHECK_EQ(rig.ctx().fam_intoxication, 16);
+    DG_CHECK_EQ(rig.ctx().battle_alcohol_score, 31);
+    // Deferred CS_Battle_Draw pending: no restart reset and no coin yet.
+    DG_CHECK_EQ(rig.progress->coin(), 0);
+    // Complete CS_Battle_Draw: AddCoinBattleWin -> HideCoinUI ->
+    // RestartMainGame resets both actor status mirrors (coin already awarded
+    // from the pre-restart overkill/alcohol inputs: 2*31 = 62, no overkill).
+    rig.session.pump(rig.machine);
+    DG_CHECK(trace_has(rig.ctx(), "restart_main_game", "BustBoth"));
+    DG_CHECK_EQ(rig.progress->coin(), 62);
+    DG_CHECK_EQ(rig.ctx().player_intoxication, 0);
+    DG_CHECK_EQ(rig.ctx().fam_intoxication, 0);
+    DG_CHECK(!rig.ctx().last_player_busted);
+    DG_CHECK(!rig.ctx().last_fam_busted);
+    DG_CHECK_EQ(rig.ctx().overkill_excess, 0);
+    DG_CHECK_EQ(rig.ctx().battle_alcohol_score, 0);
+    // T27 Start consumes [0x459] and does not advance round_index (0 here:
+    // this rig entered Cheer directly without a prior Start); lands on
+    // PlayDrinkToBoard.
+    rig.step(2);
+    DG_CHECK_EQ(top_name(rig), std::string("PlayDrinkToBoard"));
+    DG_CHECK_EQ(rig.ctx().round_index, 0);
+    // Next Cheer starts from 0/14 and 0/6: drink 10 yields 1/14 + 1/6, no
+    // bust and no overkill. Pre-fix (carryover 15/14, 16/6) this Cheer would
+    // bust both again (16/14, 17/6) with IsFamOverkill suppressed by +0x120=1.
+    rig.ctx().player_drink_id = 10;
+    rig.ctx().fam_drink_id = 10;
+    rig.enter(StateIndex::Cheer);
+    const SessionContext& next = rig.ctx();
+    DG_CHECK(trace_has(next, "cheer_safe", "Cheer"));
+    DG_CHECK(!next.last_player_busted);
+    DG_CHECK(!next.last_fam_busted);
+    DG_CHECK_EQ(next.last_bust_outcome, std::string("None"));
+    DG_CHECK_EQ(next.player_intoxication, 1);
+    DG_CHECK_EQ(next.fam_intoxication, 1);
+    DG_CHECK_EQ(next.overkill_excess, 0);
+    DG_CHECK_EQ(next.battle_alcohol_score, 2);
+    // Only the first (busted) Cheer produced isBustedPlayer=true.
+    DG_CHECK_EQ(trace_count(next, "busted_select", "Cheer",
+                            "isBustedPlayer=true"),
+                1);
+    DG_CHECK_EQ(trace_count(next, "restart_main_game", "BustBoth"), 1);
 }

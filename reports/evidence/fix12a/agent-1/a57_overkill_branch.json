@@ -1,0 +1,510 @@
+{
+  "assets_with_famoverkill": [
+    "CS_Battle_Win",
+    "CS_EVENT_010_00",
+    "CS_EVENT_110_00"
+  ],
+  "checks": [
+    {
+      "detail": {
+        "bytes": 3447156,
+        "sha256": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c"
+      },
+      "name": "decoded_json_pin",
+      "ok": true
+    },
+    {
+      "detail": [
+        [
+          "CS_Battle_Win",
+          95,
+          "BCS_ChobiCondition_FamOverkill_0",
+          128
+        ],
+        [
+          "CS_Battle_Win",
+          96,
+          "BCS_ChobiCondition_FamOverkill_0",
+          235
+        ],
+        [
+          "CS_Battle_Win",
+          97,
+          "BCS_ChobiCondition_FamOverkill_0",
+          237
+        ],
+        [
+          "CS_Battle_Win",
+          98,
+          "BCS_ChobiCondition_FamOverkill_0",
+          140
+        ],
+        [
+          "CS_EVENT_010_00",
+          33,
+          "BCS_ChobiCondition_FamOverkill_0",
+          55
+        ],
+        [
+          "CS_EVENT_110_00",
+          27,
+          "BCS_ChobiCondition_FamOverkill_0",
+          75
+        ]
+      ],
+      "name": "famoverkill_condition_inventory",
+      "ok": true
+    },
+    {
+      "detail": [
+        [
+          "CS_Battle_Win",
+          66,
+          "BCS_ChobiCommand_ShowOverkillBonus_0",
+          237
+        ],
+        [
+          "CS_EVENT_010_00",
+          27,
+          "BCS_ChobiCommand_ShowOverkillBonus_0",
+          55
+        ],
+        [
+          "CS_EVENT_110_00",
+          17,
+          "BCS_ChobiCommand_ShowOverkillBonus_0",
+          89
+        ]
+      ],
+      "name": "show_overkill_bonus_inventory",
+      "ok": true
+    },
+    {
+      "detail": [
+        [
+          "CS_Battle_Win",
+          77,
+          "BCS_ChobiCommand_TiltBoard_1",
+          324
+        ],
+        [
+          "CS_Battle_Win",
+          78,
+          "BCS_ChobiCommand_TiltBoard_0",
+          237
+        ],
+        [
+          "CS_EVENT_010_00",
+          31,
+          "BCS_ChobiCommand_TiltBoard_1",
+          60
+        ],
+        [
+          "CS_EVENT_010_00",
+          32,
+          "BCS_ChobiCommand_TiltBoard_0",
+          55
+        ],
+        [
+          "CS_EVENT_110_00",
+          23,
+          "BCS_ChobiCommand_TiltBoard_0",
+          89
+        ]
+      ],
+      "name": "tilt_board_inventory_count",
+      "ok": true
+    },
+    {
+      "detail": {
+        "root_export_index": 324
+      },
+      "name": "battle_win_root",
+      "ok": true
+    },
+    {
+      "detail": [
+        {
+          "class_name": "BCS_ChobiCondition_FamOverkill",
+          "exists": true,
+          "export_index": 96,
+          "name": "BCS_ChobiCondition_FamOverkill_0",
+          "outer_export_index": 235,
+          "package_index": 97,
+          "ref_name": "BCS_ChobiCondition_FamOverkill_0"
+        }
+      ],
+      "name": "battle_win_if0_235_condition_famoverkill",
+      "ok": true
+    },
+    {
+      "detail": {
+        "else": [
+          {
+            "class_name": "CBS_Command_Comment",
+            "exists": true,
+            "export_index": 209,
+            "name": "CBS_Command_Comment_1",
+            "outer_export_index": 235,
+            "package_index": 210,
+            "ref_name": "CBS_Command_Comment_1"
+          },
+          {
+            "class_name": "BCS_ChobiCommand_Dialogue",
+            "exists": true,
+            "export_index": 14,
+            "name": "BCS_ChobiCommand_Dialogue_1",
+            "outer_export_index": 235,
+            "package_index": 15,
+            "ref_name": "BCS_ChobiCommand_Dialogue_1"
+          },
+          {
+            "class_name": "CBS_Command_Comment",
+            "exists": true,
+            "export_index": 210,
+            "name": "CBS_Command_Comment_2",
+            "outer_export_index": 235,
+            "package_index": 211,
+            "ref_name": "CBS_Command_Comment_2"
+          },
+          {
+            "class_name": "BCS_ChobiCommand_PreloadFamAnim",
+            "exists": true,
+            "export_index": 55,
+            "name": "BCS_ChobiCommand_PreloadFamAnim_0",
+            "outer_export_index": 235,
+            "package_index": 56,
+            "ref_name": "BCS_ChobiCommand_PreloadFamAnim_0"
+          },
+          {
+            "class_name": "BCS_ChobiCommand_PlaySE",
+            "exists": true,
+            "export_index": 51,
+            "name": "BCS_ChobiCommand_PlaySE_1",
+            "outer_export_index": 235,
+            "package_index": 52,
+            "ref_name": "BCS_ChobiCommand_PlaySE_1"
+          },
+          {
+            "class_name": "BCS_ChobiCommand_PlayFamAnim",
+            "exists": true,
+            "export_index": 47,
+            "name": "BCS_ChobiCommand_PlayFamAnim_0",
+            "outer_export_index": 235,
+            "package_index": 48,
+            "ref_name": "BCS_ChobiCommand_PlayFamAnim_0"
+          },
+          {
+            "class_name": "CBS_Command_Wait",
+            "exists": true,
+            "export_index": 286,
+            "name": "CBS_Command_Wait_0",
+            "outer_export_index": 235,
+            "package_index": 287,
+            "ref_name": "CBS_Command_Wait_0"
+          },
+          {
+            "class_name": "CBS_Command_Comment",
+            "exists": true,
+            "export_index": 211,
+            "name": "CBS_Command_Comment_3",
+            "outer_export_index": 235,
+            "package_index": 212,
+            "ref_name": "CBS_Command_Comment_3"
+          },
+          {
+            "class_name": "CBS_Command_Comment",
+            "exists": true,
+            "export_index": 212,
+            "name": "CBS_Command_Comment_4",
+            "outer_export_index": 235,
+            "package_index": 213,
+            "ref_name": "CBS_Command_Comment_4"
+          },
+          {
+            "class_name": "CBS_Command_Comment",
+            "exists": true,
+            "export_index": 213,
+            "name": "CBS_Command_Comment_5",
+            "outer_export_index": 235,
+            "package_index": 214,
+            "ref_name": "CBS_Command_Comment_5"
+          },
+          {
+            "class_name": "CBS_Command_Comment",
+            "exists": true,
+            "export_index": 214,
+            "name": "CBS_Command_Comment_6",
+            "outer_export_index": 235,
+            "package_index": 215,
+            "ref_name": "CBS_Command_Comment_6"
+          },
+          {
+            "class_name": "CBS_Command_Comment",
+            "exists": true,
+            "export_index": 215,
+            "name": "CBS_Command_Comment_7",
+            "outer_export_index": 235,
+            "package_index": 216,
+            "ref_name": "CBS_Command_Comment_7"
+          },
+          {
+            "class_name": "CBS_Command_Switch",
+            "exists": true,
+            "export_index": 276,
+            "name": "CBS_Command_Switch_0",
+            "outer_export_index": 235,
+            "package_index": 277,
+            "ref_name": "CBS_Command_Switch_0"
+          }
+        ],
+        "then": [
+          {
+            "class_name": "CBS_Command_Comment",
+            "exists": true,
+            "export_index": 208,
+            "name": "CBS_Command_Comment_0",
+            "outer_export_index": 235,
+            "package_index": 209,
+            "ref_name": "CBS_Command_Comment_0"
+          },
+          {
+            "class_name": "BCS_ChobiCommand_Dialogue",
+            "exists": true,
+            "export_index": 13,
+            "name": "BCS_ChobiCommand_Dialogue_0",
+            "outer_export_index": 235,
+            "package_index": 14,
+            "ref_name": "BCS_ChobiCommand_Dialogue_0"
+          },
+          {
+            "class_name": "BCS_ChobiCommand_PlaySE",
+            "exists": true,
+            "export_index": 50,
+            "name": "BCS_ChobiCommand_PlaySE_0",
+            "outer_export_index": 235,
+            "package_index": 51,
+            "ref_name": "BCS_ChobiCommand_PlaySE_0"
+          },
+          {
+            "class_name": "CBS_Command_If",
+            "exists": true,
+            "export_index": 236,
+            "name": "CBS_Command_If_0",
+            "outer_export_index": 235,
+            "package_index": 237,
+            "ref_name": "CBS_Command_If_0"
+          }
+        ]
+      },
+      "name": "battle_win_if0_235_then_has_236_famtablelevel_and_else_is_non_overkill",
+      "ok": true
+    },
+    {
+      "detail": [
+        {
+          "class_name": "BCS_ChobiCondition_FamTableLevel",
+          "exists": true,
+          "export_index": 103,
+          "name": "BCS_ChobiCondition_FamTableLevel_0",
+          "outer_export_index": 236,
+          "package_index": 104,
+          "ref_name": "BCS_ChobiCondition_FamTableLevel_0"
+        }
+      ],
+      "name": "battle_win_if0_236_condition_famtablelevel",
+      "ok": true
+    },
+    {
+      "detail": [
+        {
+          "class_name": "BCS_ChobiCondition_FamOverkill",
+          "exists": true,
+          "export_index": 97,
+          "name": "BCS_ChobiCondition_FamOverkill_0",
+          "outer_export_index": 237,
+          "package_index": 98,
+          "ref_name": "BCS_ChobiCondition_FamOverkill_0"
+        }
+      ],
+      "name": "battle_win_if9_237_condition_famoverkill",
+      "ok": true
+    },
+    {
+      "detail": [
+        {
+          "class_name": "BCS_ChobiCommand_TiltBoard",
+          "exists": true,
+          "export_index": 78,
+          "name": "BCS_ChobiCommand_TiltBoard_0",
+          "outer_export_index": 237,
+          "package_index": 79,
+          "ref_name": "BCS_ChobiCommand_TiltBoard_0"
+        },
+        {
+          "class_name": "BCS_ChobiCommand_ShowOverkillBonus",
+          "exists": true,
+          "export_index": 66,
+          "name": "BCS_ChobiCommand_ShowOverkillBonus_0",
+          "outer_export_index": 237,
+          "package_index": 67,
+          "ref_name": "BCS_ChobiCommand_ShowOverkillBonus_0"
+        }
+      ],
+      "name": "battle_win_if9_237_then_exactly_tiltboard0_showoverkillbonus0",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "battle_win_if9_237_has_no_else_commands",
+      "ok": true
+    },
+    {
+      "detail": [
+        {
+          "class_name": "BCS_ChobiCondition_FamOverkill",
+          "exists": true,
+          "export_index": 95,
+          "name": "BCS_ChobiCondition_FamOverkill_0",
+          "outer_export_index": 128,
+          "package_index": 96,
+          "ref_name": "BCS_ChobiCondition_FamOverkill_0"
+        },
+        {
+          "class_name": "BCS_ChobiCondition_KeyItemSpitOnWin",
+          "exists": true,
+          "export_index": 115,
+          "name": "BCS_ChobiCondition_KeyItemSpitOnWin_0",
+          "outer_export_index": 128,
+          "package_index": 116,
+          "ref_name": "BCS_ChobiCondition_KeyItemSpitOnWin_0"
+        }
+      ],
+      "name": "battle_win_case1_128_condition_famoverkill_95",
+      "ok": true
+    },
+    {
+      "detail": [
+        {
+          "class_name": "BCS_ChobiCondition_GameLevel",
+          "exists": true,
+          "export_index": 112,
+          "name": "BCS_ChobiCondition_GameLevel_0",
+          "outer_export_index": 140,
+          "package_index": 113,
+          "ref_name": "BCS_ChobiCondition_GameLevel_0"
+        },
+        {
+          "class_name": "BCS_ChobiCondition_KeyItemsReturnOnWin",
+          "exists": true,
+          "export_index": 122,
+          "name": "BCS_ChobiCondition_KeyItemsReturnOnWin_0",
+          "outer_export_index": 140,
+          "package_index": 123,
+          "ref_name": "BCS_ChobiCondition_KeyItemsReturnOnWin_0"
+        },
+        {
+          "class_name": "BCS_ChobiCondition_FamOverkill",
+          "exists": true,
+          "export_index": 98,
+          "name": "BCS_ChobiCondition_FamOverkill_0",
+          "outer_export_index": 140,
+          "package_index": 99,
+          "ref_name": "BCS_ChobiCondition_FamOverkill_0"
+        }
+      ],
+      "name": "battle_win_case0_140_condition_famoverkill_98",
+      "ok": true
+    },
+    {
+      "detail": [
+        {
+          "class_name": "BCS_ChobiCondition_FamOverkill",
+          "exists": true,
+          "export_index": 33,
+          "name": "BCS_ChobiCondition_FamOverkill_0",
+          "outer_export_index": 55,
+          "package_index": 34,
+          "ref_name": "BCS_ChobiCondition_FamOverkill_0"
+        }
+      ],
+      "name": "event010_if1_55_condition_famoverkill_33",
+      "ok": true
+    },
+    {
+      "detail": [
+        {
+          "class_name": "BCS_ChobiCommand_TiltBoard",
+          "exists": true,
+          "export_index": 32,
+          "name": "BCS_ChobiCommand_TiltBoard_0",
+          "outer_export_index": 55,
+          "package_index": 33,
+          "ref_name": "BCS_ChobiCommand_TiltBoard_0"
+        },
+        {
+          "class_name": "BCS_ChobiCommand_ShowOverkillBonus",
+          "exists": true,
+          "export_index": 27,
+          "name": "BCS_ChobiCommand_ShowOverkillBonus_0",
+          "outer_export_index": 55,
+          "package_index": 28,
+          "ref_name": "BCS_ChobiCommand_ShowOverkillBonus_0"
+        }
+      ],
+      "name": "event010_if1_55_then_exactly_tiltboard0_showoverkillbonus0",
+      "ok": true
+    },
+    {
+      "detail": {
+        "conditions": [
+          {
+            "class_name": "BCS_ChobiCondition_FamOverkill",
+            "exists": true,
+            "export_index": 27,
+            "name": "BCS_ChobiCondition_FamOverkill_0",
+            "outer_export_index": 75,
+            "package_index": 28,
+            "ref_name": "BCS_ChobiCondition_FamOverkill_0"
+          }
+        ],
+        "then": [
+          {
+            "class_name": "CBS_Command_Jump",
+            "exists": true,
+            "export_index": 76,
+            "name": "CBS_Command_Jump_0",
+            "outer_export_index": 75,
+            "package_index": 77,
+            "ref_name": "CBS_Command_Jump_0"
+          }
+        ]
+      },
+      "name": "event110_if1_75_condition_famoverkill_27_then_jump76",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reachable_from_then": [
+          27,
+          66
+        ],
+        "total_in_bundle": 3
+      },
+      "name": "showoverkillbonus_reachable_from_famoverkill_then",
+      "ok": true
+    }
+  ],
+  "checks_failed": [],
+  "checks_passed": 17,
+  "checks_total": 17,
+  "famoverkill_instances": 6,
+  "helper": "agent-57",
+  "scripts_json": "analysis/gameplay/event_scripts_decoded.json",
+  "scripts_json_bytes": 3447156,
+  "scripts_json_sha256": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c",
+  "showoverkillbonus_instances": 3,
+  "task": "fix12",
+  "tool": "tools/parity/fix12_agent57_overkill_branch_audit.py",
+  "verdict": "PASS"
+}

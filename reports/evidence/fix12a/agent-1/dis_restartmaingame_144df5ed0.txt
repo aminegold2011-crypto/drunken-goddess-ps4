@@ -1,0 +1,56 @@
+
+0000000141f9c040 <src_strerror>:
+144df5ed0: 40 57                       	pushq	%rdi
+144df5ed2: 48 83 ec 30                 	subq	$0x30, %rsp
+144df5ed6: 80 79 58 00                 	cmpb	$0x0, 0x58(%rcx)
+144df5eda: 48 8b f9                    	movq	%rcx, %rdi
+144df5edd: 0f 84 b2 00 00 00           	je	0x144df5f95 <src_strerror+0x2e59f55>
+144df5ee3: 80 b9 58 04 00 00 00        	cmpb	$0x0, 0x458(%rcx)
+144df5eea: 0f 85 a5 00 00 00           	jne	0x144df5f95 <src_strerror+0x2e59f55>
+144df5ef0: 48 8b 01                    	movq	(%rcx), %rax
+144df5ef3: 48 89 5c 24 40              	movq	%rbx, 0x40(%rsp)
+144df5ef8: c6 81 59 04 00 00 01        	movb	$0x1, 0x459(%rcx)
+144df5eff: ff 90 f8 02 00 00           	callq	*0x2f8(%rax)
+144df5f05: 48 8b 87 b0 00 00 00        	movq	0xb0(%rdi), %rax
+144df5f0c: 48 8d 5c 24 20              	leaq	0x20(%rsp), %rbx
+144df5f11: 48 89 44 24 20              	movq	%rax, 0x20(%rsp)
+144df5f16: 48 8b 87 b8 00 00 00        	movq	0xb8(%rdi), %rax
+144df5f1d: 48 89 44 24 28              	movq	%rax, 0x28(%rsp)
+144df5f22: 48 8b 0b                    	movq	(%rbx), %rcx
+144df5f25: 48 85 c9                    	testq	%rcx, %rcx
+144df5f28: 74 24                       	je	0x144df5f4e <src_strerror+0x2e59f0e>
+144df5f2a: 48 8b 81 40 03 00 00        	movq	0x340(%rcx), %rax
+144df5f31: 48 85 c0                    	testq	%rax, %rax
+144df5f34: 74 18                       	je	0x144df5f4e <src_strerror+0x2e59f0e>
+144df5f36: c6 80 20 01 00 00 00        	movb	$0x0, 0x120(%rax)
+144df5f3d: 45 33 c0                    	xorl	%r8d, %r8d
+144df5f40: 48 8b 89 40 03 00 00        	movq	0x340(%rcx), %rcx
+144df5f47: 33 d2                       	xorl	%edx, %edx
+144df5f49: e8 c2 50 fb ff              	callq	0x144dab010 <src_strerror+0x2e0efd0>
+144df5f4e: 48 83 c3 08                 	addq	$0x8, %rbx
+144df5f52: 48 8d 44 24 30              	leaq	0x30(%rsp), %rax
+144df5f57: 48 3b d8                    	cmpq	%rax, %rbx
+144df5f5a: 75 c6                       	jne	0x144df5f22 <src_strerror+0x2e59ee2>
+144df5f5c: 80 7f 58 00                 	cmpb	$0x0, 0x58(%rdi)
+144df5f60: 48 8b 5c 24 40              	movq	0x40(%rsp), %rbx
+144df5f65: 74 0e                       	je	0x144df5f75 <src_strerror+0x2e59f35>
+144df5f67: 32 c0                       	xorb	%al, %al
+144df5f69: 88 87 59 04 00 00           	movb	%al, 0x459(%rdi)
+144df5f6f: 48 83 c4 30                 	addq	$0x30, %rsp
+144df5f73: 5f                          	popq	%rdi
+144df5f74: c3                          	retq
+144df5f75: 48 8b 07                    	movq	(%rdi), %rax
+144df5f78: 48 8b cf                    	movq	%rdi, %rcx
+144df5f7b: c6 87 58 04 00 00 00        	movb	$0x0, 0x458(%rdi)
+144df5f82: ff 90 f0 02 00 00           	callq	*0x2f0(%rax)
+144df5f88: c6 87 59 04 00 00 00        	movb	$0x0, 0x459(%rdi)
+144df5f8f: 48 83 c4 30                 	addq	$0x30, %rsp
+144df5f93: 5f                          	popq	%rdi
+144df5f94: c3                          	retq
+144df5f95: 32 c0                       	xorb	%al, %al
+144df5f97: 48 83 c4 30                 	addq	$0x30, %rsp
+144df5f9b: 5f                          	popq	%rdi
+144df5f9c: c3                          	retq
+144df5f9d: cc                          	int3
+144df5f9e: cc                          	int3
+144df5f9f: cc                          	int3
