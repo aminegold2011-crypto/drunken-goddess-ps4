@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-35",
   "branch": "agent-35/session-log",
-  "latest": "20270101T032530Z-sesd30bd",
-  "updated_at": "2027-01-01T03:25:31Z",
+  "latest": "20270101T040901Z-sesd30af",
+  "updated_at": "2027-01-01T04:09:02Z",
   "seasons": [
     {
       "id": "20261231T134050Z-sesd33ab",
@@ -102,6 +102,20 @@
       "json": "history/20270101T032530Z-sesd30bd.json",
       "md_bytes": 90265,
       "json_bytes": 95095
+    },
+    {
+      "id": "20270101T040901Z-sesd30af",
+      "archived_at": "2027-01-01T04:09:01Z",
+      "session_id": "ses_d30af9e8bffejfQQhSOv5I9Z07",
+      "title": "par13 PKG parity and PS4 crash",
+      "reason": "task_complete:par13",
+      "run_id": "53082000894",
+      "session_updated": "2027-01-01T04:08:03Z",
+      "message_count": 119,
+      "md": "history/20270101T040901Z-sesd30af.md",
+      "json": "history/20270101T040901Z-sesd30af.json",
+      "md_bytes": 462312,
+      "json_bytes": 503427
     }
   ]
 }
