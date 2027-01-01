@@ -16,7 +16,7 @@ is duplicated here.
 | Stale tracked manifest `1df0c144…` (action policy, 165,744 B) negative control + 20 other defect controls | **PASS** (22/22 detected/rejected; source tree canary unchanged) | `run_controls_p09d_agent28.py`: `reports/evidence/par09/agent28/controls_p09d.json` |
 | Successor `327885d2` / PKG `284a21a2…` | **BLOCKED** (metadata checked only; PKG bytes not accessible) | successor metadata/ELF on agent-58 + `origin/agent-30/help-p95` evidence |
 | Repo freshness: tracked `analysis/video/prepared_movies_manifest.json` on `origin/main` | **MISMATCH** (stale `1df0c144` vs shipped `370f53cf`) | git blob check below |
-| `tools/ps4/build_movie_pack.py --verify-only` on the canonical staged `uroot` | **MISMATCH** (tooling layout rule rejects `movies/prepared_movies_manifest.json`) | `reports/evidence/par09/agent28/build_movie_pack_verify_staged.log` |
+| `tools/ps4/build_movie_pack.py --verify-only` on the canonical staged `uroot` | **MISMATCH** (tooling layout rule rejects `movies/prepared_movies_manifest.json`) | `reports/evidence/par09/agent28/build_movie_pack_verify_staged.log.txt` |
 
 Canonical PKG was copied from agent-30's canonical build output, re-hashed locally
 and extracted with PkgTool into `work\par09\extract_c1d9a22a\uroot` (422 files,
@@ -51,10 +51,10 @@ PkgTool (`PkgTool.Core.exe`, LibOrbisPkg 0.2.231.0, copied from agent-51
 `0e689d8f03f45a9bdeceb832398c278e4f0989a0776fcf0e240e8a86ca8d1a65`; run with
 `DOTNET_ROLL_FORWARD=LatestMajor` on the installed .NET 10 runtime):
 
-- `pkg_validate`: **rc=0, 28 `[OK]` checks, 0 `[FAIL]`** (`pkg_validate_c1d9a22a.log`).
-- `pkg_listentries`: **rc=0, 14 entries** (`pkg_listentries_c1d9a22a.log`).
+- `pkg_validate`: **rc=0, 28 `[OK]` checks, 0 `[FAIL]`** (`pkg_validate_c1d9a22a.log.txt`).
+- `pkg_listentries`: **rc=0, 14 entries** (`pkg_listentries_c1d9a22a.log.txt`).
 - `pkg_extract --verbose`: **rc=0, 15.1 s, 422 files, 2,762,823,233 B**
-  (`pkg_extract_c1d9a22a.log`).
+  (`pkg_extract_c1d9a22a.log.txt`).
 
 ### 2. Staged manifest and payloads (canonical, shipped bytes)
 
@@ -233,8 +233,8 @@ the verifier on each mutated clone. **22/22 controls behave as expected**
   positive control + 21 negative controls with source-tree canary.
 - Added evidence under `reports/evidence/par09/agent28/`:
   `verify_pos_c1d9a22a.json`, `controls_p09d.json`,
-  `pkg_validate_c1d9a22a.log`, `pkg_listentries_c1d9a22a.log`,
-  `pkg_extract_c1d9a22a.log`, `build_movie_pack_verify_staged.log`,
+  `pkg_validate_c1d9a22a.log.txt`, `pkg_listentries_c1d9a22a.log.txt`,
+  `pkg_extract_c1d9a22a.log.txt`, `build_movie_pack_verify_staged.log.txt`,
   `canonical_SHA256SUMS.txt`, `successor_SHA256SUMS.txt`,
   `successor_build-info.txt`, `successor_release-manifest.json`.
 - Added this report. No original game media, binaries or extracted payloads are
