@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-14",
   "branch": "agent-14/session-log",
-  "latest": "20270101T104250Z-sesd2f49",
-  "updated_at": "2027-01-01T10:42:52Z",
+  "latest": "20270101T115829Z-sesd2f1b",
+  "updated_at": "2027-01-01T11:58:32Z",
   "seasons": [
     {
       "id": "20261231T134152Z-sesd33aa",
@@ -228,6 +228,20 @@
       "json": "history/20270101T104250Z-sesd2f49.json",
       "md_bytes": 1027426,
       "json_bytes": 1090372
+    },
+    {
+      "id": "20270101T115829Z-sesd2f1b",
+      "archived_at": "2027-01-01T11:58:29Z",
+      "session_id": "ses_d2f1b3335ffeimjIWNdFBUcssk",
+      "title": "fix12a F1/F2 coin wiring",
+      "reason": "task_complete:fix12a",
+      "run_id": "53127314835",
+      "session_updated": "2027-01-01T11:57:33Z",
+      "message_count": 199,
+      "md": "history/20270101T115829Z-sesd2f1b.md",
+      "json": "history/20270101T115829Z-sesd2f1b.json",
+      "md_bytes": 1113763,
+      "json_bytes": 1184675
     }
   ]
 }
