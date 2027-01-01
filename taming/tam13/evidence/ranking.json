@@ -1,0 +1,2043 @@
+{
+ "task": "tam13",
+ "baseline": "combined = raw388 + tam02 overrides + tam02 wip_partial (calibrated == tam09/tam10/tam11 baseline 13968/139/249/226)",
+ "merged": "combined + tam09 (2) + tam10 (12) + tam11 (10) clean overrides",
+ "combined_summary": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 167,
+  "errors": 13968,
+  "files_with_errors": 139,
+  "files_zero_error": 249,
+  "files_zero_error_zero_markers": 226
+ },
+ "merged_summary": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 167,
+  "errors": 12245,
+  "files_with_errors": 118,
+  "files_zero_error": 270,
+  "files_zero_error_zero_markers": 249
+ },
+ "combined_markers_total": 27540,
+ "merged_markers_total": 24381,
+ "files_total": 388,
+ "files_with_errors_after_merged": 118,
+ "ranking": [
+  {
+   "path": "DemoShowcase.cs",
+   "before_errors": 575,
+   "before_markers": 679,
+   "merged_errors": 575,
+   "merged_markers": 679,
+   "merged_lines": 4449,
+   "merged_note_calls": 118,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 55,
+    "Unmanaged memory load: [...]": 36,
+    "Unmanaged memory load: [...]>)+40]": 23,
+    "Indirect call: [...] (should have been resolved before IL gen)": 2,
+    "Indirect jump: v70 @ rcx_v3 (should have been resolved before IL gen)": 1,
+    "Indirect jump: v54 @ rcx_v3 (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "FacePartTransitions.cs",
+   "before_errors": 423,
+   "before_markers": 446,
+   "merged_errors": 423,
+   "merged_markers": 446,
+   "merged_lines": 3458,
+   "merged_note_calls": 158,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 139,
+    "Method not found @ADDR": 19
+   }
+  },
+  {
+   "path": "LockerMiniGame/ChangingRoomManager.cs",
+   "before_errors": 422,
+   "before_markers": 825,
+   "merged_errors": 422,
+   "merged_markers": 825,
+   "merged_lines": 6486,
+   "merged_note_calls": 226,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 127,
+    "Method not found @ADDR": 76,
+    "Unmanaged memory load: [...]>)+40]": 14,
+    "Indirect call: [...] (should have been resolved before IL gen)": 4,
+    "Indirect jump: v54 @ rcx_v3 (should have been resolved before IL gen)": 2,
+    "Indirect jump: v62 @ rcx_v3 (should have been resolved before IL gen)": 1,
+    "Indirect jump: v61 @ rcx_v3 (should have been resolved before IL gen)": 1,
+    "Indirect jump: v605 @ rcx_v37 (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "Reception/Controllers/CommandExecutor.cs",
+   "before_errors": 408,
+   "before_markers": 1480,
+   "merged_errors": 408,
+   "merged_markers": 1480,
+   "merged_lines": 18679,
+   "merged_note_calls": 370,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 176,
+    "Unmanaged memory load: [...]": 175,
+    "Unmanaged memory load: [...]>)+40]": 6,
+    "Indirect call: v4.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 2,
+    "Indirect jump: v52 @ rax_v5 (System.IntPtr) (should have been resolved before IL gen)": 2,
+    "Indirect jump: v46 @ rcx_v3 (should have been resolved before IL gen)": 1,
+    "Indirect jump: v68 @ rcx_v3 (should have been resolved before IL gen)": 1,
+    "Indirect call: v117.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v118.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect jump: v265 @ rcx_v19 (should have been resolved before IL gen)": 1,
+    "Indirect jump: v189 @ rcx_v22 (should have been resolved before IL gen)": 1,
+    "Indirect jump: v148 @ rdx_v66 (should have been resolved before IL gen)": 1,
+    "Indirect jump: v294 @ rcx_v43 (should have been resolved before IL gen)": 1,
+    "Indirect jump: v131 @ rcx_v13 (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "WRMY/Lobby/MeasureDetailPage.cs",
+   "before_errors": 405,
+   "before_markers": 717,
+   "merged_errors": 405,
+   "merged_markers": 717,
+   "merged_lines": 4478,
+   "merged_note_calls": 233,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 135,
+    "Method not found @ADDR": 46,
+    "Indirect call: [...] (should have been resolved before IL gen)": 10,
+    "Unmanaged memory load: [...])+10]": 9,
+    "Unmanaged memory load: [...])+20]": 5,
+    "Unmanaged memory load: [...]>)+40]": 5,
+    "Unmanaged memory load: [...])+20+v403 @ rdi_v14*8]": 4,
+    "Unmanaged memory load: [...])+20+v1049 @ rax_v41*8]": 4,
+    "Unmanaged memory load: [...])+20+v1076 @ rax_v45*8]": 4,
+    "Unmanaged memory load: [...])+20+v197 @ rdi_v4 (System.Nullable`1<WRMY.Lobby.MeasureDetailPage+Part>)*4]": 3,
+    "Unmanaged memory load: [...])+20+v1114 @ rax_v86*8]": 1,
+    "Unmanaged memory load: [...])+28+v2818 @ rax_v165*8]": 1,
+    "Unmanaged memory load: [...])+30+v3005 @ rax_v173*8]": 1,
+    "Unmanaged memory load: [...])+30+v3428 @ rax_v182*8]": 1,
+    "Unmanaged memory load: [...])+30+v368 @ rax_v187*8]": 1,
+    "Unmanaged memory load: [...])+28+v2799 @ rax_v156*8]": 1,
+    "Unmanaged memory load: [...])+24+v373 @ rbx_v18 (UnityEngine.Transform)*8]": 1,
+    "Indirect jump: v230 @ rax_v14 (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "ArinRequest.cs",
+   "before_errors": 374,
+   "before_markers": 873,
+   "merged_errors": 374,
+   "merged_markers": 873,
+   "merged_lines": 8048,
+   "merged_note_calls": 261,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 119,
+    "Method not found @ADDR": 116,
+    "Unmanaged memory load: [...]>)+40]": 16,
+    "Indirect call: [...] (should have been resolved before IL gen)": 7,
+    "Indirect jump: v54 @ rcx_v3 (should have been resolved before IL gen)": 1,
+    "Indirect call: v89._size (System.Int32) (should have been resolved before IL gen)": 1,
+    "Indirect call: v16.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "MassageTutorial.cs",
+   "before_errors": 329,
+   "before_markers": 639,
+   "merged_errors": 329,
+   "merged_markers": 639,
+   "merged_lines": 5939,
+   "merged_note_calls": 185,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 84,
+    "Unmanaged memory load: [...]": 62,
+    "Unmanaged memory load: [...]>)+40]": 15,
+    "Indirect call: [...] (should have been resolved before IL gen)": 12,
+    "Unmanaged memory load: [...])+20+v206 @ rdx_v7*8]": 2,
+    "Indirect call: v220.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v97.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v147.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v59.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect jump: v64 @ rcx_v3 (should have been resolved before IL gen)": 1,
+    "Indirect call: [...]>)+18] (should have been resolved before IL gen)": 1,
+    "Indirect jump: v52 @ rcx_v3 (should have been resolved before IL gen)": 1,
+    "Indirect jump: v56 @ rdx_v2 (should have been resolved before IL gen)": 1,
+    "Indirect jump: v79 @ rax_v6 (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Unmanaged memory load: [...])+24+v206 @ rdx_v7*8]": 1
+   }
+  },
+  {
+   "path": "ActionListPanel.cs",
+   "before_errors": 329,
+   "before_markers": 534,
+   "merged_errors": 329,
+   "merged_markers": 534,
+   "merged_lines": 2723,
+   "merged_note_calls": 149,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 60,
+    "Unmanaged memory load: [...]": 56,
+    "Unmanaged memory load: [...]>)+40]": 28,
+    "Indirect jump: v12 @ rax_v1 (System.IntPtr) (should have been resolved before IL gen)": 2,
+    "Indirect call: [...] (should have been resolved before IL gen)": 2,
+    "Indirect jump: v973 @ rax_v169 (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "Reception/Controllers/ExpressionResolver.cs",
+   "before_errors": 288,
+   "before_markers": 543,
+   "merged_errors": 288,
+   "merged_markers": 543,
+   "merged_lines": 3513,
+   "merged_note_calls": 154,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 146,
+    "Method not found @ADDR": 2,
+    "Indirect jump: v68 @ rcx_v3 (should have been resolved before IL gen)": 1,
+    "Indirect jump: v107 @ rcx_v5 (should have been resolved before IL gen)": 1,
+    "Indirect jump: v55 @ rcx_v5 (should have been resolved before IL gen)": 1,
+    "Unmanaged memory load: [...])+30+v133 @ rax_v21*8]": 1,
+    "Unmanaged memory load: [...])+20+v133 @ rax_v21*8]": 1,
+    "Unmanaged memory load: [...])+40+v133 @ rax_v21*8]": 1
+   }
+  },
+  {
+   "path": "WRMY/Lobby/OpeningStageScript.cs",
+   "before_errors": 263,
+   "before_markers": 627,
+   "merged_errors": 263,
+   "merged_markers": 627,
+   "merged_lines": 5606,
+   "merged_note_calls": 195,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 90,
+    "Method not found @ADDR": 70,
+    "Indirect call: [...] (should have been resolved before IL gen)": 10,
+    "Indirect jump: v56 @ rax_v2 (System.IntPtr) (should have been resolved before IL gen)": 2,
+    "Indirect call: v95.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 2,
+    "Indirect call: v213.m_CancellationTokenSource (System.Threading.CancellationTokenSource) (should have been resolved before IL gen)": 2,
+    "Indirect call: v73.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 2,
+    "Indirect call: v74.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 2,
+    "Indirect call: v87.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 2,
+    "Indirect call: v55.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 2,
+    "Indirect call: v96.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 2,
+    "Indirect call: v131.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 2,
+    "Unmanaged memory load: [...]>)+12E]": 2,
+    "Unmanaged memory load: [...]>)+40]": 2,
+    "Indirect call: v61.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Unmanaged memory load: [...]>)+B0]": 1,
+    "Indirect call: v1293.m_value (System.Int32) (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "WRMY/Opening/PlayerNameEntry.cs",
+   "before_errors": 253,
+   "before_markers": 393,
+   "merged_errors": 253,
+   "merged_markers": 393,
+   "merged_lines": 2383,
+   "merged_note_calls": 95,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 64,
+    "Method not found @ADDR": 20,
+    "Unmanaged memory load: [...]>)+40]": 10,
+    "Indirect jump: v179 @ rax_v10 (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "WRMY/Legal/BuyFullVersionMenu.cs",
+   "before_errors": 252,
+   "before_markers": 395,
+   "merged_errors": 252,
+   "merged_markers": 395,
+   "merged_lines": 2180,
+   "merged_note_calls": 81,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 33,
+    "Method not found @ADDR": 32,
+    "Unmanaged memory load: [...]>)+40]": 11,
+    "Indirect call: [...] (should have been resolved before IL gen)": 5
+   }
+  },
+  {
+   "path": "TooltipPanel.cs",
+   "before_errors": 248,
+   "before_markers": 440,
+   "merged_errors": 248,
+   "merged_markers": 440,
+   "merged_lines": 1676,
+   "merged_note_calls": 126,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 50,
+    "Method not found @ADDR": 48,
+    "Unmanaged memory load: [...]>)+40]": 26,
+    "Indirect jump: v336 @ rax_v40 (should have been resolved before IL gen)": 1,
+    "Indirect jump: v365 @ rax_v35 (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "ResultPanel.cs",
+   "before_errors": 211,
+   "before_markers": 338,
+   "merged_errors": 211,
+   "merged_markers": 338,
+   "merged_lines": 2231,
+   "merged_note_calls": 83,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 37,
+    "Unmanaged memory load: [...]": 30,
+    "Unmanaged memory load: [...]>)+40]": 14,
+    "Indirect jump: v69 @ rcx_v3 (should have been resolved before IL gen)": 1,
+    "Indirect jump: v28 @ rax_v1 (System.IntPtr) (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "SleepCutController.cs",
+   "before_errors": 207,
+   "before_markers": 391,
+   "merged_errors": 207,
+   "merged_markers": 391,
+   "merged_lines": 3781,
+   "merged_note_calls": 85,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 49,
+    "Method not found @ADDR": 24,
+    "Unmanaged memory load: [...]>)+40]": 9,
+    "Indirect call: [...] (should have been resolved before IL gen)": 3
+   }
+  },
+  {
+   "path": "VoiceReferenceReel.cs",
+   "before_errors": 202,
+   "before_markers": 310,
+   "merged_errors": 202,
+   "merged_markers": 310,
+   "merged_lines": 2359,
+   "merged_note_calls": 110,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 59,
+    "Method not found @ADDR": 20,
+    "Unmanaged memory load: [...]>[...])+v1921 @ rax_v108*8]": 2,
+    "Indirect call: [...] (should have been resolved before IL gen)": 2,
+    "Unmanaged memory load: [...]>[...])+v1926 @ rax_v77*8]": 1,
+    "Unmanaged memory load: [...]>[...])+8+v1926 @ rax_v77*8]": 1,
+    "Indirect jump: v135 @ rax_v10 (should have been resolved before IL gen)": 1,
+    "Unmanaged memory load: [...]>)-80]": 1,
+    "Unmanaged memory load: [...]>)-70]": 1,
+    "Unmanaged memory load: [...]>)-60]": 1,
+    "Unmanaged memory load: [...]>)-50]": 1,
+    "Unmanaged memory load: [...]>)-40]": 1,
+    "Unmanaged memory load: [...]>)-30]": 1,
+    "Unmanaged memory load: [...]>)-20]": 1,
+    "Unmanaged memory load: [...]>)-10]": 1,
+    "Unmanaged memory load: [...]>)+10]": 1,
+    "Unmanaged memory load: [...]>)+20]": 1,
+    "Unmanaged memory load: [...]>)+30]": 1,
+    "Unmanaged memory load: [...]>)+40]": 1,
+    "Unmanaged memory load: [...]>)+50]": 1,
+    "Unmanaged memory load: [...]>)+60]": 1,
+    "Unmanaged memory load: [...]>)+70]": 1,
+    "Unmanaged memory load: [...]>)+80]": 1,
+    "Unmanaged memory load: [...]>)+90]": 1,
+    "Unmanaged memory load: [...]>)+A0]": 1,
+    "Unmanaged memory load: [...]>)+B0]": 1,
+    "Unmanaged memory load: [...]>)+C0]": 1,
+    "Unmanaged memory load: [...]>)+D0]": 1,
+    "Unmanaged memory load: [...]>)+E0]": 1,
+    "Unmanaged memory load: [...]>)+F0]": 1,
+    "Unmanaged memory load: [...]>)+100]": 1
+   }
+  },
+  {
+   "path": "LockerMiniGame/LockerGameManager.cs",
+   "before_errors": 197,
+   "before_markers": 536,
+   "merged_errors": 197,
+   "merged_markers": 536,
+   "merged_lines": 4498,
+   "merged_note_calls": 142,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 72,
+    "Unmanaged memory load: [...]": 53,
+    "Unmanaged memory load: [...]>)+40]": 10,
+    "Indirect call: [...] (should have been resolved before IL gen)": 5,
+    "Indirect jump: v62 @ rcx_v3 (should have been resolved before IL gen)": 1,
+    "Indirect jump: v169 @ rcx_v8 (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "WRMY/Lobby/TimeSlotCard.cs",
+   "before_errors": 197,
+   "before_markers": 311,
+   "merged_errors": 197,
+   "merged_markers": 311,
+   "merged_lines": 1959,
+   "merged_note_calls": 55,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 22,
+    "Unmanaged memory load: [...]": 22,
+    "Unmanaged memory load: [...]>)+40]": 8,
+    "Indirect call: [...] (should have been resolved before IL gen)": 2,
+    "Indirect jump: v56 @ rcx_v3 (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "WRMY/Lobby/HStatusPage.cs",
+   "before_errors": 195,
+   "before_markers": 413,
+   "merged_errors": 195,
+   "merged_markers": 413,
+   "merged_lines": 2619,
+   "merged_note_calls": 118,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 78,
+    "Method not found @ADDR": 32,
+    "Unmanaged memory load: [...]>)+40]": 7,
+    "Warning: Method ends with non empty stack (-58), the output could be wrong!": 1
+   }
+  },
+  {
+   "path": "WRMY/Lobby/ProfileArinLook.cs",
+   "before_errors": 181,
+   "before_markers": 302,
+   "merged_errors": 181,
+   "merged_markers": 302,
+   "merged_lines": 1993,
+   "merged_note_calls": 90,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 69,
+    "Method not found @ADDR": 19,
+    "Unmanaged memory load: [...]>)+40]": 2
+   }
+  },
+  {
+   "path": "ArinMood.cs",
+   "before_errors": 177,
+   "before_markers": 361,
+   "merged_errors": 177,
+   "merged_markers": 361,
+   "merged_lines": 2000,
+   "merged_note_calls": 108,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 50,
+    "Unmanaged memory load: [...]": 41,
+    "Unmanaged memory load: [...]>)+40]": 16,
+    "Indirect call: [...] (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "WRMY/Lobby/ChoiceOverlay.cs",
+   "before_errors": 174,
+   "before_markers": 345,
+   "merged_errors": 174,
+   "merged_markers": 345,
+   "merged_lines": 1529,
+   "merged_note_calls": 99,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 44,
+    "Method not found @ADDR": 39,
+    "Unmanaged memory load: [...]>)+40]": 12,
+    "Indirect jump: v97 @ rax_v7 (should have been resolved before IL gen)": 3,
+    "Indirect call: v142.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "S1Massage.cs",
+   "before_errors": 159,
+   "before_markers": 202,
+   "merged_errors": 159,
+   "merged_markers": 202,
+   "merged_lines": 2192,
+   "merged_note_calls": 58,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 32,
+    "Method not found @ADDR": 13,
+    "Unmanaged memory load: [...]>)+40]": 12,
+    "Indirect call: v77.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "WRMY/Lobby/FertilityPage.cs",
+   "before_errors": 156,
+   "before_markers": 282,
+   "merged_errors": 156,
+   "merged_markers": 282,
+   "merged_lines": 1872,
+   "merged_note_calls": 59,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 29,
+    "Unmanaged memory load: [...]": 18,
+    "Unmanaged memory load: [...]>)+40]": 9,
+    "Indirect call: v769.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v306.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect jump: v96 @ rax_v11 (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "WRMY/Opening/OpeningCuts.cs",
+   "before_errors": 151,
+   "before_markers": 379,
+   "merged_errors": 151,
+   "merged_markers": 379,
+   "merged_lines": 2766,
+   "merged_note_calls": 135,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 74,
+    "Method not found @ADDR": 39,
+    "Unmanaged memory load: [...])+30+v256 @ rcx_v10*8]": 11,
+    "Unmanaged memory load: [...])+20+v256 @ rcx_v10*8]": 6,
+    "Unmanaged memory load: [...]>)+40]": 2,
+    "Indirect call: [...] (should have been resolved before IL gen)": 1,
+    "Unmanaged memory load: [...])+2C+v256 @ rcx_v10*8]": 1,
+    "Unmanaged memory load: [...])+28+v256 @ rcx_v10*8]": 1
+   }
+  },
+  {
+   "path": "SelfActions.cs",
+   "before_errors": 149,
+   "before_markers": 363,
+   "merged_errors": 149,
+   "merged_markers": 363,
+   "merged_lines": 2777,
+   "merged_note_calls": 109,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 50,
+    "Method not found @ADDR": 48,
+    "Unmanaged memory load: [...]>)+40]": 7,
+    "Unmanaged memory load: [...])]": 2,
+    "Indirect call: [...] (should have been resolved before IL gen)": 1,
+    "Unmanaged memory load: [...])+v1343 @ rax_v71*8]": 1
+   }
+  },
+  {
+   "path": "PlaybackSpeedButton.cs",
+   "before_errors": 149,
+   "before_markers": 241,
+   "merged_errors": 149,
+   "merged_markers": 241,
+   "merged_lines": 1232,
+   "merged_note_calls": 50,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 27,
+    "Unmanaged memory load: [...]": 11,
+    "Unmanaged memory load: [...]>)+40]": 11,
+    "Indirect call: [...] (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "Reception/Controllers/GuestController.cs",
+   "before_errors": 144,
+   "before_markers": 271,
+   "merged_errors": 144,
+   "merged_markers": 271,
+   "merged_lines": 2706,
+   "merged_note_calls": 85,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 71,
+    "Method not found @ADDR": 12,
+    "Unmanaged memory load: [...])+20+v221 @ rbx_v8*4]": 1,
+    "Indirect jump: v174 @ r8_v10 (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "WRMY/Legal/CreditsMenu.cs",
+   "before_errors": 143,
+   "before_markers": 270,
+   "merged_errors": 143,
+   "merged_markers": 270,
+   "merged_lines": 2239,
+   "merged_note_calls": 54,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 27,
+    "Method not found @ADDR": 20,
+    "Unmanaged memory load: [...]>)+40]": 4,
+    "Indirect call: [...] (should have been resolved before IL gen)": 2,
+    "Indirect jump: v136 @ rax_v14 (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "DialogueManager.cs",
+   "before_errors": 143,
+   "before_markers": 247,
+   "merged_errors": 143,
+   "merged_markers": 247,
+   "merged_lines": 1824,
+   "merged_note_calls": 92,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 54,
+    "Method not found @ADDR": 30,
+    "Indirect call: [...] (should have been resolved before IL gen)": 5,
+    "Indirect call: v319.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v278.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v707.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "WRMY/Lobby/SecretCodeWindow.cs",
+   "before_errors": 143,
+   "before_markers": 220,
+   "merged_errors": 143,
+   "merged_markers": 220,
+   "merged_lines": 1705,
+   "merged_note_calls": 50,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 27,
+    "Unmanaged memory load: [...]": 12,
+    "Unmanaged memory load: [...]>)+40]": 8,
+    "Indirect call: v142.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v100.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v49.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "RageReaction.cs",
+   "before_errors": 139,
+   "before_markers": 278,
+   "merged_errors": 139,
+   "merged_markers": 278,
+   "merged_lines": 3182,
+   "merged_note_calls": 72,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 46,
+    "Unmanaged memory load: [...]": 18,
+    "Indirect call: [...] (should have been resolved before IL gen)": 4,
+    "Unmanaged memory load: [...]>)+40]": 3,
+    "Unmanaged memory load: [...])+24+v88 @ rdi_v7 (RageReaction+<Shake>d__94)*8]": 1
+   }
+  },
+  {
+   "path": "WRMY/Lobby/LobbyToast.cs",
+   "before_errors": 134,
+   "before_markers": 267,
+   "merged_errors": 134,
+   "merged_markers": 267,
+   "merged_lines": 1263,
+   "merged_note_calls": 75,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 34,
+    "Unmanaged memory load: [...]>)+40]": 22,
+    "Unmanaged memory load: [...]": 19
+   }
+  },
+  {
+   "path": "WRMY/Lobby/XwitterFeed.cs",
+   "before_errors": 130,
+   "before_markers": 162,
+   "merged_errors": 130,
+   "merged_markers": 162,
+   "merged_lines": 1501,
+   "merged_note_calls": 38,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 27,
+    "Method not found @ADDR": 9,
+    "Indirect jump: v86 @ rax_v12 (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect jump: v136 @ rax_v26 (System.IntPtr) (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "WRMY/Lobby/FertilityCycle.cs",
+   "before_errors": 129,
+   "before_markers": 252,
+   "merged_errors": 129,
+   "merged_markers": 252,
+   "merged_lines": 1254,
+   "merged_note_calls": 44,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 12,
+    "Unmanaged memory load: [...]": 11,
+    "Unmanaged memory load: [...])+10]": 6,
+    "Unmanaged memory load: [...])+20+v263 @ rdx_v5*4]": 2,
+    "Unmanaged memory load: [...])+24+v281 @ rcx_v11*4]": 2,
+    "Unmanaged memory load: [...])+28+v283 @ rcx_v15*4]": 2,
+    "Unmanaged memory load: [...])+20+v551 @ rdx_v7*4]": 1,
+    "Unmanaged memory load: [...])+24+v282 @ rcx_v13*4]": 1,
+    "Unmanaged memory load: [...])+28+v522 @ rcx_v17*4]": 1,
+    "Indirect jump: v284 @ rax_v18 (should have been resolved before IL gen)": 1,
+    "Indirect jump: v83 @ rax_v6 (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect jump: v53 @ rax_v5 (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect jump: v89 @ rax_v6 (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect jump: v104 @ rax_v13 (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v59.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "WRMY/Lobby/SensitivityPage.cs",
+   "before_errors": 126,
+   "before_markers": 250,
+   "merged_errors": 126,
+   "merged_markers": 250,
+   "merged_lines": 1486,
+   "merged_note_calls": 75,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 59,
+    "Method not found @ADDR": 11,
+    "Unmanaged memory load: [...]>)+40]": 5
+   }
+  },
+  {
+   "path": "WRMY/Lobby/MeasureDatabasePage.cs",
+   "before_errors": 126,
+   "before_markers": 243,
+   "merged_errors": 126,
+   "merged_markers": 243,
+   "merged_lines": 1781,
+   "merged_note_calls": 45,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 19,
+    "Unmanaged memory load: [...]": 18,
+    "Unmanaged memory load: [...]>)+40]": 4,
+    "Indirect call: [...] (should have been resolved before IL gen)": 3,
+    "Unmanaged memory load: [...])+38]": 1
+   }
+  },
+  {
+   "path": "MassageEnding.cs",
+   "before_errors": 125,
+   "before_markers": 255,
+   "merged_errors": 125,
+   "merged_markers": 255,
+   "merged_lines": 1913,
+   "merged_note_calls": 61,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 29,
+    "Unmanaged memory load: [...]": 23,
+    "Unmanaged memory load: [...]>)+40]": 4,
+    "Indirect call: [...] (should have been resolved before IL gen)": 3,
+    "Indirect jump: v71 @ rcx_v3 (should have been resolved before IL gen)": 1,
+    "Indirect jump: v60 @ rcx_v3 (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "SRouteMassage.cs",
+   "before_errors": 125,
+   "before_markers": 253,
+   "merged_errors": 125,
+   "merged_markers": 253,
+   "merged_lines": 2728,
+   "merged_note_calls": 68,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 35,
+    "Unmanaged memory load: [...]": 26,
+    "Unmanaged memory load: [...]>)+40]": 3,
+    "Indirect call: [...] (should have been resolved before IL gen)": 2,
+    "Indirect jump: v67 @ rcx_v3 (should have been resolved before IL gen)": 1,
+    "Indirect jump: v309 @ rax_v32 (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "WRMY/Lobby/EEPRoomTooltip.cs",
+   "before_errors": 123,
+   "before_markers": 255,
+   "merged_errors": 123,
+   "merged_markers": 255,
+   "merged_lines": 1238,
+   "merged_note_calls": 78,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 37,
+    "Method not found @ADDR": 21,
+    "Unmanaged memory load: [...]>)+40]": 6,
+    "Unmanaged memory load: [...])+28+v432 @ r8_v11*8]": 2,
+    "Unmanaged memory load: [...])+2C+v432 @ r8_v11*8]": 2,
+    "Unmanaged memory load: [...])+28+v41 @ r8_v2*8]": 2,
+    "Unmanaged memory load: [...])+2C+v41 @ r8_v2*8]": 2,
+    "Indirect call: [...] (should have been resolved before IL gen)": 2,
+    "Unmanaged memory load: [...])+30+v432 @ r8_v11*8]": 1,
+    "Unmanaged memory load: [...])+34+v432 @ r8_v11*8]": 1,
+    "Unmanaged memory load: [...])+30+v41 @ r8_v2*8]": 1,
+    "Unmanaged memory load: [...])+34+v41 @ r8_v2*8]": 1
+   }
+  },
+  {
+   "path": "ActionEntryButton.cs",
+   "before_errors": 121,
+   "before_markers": 188,
+   "merged_errors": 121,
+   "merged_markers": 188,
+   "merged_lines": 1405,
+   "merged_note_calls": 57,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 19,
+    "Method not found @ADDR": 18,
+    "Unmanaged memory load: [...]>)+40]": 11,
+    "Indirect call: [...] (should have been resolved before IL gen)": 3,
+    "Indirect jump: v155 @ rax_v3 (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect jump: v59 @ rax_v3 (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect jump: v104 @ rax_v4 (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect jump: v65 @ rax_v2 (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect jump: v33 @ rax_v1 (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Unmanaged memory load: [...])+20]": 1
+   }
+  },
+  {
+   "path": "FaceController.cs",
+   "before_errors": 108,
+   "before_markers": 185,
+   "merged_errors": 108,
+   "merged_markers": 185,
+   "merged_lines": 1950,
+   "merged_note_calls": 58,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 37,
+    "Method not found @ADDR": 16,
+    "Unmanaged memory load: [...]>)+40]": 5
+   }
+  },
+  {
+   "path": "ModeRuleHint.cs",
+   "before_errors": 103,
+   "before_markers": 180,
+   "merged_errors": 103,
+   "merged_markers": 180,
+   "merged_lines": 1088,
+   "merged_note_calls": 49,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 27,
+    "Unmanaged memory load: [...]>)+40]": 16,
+    "Unmanaged memory load: [...]": 6
+   }
+  },
+  {
+   "path": "SubPoseTogglePill.cs",
+   "before_errors": 101,
+   "before_markers": 112,
+   "merged_errors": 101,
+   "merged_markers": 112,
+   "merged_lines": 912,
+   "merged_note_calls": 18,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 13,
+    "Method not found @ADDR": 4,
+    "Unmanaged memory load: [...]>)+40]": 1
+   }
+  },
+  {
+   "path": "WRMY/Lobby/LobbyCuts.cs",
+   "before_errors": 100,
+   "before_markers": 227,
+   "merged_errors": 100,
+   "merged_markers": 227,
+   "merged_lines": 1821,
+   "merged_note_calls": 70,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 31,
+    "Unmanaged memory load: [...]": 20,
+    "Unmanaged memory load: [...])+20+v479 @ rcx_v14*8]": 9,
+    "Indirect call: [...] (should have been resolved before IL gen)": 4,
+    "Unmanaged memory load: [...]>)+40]": 3,
+    "Unmanaged memory load: [...])+24+v307 @ rbx_v6*8]": 2,
+    "Unmanaged memory load: [...])+2C+v307 @ rbx_v6*8]": 1
+   }
+  },
+  {
+   "path": "WRMY/Lobby/SpeakerFocus.cs",
+   "before_errors": 100,
+   "before_markers": 221,
+   "merged_errors": 100,
+   "merged_markers": 221,
+   "merged_lines": 1029,
+   "merged_note_calls": 74,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 60,
+    "Method not found @ADDR": 10,
+    "Indirect call: [...] (should have been resolved before IL gen)": 2,
+    "Unmanaged memory load: [...])+20+v878 @ rax_v35*4]": 1,
+    "Unmanaged memory load: [...])+28+v878 @ rax_v35*4]": 1
+   }
+  },
+  {
+   "path": "UIManager.cs",
+   "before_errors": 100,
+   "before_markers": 169,
+   "merged_errors": 100,
+   "merged_markers": 169,
+   "merged_lines": 1598,
+   "merged_note_calls": 35,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 21,
+    "Method not found @ADDR": 12,
+    "Indirect call: [...] (should have been resolved before IL gen)": 1,
+    "Unmanaged memory load: [...]>)+40]": 1
+   }
+  },
+  {
+   "path": "DialogueTrigger.cs",
+   "before_errors": 95,
+   "before_markers": 173,
+   "merged_errors": 95,
+   "merged_markers": 173,
+   "merged_lines": 2005,
+   "merged_note_calls": 49,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 20,
+    "Unmanaged memory load: [...]": 19,
+    "Indirect call: [...] (should have been resolved before IL gen)": 3,
+    "Indirect jump: v37 @ rax_v3 (System.IntPtr) (should have been resolved before IL gen)": 3,
+    "Unmanaged memory load: [...]>)+40]": 2,
+    "Indirect call: v102.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v217.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "PartCondition.cs",
+   "before_errors": 94,
+   "before_markers": 194,
+   "merged_errors": 94,
+   "merged_markers": 194,
+   "merged_lines": 1639,
+   "merged_note_calls": 60,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 29,
+    "Method not found @ADDR": 24,
+    "Indirect call: [...] (should have been resolved before IL gen)": 2,
+    "Indirect call: v431.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v86.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v1222.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v154.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v895.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "WRMY/Opening/OpeningIntro.cs",
+   "before_errors": 93,
+   "before_markers": 237,
+   "merged_errors": 93,
+   "merged_markers": 237,
+   "merged_lines": 2879,
+   "merged_note_calls": 62,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 38,
+    "Unmanaged memory load: [...]": 21,
+    "Unmanaged memory load: [...]>)+40]": 2,
+    "Indirect jump: v60 @ rcx_v3 (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "Lobby/DateSkip/DateSkipController.cs",
+   "before_errors": 93,
+   "before_markers": 195,
+   "merged_errors": 93,
+   "merged_markers": 195,
+   "merged_lines": 1574,
+   "merged_note_calls": 65,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 55,
+    "Method not found @ADDR": 8,
+    "Unmanaged memory load: [...]>)+40]": 2
+   }
+  },
+  {
+   "path": "Lobby/DateSkip/DateSkipSidePanel.cs",
+   "before_errors": 90,
+   "before_markers": 174,
+   "merged_errors": 90,
+   "merged_markers": 174,
+   "merged_lines": 1562,
+   "merged_note_calls": 58,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 36,
+    "Method not found @ADDR": 13,
+    "Indirect call: [...] (should have been resolved before IL gen)": 3,
+    "Indirect jump: v12 @ rax_v1 (System.IntPtr) (should have been resolved before IL gen)": 3,
+    "Unmanaged memory load: [...]>)+40]": 2,
+    "Indirect call: get.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "WRMY/Lobby/StandingFace.cs",
+   "before_errors": 90,
+   "before_markers": 163,
+   "merged_errors": 90,
+   "merged_markers": 163,
+   "merged_lines": 1184,
+   "merged_note_calls": 37,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 22,
+    "Unmanaged memory load: [...]": 15
+   }
+  },
+  {
+   "path": "ArinNextPanel.cs",
+   "before_errors": 90,
+   "before_markers": 130,
+   "merged_errors": 90,
+   "merged_markers": 130,
+   "merged_lines": 801,
+   "merged_note_calls": 36,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 15,
+    "Unmanaged memory load: [...]": 14,
+    "Unmanaged memory load: [...]>)+40]": 6,
+    "Indirect jump: v78 @ rax_v6 (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "StatusPageBuilder.cs",
+   "before_errors": 89,
+   "before_markers": 168,
+   "merged_errors": 89,
+   "merged_markers": 168,
+   "merged_lines": 1102,
+   "merged_note_calls": 50,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 30,
+    "Method not found @ADDR": 17,
+    "Indirect call: [...] (should have been resolved before IL gen)": 1,
+    "Indirect jump: v125 @ rcx_v7 (should have been resolved before IL gen)": 1,
+    "Unmanaged memory load: [...]>)+40]": 1
+   }
+  },
+  {
+   "path": "MapManager.cs",
+   "before_errors": 87,
+   "before_markers": 147,
+   "merged_errors": 87,
+   "merged_markers": 147,
+   "merged_lines": 1422,
+   "merged_note_calls": 38,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 27,
+    "Method not found @ADDR": 9,
+    "Indirect call: v354.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: [...] (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "M1Massage.cs",
+   "before_errors": 84,
+   "before_markers": 241,
+   "merged_errors": 84,
+   "merged_markers": 241,
+   "merged_lines": 1956,
+   "merged_note_calls": 81,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 37,
+    "Method not found @ADDR": 32,
+    "Unmanaged memory load: [...]>)+40]": 9,
+    "Indirect call: v77.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Unmanaged memory load: [...])]": 1,
+    "Indirect call: [...] (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "Reception/UI/ObedienceLevelHint.cs",
+   "before_errors": 83,
+   "before_markers": 200,
+   "merged_errors": 83,
+   "merged_markers": 200,
+   "merged_lines": 1160,
+   "merged_note_calls": 67,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 32,
+    "Unmanaged memory load: [...]>)+40]": 17,
+    "Unmanaged memory load: [...]": 16,
+    "Indirect call: [...] (should have been resolved before IL gen)": 2
+   }
+  },
+  {
+   "path": "BodyPoseController.cs",
+   "before_errors": 83,
+   "before_markers": 177,
+   "merged_errors": 83,
+   "merged_markers": 177,
+   "merged_lines": 3614,
+   "merged_note_calls": 61,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 45,
+    "Method not found @ADDR": 12,
+    "Indirect jump: v110 @ rax_v6 (should have been resolved before IL gen)": 1,
+    "Indirect call: [...] (should have been resolved before IL gen)": 1,
+    "Indirect call: v802.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v340.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "Reception/Controllers/PlayerController.cs",
+   "before_errors": 83,
+   "before_markers": 135,
+   "merged_errors": 83,
+   "merged_markers": 135,
+   "merged_lines": 1206,
+   "merged_note_calls": 48,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 25,
+    "Method not found @ADDR": 23
+   }
+  },
+  {
+   "path": "SMMassage.cs",
+   "before_errors": 77,
+   "before_markers": 174,
+   "merged_errors": 77,
+   "merged_markers": 174,
+   "merged_lines": 1903,
+   "merged_note_calls": 45,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 26,
+    "Unmanaged memory load: [...]": 12,
+    "Unmanaged memory load: [...]>)+40]": 5,
+    "Indirect jump: v52 @ rcx_v3 (should have been resolved before IL gen)": 1,
+    "Indirect call: v56.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "MRouteMassage.cs",
+   "before_errors": 76,
+   "before_markers": 195,
+   "merged_errors": 76,
+   "merged_markers": 195,
+   "merged_lines": 1405,
+   "merged_note_calls": 67,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 47,
+    "Method not found @ADDR": 14,
+    "Unmanaged memory load: [...]>)+40]": 4,
+    "Indirect call: [...] (should have been resolved before IL gen)": 2
+   }
+  },
+  {
+   "path": "WRMY/Lobby/ChatTable.cs",
+   "before_errors": 76,
+   "before_markers": 95,
+   "merged_errors": 76,
+   "merged_markers": 95,
+   "merged_lines": 760,
+   "merged_note_calls": 19,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 11,
+    "Unmanaged memory load: [...]>)+40]": 6,
+    "Indirect call: [...] (should have been resolved before IL gen)": 1,
+    "Unmanaged memory load: [...]": 1
+   }
+  },
+  {
+   "path": "WRMY/Lobby/StartButtonGlow.cs",
+   "before_errors": 61,
+   "before_markers": 145,
+   "merged_errors": 61,
+   "merged_markers": 145,
+   "merged_lines": 813,
+   "merged_note_calls": 31,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 14,
+    "Unmanaged memory load: [...]": 14,
+    "Unmanaged memory load: [...]>)+40]": 2,
+    "Indirect call: v541 @ rax_v16 (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "LockerMiniGame/ArinLobbyFlow.cs",
+   "before_errors": 60,
+   "before_markers": 146,
+   "merged_errors": 60,
+   "merged_markers": 146,
+   "merged_lines": 1992,
+   "merged_note_calls": 41,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 24,
+    "Method not found @ADDR": 14,
+    "Indirect call: [...] (should have been resolved before IL gen)": 3
+   }
+  },
+  {
+   "path": "OrderSlotDrag.cs",
+   "before_errors": 60,
+   "before_markers": 125,
+   "merged_errors": 60,
+   "merged_markers": 125,
+   "merged_lines": 677,
+   "merged_note_calls": 25,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 13,
+    "Unmanaged memory load: [...]": 5,
+    "Unmanaged memory load: [...]>)+40]": 5,
+    "Indirect call: [...] (should have been resolved before IL gen)": 1,
+    "Indirect jump: [...] (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "WRMY/Lobby/ChatStageBox.cs",
+   "before_errors": 57,
+   "before_markers": 88,
+   "merged_errors": 57,
+   "merged_markers": 88,
+   "merged_lines": 400,
+   "merged_note_calls": 19,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 6,
+    "Unmanaged memory load: [...]": 6,
+    "Unmanaged memory load: [...])+20+v317 @ rbx_v4*8]": 2,
+    "Unmanaged memory load: [...])+24+v317 @ rbx_v4*8]": 2,
+    "Unmanaged memory load: [...])+24+v120 @ rbx_v3*8]": 2,
+    "Unmanaged memory load: [...])+20+v120 @ rbx_v3*8]": 1
+   }
+  },
+  {
+   "path": "WRMY/Lobby/HStatus.cs",
+   "before_errors": 56,
+   "before_markers": 196,
+   "merged_errors": 56,
+   "merged_markers": 196,
+   "merged_lines": 1827,
+   "merged_note_calls": 88,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 51,
+    "Method not found @ADDR": 27,
+    "Unmanaged memory load: [...]>)+40]": 7,
+    "Indirect jump: v53 @ rax_v5 (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v333.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v127.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "MassageModeUI.cs",
+   "before_errors": 53,
+   "before_markers": 73,
+   "merged_errors": 53,
+   "merged_markers": 73,
+   "merged_lines": 583,
+   "merged_note_calls": 14,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 10,
+    "Method not found @ADDR": 4
+   }
+  },
+  {
+   "path": "LockerMiniGame/TimerGauge.cs",
+   "before_errors": 51,
+   "before_markers": 108,
+   "merged_errors": 51,
+   "merged_markers": 108,
+   "merged_lines": 647,
+   "merged_note_calls": 24,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 10,
+    "Method not found @ADDR": 10,
+    "Unmanaged memory load: [...]>)+40]": 4
+   }
+  },
+  {
+   "path": "WRMY/Lobby/AnalPulse.cs",
+   "before_errors": 47,
+   "before_markers": 126,
+   "merged_errors": 47,
+   "merged_markers": 126,
+   "merged_lines": 663,
+   "merged_note_calls": 49,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 45,
+    "Method not found @ADDR": 2,
+    "Indirect jump: v124 @ rcx_v5 (should have been resolved before IL gen)": 1,
+    "Indirect jump: v150 @ rcx_v3 (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "OptionButtons.cs",
+   "before_errors": 44,
+   "before_markers": 175,
+   "merged_errors": 44,
+   "merged_markers": 175,
+   "merged_lines": 2966,
+   "merged_note_calls": 44,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 31,
+    "Unmanaged memory load: [...]": 8,
+    "Indirect jump: v52 @ rcx_v3 (should have been resolved before IL gen)": 2,
+    "Indirect jump: v58 @ rcx_v3 (should have been resolved before IL gen)": 2,
+    "Indirect call: v182.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "WRMY/Lobby/FertilityIcon.cs",
+   "before_errors": 44,
+   "before_markers": 105,
+   "merged_errors": 44,
+   "merged_markers": 105,
+   "merged_lines": 765,
+   "merged_note_calls": 33,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 19,
+    "Unmanaged memory load: [...]": 8,
+    "Unmanaged memory load: [...]>)+40]": 6
+   }
+  },
+  {
+   "path": "WRMY/Lobby/EroUnlocks.cs",
+   "before_errors": 42,
+   "before_markers": 62,
+   "merged_errors": 42,
+   "merged_markers": 62,
+   "merged_lines": 678,
+   "merged_note_calls": 21,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 12,
+    "Unmanaged memory load: [...]": 4,
+    "Indirect call: v373.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v485.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect jump: v113 @ rax_v8 (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v480.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v432.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "Reception/Controllers/PlayerActionSequencer.cs",
+   "before_errors": 36,
+   "before_markers": 209,
+   "merged_errors": 36,
+   "merged_markers": 209,
+   "merged_lines": 2501,
+   "merged_note_calls": 80,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 32,
+    "Unmanaged memory load: [...]": 13,
+    "Indirect call: onApplyEffect.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 3,
+    "Indirect call: onComplete.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 2,
+    "Indirect call: v63.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v614.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v557.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v303.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v589.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v469.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect jump: v425 @ rcx_v43 (should have been resolved before IL gen)": 1,
+    "Indirect call: v335.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect jump: v230 @ rcx_v6 (should have been resolved before IL gen)": 1,
+    "Indirect call: v93.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v207.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect jump: v254 @ rcx_v12 (should have been resolved before IL gen)": 1,
+    "Indirect call: v330.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v199.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect jump: v272 @ rcx_v30 (should have been resolved before IL gen)": 1,
+    "Indirect call: v216.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v198.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v97.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect jump: v119 @ rcx_v16 (should have been resolved before IL gen)": 1,
+    "Indirect call: v73.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v205.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect jump: v252 @ rcx_v12 (should have been resolved before IL gen)": 1,
+    "Indirect call: v329.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect jump: v58 @ rcx_v3 (should have been resolved before IL gen)": 1,
+    "Indirect call: onOutfitChange.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v69.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect jump: v49 @ rcx_v4 (should have been resolved before IL gen)": 1,
+    "Indirect jump: v17 @ rcx_v2 (should have been resolved before IL gen)": 1,
+    "Indirect call: onSequenceDone.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect jump: v522 @ rcx_v40 (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "LanguageManager.cs",
+   "before_errors": 36,
+   "before_markers": 54,
+   "merged_errors": 36,
+   "merged_markers": 54,
+   "merged_lines": 673,
+   "merged_note_calls": 21,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 14,
+    "Method not found @ADDR": 6,
+    "Indirect call: v164.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "WRMY/Lobby/FertilityPulse.cs",
+   "before_errors": 34,
+   "before_markers": 128,
+   "merged_errors": 34,
+   "merged_markers": 128,
+   "merged_lines": 604,
+   "merged_note_calls": 54,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 45,
+    "Method not found @ADDR": 9
+   }
+  },
+  {
+   "path": "WRMY/Lobby/DanaLaundryDay.cs",
+   "before_errors": 34,
+   "before_markers": 71,
+   "merged_errors": 34,
+   "merged_markers": 71,
+   "merged_lines": 771,
+   "merged_note_calls": 13,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 11,
+    "Method not found @ADDR": 2
+   }
+  },
+  {
+   "path": "PainFlash.cs",
+   "before_errors": 32,
+   "before_markers": 48,
+   "merged_errors": 32,
+   "merged_markers": 48,
+   "merged_lines": 613,
+   "merged_note_calls": 13,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 6,
+    "Unmanaged memory load: [...]>)+40]": 4,
+    "Method not found @ADDR": 3
+   }
+  },
+  {
+   "path": "CustomerManager.cs",
+   "before_errors": 29,
+   "before_markers": 69,
+   "merged_errors": 29,
+   "merged_markers": 69,
+   "merged_lines": 410,
+   "merged_note_calls": 39,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 38,
+    "Unmanaged memory load: [...])]": 1
+   }
+  },
+  {
+   "path": "WRMY/Lobby/LaundryBasketTalk.cs",
+   "before_errors": 29,
+   "before_markers": 31,
+   "merged_errors": 29,
+   "merged_markers": 31,
+   "merged_lines": 464,
+   "merged_note_calls": 9,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 6,
+    "Method not found @ADDR": 3
+   }
+  },
+  {
+   "path": "LockerMiniGame/ArinFaceScript.cs",
+   "before_errors": 26,
+   "before_markers": 30,
+   "merged_errors": 26,
+   "merged_markers": 30,
+   "merged_lines": 413,
+   "merged_note_calls": 3,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 3
+   }
+  },
+  {
+   "path": "TMPro/Examples/TMP_TextSelector_A.cs",
+   "before_errors": 24,
+   "before_markers": 84,
+   "merged_errors": 24,
+   "merged_markers": 84,
+   "merged_lines": 295,
+   "merged_note_calls": 36,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...])]": 13,
+    "Unmanaged memory load: [...]": 12,
+    "Unmanaged memory load: [...])+20+v1292 @ rcx_v24*8]": 3,
+    "Indirect jump: v81 @ rax_v9 (should have been resolved before IL gen)": 1,
+    "Unmanaged memory load: [...])+20+v1299 @ rcx_v68*8]": 1,
+    "Unmanaged memory load: [...])+58+v198 @ rcx_v62*8]": 1,
+    "Unmanaged memory load: [...])+20+v1240 @ rcx_v42*8]": 1,
+    "Unmanaged memory load: [...])+30+v1240 @ rcx_v42*8]": 1,
+    "Unmanaged memory load: [...])+40+v1240 @ rcx_v42*8]": 1,
+    "Unmanaged memory load: [...])+30+v1292 @ rcx_v24*8]": 1,
+    "Unmanaged memory load: [...])+58]": 1
+   }
+  },
+  {
+   "path": "Reception/Controllers/GameStateManager.cs",
+   "before_errors": 24,
+   "before_markers": 56,
+   "merged_errors": 24,
+   "merged_markers": 56,
+   "merged_lines": 1001,
+   "merged_note_calls": 4,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 4
+   }
+  },
+  {
+   "path": "Reception/Controllers/DanaExpressionRotator.cs",
+   "before_errors": 24,
+   "before_markers": 55,
+   "merged_errors": 24,
+   "merged_markers": 55,
+   "merged_lines": 265,
+   "merged_note_calls": 14,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 8,
+    "Unmanaged memory load: [...])+20+v1011 @ rcx_v28*8]": 1,
+    "Unmanaged memory load: [...])+30+v1011 @ rcx_v28*8]": 1,
+    "Unmanaged memory load: [...])+40+v1011 @ rcx_v28*8]": 1,
+    "Unmanaged memory load: [...])+FFFFFFF0+v1021 @ rcx_v56*8]": 1,
+    "Unmanaged memory load: [...])+v1021 @ rcx_v56*8]": 1,
+    "Unmanaged memory load: [...])+10+v1021 @ rcx_v56*8]": 1
+   }
+  },
+  {
+   "path": "LockerMiniGame/LobbyLockerDoors.cs",
+   "before_errors": 24,
+   "before_markers": 49,
+   "merged_errors": 24,
+   "merged_markers": 49,
+   "merged_lines": 657,
+   "merged_note_calls": 11,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...])]": 5,
+    "Unmanaged memory load: [...]": 4,
+    "Method not found @ADDR": 2
+   }
+  },
+  {
+   "path": "MassageGaugeUI.cs",
+   "before_errors": 23,
+   "before_markers": 102,
+   "merged_errors": 23,
+   "merged_markers": 102,
+   "merged_lines": 1661,
+   "merged_note_calls": 23,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 16,
+    "Unmanaged memory load: [...]": 5,
+    "Indirect call: v692.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect call: v666.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "MassageRejection.cs",
+   "before_errors": 22,
+   "before_markers": 85,
+   "merged_errors": 22,
+   "merged_markers": 85,
+   "merged_lines": 562,
+   "merged_note_calls": 31,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 19,
+    "Unmanaged memory load: [...]": 12
+   }
+  },
+  {
+   "path": "WRMY/Lobby/ArinChat.cs",
+   "before_errors": 22,
+   "before_markers": 25,
+   "merged_errors": 22,
+   "merged_markers": 25,
+   "merged_lines": 409,
+   "merged_note_calls": 6,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 6
+   }
+  },
+  {
+   "path": "LineFormat.cs",
+   "before_errors": 21,
+   "before_markers": 37,
+   "merged_errors": 21,
+   "merged_markers": 37,
+   "merged_lines": 318,
+   "merged_note_calls": 8,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...])+v549 @ rax_v25*8]": 6,
+    "Unmanaged memory load: [...]": 1,
+    "Indirect jump: [...] (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "MassageActionTable.cs",
+   "before_errors": 21,
+   "before_markers": 30,
+   "merged_errors": 21,
+   "merged_markers": 30,
+   "merged_lines": 372,
+   "merged_note_calls": 9,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 5,
+    "Method not found @ADDR": 4
+   }
+  },
+  {
+   "path": "FaceZoom.cs",
+   "before_errors": 20,
+   "before_markers": 46,
+   "merged_errors": 20,
+   "merged_markers": 46,
+   "merged_lines": 472,
+   "merged_note_calls": 13,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 9,
+    "Method not found @ADDR": 4
+   }
+  },
+  {
+   "path": "TMPro/Examples/Benchmark01_UGUI.cs",
+   "before_errors": 18,
+   "before_markers": 79,
+   "merged_errors": 18,
+   "merged_markers": 79,
+   "merged_lines": 355,
+   "merged_note_calls": 45,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 38,
+    "Indirect call: [...] (should have been resolved before IL gen)": 5,
+    "Method not found @ADDR": 2
+   }
+  },
+  {
+   "path": "SaveSlot.cs",
+   "before_errors": 18,
+   "before_markers": 47,
+   "merged_errors": 18,
+   "merged_markers": 47,
+   "merged_lines": 601,
+   "merged_note_calls": 8,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 4,
+    "Unmanaged memory load: [...]": 2,
+    "Unmanaged memory load: [...]>)+40]": 1,
+    "Indirect call: [...] (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "Reception/Data/GameState.cs",
+   "before_errors": 17,
+   "before_markers": 55,
+   "merged_errors": 17,
+   "merged_markers": 55,
+   "merged_lines": 765,
+   "merged_note_calls": 9,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 4,
+    "Unmanaged memory load: [...]": 3,
+    "Unmanaged memory load: [...])+2C]": 1,
+    "Unmanaged memory load: [...]>)+40]": 1
+   }
+  },
+  {
+   "path": "BubbleLine.cs",
+   "before_errors": 17,
+   "before_markers": 49,
+   "merged_errors": 17,
+   "merged_markers": 49,
+   "merged_lines": 633,
+   "merged_note_calls": 18,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 14,
+    "Method not found @ADDR": 3,
+    "Indirect jump: v440 @ rax_v37 (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "SaveLoadPanel.cs",
+   "before_errors": 17,
+   "before_markers": 36,
+   "merged_errors": 17,
+   "merged_markers": 36,
+   "merged_lines": 575,
+   "merged_note_calls": 11,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 4,
+    "Unmanaged memory load: [...]": 3,
+    "Unmanaged memory load: [...]>)+40]": 2,
+    "Indirect call: v25.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Indirect jump: v99 @ rax_v12 (System.IntPtr) (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "ButtonHoverScale.cs",
+   "before_errors": 16,
+   "before_markers": 23,
+   "merged_errors": 16,
+   "merged_markers": 23,
+   "merged_lines": 288,
+   "merged_note_calls": 6,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 4,
+    "Method not found @ADDR": 2
+   }
+  },
+  {
+   "path": "TipToast.cs",
+   "before_errors": 15,
+   "before_markers": 57,
+   "merged_errors": 15,
+   "merged_markers": 57,
+   "merged_lines": 509,
+   "merged_note_calls": 25,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 20,
+    "Method not found @ADDR": 4,
+    "Indirect call: [...] (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "WRMY/Legal/LicenseMenu.cs",
+   "before_errors": 15,
+   "before_markers": 33,
+   "merged_errors": 15,
+   "merged_markers": 33,
+   "merged_lines": 520,
+   "merged_note_calls": 8,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 7,
+    "Method not found @ADDR": 1
+   }
+  },
+  {
+   "path": "Reception/Controllers/GuestRoutineController.cs",
+   "before_errors": 14,
+   "before_markers": 87,
+   "merged_errors": 14,
+   "merged_markers": 87,
+   "merged_lines": 1485,
+   "merged_note_calls": 15,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 8,
+    "Method not found @ADDR": 7
+   }
+  },
+  {
+   "path": "FadeInOut.cs",
+   "before_errors": 13,
+   "before_markers": 55,
+   "merged_errors": 13,
+   "merged_markers": 55,
+   "merged_lines": 843,
+   "merged_note_calls": 12,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 10,
+    "Indirect call: v41.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+    "Unmanaged memory load: [...]": 1
+   }
+  },
+  {
+   "path": "WRMY/Lobby/MapClickGuard.cs",
+   "before_errors": 13,
+   "before_markers": 35,
+   "merged_errors": 13,
+   "merged_markers": 35,
+   "merged_lines": 237,
+   "merged_note_calls": 13,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 8,
+    "Unmanaged memory load: [...]": 2,
+    "Unmanaged memory load: [...]>)+40]": 2,
+    "Indirect jump: v98 @ rax_v5 (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "BraPeekSlider.cs",
+   "before_errors": 12,
+   "before_markers": 57,
+   "merged_errors": 12,
+   "merged_markers": 57,
+   "merged_lines": 860,
+   "merged_note_calls": 15,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 9,
+    "Unmanaged memory load: [...]": 6
+   }
+  },
+  {
+   "path": "LockerMiniGame/ArinStandingLook.cs",
+   "before_errors": 12,
+   "before_markers": 32,
+   "merged_errors": 12,
+   "merged_markers": 32,
+   "merged_lines": 436,
+   "merged_note_calls": 6,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 6
+   }
+  },
+  {
+   "path": "Reception/Controllers/StrainResolver.cs",
+   "before_errors": 11,
+   "before_markers": 38,
+   "merged_errors": 11,
+   "merged_markers": 38,
+   "merged_lines": 171,
+   "merged_note_calls": 12,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 8,
+    "Unmanaged memory load: [...]>)+40]": 3,
+    "Unmanaged memory load: [...]": 1
+   }
+  },
+  {
+   "path": "WRMY/Lobby/MapHitArea.cs",
+   "before_errors": 10,
+   "before_markers": 31,
+   "merged_errors": 10,
+   "merged_markers": 31,
+   "merged_lines": 118,
+   "merged_note_calls": 10,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...])+24+v234 @ rdx_v6*8]": 4,
+    "Unmanaged memory load: [...])+24+v237 @ rcx_v10*8]": 3,
+    "Unmanaged memory load: [...])+20+v234 @ rdx_v6*8]": 2,
+    "Unmanaged memory load: [...])+20+v237 @ rcx_v10*8]": 1
+   }
+  },
+  {
+   "path": "Reception/Controllers/DanaAssShakeVisual.cs",
+   "before_errors": 10,
+   "before_markers": 25,
+   "merged_errors": 10,
+   "merged_markers": 25,
+   "merged_lines": 479,
+   "merged_note_calls": 6,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 3,
+    "Method not found @ADDR": 3
+   }
+  },
+  {
+   "path": "LockerMiniGame/LockerEntryDoor.cs",
+   "before_errors": 7,
+   "before_markers": 32,
+   "merged_errors": 7,
+   "merged_markers": 32,
+   "merged_lines": 359,
+   "merged_note_calls": 19,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 16,
+    "Method not found @ADDR": 2,
+    "Indirect jump: v31 @ rax_v3 (System.IntPtr) (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "LockerMiniGame/LockerLobbyReturn.cs",
+   "before_errors": 6,
+   "before_markers": 37,
+   "merged_errors": 6,
+   "merged_markers": 37,
+   "merged_lines": 636,
+   "merged_note_calls": 12,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 9,
+    "Unmanaged memory load: [...]": 2,
+    "Indirect jump: v62 @ rcx_v3 (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "TMPro/Examples/Benchmark04.cs",
+   "before_errors": 6,
+   "before_markers": 12,
+   "merged_errors": 6,
+   "merged_markers": 12,
+   "merged_lines": 93,
+   "merged_note_calls": 2,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Indirect call: [...] (should have been resolved before IL gen)": 2
+   }
+  },
+  {
+   "path": "Reception/Utils/GuestDebugUI.cs",
+   "before_errors": 5,
+   "before_markers": 20,
+   "merged_errors": 5,
+   "merged_markers": 20,
+   "merged_lines": 366,
+   "merged_note_calls": 2,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 2
+   }
+  },
+  {
+   "path": "WRMY/Lobby/MeasureBody.cs",
+   "before_errors": 4,
+   "before_markers": 72,
+   "merged_errors": 4,
+   "merged_markers": 72,
+   "merged_lines": 655,
+   "merged_note_calls": 23,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 23
+   }
+  },
+  {
+   "path": "Reception/Controllers/DanaArmSelector.cs",
+   "before_errors": 4,
+   "before_markers": 59,
+   "merged_errors": 4,
+   "merged_markers": 59,
+   "merged_lines": 760,
+   "merged_note_calls": 26,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 23,
+    "Indirect jump: v79 @ rax_v14 (should have been resolved before IL gen)": 1,
+    "Indirect jump: v81 @ rax_v7 (should have been resolved before IL gen)": 1,
+    "Indirect jump: v49 @ rcx_v3 (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "Hstatus1Manager.cs",
+   "before_errors": 4,
+   "before_markers": 29,
+   "merged_errors": 4,
+   "merged_markers": 29,
+   "merged_lines": 431,
+   "merged_note_calls": 16,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 16
+   }
+  },
+  {
+   "path": "Reception/Controllers/TouchRefuseCoverRules.cs",
+   "before_errors": 2,
+   "before_markers": 48,
+   "merged_errors": 2,
+   "merged_markers": 48,
+   "merged_lines": 418,
+   "merged_note_calls": 11,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 9,
+    "Indirect jump: v111 @ rcx_v50 (should have been resolved before IL gen)": 1,
+    "Indirect jump: v87 @ rcx_v7 (should have been resolved before IL gen)": 1
+   }
+  },
+  {
+   "path": "SoundManager.cs",
+   "before_errors": 2,
+   "before_markers": 18,
+   "merged_errors": 2,
+   "merged_markers": 18,
+   "merged_lines": 206,
+   "merged_note_calls": 8,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Method not found @ADDR": 5,
+    "Unmanaged memory load: [...]": 3
+   }
+  },
+  {
+   "path": "TMPro/Examples/TMP_UiFrameRateCounter.cs",
+   "before_errors": 1,
+   "before_markers": 10,
+   "merged_errors": 1,
+   "merged_markers": 10,
+   "merged_lines": 184,
+   "merged_note_calls": 4,
+   "merged_override_sha256": null,
+   "note_kinds": {
+    "Unmanaged memory load: [...]": 4
+   }
+  }
+ ]
+}
