@@ -202,3 +202,26 @@ if(MSVC)
 else()
   target_compile_options(dg_fix10_agent43_runtime_bcs PRIVATE -Wall -Wextra -Wpedantic -Werror)
 endif()
+
+# fix10 helper (agent-37): regression tests for the recovered legacy save scan
+# (VA 0x1461b0cf0) wired through BcsPersistence (directory named *.sav ignored,
+# rollback on copy failure, active-root gate, PS4 nested layout no-op).
+add_executable(dg_fix10_agent37_legacy_scan_tests test_fix10_agent37_legacy_scan.cpp)
+target_link_libraries(dg_fix10_agent37_legacy_scan_tests PRIVATE
+  dg_ps4_app
+  dg_save
+  dg_warnings
+)
+target_compile_features(dg_fix10_agent37_legacy_scan_tests PRIVATE cxx_std_17)
+set_target_properties(dg_fix10_agent37_legacy_scan_tests PROPERTIES CXX_EXTENSIONS OFF)
+target_compile_definitions(dg_fix10_agent37_legacy_scan_tests PRIVATE
+  DG_SAVE_FIXTURE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../../src/save/tests/fixtures"
+)
+if(MSVC)
+  target_compile_options(dg_fix10_agent37_legacy_scan_tests PRIVATE /W4 /utf-8)
+else()
+  target_compile_options(dg_fix10_agent37_legacy_scan_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()
+if(NOT DG_TARGET_PS4)
+  add_test(NAME dg_fix10_agent37_legacy_scan_tests COMMAND dg_fix10_agent37_legacy_scan_tests)
+endif()

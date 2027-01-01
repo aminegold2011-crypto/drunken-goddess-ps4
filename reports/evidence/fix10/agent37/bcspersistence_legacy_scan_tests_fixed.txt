@@ -1,0 +1,5 @@
+[PASS] sibling_legacy_migration_ignores_sav_directory (19 checks)
+[PASS] failed_copy_rolls_back_active_root_before_recovery (12 checks)
+[PASS] active_root_existing_skips_legacy_scan (7 checks)
+[PASS] ps4_nested_legacy_root_is_noop_and_files_untouched (7 checks)
+fix10 agent37 BcsPersistence legacy scan tests: 45 checks, 0 failures

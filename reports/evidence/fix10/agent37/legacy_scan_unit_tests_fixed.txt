@@ -1,0 +1,10 @@
+[PASS] skips_when_active_root_exists (8 checks)
+[PASS] skips_when_legacy_root_missing (5 checks)
+[PASS] copies_top_level_sav_and_leaves_legacy_untouched (19 checks)
+[PASS] case_insensitive_sav_suffix_like_windows_findfiles (6 checks)
+[PASS] legacy_dir_without_sav_creates_empty_active_root (6 checks)
+[PASS] rollback_on_copy_failure_removes_active_root (11 checks)
+[PASS] once_per_process_guard_caches_result (7 checks)
+[PASS] host_bcs_paths_layout_migrates_fixture_slot (14 checks)
+[PASS] ps4_nested_legacy_root_gate_is_faithful_noop (5 checks)
+bcs legacy scan tests: 81 checks, 0 failures

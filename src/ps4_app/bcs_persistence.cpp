@@ -8,6 +8,7 @@
 #include <utility>
 #include <vector>
 
+#include "dg/save/bcs_legacy_scan.hpp"
 #include "dg/save/error.hpp"
 #include "dg/save/gvas.hpp"
 #include "dg/save/save_io.hpp"
@@ -18,20 +19,6 @@ namespace {
 
 using dg::save::ErrorCode;
 using dg::save::Result;
-
-bool ends_with_sav(const std::string& name) {
-  if (name.size() < 4) return false;
-  const std::string tail = name.substr(name.size() - 4);
-  char c0 = tail[0];
-  char c1 = tail[1];
-  char c2 = tail[2];
-  char c3 = tail[3];
-  auto lower = [](char c) {
-    return (c >= 'A' && c <= 'Z') ? static_cast<char>(c - 'A' + 'a') : c;
-  };
-  return lower(c0) == '.' && lower(c1) == 's' && lower(c2) == 'a' &&
-         lower(c3) == 'v';
-}
 
 // Strict canonical decimal int32 token (optional leading '-'; no spaces).
 bool parse_i32_token(const std::string& token, int32_t& out) {
@@ -322,46 +309,36 @@ void BcsPersistence::legacy_scan() {
   legacy_scan_detail_.clear();
   const std::string& legacy = paths_.legacy_save_root;
   if (legacy.empty()) return;
-  // Copy-only legacy top-level *.sav scan into a missing active root.  On the
-  // PS4 path layout (bcs_paths_for_ps4) legacy_save_root is <save_root>/save,
-  // a child of the active root, so when the active root exists this scan is a
-  // no-op (DGRS files under save/ are left untouched and ignored).  Real
-  // DGRS->BCS migration for the nested PS4 layout is console-PENDING; this
-  // scan only handles sibling legacy directories (e.g. Windows default paths).
-  if (dg::save::directory_exists(paths_.save_root)) return;
-  if (!dg::save::directory_exists(legacy)) return;
-  const dg::save::DirectoryListResult listed = dg::save::list_directory(legacy);
-  if (!listed.ok()) {
-    legacy_scan_detail_ = "legacy scan skipped: " + listed.detail;
-    return;
-  }
-  std::vector<std::string> copied;
-  std::string failure;
-  for (const std::string& name : listed.names) {
-    if (!ends_with_sav(name)) continue;
-    const std::string src = dg::save::join_path(legacy, name);
-    const std::string dst = dg::save::join_path(paths_.save_root, name);
-    const dg::save::FileReadResult rd = dg::save::read_file(src);
-    if (!rd.ok()) {
-      failure = "read " + src + ": " + rd.detail;
+  // Copy-only legacy top-level *.sav scan into a missing active root (original
+  // VA 0x1461b0cf0), shared with the host BcsBootSaveStore through
+  // dg::save::scan_and_copy_legacy_saves so both runtimes use one recovered
+  // implementation: active root exists -> no-op; legacy root missing -> no-op;
+  // create the active root tree; copy top-level regular *.sav files (a
+  // directory named *.sav is ignored, matching FindFiles bDirectories=false);
+  // any failed copy rolls back by deleting the active root recursively; the
+  // legacy files are never moved or deleted.
+  //
+  // On the PS4 path layout (bcs_paths_for_ps4) legacy_save_root is
+  // <save_root>/save, a child of the active root, so when the active root
+  // exists this scan is a no-op (DGRS files under save/ are left untouched and
+  // ignored).  Real DGRS->BCS migration for the nested PS4 layout is
+  // console-PENDING; this scan only handles sibling legacy directories (e.g.
+  // Windows default paths).
+  const dg::save::LegacyScanResult scan = dg::save::scan_and_copy_legacy_saves(
+      paths_.save_root, paths_.legacy_save_root);
+  switch (scan.outcome) {
+    case dg::save::LegacyScanOutcome::Copied:
+      legacy_scan_detail_ = "copied " + std::to_string(scan.copied.size()) +
+                            " legacy .sav file(s) from " + legacy;
       break;
-    }
-    const Result<void> wr = dg::save::atomic_write_file(dst, rd.bytes);
-    if (!wr.ok()) {
-      failure = "copy " + name + ": " + wr.error().message;
+    case dg::save::LegacyScanOutcome::RolledBack:
+      legacy_scan_detail_ = "legacy scan rolled back: " + scan.detail;
       break;
-    }
-    copied.push_back(dst);
-  }
-  if (!failure.empty()) {
-    for (const std::string& dst : copied) (void)dg::save::remove_file(dst);
-    (void)dg::save::remove_directory(paths_.save_root);
-    legacy_scan_detail_ = "legacy scan rolled back: " + failure;
-    return;
-  }
-  if (!copied.empty()) {
-    legacy_scan_detail_ = "copied " + std::to_string(copied.size()) +
-                          " legacy .sav file(s) from " + legacy;
+    case dg::save::LegacyScanOutcome::CreateFailed:
+      legacy_scan_detail_ = "legacy scan skipped: " + scan.detail;
+      break;
+    default:
+      break;
   }
 }
 

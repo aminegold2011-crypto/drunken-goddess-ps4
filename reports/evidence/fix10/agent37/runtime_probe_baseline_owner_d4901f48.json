@@ -1,0 +1,358 @@
+{
+  "baseline_observation": {
+    "control_active_trace": "ad6a86c587967f38fc0dfb7bedd14117ebd4e4a232540dab5ff5ca0c0bdf0155",
+    "legacy_only_active_entries": [],
+    "legacy_only_trace": "de6427b6c9f764c83b6059f15ef381b28369941ae7bb1ccd5b32fd745a934f56"
+  },
+  "binary": "C:\\dgps4-a37\\work\\a37\\build-fix10-d49\\bin\\dg_runtime.exe",
+  "binary_sha256": "5578785b10323ca536b01b1de41d533bea576735c5150ed861eedadd2a206fe5",
+  "checks": [
+    {
+      "detail": {
+        "active_GameData.sav": null,
+        "active_SystemData.sav": null,
+        "expected_game": "f447f99c8a5871bb38bd039d4cbe1739dd5390f5cfc137536fefaa62086a5fb2",
+        "expected_system": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071"
+      },
+      "id": "C1_legacy_only_copies_sav",
+      "ok": false
+    },
+    {
+      "detail": {
+        "active_entries": []
+      },
+      "id": "C2_only_top_level_sav_copied",
+      "ok": false
+    },
+    {
+      "detail": {
+        "legacy_entries": [
+          "GameData.sav",
+          "SystemData.sav",
+          "nested.sav/",
+          "nested.sav/inner.sav",
+          "notes.txt"
+        ]
+      },
+      "id": "C3_legacy_sources_untouched",
+      "ok": true
+    },
+    {
+      "detail": {
+        "control_active_stdout": [
+          "dg_runtime: ticks_run=30 final_state=language_select final_stack=language_select score=0 boot_error=None boot_trace_hash=8ef53979cdacc1da audio_blocks=30 audio_nonzero_blocks=0 framebuffer_sha256=6ec7bb14e5a570f9b068da06d1383137d9e2b9ff3e2749432e9a860921096929 trace_sha256=ad6a86c587967f38fc0dfb7bedd14117ebd4e4a232540dab5ff5ca0c0bdf0155 golden=none"
+        ],
+        "control_active_trace": "ad6a86c587967f38fc0dfb7bedd14117ebd4e4a232540dab5ff5ca0c0bdf0155",
+        "legacy_only_stdout": [
+          "dg_runtime: ticks_run=30 final_state=boot_notice final_stack=boot_notice score=0 boot_error=None boot_trace_hash=d4e0ead45a2d79ca audio_blocks=30 audio_nonzero_blocks=0 framebuffer_sha256=46f3dbbf72b58498b3e0f4c09456f6f62c5b41a372cf0957661047707f166f1c trace_sha256=de6427b6c9f764c83b6059f15ef381b28369941ae7bb1ccd5b32fd745a934f56 golden=none"
+        ],
+        "legacy_only_trace": "de6427b6c9f764c83b6059f15ef381b28369941ae7bb1ccd5b32fd745a934f56"
+      },
+      "id": "C4_legacy_only_matches_control_active_trace",
+      "ok": false
+    },
+    {
+      "detail": {
+        "active_SystemData.sav": {
+          "sha256": "4bc2ebdeb2ec01d3b429e6a065b3fe0643d79061bf44d115fc489a2f55824b2a",
+          "size": 1769,
+          "type": "file"
+        },
+        "active_entries": [
+          "SystemData.sav"
+        ],
+        "control_trace": "12c057a99e19b1dae379706c9e3af55af28b3bbd1624f9cb2679cf7bdf32bd16",
+        "expected_active_system": "4bc2ebdeb2ec01d3b429e6a065b3fe0643d79061bf44d115fc489a2f55824b2a",
+        "trace": "12c057a99e19b1dae379706c9e3af55af28b3bbd1624f9cb2679cf7bdf32bd16"
+      },
+      "id": "C5_active_exists_skips_scan",
+      "ok": true
+    },
+    {
+      "detail": {
+        "legacy_entries": [
+          "GameData.sav",
+          "SystemData.sav",
+          "nested.sav/",
+          "nested.sav/inner.sav",
+          "notes.txt"
+        ]
+      },
+      "id": "C6_active_exists_legacy_untouched",
+      "ok": true
+    },
+    {
+      "detail": {
+        "fresh_active": {},
+        "fresh_trace": "de6427b6c9f764c83b6059f15ef381b28369941ae7bb1ccd5b32fd745a934f56",
+        "legacy_empty_active": {},
+        "legacy_empty_trace": "de6427b6c9f764c83b6059f15ef381b28369941ae7bb1ccd5b32fd745a934f56"
+      },
+      "id": "C7_empty_legacy_matches_fresh_boot",
+      "ok": false
+    }
+  ],
+  "checks_passed": 3,
+  "checks_total": 7,
+  "label": "baseline_owner_d4901f48",
+  "scenarios": {
+    "control_active": {
+      "active_exists": true,
+      "active_files": {
+        "GameData.sav": {
+          "sha256": "f447f99c8a5871bb38bd039d4cbe1739dd5390f5cfc137536fefaa62086a5fb2",
+          "size": 1763,
+          "type": "file"
+        },
+        "SystemData.sav": {
+          "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+          "size": 1869,
+          "type": "file"
+        }
+      },
+      "legacy_files": {},
+      "name": "control_active",
+      "run": {
+        "command": [
+          "C:\\dgps4-a37\\work\\a37\\build-fix10-d49\\bin\\dg_runtime.exe",
+          "--local-app-data",
+          "C:\\Users\\RDP\\AppData\\Local\\Temp\\fix10_a37_control_active_u3samho6\\Local",
+          "--ticks",
+          "30",
+          "--trace",
+          "C:\\Users\\RDP\\AppData\\Local\\Temp\\fix10_a37_control_active_u3samho6\\trace.txt",
+          "--quiet"
+        ],
+        "exit": 0,
+        "stderr": [],
+        "stdout": [
+          "dg_runtime: ticks_run=30 final_state=language_select final_stack=language_select score=0 boot_error=None boot_trace_hash=8ef53979cdacc1da audio_blocks=30 audio_nonzero_blocks=0 framebuffer_sha256=6ec7bb14e5a570f9b068da06d1383137d9e2b9ff3e2749432e9a860921096929 trace_sha256=ad6a86c587967f38fc0dfb7bedd14117ebd4e4a232540dab5ff5ca0c0bdf0155 golden=none"
+        ],
+        "trace_first_state_lines": [
+          "tick=000001 state=loading stack=loading phase=Loading input=- pushes=0 events=0 transitions=2 score=0 action=- audio_frames=800 audio_nz=0 audio_blocks=1 draws=38 tris=76 rects=7 textq=31",
+          "tick=000002 state=loading stack=loading phase=Loading input=- pushes=0 events=0 transitions=0 score=0 action=- audio_frames=800 audio_nz=0 audio_blocks=2 draws=38 tris=76 rects=7 textq=31",
+          "tick=000003 state=language_select stack=language_select phase=LanguageSelect input=- pushes=0 events=0 transitions=1 score=0 action=- audio_frames=800 audio_nz=0 audio_blocks=3 draws=49 tris=98 rects=5 textq=44",
+          "tick=000004 state=language_select stack=language_select phase=LanguageSelect input=- pushes=0 events=0 transitions=0 score=0 action=- audio_frames=800 audio_nz=0 audio_blocks=4 draws=49 tris=98 rects=5 textq=44"
+        ],
+        "trace_sha256": "ad6a86c587967f38fc0dfb7bedd14117ebd4e4a232540dab5ff5ca0c0bdf0155"
+      },
+      "settings_ini": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+    },
+    "control_active_default": {
+      "active_exists": true,
+      "active_files": {
+        "SystemData.sav": {
+          "sha256": "4bc2ebdeb2ec01d3b429e6a065b3fe0643d79061bf44d115fc489a2f55824b2a",
+          "size": 1769,
+          "type": "file"
+        }
+      },
+      "legacy_files": {},
+      "name": "control_active_default",
+      "run": {
+        "command": [
+          "C:\\dgps4-a37\\work\\a37\\build-fix10-d49\\bin\\dg_runtime.exe",
+          "--local-app-data",
+          "C:\\Users\\RDP\\AppData\\Local\\Temp\\fix10_a37_control_active_default_m48z7qvx\\Local",
+          "--ticks",
+          "30",
+          "--trace",
+          "C:\\Users\\RDP\\AppData\\Local\\Temp\\fix10_a37_control_active_default_m48z7qvx\\trace.txt",
+          "--quiet"
+        ],
+        "exit": 0,
+        "stderr": [],
+        "stdout": [
+          "dg_runtime: ticks_run=30 final_state=language_select final_stack=language_select score=0 boot_error=None boot_trace_hash=8ef53979cdacc1da audio_blocks=30 audio_nonzero_blocks=0 framebuffer_sha256=6ec7bb14e5a570f9b068da06d1383137d9e2b9ff3e2749432e9a860921096929 trace_sha256=12c057a99e19b1dae379706c9e3af55af28b3bbd1624f9cb2679cf7bdf32bd16 golden=none"
+        ],
+        "trace_first_state_lines": [
+          "tick=000001 state=loading stack=loading phase=Loading input=- pushes=0 events=0 transitions=2 score=0 action=- audio_frames=800 audio_nz=0 audio_blocks=1 draws=38 tris=76 rects=7 textq=31",
+          "tick=000002 state=loading stack=loading phase=Loading input=- pushes=0 events=0 transitions=0 score=0 action=- audio_frames=800 audio_nz=0 audio_blocks=2 draws=38 tris=76 rects=7 textq=31",
+          "tick=000003 state=language_select stack=language_select phase=LanguageSelect input=- pushes=0 events=0 transitions=1 score=0 action=- audio_frames=800 audio_nz=0 audio_blocks=3 draws=49 tris=98 rects=5 textq=44",
+          "tick=000004 state=language_select stack=language_select phase=LanguageSelect input=- pushes=0 events=0 transitions=0 score=0 action=- audio_frames=800 audio_nz=0 audio_blocks=4 draws=49 tris=98 rects=5 textq=44"
+        ],
+        "trace_sha256": "12c057a99e19b1dae379706c9e3af55af28b3bbd1624f9cb2679cf7bdf32bd16"
+      },
+      "settings_ini": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+    },
+    "fresh_control": {
+      "active_exists": false,
+      "active_files": {},
+      "legacy_files": {},
+      "name": "fresh_control",
+      "run": {
+        "command": [
+          "C:\\dgps4-a37\\work\\a37\\build-fix10-d49\\bin\\dg_runtime.exe",
+          "--local-app-data",
+          "C:\\Users\\RDP\\AppData\\Local\\Temp\\fix10_a37_fresh_control_ei1sz7f8\\Local",
+          "--ticks",
+          "30",
+          "--trace",
+          "C:\\Users\\RDP\\AppData\\Local\\Temp\\fix10_a37_fresh_control_ei1sz7f8\\trace.txt",
+          "--quiet"
+        ],
+        "exit": 0,
+        "stderr": [],
+        "stdout": [
+          "dg_runtime: ticks_run=30 final_state=boot_notice final_stack=boot_notice score=0 boot_error=None boot_trace_hash=d4e0ead45a2d79ca audio_blocks=30 audio_nonzero_blocks=0 framebuffer_sha256=46f3dbbf72b58498b3e0f4c09456f6f62c5b41a372cf0957661047707f166f1c trace_sha256=de6427b6c9f764c83b6059f15ef381b28369941ae7bb1ccd5b32fd745a934f56 golden=none"
+        ],
+        "trace_first_state_lines": [
+          "tick=000001 state=loading stack=loading phase=Loading input=- pushes=0 events=0 transitions=2 score=0 action=- audio_frames=800 audio_nz=0 audio_blocks=1 draws=38 tris=76 rects=7 textq=31",
+          "tick=000002 state=loading stack=loading phase=Loading input=- pushes=0 events=0 transitions=0 score=0 action=- audio_frames=800 audio_nz=0 audio_blocks=2 draws=38 tris=76 rects=7 textq=31",
+          "tick=000003 state=boot_notice stack=boot_notice phase=Notice input=- pushes=0 events=0 transitions=1 score=0 action=- audio_frames=800 audio_nz=0 audio_blocks=3 draws=50 tris=100 rects=6 textq=44",
+          "tick=000004 state=boot_notice stack=boot_notice phase=Notice input=- pushes=0 events=0 transitions=0 score=0 action=- audio_frames=800 audio_nz=0 audio_blocks=4 draws=51 tris=102 rects=7 textq=44"
+        ],
+        "trace_sha256": "de6427b6c9f764c83b6059f15ef381b28369941ae7bb1ccd5b32fd745a934f56"
+      },
+      "settings_ini": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+    },
+    "legacy_and_active": {
+      "active_exists": true,
+      "active_files": {
+        "SystemData.sav": {
+          "sha256": "4bc2ebdeb2ec01d3b429e6a065b3fe0643d79061bf44d115fc489a2f55824b2a",
+          "size": 1769,
+          "type": "file"
+        }
+      },
+      "legacy_files": {
+        "GameData.sav": {
+          "sha256": "f447f99c8a5871bb38bd039d4cbe1739dd5390f5cfc137536fefaa62086a5fb2",
+          "size": 1763,
+          "type": "file"
+        },
+        "SystemData.sav": {
+          "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+          "size": 1869,
+          "type": "file"
+        },
+        "nested.sav/": {
+          "type": "dir"
+        },
+        "nested.sav/inner.sav": {
+          "sha256": "8c3cf1f841a4c1f3ef2101e476be74c674aae9f0e4412e480f474b8ade1a67a8",
+          "size": 40,
+          "type": "file"
+        },
+        "notes.txt": {
+          "sha256": "097f6b78efe7573bfe8f7ea4ba0f63edc9ae6a1812c01a7d563c18410f758844",
+          "size": 11,
+          "type": "file"
+        }
+      },
+      "name": "legacy_and_active",
+      "run": {
+        "command": [
+          "C:\\dgps4-a37\\work\\a37\\build-fix10-d49\\bin\\dg_runtime.exe",
+          "--local-app-data",
+          "C:\\Users\\RDP\\AppData\\Local\\Temp\\fix10_a37_legacy_and_active_knv1p9jg\\Local",
+          "--ticks",
+          "30",
+          "--trace",
+          "C:\\Users\\RDP\\AppData\\Local\\Temp\\fix10_a37_legacy_and_active_knv1p9jg\\trace.txt",
+          "--quiet"
+        ],
+        "exit": 0,
+        "stderr": [],
+        "stdout": [
+          "dg_runtime: ticks_run=30 final_state=language_select final_stack=language_select score=0 boot_error=None boot_trace_hash=8ef53979cdacc1da audio_blocks=30 audio_nonzero_blocks=0 framebuffer_sha256=6ec7bb14e5a570f9b068da06d1383137d9e2b9ff3e2749432e9a860921096929 trace_sha256=12c057a99e19b1dae379706c9e3af55af28b3bbd1624f9cb2679cf7bdf32bd16 golden=none"
+        ],
+        "trace_first_state_lines": [
+          "tick=000001 state=loading stack=loading phase=Loading input=- pushes=0 events=0 transitions=2 score=0 action=- audio_frames=800 audio_nz=0 audio_blocks=1 draws=38 tris=76 rects=7 textq=31",
+          "tick=000002 state=loading stack=loading phase=Loading input=- pushes=0 events=0 transitions=0 score=0 action=- audio_frames=800 audio_nz=0 audio_blocks=2 draws=38 tris=76 rects=7 textq=31",
+          "tick=000003 state=language_select stack=language_select phase=LanguageSelect input=- pushes=0 events=0 transitions=1 score=0 action=- audio_frames=800 audio_nz=0 audio_blocks=3 draws=49 tris=98 rects=5 textq=44",
+          "tick=000004 state=language_select stack=language_select phase=LanguageSelect input=- pushes=0 events=0 transitions=0 score=0 action=- audio_frames=800 audio_nz=0 audio_blocks=4 draws=49 tris=98 rects=5 textq=44"
+        ],
+        "trace_sha256": "12c057a99e19b1dae379706c9e3af55af28b3bbd1624f9cb2679cf7bdf32bd16"
+      },
+      "settings_ini": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+    },
+    "legacy_empty": {
+      "active_exists": false,
+      "active_files": {},
+      "legacy_files": {},
+      "name": "legacy_empty",
+      "run": {
+        "command": [
+          "C:\\dgps4-a37\\work\\a37\\build-fix10-d49\\bin\\dg_runtime.exe",
+          "--local-app-data",
+          "C:\\Users\\RDP\\AppData\\Local\\Temp\\fix10_a37_legacy_empty_a73tdm1y\\Local",
+          "--ticks",
+          "30",
+          "--trace",
+          "C:\\Users\\RDP\\AppData\\Local\\Temp\\fix10_a37_legacy_empty_a73tdm1y\\trace.txt",
+          "--quiet"
+        ],
+        "exit": 0,
+        "stderr": [],
+        "stdout": [
+          "dg_runtime: ticks_run=30 final_state=boot_notice final_stack=boot_notice score=0 boot_error=None boot_trace_hash=d4e0ead45a2d79ca audio_blocks=30 audio_nonzero_blocks=0 framebuffer_sha256=46f3dbbf72b58498b3e0f4c09456f6f62c5b41a372cf0957661047707f166f1c trace_sha256=de6427b6c9f764c83b6059f15ef381b28369941ae7bb1ccd5b32fd745a934f56 golden=none"
+        ],
+        "trace_first_state_lines": [
+          "tick=000001 state=loading stack=loading phase=Loading input=- pushes=0 events=0 transitions=2 score=0 action=- audio_frames=800 audio_nz=0 audio_blocks=1 draws=38 tris=76 rects=7 textq=31",
+          "tick=000002 state=loading stack=loading phase=Loading input=- pushes=0 events=0 transitions=0 score=0 action=- audio_frames=800 audio_nz=0 audio_blocks=2 draws=38 tris=76 rects=7 textq=31",
+          "tick=000003 state=boot_notice stack=boot_notice phase=Notice input=- pushes=0 events=0 transitions=1 score=0 action=- audio_frames=800 audio_nz=0 audio_blocks=3 draws=50 tris=100 rects=6 textq=44",
+          "tick=000004 state=boot_notice stack=boot_notice phase=Notice input=- pushes=0 events=0 transitions=0 score=0 action=- audio_frames=800 audio_nz=0 audio_blocks=4 draws=51 tris=102 rects=7 textq=44"
+        ],
+        "trace_sha256": "de6427b6c9f764c83b6059f15ef381b28369941ae7bb1ccd5b32fd745a934f56"
+      },
+      "settings_ini": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+    },
+    "legacy_only": {
+      "active_exists": false,
+      "active_files": {},
+      "legacy_files": {
+        "GameData.sav": {
+          "sha256": "f447f99c8a5871bb38bd039d4cbe1739dd5390f5cfc137536fefaa62086a5fb2",
+          "size": 1763,
+          "type": "file"
+        },
+        "SystemData.sav": {
+          "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+          "size": 1869,
+          "type": "file"
+        },
+        "nested.sav/": {
+          "type": "dir"
+        },
+        "nested.sav/inner.sav": {
+          "sha256": "8c3cf1f841a4c1f3ef2101e476be74c674aae9f0e4412e480f474b8ade1a67a8",
+          "size": 40,
+          "type": "file"
+        },
+        "notes.txt": {
+          "sha256": "097f6b78efe7573bfe8f7ea4ba0f63edc9ae6a1812c01a7d563c18410f758844",
+          "size": 11,
+          "type": "file"
+        }
+      },
+      "name": "legacy_only",
+      "run": {
+        "command": [
+          "C:\\dgps4-a37\\work\\a37\\build-fix10-d49\\bin\\dg_runtime.exe",
+          "--local-app-data",
+          "C:\\Users\\RDP\\AppData\\Local\\Temp\\fix10_a37_legacy_only_peil3f0q\\Local",
+          "--ticks",
+          "30",
+          "--trace",
+          "C:\\Users\\RDP\\AppData\\Local\\Temp\\fix10_a37_legacy_only_peil3f0q\\trace.txt",
+          "--quiet"
+        ],
+        "exit": 0,
+        "stderr": [],
+        "stdout": [
+          "dg_runtime: ticks_run=30 final_state=boot_notice final_stack=boot_notice score=0 boot_error=None boot_trace_hash=d4e0ead45a2d79ca audio_blocks=30 audio_nonzero_blocks=0 framebuffer_sha256=46f3dbbf72b58498b3e0f4c09456f6f62c5b41a372cf0957661047707f166f1c trace_sha256=de6427b6c9f764c83b6059f15ef381b28369941ae7bb1ccd5b32fd745a934f56 golden=none"
+        ],
+        "trace_first_state_lines": [
+          "tick=000001 state=loading stack=loading phase=Loading input=- pushes=0 events=0 transitions=2 score=0 action=- audio_frames=800 audio_nz=0 audio_blocks=1 draws=38 tris=76 rects=7 textq=31",
+          "tick=000002 state=loading stack=loading phase=Loading input=- pushes=0 events=0 transitions=0 score=0 action=- audio_frames=800 audio_nz=0 audio_blocks=2 draws=38 tris=76 rects=7 textq=31",
+          "tick=000003 state=boot_notice stack=boot_notice phase=Notice input=- pushes=0 events=0 transitions=1 score=0 action=- audio_frames=800 audio_nz=0 audio_blocks=3 draws=50 tris=100 rects=6 textq=44",
+          "tick=000004 state=boot_notice stack=boot_notice phase=Notice input=- pushes=0 events=0 transitions=0 score=0 action=- audio_frames=800 audio_nz=0 audio_blocks=4 draws=51 tris=102 rects=7 textq=44"
+        ],
+        "trace_sha256": "de6427b6c9f764c83b6059f15ef381b28369941ae7bb1ccd5b32fd745a934f56"
+      },
+      "settings_ini": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+    }
+  },
+  "verdict": "MISMATCH"
+}

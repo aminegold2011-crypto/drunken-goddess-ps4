@@ -1,0 +1,12 @@
+  FAIL C:/dgps4-a37/work/a37/wt-fix10-d49/tests/ps4_app/test_fix10_agent37_legacy_scan.cpp:206 [sibling_legacy_migration_ignores_sav_directory]: p.legacy_scan_detail() != std::string("copied 2 legacy .sav file(s) from ") + paths.legacy_save_root
+  FAIL C:/dgps4-a37/work/a37/wt-fix10-d49/tests/ps4_app/test_fix10_agent37_legacy_scan.cpp:210 [sibling_legacy_migration_ignores_sav_directory]: p.culture_name() != std::string("en-US")
+  FAIL C:/dgps4-a37/work/a37/wt-fix10-d49/tests/ps4_app/test_fix10_agent37_legacy_scan.cpp:212 [sibling_legacy_migration_ignores_sav_directory]: p.game_file_loaded()
+  FAIL C:/dgps4-a37/work/a37/wt-fix10-d49/tests/ps4_app/test_fix10_agent37_legacy_scan.cpp:213 [sibling_legacy_migration_ignores_sav_directory]: p.has_game_save()
+  FAIL C:/dgps4-a37/work/a37/wt-fix10-d49/tests/ps4_app/test_fix10_agent37_legacy_scan.cpp:217 [sibling_legacy_migration_ignores_sav_directory]: read_bytes(active / "GameData.sav", active_game)
+  FAIL C:/dgps4-a37/work/a37/wt-fix10-d49/tests/ps4_app/test_fix10_agent37_legacy_scan.cpp:218 [sibling_legacy_migration_ignores_sav_directory]: active_system != system
+  FAIL C:/dgps4-a37/work/a37/wt-fix10-d49/tests/ps4_app/test_fix10_agent37_legacy_scan.cpp:219 [sibling_legacy_migration_ignores_sav_directory]: active_game != game
+[FAIL] sibling_legacy_migration_ignores_sav_directory (19 checks, 7 failures)
+[PASS] failed_copy_rolls_back_active_root_before_recovery (12 checks)
+[PASS] active_root_existing_skips_legacy_scan (7 checks)
+[PASS] ps4_nested_legacy_root_is_noop_and_files_untouched (7 checks)
+fix10 agent37 BcsPersistence legacy scan tests: 45 checks, 7 failures
