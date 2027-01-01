@@ -1,0 +1,28 @@
+aus=1902 refBadRc=0 firstNonSilentFrame=2 totalEnergy=705306782228425
+  ref[0] nonzero=0 energy=0
+  ref[1] nonzero=0 energy=0
+  ref[2] nonzero=1138 energy=36130
+  ref[3] nonzero=1990 energy=657954
+  ref[4] nonzero=2048 energy=159944851270
+  ref[5] nonzero=2048 energy=316466845569
+test index k=12 (AU size=905) ref nonzero=2048 energy=227321294822
+=== A: split AU k in two Fill+Decode calls ===
+  half1 rc=DECODE_FRAME_ERROR(0x4004)
+  half2 rc=INVALID_CODE_BOOK(0x4006) nz=2048 sameAsRef[k]=NO maxdiff=32825
+  next AU k+1 rc=OK nz=2048 sameAsRef=NO maxdiff=26329
+  next AU k+2 rc=OK sameAsRef=NO maxdiff=26849
+=== A2: truncated AU k, then CLRHIST recovery ===
+  truncated rc=DECODE_FRAME_ERROR(0x4004) nz=2048
+  next AU k+1 (CLRHIST) rc=OK nz=0 sameAsRef=NO maxdiff=22913
+  next AU k+2 rc=OK sameAsRef=NO maxdiff=21190
+=== B: two Fills then one Decode ===
+  rc=INVALID_CODE_BOOK(0x4006) sameAsRef=YES maxdiff=0
+=== D: small output buffer then retry ===
+  small rc=OUTPUT_BUFFER_TOO_SMALL(0x200C)
+  retry big rc=NOT_ENOUGH_BITS(0x1002) sameAsRef=NO maxdiff=27330
+  next AU k+1 rc=OK sameAsRef=YES maxdiff=0
+=== E: flush residues after full stream ===
+  flush[0] rc=OK nz=0 energy=0
+  flush[1] rc=OK nz=0 energy=0
+  flush[2] rc=OK nz=0 energy=0
+  flush[3] rc=OK nz=0 energy=0

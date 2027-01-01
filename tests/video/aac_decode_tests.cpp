@@ -24,6 +24,7 @@ using dg::video::AacDecoderInfo;
 using dg::video::Mp4Demuxer;
 using dg::video::Mp4Sample;
 using dg::video::aacDecoderCompiled;
+using dg::video::aacFdkErrorName;
 using namespace dg::video::test;
 
 uint64_t digestBytes(uint64_t hash, const void* data, size_t size) {
@@ -69,8 +70,8 @@ struct DecodedPcmSummary {
 // Decodes all AAC access units of an opened demuxer with the wrapper and
 // applies the documented presentation trims:
 //   discard outputDelay + audio().editMediaTime frames at the head, then keep
-//   round(audio().durationSeconds * sampleRate) frames (zero-padding any
-//   final encoder-padding gap that flush does not cover).
+//   round(audio().durationSeconds * sampleRate) frames (flush() is a validated
+//   no-op, so a final gap beyond the decoded AUs is zero-padded).
 DecodedPcmSummary decodeTrack(const Mp4Demuxer& demux) {
   DecodedPcmSummary out;
   const auto& info = demux.audio();
@@ -110,14 +111,15 @@ DecodedPcmSummary decodeTrack(const Mp4Demuxer& demux) {
   out.channels = decInfo.channels != 0 ? decInfo.channels : channels;
   if (out.frameSize == 0) out.frameSize = decInfo.frameSize;
 
-  // Flush the decoder filterbank for any delayed tail (zero padding okay).
+  // End-of-stream drain. Raw AAC-LC is fully emitted by decodeAccessUnit (the
+  // 1024-frame delay is at the head and past-duration filterbank tail is not
+  // presented), so flush() is a validated no-op and contributes no frames; the
+  // raw output is trimmed to the presentation duration below.
   if (count > 0 && out.decodeErrors == 0) {
     uint32_t flushed = 0;
     std::vector<int16_t> flushBlock(2048u * 8u);
-    for (int i = 0; i < 16; ++i) {
-      flushed = 0;
-      if (!decoder.flush(flushBlock.data(), 2048u, 1, &flushed, &error)) break;
-      if (flushed == 0) break;
+    if (decoder.flush(flushBlock.data(), 2048u, 1, &flushed, &error) &&
+        flushed != 0) {
       raw.insert(raw.end(), flushBlock.begin(),
                  flushBlock.begin() +
                      static_cast<size_t>(flushed) * out.channels);
@@ -191,6 +193,102 @@ void testPs4AacDecoderContract() {
   error.clear();
   CHECK(decoder.open({0x11, 0x90}, &error));
   CHECK_MSG(decoder.isOpen(), "open failed: " + error);
+  // M1: info() must report the real AudioSpecificConfig parameters right after
+  // open(), before the first decode (FDK's CStreamInfo is still zeroed then;
+  // the wrapper used to report sampleRate=0, channels=2 hardcoded,
+  // outputDelay=0).
+  {
+    const AacDecoderInfo pre = decoder.info();
+    CHECK_MSG(pre.sampleRate == 48000u,
+              "pre-decode sampleRate=" + std::to_string(pre.sampleRate));
+    CHECK_MSG(pre.channels == 2u,
+              "pre-decode channels=" + std::to_string(pre.channels));
+    CHECK_MSG(pre.frameSize == 1024u,
+              "pre-decode frameSize=" + std::to_string(pre.frameSize));
+    CHECK_MSG(pre.outputDelay == 1024u,
+              "pre-decode outputDelay=" + std::to_string(pre.outputDelay));
+  }
+  // M1 mono check: 0x11 0x88 is AAC-LC 48 kHz mono (channelConfiguration=1);
+  // the old wrapper hardcoded channels=2 before the first decode.
+  {
+    AacDecoder mono;
+    error.clear();
+    CHECK_MSG(mono.open({0x11, 0x88}, &error), "mono open: " + error);
+    if (mono.isOpen()) {
+      const AacDecoderInfo mi = mono.info();
+      CHECK(mi.sampleRate == 48000u);
+      CHECK(mi.channels == 1u);
+      CHECK(mi.frameSize == 1024u);
+      CHECK(mi.outputDelay == 1024u);
+    }
+  }
+  // D1: FDK error codes are bitfield values, not 1..33 ordinals
+  // (aacdecoder_lib.h AAC_DECODER_ERROR). Pin every name so the mapping cannot
+  // silently drift from the pinned FDK-AAC v2.0.3 header again.
+  {
+    struct CodeName { uint32_t code; const char* name; };
+    static const CodeName kNames[] = {
+        {0x0000, "AAC_DEC_OK"},
+        {0x0002, "AAC_DEC_OUT_OF_MEMORY"},
+        {0x0005, "AAC_DEC_UNKNOWN"},
+        {0x1001, "AAC_DEC_TRANSPORT_SYNC_ERROR"},
+        {0x1002, "AAC_DEC_NOT_ENOUGH_BITS"},
+        {0x2001, "AAC_DEC_INVALID_HANDLE"},
+        {0x2002, "AAC_DEC_UNSUPPORTED_AOT"},
+        {0x2003, "AAC_DEC_UNSUPPORTED_FORMAT"},
+        {0x2004, "AAC_DEC_UNSUPPORTED_ER_FORMAT"},
+        {0x2005, "AAC_DEC_UNSUPPORTED_EPCONFIG"},
+        {0x2006, "AAC_DEC_UNSUPPORTED_MULTILAYER"},
+        {0x2007, "AAC_DEC_UNSUPPORTED_CHANNELCONFIG"},
+        {0x2008, "AAC_DEC_UNSUPPORTED_SAMPLINGRATE"},
+        {0x2009, "AAC_DEC_INVALID_SBR_CONFIG"},
+        {0x200A, "AAC_DEC_SET_PARAM_FAIL"},
+        {0x200B, "AAC_DEC_NEED_TO_RESTART"},
+        {0x200C, "AAC_DEC_OUTPUT_BUFFER_TOO_SMALL"},
+        {0x4001, "AAC_DEC_TRANSPORT_ERROR"},
+        {0x4002, "AAC_DEC_PARSE_ERROR"},
+        {0x4003, "AAC_DEC_UNSUPPORTED_EXTENSION_PAYLOAD"},
+        {0x4004, "AAC_DEC_DECODE_FRAME_ERROR"},
+        {0x4005, "AAC_DEC_CRC_ERROR"},
+        {0x4006, "AAC_DEC_INVALID_CODE_BOOK"},
+        {0x4007, "AAC_DEC_UNSUPPORTED_PREDICTION"},
+        {0x4008, "AAC_DEC_UNSUPPORTED_CCE"},
+        {0x4009, "AAC_DEC_UNSUPPORTED_LFE"},
+        {0x400A, "AAC_DEC_UNSUPPORTED_GAIN_CONTROL_DATA"},
+        {0x400B, "AAC_DEC_UNSUPPORTED_SBA"},
+        {0x400C, "AAC_DEC_TNS_READ_ERROR"},
+        {0x400D, "AAC_DEC_RVLC_ERROR"},
+        {0x8001, "AAC_DEC_ANC_DATA_ERROR"},
+        {0x8002, "AAC_DEC_TOO_SMALL_ANC_BUFFER"},
+        {0x8003, "AAC_DEC_TOO_MANY_ANC_ELEMENTS"},
+    };
+    for (const CodeName& entry : kNames) {
+      const std::string actual = aacFdkErrorName(entry.code);
+      CHECK_MSG(actual == entry.name,
+                "aacFdkErrorName(" + hex64(entry.code) + ")=" + actual +
+                    " want " + entry.name);
+    }
+    CHECK(aacFdkErrorName(0x1234u) == "AAC_DEC_ERROR_0x1234");
+  }
+  // D4: flush() is a validated no-op (presented movie audio is fully covered
+  // by decodeAccessUnit + head trim/duration clip; FDK's AACDEC_FLUSH adds
+  // past-duration filterbank-tail blocks and then all-zero blocks forever
+  // instead of signalling end-of-stream).
+  {
+    uint32_t flushFrames = 99;
+    std::vector<int16_t> flushPcm(2048u * 2u, 0);
+    CHECK(decoder.flush(flushPcm.data(), 2048u, 1, &flushFrames, &error));
+    CHECK(flushFrames == 0u);
+    flushFrames = 99;
+    CHECK(decoder.flush(flushPcm.data(), 2048u, 16, &flushFrames, &error));
+    CHECK(flushFrames == 0u);
+    error.clear();
+    CHECK(!decoder.flush(nullptr, 2048u, 1, &flushFrames, &error));
+    CHECK(!error.empty());
+    error.clear();
+    CHECK(!decoder.flush(flushPcm.data(), 0, 1, &flushFrames, &error));
+    CHECK(!error.empty());
+  }
   int16_t pcm[2048] = {0};
   AacDecodeStatus st = decoder.decodeAccessUnit(nullptr, 0, pcm, 1728);
   CHECK(!st.ok);
@@ -198,12 +296,233 @@ void testPs4AacDecoderContract() {
                                 nullptr, 1728);
   CHECK(!st.ok);
   // Garbage bytes are either rejected or produce a decode error, never crash.
+  // Before the first successful decode FDK reports AAC_DEC_UNKNOWN (0x5) for
+  // unparseable data; the diagnostic must name it correctly (D1).
   const uint8_t junk[8] = {0xff, 0xff, 0xff, 0xff, 0, 1, 2, 3};
   st = decoder.decodeAccessUnit(junk, sizeof(junk), pcm, 2048);
   CHECK(st.ok || !st.error.empty() || st.needMoreInput);
+  if (!st.ok) {
+    CHECK_MSG(contains(st.error, "aacDecoder_DecodeFrame failed: AAC_DEC_"),
+              "unexpected error: " + st.error);
+    CHECK_MSG(!contains(st.error, "AAC_DEC_ERROR_"),
+              "numeric code leaked into error: " + st.error);
+  }
+  // A malformed AudioSpecificConfig is rejected by FDK ConfigRaw with
+  // AAC_DEC_UNKNOWN (0x5); the old ordinal table printed NOT_ENOUGH_BITS.
+  {
+    AacDecoder bad;
+    std::string badError;
+    const std::vector<uint8_t> badAsc = {0x17, 0x80, 0x00,
+                                         0x00, 0x00, 0x08};
+    CHECK(!bad.open(badAsc, &badError));
+    CHECK_MSG(contains(badError, "aacDecoder_ConfigRaw failed: AAC_DEC_"),
+              "unexpected error: " + badError);
+    CHECK_MSG(!contains(badError, "NOT_ENOUGH_BITS"),
+              "misreported FDK code: " + badError);
+  }
   decoder.close();
   CHECK(!decoder.isOpen());
   std::cout << "ps4_aac_decoder_contract: FDK-AAC wrapper compiles in; open/close/error paths OK\n";
+}
+
+// Real-media access-unit semantics for the wrapper (a47 D2/D3/M1 regressions).
+// Uses the EN boot logo (first non-silent PCM frame is frame 2, so AU index 12
+// and 13 carry real signal and any state shift shows up immediately):
+//   M1  info() reports sr/ch/frameSize/outputDelay before the first decode
+//   D3  an undersized maxFramesPerChannel buffer is rejected BEFORE the access
+//       unit is fed to FDK; retrying the same AU with a large enough buffer
+//       yields PCM byte-identical to the reference decode (and so does the
+//       next AU - owner code consumed and shifted the stream instead)
+//   D2  a split/truncated AU is not detected by FDK's raw transport: it is
+//       reported as a decode error (needMoreInput stays false), and reopening
+//       the decoder restores clean decodes (documented recovery contract)
+void testPs4AacDecoderAccessUnitSemantics() {
+  if (!aacDecoderCompiled()) {
+    std::cout << "ps4_aac_au_semantics: skipped (DG_VIDEO_ENABLE_AAC=OFF)\n";
+    return;
+  }
+  const char* origEnv = std::getenv("DG_VIDEO_ORIGINAL_DIR");
+  if (origEnv == nullptr || origEnv[0] == '\0') {
+    std::cout << "ps4_aac_au_semantics: skipped (no DG_VIDEO_ORIGINAL_DIR)\n";
+    return;
+  }
+  namespace fs = std::filesystem;
+  std::error_code ec;
+  const fs::path root(origEnv);
+  fs::path logoPath;
+  if (fs::is_directory(root, ec)) {
+    for (const fs::directory_entry& entry :
+         fs::recursive_directory_iterator(root, ec)) {
+      if (entry.is_regular_file(ec) &&
+          entry.path().filename() == "T_PRERENDER_OP_EN.mp4") {
+        logoPath = entry.path();
+        break;
+      }
+    }
+  }
+  if (logoPath.empty()) {
+    std::cout << "ps4_aac_au_semantics: skipped (T_PRERENDER_OP_EN.mp4 not found)\n";
+    return;
+  }
+  Mp4Demuxer demux;
+  std::string error;
+  CHECK_MSG(demux.openFile(logoPath.string(), &error),
+            "openFile: " + error);
+  if (!demux.isOpen()) return;
+  const auto& audio = demux.audio();
+  CHECK(audio.present);
+  CHECK(audio.audioSpecificConfig.size() == 2u);
+  const uint32_t auCount = static_cast<uint32_t>(demux.audioSamples().size());
+  CHECK(auCount > 16u);
+  const uint32_t k = 12u;  // non-silent AUs on the EN logo
+
+  auto readAu = [&](uint32_t index, std::vector<uint8_t>* out) {
+    CHECK_MSG(demux.readAudioSample(index, out, &error),
+              "readAudioSample(" + std::to_string(index) + "): " + error);
+  };
+
+  // Reference decode of AU 0..k+1.
+  std::vector<std::vector<int16_t>> ref(k + 2);
+  {
+    AacDecoder reference;
+    CHECK_MSG(reference.open(audio.audioSpecificConfig, &error),
+              "reference open: " + error);
+    for (uint32_t i = 0; i <= k + 1; ++i) {
+      std::vector<uint8_t> au;
+      readAu(i, &au);
+      ref[i].assign(1024u * 2u, 0);
+      const AacDecodeStatus st =
+          reference.decodeAccessUnit(au.data(), static_cast<uint32_t>(au.size()),
+                                     ref[i].data(), 1024u);
+      CHECK_MSG(st.ok && st.frames == 1024u && st.sampleRate == 48000u &&
+                    st.channels == 2u,
+                "reference AU " + std::to_string(i) + ": " + st.error);
+      if (i == 0) {
+        const AacDecoderInfo post = reference.info();
+        CHECK(post.sampleRate == 48000u);
+        CHECK(post.channels == 2u);
+        CHECK(post.frameSize == 1024u);
+        CHECK(post.outputDelay == 1024u);
+      }
+    }
+  }
+  auto nonZeroCount = [](const std::vector<int16_t>& pcm) {
+    size_t count = 0;
+    for (int16_t s : pcm) {
+      if (s != 0) ++count;
+    }
+    return count;
+  };
+  CHECK_MSG(nonZeroCount(ref[k]) > 100u,
+            "test AU " + std::to_string(k) + " is silent (nz=" +
+                std::to_string(nonZeroCount(ref[k])) + ")");
+  CHECK(nonZeroCount(ref[k + 1]) > 100u);
+
+  // D3: undersized buffer must not consume the AU.
+  {
+    AacDecoder decoder;
+    CHECK_MSG(decoder.open(audio.audioSpecificConfig, &error),
+              "open: " + error);
+    std::vector<uint8_t> au;
+    std::vector<int16_t> pcm(1024u * 2u, 0);
+    for (uint32_t i = 0; i < k; ++i) {
+      readAu(i, &au);
+      const AacDecodeStatus st =
+          decoder.decodeAccessUnit(au.data(), static_cast<uint32_t>(au.size()),
+                                   pcm.data(), 1024u);
+      CHECK(st.ok && st.frames == 1024u);
+    }
+    readAu(k, &au);
+    const AacDecodeStatus small =
+        decoder.decodeAccessUnit(au.data(), static_cast<uint32_t>(au.size()),
+                                 pcm.data(), 512u);
+    CHECK_MSG(!small.ok, "512-frame buffer unexpectedly succeeded");
+    CHECK(small.frames == 0u);
+    CHECK_MSG(contains(small.error, "output buffer too small"),
+              "unexpected error: " + small.error);
+    CHECK_MSG(contains(small.error, "not consumed"),
+              "error does not state AU preserved: " + small.error);
+    // Retry the same AU with a sufficient buffer: must equal reference frame k.
+    std::fill(pcm.begin(), pcm.end(), static_cast<int16_t>(0x5a5a));
+    const AacDecodeStatus retry =
+        decoder.decodeAccessUnit(au.data(), static_cast<uint32_t>(au.size()),
+                                 pcm.data(), 1024u);
+    CHECK_MSG(retry.ok && retry.frames == 1024u, "retry: " + retry.error);
+    CHECK_MSG(std::equal(pcm.begin(), pcm.end(), ref[k].begin()),
+              "retried AU " + std::to_string(k) + " differs from reference");
+    // And the following AU must still be in sequence.
+    readAu(k + 1, &au);
+    const AacDecodeStatus next =
+        decoder.decodeAccessUnit(au.data(), static_cast<uint32_t>(au.size()),
+                                 pcm.data(), 1024u);
+    CHECK_MSG(next.ok && next.frames == 1024u, "next: " + next.error);
+    CHECK_MSG(std::equal(pcm.begin(), pcm.end(), ref[k + 1].begin()),
+              "AU " + std::to_string(k + 1) + " shifted after D3 error");
+    // D4 on real data: flush emits nothing after real decoding.
+    uint32_t flushed = 77;
+    CHECK(decoder.flush(pcm.data(), 1024u, 4, &flushed, &error));
+    CHECK(flushed == 0u);
+  }
+
+  // D2: split/truncated AU -> decode error, not needMoreInput; reopen recovers.
+  {
+    AacDecoder decoder;
+    CHECK_MSG(decoder.open(audio.audioSpecificConfig, &error),
+              "open: " + error);
+    std::vector<uint8_t> au;
+    std::vector<int16_t> pcm(1024u * 2u, 0);
+    for (uint32_t i = 0; i < k; ++i) {
+      readAu(i, &au);
+      const AacDecodeStatus st =
+          decoder.decodeAccessUnit(au.data(), static_cast<uint32_t>(au.size()),
+                                   pcm.data(), 1024u);
+      CHECK(st.ok && st.frames == 1024u);
+    }
+    readAu(k, &au);
+    const uint32_t half = static_cast<uint32_t>(au.size() / 2);
+    const AacDecodeStatus trunc =
+        decoder.decodeAccessUnit(au.data(), half, pcm.data(), 1024u);
+    CHECK_MSG(!trunc.ok, "truncated AU unexpectedly decoded");
+    CHECK_MSG(!trunc.needMoreInput,
+              "raw FDK returns a decode error for a partial AU, not NOT_ENOUGH_BITS");
+    CHECK(trunc.frames == 0u);
+    CHECK_MSG(contains(trunc.error,
+                       "aacDecoder_DecodeFrame failed: "
+                       "AAC_DEC_DECODE_FRAME_ERROR"),
+              "unexpected error: " + trunc.error);
+    // A one-byte AU is rejected the same way; a zero-length call is refused
+    // before the decoder is touched.
+    const uint8_t oneByte = 0x21;
+    const AacDecodeStatus one =
+        decoder.decodeAccessUnit(&oneByte, 1, pcm.data(), 1024u);
+    CHECK(!one.ok);
+    CHECK(!one.needMoreInput);
+    CHECK(contains(one.error, "AAC_DEC_"));
+    const AacDecodeStatus empty =
+        decoder.decodeAccessUnit(au.data(), 0, pcm.data(), 1024u);
+    CHECK(!empty.ok);
+    CHECK(contains(empty.error, "empty access unit"));
+
+    // Documented recovery: reopen() resets the decoder; AU 0..3 decode cleanly
+    // and match the reference again.
+    error.clear();
+    CHECK_MSG(decoder.open(audio.audioSpecificConfig, &error),
+              "reopen: " + error);
+    for (uint32_t i = 0; i < 4; ++i) {
+      readAu(i, &au);
+      const AacDecodeStatus st =
+          decoder.decodeAccessUnit(au.data(), static_cast<uint32_t>(au.size()),
+                                   pcm.data(), 1024u);
+      CHECK_MSG(st.ok && st.frames == 1024u,
+                "post-reopen AU " + std::to_string(i) + ": " + st.error);
+      CHECK_MSG(std::equal(pcm.begin(), pcm.end(), ref[i].begin()),
+                "post-reopen AU " + std::to_string(i) + " differs from reference");
+    }
+  }
+  std::cout << "ps4_aac_au_semantics: AU=" << k
+            << " ref_nz=" << nonZeroCount(ref[k])
+            << " D3_preserved=1 D2_truncated_error=1 M1_predecode_info=1"
+            << " reopen_clean=1\n";
 }
 
 // Env-gated real-media validation: walks DG_VIDEO_ORIGINAL_DIR (or

@@ -19,6 +19,7 @@ void testPs4VideoOutFailClosed();
 void testPs4VideoOutQueueBoundAndPolling();
 
 void testPs4AacDecoderContract();
+void testPs4AacDecoderAccessUnitSemantics();
 void testPs4AacOriginalMovies();
 
 void testPs4DecoderSelectionPolicy();
@@ -58,6 +59,7 @@ int main() {
           testPs4VideoOutQueueBoundAndPolling);
 
   runTest("ps4_aac_decoder_contract", testPs4AacDecoderContract);
+  runTest("ps4_aac_au_semantics", testPs4AacDecoderAccessUnitSemantics);
   runTest("ps4_aac_original_movies", testPs4AacOriginalMovies);
 
   runTest("ps4_decoder_selection_policy", testPs4DecoderSelectionPolicy);

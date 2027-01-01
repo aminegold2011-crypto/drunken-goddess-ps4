@@ -1,0 +1,8 @@
+M1 pre-decode info: sr=0 ch=2 frame=1024 delay=0
+reference AU12 nonzero=2048
+D1 badASC open=0 err=AAC: aacDecoder_ConfigRaw failed: AAC_DEC_NOT_ENOUGH_BITS
+D3 small(512) ok=0 frames=0 err=AAC: output buffer too small for 1024 frames
+D3 retry AU12 ok=1 frames=1024 maxDiff_vs_ref=34180
+D3 next AU13 ok=1 frames=1024 maxDiff_vs_ref=29217
+D2 truncated(452/905) ok=0 frames=0 needMoreInput=0 err=AAC: aacDecoder_DecodeFrame failed: AAC_DEC_ERROR_16388
+D4 flush(maxCalls=4) ok=1 framesWritten=1024 bufferNonZero=1990 err=
