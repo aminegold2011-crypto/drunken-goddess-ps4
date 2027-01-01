@@ -1,0 +1,142 @@
+{
+  "originals": {
+    "files": {
+      "global_ucas": {
+        "exists": true,
+        "path": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.ucas",
+        "sha256": "40c9c3bb050cf4eaf2c863e80603dae1b67347465b276fccf5de6bcacef17412",
+        "size": 3485872
+      },
+      "global_utoc": {
+        "exists": true,
+        "path": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.utoc",
+        "sha256": "df13f8e852adcf1deefc024e1507c7e576e9f81c246750a4428d9696ff2d6ada",
+        "size": 842
+      },
+      "main_pak": {
+        "exists": true,
+        "path": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+        "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+        "size": 592471391
+      },
+      "main_ucas": {
+        "exists": true,
+        "path": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.ucas",
+        "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b",
+        "size": 390163568
+      },
+      "main_utoc": {
+        "exists": true,
+        "path": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.utoc",
+        "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0",
+        "size": 849459
+      },
+      "shipping_exe": {
+        "exists": true,
+        "path": "PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+        "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+        "size": 151393064
+      }
+    }
+  },
+  "pins": {
+    "repak": {
+      "asset": "repak_cli-x86_64-pc-windows-msvc.zip",
+      "asset_sha256": "6720d602144d75df477a99d5bedb6ea780997546afc335901d4937cafeaa73fa",
+      "asset_size": 2022374,
+      "binary": "repak.exe",
+      "binary_sha256": "fcd538e5994b9bb833622d425ae346f4e0692f02d4b0025114a559f9b6286022",
+      "binary_size": 4541952,
+      "install_dir": "repak-v0.2.3",
+      "license": "MIT OR Apache-2.0",
+      "repo": "trumank/repak",
+      "tag": "v0.2.3",
+      "url": "https://github.com/trumank/repak/releases/download/v0.2.3/repak_cli-x86_64-pc-windows-msvc.zip",
+      "version": "0.2.3"
+    },
+    "retoc": {
+      "asset": "retoc_cli-x86_64-pc-windows-msvc.zip",
+      "asset_sha256": "cc036b06ad3bdcf7003690b00d82719980c374e48a95bf0654f9959148d263aa",
+      "asset_size": 2854438,
+      "binary": "retoc.exe",
+      "binary_sha256": "a145f3557ec60b163ed1b78b2f380232d2753fa30350c8013c98e171db3ae7e7",
+      "binary_size": 7097344,
+      "install_dir": "retoc-v0.1.5",
+      "license": "MIT",
+      "repo": "trumank/retoc",
+      "tag": "v0.1.5",
+      "url": "https://github.com/trumank/retoc/releases/download/v0.1.5/retoc_cli-x86_64-pc-windows-msvc.zip",
+      "version": "0.1.5"
+    }
+  },
+  "platform": "windows-x86_64",
+  "schema": 1,
+  "tools": {
+    "repak": {
+      "binary": "repak.exe",
+      "binary_sha256": "fcd538e5994b9bb833622d425ae346f4e0692f02d4b0025114a559f9b6286022",
+      "binary_sha256_matches_pin": true,
+      "expected_binary_sha256": "fcd538e5994b9bb833622d425ae346f4e0692f02d4b0025114a559f9b6286022",
+      "expected_binary_size": 4541952,
+      "installed": true,
+      "license": "MIT OR Apache-2.0",
+      "repo": "trumank/repak",
+      "runtime_libs": [
+        {
+          "file": "oo2core_9_win64.dll",
+          "note": "runtime-extracted by the tool; not part of upstream release archive",
+          "sha256": "6f5d41a7892ea6b2db420f2458dad2f84a63901c9a93ce9497337b16c195f457",
+          "size": 637952
+        }
+      ],
+      "source": "cache",
+      "source_archive": {
+        "expected_sha256": "6720d602144d75df477a99d5bedb6ea780997546afc335901d4937cafeaa73fa",
+        "file": "repak_cli-x86_64-pc-windows-msvc.zip",
+        "present": true,
+        "sha256": "6720d602144d75df477a99d5bedb6ea780997546afc335901d4937cafeaa73fa",
+        "sha256_matches_pin": true,
+        "size": 2022374
+      },
+      "tag": "v0.2.3",
+      "url": "https://github.com/trumank/repak/releases/download/v0.2.3/repak_cli-x86_64-pc-windows-msvc.zip",
+      "version_expected": "0.2.3",
+      "version_output": "repak_cli 0.2.3",
+      "version_output_ok": true
+    },
+    "retoc": {
+      "binary": "retoc.exe",
+      "binary_sha256": "a145f3557ec60b163ed1b78b2f380232d2753fa30350c8013c98e171db3ae7e7",
+      "binary_sha256_matches_pin": true,
+      "expected_binary_sha256": "a145f3557ec60b163ed1b78b2f380232d2753fa30350c8013c98e171db3ae7e7",
+      "expected_binary_size": 7097344,
+      "installed": true,
+      "license": "MIT",
+      "repo": "trumank/retoc",
+      "runtime_libs": [
+        {
+          "file": "oo2core_9_win64.dll",
+          "note": "runtime-extracted by the tool; not part of upstream release archive",
+          "sha256": "6f5d41a7892ea6b2db420f2458dad2f84a63901c9a93ce9497337b16c195f457",
+          "size": 637952
+        }
+      ],
+      "source": "cache",
+      "source_archive": {
+        "expected_sha256": "cc036b06ad3bdcf7003690b00d82719980c374e48a95bf0654f9959148d263aa",
+        "file": "retoc_cli-x86_64-pc-windows-msvc.zip",
+        "present": true,
+        "sha256": "cc036b06ad3bdcf7003690b00d82719980c374e48a95bf0654f9959148d263aa",
+        "sha256_matches_pin": true,
+        "size": 2854438
+      },
+      "tag": "v0.1.5",
+      "url": "https://github.com/trumank/retoc/releases/download/v0.1.5/retoc_cli-x86_64-pc-windows-msvc.zip",
+      "version_expected": "0.1.5",
+      "version_output": "retoc_cli 0.1.5",
+      "version_output_ok": true
+    }
+  },
+  "wrapper": "tools/ue5/extract_original.py",
+  "wrapper_version": "1.0.0"
+}
