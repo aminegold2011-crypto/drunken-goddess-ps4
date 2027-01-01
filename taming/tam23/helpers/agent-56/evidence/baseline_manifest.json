@@ -1,0 +1,1954 @@
+{
+ "schema": "tam23-baseline-manifest/1",
+ "baseline": {
+  "errors": 12849,
+  "files_with_errors": 111,
+  "sources": 388,
+  "refs": 271,
+  "markers_total": 23496,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 275
+ },
+ "files": {
+  "_PrivateImplementationDetails_.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "ActionEntryButton.cs": {
+   "errors": 124,
+   "markers": 187,
+   "sha256": "71cb24228b8e37573c47965bad59d8c57c8283b26ae2f6ac473a6a5dea0876e9"
+  },
+  "ActionListPanel.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "8d8058c4fac40fa49c4f62cbdbe76fdb79318a48f1918f157915b8bce71aeb35"
+  },
+  "ActionOrderManager.cs": {
+   "errors": 15,
+   "markers": 0,
+   "sha256": "cb1c89c8a806ff032c9d5894ab3dc5176a73e60a26a1826a14badef36e68b927"
+  },
+  "AlphaFade.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "06c1ae3501bd93ae3c532a96c609ef64f274fee63767d1a41912ab497904edee"
+  },
+  "ArinBlinkController.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "5cc635d0e9524a9941496dd833696e50807e1faa7c40dc7ae43a4de673d58462"
+  },
+  "ArinBlinkControllerSC.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "f9235c5697fd5cf40bcc55ba534fbd49b18c47ff48dd247c406a96523e29b194"
+  },
+  "ArinController.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "9bc77178b3bc90c2e0c5c805853a9c5119c1da753b2198021845ebf20cc7a1bc"
+  },
+  "ArinHonorific.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "f84a8a36de6cf84eea439d3de508087397bb450260627ff9f9dc4c203a4a26b3"
+  },
+  "ArinIdleTalk.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "58f436108b1da5d4ab1e30f1b39412bd12eda573236ac84bec997d57a7f2fdac"
+  },
+  "ArinMood.cs": {
+   "errors": 184,
+   "markers": 361,
+   "sha256": "58b1e59beaf2c85f46ca0fea9a3698940a65fefb0a493c643a728862e57a7624"
+  },
+  "ArinNextPanel.cs": {
+   "errors": 89,
+   "markers": 121,
+   "sha256": "79040dd99c6f55aa8f39321c76fe2fa94a9d581e48b8abb2f196b7d96cd151b0"
+  },
+  "ArinRequest.cs": {
+   "errors": 387,
+   "markers": 873,
+   "sha256": "1f58c3e76ca3ac2f130774bb41a388539e4ee635d0050dc105ef7dce852b4bb4"
+  },
+  "ArinSlapManager.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "a4818a8277912af9777af481b3dd3f80db70f432680a4ac47b8247385122ea7d"
+  },
+  "ArinTolerance.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "bfad6f27426717114d109d3a16bfb3b7582e48be2ac7096d312807667385e5e2"
+  },
+  "BodyPoseController.cs": {
+   "errors": 150,
+   "markers": 177,
+   "sha256": "90115dff805701f756a86658997506625ffbded1d29fb8f43dadc905dcd2e670"
+  },
+  "BraPeekSlider.cs": {
+   "errors": 16,
+   "markers": 57,
+   "sha256": "87dcc98da7ea1fd6e03b4d4d7a07dae7e34ad3cf16607539ac238a8fc54875fd"
+  },
+  "BubbleLine.cs": {
+   "errors": 20,
+   "markers": 49,
+   "sha256": "a0b4a3d1c695ec10dec8986012d63a17612187a8a56287ef827b7264ffb60c30"
+  },
+  "ButtonHoverScale.cs": {
+   "errors": 18,
+   "markers": 23,
+   "sha256": "e05f04cb0145de3fdcf825ba4f1a51ff9da5d154a5d65a14f5333ad2ef5d9d16"
+  },
+  "ButtonLabelDim.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "fa47e40bea7df4bcbb76262df636fb35656d87741b25e839ecec107c9b385615"
+  },
+  "ChapterTitle.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "16d47c82dbabf8018f6c9f784365971881730a424c68378bf14c6437663b2e1d"
+  },
+  "CharacterInteractionMenu.cs": {
+   "errors": 11,
+   "markers": 0,
+   "sha256": "6a96e335a4f6dddcbfc27d97a6cb430e80b43659c7d77787ece5d490aefe4923"
+  },
+  "ChatController.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "3a925a997a9187000292a0f9a850fbca2aa5669a94e715e117fcb768217566ae"
+  },
+  "ConfirmWindowManager.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "f39924794b3639a92ba62af6bfced442954537ca3b2929320bfd5886e27c8cb2"
+  },
+  "Cpp2ILInjected/Cpp2ILHelpers.cs": {
+   "errors": 0,
+   "markers": 1,
+   "sha256": "af08c3ceb589952fe88c1025133fb5ff1b53d9adb899049eea02a700c89955d5"
+  },
+  "CustomerManager.cs": {
+   "errors": 29,
+   "markers": 69,
+   "sha256": "f86ede914ff6e2f101a22d04460dc4e2baa38a52dd355761f017bf8caf964f5e"
+  },
+  "CustomerSlot.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "8c1e4b32a5140ae88853290470eeadadae8724d104cc6073a340c51e7b8e0f29"
+  },
+  "DataManager.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "46bdfd0cac9e8f8024dd789174718314702ae701ca54959baff45abaeaefeda1"
+  },
+  "DateSkipDebug.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "04261989894210c89b0e455b332bfee068160e2c79f7b91459cae93278d2bcc0"
+  },
+  "DemoShowcase.cs": {
+   "errors": 593,
+   "markers": 679,
+   "sha256": "b9141298f24ddd2d5600375809a34b1a0b1f55a5e1e5630e46f13ff1d981e2fe"
+  },
+  "Dialogue.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "8e3c794d503f1d0fd212fc9d1bdcdc41d78c11c06dc544e577346bf1e07468d2"
+  },
+  "DialogueManager.cs": {
+   "errors": 165,
+   "markers": 247,
+   "sha256": "3367b98d56c62b87717db47b6543a3a8d0f99000d75fcca7974b2334e08a0135"
+  },
+  "DialogueMarkup.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "fd9369764037afa085d07c790fa59182b5b0cb84c7732f0a8c4980edf7007bff"
+  },
+  "DialogueTrigger.cs": {
+   "errors": 118,
+   "markers": 173,
+   "sha256": "448bf77b40007de594cf10900112292b235f79b5b5df6f0955ab9deb651c9918"
+  },
+  "DoorOpen.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "448bc337c7574049f3c553a7c86bb6351d9db8e3f837243c0acba5c9b68df7e5"
+  },
+  "DropdownSample.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "f178f7db97ae6e1cc5b8a563512cbdefc68a84957009765c8dd7be70636d9d83"
+  },
+  "EnvMapAnimator.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "a239ea61ceb447d73e3e67772811119fed9cb791303a334a022875ceb21f7563"
+  },
+  "FaceController.cs": {
+   "errors": 147,
+   "markers": 185,
+   "sha256": "781111b3b09fc596a7c190441dabd51c2f7cbbadacc29876a2d2d2a8adfb21e0"
+  },
+  "FacePartTransitions.cs": {
+   "errors": 423,
+   "markers": 446,
+   "sha256": "734157b97e0e0e1b0f6a162e7536b08650523022c345c762445980ac8b152018"
+  },
+  "FaceZoom.cs": {
+   "errors": 22,
+   "markers": 46,
+   "sha256": "62677995a1ba83068a19f9b60e9bb03d81f1f9cf9f04d78bbccfbc6f9ca4958c"
+  },
+  "FadeInOut.cs": {
+   "errors": 29,
+   "markers": 82,
+   "sha256": "48a196496e54dbde2f64288b498381c4dee63aa313f4c4813d23925d9d3ee7f0"
+  },
+  "Fetish.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "e68a54355c7ebc34b594407bb3abad62df78142741cfa1acb95de2bf6019d4b0"
+  },
+  "GambleRoulette.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "918f6f655bbf10723a49b54c3b79e63c46decc58ed7c587636c7199cd926a3cd"
+  },
+  "GameCalendar.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "30ca85b3dec7d1030801291e80002c51502f63771c9f0b817fa107e47b470519"
+  },
+  "GaugeBar.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "ffcf0415c19647d6ddd7a6872085b11f337645067c146a799acacbabeb807ba9"
+  },
+  "HoverTooltip.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "24a7db4c54e47494f82fe77ffc739fa292bdaa72d46fa0b91233af73e92c181b"
+  },
+  "Hstatus1Manager.cs": {
+   "errors": 4,
+   "markers": 29,
+   "sha256": "1f25128813621e4e1e395318b3703cc082fd60897c64158ca05babe00ed23bb9"
+  },
+  "Hstatus2Manager.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "7e88009b2836b56f504b7d234014c0a7ded07ce5e20dac33f5e1b7c5de6ae5c4"
+  },
+  "IntensityBadge.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "53d3e77283beb06e57af238c9ed8aebe66246fc5228dd0e71388818d4e8494f1"
+  },
+  "InteractionOptionButton.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "8562c04a0eeb7ab9bdb7ce6784bf409fb82d54c2fff7202333397f510afde124"
+  },
+  "LanguageDefault.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "3057c7c11f15f8ceebeaa7bb70e78f8f7f85bdd6f16ae2ab21afb84d6bfc221c"
+  },
+  "LanguageManager.cs": {
+   "errors": 42,
+   "markers": 54,
+   "sha256": "b3e5fd5fe59a1fa1004666ccecf2ddc853b10afd00e8925315931ec7f7ddcfae"
+  },
+  "LanguageSetting.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "07c3b96b94f0abb0e339b7adc324a61011f7c140f929f5d1fb5ae6b972bbb57d"
+  },
+  "LanguageSettings.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "e8f6f5a38de03f4c56fb87d495bc39fcfd85104a65ec33d90764ec6d73194784"
+  },
+  "LanguageSprite.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "8197ec1a80fc91e02b3c80ca892b06b0cb341ec44368d989df043e716c355c4e"
+  },
+  "Letterbox16x9.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "7a60abbb0dff59f0778b1f56525ddcd7cc7add3c3a4a7f53e95cfee43721e246"
+  },
+  "LineFormat.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "ed4856cf835d9d1d1d7065821e804978c90e552e0da74f496470da15c31919b2"
+  },
+  "LinkManager.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "ef3953aa167e67ddf1eb29c24c77448d2b3ea60639bd7f7a38d7a9bfac53b743"
+  },
+  "LoadingType.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "1b90c8883db2722627359c9e04eb91e2a7b3334435459fa045dcc4cc360587ed"
+  },
+  "Lobby/DateSkip/CalendarGridUI.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "5d6c785ab2a5dc0fde1311ae101da6c7a1054895e526bd614fea3e0a35f8e220"
+  },
+  "Lobby/DateSkip/DateSkipController.cs": {
+   "errors": 105,
+   "markers": 195,
+   "sha256": "de6d2bb1f788f5c80c6813c2b8817b0015c5c0d738e8096665cc5a1525a14ab8"
+  },
+  "Lobby/DateSkip/DateSkipSidePanel.cs": {
+   "errors": 102,
+   "markers": 174,
+   "sha256": "fb153a112e15cda52abd23482cd95b122818cd5e4028cb3c137dfad1b4d7cd8f"
+  },
+  "LobbyLanguageManager.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "5788088a187e7ca55fb25604b8dc996c92710ba9ab3089d298dc999f33193928"
+  },
+  "LobbyMenuButton.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "447364e463e98125e6cd20fca272aa132299662d6e533ffee2993ed6bc333b05"
+  },
+  "LobbyUIManager.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "cfbbc50226babcbe1314da7d0f0c554175842ee07e4b5ae7a8843cd3ed4ad633"
+  },
+  "LocalizationFonts.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "ff89fd2ccaebcacd683a006d7b09f7b7770ca21c4eaa8a51d60ed730b6f7fee1"
+  },
+  "LocalizedFont.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "6e9b28b335cf1f900f78eeaa26941229b9cd11076c8da825730d6ba317eb0e37"
+  },
+  "LocalizedText.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "be2e8b6a787f9f6428aa4e45bf069de6a8afcbef123775aedf821c2c3ae0a151"
+  },
+  "LockerData.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "57f2b48aebfd5e0aa865a9ddcbdbbed0318f4c3c382dc4429942614dbe87883b"
+  },
+  "LockerMiniGame/ArinFaceScript.cs": {
+   "errors": 33,
+   "markers": 30,
+   "sha256": "b4b4e94a3fbe240ee1d3f977a00575a19a35aedb91b3623c20da9115fa2dea46"
+  },
+  "LockerMiniGame/ArinLobbyFlow.cs": {
+   "errors": 84,
+   "markers": 146,
+   "sha256": "a83f473fa1377129f2914c168871e3f651da0d0f12f78a6df2147e067e6af804"
+  },
+  "LockerMiniGame/ArinStandingLook.cs": {
+   "errors": 12,
+   "markers": 32,
+   "sha256": "f3744be230bee88c659efc31d40174d584ab8801113fbf5669c73ee6f415345b"
+  },
+  "LockerMiniGame/ChangingRoomManager.cs": {
+   "errors": 456,
+   "markers": 825,
+   "sha256": "5542d350791e0c703017aa06eaab6aaf670e95cc89222a913a6b5b423f9d6e45"
+  },
+  "LockerMiniGame/ComicCutPopup.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "b72dc3f7e908fc96e112e67cf858e4bee50cfdddc0c47fb5fe103ae8795adfa5"
+  },
+  "LockerMiniGame/FitOneLine.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "0de44801772240973397b72ccd9eae5c7af55620cac25d85c399660ac5deac3b"
+  },
+  "LockerMiniGame/HintBubble.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "37a529ff66b817d52418af136ea84e98cbed317cd38bd2549d35606ef206ef3f"
+  },
+  "LockerMiniGame/LobbyLockerDoors.cs": {
+   "errors": 35,
+   "markers": 49,
+   "sha256": "85c92d956bfb70c163b999f6b300d45182271ca89b9432c76459ccba9473ffc0"
+  },
+  "LockerMiniGame/LockerCutscene.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "928e6f47051d1bb805edd78b36844173025c0c46d0b10447923233ce14402cab"
+  },
+  "LockerMiniGame/LockerEntryDoor.cs": {
+   "errors": 11,
+   "markers": 32,
+   "sha256": "4ff1f1ae895de6353e17f487d7606b710081d4570cab8723b015ee5312fd606f"
+  },
+  "LockerMiniGame/LockerFlow.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "322decb6ca9640438b4a3bc4df71f5af27a232506b61d54b49188222c211f39f"
+  },
+  "LockerMiniGame/LockerGameManager.cs": {
+   "errors": 217,
+   "markers": 536,
+   "sha256": "925f367623a6bb445888a4f38496c54e8c4715333b4bd7f8a0b26bc4a1a4ca8f"
+  },
+  "LockerMiniGame/LockerHotspot.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "cbbec6b15d00e7f492fe26c9793cb58bb6692a1b6816d9b8102cd100be8b902c"
+  },
+  "LockerMiniGame/LockerHotspotKind.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "84a1524bb4dd2fa9487286b807b45f1906c65d7b8616196ec93492ff448781fe"
+  },
+  "LockerMiniGame/LockerLobbyReturn.cs": {
+   "errors": 10,
+   "markers": 37,
+   "sha256": "ade2a0df1c54fa460e1501452d19a070cab68c7c179f551dc9a1f6d0a3871f98"
+  },
+  "LockerMiniGame/LockerOutOfOrderSign.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "8e0e6913b0ab13dde79c784ffe79774e8457f700a678b784a17c1b0f161b1183"
+  },
+  "LockerMiniGame/LockerResult.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "438a8fc3afff330524013d37b09e84d9a2e055a093699b0d093fc0af9d4314d5"
+  },
+  "LockerMiniGame/LockerReturn.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "f0cdb33a0722de5f21a95329906cd97b744fe7aa1dbb8159a4291f466bdcb447"
+  },
+  "LockerMiniGame/LockerSkill.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "818d3eee2415de5f1ad56417bf60bba47130c5423cc61661ea53c087738966a5"
+  },
+  "LockerMiniGame/LockerText.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "2553882e24b12679daa1a962036a9956bfc78e7e77ed9c5e11c79f2cc3b85f28"
+  },
+  "LockerMiniGame/LockerTexts.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "39abc5b5b837dc9691db158f65477d868273e72f72324a35817cc545ad04e82f"
+  },
+  "LockerMiniGame/LockerUiFx.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "8198622cd1b47e262b001f497bab264b51deb6e891278df87f6ee1b26dfcbb3d"
+  },
+  "LockerMiniGame/MazePath.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "a4f4400c12eca6019800154f89cab836e5cf7a0497d9d4f3058ff59fa3a08e0c"
+  },
+  "LockerMiniGame/PointerInput.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "bac5ab7302901afe5d1e9ed90230631687d41289e0c1c44d4931ae000601838e"
+  },
+  "LockerMiniGame/RoomPhase.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "a775f26d3fa236b68b8431db3010b5b68e2179f854a2a1c8adc3adb140b73074"
+  },
+  "LockerMiniGame/ScrewView.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "e6e6488822301d13819e38c489790278ca5aa41774b86bb59dc976ac56175709"
+  },
+  "LockerMiniGame/SkillPathSet.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "135224b5c0331687beb8d50b5c7eb38799ae436d9a85deefce125edca817329f"
+  },
+  "LockerMiniGame/TimerGauge.cs": {
+   "errors": 53,
+   "markers": 108,
+   "sha256": "7669ae05f392222ad7a2786cf8837e6631ea47dfe21ef5614d28401e3276b4d5"
+  },
+  "LockerMiniGame/WomenRoomGate.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "e0b5a44b69623fb4553d487f70a0e04dff8d01b30568b0e3875b8e07e521f679"
+  },
+  "LockerType.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "2a69187c5b096549c89fc4f1a4c928ada7b7722296c18a55561155baeb941ac3"
+  },
+  "LogoVoice.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "9374bae292d1a62d4f64410eb99996706bef8d3443aac22dc19ea04b7e9ab91d"
+  },
+  "LogSystem.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "a719e6023cc6a938fbabcd3900bac1d9deab8825eb06d595bb9fa1fd62078342"
+  },
+  "M1Massage.cs": {
+   "errors": 101,
+   "markers": 241,
+   "sha256": "7307280039a98ec9692d9d9d55d7c472d7d817dfad7e327e7e576294614b9dcf"
+  },
+  "MapManager.cs": {
+   "errors": 92,
+   "markers": 147,
+   "sha256": "a265df6952b52d1ade233c26bc542a608238493b330b44c6befa65aefb02e0f9"
+  },
+  "MapPlayerData.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "7d3ab7c1242130065e63297b19e23272f7d2e7219530279c0a45fad65dd6b67d"
+  },
+  "MassageActionInfo.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "e4ff4a251e7103cdc6383a5b6c729f5e7ad0dbe49b860f2b6fde02714e11d6fa"
+  },
+  "MassageActionTable.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "6a9685a203ffb82b637dce35b4f3181f3104277de5c2f4320d2f84b22c1a0797"
+  },
+  "MassageEnding.cs": {
+   "errors": 131,
+   "markers": 255,
+   "sha256": "ed7564175862776b0262af8efaf733949c2bc443acdb8d72bb0185f2d1352579"
+  },
+  "MassageGaugeUI.cs": {
+   "errors": 34,
+   "markers": 102,
+   "sha256": "277d45fba8966450718940f322c0c6a42bf19269945dfa418b97d47daa65b7ac"
+  },
+  "MassageLevelEffects.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "d43547b0acd9f9cbf5002bfa6eaf2dd3c3d6bb8e98bd90848ad90bb18f56ce8a"
+  },
+  "MassageModeUI.cs": {
+   "errors": 55,
+   "markers": 73,
+   "sha256": "8f6c13e1835d9172cd5bf73e75effbd39bcac914c321e511cb1443bdcd935bbb"
+  },
+  "MassagePartProgress.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "b5948139a0ffc130aab4d8dd4fd2ff5bc967aeebd62c65f7ee4ef7f5e4ff4e30"
+  },
+  "MassageProgress.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "5e33ec8878e6716ec3ae5c92fb3966592e9c4ab00656715e0c58d8fe81918687"
+  },
+  "MassageRejection.cs": {
+   "errors": 22,
+   "markers": 85,
+   "sha256": "40c56ebf01c3902059478516cd2fb0b0dd21b426d039da0613f2d34331272467"
+  },
+  "MassageState.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "5d0b47459eeda057016ece9ec0c8ffa30be1ddc482b959d7b0f401c7db79b30a"
+  },
+  "MassageStateManager.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "c98015ee265209f0b6ea8e02c38b5af6b3064c0f3f4db1e517a383bc55dd6fac"
+  },
+  "MassageTutorial.cs": {
+   "errors": 420,
+   "markers": 639,
+   "sha256": "5ced5b85ef9dc9d2f44d6340bf18ed338f68c839a78cdf9336719e3a6be0a22c"
+  },
+  "MeasureManager.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "fa28714ff0de0cfe491c648e7a07e89cc3a35cf1ffaef5ff5ae78cc84b4605d8"
+  },
+  "MenuButton.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "e519e3836080a5791033be33155c58988c60a80139291192388c93b4edbb4b32"
+  },
+  "ModeRuleHint.cs": {
+   "errors": 105,
+   "markers": 180,
+   "sha256": "411199628de53b8f74ed41ab30328bedbcb6e322a1a8b035037fa6223ca4f96f"
+  },
+  "MRouteMassage.cs": {
+   "errors": 84,
+   "markers": 195,
+   "sha256": "9127113162927a5428c883a14a603fb84f39c8da3d3fb9b12e2959810790c467"
+  },
+  "MSGInfoController.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "edf7ce3e6b257c2afb2e50ebe7c452d31ea836c45616c7ea44b51eda062cb3fc"
+  },
+  "MTimingBar.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "f4e205db0a1f5a1dabe0d801766e426c074850f8e212a2976a45b342aad4a271"
+  },
+  "OpeningManager.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "f8cb13376176a511ceed393e35d054fece5345ae27afd75738e97a1d04421684"
+  },
+  "OptionButtons.cs": {
+   "errors": 93,
+   "markers": 175,
+   "sha256": "8ac56d966bbc9996057b953e389a119a8dd816a245c82d21f61ae704c1edc240"
+  },
+  "OrderSlotDrag.cs": {
+   "errors": 60,
+   "markers": 125,
+   "sha256": "46e096f1c2f1e80a6c5156e5086aea97532d408c5a29c699173c3edd18eb2b5d"
+  },
+  "PainFlash.cs": {
+   "errors": 37,
+   "markers": 48,
+   "sha256": "250b38592ae254aef60993ad768d208fc85b41f74f5c90d48740e83609d05e39"
+  },
+  "PartCondition.cs": {
+   "errors": 118,
+   "markers": 194,
+   "sha256": "fa295b229150966391c19d0c5ed0678e9eb8cb64a9307ea5aaf572d88141fe3f"
+  },
+  "PartNeglect.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "297aeaec144bb249f98b82f44839bb334752c6214b005e57258192afd8b31e18"
+  },
+  "PCManager.cs": {
+   "errors": 0,
+   "markers": 2,
+   "sha256": "244b255462f1c10cfbe22c0c1acd86d541612abdb1aeb16d04fcfc16adb53905"
+  },
+  "PCPowerToggle.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "b8b96dfb281a35cb6ce0cfc724dbc9d8f247adfa237391f27f8b52560591f3d3"
+  },
+  "PlaybackSpeedButton.cs": {
+   "errors": 154,
+   "markers": 241,
+   "sha256": "eca455c70be9ceddc5163974332448ba9cf107aeee7c014fa878b9c681aeab6f"
+  },
+  "PlayerData.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "2a426485af2f65de08e08a7666dc484d574d354938d8422a8b057fa6c8f12f88"
+  },
+  "PlayerManager.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "f8f33bb1d4950d34a8fdcf41d48600d5c06be7687656a3e7d6ae1ef35f6103b1"
+  },
+  "PointerOver.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "a0520ce64624155a3206b7059e25687ad542017e39f33e850bee175c9a034292"
+  },
+  "PointerOver2.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "cd28583f94d36b42b620daa3242ce4be03356ba8745c810d0c41a62da32df24b"
+  },
+  "PointerOver3.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "edaa653733680b7bb328a1b373bc1aee240eabe2226d1a30a2c7464b666100b5"
+  },
+  "PointerOver4.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "c4dfc83f047d973778e9f73f7a64cfada195b073158591a2b9b7c45e4e2870fe"
+  },
+  "PoseChangeTalk.cs": {
+   "errors": 15,
+   "markers": 0,
+   "sha256": "8c739cea804373c325ac69814e4edb5462c7881db72e24c5f202d74364eaa75f"
+  },
+  "ProfileManager.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "a430fc21b074ba647c6c6d1820cbf9d05f29e5f6b56b941678766bddf8e307c0"
+  },
+  "Properties/AssemblyInfo.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "d22a60bf5ec1732d361798e77474f1fe3a190c6d75fbf587c6ca31b6c1bad488"
+  },
+  "PussyCutNarration.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "cfc7b8aed408db9af17f5ed2abed22b87fc2de464eee843deb66f7847507bab8"
+  },
+  "RageReaction.cs": {
+   "errors": 159,
+   "markers": 278,
+   "sha256": "752fd8e4753f2c432c88b6ee143a47e1ba49654a4c5c917859e8398b71522ee3"
+  },
+  "Reception/Controllers/CommandExecutor.cs": {
+   "errors": 422,
+   "markers": 1476,
+   "sha256": "6be16383fd1bf876f4f59a23424319d8d57add32745723ccde1aa42ab64de30d"
+  },
+  "Reception/Controllers/CommandRegistry.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "804f4aa56414c269a08e8ed3c49cf68ae3e679cf522c82672d7fbec0e2e99361"
+  },
+  "Reception/Controllers/DanaArmSelector.cs": {
+   "errors": 4,
+   "markers": 59,
+   "sha256": "e7b27ae55fe389ed450be5c52a5538458239e21b5d1e8c60a7445495280f9d8d"
+  },
+  "Reception/Controllers/DanaAssShakeVisual.cs": {
+   "errors": 12,
+   "markers": 25,
+   "sha256": "1e43f36071e197249304909e7b6ecdeb595014c2c3ee4f7653329a73618619d2"
+  },
+  "Reception/Controllers/DanaBikuBlink.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "8bc689ed6dc2c1d7796bc8ec0dc9c4ad34a1e57054e48d282a39c6b0adc888f0"
+  },
+  "Reception/Controllers/DanaController.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "81e47c5b500000e7e3b0cf9817e3b39da8980b4e4e4ea319cf89a0b776c1a23f"
+  },
+  "Reception/Controllers/DanaExpressionRotator.cs": {
+   "errors": 28,
+   "markers": 55,
+   "sha256": "4792c0e5e20326dfc90ac6558135163d4cd246b5e1af67bbd089c59298ec4ba3"
+  },
+  "Reception/Controllers/DanaWorkVibrate.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "8cee2e11c5af975d522bb8c93237a0999aa5c90ec3b37c89d01b2655defac283"
+  },
+  "Reception/Controllers/EndReason.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "c6b4dc837c4b20eb923581f0cbd3b91d005463f01434ac2f85370bc639d3a628"
+  },
+  "Reception/Controllers/ExpressionResolver.cs": {
+   "errors": 288,
+   "markers": 543,
+   "sha256": "3f6e91ed24bf85b9f41f016461a78ce8ecefe35b2ee3e2ebb786337bf0e75d3c"
+  },
+  "Reception/Controllers/ExpressionRotationMode.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "9620f018f8f6abe0ca75a90631406b62d50ea40745bae0b15d9e40608ed56d3e"
+  },
+  "Reception/Controllers/GameStateManager.cs": {
+   "errors": 24,
+   "markers": 56,
+   "sha256": "0dd24af70c86b9290fa7696efb94398da233624925878d1c8d5385ea2d3fb456"
+  },
+  "Reception/Controllers/GuestController.cs": {
+   "errors": 150,
+   "markers": 271,
+   "sha256": "6bdaf91f05d47fe195b858b8127cb41ed731609c3365fb40d1c273c85e7d4f70"
+  },
+  "Reception/Controllers/GuestRoutineController.cs": {
+   "errors": 19,
+   "markers": 87,
+   "sha256": "86a0c91d99bb77823a5a0222468787e55c436dfbd6d674bdb1ed1fd161966718"
+  },
+  "Reception/Controllers/GuestSpawnInfo.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "f5f61bb6fde44d32509a631635c7249f82bd951e3ae68a475b64720d41712615"
+  },
+  "Reception/Controllers/GuestStep3FaceOverlay.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "29128e81034262dfd9f7ee80870f4e0267896ae925f60f228354de28322c1690"
+  },
+  "Reception/Controllers/LangManager.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "c930175d9736677f35ac3765bdac923acb6c7c7d13aef3df0075b0a10ec189d6"
+  },
+  "Reception/Controllers/MenuRegistry.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "87e309033115f27b955377a218d91a6e34229c4480e728529bad20f3a48fe917"
+  },
+  "Reception/Controllers/OngoingCommandRunner.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "9ae07752226adf10be6b2c5c8d7a43785a19c537d478835608268685e590440b"
+  },
+  "Reception/Controllers/OrderMenuBuilder.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "2572bfc866ad56f0326a6520574fb329eda11cbcba84e4a8ab994788d2ca4aa9"
+  },
+  "Reception/Controllers/OutfitCoverRules.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "3d79029cbbf1734fdec0ea4cde21b139f25fdd53f20dc6823c1896664ed1c0f4"
+  },
+  "Reception/Controllers/OutfitTransitionRules.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "a4647232b2b6779e1e2663007a60f6703d18d53e1b6bdac83051e7c1f959ecbe"
+  },
+  "Reception/Controllers/OutfitTurnEffects.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "60b50a90f6a808a0232c31e167b316fc57497d1279a18fb25f8b2c92ef0051bf"
+  },
+  "Reception/Controllers/PlayerActionSequencer.cs": {
+   "errors": 59,
+   "markers": 209,
+   "sha256": "ee6e1fee4f1b016b413e35d91c74b1ea0beb288eead44d7d9fcfd3aac09d0800"
+  },
+  "Reception/Controllers/PlayerController.cs": {
+   "errors": 84,
+   "markers": 135,
+   "sha256": "2823198a18d72e184a36033bbeffd9f9aeda9993e086b52f9b43e0d3a0b16afe"
+  },
+  "Reception/Controllers/PoseOutfitMapper.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "d6a06e0fafb8f226b81d556071df4018c506d5b0d98a67aa57a601d400333394"
+  },
+  "Reception/Controllers/ReceptionDebugInitializer.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "e2810eb13c10489997eced20720c2c5183d0f68b59942eadde31c48a76500502"
+  },
+  "Reception/Controllers/ReceptionInitializer.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "624635468d6535fadd4b413d6b05eb38b6de8df3e028ed52a5c5d507e7945f7a"
+  },
+  "Reception/Controllers/SfxManager.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "03db08a1c07ff932b170b314ad71dc041fbf6e70ead6fe78d7cdec9310410e82"
+  },
+  "Reception/Controllers/StrainResolver.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "00b5ab430b365cb0e206391a7234af11941f999c812cb4fc0af30ff68222ef79"
+  },
+  "Reception/Controllers/SuspicionCalc.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "fe9a2990808935bcdc44cd2e6d76042e35546eafbac703fcb5e8e2e7a7aab01a"
+  },
+  "Reception/Controllers/TouchMenuBuilder.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "db6f30c61d4706af80a772000aca68b5b7dee67afd2839cc30569c0ac4c280f6"
+  },
+  "Reception/Controllers/TouchRefuseCoverRules.cs": {
+   "errors": 2,
+   "markers": 48,
+   "sha256": "c4a4f5d5ad48626bd72cab94c83e4d4ed252b398abc7b129fed8dabf1a5a2bee"
+  },
+  "Reception/Controllers/TurnManager.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "316427279d71db29c4d50dad61d6efde4660241c0a549ef7ed3ace48a850c1f7"
+  },
+  "Reception/Data/ArousalLevel.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "e1ca61e3d26cdf4224c8404e6ba419d4e82b128c204eb6da91b6df720aea5e47"
+  },
+  "Reception/Data/B2Context.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "e9c57e55cefb879f010ac8d329255928360981eb5fa0cb2f73cc81691bb47ca6"
+  },
+  "Reception/Data/BodyArmGroup.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "7afb25198af17a03dfdb914d6762befc6a00f47947fda61611afdc132f7598cb"
+  },
+  "Reception/Data/CommandCategory.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "a5cb6dc53c871de674929568ec046c65d9f1f5ecfcd50823bc022708728f02e3"
+  },
+  "Reception/Data/CommandDefinition.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "c54af5b70d3e6ed01f9bfc78f792dd80a909a56126e49bd49e477f126072ef40"
+  },
+  "Reception/Data/DanaPose.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "6e753ee81669cf5a177a7c338d2d0dacf52d20439f6ac426caf3a69b42f4497e"
+  },
+  "Reception/Data/DanaPoseState.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "c4c5e7c8360ba87809ea52876245c94d3de5da13d209820c5d6793defb1ca962"
+  },
+  "Reception/Data/ExpressionCategory.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "8895fafd5527f370672e6f956de8914ebf3e63297ee9e80ebc0a338b1d61910e"
+  },
+  "Reception/Data/ExpressionTokens.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "4c0d51fc9a38b9dee3f9e721dcd8ff9139853e4fc34d6fc2609c63338eb01944"
+  },
+  "Reception/Data/GameState.cs": {
+   "errors": 17,
+   "markers": 55,
+   "sha256": "a3e5064181d43f21e9b9ee1d15b402eb38b514ff9a745328bd31a4bf54bde463"
+  },
+  "Reception/Data/GuestActionState.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "1775b377f4f2b4d8181b1210fd62a001da1dcfea076b79bc243ee4073d7a6448"
+  },
+  "Reception/Data/GuestFace1State.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "68efcf34d103d6fd6a41d8c037fc219ba0393114c679acb66da338e6bd08bdac"
+  },
+  "Reception/Data/GuestGameState.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "5acf61e89fc3bb748a26dc4f78078d64ce8f9c9c8d4847b77f5762c497d2b0d0"
+  },
+  "Reception/Data/GuestGender.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "ed093c6184638237004975e0a7ec6554188025616956a3d76cc478db71882344"
+  },
+  "Reception/Data/GuestRoute1Status.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "af3171fa022e06194b0e09db56d4ff44a201cff0330f0d872c818ead2c541e63"
+  },
+  "Reception/Data/GuestServiceContext.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "20beab5be5579cfbf0bed0706f848549182730ad39dd05275c39997694e22441"
+  },
+  "Reception/Data/GuestSlotState.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "8147bab14260a3d4e0636006b578b811714edd8713c98ff1378eae2e0062ccfb"
+  },
+  "Reception/Data/GuestStep.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "f030a44ce4891282452325c16d9dbfddde78f64b7a03aca30421ce9e9a7fdbc0"
+  },
+  "Reception/Data/LangCode.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "65a7cb5393158522a0dab2a871b64fdbd11a6429ad5328d070d96653c0ee1d39"
+  },
+  "Reception/Data/LanguageData.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "50f8fae602d30045c82fb54a755afdf3393b69d3e91c5ba795b9a37fd32bde8c"
+  },
+  "Reception/Data/MasturbationType.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "c93acaf908540d65683bd3701ac724e9f32417d5c5628f34f3cdaa89827ff9de"
+  },
+  "Reception/Data/MenuDefinition.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "5eedfc397e95849ebb89fd6e03a4f123ace45e5e959673ad9fce356a0b132ab4"
+  },
+  "Reception/Data/MenuEntry.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "88a14704015494dbb18fff210ac47443c274a4a6cf476912a6f7b36482497d05"
+  },
+  "Reception/Data/ObedienceCategory.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "6f3569f68793467189ab7ef77130c4ae2269015ec04bef2e7df32cb95d23ddeb"
+  },
+  "Reception/Data/ObedienceTier.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "aff70896c625be68f42bc19bd171a700d9b54e1457fe0099868f756b71b49766"
+  },
+  "Reception/Data/OrgasmStage.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "2924083c01b2e5c22eb2cb9585aa6cba1cc4a83703f3ecaf2227f5c519fb6c0a"
+  },
+  "Reception/Data/OutfitHelper.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "b31ffa05c1c214b25adf452e3f31bd96ee664b052af126f6ad3c0e98922a0816"
+  },
+  "Reception/Data/OutfitState.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "523d5985e6b5ee9059b3eb0215aa4e119eae4660e6bd1c43b655c3928091667d"
+  },
+  "Reception/Data/PoseGroup.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "3a01a3e958e0507981add6dd07a15e5da698fe67145f1927561e720ce962f59c"
+  },
+  "Reception/Data/Reaction.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "bc2f681a4c1bda015df1d309aabd169e80fe2e3f921908b18e09245c06128fc8"
+  },
+  "Reception/Data/ReactionThreshold.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "d46f256e8b62cdaa3467bab4cc180d7bb6f4b7de1cdc6b7dd3d479abc8df87ff"
+  },
+  "Reception/Data/Route1Outcome.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "44db7e12f1041b493606df7078ef54f4deb7cb9093d6e63b9bb142a2276c5d65"
+  },
+  "Reception/Data/SexTempo.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "38283731809c4814083a317aa7bf20757a4f14ea5242296cac8cb55219a6f8bf"
+  },
+  "Reception/Data/SubmissionLevel.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "b47330dd8c759a91d4271e66ce3ca8f46da99f9722222c83f2f5f20ecf446454"
+  },
+  "Reception/Data/TimeOption.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "82032d03ca636d85be6f5f22920f6711077a91efa5b54a4cc6a44f01536433a0"
+  },
+  "Reception/Data/TouchCategory.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "0ee40dceb3a92dbf5b9172b279d1a33c5c25bae7c41b2fbb245e61e1b25faad3"
+  },
+  "Reception/Data/TouchEffect.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "67eaf7e4210f3ec0e2a3f2ac0b37edd825b40dc04242ebe86929b9cd1f585312"
+  },
+  "Reception/Data/TouchEffectTable.cs": {
+   "errors": 0,
+   "markers": 8,
+   "sha256": "6558f9e9c282b31ae84a2b1ec68425f02e7fb71cdae645849d9e36df1d4372fb"
+  },
+  "Reception/Data/TouchPermission.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "55c783484936720790a5dd889b76c403708f4fc067f6f605b499adae5accc9f8"
+  },
+  "Reception/Data/TouchPermissionTable.cs": {
+   "errors": 0,
+   "markers": 5,
+   "sha256": "c898f4fb3ee3813b671171ebfa701fbd31c1f282772ed9644fdc0b5b77666ca8"
+  },
+  "Reception/Data/TouchPoseInfo.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "f56d09ff47430d7383b18f0eeab974a3819c7d2d9383f4a3d84aa3ca35915d31"
+  },
+  "Reception/Data/TouchPoseTable.cs": {
+   "errors": 0,
+   "markers": 17,
+   "sha256": "e4131edd8ce375e0a7e05ce3751cb6684a64ec9ed4c50eacacf9d0cd88badd02"
+  },
+  "Reception/Data/WeltsCalculator.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "7be9cab7b9b292974a048e461000a03683446412934a057873ddee482e5dffa5"
+  },
+  "Reception/UI/ChoiceButton.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "75187e7c1cb6806d9dce59694f809506080983b7c413c0f20d61b1f7ece5c49a"
+  },
+  "Reception/UI/ChoiceItem.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "de157fb248c662ba3c9d61bd48a2b613104f252cd425f8bda95ecea93f7c080a"
+  },
+  "Reception/UI/ChoiceUI.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "be508ef6c547aa20bedb051e27d472dfc45ff4213f0562cdedf19439a0528603"
+  },
+  "Reception/UI/CommandBox.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "f62e95c3726d8e257cc635ff4f42fd7a236fa59986b92a4f521e51e31631d98c"
+  },
+  "Reception/UI/CommandButton.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "d79636298677e0082e5e431cac88a355279181ded28f000349875b551e83ed95"
+  },
+  "Reception/UI/ExpFullPulse.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "bde8636b8fa4fe37e137df08f6f6deb2fddcc5ecbc1e6d6e1c5e45c93030daa9"
+  },
+  "Reception/UI/FirstVisitGuideUI.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "1cb73fff98640211379fa19ec293acb524e95c3b0b75857a42de9e093972d0b7"
+  },
+  "Reception/UI/GuestInfoRow.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "aeffcf3573f1c8050b4f65ebbd3cbc7c49dfbb1a43e3ac9d48c5a156cd4d3a4d"
+  },
+  "Reception/UI/GuestInfoTable.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "e0e16988d6d0a2c0c0fc8c03fa0a99619e0164b75c4e40d97cb5c1819f8725db"
+  },
+  "Reception/UI/HeartGauge.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "9558028946052556b35d62cb6bdf8edb0a043d04a2d05150808937db46bdceb0"
+  },
+  "Reception/UI/HoverHintIcon.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "8b11d9c64345cf6f112afb252134142eefbf1aed7db2143a43d3ba397414c735"
+  },
+  "Reception/UI/LocalizedImage.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "a7efe838eaf594e4926db587215cbcf191d81a18b368f789a2973c15719310ef"
+  },
+  "Reception/UI/LocalizedText.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "d0d81075fb429a6144e4fb3e6a3db6e92d161234f6e8c4bc1886a13152407eac"
+  },
+  "Reception/UI/ObedienceLevelHint.cs": {
+   "errors": 83,
+   "markers": 200,
+   "sha256": "2c8a2cce7eda6c70a4760562219d3ee0cc20e8f72e667ce9834bd74b5c211d2c"
+  },
+  "Reception/UI/StatusHeartsUI.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "e2ec6b83191468886b0e5d2a768c9726e8a235b147ce938e4655db0b4db97862"
+  },
+  "Reception/UI/SystemLog.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "128bc742ca682bd6da0cb7b72121c6afc301c1a4ef42048404647c12f60766ff"
+  },
+  "Reception/UI/SystemLogEntry.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "ed118088e163c08f98a2992c3f78eb32553abe9f28e55179b078ae05c35d6f6c"
+  },
+  "Reception/UI/TopInfoUI.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "c418c3f596c8eff4c4e2a1615779bb8b30faca8e81b442a82c87102d2418fcfb"
+  },
+  "Reception/UI/TransparencyToggle.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "82e888891f6a81f28361f5b8fded94b9cc731d3403669fba4ad0166091d237b2"
+  },
+  "Reception/Utils/BlinkLoop.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "f3bf6995337ceb49654ef80f310370c655fd42cad881cea14aff8ef4b263b670"
+  },
+  "Reception/Utils/DanaDebugUI.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "e2a9475325bfb56501d7d8b553a262750d1fe26846361c035f9a2d00ca9bedc3"
+  },
+  "Reception/Utils/DanaVoiceManager.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "a3140ac96d505f613d1789839a0dc323e6eaca216add9b2970c33e979fd5bf9e"
+  },
+  "Reception/Utils/GameObjectUtils.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "d2ca964f171a4f1e025c472d7ad3fdce61882d53a4eccbdfef1624221a6a240d"
+  },
+  "Reception/Utils/GuestDebugUI.cs": {
+   "errors": 5,
+   "markers": 20,
+   "sha256": "7d863cc4e0c982173080da48903bf041e469e2437fbef166051a405ef7cec4f5"
+  },
+  "Reception/Utils/LangTester.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "e39ea1f4354493c1614df0c146091daa0e8bb5abf4a67f5dd25d3be0cb4ead26"
+  },
+  "Reception/Utils/MultiToggle.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "b16bd8ecefaca84501e54964409d166dee4da49a7ec852e0f946f3e46a085bd4"
+  },
+  "Reception/Utils/PingPongLoop.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "0a6c45b3bc269a22b9294447b9c47fa54fbace0fa7b75149b21b615f936ba730"
+  },
+  "Reception/Utils/PlayerDebugUI.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "345d2dfb4d50d5229a62da70132e31dfc17ae0d337a01fc71a382e276887b2a6"
+  },
+  "Reception/Utils/PoseGroupParser.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "a4029d3d195c4254321fb308d845a468ef42c1f5dfb0659913f099bc85eeec10"
+  },
+  "Reception/Utils/ReceptionBgmManager.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "11322734e9964efce9e6f06a4a442bea9fd36b9a15fc1f36dcfc990d8ddfb4c0"
+  },
+  "Reception/Utils/ReceptionSfxManager.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "09bdc40307ef3fe6e05e58e70f532f4aeedb58840956196d5ea58196152584fa"
+  },
+  "Reception/Utils/Sequence.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "4a61eab71168f2a6e57fb3e46b0730aee53cd2b2d41d5e2693ed76f4c06de8b5"
+  },
+  "Reception/Utils/SequenceDemo.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "b1541f6c8d177d47b8f8e917fdb927c6a9a20500c629b2fa5af80b71786af43c"
+  },
+  "Reception/Utils/SingleSlot.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "54e9b23365a51859ace0cef619716e515a79c7fe18b5a3c8c733c2f63ead1b0b"
+  },
+  "Reception/Utils/SystemLogTester.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "0e2b0b0837d635e908735f2c86c291827c207b1c3647f3e79b8956b134a16f17"
+  },
+  "Reception/Utils/TurnManagerDebugUI.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "8ac75a5af6d1840295466ee25ddba56245719cc529d279f09b59a41d43aa2aaa"
+  },
+  "ResultPanel.cs": {
+   "errors": 216,
+   "markers": 338,
+   "sha256": "a1f30aaba4acfdf53691e708ad640caa3065a146d183ac5c8f20ab558cc3fe71"
+  },
+  "RoundedSprite.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "13c9f271a230daead2fb6343b8436863cb4ba3beca1363f51e097a3857d6fc20"
+  },
+  "S1Massage.cs": {
+   "errors": 181,
+   "markers": 202,
+   "sha256": "0b1b1ad20dace26f205b65496e10e4177eb40189b21d2351333dcef5472f2f97"
+  },
+  "SaveLoadPanel.cs": {
+   "errors": 30,
+   "markers": 36,
+   "sha256": "cbd4792439e716f100ffa84bf5cd9d9686486a1c942b9c9068af536c757c7133"
+  },
+  "SaveSlot.cs": {
+   "errors": 24,
+   "markers": 47,
+   "sha256": "ae6ca03b487f13a71b343b551af0be4224901af80664aadb2c7722f8f7ca63b2"
+  },
+  "SelfActions.cs": {
+   "errors": 149,
+   "markers": 363,
+   "sha256": "bec960f8effcf8f102d4937f2b1e3faabfe8cdc374c4c578dfb2c3cc77e58ad0"
+  },
+  "SensitivesManager.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "993f7fa339e80c0e5cfa5f4d1edd468be8d82b4c2fe112db06532fd60cfb5f3d"
+  },
+  "SetActive.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "49490299ae3854e1d798205d64e3004b2b7bfd070fa750ae5c287e395c909c13"
+  },
+  "SleepCutAction.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "aff1ced7bc3270f2d633d51e1fdfe9477c8e0d8defc06656634be79fefe4c2e3"
+  },
+  "SleepCutActionMode.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "2babdcc17bd3dd99e589ab5dd3f521f550fb2d004fcc3714b656fc63a59b0c6d"
+  },
+  "SleepCutActionTable.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "84ad0b5de338c2cb5ea400cad590504269a6c7fcd7d053099ad28d62f5ed0c39"
+  },
+  "SleepCutController.cs": {
+   "errors": 248,
+   "markers": 391,
+   "sha256": "369b55d52be3bc8377acbe76a93b31802797f4817f83b662f4ba3275f6f36259"
+  },
+  "SMBarController.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "26a839607b2a3457080d103745a8913cd1adebc6fbdeae280f3d8f83f04dbdc9"
+  },
+  "SMChoiceIcon.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "413541b460c2a3e46098cbb84d17395d2dab5ca7ed8b654e8bbdfd0dcc01ff36"
+  },
+  "SMMassage.cs": {
+   "errors": 109,
+   "markers": 174,
+   "sha256": "afc102878aaa3c02d3724334b9d84562549733b0524b333f50e158121ccb797a"
+  },
+  "SMPointsBox.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "a09d2dd96acce95737098b4b8a04d802628511b22ac598a2f903ddd92498e9c9"
+  },
+  "SoundManager.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "1f50009ff39079f8928a91f8857dd51df9da97e0efbd8915d8deae76a7258c8d"
+  },
+  "SpineClipRaycastFilter.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "ad99a61af440943f84cc1a547679c7919c7959465b2b8dc1b0d2799aa0e435f7"
+  },
+  "SRouteMassage.cs": {
+   "errors": 140,
+   "markers": 253,
+   "sha256": "d60db9c47e8880d6ee1f17fefd15673983dfea7b68581085b3bd7d8c4b1a0403"
+  },
+  "StartManager.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "6f665ae715b4f34b4dca3513cb1236647d65dfe48a29884993846e60d16682bb"
+  },
+  "StatusPageBuilder.cs": {
+   "errors": 89,
+   "markers": 168,
+   "sha256": "010598c3aea2447b2de0e5cd83865daa3a875a99600c3d3df36029f5ba12f14b"
+  },
+  "StatusPageOptions.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "efdc3764703071b4ff00a84643a39e9f75cf53cda6186ebae8b3e7df032415e5"
+  },
+  "StatusRow.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "7b302ed2b91f73bffca08de30fcfe56fbfdef0bf99d9192e6ec25eb219543843"
+  },
+  "StatusRowStyle.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "931ad8d3dbcddf93327871a7dfca143d0f815fcb12fa651c87c4bb4abf12c425"
+  },
+  "StatusText.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "fc9535351025bf350ae154326c0cb8b663af334e6bc1c570ffca49023a2d6f26"
+  },
+  "SubPoseTogglePill.cs": {
+   "errors": 105,
+   "markers": 112,
+   "sha256": "fb719415404d009279d8cc7e5d80e803673bb7c584113d1ec5319fe4a6aa58f0"
+  },
+  "TargetGroupFader.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "2c606b9e07cc4629fa19c60c1639f7a1173a8f87e6d554f23e3e5b1f04553ee7"
+  },
+  "TargetManager.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "88ba7442a949cca85036aed827eb005acb9af5dc1269328207a9665ea969f48c"
+  },
+  "TimeGaugeUI.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "d1599653f78a5547fc00fe46d107f0dfb0c15a33164fd057ba0178b46e933127"
+  },
+  "TipToast.cs": {
+   "errors": 19,
+   "markers": 57,
+   "sha256": "9c0d6a777acf229d794b029aad1260dcad03fcfddbd1ddd98f5886919c1f3105"
+  },
+  "TMPro/Examples/Benchmark01.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "ee5af35b3e3e6e4bbbd3e8d7fc86329b7a8885d54bf1b9fed2f4a4312c54ccee"
+  },
+  "TMPro/Examples/Benchmark01_UGUI.cs": {
+   "errors": 19,
+   "markers": 79,
+   "sha256": "72a7bbb7792876d48d364e684303e893437fd37fffe90635fa1f6600bad8edf4"
+  },
+  "TMPro/Examples/Benchmark02.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "0d72f8b30d6dfb882a3774489a1bb0815e5e417473e96e46f8df0baace6ea9bb"
+  },
+  "TMPro/Examples/Benchmark03.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "0ed3238be41a31c6ef29212d80b6bb15030c19a199915f0ebfdd0244028d0aa8"
+  },
+  "TMPro/Examples/Benchmark04.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "96d9f490089182fb30d5e4f01d7326524c582d790417b4e86184afd196d29ce9"
+  },
+  "TMPro/Examples/CameraController.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "76575f9a696f7400c5a3c78e7b5b5ee540de2dacf691dcd322f63be00c4520fa"
+  },
+  "TMPro/Examples/ObjectSpin.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "0648820dcff73a2d45114b09a75816dcf8c27dd2baa08d9b4f8d797c8640e3bc"
+  },
+  "TMPro/Examples/ShaderPropAnimator.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "aba06c0a33998d99686b7a58a575d57592ff187ce1887a5bb594d8c5f9004b71"
+  },
+  "TMPro/Examples/SimpleScript.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "5b2ce967dd317c534e533371c3d35fa87adf83fcfba7a1300d3b63e85f33d16b"
+  },
+  "TMPro/Examples/SkewTextExample.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "c9e6d50712b15ece9a7874026c2085b26c90f52d85de10202e8b36e3fea4f7e9"
+  },
+  "TMPro/Examples/TeleType.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "a2e36bb86ec66484263367417da4f0db663a444fd83ab844519f025f22ff666b"
+  },
+  "TMPro/Examples/TextConsoleSimulator.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "62c432f44c85d37aabd6031757538cc9ed8ceb07b78f1d313e6ec2e7db3a5b5b"
+  },
+  "TMPro/Examples/TextMeshProFloatingText.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "bd271a4266afd3ec49db4861402b971037931567882c8ec7c4845cc3a304e2e4"
+  },
+  "TMPro/Examples/TextMeshSpawner.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "f5e095007679fe8685b82e8f9c23fc2ca274acd7b2ec76fcbcc86abcb49420c3"
+  },
+  "TMPro/Examples/TMP_ExampleScript_01.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "449601c80c18edb897ba8b5e541079398094dd5ef53a29f83b109ee56c6614b8"
+  },
+  "TMPro/Examples/TMP_FrameRateCounter.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "7bd7e99e12eddf9c2f30c0184cabe4c43284c811a4b717d4ae73bb6798cc6b0b"
+  },
+  "TMPro/Examples/TMP_TextEventCheck.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "b09d96251237bd853232b51706296145fb855685b08d117d13e21d2284f7c11f"
+  },
+  "TMPro/Examples/TMP_TextInfoDebugTool.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "e58e30b05be3355cabf311a545cc3e51f7b31bc4955e9804751aab2e6687082a"
+  },
+  "TMPro/Examples/TMP_TextSelector_A.cs": {
+   "errors": 25,
+   "markers": 84,
+   "sha256": "238f2b79d22092290e463ccc52bdf2fae056edd0e934921f93421e0bf65fb44e"
+  },
+  "TMPro/Examples/TMP_TextSelector_B.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "abf848317fe552b5a3feae76851e0d41145aa0caedd984799512e940277dae4a"
+  },
+  "TMPro/Examples/TMP_UiFrameRateCounter.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "854e4d32a612a64b1241b3def829a521be0a58e9ae8362f1eaff74b34857d856"
+  },
+  "TMPro/Examples/TMPro_InstructionOverlay.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "76d8f1c8d17df047bec2a7a9937cf44e5ba7b1e0ce5fadc5816827affafc5f10"
+  },
+  "TMPro/Examples/VertexColorCycler.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "898a6e7137c59985edca321ab1b5c85d7ef0894fcba674f245c88ea63d191529"
+  },
+  "TMPro/Examples/VertexJitter.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "4e934def3bee0a2806572824cb7007efcb05f9b1082a24400e35d4de209d8506"
+  },
+  "TMPro/Examples/VertexShakeA.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "3e9b5d4c3ccaa63663098964a33bd3640e4e67e61e4dda00dc90dc047d67f339"
+  },
+  "TMPro/Examples/VertexShakeB.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "6162673abf5de78d60b478dc1572b92b6108162390f4b37886afa52f66a7a613"
+  },
+  "TMPro/Examples/VertexZoom.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "06b01d3c103cf9190b2b7ab561194f8af09b9359398ec1336d7e6d210c1769eb"
+  },
+  "TMPro/Examples/WarpTextExample.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "71b9808aca4e1c6ba124152a48c4eea1e10fc0ff7a66de5ef2ab26561123cbfe"
+  },
+  "TMPro/TMP_DigitValidator.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "abafe55a65bd235759faf32c0f167290dca813323107271ad0c10183afe07610"
+  },
+  "TMPro/TMP_PhoneNumberValidator.cs": {
+   "errors": 0,
+   "markers": 3,
+   "sha256": "adfeb327189a66a6382f35b8b3603421e2882139249af4039c3e6bcb3ca98659"
+  },
+  "TMPro/TMP_TextEventHandler.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "296c94d8cc935d6c4c27fef1a3221f18acb582bd3713d2f704c936fbbd7065e5"
+  },
+  "TooltipPanel.cs": {
+   "errors": 248,
+   "markers": 440,
+   "sha256": "b8f910219777fe2112fb97e68e0ac8f86ff208594b5287407c6acd5010bfda77"
+  },
+  "TutorialPopup.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "08641947a7e5d83e920a281c974334438afecfe86c724623712161e7a7af01be"
+  },
+  "UIManager.cs": {
+   "errors": 103,
+   "markers": 169,
+   "sha256": "4dfd2fb1419a977f621421994a93bb0be3e80e7318aadedf5e5f89e44c11fcf1"
+  },
+  "UISlideController.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "051d98d458d03f884b9145bd7869016eae9d92c93fab5bbd0d26805e6951c2f0"
+  },
+  "UIText.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "3a5e1ea74dd32c28fee6a3ef1bb99b5b0add6ab89466f4945ce79e8cceacb664"
+  },
+  "VibrationAnimation.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "fb117dee903aa658a361f08ee860bbcb534d88bff2fac9da1e657ce39dfb7fe8"
+  },
+  "VoiceReferenceReel.cs": {
+   "errors": 230,
+   "markers": 310,
+   "sha256": "32817c7251bedd6107664131cb33b01138381e766c5be027cb2e119545847205"
+  },
+  "WRMY/Achievements.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "c44a27ba2283a5c6273a88e4c3c3d3b760389a0e48af7aa5ae16a5f0bc65eeb2"
+  },
+  "WRMY/GameVersion.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "4aeedaabb1290f88cdb298103bafb9dc4fe6a091bf319e73a6fe278e167ccb5c"
+  },
+  "WRMY/IAchievementBackend.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "be8fff1c9749b0467459f6cee37b548bcbe1af6b05a662afed13b3df61254d05"
+  },
+  "WRMY/Legal/BuyFullVersionMenu.cs": {
+   "errors": 269,
+   "markers": 395,
+   "sha256": "bdf4e2adf7ae4a743015278981b39dfa6386709fd6da8d0e09b122b86b520bce"
+  },
+  "WRMY/Legal/CreditsMenu.cs": {
+   "errors": 160,
+   "markers": 270,
+   "sha256": "c1e121a4a0827dbf56e5c345cb7bac0b9bc1b13577f302b272f55a39c34f29f1"
+  },
+  "WRMY/Legal/LicenseButtonHover.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "bbdb27da7b8739227a5924fb9e35723cf6e3df0d51d31a284408981358e53576"
+  },
+  "WRMY/Legal/LicenseMenu.cs": {
+   "errors": 19,
+   "markers": 33,
+   "sha256": "3d3cc2bc2b643865935398a1cb4eb7de9856b3b0767e5a1d68c07a4ebb7d5e2c"
+  },
+  "WRMY/Legal/TitleLanguageSelector.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "ba357a946aef17275f708ab50e78c21c27cf8a1a81055d4c3d91626da3ab73d3"
+  },
+  "WRMY/Lobby/AnalPulse.cs": {
+   "errors": 45,
+   "markers": 126,
+   "sha256": "291dd3533258f03838624744d837f0a6378c016c44370c88edb8b21782c24bc8"
+  },
+  "WRMY/Lobby/ArinChat.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "8baeac183dd934913c24a63f7eeb3665625457a2162111ba168fdeb81265e2e1"
+  },
+  "WRMY/Lobby/BlockedSpot.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "bc974614802279b07da1c1aa11a4d63fdd8a1afaef29f4bc8ccbf975af2cb5b5"
+  },
+  "WRMY/Lobby/BlockedSpotLink.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "c2a5c3c949eadce58af6b748f8393beff6ddd84ea205648ca22e3c9d2c318db8"
+  },
+  "WRMY/Lobby/BreathingMesh.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "52974500787c6a9dbccbb5825ceea4eab569d7b45be228192e7180ca51696cc5"
+  },
+  "WRMY/Lobby/ChatEntry.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "a0e1957b3c7387a4d9976255322a7dc3b8a0d0b3069f4faef10d67c07f522f9f"
+  },
+  "WRMY/Lobby/ChatStage.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "3e314286fa034c3a297b6212e4be8138d0b5c55c015c8c55d5099a175e3ee59b"
+  },
+  "WRMY/Lobby/ChatStageBox.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "051b9f83a1720f3980b951e4292afc34e680aea92b0a1e740d9673278a11dfd1"
+  },
+  "WRMY/Lobby/ChatStageCast.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "3f9ac8ccbb3d7fb662f0186af187d04a763e52fb7b420a107c9b22fd07f7f3d7"
+  },
+  "WRMY/Lobby/ChatStageSettings.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "280ffa932599b3ca185b82c979c7c8062ecae88d388335bcc2d0388bae5ad219"
+  },
+  "WRMY/Lobby/ChatState.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "9a9d4484e11f38c7c6d886063119c64be7149f0e1f1174a03e39b9be4a48ef6a"
+  },
+  "WRMY/Lobby/ChatTable.cs": {
+   "errors": 76,
+   "markers": 95,
+   "sha256": "c62492e73cc0b639850993ff65540df7e209ab40f5ac20ce5fe9609d8f96afb7"
+  },
+  "WRMY/Lobby/ChoiceOverlay.cs": {
+   "errors": 178,
+   "markers": 345,
+   "sha256": "b1b791b7eedcd96987d8921529ff5107e5a3d4818cb0465d36bea3653adff210"
+  },
+  "WRMY/Lobby/ChoiceRowHover.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "ff90b1e359f64f30e9a8ae773c87fbe42fda1c1d333ee718d97ff1597ad78ddb"
+  },
+  "WRMY/Lobby/DanaLaundryDay.cs": {
+   "errors": 38,
+   "markers": 71,
+   "sha256": "e3a9a6fbd52e04f6429b16413e4897877017bbba1f3b5d1d8e0e7414e20f6a2c"
+  },
+  "WRMY/Lobby/DialogueSideLayout.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "1b1c0fc2fa2c954647377556dfa49ee8e2082edfe3228f53c715780ff9256c63"
+  },
+  "WRMY/Lobby/EEPRoomTooltip.cs": {
+   "errors": 129,
+   "markers": 255,
+   "sha256": "05680cfbdca76f9430c64176eadefa720c2a33c0ab95c1fe8e60f22a5dc11a72"
+  },
+  "WRMY/Lobby/EroUnlocks.cs": {
+   "errors": 44,
+   "markers": 62,
+   "sha256": "5fb9061922d6c1020c922b26953b1cd61c0935c7a428b5d3887e8b30bde929f4"
+  },
+  "WRMY/Lobby/FertilityCycle.cs": {
+   "errors": 130,
+   "markers": 252,
+   "sha256": "20a71712f7032a58427e4dd7c44ef6bc4a179fe4905ee09ca310c833e9179109"
+  },
+  "WRMY/Lobby/FertilityIcon.cs": {
+   "errors": 48,
+   "markers": 105,
+   "sha256": "0ce84368af6d21b2282531ebc58a8b735aa9cc4c65705389e828244720875b1d"
+  },
+  "WRMY/Lobby/FertilityPage.cs": {
+   "errors": 158,
+   "markers": 282,
+   "sha256": "5e9aa1bb3b956c50ffb3ad30abdb240f9764b196ef10b1e4e91e08c4af886ac8"
+  },
+  "WRMY/Lobby/FertilityPulse.cs": {
+   "errors": 31,
+   "markers": 128,
+   "sha256": "30132c0130e8da29b4352e01ee6fc1c7b4954d482bcd3ba07211dfdcb2bfca8f"
+  },
+  "WRMY/Lobby/HintTooltip.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "88eb6145067c3d0b099a08ca63271b60cf295a3bc5884606bceda365c43f18ce"
+  },
+  "WRMY/Lobby/HStatus.cs": {
+   "errors": 67,
+   "markers": 196,
+   "sha256": "4f071f5a003cc7ecc8db79d346635ca6c2e3656334f54f8e15ae21ca7d282775"
+  },
+  "WRMY/Lobby/HStatusPage.cs": {
+   "errors": 212,
+   "markers": 412,
+   "sha256": "9308e48b42c43785a1e6d89c0d582a06c47d372223025a93ba10cbd68dbd5067"
+  },
+  "WRMY/Lobby/LaundryBasketTalk.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "0903ae12d44d3dd3988e213e347761cefe5e48e2d793fd11284d28f8a8930834"
+  },
+  "WRMY/Lobby/LobbyCuts.cs": {
+   "errors": 116,
+   "markers": 227,
+   "sha256": "c49e5a016844ffdfc2e4a2301ac12184efcaff5b9a931c6de7e83aab96c0e8bf"
+  },
+  "WRMY/Lobby/LobbyEasterEggs.cs": {
+   "errors": 1,
+   "markers": 0,
+   "sha256": "0a0edadf6f5785c5016661bec1f63f56caa7e24f35aee25a45041c6af7c665a1"
+  },
+  "WRMY/Lobby/LobbyPhaseDisplay.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "575c2b0b3db23a51d4f1ddddbb3d3954494470f2ccbf5ea43d1437c98044dce5"
+  },
+  "WRMY/Lobby/LobbyToast.cs": {
+   "errors": 137,
+   "markers": 267,
+   "sha256": "da11a9867802bd9edfe23faf8eff4cc19454f1fdb99e616ec7dc165ca799f4fb"
+  },
+  "WRMY/Lobby/LockedHint.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "1e187ef99ee0a106fce79c1f19304f3f75dcf41f8fcfe5f866e0e1d71a823b4c"
+  },
+  "WRMY/Lobby/MapBreathing.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "2fecbdaab2b8d676273191d8649170322d0ff117be24d7ba9062601ab734981c"
+  },
+  "WRMY/Lobby/MapClickGuard.cs": {
+   "errors": 13,
+   "markers": 35,
+   "sha256": "c0667f7ec70a91f8313d5cb8e24e94658cfe94875a4dd2d1183a7daa6381f3ab"
+  },
+  "WRMY/Lobby/MapHitArea.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "02e9085363409ca0de667d48b2a1a29aad0d96bff700a39b67340fbe7cd1f2c9"
+  },
+  "WRMY/Lobby/MeasureBody.cs": {
+   "errors": 4,
+   "markers": 72,
+   "sha256": "28b33218a3d9499d702b056bd9276139c50c75af259cefa94420749d4ca520fa"
+  },
+  "WRMY/Lobby/MeasureDatabasePage.cs": {
+   "errors": 131,
+   "markers": 243,
+   "sha256": "5805ef3de8e7ecb373f0e18ee63ea43fb10bac7daee7c7e17c13f6eb662860d6"
+  },
+  "WRMY/Lobby/MeasureDetailPage.cs": {
+   "errors": 403,
+   "markers": 717,
+   "sha256": "3aa4104bbdb51def8a222adbf44693109b515c44addd7c970c16f1f61223f04e"
+  },
+  "WRMY/Lobby/OpeningStageScript.cs": {
+   "errors": 302,
+   "markers": 627,
+   "sha256": "a1f6890d8e8384e3927ce78c2d30869fb356d77f05aae1e9e69e960878e9a1dd"
+  },
+  "WRMY/Lobby/PCDebugUnlock.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "d6faa556f9a7cf7293d82f3799604183a27a7a980ae06fd26aa0b49f51c60945"
+  },
+  "WRMY/Lobby/ProfileArinLook.cs": {
+   "errors": 182,
+   "markers": 302,
+   "sha256": "a86c2ae697e5240dc0683a3aa882bab0a56f284362a97ddfe5100c2b180f6b0f"
+  },
+  "WRMY/Lobby/PropHover.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "400a53399aaec74566ac8b734a1b890d89bdeae017dde70b89f30ff3db5af33d"
+  },
+  "WRMY/Lobby/SecretCodeWindow.cs": {
+   "errors": 152,
+   "markers": 220,
+   "sha256": "19824975082e646346a8fba0e438c0bc8a64ad4e5889da1c06c3256d9721b467"
+  },
+  "WRMY/Lobby/SensitivityPage.cs": {
+   "errors": 134,
+   "markers": 250,
+   "sha256": "3c3c8947768e7ba6a83006f89df2e02f722b3d2391f3be18c68c813101f9605f"
+  },
+  "WRMY/Lobby/ShopStateVisibility.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "a8e0a0228063cf835fdb790604e8c3a7466422195c7439bf280619a570f40cdc"
+  },
+  "WRMY/Lobby/SpeakerFocus.cs": {
+   "errors": 107,
+   "markers": 221,
+   "sha256": "4c6d7a96f3f7b8a44050266b445a80b7da26798af33bcafac3a19a921e6f6d6c"
+  },
+  "WRMY/Lobby/StandingFace.cs": {
+   "errors": 100,
+   "markers": 163,
+   "sha256": "a8bf37d275eb31268575d7b548daea5b558390b51365ffd239c54225fd2820d1"
+  },
+  "WRMY/Lobby/StartButtonGlow.cs": {
+   "errors": 65,
+   "markers": 145,
+   "sha256": "a675a8eb0973237132ff865ad739004dd05b4767371870ae463a27f70110135a"
+  },
+  "WRMY/Lobby/TimeSlotCard.cs": {
+   "errors": 203,
+   "markers": 311,
+   "sha256": "a6d6564b4f32ec0593eb880914899f2e118c3a8ef632a7bf3db507a28ed50c4e"
+  },
+  "WRMY/Lobby/UITextLabel.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "ed961ff5fbe060b692d2cdf87f5fd7703a99b9ec3826f3c35e0e10d3f6d6ab96"
+  },
+  "WRMY/Lobby/XwitterFeed.cs": {
+   "errors": 131,
+   "markers": 162,
+   "sha256": "9e8a6c2bdb57edb830b1071663026bcc0a1ea5654f18f631eb5c580d16746508"
+  },
+  "WRMY/Lobby/XwitterIconBadge.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "8bfe091a71b1df6ebfd0e4d160da29b683c510b13fd94d35b71bfb58da424eca"
+  },
+  "WRMY/Lobby/XwitterPage.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "4e0b6c520bd0233a31e73dc3a9bad5c10e837156c026410fb3a4183bc965a1f1"
+  },
+  "WRMY/Lobby/XwitterPost.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "d93672b3b32755d56a8e4a202994f64f4aeea05edcb85b767c4d453df49e8769"
+  },
+  "WRMY/Opening/OpeningCuts.cs": {
+   "errors": 164,
+   "markers": 379,
+   "sha256": "51d1ffe6e058efcf01c2a12701e4c0317372afa0a7953f3c407e63b357e2c523"
+  },
+  "WRMY/Opening/OpeningIntro.cs": {
+   "errors": 112,
+   "markers": 237,
+   "sha256": "7ec1c056b3b4ff4ef717da20167d712a7beac4e5c296f8c622f5b9342c9630e9"
+  },
+  "WRMY/Opening/PlayerNameEntry.cs": {
+   "errors": 272,
+   "markers": 393,
+   "sha256": "8e85bbb68412facc965207bc33a4d06449029c87cab5e4fa9d67894b973790f4"
+  },
+  "WRMY/VersionLabel.cs": {
+   "errors": 0,
+   "markers": 0,
+   "sha256": "e4aeef7de80d23cdb2dbf12b8c3f5e73da0b4a875208cf2f560c73463f069989"
+  }
+ }
+}

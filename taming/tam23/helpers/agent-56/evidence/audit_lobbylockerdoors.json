@@ -1,0 +1,126 @@
+{
+ "override": "repo\\taming\\tam23\\helpers\\agent-56\\candidates\\LobbyLockerDoors.cs",
+ "rel": "LockerMiniGame/LobbyLockerDoors.cs",
+ "reference": "C:\\taming\\ilspy_all\\LockerMiniGame\\LobbyLockerDoors.cs",
+ "reference_exists": true,
+ "members": {
+  "types": {
+   "ref_count": 4,
+   "cand_count": 2,
+   "missing_in_override": {
+    "_003C_003Ec__DisplayClass19_0": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003CClickRoutine_003Ed__24": {
+     "ref": 1,
+     "cand": 0
+    }
+   },
+   "extra_in_override": {}
+  },
+  "methods": {
+   "ref_count": 15,
+   "cand_count": 17,
+   "missing_in_override": {
+    "_003CIsInUse_003Eb__0": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003CClickRoutine_003Ed__24": {
+     "ref": 1,
+     "cand": 0
+    },
+    "MoveNext": {
+     "ref": 1,
+     "cand": 0
+    }
+   },
+   "extra_in_override": {
+    "StartCoroutine": {
+     "ref": 0,
+     "cand": 2
+    },
+    "PlaySe": {
+     "ref": 1,
+     "cand": 4
+    }
+   }
+  },
+  "properties": {
+   "ref_count": 0,
+   "cand_count": 0,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  },
+  "fields": {
+   "ref_count": 27,
+   "cand_count": 22,
+   "missing_in_override": {
+    "id": {
+     "ref": 2,
+     "cand": 1
+    },
+    "_003C_003E1__state": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003C_003E2__current": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003C_003E4__this": {
+     "ref": 1,
+     "cand": 0
+    },
+    "i": {
+     "ref": 1,
+     "cand": 0
+    }
+   },
+   "extra_in_override": {}
+  }
+ },
+ "suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 0,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 0,
+  "return false;": 5,
+  "return true;": 3,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 0,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 4,
+  "IL_comment": 0,
+  "NoteDecompilerIssue": 0,
+  "Method not found @": 0
+ },
+ "ref_suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 2,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 0,
+  "return false;": 5,
+  "return true;": 3,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 1,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 0,
+  "IL_comment": 37,
+  "NoteDecompilerIssue": 13,
+  "Method not found @": 2
+ },
+ "il": {
+  "il_path": "C:\\dgps4-a56\\work\\tam23\\il_cache\\LockerMiniGame.LobbyLockerDoors.il",
+  "lines": 2467,
+  "notes": 16,
+  "notimplemented": 0,
+  "methods": 22,
+  "method_decl_count": 22
+ }
+}

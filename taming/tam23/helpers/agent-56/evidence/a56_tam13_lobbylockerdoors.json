@@ -1,0 +1,88 @@
+{
+ "schema": "tam23-slice-verify/1",
+ "label": "a56_tam13_lobbylockerdoors",
+ "override_root": "C:\\dgps4-a56\\work\\tam23\\candidates\\a56_tam13",
+ "applied_files": [
+  "LockerMiniGame/LobbyLockerDoors.cs"
+ ],
+ "skipped_extra_files": [],
+ "baseline_applied_counts": {
+  "fixtures": 4,
+  "tam02": 228,
+  "tam09": 2,
+  "tam10": 12,
+  "tam11": 10,
+  "tam12": 253,
+  "tam13": 26
+ },
+ "before": {
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 275,
+  "markers_total": 23496,
+  "hard_markers_total": 0
+ },
+ "after": {
+  "errors": 12814,
+  "files_with_errors": 110,
+  "files_zero_error": 278,
+  "files_zero_error_zero_markers": 276,
+  "markers_total": 23447,
+  "hard_markers_total": 0
+ },
+ "total_delta": {
+  "errors": -35,
+  "markers": -49
+ },
+ "targets": {
+  "LockerMiniGame/LobbyLockerDoors.cs": {
+   "sha256_override": "6dd59cc214899b3e22219199d000e73f96cc5a8b6c49d4b2f6e07ffe9f38c249",
+   "sha256_baseline": "85c92d956bfb70c163b999f6b300d45182271ca89b9432c76459ccba9473ffc0",
+   "bytes": 8779,
+   "lines": 325,
+   "before_errors": 35,
+   "after_errors": 0,
+   "delta_errors": -35,
+   "before_markers": 49,
+   "after_markers": 0,
+   "delta_markers": -49,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk": true,
+   "text_scan": {
+    "sha256": "6dd59cc214899b3e22219199d000e73f96cc5a8b6c49d4b2f6e07ffe9f38c249",
+    "bytes": 8779,
+    "lines": 325,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "hard_markers": 0,
+    "suspicious": {
+     "TODO": 0,
+     "FIXME": 0,
+     "NotImplementedException": 0,
+     "NotSupportedException": 0,
+     "throw new Exception": 0,
+     "HACK": 0,
+     "placeholder_word": 0
+    },
+    "hypothesis_tags": 4,
+    "active_markers": 0
+   }
+  }
+ },
+ "non_target_changes": [],
+ "non_target_marker_changes": [],
+ "regressions": [],
+ "marker_regressions": [],
+ "hard_regressions": [],
+ "conservation": {
+  "target_delta_errors": -35,
+  "non_target_delta_errors": 0,
+  "total_delta_errors": -35,
+  "conserved": true
+ },
+ "all_targets_clean": true,
+ "zero_regressions": true
+}
