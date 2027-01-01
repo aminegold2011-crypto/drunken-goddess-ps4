@@ -1,0 +1,61 @@
+................................................................................................................................................................ [ 29%]
+........................................................................ [ 42%]
+........................................................................ [ 55%]
+......................................................s................. [ 69%]
+.................................................... [ 78%]
+...................................FF.F.............. [ 88%]
+....s.........................................................           [100%]
+================================== FAILURES ===================================
+________ TestLiteralAudit.test_cli_json_is_canonical_and_deterministic ________
+
+self = <test_p16_agent52_generated_data_literals.TestLiteralAudit testMethod=test_cli_json_is_canonical_and_deterministic>
+
+    def test_cli_json_is_canonical_and_deterministic(self):
+        outputs = []
+        for _ in range(2):
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = self.audit.main(["--root", str(REPO_ROOT), "--json"])
+            self.assertEqual(rc, 0)
+            outputs.append(buf.getvalue())
+        self.assertEqual(outputs[0], outputs[1])
+        data = json.loads(outputs[0])
+        self.assertEqual(data["schema"], "p16_agent52_literal_audit/v1")
+        self.assertEqual(data["limits"]["msvc_single_literal"], 16384)
+        self.assertTrue(data["summary"]["all_ok"])
+>       self.assertEqual(data["summary"]["files"], 6)
+E       AssertionError: 7 != 6
+
+tests\gameplay\test_p16_agent52_generated_data_literals.py:267: AssertionError
+______________ TestLiteralAudit.test_cli_subprocess_check_passes ______________
+
+self = <test_p16_agent52_generated_data_literals.TestLiteralAudit testMethod=test_cli_subprocess_check_passes>
+
+    def test_cli_subprocess_check_passes(self):
+        proc = subprocess.run(
+            [sys.executable, str(AUDIT_PATH), "--check"],
+            cwd=str(REPO_ROOT), capture_output=True, text=True, check=False)
+        self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
+>       self.assertIn("PASS files=6", proc.stdout)
+E       AssertionError: 'PASS files=6' not found in 'PASS files=7 raw_literals=14 max_raw_literal=12017 max_line=12021 violations=0\n'
+
+tests\gameplay\test_p16_agent52_generated_data_literals.py:274: AssertionError
+_________ TestLiteralAudit.test_repo_generated_gameplay_includes_pass _________
+
+self = <test_p16_agent52_generated_data_literals.TestLiteralAudit testMethod=test_repo_generated_gameplay_includes_pass>
+
+    def test_repo_generated_gameplay_includes_pass(self):
+        report = self.audit.audit_paths(self.audit.default_targets(REPO_ROOT),
+                                        REPO_ROOT)
+        self.assertTrue(report["summary"]["all_ok"], report)
+        # 6 gameplay *.inc files at p16 owner head: the 5 audited by agent-52
+        # plus p16_agent12_fam_levels_data.inc merged after the original slice.
+>       self.assertEqual(report["summary"]["files"], 6)
+E       AssertionError: 7 != 6
+
+tests\gameplay\test_p16_agent52_generated_data_literals.py:201: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/gameplay/test_p16_agent52_generated_data_literals.py::TestLiteralAudit::test_cli_json_is_canonical_and_deterministic
+FAILED tests/gameplay/test_p16_agent52_generated_data_literals.py::TestLiteralAudit::test_cli_subprocess_check_passes
+FAILED tests/gameplay/test_p16_agent52_generated_data_literals.py::TestLiteralAudit::test_repo_generated_gameplay_includes_pass
+3 failed, 538 passed, 2 skipped, 599 subtests passed in 53.79s

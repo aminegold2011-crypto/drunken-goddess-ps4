@@ -1,0 +1,108 @@
+base count 474 head count 476
+added 2 removed 0 changed 10
+ADDED: ['H8_U09_014_deck_special_raw_256_lowbyte0', 'H8_U09_015_deck_special_raw_257_lowbyte1']
+REMOVED: []
+CHANGED ids: ['H10_U14_003_add_coin_clamp_zero', 'H10_U14_004_add_coin_zero_event', 'H10_U14_011_set_coin_negative_clamp0_event', 'H3_U03_029_effective_xp_hard_posinf_total37', 'H3_U03_030_effective_xp_hard_posinf_total0', 'H3_U03_031_effective_xp_hard_posinf_neg5', 'H3_U03_044_add_xp_posinf_mult_hard_levelup', 'H3_U03_046_add_xp_posinf_hard_flag0_f1ec0_order', 'H6_U06_013_preview_posinf_mult_total37', 'H6_U06_014_preview_posinf_mult_total0']
+
+== H10_U14_003_add_coin_clamp_zero
+   expected.events[1][1].value : 0 -> 1
+
+== H10_U14_004_add_coin_zero_event
+   expected.events[1][1].value : 0 -> 1
+
+== H10_U14_011_set_coin_negative_clamp0_event
+   expected.events[1][1].value : 0 -> 1
+
+== H3_U03_029_effective_xp_hard_posinf_total37
+   expected : 2147483647 -> 37
+
+== H3_U03_030_effective_xp_hard_posinf_total0
+   expected : 2147483647 -> 0
+
+== H3_U03_031_effective_xp_hard_posinf_neg5
+   expected : 2147483647 -> 0
+
+== H3_U03_044_add_xp_posinf_mult_hard_levelup
+   expected.events : [['effective_xp_changed', 2147483647], ['one_shot_flag_broadcast', True], ['lp_changed', [0, 3]], ['level_changed', [1, 20]]] -> [['effective_xp_changed', 47], ['one_shot_flag_broadcast', True], ['level_changed', [1, 2]]]
+   expected.result.effective_xp : 2147483647 -> 47
+   expected.result.level : 20 -> 2
+   expected.result.level_up_params : [{'display_fallback': 'Θàöπüäσ║ªΣ╕èΘÖÉ', 'display_key': 'SYS_05BTN_MNU_020', 'display_key_va': 5495835216, 'field': 'AlcoholMax', 'new_value': 34, 'old_value': 15, 'parameter_name': 'Θàöπüäσ║ªΣ╕èΘÖÉ', 'parameter_name_va' -> [{'display_fallback': 'Θàöπüäσ║ªΣ╕èΘÖÉ', 'display_key': 'SYS_05BTN_MNU_020', 'display_key_va': 5495835216, 'field': 'AlcoholMax', 'new_value': 16, 'old_value': 15, 'parameter_name': 'Θàöπüäσ║ªΣ╕èΘÖÉ', 'parameter_name_va'
+   expected.state.alcohol_max : 34 -> 16
+   expected.state.hand_limit : 7 -> 3
+   expected.state.level : 20 -> 2
+   expected.state.lp : 3 -> 0
+   expected.state.max_lp : 3 -> 0
+   expected.state.soul_capacity : 7 -> 3
+   expected.state.soul_variety : 13 -> 7
+   expected.state.trick_count : 2 -> 0
+
+== H3_U03_046_add_xp_posinf_hard_flag0_f1ec0_order
+   expected.events : [['effective_xp_changed', 2147483647], ['one_shot_flag_broadcast', True], ['cached_alcohol_changed', [0, 34]], ['lp_changed', [0, 3]], ['level_changed', [1, 20]]] -> [['effective_xp_changed', 47], ['one_shot_flag_broadcast', True], ['cached_alcohol_changed', [0, 16]], ['level_changed', [1, 2]]]
+   expected.result.effective_xp : 2147483647 -> 47
+   expected.result.level : 20 -> 2
+   expected.result.level_up_params : [{'display_fallback': 'Θàöπüäσ║ªΣ╕èΘÖÉ', 'display_key': 'SYS_05BTN_MNU_020', 'display_key_va': 5495835216, 'field': 'AlcoholMax', 'new_value': 34, 'old_value': 15, 'parameter_name': 'Θàöπüäσ║ªΣ╕èΘÖÉ', 'parameter_name_va' -> [{'display_fallback': 'Θàöπüäσ║ªΣ╕èΘÖÉ', 'display_key': 'SYS_05BTN_MNU_020', 'display_key_va': 5495835216, 'field': 'AlcoholMax', 'new_value': 16, 'old_value': 15, 'parameter_name': 'Θàöπüäσ║ªΣ╕èΘÖÉ', 'parameter_name_va'
+   expected.state.alcohol_max : 34 -> 16
+   expected.state.cached_alcohol : 34 -> 16
+   expected.state.hand_limit : 7 -> 3
+   expected.state.level : 20 -> 2
+   expected.state.lp : 3 -> 0
+   expected.state.max_lp : 3 -> 0
+   expected.state.soul_capacity : 7 -> 3
+   expected.state.soul_variety : 13 -> 7
+   expected.state.trick_count : 2 -> 0
+
+== H6_U06_013_preview_posinf_mult_total37
+   expected[0] : 20 -> 2
+   expected[2] : 2147483647 -> 37
+   expected[4] : 34 -> 16
+   expected[5] : 3 -> 0
+   expected[6] : 2 -> 0
+   expected[7] : 7 -> 3
+   expected[8] : 19 -> 1
+   expected[9] : 3 -> 0
+   expected[10] : 2 -> 0
+   expected[11] : 5 -> 1
+
+== H6_U06_014_preview_posinf_mult_total0
+   expected[0] : 20 -> 1
+   expected[2] : 2147483647 -> 0
+   expected[4] : 34 -> 15
+   expected[5] : 3 -> 0
+   expected[6] : 2 -> 0
+   expected[7] : 7 -> 2
+   expected[8] : 19 -> 0
+   expected[9] : 3 -> 0
+   expected[10] : 2 -> 0
+   expected[11] : 5 -> 0
+
+KEY H3_U03_029_effective_xp_hard_posinf_total37 runner: effective_total_xp
+  inputs: {"difficulty": 1, "rule": {"modifiers": {"XPMultiplier": "inf"}}, "total_xp": 37}
+  expected: 37
+
+KEY H3_U03_030_effective_xp_hard_posinf_total0 runner: effective_total_xp
+  inputs: {"difficulty": 1, "rule": {"modifiers": {"XPMultiplier": "inf"}}, "total_xp": 0}
+  expected: 0
+
+KEY H3_U03_031_effective_xp_hard_posinf_neg5 runner: effective_total_xp
+  inputs: {"difficulty": 1, "rule": {"modifiers": {"XPMultiplier": "inf"}}, "total_xp": -5}
+  expected: 0
+
+KEY H10_U14_003_add_coin_clamp_zero runner: add_coin
+  inputs: {"delta": -50, "state": {"coin": 5}}
+  expected: {"events": [["coin_changed_0x40", [5, 0]], ["COIN_ZERO", {"fname_va": 5495835608, "value": 1}], ["one_shot_flag_broadcast", true]], "return": 0, "state": {"alcohol_max": 0, "alcohol_max_base": 0, "broadcast_flag": 1, "cached_alcohol": 0, "cached_alcohol_flag": 0, "coin": 0, "current_game_level": 1, "difficulty": 0, "hand_limit": 0, "level": 1, "lp": 0, "max_lp": 0, "run_alcohol_consumed": 0, "soul_capacity": 0, "soul_variety": 0, "total_xp": 0, "trick_count": 0}}
+
+KEY H10_U14_004_add_coin_zero_event runner: add_coin
+  inputs: {"delta": -10, "state": {"coin": 10}}
+  expected: {"events": [["coin_changed_0x40", [10, 0]], ["COIN_ZERO", {"fname_va": 5495835608, "value": 1}], ["one_shot_flag_broadcast", true]], "return": 0, "state": {"alcohol_max": 0, "alcohol_max_base": 0, "broadcast_flag": 1, "cached_alcohol": 0, "cached_alcohol_flag": 0, "coin": 0, "current_game_level": 1, "difficulty": 0, "hand_limit": 0, "level": 1, "lp": 0, "max_lp": 0, "run_alcohol_consumed": 0, "soul_capacity": 0, "soul_variety": 0, "total_xp": 0, "trick_count": 0}}
+
+KEY H10_U14_011_set_coin_negative_clamp0_event runner: set_coin
+  inputs: {"state": {"coin": 300}, "value": -7}
+  expected: {"events": [["coin_changed_0x40", [300, 0]], ["COIN_ZERO", {"fname_va": 5495835608, "value": 1}], ["one_shot_flag_broadcast", true]], "return": 0, "state": {"alcohol_max": 0, "alcohol_max_base": 0, "broadcast_flag": 1, "cached_alcohol": 0, "cached_alcohol_flag": 0, "coin": 0, "current_game_level": 1, "difficulty": 0, "hand_limit": 0, "level": 1, "lp": 0, "max_lp": 0, "run_alcohol_consumed": 0, "soul_capacity": 0, "soul_variety": 0, "total_xp": 0, "trick_count": 0}}
+
+KEY H8_U09_014_deck_special_raw_256_lowbyte0 runner: calc_drink_deck_bonus
+  inputs: {"components": [{"alcohol": 10}, {"alcohol": 20, "is_special": 256}]}
+  expected: {"bonus": 30, "same_alcohol_count": 1, "special_count": 0, "sum_alcohol": 30}
+
+KEY H8_U09_015_deck_special_raw_257_lowbyte1 runner: calc_drink_deck_bonus
+  inputs: {"components": [{"alcohol": 10}, {"alcohol": 20, "is_special": 257}]}
+  expected: {"bonus": 35, "same_alcohol_count": 1, "special_count": 1, "sum_alcohol": 30}

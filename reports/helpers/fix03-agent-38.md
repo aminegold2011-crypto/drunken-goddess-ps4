@@ -13,6 +13,22 @@
 - Verdict: no blocking issue found. The candidate's three fixes and the 15-vector stale-expectation repair are real and consistent with the original exe. One non-blocking residual observation (helper's incidental RAX on the old==0 negative-target early-out path) is documented under Findings. This branch contains helper evidence only; owner a37 / integrator decides adoption.
 - No original game files or secrets were committed; evidence is scripts, derived values, and logs only (under `reports/evidence/fix03/agent38/`).
 
+### Round 2 — independent re-verification of owner head `8a4bf131` (current verdict)
+
+- Re-verified owner a37's new `agent-37/fix03` head `8a4bf1317a0d870c5e085b37bda5af19b97a8685` (merged into `agent-38/help-fix03` at merge commit `6d520ad3`; all fix03 files byte-identical to `8a4bf131`, and key probes also rerun on an exact detached `8a4bf131` worktree).
+- **Verdict: PASS / no blocking issue found.** All par03 corrections and stale-pin refreshes are present and independently reproduced against the original exe:
+  - 8/8 exe anchors PASS (IAT `0x1468f2910` = `_finite`, `1.0f` fallback `0x146926338`, M5 `COIN_ZERO` value 1, M6 byte compare `[rsi+0x48]`).
+  - Adapted 197-case differential (real `_finite` IAT hook): **197/197 MATCH**, 16/16 groups, 0 MISMATCH; `results` rows identical to owner's committed `par03_agent43_results_fix03b.json` and to round-1 corrected candidate `04653811`.
+  - Owner 201-case probe: **200 MATCH / 0 MISMATCH / 1 MODEL_ONLY** (`get_difficulty demo_build_model_only`, `ShippingDemoFlag` constant 0); rows identical to committed `fix03_probe_results.json`.
+  - My own 67-case edge probe: **67/67 MATCH** (round-1 candidate also 67/67; baseline `fa616d3c` was 43/24), including raw `is_special` low-byte boundaries, ±inf/NaN/-0.0, `COIN_ZERO=1`.
+  - Supplementary M5/M6 probe `extra_m5_m6.py`: **6/6 MATCH** (rerun with relocated candidate path).
+  - `p07_validate.py --exe`: **OVERALL PASS** (476/476 vectors, 30/30 dossier, 111/111 constants, 88/88 + 14/14 exe checks; LF output sha `a706cc53...`); `gen_scoring_recovered_data.py --check` ok (`0d4a4b27...`); `--audit-corpus` PASS (476 vectors / 61 runners / canonical sha `20fbaaa6...`); `p16_agent4_static_audit.py` 366 checks 0 failed.
+  - Fresh full MinGW/Ninja build (658 targets) + **full CTest 198/198 PASS** (includes scoring/scoring_recovered/p16_agent47/agent5 conformance/scoring_ui/recovered/agent7/agent29/agent45/agent57). C++ probes: `dg_scoring_recovered_tests` 476/476 + 19/19 Overkill, `dg_scoring_tests` 17/17, facade 8/8, UI 11/11, recovered 96/476 slice 2/2, agent7 crosscheck 121/121, agent29 10/10. `cpp_probe_fix03` rebuilt output byte-identical (LF-normalized) to committed (`3d9de655...`).
+  - `pytest tests/gameplay`: **3 failed, 538 passed, 2 skipped, 599 subtests passed** — the 3 failures are pre-existing in `test_p16_agent52_generated_data_literals.py` (asserts 6 generated `*_data.inc` while repo has 7), reproduced on exact `8a4bf131`; owner report documents them as fixed on `fix07` (`86b62eb6`), not fix03 scope. No stale 414/474 vector pins remain in fix03-touched files.
+  - All 15 file sha256 claims in `reports/tasks/fix03.md` match `git show 8a4bf131:<path>`. Vector diff `fa616d3c..8a4bf131`: 474 -> 476 (+2 new M6 vectors), 10 changed expectations exactly as described. Agent-43 harness diff: only candidate path/metadata changed, no case logic altered.
+  - Round-2 evidence: `reports/evidence/fix03/agent38_r2/` (README + `sha256_manifest.txt`); report below retains round-1 detail as context.
+  - Minor non-blocking note: owner's archived `par03_probe43_fix03b.py` hardcodes `CAND = Path(r"C:\dgps4-a37\repo")`; my parametrized copy was used for independent runs. Round-1 residuals (incidental add_coin early-out RAX; event-listener gating assumption; `demo_build` MODEL_ONLY) are unchanged.
+
 ## Findings
 
 ### Exe anchors confirmed independently (my own PE read / disassembly / import table)
@@ -74,6 +90,8 @@ For comparison, `tools/gameplay/p07_scoring_model.py` and `src/gameplay/scoring_
   - `reports/evidence/fix03/agent38/owner_probe_04653811.json`: my independent rerun of the owner probe in the candidate tree with the real hook.
   - `reports/evidence/fix03/agent38/p07_validate_exe_04653811.txt`, `gen_scoring_data_check_04653811.txt`, `ctest_04653811.txt`, `tests_recovered_04653811.txt`, `tests_scoring_04653811.txt`, `tests_facade_04653811.txt`, `conformance_04653811.txt`: captured command logs.
   - `reports/evidence/fix03/agent38/README.md`: file index.
+  - `reports/evidence/fix03/agent38_r2/` (round 2): `README.md`, `sha256_manifest.txt`, `exe_anchors_8a4bf131.json`, `a43_197_8a4bf131.json` + `a43_197_exact_8a4bf131.json`, `extra_67_8a4bf131.json` + `extra_67_exact_8a4bf131.json`, `owner_probe_8a4bf131.json` + `owner_probe_exact_8a4bf131.json`, `extra_m5_m6_8a4bf131.json`, `cpp_probe_output_8a4bf131.txt`, `cross_compare.json`, `vector_diff_fa616d3c_8a4bf131.txt`, `harness_diff_agent43_vs_owner.txt`, `owner_report_hash_check.txt`, plus captured command logs (`p07_validate_exe*`, `gen_scoring_data_check*`, `audit_corpus*`, `static_audit*`, `conformance*`, `tests_dg_*`, `ctest_full*`, `pytest_tests_gameplay*`).
+  - Round-2 branch history: merge commit `6d520ad3` merges owner `8a4bf131` into `agent-38/help-fix03` (fast-forward parent `b245953c`); the round-2 commit on top adds only `reports/evidence/fix03/agent38_r2/**` and this report update.
   - `reports/helpers/fix03-agent-38.md`: this report.
 - Evidence files are derived outputs only (no exe bytes, no original game media). Both run JSONs record `exe_sha256` `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`.
 
@@ -108,6 +126,6 @@ Commands and observed results:
 
 ## Handoff / Next steps
 
-- Owner a37 can adopt agent-60's corrected head `04653811` (`agent-60/help-fix03`, or cherry-pick the source/data commits `9d60fa0e`/`3ac74434` and report-only `04653811`) onto `agent-37/fix03`; after merging, re-run the adapted 197-case probe and `ctest -R scoring` on the merged head. My independent evidence supports adopting it.
-- Optional non-blocking follow-up for a37/a60: decide whether to mirror the helper's incidental early-out RAX (`min(cap, edx)` when `old==0` and target clamps to 0) in `_add_coin_helper` / `add_coin_helper` in case any wrapper caller consumes the return, or explicitly document that the helper's return value has no exe contract (it is leftover on non-early paths anyway). No coin state, broadcast, or stat-event behavior changes.
-- No source or data changes were made by agent-38; all files under `reports/evidence/fix03/agent38/` and this report are on `agent-38/help-fix03` for the owner/integrator to keep or reference.
+- **Round 2 (current):** owner head `8a4bf131` (already adopted agent-60's `04653811` corrections plus 476-vector pin refresh) is independently verified green by agent-38: 197/197 adapted differential, 200/0/1 owner probe, 67/67 extra edge probe, 6/6 M5/M6 probe, 8/8 exe anchors, `p07_validate --exe` PASS, full CTest 198/198, and `pytest tests/gameplay` matching the owner's documented 3 pre-existing `p16_agent52` failures. No blocking issue found; ready for owner/integrator closure of `fix03` round 2.
+- Optional non-blocking follow-ups (unchanged): (a) mirror or document the helper's incidental early-out RAX (`min(cap, edx)` when `old==0` and target clamps to 0) in `_add_coin_helper`/`add_coin_helper`; (b) make owner's `par03_probe43_fix03b.py` accept a candidate path argument instead of hardcoding `C:\dgps4-a37\repo`; (c) the 3 `test_p16_agent52_generated_data_literals.py` failures are tracked on `fix07` `86b62eb6` (6 -> 7 includes) and untouched here.
+- No source or data changes were made by agent-38 in either round; all files under `reports/evidence/fix03/agent38/`, `reports/evidence/fix03/agent38_r2/` and this report are on `agent-38/help-fix03` for the owner/integrator to keep or reference.

@@ -1,0 +1,21 @@
+--- agent43/par03_probe43_fix03b.py
++++ owner/par03_probe43_fix03b.py
+@@ -13,6 +13,6 @@
+ from pathlib import Path
+ 
+-WORK = Path(r"C:\dgps4-a43\work")
+-CAND = WORK / "fix03_a43"
++WORK = Path(__file__).resolve().parent
++CAND = Path(r"C:\dgps4-a37\repo")
+ sys.path.insert(0, str(WORK))
+ sys.path.insert(0, str(CAND / "tools" / "gameplay"))
+@@ -899,5 +899,7 @@
+         "agent": "agent-43",
+         "role": "par03 helper + P93-48/P95-19 row",
+-        "candidate": "fa616d3c (origin/agent-37/fix03 worktree work/fix03_a43, adapted probe)",
++        "candidate": "agent-37/fix03 working tree (adapted from agent-43 par03 probe)",
++        "candidate_model_sha256": hashlib.sha256((CAND / "tools/gameplay/p07_scoring_model.py").read_bytes()).hexdigest(),
++        "candidate_vectors_sha256": hashlib.sha256((CAND / "analysis/gameplay/scoring_vectors.json").read_bytes()).hexdigest(),
+         "exe_sha256": hashlib.sha256(EXE_PATH.read_bytes()).hexdigest(),
+         "summary": dict(cnt),
+DIFF LINES: 20

@@ -1,0 +1,7 @@
+Running 2 p16_agent48_result_composition tests
+[ RUN  ] recovered_result_vectors_h8_h9_u12_u16_u18
+p16_agent48 result-UI slice vectors matched: 96/476 (deck=15 signed=9 excess=4 overkill=8 retry=5 levelup=4 setlevel=3 challenge=5 options=10 plans=3 seq=16 coin_step=6 coin_tick=3 snapshots=5; 380 out-of-slice handled by agent-36 runner)
+[  OK  ] recovered_result_vectors_h8_h9_u12_u16_u18
+[ RUN  ] recovered_result_edge_cases_and_visuals
+[  OK  ] recovered_result_edge_cases_and_visuals
+Summary: 2/2 tests passed, 0 failed checks
