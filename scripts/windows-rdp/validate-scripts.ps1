@@ -58,6 +58,7 @@ if (-not $SkipPython) {
       (Join-Path $Root "agent-kit/bin/fleet-board.py") `
       (Join-Path $Root "agent-kit/bin/ps4-git.py") `
       (Join-Path $Root "agent-kit/bin/ps4-fetch.py") `
+      (Join-Path $Root "agent-kit/bin/session_archive.py") `
       (Join-Path $Root "agent-kit/checkpoint.py")
     if ($LASTEXITCODE -ne 0) {
       $failed = $true

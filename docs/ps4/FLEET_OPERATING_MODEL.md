@@ -5,6 +5,16 @@ the 60 RDP agents work. Read both before doing anything else.
 
 ## 1. Mission
 
+**Current directive (2026-12-31): COMPLETE THE RECOMPILE NOW.** All 60 agents must
+finish the Drunken Goddess Reflux PS4 recompile/final build — complete every
+remaining DG board task/helper (including p93 single-file PKG, p95 final release
+gate and the user's PS4 crash fix) and do not stop until the final verified
+package is delivered. Taming stays paused until DG is complete. Previous seasons
+are preserved in the repo under `seasons/agent-<N>/history/` on branch
+`agent-<N>/session-log` and fetched to `.agent/session-log/history/` (also
+`latest.md`); list/read them with `python bin/session_archive.py list --agent <N>`
+and `python bin/session_archive.py read --agent <N> --season <id|latest>`.
+
 Port the **original game** — `PUKEY_GODDESS_SHOT_TRICK` (Drunken Goddess Reflux,
 Windows UE 5.8 shipping build) — to PS4 as a **faithful, playable, reverse-engineered
 port** using the **same original assets and recovered original logic**.
@@ -88,9 +98,13 @@ or to approve a tool.
    `request-help` tasks first, then the active task with the fewest helpers, up
    to 2 auto helpers per DG task; extra DG review/verify helpers are assigned
    explicitly. Taming tasks tamXX absorb the rest of the fleet, up to 60
-   helpers). DG review/verify helpers must debug the real recompile,
-   cross-review owner/peer changes against original-game evidence, reproduce
-   claims with real commands, and flag mistakes or fake passes before `done`.
+   helpers). Every DG helper (including p93/p95) must debug the real recompile,
+   cross-review owner/peer changes and compare behavior/assets/rendering/audio/
+   video/save-load/logic against the original game (`C:\dgps4-cache\original`
+   exe dumps/pseudocode, cooked data, WARP/original traces, goldens, p20
+   playthrough parity), reproduce claims with real commands, and flag concrete
+   bugs, mismatches, placeholders or fake passes with evidence before `done`.
+   Packaging/gate helpers are not exempt from original-game comparison.
    Your watchdog starts a helper session on branch
    `agent-<N>/help-<task>`, report `reports/helpers/<task>-agent-<N>.md`, and
    finishes with `helper-done`. Owners of big/slow tasks must call

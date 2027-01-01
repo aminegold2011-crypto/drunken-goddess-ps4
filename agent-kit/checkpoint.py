@@ -7,9 +7,18 @@ State is stored as assets on the GitHub release tagged ``agent-state``:
 
 Snapshots are incremental during a run (unchanged files are reused from
 earlier parts) and always self-contained relative to the pristine workspace
-baseline created by ``prepare_baseline``.  Everything changed or newly added
-in the workspace, ~/Downloads, and the OpenCode session database is captured,
-so a dead runner can be resumed by the next run for the same agent.
+baseline created by ``prepare_baseline``. Only allowlisted durable agent files
+are captured and restored (workspace repo/work, task assignment/progress,
+AGENTS.md and agent-kit helpers), so a replacement RDP resumes the same task.
+OpenCode runtime state (session DB, config, auth/cache), the local share-folder
+copy (re-provisioned fresh from repo agent-kit/files on every RDP),
+diagnostics, downloads and other non-allowlisted paths are never restored:
+every RDP starts with a completely fresh OpenCode and fresh kit. Session
+transcripts (seasons) are archived externally to the repo under
+seasons/agent-<N>/history/<season-id>.md + .json (plus latest.md/.json and
+history/index.json) on branch agent-<N>/session-log, preserving previous
+seasons, and fetched into .agent/session-log/latest.md + history/ (never
+injected into OpenCode; list/read with session_archive.py list|read).
 """
 import hashlib
 import json
@@ -31,6 +40,7 @@ RELEASE_NAME = "Agent state checkpoints"
 STATE_KEY = "state/opencode/opencode.db"
 PART_TARGET = 192 * 1024 * 1024          # target size per uploaded part
 MAX_PART = 1900 * 1024 * 1024             # GitHub release asset hard limit (~2 GB)
+MAX_RESTORE_MEMBER = 128 * 1024 * 1024     # skip oversized build/staging artifacts on restore
 KEEP_LAST = 3                             # manifests kept per agent (fallback if newest is corrupt)
 
 
@@ -128,9 +138,64 @@ def _iter_tree(root, prefix):
             yield prefix + rel, p
 
 
+def _is_durable_agent_key(key):
+    """Durable agent progress that must survive a replacement RDP.
+
+    current-task.json is sanitized after restore (session pointers stripped) so
+    the new RDP resumes the owned task in a brand-new OpenCode session. Progress
+    and notes are plain workspace data and are safe to restore.
+    """
+    if key == "workspace/.agent/current-task.json":
+        return True
+    if key.startswith("workspace/.agent/progress/"):
+        return True
+    if key.startswith("workspace/.agent/notes/"):
+        return True
+    return False
+
+
+RESTORE_ALLOWED_EXACT = frozenset({
+    "workspace/TASK.md",
+    "workspace/AGENTS.md",
+    "workspace/GLOBAL_AGENTS.md",
+})
+RESTORE_ALLOWED_PREFIXES = (
+    "workspace/repo/",
+    "workspace/work/",
+    "workspace/bin/",
+    "workspace/skills/",
+)
+# Share snapshots (workspace files/ mirror or repo/agent-kit/files checkout) are
+# reference data, not durable agent state: every RDP gets the current snapshot
+# from the repo instead of restoring a potentially stale checkpoint copy.
+SHARE_EXCLUDED_PREFIXES = (
+    "workspace/files/",
+    "workspace/repo/agent-kit/files/",
+)
+
+
+def _is_restore_allowed(key):
+    """Explicit allowlist of durable agent files safe/useful to restore.
+
+    Anything not listed here is skipped even if an old manifest contains it:
+    OpenCode state/session DB/config/auth/cache, share-folder copies (phone
+    snapshot, workspace mirror or repo agent-kit/files checkout), .agent
+    runtime/watchdog/session-log state and diagnostics, Downloads, and stale
+    scratch paths outside repo/work.
+    """
+    if key.startswith(SHARE_EXCLUDED_PREFIXES):
+        return False
+    if key in RESTORE_ALLOWED_EXACT:
+        return True
+    if key.startswith(RESTORE_ALLOWED_PREFIXES):
+        return True
+    return _is_durable_agent_key(key)
+
+
 def _iter_current(work):
-    yield from _iter_tree(work, "workspace/")
-    yield from _iter_tree(_downloads_dir(), "home/Downloads/")
+    for key, p in _iter_tree(work, "workspace/"):
+        if _is_restore_allowed(key):
+            yield key, p
 
 
 def _safe_rel(rel):
@@ -334,6 +399,15 @@ def _scan_changes(work, baseline):
 # ---------------------------------------------------------------------------
 # GitHub release asset store
 # ---------------------------------------------------------------------------
+class GitHubHttpError(RuntimeError):
+    def __init__(self, code, reason, body="", retry_after=""):
+        self.code = code
+        self.reason = reason
+        self.body = body
+        self.retry_after = retry_after
+        super().__init__(f"HTTP {code} {reason}: {body}" if body else f"HTTP {code} {reason}")
+
+
 class GitHubReleaseStore:
     def __init__(self, repo, token):
         self.repo = repo
@@ -356,17 +430,24 @@ class GitHubReleaseStore:
         data = json.dumps(payload).encode() if payload is not None else None
         headers = self._headers({"Content-Type": "application/json"} if data is not None else None)
         req = urllib.request.Request(url, data=data, method=method, headers=headers)
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            body = r.read()
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                body = r.read()
+        except urllib.error.HTTPError as e:
+            try:
+                body = e.read().decode("utf-8", "ignore")[:300]
+            except Exception:
+                body = ""
+            raise GitHubHttpError(e.code, str(e.reason), body, e.headers.get("Retry-After", "")) from e
         return json.loads(body) if body else None
 
-    def get_release(self, create=False):
-        if self.release is not None:
+    def get_release(self, create=False, refresh=False):
+        if self.release is not None and not refresh:
             return self.release
         url = f"{self.api}/repos/{self.repo}/releases/tags/{RELEASE_TAG}"
         try:
             rel = self._json("GET", url)
-        except urllib.error.HTTPError as e:
+        except GitHubHttpError as e:
             if e.code != 404:
                 raise
             if not create:
@@ -377,7 +458,7 @@ class GitHubReleaseStore:
                     {"tag_name": RELEASE_TAG, "name": RELEASE_NAME, "prerelease": True,
                      "body": "Automatic periodic checkpoints of agent workspaces/downloads "
                              "(used by agent.yml / action_runner.py)."})
-            except urllib.error.HTTPError as e2:
+            except GitHubHttpError as e2:
                 if e2.code == 422:
                     rel = self._json("GET", url)
                 else:
@@ -385,10 +466,16 @@ class GitHubReleaseStore:
         self.release = rel
         return rel
 
-    def list_assets(self):
-        rel = self.get_release(create=False)
+    def list_assets(self, fresh=False):
+        rel = self.get_release(create=False, refresh=fresh)
         if not rel:
             return []
+        # Release responses embed the complete asset list in a single API call
+        # (verified >500 assets); paginating /releases/{id}/assets (5+ calls per
+        # restore) contributed to GitHub secondary rate limits / 403s.
+        embedded = rel.get("assets")
+        if isinstance(embedded, list):
+            return embedded
         out = []
         page = 1
         while True:
@@ -419,7 +506,10 @@ class GitHubReleaseStore:
                     })
                     req = urllib.request.Request(url, data=f, method="POST", headers=headers)
                     with urllib.request.urlopen(req, timeout=900) as r:
-                        return json.loads(r.read())
+                        asset = json.loads(r.read())
+                if self.release is not None and isinstance(self.release.get("assets"), list):
+                    self.release["assets"].append(asset)
+                return asset
             except urllib.error.HTTPError as e:
                 body = ""
                 try:
@@ -436,33 +526,49 @@ class GitHubReleaseStore:
         raise RuntimeError(f"upload {name} failed: {last_err}")
 
     def download_asset(self, asset, dest):
-        url = asset.get("url") or asset.get("browser_download_url")
-        headers = {
-            "Authorization": "Bearer " + self.token,
-            "Accept": "application/octet-stream",
-            "User-Agent": "dg-agent-checkpoint",
-        }
-        last_err = None
-        for attempt in range(1, 4):
-            try:
-                req = urllib.request.Request(url, headers=headers)
-                with urllib.request.urlopen(req, timeout=900) as r, open(dest, "wb") as f:
-                    shutil.copyfileobj(r, f, 1024 * 1024)
-                return
-            except urllib.error.HTTPError as e:
-                last_err = f"HTTP {e.code}"
-                if e.code in (401, 403, 404):
-                    raise RuntimeError(f"download {asset.get('name')} failed: {last_err}")
-            except Exception as e:
-                last_err = str(e)
-            _log(f"download {asset.get('name')} attempt {attempt} failed: {last_err}; retrying")
-            time.sleep(2 * attempt)
+        # Prefer the public browser download URL: it redirects straight to the
+        # asset CDN and does not consume the 1000 req/hour GITHUB_TOKEN API quota
+        # (60 fleet runners calling the API asset endpoint triggered 403s).
+        browser = asset.get("browser_download_url")
+        api_url = asset.get("url")
+        candidates = []
+        if browser:
+            candidates.append((browser, {"User-Agent": "dg-agent-checkpoint"}))
+        if api_url:
+            candidates.append((api_url, {
+                "Authorization": "Bearer " + self.token,
+                "Accept": "application/octet-stream",
+                "User-Agent": "dg-agent-checkpoint",
+            }))
+        last_err = ""
+        for url, headers in candidates:
+            for attempt in range(1, 4):
+                try:
+                    req = urllib.request.Request(url, headers=headers)
+                    with urllib.request.urlopen(req, timeout=900) as r, open(dest, "wb") as f:
+                        shutil.copyfileobj(r, f, 1024 * 1024)
+                    return
+                except urllib.error.HTTPError as e:
+                    try:
+                        body = e.read().decode("utf-8", "ignore")[:200]
+                    except Exception:
+                        body = ""
+                    last_err = f"HTTP {e.code} {body}"
+                    if e.code in (401, 403, 404):
+                        break
+                except Exception as e:
+                    last_err = str(e)
+                _log(f"download {asset.get('name')} attempt {attempt} failed via "
+                     f"{'browser' if url == browser else 'api'}: {last_err}; retrying")
+                time.sleep(2 * attempt)
         raise RuntimeError(f"download {asset.get('name')} failed: {last_err}")
 
     def delete_asset(self, asset_id):
         try:
             self._json("DELETE",
                        f"{self.api}/repos/{self.repo}/releases/assets/{asset_id}", timeout=60)
+            if self.release is not None and isinstance(self.release.get("assets"), list):
+                self.release["assets"] = [a for a in self.release["assets"] if a.get("id") != asset_id]
             return True
         except Exception as e:
             _log(f"delete asset {asset_id} failed: {e}")
@@ -531,7 +637,12 @@ class Checkpointer:
         temp_dir = temp_root()
         changed, deleted = _scan_changes(self.work, self.baseline)
 
-        state_tmp = _backup_state_db(temp_dir)
+        # Only allowlisted durable agent files are checkpointed/restored
+        # (workspace repo/work, task progress, AGENTS.md and agent-kit helpers).
+        # OpenCode state, share-folder copies (re-provisioned from the repo),
+        # diagnostics and downloads are skipped; every RDP installs OpenCode
+        # fresh with a brand-new session.
+        state_tmp = None
         entries = list(changed)
         state_sha = ""
         if state_tmp:
@@ -703,7 +814,7 @@ class Checkpointer:
             # was recorded, so they are unreferenced.
             _log(f"checkpoint failed, cleaning up: {e}")
             try:
-                assets = {a.get("name"): a for a in self.store.list_assets()}
+                assets = {a.get("name"): a for a in self.store.list_assets(fresh=True)}
                 for pn in parts_used_names(part_names):
                     a = assets.get(pn)
                     if a:
@@ -721,7 +832,7 @@ class Checkpointer:
 
     def _prune(self, ts, manifest_name, referenced_parts):
         try:
-            assets = self.store.list_assets()
+            assets = self.store.list_assets(fresh=True)
         except Exception as e:
             _log(f"prune list failed: {e}")
             return
@@ -786,8 +897,24 @@ def _try_restore_manifest(store, work, agent, assets, ts, man_asset, tmp_base):
         manifest = json.loads(man_path.read_text())
         if manifest.get("agent") != agent:
             raise RuntimeError("manifest agent mismatch")
-        files = manifest.get("files", {})
-        deleted = manifest.get("deleted", [])
+        raw_files = manifest.get("files", {})
+        # Strict allowlist restore: only durable agent files (repo/work,
+        # AGENTS.md/agent kit, task progress) are restored. OpenCode state/session
+        # DB, share-folder copies (re-provisioned from repo agent-kit/files),
+        # diagnostics, downloads and any other path are skipped even if present
+        # in an old manifest.
+        files = {k: v for k, v in raw_files.items() if _is_restore_allowed(k)}
+        if len(files) != len(raw_files):
+            _log(f"Ignoring {len(raw_files) - len(files)} non-allowlisted checkpoint file(s) "
+                 "(OpenCode state, home memory, diagnostics, downloads, etc.)")
+        oversized = {k: v for k, v in files.items()
+                     if int(v.get("size", 0) or 0) > MAX_RESTORE_MEMBER}
+        if oversized:
+            files = {k: v for k, v in files.items() if k not in oversized}
+            big_mb = sum(int(v.get("size", 0) or 0) for v in oversized.values()) / (1024 * 1024)
+            _log(f"Skipping {len(oversized)} oversized checkpoint file(s) ({big_mb:.0f} MiB; "
+                 "build/staging artifacts are regenerated locally so restore stays bounded)")
+        deleted = [k for k in manifest.get("deleted", []) if _is_restore_allowed(k)]
         assets_by_name = {a.get("name"): a for a in assets}
         parts_needed = sorted({info["part"] for info in files.values()})
         part_paths = {}
@@ -804,7 +931,6 @@ def _try_restore_manifest(store, work, agent, assets, ts, man_asset, tmp_base):
             part_paths[pn] = p
 
         work = Path(work).resolve()
-        state_tmp = None
         tars = {pn: tarfile.open(p, "r:gz") for pn, p in part_paths.items()}
         try:
             # Phase 1: extract/verify every member into a sidecar temp next to its
@@ -819,14 +945,9 @@ def _try_restore_manifest(store, work, agent, assets, ts, man_asset, tmp_base):
                     member = tf.getmember(info.get("member", key))
                 except KeyError:
                     raise RuntimeError(f"member {info.get('member', key)} missing in {pn}")
-                if key == STATE_KEY:
-                    dest = None
-                    state_tmp = tmp_dir / "opencode.db.restored"
-                    dest_tmp = state_tmp
-                else:
-                    dest = _key_to_path(key, work)
-                    dest.parent.mkdir(parents=True, exist_ok=True)
-                    dest_tmp = dest.with_name(dest.name + ".dg-restore-tmp")
+                dest = _key_to_path(key, work)
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest_tmp = dest.with_name(dest.name + ".dg-restore-tmp")
                 sidecars.append(dest_tmp)
                 fsrc = tf.extractfile(member)
                 if fsrc is None:
@@ -847,8 +968,18 @@ def _try_restore_manifest(store, work, agent, assets, ts, man_asset, tmp_base):
                     os.chmod(dest_tmp, member.mode & 0o777)
                 except Exception:
                     pass
-                if dest is not None:
-                    staged.append((dest, dest_tmp))
+                if key == "workspace/.agent/current-task.json":
+                    # Keep task assignment/progress but strip the OpenCode session
+                    # pointer so the fresh RDP starts a brand-new OpenCode session.
+                    try:
+                        ct = json.loads(dest_tmp.read_text())
+                        if isinstance(ct, dict):
+                            for fld in ("sessionId", "session", "lastSessionId"):
+                                ct.pop(fld, None)
+                            dest_tmp.write_text(json.dumps(ct, indent=2))
+                    except Exception as e:
+                        _log(f"current-task sanitize skipped: {e}")
+                staged.append((dest, dest_tmp))
         finally:
             for tf in tars.values():
                 try:
@@ -860,8 +991,6 @@ def _try_restore_manifest(store, work, agent, assets, ts, man_asset, tmp_base):
         for key in deleted:
             try:
                 p = _key_to_path(key, work)
-                if key == STATE_KEY:
-                    continue
                 if p.is_file() or p.is_symlink():
                     p.unlink()
             except Exception as e:
@@ -871,30 +1000,9 @@ def _try_restore_manifest(store, work, agent, assets, ts, man_asset, tmp_base):
             os.replace(dest_tmp, dest)
             restored_files += 1
 
-        if state_tmp and state_tmp.is_file():
-            db_dest = _opencode_db_path()
-            db_dest.parent.mkdir(parents=True, exist_ok=True)
-            db_tmp = db_dest.with_name(db_dest.name + ".dg-restore-tmp")
-            try:
-                shutil.copyfile(state_tmp, db_tmp)
-                _normalize_restored_db(db_tmp)
-                for suffix in ("-wal", "-shm"):
-                    try:
-                        Path(str(db_dest) + suffix).unlink()
-                    except Exception:
-                        pass
-                os.replace(db_tmp, db_dest)
-            except Exception:
-                try:
-                    db_tmp.unlink()
-                except Exception:
-                    pass
-                raise
-            _log("restored OpenCode session database")
-
         # Seed local uploaded/parts state from the restored manifest so the first
         # checkpoint after a replacement reuses existing release parts instead of
-        # re-uploading every checkpoint-restored file (e.g. large Downloads files).
+        # re-uploading every allowlisted file restored from the manifest.
         if files:
             uploaded = {}
             for key, info in files.items():
@@ -980,6 +1088,9 @@ def restore_latest(work, agent, repo, token):
         return {"restored": False, "error": True, "fresh": False, "reason": last_err}
     except Exception as e:
         _log(f"restore failed for {agent}: {e}")
+        if isinstance(e, GitHubHttpError) and e.code in (403, 429):
+            return {"restored": False, "fresh": True,
+                    "reason": f"checkpoint API rate-limited/unavailable ({e}); starting fresh"}
         return {"restored": False, "error": True, "fresh": False, "reason": str(e)}
 
 
