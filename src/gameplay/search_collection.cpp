@@ -450,114 +450,165 @@ const EvidenceRef* find_evidence(std::string_view rule_id) {
 }
 
 const std::vector<UnresolvedMechanic>& unresolved_mechanics() {
+  // Only genuine residual blockers remain here (10 of the original 21 slots).
+  // Every resolved slot moved to resolved_mechanics() with its evidence trail.
   static const std::vector<UnresolvedMechanic> table = {
       {"U01", "Search resume from save and session entry state",
-       "Resolved by p06 (U01): CanResumeSearch 0x144d909e0 wrapper -> CanResumeFromSave 0x144e181a0 (save != null, version >= 7, bInProgress +0x280 != 0); SearchResumed 0x144d92880 reads byte[sm+0x1f0] != 0; ResumeFromSave 0x144e1e040 and Start 0x144e200f0; ForceEndSearch 0x144e1a020 clears only when sm+0x78 > 0; SkipNextSearchCostReduction sets sm+0x159 = 1.",
-       "native_can_resume_from_save implements the save predicate; SearchState carries search_active/suspended_search/search_resumed and continue_search/start_search flow outcomes with RuleHooks::can_resume_search override. Persistence counterpart WriteToSave 0x144e20ec0 documented in docs/gameplay/search_rules_recovered.md.",
-       "Residual C12: Start wrapper/rollback-virtual ordering comes from agent-27 interim facts; runtime import/export persistence tests cover the save mapping.",
+       "C12: Start wrapper 0x144e200f0 session-init order versus the rollback virtual [vt+0x2e8] is not covered by shipped vectors.",
+       "native_can_resume_from_save implements 0x144e181a0; SearchState carries search_active/suspended_search/search_resumed and start/continue outcomes with RuleHooks::can_resume_search.",
+       "Unicorn-trace Start 0x144e200f0 through session init and the [vt+0x2e8] rollback call with a mock vtable; compare against ResumeFromSave 0x144e1e040 ordering.",
        {kRuleContinue, kRuleStartLose, kRuleStartWin}},
       {"U02", "Soul draw RNG, pass 1, pass 2 and weighted selection",
-       "Resolved by p06 (U02): DrawSearchAssignments 0x144e2c080 and BuildSearchAssignments 0x144e2a3f0 recovered; FixedSeed branch r15d at 0x144468869 statically proven 0 (srand(0), global state 0); fresh-result param3 = bIsWon (Win 1 / Lose 0) via 0x144e175b0/0x144e2e4e0.",
-       "Native LCG (NativeLcg32), pass1 AppearOn mode matrix, forward Fisher-Yates level bytes, category A grouped/B weighted pools implemented by native_draw_search_assignments/native_build_search_assignments; Build uses CRT rand() per call.",
-       "Residual: exact process-wide CRT rand() call order and whether packaged config enables FixedSeed; callers pass observed crt_rand_value.",
+       "C09: process-wide CRT rand() call order and whether packaged config enables the FixedSeed branch (srand(0) at 0x144468869 is proven for the fixed path).",
+       "Native LCG, pass1 AppearOn matrix, forward Fisher-Yates, grouped/weighted pools and native_draw_search_assignments/native_build_search_assignments implement 0x144e2c080/0x144e2a3f0; callers pass observed crt_rand_value.",
+       "Instrument UCRT rand call sites during a hosted draw from 0x144e2a3f0 and 0x144e2c080; confirm the packaged FixedSeed config source into r15d.",
        {kRuleSoulPool, kRuleSoulAvail}},
-      {"U03", "Omitted Soul AppearOn default and fixed-spot wiring",
-       "Resolved by p06 (U03): omitted AppearOn serializes no restriction (obj+0x140 == 0) and enters the ordinary pass-2 pool; only Ice01..03 set AppearOn=Lose (pass-1 Lose); guaranteed Gold01/Silver01 -> WallMirror, Ice01..03 -> ToiletMirror via FixedSpotCandidates; ByWin 0x144e16190 / ByLose 0x144e15ce0 and ActivateInteractPoints 0x144e15480 recovered.",
-       "Native draw pass1/pass2 and catalog fixed-spot mapping implement recovered behavior; omitted AppearOn is never treated as a Win/Lose gate by native_draw_search_assignments.",
-       "None; fixed-spot enum-to-slot table 0x144d10460/0x148afdaf0 is covered by placement tests (agent-39/agent-2).",
-       {kRuleSoulAvail, kRuleSoulPool, kRuleInteractAvail}},
-      {"U04", "Eligibility 0x144e2f600 and AcquireSoul 0x144e293e0",
-       "Resolved (C02/B01 closed by agent-46): enabled, non-unique acquired count>0 rejects, challenge-mode 0x144e0c540 shortcut (rejects when GrantKeyItems.Num()!=0, otherwise skips level/stage/phase/special-drinks/RequiredTipID), normal min level/stage list/phase/RequiredUnlockedSpecialDrinkCount 0x144dcdac0/RequiredTipID, RequiredSoulIDs on both paths. AcquireSoul never evaluates AppearOn or eligibility; cost is floor/clamp of base*rate.",
-       "Native eligibility and acquire implemented separately (native_soul_eligibility/native_acquire_soul and catalog wrappers); retired challenge_gate_blocked stays false for p06 compatibility (legacy challenge_gate aliases required special-drink count 1).",
-       "No known-open exe vectors: agent-46 C02 suite 89 eligibility + 10 dedup vectors, agent-29 strict conformance 73/73. Residual: host challenge-mode input uses legacy final_level_flag/is_challenge_mode aliases.",
-       {kRuleSoulAvail}},
       {"U05", "Rabbit once-per-rabbit reward/memo gating and RabbitHasMemo source",
-       "Resolved by p06 (U05) with caveat C04: RabbitHasMemo 0x144d92640 -> 0x144e1a340 scans runtime entries sm+0x200 stride 0x20 (key at +0x14, byte[+0x1c]==0, returns qword[+4]); RabbitMemoAcquired 0x144d92700 -> 0x144e0bdb0; CS_Search_Rabbit AddCoin(50) unconditional and memo only when !ChallengeMode && RabbitHasMemo; no once-per-rabbit guard exists in script/BP.",
-       "Every execution follows the script literal (+50) unless hooks rabbit_reward_allowed denies; memo default false via hook rabbit_has_memo (host supplies the runtime entry lookup); no consumed flag is invented.",
-       "Residual C04: trace interact-point consumption/reward cleanup in the original to determine repeat-reward behavior; connect the recovered RabbitHasMemo entry table to runtime rabbit assignments.",
+       "C04: runtime population of the sm+0x200 entry list and whether the reward flow consumes the rabbit interact point on repeat interaction.",
+       "native_rabbit_has_memo implements 0x144e1a340; resolve_rabbit executes the script literal +50 with no once-per-rabbit guard; RuleHooks::rabbit_has_memo can bind the native lookup; memo shows only when not ChallengeMode.",
+       "Trace 0x144e1a340 callers (0x144d926aa, 0x144d748df) and run CS_Search_Rabbit twice on the same rabbit in the original runtime to observe entry population and interact consumption.",
        {kRuleRabbit}},
-      {"U06", "SetFamInRoom/SetPlayerInFamRoom argument semantics",
-       "Resolved by p06 (U06): both commands read byte[cmd+0x98] (default false when propertyless); SetFamInRoom 0x144e12aa0 compares progress+0x25c with the argument and returns at 0x144e12aaa when unchanged (no write, no +0x41a dirty mark, no +0xb0 broadcast); on change it writes +0x25c and, when byte[+0x41a]==0, sets +0x41a=1 and broadcasts 0x142302eb0(progress+0xb0,&{1}). SetPlayerInFamRoom 0x144e200d0 writes byte[sm+0x210] directly. Propertyless SetFamInRoom in CS_Search_FamRoomDoor #9 / CS_EVENT_090_01 #17 => false; propertyless SetPlayerInFamRoom in CS_Search_FamRoomExit #4 / CS_EVENT_END07_01 #35 => false; explicit true only in CS_EVENT_090_00 #32 (SetPlayerInFamRoom) and CS_EVENT_080_00 #5 / CS_EVENT_110_01 #19 (SetFamInRoom).",
-       "native_propertyless_bool_default/native_set_fam_in_room/native_set_player_in_fam_room implement recovered semantics; door choice 1 applies SetFamInRoom(false) via native, exit choice 1 clears player, morning event CS_EVENT_090_01 clears fam, door choice 3 runs CS_EVENT_090_00 and sets player true via native. Flow projects physical entry on door choice 1 through player_in_fam_room/entered_room (script itself only ShowSubLevel+move).",
-       "None for command semantics; residual flow projection documented (door choice 1 physical entry flag vs script SetPlayerInFamRoom only in CS_EVENT_090_00).",
-       {kRuleFamRoomDoor, kRuleFamRoomExit, kRuleInteractAvail}},
       {"U07", "IMC input modifier parameters",
-       "Resolved by p06 (U07): IMC_Search exports carry no serialized modifier parameters (only Negate_0 bX=false/bZ=false and LookSettings_1 Device=Gamepad). CDO/defaults from ctors: DeadZone 0x1444bfe90 Lower=0.2f/Upper=1.0f/Type=1 (Radial); Scalar 0x1444bffe0 X=Y=Z=1.0 double; SwizzleAxis 0x1444c0130 Order=0 (YXZ); Negate 0x1444bff10 bX=bY=bZ=true; LookSettings 0x144d0ea10 Device=0 (Mouse). ModifyRawValue semantics: DeadZone 0x1444cf350 (Axial/Radial/UnscaledRadial, tag 0 copy, else tag=3, tag2 2D radial), Negate 0x1444cfa60 (per-axis +-1 multiply, tag=3), Scalar 0x1444cfd40 (tag 0 copy, else per-axis double scale, tag=3), SwizzleAxis 0x1444d0830 (6 orders + tag masking, tag preserved), LookSettings 0x144dc2b30 (GameUserSettings accessor 0x144db7280 -> BCS_GameUserSettings; sensitivity 0x144db78a0 reads one-based index at +0x1d4/+0x1d8, clamps to [1,10] and calls TArray lookup 0x144db3e00 over BCS_GameUserSettings +0xd8 mouse/+0xe8 gamepad arrays, returning 1.0f when the slot is absent; invert 0x144db80a0 reads +0x1e8/+0x1e9; device 1=Gamepad else Mouse; tag masking on non-null path, null settings copies 32 bytes). BCS_GameUserSettings ctor 0x144d0e3f0 sets indices 5/5 and invert false but does not populate the sensitivity arrays, so at CDO both are empty and the default index 5 yields 1.0f for both devices; runtime array population was not recovered. Raw value tag comes from UInputAction::ValueType +0x40 (IA_Move/IA_Look Axis2D=2, IA_Interact Boolean=0).",
-       "apply_input_modifier/apply_input_modifiers implement exact ModifyRawValue math and tag masking per mapping; generated catalog carries recovered modifier_defs in serialized order (negate_0 only Y, looksettings_1 Gamepad).",
-       "Residual unknown: which runtime path populates the LookSettings sensitivity TArrays (+0xd8/+0xe8); CDO-empty fallback 1.0f and index/invert fields are recovered. C01 closed by agent-52 static recovery plus 25,052 Unicorn-emulated checks against the original exe (5 ModifyRawValue functions, 0 mismatches) and raw-PE probe tools/rev/p16_agent52_input_modifier_probe.py.",
+       "C01 caveat: runtime path populating LookSettings sensitivity TArrays +0xd8/+0xe8 is not covered; CDO arrays are empty so index lookup returns 1.0f with invert false, while configured fixtures are marked configured_test_only.",
+       "apply_input_modifier/apply_input_modifiers and catalog modifier_defs implement the recovered CDO defaults and ModifyRawValue math (probe 174/174, 30 vectors; agent-52).",
+       "Trace object construction of BCS_GameUserSettings and writes to +0xd8/+0xe8 in the original runtime; verify whether user settings save data loads those arrays.",
        {kRuleTargeting}},
       {"U08", "Targeting trace geometry, interact-side/occlusion filters and front yaw",
-       "Resolved by p06 (U08) with caveat C10: DT_TargetPreset_Interact order Trace -> ActorClass -> InteractSide -> Occluded -> SortByDistance; trace 0x144c78390 (radius 5, length 100, offset (0,0,80)); ActorClass 0x144c7d870; InteractSide 0x144dcd460/front helper 0x144dc94a0 (+0x2e4 yaw offset); Occluded 0x144dcd600 (up to 32 traces, ignore-shape retry); SortByDistance 0x144c77be0/0x144c7a990; K2 consumer picks result[0].",
-       "Caller supplies trace_hit/occluded/side_ok/front_ok per candidate; RuleHooks::front_facing_ok replaces the facing rule; catalog carries the serialized 5-task order and filter flags.",
-       "Residual C10: ignore flag bits +0x170 & 4 are inferred and the full collision-channel fallback matrix/world actor transforms are not emulated.",
+       "C10: ignore flag bits +0x170 & 4 are a high-confidence projection and the full collision-channel matrix and world actor transforms are not emulated.",
+       "Targeting pipeline order Trace -> ActorClass -> InteractSide -> Occluded -> SortByDistance, trace geometry 0x144c78390 (radius 5, length 100, offset 0,0,80), ActorClass 0x144c7d870 and preset flags are implemented; callers supply per-candidate trace_hit/occluded/side_ok/front_ok.",
+       "Emulate the 0x144c78390 trace task with flag bits and collision channel matrix for one actor, then compare candidate ordering against the original runtime.",
        {kRuleTargeting, kRuleInteractAvail}},
-      {"U09", "Search availability counter semantics",
-       "Resolved by p06 (U09): OnUpdateAlcohol 0x144e20da0 computes clamp((alcohol idiv denominator)+1, 1, max); ReduceSearchCount 0x144e1b8d0 decrements with no lower clamp and honours sm+0x159; ForceEndSearch 0x144e1a020 clears only when >0; CanResumeFromSave requires version>=7 and in-progress.",
-       "native_on_update_alcohol/native_reduce_search_count/native_clear_search_count/native_can_resume_from_save implement the recovered formulas; catalog seeds MaxSearchAvailableCount=4 and denominator=5.",
-       "Residual: broadcast listeners (OnSearchCountChanged/OnMaxSearchCountChanged/OnSearchExhausted) are event hooks outside this dependency-free module.",
-       {kRuleSoulPool, kRuleSoulAvail}},
-      {"U10", "Challenge skip/advance rounds, coin costs, and gates",
-       "Resolved by p06 (U10): BCS_GameLevelDataAsset ctor 0x144de6870 hard-codes skip pairs (5,400),(10,800) at +0x40; GetSkipCost 0x144e0a690 scans pairs (-1 missing); CanAdvanceChallenge 0x144e08170 gates on max_level>1, player level==max_level, record present/enabled, cost>=0, win_count+1>=1, N>0, coins>=cost, required_wins>0, (win+1)+N<=required_wins; AdvanceChallengeRounds 0x144e13590 inlines the same gates before mutating (data!=null, max_level>1, level==max_level, record present/enabled, GetSkipCost(N)==costArg, win+1>=1, N>0, costArg>=0, coins>=costArg, required_wins>0, (int64)(win+1)+N<=(int64)required_wins), then deducts costArg, SetLevelWinCount(win+N), clears +0x1dc/+0x1e0 and marks +0x41a=1. Command default Count=5 at cmd+0x98; cooked ChallengeSkipOptions has 0 entries (ctor-injected table).",
-       "native_get_skip_cost/native_challenge_lookup_cost/native_can_advance_challenge/native_advance_challenge_rounds implement the recovered native logic; native_advance_challenge_rounds enforces every inline gate with explicit reasons and leaves the player untouched on reject; make_native_challenge_data maps DA_GameLevel_* (level 5 required win count 99) with defaults. execute_fam_talk_choice default advance uses the recovered skip table, gates, 5/10 mutation and coin gate; build_fam_talk_choices consumes recovered condition flags challenge_can_advance5/10; RuleHooks::challenge_advance still overrides.",
-       "Residual documented native side effect: SetLevelWinCount also writes record+0x1a0 = (CurrentRound % 10 == 0) and broadcasts progress+0x40 {old,new coins}/+0xb0; this module tracks coins/level_win_count/challenge_rounds_advanced only. RuleHooks can inject the gate flags from a full session.",
-       {kRuleFamTalkChoice, kRuleFamTalkChoices}},
       {"U11", "SelfDestructTrick, EscapeSpecialSouls, CheckSkillItem and effect combination",
-       "Resolved by p06 (U11) with caveat C05: SoulEnduresRecall 0x144d92950 -> HasKeyItem 0x144e2e7e0 (current keys soul+0xc8/+0xd0, ever variant +0xd8/+0xe0) with KEY_GODDESS_FRAGMENT; HasEscapeSpecialSoul 0x144d91a70 scans subsystem +0x238/+0x240 stride 0x28, requires nonzero +0x34, non-empty soul_ids and IsSoulAcquired 0x144e2ea20 for all; DA_MainGameRule binds SelfDestructUseCount=3, DA_SkillItemV2_0003, EscapeSpecialSouls=[Ice01..03], CheckSkillItem=DA_SkillItemV2_0001.",
-       "Catalog exposes escape_special_soul_ids and the main-rule fields; p06 oracle and vectors cover the SoulEnduresRecall/HasEscapeSpecialSoul predicate bodies (soul_endures_recall, has_escape_special_soul). The C++ search module does not yet expose those predicates or model battle/drink consumption.",
-       "Residual C05: exact effect combination/consumption math in battle/drink logic is not decoded; trace battle consumers for SelfDestructTrick/EscapeSpecialSouls/CheckSkillItem.",
+       "C05: battle/drink effect combination and consumption math for SelfDestructTrick (3 uses), EscapeSpecialSouls and CheckSkillItem is not covered; the p06 oracle has_escape_special_soul model and vectors also diverge from the exe all-entries AND loop with one key per entry.",
+       "native_soul_endures_recall and native_has_escape_special_soul implement 0x144d92950/0x144d91a70; state/catalog wrappers expose soul_endures_recall and has_escape_special_soul; catalog carries SelfDestructUseCount=3, SelfDestructTrick=V2_0003, CheckSkillItem=V2_0001 and escape IDs Ice01..03.",
+       "Disassemble battle/drink consumers of SelfDestructUseCount/EscapeSpecialSouls/CheckSkillItem with Unicorn vectors; correct the oracle escape-soul model and vectors to the exe loop.",
        {kRuleSoulAcquire, kRuleSoulAvail}},
       {"U12", "Search Blueprint K2 bytecode flow",
-       "Resolved by p06 (U12) with caveat C14: agent-2 K2 extraction covers 11 cooked packages / 74 functions / 1,228 expressions (BP_InteractObjectReward ExecuteUbergraph, BP_Player_Search, GA_SearchMode_Player_*); choice/confirm/OnAccept/OnReject and OnTargetReady focus flow recovered; 5 bp_reward_interaction oracle vectors.",
-       "C++ search module implements serialized EventScript flows plus data-driven availability; script-less actors dispatch to BlueprintOnly with InteractBlueprintUnhandled (no invented script); p06 oracle carries bp_reward_interaction decision tables.",
-       "Residual C14: raw K2 dump is temp-only/large and not committed; summary/listing live on agent-2/help-p06, so re-extraction is required before merging BP K2 execution into host runtime.",
+       "C14: raw K2 dump is temp-only and not committed; the summary/listing lives on agent-2/help-p06 and depth is expression listing rather than full Kismet VM emulation.",
+       "Script-less reward actors dispatch BlueprintOnly with InteractBlueprintUnhandled; the p06 oracle carries bp_reward_interaction; 11 packages / 74 functions / 1228 expressions were listed.",
+       "Re-run the agent-2 K2 extractor, commit a compact package/function/expression manifest, then wire selected reward functions into the host runtime.",
        {kRuleInteractAvail, kRuleInteractDispatch, kRuleSoulReject, kRuleRabbit, kRuleContinue}},
-      {"U13", "Data_PlayerSearch values and search movement speed quantization",
-       "Resolved by p06 (U13): Data_PlayerSearch is a 502-byte BCS_SearchModeCharacterDataAsset with MoveSpeed=280.0f (0x438c0000) and CameraRotationSpeedRate=1.5f (0x3fc00000); native ctor 0x144dc2450 defaults 150/1.0. Quantizer 0x144db7d20 clamps [min, min+steps*I], rounds half-even on the grid, caps steps; defaults min 50/max 130/I 10. Form 0x144dc229d: MaxWalkSpeed = 1.0f * base * (float32(pct) * 0.01f) in f32. BP CharacterMovement CDO MaxWalkSpeed=105 and BP_Player_Search camera Z=65 remain separate fields.",
-       "Catalog emits player.move_speed=280.0, camera_rotation_speed_rate=1.5, *_known=true while preserving max_walk_speed=105/camera_relative_z=65. native_quantize_search_speed and native_search_speed implement the recovered formulas with f32-exact bits; SearchState remains free to supply the +0x1e4 percent (default 100).",
-       "None; residual integration: caller applies the user percent (+0x1e4) when calling native_search_speed.",
-       {kRuleTargeting}},
-      {"U14", "CS_EVENT_060_00 dead branch and T_SRS_G_NoGradient texture",
-       "Resolved by p06/agent-50 (P07/D11): DemoBuild 0x144480680 bytes 32 c0 c3 cc return false; stool case 0 targets CS_EVENT_060_00 which is absent from all shipped data, so the branch is unreachable as shipped. T_SRS_G_NoGradient exists: IoStore package ac42cb88106d1c54 holds a 99-byte 512x1 RGBA8 opaque white PNG sha256 11d671d5d086cae69529b514cf18059b3986ce21e9cc0e1b23d977989b2d424e, bound in 16 slots of MI_PP_SRSOutline/_Search.",
-       "resolve_stool_flow never selects Event060DemoGoldMissing and never emits EventScriptMissing; key_acquire_flow treats DemoBuild as false (Gold uses T_PRERENDER_PUNISHMENT); the original texture must be used, no fallback gradient added.",
-       "None for shipped behavior; catalog limitation text updated. If a pre-release demo build is ever obtained, re-check case 0 there.",
-       {kRuleStool}},
-      {"U15", "Level 3 bRequireScriptApproval gate",
-       "Resolved by p06 (U15): LevelAdvanceGate 0x144e2e820 requires approval byte soul+0x31a when level+0x91 is set and skips the win-count threshold; ApproveLevelAdvance 0x144e29b80 sets it; TryAdvanceGameLevelOnRoundStart 0x144e35b20 strips new-level KeyItemsLostOnLevelStart and clears approval.",
-       "approve_level_advance()/check_level_advance()/advance_level() implement approval-skip-threshold, key stripping and approval clearing; RuleHooks::level_script_approved still overrides the approval source.",
-       "Trace the EVENT_120/EVENT_200 call site that invokes ApproveLevelAdvance to confirm script ordering (not needed for gate semantics).",
-       {kRuleLevel}},
-      {"U16", "Base FText placeholders resolved",
-       "Resolved by p06 (U16): across 126 decoded scripts / 6547 exports there is exactly one Base-history FText: CS_Search_BarDrink export 31 SetGlassLabel key c4ca4238a0b923820dcc509a6f75849b (MD5 of \"1\") with source_string \"1\".",
-       "Preserved verbatim as the literal glass label \"1\" in BarDrinkResult::glass_label; no @text:Base:* token is emitted and catalog limitation text records the sole Base FText.",
-       "None; preserve literal \"1\" verbatim.",
-       {kRuleBarDrink, kRuleInteractAvail}},
-      {"U17", "ResultIndex condition and propertyless condition defaults",
-       "Resolved by p06 (U17), C03 resolved: compare helper 0x14448d300 implements ops 0..5 ==,!=,<,<=,>,>= (invalid false); GameLevel 0x144d91930, RemainLife 0x144d92740 and ChallengeBGMLevel 0x144d90a20 ctors default Op=0 (Equal), Value=1; CBS_Condition_ResultIndex ctor 0x14448f6f0 writes Op byte[+0x38]=0 and Value dword[+0x3c]=1 (0x144479600 is only the UClass registration thunk); Execute 0x14448f730 compares the 1-based result/choice index and explicit Value 2/3 is proven from assets.",
-       "native_compare_op/native_cond_default_compare and the four condition wrappers implement recovered defaults; DoorToBar switch uses ==0, propertyless ==1, >=2; choice flows use default/first result index 1.",
-       "C03 resolved by agent-52: ctor 0x14448f6f0 pinned with bytes c6 43 38 00 / c7 43 3c 01 00 00 00; no open C03 follow-up remains (0x144479600 is the UClass registration thunk).",
-       {kRuleFamRoomDoor, kRuleFamRoomExit, kRuleFamRoomDocs, kRuleStool, kRuleBarTalk, kRuleDoorToBar}},
       {"U18", "No-DataAsset Reward actors and shared Blueprint reward flow",
-       "Resolved by p06 (U18) with caveat C06: 9 Reward map actors have no DA_InteractPoint script, but all use shared BP_InteractObjectReward flow; reward effect decision (0 effects -> no grant/reject; all ended && bIsSpendSearchCost -> Granted + SetCanInteract(false); all ended && !spend -> Rejected) recovered; reward effect vtable slots mapped (AcquireSoul 84/85, AddCoin 85/87, EventScript 85, InteractObjectReward 112/159, Rabbit 111/112/159); Reward descriptor builder 0x144e2ee00/0x144e15480.",
-       "execute_interaction keeps script-less reward actors as BlueprintOnly with InteractBlueprintUnhandled (no dedicated DA script exists; no script body is invented); WallMirror/ToiletMirror fixed-spot offers come from soul FixedSpotCandidates; p06 oracle covers reward_effect_decision vectors.",
-       "Residual C06: native effect bodies only partly mapped (10 slot->address entries); deeper effect execution vectors (agent-35/50/54) and native reward flow wiring into runtime remain.",
+       "C06: native reward effect bodies are only partly mapped (10 slot-to-address entries); deeper effect execution vectors and runtime reward wiring are pending.",
+       "execute_interaction keeps script-less reward actors BlueprintOnly with InteractBlueprintUnhandled; catalog marks 9 Reward actors with no DA_InteractPoint script; oracle bp_reward_interaction models grant/reject/cleanup decisions.",
+       "Map the remaining native reward effect slots (agent-35/50/54 slices), add effect execution vectors, and connect the effect runner into the runtime reward flow.",
        {kRuleInteractDispatch, kRuleInteractAvail}},
       {"U19", "GrantOnFamDefeatedBy key-item hook",
-       "Resolved by p06 (U19) with caveat C08: NotifyFamDefeatedBySkillItem 0x144d24ba0 -> 0x144e2f190 scans TSet this+0x370 (softptr at +0x78/+0x80 resolved by 0x144df29e0, dword[+0x34] == item SkillItemID), matches all keys and OR-accumulates GrantKeyItem without short-circuit; GrantKeyItem 0x144e2e240 handles KEY_SILVER/KEY_GOLD/KEY_GODDESS_FRAGMENT notifications, current +0xc8/ever +0xd8 dedupe append and +0x58 broadcast; GoddessFragment GrantOnFamDefeatedBy=DA_SkillItemV2_0009 (SkillItemID=9).",
-       "Catalog exposes grant_on_fam_defeated_by_skill=9; grant_key_item implements current/ever grant, unlock-on-first-grant and dedupe; p06 oracle covers notify_fam_defeated_by_skill_item vectors. Search scripts have no caller; battle/game-mode must call the recovered notify path.",
-       "Residual C08: reflection-name binding +0x34 -> SkillItemID and +0x2c -> KeyItemID is a high-confidence inference from the cooked chain; connect NotifyFamDefeatedBySkillItem 0x144e2f190 to the battle reward handler for DA_SkillItemV2_0009.",
+       "C08: reflection-name binding +0x34 to SkillItemID and +0x2c to KeyItemID is a high-confidence projection; the battle caller DA_SkillItemV2_0009 path into wrapper 0x144d24ba0 is not traced.",
+       "native_notify_fam_defeated_by_skill_item implements 0x144e2f190 scan/skip/match/OR-accumulate; notify_fam_defeated_by_skill_item projects catalog GrantOnFamDefeatedBy=9 (KEY_GODDESS_FRAGMENT); grant_key_item implements current/ever grant and drink unlock.",
+       "Verify reflected property definitions for SkillItemID/KeyItemID in cooked class schemas and trace DA_SkillItemV2_0009 through 0x144d24ba0 in the original battle flow.",
        {kRuleKeyGrant}},
-      {"U20", "Level-start key loss and win-count key return timing",
-       "Resolved by p06 (U20): TryAdvanceGameLevelOnRoundStart strips new level+0x70 keys; GatherReturnKeys 0x144e2b060 target = win_count + (ClearedRound < CurrentRound ? 1 : 0); ReturnKeyItemOnCurrentWin 0x144e35a30 grants and appends transient soul+0xe8 KeyItemsReturnedThisWin.",
-       "advance_level strips KeyItemsLostOnLevelStart; record_level_win uses the recovered target formula, appends key_items_returned_this_win and broadcasts KeyItemReturned.",
-       "None; persistence excludes transient returned keys from saved owned keys.",
-       {kRuleKeyLost, kRuleKeyReturned, kRuleLevel}},
       {"U21", "Bar talk dialogue lines and localization breadth",
-       "BarDrinkTalk holds 356 Dialogue commands across 200 BAR_TALK_* keys; only en/ja are resolved in the b10 JSON, other 13 languages are source-table only.",
-       "Module encodes case predicates/counts/prefix and returns case index; full dialogue line keys stay in localization tables.",
-       "Generate a dialogue table from DA_LocalizeTextData_* if the PS4 script runtime needs per-line data.",
+       "C07: hidden CBS_Command_Weight weighted random distribution over 178 candidates is not executed; the oracle uses explicit candidate index.",
+       "The module encodes the 12-case predicate switch, candidate counts [13,12,27,26,19,15,14,14,13,13,12,0] and 200 dialogue keys across 15 languages from DA_LocalizeTextData_BarTalk.json.",
+       "Emulate CBS_Command_Weight selection with the recovered Random handler 0x14448f6a0 distribution, add vectors, and verify weighted picks against a runtime trace.",
        {kRuleBarTalk}},
   };
   return table;
+}
+
+const std::vector<ResolvedMechanic>& resolved_mechanics() {
+  // Full U01-U21 ledger. The 11 "resolved" slots no longer appear in
+  // unresolved_mechanics(); the 10 "resolved_with_residual" slots keep only
+  // their open residual blocker there. Each line is prefixed with the type
+  // name so the cleanroom audit regex for {"Uxx", ...} does not treat this
+  // ledger as a second unresolved table.
+  static const std::vector<ResolvedMechanic> table = {
+      ResolvedMechanic{"U01", "Search resume from save and session entry state", "resolved_with_residual",
+       "CanResumeSearch 0x144d909e0 -> CanResumeFromSave 0x144e181a0 (save present, version >= 7, byte+0x280 in-progress); SearchResumed 0x144d92880 reads byte[sm+0x1f0]; ResumeFromSave 0x144e1e040; native_can_resume_from_save and SearchState flow implement the predicate and save mapping.",
+       "C12: Start wrapper 0x144e200f0 session-init order versus rollback virtual [vt+0x2e8] pending Unicorn trace.",
+       {kRuleContinue, kRuleStartLose, kRuleStartWin}},
+      ResolvedMechanic{"U02", "Soul draw RNG, pass 1, pass 2 and weighted selection", "resolved_with_residual",
+       "DrawSearchAssignments 0x144e2c080, BuildSearchAssignments 0x144e2a3f0; FixedSeed branch at 0x144468869 proven 0 -> srand(0), global [0x14880857c]=0; NativeLcg32, pass1 AppearOn matrix, forward Fisher-Yates, grouped/weighted pools implemented by native_draw_search_assignments/native_build_search_assignments.",
+       "C09: process-wide CRT rand() call order and packaged FixedSeed config enablement pending; callers pass observed crt_rand_value.",
+       {kRuleSoulPool, kRuleSoulAvail}},
+      ResolvedMechanic{"U03", "Omitted Soul AppearOn default and fixed-spot wiring", "resolved",
+       "Omitted AppearOn serializes no restriction (obj+0x140 == 0) and enters the ordinary pass-2 pool; only Ice01..03 set AppearOn=Lose; guaranteed Gold01/Silver01 -> WallMirror, Ice01..03 fixed spots; enum table 0x144d10460 / global 0x148afdaf0.",
+       "None; fixed-spot enum-to-slot table 0x144d10460/0x148afdaf0 is covered by placement tests (agent-39/agent-2).",
+       {kRuleSoulAvail, kRuleSoulPool, kRuleInteractAvail}},
+      ResolvedMechanic{"U04", "Eligibility 0x144e2f600 and AcquireSoul 0x144e293e0", "resolved",
+       "C02/B01 closed by agent-46: SoulEligibility 0x144e2f600, AcquireSoul 0x144e293e0, special-drink counter 0x144dcdac0, challenge shortcut 0x144e0c540; native_soul_eligibility/native_acquire_soul and catalog wrappers implement 89 eligibility + 10 dedup vectors; agent-29 strict conformance 73/73.",
+       "None; legacy host aliases final_level_flag/is_challenge_mode remain for existing callers.",
+       {kRuleSoulAvail}},
+      ResolvedMechanic{"U05", "Rabbit once-per-rabbit reward/memo gating and RabbitHasMemo source", "resolved_with_residual",
+       "RabbitHasMemo 0x144d92640 -> 0x144d56780 -> 0x144e1a340 scans sm+0x200/+0x208 stride 0x20: non-null query key matches entry+0x14 (key 0 never matches), byte[entry+0x1c]==0, returns qword[entry+4]; RabbitMemoAcquired 0x144d92700 -> 0x144e0bdb0; MarkRabbitMemoAcquired 0x144d73100 -> 0x144e0d9c0; native_rabbit_has_memo implemented; CS_Search_Rabbit adds +50 unconditionally.",
+       "C04: runtime population of sm+0x200 entries and repeat-interaction reward cleanup pending; trace 0x144e1a340 callers and CS_Search_Rabbit repeat run.",
+       {kRuleRabbit}},
+      ResolvedMechanic{"U06", "SetFamInRoom/SetPlayerInFamRoom argument semantics", "resolved",
+       "Both commands read byte[cmd+0x98] (default false when propertyless); SetFamInRoom 0x144e12aa0 compares progress+0x25c and returns at 0x144e12aaa when unchanged (no write, no +0x41a dirty/+0xb0 broadcast); SetPlayerInFamRoom writes sm+0x210; native_propertyless_bool_default/native_set_fam_in_room/native_set_player_in_fam_room implement recovered semantics and door/exit flows use them.",
+       "None for command semantics; door choice 1 physical entry flag versus script SetPlayerInFamRoom projection documented.",
+       {kRuleFamRoomDoor, kRuleFamRoomExit, kRuleInteractAvail}},
+      ResolvedMechanic{"U07", "IMC input modifier parameters", "resolved_with_residual",
+       "Agent-52 abcb06db: IMC_Search exports carry no serialized modifier parameters; CDO defaults from ctors DeadZone 0x1444bfe90 (Lower=0.2f/Upper=1.0f/Type=1), Scalar 0x1444bffe0 (1,1,1), SwizzleAxis 0x1444c0130 (Order=0 YXZ), Negate 0x1444bff10 (bX/bY/bZ=true), LookSettings 0x144d0ea10 (Device=0 Mouse); probe 174/174, 30 vectors, apply_input_modifier/apply_input_modifiers implemented.",
+       "C01 caveat: runtime path populating LookSettings sensitivity TArrays +0xd8/+0xe8 pending; CDO-empty lookup returns 1.0f.",
+       {kRuleTargeting}},
+      ResolvedMechanic{"U08", "Targeting trace geometry, interact-side/occlusion filters and front yaw", "resolved_with_residual",
+       "DT_TargetPreset_Interact order Trace -> ActorClass -> InteractSide -> Occluded -> SortByDistance; trace 0x144c78390 (radius 5, length 100, offset 0,0,80); ActorClass 0x144c7d870; side/occlusion/sort tasks; serialized 5-task order and flags in catalog; RuleHooks::front_facing_ok covers front yaw.",
+       "C10: ignore flag bits +0x170 & 4 projection and full collision-channel fallback matrix/world transforms pending; emulate trace task with flags.",
+       {kRuleTargeting, kRuleInteractAvail}},
+      ResolvedMechanic{"U09", "Search availability counter semantics", "resolved",
+       "OnUpdateAlcohol 0x144e20da0 computes clamp((alcohol idiv denominator)+1, 1, max); ReduceSearchCount 0x144e1b8d0 decrements with no lower clamp and honors sm+0x159; ForceEndSearch 0x144e1a020 clears count and broadcasts +0x80/+0xa0; native_on_update_alcohol/native_reduce_search_count/native_clear_search_count implemented; catalog seeds MaxSearchAvailableCount=4, denominator=5.",
+       "None; broadcast listeners OnSearchCountChanged/OnMaxSearchCountChanged/OnSearchExhausted are event hooks outside this module.",
+       {kRuleSoulPool, kRuleSoulAvail}},
+      ResolvedMechanic{"U10", "Challenge skip/advance rounds, coin costs, and gates", "resolved",
+       "BCS_GameLevelDataAsset ctor 0x144de6870 hard-codes skip pairs (5,400),(10,800) at +0x40; GetSkipCost 0x144e0a690; CanAdvanceChallenge 0x144e08170 gates; AdvanceChallengeRounds 0x144e13590 -> coins broadcast +0x40 {old,new} only when changed, SetLevelWinCount 0x144e12a30 (clamp, early return, +0x274, +0x1a0=(current_round%10==0), +0x41a/+0xb0 latch), clear +0x1dc/+0x1e0, 0x144e0d290; natives extended and 26 vectors cover all gates/boundaries.",
+       "None; 26 U10 vectors pass including boundary 93+5=98<=99 and zero-cost/multiple-round cases.",
+       {kRuleFamTalkChoice, kRuleFamTalkChoices}},
+      ResolvedMechanic{"U11", "SelfDestructTrick, EscapeSpecialSouls, CheckSkillItem and effect combination", "resolved_with_residual",
+       "SoulEnduresRecall 0x144d92950 builds FName KEY_GODDESS_FRAGMENT (0x147939960) and calls HasKeyItem 0x144e2e7e0, a linear scan of the current key array +0xc8/+0xd0 (qword compare, false when empty); HasEscapeSpecialSoul 0x144d91a70 returns false when count+0x240==0, scans +0x238 stride 0x28, requires every entry to resolve (0x1414ae5b0), match class 0x144d063e0, carry qword[obj+0x34]!=0, and pass IsSoulAcquired 0x144e2ea20 (count>0, negatives 0); natives and state/catalog wrappers implemented; DA_MainGameRule SelfDestructUseCount=3, SelfDestructTrick=V2_0003, EscapeSpecialSouls=Ice01..03, CheckSkillItem=V2_0001.",
+       "C05: battle/drink effect combination and consumption math pending; oracle has_escape_special_soul/vector shape diverges from exe all-entries AND loop (single key per entry).",
+       {kRuleSoulAcquire, kRuleSoulAvail}},
+      ResolvedMechanic{"U12", "Search Blueprint K2 bytecode flow", "resolved_with_residual",
+       "Agent-2 K2 extraction covers 11 cooked packages / 74 functions / 1228 expressions (BP_InteractObjectReward ExecuteUbergraph, BP_Player_Search, GA_SearchMode_Player_*); script-less reward actors dispatch BlueprintOnly + InteractBlueprintUnhandled; oracle bp_reward_interaction models the reward decision.",
+       "C14: raw K2 dump temp-only/not committed; summary/listing on agent-2/help-p06; re-extract before host BP K2 execution.",
+       {kRuleInteractAvail, kRuleInteractDispatch, kRuleSoulReject, kRuleRabbit, kRuleContinue}},
+      ResolvedMechanic{"U13", "Data_PlayerSearch values and search movement speed quantization", "resolved",
+       "Data_PlayerSearch is a 502-byte BCS_SearchModeCharacterDataAsset with MoveSpeed=280.0f (0x438c0000) and CameraRotationSpeedRate=1.5f (0x3fc00000); native ctor 0x144dc2450 defaults 150/1.0; quantizer 0x144db7d20; speed form 0x144dc229d; native_quantize_search_speed/native_search_speed implemented; catalog emits 280/1.5 and preserves max_walk_speed=105, camera_relative_z=65.",
+       "None; caller applies user percent (+0x1e4) when calling native_search_speed.",
+       {kRuleTargeting}},
+      ResolvedMechanic{"U14", "CS_EVENT_060_00 dead branch and T_SRS_G_NoGradient texture", "resolved",
+       "DemoBuild 0x144480680 bytes 32 c0 c3 cc return false; stool case 0 targets CS_EVENT_060_00 which is absent from 126 scripts / 6547 exports and all packaged data; T_SRS_G_NoGradient is a 99-byte PNG sha256 11d671d5d086cae69529b514cf18059b3986ce21e9cc0e1b23d977989b2d424e; resolve_stool_flow/key_acquire_flow implement shipped behavior.",
+       "None; re-check case 0 only if a pre-release demo build is obtained.",
+       {kRuleStool}},
+      ResolvedMechanic{"U15", "Level 3 bRequireScriptApproval gate", "resolved",
+       "LevelAdvanceGate 0x144e2e820 requires approval byte soul+0x31a when level+0x91 is set and skips the win-count threshold; ApproveLevelAdvance wrapper 0x144d72660 -> 0x144e29b80 sets byte[soul+0x31a]=1; TryAdvanceGameLevelOnRoundStart 0x144e35b20 strips lost keys; approve_level_advance/check_level_advance/advance_level implemented.",
+       "None for gate semantics; EVENT_120/EVENT_200 ApproveLevelAdvance call ordering trace optional.",
+       {kRuleLevel}},
+      ResolvedMechanic{"U16", "Base FText placeholders resolved", "resolved",
+       "Exactly one Base-history FText across 126 decoded scripts / 6547 exports: CS_Search_BarDrink export 31 SetGlassLabel key c4ca4238a0b923820dcc509a6f75849b (MD5 of \"1\") with source_string \"1\"; preserved verbatim as BarDrinkResult::glass_label \"1\".",
+       "None; preserve literal \"1\" verbatim.",
+       {kRuleBarDrink, kRuleInteractAvail}},
+      ResolvedMechanic{"U17", "ResultIndex condition and propertyless condition defaults", "resolved",
+       "C03 resolved by agent-52: compare helper 0x14448d300 ops 0..5 (invalid false); condition ctors GameLevel 0x144d91930, RemainLife 0x144d92740, ChallengeBGMLevel 0x144d90a20, ResultIndex 0x14448f6f0 bytes c6 43 38 00 c7 43 3c 01 00 00 00 (Op=0, Value=1); 0x144479600 is the UClass registration thunk; native_compare_op/native_cond_default_compare and wrappers implemented.",
+       "None; C03 closed.",
+       {kRuleFamRoomDoor, kRuleFamRoomExit, kRuleFamRoomDocs, kRuleStool, kRuleBarTalk, kRuleDoorToBar}},
+      ResolvedMechanic{"U18", "No-DataAsset Reward actors and shared Blueprint reward flow", "resolved_with_residual",
+       "9 Reward map actors have no DA_InteractPoint script but share BP_InteractObjectReward flow: 0 effects -> no grant/reject; all ended && bIsSpendSearch -> grant/broadcast/ReduceSearchCount/cleanup; else rejected broadcast; execute_interaction keeps script-less reward actors BlueprintOnly with InteractBlueprintUnhandled; oracle bp_reward_interaction covers the decision.",
+       "C06: native reward effect bodies only partly mapped (10 slot->address entries); agent-35/50/54 effect vectors and runtime wiring pending.",
+       {kRuleInteractDispatch, kRuleInteractAvail}},
+      ResolvedMechanic{"U19", "GrantOnFamDefeatedBy key-item hook", "resolved_with_residual",
+       "NotifyFamDefeatedBySkillItem wrapper 0x144d24ba0 -> 0x144e2f190: null item or dword[item+0x34]==0 returns false; lazily refreshes TSet this+0x370 via 0x144e29da0 when byte[this+0x3c0]==0 or byte[this+0x3c1]!=DemoBuild; scans TSet (element stride 0x18), skips null object, qword[obj+0x80]==0 and unresolved weak object at obj+0x78 (0x144df29e0), matches dword[obj+0x34]==item+0x34 (0x144e2f37c), collects element[0] keys, calls GrantKeyItem 0x144e2e240 for every match with OR accumulate (no short-circuit); native_notify_fam_defeated_by_skill_item and catalog wrapper implemented; catalog GrantOnFamDefeatedBy=9 on KEY_GODDESS_FRAGMENT.",
+       "C08: reflection-name binding +0x34 SkillItemID / +0x2c KeyItemID projection; battle caller DA_SkillItemV2_0009 -> wrapper 0x144d24ba0 wiring pending.",
+       {kRuleKeyGrant}},
+      ResolvedMechanic{"U20", "Level-start key loss and win-count key return timing", "resolved",
+       "GatherReturnKeys 0x144e2b060 target = win_count + (ClearedRound < CurrentRound ? 1 : 0); ReturnKeyItemOnCurrentWin 0x144e35a30 grants and queues +0xe8; TryAdvanceGameLevelOnRoundStart 0x144e35b20 strips KeyItemsLostOnLevelStart; record_level_win implements the target formula, appends key_items_returned_this_win and broadcasts KeyItemReturned.",
+       "None; persistence excludes transient returned keys from saved owned keys.",
+       {kRuleKeyLost, kRuleKeyReturned, kRuleLevel}},
+      ResolvedMechanic{"U21", "Bar talk dialogue lines and localization breadth", "resolved_with_residual",
+       "BarDrinkTalk holds 178 Weight candidates / 356 Dialogue commands / 200 unique BAR_TALK_* keys across 15 languages (DA_LocalizeTextData_BarTalk.json 257369 bytes sha256 73c19b6b63e549d44ec86c9e7e4f4c8c97c6899fe0832f0c9d8399afb6c0e721, 0 empty cells); 12 cases with candidate counts [13,12,27,26,19,15,14,14,13,13,12,0]; Random handler 0x14448f6a0 (rand() & 0x7fff) * 3.05185e-5f; module encodes predicates/counts/prefix.",
+       "C07: hidden CBS_Command_Weight weighted selection over 178 candidates pending; emulate Weight RNG and add vectors.",
+       {kRuleBarTalk}},
+  };
+  return table;
+}
+
+const ResolvedMechanic* find_resolved(std::string_view id) {
+  for (const auto& entry : resolved_mechanics()) {
+    if (entry.id == id) {
+      return &entry;
+    }
+  }
+  return nullptr;
 }
 
 const UnresolvedMechanic* find_unresolved(std::string_view id) {
@@ -1541,6 +1592,34 @@ bool native_can_advance_challenge(const NativeChallengePlayer& player,
   return true;
 }
 
+NativeSetWinCountOutcome native_set_level_win_count(NativeChallengePlayer& player,
+                                                    int new_win_count) {
+  // 0x144e12a30: clamp negative to 0 (0x144e12a36-38); unchanged value hits
+  // the early return at 0x144e12a41 (no write, no +0x1a0 update, no +0x41a
+  // latch/broadcast). Otherwise write +0x274, byte+0x1a0 = (round % 10 == 0)
+  // via the signed magic 0x66666667, then latch +0x41a and broadcast +0xb0.
+  NativeSetWinCountOutcome out;
+  out.win_count = player.win_count;
+  out.current_round = player.current_round;
+  out.level_win_record_1a0 = player.level_win_record_1a0;
+  if (new_win_count < 0) new_win_count = 0;
+  if (player.win_count == new_win_count) {
+    return out;
+  }
+  const int quotient = player.current_round / 10;  // C++ truncates toward zero
+  const bool record_flag = player.current_round == quotient * 10;
+  player.win_count = new_win_count;
+  player.level_win_record_1a0 = record_flag;
+  out.changed = true;
+  out.win_count = player.win_count;
+  out.level_win_record_1a0 = record_flag;
+  if (!player.dirty_41a) {
+    player.dirty_41a = true;
+    out.marked_dirty_41a = true;
+  }
+  return out;
+}
+
 NativeAdvanceRoundsOutcome native_advance_challenge_rounds(NativeChallengePlayer& player,
                                                             const NativeChallengeData* data,
                                                             int rounds, int cost_arg) {
@@ -1554,14 +1633,18 @@ NativeAdvanceRoundsOutcome native_advance_challenge_rounds(NativeChallengePlayer
   //   0x144e13637 cost_arg >= 0; 0x144e1363c coins >= cost_arg
   //   0x144e13647 required_wins > 0
   //   0x144e1364f (int64)(win+1) + (int64)N <= (int64)required_wins
-  // Mutation: coins -= cost_arg; SetLevelWinCount(win+N) at 0x144e12a30
-  // (clamps negative to 0, early-returns if unchanged, writes +0x274 and
-  // record+0x1a0 = (current_round % 10 == 0)); clears +0x1dc dword and +0x1e0
-  // byte; mark/broadcast +0x41a via 0x144e0d290; returns al=1.
+  // Mutation (0x144e13654-0x144e136a3): coins -= cost_arg; broadcast
+  // player+0x40 {old,new} only when coins changed; SetLevelWinCount(win+N)
+  // at 0x144e12a30; clear +0x1dc dword and +0x1e0 byte; call 0x144e0d290
+  // (+0x41a latch / +0xb0 broadcast when still clear); return al=1.
   NativeAdvanceRoundsOutcome out;
+  const bool dirty_before = player.dirty_41a;
   out.coins = player.coins;
+  out.coins_before = player.coins;
   out.win_count = player.win_count;
   out.level = player.level;
+  out.touched_41a = dirty_before ? 1 : 0;
+  out.level_win_record_1a0 = player.level_win_record_1a0;
   if (data == nullptr) {
     out.reason = "no_data";
     return out;
@@ -1618,19 +1701,32 @@ NativeAdvanceRoundsOutcome native_advance_challenge_rounds(NativeChallengePlayer
     out.reason = "exceeds_required_wins";
     return out;
   }
+  const int old_coins = player.coins;
   player.coins -= cost_arg;
-  // SetLevelWinCount(win + rounds) after the gates: clamp negative to 0,
-  // early-return when unchanged, otherwise write +0x274.
-  const long long new_win = static_cast<long long>(player.win_count) +
-                            static_cast<long long>(rounds);
-  player.win_count = new_win < 0 ? 0 : static_cast<int>(new_win);
+  // 0x144e13663-0x144e1367a: broadcast +0x40 {old,new} only if changed.
+  out.broadcast_40_coins = player.coins != old_coins;
+  // 0x144e1367f: lea edx, [edi - 1] where edi = (win+1) + N -> win + N.
+  const int new_win = static_cast<int>(
+      static_cast<long long>(player.win_count) + static_cast<long long>(rounds));
+  const NativeSetWinCountOutcome set_out =
+      native_set_level_win_count(player, new_win);
+  out.set_win_count_changed = set_out.changed;
+  out.level_win_record_1a0 = player.level_win_record_1a0;
+  // 0x144e1368d-0x144e13697: clear +0x1dc dword and +0x1e0 byte.
+  out.cleared_1dc = 0;
+  out.cleared_1e0 = 0;
+  // 0x144e1369e call 0x144e0d290: checks +0x41a and broadcasts +0xb0 byte 1
+  // only when the latch is still clear. SetLevelWinCount (0x144e12a30) already
+  // performs the same latch+broadcast, so across both calls +0xb0 fires exactly
+  // once iff +0x41a was clear before the advance (whether or not the win count
+  // changed).
+  out.broadcast_b0_41a = !dirty_before;
+  if (!player.dirty_41a) player.dirty_41a = true;
   out.ok = true;
   out.reason = "";
   out.coins = player.coins;
   out.win_count = player.win_count;
   out.level = player.level;
-  out.cleared_1dc = 0;
-  out.cleared_1e0 = 0;
   out.touched_41a = 1;
   return out;
 }
@@ -1653,7 +1749,82 @@ NativeChallengePlayer make_native_challenge_player(const SearchState& state) {
   player.level = state.game_level;
   player.win_count = state.level_win_count;
   player.coins = state.coins;
+  player.current_round = state.current_round_index; // progress+0x26c
   return player;
+}
+
+// ---------------------------------------------------------------------------
+// U05 / U11 / U19 native predicates
+// ---------------------------------------------------------------------------
+
+std::optional<std::uint64_t> native_rabbit_has_memo(
+    const std::vector<NativeRabbitMemoEntry>& entries, int rabbit_key) {
+  // 0x144e1a375 tests the query key; a zero key jumps to the next entry for
+  // every element, so a null query never matches.
+  if (rabbit_key == 0) return std::nullopt;
+  for (const auto& entry : entries) {
+    // 0x144e1a37a-0x144e1a386: resolved entry key (+0x14) equals query.
+    if (entry.rabbit != rabbit_key) continue;
+    // 0x144e1a388-0x144e1a38c: byte[entry+0x1c] must be 0.
+    if (entry.flag_1c) continue;
+    // 0x144e1a3b5: yield qword[entry+0x04] through the out slot.
+    return entry.value_4;
+  }
+  return std::nullopt;
+}
+
+bool native_soul_endures_recall(const std::vector<std::string_view>& current_keys) {
+  // 0x144d92950 -> 0x144e2e7e0 HasKeyItem linear scan of the current key
+  // array (+0xc8/+0xd0) for FName KEY_GODDESS_FRAGMENT (0x147939960).
+  for (const auto key : current_keys) {
+    if (key == "KEY_GODDESS_FRAGMENT") return true;
+  }
+  return false;
+}
+
+bool native_has_escape_special_soul(
+    const std::vector<NativeEscapeSpecialSoulEntry>& entries,
+    const std::map<std::uint64_t, int>& acquired_counts) {
+  // 0x144d91b34: count at +0x240 == 0 returns false.
+  if (entries.empty()) return false;
+  // Loop 1 (0x144d91b60-0x144d91bd3): every element must resolve, match the
+  // class descriptor 0x144d063e0 and carry nonzero qword[obj+0x34].
+  for (const auto& entry : entries) {
+    if (!entry.resolved || !entry.class_ok) return false;
+    if (entry.soul_key_34 == 0) return false;
+  }
+  // Loop 2 (0x144d91bf0-0x144d91c3e): every key must satisfy IsSoulAcquired
+  // 0x144e2ea20: map find at +0x78; missing/negative count -> 0; true iff
+  // count > 0. All entries AND.
+  for (const auto& entry : entries) {
+    const auto it = acquired_counts.find(entry.soul_key_34);
+    const int count = it == acquired_counts.end() ? 0 : it->second;
+    if (count <= 0) return false;
+  }
+  return true;
+}
+
+NativeFamDefeatGrantOutcome native_notify_fam_defeated_by_skill_item(
+    int item_id, const std::vector<NativeFamDefeatGrantEntry>& entries,
+    const std::function<bool(std::string_view)>& grant_fn) {
+  NativeFamDefeatGrantOutcome out;
+  // 0x144e2f1a9-0x144e2f1b6: null item or dword[item+0x34] == 0 -> false.
+  if (item_id == 0) return out;
+  // TSet iteration (0x144e2f350-0x144e2f3e4): skip null object, qword[obj+0x80]
+  // == 0 and unresolved weak object; match dword[obj+0x34] to item_id.
+  for (const auto& entry : entries) {
+    if (entry.obj_null || !entry.soft_flag_80 || !entry.resolved) continue;
+    if (entry.resolved_item_id != item_id) continue;
+    out.matched.push_back(entry.key);
+  }
+  // 0x144e2f3fc-0x144e2f42c: call 0x144e2e240 for every matched key in
+  // order and OR-accumulate without short-circuit.
+  for (const auto key : out.matched) {
+    out.calls.push_back(key);
+    const bool granted = grant_fn ? grant_fn(key) : false;
+    if (granted) out.result = true;
+  }
+  return out;
 }
 
 // ---------------------------------------------------------------------------
@@ -2516,6 +2687,48 @@ KeyGrantResult grant_key_item(const Catalog& catalog, SearchState& state,
     }
   }
   return result;
+}
+
+
+bool soul_endures_recall(const SearchState& state) {
+  return native_soul_endures_recall(state.owned_key_items);
+}
+
+bool has_escape_special_soul(const Catalog& catalog, const SearchState& state) {
+  // Project DA_MainGameRule.EscapeSpecialSouls (catalog.main.escape_special_soul_ids)
+  // onto native_has_escape_special_soul: each listed catalog soul is one
+  // +0x238 entry; a missing catalog soul models an unresolved object.
+  std::vector<NativeEscapeSpecialSoulEntry> entries;
+  std::map<std::uint64_t, int> acquired;
+  std::uint64_t key = 0;
+  for (const auto soul_id : catalog.main.escape_special_soul_ids) {
+    ++key;
+    NativeEscapeSpecialSoulEntry entry;
+    const SoulDef* soul = catalog.find_soul(soul_id);
+    entry.resolved = soul != nullptr;
+    entry.class_ok = soul != nullptr;
+    entry.soul_key_34 = soul != nullptr ? key : 0;
+    entries.push_back(entry);
+    if (soul != nullptr) acquired[key] = state.acquired_soul_count(soul_id);
+  }
+  return native_has_escape_special_soul(entries, acquired);
+}
+
+NativeFamDefeatGrantOutcome notify_fam_defeated_by_skill_item(
+    const Catalog& catalog, SearchState& state, int item_id) {
+  std::vector<NativeFamDefeatGrantEntry> entries;
+  for (const auto& item : catalog.key_items) {
+    if (item.grant_on_fam_defeated_by_skill == 0) continue;
+    NativeFamDefeatGrantEntry entry;
+    entry.key = item.key_item_id;
+    entry.resolved_item_id = item.grant_on_fam_defeated_by_skill;
+    entries.push_back(entry);
+  }
+  return native_notify_fam_defeated_by_skill_item(
+      item_id, entries,
+      [&](std::string_view key) {
+        return grant_key_item(catalog, state, key).granted;
+      });
 }
 
 AcquireSoulResult acquire_soul(const Catalog& catalog, SearchState& state,

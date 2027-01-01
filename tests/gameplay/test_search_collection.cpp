@@ -174,11 +174,17 @@ DG_TEST(catalog_defaults_and_lookups) {
 }
 
 DG_TEST(unresolved_mechanics_table) {
+    // Reclassified: unresolved_mechanics() keeps only the 10 slots that still
+    // carry an open residual blocker. The full 21-slot U01-U21 ledger lives in
+    // resolved_mechanics(); "resolved" slots are absent from unresolved, while
+    // "resolved_with_residual" slots remain in both (with the exact residual).
+    const std::vector<std::string_view> expected_residual = {
+        "U01", "U02", "U05", "U07", "U08", "U11", "U12", "U18", "U19", "U21"};
     const auto& unresolved = unresolved_mechanics();
-    DG_CHECK_EQ(unresolved.size(), static_cast<std::size_t>(21));
+    DG_CHECK_EQ(unresolved.size(), expected_residual.size());
     for (std::size_t i = 0; i < unresolved.size(); ++i) {
         const auto& item = unresolved[i];
-        DG_CHECK_EQ(item.id, "U" + std::string(i + 1 < 10 ? "0" : "") + std::to_string(i + 1));
+        if (i < expected_residual.size()) DG_CHECK_EQ(item.id, expected_residual[i]);
         DG_CHECK(!item.title.empty());
         DG_CHECK(!item.unknown.empty());
         DG_CHECK(!item.handling.empty());
@@ -188,12 +194,58 @@ DG_TEST(unresolved_mechanics_table) {
         for (const auto rule : item.rule_ids) {
             DG_CHECK(find_evidence(rule) != nullptr);
         }
+        const ResolvedMechanic* resolved = find_resolved(item.id);
+        DG_CHECK(resolved != nullptr);
+        if (resolved != nullptr) {
+            DG_CHECK_EQ(resolved->status, "resolved_with_residual");
+            DG_CHECK_EQ(resolved->title, item.title);
+            DG_CHECK(!resolved->evidence.empty());
+            DG_CHECK(!resolved->residual.empty());
+        }
     }
     DG_CHECK(find_unresolved("U00") == nullptr);
     DG_CHECK(find_unresolved("U22") == nullptr);
-    DG_CHECK(find_unresolved("U10") != nullptr);
-    DG_CHECK_EQ(find_unresolved("U10")->title,
+    DG_CHECK(find_unresolved("U10") == nullptr);  // resolved -> ledger only
+    DG_CHECK(find_unresolved("U03") == nullptr);
+    DG_CHECK(find_unresolved("U04") == nullptr);
+    DG_CHECK(find_unresolved("U17") == nullptr);
+
+    const auto& resolved = resolved_mechanics();
+    DG_CHECK_EQ(resolved.size(), static_cast<std::size_t>(21));
+    std::size_t fully_resolved = 0;
+    std::size_t with_residual = 0;
+    for (std::size_t i = 0; i < resolved.size(); ++i) {
+        const auto& item = resolved[i];
+        DG_CHECK_EQ(item.id, "U" + std::string(i + 1 < 10 ? "0" : "") + std::to_string(i + 1));
+        DG_CHECK(!item.title.empty());
+        DG_CHECK(!item.evidence.empty());
+        DG_CHECK(!item.residual.empty());
+        DG_CHECK(!item.rule_ids.empty());
+        DG_CHECK(find_resolved(item.id) == &item);
+        for (const auto rule : item.rule_ids) {
+            DG_CHECK(find_evidence(rule) != nullptr);
+        }
+        if (item.status == "resolved") {
+            ++fully_resolved;
+            DG_CHECK(find_unresolved(item.id) == nullptr);
+        } else {
+            DG_CHECK_EQ(item.status, "resolved_with_residual");
+            ++with_residual;
+            DG_CHECK(find_unresolved(item.id) != nullptr);
+        }
+    }
+    DG_CHECK_EQ(fully_resolved, static_cast<std::size_t>(11));
+    DG_CHECK_EQ(with_residual, static_cast<std::size_t>(10));
+    DG_CHECK(find_resolved("U00") == nullptr);
+    DG_CHECK(find_resolved("U22") == nullptr);
+    DG_CHECK(find_resolved("U10") != nullptr);
+    DG_CHECK_EQ(find_resolved("U10")->title,
                 "Challenge skip/advance rounds, coin costs, and gates");
+    DG_CHECK_EQ(find_resolved("U10")->status, "resolved");
+    DG_CHECK(find_resolved("U17") != nullptr);
+    if (find_resolved("U17") != nullptr) {
+        DG_CHECK(find_resolved("U17")->residual.find("C03") != std::string_view::npos);
+    }
     DG_CHECK_EQ(std::string_view(confidence_name(Confidence::Confirmed)), "Confirmed");
     DG_CHECK_EQ(std::string_view(confidence_name(Confidence::Blocked)), "Blocked");
     DG_CHECK_EQ(std::string_view(soul_category_name(SoulCategory::Special)), "Special");
