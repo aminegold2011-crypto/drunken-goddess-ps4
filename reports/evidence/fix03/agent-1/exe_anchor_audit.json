@@ -1,0 +1,176 @@
+{
+  "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "exe_bytes": 151393064,
+  "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "checks_total": 21,
+  "checks_passed": 21,
+  "checks": [
+    {
+      "check": "image_base",
+      "ok": true,
+      "detail": "0x140000000"
+    },
+    {
+      "check": "sha256",
+      "ok": true,
+      "detail": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    },
+    {
+      "check": "0x144e07f57_bytes",
+      "ok": true,
+      "detail": "ff15b3a9ae01"
+    },
+    {
+      "check": "rip_target_iat",
+      "ok": true,
+      "detail": "0x1468f2910"
+    },
+    {
+      "check": "iat_import_is_finite",
+      "ok": true,
+      "detail": {
+        "dll": "api-ms-win-crt-math-l1-1-0.dll",
+        "name": "_finite",
+        "ordinal": null,
+        "iat": "0x1468f2910"
+      }
+    },
+    {
+      "check": "fallback_1.0f",
+      "ok": true,
+      "detail": {
+        "hex": "0000803f",
+        "float": 1.0
+      }
+    },
+    {
+      "check": "_finite_+inf",
+      "ok": true,
+      "detail": {
+        "value": "inf",
+        "finite_ret": 0,
+        "expected": 0
+      }
+    },
+    {
+      "check": "_finite_-inf",
+      "ok": true,
+      "detail": {
+        "value": "-inf",
+        "finite_ret": 0,
+        "expected": 0
+      }
+    },
+    {
+      "check": "_finite_nan",
+      "ok": true,
+      "detail": {
+        "value": "nan",
+        "finite_ret": 0,
+        "expected": 0
+      }
+    },
+    {
+      "check": "_finite_1.0",
+      "ok": true,
+      "detail": {
+        "value": "1.0",
+        "finite_ret": 1,
+        "expected": 1
+      }
+    },
+    {
+      "check": "_finite_-0.0",
+      "ok": true,
+      "detail": {
+        "value": "-0.0",
+        "finite_ret": 1,
+        "expected": 1
+      }
+    },
+    {
+      "check": "_finite_0.0",
+      "ok": true,
+      "detail": {
+        "value": "0.0",
+        "finite_ret": 1,
+        "expected": 1
+      }
+    },
+    {
+      "check": "_finite_1.5",
+      "ok": true,
+      "detail": {
+        "value": "1.5",
+        "finite_ret": 1,
+        "expected": 1
+      }
+    },
+    {
+      "check": "_finite_-1.5",
+      "ok": true,
+      "detail": {
+        "value": "-1.5",
+        "finite_ret": 1,
+        "expected": 1
+      }
+    },
+    {
+      "check": "_finite_1e-45f32",
+      "ok": true,
+      "detail": {
+        "value": "1.401298464324817e-45",
+        "finite_ret": 1,
+        "expected": 1
+      }
+    },
+    {
+      "check": "eff_call_executed_unpatched",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "eff_test_je",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "eff_comiss_jae",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "M5_0x144e128c6_mov_r8d_1",
+      "ok": true,
+      "detail": [
+        {
+          "va": "0x144e128c6",
+          "bytes": "41b801000000",
+          "text": "mov r8d, 1"
+        }
+      ]
+    },
+    {
+      "check": "M5_wrapper_0x144e12810_mov_r8b_1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "M6_0x144deceb6_cmp_byte_rsi_0x48_0",
+      "ok": true,
+      "detail": [
+        {
+          "va": "0x144deceb6",
+          "bytes": "807e4800",
+          "text": "cmp byte ptr [rsi + 0x48], 0"
+        }
+      ]
+    }
+  ],
+  "disasm": {
+    "effective_total_xp_0x144e07f00": "0x144e07f00: 48895c2408: mov qword ptr [rsp + 8], rbx\n0x144e07f05: 4889742410: mov qword ptr [rsp + 0x10], rsi\n0x144e07f0a: 57: push rdi\n0x144e07f0b: 4883ec30: sub rsp, 0x30\n0x144e07f0f: 0f29742420: movaps xmmword ptr [rsp + 0x20], xmm6\n0x144e07f14: 488bf9: mov rdi, rcx\n0x144e07f17: 0fb6da: movzx ebx, dl\n0x144e07f1a: e8618767ff: call 0x144480680\n0x144e07f1f: 33f6: xor esi, esi\n0x144e07f21: 8bd3: mov edx, ebx\n0x144e07f23: 84c0: test al, al\n0x144e07f25: 0f45d6: cmovne edx, esi\n0x144e07f28: 80fa01: cmp dl, 1\n0x144e07f2b: 7512: jne 0x144e07f3f\n0x144e07f2d: 488b87d0020000: mov rax, qword ptr [rdi + 0x2d0]\n0x144e07f34: 4885c0: test rax, rax\n0x144e07f37: 7406: je 0x144e07f3f\n0x144e07f39: 4883c040: add rax, 0x40\n0x144e07f3d: eb05: jmp 0x144e07f44\n0x144e07f3f: e87ce2fdff: call 0x144de61c0\n0x144e07f44: 8b9f50020000: mov ebx, dword ptr [rdi + 0x250]\n0x144e07f4a: 85db: test ebx, ebx\n0x144e07f4c: f30f107044: movss xmm6, dword ptr [rax + 0x44]\n0x144e07f51: 0f5ac6: cvtps2pd xmm0, xmm6\n0x144e07f54: 0f48de: cmovs ebx, esi\n0x144e07f57: ff15b3a9ae01: call qword ptr [rip + 0x1aea9b3]\n0x144e07f5d: 85c0: test eax, eax\n0x144e07f5f: 7408: je 0x144e07f69\n0x144e07f61: 0f57c0: xorps xmm0, xmm0\n0x144e07f64: 0f2ff0: comiss xmm6, xmm0\n0x144e07f67: 7308: jae 0x144e07f71\n0x144e07f69: f30f1035c7e3b101: movss xmm6, dword ptr [rip + 0x1b1e3c7]\n0x144e07f71: 488b742448: mov rsi, qword ptr [rsp + 0x48]\n0x144e07f76: 0f57d2: xorps xmm2, xmm2\n0x144e07f79: f20f2ad3: cvtsi2sd xmm2, ebx\n0x144e07f7d: 488b5c2440: mov rbx, qword ptr [rsp + 0x40]\n0x144e07f82: 0f5ac6: cvtps2pd xmm0, xmm6\n0x144e07f85: 0f28742420: movaps xmm6, xmmword ptr [rsp + 0x20]\n0x144e07f8a: f20f59d0: mulsd xmm2, xmm0\n0x144e07f8e: 0f57c0: xorps xmm0, xmm0\n0x144e07f91: 660f3a09da01: roundpd xmm3, xmm2, 1\n0x144e07f97: f20f5d1df121b501: minsd xmm3, qword ptr [rip + 0x1b521f1]\n0x144e07f9f: f20f5fd8: maxsd xmm3, xmm0\n0x144e07fa3: f20f2cc3: cvttsd2si eax, xmm3\n0x144e07fa7: 4883c430: add rsp, 0x30\n0x144e07fab: 5f: pop rdi\n0x144e07fac: c3: ret\n0x144e07fad: cc: int3\n0x144e07fae: cc: int3\n0x144e07faf: cc: int3",
+    "coin_helper_0x144e12890": "0x144e12890: 488bcb: mov rcx, rbx\n0x144e12893: 48896c2450: mov qword ptr [rsp + 0x50], rbp\n0x144e12898: e8132f0ffe: call 0x142f057b0\n0x144e1289d: 488bc8: mov rcx, rax\n0x144e128a0: e81b76fdff: call 0x144de9ec0\n0x144e128a5: 488be8: mov rbp, rax\n0x144e128a8: 4885c0: test rax, rax\n0x144e128ab: 7454: je 0x144e12901\n0x144e128ad: 85f6: test esi, esi\n0x144e128af: 7e26: jle 0x144e128d7\n0x144e128b1: 85ff: test edi, edi\n0x144e128b3: 7522: jne 0x144e128d7\n0x144e128b5: 488d151ca3b202: lea rdx, [rip + 0x2b2a31c]\n0x144e128bc: 488d4c2440: lea rcx, [rsp + 0x40]\n0x144e128c1: e85a1e4ffc: call 0x141304720\n0x144e128c6: 41b801000000: mov r8d, 1\n0x144e128cc: 488bcd: mov rcx, rbp\n0x144e128cf: 488b10: mov rdx, qword ptr [rax]\n0x144e128d2: e80975fcff: call 0x144dd9de0\n0x144e128d7: 4584f6: test r14b, r14b\n0x144e128da: 7425: je 0x144e12901\n0x144e128dc: 3bfe: cmp edi, esi\n0x144e128de: 7e21: jle 0x144e12901\n0x144e128e0: 488d1509a3b202: lea rdx, [rip + 0x2b2a309]\n0x144e128e7: 488d4c2440: lea rcx, [rsp + 0x40]",
+    "set_coin_wrapper_0x144e12810": "0x144e12810: 41b001: mov r8b, 1\n0x144e12813: e908000000: jmp 0x144e12820\n0x144e12818: cc: int3\n0x144e12819: cc: int3\n0x144e1281a: cc: int3\n0x144e1281b: cc: int3\n0x144e1281c: cc: int3\n0x144e1281d: cc: int3\n0x144e1281e: cc: int3\n0x144e1281f: cc: int3\n0x144e12820: 48895c2420: mov qword ptr [rsp + 0x20], rbx\n0x144e12825: 56: push rsi\n0x144e12826: 57: push rdi\n0x144e12827: 4156: push r14\n0x144e12829: 4883ec20: sub rsp, 0x20\n0x144e1282d: 488b81d0020000: mov rax, qword ptr [rcx + 0x2d0]\n0x144e12834: 450fb6f0: movzx r14d, r8b\n0x144e12838: 488bd9: mov rbx, rcx\n0x144e1283b: 4885c0: test rax, rax\n0x144e1283e: 7408: je 0x144e12848",
+    "calc_drink_deck_bonus_0x144dece0_excerpt": "0x144dece81: mov dword ptr [rbp - 0x34], 0x80\n0x144dece88: mov dword ptr [rbp - 0x30], 0xffffffff\n0x144dece8f: mov dword ptr [rbp - 0x2c], edx\n0x144dece92: mov qword ptr [rbp - 0x20], r11\n0x144dece96: mov dword ptr [rbp - 0x18], r11d\n0x144dece9a: cmp r14, r12\n0x144dece9d: je 0x144decfa5\n0x144decea3: mov rsi, qword ptr [r14]\n0x144decea6: test rsi, rsi\n0x144decea9: je 0x144decf86\n0x144deceaf: mov eax, dword ptr [rsi + 0x4c]\n0x144deceb2: add dword ptr [r13], eax\n0x144deceb6: cmp byte ptr [rsi + 0x48], 0\n0x144deceba: je 0x144decebf\n0x144decebc: inc dword ptr [r15]\n0x144decebf: mov edi, dword ptr [rsi + 0x4c]\n0x144decec2: cmp ecx, edx\n0x144decec4: je 0x144decefd\n0x144decec6: test r9, r9\n0x144decec9: lea rdx, [rbp - 0x28]\n0x144dececd: lea ecx, [r11 - 1]\n0x144deced1: cmovne rdx, r9\n0x144deced5: and rcx, rdi\n0x144deced8: mov eax, dword ptr [rdx + rcx*4]\n0x144decedb: cmp eax, -1\n0x144decede: je 0x144decefd\n0x144decee0: movsxd rcx, eax\n0x144decee3: shl rcx, 4\n0x144decee7: add rcx, r8\n0x144deceea: cmp dword ptr [rcx], edi\n0x144deceec: je 0x144decef8\n0x144deceee: mov eax, dword ptr [rcx + 8]\n0x144decef1: cmp eax, -1\n0x144decef4: jne 0x144decee0\n0x144decef6: jmp 0x144decefd\n0x144decef8: test rcx, rcx\n0x144decefb: jne 0x144decf71\n0x144decefd: lea rdx, [rsp + 0x38]"
+  }
+}

@@ -1,0 +1,15 @@
+== C++ tests on agent-37/fix03 8a4bf131 (build: C:\dgps4-a1\work\build-fix03) ==
+scoring recovered conformance vectors: 476/476 matched (0 failed)
+scoring recovered Overkill NaN/SSE behavior checks: 19/19 passed
+Summary: 17/17 tests passed, 0 failed checks
+Summary: 8/8 tests passed, 0 failed checks
+Summary: 2/2 tests passed, 0 failed checks
+Summary: 2/2 tests passed, 0 failed checks
+== conformance harness (p07 476 + extra 72) ==
+[harness] exec: C:\dgps4-a1\work\build-fix03\bin\dg_p16_agent5_scoring_conformance.exe --vectors C:\dgps4-a1\work\fix03-verify\analysis\gameplay\scoring_vectors.json --extra-vectors analysis\gameplay\p16_agent5_extra_vectors.json
+[harness] exit=0 records=548 parse_errors=0
+[compare:p07_476] total=476 passed=476 failed=0 missing=0 extra=0 float_near_miss=0
+[compare:p07_476] PASS 476/476 exact expected conformance
+[compare:extra] total=72 passed=72 failed=0 missing=0 extra=0 float_near_miss=0
+[compare:extra] PASS 72/72 exact expected conformance
+[result] PASS
