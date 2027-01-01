@@ -1,0 +1,45 @@
+Running 11 scoring_ui tests
+[ RUN  ] catalog_and_binder_load
+[  OK  ] catalog_and_binder_load
+[ RUN  ] runtime_overrides_and_dynamic_template_children
+[  OK  ] runtime_overrides_and_dynamic_template_children
+[ RUN  ] difficulty_select_normal_and_hard
+  [hash] WB_DifficultySelect default = 0x878ACE2BFE30C091 (nodes=104 solid=2 texture=0 unresolved=23 text_blocks=24 text_quads=153 focus=0)
+  [hash] WB_DifficultySelect normal = 0xBE19C7F985A2B44D (nodes=103 solid=2 texture=0 unresolved=21 text_blocks=24 text_quads=290 focus=0)
+  [hash] WB_DifficultySelect hard = 0xA58C3DA59EF9DA54 (nodes=103 solid=2 texture=0 unresolved=21 text_blocks=24 text_quads=290 focus=0)
+[  OK  ] difficulty_select_normal_and_hard
+[ RUN  ] difficulty_select_preview_hook_and_language
+[  OK  ] difficulty_select_preview_hook_and_language
+[ RUN  ] game_over_growth_and_choice
+  [hash] WB_GameOver default = 0x80EDDBF0C4E62B55 (nodes=29 solid=2 texture=0 unresolved=6 text_blocks=8 text_quads=20 focus=0)
+  [hash] WB_GameOver level-up = 0x6AA09A0BCD6F93E5 (nodes=61 solid=2 texture=0 unresolved=12 text_blocks=18 text_quads=90 focus=0)
+  [hash] WB_Choise bound = 0xAF03E1F122836968 (nodes=33 solid=0 texture=0 unresolved=6 text_blocks=3 text_quads=26 focus=0)
+[  OK  ] game_over_growth_and_choice
+[ RUN  ] game_over_challenge_only_and_status_row_hidden_rule
+  [hash] WB_GameOver default (challenge test) = 0x80EDDBF0C4E62B55 (nodes=29 solid=2 texture=0 unresolved=6 text_blocks=8 text_quads=20 focus=0)
+  [hash] WB_GameOver challenge-only = 0x2DE9E9126CCB8B25 (nodes=3 solid=1 texture=0 unresolved=1 text_blocks=0 text_quads=0 focus=0)
+[  OK  ] game_over_challenge_only_and_status_row_hidden_rule
+[ RUN  ] ending_bindings_normal_full_and_invalid
+  [hash] WB_Ending default = 0x2547ED09DBEDA888 (nodes=12 solid=1 texture=0 unresolved=2 text_blocks=2 text_quads=15 focus=0)
+  [hash] WB_Ending ending 1 normal = 0xAF1AEFF6B1CE6618 (nodes=12 solid=1 texture=0 unresolved=2 text_blocks=3 text_quads=48 focus=0)
+  [hash] WB_Ending ending 10 full = 0x1919E588F67E5D72 (nodes=14 solid=3 texture=0 unresolved=2 text_blocks=4 text_quads=84 focus=0)
+[  OK  ] ending_bindings_normal_full_and_invalid
+[ RUN  ] deck_bonus_bindings_and_u09_hook
+  [hash] WB_MainGame_DrinkDeckBonus default = 0xECD423937C34716C (nodes=25 solid=0 texture=0 unresolved=4 text_blocks=2 text_quads=17 focus=0)
+  [hash] WB_MainGame_DrinkDeckBonus recovered U09 = 0x04C2ABDCE5D288AE (nodes=25 solid=0 texture=0 unresolved=4 text_blocks=5 text_quads=56 focus=0)
+  [hash] WB_MainGame_DrinkDeckBonus U09 = 0xBACF4D05C8E46E50 (nodes=25 solid=0 texture=0 unresolved=4 text_blocks=5 text_quads=56 focus=0)
+[  OK  ] deck_bonus_bindings_and_u09_hook
+[ RUN  ] coin_widget_and_animator_flow
+  [hash] WB_Coin default = 0x45F18E6A568D4751 (nodes=7 solid=0 texture=0 unresolved=2 text_blocks=1 text_quads=3 focus=0)
+  [hash] WB_Coin gain start = 0x9B9CD62BFB2B8E2E (nodes=8 solid=0 texture=0 unresolved=2 text_blocks=2 text_quads=6 focus=0)
+  [hash] WB_Coin gain done = 0x2C81C6332599309E (nodes=8 solid=0 texture=0 unresolved=2 text_blocks=2 text_quads=6 focus=0)
+  [hash] WB_Coin lose start = 0xBC30655B88353BB1 (nodes=8 solid=0 texture=0 unresolved=2 text_blocks=2 text_quads=6 focus=0)
+[  OK  ] coin_widget_and_animator_flow
+[ RUN  ] board_score_bindings_and_count_steps
+  [hash] WB_MainGame_Board_Score default = 0xA34F60C75083BCDA (nodes=6 solid=0 texture=0 unresolved=1 text_blocks=3 text_quads=7 focus=0)
+  [hash] WB_MainGame_Board_Score up = 0xC90A7FEDB16B639B (nodes=6 solid=0 texture=0 unresolved=1 text_blocks=3 text_quads=9 focus=0)
+  [hash] WB_MainGame_Board_Score down = 0x4747563ABBB0B2B9 (nodes=6 solid=0 texture=0 unresolved=1 text_blocks=3 text_quads=8 focus=0)
+[  OK  ] board_score_bindings_and_count_steps
+[ RUN  ] overkill_is_data_only_because_widget_tree_is_empty
+[  OK  ] overkill_is_data_only_because_widget_tree_is_empty
+Summary: 11/11 tests passed, 0 failed checks
