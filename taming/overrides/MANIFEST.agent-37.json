@@ -1,0 +1,111 @@
+{
+  "task": "tam11",
+  "agent": 37,
+  "role": "helper",
+  "branch": "agent-37/help-tam11",
+  "base_main": "c51e21314b54c6527e39877aeffbe926511fe54d",
+  "date_utc": "2027-01-01",
+  "reference_dll": {
+    "name": "Assembly-CSharp.dll",
+    "bytes": 3724800,
+    "sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+    "note": "Cpp2IL-recovered managed DLL used for ilspycmd -il and decompilation; original binary not committed."
+  },
+  "compiler": {
+    "csc": "C:\\Program Files\\dotnet\\sdk\\9.0.321\\Roslyn\\bincore\\csc.dll",
+    "csc_version": "4.14.0-3.26064.1 (450493a9)",
+    "dotnet_sdk_default": "11.0.101",
+    "source_files": 388,
+    "references": 167,
+    "refs_dir": "C:\\taming\\unityrefs\\refs2 (166 Unity 6000.0.85f1/netstandard/plugin DLLs) + System.Runtime.CompilerServices.Unsafe.dll"
+  },
+  "helper_overrides": [
+    {
+      "rel": "GambleRoulette.cs",
+      "repo_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/GambleRoulette.cs",
+      "helper_copy": "taming/tam11/helpers/agent-37/Assets/Scripts/Assembly-CSharp/GambleRoulette.cs",
+      "bytes": 5052,
+      "sha256": "5eb019cfd7f51ed44b9d95fd0c61e31ed86eb5cf88b67d6ee3180595b00a83b8",
+      "baseline_errors": 2,
+      "baseline_markers": 20,
+      "after_errors": 0,
+      "after_markers": 0,
+      "recovered_il": [
+        ".ctor defaults RVA 0x607d0: fadeDuration 0.25, spinDuration 2.8, sweeps 4, resultHoldDuration 1.1",
+        "Awake 0x603c0; Roll factory 0x60430; PickStop 0x60480; SetNeedle 0x60670; Fade factory 0x606ec; SetText 0x60748",
+        "Fade.<MoveNext> 0x1c2bb0; PickStop success margin max(0.02, (zoneMax-zoneMin)*0.25) and failure ranges recovered",
+        "localization keys: undress_gamble_title, undress_gamble_chance, undress_gamble_success, undress_gamble_fail"
+      ],
+      "hypotheses": [
+        "Roll.<MoveNext> RVA 0x1c2ec8 (101 bytes) is an unresolved indirect jump; the coroutine body is reconstructed from recovered fields target/distance/t, five yield states, timing fields and text keys; explicitly marked HYPOTHESIS in file header and Roll().",
+        "SetNeedle: recovered IL loads one uninitialized Vector2 local for all three setters; anchors (x, 0.5f) and anchoredPosition Vector2.zero are restored from scene Needle RectTransform state; marked HYPOTHESIS in method."
+      ]
+    },
+    {
+      "rel": "LockerMiniGame/LockerHotspot.cs",
+      "repo_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerHotspot.cs",
+      "helper_copy": "taming/tam11/helpers/agent-37/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerHotspot.cs",
+      "bytes": 1465,
+      "sha256": "cbbec6b15d00e7f492fe26c9793cb58bb6692a1b6816d9b8102cd100be8b902c",
+      "baseline_errors": 0,
+      "baseline_markers": 0,
+      "after_errors": 0,
+      "after_markers": 0,
+      "recovered_il": [
+        "OnPointerEnter RVA 0x138580: owner null check; Locker1 -> SetVisible(locker1Hover, _state == 2); Vent -> SetVisible(ventHover, _state == 3); Outside no-op",
+        "OnPointerExit RVA 0x138680: owner null check; Locker1/Vent -> SetVisible(hover, false)",
+        "OnPointerClick RVA 0x138740: left button only; Outside -> Close; Vent (2) when _state == 3 -> StopAllCoroutines + StartCoroutine(EnterMinigameRoutine); else (Locker1=1) when _state == 2 -> StopAllCoroutines + StartCoroutine(Cut1To2Routine); lost ctor operand at 0x1803F2F90"
+      ],
+      "hypotheses": [],
+      "standalone_note": "Delegates to public LockerCutscene.OnHotspotHover(kind, enter) and OnHotspotClick(kind), which contain the same IL branches and are public in both the combined baseline LockerCutscene and owner agent-18 LockerCutscene override. Removes direct dependency on LockerCutscene._state/State/SetVisible and nested private iterator classes. On the combined baseline tree this file was already 0 errors/0 markers (because that tree had a prior public-member LockerCutscene), so tree-level baseline counts do not drop from this file; the improvement is the removal of the standalone coupling."
+    }
+  ],
+  "owner_overrides_audited": {
+    "branch": "agent-18/tam11",
+    "tip": "bcb6b6e8f5770950e2f1604b70a86df5d3367e5f",
+    "prior_tip_checked": "a56b9825221ae0dbe15f98cfaafd57168b63d54e",
+    "note": "LockerCutscene.cs and TouchMenuBuilder.cs are byte-identical at a56b982 and bcb6b6e8; HeartGauge.cs and StatusHeartsUI.cs were updated at bcb6b6e8 to adopt private shownValue + public ShownValue and evidence comments, so the latest tip was recompiled and re-audited.",
+    "files": [
+      {
+        "rel": "LockerMiniGame/LockerCutscene.cs",
+        "bytes": 22629,
+        "sha256": "243c176dc81cbf41774eccc55211b53efc0490925228dc6fce6a3936bca74e50",
+        "baseline_errors": 32,
+        "baseline_markers": 127,
+        "after_errors": 0,
+        "after_markers": 0,
+        "verdict": "PASS with documented hypotheses: IL methods match; OpenRoutine home/offset reconstruction is HYPOTHESIS (IL lost Vector2 static operand and call @1803B2060) and ClearedRoutine is explicitly HYPOTHESIS (IL 0x210c0c indirect jump); defensive null guards in ResetVisuals/EnterMinigameRoutine/OpenRoutine are safe deltas."
+      },
+      {
+        "rel": "Reception/UI/HeartGauge.cs",
+        "bytes": 3327,
+        "sha256": "9558028946052556b35d62cb6bdf8edb0a043d04a2d05150808937db46bdceb0",
+        "baseline_errors": 1,
+        "baseline_markers": 12,
+        "after_errors": 0,
+        "after_markers": 0,
+        "verdict": "PASS: field/ctor defaults, SetValue initial/early-return paths, tween kill, numberTweened, DOTween Ease 6=OutQuad (duration 5), setter closure and OnDestroy match IL; private shownValue + ShownValue (getter RVA 0xd8558) match metadata; Mathf.Approximately at unresolved @180433350 is labelled HYPOTHESIS."
+      },
+      {
+        "rel": "Reception/UI/StatusHeartsUI.cs",
+        "bytes": 6871,
+        "sha256": "e2ec6b83191468886b0e5d2a768c9726e8a235b147ce938e4655db0b4db97862",
+        "baseline_errors": 0,
+        "baseline_markers": 40,
+        "after_errors": 0,
+        "after_markers": 0,
+        "verdict": "PASS: Update (0xdbafc), CheckDemoCap (0xdc5b4), CheckExpFull (0xdc6ec), CheckLevelUp (0xdc8a0) present and mapped; formatters Lv.{0}, {0}%, 0%/100%/{0:F1}% match; tweenNumber=true is evidence-backed from uninitialized ldloc 19 at three SetValue sites, default true param and 99.95 ShownValue gates; reads ShownValue. Inferred Mathf.RoundToInt at @1803EDE40 documented."
+      },
+      {
+        "rel": "Reception/Controllers/TouchMenuBuilder.cs",
+        "bytes": 3388,
+        "sha256": "ed12e1020a5178282362a256f5efdf7a7b3831e681bd31130dd6731fb914155d",
+        "baseline_errors": 2,
+        "baseline_markers": 8,
+        "after_errors": 0,
+        "after_markers": 0,
+        "verdict": "PASS with documented limitation: AddDildoMenu, AddVibeMenu, AddById, IsTopExposed match IL. Build IL is truncated (0x97 bytes, four invalid jump targets 0x1804882CF/0x1804885D5/0x18048853B/0x1804882C5, sentinel tail 6442450944); owner Build composition is explicitly documented in NOTE (tam11) as reconstruction, not recovered IL. No placeholder or fake pass."
+      }
+    ]
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "task": "tam11",
+  "agent": 37,
+  "role": "helper",
+  "branch": "agent-37/help-tam11",
+  "reference_dll_sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+  "compiler": "Roslyn csc 4.14.0-3.26064.1 (450493a9) via dotnet; 388 sources; 167 refs",
+  "base_tree": "C:\\taming\\combined (388-file harness tree; tam02 overrides + wip_partial)",
+  "commands": [
+    "python C:\\taming\\tools\\check.py --name a37two --map \"GambleRoulette.cs=<repo>/taming/overrides/.../GambleRoulette.cs\" --map \"LockerMiniGame/LockerHotspot.cs=<repo>/taming/overrides/.../LockerMiniGame/LockerHotspot.cs\"",
+    "python C:\\taming\\tools\\check.py --name a37six --map <same two> --map <owner agent-18 4 files at bcb6b6e8>",
+    "python C:\\taming\\tools\\check.py --name a18four --map <owner agent-18 4 files at bcb6b6e8>"
+  ],
+  "scenarios": {
+    "baseline": {
+      "rc": 1,
+      "sources": 388,
+      "refs": 167,
+      "errors": 13968,
+      "files_with_errors": 139,
+      "files_zero_error": 249,
+      "files_zero_error_zero_markers": 226
+    },
+    "owner4_bcb6b6e8": {
+      "rc": 1,
+      "sources": 388,
+      "refs": 167,
+      "errors": 13933,
+      "files_with_errors": 136,
+      "files_zero_error": 252,
+      "files_zero_error_zero_markers": 230
+    },
+    "helper2_a37two": {
+      "rc": 1,
+      "sources": 388,
+      "refs": 167,
+      "errors": 13966,
+      "files_with_errors": 138,
+      "files_zero_error": 250,
+      "files_zero_error_zero_markers": 227
+    },
+    "combined6_a37six": {
+      "rc": 1,
+      "sources": 388,
+      "refs": 167,
+      "errors": 13931,
+      "files_with_errors": 135,
+      "files_zero_error": 253,
+      "files_zero_error_zero_markers": 231
+    }
+  },
+  "per_target": {
+    "GambleRoulette.cs": {
+      "baseline_errors": 2,
+      "baseline_markers": 20,
+      "owner4_errors": 2,
+      "owner4_markers": 20,
+      "helper2_errors": 0,
+      "helper2_markers": 0,
+      "combined6_errors": 0,
+      "combined6_markers": 0
+    },
+    "LockerMiniGame/LockerHotspot.cs": {
+      "baseline_errors": 0,
+      "baseline_markers": 0,
+      "owner4_errors": 0,
+      "owner4_markers": 0,
+      "helper2_errors": 0,
+      "helper2_markers": 0,
+      "combined6_errors": 0,
+      "combined6_markers": 0
+    },
+    "LockerMiniGame/LockerCutscene.cs": {
+      "baseline_errors": 32,
+      "baseline_markers": 127,
+      "owner4_errors": 0,
+      "owner4_markers": 0,
+      "helper2_errors": 32,
+      "helper2_markers": 127,
+      "combined6_errors": 0,
+      "combined6_markers": 0
+    },
+    "Reception/Controllers/TouchMenuBuilder.cs": {
+      "baseline_errors": 2,
+      "baseline_markers": 8,
+      "owner4_errors": 0,
+      "owner4_markers": 0,
+      "helper2_errors": 2,
+      "helper2_markers": 8,
+      "combined6_errors": 0,
+      "combined6_markers": 0
+    },
+    "Reception/UI/HeartGauge.cs": {
+      "baseline_errors": 1,
+      "baseline_markers": 12,
+      "owner4_errors": 0,
+      "owner4_markers": 0,
+      "helper2_errors": 1,
+      "helper2_markers": 12,
+      "combined6_errors": 0,
+      "combined6_markers": 0
+    },
+    "Reception/UI/StatusHeartsUI.cs": {
+      "baseline_errors": 0,
+      "baseline_markers": 40,
+      "owner4_errors": 0,
+      "owner4_markers": 0,
+      "helper2_errors": 0,
+      "helper2_markers": 40,
+      "combined6_errors": 0,
+      "combined6_markers": 0
+    }
+  },
+  "regressions": {
+    "helper2_a37two": 0,
+    "owner4_a18four": 0,
+    "combined6_a37six": 0
+  },
+  "marker_definition": "count of \"//IL_\", \"NoteDecompilerIssue\", \"Method not found @\" in file text",
+  "notes": [
+    "Compile return code remains 1 because unrelated files in the 388-file tree still have 13,931 errors; all six target files have 0 errors and 0 markers in combined6_a37six.",
+    "Owner4 delta vs baseline: -35 errors / -3 error-files; helper2 delta: -2 errors / -1 error-file; combined6 delta: -37 errors / -4 error-files.",
+    "out_a37six.log contains 0 diagnostic lines for any of the six mapped target paths; full logs are stored compressed next to this evidence."
+  ]
+}
