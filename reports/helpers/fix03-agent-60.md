@@ -68,7 +68,7 @@ File sha256 on the committed branch (UTF-8/LF working files):
 | `src/gameplay/scoring_recovered.cpp` | `154c0faa431c2246bdb672353e9d826f64b556e747e99de6af15c5ae242e0a77` |
 | `reports/evidence/fix03/emu_lib.py` | `d5f6eebb8177f2372670aa197796e8c5fec7aa3c80299fa0e2f4b8bc6c5894d2` |
 | `reports/evidence/fix03/fix03_probe.py` | `dd85bd5d0e75de1d885a380227bfa4b62461ce38e70699acccc705d6d9b23a47` |
-| `reports/evidence/fix03/fix03_probe_results.json` | `47f5a95fdb3224faf703ce4799504a24762bfb8e628b78ccf73d8ebfbaed1756` |
+| `reports/evidence/fix03/fix03_probe_results.json` | `f3228698c0f79969c1f07111a002ae70ea7ea2a5b5d206d4b917dd5a42a14125` |
 | `analysis/gameplay/scoring_vectors.json` | `fca682672d049ac408e2218db10a9cef68993b454fdc0169532e336b074d9c51` |
 | `analysis/gameplay/scoring_recovered.json` | `ec10a4565a6d22267780ffcec65f9408b363c069bd485a8a93df285ab912c4e5` |
 | `analysis/gameplay/p16_agent5_extra_vectors.json` | `52181bb535811b7c4fcd9fa4289ac9935889884efbaca85d8a4bc04696fad11e` |
@@ -85,7 +85,7 @@ All commands below were run on my own RDP (`C:\dgps4-a60`) against the original 
      `SUMMARY {'MATCH': 197} total 197` (result sha256 `ace476feb27b012c28deafdbc6b69cb60cd7573bcb2fe5913f793c790d111d95`); groups all MATCH: static 4, effective_total_xp 19, effective_total_xp_thunk_0x144e0ad70 5, get_difficulty 8, calc_level_for_xp 26, get_cumulative_xp_table 6, get_difficulty_preview 6, apply_level_row 11, add_battle_xp 19, apply_coin_gained_multiplier 16, get_excess_alcohol 6, is_fam_overkill 9, calc_victory_coin_reward 18, add_coin_helper 19, set_coin_wrapper 4, calc_drink_deck_bonus 21.
 2. Owner probe with real `_finite` hook:
    `python reports\evidence\fix03\fix03_probe.py --candidate C:\dgps4-a60\repo\work\fix03_a60 --out C:\dgps4-a60\work\a60_par03\owner_probe_corrected_a60_v2.json`
-   Output: `{"total": 201, "match": 200, "mismatch": 0, "other": 1}`; only non-match is `MODEL_ONLY_PARAM get_difficulty demo_build_model_only` (`ShippingDemoFlag 0x144480680` is `xor al,al; ret`, demo branch unreachable). `fix03_probe_results.json` in the branch is that regenerated output (sha256 `47f5a95f...`). Note this probe replaces the earlier patched-emulator baseline, so the independent 197-case adapted probe above is the before/after authority for +inf.
+   Output: `{"total": 201, "match": 200, "mismatch": 0, "other": 1}`; only non-match is `MODEL_ONLY_PARAM get_difficulty demo_build_model_only` (`ShippingDemoFlag 0x144480680` is `xor al,al; ret`, demo branch unreachable). `fix03_probe_results.json` in the branch is that regenerated output (LF-normalized sha256 `f3228698...`). Note this probe replaces the earlier patched-emulator baseline, so the independent 197-case adapted probe above is the before/after authority for +inf.
 3. `python tools\gameplay\p07_validate.py --emit-vectors` -> `WROTE analysis\gameplay\scoring_vectors.json vectors=476 bytes=288776`.
 4. `python tools\gameplay\p07_validate.py --exe`:
    `[data] hashes 5/5 PASS`; `[vectors] 476/476 PASS units=30`; `[dossier] items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=476 PASS`; `[constants] 111/111 PASS`; `[exe] sha256/size + image_base + fingerprints 88/88 + data_checks 14/14 PASS`; `OVERALL PASS`.
