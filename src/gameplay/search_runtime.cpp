@@ -347,6 +347,13 @@ void SearchRuntime::set_reset_glass_location(bool value) {
   reset_glass_location_ = value;
 }
 
+void SearchRuntime::reset_saved_fam_won_for_new_game() {
+  // fix12 helper agent-9: mirror the original New Game reset
+  // (StartNewGameWithDifficulty 0x144e13350 -> 0x144e106f0 clear +0x1b8 at
+  // 0x144e1075a) on the pass-through save mirror; AchievedEndingIDs persist.
+  base_profile_.has_won_against_fam = false;
+}
+
 search::NativeCounterOutcome SearchRuntime::update_alcohol_search_count(
     bool drinker_ready, bool flag_1f2, bool flag_213) {
   search::NativeAlcoholRule rule;
