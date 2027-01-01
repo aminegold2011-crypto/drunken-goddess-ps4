@@ -1,0 +1,2739 @@
+{
+ "checks_pass": true,
+ "decoded_scripts": {
+  "asset_count": 126,
+  "award_all_root_direct": true,
+  "award_class": "BP_ChobiCommand_AddCoinBattleWin_C",
+  "award_command_exports_total": 4,
+  "award_occurrences": [
+   {
+    "asset_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Draw",
+    "category": "Battle",
+    "export_index": 26,
+    "export_name": "BP_ChobiCommand_AddCoinBattleWin_C_1",
+    "fingerprint_source_hash": 13834586750715580883,
+    "jumps": [],
+    "labels": [],
+    "nested_refs": [],
+    "preceding_if": null,
+    "preceding_root_command": {
+     "class": "CBS_Command_Comment",
+     "name": "CBS_Command_Comment_35",
+     "root_pos": 25
+    },
+    "root_command_count": 48,
+    "root_positions": [
+     26
+    ],
+    "root_reachable_from_0": true,
+    "root_witness_to_award": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26
+    ],
+    "script": "CS_Battle_Draw",
+    "skipped_by_root_jump": []
+   },
+   {
+    "asset_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Win",
+    "category": "Battle",
+    "export_index": 125,
+    "export_name": "BP_ChobiCommand_AddCoinBattleWin_C_1",
+    "fingerprint_source_hash": 15521337690423348558,
+    "jumps": [
+     {
+      "label": "探索へ移った後",
+      "name": "CBS_Command_Jump_1",
+      "root_pos": 76,
+      "target_index": 102
+     },
+     {
+      "label": "探索へ移った後",
+      "name": "CBS_Command_Jump_3",
+      "root_pos": 89,
+      "target_index": 102
+     }
+    ],
+    "labels": [
+     {
+      "label": "女神の欠片の後",
+      "name": "CBS_Command_Label_3",
+      "root_pos": 11
+     },
+     {
+      "label": "コイン追加の後",
+      "name": "CBS_Command_Label_4",
+      "root_pos": 27
+     },
+     {
+      "label": "勝利のあいさつの後",
+      "name": "CBS_Command_Label_7",
+      "root_pos": 48
+     },
+     {
+      "label": "LEVEL4のあいさつで探索へ",
+      "name": "CBS_Command_Label_8",
+      "root_pos": 78
+     },
+     {
+      "label": "あいさつなしで探索へ",
+      "name": "CBS_Command_Label_9",
+      "root_pos": 91
+     },
+     {
+      "label": "探索へ移った後",
+      "name": "CBS_Command_Label_10",
+      "root_pos": 102
+     }
+    ],
+    "nested_refs": [],
+    "preceding_if": {
+     "condition_ref_names": [
+      "BCS_ChobiCondition_FamOverkill_0"
+     ],
+     "conditions": [
+      "BCS_ChobiCondition_FamOverkill"
+     ],
+     "else_commands": [],
+     "name": "CBS_Command_If_9",
+     "root_pos": 25,
+     "then_commands": [
+      "BCS_ChobiCommand_TiltBoard_0",
+      "BCS_ChobiCommand_ShowOverkillBonus_0"
+     ]
+    },
+    "preceding_root_command": {
+     "class": "CBS_Command_If",
+     "name": "CBS_Command_If_9",
+     "root_pos": 25
+    },
+    "root_command_count": 103,
+    "root_positions": [
+     26
+    ],
+    "root_reachable_from_0": true,
+    "root_witness_to_award": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26
+    ],
+    "script": "CS_Battle_Win",
+    "skipped_by_root_jump": []
+   },
+   {
+    "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_010/CS_EVENT_010_00",
+    "category": "Event",
+    "export_index": 34,
+    "export_name": "BP_ChobiCommand_AddCoinBattleWin_C_1",
+    "fingerprint_source_hash": 9881880876859785340,
+    "jumps": [],
+    "labels": [],
+    "nested_refs": [],
+    "preceding_if": {
+     "condition_ref_names": [
+      "BCS_ChobiCondition_FamOverkill_0"
+     ],
+     "conditions": [
+      "BCS_ChobiCondition_FamOverkill"
+     ],
+     "else_commands": [],
+     "name": "CBS_Command_If_1",
+     "root_pos": 7,
+     "then_commands": [
+      "BCS_ChobiCommand_TiltBoard_0",
+      "BCS_ChobiCommand_ShowOverkillBonus_0"
+     ]
+    },
+    "preceding_root_command": {
+     "class": "CBS_Command_If",
+     "name": "CBS_Command_If_1",
+     "root_pos": 7
+    },
+    "root_command_count": 57,
+    "root_positions": [
+     8
+    ],
+    "root_reachable_from_0": true,
+    "root_witness_to_award": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "script": "CS_EVENT_010_00",
+    "skipped_by_root_jump": []
+   },
+   {
+    "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_110/CS_EVENT_110_00",
+    "category": "Event",
+    "export_index": 28,
+    "export_name": "BP_ChobiCommand_AddCoinBattleWin_C_0",
+    "fingerprint_source_hash": 12380971892116244736,
+    "jumps": [
+     {
+      "label": "鍵を吐き出す",
+      "name": "CBS_Command_Jump_1",
+      "root_pos": 22,
+      "target_index": 48
+     }
+    ],
+    "labels": [
+     {
+      "label": "オーバーキルの嘔吐",
+      "name": "CBS_Command_Label_2",
+      "root_pos": 24
+     },
+     {
+      "label": "鍵を吐き出す",
+      "name": "CBS_Command_Label_3",
+      "root_pos": 48
+     }
+    ],
+    "nested_refs": [],
+    "preceding_if": null,
+    "preceding_root_command": {
+     "class": "BCS_ChobiCommand_ShowOverkillBonus",
+     "name": "BCS_ChobiCommand_ShowOverkillBonus_0",
+     "root_pos": 39
+    },
+    "root_command_count": 79,
+    "root_positions": [
+     40
+    ],
+    "root_reachable_from_0": false,
+    "root_witness_to_award": null,
+    "script": "CS_EVENT_110_00",
+    "skipped_by_root_jump": [
+     {
+      "label": "鍵を吐き出す",
+      "name": "CBS_Command_Jump_1",
+      "root_pos": 22,
+      "target_index": 48
+     }
+    ]
+   }
+  ],
+  "award_occurrences_total": 4,
+  "award_scripts": [
+   "CS_Battle_Draw",
+   "CS_Battle_Win",
+   "CS_EVENT_010_00",
+   "CS_EVENT_110_00"
+  ],
+  "counts_declared": {
+   "assets": 126,
+   "errors": 0,
+   "exports_decoded": 6547,
+   "exports_failed": 0,
+   "exports_total": 6547,
+   "properties_decoded": 6541,
+   "trailing_4_zero_bytes_ok": 6547,
+   "trailing_bytes_stripped": 26188
+  },
+  "decoder": "tools/gameplay/event_script_decoder.py",
+  "errors": [],
+  "hide_all_root_direct": true,
+  "hide_class": "BP_ChobiCommand_HideCoinUI_C",
+  "hide_command_exports_total": 6,
+  "hide_occurrences": [
+   {
+    "asset_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Draw",
+    "export_index": 27,
+    "export_name": "BP_ChobiCommand_HideCoinUI_C_1",
+    "nested_refs": [],
+    "root_positions": [
+     30
+    ],
+    "script": "CS_Battle_Draw"
+   },
+   {
+    "asset_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Win",
+    "export_index": 126,
+    "export_name": "BP_ChobiCommand_HideCoinUI_C_1",
+    "nested_refs": [],
+    "root_positions": [
+     53
+    ],
+    "script": "CS_Battle_Win"
+   },
+   {
+    "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_010/CS_EVENT_010_00",
+    "export_index": 35,
+    "export_name": "BP_ChobiCommand_HideCoinUI_C_2",
+    "nested_refs": [],
+    "root_positions": [
+     20
+    ],
+    "script": "CS_EVENT_010_00"
+   },
+   {
+    "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_010/CS_EVENT_010_00",
+    "export_index": 36,
+    "export_name": "BP_ChobiCommand_HideCoinUI_C_3",
+    "nested_refs": [],
+    "root_positions": [
+     41
+    ],
+    "script": "CS_EVENT_010_00"
+   },
+   {
+    "asset_path": "/Game/Bacchus/EventScript/Search/CS_Search_GetKey_Gold",
+    "export_index": 32,
+    "export_name": "BP_ChobiCommand_HideCoinUI_C_0",
+    "nested_refs": [],
+    "root_positions": [
+     10
+    ],
+    "script": "CS_Search_GetKey_Gold"
+   },
+   {
+    "asset_path": "/Game/Bacchus/EventScript/Search/CS_Search_GetKey_Silver",
+    "export_index": 29,
+    "export_name": "BP_ChobiCommand_HideCoinUI_C_0",
+    "nested_refs": [],
+    "root_positions": [
+     10
+    ],
+    "script": "CS_Search_GetKey_Silver"
+   }
+  ],
+  "hide_occurrences_total": 6,
+  "hide_scripts": [
+   "CS_Battle_Draw",
+   "CS_Battle_Win",
+   "CS_EVENT_010_00",
+   "CS_Search_GetKey_Gold",
+   "CS_Search_GetKey_Silver"
+  ],
+  "integrity": {
+   "all_root_refs_resolve": true,
+   "root_command_ref_issue_count": 0,
+   "root_command_ref_issues": [],
+   "root_command_refs_checked": 3057
+  },
+  "schema": "dgps4.event_script_decoded/1",
+  "total_exports": 6547
+ },
+ "evidence_digest": "3750844dcabce24717bd5c9904e1536e76d2aa07a32d6e5e50bbe72149721be0",
+ "exe": {
+  "label": "original-cache:PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "mark_fam_won_bytes_ok": true,
+  "ok": true,
+  "pe": {
+   "image_base": "0x140000000",
+   "mark_fam_won": {
+    "file_offset": 81840944,
+    "first_32_bytes_hex": "48895c2410574883ec20488b99d8030000488bf94885db0f858500000033c9e8",
+    "pattern_contains": {
+     "32c0": true,
+     "80bbb801000000": true,
+     "b001": true,
+     "c683b801000001": true
+    },
+    "prefix_matches": true,
+    "rva": "0x4e0d530",
+    "section": ".text",
+    "section_rawptr": "0x600",
+    "section_vaddr": "0x1000",
+    "va": "0x144e0d530"
+   },
+   "pe32plus": true
+  },
+  "present": true,
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "sha256_ok": true,
+  "size": 151393064,
+  "size_ok": true,
+  "skipped": false,
+  "string_counts": {
+   "CalcVictoryCoinReward": {
+    "expected": {
+     "ascii": 1,
+     "utf16": 0
+    },
+    "observed": {
+     "ascii": 1,
+     "utf16": 0
+    },
+    "ok": true
+   },
+   "MarkFamWon": {
+    "expected": {
+     "ascii": 1,
+     "utf16": 0
+    },
+    "observed": {
+     "ascii": 1,
+     "utf16": 0
+    },
+    "ok": true
+   },
+   "Out Coin UI": {
+    "expected": {
+     "ascii": 0,
+     "utf16": 0
+    },
+    "observed": {
+     "ascii": 0,
+     "utf16": 0
+    },
+    "ok": true
+   },
+   "Pop Coin UI": {
+    "expected": {
+     "ascii": 0,
+     "utf16": 0
+    },
+    "observed": {
+     "ascii": 0,
+     "utf16": 0
+    },
+    "ok": true
+   },
+   "PopCoin": {
+    "expected": {
+     "ascii": 0,
+     "utf16": 0
+    },
+    "observed": {
+     "ascii": 0,
+     "utf16": 0
+    },
+    "ok": true
+   },
+   "Start Select Reward Item": {
+    "expected": {
+     "ascii": 0,
+     "utf16": 0
+    },
+    "observed": {
+     "ascii": 0,
+     "utf16": 0
+    },
+    "ok": true
+   },
+   "Wait Item Select": {
+    "expected": {
+     "ascii": 0,
+     "utf16": 0
+    },
+    "observed": {
+     "ascii": 0,
+     "utf16": 0
+    },
+    "ok": true
+   },
+   "bIsRecoverCoinFlip": {
+    "expected": {
+     "ascii": 1,
+     "utf16": 0
+    },
+    "observed": {
+     "ascii": 1,
+     "utf16": 0
+    },
+    "ok": true
+   },
+   "bIsSpecial": {
+    "expected": {
+     "ascii": 1,
+     "utf16": 0
+    },
+    "observed": {
+     "ascii": 1,
+     "utf16": 0
+    },
+    "ok": true
+   }
+  },
+  "strings_ok": true
+ },
+ "failed_verdicts": [],
+ "findings": {
+  "runtime_execution_of_which_path": "BLOCKED (B_RUNTIME_CAPTURE): no live original runtime trace or PS4 console capture; static proof only",
+  "static_wired_award_path": "K2_ActivateAbility@6087 JumpIfNot bIsRecoverCoinFlip@6117 -> Bust@6168/entry6909 -> MarkFamWon@4349 -> SwitchValue@4546 (True->CS_EVENT_010_00@4410, False->CS_Battle_Win@4429) -> RunScriptAsync@4546/Activate@4926 -> decoded AddCoinBattleWin root command -> Delay@346(0.5, SkipOffset 26) latent -> CalcVictoryCoinReward@56 -> AddCoin@136 -> FinishExecute@15",
+  "statically_orphaned_popcoin_path": "PopCoin(entry8364) reaches CalcVictoryCoinReward@1596 / AddCoin@1646 only via Delay@8518(0.5, SkipOffset 1536), but PopCoin is called only from EventReceived_344672@5828; EventReceived_344672 is bound only @7422 to the Bacchus.Event.SkillItem.Selected wait created @7332 in Start Select Reward Item@7302 and Wait Item Select@8344, both with zero callers/binders; 0 external package refs (3672 scanned), 0 exe strings"
+ },
+ "original_add_coin_battle_win": {
+  "add_coin_method": "AddCoin",
+  "array_guard": {
+   "array_get_mentions_pcs": [
+    255,
+    310
+   ],
+   "array_get_pc": 255,
+   "array_is_not_empty_guard": false,
+   "array_is_not_empty_mention_pcs": [],
+   "array_is_valid_index_mention_pcs": [],
+   "unguarded_array_get": true
+  },
+  "asset": {
+   "asset_path": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.uasset",
+   "export_count": 4,
+   "file": "Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.uasset",
+   "function_count": 2,
+   "import_count": 35,
+   "name_count": 20,
+   "package": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin"
+  },
+  "award_sites": {
+   "add_coin_class_method": "BCS_PlayerProgressSubsystem:AddCoin",
+   "add_coin_pcs": [
+    136
+   ],
+   "award_pcs_with_latent": [
+    56,
+    136
+   ],
+   "award_pcs_without_latent": [],
+   "calc_class_method": "BCS_MainGameSubsystem:CalcVictoryCoinReward",
+   "calc_victory_coin_reward_pcs": [
+    56
+   ],
+   "reachable_with_latent": true,
+   "reachable_without_latent": false
+  },
+  "call_tokens_in_order": [
+   "Execute",
+   "GetAllWidgetsOfClass",
+   "Array_Get",
+   "Pop Coin UI",
+   "Delay",
+   "CalcVictoryCoinReward",
+   "AddCoin",
+   "FinishExecute"
+  ],
+  "call_tokens_raw_with_pcs": [
+   {
+    "pc": 182,
+    "token": "Execute"
+   },
+   {
+    "pc": 203,
+    "token": "GetAllWidgetsOfClass"
+   },
+   {
+    "pc": 255,
+    "token": "Array_Get"
+   },
+   {
+    "pc": 310,
+    "token": "Pop Coin UI"
+   },
+   {
+    "pc": 346,
+    "token": "Delay"
+   },
+   {
+    "pc": 26,
+    "token": "GetWorldSubsystem"
+   },
+   {
+    "pc": 56,
+    "token": "CalcVictoryCoinReward"
+   },
+   {
+    "pc": 106,
+    "token": "GetGameInstanceSubsystem"
+   },
+   {
+    "pc": 136,
+    "token": "AddCoin"
+   },
+   {
+    "pc": 15,
+    "token": "FinishExecute"
+   }
+  ],
+  "class_export_name": "BP_ChobiCommand_AddCoinBattleWin_C",
+  "delay": {
+   "execution_function": "ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin",
+   "is_delay": true,
+   "pc": 346,
+   "seconds": 0.5,
+   "skip_offset": 26,
+   "uid": 1224517412
+  },
+  "entry_pc": 182,
+  "expected_latent_flags": {
+   "106": true,
+   "136": true,
+   "15": true,
+   "177": true,
+   "182": false,
+   "192": false,
+   "203": false,
+   "25": true,
+   "255": false,
+   "26": true,
+   "310": false,
+   "346": false,
+   "400": false,
+   "401": false,
+   "56": true
+  },
+  "expected_step_order": [
+   182,
+   192,
+   203,
+   255,
+   310,
+   346,
+   400,
+   401,
+   26,
+   56,
+   106,
+   136,
+   177,
+   15,
+   25
+  ],
+  "functions": {
+   "direct_body_functions": [],
+   "entries": {
+    "Execute": 182
+   },
+   "entry_count": 1
+  },
+  "latent_only_pcs": [
+   26,
+   56,
+   106,
+   136,
+   177,
+   15,
+   25
+  ],
+  "latent_resume_pc": 26,
+  "parent_calls": {
+   "execute_class": "CBS_Command",
+   "execute_method": "Execute",
+   "execute_pc": 182,
+   "execute_port_string": "Class'CBS_Command:Execute'",
+   "finish_class": "CBS_Command",
+   "finish_method": "FinishExecute",
+   "finish_pc": 15,
+   "finish_port_string": "Class'CBS_Command:FinishExecute'"
+  },
+  "reward_method": "CalcVictoryCoinReward",
+  "subsystems": {
+   "game_instance_get_pc": 106,
+   "game_instance_subsystem": "BCS_PlayerProgressSubsystem",
+   "world_get_pc": 26,
+   "world_subsystem": "BCS_MainGameSubsystem"
+  },
+  "sync_path": [
+   182,
+   192,
+   203,
+   255,
+   310,
+   346,
+   400,
+   401
+  ],
+  "sync_witness_to_401": [
+   182,
+   192,
+   203,
+   255,
+   310,
+   346,
+   400,
+   401
+  ],
+  "ubergraph": {
+   "base_return_pc": 401,
+   "export_index": 3,
+   "first_pc": 0,
+   "last_pc": 403,
+   "name": "ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin",
+   "ordered_ascending": true,
+   "script_expression_count": 18,
+   "statement_ops": {
+    "0": "EX_PushExecutionFlow",
+    "106": "EX_LetObj",
+    "136": "EX_Context",
+    "15": "EX_FinalFunction",
+    "177": "EX_Jump",
+    "182": "EX_FinalFunction",
+    "192": "EX_SetArray",
+    "203": "EX_Context",
+    "25": "EX_PopExecutionFlow",
+    "255": "EX_Context",
+    "26": "EX_LetObj",
+    "310": "EX_Context",
+    "346": "EX_CallMath",
+    "400": "EX_PopExecutionFlow",
+    "401": "EX_Return",
+    "403": "EX_EndOfScript",
+    "5": "EX_ComputedJump",
+    "56": "EX_Let"
+   },
+   "stmt_count": 18
+  },
+  "widget": {
+   "array_get_pc": 255,
+   "get_all_widgets_pc": 203,
+   "widget_action_enum": "PopCoinUI",
+   "widget_call_name": "Pop Coin UI",
+   "widget_call_pc": 310,
+   "widget_class": "WB_MainGame_C",
+   "widget_class_path": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.WB_MainGame_C"
+  },
+  "witnesses": {
+   "106": [
+    182,
+    192,
+    203,
+    255,
+    310,
+    346,
+    26,
+    56,
+    106
+   ],
+   "136": [
+    182,
+    192,
+    203,
+    255,
+    310,
+    346,
+    26,
+    56,
+    106,
+    136
+   ],
+   "15": [
+    182,
+    192,
+    203,
+    255,
+    310,
+    346,
+    26,
+    56,
+    106,
+    136,
+    177,
+    15
+   ],
+   "25": [
+    182,
+    192,
+    203,
+    255,
+    310,
+    346,
+    26,
+    56,
+    106,
+    136,
+    177,
+    15,
+    25
+   ],
+   "26": [
+    182,
+    192,
+    203,
+    255,
+    310,
+    346,
+    26
+   ],
+   "401": [
+    182,
+    192,
+    203,
+    255,
+    310,
+    346,
+    400,
+    401
+   ],
+   "56": [
+    182,
+    192,
+    203,
+    255,
+    310,
+    346,
+    26,
+    56
+   ]
+  }
+ },
+ "original_bust_bartender": {
+  "asset": {
+   "asset_path": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset",
+   "export_count": 31,
+   "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset",
+   "function_count": 29,
+   "import_count": 152,
+   "name_count": 152,
+   "package": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender"
+  },
+  "award_sites": {
+   "add_coin_pcs": [
+    1646
+   ],
+   "all_award_pcs_within_popcoin_body_range": true,
+   "calc_mention_pcs": [
+    1596,
+    1646
+   ],
+   "calc_victory_coin_reward_pcs": [
+    1596
+   ],
+   "only_function_bodies_reaching_award_with_latent": [
+    "EventReceived_344672E54150CD98197E418DAF8970EC",
+    "PopCoin"
+   ],
+   "only_function_bodies_reaching_award_without_latent": [],
+   "receiver_vars": {
+    "add_coin_gameinstance_var": "CallFunc_GetGameInstanceSubsystem_ReturnValue",
+    "calc_world_subsystem_var": "CallFunc_GetWorldSubsystem_ReturnValue_1"
+   }
+  },
+  "callers": {
+   "entries_reaching_popcoin_call_pc_5828": [
+    "EventReceived_344672E54150CD98197E418DAF8970EC"
+   ],
+   "function_refs": {
+    "After Reject": {
+     "bind_delegate_pcs": [],
+     "entry_pc": 8359,
+     "local_final_call_pcs": [],
+     "raw_text_pcs": [
+      8329
+     ],
+     "virtual_call_pcs": [
+      8329
+     ]
+    },
+    "Bust": {
+     "bind_delegate_pcs": [],
+     "entry_pc": 6909,
+     "local_final_call_pcs": [],
+     "raw_text_pcs": [
+      0,
+      5,
+      15,
+      51,
+      65,
+      95,
+      150,
+      173,
+      196,
+      226,
+      329,
+      367,
+      381,
+      408,
+      413,
+      443,
+      546,
+      575,
+      585,
+      615,
+      718,
+      754,
+      783,
+      793,
+      830,
+      845,
+      875,
+      1068,
+      1088,
+      1293,
+      1335,
+      1362,
+      1367,
+      1378,
+      1430,
+      1485,
+      1536,
+      1566,
+      1596,
+      1646,
+      1687,
+      1742,
+      1747,
+      1770,
+      1793,
+      1852,
+      1890,
+      1904,
+      1931,
+      1936,
+      1995,
+      2024,
+      2034,
+      2093,
+      2130,
+      2172,
+      2199,
+      2204,
+      2246,
+      2272,
+      2359,
+      2389,
+      2438,
+      2491,
+      2554,
+      2573,
+      2621,
+      2648,
+      2653,
+      2658,
+      2673,
+      2686,
+      2698,
+      2713,
+      2724,
+      2730,
+      2742,
+      2754,
+      2764,
+      2793,
+      2803,
+      2840,
+      2891,
+      2920,
+      2930,
+      2953,
+      2994,
+      3027,
+      3056,
+      3066,
+      3103,
+      3132,
+      3142,
+      3179,
+      3241,
+      3328,
+      3372,
+      3405,
+      3460,
+      3501,
+      3563,
+      3650,
+      3690,
+      3758,
+      3788,
+      3817,
+      3827,
+      3850,
+      3891,
+      3914,
+      3955,
+      3988,
+      4015,
+      4077,
+      4144,
+      4207,
+      4234,
+      4239,
+      4259,
+      4279,
+      4299,
+      4319,
+      4349,
+      4391,
+      4410,
+      4429,
+      4448,
+      4546,
+      4631,
+      4660,
+      4670,
+      4693,
+      4734,
+      4757,
+      4798,
+      4821,
+      4862,
+      4885,
+      4926,
+      4963,
+      5016,
+      5035,
+      5073,
+      5078,
+      5083,
+      5095,
+      5100,
+      5105,
+      5117,
+      5147,
+      5250,
+      5288,
+      5298,
+      5325,
+      5330,
+      5360,
+      5463,
+      5500,
+      5542,
+      5569,
+      5574,
+      5597,
+      5620,
+      5625,
+      5652,
+      5697,
+      5726,
+      5736,
+      5755,
+      5843,
+      5858,
+      5869,
+      5895,
+      5982,
+      6037,
+      6050,
+      6062,
+      6077,
+      6082,
+      6087,
+      6117,
+      6168,
+      6183,
+      6188,
+      6239,
+      6268,
+      6278,
+      6301,
+      6342,
+      6375,
+      6395,
+      6425,
+      6497,
+      6559,
+      6621,
+      6648,
+      6653,
+      6698,
+      6727,
+      6737,
+      6791,
+      6796,
+      6823,
+      6828,
+      6833,
+      6862,
+      6872,
+      6909,
+      6914,
+      6919,
+      6939,
+      6959,
+      7012,
+      7053,
+      7100,
+      7155,
+      7160,
+      7165,
+      7170,
+      7193,
+      7235,
+      7271,
+      7297,
+      7302,
+      7307,
+      7312,
+      7317,
+      7322,
+      7327,
+      7332,
+      7383,
+      7412,
+      7422,
+      7445,
+      7486,
+      7519,
+      7572,
+      7609,
+      7657,
+      7710,
+      7747,
+      7795,
+      7848,
+      7889,
+      7930,
+      7963,
+      7982,
+      8029,
+      8052,
+      8093,
+      8116,
+      8172,
+      8192,
+      8242,
+      8247,
+      8252,
+      8288,
+      8293,
+      8344,
+      8349,
+      8354,
+      8359,
+      8364,
+      8375,
+      8427,
+      8482,
+      8518
+     ],
+     "virtual_call_pcs": [
+      830,
+      6168
+     ]
+    },
+    "Choise Get Special Item": {
+     "bind_delegate_pcs": [],
+     "entry_pc": 7795,
+     "local_final_call_pcs": [],
+     "raw_text_pcs": [
+      5813
+     ],
+     "virtual_call_pcs": [
+      5813
+     ]
+    },
+    "EventReceived_334C80334531415DF37D4E8B059837AB": {
+     "bind_delegate_pcs": [
+      2930
+     ],
+     "entry_pc": 2621,
+     "local_final_call_pcs": [],
+     "raw_text_pcs": [
+      2930
+     ],
+     "virtual_call_pcs": []
+    },
+    "EventReceived_344672E54150CD98197E418DAF8970EC": {
+     "bind_delegate_pcs": [
+      7422
+     ],
+     "entry_pc": 5625,
+     "local_final_call_pcs": [],
+     "raw_text_pcs": [
+      7422
+     ],
+     "virtual_call_pcs": []
+    },
+    "EventReceived_D20FDB994A88EB75648139BBB4D9895D": {
+     "bind_delegate_pcs": [
+      6278
+     ],
+     "entry_pc": 6796,
+     "local_final_call_pcs": [],
+     "raw_text_pcs": [
+      6278
+     ],
+     "virtual_call_pcs": []
+    },
+    "K2_ActivateAbility": {
+     "bind_delegate_pcs": [],
+     "entry_pc": 6087,
+     "local_final_call_pcs": [],
+     "raw_text_pcs": [],
+     "virtual_call_pcs": []
+    },
+    "OnAborted_9DDB310C496DD206FCBDC2B570A3F23B": {
+     "bind_delegate_pcs": [
+      4798
+     ],
+     "entry_pc": 4259,
+     "local_final_call_pcs": [],
+     "raw_text_pcs": [
+      4798
+     ],
+     "virtual_call_pcs": []
+    },
+    "OnCompleted_9DDB310C496DD206FCBDC2B570A3F23B": {
+     "bind_delegate_pcs": [
+      4734
+     ],
+     "entry_pc": 4279,
+     "local_final_call_pcs": [],
+     "raw_text_pcs": [
+      4734
+     ],
+     "virtual_call_pcs": []
+    },
+    "OnFailed_9DDB310C496DD206FCBDC2B570A3F23B": {
+     "bind_delegate_pcs": [
+      4862
+     ],
+     "entry_pc": 4239,
+     "local_final_call_pcs": [],
+     "raw_text_pcs": [
+      4862
+     ],
+     "virtual_call_pcs": []
+    },
+    "OnPressedAccept": {
+     "bind_delegate_pcs": [],
+     "entry_pc": 6828,
+     "local_final_call_pcs": [],
+     "raw_text_pcs": [
+      1521,
+      8177
+     ],
+     "virtual_call_pcs": [
+      1521,
+      8177
+     ]
+    },
+    "OnPressedLeft_Event": {
+     "bind_delegate_pcs": [
+      8093
+     ],
+     "entry_pc": 8247,
+     "local_final_call_pcs": [],
+     "raw_text_pcs": [
+      8093
+     ],
+     "virtual_call_pcs": []
+    },
+    "OnPressedRight_Event": {
+     "bind_delegate_pcs": [
+      8029
+     ],
+     "entry_pc": 8172,
+     "local_final_call_pcs": [],
+     "raw_text_pcs": [
+      8029
+     ],
+     "virtual_call_pcs": []
+    },
+    "OnPressed_Event": {
+     "bind_delegate_pcs": [
+      7170
+     ],
+     "entry_pc": 7235,
+     "local_final_call_pcs": [],
+     "raw_text_pcs": [
+      7170
+     ],
+     "virtual_call_pcs": []
+    },
+    "OnSelectDrinkCoutinue": {
+     "bind_delegate_pcs": [],
+     "entry_pc": 7657,
+     "local_final_call_pcs": [],
+     "raw_text_pcs": [],
+     "virtual_call_pcs": []
+    },
+    "OnSelectGoOutBar": {
+     "bind_delegate_pcs": [],
+     "entry_pc": 7519,
+     "local_final_call_pcs": [],
+     "raw_text_pcs": [],
+     "virtual_call_pcs": []
+    },
+    "OnStarted_9DDB310C496DD206FCBDC2B570A3F23B": {
+     "bind_delegate_pcs": [
+      4670
+     ],
+     "entry_pc": 4299,
+     "local_final_call_pcs": [],
+     "raw_text_pcs": [
+      4670
+     ],
+     "virtual_call_pcs": []
+    },
+    "OnTimelineFinished_6DCE9B88444703BF4A4526BED5D1E9C7": {
+     "bind_delegate_pcs": [
+      3891
+     ],
+     "entry_pc": 3988,
+     "local_final_call_pcs": [],
+     "raw_text_pcs": [
+      3891
+     ],
+     "virtual_call_pcs": []
+    },
+    "OnTimelineUpdate_6DCE9B88444703BF4A4526BED5D1E9C7": {
+     "bind_delegate_pcs": [
+      3827
+     ],
+     "entry_pc": 4207,
+     "local_final_call_pcs": [],
+     "raw_text_pcs": [
+      3827
+     ],
+     "virtual_call_pcs": []
+    },
+    "PopCoin": {
+     "bind_delegate_pcs": [],
+     "entry_pc": 8364,
+     "local_final_call_pcs": [],
+     "raw_text_pcs": [
+      5828
+     ],
+     "virtual_call_pcs": [
+      5828
+     ]
+    },
+    "Restart Check Unhover": {
+     "bind_delegate_pcs": [],
+     "entry_pc": 8354,
+     "local_final_call_pcs": [],
+     "raw_text_pcs": [
+      8228
+     ],
+     "virtual_call_pcs": [
+      8228
+     ]
+    },
+    "Result": {
+     "bind_delegate_pcs": [],
+     "entry_pc": 7155,
+     "local_final_call_pcs": [],
+     "raw_text_pcs": [
+      51,
+      4144,
+      6939,
+      6959,
+      7012,
+      7282
+     ],
+     "virtual_call_pcs": [
+      7282
+     ]
+    },
+    "Start CoinFlip": {
+     "bind_delegate_pcs": [],
+     "entry_pc": 7297,
+     "local_final_call_pcs": [],
+     "raw_text_pcs": [
+      6153
+     ],
+     "virtual_call_pcs": [
+      6153
+     ]
+    },
+    "Start Select Reward Item": {
+     "bind_delegate_pcs": [],
+     "entry_pc": 7302,
+     "local_final_call_pcs": [],
+     "raw_text_pcs": [],
+     "virtual_call_pcs": []
+    },
+    "Wait Check Unhover": {
+     "bind_delegate_pcs": [],
+     "entry_pc": 8349,
+     "local_final_call_pcs": [],
+     "raw_text_pcs": [
+      8157
+     ],
+     "virtual_call_pcs": [
+      8157
+     ]
+    },
+    "Wait Item Select": {
+     "bind_delegate_pcs": [],
+     "entry_pc": 8344,
+     "local_final_call_pcs": [],
+     "raw_text_pcs": [],
+     "virtual_call_pcs": []
+    }
+   },
+   "start_select_reward_item": {
+    "entry_pc": 7302,
+    "reaches_award": false,
+    "reaches_bind_pc": true,
+    "reaches_selected_wait_creation_pc": true,
+    "refs": {
+     "bind_delegate_pcs": [],
+     "entry_pc": 7302,
+     "local_final_call_pcs": [],
+     "raw_text_pcs": [],
+     "virtual_call_pcs": []
+    },
+    "witness_to_7332": [
+     7302,
+     7307,
+     7312,
+     7317,
+     6375,
+     6380,
+     6394,
+     6395,
+     6425,
+     6497,
+     6559,
+     6621,
+     6648,
+     3179,
+     3241,
+     3328,
+     3372,
+     3405,
+     3460,
+     3501,
+     3563,
+     3650,
+     3690,
+     3758,
+     3788,
+     3817,
+     7332
+    ]
+   },
+   "wait_item_select": {
+    "entry_pc": 8344,
+    "reaches_award": false,
+    "reaches_bind_pc": true,
+    "reaches_selected_wait_creation_pc": true,
+    "refs": {
+     "bind_delegate_pcs": [],
+     "entry_pc": 8344,
+     "local_final_call_pcs": [],
+     "raw_text_pcs": [],
+     "virtual_call_pcs": []
+    },
+    "witness_to_7332": [
+     8344,
+     7332
+    ]
+   }
+  },
+  "delegates": [
+   {
+    "add_multicast_pc": 2953,
+    "delegate_owner_class": "/Script/GameplayAbilities.AbilityTask_WaitGameplayEvent",
+    "delegate_property": "EventReceived",
+    "delegate_var": "K2Node_CreateDelegate_OutputDelegate",
+    "function": "EventReceived_334C80334531415DF37D4E8B059837AB",
+    "object_term": "EX_Self()",
+    "pc": 2930
+   },
+   {
+    "add_multicast_pc": 3850,
+    "delegate_owner_class": "/Script/Bacchus.BCS_AbilityTask_TimelineFloat",
+    "delegate_property": "OnTimelineUpdate",
+    "delegate_var": "K2Node_CreateDelegate_OutputDelegate_2",
+    "function": "OnTimelineUpdate_6DCE9B88444703BF4A4526BED5D1E9C7",
+    "object_term": "EX_Self()",
+    "pc": 3827
+   },
+   {
+    "add_multicast_pc": 3914,
+    "delegate_owner_class": "/Script/Bacchus.BCS_AbilityTask_TimelineFloat",
+    "delegate_property": "OnTimelineFinished",
+    "delegate_var": "K2Node_CreateDelegate_OutputDelegate_1",
+    "function": "OnTimelineFinished_6DCE9B88444703BF4A4526BED5D1E9C7",
+    "object_term": "EX_Self()",
+    "pc": 3891
+   },
+   {
+    "add_multicast_pc": 4693,
+    "delegate_owner_class": "/Script/ChobiScript.CBS_AsyncAction_RunScript",
+    "delegate_property": "OnStarted",
+    "delegate_var": "K2Node_CreateDelegate_OutputDelegate_6",
+    "function": "OnStarted_9DDB310C496DD206FCBDC2B570A3F23B",
+    "object_term": "EX_Self()",
+    "pc": 4670
+   },
+   {
+    "add_multicast_pc": 4757,
+    "delegate_owner_class": "/Script/ChobiScript.CBS_AsyncAction_RunScript",
+    "delegate_property": "OnCompleted",
+    "delegate_var": "K2Node_CreateDelegate_OutputDelegate_5",
+    "function": "OnCompleted_9DDB310C496DD206FCBDC2B570A3F23B",
+    "object_term": "EX_Self()",
+    "pc": 4734
+   },
+   {
+    "add_multicast_pc": 4821,
+    "delegate_owner_class": "/Script/ChobiScript.CBS_AsyncAction_RunScript",
+    "delegate_property": "OnAborted",
+    "delegate_var": "K2Node_CreateDelegate_OutputDelegate_4",
+    "function": "OnAborted_9DDB310C496DD206FCBDC2B570A3F23B",
+    "object_term": "EX_Self()",
+    "pc": 4798
+   },
+   {
+    "add_multicast_pc": 4885,
+    "delegate_owner_class": "/Script/ChobiScript.CBS_AsyncAction_RunScript",
+    "delegate_property": "OnFailed",
+    "delegate_var": "K2Node_CreateDelegate_OutputDelegate_3",
+    "function": "OnFailed_9DDB310C496DD206FCBDC2B570A3F23B",
+    "object_term": "EX_Self()",
+    "pc": 4862
+   },
+   {
+    "add_multicast_pc": 6301,
+    "delegate_owner_class": "/Script/GameplayAbilities.AbilityTask_WaitGameplayEvent",
+    "delegate_property": "EventReceived",
+    "delegate_var": "K2Node_CreateDelegate_OutputDelegate_8",
+    "function": "EventReceived_D20FDB994A88EB75648139BBB4D9895D",
+    "object_term": "EX_Self()",
+    "pc": 6278
+   },
+   {
+    "add_multicast_pc": 7193,
+    "delegate_owner_class": null,
+    "delegate_property": null,
+    "delegate_var": "K2Node_CreateDelegate_OutputDelegate_11",
+    "function": "OnPressed_Event",
+    "object_term": "EX_Self()",
+    "pc": 7170
+   },
+   {
+    "add_multicast_pc": 7445,
+    "delegate_owner_class": "/Script/GameplayAbilities.AbilityTask_WaitGameplayEvent",
+    "delegate_property": "EventReceived",
+    "delegate_var": "K2Node_CreateDelegate_OutputDelegate_7",
+    "function": "EventReceived_344672E54150CD98197E418DAF8970EC",
+    "object_term": "EX_Self()",
+    "pc": 7422
+   },
+   {
+    "add_multicast_pc": 8052,
+    "delegate_owner_class": null,
+    "delegate_property": null,
+    "delegate_var": "K2Node_CreateDelegate_OutputDelegate_10",
+    "function": "OnPressedRight_Event",
+    "object_term": "EX_Self()",
+    "pc": 8029
+   },
+   {
+    "add_multicast_pc": 8116,
+    "delegate_owner_class": null,
+    "delegate_property": null,
+    "delegate_var": "K2Node_CreateDelegate_OutputDelegate_9",
+    "function": "OnPressedLeft_Event",
+    "object_term": "EX_Self()",
+    "pc": 8093
+   }
+  ],
+  "event_received_344672": {
+   "b_is_special_jump_if_not_pc": 5755,
+   "bind_delegate_pcs": [
+    7422
+   ],
+   "cast_pop_if_not_pc": 5726,
+   "entry_pc": 5625,
+   "function": "EventReceived_344672E54150CD98197E418DAF8970EC",
+   "reachable_award_pcs_with_latent": [
+    1596,
+    1646
+   ],
+   "reaches_popcoin_call_pc": 5828,
+   "selected_wait_task": {
+    "bind_delegate_pcs": [
+     7422
+    ],
+    "entries_reaching_bind_pc": [
+     "Start Select Reward Item",
+     "Wait Item Select"
+    ],
+    "entries_reaching_wait_creation_pc": [
+     "Start Select Reward Item",
+     "Wait Item Select"
+    ],
+    "read_for_activation_pc": 7486,
+    "tag": "Bacchus.Event.SkillItem.Selected",
+    "wait_gameplay_event_pc": 7332
+   },
+   "witness_to_1646_latent": [
+    5625,
+    5652,
+    5697,
+    5726,
+    5736,
+    5755,
+    5828,
+    8364,
+    8375,
+    8427,
+    8482,
+    8518,
+    1536,
+    1566,
+    1596,
+    1646
+   ],
+   "witness_to_5828": [
+    5625,
+    5652,
+    5697,
+    5726,
+    5736,
+    5755,
+    5828
+   ]
+  },
+  "functions": {
+   "direct_body_functions": [
+    "Add SpecialItems",
+    "AddRewardByRandom"
+   ],
+   "entries": {
+    "After Reject": 8359,
+    "Bust": 6909,
+    "Choise Get Special Item": 7795,
+    "EventReceived_334C80334531415DF37D4E8B059837AB": 2621,
+    "EventReceived_344672E54150CD98197E418DAF8970EC": 5625,
+    "EventReceived_D20FDB994A88EB75648139BBB4D9895D": 6796,
+    "K2_ActivateAbility": 6087,
+    "OnAborted_9DDB310C496DD206FCBDC2B570A3F23B": 4259,
+    "OnCompleted_9DDB310C496DD206FCBDC2B570A3F23B": 4279,
+    "OnFailed_9DDB310C496DD206FCBDC2B570A3F23B": 4239,
+    "OnPressedAccept": 6828,
+    "OnPressedLeft_Event": 8247,
+    "OnPressedRight_Event": 8172,
+    "OnPressed_Event": 7235,
+    "OnSelectDrinkCoutinue": 7657,
+    "OnSelectGoOutBar": 7519,
+    "OnStarted_9DDB310C496DD206FCBDC2B570A3F23B": 4299,
+    "OnTimelineFinished_6DCE9B88444703BF4A4526BED5D1E9C7": 3988,
+    "OnTimelineUpdate_6DCE9B88444703BF4A4526BED5D1E9C7": 4207,
+    "PopCoin": 8364,
+    "Restart Check Unhover": 8354,
+    "Result": 7155,
+    "Start CoinFlip": 7297,
+    "Start Select Reward Item": 7302,
+    "Wait Check Unhover": 8349,
+    "Wait Item Select": 8344
+   },
+   "entry_count": 26
+  },
+  "gameplay_event_tags": [
+   {
+    "is_wait_gameplay_event": false,
+    "pc": 875,
+    "tag": "Bacchus.Event.Turn.End",
+    "wait_return_var": null
+   },
+   {
+    "is_wait_gameplay_event": true,
+    "pc": 2840,
+    "tag": "Bacchus.Event.SkillItem.UnHovered",
+    "wait_return_var": null
+   },
+   {
+    "is_wait_gameplay_event": true,
+    "pc": 6188,
+    "tag": "Bacchus.Event.SkillItem.Hovered",
+    "wait_return_var": "CallFunc_WaitGameplayEvent_ReturnValue_1"
+   },
+   {
+    "is_wait_gameplay_event": true,
+    "pc": 7332,
+    "tag": "Bacchus.Event.SkillItem.Selected",
+    "wait_return_var": "CallFunc_WaitGameplayEvent_ReturnValue_2"
+   }
+  ],
+  "k2_activate_ability": {
+   "bust_call_pc": 6168,
+   "entry_pc": 6087,
+   "reaches_activate_pc": 4926,
+   "reaches_award_pcs_with_latent": [],
+   "reaches_award_pcs_without_latent": [],
+   "reaches_mark_fam_won_pc": 4349,
+   "reaches_runscript_async_pc": 4546,
+   "reaches_wb_coinflip_create_pc": 4963,
+   "recover_coin_flip_field": "bIsRecoverCoinFlip",
+   "recover_coin_flip_jump_code_offset": 6168,
+   "recover_coin_flip_jump_if_not_pc": 6117,
+   "start_coinflip_call_pc": 6153,
+   "witness_to_4349": [
+    6087,
+    6117,
+    6168,
+    6909,
+    6183,
+    4319,
+    4349
+   ],
+   "witness_to_4546": [
+    6087,
+    6117,
+    6168,
+    6909,
+    6183,
+    4319,
+    4349,
+    4391,
+    4410,
+    4429,
+    4448,
+    4546
+   ],
+   "witness_to_4963": [
+    6087,
+    6117,
+    6153,
+    7297,
+    7160,
+    7165,
+    4963
+   ]
+  },
+  "popcoin": {
+   "award_pcs": [
+    1596,
+    1646
+   ],
+   "body_pcs": {
+    "array_get_item0": 8427,
+    "delay_0_5": 8518,
+    "get_all_widgets": 8375,
+    "pop_coin_ui_call": 8482,
+    "pop_execution_flow": 8572,
+    "reset_found_widgets": 8364,
+    "return": 8573
+   },
+   "call_site_count_in_asset": 1,
+   "call_sites_pc": [
+    5828
+   ],
+   "delay": {
+    "execution_function": "ExecuteUbergraph_GA_MainGameState_BustBartender",
+    "is_delay": true,
+    "pc": 8518,
+    "seconds": 0.5,
+    "skip_offset": 1536,
+    "uid": -211763396
+   },
+   "delay3": {
+    "execution_function": "ExecuteUbergraph_GA_MainGameState_BustBartender",
+    "is_delay": true,
+    "pc": 1687,
+    "seconds": 3.0,
+    "skip_offset": 1367,
+    "uid": 1972044853
+   },
+   "entry_pc": 8364,
+   "latent_resume_pc": 1536,
+   "on_pressed_accept_call_pc": 1521,
+   "out_coin_ui_pc": 1485,
+   "pop_execution_flow_loop_end_pc": 1535,
+   "reaches_award_with_latent": true,
+   "reaches_award_without_latent": false,
+   "witness_to_1646_latent": [
+    8364,
+    8375,
+    8427,
+    8482,
+    8518,
+    1536,
+    1566,
+    1596,
+    1646
+   ]
+  },
+  "reachability": {
+   "After Reject": {
+    "award_pcs_with_latent": [],
+    "award_pcs_without_latent": [],
+    "entry_pc": 8359,
+    "key_pcs_with_latent": [],
+    "latent_states": 42,
+    "max_stack_latent": 3,
+    "sync_states": 17
+   },
+   "Bust": {
+    "award_pcs_with_latent": [],
+    "award_pcs_without_latent": [],
+    "entry_pc": 6909,
+    "key_pcs_with_latent": [
+     4349,
+     4546,
+     4926
+    ],
+    "latent_states": 22,
+    "max_stack_latent": 1,
+    "sync_states": 22
+   },
+   "Choise Get Special Item": {
+    "award_pcs_with_latent": [],
+    "award_pcs_without_latent": [],
+    "entry_pc": 7795,
+    "key_pcs_with_latent": [],
+    "latent_states": 33,
+    "max_stack_latent": 3,
+    "sync_states": 33
+   },
+   "EventReceived_334C80334531415DF37D4E8B059837AB": {
+    "award_pcs_with_latent": [],
+    "award_pcs_without_latent": [],
+    "entry_pc": 2621,
+    "key_pcs_with_latent": [],
+    "latent_states": 23,
+    "max_stack_latent": 3,
+    "sync_states": 23
+   },
+   "EventReceived_344672E54150CD98197E418DAF8970EC": {
+    "award_pcs_with_latent": [
+     1596,
+     1646
+    ],
+    "award_pcs_without_latent": [],
+    "entry_pc": 5625,
+    "key_pcs_with_latent": [
+     1536,
+     1367,
+     1596,
+     1646,
+     5828
+    ],
+    "latent_states": 106,
+    "max_stack_latent": 3,
+    "sync_states": 49
+   },
+   "EventReceived_D20FDB994A88EB75648139BBB4D9895D": {
+    "award_pcs_with_latent": [],
+    "award_pcs_without_latent": [],
+    "entry_pc": 6796,
+    "key_pcs_with_latent": [],
+    "latent_states": 13,
+    "max_stack_latent": 1,
+    "sync_states": 13
+   },
+   "K2_ActivateAbility": {
+    "award_pcs_with_latent": [],
+    "award_pcs_without_latent": [],
+    "entry_pc": 6087,
+    "key_pcs_with_latent": [
+     4349,
+     4546,
+     4926,
+     4963
+    ],
+    "latent_states": 38,
+    "max_stack_latent": 2,
+    "sync_states": 38
+   },
+   "OnAborted_9DDB310C496DD206FCBDC2B570A3F23B": {
+    "award_pcs_with_latent": [],
+    "award_pcs_without_latent": [],
+    "entry_pc": 4259,
+    "key_pcs_with_latent": [],
+    "latent_states": 3,
+    "max_stack_latent": 1,
+    "sync_states": 3
+   },
+   "OnCompleted_9DDB310C496DD206FCBDC2B570A3F23B": {
+    "award_pcs_with_latent": [],
+    "award_pcs_without_latent": [],
+    "entry_pc": 4279,
+    "key_pcs_with_latent": [],
+    "latent_states": 3,
+    "max_stack_latent": 1,
+    "sync_states": 3
+   },
+   "OnFailed_9DDB310C496DD206FCBDC2B570A3F23B": {
+    "award_pcs_with_latent": [],
+    "award_pcs_without_latent": [],
+    "entry_pc": 4239,
+    "key_pcs_with_latent": [],
+    "latent_states": 3,
+    "max_stack_latent": 1,
+    "sync_states": 3
+   },
+   "OnPressedAccept": {
+    "award_pcs_with_latent": [],
+    "award_pcs_without_latent": [],
+    "entry_pc": 6828,
+    "key_pcs_with_latent": [],
+    "latent_states": 46,
+    "max_stack_latent": 3,
+    "sync_states": 21
+   },
+   "OnPressedLeft_Event": {
+    "award_pcs_with_latent": [],
+    "award_pcs_without_latent": [],
+    "entry_pc": 8247,
+    "key_pcs_with_latent": [],
+    "latent_states": 52,
+    "max_stack_latent": 3,
+    "sync_states": 27
+   },
+   "OnPressedRight_Event": {
+    "award_pcs_with_latent": [],
+    "award_pcs_without_latent": [],
+    "entry_pc": 8172,
+    "key_pcs_with_latent": [],
+    "latent_states": 76,
+    "max_stack_latent": 3,
+    "sync_states": 51
+   },
+   "OnPressed_Event": {
+    "award_pcs_with_latent": [],
+    "award_pcs_without_latent": [],
+    "entry_pc": 7235,
+    "key_pcs_with_latent": [
+     4349,
+     4546,
+     4926
+    ],
+    "latent_states": 70,
+    "max_stack_latent": 2,
+    "sync_states": 15
+   },
+   "OnSelectDrinkCoutinue": {
+    "award_pcs_with_latent": [],
+    "award_pcs_without_latent": [],
+    "entry_pc": 7657,
+    "key_pcs_with_latent": [],
+    "latent_states": 5,
+    "max_stack_latent": 1,
+    "sync_states": 5
+   },
+   "OnSelectGoOutBar": {
+    "award_pcs_with_latent": [],
+    "award_pcs_without_latent": [],
+    "entry_pc": 7519,
+    "key_pcs_with_latent": [],
+    "latent_states": 5,
+    "max_stack_latent": 1,
+    "sync_states": 5
+   },
+   "OnStarted_9DDB310C496DD206FCBDC2B570A3F23B": {
+    "award_pcs_with_latent": [],
+    "award_pcs_without_latent": [],
+    "entry_pc": 4299,
+    "key_pcs_with_latent": [],
+    "latent_states": 3,
+    "max_stack_latent": 1,
+    "sync_states": 3
+   },
+   "OnTimelineFinished_6DCE9B88444703BF4A4526BED5D1E9C7": {
+    "award_pcs_with_latent": [],
+    "award_pcs_without_latent": [],
+    "entry_pc": 3988,
+    "key_pcs_with_latent": [],
+    "latent_states": 6,
+    "max_stack_latent": 1,
+    "sync_states": 6
+   },
+   "OnTimelineUpdate_6DCE9B88444703BF4A4526BED5D1E9C7": {
+    "award_pcs_with_latent": [],
+    "award_pcs_without_latent": [],
+    "entry_pc": 4207,
+    "key_pcs_with_latent": [],
+    "latent_states": 7,
+    "max_stack_latent": 1,
+    "sync_states": 7
+   },
+   "PopCoin": {
+    "award_pcs_with_latent": [
+     1596,
+     1646
+    ],
+    "award_pcs_without_latent": [],
+    "entry_pc": 8364,
+    "key_pcs_with_latent": [
+     1536,
+     1367,
+     1596,
+     1646
+    ],
+    "latent_states": 64,
+    "max_stack_latent": 3,
+    "sync_states": 7
+   },
+   "Restart Check Unhover": {
+    "award_pcs_with_latent": [],
+    "award_pcs_without_latent": [],
+    "entry_pc": 8354,
+    "key_pcs_with_latent": [],
+    "latent_states": 21,
+    "max_stack_latent": 3,
+    "sync_states": 21
+   },
+   "Result": {
+    "award_pcs_with_latent": [],
+    "award_pcs_without_latent": [],
+    "entry_pc": 7155,
+    "key_pcs_with_latent": [
+     4349,
+     4546,
+     4926
+    ],
+    "latent_states": 66,
+    "max_stack_latent": 2,
+    "sync_states": 11
+   },
+   "Start CoinFlip": {
+    "award_pcs_with_latent": [],
+    "award_pcs_without_latent": [],
+    "entry_pc": 7297,
+    "key_pcs_with_latent": [
+     4963
+    ],
+    "latent_states": 11,
+    "max_stack_latent": 2,
+    "sync_states": 11
+   },
+   "Start Select Reward Item": {
+    "award_pcs_with_latent": [],
+    "award_pcs_without_latent": [],
+    "entry_pc": 7302,
+    "key_pcs_with_latent": [
+     7302,
+     7332,
+     7422
+    ],
+    "latent_states": 72,
+    "max_stack_latent": 5,
+    "sync_states": 72
+   },
+   "Wait Check Unhover": {
+    "award_pcs_with_latent": [],
+    "award_pcs_without_latent": [],
+    "entry_pc": 8349,
+    "key_pcs_with_latent": [],
+    "latent_states": 21,
+    "max_stack_latent": 3,
+    "sync_states": 21
+   },
+   "Wait Item Select": {
+    "award_pcs_with_latent": [],
+    "award_pcs_without_latent": [],
+    "entry_pc": 8344,
+    "key_pcs_with_latent": [
+     7332,
+     7422
+    ],
+    "latent_states": 9,
+    "max_stack_latent": 1,
+    "sync_states": 9
+   }
+  },
+  "reachability_summary": {
+   "functions_reaching_award_with_latent": [
+    "EventReceived_344672E54150CD98197E418DAF8970EC",
+    "PopCoin"
+   ],
+   "functions_reaching_award_without_latent": []
+  },
+  "switch_value": {
+   "activate_pc": 4926,
+   "add_to_viewport_pc": 5035,
+   "callback_bind_pcs": [
+    4670,
+    4734,
+    4798,
+    4862
+   ],
+   "callbacks": {
+    "OnAborted_9DDB310C496DD206FCBDC2B570A3F23B": {
+     "calls_or_coin_tokens": [],
+     "entry_pc": 4259,
+     "noop": true,
+     "region_ops": [
+      "EX_LetObj",
+      "EX_PopExecutionFlow"
+     ],
+     "region_pcs": [
+      4259,
+      4278
+     ]
+    },
+    "OnCompleted_9DDB310C496DD206FCBDC2B570A3F23B": {
+     "calls_or_coin_tokens": [],
+     "entry_pc": 4279,
+     "noop": true,
+     "region_ops": [
+      "EX_LetObj",
+      "EX_PopExecutionFlow"
+     ],
+     "region_pcs": [
+      4279,
+      4298
+     ]
+    },
+    "OnFailed_9DDB310C496DD206FCBDC2B570A3F23B": {
+     "calls_or_coin_tokens": [],
+     "entry_pc": 4239,
+     "noop": true,
+     "region_ops": [
+      "EX_LetObj",
+      "EX_PopExecutionFlow"
+     ],
+     "region_pcs": [
+      4239,
+      4258
+     ]
+    },
+    "OnStarted_9DDB310C496DD206FCBDC2B570A3F23B": {
+     "calls_or_coin_tokens": [],
+     "entry_pc": 4299,
+     "noop": true,
+     "region_ops": [
+      "EX_LetObj",
+      "EX_PopExecutionFlow"
+     ],
+     "region_pcs": [
+      4299,
+      4318
+     ]
+    }
+   },
+   "callbacks_all_noop": true,
+   "cases": [
+    {
+     "index": "False",
+     "next_offset": 4596,
+     "script": "CS_Battle_Win",
+     "term_var": "Temp_object_Variable_2"
+    },
+    {
+     "index": "True",
+     "next_offset": 4610,
+     "script": "CS_EVENT_010_00",
+     "term_var": "Temp_object_Variable_1"
+    }
+   ],
+   "create_wb_coinflip_pc": 4963,
+   "end_goto_offset": 4619,
+   "false_script": "CS_Battle_Win",
+   "index_is_mark_fam_won_result": true,
+   "index_term_var": "Temp_bool_Variable",
+   "mark_fam_won": {
+    "method": "BCS_PlayerProgressSubsystem:MarkFamWon",
+    "pc": 4349,
+    "pcs": [
+     4349
+    ],
+    "receiver_var": "CallFunc_GetGameInstanceSubsystem_ReturnValue_1",
+    "result_var_in_statement": true
+   },
+   "polarity_ok": true,
+   "run_script_async_pc": 4546,
+   "run_script_async_stacknode": "CBS_AsyncAction_RunScript:RunScriptAsync",
+   "script_constants": {
+    "cs_battle_win": {
+     "asset": "/Game/Bacchus/EventScript/Battle/CS_Battle_Win",
+     "pcs": [
+      4429
+     ]
+    },
+    "cs_event_010_00": {
+     "asset": "/Game/Bacchus/EventScript/Event/EVENT_010/CS_EVENT_010_00",
+     "pcs": [
+      4410
+     ]
+    }
+   },
+   "set_wb_coinflip_field_pc": 5016,
+   "temp_bool_copy_pcs": [
+    4391
+   ],
+   "true_script": "CS_EVENT_010_00"
+  },
+  "ubergraph": {
+   "base_return_pc": 8573,
+   "export_index": 9,
+   "first_pc": 0,
+   "last_pc": 8575,
+   "name": "ExecuteUbergraph_GA_MainGameState_BustBartender",
+   "ordered_ascending": true,
+   "script_expression_count": 334,
+   "stmt_count": 334
+  }
+ },
+ "port": {
+  "conformance": {
+   "call_sequence": {
+    "expected": [
+     "Execute",
+     "GetAllWidgetsOfClass",
+     "Array_Get",
+     "Pop Coin UI",
+     "Delay",
+     "CalcVictoryCoinReward",
+     "AddCoin",
+     "FinishExecute"
+    ],
+    "ok": true,
+    "port": [
+     "Execute",
+     "GetAllWidgetsOfClass",
+     "Array_Get",
+     "Pop Coin UI",
+     "Delay",
+     "CalcVictoryCoinReward",
+     "AddCoin",
+     "FinishExecute"
+    ]
+   },
+   "execute_add_coin": {
+    "add_coin_invoked_flag": true,
+    "coin_balance_delta_assign_from_reward": true,
+    "no_progress_mutation": true,
+    "ok": true,
+    "progress_add_coin_call_sites": [],
+    "sets_reward_from_context": true
+   },
+   "field_results": {
+    "add_coin_method": {
+     "expected": "AddCoin",
+     "ok": true,
+     "port": "AddCoin"
+    },
+    "array_is_not_empty_guard": {
+     "expected": false,
+     "ok": true,
+     "port": false
+    },
+    "class_name": {
+     "expected": "BP_ChobiCommand_AddCoinBattleWin_C",
+     "ok": true,
+     "port": "BP_ChobiCommand_AddCoinBattleWin_C"
+    },
+    "delay_execution_function": {
+     "expected": "ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin",
+     "ok": true,
+     "port": "ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin"
+    },
+    "delay_linkage": {
+     "expected": 26,
+     "ok": true,
+     "port": 26
+    },
+    "delay_seconds": {
+     "expected": 0.5,
+     "ok": true,
+     "port": 0.5
+    },
+    "delay_uid": {
+     "expected": 1224517412,
+     "ok": true,
+     "port": 1224517412
+    },
+    "entry_offset": {
+     "expected": 182,
+     "ok": true,
+     "port": 182
+    },
+    "finish_call": {
+     "expected": "Class'CBS_Command:FinishExecute'",
+     "ok": true,
+     "port": "Class'CBS_Command:FinishExecute'"
+    },
+    "game_instance_subsystem": {
+     "expected": "BCS_PlayerProgressSubsystem",
+     "ok": true,
+     "port": "BCS_PlayerProgressSubsystem"
+    },
+    "has_latent_delay": {
+     "expected": true,
+     "ok": true,
+     "port": true
+    },
+    "package_short": {
+     "expected": "BP_ChobiCommand_AddCoinBattleWin",
+     "ok": true,
+     "port": "BP_ChobiCommand_AddCoinBattleWin"
+    },
+    "parent_execute_call": {
+     "expected": "Class'CBS_Command:Execute'",
+     "ok": true,
+     "port": "Class'CBS_Command:Execute'"
+    },
+    "reward_method": {
+     "expected": "CalcVictoryCoinReward",
+     "ok": true,
+     "port": "CalcVictoryCoinReward"
+    },
+    "ubergraph_expr_count": {
+     "expected": 18,
+     "ok": true,
+     "port": 18
+    },
+    "unguarded_array_get": {
+     "expected": true,
+     "ok": true,
+     "port": true
+    },
+    "widget_action": {
+     "expected": "PopCoinUI",
+     "ok": true,
+     "port": "PopCoinUI"
+    },
+    "widget_class": {
+     "expected": "WB_MainGame_C",
+     "ok": true,
+     "port": "WB_MainGame_C"
+    },
+    "world_subsystem": {
+     "expected": "BCS_MainGameSubsystem",
+     "ok": true,
+     "port": "BCS_MainGameSubsystem"
+    }
+   },
+   "fields_checked": 19,
+   "fields_ok_count": 19,
+   "mismatches": [],
+   "ok": true,
+   "steps": {
+    "expected_count": 15,
+    "expected_order": [
+     182,
+     192,
+     203,
+     255,
+     310,
+     346,
+     400,
+     401,
+     26,
+     56,
+     106,
+     136,
+     177,
+     15,
+     25
+    ],
+    "keyword_mismatches": [],
+    "latent_mismatches": [],
+    "ok": true,
+    "pc_order_ok": true,
+    "port_count": 15,
+    "port_pcs": [
+     182,
+     192,
+     203,
+     255,
+     310,
+     346,
+     400,
+     401,
+     26,
+     56,
+     106,
+     136,
+     177,
+     15,
+     25
+    ]
+   }
+  },
+  "parsed": {
+   "call_sequence": [
+    "Execute",
+    "GetAllWidgetsOfClass",
+    "Array_Get",
+    "Pop Coin UI",
+    "Delay",
+    "CalcVictoryCoinReward",
+    "AddCoin",
+    "FinishExecute"
+   ],
+   "execute_add_coin": {
+    "add_coin_invoked_flag": true,
+    "coin_balance_delta_assign_from_reward": true,
+    "no_progress_mutation": true,
+    "progress_add_coin_call_sites": [],
+    "sets_reward_from_context": true
+   },
+   "fields": {
+    "add_coin_method": "AddCoin",
+    "array_is_not_empty_guard": false,
+    "class_name": "BP_ChobiCommand_AddCoinBattleWin_C",
+    "delay_execution_function": "ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin",
+    "delay_linkage": 26,
+    "delay_seconds": 0.5,
+    "delay_uid": 1224517412,
+    "entry_offset": 182,
+    "finish_call": "Class'CBS_Command:FinishExecute'",
+    "game_instance_subsystem": "BCS_PlayerProgressSubsystem",
+    "has_latent_delay": true,
+    "package_short": "BP_ChobiCommand_AddCoinBattleWin",
+    "parent_execute_call": "Class'CBS_Command:Execute'",
+    "reward_method": "CalcVictoryCoinReward",
+    "ubergraph_expr_count": 18,
+    "unguarded_array_get": true,
+    "widget_action": "PopCoinUI",
+    "widget_class": "WB_MainGame_C",
+    "world_subsystem": "BCS_MainGameSubsystem"
+   },
+   "steps": [
+    {
+     "desc": "call parent Class'CBS_Command:Execute'",
+     "latent": false,
+     "pc": 182
+    },
+    {
+     "desc": "SetArray FoundWidgets = []",
+     "latent": false,
+     "pc": 192
+    },
+    {
+     "desc": "WidgetBlueprintLibrary:GetAllWidgetsOfClass(self, FoundWidgets, WB_MainGame_C, true)",
+     "latent": false,
+     "pc": 203
+    },
+    {
+     "desc": "KismetArrayLibrary:Array_Get(FoundWidgets, 0, Item) - unguarded; no Array_IsNotEmpty check",
+     "latent": false,
+     "pc": 255
+    },
+    {
+     "desc": "local virtual Item.Pop Coin UI()",
+     "latent": false,
+     "pc": 310
+    },
+    {
+     "desc": "KismetSystemLibrary:Delay(self, 0.5, LatentActionInfo{Linkage=SkipOffsetConst(26), Uid=1224517412, ExecutionFunction=ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin, CallbackTarget=self})",
+     "latent": false,
+     "pc": 346
+    },
+    {
+     "desc": "PopExecutionFlow -> 401",
+     "latent": false,
+     "pc": 400
+    },
+    {
+     "desc": "Return",
+     "latent": false,
+     "pc": 401
+    },
+    {
+     "desc": "SubsystemBlueprintLibrary:GetWorldSubsystem(self, BCS_MainGameSubsystem)",
+     "latent": true,
+     "pc": 26
+    },
+    {
+     "desc": "BCS_MainGameSubsystem:CalcVictoryCoinReward() -> reward",
+     "latent": true,
+     "pc": 56
+    },
+    {
+     "desc": "SubsystemBlueprintLibrary:GetGameInstanceSubsystem(self, BCS_PlayerProgressSubsystem)",
+     "latent": true,
+     "pc": 106
+    },
+    {
+     "desc": "BCS_PlayerProgressSubsystem:AddCoin(reward)",
+     "latent": true,
+     "pc": 136
+    },
+    {
+     "desc": "Jump(15) -> Class CBS_Command:FinishExecute @15",
+     "latent": true,
+     "pc": 177
+    },
+    {
+     "desc": "call parent Class'CBS_Command:FinishExecute'",
+     "latent": true,
+     "pc": 15
+    },
+    {
+     "desc": "PopExecutionFlow -> 401 Return",
+     "latent": true,
+     "pc": 25
+    }
+   ]
+  }
+ },
+ "probe_meta": {
+  "cue4parse_version": "1.2.2.202612",
+  "engine": {
+   "egame": "GAME_UE5_8"
+  },
+  "failed_count": 0,
+  "loaded_count": 2,
+  "mappings": {
+   "committed": false,
+   "source": "generated_from_shipping_executable",
+   "usmap_bytes": 1651197,
+   "usmap_sha256": "d43af4f51953947968efc9240a9eb132e35e58495910d6eb671f879fc08ad0de"
+  },
+  "requested_count": 2,
+  "schema": "dgps4.state_probe/1",
+  "tool": "tools/gameplay/state_probe"
+ },
+ "scan_refs": {
+  "errors": [],
+  "matched_files": [
+   "Bacchus/Art/UI/MainGame/CoinFlip/WB_CoinFlip.uasset",
+   "Bacchus/Art/UI/MainGame/CoinFlip/WB_CoinFlipResult.uasset",
+   "Bacchus/Art/UI/MainGame/DrawCard/WB_MainGame_DrawCard.uasset",
+   "Bacchus/Art/UI/MainGame/WB_MainGame.uasset",
+   "Bacchus/EventScript/Battle/CS_Battle_Draw.uasset",
+   "Bacchus/EventScript/Battle/CS_Battle_Win.uasset",
+   "Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.uasset",
+   "Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.uasset",
+   "Bacchus/EventScript/Event/EVENT_010/CS_EVENT_010_00.uasset",
+   "Bacchus/EventScript/Event/EVENT_110/CS_EVENT_110_00.uasset",
+   "Bacchus/Gameplay/MainGame/SkillCard/BP_SkillCard.uasset",
+   "Bacchus/Gameplay/MainGame/SkillItem/BP_SkillItem.uasset",
+   "Bacchus/Gameplay/MainGame/SkillItem/Skill/Ability/GA_SkillEffect_RecoverByCoinFlip.uasset",
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset",
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_ChoiseSkillItem.uasset",
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_DrawCard.uasset",
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard.uasset",
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectTrickCard.uasset",
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.uasset"
+  ],
+  "matching_packages": 19,
+  "packages_failed": 0,
+  "packages_scanned": 3672,
+  "pattern": "Start Select Reward Item|Wait Item Select|PopCoin|Pop Coin UI|Out Coin UI|SkillItem\\.Selected|SkillItem\\.Hovered|CalcVictoryCoinReward|AddCoinBattleWin|bIsRecoverCoinFlip|WB_CoinFlip|WB_CoinFlipResult|PopCoinUI|OnPressedAccept",
+  "schema": "dgps4.scan_refs/1",
+  "token_files": {
+   "Bacchus.Event.SkillItem.Hovered": [
+    "Bacchus/Gameplay/MainGame/SkillCard/BP_SkillCard.uasset",
+    "Bacchus/Gameplay/MainGame/SkillItem/BP_SkillItem.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_ChoiseSkillItem.uasset"
+   ],
+   "Bacchus.Event.SkillItem.Selected": [
+    "Bacchus/Gameplay/MainGame/SkillCard/BP_SkillCard.uasset",
+    "Bacchus/Gameplay/MainGame/SkillItem/BP_SkillItem.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_ChoiseSkillItem.uasset"
+   ],
+   "Out Coin UI": [
+    "Bacchus/Art/UI/MainGame/WB_MainGame.uasset",
+    "Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectTrickCard.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.uasset"
+   ],
+   "Pop Coin UI": [
+    "Bacchus/Art/UI/MainGame/WB_MainGame.uasset",
+    "Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectTrickCard.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.uasset"
+   ],
+   "PopCoin": [
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset"
+   ],
+   "PopCoinUI": [
+    "Bacchus/Art/UI/MainGame/DrawCard/WB_MainGame_DrawCard.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_DrawCard.uasset"
+   ],
+   "Start Select Reward Item": [
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset"
+   ],
+   "Wait Item Select": [
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset"
+   ],
+   "bIsRecoverCoinFlip": [
+    "Bacchus/Gameplay/MainGame/SkillItem/Skill/Ability/GA_SkillEffect_RecoverByCoinFlip.uasset",
+    "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset"
+   ]
+  },
+  "token_files_ok": true
+ },
+ "schema": "dgps4.fix12.agent15.t26_award_paths/1",
+ "session_source": {
+  "add_coin_call_sites": [
+   {
+    "arg": "-charged",
+    "line": 1380
+   },
+   {
+    "arg": "reward.coins",
+    "line": 2599
+   }
+  ],
+  "award_helper_add_coin_sites": [
+   {
+    "arg": "reward.coins",
+    "line": 2599
+   }
+  ],
+  "award_helper_defined": true,
+  "both_script_run_calls": false,
+  "classification": "fixed_polarity_single_award_helper",
+  "label": "src/gameplay/main_game_session.cpp",
+  "negative_charge_sites": [
+   {
+    "arg": "-charged",
+    "line": 1380
+   }
+  ],
+  "non_award_add_coin_sites": [
+   {
+    "arg": "-charged",
+    "line": 1380
+   }
+  ],
+  "non_award_non_negative_sites": [],
+  "polarity_fixed": true,
+  "polarity_ternary_true_battle_win": false,
+  "polarity_ternary_true_event_010": true,
+  "sha256": "fefb8ccb12a2c2f116aead75cb759d249e798475dbae6063a8fb853cab493f71",
+  "string_literal_counts": {
+   "CS_Battle_Win": 1,
+   "CS_EVENT_010_00": 1
+  }
+ },
+ "sources": {
+  "decoded": {
+   "bytes": 3447156,
+   "label": "analysis/gameplay/event_scripts_decoded.json",
+   "sha256": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c"
+  },
+  "handlers": {
+   "bytes": 35892,
+   "label": "src/story/src/recovered_core_handlers.cpp",
+   "sha256": "f083d35af72a4ab77f677408a6903fe1310193e7471fe45b62b02f24493eb0d4"
+  },
+  "header": {
+   "bytes": 22830,
+   "label": "src/story/include/dg/story/recovered_core_handlers.hpp",
+   "sha256": "e9094ed34f2452be8f6d7fe9754b6d46fd30991fc9c64566b707bfca86a6eff9"
+  },
+  "probe": {
+   "bytes": 250855,
+   "label": "reports/evidence/fix12/agent15/state_probe_t26_award_paths.json",
+   "sha256": "6b35090c188cdc9fd710a17f5c18d64da2eddaa8b84c303f75cf03074de32334"
+  },
+  "scan_refs": {
+   "bytes": 7035,
+   "label": "reports/evidence/fix12/agent15/scan_refs_t26_award_paths.json",
+   "sha256": "f3e16978fb9dfc7cd1fdd5b21bd7a5d800cc3c4b3a7c5b38925b506039e4e9c2"
+  },
+  "session_source": {
+   "bytes": 236184,
+   "label": "src/gameplay/main_game_session.cpp",
+   "sha256": "fefb8ccb12a2c2f116aead75cb759d249e798475dbae6063a8fb853cab493f71"
+  },
+  "vm": {
+   "bytes": 54174,
+   "label": "src/story/src/vm.cpp",
+   "sha256": "52898585c20ed8cdbebb3d2731b46b20395b4e5011ef2869f248f8078a0b8e49"
+  }
+ },
+ "tool": "tools/parity/fix12_agent15_t26_award_paths.py",
+ "verdicts": {
+  "add_coin_battle_win_latent_award": {
+   "detail": "Execute@182 sync 182..401 schedules Delay@346(0.5, SkipOffset 26, uid 1224517412); latent 26->56 CalcVictoryCoinReward->106->136 AddCoin->177 Jump15->FinishExecute@15->25 Pop->401; award unreachable without latent edges",
+   "status": "PASS"
+  },
+  "add_coin_battle_win_unguarded_array_get": {
+   "detail": "Array_Get@255 on FoundWidgets has no Array_IsNotEmpty / Array_IsValidIndex guard",
+   "status": "PASS"
+  },
+  "bust_bartender_award_only_in_popcoin": {
+   "detail": "only method calls CalcVictoryCoinReward@1596 / AddCoin@1646; only PopCoin body + EventReceived_344672 (via call@5828) reach them with latency; K2_ActivateAbility reaches neither",
+   "status": "PASS"
+  },
+  "decoded_award_occurrences_4_root_direct": {
+   "detail": "AddCoinBattleWin in 4 scripts (Draw@26, Win@26, EVENT_010@8, EVENT_110@40), all direct root commands; Win/EVENT_010 FamOverkill If only wraps TiltBoard+ShowOverkillBonus; EVENT_110 award skipped by Jump@22->48",
+   "status": "PASS"
+  },
+  "decoded_hide_coin_ui_occurrences_6": {
+   "detail": "HideCoinUI root commands: Draw@30, Win@53, EVENT_010@20,41, GetKey_Gold@10, GetKey_Silver@10 (6 total, all root-direct)",
+   "status": "PASS"
+  },
+  "exe_markfamwon_and_strings": {
+   "detail": "exe sha256/size match; MarkFamWon impl prefix+patterns match @VA 0x144e0d530; startup strings absent / core names 1 ASCII each",
+   "status": "PASS"
+  },
+  "popcoin_statically_orphaned": {
+   "detail": "PopCoin called only @5828 <- EventReceived_344672 bound @7422 to SkillItem.Selected wait created @7332 inside uncalled Start Select Reward Item@7302 / Wait Item Select@8344; 0 refs in 3672 pkgs; 0 exe strings",
+   "status": "PASS"
+  },
+  "port_add_coin_battle_win_conformance": {
+   "detail": "make_add_coin_battle_win(): 19/19 fields, 15/15 steps (pc order + latent flags + keywords), call_sequence, execute_add_coin flags match original",
+   "fields_ok": "19/19",
+   "mismatches": [],
+   "status": "PASS"
+  },
+  "port_bp_award_no_progress_mutation": {
+   "detail": "execute_add_coin() only sets coin_balance_delta/events; vm.cpp const default BpExecutionContext has reward=0/widget_count=0; 0 add_coin call sites in src/story/src",
+   "status": "PASS"
+  },
+  "probe_integrity": {
+   "detail": "state_probe loaded 2/2 assets; BustBartender 334 stmts/26 entries; AddCoinBattleWin 18 stmts/1 entry",
+   "status": "PASS"
+  },
+  "runscript_async_callbacks_noop": {
+   "detail": "OnStarted/OnCompleted/OnAborted/OnFailed @4239/4259/4279/4299 are LetObj+PopExecutionFlow no-ops; no Delay(3)/Out Coin UI/Turn.End/ChoiseSkillItem in callbacks; Activate@4926 then Create WB_CoinFlip@4963",
+   "status": "PASS"
+  },
+  "runtime_executed_path": {
+   "detail": "static wiring proves RunScriptAsync->CS_EVENT_010_00/CS_Battle_Win->AddCoinBattleWin latent award is the only wired award path and PopCoin is statically orphaned; live original capture / PS4 console remains BLOCKED (B_RUNTIME_CAPTURE)",
+   "status": "UNRESOLVED_STATIC_BLOCKED_RUNTIME"
+  },
+  "switchvalue_polarity_true_event010_false_battlewin": {
+   "detail": "MarkFamWon@4349 -> Temp_bool_Variable@4391 -> SwitchValue@4546: True->CS_EVENT_010_00@4410, False->CS_Battle_Win@4429 (RunScriptAsync@4546)",
+   "status": "PASS"
+  }
+ },
+ "vm_and_story": {
+  "bp_vm_effect": "events_only_default_reward_zero_no_progress_mutation",
+  "execution_context_defaults": {
+   "main_game_widget_count": 0,
+   "victory_coin_reward": 0
+  },
+  "ok": true,
+  "story_src_add_coin_call_sites": [],
+  "story_src_files_scanned": 10,
+  "vm_add_coin_call_sites": [],
+  "vm_context_field_assignments": 0,
+  "vm_default_context_const_uses": 1
+ }
+}

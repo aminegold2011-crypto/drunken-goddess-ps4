@@ -1,0 +1,1952 @@
+{
+  "schema": "fix12.agent6.retry_save_state_probe.v1",
+  "task": "fix12",
+  "agent": 6,
+  "method": "raw PE byte/call/jmp anchors (stdlib) + recovered reference model + decoded bundle check",
+  "exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "skipped": false,
+    "size": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "image_base": "0x140000000",
+    "pinned_size": 151393064,
+    "pinned_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "pinned_image_base": "0x140000000",
+    "size_ok": true,
+    "sha256_ok": true
+  },
+  "functions": {
+    "retry_from_last_battle_on_retry": {
+      "va": "0x144e0f840",
+      "pdata": null
+    },
+    "retry_from_previous_search_on_retry": {
+      "va": "0x144e0f870",
+      "pdata": {
+        "begin_va": "0x144e0f870",
+        "end_va": "0x144e0f8cb",
+        "unwind_va": "0x148186b84"
+      },
+      "pdata_fragments": [
+        {
+          "begin_va": "0x144e0f870",
+          "end_va": "0x144e0f8cb",
+          "unwind_va": "0x148186b84"
+        }
+      ]
+    },
+    "retry_fallback_tail": {
+      "va": "0x144e0fcd0",
+      "pdata": {
+        "begin_va": "0x144e0fcd0",
+        "end_va": "0x144e0fcfd",
+        "unwind_va": "0x1484bee4c"
+      }
+    },
+    "retry_from_search_on_retry": {
+      "va": "0x144e0fd00",
+      "pdata": {
+        "begin_va": "0x144e0fd00",
+        "end_va": "0x144e0fdf8",
+        "unwind_va": "0x1481759bc"
+      }
+    },
+    "reset_progress_for_new_game": {
+      "va": "0x144e106f0",
+      "pdata": {
+        "begin_va": "0x144e106f0",
+        "end_va": "0x144e10780",
+        "unwind_va": "0x1484befa0"
+      }
+    },
+    "challenge_tail": {
+      "va": "0x144e0e970",
+      "pdata": {
+        "begin_va": "0x144e0e970",
+        "end_va": "0x144e0eb48",
+        "unwind_va": "0x1481df9fc"
+      }
+    },
+    "challenge_clear": {
+      "va": "0x144e08ae0",
+      "pdata": {
+        "begin_va": "0x144e08ae0",
+        "end_va": "0x144e08f98",
+        "unwind_va": "0x14817aba8"
+      }
+    },
+    "pending_token_callback": {
+      "va": "0x144e0e090",
+      "pdata": {
+        "begin_va": "0x144e0e090",
+        "end_va": "0x144e0e152",
+        "unwind_va": "0x148389530"
+      }
+    },
+    "get_retry_open_level_options": {
+      "va": "0x144e65a70",
+      "pdata": {
+        "begin_va": "0x144e65a70",
+        "end_va": "0x144e65be6",
+        "unwind_va": "0x1481efe1c"
+      }
+    },
+    "challenge_check": {
+      "va": "0x144e0c370",
+      "pdata": {
+        "begin_va": "0x144e0c370",
+        "end_va": "0x144e0c39b",
+        "unwind_va": "0x148175954"
+      }
+    }
+  },
+  "byte_checks": {
+    "total": 100,
+    "passed": 100,
+    "rows": [
+      {
+        "va": "0x144e0f840",
+        "bytes": "33c0c681b401000001488981c80100008981b0010000c681b601000000c681b801000000c3",
+        "desc": "RetryFromLastBattleOnRetry: xor eax,eax; byte[rcx+1b4]=1; [rcx+1c8]=rax; [rcx+1b0]=eax; byte[rcx+1b6]=0; byte[rcx+1b8]=0; ret",
+        "ok": true,
+        "got": "33c0c681b401000001488981c80100008981b0010000c681b601000000c681b801000000c3"
+      },
+      {
+        "va": "0x144e0f870",
+        "bytes": "48895c2420554883ec30",
+        "desc": "RetryFromPreviousSearch prologue",
+        "ok": true,
+        "got": "48895c2420554883ec30"
+      },
+      {
+        "va": "0x144e0f87a",
+        "bytes": "488b81c0010000",
+        "desc": "RetryFromPreviousSearch: mov rax,[rcx+0x1c0] (previous-search snapshot)",
+        "ok": true,
+        "got": "488b81c0010000"
+      },
+      {
+        "va": "0x144e0f886",
+        "bytes": "4885c00f8441040000",
+        "desc": "RetryFromPreviousSearch: null snapshot -> je 0x144e0fcd0 fallback",
+        "ok": true,
+        "got": "4885c00f8441040000"
+      },
+      {
+        "va": "0x144e0f8c0",
+        "bytes": "a9000020100f8505040000",
+        "desc": "RetryFromPreviousSearch: test eax,0x10200000; jne 0x144e0fcd0 (class check)",
+        "ok": true,
+        "got": "a9000020100f8505040000"
+      },
+      {
+        "va": "0x144e0f8d0",
+        "bytes": "488bbbc0010000",
+        "desc": "RetryFromPreviousSearch: mov rdi,[rbx+0x1c0]",
+        "ok": true,
+        "got": "488bbbc0010000"
+      },
+      {
+        "va": "0x144e0f8d7",
+        "bytes": "4038af800200007532",
+        "desc": "RetryFromPreviousSearch: cmp byte[rdi+0x280],bpl; jne success path (0x912)",
+        "ok": true,
+        "got": "4038af800200007532"
+      },
+      {
+        "va": "0x144e0f8e0",
+        "bytes": "488b7c2450c683b4010000014088abb60100004088abb80100004889abc801000089abb0010000",
+        "desc": "inline fallback: byte[+1b4]=1; +1b6=0; +1b8=0; qword[+1c8]=0; dword[+1b0]=0",
+        "ok": true,
+        "got": "488b7c2450c683b4010000014088abb60100004088abb80100004889abc801000089abb0010000"
+      },
+      {
+        "va": "0x144e0f912",
+        "bytes": "33c9",
+        "desc": "success path: xor ecx,ecx",
+        "ok": true,
+        "got": "33c9"
+      },
+      {
+        "va": "0x144e0f954",
+        "bytes": "8b879002000085c07e0689878c020000",
+        "desc": "if dword[rdi+0x290]>0 (signed) then dword[rdi+0x28c]=dword[rdi+0x290]",
+        "ok": true,
+        "got": "8b879002000085c07e0689878c020000"
+      },
+      {
+        "va": "0x144e0f96b",
+        "bytes": "c683b601000001",
+        "desc": "success: byte[rbx+0x1b6]=1",
+        "ok": true,
+        "got": "c683b601000001"
+      },
+      {
+        "va": "0x144e0f972",
+        "bytes": "c683b801000001",
+        "desc": "success: byte[rbx+0x1b8]=1",
+        "ok": true,
+        "got": "c683b801000001"
+      },
+      {
+        "va": "0x144e0f979",
+        "bytes": "4088abb4010000",
+        "desc": "success: byte[rbx+0x1b4]=0",
+        "ok": true,
+        "got": "4088abb4010000"
+      },
+      {
+        "va": "0x144e0f980",
+        "bytes": "89abb0010000",
+        "desc": "success: dword[rbx+0x1b0]=0",
+        "ok": true,
+        "got": "89abb0010000"
+      },
+      {
+        "va": "0x144e0fca6",
+        "bytes": "8b83d001000033d2488bcb89836c020000",
+        "desc": "success tail: eax=dword[+1d0]; dword[+0x26c]=eax",
+        "ok": true,
+        "got": "8b83d001000033d2488bcb89836c020000"
+      },
+      {
+        "va": "0x144e0fccb",
+        "bytes": "e94068ffff",
+        "desc": "success tail: jmp 0x144e06510 (save/subsystem sync)",
+        "ok": true,
+        "got": "e94068ffff"
+      },
+      {
+        "va": "0x144e0fcd0",
+        "bytes": "c683b4010000014088abb60100004088abb80100004889abc801000089abb0010000",
+        "desc": "fallback 0x144e0fcd0: +1b4=1; +1b6=0; +1b8=0; qword[+1c8]=0; dword[+1b0]=0",
+        "ok": true,
+        "got": "c683b4010000014088abb60100004088abb80100004889abc801000089abb0010000"
+      },
+      {
+        "va": "0x144e0fd00",
+        "bytes": "48895c2410574883ec20",
+        "desc": "RetryFromSearchOnRetry prologue",
+        "ok": true,
+        "got": "48895c2410574883ec20"
+      },
+      {
+        "va": "0x144e0fd0a",
+        "bytes": "488bb9d8030000",
+        "desc": "RetryFromSearch: mov rdi,[rcx+0x3d8] (current save)",
+        "ok": true,
+        "got": "488bb9d8030000"
+      },
+      {
+        "va": "0x144e0fd14",
+        "bytes": "c681b801000000",
+        "desc": "RetryFromSearch: byte[rcx+0x1b8]=0",
+        "ok": true,
+        "got": "c681b801000000"
+      },
+      {
+        "va": "0x144e0fd1e",
+        "bytes": "7425",
+        "desc": "RetryFromSearch: null save -> je 0x144e0fd45 (new save 0x144e04b30)",
+        "ok": true,
+        "got": "7425"
+      },
+      {
+        "va": "0x144e0fd43",
+        "bytes": "eb05",
+        "desc": "RetryFromSearch: skip new-save call",
+        "ok": true,
+        "got": "eb05"
+      },
+      {
+        "va": "0x144e0fd66",
+        "bytes": "4889bbc8010000",
+        "desc": "RetryFromSearch: qword[rbx+0x1c8]=copy",
+        "ok": true,
+        "got": "4889bbc8010000"
+      },
+      {
+        "va": "0x144e0fd6d",
+        "bytes": "488bcb",
+        "desc": "RetryFromSearch: mov rcx,rbx before 0x144e13730",
+        "ok": true,
+        "got": "488bcb"
+      },
+      {
+        "va": "0x144e0fd70",
+        "bytes": "e8bb390000",
+        "desc": "RetryFromSearch: call 0x144e13730(this, copy)",
+        "ok": true,
+        "got": "e8bb390000"
+      },
+      {
+        "va": "0x144e0fd7b",
+        "bytes": "ff9070010000",
+        "desc": "RetryFromSearch: call vtable[+0x170] getter",
+        "ok": true,
+        "got": "ff9070010000"
+      },
+      {
+        "va": "0x144e0fd89",
+        "bytes": "e8729cfaff",
+        "desc": "RetryFromSearch: call 0x144db9a00",
+        "ok": true,
+        "got": "e8729cfaff"
+      },
+      {
+        "va": "0x144e0fd99",
+        "bytes": "488b91e8020000488bc8ffd2",
+        "desc": "RetryFromSearch: call vtable[+0x2e8]",
+        "ok": true,
+        "got": "488b91e8020000488bc8ffd2"
+      },
+      {
+        "va": "0x144e0fda9",
+        "bytes": "80bfc8000000007516",
+        "desc": "RetryFromSearch: cmp byte[rdi+0xc8],0; jne skip snapshot",
+        "ok": true,
+        "got": "80bfc8000000007516"
+      },
+      {
+        "va": "0x144e0fdb2",
+        "bytes": "488b93c8010000488bcf4881c280020000",
+        "desc": "RetryFromSearch: rdx = [rbx+0x1c8]+0x280",
+        "ok": true,
+        "got": "488b93c8010000488bcf4881c280020000"
+      },
+      {
+        "va": "0x144e0fdc3",
+        "bytes": "e8f8100100",
+        "desc": "RetryFromSearch: call 0x144e20ec0 (search snapshot -> copy+0x280)",
+        "ok": true,
+        "got": "e8f8100100"
+      },
+      {
+        "va": "0x144e0fdc8",
+        "bytes": "488b83c8010000",
+        "desc": "RetryFromSearch: rax=[rbx+0x1c8]",
+        "ok": true,
+        "got": "488b83c8010000"
+      },
+      {
+        "va": "0x144e0fdcf",
+        "bytes": "0fb68880020000888bb6010000",
+        "desc": "RetryFromSearch: byte[+1b6]=byte[copy+0x280]",
+        "ok": true,
+        "got": "0fb68880020000888bb6010000"
+      },
+      {
+        "va": "0x144e0fddc",
+        "bytes": "c683b401000000",
+        "desc": "RetryFromSearch: byte[+1b4]=0",
+        "ok": true,
+        "got": "c683b401000000"
+      },
+      {
+        "va": "0x144e0fde3",
+        "bytes": "c783b001000000000000",
+        "desc": "RetryFromSearch: dword[+1b0]=0",
+        "ok": true,
+        "got": "c783b001000000000000"
+      },
+      {
+        "va": "0x144e0fdf7",
+        "bytes": "c3",
+        "desc": "RetryFromSearch: ret",
+        "ok": true,
+        "got": "c3"
+      },
+      {
+        "va": "0x144e106f0",
+        "bytes": "40555657488d6c24d04881ec30010000",
+        "desc": "ResetProgressForNewGame prologue",
+        "ok": true,
+        "got": "40555657488d6c24d04881ec30010000"
+      },
+      {
+        "va": "0x144e10708",
+        "bytes": "e873ff66ff",
+        "desc": "Reset: call 0x144480680 ShippingDemoFlag",
+        "ok": true,
+        "got": "e873ff66ff"
+      },
+      {
+        "va": "0x144e1070d",
+        "bytes": "84c0751b",
+        "desc": "Reset: test al,al; jne 0x144e1072c normal path (demo)",
+        "ok": true,
+        "got": "84c0751b"
+      },
+      {
+        "va": "0x144e10711",
+        "bytes": "80bff0030000017512",
+        "desc": "Reset: cmp byte[rdi+0x3f0],1; jne normal path (exact equality)",
+        "ok": true,
+        "got": "80bff0030000017512"
+      },
+      {
+        "va": "0x144e10727",
+        "bytes": "e944e2ffff",
+        "desc": "Reset: tail jmp 0x144e0e970 challenge path",
+        "ok": true,
+        "got": "e944e2ffff"
+      },
+      {
+        "va": "0x144e1072c",
+        "bytes": "4038b718040000",
+        "desc": "Reset normal: cmp byte[rdi+0x418],sil",
+        "ok": true,
+        "got": "4038b718040000"
+      },
+      {
+        "va": "0x144e10733",
+        "bytes": "0f85f40d0000",
+        "desc": "Reset normal: jne 0x144e1152d (return 0)",
+        "ok": true,
+        "got": "0f85f40d0000"
+      },
+      {
+        "va": "0x144e10739",
+        "bytes": "4038b719040000",
+        "desc": "Reset normal: cmp byte[rdi+0x419],sil",
+        "ok": true,
+        "got": "4038b719040000"
+      },
+      {
+        "va": "0x144e10740",
+        "bytes": "0f85e70d0000",
+        "desc": "Reset normal: jne 0x144e1152d (return 0)",
+        "ok": true,
+        "got": "0f85e70d0000"
+      },
+      {
+        "va": "0x144e10746",
+        "bytes": "8b97b001000085d27430",
+        "desc": "Reset: edx=dword[+1b0]; test edx,edx; je 0x144e10780",
+        "ok": true,
+        "got": "8b97b001000085d27430"
+      },
+      {
+        "va": "0x144e10750",
+        "bytes": "6689b7b6010000",
+        "desc": "Reset pending-token: word[+1b6]=0 (1b6/1b7)",
+        "ok": true,
+        "got": "6689b7b6010000"
+      },
+      {
+        "va": "0x144e1075a",
+        "bytes": "4088b7b8010000",
+        "desc": "Reset pending-token: byte[+1b8]=0",
+        "ok": true,
+        "got": "4088b7b8010000"
+      },
+      {
+        "va": "0x144e10761",
+        "bytes": "4889b7c8010000",
+        "desc": "Reset pending-token: qword[+1c8]=0",
+        "ok": true,
+        "got": "4889b7c8010000"
+      },
+      {
+        "va": "0x144e10768",
+        "bytes": "89b7b0010000",
+        "desc": "Reset pending-token: dword[+1b0]=0",
+        "ok": true,
+        "got": "89b7b0010000"
+      },
+      {
+        "va": "0x144e1076e",
+        "bytes": "e81dd9ffff",
+        "desc": "Reset pending-token: call 0x144e0e090(this, old token)",
+        "ok": true,
+        "got": "e81dd9ffff"
+      },
+      {
+        "va": "0x144e10773",
+        "bytes": "b001",
+        "desc": "Reset pending-token: mov al,1 (return 1)",
+        "ok": true,
+        "got": "b001"
+      },
+      {
+        "va": "0x144e10788",
+        "bytes": "4038b7b6010000",
+        "desc": "Reset: cmp byte[rdi+0x1b6],sil",
+        "ok": true,
+        "got": "4038b7b6010000"
+      },
+      {
+        "va": "0x144e1078f",
+        "bytes": "0f84af000000",
+        "desc": "Reset: je 0x144e10844 (no pending search)",
+        "ok": true,
+        "got": "0f84af000000"
+      },
+      {
+        "va": "0x144e10795",
+        "bytes": "488b87c80100004885c00f849f000000",
+        "desc": "Reset: rax=[rdi+0x1c8]; test; je 0x144e10844",
+        "ok": true,
+        "got": "488b87c80100004885c00f849f000000"
+      },
+      {
+        "va": "0x144e107d9",
+        "bytes": "a9000020107564",
+        "desc": "Reset: test eax,0x10200000; jne 0x144e10844 (class check)",
+        "ok": true,
+        "got": "a9000020107564"
+      },
+      {
+        "va": "0x144e107e0",
+        "bytes": "0fb69fb8010000",
+        "desc": "Reset consumed-continue: bl=byte[+1b8]",
+        "ok": true,
+        "got": "0fb69fb8010000"
+      },
+      {
+        "va": "0x144e107f5",
+        "bytes": "66c787b60100000001",
+        "desc": "Reset consumed-continue: word[+1b6]=0x0100 (1b6=0,1b7=1)",
+        "ok": true,
+        "got": "66c787b60100000001"
+      },
+      {
+        "va": "0x144e107fe",
+        "bytes": "4088b7d4010000",
+        "desc": "Reset consumed-continue: byte[+1d4]=0",
+        "ok": true,
+        "got": "4088b7d4010000"
+      },
+      {
+        "va": "0x144e10805",
+        "bytes": "4088b7b5010000",
+        "desc": "Reset consumed-continue: byte[+1b5]=0",
+        "ok": true,
+        "got": "4088b7b5010000"
+      },
+      {
+        "va": "0x144e1080c",
+        "bytes": "4088b7b8010000",
+        "desc": "Reset consumed-continue: byte[+1b8]=0",
+        "ok": true,
+        "got": "4088b7b8010000"
+      },
+      {
+        "va": "0x144e10813",
+        "bytes": "e86857ffff",
+        "desc": "Reset consumed-continue: call 0x144e05f80(this, +1c8, bl)",
+        "ok": true,
+        "got": "e86857ffff"
+      },
+      {
+        "va": "0x144e10818",
+        "bytes": "84db740c",
+        "desc": "Reset consumed-continue: test bl,bl; je skip +26c shift",
+        "ok": true,
+        "got": "84db740c"
+      },
+      {
+        "va": "0x144e1081c",
+        "bytes": "8b87d001000089876c020000",
+        "desc": "Reset consumed-continue: if bl dword[+26c]=dword[+1d0]",
+        "ok": true,
+        "got": "8b87d001000089876c020000"
+      },
+      {
+        "va": "0x144e10828",
+        "bytes": "4889b7c8010000",
+        "desc": "Reset consumed-continue: qword[+1c8]=0",
+        "ok": true,
+        "got": "4889b7c8010000"
+      },
+      {
+        "va": "0x144e1082f",
+        "bytes": "b001",
+        "desc": "Reset consumed-continue: mov al,1",
+        "ok": true,
+        "got": "b001"
+      },
+      {
+        "va": "0x144e10844",
+        "bytes": "4088b7d40100004088b7b7010000",
+        "desc": "Reset: byte[+1d4]=0; byte[+1b7]=0",
+        "ok": true,
+        "got": "4088b7d40100004088b7b7010000"
+      },
+      {
+        "va": "0x144e10852",
+        "bytes": "4038b7b4010000",
+        "desc": "Reset: cmp byte[+1b4],sil",
+        "ok": true,
+        "got": "4038b7b4010000"
+      },
+      {
+        "va": "0x144e10859",
+        "bytes": "0f844a040000",
+        "desc": "Reset: je 0x144e10ca9 (new-game clear path)",
+        "ok": true,
+        "got": "0f844a040000"
+      },
+      {
+        "va": "0x144e10866",
+        "bytes": "66c787b40100000001",
+        "desc": "Reset last-battle: word[+1b4]=0x0100 (1b4=0,1b5=1)",
+        "ok": true,
+        "got": "66c787b40100000001"
+      },
+      {
+        "va": "0x144e10c98",
+        "bytes": "c6871c04000001",
+        "desc": "Reset last-battle: byte[+41c]=1",
+        "ok": true,
+        "got": "c6871c04000001"
+      },
+      {
+        "va": "0x144e10c9f",
+        "bytes": "e8ecc5ffff",
+        "desc": "Reset last-battle: call 0x144e0d290",
+        "ok": true,
+        "got": "e8ecc5ffff"
+      },
+      {
+        "va": "0x144e10ca9",
+        "bytes": "4889b7c80100004889b7c0010000",
+        "desc": "Reset new-game: qword[+1c8]=0; qword[+1c0]=0",
+        "ok": true,
+        "got": "4889b7c80100004889b7c0010000"
+      },
+      {
+        "va": "0x144e10d17",
+        "bytes": "6689b7b5010000",
+        "desc": "Reset new-game: word[+1b5]=0 (1b5/1b6)",
+        "ok": true,
+        "got": "6689b7b5010000"
+      },
+      {
+        "va": "0x144e1152d",
+        "bytes": "32c0",
+        "desc": "Reset blocked: xor al,al (return 0)",
+        "ok": true,
+        "got": "32c0"
+      },
+      {
+        "va": "0x144e11539",
+        "bytes": "c3",
+        "desc": "Reset blocked: ret",
+        "ok": true,
+        "got": "c3"
+      },
+      {
+        "va": "0x144e0e970",
+        "bytes": "48895c240848897c241855488bec4883ec70488bd9",
+        "desc": "Challenge tail prologue",
+        "ok": true,
+        "got": "48895c240848897c241855488bec4883ec70488bd9"
+      },
+      {
+        "va": "0x144e0e985",
+        "bytes": "e8f61c67ff",
+        "desc": "Challenge tail: call 0x144480680 ShippingDemoFlag",
+        "ok": true,
+        "got": "e8f61c67ff"
+      },
+      {
+        "va": "0x144e0e98a",
+        "bytes": "84c00f85a2010000",
+        "desc": "Challenge tail: test al,al; jne 0x144e0eb34 (return 0)",
+        "ok": true,
+        "got": "84c00f85a2010000"
+      },
+      {
+        "va": "0x144e0e992",
+        "bytes": "80bbf0030000010f8595010000",
+        "desc": "Challenge tail: cmp byte[rbx+0x3f0],1; jne 0x144e0eb34",
+        "ok": true,
+        "got": "80bbf0030000010f8595010000"
+      },
+      {
+        "va": "0x144e0e99f",
+        "bytes": "3883190400000f8589010000",
+        "desc": "Challenge tail: cmp byte[rbx+0x419],al(0); jne 0x144e0eb34 (+418 not checked)",
+        "ok": true,
+        "got": "3883190400000f8589010000"
+      },
+      {
+        "va": "0x144e0e9ab",
+        "bytes": "488bcb",
+        "desc": "Challenge tail: mov rcx,rbx before new save call",
+        "ok": true,
+        "got": "488bcb"
+      },
+      {
+        "va": "0x144e0e9ae",
+        "bytes": "e87d61ffff",
+        "desc": "Challenge tail: call 0x144e04b30 (new save)",
+        "ok": true,
+        "got": "e87d61ffff"
+      },
+      {
+        "va": "0x144e0e9b9",
+        "bytes": "0f8475010000",
+        "desc": "Challenge tail: null save -> je 0x144e0eb34 (return 0)",
+        "ok": true,
+        "got": "0f8475010000"
+      },
+      {
+        "va": "0x144e0e9f2",
+        "bytes": "e8e9a0ffff",
+        "desc": "Challenge tail: call 0x144e08ae0 (clear retry state)",
+        "ok": true,
+        "got": "e8e9a0ffff"
+      },
+      {
+        "va": "0x144e0eaee",
+        "bytes": "80bb1a04000000",
+        "desc": "Challenge tail: cmp byte[rbx+0x41a],0",
+        "ok": true,
+        "got": "80bb1a04000000"
+      },
+      {
+        "va": "0x144e0eaf5",
+        "bytes": "c683d401000001",
+        "desc": "Challenge tail: byte[+1d4]=1",
+        "ok": true,
+        "got": "c683d401000001"
+      },
+      {
+        "va": "0x144e0eafc",
+        "bytes": "c6833202000000",
+        "desc": "Challenge tail: byte[+0x232]=0",
+        "ok": true,
+        "got": "c6833202000000"
+      },
+      {
+        "va": "0x144e0eb03",
+        "bytes": "751b",
+        "desc": "Challenge tail: jne 0x144e0eb20 (broadcast only when +41a was 0)",
+        "ok": true,
+        "got": "751b"
+      },
+      {
+        "va": "0x144e0eb0c",
+        "bytes": "c6831a04000001",
+        "desc": "Challenge tail: byte[+41a]=1",
+        "ok": true,
+        "got": "c6831a04000001"
+      },
+      {
+        "va": "0x144e0eb17",
+        "bytes": "c6451801",
+        "desc": "Challenge tail: event arg byte=1 (broadcast)",
+        "ok": true,
+        "got": "c6451801"
+      },
+      {
+        "va": "0x144e0eb1b",
+        "bytes": "e890434ffd",
+        "desc": "Challenge tail: call 0x142302eb0 (event broadcast)",
+        "ok": true,
+        "got": "e890434ffd"
+      },
+      {
+        "va": "0x144e0eb20",
+        "bytes": "b001",
+        "desc": "Challenge tail: mov al,1 (return 1)",
+        "ok": true,
+        "got": "b001"
+      },
+      {
+        "va": "0x144e08afb",
+        "bytes": "c6811c04000000",
+        "desc": "Challenge clear: byte[+41c]=0",
+        "ok": true,
+        "got": "c6811c04000000"
+      },
+      {
+        "va": "0x144e08b02",
+        "bytes": "4c89b9b0010000",
+        "desc": "Challenge clear: qword[+1b0]=0 (dword 1b0 + bytes 1b4..1b7)",
+        "ok": true,
+        "got": "4c89b9b0010000"
+      },
+      {
+        "va": "0x144e08b10",
+        "bytes": "4488b9b8010000",
+        "desc": "Challenge clear: byte[+1b8]=0",
+        "ok": true,
+        "got": "4488b9b8010000"
+      },
+      {
+        "va": "0x144e08b1a",
+        "bytes": "4c89b9c8010000",
+        "desc": "Challenge clear: qword[+1c8]=0",
+        "ok": true,
+        "got": "4c89b9c8010000"
+      },
+      {
+        "va": "0x144e08b21",
+        "bytes": "4c89b9c0010000",
+        "desc": "Challenge clear: qword[+1c0]=0",
+        "ok": true,
+        "got": "4c89b9c0010000"
+      },
+      {
+        "va": "0x144e08b28",
+        "bytes": "4488b9d4010000",
+        "desc": "Challenge clear: byte[+1d4]=0",
+        "ok": true,
+        "got": "4488b9d4010000"
+      },
+      {
+        "va": "0x144e08b2f",
+        "bytes": "c781d001000001000000",
+        "desc": "Challenge clear: dword[+1d0]=1",
+        "ok": true,
+        "got": "c781d001000001000000"
+      }
+    ]
+  },
+  "call_checks": {
+    "total": 17,
+    "passed": 17,
+    "rows": [
+      {
+        "va": "0x144e0f92f",
+        "target": "0x1414efa90",
+        "expected": "0x1414efa90",
+        "desc": "RetryFromPreviousSearch: deep copy snapshot",
+        "ok": true
+      },
+      {
+        "va": "0x144e0f99e",
+        "target": "0x144e04b30",
+        "expected": "0x144e04b30",
+        "desc": "RetryFromPreviousSearch: new save when +3d8 null",
+        "ok": true
+      },
+      {
+        "va": "0x144e0fc74",
+        "target": "0x144e11a60",
+        "expected": "0x144e11a60",
+        "desc": "RetryFromPreviousSearch: save restore helper",
+        "ok": true
+      },
+      {
+        "va": "0x144e0fca1",
+        "target": "0x142302eb0",
+        "expected": "0x142302eb0",
+        "desc": "RetryFromPreviousSearch: broadcast on +41a 0->1",
+        "ok": true
+      },
+      {
+        "va": "0x144e0fd3e",
+        "target": "0x1414efa90",
+        "expected": "0x1414efa90",
+        "desc": "RetryFromSearch: deep copy save[+3d8]",
+        "ok": true
+      },
+      {
+        "va": "0x144e0fd45",
+        "target": "0x144e04b30",
+        "expected": "0x144e04b30",
+        "desc": "RetryFromSearch: new save when +3d8 null",
+        "ok": true
+      },
+      {
+        "va": "0x144e0fd70",
+        "target": "0x144e13730",
+        "expected": "0x144e13730",
+        "desc": "RetryFromSearch: fill save copy from subsystem",
+        "ok": true
+      },
+      {
+        "va": "0x144e0fd89",
+        "target": "0x144db9a00",
+        "expected": "0x144db9a00",
+        "desc": "RetryFromSearch: search object getter",
+        "ok": true
+      },
+      {
+        "va": "0x144e0fdc3",
+        "target": "0x144e20ec0",
+        "expected": "0x144e20ec0",
+        "desc": "RetryFromSearch: search snapshot -> copy+0x280",
+        "ok": true
+      },
+      {
+        "va": "0x144e10708",
+        "target": "0x144480680",
+        "expected": "0x144480680",
+        "desc": "Reset: ShippingDemoFlag",
+        "ok": true
+      },
+      {
+        "va": "0x144e1076e",
+        "target": "0x144e0e090",
+        "expected": "0x144e0e090",
+        "desc": "Reset pending-token: callback(this, old)",
+        "ok": true
+      },
+      {
+        "va": "0x144e10813",
+        "target": "0x144e05f80",
+        "expected": "0x144e05f80",
+        "desc": "Reset consumed-continue: retry restore call",
+        "ok": true
+      },
+      {
+        "va": "0x144e10c9f",
+        "target": "0x144e0d290",
+        "expected": "0x144e0d290",
+        "desc": "Reset restored-last-battle: helper call",
+        "ok": true
+      },
+      {
+        "va": "0x144e0e985",
+        "target": "0x144480680",
+        "expected": "0x144480680",
+        "desc": "Challenge tail: ShippingDemoFlag",
+        "ok": true
+      },
+      {
+        "va": "0x144e0e9ae",
+        "target": "0x144e04b30",
+        "expected": "0x144e04b30",
+        "desc": "Challenge tail: new save",
+        "ok": true
+      },
+      {
+        "va": "0x144e0e9f2",
+        "target": "0x144e08ae0",
+        "expected": "0x144e08ae0",
+        "desc": "Challenge tail: clear retry state",
+        "ok": true
+      },
+      {
+        "va": "0x144e0eb1b",
+        "target": "0x142302eb0",
+        "expected": "0x142302eb0",
+        "desc": "Challenge tail: event broadcast",
+        "ok": true
+      }
+    ]
+  },
+  "jmp_checks": {
+    "total": 2,
+    "passed": 2,
+    "rows": [
+      {
+        "va": "0x144e0fccb",
+        "target": "0x144e06510",
+        "expected": "0x144e06510",
+        "desc": "RetryFromPreviousSearch success tail jmp",
+        "ok": true
+      },
+      {
+        "va": "0x144e10727",
+        "target": "0x144e0e970",
+        "expected": "0x144e0e970",
+        "desc": "Reset challenge tail jmp",
+        "ok": true
+      }
+    ]
+  },
+  "recovered_rules": [
+    "RetryFromLastBattleOnRetry 0x144e0f840: +1b4=1, qword +1c8=0, dword +1b0=0, +1b6=0, +1b8=0",
+    "RetryFromPreviousSearchOnRetry 0x144e0f870: null/class-invalid +1c0 or byte[+0x280]==0 -> fallback 0x144e0fcd0 (+1b4=1,+1b6=0,+1b8=0,+1c8=0,+1b0=0); success copies snapshot to +1c8, +0x28c=+0x290 when +0x290>0, sets +1b6=+1b8=1, +1b4=+1b0=0, +41c=1, +41a broadcast, +26c=+1d0, tail-jumps 0x144e06510",
+    "RetryFromSearchOnRetry 0x144e0fd00: +1b8=0; copy save[+3d8] or new save into +1c8; call 0x144e13730; search snapshot 0x144e20ec0 writes copy+0x280 unless obj+0xc8!=0; +1b6=copy[+0x280]; +1b4=0; +1b0=0",
+    "ResetProgressForNewGame 0x144e106f0 challenge: !demo && byte[+3f0]==1 -> 0x144e0e970 rechecks !demo, +3f0==1, +419==0 (not +418); new save via 0x144e04b30; 0x144e08ae0 clears +41c/qword+1b0/+1b8/+1c8/+1c0/+1d4 and sets +1d0=1; tail sets +1d4=1, +232=0, +41a broadcast, returns 1",
+    "ResetProgressForNewGame 0x144e106f0 normal precedence: +418|+419 -> return 0; +1b0 -> clear +1b6/+1b7/+1b8/+1c8/+1b0, call 0x144e0e090, return 1; +1b6 & usable +1c8 -> word[+1b6]=0x0100, +1d4=+1b5=+1b8=0, call 0x144e05f80, if bl +26c=+1d0, +1c8=0, return 1; +1b4 -> +1b4=0,+1b5=1, restore +1c0 save when usable (+26c=+1d0), +41c=1, call 0x144e0d290, return 1; else +1c8=+1c0=0, word[+1b5]=0, rebuild, return 1"
+  ],
+  "model_cases": {
+    "total": 23,
+    "passed": 23,
+    "rows": [
+      {
+        "case": "last_battle_exact_bytes",
+        "info": {},
+        "state": {
+          "dword_1b0": 0,
+          "1b4": true,
+          "1b5": true,
+          "1b6": false,
+          "1b7": true,
+          "1b8": false,
+          "1d4": true,
+          "dword_1d0": 0,
+          "dword_26c": 0,
+          "41c": false,
+          "41a": false,
+          "prev_present": true,
+          "copy_present": false,
+          "copy_c290": null,
+          "copy_c28c": null,
+          "copy_flag280": null
+        },
+        "expected": {
+          "1b4": true,
+          "1b6": false,
+          "1b8": false,
+          "dword_1b0": 0,
+          "copy_present": false,
+          "1b5": true,
+          "1b7": true,
+          "1d4": true,
+          "prev_present": true
+        },
+        "ok": true,
+        "problems": []
+      },
+      {
+        "case": "previous_search_success",
+        "info": {},
+        "state": {
+          "dword_1b0": 0,
+          "1b4": false,
+          "1b5": true,
+          "1b6": true,
+          "1b7": true,
+          "1b8": true,
+          "1d4": true,
+          "dword_1d0": 4660,
+          "dword_26c": 4660,
+          "41c": true,
+          "41a": true,
+          "prev_present": true,
+          "copy_present": true,
+          "copy_c290": 7,
+          "copy_c28c": 7,
+          "copy_flag280": true
+        },
+        "expected": {
+          "1b6": true,
+          "1b8": true,
+          "1b4": false,
+          "dword_1b0": 0,
+          "41c": true,
+          "41a": true,
+          "dword_26c": 4660,
+          "copy_present": true,
+          "copy_flag280": true,
+          "copy_c290": 7,
+          "copy_c28c": 7,
+          "1b5": true,
+          "1b7": true,
+          "1d4": true
+        },
+        "ok": true,
+        "problems": []
+      },
+      {
+        "case": "previous_search_290_le_0_keeps_28c",
+        "info": {
+          "zero_c28c": 5,
+          "neg_c28c": 6
+        },
+        "state": {
+          "dword_1b0": 0,
+          "1b4": false,
+          "1b5": false,
+          "1b6": true,
+          "1b7": false,
+          "1b8": true,
+          "1d4": false,
+          "dword_1d0": 0,
+          "dword_26c": 0,
+          "41c": true,
+          "41a": true,
+          "prev_present": true,
+          "copy_present": true,
+          "copy_c290": 0,
+          "copy_c28c": 5,
+          "copy_flag280": true
+        },
+        "expected": {
+          "info": {
+            "zero_c28c": 5,
+            "neg_c28c": 6
+          },
+          "1b6": true
+        },
+        "ok": true,
+        "problems": []
+      },
+      {
+        "case": "previous_search_flag280_false_fallback",
+        "info": {},
+        "state": {
+          "dword_1b0": 0,
+          "1b4": true,
+          "1b5": false,
+          "1b6": false,
+          "1b7": false,
+          "1b8": false,
+          "1d4": false,
+          "dword_1d0": 0,
+          "dword_26c": 0,
+          "41c": false,
+          "41a": false,
+          "prev_present": true,
+          "copy_present": false,
+          "copy_c290": null,
+          "copy_c28c": null,
+          "copy_flag280": null
+        },
+        "expected": {
+          "1b4": true,
+          "1b6": false,
+          "1b8": false,
+          "copy_present": false,
+          "dword_1b0": 0,
+          "prev_present": true
+        },
+        "ok": true,
+        "problems": []
+      },
+      {
+        "case": "previous_search_null_fallback",
+        "info": {},
+        "state": {
+          "dword_1b0": 0,
+          "1b4": true,
+          "1b5": false,
+          "1b6": false,
+          "1b7": false,
+          "1b8": false,
+          "1d4": false,
+          "dword_1d0": 0,
+          "dword_26c": 0,
+          "41c": false,
+          "41a": false,
+          "prev_present": false,
+          "copy_present": false,
+          "copy_c290": null,
+          "copy_c28c": null,
+          "copy_flag280": null
+        },
+        "expected": {
+          "1b4": true,
+          "1b6": false,
+          "1b8": false,
+          "copy_present": false
+        },
+        "ok": true,
+        "problems": []
+      },
+      {
+        "case": "previous_search_class_check_fallback",
+        "info": {},
+        "state": {
+          "dword_1b0": 0,
+          "1b4": true,
+          "1b5": false,
+          "1b6": false,
+          "1b7": false,
+          "1b8": false,
+          "1d4": false,
+          "dword_1d0": 0,
+          "dword_26c": 0,
+          "41c": false,
+          "41a": false,
+          "prev_present": true,
+          "copy_present": false,
+          "copy_c290": null,
+          "copy_c28c": null,
+          "copy_flag280": null
+        },
+        "expected": {
+          "1b4": true,
+          "1b6": false,
+          "1b8": false,
+          "copy_present": false
+        },
+        "ok": true,
+        "problems": []
+      },
+      {
+        "case": "from_search_flag280_true",
+        "info": {},
+        "state": {
+          "dword_1b0": 0,
+          "1b4": false,
+          "1b5": true,
+          "1b6": true,
+          "1b7": true,
+          "1b8": false,
+          "1d4": true,
+          "dword_1d0": 0,
+          "dword_26c": 0,
+          "41c": false,
+          "41a": false,
+          "prev_present": true,
+          "copy_present": true,
+          "copy_c290": 0,
+          "copy_c28c": 0,
+          "copy_flag280": true
+        },
+        "expected": {
+          "1b8": false,
+          "1b6": true,
+          "1b4": false,
+          "dword_1b0": 0,
+          "copy_present": true,
+          "copy_flag280": true,
+          "copy_c290": 0,
+          "copy_c28c": 0,
+          "1b5": true,
+          "1b7": true,
+          "1d4": true,
+          "prev_present": true
+        },
+        "ok": true,
+        "problems": []
+      },
+      {
+        "case": "from_search_flag280_false",
+        "info": {},
+        "state": {
+          "dword_1b0": 0,
+          "1b4": false,
+          "1b5": false,
+          "1b6": false,
+          "1b7": false,
+          "1b8": false,
+          "1d4": false,
+          "dword_1d0": 0,
+          "dword_26c": 0,
+          "41c": false,
+          "41a": false,
+          "prev_present": false,
+          "copy_present": true,
+          "copy_c290": 0,
+          "copy_c28c": 0,
+          "copy_flag280": false
+        },
+        "expected": {
+          "1b6": false,
+          "1b4": false,
+          "copy_present": true,
+          "copy_flag280": false
+        },
+        "ok": true,
+        "problems": []
+      },
+      {
+        "case": "reset_blocked_418",
+        "info": {
+          "branch": "Blocked",
+          "returned": false
+        },
+        "state": {
+          "dword_1b0": 18,
+          "1b4": true,
+          "1b5": true,
+          "1b6": true,
+          "1b7": true,
+          "1b8": true,
+          "1d4": true,
+          "dword_1d0": 0,
+          "dword_26c": 0,
+          "41c": true,
+          "41a": false,
+          "prev_present": true,
+          "copy_present": true,
+          "copy_c290": 6,
+          "copy_c28c": 6,
+          "copy_flag280": true
+        },
+        "expected": {
+          "info": {
+            "branch": "Blocked",
+            "returned": false
+          },
+          "dword_1b0": 18,
+          "1b4": true,
+          "1b5": true,
+          "1b6": true,
+          "1b7": true,
+          "1b8": true,
+          "1d4": true,
+          "41c": true,
+          "prev_present": true,
+          "copy_present": true
+        },
+        "ok": true,
+        "problems": []
+      },
+      {
+        "case": "reset_blocked_419",
+        "info": {
+          "branch": "Blocked",
+          "returned": false
+        },
+        "state": {
+          "dword_1b0": 18,
+          "1b4": true,
+          "1b5": true,
+          "1b6": true,
+          "1b7": true,
+          "1b8": true,
+          "1d4": true,
+          "dword_1d0": 0,
+          "dword_26c": 0,
+          "41c": true,
+          "41a": false,
+          "prev_present": true,
+          "copy_present": true,
+          "copy_c290": 6,
+          "copy_c28c": 6,
+          "copy_flag280": true
+        },
+        "expected": {
+          "info": {
+            "branch": "Blocked",
+            "returned": false
+          },
+          "dword_1b0": 18
+        },
+        "ok": true,
+        "problems": []
+      },
+      {
+        "case": "reset_pending_token_1b0",
+        "info": {
+          "branch": "PendingToken1b0",
+          "returned": true,
+          "pending_token": 43981
+        },
+        "state": {
+          "dword_1b0": 0,
+          "1b4": true,
+          "1b5": true,
+          "1b6": false,
+          "1b7": false,
+          "1b8": false,
+          "1d4": true,
+          "dword_1d0": 0,
+          "dword_26c": 0,
+          "41c": true,
+          "41a": false,
+          "prev_present": true,
+          "copy_present": false,
+          "copy_c290": null,
+          "copy_c28c": null,
+          "copy_flag280": null
+        },
+        "expected": {
+          "info": {
+            "branch": "PendingToken1b0",
+            "returned": true,
+            "pending_token": 43981
+          },
+          "dword_1b0": 0,
+          "1b4": true,
+          "1b5": true,
+          "1b6": false,
+          "1b7": false,
+          "1b8": false,
+          "1d4": true,
+          "41c": true,
+          "prev_present": true,
+          "copy_present": false
+        },
+        "ok": true,
+        "problems": []
+      },
+      {
+        "case": "reset_consumed_continue_bl1",
+        "info": {
+          "branch": "ConsumedContinue",
+          "returned": true,
+          "dispatched": true,
+          "shifted_26c": true
+        },
+        "state": {
+          "dword_1b0": 0,
+          "1b4": false,
+          "1b5": false,
+          "1b6": false,
+          "1b7": true,
+          "1b8": false,
+          "1d4": false,
+          "dword_1d0": 119,
+          "dword_26c": 119,
+          "41c": true,
+          "41a": false,
+          "prev_present": true,
+          "copy_present": false,
+          "copy_c290": null,
+          "copy_c28c": null,
+          "copy_flag280": null
+        },
+        "expected": {
+          "info": {
+            "branch": "ConsumedContinue",
+            "returned": true,
+            "dispatched": true,
+            "shifted_26c": true
+          },
+          "dword_26c": 119,
+          "1b6": false,
+          "1b7": true,
+          "1d4": false,
+          "1b5": false,
+          "1b8": false,
+          "copy_present": false,
+          "prev_present": true,
+          "41c": true
+        },
+        "ok": true,
+        "problems": []
+      },
+      {
+        "case": "reset_consumed_continue_bl0",
+        "info": {
+          "branch": "ConsumedContinue",
+          "returned": true,
+          "dispatched": true
+        },
+        "state": {
+          "dword_1b0": 0,
+          "1b4": false,
+          "1b5": false,
+          "1b6": false,
+          "1b7": true,
+          "1b8": false,
+          "1d4": false,
+          "dword_1d0": 153,
+          "dword_26c": 17,
+          "41c": false,
+          "41a": false,
+          "prev_present": false,
+          "copy_present": false,
+          "copy_c290": null,
+          "copy_c28c": null,
+          "copy_flag280": null
+        },
+        "expected": {
+          "info": {
+            "branch": "ConsumedContinue",
+            "returned": true,
+            "dispatched": true
+          },
+          "dword_26c": 17,
+          "1b7": true,
+          "1b6": false
+        },
+        "ok": true,
+        "problems": []
+      },
+      {
+        "case": "reset_copy_class_bad_falls_through",
+        "info": {
+          "branch": "ClearedToNewGame",
+          "returned": true,
+          "cleared": true
+        },
+        "state": {
+          "dword_1b0": 0,
+          "1b4": false,
+          "1b5": false,
+          "1b6": false,
+          "1b7": false,
+          "1b8": true,
+          "1d4": false,
+          "dword_1d0": 0,
+          "dword_26c": 0,
+          "41c": false,
+          "41a": false,
+          "prev_present": false,
+          "copy_present": false,
+          "copy_c290": null,
+          "copy_c28c": null,
+          "copy_flag280": null
+        },
+        "expected": {
+          "info": {
+            "branch": "ClearedToNewGame",
+            "returned": true,
+            "cleared": true
+          },
+          "1b6": false,
+          "1b7": false,
+          "1d4": false,
+          "copy_present": false
+        },
+        "ok": true,
+        "problems": []
+      },
+      {
+        "case": "reset_restored_last_battle_usable_prev",
+        "info": {
+          "branch": "RestoredLastBattle",
+          "returned": true,
+          "set_41c": true,
+          "restored_save": true,
+          "shifted_26c": true
+        },
+        "state": {
+          "dword_1b0": 0,
+          "1b4": false,
+          "1b5": true,
+          "1b6": false,
+          "1b7": false,
+          "1b8": true,
+          "1d4": false,
+          "dword_1d0": 49,
+          "dword_26c": 49,
+          "41c": true,
+          "41a": false,
+          "prev_present": true,
+          "copy_present": false,
+          "copy_c290": null,
+          "copy_c28c": null,
+          "copy_flag280": null
+        },
+        "expected": {
+          "info": {
+            "branch": "RestoredLastBattle",
+            "returned": true,
+            "set_41c": true,
+            "restored_save": true,
+            "shifted_26c": true
+          },
+          "dword_26c": 49,
+          "1b4": false,
+          "1b5": true,
+          "1b7": false,
+          "1d4": false,
+          "1b8": true,
+          "41c": true
+        },
+        "ok": true,
+        "problems": []
+      },
+      {
+        "case": "reset_restored_last_battle_null_prev",
+        "info": {
+          "branch": "RestoredLastBattle",
+          "returned": true,
+          "set_41c": true
+        },
+        "state": {
+          "dword_1b0": 0,
+          "1b4": false,
+          "1b5": true,
+          "1b6": false,
+          "1b7": false,
+          "1b8": false,
+          "1d4": false,
+          "dword_1d0": 50,
+          "dword_26c": 32,
+          "41c": true,
+          "41a": false,
+          "prev_present": false,
+          "copy_present": false,
+          "copy_c290": null,
+          "copy_c28c": null,
+          "copy_flag280": null
+        },
+        "expected": {
+          "info": {
+            "branch": "RestoredLastBattle",
+            "returned": true,
+            "set_41c": true
+          },
+          "dword_26c": 32,
+          "1b5": true,
+          "1d4": false,
+          "41c": true
+        },
+        "ok": true,
+        "problems": []
+      },
+      {
+        "case": "reset_restored_last_battle_class_bad_prev",
+        "info": {
+          "branch": "RestoredLastBattle",
+          "returned": true,
+          "set_41c": true
+        },
+        "state": {
+          "dword_1b0": 0,
+          "1b4": false,
+          "1b5": true,
+          "1b6": false,
+          "1b7": false,
+          "1b8": false,
+          "1d4": false,
+          "dword_1d0": 0,
+          "dword_26c": 0,
+          "41c": true,
+          "41a": false,
+          "prev_present": true,
+          "copy_present": false,
+          "copy_c290": null,
+          "copy_c28c": null,
+          "copy_flag280": null
+        },
+        "expected": {
+          "info": {
+            "branch": "RestoredLastBattle",
+            "returned": true,
+            "set_41c": true
+          },
+          "1b5": true
+        },
+        "ok": true,
+        "problems": []
+      },
+      {
+        "case": "reset_cleared_to_new_game",
+        "info": {
+          "branch": "ClearedToNewGame",
+          "returned": true,
+          "cleared": true
+        },
+        "state": {
+          "dword_1b0": 0,
+          "1b4": false,
+          "1b5": false,
+          "1b6": false,
+          "1b7": false,
+          "1b8": true,
+          "1d4": false,
+          "dword_1d0": 0,
+          "dword_26c": 0,
+          "41c": true,
+          "41a": false,
+          "prev_present": false,
+          "copy_present": false,
+          "copy_c290": null,
+          "copy_c28c": null,
+          "copy_flag280": null
+        },
+        "expected": {
+          "info": {
+            "branch": "ClearedToNewGame",
+            "returned": true,
+            "cleared": true
+          },
+          "copy_present": false,
+          "prev_present": false,
+          "1b5": false,
+          "1b6": false,
+          "1b7": false,
+          "1d4": false,
+          "1b8": true,
+          "41c": true
+        },
+        "ok": true,
+        "problems": []
+      },
+      {
+        "case": "reset_challenge_tail",
+        "info": {
+          "branch": "Challenge",
+          "returned": true,
+          "cleared": true,
+          "broadcast_41a": true
+        },
+        "state": {
+          "dword_1b0": 0,
+          "1b4": false,
+          "1b5": false,
+          "1b6": false,
+          "1b7": false,
+          "1b8": false,
+          "1d4": true,
+          "dword_1d0": 1,
+          "dword_26c": 0,
+          "41c": false,
+          "41a": true,
+          "prev_present": false,
+          "copy_present": false,
+          "copy_c290": null,
+          "copy_c28c": null,
+          "copy_flag280": null
+        },
+        "expected": {
+          "info": {
+            "branch": "Challenge",
+            "returned": true,
+            "cleared": true,
+            "broadcast_41a": true
+          },
+          "dword_1b0": 0,
+          "1b4": false,
+          "1b5": false,
+          "1b6": false,
+          "1b7": false,
+          "1b8": false,
+          "1d4": true,
+          "dword_1d0": 1,
+          "41c": false,
+          "41a": true,
+          "prev_present": false,
+          "copy_present": false
+        },
+        "ok": true,
+        "problems": []
+      },
+      {
+        "case": "reset_challenge_recheck_419_returns_false",
+        "info": {
+          "branch": "Challenge",
+          "returned": false
+        },
+        "state": {
+          "dword_1b0": 0,
+          "1b4": true,
+          "1b5": false,
+          "1b6": false,
+          "1b7": false,
+          "1b8": false,
+          "1d4": true,
+          "dword_1d0": 0,
+          "dword_26c": 0,
+          "41c": true,
+          "41a": false,
+          "prev_present": false,
+          "copy_present": false,
+          "copy_c290": null,
+          "copy_c28c": null,
+          "copy_flag280": null
+        },
+        "expected": {
+          "info": {
+            "branch": "Challenge",
+            "returned": false
+          },
+          "1b4": true,
+          "1d4": true,
+          "41c": true,
+          "dword_1d0": 0
+        },
+        "ok": true,
+        "problems": []
+      },
+      {
+        "case": "reset_3f0_eq_2_not_challenge",
+        "info": {
+          "branch": "ClearedToNewGame",
+          "returned": true,
+          "cleared": true
+        },
+        "state": {
+          "dword_1b0": 0,
+          "1b4": false,
+          "1b5": false,
+          "1b6": false,
+          "1b7": false,
+          "1b8": false,
+          "1d4": false,
+          "dword_1d0": 0,
+          "dword_26c": 0,
+          "41c": false,
+          "41a": false,
+          "prev_present": false,
+          "copy_present": false,
+          "copy_c290": null,
+          "copy_c28c": null,
+          "copy_flag280": null
+        },
+        "expected": {
+          "info": {
+            "branch": "ClearedToNewGame",
+            "returned": true,
+            "cleared": true
+          }
+        },
+        "ok": true,
+        "problems": []
+      },
+      {
+        "case": "reset_demo_3f0_eq_1_normal_path",
+        "info": {
+          "branch": "RestoredLastBattle",
+          "returned": true,
+          "set_41c": true
+        },
+        "state": {
+          "dword_1b0": 0,
+          "1b4": false,
+          "1b5": true,
+          "1b6": false,
+          "1b7": false,
+          "1b8": false,
+          "1d4": false,
+          "dword_1d0": 0,
+          "dword_26c": 0,
+          "41c": true,
+          "41a": false,
+          "prev_present": false,
+          "copy_present": false,
+          "copy_c290": null,
+          "copy_c28c": null,
+          "copy_flag280": null
+        },
+        "expected": {
+          "info": {
+            "branch": "RestoredLastBattle",
+            "returned": true,
+            "set_41c": true
+          },
+          "1b5": true
+        },
+        "ok": true,
+        "problems": []
+      },
+      {
+        "case": "reset_demo_blocked_418",
+        "info": {
+          "branch": "Blocked",
+          "returned": false
+        },
+        "state": {
+          "dword_1b0": 0,
+          "1b4": false,
+          "1b5": false,
+          "1b6": false,
+          "1b7": false,
+          "1b8": false,
+          "1d4": false,
+          "dword_1d0": 0,
+          "dword_26c": 0,
+          "41c": false,
+          "41a": false,
+          "prev_present": false,
+          "copy_present": false,
+          "copy_c290": null,
+          "copy_c28c": null,
+          "copy_flag280": null
+        },
+        "expected": {
+          "info": {
+            "branch": "Blocked",
+            "returned": false
+          }
+        },
+        "ok": true,
+        "problems": []
+      }
+    ]
+  },
+  "bundle_commands": {
+    "path": "C:\\dgps4-a15\\repo\\analysis\\gameplay\\story_bundle.json",
+    "ok": true,
+    "commands": {
+      "BCS_ChobiCommand_RetryFromLastBattleOnRetry": {
+        "found": [
+          [
+            "cs_event_end06_00",
+            17
+          ]
+        ],
+        "expected": [
+          [
+            "cs_event_end06_00",
+            17
+          ]
+        ],
+        "ok": true
+      },
+      "BCS_ChobiCommand_RetryFromPreviousSearchOnRetry": {
+        "found": [
+          [
+            "cs_event_end09_00",
+            26
+          ],
+          [
+            "cs_event_end10_00",
+            34
+          ]
+        ],
+        "expected": [
+          [
+            "cs_event_end09_00",
+            26
+          ],
+          [
+            "cs_event_end10_00",
+            34
+          ]
+        ],
+        "ok": true
+      },
+      "BCS_ChobiCommand_RetryFromSearchOnRetry": {
+        "found": [
+          [
+            "cs_event_100_00",
+            11
+          ],
+          [
+            "cs_event_end02_00",
+            54
+          ],
+          [
+            "cs_event_end03_00",
+            27
+          ],
+          [
+            "cs_event_end05_00",
+            11
+          ],
+          [
+            "cs_event_end07_01",
+            25
+          ],
+          [
+            "cs_event_end08_00",
+            31
+          ]
+        ],
+        "expected": [
+          [
+            "cs_event_100_00",
+            11
+          ],
+          [
+            "cs_event_end02_00",
+            54
+          ],
+          [
+            "cs_event_end03_00",
+            27
+          ],
+          [
+            "cs_event_end05_00",
+            11
+          ],
+          [
+            "cs_event_end07_01",
+            25
+          ],
+          [
+            "cs_event_end08_00",
+            31
+          ]
+        ],
+        "ok": true
+      },
+      "BCS_ChobiCommand_ApplyBattleStartBonus": {
+        "found": [
+          [
+            "cs_battle_start",
+            0
+          ]
+        ],
+        "expected": [
+          [
+            "cs_battle_start",
+            0
+          ]
+        ],
+        "ok": true
+      }
+    },
+    "problems": []
+  },
+  "problems": [],
+  "verdict": "PASS"
+}
