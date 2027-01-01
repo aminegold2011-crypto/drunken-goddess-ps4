@@ -52,6 +52,20 @@ session, push exact evidence, and run `helper-done`.
 8. **Idle means RDP off.** Do not sit on standby. If `next` finds no assignable
    board work for your agent, the watchdog archives/checkpoints and shuts this
    RDP down cleanly (no replacement) — that is expected once all work is done.
+9. **Fix as found — do not wait for all tracks to finish (2027-01-01).** When a
+   parity row confirms a MISMATCH, act on it immediately:
+   - a small/local fix goes directly onto the parity/helper branch with a test,
+     and the row is re-run to show before/after against the original;
+   - a cross-cutting or larger fix is added/claimed on the board as a `fixNN`
+     task (queue below) with the exact evidence pointer, required tests and
+     original-vs-port re-verification;
+   - tracks keep running in parallel with fixes — an owner never waits for all
+     14 tracks to close before fixing a confirmed defect;
+   - only genuinely console/hardware-blocked items or missing original inputs
+     stay BLOCKED/PENDING, with the exact blocker and needed measurement listed.
+   Reports must mark each mismatch as `FIXED` (with commit/test/re-run evidence),
+   `OPEN` (with fix task/owner) or `BLOCKED` (with exact blocker). Re-run the
+   parity comparison after a fix lands; a fix without a re-run is not closure.
 
 ## 3. Tracks and rows
 
@@ -273,3 +287,29 @@ session, push exact evidence, and run `helper-done`.
 - When all board tasks (including `par01`-`par14`, `p95` and any ready Taming
   follow-ups) are complete and `next` has no assignable work, agents shut their
   RDPs down cleanly via the watchdog.
+
+## 4. Parity fix queue (fix01-fix11) — fix-as-found
+
+Open board tasks created 2027-01-01 from confirmed parity mismatches so fixes start
+now, in parallel with the remaining parity tracks. Newly idle agents claim them via
+`fleet-board.py next` (priority 5, taken ahead of parity helper auto-join).
+
+| Task | Confirmed mismatch / evidence | Fix scope |
+|---|---|---|
+| `fix01` | P01-E startup-to-first-frame MISMATCH (par01 a50) | Boot flow order/timing/splash/logo/auto-advance/input mapping + first frame parity |
+| `fix02` | P01-D entry wiring findings (par01 a32/a49) | Init/start order, duplicate 4.55 GiB pack mount, crash handler, language pin, doc drifts |
+| `fix03` | P02-C scoring core 105/23/1 differential (par02 a17) | Fix M1 XPMultiplier saturation, M2 ApplyLevelRow, M3 AddBattleXP order, M4 difficulty byte |
+| `fix04` | P02-C EventScript VM 7 MISMATCH (par02 a35) | Fix cond_array, switch_case, Wait, Jump, Random, RunScript, CallFunction; verifier PASS |
+| `fix05` | P02-A ELF video decode stubbed (par02 a33) | Real PS4 video decode backend + movie playback tests on original files |
+| `fix06` | P02-A 89 mock/memory symbols + 46 unresolved mechanics (par02 a33) | Real PS4 gameplay path without memory/synthetic adapters; resolve/blocker-list mechanics |
+| `fix07` | P04-B stale levels pins + WeightScaling enum bug (par04 a56) | Fix WeightScaling consumer, add vectors/tests, refresh provenance-backed pins |
+| `fix08` | P06-A p20 trace golden drift 733 vs 732 + per-tick gap (par06 a12/a11) | Decide original-faithful vs regression from original logic; fix or provenance-backed golden; capture blocker |
+| `fix09` | P01-B/A/E movie manifest stale + duplicate /app0 layout + boot logo movie (par01 a18/a24/a39) | Regenerate manifest, remove duplicate movie layout, boot logo movie parity |
+| `fix10` | P07 host BCS vs PS4 legacy DGRS codec mismatch (par07 a34) | PS4 movie/audio DGRS path parity with original cue/movie files |
+| `fix11` | P02-E packaging hotfix not declared + P02-B tag/main provenance mismatch + main lacks RuntimeEngine (par02 a31/a14, par01 a37) | Commit packaging hotfix, reproducible repackage from declared commit, align main/tag provenance, remove build-host path if needed |
+
+Each fix task must include: real code/data change, tests, before/after evidence
+against the original/canonical pin, re-run of the affected parity comparison, and a
+truthful residual list. Fix `fixNN` acceptance is the same delivery contract as
+parity tracks (`reports/tasks/fixNN.md`, branch `agent-<N>/fixNN`). Parity owners
+update their row verdicts with links to the fixing branch and re-verification.
