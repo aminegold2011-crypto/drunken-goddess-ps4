@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-32",
   "branch": "agent-32/session-log",
-  "latest": "20270101T004447Z-sesd315e",
-  "updated_at": "2027-01-01T00:44:48Z",
+  "latest": "20270101T013305Z-sesd3141",
+  "updated_at": "2027-01-01T01:33:05Z",
   "seasons": [
     {
       "id": "20261231T134329Z-sesd33a8",
@@ -46,6 +46,20 @@
       "json": "history/20270101T004447Z-sesd315e.json",
       "md_bytes": 268729,
       "json_bytes": 291817
+    },
+    {
+      "id": "20270101T013305Z-sesd3141",
+      "archived_at": "2027-01-01T01:33:05Z",
+      "session_id": "ses_d314148b5ffe2R9g4JD8z5Hm0Z",
+      "title": "p93 PKG v2.1 crash fix",
+      "reason": "task_complete:p93",
+      "run_id": "53064254951",
+      "session_updated": "2027-01-01T01:32:13Z",
+      "message_count": 82,
+      "md": "history/20270101T013305Z-sesd3141.md",
+      "json": "history/20270101T013305Z-sesd3141.json",
+      "md_bytes": 736530,
+      "json_bytes": 779775
     }
   ]
 }
