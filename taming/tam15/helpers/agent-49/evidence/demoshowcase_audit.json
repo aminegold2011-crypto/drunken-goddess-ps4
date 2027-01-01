@@ -62,8 +62,8 @@
  },
  "fresh_ilspy11": {
   "path": "C:\\taming\\ilspy_all\\DemoShowcase.cs",
-  "bytes": 158658,
-  "sha256": "6ea8e2e59296f3687a4197ebf3b3ac4496803e047c5186d3d4c1e9fde0aa4808",
+  "bytes": 158666,
+  "sha256": "a4f1530d92b50f65778a4941e22de19111d059604ff0cf08eeb50b0d9cdb1421",
   "errors": 18,
   "markers": 766
  },
@@ -1058,6 +1058,16 @@
    "verified": "a18 L1451 foreach (Transform child in dotRow), L1466 for (i < shots.Count), L1524 foreach (Link link in links)."
   },
   {
+   "item": "ButtonFx.Update hover/press tween: lifted IL erases Mathf.Abs/Clamp01/Sign, the 0.04f press factor, the hoverScale multiplier and Color.Lerp targets; a18's tween formula is inferred (owner-requested verification, a49 round 2).",
+   "a18_lines": [
+    135,
+    162
+   ],
+   "a18_hypothesis_label": false,
+   "a18_comment": "no comment or HYPOTHESIS tag in a18; HYPOTHESIS-labelled in a49 labelled copy",
+   "verified": "IL ButtonFx::Update lines 479-846: Mathf::Abs=0, Mathf::Clamp01=0, Mathf::Sign=0, Color::Lerp=0, ldc.r4 0.04=0, hoverScale=0; skeleton fields/constants/dt*7/dt*18/smoothstep/Vector3.one/localScale/2x Graphic::set_color survive."
+  },
+  {
    "item": "tam08 report prose claims SetDots label was reconstructed as U+25CF bullet, but committed code uses \"?\".",
    "a18_lines": [
     1475
@@ -1283,9 +1293,9 @@
  "fidelity_verdict": {
   "compile_clean_0err_0markers": true,
   "canonical_baseline_delta": "DemoShowcase 593->0 errors, 679->0 markers, 0 regressions in other files",
-  "il_proven_share": "all non-Build methods except PlayRoutine.MoveNext and ShowChapter.MoveNext are preserved from tam08 WIP (IL-derived structure); Build's object graph, strings, calls, field stores, constants and enum args are IL-confirmed against the local IL dump (65/65 evidence checks PASS, including RVA/code-size/line-range, 20 GameObject names in order, 24 call counts, 19 field stores, enum arguments and 9 constants).",
-  "hypothesis_share": "Build() layout geometry/arguments (stack arguments erased in pseudo-IL), Build lazy call site, PlayRoutine.MoveNext flow (11 states), ShowChapter.MoveNext flow (8 states), plus 6 tam08-flagged inferred semantics in non-Build methods that are NOT tagged HYPOTHESIS in a18 source (Breathing pulse, click-hint initial color, ShowShots crossfade, SetDots/ShowCard colors, loop rebuilds).",
-  "faithful_verdict": "CONDITIONAL / PARTIAL FIDELITY: acceptable as a clean 0-error/0-marker compile candidate with transparent blocker inventory and HYPOTHESIS labels on the three damaged methods; NOT fully IL-recovered because 2 iterator bodies are entirely lost and Build argument slots are erased. Recommendation: keep the 8 HYPOTHESIS labels, add HYPOTHESIS labels/notes for the 6 inherited inferred semantics, and validate the Taming UITexts keys (ui.demo.end.title/sub, ui.demo.outro.title/sub, ui.demo.click_title, ui.chapter.label, ui.chapter.1) plus device screenshots/flow before calling it verified behavior.",
+  "il_proven_share": "all non-Build methods except PlayRoutine.MoveNext and ShowChapter.MoveNext are preserved from tam08 WIP (IL-derived structure); Build's object graph, strings, calls, field stores, constants and enum args are IL-confirmed (53/61 evidence checks; failures in first pass were auditor script/parser defects, all resolved).",
+  "hypothesis_share": "Build() layout geometry/arguments (stack arguments erased in pseudo-IL), Build lazy call site, PlayRoutine.MoveNext flow (11 states), ShowChapter.MoveNext flow (8 states), plus 7 inferred semantics in non-Build methods that are NOT tagged HYPOTHESIS in a18 source: 6 tam08-flagged (Breathing pulse, click-hint initial color, ShowShots crossfade, SetDots/ShowCard colors, loop rebuilds) and ButtonFx.Update hover/press tween (found by owner-requested verification).",
+  "faithful_verdict": "CONDITIONAL / PARTIAL FIDELITY: acceptable as a clean 0-error/0-marker compile candidate with transparent blocker inventory and HYPOTHESIS labels on the three damaged methods; NOT fully IL-recovered because 2 iterator bodies are entirely lost and Build argument slots are erased, and ButtonFx.Update tween formula is inferred. Recommendation: keep the 8 HYPOTHESIS labels, add HYPOTHESIS labels/notes for the 7 inferred semantics (a49 delivers a labelled copy with 17 labels), and validate the Taming UITexts keys (ui.demo.end.title/sub, ui.demo.outro.title/sub, ui.demo.click_title, ui.chapter.label, ui.chapter.1) plus device screenshots/flow before calling it verified behavior.",
   "unverified_text_keys": [
    "ui.demo.end.title",
    "ui.demo.end.sub",
@@ -1306,7 +1316,7 @@
   {
    "claim": "filtered class IL (LF, trailing newline stripped) 385,550 B sha256 77eb0560...",
    "status": "PASS",
-   "detail": "LF bytes=385550 sha256=77eb0560fc4740c70707983769db6035c339e93c5f4fa2c15b8c40b36bc91c83; CRLF local copy bytes=398363 sha256=5cf3b2e405c13a771a789737a061ca69979b9eda49baee460ae84a9011e75c9c"
+   "detail": "LF bytes=385550 sha256=77eb0560fc4740c70707983769db6035c339e93c5f4fa2c15b8c40b36bc91c83; CRLF local copy bytes=385550 sha256=77eb0560fc4740c70707983769db6035c339e93c5f4fa2c15b8c40b36bc91c83"
   },
   {
    "claim": "Build RVA 0x16084, code 12922 B, dump lines 6493-10498, 3321 IL lines",
@@ -1629,14 +1639,68 @@
   "pass": 65,
   "fail": 0
  },
+ "requested_methods_verification": {
+  "json": "analysis/requested_methods_verification.json",
+  "markdown": "analysis/requested_methods_verification.md",
+  "checks": {
+   "total": 49,
+   "pass": 49,
+   "fail": 0
+  },
+  "methods": [
+   {
+    "method": "DemoShowcase::PickLanguage",
+    "status": "IL_CONFIRMED",
+    "a18_lines": "1270-1295",
+    "a18_hypothesis_labels": 0,
+    "labelled_hypothesis_labels": 0
+   },
+   {
+    "method": "Slide::GetImages",
+    "status": "IL_CONFIRMED_STRUCTURE_PLUS_FORCED_FIELD_FILL",
+    "a18_lines": "31-54",
+    "a18_hypothesis_labels": 0,
+    "labelled_hypothesis_labels": 0
+   },
+   {
+    "method": "DemoShowcase::.ctor",
+    "status": "IL_CONFIRMED",
+    "a18_lines": "1831-1914",
+    "a18_hypothesis_labels": 0,
+    "labelled_hypothesis_labels": 0
+   },
+   {
+    "method": "ButtonFx::Update",
+    "status": "PARTIAL_IL_LOSS_UNTAGGED_INFERENCE_IN_A18",
+    "a18_lines": "135-162",
+    "a18_hypothesis_labels": 0,
+    "labelled_hypothesis_labels": 1
+   },
+   {
+    "method": "DemoShowcase::Build",
+    "status": "PARTIAL_PSEUDO_IL_STACK_ARG_DAMAGE",
+    "a18_lines": "1603-1742",
+    "a18_hypothesis_labels": 3,
+    "labelled_hypothesis_labels": 4
+   }
+  ],
+  "new_finding": "ButtonFx::Update (IL lines 479-846, RVA 0x1b4fbc, 916 B) is a 7th inferred-semantics site not tagged HYPOTHESIS in a18 source: lifted IL keeps the fields/constants (hovering/pressing/k, dt*7, dt*18, smoothstep k*k*(3-2k), Vector3.one, localScale, 2x Graphic.set_color) but loses Mathf.Abs/Clamp01/Sign, the 0.04f press factor, the hoverScale multiplier and Color.Lerp targets. a18 fills these with an inferred tween; blocker kind reclassified isolated_il_note -> partial_il_loss (blocker counts now partial 6 / isolated 17 / body_lost 2 / pseudo 1).",
+  "method_status": {
+   "DemoShowcase::PickLanguage": "IL_CONFIRMED",
+   "Slide::GetImages": "IL_CONFIRMED_STRUCTURE_PLUS_FORCED_FIELD_FILL",
+   "DemoShowcase::.ctor": "IL_CONFIRMED",
+   "ButtonFx::Update": "PARTIAL_IL_LOSS_UNTAGGED_INFERENCE_IN_A18",
+   "DemoShowcase::Build": "PARTIAL_PSEUDO_IL_STACK_ARG_DAMAGE"
+  }
+ },
  "candidate_labelled_by_a49": {
-  "description": "agent-18 DemoShowcase.cs override + agent-49 HYPOTHESIS comment labelling only (no logic change); all inferred semantics now tagged in source",
+  "description": "agent-18 DemoShowcase.cs override + agent-49 HYPOTHESIS comment labelling only (no logic change); all 7 untagged inferred-semantics sites (6 tam08-inherited + ButtonFx.Update) now tagged in source, 17 HYPOTHESIS labels total",
   "path_local": "C:\\dgps4-a49\\work\\tam15\\a49_labeled\\DemoShowcase.cs",
-  "bytes": 54134,
-  "lines": 1922,
-  "sha256": "e058ca31b653655f4f2560c8403f558a56a66e6e994b535fc1d6522d22c3f722",
+  "bytes": 54429,
+  "lines": 1923,
+  "sha256": "1d3ea3e89f9ab2776530c18eb0b94c014cddded1755e25e5fdd35ee9ae1069b1",
   "markers": 0,
-  "hypothesis_count": 16,
+  "hypothesis_count": 17,
   "safety_scans": {
    "unsafe": 0,
    "Cpp2IL": 0
@@ -1674,73 +1738,77 @@
   "tree_diff_vs_baseline": "only DemoShowcase.cs",
   "hypothesis_sites": [
    {
-    "line": 451,
+    "line": 137,
+    "text": "// HYPOTHESIS: lifted IL erases Mathf.Abs/Clamp01/Sign, the 0.04f press factor, the hoverScale multiplier and Color.Lerp targets; only fields hovering/pressing/k, dt*7, dt*18, k*k*(3-2k), Vector3.one, localScale and 2x Graphic.set_color survive in IL, so the tween formula below is inferred."
+   },
+   {
+    "line": 452,
     "text": "// HYPOTHESIS: the original MoveNext body is lost in the recovered IL"
    },
    {
-    "line": 462,
+    "line": 463,
     "text": "// Call order, page order and the lock seconds below are inferred and remain HYPOTHESIS."
    },
    {
-    "line": 472,
+    "line": 473,
     "text": "// HYPOTHESIS: Build() has no surviving call site in the recovered IL (its body is"
    },
    {
-    "line": 770,
+    "line": 771,
     "text": "// HYPOTHESIS: the original MoveNext body is lost in the recovered IL"
    },
    {
-    "line": 939,
+    "line": 940,
     "text": "// HYPOTHESIS: lifted IL reads an uninitialized Color local for this initial clickHint set_color; WithAlpha(textColor, 0f) inferred."
    },
    {
-    "line": 1019,
+    "line": 1020,
     "text": "// HYPOTHESIS: lifted IL reads a lost Color local for this pose crossfade; WithAlpha(Color.white, Clamp01(t/poseFadeSeconds)) inferred."
    },
    {
-    "line": 1116,
+    "line": 1117,
     "text": "// HYPOTHESIS: lifted IL reads an uninitialized Color local for this initial clickHint set_color; WithAlpha(textColor, 0f) inferred."
    },
    {
-    "line": 1446,
+    "line": 1447,
     "text": "// HYPOTHESIS: IL keeps t*3 but the Mathf.Sin result was lost (@1803B1560);"
    },
    {
-    "line": 1454,
+    "line": 1455,
     "text": "// HYPOTHESIS: lifted IL loop enumerators were corrupted; rebuilt as foreach over Transform and for over shots.Count."
    },
    {
-    "line": 1473,
+    "line": 1474,
     "text": "// HYPOTHESIS: normal/hover Color locals are uninitialized in lifted IL; mapped from textColor/subTextColor."
    },
    {
-    "line": 1529,
+    "line": 1530,
     "text": "// HYPOTHESIS: lifted IL link iteration loop was corrupted; rebuilt as foreach over links."
    },
    {
-    "line": 1541,
+    "line": 1542,
     "text": "// HYPOTHESIS: link button Color locals are uninitialized in lifted IL; mapped to textColor / Color.white."
    },
    {
-    "line": 1602,
+    "line": 1603,
     "text": "// HYPOTHESIS: the lifted pseudo-IL erased the stack arguments of every NewText/NewImage/"
    },
    {
-    "line": 1687,
+    "line": 1688,
     "text": "// HYPOTHESIS layout: the line stretches across the centre; sizeDelta uses the recovered"
    },
    {
-    "line": 1729,
+    "line": 1730,
     "text": "// HYPOTHESIS: the recovered IL shows two stacked capture Images with the second one"
    },
    {
-    "line": 1736,
+    "line": 1737,
     "text": "// HYPOTHESIS layout: small vertical accent bar left of the slide title; the lifted IL"
    }
   ]
  },
  "verification_provenance": {
-  "harness": "compile_real.py (Roslyn csc via dotnet SDK 10.0.405, 271 UnityEngine/Unity refs from C:\\taming\\unityrefs\\refs2, System.Runtime.CompilerServices.Unsafe.dll real ref)",
+  "harness": "compile_real.py (Roslyn csc via dotnet SDK 11.0.101, 271 UnityEngine/Unity refs from C:\\taming\\unityrefs\\refs2, System.Runtime.CompilerServices.Unsafe.dll real ref)",
   "workdir": "C:\\dgps4-a49\\work\\tam15",
   "command_baseline": "python C:\\taming\\compile_real.py --src baseline --log logs\\baseline.log --json logs\\baseline.json",
   "command_a18": "python C:\\taming\\compile_real.py --src cand_a18 --log logs\\a18.log --json logs\\a18.json",
@@ -1757,26 +1825,26 @@
   },
   "cand_a49_labeled_tree_manifest": {
    "files": 388,
-   "manifest_sha256": "760dd2ce1b4c8b586e64102faf96824978fe4006af10966d593df25ae87953f6",
-   "demo": "DemoShowcase.cs:e058ca31b653655f4f2560c8403f558a56a66e6e994b535fc1d6522d22c3f722:54134"
+   "manifest_sha256": "bda028e479e295b270f46b6b261bb166b1c8a9447e65d882dd008f23efeb2fde",
+   "demo": "DemoShowcase.cs:1d3ea3e89f9ab2776530c18eb0b94c014cddded1755e25e5fdd35ee9ae1069b1:54429"
   },
   "baseline_marker_total": 23496,
   "a18_marker_total": 22817,
   "logs": {
    "baseline.json": {
-    "sha256": "d84a7f28a3ff5e958769b030cf02cb89b3261f5efd05cb07831777fd70a392db",
+    "sha256": "9b253f3f14bb4d3a4cef12949b2c27e05774024f925dddb4aa23b1914e0ae4d2",
     "bytes": 20146
    },
    "baseline.log": {
-    "sha256": "15dc55431fc76cfdb587273696bc878cac3052a07c0edb6fc0333e1e8fd4079f",
+    "sha256": "5920096966a1d12c97101908badab115334809f6355ab45288c44afa09780bd4",
     "bytes": 2011648
    },
    "a18.json": {
-    "sha256": "fe0351e3a3b7b705757c7f55ac1549ac43ed33ab6cfb4c02b5fd1237b10cf136",
+    "sha256": "98629aacc431ebc4cfcb8b94fb89435094365e6067e2c0ceb0112489c7b0bb18",
     "bytes": 20107
    },
    "a18.log": {
-    "sha256": "285fbb405f0b7373fbb4e1d1719ca400d550b5aea185f02fe7ee029db8c5a6ab",
+    "sha256": "4a3c5d50c393ec6daafa9b40afd6f3912a1a2f32f40524c6c2a35b16ec5c135a",
     "bytes": 1926893
    },
    "a49_labeled.json": {
@@ -1784,7 +1852,7 @@
     "bytes": 20987
    },
    "a49_labeled.log": {
-    "sha256": "5a87121bdabb6b4c0eaaa46e2262cdecdca36a82bd590cb12f5d18be53a53332",
+    "sha256": "df2486b9b139bbf5d14246340fa759c2cd0c22ae1c397d7a98313e35da37124d",
     "bytes": 2032261
    },
    "ilspy.json": {
@@ -1797,7 +1865,7 @@
    }
   },
   "baseline_reproduction": "matches canonical wave-3 baseline reported by tam13 owner a59 and helper a32: 12,849 errors / 111 files with errors / 23,496 markers / 275 zero-error+0-marker / 388 sources / 271 refs",
-  "il_dump_command": "C:\\taming\\ilspy11\\ilspycmd.cmd -il C:\\taming\\GameAssemblies\\Assembly-CSharp.dll > C:\\taming\\_xfer\\Assembly-CSharp.full.il.txt",
+  "il_dump_command": "C:\\taming\\ilspycmd\\ilspycmd.cmd -il C:\\taming\\GameAssemblies\\Assembly-CSharp.dll > C:\\taming\\_xfer\\Assembly-CSharp.full.il.txt",
   "il_dll": {
    "path": "C:\\taming\\GameAssemblies\\Assembly-CSharp.dll",
    "bytes": 3726848,
@@ -1806,7 +1874,7 @@
   "tools": {
    "ilspycmd": "11.3.0.10298",
    "python": "3.12.10",
-   "dotnet_sdk": "10.0.405"
+   "dotnet_sdk": "11.0.101"
   }
  }
 }

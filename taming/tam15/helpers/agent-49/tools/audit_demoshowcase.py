@@ -323,6 +323,10 @@ def main():
             block_kind = "body_lost_stub"
             reconstructable = "NO - only state range (<=8), fields and method references survive; body flow/timings/chapter label are HYPOTHESIS"
             dump_lines = f"{m['start_line']}-{m['end_line']}"
+        elif short == "ButtonFx::Update":
+            block_kind = "partial_il_loss"
+            reconstructable = "PARTIAL - pseudo-IL loses Mathf.Abs/Clamp01/Sign, the 0.04f press-shrink factor, the hoverScale multiplier and Color.Lerp targets; a18 completes them with an inferred hover/press tween"
+            dump_lines = f"{m['start_line']}-{m['end_line']}"
         elif len(m["note_sites"]) >= 5:
             block_kind = "partial_il_loss"
             reconstructable = "PARTIAL - IL notes present; a18 override must be checked method-by-method"
@@ -476,6 +480,10 @@ def main():
         {"item": "SetDots / ShowCard link iteration loops rebuilt as foreach/for after lifted IL loop corruption.",
          "a18_lines": [1451, 1466, 1524], "a18_hypothesis_label": False,
          "verified": "a18 L1451 foreach (Transform child in dotRow), L1466 for (i < shots.Count), L1524 foreach (Link link in links)."},
+        {"item": "ButtonFx.Update hover/press tween: lifted IL erases Mathf.Abs/Clamp01/Sign, the 0.04f press factor, the hoverScale multiplier and Color.Lerp targets; a18's tween formula is inferred (owner-requested verification, a49 round 2).",
+         "a18_lines": [135, 162], "a18_hypothesis_label": any("HYPOTHESIS" in a18_lines[i - 1] for i in range(135, 163)),
+         "a18_comment": "no comment or HYPOTHESIS tag in a18; HYPOTHESIS-labelled in a49 labelled copy",
+         "verified": "IL ButtonFx::Update lines 479-846: Mathf::Abs=0, Mathf::Clamp01=0, Mathf::Sign=0, Color::Lerp=0, ldc.r4 0.04=0, hoverScale=0; skeleton fields/constants/dt*7/dt*18/smoothstep/Vector3.one/localScale/2x Graphic::set_color survive."},
         {"item": "tam08 report prose claims SetDots label was reconstructed as U+25CF bullet, but committed code uses \"?\".",
          "a18_lines": [1475], "a18_hypothesis_label": False,
          "verified": "IL SetDots line 5574 is ldstr \"?\"; baseline raw L1716, tam08 WIP L1274, a18 L1475 all use \"?\". tam08 report prose is stale/inaccurate; code is IL-consistent."},
@@ -525,11 +533,19 @@ def main():
             for c in cp
         ]
         if b["blocker_kind"] in ("partial_il_loss",):
-            b["a18_resolution"] = (
-                "a18 carries the tam08 WIP rewrite of this method: marker-free and compile-clean, with 0 HYPOTHESIS labels. "
-                f"Its IL notes ({b['note_counts']}) are Cpp2IL decompiler artifacts (inlined typeof/metadata helpers @18032B9C0/@18032C370/@18032B9E0/@18032C750, unmanaged metadata loads, stack warnings); "
-                "tam08 reported the inferred semantics it introduced (colors/label/loop rebuilds) in its report/blocker_inventory, not as HYPOTHESIS comments in a18."
-            )
+            if b["method"] == "ButtonFx::Update":
+                b["a18_resolution"] = (
+                    "a18 completes the erased IL branches with an inferred hover/press tween: Mathf.Clamp01 step bounds, 0.04f press shrink, "
+                    "1+(hoverScale-1)*num4 scale multiplier and Color.Lerp(fillNormal/fillHover/textNormal/textHover, num4) target colors; "
+                    "the skeleton (fields hovering/pressing/k, dt*7, dt*18, smoothstep k*k*(3-2k), Vector3.one, localScale, 2x Graphic.set_color) "
+                    "is IL-confirmed. The tween formula is untagged inference in a18; HYPOTHESIS-labelled in the a49 labelled copy."
+                )
+            else:
+                b["a18_resolution"] = (
+                    "a18 carries the tam08 WIP rewrite of this method: marker-free and compile-clean, with 0 HYPOTHESIS labels. "
+                    f"Its IL notes ({b['note_counts']}) are Cpp2IL decompiler artifacts (inlined typeof/metadata helpers @18032B9C0/@18032C370/@18032B9E0/@18032C750, unmanaged metadata loads, stack warnings); "
+                    "tam08 reported the inferred semantics it introduced (colors/label/loop rebuilds) in its report/blocker_inventory, not as HYPOTHESIS comments in a18."
+                )
         elif b["blocker_kind"] == "isolated_il_note":
             b["a18_resolution"] = (
                 f"a18 counterpart is compile-clean and marker-free with 0 HYPOTHESIS labels; isolated note ({b['note_counts']}) resolved by the tam08 WIP rewrite (inlined helper/unmanaged metadata load/stack warning)."
@@ -545,8 +561,8 @@ def main():
         "canonical_baseline_delta": f"DemoShowcase {b_err.get('DemoShowcase.cs')}->{a_err.get('DemoShowcase.cs')} errors, "
                                     f"{b_mk.get('DemoShowcase.cs')}->{a_mk.get('DemoShowcase.cs')} markers, 0 regressions in other files",
         "il_proven_share": "all non-Build methods except PlayRoutine.MoveNext and ShowChapter.MoveNext are preserved from tam08 WIP (IL-derived structure); Build's object graph, strings, calls, field stores, constants and enum args are IL-confirmed (53/61 evidence checks; failures in first pass were auditor script/parser defects, all resolved).",
-        "hypothesis_share": "Build() layout geometry/arguments (stack arguments erased in pseudo-IL), Build lazy call site, PlayRoutine.MoveNext flow (11 states), ShowChapter.MoveNext flow (8 states), plus 6 tam08-flagged inferred semantics in non-Build methods that are NOT tagged HYPOTHESIS in a18 source (Breathing pulse, click-hint initial color, ShowShots crossfade, SetDots/ShowCard colors, loop rebuilds).",
-        "faithful_verdict": "CONDITIONAL / PARTIAL FIDELITY: acceptable as a clean 0-error/0-marker compile candidate with transparent blocker inventory and HYPOTHESIS labels on the three damaged methods; NOT fully IL-recovered because 2 iterator bodies are entirely lost and Build argument slots are erased. Recommendation: keep the 8 HYPOTHESIS labels, add HYPOTHESIS labels/notes for the 6 inherited inferred semantics, and validate the Taming UITexts keys (ui.demo.end.title/sub, ui.demo.outro.title/sub, ui.demo.click_title, ui.chapter.label, ui.chapter.1) plus device screenshots/flow before calling it verified behavior.",
+        "hypothesis_share": "Build() layout geometry/arguments (stack arguments erased in pseudo-IL), Build lazy call site, PlayRoutine.MoveNext flow (11 states), ShowChapter.MoveNext flow (8 states), plus 7 inferred semantics in non-Build methods that are NOT tagged HYPOTHESIS in a18 source: 6 tam08-flagged (Breathing pulse, click-hint initial color, ShowShots crossfade, SetDots/ShowCard colors, loop rebuilds) and ButtonFx.Update hover/press tween (found by owner-requested verification).",
+        "faithful_verdict": "CONDITIONAL / PARTIAL FIDELITY: acceptable as a clean 0-error/0-marker compile candidate with transparent blocker inventory and HYPOTHESIS labels on the three damaged methods; NOT fully IL-recovered because 2 iterator bodies are entirely lost and Build argument slots are erased, and ButtonFx.Update tween formula is inferred. Recommendation: keep the 8 HYPOTHESIS labels, add HYPOTHESIS labels/notes for the 7 inferred semantics (a49 delivers a labelled copy with 17 labels), and validate the Taming UITexts keys (ui.demo.end.title/sub, ui.demo.outro.title/sub, ui.demo.click_title, ui.chapter.label, ui.chapter.1) plus device screenshots/flow before calling it verified behavior.",
         "unverified_text_keys": ["ui.demo.end.title", "ui.demo.end.sub", "ui.demo.outro.title", "ui.demo.outro.sub",
                                  "ui.demo.click_title", "ui.chapter.label", "ui.chapter.1"],
         "text_keys_note": "ui.demo.click is present in the recovered DLL string table; the 7 keys above are NOT found in the UTF-16LE DLL scan and are only claimed as prior-session Taming UITexts evidence in a18's report (not re-verifiable locally).",

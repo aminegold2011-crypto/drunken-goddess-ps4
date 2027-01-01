@@ -5,7 +5,7 @@ filtered class IL LF sha256 77eb0560fc4740c70707983769db6035c339e93c5f4fa2c15b8c
 summary: {'total': 65, 'pass': 65, 'fail': 0}
 
 [PASS] full IL dump size 27,212,913 B and sha256 1ad39138... :: size=27212913 sha256=1ad39138f3654cb1440b1f920bbd70bd6f117535b8986cd94ef3e4f3f461fbb7
-[PASS] filtered class IL (LF, trailing newline stripped) 385,550 B sha256 77eb0560... :: LF bytes=385550 sha256=77eb0560fc4740c70707983769db6035c339e93c5f4fa2c15b8c40b36bc91c83; CRLF local copy bytes=398363 sha256=5cf3b2e405c13a771a789737a061ca69979b9eda49baee460ae84a9011e75c9c
+[PASS] filtered class IL (LF, trailing newline stripped) 385,550 B sha256 77eb0560... :: LF bytes=385550 sha256=77eb0560fc4740c70707983769db6035c339e93c5f4fa2c15b8c40b36bc91c83; CRLF local copy bytes=385550 sha256=77eb0560fc4740c70707983769db6035c339e93c5f4fa2c15b8c40b36bc91c83
 [PASS] Build RVA 0x16084, code 12922 B, dump lines 6493-10498, 3321 IL lines :: rva=0x16084 code=12922 lines=6493-10498 il_lines=3321
 [PASS] PlayRoutine.MoveNext RVA 0x1b5a30, code 118 B, lines 1850-1906 :: rva=0x1b5a30 code=118 lines=1850-1906 il_lines=30
 [PASS] ShowChapter.MoveNext RVA 0x1b5eb4, code 106 B, lines 2509-2564 :: rva=0x1b5eb4 code=106 lines=2509-2564 il_lines=26

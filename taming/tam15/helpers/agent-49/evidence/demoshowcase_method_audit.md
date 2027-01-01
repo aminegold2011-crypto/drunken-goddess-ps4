@@ -23,14 +23,14 @@ Source of truth: recovered `Assembly-CSharp.dll` 3,726,848 B sha256 `7ab8169764d
 - Note categories: {'unresolved_call': 55, 'unmanaged_load': 59, 'stack_or_operand_warning': 21, 'indirect_jump': 3, 'invalid_instruction': 2, 'indirect_call': 2} (sum 142).
 - a18 IL evidence claims re-verified against the local dump: **65/65 PASS** (0 FAIL) — see `il_evidence_check.txt`.
 
-## 3. Per-method IL-loss blockers (26 IL methods carry notes)
+## 3. Per-method IL-loss blockers (26 IL methods carry notes: 6 partial_il_loss, 17 isolated_il_note, 2 body_lost_stub, 1 pseudo_il_stack_arg_damage)
 
 | IL method | RVA | code B | IL lines | dump lines | unresolved | unmanaged | other | blocker kind | a18 counterpart | a18 hyp |
 |---|---|---:|---:|---|---:|---:|---:|---|---|---:|
 | `Slide::GetImages` | 0x1b4cb4 | 398 | 105 | 55-218 | 1 | 1 | {'stack_or_operand_warning': 1} | isolated_il_note | Slide::GetImages L31-54 | 0 |
 | `Slide::.ctor` | 0x1b4e50 | 78 | 19 | 220-259 | 1 | 0 | - | isolated_il_note | (none in a18) | 0 |
 | `Shot::.ctor` | 0x1b4eac | 45 | 11 | 270-299 | 1 | 0 | - | isolated_il_note | (none in a18) | 0 |
-| `ButtonFx::Update` | 0x1b4fbc | 916 | 263 | 479-846 | 0 | 1 | {'stack_or_operand_warning': 1} | isolated_il_note | ButtonFx::Update L135-162 | 0 |
+| `ButtonFx::Update` | 0x1b4fbc | 916 | 263 | 479-846 | 0 | 1 | {'stack_or_operand_warning': 1} | partial_il_loss | ButtonFx::Update L135-162 | 0 |
 | `'<>c__DisplayClass69_0'::'<NewTextButton>b__0'` | 0x1b53fc | 64 | 15 | 995-1032 | 0 | 0 | {'indirect_jump': 1} | isolated_il_note | (none in a18) | 0 |
 | `'<Fade>d__57'::System.Collections.IEnumerator.Reset` | 0x1b5714 | 66 | 16 | 1367-1411 | 2 | 0 | {'stack_or_operand_warning': 2} | isolated_il_note | (none in a18) | 0 |
 | `'<HoldOrClick>d__54'::System.Collections.IEnumerator.Reset` | 0x1b5928 | 66 | 16 | 1660-1704 | 2 | 0 | {'stack_or_operand_warning': 2} | isolated_il_note | (none in a18) | 0 |
@@ -56,13 +56,13 @@ Source of truth: recovered `Assembly-CSharp.dll` 3,726,848 B sha256 `7ab8169764d
 
 ### True IL-loss blockers (bodies/layout not recoverable from IL)
 
-1. **`DemoShowcase::Build`** — RVA `0x16084`, 12,922 B, IL dump lines 6493-10498, 3,321 IL lines, 34 NoteDecompilerIssue sites (9 unresolved calls, 25 unmanaged loads). Structure, GameObject names/order, component graph, 19 field stores, 73 GetTypeFromHandle calls, helper call counts, enum/constant arguments are **IL-confirmed**. The lifted pseudo-IL erases the stack arguments of NewText/NewImage/NewRow/Stretch calls, so all layout geometry/font sizes/alignments are **HYPOTHESIS**. `Build` has **no surviving call site** in the class IL; a18's lazy call from PlayRoutine state 0 is **HYPOTHESIS**.
+1. **`DemoShowcase::Build`** — RVA `0x16084`, 12,922 B, IL dump lines 6493-10498, 3,321 IL lines, 34 NoteDecompilerIssue sites (9 unresolved calls, 25 unmanaged loads). Structure, GameObject names/order, component graph, 20 stfld sites over 19 distinct fields (zoomRoot stored twice), 73 GetTypeFromHandle calls, helper call counts, enum/constant arguments are **IL-confirmed**. The lifted pseudo-IL erases the stack arguments of NewText/NewImage/NewRow/Stretch calls, so all layout geometry/font sizes/alignments are **HYPOTHESIS**. `Build` has **no surviving call site** in the class IL; a18's lazy call from PlayRoutine state 0 is **HYPOTHESIS**.
 2. **`<PlayRoutine>d__53::MoveNext`** — RVA `0x1b5a30`, **118 B**, IL dump lines 1850-1906, 30 IL lines. Body lost: only 3 unmanaged-memory-load stubs + 1 unresolved indirect jump + state-range check `state <= 11` survive. Fields (`pages`, `<>7__wrap2`, `shots`, `isS`, `showChapter`) and `Dispose`/`<>m__Finally1` prove a foreach/try-finally. a18's 11-state flow, page order, fades, timings (0.8 s click lock) and text keys are **HYPOTHESIS** (3 HYPOTHESIS labels, 0 markers by replacing the lost body).
 3. **`<ShowChapter>d__55::MoveNext`** — RVA `0x1b5eb4`, **106 B**, IL dump lines 2509-2564, 26 IL lines. Body lost: 1 unmanaged-memory-load + 1 indirect jump + state-range check `state <= 8` survive. Fields (`line`, `draw`, `shrink`) survive. a18's 8-state flow, 0.5 s draw / 0.35 s shrink timings, chapter number 1 and keys `ui.chapter.label`/`ui.chapter.1` are **HYPOTHESIS** (1 HYPOTHESIS label).
 
 ### Partial IL damage resolved by the tam08 WIP rewrite (a18 carries them marker-free, 0 HYPOTHESIS labels)
 
-`SetDots` (18 notes), `ShowCard` (21), `NewRow` (7), `NewText` (7), `NewImage` (7), `Slide::GetImages` (3), `ButtonFx::Update` (2), `ShowShots.MoveNext` (1), `WaitClick.MoveNext` (1), `Breathing` (1), plus 15 isolated stack-warning/reset/ctor/helper notes (see `blockers_demoshowcase.json`). These methods are byte-identical to tam08 WIP and compile clean; the IL notes are inlined Cpp2IL helper/metadata artifacts, but tam08's report lists six **inferred semantics** in them that a18 does not tag `HYPOTHESIS`:
+`SetDots` (18 notes), `ShowCard` (21), `NewRow` (7), `NewText` (7), `NewImage` (7), `Slide::GetImages` (3), `ButtonFx::Update` (2, reclassified `isolated_il_note` -> `partial_il_loss` by owner-requested verification), `ShowShots.MoveNext` (1), `WaitClick.MoveNext` (1), `Breathing` (1), plus 16 isolated stack-warning/reset/ctor/helper notes (see `blockers_demoshowcase.json`). These methods are compile-clean and marker-free; most IL notes are inlined Cpp2IL helper/metadata artifacts, but a18 carries seven **inferred semantics** sites that are not tagged `HYPOTHESIS` (six listed in tam08's report plus `ButtonFx.Update`, found in round 2):
 
 - Breathing(t): IL keeps t*3 and a lost Mathf.Sin call (Method not found @1803B1560); alpha pulse 0.5+0.5*sin(t*3) inferred (tam08 patch 5). (a18 lines [1441, 1447]; HYPOTHESIS labelled in a18: False) — IL line 5037-5072 has unresolved_call @1803B1560 (Mathf.Sin); 0 markers in a18 because the lost call is replaced by the inferred formula.
 - WaitClick.MoveNext / ShowShots.MoveNext initial clickHint color: IL set_color reads uninitialized local; WithAlpha(textColor, 0f) inferred. (a18 lines [939, 1114]; HYPOTHESIS labelled in a18: False) — a18 L939 and L1114 use WithAlpha(demoShowcase.textColor, 0f); no HYPOTHESIS tag.
@@ -70,7 +70,20 @@ Source of truth: recovered `Assembly-CSharp.dll` 3,726,848 B sha256 `7ab8169764d
 - SetDots normal/hover colors: Color locals uninitialized in lifted IL; mapped to textColor / subTextColor. (a18 lines [1469, 1470]; HYPOTHESIS labelled in a18: False) — a18 L1469-1470; no HYPOTHESIS tag.
 - ShowCard ending link button colors: Color locals uninitialized in lifted IL; mapped to textColor / Color.white. (a18 lines [1535]; HYPOTHESIS labelled in a18: False) — a18 L1535; no HYPOTHESIS tag.
 - SetDots / ShowCard link iteration loops rebuilt as foreach/for after lifted IL loop corruption. (a18 lines [1451, 1466, 1524]; HYPOTHESIS labelled in a18: False) — a18 L1451 foreach (Transform child in dotRow), L1466 for (i < shots.Count), L1524 foreach (Link link in links).
+- ButtonFx.Update hover/press tween: lifted IL erases Mathf.Abs/Clamp01/Sign, the 0.04f press factor, the hoverScale multiplier and Color.Lerp targets; a18's tween formula is inferred (owner-requested verification, a49 round 2). (a18 lines [135, 162]; HYPOTHESIS labelled in a18: False) — IL ButtonFx::Update lines 479-846: Mathf::Abs=0, Mathf::Clamp01=0, Mathf::Sign=0, Color::Lerp=0, ldc.r4 0.04=0, hoverScale=0; skeleton fields/constants/dt*7/dt*18/smoothstep/Vector3.one/localScale/2x Graphic::set_color survive.
 - tam08 report prose claims SetDots label was reconstructed as U+25CF bullet, but committed code uses "?". (a18 lines [1475]; HYPOTHESIS labelled in a18: False) — IL SetDots line 5574 is ldstr "?"; baseline raw L1716, tam08 WIP L1274, a18 L1475 all use "?". tam08 report prose is stale/inaccurate; code is IL-consistent.
+
+## 3b. Owner-requested method verification (a49 round 2)
+
+- Checks: **49/49 PASS, 0 FAIL** — see `requested_methods_verification.md` / `.json`.
+- Method verdicts:
+  - `DemoShowcase::PickLanguage`: `IL_CONFIRMED` (a18 lines 1270-1295, a18 HYPOTHESIS labels 0, a49 labelled copy 0)
+  - `Slide::GetImages`: `IL_CONFIRMED_STRUCTURE_PLUS_FORCED_FIELD_FILL` (a18 lines 31-54, a18 HYPOTHESIS labels 0, a49 labelled copy 0)
+  - `DemoShowcase::.ctor`: `IL_CONFIRMED` (a18 lines 1831-1914, a18 HYPOTHESIS labels 0, a49 labelled copy 0)
+  - `ButtonFx::Update`: `PARTIAL_IL_LOSS_UNTAGGED_INFERENCE_IN_A18` (a18 lines 135-162, a18 HYPOTHESIS labels 0, a49 labelled copy 1)
+  - `DemoShowcase::Build`: `PARTIAL_PSEUDO_IL_STACK_ARG_DAMAGE` (a18 lines 1603-1742, a18 HYPOTHESIS labels 3, a49 labelled copy 4)
+- Key findings: PickLanguage order `int[3]{UIText.Language,2,1}` and Slide::GetImages are IL-confirmed (GetImages fills the unmanaged-load-erased argument with `morePose.images`, forced by `Shot.images`); `DemoShowcase::.ctor` is IL-confirmed including 8 `ui.demo.*` keys, 3 links/urls, 4x `Sprite[5]`, 0.5/3.5/0.8/2.5/0.8 float constants, requestedShot -1, showOnLoadAfterChoice true and 7 packed Color32 constants; ButtonFx::Update loses Mathf.Abs/Clamp01/Sign, the 0.04f press factor, hoverScale multiplier and Color.Lerp targets in the lifted IL, so a18's tween is inferred and was untagged (now HYPOTHESIS-labelled in the a49 copy); Build is PARTIAL_PSEUDO_IL_STACK_ARG_DAMAGE (structure/constants/call counts IL-confirmed, stack arguments erased).
+- Placeholder/fake-pass scan: 0 TODO/FIXME/NotImplemented/placeholder/HACK/unsafe/Cpp2IL///IL_/NoteDecompilerIssue/Method not found @ in a18; 7 NotSupportedException throws all inside compiler-generated IEnumerator.Reset(); single `return null;` is PickLanguage's IL-confirmed fallback; 20 explicit `throw new NullReferenceException()` vs 13 baseline are Cpp2IL null-check expansions.
 
 ## 4. WIP -> a18 change surface
 
@@ -80,6 +93,6 @@ Source of truth: recovered `Assembly-CSharp.dll` 3,726,848 B sha256 `7ab8169764d
 ## 5. Verdict
 
 - **Compile/markers:** PASS — 0 errors / 0 active markers, 593->0 errors and 679->0 markers for DemoShowcase.cs, 0 regressions in 387 other files on canonical baseline (12849->12256 errors, 111->110 files with errors, 277->278 zero-error, 275->276 zero-error+0-marker).
-- **IL fidelity:** CONDITIONAL / PARTIAL FIDELITY: acceptable as a clean 0-error/0-marker compile candidate with transparent blocker inventory and HYPOTHESIS labels on the three damaged methods; NOT fully IL-recovered because 2 iterator bodies are entirely lost and Build argument slots are erased. Recommendation: keep the 8 HYPOTHESIS labels, add HYPOTHESIS labels/notes for the 6 inherited inferred semantics, and validate the Taming UITexts keys (ui.demo.end.title/sub, ui.demo.outro.title/sub, ui.demo.click_title, ui.chapter.label, ui.chapter.1) plus device screenshots/flow before calling it verified behavior.
+- **IL fidelity:** CONDITIONAL / PARTIAL FIDELITY: acceptable as a clean 0-error/0-marker compile candidate with transparent blocker inventory and HYPOTHESIS labels on the three damaged methods; NOT fully IL-recovered because 2 iterator bodies are entirely lost and Build argument slots are erased, and ButtonFx.Update tween formula is inferred. Recommendation: keep the 8 HYPOTHESIS labels, add HYPOTHESIS labels/notes for the 7 inferred semantics (a49 delivers a labelled copy with 17 labels), and validate the Taming UITexts keys (ui.demo.end.title/sub, ui.demo.outro.title/sub, ui.demo.click_title, ui.chapter.label, ui.chapter.1) plus device screenshots/flow before calling it verified behavior.
 - **Unverified runtime text keys (NOT in recovered DLL string scan; prior-session Taming UITexts claim only):** `ui.demo.end.title`, `ui.demo.end.sub`, `ui.demo.outro.title`, `ui.demo.outro.sub`, `ui.demo.click_title`, `ui.chapter.label`, `ui.chapter.1`. `ui.demo.click` is present.
-- **Labelled copy delivered by a49:** `candidate/DemoShowcase.hypothesis-labelled.cs` = a18 file + HYPOTHESIS comments only, 16 HYPOTHESIS labels, same compile result (0/0, 12256/110/278/276), sha256 `e058ca31b653655f4f2560c8403f558a56a66e6e994b535fc1d6522d22c3f722`.
+- **Labelled copy delivered by a49:** `candidate/a49-hypothesis-labelled/DemoShowcase.cs` = a18 file + HYPOTHESIS comments only, 17 HYPOTHESIS labels, same compile result (0/0, 12256/110/278/276), 54429 B, 1923 lines, sha256 `1d3ea3e89f9ab2776530c18eb0b94c014cddded1755e25e5fdd35ee9ae1069b1`.

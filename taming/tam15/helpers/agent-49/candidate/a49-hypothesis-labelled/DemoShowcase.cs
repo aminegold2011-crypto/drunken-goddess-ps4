@@ -134,6 +134,7 @@ public class DemoShowcase : MonoBehaviour
 
 		private void Update()
 		{
+			// HYPOTHESIS: lifted IL erases Mathf.Abs/Clamp01/Sign, the 0.04f press factor, the hoverScale multiplier and Color.Lerp targets; only fields hovering/pressing/k, dt*7, dt*18, k*k*(3-2k), Vector3.one, localScale and 2x Graphic.set_color survive in IL, so the tween formula below is inferred.
 			float num = ((!hovering) ? 0f : 1f);
 			float unscaledDeltaTime = Time.unscaledDeltaTime;
 			float num2 = unscaledDeltaTime * 7f;

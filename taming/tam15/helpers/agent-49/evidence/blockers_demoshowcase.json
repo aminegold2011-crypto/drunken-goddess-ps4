@@ -125,8 +125,8 @@
     "unmanaged_load": 1,
     "stack_or_operand_warning": 1
    },
-   "blocker_kind": "isolated_il_note",
-   "fidelity": "minor - isolated unresolved call/unmanaged load note",
+   "blocker_kind": "partial_il_loss",
+   "fidelity": "PARTIAL - pseudo-IL loses Mathf.Abs/Clamp01/Sign, the 0.04f press-shrink factor, the hoverScale multiplier and Color.Lerp targets; a18 completes them with an inferred hover/press tween",
    "notes": [
     {
      "line": 736,
@@ -151,7 +151,7 @@
      "il_notes": 2
     }
    ],
-   "a18_resolution": "a18 counterpart is compile-clean and marker-free with 0 HYPOTHESIS labels; isolated note ({'unmanaged_load': 1, 'stack_or_operand_warning': 1}) resolved by the tam08 WIP rewrite (inlined helper/unmanaged metadata load/stack warning)."
+   "a18_resolution": "a18 completes the erased IL branches with an inferred hover/press tween: Mathf.Clamp01 step bounds, 0.04f press shrink, 1+(hoverScale-1)*num4 scale multiplier and Color.Lerp(fillNormal/fillHover/textNormal/textHover, num4) target colors; the skeleton (fields hovering/pressing/k, dt*7, dt*18, smoothstep k*k*(3-2k), Vector3.one, localScale, 2x Graphic.set_color) is IL-confirmed. The tween formula is untagged inference in a18; HYPOTHESIS-labelled in the a49 labelled copy."
   },
   {
    "method": "'<>c__DisplayClass69_0'::'<NewTextButton>b__0'",
@@ -1524,8 +1524,8 @@
   }
  ],
  "a49_labelled_candidate": {
-  "sha256": "e058ca31b653655f4f2560c8403f558a56a66e6e994b535fc1d6522d22c3f722",
-  "hypothesis_count": 16,
+  "sha256": "1d3ea3e89f9ab2776530c18eb0b94c014cddded1755e25e5fdd35ee9ae1069b1",
+  "hypothesis_count": 17,
   "compile": {
    "sources": 388,
    "refs": 271,
