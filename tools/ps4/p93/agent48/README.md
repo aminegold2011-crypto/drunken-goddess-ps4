@@ -1,8 +1,14 @@
-# p93 helper agent-48: fail-closed staged PKG v2.1 verifier
+# p93 helper agent-48: fail-closed staged PKG v2.1 verifier and canonical single-PKG auditor
 
-`verify_staged_v21.py` (stdlib only, Python 3.10+) independently verifies a
-PS4 fake-PKG v2.1 release directory and its embedded payloads against the final
-integrated p92/p93 GNM-ON ELF.
+Two stdlib-only (Python 3.10+) tools:
+
+- `verify_staged_v21.py` independently verifies a PS4 fake-PKG v2.1 split
+  release directory (`release-manifest.json` + parts, or `--pkg` full file)
+  and its embedded payloads against the canonical final GNM-ON ELF.
+- `audit_single_pkg.py` independently audits the canonical final **single
+  full `.pkg`** (agent-44 build, `PS4_SPLIT_RELEASE=0`, no release dir) against
+  its build outputs (`build-info.txt`, `package-report.json`, `SHA256SUMS.txt`)
+  and the source-derived inventory; see below.
 
 ## What it checks
 
@@ -12,10 +18,12 @@ Integrity (always blocking):
   sha256/magic `7f434e54`, parts split and sizes, `SHA256SUMS.txt` coverage and
   hashes of every listed release file (never trusting the build's own logs).
 - `package-report.json` is full / non-dry-run / ok, matches the release manifest
-  and `build-info.txt`, and was built from the final ELF
-  `be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8`
-  (8,424,520 B; never the superseded v2.0 `796913c1...` or rehearsal
-  `abc48516...`), with fSELF eboot `4f153d1d`.
+  and `build-info.txt`, and was built from the canonical final ELF
+  `a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7`
+  (8,561,560 B; owner agent-51 decision 2027-01-01T00:27Z: p95 a900566a + p87;
+  0 host tokens, clean `/app0/assets/shaders`), never the superseded v2.0
+  `796913c1...`, rehearsal `abc48516...` or rejected `be81fbd2...` (Git-Bash
+  host shader path) ELFs, with fSELF eboot `4f153d1d`.
 - Joins the split parts (or uses `--pkg` for the single full-file delivery),
   checks package identity, then runs OpenOrbis v0.5.4 `PkgTool.Core`:
   `pkg_validate` (28 OK / 0 FAIL, `Limit=1 Hash=25 Signature=2`),
@@ -71,7 +79,54 @@ Exit code 0 = all blocking checks pass; 2 = any blocking check failed.
 Unit tests: `python -m unittest discover -s tests/ps4 -p "test_verify_staged_v21_agent48.py" -v`
 (13 tests).
 
+## Canonical single-PKG audit (`audit_single_pkg.py`)
+
+`audit_single_pkg.py` audits the canonical agent-44 single full PKG
+(`IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg`, 2,784,952,320 B, SHA-256
+`c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755`) without a
+split release directory. It cross-checks the PKG identity/single-file rule,
+embedded/report/build-info ELF `a1b86d9f...` (8,561,560 B), ELF and eboot
+hygiene, `pkg_validate`/`pkg_listentries` and a fresh `pkg_extract`, then re-hashes
+every extracted file and checks the derived payloads against the source
+inventory and canonical staging inputs (`extra_files_313.agent12.tsv` sha256
+`235801ac...`, manifest `370f53cf...`, 292,017 B):
+
+- 422 extracted files = 321 extras (191,388,946 B) + 4 app files + 96 runtime
+  tree files + 1 `sce_sys/keystone`;
+- the 3 boot pins (`analysis/gameplay/blueprint_probe.json`,
+  `analysis/gameplay/extracted/event_scripts/title.json`,
+  `analysis/video/video_inventory.json`), 85/85 movies in `movies/` and
+  `assets/video/` with every input matched to `analysis/video/video_inventory.json`
+  (484,012,981 B total), 3 identical manifest copies (`370f53cf...`,
+  292,017 B), 47 atlas pages, 101 UI layout packages, 17 text tables, 7 `.sb`
+  shaders (manifest `8cfd506e...`), 10 packs / 2,681 entries (2,444,803,422 B);
+- every 313 TSV destination present with source hash match; `build-info.txt` /
+  `package-report.json` / staging accounting / SFO consistency.
+
+Note: the packaged `eboot.bin` embeds one benign create-fself metadata path
+string (`C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf`); the
+standalone ELF has 0 host tokens and both carry the clean NUL-terminated
+`/app0/assets/shaders`. The audit asserts exactly this shape, so a packaged
+eboot is not described as "0 host tokens".
+
+Usage:
+
+```bash
+python tools/ps4/p93/agent48/audit_single_pkg.py \
+  --pkg /path/to/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg \
+  --work-dir /scratch/p93_a48_audit --toolbin /path/to/PS4Toolchain/bin/windows \
+  --elf /path/to/drunken_goddess.elf --repo /path/to/repo \
+  --tsv /path/to/extra_files_313.agent12.tsv \
+  --out-dir /path/to/a44/out --json-out audit.json
+```
+
+Result on the canonical a44 PKG: **44/44 checks PASS, verdict PASS** (evidence:
+`reports/evidence/p93/agent48/canonical-a44-audit.json`).
+
 ## Note on scope
 
-This verifies artifact integrity and the staged runtime inputs. It does not and
+These verify artifact integrity and the staged runtime inputs. They do not and
 cannot claim PS4 console/hardware boot: on-console execution remains PENDING.
+The canonical ELF also lacks a working OpenH264 software decoder
+(`DG_VIDEO_ENABLE_OPENH264=OFF`, `PS4 decode hook factory returned null`), so
+movie decode/playback on PS4 is a known release caveat, not a pass.

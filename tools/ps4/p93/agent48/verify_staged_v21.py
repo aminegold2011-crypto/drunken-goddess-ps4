@@ -12,9 +12,10 @@ PKG with OpenOrbis v0.5.4 ``PkgTool.Core`` and a fresh extract:
     * parts (or an explicit ``--pkg``) hash to the manifest package sha/bytes
       and carry the fake-PKG magic ``7f434e54``;
     * package-report.json is full/non-dry-run/ok, its package/app/extract
-      sections are self-consistent, ``package.app.elf.sha256`` equals the final
-      integrated GNM-ON ELF ``be81fbd2...`` (never the superseded v2.0 or
-      rehearsal ELFs) and build-info.txt agrees with the report;
+      sections are self-consistent, ``package.app.elf.sha256`` equals the
+      canonical final GNM-ON ELF ``a1b86d9f...`` (never the superseded v2.0,
+      rehearsal or rejected ``be81fbd2...`` ELFs) and build-info.txt agrees
+      with the report;
     * independent ``pkg_validate`` (>= 28 OK, 0 FAIL), ``pkg_listentries``
       (>= 14 entries incl. PARAM_SFO/ICON0_PNG) and a *fresh* ``pkg_extract``
       into the work dir; every staged inner-PFS file listed in
@@ -68,11 +69,16 @@ SCHEMA = "dgps4.p93.agent48-staged-v21-verification/1"
 REPORT_SCHEMA = "dg.ps4-package-report/1"
 MANIFEST_SCHEMA = "dg.ps4-release-split/1"
 
-FINAL_ELF_SHA256 = "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8"
-FINAL_ELF_BYTES = 8424520
+# Canonical final ELF (owner agent-51 decision 2027-01-01T00:27Z):
+# source p95 a900566a + p87 (5ad3c14a), 0 host tokens, clean
+# /app0/assets/shaders at 0x5459b5, 16 /app0 refs.  Replaces the earlier
+# be81fbd2 ELF which carried the Git-Bash host shader path.
+FINAL_ELF_SHA256 = "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+FINAL_ELF_BYTES = 8561560
 SUPERSEDED_ELF_SHAS = (
     "796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c",  # v2.0 p21
     "abc48516240509c0c35aa314f74b06286d8d395c4983f439eceda750075ce17d",  # rehearsal
+    "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",  # rejected: host shader dir
 )
 SHADER_MANIFEST_SHA256 = "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2"
 EXPECTED_ATLAS_PAGES = 47
