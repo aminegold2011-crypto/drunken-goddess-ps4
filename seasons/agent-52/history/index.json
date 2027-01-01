@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-52",
   "branch": "agent-52/session-log",
-  "latest": "20270101T015123Z-sesd3146",
-  "updated_at": "2027-01-01T01:51:24Z",
+  "latest": "20270101T031756Z-sesd30d8",
+  "updated_at": "2027-01-01T03:17:57Z",
   "seasons": [
     {
       "id": "20261231T134242Z-sesd33a9",
@@ -46,6 +46,20 @@
       "json": "history/20270101T015123Z-sesd3146.json",
       "md_bytes": 2731841,
       "json_bytes": 2883224
+    },
+    {
+      "id": "20270101T031756Z-sesd30d8",
+      "archived_at": "2027-01-01T03:17:56Z",
+      "session_id": "ses_d30d81c51ffekOu4vOuJT4Y5VP",
+      "title": "agent-52 p16 recompile helper",
+      "reason": "free_limit_replace",
+      "run_id": "53076608374",
+      "session_updated": "2027-01-01T03:17:45Z",
+      "message_count": 208,
+      "md": "history/20270101T031756Z-sesd30d8.md",
+      "json": "history/20270101T031756Z-sesd30d8.json",
+      "md_bytes": 1475918,
+      "json_bytes": 1575052
     }
   ]
 }
