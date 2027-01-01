@@ -4,8 +4,8 @@
 - Title: Tam22 cluster H helper debugging
 - Directory: `C:/dgps4-a53`
 - Session updated: 2027-01-01T19:51:55Z
-- Exported: 2027-01-01T19:53:21Z
-- Reason: task_complete:tam22
+- Exported: 2027-01-01T19:56:40Z
+- Reason: no_assignable_work
 - Run: 53184902144
 - Messages: 230 (assistant=221, compaction=6, idle=1, synthetic=1, user=1)
 - Repo archive: `seasons/agent-53/latest.md` + `seasons/agent-53/history/` (previous seasons; branch `agent-53/session-log`)
