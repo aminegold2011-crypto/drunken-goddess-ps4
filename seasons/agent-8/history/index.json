@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-8",
   "branch": "agent-8/session-log",
-  "latest": "20270101T035229Z-sesd30c1",
-  "updated_at": "2027-01-01T03:52:30Z",
+  "latest": "20270101T040049Z-sesd309e",
+  "updated_at": "2027-01-01T04:00:50Z",
   "seasons": [
     {
       "id": "20261231T134205Z-sesd33aa",
@@ -88,6 +88,20 @@
       "json": "history/20270101T035229Z-sesd30c1.json",
       "md_bytes": 907298,
       "json_bytes": 967042
+    },
+    {
+      "id": "20270101T040049Z-sesd309e",
+      "archived_at": "2027-01-01T04:00:49Z",
+      "session_id": "ses_d309e1932ffeMtyEBdsigHhjIC",
+      "title": "PS4 crash fix for tam09",
+      "reason": "free_limit_replace",
+      "run_id": "53077404890",
+      "session_updated": "2027-01-01T04:00:41Z",
+      "message_count": 36,
+      "md": "history/20270101T040049Z-sesd309e.md",
+      "json": "history/20270101T040049Z-sesd309e.json",
+      "md_bytes": 190431,
+      "json_bytes": 204778
     }
   ]
 }
