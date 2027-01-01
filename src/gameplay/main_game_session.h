@@ -724,7 +724,22 @@ struct SessionContext {
     std::string last_bust_outcome = "None";
     std::string last_bust_transition;
     int last_ending_id = kNoEndingId;
+    // fix12 F7 (agent-60): GA_MainGameState_Ending_01 sets WB_Ending_Kari
+    // Message from localized text key D7C4F3C04187C6B2839848BE2A35306E
+    // (p15_agent34_ending_closure.json message_source_string); Ending_02 is a
+    // CDO-only package (Q2) and keeps the formatted ID fallback.
     std::string ending_message;
+    std::string ending_message_key;
+    // WB_Ending_Kari Construct formats 'Ending ID {ID}' (key
+    // A277EB524F4944BE08AEC28EB59328A1) into TextBlock_EndingID after running
+    // CS_Battle_GameOver.
+    std::string ending_id_text;
+    // Decoded StoryScriptRunner execution replay cursor: every recorded
+    // execution is applied once to the session services (fix12 F7 ending
+    // command effects). Non-decoded ScriptRunner doubles are a no-op.
+    const ScriptRunner* applied_script_runner = nullptr;
+    std::size_t applied_script_executions = 0;
+    bool applying_script_effects = false;
     int last_coin_delta = 0;
     int last_xp_granted = 0;
     bool challenge_choice_only = false;
@@ -781,6 +796,18 @@ struct SessionContext {
     // decoded CBS_ScriptArgs (e.g. RemainLife=GetLP()).
     void run_script(std::string_view script_id, bool async, ScriptDone on_complete = {},
                     const ScriptRunArgs& args = {}, ScriptDone on_aborted = {});
+    // Consumes decoded StoryScriptRunner executions not yet applied (one pass
+    // per ScriptExecution) and routes the recovered ending commands to the
+    // session services (evidence: story_bundle.json CS_Battle_GameOver):
+    //   achieve_ending -> progress->achieve_ending(ending_id)
+    //   show_ending    -> show_widget WB_Ending + Heading/Name text keys +
+    //                     Voice audio cue (name-convention hypothesis)
+    //   hide_ending    -> hide_widget WB_Ending
+    //   fade_in/out    -> presentation->start_camera_fade(duration)
+    // Only applies to StoryScriptRunner (MemoryScriptRunner/RecordingRunner
+    // stand-ins emit no decoded events); consumed-index tracking makes it
+    // idempotent across synchronous callbacks, pump() and nested run_script.
+    void apply_script_execution_effects();
 
     const bar::RulesCatalog& rules_catalog() const;
     const scoring::ScoringCatalog& scoring_catalog() const;

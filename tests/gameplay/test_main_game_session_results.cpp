@@ -4,6 +4,7 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <utility>
 
 #include "gameplay/bar_rules.h"
@@ -995,48 +996,101 @@ DG_TEST(r15_progress_add_battle_xp_recovered_semantics) {
 }
 
 DG_TEST(r15_ending_family_flows) {
+    const std::string ending1_message =
+        "アハハハハ！　死は救い！　死は救い！\r\n"
+        "まったくもって、死は救いだねえ！";
+    const std::string ending1_trace_detail =
+        "アハハハハ！　死は救い！　死は救い！\\r\\n"
+        "まったくもって、死は救いだねえ！";
+    auto presentation_count = [](const MemoryPresentationService& service,
+                                 std::string_view kind,
+                                 std::string_view detail) {
+        int count = 0;
+        for (const MemoryPresentationService::Event& event : service.events()) {
+            if (event.kind == kind && event.detail == detail) {
+                ++count;
+            }
+        }
+        return count;
+    };
     {
+        // fix12 F7 (agent-60): Ending_01 -> WB_Ending_Kari runs
+        // CS_Battle_GameOver synchronous exactly once, sets the localized
+        // message (text key D7C4F3C04187C6B2839848BE2A35306E) and the
+        // formatted 'Ending ID 1', Delay(5.0), AchieveEnding(1), creates/shows
+        // WB_GameOver directly, then RemoveFromParent. There is no
+        // GA_MainGameState_GameOver transition (no T28 "to=GameOver" row, no
+        // GameOver enter/growth_transition, no second CS_Battle_GameOver).
         Rig rig;
         rig.session.enter_ending(rig.machine, 1);
         DG_CHECK(trace_has(rig.ctx(), "ending_trigger", "Ending",
                            "ending_id=1 -> Ending_01 T29 blocked_reclassified"));
         rig.step();
         const SessionContext& ctx = rig.ctx();
-        DG_CHECK_EQ(top_name(rig), std::string("GameOver"));
+        DG_CHECK_EQ(top_name(rig), std::string("Ending_01"));
         DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(1));
-        DG_CHECK(ctx.active_state == StateIndex::GameOver);
+        DG_CHECK(ctx.active_state == StateIndex::Ending_01);
         DG_CHECK_EQ(ctx.last_ending_id, 1);
-        DG_CHECK_EQ(ctx.ending_message, std::string("Ending ID 1"));
+        DG_CHECK_EQ(ctx.ending_message, ending1_message);
+        DG_CHECK_EQ(ctx.ending_message_key,
+                    std::string("D7C4F3C04187C6B2839848BE2A35306E"));
+        DG_CHECK_EQ(ctx.ending_id_text, std::string("Ending ID 1"));
         DG_CHECK_EQ(rig.progress->achieved_endings().size(), static_cast<std::size_t>(1));
         if (!rig.progress->achieved_endings().empty()) {
             DG_CHECK_EQ(rig.progress->achieved_endings()[0], 1);
         }
         DG_CHECK(trace_has(ctx, "enter", "Ending_01"));
-        DG_CHECK(trace_has(ctx, "ending_message", "Ending_01", "Ending ID 1"));
+        DG_CHECK(trace_has(ctx, "ending_message", "Ending_01", ending1_trace_detail));
         DG_CHECK(trace_has(ctx, "ending_presentation", "Ending_01",
                            "ending_id=1 growth_screen=false growth_left_only=false "
                            "growth_retry_key= command_none=true"));
-        DG_CHECK(trace_has(ctx, "script", "Ending_01", "CS_Battle_GameOver sync"));
+        DG_CHECK_EQ(trace_count(ctx, "script", "Ending_01", "CS_Battle_GameOver sync"), 1);
+        DG_CHECK_EQ(rig.scripts->calls().size(), static_cast<std::size_t>(1));
+        const MemoryScriptRunner::Call call = last_script_call(*rig.scripts);
+        DG_CHECK_EQ(call.script, std::string("CS_Battle_GameOver"));
+        DG_CHECK(!call.async);
+        DG_CHECK(trace_has(ctx, "ending_id_text", "Ending_01", "Ending ID 1"));
         DG_CHECK(trace_has(ctx, "delay", "Ending_01",
-                           "WB_Ending_Kari Delay before AchieveEnding"));
+                           "WB_Ending_Kari Delay(5.0) before AchieveEnding"));
         DG_CHECK(trace_has(ctx, "achieve_ending", "Ending_01", "ending_id=1"));
-        DG_CHECK(trace_has(ctx, "transition", "Ending_01",
-                           "to=GameOver T28 WB_Ending_Kari To GameOver"));
-        DG_CHECK(trace_has(ctx, "enter", "GameOver"));
-        DG_CHECK(trace_has(ctx, "growth_transition", "GameOver"));
+        DG_CHECK(trace_has(ctx, "ending_gameover_widget", "Ending_01",
+                           "WB_GameOver direct create (@45/@98; no GameOver state)"));
+        DG_CHECK(trace_has(ctx, "ending_remove_from_parent", "Ending_01",
+                           "WB_Ending_Kari RemoveFromParent @15"));
+        DG_CHECK(!has_transition(ctx, "T28"));
+        DG_CHECK(!trace_has(ctx, "transition", "Ending_01", "to=GameOver"));
+        DG_CHECK(!trace_has(ctx, "enter", "GameOver"));
+        DG_CHECK(!trace_has(ctx, "growth_transition", "GameOver"));
         DG_CHECK(rig.presentation->has("show_widget", "WB_Ending_Kari"));
+        DG_CHECK(rig.presentation->has("set_text", "WB_Ending_Kari.EndingID=1"));
         DG_CHECK(rig.presentation->has("set_text",
-                                       "WB_Ending_Kari.Message=Ending ID 1"));
+                                       "WB_Ending_Kari.Message=" + ending1_message));
+        DG_CHECK(rig.presentation->has("set_text",
+                                       "WB_Ending_Kari.TextBlock_EndingID=Ending ID 1"));
         DG_CHECK(rig.presentation->has("show_widget", "WB_GameOver"));
+        DG_CHECK(rig.presentation->has("hide_widget", "WB_Ending_Kari"));
+        DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_GameOver"), 1);
+        DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_Ending_Kari"), 1);
+        DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending_Kari"), 1);
+        rig.step(2);
+        DG_CHECK_EQ(top_name(rig), std::string("Ending_01"));
+        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(1));
+        DG_CHECK_EQ(rig.scripts->calls().size(), static_cast<std::size_t>(1));
     }
     {
+        // Ending_02 is CDO-only (Q2): same widget family, Ending ID 2,
+        // message falls back to "Ending ID 2", no GameOver transition either.
         Rig rig;
         rig.session.enter_ending(rig.machine, 2);
         rig.step();
         const SessionContext& ctx = rig.ctx();
-        DG_CHECK_EQ(top_name(rig), std::string("GameOver"));
+        DG_CHECK_EQ(top_name(rig), std::string("Ending_02"));
+        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(1));
+        DG_CHECK(ctx.active_state == StateIndex::Ending_02);
         DG_CHECK_EQ(ctx.last_ending_id, 2);
         DG_CHECK_EQ(ctx.ending_message, std::string("Ending ID 2"));
+        DG_CHECK(ctx.ending_message_key.empty());
+        DG_CHECK_EQ(ctx.ending_id_text, std::string("Ending ID 2"));
         DG_CHECK_EQ(rig.progress->achieved_endings().size(), static_cast<std::size_t>(1));
         if (!rig.progress->achieved_endings().empty()) {
             DG_CHECK_EQ(rig.progress->achieved_endings()[0], 2);
@@ -1044,11 +1098,25 @@ DG_TEST(r15_ending_family_flows) {
         DG_CHECK(trace_has(ctx, "ending_presentation", "Ending_02",
                            "ending_id=2 growth_screen=true growth_left_only=false "
                            "growth_retry_key=SYS_05BTN_END_020 command_none=false"));
-        DG_CHECK(trace_has(ctx, "transition", "Ending_02",
-                           "to=GameOver T28 hypothesized inherited ending "
-                           "family behavior (Q2)"));
+        DG_CHECK_EQ(trace_count(ctx, "script", "Ending_02", "CS_Battle_GameOver sync"), 1);
+        DG_CHECK_EQ(rig.scripts->calls().size(), static_cast<std::size_t>(1));
+        DG_CHECK(!has_transition(ctx, "T28"));
+        DG_CHECK(!trace_has(ctx, "transition", "Ending_02", "to=GameOver"));
+        DG_CHECK(!trace_has(ctx, "enter", "GameOver"));
+        DG_CHECK(!trace_has(ctx, "growth_transition", "GameOver"));
+        DG_CHECK(trace_has(ctx, "ending_gameover_widget", "Ending_02",
+                           "WB_GameOver direct create"));
+        DG_CHECK(rig.presentation->has("show_widget", "WB_Ending_Kari"));
         DG_CHECK(rig.presentation->has("set_text",
                                        "WB_Ending_Kari.Message=Ending ID 2"));
+        DG_CHECK(rig.presentation->has("set_text",
+                                       "WB_Ending_Kari.TextBlock_EndingID=Ending ID 2"));
+        DG_CHECK(rig.presentation->has("show_widget", "WB_GameOver"));
+        DG_CHECK(rig.presentation->has("hide_widget", "WB_Ending_Kari"));
+        DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_GameOver"), 1);
+        rig.step(2);
+        DG_CHECK_EQ(top_name(rig), std::string("Ending_02"));
+        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(1));
     }
     {
         // Unknown ending id -> Ending template, no successor (terminal).
