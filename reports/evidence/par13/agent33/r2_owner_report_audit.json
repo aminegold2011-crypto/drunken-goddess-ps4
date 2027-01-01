@@ -1,0 +1,430 @@
+{
+ "schema": "dgps4.par13.agent33.owner-report-audit/1",
+ "tool": "tools/ps4/par13/agent33/audit_owner_report_agent33.py",
+ "tool_version": "1.0.0",
+ "generated_utc": "2027-01-01T03:46:55Z",
+ "repo": "repo",
+ "root": "repo",
+ "owner_report": {
+  "path": "work\\par13\\owner_par13.md",
+  "bytes": 23001,
+  "sha256": "fbef9f4ba822bd129257d587e52c5dc2d0f7c8d015476c1be67b635764d5e8b5",
+  "git_blob": "5aa5f1d4e4732892d103cc10e24f18207d451c73",
+  "ref": "origin/agent-19/par13",
+  "commit": "a8f17d365b04389b86bf478335d67cd66fd6f80b",
+  "commit_iso": "2027-01-01T03:25:35Z"
+ },
+ "helper_report": {
+  "ref": "origin/agent-33/help-par13",
+  "commit": "e0a6512881ae061c9838c7126218fcd55411b42c",
+  "commit_iso": "2027-01-01T03:24:12Z",
+  "report_rel": "reports/helpers/par13-agent-33.md",
+  "report_bytes": 20251,
+  "report_sha256": "bde5b9294721060f6f23df29e0c69d70872e4c6054f0e90d9ef66120946f684e",
+  "report_git_blob": "e7612651251d0e16b65c9114d588ca47473aebb3",
+  "delta_seconds_vs_owner": 83
+ },
+ "checks": [
+  {
+   "id": "O1_owner_report_shape",
+   "ok": true,
+   "detail": {
+    "path": "work\\par13\\owner_par13.md",
+    "bytes": 23001,
+    "sha256": "fbef9f4ba822bd129257d587e52c5dc2d0f7c8d015476c1be67b635764d5e8b5",
+    "headings": [
+     "# par13 \u2014 Original-vs-port parity: PKG, embedding, delivery & release truth",
+     "## Summary",
+     "## Findings",
+     "### P13-A \u2014 PKG extract/inspect (final vs interim)",
+     "### P13-B \u2014 Release gate, truth gate, placeholder scan, p30 verifier, host build/ctest",
+     "### P13-C \u2014 Claims / docs / hash ledger vs real artifacts",
+     "### P13-D \u2014 Blocker closure backed by original-vs-port comparison",
+     "### P13-E \u2014 Fresh download and mirrors",
+     "### Mismatch ledger (rule 9 disposition)",
+     "## Changes",
+     "## Verification",
+     "## Handoff / Next steps"
+    ]
+   }
+  },
+  {
+   "id": "O2_owner_report_ref_identity",
+   "ok": true,
+   "detail": {
+    "ref": "origin/agent-19/par13",
+    "commit": "a8f17d365b04389b86bf478335d67cd66fd6f80b",
+    "commit_iso": "2027-01-01T03:25:35Z",
+    "ref_report_bytes": 23001,
+    "ref_report_git_blob": "5aa5f1d4e4732892d103cc10e24f18207d451c73",
+    "local_report_git_blob": "5aa5f1d4e4732892d103cc10e24f18207d451c73",
+    "matches_ref": true,
+    "matches_expected_sha256": true
+   }
+  },
+  {
+   "id": "O3_helper_branch_and_report_at_ref",
+   "ok": true,
+   "detail": {
+    "ref": "origin/agent-33/help-par13",
+    "commit": "e0a6512881ae061c9838c7126218fcd55411b42c",
+    "commit_iso": "2027-01-01T03:24:12Z",
+    "commit_subject": "P13-A: independent final/interim PKG pin audit + original movie provenance",
+    "report_rel": "reports/helpers/par13-agent-33.md",
+    "report_bytes": 20251,
+    "report_sha256": "bde5b9294721060f6f23df29e0c69d70872e4c6054f0e90d9ef66120946f684e",
+    "report_git_blob": "e7612651251d0e16b65c9114d588ca47473aebb3",
+    "report_headings": [
+     "# par13 \u2014 P13-A independent PKG pin / payload / original-provenance audit (agent-33)",
+     "## Summary",
+     "## Findings",
+     "### 1. Final package `c1d9a22a\u2026` \u2014 all declared pins verified",
+     "### 2. Interim crash package `6c411665\u2026` \u2014 rejected; root causes reproduced",
+     "### 3. Original-vs-port provenance PASS (real original bytes, not packaging only)",
+     "### 4. Metadata / repo findings (for P13-C/D; not final-artifact pin failures)",
+     "### 5. Caveats / blockers",
+     "## Changes",
+     "## Verification",
+     "## Handoff / Next steps"
+    ],
+    "report_has_required_headings": true,
+    "report_has_unchecked_boxes": false,
+    "delta_seconds_vs_owner": 83,
+    "strictly_before_owner_commit": true
+   }
+  },
+  {
+   "id": "C1_agent33_claim_contradicted",
+   "ok": true,
+   "detail": {
+    "owner_claim_found": true,
+    "owner_claim_line": "agent-33 (P13-A): no `agent-33/help-par13` branch or report was pushed at cutoff",
+    "helper_commit": "e0a6512881ae061c9838c7126218fcd55411b42c",
+    "helper_commit_iso": "2027-01-01T03:24:12Z",
+    "owner_commit": "a8f17d365b04389b86bf478335d67cd66fd6f80b",
+    "owner_commit_iso": "2027-01-01T03:25:35Z",
+    "delta_seconds_helper_before_owner": 83,
+    "helper_report_sha256": "bde5b9294721060f6f23df29e0c69d70872e4c6054f0e90d9ef66120946f684e"
+   }
+  },
+  {
+   "id": "L1_final_verdict_stale_M1",
+   "ok": true,
+   "detail": {
+    "file": {
+     "rel": "analysis/release_gate/final_verdict.json",
+     "exists": true,
+     "bytes": 25856,
+     "sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304"
+    },
+    "schema": "dgps4.p85.release-gate-verdict.v1",
+    "generated_utc": "2026-12-30T15:41:38Z",
+    "tree_head": "df88f5dd0d5d06f03e421d0278679261cf76d727",
+    "tree_branch": "agent-2/p85",
+    "verdict_status": "BLOCKED",
+    "exit_code": 2,
+    "release_ready": false,
+    "blockers": 15,
+    "components": 14,
+    "matches_owner_claim": true,
+    "tree_is_candidate": false,
+    "stale_vs_candidate": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "L2_components_bundle_stale_M10",
+   "ok": true,
+   "detail": {
+    "file": {
+     "rel": "analysis/release_gate/final/components.json",
+     "exists": true,
+     "bytes": 50792,
+     "sha256": "4fda8ec01d2bcc67fb05ee389cc424e3697c50c413671c05198f917caacef120"
+    },
+    "schema": "dgps4.p85.release-gate-components.v1",
+    "generated_utc": "2027-01-01T01:17:33Z",
+    "tree_label": "p95-owner-4bf6eace",
+    "candidate_tree_head": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+    "components": 13,
+    "matches_owner_claim": true,
+    "tree_is_candidate": false,
+    "ok": true
+   }
+  },
+  {
+   "id": "L3_intree_manifest_stale_M3",
+   "ok": true,
+   "detail": {
+    "in_tree": {
+     "rel": "analysis/video/prepared_movies_manifest.json",
+     "exists": true,
+     "bytes": 165744,
+     "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+    },
+    "shipped": {
+     "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+     "bytes": 292017
+    },
+    "shipped_manifest_rows": [
+     {
+      "rel": "assets/prepared_movies_manifest.json",
+      "bytes": 292017,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+     },
+     {
+      "rel": "analysis/video/prepared_movies_manifest.json",
+      "bytes": 292017,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+     },
+     {
+      "rel": "movies/prepared_movies_manifest.json",
+      "bytes": 292017,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+     }
+    ],
+    "shipped_matches": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "L4_build_info_mislabeled_M4",
+   "ok": true,
+   "detail": {
+    "build_info_pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "build_info_pkg_bytes": 2784952320,
+    "build_info_pkg_report_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "package_report_actual": {
+     "rel": "reports/evidence/p93/release_metadata/package-report.json",
+     "exists": true,
+     "bytes": 272190,
+     "sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51"
+    },
+    "pkg_report_equals_pkg_sha": true,
+    "package_report_sha_matches": true,
+    "pkg_pin_matches_owner": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "L5_reproduce_host_paths_M7",
+   "ok": true,
+   "detail": {
+    "bytes": 96268,
+    "sha256": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c",
+    "dgps4_a30_occurrences": 636,
+    "repo_commit_at_build": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+    "repo_root_at_build": "C:/dgps4-a30/work/p93_a44_final_p95p87/tree",
+    "shader_dir_at_build": "C:/dgps4-a30/work/p93_a48/shaders",
+    "ok": true
+   }
+  },
+  {
+   "id": "L6_tag_excludes_declared_source_M7",
+   "ok": true,
+   "detail": {
+    "tag": "ps4-fake-pkg-v2.1",
+    "tag_commit": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+    "tag_commit_matches": true,
+    "declared_source": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+    "declared_source_present": true,
+    "declared_source_in_tag": false,
+    "tag_in_p93_head": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "L7_p95_refresh_claim_M2",
+   "ok": true,
+   "detail": {
+    "file": {
+     "rel": "reports/tasks/p95.md",
+     "exists": true,
+     "bytes": 9759,
+     "sha256": "a4d20011103cec472ab4a44cbfff9e412a8016012f807944b2fc189a7cf37595"
+    },
+    "final_verdict_mentions": 2,
+    "claims_refreshed_verdict": true,
+    "claims_gate_results_section_below": true,
+    "headings": [
+     "# p95 \u2014 Final release-gate rerun & truthful signoff refresh",
+     "## Summary",
+     "## Findings",
+     "### Candidate integration and data/test refresh",
+     "### User crash root cause (interim TEST-ONLY package `6c411665...`)",
+     "### Open blockers / limits (truthful)",
+     "## Changes",
+     "## Verification",
+     "## Handoff / Next steps"
+    ],
+    "has_gate_results_heading": false,
+    "ok": true
+   }
+  },
+  {
+   "id": "L8_p95_interim_elf_claim_M5",
+   "ok": true,
+   "detail": {
+    "p95_mentions_be81fbd2": 2,
+    "p95_mentions_3riuyLij": true,
+    "p95_mentions_actual_7922a2a2": false,
+    "round1_interim_eboot_sha256": "7922a2a2d695c710905ce5bf7639705bba3fbe6f680b4c6b3022d599732f716f",
+    "ok": true
+   }
+  },
+  {
+   "id": "P1_candidate_pin_ancestry",
+   "ok": true,
+   "detail": {
+    "refs": {
+     "origin/agent-2/p95": "a520f1f10b4615923f5560f90e2937974afea171",
+     "origin/agent-51/p93": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+     "candidate_parent": "ee2d4d54afdb96959d425f183f88fda7ea47d96a"
+    },
+    "p95_matches": true,
+    "p93_matches": true,
+    "parent_matches": true,
+    "p93_in_p95": true,
+    "candidate_in_audited_head": true,
+    "audited_head": "b9360d457dad3341eee5f4e32d6bacdf45fdc16a",
+    "owner_report_mentions_candidate": true,
+    "owner_report_mentions_pkg_sha": true,
+    "owner_report_mentions_pkg_bytes": true,
+    "ok": true
+   }
+  }
+ ],
+ "findings": [
+  {
+   "id": "C1",
+   "severity": "owner-report-factual-error",
+   "title": "Owner report says agent-33 branch/report was not pushed at cutoff; git shows it existed before the owner commit",
+   "status": "CONFIRMED",
+   "owner_report_sha256": "fbef9f4ba822bd129257d587e52c5dc2d0f7c8d015476c1be67b635764d5e8b5",
+   "owner_report_line": "agent-33 (P13-A): no `agent-33/help-par13` branch or report was pushed at cutoff",
+   "helper_ref": "origin/agent-33/help-par13",
+   "helper_commit": "e0a6512881ae061c9838c7126218fcd55411b42c",
+   "helper_commit_iso": "2027-01-01T03:24:12Z",
+   "helper_report_rel": "reports/helpers/par13-agent-33.md",
+   "helper_report_bytes": 20251,
+   "helper_report_sha256": "bde5b9294721060f6f23df29e0c69d70872e4c6054f0e90d9ef66120946f684e",
+   "owner_ref": "origin/agent-19/par13",
+   "owner_commit": "a8f17d365b04389b86bf478335d67cd66fd6f80b",
+   "owner_commit_iso": "2027-01-01T03:25:35Z",
+   "delta_seconds_helper_before_owner": 83,
+   "note": "The helper report on origin/agent-33/help-par13 was committed before the owner's consolidated report commit; the owner's P13-A section duplicates coverage it says was not available. The owner's P13-A evidence itself still reproduces (see R2 eboot audit)."
+  },
+  {
+   "id": "M1",
+   "severity": "ledger-mismatch-confirmed",
+   "status": "OPEN",
+   "title": "Committed final_verdict.json is the stale p85 verdict (tree df88f5dd, 15 blockers), not a candidate verdict",
+   "file": {
+    "rel": "analysis/release_gate/final_verdict.json",
+    "exists": true,
+    "bytes": 25856,
+    "sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304"
+   },
+   "tree_head": "df88f5dd0d5d06f03e421d0278679261cf76d727",
+   "candidate": "a520f1f10b4615923f5560f90e2937974afea171",
+   "generated_utc": "2026-12-30T15:41:38Z",
+   "blockers": 15
+  },
+  {
+   "id": "M10",
+   "severity": "ledger-mismatch-confirmed",
+   "status": "OPEN",
+   "title": "Committed gate bundle components.json is stale (tree 4bf6eace, 13 comps), not candidate a520f1f1",
+   "file": {
+    "rel": "analysis/release_gate/final/components.json",
+    "exists": true,
+    "bytes": 50792,
+    "sha256": "4fda8ec01d2bcc67fb05ee389cc424e3697c50c413671c05198f917caacef120"
+   },
+   "candidate_tree_head": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+   "generated_utc": "2027-01-01T01:17:33Z"
+  },
+  {
+   "id": "M3",
+   "severity": "ledger-mismatch-confirmed",
+   "status": "OPEN",
+   "title": "In-tree analysis/video/prepared_movies_manifest.json is stale 1df0c144 (165,744 B) vs shipped uniform720 370f53cf (292,017 B)",
+   "in_tree": {
+    "rel": "analysis/video/prepared_movies_manifest.json",
+    "exists": true,
+    "bytes": 165744,
+    "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+   }
+  },
+  {
+   "id": "M4",
+   "severity": "ledger-mismatch-confirmed",
+   "status": "OPEN",
+   "title": "build-info.txt pkg_report_sha256 holds the PKG sha256 c1d9a22a, not package-report.json sha256 acecfb6f",
+   "build_info_pkg_report_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+   "package_report_actual": {
+    "rel": "reports/evidence/p93/release_metadata/package-report.json",
+    "exists": true,
+    "bytes": 272190,
+    "sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51"
+   }
+  },
+  {
+   "id": "M7",
+   "severity": "ledger-mismatch-confirmed",
+   "status": "OPEN",
+   "title": "reproduce.sh embeds host build paths and a source commit that is not in the release tag",
+   "reproduce_sha256": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c",
+   "dgps4_a30_occurrences": 636,
+   "repo_commit_at_build": "5ad3c14af19980e608cbaf7f840f82773c52d967"
+  },
+  {
+   "id": "M2",
+   "severity": "report-claim-contradicted",
+   "status": "OPEN",
+   "title": "reports/tasks/p95.md claims a refreshed final_verdict.json and a gate-results section that do not exist",
+   "p95": {
+    "rel": "reports/tasks/p95.md",
+    "exists": true,
+    "bytes": 9759,
+    "sha256": "a4d20011103cec472ab4a44cbfff9e412a8016012f807944b2fc189a7cf37595"
+   },
+   "headings": [
+    "# p95 \u2014 Final release-gate rerun & truthful signoff refresh",
+    "## Summary",
+    "## Findings",
+    "### Candidate integration and data/test refresh",
+    "### User crash root cause (interim TEST-ONLY package `6c411665...`)",
+    "### Open blockers / limits (truthful)",
+    "## Changes",
+    "## Verification",
+    "## Handoff / Next steps"
+   ],
+   "verdict_file": {
+    "rel": "analysis/release_gate/final_verdict.json",
+    "exists": true,
+    "bytes": 25856,
+    "sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304"
+   }
+  },
+  {
+   "id": "M5",
+   "severity": "report-claim-contradicted",
+   "status": "OPEN",
+   "title": "p95 report cites interim ELF be81fbd2 and withdrawn upload; the official interim eboot is 7922a2a2",
+   "p95_mentions_be81fbd2": 2,
+   "p95_mentions_3riuyLij": true,
+   "round1_interim_eboot_sha256": "7922a2a2d695c710905ce5bf7639705bba3fbe6f680b4c6b3022d599732f716f"
+  }
+ ],
+ "summary": {
+  "checks_total": 13,
+  "checks_passed": 13,
+  "checks_failed": 0,
+  "findings": 8,
+  "contradictions": 3,
+  "mismatches_confirmed": 5
+ },
+ "failures": [],
+ "verdict": "PASS"
+}

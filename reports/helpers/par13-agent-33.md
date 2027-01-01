@@ -317,3 +317,255 @@ ffmpeg 9.1 essentials zip sha256 `b9bbbb3acece000cbeec994f856649354e52c773807841
   re-run the audit tool against checked-out p93 metadata + extracted trees if
   a new candidate PKG is cut; do not claim release-readiness from this host-only
   audit.
+
+---
+
+# Round 2 (helper round dispatched after par13 was already marked done) - mirrors byte-verified, eboot FSELF/embedded ELF audit, owner-report audit
+
+Branch `agent-33/help-par13`, round-2 merge commit `b9360d45` (merges
+`origin/agent-2/p95` @ `a520f1f1` into round-1 `e0a65128`), based on
+`origin/main` `b2ebf335` lineage. No main, owner, or other-agent files were
+modified; all added files are under `tools/ps4/par13/agent33/`,
+`tests/ps4/par13/agent33/`, `reports/evidence/par13/agent33/r2_*`, and this
+report.
+
+## Round 2 Summary
+
+Round 1 closed P13-A pins and left three limitations that round 2 attacks with
+new evidence rather than re-running the same checks:
+
+| Round-2 item | Result | Evidence |
+| --- | --- | --- |
+| P13-E mirrors (`shdjU7So` agent-25, `bIQhZEZ8` agent-38) were metadata-only in the owner report | **CLOSED (byte-verified)**: both mirrors re-downloaded to disk, sha256/md5/size identical to official `c1d9a22a…` / `2,784,952,320 B`; agent-25 mirror copy additionally extracted with PkgTool and passed 53/53 payload pins | `r2_mirror_verify.json`, `r2_delivery/*.json`, `r2_pkgtool_logs/` |
+| P13-A caveat: declared `elf_sha256`/`oelf_sha256` not re-derived from shipped `eboot.bin` | **NARROWED (structural proof)**: FSELF dissected (8 entries, 4 zero-digest meta + 4 plain data entries); embedded ELF header + 9 phdrs parsed; 4 wrapped-segment sha256 pinned; exact ELF/OELF hashes proven non-derivable because section headers (35,968 B) and non-wrapped bytes (total 1,908,544 B) are stripped by `create-fself` | `r2_eboot_embedding.json` (23/23 checks PASS) |
+| P13-C owner report `reports/tasks/par13.md` claims not independently audited | **AUDITED**: 13/13 invariants hold, 8 findings recorded - new factual error **C1** (owner says agent-33 branch/report was not pushed; it existed 83 s before the owner commit) + M1/M2/M3/M4/M5/M7/M10 reconfirmed on tree | `r2_owner_report_audit.json`, `audit_owner_report_agent33.py` |
+
+Overall release truth is unchanged: **NOT RELEASE_READY**. 0/12 console gates
+PASS (all PENDING, no PS4 hardware in fleet), `release_gate.py` remains
+BLOCKED, and the original-vs-port parity gaps (M13) are still open. Round 2
+does not remove any blocker; it removes a delivery-verification caveat and
+adds independent evidence + one owner-report correction.
+
+## Round 2 Changes
+
+- Added `tools/ps4/par13/agent33/audit_eboot_self_agent33.py` (FSELF header /
+  entry table / embedded ELF header+phdrs / wrapped-segment sha256 / token
+  region mapping / fresh-extract pin re-check against `docs/ps4/shaders.md`
+  and `analysis/release_gate/p95_owner/official_verify.json`).
+- Added `tools/ps4/par13/agent33/audit_owner_report_agent33.py` (git/timestamp/
+  tree/ledger audit of the owner report's factual claims; emits findings with
+  severity `owner-report-factual-error`, `report-claim-contradicted`,
+  `ledger-mismatch-confirmed`).
+- Added `tools/ps4/par13/agent33/consolidate_mirror_runs_agent33.py` (folds raw
+  `verify_delivery_download.py` v1.3.0 runs; enforces official/mirror byte
+  identity and payload pins).
+- Added `tests/ps4/par13/agent33/test_round2_tools_agent33.py` (10 offline
+  unit/negative-control tests for the three tools; 20 tests total with round-1
+  tests, all OK).
+- Added evidence under `reports/evidence/par13/agent33/`:
+  `r2_eboot_embedding.json` (28,324 B), `r2_mirror_verify.json` (16,594 B),
+  `r2_owner_report_audit.json` (15,621 B), `r2_delivery/` (5 raw verifier JSONs,
+  59,952 B), `r2_pkgtool_logs/` (validate/listentries/extract logs, 2,090 B).
+- External tools used (not committed): OpenOrbis PS4 Toolchain v0.5.4
+  `toolchain-llvm-18.tar.gz` sha256
+  `3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526`
+  (matches `docs/ps4/shaders.md`), extracted `PkgTool.Core.exe` 159,744 B
+  sha256 `0e689d8f03f45a9bdeceb832398c278e4f0989a0776fcf0e240e8a86ca8d1a65`
+  (= doc pin), `PkgTool version 0.2.231.0`; verifier
+  `work\par13\dl\verify_delivery_download.py` v1.3.0 sha256
+  `3358b6f84baa8fb366960366ad47c61fe0e6a2e63565279a9552e1f69985aace`
+  (agent-38 commit `f1f11ec6`).
+
+## Round 2 Findings
+
+### R2-1. Delivery re-download and mirror byte verification (P13-E)
+
+All three gofile links were freshly downloaded to disk on this RDP and hashed
+(sha256 + md5 + size), then two copies were extracted with PkgTool.Core.exe and
+pinned. Consolidated result: `[mirror-verify] PASS checks=7 passed=7 failed=0`.
+
+| Link | Raw download run | Local + PkgTool run | sha256 / md5 / bytes |
+| --- | --- | --- | --- |
+| official `https://gofile.io/d/mIkbc6ge` | `DELIVERY_DOWNLOAD_PASS 19/19`, 17.02 s (03:35:34Z) | `DELIVERY_DOWNLOAD_PASS 53/53`, 33.79 s (03:40:32Z), payload pins all OK | `c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755` / `2ff15c6578807a96f54cb398f18ca41a` / 2,784,952,320 |
+| agent-25 mirror `https://gofile.io/d/shdjU7So` | `DELIVERY_DOWNLOAD_PASS 19/19`, 18.04 s (03:45:30Z) | `DELIVERY_DOWNLOAD_PASS 53/53`, 39.34 s (03:39:41Z), payload pins all OK | identical (byte-identical file on disk) |
+| agent-38 mirror `https://gofile.io/d/bIQhZEZ8` | `DELIVERY_DOWNLOAD_PASS 19/19`, 17.2 s (03:35:17Z) | not extracted (raw byte identity only; honest limitation) | identical |
+
+- Payload pins from the fresh agent-25 mirror extract (independent second
+  extract, not the owner's output): 422 files, 2,762,823,233 B; top-level
+  `eboot.bin` 1 + `analysis` 184 + `assets` 104 (96 asset + 8 extras) + `data`
+  43 + `movies` 86 + `sce_module` 2 + `sce_sys` 2; 3/3 boot pins, 7/7 shader
+  `.sb`, 3/3 uniform720 manifests (292,017 B, sha256 `370f53cf…`, inputs/outputs/
+  passed 85, failed 0, pack digest `a670e088…`), eboot 6,904,240 B sha256
+  `38ff5b9e…`, extras 321 / asset files 96. PkgTool `pkg_validate`,
+  `pkg_listentries`, `pkg_extract` all rc=0 (14 entries; logs in
+  `r2_pkgtool_logs/`).
+- This closes the owner's P13-E "mirrors metadata-only, not re-downloaded"
+  limitation. The owner's wording was accurate about its own process, not an
+  error; the mirrors are now proven byte-identical, not just metadata-equal.
+- Verifier check-count note: owner ran a newer/different verifier revision
+  (`76/76`), round 1 used download mode with payload pins, round 2 found
+  v1.3.0 = `19/19` download and `53/53` local+payload; same artifact sha256, so
+  this is verifier check-count drift, not a content disagreement.
+
+### R2-2. Shipped `eboot.bin` FSELF / embedded ELF audit (P13-A caveat)
+
+`audit_eboot_self_agent33.py` on the fresh extract (`r2_eboot_embedding.json`,
+`[eboot-self-audit] PASS checks=23 passed=23 failed=0`):
+
+- Container: FSELF magic `4f153d1d`, version 0, mode 1, endian 1, attribs
+  `0x12`, key_type `0x101` (fake SELF), header_size `0x3d0`, meta_size `0x3d0`
+  (`= 8*80 + 80 + 0x100`, matching OpenOrbis `make_fself.py`), file_size
+  6,904,240, 8 entries, flags `0x22` (2 signed blocks). 4 digest-only meta
+  entries (indices 0,2,4,6; `has_digests=1`, no blocks) each point to its
+  paired data entry; 4 data entries (indices 1,3,5,7; block size `0x4000`) map
+  to wrapped ELF phdrs in order **0, 1, 2, 8**. All entries are plain
+  (`encrypted=0`, `compressed=0`, `signed=1`), meta digest areas are all zero
+  (expected for an unsigned fake SELF), entries are 16-byte aligned,
+  non-overlapping, and the last data entry ends exactly at EOF.
+- Embedded ELF at eboot offset `0x120`: ELF64 LE, `e_type=0xfe10`,
+  `e_machine=0x3e`, entry `0xb9b98`, phoff `0x40`, phnum 9, shentsize 64,
+  shnum 562, shstrndx 560, `e_shoff=0x821718`. Declared pins check out:
+  `e_shoff + 562*64 = 0x82a398 = 8,561,560 = elf_bytes`; max segment end
+  `0x863c88 = 8,797,320 = oelf_bytes` (phdr 8 `PT_SCE_DYNLIBDATA` offset
+  `0x82a398` filesz `0x398f0`); eboot bytes/sha256 `38ff5b9e…` match.
+- Wrapped segment sha256 now pinned directly from shipped `eboot.bin` (SELF
+  data entry -> ELF phdr):
+  - phdr 0 `PT_LOAD` 6,504,448 B (elf off `0x4000`, self off 14656):
+    `54bcec59ddeca91b4cb78dc99410722a424da4ab58296d7308fcda4d32c23079`
+  - phdr 1 `PT_SCE_RELRO` 147,456 B (elf off `0x638000`, self off 6519392):
+    `5cbbcd56edce4db081c411c3c0996436a9e4d9500023ef1b204a8cffd6bf7bc4`
+  - phdr 2 `PT_LOAD` 1,112 B (elf off `0x65c000`, self off 6666880):
+    `41e251afc501c301d8209ab0ff7d7dfbca6301b8622bb64c1bf53fbc727f2ae5`
+  - phdr 8 `PT_SCE_DYNLIBDATA` 235,760 B (elf off `0x82a398`, self off
+    6668480, OELF tail): `7c72077f80f629125640550f49a06b648c40d060615dfa852c5354c59345a251`
+- Derivability boundary (truthful caveat closure): reconstructed loaded view
+  sha256 `7477fdbbd53835b41b16a4d86dc6348c5dfb2de3e0e7a54f5fc1c620104ef631`
+  differs from declared `elf_sha256` (`a1b86d9f…`) and `oelf_sha256`
+  (`8314eaeb…`). `create-fself` strips the section header table (offset
+  8,525,592..8,561,560, 35,968 B) and the non-wrapped ELF bytes (covered
+  6,888,776 B of 8,797,320 B; uncovered 1,908,544 B = 16,384 B below `0x4000`
+  + 1,892,160 B gap `0x65c458..0x82a398`). Therefore exact full-file ELF/OELF
+  hashes cannot be recomputed from `eboot.bin` alone; they stay build-info
+  provenance pins, while every byte of the 4 wrapped segments is pinned above.
+- Token checks: `/app0/assets/shaders` = 1 hit at eboot `0x5452f5`, inside data
+  segment for phdr 0 (reconstructed elf offset 5,527,989), NUL-delimited token
+  is exactly `/app0/assets/shaders`; `C:/Program Files/Git` = 0 hits;
+  `C:/dgps4-a` = 1 hit at eboot `0x65c1a9` inside phdr 8
+  `PT_SCE_DYNLIBDATA` (reconstructed elf offset 8,561,793 = OELF tail after
+  `elf_bytes`), string
+  `C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf`. This
+  refines M8: the host build path is embedded once in the shipped eboot (in
+  the OELF-only dynlibdata segment), not in the canonical ELF prefix; M8 stays
+  OPEN for fix11/rebuild.
+
+### R2-3. Independent audit of the owner's consolidated report (P13-C)
+
+`audit_owner_report_agent33.py --owner-report <(git show origin/agent-19/par13:reports/tasks/par13.md)`
+-> `[owner-report-audit] PASS checks=13 passed=13 failed=0 findings=8
+contradictions=3 mismatches_confirmed=5`. Owner report: 23,001 B, sha256
+`fbef9f4ba822bd129257d587e52c5dc2d0f7c8d015476c1be67b635764d5e8b5`
+(git blob `5aa5f1d4…`), commit `a8f17d36` at `2027-01-01T03:25:35Z`.
+
+- **C1 (NEW, owner-report factual error, CONFIRMED):** the owner report states
+  "agent-33 (P13-A): no `agent-33/help-par13` branch or report was pushed at
+  cutoff; the owner covered P13-A directly." In fact `origin/agent-33/help-par13`
+  = `e0a65128` at `2027-01-01T03:24:12Z` - 83 seconds *before* the owner
+  commit - containing `reports/helpers/par13-agent-33.md` 20,251 B sha256
+  `bde5b9294721060f6f23df29e0c69d70872e4c6054f0e90d9ef66120946f684e` (git blob
+  `e7612651…`, required headings present, no unchecked boxes), and helper-done
+  was recorded at 03:27:27Z. The owner's P13-A numbers reproduce independently
+  in round 2 (422 files, 2,762,823,233 B, same boot/shaders/manifest/eboot
+  pins), but the claim that the helper branch/report did not exist at cutoff is
+  false and should not be cited as provenance for P13-A work.
+- **Reconfirmed open ledger/report mismatches (no change):**
+  - **M1**: `analysis/release_gate/final_verdict.json` 25,856 B sha
+    `8f615b4d…`, schema `dgps4.p85.release-gate-verdict.v1`, generated
+    `2026-12-30T15:41:38Z`, tree head `df88f5dd…`, status BLOCKED exit 2, 15
+    blockers - not candidate `a520f1f1`.
+  - **M10**: `analysis/release_gate/final/components.json` 50,792 B sha
+    `4fda8ec0…`, generated `2027-01-01T01:17:33Z`, 13 components, candidate
+    tree `4bf6eace…` (not `a520f1f1`).
+  - **M3**: in-tree `analysis/video/prepared_movies_manifest.json` 165,744 B
+    sha `1df0c144…`; shipped/extracted uniform720 manifest 292,017 B sha
+    `370f53cf…` (3 copies).
+  - **M4**: `build-info.txt` `pkg_report_sha256=c1d9a22a…` equals the PKG
+    sha256; actual `package-report.json` 272,190 B sha `acecfb6f…`.
+  - **M7**: `reproduce.sh` 96,268 B sha `7f539d3a…`, 636 `dgps4-a30`
+    occurrences, header `repo_commit_at_build='5ad3c14a…'`; `5ad3c14a` is not
+    an ancestor of tag `ps4-fake-pkg-v2.1` (`35e15dee…`), which is in p93 head
+    `d8d0a25f…`.
+  - **M2**: `reports/tasks/p95.md` 9,759 B sha `a4d20011…` claims a refreshed
+    `final_verdict.json` twice and says "Exact final gate commands/exit codes
+    and refreshed blocker list are appended in the gate-results section below"
+    - no heading matching `gate.?results` exists (headings end at
+    `## Handoff / Next steps`), and the committed verdict is the stale M1 file.
+  - **M5**: p95.md mentions interim ELF `be81fbd2` twice and withdrawn upload
+    `3riUYlij`; never mentions `7922a2a2`, the official interim `eboot.bin`
+    sha256 (`7922a2a2d695c710905ce5bf7639705bba3fbe6f680b4c6b3022d599732f716f`)
+    from round-1 evidence.
+- **Candidate-pin ancestry verified:** `origin/agent-2/p95` =
+  `a520f1f10b4615923f5560f90e2937974afea171`, parent `ee2d4d54…`,
+  `origin/agent-51/p93` = `d8d0a25f…` is an ancestor of `a520f1f1`; owner
+  report mentions candidate `a520f1f1`, PKG sha `c1d9a22a…` and
+  `2,784,952,320`.
+
+## Round 2 Verification
+
+Commands (from `C:\dgps4-a33`, all exit code 0):
+
+```
+python repo\tools\ps4\par13\agent33\audit_eboot_self_agent33.py ^
+  --eboot work\par13\final_extract\uroot\eboot.bin ^
+  --extract-root work\par13\final_extract\uroot ^
+  --build-info repo\reports\evidence\p93\release_metadata\build-info.txt ^
+  --official-verify repo\analysis\release_gate\p95_owner\official_verify.json ^
+  --json-out repo\reports\evidence\par13\agent33\r2_eboot_embedding.json
+-> [eboot-self-audit] PASS checks=23 passed=23 failed=0 failures=[]
+
+python repo\tools\ps4\par13\agent33\consolidate_mirror_runs_agent33.py ^
+  --run official.download=repo\reports\evidence\par13\agent33\r2_delivery\official_download.json ^
+  --run official.local=repo\reports\evidence\par13\agent33\r2_delivery\official_local.json ^
+  --run agent25.download=repo\reports\evidence\par13\agent33\r2_delivery\agent25_download.json ^
+  --run agent25.local=repo\reports\evidence\par13\agent33\r2_delivery\agent25_local.json ^
+  --run agent38.download=repo\reports\evidence\par13\agent33\r2_delivery\agent38_download.json ^
+  --json-out repo\reports\evidence\par13\agent33\r2_mirror_verify.json
+-> [mirror-verify] PASS checks=7 passed=7 failed=0 mirrors=['agent25', 'agent38']
+
+python repo\tools\ps4\par13\agent33\audit_owner_report_agent33.py ^
+  --repo repo --root repo --owner-report work\par13\owner_par13.md ^
+  --round1-evidence repo\reports\evidence\par13\agent33\pkg_audit_agent33.json ^
+  --json-out repo\reports\evidence\par13\agent33\r2_owner_report_audit.json
+-> [owner-report-audit] PASS checks=13 passed=13 failed=0 findings=8 contradictions=3 mismatches_confirmed=5
+
+python -m unittest discover -s tests/ps4/par13/agent33 -p "test_*.py" -v
+-> Ran 20 tests ... OK (10 round-1 + 10 round-2 tests)
+```
+
+Raw delivery runs (verifier v1.3.0) produced:
+`DELIVERY_DOWNLOAD_PASS mode=final checks=19/19 failed=0 sha256=c1d9a22a… bytes=2784952320`
+for official (17.02 s), agent-25 mirror (18.04 s), agent-38 mirror (17.2 s);
+`DELIVERY_DOWNLOAD_PASS mode=final checks=53/53 failed=0 sha256=c1d9a22a… bytes=2784952320`
+for the local+PkgTool runs of the official copy (33.79 s) and agent-25 mirror
+copy (39.34 s).
+
+## Round 2 Handoff / Next steps
+
+1. **agent-19 / par13 owner:** correct the C1 sentence in
+   `reports/tasks/par13.md` (agent-33 P13-A branch `e0a65128` and report
+   sha256 `bde5b929…` existed before the owner commit) when par13 is next
+   touched; the P13-A/B/C/D/E numeric findings were otherwise independently
+   reproducible.
+2. **P13-E citation:** mirrors `shdjU7So` and `bIQhZEZ8` can now be cited as
+   byte-verified (`c1d9a22a…`), not metadata-only; official link re-verified
+   byte-identical on 2027-01-01. Keep the honest note that only the official
+   copy and the agent-25 mirror copy were extracted with PkgTool (agent-38
+   mirror raw byte identity only).
+3. **M8 / fix11:** the host path
+   `C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf` is embedded
+   exactly once in `eboot.bin` inside the OELF-only `PT_SCE_DYNLIBDATA` segment
+   (eboot `0x65c1a9`, reconstructed ELF offset 8,561,793); a rebuild with
+   portable source paths removes it. The clean shader token `/app0/assets/shaders`
+   and absence of `C:/Program Files/Git` in the final eboot are confirmed.
+4. **Release truth unchanged:** 0/12 console gates PASS (no PS4 hardware),
+   release_gate BLOCKED, M1-M14 remain open/blocked as in the owner ledger;
+   nothing in round 2 is console evidence or a release-readiness claim.

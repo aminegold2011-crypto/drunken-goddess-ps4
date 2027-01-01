@@ -1,0 +1,1111 @@
+{
+ "schema": "dgps4.par13.agent33.eboot-self-audit/1",
+ "tool": "tools/ps4/par13/agent33/audit_eboot_self_agent33.py",
+ "tool_version": "1.0.0",
+ "generated_utc": "2027-01-01T03:46:53Z",
+ "inputs": {
+  "eboot": "work\\par13\\final_extract\\uroot\\eboot.bin",
+  "eboot_bytes": 6904240,
+  "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+  "extract_root": "work\\par13\\final_extract\\uroot",
+  "build_info": "repo\\reports\\evidence\\p93\\release_metadata\\build-info.txt",
+  "official_verify": "repo\\analysis\\release_gate\\p95_owner\\official_verify.json"
+ },
+ "self": {
+  "header": {
+   "magic": "4f153d1d",
+   "magic_ok": true,
+   "version": 0,
+   "mode": 1,
+   "endian": 1,
+   "attribs": 18,
+   "key_type": "0x101",
+   "header_size": 976,
+   "meta_size": 976,
+   "file_size": 6904240,
+   "num_entries": 8,
+   "flags": 34,
+   "signed_block_count": 2,
+   "embedded_elf_offset": 288
+  },
+  "entries": [
+   {
+    "index": 0,
+    "props": "0x110004",
+    "order": 0,
+    "encrypted": 0,
+    "signed": 1,
+    "compressed": 0,
+    "wbits": 0,
+    "has_blocks": 0,
+    "block_size": 4096,
+    "has_digests": 1,
+    "has_extents": 0,
+    "is_meta": true,
+    "seg_idx": 1,
+    "offset": 1952,
+    "filesz": 12704,
+    "memsz": 12704
+   },
+   {
+    "index": 1,
+    "props": "0x2804",
+    "order": 0,
+    "encrypted": 0,
+    "signed": 1,
+    "compressed": 0,
+    "wbits": 0,
+    "has_blocks": 1,
+    "block_size": 16384,
+    "has_digests": 0,
+    "has_extents": 0,
+    "is_meta": false,
+    "seg_idx": 0,
+    "offset": 14656,
+    "filesz": 6504448,
+    "memsz": 6504448
+   },
+   {
+    "index": 2,
+    "props": "0x310004",
+    "order": 0,
+    "encrypted": 0,
+    "signed": 1,
+    "compressed": 0,
+    "wbits": 0,
+    "has_blocks": 0,
+    "block_size": 4096,
+    "has_digests": 1,
+    "has_extents": 0,
+    "is_meta": true,
+    "seg_idx": 3,
+    "offset": 6519104,
+    "filesz": 288,
+    "memsz": 288
+   },
+   {
+    "index": 3,
+    "props": "0x102804",
+    "order": 0,
+    "encrypted": 0,
+    "signed": 1,
+    "compressed": 0,
+    "wbits": 0,
+    "has_blocks": 1,
+    "block_size": 16384,
+    "has_digests": 0,
+    "has_extents": 0,
+    "is_meta": false,
+    "seg_idx": 1,
+    "offset": 6519392,
+    "filesz": 147456,
+    "memsz": 147456
+   },
+   {
+    "index": 4,
+    "props": "0x510004",
+    "order": 0,
+    "encrypted": 0,
+    "signed": 1,
+    "compressed": 0,
+    "wbits": 0,
+    "has_blocks": 0,
+    "block_size": 4096,
+    "has_digests": 1,
+    "has_extents": 0,
+    "is_meta": true,
+    "seg_idx": 5,
+    "offset": 6666848,
+    "filesz": 32,
+    "memsz": 32
+   },
+   {
+    "index": 5,
+    "props": "0x202804",
+    "order": 0,
+    "encrypted": 0,
+    "signed": 1,
+    "compressed": 0,
+    "wbits": 0,
+    "has_blocks": 1,
+    "block_size": 16384,
+    "has_digests": 0,
+    "has_extents": 0,
+    "is_meta": false,
+    "seg_idx": 2,
+    "offset": 6666880,
+    "filesz": 1112,
+    "memsz": 1112
+   },
+   {
+    "index": 6,
+    "props": "0x710004",
+    "order": 0,
+    "encrypted": 0,
+    "signed": 1,
+    "compressed": 0,
+    "wbits": 0,
+    "has_blocks": 0,
+    "block_size": 4096,
+    "has_digests": 1,
+    "has_extents": 0,
+    "is_meta": true,
+    "seg_idx": 7,
+    "offset": 6668000,
+    "filesz": 480,
+    "memsz": 480
+   },
+   {
+    "index": 7,
+    "props": "0x802804",
+    "order": 0,
+    "encrypted": 0,
+    "signed": 1,
+    "compressed": 0,
+    "wbits": 0,
+    "has_blocks": 1,
+    "block_size": 16384,
+    "has_digests": 0,
+    "has_extents": 0,
+    "is_meta": false,
+    "seg_idx": 8,
+    "offset": 6668480,
+    "filesz": 235760,
+    "memsz": 235760
+   }
+  ]
+ },
+ "embedded_elf": {
+  "header": {
+   "ei_class": 2,
+   "ei_data": 1,
+   "ei_version": 1,
+   "ei_osabi": 9,
+   "e_type": 65040,
+   "e_machine": 62,
+   "e_version": 1,
+   "e_entry": 760728,
+   "e_phoff": 64,
+   "e_shoff": 8525592,
+   "e_flags": 0,
+   "e_ehsize": 64,
+   "e_phentsize": 56,
+   "e_phnum": 9,
+   "e_shentsize": 64,
+   "e_shnum": 562,
+   "e_shstrndx": 560
+  },
+  "phdrs": [
+   {
+    "index": 0,
+    "type": "0x1",
+    "type_name": "PT_LOAD",
+    "flags": "0x5",
+    "offset": "0x4000",
+    "vaddr": "0x0",
+    "paddr": "0x0",
+    "filesz": "0x634000",
+    "memsz": "0x634000",
+    "align": "0x4000"
+   },
+   {
+    "index": 1,
+    "type": "0x61000010",
+    "type_name": "PT_SCE_RELRO",
+    "flags": "0x4",
+    "offset": "0x638000",
+    "vaddr": "0x634000",
+    "paddr": "0x634000",
+    "filesz": "0x24000",
+    "memsz": "0x24000",
+    "align": "0x4000"
+   },
+   {
+    "index": 2,
+    "type": "0x1",
+    "type_name": "PT_LOAD",
+    "flags": "0x6",
+    "offset": "0x65c000",
+    "vaddr": "0x658000",
+    "paddr": "0x658000",
+    "filesz": "0x458",
+    "memsz": "0x7b18",
+    "align": "0x4000"
+   },
+   {
+    "index": 3,
+    "type": "0x61000001",
+    "type_name": "PT_SCE_PROCPARAM",
+    "flags": "0x4",
+    "offset": "0x65c000",
+    "vaddr": "0x658000",
+    "paddr": "0x658000",
+    "filesz": "0x50",
+    "memsz": "0x50",
+    "align": "0x8"
+   },
+   {
+    "index": 4,
+    "type": "0x2",
+    "type_name": "PT_DYNAMIC",
+    "flags": "0x6",
+    "offset": "0x863968",
+    "vaddr": "0x863968",
+    "paddr": "0x863968",
+    "filesz": "0x320",
+    "memsz": "0x320",
+    "align": "0x8"
+   },
+   {
+    "index": 5,
+    "type": "0x3",
+    "type_name": "PT_INTERP",
+    "flags": "0x4",
+    "offset": "0x4000",
+    "vaddr": "0x0",
+    "paddr": "0x0",
+    "filesz": "0x15",
+    "memsz": "0x15",
+    "align": "0x1"
+   },
+   {
+    "index": 6,
+    "type": "0x7",
+    "type_name": "PT_TLS",
+    "flags": "0x4",
+    "offset": "0x6351d8",
+    "vaddr": "0x6311d8",
+    "paddr": "0x6311d8",
+    "filesz": "0x0",
+    "memsz": "0x8",
+    "align": "0x20"
+   },
+   {
+    "index": 7,
+    "type": "0x6474e550",
+    "type_name": "PT_GNU_EH_FRAME",
+    "flags": "0x4",
+    "offset": "0x5edfb4",
+    "vaddr": "0x5e9fb4",
+    "paddr": "0x5e9fb4",
+    "filesz": "0x1816c",
+    "memsz": "0x1816c",
+    "align": "0x4"
+   },
+   {
+    "index": 8,
+    "type": "0x61000000",
+    "type_name": "PT_SCE_DYNLIBDATA",
+    "flags": "0x4",
+    "offset": "0x82a398",
+    "vaddr": "0x0",
+    "paddr": "0x0",
+    "filesz": "0x398f0",
+    "memsz": "0x0",
+    "align": "0x10"
+   }
+  ],
+  "wrapped_segments": [
+   {
+    "seg_idx": 0,
+    "type_name": "PT_LOAD",
+    "flags": 5,
+    "elf_offset": 16384,
+    "vaddr": 0,
+    "filesz": 6504448,
+    "memsz": 6504448,
+    "self_entry": 1,
+    "self_offset": 14656,
+    "sha256": "54bcec59ddeca91b4cb78dc99410722a424da4ab58296d7308fcda4d32c23079"
+   },
+   {
+    "seg_idx": 1,
+    "type_name": "PT_SCE_RELRO",
+    "flags": 4,
+    "elf_offset": 6520832,
+    "vaddr": 6504448,
+    "filesz": 147456,
+    "memsz": 147456,
+    "self_entry": 3,
+    "self_offset": 6519392,
+    "sha256": "5cbbcd56edce4db081c411c3c0996436a9e4d9500023ef1b204a8cffd6bf7bc4"
+   },
+   {
+    "seg_idx": 2,
+    "type_name": "PT_LOAD",
+    "flags": 6,
+    "elf_offset": 6668288,
+    "vaddr": 6651904,
+    "filesz": 1112,
+    "memsz": 31512,
+    "self_entry": 5,
+    "self_offset": 6666880,
+    "sha256": "41e251afc501c301d8209ab0ff7d7dfbca6301b8622bb64c1bf53fbc727f2ae5"
+   },
+   {
+    "seg_idx": 8,
+    "type_name": "PT_SCE_DYNLIBDATA",
+    "flags": 4,
+    "elf_offset": 8561560,
+    "vaddr": 0,
+    "filesz": 235760,
+    "memsz": 0,
+    "self_entry": 7,
+    "self_offset": 6668480,
+    "sha256": "7c72077f80f629125640550f49a06b648c40d060615dfa852c5354c59345a251"
+   }
+  ],
+  "reconstructed_loaded_view_sha256": "7477fdbbd53835b41b16a4d86dc6348c5dfb2de3e0e7a54f5fc1c620104ef631",
+  "loaded_view_bytes": 8797320
+ },
+ "declared_pins": {
+  "elf_bytes": 8561560,
+  "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+  "oelf_bytes": 8797320,
+  "oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+  "eboot_bytes": 6904240,
+  "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+ },
+ "tokens": {
+  "hits": {
+   "/app0/assets/shaders": [
+    {
+     "eboot_offset": 5526261,
+     "region": "self_data_segment",
+     "entry_index": 1,
+     "seg_idx": 0,
+     "elf_offset": 5527989,
+     "segment_rel": 5511605
+    }
+   ],
+   "C:/dgps4-a": [
+    {
+     "eboot_offset": 6668713,
+     "region": "self_data_segment",
+     "entry_index": 7,
+     "seg_idx": 8,
+     "elf_offset": 8561793,
+     "segment_rel": 233
+    }
+   ],
+   "C:/Program Files/Git": [],
+   "C:\\": []
+  },
+  "shader_token_context": {
+   "at_eboot_offset": "0x5452f5",
+   "nul_delimited_token": "/app0/assets/shaders"
+  },
+  "host_path_context": "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf"
+ },
+ "coverage": {
+  "covered_ranges": [
+   [
+    16384,
+    6669400
+   ],
+   [
+    8561560,
+    8797320
+   ]
+  ],
+  "covered_bytes": 6888776,
+  "uncovered_ranges": [
+   [
+    0,
+    16384
+   ],
+   [
+    6669400,
+    8561560
+   ]
+  ],
+  "uncovered_bytes": 1908544,
+  "section_header_table_range": [
+   8525592,
+   8561560
+  ],
+  "section_header_table_bytes": 35968
+ },
+ "fresh_extract": {
+  "total_files": 422,
+  "total_bytes": 2762823233,
+  "top_level_counts": {
+   "(root)": 1,
+   "assets": 104,
+   "movies": 86,
+   "sce_module": 2,
+   "sce_sys": 2,
+   "analysis": 184,
+   "data": 43
+  },
+  "boot_pins": [
+   {
+    "rel": "analysis/gameplay/blueprint_probe.json",
+    "bytes": 119926,
+    "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+    "want_bytes": 119926,
+    "want_sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+    "ok": true
+   },
+   {
+    "rel": "analysis/gameplay/extracted/event_scripts/title.json",
+    "bytes": 8457,
+    "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+    "want_bytes": 8457,
+    "want_sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+    "ok": true
+   },
+   {
+    "rel": "analysis/video/video_inventory.json",
+    "bytes": 491557,
+    "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+    "want_bytes": 491557,
+    "want_sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+    "ok": true
+   }
+  ],
+  "shaders": [
+   {
+    "rel": "assets/shaders/clear.frag.sb",
+    "bytes": 240,
+    "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+    "want_bytes": 240,
+    "want_sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+    "ok": true
+   },
+   {
+    "rel": "assets/shaders/dg_2d.frag.sb",
+    "bytes": 340,
+    "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+    "want_bytes": 340,
+    "want_sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+    "ok": true
+   },
+   {
+    "rel": "assets/shaders/dg_2d.vert.sb",
+    "bytes": 228,
+    "sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+    "want_bytes": 228,
+    "want_sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+    "ok": true
+   },
+   {
+    "rel": "assets/shaders/dg_scene3d.frag.sb",
+    "bytes": 384,
+    "sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+    "want_bytes": 384,
+    "want_sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+    "ok": true
+   },
+   {
+    "rel": "assets/shaders/dg_scene3d.vert.sb",
+    "bytes": 308,
+    "sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+    "want_bytes": 308,
+    "want_sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+    "ok": true
+   },
+   {
+    "rel": "assets/shaders/tri_static.frag.sb",
+    "bytes": 248,
+    "sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+    "want_bytes": 248,
+    "want_sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+    "ok": true
+   },
+   {
+    "rel": "assets/shaders/tri_static.vert.sb",
+    "bytes": 304,
+    "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c",
+    "want_bytes": 304,
+    "want_sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c",
+    "ok": true
+   }
+  ],
+  "movie_manifests": [
+   {
+    "rel": "assets/prepared_movies_manifest.json",
+    "bytes": 292017,
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "want_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "policy": "uniform720",
+    "inputs": 85,
+    "outputs": 85,
+    "passed": 85,
+    "failed": 0,
+    "videos_len": 85,
+    "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+    "ok": true
+   },
+   {
+    "rel": "analysis/video/prepared_movies_manifest.json",
+    "bytes": 292017,
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "want_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "policy": "uniform720",
+    "inputs": 85,
+    "outputs": 85,
+    "passed": 85,
+    "failed": 0,
+    "videos_len": 85,
+    "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+    "ok": true
+   },
+   {
+    "rel": "movies/prepared_movies_manifest.json",
+    "bytes": 292017,
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "want_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "policy": "uniform720",
+    "inputs": 85,
+    "outputs": 85,
+    "passed": 85,
+    "failed": 0,
+    "videos_len": 85,
+    "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+    "ok": true
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "S1_self_header",
+   "ok": true,
+   "detail": {
+    "magic": "4f153d1d",
+    "mode": 1,
+    "endian": 1,
+    "attribs": "0x12",
+    "key_type": "0x101"
+   }
+  },
+  {
+   "id": "S2_self_counts",
+   "ok": true,
+   "detail": {
+    "num_entries": 8,
+    "signed_block_count": 2,
+    "file_size": 6904240,
+    "eboot_bytes": 6904240,
+    "flags": "0x22"
+   }
+  },
+  {
+   "id": "S3_self_entry_pairs",
+   "ok": true,
+   "detail": {
+    "meta_entries": [
+     0,
+     2,
+     4,
+     6
+    ],
+    "data_entries": [
+     1,
+     3,
+     5,
+     7
+    ],
+    "meta_pair_pointers": [
+     1,
+     3,
+     5,
+     7
+    ],
+    "data_segment_indices": [
+     0,
+     1,
+     2,
+     8
+    ],
+    "wrapped_elf_phdrs": [
+     0,
+     1,
+     2,
+     8
+    ]
+   }
+  },
+  {
+   "id": "S4_self_entry_semantics",
+   "ok": true,
+   "detail": "4 meta/data pairs plain (signed=1, not encrypted/compressed), zero digests, sizes match wrapped phdrs (SELF memsz := phdr filesz per make_fself)"
+  },
+  {
+   "id": "S5_self_layout",
+   "ok": true,
+   "detail": {
+    "first_payload_offset": "0x7a0",
+    "last_end": "0x6959b0",
+    "eboot_bytes": 6904240
+   }
+  },
+  {
+   "id": "S6_self_meta_size",
+   "ok": true,
+   "detail": {
+    "meta_size": 976,
+    "expected_per_create_fself": 976,
+    "formula": "num_entries*80 + 80 + 0x100"
+   }
+  },
+  {
+   "id": "S7_self_header_size",
+   "ok": true,
+   "detail": {
+    "header_size": 976
+   }
+  },
+  {
+   "id": "E1_elf_header",
+   "ok": true,
+   "detail": {
+    "ei_class": 2,
+    "ei_data": 1,
+    "e_type": 65040,
+    "e_machine": 62,
+    "e_entry": 760728,
+    "e_phoff": 64,
+    "e_shoff": 8525592,
+    "e_ehsize": 64,
+    "e_phentsize": 56,
+    "e_phnum": 9,
+    "e_shentsize": 64,
+    "e_shnum": 562,
+    "e_shstrndx": 560
+   }
+  },
+  {
+   "id": "E2_elf_header_fits_self_header",
+   "ok": true,
+   "detail": {
+    "embedded_elf_offset": "0x120",
+    "elf_header_table_end": "0x358",
+    "self_header_size": "0x3d0",
+    "ex_info_plus_npdrm_after_align": "0x70"
+   }
+  },
+  {
+   "id": "E3_elf_segments_wrapped",
+   "ok": true,
+   "detail": {
+    "wrapped": [
+     {
+      "seg_idx": 0,
+      "type": "PT_LOAD",
+      "filesz": 6504448,
+      "elf_memsz": 6504448,
+      "self_memsz": 6504448
+     },
+     {
+      "seg_idx": 1,
+      "type": "PT_SCE_RELRO",
+      "filesz": 147456,
+      "elf_memsz": 147456,
+      "self_memsz": 147456
+     },
+     {
+      "seg_idx": 2,
+      "type": "PT_LOAD",
+      "filesz": 1112,
+      "elf_memsz": 31512,
+      "self_memsz": 1112
+     },
+     {
+      "seg_idx": 8,
+      "type": "PT_SCE_DYNLIBDATA",
+      "filesz": 235760,
+      "elf_memsz": 0,
+      "self_memsz": 235760
+     }
+    ],
+    "not_wrapped": [
+     {
+      "seg_idx": 3,
+      "type": "PT_SCE_PROCPARAM",
+      "filesz": 80,
+      "offset": "0x65c000"
+     },
+     {
+      "seg_idx": 4,
+      "type": "PT_DYNAMIC",
+      "filesz": 800,
+      "offset": "0x863968"
+     },
+     {
+      "seg_idx": 5,
+      "type": "PT_INTERP",
+      "filesz": 21,
+      "offset": "0x4000"
+     },
+     {
+      "seg_idx": 6,
+      "type": "PT_TLS",
+      "filesz": 0,
+      "offset": "0x6351d8"
+     },
+     {
+      "seg_idx": 7,
+      "type": "PT_GNU_EH_FRAME",
+      "filesz": 98668,
+      "offset": "0x5edfb4"
+     }
+    ]
+   }
+  },
+  {
+   "id": "E4_elf_bytes_pin",
+   "ok": true,
+   "detail": {
+    "e_shoff": "0x821718",
+    "shnum": 562,
+    "shentsize": 64,
+    "sh_end": 8561560,
+    "declared_elf_bytes": 8561560,
+    "match": true
+   }
+  },
+  {
+   "id": "E5_oelf_bytes_pin",
+   "ok": true,
+   "detail": {
+    "max_segment_end": 8797320,
+    "phdr8_end": 8797320,
+    "declared_oelf_bytes": 8797320
+   }
+  },
+  {
+   "id": "E6_eboot_pins",
+   "ok": true,
+   "detail": {
+    "eboot_bytes": 6904240,
+    "declared": 6904240,
+    "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "declared_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+   }
+  },
+  {
+   "id": "E7_embedded_elf_hash_not_derivable",
+   "ok": true,
+   "detail": {
+    "reconstructed_loaded_view_sha256": "7477fdbbd53835b41b16a4d86dc6348c5dfb2de3e0e7a54f5fc1c620104ef631",
+    "declared_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "declared_oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+    "segments_sha256": {
+     "0": "54bcec59ddeca91b4cb78dc99410722a424da4ab58296d7308fcda4d32c23079",
+     "1": "5cbbcd56edce4db081c411c3c0996436a9e4d9500023ef1b204a8cffd6bf7bc4",
+     "2": "41e251afc501c301d8209ab0ff7d7dfbca6301b8622bb64c1bf53fbc727f2ae5",
+     "8": "7c72077f80f629125640550f49a06b648c40d060615dfa852c5354c59345a251"
+    },
+    "note": "full ELF/OELF hashes include bytes not stored in the FSELF (section headers etc.); see coverage"
+   }
+  },
+  {
+   "id": "T1_clean_shader_token",
+   "ok": true,
+   "detail": {
+    "token_hits": [
+     {
+      "eboot_offset": 5526261,
+      "region": "self_data_segment",
+      "entry_index": 1,
+      "seg_idx": 0,
+      "elf_offset": 5527989,
+      "segment_rel": 5511605
+     }
+    ],
+    "shader_token_context": {
+     "at_eboot_offset": "0x5452f5",
+     "nul_delimited_token": "/app0/assets/shaders"
+    },
+    "git_msys_token_count": 0
+   }
+  },
+  {
+   "id": "T2_host_path_containment_in_embedded_segment",
+   "ok": true,
+   "detail": {
+    "host_token_hits": [
+     {
+      "eboot_offset": 6668713,
+      "region": "self_data_segment",
+      "entry_index": 7,
+      "seg_idx": 8,
+      "elf_offset": 8561793,
+      "segment_rel": 233
+     }
+    ],
+    "context": "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf",
+    "finding": "M8 host build path is embedded inside a wrapped ELF segment of eboot.bin"
+   }
+  },
+  {
+   "id": "C1_coverage_accounting",
+   "ok": true,
+   "detail": {
+    "oelf_bytes": 8797320,
+    "covered_ranges": [
+     [
+      16384,
+      6669400
+     ],
+     [
+      8561560,
+      8797320
+     ]
+    ],
+    "covered_bytes": 6888776,
+    "uncovered_ranges": [
+     [
+      0,
+      16384
+     ],
+     [
+      6669400,
+      8561560
+     ]
+    ],
+    "uncovered_bytes": 1908544,
+    "section_header_table_range": [
+     8525592,
+     8561560
+    ],
+    "section_header_table_bytes": 35968,
+    "section_header_table_fully_inside_uncovered": true,
+    "conclusion": "section headers and non-wrapped phdr content do not exist in eboot.bin; elf_sha256/oelf_sha256 cannot be recomputed from the FSELF alone"
+   }
+  },
+  {
+   "id": "X1_fresh_extract_shape",
+   "ok": true,
+   "detail": {
+    "extract_root": "work\\par13\\final_extract\\uroot",
+    "total_files": 422,
+    "declared_total_files": 422,
+    "total_bytes": 2762823233,
+    "top_level_counts": {
+     "(root)": 1,
+     "assets": 104,
+     "movies": 86,
+     "sce_module": 2,
+     "sce_sys": 2,
+     "analysis": 184,
+     "data": 43
+    },
+    "extract_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "audited_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+   }
+  },
+  {
+   "id": "X2_boot_pins",
+   "ok": true,
+   "detail": [
+    {
+     "rel": "analysis/gameplay/blueprint_probe.json",
+     "bytes": 119926,
+     "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+     "want_bytes": 119926,
+     "want_sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+     "ok": true
+    },
+    {
+     "rel": "analysis/gameplay/extracted/event_scripts/title.json",
+     "bytes": 8457,
+     "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+     "want_bytes": 8457,
+     "want_sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+     "ok": true
+    },
+    {
+     "rel": "analysis/video/video_inventory.json",
+     "bytes": 491557,
+     "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+     "want_bytes": 491557,
+     "want_sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "X3_shaders",
+   "ok": true,
+   "detail": [
+    {
+     "rel": "assets/shaders/clear.frag.sb",
+     "bytes": 240,
+     "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+     "want_bytes": 240,
+     "want_sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+     "ok": true
+    },
+    {
+     "rel": "assets/shaders/dg_2d.frag.sb",
+     "bytes": 340,
+     "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+     "want_bytes": 340,
+     "want_sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+     "ok": true
+    },
+    {
+     "rel": "assets/shaders/dg_2d.vert.sb",
+     "bytes": 228,
+     "sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+     "want_bytes": 228,
+     "want_sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+     "ok": true
+    },
+    {
+     "rel": "assets/shaders/dg_scene3d.frag.sb",
+     "bytes": 384,
+     "sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+     "want_bytes": 384,
+     "want_sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+     "ok": true
+    },
+    {
+     "rel": "assets/shaders/dg_scene3d.vert.sb",
+     "bytes": 308,
+     "sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+     "want_bytes": 308,
+     "want_sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+     "ok": true
+    },
+    {
+     "rel": "assets/shaders/tri_static.frag.sb",
+     "bytes": 248,
+     "sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+     "want_bytes": 248,
+     "want_sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+     "ok": true
+    },
+    {
+     "rel": "assets/shaders/tri_static.vert.sb",
+     "bytes": 304,
+     "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c",
+     "want_bytes": 304,
+     "want_sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "X4_movie_manifests",
+   "ok": true,
+   "detail": [
+    {
+     "rel": "assets/prepared_movies_manifest.json",
+     "bytes": 292017,
+     "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+     "want_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+     "policy": "uniform720",
+     "inputs": 85,
+     "outputs": 85,
+     "passed": 85,
+     "failed": 0,
+     "videos_len": 85,
+     "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+     "ok": true
+    },
+    {
+     "rel": "analysis/video/prepared_movies_manifest.json",
+     "bytes": 292017,
+     "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+     "want_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+     "policy": "uniform720",
+     "inputs": 85,
+     "outputs": 85,
+     "passed": 85,
+     "failed": 0,
+     "videos_len": 85,
+     "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+     "ok": true
+    },
+    {
+     "rel": "movies/prepared_movies_manifest.json",
+     "bytes": 292017,
+     "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+     "want_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+     "policy": "uniform720",
+     "inputs": 85,
+     "outputs": 85,
+     "passed": 85,
+     "failed": 0,
+     "videos_len": 85,
+     "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "X5_extras_counts",
+   "ok": true,
+   "detail": {
+    "extras_computed": 321,
+    "extras_declared": 321,
+    "extras_breakdown_declared": {
+     "analysis": 184,
+     "movies": 86,
+     "data": 43,
+     "assets": 8
+    },
+    "top_level_counts": {
+     "(root)": 1,
+     "assets": 104,
+     "movies": 86,
+     "sce_module": 2,
+     "sce_sys": 2,
+     "analysis": 184,
+     "data": 43
+    },
+    "asset_files_declared": 96
+   }
+  },
+  {
+   "id": "X6_doc_shader_pins",
+   "ok": true,
+   "detail": {
+    "matched_doc_rows": 5,
+    "rows": {
+     "clear.frag.sb": {
+      "doc_bytes": 240,
+      "doc_sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+      "extract_sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+      "ok": true
+     },
+     "dg_2d.frag.sb": {
+      "doc_bytes": 340,
+      "doc_sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+      "extract_sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+      "ok": true
+     },
+     "dg_2d.vert.sb": {
+      "doc_bytes": 228,
+      "doc_sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+      "extract_sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+      "ok": true
+     },
+     "tri_static.frag.sb": {
+      "doc_bytes": 248,
+      "doc_sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+      "extract_sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+      "ok": true
+     },
+     "tri_static.vert.sb": {
+      "doc_bytes": 304,
+      "doc_sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c",
+      "extract_sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c",
+      "ok": true
+     }
+    },
+    "note": "docs/ps4/shaders.md pins the 5 GNM shaders; the other 2 are covered by X3"
+   }
+  }
+ ],
+ "summary": {
+  "total": 23,
+  "passed": 23,
+  "failed": 0
+ },
+ "failures": [],
+ "verdict": "PASS"
+}
