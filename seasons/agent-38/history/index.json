@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-38",
   "branch": "agent-38/session-log",
-  "latest": "20270101T005427Z-sesd3182",
-  "updated_at": "2027-01-01T00:54:30Z",
+  "latest": "20270101T013927Z-sesd3140",
+  "updated_at": "2027-01-01T01:39:28Z",
   "seasons": [
     {
       "id": "20261231T134054Z-sesd33ab",
@@ -32,6 +32,20 @@
       "json": "history/20270101T005427Z-sesd3182.json",
       "md_bytes": 1027243,
       "json_bytes": 1108628
+    },
+    {
+      "id": "20270101T013927Z-sesd3140",
+      "archived_at": "2027-01-01T01:39:27Z",
+      "session_id": "ses_d3140efbbffekk9JlFP8eI36sl",
+      "title": "DG p95 release-gate crash fix",
+      "reason": "free_limit_replace",
+      "run_id": "53056611440",
+      "session_updated": "2027-01-01T01:39:27Z",
+      "message_count": 202,
+      "md": "history/20270101T013927Z-sesd3140.md",
+      "json": "history/20270101T013927Z-sesd3140.json",
+      "md_bytes": 924641,
+      "json_bytes": 994456
     }
   ]
 }
