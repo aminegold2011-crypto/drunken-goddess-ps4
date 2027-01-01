@@ -1,0 +1,57 @@
+{
+ "schema": "dgps4.p93.agent57.boot-slice-negatives/1",
+ "tool": "tools/ps4/p93/agent57/boot_slice_negatives_a57.py",
+ "results": {
+  "no_blueprint_probe": {
+   "removed": "analysis/gameplay/blueprint_probe.json",
+   "rc": 1,
+   "ok": false,
+   "reached_title": false,
+   "final_phase": "error",
+   "ticks": 1,
+   "error_code": "AssetMissing",
+   "error": "AssetMissing: missing asset: Boot.umap",
+   "error_detail": "missing asset: Boot.umap",
+   "trace": {
+    "lines": 9,
+    "entries": 9,
+    "hash": "8aa089cfd8f274bd"
+   },
+   "trace_lines": 9
+  },
+  "no_title_json": {
+   "removed": "analysis/gameplay/extracted/event_scripts/title.json",
+   "rc": 1,
+   "ok": false,
+   "reached_title": false,
+   "final_phase": "error",
+   "ticks": 1,
+   "error_code": "AssetMissing",
+   "error": "AssetMissing: missing asset: CS_Title_NewGame",
+   "error_detail": "missing asset: CS_Title_NewGame",
+   "trace": {
+    "lines": 9,
+    "entries": 9,
+    "hash": "7a16c07247bdba74"
+   },
+   "trace_lines": 9
+  },
+  "no_video_inventory": {
+   "removed": "analysis/video/video_inventory.json",
+   "rc": 1,
+   "ok": false,
+   "reached_title": false,
+   "final_phase": "error",
+   "ticks": 48,
+   "error_code": "MediaPlaybackFailed",
+   "error": "MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: C:/dgps4-a57/work/p93_final/extract/uroot/analysis/video/video_inventory.json",
+   "error_detail": "logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: C:/dgps4-a57/work/p93_final/extract/uroot/analysis/video/video_inventory.json",
+   "trace": {
+    "lines": 26,
+    "entries": 17,
+    "hash": "fe0b2c6e3ec5aab9"
+   },
+   "trace_lines": 26
+  }
+ }
+}
