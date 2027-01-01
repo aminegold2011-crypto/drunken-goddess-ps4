@@ -62,3 +62,28 @@ else()
 endif()
 
 add_test(NAME dg_video_ps4_tests COMMAND dg_video_ps4_tests)
+
+add_executable(dg_movie_audio_tests ps4_movie_audio_tests.cpp)
+target_link_libraries(dg_movie_audio_tests PRIVATE dg_video)
+target_compile_features(dg_movie_audio_tests PRIVATE cxx_std_17)
+if (MSVC)
+  target_compile_options(dg_movie_audio_tests PRIVATE /W4 /permissive-)
+else()
+  target_compile_options(dg_movie_audio_tests PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+add_test(NAME dg_movie_audio_tests COMMAND dg_movie_audio_tests)
+
+# Production audio-runtime callback integration test (fix05, agent-10): only
+# when the root build has already defined dg_audio (tests/video is added after
+# src/audio in the root CMakeLists). Standalone tests/video builds skip it.
+if(TARGET dg_audio)
+  add_executable(dg_movie_audio_runtime_tests movie_audio_runtime_tests.cpp)
+  target_link_libraries(dg_movie_audio_runtime_tests PRIVATE dg_video dg_audio)
+  target_compile_features(dg_movie_audio_runtime_tests PRIVATE cxx_std_17)
+  if (MSVC)
+    target_compile_options(dg_movie_audio_runtime_tests PRIVATE /W4 /permissive-)
+  else()
+    target_compile_options(dg_movie_audio_runtime_tests PRIVATE -Wall -Wextra -Wpedantic)
+  endif()
+  add_test(NAME dg_movie_audio_runtime_tests COMMAND dg_movie_audio_runtime_tests)
+endif()

@@ -60,6 +60,7 @@ set(DG_OPENH264_LIBRARY "" CACHE STRING
 set(_dg_video_sources
   audio_clock.cpp
   host_sources.cpp
+  movie_audio_output.cpp
   mp4_demuxer.cpp
   ps4_audio_clock.cpp
   ps4_decode_hook.cpp

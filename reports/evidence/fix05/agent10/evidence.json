@@ -1,0 +1,143 @@
+{
+  "task": "fix05",
+  "agent": 10,
+  "role": "helper",
+  "item": "movie audio output path: thread-safe Ps4AudioOutClock, MovieAudioGrainFeeder (PCM source -> 256-frame grains -> clock.submitGrain with priming trim / repayment / underrun), Ps4AudioRuntime openWithCallback float bridge, host tests on real original logo/movie0 PCM + VideoPlayer A/V sync",
+  "timestampUtc": "2027-01-01T04:56:00Z",
+  "base": {
+    "ref": "origin/agent-2/p95",
+    "commit": "a520f1f10b4615923f5560f90e2937974afea171"
+  },
+  "deliveryBranch": "agent-10/help-fix05",
+  "environment": {
+    "os": "Windows (Windows RDP agent-10)",
+    "compiler": "g++.exe (x86_64-posix-seh-rev2, Built by MinGW-Builds project) 14.2.0",
+    "cmake": "3.31.6",
+    "ninja": "bundled with cmake build (work/build_repo, work/build_repo_video)",
+    "python": "3.12.10",
+    "ffmpeg": "ffmpeg N-131233-gbb18a56c46-20261231 (gpl, win64)",
+    "ffprobe": "ffprobe matching N-131233",
+    "console": "none on this RDP: no Orbis toolchain, no PS4 hardware, no GNM present"
+  },
+  "originalMovies": {
+    "source": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks extracted to work\\orig_movies with tools/video/extract_videos.py",
+    "cases": [
+      {
+        "file": "Bacchus/Movie/Logo/T_PRERENDER_OP_EN.mp4",
+        "bytes": 83715183,
+        "sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+        "streams": "h264 1920x1080 40.541667 s (973 frames @24) + aac 48000 Hz stereo 40.541667 s",
+        "decodedPcm": "logo_en.s16le",
+        "frames": 1946000,
+        "pcmSha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc"
+      },
+      {
+        "file": "Bacchus/Movie/Logo/T_PRERENDER_OP_JP.mp4",
+        "bytes": 83685215,
+        "sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+        "streams": "h264 + aac 48000 Hz stereo 40.541667 s",
+        "decodedPcm": "logo_jp.s16le",
+        "frames": 1946000,
+        "pcmSha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc",
+        "note": "audio identical to EN/SC; video bitrate differs"
+      },
+      {
+        "file": "Bacchus/Movie/Logo/T_PRERENDER_OP_SC.mp4",
+        "bytes": 53918832,
+        "sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+        "streams": "h264 + aac 48000 Hz stereo 40.541667 s",
+        "decodedPcm": "logo_sc.s16le",
+        "frames": 1946000,
+        "pcmSha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc"
+      },
+      {
+        "file": "Bacchus/Movie/Event/T_EVENT_010_090.mp4",
+        "bytes": 1265876,
+        "sha256": "6a3a400293abac597c005ab48116e9380af06002ffadc2f872a149e7b6a6e68d",
+        "streams": "h264 + aac 48000 Hz stereo 1.083333 s",
+        "decodedPcm": "movie0.s16le",
+        "frames": 52000,
+        "pcmSha256": "6c723ebf7fe7876c11a4f5b6703c794f060a612ff1c6f816ec2f0ac79ae97a1c"
+      },
+      {
+        "file": "Bacchus/Movie/Fam/T_FAM_RULE_CUTIN.mp4",
+        "bytes": 653707,
+        "sha256": "0e528c17f39fa6115fa473a7fffd34d618ccd53f2f9773d437017833639cf604",
+        "streams": "h264 video only, 1.750000 s, 0 audio streams (movie 51 no-audio case)"
+      }
+    ],
+    "pcmDecodeCommand": "ffmpeg -v error -y -i <original.mp4> -map 0:a:0 -f s16le -acodec pcm_s16le -ac 2 -ar 48000 <name>.s16le",
+    "rawPcmCommitted": false,
+    "rawPcmNote": "decoded PCM stays outside git (work/pcm, work/pcm_repo); tests read it via DG_MOVIE_AUDIO_PCM_DIR"
+  },
+  "commands": [
+    "python repo\\tools\\ps4\\fix05\\agent10\\extract_audio_pcm.py --originals C:\\dgps4-a10\\work\\orig_movies --out-dir C:\\dgps4-a10\\work\\pcm_repo --ffmpeg C:\\tools\\ffmpeg\\ffmpeg-master-latest-win64-gpl\\bin\\ffmpeg.exe --manifest repo\\reports\\evidence\\fix05\\agent10\\pcm_manifest.json",
+    "cmake -S repo -B work\\build_repo -G Ninja -DCMAKE_CXX_COMPILER=g++ -DCMAKE_BUILD_TYPE=Release -DDG_BUILD_TESTS=ON",
+    "cmake --build work\\build_repo --target dg_movie_audio_tests dg_movie_audio_runtime_tests dg_video_ps4_tests",
+    "cmake -S repo\\tests\\video -B work\\build_repo_video -G Ninja -DCMAKE_CXX_COMPILER=g++ -DCMAKE_BUILD_TYPE=Release",
+    "cmake --build work\\build_repo_video --target dg_movie_audio_tests dg_video_ps4_tests",
+    "set DG_MOVIE_AUDIO_PCM_DIR=C:\\dgps4-a10\\work\\pcm_repo",
+    "work\\build_repo\\bin\\dg_movie_audio_tests.exe",
+    "work\\build_repo\\bin\\dg_movie_audio_runtime_tests.exe",
+    "work\\build_repo\\bin\\dg_video_ps4_tests.exe",
+    "work\\build_repo_video\\dg_movie_audio_tests.exe"
+  ],
+  "results": {
+    "extract_audio_pcm.py": {
+      "exitCode": 0,
+      "failures": 0,
+      "log": "reports/evidence/fix05/agent10/extract_audio_pcm.log"
+    },
+    "dg_movie_audio_tests": {
+      "exitCode": 0,
+      "checks": 2755,
+      "failures": 0,
+      "tests": [
+        "movie_audio_clock_legacy",
+        "movie_audio_clock_concurrent (60000 grains vs reader snapshot loop + 30000 grains vs game-thread pause/seek mutations)",
+        "movie_audio_feeder_grain_trim (1024-frame priming trim, 256-frame grains, tail silence, clock debt)",
+        "movie_audio_feeder_repayment (256-frame debt repaid 16 frames/grain for 16 grains with decoded-frame drops)",
+        "movie_audio_feeder_pause_float (paused grains emit silence/freeze clock/no PCM consumed; float bridge exact -32767 scale; callback trampoline)",
+        "movie_audio_real_pcm (logo_en/jp/sc: 1946000 frames -> 7602 grains, 1946112 hw frames, sha256 4a828b2f...; movie0: 52000 frames -> 204 grains, 52224 hw frames, sha256 6c723ebf...; trim 1024 -> 1944976 frames sha256 c180e6ef...)",
+        "movie_audio_avsync_player (973 video frames @24fps + real logo PCM: 2433/2433 audio-driven updates, 0 wall-driven, 0 stall fallbacks, 0 fallback updates, 973 frames presented, max drift 0.006 s, clock 40.544 s, PCM frames 1946000)",
+        "movie_audio_no_audio_wall (movie 51 markUnavailable: 100 wall-driven updates, 0 audio-driven, 0 fallbacks, 100 frames presented)"
+      ],
+      "log": "reports/evidence/fix05/agent10/dg_movie_audio_tests.log"
+    },
+    "dg_movie_audio_runtime_tests": {
+      "exitCode": 0,
+      "checks": 35,
+      "failures": 0,
+      "summary": "blocks=7602 frames=1946112 pcm_frames=1946000 clock_s=40.544000 telemetry.callbacks=7607 pcm_mismatches=0",
+      "description": "real original logo PCM -> MovieAudioGrainFeeder::renderFloat -> Ps4AudioRuntime::openWithCallback(AudioSpec{48000,2}) -> runtime float->PCM16 -> FakePs4AudioOutDevice; device PCM matches ffmpeg golden sample-for-sample (except documented -32768 -> -32767 saturation) plus 112 zero tail frames",
+      "log": "reports/evidence/fix05/agent10/dg_movie_audio_runtime_tests.log"
+    },
+    "dg_video_ps4_tests": {
+      "exitCode": 0,
+      "checks": 1765,
+      "failures": 0,
+      "description": "existing p95 PS4 video test suite still passes against the rewritten ps4_audio_clock API (all original 25 tests)",
+      "log": "reports/evidence/fix05/agent10/dg_video_ps4_tests.log"
+    },
+    "standalone_tests_video_build": {
+      "exitCode": 0,
+      "checks": 2755,
+      "failures": 0,
+      "description": "cmake -S repo/tests/video (without dg_audio) builds dg_movie_audio_tests + dg_video_ps4_tests; runtime integration target is guarded by if(TARGET dg_audio)",
+      "log": "reports/evidence/fix05/agent10/dg_movie_audio_tests_standalone.log"
+    }
+  },
+  "logSha256": {
+    "dg_movie_audio_tests.log": "07f06fefd86241f429da0719ad061cb4a27d396b96d5b9eda10a20caa6602e16",
+    "dg_movie_audio_tests_standalone.log": "07f06fefd86241f429da0719ad061cb4a27d396b96d5b9eda10a20caa6602e16",
+    "dg_movie_audio_runtime_tests.log": "325acc9fa3d1ca23cfa13ab1e610323206e4dbbbfb80973073d9c73d54077ac9",
+    "dg_video_ps4_tests.log": "d561b2693555eef6414074bf976d0b729bedf90b99efc78ca5e37b1bb49e6878",
+    "extract_audio_pcm.log": "7a737d226db498faa0e971891896777b2a739412f56a34e9393d62f9d9309626",
+    "pcm_manifest.json": "7f512db6db65533258b95152bf133140033bd62ec36aa3cb6ccb17470ab8d760"
+  },
+  "notDone": [
+    "Mp4MovieAudioPcmSource adapter over owner agent-44's Mp4Demuxer audio accessors + AacDecoder: agent-44/fix05 was not on origin as of 2027-01-01T04:52Z (verified with git ls-remote), so no code was compiled against that API; MovieAudioPcmSource is the compiled interface it plugs into.",
+    "VideoService / ps4_app wiring (openWithCallback, play/pause/seek, EOF) belongs to owner agent-44 + agent-13 shared VideoService slice; not touched here.",
+    "No Orbis cross-compile, PS4 hardware playback, GNM/audio device capture on this RDP: console PENDING."
+  ]
+}
