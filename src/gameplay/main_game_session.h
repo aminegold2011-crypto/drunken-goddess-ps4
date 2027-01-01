@@ -248,6 +248,8 @@ public:
     virtual void pump() {}
 };
 
+// Host-only deterministic test fixture. Compiled out of the PS4 runtime build.
+#if !defined(DG_TARGET_PS4) || !DG_TARGET_PS4
 class MemoryScriptRunner final : public ScriptRunner {
 public:
     struct Call {
@@ -275,6 +277,7 @@ private:
     std::vector<Pending> pending_;
     std::vector<std::string> completed_;
 };
+#endif  // !DG_TARGET_PS4
 
 // BCS_PlayerProgressSubsystem + BCS_SaveGame mirrors used by b05 states.
 class ProgressService {
@@ -318,6 +321,7 @@ struct ProgressSnapshot {
     std::vector<int> achieved_endings;
 };
 
+#if !defined(DG_TARGET_PS4) || !DG_TARGET_PS4
 class MemoryProgressService final : public ProgressService {
 public:
     MemoryProgressService() = default;
@@ -370,6 +374,7 @@ private:
     int new_game_count_ = 0;
     int continue_count_ = 0;
 };
+#endif  // !DG_TARGET_PS4
 
 // UI / audio / camera / widget presentation sink (mock or host rendering).
 class PresentationService {
@@ -387,6 +392,7 @@ public:
     virtual void set_draw_cards(int count) = 0;
 };
 
+#if !defined(DG_TARGET_PS4) || !DG_TARGET_PS4
 class MemoryPresentationService final : public PresentationService {
 public:
     struct Event {
@@ -413,6 +419,7 @@ private:
     void push(std::string kind, std::string detail);
     std::vector<Event> events_;
 };
+#endif  // !DG_TARGET_PS4
 
 // BCS_SearchModeSubsystem:Start(bool,bool). Observed calls: Start(true,false)
 // before StartGamePhase (player controller K[101]) and from BustPlayer K[145],
@@ -423,6 +430,7 @@ public:
     virtual void start(bool arg_a, bool arg_b) = 0;
 };
 
+#if !defined(DG_TARGET_PS4) || !DG_TARGET_PS4
 class MemorySearchModeService final : public SearchModeService {
 public:
     struct Call {
@@ -435,6 +443,7 @@ public:
 private:
     std::vector<Call> calls_;
 };
+#endif  // !DG_TARGET_PS4
 
 // OpenLevelBySoftObjectPtr(map, absolute, options) navigation sink.
 class MapNavigationService {
@@ -444,6 +453,7 @@ public:
                                                std::string_view options) = 0;
 };
 
+#if !defined(DG_TARGET_PS4) || !DG_TARGET_PS4
 class MemoryMapNavigationService final : public MapNavigationService {
 public:
     struct Request {
@@ -458,6 +468,7 @@ public:
 private:
     std::vector<Request> requests_;
 };
+#endif  // !DG_TARGET_PS4
 
 // WB_GameMenu opening sink; the session decides whether the menu is blocked.
 class GameMenuService {
@@ -466,6 +477,7 @@ public:
     virtual void open_game_menu() = 0;
 };
 
+#if !defined(DG_TARGET_PS4) || !DG_TARGET_PS4
 class MemoryGameMenuService final : public GameMenuService {
 public:
     void open_game_menu() override { ++opens_; }
@@ -474,6 +486,7 @@ public:
 private:
     int opens_ = 0;
 };
+#endif  // !DG_TARGET_PS4
 
 // ---------------------------------------------------------------------------
 // Policies for hypothesized branches / unresolved hooks
@@ -730,7 +743,13 @@ struct SessionDependencies {
 
 class MainGameSession {
 public:
+#if defined(DG_TARGET_PS4) && DG_TARGET_PS4
+    // PS4: every gameplay service must be injected as a real recovered adapter
+    // (RuntimeEngine); the deterministic Memory* fixtures are not compiled in.
+    explicit MainGameSession(SessionDependencies dependencies);
+#else
     explicit MainGameSession(SessionDependencies dependencies = {});
+#endif
     ~MainGameSession();
 
     MainGameSession(const MainGameSession&) = delete;
@@ -765,9 +784,10 @@ private:
 };
 
 // ---------------------------------------------------------------------------
-// Deterministic full-round headless scenario (trace tool + tests)
+// Deterministic full-round headless scenario (trace tool + tests, host only)
 // ---------------------------------------------------------------------------
 
+#if !defined(DG_TARGET_PS4) || !DG_TARGET_PS4
 struct ScenarioResult {
     std::string name;
     std::vector<SessionTraceEntry> trace;
@@ -782,5 +802,6 @@ struct ScenarioResult {
 // main paths, BustBartender -> ChoiseSkillItem, BustPlayer (>0 LP) ->
 // ChoiseSkillItem and BustPlayer (LP 0) -> GameOver -> Retry navigation.
 ScenarioResult run_full_round_scenario(std::uint64_t rng_seed = 20261229);
+#endif  // !DG_TARGET_PS4
 
 } // namespace dg::gameplay::session

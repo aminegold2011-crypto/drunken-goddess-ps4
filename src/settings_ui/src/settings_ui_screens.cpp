@@ -647,7 +647,20 @@ bool load_screen_into(dg::ui::ScreenRuntime& runtime, const std::string& id,
         }
         return false;
     }
+#if !defined(DG_TARGET_PS4) || !DG_TARGET_PS4
     return runtime.load_synthetic(definition->json, error);
+#else
+    // PS4 has no synthetic JSON screen builder; the runtime settings/pause UI
+    // is mounted from the extracted WB_Setting / WB_GameMenu widget layouts
+    // through UiFlowRuntime (see RuntimeEngine::openSettings/pauseGame).
+    (void)runtime;
+    (void)definition;
+    if (error != nullptr) {
+        *error = "settings_ui synthetic screen JSON is host-only; on PS4 mount the "
+                 "extracted WB_Setting screen through UiFlowRuntime";
+    }
+    return false;
+#endif
 }
 
 // ---- Settings screen node paths ------------------------------------------

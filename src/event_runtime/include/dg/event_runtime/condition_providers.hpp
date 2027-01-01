@@ -200,7 +200,8 @@ class RuntimeStateConditionProvider final : public ConditionProvider {
 };
 
 // Small mock provider for tests/host overrides: answers configured classes and
-// records every queried class name.
+// records every queried class name. Host-only; not compiled on PS4.
+#if !defined(DG_TARGET_PS4) || !DG_TARGET_PS4
 class MockConditionProvider final : public ConditionProvider {
  public:
   explicit MockConditionProvider(std::string provider_name = "mock")
@@ -221,6 +222,7 @@ class MockConditionProvider final : public ConditionProvider {
   std::map<std::string, bool, std::less<>> answers_;
   mutable std::vector<std::string> queries_;
 };
+#endif  // !DG_TARGET_PS4
 
 // Returns the 38 BCS_ChobiCondition_* class names implemented by the runtime
 // provider (sorted, deterministic).

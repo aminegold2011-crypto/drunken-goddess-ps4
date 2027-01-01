@@ -187,9 +187,15 @@ int main() {
   CHECK(status.boot_reached_title);
   CHECK_STR(status.boot_phase, std::string("title"));
   CHECK(status.gameplay_round_ran);
-  CHECK_EQ(status.gameplay_round_ticks, std::uint64_t(32));
-  CHECK_EQ(status.gameplay_visited_states, std::size_t(15));
+  // launch_gameplay drives the two recovered gameplay entry scripts through
+  // ScriptVm/RuntimeAdapter: CS_EVENT_000_00 + CS_Battle_Start (193 steps total,
+  // 2 scripts reached Finished) instead of the host-only memory scenario.
+  CHECK_EQ(status.gameplay_round_ticks, std::uint64_t(193));
+  CHECK_EQ(status.gameplay_visited_states, std::size_t(2));
   CHECK_EQ(status.gameplay_trace_hash.size(), std::size_t(16));
+  CHECK_EQ(status.story_scripts_run, std::uint64_t(2));
+  CHECK_STR(status.story_last_script, std::string("/Game/Bacchus/EventScript/Battle/CS_Battle_Start"));
+  CHECK(status.story_last_error.empty());
   CHECK(status.search_started);
   CHECK_STR(status.search_last_result, std::string("win"));
   CHECK(status.search_events > 0);
@@ -223,7 +229,7 @@ int main() {
   if (!error.empty()) {
     std::printf("runStoryScript error: %s\n", error.c_str());
   }
-  CHECK_EQ(engine.status().story_scripts_run, std::uint64_t(1));
+  CHECK_EQ(engine.status().story_scripts_run, std::uint64_t(3));
   CHECK_STR(engine.status().story_last_script,
             std::string("/Game/Bacchus/EventScript/Battle/CS_Battle_Glass_Selected"));
   CHECK(engine.status().story_last_error.empty());

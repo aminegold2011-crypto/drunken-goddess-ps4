@@ -22,6 +22,9 @@ endif()
 
 if(DG_TARGET_PS4)
   set(_dg_tests_default OFF)
+  # Export the target selector to every target (not only dg_core consumers) so
+  # host-only memory/synthetic fixtures are compiled out of the PS4 build.
+  add_compile_definitions(DG_TARGET_PS4=1)
 else()
   set(_dg_tests_default ON)
 endif()
@@ -137,7 +140,11 @@ add_subdirectory(src/runtime)
 add_subdirectory(src/host_av)
 # p20 host full-playthrough composition (boot -> title -> menu -> bar_round ->
 # search -> result -> save -> load) emitting one dg-parity-trace-v1 trace.
-add_subdirectory(src/playthrough)
+# Host-only: it drives the deterministic MainGameSession full-round fixture
+# (Memory* adapters are compiled out of PS4 builds).
+if(NOT DG_TARGET_PS4)
+  add_subdirectory(src/playthrough)
+endif()
 
 # r19 Fam animation integration (catalog joins + render bridge + deterministic
 # headless host) over g04, x08, x09, x10 and x05 metadata. Defined here (after

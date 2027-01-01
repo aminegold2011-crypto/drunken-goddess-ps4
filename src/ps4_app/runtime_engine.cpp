@@ -26,7 +26,6 @@
 #include "dg/save/gameplay.hpp"
 #include "dg/story/script.hpp"
 #include "dg/story/vm.hpp"
-#include "gameplay/main_game_session.h"
 #include "gameplay/search_runtime.h"
 #include "input/input_manager.hpp"
 #include "input/raw_input.hpp"
@@ -68,6 +67,24 @@ bool is_absolute_path(const std::string& path) {
 
 bool is_canonical_flow_state(RuntimeFlowState state) {
   return state != RuntimeFlowState::None && state != RuntimeFlowState::Count;
+}
+
+std::string gameplay_summary_hash(const std::vector<std::string>& lines) {
+  std::uint64_t hash = 14695981039346656037ULL;
+  for (const std::string& line : lines) {
+    for (const unsigned char ch : line) {
+      hash ^= static_cast<std::uint64_t>(ch);
+      hash *= 1099511628211ULL;
+    }
+    hash ^= static_cast<std::uint64_t>('\n');
+    hash *= 1099511628211ULL;
+  }
+  std::string hex;
+  static const char kHex[] = "0123456789abcdef";
+  for (int shift = 60; shift >= 0; shift -= 4) {
+    hex.push_back(kHex[(hash >> shift) & 0xFU]);
+  }
+  return hex;
 }
 
 std::string boot_failure_detail(const dg::bootslice::BootSliceResult& result) {
@@ -655,7 +672,11 @@ bool RuntimeEngine::Impl::run_boot_to_title(std::string* error) {
     options.write_outputs = config.write_boot_outputs;
     options.replay_boot_flow = config.replay_boot_flow;
     options.skip_splash = config.skip_splash;
-    options.use_persistence_save = false;
+    // Default flow always persists boot/system state through the real DGRS
+    // store (the in-memory boot fixture is host-test only and not built on
+    // PS4).
+    options.use_persistence_save = true;
+    options.save_dir = status.save_root;
     options.system_language =
         config.system_language.empty() ? config.language : config.system_language;
     options.max_ticks = dg::bootslice::kBootSliceDefaultMaxTicks;
@@ -729,15 +750,59 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
     return false;
   }
   if (config.enable_gameplay) {
-    const dg::gameplay::session::ScenarioResult round =
-        dg::gameplay::session::run_full_round_scenario();
-    status.gameplay_round_ran = true;
-    status.gameplay_round_ticks = round.ticks;
-    status.gameplay_visited_states = round.visited_states.size();
-    status.gameplay_trace_hash = round.trace_hash;
-    if (round.ticks == 0 || round.visited_states.empty()) {
-      return fail(error, "main game full-round scenario produced no states");
+    // Real recovered gameplay entry, replacing the old synthetic
+    // MainGameSession full-round memory fixture (run_full_round_scenario):
+    //   1. LV_Sandbox_MainGame MapEntry "From=NewGame?" runs CS_EVENT_000_00
+    //      (b05 G06/G07 map-entry script, Event/EVENT_000).
+    //   2. GA_MainGameState_Start K[62] @1752 runs CS_Battle_Start
+    //      (b05 T01 Start state, Battle).
+    // Both scripts are decoded original EventScript assets in
+    // analysis/gameplay/story_bundle.json, executed by ScriptVm through
+    // RuntimeAdapter and routed by EventRouter into RuntimeState.
+    if (!story_adapter || !story_library) {
+      return fail(error, "launch_gameplay requires the recovered EventScript runtime");
     }
+    const char* const kEntryScripts[] = {
+        "/Game/Bacchus/EventScript/Event/EVENT_000/CS_EVENT_000_00",
+        "/Game/Bacchus/EventScript/Battle/CS_Battle_Start",
+    };
+    std::uint64_t total_steps = 0;
+    std::size_t scripts_finished = 0;
+    std::vector<std::string> summary_lines;
+    for (const char* script : kEntryScripts) {
+      dg::event_runtime::ScriptRunPolicy policy;
+      const dg::event_runtime::ScriptRunReport report =
+          story_adapter->run_script(script, policy);
+      ++status.story_scripts_run;
+      status.story_last_script = script;
+      status.story_events_routed += static_cast<std::uint64_t>(report.events_routed);
+      summary_lines.push_back(
+          std::string(script) + "|steps=" + std::to_string(report.steps) +
+          "|finished=" + std::to_string(report.finished) +
+          "|events=" + std::to_string(report.events_routed) +
+          "|commands=" + std::to_string(report.commands_executed));
+      if (report.faulted || !report.last_error.empty()) {
+        status.story_last_error =
+            report.last_error.empty() ? "script run faulted" : report.last_error;
+        return fail(error, std::string("gameplay entry script '") + script +
+                               "': " + status.story_last_error);
+      }
+      if (report.finished < 1 || report.final_status != dg::story::VmStatus::Finished) {
+        return fail(error, std::string("gameplay entry script '") + script +
+                               "' did not reach Finished (finished=" +
+                               std::to_string(report.finished) + ")");
+      }
+      status.story_last_error.clear();
+      total_steps += static_cast<std::uint64_t>(report.steps);
+      ++scripts_finished;
+    }
+    if (total_steps == 0 || scripts_finished == 0) {
+      return fail(error, "recovered gameplay entry scripts executed no steps");
+    }
+    status.gameplay_round_ran = true;
+    status.gameplay_round_ticks = total_steps;
+    status.gameplay_visited_states = scripts_finished;
+    status.gameplay_trace_hash = gameplay_summary_hash(summary_lines);
   }
   return true;
 }

@@ -18,6 +18,7 @@
 #include <iomanip>
 #include <optional>
 #include <sstream>
+#include <stdexcept>
 #include <utility>
 
 namespace dg::gameplay::session {
@@ -318,10 +319,21 @@ MapEntryPlan parse_map_entry_options(std::string_view options_string) {
     return plan;
 }
 
+namespace {
+
+std::string choice_dialog_detail(const scoring::ChoiceDialogModel& dialog) {
+    return "left=" + dialog.left_text_key + " right=" + dialog.right_text_key +
+           " use_money=" + (dialog.use_money ? "true" : "false") +
+           " retry_text_resolved=" + (dialog.retry_text_resolved ? "true" : "false");
+}
+
+} // namespace
+
 // ---------------------------------------------------------------------------
-// Memory services
+// Memory services (host-only test fixtures; not compiled on PS4)
 // ---------------------------------------------------------------------------
 
+#if !defined(DG_TARGET_PS4) || !DG_TARGET_PS4
 void MemoryScriptRunner::run_script(std::string_view script_id, bool async, ScriptDone done) {
     calls_.push_back(Call{std::string(script_id), async});
     if (async && !complete_immediately_) {
@@ -389,16 +401,6 @@ void MemoryProgressService::prepare_normal_continue_from_title() {
     snapshot_.start_new_game = false;
     ++continue_count_;
 }
-
-namespace {
-
-std::string choice_dialog_detail(const scoring::ChoiceDialogModel& dialog) {
-    return "left=" + dialog.left_text_key + " right=" + dialog.right_text_key +
-           " use_money=" + (dialog.use_money ? "true" : "false") +
-           " retry_text_resolved=" + (dialog.retry_text_resolved ? "true" : "false");
-}
-
-} // namespace
 
 void MemoryPresentationService::push(std::string kind, std::string detail) {
     events_.push_back(Event{std::move(kind), std::move(detail)});
@@ -470,6 +472,7 @@ void MemoryMapNavigationService::open_level_by_soft_object_ptr(std::string_view 
                                                                std::string_view options) {
     requests_.push_back(Request{std::string(map_path), absolute, std::string(options)});
 }
+#endif  // !DG_TARGET_PS4
 
 // ---------------------------------------------------------------------------
 // Default policies
@@ -2250,6 +2253,23 @@ MainGameSession::MainGameSession(SessionDependencies dependencies) {
     if (!p.retry_text_override_key) p.retry_text_override_key = defaults.retry_text_override_key;
     if (!p.retry_text_hidden) p.retry_text_hidden = defaults.retry_text_hidden;
 
+#if defined(DG_TARGET_PS4) && DG_TARGET_PS4
+    // PS4: no memory fallbacks. All six adapters must be injected; a missing
+    // dependency is a wiring bug and fails loudly here instead of silently
+    // running a synthetic session.
+    if (!dependencies.scripts || !dependencies.progress || !dependencies.presentation ||
+        !dependencies.search_mode || !dependencies.navigation || !dependencies.game_menu) {
+        throw std::invalid_argument(
+            "MainGameSession on PS4 requires non-null scripts/progress/presentation/"
+            "search_mode/navigation/game_menu adapters");
+    }
+    context_->scripts = std::move(dependencies.scripts);
+    context_->progress = std::move(dependencies.progress);
+    context_->presentation = std::move(dependencies.presentation);
+    context_->search_mode = std::move(dependencies.search_mode);
+    context_->navigation = std::move(dependencies.navigation);
+    context_->game_menu = std::move(dependencies.game_menu);
+#else
     // Services: caller adapters win, deterministic memory adapters otherwise.
     if (dependencies.scripts) {
         context_->scripts = std::move(dependencies.scripts);
@@ -2272,6 +2292,7 @@ MainGameSession::MainGameSession(SessionDependencies dependencies) {
     context_->game_menu = dependencies.game_menu
                               ? std::move(dependencies.game_menu)
                               : std::make_shared<MemoryGameMenuService>();
+#endif
 
     if (context_->unlocked_drinks.empty()) {
         context_->unlocked_drinks =
@@ -2360,9 +2381,11 @@ std::string MainGameSession::hash_trace(const std::vector<SessionTraceEntry>& tr
 }
 
 // ---------------------------------------------------------------------------
-// Deterministic full-round headless scenario
+// Deterministic full-round headless scenario (host-only test/parity fixture;
+// compiles the memory adapters above, so it is not part of the PS4 build)
 // ---------------------------------------------------------------------------
 
+#if !defined(DG_TARGET_PS4) || !DG_TARGET_PS4
 namespace {
 
 class ScenarioDriver {
@@ -2523,5 +2546,6 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed) {
     }
     return result;
 }
+#endif  // !DG_TARGET_PS4
 
 } // namespace dg::gameplay::session

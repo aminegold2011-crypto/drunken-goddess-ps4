@@ -3,16 +3,18 @@
 // RuntimeEngine composes the recovered wave-5 runtime modules into one
 // host- and PS4-buildable orchestration layer:
 //   * boot      : dg::bootslice::run_boot_slice (real BootFlow + converted
-//                 datasets, in-memory save store by default);
+//                 datasets + real DGRS persistence save store; the in-memory
+//                 save fixture is host-test only and not built on PS4);
 //   * UI flow   : dg::ui::WidgetCatalog + dg::ui::flow::UiFlowRuntime over the
 //                 extracted widget layouts and committed p18 flow bindings;
 //   * overlay   : dg::ui::real::RealScreenRenderer + FontAtlasRuntime +
 //                 DgTextureLibrary behind the RenderSink seam (software sink
 //                 for standalone host runs, or an external RenderSink such as
 //                 dg::ui::D04RenderSink supplied by the PS4 entry);
-//   * gameplay  : dg::gameplay::search_runtime::SearchRuntime and the
-//                 recovered dg::gameplay::session::MainGameSession full-round
-//                 scenario;
+//   * gameplay  : dg::gameplay::search_runtime::SearchRuntime plus the
+//                 recovered EventScript gameplay entry (CS_EVENT_000_00 map
+//                 entry script and CS_Battle_Start run by GA_MainGameState_Start)
+//                 executed through ScriptVm/RuntimeAdapter and EventRouter;
 //   * story     : dg::story::ScriptLibrary/ScriptVm + RuntimeState,
 //                 ConditionEvaluator, EventRouter and RuntimeAdapter;
 //   * persistence: dg::persistence::PersistenceService (profile save/load);
@@ -99,9 +101,16 @@ struct RuntimeEngineStatus {
   std::string story_last_error;
 
   // Gameplay / search runtime.
+  // True when the recovered gameplay entry scripts ran to Finished through the
+  // real ScriptVm/RuntimeAdapter (no synthetic memory session).
   bool gameplay_round_ran = false;
+  // Total deterministic ScriptVm steps executed across the entry scripts
+  // (CS_EVENT_000_00 + CS_Battle_Start).
   std::uint64_t gameplay_round_ticks = 0;
+  // Number of recovered gameplay entry scripts that reached Finished.
   std::size_t gameplay_visited_states = 0;
+  // 16-hex FNV-1a summary hash over the executed script names and their
+  // ScriptVm step/event/command counters.
   std::string gameplay_trace_hash;
   bool search_started = false;
   bool search_active = false;

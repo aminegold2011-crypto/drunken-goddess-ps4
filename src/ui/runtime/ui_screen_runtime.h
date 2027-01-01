@@ -38,7 +38,9 @@ public:
 
     // Replaces the current screen. On failure the runtime keeps its previous
     // model and fills `error`.
+#if !defined(DG_TARGET_PS4) || !DG_TARGET_PS4
     bool load_synthetic(const std::string& json_text, std::string* error = nullptr);
+#endif
     bool load_extracted(WidgetCatalog& catalog, const std::string& asset_name,
                         const InstantiateOptions& options = {},
                         std::string* error = nullptr);

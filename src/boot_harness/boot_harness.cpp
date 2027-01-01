@@ -760,7 +760,12 @@ bool Harness::setup(std::string* error) {
         return false;
     }
 
+#if defined(DG_TARGET_PS4) && DG_TARGET_PS4
+    // PS4 has no in-memory boot save fixture.
+    use_persistence_ = true;
+#else
     use_persistence_ = !scenario_.options.memory_save || options_.use_persistence_boot_save;
+#endif
     save_mode_ = use_persistence_ ? "persistence" : "memory";
 
     gameplay::boot::BootSystemData seed;
@@ -791,6 +796,7 @@ bool Harness::setup(std::string* error) {
         }
         inner = std::make_shared<persistence::PersistenceBootSaveStore>(*persistence_);
     } else {
+#if !defined(DG_TARGET_PS4) || !DG_TARGET_PS4
         const bool any_seed =
             seed.has_played_boot_flow || seed.has_saved_language || seed.has_game_save;
         if (any_seed) {
@@ -798,6 +804,10 @@ bool Harness::setup(std::string* error) {
         } else {
             inner = std::make_shared<gameplay::boot::MemoryBootSaveStore>();
         }
+#else
+        *error = "PS4 boot harness requires the persistence boot save store";
+        return false;
+#endif
     }
     if (options_.fail_save) {
         store_ = std::make_shared<FailSaveStore>(inner);
@@ -2415,8 +2425,12 @@ BootHarnessResult run_boot_harness(const BootHarnessOptions& options) {
                        .lexically_normal()
                        .generic_string();
     }
+#if defined(DG_TARGET_PS4) && DG_TARGET_PS4
+    const bool use_persistence = true;
+#else
     const bool use_persistence =
         !selected.options.memory_save || options.use_persistence_boot_save;
+#endif
 
     if (options.fresh) {
         std::error_code ec;

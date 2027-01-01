@@ -1913,7 +1913,13 @@ BootSliceResult run_boot_slice(const BootSliceOptions& options) {
     const std::string cwd = current_cwd();
     const std::string repo_root =
         resolve_repo_root(options.repo_root.empty() ? std::string(".") : options.repo_root);
+#if defined(DG_TARGET_PS4) && DG_TARGET_PS4
+    // PS4: the real persistence save store is always used; the in-memory
+    // fixture is not compiled into the PS4 build.
+    const bool want_persistence = true;
+#else
     const bool want_persistence = options.write_outputs && options.use_persistence_save;
+#endif
     const std::string save_mode = want_persistence ? "persistence" : "memory";
     result.save_mode = save_mode;
 
@@ -1927,6 +1933,15 @@ BootSliceResult run_boot_slice(const BootSliceOptions& options) {
             save_dir = options.save_dir.empty() ? dg::platform::pathJoin(output_dir, "save")
                                                 : resolve_abs(options.save_dir, cwd);
         }
+    }
+    if (want_persistence && save_dir.empty()) {
+        // Persistence requested without output files (PS4 default flow): use
+        // the explicit save_dir when supplied, else the platform save root.
+        save_dir = options.save_dir.empty()
+                       ? dg::persistence::resolve_persistence_paths(
+                             dg::persistence::PersistencePathOptions{})
+                             .root
+                       : resolve_abs(options.save_dir, cwd);
     }
 
     auto finalize = [&]() {
@@ -2046,7 +2061,9 @@ BootSliceResult run_boot_slice(const BootSliceOptions& options) {
         // Real save directory (persistence) or deterministic memory store.
         std::shared_ptr<boot::BootSaveStore> save_store;
         std::shared_ptr<dg::persistence::PersistenceBootSaveStore> persistence_store;
+#if !defined(DG_TARGET_PS4) || !DG_TARGET_PS4
         std::shared_ptr<boot::MemoryBootSaveStore> memory_store;
+#endif
         dg::persistence::PersistencePaths paths;
         dg::persistence::PersistenceOptions popts;
         if (want_persistence) {
@@ -2064,8 +2081,13 @@ BootSliceResult run_boot_slice(const BootSliceOptions& options) {
                 std::make_shared<dg::persistence::PersistenceBootSaveStore>(paths, popts);
             save_store = persistence_store;
         } else {
+#if !defined(DG_TARGET_PS4) || !DG_TARGET_PS4
             memory_store = std::make_shared<boot::MemoryBootSaveStore>();
             save_store = memory_store;
+#else
+            result.error = "PS4 boot slice requires the persistence save store";
+            return;
+#endif
         }
 
         // Callbacks + UI snapshots from the extracted widget layouts.
@@ -2295,11 +2317,13 @@ BootSliceResult run_boot_slice(const BootSliceOptions& options) {
                           &result.settings_save_bytes, &result.settings_save_sha256,
                           "settings save");
         } else {
+#if !defined(DG_TARGET_PS4) || !DG_TARGET_PS4
             const boot::BootSystemData data = memory_store->stored_data();
             result.has_played_boot_flow = data.has_played_boot_flow;
             result.has_saved_language = data.has_saved_language;
             result.saved_language = data.language_code;
             result.has_game_save = data.has_game_save;
+#endif
         }
 
         result.assets = source->asset_infos();

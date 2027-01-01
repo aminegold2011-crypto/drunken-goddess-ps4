@@ -130,11 +130,14 @@ struct ScreenModel {
     bool empty() const { return nodes.empty(); }
 };
 
-// Synthetic screen format: schema "dgps4.ui_screen/1".
+#if !defined(DG_TARGET_PS4) || !DG_TARGET_PS4
+// Synthetic screen format: schema "dgps4.ui_screen/1". Host-only fixture path;
+// PS4 screens are instantiated from extracted WidgetCatalog layouts.
 // Returns true on success; on failure fills `error` and leaves `out` untouched.
 bool load_synthetic_screen(const std::string& json_text, ScreenModel* out, std::string* error);
 
 // Convenience overload for an already parsed DOM.
 bool build_synthetic_screen(const JsonValue& root, ScreenModel* out, std::string* error);
+#endif  // !DG_TARGET_PS4
 
 }  // namespace dg::ui

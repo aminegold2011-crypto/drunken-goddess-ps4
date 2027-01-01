@@ -252,6 +252,9 @@ public:
 
 // Deterministic in-memory adapters used for host tests, synthetic r01 runs and
 // as BootFlow defaults.  They are not game-data loaders or save-file codecs.
+// Host-only: compiled out of the PS4 build (PS4 boots require real converters
+// and persistence; a missing adapter surfaces BootErrorCode::MissingDependency).
+#if !defined(DG_TARGET_PS4) || !DG_TARGET_PS4
 class MemoryBootAssetSource final : public BootAssetSource {
 public:
     MemoryBootAssetSource() = default;
@@ -343,6 +346,7 @@ private:
     int play_calls_ = 0;
     int stop_calls_ = 0;
 };
+#endif  // !DG_TARGET_PS4
 
 // ---------------------------------------------------------------------------
 // Title menu and callbacks

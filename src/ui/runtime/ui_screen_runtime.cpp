@@ -96,6 +96,7 @@ void ScreenRuntime::recompute_view()
                                    viewport_w_, viewport_h_, scale_mode_);
 }
 
+#if !defined(DG_TARGET_PS4) || !DG_TARGET_PS4
 bool ScreenRuntime::load_synthetic(const std::string& json_text, std::string* error)
 {
     ScreenModel next;
@@ -107,6 +108,7 @@ bool ScreenRuntime::load_synthetic(const std::string& json_text, std::string* er
     recompute();
     return true;
 }
+#endif  // !DG_TARGET_PS4
 
 bool ScreenRuntime::load_extracted(WidgetCatalog& catalog, const std::string& asset_name,
                                    const InstantiateOptions& options, std::string* error)
