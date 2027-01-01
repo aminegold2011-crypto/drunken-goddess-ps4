@@ -851,6 +851,11 @@ struct SessionContext {
     void run_script(std::string_view script_id, bool async, ScriptDone on_complete = {},
                     const ScriptRunArgs& args = {}, ScriptDone on_aborted = {},
                     ScriptDone on_failed = {});
+    // fix12 F7 (agent-60): replay every new decoded StoryScriptRunner
+    // execution once into the session services (AchieveEnding/ShowEnding/
+    // HideEnding/FadeIn etc.). Non-decoded ScriptRunner doubles are a no-op.
+    // Idempotent across synchronous callbacks, pump() and nested run_script.
+    void apply_script_execution_effects();
 
     const bar::RulesCatalog& rules_catalog() const;
     const scoring::ScoringCatalog& scoring_catalog() const;

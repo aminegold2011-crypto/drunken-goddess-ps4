@@ -532,10 +532,12 @@ DG_TEST(r15_names_enums_and_state_factories) {
     DG_CHECK_EQ(std::string(event_type_name(session_events::kReroll)), std::string("Reroll"));
     DG_CHECK_EQ(std::string(event_type_name(session_events::kCoinFlipPressed)),
                 std::string("BustPlayer.CoinFlip.Pressed"));
-    // Cross-branch event-id uniqueness guard (a57 integration review): session
-    // events must not alias each other or the reused core menu events. 1022 is
-    // intentionally unused here (reserved for F5 kGameOverSkipGrowth), so the
-    // coin-flip press lives at 1023.
+    DG_CHECK_EQ(std::string(event_type_name(session_events::kGameOverSkipGrowth)),
+                std::string("GameOver.SkipGrowth"));
+    // Cross-branch event-id uniqueness guard (a57 integration review, extended
+    // by agent-56 after merging a13 r2 + a18 F5): session events must not alias
+    // each other or the reused core menu events. F5 kGameOverSkipGrowth holds
+    // 1022 and the a13 coin-flip press lives at 1023.
     {
         const dg::core::EventType ids[] = {
             session_events::kShuffleStart,
@@ -560,6 +562,7 @@ DG_TEST(r15_names_enums_and_state_factories) {
             session_events::kGameOverRetry,
             session_events::kGameOverTitle,
             session_events::kReroll,
+            session_events::kGameOverSkipGrowth,
             session_events::kCoinFlipPressed,
             session_events::kConfirm,
             session_events::kCancel,
@@ -572,6 +575,8 @@ DG_TEST(r15_names_enums_and_state_factories) {
                 DG_CHECK(ids[i] != ids[j]);
             }
         }
+        DG_CHECK_EQ(session_events::kGameOverSkipGrowth,
+                    static_cast<dg::core::EventType>(1022));
         DG_CHECK_EQ(session_events::kCoinFlipPressed,
                     static_cast<dg::core::EventType>(1023));
     }

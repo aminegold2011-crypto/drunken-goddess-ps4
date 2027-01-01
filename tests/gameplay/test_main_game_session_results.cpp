@@ -50,6 +50,13 @@ int trace_index(const SessionContext& ctx, std::string_view action,
     return -1;
 }
 
+// F5 (agent-18) test helper: index of the first trace row with action (and
+// optional detail substring), or -1.
+int find_trace(const SessionContext& ctx, std::string_view action,
+               std::string_view detail_sub = {}) {
+    return trace_index(ctx, action, {}, detail_sub);
+}
+
 }  // namespace
 
 DG_TEST(r15_reduce_alcohol_primary_and_secondary_flow) {
