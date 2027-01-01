@@ -52,10 +52,10 @@ PREFIX = "FLEET "
 LEASE_MINUTES = 480
 TASK_REPORT_MIN_BYTES = 900
 HELPER_REPORT_MIN_BYTES = 400
-# DG tasks keep a small core helper pool (extra DG review/verify helpers are
-# assigned explicitly by the phone dispenser); Taming absorbs the rest of the fleet.
-MAX_AUTO_HELPERS = 2
-TAMING_MAX_AUTO_HELPERS = 60
+# 2026-12-31 user directive: all 60 agents work the remaining DG slices (p93/p95)
+# plus the Taming follow-ups once p95 unlocks them; allow every idle agent to auto-join.
+MAX_AUTO_HELPERS = 60
+TAMING_MAX_AUTO_HELPERS = 0  # Taming paused 2026-12-30 per user directive; all 60 agents on DG remaining slices
 REQUIRED_REPORT_HEADINGS = ("## Summary", "## Changes", "## Verification")
 
 
@@ -342,6 +342,9 @@ def do_claim(cwd: Path, board, tid: str, agent: int, note: str = ""):
         if owner == agent:
             return True, "already-owner"
         return False, f"already claimed by agent-{owner}"
+    missing_deps = [d for d in (find_task(board["tasks"], tid).get("deps") or []) if d not in board["done"]]
+    if missing_deps:
+        return False, f"dependencies not done: {', '.join(missing_deps)}"
     payload = {
         "task": tid, "agent": agent, "role": "owner", "status": "claimed",
         "progress": 0, "note": note or "claimed", "help": "", "ts": now_utc(),
