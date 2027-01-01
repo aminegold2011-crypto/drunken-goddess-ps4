@@ -1,0 +1,588 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Drink",
+  "file": "Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Drink.uasset",
+  "asset_name": "WB_MainGame_Board_Drink",
+  "counts": {
+    "exports": 25,
+    "widgets": 9,
+    "widgets_reachable": 9,
+    "slot_exports": 8,
+    "widget_slots": 8,
+    "texts": 2,
+    "animations": 0,
+    "asset_refs": 4,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_MainGame_Board_Drink_C",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_MainGame_Board_Drink_C",
+    "class_export_index": 23,
+    "parent_class": "UserWidget",
+    "class_hierarchy": [
+      "WB_MainGame_Board_Drink_C",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 24,
+    "root_widget_export": "Overlay_Score",
+    "animation_names": [],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {
+      "Current DrinkData": "EB2EDEBB40288CBEEB30D88EAA7D41EE",
+      "Image_67": "AAAFCC2540FDECB43C7CBC8AC7E2765A",
+      "Name": "03984D994BA0F3E05BDFF58143CA76A4",
+      "Points": "F507F4014EA7024CFC85F580C605E271",
+      "TextBlock_Name": "BD0ABD5F4A0056B824007197C2CF3A96",
+      "TextBlock_Plus": "BB12AB1543D04058A59E8FA7473E160C"
+    },
+    "default_class_object_export": "Default__WB_MainGame_Board_Drink_C",
+    "default_class_object_export_index": 22,
+    "defaults": {
+      "UberGraphFrame": {},
+      "Current DrinkData": {
+        "name": "DA_Drink_0040",
+        "class": "BCS_DrinkDataAsset",
+        "path": "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0040.DA_Drink_0040",
+        "kind": "import"
+      },
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "uber_graph_function": {
+      "name": "ExecuteUbergraph_WB_MainGame_Board_Drink",
+      "class": "Function",
+      "path": "/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Drink.WB_MainGame_Board_Drink_C:ExecuteUbergraph_WB_MainGame_Board_Drink",
+      "kind": "export",
+      "export_index": 2
+    }
+  },
+  "root_widget": "Overlay_Score",
+  "widgets": [
+    {
+      "path": "Overlay_Score",
+      "name": "Overlay_Score",
+      "export_index": 10,
+      "class": "Overlay",
+      "class_hierarchy": [
+        "Overlay",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Overlay_Score/SizeBox_0"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "Overlay_Score/SizeBox_0",
+      "name": "SizeBox_0",
+      "export_index": 12,
+      "class": "SizeBox",
+      "class_hierarchy": [
+        "SizeBox",
+        "ContentWidget",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_Score",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_0",
+        "export_index": 11,
+        "class": "OverlaySlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "WidthOverride": 664.0,
+        "HeightOverride": 604.0,
+        "bOverride_WidthOverride": true,
+        "bOverride_HeightOverride": true
+      },
+      "children": [
+        "Overlay_Score/SizeBox_0/VerticalBox_28"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "Overlay_Score/SizeBox_0/VerticalBox_28",
+      "name": "VerticalBox_28",
+      "export_index": 18,
+      "class": "VerticalBox",
+      "class_hierarchy": [
+        "VerticalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_Score/SizeBox_0",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "SizeBoxSlot_0",
+        "export_index": 14,
+        "class": "SizeBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Overlay_Score/SizeBox_0/VerticalBox_28/SizeBox_1",
+        "Overlay_Score/SizeBox_0/VerticalBox_28/Image_Line0",
+        "Overlay_Score/SizeBox_0/VerticalBox_28/HorizontalBox_20"
+      ],
+      "children_count": 3
+    },
+    {
+      "path": "Overlay_Score/SizeBox_0/VerticalBox_28/SizeBox_1",
+      "name": "SizeBox_1",
+      "export_index": 13,
+      "class": "SizeBox",
+      "class_hierarchy": [
+        "SizeBox",
+        "ContentWidget",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_Score/SizeBox_0/VerticalBox_28",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_2",
+        "export_index": 19,
+        "class": "VerticalBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "WidthOverride": 440.0,
+        "HeightOverride": 440.0,
+        "bOverride_WidthOverride": true,
+        "bOverride_HeightOverride": true
+      },
+      "children": [
+        "Overlay_Score/SizeBox_0/VerticalBox_28/SizeBox_1/Image_67"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "Overlay_Score/SizeBox_0/VerticalBox_28/SizeBox_1/Image_67",
+      "name": "Image_67",
+      "export_index": 8,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_Score/SizeBox_0/VerticalBox_28/SizeBox_1",
+      "depth": 4,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "SizeBoxSlot_0",
+        "export_index": 15,
+        "class": "SizeBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "ImageType": "ESlateBrushImageType::FullColor",
+          "ImageSize": {
+            "x": 1500.0,
+            "y": 1500.0
+          },
+          "ResourceObject": {
+            "name": "T_BOTTLE_I_00_Hellmouth_010",
+            "class": "Texture2D",
+            "path": "/Game/Bacchus/Art/Prop/Drink/Texture/T_BOTTLE_I_00_Hellmouth_010.T_BOTTLE_I_00_Hellmouth_010",
+            "kind": "import"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Overlay_Score/SizeBox_0/VerticalBox_28/Image_Line0",
+      "name": "Image_Line0",
+      "export_index": 9,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_Score/SizeBox_0/VerticalBox_28",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_4",
+        "export_index": 20,
+        "class": "VerticalBoxSlot",
+        "order": 1,
+        "padding": {
+          "left": 5.0,
+          "top": 0.0,
+          "right": 5.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Angle": 180.0
+      },
+      "properties": {
+        "Brush": {
+          "ImageSize": {
+            "x": 308.0,
+            "y": 36.0
+          },
+          "ResourceObject": {
+            "name": "line_alcohol",
+            "class": "Texture2D",
+            "path": "/Game/Bacchus/Art/UI/MainGame/Board/line_alcohol.line_alcohol",
+            "kind": "import"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Overlay_Score/SizeBox_0/VerticalBox_28/HorizontalBox_20",
+      "name": "HorizontalBox_20",
+      "export_index": 5,
+      "class": "HorizontalBox",
+      "class_hierarchy": [
+        "HorizontalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_Score/SizeBox_0/VerticalBox_28",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_5",
+        "export_index": 21,
+        "class": "VerticalBoxSlot",
+        "order": 2,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Overlay_Score/SizeBox_0/VerticalBox_28/HorizontalBox_20/TextBlock_Name",
+        "Overlay_Score/SizeBox_0/VerticalBox_28/HorizontalBox_20/TextBlock_Plus"
+      ],
+      "children_count": 2
+    },
+    {
+      "path": "Overlay_Score/SizeBox_0/VerticalBox_28/HorizontalBox_20/TextBlock_Name",
+      "name": "TextBlock_Name",
+      "export_index": 16,
+      "class": "TextBlock",
+      "class_hierarchy": [
+        "TextBlock",
+        "TextLayoutWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_Score/SizeBox_0/VerticalBox_28/HorizontalBox_20",
+      "depth": 4,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_0",
+        "export_index": 6,
+        "class": "HorizontalBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": true,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "text": {
+        "history_type": "Base",
+        "flags": "0",
+        "text": "XXXXXXXX",
+        "key": "5F9D58154D197F45DC3F48B484DEC50B",
+        "namespace": "",
+        "source_string": "XXXXXXXX",
+        "localized_string": "XXXXXXXX"
+      },
+      "font": {
+        "FontObject": {
+          "name": "Font_Main",
+          "class": "Font",
+          "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+          "kind": "import"
+        },
+        "TypefaceFontName": "Main",
+        "Size": 63.0
+      },
+      "properties": {
+        "ColorAndOpacity": {
+          "SpecifiedColor": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 0.8308,
+            "a": 1.0,
+            "hex": "FFFFEB"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Overlay_Score/SizeBox_0/VerticalBox_28/HorizontalBox_20/TextBlock_Plus",
+      "name": "TextBlock_Plus",
+      "export_index": 17,
+      "class": "TextBlock",
+      "class_hierarchy": [
+        "TextBlock",
+        "TextLayoutWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_Score/SizeBox_0/VerticalBox_28/HorizontalBox_20",
+      "depth": 4,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_1",
+        "export_index": 7,
+        "class": "HorizontalBoxSlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": true,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "text": {
+        "history_type": "Base",
+        "flags": "0",
+        "text": "+5",
+        "key": "502643154C0D661AC4FF4893F9EE074C",
+        "namespace": "",
+        "source_string": "+5",
+        "localized_string": "+5"
+      },
+      "font": {
+        "FontObject": {
+          "name": "Font_Main",
+          "class": "Font",
+          "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+          "kind": "import"
+        },
+        "TypefaceFontName": "Main",
+        "Size": 67.5
+      },
+      "properties": {
+        "ColorAndOpacity": {
+          "SpecifiedColor": {
+            "r": 0.0,
+            "g": 1.0,
+            "b": 0.305,
+            "a": 1.0,
+            "hex": "00FF96"
+          }
+        },
+        "Justification": "ETextJustify::Center"
+      },
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [
+    {
+      "location": "widget:Overlay_Score/SizeBox_0/VerticalBox_28/HorizontalBox_20/TextBlock_Name.Text",
+      "history_type": "Base",
+      "flags": "0",
+      "text": "XXXXXXXX",
+      "key": "5F9D58154D197F45DC3F48B484DEC50B",
+      "namespace": "",
+      "source_string": "XXXXXXXX",
+      "localized_string": "XXXXXXXX"
+    },
+    {
+      "location": "widget:Overlay_Score/SizeBox_0/VerticalBox_28/HorizontalBox_20/TextBlock_Plus.Text",
+      "history_type": "Base",
+      "flags": "0",
+      "text": "+5",
+      "key": "502643154C0D661AC4FF4893F9EE074C",
+      "namespace": "",
+      "source_string": "+5",
+      "localized_string": "+5"
+    }
+  ],
+  "animations": [],
+  "asset_refs": [
+    {
+      "name": "T_BOTTLE_I_00_Hellmouth_010",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/Prop/Drink/Texture/T_BOTTLE_I_00_Hellmouth_010.T_BOTTLE_I_00_Hellmouth_010",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Overlay_Score/SizeBox_0/VerticalBox_28/SizeBox_1/Image_67.Brush.ResourceObject"
+      ]
+    },
+    {
+      "name": "line_alcohol",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/MainGame/Board/line_alcohol.line_alcohol",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Overlay_Score/SizeBox_0/VerticalBox_28/Image_Line0.Brush.ResourceObject"
+      ]
+    },
+    {
+      "name": "Font_Main",
+      "class": "Font",
+      "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Overlay_Score/SizeBox_0/VerticalBox_28/HorizontalBox_20/TextBlock_Name.Font.FontObject",
+        "widget:Overlay_Score/SizeBox_0/VerticalBox_28/HorizontalBox_20/TextBlock_Plus.Font.FontObject"
+      ]
+    },
+    {
+      "name": "DA_Drink_0040",
+      "class": "BCS_DrinkDataAsset",
+      "path": "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0040.DA_Drink_0040",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_MainGame_Board_Drink_C.Current DrinkData"
+      ]
+    }
+  ],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "bar_drink",
+    "groups": [
+      "bar_drink",
+      "main_hud"
+    ]
+  }
+}
