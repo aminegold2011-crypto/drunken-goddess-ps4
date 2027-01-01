@@ -217,7 +217,7 @@ const std::array<TransitionSpec, 42>& transition_specs() {
         {"T26", "BustBartender", "ChoiseSkillItem", StateIndex::BustBartender, StateIndex::ChoiseSkillItem, TransitionConfidence::Confirmed, "Bartender-bust (win) result flow", "Unconditional in observed ubergraph block; reward UI/coin handling also runs in this package", "GA_MainGameState_BustBartender ExecuteUbergraph K[28] @875 SendGameplayEventToAll(Bacchus.Event.Turn.End); K[30] @1088 GiveAbilityAndActivateOnceWithEventData(GA_MainGameState_ChoiseSkillItem_C); K[31] @1278 K2_EndAbility; K[155] @4546 RunScriptAsync", "GiveAbilityAndActivateOnceWithEventData (K[30])"},
         {"T27", "BustBoth", "Terminal (CS_Battle_Draw)", StateIndex::BustBoth, StateIndex::Count, TransitionConfidence::Confirmed, "Double bust result", "No successor state activation or TransitionToNextState observed in package", "GA_MainGameState_BustBoth ExecuteUbergraph K[4] @127 RunScriptAsync(CS_Battle_Draw); K[1] @10 K2_EndAbility", "CS_Battle_Draw export18 RestartMainGame 0x144df5ed0 -> EndGamePhase -> StartGamePhase 0x144df8240 -> GA_MainGameState_Start"},
         {"T28", "Ending_01", "WB_GameOver (UI)", StateIndex::Ending_01, StateIndex::Count, TransitionConfidence::Confirmed, "Ending screen choreography complete (after AchieveEnding)", "Ending ID formatted into Message text; Delay before AchieveEnding/To GameOver; WB_Ending_Kari also runs CS_Battle_GameOver", "WB_Ending_Kari (33 exprs): Create WB_GameOver_C + AddToPlayerScreen; RunScript(CS_Battle_GameOver); KismetTextLibrary:Format stringtable A277EB524F4944BE08AEC28EB59328A1; BCS_PlayerProgressSubsystem:AchieveEnding; vcall To GameOver | GA_MainGameState_Ending_01 K2_ActivateAbility -> ubergraph: Create(WB_Ending_Kari_C), SetIntPropertyByName Ending ID, SetTextPropertyByName Message, AddToPlayerScreen", "WB_Ending_Kari To GameOver"},
-        {"T29", "Ending trigger (unobserved)", "Ending_01 / Ending_02", StateIndex::Count, StateIndex::Count, TransitionConfidence::BlockedReclassified, "Reaching an ending (Ending ID 1 = 敗北/Defeat, Ending ID 2 = 通常勝利/Normal victory)", "No BlueprintGeneratedClass reference to GA_MainGameState_Ending_01_C / Ending_02_C was found in the 32 state/system packages or 5 flow-probe packages", "GA_MainGameState_Ending_01 CDO Ending ID=1 Ending Name=敗北 | GA_MainGameState_Ending_02 CDO Ending ID=2 Ending Name=通常勝利 (no functions) | Cross-package class reference scan over b05_state_probe_k.json + b05_flow_probe_k.json", "B-T29-BLUEPRINT-ENDING-TRIGGER: event-script AchieveEnding(1..11) + ShowEnding/HideEnding 0x144d86610/0x144d7f010; MainGameSession::enter_ending test hook only"},
+        {"T29", "Ending trigger (unobserved)", "Ending_01 / Ending_02", StateIndex::Count, StateIndex::Count, TransitionConfidence::BlockedReclassified, "Reaching an ending (Ending ID 1 = 敗北/Defeat, Ending ID 2 = 通常勝利/Normal victory)", "No BlueprintGeneratedClass reference to GA_MainGameState_Ending_01_C / Ending_02_C was found in the 32 state/system packages or 5 flow-probe packages", "GA_MainGameState_Ending_01 CDO Ending ID=1 Ending Name=敗北 | GA_MainGameState_Ending_02 CDO Ending ID=2 Ending Name=通常勝利 (no functions) | Cross-package class reference scan over b05_state_probe_k.json + b05_flow_probe_k.json", "B-T29-BLUEPRINT-ENDING-TRIGGER: event-script AchieveEnding(1..11) + ShowEnding/HideEnding 0x144d86610/0x144d7f010; legacy enter_ending hook removed in fix12d (tests/tools push ending states via enter_state)"},
         {"G01", "Boot.umap (BP_GameMode_Boot / BP_PlayerController_Boot)", "Title (WB_Title)", StateIndex::Count, StateIndex::Count, TransitionConfidence::Confirmed, "Boot level BeginPlay; language select finished; logo movie finished / WB_Boot.OnFinishFadeOut", "Game default map Boot.umap (127 ubergraph exprs)", "Boot.umap ExecuteUbergraph: Create WB_Boot/WB_Title + AddToPlayerScreen; BCS_AsyncAction_FirstLanguageSelect:ShowFirstLanguageSelectIfNeeded(WB_LanguageSelect, 10000) K[27]; WB_Boot.Play LogoMovie K[40]; Show Title K[88]; WB_Boot.OnFinishFadeOut delegate", "boot flow (dg_boot_sequence)"},
         {"G02", "Title (WB_Title)", "LV_Sandbox_MainGame", StateIndex::Count, StateIndex::Count, TransitionConfidence::Confirmed, "New Game confirmed and difficulty selected", "NewGame flow; existing save triggers overwrite confirm first", "WB_Title ExecuteUbergraph K[84] @2372 DoesSaveDataExist; K[85]/K[86] @2428 OpenConfirmDialog(WB_Setting_Confirm_C, NewGame); K[88] @2475 OpenDifficultySelect(WB_DifficultySelect_C); K[297]/K[299] confirm request NewGame -> OpenDifficultySelect; K[311] @8215 StartNewGameWithDifficulty; K[61] @1935 OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, \"From=NewGame?\")", "r11 title flow (BootFlow)"},
         {"G03", "Title (WB_Title)", "LV_Sandbox_MainGame", StateIndex::Count, StateIndex::Count, TransitionConfidence::Confirmed, "Continue selected with existing save", "Button_Continue enabled iff DoesSaveDataExist; challenge save opens WB_ChoiseSimple challenge choice", "WB_Title ExecuteUbergraph K[144] @3968 PrepareNormalContinueFromTitle (K[143] @3938 GetGameInstanceSubsystem(BCS_PlayerProgressSubsystem)); K[70] @2120 OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, \"From=Continue?\") | K[157] @4306 PrepareChallengeContinueFromTitle (K[156] @4276 GetGameInstanceSubsystem); K[170] @4695 OpenChoiceDialog(WB_ChoiseSimple_C, ChallengeChoice); K[168] @4572 GetChallengeContinueLabel; K[169] @4622 challenge choice array = GetChallengeContinueLabel + SYS_05BTN_TTL_000; K[277] @7583 SetIsEnabled(Button_Continue, DoesSaveDataExist)", "r11 title flow (BootFlow)"},
@@ -2823,14 +2823,43 @@ EventResult handle_wb_gameover_navigation(StateMachine& sm, SessionContext& ctx,
         ctx.presentation->start_camera_fade(layout.fade_out_delay_seconds);
     }
     if (retry) {
-        // WB_GameOver On Retry: fade + 0.6s Delay -> ResetProgressForNewGame ->
-        // AsyncSaveData -> GetRetryOpenLevelOptions -> OpenLevelBySoftObjectPtr.
+        // WB_GameOver On Retry @3956: FadeOut anim (0.5 s) -> @4276
+        // WB_Choise.Fade Out() -> @4312 Delay(0.6) -> entry 1222
+        // ResetProgressForNewGame @1252 -> AsyncSaveData @1324 ->
+        // bStartNewGame = Not(bChallengeChoiceOnly) @1396/1425 ->
+        // GetRetryOpenLevelOptions @1466 -> OpenLevelBySoftObjectPtr @1494.
         ctx.record("gameover_retry", trace_state, sm.tick_index(),
                    "On Retry WB_Choise right button fade_out_delay=" +
-                       std::to_string(layout.fade_out_delay_seconds));
+                       std::to_string(layout.fade_out_delay_seconds) +
+                       " fade_out_choice=" +
+                       std::to_string(layout.fade_out_choice_seconds) +
+                       " K@3956 FadeOut K@4276 WB_Choise.FadeOut K@4312 Delay");
         ctx.progress->reset_progress_for_new_game();
         ctx.record("reset_progress_for_new_game", trace_state, sm.tick_index(),
                    "K[40] @1252 lp=" + std::to_string(ctx.progress->get_lp()));
+        if (ctx.retry_state && ctx.retry_state->engaged) {
+            // fix12 agent-6: recovered ResetProgressForNewGame 0x144e106f0
+            // retry transition (+1b0/+1b4/+1b6/+1c8 -> +1b5/+1b7/+1d4),
+            // then project the subsystem bytes read by
+            // GetRetryOpenLevelOptions into the SessionContext mirrors.
+            // Shared by GameOverState and the WB_Ending_Kari Ending_01/02
+            // paths now that all three delegate here (fix12d agent-48 rebase).
+            RetrySaveState& rs = *ctx.retry_state;
+            rs.challenge_flag_3f0 =
+                ctx.challenge_choice_only ? 1 : ctx.retry_challenge_flag_3f0;
+            rs.demo_build = ctx.retry_demo_build;
+            const RetryResetResult retry_reset = rs.reset_progress_for_new_game();
+            ctx.retry_continue_flag_1b7 = rs.byte_1b7;
+            ctx.retry_block_flag_1d4 = rs.byte_1d4;
+            ctx.retry_block_flag_1b5 = rs.byte_1b5;
+            ctx.record("retry_reset_state", trace_state, sm.tick_index(),
+                       std::string("ResetProgressForNewGame 0x144e106f0 branch=") +
+                           retry_reset_branch_name(retry_reset.branch) +
+                           " returned=" + bool_text(retry_reset.returned_true) +
+                           " continue_1b7=" + bool_text(rs.byte_1b7) +
+                           " block_1d4=" + bool_text(rs.byte_1d4) +
+                           " block_1b5=" + bool_text(rs.byte_1b5));
+        }
         ctx.progress->async_save_data();
         ctx.record("async_save_data", trace_state, sm.tick_index(),
                    "K[42] @1324 AsyncSaveData");
@@ -2858,10 +2887,15 @@ EventResult handle_wb_gameover_navigation(StateMachine& sm, SessionContext& ctx,
         ctx.pending_script_effects.clear();
         sm.request_clear();
     } else {
-        // WB_GameOver On Title: fade + 0.6s Delay -> OpenLevelBySoftObjectPtr(Boot, "From=Menu?").
+        // WB_GameOver On Title @4116: FadeOut anim (0.5 s) -> @1710
+        // WB_Choise.Fade Out() -> @1746 Delay(0.6) -> entry 1594
+        // OpenLevelBySoftObjectPtr(Boot, "From=Menu?") (no reset/save).
         ctx.record("gameover_title", trace_state, sm.tick_index(),
                    "On Title WB_Choise left button fade_out_delay=" +
-                       std::to_string(layout.fade_out_delay_seconds));
+                       std::to_string(layout.fade_out_delay_seconds) +
+                       " fade_out_choice=" +
+                       std::to_string(layout.fade_out_choice_seconds) +
+                       " K@4116 FadeOut K@1710 WB_Choise.FadeOut K@1746 Delay");
         ctx.record("transition", trace_state, sm.tick_index(),
                    "to=Boot G11 options=" + std::string(layout.title_option));
         if (ctx.navigation) {
@@ -2988,92 +3022,7 @@ protected:
             // buttons.
             return EventResult::PassThrough;
         }
-        const scoring::ResultScreenLayout layout =
-            scoring::result_screen_layout(ctx.challenge_choice_only);
-        const double choice_fade = layout.fade_out_choice_seconds;
-        const double delay_seconds = layout.fade_out_delay_seconds;
-        if (ctx.presentation) {
-            ctx.presentation->start_camera_fade(delay_seconds);
-        }
-        if (retry) {
-            // WB_GameOver On Retry @3956: FadeOut anim (0.5 s) -> @4276
-            // WB_Choise.Fade Out() -> @4312 Delay(0.6) -> entry 1222
-            // ResetProgressForNewGame @1252 -> AsyncSaveData @1324 ->
-            // bStartNewGame = Not(bChallengeChoiceOnly) @1396/1425 ->
-            // GetRetryOpenLevelOptions @1466 -> OpenLevelBySoftObjectPtr @1494.
-            ctx.record("gameover_retry", name(), sm.tick_index(),
-                       "On Retry WB_Choise right button fade_out_delay=" +
-                           std::to_string(delay_seconds) +
-                           " fade_out_choice=" + std::to_string(choice_fade) +
-                           " K@3956 FadeOut K@4276 WB_Choise.FadeOut K@4312 Delay");
-            ctx.progress->reset_progress_for_new_game();
-            ctx.record("reset_progress_for_new_game", name(), sm.tick_index(),
-                       "K[40] @1252 lp=" + std::to_string(ctx.progress->get_lp()));
-            if (ctx.retry_state && ctx.retry_state->engaged) {
-                // fix12 agent-6: recovered ResetProgressForNewGame 0x144e106f0
-                // retry transition (+1b0/+1b4/+1b6/+1c8 -> +1b5/+1b7/+1d4),
-                // then project the subsystem bytes read by
-                // GetRetryOpenLevelOptions into the SessionContext mirrors.
-                RetrySaveState& rs = *ctx.retry_state;
-                rs.challenge_flag_3f0 =
-                    ctx.challenge_choice_only ? 1 : ctx.retry_challenge_flag_3f0;
-                rs.demo_build = ctx.retry_demo_build;
-                const RetryResetResult retry_reset =
-                    rs.reset_progress_for_new_game();
-                ctx.retry_continue_flag_1b7 = rs.byte_1b7;
-                ctx.retry_block_flag_1d4 = rs.byte_1d4;
-                ctx.retry_block_flag_1b5 = rs.byte_1b5;
-                ctx.record("retry_reset_state", name(), sm.tick_index(),
-                           std::string("ResetProgressForNewGame 0x144e106f0 branch=") +
-                               retry_reset_branch_name(retry_reset.branch) +
-                               " returned=" + bool_text(retry_reset.returned_true) +
-                               " continue_1b7=" + bool_text(rs.byte_1b7) +
-                               " block_1d4=" + bool_text(rs.byte_1d4) +
-                               " block_1b5=" + bool_text(rs.byte_1b5));
-            }
-            ctx.progress->async_save_data();
-            ctx.record("async_save_data", name(), sm.tick_index(), "K[42] @1324 AsyncSaveData");
-            // K[44] Not_PreBool(bChallengeChoiceOnly) -> K[45] set bStartNewGame.
-            const bool start_new_game = !ctx.challenge_choice_only;
-            ctx.progress->set_b_start_new_game(start_new_game);
-            ctx.record("set_b_start_new_game", name(), sm.tick_index(),
-                       "value=" + bool_text(start_new_game) +
-                           " K[44]-K[45] Not_PreBool(bChallengeChoiceOnly)");
-            std::string options;
-            if (ctx.policies.retry_open_level_options) {
-                options = ctx.policies.retry_open_level_options(ctx);
-            }
-            ctx.record("transition", name(), sm.tick_index(),
-                       "to=LV_Sandbox_MainGame G10 options=" +
-                           (options.empty() ? std::string("<empty>") : options));
-            if (ctx.navigation) {
-                ctx.navigation->open_level_by_soft_object_ptr(layout.retry_map, true, options);
-            }
-            ctx.level_exited = true;
-            // Level change destroys WB_Ending/WB_GameOver: drop this run's
-            // queued decoded ending effects (CS_Battle_GameOver HideEnding).
-            ctx.pending_script_effects.clear();
-            sm.request_clear();
-        } else {
-            // WB_GameOver On Title @4116: FadeOut anim (0.5 s) -> @1710
-            // WB_Choise.Fade Out() -> @1746 Delay(0.6) -> entry 1594
-            // OpenLevelBySoftObjectPtr(Boot, "From=Menu?") (no reset/save).
-            ctx.record("gameover_title", name(), sm.tick_index(),
-                       "On Title WB_Choise left button fade_out_delay=" +
-                           std::to_string(delay_seconds) +
-                           " fade_out_choice=" + std::to_string(choice_fade) +
-                           " K@4116 FadeOut K@1710 WB_Choise.FadeOut K@1746 Delay");
-            ctx.record("transition", name(), sm.tick_index(),
-                       "to=Boot G11 options=" + std::string(layout.title_option));
-            if (ctx.navigation) {
-                ctx.navigation->open_level_by_soft_object_ptr(layout.title_map, true,
-                                                              layout.title_option);
-            }
-            ctx.level_exited = true;
-            ctx.pending_script_effects.clear();
-            sm.request_clear();
-        }
-        return EventResult::Consumed;
+        return handle_wb_gameover_navigation(sm, ctx, name(), event);
     }
 
 private:
@@ -3667,23 +3616,6 @@ void MainGameSession::install(dg::core::StateMachine& machine) {
     context_->start_game_phase_started = true;
     context_->awaiting_start_game_phase = false;
     machine.request_push(make_state_impl(StateIndex::Start, context_));
-    installed_ = true;
-}
-
-void MainGameSession::enter_ending(dg::core::StateMachine& machine, int ending_id) {
-    StateIndex index = StateIndex::Ending;
-    if (ending_id == 1) {
-        index = StateIndex::Ending_01;
-    } else if (ending_id == 2) {
-        index = StateIndex::Ending_02;
-    }
-    context_->current_tick = machine.tick_index();
-    context_->record("ending_trigger", "Ending",
-                     machine.tick_index(),
-                     "ending_id=" + std::to_string(ending_id) + " -> " + state_id(index) +
-                         " T29 blocked_reclassified (B-T29-BLUEPRINT-ENDING-TRIGGER; "
-                         "AchieveEnding/ShowEnding/HideEnding Q8; blueprint trigger unobserved)");
-    machine.request_push(make_state_impl(index, context_));
     installed_ = true;
 }
 

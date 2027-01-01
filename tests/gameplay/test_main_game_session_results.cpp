@@ -1740,9 +1740,11 @@ DG_TEST(r15_ending_family_flows) {
         // GA_MainGameState_GameOver transition (no T28 "to=GameOver" row, no
         // GameOver enter/growth_transition, no second CS_Battle_GameOver).
         Rig rig;
-        rig.session.enter_ending(rig.machine, 1);
-        DG_CHECK(trace_has(rig.ctx(), "ending_trigger", "Ending",
-                           "ending_id=1 -> Ending_01 T29 blocked_reclassified"));
+        rig.session.enter_state(rig.machine, StateIndex::Ending_01);
+        // fix12d requirement (4): the legacy T29 enter_ending hook is removed;
+        // entering the ending state does not emit an ending_trigger/T29 row.
+        DG_CHECK(!trace_has(rig.ctx(), "ending_trigger", "Ending",
+                            "T29 blocked_reclassified"));
         rig.step();
         const SessionContext& ctx = rig.ctx();
         DG_CHECK_EQ(top_name(rig), std::string("Ending_01"));
@@ -1799,7 +1801,7 @@ DG_TEST(r15_ending_family_flows) {
         // Ending_02 is CDO-only (Q2): same widget family, Ending ID 2,
         // message falls back to "Ending ID 2", no GameOver transition either.
         Rig rig;
-        rig.session.enter_ending(rig.machine, 2);
+        rig.session.enter_state(rig.machine, StateIndex::Ending_02);
         rig.step();
         const SessionContext& ctx = rig.ctx();
         DG_CHECK_EQ(top_name(rig), std::string("Ending_02"));
@@ -1839,7 +1841,7 @@ DG_TEST(r15_ending_family_flows) {
     {
         // Unknown ending id -> Ending template, no successor (terminal).
         Rig rig;
-        rig.session.enter_ending(rig.machine, 99);
+        rig.session.enter_state(rig.machine, StateIndex::Ending);
         rig.step();
         const SessionContext& ctx = rig.ctx();
         DG_CHECK_EQ(top_name(rig), std::string("Ending"));
@@ -1848,8 +1850,7 @@ DG_TEST(r15_ending_family_flows) {
         DG_CHECK_EQ(ctx.last_ending_id, -1);
         DG_CHECK(ctx.ending_message.empty());
         DG_CHECK(rig.progress->achieved_endings().empty());
-        DG_CHECK(trace_has(ctx, "ending_trigger", "Ending",
-                           "ending_id=99 -> Ending T29 blocked_reclassified"));
+        DG_CHECK(!trace_has(ctx, "ending_trigger", "Ending"));
         DG_CHECK(trace_has(ctx, "enter", "Ending"));
         DG_CHECK(trace_has(ctx, "ending_template", "Ending",
                            "Ending ID=-1 GetDisplayText formats Name/ID; "
@@ -2489,7 +2490,7 @@ DG_TEST(fix12_f7_ending_wb_gameover_retry_title_navigation) {
         rig.progress->set_lp(1);
         rig.progress->set_run_alcohol_consumed(4);
         DG_CHECK(rig.progress->mark_fam_won());
-        rig.session.enter_ending(rig.machine, 1);
+        rig.session.enter_state(rig.machine, StateIndex::Ending_01);
         rig.step();
         DG_CHECK_EQ(top_name(rig), std::string("Ending_01"));
         DG_CHECK_EQ(rig.progress->save_count(), 0);
@@ -2556,7 +2557,7 @@ DG_TEST(fix12_f7_ending_wb_gameover_retry_title_navigation) {
         Rig rig;
         rig.progress->set_lp(1);
         DG_CHECK(rig.progress->mark_fam_won());
-        rig.session.enter_ending(rig.machine, 1);
+        rig.session.enter_state(rig.machine, StateIndex::Ending_01);
         rig.step();
         rig.push(session_events::kGameOverTitle);
         rig.step();
@@ -2612,7 +2613,7 @@ DG_TEST(fix12_f7_ending_wb_gameover_retry_title_navigation) {
         // must route the same widget events.
         Rig rig;
         DG_CHECK(rig.progress->mark_fam_won());
-        rig.session.enter_ending(rig.machine, 2);
+        rig.session.enter_state(rig.machine, StateIndex::Ending_02);
         rig.step();
         DG_CHECK_EQ(top_name(rig), std::string("Ending_02"));
         rig.push(session_events::kGameOverRetry);
