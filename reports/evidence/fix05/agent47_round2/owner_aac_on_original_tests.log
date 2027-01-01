@@ -1,0 +1,116 @@
+[ OK ] ps4_timing
+[ OK ] ps4_frame_pacer_30fps
+[ OK ] ps4_frame_pacer_24fps_cadence
+[ OK ] ps4_frame_pacer_drops_and_late
+[ OK ] ps4_frame_pacer_seek_pause_config
+[ OK ] ps4_audio_clock_config_basics
+[ OK ] ps4_audio_clock_underrun_repayment
+[ OK ] ps4_videoout_layout_packing
+[ OK ] ps4_videoout_basic_and_hold
+[ OK ] ps4_videoout_validation
+[ OK ] ps4_videoout_open_validation_cleanup
+[ OK ] ps4_videoout_fail_closed
+[ OK ] ps4_videoout_queue_bound_polling
+ps4_aac_decoder_contract: FDK-AAC wrapper compiles in; open/close/error paths OK
+[ OK ] ps4_aac_decoder_contract
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_EVENT_010_090.mp4 aac-lc 48000/2 aus=52 dur_frames=52000 delay=1024 edit=0 peak=0 rms=0 hash64=65f1b509c0659983 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_EVENT_030_030.mp4 aac-lc 48000/2 aus=111 dur_frames=112000 delay=1024 edit=0 peak=0 rms=0 hash64=a2d00c698de50b83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_CORRIDO.mp4 aac-lc 48000/2 aus=187 dur_frames=190400 delay=1024 edit=0 peak=0 rms=0 hash64=381b06d6c13f7783 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_DOOR_OPEN.mp4 aac-lc 48000/2 aus=142 dur_frames=144000 delay=1024 edit=0 peak=0 rms=0 hash64=e633c42b64707b83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_PAINFUL.mp4 aac-lc 48000/2 aus=472 dur_frames=481600 delay=1024 edit=0 peak=0 rms=0 hash64=9ce90af911dabf83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_PUKEY.mp4 aac-lc 48000/2 aus=111 dur_frames=112000 delay=1024 edit=0 peak=0 rms=0 hash64=a2d00c698de50b83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_PUKEY_CORRIDO.mp4 aac-lc 48000/2 aus=111 dur_frames=112000 delay=1024 edit=0 peak=0 rms=0 hash64=a2d00c698de50b83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_TITLE.mp4 aac-lc 48000/2 aus=178 dur_frames=180800 delay=1024 edit=0 peak=0 rms=0 hash64=e4f35092e0626f83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_TOILET_STAIRS.mp4 aac-lc 48000/2 aus=219 dur_frames=222400 delay=1024 edit=0 peak=0 rms=0 hash64=b5ab8140f38ae783 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_TOILET_STAIRS_DEATH.mp4 aac-lc 48000/2 aus=423 dur_frames=432000 delay=1024 edit=0 peak=0 rms=0 hash64=408cad44ae576b83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_SPECIALART_000.mp4 aac-lc 48000/2 aus=283 dur_frames=288000 delay=1024 edit=0 peak=0 rms=0 hash64=29f3e04d7803f383 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_SPECIALART_010.mp4 aac-lc 48000/2 aus=472 dur_frames=482000 delay=1024 edit=0 peak=0 rms=0 hash64=113072e567ceca83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_SPECIALART_020.mp4 aac-lc 48000/2 aus=472 dur_frames=482000 delay=1024 edit=0 peak=0 rms=0 hash64=113072e567ceca83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_SPECIALART_030.mp4 aac-lc 48000/2 aus=283 dur_frames=288000 delay=1024 edit=0 peak=0 rms=0 hash64=29f3e04d7803f383 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_01/T_FAM_STANDBY_A_TYPEA_01.mp4 aac-lc 48000/2 aus=95 dur_frames=96000 delay=1024 edit=0 peak=0 rms=0 hash64=f220a17d2cbf5383 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_02/T_FAM_STANDBY_A_TYPEA_02.mp4 aac-lc 48000/2 aus=95 dur_frames=96000 delay=1024 edit=0 peak=0 rms=0 hash64=f220a17d2cbf5383 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_03/T_FAM_STANDBY_A_TYPEA_03.mp4 aac-lc 48000/2 aus=95 dur_frames=96000 delay=1024 edit=0 peak=0 rms=0 hash64=f220a17d2cbf5383 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_04/T_FAM_STANDBY_A_TYPEA_04.mp4 aac-lc 48000/2 aus=95 dur_frames=96000 delay=1024 edit=0 peak=0 rms=0 hash64=f220a17d2cbf5383 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_05/T_FAM_STANDBY_A_TYPEA_05.mp4 aac-lc 48000/2 aus=95 dur_frames=96000 delay=1024 edit=0 peak=0 rms=0 hash64=f220a17d2cbf5383 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_06/T_FAM_STANDBY_A_TYPEA_06.mp4 aac-lc 48000/2 aus=95 dur_frames=96000 delay=1024 edit=0 peak=0 rms=0 hash64=f220a17d2cbf5383 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_07/T_FAM_STANDBY_A_TYPEA_07.mp4 aac-lc 48000/2 aus=95 dur_frames=96000 delay=1024 edit=0 peak=0 rms=0 hash64=f220a17d2cbf5383 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_08/T_FAM_STANDBY_A_TYPEA_08.mp4 aac-lc 48000/2 aus=95 dur_frames=96000 delay=1024 edit=0 peak=0 rms=0 hash64=f220a17d2cbf5383 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_09/T_FAM_STANDBY_A_TYPEA_09.mp4 aac-lc 48000/2 aus=95 dur_frames=96000 delay=1024 edit=0 peak=0 rms=0 hash64=f220a17d2cbf5383 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_10/T_FAM_STANDBY_A_TYPEA_10.mp4 aac-lc 48000/2 aus=95 dur_frames=96000 delay=1024 edit=0 peak=0 rms=0 hash64=f220a17d2cbf5383 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_11/T_FAM_STANDBY_A_TYPEA_11.mp4 aac-lc 48000/2 aus=95 dur_frames=96000 delay=1024 edit=0 peak=0 rms=0 hash64=f220a17d2cbf5383 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_12/T_FAM_STANDBY_A_TYPEA_12.mp4 aac-lc 48000/2 aus=95 dur_frames=96000 delay=1024 edit=0 peak=0 rms=0 hash64=f220a17d2cbf5383 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_13/T_FAM_STANDBY_A_TYPEA_13.mp4 aac-lc 48000/2 aus=95 dur_frames=96000 delay=1024 edit=0 peak=0 rms=0 hash64=f220a17d2cbf5383 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_14/T_FAM_STANDBY_A_TYPEA_14.mp4 aac-lc 48000/2 aus=95 dur_frames=96000 delay=1024 edit=0 peak=0 rms=0 hash64=f220a17d2cbf5383 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_15/T_FAM_STANDBY_A_TYPEA_15.mp4 aac-lc 48000/2 aus=95 dur_frames=96000 delay=1024 edit=0 peak=0 rms=0 hash64=f220a17d2cbf5383 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_CLOSED/T_FAM_STANDBY_A_TYPEA_CLOSE.mp4 aac-lc 48000/2 aus=5 dur_frames=4000 delay=1024 edit=0 peak=0 rms=0 hash64=f557777c2d247183 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_MABATAKI/T_FAM_STANDBY_A_TYPEA_MABATAKI.mp4 aac-lc 48000/2 aus=95 dur_frames=96000 delay=1024 edit=0 peak=0 rms=0 hash64=f220a17d2cbf5383 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_BOW_A.mp4 aac-lc 48000/2 aus=68 dur_frames=68000 delay=1024 edit=0 peak=0 rms=0 hash64=3367c6c1fefb5183 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_CHEERS_A_TYPEA.mp4 aac-lc 48000/2 aus=48 dur_frames=48000 delay=1024 edit=0 peak=0 rms=0 hash64=f36cbe2231ce2b83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_CHEERS_A_TYPEA_Still.mp4 aac-lc 48000/2 aus=13 dur_frames=12000 delay=1024 edit=0 peak=0 rms=0 hash64=95e7975ad1774d83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_CHEERS_A_TYPEB.mp4 aac-lc 48000/2 aus=62 dur_frames=62000 delay=1024 edit=0 peak=0 rms=0 hash64=84a396605038ac83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_CHEERS_A_TYPEC_01.mp4 aac-lc 48000/2 aus=62 dur_frames=62000 delay=1024 edit=0 peak=0 rms=0 hash64=84a396605038ac83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_CHEERS_A_TYPEC_02.mp4 aac-lc 48000/2 aus=162 dur_frames=164000 delay=1024 edit=0 peak=0 rms=0 hash64=e4a6c666843da183 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_DRINK_A_KEY.mp4 aac-lc 48000/2 aus=136 dur_frames=138000 delay=1024 edit=0 peak=0 rms=0 hash64=05f44dda10a7d683 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_DRINK_A_TYPEA_01.mp4 aac-lc 48000/2 aus=156 dur_frames=158000 delay=1024 edit=0 peak=0 rms=0 hash64=ffd65c614e4afc83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_DRINK_A_TYPEA_02.mp4 aac-lc 48000/2 aus=169 dur_frames=172000 delay=1024 edit=0 peak=0 rms=0 hash64=761e07814a507d83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_DRINK_A_TYPEC_01.mp4 aac-lc 48000/2 aus=166 dur_frames=168000 delay=1024 edit=0 peak=0 rms=0 hash64=b5e991a2d7110f83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_DRINK_A_TYPEC_02.mp4 aac-lc 48000/2 aus=205 dur_frames=208000 delay=1024 edit=0 peak=0 rms=0 hash64=1d7f1f9b62875b83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_DRINK_B_TYPEA_01.mp4 aac-lc 48000/2 aus=125 dur_frames=126000 delay=1024 edit=0 peak=0 rms=0 hash64=df79cc9933ef8c83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_DRINK_B_TYPEA_02.mp4 aac-lc 48000/2 aus=138 dur_frames=140000 delay=1024 edit=0 peak=0 rms=0 hash64=cf2d5e06fc250d83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_PUKE_A_03.mp4 aac-lc 48000/2 aus=48 dur_frames=48000 delay=1024 edit=0 peak=0 rms=0 hash64=f36cbe2231ce2b83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_PUKE_A_04.mp4 aac-lc 48000/2 aus=234 dur_frames=238000 delay=1024 edit=0 peak=0 rms=0 hash64=1f735b99e64f9483 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_PUKE_A_05.mp4 aac-lc 48000/2 aus=48 dur_frames=48000 delay=1024 edit=0 peak=0 rms=0 hash64=f36cbe2231ce2b83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_PUKE_A_06.mp4 aac-lc 48000/2 aus=259 dur_frames=264000 delay=1024 edit=0 peak=0 rms=0 hash64=71c3f962b9735f83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_RESULT_A_TYPEA_02.mp4 aac-lc 48000/2 aus=27 dur_frames=26000 delay=1024 edit=0 peak=0 rms=0 hash64=6c0af384e597ce83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_RESULT_A_TYPEB_02.mp4 aac-lc 48000/2 aus=27 dur_frames=26000 delay=1024 edit=0 peak=0 rms=0 hash64=6c0af384e597ce83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_RESULT_A_TYPEC.mp4 aac-lc 48000/2 aus=46 dur_frames=46000 delay=1024 edit=0 peak=0 rms=0 hash64=3fca1e35482af483 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_RULE_CUTIN.mp4 no-audio-track OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_SHUFFLE_A_TYPEB.mp4 aac-lc 48000/2 aus=46 dur_frames=46000 delay=1024 edit=0 peak=0 rms=0 hash64=3fca1e35482af483 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEB.mp4 aac-lc 48000/2 aus=48 dur_frames=48000 delay=1024 edit=0 peak=0 rms=0 hash64=f36cbe2231ce2b83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEB_02.mp4 aac-lc 48000/2 aus=25 dur_frames=24000 delay=1024 edit=0 peak=0 rms=0 hash64=266b3312cb1d9783 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEC_01.mp4 aac-lc 48000/2 aus=13 dur_frames=12000 delay=1024 edit=0 peak=0 rms=0 hash64=95e7975ad1774d83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEC_03.mp4 aac-lc 48000/2 aus=13 dur_frames=12000 delay=1024 edit=0 peak=0 rms=0 hash64=95e7975ad1774d83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEC_04.mp4 aac-lc 48000/2 aus=93 dur_frames=94000 delay=1024 edit=0 peak=0 rms=0 hash64=02892a3e34941c83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEC_05.mp4 aac-lc 48000/2 aus=48 dur_frames=48000 delay=1024 edit=0 peak=0 rms=0 hash64=f36cbe2231ce2b83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEC_06.mp4 aac-lc 48000/2 aus=39 dur_frames=38000 delay=1024 edit=0 peak=0 rms=0 hash64=50fffdff9eac1883 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEC_07.mp4 aac-lc 48000/2 aus=48 dur_frames=48000 delay=1024 edit=0 peak=0 rms=0 hash64=f36cbe2231ce2b83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_SUGGEST_A_TYPEA.mp4 aac-lc 48000/2 aus=29 dur_frames=28000 delay=1024 edit=0 peak=0 rms=0 hash64=061f0f75ff2d0583 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_SUGGEST_A_TYPEB.mp4 aac-lc 48000/2 aus=29 dur_frames=28000 delay=1024 edit=0 peak=0 rms=0 hash64=061f0f75ff2d0583 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_SUGGEST_A_TYPEC.mp4 aac-lc 48000/2 aus=29 dur_frames=28000 delay=1024 edit=0 peak=0 rms=0 hash64=061f0f75ff2d0583 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_WIN_A_TYPEB.mp4 aac-lc 48000/2 aus=25 dur_frames=24000 delay=1024 edit=0 peak=0 rms=0 hash64=266b3312cb1d9783 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_YES_A_TYPEA.mp4 aac-lc 48000/2 aus=17 dur_frames=16000 delay=1024 edit=0 peak=0 rms=0 hash64=f75309bcac42bb83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_YES_A_TYPEB.mp4 aac-lc 48000/2 aus=17 dur_frames=16000 delay=1024 edit=0 peak=0 rms=0 hash64=f75309bcac42bb83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_YES_A_TYPEC.mp4 aac-lc 48000/2 aus=17 dur_frames=16000 delay=1024 edit=0 peak=0 rms=0 hash64=f75309bcac42bb83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/T_PRERENDER_OP_EN.mp4 aac-lc 48000/2 aus=1902 dur_frames=1946000 delay=1024 edit=0 peak=32768 rms=13462 hash64=e744a402548cecd6 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/T_PRERENDER_OP_JP.mp4 aac-lc 48000/2 aus=1902 dur_frames=1946000 delay=1024 edit=0 peak=32768 rms=13462 hash64=e744a402548cecd6 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/T_PRERENDER_OP_SC.mp4 aac-lc 48000/2 aus=1902 dur_frames=1946000 delay=1024 edit=0 peak=32768 rms=13462 hash64=e744a402548cecd6 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_BELL_A.mp4 aac-lc 48000/2 aus=160 dur_frames=162000 delay=1024 edit=0 peak=0 rms=0 hash64=d41379a8717c6a83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_BLOODVOMIT_A.mp4 aac-lc 48000/2 aus=136 dur_frames=138000 delay=1024 edit=0 peak=0 rms=0 hash64=05f44dda10a7d683 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_COINTOSS_A_01.mp4 aac-lc 48000/2 aus=60 dur_frames=60000 delay=1024 edit=0 peak=0 rms=0 hash64=2932b0aceed87583 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_DOPING_A.mp4 aac-lc 48000/2 aus=197 dur_frames=200000 delay=1024 edit=0 peak=0 rms=0 hash64=3b4c88c55cdc7f83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_HAMMER_A.mp4 aac-lc 48000/2 aus=160 dur_frames=162000 delay=1024 edit=0 peak=0 rms=0 hash64=d41379a8717c6a83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_ICEPICK_A.mp4 aac-lc 48000/2 aus=160 dur_frames=162000 delay=1024 edit=0 peak=0 rms=0 hash64=d41379a8717c6a83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_LIGHTER_A.mp4 aac-lc 48000/2 aus=160 dur_frames=162000 delay=1024 edit=0 peak=0 rms=0 hash64=d41379a8717c6a83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_PRAY_A.mp4 aac-lc 48000/2 aus=195 dur_frames=198000 delay=1024 edit=0 peak=0 rms=0 hash64=26104ebe7d354883 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_PRAY_SOUL_A.mp4 aac-lc 48000/2 aus=195 dur_frames=198000 delay=1024 edit=0 peak=0 rms=0 hash64=26104ebe7d354883 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_PUKEYKISS_A.mp4 aac-lc 48000/2 aus=576 dur_frames=588000 delay=1024 edit=0 peak=0 rms=0 hash64=59d16142db852d83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_RESETSHOT_A.mp4 aac-lc 48000/2 aus=281 dur_frames=286000 delay=1024 edit=0 peak=0 rms=0 hash64=dcca4c84c5b8bc83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_TWOHAND_A.mp4 aac-lc 48000/2 aus=281 dur_frames=286000 delay=1024 edit=0 peak=0 rms=0 hash64=dcca4c84c5b8bc83 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PRERENDER_CRIME.mp4 aac-lc 48000/2 aus=294 dur_frames=299200 delay=1024 edit=0 peak=0 rms=0 hash64=8b2c00ddb1732783 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PRERENDER_PUNISHMENT.mp4 aac-lc 48000/2 aus=305 dur_frames=310400 delay=1024 edit=0 peak=0 rms=0 hash64=2b2116b869125b83 OK
+aac-original-movies: movies=85 with_audio=84 without_audio=1 non_lc=0 failed=0 access_units=16642 pcm_frames=16916800 hash64=57d6d32059f9047e elapsed_ms=1465
+[ OK ] ps4_aac_original_movies
+[ OK ] ps4_decoder_selection_policy
+[ OK ] ps4_decode_hook_selection_fallback
+[ OK ] ps4_ffmpeg_hook_config_contract
+ps4_openh264_real_movies: skipped (DG_VIDEO_ENABLE_OPENH264=OFF)
+[ OK ] ps4_openh264_real_movies
+ps4_openh264_original_movies: skipped (DG_VIDEO_ENABLE_OPENH264=OFF)
+[ OK ] ps4_openh264_original_movies
+[ OK ] ps4_heap_allocator
+[ OK ] ps4_videoout_openorbis_abi_mirror
+[ OK ] ps4_videoout_uploader_lifecycle
+[ OK ] ps4_videoout_uploader_fail_closed_options
+[ OK ] ps4_video_convert_layout_validation
+[ OK ] ps4_video_convert_color_stride
+PASS 3390 checks

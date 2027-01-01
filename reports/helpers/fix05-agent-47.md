@@ -1,4 +1,4 @@
-# fix05 — Original media decode probe + PS4 OpenH264 hook / MP4 demuxer / A/V wiring review (agent-47 helper)
+# fix05 - Original media decode probe + PS4 OpenH264 hook / FDK-AAC wrapper / MP4 demuxer / A/V wiring review (agent-47 helper, rounds 1-2)
 
 ## Summary
 
@@ -7,7 +7,42 @@ PROBE for all 85 shipping movies + the 3 localized boot logos, and (4) review of
 candidate video stack (`ps4_openh264_hook.cpp`, `mp4_demuxer.cpp`, selection, audio sync)
 against the original media properties.
 
-Delivered evidence (all committed on `agent-47/help-fix05`, no game binaries):
+**Round 2 update (2027-01-01T05:10Z, owner snapshot `agent-44/fix05` @
+`973c6bec9ba8dea569897a281d7eae4195a7c1d0`, obtained from a44 as git bundle sha256
+`51a41d47...`):** per owner request I did not push a competing AAC decoder / demuxer
+patch; I independently verified a44's FDK-AAC v2.0.3 wrapper and `Mp4Demuxer` audio
+accessors against FFmpeg 9.1 and my own ISO-BMFF/FDK baseline on all 85 originals, plus
+wrapper edge cases and build scripts.
+
+- **Owner AAC snapshot works on host originals:** 85/85 parsed, 84 audio tracks
+  (16,642 AAC-LC 48 kHz stereo AUs `1190`), 1 file without audio
+  (`T_FAM_RULE_CUTIN.mp4`); 0 metadata/decode mismatches vs independent parser/FFmpeg;
+  owner decoded 16,916,800 presented PCM frames, 0 errors, 0 padded frames; 81 silent
+  tracks bit-exact SHA-256 vs FFmpeg; 3 logos 1,946,000 frames each (`ca3949c3...`),
+  max abs diff 4 LSB / mean abs 0.3303 / 68.138 % exact / SNR 87.095 dB; movie0
+  `T_EVENT_010_090.mp4` 52,000 silent frames (raw 53,248) sha256 `6c723ebf...`;
+  owner raw logo PCM bit-identical to independent FDK (`0d1b21a6...`, 1,947,648 frames).
+  Independent Python ISO-BMFF audio table parser matched owner sample table/data
+  hashes for all 84 tracks (16,642 samples, 14,027,580 B, 0 mismatches).
+- **Owner host tests/build scripts:** `dg_video_ps4_tests` PASS 1775 checks with
+  `DG_VIDEO_ENABLE_AAC=ON` (PASS 3390 with originals; PASS 1772 fail-closed with AAC
+  OFF); `dg_movie_audio_tests` PASS 2623 checks without PCM env (real PCM tests
+  skipped without `DG_MOVIE_AUDIO_PCM_DIR`). `fetch-aac-ci.sh` positive/reuse/bad-sha
+  paths verified; `build_aac.py`/`build-aac.sh` host build works and is reproducible
+  with `SOURCE_DATE_EPOCH=0` (`0e28f4d5...`, 1,241,074 B).
+- **Defects reported to owner (no patch pushed):** D1 `fdkErrorString` table does not
+  match real FDK 2.0.3 enum values; D2 split/truncated AU `needMoreInput` contract
+  unsupported; D3 small output buffer consumes/drops current AU; D4 `flush()` appends
+  zero frames forever after tail; D5 "deterministic" library needs `SOURCE_DATE_EPOCH`;
+  **D6 production audio closure blocker:** both PS4 builders/workflow do not
+  fetch/build/enable/link FDK-AAC (`DG_VIDEO_ENABLE_AAC` defaults OFF -> compiled
+  fail-closed stub) and no production `MovieAudioPcmSource` / `MovieAudioGrainFeeder`
+  / `openWithCallback` caller exists yet, so end-to-end movie audio is not wired in
+  this snapshot. Full evidence: `reports/evidence/fix05/agent47_round2/evidence.json`.
+- **Console limits:** no OpenOrbis toolchain or physical PS4 on agent-47; Orbis FDK
+  build/link, ELF closure, GNM present and sceAudioOut playback remain console-PENDING.
+
+Round-1 delivered evidence (all committed on `agent-47/help-fix05`, no game binaries):
 
 - `tools/video/fix05_original_media_probe.py` — deterministic ffprobe/ffmpeg 9.1 probe
   (metadata, packet/frame counts, full decoded video SHA-256, full decoded audio PCM
@@ -289,22 +324,202 @@ frame 972 is identical across EN/JP/SC
   (OpenH264 OFF, FFmpeg not found) the real-movie test is skipped, which is how the
   stubs/silent-audio path remains green.
 
+### F8. Round-2 independent verification of owner FDK-AAC wrapper + Mp4Demuxer audio accessors (snapshot `973c6bec`)
+
+**Snapshot verified.** Owner branch `agent-44/fix05` tip
+`973c6bec9ba8dea569897a281d7eae4195a7c1d0` (2027-01-01T04:56:36Z, bundle sha256
+`51a41d470286f3c414a5496b83fbef253b740ba4870afca648fda055327d1e7b`, 117,904 B) was
+copied from agent-44 and built in a clean detached worktree; no production files were
+modified by me. File SHA-256 prefixes: `aac_decoder.cpp` `239ae9f2a852` (11,191 B),
+`aac_decoder.h` `2a90700e516a` (2,964 B), `mp4_demuxer.cpp` `81a293063191` (42,850 B),
+`mp4_demuxer.h` `07d403ae710c` (5,682 B), `src/video/CMakeLists.txt` `8b6abab0fe25`,
+`tests/video/aac_decode_tests.cpp` `fbf4de92fc91`, `scripts/ps4/ci/build_aac.py`
+`141d2daace2e`, `build-aac.sh` `e80e73f70a34`, `fetch-aac-ci.sh` `e92745ebc062`,
+`build-ps4-runtime.sh` `82e76ed7eb91`, `build-ps4-full-package.sh` `ccad726b9be0`,
+`.github/workflows/build-ps4.yml` `33198fda467d`. Full hashes are in
+`reports/evidence/fix05/agent47_round2/evidence.json`.
+
+**FDK source pin and host build.** `mstorsjo/fdk-aac` v2.0.3 tarball (2,518,649 B) sha256
+`e25671cd96b10bad896aa42ab91a695a9e573395262baed4e4a2ff178d6a3a78` verified. My
+independent host archive `libfdk-aac-dec.a` (1,279,554 B, sha256
+`2747fb342cc74ce2efa77a7df6f197217475aff38bffa1d37faea1b66a51022c`) links the raw
+FDK API for parity/edge probes. Owner `scripts/ps4/ci/build_aac.py --variant host`
+compiles 100 sources with MinGW g++ 14.2.0 into 1,241,074 B; with
+`SOURCE_DATE_EPOCH=0` two runs plus `build-aac.sh` all give
+`0e28f4d5e7c3b96d1f4c2c5711f9449bcdad4d384961897ca4a7a973695ffb2e`. Without that
+env var two runs differ (`ec37dbe2...` vs `1a3fe550...`; 92/100 objects identical, 8
+differ only in embedded `__DATE__`/`__TIME__`) — D5. `build-aac.sh`, `fetch-aac-ci.sh`
+and `build-ps4-runtime.sh` pass `bash -n`; `build_aac.py` passes `py_compile`;
+`fetch-aac-ci.sh` with local tarball installs/reuses the pinned tree (marker matches),
+and with wrong expected sha256 exits 1 without creating the install dir. Orbis clang
+compile was NOT independently rebuilt here (no OpenOrbis toolchain on agent-47).
+
+**All 85 originals: metadata, demuxer accessors, decode parity.**
+`tools/video/fix05_owner_aac_verify.cpp` linked the owner `libdg_video.a` + FDK and wrote
+`verify.jsonl` (85 records, SHA-256 + accessor + PCM files) and `edge_cases.json`.
+`tools/video/fix05_indep_loop.py` ran my own raw-FDK probe (`fix05_aac_parity.cpp`)
+across all 85 originals; `tools/video/fix05_verify_compare.py` compared both against
+FFmpeg 9.1 reference `reports/evidence/fix05/original_media_probe.json`.
+Results:
+
+- 84/84 audio tracks have `audioSpecificConfig=1190` (AAC-LC, 48,000 Hz, 2 ch); only
+  `Fam/T_FAM_RULE_CUTIN.mp4` has no audio track (`audioPresent=false`, 0 samples,
+  `audioSampleData(0)`/`readAudioSample(0)` fail cleanly, empty-ASC open fails with
+  "empty AudioSpecificConfig").
+- Owner demuxer + decoder vs independent: **0 metadata/decode mismatches** for
+  sampleCount, timescale, ASC hex, sample rate, channels, editMediaTime, duration,
+  target frames, raw frame counts. Owner decoded 16,642 AUs, 0 AU errors, 17,041,408
+  raw frames, 16,916,800 presented frames, 0 padded frames; headTrim=1024 and
+  outputDelay=1024 on all 84 tracks; all accessor invariants true
+  (`allInBounds`, strictly increasing DTS, `pts==dts`, ptr/read data hashes equal,
+  out-of-range/null calls return false and zero outputs, pointers/read match for
+  first/last sample).
+- `tools/video/fix05_indep_audio_tables.py` independently parsed the ISO-BMFF audio
+  tables of all 84 movies (16,642 samples, 14,027,580 sample bytes) and matched owner
+  `tableHash64`, `ptrDataHash64` and `readDataHash64` with **0 mismatches**.
+- FFmpeg parity: 81 silent tracks bit-identical SHA-256 to FFmpeg reference; 3 boot
+  logos (`T_PRERENDER_OP_EN/JP/SC.mp4`) each present 1,946,000 frames with identical
+  PCM sha256 `ca3949c3314757d852d583cf57f9c8bd7276e61bba0c37920c0420dfcc2b7ecc`; vs
+  FFmpeg logo PCM (`4a828b2f...`) max abs diff **4 LSB**, mean abs **0.3303**, exact
+  samples **68.138 %**, SNR **87.095 dB** (limiter disabled, head trim 1024, clip to
+  presentation duration; limiter-on would add 720 samples delay). Owner raw FDK logo
+  PCM (1,947,648 frames) is bit-identical to independent raw FDK
+  `0d1b21a66abee76c051779e298149241bc52611fb57f21e10a0968b969a303f3`.
+  `T_EVENT_010_090.mp4` (movie0, B-frame/ctts): 52 AUs -> 53,248 raw -> 52,000
+  presented silent frames sha256
+  `6c723ebf7fe7876c11a4f5b6703c794f060a612ff1c6f816ec2f0ac79ae97a1c` (matches FFmpeg).
+- Owner tests: `dg_video_ps4_tests` with `-DDG_VIDEO_ENABLE_AAC=ON` PASS **1775** checks
+  default, PASS **3390** with `DG_VIDEO_ORIGINAL_DIR` (summary
+  `aac-original-movies: movies=85 with_audio=84 without_audio=1 non_lc=0 failed=0
+  access_units=16642 pcm_frames=16916800 hash64=57d6d32059f9047e`), also PASS 3390 when
+  linked against the `build_aac.py` host archive. With AAC OFF: PASS **1772** checks,
+  contract prints `stub fail-closed (DG_VIDEO_ENABLE_AAC=OFF)`.
+  `dg_movie_audio_tests` PASS **2623** checks with no PCM env (3 real-PCM tests skip
+  because `DG_MOVIE_AUDIO_PCM_DIR` unset; a10's own branch evidence has the PCM runs).
+
+**Wrapper edge cases / defects (details in `evidence.json` and `aac_wrapper_edges.log`):**
+
+- **D1 (low, diagnostics) — wrong `fdkErrorString` enum table**
+  (`src/video/aac_decoder.cpp:11-47`). The switch assumes contiguous numeric codes
+  1..33; real FDK 2.0.3 values are bitfields (`OK=0`, `OUT_OF_MEMORY=0x2`,
+  `UNKNOWN=0x5`, `NOT_ENOUGH_BITS=0x1002`, `UNSUPPORTED_FORMAT=0x2003`,
+  `OUTPUT_BUFFER_TOO_SMALL=0x200C`, `PARSE_ERROR=0x4002`, `DECODE_FRAME_ERROR=0x4004`,
+  `INVALID_CODE_BOOK=0x4006`, `UNSUPPORTED_PREDICTION=0x4007`). Observed: FDK rc=5
+  UNKNOWN reported as `AAC_DEC_NOT_ENOUGH_BITS`; ConfigRaw rc=0x2003 reported as
+  `AAC_DEC_ERROR_8195`. `rc == AAC_DEC_NOT_ENOUGH_BITS` comparison itself uses the
+  real header constant and is correct. Fix: switch on symbolic `AAC_DEC_*` constants.
+- **D2 (medium contract; not hit by complete MP4 AUs) — split/truncated AU
+  `needMoreInput` unsupported** (`aac_decoder.h:33-43`, `aac_decoder.cpp:155-213`).
+  Fresh wrapper on AU2 first half (340 B): `ok=0, needMoreInput=0, frames=0`, error
+  mislabeled `AAC_DEC_NOT_ENOUGH_BITS`; second half same; neither decodes. Direct FDK
+  fresh split halves return `UNKNOWN(5)`; primed direct FDK half returns
+  `INVALID_CODE_BOOK(0x4006)`, repeated DecodeFrame without Fill returns
+  `NOT_ENOUGH_BITS(0x1002)`, second half after half AU returns `0x4007`. Header claims
+  truncated/split AU sets `needMoreInput=true`; no original triggers it (16,642 full
+  AUs, `needMoreSeen=false` everywhere). Fix: buffer pending bytes/retry, or document
+  whole-AU-only and drop `needMoreInput` promise; add split-AU test.
+- **D3 (medium edge) — small `pcmOut` buffer consumes and drops current AU**
+  (`aac_decoder.cpp:155-188`). With `maxFramesPerChannel=512` on non-silent AU K, FDK
+  decodes into internal scratch then wrapper returns
+  `AAC: output buffer too small for 1024 frames` with `frames=0`; next AU returns
+  ref K+1 and AU K never appears (PCM shifted). Exact 1024 buffer returns ref K. Fix:
+  precheck `frameSize > maxFramesPerChannel` before Fill/Decode once known (require
+  >=1024 for AAC-LC up front) or keep pending output; never drop an AU on buffer-size
+  error.
+- **D4 (medium contract/raw stream) — `flush()` appends zeros forever**
+  (`aac_decoder.cpp:216-254`, `aac_decoder.h:67-73`,
+  `tests/video/aac_decode_tests.cpp:113-125`). FDK `AACDEC_FLUSH` returns
+  `AAC_DEC_OK` indefinitely. Direct FDK after 8 non-silent AUs: call 0 peak 32177,
+  call 1 peak 24436, calls 2-5 rc=OK peak 0; after all 1902 logo AUs, owner `flush()`
+  18 calls all returned true with 1024 zero frames each. Owner test `decodeTrack`
+  calls flush up to 16 times and appends each 1024-frame block to raw (inflates
+  `contentFrames`; presented PCM matches only because target duration clips it).
+  Fresh decoder flush returns FDK UNKNOWN(5), wrapper returns true with 0 written.
+  Fix: stop on all-zero frame (or don't flush AAC-LC; all target frames already come
+  from AUs), fix header/test, return failure or documented 0 for fresh flush.
+- **D5 (low reproducibility) — `build_aac.py` deterministic claim needs
+  `SOURCE_DATE_EPOCH`** (`build_aac.py:7, 216-240`). Script does not set it; two host
+  runs differ via embedded date/time strings (8/100 objects). With
+  `SOURCE_DATE_EPOCH=0` identical `0e28f4d5...`. Fix: set default `SOURCE_DATE_EPOCH`
+  in build script environment.
+- **D6 (BLOCKER for fix05 audio closure) — production PS4 build/runtime not wired.**
+  `scripts/ps4/ci/build-ps4-runtime.sh:298-313` and
+  `build-ps4-full-package.sh:390-404` pass only
+  `-DDG_VIDEO_ENABLE_OPENH264=ON/-DDG_OPENH264_*`; they never fetch/build FDK or pass
+  `-DDG_VIDEO_ENABLE_AAC=ON/-DDG_AAC_INCLUDE_DIR/-DDG_AAC_LIBRARY`. Workflow pins/fetches
+  only OpenH264 (`.github/workflows/build-ps4.yml:107-114, 299-300, 558-559, 685-686`);
+  `validate-workflow.py` and `ps4_cross_compile_audit.py` have no AAC checks.
+  `src/video/CMakeLists.txt:65-66` defaults `DG_VIDEO_ENABLE_AAC=OFF`; with OFF,
+  `aac_decoder.cpp:265-316` compiles the fail-closed stub (`aacDecoderCompiled()==false`,
+  open/decode/flush return "not compiled"), as proven by owner AAC_OFF tests.
+  Additionally no production `MovieAudioPcmSource` implementation exists in `src/`
+  (only abstract class at `movie_audio_output.h:57` and test `MemoryPcmSource`/
+  `StallablePcmSource`), and there is no production caller of
+  `MovieAudioGrainFeeder::setSource/renderGrain` or
+  `Ps4AudioRuntime::openWithCallback` in `src/runtime` or `src/ps4_app` (the only
+  production-ish `openWithCallback` call is the tone probe
+  `src/probe/ps4_probe_core.cpp:388`). `VideoService` only toggles audio clock
+  availability/flags. So this snapshot still has **no AAC decoder in the PS4 build and
+  no decoded movie PCM reaching the audio output thread**.
+  Required: integrate `fetch-aac-ci.sh` + `build_aac.py --variant orbis` into both
+  builders/workflow (pin v2.0.3 sha `e25671cd...`), pass the AAC CMake args, add an ELF
+  closure check (e.g. defined `aacDecoder_Open` and absence of the "decoder is not
+  compiled" stub string/backend marker), implement an `Mp4Demuxer + AacDecoder`
+  `MovieAudioPcmSource` adapter with presentation trim/clip, and wire it into
+  `VideoService` + `Ps4AudioRuntime`/`MovieAudioRuntimeCallback` with tests; update
+  workflow validator/audit guards.
+- **M1 (minor info timing).** `info()` after `open()` reports `sampleRate=0`,
+  `outputDelay=0`, `frameSize=1024`, hardcoded `channels=2` (even for mono ASC
+  `1188`); `sampleRate=48000`, `channels=2`, `outputDelay=1024` only after the first
+  decoded AU. Owner tests compensate with demuxer metadata; document or populate from
+  ASC/first probe.
+- Other edge results: empty ASC, one-byte `0x10/0x11`, `ffff`, `0000` rejected;
+  `1190`, `1190 00`, `1190 ff`, `1188` open; closed-decoder decode/flush fail cleanly
+  ("decoder is not open"); failed reopen after valid closes previous decoder. Garbage
+  AU returns error; next valid AU decodes OK. No crash observed.
+
 ## Changes
 
-New files on branch `agent-47/help-fix05` (from `origin/main` `b4908bf5`):
+Round 1 (from `origin/main` `b4908bf5`, commit `96e2e358`):
 
 | File | Size | SHA-256 |
 |---|---|---|
 | `tools/video/fix05_original_media_probe.py` | 20,943 B | `4b64a4ebc02498948a09a64f013354a081cacdb2b338c937ab4f80f8df2c5d9b` |
 | `tools/video/fix05_demux_probe.cpp` | 4,334 B | `39d3512f109e8b89dbaec22470e2ad760f4be648321778bd8cb6f309ad36042f` |
-| `reports/evidence/fix05/original_media_probe.json` | 230,342 B | `e28eed239b12a7b290dd4439c69577d3b7a95519b72030ed3e5df95a48cc28fe` |
-| `reports/evidence/fix05/demux_probe_originals.json` | 60,318 B | `1726154bcd8b3bf1ef86e7a578a7a7711ad25e788fb1351d6142b087b87d2247` |
-| `reports/evidence/fix05/demux_probe_movie0_samples.json` | 4,013 B | `6c84f20e0843237869a112216a8d60628db7035ac8dd5fd46e59e4fdf6813064` |
-| `reports/helpers/fix05-agent-47.md` | this report | — |
+| `reports/evidence/fix05/original_media_probe.json` | 222,628 B | `693802cfca3623bb5488a18b42766d668a1b4d9d6130b335e99870c2bad5b033` |
+| `reports/evidence/fix05/demux_probe_originals.json` | 57,791 B | `4140881a97ede3bc820416869d289a74de2eee89d52775103e79f6a8b36e52c5` |
+| `reports/evidence/fix05/demux_probe_movie0_samples.json` | 3,764 B | `cf5b5ea29ecd759e2e2230f6ebbdb0c86deecbf6330c221e1c7ddf9647de7faa` |
+| `reports/helpers/fix05-agent-47.md` | this report | - |
 
-No production source files were modified. No original MP4s, PNGs, or other game assets
-are committed; the probe reads originals from the cache/work directory and writes only
-small derived JSON.
+Round 2 (independent FDK-AAC wrapper + Mp4Demuxer audio verification, against owner
+snapshot `973c6bec`, no production source modified):
+
+| File | Size | SHA-256 |
+|---|---|---|
+| `tools/video/fix05_owner_aac_verify.cpp` | 37,768 B | `195273e5938c568614f19f7bae68aa6e657482d304362dc263e6f8fa36cea9c3` |
+| `tools/video/fix05_aac_parity.cpp` | 19,301 B | `87ab1eb2381ae49630e07d64c9007c63bbb2cb465af27187458647999652adc9` |
+| `tools/video/fix05_aac_edges.cpp` | 8,199 B | `4d0fa3b3e5f00eb5b1eddd5763ce2590900c0fdf2e28725cf14406732cdf94ef` |
+| `tools/video/fix05_aac_fdk_semantics.cpp` | 7,736 B | `b851deef39aa1f154b97c7e9491ee52cd6e1c3bf52102f81a044609d6d179e6d` |
+| `tools/video/fix05_flush_tail.cpp` | 2,356 B | `52d8e116908ee41ff292ff7cdbc2e0af83807f18b42aeaf888d80b42a4fdc30b` |
+| `tools/video/fix05_indep_audio_tables.py` | 9,240 B | `77e669e0731387375b5a9bc7429ea4441dd917a1e0cacbc210c6d536dd09d044` |
+| `tools/video/fix05_indep_loop.py` | 1,812 B | `0b28653d655e827386551976cc20b10a4ce43595c1dfb9d56a116985888b20c1` |
+| `tools/video/fix05_verify_compare.py` | 7,064 B | `7bdaf9da121d694f3c4e8d272e5348ce5783b0be9b6b540b6160747412669bc2` |
+| `reports/evidence/fix05/agent47_round2/evidence.json` | 24,598 B | `9cabc82c23f5ea03b165483884dd855ad6fca82054c46cd415d32f6e34d128ea` |
+| `reports/evidence/fix05/agent47_round2/movie_audio_verify.jsonl` | 210,756 B | `b5a50699988bbcf2c0aa711992914d09ff9047c39b0da92f06632ec0f2d0ea61` |
+| `reports/evidence/fix05/agent47_round2/aac_wrapper_edge_cases.json` | 3,622 B | `0ff9bfba741518137173cd81c2c40754a2c1ad5e9d468acd590e43be3ac6a693` |
+| `reports/evidence/fix05/agent47_round2/aac_wrapper_edges.log` | 3,684 B | `d136c852022cdcc61d5684606843fa18d9f8a48fd383bdba0e98125ed07331fe` |
+| `reports/evidence/fix05/agent47_round2/fdk_semantics.log` | 1,674 B | `deeced6f0c1aad2f8a11bfdb9b8d441bcfa29fe4fb753e44933daa4d2ecae4d9` |
+| `reports/evidence/fix05/agent47_round2/compare_vs_ffmpeg.log` | 1,062 B | `437d964b140ddcc413daffe54af298f5bcba2b40da51eba6cc9179e677cc2e10` |
+| `reports/evidence/fix05/agent47_round2/indep_audio_tables.log` | 76 B | `bab791ac209fa0b5b4fd2b5a4a2b710decdbb7353979ace12805a1adcaf0e9bd` |
+| `reports/evidence/fix05/agent47_round2/owner_aac_on_original_tests.log` | 17,984 B | `3584cc02b27611987ea039dc8b19967bb9c679d78d19dd6d3ce69ab93462cf9e` |
+| `reports/evidence/fix05/agent47_round2/owner_aac_off_default_tests.log` | 1,222 B | `de698265472dbb1d4933b63d1d418110da0b70b6a1d172430529539bb144d092` |
+| `reports/evidence/fix05/agent47_round2/owner_movie_audio_tests.log` | 382 B | `50d7b579097b5a06c4852902d841c924044b695ab30f3b0d32c50ec0e6ba5e24` |
+| `reports/evidence/fix05/agent47_round2/fdk_build_aac_host_info.txt` | 856 B | `d0eb57ed4666f23aaa1a42ad644bf352f62e3cdc1031d60ff8281a16ffa03ccf` |
+
+No production source files were modified in either round. No original MP4s, PCM dumps,
+archives, binaries, or other game assets are committed; the probes read originals/FDK
+from the cache/work directory and write only small derived JSON/logs (the 210 KB
+`movie_audio_verify.jsonl` is hashes/metadata only).
 
 ## Verification
 
@@ -350,6 +565,53 @@ All commands run on `C:\dgps4-a47` Windows VM (agent-47), 2027-01-01 UTC.
    pack (agent-8 is doing this); no console run; canonical PKG download not repeated
    (ELF OpenH264=OFF fact taken from p93/p95 reports and `final_delivery.json`).
 
+Round 2 (owner snapshot `agent-44/fix05` @ `973c6bec`, bundle sha256 `51a41d47...`;
+all run 2027-01-01 UTC; artifacts under `C:\dgps4-a47\work\fix05`):
+
+7. Owner branch obtained via scp from agent-44 as a git bundle (117,904 B), fetched into
+   local ref `a44/fix05` and checked out at `973c6bec`; `git log -1` confirmed
+   2027-01-01T04:56:36Z. Source file SHA-256s recorded in
+   `reports/evidence/fix05/agent47_round2/evidence.json`.
+8. FDK-AAC v2.0.3 tarball hash verified `e25671cd...`; independent host FDK static lib
+   built with MinGW g++ 14.2.0 (`libfdk-aac-dec.a`, 1,279,554 B, sha256 `2747fb34...`).
+   Owner branch host build with `cmake -S tests/video -B host_build_a47 -G Ninja
+   -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe
+   -DDG_VIDEO_ENABLE_AAC=ON -DDG_AAC_INCLUDE_DIR=C:/dgps4-a47/work/fix05/fdk/fdk-aac-2.0.3
+   -DDG_AAC_LIBRARY=<libdg_aac.a> -DDG_VIDEO_ENABLE_OPENH264=OFF -DDG_VIDEO_ENABLE_FFMPEG=OFF`
+   then `cmake --build host_build_a47 --target dg_video_ps4_tests dg_movie_audio_tests`.
+   Results: `dg_video_ps4_tests` PASS 1775 default; with `DG_VIDEO_ORIGINAL_DIR` set,
+   PASS 3390 and `aac-original-movies: movies=85 with_audio=84 without_audio=1 non_lc=0
+   failed=0 access_units=16642 pcm_frames=16916800 hash64=57d6d32059f9047e`; with
+   `DG_VIDEO_ENABLE_AAC=OFF`, PASS 1772 and stub marker printed; same 3390 PASS when
+   linking the archive from `build_aac.py` (`host_build_aacpy`).
+   `dg_movie_audio_tests` without `DG_MOVIE_AUDIO_PCM_DIR`: PASS 2623 checks, 0 failures
+   (real-PCM tests SKIP).
+9. `build_aac.py --variant host` + `build-aac.sh` (bash `SOURCE_DATE_EPOCH=0`) host
+   builds: 100 sources each; with `SOURCE_DATE_EPOCH=0` archives identical 1,241,074 B
+   sha256 `0e28f4d5...`; without it two `build_aac.py` runs differ (`ec37dbe2...` vs
+   `1a3fe550...`); `bash -n` on `build-aac.sh`, `fetch-aac-ci.sh`,
+   `build-ps4-runtime.sh` all rc=0; `py_compile` on `build_aac.py` rc=0;
+   `fetch-aac-ci.sh` local-tarball install/reuse/good-marker rc=0 and wrong
+   `AAC_SHA256` rc=1 with no install dir created.
+10. Independent FFmpeg 9.1 reference parity + wrapper verify over all 85 originals:
+    `fix05_aac_parity.exe` (raw FDK; limiter off, trim 1024 + duration clip) and
+    `fix05_owner_aac_verify.exe` (owner `libdg_video.a` + FDK) run on every
+    `original_movies/**/*.mp4`; `fix05_verify_compare.py` -> `compare.log`: 0 mismatch;
+    84 audio/1 no-audio; 16,642 AUs; owner 17,041,408 raw frames -> 16,916,800 presented
+    frames, 0 padded; 81 silent bit-exact; 3 logos max abs 4 LSB/mean 0.3303/68.138 %
+    exact/SNR 87.095 dB; owner raw logo PCM == independent raw FDK PCM sha256
+    `0d1b21a6...`; movie0 presented sha256 `6c723ebf...`; all accessor invariants true.
+    `fix05_indep_audio_tables.py` parsed ISO-BMFF audio tables for 84 movies, 16,642
+    samples, 14,027,580 B, 0 mismatches vs owner `tableHash64`/`ptrDataHash64`/
+    `readDataHash64`. `compare_vs_ffmpeg.log` retained in evidence folder.
+11. Edge probes: `fix05_aac_edges.exe` (`aac_edges.log`, `edge_cases.json`),
+    `fix05_aac_fdk_semantics.exe` (`fdk_sem.log`), `fix05_flush_tail.exe`, plus
+    enumeration probe (`OK=0 NOT_ENOUGH=4098 SYNC=4097 PARSE=16386 DECODE=16388
+    OUTBUF=8204`) — results and defects D1-D6/M1 above.
+12. Not run by agent-47: no OpenOrbis target build (`build_aac.py --variant orbis`,
+    PS4 ELF link/symbol audit), no physical console audio/GNM run; production AAC
+    closure/wiring absent on owner snapshot (D6) so end-to-end playback not attempted.
+
 ## Handoff / Next steps
 
 1. **Replace the canonical ELF with a real decoder build (fix05 acceptance blocker).**
@@ -369,16 +631,33 @@ All commands run on `C:\dgps4-a47` Windows VM (agent-47), 2027-01-01 UTC.
    because of policy. Commit the uniform720 manifest `370f53cf…` to the repo and make it
    the build default (p93 residual gap 4) so rebuilds do not regress to the action-policy
    copy pack.
-3. **Implement AAC-LC decode + A/V wiring on PS4.** Add an audio-sample API to
-   `Mp4Demuxer` (expose AAC access units from the parsed audio stbl) and decode AAC-LC
-   48 kHz stereo to PCM (static FFmpeg libavcodec/swresample is the documented plan in
-   `docs/ps4/video_playback.md`; if OpenH264-only build, a separate AAC decoder must be
-   linked). Feed PCM through the Mixer/sceAudioOut path for movie audio and call
-   `Ps4AudioOutClock::submitGrain(frames, contentFrames)` from the real output thread, or
-   set `AudioSyncMode`/`setAudioAvailable(false)` until audio decode exists so playback
-   uses wall time cleanly. `runMovieSmoke`'s `submitGrain(chunk, chunk)` simulation is
-   not audio evidence; add a test decoding real AAC from original movie 0 / logo and
-   hashing PCM vs ffmpeg reference (`4a828b2f…` for logo audio).
+3. **Close AAC production integration + A/V wiring on PS4 (updated after round 2).**
+   The owner snapshot (`973c6bec`) now has a verified host FDK-AAC wrapper
+   (`src/video/aac_decoder.*`) and `Mp4Demuxer` audio accessors (`audioSampleCount`,
+   `audioSampleData`, `readAudioSample`, ASC, etc.) with parity evidence above, **but it
+   is not in the production PS4 build or playback path yet (D6)**:
+   - Add `fetch-aac-ci.sh` + `build_aac.py --variant orbis` to
+     `scripts/ps4/ci/build-ps4-runtime.sh`, `build-ps4-full-package.sh` and
+     `.github/workflows/build-ps4.yml` (mirror the OpenH264 steps; pin v2.0.3 tarball
+     sha256 `e25671cd...`), pass `-DDG_VIDEO_ENABLE_AAC=ON -DDG_AAC_INCLUDE_DIR=...
+     -DDG_AAC_LIBRARY=...`, and add an ELF closure guard (defined `aacDecoder_Open`,
+     absence of "AAC: decoder is not compiled" stub marker / presence of a real backend
+     marker) + `validate-workflow.py` / `ps4_cross_compile_audit.py` checks.
+   - Fix D1-D5 in the wrapper/build script (symbolic FDK error strings; split-AU
+     `needMoreInput` contract or document whole-AU-only; precheck buffer size so an AU
+     is not lost; stop `flush()` on zero output and stop appending unbounded flush zeros
+     in tests; set default `SOURCE_DATE_EPOCH` in `build_aac.py`). M1: document/populate
+     `info()` before first decode.
+   - Implement a production `MovieAudioPcmSource` over `Mp4Demuxer` + `AacDecoder`
+     (head discard `outputDelay + max(editMediaTime,0)` = 1024 frames, clip to
+     `round(durationSeconds*48000)`, originals produce exact target frames) and wire it
+     to `MovieAudioGrainFeeder` (`movie_audio_output.*`) and
+     `Ps4AudioRuntime::openWithCallback` / `MovieAudioRuntimeCallback` from
+     `VideoService`; feed `Ps4AudioOutClock::submitGrain` from the real output thread.
+     `runMovieSmoke`'s `submitGrain(chunk, chunk)` simulation is not audio evidence.
+   - Re-run host parity (85 movies, logo reference `4a828b2f...`, movie0 `6c723ebf...`)
+     and add a real-PCM run with `DG_MOVIE_AUDIO_PCM_DIR`; console GNM/audio playback
+     remains PENDING until a physical PS4 run with the rebuilt package.
 4. **Wire runtime movie triggers.** As agent-8 reported, `Ps4RuntimePorts`/`RuntimeEngine`
    never call `preload()/play()` in production (`boot_slice.cpp:1295-1363` boot logo
    player is metadata+timer only; `runtime_engine.cpp:512-531` only updates the service).

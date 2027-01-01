@@ -1,0 +1,520 @@
+{
+  "schema": "fix05-agent47-round2-v1",
+  "generated_utc": "2027-01-01T05:10:00Z",
+  "helper": {
+    "agent": "agent-47",
+    "branch": "agent-47/help-fix05",
+    "round1_commit": "96e2e35807d23f06b22163f992bda0ef9bc78f81",
+    "task": "fix05"
+  },
+  "owner_snapshot": {
+    "branch": "agent-44/fix05",
+    "commit": "973c6bec9ba8dea569897a281d7eae4195a7c1d0",
+    "commit_time_utc": "2027-01-01T04:56:36Z",
+    "parent_owner_commit": "1bbc3ca5",
+    "source": "git bundle of agent-44/fix05 (local owner working branch) copied via scp; bundle sha256 51a41d470286f3c414a5496b83fbef253b740ba4870afca648fda055327d1e7b",
+    "bundle_sha256": "51a41d470286f3c414a5496b83fbef253b740ba4870afca648fda055327d1e7b",
+    "files": {
+      "src/video/aac_decoder.cpp": {
+        "path": "src/video/aac_decoder.cpp",
+        "bytes": 11191,
+        "sha256": "239ae9f2a85251456137389922d37c0ab3aed76f7380e80056868e20bf4bb3e3"
+      },
+      "src/video/aac_decoder.h": {
+        "path": "src/video/aac_decoder.h",
+        "bytes": 2964,
+        "sha256": "2a90700e516a23006834d4f4830c7912b85a91028065dfbc6dd291c1958427d8"
+      },
+      "src/video/mp4_demuxer.cpp": {
+        "path": "src/video/mp4_demuxer.cpp",
+        "bytes": 42850,
+        "sha256": "81a293063191493070d9309bd3c643557a9990f1ae20b2c5dca4f10f06449402"
+      },
+      "src/video/mp4_demuxer.h": {
+        "path": "src/video/mp4_demuxer.h",
+        "bytes": 5682,
+        "sha256": "07d403ae710c4467a89403425a46f9482b96ac8c29eae064fd8b12eed3a319fd"
+      },
+      "src/video/CMakeLists.txt": {
+        "path": "src/video/CMakeLists.txt",
+        "bytes": 14340,
+        "sha256": "8b6abab0fe2557809707d6b55d0a865013a4f66e01a2c2e2258f078e2ec79b24"
+      },
+      "src/video/movie_audio_output.h": {
+        "path": "src/video/movie_audio_output.h",
+        "bytes": 8264,
+        "sha256": "73a8bf50fb3a0524f0fd261878d07f40b3ed72832de98f680ba1df84cdf61e0c"
+      },
+      "src/video/movie_audio_output.cpp": {
+        "path": "src/video/movie_audio_output.cpp",
+        "bytes": 9049,
+        "sha256": "c9b29f0ab28c575e8a09a3a9d20c8c9c1a8a771b3e1c118ac7fdb9bbe3f3727e"
+      },
+      "tests/video/CMakeLists.txt": {
+        "path": "tests/video/CMakeLists.txt",
+        "bytes": 4120,
+        "sha256": "1e1cd62725b9e679e614c9c8a657edf5abb8e4916123e648f71cc46d1ec71fbe"
+      },
+      "tests/video/aac_decode_tests.cpp": {
+        "path": "tests/video/aac_decode_tests.cpp",
+        "bytes": 15179,
+        "sha256": "fbf4de92fc9198dc0a4c7b13292ec73fbf0d39864f3a1d72cf34e3958919f38d"
+      },
+      "tests/video/ps4_movie_audio_tests.cpp": {
+        "path": "tests/video/ps4_movie_audio_tests.cpp",
+        "bytes": 38438,
+        "sha256": "3a8b3b93d501ccde644641b603ad90f2b1298cee282ec779e4597a952e2a860f"
+      },
+      "tests/video/movie_audio_runtime_tests.cpp": {
+        "path": "tests/video/movie_audio_runtime_tests.cpp",
+        "bytes": 10098,
+        "sha256": "9a8ba08a397262657813cf7c9409c8ff79f4f9ffffdd93736fa91a71627c40d2"
+      },
+      "scripts/ps4/ci/build_aac.py": {
+        "path": "scripts/ps4/ci/build_aac.py",
+        "bytes": 12517,
+        "sha256": "141d2daace2e4643506b972dde06ce4d7d7bef9b8ffb67dee25dc8c82f57feea"
+      },
+      "scripts/ps4/ci/build-aac.sh": {
+        "path": "scripts/ps4/ci/build-aac.sh",
+        "bytes": 5051,
+        "sha256": "e80e73f70a34573ef0f847c52e3537bbaf3da4f61cb6568640cd3920eddd51fe"
+      },
+      "scripts/ps4/ci/fetch-aac-ci.sh": {
+        "path": "scripts/ps4/ci/fetch-aac-ci.sh",
+        "bytes": 4276,
+        "sha256": "e92745ebc0620730cc55f0ca1a31748827dd998968968b358fb85da640a71c43"
+      },
+      "scripts/ps4/ci/build-ps4-runtime.sh": {
+        "path": "scripts/ps4/ci/build-ps4-runtime.sh",
+        "bytes": 27716,
+        "sha256": "82e76ed7eb916aecd9a45be2a02ba938a1238c835577226e35e9f79d351a8e61"
+      },
+      "scripts/ps4/ci/build-ps4-full-package.sh": {
+        "path": "scripts/ps4/ci/build-ps4-full-package.sh",
+        "bytes": 36761,
+        "sha256": "ccad726b9be09bd841caf601f01d53cc6d3373b9cf0eea503055293aa9e3d227"
+      },
+      ".github/workflows/build-ps4.yml": {
+        "path": ".github/workflows/build-ps4.yml",
+        "bytes": 31139,
+        "sha256": "33198fda467d3f241afa8284b89c33598ecc92e2e8d282bcc0e2d2256c0b0238"
+      },
+      "scripts/ps4/ci/validate-workflow.py": {
+        "path": "scripts/ps4/ci/validate-workflow.py",
+        "bytes": 24471,
+        "sha256": "b581cda75e41c242ba4dd1b9830e8c53565b43002ec5524588b196e56efc9542"
+      },
+      "scripts/ps4/ci/ps4_cross_compile_audit.py": {
+        "path": "scripts/ps4/ci/ps4_cross_compile_audit.py",
+        "bytes": 37536,
+        "sha256": "49566743493f3615596dc5779487e3cad2d8c83d378492e955e5e78775c3eb9c"
+      }
+    }
+  },
+  "toolchain": {
+    "host_compiler": "g++.exe (x86_64-posix-seh-rev2, Built by MinGW-Builds project) 14.2.0",
+    "cmake": "3.31.6",
+    "ffmpeg": "ffmpeg version 9.1-essentials_build-www.gyan.dev",
+    "ffmpeg_binary_sha256": "ed8f66cb877087a96f5bbb40a2944f0e764f2ad8870d5cb647360d912e62bc07",
+    "python": "3.12.10",
+    "host_toolchain_available": "MinGW g++ 14.2.0 + Git bash",
+    "orbis_toolchain_available_on_a47": false
+  },
+  "fdk_aac": {
+    "upstream": "mstorsjo/fdk-aac v2.0.3",
+    "tarball_sha256": "e25671cd96b10bad896aa42ab91a695a9e573395262baed4e4a2ff178d6a3a78",
+    "tarball_bytes": 2518649,
+    "source_sha256_reported_by_build_script": "20cc8083aebeb496a9e073ff658f9bde643757417ed77ccf2ae8464da75c9ae2",
+    "source_count": 100,
+    "build_script": "scripts/ps4/ci/build_aac.py",
+    "build_script_sha256": "141d2daace2e4643506b972dde06ce4d7d7bef9b8ffb67dee25dc8c82f57feea",
+    "sysroot_build_verified": false,
+    "independent_host_archive": {
+      "path": "C:/dgps4-a47/work/fix05/fdk/build/libfdk-aac-dec.a",
+      "bytes": 1279554,
+      "sha256": "2747fb342cc74ce2efa77a7df6f197217475aff38bffa1d37faea1b66a51022c",
+      "used_by": "fix05_aac_parity.cpp, fix05_owner_aac_verify.cpp, fdk semantics/edge probes"
+    },
+    "host_script_build": {
+      "without_source_date_epoch": {
+        "build1_sha256": "ec37dbe254e61ff2dc7bfa7fad279f2059a1addaa0002213ad15f4567120e127",
+        "build2_sha256": "1a3fe55048c24d586e24678083f396e64cccbce358e9f66d0b0546c6c28ea54c",
+        "identical": false,
+        "objects_identical": 92,
+        "objects_differing": 8,
+        "differing_reason": "embedded __DATE__/__TIME__ strings in FDK objects (e.g. FDK_core.cpp.o)"
+      },
+      "with_source_date_epoch_0": {
+        "build1_sha256": "0e28f4d5e7c3b96d1f4c2c5711f9449bcdad4d384961897ca4a7a973695ffb2e",
+        "build2_sha256": "0e28f4d5e7c3b96d1f4c2c5711f9449bcdad4d384961897ca4a7a973695ffb2e",
+        "build_sh_sha256": "0e28f4d5e7c3b96d1f4c2c5711f9449bcdad4d384961897ca4a7a973695ffb2e",
+        "identical": true,
+        "bytes": 1241074
+      }
+    },
+    "fetch_aac_ci": {
+      "bash_syntax_ok": true,
+      "local_tarball_install_ok": true,
+      "reuse_cached_marker_ok": true,
+      "bad_sha256_exit": 1,
+      "bad_sha256_install_dir_created": false
+    },
+    "build_aac_sh_syntax_ok": true,
+    "build_aac_py_compile_ok": true
+  },
+  "owner_host_build_and_tests": {
+    "aac_on_default": "PASS 1775 checks",
+    "aac_on_original_movies": "PASS 3390 checks; aac-original-movies: movies=85 with_audio=84 without_audio=1 non_lc=0 failed=0 access_units=16642 pcm_frames=16916800 hash64=57d6d32059f9047e",
+    "aac_off_default": "PASS 1772 checks; ps4_aac_decoder_contract: stub fail-closed (DG_VIDEO_ENABLE_AAC=OFF)",
+    "aac_on_rebuilt_with_build_aac_archive_original": "PASS 3390 checks; same aac-original-movies line, hash64=57d6d32059f9047e",
+    "movie_audio_tests_no_pcm_env": "PASS 2623 checks, 0 failures (real PCM tests skipped because DG_MOVIE_AUDIO_PCM_DIR unset)",
+    "build_commands": {
+      "cmake": "cmake -S tests/video -B <build> -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe -DDG_VIDEO_ENABLE_AAC=ON -DDG_AAC_INCLUDE_DIR=C:/dgps4-a47/work/fix05/fdk/fdk-aac-2.0.3 -DDG_AAC_LIBRARY=<libdg_aac.a> -DDG_VIDEO_ENABLE_OPENH264=OFF -DDG_VIDEO_ENABLE_FFMPEG=OFF"
+    }
+  },
+  "originals_verification": {
+    "root": "C:/dgps4-a47/work/fix05/original_movies (extracted 85 originals, C:/dgps4-cache/original source)",
+    "movies": 85,
+    "with_audio": 84,
+    "without_audio": 1,
+    "no_audio_file": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_RULE_CUTIN.mp4",
+    "audio_codec_asc": "1190",
+    "audio_object_type": "AAC-LC",
+    "sample_rate": 48000,
+    "channels": 2,
+    "independent_fdk_probe": {
+      "audio_present": 84,
+      "ok": 85,
+      "samples": 16642,
+      "pcmFramesPerCh": 17041408,
+      "flushFrames": 0,
+      "decodeErrors": 0,
+      "fillErrors": 0,
+      "leftoverBytes": 0,
+      "output_delay_after_all": 1024
+    },
+    "owner_wrapper_and_demuxer": {
+      "movies_parsed": 85,
+      "access_units_decoded": 16642,
+      "decode_errors": 0,
+      "raw_frames": 17041408,
+      "presented_frames": 16916800,
+      "padded_frames": 0,
+      "head_trim_values": [
+        1024
+      ],
+      "output_delay_after_decode_values": [
+        1024
+      ],
+      "invariants_all_true": true
+    },
+    "compare_vs_independent_and_ffmpeg": {
+      "metadata_decode_mismatches": 0,
+      "silent_tracks_exact_ffmpeg_pcm_sha256": 81,
+      "silent_hash_mismatches": 0,
+      "non_silent_tracks": 3,
+      "non_silent_names": [
+        "T_PRERENDER_OP_EN.mp4",
+        "T_PRERENDER_OP_JP.mp4",
+        "T_PRERENDER_OP_SC.mp4"
+      ],
+      "logos_presented_frames": 1946000,
+      "logos_vs_ffmpeg": {
+        "max_abs_diff_lsb": 4,
+        "mean_abs_diff_lsb": 0.3303,
+        "exact_samples_pct": 68.138,
+        "snr_db": 87.095,
+        "owner_presented_pcm_sha256": "ca3949c3314757d852d583cf57f9c8bd7276e61bba0c37920c0420dfcc2b7ecc",
+        "ffmpeg_reference_pcm_sha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc"
+      },
+      "owner_logo_raw_vs_independent_fdk_raw": {
+        "owner_raw_sha256": "0d1b21a66abee76c051779e298149241bc52611fb57f21e10a0968b969a303f3",
+        "independent_raw_sha256": "0d1b21a66abee76c051779e298149241bc52611fb57f21e10a0968b969a303f3",
+        "bit_identical": true,
+        "frames": 1947648
+      },
+      "movie0": {
+        "file": "Event/T_EVENT_010_090.mp4",
+        "audio_samples": 52,
+        "raw_frames": 53248,
+        "presented_frames": 52000,
+        "presented_all_zero": true,
+        "presented_sha256": "6c723ebf7fe7876c11a4f5b6703c794f060a612ff1c6f816ec2f0ac79ae97a1c",
+        "ffmpeg_reference_sha256": "6c723ebf7fe7876c11a4f5b6703c794f060a612ff1c6f816ec2f0ac79ae97a1c"
+      },
+      "no_audio_cutin": {
+        "file": "Fam/T_FAM_RULE_CUTIN.mp4",
+        "audio_present": false,
+        "audio_samples": 0,
+        "audioSampleData0_ok": false,
+        "readAudioSample0_ok": false,
+        "open_empty_asc_ok": false
+      },
+      "indep_iso_bmff_audio_table_crosscheck": {
+        "audio_movies": 84,
+        "samples": 16642,
+        "sample_bytes": 14027580,
+        "mismatches_vs_owner_tableHash64_ptrDataHash64_readDataHash64": 0
+      }
+    }
+  },
+  "edge_cases": {
+    "output_delay_and_exact_buffer": {
+      "open": true,
+      "delayAfterOpen": 0,
+      "frameSizeAfterOpen": 1024,
+      "sampleRateAfterOpen": 0,
+      "channelsAfterOpen": 2,
+      "decodeExact1024Ok": true,
+      "frames": 1024,
+      "delayAfterFirstDecode": 1024,
+      "pcmMatchesRef": true
+    },
+    "small_output_buffer": {
+      "firstNonZeroAu": 2,
+      "auKMax512Ok": false,
+      "auKError": "AAC: output buffer too small for 1024 frames",
+      "auKFrames": 0,
+      "auK1AfterOk": true,
+      "auK1Frames": 1024,
+      "auK1EqualsRefK1": true,
+      "auK1EqualsRefK": false,
+      "exact1024BufferOk": true,
+      "exact1024MatchesRefK": true
+    },
+    "flush_behaviour": {
+      "after2Aus_returned": true,
+      "after2Aus_maxCalls": 3,
+      "after2Aus_writtenFrames": 3072,
+      "after2Aus_allZero": false,
+      "after2Aus_error": "",
+      "secondFlush_returned": true,
+      "secondFlush_writtenFrames": 1024,
+      "secondFlush_allZero": true,
+      "fresh_returned": true,
+      "fresh_writtenFrames": 0,
+      "fresh_allZero": true
+    },
+    "split_access_unit": {
+      "auIndex": 2,
+      "auSize": 680,
+      "firstHalfOk": false,
+      "firstHalfNeedMoreInput": false,
+      "firstHalfError": "AAC: aacDecoder_DecodeFrame failed: AAC_DEC_NOT_ENOUGH_BITS",
+      "firstHalfFrames": 0,
+      "secondHalfOk": false,
+      "secondHalfNeedMoreInput": false,
+      "secondHalfError": "AAC: aacDecoder_DecodeFrame failed: AAC_DEC_NOT_ENOUGH_BITS",
+      "secondHalfFrames": 0,
+      "combinedMatchesRefK": false
+    },
+    "garbage_access_unit": {
+      "garbageOk": false,
+      "garbageNeedMoreInput": false,
+      "garbageError": "AAC: aacDecoder_DecodeFrame failed: AAC_DEC_NOT_ENOUGH_BITS",
+      "garbageFrames": 0,
+      "freshGarbageOk": false,
+      "freshGarbageError": "AAC: aacDecoder_DecodeFrame failed: AAC_DEC_NOT_ENOUGH_BITS",
+      "validAfterOk": true,
+      "validAfterError": "",
+      "validAfterMatchesRefK": false
+    },
+    "asc_cases": [
+      {
+        "name": "empty",
+        "open": false,
+        "error": "AAC: empty AudioSpecificConfig",
+        "sampleRate": 0,
+        "channels": 0,
+        "frameSize": 0,
+        "outputDelay": 0
+      },
+      {
+        "name": "one_byte_0x10",
+        "open": false,
+        "error": "AAC: aacDecoder_ConfigRaw failed: AAC_DEC_NOT_ENOUGH_BITS",
+        "sampleRate": 0,
+        "channels": 0,
+        "frameSize": 0,
+        "outputDelay": 0
+      },
+      {
+        "name": "one_byte_0x11",
+        "open": false,
+        "error": "AAC: aacDecoder_ConfigRaw failed: AAC_DEC_NOT_ENOUGH_BITS",
+        "sampleRate": 0,
+        "channels": 0,
+        "frameSize": 0,
+        "outputDelay": 0
+      },
+      {
+        "name": "ff_ff",
+        "open": false,
+        "error": "AAC: aacDecoder_ConfigRaw failed: AAC_DEC_NOT_ENOUGH_BITS",
+        "sampleRate": 0,
+        "channels": 0,
+        "frameSize": 0,
+        "outputDelay": 0
+      },
+      {
+        "name": "00_00",
+        "open": false,
+        "error": "AAC: aacDecoder_ConfigRaw failed: AAC_DEC_ERROR_8195",
+        "sampleRate": 0,
+        "channels": 0,
+        "frameSize": 0,
+        "outputDelay": 0
+      },
+      {
+        "name": "1190_valid_lc_48k_stereo",
+        "open": true,
+        "error": "",
+        "sampleRate": 0,
+        "channels": 2,
+        "frameSize": 1024,
+        "outputDelay": 0
+      },
+      {
+        "name": "1190_plus_trailing_00",
+        "open": true,
+        "error": "",
+        "sampleRate": 0,
+        "channels": 2,
+        "frameSize": 1024,
+        "outputDelay": 0
+      },
+      {
+        "name": "1188_lc_48k_mono",
+        "open": true,
+        "error": "",
+        "sampleRate": 0,
+        "channels": 2,
+        "frameSize": 1024,
+        "outputDelay": 0
+      }
+    ],
+    "error_paths": {
+      "closedDecodeOk": false,
+      "closedDecodeError": "AAC: decoder is not open",
+      "closedFlushReturned": false,
+      "openValid": true,
+      "reopenInvalidOk": false,
+      "reopenInvalidError": "AAC: aacDecoder_ConfigRaw failed: AAC_DEC_NOT_ENOUGH_BITS",
+      "isOpenAfterFailedReopen": false
+    },
+    "no_audio_cutin": {
+      "opened": true,
+      "audioPresent": false,
+      "audioSamplesSize": 0,
+      "durationSeconds": 0,
+      "videoSamples": 42,
+      "audioSampleData0Ok": false,
+      "audioSampleData0Error": "MP4: audio sample index 0 out of range (0 samples)",
+      "readAudioSample0Ok": false,
+      "readAudioSample0Error": "MP4: audio sample index 0 out of range (0 samples)",
+      "openEmptyAscOk": false,
+      "openEmptyAscError": "AAC: empty AudioSpecificConfig"
+    },
+    "movie0": {
+      "opened": true,
+      "videoSamples": 26,
+      "videoPtsNeDts": 9,
+      "videoEditMediaTime": 1000,
+      "audioPresent": true,
+      "audioSamples": 52,
+      "audioEditMediaTime": 0,
+      "audioDurationSeconds": 1.08333,
+      "audioPtsSeconds0": 0,
+      "audioPtsSecondsLast": 1.088
+    }
+  },
+  "defects": [
+    {
+      "id": "D1",
+      "severity": "low (diagnostics)",
+      "title": "fdkErrorString() numeric switch does not match FDK-AAC v2.0.3 enum values",
+      "files": [
+        "src/video/aac_decoder.cpp:11-47"
+      ],
+      "evidence": "FDK 2.0.3 real values: OK=0, OUT_OF_MEMORY=0x2, UNKNOWN=0x5, NOT_ENOUGH_BITS=0x1002, UNSUPPORTED_FORMAT=0x2003, OUTPUT_BUFFER_TOO_SMALL=0x200C, PARSE_ERROR=0x4002, DECODE_FRAME_ERROR=0x4004, INVALID_CODE_BOOK=0x4006, UNSUPPORTED_PREDICTION=0x4007. Wrapper prints switch labels as if contiguous 1..33: rc=5 UNKNOWN is reported as AAC_DEC_NOT_ENOUGH_BITS; ConfigRaw rc=0x2003 is reported as AAC_DEC_ERROR_8195. Verified in aac_wrapper_edges.log and enumeration probe.",
+      "recommendation": "Replace numeric switch with symbolic FDK constants in each case (or default hex/decimal + name table generated from the header)."
+    },
+    {
+      "id": "D2",
+      "severity": "medium (API contract; not hit by complete MP4 AUs)",
+      "title": "needMoreInput contract is not met for split/truncated access units",
+      "files": [
+        "src/video/aac_decoder.h:33-43",
+        "src/video/aac_decoder.cpp:155-213"
+      ],
+      "evidence": "Header says needMoreInput=true when decoder needs more input for a truncated/split AU. Owner wrapper on fresh AU2 first/second half (340/680 B): ok=0, needMoreInput=0 both, errors mislabeled AAC_DEC_NOT_ENOUGH_BITS (FDK rc=5 UNKNOWN). Direct FDK fresh split halves also return UNKNOWN(5); primed direct FDK half returns INVALID_CODE_BOOK(0x4006); repeated DecodeFrame with no Fill returns NOT_ENOUGH_BITS(0x1002); second half after half AU returns 0x4007. No original movie triggers it (16,642 complete AUs, needMoreSeen=false everywhere).",
+      "recommendation": "Either implement pending-input buffering/retry until a complete AU is available, or document whole-AU-only and remove the needMoreInput promise; add split-AU negative test."
+    },
+    {
+      "id": "D3",
+      "severity": "medium (edge path; caller must supply >=1024 frames)",
+      "title": "small pcmOut buffer consumes and drops the current access unit",
+      "files": [
+        "src/video/aac_decoder.cpp:155-188"
+      ],
+      "evidence": "With maxFramesPerChannel=512 on non-silent AU K, FDK decodes into internal scratch, then wrapper returns error 'AAC: output buffer too small for 1024 frames' and frames=0. Next AU K+1 returns ref K+1 (exact) and AU K never appears; exact 1024 buffer returns ref K. AU is consumed before the size check.",
+      "recommendation": "Precheck frameSize > maxFramesPerChannel before Fill/Decode once known (AAC-LC frameSize=1024 can be required up front), or keep a pending-frame buffer; never consume/lose an AU on output-size error."
+    },
+    {
+      "id": "D4",
+      "severity": "medium (contract/raw stream; originals clipped so presented PCM unaffected)",
+      "title": "flush() appends unlimited zero frames after delayed tail; header claim is false",
+      "files": [
+        "src/video/aac_decoder.h:67-73",
+        "src/video/aac_decoder.cpp:216-254",
+        "tests/video/aac_decode_tests.cpp:113-125"
+      ],
+      "evidence": "FDK 2.0.3 DecodeFrame(..., AACDEC_FLUSH) returns AAC_DEC_OK indefinitely. Direct FDK after 8 non-silent AUs: call0 peak 32177, call1 peak 24436, calls2-5 rc=OK peak=0. After all 1902 logo AUs: owner wrapper flush 18 calls all returned true with 1024 zero frames each. Owner decodeTrack calls flush up to 16 times and appends every 1024-frame zero block to raw (contentFrames inflated); final presented PCM matches only because target duration clip discards tail. Fresh decoder flush returns FDK UNKNOWN(5), wrapper returns true with framesWritten=0.",
+      "recommendation": "Stop flush on all-zero output (or don't flush AAC-LC at all since all target frames come from AU decode); fix header/contract; return false or documented zero on fresh/error flush; remove flush append from decodeTrack tests or bound by target frames."
+    },
+    {
+      "id": "D5",
+      "severity": "low (reproducibility)",
+      "title": "build_aac.py deterministic archive claim requires SOURCE_DATE_EPOCH; script does not set it",
+      "files": [
+        "scripts/ps4/ci/build_aac.py:7",
+        "scripts/ps4/ci/build_aac.py:216-240"
+      ],
+      "evidence": "Two host builds without SOURCE_DATE_EPOCH produced different archives (ec37dbe254e61ff2... vs 1a3fe55048c24d58...); 92/100 objects identical, 8 differ in embedded __DATE__/__TIME__ (FDK_core.cpp.o, FDK_drcDecLib.cpp.o, tpdec_lib.cpp.o, ...). With SOURCE_DATE_EPOCH=0 both build_aac.py runs and build-aac.sh produced identical 1,241,074 B archive sha256 0e28f4d5e7c3b96d1f4c2c5711f9449bcdad4d384961897ca4a7a973695ffb2e.",
+      "recommendation": "Set SOURCE_DATE_EPOCH default (e.g. 0 or pinned release timestamp) in build script environment or pass compiler flag to avoid wall-clock strings, so stated reproducibility holds."
+    },
+    {
+      "id": "D6",
+      "severity": "blocker for fix05 audio closure (production PS4 build/runtime)",
+      "title": "Production PS4 build closure does not enable/link AAC and no production movie-audio source or playback wiring exists",
+      "files": [
+        "scripts/ps4/ci/build-ps4-runtime.sh:298-313",
+        "scripts/ps4/ci/build-ps4-full-package.sh:390-404",
+        ".github/workflows/build-ps4.yml:107-114,299-300,558-559,685-686",
+        "src/video/CMakeLists.txt:65-66",
+        "src/video/aac_decoder.cpp:265-316",
+        "src/video/movie_audio_output.h:57",
+        "tests/video/aac_decode_tests.cpp:113-125"
+      ],
+      "evidence": "build-ps4-runtime.sh and build-ps4-full-package.sh pass only -DDG_VIDEO_ENABLE_OPENH264=ON/DG_OPENH264_*; they never fetch/build FDK-AAC and never pass -DDG_VIDEO_ENABLE_AAC=ON -DDG_AAC_INCLUDE_DIR -DDG_AAC_LIBRARY. Workflow has only OpenH264 pins/fetch steps; validate-workflow.py and ps4_cross_compile_audit.py have no AAC checks. CMake option defaults OFF; with OFF, aac_decoder.cpp compiles the fail-closed stub (aacDecoderCompiled()=false; open/decode/flush fail with 'not compiled', proven by owner AAC_OFF tests PASS 1772). No production MovieAudioPcmSource implementation exists in src (only abstract class plus test MemoryPcmSource/StallablePcmSource); no production caller of MovieAudioGrainFeeder::setSource/renderGrain or Ps4AudioRuntime::openWithCallback in src/runtime or src/ps4_app (openWithCallback production caller only src/probe/ps4_probe_core.cpp:388 for a tone); VideoService only toggles audio clock flags. Therefore owner snapshot cannot decode movie audio in a production PS4 build and no decoded PCM reaches the audio output path.",
+      "recommendation": "Wire fetch-aac-ci.sh + build_aac.py --variant orbis into both production builders and CI workflow (pin v2.0.3 sha e25671cd...), pass DG_VIDEO_ENABLE_AAC=ON + DG_AAC_INCLUDE_DIR + DG_AAC_LIBRARY, add ELF closure check (e.g. defined aacDecoder_Open / absence of 'decoder is not compiled' stub marker + explicit backend marker string), implement Mp4Demuxer+AacDecoder MovieAudioPcmSource with presentation trim/clip, and wire it into VideoService + Ps4AudioRuntime::openWithCallback/MovieAudioRuntimeCallback with tests; update validate-workflow/audit guards."
+    },
+    {
+      "id": "M1",
+      "severity": "minor (API info timing)",
+      "title": "info() returns sampleRate=0, outputDelay=0 and hardcoded channels=2 before first decode",
+      "files": [
+        "src/video/aac_decoder.cpp:124-133,137-205,256-263"
+      ],
+      "evidence": "After open(1190): info() sr=0, ch=2, fs=1024, delay=0; after first decoded AU: sr=48000, ch=2, fs=1024, delay=1024. Opening mono ASC 1188 also reports channels=2 until decoded. Callers must not rely on info().sampleRate/channels/outputDelay before decoding (owner tests fall back to demuxer sampleRate and read outputDelay after decode).",
+      "recommendation": "Populate from ASC/first probe or document that info is only final after first decoded frame."
+    }
+  ],
+  "not_verified": [
+    "No OpenOrbis toolchain or physical PS4 console on agent-47 RDP: Orbis FDK archive build/link, final ELF, GNM present, and handing to sceAudioOut are console-PENDING.",
+    "Orbis archive hashes reported by agent-44 were not independently rebuilt here; only host FDK build and host wrapper parity were verified.",
+    "Prepared uniform720 pack AAC tracks were not re-probed in round 2; originals only.",
+    "No end-to-end movie playback on PS4: D6 production audio wiring is still absent on the owner snapshot."
+  ]
+}

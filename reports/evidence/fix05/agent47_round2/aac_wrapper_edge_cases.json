@@ -1,0 +1,20 @@
+{
+  "output_delay_and_exact_buffer": {"open":true,"delayAfterOpen":0,"frameSizeAfterOpen":1024,"sampleRateAfterOpen":0,"channelsAfterOpen":2,"decodeExact1024Ok":true,"frames":1024,"delayAfterFirstDecode":1024,"pcmMatchesRef":true},
+  "small_output_buffer": {"firstNonZeroAu":2,"auKMax512Ok":false,"auKError":"AAC: output buffer too small for 1024 frames","auKFrames":0,"auK1AfterOk":true,"auK1Frames":1024,"auK1EqualsRefK1":true,"auK1EqualsRefK":false,"exact1024BufferOk":true,"exact1024MatchesRefK":true},
+  "flush_behaviour": {"after2Aus_returned":true,"after2Aus_maxCalls":3,"after2Aus_writtenFrames":3072,"after2Aus_allZero":false,"after2Aus_error":"","secondFlush_returned":true,"secondFlush_writtenFrames":1024,"secondFlush_allZero":true,"fresh_returned":true,"fresh_writtenFrames":0,"fresh_allZero":true},
+  "split_access_unit": {"auIndex":2,"auSize":680,"firstHalfOk":false,"firstHalfNeedMoreInput":false,"firstHalfError":"AAC: aacDecoder_DecodeFrame failed: AAC_DEC_NOT_ENOUGH_BITS","firstHalfFrames":0,"secondHalfOk":false,"secondHalfNeedMoreInput":false,"secondHalfError":"AAC: aacDecoder_DecodeFrame failed: AAC_DEC_NOT_ENOUGH_BITS","secondHalfFrames":0,"combinedMatchesRefK":false},
+  "garbage_access_unit": {"garbageOk":false,"garbageNeedMoreInput":false,"garbageError":"AAC: aacDecoder_DecodeFrame failed: AAC_DEC_NOT_ENOUGH_BITS","garbageFrames":0,"freshGarbageOk":false,"freshGarbageError":"AAC: aacDecoder_DecodeFrame failed: AAC_DEC_NOT_ENOUGH_BITS","validAfterOk":true,"validAfterError":"","validAfterMatchesRefK":false},
+  "asc_cases": [
+    {"name":"empty","open":false,"error":"AAC: empty AudioSpecificConfig","sampleRate":0,"channels":0,"frameSize":0,"outputDelay":0},
+    {"name":"one_byte_0x10","open":false,"error":"AAC: aacDecoder_ConfigRaw failed: AAC_DEC_NOT_ENOUGH_BITS","sampleRate":0,"channels":0,"frameSize":0,"outputDelay":0},
+    {"name":"one_byte_0x11","open":false,"error":"AAC: aacDecoder_ConfigRaw failed: AAC_DEC_NOT_ENOUGH_BITS","sampleRate":0,"channels":0,"frameSize":0,"outputDelay":0},
+    {"name":"ff_ff","open":false,"error":"AAC: aacDecoder_ConfigRaw failed: AAC_DEC_NOT_ENOUGH_BITS","sampleRate":0,"channels":0,"frameSize":0,"outputDelay":0},
+    {"name":"00_00","open":false,"error":"AAC: aacDecoder_ConfigRaw failed: AAC_DEC_ERROR_8195","sampleRate":0,"channels":0,"frameSize":0,"outputDelay":0},
+    {"name":"1190_valid_lc_48k_stereo","open":true,"error":"","sampleRate":0,"channels":2,"frameSize":1024,"outputDelay":0},
+    {"name":"1190_plus_trailing_00","open":true,"error":"","sampleRate":0,"channels":2,"frameSize":1024,"outputDelay":0},
+    {"name":"1188_lc_48k_mono","open":true,"error":"","sampleRate":0,"channels":2,"frameSize":1024,"outputDelay":0}
+  ],
+  "error_paths": {"closedDecodeOk":false,"closedDecodeError":"AAC: decoder is not open","closedFlushReturned":false,"openValid":true,"reopenInvalidOk":false,"reopenInvalidError":"AAC: aacDecoder_ConfigRaw failed: AAC_DEC_NOT_ENOUGH_BITS","isOpenAfterFailedReopen":false},
+  "no_audio_cutin": {"opened":true,"audioPresent":false,"audioSamplesSize":0,"durationSeconds":0,"videoSamples":42,"audioSampleData0Ok":false,"audioSampleData0Error":"MP4: audio sample index 0 out of range (0 samples)","readAudioSample0Ok":false,"readAudioSample0Error":"MP4: audio sample index 0 out of range (0 samples)","openEmptyAscOk":false,"openEmptyAscError":"AAC: empty AudioSpecificConfig"},
+  "movie0": {"opened":true,"videoSamples":26,"videoPtsNeDts":9,"videoEditMediaTime":1000,"audioPresent":true,"audioSamples":52,"audioEditMediaTime":0,"audioDurationSeconds":1.08333,"audioPtsSeconds0":0,"audioPtsSecondsLast":1.088}
+}

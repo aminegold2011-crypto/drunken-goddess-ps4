@@ -1,0 +1,17 @@
+FDK-AAC decoder subset static library build (host)
+generator: scripts/ps4/ci/build_aac.py
+upstream: https://github.com/mstorsjo/fdk-aac
+upstream_tag: v2.0.3
+upstream_version: 2.0.3
+license: see upstream COPYING (FDK-AAC License / Apache-2.0 compatible)
+source_count: 100
+source_sha256: 20cc8083aebeb496a9e073ff658f9bde643757417ed77ccf2ae8464da75c9ae2
+variant: host
+compiler: C:/mingw64/bin/g++.exe (g++.exe (x86_64-posix-seh-rev2, Built by MinGW-Builds project) 14.2.0)
+archiver: C:/mingw64/bin/ar.exe (GNU ar (GNU Binutils) 2.44)
+library: libdg_aac.a
+library_size: 1241074
+library_sha256: 0e28f4d5e7c3b96d1f4c2c5711f9449bcdad4d384961897ca4a7a973695ffb2e
+public_api: aacDecoder_Open/aacDecoder_ConfigRaw/aacDecoder_Fill/aacDecoder_DecodeFrame/aacDecoder_Close/aacDecoder_GetStreamInfo
+host: win32
+flags: -std=gnu++11 -O2 -DNDEBUG -fno-exceptions -fno-rtti

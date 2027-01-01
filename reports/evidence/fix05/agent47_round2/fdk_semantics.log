@@ -1,0 +1,26 @@
+file=C:/dgps4-a47/work/fix05/original_movies/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/T_PRERENDER_OP_EN.mp4 asc_len=2 count=1902
+au sizes: 625 677 680 1046 1055 858 815 890
+[exp1] after open: sr=0 ch=0 fs=0 delay=0
+[exp1] au0 fillBytesValid=0 decode=OK(0) sr=48000 ch=2 fs=1024 delay=1024 peak=0
+[exp1] au1 fillBytesValid=0 decode=OK(0) sr=48000 ch=2 fs=1024 delay=1024 peak=0
+[exp1] au2 fillBytesValid=0 decode=OK(0) sr=48000 ch=2 fs=1024 delay=1024 peak=15
+[exp1] au3 fillBytesValid=0 decode=OK(0) sr=48000 ch=2 fs=1024 delay=1024 peak=42
+[exp1] au4 fillBytesValid=0 decode=OK(0) sr=48000 ch=2 fs=1024 delay=1024 peak=32685
+[exp1] au5 fillBytesValid=0 decode=OK(0) sr=48000 ch=2 fs=1024 delay=1024 peak=32767
+[exp1] au6 fillBytesValid=0 decode=OK(0) sr=48000 ch=2 fs=1024 delay=1024 peak=32303
+[exp1] au7 fillBytesValid=0 decode=OK(0) sr=48000 ch=2 fs=1024 delay=1024 peak=32256
+[exp1] flush call0 rc=OK(0) peak=32177 nonzero=2048 outDelay=1024
+[exp1] flush call1 rc=OK(0) peak=24436 nonzero=2048 outDelay=1024
+[exp1] flush call2 rc=OK(0) peak=0 nonzero=0 outDelay=1024
+[exp1] flush call3 rc=OK(0) peak=0 nonzero=0 outDelay=1024
+[exp1] flush call4 rc=OK(0) peak=0 nonzero=0 outDelay=1024
+[exp2] half fill=340 bytesValid=0 decode1=OTHER(16390/0x4006)
+[exp2] decode again without fill=NOT_ENOUGH_BITS(0x1002)
+[exp2] second half fill=340 bytesValid=0 decode2=OTHER(16391/0x4007)
+[exp2] state sr=48000 ch=2 delay=1024
+[exp3] junk decode=UNKNOWN(5) bytesValid=0
+[exp3] validAfterJunk=OK(0) sr=48000 ch=2 delay=1024
+[exp4] fresh au2=OK(0)
+[exp5] decode with 1024-frame buffer=OK(0)
+[exp5] decode with 512-frame buffer=OTHER(8204/0x200c)
+[exp6] fresh flush=UNKNOWN(5)

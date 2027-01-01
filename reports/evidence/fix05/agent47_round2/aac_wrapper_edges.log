@@ -1,0 +1,53 @@
+== 1. ConfigRaw return codes (direct FDK) ==
+  empty            rc=OK(0) bytesRemaining=0 si_sr=0 si_ch=0 si_fs=0 si_delay=0
+  one_byte_0x10    rc=UNKNOWN(5) bytesRemaining=1 si_sr=0 si_ch=0 si_fs=0 si_delay=0
+  one_byte_0x11    rc=UNKNOWN(5) bytesRemaining=1 si_sr=0 si_ch=0 si_fs=0 si_delay=0
+  ff_ff            rc=UNKNOWN(5) bytesRemaining=2 si_sr=0 si_ch=0 si_fs=0 si_delay=0
+  00_00            rc=UNSUPPORTED_FORMAT(0x2003) bytesRemaining=2 si_sr=0 si_ch=0 si_fs=0 si_delay=0
+  1190             rc=OK(0) bytesRemaining=2 si_sr=0 si_ch=0 si_fs=0 si_delay=0
+  1190_00          rc=OK(0) bytesRemaining=3 si_sr=0 si_ch=0 si_fs=0 si_delay=0
+  1188_mono        rc=OK(0) bytesRemaining=2 si_sr=0 si_ch=0 si_fs=0 si_delay=0
+  1190_ff          rc=OK(0) bytesRemaining=3 si_sr=0 si_ch=0 si_fs=0 si_delay=0
+== 2. Direct FDK fresh split AU2 ==
+  half=340 fill=OK(0) bytesValid=0 decode1=UNKNOWN(5)
+  rest=340 fill=OK(0) bytesValid=0 decode2=UNKNOWN(5)
+== 2b. Direct FDK primed split AU2 ==
+  half decode1=INVALID_CODE_BOOK(0x4006) decodeAgain(no fill)=NOT_ENOUGH_BITS(0x1002)
+  rest decode2=OTHER(16391/0x4007)
+== 3. Owner wrapper fresh split AU2 ==
+  first half: ok=0 needMore=0 frames=0 err=AAC: aacDecoder_DecodeFrame failed: AAC_DEC_NOT_ENOUGH_BITS
+  second half: ok=0 needMore=0 frames=0 err=AAC: aacDecoder_DecodeFrame failed: AAC_DEC_NOT_ENOUGH_BITS
+== 4. Owner wrapper full logo decode + per-call flush ==
+  open=1 info_before: sr=0 ch=2 fs=1024 delay=0
+  decoded ok=1902 errors=0 info_after: sr=48000 ch=2 delay=1024
+  flush0 returned=1 frames=1024 peak=0 nonzero=0 err=
+  flush1 returned=1 frames=1024 peak=0 nonzero=0 err=
+  flush2 returned=1 frames=1024 peak=0 nonzero=0 err=
+  flush3 returned=1 frames=1024 peak=0 nonzero=0 err=
+  flush4 returned=1 frames=1024 peak=0 nonzero=0 err=
+  flush5 returned=1 frames=1024 peak=0 nonzero=0 err=
+  flush6 returned=1 frames=1024 peak=0 nonzero=0 err=
+  flush7 returned=1 frames=1024 peak=0 nonzero=0 err=
+  flush8 returned=1 frames=1024 peak=0 nonzero=0 err=
+  flush9 returned=1 frames=1024 peak=0 nonzero=0 err=
+  flush10 returned=1 frames=1024 peak=0 nonzero=0 err=
+  flush11 returned=1 frames=1024 peak=0 nonzero=0 err=
+  flush12 returned=1 frames=1024 peak=0 nonzero=0 err=
+  flush13 returned=1 frames=1024 peak=0 nonzero=0 err=
+  flush14 returned=1 frames=1024 peak=0 nonzero=0 err=
+  flush15 returned=1 frames=1024 peak=0 nonzero=0 err=
+  flush16 returned=1 frames=1024 peak=0 nonzero=0 err=
+  flush17 returned=1 frames=1024 peak=0 nonzero=0 err=
+== 5. Owner wrapper info() on mono/odd ASC before decode ==
+  empty            open=0 err=AAC: empty AudioSpecificConfig                          sr=0 ch=0 fs=0
+  one_byte_0x10    open=0 err=AAC: aacDecoder_ConfigRaw failed: AAC_DEC_NOT_ENOUGH_BITS sr=0 ch=0 fs=0
+  one_byte_0x11    open=0 err=AAC: aacDecoder_ConfigRaw failed: AAC_DEC_NOT_ENOUGH_BITS sr=0 ch=0 fs=0
+  ff_ff            open=0 err=AAC: aacDecoder_ConfigRaw failed: AAC_DEC_NOT_ENOUGH_BITS sr=0 ch=0 fs=0
+  00_00            open=0 err=AAC: aacDecoder_ConfigRaw failed: AAC_DEC_ERROR_8195    sr=0 ch=0 fs=0
+  1190             open=1 err=                                                        sr=0 ch=2 fs=1024
+  1190_00          open=1 err=                                                        sr=0 ch=2 fs=1024
+  1188_mono        open=1 err=                                                        sr=0 ch=2 fs=1024
+  1190_ff          open=1 err=                                                        sr=0 ch=2 fs=1024
+== 6. Owner wrapper truncated AU (1 byte) then full AU ==
+  1-byte: ok=0 needMore=0 err=AAC: aacDecoder_DecodeFrame failed: AAC_DEC_NOT_ENOUGH_BITS
+  next full AU0: ok=1 needMore=0 frames=1024 err=
