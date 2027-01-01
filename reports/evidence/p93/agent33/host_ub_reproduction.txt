@@ -1,0 +1,53 @@
+# p93 agent-33 - host-compiled U10 gate UB reproduction (pre-fix 5ad3c14a vs p16-fixed 7fbce423)
+
+Host: agent-33 RDP (Windows, 4 logical CPUs). Source: git worktree of 5ad3c14a (pre-fix) and 7fbce423 (5ad3c14a + b713d4ef p16 delta).
+Driver source: reports/evidence/p93/agent33/u10_host_driver_agent33.cpp (calls search::native_can_advance_challenge on the 5 p16-agent6 parity fixture rows u10_can_advance[12..16]: ca_win_intmax, ca_win_intmax_reqmax, ca_win_intmax_minus1, ca_win_intmax_minus1_reqmax, ca_win_intmax_minus5; all expected false).
+
+## A. g++ (MinGW-Builds 14.2.0) -std=c++20 -O2, search_collection.cpp compiled directly with the driver
+commands:
+  g++ -std=c++20 -O2 -I src_5ad3c14a/src -I src_5ad3c14a/src/gameplay u10_driver.cpp src_5ad3c14a/src/gameplay/search_collection.cpp -o u10_pre_gcc.exe
+  g++ -std=c++20 -O2 -I src_7fbce423/src -I src_7fbce423/src/gameplay u10_driver.cpp src_7fbce423/src/gameplay/search_collection.cpp -o u10_post_gcc.exe
+
+### pre-fix 5ad3c14a output (5/5 mismatch vs oracle/exe; returns true)
+ca_win_intmax result=true
+ca_win_intmax_reqmax result=true
+ca_win_intmax_minus1 result=true
+ca_win_intmax_minus1_reqmax result=true
+ca_win_intmax_minus5 result=true
+### post-fix 7fbce423 output (5/5 match oracle/exe; returns false)
+ca_win_intmax result=false
+ca_win_intmax_reqmax result=false
+ca_win_intmax_minus1 result=false
+ca_win_intmax_minus1_reqmax result=false
+ca_win_intmax_minus5 result=false
+
+## B. MSVC 19.44.35207 cl /std:c++20 /O2 /MD, linking the CMake Release static libs built from each tree
+commands:
+  cmake -S src_5ad3c14a -B build_5ad3c14a -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=cl -DCMAKE_CXX_COMPILER=cl -DDG_BUILD_TESTS=OFF && ninja -C build_5ad3c14a dg_search_collection
+  cl /nologo /std:c++20 /O2 /MD /EHsc /Fe:u10_pre_cl.exe u10_driver.cpp build_5ad3c14a/lib/dg_search_collection.lib
+  cl /nologo /std:c++20 /O2 /MD /EHsc /Fe:u10_post_cl.exe u10_driver.cpp build_7fbce423/lib/dg_search_collection.lib
+
+### pre-fix 5ad3c14a lib output (3/5 mismatch: INT_MAX-1 and INT_MAX-5 rows return true; INT_MAX rows false)
+ca_win_intmax result=false
+ca_win_intmax_reqmax result=false
+ca_win_intmax_minus1 result=true
+ca_win_intmax_minus1_reqmax result=true
+ca_win_intmax_minus5 result=true
+### post-fix 7fbce423 lib output (5/5 match oracle/exe; returns false)
+ca_win_intmax result=false
+ca_win_intmax_reqmax result=false
+ca_win_intmax_minus1 result=false
+ca_win_intmax_minus1_reqmax result=false
+ca_win_intmax_minus5 result=false
+
+## C. full host build/test of merged tree 7fbce423 (MSVC Release, Ninja)
+ctest: 100% tests passed, 0 tests failed out of 201
+agent-6 parity probe (build_7fbce423/bin/dg_p16_agent6_search_parity_probe.exe) run via tools/gameplay/p16_agent6_search_parity.py --check:
+  u10_can_advance: PASS items=35 mismatches=0
+total_items=1284 mismatches=0
+RESULT: PASS
+
+## D. interpretation
+- Host g++ -O2 miscompiles the pre-fix signed-overflow C++ on 5/5 ca_win_intmax* rows (SIGNED setle/setge gate); MSVC /O2 miscompiles 3/5 (INT_MAX-1, INT_MAX-5). This reproduces agent-19/agent-6 host parity mismatch u10_can_advance[12..16] (g++) / [14..16] (msvc).
+- The canonical PS4 ELF a1b86d9f (clang/Orbis) compiled the same pre-fix source into an UNSIGNED setbe gate (0f 96 c0); see gate_disasm_excerpts.txt and p16_delta_elf_exe_audit.json: it is semantically equivalent to the shipping exe on the boundary grid (38,304), 200,000 deterministic random inputs and all 5 critical rows (returns false).
+- The p16-fixed PS4 ELF 9f39fd06 compiles the exact exe semantics (64-bit sum, unsigned setbe) and is also equivalent on all tests. The linked delta between the two ELFs is only native_can_advance_challenge (204->216 B; all later symbol addresses +16; no symbols added/removed; U11/U18/U19 search_native_rules symbols absent in both).

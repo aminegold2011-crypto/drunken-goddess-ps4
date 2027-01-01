@@ -1,0 +1,281 @@
+{
+  "checks": [
+    {
+      "blocking": true,
+      "detail": "sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 bytes=151393064 expected=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082/151393064",
+      "id": "exe.sha256",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "va=0x144e08212 rva=0x4e08212 fileoff=0x4e07812 bytes=8b8774020000ffc083f8017cd185db7ecd398f380200007cc5486396a800000085d27eba4863c84803cb483bca7faf",
+      "id": "exe.u10_gate_bytes",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "va=0x144e08170 rva=0x4e08170 fileoff=0x4e07770 bytes=48895c24084889742410574883ec204863da",
+      "id": "exe.u10_prologue",
+      "ok": true
+    },
+    {
+      "blocking": false,
+      "detail": "first16=48895c2410574883ec20488b01ff9070 expected_prefix=48895c2410",
+      "id": "exe.p16_entry.U11_SoulEnduresRecall_0x144d92950",
+      "ok": true
+    },
+    {
+      "blocking": false,
+      "detail": "first16=48895c240848896c2410488974241848 expected_prefix=48895c240848896c2410",
+      "id": "exe.p16_entry.U11_HasEscapeSpecialSoul_0x144d91a70",
+      "ok": true
+    },
+    {
+      "blocking": false,
+      "detail": "first16=488bc45541554156488d68a14881ec90 expected_prefix=488bc45541554156",
+      "id": "exe.p16_entry.U19_NotifyFamDefeatedBySkillItem_0x144e2f190",
+      "ok": true
+    },
+    {
+      "blocking": false,
+      "detail": "first16=40535541564883ec20488bda488be9e8 expected_prefix=40535541564883ec20",
+      "id": "exe.p16_entry.U19_GrantKeyItem_0x144e2e240",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "sha256=a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7 bytes=8561560 expected=a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7/8561560",
+      "id": "elf.canon.sha256",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "sha256=9f39fd066c4553e5cc008961f15a8ebc272d6c58aee6d993a38cbb9a347d6dd3 bytes=8561560 expected=9f39fd066c4553e5cc008961f15a8ebc272d6c58aee6d993a38cbb9a347d6dd3/8561560",
+      "id": "elf.fixed.sha256",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "symbol=_ZN2dg8gameplay6search28native_can_advance_challengeERKNS1_21NativeChallengePlayerEPKNS1_19NativeChallengeDataEi vaddr=0x31e0c0 size=204 folded=True fixed=False code=4885f67452448b0631c04183f8027c494439077544488b46184885c07439554889e54883c6184889f10f1f80000000004531c944394020410f9cc1480f4dc84a8b04c84885c075e84839f17406443b41207d0731c05dc331c0c380793000741f488b71384c8b414031c04c39c6740e90391674234883c6084c39c675f35dc383fa05740cbe2003000083fa0a7410ebc3be90010000eb078b760485f678b58079280175af31c085d27ed3448b47044585c078ca3977087cc58b412c85c07e94428d0c02ffc139c10f96c05dc3",
+      "id": "elf.canon.u10_folded_unsigned_gate",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "symbol=_ZN2dg8gameplay6search28native_can_advance_challengeERKNS1_21NativeChallengePlayerEPKNS1_19NativeChallengeDataEi vaddr=0x31e0c0 size=216 fixed=True folded=False code=4885f67452448b0631c04183f8027c494439077544488b46184885c07439554889e54883c6184889f10f1f80000000004531c944394020410f9cc1480f4dc84a8b04c84885c075e84839f17406443b41207d0731c05dc331c0c380793000741f488b71384c8b414031c04c39c6740e90391674234883c6084c39c675f35dc383fa05740cbe2003000083fa0a7410ebc3be90010000eb078b760485f678b58079280175af31c085d27ed3448b47044181f8feffff7f77c63977087cc14863412c4885c07e8e41ffc04489c189d24801ca4839c20f96c05dc3",
+      "id": "elf.fixed.u10_overflow_safe_gate",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "{\"app0_shaders_substr\": 1, \"drive_c_slash\": 0, \"host_git_path\": 0, \"nul_wrapped_app0_shaders\": 1, \"program_files\": 0}",
+      "id": "elf.canon.clean_shader_path",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "{\"app0_shaders_substr\": 1, \"drive_c_slash\": 0, \"host_git_path\": 0, \"nul_wrapped_app0_shaders\": 1, \"program_files\": 0}",
+      "id": "elf.fixed.clean_shader_path",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "canon_hits=[] fixed_hits=[] (U11/U18/U19 search_native_rules TU has no runtime callers; archive member not linked)",
+      "id": "elf.delta.no_search_rules_symbols",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "u10_size 204->216; symbols only_in_fixed=0 only_in_canon=0; other_size_changed=[]; symbol_addr_deltas=[16]; sections_equal=True rodata_same_size=True",
+      "id": "elf.delta.only_u10_symbol_changed",
+      "ok": true
+    },
+    {
+      "blocking": false,
+      "detail": "only_in_fixed=[]",
+      "id": "elf.delta.no_new_global_symbols",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "grid=38304 mismatches=0 samples=[]",
+      "id": "emu.boundary_grid.exe_vs_fixed",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "grid=38304 mismatches=0 samples=[]",
+      "id": "emu.boundary_grid.exe_vs_canon",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "random_cases=200000 mismatches=0 samples=[]",
+      "id": "emu.random_200k.exe_vs_canon",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "random_cases=200000 mismatches=0 samples=[]",
+      "id": "emu.random_200k.exe_vs_fixed",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "[{\"id\": \"ca_win_intmax\", \"win\": 2147483647, \"req\": 10, \"two_opts\": true, \"rounds\": 5, \"exe\": false, \"canon\": false, \"fixed\": false, \"expected\": false}, {\"id\": \"ca_win_intmax_reqmax\", \"win\": 2147483647, \"req\": 2147483647, \"two_opts\": false, \"rounds\": 5, \"exe\": false, \"canon\": false, \"fixed\": false, \"expected\": false}, {\"id\": \"ca_win_intmax_minus1\", \"win\": 2147483646, \"req\": 10, \"two_opts\": true, \"rounds\": 5, \"exe\": false, \"canon\": false, \"fixed\": false, \"expected\": false}, {\"id\": \"ca_win_intmax_minus1_reqmax\", \"win\": 2147483646, \"req\": 2147483647, \"two_opts\": false, \"rounds\": 5, \"exe\": false, \"canon\": false, \"fixed\": false, \"expected\": false}, {\"id\": \"ca_win_intmax_minus5\", \"win\": 2147483642, \"req\": 10, \"two_opts\": true, \"rounds\": 5, \"exe\": false, \"canon\": false, \"fixed\": false, \"expected\": false}]",
+      "id": "emu.critical_fixtures_12_16_match_exe",
+      "ok": true
+    }
+  ],
+  "checks_blocking_failed": [],
+  "checks_failed": [],
+  "checks_total": 21,
+  "elf_canonical": {
+    "bytes": 8561560,
+    "gate_form": "folded_unsigned_setbe",
+    "path": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\canon_a1b86d9f.elf",
+    "search_rules_symbols": 0,
+    "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "tokens": {
+      "app0_shaders_substr": 1,
+      "drive_c_slash": 0,
+      "host_git_path": 0,
+      "nul_wrapped_app0_shaders": 1,
+      "program_files": 0
+    },
+    "u10_size": 204,
+    "u10_vaddr": "0x31e0c0"
+  },
+  "elf_p16_fixed": {
+    "bytes": 8561560,
+    "gate_form": "overflow_safe_64bit_setbe",
+    "path": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\a19_9f39fd06.elf",
+    "search_rules_symbols": 0,
+    "sha256": "9f39fd066c4553e5cc008961f15a8ebc272d6c58aee6d993a38cbb9a347d6dd3",
+    "tokens": {
+      "app0_shaders_substr": 1,
+      "drive_c_slash": 0,
+      "host_git_path": 0,
+      "nul_wrapped_app0_shaders": 1,
+      "program_files": 0
+    },
+    "u10_size": 216,
+    "u10_vaddr": "0x31e0c0"
+  },
+  "elf_symbol_delta": {
+    "only_in_canon": [],
+    "only_in_fixed": [],
+    "other_size_changed": [],
+    "rodata_same_size": true,
+    "sections_equal": true,
+    "symbol_addr_deltas": [
+      16
+    ],
+    "u10_size_after": 216,
+    "u10_size_before": 204
+  },
+  "emulation": {
+    "boundary_canon_samples": [],
+    "boundary_exe_vs_canon": 0,
+    "boundary_exe_vs_fixed": 0,
+    "boundary_grid_total": 38304,
+    "critical_fixture_rows": [
+      {
+        "canon": false,
+        "exe": false,
+        "expected": false,
+        "fixed": false,
+        "id": "ca_win_intmax",
+        "req": 10,
+        "rounds": 5,
+        "two_opts": true,
+        "win": 2147483647
+      },
+      {
+        "canon": false,
+        "exe": false,
+        "expected": false,
+        "fixed": false,
+        "id": "ca_win_intmax_reqmax",
+        "req": 2147483647,
+        "rounds": 5,
+        "two_opts": false,
+        "win": 2147483647
+      },
+      {
+        "canon": false,
+        "exe": false,
+        "expected": false,
+        "fixed": false,
+        "id": "ca_win_intmax_minus1",
+        "req": 10,
+        "rounds": 5,
+        "two_opts": true,
+        "win": 2147483646
+      },
+      {
+        "canon": false,
+        "exe": false,
+        "expected": false,
+        "fixed": false,
+        "id": "ca_win_intmax_minus1_reqmax",
+        "req": 2147483647,
+        "rounds": 5,
+        "two_opts": false,
+        "win": 2147483646
+      },
+      {
+        "canon": false,
+        "exe": false,
+        "expected": false,
+        "fixed": false,
+        "id": "ca_win_intmax_minus5",
+        "req": 10,
+        "rounds": 5,
+        "two_opts": true,
+        "win": 2147483642
+      }
+    ],
+    "random_exe_vs_canon": 0,
+    "random_exe_vs_fixed": 0,
+    "random_samples": [],
+    "random_total": 200000
+  },
+  "exe": {
+    "bytes": 151393064,
+    "imagebase": "0x140000000",
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "u10_gate_bytes": "8b8774020000ffc083f8017cd185db7ecd398f380200007cc5486396a800000085d27eba4863c84803cb483bca7faf",
+    "u10_gate_fileoff": 81819666
+  },
+  "finding": "canonical PS4 ELF a1b86d9f U10 gate is semantically equivalent to the shipping exe (folded 32-bit unsigned compare); p16-fixed ELF 9f39fd06 compiles the exact exe semantics; the 5 parity mismatches are a host g++-O2 signed-compare UB artifact, not present in the canonical PS4 ELF; U11/U18/U19 search_native_rules symbols are not linked into either ELF; linked p16 delta = U10 code only",
+  "p16_entry_spot_checks": {
+    "U11_HasEscapeSpecialSoul_0x144d91a70": {
+      "fileoff": 81334384,
+      "first16": "48895c240848896c2410488974241848",
+      "ok": true,
+      "va": "0x144d91a70"
+    },
+    "U11_SoulEnduresRecall_0x144d92950": {
+      "fileoff": 81338192,
+      "first16": "48895c2410574883ec20488b01ff9070",
+      "ok": true,
+      "va": "0x144d92950"
+    },
+    "U19_GrantKeyItem_0x144e2e240": {
+      "fileoff": 81975360,
+      "first16": "40535541564883ec20488bda488be9e8",
+      "ok": true,
+      "va": "0x144e2e240"
+    },
+    "U19_NotifyFamDefeatedBySkillItem_0x144e2f190": {
+      "fileoff": 81979280,
+      "first16": "488bc45541554156488d68a14881ec90",
+      "ok": true,
+      "va": "0x144e2f190"
+    }
+  },
+  "task": "p93-agent33-p16-delta-elf-exe-audit",
+  "verdict": "PASS"
+}

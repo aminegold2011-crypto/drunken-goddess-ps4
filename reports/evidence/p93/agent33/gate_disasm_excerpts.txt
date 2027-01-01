@@ -1,0 +1,98 @@
+# p93 agent-33 - original exe / PS4 ELF / host-compiler U10 gate excerpts
+
+## 1. shipping exe 0x144e08170 prologue (fileoff 0x4e07770) and gate 0x144e08212..0x144e08241 (fileoff 0x4e07812)
+144e08170: 48 89 5c 24 08              	mov	qword ptr [rsp + 0x8], rbx
+144e08175: 48 89 74 24 10              	mov	qword ptr [rsp + 0x10], rsi
+144e0817a: 57                          	push	rdi
+144e0817b: 48 83 ec 20                 	sub	rsp, 0x20
+144e0817f: 48 63 da                    	movsxd	rbx, edx
+144e0820e: 00 00                       	add	byte ptr [rax], al
+144e08210: 74 de                       	je	0x144e081f0 
+144e08212: 8b 87 74 02 00 00           	mov	eax, dword ptr [rdi + 0x274]
+144e08218: ff c0                       	inc	eax
+144e0821a: 83 f8 01                    	cmp	eax, 0x1
+144e0821d: 7c d1                       	jl	0x144e081f0 
+144e0821f: 85 db                       	test	ebx, ebx
+144e08221: 7e cd                       	jle	0x144e081f0 
+144e08223: 39 8f 38 02 00 00           	cmp	dword ptr [rdi + 0x238], ecx
+144e08229: 7c c5                       	jl	0x144e081f0 
+144e0822b: 48 63 96 a8 00 00 00        	movsxd	rdx, dword ptr [rsi + 0xa8]
+144e08232: 85 d2                       	test	edx, edx
+144e08234: 7e ba                       	jle	0x144e081f0 
+144e08236: 48 63 c8                    	movsxd	rcx, eax
+144e08239: 48 03 cb                    	add	rcx, rbx
+144e0823c: 48 3b ca                    	cmp	rcx, rdx
+144e0823f: 7f af                       	jg	0x144e081f0 
+144e08241: 48 8b 5c 24 30              	mov	rbx, qword ptr [rsp + 0x30]
+
+## 2. canonical PS4 ELF a1b86d9f native_can_advance_challenge gate @0x31e16a..0x31e18b (fileoff 0x32216a) - folded, UNSIGNED setbe
+  31e16a: 44 8b 47 04                  	mov	r8d, dword ptr [rdi + 0x4]
+  31e16e: 45 85 c0                     	test	r8d, r8d
+  31e171: 78 ca                        	js	0x31e13d 
+  31e173: 39 77 08                     	cmp	dword ptr [rdi + 0x8], esi
+  31e176: 7c c5                        	jl	0x31e13d 
+  31e178: 8b 41 2c                     	mov	eax, dword ptr [rcx + 0x2c]
+  31e17b: 85 c0                        	test	eax, eax
+  31e17d: 7e 94                        	jle	0x31e113 
+  31e17f: 42 8d 0c 02                  	lea	ecx, [rdx + r8]
+  31e183: ff c1                        	inc	ecx
+  31e185: 39 c1                        	cmp	ecx, eax
+  31e187: 0f 96 c0                     	setbe	al
+  31e18a: 5d                           	pop	rbp
+  31e18b: c3                           	ret
+
+## 3. p16-merged PS4 ELF 9f39fd06 native_can_advance_challenge gate @0x31e16a..0x31e197 (fileoff 0x32216a) - overflow-safe 64-bit, UNSIGNED setbe
+  31e16a: 44 8b 47 04                  	mov	r8d, dword ptr [rdi + 0x4]
+  31e16e: 41 81 f8 fe ff ff 7f         	cmp	r8d, 0x7ffffffe
+  31e175: 77 c6                        	ja	0x31e13d 
+  31e177: 39 77 08                     	cmp	dword ptr [rdi + 0x8], esi
+  31e17a: 7c c1                        	jl	0x31e13d 
+  31e17c: 48 63 41 2c                  	movsxd	rax, dword ptr [rcx + 0x2c]
+  31e180: 48 85 c0                     	test	rax, rax
+  31e183: 7e 8e                        	jle	0x31e113 
+  31e185: 41 ff c0                     	inc	r8d
+  31e188: 44 89 c1                     	mov	ecx, r8d
+  31e18b: 89 d2                        	mov	edx, edx
+  31e18d: 48 01 ca                     	add	rdx, rcx
+  31e190: 48 39 c2                     	cmp	rdx, rax
+  31e193: 0f 96 c0                     	setbe	al
+  31e196: 5d                           	pop	rbp
+  31e197: c3                           	ret
+
+## 4. g++ 14.2.0 -O2 host build of 5ad3c14a search_collection.cpp (pre-fix): SIGNED setge/setle under signed-overflow UB (returns true on ca_win_intmax*)
+14000a8f0: 45 8b 51 04                 	mov	r10d, dword ptr [r9 + 0x4]
+14000a8f4: 44 89 d1                    	mov	ecx, r10d
+14000a8f7: c1 e9 1f                    	shr	ecx, 0x1f
+14000a8fa: 45 85 c0                    	test	r8d, r8d
+14000a8fd: 0f 9e c0                    	setle	al
+14000a900: 08 c8                       	or	al, cl
+14000a902: 75 1c                       	jne	0x14000a920 
+14000a904: 41 3b 51 08                 	cmp	edx, dword ptr [r9 + 0x8]
+14000a908: 7f a3                       	jg	0x14000a8ad 
+14000a90a: 41 8b 53 2c                 	mov	edx, dword ptr [r11 + 0x2c]
+14000a90e: 85 d2                       	test	edx, edx
+14000a910: 7e 9b                       	jle	0x14000a8ad 
+14000a912: 43 8d 44 02 01              	lea	eax, [r10 + r8 + 0x1]
+14000a917: 39 c2                       	cmp	edx, eax
+14000a919: 0f 9d c0                    	setge	al
+14000a91c: 5b                          	pop	rbx
+14000a91d: c3                          	ret
+
+## 5. g++ 14.2.0 -O2 host build of 7fbce423 search_collection.cpp (post-fix): explicit win+1 wrap + 64-bit compare
+14000a8f0: 41 8b 41 04                 	mov	eax, dword ptr [r9 + 0x4]
+14000a8f4: 8d 50 01                    	lea	edx, [rax + 0x1]
+14000a8f7: 85 d2                       	test	edx, edx
+14000a8f9: 0f 9e c0                    	setle	al
+14000a8fc: 45 85 c0                    	test	r8d, r8d
+14000a8ff: 41 0f 9e c2                 	setle	r10b
+14000a903: 44 08 d0                    	or	al, r10b
+14000a906: 75 28                       	jne	0x14000a930 
+14000a908: 41 3b 49 08                 	cmp	ecx, dword ptr [r9 + 0x8]
+14000a90c: 7f 9f                       	jg	0x14000a8ad 
+14000a90e: 49 63 4b 2c                 	movsxd	rcx, dword ptr [r11 + 0x2c]
+14000a912: 85 c9                       	test	ecx, ecx
+14000a914: 7e 97                       	jle	0x14000a8ad 
+14000a916: 89 d0                       	mov	eax, edx
+14000a918: 4d 63 c0                    	movsxd	r8, r8d
+14000a91b: 4c 01 c0                    	add	rax, r8
+14000a91e: 48 39 c1                    	cmp	rcx, rax

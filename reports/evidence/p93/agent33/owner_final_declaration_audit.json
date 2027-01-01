@@ -1,0 +1,157 @@
+{
+  "checks": [
+    {
+      "blocking": true,
+      "detail": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\a51_final_export\\reports\\evidence\\p93\\final_delivery.json",
+      "id": "files.final_delivery_exists",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "mismatches={}",
+      "id": "final_delivery.pins",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "mirrors=['https://gofile.io/d/bIQhZEZ8', 'https://gofile.io/d/shdjU7So']",
+      "id": "final_delivery.mirrors",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "supersedes={'tag': 'ps4-fake-pkg-v2.0', 'sha256': '9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866'}",
+      "id": "final_delivery.supersedes_v20",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "sha256=732400311ee014b32faa07e1c0f5b8e9f8665f1b0a27bd663e92b7624fd87cdf",
+      "id": "release_manifest.sha256",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "schema=dg.ps4-release-single/1 package={'bytes': 2784952320, 'magic': '7f434e54', 'name': 'IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg', 'sha256': 'c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755'}",
+      "id": "release_manifest.package",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "listed={'package-report.json': 'acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51', 'build-info.txt': '2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc', 'reproduce.sh': '7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c'} actual={'package-report.json': 'acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51', 'build-info.txt': '2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc', 'reproduce.sh': '7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c'}",
+      "id": "release_manifest.files",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "got={'IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg': 'c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755', 'package-report.json': 'acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51', 'build-info.txt': '2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc', 'reproduce.sh': '7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c', 'release-manifest.json': '732400311ee014b32faa07e1c0f5b8e9f8665f1b0a27bd663e92b7624fd87cdf'}",
+      "id": "sha256sums.entries",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "# full_package=IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg bytes=2784952320 sha256=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "id": "sha256sums.full_package_comment",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "files={'package-report.json': 'acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51', 'build-info.txt': '2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc', 'reproduce.sh': '7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c'}",
+      "id": "sha256sums.local_files_match",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "mismatches={}",
+      "id": "build_info.kv_pins",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "sha256=2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+      "id": "build_info.sha256",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "sha256=7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c",
+      "id": "reproduce.sha256",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "repo_commit_at_build=5ad3c14a... quoted or bare present=True",
+      "id": "reproduce.source_commit",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "PS4_SPLIT_RELEASE='0' and PS4_PACKAGE_MODE='full' present=True",
+      "id": "reproduce.single_file_mode",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "hits=[]",
+      "id": "stale_scan.final_delivery",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "hits=[]",
+      "id": "stale_scan.release_manifest",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "hits=[]",
+      "id": "stale_scan.sha256sums",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "hits=[]",
+      "id": "stale_scan.build_info",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "hits=[]",
+      "id": "stale_scan.reproduce",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "bytes=17757",
+      "id": "owner_report.exists",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "pkg=True elf=True url=True",
+      "id": "owner_report.canonical_pins",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "mentions OpenH264 OFF / p16 delta / PENDING",
+      "id": "owner_report.open_items",
+      "ok": true
+    },
+    {
+      "blocking": true,
+      "detail": "unchecked '- [ ]' count=0",
+      "id": "owner_report.no_unchecked_checkboxes",
+      "ok": true
+    }
+  ],
+  "checks_failed": [],
+  "checks_total": 24,
+  "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+  "official_url": "https://gofile.io/d/mIkbc6ge",
+  "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "release_tag": "ps4-fake-pkg-v2.1",
+  "source_ref": "origin/agent-51/p93@d8d0a25f (report updated), final commit 35e15dee",
+  "task": "p93-agent33-owner-final-declaration-audit",
+  "verdict": "PASS"
+}
