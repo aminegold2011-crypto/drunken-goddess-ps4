@@ -1,0 +1,73 @@
+{
+  "reviewed_owner_commit": "d7f91cdf15b9c564c587a6d38d3bd96c792ebc8e (origin/agent-26/fix02, based on origin/agent-2/p95 a520f1f1)",
+  "helper_branch": "agent-4/help-fix02",
+  "host_build": {
+    "build_dir": "C:/dgps4-a4/work/fix02_a4/build_review",
+    "generator": "Ninja",
+    "cmake": "3.31.6",
+    "compiler": "MinGW g++ 14.2.0 (x86_64-posix-seh-rev2)",
+    "build_type": "Release",
+    "tests": "DG_BUILD_TESTS=ON",
+    "targets_built": [
+      "dg_ps4_app",
+      "dg_ps4_runtime_engine_tests",
+      "dg_ps4_entry_real_flow_tests",
+      "dg_ps4_runtime_entry_flow_tests",
+      "dg_ps4_fix02_entry_wiring_tests",
+      "dg_ps4_crash_handler_tests"
+    ]
+  },
+  "ctest": {
+    "command": "ctest -R \"dg_ps4_app_tests|dg_ps4_runtime_engine_tests|dg_ps4_entry_real_flow_tests|dg_ps4_runtime_entry_flow_tests|dg_ps4_fix02_entry_wiring_tests|dg_ps4_crash_handler_tests\" --output-on-failure",
+    "result": "6/6 Passed",
+    "tests": {
+      "dg_ps4_app_tests": "0.15s",
+      "dg_ps4_runtime_engine_tests": "1.01s",
+      "dg_ps4_entry_real_flow_tests": "0.72s",
+      "dg_ps4_runtime_entry_flow_tests": "0.70s",
+      "dg_ps4_fix02_entry_wiring_tests": "3.08s",
+      "dg_ps4_crash_handler_tests": "0.09s"
+    },
+    "repeat_after_comment_fix": "6/6 Passed in 3.79s"
+  },
+  "python_bundle_reference_tests": {
+    "command": "python -X utf8 tests/ps4/test_bundle_reference.py",
+    "result": "Ran 16 tests ... OK (5.515s)",
+    "includes": "PackageExtraStagingTests.test_plan_accepts_analysis_and_data_extras"
+  },
+  "clang_ps4_syntax_check": {
+    "compiler": "clang version 20.1.8 (C:/Program Files/LLVM/bin/clang++.exe)",
+    "flags": "-std=c++17 -fsyntax-only -Wall -Wextra -Wpedantic -Werror -Wno-deprecated-declarations -DDG_TARGET_PS4=1 -DDG_PS4_GNM=1",
+    "includes": [
+      "src",
+      "src/persistence/include",
+      "src/audio/include",
+      "src/audio_session/include",
+      "src/save/include",
+      "src/story/include",
+      "src/replay/include",
+      "src/video",
+      "src/video/include",
+      "src/render/include",
+      "src/avsync",
+      "src/assets",
+      "src/event_runtime/include",
+      "src/gameplay"
+    ],
+    "sources": [
+      "src/ps4_app/ps4_entry.cpp",
+      "src/ps4_app/ps4_runtime_ports.cpp",
+      "src/ps4_app/runtime_startup.cpp",
+      "src/ps4_app/crash_handler.cpp",
+      "src/ps4_app/shared_assets.cpp",
+      "src/ps4_app/runtime_engine.cpp"
+    ],
+    "result": "exit_code=0, 0 diagnostics",
+    "limitation": "fsyntax-only host clang check; not an OpenOrbis/PS4 SDK compile or ELF link"
+  },
+  "not_run_or_pending": [
+    "PS4 console hardware run of the crash handler, startup order, or memory measurement (no console available)",
+    "Linux OpenOrbis/OpenGNM CI build of the branch (host-only Windows RDP)",
+    "Full 10-pack RuntimeEngine initialization (audio_bgm/audio_voice/textures/misc absent locally, ~2.24 GB)"
+  ]
+}

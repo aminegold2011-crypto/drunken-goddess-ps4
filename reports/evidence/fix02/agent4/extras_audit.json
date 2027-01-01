@@ -1,0 +1,41 @@
+{
+  "authoritative_sources": {
+    "work/p93_a4/extras_tracked.json (from canonical candidate extract)": {
+      "extras_count": 321,
+      "by_prefix": {
+        "analysis": 184,
+        "assets": 8,
+        "data": 43,
+        "movies": 86
+      },
+      "bytes_by_prefix": {
+        "analysis": 65050395,
+        "assets": 294069,
+        "data": 7366096,
+        "movies": 118678386
+      },
+      "total_bytes": 191388946
+    },
+    "reports/evidence/p93/agent27/candidate_audit_a44_c1d9a22a.json": {
+      "facts.package_report.extra_asset_file_count": 321,
+      "facts.uroot.file_count": 422
+    },
+    "work/p93_a4/canon/package-report.json": {
+      "extra_asset_file_count": 321,
+      "extra_asset_total_bytes": 191388946,
+      "bundle_pack_bytes": 2444803422,
+      "bundle_total_bytes": 2563189791
+    }
+  },
+  "owner_claim": {
+    "analysis": 368,
+    "data": 86,
+    "where": [
+      "reports/tasks/fix02.md:85",
+      "reports/tasks/fix02.md:163",
+      "scripts/ps4/package_full.py:118 (fixed in agent-4 helper commit)"
+    ]
+  },
+  "verdict": "WRONG: no source record has 368 analysis/ or 86 data/ extras; actual c1d9a22a extras are 321 files = 184 analysis + 43 data + 86 movies + 8 assets (191,388,946 B). 368=2*184 and 86=2*43, consistent with a double count.",
+  "owner_report_correction_needed": "agent-26 owns reports/tasks/fix02.md and must correct lines 85 and 163; agent-4 did not edit another agent report."
+}

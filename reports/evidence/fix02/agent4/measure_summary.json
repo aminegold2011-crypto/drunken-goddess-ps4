@@ -1,0 +1,112 @@
+{
+  "scope": "Independent host measurement of duplicate vs shared AssetRegistry mount using real production dgpack files present locally (6 of 10 packs). Missing audio_bgm/audio_voice/textures/misc (~2.24 GB) are not present on this RDP; 10-pack numbers are manifest projection, not hardware RSS.",
+  "manifest": {
+    "path": "C:\\dgps4-a4\\work\\p93_a4\\canon_extract\\uroot\\assets\\manifest.json",
+    "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+    "pack_count": 10,
+    "pack_bytes_total": 2444803422,
+    "entries_total": 2681
+  },
+  "packs_available": [
+    {
+      "id": "core",
+      "path": "packs/core.dgpack",
+      "bytes": 952163,
+      "sha256_manifest": "c8d12d878005567719495de78ebcedc6ab66bdc3459006d3c04dd8c621141940",
+      "sha256_measured": "c8d12d878005567719495de78ebcedc6ab66bdc3459006d3c04dd8c621141940"
+    },
+    {
+      "id": "data",
+      "path": "packs/data.dgpack",
+      "bytes": 3393121,
+      "sha256_manifest": "504df306c3503dcd8bc285e1636442338d4c8d1e3011cbdb39866a4f08c9ec89",
+      "sha256_measured": "504df306c3503dcd8bc285e1636442338d4c8d1e3011cbdb39866a4f08c9ec89"
+    },
+    {
+      "id": "fonts",
+      "path": "packs/fonts.dgpack",
+      "bytes": 41789450,
+      "sha256_manifest": "fe50a97bad93d036ef6a0a1578c653825cd39edf2fbe916aeab3ca36016d600e",
+      "sha256_measured": "fe50a97bad93d036ef6a0a1578c653825cd39edf2fbe916aeab3ca36016d600e"
+    },
+    {
+      "id": "ui",
+      "path": "packs/ui.dgpack",
+      "bytes": 92409984,
+      "sha256_manifest": "b4ed9ca442f781261eafcf3930ec756920da10e095184123a0d53748bce73662",
+      "sha256_measured": "b4ed9ca442f781261eafcf3930ec756920da10e095184123a0d53748bce73662"
+    },
+    {
+      "id": "audio",
+      "path": "packs/audio.dgpack",
+      "bytes": 5059540,
+      "sha256_manifest": "cb812ca77c894fc3525578a0a7b2d17a96c6a6a5e5135c81b88bbdd3c6240fc6",
+      "sha256_measured": "cb812ca77c894fc3525578a0a7b2d17a96c6a6a5e5135c81b88bbdd3c6240fc6"
+    },
+    {
+      "id": "audio_se",
+      "path": "packs/audio_se.dgpack",
+      "bytes": 59436256,
+      "sha256_manifest": "c742602eee4fd0e4bc6a0420fbaf94dafe388a83200af3d543b3e5186c9d2b48",
+      "sha256_measured": "c742602eee4fd0e4bc6a0420fbaf94dafe388a83200af3d543b3e5186c9d2b48"
+    }
+  ],
+  "packs_available_bytes": 203040514,
+  "packs_absent": [
+    "audio_bgm",
+    "audio_voice",
+    "textures",
+    "misc"
+  ],
+  "packs_absent_bytes": 2241762908,
+  "host_measurement_process": {
+    "tool": "work/fix02_a4/measure_real_packs.exe (MinGW g++ 14.2.0, links libdg_ps4_app/libdg_assets built from fix02 review tree d7f91cdf)",
+    "memory_source": "GetProcessMemoryInfo PROCESS_MEMORY_COUNTERS_EX, fresh process per mode",
+    "single": {
+      "description": "fix02 path: RuntimeEngine::initialize mounts once; adoptSharedAssetRegistry hands same shared_ptr to ports",
+      "distinct_registries": 1,
+      "engine_mounts": 1,
+      "ports_mounts": 0,
+      "pack_bytes": 203040514,
+      "baseline_ws": 3452928,
+      "after_engine_mount_ws": 209408000,
+      "after_ports_adopt_ws": 209408000,
+      "ws_delta": 205955072,
+      "peak_ws": 209854464,
+      "baseline_private": 913408,
+      "after_mount_private": 206671872,
+      "private_delta": 205758464,
+      "after_all_released_ws": 4345856
+    },
+    "double": {
+      "description": "pre-fix legacy path (a520f1f1 Ps4RuntimePorts::preparePackage): RuntimeEngine mounts once, ports mounts a second independent AssetRegistry with same MountOptions defaults (verify_pack_sha256=true)",
+      "distinct_registries": 2,
+      "total_pack_bytes": 406081028,
+      "baseline_ws": 3461120,
+      "after_engine_mount_ws": 209895424,
+      "after_second_ports_mount_ws": 414683136,
+      "ws_delta": 411222016,
+      "peak_ws": 415412224,
+      "baseline_private": 921600,
+      "after_second_mount_private": 412348416,
+      "private_delta": 411426816
+    }
+  },
+  "split_ratio_measured": {
+    "ws_delta_double_over_single": 1.9967,
+    "pack_bytes_double_over_single": 2.0
+  },
+  "manifest_projection_10_packs": {
+    "single_pack_bytes": 2444803422,
+    "single_GiB": 2.2769,
+    "double_pack_bytes": 4889606844,
+    "double_GiB": 4.5538,
+    "saved_pack_bytes": 2444803422,
+    "saved_GiB": 2.2769
+  },
+  "notes": [
+    "single-full RuntimeEngine (all modules including texture library) could not run locally because textures.dgpack is absent; measured engine ran assets+persistence disabled modules with enable_assets=true and allow_missing_assets=false.",
+    "Packs passed AssetRegistry::mount strict validation including whole-pack SHA-256 verification (mount options default verify_pack_sha256=true); only cross-pack dependency references to entries in the 4 absent packs were pruned in the subset manifest used for the measurement tree.",
+    "Host process working set is not PS4 hardware RSS; PS4 console memory behavior remains console-PENDING."
+  ]
+}

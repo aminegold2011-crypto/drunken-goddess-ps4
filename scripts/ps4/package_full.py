@@ -115,8 +115,10 @@ REFERENCE_SCHEMA = "dg.ps4-bundle-reference/1"
 
 # Wave-5 extra staged files (GNM shaders, prepared movie manifest, recovered
 # runtime data/fonts/scripts under analysis/ and data/, ...). The final p93 PKG
-# (c1d9a22a) ships 368 analysis/ and 86 data/ extra records because the entry
-# reads /app0/analysis/... and /app0/data/... at runtime, so those prefixes are
+# (c1d9a22a) ships 321 extra files: 184 analysis/, 43 data/, 86 movies/ and
+# 8 assets/ (package-report.json extra_asset_file_count=321,
+# extra_asset_total_bytes=191388946) because the entry reads
+# /app0/analysis/... and /app0/data/... at runtime, so those prefixes are
 # first-class staged paths alongside assets/ and movies/.
 EXTRA_STAGE_PATH_RE = re.compile(r"^[A-Za-z0-9._/-]+$")
 ALLOWED_EXTRA_STAGE_PREFIXES = ("assets/", "movies/", "analysis/", "data/")

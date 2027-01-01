@@ -1,0 +1,87 @@
+{
+  "exe_path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "size_bytes": 151393064,
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "pe": {
+    "image_base": "0x140000000",
+    "sections": [
+      {
+        "name": ".text",
+        "va": "0x1000",
+        "vsize": 110033836,
+        "raw": "0x600",
+        "rsize": 110033920
+      },
+      {
+        "name": ".rdata",
+        "va": "0x68f1000",
+        "vsize": 30649836,
+        "raw": "0x68f0200",
+        "rsize": 30649856
+      },
+      {
+        "name": ".pdata",
+        "va": "0x8b74000",
+        "vsize": 5503500,
+        "raw": "0x87f6600",
+        "rsize": 5504000
+      }
+    ],
+    "all_section_names": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".pdata",
+      ".msvcjmc",
+      "_RDATA",
+      ".rsrc",
+      ".reloc"
+    ]
+  },
+  "string_file_offsets": {
+    "crashreports_utf16le": [
+      "0x75547b8"
+    ],
+    "noexceptionhandler_utf16le": [
+      "0x6968e60"
+    ],
+    "LaunchWindowsStartup_utf16le": [
+      "0x7554880"
+    ],
+    "ExceptionHandler_utf16le": [
+      "0x6968efe",
+      "0x75548aa"
+    ],
+    "HasPlayedBootFlow_ascii": [
+      "0x784a058"
+    ],
+    "BCS_BootFlowSubsystem_utf16le": [
+      "0x784a6fa",
+      "0x785bdd0"
+    ],
+    "LanguageSelect_utf16le": [
+      "0x71a15ae",
+      "0x784f36c",
+      "0x785830a",
+      "0x78eeaaa",
+      "0x7912308"
+    ],
+    "dash_language_ascii": [
+      "0x807b52e",
+      "0x807b5cf"
+    ]
+  },
+  "function_candidates": {
+    "0x1444639e0": {
+      "rva": "0x44639e0",
+      "file_offset": "0x4462fe0",
+      "first32hex": "4883ec38c744242000000000803d2d3e2a04007411e8c6fcffff89442420eb0f"
+    },
+    "0x1444636c0": {
+      "rva": "0x44636c0",
+      "file_offset": "0x4462cc0",
+      "first32hex": "48895c2408488974241848897c242055488d6c24a94881ecc0000000488bf1e8"
+    }
+  },
+  "interpretation": "Original Win64 Shipping exe contains crash-report/exception-handler command strings (crashreports, noexceptionhandler) and SEH-related symbols/strings; -language ASCII hits are HTTP header strings only, no command-line language switch. Attributing 0x1444639E0/0x1444636C0 specifically to LaunchWindowsStartup.ExceptionHandler is plausible from author report p16 but symbol names are stripped and not independently proven here."
+}
