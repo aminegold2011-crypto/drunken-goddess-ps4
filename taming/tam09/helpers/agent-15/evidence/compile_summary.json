@@ -1,0 +1,38 @@
+{
+  "baseline": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 167,
+    "errors": 13968,
+    "files_with_errors": 139,
+    "files_zero_error": 249,
+    "files_zero_error_zero_markers": 226
+  },
+  "after": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 167,
+    "errors": 13639,
+    "files_with_errors": 138,
+    "files_zero_error": 250,
+    "files_zero_error_zero_markers": 227
+  },
+  "target_before": {
+    "errors": 329,
+    "markers": 534
+  },
+  "target_after": {
+    "errors": 0,
+    "markers": 0
+  },
+  "total_markers_before": 27540,
+  "total_markers_after": 27006,
+  "changed_error_files": [
+    "ActionListPanel.cs"
+  ],
+  "changed_marker_files": [
+    "ActionListPanel.cs"
+  ],
+  "before_target_error_lines": 329,
+  "after_target_log_lines": 0
+}

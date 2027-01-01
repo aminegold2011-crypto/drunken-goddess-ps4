@@ -1,0 +1,106 @@
+{
+  "task": "tam09",
+  "agent": 15,
+  "role": "helper",
+  "branch": "agent-15/help-tam09",
+  "target": "ActionListPanel.cs",
+  "override_paths": [
+    "taming/tam09/helpers/agent-15/Assets/Scripts/Assembly-CSharp/ActionListPanel.cs",
+    "taming/overrides/Assets/Scripts/Assembly-CSharp/ActionListPanel.cs"
+  ],
+  "override_sha256": "60f2a4d214aa0ab7fef34e18241c77d154851a4058276d76935b179516579a91",
+  "override_bytes": 15921,
+  "override_lines": 521,
+  "baseline_file": {
+    "sha256": "20b7094c1eb774d0a5dee790ed9f0e8c6e343e44c1b3189c9a4ebc2a92390e2b",
+    "bytes": 100492,
+    "lines": 2723,
+    "error_breakdown": {
+      "CS0030": 245,
+      "CS0037": 26,
+      "CS1061": 21,
+      "CS0029": 21,
+      "CS0266": 9,
+      "CS0019": 6,
+      "CS0023": 1
+    },
+    "marker_breakdown": {
+      "//IL_": 320,
+      "NoteDecompilerIssue_calls": 154,
+      "Method_not_found_at": 60
+    }
+  },
+  "before": {
+    "errors": 329,
+    "markers": 534,
+    "global_errors": 13968,
+    "global_markers": 27540,
+    "files_with_errors": 139,
+    "files_zero_error": 249,
+    "files_zero_error_zero_markers": 226
+  },
+  "after": {
+    "errors": 0,
+    "markers": 0,
+    "global_errors": 13639,
+    "global_markers": 27006,
+    "files_with_errors": 138,
+    "files_zero_error": 250,
+    "files_zero_error_zero_markers": 227
+  },
+  "other_files_changed": {
+    "errors": 0,
+    "markers": 0
+  },
+  "compile": {
+    "tool": "taming/tam09/tools/compile_real.py (copy at C:\\taming\\tools\\compile_real.py)",
+    "tool_sha256": "101a38303a8f81ca349fdee1a0266b06362cbecda771893ddf6b567691f378f7",
+    "csc_chosen": "C:\\Program Files\\dotnet\\sdk\\9.0.321\\Roslyn\\bincore\\csc.dll",
+    "csc_version": "4.14.0-3.26064.1 (450493a9)",
+    "dotnet_cli_version": "11.0.101",
+    "python": "3.12.10",
+    "refs_dir": "C:\\taming\\unityrefs\\refs2 (167 refs incl. real Unsafe 19,256 B)",
+    "baseline_src": "C:\\taming\\combined (pristine raw388 tree, 388 .cs)",
+    "after_src": "C:\\taming\\work15tree (raw388 with only ActionListPanel.cs replaced)",
+    "baseline_cmd": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\combined --log C:\\taming\\base15b.log --json C:\\taming\\base15b.json --refs C:\\taming\\unityrefs\\refs2 --real-unsafe C:\\taming\\System.Runtime.CompilerServices.Unsafe.dll",
+    "after_cmd": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\work15tree --log C:\\taming\\w15.log --json C:\\taming\\w15.json --refs C:\\taming\\unityrefs\\refs2 --real-unsafe C:\\taming\\System.Runtime.CompilerServices.Unsafe.dll"
+  },
+  "evidence_files": {
+    "after_compile.json": {
+      "sha256": "38a5de7d2834d981a1c68bbcd81ffe578ef3a013fe8e4fb5967c0a39866eb489",
+      "bytes": 21793
+    },
+    "after_target_errors.txt": {
+      "sha256": "fd3efc5407f4aa3d102afa01d78b7bd54fbbd510546aeb98e110e9bdd6249310",
+      "bytes": 100
+    },
+    "before_compile.json": {
+      "sha256": "e4b32ebbf4b5935f292bf09bb78bd538a5924248640429c9158b1d2dbb9ddb09",
+      "bytes": 20021
+    },
+    "before_target_errors.txt": {
+      "sha256": "ccdecc10ac8b425cbefcd9025ee68c7478234311f31a37c51795fcd994fa33a8",
+      "bytes": 44326
+    },
+    "compile_summary.json": {
+      "sha256": "f3e309d21b1491060680a47badf6c9912b67f54d709f1ee7db725e08f12c6f69",
+      "bytes": 754
+    }
+  },
+  "notes": {
+    "path": "taming/tam09/helpers/agent-15/NOTES.md",
+    "sha256": "c5a5369c487e1414fec1c380478c731b25556a9971965853af25267e0254773f",
+    "bytes": 23646
+  },
+  "hypotheses_documented_in_notes": [
+    "serialized Color defaults (ctor IL lost unmanaged loads / Color locals)",
+    "AddEntrySpacer height factor 0.5f",
+    "header layout anchors/pivots and HLG flag writes",
+    "divider offset formula shape around confirmed 0.5f terms",
+    "ColorBlock.defaultColorBlock for footer/reset buttons",
+    "HeaderSpacer sizeDelta/flexibleHeight",
+    "RefreshLevel anchorMax Vector2(ratio,1f) and ratio > 0f",
+    "null-guard/?. normalization of Cpp2IL throw blocks",
+    "ShowCustomEntries Nullable<Color> parameter + coalesce"
+  ]
+}
