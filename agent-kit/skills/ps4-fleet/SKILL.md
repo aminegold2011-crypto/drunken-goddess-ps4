@@ -88,6 +88,7 @@ this crash error is fixed/verified.
   evidence on `agent-<N>/help-<task>`, and take another unfinished row when
   yours is done.
 
+- **Fix-as-found (2027-01-01):** when parity work finds a MISMATCH, fix it now in parallel — small/local changes on the parity/helper branch with tests, larger/cross-cutting changes through board tasks `fix01`-`fix11` (`docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md` section 4) — then re-run that original-vs-port comparison and mark the row FIXED/OPEN/BLOCKED with evidence. Do not wait for all parity tracks to finish before fixing confirmed defects.
 - **Original-vs-port parity queue + idle RDP off (2027-01-01 user directive):**
   after finishing any task/helper row run `python bin\fleet-board.py next --agent <N>`; claim an open `par01`-`par14` track or join one as helper and split the Pxx-A..E rows from `docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md` (owners split across helpers; finished helpers rotate into another round). Every parity deliverable compares the ORIGINAL game (`C:\dgps4-cache\original`) against the current port/candidate with real commands, hashes, outputs, mismatch lists and a truthful PASS/BLOCKED/MISMATCH verdict. Never rubber-stamp. If the board has no assignable work left, the watchdog checkpoints and turns the RDP off cleanly (`all_tasks_done`/`no_assignable_work`) — no idle RDPs.
 
