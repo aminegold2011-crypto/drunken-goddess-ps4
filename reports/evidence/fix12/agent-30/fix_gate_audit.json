@@ -1,0 +1,133 @@
+{
+  "candidate": {
+    "checks": {
+      "scoring_no_hardcoded_zero_status_byte": {
+        "detail": "old hardcoded byte_0x120=0 must be gone",
+        "ok": true
+      },
+      "scoring_overkill_status_byte_uses_player_busted": {
+        "detail": "evaluate_overkill status_obj byte_0x120 must come from player_busted",
+        "ok": true
+      },
+      "scoring_victory_coin_status_byte_uses_input": {
+        "detail": "evaluate_victory_coin_reward status_obj byte_0x120 must come from input.player_busted",
+        "ok": true
+      },
+      "session_cheer_computes_player_busted_before_overkill": {
+        "detail": "CheerState must compute player_busted before evaluate_overkill",
+        "ok": true
+      },
+      "session_cheer_evaluates_overkill": {
+        "detail": "CheerState evaluate_overkill call present",
+        "ok": true
+      },
+      "session_cheer_passes_player_busted": {
+        "detail": "evaluate_overkill call passes player_busted",
+        "ok": true
+      },
+      "session_victory_coin_sets_input_player_busted": {
+        "detail": "evaluate_session_victory_coin sets input.player_busted from ctx.last_player_busted",
+        "ok": true
+      },
+      "tests_session_present": {
+        "detail": "session test for BustBoth suppression + safe-player control",
+        "ok": true
+      },
+      "tests_unit_present": {
+        "detail": "unit test for evaluate_overkill/VictoryCoinInput player_busted gate",
+        "ok": true
+      }
+    }
+  },
+  "errors": [],
+  "original_exe": {
+    "anchors": {
+      "calc_victory_coin_reward_0x144ded2b0": [
+        {
+          "actual": "e85b530000",
+          "expected": "e85b530000",
+          "label": "call IsFamOverkill",
+          "ok": true,
+          "va": "0x144ded350"
+        },
+        {
+          "actual": "7448",
+          "expected": "7448",
+          "label": "je skip overkill term",
+          "ok": true,
+          "va": "0x144ded357"
+        },
+        {
+          "actual": "e864d1fbff",
+          "expected": "e864d1fbff",
+          "label": "call GetExcessAlcohol",
+          "ok": true,
+          "va": "0x144ded367"
+        },
+        {
+          "actual": "b905000000",
+          "expected": "b905000000",
+          "label": "bonus default 5",
+          "ok": true,
+          "va": "0x144ded386"
+        }
+      ],
+      "is_fam_overkill_0x144df26b0": [
+        {
+          "actual": "80ba2001000000",
+          "expected": "80ba2001000000",
+          "label": "cmp byte [rdx+0x120],0",
+          "ok": true,
+          "va": "0x144df273c"
+        },
+        {
+          "actual": "7404",
+          "expected": "7404",
+          "label": "je dl=0 path",
+          "ok": true,
+          "va": "0x144df2743"
+        },
+        {
+          "actual": "b201",
+          "expected": "b201",
+          "label": "mov dl,1 (busted)",
+          "ok": true,
+          "va": "0x144df2745"
+        },
+        {
+          "actual": "84d2",
+          "expected": "84d2",
+          "label": "test dl,dl",
+          "ok": true,
+          "va": "0x144df2763"
+        },
+        {
+          "actual": "7512",
+          "expected": "7512",
+          "label": "jne false (0x144df2779)",
+          "ok": true,
+          "va": "0x144df2765"
+        },
+        {
+          "actual": "b80a000000",
+          "expected": "b80a000000",
+          "label": "margin default 10",
+          "ok": true,
+          "va": "0x144df271f"
+        }
+      ]
+    },
+    "bytes": 151393064,
+    "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "session_tests": {
+    "exe": "C:\\dgps4-a30\\work\\build-a30-fix\\bin\\dg_gameplay_session_tests.exe",
+    "returncode": 0,
+    "session_test_ok": true,
+    "summary": "Summary: 71/71 tests passed, 0 failed checks",
+    "unit_test_ok": true
+  },
+  "tool": "fix12_agent30_overkill_gate_audit_v1",
+  "verdict": "PASS"
+}

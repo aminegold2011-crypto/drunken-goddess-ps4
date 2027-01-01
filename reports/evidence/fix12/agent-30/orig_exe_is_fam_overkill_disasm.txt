@@ -1,0 +1,147 @@
+exe=C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe
+sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+bytes=151393064
+
+=== IsFamOverkill 0x144df26b0 ===
+0x144df26b0: mov      qword ptr [rsp + 8], rbx   ; 48895c2408
+0x144df26b5: mov      qword ptr [rsp + 0x10], rsi   ; 4889742410
+0x144df26ba: push     rdi   ; 57
+0x144df26bb: sub      rsp, 0x20   ; 4883ec20
+0x144df26bf: mov      rbx, qword ptr [rcx + 0xb8]   ; 488b99b8000000
+0x144df26c6: xor      esi, esi   ; 33f6
+0x144df26c8: mov      rdi, rcx   ; 488bf9
+0x144df26cb: test     rbx, rbx   ; 4885db
+0x144df26ce: je       0x144df26fe   ; 742e
+0x144df26d0: cmp      byte ptr [rip + 0x3b262e9], sil   ; 403835e962b203
+0x144df26d7: mov      rbx, qword ptr [rbx + 0x340]   ; 488b9b40030000
+0x144df26de: je       0x144df26ed   ; 740d
+0x144df26e0: test     rbx, rbx   ; 4885db
+0x144df26e3: je       0x144df2701   ; 741c
+0x144df26e5: mov      rcx, rbx   ; 488bcb
+0x144df26e8: call     0x14141a2a0   ; e8b37b62fc
+0x144df26ed: test     rbx, rbx   ; 4885db
+0x144df26f0: je       0x144df2701   ; 740f
+0x144df26f2: mov      rcx, rbx   ; 488bcb
+0x144df26f5: call     0x144daa4d0   ; e8d67dfbff
+0x144df26fa: mov      esi, eax   ; 8bf0
+0x144df26fc: jmp      0x144df2701   ; eb03
+0x144df26fe: mov      rbx, rsi   ; 488bde
+0x144df2701: mov      rax, qword ptr [rdi + 0x2d0]   ; 488b87d0020000
+0x144df2708: test     rax, rax   ; 4885c0
+0x144df270b: je       0x144df271f   ; 7412
+0x144df270d: mov      eax, dword ptr [rax + 0xec]   ; 8b80ec000000
+0x144df2713: mov      ecx, 1   ; b901000000
+0x144df2718: cmp      eax, ecx   ; 3bc1
+0x144df271a: cmovl    eax, ecx   ; 0f4cc1
+0x144df271d: jmp      0x144df2724   ; eb05
+0x144df271f: mov      eax, 0xa   ; b80a000000
+0x144df2724: mov      rcx, qword ptr [rdi + 0xb0]   ; 488b8fb0000000
+0x144df272b: test     rcx, rcx   ; 4885c9
+0x144df272e: je       0x144df2749   ; 7419
+0x144df2730: mov      rdx, qword ptr [rcx + 0x340]   ; 488b9140030000
+0x144df2737: test     rdx, rdx   ; 4885d2
+0x144df273a: je       0x144df2749   ; 740d
+0x144df273c: cmp      byte ptr [rdx + 0x120], 0   ; 80ba2001000000
+0x144df2743: je       0x144df2749   ; 7404
+0x144df2745: mov      dl, 1   ; b201
+0x144df2747: jmp      0x144df274b   ; eb02
+0x144df2749: xor      dl, dl   ; 32d2
+0x144df274b: test     rbx, rbx   ; 4885db
+0x144df274e: je       0x144df2779   ; 7429
+0x144df2750: test     rcx, rcx   ; 4885c9
+0x144df2753: je       0x144df2779   ; 7424
+0x144df2755: cmp      qword ptr [rcx + 0x340], 0   ; 4883b94003000000
+0x144df275d: je       0x144df2779   ; 741a
+0x144df275f: cmp      esi, eax   ; 3bf0
+0x144df2761: jl       0x144df2779   ; 7c16
+0x144df2763: test     dl, dl   ; 84d2
+0x144df2765: jne      0x144df2779   ; 7512
+0x144df2767: mov      al, 1   ; b001
+0x144df2769: mov      rbx, qword ptr [rsp + 0x30]   ; 488b5c2430
+0x144df276e: mov      rsi, qword ptr [rsp + 0x38]   ; 488b742438
+0x144df2773: add      rsp, 0x20   ; 4883c420
+0x144df2777: pop      rdi   ; 5f
+0x144df2778: ret         ; c3
+
+=== CalcVictoryCoinReward 0x144ded2b0 ===
+0x144ded2b0: mov      qword ptr [rsp + 8], rbx   ; 48895c2408
+0x144ded2b5: mov      qword ptr [rsp + 0x10], rbp   ; 48896c2410
+0x144ded2ba: mov      qword ptr [rsp + 0x18], rsi   ; 4889742418
+0x144ded2bf: mov      qword ptr [rsp + 0x20], rdi   ; 48897c2420
+0x144ded2c4: push     r14   ; 4156
+0x144ded2c6: sub      rsp, 0x20   ; 4883ec20
+0x144ded2ca: mov      rax, qword ptr [rcx + 0xb8]   ; 488b81b8000000
+0x144ded2d1: xor      r14d, r14d   ; 4533f6
+0x144ded2d4: mov      rbx, rcx   ; 488bd9
+0x144ded2d7: test     rax, rax   ; 4885c0
+0x144ded2da: je       0x144ded2f0   ; 7414
+0x144ded2dc: mov      rax, qword ptr [rax + 0x340]   ; 488b8040030000
+0x144ded2e3: test     rax, rax   ; 4885c0
+0x144ded2e6: je       0x144ded2f0   ; 7408
+0x144ded2e8: mov      esi, dword ptr [rax + 0x124]   ; 8bb024010000
+0x144ded2ee: jmp      0x144ded2f3   ; eb03
+0x144ded2f0: mov      esi, r14d   ; 418bf6
+0x144ded2f3: mov      rax, qword ptr [rcx + 0xb0]   ; 488b81b0000000
+0x144ded2fa: test     rax, rax   ; 4885c0
+0x144ded2fd: je       0x144ded313   ; 7414
+0x144ded2ff: mov      rcx, qword ptr [rax + 0x340]   ; 488b8840030000
+0x144ded306: test     rcx, rcx   ; 4885c9
+0x144ded309: je       0x144ded313   ; 7408
+0x144ded30b: mov      edi, dword ptr [rcx + 0x124]   ; 8bb924010000
+0x144ded311: jmp      0x144ded316   ; eb03
+0x144ded313: mov      edi, r14d   ; 418bfe
+0x144ded316: mov      rcx, rbx   ; 488bcb
+0x144ded319: call     0x144df17e0   ; e8c2440000
+0x144ded31e: test     rax, rax   ; 4885c0
+0x144ded321: je       0x144ded335   ; 7412
+0x144ded323: mov      rcx, rax   ; 488bc8
+0x144ded326: call     0x144e0a880   ; e855d50100
+0x144ded32b: test     rax, rax   ; 4885c0
+0x144ded32e: je       0x144ded335   ; 7405
+0x144ded330: mov      eax, dword ptr [rax + 0x54]   ; 8b4054
+0x144ded333: jmp      0x144ded33a   ; eb05
+0x144ded335: mov      eax, 2   ; b802000000
+0x144ded33a: test     eax, eax   ; 85c0
+0x144ded33c: cmovs    eax, r14d   ; 410f48c6
+0x144ded340: movsxd   rbp, eax   ; 4863e8
+0x144ded343: lea      eax, [rdi + rsi]   ; 8d0437
+0x144ded346: movsxd   rcx, eax   ; 4863c8
+0x144ded349: imul     rbp, rcx   ; 480fafe9
+0x144ded34d: mov      rcx, rbx   ; 488bcb
+0x144ded350: call     0x144df26b0   ; e85b530000
+0x144ded355: test     al, al   ; 84c0
+0x144ded357: je       0x144ded3a1   ; 7448
+0x144ded359: mov      rcx, qword ptr [rbx + 0xb8]   ; 488b8bb8000000
+0x144ded360: mov      rcx, qword ptr [rcx + 0x340]   ; 488b8940030000
+0x144ded367: call     0x144daa4d0   ; e864d1fbff
+0x144ded36c: mov      rcx, qword ptr [rbx + 0x2d0]   ; 488b8bd0020000
+0x144ded373: test     rcx, rcx   ; 4885c9
+0x144ded376: je       0x144ded386   ; 740e
+0x144ded378: mov      ecx, dword ptr [rcx + 0xf0]   ; 8b89f0000000
+0x144ded37e: test     ecx, ecx   ; 85c9
+0x144ded380: cmovs    ecx, r14d   ; 410f48ce
+0x144ded384: jmp      0x144ded38b   ; eb05
+0x144ded386: mov      ecx, 5   ; b905000000
+0x144ded38b: movsxd   rcx, ecx   ; 4863c9
+0x144ded38e: xorps    xmm0, xmm0   ; 0f57c0
+0x144ded391: cdqe        ; 4898
+0x144ded393: imul     rcx, rax   ; 480fafc8
+0x144ded397: add      rcx, rbp   ; 4803cd
+0x144ded39a: cvtsi2sd xmm0, rcx   ; f2480f2ac1
+0x144ded39f: jmp      0x144ded3a9   ; eb08
+0x144ded3a1: xorps    xmm0, xmm0   ; 0f57c0
+0x144ded3a4: cvtsi2sd xmm0, rbp   ; f2480f2ac5
+0x144ded3a9: roundpd  xmm2, xmm0, 1   ; 660f3a09d001
+0x144ded3af: minsd    xmm2, qword ptr [rip + 0x1b6cdd9]   ; f20f5d15d9cdb601
+0x144ded3b7: xorps    xmm0, xmm0   ; 0f57c0
+0x144ded3ba: mov      rcx, rbx   ; 488bcb
+0x144ded3bd: maxsd    xmm2, xmm0   ; f20f5fd0
+0x144ded3c1: cvttsd2si edx, xmm2   ; f20f2cd2
+0x144ded3c5: mov      rbx, qword ptr [rsp + 0x30]   ; 488b5c2430
+0x144ded3ca: mov      rbp, qword ptr [rsp + 0x38]   ; 488b6c2438
+0x144ded3cf: mov      rsi, qword ptr [rsp + 0x40]   ; 488b742440
+0x144ded3d4: mov      rdi, qword ptr [rsp + 0x48]   ; 488b7c2448
+0x144ded3d9: add      rsp, 0x20   ; 4883c420
+0x144ded3dd: pop      r14   ; 415e
+0x144ded3df: jmp      0x144deb5f0   ; e90ce2ffff
+

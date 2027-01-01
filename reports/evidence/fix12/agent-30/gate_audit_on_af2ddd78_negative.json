@@ -1,0 +1,54 @@
+{
+  "candidate": {
+    "checks": {
+      "scoring_no_hardcoded_zero_status_byte": {
+        "detail": "old hardcoded byte_0x120=0 must be gone",
+        "ok": false
+      },
+      "scoring_overkill_status_byte_uses_player_busted": {
+        "detail": "evaluate_overkill status_obj byte_0x120 must come from player_busted",
+        "ok": false
+      },
+      "scoring_victory_coin_status_byte_uses_input": {
+        "detail": "evaluate_victory_coin_reward status_obj byte_0x120 must come from input.player_busted",
+        "ok": false
+      },
+      "session_cheer_computes_player_busted_before_overkill": {
+        "detail": "CheerState must compute player_busted before evaluate_overkill",
+        "ok": false
+      },
+      "session_cheer_evaluates_overkill": {
+        "detail": "CheerState evaluate_overkill call present",
+        "ok": true
+      },
+      "session_cheer_passes_player_busted": {
+        "detail": "evaluate_overkill call passes player_busted",
+        "ok": false
+      },
+      "session_victory_coin_sets_input_player_busted": {
+        "detail": "evaluate_session_victory_coin sets input.player_busted from ctx.last_player_busted",
+        "ok": false
+      },
+      "tests_session_present": {
+        "detail": "session test for BustBoth suppression + safe-player control",
+        "ok": false
+      },
+      "tests_unit_present": {
+        "detail": "unit test for evaluate_overkill/VictoryCoinInput player_busted gate",
+        "ok": false
+      }
+    }
+  },
+  "errors": [
+    "candidate check failed: scoring_overkill_status_byte_uses_player_busted: evaluate_overkill status_obj byte_0x120 must come from player_busted",
+    "candidate check failed: scoring_victory_coin_status_byte_uses_input: evaluate_victory_coin_reward status_obj byte_0x120 must come from input.player_busted",
+    "candidate check failed: scoring_no_hardcoded_zero_status_byte: old hardcoded byte_0x120=0 must be gone",
+    "candidate check failed: session_cheer_computes_player_busted_before_overkill: CheerState must compute player_busted before evaluate_overkill",
+    "candidate check failed: session_cheer_passes_player_busted: evaluate_overkill call passes player_busted",
+    "candidate check failed: session_victory_coin_sets_input_player_busted: evaluate_session_victory_coin sets input.player_busted from ctx.last_player_busted",
+    "candidate check failed: tests_unit_present: unit test for evaluate_overkill/VictoryCoinInput player_busted gate",
+    "candidate check failed: tests_session_present: session test for BustBoth suppression + safe-player control"
+  ],
+  "tool": "fix12_agent30_overkill_gate_audit_v1",
+  "verdict": "FAIL"
+}

@@ -1,0 +1,11 @@
+exe_sha256=(skipped)
+candidate_checks=1/9 pass
+verdict=FAIL
+  FAIL: candidate check failed: scoring_overkill_status_byte_uses_player_busted: evaluate_overkill status_obj byte_0x120 must come from player_busted
+  FAIL: candidate check failed: scoring_victory_coin_status_byte_uses_input: evaluate_victory_coin_reward status_obj byte_0x120 must come from input.player_busted
+  FAIL: candidate check failed: scoring_no_hardcoded_zero_status_byte: old hardcoded byte_0x120=0 must be gone
+  FAIL: candidate check failed: session_cheer_computes_player_busted_before_overkill: CheerState must compute player_busted before evaluate_overkill
+  FAIL: candidate check failed: session_cheer_passes_player_busted: evaluate_overkill call passes player_busted
+  FAIL: candidate check failed: session_victory_coin_sets_input_player_busted: evaluate_session_victory_coin sets input.player_busted from ctx.last_player_busted
+  FAIL: candidate check failed: tests_unit_present: unit test for evaluate_overkill/VictoryCoinInput player_busted gate
+  FAIL: candidate check failed: tests_session_present: session test for BustBoth suppression + safe-player control

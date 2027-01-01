@@ -1,0 +1,95 @@
+{
+  "exe_path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "exe_bytes": 151393064,
+  "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "image_base": "0x140000000",
+  "tool": {
+    "capstone": "5.0.7"
+  },
+  "is_fam_overkill": {
+    "va": "0x144df26b0",
+    "rva": "0x4df26b0",
+    "instruction_count": 59,
+    "code_sha256": "6a437d4d40056916cf85cbe3faab38a2090cceb0db3b7b777a9a123bd430bd12",
+    "code_bytes": 201,
+    "anchor_player_byte_load": {
+      "va": "0x144df273c",
+      "rva": "0x4df273c",
+      "mnemonic": "cmp",
+      "op_str": "byte ptr [rdx + 0x120], 0",
+      "bytes": "80ba2001000000"
+    },
+    "anchor_busted_flag_set": {
+      "va": "0x144df2745",
+      "rva": "0x4df2745",
+      "mnemonic": "mov",
+      "op_str": "dl, 1",
+      "bytes": "b201"
+    },
+    "anchor_no_busted_test": {
+      "va": "0x144df2763",
+      "rva": "0x4df2763",
+      "mnemonic": "test",
+      "op_str": "dl, dl",
+      "bytes": "84d2"
+    },
+    "anchor_busted_false_branch": {
+      "va": "0x144df2765",
+      "rva": "0x4df2765",
+      "mnemonic": "jne",
+      "op_str": "0x144df2779",
+      "bytes": "7512"
+    },
+    "anchor_fam_excess_call": {
+      "va": "0x144df26f5",
+      "rva": "0x4df26f5",
+      "mnemonic": "call",
+      "op_str": "0x144daa4d0",
+      "bytes": "e8d67dfbff"
+    },
+    "anchor_margin_default_10": {
+      "va": "0x144df271f",
+      "rva": "0x4df271f",
+      "mnemonic": "mov",
+      "op_str": "eax, 0xa",
+      "bytes": "b80a000000"
+    },
+    "anchors_found": true
+  },
+  "calc_victory_coin_reward": {
+    "va": "0x144ded2b0",
+    "rva": "0x4ded2b0",
+    "instruction_count": 80,
+    "code_sha256": "12c2e6ad3bb7872a08a2200307188f45d5394385a4bbcf66df46e0b496e14c38",
+    "code_bytes": 308,
+    "anchor_calls_is_fam_overkill": {
+      "va": "0x144ded350",
+      "rva": "0x4ded350",
+      "mnemonic": "call",
+      "op_str": "0x144df26b0",
+      "bytes": "e85b530000"
+    },
+    "anchor_overkill_branch_je": {
+      "va": "0x144ded357",
+      "rva": "0x4ded357",
+      "mnemonic": "je",
+      "op_str": "0x144ded3a1",
+      "bytes": "7448"
+    },
+    "anchor_excess_call": {
+      "va": "0x144ded367",
+      "rva": "0x4ded367",
+      "mnemonic": "call",
+      "op_str": "0x144daa4d0",
+      "bytes": "e864d1fbff"
+    },
+    "anchor_default_bonus_5": {
+      "va": "0x144ded386",
+      "rva": "0x4ded386",
+      "mnemonic": "mov",
+      "op_str": "ecx, 5",
+      "bytes": "b905000000"
+    }
+  },
+  "verdict": "original IsFamOverkill returns false when PlayerStatus.byte_0x120 != 0; CalcVictoryCoinReward adds OverkillCoinPerAlcohol*FamExcess only when it is true"
+}

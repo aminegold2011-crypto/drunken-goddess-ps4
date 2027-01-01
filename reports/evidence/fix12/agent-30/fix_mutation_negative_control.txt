@@ -1,0 +1,19 @@
+# Mutation negative control (2027-01-01): fix12_agent30 tests vs scoring.cpp reverted to hardcoded byte_0x120=0 (old af2ddd78 behavior)
+# Built tree: work\\build-a30-fix (only scoring.cpp mutated, tests kept)
+# Result: dg_gameplay_session_tests exit code 1, 69/71 passed, 13 failed checks:
+FAIL C:/dgps4-a30/repo/tests/gameplay/test_main_game_session_results.cpp:3400: !busted.overkill
+FAIL C:/dgps4-a30/repo/tests/gameplay/test_main_game_session_results.cpp:3411: !seen_reference
+FAIL C:/dgps4-a30/repo/tests/gameplay/test_main_game_session_results.cpp:3412: !hooked.overkill
+FAIL C:/dgps4-a30/repo/tests/gameplay/test_main_game_session_results.cpp:3430: busted_reward.coins_before_multipliers == 84 (got 144 vs 84)
+FAIL C:/dgps4-a30/repo/tests/gameplay/test_main_game_session_results.cpp:3431: busted_reward.coins == 84 (got 144 vs 84)
+FAIL C:/dgps4-a30/repo/tests/gameplay/test_main_game_session_results.cpp:3435: scoring::evaluate_victory_coin_reward(busted_input, scoring::ScoringHooks{}) .coins == 336 (got 576 vs 336)
+FAIL C:/dgps4-a30/repo/tests/gameplay/test_main_game_session_results.cpp:3463: ctx.overkill_excess == 0 (got 11 vs 0)
+FAIL C:/dgps4-a30/repo/tests/gameplay/test_main_game_session_results.cpp:3465: trace_has(ctx, "overkill", "Cheer", "player=17/14 fam=17/6 excess=11 margin=10 " "overkill=false alcohol_score=34")
+FAIL C:/dgps4-a30/repo/tests/gameplay/test_main_game_session_results.cpp:3469: trace_has(ctx, "victory_coin", "BustBoth", "base=68 coins=68 resolved=true")
+FAIL C:/dgps4-a30/repo/tests/gameplay/test_main_game_session_results.cpp:3471: trace_has(ctx, "add_coin", "BustBoth", "amount=68 coin=0->68")
+FAIL C:/dgps4-a30/repo/tests/gameplay/test_main_game_session_results.cpp:3472: rig.progress->coin() == 68 (got 123 vs 68)
+FAIL C:/dgps4-a30/repo/tests/gameplay/test_main_game_session_results.cpp:3473: ctx.last_coin_delta == 68 (got 123 vs 68)
+FAIL C:/dgps4-a30/repo/tests/gameplay/test_main_game_session_results.cpp:3474: trace_has(ctx, "overkill", "Cheer", "overkill=true") == false
+Summary: 69/71 tests passed, 13 failed checks
+
+# Restored scoring.cpp (sha256 D04E21CE1956E8E15718C8B1145972D9ABF698823FBBE7AADA536AAB2C6A70C8), rebuilt: 71/71 passed, 0 failed checks
