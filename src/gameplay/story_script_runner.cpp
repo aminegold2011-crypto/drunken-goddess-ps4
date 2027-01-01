@@ -198,6 +198,12 @@ void StoryScriptRunner::run_script(std::string_view script_id, bool async,
 
 void StoryScriptRunner::run_script(const ScriptRequest& request, ScriptDone done,
                                    ScriptDone on_aborted) {
+    // Legacy 2-callback invocation: failure falls back to OnAborted (or done).
+    run_script(request, std::move(done), std::move(on_aborted), {});
+}
+
+void StoryScriptRunner::run_script(const ScriptRequest& request, ScriptDone done,
+                                   ScriptDone on_aborted, ScriptDone on_failed) {
     calls_.push_back(Call{request.script_id, request.async, request.args});
     executions_.push_back(execute(request));
     const bool succeeded = executions_.back().found &&
@@ -218,12 +224,19 @@ void StoryScriptRunner::run_script(const ScriptRequest& request, ScriptDone done
     // A missing, faulted or unfinished script must never fire OnCompleted
     // (BustPlayer T23 gates GameOver on the RunScriptAsync(CS_EVENT_020_00)
     // OnCompleted/OnAborted pair; CS_Battle_Lose/CS_Battle_GameOver handlers
-    // likewise distinguish completion from failure). Route the failure to the
-    // OnAborted callback, or to `done` when the caller supplied no separate
-    // abort handler, and record the script in aborted() rather than
-    // completed().
+    // likewise distinguish completion from failure).
+    //   * missing or faulted script -> OnFailed (a54: 8DE OnFailed@41 no-op,
+    //     6F6C OnFailed@349 -> K2_EndAbility@368); fallback to OnAborted, then
+    //     `done` when the caller supplied no distinct OnFailed callback.
+    //   * executed without fault but not Finished (step budget exhausted) ->
+    //     OnAborted (F8 test fix12_story_runner_unfinished_script_aborts_t23),
+    //     fallback to `done`.
+    // The script is recorded in aborted() rather than completed().
     aborted_.push_back(request.script_id);
-    if (on_aborted) {
+    const bool script_missing_or_faulted = !executions_.back().found || executions_.back().faulted;
+    if (script_missing_or_faulted && on_failed) {
+        on_failed();
+    } else if (on_aborted) {
         on_aborted();
     } else if (done) {
         done();

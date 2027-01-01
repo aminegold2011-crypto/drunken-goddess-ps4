@@ -91,9 +91,9 @@ inline constexpr dg::core::EventType kReroll = 1021;
 // @2078 -> Result @3628). The Kismet asset has no local caller of Start
 // CoinFlip (@3275), so the host delivers the widget press as an explicit
 // session event; the 2.0 s WaitDelay is driven by StateMachine ticks/elapsed.
-// ID 1023: 1022 is the F5 GameOver SkipGrowth event (agent-18 8898db4e
-// kGameOverSkipGrowth = 1022); reusing 1022 here would alias the coin-flip
-// press with SkipGrowth once F3/F4 and F5 are merged into one candidate.
+// 1023 (not 1022): F5's kGameOverSkipGrowth (GameOver.SkipGrowth, a18
+// 8898db4e) allocates 1022; keep session event ids unique across branches so
+// a merged tree cannot alias a coin-flip press with SkipGrowth.
 inline constexpr dg::core::EventType kCoinFlipPressed = 1023;
 
 // Core menu events reused so d07/r01 keep one mapping (d08 event.h).
@@ -285,6 +285,16 @@ public:
         (void)on_aborted;
         run_script(request.script_id, request.async, std::move(done));
     }
+    // Full invocation with a distinct OnFailed continuation. Blueprint
+    // RunScriptAsync exposes OnCompleted / OnAborted / OnFailed separately
+    // (e.g. BustPlayer 8DE OnFailed@41 is a no-op while 6F6C OnFailed@349 ->
+    // K2_EndAbility@368). Runners that cannot separate failure from abort
+    // forward to the 3-callback entry (on_failed falls back to on_aborted).
+    virtual void run_script(const ScriptRequest& request, ScriptDone done,
+                            ScriptDone on_aborted, ScriptDone on_failed) {
+        (void)on_failed;
+        run_script(request, std::move(done), std::move(on_aborted));
+    }
     // Completes deferred async scripts, if any (host loop calls via MainGameSession::pump).
     virtual void pump() {}
     // True when a deferred async script is still pending (used by callers that
@@ -306,6 +316,9 @@ public:
     void run_script(std::string_view script_id, bool async, ScriptDone done) override;
     void run_script(const ScriptRequest& request, ScriptDone done,
                     ScriptDone on_aborted) override;
+    // The memory double never reports a script failure; on_failed is unused.
+    void run_script(const ScriptRequest& request, ScriptDone done,
+                    ScriptDone on_aborted, ScriptDone on_failed) override;
     void pump() override;
     bool has_pending() const override { return !pending_.empty(); }
 
@@ -787,11 +800,14 @@ struct SessionContext {
     void record(std::string_view action, std::string_view state, std::uint64_t tick,
                 std::string detail = {});
     void record_active(std::string_view action, std::uint64_t tick, std::string detail = {});
-    // on_complete = OnCompleted continuation; on_aborted = OnAborted /
-    // OnFailed continuation (empty => same as on_complete). args carries the
-    // decoded CBS_ScriptArgs (e.g. RemainLife=GetLP()).
+    // on_complete = OnCompleted continuation; on_aborted = OnAborted
+    // continuation; on_failed = OnFailed continuation. args carries the
+    // decoded CBS_ScriptArgs (e.g. RemainLife=GetLP()). When on_failed is
+    // empty a runner-reported failure falls back to on_aborted (legacy
+    // 2-callback behaviour); when both are empty the runner calls on_complete.
     void run_script(std::string_view script_id, bool async, ScriptDone on_complete = {},
-                    const ScriptRunArgs& args = {}, ScriptDone on_aborted = {});
+                    const ScriptRunArgs& args = {}, ScriptDone on_aborted = {},
+                    ScriptDone on_failed = {});
 
     const bar::RulesCatalog& rules_catalog() const;
     const scoring::ScoringCatalog& scoring_catalog() const;
