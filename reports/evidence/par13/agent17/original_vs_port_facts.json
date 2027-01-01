@@ -1,0 +1,575 @@
+{
+  "schema": "dgps4.par13.agent17.original_vs_port/1",
+  "original_artifacts": {
+    "exe_path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "exe_bytes": 151393064,
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "pak_path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+    "pak_bytes": 592471391,
+    "pak_sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+    "video_inventory_declared_pak_sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+    "pak_sha_matches_video_inventory": true,
+    "blueprint_probe_paks_dir": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks",
+    "blueprint_probe_packages_scanned": 4201,
+    "blueprint_probe_packages_ok": 4201,
+    "blueprint_probe_sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+    "title_json_category": "title",
+    "title_json_assetCount": 4,
+    "title_json_sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+    "video_inventory_sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+  },
+  "goldens": {
+    "manifest_sha256": "accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400",
+    "entries": [
+      {
+        "id": "p02.full_flow",
+        "source": "original",
+        "gate": false,
+        "records": 178,
+        "path": "originals/p02/p02.full_flow.jsonl"
+      },
+      {
+        "id": "p49.boot_title",
+        "source": "original",
+        "gate": false,
+        "records": 32,
+        "path": "originals/p49/p49.boot_title.jsonl"
+      },
+      {
+        "id": "p49.late_flow",
+        "source": "original",
+        "gate": false,
+        "records": 106,
+        "path": "originals/p49/p49.late_flow.jsonl"
+      },
+      {
+        "id": "synthetic.bar_round",
+        "source": "synthetic",
+        "gate": true,
+        "records": 24,
+        "path": "synthetic/synthetic.bar_round.jsonl"
+      },
+      {
+        "id": "synthetic.boot_title_menu",
+        "source": "synthetic",
+        "gate": true,
+        "records": 19,
+        "path": "synthetic/synthetic.boot_title_menu.jsonl"
+      },
+      {
+        "id": "synthetic.result",
+        "source": "synthetic",
+        "gate": true,
+        "records": 14,
+        "path": "synthetic/synthetic.result.jsonl"
+      },
+      {
+        "id": "synthetic.save_load",
+        "source": "synthetic",
+        "gate": true,
+        "records": 25,
+        "path": "synthetic/synthetic.save_load.jsonl"
+      },
+      {
+        "id": "synthetic.search",
+        "source": "synthetic",
+        "gate": true,
+        "records": 25,
+        "path": "synthetic/synthetic.search.jsonl"
+      },
+      {
+        "id": "synthetic.settings",
+        "source": "synthetic",
+        "gate": true,
+        "records": 23,
+        "path": "synthetic/synthetic.settings.jsonl"
+      }
+    ],
+    "original_capture_trace_jsonl_sha256": "333aebf114ed5ff6937a0fc7e95e598d34265b972babd18de754ff2e91965620",
+    "golden_manifest_exe_sha256": null,
+    "golden_manifest_keys": [
+      "schema",
+      "task",
+      "trace_schema",
+      "session",
+      "trace",
+      "env_file",
+      "env",
+      "segments",
+      "curated_screenshots",
+      "curated_total_bytes",
+      "curation_source",
+      "raw_shot_count",
+      "curated_shot_count",
+      "not_committed_note"
+    ],
+    "p49_capture_dirs": [
+      "boot_title",
+      "late_flow"
+    ],
+    "shots_count": 32,
+    "golden_manifest_declared_trace": {
+      "file": "trace.jsonl",
+      "sha256": "7f344ddb89cf73524443eac1a7420bfce15f7569041bce119124f4053b302aa9",
+      "bytes": 305293,
+      "record_count": 1292
+    },
+    "actual_trace_jsonl_bytes": 304001,
+    "actual_trace_jsonl_sha256": "333aebf114ed5ff6937a0fc7e95e598d34265b972babd18de754ff2e91965620",
+    "trace_crlf_normalized_sha256": "7f344ddb89cf73524443eac1a7420bfce15f7569041bce119124f4053b302aa9",
+    "trace_sha_matches_after_crlf_normalization": true,
+    "golden_manifest_env_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "golden_manifest_env_exe_bytes": 151393064,
+    "golden_manifest_game_args": "-windowed -ResX=960 -ResY=540 -d3d11 -AllowSoftwareRendering -nosplash",
+    "golden_manifest_exe_matches_original_disk": true
+  },
+  "parity_gate": {
+    "exit_code": 1,
+    "output_tail": [
+      "  [PASS] synthetic.boot_title_menu source=synthetic status=replayed records=19 compared=18 mismatches=0",
+      "  [PASS] synthetic.result source=synthetic status=replayed records=14 compared=13 mismatches=0",
+      "  [PASS] synthetic.save_load source=synthetic status=replayed records=25 compared=24 mismatches=0",
+      "  [PASS] synthetic.search source=synthetic status=replayed records=25 compared=24 mismatches=0",
+      "  [PASS] synthetic.settings source=synthetic status=replayed records=23 compared=22 mismatches=0",
+      "  host-smoke: FAIL ticks=24 records=None sha256=None deterministic=None",
+      "",
+      "[exit_code=1]"
+    ]
+  },
+  "p89": {
+    "verdict": "ORIGINAL_PARITY_GAP",
+    "summary": "Port dg_runtime replays vs real original goldens: 2 port replays (60 records, 60 records), 3 source=original goldens; exact-profile diffs 0/6 pass, runtime-profile diffs 0/6 pass, semantic matches 0/6, port screenshots 0 vs original 66. Original screens absent from port replays: ['bar_round', 'cutscene', 'load', 'menu', 'pause', 'result', 'search', 'settings'].",
+    "diffs_exact": {
+      "failed": 6,
+      "passed": 0,
+      "profile": "exact",
+      "results": [
+        {
+          "command": "python tools/parity/run_parity.py diff --golden tools/parity/goldens/originals/p02/p02.full_flow.jsonl --actual analysis/parity/p89_port_traces/p89.port.p49_boot_title.jsonl --profile exact --json",
+          "counts": {
+            "actual_records": 60,
+            "compared_record_pairs": 0,
+            "extra_records": 59,
+            "float_fields_compared": 0,
+            "golden_records": 178,
+            "ignored_records_actual": 0,
+            "ignored_records_golden": 0,
+            "mismatches": 238,
+            "missing_records": 177,
+            "numeric_fields_compared": 0
+          },
+          "golden_id": "p02.full_flow",
+          "max_float_delta": null,
+          "mismatch_kinds": {
+            "extra_record": 59,
+            "header_mismatch": 2,
+            "missing_record": 177
+          },
+          "pass": false,
+          "port_replay": "p89.port.p49_boot_title",
+          "profile": "exact"
+        },
+        {
+          "command": "python tools/parity/run_parity.py diff --golden tools/parity/goldens/originals/p49/p49.boot_title.jsonl --actual analysis/parity/p89_port_traces/p89.port.p49_boot_title.jsonl --profile exact --json",
+          "counts": {
+            "actual_records": 60,
+            "compared_record_pairs": 1,
+            "extra_records": 58,
+            "float_fields_compared": 0,
+            "golden_records": 32,
+            "ignored_records_actual": 0,
+            "ignored_records_golden": 0,
+            "mismatches": 193,
+            "missing_records": 30,
+            "numeric_fields_compared": 0
+          },
+          "golden_id": "p49.boot_title",
+          "max_float_delta": null,
+          "mismatch_kinds": {
+            "extra_record": 58,
+            "field_extra": 92,
+            "field_missing": 10,
+            "header_mismatch": 2,
+            "missing_record": 30,
+            "value_mismatch": 1
+          },
+          "pass": false,
+          "port_replay": "p89.port.p49_boot_title",
+          "profile": "exact"
+        },
+        {
+          "command": "python tools/parity/run_parity.py diff --golden tools/parity/goldens/originals/p49/p49.late_flow.jsonl --actual analysis/parity/p89_port_traces/p89.port.p49_boot_title.jsonl --profile exact --json",
+          "counts": {
+            "actual_records": 60,
+            "compared_record_pairs": 0,
+            "extra_records": 59,
+            "float_fields_compared": 0,
+            "golden_records": 106,
+            "ignored_records_actual": 0,
+            "ignored_records_golden": 0,
+            "mismatches": 166,
+            "missing_records": 105,
+            "numeric_fields_compared": 0
+          },
+          "golden_id": "p49.late_flow",
+          "max_float_delta": null,
+          "mismatch_kinds": {
+            "extra_record": 59,
+            "header_mismatch": 2,
+            "missing_record": 105
+          },
+          "pass": false,
+          "port_replay": "p89.port.p49_boot_title",
+          "profile": "exact"
+        },
+        {
+          "command": "python tools/parity/run_parity.py diff --golden tools/parity/goldens/originals/p02/p02.full_flow.jsonl --actual analysis/parity/p89_port_traces/p89.port.p02_full_flow.jsonl --profile exact --json",
+          "counts": {
+            "actual_records": 60,
+            "compared_record_pairs": 0,
+            "extra_records": 59,
+            "float_fields_compared": 0,
+            "golden_records": 178,
+            "ignored_records_actual": 0,
+            "ignored_records_golden": 0,
+            "mismatches": 238,
+            "missing_records": 177,
+            "numeric_fields_compared": 0
+          },
+          "golden_id": "p02.full_flow",
+          "max_float_delta": null,
+          "mismatch_kinds": {
+            "extra_record": 59,
+            "header_mismatch": 2,
+            "missing_record": 177
+          },
+          "pass": false,
+          "port_replay": "p89.port.p02_full_flow",
+          "profile": "exact"
+        },
+        {
+          "command": "python tools/parity/run_parity.py diff --golden tools/parity/goldens/originals/p49/p49.boot_title.jsonl --actual analysis/parity/p89_port_traces/p89.port.p02_full_flow.jsonl --profile exact --json",
+          "counts": {
+            "actual_records": 60,
+            "compared_record_pairs": 0,
+            "extra_records": 59,
+            "float_fields_compared": 0,
+            "golden_records": 32,
+            "ignored_records_actual": 0,
+            "ignored_records_golden": 0,
+            "mismatches": 92,
+            "missing_records": 31,
+            "numeric_fields_compared": 0
+          },
+          "golden_id": "p49.boot_title",
+          "max_float_delta": null,
+          "mismatch_kinds": {
+            "extra_record": 59,
+            "header_mismatch": 2,
+            "missing_record": 31
+          },
+          "pass": false,
+          "port_replay": "p89.port.p02_full_flow",
+          "profile": "exact"
+        },
+        {
+          "command": "python tools/parity/run_parity.py diff --golden tools/parity/goldens/originals/p49/p49.late_flow.jsonl --actual analysis/parity/p89_port_traces/p89.port.p02_full_flow.jsonl --profile exact --json",
+          "counts": {
+            "actual_records": 60,
+            "compared_record_pairs": 0,
+            "extra_records": 59,
+            "float_fields_compared": 0,
+            "golden_records": 106,
+            "ignored_records_actual": 0,
+            "ignored_records_golden": 0,
+            "mismatches": 166,
+            "missing_records": 105,
+            "numeric_fields_compared": 0
+          },
+          "golden_id": "p49.late_flow",
+          "max_float_delta": null,
+          "mismatch_kinds": {
+            "extra_record": 59,
+            "header_mismatch": 2,
+            "missing_record": 105
+          },
+          "pass": false,
+          "port_replay": "p89.port.p02_full_flow",
+          "profile": "exact"
+        }
+      ],
+      "total": 6
+    },
+    "diffs_runtime": {
+      "failed": 6,
+      "passed": 0,
+      "profile": "runtime",
+      "results": [
+        {
+          "command": "python tools/parity/run_parity.py diff --golden tools/parity/goldens/originals/p02/p02.full_flow.jsonl --actual analysis/parity/p89_port_traces/p89.port.p49_boot_title.jsonl --profile runtime --json",
+          "counts": {
+            "actual_records": 60,
+            "compared_record_pairs": 0,
+            "extra_records": 59,
+            "float_fields_compared": 0,
+            "golden_records": 178,
+            "ignored_records_actual": 0,
+            "ignored_records_golden": 0,
+            "mismatches": 238,
+            "missing_records": 177,
+            "numeric_fields_compared": 0
+          },
+          "golden_id": "p02.full_flow",
+          "max_float_delta": null,
+          "mismatch_kinds": {
+            "extra_record": 59,
+            "header_mismatch": 2,
+            "missing_record": 177
+          },
+          "pass": false,
+          "port_replay": "p89.port.p49_boot_title",
+          "profile": "runtime"
+        },
+        {
+          "command": "python tools/parity/run_parity.py diff --golden tools/parity/goldens/originals/p49/p49.boot_title.jsonl --actual analysis/parity/p89_port_traces/p89.port.p49_boot_title.jsonl --profile runtime --json",
+          "counts": {
+            "actual_records": 60,
+            "compared_record_pairs": 1,
+            "extra_records": 58,
+            "float_fields_compared": 0,
+            "golden_records": 32,
+            "ignored_records_actual": 0,
+            "ignored_records_golden": 0,
+            "mismatches": 193,
+            "missing_records": 30,
+            "numeric_fields_compared": 0
+          },
+          "golden_id": "p49.boot_title",
+          "max_float_delta": null,
+          "mismatch_kinds": {
+            "extra_record": 58,
+            "field_extra": 92,
+            "field_missing": 10,
+            "header_mismatch": 2,
+            "missing_record": 30,
+            "value_mismatch": 1
+          },
+          "pass": false,
+          "port_replay": "p89.port.p49_boot_title",
+          "profile": "runtime"
+        },
+        {
+          "command": "python tools/parity/run_parity.py diff --golden tools/parity/goldens/originals/p49/p49.late_flow.jsonl --actual analysis/parity/p89_port_traces/p89.port.p49_boot_title.jsonl --profile runtime --json",
+          "counts": {
+            "actual_records": 60,
+            "compared_record_pairs": 0,
+            "extra_records": 59,
+            "float_fields_compared": 0,
+            "golden_records": 106,
+            "ignored_records_actual": 0,
+            "ignored_records_golden": 0,
+            "mismatches": 166,
+            "missing_records": 105,
+            "numeric_fields_compared": 0
+          },
+          "golden_id": "p49.late_flow",
+          "max_float_delta": null,
+          "mismatch_kinds": {
+            "extra_record": 59,
+            "header_mismatch": 2,
+            "missing_record": 105
+          },
+          "pass": false,
+          "port_replay": "p89.port.p49_boot_title",
+          "profile": "runtime"
+        },
+        {
+          "command": "python tools/parity/run_parity.py diff --golden tools/parity/goldens/originals/p02/p02.full_flow.jsonl --actual analysis/parity/p89_port_traces/p89.port.p02_full_flow.jsonl --profile runtime --json",
+          "counts": {
+            "actual_records": 60,
+            "compared_record_pairs": 0,
+            "extra_records": 59,
+            "float_fields_compared": 0,
+            "golden_records": 178,
+            "ignored_records_actual": 0,
+            "ignored_records_golden": 0,
+            "mismatches": 238,
+            "missing_records": 177,
+            "numeric_fields_compared": 0
+          },
+          "golden_id": "p02.full_flow",
+          "max_float_delta": null,
+          "mismatch_kinds": {
+            "extra_record": 59,
+            "header_mismatch": 2,
+            "missing_record": 177
+          },
+          "pass": false,
+          "port_replay": "p89.port.p02_full_flow",
+          "profile": "runtime"
+        },
+        {
+          "command": "python tools/parity/run_parity.py diff --golden tools/parity/goldens/originals/p49/p49.boot_title.jsonl --actual analysis/parity/p89_port_traces/p89.port.p02_full_flow.jsonl --profile runtime --json",
+          "counts": {
+            "actual_records": 60,
+            "compared_record_pairs": 0,
+            "extra_records": 59,
+            "float_fields_compared": 0,
+            "golden_records": 32,
+            "ignored_records_actual": 0,
+            "ignored_records_golden": 0,
+            "mismatches": 92,
+            "missing_records": 31,
+            "numeric_fields_compared": 0
+          },
+          "golden_id": "p49.boot_title",
+          "max_float_delta": null,
+          "mismatch_kinds": {
+            "extra_record": 59,
+            "header_mismatch": 2,
+            "missing_record": 31
+          },
+          "pass": false,
+          "port_replay": "p89.port.p02_full_flow",
+          "profile": "runtime"
+        },
+        {
+          "command": "python tools/parity/run_parity.py diff --golden tools/parity/goldens/originals/p49/p49.late_flow.jsonl --actual analysis/parity/p89_port_traces/p89.port.p02_full_flow.jsonl --profile runtime --json",
+          "counts": {
+            "actual_records": 60,
+            "compared_record_pairs": 0,
+            "extra_records": 59,
+            "float_fields_compared": 0,
+            "golden_records": 106,
+            "ignored_records_actual": 0,
+            "ignored_records_golden": 0,
+            "mismatches": 166,
+            "missing_records": 105,
+            "numeric_fields_compared": 0
+          },
+          "golden_id": "p49.late_flow",
+          "max_float_delta": null,
+          "mismatch_kinds": {
+            "extra_record": 59,
+            "header_mismatch": 2,
+            "missing_record": 105
+          },
+          "pass": false,
+          "port_replay": "p89.port.p02_full_flow",
+          "profile": "runtime"
+        }
+      ],
+      "total": 6
+    },
+    "coverage_gaps": {
+      "missing_port_screens": [
+        "bar_round",
+        "cutscene",
+        "load",
+        "menu",
+        "pause",
+        "result",
+        "search",
+        "settings"
+      ],
+      "missing_screens_breakdown": [
+        "bar_round",
+        "cutscene",
+        "load",
+        "menu",
+        "pause",
+        "result",
+        "search",
+        "settings"
+      ],
+      "original_screens_union": [
+        "bar_round",
+        "boot",
+        "cutscene",
+        "load",
+        "menu",
+        "pause",
+        "result",
+        "search",
+        "settings",
+        "title"
+      ],
+      "original_screenshot_records": 66,
+      "port_only_screens": [
+        "gameplay"
+      ],
+      "port_screens_union": [
+        "boot",
+        "gameplay",
+        "title"
+      ],
+      "port_screenshot_records": 0
+    },
+    "limitations": [
+      "Port replay specs use extra_args ['--backend=null'] for deterministic headless speed; no framebuffer/screenshot comparison is possible from these traces.",
+      "p89 audit replays are NOT listed in tools/parity/goldens/manifest.json and do not alter gate pass counts (still 6 synthetic gate entries + 3 loaded-only originals).",
+      "Semantic match requires equal ordered state screen sequence, equal normalized keyboard key sequence, manifest screen coverage, and equal screenshot record counts; state/input booleans are reported separately for truthfulness."
+    ]
+  },
+  "p49_boot_title_exact_diff": {
+    "pass": false,
+    "counts": {
+      "actual_records": 60,
+      "compared_record_pairs": 1,
+      "extra_records": 58,
+      "float_fields_compared": 0,
+      "golden_records": 32,
+      "ignored_records_actual": 0,
+      "ignored_records_golden": 0,
+      "mismatches": 193,
+      "missing_records": 30,
+      "numeric_fields_compared": 0
+    },
+    "policy": {
+      "float_abs": 0.0,
+      "float_rel": 0.0,
+      "ignore_fields": [],
+      "ignore_record_types": [],
+      "profile": "exact"
+    }
+  },
+  "crossreview": {
+    "verdict": "PASS",
+    "counts": {
+      "fail": 0,
+      "pass": 14,
+      "total": 16,
+      "warn": 2
+    },
+    "warn_checks": [
+      {
+        "id": "code.level_advance_and_rule_change_cost_wiring",
+        "summary": null
+      },
+      {
+        "id": "code.reroll_cost_rule_multiplier_layer",
+        "summary": null
+      }
+    ],
+    "non_pass_checks": [
+      {
+        "status": "WARN",
+        "id": "code.level_advance_and_rule_change_cost_wiring"
+      },
+      {
+        "status": "WARN",
+        "id": "code.reroll_cost_rule_multiplier_layer"
+      }
+    ]
+  },
+  "par02_scoring_review": {
+    "report_ref": "origin/agent-17/help-par02:reports/helpers/par02-agent-17.md",
+    "verdict": "MISMATCH - 23 of 129 differential cases diverge in 4 root causes (105 MATCH, 23 MISMATCH, 1 MODEL_ONLY_PARAM)",
+    "reviewed_pin": "origin/agent-2/p95 @ 2c594d427ecd8ce812937b0572227aa940326d69",
+    "scoring_files_diff_2c594d42_to_a520f1f1": "(empty: unchanged)",
+    "scoring_blob_hashes_at_a520f1f1": {
+      "src/gameplay/scoring_recovered.cpp": "cb25861006bcd5f4edfe5f479f362725bb7feb54",
+      "tools/gameplay/p07_scoring_model.py": "9a6e69214053031c85235d64ab00fccc1fdea256"
+    }
+  }
+}

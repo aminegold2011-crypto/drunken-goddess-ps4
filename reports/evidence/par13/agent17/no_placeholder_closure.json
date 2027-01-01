@@ -1,0 +1,477 @@
+{
+  "schema": "dgps4.par13.agent17.no_placeholder_closure/1",
+  "baseline_commit": "f32138b4",
+  "baseline_summary": {
+    "strict": true,
+    "status": "FAIL",
+    "rules": 10,
+    "rules_triggered": 10,
+    "blockers": 44,
+    "warnings": 41,
+    "findings": 85,
+    "files_scanned": 213
+  },
+  "baseline_finding_files": {
+    "src/ui/runtime/ui_screen_renderer.cpp": [
+      {
+        "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+        "line": 95
+      },
+      {
+        "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+        "line": 98
+      },
+      {
+        "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+        "line": 99
+      },
+      {
+        "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+        "line": 115
+      },
+      {
+        "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+        "line": 119
+      },
+      {
+        "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+        "line": 128
+      },
+      {
+        "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+        "line": 134
+      },
+      {
+        "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+        "line": 135
+      },
+      {
+        "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+        "line": 245
+      },
+      {
+        "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+        "line": 253
+      },
+      {
+        "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+        "line": 268
+      }
+    ],
+    "src/ui/runtime/ui_screen_renderer.h": [
+      {
+        "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+        "line": 21
+      },
+      {
+        "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+        "line": 22
+      },
+      {
+        "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+        "line": 23
+      },
+      {
+        "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+        "line": 24
+      },
+      {
+        "rule": "W5-UI-PLACEHOLDER-BLOCKS",
+        "line": 32
+      }
+    ],
+    "src/ui/bitmap_fallback_font.cpp": [
+      {
+        "rule": "W5-UI-5X7-FALLBACK",
+        "line": 1
+      }
+    ],
+    "src/ui/bitmap_fallback_font.h": [
+      {
+        "rule": "W5-UI-5X7-FALLBACK",
+        "line": 1
+      }
+    ],
+    "src/ui/font_stack.cpp": [
+      {
+        "rule": "W5-UI-5X7-FALLBACK",
+        "line": 3
+      },
+      {
+        "rule": "W5-UI-5X7-FALLBACK",
+        "line": 52
+      },
+      {
+        "rule": "W5-UI-5X7-FALLBACK",
+        "line": 60
+      },
+      {
+        "rule": "W5-UI-5X7-FALLBACK",
+        "line": 69
+      },
+      {
+        "rule": "W5-UI-5X7-FALLBACK",
+        "line": 78
+      }
+    ],
+    "src/ui/font_stack.h": [
+      {
+        "rule": "W5-UI-5X7-FALLBACK",
+        "line": 25
+      },
+      {
+        "rule": "W5-UI-5X7-FALLBACK",
+        "line": 47
+      }
+    ],
+    "src/ui/glyph_atlas.cpp": [
+      {
+        "rule": "W5-UI-5X7-FALLBACK",
+        "line": 6
+      },
+      {
+        "rule": "W5-UI-5X7-FALLBACK",
+        "line": 153
+      },
+      {
+        "rule": "W5-UI-5X7-FALLBACK",
+        "line": 163
+      }
+    ],
+    "src/ui/glyph_atlas.h": [
+      {
+        "rule": "W5-UI-5X7-FALLBACK",
+        "line": 39
+      }
+    ],
+    "src/ui/ps4/ps4_ui2d_main.cpp": [
+      {
+        "rule": "W5-UI-5X7-FALLBACK",
+        "line": 6
+      },
+      {
+        "rule": "W5-UI-5X7-FALLBACK",
+        "line": 155
+      },
+      {
+        "rule": "W5-UI-5X7-FALLBACK",
+        "line": 156
+      }
+    ],
+    "src/ui/runtime/ui_screen_runtime.h": [
+      {
+        "rule": "W5-UI-5X7-FALLBACK",
+        "line": 60
+      }
+    ],
+    "src/ui/system_fonts.h": [
+      {
+        "rule": "W5-UI-5X7-FALLBACK",
+        "line": 5
+      }
+    ],
+    "src/ui/text_renderer.cpp": [
+      {
+        "rule": "W5-UI-5X7-FALLBACK",
+        "line": 7
+      },
+      {
+        "rule": "W5-UI-5X7-FALLBACK",
+        "line": 147
+      },
+      {
+        "rule": "W5-UI-5X7-FALLBACK",
+        "line": 148
+      }
+    ],
+    "src/ui/text_renderer.h": [
+      {
+        "rule": "W5-UI-5X7-FALLBACK",
+        "line": 56
+      }
+    ],
+    "src/ui/ui2d_scene.cpp": [
+      {
+        "rule": "W5-UI-5X7-FALLBACK",
+        "line": 124
+      }
+    ],
+    "src/ui/ui2d_scene.h": [
+      {
+        "rule": "W5-UI-5X7-FALLBACK",
+        "line": 11
+      }
+    ],
+    "src/video/CMakeLists.txt": [
+      {
+        "rule": "W5-VIDEO-FFMPEG-DEFAULT-OFF",
+        "line": 31
+      }
+    ],
+    "src/main.cpp": [
+      {
+        "rule": "W5-PS4-BLACKFRAME-SHELL",
+        "line": 139
+      }
+    ],
+    "src/ps4_app/ps4_runtime_ports.cpp": [
+      {
+        "rule": "W5-PS4-BLACKFRAME-SHELL",
+        "line": 479
+      },
+      {
+        "rule": "W5-PS4-GNM-WIRED",
+        "line": 1
+      }
+    ],
+    "src/video/ps4_decode_hook.cpp": [
+      {
+        "rule": "W5-VIDEO-DECODE-STUB-FALLBACK",
+        "line": 26
+      },
+      {
+        "rule": "W5-VIDEO-DECODE-STUB-FALLBACK",
+        "line": 67
+      },
+      {
+        "rule": "W5-VIDEO-DECODE-STUB-FALLBACK",
+        "line": 112
+      },
+      {
+        "rule": "W5-VIDEO-DECODE-STUB-FALLBACK",
+        "line": 154
+      }
+    ],
+    "src/render/ps4/gnm_backend.cpp": [
+      {
+        "rule": "W5-RENDER-STUB-PROTOTYPES",
+        "line": 506
+      },
+      {
+        "rule": "W5-RENDER-STUB-PROTOTYPES",
+        "line": 508
+      },
+      {
+        "rule": "W5-RENDER-STUB-PROTOTYPES",
+        "line": 546
+      }
+    ],
+    "src/render/ps4/vulkan_backend.cpp": [
+      {
+        "rule": "W5-RENDER-STUB-PROTOTYPES",
+        "line": 18
+      },
+      {
+        "rule": "W5-RENDER-STUB-PROTOTYPES",
+        "line": 20
+      },
+      {
+        "rule": "W5-RENDER-STUB-PROTOTYPES",
+        "line": 58
+      }
+    ],
+    "src/platform/window_ps4.cpp": [
+      {
+        "rule": "W5-PLATFORM-WINDOW-STUB",
+        "line": 12
+      },
+      {
+        "rule": "W5-PLATFORM-WINDOW-STUB",
+        "line": 22
+      },
+      {
+        "rule": "W5-PLATFORM-WINDOW-STUB",
+        "line": 25
+      },
+      {
+        "rule": "W5-PLATFORM-WINDOW-STUB",
+        "line": 27
+      }
+    ],
+    "src/replay/include/dg/replay/harness.hpp": [
+      {
+        "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+        "line": 54
+      },
+      {
+        "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+        "line": 58
+      }
+    ],
+    "src/replay/include/dg/replay/regression.hpp": [
+      {
+        "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+        "line": 22
+      },
+      {
+        "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+        "line": 80
+      },
+      {
+        "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+        "line": 81
+      },
+      {
+        "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+        "line": 200
+      }
+    ],
+    "src/replay/src/cli_main.cpp": [
+      {
+        "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+        "line": 129
+      },
+      {
+        "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+        "line": 167
+      }
+    ],
+    "src/replay/src/harness.cpp": [
+      {
+        "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+        "line": 17
+      },
+      {
+        "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+        "line": 26
+      },
+      {
+        "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+        "line": 170
+      }
+    ],
+    "src/replay/src/regression.cpp": [
+      {
+        "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+        "line": 481
+      },
+      {
+        "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+        "line": 485
+      },
+      {
+        "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+        "line": 495
+      },
+      {
+        "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+        "line": 968
+      },
+      {
+        "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+        "line": 970
+      },
+      {
+        "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+        "line": 1122
+      },
+      {
+        "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+        "line": 1123
+      },
+      {
+        "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+        "line": 1154
+      }
+    ],
+    "src/replay/src/regression_main.cpp": [
+      {
+        "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+        "line": 643
+      }
+    ],
+    "src/replay/src/shell_adapter.cpp": [
+      {
+        "rule": "W5-REPLAY-PLACEHOLDER-DEMO",
+        "line": 28
+      }
+    ],
+    "src/gameplay/bar_rules.cpp": [
+      {
+        "rule": "W5-GAMEPLAY-UNRESOLVED-HOOKS",
+        "line": 1438
+      },
+      {
+        "rule": "W5-GAMEPLAY-UNRESOLVED-HOOKS",
+        "line": 1485
+      },
+      {
+        "rule": "W5-GAMEPLAY-UNRESOLVED-HOOKS",
+        "line": 1838
+      },
+      {
+        "rule": "W5-GAMEPLAY-UNRESOLVED-HOOKS",
+        "line": 1882
+      },
+      {
+        "rule": "W5-GAMEPLAY-UNRESOLVED-HOOKS",
+        "line": 1930
+      },
+      {
+        "rule": "W5-GAMEPLAY-UNRESOLVED-HOOKS",
+        "line": 1943
+      }
+    ]
+  },
+  "baseline_files_count": 30,
+  "candidate_summary": {
+    "strict": true,
+    "status": "PASS",
+    "rules": 10,
+    "rules_triggered": 0,
+    "blockers": 0,
+    "warnings": 0,
+    "findings": 0,
+    "files_scanned": 292
+  },
+  "scanner_file_diff_lines_vs_baseline": 0,
+  "scanner_log": [
+    "10f22248 p85 helper: wave-5 no-placeholder compliance gate + acknowledged baseline (44 blockers/41 warnings on main 1a767a9)"
+  ],
+  "baseline_files_deleted_at_candidate": [
+    "src/ui/bitmap_fallback_font.cpp",
+    "src/ui/bitmap_fallback_font.h"
+  ],
+  "baseline_files_modified_count": 28,
+  "diffstat_baseline_files": [
+    " src/gameplay/bar_rules.cpp                  | 1782 ++++++++++++++++++++++-----",
+    " src/main.cpp                                |   23 +-",
+    " src/platform/window_ps4.cpp                 |  260 +++-",
+    " src/ps4_app/ps4_runtime_ports.cpp           |  551 ++++++---",
+    " src/render/ps4/gnm_backend.cpp              |   59 +-",
+    " src/render/ps4/vulkan_backend.cpp           |   53 +-",
+    " src/replay/include/dg/replay/harness.hpp    |   40 +-",
+    " src/replay/include/dg/replay/regression.hpp |   14 +-",
+    " src/replay/src/cli_main.cpp                 |    4 +-",
+    " src/replay/src/harness.cpp                  |  222 +++-",
+    " src/replay/src/regression.cpp               |   38 +-",
+    " src/replay/src/regression_main.cpp          |    2 +-",
+    " src/replay/src/shell_adapter.cpp            |    4 +-",
+    " src/ui/bitmap_fallback_font.cpp             |  146 ---",
+    " src/ui/bitmap_fallback_font.h               |   39 -",
+    " src/ui/font_stack.cpp                       |   36 +-",
+    " src/ui/font_stack.h                         |   19 +-",
+    " src/ui/glyph_atlas.cpp                      |   66 +-",
+    " src/ui/glyph_atlas.h                        |   10 +-",
+    " src/ui/ps4/ps4_ui2d_main.cpp                |  132 +-",
+    " src/ui/runtime/ui_screen_renderer.cpp       |  166 ++-",
+    " src/ui/runtime/ui_screen_renderer.h         |   39 +-",
+    " src/ui/runtime/ui_screen_runtime.h          |   76 +-",
+    " src/ui/system_fonts.h                       |    7 +-",
+    " src/ui/text_renderer.cpp                    |    8 +-",
+    " src/ui/text_renderer.h                      |   16 +-",
+    " src/ui/ui2d_scene.cpp                       |   54 +-",
+    " src/ui/ui2d_scene.h                         |   27 +-",
+    " src/video/CMakeLists.txt                    |  137 +-",
+    " src/video/ps4_decode_hook.cpp               |  135 +-",
+    " 30 files changed, 2947 insertions(+), 1218 deletions(-)"
+  ],
+  "spot_checks": [
+    "src/main.cpp: black-frame skeleton log replaced by dg::app::run_runtime_session real host runtime",
+    "src/video/CMakeLists.txt: DG_VIDEO_ENABLE_FFMPEG default ON (was OFF), OpenH264 hook option added",
+    "src/video/ps4_decode_hook.cpp: stub class replaced by unresolved error hook + software decoder hooks (ps4_openh264_hook.h include)",
+    "src/ui/runtime/ui_screen_renderer.cpp: FNV placeholder-color blocks replaced by textured brush rendering (from earlier diff review)",
+    "src/ui/bitmap_fallback_font.cpp/.h: 5x7 fallback font files deleted",
+    "src/gameplay/bar_rules.cpp +1782 lines changed; src/ps4_app/ps4_runtime_ports.cpp 551 changed; src/platform/window_ps4.cpp 260 changed; src/render/ps4/gnm_backend.cpp 59 changed"
+  ]
+}
