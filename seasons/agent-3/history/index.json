@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-3",
   "branch": "agent-3/session-log",
-  "latest": "20270101T112232Z-sesd2f1d",
-  "updated_at": "2027-01-01T11:22:36Z",
+  "latest": "20270101T115010Z-sesd2efc",
+  "updated_at": "2027-01-01T11:50:13Z",
   "seasons": [
     {
       "id": "20261231T134306Z-sesd33a9",
@@ -354,6 +354,20 @@
       "json": "history/20270101T112232Z-sesd2f1d.json",
       "md_bytes": 2010853,
       "json_bytes": 2172280
+    },
+    {
+      "id": "20270101T115010Z-sesd2efc",
+      "archived_at": "2027-01-01T11:50:10Z",
+      "session_id": "ses_d2efc7b66ffe1h0f9QKxnP1WoI",
+      "title": "Agent-3 helper on tam09 recompile",
+      "reason": "free_limit_replace",
+      "run_id": "53131456386",
+      "session_updated": "2027-01-01T11:50:08Z",
+      "message_count": 274,
+      "md": "history/20270101T115010Z-sesd2efc.md",
+      "json": "history/20270101T115010Z-sesd2efc.json",
+      "md_bytes": 1769129,
+      "json_bytes": 1937500
     }
   ]
 }
