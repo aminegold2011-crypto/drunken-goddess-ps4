@@ -219,3 +219,162 @@ All commands run on this machine unless noted; build dir
   `wb_coinflip_shown_at_entry`.
 - Keep the double-award question and console/live-original capture marked
   BLOCKED until real runtime/PS4 evidence exists; do not claim console PASS.
+
+## Round 2 (2027-01-01, fresh RDP) — agent-60 F7 cross-review and WB_GameOver Retry/Title fix
+
+### Summary
+
+Second helper round on `agent-50/help-fix12`. Cross-reviewed the unreviewed
+agent-60 F7 commit `1f013c9d`, merged it into this branch on top of round 1
+(`e3669f6b`) at merge commit `7a3030d1` (F2 MarkFamWon polarity and its pinned
+tests/traces preserved), reproduced one concrete F7 regression, fixed it in
+`fd87de64`, and verified the merged tree.
+
+Confirmed defect: a60 F7 correctly removed the Ending_01 -> GameOver state
+transition and made WB_Ending_Kari create/show WB_GameOver directly, but the
+WB_GameOver `On Retry` (G10) / `On Title` (G11) events `kGameOverRetry` (1019)
+and `kGameOverTitle` (1020) were still handled only by
+`GameOverState::handle_game_event`. `Ending01State`/`Ending02State` inherited
+`SessionStateBase::handle_game_event` (PassThrough), so the WB_GameOver
+Retry/Title buttons did nothing on the Ending_01 path. Fixed by extracting the
+G10/G11 widget navigation handler and invoking it from GameOverState,
+Ending01State and Ending02State.
+
+### Round 2 Findings
+
+- **Handlers belong to the WB_GameOver widget, not the GameOver state.**
+  `analysis/ui/umg_bytecode_lift.json` (`packages.WB_GameOver.functions`) has
+  `On Retry` (`FUNC_BlueprintCallable, FUNC_BlueprintEvent`,
+  `ubergraph_entries: [3956]`) and `On Title` (`ubergraph_entries: [4116]`).
+  `analysis/gameplay/state_machine.json` rows G10/G11 show WB_GameOver
+  ExecuteUbergraph binds On Title at K[104] @3147 and On Retry at K[106]
+  @3211: Retry entry @3956 -> widget animation -> Finished_831C0AB5 @4276 ->
+  WB_Choise Fade Out + Delay 0.6 K[139] -> ResetProgressForNewGame K[40]
+  @1252 -> AsyncSaveData K[42] @1324 -> Not_PreBool(bChallengeChoiceOnly)
+  K[44] -> bStartNewGame K[45] -> GetRetryOpenLevelOptions K[46] ->
+  OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, options) K[47]; Title entry
+  @4116 -> Finished_3688DF84 @1710 -> Fade Out + Delay 0.6 K[58] ->
+  OpenLevelBySoftObjectPtr(Boot.Boot, "From=Menu?") K[49]. These widget
+  functions execute wherever WB_GameOver is shown, including the direct
+  WB_Ending_Kari-created widget on Ending_01.
+- **Merge of `1f013c9d` into round 1 (`e3669f6b`) = `7a3030d1`.** Conflicts
+  were limited to `docs/gameplay/session_controller.md`,
+  `tests/gameplay/test_fix12_agent20_r23_bridge.cpp` (add/add),
+  `tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp` (add/add) and
+  `tests/ps4_app/test_runtime_engine.cpp`; all four were resolved to the
+  round-1 F2-polarity side because a60's side was based on pre-F2 `bf31797d`.
+  `src/gameplay/main_game_session.cpp/.h`, `tests/gameplay/test_main_game_session_results.cpp`
+  and `tests/gameplay/test_story_script_runner.cpp` auto-merged cleanly.
+  The merged tree passed 201/201 ctest and keeps a60's F7 tests.
+- **Before-fix reproduction (`7a3030d1`):** the new regression test
+  `fix12_f7_ending_wb_gameover_retry_title_navigation` failed 25 checks on the
+  merged-but-unfixed tree (Ending_01 Retry: depth stayed 1, level_exited false,
+  no b_start_new_game/reset/save, lp 1 instead of 3, no gameover_retry/
+  reset_progress_for_new_game/async_save_data/set_b_start_new_game/transition
+  traces, navigation requests 0, no camera_fade; Ending_01 Title and
+  Ending_02 Retry likewise). Log:
+  `reports/evidence/fix12/agent-50/round2/before_fix_unfixed_7a3030d1.log`
+  (sha256 `ec320aa3f1f5fa8a8422638303dad4ec8dc174951dc27434aeb2aa09fab32130`),
+  `Summary: 43/44 tests passed, 25 failed checks`.
+- **Residuals (not changed here, documented for the owner):**
+  - Ending_02 with the real `StoryScriptRunner` records achieved_endings
+    `[1,2]`: the shared decoded `CS_Battle_GameOver` script emits
+    `AchieveEnding(1)` and `run_ending_family` explicitly calls
+    `achieve_ending(2)`. Observed with a temporary probe
+    (`PROBE ending02 achieved_endings size=2 values=1,2,`); a60's report
+    documents the same behavior. Ending_02 remains Q2 CDO-only/hypothesis.
+  - a60's script effect mapping maps both `fade_in` and `fade_out` to
+    `start_camera_fade(duration)` without direction, and `show_ending` applies
+    heading/name/voice keys but no image/fade-duration payload.
+  - a18 F5 (`8898db4e`) is not merged on this branch. Its
+    `GameOverState::handle_game_event` gates Retry/Title on the async flow's
+    `choice_shown`; when integrating it, keep that gated GameOverState path and
+    keep the Ending01/Ending02 WB_GameOver handler calls added here (expect a
+    conflict in the GameOverState handler only).
+  - Adapted a23 lifecycle probe on the merged tree is 36/38; the two remaining
+    failures are the known F5 checks (`wb_gameover_absent_before_completion`,
+    `growth_absent_before_completion`) because a18/a21 F5 is not merged here.
+  - Console/live-original capture remains **BLOCKED** (static host evidence
+    only; no PS4 hardware evidence).
+
+### Round 2 Changes
+
+- `src/gameplay/main_game_session.cpp`: added anonymous-namespace
+  `handle_wb_gameover_navigation(StateMachine&, SessionContext&,
+  std::string_view trace_state, const Event&)` containing the existing G10/G11
+  behavior (camera fade, `gameover_retry`/`gameover_title` trace rows, reset/
+  async save/bStartNewGame/retry options/navigation for Retry, Boot/From=Menu?
+  navigation for Title, `level_exited=true`, `sm.request_clear()`).
+  `GameOverState::handle_game_event` now delegates to it (preserving all
+  GameOver trace text and ordering); `Ending01State` and `Ending02State` now
+  override `handle_game_event` and delegate the same helper.
+- `tests/gameplay/test_main_game_session_results.cpp`: added
+  `fix12_f7_ending_wb_gameover_retry_title_navigation` with three blocks:
+  Ending_01 Retry (depth 0, level_exited, b_start_new_game true, lp 1->3,
+  alcohol consumed reset, reset_count 1, save_count 1, exact trace rows,
+  navigation request path/absolute/options, camera_fade 0.60), Ending_01 Title
+  (depth 0, no reset/save, lp unchanged, no b_start_new_game, exact trace rows,
+  Boot + From=Menu?, navigation request, camera_fade 0.60), and Ending_02
+  Retry (depth 0, trace state Ending_02, LV_Sandbox_MainGame From=NewGame?).
+- `reports/evidence/fix12/agent-50/round2/`: before/after test logs, merged
+  build/ctest logs, full-round trace (seed default + 12345), playthrough stdout,
+  p20 validate/check-golden/unittest logs, and adapted lifecycle probe JSON.
+- Merge commit `7a3030d1` incorporates agent-60's `1f013c9d` (including its
+  report `reports/helpers/fix12-agent-60.md`); no round-1 pins were changed
+  because full-round and playthrough traces are unchanged.
+
+### Round 2 Verification
+
+- **Build** (`C:\dgps4-a50\work\a50-build`, source `work\a50-f7` at `fd87de64`,
+  same tree as `work\a50-merge` tip): `cmake --build ... -j 4` exit 0, 31
+  incremental targets (207 target graph already built for the merged tree);
+  log `round2/build_merged_fd87de64.log`.
+- **ctest** `ctest --test-dir work\a50-build -C Release --output-on-failure -j 4`:
+  **201/201 tests passed** (20.44 s), log `round2/ctest_merged_fd87de64.log`
+  (sha256 `c9d6edd70e6ff522c7d7f14570d00a0bf9197cb5fb93439da1e86f78effce779`).
+- **`dg_gameplay_session_tests.exe`**: after fix **44/44 tests passed, 0 failed
+  checks** (`round2/after_fix_fd87de64.log`, sha256
+  `bc4fdf7a1ee210a70c6ef6c484059cf0544e773a9e2bf4b515be9d22c1e1817f`);
+  same test binary/build with `main_game_session.cpp` from unfixed `7a3030d1`:
+  **43/44, 25 failed checks** (`round2/before_fix_unfixed_7a3030d1.log`).
+- **Adapted agent-23 lifecycle probe** (compiled/linked against merged tree,
+  `round2/lifecycle_probe_merged_fd87de64.json`, sha256
+  `993b4215a192f3f4f09c6bd000754e1f136184cb7a3128fe8fcfc58c4a447f32`):
+  `summary: checks=38 passed=36 failed=2`; per scenario `f7_ending_01` 6/6,
+  `f1_f7_bustboth_t27` 6/6, `f2_bustbartender_t26` 9/9,
+  `f2_bustbartender_t26_fam_already_won` 9/9, `f5_gameover` 6/8 (the two F5
+  checks listed above).
+- **Full-round trace**: `dg_gameplay_session_trace.exe full_round` -> 577
+  entries, 32 ticks, `hash=52befc0c2a90a8c3`, sha256
+  `ceb59d58d71acb8029039272a8944883a7418204572f1dbb7caf683ba3d920dc`
+  (`round2/full_round_trace_r2.txt`); `--seed 12345` -> `hash=8f675a2b03515ec6`
+  (`round2/full_round_trace_r2_seed12345.txt`). Unchanged from round 1.
+- **Playthrough**: `dg_playthrough.exe --repo-root C:\dgps4-a50\work\a50-merge`
+  -> `ok=1 records=749 body_records=747 final_tick=2674 final_screen=load
+  sha256=a2638651e7c9124de1bb8977eba960c1d2d7f27efe30e58ea1f6bfa610bfc676`
+  (`round2/playthrough_r2_stdout.txt`); `p20_trace_tool.py validate` PASS
+  (749 records, 102339 bytes) and `check-golden analysis/parity/p20_trace_golden.json`
+  PASS (`round2/p20_validate_r2.txt`, `round2/p20_check_golden_r2.txt`);
+  `python -m unittest tests.parity.test_p20_agent47_scoring_flow_audit` ->
+  9 tests OK (`round2/p20_unittest_r2.txt`).
+- **Original exe** used for round-1 disassembly evidence: sha256
+  `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`
+  (151,393,064 B, base `0x140000000`), untouched and not committed.
+
+### Round 2 Handoff / Next steps
+
+- Owner agent-31: merge/integrate `agent-50/help-fix12` tip (contains round 1
+  `e3669f6b`, merge `7a3030d1` with a60 F7 `1f013c9d`, and fix `fd87de64`).
+  Do not drop the Ending01/Ending02 Retry/Title delegation when merging a18 F5
+  or later ending work.
+- When integrating a18 F5 `8898db4e`, resolve the GameOverState handler
+  conflict by keeping a18's `choice_shown` gating for the async flow while
+  keeping `handle_wb_gameover_navigation` available to Ending01/Ending02 (and
+  to whatever GameOverState path should navigate after the choice is shown);
+  verify `r15_game_over_growth_and_navigation` and
+  `fix12_f7_ending_wb_gameover_retry_title_navigation` together.
+- Owner/agent-60 follow-ups (not fixed here): resolve Ending_02's `[1,2]`
+  achieved_endings question and the fade direction / ShowEnding payload mapping
+  against original evidence.
+- Console/live-original capture remains **BLOCKED** until real PS4/runtime
+  evidence exists; do not mark console PASS.
