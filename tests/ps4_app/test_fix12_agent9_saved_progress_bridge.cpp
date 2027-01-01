@@ -383,6 +383,40 @@ int main() {
     CHECK(loaded_bridge.achieved_ending_ids == (std::vector<int>{1, 2}));
     CHECK_EQ(loaded_bridge.skipped_ending_tokens, 0);
 
+    // fix12a helper agent-14: SearchRuntime import/export/dedupe must use the
+    // same int32 ending contract as the bridge and the original
+    // ArrayProperty int32 (+0x168, AchieveEnding 0x144e051a0 appends the raw
+    // int32): negative and >kMaxGameplayCounter ids must survive reload and
+    // dedupe instead of being dropped by the unsigned token parser.
+    {
+      dg::gameplay::search_runtime::SearchRuntime int32_runtime;
+      dg::save::ProfileSave int32_profile = dg::save::default_profile_save();
+      int32_profile.achieved_ending_ids = {"1", "-5", "2000000000", "1",
+                                           "2147483647", "2147483648", "x"};
+      const dg::gameplay::search_runtime::ImportReport report =
+          int32_runtime.import_profile(int32_profile);
+      CHECK_EQ(report.invalid_ending_tokens, 2);  // >int32 + non-numeric
+      dg::save::ProfileSave exported = int32_runtime.export_profile();
+      CHECK(exported.achieved_ending_ids ==
+            (std::vector<std::string>{"-5", "1", "2000000000",
+                                      "2147483647"}));
+      int32_runtime.apply_round_progress_to_saved_profile(false, {-5, 7});
+      exported = int32_runtime.export_profile();
+      CHECK(exported.achieved_ending_ids ==
+            (std::vector<std::string>{"-5", "1", "7", "2000000000",
+                                      "2147483647"}));
+      dg::gameplay::search_runtime::SearchRuntime reloaded;
+      const dg::gameplay::search_runtime::ImportReport reload_report =
+          reloaded.import_profile(exported);
+      CHECK_EQ(reload_report.invalid_ending_tokens, 0);
+      CHECK(reloaded.state().endings_achieved ==
+            (std::vector<int>{-5, 1, 7, 2000000000, 2147483647}));
+      const SavedProgressBridge int32_bridge =
+          dg::gameplay::session::saved_progress_from_profile_save(exported);
+      CHECK(int32_bridge.achieved_ending_ids ==
+            (std::vector<int>{-5, 1, 7, 2000000000, 2147483647}));
+    }
+
     // ---------------------------------------------------------------------
     // 4. Session round: T26 script selection from saved vs fresh progress
     // ---------------------------------------------------------------------
@@ -688,6 +722,39 @@ int main() {
       CHECK(!out.has_won_against_fam);
       CHECK(out.achieved_ending_ids ==
             (std::vector<std::string>{"1", "2"}));
+    }
+
+    // ---------------------------------------------------------------------
+    // 7. Persist-failure truthfulness (fix12a helper agent-14): when
+    //    profile.sav cannot be written, launch_gameplay must not report
+    //    gameplay_progress_written_back=true and must surface the save error
+    //    (a52 audit previously only checked that persist() was called, with
+    //    its result cast to void).
+    // ---------------------------------------------------------------------
+    const std::filesystem::path fail_root = root / "engine_persist_fail";
+    {
+      std::error_code ec;
+      std::filesystem::create_directories(fail_root / "save" / "profile.sav",
+                                          ec);
+      CHECK(!ec);
+      RuntimeEngine engine(engineConfig(repo_root, fail_root));
+      std::string error;
+      CHECK(engine.initialize(&error));
+      if (!error.empty()) {
+        std::printf("persist_fail initialize error: %s\n", error.c_str());
+      }
+      CHECK(engine.start(&error));
+      const bool launched = engine.launchGameplay(&error);
+      const RuntimeEngineStatus& status = engine.status();
+      CHECK(!launched);
+      CHECK(status.gameplay_round_ran);
+      CHECK(!status.gameplay_progress_written_back);
+      CHECK(!status.gameplay_persisted_has_won_against_fam);
+      CHECK_EQ(status.gameplay_persisted_achieved_ending_count, 0);
+      CHECK(!status.last_error.empty());
+      CHECK(error.find("profile persist failed") != std::string::npos);
+      CHECK_STR(status.gameplay_trace_hash, std::string("84d8b725fc947348"));
+      engine.shutdown();
     }
   }
 
