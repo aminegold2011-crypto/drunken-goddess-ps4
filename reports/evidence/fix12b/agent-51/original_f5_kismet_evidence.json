@@ -1,0 +1,735 @@
+{
+  "schema": "fix12b.agent21.original_f5_kismet_evidence.v1",
+  "provenance": {
+    "original_cache": "C:\\dgps4-cache\\original",
+    "original_exe_path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "original_exe_size": 151393064,
+    "original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "state_probe": "tools/gameplay/state_probe (CUE4Parse 1.2.2.202612, net10.0)",
+    "state_probe_assets": [
+      "Bacchus/Gameplay/MainGame/State/GA_MainGameState_GameOver.uasset",
+      "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset",
+      "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBoth.uasset",
+      "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.uasset",
+      "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01.uasset",
+      "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_02.uasset",
+      "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending.uasset",
+      "Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari.uasset",
+      "Bacchus/Art/UI/GameOver/WB_GameOver.uasset"
+    ],
+    "state_probe_raw_sha256": "c264f49a15ead9d09f1f466b89c5d71ae4a90159835b866fbcaf7bfed6c5c2ed",
+    "gauge_probe_asset": "Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.uasset",
+    "gauge_probe_raw_sha256": "d696a9418054827ff7844ea1a79e3f49df556eaca726d8600661dcc5bb719550",
+    "reproduce_commands": [
+      "dotnet build repo/tools/gameplay/state_probe/StateProbe.csproj -c Release -o work/fix12b/probe",
+      "dotnet work/fix12b/probe/StateProbe.dll --paks C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks --out work/fix12b/fresh_state_probe.json --assets <the 9 F1/F2/F5/F7 assets>",
+      "python -X utf8 repo/reports/evidence/fix12b/agent-21/build_f5_evidence.py work/fix12b/fresh_state_probe.json work/fix12b/fresh_gauge_probe.json repo/reports/evidence/fix12b/agent-21/original_f5_kismet_evidence.json"
+    ]
+  },
+  "checks": {
+    "ga_gameover_and_wb_gameover": [
+      {
+        "asset": "GA_MainGameState_GameOver.uasset",
+        "offset": 108,
+        "meaning": "K2_ActivateAbility RunScriptAsync(CS_Battle_GameOver); OnStarted @192/215 no-op; OnCompleted @256/279; OnAborted @320/343; OnFailed @384/407",
+        "required_tokens": [
+          "RunScriptAsync",
+          "CS_Battle_GameOver"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetObj<EX_LetObj>@108 Assignment=EX_CallMath(Parameters=[EX_Self(), EX_ObjectConst(Value=CBS_ScriptAsset'/Game/Bacchus/EventScript/Battle/CS_Battle_GameOver.CS_Battle_GameOver'), EX_NoObject(), EX_NoObject(), EX_LocalVariable(Variable={New:{Path:[Temp_struct_Variable] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_GameOver.G"
+      },
+      {
+        "asset": "GA_MainGameState_GameOver.uasset",
+        "offset": 192,
+        "meaning": "OnStarted delegate bind",
+        "required_tokens": [
+          "EX_BindDelegate"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_BindDelegate<EX_BindDelegate>@192 Delegate=EX_LocalVariable(Variable={New:{Path:[K2Node_CreateDelegate_OutputDelegate_3] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_GameOver.GA_MainGameState_GameOver_C:ExecuteUbergraph_GA_MainGameState_GameOver'}}) FunctionName=OnStarted_8AC13DF9477DCD07D111A5ABE76AAB6B ObjectTerm=EX_Self"
+      },
+      {
+        "asset": "GA_MainGameState_GameOver.uasset",
+        "offset": 215,
+        "meaning": "OnStarted += handler",
+        "required_tokens": [
+          "EX_AddMulticastDelegate",
+          "OnStarted"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_AddMulticastDelegate<EX_AddMulticastDelegate>@215 Delegate=EX_Context(ContextExpression=EX_InstanceVariable(Variable={New:{Path:[OnStarted] ResolvedOwner:Class'/Script/ChobiScript.CBS_AsyncAction_RunScript'}}) ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_RunScriptAsync_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/"
+      },
+      {
+        "asset": "GA_MainGameState_GameOver.uasset",
+        "offset": 256,
+        "meaning": "OnCompleted delegate bind",
+        "required_tokens": [
+          "EX_BindDelegate"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_BindDelegate<EX_BindDelegate>@256 Delegate=EX_LocalVariable(Variable={New:{Path:[K2Node_CreateDelegate_OutputDelegate_2] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_GameOver.GA_MainGameState_GameOver_C:ExecuteUbergraph_GA_MainGameState_GameOver'}}) FunctionName=OnCompleted_8AC13DF9477DCD07D111A5ABE76AAB6B ObjectTerm=EX_Se"
+      },
+      {
+        "asset": "GA_MainGameState_GameOver.uasset",
+        "offset": 279,
+        "meaning": "OnCompleted += handler",
+        "required_tokens": [
+          "EX_AddMulticastDelegate",
+          "OnCompleted"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_AddMulticastDelegate<EX_AddMulticastDelegate>@279 Delegate=EX_Context(ContextExpression=EX_InstanceVariable(Variable={New:{Path:[OnCompleted] ResolvedOwner:Class'/Script/ChobiScript.CBS_AsyncAction_RunScript'}}) ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_RunScriptAsync_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGam"
+      },
+      {
+        "asset": "GA_MainGameState_GameOver.uasset",
+        "offset": 320,
+        "meaning": "OnAborted delegate bind",
+        "required_tokens": [
+          "EX_BindDelegate"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_BindDelegate<EX_BindDelegate>@320 Delegate=EX_LocalVariable(Variable={New:{Path:[K2Node_CreateDelegate_OutputDelegate_1] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_GameOver.GA_MainGameState_GameOver_C:ExecuteUbergraph_GA_MainGameState_GameOver'}}) FunctionName=OnAborted_8AC13DF9477DCD07D111A5ABE76AAB6B ObjectTerm=EX_Self"
+      },
+      {
+        "asset": "GA_MainGameState_GameOver.uasset",
+        "offset": 343,
+        "meaning": "OnAborted += handler",
+        "required_tokens": [
+          "EX_AddMulticastDelegate",
+          "OnAborted"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_AddMulticastDelegate<EX_AddMulticastDelegate>@343 Delegate=EX_Context(ContextExpression=EX_InstanceVariable(Variable={New:{Path:[OnAborted] ResolvedOwner:Class'/Script/ChobiScript.CBS_AsyncAction_RunScript'}}) ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_RunScriptAsync_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/"
+      },
+      {
+        "asset": "GA_MainGameState_GameOver.uasset",
+        "offset": 384,
+        "meaning": "OnFailed delegate bind",
+        "required_tokens": [
+          "EX_BindDelegate"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_BindDelegate<EX_BindDelegate>@384 Delegate=EX_LocalVariable(Variable={New:{Path:[K2Node_CreateDelegate_OutputDelegate] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_GameOver.GA_MainGameState_GameOver_C:ExecuteUbergraph_GA_MainGameState_GameOver'}}) FunctionName=OnFailed_8AC13DF9477DCD07D111A5ABE76AAB6B ObjectTerm=EX_Self()"
+      },
+      {
+        "asset": "GA_MainGameState_GameOver.uasset",
+        "offset": 407,
+        "meaning": "OnFailed += handler",
+        "required_tokens": [
+          "EX_AddMulticastDelegate",
+          "OnFailed"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_AddMulticastDelegate<EX_AddMulticastDelegate>@407 Delegate=EX_Context(ContextExpression=EX_InstanceVariable(Variable={New:{Path:[OnFailed] ResolvedOwner:Class'/Script/ChobiScript.CBS_AsyncAction_RunScript'}}) ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_RunScriptAsync_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/S"
+      },
+      {
+        "asset": "GA_MainGameState_GameOver.uasset",
+        "offset": 489,
+        "meaning": "OnFailed handler entry; fall-through to @508",
+        "required_tokens": [
+          "K2Node_CustomEvent_Instance_3"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetObj<EX_LetObj>@489 Assignment=EX_LocalVariable(Variable={New:{Path:[K2Node_CustomEvent_Instance_3] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_GameOver.GA_MainGameState_GameOver_C:ExecuteUbergraph_GA_MainGameState_GameOver'}}) Variable=EX_LocalVariable(Variable={New:{Path:[Temp_object_Variable] ResolvedOwner:Function'/"
+      },
+      {
+        "asset": "GA_MainGameState_GameOver.uasset",
+        "offset": 508,
+        "meaning": "Shared completion: Create WB_GameOver_C",
+        "required_tokens": [
+          "Create",
+          "WB_GameOver_C"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetObj<EX_LetObj>@508 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[EX_Self(), EX_ObjectConst(Value=WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C'), EX_NoObject()] StackNode=Class'/Script/UMG.WidgetBlueprintLibrary:Create') ObjectExpression=EX_ObjectConst(Value=Class'/Script/UMG.Default__Widge"
+      },
+      {
+        "asset": "GA_MainGameState_GameOver.uasset",
+        "offset": 561,
+        "meaning": "SetupChallengeGameOver",
+        "required_tokens": [
+          "SetupChallengeGameOver"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetBool<EX_LetBool>@561 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[] StackNode=Class'/Script/Bacchus.BCS_GrowthScreenWidget:SetupChallengeGameOver') ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_Create_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_GameOver.GA_MainGame"
+      },
+      {
+        "asset": "GA_MainGameState_GameOver.uasset",
+        "offset": 603,
+        "meaning": "WB_GameOver.bPlayFadeIn = false",
+        "required_tokens": [
+          "EX_False",
+          "bPlayFadeIn"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetBool<EX_LetBool>@603 Assignment=EX_False() Variable=EX_Context(ContextExpression=EX_InstanceVariable(Variable={New:{Path:[bPlayFadeIn] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C'}}) ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_Create_ReturnValue] ResolvedOwner:Function'/Game/Ba"
+      },
+      {
+        "asset": "GA_MainGameState_GameOver.uasset",
+        "offset": 636,
+        "meaning": "AddToPlayerScreen(0)",
+        "required_tokens": [
+          "AddToPlayerScreen"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetBool<EX_LetBool>@636 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[EX_IntConst(Value=0)] StackNode=Class'/Script/UMG.UserWidget:AddToPlayerScreen') ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_Create_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_GameOver.GA_MainGameS"
+      },
+      {
+        "asset": "GA_MainGameState_GameOver.uasset",
+        "offset": 688,
+        "meaning": "OnAborted handler entry -> @707 -> @508",
+        "required_tokens": [
+          "K2Node_CustomEvent_Instance_2"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetObj<EX_LetObj>@688 Assignment=EX_LocalVariable(Variable={New:{Path:[K2Node_CustomEvent_Instance_2] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_GameOver.GA_MainGameState_GameOver_C:ExecuteUbergraph_GA_MainGameState_GameOver'}}) Variable=EX_LocalVariable(Variable={New:{Path:[Temp_object_Variable] ResolvedOwner:Function'/"
+      },
+      {
+        "asset": "GA_MainGameState_GameOver.uasset",
+        "offset": 707,
+        "meaning": "OnAborted jump @508",
+        "required_tokens": [
+          "508"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_Jump<EX_Jump>@707 CodeOffset=508 ObjectName=\"ExecuteUbergraph_GA_MainGameState_GameOver\""
+      },
+      {
+        "asset": "GA_MainGameState_GameOver.uasset",
+        "offset": 712,
+        "meaning": "OnCompleted handler entry -> @731 -> @508",
+        "required_tokens": [
+          "K2Node_CustomEvent_Instance_1"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetObj<EX_LetObj>@712 Assignment=EX_LocalVariable(Variable={New:{Path:[K2Node_CustomEvent_Instance_1] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_GameOver.GA_MainGameState_GameOver_C:ExecuteUbergraph_GA_MainGameState_GameOver'}}) Variable=EX_LocalVariable(Variable={New:{Path:[Temp_object_Variable] ResolvedOwner:Function'/"
+      },
+      {
+        "asset": "GA_MainGameState_GameOver.uasset",
+        "offset": 731,
+        "meaning": "OnCompleted jump @508",
+        "required_tokens": [
+          "508"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_Jump<EX_Jump>@731 CodeOffset=508 ObjectName=\"ExecuteUbergraph_GA_MainGameState_GameOver\""
+      },
+      {
+        "asset": "GA_MainGameState_GameOver.uasset",
+        "offset": 736,
+        "meaning": "OnStarted handler entry -> @755 -> @780",
+        "required_tokens": [
+          "K2Node_CustomEvent_Instance"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetObj<EX_LetObj>@736 Assignment=EX_LocalVariable(Variable={New:{Path:[K2Node_CustomEvent_Instance] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_GameOver.GA_MainGameState_GameOver_C:ExecuteUbergraph_GA_MainGameState_GameOver'}}) Variable=EX_LocalVariable(Variable={New:{Path:[Temp_object_Variable] ResolvedOwner:Function'/Ga"
+      },
+      {
+        "asset": "GA_MainGameState_GameOver.uasset",
+        "offset": 755,
+        "meaning": "OnStarted jump @780 (no-op)",
+        "required_tokens": [
+          "780"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_Jump<EX_Jump>@755 CodeOffset=780 ObjectName=\"ExecuteUbergraph_GA_MainGameState_GameOver\""
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 85,
+        "meaning": "WB_GameOver main growth flow entry 85",
+        "required_tokens": [
+          "EX_Let"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_Let<EX_Let>@85 Assignment=EX_IntConst(Value=0) Property={New:{Path:[Temp_int_Loop_Counter_Variable_1] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C:ExecuteUbergraph_WB_GameOver'}} Variable=EX_LocalVariable(Variable={New:{Path:[Temp_int_Loop_Counter_Variable_1] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOve"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 108,
+        "meaning": "Growth loop counter init",
+        "required_tokens": [
+          "EX_Let"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_Let<EX_Let>@108 Assignment=EX_IntConst(Value=0) Property={New:{Path:[Temp_int_Array_Index_Variable] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C:ExecuteUbergraph_WB_GameOver'}} Variable=EX_LocalVariable(Variable={New:{Path:[Temp_int_Array_Index_Variable] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 611,
+        "meaning": "Initial GetLevelParams rows AddStatusUpItem before AddBattleXP",
+        "required_tokens": [
+          "Add Status Up Item"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LocalVirtualFunction<EX_LocalVirtualFunction>@611 Parameters=[EX_StructMemberContext(Property={New:{Path:[DisplayName] ResolvedOwner:Class'/Script/Bacchus.BCS_LevelUpParamDiff'}} StructExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_Array_Get_Item] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C:ExecuteUbergraph_WB"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 710,
+        "meaning": "GetRunAlcoholConsumed",
+        "required_tokens": [
+          "GetRunAlcoholConsumed"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_Let<EX_Let>@710 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[] StackNode=Class'/Script/Bacchus.BCS_PlayerProgressSubsystem:GetRunAlcoholConsumed') ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetGameInstanceSubsystem_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C:Execu"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 760,
+        "meaning": "AddBattleXP(GetRunAlcoholConsumed())",
+        "required_tokens": [
+          "AddBattleXP"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_Let<EX_Let>@760 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[EX_LocalVariable(Variable={New:{Path:[CallFunc_GetRunAlcoholConsumed_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C:ExecuteUbergraph_WB_GameOver'}})] StackNode=Class'/Script/Bacchus.BCS_PlayerProgressSubsystem:AddBattleXP') Obj"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 819,
+        "meaning": "Status Up Param store",
+        "required_tokens": [
+          "CallFunc_AddBattleXP_ReturnValue"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_Let<EX_Let>@819 Assignment=EX_LocalVariable(Variable={New:{Path:[CallFunc_AddBattleXP_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C:ExecuteUbergraph_WB_GameOver'}}) Property={New:{Path:[Status Up Param] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C'}} Varia"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 846,
+        "meaning": "WB_GameOver_Gauge.Start Update()",
+        "required_tokens": [
+          "Start Update"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_Context<EX_Context>@846 ContextExpression=EX_LocalVirtualFunction(Parameters=[] VirtualFunctionName=Start Update) ObjectExpression=EX_InstanceVariable(Variable={New:{Path:[WB_GameOver_Gauge] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C'}}) Offset=14 RValuePointer={New:{Path:[]}}"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 882,
+        "meaning": "Bind OnFinishUpdate delegate",
+        "required_tokens": [
+          "EX_BindDelegate",
+          "On Finish Update"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_BindDelegate<EX_BindDelegate>@882 Delegate=EX_LocalVariable(Variable={New:{Path:[K2Node_CreateDelegate_OutputDelegate_5] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C:ExecuteUbergraph_WB_GameOver'}}) FunctionName=On Finish Update ObjectTerm=EX_Self()"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 905,
+        "meaning": "OnFinishUpdate += handler",
+        "required_tokens": [
+          "EX_AddMulticastDelegate",
+          "OnFinishUpdate"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_AddMulticastDelegate<EX_AddMulticastDelegate>@905 Delegate=EX_Context(ContextExpression=EX_InstanceVariable(Variable={New:{Path:[OnFinishUpdate] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.WB_GameOver_Gauge_C'}}) ObjectExpression=EX_InstanceVariable(Variable={New:{Path:[WB_GameOver_Gauge] ResolvedOwner:Widge"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 946,
+        "meaning": "Bind OnLevelUp delegate",
+        "required_tokens": [
+          "EX_BindDelegate",
+          "On LevelUp"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_BindDelegate<EX_BindDelegate>@946 Delegate=EX_LocalVariable(Variable={New:{Path:[K2Node_CreateDelegate_OutputDelegate_4] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C:ExecuteUbergraph_WB_GameOver'}}) FunctionName=On LevelUp ObjectTerm=EX_Self()"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 969,
+        "meaning": "OnLevelUp += handler",
+        "required_tokens": [
+          "EX_AddMulticastDelegate",
+          "OnLevelUp"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_AddMulticastDelegate<EX_AddMulticastDelegate>@969 Delegate=EX_Context(ContextExpression=EX_InstanceVariable(Variable={New:{Path:[OnLevelUp] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.WB_GameOver_Gauge_C'}}) ObjectExpression=EX_InstanceVariable(Variable={New:{Path:[WB_GameOver_Gauge] ResolvedOwner:WidgetBlue"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 1010,
+        "meaning": "Progress subsystem lookup before save",
+        "required_tokens": [
+          "GetGameInstanceSubsystem"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetObj<EX_LetObj>@1010 Assignment=EX_CallMath(Parameters=[EX_Self(), EX_ObjectConst(Value=Class'/Script/Bacchus.BCS_PlayerProgressSubsystem')] StackNode=Class'/Script/Engine.SubsystemBlueprintLibrary:GetGameInstanceSubsystem') Variable=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetGameInstanceSubsystem_ReturnValue_2] ResolvedOwner:Function'/Game/Bacch"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 1040,
+        "meaning": "AsyncSaveData after gauge binds",
+        "required_tokens": [
+          "AsyncSaveData"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetBool<EX_LetBool>@1040 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[] StackNode=Class'/Script/Bacchus.BCS_PlayerProgressSubsystem:AsyncSaveData') ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetGameInstanceSubsystem_ReturnValue_2] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C:Ex"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 1082,
+        "meaning": "SkipButton.ResetSkip()",
+        "required_tokens": [
+          "ResetSkip"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_Context<EX_Context>@1082 ContextExpression=EX_FinalFunction(Parameters=[] StackNode=Class'/Script/Bacchus.BCS_SkipButton:ResetSkip') ObjectExpression=EX_InstanceVariable(Variable={New:{Path:[SkipButton] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C'}}) Offset=10 RValuePointer={New:{Path:[]}}"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 1114,
+        "meaning": "SkipButton.SetSkipAvailable(true)",
+        "required_tokens": [
+          "SetSkipAvailable"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_Context<EX_Context>@1114 ContextExpression=EX_FinalFunction(Parameters=[EX_True()] StackNode=Class'/Script/Bacchus.BCS_SkipButton:SetSkipAvailable') ObjectExpression=EX_InstanceVariable(Variable={New:{Path:[SkipButton] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C'}}) Offset=11 RValuePointer={New:{Path"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 1650,
+        "meaning": "OnFinishUpdate IsLevelUpOnly branch",
+        "required_tokens": [
+          "IsLevelUpOnly"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetBool<EX_LetBool>@1650 Assignment=EX_FinalFunction(Parameters=[] StackNode=Class'/Script/Bacchus.BCS_GrowthScreenWidget:IsLevelUpOnly') Variable=EX_LocalVariable(Variable={New:{Path:[CallFunc_IsLevelUpOnly_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C:ExecuteUbergraph_WB_GameOver'}})"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 1684,
+        "meaning": "IsLevelUpOnly=true -> NotifyGrowthFinished (no choice UI)",
+        "required_tokens": [
+          "NotifyGrowthFinished"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_FinalFunction<EX_FinalFunction>@1684 Parameters=[] StackNode=Class'/Script/Bacchus.BCS_GrowthScreenWidget:NotifyGrowthFinished'"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 1695,
+        "meaning": "IsLevelUpOnly=false -> ShowChoiseUI",
+        "required_tokens": [
+          "Show Choise UI"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LocalVirtualFunction<EX_LocalVirtualFunction>@1695 Parameters=[] VirtualFunctionName=Show Choise UI"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 2338,
+        "meaning": "Construct entry: SkipButton.SetSkipAvailable(false)",
+        "required_tokens": [
+          "SetSkipAvailable"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_Context<EX_Context>@2338 ContextExpression=EX_FinalFunction(Parameters=[EX_False()] StackNode=Class'/Script/Bacchus.BCS_SkipButton:SetSkipAvailable') ObjectExpression=EX_InstanceVariable(Variable={New:{Path:[SkipButton] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C'}}) Offset=11 RValuePointer={New:{Pat"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 2371,
+        "meaning": "Construct JumpIfNot bChallengeChoiceOnly",
+        "required_tokens": [
+          "bChallengeChoiceOnly"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_JumpIfNot<EX_JumpIfNot>@2371 BooleanExpression=EX_InstanceVariable(Variable={New:{Path:[bChallengeChoiceOnly] ResolvedOwner:Class'/Script/Bacchus.BCS_GrowthScreenWidget'}}) CodeOffset=2466 ObjectName=\"ExecuteUbergraph_WB_GameOver\""
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 2385,
+        "meaning": "VerticalBox_67.SetVisibility(Collapsed)",
+        "required_tokens": [
+          "SetVisibility"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_Context<EX_Context>@2385 ContextExpression=EX_VirtualFunction(Parameters=[EX_ByteConst(Value=1)] VirtualFunctionName=SetVisibility) ObjectExpression=EX_InstanceVariable(Variable={New:{Path:[VerticalBox_67] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C'}}) Offset=16 RValuePointer={New:{Path:[]}}"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 2423,
+        "meaning": "SkipButton.SetVisibility(Collapsed)",
+        "required_tokens": [
+          "SetVisibility",
+          "SkipButton"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_Context<EX_Context>@2423 ContextExpression=EX_VirtualFunction(Parameters=[EX_ByteConst(Value=1)] VirtualFunctionName=SetVisibility) ObjectExpression=EX_InstanceVariable(Variable={New:{Path:[SkipButton] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C'}}) Offset=16 RValuePointer={New:{Path:[]}}"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 2466,
+        "meaning": "Construct flow to @2486 bPlayFadeIn check",
+        "required_tokens": [
+          "PushExecutionFlow"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_PushExecutionFlow<EX_PushExecutionFlow>@2466 ObjectPath=/Game/Bacchus/Art/UI/GameOver/WB_GameOver.ExecuteUbergraph_WB_GameOver[2486] PushingAddress=2486"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 2486,
+        "meaning": "bPlayFadeIn=false jump to @2660 Delay",
+        "required_tokens": [
+          "bPlayFadeIn"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_JumpIfNot<EX_JumpIfNot>@2486 BooleanExpression=EX_InstanceVariable(Variable={New:{Path:[bPlayFadeIn] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C'}}) CodeOffset=2660 ObjectName=\"ExecuteUbergraph_WB_GameOver\""
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 2660,
+        "meaning": "Delay(self, 0.2) -> main flow 85",
+        "required_tokens": [
+          "Delay"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_CallMath<EX_CallMath>@2660 Parameters=[EX_Self(), EX_FloatConst(Value=0.2), EX_StructConst(Properties=[EX_SkipOffsetConst(Value=85), EX_IntConst(Value=1199170219), EX_NameConst(Value=ExecuteUbergraph_WB_GameOver), EX_Self()] Struct=Class'/Script/Engine.LatentActionInfo' StructSize=32)] StackNode=Class'/Script/Engine.KismetSystemLibrary:Delay'"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 2771,
+        "meaning": "ShowChoiseUI Create WB_Choise_C",
+        "required_tokens": [
+          "Create",
+          "WB_Choise_C"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetObj<EX_LetObj>@2771 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[EX_Self(), EX_ObjectConst(Value=WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/Choice/WB_Choise.WB_Choise_C'), EX_NoObject()] StackNode=Class'/Script/UMG.WidgetBlueprintLibrary:Create') ObjectExpression=EX_ObjectConst(Value=Class'/Script/UMG.Default__WidgetBlue"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 3095,
+        "meaning": "UseMoney=false",
+        "required_tokens": [
+          "UseMoney"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_CallMath<EX_CallMath>@3095 Parameters=[EX_LocalVariable(Variable={New:{Path:[CallFunc_Create_ReturnValue_1] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C:ExecuteUbergraph_WB_GameOver'}}), EX_NameConst(Value=UseMoney), EX_False()] StackNode=Class'/Script/Engine.KismetSystemLibrary:SetBoolPropertyByName'"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 3275,
+        "meaning": "AddToPlayerScreen(0)",
+        "required_tokens": [
+          "AddToPlayerScreen"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetBool<EX_LetBool>@3275 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[EX_IntConst(Value=0)] StackNode=Class'/Script/UMG.UserWidget:AddToPlayerScreen') ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_Create_ReturnValue_1] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C:ExecuteUbergraph_"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 3956,
+        "meaning": "On Retry FadeOut entry 3956",
+        "required_tokens": [
+          "NewPlayAnimationProxyObject"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetObj<EX_LetObj>@3956 Assignment=EX_CallMath(Parameters=[EX_LocalVariable(Variable={New:{Path:[CallFunc_NewPlayAnimationProxyObject_Result_1] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C:ExecuteUbergraph_WB_GameOver'}}), EX_Self(), EX_InstanceVariable(Variable={New:{Path:[FadeOut] ResolvedOwner:WidgetBlueprintGeneratedCl"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 4116,
+        "meaning": "On Title FadeOut entry 4116",
+        "required_tokens": [
+          "NewPlayAnimationProxyObject"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetObj<EX_LetObj>@4116 Assignment=EX_CallMath(Parameters=[EX_LocalVariable(Variable={New:{Path:[CallFunc_NewPlayAnimationProxyObject_Result_2] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C:ExecuteUbergraph_WB_GameOver'}}), EX_Self(), EX_InstanceVariable(Variable={New:{Path:[FadeOut] ResolvedOwner:WidgetBlueprintGeneratedCl"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 1252,
+        "meaning": "On Retry ResetProgressForNewGame",
+        "required_tokens": [
+          "ResetProgressForNewGame"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetBool<EX_LetBool>@1252 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[] StackNode=Class'/Script/Bacchus.BCS_PlayerProgressSubsystem:ResetProgressForNewGame') ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetGameInstanceSubsystem_ReturnValue_3] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_Gam"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 1324,
+        "meaning": "On Retry AsyncSaveData",
+        "required_tokens": [
+          "AsyncSaveData"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetBool<EX_LetBool>@1324 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[] StackNode=Class'/Script/Bacchus.BCS_PlayerProgressSubsystem:AsyncSaveData') ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetGameInstanceSubsystem_ReturnValue_3] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C:Ex"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 1396,
+        "meaning": "Not(bChallengeChoiceOnly)",
+        "required_tokens": [
+          "Not_PreBool",
+          "bChallengeChoiceOnly"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetBool<EX_LetBool>@1396 Assignment=EX_CallMath(Parameters=[EX_InstanceVariable(Variable={New:{Path:[bChallengeChoiceOnly] ResolvedOwner:Class'/Script/Bacchus.BCS_GrowthScreenWidget'}})] StackNode=Class'/Script/Engine.KismetMathLibrary:Not_PreBool') Variable=EX_LocalVariable(Variable={New:{Path:[CallFunc_Not_PreBool_ReturnValue] ResolvedOwner:Function'/Ga"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 1425,
+        "meaning": "set bStartNewGame",
+        "required_tokens": [
+          "bStartNewGame"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetBool<EX_LetBool>@1425 Assignment=EX_LocalVariable(Variable={New:{Path:[CallFunc_Not_PreBool_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C:ExecuteUbergraph_WB_GameOver'}}) Variable=EX_Context(ContextExpression=EX_InstanceVariable(Variable={New:{Path:[bStartNewGame] ResolvedOwner:Class'/Script/Bacchus.BCS_Pla"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 1466,
+        "meaning": "GetRetryOpenLevelOptions",
+        "required_tokens": [
+          "GetRetryOpenLevelOptions"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_Let<EX_Let>@1466 Assignment=EX_FinalFunction(Parameters=[] StackNode=Class'/Script/Bacchus.BCS_GrowthScreenWidget:GetRetryOpenLevelOptions') Property={New:{Path:[CallFunc_GetRetryOpenLevelOptions_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C:ExecuteUbergraph_WB_GameOver'}} Variable=EX_LocalVariable(Variable={N"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 1494,
+        "meaning": "OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame)",
+        "required_tokens": [
+          "OpenLevelBySoftObjectPtr"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_CallMath<EX_CallMath>@1494 Parameters=[EX_Self(), EX_SoftObjectConst(Value=EX_StringConst(Value=\"/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame.LV_Sandbox_MainGame\")), EX_True(), EX_LocalVariable(Variable={New:{Path:[CallFunc_GetRetryOpenLevelOptions_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C:Execu"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 1594,
+        "meaning": "On Title OpenLevel(Boot)",
+        "required_tokens": [
+          "OpenLevel",
+          "Boot"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_CallMath<EX_CallMath>@1594 Parameters=[EX_Self(), EX_SoftObjectConst(Value=EX_StringConst(Value=\"/Game/Bacchus/Maps/Boot.Boot\")), EX_True(), EX_StringConst(Value=\"From=Menu?\")] StackNode=Class'/Script/Engine.GameplayStatics:OpenLevelBySoftObjectPtr'"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 4367,
+        "meaning": "OnFinishUpdate SkipButton.SetSkipAvailable(false)",
+        "required_tokens": [
+          "SetSkipAvailable"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_Context<EX_Context>@4367 ContextExpression=EX_FinalFunction(Parameters=[EX_False()] StackNode=Class'/Script/Bacchus.BCS_SkipButton:SetSkipAvailable') ObjectExpression=EX_InstanceVariable(Variable={New:{Path:[SkipButton] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C'}}) Offset=11 RValuePointer={New:{Pat"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 4400,
+        "meaning": "OnFinishUpdate Delay(self, 0.2)",
+        "required_tokens": [
+          "Delay"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_CallMath<EX_CallMath>@4400 Parameters=[EX_Self(), EX_FloatConst(Value=0.2), EX_StructConst(Properties=[EX_SkipOffsetConst(Value=1650), EX_IntConst(Value=66893515), EX_NameConst(Value=ExecuteUbergraph_WB_GameOver), EX_Self()] Struct=Class'/Script/Engine.LatentActionInfo' StructSize=32)] StackNode=Class'/Script/Engine.KismetSystemLibrary:Delay'"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 4455,
+        "meaning": "On LevelUp entry 4455 -> 2715",
+        "required_tokens": [
+          "EX_Jump"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_Jump<EX_Jump>@4455 CodeOffset=2715 ObjectName=\"ExecuteUbergraph_WB_GameOver\""
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 4460,
+        "meaning": "OnSkipRequested SkipGrowth",
+        "required_tokens": [
+          "SkipGrowth"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LocalVirtualFunction<EX_LocalVirtualFunction>@4460 Parameters=[] VirtualFunctionName=SkipGrowth"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 1963,
+        "meaning": "OnLevelUp AddStatusUpItem",
+        "required_tokens": [
+          "Add Status Up Item"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LocalVirtualFunction<EX_LocalVirtualFunction>@1963 Parameters=[EX_StructMemberContext(Property={New:{Path:[DisplayName] ResolvedOwner:Class'/Script/Bacchus.BCS_LevelUpParamDiff'}} StructExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_Array_Get_Item_1] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C:ExecuteUbergraph"
+      },
+      {
+        "asset": "WB_GameOver.uasset",
+        "offset": 2101,
+        "meaning": "OnLevelUp GetLevelUpParamDiff path",
+        "required_tokens": [
+          "GetGameInstanceSubsystem"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetObj<EX_LetObj>@2101 Assignment=EX_CallMath(Parameters=[EX_Self(), EX_ObjectConst(Value=Class'/Script/Bacchus.BCS_PlayerProgressSubsystem')] StackNode=Class'/Script/Engine.SubsystemBlueprintLibrary:GetGameInstanceSubsystem') Variable=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetGameInstanceSubsystem_ReturnValue_1] ResolvedOwner:Function'/Game/Bacch"
+      }
+    ],
+    "wb_gameover_gauge_entries": [
+      {
+        "function": "SkipToEnd",
+        "entry_offset": 4088,
+        "expected": 4088,
+        "verified": true,
+        "meaning": "WB_GameOver_Gauge.SkipToEnd @4088"
+      },
+      {
+        "function": "Start Update",
+        "entry_offset": 271,
+        "expected": 271,
+        "verified": true,
+        "meaning": "WB_GameOver_Gauge.Start Update @271"
+      },
+      {
+        "function": "Init",
+        "entry_offset": 182,
+        "expected": 182,
+        "verified": true,
+        "meaning": "WB_GameOver_Gauge.Init @182"
+      },
+      {
+        "function": "Construct",
+        "entry_offset": 15,
+        "expected": 15,
+        "verified": true,
+        "meaning": "WB_GameOver_Gauge.Construct @15"
+      }
+    ],
+    "total_checks": 67,
+    "passed": 67,
+    "failed": 0
+  },
+  "f5_lifecycle_summary": {
+    "GA_MainGameState_GameOver": [
+      "K2_ActivateAbility @108 RunScriptAsync(CS_Battle_GameOver); OnStarted @192/@215 -> @736 -> @755 -> @780 no-op",
+      "OnCompleted @256/@279 -> handler @712 -> @731 jump @508",
+      "OnAborted @320/@343 -> handler @688 -> @707 jump @508",
+      "OnFailed @384/@407 -> handler @489 fall-through @508",
+      "Shared completion @508 Create WB_GameOver_C -> @561 SetupChallengeGameOver -> @603 bPlayFadeIn=false -> @636 AddToPlayerScreen(0)"
+    ],
+    "WB_GameOver": [
+      "Construct @2338 SkipButton.SetSkipAvailable(false); @2371 bChallengeChoiceOnly branch; @2466->@2486 bPlayFadeIn=false -> @2660 Delay(0.2) -> flow @85",
+      "Flow @131 GetLevelParams/Add Status Up Item @611 (old==new) -> @710 GetRunAlcoholConsumed -> @760 AddBattleXP -> @819 Status Up Param -> @846 Gauge.Start Update",
+      "@882/@905 bind OnFinishUpdate; @946/@969 bind OnLevelUp; @1040 AsyncSaveData; @1082 ResetSkip; @1114 SetSkipAvailable(true)",
+      "@4367 OnFinishUpdate SetSkipAvailable(false); @4400 Delay(0.2) -> @1650 IsLevelUpOnly (true @1684 NotifyGrowthFinished; false @1695 ShowChoiseUI -> @2771 Create WB_Choise_C)",
+      "OnLevelUp @4455 -> @2101 GetLevelUpParamDiff -> @1963 AddStatusUpItem; SkipGrowth @4460 -> WB_GameOver_Gauge SkipToEnd @4088",
+      "On Retry @3956 -> @4276 -> @4312 Delay(0.6) -> @1252 ResetProgressForNewGame -> @1324 AsyncSaveData -> @1396/@1425 bStartNewGame -> @1466 GetRetryOpenLevelOptions -> @1494 OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame)",
+      "On Title @4116 -> @1710 -> @1746 Delay(0.6) -> @1594 OpenLevel(Boot, \"From=Menu?\")"
+    ],
+    "WB_GameOver_Gauge": "Init @182, Start Update @271, SkipToEnd @4088 (fresh gauge probe)"
+  },
+  "decoded_script_note": "analysis/gameplay/event_scripts_decoded.json CS_Battle_GameOver (19 commands) contains only ending commands (AchieveEnding/ShowEnding/FadeIn/SetBGMVolume/Wait/WaitNext/HideEnding); no ShowGrowthScreen/ShowLevelUp, so GA GameOver WB_GameOver_C keeps default IsLevelUpOnly=false (growth_is_level_up_only default false is faithful).",
+  "a23_compact_evidence_reproduction": {
+    "note": "Fresh state_probe raw JSON for the same 9 assets reproduced the committed agent-23 raw_probe_json_sha256 byte-identically (c264f49a15ead9d09f1f466b89c5d71ae4a90159835b866fbcaf7bfed6c5c2ed); extract script verified 142 pinned statements + 23 function entries, 0 failed assets.",
+    "compact_evidence_sha256": "b6fbd56c3db9b3a9004ad55144d5b852f48427fb52652720d73775e2b282fdae"
+  }
+}
