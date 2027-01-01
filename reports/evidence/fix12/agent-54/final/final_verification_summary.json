@@ -1,0 +1,185 @@
+{
+ "schema": "dgps4.fix12-agent54-final-verification/1",
+ "candidate_commit": "af2ddd78458ae5eb3d7feb75f4518c10e05eeb44",
+ "source_content_commit": "5cb71c28",
+ "original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+ "toolchain": {
+  "cxx": "c++.exe (x86_64-posix-seh-rev1, Built by MinGW-Builds project) 15.2.0",
+  "cmake": "4.5.0",
+  "ninja": "1.13.2",
+  "python": "3.12.10",
+  "build_dir": "C:/dgps4-a54/work/build-a54final (Release, tests ON)",
+  "fresh_build_rc": 0
+ },
+ "ctest": {
+  "rc": 0,
+  "percent": 100,
+  "total": 205
+ },
+ "session_tests": {
+  "rc": 0,
+  "summary": "Summary: 69/69 tests passed, 0 failed checks"
+ },
+ "pin_consistency_audit": {
+  "verdict": "PASS",
+  "pins_checked": 40,
+  "stale_or_missing": 0,
+  "advisory_legacy_literals": 10,
+  "r15_seed20261229": {
+   "entries": 598,
+   "ticks": 153,
+   "hash": "84d8b725fc947348",
+   "sha256": "4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2",
+   "bytes": 37580
+  },
+  "r15_seed12345": {
+   "entries": 598,
+   "ticks": 153,
+   "hash": "e8295db5d337a882",
+   "sha256": "d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b",
+   "bytes": 37580
+  },
+  "p20": {
+   "records": 770,
+   "body_records": 768,
+   "bytes": 106429,
+   "final_tick": 2795,
+   "final_screen": "load",
+   "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
+  },
+  "p20_deterministic": true
+ },
+ "r15_fresh_trace_files": {
+  "seed20261229_sha256": "4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2",
+  "seed20261229_bytes": 37580,
+  "seed12345_sha256": "d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b",
+  "seed12345_bytes": 37580
+ },
+ "p20_fresh_playthrough": {
+  "run_trace_sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+  "run_trace_bytes": 106429,
+  "determinism_3runs": "PASS determinism runs=3 identical=true sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 bytes=106429 records=770",
+  "agent31_acceptance": [
+   "PASS (p20 acceptance run, 2 runs)",
+   "  ok: runs_completed",
+   "  ok: determinism",
+   "  ok: acceptance_all_runs",
+   "  traces: identical=True sha256=['a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77', 'a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77'] bytes=[106429, 106429]"
+  ],
+  "agent9_host_integration": "PASS checks=10 failed=[] skipped=[] gaps=[] trace_sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 records=770",
+  "agent35_audit_verdict": "PASS",
+  "agent47_scoring_flow": [
+   "checks passed: 79/79",
+   "RESULT: PASS (p86 scoring/result transitions conform)"
+  ],
+  "reference_flow": "reference_flow scenario=p20_agent21_full_playthrough records=818 bytes=146463 sha256=e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219 runs=2 deterministic=true checks=63 passed",
+  "av_cue_table_check": "OK C:\\dgps4-a54\\work\\wt-a54final\\analysis\\parity\\p20_av_cue_table.json sha256=5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 bytes=25213"
+ },
+ "par03_boundary_audit": "vectors=171 checks=178 boundary=171/171 pass (0 fail) defect_probes_fixed=7/7 open=0 verdict=BOUNDARY_PASS",
+ "par03_independent_exe_audit": {
+  "checks": 216,
+  "passed": 216,
+  "failed": 0,
+  "verdict": "PASS"
+ },
+ "p07_validate": "OVERALL PASS",
+ "fix12_script_command_spec": "PASS: 81 script checks, 7 exe checks",
+ "a54_bust_player_cfg_tests": [
+  "Ran 9 tests in 0.174s",
+  "",
+  "OK"
+ ],
+ "existing_helper_audits_rerun_on_final": {
+  "a53_f2_markfamwon_polarity": {
+   "passed": 36,
+   "checked": 36,
+   "result": "PASS"
+  },
+  "a52_polarity_bridge": {
+   "passed": 42,
+   "total": 42
+  },
+  "a57_overkill_exe_audit": {
+   "passed": 8,
+   "total": 8,
+   "verdict": "PASS"
+  }
+ },
+ "finding_open_a28_audit_stale": {
+  "passed": 44,
+  "total": 45,
+  "failed_check": "gameover_callbacks_shared_completion"
+ },
+ "finding_open_a49_retry_reset": {
+  "summary": {
+   "total": 69,
+   "passed": 66,
+   "failed": 3
+  },
+  "errors": [
+   "source.apply_helper_present: retry state transition applied before choosing the progress rebuild",
+   "source.rebuild_gate_found: handler gates reset_progress_for_new_game on rebuild_progress",
+   "source.header_comment_corrected: MemoryProgressService header documents retry-restore preservation + Challenge=1"
+  ]
+ },
+ "finding_open_isfamoverkill_player_busted": {
+  "final_tree_af2ddd78": {
+   "bustboth_player_busted_fam_excess_10": {
+    "last_player_busted": true,
+    "last_fam_busted": true,
+    "last_bust_outcome": "BustBoth",
+    "overkill_excess": 10,
+    "coin_after_pump": 112,
+    "last_coin_delta": 112,
+    "overkill_true_seen": true,
+    "overkill_false_seen": false
+   },
+   "bustbartender_player_alive_fam_excess_10_control": {
+    "last_player_busted": false,
+    "last_fam_busted": true,
+    "last_bust_outcome": "BustBartender",
+    "overkill_excess": 10,
+    "coin_after_pump": 104,
+    "last_coin_delta": 104,
+    "overkill_true_seen": true,
+    "overkill_false_seen": false
+   }
+  },
+  "fixed_tree_a21_9480e9de": {
+   "bustboth_player_busted_fam_excess_10": {
+    "last_player_busted": true,
+    "last_fam_busted": true,
+    "last_bust_outcome": "BustBoth",
+    "overkill_excess": 0,
+    "coin_after_pump": 62,
+    "last_coin_delta": 62,
+    "overkill_true_seen": false,
+    "overkill_false_seen": true
+   },
+   "bustbartender_player_alive_fam_excess_10_control": {
+    "last_player_busted": false,
+    "last_fam_busted": true,
+    "last_bust_outcome": "BustBartender",
+    "overkill_excess": 10,
+    "coin_after_pump": 104,
+    "last_coin_delta": 104,
+    "overkill_true_seen": true,
+    "overkill_false_seen": false
+   }
+  },
+  "expected_from_original_exe": "IsFamOverkill 0x144df26b0 returns false when player status byte [+0x120] != 0; CalcVictoryCoinReward adds no +5*excess overkill bonus; probe vector expected overkill=false, excess=0, base=62, coins=62"
+ },
+ "finding_lifecycle_probe_compile_errors": 4,
+ "parity_unittest": {
+  "rc": 0,
+  "tests": 407,
+  "seconds": 149.044,
+  "result": "OK",
+  "skipped": 4
+ },
+ "finding_evidence_hygiene_a28_patched_check": {
+  "passed": 45,
+  "total": 45,
+  "note": "a28 audit adapted to 6-arg GameOver contract (a53 8b66e48d patch extracted and run read-only on af2ddd78)"
+ }
+}

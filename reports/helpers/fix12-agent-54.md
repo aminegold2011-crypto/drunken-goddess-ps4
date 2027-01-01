@@ -338,3 +338,21 @@ All commands run from `C:\dgps4-a54\repo` on `agent-54/help-fix12`:
 - Do not mark `B_BUST_BRANCH` fully closed until the runtime half is captured;
   the static CFG/witness half and the owner divergence list are complete and
   reproducible from the committed evidence (offline).
+
+## Final-tree independent verification (2027-01-01, owner head `af2ddd78`)
+
+The owner's final `fix12` integration head `af2ddd78` (which contains this
+CFG tool/test/evidence via `e3ca61d8`; a57 `c378932c` pinned the state-probe
+JSON as a byte-exact CRLF fixture) was independently verified on a fresh
+checkout and fresh Release build: build rc=0, ctest 205/205, session 69/69,
+pins 40/0 PASS, r15 598/153 `84d8b725fc947348` + seed12345
+`e8295db5d337a882`, p20 770 records `a079ce1b...`, par03 boundary 171/171 +
+7/7, par03 independent exe audit 216/216, parity unittest 407 OK
+(skipped=4), and my BustPlayer CFG tests 9/9 OK. Two critical original-vs-port
+mismatches are still open on `af2ddd78` (`IsFamOverkill` player-busted
+`status+0x120` gate ignored -> over-award on BustBoth; unconditional
+`reset_progress_for_new_game()` on WB_GameOver Retry before the retry state
+transition), plus the `gameplay_endings_recorded` lifetime-counter issue and
+two stale helper tools/evidence items. Full findings, evidence and the fix
+branch list are in `reports/helpers/fix12-final-agent-54.md` and
+`reports/evidence/fix12/agent-54/final/`.

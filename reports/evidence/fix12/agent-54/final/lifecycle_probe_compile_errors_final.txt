@@ -1,0 +1,5 @@
+fix12 lifecycle probe (tools/gameplay/fix12_lifecycle_probe) compile against af2ddd78 final tree:
+C:\dgps4-a54\work\wt-a54final\tools\gameplay\fix12_lifecycle_probe\fix12_lifecycle_probe.cpp:348:10: error: 'struct dg::gameplay::session::ProgressSnapshot' has no member named 'initial_lp' 348 |     snap.initial_lp = lp;
+C:\dgps4-a54\work\wt-a54final\tools\gameplay\fix12_lifecycle_probe\fix12_lifecycle_probe.cpp:398:17: error: 'class dg::gameplay::session::MainGameSession' has no member named 'enter_ending' 398 |         session.enter_ending(machine, id);
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stl_construct.h:129:28: error: no matching function for call to 'construct_at({anonymous}::RecordingPresentation*&, std::shared_ptr<dg::gameplay::session::MemoryPresentationService>&, {anonymous}::EventLog*)' 129 |           std::construct_at(__p, std::forward<_Args>(__args)...);
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stl_construct.h:133:7: error: invalid new-expression of abstract class type '{anonymous}::RecordingPresentation' 133 |       ::new(static_cast<void*>(__p)) _Tp(std::forward<_Args>(__args)...);
