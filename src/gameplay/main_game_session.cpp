@@ -56,6 +56,7 @@ std::string_view event_type_name(dg::core::EventType type) {
     case session_events::kGameOverRetry: return "GameOver.Retry";
     case session_events::kGameOverTitle: return "GameOver.Title";
     case session_events::kReroll: return "Reroll";
+    case session_events::kGameOverSkipGrowth: return "GameOver.SkipGrowth";
     case session_events::kCoinFlipPressed: return "BustPlayer.CoinFlip.Pressed";
     case dg::core::event_type::kAppQuit: return "App.Quit";
     case dg::core::event_type::kMenuConfirm: return "Menu.Confirm";
