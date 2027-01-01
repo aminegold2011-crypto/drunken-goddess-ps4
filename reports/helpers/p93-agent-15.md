@@ -76,7 +76,7 @@ Verified facts for `c1d9a22a`:
 Branch `agent-15/help-p93` only (no owner files touched):
 - `tools/ps4/p93/agent15/verify_a15.py` — standalone deterministic verifier for an extracted final v2.1 PKG (`--pkg --extract-root --report --expected-elf-sha --json-out`), 51 checks including ELF/eboot token pins, 3 boot pins, 3 manifest copies + semantic/recomputed pack_digest, 85 movie payload hashes, 7 shaders, 10 packs, staged-vs-extracted hash equality.
 - `reports/evidence/p93/agent15/verify_a15_a44_c1d9a22a.json` (51/51 PASS, canonical p95+p87 PKG), `verify_a15_a24_6a334b32.json` (51/51 PASS, F5F288ED PKG).
-- `reports/evidence/p93/agent15/build-info_a44_c1d9a22a.txt`, `pkg_validate_a44.log`, `pkg_listentries_a44.log`, `pkg_validate_a24.log`, `pkg_listentries_a24.log`.
+- `reports/evidence/p93/agent15/build-info_a44_c1d9a22a.txt`, `pkg_validate_a44.txt`, `pkg_listentries_a44.txt`, `pkg_validate_a24.txt`, `pkg_listentries_a24.txt`.
 - `reports/evidence/p93/agent15/elf_eboot_token_scan.txt` — exact token offsets/hashes for interim `d6942f9a`, `be81fbd2`, `F5F288ED`, `a1b86d9f`, and the a13 eboot built from `be81fbd2`.
 - This report.
 
