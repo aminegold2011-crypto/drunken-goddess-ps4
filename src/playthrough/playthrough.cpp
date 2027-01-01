@@ -13,6 +13,7 @@
 #include <filesystem>
 #include <fstream>
 #include <map>
+#include <memory>
 #include <set>
 #include <sstream>
 #include <string>
@@ -25,6 +26,7 @@
 #include "gameplay/main_game_session.h"
 #include "gameplay/scoring.h"
 #include "gameplay/search_runtime.h"
+#include "gameplay/story_script_runner.h"
 #include "scoring_ui/scoring_ui.h"
 #include "ui/flow/ui_flow_runtime.h"
 #include "ui/runtime/ui_catalog.h"
@@ -35,6 +37,7 @@
 #include "dg/save/bcs_save.hpp"
 #include "dg/save/bcs_settings_ini.hpp"
 #include "dg/save/gameplay.hpp"
+#include "dg/story/script.hpp"
 
 namespace dg::playthrough {
 
@@ -615,8 +618,24 @@ PlaythroughResult run_playthrough(const PlaythroughOptions& options) {
             return fail("recovered AV cue table: " + table_error);
         }
     }
-    const session::ScenarioResult round =
-        session::run_full_round_scenario(options.session_seed);
+    // fix12 F8: execute the recovered decoded EventScripts (commands and
+    // CBS_ScriptArgs included) through StoryScriptRunner over the recovered
+    // analysis/gameplay/story_bundle.json instead of the record-only memory
+    // runner.
+    session::ScenarioResult round;
+    std::shared_ptr<session::StoryScriptRunner> story_runner;
+    {
+        const std::string story_path =
+            (fs::path(options.repo_root) / "analysis/gameplay/story_bundle.json").string();
+        dg::save::Result<dg::story::ScriptLibrary> loaded =
+            dg::story::ScriptLibrary::load_from_file(story_path);
+        if (!loaded.ok()) {
+            return fail("story bundle load failed: " + loaded.error().message);
+        }
+        story_runner = std::make_shared<session::StoryScriptRunner>(
+            std::make_shared<const dg::story::ScriptLibrary>(loaded.take()));
+        round = session::run_full_round_scenario(options.session_seed, story_runner);
+    }
     if (round.trace.empty()) {
         return fail("run_full_round_scenario returned an empty trace");
     }
@@ -755,6 +774,20 @@ PlaythroughResult run_playthrough(const PlaythroughOptions& options) {
     result.counters["session_states"] = static_cast<long long>(round.visited_states.size());
     result.counters["session_score_records"] = session_score_records;
     result.counters["script_dispatches"] = script_dispatches;
+    {
+        long long executed_commands = 0;
+        long long script_faults = 0;
+        for (const session::ScriptExecution& execution : story_runner->executions()) {
+            executed_commands += static_cast<long long>(execution.executed_commands);
+            if (!execution.found || !execution.finished || execution.faulted) {
+                ++script_faults;
+            }
+        }
+        result.counters["script_executions"] =
+            static_cast<long long>(story_runner->executions().size());
+        result.counters["script_commands_executed"] = executed_commands;
+        result.counters["script_faults"] = script_faults;
+    }
     result.counters["audio_cue_records"] = audio_cue_records;
     result.counters["audio_cue_bgm"] = audio_cue_bgm;
     result.counters["audio_cue_one_shot"] = audio_cue_one_shot;
@@ -767,7 +800,11 @@ PlaythroughResult run_playthrough(const PlaythroughOptions& options) {
         "; WB_MainGame/WB_MainGame_Board mounted from extracted layouts; " +
         std::to_string(audio_cue_records) + " audio cue records from " +
         std::to_string(audio_cue_scripts.size()) +
-        " executed scripts via recovered p13 table");
+        " executed scripts via recovered p13 table; session scripts executed via "
+        "StoryScriptRunner over decoded story_bundle.json (" +
+        std::to_string(story_runner->executions().size()) + " executions, " +
+        std::to_string(result.counters["script_commands_executed"]) + " commands, " +
+        std::to_string(result.counters["script_faults"]) + " faults)");
 
     // -----------------------------------------------------------------------
     // Stage 3: search -> r18 SearchRuntime (lose start, interaction, fixed

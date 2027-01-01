@@ -156,6 +156,7 @@ if(TARGET dg_core_state AND TARGET dg_bar_rules AND TARGET dg_scoring
    AND TARGET dg_fam_runtime)
   add_library(dg_gameplay_session STATIC
     main_game_session.cpp
+    story_script_runner.cpp
     p16_agent12_fam_session.cpp
     p16_agent37_fam_session.cpp
   )
@@ -169,6 +170,7 @@ if(TARGET dg_core_state AND TARGET dg_bar_rules AND TARGET dg_scoring
       dg_bar_rules
       dg_scoring
       dg_fam_runtime
+      dg_story
     PRIVATE
       dg_warnings
   )
@@ -176,5 +178,7 @@ if(TARGET dg_core_state AND TARGET dg_bar_rules AND TARGET dg_scoring
   if(NOT DG_TARGET_PS4)
     add_executable(dg_gameplay_session_trace main_game_trace_main.cpp)
     target_link_libraries(dg_gameplay_session_trace PRIVATE dg_gameplay_session dg_warnings)
+    target_compile_definitions(dg_gameplay_session_trace PRIVATE
+      "DG_GAMEPLAY_STORY_BUNDLE=\"${CMAKE_SOURCE_DIR}/analysis/gameplay/story_bundle.json\"")
   endif()
 endif()

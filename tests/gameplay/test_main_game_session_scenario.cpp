@@ -81,8 +81,8 @@ DG_TEST(r15_full_round_scenario_golden) {
     const ScenarioResult second = run_full_round_scenario();
 
     DG_CHECK_EQ(first.name, std::string("full_round"));
-    DG_CHECK_EQ(first.trace.size(), static_cast<std::size_t>(560));
-    DG_CHECK_EQ(second.trace.size(), static_cast<std::size_t>(560));
+    DG_CHECK_EQ(first.trace.size(), static_cast<std::size_t>(562));
+    DG_CHECK_EQ(second.trace.size(), static_cast<std::size_t>(562));
     DG_CHECK_EQ(first.ticks, 32ULL);
     DG_CHECK_EQ(second.ticks, 32ULL);
     // p95 merged golden (p20 recovered bar rules/state machine + p86 scoring
@@ -93,8 +93,12 @@ DG_TEST(r15_full_round_scenario_golden) {
     // victory_coin_reward=100 host hook so BustBartender uses the recovered p07
     // U08 CalcVictoryCoinReward default; the scenario context carries zero
     // battle alcohol/overkill, so the trace records base=0 coins=0
-    // resolved=true (no host-invented coin change).
-    DG_CHECK_EQ(first.trace_hash, std::string("be9a6e1aeb039f74"));
+    // resolved=true (no host-invented coin change). fix12 (agent-16) adds two
+    // BustPlayer lines (+2 = 562 entries, hash 0518e3a233655d38): the
+    // CS_Battle_Lose script line carries the decoded RemainLife=1 argument and
+    // the T25 path records WB_CoinFlip -> WB_CoinFlipResult (IsFront=true,
+    // WaitDelay=2.0) before the existing bust_coin_flip_result line.
+    DG_CHECK_EQ(first.trace_hash, std::string("0518e3a233655d38"));
     DG_CHECK_EQ(second.trace_hash, first.trace_hash);
     DG_CHECK_EQ(first.trace_text, second.trace_text);
     DG_CHECK_EQ(first.visited_states, second.visited_states);
@@ -105,7 +109,7 @@ DG_TEST(r15_full_round_scenario_golden) {
     DG_CHECK(first.trace_text.rfind(
                  "1|1|map_enter|MapEntry|options=From=NewGame?", 0) == 0);
     const std::string last_line =
-        "560|32|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?";
+        "562|32|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?";
     DG_CHECK(first.trace_text.size() > last_line.size());
     DG_CHECK(first.trace_text.compare(first.trace_text.size() - last_line.size(),
                                       last_line.size(), last_line) == 0);
@@ -192,10 +196,11 @@ DG_TEST(r15_full_round_scenario_golden) {
     // Seed sensitivity of the deterministic host RNG (deck draws / bucket masks).
     const ScenarioResult other_seed = run_full_round_scenario(12345);
     DG_CHECK_EQ(other_seed.ticks, 32ULL);
-    DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(560));
+    DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(562));
     // p95 merged golden seed 12345 (pre-p87 p20 golden 9e84f08d4bc2958c;
-    // refreshed after the p87 level_runtime/FamAlcoholMax merge).
-    DG_CHECK_EQ(other_seed.trace_hash, std::string("59fceb22cffdb6e5"));
+    // refreshed after the p87 level_runtime/FamAlcoholMax merge and the fix12
+    // BustPlayer CS_Battle_Lose args / WB_CoinFlip lines).
+    DG_CHECK_EQ(other_seed.trace_hash, std::string("41db792585b3d4c9"));
     DG_CHECK(other_seed.trace_hash != first.trace_hash);
     DG_CHECK(other_seed.trace_text != first.trace_text);
     const ScenarioResult other_seed_again = run_full_round_scenario(12345);

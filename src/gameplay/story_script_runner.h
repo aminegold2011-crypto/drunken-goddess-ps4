@@ -1,0 +1,140 @@
+// Drunken Goddess Reflux PS4 port - decoded EventScript runner for the
+// main-game session (fix12 F8).
+//
+// SessionContext::run_script dispatches the recovered script names
+// (CS_Battle_Lose, CS_Battle_GameOver, CS_EVENT_020_00, ...) through the
+// ScriptRunner service. MemoryScriptRunner is a record-only host double; this
+// adapter is the real executor: it runs the decoded CBS_ScriptAsset command
+// tree from analysis/gameplay/story_bundle.json through dg::story::ScriptVm,
+// applies the recovered CBS_ScriptArgs (for example BustPlayer K[65]
+// RunScriptAsync(CS_Battle_Lose) with Ints{RemainLife: GetLP()}) and exposes
+// the executed command/event stream to the host.
+//
+// Evidence:
+//   * analysis/gameplay/bar_state_machine_recovered.json - GA_MainGameState_
+//     BustPlayer @1542/@1579 populates CBS_ScriptArgs.Ints RemainLife=GetLP(),
+//     @1615 RunScriptAsync(CS_Battle_Lose).
+//   * analysis/gameplay/event_scripts_decoded.json - CS_Battle_Lose exec 10
+//     BCS_ChobiCondition_RemainLife (Value=2 / Value=3 switch cases) and exec
+//     18 BCS_ChobiCommand_StartSearchMode (Win=false).
+//   * src/story/src/vm.cpp - recovered ScriptVm command/condition semantics.
+#pragma once
+
+#include <cstdint>
+#include <functional>
+#include <map>
+#include <memory>
+#include <optional>
+#include <string>
+#include <string_view>
+#include <vector>
+
+#include "dg/story/vm.hpp"
+#include "gameplay/main_game_session.h"
+
+namespace dg::gameplay::session {
+
+// Result of executing one decoded script asset through dg::story::ScriptVm.
+struct ScriptExecution {
+    std::string script;
+    bool found = false;
+    bool finished = false;
+    bool faulted = false;
+    dg::story::VmStatus final_status = dg::story::VmStatus::Idle;
+    std::uint64_t executed_commands = 0;
+    std::uint64_t unknown_commands = 0;
+    std::uint64_t timer_steps = 0;
+    int advances = 0;
+    int choices = 0;
+    int externals = 0;
+    int steps = 0;
+    std::vector<dg::story::OutputEvent> events;
+    std::vector<std::string> diagnostics;
+    std::string last_error;
+
+    int event_count(std::string_view kind) const;
+    const dg::story::OutputEvent* find_event(std::string_view kind) const;
+    // Command events matching command_name (OutputEvent::command_name, which
+    // is the decoded export name such as "BCS_ChobiCommand_StartSearchMode_1").
+    int command_count(std::string_view command_name) const;
+    // All command-class events whose decoded class name equals class_name.
+    int class_count(std::string_view class_name) const;
+};
+
+// Real ScriptRunner over a decoded dg::story::ScriptLibrary. Script execution
+// is synchronous at run_script() time (OnStarted semantics: the script runs
+// and its result is captured immediately); when defer_async_callbacks is set,
+// async OnCompleted/OnAborted callbacks are held until pump()/abort_pending()
+// so callers can model the original blueprint's asynchronous completion.
+class StoryScriptRunner final : public ScriptRunner {
+public:
+    struct Options {
+        // Hold async completion callbacks until pump() (default: complete at
+        // the end of run_script, like MemoryScriptRunner(true)).
+        bool defer_async_callbacks = false;
+        bool auto_advance = true;
+        bool auto_choose = true;
+        int default_choice = 1;
+        bool auto_resume_external = true;
+        double step_seconds = 0.1;
+        int max_steps = 200000;
+        std::uint64_t random_seed = 12345;
+        bool strict_unknown_commands = false;
+    };
+
+    struct Call {
+        std::string script;
+        bool async = false;
+        ScriptRunArgs args;
+    };
+
+    using HostEvaluator = std::function<std::optional<bool>(
+        const std::string& class_name, const dg::story::Json& properties)>;
+
+    explicit StoryScriptRunner(
+        std::shared_ptr<const dg::story::ScriptLibrary> library);
+    StoryScriptRunner(std::shared_ptr<const dg::story::ScriptLibrary> library,
+                      Options options);
+
+    void set_host_evaluator(HostEvaluator evaluator) {
+        host_evaluator_ = std::move(evaluator);
+    }
+
+    void run_script(std::string_view script_id, bool async, ScriptDone done) override;
+    void run_script(const ScriptRequest& request, ScriptDone done,
+                    ScriptDone on_aborted) override;
+    void pump() override;
+    bool has_pending() const override { return !pending_.empty(); }
+    // Completes deferred async scripts through their OnAborted continuation
+    // (or done when no separate abort handler was supplied).
+    void abort_pending();
+
+    const std::vector<Call>& calls() const { return calls_; }
+    const std::vector<ScriptExecution>& executions() const { return executions_; }
+    bool has_call(std::string_view script_id) const;
+    const ScriptExecution* last_execution(std::string_view script_id) const;
+    const std::vector<std::string>& completed() const { return completed_; }
+    const std::vector<std::string>& aborted() const { return aborted_; }
+    std::size_t pending_count() const { return pending_.size(); }
+    const Options& options() const { return options_; }
+
+private:
+    struct Pending {
+        std::string script;
+        ScriptDone done;
+        ScriptDone on_aborted;
+    };
+
+    ScriptExecution execute(const ScriptRequest& request) const;
+
+    std::shared_ptr<const dg::story::ScriptLibrary> library_;
+    Options options_;
+    HostEvaluator host_evaluator_;
+    std::vector<Call> calls_;
+    std::vector<ScriptExecution> executions_;
+    std::vector<Pending> pending_;
+    std::vector<std::string> completed_;
+    std::vector<std::string> aborted_;
+};
+
+}  // namespace dg::gameplay::session

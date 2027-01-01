@@ -226,6 +226,10 @@ DG_TEST(r15_cheer_bust_routing_player) {
     rig.ctx().fam_intoxication = 0;
     rig.ctx().player_drink_id = 40;
     rig.ctx().fam_drink_id = 10;
+    // Host-deterministic WB_CoinFlipResult.IsFront=true (T25); RNG-driven
+    // paths are covered by fix12_bust_player_rng_coin_flip tests.
+    rig.ctx().bust_coin_flip_fix_result = true;
+    rig.ctx().bust_coin_flip_result = true;
     rig.enter(StateIndex::Cheer);
 
     const SessionContext& ctx = rig.ctx();
@@ -255,10 +259,18 @@ DG_TEST(r15_cheer_bust_routing_player) {
     DG_CHECK(trace_has(ctx, "enter", "BustPlayer"));
     DG_CHECK(trace_has(ctx, "achievement_stat", "BustPlayer", "FAM_LOSE"));
     DG_CHECK(!trace_has(ctx, "script", "BustPlayer", "CS_EVENT_020_00 async"));
-    DG_CHECK(trace_has(ctx, "script", "BustPlayer", "CS_Battle_Lose async"));
+    // fix12 F4: CS_Battle_Lose receives CBS_ScriptArgs Ints{RemainLife: GetLP()}.
+    DG_CHECK(trace_has(ctx, "script", "BustPlayer", "CS_Battle_Lose async RemainLife=3"));
+    DG_CHECK(trace_has(ctx, "script_completed", "BustPlayer", "CS_Battle_Lose"));
     DG_CHECK(trace_has(ctx, "lp_check", "BustPlayer",
                        "GetLP=3 EqualEqual_IntInt(0)=false"));
+    DG_CHECK(trace_has(ctx, "coin_flip_ui", "BustPlayer",
+                       "WB_CoinFlip -> OnPressed_Event -> WB_CoinFlipResult IsFront=true source=fixed"));
+    DG_CHECK(trace_has(ctx, "wait_delay", "BustPlayer", "WaitDelay=2.000000 IsFront=true"));
     DG_CHECK(trace_has(ctx, "bust_coin_flip_result", "BustPlayer", "CoinFlipResult=true"));
+    DG_CHECK(rig.presentation->has("show_widget", "WB_CoinFlip"));
+    DG_CHECK(rig.presentation->has("hide_widget", "WB_CoinFlip"));
+    DG_CHECK(rig.presentation->has("show_widget", "WB_CoinFlipResult"));
     DG_CHECK(trace_has(ctx, "shuffle", "BustPlayer", "Shuffle(false)@3965"));
     DG_CHECK(trace_has(ctx, "restart_glasses", "BustPlayer", "RestartGlassLoop@2504"));
     DG_CHECK(trace_has(ctx, "send_event", "BustPlayer", "Turn.End"));
@@ -390,6 +402,8 @@ DG_TEST(r15_bust_player_decision_branches) {
         // LP remaining + CoinFlipResult true -> Shuffle(false) -> T25 -> ChoiseSkillItem.
         Rig rig;
         rig.progress->set_lp(2);
+        rig.ctx().bust_coin_flip_fix_result = true;
+        rig.ctx().bust_coin_flip_result = true;
         rig.enter(StateIndex::BustPlayer);
         const SessionContext& ctx = rig.ctx();
         DG_CHECK_EQ(top_name(rig), std::string("ChoiseSkillItem"));
@@ -397,6 +411,10 @@ DG_TEST(r15_bust_player_decision_branches) {
         DG_CHECK_EQ(ctx.last_bust_transition, std::string("T25"));
         DG_CHECK(trace_has(ctx, "lp_check", "BustPlayer",
                            "GetLP=2 EqualEqual_IntInt(0)=false"));
+        DG_CHECK(trace_has(ctx, "script", "BustPlayer",
+                           "CS_Battle_Lose async RemainLife=2"));
+        DG_CHECK(trace_has(ctx, "wait_delay", "BustPlayer",
+                           "WaitDelay=2.000000 IsFront=true"));
         DG_CHECK(trace_has(ctx, "bust_coin_flip_result", "BustPlayer",
                            "CoinFlipResult=true"));
         DG_CHECK(trace_has(ctx, "shuffle", "BustPlayer", "Shuffle(false)@3965"));
@@ -407,18 +425,25 @@ DG_TEST(r15_bust_player_decision_branches) {
         DG_CHECK(!has_transition(ctx, "T24"));
         DG_CHECK(rig.scripts->has_call("CS_Battle_Lose"));
         DG_CHECK(!rig.scripts->has_call("CS_EVENT_020_00"));
+        DG_CHECK_EQ(last_script_call(*rig.scripts).args.ints.count("RemainLife"), static_cast<std::size_t>(1));
+        if (last_script_call(*rig.scripts).args.ints.count("RemainLife") != 0) {
+            DG_CHECK_EQ(last_script_call(*rig.scripts).args.ints.at("RemainLife"), 2);
+        }
     }
     {
         // LP remaining + CoinFlipResult false -> T24 Start(false,false) -> pop.
         Rig rig;
         rig.enter(StateIndex::PlayDrinkToBoard);
         rig.progress->set_lp(1);
+        rig.ctx().bust_coin_flip_fix_result = true;
         rig.ctx().bust_coin_flip_result = false;
         rig.enter(StateIndex::BustPlayer);
         const SessionContext& ctx = rig.ctx();
         DG_CHECK_EQ(top_name(rig), std::string("PlayDrinkToBoard"));
         DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(1));
         DG_CHECK_EQ(ctx.last_bust_transition, std::string("T24"));
+        DG_CHECK(trace_has(ctx, "script", "BustPlayer",
+                           "CS_Battle_Lose async RemainLife=1"));
         DG_CHECK(trace_has(ctx, "bust_coin_flip_result", "BustPlayer",
                            "CoinFlipResult=false"));
         DG_CHECK(trace_has(ctx, "transition", "BustPlayer",

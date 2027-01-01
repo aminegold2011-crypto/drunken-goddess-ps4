@@ -37,7 +37,9 @@
 #include <cstddef>
 #include <cstdint>
 #include <functional>
+#include <map>
 #include <memory>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -238,14 +240,47 @@ MapEntryPlan parse_map_entry_options(std::string_view options_string);
 
 using ScriptDone = std::function<void()>;
 
-// Executes story scripts. r14's ScriptVm adapter implements this; the memory
-// adapter records calls and completes immediately (or on pump() when deferred).
+// Decoded CBS_ScriptArgs passed to RunScript/RunScriptAsync. The recovered
+// call sites build a name -> value map (e.g. BustPlayer K[65]
+// RunScriptAsync(CS_Battle_Lose) with RemainLife=GetLP()). Integer args are the
+// only value kind observed in the main-game scripts; the map is ordered for
+// deterministic trace output.
+struct ScriptRunArgs {
+    std::map<std::string, int, std::less<>> ints;
+
+    bool empty() const { return ints.empty(); }
+    // Compact deterministic form used in session traces: "RemainLife=3".
+    std::string describe() const;
+};
+
+// One script invocation (script id + async flag + decoded args).
+struct ScriptRequest {
+    std::string script_id;
+    bool async = false;
+    ScriptRunArgs args;
+};
+
+// Executes story scripts. r14's ScriptVm adapter (StoryScriptRunner in
+// story_script_runner.h) implements this; the memory adapter records calls and
+// completes immediately (or on pump() when deferred).
 class ScriptRunner {
 public:
     virtual ~ScriptRunner() = default;
     virtual void run_script(std::string_view script_id, bool async, ScriptDone done) = 0;
+    // Full invocation with decoded CBS_ScriptArgs and the OnAborted
+    // continuation (original blueprint RunScriptAsync OnCompleted/OnAborted).
+    // Runners that predate args/abort keep working through the default
+    // forwarding to the 3-argument entry (on_aborted falls back to done).
+    virtual void run_script(const ScriptRequest& request, ScriptDone done,
+                            ScriptDone on_aborted) {
+        (void)on_aborted;
+        run_script(request.script_id, request.async, std::move(done));
+    }
     // Completes deferred async scripts, if any (host loop calls via MainGameSession::pump).
     virtual void pump() {}
+    // True when a deferred async script is still pending (used by callers that
+    // must wait for OnCompleted/OnAborted before transitioning).
+    virtual bool has_pending() const { return false; }
 };
 
 class MemoryScriptRunner final : public ScriptRunner {
@@ -253,27 +288,41 @@ public:
     struct Call {
         std::string script;
         bool async = false;
+        ScriptRunArgs args;
     };
 
     explicit MemoryScriptRunner(bool complete_async_immediately = true)
         : complete_immediately_(complete_async_immediately) {}
 
     void run_script(std::string_view script_id, bool async, ScriptDone done) override;
+    void run_script(const ScriptRequest& request, ScriptDone done,
+                    ScriptDone on_aborted) override;
     void pump() override;
+    bool has_pending() const override { return !pending_.empty(); }
+
+    // Completes deferred async scripts through their OnAborted continuation
+    // (or done when the caller supplied no separate abort handler).
+    void abort_pending();
 
     const std::vector<Call>& calls() const { return calls_; }
     std::size_t pending_count() const { return pending_.size(); }
     bool has_call(std::string_view script_id) const;
+    const std::vector<std::string>& completed() const { return completed_; }
+    const std::vector<std::string>& aborted() const { return aborted_; }
 
 private:
     struct Pending {
         std::string script;
+        bool async = false;
+        ScriptRunArgs args;
         ScriptDone done;
+        ScriptDone on_aborted;
     };
     bool complete_immediately_ = true;
     std::vector<Call> calls_;
     std::vector<Pending> pending_;
     std::vector<std::string> completed_;
+    std::vector<std::string> aborted_;
 };
 
 // BCS_PlayerProgressSubsystem + BCS_SaveGame mirrors used by b05 states.
@@ -660,9 +709,14 @@ struct SessionContext {
     int coin_flip_rand_result = 6;
     bool coin_flip_fix_result_front = false;
     // T23/T24/T25: BustPlayer LP!=0 -> CS_Battle_Lose -> WB_CoinFlip Result
-    // (OnFinish_37D1): true -> T25 Turn.End/ChoiseSkillItem, false -> T24
-    // SearchModeSubsystem::Start(false,false).
-    bool bust_coin_flip_result = true;
+    // (OnFinish_37D1): RandomBool() -> CoinFlipResult; true -> T25
+    // Turn.End/ChoiseSkillItem, false -> T24
+    // SearchModeSubsystem::Start(false,false). By default the host draws from
+    // ctx.rng (deterministic SplitMix64) and stores the outcome here; set
+    // bust_coin_flip_fix_result=true with bust_coin_flip_result=<value> to
+    // inject a recovered/deterministic input (host tests).
+    bool bust_coin_flip_result = false;
+    bool bust_coin_flip_fix_result = false;
     // G09: Level=Conv_BoolToInt(FinishedOpening) on the Start grant.
     bool start_game_phase_finished_opening = false;
 
@@ -674,7 +728,11 @@ struct SessionContext {
     void record(std::string_view action, std::string_view state, std::uint64_t tick,
                 std::string detail = {});
     void record_active(std::string_view action, std::uint64_t tick, std::string detail = {});
-    void run_script(std::string_view script_id, bool async, ScriptDone on_complete = {});
+    // on_complete = OnCompleted continuation; on_aborted = OnAborted /
+    // OnFailed continuation (empty => same as on_complete). args carries the
+    // decoded CBS_ScriptArgs (e.g. RemainLife=GetLP()).
+    void run_script(std::string_view script_id, bool async, ScriptDone on_complete = {},
+                    const ScriptRunArgs& args = {}, ScriptDone on_aborted = {});
 
     const bar::RulesCatalog& rules_catalog() const;
     const scoring::ScoringCatalog& scoring_catalog() const;
@@ -782,5 +840,12 @@ struct ScenarioResult {
 // main paths, BustBartender -> ChoiseSkillItem, BustPlayer (>0 LP) ->
 // ChoiseSkillItem and BustPlayer (LP 0) -> GameOver -> Retry navigation.
 ScenarioResult run_full_round_scenario(std::uint64_t rng_seed = 20261229);
+
+// Same deterministic scenario with an injected ScriptRunner (for example
+// StoryScriptRunner over the decoded story bundle so the recovered script
+// commands/args execute on the session path, fix12 F8). A null runner keeps
+// the record-only host MemoryScriptRunner(true).
+ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
+                                       std::shared_ptr<ScriptRunner> script_runner);
 
 } // namespace dg::gameplay::session

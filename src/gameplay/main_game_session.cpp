@@ -322,13 +322,35 @@ MapEntryPlan parse_map_entry_options(std::string_view options_string) {
 // Memory services
 // ---------------------------------------------------------------------------
 
+std::string ScriptRunArgs::describe() const {
+    std::string out;
+    for (const auto& [key, value] : ints) {
+        if (!out.empty()) {
+            out.push_back(' ');
+        }
+        out += key;
+        out.push_back('=');
+        out += std::to_string(value);
+    }
+    return out;
+}
+
 void MemoryScriptRunner::run_script(std::string_view script_id, bool async, ScriptDone done) {
-    calls_.push_back(Call{std::string(script_id), async});
-    if (async && !complete_immediately_) {
-        pending_.push_back(Pending{std::string(script_id), std::move(done)});
+    ScriptRequest request;
+    request.script_id = std::string(script_id);
+    request.async = async;
+    run_script(request, std::move(done), {});
+}
+
+void MemoryScriptRunner::run_script(const ScriptRequest& request, ScriptDone done,
+                                    ScriptDone on_aborted) {
+    calls_.push_back(Call{request.script_id, request.async, request.args});
+    if (request.async && !complete_immediately_) {
+        pending_.push_back(Pending{request.script_id, request.async, request.args,
+                                   std::move(done), std::move(on_aborted)});
         return;
     }
-    completed_.push_back(std::string(script_id));
+    completed_.push_back(request.script_id);
     if (done) {
         done();
     }
@@ -340,6 +362,19 @@ void MemoryScriptRunner::pump() {
     for (Pending& item : pending) {
         completed_.push_back(item.script);
         if (item.done) {
+            item.done();
+        }
+    }
+}
+
+void MemoryScriptRunner::abort_pending() {
+    std::vector<Pending> pending = std::move(pending_);
+    pending_.clear();
+    for (Pending& item : pending) {
+        aborted_.push_back(item.script);
+        if (item.on_aborted) {
+            item.on_aborted();
+        } else if (item.done) {
             item.done();
         }
     }
@@ -552,27 +587,46 @@ void SessionContext::record_active(std::string_view action, std::uint64_t tick,
     record(action, active_trace_name(*this), tick, std::move(detail));
 }
 
-void SessionContext::run_script(std::string_view script_id, bool async, ScriptDone on_complete) {
-    if (!scripts) {
-        return;
-    }
+void SessionContext::run_script(std::string_view script_id, bool async, ScriptDone on_complete,
+                                const ScriptRunArgs& args, ScriptDone on_aborted) {
     last_script = std::string(script_id);
     ++running_scripts;
-    record("script", active_trace_name(*this), current_tick,
-           std::string(script_id) + (async ? " async" : " sync"));
+    std::string detail = std::string(script_id) + (async ? " async" : " sync");
+    const std::string args_text = args.describe();
+    if (!args_text.empty()) {
+        detail += " " + args_text;
+    }
+    record("script", active_trace_name(*this), current_tick, detail);
     std::string script_copy(script_id);
-    scripts->run_script(script_id, async,
-                        [this, script_copy, cb = std::move(on_complete)]() {
-                            if (running_scripts > 0) {
-                                --running_scripts;
-                            }
-                            last_script_completed = script_copy;
-                            record("script_completed", active_trace_name(*this), current_tick,
-                                   script_copy);
-                            if (cb) {
-                                cb();
-                            }
-                        });
+    auto finish = [this, script_copy, cb = std::move(on_complete)]() {
+        if (running_scripts > 0) {
+            --running_scripts;
+        }
+        last_script_completed = script_copy;
+        record("script_completed", active_trace_name(*this), current_tick, script_copy);
+        if (cb) {
+            cb();
+        }
+    };
+    auto abort = [this, script_copy, cb = std::move(on_aborted)]() {
+        if (running_scripts > 0) {
+            --running_scripts;
+        }
+        last_script_completed = script_copy;
+        record("script_aborted", active_trace_name(*this), current_tick, script_copy);
+        if (cb) {
+            cb();
+        }
+    };
+    if (!scripts) {
+        finish();
+        return;
+    }
+    ScriptRequest request;
+    request.script_id = script_copy;
+    request.async = async;
+    request.args = args;
+    scripts->run_script(request, std::move(finish), std::move(abort));
 }
 
 // ---------------------------------------------------------------------------
@@ -1769,27 +1823,68 @@ public:
 
         // T23/T24/T25 recovered (p05): K[139] @3704 GetLP -> K[141]
         // EqualEqual_IntInt(0) -> K[142] JumpIfNot -> K[143] Jump @567:
-        //   LP==0 -> RunScriptAsync(CS_EVENT_020_00) -> GameOver_C @100 (T23).
-        //   LP!=0 -> RunScriptAsync(CS_Battle_Lose) -> WB_CoinFlip Result
-        //     (OnFinish_37D1): true -> Shuffle(false)@3965 + glass Restart@2504
-        //     + Turn.End@2857 + ChoiseSkillItem_C@3070 (T25);
-        //     false -> BCS_SearchModeSubsystem::Start(false,false)@3867 ->
-        //     K2_EndAbility@1988 (T24).
+        //   LP==0 -> RunScriptAsync(CS_EVENT_020_00) -> OnCompleted_8DE /
+        //     OnAborted_8DE -> GiveAbilityAndActivateOnce(GameOver_C) @100
+        //     (T23). The transition must wait for the script callback.
+        //   LP!=0 -> RunScriptAsync(CS_Battle_Lose) with CBS_ScriptArgs
+        //     {RemainLife: GetLP()} @1542/@1579/@1615. OnStarted presents
+        //     WB_CoinFlip_C; OnPressed_Event removes it and creates
+        //     WB_CoinFlipResult_C with CoinFlip Result = RandomBool() and
+        //     IsFront = CoinFlipResult, then WaitDelay(2.0) @3466. OnFinish_37D1:
+        //     true -> Shuffle(false)@3965 + glass Restart@2504 + Turn.End@2857
+        //     + ChoiseSkillItem_C@3070 (T25); false ->
+        //     BCS_SearchModeSubsystem::Start(false,false)@3867 + K2_EndAbility@1988
+        //     (T24, or GameOver if LP reaches 0).
         const int lp = ctx.progress->get_lp();
         const bool lp_exhausted = lp == 0;
         ctx.record("lp_check", name(), sm.tick_index(),
                    "GetLP=" + std::to_string(lp) + " EqualEqual_IntInt(0)=" +
                        bool_text(lp_exhausted));
         if (lp_exhausted) {
-            ctx.last_bust_transition = "T23";
-            ctx.run_script("CS_EVENT_020_00", true); // K[48] RunScriptAsync
-            replace_with(sm, ctx_, StateIndex::BustPlayer, StateIndex::GameOver, "T23",
-                         "CS_EVENT_020_00 -> GameOver_C@100 (GiveAbilityAndActivateOnceWithEventData)");
+            StateMachine* machine = &sm;
+            const std::shared_ptr<SessionContext> self = ctx_;
+            auto fired = std::make_shared<bool>(false);
+            auto on_script_finished = [self, machine, fired]() {
+                if (*fired || self->active_state != StateIndex::BustPlayer) {
+                    return;
+                }
+                *fired = true;
+                self->last_bust_transition = "T23";
+                replace_with(
+                    *machine, self, StateIndex::BustPlayer, StateIndex::GameOver, "T23",
+                    "CS_EVENT_020_00 -> GameOver_C@100 (GiveAbilityAndActivateOnceWithEventData)");
+            };
+            // K[48] RunScriptAsync(CS_EVENT_020_00); OnCompleted_8DE and
+            // OnAborted_8DE share the same GiveAbilityAndActivateOnce target.
+            ctx.run_script("CS_EVENT_020_00", true, on_script_finished, ScriptRunArgs{},
+                           on_script_finished);
             return;
         }
 
-        ctx.run_script("CS_Battle_Lose", true); // K[65] RunScriptAsync
-        const bool coin_result = ctx.bust_coin_flip_result;
+        ScriptRunArgs lose_args; // CBS_ScriptArgs built at K[1542]/K[1579]
+        lose_args.ints.emplace("RemainLife", lp);
+        ctx.run_script("CS_Battle_Lose", true, {}, lose_args); // K[65] @1615
+
+        // CS_Battle_Lose OnStarted -> WB_CoinFlip_C; OnPressed_Event ->
+        // RemoveFromParent(WB_CoinFlip) -> WB_CoinFlipResult_C.
+        bool coin_result = ctx.bust_coin_flip_result;
+        const char* coin_source = "fixed";
+        if (!ctx.bust_coin_flip_fix_result) {
+            coin_result = (ctx.rng.next_u64() & 1u) != 0u; // RandomBool()
+            ctx.bust_coin_flip_result = coin_result;
+            coin_source = "rng";
+        }
+        if (ctx.presentation) {
+            ctx.presentation->show_widget("WB_CoinFlip");
+            ctx.presentation->hide_widget("WB_CoinFlip");
+            ctx.presentation->show_widget("WB_CoinFlipResult");
+        }
+        ctx.record("coin_flip_ui", name(), sm.tick_index(),
+                   "WB_CoinFlip -> OnPressed_Event -> WB_CoinFlipResult IsFront=" +
+                       bool_text(coin_result) + " source=" + coin_source);
+        // WB_CoinFlipResult OnConstruct WaitDelay(2.0) @3466 before OnFinish_37D1.
+        ctx.record("wait_delay", name(), sm.tick_index(),
+                   "WaitDelay=2.000000 IsFront=" + bool_text(coin_result));
         ctx.record("bust_coin_flip_result", name(), sm.tick_index(),
                    "CoinFlipResult=" + bool_text(coin_result));
         if (!coin_result) {
@@ -2405,13 +2500,22 @@ private:
 } // namespace
 
 ScenarioResult run_full_round_scenario(std::uint64_t rng_seed) {
+    return run_full_round_scenario(rng_seed, std::shared_ptr<ScriptRunner>{});
+}
+
+ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
+                                       std::shared_ptr<ScriptRunner> script_runner) {
     using namespace session_events;
 
     SessionDependencies deps;
     auto progress = std::make_shared<MemoryProgressService>();
     progress->set_lp(1); // LP remains for the first player bust; set to 0 before the final one.
     deps.progress = progress;
-    deps.scripts = std::make_shared<MemoryScriptRunner>(true);
+    if (script_runner) {
+        deps.scripts = std::move(script_runner);
+    } else {
+        deps.scripts = std::make_shared<MemoryScriptRunner>(true);
+    }
     deps.presentation = std::make_shared<MemoryPresentationService>();
     deps.search_mode = std::make_shared<MemorySearchModeService>();
     deps.navigation = std::make_shared<MemoryMapNavigationService>();
@@ -2484,6 +2588,10 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed) {
 
     // ---- Turn 5: BustPlayer with LP remaining -> ChoiseSkillItem (T25). ----
     progress->set_lp(1);
+    // Host-deterministic WB_CoinFlipResult.IsFront=true (T25); the RNG-driven
+    // path and the T24 false outcome are covered by r15_bust_player tests.
+    ctx.bust_coin_flip_fix_result = true;
+    ctx.bust_coin_flip_result = true;
     ctx.player_intoxication = 100;
     ctx.player_alcohol_max = 14;
     ctx.fam_intoxication = 0;
