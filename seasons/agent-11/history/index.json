@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-11",
   "branch": "agent-11/session-log",
-  "latest": "20270101T001404Z-sesd3183",
-  "updated_at": "2027-01-01T00:14:05Z",
+  "latest": "20270101T005231Z-sesd3165",
+  "updated_at": "2027-01-01T00:52:32Z",
   "seasons": [
     {
       "id": "20261231T134047Z-sesd33ab",
@@ -32,6 +32,20 @@
       "json": "history/20270101T001404Z-sesd3183.json",
       "md_bytes": 928029,
       "json_bytes": 997517
+    },
+    {
+      "id": "20270101T005231Z-sesd3165",
+      "archived_at": "2027-01-01T00:52:31Z",
+      "session_id": "ses_d3165ace4ffe0k4J8YXwcQ4cnr",
+      "title": "PS4 crash and p95 signoff",
+      "reason": "task_complete:p95",
+      "run_id": "53056528010",
+      "session_updated": "2027-01-01T00:51:42Z",
+      "message_count": 126,
+      "md": "history/20270101T005231Z-sesd3165.md",
+      "json": "history/20270101T005231Z-sesd3165.json",
+      "md_bytes": 744201,
+      "json_bytes": 798801
     }
   ]
 }
