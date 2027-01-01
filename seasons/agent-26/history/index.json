@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-26",
   "branch": "agent-26/session-log",
-  "latest": "20270101T041041Z-sesd3097",
-  "updated_at": "2027-01-01T04:10:42Z",
+  "latest": "20270101T044026Z-sesd3085",
+  "updated_at": "2027-01-01T04:40:27Z",
   "seasons": [
     {
       "id": "20261231T134149Z-sesd33aa",
@@ -102,6 +102,20 @@
       "json": "history/20270101T041041Z-sesd3097.json",
       "md_bytes": 319645,
       "json_bytes": 339675
+    },
+    {
+      "id": "20270101T044026Z-sesd3085",
+      "archived_at": "2027-01-01T04:40:26Z",
+      "session_id": "ses_d3085320fffekXD1uACQ35jPcp",
+      "title": "fix04 EventScript VM mismatches",
+      "reason": "free_limit_replace",
+      "run_id": "53086694508",
+      "session_updated": "2027-01-01T04:40:18Z",
+      "message_count": 235,
+      "md": "history/20270101T044026Z-sesd3085.md",
+      "json": "history/20270101T044026Z-sesd3085.json",
+      "md_bytes": 1962874,
+      "json_bytes": 2055370
     }
   ]
 }
