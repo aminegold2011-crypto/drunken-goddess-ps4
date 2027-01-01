@@ -13,7 +13,8 @@ import sys
 from pathlib import Path
 
 WORK = Path(__file__).resolve().parent
-CAND = Path(r"C:\dgps4-a37\repo")
+# repo root (reports/evidence/fix03 -> reports/evidence -> reports -> repo)
+CAND = WORK.parents[2]
 sys.path.insert(0, str(WORK))
 sys.path.insert(0, str(CAND / "tools" / "gameplay"))
 import p07_scoring_model as M  # noqa: E402

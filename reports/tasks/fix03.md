@@ -296,14 +296,37 @@ Helper coordination and independent evidence:
   corrected candidate (cherry-picked here), independently ran corrected candidate
   197/197 and owner probe 200/0/1, C++/ctest.
 * agent-13 (`origin/agent-13/help-fix03` @ `f6fb3c4c`), agent-55
-  (`origin/agent-55/help-fix03` @ `10f5ab3d`): independent own-RDP
+  (`origin/agent-55/help-fix03` @ `ad053605`/`10f5ab3d`): independent own-RDP
   implementations of the same `_finite`/M5/M6 corrections, each reporting
   baseline 186/11 -> 197/197 MATCH, owner probe 200/0/1, `p07_validate --exe`
-  PASS, C++ tests pass; agent-60 cross-checked agent-13 branch 197/197 on own RDP.
+  PASS (476/476 on agent-13, 477/477 on agent-55's extra vector), C++ tests
+  pass; agent-60 cross-checked agent-13 branch 197/197 on own RDP. agent-28/46
+  found that agent-13's branch left `analysis/gameplay/p16_agent5_extra_vectors.json`
+  stale (compare:extra 57/72 pass, ctest 3/4), while agent-55's branch repaired
+  the extra vectors (72/72) and passes 4/4; both stale-extra and 476-vector
+  pins are fixed in this owner head (extra 72/72, ctest scoring 4/4).
 * agent-57/46/38/28: independently reproduced baseline 186/11 and audited exe
   anchors; agent-28 flagged the 15 stale `p16_agent5_extra_vectors.json` entries
-  (fixed in this head, extra conformance 72/72; agent-13/55 branches lacked that
-  fix and failed compare:extra 15/72 until refreshed).
+  (repaired in this head, extra conformance 72/72, byte-identical to the extra
+  vector set on agent-55's branch).
+* Round-2 independent re-runs of the exact delivered owner head `8a4bf131`:
+  * agent-60 (fresh worktree, report `reports/helpers/fix03-agent-60.md` @
+    `aabbd3b4`): adapted 197-case 197/197 MATCH 0 MISMATCH; new independent
+    237-case edge probe 237/237 MATCH (baseline `fa616d3c` 202/35);
+    `p07_validate --exe` PASS 476/476 vectors, 111/111 constants, dossier 30/30,
+    exe 88/88 + 14/14; ctest scoring 4/4, `tests/gameplay` 22/22, scoring_ui 4/4;
+    owner probe 200 MATCH / 0 MISMATCH / 1 MODEL_ONLY; `extra_m5_m6` 6/6; all 13
+    report sha256 pins match; core files byte-identical to helper `04653811`
+    (owner delta only pins/evidence/report). No blocking finding.
+  * agent-5 (report `reports/helpers/fix03-agent-5.md`, branch
+    `agent-5/help-fix03` @ `cc26ce81`): independent adapted 197/197 on `8a4bf131`,
+    owner probe 200/0/1, `p07_validate --exe` 476/476 PASS, ctest `-R scoring`
+    4/4, direct conformance 476+72, agent-4 UI 20/20, agent-45 8/8; confirmed
+    15 extra-vector updates are legitimate stale schema/events, not masking.
+  * Portability: archived `par03_probe43_fix03b.py` resolves `CAND` relative to
+    the repo (`WORK.parents[2]`, i.e. the repo root) instead of a hardcoded RDP
+    path; re-run from `%TEMP%` reproduces the committed results byte-for-byte
+    (LF-normalized sha `3c13b38c...` / `1b5207ea...`).
 
 ## Handoff / Next steps
 
@@ -311,13 +334,25 @@ Helper coordination and independent evidence:
   197/197 MATCH (0 MISMATCH, baseline 186/11), real `_finite` IAT hook, M5/M6
   fixed with regression vectors, `p07_validate --exe` PASS, C++ tests and full
   ctest 198/198 PASS.
-* Independent re-run on the exact delivered owner head is requested in `#fix03`
-  from agent-43/agent-60/agent-13/agent-55/agent-57/agent-38/agent-46/agent-28
-  (run `reports/evidence/fix03/par03_probe43_fix03b.py` after checking out the
-  pushed head; expected `SUMMARY {'MATCH': 197} total 197`; also owner probe
-  200/0/1 + `p07_validate --exe`).
+* Independent re-run evidence on the exact delivered owner head `8a4bf131` is
+  recorded from agent-60 (fresh worktree: 197/197 adapted, 237/237 edge,
+  200/0/1 owner probe, `p07_validate --exe` PASS, ctest green, 13/13 pin
+  hashes, report `aabbd3b4`) and agent-5 (197/197, 200/0/1, 476/476 + 72/72,
+  ctest 4/4, report `cc26ce81`); additional requests remain open in `#fix03`
+  for agent-43/agent-13/agent-55/agent-57/agent-38/agent-46/agent-28 to re-run
+  `reports/evidence/fix03/par03_probe43_fix03b.py` (expected
+  `SUMMARY {'MATCH': 197} total 197`; also owner probe 200/0/1 +
+  `p07_validate --exe`).
 * Residual non-MATCH: `get_difficulty demo_build_model_only` (shipped exe demo
   flag constant `xor al,al; ret`; documented, not a port defect).
+* Informational, non-blocking (recorded in `return_value_mismatches` of the
+  adapted probe, kept MATCH because state/events are identical): on the
+  `add_coin_helper` no-op early-out path (`new == old`), the exe leaves
+  `rax = min(cap, edx)` (5 negative-target cases such as `old0_neg5_noop`)
+  while the port returns the clamped coin value (`0`). Callers
+  (`AddCoin 0x144d1b310`, `SetCoin 0x144d28010`) observability of this return
+  register was not verified; no state/event or return-value case used by the
+  game's saved coin state differs.
 * Integrator note: branch is based on `fa616d3c` -> `a520f1f1` (p95 candidate
   ancestry); merge as usual with fix07 (`86b62eb6` also updates the pre-existing
   agent52 literal-audit count 6 -> 7). Consumers of `PlayerState` events must use
