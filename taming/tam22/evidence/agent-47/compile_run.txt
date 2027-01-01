@@ -1,0 +1,59 @@
+tam22 helper agent-47 - full-tree Roslyn compile evidence (WRMY/Lobby/StandingFace.cs)
+
+IL source: recovered Cpp2IL Assembly-CSharp.dll (host-only, not committed)
+  3,726,848 bytes
+  SHA-256 7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9
+  ilspycmd 11.3.0.10298 IL dump C:\dgps4-a47\work\StandingFace.il (3,007 lines)
+  ILSpy C# decompile C:\taming\ilspy_all\WRMY.Lobby\StandingFace.cs (1,209 lines)
+  raw stripped source baseline_w3\WRMY\Lobby\StandingFace.cs for field/method signatures and custom attributes
+  Method RVAs from IL dump comments: OnEnable 0x19cec0, OnDisable 0x19cfb0, BlinkLoop 0x19d000,
+    <BlinkLoop>d__14.MoveNext 0x22c534, BeginBlink 0x19d044, EndBlink 0x19d840, SetFace 0x19d954,
+    Show 0x19daa0, FindDeep 0x19e4a0, Pop 0x19e77c, <Pop>d__25.MoveNext 0x22c904, .ctor 0x19e7cc
+
+Candidate file:
+  C:\dgps4-a47\repo\taming\tam22\helpers\agent-47\Assets\Scripts\Assembly-CSharp\WRMY\Lobby\StandingFace.cs
+  9012 bytes, 309 lines
+  SHA-256 1101bdfe8d2bfd6d8f8a55a9d4a499140d0e0e8fb6599e5f08c57223716bfe9a
+  Active marker scan (//IL_, NoteDecompilerIssue, Method not found @): 0
+  Hard marker scan (/*Error, Error near IL_, Stack underflow, void x =): 0
+  HYPOTHESIS-labelled comment lines: 2
+
+Tree construction:
+  baseline_w3 = raw388 + parse_fixtures + tam02/09/10/11/12/13 overrides (388 .cs sources)
+  run_a47     = copy of baseline_w3 with only WRMY/Lobby/StandingFace.cs replaced by the override
+  diff check  = 387 other sources byte-identical (full recursive file hash comparison); differing files = ['WRMY/Lobby/StandingFace.cs']
+
+Commands:
+  python C:\taming\compile_real.py --src C:\dgps4-a47\work\baseline_w3 --log C:\dgps4-a47\work\baseline.log --json C:\dgps4-a47\work\baseline.json
+  python C:\taming\compile_real.py --src C:\dgps4-a47\work\run_a47 --log C:\dgps4-a47\work\after_a47.log --json C:\dgps4-a47\work\after_a47.json
+
+Harness output:
+  before: {"rc": 1, "sources": 388, "refs": 271, "errors": 12849, "files_with_errors": 111, "files_zero_error": 277, "files_zero_error_zero_markers": 275}
+  after:  {"rc": 1, "sources": 388, "refs": 271, "errors": 12749, "files_with_errors": 110, "files_zero_error": 278, "files_zero_error_zero_markers": 276}
+
+Per-file check (WRMY/Lobby/StandingFace.cs):
+  before: 100 errors / 163 active markers
+  after:  0 errors / 0 active markers / 0 hard markers / 0 compiler log diagnostics
+  baseline error codes fixed: CS0019=4, CS0023=1, CS0030=54, CS0037=21, CS0104=1, CS0122=4, CS0266=9, CS1061=6
+  parse-error diagnostics (CS1002/CS1525/etc.): before=0 after=0
+
+Totals:
+  before: 12849 errors / 111 files_with_errors / 277 files_zero_error / 275 zero-error+zero-marker / 23496 active markers / 0 hard markers
+  after:  12749 errors / 110 files_with_errors / 278 files_zero_error / 276 zero-error+zero-marker / 23333 active markers / 0 hard markers
+  delta:  -100 errors / -1 files_with_errors / +1 files_zero_error / +1 zero-error+zero-marker / -163 markers / 0 hard markers
+
+Regression diff over all 388 files (per_file_errors and per_file_markers):
+  error increases: []
+  marker increases: []
+  other zero-status changes: []
+  error decreases: [['WRMY/Lobby/StandingFace.cs', 100, 0]]
+  marker decreases: [['WRMY/Lobby/StandingFace.cs', 163, 0]]
+
+Conservation checks (22/22 ok):
+  all_ok=True
+  per_code_delta={'CS0019': -4, 'CS0023': -1, 'CS0030': -54, 'CS0037': -21, 'CS0104': -1, 'CS0122': -4, 'CS0266': -9, 'CS1061': -6}
+  target_before_codes={'CS0019': 4, 'CS0023': 1, 'CS0030': 54, 'CS0037': 21, 'CS0104': 1, 'CS0122': 4, 'CS0266': 9, 'CS1061': 6}
+
+Marker scan of the override itself:
+  active: {}
+  hard: {}
