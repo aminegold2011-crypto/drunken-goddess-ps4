@@ -1,0 +1,582 @@
+{
+ "schema": "dgps4.p95.agent26.p87-p86-conformance.v1",
+ "task": "p95 helper P95-20 (p87 Fam/skill runtime + level-data conformance) cross-checked with P95-18 (p86 scoring integration)",
+ "agent": 26,
+ "generated_utc": "2027-01-01T00:09:20Z",
+ "candidate": {
+  "ref": "origin/agent-2/p95",
+  "head": "a900566a502579624460917ada274978ec62195b",
+  "tree": "def7a82525ab9f5548f39f519015d9028fc7103a",
+  "subject": "p95: import helper a4 deterministic fail-closed final evidence refresh tool + 10 tests",
+  "commit_date": "2026-12-30 19:30:02 +0000",
+  "worktree": "C:\\dgps4-a26\\work\\p95-cand"
+ },
+ "environment": {
+  "compiler": "g++.exe (x86_64-posix-seh-rev2, MinGW-Builds) 14.2.0",
+  "cmake": "3.31.6",
+  "ninja": "1.13.2",
+  "python": "3.12.10",
+  "configure_flags": "-G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe -DDG_BUILD_TESTS=ON",
+  "original_exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+ },
+ "p87_slice": {
+  "ref": "origin/agent-50/p87",
+  "head": "385fbe40a29e99262612b801a440b06528920ec8",
+  "head_subject": "p87 owner: final report reports/tasks/p87.md (recovered Fam/skill rules + level/cost wiring, rule-0002 x3 gauge, 160/160 ctest, helper verification evidence, explicit gaps)",
+  "tree": "99f84f5dadf2b680f0eeae0b70f88447acbe80f0",
+  "is_ancestor_of_candidate": false,
+  "merge_base_with_candidate": "c108c543e0efdf735ae3db858076a084a1d36599",
+  "slice_commits": [
+   "385fbe40a29e99262612b801a440b06528920ec8",
+   "c90237eecbb83e6a16399494e7c211f5ff5dc81f",
+   "0e191f1c62fd2961aaf5db3fa7a1ffb1d8d086ff",
+   "168298e0f4b349dcbdd6f31104a34a09d2b73638",
+   "4f5336df57f5e4889df6f811ba21dad248d8487c",
+   "04095f67513c647b24b08a388a54015d6208175c",
+   "b097d7f9478a88eccbcc09783f74bcedd4e05bd7",
+   "8fccbe9402c881770f826b2083afb97096634d8c"
+  ],
+  "slice_files_total": 59,
+  "slice_files_same": 3,
+  "slice_files_differ": 38,
+  "slice_files_missing_in_candidate": 18,
+  "same_files": [
+   "analysis/gameplay/p87_agent11_level_cost_disasm.json",
+   "reports/helpers/p87-agent-11.md",
+   "tools/rev/p87_agent11_level_cost_probe.py"
+  ],
+  "missing_in_candidate": [
+   {
+    "file": "analysis/gameplay/p87_agent1_state_contract_evidence.json",
+    "p87_blob": "deba3b01"
+   },
+   {
+    "file": "analysis/gameplay/p87_agent39_level_cost_native.json",
+    "p87_blob": "1c9395f1"
+   },
+   {
+    "file": "analysis/gameplay/p87_agent43_level_state_vectors.json",
+    "p87_blob": "888c0ce1"
+   },
+   {
+    "file": "analysis/gameplay/p87_agent57_level_cost_native.json",
+    "p87_blob": "0eea43db"
+   },
+   {
+    "file": "reports/helpers/p87-agent-1.md",
+    "p87_blob": "022f3050"
+   },
+   {
+    "file": "reports/helpers/p87-agent-39.md",
+    "p87_blob": "65c265c4"
+   },
+   {
+    "file": "reports/helpers/p87-agent-41.md",
+    "p87_blob": "da559ab7"
+   },
+   {
+    "file": "reports/helpers/p87-agent-43.md",
+    "p87_blob": "eca63217"
+   },
+   {
+    "file": "reports/helpers/p87-agent-57.md",
+    "p87_blob": "dc726500"
+   },
+   {
+    "file": "reports/tasks/p87.md",
+    "p87_blob": "bc0c463e"
+   },
+   {
+    "file": "src/gameplay/p87_agent43_fam_level_state.cpp",
+    "p87_blob": "b543bd5e"
+   },
+   {
+    "file": "src/gameplay/p87_agent43_fam_level_state.h",
+    "p87_blob": "bc63d170"
+   },
+   {
+    "file": "tests/gameplay/p87_agent43_fam_level_state_test.cpp",
+    "p87_blob": "a900f2d9"
+   },
+   {
+    "file": "tools/gameplay/p87_agent1_state_contract_verify.py",
+    "p87_blob": "8b5c1fca"
+   },
+   {
+    "file": "tools/gameplay/p87_agent41_verify.py",
+    "p87_blob": "ee2ac5e9"
+   },
+   {
+    "file": "tools/gameplay/p87_agent43_level_state_vectors.py",
+    "p87_blob": "84e4c7c1"
+   },
+   {
+    "file": "tools/rev/p87_agent39_level_cost_native.py",
+    "p87_blob": "b70c0351"
+   },
+   {
+    "file": "tools/rev/p87_agent57_level_cost_native.py",
+    "p87_blob": "4d3a5c61"
+   }
+  ],
+  "key_differing_blobs_candidate_to_p87": {
+   "analysis/gameplay/fam_runtime_recovered.json": {
+    "candidate_blob": "9851ee1a",
+    "p87_blob": "cdfb151e"
+   },
+   "analysis/gameplay/p87_fam_level_conformance.json": {
+    "candidate_blob": "90fbe2d3",
+    "p87_blob": "6ab01ff2"
+   },
+   "analysis/gameplay/r15_full_round_trace.txt": {
+    "candidate_blob": "25565802",
+    "p87_blob": "97f63e8e"
+   },
+   "docs/gameplay/fam_runtime_recovered.md": {
+    "candidate_blob": "f52bee3d",
+    "p87_blob": "61585fef"
+   },
+   "src/gameplay/bar_rules.cpp": {
+    "candidate_blob": "bfb67d4d",
+    "p87_blob": "fa1f0b55"
+   },
+   "src/gameplay/bar_rules.h": {
+    "candidate_blob": "e36f84a9",
+    "p87_blob": "5a60ed26"
+   },
+   "src/gameplay/fam_skill_runtime.cpp": {
+    "candidate_blob": "bdc10748",
+    "p87_blob": "d9bd99e2"
+   },
+   "src/gameplay/fam_skill_runtime_data.inc": {
+    "candidate_blob": "8cb47a2e",
+    "p87_blob": "bbeab020"
+   },
+   "src/gameplay/main_game_session.cpp": {
+    "candidate_blob": "77e26235",
+    "p87_blob": "c47c291c"
+   },
+   "src/gameplay/main_game_session.h": {
+    "candidate_blob": "8a751df2",
+    "p87_blob": "7dfe196f"
+   },
+   "src/gameplay/p16_agent12_fam_levels_data.inc": {
+    "candidate_blob": "79e2dd5b",
+    "p87_blob": "7dadc6ca"
+   },
+   "src/gameplay/p16_agent37_fam_session.cpp": {
+    "candidate_blob": "c9612b06",
+    "p87_blob": "e8bc2f1f"
+   },
+   "src/gameplay/p16_agent37_fam_session.h": {
+    "candidate_blob": "7a1ad733",
+    "p87_blob": "6b3ddcbc"
+   },
+   "tests/gameplay/p16_agent37_fam_session_test.cpp": {
+    "candidate_blob": "ecc90741",
+    "p87_blob": "5108b7ae"
+   },
+   "tests/gameplay/test_main_game_session_flow.cpp": {
+    "candidate_blob": "f6cf9d7b",
+    "p87_blob": "50b3a94f"
+   },
+   "tests/gameplay/test_main_game_session_results.cpp": {
+    "candidate_blob": "16c7f1dd",
+    "p87_blob": "7569f608"
+   },
+   "tests/gameplay/test_main_game_session_scenario.cpp": {
+    "candidate_blob": "c77ead4e",
+    "p87_blob": "61995578"
+   },
+   "tests/test_bar_rules.cpp": {
+    "candidate_blob": "c3bff541",
+    "p87_blob": "664ebc17"
+   },
+   "tests/test_fam_skill_runtime.cpp": {
+    "candidate_blob": "906b7869",
+    "p87_blob": "2a6250dc"
+   },
+   "tools/gameplay/fam_runtime_model.py": {
+    "candidate_blob": "9788917f",
+    "p87_blob": "ba11d35f"
+   },
+   "tools/gameplay/p87_fam_level_conformance.py": {
+    "candidate_blob": "34019943",
+    "p87_blob": "b5c0f0c1"
+   }
+  },
+  "artifact_hashes": {
+   "fam_runtime_recovered.json_candidate_sha256": "86e603aac6f08e456c4cb07d07b152d1d7ec55aeabe93b5f65b2ea8eb6760d70",
+   "fam_runtime_recovered.json_p87_sha256": "cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8",
+   "fam_skill_runtime_data.inc_candidate_sha256": "3ed7c1d84f9acd2460ab5f9abd1894427887378de6d0963d35200f1674d338dc",
+   "fam_skill_runtime_data.inc_p87_sha256": "5adf18c1fe84c0558a1f17005d7f5ff4cb8d4a11235dfeca871c1e4fc0879e65",
+   "p16_agent12_fam_levels_data.inc_candidate_sha256": "6a746e9b6167bcc6b74a9033c6ae717613f872900ef80f4ad0b30e3b061d9aee",
+   "p16_agent12_fam_levels_data.inc_p87_sha256": "86d398668d8e16f315eacfe1ced448d411098ba17f5668e3d37e4cd325cf3816",
+   "p87_fam_level_conformance.json_candidate_sha256": "9192cf9c3cd5c186b3793358e718a314b13fd64c624c0110d54f625a83c632eb",
+   "p87_fam_level_conformance.json_p87_sha256": "4d01544b3b344dba6afa5c5bdedab033d0ee849d20c29ab99f730aca5f449414",
+   "r15_full_round_trace.txt_candidate_file_sha256": "6100d6d0c920eed9bab6f8609f7510b27f18146237ee8326ca44c5e3a7d80131",
+   "r15_full_round_trace.txt_p87_file_sha256": "ea2158b1ed443ed02b9d166510910140cc65ff828702a4eecdde4127d9c7f759"
+  }
+ },
+ "p86_slice": {
+  "ref": "origin/agent-5/p86",
+  "head": "3249452b2fa56f4ab10db2e13459453a72c566f4",
+  "tree": "c76245d64cd58977cd8499b968269449e7792ae9",
+  "is_ancestor_of_candidate": true,
+  "merge_base_with_candidate": "3249452b2fa56f4ab10db2e13459453a72c566f4",
+  "slice_base": "b6fd9a2fa41c34737db946899b5e10552dcc1b32",
+  "slice_files_total": 21,
+  "slice_files_same": 14,
+  "slice_files_differ": 7,
+  "slice_files_missing_in_candidate": 0,
+  "differing_files_and_last_slice_commit": [
+   {
+    "file": "docs/gameplay/session_controller.md",
+    "p86_blob": "bedda838",
+    "candidate_blob": "b0204f68",
+    "last_commit": [
+     "3249452b",
+     "M"
+    ]
+   },
+   {
+    "file": "src/gameplay/main_game_session.cpp",
+    "p86_blob": "aed9b94e",
+    "candidate_blob": "77e26235",
+    "last_commit": [
+     "3249452b",
+     "M"
+    ]
+   },
+   {
+    "file": "src/gameplay/main_game_session.h",
+    "p86_blob": "e6747e41",
+    "candidate_blob": "8a751df2",
+    "last_commit": [
+     "3249452b",
+     "M"
+    ]
+   },
+   {
+    "file": "tests/gameplay/CMakeLists.txt",
+    "p86_blob": "85d65840",
+    "candidate_blob": "141f207e",
+    "last_commit": [
+     "2e3b7054",
+     "M"
+    ]
+   },
+   {
+    "file": "tests/gameplay/test_main_game_session_results.cpp",
+    "p86_blob": "8c83d2e8",
+    "candidate_blob": "16c7f1dd",
+    "last_commit": [
+     "3249452b",
+     "M"
+    ]
+   },
+   {
+    "file": "tests/gameplay/test_main_game_session_scenario.cpp",
+    "p86_blob": "113f8c22",
+    "candidate_blob": "c77ead4e",
+    "last_commit": [
+     "3249452b",
+     "M"
+    ]
+   },
+   {
+    "file": "tests/scoring_ui/test_scoring_ui.cpp",
+    "p86_blob": "10a04a9c",
+    "candidate_blob": "5a53bb22",
+    "last_commit": [
+     "216258fa",
+     "M"
+    ]
+   }
+  ],
+  "same_files": [
+   "analysis/gameplay/r15_full_round_trace.txt",
+   "reports/helpers/p86-agent-29.md",
+   "reports/helpers/p86-agent-47.md",
+   "reports/tasks/p86.md",
+   "src/gameplay/scoring.cpp",
+   "src/gameplay/scoring.h",
+   "src/scoring_ui/scoring_ui.cpp",
+   "src/scoring_ui/scoring_ui.h",
+   "tests/gameplay/test_p16_agent45_signed_number.py",
+   "tests/gameplay/test_p16_agent47_scoring_facade.cpp",
+   "tests/gameplay/test_scoring.cpp",
+   "tests/scoring_ui/CMakeLists.txt",
+   "tests/scoring_ui/test_p16_agent29_scoring_ui_conformance.cpp",
+   "tools/gameplay/p16_agent5_scoring_conformance.py"
+  ],
+  "scoring_sources_byte_identical_to_p86_head": [
+   "src/gameplay/scoring.cpp",
+   "src/gameplay/scoring.h",
+   "src/gameplay/scoring_recovered.cpp",
+   "src/gameplay/scoring_recovered.h",
+   "src/gameplay/scoring_vector_runner.cpp",
+   "src/gameplay/scoring_vector_runner.h",
+   "src/scoring_ui/scoring_ui.cpp",
+   "src/scoring_ui/scoring_ui.h"
+  ],
+  "later_touch_commits_observed": {
+   "src/gameplay/main_game_session.cpp": [
+    "5cd12da0",
+    "ed674676",
+    "0eda7e77",
+    "0eac6512"
+   ],
+   "src/gameplay/main_game_session.h": [
+    "ed674676",
+    "0eac6512",
+    "4fe8aefc",
+    "164d0491"
+   ],
+   "tests/gameplay/test_main_game_session_results.cpp": [
+    "ed674676",
+    "0eac6512",
+    "4fe8aefc",
+    "164d0491"
+   ],
+   "tests/scoring_ui/test_scoring_ui.cpp": [
+    "1c4aa91d",
+    "3e809a39",
+    "4fe8aefc"
+   ],
+   "tests/gameplay/test_main_game_session_scenario.cpp": [
+    "48388701"
+   ],
+   "docs/gameplay/session_controller.md": [
+    "6ff4cc7c",
+    "8deae2f6",
+    "164d0491"
+   ]
+  }
+ },
+ "build_and_test": {
+  "candidate": {
+   "build_steps": 655,
+   "build_exit": 0,
+   "ctest_total": 197,
+   "ctest_passed": 197,
+   "ctest_failed": 0,
+   "ctest_log": "C:\\dgps4-a26\\work\\ctest-p95-cand.log",
+   "direct_binaries": {
+    "dg_bar_rules_tests": "19/19 tests passed, 0 failed checks",
+    "dg_bar_runtime_tests": "7/7 tests passed, 0 failed checks",
+    "dg_p16_agent37_fam_session_test": "9/9 tests passed, 0 failed checks",
+    "dg_fam_runtime_tests": "18 test(s) run, 0 failed",
+    "dg_fam_integration_tests": "16 test(s) run, 0 failed",
+    "dg_gameplay_session_tests": "29/29 tests passed, 0 failed checks (incl p86_recovered_victory_coin_default_in_session)",
+    "dg_scoring_tests": "17/17 tests passed, 0 failed checks",
+    "dg_scoring_recovered_tests": "414/414 matched (0 failed); Overkill NaN/SSE 19/19 passed",
+    "dg_p16_agent47_scoring_facade_tests": "8/8 tests passed, 0 failed checks",
+    "dg_scoring_ui_tests": "11/11 tests passed, 0 failed checks",
+    "dg_scoring_ui_recovered_tests": "2/2 tests passed, 0 failed checks",
+    "dg_scoring_ui_p16_agent29_tests": "10/10 tests passed, 0 failed checks",
+    "dg_p16_agent32_fam_conformance": "total=867 passed=867 failed=0 groups=6",
+    "dg_p16_agent12_fam_session_test": "12/12 tests passed, 0 failed checks",
+    "dg_p16_agent53_count_drinks_tests": "4/4 tests passed, 0 failed checks"
+   },
+   "p87_agent43_test_present": false
+  },
+  "p87_head_baseline": {
+   "worktree": "C:\\dgps4-a26\\work\\p87-head",
+   "build_steps": 504,
+   "build_exit": 0,
+   "ctest_total": 160,
+   "ctest_passed": 160,
+   "ctest_failed": 0,
+   "direct_binaries": {
+    "dg_p87_agent43_level_state_tests": "checks=4075 failures=0; p87 agent-43 level-state test PASSED",
+    "dg_p16_agent37_fam_session_test": "9/9 tests passed, 0 failed checks",
+    "dg_bar_rules_tests": "15/15 tests passed, 0 failed checks",
+    "dg_gameplay_session_tests": "28/28 tests passed, 0 failed checks",
+    "dg_fam_runtime_tests": "18 test(s) run, 0 failed",
+    "dg_fam_integration_tests": "16 test(s) run, 0 failed"
+   }
+  }
+ },
+ "runtime_probe_ab": {
+  "description": "Same probe source linked against candidate build-p95 libs and p87-head build-p87 libs; glasses=1 unless noted; threshold default 3.",
+  "candidate_lines": [
+   "bar.advance_fam_rule_gauge rule=0 glasses=1 -> progress_after=1 trigger_due=0 forced_next_turn=0",
+   "bar.advance_fam_rule_gauge rule=1 glasses=1 -> progress_after=2 trigger_due=0 forced_next_turn=0",
+   "bar.advance_fam_rule_gauge rule=2 glasses=1 -> progress_after=1 trigger_due=0 forced_next_turn=1",
+   "bar.advance_fam_rule_gauge rule=3 glasses=1 -> progress_after=1 trigger_due=0 forced_next_turn=0",
+   "bar.advance_fam_rule_gauge rule=5 glasses=1 -> progress_after=1 trigger_due=0 forced_next_turn=0",
+   "bar.advance_fam_rule_gauge rule=10 glasses=1 -> progress_after=1 trigger_due=0 forced_next_turn=0",
+   "bar.advance_fam_rule_gauge rule=17 glasses=1 -> progress_after=1 trigger_due=0 forced_next_turn=0",
+   "p16_a37.advance_fam_session_gauge rule=0 glasses=1 -> progress_after=1 trigger_due=0 step_multiplier=1 forced_next_turn=0",
+   "p16_a37.advance_fam_session_gauge rule=1 glasses=1 -> progress_after=2 trigger_due=0 step_multiplier=2 forced_next_turn=0",
+   "p16_a37.advance_fam_session_gauge rule=2 glasses=1 -> progress_after=1 trigger_due=0 step_multiplier=1 forced_next_turn=1",
+   "p16_a37.advance_fam_session_gauge rule=5 glasses=1 -> progress_after=1 trigger_due=0 step_multiplier=1 forced_next_turn=0",
+   "p16_a37.advance_fam_session_gauge rule=17 glasses=1 -> progress_after=1 trigger_due=0 step_multiplier=1 forced_next_turn=0",
+   "p87_gauge_oracle rule=2 glasses=1 expect_step_multiplier=3 expect_progress_after=0(expected trigger) observed_step_multiplier=1 observed_progress_after=1 observed_trigger_due=0",
+   "p16_a37.coin_multiplier rule=1 -> 2 (spend 10 -> 20)",
+   "p16_a37.coin_multiplier rule=2 -> 3 (spend 10 -> 30)",
+   "p16_a37.coin_multiplier rule=3 -> 1 (spend 10 -> 10)",
+   "p16_a37.coin_multiplier rule=17 -> 1 (spend 10 -> 10)",
+   "fam.fam_reroll_cost same_epoch count=5 cached_max=3 -> cost=20 cached_epoch=1 cached_max_out=5 (native D1 oracle cached_max_out=3)",
+   "fam.fam_reroll_cost same_epoch count=2 cached_max=3 -> cost=0 cached_epoch=1 cached_max_out=2 (native D1 oracle cached_max_out=2)",
+   "fam.fam_current_alcohol_max round=6 mult=1.0 -> 6 (oracle 6)",
+   "fam.fam_current_alcohol_max round=6 mult=1.5 -> 9 (oracle 9, hard x1.5)",
+   "fam.fam_current_alcohol_max no_round -> 12 (oracle 12)",
+   "session.context_defaults fam_alcohol_max=14 player_alcohol_max=14 reroll_cost=0 round_index=0"
+  ],
+  "p87_head_lines": [
+   "bar.advance_fam_rule_gauge rule=0 glasses=1 -> progress_after=1 trigger_due=0 forced_next_turn=0",
+   "bar.advance_fam_rule_gauge rule=1 glasses=1 -> progress_after=2 trigger_due=0 forced_next_turn=0",
+   "bar.advance_fam_rule_gauge rule=2 glasses=1 -> progress_after=0 trigger_due=1 forced_next_turn=1",
+   "bar.advance_fam_rule_gauge rule=3 glasses=1 -> progress_after=1 trigger_due=0 forced_next_turn=0",
+   "bar.advance_fam_rule_gauge rule=5 glasses=1 -> progress_after=1 trigger_due=0 forced_next_turn=0",
+   "bar.advance_fam_rule_gauge rule=10 glasses=1 -> progress_after=1 trigger_due=0 forced_next_turn=0",
+   "bar.advance_fam_rule_gauge rule=17 glasses=1 -> progress_after=1 trigger_due=0 forced_next_turn=0",
+   "p16_a37.advance_fam_session_gauge rule=0 glasses=1 -> progress_after=1 trigger_due=0 step_multiplier=1 forced_next_turn=0",
+   "p16_a37.advance_fam_session_gauge rule=1 glasses=1 -> progress_after=2 trigger_due=0 step_multiplier=2 forced_next_turn=0",
+   "p16_a37.advance_fam_session_gauge rule=2 glasses=1 -> progress_after=0 trigger_due=1 step_multiplier=3 forced_next_turn=1",
+   "p16_a37.advance_fam_session_gauge rule=5 glasses=1 -> progress_after=1 trigger_due=0 step_multiplier=1 forced_next_turn=0",
+   "p16_a37.advance_fam_session_gauge rule=17 glasses=1 -> progress_after=1 trigger_due=0 step_multiplier=1 forced_next_turn=0",
+   "p87_gauge_oracle rule=2 glasses=1 expect_step_multiplier=3 expect_progress_after=0(expected trigger) observed_step_multiplier=3 observed_progress_after=0 observed_trigger_due=1",
+   "p16_a37.coin_multiplier rule=1 -> 2 (spend 10 -> 20)",
+   "p16_a37.coin_multiplier rule=2 -> 3 (spend 10 -> 30)",
+   "p16_a37.coin_multiplier rule=3 -> 1 (spend 10 -> 10)",
+   "p16_a37.coin_multiplier rule=17 -> 1 (spend 10 -> 10)",
+   "fam.fam_reroll_cost same_epoch count=5 cached_max=3 -> cost=20 cached_epoch=1 cached_max_out=3 (native D1 oracle cached_max_out=3)",
+   "fam.fam_reroll_cost same_epoch count=2 cached_max=3 -> cost=0 cached_epoch=1 cached_max_out=2 (native D1 oracle cached_max_out=2)",
+   "fam.fam_current_alcohol_max round=6 mult=1.0 -> 6 (oracle 6)",
+   "fam.fam_current_alcohol_max round=6 mult=1.5 -> 9 (oracle 9, hard x1.5)",
+   "fam.fam_current_alcohol_max no_round -> 12 (oracle 12)",
+   "session.context_defaults fam_alcohol_max=6 player_alcohol_max=14 reroll_cost=10 round_index=0"
+  ],
+  "oracle_deltas": [
+   {
+    "case": "bar::advance_fam_rule_gauge(progress=0, glasses=1, rule=2)",
+    "candidate": "progress_after=1 trigger_due=0",
+    "p87_head": "progress_after=0 trigger_due=1",
+    "p87_native_oracle": "step=3 (MultiplyGlassAlcohol 3.0 @0x144dd4630/+0x638), trigger, carry 0"
+   },
+   {
+    "case": "session::p16_agent37::advance_fam_session_gauge(0,1,2)",
+    "candidate": "step_multiplier=1 progress_after=1 trigger_due=0",
+    "p87_head": "step_multiplier=3 progress_after=0 trigger_due=1",
+    "p87_native_oracle": "rule 0001 x2, rule 0002 x3"
+   },
+   {
+    "case": "fam::fam_reroll_cost same_epoch count=5 cached_max=3",
+    "candidate": "cached_max_out=5 cost=20",
+    "p87_head": "cached_max_out=3 cost=20",
+    "p87_native_oracle": "D1 no-store: +0x670 stays cached_max (3); 0x144df0c67..0x144df0c87 jge skips stores"
+   },
+   {
+    "case": "session::SessionContext defaults",
+    "candidate": "fam_alcohol_max=14 reroll_cost=0",
+    "p87_head": "fam_alcohol_max=6 reroll_cost=10",
+    "p87_native_oracle": "round-1 FamAlcoholMax=6; CDO RerollCost=10 (PlayDrinkToBoard/CustomDeck)"
+   }
+  ]
+ },
+ "p87_harness_results": {
+  "on_p87_head_385fbe40": {
+   "p87_fam_level_conformance.py": {
+    "exit": 0,
+    "summary": "verified analysis/gameplay/p87_fam_level_conformance.json levels=5 rounds=111 override_rows=89 round_vectors=111 reroll_vectors=132 change_vectors=84 sha256=4d01544b... bytes=121741"
+   },
+   "p87_agent1_state_contract_verify.py --check": {
+    "exit": 0,
+    "state_rows": 5192,
+    "wiring_checks": 14,
+    "wiring_checks_failed": 0,
+    "wiring_ok": true,
+    "phase_mismatches": 0
+   },
+   "p87_agent11_level_cost_probe.py --check": {
+    "exit": 0,
+    "summary": "functions=13 instructions=553 getrerollcost_e8_callers=1 getrerollcost_e9_tail_jumpers=0 getrerollcost_abs64_refs=0 wrapper_abs64_refs=2 checks=16 sha256=f3ef6b23... bytes=101826 CHECK OK"
+   },
+   "p87_agent41_verify.py_native": {
+    "exit": 0,
+    "check_calls": 9,
+    "equal_assertions": 140,
+    "failed_checks": 0,
+    "vectors": 11744,
+    "failed_vectors": 0,
+    "native_harness_lines": 11743,
+    "native_transcript_sha256": "8d00b1b4880be49ee17570bee57cd384cf9fd1bb82420e8feee386a722986702"
+   },
+   "p87_agent43_level_state_vectors.py": {
+    "exit": 0,
+    "bytes": 261672,
+    "sha256": "f4df8be335288e84bc726984b0c5540f745ef0c662b39cbc055e73846470e39a",
+    "levels": 5,
+    "rounds": 111,
+    "total_vectors": 720
+   },
+   "p87_agent39_level_cost_native.py": {
+    "exit": 0,
+    "summary": "CHECK OK: levels=5 rounds=111 vectors=875 mismatches=0 cost_scaler=26 free_reroll_accessor=6 get_current_fam_alcohol_max=279 get_current_fam_table_level=11 get_fam_rule_change_cost=47 get_reroll_base_cost=146 get_reroll_cost=44 get_round_cost_base=158 get_round_data=158 sha256=8a362f74... bytes=258555"
+   },
+   "p87_agent57_level_cost_native.py --check": {
+    "exit": 0,
+    "summary": "OK byte-identical size=2641758 sha256=22f8ead5... cooked_levels=5 cooked_rounds=111 total_top_level_vectors=1208 reroll_sequences=4 reroll_sequence_steps=18 total_checks=1226"
+   }
+  },
+  "on_candidate_a900566a": {
+   "p87_agent41_verify.py_native_against_build_p95": {
+    "exit": 1,
+    "check_calls": 9,
+    "equal_assertions": 140,
+    "failed_checks": 2,
+    "vectors": 11744,
+    "failed_vectors": 1182,
+    "failures": [
+     "FAIL source.dossier.sha256.pin actual=86e603aa... (p87 expects cd39ced1...)",
+     "FAIL reroll.d1_nostore d1_cases=1736 bad=1142",
+     "40 gauge rule-0002 x3 vector failures (e.g. gauge[(0,1,2,0)] got step/behaviour (1) vs want multiplier 3)"
+    ]
+   },
+   "p87_fam_level_conformance.py_from_p87_head": {
+    "exit": 1,
+    "failure": "FAIL: source hash changed for analysis/gameplay/fam_runtime_recovered.json: expected cd39ced1..., got 86e603aa..."
+   },
+   "candidate_own_p87_fam_level_conformance.py": {
+    "exit": 0,
+    "note": "verifies old pinned json sha256=9192cf9c... (p87 head json sha256=4d01544b...); both 121741 bytes"
+   },
+   "candidate_own_p87_agent11_level_cost_probe.py --check": {
+    "exit": 0,
+    "sha256": "f3ef6b23069efd1981d4098d35e6107988cb263f96f24b434c9f84f188232572"
+   }
+  }
+ },
+ "p86_scoring_checks_on_candidate": {
+  "p07_validate_py_exe": {
+   "exit": 0,
+   "summary": "data hashes 5/5 PASS; vectors 414/414 PASS units=30; dossier 30/30 resolved=18 partial=12 blocked=0 PASS; constants 111/111 PASS; exe sha256/size+image_base+fingerprints 88/88 + data_checks 14/14 PASS; OVERALL PASS"
+  },
+  "p16_agent5_scoring_conformance_py_audit_corpus": {
+   "exit": 0,
+   "summary": "audit vectors=414 unique_ids=414 runners=60 units=30 canonical_sha256=41d5367e... model_sha256=cd694395...; harness exit=0 records=486 parse_errors=0; compare p07 414/414 exact, extra 72/72 exact; [result] PASS"
+  },
+  "p16_agent5_scoring_conformance_py_self_reference": {
+   "exit": 0,
+   "summary": "checked=414 passed=414 failed=0; [result] PASS"
+  },
+  "unittest_test_p16_agent45_signed_number": {
+   "exit": 0,
+   "summary": "Ran 8 tests OK"
+  },
+  "p16_agent57_cleanroom_audit_py_diff": {
+   "exit": 0,
+   "summary": "findings baseline=231 current=220; anchors removed/resolved=115; moved=85; new=0; drift items: 220; 1 new unclassified generic marker at src/gameplay/main_game_session.h:498 added after p86 (not scoring code)"
+  }
+ },
+ "verdict": {
+  "p87_fam_level_runtime": "FAIL_NOT_INTEGRATED",
+  "p86_scoring_integration": "PASS_RETAINED",
+  "release_ready": false,
+  "summary": "p95 candidate a900566a is clean-build/ctest green (197/197) and preserves p86 scoring (byte-identical scoring sources, all vectors/conformance PASS), but the p87 Fam/skill runtime+level-data slice (385fbe40) is NOT integrated: 18 files missing, 38 differ, runtime rule-0002 gauge x1 instead of x3, D1 reroll cached_max wrong, hardcoded fam_alcohol_max=14/reroll_cost=0, p87 verifier fails 1182/11744 vectors. No RELEASE_READY."
+ }
+}
