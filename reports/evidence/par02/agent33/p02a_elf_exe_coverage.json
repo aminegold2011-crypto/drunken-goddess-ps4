@@ -1,0 +1,4827 @@
+{
+ "schema": "dgps4.par02.p02a.elf-exe-coverage.v1",
+ "identity": {
+  "original_exe": {
+   "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+   "size": 151393064,
+   "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+   "pin_match": true
+  },
+  "candidate_elf": {
+   "path": "C:\\dgps4-build-a33\\p95_a33\\elfs\\a44_final_p95p87_elf.elf",
+   "size": 8561560,
+   "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+   "pin_match": true
+  },
+  "tree": {
+   "path": "C:\\dgps4-a33\\wt-par02-a33"
+  }
+ },
+ "verdict": {
+  "verdict": "MISMATCH",
+  "findings": [
+   {
+    "id": "P02A-01",
+    "status": "LIMITATION",
+    "title": "Original shipping exe is stripped: literal exe-vs-ELF symbol-name diff impossible",
+    "detail": "PE PointerToSymbolTable=0x0 NumberOfSymbols=0; exports=94 (middleware only); imports=963 from 41 DLLs. Coverage is therefore measured by PE section/VA validation, loaded string/token overlap, ELF namespace inventory and recovered exe-VA citations in the candidate tree, not by symbol-name equality."
+   },
+   {
+    "id": "P02A-02",
+    "status": "MISMATCH",
+    "title": "Candidate ELF has no compiled video decode backend",
+    "detail": "9 curated video-backend symbols; 4 are exact return-false / null-writer stubs (ps4FfmpegHookCompiled, createPs4FfmpegDecodeHook, ps4OpenH264HookCompiled, createPs4OpenH264DecodeHook). queryPs4VideoBackendAvailability references 5 disabled-backend strings (DG_VIDEO_ENABLE_OPENH264=OFF, FFmpeg hook not compiled), and selectPs4DecodeBackend reports no software decoder / hardware-videodec2 not enabled.",
+    "evidence": {
+     "symbols": [
+      {
+       "va": "0x4b7a20",
+       "name": "_ZN2dg5video32queryPs4VideoBackendAvailabilityEv",
+       "body_kind": "nontrivial",
+       "bytes": "55 48 89 e5 41 56 53 48 89 fb 4c 8d 77 08 c7 07 00 00 00 00 0f 57 c0 0f"
+      },
+      {
+       "va": "0x4b7ae0",
+       "name": "_ZN2dg5video24createPs4VideoDecodeHookEv",
+       "body_kind": "nontrivial",
+       "bytes": "55 48 89 e5 41 56 53 48 81 ec 90 00 00 00 48 89 fb 4c 8d b5 68 ff ff ff"
+      },
+      {
+       "va": "0x4b7c40",
+       "name": "_ZN2dg5video24createPs4VideoDecodeHookENS0_16Ps4DecodeBackendEb",
+       "body_kind": "nontrivial",
+       "bytes": "55 48 89 e5 41 57 41 56 41 54 53 48 81 ec b0 00 00 00 41 89 d6 41 89 f7"
+      },
+      {
+       "va": "0x4b8d60",
+       "name": "_ZN2dg5video27Ps4VideoBackendAvailabilityD2Ev",
+       "body_kind": "nontrivial",
+       "bytes": "55 48 89 e5 53 50 48 89 fb f6 47 50 01 75 19 f6 43 38 01 75 2a f6 43 20"
+      },
+      {
+       "va": "0x4b8df0",
+       "name": "_ZN2dg5video21ps4FfmpegHookCompiledEv",
+       "body_kind": "return_false_stub",
+       "bytes": "55 48 89 e5 31 c0 5d c3"
+      },
+      {
+       "va": "0x4b8e00",
+       "name": "_ZN2dg5video25createPs4FfmpegDecodeHookEv",
+       "body_kind": "write_null_out_param_stub",
+       "bytes": "55 48 89 e5 48 89 f8 48 c7 07 00 00 00 00 5d c3"
+      },
+      {
+       "va": "0x4b8e10",
+       "name": "_ZN2dg5video23ps4OpenH264HookCompiledEv",
+       "body_kind": "return_false_stub",
+       "bytes": "55 48 89 e5 31 c0 5d c3"
+      },
+      {
+       "va": "0x4b8e20",
+       "name": "_ZN2dg5video27createPs4OpenH264DecodeHookEv",
+       "body_kind": "write_null_out_param_stub",
+       "bytes": "55 48 89 e5 48 89 f8 48 c7 07 00 00 00 00 5d c3"
+      },
+      {
+       "va": "0x4b9c20",
+       "name": "_ZN2dg5video22selectPs4DecodeBackendENS0_16Ps4DecodeBackendERKNS0_27Ps4VideoBackendAvailabilityEb",
+       "body_kind": "nontrivial",
+       "bytes": "55 48 89 e5 41 57 41 56 41 55 41 54 53 48 83 ec 68 48 89 fb c7 45 a0 00"
+      }
+     ],
+     "strings": [
+      {
+       "va": "0x52d30f",
+       "text": "FFmpeg software decode hook is not compiled in this build (FFmpeg development files were not found at configure time)"
+      },
+      {
+       "va": "0x548a56",
+       "text": "no PS4 decode backend available: no software decoder (FFmpeg or OpenH264) is built and hardware-videodec2 is not enabled"
+      },
+      {
+       "va": "0x548acf",
+       "text": "hardware-videodec2 not enabled and software fallback was disabled by the caller"
+      },
+      {
+       "va": "0x54aca4",
+       "text": "DG_VIDEO_ENABLE_OPENH264=OFF: OpenH264 software decode hook not compiled in this build"
+      },
+      {
+       "va": "0x55a1b3",
+       "text": "hardware-videodec2 not enabled and software-ffmpeg is not available"
+      }
+     ]
+    }
+   },
+   {
+    "id": "P02A-03",
+    "status": "MISMATCH",
+    "title": "Synthetic/mock service implementations are compiled into the PS4 ELF and substitute for original runtime providers",
+    "detail": "89 dg-qualified curated mock/synthetic/memory-service symbols in .symtab ({'memory_script_runner': 6, 'memory_services': 68, 'mock_provider': 4, 'synthetic_boot_media': 9, 'synthetic_ui_builder': 2}). SyntheticBootMediaPlayer symbols carry 5 R_X86_64_RELATIVE relocation refs (vtable/typeinfo) and BootFlow() installs SyntheticBootMediaPlayer when no media dependency is bound; MockConditionProvider, SyntheticBuilder, MemoryScriptRunner and Memory*Service classes are compiled in. The PS4 RuntimeEngine default (enable_gameplay=true) runs run_full_round_scenario(), whose SessionDependencies bind MemoryScriptRunner(true) and Memory*Service adapters (source cross-check, see audit report).",
+    "evidence": {
+     "symbol_counts_by_category": {
+      "memory_script_runner": 6,
+      "memory_services": 68,
+      "mock_provider": 4,
+      "synthetic_boot_media": 9,
+      "synthetic_ui_builder": 2
+     },
+     "representative_symbols": [
+      {
+       "category": "memory_script_runner",
+       "va": "0x257460",
+       "name": "_ZN2dg8gameplay7session18MemoryScriptRunner10run_scriptENSt3__117basic_string_viewIcNS3_11char_traitsIcEEEEbNS3_8functionIFvvEEE",
+       "size": 906,
+       "body_kind": "nontrivial",
+       "call_xrefs_heuristic": 0,
+       "reloc_pointer_refs": 1
+      },
+      {
+       "category": "memory_script_runner",
+       "va": "0x2577f0",
+       "name": "_ZN2dg8gameplay7session18MemoryScriptRunner4pumpEv",
+       "size": 375,
+       "body_kind": "nontrivial",
+       "call_xrefs_heuristic": 0,
+       "reloc_pointer_refs": 1
+      },
+      {
+       "category": "memory_script_runner",
+       "va": "0x257970",
+       "name": "_ZNK2dg8gameplay7session18MemoryScriptRunner8has_callENSt3__117basic_string_viewIcNS3_11char_traitsIcEEEE",
+       "size": 138,
+       "body_kind": "nontrivial",
+       "call_xrefs_heuristic": 0,
+       "reloc_pointer_refs": 0
+      },
+      {
+       "category": "memory_script_runner",
+       "va": "0x272b00",
+       "name": "_ZN2dg8gameplay7session18MemoryScriptRunner7PendingD2Ev",
+       "size": 82,
+       "body_kind": "nontrivial",
+       "call_xrefs_heuristic": 1,
+       "reloc_pointer_refs": 0
+      },
+      {
+       "category": "memory_script_runner",
+       "va": "0x275000",
+       "name": "_ZN2dg8gameplay7session18MemoryScriptRunnerD2Ev",
+       "size": 344,
+       "body_kind": "nontrivial",
+       "call_xrefs_heuristic": 3,
+       "reloc_pointer_refs": 1
+      },
+      {
+       "category": "memory_script_runner",
+       "va": "0x275160",
+       "name": "_ZN2dg8gameplay7session18MemoryScriptRunnerD0Ev",
+       "size": 33,
+       "body_kind": "nontrivial",
+       "call_xrefs_heuristic": 0,
+       "reloc_pointer_refs": 1
+      },
+      {
+       "category": "memory_services",
+       "va": "0x257a00",
+       "name": "_ZN2dg8gameplay7session21MemoryProgressService13add_battle_xpEi",
+       "size": 310,
+       "body_kind": "nontrivial",
+       "call_xrefs_heuristic": 0,
+       "reloc_pointer_refs": 1
+      },
+      {
+       "category": "memory_services",
+       "va": "0x257b40",
+       "name": "_ZN2dg8gameplay7session21MemoryProgressService14achieve_endingEi",
+       "size": 324,
+       "body_kind": "nontrivial",
+       "call_xrefs_heuristic": 0,
+       "reloc_pointer_refs": 1
+      },
+      {
+       "category": "memory_services",
+       "va": "0x257c90",
+       "name": "_ZN2dg8gameplay7session21MemoryProgressService27reset_progress_for_new_gameEv",
+       "size": 26,
+       "body_kind": "nontrivial",
+       "call_xrefs_heuristic": 0,
+       "reloc_pointer_refs": 1
+      },
+      {
+       "category": "memory_services",
+       "va": "0x257cb0",
+       "name": "_ZN2dg8gameplay7session21MemoryProgressService30start_new_game_with_difficultyENS0_7scoring10DifficultyE",
+       "size": 32,
+       "body_kind": "nontrivial",
+       "call_xrefs_heuristic": 0,
+       "reloc_pointer_refs": 1
+      },
+      {
+       "category": "memory_services",
+       "va": "0x257cd0",
+       "name": "_ZN2dg8gameplay7session21MemoryProgressService34prepare_normal_continue_from_titleEv",
+       "size": 17,
+       "body_kind": "nontrivial",
+       "call_xrefs_heuristic": 0,
+       "reloc_pointer_refs": 1
+      },
+      {
+       "category": "memory_services",
+       "va": "0x257cf0",
+       "name": "_ZN2dg8gameplay7session25MemoryPresentationService4pushENSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEES9_",
+       "size": 246,
+       "body_kind": "nontrivial",
+       "call_xrefs_heuristic": 10,
+       "reloc_pointer_refs": 0
+      },
+      {
+       "category": "memory_services",
+       "va": "0x257df0",
+       "name": "_ZN2dg8gameplay7session25MemoryPresentationService11show_widgetENSt3__117basic_string_viewIcNS3_11char_traitsIcEEEE",
+       "size": 327,
+       "body_kind": "nontrivial",
+       "call_xrefs_heuristic": 0,
+       "reloc_pointer_refs": 1
+      },
+      {
+       "category": "memory_services",
+       "va": "0x257f40",
+       "name": "_ZN2dg8gameplay7session25MemoryPresentationService11hide_widgetENSt3__117basic_string_viewIcNS3_11char_traitsIcEEEE",
+       "size": 327,
+       "body_kind": "nontrivial",
+       "call_xrefs_heuristic": 0,
+       "reloc_pointer_refs": 1
+      },
+      {
+       "category": "mock_provider",
+       "va": "0x28ea20",
+       "name": "_ZNK2dg13event_runtime21MockConditionProvider8evaluateERKNS0_14ConditionQueryE",
+       "size": 318,
+       "body_kind": "nontrivial",
+       "call_xrefs_heuristic": 0,
+       "reloc_pointer_refs": 1
+      },
+      {
+       "category": "mock_provider",
+       "va": "0x290430",
+       "name": "_ZN2dg13event_runtime21MockConditionProviderD2Ev",
+       "size": 160,
+       "body_kind": "nontrivial",
+       "call_xrefs_heuristic": 0,
+       "reloc_pointer_refs": 1
+      },
+      {
+       "category": "mock_provider",
+       "va": "0x2904d0",
+       "name": "_ZN2dg13event_runtime21MockConditionProviderD0Ev",
+       "size": 162,
+       "body_kind": "nontrivial",
+       "call_xrefs_heuristic": 0,
+       "reloc_pointer_refs": 1
+      },
+      {
+       "category": "mock_provider",
+       "va": "0x290580",
+       "name": "_ZNK2dg13event_runtime21MockConditionProvider4nameEv",
+       "size": 25,
+       "body_kind": "nontrivial",
+       "call_xrefs_heuristic": 0,
+       "reloc_pointer_refs": 1
+      },
+      {
+       "category": "synthetic_boot_media",
+       "va": "0x39a430",
+       "name": "_ZN2dg8gameplay4boot24SyntheticBootMediaPlayerC1Ed",
+       "size": 70,
+       "body_kind": "nontrivial",
+       "call_xrefs_heuristic": 1,
+       "reloc_pointer_refs": 0
+      },
+      {
+       "category": "synthetic_boot_media",
+       "va": "0x39a480",
+       "name": "_ZN2dg8gameplay4boot24SyntheticBootMediaPlayer11set_failureEbNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE",
+       "size": 146,
+       "body_kind": "nontrivial",
+       "call_xrefs_heuristic": 0,
+       "reloc_pointer_refs": 0
+      },
+      {
+       "category": "synthetic_boot_media",
+       "va": "0x39a520",
+       "name": "_ZN2dg8gameplay4boot24SyntheticBootMediaPlayer21set_duration_overrideEd",
+       "size": 19,
+       "body_kind": "nontrivial",
+       "call_xrefs_heuristic": 0,
+       "reloc_pointer_refs": 0
+      },
+      {
+       "category": "synthetic_boot_media",
+       "va": "0x39a540",
+       "name": "_ZN2dg8gameplay4boot24SyntheticBootMediaPlayer14fail_next_playENSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE",
+       "size": 149,
+       "body_kind": "nontrivial",
+       "call_xrefs_heuristic": 0,
+       "reloc_pointer_refs": 0
+      },
+      {
+       "category": "synthetic_boot_media",
+       "va": "0x39a5e0",
+       "name": "_ZN2dg8gameplay4boot24SyntheticBootMediaPlayer4playENSt3__117basic_string_viewIcNS3_11char_traitsIcEEEEdPNS3_12basic_stringIcS6_NS3_9allocatorIcEEEE",
+       "size": 639,
+       "body_kind": "nontrivial",
+       "call_xrefs_heuristic": 0,
+       "reloc_pointer_refs": 1
+      },
+      {
+       "category": "synthetic_boot_media",
+       "va": "0x39a860",
+       "name": "_ZN2dg8gameplay4boot24SyntheticBootMediaPlayer6updateEdPNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE",
+       "size": 426,
+       "body_kind": "nontrivial",
+       "call_xrefs_heuristic": 0,
+       "reloc_pointer_refs": 1
+      },
+      {
+       "category": "synthetic_boot_media",
+       "va": "0x39aa10",
+       "name": "_ZN2dg8gameplay4boot24SyntheticBootMediaPlayer4stopEv",
+       "size": 21,
+       "body_kind": "nontrivial",
+       "call_xrefs_heuristic": 0,
+       "reloc_pointer_refs": 1
+      },
+      {
+       "category": "synthetic_boot_media",
+       "va": "0x3a2ac0",
+       "name": "_ZN2dg8gameplay4boot24SyntheticBootMediaPlayerD2Ev",
+       "size": 68,
+       "body_kind": "nontrivial",
+       "call_xrefs_heuristic": 0,
+       "reloc_pointer_refs": 1
+      },
+      {
+       "category": "synthetic_ui_builder",
+       "va": "0x1e3450",
+       "name": "_ZN2dg2ui22build_synthetic_screenERKNS0_9JsonValueEPNS0_11ScreenModelEPNSt3__112basic_stringIcNS6_11char_traitsIcEENS6_9allocatorIcEEEE",
+       "size": 2814,
+       "body_kind": "nontrivial",
+       "call_xrefs_heuristic": 1,
+       "reloc_pointer_refs": 0
+      },
+      {
+       "category": "synthetic_ui_builder",
+       "va": "0x1e4270",
+       "name": "_ZN2dg2ui12_GLOBAL__N_116SyntheticBuilder10build_nodeERKNS0_9JsonValueEiRKNSt3__112basic_stringIcNS6_11char_traitsIcEENS6_9allocatorIcEEEENS0_10WidgetKindEib",
+       "size": 14725,
+       "body_kind": "nontrivial",
+       "call_xrefs_heuristic": 2,
+       "reloc_pointer_refs": 0
+      }
+     ],
+     "synthetic_mock_strings": [
+      {
+       "va": "0x506439",
+       "text": "unknown synthetic widget type \"",
+       "functions": [
+        "_ZN2dg2ui12_GLOBAL__N_116SyntheticBuilder10build_nodeERKNS0_9JsonValueEiRKNSt3__112basic_stringIcNS6_11char_traitsIcEENS6_9allocatorIcEEEENS0_10WidgetKindEib"
+       ]
+      },
+      {
+       "va": "0x531847",
+       "text": "synthetic media failure",
+       "functions": [
+        "_ZN2dg8gameplay4boot24SyntheticBootMediaPlayer11set_failureEbNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE",
+        "_ZN2dg8gameplay4boot24SyntheticBootMediaPlayer14fail_next_playENSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "P02A-04",
+    "status": "MISMATCH",
+    "title": "ELF embeds unresolved_mechanics() admission tables and hypothesis/fallback functions",
+    "detail": "ELF compiles unresolved_mechanics() for gameplay bar/scoring/search; 18 referenced admission strings match pending/hypothesis/unverified/invented/blocked/not-implemented keywords ({'bar': 7, 'scoring': 7, 'search': 4}). Source table entry count=46 (scoring/bar/search). Hypothesis/fallback symbols compiled: cumulative_xp_is_hypothesis(), skill_draw_weight_hypothesis(), game_level_victory_coin_multiplier_fallback() (returns 2), fallback_slot_strong(), fallback_pattern().",
+    "evidence": {
+     "source_unresolved_tables": [
+      {
+       "file": "src/gameplay/bar_rules.cpp",
+       "entries": 16,
+       "ids": [
+        "U03",
+        "U04",
+        "U05",
+        "U06",
+        "U07",
+        "U08",
+        "U09",
+        "U12",
+        "U14",
+        "U16",
+        "U17",
+        "U18",
+        "U19",
+        "U20",
+        "U21",
+        "U24"
+       ]
+      },
+      {
+       "file": "src/gameplay/scoring.cpp",
+       "entries": 9,
+       "ids": [
+        "U10",
+        "U11",
+        "U12",
+        "U13",
+        "U14",
+        "U16",
+        "U17",
+        "U19",
+        "U20"
+       ]
+      },
+      {
+       "file": "src/gameplay/search_collection.cpp",
+       "entries": 21,
+       "ids": [
+        "U01",
+        "U02",
+        "U03",
+        "U04",
+        "U05",
+        "U06",
+        "U07",
+        "U08",
+        "U09",
+        "U10",
+        "U11",
+        "U12",
+        "U13",
+        "U14",
+        "U15",
+        "U16",
+        "U17",
+        "U18",
+        "U19",
+        "U20",
+        "U21"
+       ]
+      }
+     ],
+     "admission_strings": {
+      "bar": [
+       {
+        "va": "0x507216",
+        "text": "TransformRuleDef is typed (0010->0030 rate30, 0010->0040 rate100, both bRequireTargetUnlocked) but the RNG roll protocol, whether transforms can chain, and how target drinks 0030/0040 become 'unlocked' (initial unlocked set is only {0010,0020} and key items only unlock 0120) are not traced.",
+        "functions": [
+         "_ZN2dg8gameplay3bar20unresolved_mechanicsEv"
+        ]
+       },
+       {
+        "va": "0x50da5a",
+        "text": "HandCountDrawDecay=0.7 on 0002/0003 is typed, but the exact formula (per copy, per hand size, rounding), pool weighting, and Doping's 'for each glass you have drunk' scope (total turn glasses vs round glasses) are not traced.",
+        "functions": [
+         "_ZN2dg8gameplay3bar20unresolved_mechanicsEv"
+        ]
+       },
+       {
+        "va": "0x520aaf",
+        "text": "Proven: FillRankRequiredAlcohol 0x144dcfc10 (Fixed/OffsetFromAlcoholMax/percentage, clamp>=0, prefix max), GetEffectiveTrickRank 0x144dce5f0, GetEffectiveTrickRequiredAlcohol 0x144dce860, GetRankRequirementOffset 0x144dce9d0. Remaining: who writes SoulSubsystem+0x2bc (rule 0009 +20 hypothesis), runt",
+        "functions": [
+         "_ZN2dg8gameplay3bar20unresolved_mechanicsEv"
+        ]
+       },
+       {
+        "va": "0x535a6d",
+        "text": "Buff/debuff cards are typed bAutoRemove=true, AutoRemoveRemainTurn=2, localized 'disappears after two turns', but whether the tick happens at turn end before/after the next draw or when the Fam rule changes is not traced.",
+        "functions": [
+         "_ZN2dg8gameplay3bar20unresolved_mechanicsEv"
+        ]
+       },
+       {
+        "va": "0x542ddb",
+        "text": "Exposed as typed MainRuleDef scalars and catalog entries; no invented runtime is implemented. Disabled rules are rejected by fam_rule_eligible.",
+        "functions": [
+         "_ZN2dg8gameplay3bar20unresolved_mechanicsEv"
+        ]
+       },
+       {
+        "va": "0x54768b",
+        "text": "The pattern counts (StrongDrinkCount/WeakDrinkCount) are typed, but sampling with vs without replacement, weighting by BottleOption weight, and slot ordering in the 3-glass deck are unverified.",
+        "functions": [
+         "_ZN2dg8gameplay3bar20unresolved_mechanicsEv"
+        ]
+       },
+       {
+        "va": "0x54dd4e",
+        "text": "describe_fam_rule exposes chaos_trick/hangover/blind_shuffle flags and a caller can implement hand rewrites using draw_random_skill; no invented random hand rewrite is performed by this module.",
+        "functions": [
+         "_ZN2dg8gameplay3bar20unresolved_mechanicsEv"
+        ]
+       }
+      ],
+      "scoring": [
+       {
+        "va": "0x5077ab",
+        "text": "Gauge audio bytecode order and delegates recovered; live playback order capture pending.",
+        "functions": [
+         "_ZN2dg8gameplay7scoring20unresolved_mechanicsEv"
+        ]
+       },
+       {
+        "va": "0x511699",
+        "text": "AddCoin/SetCoin helper, event scripts and AddCoinBattleWin_C bytecode recovered; BustPlayer K2 branches and live draw/lose capture pending.",
+        "functions": [
+         "_ZN2dg8gameplay7scoring20unresolved_mechanicsEv"
+        ]
+       },
+       {
+        "va": "0x52e629",
+        "text": "Predicate and widget Tick/slide/fade are recovered; live overkill win overlay visibility/timeline capture pending.",
+        "functions": [
+         "_ZN2dg8gameplay7scoring20unresolved_mechanicsEv"
+        ]
+       },
+       {
+        "va": "0x530d6e",
+        "text": "Retry text resolver, IsLevelUpOnly byte +0x328, retry options and growth setup recovered; ShowGrowthScreenLeftOnly body and option-byte writers pending.",
+        "functions": [
+         "_ZN2dg8gameplay7scoring20unresolved_mechanicsEv"
+        ]
+       },
+       {
+        "va": "0x53364c",
+        "text": "Core DA_MainGameRule ctor defaults and 7 HardModifiers 1.0f defaults recovered; remaining property values and live CDO dump pending.",
+        "functions": [
+         "_ZN2dg8gameplay7scoring20unresolved_mechanicsEv"
+        ]
+       },
+       {
+        "va": "0x538569",
+        "text": "Thresholds, effective rank, required alcohol and skill-map ops recovered; RankAdjustmentHelper soul writer and percent branch pending.",
+        "functions": [
+         "_ZN2dg8gameplay7scoring20unresolved_mechanicsEv"
+        ]
+       },
+       {
+        "va": "0x552c0d",
+        "text": "PlayRate = CountUpLength * EndTime / AlcoholUpdateEffectDuration recovered with default 1.0; duration value source pending.",
+        "functions": [
+         "_ZN2dg8gameplay7scoring20unresolved_mechanicsEv"
+        ]
+       }
+      ],
+      "search": [
+       {
+        "va": "0x508a0c",
+        "text": "C++ search module implements serialized EventScript flows plus data-driven availability; script-less actors dispatch to BlueprintOnly with InteractBlueprintUnhandled (no invented script); p06 oracle carries bp_reward_interaction decision tables.",
+        "functions": [
+         "_ZN2dg8gameplay6search20unresolved_mechanicsEv"
+        ]
+       },
+       {
+        "va": "0x52c5a1",
+        "text": "Residual C10: ignore flag bits +0x170 & 4 are inferred and the full collision-channel fallback matrix/world actor transforms are not emulated.",
+        "functions": [
+         "_ZN2dg8gameplay6search20unresolved_mechanicsEv"
+        ]
+       },
+       {
+        "va": "0x5590c0",
+        "text": "Every execution follows the script literal (+50) unless hooks rabbit_reward_allowed denies; memo default false via hook rabbit_has_memo (host supplies the runtime entry lookup); no consumed flag is invented.",
+        "functions": [
+         "_ZN2dg8gameplay6search20unresolved_mechanicsEv"
+        ]
+       },
+       {
+        "va": "0x55932e",
+        "text": "execute_interaction keeps script-less reward actors as BlueprintOnly with InteractBlueprintUnhandled (no dedicated DA script exists; no script body is invented); WallMirror/ToiletMirror fixed-spot offers come from soul FixedSpotCandidates; p06 oracle covers reward_effect_decision vectors.",
+        "functions": [
+         "_ZN2dg8gameplay6search20unresolved_mechanicsEv"
+        ]
+       }
+      ]
+     },
+     "curated_hypothesis_fallback": [
+      {
+       "va": "0x298570",
+       "name": "_ZN2dg8gameplay3bar20fallback_slot_strongEi",
+       "category": "bar_fallback",
+       "body_kind": "nontrivial",
+       "bytes": "55 48 89 e5 81 e7 ff 7f 00 00 f3 0f 2a c7 f3 0f 59 05 3a 56 2c 00 e8 e9"
+      },
+      {
+       "va": "0x2985a0",
+       "name": "_ZN2dg8gameplay3bar16fallback_patternERKNSt3__16vectorIiNS2_9allocatorIiEEEE",
+       "category": "bar_fallback",
+       "body_kind": "nontrivial",
+       "bytes": "55 48 89 e5 41 57 41 56 41 55 41 54 53 48 83 ec 28 48 8b 1e 4c 8b 76 08"
+      },
+      {
+       "va": "0x2db970",
+       "name": "_ZN2dg8gameplay7scoring9recovered43game_level_victory_coin_multiplier_fallbackEv",
+       "category": "fallback_constant",
+       "body_kind": "return_const_2",
+       "bytes": "55 48 89 e5 b8 02 00 00 00 5d c3"
+      },
+      {
+       "va": "0x2b8b30",
+       "name": "_ZN2dg8gameplay7scoring27cumulative_xp_is_hypothesisERKNS1_12ScoringHooksE",
+       "category": "hypothesis_flag",
+       "body_kind": "return_false_stub",
+       "bytes": "55 48 89 e5 31 c0 5d c3"
+      },
+      {
+       "va": "0x34c320",
+       "name": "_ZN2dg8gameplay5rules28skill_draw_weight_hypothesisERKNS0_4data13SkillItemDataEi",
+       "category": "hypothesis_formula",
+       "body_kind": "nontrivial",
+       "bytes": "31 c0 ba 00 00 00 00 85 f6 78 53 80 bf dc 00 00 00 00 74 4a 55 48 89 e5"
+      }
+     ]
+    }
+   },
+   {
+    "id": "P02A-05",
+    "status": "MISMATCH",
+    "title": "Host-only src modules with original-exe VA citations are outside the PS4 link closure",
+    "detail": "CMake PS4 closure from drunken_goddess has 34 targets; excluded targets=28. Modules with exe-VA citations but no linked target: ['boot_harness', 'scoring_ui']. Probe symbols in ELF: settings_ui=0, scoring_ui=0, boot_harness=0.",
+    "evidence": {
+     "unlinked_citing_modules": [
+      {
+       "module": "boot_harness",
+       "citations": 10,
+       "distinct_vas": 10,
+       "files_with_citations": 1,
+       "excluded_targets": [
+        "dg_boot_harness",
+        "dg_boot_harness_cli"
+       ]
+      },
+      {
+       "module": "scoring_ui",
+       "citations": 39,
+       "distinct_vas": 30,
+       "files_with_citations": 2,
+       "excluded_targets": [
+        "dg_scoring_ui"
+       ]
+      }
+     ],
+     "excluded_targets": [
+      {
+       "target": "dg_audio_service",
+       "kind": "STATIC",
+       "defined_in": "src/audio/CMakeLists.txt",
+       "source_count": 3
+      },
+      {
+       "target": "dg_bar_runtime",
+       "kind": "STATIC",
+       "defined_in": "src/gameplay/CMakeLists.txt",
+       "source_count": 7
+      },
+      {
+       "target": "dg_boot_harness",
+       "kind": "STATIC",
+       "defined_in": "src/boot_harness/CMakeLists.txt",
+       "source_count": 3
+      },
+      {
+       "target": "dg_boot_harness_cli",
+       "kind": "executable",
+       "defined_in": "src/boot_harness/CMakeLists.txt",
+       "source_count": 1
+      },
+      {
+       "target": "dg_boot_slice_cli",
+       "kind": "executable",
+       "defined_in": "src/bootslice/CMakeLists.txt",
+       "source_count": 1
+      },
+      {
+       "target": "dg_fam_integration",
+       "kind": "STATIC",
+       "defined_in": "CMakeLists.txt",
+       "source_count": 3
+      },
+      {
+       "target": "dg_game_menu_flow",
+       "kind": "STATIC",
+       "defined_in": "src/gameplay/CMakeLists.txt",
+       "source_count": 1
+      },
+      {
+       "target": "dg_headless_loop",
+       "kind": "executable",
+       "defined_in": "src/CMakeLists.txt",
+       "source_count": 1
+      },
+      {
+       "target": "dg_host_av",
+       "kind": "STATIC",
+       "defined_in": "src/host_av/CMakeLists.txt",
+       "source_count": 2
+      },
+      {
+       "target": "dg_host_av_cli",
+       "kind": "executable",
+       "defined_in": "src/host_av/CMakeLists.txt",
+       "source_count": 1
+      },
+      {
+       "target": "dg_loc_ui_report",
+       "kind": "STATIC",
+       "defined_in": "src/loc_ui/CMakeLists.txt",
+       "source_count": 1
+      },
+      {
+       "target": "dg_native_script_effects",
+       "kind": "STATIC",
+       "defined_in": "src/gameplay/CMakeLists.txt",
+       "source_count": 1
+      },
+      {
+       "target": "dg_perf",
+       "kind": "STATIC",
+       "defined_in": "src/perf/CMakeLists.txt",
+       "source_count": 1
+      },
+      {
+       "target": "dg_perf_ps4_sample",
+       "kind": "executable",
+       "defined_in": "src/perf/CMakeLists.txt",
+       "source_count": 1
+      },
+      {
+       "target": "dg_playthrough",
+       "kind": "executable",
+       "defined_in": "src/playthrough/CMakeLists.txt",
+       "source_count": 1
+      },
+      {
+       "target": "dg_playthrough_core",
+       "kind": "STATIC",
+       "defined_in": "src/playthrough/CMakeLists.txt",
+       "source_count": 1
+      },
+      {
+       "target": "dg_ps4_probe",
+       "kind": "executable",
+       "defined_in": "src/probe/CMakeLists.txt",
+       "source_count": 3
+      },
+      {
+       "target": "dg_ps4_video_smoke_host",
+       "kind": "executable",
+       "defined_in": "src/render/CMakeLists.txt",
+       "source_count": 1
+      },
+      {
+       "target": "dg_regression_runner",
+       "kind": "executable",
+       "defined_in": "src/replay/CMakeLists.txt",
+       "source_count": 1
+      },
+      {
+       "target": "dg_replay_cli",
+       "kind": "executable",
+       "defined_in": "src/replay/CMakeLists.txt",
+       "source_count": 1
+      },
+      {
+       "target": "dg_scene3d",
+       "kind": "STATIC",
+       "defined_in": "src/render/CMakeLists.txt",
+       "source_count": 0
+      },
+      {
+       "target": "dg_scene3d_cli",
+       "kind": "executable",
+       "defined_in": "src/render/CMakeLists.txt",
+       "source_count": 0
+      },
+      {
+       "target": "dg_scoring_ui",
+       "kind": "STATIC",
+       "defined_in": "src/scoring_ui/CMakeLists.txt",
+       "source_count": 2
+      },
+      {
+       "target": "dg_settings_ui",
+       "kind": "STATIC",
+       "defined_in": "src/settings_ui/CMakeLists.txt",
+       "source_count": 4
+      },
+      {
+       "target": "dg_slice",
+       "kind": "STATIC",
+       "defined_in": "src/slice/CMakeLists.txt",
+       "source_count": 2
+      },
+      {
+       "target": "dg_telemetry_demo",
+       "kind": "executable",
+       "defined_in": "src/CMakeLists.txt",
+       "source_count": 1
+      },
+      {
+       "target": "dg_vertical_slice",
+       "kind": "executable",
+       "defined_in": "src/slice/CMakeLists.txt",
+       "source_count": 1
+      },
+      {
+       "target": "loc_ui_audit",
+       "kind": "executable",
+       "defined_in": "src/loc_ui/CMakeLists.txt",
+       "source_count": 1
+      }
+     ]
+    }
+   },
+   {
+    "id": "P02A-06",
+    "status": "MISMATCH",
+    "title": "Render device limitations compiled into ELF (GNM capture/MSAA not implemented)",
+    "detail": "2 render limitation strings referenced by Ps4GnmDeviceImpl: ['ps4 gnm capture is not implemented: the R8G8B8A8_SRGB render targets are tiled and require', 'ps4 gnm device: msaa_samples must be 1 (MSAA render targets are not implemented)']",
+    "evidence": {
+     "strings": [
+      {
+       "va": "0x509250",
+       "text": "ps4 gnm capture is not implemented: the R8G8B8A8_SRGB render targets are tiled and require sceGpa detiling (or GPU copy to linear memory) before CPU readback",
+       "functions": [
+        "_ZNK2dg6render12_GLOBAL__N_116Ps4GnmDeviceImpl12captureFrameERNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE"
+       ]
+      },
+      {
+       "va": "0x53664b",
+       "text": "ps4 gnm device: msaa_samples must be 1 (MSAA render targets are not implemented)",
+       "functions": [
+        "_ZN2dg6render12_GLOBAL__N_116Ps4GnmDeviceImpl10initializeERKNS0_15GnmDeviceConfigEPNSt3__112basic_stringIcNS6_11char_traitsIcEENS6_9allocatorIcEEEE"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "P02A-07",
+    "status": "INFO",
+    "title": "Loaded string overlap is low; ELF strings are port-authored error/format text plus recovered identifiers",
+    "detail": "exe loaded ASCII unique=95347 (UTF-16 unique=80267); ELF loaded ASCII unique=10377; exact ASCII overlap=623 (6.00% of ELF unique); casefold overlap=799. Shared strings are dominated by recovered UEnum/asset identifiers. Token coverage table in evidence."
+   },
+   {
+    "id": "P02A-08",
+    "status": "PASS",
+    "title": "Candidate-tree exe-VA citations validate against PE sections",
+    "detail": "389 files with citations (2336 scanned), 105351 citations, 21140 distinct 9-hex-digit VAs; valid=105351 invalid=0. Section distribution: {'(image_base)': 185, '.data': 1132, '.msvcjmc': 2, '.pdata': 3, '.rdata': 7756, '.reloc': 2, '.rsrc': 2, '.text': 96267, '_RDATA': 2}."
+   }
+  ]
+ },
+ "pe": {
+  "machine": 34404,
+  "timestamp": 2396626175,
+  "text_rva": 4096,
+  "text_vsize": 110033836,
+  "size_of_image": 155049984,
+  "entry_rva": 108836392,
+  "coff_symbol_table_rva": 0,
+  "coff_symbol_count": 0,
+  "export_dll": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "export_count": 94,
+  "exports": [
+   "AmdPowerXpressRequestHighPerformance",
+   "D3D12SDKPath",
+   "D3D12SDKVersion",
+   "INTC_D3D11_XessCreateContext",
+   "INTC_D3D11_XessDestroyContext",
+   "INTC_D3D11_XessExecute",
+   "INTC_D3D11_XessForceLegacyScaleFactors",
+   "INTC_D3D11_XessGetExposureMultiplier",
+   "INTC_D3D11_XessGetInitParams",
+   "INTC_D3D11_XessGetInputResolution",
+   "INTC_D3D11_XessGetIntelXeFXVersion",
+   "INTC_D3D11_XessGetJitterScale",
+   "INTC_D3D11_XessGetOptimalInputResolution",
+   "INTC_D3D11_XessGetProfilingData",
+   "INTC_D3D11_XessGetVelocityScale",
+   "INTC_D3D11_XessGetVersion",
+   "INTC_D3D11_XessInit",
+   "INTC_D3D11_XessIsOptimalDriver",
+   "INTC_D3D11_XessSelectNetworkModel",
+   "INTC_D3D11_XessSetExposureMultiplier",
+   "INTC_D3D11_XessSetJitterScale",
+   "INTC_D3D11_XessSetLoggingCallback",
+   "INTC_D3D11_XessSetVelocityScale",
+   "INTC_D3D12_GetApplicationInfo",
+   "INTC_D3D12_GetDeviceParams",
+   "INTC_D3D12_GetGpuCrashDumpBufferInfo",
+   "INTC_D3D12_GetOfflineCompilationDevice",
+   "INTC_D3D12_GpuCrashDumpOnCommandListCreate",
+   "INTC_D3D12_GpuCrashDumpOnCommandListDestroy",
+   "INTC_D3D12_GpuCrashDumpOnCommandListSubmit",
+   "INTC_D3D12_GpuCrashDumpOnDeviceDestroy",
+   "INTC_D3D12_RegisterDriverCallbacks",
+   "INTC_D3D12_SetOfflineCompilationDevice",
+   "NvOptimusEnablement",
+   "agsCheckDriverVersion",
+   "agsDeInitialize",
+   "agsDriverExtensionsDX11_BeginUAVOverlap",
+   "agsDriverExtensionsDX11_CreateDevice",
+   "agsDriverExtensionsDX11_CreateFromDevice",
+   "agsDriverExtensionsDX11_Destroy",
+   "agsDriverExtensionsDX11_DestroyDevice",
+   "agsDriverExtensionsDX11_EndUAVOverlap",
+   "agsDriverExtensionsDX11_GetMaxClipRects",
+   "agsDriverExtensionsDX11_IASetPrimitiveTopology",
+   "agsDriverExtensionsDX11_MultiDrawIndexedInstancedIndirect",
+   "agsDriverExtensionsDX11_MultiDrawIndexedInstancedIndirectCountIndirect",
+   "agsDriverExtensionsDX11_MultiDrawInstancedIndirect",
+   "agsDriverExtensionsDX11_MultiDrawInstancedIndirectCountIndirect",
+   "agsDriverExtensionsDX11_NumPendingAsyncCompileJobs",
+   "agsDriverExtensionsDX11_SetClipRects",
+   "agsDriverExtensionsDX11_SetDepthBounds",
+   "agsDriverExtensionsDX11_SetDiskShaderCacheEnabled",
+   "agsDriverExtensionsDX11_SetMaxAsyncCompileThreadCount",
+   "agsDriverExtensionsDX11_SetViewBroadcastMasks",
+   "agsDriverExtensionsDX11_WriteBreadcrumb",
+   "agsDriverExtensionsDX12_CreateDevice",
+   "agsDriverExtensionsDX12_CreateFromDevice",
+   "agsDriverExtensionsDX12_Destroy",
+   "agsDriverExtensionsDX12_DestroyDevice",
+   "agsDriverExtensionsDX12_PopMarker",
+   "agsDriverExtensionsDX12_PushMarker",
+   "agsDriverExtensionsDX12_SetMarker",
+   "agsGetVersionNumber",
+   "agsInitialize",
+   "agsSetDisplayMode",
+   "nsvgCreateRasterizer",
+   "nsvgDelete",
+   "nsvgDeleteRasterizer",
+   "nsvgDuplicatePath",
+   "nsvgParse",
+   "nsvgParseFromFile",
+   "nsvgParseTransform",
+   "nsvgRasterize",
+   "nsvgRasterizeFull",
+   "src_callback_new",
+   "src_callback_read",
+   "src_clone",
+   "src_delete",
+   "src_error",
+   "src_float_to_int_array",
+   "src_float_to_short_array",
+   "src_get_channels",
+   "src_get_description",
+   "src_get_name",
+   "src_get_version",
+   "src_int_to_float_array",
+   "src_is_valid_ratio",
+   "src_new",
+   "src_process",
+   "src_reset",
+   "src_set_ratio",
+   "src_short_to_float_array",
+   "src_simple",
+   "src_strerror"
+  ],
+  "import_count": 963,
+  "import_dll_count": 41,
+  "import_dlls": [
+   "ADVAPI32.dll",
+   "CRYPT32.dll",
+   "DSOUND.dll",
+   "GDI32.dll",
+   "IMM32.dll",
+   "IPHLPAPI.DLL",
+   "KERNEL32.dll",
+   "MSVCP140.dll",
+   "OLEAUT32.dll",
+   "OPENGL32.dll",
+   "SETUPAPI.dll",
+   "SHELL32.dll",
+   "UIAutomationCore.DLL",
+   "USER32.dll",
+   "UxTheme.dll",
+   "VCRUNTIME140.dll",
+   "VCRUNTIME140_1.dll",
+   "VERSION.dll",
+   "WINHTTP.dll",
+   "WINMM.dll",
+   "WS2_32.dll",
+   "api-ms-win-core-synch-l1-2-0.dll",
+   "api-ms-win-crt-conio-l1-1-0.dll",
+   "api-ms-win-crt-convert-l1-1-0.dll",
+   "api-ms-win-crt-environment-l1-1-0.dll",
+   "api-ms-win-crt-filesystem-l1-1-0.dll",
+   "api-ms-win-crt-heap-l1-1-0.dll",
+   "api-ms-win-crt-locale-l1-1-0.dll",
+   "api-ms-win-crt-math-l1-1-0.dll",
+   "api-ms-win-crt-multibyte-l1-1-0.dll",
+   "api-ms-win-crt-runtime-l1-1-0.dll",
+   "api-ms-win-crt-stdio-l1-1-0.dll",
+   "api-ms-win-crt-string-l1-1-0.dll",
+   "api-ms-win-crt-time-l1-1-0.dll",
+   "api-ms-win-crt-utility-l1-1-0.dll",
+   "api-ms-win-shcore-scaling-l1-1-1.dll",
+   "bcrypt.dll",
+   "dwmapi.dll",
+   "dxgi.dll",
+   "ole32.dll",
+   "tbs.dll"
+  ],
+  "sections": [
+   {
+    "name": ".text",
+    "vaddr": 4096,
+    "vsize": 110033836,
+    "raw_ptr": 1536,
+    "raw_size": 110033920,
+    "characteristics": 1610612768
+   },
+   {
+    "name": ".rdata",
+    "vaddr": 110039040,
+    "vsize": 30649836,
+    "raw_ptr": 110035456,
+    "raw_size": 30649856,
+    "characteristics": 1073741888
+   },
+   {
+    "name": ".data",
+    "vaddr": 140689408,
+    "vsize": 5535976,
+    "raw_ptr": 140685312,
+    "raw_size": 1881600,
+    "characteristics": 3221225536
+   },
+   {
+    "name": ".pdata",
+    "vaddr": 146227200,
+    "vsize": 5503500,
+    "raw_ptr": 142566912,
+    "raw_size": 5504000,
+    "characteristics": 1073741888
+   },
+   {
+    "name": ".msvcjmc",
+    "vaddr": 151732224,
+    "vsize": 8,
+    "raw_ptr": 148070912,
+    "raw_size": 512,
+    "characteristics": 3221225536
+   },
+   {
+    "name": "_RDATA",
+    "vaddr": 151736320,
+    "vsize": 381968,
+    "raw_ptr": 148071424,
+    "raw_size": 382464,
+    "characteristics": 1073741888
+   },
+   {
+    "name": ".rsrc",
+    "vaddr": 152121344,
+    "vsize": 575212,
+    "raw_ptr": 148453888,
+    "raw_size": 575488,
+    "characteristics": 1073741888
+   },
+   {
+    "name": ".reloc",
+    "vaddr": 152698880,
+    "vsize": 2347544,
+    "raw_ptr": 149029376,
+    "raw_size": 2348032,
+    "characteristics": 1107296320
+   }
+  ],
+  "string_sections": [
+   ".rdata",
+   ".data"
+  ],
+  "ascii_strings": 97621,
+  "ascii_unique": 95347,
+  "utf16_strings": 80808,
+  "utf16_unique": 80267
+ },
+ "elf": {
+  "e_type": 3,
+  "e_machine": 62,
+  "entry": 760728,
+  "sections": 562,
+  "pt_load_count": 4,
+  "loaded_sections": [
+   {
+    "name": ".text",
+    "addr": 0,
+    "size": 4998911,
+    "offset": 16384,
+    "flags": 6
+   },
+   {
+    "name": ".plt",
+    "addr": 4998912,
+    "size": 2320,
+    "offset": 5015296,
+    "flags": 6
+   },
+   {
+    "name": ".rodata",
+    "addr": 5245632,
+    "size": 478717,
+    "offset": 5262016,
+    "flags": 50
+   },
+   {
+    "name": ".data.rel.ro",
+    "addr": 6504448,
+    "size": 98312,
+    "offset": 6520832,
+    "flags": 3
+   },
+   {
+    "name": ".data",
+    "addr": 6651984,
+    "size": 144,
+    "offset": 6668368,
+    "flags": 3
+   }
+  ],
+  "needed": [
+   "libkernel.so",
+   "libScePad.so",
+   "libSceAudioOut.so",
+   "libSceUserService.so",
+   "libSceGnmDriver.so",
+   "libSceVideoOut.so"
+  ],
+  "symtab_present": true,
+  "symtab_symbols": 18794,
+  "dynsym_symbols": 279,
+  "defined_functions": 13090,
+  "undefined_symbols": 145,
+  "dg_qualified_functions": 4248,
+  "namespace_histogram": [
+   {
+    "namespace": "dg::gameplay",
+    "functions": 1227
+   },
+   {
+    "namespace": "dg::ui",
+    "functions": 534
+   },
+   {
+    "namespace": "dg::save",
+    "functions": 234
+   },
+   {
+    "namespace": "dg::audio",
+    "functions": 230
+   },
+   {
+    "namespace": "dg::video",
+    "functions": 204
+   },
+   {
+    "namespace": "dg::loc_ui",
+    "functions": 171
+   },
+   {
+    "namespace": "dg::render",
+    "functions": 171
+   },
+   {
+    "namespace": "dg::core",
+    "functions": 162
+   },
+   {
+    "namespace": "dg::ps4app",
+    "functions": 160
+   },
+   {
+    "namespace": "dg::assets",
+    "functions": 154
+   },
+   {
+    "namespace": "dg::story",
+    "functions": 135
+   },
+   {
+    "namespace": "dg::persistence",
+    "functions": 128
+   },
+   {
+    "namespace": "dg::runtime",
+    "functions": 126
+   },
+   {
+    "namespace": "dg::input",
+    "functions": 108
+   },
+   {
+    "namespace": "dg::event_runtime",
+    "functions": 102
+   },
+   {
+    "namespace": "dg::platform",
+    "functions": 101
+   },
+   {
+    "namespace": "dg::text",
+    "functions": 94
+   },
+   {
+    "namespace": "dg::bootslice",
+    "functions": 80
+   },
+   {
+    "namespace": "dg::replay",
+    "functions": 59
+   },
+   {
+    "namespace": "dg::avsync",
+    "functions": 42
+   },
+   {
+    "namespace": "dg",
+    "functions": 26
+   }
+  ],
+  "probe_symbols": {
+   "settings_ui": 0,
+   "scoring_ui": 0,
+   "dg::slice": 0,
+   "boot_harness": 0,
+   "host_av": 0,
+   "playthrough": 0,
+   "dg::perf": 0,
+   "PauseMenuController": 0,
+   "SettingsUiController": 0,
+   "SettingsOptions": 0,
+   "recovered_result_composition": 0,
+   "VerticalSlice": 0
+  }
+ },
+ "curated_symbols": [
+  {
+   "category": "bar_fallback",
+   "name": "_ZN2dg8gameplay3bar20fallback_slot_strongEi",
+   "demangled": "dg::gameplay::bar::fallback_slot_strong()",
+   "va": "0x298570",
+   "size": 38,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 81 e7 ff 7f 00 00 f3 0f 2a c7 f3 0f 59 05 3a 56 2c 00 e8 e9",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "bar_fallback",
+   "name": "_ZN2dg8gameplay3bar16fallback_patternERKNSt3__16vectorIiNS2_9allocatorIiEEEE",
+   "demangled": "dg::gameplay::bar::fallback_pattern()",
+   "va": "0x2985a0",
+   "size": 556,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 55 41 54 53 48 83 ec 28 48 8b 1e 4c 8b 76 08",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "fallback_constant",
+   "name": "_ZN2dg8gameplay7scoring9recovered43game_level_victory_coin_multiplier_fallbackEv",
+   "demangled": "dg::gameplay::scoring::recovered::game_level_victory_coin_multiplier_fallback()",
+   "va": "0x2db970",
+   "size": 11,
+   "body_kind": "return_const_2",
+   "bytes_prefix_hex": "55 48 89 e5 b8 02 00 00 00 5d c3",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "hypothesis_flag",
+   "name": "_ZN2dg8gameplay7scoring27cumulative_xp_is_hypothesisERKNS1_12ScoringHooksE",
+   "demangled": "dg::gameplay::scoring::cumulative_xp_is_hypothesis()",
+   "va": "0x2b8b30",
+   "size": 8,
+   "body_kind": "return_false_stub",
+   "bytes_prefix_hex": "55 48 89 e5 31 c0 5d c3",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "hypothesis_formula",
+   "name": "_ZN2dg8gameplay5rules28skill_draw_weight_hypothesisERKNS0_4data13SkillItemDataEi",
+   "demangled": "dg::gameplay::rules::skill_draw_weight_hypothesis()",
+   "va": "0x34c320",
+   "size": 95,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "31 c0 ba 00 00 00 00 85 f6 78 53 80 bf dc 00 00 00 00 74 4a 55 48 89 e5",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_script_runner",
+   "name": "_ZN2dg8gameplay7session18MemoryScriptRunner10run_scriptENSt3__117basic_string_viewIcNS3_11char_traitsIcEEEEbNS3_8functionIFvvEEE",
+   "demangled": "dg::gameplay::session::MemoryScriptRunner::run_script()",
+   "va": "0x257460",
+   "size": 906,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 55 41 54 53 48 83 ec 68 48 83 fa f0 0f 83 16",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_script_runner",
+   "name": "_ZN2dg8gameplay7session18MemoryScriptRunner4pumpEv",
+   "demangled": "dg::gameplay::session::MemoryScriptRunner::pump()",
+   "va": "0x2577f0",
+   "size": 375,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 55 41 54 53 48 83 ec 28 48 8b 5f 28 48 89 5d",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_script_runner",
+   "name": "_ZNK2dg8gameplay7session18MemoryScriptRunner8has_callENSt3__117basic_string_viewIcNS3_11char_traitsIcEEEE",
+   "demangled": "dg::gameplay::session::MemoryScriptRunner::has_call()",
+   "va": "0x257970",
+   "size": 138,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 55 41 54 53 50 48 8b 47 10 4c 8b 67 18 4c 39",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_script_runner",
+   "name": "_ZN2dg8gameplay7session18MemoryScriptRunner7PendingD2Ev",
+   "demangled": "dg::gameplay::session::MemoryScriptRunner::Pending()",
+   "va": "0x272b00",
+   "size": 82,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 53 50 48 89 fb 48 8d 47 20 48 8b 7f 40 48 39 c7 74 16 b8 28",
+   "call_xrefs_heuristic": 1,
+   "caller_samples": [
+    {
+     "va": "0x257460",
+     "name": "_ZN2dg8gameplay7session18MemoryScriptRunner10run_scriptENSt3__117basic_string_viewIcNS3_11char_traitsIcEEEEbNS3_8functionIFvvEEE"
+    }
+   ],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_script_runner",
+   "name": "_ZN2dg8gameplay7session18MemoryScriptRunnerD2Ev",
+   "demangled": "dg::gameplay::session::MemoryScriptRunner()",
+   "va": "0x275000",
+   "size": 344,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 54 53 48 89 fb 4c 8b 77 40 4d 85 f6 74 50 4c",
+   "call_xrefs_heuristic": 3,
+   "caller_samples": [
+    {
+     "va": "0x275160",
+     "name": "_ZN2dg8gameplay7session18MemoryScriptRunnerD0Ev"
+    },
+    {
+     "va": "0x277a50",
+     "name": "_ZNSt3__120__shared_ptr_emplaceIN2dg8gameplay7session18MemoryScriptRunnerENS_9allocatorIS4_EEED2Ev"
+    },
+    {
+     "va": "0x277a80",
+     "name": "_ZNSt3__120__shared_ptr_emplaceIN2dg8gameplay7session18MemoryScriptRunnerENS_9allocatorIS4_EEED0Ev"
+    }
+   ],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_script_runner",
+   "name": "_ZN2dg8gameplay7session18MemoryScriptRunnerD0Ev",
+   "demangled": "dg::gameplay::session::MemoryScriptRunner()",
+   "va": "0x275160",
+   "size": 33,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 53 50 48 89 fb e8 92 fe ff ff be 58 00 00 00 48 89 df 48 83",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session21MemoryProgressService13add_battle_xpEi",
+   "demangled": "dg::gameplay::session::MemoryProgressService::add_battle_xp()",
+   "va": "0x257a00",
+   "size": 310,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 53 48 81 ec f8 03 00 00 48 89 fb 03 77 14 89 77 14 0f b6 7f",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session21MemoryProgressService14achieve_endingEi",
+   "demangled": "dg::gameplay::session::MemoryProgressService::achieve_ending()",
+   "va": "0x257b40",
+   "size": 324,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 55 41 54 53 48 83 ec 18 4c 8b 77 28 48 8b 5f",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session21MemoryProgressService27reset_progress_for_new_gameEv",
+   "demangled": "dg::gameplay::session::MemoryProgressService::reset_progress_for_new_game()",
+   "va": "0x257c90",
+   "size": 26,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 8b 47 10 89 47 0c c7 47 1c 00 00 00 00 c6 47 20 00 ff 47 44",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session21MemoryProgressService30start_new_game_with_difficultyENS0_7scoring10DifficultyE",
+   "demangled": "dg::gameplay::session::MemoryProgressService::start_new_game_with_difficulty()",
+   "va": "0x257cb0",
+   "size": 32,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 40 88 77 24 8b 47 10 89 47 0c c7 47 1c 00 00 00 00 66 c7 47",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session21MemoryProgressService34prepare_normal_continue_from_titleEv",
+   "demangled": "dg::gameplay::session::MemoryProgressService::prepare_normal_continue_from_title()",
+   "va": "0x257cd0",
+   "size": 17,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 c6 47 24 00 c6 47 21 00 ff 47 4c 5d c3",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session25MemoryPresentationService4pushENSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEES9_",
+   "demangled": "dg::gameplay::session::MemoryPresentationService::push()",
+   "va": "0x257cf0",
+   "size": 246,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 53 48 83 ec 38 48 8b 46 10 48 89 45 d0 0f 10 06 0f 29 45 c0",
+   "call_xrefs_heuristic": 10,
+   "caller_samples": [
+    {
+     "va": "0x257df0",
+     "name": "_ZN2dg8gameplay7session25MemoryPresentationService11show_widgetENSt3__117basic_string_viewIcNS3_11char_traitsIcEEEE"
+    },
+    {
+     "va": "0x257f40",
+     "name": "_ZN2dg8gameplay7session25MemoryPresentationService11hide_widgetENSt3__117basic_string_viewIcNS3_11char_traitsIcEEEE"
+    },
+    {
+     "va": "0x258090",
+     "name": "_ZN2dg8gameplay7session25MemoryPresentationService8set_textENSt3__117basic_string_viewIcNS3_11char_traitsIcEEEES7_"
+    },
+    {
+     "va": "0x2583e0",
+     "name": "_ZN2dg8gameplay7session25MemoryPresentationService10play_audioENSt3__117basic_string_viewIcNS3_11char_traitsIcEEEE"
+    },
+    {
+     "va": "0x258520",
+     "name": "_ZN2dg8gameplay7session25MemoryPresentationService13play_sequenceENSt3__117basic_string_viewIcNS3_11char_traitsIcEEEE"
+    }
+   ],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session25MemoryPresentationService11show_widgetENSt3__117basic_string_viewIcNS3_11char_traitsIcEEEE",
+   "demangled": "dg::gameplay::session::MemoryPresentationService::show_widget()",
+   "va": "0x257df0",
+   "size": 327,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 55 41 54 53 48 83 ec 38 c6 45 a8 16 48 b8 73",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session25MemoryPresentationService11hide_widgetENSt3__117basic_string_viewIcNS3_11char_traitsIcEEEE",
+   "demangled": "dg::gameplay::session::MemoryPresentationService::hide_widget()",
+   "va": "0x257f40",
+   "size": 327,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 55 41 54 53 48 83 ec 38 c6 45 a8 16 48 b8 68",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session25MemoryPresentationService8set_textENSt3__117basic_string_viewIcNS3_11char_traitsIcEEEES7_",
+   "demangled": "dg::gameplay::session::MemoryPresentationService::set_text()",
+   "va": "0x258090",
+   "size": 842,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 55 41 54 53 48 81 ec 98 00 00 00 c6 45 90 10",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session25MemoryPresentationService10play_audioENSt3__117basic_string_viewIcNS3_11char_traitsIcEEEE",
+   "demangled": "dg::gameplay::session::MemoryPresentationService::play_audio()",
+   "va": "0x2583e0",
+   "size": 315,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 55 41 54 53 48 83 ec 38 c6 45 a8 0a c7 45 a9",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session25MemoryPresentationService13play_sequenceENSt3__117basic_string_viewIcNS3_11char_traitsIcEEEE",
+   "demangled": "dg::gameplay::session::MemoryPresentationService::play_sequence()",
+   "va": "0x258520",
+   "size": 320,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 55 41 54 53 48 83 ec 38 c6 45 a8 10 48 b8 73",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session25MemoryPresentationService15set_camera_modeENSt3__117basic_string_viewIcNS3_11char_traitsIcEEEE",
+   "demangled": "dg::gameplay::session::MemoryPresentationService::set_camera_mode()",
+   "va": "0x258660",
+   "size": 327,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 55 41 54 53 48 83 ec 38 c6 45 a8 16 48 b8 63",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session25MemoryPresentationService17start_camera_fadeEd",
+   "demangled": "dg::gameplay::session::MemoryPresentationService::start_camera_fade()",
+   "va": "0x2587b0",
+   "size": 658,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 55 41 54 53 48 81 ec 48 01 00 00 f2 0f 11 45",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session25MemoryPresentationService18show_choice_dialogERKNS0_7scoring17ChoiceDialogModelE",
+   "demangled": "dg::gameplay::session::MemoryPresentationService::show_choice_dialog()",
+   "va": "0x258a50",
+   "size": 214,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 53 48 83 ec 38 48 89 fb c6 45 e0 1a 48 b8 63 68 6f 69 63 65",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session25MemoryPresentationService19update_coin_displayEii",
+   "demangled": "dg::gameplay::session::MemoryPresentationService::update_coin_display()",
+   "va": "0x258ee0",
+   "size": 771,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 56 53 48 81 ec b0 00 00 00 41 89 d6 48 89 fb c6 45 c0 18",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session25MemoryPresentationService14set_draw_cardsEi",
+   "demangled": "dg::gameplay::session::MemoryPresentationService::set_draw_cards()",
+   "va": "0x2591f0",
+   "size": 213,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 53 48 83 ec 38 48 89 fb c6 45 e0 14 48 b8 64 72 61 77 5f 63",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZNK2dg8gameplay7session25MemoryPresentationService5countENSt3__117basic_string_viewIcNS3_11char_traitsIcEEEE",
+   "demangled": "dg::gameplay::session::MemoryPresentationService::count()",
+   "va": "0x2592d0",
+   "size": 136,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 55 41 54 53 50 4c 8b 6f 08 4c 8b 67 10 4d 39",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZNK2dg8gameplay7session25MemoryPresentationService3hasENSt3__117basic_string_viewIcNS3_11char_traitsIcEEEES7_",
+   "demangled": "dg::gameplay::session::MemoryPresentationService::has()",
+   "va": "0x259360",
+   "size": 440,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 55 41 54 53 48 83 ec 28 48 89 4d b0 48 89 75",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session26MemoryMapNavigationService29open_level_by_soft_object_ptrENSt3__117basic_string_viewIcNS3_11char_traitsIcEEEEbS7_",
+   "demangled": "dg::gameplay::session::MemoryMapNavigationService::open_level_by_soft_object_ptr()",
+   "va": "0x259520",
+   "size": 501,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 55 41 54 53 48 83 ec 48 48 83 fa f0 0f 83 8b",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session25MemoryPresentationService5EventD2Ev",
+   "demangled": "dg::gameplay::session::MemoryPresentationService::Event()",
+   "va": "0x2731c0",
+   "size": 66,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 53 50 48 89 fb f6 47 18 01 74 11 48 8b 73 18 48 8b 7b 28 48",
+   "call_xrefs_heuristic": 1,
+   "caller_samples": [
+    {
+     "va": "0x257cf0",
+     "name": "_ZN2dg8gameplay7session25MemoryPresentationService4pushENSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEES9_"
+    }
+   ],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session26MemoryMapNavigationService7RequestD2Ev",
+   "demangled": "dg::gameplay::session::MemoryMapNavigationService::Request()",
+   "va": "0x273210",
+   "size": 66,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 53 50 48 89 fb f6 47 20 01 74 11 48 8b 73 20 48 8b 7b 30 48",
+   "call_xrefs_heuristic": 1,
+   "caller_samples": [
+    {
+     "va": "0x259520",
+     "name": "_ZN2dg8gameplay7session26MemoryMapNavigationService29open_level_by_soft_object_ptrENSt3__117basic_string_viewIcNS3_11char_traitsIcEEEEbS7_"
+    }
+   ],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session21MemoryProgressServiceD2Ev",
+   "demangled": "dg::gameplay::session::MemoryProgressService()",
+   "va": "0x275190",
+   "size": 35,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 48 89 f8 48 8b 7f 28 48 85 ff 74 11 48 89 78 30 48 8b 70 38",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session21MemoryProgressServiceD0Ev",
+   "demangled": "dg::gameplay::session::MemoryProgressService()",
+   "va": "0x2751c0",
+   "size": 56,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "48 8b 47 28 48 85 c0 74 25 55 48 89 e5 53 50 48 89 47 30 48 8b 77 38 48",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZNK2dg8gameplay7session21MemoryProgressService6get_lpEv",
+   "demangled": "dg::gameplay::session::MemoryProgressService::get_lp()",
+   "va": "0x275200",
+   "size": 9,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 8b 47 0c 5d c3",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session21MemoryProgressService8add_coinEi",
+   "demangled": "dg::gameplay::session::MemoryProgressService::add_coin()",
+   "va": "0x275210",
+   "size": 9,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 01 77 08 5d c3",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZNK2dg8gameplay7session21MemoryProgressService4coinEv",
+   "demangled": "dg::gameplay::session::MemoryProgressService::coin()",
+   "va": "0x275220",
+   "size": 9,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 8b 47 08 5d c3",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session21MemoryProgressService12mark_fam_wonEv",
+   "demangled": "dg::gameplay::session::MemoryProgressService::mark_fam_won()",
+   "va": "0x275230",
+   "size": 10,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 c6 47 20 01 5d c3",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZNK2dg8gameplay7session21MemoryProgressService7fam_wonEv",
+   "demangled": "dg::gameplay::session::MemoryProgressService::fam_won()",
+   "va": "0x275240",
+   "size": 10,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 0f b6 47 20 5d c3",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZNK2dg8gameplay7session21MemoryProgressService24get_run_alcohol_consumedEv",
+   "demangled": "dg::gameplay::session::MemoryProgressService::get_run_alcohol_consumed()",
+   "va": "0x275250",
+   "size": 9,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 8b 47 1c 5d c3",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZNK2dg8gameplay7session21MemoryProgressService8total_xpEv",
+   "demangled": "dg::gameplay::session::MemoryProgressService::total_xp()",
+   "va": "0x275260",
+   "size": 9,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 8b 47 14 5d c3",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZNK2dg8gameplay7session21MemoryProgressService12player_levelEv",
+   "demangled": "dg::gameplay::session::MemoryProgressService::player_level()",
+   "va": "0x275270",
+   "size": 9,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 8b 47 18 5d c3",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZNK2dg8gameplay7session21MemoryProgressService16achieved_endingsEv",
+   "demangled": "dg::gameplay::session::MemoryProgressService::achieved_endings()",
+   "va": "0x275280",
+   "size": 10,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 48 8d 47 28 5d c3",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session21MemoryProgressService15async_save_dataEv",
+   "demangled": "dg::gameplay::session::MemoryProgressService::async_save_data()",
+   "va": "0x275290",
+   "size": 9,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 ff 47 40 5d c3",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZNK2dg8gameplay7session21MemoryProgressService16b_start_new_gameEv",
+   "demangled": "dg::gameplay::session::MemoryProgressService::b_start_new_game()",
+   "va": "0x2752a0",
+   "size": 10,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 0f b6 47 21 5d c3",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session21MemoryProgressService20set_b_start_new_gameEb",
+   "demangled": "dg::gameplay::session::MemoryProgressService::set_b_start_new_game()",
+   "va": "0x2752b0",
+   "size": 10,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 40 88 77 21 5d c3",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZNK2dg8gameplay7session21MemoryProgressService20does_save_data_existEv",
+   "demangled": "dg::gameplay::session::MemoryProgressService::does_save_data_exist()",
+   "va": "0x2752c0",
+   "size": 10,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 0f b6 47 22 5d c3",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZNK2dg8gameplay7session21MemoryProgressService10difficultyEv",
+   "demangled": "dg::gameplay::session::MemoryProgressService::difficulty()",
+   "va": "0x2752d0",
+   "size": 10,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 0f b6 47 24 5d c3",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZNK2dg8gameplay7session21MemoryProgressService30b_level_advanced_on_this_startEv",
+   "demangled": "dg::gameplay::session::MemoryProgressService::b_level_advanced_on_this_start()",
+   "va": "0x2752e0",
+   "size": 10,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 0f b6 47 23 5d c3",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session21MemoryProgressService34set_b_level_advanced_on_this_startEb",
+   "demangled": "dg::gameplay::session::MemoryProgressService::set_b_level_advanced_on_this_start()",
+   "va": "0x2752f0",
+   "size": 10,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 40 88 77 23 5d c3",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session25MemoryPresentationServiceD2Ev",
+   "demangled": "dg::gameplay::session::MemoryPresentationService()",
+   "va": "0x275300",
+   "size": 164,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 54 53 4c 8b 77 08 4d 85 f6 0f 84 83 00 00 00",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session25MemoryPresentationServiceD0Ev",
+   "demangled": "dg::gameplay::session::MemoryPresentationService()",
+   "va": "0x2753b0",
+   "size": 168,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 54 53 48 89 fb 4c 8b 77 08 4d 85 f6 74 7c 4c",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session26MemoryMapNavigationServiceD2Ev",
+   "demangled": "dg::gameplay::session::MemoryMapNavigationService()",
+   "va": "0x275460",
+   "size": 164,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 54 53 4c 8b 77 08 4d 85 f6 0f 84 83 00 00 00",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session26MemoryMapNavigationServiceD0Ev",
+   "demangled": "dg::gameplay::session::MemoryMapNavigationService()",
+   "va": "0x275510",
+   "size": 168,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 54 53 48 89 fb 4c 8b 77 08 4d 85 f6 74 7c 4c",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session23MemorySearchModeServiceD2Ev",
+   "demangled": "dg::gameplay::session::MemorySearchModeService()",
+   "va": "0x277ee0",
+   "size": 35,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 48 89 f8 48 8b 7f 08 48 85 ff 74 11 48 89 78 10 48 8b 70 18",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session23MemorySearchModeServiceD0Ev",
+   "demangled": "dg::gameplay::session::MemorySearchModeService()",
+   "va": "0x277f10",
+   "size": 56,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "48 8b 47 08 48 85 c0 74 25 55 48 89 e5 53 50 48 89 47 10 48 8b 77 18 48",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session23MemorySearchModeService5startEbb",
+   "demangled": "dg::gameplay::session::MemorySearchModeService::start()",
+   "va": "0x277f50",
+   "size": 313,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 55 41 54 53 48 83 ec 18 48 89 fb 4c 8b 77 10",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session21MemoryGameMenuServiceD0Ev",
+   "demangled": "dg::gameplay::session::MemoryGameMenuService()",
+   "va": "0x278340",
+   "size": 15,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 be 10 00 00 00 5d e9 f1 b8 dc ff",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay7session21MemoryGameMenuService14open_game_menuEv",
+   "demangled": "dg::gameplay::session::MemoryGameMenuService::open_game_menu()",
+   "va": "0x278350",
+   "size": 9,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 ff 47 08 5d c3",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay4boot21MemoryBootAssetSourceC1ERKNSt3__16vectorINS3_12basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEENS8_ISA_EEEE",
+   "demangled": "dg::gameplay::boot::MemoryBootAssetSource()",
+   "va": "0x399750",
+   "size": 367,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 55 41 54 53 48 83 ec 38 48 8d 05 20 09 2b 00",
+   "call_xrefs_heuristic": 1,
+   "caller_samples": [
+    {
+     "va": "0x39b370",
+     "name": "_ZN2dg8gameplay4boot8BootFlowC2ENS1_10BootConfigENS1_11BootOptionsENS1_16BootDependenciesE"
+    }
+   ],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay4boot21MemoryBootAssetSource9add_assetENSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE",
+   "demangled": "dg::gameplay::boot::MemoryBootAssetSource::add_asset()",
+   "va": "0x3998c0",
+   "size": 164,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 54 53 48 83 ec 10 49 89 f7 48 89 fb 4c 8d 77",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay4boot21MemoryBootAssetSource12remove_assetENSt3__117basic_string_viewIcNS3_11char_traitsIcEEEE",
+   "demangled": "dg::gameplay::boot::MemoryBootAssetSource::remove_asset()",
+   "va": "0x399970",
+   "size": 67,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 56 53 48 83 ec 10 49 89 fe 48 89 75 e0 48 89 55 e8 48 8d",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay4boot21MemoryBootAssetSource17set_pending_pollsENSt3__117basic_string_viewIcNS3_11char_traitsIcEEEEi",
+   "demangled": "dg::gameplay::boot::MemoryBootAssetSource::set_pending_polls()",
+   "va": "0x3999c0",
+   "size": 376,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 55 41 54 53 48 83 ec 28 48 83 fa f0 0f 83 32",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay4boot21MemoryBootAssetSource22set_begin_load_failureENSt3__117basic_string_viewIcNS3_11char_traitsIcEEEENS3_12basic_stringIcS6_NS3_9allocatorIcEEEE",
+   "demangled": "dg::gameplay::boot::MemoryBootAssetSource::set_begin_load_failure()",
+   "va": "0x399b40",
+   "size": 425,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 55 41 54 53 48 83 ec 28 48 83 fa f0 0f 83 63",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZNK2dg8gameplay4boot21MemoryBootAssetSource9has_assetENSt3__117basic_string_viewIcNS3_11char_traitsIcEEEE",
+   "demangled": "dg::gameplay::boot::MemoryBootAssetSource::has_asset()",
+   "va": "0x399cf0",
+   "size": 50,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 53 48 83 ec 18 48 89 fb 48 89 75 e8 48 89 55 f0 48 83 c7 08",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay4boot21MemoryBootAssetSource10begin_loadENSt3__117basic_string_viewIcNS3_11char_traitsIcEEEEPNS3_12basic_stringIcS6_NS3_9allocatorIcEEEE",
+   "demangled": "dg::gameplay::boot::MemoryBootAssetSource::begin_load()",
+   "va": "0x399d30",
+   "size": 742,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 55 41 54 53 48 83 ec 58 48 89 cb 49 89 fe 48",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay4boot21MemoryBootAssetSource4pollEd",
+   "demangled": "dg::gameplay::boot::MemoryBootAssetSource::poll()",
+   "va": "0x39a020",
+   "size": 144,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "ff 47 20 48 8b 47 08 48 83 c7 10 48 39 f8 74 7f 55 48 89 e5 eb 12 66 2e",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZNK2dg8gameplay4boot21MemoryBootAssetSource9is_loadedENSt3__117basic_string_viewIcNS3_11char_traitsIcEEEE",
+   "demangled": "dg::gameplay::boot::MemoryBootAssetSource::is_loaded()",
+   "va": "0x39a0b0",
+   "size": 62,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 53 48 83 ec 18 48 89 fb 48 89 75 e8 48 89 55 f0 48 83 c7 08",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZNK2dg8gameplay4boot21MemoryBootAssetSource16begin_load_callsENSt3__117basic_string_viewIcNS3_11char_traitsIcEEEE",
+   "demangled": "dg::gameplay::boot::MemoryBootAssetSource::begin_load_calls()",
+   "va": "0x39a0f0",
+   "size": 61,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 53 48 83 ec 18 48 89 fb 48 89 75 e8 48 89 55 f0 48 83 c7 08",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay4boot19MemoryBootSaveStoreC1ENS1_14BootSystemDataE",
+   "demangled": "dg::gameplay::boot::MemoryBootSaveStore()",
+   "va": "0x39a130",
+   "size": 106,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 48 8d 05 8d ff 2a 00 48 83 c0 10 48 89 07 c6 47 08 00 0f b7",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay4boot19MemoryBootSaveStore10set_statusENS1_14BootSaveStatusENSt3__112basic_stringIcNS4_11char_traitsIcEENS4_9allocatorIcEEEE",
+   "demangled": "dg::gameplay::boot::MemoryBootSaveStore::set_status()",
+   "va": "0x39a1a0",
+   "size": 66,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 56 53 48 89 d3 40 88 77 08 4c 8d 77 38 f6 47 38 01 74 11",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay4boot19MemoryBootSaveStore8set_dataERKNS1_14BootSystemDataE",
+   "demangled": "dg::gameplay::boot::MemoryBootSaveStore::set_data()",
+   "va": "0x39a1f0",
+   "size": 82,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 56 53 49 89 f6 48 89 fb 0f b7 06 66 89 47 10 48 83 c7 18",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay4boot19MemoryBootSaveStore14set_fail_savesEbNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE",
+   "demangled": "dg::gameplay::boot::MemoryBootSaveStore::set_fail_saves()",
+   "va": "0x39a250",
+   "size": 193,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 54 53 48 83 ec 20 48 89 fb 40 88 77 50 44 0f",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay4boot19MemoryBootSaveStore4loadEv",
+   "demangled": "dg::gameplay::boot::MemoryBootSaveStore::load()",
+   "va": "0x39a320",
+   "size": 128,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 56 53 49 89 f6 ff 46 70 48 89 fb 66 c7 47 08 00 00 0f 57",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay4boot19MemoryBootSaveStore4saveERKNS1_14BootSystemDataEPNSt3__112basic_stringIcNS6_11char_traitsIcEENS6_9allocatorIcEEEE",
+   "demangled": "dg::gameplay::boot::MemoryBootSaveStore::save()",
+   "va": "0x39a3a0",
+   "size": 135,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 53 50 49 89 fe ff 47 74 0f b6 5f 50 80 fb 01 75",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay4boot21MemoryBootAssetSourceD2Ev",
+   "demangled": "dg::gameplay::boot::MemoryBootAssetSource()",
+   "va": "0x3a2990",
+   "size": 18,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 48 8b 77 10 48 83 c7 08 5d e9 ee 01 00 00",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay4boot21MemoryBootAssetSourceD0Ev",
+   "demangled": "dg::gameplay::boot::MemoryBootAssetSource()",
+   "va": "0x3a29b0",
+   "size": 41,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 53 50 48 89 fb 48 83 c7 08 48 8b 73 10 e8 ca 01 00 00 be 28",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay4boot19MemoryBootSaveStoreD2Ev",
+   "demangled": "dg::gameplay::boot::MemoryBootSaveStore()",
+   "va": "0x3a29e0",
+   "size": 103,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 53 50 48 89 fb f6 47 58 01 75 13 f6 43 38 01 75 24 f6 43 18",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "memory_services",
+   "name": "_ZN2dg8gameplay4boot19MemoryBootSaveStoreD0Ev",
+   "demangled": "dg::gameplay::boot::MemoryBootSaveStore()",
+   "va": "0x3a2a50",
+   "size": 111,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 53 50 48 89 fb f6 47 58 01 75 30 f6 43 38 01 75 41 f6 43 18",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "mock_provider",
+   "name": "_ZNK2dg13event_runtime21MockConditionProvider8evaluateERKNS0_14ConditionQueryE",
+   "demangled": "dg::event_runtime::MockConditionProvider::evaluate()",
+   "va": "0x28ea20",
+   "size": 318,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 55 41 54 53 48 83 ec 18 4c 8b 76 08 49 83 fe",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "mock_provider",
+   "name": "_ZN2dg13event_runtime21MockConditionProviderD2Ev",
+   "demangled": "dg::event_runtime::MockConditionProvider()",
+   "va": "0x290430",
+   "size": 160,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 53 50 48 89 fb 4c 8b 77 38 4d 85 f6 74 51 4c 8b",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "mock_provider",
+   "name": "_ZN2dg13event_runtime21MockConditionProviderD0Ev",
+   "demangled": "dg::event_runtime::MockConditionProvider()",
+   "va": "0x2904d0",
+   "size": 162,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 53 50 48 89 fb 4c 8b 77 38 4d 85 f6 74 51 4c 8b",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "mock_provider",
+   "name": "_ZNK2dg13event_runtime21MockConditionProvider4nameEv",
+   "demangled": "dg::event_runtime::MockConditionProvider::name()",
+   "va": "0x290580",
+   "size": 25,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 48 89 f8 f6 47 08 01 74 06 48 8b 40 18 5d c3 48 83 c0 09 5d",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "synthetic_boot_media",
+   "name": "_ZN2dg8gameplay4boot24SyntheticBootMediaPlayerC1Ed",
+   "demangled": "dg::gameplay::boot::SyntheticBootMediaPlayer()",
+   "va": "0x39a430",
+   "size": 70,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 48 8d 05 bd fc 2a 00 48 83 c0 10 48 89 07 66 c7 47 08 00 00",
+   "call_xrefs_heuristic": 1,
+   "caller_samples": [
+    {
+     "va": "0x39b370",
+     "name": "_ZN2dg8gameplay4boot8BootFlowC2ENS1_10BootConfigENS1_11BootOptionsENS1_16BootDependenciesE"
+    }
+   ],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "synthetic_boot_media",
+   "name": "_ZN2dg8gameplay4boot24SyntheticBootMediaPlayer11set_failureEbNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE",
+   "demangled": "dg::gameplay::boot::SyntheticBootMediaPlayer::set_failure()",
+   "va": "0x39a480",
+   "size": 146,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 56 53 40 88 77 08 0f b6 0a f6 c1 01 74 44 48 8b 4a 08 48",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "synthetic_boot_media",
+   "name": "_ZN2dg8gameplay4boot24SyntheticBootMediaPlayer21set_duration_overrideEd",
+   "demangled": "dg::gameplay::boot::SyntheticBootMediaPlayer::set_duration_override()",
+   "va": "0x39a520",
+   "size": 19,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 66 0f 57 c9 f2 0f 5f c1 f2 0f 11 47 28 5d c3",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "synthetic_boot_media",
+   "name": "_ZN2dg8gameplay4boot24SyntheticBootMediaPlayer14fail_next_playENSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE",
+   "demangled": "dg::gameplay::boot::SyntheticBootMediaPlayer::fail_next_play()",
+   "va": "0x39a540",
+   "size": 149,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 56 53 c6 47 09 01 0f b6 0e f6 c1 01 74 47 48 8b 4e 08 48",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "synthetic_boot_media",
+   "name": "_ZN2dg8gameplay4boot24SyntheticBootMediaPlayer4playENSt3__117basic_string_viewIcNS3_11char_traitsIcEEEEdPNS3_12basic_stringIcS6_NS3_9allocatorIcEEEE",
+   "demangled": "dg::gameplay::boot::SyntheticBootMediaPlayer::play()",
+   "va": "0x39a5e0",
+   "size": 639,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 54 53 48 83 ec 30 49 89 ce 48 89 fb ff 47 60",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "synthetic_boot_media",
+   "name": "_ZN2dg8gameplay4boot24SyntheticBootMediaPlayer6updateEdPNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE",
+   "demangled": "dg::gameplay::boot::SyntheticBootMediaPlayer::update()",
+   "va": "0x39a860",
+   "size": 426,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 56 53 48 83 ec 20 48 89 fb 80 7f 08 01 75 3b 49 89 f6 c6",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "synthetic_boot_media",
+   "name": "_ZN2dg8gameplay4boot24SyntheticBootMediaPlayer4stopEv",
+   "demangled": "dg::gameplay::boot::SyntheticBootMediaPlayer::stop()",
+   "va": "0x39aa10",
+   "size": 21,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 ff 47 64 c6 47 40 00 48 c7 47 38 00 00 00 00 5d c3",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "synthetic_boot_media",
+   "name": "_ZN2dg8gameplay4boot24SyntheticBootMediaPlayerD2Ev",
+   "demangled": "dg::gameplay::boot::SyntheticBootMediaPlayer()",
+   "va": "0x3a2ac0",
+   "size": 68,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 53 50 48 89 fb f6 47 48 01 74 11 48 8b 73 48 48 8b 7b 58 48",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "synthetic_boot_media",
+   "name": "_ZN2dg8gameplay4boot24SyntheticBootMediaPlayerD0Ev",
+   "demangled": "dg::gameplay::boot::SyntheticBootMediaPlayer()",
+   "va": "0x3a2b10",
+   "size": 74,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 53 50 48 89 fb f6 47 48 01 74 11 48 8b 73 48 48 8b 7b 58 48",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 1,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "synthetic_ui_builder",
+   "name": "_ZN2dg2ui22build_synthetic_screenERKNS0_9JsonValueEPNS0_11ScreenModelEPNSt3__112basic_stringIcNS6_11char_traitsIcEENS6_9allocatorIcEEEE",
+   "demangled": "dg::ui::build_synthetic_screen()",
+   "va": "0x1e3450",
+   "size": 2814,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 55 41 54 53 48 81 ec a8 01 00 00 49 89 d6 48",
+   "call_xrefs_heuristic": 1,
+   "caller_samples": [
+    {
+     "va": "0x1e3f50",
+     "name": "_ZN2dg2ui21load_synthetic_screenERKNSt3__112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEPNS0_11ScreenModelEPS7_"
+    }
+   ],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "synthetic_ui_builder",
+   "name": "_ZN2dg2ui12_GLOBAL__N_116SyntheticBuilder10build_nodeERKNS0_9JsonValueEiRKNSt3__112basic_stringIcNS6_11char_traitsIcEENS6_9allocatorIcEEEENS0_10WidgetKindEib",
+   "demangled": "dg::ui::_GLOBAL__N_1::SyntheticBuilder::build_node()",
+   "va": "0x1e4270",
+   "size": 14725,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 55 41 54 53 48 81 ec 98 07 00 00 44 89 85 e8",
+   "call_xrefs_heuristic": 2,
+   "caller_samples": [
+    {
+     "va": "0x1e3450",
+     "name": "_ZN2dg2ui22build_synthetic_screenERKNS0_9JsonValueEPNS0_11ScreenModelEPNSt3__112basic_stringIcNS6_11char_traitsIcEENS6_9allocatorIcEEEE"
+    },
+    {
+     "va": "0x1e4270",
+     "name": "_ZN2dg2ui12_GLOBAL__N_116SyntheticBuilder10build_nodeERKNS0_9JsonValueEiRKNSt3__112basic_stringIcNS6_11char_traitsIcEENS6_9allocatorIcEEEENS0_10WidgetKindEib"
+    }
+   ],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "video_backend_disabled",
+   "name": "_ZN2dg5video32queryPs4VideoBackendAvailabilityEv",
+   "demangled": "dg::video::queryPs4VideoBackendAvailability()",
+   "va": "0x4b7a20",
+   "size": 186,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 56 53 48 89 fb 4c 8d 77 08 c7 07 00 00 00 00 0f 57 c0 0f",
+   "call_xrefs_heuristic": 2,
+   "caller_samples": [
+    {
+     "va": "0x4b7ae0",
+     "name": "_ZN2dg5video24createPs4VideoDecodeHookEv"
+    },
+    {
+     "va": "0x4b7c40",
+     "name": "_ZN2dg5video24createPs4VideoDecodeHookENS0_16Ps4DecodeBackendEb"
+    }
+   ],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "video_backend_disabled",
+   "name": "_ZN2dg5video24createPs4VideoDecodeHookEv",
+   "demangled": "dg::video::createPs4VideoDecodeHook()",
+   "va": "0x4b7ae0",
+   "size": 345,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 56 53 48 81 ec 90 00 00 00 48 89 fb 4c 8d b5 68 ff ff ff",
+   "call_xrefs_heuristic": 1,
+   "caller_samples": [
+    {
+     "va": "0x3d7070",
+     "name": "_ZN2dg7runtime12VideoService12createSourceERKNS0_17PreparedMovieInfoERKNS0_17ResolvedMoviePathEPNSt3__112basic_stringIcNS8_11char_traitsIcEENS8_9allocatorIcEEEE"
+    }
+   ],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "video_backend_disabled",
+   "name": "_ZN2dg5video24createPs4VideoDecodeHookENS0_16Ps4DecodeBackendEb",
+   "demangled": "dg::video::createPs4VideoDecodeHook()",
+   "va": "0x4b7c40",
+   "size": 784,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 54 53 48 81 ec b0 00 00 00 41 89 d6 41 89 f7",
+   "call_xrefs_heuristic": 0,
+   "caller_samples": [],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "video_backend_disabled",
+   "name": "_ZN2dg5video27Ps4VideoBackendAvailabilityD2Ev",
+   "demangled": "dg::video::Ps4VideoBackendAvailability()",
+   "va": "0x4b8d60",
+   "size": 132,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 53 50 48 89 fb f6 47 50 01 75 19 f6 43 38 01 75 2a f6 43 20",
+   "call_xrefs_heuristic": 6,
+   "caller_samples": [
+    {
+     "va": "0x4b7a20",
+     "name": "_ZN2dg5video32queryPs4VideoBackendAvailabilityEv"
+    },
+    {
+     "va": "0x4b7ae0",
+     "name": "_ZN2dg5video24createPs4VideoDecodeHookEv"
+    },
+    {
+     "va": "0x4b7ae0",
+     "name": "_ZN2dg5video24createPs4VideoDecodeHookEv"
+    },
+    {
+     "va": "0x4b7c40",
+     "name": "_ZN2dg5video24createPs4VideoDecodeHookENS0_16Ps4DecodeBackendEb"
+    },
+    {
+     "va": "0x4b7c40",
+     "name": "_ZN2dg5video24createPs4VideoDecodeHookENS0_16Ps4DecodeBackendEb"
+    }
+   ],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "video_backend_disabled",
+   "name": "_ZN2dg5video21ps4FfmpegHookCompiledEv",
+   "demangled": "dg::video::ps4FfmpegHookCompiled()",
+   "va": "0x4b8df0",
+   "size": 8,
+   "body_kind": "return_false_stub",
+   "bytes_prefix_hex": "55 48 89 e5 31 c0 5d c3",
+   "call_xrefs_heuristic": 1,
+   "caller_samples": [
+    {
+     "va": "0x4b7a20",
+     "name": "_ZN2dg5video32queryPs4VideoBackendAvailabilityEv"
+    }
+   ],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "video_backend_disabled",
+   "name": "_ZN2dg5video25createPs4FfmpegDecodeHookEv",
+   "demangled": "dg::video::createPs4FfmpegDecodeHook()",
+   "va": "0x4b8e00",
+   "size": 16,
+   "body_kind": "write_null_out_param_stub",
+   "bytes_prefix_hex": "55 48 89 e5 48 89 f8 48 c7 07 00 00 00 00 5d c3",
+   "call_xrefs_heuristic": 2,
+   "caller_samples": [
+    {
+     "va": "0x4b7ae0",
+     "name": "_ZN2dg5video24createPs4VideoDecodeHookEv"
+    },
+    {
+     "va": "0x4b7c40",
+     "name": "_ZN2dg5video24createPs4VideoDecodeHookENS0_16Ps4DecodeBackendEb"
+    }
+   ],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "video_backend_disabled",
+   "name": "_ZN2dg5video23ps4OpenH264HookCompiledEv",
+   "demangled": "dg::video::ps4OpenH264HookCompiled()",
+   "va": "0x4b8e10",
+   "size": 8,
+   "body_kind": "return_false_stub",
+   "bytes_prefix_hex": "55 48 89 e5 31 c0 5d c3",
+   "call_xrefs_heuristic": 1,
+   "caller_samples": [
+    {
+     "va": "0x4b7a20",
+     "name": "_ZN2dg5video32queryPs4VideoBackendAvailabilityEv"
+    }
+   ],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "video_backend_disabled",
+   "name": "_ZN2dg5video27createPs4OpenH264DecodeHookEv",
+   "demangled": "dg::video::createPs4OpenH264DecodeHook()",
+   "va": "0x4b8e20",
+   "size": 16,
+   "body_kind": "write_null_out_param_stub",
+   "bytes_prefix_hex": "55 48 89 e5 48 89 f8 48 c7 07 00 00 00 00 5d c3",
+   "call_xrefs_heuristic": 2,
+   "caller_samples": [
+    {
+     "va": "0x4b7ae0",
+     "name": "_ZN2dg5video24createPs4VideoDecodeHookEv"
+    },
+    {
+     "va": "0x4b7c40",
+     "name": "_ZN2dg5video24createPs4VideoDecodeHookENS0_16Ps4DecodeBackendEb"
+    }
+   ],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  },
+  {
+   "category": "video_backend_disabled",
+   "name": "_ZN2dg5video22selectPs4DecodeBackendENS0_16Ps4DecodeBackendERKNS0_27Ps4VideoBackendAvailabilityEb",
+   "demangled": "dg::video::selectPs4DecodeBackend()",
+   "va": "0x4b9c20",
+   "size": 2584,
+   "body_kind": "nontrivial",
+   "bytes_prefix_hex": "55 48 89 e5 41 57 41 56 41 55 41 54 53 48 83 ec 68 48 89 fb c7 45 a0 00",
+   "call_xrefs_heuristic": 2,
+   "caller_samples": [
+    {
+     "va": "0x4b7ae0",
+     "name": "_ZN2dg5video24createPs4VideoDecodeHookEv"
+    },
+    {
+     "va": "0x4b7c40",
+     "name": "_ZN2dg5video24createPs4VideoDecodeHookENS0_16Ps4DecodeBackendEb"
+    }
+   ],
+   "reloc_pointer_refs": 0,
+   "raw_pointer_occurrences": 0,
+   "rip_refs": 0
+  }
+ ],
+ "pattern_scan": {
+  "all_defined_functions_by_kind": {
+   "empty_ret": 107,
+   "nontrivial": 12765,
+   "return_const_2": 1,
+   "return_const_other": 107,
+   "return_false_stub": 104,
+   "write_null_out_param_stub": 3
+  },
+  "dg_trivial_stub_candidates": {
+   "return_const_2": [
+    {
+     "va": "0x2db970",
+     "size": 11,
+     "name": "_ZN2dg8gameplay7scoring9recovered43game_level_victory_coin_multiplier_fallbackEv",
+     "demangled": "dg::gameplay::scoring::recovered::game_level_victory_coin_multiplier_fallback()"
+    }
+   ],
+   "return_false_stub": [
+    {
+     "va": "0x25f7d0",
+     "size": 8,
+     "name": "_ZN2dg8gameplay7session12_GLOBAL__N_116SessionStateBase17handle_game_eventERNS_4core12StateMachineERKNS4_5EventE",
+     "demangled": "dg::gameplay::session::_GLOBAL__N_1::SessionStateBase::handle_game_event()"
+    },
+    {
+     "va": "0x271200",
+     "size": 8,
+     "name": "_ZNSt3__110__function6__funcIZN2dg8gameplay7session24default_session_policiesEvE3$_0NS_9allocatorIS5_EEFbRKNS4_14SessionContextEEEclESA_",
+     "demangled": "std::__1::__function::__func()"
+    },
+    {
+     "va": "0x2714d0",
+     "size": 8,
+     "name": "_ZNSt3__110__function6__funcIZN2dg8gameplay7session24default_session_policiesEvE3$_4NS_9allocatorIS5_EEFbRKNS4_14SessionContextEEEclESA_",
+     "demangled": "std::__1::__function::__func()"
+    },
+    {
+     "va": "0x2b8b30",
+     "size": 8,
+     "name": "_ZN2dg8gameplay7scoring27cumulative_xp_is_hypothesisERKNS1_12ScoringHooksE",
+     "demangled": "dg::gameplay::scoring::cumulative_xp_is_hypothesis()"
+    },
+    {
+     "va": "0x31df70",
+     "size": 8,
+     "name": "_ZN2dg8gameplay6search32native_propertyless_bool_defaultEv",
+     "demangled": "dg::gameplay::search::native_propertyless_bool_default()"
+    },
+    {
+     "va": "0x3a2b80",
+     "size": 8,
+     "name": "_ZN2dg4core5State12handle_eventERNS0_12StateMachineERKNS0_5EventE",
+     "demangled": "dg::core::State::handle_event()"
+    },
+    {
+     "va": "0x451070",
+     "size": 8,
+     "name": "_ZNK2dg6render12_GLOBAL__N_111NullBackend4kindEv",
+     "demangled": "dg::render::_GLOBAL__N_1::NullBackend::kind()"
+    },
+    {
+     "va": "0x47e0e0",
+     "size": 8,
+     "name": "_ZN2dg6assets9AssetPack22built_with_system_zlibEv",
+     "demangled": "dg::assets::AssetPack::built_with_system_zlib()"
+    },
+    {
+     "va": "0x4b7280",
+     "size": 8,
+     "name": "_ZNK2dg5video11VideoSource21isHardwareAcceleratedEv",
+     "demangled": "dg::video::VideoSource::isHardwareAccelerated()"
+    },
+    {
+     "va": "0x4b8d30",
+     "size": 8,
+     "name": "_ZNK2dg5video12_GLOBAL__N_123Ps4UnresolvedDecodeHook6isOpenEv",
+     "demangled": "dg::video::_GLOBAL__N_1::Ps4UnresolvedDecodeHook::isOpen()"
+    },
+    {
+     "va": "0x4b8df0",
+     "size": 8,
+     "name": "_ZN2dg5video21ps4FfmpegHookCompiledEv",
+     "demangled": "dg::video::ps4FfmpegHookCompiled()"
+    },
+    {
+     "va": "0x4b8e10",
+     "size": 8,
+     "name": "_ZN2dg5video23ps4OpenH264HookCompiledEv",
+     "demangled": "dg::video::ps4OpenH264HookCompiled()"
+    }
+   ],
+   "write_null_out_param_stub": [
+    {
+     "va": "0x468470",
+     "size": 16,
+     "name": "_ZN2dg6render22createPs4VulkanBackendEv",
+     "demangled": "dg::render::createPs4VulkanBackend()"
+    },
+    {
+     "va": "0x4b8e00",
+     "size": 16,
+     "name": "_ZN2dg5video25createPs4FfmpegDecodeHookEv",
+     "demangled": "dg::video::createPs4FfmpegDecodeHook()"
+    },
+    {
+     "va": "0x4b8e20",
+     "size": 16,
+     "name": "_ZN2dg5video27createPs4OpenH264DecodeHookEv",
+     "demangled": "dg::video::createPs4OpenH264DecodeHook()"
+    }
+   ]
+  },
+  "dg_trivial_stub_counts": {
+   "return_const_2": 1,
+   "return_false_stub": 12,
+   "write_null_out_param_stub": 3
+  }
+ },
+ "marker_strings": {
+  "admission_strings_by_group": {
+   "bar": [
+    {
+     "va": "0x507216",
+     "text": "TransformRuleDef is typed (0010->0030 rate30, 0010->0040 rate100, both bRequireTargetUnlocked) but the RNG roll protocol, whether transforms can chain, and how target drinks 0030/0040 become 'unlocked' (initial unlocked set is only {0010,0020} and key items only unlock 0120) are not traced.",
+     "functions": [
+      "_ZN2dg8gameplay3bar20unresolved_mechanicsEv"
+     ]
+    },
+    {
+     "va": "0x50da5a",
+     "text": "HandCountDrawDecay=0.7 on 0002/0003 is typed, but the exact formula (per copy, per hand size, rounding), pool weighting, and Doping's 'for each glass you have drunk' scope (total turn glasses vs round glasses) are not traced.",
+     "functions": [
+      "_ZN2dg8gameplay3bar20unresolved_mechanicsEv"
+     ]
+    },
+    {
+     "va": "0x520aaf",
+     "text": "Proven: FillRankRequiredAlcohol 0x144dcfc10 (Fixed/OffsetFromAlcoholMax/percentage, clamp>=0, prefix max), GetEffectiveTrickRank 0x144dce5f0, GetEffectiveTrickRequiredAlcohol 0x144dce860, GetRankRequirementOffset 0x144dce9d0. Remaining: who writes SoulSubsystem+0x2bc (rule 0009 +20 hypothesis), runt",
+     "functions": [
+      "_ZN2dg8gameplay3bar20unresolved_mechanicsEv"
+     ]
+    },
+    {
+     "va": "0x535a6d",
+     "text": "Buff/debuff cards are typed bAutoRemove=true, AutoRemoveRemainTurn=2, localized 'disappears after two turns', but whether the tick happens at turn end before/after the next draw or when the Fam rule changes is not traced.",
+     "functions": [
+      "_ZN2dg8gameplay3bar20unresolved_mechanicsEv"
+     ]
+    },
+    {
+     "va": "0x542ddb",
+     "text": "Exposed as typed MainRuleDef scalars and catalog entries; no invented runtime is implemented. Disabled rules are rejected by fam_rule_eligible.",
+     "functions": [
+      "_ZN2dg8gameplay3bar20unresolved_mechanicsEv"
+     ]
+    },
+    {
+     "va": "0x54768b",
+     "text": "The pattern counts (StrongDrinkCount/WeakDrinkCount) are typed, but sampling with vs without replacement, weighting by BottleOption weight, and slot ordering in the 3-glass deck are unverified.",
+     "functions": [
+      "_ZN2dg8gameplay3bar20unresolved_mechanicsEv"
+     ]
+    },
+    {
+     "va": "0x54dd4e",
+     "text": "describe_fam_rule exposes chaos_trick/hangover/blind_shuffle flags and a caller can implement hand rewrites using draw_random_skill; no invented random hand rewrite is performed by this module.",
+     "functions": [
+      "_ZN2dg8gameplay3bar20unresolved_mechanicsEv"
+     ]
+    }
+   ],
+   "scoring": [
+    {
+     "va": "0x5077ab",
+     "text": "Gauge audio bytecode order and delegates recovered; live playback order capture pending.",
+     "functions": [
+      "_ZN2dg8gameplay7scoring20unresolved_mechanicsEv"
+     ]
+    },
+    {
+     "va": "0x511699",
+     "text": "AddCoin/SetCoin helper, event scripts and AddCoinBattleWin_C bytecode recovered; BustPlayer K2 branches and live draw/lose capture pending.",
+     "functions": [
+      "_ZN2dg8gameplay7scoring20unresolved_mechanicsEv"
+     ]
+    },
+    {
+     "va": "0x52e629",
+     "text": "Predicate and widget Tick/slide/fade are recovered; live overkill win overlay visibility/timeline capture pending.",
+     "functions": [
+      "_ZN2dg8gameplay7scoring20unresolved_mechanicsEv"
+     ]
+    },
+    {
+     "va": "0x530d6e",
+     "text": "Retry text resolver, IsLevelUpOnly byte +0x328, retry options and growth setup recovered; ShowGrowthScreenLeftOnly body and option-byte writers pending.",
+     "functions": [
+      "_ZN2dg8gameplay7scoring20unresolved_mechanicsEv"
+     ]
+    },
+    {
+     "va": "0x53364c",
+     "text": "Core DA_MainGameRule ctor defaults and 7 HardModifiers 1.0f defaults recovered; remaining property values and live CDO dump pending.",
+     "functions": [
+      "_ZN2dg8gameplay7scoring20unresolved_mechanicsEv"
+     ]
+    },
+    {
+     "va": "0x538569",
+     "text": "Thresholds, effective rank, required alcohol and skill-map ops recovered; RankAdjustmentHelper soul writer and percent branch pending.",
+     "functions": [
+      "_ZN2dg8gameplay7scoring20unresolved_mechanicsEv"
+     ]
+    },
+    {
+     "va": "0x552c0d",
+     "text": "PlayRate = CountUpLength * EndTime / AlcoholUpdateEffectDuration recovered with default 1.0; duration value source pending.",
+     "functions": [
+      "_ZN2dg8gameplay7scoring20unresolved_mechanicsEv"
+     ]
+    }
+   ],
+   "search": [
+    {
+     "va": "0x508a0c",
+     "text": "C++ search module implements serialized EventScript flows plus data-driven availability; script-less actors dispatch to BlueprintOnly with InteractBlueprintUnhandled (no invented script); p06 oracle carries bp_reward_interaction decision tables.",
+     "functions": [
+      "_ZN2dg8gameplay6search20unresolved_mechanicsEv"
+     ]
+    },
+    {
+     "va": "0x52c5a1",
+     "text": "Residual C10: ignore flag bits +0x170 & 4 are inferred and the full collision-channel fallback matrix/world actor transforms are not emulated.",
+     "functions": [
+      "_ZN2dg8gameplay6search20unresolved_mechanicsEv"
+     ]
+    },
+    {
+     "va": "0x5590c0",
+     "text": "Every execution follows the script literal (+50) unless hooks rabbit_reward_allowed denies; memo default false via hook rabbit_has_memo (host supplies the runtime entry lookup); no consumed flag is invented.",
+     "functions": [
+      "_ZN2dg8gameplay6search20unresolved_mechanicsEv"
+     ]
+    },
+    {
+     "va": "0x55932e",
+     "text": "execute_interaction keeps script-less reward actors as BlueprintOnly with InteractBlueprintUnhandled (no dedicated DA script exists; no script body is invented); WallMirror/ToiletMirror fixed-spot offers come from soul FixedSpotCandidates; p06 oracle covers reward_effect_decision vectors.",
+     "functions": [
+      "_ZN2dg8gameplay6search20unresolved_mechanicsEv"
+     ]
+    }
+   ]
+  },
+  "admission_string_counts": {
+   "bar": 7,
+   "scoring": 7,
+   "search": 4
+  },
+  "video_backend_strings": [
+   {
+    "va": "0x52d30f",
+    "text": "FFmpeg software decode hook is not compiled in this build (FFmpeg development files were not found at configure time)",
+    "functions": [
+     "_ZN2dg5video32queryPs4VideoBackendAvailabilityEv"
+    ]
+   },
+   {
+    "va": "0x548a56",
+    "text": "no PS4 decode backend available: no software decoder (FFmpeg or OpenH264) is built and hardware-videodec2 is not enabled",
+    "functions": [
+     "_ZN2dg5video22selectPs4DecodeBackendENS0_16Ps4DecodeBackendERKNS0_27Ps4VideoBackendAvailabilityEb"
+    ]
+   },
+   {
+    "va": "0x548acf",
+    "text": "hardware-videodec2 not enabled and software fallback was disabled by the caller",
+    "functions": [
+     "_ZN2dg5video22selectPs4DecodeBackendENS0_16Ps4DecodeBackendERKNS0_27Ps4VideoBackendAvailabilityEb"
+    ]
+   },
+   {
+    "va": "0x54aca4",
+    "text": "DG_VIDEO_ENABLE_OPENH264=OFF: OpenH264 software decode hook not compiled in this build",
+    "functions": [
+     "_ZN2dg5video32queryPs4VideoBackendAvailabilityEv"
+    ]
+   },
+   {
+    "va": "0x55a1b3",
+    "text": "hardware-videodec2 not enabled and software-ffmpeg is not available",
+    "functions": [
+     "_ZN2dg5video22selectPs4DecodeBackendENS0_16Ps4DecodeBackendERKNS0_27Ps4VideoBackendAvailabilityEb"
+    ]
+   }
+  ],
+  "render_limitation_strings": [
+   {
+    "va": "0x509250",
+    "text": "ps4 gnm capture is not implemented: the R8G8B8A8_SRGB render targets are tiled and require sceGpa detiling (or GPU copy to linear memory) before CPU readback",
+    "functions": [
+     "_ZNK2dg6render12_GLOBAL__N_116Ps4GnmDeviceImpl12captureFrameERNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE"
+    ]
+   },
+   {
+    "va": "0x53664b",
+    "text": "ps4 gnm device: msaa_samples must be 1 (MSAA render targets are not implemented)",
+    "functions": [
+     "_ZN2dg6render12_GLOBAL__N_116Ps4GnmDeviceImpl10initializeERKNS0_15GnmDeviceConfigEPNSt3__112basic_stringIcNS6_11char_traitsIcEENS6_9allocatorIcEEEE"
+    ]
+   }
+  ],
+  "synthetic_or_mock_strings": [
+   {
+    "va": "0x506439",
+    "text": "unknown synthetic widget type \"",
+    "functions": [
+     "_ZN2dg2ui12_GLOBAL__N_116SyntheticBuilder10build_nodeERKNS0_9JsonValueEiRKNSt3__112basic_stringIcNS6_11char_traitsIcEENS6_9allocatorIcEEEENS0_10WidgetKindEib"
+    ]
+   },
+   {
+    "va": "0x531847",
+    "text": "synthetic media failure",
+    "functions": [
+     "_ZN2dg8gameplay4boot24SyntheticBootMediaPlayer11set_failureEbNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE",
+     "_ZN2dg8gameplay4boot24SyntheticBootMediaPlayer14fail_next_playENSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE"
+    ]
+   }
+  ],
+  "synthetic_other_string_ref_count": 62,
+  "benign_placeholder_formatting_strings": 10
+ },
+ "string_coverage": {
+  "exe_loaded_ascii_strings": 97621,
+  "exe_unique_ascii_strings": 95347,
+  "elf_loaded_ascii_strings": 10419,
+  "elf_unique_ascii_strings": 10377,
+  "shared_exact_ascii_strings": 623,
+  "shared_ascii_ratio_of_elf": 0.06,
+  "shared_casefold_unique_count": 799,
+  "exe_loaded_utf16_strings": 80808,
+  "exe_unique_utf16_strings": 80267,
+  "elf_loaded_utf16_strings": 2,
+  "shared_exact_utf16_strings": 1,
+  "shared_ascii_sample_top40": [
+   {
+    "len": 200,
+    "text": "00010203040506070809101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899"
+   },
+   {
+    "len": 54,
+    "text": "EBCS_SearchModeInteractPointID::ToiletPaintingDoorSide"
+   },
+   {
+    "len": 51,
+    "text": "EBCS_SearchModeInteractPointID::RabbitUnderFamTable"
+   },
+   {
+    "len": 50,
+    "text": "EBCS_RankRequiredAlcoholMode::OffsetFromAlcoholMax"
+   },
+   {
+    "len": 50,
+    "text": "EBCS_SearchModeInteractPointID::RabbitFamRoomChair"
+   },
+   {
+    "len": 49,
+    "text": "EBCS_SearchModeInteractPointID::FamRoomDoorInside"
+   },
+   {
+    "len": 49,
+    "text": "EBCS_SearchModeInteractPointID::RabbitFamRoomSide"
+   },
+   {
+    "len": 49,
+    "text": "EBCS_SearchModeInteractPointID::RabbitTreasureBox"
+   },
+   {
+    "len": 48,
+    "text": "EBCS_SearchModeInteractPointID::FamRoomDocuments"
+   },
+   {
+    "len": 48,
+    "text": "EBCS_SearchModeInteractPointID::RabbitArmorStool"
+   },
+   {
+    "len": 47,
+    "text": "EBCS_SearchModeInteractPointID::FamRoomPainting"
+   },
+   {
+    "len": 46,
+    "text": "EBCS_SearchModeInteractPointID::RabbitBarTable"
+   },
+   {
+    "len": 46,
+    "text": "EBCS_SearchModeInteractPointID::SpecialPoint00"
+   },
+   {
+    "len": 46,
+    "text": "EBCS_SearchModeInteractPointID::ToiletPainting"
+   },
+   {
+    "len": 45,
+    "text": "EBCS_SearchModeInteractPointID::GramophoneBox"
+   },
+   {
+    "len": 45,
+    "text": "EBCS_SearchModeInteractPointID::KeyItemSpot00"
+   },
+   {
+    "len": 45,
+    "text": "EBCS_SearchModeInteractPointID::KeyItemSpot01"
+   },
+   {
+    "len": 45,
+    "text": "EBCS_SearchModeInteractPointID::PaintingRight"
+   },
+   {
+    "len": 44,
+    "text": "EBCS_DrinkTransformSourceType::SpecificDrink"
+   },
+   {
+    "len": 44,
+    "text": "EBCS_SearchModeInteractPointID::BackRoomDoor"
+   },
+   {
+    "len": 44,
+    "text": "EBCS_SearchModeInteractPointID::CounterShelf"
+   },
+   {
+    "len": 44,
+    "text": "EBCS_SearchModeInteractPointID::DoorToToilet"
+   },
+   {
+    "len": 44,
+    "text": "EBCS_SearchModeInteractPointID::PaintingLeft"
+   },
+   {
+    "len": 44,
+    "text": "EBCS_SearchModeInteractPointID::RabbitToilet"
+   },
+   {
+    "len": 44,
+    "text": "EBCS_SearchModeInteractPointID::ToiletMirror"
+   },
+   {
+    "len": 43,
+    "text": "EBCS_SearchModeInteractPointID::BarEntrance"
+   },
+   {
+    "len": 43,
+    "text": "EBCS_SearchModeInteractPointID::BarPainting"
+   },
+   {
+    "len": 43,
+    "text": "EBCS_SearchModeInteractPointID::FamRoomMemo"
+   },
+   {
+    "len": 42,
+    "text": "EBCS_SearchModeInteractPointID::Gramophone"
+   },
+   {
+    "len": 42,
+    "text": "EBCS_SearchModeInteractPointID::WallMirror"
+   },
+   {
+    "len": 41,
+    "text": "Bacchus.MainGame.State.SuggestChangeRules"
+   },
+   {
+    "len": 41,
+    "text": "EBCS_SearchModeInteractPointID::DoorToBar"
+   },
+   {
+    "len": 41,
+    "text": "EBCS_SearchModeInteractPointID::FamWallet"
+   },
+   {
+    "len": 41,
+    "text": "EBCS_SearchModeInteractPointID::RabbitBox"
+   },
+   {
+    "len": 40,
+    "text": "Bacchus.MainGame.State.PlayerSelectGlass"
+   },
+   {
+    "len": 40,
+    "text": "EBCS_SearchModeInteractPointID::BookPile"
+   },
+   {
+    "len": 39,
+    "text": "Bacchus.MainGame.State.PlayDrinkToBoard"
+   },
+   {
+    "len": 38,
+    "text": "Bacchus.MainGame.State.SelectTrickCard"
+   },
+   {
+    "len": 37,
+    "text": "EBCS_SearchModeInteractPointID::Armor"
+   },
+   {
+    "len": 37,
+    "text": "EBCS_SearchModeInteractPointID::Stool"
+   }
+  ],
+  "token_table": [
+   {
+    "token": "EventScript",
+    "exe_strings": 6,
+    "elf_strings": 12,
+    "shared_exact_strings": 0
+   },
+   {
+    "token": "Bacchus",
+    "exe_strings": 72,
+    "elf_strings": 75,
+    "shared_exact_strings": 7
+   },
+   {
+    "token": "Fam",
+    "exe_strings": 206,
+    "elf_strings": 298,
+    "shared_exact_strings": 38
+   },
+   {
+    "token": "Drink",
+    "exe_strings": 172,
+    "elf_strings": 152,
+    "shared_exact_strings": 16
+   },
+   {
+    "token": "Skill",
+    "exe_strings": 195,
+    "elf_strings": 143,
+    "shared_exact_strings": 8
+   },
+   {
+    "token": "Search",
+    "exe_strings": 204,
+    "elf_strings": 173,
+    "shared_exact_strings": 36
+   },
+   {
+    "token": "Widget",
+    "exe_strings": 543,
+    "elf_strings": 35,
+    "shared_exact_strings": 8
+   },
+   {
+    "token": "Movie",
+    "exe_strings": 482,
+    "elf_strings": 30,
+    "shared_exact_strings": 1
+   },
+   {
+    "token": "Localize",
+    "exe_strings": 29,
+    "elf_strings": 60,
+    "shared_exact_strings": 0
+   },
+   {
+    "token": "/Game",
+    "exe_strings": 6,
+    "elf_strings": 59,
+    "shared_exact_strings": 1
+   },
+   {
+    "token": "Boot.umap",
+    "exe_strings": 0,
+    "elf_strings": 8,
+    "shared_exact_strings": 0
+   },
+   {
+    "token": "CS_EVENT",
+    "exe_strings": 0,
+    "elf_strings": 42,
+    "shared_exact_strings": 0
+   },
+   {
+    "token": "app0",
+    "exe_strings": 0,
+    "elf_strings": 26,
+    "shared_exact_strings": 0
+   },
+   {
+    "token": "shader",
+    "exe_strings": 42,
+    "elf_strings": 13,
+    "shared_exact_strings": 0
+   },
+   {
+    "token": "OpenH264",
+    "exe_strings": 0,
+    "elf_strings": 4,
+    "shared_exact_strings": 0
+   },
+   {
+    "token": "FFmpeg",
+    "exe_strings": 0,
+    "elf_strings": 4,
+    "shared_exact_strings": 0
+   },
+   {
+    "token": "T_PRERENDER",
+    "exe_strings": 0,
+    "elf_strings": 10,
+    "shared_exact_strings": 0
+   },
+   {
+    "token": "Gnm",
+    "exe_strings": 0,
+    "elf_strings": 15,
+    "shared_exact_strings": 0
+   },
+   {
+    "token": "sceGnm",
+    "exe_strings": 0,
+    "elf_strings": 10,
+    "shared_exact_strings": 0
+   },
+   {
+    "token": "Save",
+    "exe_strings": 137,
+    "elf_strings": 32,
+    "shared_exact_strings": 1
+   },
+   {
+    "token": "Result",
+    "exe_strings": 592,
+    "elf_strings": 33,
+    "shared_exact_strings": 0
+   },
+   {
+    "token": "Overkill",
+    "exe_strings": 4,
+    "elf_strings": 49,
+    "shared_exact_strings": 2
+   },
+   {
+    "token": "FamSkill",
+    "exe_strings": 33,
+    "elf_strings": 61,
+    "shared_exact_strings": 4
+   },
+   {
+    "token": "Unreal",
+    "exe_strings": 17,
+    "elf_strings": 0,
+    "shared_exact_strings": 0
+   },
+   {
+    "token": "Gameplay",
+    "exe_strings": 642,
+    "elf_strings": 59,
+    "shared_exact_strings": 0
+   },
+   {
+    "token": "Blueprint",
+    "exe_strings": 161,
+    "elf_strings": 19,
+    "shared_exact_strings": 0
+   },
+   {
+    "token": "UMG",
+    "exe_strings": 75,
+    "elf_strings": 0,
+    "shared_exact_strings": 0
+   },
+   {
+    "token": "SaveGame",
+    "exe_strings": 13,
+    "elf_strings": 2,
+    "shared_exact_strings": 0
+   },
+   {
+    "token": "Audio",
+    "exe_strings": 489,
+    "elf_strings": 41,
+    "shared_exact_strings": 0
+   },
+   {
+    "token": "Cue",
+    "exe_strings": 127,
+    "elf_strings": 9,
+    "shared_exact_strings": 0
+   },
+   {
+    "token": "Video",
+    "exe_strings": 43,
+    "elf_strings": 83,
+    "shared_exact_strings": 0
+   },
+   {
+    "token": "Frame",
+    "exe_strings": 592,
+    "elf_strings": 28,
+    "shared_exact_strings": 4
+   },
+   {
+    "token": "logo",
+    "exe_strings": 1,
+    "elf_strings": 31,
+    "shared_exact_strings": 0
+   }
+  ]
+ },
+ "evidence_inventory": {
+  "regex": "(?<![0-9A-Za-z_])0x14[0-9a-fA-F]{7}\\b",
+  "scan_top_dirs": [
+   "src",
+   "analysis",
+   "tools",
+   "reports",
+   "tests",
+   "docs",
+   "schemas"
+  ],
+  "files_scanned": 2336,
+  "files_with_citations": 389,
+  "citations_total": 105351,
+  "distinct_vas": 21140,
+  "valid_citations": 105351,
+  "invalid_citations": 0,
+  "section_citation_counts": {
+   "(image_base)": 185,
+   ".data": 1132,
+   ".msvcjmc": 2,
+   ".pdata": 3,
+   ".rdata": 7756,
+   ".reloc": 2,
+   ".rsrc": 2,
+   ".text": 96267,
+   "_RDATA": 2
+  },
+  "invalid_samples": [],
+  "top_dirs": {
+   "src": {
+    "files": 616,
+    "files_with_citations": 53,
+    "citations": 1800,
+    "distinct_vas": 736,
+    "valid": 1800,
+    "invalid": 0
+   },
+   "analysis": {
+    "files": 554,
+    "files_with_citations": 78,
+    "citations": 76727,
+    "distinct_vas": 20562,
+    "valid": 76727,
+    "invalid": 0
+   },
+   "tools": {
+    "files": 390,
+    "files_with_citations": 88,
+    "citations": 8623,
+    "distinct_vas": 2513,
+    "valid": 8623,
+    "invalid": 0
+   },
+   "reports": {
+    "files": 354,
+    "files_with_citations": 82,
+    "citations": 2740,
+    "distinct_vas": 1304,
+    "valid": 2740,
+    "invalid": 0
+   },
+   "tests": {
+    "files": 277,
+    "files_with_citations": 56,
+    "citations": 8029,
+    "distinct_vas": 2434,
+    "valid": 8029,
+    "invalid": 0
+   },
+   "docs": {
+    "files": 132,
+    "files_with_citations": 31,
+    "citations": 7431,
+    "distinct_vas": 2226,
+    "valid": 7431,
+    "invalid": 0
+   },
+   "schemas": {
+    "files": 13,
+    "files_with_citations": 1,
+    "citations": 1,
+    "distinct_vas": 1,
+    "valid": 1,
+    "invalid": 0
+   }
+  },
+  "src_modules": [
+   {
+    "module": "assets",
+    "files": 13,
+    "files_with_citations": 0,
+    "citations": 0,
+    "distinct_vas": 0,
+    "valid": 0,
+    "invalid": 0
+   },
+   {
+    "module": "audio",
+    "files": 34,
+    "files_with_citations": 0,
+    "citations": 0,
+    "distinct_vas": 0,
+    "valid": 0,
+    "invalid": 0
+   },
+   {
+    "module": "avsync",
+    "files": 13,
+    "files_with_citations": 0,
+    "citations": 0,
+    "distinct_vas": 0,
+    "valid": 0,
+    "invalid": 0
+   },
+   {
+    "module": "boot_harness",
+    "files": 6,
+    "files_with_citations": 1,
+    "citations": 10,
+    "distinct_vas": 10,
+    "valid": 10,
+    "invalid": 0
+   },
+   {
+    "module": "bootslice",
+    "files": 3,
+    "files_with_citations": 0,
+    "citations": 0,
+    "distinct_vas": 0,
+    "valid": 0,
+    "invalid": 0
+   },
+   {
+    "module": "core",
+    "files": 23,
+    "files_with_citations": 0,
+    "citations": 0,
+    "distinct_vas": 0,
+    "valid": 0,
+    "invalid": 0
+   },
+   {
+    "module": "event_runtime",
+    "files": 9,
+    "files_with_citations": 0,
+    "citations": 0,
+    "distinct_vas": 0,
+    "valid": 0,
+    "invalid": 0
+   },
+   {
+    "module": "gameplay",
+    "files": 60,
+    "files_with_citations": 30,
+    "citations": 938,
+    "distinct_vas": 371,
+    "valid": 938,
+    "invalid": 0
+   },
+   {
+    "module": "host",
+    "files": 2,
+    "files_with_citations": 0,
+    "citations": 0,
+    "distinct_vas": 0,
+    "valid": 0,
+    "invalid": 0
+   },
+   {
+    "module": "host_av",
+    "files": 5,
+    "files_with_citations": 0,
+    "citations": 0,
+    "distinct_vas": 0,
+    "valid": 0,
+    "invalid": 0
+   },
+   {
+    "module": "input",
+    "files": 30,
+    "files_with_citations": 0,
+    "citations": 0,
+    "distinct_vas": 0,
+    "valid": 0,
+    "invalid": 0
+   },
+   {
+    "module": "loc_ui",
+    "files": 11,
+    "files_with_citations": 0,
+    "citations": 0,
+    "distinct_vas": 0,
+    "valid": 0,
+    "invalid": 0
+   },
+   {
+    "module": "main.cpp",
+    "files": 1,
+    "files_with_citations": 0,
+    "citations": 0,
+    "distinct_vas": 0,
+    "valid": 0,
+    "invalid": 0
+   },
+   {
+    "module": "perf",
+    "files": 4,
+    "files_with_citations": 0,
+    "citations": 0,
+    "distinct_vas": 0,
+    "valid": 0,
+    "invalid": 0
+   },
+   {
+    "module": "persistence",
+    "files": 10,
+    "files_with_citations": 0,
+    "citations": 0,
+    "distinct_vas": 0,
+    "valid": 0,
+    "invalid": 0
+   },
+   {
+    "module": "platform",
+    "files": 50,
+    "files_with_citations": 0,
+    "citations": 0,
+    "distinct_vas": 0,
+    "valid": 0,
+    "invalid": 0
+   },
+   {
+    "module": "playthrough",
+    "files": 3,
+    "files_with_citations": 0,
+    "citations": 0,
+    "distinct_vas": 0,
+    "valid": 0,
+    "invalid": 0
+   },
+   {
+    "module": "probe",
+    "files": 5,
+    "files_with_citations": 0,
+    "citations": 0,
+    "distinct_vas": 0,
+    "valid": 0,
+    "invalid": 0
+   },
+   {
+    "module": "ps4_app",
+    "files": 15,
+    "files_with_citations": 0,
+    "citations": 0,
+    "distinct_vas": 0,
+    "valid": 0,
+    "invalid": 0
+   },
+   {
+    "module": "render",
+    "files": 48,
+    "files_with_citations": 0,
+    "citations": 0,
+    "distinct_vas": 0,
+    "valid": 0,
+    "invalid": 0
+   },
+   {
+    "module": "replay",
+    "files": 22,
+    "files_with_citations": 0,
+    "citations": 0,
+    "distinct_vas": 0,
+    "valid": 0,
+    "invalid": 0
+   },
+   {
+    "module": "runtime",
+    "files": 32,
+    "files_with_citations": 0,
+    "citations": 0,
+    "distinct_vas": 0,
+    "valid": 0,
+    "invalid": 0
+   },
+   {
+    "module": "save",
+    "files": 31,
+    "files_with_citations": 3,
+    "citations": 5,
+    "distinct_vas": 4,
+    "valid": 5,
+    "invalid": 0
+   },
+   {
+    "module": "scoring_ui",
+    "files": 4,
+    "files_with_citations": 2,
+    "citations": 39,
+    "distinct_vas": 30,
+    "valid": 39,
+    "invalid": 0
+   },
+   {
+    "module": "settings_ui",
+    "files": 8,
+    "files_with_citations": 0,
+    "citations": 0,
+    "distinct_vas": 0,
+    "valid": 0,
+    "invalid": 0
+   },
+   {
+    "module": "slice",
+    "files": 5,
+    "files_with_citations": 0,
+    "citations": 0,
+    "distinct_vas": 0,
+    "valid": 0,
+    "invalid": 0
+   },
+   {
+    "module": "story",
+    "files": 21,
+    "files_with_citations": 12,
+    "citations": 768,
+    "distinct_vas": 346,
+    "valid": 763,
+    "invalid": 5
+   },
+   {
+    "module": "text",
+    "files": 20,
+    "files_with_citations": 0,
+    "citations": 0,
+    "distinct_vas": 0,
+    "valid": 0,
+    "invalid": 0
+   },
+   {
+    "module": "ui",
+    "files": 93,
+    "files_with_citations": 5,
+    "citations": 40,
+    "distinct_vas": 20,
+    "valid": 40,
+    "invalid": 0
+   },
+   {
+    "module": "video",
+    "files": 35,
+    "files_with_citations": 0,
+    "citations": 0,
+    "distinct_vas": 0,
+    "valid": 0,
+    "invalid": 0
+   }
+  ],
+  "top_cited_vas": [
+   {
+    "va": "0x144480680",
+    "citations": 2542,
+    "section": ".text",
+    "sample_files": [
+     "analysis/gameplay/bar_rules_recovered.json",
+     "analysis/gameplay/cbs_control_recovered.json",
+     "analysis/gameplay/eventscript_handler_contract.json"
+    ]
+   },
+   {
+    "va": "0x141148e30",
+    "citations": 1596,
+    "section": ".text",
+    "sample_files": [
+     "analysis/gameplay/eventscript_handler_contract.json",
+     "analysis/gameplay/eventscript_vm_inputs.json",
+     "analysis/gameplay/eventscript_vm_recovered.json"
+    ]
+   },
+   {
+    "va": "0x144479830",
+    "citations": 1318,
+    "section": ".text",
+    "sample_files": [
+     "analysis/gameplay/eventscript_handler_contract.json",
+     "analysis/gameplay/eventscript_vm_inputs.json",
+     "analysis/gameplay/eventscript_vm_recovered.json"
+    ]
+   },
+   {
+    "va": "0x144486b30",
+    "citations": 1235,
+    "section": ".text",
+    "sample_files": [
+     "analysis/gameplay/eventscript_handler_contract.json",
+     "analysis/gameplay/eventscript_vm_inputs.json",
+     "analysis/gameplay/eventscript_vm_recovered.json"
+    ]
+   },
+   {
+    "va": "0x14141a2a0",
+    "citations": 1120,
+    "section": ".text",
+    "sample_files": [
+     "analysis/gameplay/eventscript_handler_contract.json",
+     "analysis/gameplay/eventscript_vm_inputs.json",
+     "analysis/gameplay/eventscript_vm_recovered.json"
+    ]
+   },
+   {
+    "va": "0x144486d60",
+    "citations": 1061,
+    "section": ".text",
+    "sample_files": [
+     "analysis/gameplay/eventscript_handler_contract.json",
+     "analysis/gameplay/eventscript_vm_inputs.json",
+     "analysis/gameplay/eventscript_vm_recovered.json"
+    ]
+   },
+   {
+    "va": "0x1444862d0",
+    "citations": 1015,
+    "section": ".text",
+    "sample_files": [
+     "analysis/gameplay/eventscript_handler_contract.json",
+     "analysis/gameplay/eventscript_vm_inputs.json",
+     "analysis/gameplay/eventscript_vm_recovered.json"
+    ]
+   },
+   {
+    "va": "0x144d56700",
+    "citations": 856,
+    "section": ".text",
+    "sample_files": [
+     "analysis/gameplay/bar_state_machine_recovered.json",
+     "analysis/gameplay/bcs_family_recovered.json",
+     "analysis/gameplay/eventscript_handler_contract.json"
+    ]
+   },
+   {
+    "va": "0x1414cf160",
+    "citations": 770,
+    "section": ".text",
+    "sample_files": [
+     "analysis/gameplay/eventscript_handler_contract.json",
+     "analysis/gameplay/eventscript_vm_inputs.json",
+     "analysis/gameplay/eventscript_vm_recovered.json"
+    ]
+   },
+   {
+    "va": "0x14448a1d0",
+    "citations": 754,
+    "section": ".text",
+    "sample_files": [
+     "analysis/gameplay/cbs_control_recovered.json",
+     "analysis/gameplay/eventscript_handler_contract.json",
+     "analysis/gameplay/eventscript_vm_inputs.json"
+    ]
+   },
+   {
+    "va": "0x1411c4430",
+    "citations": 743,
+    "section": ".text",
+    "sample_files": [
+     "analysis/gameplay/eventscript_handler_contract.json",
+     "analysis/gameplay/eventscript_vm_inputs.json",
+     "analysis/gameplay/eventscript_vm_recovered.json"
+    ]
+   },
+   {
+    "va": "0x144d563a0",
+    "citations": 725,
+    "section": ".text",
+    "sample_files": [
+     "analysis/gameplay/eventscript_handler_contract.json",
+     "analysis/gameplay/eventscript_vm_inputs.json",
+     "analysis/gameplay/eventscript_vm_recovered.json"
+    ]
+   },
+   {
+    "va": "0x144d56740",
+    "citations": 724,
+    "section": ".text",
+    "sample_files": [
+     "analysis/gameplay/bar_state_machine_recovered.json",
+     "analysis/gameplay/bcs_family_recovered.json",
+     "analysis/gameplay/eventscript_handler_contract.json"
+    ]
+   },
+   {
+    "va": "0x141199070",
+    "citations": 720,
+    "section": ".text",
+    "sample_files": [
+     "analysis/gameplay/eventscript_handler_contract.json",
+     "analysis/gameplay/eventscript_vm_inputs.json",
+     "analysis/gameplay/eventscript_vm_recovered.json"
+    ]
+   },
+   {
+    "va": "0x144d563d0",
+    "citations": 634,
+    "section": ".text",
+    "sample_files": [
+     "analysis/gameplay/bcs_family_recovered.json",
+     "analysis/gameplay/eventscript_handler_contract.json",
+     "analysis/gameplay/eventscript_vm_inputs.json"
+    ]
+   },
+   {
+    "va": "0x141504aa0",
+    "citations": 513,
+    "section": ".text",
+    "sample_files": [
+     "analysis/gameplay/bar_state_machine_recovered.json",
+     "analysis/gameplay/cbs_control_recovered.json",
+     "analysis/gameplay/eventscript_handler_contract.json"
+    ]
+   },
+   {
+    "va": "0x142f072e0",
+    "citations": 512,
+    "section": ".text",
+    "sample_files": [
+     "analysis/gameplay/eventscript_handler_contract.json",
+     "analysis/gameplay/eventscript_vm_inputs.json",
+     "analysis/gameplay/eventscript_vm_recovered.json"
+    ]
+   },
+   {
+    "va": "0x14113caa0",
+    "citations": 465,
+    "section": ".text",
+    "sample_files": [
+     "analysis/gameplay/eventscript_handler_contract.json",
+     "analysis/gameplay/eventscript_vm_inputs.json",
+     "analysis/gameplay/eventscript_vm_recovered.json"
+    ]
+   },
+   {
+    "va": "0x144484390",
+    "citations": 414,
+    "section": ".text",
+    "sample_files": [
+     "analysis/gameplay/bar_state_machine_recovered.json",
+     "analysis/gameplay/eventscript_handler_contract.json",
+     "analysis/gameplay/eventscript_vm_inputs.json"
+    ]
+   },
+   {
+    "va": "0x144df0fe7",
+    "citations": 411,
+    "section": ".text",
+    "sample_files": [
+     "analysis/gameplay/p87_agent11_level_cost_disasm.json",
+     "analysis/gameplay/p87_agent57_level_cost_native.json",
+     "tools/rev/p87_agent57_level_cost_native.py"
+    ]
+   }
+  ]
+ },
+ "unresolved_source_tables": [
+  {
+   "file": "src/gameplay/bar_rules.cpp",
+   "entries": 16,
+   "ids": [
+    "U03",
+    "U04",
+    "U05",
+    "U06",
+    "U07",
+    "U08",
+    "U09",
+    "U12",
+    "U14",
+    "U16",
+    "U17",
+    "U18",
+    "U19",
+    "U20",
+    "U21",
+    "U24"
+   ]
+  },
+  {
+   "file": "src/gameplay/scoring.cpp",
+   "entries": 9,
+   "ids": [
+    "U10",
+    "U11",
+    "U12",
+    "U13",
+    "U14",
+    "U16",
+    "U17",
+    "U19",
+    "U20"
+   ]
+  },
+  {
+   "file": "src/gameplay/search_collection.cpp",
+   "entries": 21,
+   "ids": [
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "U05",
+    "U06",
+    "U07",
+    "U08",
+    "U09",
+    "U10",
+    "U11",
+    "U12",
+    "U13",
+    "U14",
+    "U15",
+    "U16",
+    "U17",
+    "U18",
+    "U19",
+    "U20",
+    "U21"
+   ]
+  }
+ ],
+ "cmake": {
+  "target_count": 62,
+  "closure_root": "drunken_goddess",
+  "ps4_closure_targets": [
+   "dg_audio",
+   "dg_avsync",
+   "dg_bar_rules",
+   "dg_boot_sequence",
+   "dg_boot_slice",
+   "dg_core",
+   "dg_core_state",
+   "dg_event_runtime",
+   "dg_fam_runtime",
+   "dg_gameplay_data",
+   "dg_gameplay_rules",
+   "dg_gameplay_session",
+   "dg_input",
+   "dg_loc_ui",
+   "dg_loc_ui_boot",
+   "dg_persistence",
+   "dg_platform",
+   "dg_ps4_app",
+   "dg_render",
+   "dg_replay",
+   "dg_save",
+   "dg_scoring",
+   "dg_search_collection",
+   "dg_search_native_placement",
+   "dg_search_p16_agent39",
+   "dg_search_runtime",
+   "dg_story",
+   "dg_text",
+   "dg_ui",
+   "dg_video",
+   "dg_video_runtime",
+   "dg_warnings",
+   "dgpack",
+   "drunken_goddess"
+  ],
+  "closure_size": 34,
+  "excluded_targets": [
+   {
+    "target": "dg_audio_service",
+    "kind": "STATIC",
+    "defined_in": "src/audio/CMakeLists.txt",
+    "source_count": 3
+   },
+   {
+    "target": "dg_bar_runtime",
+    "kind": "STATIC",
+    "defined_in": "src/gameplay/CMakeLists.txt",
+    "source_count": 7
+   },
+   {
+    "target": "dg_boot_harness",
+    "kind": "STATIC",
+    "defined_in": "src/boot_harness/CMakeLists.txt",
+    "source_count": 3
+   },
+   {
+    "target": "dg_boot_harness_cli",
+    "kind": "executable",
+    "defined_in": "src/boot_harness/CMakeLists.txt",
+    "source_count": 1
+   },
+   {
+    "target": "dg_boot_slice_cli",
+    "kind": "executable",
+    "defined_in": "src/bootslice/CMakeLists.txt",
+    "source_count": 1
+   },
+   {
+    "target": "dg_fam_integration",
+    "kind": "STATIC",
+    "defined_in": "CMakeLists.txt",
+    "source_count": 3
+   },
+   {
+    "target": "dg_game_menu_flow",
+    "kind": "STATIC",
+    "defined_in": "src/gameplay/CMakeLists.txt",
+    "source_count": 1
+   },
+   {
+    "target": "dg_headless_loop",
+    "kind": "executable",
+    "defined_in": "src/CMakeLists.txt",
+    "source_count": 1
+   },
+   {
+    "target": "dg_host_av",
+    "kind": "STATIC",
+    "defined_in": "src/host_av/CMakeLists.txt",
+    "source_count": 2
+   },
+   {
+    "target": "dg_host_av_cli",
+    "kind": "executable",
+    "defined_in": "src/host_av/CMakeLists.txt",
+    "source_count": 1
+   },
+   {
+    "target": "dg_loc_ui_report",
+    "kind": "STATIC",
+    "defined_in": "src/loc_ui/CMakeLists.txt",
+    "source_count": 1
+   },
+   {
+    "target": "dg_native_script_effects",
+    "kind": "STATIC",
+    "defined_in": "src/gameplay/CMakeLists.txt",
+    "source_count": 1
+   },
+   {
+    "target": "dg_perf",
+    "kind": "STATIC",
+    "defined_in": "src/perf/CMakeLists.txt",
+    "source_count": 1
+   },
+   {
+    "target": "dg_perf_ps4_sample",
+    "kind": "executable",
+    "defined_in": "src/perf/CMakeLists.txt",
+    "source_count": 1
+   },
+   {
+    "target": "dg_playthrough",
+    "kind": "executable",
+    "defined_in": "src/playthrough/CMakeLists.txt",
+    "source_count": 1
+   },
+   {
+    "target": "dg_playthrough_core",
+    "kind": "STATIC",
+    "defined_in": "src/playthrough/CMakeLists.txt",
+    "source_count": 1
+   },
+   {
+    "target": "dg_ps4_probe",
+    "kind": "executable",
+    "defined_in": "src/probe/CMakeLists.txt",
+    "source_count": 3
+   },
+   {
+    "target": "dg_ps4_video_smoke_host",
+    "kind": "executable",
+    "defined_in": "src/render/CMakeLists.txt",
+    "source_count": 1
+   },
+   {
+    "target": "dg_regression_runner",
+    "kind": "executable",
+    "defined_in": "src/replay/CMakeLists.txt",
+    "source_count": 1
+   },
+   {
+    "target": "dg_replay_cli",
+    "kind": "executable",
+    "defined_in": "src/replay/CMakeLists.txt",
+    "source_count": 1
+   },
+   {
+    "target": "dg_scene3d",
+    "kind": "STATIC",
+    "defined_in": "src/render/CMakeLists.txt",
+    "source_count": 0
+   },
+   {
+    "target": "dg_scene3d_cli",
+    "kind": "executable",
+    "defined_in": "src/render/CMakeLists.txt",
+    "source_count": 0
+   },
+   {
+    "target": "dg_scoring_ui",
+    "kind": "STATIC",
+    "defined_in": "src/scoring_ui/CMakeLists.txt",
+    "source_count": 2
+   },
+   {
+    "target": "dg_settings_ui",
+    "kind": "STATIC",
+    "defined_in": "src/settings_ui/CMakeLists.txt",
+    "source_count": 4
+   },
+   {
+    "target": "dg_slice",
+    "kind": "STATIC",
+    "defined_in": "src/slice/CMakeLists.txt",
+    "source_count": 2
+   },
+   {
+    "target": "dg_telemetry_demo",
+    "kind": "executable",
+    "defined_in": "src/CMakeLists.txt",
+    "source_count": 1
+   },
+   {
+    "target": "dg_vertical_slice",
+    "kind": "executable",
+    "defined_in": "src/slice/CMakeLists.txt",
+    "source_count": 1
+   },
+   {
+    "target": "loc_ui_audit",
+    "kind": "executable",
+    "defined_in": "src/loc_ui/CMakeLists.txt",
+    "source_count": 1
+   }
+  ],
+  "module_rows": [
+   {
+    "module": "(root)",
+    "targets": [
+     "dg_fam_integration",
+     "dg_warnings"
+    ],
+    "linked_targets": [
+     "dg_warnings"
+    ],
+    "excluded_targets": [
+     "dg_fam_integration"
+    ],
+    "linked_any": true,
+    "source_files": 3
+   },
+   {
+    "module": "(src/CMakeLists root)",
+    "targets": [
+     "dg_bar_rules",
+     "dg_boot_sequence",
+     "dg_core",
+     "dg_core_state",
+     "dg_headless_loop",
+     "dg_telemetry_demo",
+     "drunken_goddess"
+    ],
+    "linked_targets": [
+     "dg_bar_rules",
+     "dg_boot_sequence",
+     "dg_core",
+     "dg_core_state",
+     "drunken_goddess"
+    ],
+    "excluded_targets": [
+     "dg_headless_loop",
+     "dg_telemetry_demo"
+    ],
+    "linked_any": true,
+    "source_files": 16
+   },
+   {
+    "module": "assets",
+    "targets": [
+     "dgpack"
+    ],
+    "linked_targets": [
+     "dgpack"
+    ],
+    "excluded_targets": [],
+    "linked_any": true,
+    "source_files": 7
+   },
+   {
+    "module": "audio",
+    "targets": [
+     "dg_audio",
+     "dg_audio_service"
+    ],
+    "linked_targets": [
+     "dg_audio"
+    ],
+    "excluded_targets": [
+     "dg_audio_service"
+    ],
+    "linked_any": true,
+    "source_files": 14
+   },
+   {
+    "module": "avsync",
+    "targets": [
+     "dg_avsync"
+    ],
+    "linked_targets": [
+     "dg_avsync"
+    ],
+    "excluded_targets": [],
+    "linked_any": true,
+    "source_files": 6
+   },
+   {
+    "module": "boot_harness",
+    "targets": [
+     "dg_boot_harness",
+     "dg_boot_harness_cli"
+    ],
+    "linked_targets": [],
+    "excluded_targets": [
+     "dg_boot_harness",
+     "dg_boot_harness_cli"
+    ],
+    "linked_any": false,
+    "source_files": 4
+   },
+   {
+    "module": "bootslice",
+    "targets": [
+     "dg_boot_slice",
+     "dg_boot_slice_cli"
+    ],
+    "linked_targets": [
+     "dg_boot_slice"
+    ],
+    "excluded_targets": [
+     "dg_boot_slice_cli"
+    ],
+    "linked_any": true,
+    "source_files": 2
+   },
+   {
+    "module": "event_runtime",
+    "targets": [
+     "dg_event_runtime"
+    ],
+    "linked_targets": [
+     "dg_event_runtime"
+    ],
+    "excluded_targets": [],
+    "linked_any": true,
+    "source_files": 4
+   },
+   {
+    "module": "gameplay",
+    "targets": [
+     "dg_bar_runtime",
+     "dg_fam_runtime",
+     "dg_game_menu_flow",
+     "dg_gameplay_data",
+     "dg_gameplay_rules",
+     "dg_gameplay_session",
+     "dg_native_script_effects",
+     "dg_scoring",
+     "dg_search_collection",
+     "dg_search_native_placement",
+     "dg_search_p16_agent39",
+     "dg_search_runtime"
+    ],
+    "linked_targets": [
+     "dg_fam_runtime",
+     "dg_gameplay_data",
+     "dg_gameplay_rules",
+     "dg_gameplay_session",
+     "dg_scoring",
+     "dg_search_collection",
+     "dg_search_native_placement",
+     "dg_search_p16_agent39",
+     "dg_search_runtime"
+    ],
+    "excluded_targets": [
+     "dg_bar_runtime",
+     "dg_game_menu_flow",
+     "dg_native_script_effects"
+    ],
+    "linked_any": true,
+    "source_files": 27
+   },
+   {
+    "module": "host_av",
+    "targets": [
+     "dg_host_av",
+     "dg_host_av_cli"
+    ],
+    "linked_targets": [],
+    "excluded_targets": [
+     "dg_host_av",
+     "dg_host_av_cli"
+    ],
+    "linked_any": false,
+    "source_files": 3
+   },
+   {
+    "module": "input",
+    "targets": [
+     "dg_input"
+    ],
+    "linked_targets": [
+     "dg_input"
+    ],
+    "excluded_targets": [],
+    "linked_any": true,
+    "source_files": 10
+   },
+   {
+    "module": "loc_ui",
+    "targets": [
+     "dg_loc_ui",
+     "dg_loc_ui_boot",
+     "dg_loc_ui_report",
+     "loc_ui_audit"
+    ],
+    "linked_targets": [
+     "dg_loc_ui",
+     "dg_loc_ui_boot"
+    ],
+    "excluded_targets": [
+     "dg_loc_ui_report",
+     "loc_ui_audit"
+    ],
+    "linked_any": true,
+    "source_files": 6
+   },
+   {
+    "module": "perf",
+    "targets": [
+     "dg_perf",
+     "dg_perf_ps4_sample"
+    ],
+    "linked_targets": [],
+    "excluded_targets": [
+     "dg_perf",
+     "dg_perf_ps4_sample"
+    ],
+    "linked_any": false,
+    "source_files": 2
+   },
+   {
+    "module": "persistence",
+    "targets": [
+     "dg_persistence"
+    ],
+    "linked_targets": [
+     "dg_persistence"
+    ],
+    "excluded_targets": [],
+    "linked_any": true,
+    "source_files": 5
+   },
+   {
+    "module": "platform",
+    "targets": [
+     "dg_platform"
+    ],
+    "linked_targets": [
+     "dg_platform"
+    ],
+    "excluded_targets": [],
+    "linked_any": true,
+    "source_files": 7
+   },
+   {
+    "module": "playthrough",
+    "targets": [
+     "dg_playthrough",
+     "dg_playthrough_core"
+    ],
+    "linked_targets": [],
+    "excluded_targets": [
+     "dg_playthrough",
+     "dg_playthrough_core"
+    ],
+    "linked_any": false,
+    "source_files": 2
+   },
+   {
+    "module": "probe",
+    "targets": [
+     "dg_ps4_probe"
+    ],
+    "linked_targets": [],
+    "excluded_targets": [
+     "dg_ps4_probe"
+    ],
+    "linked_any": false,
+    "source_files": 3
+   },
+   {
+    "module": "ps4_app",
+    "targets": [
+     "dg_ps4_app"
+    ],
+    "linked_targets": [
+     "dg_ps4_app"
+    ],
+    "excluded_targets": [],
+    "linked_any": true,
+    "source_files": 7
+   },
+   {
+    "module": "render",
+    "targets": [
+     "dg_ps4_video_smoke_host",
+     "dg_render",
+     "dg_scene3d",
+     "dg_scene3d_cli"
+    ],
+    "linked_targets": [
+     "dg_render"
+    ],
+    "excluded_targets": [
+     "dg_ps4_video_smoke_host",
+     "dg_scene3d",
+     "dg_scene3d_cli"
+    ],
+    "linked_any": true,
+    "source_files": 11
+   },
+   {
+    "module": "replay",
+    "targets": [
+     "dg_regression_runner",
+     "dg_replay",
+     "dg_replay_cli"
+    ],
+    "linked_targets": [
+     "dg_replay"
+    ],
+    "excluded_targets": [
+     "dg_regression_runner",
+     "dg_replay_cli"
+    ],
+    "linked_any": true,
+    "source_files": 11
+   },
+   {
+    "module": "runtime",
+    "targets": [
+     "dg_video_runtime"
+    ],
+    "linked_targets": [
+     "dg_video_runtime"
+    ],
+    "excluded_targets": [],
+    "linked_any": true,
+    "source_files": 7
+   },
+   {
+    "module": "save",
+    "targets": [
+     "dg_save"
+    ],
+    "linked_targets": [
+     "dg_save"
+    ],
+    "excluded_targets": [],
+    "linked_any": true,
+    "source_files": 14
+   },
+   {
+    "module": "scoring_ui",
+    "targets": [
+     "dg_scoring_ui"
+    ],
+    "linked_targets": [],
+    "excluded_targets": [
+     "dg_scoring_ui"
+    ],
+    "linked_any": false,
+    "source_files": 2
+   },
+   {
+    "module": "settings_ui",
+    "targets": [
+     "dg_settings_ui"
+    ],
+    "linked_targets": [],
+    "excluded_targets": [
+     "dg_settings_ui"
+    ],
+    "linked_any": false,
+    "source_files": 4
+   },
+   {
+    "module": "slice",
+    "targets": [
+     "dg_slice",
+     "dg_vertical_slice"
+    ],
+    "linked_targets": [],
+    "excluded_targets": [
+     "dg_slice",
+     "dg_vertical_slice"
+    ],
+    "linked_any": false,
+    "source_files": 3
+   },
+   {
+    "module": "story",
+    "targets": [
+     "dg_story"
+    ],
+    "linked_targets": [
+     "dg_story"
+    ],
+    "excluded_targets": [],
+    "linked_any": true,
+    "source_files": 10
+   },
+   {
+    "module": "text",
+    "targets": [
+     "dg_text"
+    ],
+    "linked_targets": [
+     "dg_text"
+    ],
+    "excluded_targets": [],
+    "linked_any": true,
+    "source_files": 10
+   },
+   {
+    "module": "ui",
+    "targets": [
+     "dg_ui"
+    ],
+    "linked_targets": [
+     "dg_ui"
+    ],
+    "excluded_targets": [],
+    "linked_any": true,
+    "source_files": 23
+   },
+   {
+    "module": "video",
+    "targets": [
+     "dg_video"
+    ],
+    "linked_targets": [
+     "dg_video"
+    ],
+    "excluded_targets": [],
+    "linked_any": true,
+    "source_files": 15
+   }
+  ]
+ }
+}
