@@ -202,6 +202,23 @@ int main() {
   // non-RemainLife condition hard-false).
   CHECK_EQ(status.gameplay_script_commands, 1089LL);
   CHECK_EQ(status.gameplay_script_faults, 0);
+  // fix12 R2-3: every decoded OutputEvent recorded by the 57 StoryScriptRunner
+  // executions is dispatched through the EventRouter into the bound runtime
+  // services. Lifecycle/control-flow events are dispatched but not counted as
+  // routed, and no typed event is left unrouted because the dialogue/wait,
+  // audio, presentation, gameplay and save services are all bound.
+  CHECK(status.gameplay_script_events > 0);
+  CHECK(status.gameplay_script_events_routed > 0);
+  CHECK(status.gameplay_script_events > status.gameplay_script_events_routed);
+  CHECK_EQ(status.gameplay_script_events_unrouted, 0LL);
+  CHECK(status.gameplay_endings_recorded >= 1);
+  CHECK(status.gameplay_ending_shows >= 1);
+  CHECK(status.gameplay_ending_hides >= 1);
+  CHECK(status.gameplay_bgm_plays >= 1);
+  CHECK(status.gameplay_bgm_stops >= 1);
+  CHECK(status.gameplay_se_plays >= 1);
+  CHECK(status.gameplay_dialogue_events >= 1);
+  CHECK(status.gameplay_wait_events >= 1);
   // P03-C: each Cheer forwarded its recovered overkill evaluation into the
   // event-runtime RuntimeState via RuntimeGameplayService::apply_battle_overkill.
   // The full-round scenario turns 1-3/5-6 are not overkill; turn 4 (Fam 118/6,

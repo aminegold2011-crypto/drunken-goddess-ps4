@@ -82,16 +82,74 @@ struct BattleConditionState {
   std::string fam_trick_cut_in;
 };
 
+// Transient audio playback snapshot updated by RuntimeAudioService from the
+// decoded PlayBGM/StopBGM/PlaySE/SetBGMVolume command events (VM payloads in
+// src/story/src/vm.cpp handle_play_bgm/stop_bgm/play_se/set_bgm_volume).
+// Not part of the r28 save schema; has_bgm_volume distinguishes an explicit
+// decoded Volume property from an omitted one (the SetBGMVolume CDO default
+// was not decoded). RuntimeAudioService still applies set_challenge_bgm_level
+// to RuntimeState.search/challenge as before.
+struct RuntimeAudioState {
+  std::string current_bgm;  // last play_bgm sound_path; cleared by stop_bgm
+  bool has_bgm_volume = false;
+  double bgm_volume = 0.0;  // last explicit set_bgm_volume volume
+  std::string last_se;      // last play_se sound_path
+  int bgm_plays = 0;
+  int bgm_stops = 0;
+  int se_plays = 0;
+  int bgm_volume_sets = 0;
+};
+
+// Transient presentation snapshot updated by RuntimePresentationService from
+// the decoded ShowEnding/HideEnding commands (BCS_ChobiCommand_ShowEnding
+// 0x144d86610 / HideEnding 0x144d7f010; EndingPresentation and HideEndingSpec
+// in gameplay/native_script_effects.h) and FadeIn/FadeOut events. Not part of
+// the r28 save schema.
+struct RuntimePresentationState {
+  bool ending_visible = false;
+  int ending_shows = 0;
+  int ending_hides = 0;
+  std::string ending_heading_key;
+  std::string ending_name_key;
+  std::string ending_voice_key;
+  std::string ending_image_path;
+  double ending_fade_seconds = 0.0;
+  double ending_keep_back_seconds = 0.0;
+  bool faded_out = false;
+  int fade_ins = 0;
+  int fade_outs = 0;
+  double last_fade_seconds = 0.0;
+};
+
+// Transient dialogue/wait snapshot updated by RuntimeDialogueService from the
+// decoded Dialogue (text_key/auto) and Wait-category (wait_next,
+// wait_script_time, ...; timed wait_* payloads expose seconds/duration)
+// command events. Not part of the r28 save schema.
+struct RuntimeDialogueState {
+  std::string last_text_key;
+  bool last_auto = false;
+  int dialogue_lines = 0;
+  std::string last_wait_kind;
+  double last_wait_seconds = 0.0;
+  double total_wait_seconds = 0.0;
+  int wait_events = 0;
+};
+
 // Live runtime state shared by the condition providers and the concrete
 // event services. search carries run/search/challenge/level counters; profile
 // carries the canonical collection strings, tips and persisted flags;
 // challenge mirrors the r28 challenge save; battle carries the transient
-// battle-round snapshot.
+// battle-round snapshot; dialogue/audio/presentation carry transient
+// dialogue/wait, playback and ending/fade state applied from decoded script
+// events.
 struct RuntimeState {
   gameplay::search::SearchState search;
   save::ProfileSave profile = save::default_profile_save();
   save::ChallengeSave challenge = save::default_challenge_save();
   BattleConditionState battle;
+  RuntimeDialogueState dialogue;
+  RuntimeAudioState audio;
+  RuntimePresentationState presentation;
   // [inferred] MainGameRule.OneNightEndingCount was not present in the
   // extracted data (analysis/gameplay/scoring.json lists it as unresolved);
   // the runtime treats profile.one_night_count >= threshold as OneNightEnding.

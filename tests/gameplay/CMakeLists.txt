@@ -166,6 +166,19 @@ if(TARGET dg_gameplay_session)
     dg_gameplay_session
     dg_gameplay_data
     dg_warnings)
+
+  # fix12 R2-3: decoded EventScript event bridge over StoryScriptRunner ->
+  # EventRouter -> bound runtime services.
+  add_executable(dg_story_event_bridge_tests
+    test_story_event_bridge.cpp)
+  target_include_directories(dg_story_event_bridge_tests PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/..")
+  target_compile_definitions(dg_story_event_bridge_tests PRIVATE
+    "DG_STORY_BUNDLE_PATH=\"${CMAKE_CURRENT_SOURCE_DIR}/../../analysis/gameplay/story_bundle.json\"")
+  target_link_libraries(dg_story_event_bridge_tests PRIVATE
+    dg_gameplay_session
+    dg_event_runtime
+    dg_warnings)
 endif()
 
 # p16 agent-12 recovered-Fam session adapter tests (new files only).
@@ -407,6 +420,10 @@ if(NOT DG_TARGET_PS4)
   endif()
   if(TARGET dg_gameplay_session_tests)
     add_test(NAME gameplay.session_controller COMMAND dg_gameplay_session_tests)
+  endif()
+  if(TARGET dg_story_event_bridge_tests)
+    add_test(NAME gameplay.story_event_bridge
+      COMMAND dg_story_event_bridge_tests)
   endif()
   if(TARGET dg_p16_agent12_fam_session_test)
     add_test(NAME gameplay.p16_agent12_fam_session
