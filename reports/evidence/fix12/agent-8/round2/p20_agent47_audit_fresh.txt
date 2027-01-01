@@ -1,0 +1,6 @@
+p20-agent47-scoring-flow-v1: trace=work\a8_f6_run1\trace.jsonl bytes=106429 sha256=bedc572fca28e4a4699008bdecaed336174f25def9463efdc2b0bd3694b12ed2 records=770
+checks passed: 77/79
+FAIL session.entries: expected 597, got 598
+FAIL session.trace_hash: expected 'a6ce4727d645f155', got 'c187ff5fc44a2794'
+RESULT: FAIL (2 failing checks)
+rc=1

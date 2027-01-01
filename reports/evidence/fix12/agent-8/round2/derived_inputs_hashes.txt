@@ -1,0 +1,10 @@
+Derived-input hashes re-verified on owner head f6a226f7 (worktree C:\dgps4-a8\work\a8_fix12_ownerf6)
+analysis/gameplay/story_bundle.json 07185bc0632f4bceee3849624b2385bfb8a5233f96ec7f51a8c7437f9c444e70 bytes=3475630
+data/config/audio_cues.json ae35f9d0b7a079b95b5d59064d9eaa158209938b4bf5273310e4dcf28905a730 bytes=416091
+data/audio/audio_cue_manifest.json 2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3 bytes=125487
+analysis/parity/p20_av_cue_table.json 5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 bytes=25213
+analysis/video/prepared_movies_manifest.json 1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab bytes=165744
+Original exe: 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 bytes=151393064
+Original movie payloads (work\orig_movies, extracted from original paks): 85/85 match prepared_movies_manifest input sha256+bytes; 18/18 copy outputs byte-identical to original input.
+av_cues_exe_verification rerun on original exe: commands 42/42 passed, checks 386 total 0 failed, ctor fields 130, RESULT PASS.
+save_format_recovered validation: 20 vectors, 11/11 pinned spec hashes match; sha256 e17cac06410f27babd20c8908154e2696798253b3b486ebc12aea24ee37bd210.

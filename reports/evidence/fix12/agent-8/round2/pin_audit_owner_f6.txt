@@ -1,0 +1,63 @@
+fix12-pin-consistency-audit-v1: verdict=FAIL repo=C:\dgps4-a8\work\a8_fix12_ownerf6 build=C:\dgps4-a8\work\build_a8_ownerf6
+r15 full_round(20261229): entries=598 ticks=153 hash=c187ff5fc44a2794 bytes=37580 sha256=2791dec3a3edcf854ee04bccd9aeecc5eaca9dc3e6d97d5486ee05b2df0a3766
+r15 full_round(12345):    entries=598 ticks=153 hash=607f895985e17c6e bytes=37580 sha256=04fa197db80f2e0dddeb8dded07db9689999c49b26a2e278d05b30f8cc4dd5d0
+p20 playthrough: records=770 body=768 bytes=106429 sha256=bedc572fca28e4a4699008bdecaed336174f25def9463efdc2b0bd3694b12ed2 final_tick=2795 deterministic=True
+  p20 counter session_entries=598
+  p20 counter session_ticks=153
+  p20 counter session_trace_hash=c187ff5fc44a2794
+  p20 counter script_executions=56
+  p20 counter script_commands_executed=974
+  p20 counter audio_cue_records=13
+  p20 counter audio_cue_bgm=4
+  p20 counter audio_cue_one_shot=9
+  p20 counter audio_cue_scripts=4
+artifact analysis/gameplay/r15_full_round_trace.txt: STALE
+  expected={"bytes": 37580, "entries": 598, "hash": "c187ff5fc44a2794", "sha256": "2791dec3a3edcf854ee04bccd9aeecc5eaca9dc3e6d97d5486ee05b2df0a3766", "ticks": 153}
+  committed={"bytes": 37533, "entries": 597, "hash": "a6ce4727d645f155", "sha256": "c009aa85752418c7c8854ecd2d9c2d5b400b57ae0952af46edef0dcdd255f606", "ticks": 153}
+artifact analysis/parity/p20_full_playthrough.trace.jsonl: STALE
+  expected={"body_records": 768, "bytes": 106429, "records": 770, "sha256": "bedc572fca28e4a4699008bdecaed336174f25def9463efdc2b0bd3694b12ed2"}
+  committed={"body_records": 767, "bytes": 106311, "records": 769, "sha256": "f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12"}
+artifact analysis/parity/p20_trace_golden.json: STALE
+  expected={"records": 770, "trace_bytes": 106429, "trace_sha256": "bedc572fca28e4a4699008bdecaed336174f25def9463efdc2b0bd3694b12ed2"}
+  committed={"errors": ["trace_sha256: golden='f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12' actual='bedc572fca28e4a4699008bdecaed336174f25def9463efdc2b0bd3694b12ed2'", "trace_bytes: golden=106311 actual=106429", "records: golden=769 actual=770", "record_counts: golden={'audio': 13, 'event': 595, 'header': 1, 'input': 39, 'save': 8, 'score': 4, 'state': 74, 'summary': 1, 'ui': 32, 'video': 2} actual={'audio': 13, 'event': 596, 'header': 1, 'input': 39, 'save': 8, 'score': 4, 'state': 74, 'summary': 1, 'ui': 32, 'video': 2}", "cues: golden={'audio': 13, 'event': 595, 'input': 39, 'save'
+pins: 39 checked, 22 stale/missing
+  STALE tests/gameplay/test_main_game_session_scenario.cpp:84 key=r15.entries captured='597' expected='598'
+  STALE tests/gameplay/test_main_game_session_scenario.cpp:85 key=r15.entries captured='597' expected='598'
+  STALE tests/gameplay/test_main_game_session_scenario.cpp:106 key=r15.hash captured='a6ce4727d645f155' expected='c187ff5fc44a2794'
+  STALE tests/gameplay/test_main_game_session_scenario.cpp:117 key=r15.entries captured='597' expected='598'
+  STALE tests/gameplay/test_main_game_session_scenario.cpp:217 key=r15.seed_entries captured='597' expected='598'
+  STALE tests/gameplay/test_main_game_session_scenario.cpp:220 key=r15.seed_hash captured='581e1b878bc2cfbb' expected='607f895985e17c6e'
+  STALE tests/gameplay/test_story_script_runner.cpp:639 key=r15.entries captured='597' expected='598'
+  STALE tests/gameplay/test_story_script_runner.cpp:642 key=r15.hash captured='a6ce4727d645f155' expected='c187ff5fc44a2794'
+  STALE tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:248 key=r15.entries captured='597' expected='598'
+  STALE tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:249 key=r15.hash captured='a6ce4727d645f155' expected='c187ff5fc44a2794'
+  STALE tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:333 key=r15.hash captured='a6ce4727d645f155' expected='c187ff5fc44a2794'
+  STALE tests/ps4_app/test_runtime_engine.cpp:204 key=r15.hash captured='a6ce4727d645f155' expected='c187ff5fc44a2794'
+  STALE tests/ps4_app/test_runtime_real_flow.cpp:384 key=r15.entries captured='597' expected='598'
+  STALE tests/playthrough/test_playthrough.cpp:151 key=p20.session_entries captured='597' expected='598'
+  STALE tests/playthrough/CMakeLists.txt:29 key=p20.records captured='769' expected='770'
+  STALE tests/playthrough/CMakeLists.txt:29 key=p20.body_records captured='767' expected='768'
+  STALE tests/parity/test_p20_agent47_scoring_flow_audit.py:110 key=p20.session_entries captured='597' expected='598'
+  STALE tests/parity/test_p20_agent47_scoring_flow_audit.py:110 key=p20.session_hash captured='a6ce4727d645f155' expected='c187ff5fc44a2794'
+  STALE tools/parity/p20_agent47_scoring_flow_audit.py:80 key=p20.session_hash captured='a6ce4727d645f155' expected='c187ff5fc44a2794'
+  STALE tools/parity/p20_agent47_scoring_flow_audit.py:81 key=p20.session_entries captured='597' expected='598'
+  STALE tools/parity/p20_agent47_scoring_flow_audit.py:83 key=r15.seed_hash captured='581e1b878bc2cfbb' expected='607f895985e17c6e'
+  STALE tools/parity/p20_agent47_scoring_flow_audit.py:84 key=r15.seed_entries captured='597' expected='598'
+advisory reference-flow pins stale: 5 (regenerate via agent-21 reference flow)
+  ADV tests/parity/test_p20_agent21_reference_flow.py:240 r15.entries captured=597 expected=598
+  ADV tests/parity/test_p20_agent21_reference_flow.py:243 r15.hash captured=a6ce4727d645f155 expected=c187ff5fc44a2794
+  ADV tools/parity/p20_agent21_reference_flow/run_reference_flow.py:944 r15.entries captured=597 expected=598
+  ADV tools/parity/p20_agent21_reference_flow/run_reference_flow.py:947 r15.hash captured=a6ce4727d645f155 expected=c187ff5fc44a2794
+  ADV tools/parity/p20_agent21_reference_flow/run_reference_flow.py:952 r15.entries captured=597 expected=598
+advisory legacy pin literals outside refreshed files: 10
+  LEGACY docs/parity_playthrough.md:26 (571eb369dfbe3c52)
+  LEGACY tests/gameplay/test_fix12_agent20_r23_bridge.cpp:328 (3a80607ffc002bcb)
+  LEGACY tests/gameplay/test_fix12_agent20_r23_bridge.cpp:320 (571eb369dfbe3c52)
+  LEGACY tests/parity/test_fix12_pin_consistency_audit.py:85 (3a80607ffc002bcb)
+  LEGACY tests/parity/test_fix12_pin_consistency_audit.py:113 (3a80607ffc002bcb)
+  LEGACY tools/parity/fix12_pin_consistency_audit.py:170 (3a80607ffc002bcb)
+  LEGACY tools/parity/fix12_pin_consistency_audit.py:171 (571eb369dfbe3c52)
+  LEGACY tools/parity/fix12_pin_consistency_audit.py:172 (4e4b5d9d06901372)
+  LEGACY tools/parity/fix12_pin_consistency_audit.py:173 (0d71289b94f44938)
+  LEGACY tools/parity/fix12_pin_consistency_audit.py:174 (b4422c30a78f493ab985f260ba1e7420dd216bd249787661c225c0e9d9d0e7dc)
+rc=1

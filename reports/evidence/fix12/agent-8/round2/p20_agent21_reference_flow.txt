@@ -1,0 +1,17 @@
+E
+======================================================================
+ERROR: setUpClass (tests.parity.test_p20_agent21_reference_flow.ReferenceFlowIntegrationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a8\work\a8_fix12_ownerf6\tests\parity\test_p20_agent21_reference_flow.py", line 75, in setUpClass
+    cls.result = rr.run_reference_flow(
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dgps4-a8\work\a8_fix12_ownerf6\tools\parity\p20_agent21_reference_flow\run_reference_flow.py", line 1293, in run_reference_flow
+    raise ReferenceFlowError(
+tools.parity.p20_agent21_reference_flow.run_reference_flow.ReferenceFlowError: oracle assertions failed (2): bar_round.completed: bar_done={'name': 'full_round', 'ticks': 153, 'entries': 598, 'visited_states': 15, 'trace_hash': 'c187ff5fc44a2794'}; bar_round.step_events: steps=598
+
+----------------------------------------------------------------------
+Ran 0 tests in 4.662s
+
+FAILED (errors=1)
+rc=5
