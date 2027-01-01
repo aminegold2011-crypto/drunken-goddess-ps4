@@ -7,6 +7,7 @@
 // prints every state/transition/service event together with the FNV-1a 64-bit
 // trace hash. The committed reference output lives in
 // analysis/gameplay/r15_full_round_trace.txt (regenerate with this tool).
+#include <cerrno>
 #include <cstdint>
 #include <cstdlib>
 #include <fstream>
@@ -31,6 +32,26 @@ void print_usage() {
                  "[--story-bundle PATH]\n";
 }
 
+// P93-12: reject malformed --seed values instead of silently coercing them.
+bool parse_seed(const char* text, std::uint64_t* out) {
+    if (text == nullptr || *text == '\0') {
+        return false;
+    }
+    for (const char* p = text; *p != '\0'; ++p) {
+        if (*p < '0' || *p > '9') {
+            return false;
+        }
+    }
+    errno = 0;
+    char* end = nullptr;
+    const unsigned long long value = std::strtoull(text, &end, 10);
+    if (errno == ERANGE || end == text || end == nullptr || *end != '\0') {
+        return false;
+    }
+    *out = static_cast<std::uint64_t>(value);
+    return true;
+}
+
 } // namespace
 
 int main(int argc, char** argv) {
@@ -53,7 +74,13 @@ int main(int argc, char** argv) {
                 print_usage();
                 return 2;
             }
-            seed = std::strtoull(argv[++i], nullptr, 10);
+            const char* v = argv[++i];
+            if (!parse_seed(v, &seed)) {
+                std::cerr << "error: --seed requires a non-negative decimal integer, got: '"
+                          << v << "'\n";
+                print_usage();
+                return 2;
+            }
         } else if (arg == "--story-bundle") {
             if (i + 1 >= argc) {
                 print_usage();

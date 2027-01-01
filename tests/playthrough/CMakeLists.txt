@@ -26,6 +26,15 @@ if(NOT DG_TARGET_PS4)
             --summary "${CMAKE_CURRENT_BINARY_DIR}/cli_out/summary.json"
   )
   set_tests_properties(dg_playthrough_cli PROPERTIES
-    PASS_REGULAR_EXPRESSION "ok=1 records=735 body_records=733 .* final_screen=load"
+    PASS_REGULAR_EXPRESSION "ok=1 records=749 body_records=747 .* final_screen=load"
   )
+  # P93-12: malformed --seed values must be rejected (exit 2), not coerced
+  # to 0/ULLONG_MAX or partially parsed.
+  foreach(bad_seed abc 12x -1 18446744073709551616)
+    add_test(NAME "dg_playthrough_cli_bad_seed_${bad_seed}"
+      COMMAND dg_playthrough --seed "${bad_seed}")
+    set_tests_properties("dg_playthrough_cli_bad_seed_${bad_seed}" PROPERTIES
+      WILL_FAIL TRUE
+    )
+  endforeach()
 endif()

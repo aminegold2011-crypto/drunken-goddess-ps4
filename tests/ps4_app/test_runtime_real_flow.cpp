@@ -372,12 +372,15 @@ int main() {
   CHECK_STR(round.name, std::string("full_round"));
   CHECK(round.ticks == 32);
   // p95 merged golden + fix12 (p20 recovered bar rules/state machine + p86
-  // scoring + p87 level runtime + fix12 BustPlayer CS_Battle_Lose RemainLife
-  // args and WB_CoinFlip/WaitDelay lines): 562 trace entries, 32 ticks, hash
-  // 0518e3a233655d38 (the pre-p87 p95 candidate produced 559 entries; p87 adds
-  // the Start-state level_runtime trace line and recovered L1R1
-  // FamAlcoholMax=6; fix12 adds 2 BustPlayer lines to the 560-entry golden).
-  CHECK(round.trace.size() == 562);
+  // scoring + p87 level runtime + fix12 P03-C overkill wiring + F1/F2 result
+  // flow): 577 trace entries, 32 ticks, hash c98f26a4ad3313af (agent-53 F2
+  // polarity correction; agent-25 inverted selection was 9f4a407c8322093e).
+  // fix12 F1/F2 (agent-25) rebuilds T26/T27 from the original Kismet and
+  // decoded scripts (+9 rows vs the 568-entry pre-F1/F2 trace: single async
+  // CS_EVENT_010_00 at T26 on the fresh save (MarkFamWon=true), decoded result
+  // commands, Delay(3.0)/Out Coin UI/Turn.End; CS_Battle_Draw completion
+  // drives AddCoinBattleWin/HideCoinUI/RestartMainGame at T27).
+  CHECK(round.trace.size() == 577);
   CHECK(round.visited_states.size() == 15);
   CHECK(round.visited_states.front() == std::string("MapEntry"));
   CHECK(round.visited_states.back() == std::string("GameOver"));

@@ -1,0 +1,52 @@
+fix12 P93-12 agent-9 — path-free + deterministic p20 host-integration evidence
+============================================================================
+
+Final checker JSON: analysis/parity/p20_agent9_host_integration.json
+(also copied to reports/evidence/fix12/agent-9/p20_agent9_host_integration_final.json)
+size = 35916 bytes
+sha256 = 6789d5432c6b91ff7f5a6546a6cf2b48b12444336c9823bf70ab7d73a462a112
+schema = dgps4.p20-agent9-host-integration/2
+pass = true, checks = 13, failed = [], gaps = []
+source_state.head = e7ab0f70ddff664d6eb45e663772399f2be874a6 (commit A, clean tree)
+source_state.dirty = []
+portability.path_free = true
+portability.tokens = [<boot_harness_cli>, <build_dir>, <playthrough_exe>, <repo>, <trace_tool>, <work>]
+
+Reproduction (run twice from two different --work-dir paths, same --out path inside the repo):
+
+  python tools\parity\p20_agent9_host_integration_check.py ^
+    --repo <repo> ^
+    --playthrough-exe <repo>\build\bin\dg_playthrough.exe ^
+    --boot-harness-exe <repo>\build\bin\dg_boot_harness_cli.exe ^
+    --work-dir <work-A> --build-dir <repo>\build ^
+    --out analysis\parity\p20_agent9_host_integration.json
+  -> PASS checks=13 failed=[] skipped=[] gaps=[] trace_sha256=9d15b82d... records=741 (rc=0)
+
+  python tools\parity\p20_agent9_host_integration_check.py ^
+    --repo <repo> ^
+    --playthrough-exe <repo>\build\bin\dg_playthrough.exe ^
+    --boot-harness-exe <repo>\build\bin\dg_boot_harness_cli.exe ^
+    --work-dir <work-B> --build-dir <repo>\build ^
+    --out analysis\parity\p20_agent9_host_integration.json
+  -> PASS checks=13 failed=[] skipped=[] gaps=[] trace_sha256=9d15b82d... records=741 (rc=0)
+
+  Both runs produced byte-identical JSON:
+    run A: 35916 bytes sha256 6789d5432c6b91ff7f5a6546a6cf2b48b12444336c9823bf70ab7d73a462a112
+    run B: 35916 bytes sha256 6789d5432c6b91ff7f5a6546a6cf2b48b12444336c9823bf70ab7d73a462a112
+    identical = true
+
+  (Earlier pre-commit characterization on tree head 0e13547f with 14 dirty files gave the same
+  path-free behavior at 36697 B sha256 ccb000ca36e926818619131d467a873bef9b1265160c004624d16ca1b7851eed,
+  byte-identical across two --work-dir paths once both wrote the same in-repo --out; the only
+  difference between in-repo-out and out-of-repo-out runs was source_state.dirty listing the
+  out-of-repo run itself, which is why the final JSON is regenerated on the clean commit-A tree.)
+
+Leak scan (host paths / drive letters / worktree names) on the final JSON and evidence copies:
+  p20_agent9_host_integration_final.json  size 35916 leaks 0
+  p20_agent31_full_run_acceptance_a9.json size 10048 leaks 0
+  p20_agent35_acceptance_audit_a9.json    size 38597 leaks 0
+
+Checker checks (all pass):
+  audio_provenance, boot_prefix, cli_contract, determinism, linkage, p14_schema,
+  p20_profile, p20_trace_tool, portable_evidence, save_codec, save_load,
+  ui_provenance, video_provenance

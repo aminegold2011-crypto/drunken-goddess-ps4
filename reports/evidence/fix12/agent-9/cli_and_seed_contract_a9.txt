@@ -1,0 +1,46 @@
+== dg_playthrough CLI contract ==
+[help] rc=0
+  stdout: usage: dg_playthrough [--repo-root DIR] [--out DIR] [--save-dir DIR]
+[unknown option] rc=2
+  stdout: usage: dg_playthrough [--repo-root DIR] [--out DIR] [--save-dir DIR]
+  stderr: error: unknown argument: --bogus
+[missing --seed value] rc=2
+  stderr: error: --seed requires a value
+[invalid --seed 'abc'] rc=2
+  stderr: error: --seed requires a non-negative decimal integer, got: 'abc'
+[invalid --seed '12x'] rc=2
+  stderr: error: --seed requires a non-negative decimal integer, got: '12x'
+[invalid --seed '-1'] rc=2
+  stderr: error: --seed requires a non-negative decimal integer, got: '-1'
+[invalid --seed ''] rc=2
+  stderr: error: --seed requires a non-negative decimal integer, got: ''
+[invalid --seed '18446744073709551616'] rc=2
+  stderr: error: --seed requires a non-negative decimal integer, got: '18446744073709551616'
+[valid --seed 12345] rc=0
+  stdout: ok=1 records=741 body_records=739 final_tick=2674 final_screen=load sha256=394e133194cace9a435d62690729ecc9d50f347bb599e1737e51156ee840a0f6 trace=<temp>\a9_final_cli\
+  trace bytes=100661 sha256=394e133194cace9a435d62690729ecc9d50f347bb599e1737e51156ee840a0f6
+  stdout: ok=1 records=741 body_records=739 final_tick=2674 final_screen=load sha256=394e133194cace9a435d62690729ecc9d50f347bb599e1737e51156ee840a0f6 trace=<temp>\a9_final_cli\valid_pt/trace.jsonl
+
+== dg_gameplay_session_trace CLI contract ==
+[help] rc=0
+  stdout: usage: dg_gameplay_session_trace [full_round] [--seed N] [--story-bundle PATH]
+[full_round invalid --seed 'abc'] rc=2
+  stdout: usage: dg_gameplay_session_trace [full_round] [--seed N] [--story-bundle PATH]
+  stderr: error: --seed requires a non-negative decimal integer, got: 'abc'
+[full_round invalid --seed '12x'] rc=2
+  stdout: usage: dg_gameplay_session_trace [full_round] [--seed N] [--story-bundle PATH]
+  stderr: error: --seed requires a non-negative decimal integer, got: '12x'
+[full_round invalid --seed '-1'] rc=2
+  stdout: usage: dg_gameplay_session_trace [full_round] [--seed N] [--story-bundle PATH]
+  stderr: error: --seed requires a non-negative decimal integer, got: '-1'
+[full_round invalid --seed ''] rc=2
+  stdout: usage: dg_gameplay_session_trace [full_round] [--seed N] [--story-bundle PATH]
+  stderr: error: --seed requires a non-negative decimal integer, got: ''
+[full_round invalid --seed '18446744073709551616'] rc=2
+  stdout: usage: dg_gameplay_session_trace [full_round] [--seed N] [--story-bundle PATH]
+  stderr: error: --seed requires a non-negative decimal integer, got: '18446744073709551616'
+[full_round valid --seed 12345] rc=0
+  stdout: scenario=full_round
+  numbered trace rows=568 last=568|32|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=New
+  summary lines: ticks=32 | hash=11582cb9482299e1
+ALL CLI CONTRACT ASSERTIONS PASS

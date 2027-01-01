@@ -363,6 +363,11 @@ struct ProgressSnapshot {
     int max_lp = 3;
     int total_xp = 0;
     int player_level = 1;
+    // BCS_PlayerProgressSubsystem current game level (1-based, DT_GameLevel
+    // row index).  GetDifficulty 0x144e0aad0 forces Hard when this equals the
+    // rule GameLevelCount (5) even if the stored difficulty byte is Normal
+    // (docs/gameplay/scoring_recovered.md H6).  Host default 1 (first level).
+    int current_game_level = 1;
     int run_alcohol_consumed = 0;
     bool fam_won = false;
     bool start_new_game = false;
@@ -401,6 +406,24 @@ public:
         snapshot_.level_advanced_on_this_start = value;
     }
 
+    // fix12 F2/F7 saved-progress bridge (P93-12 host save-load integration):
+    // restores the two BCS_SaveGame-persisted progress fields loaded from a
+    // save into this session:
+    //   * bHasWonAgainstFam [save+0x1b8] -> snapshot_.fam_won. Original
+    //     MarkFamWon 0x144e0d530 tests/updates that save byte and returns true
+    //     only on 0->1, so a Continue from a save with bFamWon=true must see
+    //     fam_won()==true before the next T26 (CS_Battle_Win, not
+    //     CS_EVENT_010_00). Continue (PrepareNormalContinueFromTitle) never
+    //     clears the byte; New Game / Retry reset 0x144e106f0 clears it
+    //     (start_new_game_with_difficulty / reset_progress_for_new_game).
+    //   * AchievedEndingIDs [save+0x168] -> snapshot_.achieved_endings with
+    //     order-preserving dedupe (AchieveEnding 0x144e051a0 appends only when
+    //     absent; the arrays survive New Game / Retry reset 0x144e106f0).
+    // Only these two fields are restored; LP/level/XP remain governed by the
+    // existing host scenario and progress services.
+    void restore_saved_progress(bool saved_has_won_against_fam,
+                                const std::vector<int>& saved_achieved_endings);
+
     // Host/test configuration helpers (not part of the service interface).
     void set_lp(int lp) { snapshot_.lp = lp; }
     int max_lp() const { return snapshot_.max_lp; }
@@ -408,6 +431,8 @@ public:
     void set_coin(int coin) { snapshot_.coin = coin; }
     void set_run_alcohol_consumed(int value) { snapshot_.run_alcohol_consumed = value; }
     void set_difficulty(scoring::Difficulty difficulty) { snapshot_.difficulty = difficulty; }
+    int current_game_level() const { return snapshot_.current_game_level; }
+    void set_current_game_level(int level) { snapshot_.current_game_level = level; }
     void set_save_exists(bool exists) { snapshot_.save_exists = exists; }
     void set_total_xp_and_level(int total_xp, int player_level) {
         snapshot_.total_xp = total_xp;
@@ -558,8 +583,18 @@ struct SessionPolicies {
     // T13 accept/pay decision (PayFamRuleChangeCost / coin/cost predicate is
     // unresolved beyond the recovered Kismet call sites). Default accepts.
     std::function<bool(const SessionContext&, int suggested_rule_id)> accept_fam_rule_suggestion;
-    // G10: GetRetryOpenLevelOptions() recovered p07 U16 (0x144e65a70).
-    // Default resolves challenge_choice_only -> "" else "From=NewGame?".
+    // G10: GetRetryOpenLevelOptions() recovered p07 U16 (0x144e65a70) and
+    // re-verified from the original Shipping exe by the F6 probe
+    // (tools/parity/fix12_agent22_retry_open_level_options.py, agent-22).
+    // Precedence proven from the impl bytes:
+    //   !has_gi || !subsystem -> "From=NewGame?";
+    //   ChallengeCheck(+0x3f0 == 1, demo flag) -> "";
+    //   byte [+0x1b7] != 0 -> "From=Continue?" (checked before +0x1d4/+0x1b5);
+    //   byte [+0x1d4] != 0 || byte [+0x1b5] != 0 -> "";
+    //   else -> "From=NewGame?".
+    // Default evaluates rec_scoring::get_retry_open_level_options over the
+    // SessionContext retry_* mirrors below; challenge_choice_only forces the
+    // challenge path (equivalent to subsystem +0x3f0 == 1).
     std::function<std::string(const SessionContext&)> retry_open_level_options;
     // U16: ResolveRetryButtonText override key for WB_GameOver choice dialog.
     std::function<std::string(const SessionContext&)> retry_text_override_key;
@@ -711,6 +746,18 @@ struct SessionContext {
     int last_coin_delta = 0;
     int last_xp_granted = 0;
     bool challenge_choice_only = false;
+    // F6 GetRetryOpenLevelOptions 0x144e65a70 (agent-22 probe
+    // reports/evidence/fix12/agent22/retry_open_level_options_probe.json):
+    // host mirrors of the subsystem bytes read by the original impl.  GI and
+    // subsystem are present by default so a flags-only row reaches the
+    // precedence chain (the zero-flag default still resolves From=NewGame?).
+    bool retry_has_game_instance = true;   // first getter 0x143d87310 != null
+    bool retry_subsystem_present = true;   // subsystem getter 0x144da8e20 != null
+    bool retry_demo_build = false;         // ShippingDemoFlag 0x144480680 (false in Shipping)
+    int retry_challenge_flag_3f0 = 0;      // byte [+0x3f0]; ChallengeCheck requires == 1
+    bool retry_continue_flag_1b7 = false;  // byte [+0x1b7] -> "From=Continue?"
+    bool retry_block_flag_1d4 = false;     // byte [+0x1d4] -> ""
+    bool retry_block_flag_1b5 = false;     // byte [+0x1b5] -> ""
     bool has_miser_soul = false;
     int overkill_excess = 0;
     int battle_alcohol_score = 0;
@@ -877,5 +924,17 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
 ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
                                        std::shared_ptr<ScriptRunner> script_runner,
                                        SessionPolicies policies);
+
+// Same combined scenario with caller-provided session progress (fix12 helper
+// agent-9 saved-progress bridge): the host save-load / Continue path seeds
+// MemoryProgressService::restore_saved_progress() from the loaded save before
+// entering the round so T26/T28 observe the persisted bHasWonAgainstFam /
+// AchievedEndingIDs. A null pointer keeps the default fresh progress (LP set
+// to 1 by the scenario; fam_won=false, achieved_endings empty), byte-identical
+// to the 3-argument form.
+ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
+                                       std::shared_ptr<ScriptRunner> script_runner,
+                                       SessionPolicies policies,
+                                       std::shared_ptr<MemoryProgressService> progress);
 
 } // namespace dg::gameplay::session

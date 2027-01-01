@@ -4,6 +4,7 @@
 // save -> load playthrough, writes a canonical dg-parity-trace-v1 trace, and
 // prints the record count / final tick / sha256 on stdout. No wall-clock or
 // host paths are written into the trace.
+#include <cerrno>
 #include <cstdint>
 #include <cstdlib>
 #include <filesystem>
@@ -28,6 +29,28 @@ void print_usage() {
     std::cout << "usage: dg_playthrough [--repo-root DIR] [--out DIR] [--save-dir DIR]\n"
                  "                     [--trace FILE] [--summary FILE] [--seed N]\n"
                  "                     [--no-reset-save] [--help]\n";
+}
+
+// P93-12: --seed only accepts a non-negative decimal integer.  The previous
+// std::strtoull(argv, nullptr, 10) silently mapped "abc" to 0, "-1" to
+// ULLONG_MAX and accepted "12x" as 12 instead of failing the launch argument.
+bool parse_seed(const char* text, std::uint64_t* out) {
+    if (text == nullptr || *text == '\0') {
+        return false;
+    }
+    for (const char* p = text; *p != '\0'; ++p) {
+        if (*p < '0' || *p > '9') {
+            return false;
+        }
+    }
+    errno = 0;
+    char* end = nullptr;
+    const unsigned long long value = std::strtoull(text, &end, 10);
+    if (errno == ERANGE || end == text || end == nullptr || *end != '\0') {
+        return false;
+    }
+    *out = static_cast<std::uint64_t>(value);
+    return true;
 }
 
 bool write_text_file(const std::string& path, const std::string& text, std::string* error) {
@@ -104,7 +127,11 @@ int main(int argc, char** argv) {
         } else if (arg == "--seed") {
             const char* v = need_value("--seed");
             if (v == nullptr) return 2;
-            seed = std::strtoull(v, nullptr, 10);
+            if (!parse_seed(v, &seed)) {
+                std::cerr << "error: --seed requires a non-negative decimal integer, got: '"
+                          << v << "'\n";
+                return 2;
+            }
         } else if (arg == "--no-reset-save") {
             reset_save = false;
         } else if (arg == "--help" || arg == "-h") {

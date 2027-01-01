@@ -109,11 +109,24 @@ struct RuntimeEngineStatus {
   int gameplay_script_executions = 0;
   long long gameplay_script_commands = 0;
   int gameplay_script_faults = 0;
+  // fix12 W1 (agent-57): decoded BCS_ChobiCommand_ShowOverkillBonus commands
+  // executed while the round ran. Non-zero proves the session StoryScriptRunner
+  // read the live RuntimeState.battle.fam_overkill written by the P03-C
+  // on_overkill_evaluated handler (CS_EVENT_010_00 If_1 / CS_Battle_Win If_9).
+  int gameplay_script_show_overkill_bonus_commands = 0;
   // P03-C: recovered g02/p07 overkill pushed into RuntimeState.battle through
   // RuntimeGameplayService::apply_battle_overkill on every Cheer evaluation.
   std::uint64_t gameplay_overkill_evaluations = 0;
   std::uint64_t gameplay_overkill_true_count = 0;
   bool gameplay_fam_overkill = false;
+  // fix12 helper agent-9 F2/F7 saved-progress bridge: launch_gameplay seeds the
+  // session MemoryProgressService from the loaded save/profile
+  // (BCS_SaveGame.bHasWonAgainstFam [save+0x1b8] -> fam_won,
+  // AchievedEndingIDs [save+0x168] -> achieved_endings). New Game resets
+  // bHasWonAgainstFam to false via start_new_game_with_difficulty semantics.
+  bool gameplay_progress_seeded_from_save = false;
+  bool gameplay_saved_has_won_against_fam = false;
+  int gameplay_saved_achieved_ending_count = 0;
   bool search_started = false;
   bool search_active = false;
   std::uint64_t search_events = 0;

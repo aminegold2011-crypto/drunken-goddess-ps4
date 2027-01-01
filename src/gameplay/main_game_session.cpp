@@ -13,6 +13,7 @@
 #include "gameplay/p16_agent12_fam_session.h"
 #include "gameplay/p16_agent37_fam_session.h"
 #include "gameplay/p87_agent43_fam_level_state.h"
+#include "gameplay/story_script_runner.h"
 
 #include <algorithm>
 #include <iomanip>
@@ -417,10 +418,11 @@ int MemoryProgressService::add_battle_xp(int amount) {
     state.max_lp = snapshot_.max_lp;
     state.difficulty =
         snapshot_.difficulty == scoring::Difficulty::Hard ? 1LL : 0LL;
-    // ProgressSnapshot carries no current game level, so the H6 final-level
-    // Hard force (GetDifficulty 0x144e0aad0) is not modelled here (same as
-    // scoring::apply_battle_xp's recovered path).
-    state.current_game_level = 1;
+    // H6 final-level Hard force (GetDifficulty 0x144e0aad0): when the current
+    // game level equals rule GameLevelCount (5) the effective difficulty is
+    // Hard regardless of the stored Normal/Hard byte.  ProgressSnapshot now
+    // carries current_game_level (default 1 = first level, no force).
+    state.current_game_level = snapshot_.current_game_level;
     state.run_alcohol_consumed = snapshot_.run_alcohol_consumed;
     const rec_scoring::BattleXpResult result =
         rec_scoring::add_battle_xp(state, amount, &rows, &rule);
@@ -437,6 +439,24 @@ void MemoryProgressService::achieve_ending(int ending_id) {
     if (std::find(snapshot_.achieved_endings.begin(), snapshot_.achieved_endings.end(),
                   ending_id) == snapshot_.achieved_endings.end()) {
         snapshot_.achieved_endings.push_back(ending_id);
+    }
+}
+
+void MemoryProgressService::restore_saved_progress(
+    bool saved_has_won_against_fam,
+    const std::vector<int>& saved_achieved_endings) {
+    // BCS_SaveGame bHasWonAgainstFam (+0x1b8) restored as-is: Continue keeps
+    // the loaded value; New Game / Retry reset 0x144e106f0 clears it.
+    snapshot_.fam_won = saved_has_won_against_fam;
+    // AchievedEndingIDs (+0x168): the native subsystem array mirrors the saved
+    // array and AchieveEnding 0x144e051a0 only appends when absent, so keep
+    // first-seen order and drop duplicate ids.
+    snapshot_.achieved_endings.clear();
+    for (const int ending_id : saved_achieved_endings) {
+        if (std::find(snapshot_.achieved_endings.begin(), snapshot_.achieved_endings.end(),
+                      ending_id) == snapshot_.achieved_endings.end()) {
+            snapshot_.achieved_endings.push_back(ending_id);
+        }
     }
 }
 
@@ -561,19 +581,25 @@ SessionPolicies default_session_policies() {
         return suggested_rule_id > 0;
     };
     // G10 GetRetryOpenLevelOptions recovered from p07 U16
-    // (0x144e65a70, vectors U16_018..U16_027):
-    //   no subsystem / GI -> "From=NewGame?"; ChallengeCheck (+0x3f0) -> "";
-    //   continue byte +0x1b7 -> "From=Continue?"; +0x1d4 or +0x1b5 -> "";
-    //   otherwise -> "From=NewGame?".
-    // The session models the challenge path as bChallengeChoiceOnly; the
-    // continue/blocked flags are host policy inputs until save state exposes
-    // them. No-GI/no-flag default therefore resolves to From=NewGame?, not an
-    // invented empty option string.
+    // (0x144e65a70, vectors U16_018..U16_027) and re-proven from the original
+    // Shipping exe by the F6 probe (agent-22):
+    //   no GI / no subsystem -> "From=NewGame?";
+    //   ChallengeCheck -> "" (subsystem +0x3f0 exactly 1; demo flag false in
+    //     Shipping, byte 0x144480680 = 32 c0 c3);
+    //   continue byte +0x1b7 -> "From=Continue?" (checked before +0x1d4/+0x1b5);
+    //   +0x1d4 or +0x1b5 -> ""; otherwise -> "From=NewGame?".
+    // bChallengeChoiceOnly forces the challenge path (equivalent to +0x3f0==1);
+    // otherwise the subsystem +0x3f0 byte is modelled by the host mirror. The
+    // continue/blocked bytes are host policy inputs until save state exposes
+    // them; the zero-flag default still resolves From=NewGame?.
     policies.retry_open_level_options = [](const SessionContext& ctx) {
-        if (ctx.challenge_choice_only) {
-            return std::string();
-        }
-        return std::string("From=NewGame?");
+        const long long challenge_flag =
+            ctx.challenge_choice_only ? 1 : ctx.retry_challenge_flag_3f0;
+        return rec_scoring::get_retry_open_level_options(
+            ctx.retry_has_game_instance, ctx.retry_subsystem_present,
+            challenge_flag, ctx.retry_continue_flag_1b7 ? 1 : 0,
+            ctx.retry_block_flag_1d4 ? 1 : 0, ctx.retry_block_flag_1b5 ? 1 : 0,
+            ctx.retry_demo_build);
     };
     // p07 U16: retry label resolver recovered (ResolveRetryButtonText).
     // Empty override uses the resolved default key; hide byte +0x340 -> false.
@@ -1972,6 +1998,114 @@ public:
 };
 
 // ---------------------------------------------------------------------------
+// fix12 F1/F2: recovered battle-result coin award + decoded script commands
+// ---------------------------------------------------------------------------
+
+// p86: CalcVictoryCoinReward (p07 U08, 0x144ded2b0) input assembled from the
+// live session mirrors; the recovered default runs without a host override.
+scoring::VictoryCoinReward evaluate_session_victory_coin(const SessionContext& ctx) {
+    scoring::VictoryCoinInput input;
+    input.alcohol_score = ctx.battle_alcohol_score;
+    input.game_level_index = ctx.game_level_index;
+    input.player_level = ctx.progress->player_level();
+    input.overkill_excess = ctx.overkill_excess;
+    input.difficulty = ctx.progress->difficulty();
+    // p16 agent-12: recovered item effect magnitude (MultiplyCostCoin)
+    // replaces bar::describe_fam_rule on the default session path.
+    input.fam_rule_coin_multiplier =
+        fam_session::fam_session_rule_coin_multiplier(ctx.active_fam_rule_id);
+    input.has_miser_soul = ctx.has_miser_soul;
+    return scoring::evaluate_victory_coin_reward(input, ctx.scoring_hooks);
+}
+
+// Execute the recovered AddCoin side of CalcVictoryCoinReward @1596 /
+// AddCoin @1646 (GA_MainGameState_BustBartender) and of the decoded
+// BP_ChobiCommand_AddCoinBattleWin_C ubergraph resume (CalcVictoryCoinReward
+// @pc56 -> PlayerProgress::AddCoin @pc136). One award per decoded
+// AddCoinBattleWin command; whether the script command and the state's later
+// coin-UI continuation both call AddCoin in the shipped runtime (double-award)
+// stays BLOCKED on live runtime capture.
+int award_victory_coin(SessionContext& ctx, std::string_view state, std::uint64_t tick) {
+    const scoring::VictoryCoinReward reward = evaluate_session_victory_coin(ctx);
+    ctx.record("victory_coin", state, tick,
+               "base=" + std::to_string(reward.coins_before_multipliers) +
+                   " coins=" + std::to_string(reward.coins) +
+                   " resolved=" + bool_text(reward.resolved) +
+                   " unresolved=" + std::string(reward.unresolved_id));
+    const int before_coin = ctx.progress->coin();
+    if (reward.coins != 0) {
+        ctx.progress->add_coin(reward.coins);
+    }
+    const int after_coin = ctx.progress->coin();
+    ctx.last_coin_delta = reward.coins;
+    ctx.record("add_coin", state, tick,
+               "amount=" + std::to_string(reward.coins) + " coin=" +
+                   std::to_string(before_coin) + "->" + std::to_string(after_coin));
+    if (ctx.presentation) {
+        ctx.presentation->update_coin_display(before_coin, after_coin);
+        ctx.presentation->play_sequence("CurveFloat_WinItemDrop");
+    }
+    return reward.coins;
+}
+
+// Decoded result-script command effects shared by the BustBartender result
+// scripts (CS_Battle_Win / CS_EVENT_010_00) and CS_Battle_Draw (BustBoth).
+// The command booleans come from scoring::plan_battle_coin_flow (decoded
+// event_scripts.json / event_handler_contract.json), never host guesses:
+//   * ShowOverkillBonus / HideOverkillBonus -> WB_OverkillBonus
+//     (ShowOverkillBonus sits behind the decoded FamOverkill If, so it only
+//     shows when ctx.overkill_excess > 0; HideOverkillBonus is unconditional).
+//   * AddCoinBattleWin -> Pop Coin UI -> Delay(0.5) -> CalcVictoryCoinReward
+//     -> AddCoin(reward) (awarded once, see award_victory_coin).
+//   * HideCoinUI -> hide WB_MainGame (the command enumerates WB_MainGame_C).
+//   * ShowLevelUp -> WB_LevelUpOk result dialog.
+//   * StartSearchMode(win) -> SearchModeService::start(win, false).
+void apply_battle_result_script_commands(SessionContext& ctx, std::string_view state,
+                                         std::uint64_t tick, std::string_view script_id,
+                                         const scoring::BattleCoinFlowPlan& plan) {
+    if (plan.runs_show_overkill_bonus && ctx.overkill_excess > 0) {
+        ctx.record("script_command", state, tick, "ShowOverkillBonus");
+        if (ctx.presentation) {
+            ctx.presentation->show_widget("WB_OverkillBonus");
+        }
+    }
+    if (plan.runs_add_coin_battle_win) {
+        ctx.record("script_command", state, tick,
+                   "AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin");
+        award_victory_coin(ctx, state, tick);
+    }
+    if (plan.runs_hide_coin_ui) {
+        ctx.record("script_command", state, tick, "HideCoinUI");
+        if (ctx.presentation) {
+            ctx.presentation->hide_widget("WB_MainGame");
+        }
+    }
+    if (plan.runs_show_overkill_bonus) {
+        ctx.record("script_command", state, tick, "HideOverkillBonus");
+        if (ctx.presentation) {
+            ctx.presentation->hide_widget("WB_OverkillBonus");
+        }
+    }
+    if (plan.runs_show_level_up) {
+        ctx.record("script_command", state, tick, "ShowLevelUp");
+        if (ctx.presentation) {
+            ctx.presentation->show_widget("WB_LevelUpOk");
+        }
+    }
+    if (plan.runs_start_search_mode) {
+        ctx.record("script_command", state, tick,
+                   std::string("StartSearchMode win=") +
+                       bool_text(plan.start_search_mode_win));
+        ctx.record("search_mode_start", state, tick,
+                   "SearchModeService::start(" + bool_text(plan.start_search_mode_win) +
+                       ", false) <- " + std::string(script_id) + " StartSearchMode");
+        if (ctx.search_mode) {
+            ctx.search_mode->start(plan.start_search_mode_win, false);
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
 // BustBartender (T26)
 // ---------------------------------------------------------------------------
 
@@ -1985,51 +2119,83 @@ public:
         ctx.current_tick = sm.tick_index();
         begin_gameplay_state(ctx, StateIndex::BustBartender, sm);
         ctx.last_bust_outcome = "BustBartender";
-        ctx.run_script("CS_EVENT_010_00", true);
-        ctx.run_script("CS_Battle_Win", false);
 
-        scoring::VictoryCoinInput input;
-        input.alcohol_score = ctx.battle_alcohol_score;
-        input.game_level_index = ctx.game_level_index;
-        input.player_level = ctx.progress->player_level();
-        input.overkill_excess = ctx.overkill_excess;
-        input.difficulty = ctx.progress->difficulty();
-        // p16 agent-12: recovered item effect magnitude (MultiplyCostCoin)
-        // replaces bar::describe_fam_rule on the default session path.
-        input.fam_rule_coin_multiplier =
-            fam_session::fam_session_rule_coin_multiplier(ctx.active_fam_rule_id);
-        input.has_miser_soul = ctx.has_miser_soul;
-        const scoring::VictoryCoinReward reward =
-            scoring::evaluate_victory_coin_reward(input, ctx.scoring_hooks);
-        ctx.record("victory_coin", name(), sm.tick_index(),
-                   "base=" + std::to_string(reward.coins_before_multipliers) +
-                       " coins=" + std::to_string(reward.coins) +
-                       " resolved=" + bool_text(reward.resolved) +
-                       " unresolved=" + std::string(reward.unresolved_id));
-        const int before_coin = ctx.progress->coin();
-        if (reward.coins != 0) {
-            ctx.progress->add_coin(reward.coins);
-        }
-        const int after_coin = ctx.progress->coin();
-        ctx.last_coin_delta = reward.coins;
-        ctx.record("add_coin", name(), sm.tick_index(),
-                   "amount=" + std::to_string(reward.coins) +
-                       " coin=" + std::to_string(before_coin) + "->" +
-                       std::to_string(after_coin));
-        if (ctx.presentation) {
-            ctx.presentation->update_coin_display(before_coin, after_coin);
-            ctx.presentation->play_sequence("CurveFloat_WinItemDrop");
-        }
+        // fix12 F2 (agent-23/agent-46 Kismet evidence, original
+        // GA_MainGameState_BustBartender): K2_ActivateAbility @6117 gate ->
+        // Bust @6909 -> @4319 PlayerProgress->MarkFamWon() @4349 ->
+        // SwitchValue @4546 selects exactly ONE script. Original MarkFamWon
+        // impl 0x144e0d530 (thunk 0x144d248f0, BCS_PlayerProgressSubsystem
+        // name->exec table 0x7918510 entry #101) returns TRUE iff it newly set
+        // save bFamWon (+0x1b8) 0->1, FALSE when already set (reset
+        // 0x144e106f0 clears +0x1b8); @4391 Temp_bool_Variable =
+        // MarkFamWon_ReturnValue; SwitchValue: true -> CS_EVENT_010_00
+        // (@4410), false -> CS_Battle_Win (@4429). Hence FIRST win
+        // (fam_won false before the call -> MarkFamWon=true) runs
+        // CS_EVENT_010_00 and a repeat win (already fam_won -> MarkFamWon=
+        // false) runs CS_Battle_Win (fix12 agent-53 polarity correction of
+        // agent-25 0bec5b2a) -> RunScriptAsync @4546 ->
+        // Activate @4926 -> Create WB_CoinFlip_C @4963 + AddToViewport(0)
+        // @5035. CalcVictoryCoinReward @1596 / AddCoin @1646 / Delay(3.0)
+        // @1687 / Out Coin UI @1485 / OnPressedAccept @1521 live in the later
+        // coin-UI continuation, so no coin is awarded before the script runs.
+        // The port drives that continuation from the script completion
+        // callback (a23 lifecycle probe contract) and executes the decoded
+        // result-script commands through scoring::plan_battle_coin_flow.
+        // Original MarkFamWon() returns true iff bFamWon was 0 before the call
+        // (newly won). Port ProgressService::mark_fam_won() keeps its void
+        // interface (a23 lifecycle probe overrides it), so model the return
+        // value by sampling fam_won() immediately before the call.
+        const bool newly_fam_won = !ctx.progress->fam_won();
         ctx.progress->mark_fam_won();
         ctx.record("mark_fam_won", name(), sm.tick_index(), "fam_won=true");
-        broadcast(sm, ctx, name(), session_events::kTurnEnd); // K[28] @875
-        ctx.last_bust_transition = "T26";
-        replace_with(sm, ctx_, StateIndex::BustBartender, StateIndex::ChoiseSkillItem, "T26");
+        const std::string script_id =
+            newly_fam_won ? "CS_EVENT_010_00" : "CS_Battle_Win";
+        ctx.record("script_select", name(), sm.tick_index(),
+                   "MarkFamWon=" + bool_text(newly_fam_won) + " -> " + script_id +
+                       " (SwitchValue @4546)");
+        if (ctx.presentation) {
+            ctx.presentation->show_widget("WB_CoinFlip");
+        }
+        ctx.record("coin_flip_ui", name(), sm.tick_index(),
+                   "WB_CoinFlip Create @4963 -> AddToViewport(0) @5035");
+
+        StateMachine* machine = &sm;
+        const std::shared_ptr<SessionContext> self = ctx_;
+        auto fired = std::make_shared<bool>(false);
+        auto on_script_finished = [self, machine, fired, script_id]() {
+            if (*fired || self->active_state != StateIndex::BustBartender) {
+                return;
+            }
+            *fired = true;
+            SessionContext& c = *self;
+            const std::uint64_t tick = machine->tick_index();
+            const scoring::BattleCoinFlowPlan plan =
+                scoring::plan_battle_coin_flow(script_id, c.scoring_hooks);
+            apply_battle_result_script_commands(c, "BustBartender", tick, script_id, plan);
+            // Coin-UI continuation: Delay(3.0) @1687 (SkipOffset=1367) ->
+            // WB_MainGame Out Coin UI @1485 -> OnPressedAccept @1521 -> fade /
+            // Turn.End @875 -> ChoiseSkillItem (T26).
+            c.record("wait_delay", "BustBartender", tick,
+                     "Delay=3.000000 SkipOffset=1367");
+            c.record("coin_ui", "BustBartender", tick,
+                     "WB_MainGame Out Coin UI -> OnPressedAccept");
+            broadcast(*machine, c, "BustBartender", session_events::kTurnEnd); // K[28] @875
+            c.last_bust_transition = "T26";
+            replace_with(*machine, self, StateIndex::BustBartender,
+                         StateIndex::ChoiseSkillItem, "T26",
+                         "after " + script_id +
+                             " completion (MarkFamWon -> RunScriptAsync -> WB_CoinFlip)");
+        };
+        // Original OnCompleted/OnAborted/OnFailed callbacks are equivalent
+        // no-op pops; the port routes all three to the same continuation so a
+        // faulted/missing script cannot stall the turn.
+        ctx.run_script(script_id, true, on_script_finished, ScriptRunArgs{},
+                       on_script_finished);
     }
 };
 
 // ---------------------------------------------------------------------------
-// BustBoth (T27 terminal)
+// BustBoth (T27: CS_Battle_Draw result -> RestartMainGame -> Start)
 // ---------------------------------------------------------------------------
 
 class BustBothState final : public SessionStateBase {
@@ -2042,23 +2208,55 @@ public:
         ctx.current_tick = sm.tick_index();
         begin_gameplay_state(ctx, StateIndex::BustBoth, sm);
         ctx.last_bust_outcome = "BustBoth";
-        // T27 recovered (p05): CS_Battle_Draw export18 -> RestartMainGame
-        // 0x144df5ed0 -> EndGamePhase -> reset slots -> StartGamePhase
-        // 0x144df8240 -> GA_MainGameState_Start.
-        ctx.run_script("CS_Battle_Draw", true); // K[4] @127 RunScriptAsync
-        ctx.record("restart_main_game", name(), sm.tick_index(),
-                   "CS_Battle_Draw -> RestartMainGame 0x144df5ed0 -> EndGamePhase");
-        ctx.board_glasses.clear();
-        ctx.board_glass_count = 0;
-        ctx.player_glass_slot = -1;
-        ctx.fam_glass_slot = -1;
-        ctx.both_glass_slot = -1;
-        ctx.fam_glass_selected = false;
-        ctx.start_game_phase_finished_opening = true;
-        ctx.record("start_game_phase", name(), sm.tick_index(),
-                   "StartGamePhase 0x144df8240 -> GA_MainGameState_Start");
-        replace_with(sm, ctx_, StateIndex::BustBoth, StateIndex::Start, "T27",
-                     "CS_Battle_Draw -> RestartMainGame -> StartGamePhase -> GA_MainGameState_Start");
+
+        // fix12 F1/F7 (agent-23 Kismet evidence, original
+        // GA_MainGameState_BustBoth): K2_ActivateAbility @604 -> @127
+        // RunScriptAsync(CS_Battle_Draw), binds OnStarted (no-op) and
+        // OnCompleted/OnAborted/OnFailed -> K2_EndAbility @10; no
+        // WB_Ending_Kari / GameOver transition. CS_Battle_Draw executes
+        // decoded commands (event_scripts.json): AddCoinBattleWin @26
+        // (BP_ChobiCommand_AddCoinBattleWin_C: Pop Coin UI -> Delay(0.5) ->
+        // CalcVictoryCoinReward -> AddCoin(reward)) -> HideCoinUI @30 ->
+        // Wait -> RestartMainGame @45 (0x144df5ed0 -> EndGamePhase -> reset
+        // slots -> StartGamePhase 0x144df8240 -> GA_MainGameState_Start,
+        // T27). Everything runs from the completion callback so a deferred
+        // runner never restarts or awards before script completion.
+        StateMachine* machine = &sm;
+        const std::shared_ptr<SessionContext> self = ctx_;
+        auto fired = std::make_shared<bool>(false);
+        auto on_script_finished = [self, machine, fired]() {
+            if (*fired || self->active_state != StateIndex::BustBoth) {
+                return;
+            }
+            *fired = true;
+            SessionContext& c = *self;
+            const std::uint64_t tick = machine->tick_index();
+            const scoring::BattleCoinFlowPlan plan =
+                scoring::plan_battle_coin_flow("CS_Battle_Draw", c.scoring_hooks);
+            apply_battle_result_script_commands(c, "BustBoth", tick, "CS_Battle_Draw", plan);
+            if (plan.runs_restart_main_game) {
+                c.record("script_command", "BustBoth", tick, "RestartMainGame");
+                c.record("restart_main_game", "BustBoth", tick,
+                         "CS_Battle_Draw -> RestartMainGame 0x144df5ed0 -> EndGamePhase");
+                c.board_glasses.clear();
+                c.board_glass_count = 0;
+                c.player_glass_slot = -1;
+                c.fam_glass_slot = -1;
+                c.both_glass_slot = -1;
+                c.fam_glass_selected = false;
+                c.start_game_phase_finished_opening = true;
+                c.record("start_game_phase", "BustBoth", tick,
+                         "StartGamePhase 0x144df8240 -> GA_MainGameState_Start");
+                replace_with(*machine, self, StateIndex::BustBoth, StateIndex::Start, "T27",
+                             "CS_Battle_Draw -> RestartMainGame -> StartGamePhase -> "
+                             "GA_MainGameState_Start");
+            }
+        };
+        // OnCompleted/OnAborted/OnFailed all reach K2_EndAbility @10; the
+        // decoded CS_Battle_Draw commands are what drive the coin award,
+        // HideCoinUI and RestartMainGame.
+        ctx.run_script("CS_Battle_Draw", true, on_script_finished, ScriptRunArgs{},
+                       on_script_finished);
     }
 };
 
@@ -2576,17 +2774,53 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
 ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
                                        std::shared_ptr<ScriptRunner> script_runner,
                                        SessionPolicies policies) {
+    return run_full_round_scenario(rng_seed, std::move(script_runner), std::move(policies),
+                                   std::shared_ptr<MemoryProgressService>{});
+}
+
+ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
+                                       std::shared_ptr<ScriptRunner> script_runner,
+                                       SessionPolicies policies,
+                                       std::shared_ptr<MemoryProgressService> progress) {
     using namespace session_events;
 
     SessionDependencies deps;
     deps.policies = std::move(policies);
-    auto progress = std::make_shared<MemoryProgressService>();
+    if (!progress) {
+        progress = std::make_shared<MemoryProgressService>();
+    }
+    // Host deterministic LP setup of the synthetic round (unchanged from the
+    // original 3-argument form; saved-progress callers keep fam_won /
+    // achieved_endings restored by restore_saved_progress()).
     progress->set_lp(1); // LP remains for the first player bust; set to 0 before the final one.
     deps.progress = progress;
     if (script_runner) {
         deps.scripts = std::move(script_runner);
     } else {
         deps.scripts = std::make_shared<MemoryScriptRunner>(true);
+    }
+    // P03-C: the decoded EventScript runner evaluates BCS_ChobiCondition_*
+    // predicates (for example BCS_ChobiCondition_FamOverkill in CS_Battle_Win
+    // If@25 and CS_EVENT_010_00 If@7) over its RuntimeState snapshot. In the
+    // original game those conditions read the live subsystem, so push each
+    // Cheer's recovered overkill evaluation into the StoryScriptRunner state
+    // before the victory/win scripts run (the MemoryScriptRunner has no
+    // decoded predicates and is left untouched). Existing caller observers
+    // (RuntimeEngine::launch_gameplay -> apply_battle_overkill/status) still
+    // run afterwards and remain idempotent.
+    if (auto story_runner =
+            std::dynamic_pointer_cast<StoryScriptRunner>(deps.scripts)) {
+        auto previous = deps.policies.on_overkill_evaluated;
+        deps.policies.on_overkill_evaluated =
+            [story_runner, previous = std::move(previous)](
+                const SessionContext& ctx) {
+                dg::event_runtime::apply_fam_overkill(
+                    story_runner->condition_state(), ctx.fam_intoxication,
+                    ctx.fam_alcohol_max, ctx.scoring_hooks);
+                if (previous) {
+                    previous(ctx);
+                }
+            };
     }
     deps.presentation = std::make_shared<MemoryPresentationService>();
     deps.search_mode = std::make_shared<MemorySearchModeService>();
