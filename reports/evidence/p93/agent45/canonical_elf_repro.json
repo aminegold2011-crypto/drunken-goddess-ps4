@@ -1,0 +1,87 @@
+{
+ "schema": "dgps4.p93.agent45.canonical_elf_repro.v1",
+ "agent": 45,
+ "task": "p93",
+ "generated_utc": "2027-01-01T00:47:42Z",
+ "source_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+ "source_ref": "origin/agent-1/help-p95 (p95 merged tip + p87)",
+ "source_export": "git archive 5ad3c14a -> 2821 files, sha256 manifest byte-identical (0 diff) to agent-44 src_p95_p87 tarball",
+ "build_host": "agent-45 (C:/dgps4-a45/work/p93_agent45/build_5ad)",
+ "build_script": "C:/dgps4-a45/work/p93_agent45/build_canonical_a45.sh",
+ "compile_env": {
+  "MSYS_NO_PATHCONV": "1",
+  "MSYS2_ARG_CONV_EXCL": "*"
+ },
+ "cmake_args": [
+  "-G Ninja",
+  "-DCMAKE_TOOLCHAIN_FILE=<src>/cmake/toolchains/ps4.cmake",
+  "-DCMAKE_BUILD_TYPE=Release",
+  "-DDG_TARGET_PS4=ON",
+  "-DDG_RENDER_PS4_GNM=ON",
+  "-DDG_OPENGNM_LIBRARY=<tools>/libopengnm.a",
+  "-DDG_PS4_SHADER_DIR=/app0/assets/shaders",
+  "-DDG_BUILD_TESTS=OFF"
+ ],
+ "CMakeCache_DG_PS4_SHADER_DIR": "/app0/assets/shaders",
+ "toolchain": {
+  "cc": "clang version 20.1.8 (C:/Program Files/LLVM/bin/clang.exe)",
+  "ps4_toolchain": "OpenOrbis v0.5.4 (copied from agent-30 tools/PS4Toolchain)",
+  "libopengnm_sha256": "fd82adff011490d6e279b05736dfbb92153c6a0fec82696b27ff31716f5f749f",
+  "libopengnm_bytes": 440932
+ },
+ "result": {
+  "bytes": 8561560,
+  "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+ },
+ "byte_identical_to_a44_out_elf": true,
+ "token_scan": {
+  "C:/": 0,
+  "Program Files": 0,
+  "dgps4-a": 0,
+  "/app0/assets/shaders": 1,
+  "nul_wrapped_/app0/assets/shaders": 1,
+  "offset": 5527989
+ },
+ "entry_audit": {
+  "elf": "7/7 PASS",
+  "source": "10/10 PASS"
+ },
+ "duration_seconds": 71.5,
+ "controls": [
+  {
+   "tree": "ef7b95f4 + 5 p28 files",
+   "shader_dir_flag": "C:/Program Files/Git/app0/assets/shaders (Git Bash MSYS mangling, -DDG_PS4_SHADER_DIR=/app0/assets/shaders passed unquoted through bash)",
+   "bytes": 8424520,
+   "sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+   "note": "reproduces shipped-broken p92 golden/p93 interim ELF; 1 host token C:/Program Files/Git/app0/assets/shaders"
+  },
+  {
+   "tree": "ef7b95f4 + 5 p28 files",
+   "shader_dir_flag": "/app0/assets/shaders (MSYS_NO_PATHCONV=1, explicit)",
+   "bytes": 8424520,
+   "sha256": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208",
+   "note": "first fixed-shader ELF; 2 clean builds byte-identical"
+  },
+  {
+   "tree": "ef7b95f4 + 5 p28 files",
+   "shader_dir_flag": "omitted (compile-time default)",
+   "bytes": 8424520,
+   "sha256": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208",
+   "note": "default matches clean flag"
+  },
+  {
+   "tree": "origin/agent-2/p95 a900566a",
+   "shader_dir_flag": "/app0/assets/shaders clean",
+   "bytes": 8539832,
+   "sha256": "950c7ed01da72b40268826968eca36d7fdfcbfb4eff0fd9558c3f1b8835ca3f8",
+   "note": "rebuilt by agent-44; also rebuilt by agent-29 byte-identical"
+  },
+  {
+   "tree": "5ad3c14a (p95+p87)",
+   "shader_dir_flag": "/app0/assets/shaders clean",
+   "bytes": 8561560,
+   "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+   "note": "canonical; rebuilt here byte-identical to agent-44 and agent-29"
+  }
+ ]
+}

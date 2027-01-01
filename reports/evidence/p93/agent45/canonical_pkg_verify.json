@@ -1,0 +1,126 @@
+{
+ "schema": "dgps4.p93.agent45.canonical_pkg_verify.v1",
+ "agent": 45,
+ "task": "p93",
+ "generated_utc": "2027-01-01T00:51:16Z",
+ "artifact": {
+  "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+  "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "bytes": 2784952320,
+  "md5": "2ff15c6578807a96f54cb398f18ca41a",
+  "md5_note": "matches gofile-reported md5 for upload https://gofile.io/d/bIQhZEZ8 (a38) / https://gofile.io/d/shdjU7So (a25/a13)",
+  "origin": "agent-30 C:/dgps4-a30/work/p93_a44_final_p95p87/out (agent-44 canonical p95+p87 build); pulled to a45 via tar, local sha256/md5/bytes verified"
+ },
+ "embedded": {
+  "elf": {
+   "path": "out/drunken_goddess.elf",
+   "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+   "bytes": 8561560,
+   "byte_identical_to_a45_independent_rebuild": true
+  },
+  "eboot": {
+   "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+   "bytes": 6904240
+  },
+  "oelf": {
+   "sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3"
+  }
+ },
+ "pkgtool": {
+  "validate_ok_checks": 28,
+  "validate_fail_checks": 0,
+  "extract_verified_files": 421
+ },
+ "build_info": {
+  "sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+  "bytes": 2776,
+  "extra_file_count": 321,
+  "shader_file_count": 7,
+  "split_release": 0,
+  "packaging": "ok",
+  "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+  "repo_commit_at_build": "5ad3c14af19980e608cbaf7f840f82773c52d967"
+ },
+ "extract_a45": {
+  "files": 422,
+  "bytes": 2762823233,
+  "extras": 321,
+  "extras_bytes": 191388946,
+  "boot_pins": {
+   "analysis/gameplay/blueprint_probe.json": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9 (119926)",
+   "analysis/gameplay/extracted/event_scripts/title.json": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d (8457)",
+   "analysis/video/video_inventory.json": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817 (491557)"
+  },
+  "uniform720_manifest": {
+   "copies": [
+    "assets/prepared_movies_manifest.json",
+    "movies/prepared_movies_manifest.json",
+    "analysis/video/prepared_movies_manifest.json"
+   ],
+   "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+   "bytes": 292017,
+   "semantic_pack_digest": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+   "movies": "85/85 1280x720 transcode, output_bytes 118,386,369"
+  },
+  "shaders": {
+   "count": 7,
+   "manifest_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+   "validate_sb": "7/7 OK"
+  },
+  "eboot_tokens": {
+   "bytes": 6904240,
+   "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+   "host_program_files_tokens": 0,
+   "mangled_git_app0": 0,
+   "clean_/app0/assets/shaders_count": 1,
+   "nul_wrapped": 1,
+   "C:_tokens": 1,
+   "C:_token_note": "only create-fself -in input path metadata at 0x65c1a9 (C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf)"
+  }
+ },
+ "independent_verifiers_run_on_a45": {
+  "agent12_latest_default_pin": {
+   "tool": "origin/agent-12/help-p93@165d518f verify_final_v21_agent12.py",
+   "verdict": "PASS",
+   "total": 162,
+   "passed": 162,
+   "failed": 0,
+   "note": "default canonical ELF pin a1b86d9f, no --declared-elf-sha256 override"
+  },
+  "agent24_payload_audit": {
+   "tool": "origin/agent-24/help-p93 tools/ps4/p93/agent24/audit_staging_payload_agent24.py + contract_default.json",
+   "pass": true,
+   "checks": "33/33"
+  },
+  "agent11_uniform720": {
+   "tool": "origin/agent-11/help-p93 tools/ps4/p93/agent11/verify_uniform720_manifest.py",
+   "ok": true,
+   "checks": "2252/2252 failed=0"
+  }
+ },
+ "metadata_note": "a44 out/reproduce.sh regenerated with repo_commit_at_build=5ad3c14af19980e608cbaf7f840f82773c52d967 (96,268 B sha256 7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c, bash -n ok). At agent-45 check 00:44Z a30 out/SHA256SUMS.txt was 1,482 B sha256 769eb36c... (17 entries incl reproduce.sh 7f539d3a); a44 reported a 1,664 B b7e43bc2 regen adding agent6 audit JSONs not yet visible on a30 out.",
+ "earlier_fixed_elf_work": {
+  "note": "agent-45 independently built F5F288ED fixed-shader ELF (ef7b95f4+5 p28 files) and a full single-file PKG b8bf26eb (2,784,821,248 B) which PASSED agent12 e9e2b904 162/162, agent24 33/33, agent11 2252/2252; superseded by owner-declared canonical a1b86d9f/c1d9a22a"
+ },
+ "hardware_status": "PS4 console boot of c1d9a22a NOT yet confirmed on hardware (PENDING); host closure/boot-slice evidence from a46/a13/a25: reached title, 50/50 checks, plus negative control (removing 3 boot files -> AssetMissing Boot.umap).",
+ "official_fresh_download": {
+  "tool": "tools/ps4/p93/agent38/verify_delivery_download.py + gofile_wt_bridge.js (origin/agent-38/help-p93@f1f11ec6)",
+  "url": "https://gofile.io/d/mIkbc6ge",
+  "gofile_content_code": "mIkbc6ge",
+  "gofile_file_id": "e0e540b3-c54d-4588-8dbd-55a3aa9aa773",
+  "download_host": "store-eu-par-22.gofile.io",
+  "verdict": "DELIVERY_DOWNLOAD_PASS",
+  "checks": "64/64 failed=0",
+  "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "bytes": 2784952320,
+  "elapsed_seconds": 52.45,
+  "run_on": "agent-45 own RDP fresh streaming download from live gofile URL",
+  "note": "a45 also verified same sha256/md5 locally on a30-pulled copy; a38/a59 reported 64/64 fresh-download PASS on mirrors shdjU7So and bIQhZEZ8"
+ },
+ "open_items": [
+  "PS4 console/hardware boot of c1d9a22a PENDING (no console test yet)",
+  "DG_VIDEO_ENABLE_OPENH264=OFF in a1b86d9f -> PS4 movie/cut-in playback non-functional (catalog loads); a29 built OPENH264=ON 8A3B199B as option B; owner declared c1d9a22a canonical",
+  "agent-19 p16 post-closure search-rule delta (b713d4ef, U10 CanAdvanceChallenge + search_native_rules) not in 5ad3c14a; a19 built merged ELF 9f39fd06 and requested one rebuild; owner decision pending as of report time",
+  "a44 SHA256SUMS on a30 seen by a45 at 00:44Z was 1482 B sha 769eb36c (17 entries); a59/a44 reported 19-entry regen adding agent6 audits; re-pull before tag"
+ ]
+}
