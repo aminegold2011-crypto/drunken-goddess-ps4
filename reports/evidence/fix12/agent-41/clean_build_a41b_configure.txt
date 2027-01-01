@@ -1,0 +1,15 @@
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/mingw64/bin/g++.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- dg_video: FFmpeg development files not found (missing: libavcodec/avcodec.h;avformat;avcodec;swscale;avutil); the FFmpeg software decode hook is not compiled. Install FFmpeg development files or pass -DDG_FFMPEG_INCLUDE_DIR=... and -DDG_FFMPEG_LIBRARY_DIR=... to enable it, or pass -DDG_VIDEO_ENABLE_OPENH264=ON for the in-tree OpenH264 hook.
+-- dg_ui: d04 renderer adapter enabled (C:/dgps4-a41/repo/src/ui/../render)
+-- dg_ui: wave-5 real-asset renderer enabled (dgpack + font atlas)
+-- Performing Test DG_P16_AGENT51_HAVE_NATIVE_SEARCH_API
+-- Performing Test DG_P16_AGENT51_HAVE_NATIVE_SEARCH_API - Success
+-- drunken_goddess 0.1.0: cxx_std=20 target_ps4=OFF tests=ON
+-- Configuring done (3.6s)
+-- Generating done (0.9s)
+-- Build files have been written to: C:/dgps4-a41/work/build_a41_fix12b

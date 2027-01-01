@@ -1,0 +1,8 @@
+r15 full_round trace: committed golden (analysis/gameplay/r15_full_round_trace.txt) vs actual on agent-41/help-fix12 (base b8ea82f7)
+golden: 576 rows / 580 total lines / pinned ticks 32 / pinned hash 3a80607ffc002bcb
+actual: 597 rows / 601 total lines / ticks 153 / hash d4693f732f73531a (seed 12345 d0bde3b8aeb579cc)
+first differing body row (0-based): 467
+  golden: 468|26|coin_flip_ui|BustPlayer|WB_CoinFlip -> OnPressed_Event -> WB_CoinFlipResult IsFront=true source=fixed
+  actual: 468|26|end_ability|BustPlayer|K2_EndAbility@368
+cause: a20 merge f7ba6d8b took a13's async BustPlayer coin flip (WaitDelay 2.0 = +120 ticks, +21 rows: async WaitDelay row, fixed coin_flip_result source=rng, end_ability K2_EndAbility@368, on_completed callback row etc.) but kept the pre-merge 576-row/32-tick/3a80607ffc002bcb pins and golden. Pin/golden regeneration is the integrator's one-time step on the final merged tree.
+The F7 slice adds no trace rows: actual trace is byte-identical to c73d1677 reported by agents 7/11/19/21/43.

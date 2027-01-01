@@ -1,0 +1,50 @@
+command: ctest --test-dir work/build_a41_fix12b --output-on-failure -j 8
+  1/201 Test #200: dg_playthrough_cli ...............................................***Failed  Required regular expression not found. Regex=[ok=1 records=748 body_records=746 .* final_screen=load
+  2/201 Test #137: gameplay.session_controller ......................................***Failed    1.42 sec
+    FAIL C:/dgps4-a41/repo/tests/gameplay/test_story_script_runner.cpp:638: with_runner.ticks == 32ULL (got 153 vs 32)
+    FAIL C:/dgps4-a41/repo/tests/gameplay/test_story_script_runner.cpp:639: with_runner.trace.size() == static_cast<std::size_t>(576) (got 597 vs 576)
+    FAIL C:/dgps4-a41/repo/tests/gameplay/test_story_script_runner.cpp:640: with_runner.trace_hash == std::string("3a80607ffc002bcb") (got d4693f732f73531a vs 3a80607ffc002bcb)
+    FAIL C:/dgps4-a41/repo/tests/gameplay/test_main_game_session_scenario.cpp:84: first.trace.size() == static_cast<std::size_t>(576) (got 597 vs 576)
+    FAIL C:/dgps4-a41/repo/tests/gameplay/test_main_game_session_scenario.cpp:85: second.trace.size() == static_cast<std::size_t>(576) (got 597 vs 576)
+    FAIL C:/dgps4-a41/repo/tests/gameplay/test_main_game_session_scenario.cpp:86: first.ticks == 32ULL (got 153 vs 32)
+    FAIL C:/dgps4-a41/repo/tests/gameplay/test_main_game_session_scenario.cpp:87: second.ticks == 32ULL (got 153 vs 32)
+    FAIL C:/dgps4-a41/repo/tests/gameplay/test_main_game_session_scenario.cpp:103: first.trace_hash == std::string("3a80607ffc002bcb") (got d4693f732f73531a vs 3a80607ffc002bcb)
+    FAIL C:/dgps4-a41/repo/tests/gameplay/test_main_game_session_scenario.cpp:116: first.trace_text.compare(first.trace_text.size() - last_line.size(), last_line.size(), last_line) == 0
+    FAIL C:/dgps4-a41/repo/tests/gameplay/test_main_game_session_scenario.cpp:213: other_seed.ticks == 32ULL (got 153 vs 32)
+    FAIL C:/dgps4-a41/repo/tests/gameplay/test_main_game_session_scenario.cpp:214: other_seed.trace.size() == static_cast<std::size_t>(576) (got 597 vs 576)
+    FAIL C:/dgps4-a41/repo/tests/gameplay/test_main_game_session_scenario.cpp:217: other_seed.trace_hash == std::string("4e4b5d9d06901372") (got d0bde3b8aeb579cc vs 4e4b5d9d06901372)
+[ FAIL ] fix12_full_round_scenario_executes_decoded_scripts_via_story_runner (3 failed checks)
+[ FAIL ] r15_full_round_scenario_golden (9 failed checks)
+Summary: 51/53 tests passed, 12 failed checks
+  3/201 Test #185: dg_ps4_runtime_real_flow_tests ...................................***Failed    1.56 sec
+FAIL C:/dgps4-a41/repo/tests/ps4_app/test_runtime_real_flow.cpp:373: round.ticks == 32
+FAIL C:/dgps4-a41/repo/tests/ps4_app/test_runtime_real_flow.cpp:383: round.trace.size() == 576
+  4/201 Test #186: dg_ps4_runtime_engine_tests ......................................***Failed    1.76 sec
+FAIL C:/dgps4-a41/repo/tests/ps4_app/test_runtime_engine.cpp:203: status.gameplay_trace_hash == std::string("3a80607ffc002bcb")
+  actual:   d4693f732f73531a
+  expected: 3a80607ffc002bcb
+  5/201 Test #190: dg_fix12_agent51_overkill_bridge_tests ...........................***Failed    1.87 sec
+FAIL C:/dgps4-a41/repo/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:246: round.ticks == std::uint64_t(32)
+  actual:   153
+  expected: 32
+FAIL C:/dgps4-a41/repo/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:247: round.trace.size() == std::size_t(576)
+  actual:   597
+  expected: 576
+FAIL C:/dgps4-a41/repo/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:248: round.trace_hash == std::string("3a80607ffc002bcb")
+  actual:   d4693f732f73531a
+  expected: 3a80607ffc002bcb
+FAIL C:/dgps4-a41/repo/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:332: status.gameplay_trace_hash == std::string("3a80607ffc002bcb")
+  actual:   d4693f732f73531a
+  expected: 3a80607ffc002bcb
+  6/201 Test #199: dg_playthrough_tests .............................................***Failed    1.97 sec
+[  FAILED  ] playthrough.compose_full_flow
+C:/dgps4-a41/repo/tests/playthrough/test_playthrough.cpp:151: CHECK_EQ(counters->get_number("session_entries", 0), 576.0) failed: 597 != 576
+97% tests passed, 6 tests failed out of 201
+Total Test time (real) =  20.42 sec
+The following tests FAILED:
+	137 - gameplay.session_controller (Failed)
+	185 - dg_ps4_runtime_real_flow_tests (Failed)
+	186 - dg_ps4_runtime_engine_tests (Failed)
+	190 - dg_fix12_agent51_overkill_bridge_tests (Failed)
+	199 - dg_playthrough_tests (Failed)
+	200 - dg_playthrough_cli (Failed)

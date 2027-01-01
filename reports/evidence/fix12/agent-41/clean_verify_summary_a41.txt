@@ -1,0 +1,14 @@
+clean verification summary - agent-41 fix12 helper - branch agent-41/help-fix12 (base b8ea82f7 + test commit)
+clean build dir: work/build_a41_fix12b (generator Ninja, CMAKE_BUILD_TYPE=Release, CXX=C:/mingw64/bin/g++.exe, DG_BUILD_TESTS=ON)
+configure: rc=0 (clean_build_a41b_configure.txt, 1083 B)
+build: rc=0, steps logged [1/667]..[666/667] (clean_build_a41b_build.txt, 96325 B)
+session tests: rc=1 | Summary: 51/53 tests passed, 12 failed checks | FAIL lines=12 (all stale r15/p20 pins)
+f7 tests OK: fix12_f7_ending_flow_decoded_script_effects_applied_once; fix12_f7_ending_02_story_runner_matches_memory_runner; fix12_f7_gameover_state_decoded_ending_effects_use_clock; fix12_f7_event_100_ending_script_effects_timed (new, agent-41)
+ctest: rc=8 | 97% tests passed, 6 tests failed out of 201 (195/201) | 137 gameplay.session_controller; 185 dg_ps4_runtime_real_flow_tests; 186 dg_ps4_runtime_engine_tests; 190 dg_fix12_agent51_overkill_bridge_tests; 199 dg_playthrough_tests; 200 dg_playthrough_cli
+r15 trace default seed 20261229: rc=0 | rows=597 ticks=153 hash=d4693f732f73531a | LF bytes=37533 sha256=162868c6aa1799742baa4dbeb8f8048dc503aab3677f6fff164ceae44257bc8c
+r15 trace seed 12345: rc=0 | rows=597 ticks=153 hash=d0bde3b8aeb579cc | LF bytes=37533 sha256=31bed1b2a89c1ed233031a3157d4bb1f371b03e001bf6e4945a8f60d306b4bcf
+a23 lifecycle probe v2: rc=0 | passed=61/61 | f5_gameover=8/8 f7_ending_01=6/6 f1_f7_bustboth_t27=11/11 f2_bustbartender_t26=18/18 f2_bustbartender_t26_fam_already_won=18/18
+event100 probe: build rc=0 run rc=0 | finished=1 faulted=0 steps=74 timer_steps=68 advances=6 events=35 | script-start-tick-2 timeline: tick=2 bgm_volume 0.00; tick=231 camera_fade 0.00; tick=312 WB_Ending/END_HEADING_BAD/END_010/END_010_VOICE/camera_fade 0.50/bgm_volume 0.30; tick=438 hide_widget WB_Ending | final achieved=[2] top=Ending_02
+a11 timing probe rerun: build rc=0 run rc=0 | Ending_01 tick=1 ending block, tick=127 hide_widget WB_Ending, final events=13 script_calls=1 executions=1; Ending_02 achieved=[2] only, events=6; GameOver tick=1 block, tick=127 hide_widget WB_Ending, events=9
+p07 exe validate (incremental tree; source unchanged): data 5/5, vectors 414/414, dossier 30/30, constants 111/111, exe fingerprints 88/88 + data_checks 14/14, OVERALL PASS
+console/live-original capture: BLOCKED (no PS4 hardware or original runtime capture on this RDP)
