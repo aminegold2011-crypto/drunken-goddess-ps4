@@ -1,0 +1,294 @@
+{
+  "schema": "dgps4.par01.p01d.entry_input_diff/1",
+  "task": "par01",
+  "row": "P01-D Entry wiring trace",
+  "agent": 36,
+  "slice": "launch-arg + env + cooked-config + path-resolution input parity vs original exe/cooked data",
+  "generated_utc": "2027-01-01T03:03:50Z",
+  "pins": {
+    "candidate_source": "2c594d427ecd8ce812937b0572227aa940326d69",
+    "canonical_build_source": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+    "main_baseline_stale": "eb38eb2d671d5b76367386ca4295f88bed61cb78",
+    "candidate_later_tip_checked": "a520f1f10b4615923f5560f90e2937974afea171 (origin/agent-2/p95; supersedes 2c594d42; diff touches docs/scripts/tests/tools only, not src/ or the anchored files)",
+    "canonical_pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "canonical_pkg_bytes": 2784952320,
+    "canonical_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "canonical_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "payload_files": 422,
+    "payload_extras": 321,
+    "uniform720_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "uniform720_manifest_bytes": 292017,
+    "repo_tip_action_manifest_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+    "repo_tip_action_manifest_bytes": 165744
+  },
+  "original_reference": {
+    "shipping_exe": {
+      "path": "PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "bytes": 151393064,
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "pe": "PE32+ x86-64, entry RVA 0x67cb628"
+    },
+    "launcher": {
+      "path": "PUKEY_GODDESS_SHOT_TRICK.exe",
+      "bytes": 736048,
+      "sha256": "dfbaba080d024d80800c4b28fb36b13369e474a72083ab16439cbe0223a7c41a"
+    },
+    "pak": {
+      "bytes": 592471391,
+      "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+    },
+    "ucas": {
+      "bytes": 390163568,
+      "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b"
+    },
+    "utoc": {
+      "bytes": 849459,
+      "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0"
+    },
+    "global_ucas": {
+      "bytes": 3485872,
+      "sha256": "40c9c3bb050cf4eaf2c863e80603dae1b67347465b276fccf5de6bcacef17412"
+    },
+    "global_utoc": {
+      "bytes": 842,
+      "sha256": "df13f8e852adcf1deefc024e1507c7e576e9f81c246750a4428d9696ff2d6ada"
+    },
+    "cooked_config_extraction": {
+      "DefaultEngine.ini": {
+        "bytes": 31594,
+        "sha256": "ac22925ab4df4e7d8af1da520c006d22429ddb55fe28f8a6248a4077972c98f8",
+        "evidence": "analysis/gameplay/boot_sequence.json config_extraction"
+      },
+      "DefaultGame.ini": {
+        "bytes": 52843,
+        "sha256": "186f5735ab6892844c82bda744f793a1d50d4d580d67b4abb608069d704d1881",
+        "evidence": "analysis/gameplay/boot_sequence.json config_extraction"
+      }
+    },
+    "exe_string_offsets": {
+      "IFileManager::Get().ProcessCommandLineOptions": "0x7552c98",
+      "IProjectManager::Get().LoadProjectFile": "0x7552ef0",
+      "AppInit": "0x7553140",
+      "Platform Initialization": "0x7553288",
+      "IPlatformFeaturesModule::Get()": "0x7553430",
+      "FPlatformSplash::Show()": "0x75534b0",
+      "FSlateApplication::Create()": "0x75534c8",
+      "RHIInit": "0x7553608",
+      "CreateMoviePlayer": "0x75537e0",
+      "PostInitRHI": "0x7553818",
+      "PlayFirstPreLoadScreen": "0x75538c0",
+      " -NoEOS": "0x7554ae0",
+      "SaveGames/": "0x705ecb8",
+      "MySaveModule": "0x7e4c468"
+    },
+    "switch_counts_ascii_utf16le": {
+      "-NoEOS": [
+        0,
+        1
+      ],
+      "-d3d11": [
+        1,
+        1
+      ],
+      "-d3d12": [
+        1,
+        2
+      ],
+      "-dx12": [
+        0,
+        1
+      ],
+      "-fullscreen": [
+        0,
+        1
+      ],
+      "-language": [
+        2,
+        0
+      ],
+      "-log": [
+        0,
+        4
+      ],
+      "-nullrhi": [
+        0,
+        2
+      ],
+      "NoEOS": [
+        0,
+        2
+      ]
+    },
+    "switch_absent_both_encodings": [
+      "-nosplash",
+      "-NoSplash",
+      "nosplash",
+      "NoSplash",
+      "skip-splash",
+      "replay-boot-flow",
+      "-replay-boot-flow",
+      "-noeos",
+      "-language=",
+      "-culture",
+      "-ExecCmds",
+      "-windowed",
+      "-stdout",
+      "-unattended"
+    ],
+    "language_ascii_hits_are_http_headers": {
+      "0x807b52e": "accept-language",
+      "0x807b5cf": "content-language"
+    },
+    "steam_appid_txt": "4150720"
+  },
+  "ordered_diff": [
+    {
+      "id": "P01D-01",
+      "area": "boot/language save persistence",
+      "severity": "BLOCKER",
+      "original": "BootFlow state (HasPlayedBootFlow + chosen culture) is persisted by BCS_SystemSaveGame through MySaveModule to SaveGames/%s.sav (DefaultEngine.ini lines 267-268; vitals: boot_sequence.json default_settings_summary records MySaveModule exe UTF-16 0x7e4c468 and SaveGames/%s.sav; exe string SaveGames/ 0x705ecb8; first_run_vs_subsequent_run). Second launch reads saved language and skips first-run language select.",
+      "port": "ps4_entry.cpp:452 engine_config.write_boot_outputs=false; runtime_engine.cpp:658 options.use_persistence_save=false; boot_slice.cpp:1916 want_persistence = options.write_outputs && options.use_persistence_save -> false; boot_slice.cpp:2067 selects MemoryBootSaveStore. Host proof: analysis/release_gate/p95_owner/bootslice_positive.json save_mode=memory save_recovered=false save_writes=2. RuntimeEngine::initialize creates a DGRS PersistenceService at /data/DrunkenGoddessReflux/save (runtime_engine.cpp:324-340) and Ps4RuntimePorts preparePackage creates another PersistenceService with bootstrap (ps4_runtime_ports.cpp:167-206), but neither is connected to BootFlow BootSaveStore. DGRS is a different format (persistence slot.hpp: DGRS JSON) from original SaveGames/%s.sav.",
+      "verdict": "BLOCKER",
+      "root_cause": "ps4_entry.cpp:452 + runtime_engine.cpp:658 double-disable persistence; boot_slice want_persistence requires write_outputs && use_persistence_save; BootSaveStore memory-only.",
+      "consequence": "Every launch is first-run: saved language never reused, language picker always appears; original second-run behavior not reproduced. Host-verified only; console PENDING.",
+      "fix": "Wire RuntimeEngine::run_boot_to_title to pass use_persistence_save=true with the engine save root (decouple want_persistence from write_outputs in boot_slice.cpp:1916 or pass explicit output dir), share/own one PersistenceService (avoid two instances with different lock options), add first-run/second-run two-process test, verify /data write on console. Mapped to fix10 (DGRS codec) + fix02/fix01 ownership."
+    },
+    {
+      "id": "P01D-02",
+      "area": "language / system_language input",
+      "severity": "MISMATCH",
+      "original": "First run shows WB_LanguageSelect with 15 cultures (DefaultGame.ini lines 533-547 +SupportedLanguages en,ja,zh-Hans,zh-Hant,ko,ru,fr,de,es-ES,es-419,it,pt-BR,pl,tr,th; +CulturesToStage 273-288); default_language=en is an inferred fallback (boot_config.json default_language_status, GetDefaultCulture unresolved u2/u3). Original has no -language/-culture CLI switch (raw exe: -language ascii 2 hits are HTTP accept-language/content-language headers at 0x807b52e/0x807b5cf; -culture 0; -language= 0).",
+      "port": "ps4_entry.cpp:59 kDefaultLanguage=\"en\"; ps4_entry.cpp:448-449 engine_config.language/system_language both = launch.language; runtime_engine.cpp:395 ui_flow->set_language(config.language) with no supported-list validation; boot_sequence.cpp:720-731 seeds initial picker highlight from system_language_code fallback default_language; no PS4 system-language query anywhere in src/ps4_app or src/platform.",
+      "verdict": "MISMATCH",
+      "root_cause": "language and system_language hard-pinned to CLI default en; --language unvalidated; no platform culture input.",
+      "fix": "Query PS4 system language (sceSystemServiceParamGetInt + mapping to the 15 cultures), validate --language against the 15-code list, keep explicit override semantics documented as port-only."
+    },
+    {
+      "id": "P01D-03",
+      "area": "launch arguments / env",
+      "severity": "MISMATCH",
+      "original": "UE5.8 shipping exe contains generic UE switches -NoEOS(utf16 1), -d3d11(1/1), -d3d12(1/2), -dx12(0/1), -fullscreen(0/1), -log(0/4), -nullrhi(0/2); -NoEOS is the only project-specific-looking switch at 0x7554ae0 near BacchusBootWindowTitle; hypothesis disables EOS (not runtime-verified). NOSPLASH utf16 count 1 is a generic engine token, not a switch (WindowsApplication.ShowSplash 1). Launcher stub has no extra switches. Original env inputs unknown (no evidence).",
+      "port": "ps4_entry.cpp:104-108 runtime_option_name accepts only --replay|--save-root|--asset-root|--repo-root|--movies-manifest|--language; src/core/cli.cpp:191-193 rejects any other '-' arg with 'unknown option' exit 2 -> -NoEOS/-d3d11/etc abort entry; boot_config.json switches (offline/replay_boot_flow/skip_splash) parse_boot_switches has no production caller; ps4_entry.cpp:144 does not check after_separator so --prefixed runtime options are still consumed after '--'; cli.cpp:144-160 --max-frames positive only; env overrides only DG_SAVE_DIR/DG_CACHE_DIR/DG_PORTABLE (platform paths.cpp:32,221).",
+      "verdict": "MISMATCH",
+      "root_cause": "port entry has its own -- CLI grammar; UE-style switches are fatal.",
+      "fix": "Accept/ignore UE-style -NoEOS/-d3d11/-dx12/-fullscreen/-log/-nullrhi as no-ops or map -NoEOS to offline; validate --language; add after_separator check at ps4_entry.cpp:144; define --max-frames=0 semantics."
+    },
+    {
+      "id": "P01D-04",
+      "area": "viewport default",
+      "severity": "MISMATCH (unresolved original default)",
+      "original": "Original compiled default resolution/scale rule not extracted (boot_sequence.json open question u2; DefaultEngine.ini UIScaleRule=Custom BCS_DPICustomScalingRule, FontDPI=72, SDF atlas 2048). Original logo videos are 1920x1080.",
+      "port": "runtime_engine.h:152-153 viewport_width=1280 viewport_height=720; ps4_runtime_ports.h:55-56 render_width=1280 render_height=720; docs/ps4/runtime_entry_v2.md comment references 1920x1080.",
+      "verdict": "MISMATCH",
+      "root_cause": "1280x720 default chosen without original compiled-default evidence.",
+      "fix": "Confirm original default via Windows/PS4 capture or exe xrefs; align render viewport (1920x1080 or documented scaling)."
+    },
+    {
+      "id": "P01D-05",
+      "area": "save/log path defaults",
+      "severity": "PASS (host static)",
+      "original": "SaveGames/%s.sav under MySaveModule (format DGRS-equivalent not proven; see P01D-01).",
+      "port": "ps4_runtime_ports.h:64-65 default /data/DrunkenGoddessReflux/save via kAppName DrunkenGoddessReflux (ps4_runtime_ports.cpp:39) + resolve_persistence_paths (persistence/src/paths.cpp:84-99); --save-root overrides both ports (ps4_entry.cpp:407) and engine (L446); docs runtime_entry_v2.md L205-206 documents save /data/DrunkenGoddessReflux/save and log /temp0/DrunkenGoddessReflux/cache/logs/telemetry.log; paths_ps4.cpp:61-75 documents /app0 app mount and /data persistent partition.",
+      "verdict": "PASS",
+      "root_cause": "consistent path plumbing; PS4 runtime untested",
+      "fix": "console smoke test /data write."
+    },
+    {
+      "id": "P01D-06",
+      "area": "movies manifest resolution",
+      "severity": "PASS with drift",
+      "original": "Original movies are in pak (85 Content/Bacchus/Movie/** entries) and bSkipMovies=False; no external manifest concept.",
+      "port": "ps4_entry.cpp:173-190 resolve_movies_manifest order: explicit --movies-manifest, /app0/movies/prepared_movies_manifest.json, <asset_root>/prepared_movies_manifest.json, /app0/prepared_movies_manifest.json, <repo_root>/analysis/video/prepared_movies_manifest.json, else empty; ps4_runtime_ports.cpp:448-455 same order; fail-fast if manifest required but none loaded (L476-489). Canonical payload ships 3 copies uniform720 370f53cf 292,017 B (official_verify.json movie_manifests all uniform720), so candidate resolves; repo-tip tracked analysis/video/prepared_movies_manifest.json is stale action policy 1df0c144 165,744 B (docs/ps4/movie_preparation.md; p95 report L108) -> from-source rebuild drift hazard.",
+      "verdict": "MISMATCH (stale tracked manifest)",
+      "root_cause": "tracked manifest 1df0c144 not regenerated to uniform720 370f53cf in repo tree; canonical payload is correct.",
+      "fix": "Regenerate and commit uniform720 manifest (p93/p95 payload ships it); keep 3-copy layout or update consumers."
+    },
+    {
+      "id": "P01D-07",
+      "area": "splash gate",
+      "severity": "HARMLESS (current config) / original unproven",
+      "original": "Engine calls FPlatformSplash::Show() at 0x75534b0 before FSlateApplication::Create 0x75534c8 / RHIInit 0x7553608; no [/Script/MoviePlayer.MoviePlayerSettings] StartupMovies or splash override in DefaultEngine.ini (config_evidence row line=absent); PS4 splash bitmap unproven.",
+      "port": "runtime_engine.h:159 skip_splash=true default; boot_config.json show_splash=false (splash_skippable=true); boot_sequence.cpp:759-763 splash gate config.show_splash && !switches.skip_splash -> skipped -> make_loading_state L762; config.switches.skip_splash default false.",
+      "verdict": "HARMLESS",
+      "root_cause": "port intentionally has no boot splash; matches absent StartupMovies config",
+      "fix": "none for host; document original splash unproven."
+    },
+    {
+      "id": "P01D-08",
+      "area": "entry fail-fast + host hooks",
+      "severity": "PASS",
+      "original": "UE PreInit PreStartupScreen chain labels (ProcessCommandLineOptions -> LoadProjectFile -> AppInit -> Platform Initialization -> IPlatformFeaturesModule::Get -> FPlatformSplash::Show -> FSlateApplication::Create -> RHIInit -> CreateMoviePlayer -> PostInitRHI -> PlayFirstPreLoadScreen) from exe strings 0x7552c98..0x75538c0.",
+      "port": "ps4_entry.cpp:304-315 parse errors exit 2; 318-329 help/version/selftest; 331-336 --console-commands-check before logger; 355-364 AppTelemetry; 372 ProcessStart milestone; 378-388 simulate-fatal -> dg::platform::fatalError; 405-438 Ps4RuntimeConfig save_root_override/asset_root/manifest/telemetry frame_observer/overlay callback; 440 Ps4RuntimePorts; 443-474 RuntimeEngineConfig write_boot_outputs=false replay_boot_flow=false allow_missing_assets=false boot_slice/ui/story/gameplay/overlay enabled overlay_callback=drawEngineOverlay; 476 RuntimeEngine; 486 facade.start fail -> cleanup exit 1; 512 initialize fail; 522 start fail; 541 facade.pump(max_frames); 545-557 error aggregation order ports.fatalError, lastFrameOk, inputError, bridge.last_error, engine.status.last_error; 574 shutdown; 578 exit code.",
+      "verdict": "PASS",
+      "root_cause": "n/a",
+      "fix": "none"
+    },
+    {
+      "id": "P01D-09",
+      "area": "initialization/tick order",
+      "severity": "PASS (cross-ref a32/a49; duplicate-pack + sync-boot findings are a32/a49 rows)",
+      "original": "PreInit -> engine init -> map load Boot.Boot -> game instance/tick loop (FEngineLoop).",
+      "port": "runtime_facade.cpp:42-112 start order platform (initializePlatform L64/L72) -> package (preparePackage L76/L84) -> title (prepareTitle L88/L96) -> interactive (enterInteractive L99/L108-109) -> Running L110; pump loop L114-126; shutdown reverse L128-142; RuntimeEngine initialize (runtime_engine.cpp:289-558): persistence 324-340, fonts 343-359, textures 361-376, ui_flow set_language 395/viewport 396/scale Fit 398, story 422, audio 491, video manifest fallback 513-517 loadManifest 522; start 564-578 -> run_boot_to_title 643-698 (boot slice options fresh=false write_outputs=config.write_boot_outputs replay skip_splash use_persistence_save=false system_language) -> title UI 681-695; tick 580-599 flow_stepper.tick 592 overlay_callback 594-597; engine ticked exactly once inside ports overlay callback (ps4_entry.cpp:277 handlePortsOverlay), frame_observer only telemetry (L421-429), no runtime_config.frame_step set.",
+      "verdict": "PASS",
+      "root_cause": "n/a",
+      "fix": "none; note doc drift P01D-11"
+    },
+    {
+      "id": "P01D-10",
+      "area": "source/artifact provenance",
+      "severity": "PASS with provenance caveat",
+      "original": "n/a (artifact provenance)",
+      "port": "25 anchored files identical between canonical 5ad3c14a and candidate 2c594d42; origin/main eb38eb2d predates RuntimeEngine (runtime_engine.h/cpp, runtime_entry_flow.*, runtime_entry_v2.md absent; ps4_entry.cpp differs 9d8061bd46 vs 03cc01ae64; ps4_runtime_ports.* differ; cli.* differ). Canonical PKG c1d9a22a 422 files / 321 extras / ELF a1b86d9f / eboot 38ff5b9e / 3 uniform720 manifests 370f53cf (official_verify.json). p95 report verdict BLOCKED (not release ready), ELF built with DG_VIDEO_ENABLE_OPENH264=OFF, provenance not from-source rebuild (packaging tree a8fc9f2a + injected prebuilt ELF a1b86d9f, metadata repo_commit_at_build=5ad3c14a).",
+      "verdict": "PASS (host evidence) / BLOCKED console",
+      "root_cause": "p95 BLOCKED: no PS4 console run; OpenH264 OFF; provenance vs release tag mismatch (separate parity row)",
+      "fix": "see p95/par02/par09"
+    }
+  ],
+  "doc_drift": [
+    {
+      "file": "docs/ps4/runtime_entry_v2.md",
+      "lines": "43-45",
+      "claim": "frame_step hook calls engine.tick(dt) / post-present frame_observer advances one flow transition per presented frame",
+      "actual": "entry never sets runtime_config.frame_step; engine->tick(dt) is called once inside ports overlay callback (ps4_entry.cpp:252,277); frame_observer only records telemetry (L421-429)"
+    },
+    {
+      "file": "docs/ps4/runtime_entry_v2.md",
+      "lines": "186-190",
+      "claim": "runtime job still GNM OFF / PENDING",
+      "actual": "stale vs canonical p95 ELF a1b86d9f built with GNM ON; verify p95/par12"
+    },
+    {
+      "file": "docs/ps4/runtime_entry_v2.md",
+      "lines": "210-213",
+      "claim": "package only ships eboot/sce_sys/sce_module; analysis/data inputs PENDING in staging scripts",
+      "actual": "canonical payload 422 files (analysis 184, movies 86, data 43, assets 8, sce_module 2, sce_sys 2, eboot 1) with manifest at assets/prepared_movies_manifest.json"
+    },
+    {
+      "file": "docs/ps4/movie_preparation.md",
+      "lines": "72-124",
+      "claim": "committed action manifest 1df0c144 165,744 B; uniform720 via --policy uniform720",
+      "actual": "repo-tip analysis/video/prepared_movies_manifest.json still action 1df0c144; canonical payload manifests uniform720 370f53cf 292,017 B -> stale tracked file"
+    }
+  ],
+  "verification": {
+    "legacy_run": {
+      "note": "Original 465-check script was lost by the checkpoint restore at 2027-01-01T02:47Z; its raw output log survived and is committed unchanged as verify_output_original_cache_465check.txt (40,450 B, sha256 0033705e11b937bc7d69f212b8c3b5149294b392b8b528f9900d73da25690b0d, PASS checks: 465, FAIL: 0).",
+      "checks_passed": 465,
+      "checks_failed": 0,
+      "result": "PASS"
+    },
+    "v2_run": {
+      "command": "python -X utf8 analysis/parity/par01_agent36/verify_entry_inputs.py --original C:/dgps4-cache/original --log-out analysis/parity/par01_agent36/verify_output_original_cache_v2.log --json-out analysis/parity/par01_agent36/entry_input_diff_v2.json",
+      "checks_passed": 462,
+      "checks_failed": 0,
+      "result": "PASS",
+      "script": "analysis/parity/par01_agent36/verify_entry_inputs.py",
+      "script_bytes": 53370,
+      "script_sha256": "5192e408db429e207791192337e8e98f6ba2a3d45aa313378645e3c06728a69c",
+      "log": "analysis/parity/par01_agent36/verify_output_original_cache_v2.log",
+      "log_bytes": 41255,
+      "log_sha256": "a613f5e2c5150dea556e51dbe6ad22f63f4ef7b9369de85c3ceb230704ed801f"
+    },
+    "original_cache_boot_evidence": "python tools/verify_boot_evidence.py --original C:/dgps4-cache/original -> PASS checks: 366"
+  }
+}

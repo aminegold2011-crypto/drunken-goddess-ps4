@@ -1,0 +1,266 @@
+{
+  "schema": "dgps4.par01.p01d.entry_input_verification/2",
+  "generated_utc": "2027-01-01T03:03:50Z",
+  "candidate": "2c594d427ecd8ce812937b0572227aa940326d69",
+  "canonical": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+  "main_baseline": "eb38eb2d671d5b76367386ca4295f88bed61cb78",
+  "original_cache": "C:\\dgps4-cache\\original",
+  "checks": {
+    "pass_": 462,
+    "fail": 0,
+    "skip_sections": 0
+  },
+  "result": "PASS",
+  "source_identity": {
+    "src/ps4_app/ps4_entry.cpp": {
+      "canonical": "9d8061bd46",
+      "candidate": "9d8061bd46",
+      "main": "03cc01ae64",
+      "main_status": "differs-from-main"
+    },
+    "src/ps4_app/runtime_engine.h": {
+      "canonical": "7f8733825a",
+      "candidate": "7f8733825a",
+      "main": null,
+      "main_status": "absent@main"
+    },
+    "src/ps4_app/runtime_engine.cpp": {
+      "canonical": "11fd15c8e3",
+      "candidate": "11fd15c8e3",
+      "main": null,
+      "main_status": "absent@main"
+    },
+    "src/ps4_app/runtime_facade.h": {
+      "canonical": "429b435ddf",
+      "candidate": "429b435ddf",
+      "main": "429b435ddf",
+      "main_status": "same-as-main"
+    },
+    "src/ps4_app/runtime_facade.cpp": {
+      "canonical": "91c4019219",
+      "candidate": "91c4019219",
+      "main": "91c4019219",
+      "main_status": "same-as-main"
+    },
+    "src/ps4_app/ps4_runtime_ports.h": {
+      "canonical": "b252fec812",
+      "candidate": "b252fec812",
+      "main": "22c56cdc43",
+      "main_status": "differs-from-main"
+    },
+    "src/ps4_app/ps4_runtime_ports.cpp": {
+      "canonical": "b81cffe83a",
+      "candidate": "b81cffe83a",
+      "main": "494af69bf8",
+      "main_status": "differs-from-main"
+    },
+    "src/ps4_app/runtime_entry_flow.h": {
+      "canonical": "cb8842b2f8",
+      "candidate": "cb8842b2f8",
+      "main": null,
+      "main_status": "absent@main"
+    },
+    "src/ps4_app/runtime_entry_flow.cpp": {
+      "canonical": "2116dbfec9",
+      "candidate": "2116dbfec9",
+      "main": null,
+      "main_status": "absent@main"
+    },
+    "src/bootslice/boot_slice.cpp": {
+      "canonical": "77cc80432a",
+      "candidate": "77cc80432a",
+      "main": "77cc80432a",
+      "main_status": "same-as-main"
+    },
+    "src/bootslice/boot_slice.h": {
+      "canonical": "9cc860464c",
+      "candidate": "9cc860464c",
+      "main": "9cc860464c",
+      "main_status": "same-as-main"
+    },
+    "src/gameplay/boot_sequence.cpp": {
+      "canonical": "89ea6f4df3",
+      "candidate": "89ea6f4df3",
+      "main": "89ea6f4df3",
+      "main_status": "same-as-main"
+    },
+    "src/gameplay/boot_sequence.h": {
+      "canonical": "190ddf6aa9",
+      "candidate": "190ddf6aa9",
+      "main": "190ddf6aa9",
+      "main_status": "same-as-main"
+    },
+    "src/core/cli.cpp": {
+      "canonical": "8c27f258e7",
+      "candidate": "8c27f258e7",
+      "main": "16e1353cfd",
+      "main_status": "differs-from-main"
+    },
+    "src/core/cli.h": {
+      "canonical": "4c3717e4b9",
+      "candidate": "4c3717e4b9",
+      "main": "c47b89f2d5",
+      "main_status": "differs-from-main"
+    },
+    "src/persistence/src/boot_adapter.cpp": {
+      "canonical": "921a3eab42",
+      "candidate": "921a3eab42",
+      "main": "921a3eab42",
+      "main_status": "same-as-main"
+    },
+    "src/persistence/src/paths.cpp": {
+      "canonical": "344a9bb6d0",
+      "candidate": "344a9bb6d0",
+      "main": "344a9bb6d0",
+      "main_status": "same-as-main"
+    },
+    "src/platform/paths.cpp": {
+      "canonical": "b904cc7056",
+      "candidate": "b904cc7056",
+      "main": "b904cc7056",
+      "main_status": "same-as-main"
+    },
+    "src/platform/paths_ps4.cpp": {
+      "canonical": "b318eff143",
+      "candidate": "b318eff143",
+      "main": "b318eff143",
+      "main_status": "same-as-main"
+    },
+    "data/config/boot_config.json": {
+      "canonical": "1ef583f0f3",
+      "candidate": "1ef583f0f3",
+      "main": "1ef583f0f3",
+      "main_status": "same-as-main"
+    },
+    "analysis/metadata/engine.json": {
+      "canonical": "524430bb17",
+      "candidate": "524430bb17",
+      "main": "524430bb17",
+      "main_status": "same-as-main"
+    },
+    "analysis/gameplay/boot_sequence.json": {
+      "canonical": "b34a31d4fb",
+      "candidate": "b34a31d4fb",
+      "main": "b34a31d4fb",
+      "main_status": "same-as-main"
+    },
+    "analysis/ps4/original_runtime_inputs.json": {
+      "canonical": "a9fa1c6522",
+      "candidate": "a9fa1c6522",
+      "main": "a9fa1c6522",
+      "main_status": "same-as-main"
+    },
+    "analysis/video/prepared_movies_manifest.json": {
+      "canonical": "99087cb221",
+      "candidate": "99087cb221",
+      "main": "99087cb221",
+      "main_status": "same-as-main"
+    },
+    "docs/ps4/runtime_entry_v2.md": {
+      "canonical": "23eb50983a",
+      "candidate": "23eb50983a",
+      "main": null,
+      "main_status": "absent@main"
+    }
+  },
+  "anchors_checked": 285,
+  "anchors_by_file": {
+    "src/ps4_app/ps4_entry.cpp": 77,
+    "src/ps4_app/runtime_engine.h": 11,
+    "src/ps4_app/runtime_engine.cpp": 37,
+    "src/persistence/include/dg/persistence/paths.hpp": 4,
+    "src/persistence/include/dg/persistence/slot.hpp": 2,
+    "src/bootslice/boot_slice.cpp": 16,
+    "src/bootslice/boot_slice.h": 4,
+    "src/gameplay/boot_sequence.h": 3,
+    "src/gameplay/boot_sequence.cpp": 24,
+    "src/core/cli.cpp": 11,
+    "src/ps4_app/ps4_runtime_ports.h": 11,
+    "src/ps4_app/ps4_runtime_ports.cpp": 20,
+    "src/ps4_app/runtime_facade.cpp": 13,
+    "src/platform/paths.cpp": 4,
+    "src/platform/paths_ps4.cpp": 7,
+    "src/persistence/src/paths.cpp": 3,
+    "src/persistence/src/boot_adapter.cpp": 7,
+    "src/ps4_app/runtime_entry_flow.cpp": 6,
+    "docs/ps4/runtime_entry_v2.md": 15,
+    "docs/ps4/movie_preparation.md": 7,
+    "scripts/ps4/ci/build-ps4-full-package.sh": 3
+  },
+  "evidence_hashes": {
+    "data/config/boot_config.json": {
+      "bytes": 43321,
+      "sha256": "79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2"
+    },
+    "analysis/metadata/engine.json": {
+      "bytes": 420840,
+      "sha256": "98f72c4cccccaaab086efebb144c86c05e60c3e3e839fede7b53101c70bf51d5"
+    },
+    "analysis/gameplay/boot_sequence.json": {
+      "bytes": 83037,
+      "sha256": "e2ed7d67c43ed95b1d623d75a95f2d654b364b684d3ca4e7023a7cafa901b108"
+    },
+    "analysis/ps4/original_runtime_inputs.json": {
+      "bytes": 4831,
+      "sha256": "c78146d409b565610a89c126998c21f528d6dece22fef3f73b25e06e7f5991f3"
+    },
+    "analysis/video/prepared_movies_manifest.json": {
+      "bytes": 165744,
+      "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+    },
+    "docs/ps4/runtime_entry_v2.md": {
+      "bytes": 14105,
+      "sha256": "8d5ea5d93ff916729a53d5162db763e145d4e2dab354b4939c5e360a55a1f045"
+    },
+    "reports/tasks/p95.md": {
+      "bytes": 9759,
+      "sha256": "a4d20011103cec472ab4a44cbfff9e412a8016012f807944b2fc189a7cf37595"
+    },
+    "analysis/release_gate/p95_owner/official_verify.json": {
+      "bytes": 22733,
+      "sha256": "b9141771c9d494b8f66848c7e7d7b2fe6a10622fdf0548821a6ea42bb264d593"
+    },
+    "analysis/release_gate/p95_owner/README.md": {
+      "bytes": 3941,
+      "sha256": "236f3bf84a6ea2ea98e20fa35492520d5540977d50fd42307285560cc1ba7271"
+    },
+    "analysis/release_gate/p95_owner/bootslice_positive.json": {
+      "bytes": 362,
+      "sha256": "c455c0cf8f8d4ca2c5c305f0515d7bac7c7f947c924f7ca19e77a889a0d058ff"
+    },
+    "analysis/release_gate/final_verdict.json": {
+      "bytes": 25856,
+      "sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304"
+    }
+  },
+  "raw_original": {
+    "PUKEY_GODDESS_SHOT_TRICK.exe": {
+      "bytes": 736048,
+      "sha256": "dfbaba080d024d80800c4b28fb36b13369e474a72083ab16439cbe0223a7c41a"
+    },
+    "PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe": {
+      "bytes": 151393064,
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    },
+    "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak": {
+      "bytes": 592471391,
+      "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+    },
+    "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.ucas": {
+      "bytes": 390163568,
+      "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b"
+    },
+    "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.utoc": {
+      "bytes": 849459,
+      "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0"
+    },
+    "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.ucas": {
+      "bytes": 3485872,
+      "sha256": "40c9c3bb050cf4eaf2c863e80603dae1b67347465b276fccf5de6bcacef17412"
+    },
+    "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.utoc": {
+      "bytes": 842,
+      "sha256": "df13f8e852adcf1deefc024e1507c7e576e9f81c246750a4428d9696ff2d6ada"
+    }
+  }
+}

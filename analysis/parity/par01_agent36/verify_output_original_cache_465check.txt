@@ -1,0 +1,557 @@
+repo: C:\dgps4-a36\repo
+candidate: 2c594d427ecd8ce812937b0572227aa940326d69
+canonical: 5ad3c14af19980e608cbaf7f840f82773c52d967
+main-baseline: eb38eb2d671d5b76367386ca4295f88bed61cb78
+
+== source identity: canonical vs candidate vs main baseline ==
+PASS identity src/ps4_app/ps4_entry.cpp
+     canonical=9d8061bd46 candidate=9d8061bd46 main=03cc01ae64 [differs-from-main]
+PASS identity src/ps4_app/runtime_engine.h
+     canonical=7f8733825a candidate=7f8733825a main=ABSENT [absent@main]
+PASS identity src/ps4_app/runtime_engine.cpp
+     canonical=11fd15c8e3 candidate=11fd15c8e3 main=ABSENT [absent@main]
+PASS identity src/ps4_app/runtime_facade.h
+     canonical=429b435ddf candidate=429b435ddf main=429b435ddf [same-as-main]
+PASS identity src/ps4_app/runtime_facade.cpp
+     canonical=91c4019219 candidate=91c4019219 main=91c4019219 [same-as-main]
+PASS identity src/ps4_app/ps4_runtime_ports.h
+     canonical=b252fec812 candidate=b252fec812 main=22c56cdc43 [differs-from-main]
+PASS identity src/ps4_app/ps4_runtime_ports.cpp
+     canonical=b81cffe83a candidate=b81cffe83a main=494af69bf8 [differs-from-main]
+PASS identity src/ps4_app/runtime_entry_flow.h
+     canonical=cb8842b2f8 candidate=cb8842b2f8 main=ABSENT [absent@main]
+PASS identity src/ps4_app/runtime_entry_flow.cpp
+     canonical=2116dbfec9 candidate=2116dbfec9 main=ABSENT [absent@main]
+PASS identity src/bootslice/boot_slice.cpp
+     canonical=77cc80432a candidate=77cc80432a main=77cc80432a [same-as-main]
+PASS identity src/bootslice/boot_slice.h
+     canonical=9cc860464c candidate=9cc860464c main=9cc860464c [same-as-main]
+PASS identity src/gameplay/boot_sequence.cpp
+     canonical=89ea6f4df3 candidate=89ea6f4df3 main=89ea6f4df3 [same-as-main]
+PASS identity src/gameplay/boot_sequence.h
+     canonical=190ddf6aa9 candidate=190ddf6aa9 main=190ddf6aa9 [same-as-main]
+PASS identity src/core/cli.cpp
+     canonical=8c27f258e7 candidate=8c27f258e7 main=16e1353cfd [differs-from-main]
+PASS identity src/core/cli.h
+     canonical=4c3717e4b9 candidate=4c3717e4b9 main=c47b89f2d5 [differs-from-main]
+PASS identity src/persistence/src/boot_adapter.cpp
+     canonical=921a3eab42 candidate=921a3eab42 main=921a3eab42 [same-as-main]
+PASS identity src/persistence/src/paths.cpp
+     canonical=344a9bb6d0 candidate=344a9bb6d0 main=344a9bb6d0 [same-as-main]
+PASS identity src/platform/paths.cpp
+     canonical=b904cc7056 candidate=b904cc7056 main=b904cc7056 [same-as-main]
+PASS identity src/platform/paths_ps4.cpp
+     canonical=b318eff143 candidate=b318eff143 main=b318eff143 [same-as-main]
+PASS identity data/config/boot_config.json
+     canonical=1ef583f0f3 candidate=1ef583f0f3 main=1ef583f0f3 [same-as-main]
+PASS identity analysis/metadata/engine.json
+     canonical=524430bb17 candidate=524430bb17 main=524430bb17 [same-as-main]
+PASS identity analysis/gameplay/boot_sequence.json
+     canonical=b34a31d4fb candidate=b34a31d4fb main=b34a31d4fb [same-as-main]
+PASS identity analysis/ps4/original_runtime_inputs.json
+     canonical=a9fa1c6522 candidate=a9fa1c6522 main=a9fa1c6522 [same-as-main]
+PASS identity analysis/video/prepared_movies_manifest.json
+     canonical=99087cb221 candidate=99087cb221 main=99087cb221 [same-as-main]
+PASS identity docs/ps4/runtime_entry_v2.md
+     canonical=23eb50983a candidate=23eb50983a main=ABSENT [absent@main]
+
+== candidate source anchors ==
+PASS anchor src/ps4_app/ps4_entry.cpp:57 contains 'kDefaultRepoRoot = "/app0"'
+PASS anchor src/ps4_app/ps4_entry.cpp:58 contains 'kDefaultAssetRoot = "/app0/assets"'
+PASS anchor src/ps4_app/ps4_entry.cpp:59 contains 'kDefaultLanguage = "en"'
+PASS anchor src/ps4_app/ps4_entry.cpp:60 contains 'kDefaultFrameSeconds = 1.0 / 60.0'
+PASS anchor src/ps4_app/ps4_entry.cpp:61 contains 'kMaxFrameSeconds = 0.25'
+PASS anchor src/ps4_app/ps4_entry.cpp:93 contains 'struct LaunchOptions {'
+PASS anchor src/ps4_app/ps4_entry.cpp:97 contains 'repo_root = kDefaultRepoRoot'
+PASS anchor src/ps4_app/ps4_entry.cpp:99 contains 'language = kDefaultLanguage'
+PASS anchor src/ps4_app/ps4_entry.cpp:104 contains 'bool runtime_option_name'
+PASS anchor src/ps4_app/ps4_entry.cpp:105 contains '"replay" || name == "save-root" || name == "asset-root"'
+PASS anchor src/ps4_app/ps4_entry.cpp:106 contains '"repo-root" || name == "movies-manifest"'
+PASS anchor src/ps4_app/ps4_entry.cpp:107 contains '"language"'
+PASS anchor src/ps4_app/ps4_entry.cpp:113 contains '"missing value for --"'
+PASS anchor src/ps4_app/ps4_entry.cpp:126 contains 'name == "language"'
+PASS anchor src/ps4_app/ps4_entry.cpp:127 contains 'out.language = value'
+PASS anchor src/ps4_app/ps4_entry.cpp:139 contains '!after_separator && arg == "--"'
+PASS anchor src/ps4_app/ps4_entry.cpp:144 contains 'arg.rfind("--", 0) == 0'
+PASS anchor src/ps4_app/ps4_entry.cpp:149 contains 'if (runtime_option_name(name))'
+PASS anchor src/ps4_app/ps4_entry.cpp:162 contains 'out.remaining_args.push_back(arg);'
+PASS anchor src/ps4_app/ps4_entry.cpp:179 contains '"/app0/movies/prepared_movies_manifest.json"'
+PASS anchor src/ps4_app/ps4_entry.cpp:180 contains 'asset_root + "/prepared_movies_manifest.json"'
+PASS anchor src/ps4_app/ps4_entry.cpp:181 contains '"/app0/prepared_movies_manifest.json"'
+PASS anchor src/ps4_app/ps4_entry.cpp:182 contains 'launch.repo_root + "/analysis/video/prepared_movies_manifest.json"'
+PASS anchor src/ps4_app/ps4_entry.cpp:185 contains 'regular_file_exists(candidate)'
+PASS anchor src/ps4_app/ps4_entry.cpp:215 contains 'void drawEngineOverlay()'
+PASS anchor src/ps4_app/ps4_entry.cpp:234 contains 'engine->renderOverlay(*sink, &render_error)'
+PASS anchor src/ps4_app/ps4_entry.cpp:252 contains 'dispatchEntryFlowInput(*engine, *input_state'
+PASS anchor src/ps4_app/ps4_entry.cpp:270 contains 'dt > kMaxFrameSeconds'
+PASS anchor src/ps4_app/ps4_entry.cpp:277 contains 'engine->tick(dt)'
+PASS anchor src/ps4_app/ps4_entry.cpp:303 contains 'parse_launch_options(collect_arguments(argc, argv))'
+PASS anchor src/ps4_app/ps4_entry.cpp:305 contains 'std::cerr << "error: " << launch.error'
+PASS anchor src/ps4_app/ps4_entry.cpp:307 contains 'return 2;'
+PASS anchor src/ps4_app/ps4_entry.cpp:311 contains 'if (!parsed.ok)'
+PASS anchor src/ps4_app/ps4_entry.cpp:314 contains 'return 2;'
+PASS anchor src/ps4_app/ps4_entry.cpp:331 contains 'if (options.console_commands_check)'
+PASS anchor src/ps4_app/ps4_entry.cpp:335 contains 'run_console_commands_check_cli(options.log_file)'
+PASS anchor src/ps4_app/ps4_entry.cpp:338 contains 'Logger>(options.log_level)'
+PASS anchor src/ps4_app/ps4_entry.cpp:355 contains 'dg::core::AppTelemetry telemetry;'
+PASS anchor src/ps4_app/ps4_entry.cpp:372 contains 'StartupMilestone::ProcessStart'
+PASS anchor src/ps4_app/ps4_entry.cpp:378 contains 'if (options.simulate_fatal)'
+PASS anchor src/ps4_app/ps4_entry.cpp:387 contains 'dg::platform::fatalError'
+PASS anchor src/ps4_app/ps4_entry.cpp:398 contains 'const std::uint64_t executable_bytes'
+PASS anchor src/ps4_app/ps4_entry.cpp:405 contains 'Ps4RuntimeConfig runtime_config;'
+PASS anchor src/ps4_app/ps4_entry.cpp:407 contains 'save_root_override = launch.save_root'
+PASS anchor src/ps4_app/ps4_entry.cpp:410 contains 'std::string(kDefaultAssetRoot)'
+PASS anchor src/ps4_app/ps4_entry.cpp:413 contains 'resolve_movies_manifest(launch, engine_asset_root)'
+PASS anchor src/ps4_app/ps4_entry.cpp:414 contains 'runtime_config.movies_manifest_path = movies_manifest'
+PASS anchor src/ps4_app/ps4_entry.cpp:421 contains 'runtime_config.frame_observer ='
+PASS anchor src/ps4_app/ps4_entry.cpp:423 contains 'telemetry.record_frame(nanos)'
+PASS anchor src/ps4_app/ps4_entry.cpp:433 contains 'runtime_config.overlay_callback ='
+PASS anchor src/ps4_app/ps4_entry.cpp:437 contains 'bridge.handlePortsOverlay'
+PASS anchor src/ps4_app/ps4_entry.cpp:440 contains 'Ps4RuntimePorts ports(std::move(runtime_config))'
+PASS anchor src/ps4_app/ps4_entry.cpp:444 contains 'engine_config.repo_root = launch.repo_root'
+PASS anchor src/ps4_app/ps4_entry.cpp:445 contains 'engine_config.asset_root = engine_asset_root'
+PASS anchor src/ps4_app/ps4_entry.cpp:446 contains 'engine_config.save_root = launch.save_root'
+PASS anchor src/ps4_app/ps4_entry.cpp:447 contains 'engine_config.movies_manifest_path = movies_manifest'
+PASS anchor src/ps4_app/ps4_entry.cpp:448 contains 'engine_config.language = launch.language'
+PASS anchor src/ps4_app/ps4_entry.cpp:449 contains 'engine_config.system_language = launch.language'
+PASS anchor src/ps4_app/ps4_entry.cpp:452 contains 'engine_config.write_boot_outputs = false'
+PASS anchor src/ps4_app/ps4_entry.cpp:453 contains 'engine_config.replay_boot_flow = false'
+PASS anchor src/ps4_app/ps4_entry.cpp:457 contains 'engine_config.allow_missing_assets = false'
+PASS anchor src/ps4_app/ps4_entry.cpp:463 contains 'engine_config.enable_boot_slice = true'
+PASS anchor src/ps4_app/ps4_entry.cpp:467 contains 'engine_config.enable_overlay_render = true'
+PASS anchor src/ps4_app/ps4_entry.cpp:471 contains 'engine_config.overlay_callback ='
+PASS anchor src/ps4_app/ps4_entry.cpp:473 contains 'bridge.drawEngineOverlay()'
+PASS anchor src/ps4_app/ps4_entry.cpp:476 contains 'RuntimeEngine engine(std::move(engine_config))'
+PASS anchor src/ps4_app/ps4_entry.cpp:486 contains 'facade.start(ports, &runtime_error)'
+PASS anchor src/ps4_app/ps4_entry.cpp:491 contains 'return 1;'
+PASS anchor src/ps4_app/ps4_entry.cpp:512 contains 'engine.initialize(&engine_error)'
+PASS anchor src/ps4_app/ps4_entry.cpp:522 contains 'engine.start(&engine_error)'
+PASS anchor src/ps4_app/ps4_entry.cpp:541 contains 'facade.pump(ports, options.max_frames)'
+PASS anchor src/ps4_app/ps4_entry.cpp:545 contains 'ports.fatalError()'
+PASS anchor src/ps4_app/ps4_entry.cpp:551 contains 'ports.inputError()'
+PASS anchor src/ps4_app/ps4_entry.cpp:553 contains 'bridge.last_error'
+PASS anchor src/ps4_app/ps4_entry.cpp:555 contains 'engine.status().last_error'
+PASS anchor src/ps4_app/ps4_entry.cpp:574 contains 'shutdown_engine_and_facade()'
+PASS anchor src/ps4_app/ps4_entry.cpp:578 contains 'return run_failed ? 1 : 0;'
+     src/ps4_app/ps4_entry.cpp: 77 anchors checked
+PASS anchor src/ps4_app/runtime_engine.h:139 contains 'std::string repo_root = ".";'
+PASS anchor src/ps4_app/runtime_engine.h:142 contains 'std::string save_root;'
+PASS anchor src/ps4_app/runtime_engine.h:152 contains 'viewport_width = 1280'
+PASS anchor src/ps4_app/runtime_engine.h:153 contains 'viewport_height = 720'
+PASS anchor src/ps4_app/runtime_engine.h:154 contains 'std::string language = "en";'
+PASS anchor src/ps4_app/runtime_engine.h:156 contains 'std::string system_language;'
+PASS anchor src/ps4_app/runtime_engine.h:159 contains 'bool skip_splash = true;'
+PASS anchor src/ps4_app/runtime_engine.h:160 contains 'bool replay_boot_flow = false;'
+PASS anchor src/ps4_app/runtime_engine.h:161 contains 'bool write_boot_outputs = false;'
+PASS anchor src/ps4_app/runtime_engine.h:183 contains 'bool allow_missing_assets = true;'
+PASS anchor src/ps4_app/runtime_engine.h:191 contains 'std::function<void(double, RuntimeFlowState)> overlay_callback;'
+     src/ps4_app/runtime_engine.h: 11 anchors checked
+PASS anchor src/ps4_app/runtime_engine.cpp:289 contains 'RuntimeEngine::Impl::initialize'
+PASS anchor src/ps4_app/runtime_engine.cpp:324 contains 'if (config.enable_persistence)'
+PASS anchor src/ps4_app/runtime_engine.cpp:326 contains 'path_options.root_override = config.save_root'
+PASS anchor src/ps4_app/runtime_engine.cpp:331 contains 'PersistenceService>(paths)'
+PASS anchor src/ps4_app/runtime_engine.cpp:332 contains 'ensure_directories()'
+PASS anchor src/ps4_app/runtime_engine.cpp:339 contains 'status.has_game_save = persistence->has_game_save()'
+PASS anchor src/ps4_app/runtime_engine.cpp:346 contains 'analysis/fonts/font_atlas_manifest.json'
+PASS anchor src/ps4_app/runtime_engine.cpp:348 contains 'data/ui/font_manifest.json'
+PASS anchor src/ps4_app/runtime_engine.cpp:350 contains 'analysis/fonts/atlas'
+PASS anchor src/ps4_app/runtime_engine.cpp:366 contains 'analysis/ui/runtime/ui_texture_index.json'
+PASS anchor src/ps4_app/runtime_engine.cpp:395 contains 'ui_flow->set_language(config.language)'
+PASS anchor src/ps4_app/runtime_engine.cpp:396 contains 'ui_flow->set_viewport'
+PASS anchor src/ps4_app/runtime_engine.cpp:422 contains 'analysis/gameplay/story_bundle.json'
+PASS anchor src/ps4_app/runtime_engine.cpp:491 contains 'data/audio/audio_cue_manifest.json'
+PASS anchor src/ps4_app/runtime_engine.cpp:514 contains 'config.movies_manifest_path.empty()'
+PASS anchor src/ps4_app/runtime_engine.cpp:516 contains 'analysis/video/prepared_movies_manifest.json'
+PASS anchor src/ps4_app/runtime_engine.cpp:522 contains 'service->loadManifest(manifest_path'
+PASS anchor src/ps4_app/runtime_engine.cpp:558 contains 'status.initialized = true'
+PASS anchor src/ps4_app/runtime_engine.cpp:564 contains 'RuntimeEngine::Impl::start'
+PASS anchor src/ps4_app/runtime_engine.cpp:573 contains 'run_boot_to_title(error)'
+PASS anchor src/ps4_app/runtime_engine.cpp:580 contains 'RuntimeEngine::Impl::tick'
+PASS anchor src/ps4_app/runtime_engine.cpp:592 contains 'flow_stepper.tick(*this, delta_seconds)'
+PASS anchor src/ps4_app/runtime_engine.cpp:596 contains 'config.overlay_callback(delta_seconds'
+PASS anchor src/ps4_app/runtime_engine.cpp:643 contains 'RuntimeEngine::Impl::run_boot_to_title'
+PASS anchor src/ps4_app/runtime_engine.cpp:654 contains 'options.fresh = false;'
+PASS anchor src/ps4_app/runtime_engine.cpp:655 contains 'options.write_outputs = config.write_boot_outputs;'
+PASS anchor src/ps4_app/runtime_engine.cpp:656 contains 'options.replay_boot_flow = config.replay_boot_flow;'
+PASS anchor src/ps4_app/runtime_engine.cpp:657 contains 'options.skip_splash = config.skip_splash;'
+PASS anchor src/ps4_app/runtime_engine.cpp:658 contains 'options.use_persistence_save = false;'
+PASS anchor src/ps4_app/runtime_engine.cpp:659 contains 'options.system_language ='
+PASS anchor src/ps4_app/runtime_engine.cpp:660 contains 'config.system_language.empty() ? config.language : config.system_language'
+PASS anchor src/ps4_app/runtime_engine.cpp:662 contains 'run_boot_slice(options)'
+PASS anchor src/ps4_app/runtime_engine.cpp:667 contains 'status.boot_language = boot_result.active_language'
+PASS anchor src/ps4_app/runtime_engine.cpp:681 contains 'if (ui_flow)'
+PASS anchor src/ps4_app/runtime_engine.cpp:682 contains 'has_scenario("title_default")'
+PASS anchor src/ps4_app/runtime_engine.cpp:688 contains 'ui_flow->replace_root("title"'
+PASS anchor src/ps4_app/runtime_engine.cpp:695 contains 'enter_state(RuntimeFlowState::Title'
+     src/ps4_app/runtime_engine.cpp: 37 anchors checked
+PASS anchor src/persistence/include/dg/persistence/paths.hpp:7 contains '<root>/save/profile.sav'
+PASS anchor src/persistence/include/dg/persistence/paths.hpp:9 contains '<root>/save/system.sav'
+PASS anchor src/persistence/include/dg/persistence/paths.hpp:10 contains '<root>/save/slots/slot_<n>.sav'
+PASS anchor src/persistence/include/dg/persistence/paths.hpp:12 contains '<root>/config/achievements.sav'
+     src/persistence/include/dg/persistence/paths.hpp: 4 anchors checked
+PASS anchor src/persistence/include/dg/persistence/slot.hpp:3 contains 'clean-room, self-contained save games stored as DGRS files'
+PASS anchor src/persistence/include/dg/persistence/slot.hpp:5 contains 'Payload (JSON, deterministic key order'
+     src/persistence/include/dg/persistence/slot.hpp: 2 anchors checked
+PASS anchor src/bootslice/boot_slice.cpp:58 contains 'kBootConfigRel = "data/config/boot_config.json"'
+PASS anchor src/bootslice/boot_slice.cpp:1915 contains 'resolve_repo_root'
+PASS anchor src/bootslice/boot_slice.cpp:1916 contains 'want_persistence = options.write_outputs && options.use_persistence_save'
+PASS anchor src/bootslice/boot_slice.cpp:1917 contains 'save_mode = want_persistence ? "persistence" : "memory"'
+PASS anchor src/bootslice/boot_slice.cpp:1999 contains 'load_boot_config_from_repo(repo_root, &config, &err)'
+PASS anchor src/bootslice/boot_slice.cpp:2035 contains 'skip_splash = options.skip_splash'
+PASS anchor src/bootslice/boot_slice.cpp:2036 contains 'replay_boot_flow = options.replay_boot_flow'
+PASS anchor src/bootslice/boot_slice.cpp:2037 contains 'offline = true'
+PASS anchor src/bootslice/boot_slice.cpp:2038 contains 'boot_options.system_language_code = options.system_language'
+PASS anchor src/bootslice/boot_slice.cpp:2052 contains 'if (want_persistence)'
+PASS anchor src/bootslice/boot_slice.cpp:2053 contains 'persistence_paths_for_root(save_dir)'
+PASS anchor src/bootslice/boot_slice.cpp:2054 contains 'language_defaults_from_boot_config(config)'
+PASS anchor src/bootslice/boot_slice.cpp:2056 contains 'enable_write_lock = false'
+PASS anchor src/bootslice/boot_slice.cpp:2064 contains 'PersistenceBootSaveStore'
+PASS anchor src/bootslice/boot_slice.cpp:2066 contains '} else {'
+PASS anchor src/bootslice/boot_slice.cpp:2067 contains 'MemoryBootSaveStore'
+     src/bootslice/boot_slice.cpp: 16 anchors checked
+PASS anchor src/bootslice/boot_slice.h:190 contains 'bool write_outputs = true;'
+PASS anchor src/bootslice/boot_slice.h:192 contains 'bool skip_splash = false;'
+PASS anchor src/bootslice/boot_slice.h:193 contains 'bool use_persistence_save = true;'
+PASS anchor src/bootslice/boot_slice.h:195 contains 'std::string system_language;'
+     src/bootslice/boot_slice.h: 4 anchors checked
+PASS anchor src/gameplay/boot_sequence.h:304 contains 'load_status_ = BootSaveStatus::NotFound;'
+PASS anchor src/gameplay/boot_sequence.h:399 contains 'std::string system_language_code;'
+PASS anchor src/gameplay/boot_sequence.h:408 contains 'std::string system_language_code;'
+     src/gameplay/boot_sequence.h: 3 anchors checked
+PASS anchor src/gameplay/boot_sequence.cpp:452 contains 'MemoryBootSaveStore::load()'
+PASS anchor src/gameplay/boot_sequence.cpp:455 contains 'result.status = load_status_;'
+PASS anchor src/gameplay/boot_sequence.cpp:469 contains 'stored_ = data;'
+PASS anchor src/gameplay/boot_sequence.cpp:470 contains 'load_status_ = BootSaveStatus::Ok;'
+PASS anchor src/gameplay/boot_sequence.cpp:682 contains 'ctx.save_store->load()'
+PASS anchor src/gameplay/boot_sequence.cpp:686 contains 'loaded.status == BootSaveStatus::NotFound'
+PASS anchor src/gameplay/boot_sequence.cpp:688 contains 'not_found_defaults'
+PASS anchor src/gameplay/boot_sequence.cpp:706 contains 'if (ctx.system_data.has_saved_language)'
+PASS anchor src/gameplay/boot_sequence.cpp:709 contains 'needs_language = false;'
+PASS anchor src/gameplay/boot_sequence.cpp:714 contains 'saved culture outside SupportedLanguages'
+PASS anchor src/gameplay/boot_sequence.cpp:721 contains 'language_index_in(config.languages, ctx.system_language_code)'
+PASS anchor src/gameplay/boot_sequence.cpp:723 contains 'config.default_language'
+PASS anchor src/gameplay/boot_sequence.cpp:732 contains 'ctx.needs_language_select = needs_language'
+PASS anchor src/gameplay/boot_sequence.cpp:733 contains 'ctx.should_play_boot_flow ='
+PASS anchor src/gameplay/boot_sequence.cpp:734 contains 'ctx.switches.replay_boot_flow || !ctx.system_data.has_played_boot_flow'
+PASS anchor src/gameplay/boot_sequence.cpp:735 contains 'ctx.logo_variant = logo_variant_for_language'
+PASS anchor src/gameplay/boot_sequence.cpp:736 contains 'ctx.title_continue_enabled = ctx.system_data.has_game_save'
+PASS anchor src/gameplay/boot_sequence.cpp:1058 contains 'ctx.save_store->save(updated, &error)'
+PASS anchor src/gameplay/boot_sequence.cpp:1162 contains 'ctx.save_store->save(updated, &error)'
+PASS anchor src/gameplay/boot_sequence.cpp:741 contains 'if (ctx.switches.offline)'
+PASS anchor src/gameplay/boot_sequence.cpp:742 contains 'skipped_offline'
+PASS anchor src/gameplay/boot_sequence.cpp:752 contains 'ctx.record("gate"'
+PASS anchor src/gameplay/boot_sequence.cpp:759 contains 'config.show_splash && !ctx.switches.skip_splash'
+PASS anchor src/gameplay/boot_sequence.cpp:762 contains 'make_loading_state'
+     src/gameplay/boot_sequence.cpp: 24 anchors checked
+PASS anchor src/core/cli.cpp:41 contains 'CliParseResult parse_cli'
+PASS anchor src/core/cli.cpp:69 contains 'arg == "--"'
+PASS anchor src/core/cli.cpp:70 contains 'end_of_options = true'
+PASS anchor src/core/cli.cpp:140 contains 'arg == "--console-commands-check"'
+PASS anchor src/core/cli.cpp:144 contains 'arg == "--max-frames"'
+PASS anchor src/core/cli.cpp:155 contains 'parse_positive_u64(value, &frames)'
+PASS anchor src/core/cli.cpp:156 contains '"invalid --max-frames value: "'
+PASS anchor src/core/cli.cpp:191 contains "arg.size() > 1 && arg[0] == '-'"
+PASS anchor src/core/cli.cpp:192 contains '"unknown option: "'
+PASS anchor src/core/cli.cpp:194 contains 'options.passthrough.push_back(arg)'
+PASS anchor src/core/cli.cpp:197 contains 'console_commands_check && options.simulate_fatal'
+     src/core/cli.cpp: 11 anchors checked
+PASS anchor src/ps4_app/ps4_runtime_ports.h:44 contains 'bool enable_persistence = true;'
+PASS anchor src/ps4_app/ps4_runtime_ports.h:48 contains 'bool enable_video = true;'
+PASS anchor src/ps4_app/ps4_runtime_ports.h:51 contains 'renderer = Ps4RendererPreference::Auto;'
+PASS anchor src/ps4_app/ps4_runtime_ports.h:55 contains 'render_width = 1280;'
+PASS anchor src/ps4_app/ps4_runtime_ports.h:56 contains 'render_height = 720;'
+PASS anchor src/ps4_app/ps4_runtime_ports.h:57 contains 'bool pace_frames = true;'
+PASS anchor src/ps4_app/ps4_runtime_ports.h:59 contains 'std::string asset_root;'
+PASS anchor src/ps4_app/ps4_runtime_ports.h:60 contains '/app0/movies/prepared_movies_manifest.json'
+PASS anchor src/ps4_app/ps4_runtime_ports.h:63 contains 'std::string movies_manifest_path;'
+PASS anchor src/ps4_app/ps4_runtime_ports.h:64 contains '/data/DrunkenGoddessReflux/save'
+PASS anchor src/ps4_app/ps4_runtime_ports.h:65 contains 'std::string save_root_override;'
+     src/ps4_app/ps4_runtime_ports.h: 11 anchors checked
+PASS anchor src/ps4_app/ps4_runtime_ports.cpp:39 contains 'kAppName = "DrunkenGoddessReflux"'
+PASS anchor src/ps4_app/ps4_runtime_ports.cpp:40 contains 'kAssetRootDefault = "/app0/assets"'
+PASS anchor src/ps4_app/ps4_runtime_ports.cpp:42 contains 'kDefaultMoviesManifest'
+PASS anchor src/ps4_app/ps4_runtime_ports.cpp:43 contains '"/app0/movies/prepared_movies_manifest.json"'
+PASS anchor src/ps4_app/ps4_runtime_ports.cpp:139 contains 'initializePlatform'
+PASS anchor src/ps4_app/ps4_runtime_ports.cpp:166 contains 'preparePackage'
+PASS anchor src/ps4_app/ps4_runtime_ports.cpp:169 contains 'path_options.app_name = kAppName'
+PASS anchor src/ps4_app/ps4_runtime_ports.cpp:171 contains 'root_override = impl_->config.save_root_override'
+PASS anchor src/ps4_app/ps4_runtime_ports.cpp:175 contains 'PersistenceService::for_platform'
+PASS anchor src/ps4_app/ps4_runtime_ports.cpp:179 contains 'ensure_directories()'
+PASS anchor src/ps4_app/ps4_runtime_ports.cpp:189 contains 'bootstrap()'
+PASS anchor src/ps4_app/ps4_runtime_ports.cpp:448 contains 'std::vector<std::string> candidates;'
+PASS anchor src/ps4_app/ps4_runtime_ports.cpp:452 contains 'candidates.push_back(kDefaultMoviesManifest)'
+PASS anchor src/ps4_app/ps4_runtime_ports.cpp:454 contains '"/app0/assets/prepared_movies_manifest.json"'
+PASS anchor src/ps4_app/ps4_runtime_ports.cpp:455 contains '"/app0/prepared_movies_manifest.json"'
+PASS anchor src/ps4_app/ps4_runtime_ports.cpp:476 contains 'if (!manifest_loaded)'
+PASS anchor src/ps4_app/ps4_runtime_ports.cpp:482 contains 'movie manifest required but none loaded'
+PASS anchor src/ps4_app/ps4_runtime_ports.cpp:496 contains 'if (impl_->persistence)'
+PASS anchor src/ps4_app/ps4_runtime_ports.cpp:507 contains '"p29_saves_check"'
+PASS anchor src/ps4_app/ps4_runtime_ports.cpp:524 contains '"interactive ready"'
+     src/ps4_app/ps4_runtime_ports.cpp: 20 anchors checked
+PASS anchor src/ps4_app/runtime_facade.cpp:64 contains 'ports.initializePlatform'
+PASS anchor src/ps4_app/runtime_facade.cpp:72 contains 'StartupMilestone::PlatformReady'
+PASS anchor src/ps4_app/runtime_facade.cpp:76 contains 'ports.preparePackage'
+PASS anchor src/ps4_app/runtime_facade.cpp:84 contains 'StartupMilestone::PackageReady'
+PASS anchor src/ps4_app/runtime_facade.cpp:88 contains 'ports.prepareTitle'
+PASS anchor src/ps4_app/runtime_facade.cpp:96 contains 'StartupMilestone::TitleReady'
+PASS anchor src/ps4_app/runtime_facade.cpp:99 contains 'ports.enterInteractive'
+PASS anchor src/ps4_app/runtime_facade.cpp:108 contains 'StartupMilestone::InteractiveReady'
+PASS anchor src/ps4_app/runtime_facade.cpp:109 contains 'StartupMilestone::StartupComplete'
+PASS anchor src/ps4_app/runtime_facade.cpp:110 contains 'phase_ = RuntimePhase::Running;'
+PASS anchor src/ps4_app/runtime_facade.cpp:119 contains 'maxFrames == 0 || frames < maxFrames'
+PASS anchor src/ps4_app/runtime_facade.cpp:129 contains 'if (title_attempted_)'
+PASS anchor src/ps4_app/runtime_facade.cpp:137 contains 'if (platform_attempted_)'
+     src/ps4_app/runtime_facade.cpp: 13 anchors checked
+PASS anchor src/platform/paths.cpp:29 contains 'if (!explicitDir.empty()) return normalizePath(explicitDir);'
+PASS anchor src/platform/paths.cpp:32 contains 'DG_CACHE_DIR" : "DG_SAVE_DIR"'
+PASS anchor src/platform/paths.cpp:35 contains 'if (portable)'
+PASS anchor src/platform/paths.cpp:221 contains 'environmentVariable("DG_PORTABLE")'
+     src/platform/paths.cpp: 4 anchors checked
+PASS anchor src/platform/paths_ps4.cpp:61 contains 'PS4 application paths'
+PASS anchor src/platform/paths_ps4.cpp:62 contains 'The loader mounts the packaged app at /app0'
+PASS anchor src/platform/paths_ps4.cpp:64 contains 'persistent data partition is /data'
+PASS anchor src/platform/paths_ps4.cpp:67 contains 'no usable getcwd()'
+PASS anchor src/platform/paths_ps4.cpp:70 contains 'still need a hardware smoke test'
+PASS anchor src/platform/paths_ps4.cpp:71 contains 'platformExecutablePath() { return "/app0/eboot.bin"; }'
+PASS anchor src/platform/paths_ps4.cpp:73 contains 'platformCurrentWorkingDirectory() { return "/"; }'
+     src/platform/paths_ps4.cpp: 7 anchors checked
+PASS anchor src/persistence/src/paths.cpp:84 contains 'resolve_persistence_paths'
+PASS anchor src/persistence/src/paths.cpp:89 contains 'app.saveOverride = options.root_override'
+PASS anchor src/persistence/src/paths.cpp:94 contains 'paths.root = resolved.saveDir'
+     src/persistence/src/paths.cpp: 3 anchors checked
+PASS anchor src/persistence/src/boot_adapter.cpp:87 contains 'service_.load_system()'
+PASS anchor src/persistence/src/boot_adapter.cpp:99 contains 'out.data.has_played_boot_flow = loaded.value.boot_flow_played'
+PASS anchor src/persistence/src/boot_adapter.cpp:102 contains '!loaded.value.no_language_select && !canonical.empty()'
+PASS anchor src/persistence/src/boot_adapter.cpp:139 contains 'PersistenceBootSaveStore::save'
+PASS anchor src/persistence/src/boot_adapter.cpp:142 contains 'update.has_played_boot_flow = data.has_played_boot_flow'
+PASS anchor src/persistence/src/boot_adapter.cpp:144 contains 'update.language_code'
+PASS anchor src/persistence/src/boot_adapter.cpp:146 contains 'service_.save_boot_state(update)'
+     src/persistence/src/boot_adapter.cpp: 7 anchors checked
+PASS anchor src/ps4_app/runtime_entry_flow.cpp:23 contains 'case RuntimeFlowState::Title:'
+PASS anchor src/ps4_app/runtime_entry_flow.cpp:24 contains 'return EntryFlowCommand::BeginNewGame;'
+PASS anchor src/ps4_app/runtime_entry_flow.cpp:25 contains 'return EntryFlowCommand::Quit;'
+PASS anchor src/ps4_app/runtime_entry_flow.cpp:72 contains 'if (command == EntryFlowCommand::Quit)'
+PASS anchor src/ps4_app/runtime_entry_flow.cpp:74 contains '*exit_requested = true;'
+PASS anchor src/ps4_app/runtime_entry_flow.cpp:83 contains 'engine.beginNewGame(&detail)'
+     src/ps4_app/runtime_entry_flow.cpp: 6 anchors checked
+PASS anchor docs/ps4/runtime_entry_v2.md:43 contains 'frame_step` hook calls `engine.tick(dt)`'
+PASS anchor docs/ps4/runtime_entry_v2.md:44 contains 'post-present `frame_observer` advances one recovered flow transition'
+PASS anchor docs/ps4/runtime_entry_v2.md:45 contains 'per presented frame.'
+PASS anchor docs/ps4/runtime_entry_v2.md:74 contains 'Resolve the prepared movie manifest'
+PASS anchor docs/ps4/runtime_entry_v2.md:75 contains '/app0/movies/prepared_movies_manifest.json'
+PASS anchor docs/ps4/runtime_entry_v2.md:78 contains '<repo_root>/analysis/video/prepared_movies_manifest.json'
+PASS anchor docs/ps4/runtime_entry_v2.md:186 contains '**PENDING**'
+PASS anchor docs/ps4/runtime_entry_v2.md:189 contains 'The p28/CI integration must switch'
+PASS anchor docs/ps4/runtime_entry_v2.md:204 contains 'must ship'
+PASS anchor docs/ps4/runtime_entry_v2.md:205 contains '/data/DrunkenGoddessReflux/save'
+PASS anchor docs/ps4/runtime_entry_v2.md:206 contains '/temp0/DrunkenGoddessReflux/cache/logs/telemetry.log'
+PASS anchor docs/ps4/runtime_entry_v2.md:208 contains 'WidgetCatalog::load_repo'
+PASS anchor docs/ps4/runtime_entry_v2.md:211 contains '**PENDING** in the current PS4 package staging scripts'
+PASS anchor docs/ps4/runtime_entry_v2.md:211 contains 'the package only ships'
+PASS anchor docs/ps4/runtime_entry_v2.md:215 contains 'The PS4 full package must include'
+     docs/ps4/runtime_entry_v2.md: 15 anchors checked
+PASS anchor docs/ps4/movie_preparation.md:72 contains 'committed manifest was generated with the `action` policy'
+PASS anchor docs/ps4/movie_preparation.md:79 contains 'committed the **`action`** pack'
+PASS anchor docs/ps4/movie_preparation.md:88 contains '1df0c144'
+PASS anchor docs/ps4/movie_preparation.md:96 contains 'smaller all-720p fallback'
+PASS anchor docs/ps4/movie_preparation.md:98 contains '--policy uniform720'
+PASS anchor docs/ps4/movie_preparation.md:123 contains '165,744 bytes'
+PASS anchor docs/ps4/movie_preparation.md:124 contains '1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab'
+     docs/ps4/movie_preparation.md: 7 anchors checked
+PASS anchor scripts/ps4/ci/build-ps4-full-package.sh:56 contains 'PS4_PREPARED_MOVIES_MANIFEST'
+PASS anchor scripts/ps4/ci/build-ps4-full-package.sh:57 contains 'staged at assets/prepared_movies_manifest.json'
+PASS anchor scripts/ps4/ci/build-ps4-full-package.sh:444 contains '"assets/prepared_movies_manifest.json"'
+     scripts/ps4/ci/build-ps4-full-package.sh: 3 anchors checked
+
+== committed evidence sha256/bytes pins at candidate ==
+PASS hash data/config/boot_config.json
+     43321 B 79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2
+PASS hash analysis/metadata/engine.json
+     420840 B 98f72c4cccccaaab086efebb144c86c05e60c3e3e839fede7b53101c70bf51d5
+PASS hash analysis/gameplay/boot_sequence.json
+     83037 B e2ed7d67c43ed95b1d623d75a95f2d654b364b684d3ca4e7023a7cafa901b108
+PASS hash analysis/ps4/original_runtime_inputs.json
+     4831 B c78146d409b565610a89c126998c21f528d6dece22fef3f73b25e06e7f5991f3
+PASS hash analysis/video/prepared_movies_manifest.json
+     165744 B 1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab
+PASS hash docs/ps4/runtime_entry_v2.md
+     14105 B 8d5ea5d93ff916729a53d5162db763e145d4e2dab354b4939c5e360a55a1f045
+PASS hash reports/tasks/p95.md
+     9759 B a4d20011103cec472ab4a44cbfff9e412a8016012f807944b2fc189a7cf37595
+PASS hash analysis/release_gate/p95_owner/official_verify.json
+     22733 B b9141771c9d494b8f66848c7e7d7b2fe6a10622fdf0548821a6ea42bb264d593
+PASS hash analysis/release_gate/p95_owner/README.md
+     3941 B 236f3bf84a6ea2ea98e20fa35492520d5540977d50fd42307285560cc1ba7271
+PASS hash analysis/release_gate/p95_owner/bootslice_positive.json
+     362 B c455c0cf8f8d4ca2c5c305f0515d7bac7c7f947c924f7ca19e77a889a0d058ff
+PASS hash analysis/release_gate/final_verdict.json
+     25856 B 8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304
+
+== data/config/boot_config.json semantics ==
+PASS boot_config schema dg.config.boot_config/1
+PASS boot_config default_language en
+PASS boot_config default_language status inferred
+PASS boot_config show_splash false
+PASS boot_config splash_skippable true
+PASS boot_config 15 language codes in DefaultGame.ini order
+PASS boot_config 3 localized logo movies EN/JP/SC
+PASS boot_config timing_seconds values
+PASS boot_config timing status marks only logo fallback confirmed
+PASS boot_config switch defaults offline/skip_splash/replay
+PASS boot_config switch parse_rule (dash-stripping, unknown ignored)
+PASS boot_config boot_map Boot.Boot
+PASS boot_config title_map Boot.Boot
+PASS boot_config notice_text SYS_ATTENTION_010/020 with English body
+
+== analysis/gameplay/boot_sequence.json (original cooked config + exe strings) ==
+PASS DefaultEngine.ini extraction hash/bytes
+PASS DefaultGame.ini extraction hash/bytes
+PASS DefaultEngine.ini:2 GameDefaultMap Boot.Boot
+PASS DefaultEngine.ini:3 EditorStartupMap Boot.Boot
+PASS DefaultEngine.ini:26 DefaultGraphicsRHI_DX11
+PASS DefaultEngine.ini:32 AudioSampleRate 48000
+PASS DefaultEngine.ini:267-268 SaveGameSystemModule = MySaveModule
+PASS DefaultEngine.ini has no MoviePlayer/StartupMovies/Splash override
+PASS DefaultEngine.ini:66 FontDPI 72
+PASS DefaultEngine.ini:69 CustomScalingRuleClass BCS_DPICustomScalingRule
+PASS DefaultEngine.ini:70 UIScaleRule Custom
+PASS DefaultGame.ini:273-288 +CulturesToStage 15
+PASS DefaultGame.ini:294 bSkipMovies False
+PASS DefaultGame.ini:313-316 BinkMoviePlayerSettings
+PASS DefaultGame.ini:526 TitleMap Boot.Boot
+PASS DefaultGame.ini:533-547 +SupportedLanguages 15
+PASS DefaultGame.ini:550-552 [Staging]
+PASS exe string 0x7552c98 == 'IFileManager::Get().ProcessCommandLineOptions'
+PASS exe string 0x7552ef0 == 'IProjectManager::Get().LoadProjectFile'
+PASS exe string 0x7553140 == 'AppInit'
+PASS exe string 0x7553288 == 'Platform Initialization'
+PASS exe string 0x7553430 == 'IPlatformFeaturesModule::Get()'
+PASS exe string 0x75534b0 == 'FPlatformSplash::Show()'
+PASS exe string 0x75534c8 == 'FSlateApplication::Create()'
+PASS exe string 0x7553608 == 'RHIInit'
+PASS exe string 0x75537e0 == 'CreateMoviePlayer'
+PASS exe string 0x7553818 == 'PostInitRHI'
+PASS exe string 0x75538c0 == 'PlayFirstPreLoadScreen'
+PASS exe string 0x7554ae0 == ' -NoEOS'
+PASS exe string 0x705ecb8 == 'SaveGames/'
+PASS boot_sequence records MySaveModule exe UTF-16 offset 0x7e4c468
+PASS boot_sequence records SaveGames/%s.sav
+PASS first_run includes first-run language select
+PASS first_run saves language/system data + HasPlayedBootFlow=true
+PASS subsequent_run reuses saved language
+PASS open questions u1..u7 recorded
+PASS default settings save = MySaveModule SaveGames/%s.sav
+PASS default settings languages = 15 codes
+PASS default settings online mentions -NoEOS
+
+== analysis/metadata/engine.json (UE 5.8 / command-line strings / launcher) ==
+PASS engine version ++UE5+Release-5.8-CL-58902052
+PASS exe switch count -NoEOS ascii=0 utf16le=1
+PASS exe switch count -d3d11 ascii=1 utf16le=1
+PASS exe switch count -d3d12 ascii=1 utf16le=2
+PASS exe switch count -dx12 ascii=0 utf16le=1
+PASS exe switch count -fullscreen ascii=0 utf16le=1
+PASS exe switch count -language ascii=2 utf16le=0
+PASS exe switch count -log ascii=0 utf16le=4
+PASS exe switch count -nullrhi ascii=0 utf16le=2
+PASS exe switch count NoEOS ascii=0 utf16le=2
+PASS command_line_note flags -NoEOS hypothesis not runtime-verified
+PASS engine.json default_map Boot.Boot
+PASS engine.json editor_startup_map Boot.Boot
+PASS nonufs stage Config/SteamInput
+PASS ufs stage Movie/Slate
+PASS launcher file_size 736048
+PASS shipping file_size 151393064
+PASS launcher mentions Shipping exe
+PASS launcher wide path targets Shipping exe
+PASS steam_settings assessed as likely repack/emulator artifact
+PASS steam_settings file_count 82
+
+== p95 canonical payload pins (candidate 2c594d42) ==
+PASS official_verify 3/3 boot pins ok
+PASS official_verify total_files 422
+PASS official_verify extras_total 321
+PASS official_verify extras_counts
+PASS official_verify eboot 6904240 B 38ff5b9eΓÇª
+PASS official_verify eboot has no C:/Program Files/Git path
+PASS official_verify manifest assets/prepared_movies_manifest.json uniform720 370f53cf 292017 B
+PASS official_verify manifest analysis/video/prepared_movies_manifest.json uniform720 370f53cf 292017 B
+PASS official_verify manifest movies/prepared_movies_manifest.json uniform720 370f53cf 292017 B
+PASS final_verdict BLOCKED / release_ready false
+PASS bootslice positive ok=true reached_title=true
+PASS bootslice positive ticks=2482 trace=f476557f2ade1144
+PASS bootslice positive save_mode=memory save_writes=2
+PASS bootslice positive active/ui language en
+PASS p95 report canonical PKG sha256 c1d9a22aΓÇª
+PASS p95 report canonical ELF a1b86d9fΓÇª
+PASS p95 report uniform720 manifest 370f53cfΓÇª
+PASS p95 report ELF built with OpenH264 OFF
+PASS p95 report canonical provenance not from-source rebuild
+PASS p95 report verdict BLOCKED (NOT RELEASE_READY)
+PASS p95 report metadata repo_commit_at_build=5ad3c14a
+PASS p95 report packaging tree a8fc9f2a
+
+== doc drift anchors (candidate docs) ==
+PASS entry source sets no runtime_config.frame_step (doc L43 stale)
+PASS entry ticks engine exactly once (inside ports overlay callback)
+PASS frame_observer only records telemetry (no flow advance; doc L44 stale)
+PASS doc L186-187 claims runtime job GNM OFF (stale vs p95 GNM canonical ELF)
+PASS doc L210-212 claims staging pending (stale vs 422-file payload)
+PASS doc L212 claims package only ships eboot/sce_sys/sce_module (stale)
+PASS movie_preparation committed action pack (repo-tip manifest 1df0c144)
+PASS movie_preparation uniform720 regenerate policy
+PASS full-package staging stages manifest at assets/
+
+== optional raw original-cache verification ==
+original cache: C:\dgps4-cache\original
+PASS original PUKEY_GODDESS_SHOT_TRICK.exe bytes/sha256
+     736048 B dfbaba080d024d80800c4b28fb36b13369e474a72083ab16439cbe0223a7c41a
+PASS original PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe bytes/sha256
+     151393064 B 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+PASS original PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak bytes/sha256
+     592471391 B 5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb
+PASS original PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.ucas bytes/sha256
+     390163568 B 03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b
+PASS original PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.utoc bytes/sha256
+     849459 B 6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0
+PASS original PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.ucas bytes/sha256
+     3485872 B 40c9c3bb050cf4eaf2c863e80603dae1b67347465b276fccf5de6bcacef17412
+PASS original PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.utoc bytes/sha256
+     842 B df13f8e852adcf1deefc024e1507c7e576e9f81c246750a4428d9696ff2d6ada
+PASS original shipping exe PE32+ x86-64
+PASS original shipping entry RVA 0x67cb628
+PASS raw exe count -NoEOS ascii=0 utf16le=1
+PASS raw exe count -d3d11 ascii=1 utf16le=1
+PASS raw exe count -d3d12 ascii=1 utf16le=2
+PASS raw exe count -dx12 ascii=0 utf16le=1
+PASS raw exe count -fullscreen ascii=0 utf16le=1
+PASS raw exe count -language ascii=2 utf16le=0
+PASS raw exe count -log ascii=0 utf16le=4
+PASS raw exe count -nullrhi ascii=0 utf16le=2
+PASS raw exe count NoEOS ascii=0 utf16le=2
+PASS raw exe absent -nosplash
+PASS raw exe absent -NoSplash
+PASS raw exe absent nosplash
+PASS raw exe absent NoSplash
+PASS raw exe absent skip-splash
+PASS raw exe absent replay-boot-flow
+PASS raw exe absent -replay-boot-flow
+PASS raw exe absent -noeos
+PASS raw exe absent -language=
+PASS raw exe absent -culture
+PASS raw exe absent -ExecCmds
+PASS raw exe absent -windowed
+PASS raw exe absent -stdout
+PASS raw exe absent -unattended
+PASS raw exe has exactly 2 ascii -language hits
+PASS raw exe -language hits are HTTP accept-language / content-language headers
+PASS raw exe UTF-16 ' -NoEOS' at 0x7554ae0
+PASS raw exe UTF-16 NOSPLASH count 1
+PASS raw exe UTF-16 WindowsApplication.ShowSplash count 1
+PASS raw exe has no -NoSplash/-nosplash CLI switch
+PASS original steam_appid.txt == 4150720
+
+== summary ==
+PASS checks: 465
+FAIL checks: 0
+RESULT: PASS
