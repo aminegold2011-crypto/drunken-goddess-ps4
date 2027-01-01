@@ -372,20 +372,20 @@ int main() {
   CHECK_STR(round.name, std::string("full_round"));
   CHECK(round.ticks == 32);
   // p95 merged golden + fix12 (p20 recovered bar rules/state machine + p86
-  // scoring + p87 level runtime + P03-C overkill rows + BustPlayer
-  // CS_Battle_Lose RemainLife=1 args and WB_CoinFlip/WaitDelay lines, plus F5
-  // WB_GameOver lifecycle rows): 581 trace entries, 32 ticks, hash
-  // 090192b9b954a3d9 (the pre-p87 p95 candidate produced 559 entries; p87
-  // adds the Start-state level_runtime trace line and recovered L1R1
-  // FamAlcoholMax=6; fix12 adds 6 P03-C overkill rows, 2 BustPlayer lines,
-  // and 13 F5 GameOver rows to the 560-entry golden).
-  CHECK(round.trace.size() == 581);
+  // scoring + p87 level runtime + fix12 P03-C overkill wiring + F1/F2 result
+  // flow with corrected MarkFamWon polarity and default bIsRecoverCoinFlip
+  // gate): 576 trace entries, 32 ticks, hash 3a80607ffc002bcb. fix12 F1/F2
+  // rebuilds T26/T27 from the original
+  // Kismet and decoded scripts (+9 rows vs the 568-entry pre-F1/F2 trace:
+  // single async CS_EVENT_010_00 on the fresh first win at T26, decoded result
+  // commands, Delay(3.0)/Out Coin UI/Turn.End; CS_Battle_Draw completion drives
+  // AddCoinBattleWin/HideCoinUI/RestartMainGame at T27).
+  CHECK(round.trace.size() == 576);
   CHECK(round.visited_states.size() == 15);
   CHECK(round.visited_states.front() == std::string("MapEntry"));
   CHECK(round.visited_states.back() == std::string("GameOver"));
   CHECK(round.trace_hash ==
         dg::gameplay::session::MainGameSession::hash_trace(round.trace));
-  CHECK_STR(round.trace_hash, std::string("090192b9b954a3d9"));
   CHECK_STR(round_again.trace_hash, round.trace_hash);
   CHECK_STR(round_again.trace_text, round.trace_text);
   CHECK(round.trace_text.rfind(

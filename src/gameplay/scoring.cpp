@@ -1931,6 +1931,7 @@ BattleCoinFlowPlan plan_battle_coin_flow(std::string_view script_name,
     out.runs_add_coin_battle_win = true;
     out.runs_hide_coin_ui = true;
     out.runs_show_overkill_bonus = true;
+    out.runs_hide_overkill_bonus = true;
     out.runs_show_level_up = true;
     out.runs_start_search_mode = true;
     out.start_search_mode_win = true;
@@ -1951,6 +1952,7 @@ BattleCoinFlowPlan plan_battle_coin_flow(std::string_view script_name,
     out.runs_add_coin_battle_win = true;
     out.runs_hide_coin_ui = true;
     out.runs_show_overkill_bonus = true;
+    out.runs_hide_overkill_bonus = true;
     out.runs_show_level_up = true;
     out.runs_start_search_mode = true;
     out.start_search_mode_win = true;

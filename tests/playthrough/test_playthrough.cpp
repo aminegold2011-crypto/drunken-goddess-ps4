@@ -78,7 +78,9 @@ TEST_CASE("playthrough.compose_full_flow") {
     CHECK(result.records > 500);
     CHECK(result.body_records + 2 == result.records);
     CHECK_EQ(result.final_screen, std::string("load"));
-    CHECK(result.final_tick >= 2674);
+    // a13 fix12: bar_round grew 32 -> 153 ticks (BustPlayer WaitDelay 2.0), so
+    // the later stages shift by +121 (final tick 2674 -> 2795).
+    CHECK(result.final_tick >= 2795);
     CHECK(has_screen(result.screens, "boot"));
     CHECK(has_screen(result.screens, "title"));
     CHECK(has_screen(result.screens, "menu"));
@@ -130,10 +132,23 @@ TEST_CASE("playthrough.compose_full_flow") {
                     const auto* counters = rec.find("counters");
                     CHECK(counters != nullptr);
                     if (counters != nullptr) {
-                        CHECK_EQ(counters->get_number("audio_cue_records", 0), 14.0);
-                        CHECK_EQ(counters->get_number("audio_cue_bgm", 0), 5.0);
+                        // fix12 F2 with corrected MarkFamWon polarity
+                        // (0x144e0d530 returns TRUE on the fresh save): T26
+                        // runs a single async CS_EVENT_010_00, not the old
+                        // CS_EVENT_010_00 + CS_Battle_Win pair.
+                        CHECK_EQ(counters->get_number("audio_cue_records", 0), 13.0);
+                        CHECK_EQ(counters->get_number("audio_cue_bgm", 0), 4.0);
                         CHECK_EQ(counters->get_number("audio_cue_one_shot", 0), 9.0);
-                        CHECK_EQ(counters->get_number("audio_cue_scripts", 0), 5.0);
+                        CHECK_EQ(counters->get_number("audio_cue_scripts", 0), 4.0);
+                        // fix12 helper agent-50 (corrected F2 tree): T26 runs
+                        // one async CS_EVENT_010_00 (56 session scripts, 59
+                        // commands incl. W1 +2), and the F1/F2 result flow
+                        // expands the full-round session trace to 576 entries.
+                        CHECK_EQ(counters->get_number("script_executions", 0), 56.0);
+                        CHECK_EQ(counters->get_number("script_commands_executed", 0),
+                                 974.0);
+                        CHECK_EQ(counters->get_number("script_faults", 0), 0.0);
+                        CHECK_EQ(counters->get_number("session_entries", 0), 576.0);
                     }
                 }
             } else if (type == "save") {
@@ -162,15 +177,17 @@ TEST_CASE("playthrough.compose_full_flow") {
         CHECK_EQ(save_records, 8);
         CHECK_EQ(save_digest_records, 6);
         CHECK(state_records >= 10);
-        CHECK_EQ(audio_records, 14);
+        CHECK_EQ(audio_records, 13);
         // Real recovered cue values from analysis/parity/p20_av_cue_table.json.
+        // CS_EVENT_010_00's decoded script cues bgm130 + me002 are present
+        // again because corrected F2 selects CS_EVENT_010_00 on the first win.
         CHECK_EQ(audio_by_cue["bgm/bgm010"], 1);
         CHECK_EQ(audio_by_cue["se/ArtNext"], 2);
         CHECK_EQ(audio_by_cue["bgm/bgm070"], 1);
         CHECK_EQ(audio_by_cue["se/CloseBarDoor"], 1);
         CHECK_EQ(audio_by_cue["se/JustLocked"], 1);
         CHECK_EQ(audio_by_cue["me/me002"], 1);
-        CHECK_EQ(audio_by_cue["bgm/bgm130"], 2);
+        CHECK_EQ(audio_by_cue["bgm/bgm130"], 1);
         CHECK_EQ(audio_by_cue["me/me004"], 2);
         CHECK_EQ(audio_by_cue["se/Playerlimit"], 1);
         CHECK_EQ(audio_by_cue["bgm/bgm200"], 1);

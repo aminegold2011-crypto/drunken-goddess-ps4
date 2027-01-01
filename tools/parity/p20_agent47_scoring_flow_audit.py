@@ -8,19 +8,21 @@ against the recovered p86 evidence:
   recovered Normal preview values (alcohol_max 15, lp 0, initial_hand 0,
   hand_limit 2, level 1, max_level 20) and real localized English labels.
 * bar round session golden: ``run_full_round_scenario(20261229)`` must match
-  the current integrated fix12 pins (581 entries, 32 ticks, trace hash
-  090192b9b954a3d9; seed 12345 => 581 entries / dcf65f02bf92e7c2). The pre-F5
-  golden was 568 entries / aa251774ca587d40. fix12
-  P03-C wires Cheer's recovered IsFamOverkill/GetExcessAlcohol evaluation
-  into ctx and records one ``overkill`` trace row per Cheer (+6 entries), and
-  F5 adds 13 recovered WB_GameOver lifecycle rows, and
-  fix12 agent-16 F3/F4 adds the BustPlayer CS_Battle_Lose RemainLife=1 line
-  plus WB_CoinFlip/WB_CoinFlipResult/WaitDelay rows (+2 entries) on top of
-  the pre-fix p95 golden 560 / be9a6e1aeb039f74 (560 + 6 P03-C + 2 F3/F4 =
-  568 / aa251774ca587d40 before F5; the older merged p20 golden was 559 /
-  f142f4eacaa64e57 and the original p86 branch golden was 559 /
-  9b591e95711a7b4e). Pass ``--session-trace-hash`` only when auditing an
-  older trace against its own golden.
+  the current merged p95+fix12 pins (589 entries, 153 ticks, trace hash
+  571eb369dfbe3c52; seed 12345 => 589 entries / 0d71289b94f44938). This is the
+  a57+a13+a60+a18 merged tree (a16 + a49 R2-1/R2-2 + a25 P03-C + a22 + a13
+  BustPlayer F3/F4 + a60 F7 Ending_01 + a18 F5 GameOver): fix12 P03-C wires
+  Cheer's recovered IsFamOverkill/GetExcessAlcohol evaluation into ctx and
+  records one ``overkill`` trace row per Cheer (+6 vs the pre-fix a16/a49 base
+  562 / 0518e3a233655d38); a13 splits BustPlayer's synchronous coin flip into
+  the recovered Start CoinFlip -> OnPressed -> Result/RandomBool + WaitDelay
+  (2.0 s) -> OnFinish chain (+121 ticks) and adds end_ability@368/@3260/@290,
+  coin_flip_start, coin_flip_finish and 3x restart_glass rows (+8 -> 576 /
+  59cf0e5d7ee1cf6e; previously 568 / 32 ticks / aa251774ca587d40); a18 F5
+  gates WB_GameOver/growth on RunScriptAsync(CS_Battle_GameOver) completion
+  and adds 13 GameOver lifecycle rows (+13 -> 589 / 571eb369dfbe3c52). Pass
+  ``--session-trace-hash`` only when auditing an older trace against its own
+  golden.
 * BustBartender victory coin reward: p86 removed the synthetic
   ``victory_coin_reward = 100`` host hook; with fix12 P03-C overkill wiring the
   recovered p07 U08 CalcVictoryCoinReward sees real round state (turn-4 Fam
@@ -58,22 +60,22 @@ from pathlib import Path
 
 AUDIT_VERSION = "p20-agent47-scoring-flow-v1"
 
-# Recovered p86 expectations refreshed for the integrated fix12 golden
-# (a16 F3/F4 + a49 R2-1/R2-2 + a25 P03-C overkill wiring + a22 add_battle_xp).
+# Recovered p86 expectations refreshed by fix12 helper agent-57 for the merged
+# tree (a57 R2 + a13 F3/F4 + a60 F7 + a18 F5).
 # Sources:
-#  * tests/gameplay/test_main_game_session_scenario.cpp (581 entries after F5's
-#    +13 WB_GameOver lifecycle rows, 32 ticks, trace_hash 090192b9b954a3d9;
-#    seed 12345 -> 581 / dcf65f02bf92e7c2; pre-F5 golden was 568 /
-#    aa251774ca587d40, seed 12345 568 / 11582cb9482299e1)
+#  * analysis/gameplay/r15_full_round_trace.txt (589 entries, 36,773 bytes LF,
+#    sha256 3bc04f8a811676f9653ed9a57244f4aee46f5ec88af384b786862986a5e5818e;
+#    regenerated from the original-game recovered overkill rule + merged tree
+#    + a13 fix12 BustPlayer F3/F4 async coin flip + a18 F5 GameOver lifecycle)
 #  * tests/gameplay/test_scoring.cpp (lv1 level_stat_rows == 4 descriptors)
 #  * tests/scoring_ui/test_scoring_ui.cpp (bind_game_over status_rows == 4)
-#  * tests/gameplay/test_main_game_session_scenario.cpp (568 entries, 32 ticks,
-#    trace_hash 090192b9b954a3d9; seed 12345 -> 581 / dcf65f02bf92e7c2)
-P86_SESSION_TRACE_HASH = "090192b9b954a3d9"
-P86_SESSION_ENTRIES = 581
-P86_SESSION_TICKS = 32
-P86_SEED12345_HASH = "dcf65f02bf92e7c2"
-P86_SEED12345_ENTRIES = 581
+#  * tests/gameplay/test_main_game_session_scenario.cpp (589 entries, 153 ticks,
+#    trace_hash 571eb369dfbe3c52; seed 12345 -> 589 / 0d71289b94f44938)
+P86_SESSION_TRACE_HASH = "571eb369dfbe3c52"
+P86_SESSION_ENTRIES = 589
+P86_SESSION_TICKS = 153
+P86_SEED12345_HASH = "0d71289b94f44938"
+P86_SEED12345_ENTRIES = 589
 
 DIFFICULTY_SELECTED = {
     "difficulty": "normal",
@@ -493,10 +495,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--quiet", action="store_true", help="only print failures")
     parser.add_argument(
         "--session-trace-hash", default=P86_SESSION_TRACE_HASH,
-        help="expected r15 session trace hash (default: current integrated "
-             "fix12 golden 090192b9b954a3d9; pass an older golden such as "
-             "aa251774ca587d40 or f142f4eacaa64e57 only when auditing that "
-             "older trace)")
+        help="expected r15 session trace hash (default: current merged "
+             "fix12 golden 571eb369dfbe3c52; pass an older golden "
+             "such as 1f78bbcd77032a08 or f142f4eacaa64e57 only when "
+             "auditing that older trace)")
     args = parser.parse_args(argv)
     try:
         result = audit_file(args.trace, session_trace_hash=args.session_trace_hash)
