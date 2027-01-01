@@ -566,10 +566,10 @@ namespace Reception.Controllers
 				bool flag = _003C_003E1__state == 0;
 				if (!flag)
 				{
-					object obj = _003C_003E1__state - 1;
+					int obj = _003C_003E1__state - 1;
 					if (!flag)
 					{
-						object obj2 = obj - 1;
+						int obj2 = obj - 1;
 						if (!flag)
 						{
 							if ((nint)obj2 == 1)
@@ -587,8 +587,9 @@ namespace Reception.Controllers
 								ChoiceItem[] array = new ChoiceItem[2];
 								if (array != null)
 								{
-									_ = 0;
-									_ = 0;
+									// HYPOTHESIS: lost ChoiceItem element stores (array allocated but items never stored in lifted IL)
+									array[0] = new ChoiceItem(text);
+									array[1] = new ChoiceItem(text2);
 									Action<int> onSelectedCallback = (int selected) =>
 									{
 										_003C_003E8__1._003C_003E4__this.OnCumshotContinueChoice(selected, _003C_003E8__1.state);
@@ -630,33 +631,33 @@ namespace Reception.Controllers
 					Transform transform2 = transform.Find("Player_sex");
 					bool flag2 = transform2 != null;
 					bool flag3 = !flag2;
-					Vector3 vector = (Vector3)0;
-					object obj8 = 0;
+					Vector3 vector = default(Vector3);
 					if (!flag3)
 					{
 						_003C_003Ec__DisplayClass105_0 obj9 = _003C_003E8__1;
 						GameState gameState2 = obj9.state;
 						float sexPoseXOffset = PlayerActionSequencer.GetSexPoseXOffset(gameState2.currentDanaPose);
 						bool flag4 = sexPoseXOffset == 0f;
-						vector = (Vector3)0;
-						obj8 = 0;
+						// HYPOTHESIS: Cpp2IL lost the stores to locals 57/46 (set_localPosition argument);
+						// lifted IL shows localPosition load guarded by sexPoseXOffset != 0, so apply the x offset.
+						vector = default(Vector3);
 						if (!flag4)
 						{
 							Vector3 localPosition = transform2.localPosition;
-							object obj10 = default;
-							transform2.localPosition = (Vector3)(&obj10);
-							vector = (Vector3)(&obj10);
-							obj8 = 0;
+							localPosition.x += sexPoseXOffset;
+							transform2.localPosition = localPosition;
+							vector = localPosition;
 						}
 					}
-					UnityEngine.Object obj11 = default;
-					if (obj11 == null)
+					// HYPOTHESIS: Method not found @180433420 resolved to PlayerActionSequencer.Instance
+					// (same lost address feeds SexCumshotFapCoroutine on a PlayerActionSequencer local).
+					PlayerActionSequencer playerActionSequencer = PlayerActionSequencer.Instance;
+					if (playerActionSequencer == null)
 					{
 						goto IL_05dd;
 					}
 					_003C_003Ec__DisplayClass105_0 obj12 = _003C_003E8__1;
 					GameState gameState3 = obj12.state;
-					PlayerActionSequencer playerActionSequencer = default;
 					IEnumerator routine = playerActionSequencer.SexCumshotFapCoroutine(gameState3.currentDanaPose);
 					Coroutine coroutine = _003C_003E4__this.StartCoroutine(routine);
 					_003C_003E2__current = coroutine;
@@ -768,10 +769,10 @@ namespace Reception.Controllers
 				bool result;
 				if (!flag)
 				{
-					object obj = _003C_003E1__state - 1;
+					int obj = _003C_003E1__state - 1;
 					if (!flag)
 					{
-						object obj2 = obj - 1;
+						int obj2 = obj - 1;
 						if (!flag)
 						{
 							bool flag2 = (nint)obj2 != 1;
@@ -998,7 +999,7 @@ namespace Reception.Controllers
 				bool flag = _003C_003E1__state == 0;
 				if (!flag)
 				{
-					object obj = _003C_003E1__state - 1;
+					int obj = _003C_003E1__state - 1;
 					if (flag)
 					{
 						_003C_003E1__state = -1;
@@ -1067,8 +1068,8 @@ namespace Reception.Controllers
 					Color color = _003Csr_003E5__2.color;
 					if ((object)_003Csr_003E5__2 != null)
 					{
-						float num2 = default;
-						_003Csr_003E5__2.color = (Color)(&num2);
+						// HYPOTHESIS: Cpp2IL lost the Color struct copy (get_color -> stloc 20, ldloca 26 -> set_color)
+						_003Csr_003E5__2.color = color;
 						goto IL_0303;
 					}
 				}
@@ -1149,10 +1150,10 @@ namespace Reception.Controllers
 				ExpressionTokens expressionTokens2 = default;
 				if (!flag)
 				{
-					object obj = _003C_003E1__state - 1;
+					int obj = _003C_003E1__state - 1;
 					if (!flag)
 					{
-						object obj2 = obj - 1;
+						int obj2 = obj - 1;
 						if (!flag)
 						{
 							if ((nint)obj2 != 1)
@@ -1210,12 +1211,10 @@ namespace Reception.Controllers
 						goto IL_01cc;
 					}
 					ExpressionTokens expressionTokens = new ExpressionTokens("Head1", "3", "6-1", mouth, blush, despise);
-					_003Cdana_003E5__2.SetTemporaryExpression((ExpressionTokens)(&expressionTokens2), 60f);
+					_003Cdana_003E5__2.SetTemporaryExpression(expressionTokens, 60f); // HYPOTHESIS: Cpp2IL passed address of local instead of value
 					_003C_003Ec__DisplayClass44_0 obj4 = _003C_003E8__1;
 					obj4.seqDone = false;
 					bool flag2 = (object)PlayerActionSequencer.Instance == null;
-					expressionTokens2 = (ExpressionTokens)0;
-					expressionTokens = (ExpressionTokens)0;
 					if (!flag2)
 					{
 						GameState gameState6 = state;
@@ -1225,8 +1224,6 @@ namespace Reception.Controllers
 							_003C_003E8__1.seqDone = true;
 						};
 						PlayerActionSequencer.Instance.PlayOrderSequence(gameState6.currentDanaPose, gameState7.currentDanaPose, onApplyEffect);
-						expressionTokens2 = (ExpressionTokens)0;
-						expressionTokens = (ExpressionTokens)0;
 					}
 				}
 				_003C_003Ec__DisplayClass44_0 obj5 = _003C_003E8__1;
@@ -1248,7 +1245,7 @@ namespace Reception.Controllers
 					ExpressionTokens expressionTokens = new ExpressionTokens("Head1", "3", "6-2", mouth, blush, despise);
 					if ((object)_003Cdana_003E5__2 != null)
 					{
-						_003Cdana_003E5__2.SetTemporaryExpression((ExpressionTokens)(&expressionTokens2), 60f);
+						_003Cdana_003E5__2.SetTemporaryExpression(expressionTokens, 60f); // HYPOTHESIS: Cpp2IL passed address of local instead of value
 						if ((object)_003C_003E4__this != null)
 						{
 							IEnumerator routine2 = _003C_003E4__this.AnalBigToggleCoroutine(_003Cdana_003E5__2);
@@ -1503,13 +1500,13 @@ namespace Reception.Controllers
 				bool flag3;
 				if (!flag)
 				{
-					object obj = _003C_003E1__state - 1;
+					int obj = _003C_003E1__state - 1;
 					if (!flag)
 					{
-						object obj2 = obj - 1;
+						int obj2 = obj - 1;
 						if (!flag)
 						{
-							object obj3 = obj2 - 1;
+							int obj3 = obj2 - 1;
 							if (!flag)
 							{
 								if ((nint)obj3 != 1)
@@ -1700,7 +1697,7 @@ namespace Reception.Controllers
 				bool flag = _003C_003E1__state == 0;
 				if (!flag)
 				{
-					object obj = _003C_003E1__state - 1;
+					int obj = _003C_003E1__state - 1;
 					if (!flag)
 					{
 						if ((nint)obj == 1)
@@ -1738,30 +1735,15 @@ namespace Reception.Controllers
 							while (true)
 							{
 								List<string> list3 = obj5.options;
-								object obj6 = _003C_003E8__1;
 								if (num2 < list3.Count)
 								{
-									if (_003C_003E8__1 == null)
-									{
-										break;
-									}
-									if ((nint)0 == 0)
-									{
-										break;
-									}
-									string text = ((List<string>)0)[num];
+									// HYPOTHESIS: lifted IL lost the list indexer and ChoiceItem ctor (Method not found
+									// @180433BF0 + unmanaged memory loads); ChoiceItem(string label, bool enabled = true).
+									string text = obj5.options[num];
 									string key = "cumshot.choice." + text;
 									string text2 = LangManager.T(key);
-									if (array == null)
-									{
-										break;
-									}
-									object obj7 = num + 2;
-									object obj8 = obj7 + obj7;
-									_ = 0;
-									obj5 = _003C_003E8__1;
+									array[num] = new ChoiceItem(text2);
 									num++;
-									object obj9 = 0;
 									num2 = num;
 									continue;
 								}
@@ -2007,7 +1989,7 @@ namespace Reception.Controllers
 				bool flag = _003C_003E1__state == 0;
 				if (!flag)
 				{
-					object obj = _003C_003E1__state - 1;
+					int obj = _003C_003E1__state - 1;
 					if (!flag)
 					{
 						if ((nint)obj != 1)
@@ -2102,7 +2084,7 @@ namespace Reception.Controllers
 					}
 					state.ChangeArousal(3);
 					state.AddExp(10);
-					bool flag3 = (nint)_003Cguest_003E5__2 < 0;
+					bool flag3 = _003Cguest_003E5__2 == null; // HYPOTHESIS: lifted IL encodes the null check as clt 0
 					if (_003Cguest_003E5__2 != null)
 					{
 						GuestGameState guestGameState5 = _003Cguest_003E5__2;
@@ -3021,7 +3003,7 @@ namespace Reception.Controllers
 				bool flag = _003C_003E1__state == 0;
 				if (!flag)
 				{
-					object obj = _003C_003E1__state - 1;
+					int obj = _003C_003E1__state - 1;
 					if (!flag)
 					{
 						if ((nint)obj == 1)
@@ -3572,7 +3554,7 @@ namespace Reception.Controllers
 				bool flag = _003C_003E1__state == 0;
 				if (!flag)
 				{
-					object obj = _003C_003E1__state - 1;
+					int obj = _003C_003E1__state - 1;
 					if (flag)
 					{
 						float num = period * 0.5f;
@@ -4572,13 +4554,13 @@ namespace Reception.Controllers
 				bool flag2;
 				if (!flag)
 				{
-					object obj = _003C_003E1__state - 1;
+					int obj = _003C_003E1__state - 1;
 					if (flag)
 					{
 						_003C_003E1__state = -1;
 						goto IL_0480;
 					}
-					object obj2 = obj - 1;
+					int obj2 = obj - 1;
 					if (!flag)
 					{
 						if ((nint)obj2 == 1)
@@ -4871,13 +4853,13 @@ namespace Reception.Controllers
 				bool flag = _003C_003E1__state == 0;
 				if (!flag)
 				{
-					object obj = _003C_003E1__state - 1;
+					int obj = _003C_003E1__state - 1;
 					if (flag)
 					{
 						_003C_003E1__state = -1;
 						goto IL_0344;
 					}
-					object obj2 = obj - 1;
+					int obj2 = obj - 1;
 					if (flag)
 					{
 						_003C_003E1__state = -1;
@@ -5063,7 +5045,7 @@ namespace Reception.Controllers
 				bool flag = _003C_003E1__state == 0;
 				if (!flag)
 				{
-					object obj = _003C_003E1__state - 1;
+					int obj = _003C_003E1__state - 1;
 					if (!flag)
 					{
 						if ((nint)obj == 1)
@@ -5367,13 +5349,13 @@ namespace Reception.Controllers
 				object obj3 = default;
 				if (!flag)
 				{
-					object obj = _003C_003E1__state - 1;
+					int obj = _003C_003E1__state - 1;
 					if (flag)
 					{
 						_003C_003E1__state = -1;
 						goto IL_0577;
 					}
-					object obj2 = obj - 1;
+					int obj2 = obj - 1;
 					if (!flag)
 					{
 						if ((nint)obj2 != 1)
@@ -5622,7 +5604,7 @@ namespace Reception.Controllers
 				bool flag = _003C_003E1__state == 0;
 				if (!flag)
 				{
-					object obj = _003C_003E1__state - 1;
+					int obj = _003C_003E1__state - 1;
 					if (flag)
 					{
 						_003C_003E1__state = -1;
@@ -6749,7 +6731,7 @@ namespace Reception.Controllers
 				bool result;
 				if (!flag)
 				{
-					object obj = _003C_003E1__state - 1;
+					int obj = _003C_003E1__state - 1;
 					if (!flag)
 					{
 						bool flag2 = (nint)obj != 1;
@@ -7287,13 +7269,13 @@ namespace Reception.Controllers
 				bool flag = _003C_003E1__state == 0;
 				if (!flag)
 				{
-					object obj = _003C_003E1__state - 1;
+					int obj = _003C_003E1__state - 1;
 					if (flag)
 					{
 						_003C_003E1__state = -1;
 						goto IL_0800;
 					}
-					object obj2 = obj - 1;
+					int obj2 = obj - 1;
 					if (flag)
 					{
 						_003C_003E1__state = -1;
@@ -7624,7 +7606,7 @@ namespace Reception.Controllers
 				bool flag3 = default;
 				if (!flag)
 				{
-					object obj = _003C_003E1__state - 1;
+					int obj = _003C_003E1__state - 1;
 					if (flag)
 					{
 						_003C_003E1__state = -1;
@@ -7909,10 +7891,10 @@ namespace Reception.Controllers
 				string text = default;
 				if (!flag)
 				{
-					object obj = _003C_003E1__state - 1;
+					int obj = _003C_003E1__state - 1;
 					if (!flag)
 					{
-						object obj2 = obj - 1;
+						int obj2 = obj - 1;
 						if (!flag)
 						{
 							if ((nint)obj2 == 1)
@@ -11545,7 +11527,7 @@ namespace Reception.Controllers
 			DanaController danaController = UnityEngine.Object.FindFirstObjectByType<DanaController>();
 			if (state.refusalStack < (nint)obj3)
 			{
-				object obj4 = obj3 - 1;
+				int obj4 = obj3 - 1;
 				if (state.refusalStack == (nint)obj4)
 				{
 					string text = LangManager.T("refusal.warning");
@@ -14481,7 +14463,7 @@ namespace Reception.Controllers
 			string text3;
 			if (!flag)
 			{
-				object obj3 = obj2 - 1;
+				int obj3 = obj2 - 1;
 				if (!flag)
 				{
 					bool flag2 = (nint)obj3 != 1;
@@ -14685,15 +14667,15 @@ namespace Reception.Controllers
 					{
 						goto IL_016a;
 					}
-					object obj2 = obj - 1;
+					int obj2 = obj - 1;
 					if (!flag)
 					{
-						object obj3 = obj2 - 1;
+						int obj3 = obj2 - 1;
 						if (flag)
 						{
 							goto IL_016a;
 						}
-						object obj4 = obj3 - 1;
+						int obj4 = obj3 - 1;
 						if (!flag && (nint)obj4 != 1)
 						{
 							goto IL_01b8;
@@ -14736,13 +14718,13 @@ namespace Reception.Controllers
 			string text3;
 			if (!flag2)
 			{
-				object obj6 = obj5 - 1;
+				int obj6 = obj5 - 1;
 				if (!flag2)
 				{
-					object obj7 = obj6 - 1;
+					int obj7 = obj6 - 1;
 					if (!flag2)
 					{
-						object obj8 = obj7 - 1;
+						int obj8 = obj7 - 1;
 						if (!flag2)
 						{
 							bool flag3 = (nint)obj8 != 1;
