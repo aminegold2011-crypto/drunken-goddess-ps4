@@ -27,6 +27,7 @@
 #include "dg/story/script.hpp"
 #include "dg/story/vm.hpp"
 #include "gameplay/main_game_session.h"
+#include "gameplay/saved_progress_bridge.h"
 #include "gameplay/search_runtime.h"
 #include "gameplay/story_event_bridge.h"
 #include "gameplay/story_script_runner.h"
@@ -715,6 +716,17 @@ bool RuntimeEngine::Impl::begin_new_game(std::string* error) {
   if (!apply_ui_scenario("difficulty_select", error)) {
     return false;
   }
+  // fix12 helper agent-9: New Game (StartNewGameWithDifficulty 0x144e13350 ->
+  // reset 0x144e106f0) clears the saved bHasWonAgainstFam byte +0x1b8 at
+  // 0x144e1075a. Reset the profile mirror before saving so a New Game started
+  // after loading a won save behaves like a first win (CS_EVENT_010_00), while
+  // AchievedEndingIDs (+0x168) persist across the reset.
+  if (search_runtime) {
+    search_runtime->reset_saved_fam_won_for_new_game();
+  }
+  if (story_state) {
+    story_state->profile.has_won_against_fam = false;
+  }
   if (persistence) {
     const dg::save::ProfileSave profile =
         search_runtime ? search_runtime->export_profile()
@@ -738,6 +750,24 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
     return false;
   }
   if (config.enable_gameplay) {
+    // fix12 helper agent-9 F2/F7 saved-progress bridge: seed the session
+    // progress from the loaded save/profile before the round (same fields
+    // playthrough maps into GameData.sav): BCS_SaveGame.bHasWonAgainstFam
+    // [save+0x1b8] -> fam_won, AchievedEndingIDs [save+0x168] ->
+    // achieved_endings. Continue from a won save must run CS_Battle_Win at
+    // T26; New Game already reset the profile flag in begin_new_game.
+    auto session_progress =
+        std::make_shared<dg::gameplay::session::MemoryProgressService>();
+    if (search_runtime) {
+      const dg::save::ProfileSave saved_profile = search_runtime->export_profile();
+      const dg::gameplay::session::SavedProgressBridge bridge =
+          dg::gameplay::session::saved_progress_from_profile_save(saved_profile);
+      dg::gameplay::session::restore_saved_progress(*session_progress, bridge);
+      status.gameplay_progress_seeded_from_save = true;
+      status.gameplay_saved_has_won_against_fam = bridge.has_won_against_fam;
+      status.gameplay_saved_achieved_ending_count =
+          static_cast<int>(bridge.achieved_ending_ids.size());
+    }
     // P03-C: forward each Cheer's recovered overkill evaluation into the
     // event-runtime RuntimeState so BCS_ChobiCondition_FamOverkill is driven
     // by real round state instead of staying permanently false.
@@ -777,7 +807,8 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
           std::make_shared<dg::gameplay::session::StoryScriptRunner>(
               std::move(library), runner_options);
       round = dg::gameplay::session::run_full_round_scenario(
-          20261229, script_runner, std::move(session_policies));
+          20261229, script_runner, std::move(session_policies),
+          session_progress);
       status.gameplay_script_executions =
           static_cast<int>(script_runner->executions().size());
       int faults = 0;
@@ -852,7 +883,9 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
       }
     } else {
       round = dg::gameplay::session::run_full_round_scenario(
-          20261229, std::move(session_policies));
+          20261229,
+          std::shared_ptr<dg::gameplay::session::ScriptRunner>{},
+          std::move(session_policies), session_progress);
     }
     status.gameplay_round_ran = true;
     status.gameplay_round_ticks = round.ticks;
@@ -860,6 +893,48 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
     status.gameplay_trace_hash = round.trace_hash;
     if (round.ticks == 0 || round.visited_states.empty()) {
       return fail(error, "main game full-round scenario produced no states");
+    }
+    // fix12 helper agent-17 (round 3): write the round's recovered persisted
+    // progress back to the save mirror/profile. Original MarkFamWon
+    // 0x144e0d530 sets BCS_SaveGame.bHasWonAgainstFam [save+0x1b8] = 1,
+    // ResetProgressForNewGame 0x144e106f0 clears the same byte at 0x144e1075a
+    // on New Game / WB_GameOver Retry, and AchieveEnding 0x144e051a0
+    // dedup-appends the EndingID to AchievedEndingIDs [save+0x168]; SaveGame
+    // persists them. The session core was seeded from the saved byte before
+    // the round, so its final fam_won is authoritative in both directions
+    // (the p20 full_round ends with GameOver -> Retry -> reset, so the saved
+    // byte must end false; a won round without a reset must end true).
+    // Without this write-back the round result was discarded and profile.sav
+    // kept its pre-round byte.
+    if (!search_runtime) {
+      // enable_gameplay creates search_runtime in initialize(); this guards
+      // against a future config split without silently dropping the result.
+      return fail(error, "gameplay runtime unavailable for round write-back");
+    }
+    {
+      const bool round_fam_won = session_progress->fam_won();
+      const std::vector<int>& round_achieved =
+          session_progress->achieved_endings();
+      search_runtime->apply_round_progress_to_saved_profile(round_fam_won,
+                                                            round_achieved);
+      const dg::save::ProfileSave merged = search_runtime->export_profile();
+      if (story_state) {
+        dg::event_runtime::import_profile_save(
+            *story_state, merged,
+            dg::event_runtime::export_challenge_save(*story_state));
+      }
+      // RuntimeHooks::persist_profile -> PersistenceService::save_profile
+      // -> profile.sav; returns true (no-op) when persistence is disabled,
+      // sets status.last_error and returns false on a save failure.
+      (void)search_runtime->persist();
+      if (persistence) {
+        status.has_game_save = persistence->has_game_save();
+      }
+      status.gameplay_progress_written_back = true;
+      status.gameplay_persisted_has_won_against_fam =
+          merged.has_won_against_fam;
+      status.gameplay_persisted_achieved_ending_count =
+          static_cast<int>(merged.achieved_ending_ids.size());
     }
   }
   return true;
