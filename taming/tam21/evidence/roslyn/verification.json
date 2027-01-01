@@ -1,0 +1,355 @@
+{
+ "schema": "tam21-roslyn-verification/1",
+ "harness": {
+  "compile_script": "C:\\dgps4-a60\\repo\\taming\\tam21\\tools\\compile_real.py",
+  "refs": "C:\\taming\\unityrefs\\refs2",
+  "refs_count": 271,
+  "real_unsafe": "C:\\taming\\System.Runtime.CompilerServices.Unsafe.dll",
+  "real_unsafe_sha256": "01748200f2400c742aa689f1f5101bd6298efdfd92c00c18f4fa473847235ba9",
+  "fixture_files": 4,
+  "baseline_layers": {
+   "tam12": {
+    "root": "C:\\dgps4-a60\\work\\tam21\\inputs\\tam12\\taming\\tam12\\candidate\\taming-overrides\\Assets\\Scripts\\Assembly-CSharp",
+    "files_applied": 253
+   },
+   "tam13": {
+    "root": "C:\\dgps4-a60\\work\\tam21\\inputs\\tam13\\taming\\overrides\\Assets\\Scripts\\Assembly-CSharp",
+    "files_applied": 26
+   }
+  },
+  "baseline_override_counts_surviving": {
+   "tam12": 251,
+   "tam13": 26
+  },
+  "baseline_tree": "raw388 + parse fixtures + baseline overrides tam12 + tam13 (wave-3), 388 sources",
+  "after_tree": "wave-3 baseline + tam21 overrides",
+  "before_tree_digest": {
+   "files": 388,
+   "sha256": "e8a0547dc09f0c8aa634da109efe3e3ed1f02116b6961051f3a6c4c95bffe16c"
+  },
+  "compare_tree": "C:\\taming\\baseline_wave3",
+  "compare_tree_digest": {
+   "files": 388,
+   "sha256": "e8a0547dc09f0c8aa634da109efe3e3ed1f02116b6961051f3a6c4c95bffe16c"
+  },
+  "expected_before": {
+   "sources": 388,
+   "refs": 271,
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "markers_total": 23496,
+   "hard_markers_total": 0
+  },
+  "baseline_matches_expected_wave3": true,
+  "published_tam13_files_zero_error_zero_markers": 275,
+  "recomputed_zero_err_zero_mk_from_per_file_arrays": 271,
+  "zero_err_zero_mk_note": "Published tam13 compile_after.json summary field is 275, but its own per_file_markers have 6 zero-error files with markers (TouchPoseTable 17, TouchEffectTable 8, TouchPermissionTable 5, TMP_PhoneNumberValidator 3, PCManager 2, Cpp2ILHelpers 1), so 277 zero-error files - 6 = 271 recomputed; per-file error/marker arrays match tam13 exactly.",
+  "log_sha256": {
+   "before": "6912758df2722b0dca1043166359478a4cec1a10a390bf5336fe93691d325b4b",
+   "after": "b0b696598a67823105a6641cdc5d787fbee160f50034c5724344a9348456f641"
+  },
+  "log_bytes": {
+   "before": 2356248,
+   "after": 2320581
+  }
+ },
+ "before": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 271,
+  "markers_total": 23496,
+  "hard_markers_total": 0,
+  "hard_marker_files": [],
+  "per_code_top": {
+   "CS0030": 6795,
+   "CS1061": 1463,
+   "CS0019": 1235,
+   "CS0266": 769,
+   "CS0037": 685,
+   "CS0122": 680,
+   "CS0029": 294,
+   "CS0023": 211,
+   "CS0104": 169,
+   "CS0117": 147,
+   "CS1503": 77,
+   "CS1510": 67
+  }
+ },
+ "after": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12715,
+  "files_with_errors": 110,
+  "files_zero_error": 278,
+  "files_zero_error_zero_markers": 272,
+  "markers_total": 23246,
+  "hard_markers_total": 0,
+  "hard_marker_files": [],
+  "per_code_top": {
+   "CS0030": 6706,
+   "CS1061": 1453,
+   "CS0019": 1227,
+   "CS0266": 762,
+   "CS0122": 680,
+   "CS0037": 671,
+   "CS0029": 291,
+   "CS0023": 211,
+   "CS0104": 169,
+   "CS0117": 145,
+   "CS1503": 77,
+   "CS1510": 66
+  }
+ },
+ "delta": {
+  "errors": -134,
+  "files_with_errors": -1,
+  "files_zero_error": 1,
+  "files_zero_error_zero_markers": 1,
+  "markers": -250,
+  "hard_markers": 0
+ },
+ "overrides_applied": [
+  "WRMY/Lobby/SensitivityPage.cs"
+ ],
+ "override_quality_scan": {
+  "WRMY/Lobby/SensitivityPage.cs": {
+   "sha256": "54dc97292c7ee8e22af1b421263554848507df0b38532f35309c47f2bf3265fd",
+   "bytes": 18730,
+   "lines": 574,
+   "forbidden_hits": {},
+   "marker_hits": 0,
+   "hypothesis_labels": 10,
+   "clean": true
+  }
+ },
+ "overrides_clean_zero_err_zero_markers_zero_hard": [
+  "WRMY/Lobby/SensitivityPage.cs"
+ ],
+ "targets": {
+  "ActionEntryButton.cs": {
+   "override_applied": false,
+   "before_errors": 124,
+   "after_errors": 124,
+   "before_markers": 187,
+   "after_markers": 187,
+   "before_hard": 0,
+   "after_hard": 0,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "delta_hard": 0,
+   "clean_zero_err_zero_markers_zero_hard": false
+  },
+  "DialogueTrigger.cs": {
+   "override_applied": false,
+   "before_errors": 118,
+   "after_errors": 118,
+   "before_markers": 173,
+   "after_markers": 173,
+   "before_hard": 0,
+   "after_hard": 0,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "delta_hard": 0,
+   "clean_zero_err_zero_markers_zero_hard": false
+  },
+  "FaceController.cs": {
+   "override_applied": false,
+   "before_errors": 147,
+   "after_errors": 147,
+   "before_markers": 185,
+   "after_markers": 185,
+   "before_hard": 0,
+   "after_hard": 0,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "delta_hard": 0,
+   "clean_zero_err_zero_markers_zero_hard": false
+  },
+  "MassageEnding.cs": {
+   "override_applied": false,
+   "before_errors": 131,
+   "after_errors": 131,
+   "before_markers": 255,
+   "after_markers": 255,
+   "before_hard": 0,
+   "after_hard": 0,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "delta_hard": 0,
+   "clean_zero_err_zero_markers_zero_hard": false
+  },
+  "PartCondition.cs": {
+   "override_applied": false,
+   "before_errors": 118,
+   "after_errors": 118,
+   "before_markers": 194,
+   "after_markers": 194,
+   "before_hard": 0,
+   "after_hard": 0,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "delta_hard": 0,
+   "clean_zero_err_zero_markers_zero_hard": false
+  },
+  "Reception/Controllers/GuestController.cs": {
+   "override_applied": false,
+   "before_errors": 150,
+   "after_errors": 150,
+   "before_markers": 271,
+   "after_markers": 271,
+   "before_hard": 0,
+   "after_hard": 0,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "delta_hard": 0,
+   "clean_zero_err_zero_markers_zero_hard": false
+  },
+  "SRouteMassage.cs": {
+   "override_applied": false,
+   "before_errors": 140,
+   "after_errors": 140,
+   "before_markers": 253,
+   "after_markers": 253,
+   "before_hard": 0,
+   "after_hard": 0,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "delta_hard": 0,
+   "clean_zero_err_zero_markers_zero_hard": false
+  },
+  "SelfActions.cs": {
+   "override_applied": false,
+   "before_errors": 149,
+   "after_errors": 149,
+   "before_markers": 363,
+   "after_markers": 363,
+   "before_hard": 0,
+   "after_hard": 0,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "delta_hard": 0,
+   "clean_zero_err_zero_markers_zero_hard": false
+  },
+  "WRMY/Lobby/EEPRoomTooltip.cs": {
+   "override_applied": false,
+   "before_errors": 129,
+   "after_errors": 129,
+   "before_markers": 255,
+   "after_markers": 255,
+   "before_hard": 0,
+   "after_hard": 0,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "delta_hard": 0,
+   "clean_zero_err_zero_markers_zero_hard": false
+  },
+  "WRMY/Lobby/FertilityCycle.cs": {
+   "override_applied": false,
+   "before_errors": 130,
+   "after_errors": 130,
+   "before_markers": 252,
+   "after_markers": 252,
+   "before_hard": 0,
+   "after_hard": 0,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "delta_hard": 0,
+   "clean_zero_err_zero_markers_zero_hard": false
+  },
+  "WRMY/Lobby/LobbyCuts.cs": {
+   "override_applied": false,
+   "before_errors": 116,
+   "after_errors": 116,
+   "before_markers": 227,
+   "after_markers": 227,
+   "before_hard": 0,
+   "after_hard": 0,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "delta_hard": 0,
+   "clean_zero_err_zero_markers_zero_hard": false
+  },
+  "WRMY/Lobby/LobbyToast.cs": {
+   "override_applied": false,
+   "before_errors": 137,
+   "after_errors": 137,
+   "before_markers": 267,
+   "after_markers": 267,
+   "before_hard": 0,
+   "after_hard": 0,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "delta_hard": 0,
+   "clean_zero_err_zero_markers_zero_hard": false
+  },
+  "WRMY/Lobby/MeasureDatabasePage.cs": {
+   "override_applied": false,
+   "before_errors": 131,
+   "after_errors": 131,
+   "before_markers": 243,
+   "after_markers": 243,
+   "before_hard": 0,
+   "after_hard": 0,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "delta_hard": 0,
+   "clean_zero_err_zero_markers_zero_hard": false
+  },
+  "WRMY/Lobby/SensitivityPage.cs": {
+   "override_applied": true,
+   "before_errors": 134,
+   "after_errors": 0,
+   "before_markers": 250,
+   "after_markers": 0,
+   "before_hard": 0,
+   "after_hard": 0,
+   "delta_errors": -134,
+   "delta_markers": -250,
+   "delta_hard": 0,
+   "clean_zero_err_zero_markers_zero_hard": true
+  },
+  "WRMY/Lobby/XwitterFeed.cs": {
+   "override_applied": false,
+   "before_errors": 131,
+   "after_errors": 131,
+   "before_markers": 162,
+   "after_markers": 162,
+   "before_hard": 0,
+   "after_hard": 0,
+   "delta_errors": 0,
+   "delta_markers": 0,
+   "delta_hard": 0,
+   "clean_zero_err_zero_markers_zero_hard": false
+  }
+ },
+ "error_regressions": [],
+ "marker_regressions": [],
+ "hard_marker_regressions": [],
+ "non_target_error_improvements": [],
+ "non_target_marker_improvements": [],
+ "non_target_hard_marker_improvements": [],
+ "conservation": {
+  "total_error_delta": -134,
+  "sum_target_error_delta": -134,
+  "sum_non_target_error_delta": 0,
+  "error_delta_conserved": true,
+  "total_marker_delta": -250,
+  "sum_target_marker_delta": -250,
+  "sum_non_target_marker_delta": 0,
+  "marker_delta_conserved": true,
+  "total_hard_marker_delta": 0,
+  "sum_target_hard_marker_delta": 0,
+  "sum_non_target_hard_marker_delta": 0,
+  "hard_marker_delta_conserved": true,
+  "zero_regressions": true,
+  "zero_marker_regressions": true,
+  "zero_hard_marker_regressions": true,
+  "all_deltas_conserved_with_0_regressions": true
+ }
+}
