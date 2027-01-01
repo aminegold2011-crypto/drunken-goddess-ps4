@@ -507,6 +507,18 @@ int main(int argc, char** argv) {
   };
 
   std::string engine_error;
+  // fix05 / P01-D: one shared VideoService. facade.start() prepared the PS4
+  // ports, including the single ports-owned VideoService wired to the PS4
+  // decode backend (OpenH264), the unified presenter uploader and the audio-out
+  // clock. Hand that same instance to RuntimeEngine before initialize/start so
+  // no second dead VideoService exists and the localized boot logo is really
+  // decoded/played through it instead of only timing inventory metadata.
+  engine.config().shared_video_service = ports.videoService();
+  engine.config().shared_video_preload = [&ports](std::string_view key,
+                                                  std::string* error) {
+    return ports.preloadMovie(key, error);
+  };
+
   // Bind/initialize the recovered runtime modules. Fail-fast: a missing
   // bundle/font/data input leaves engine.initialized() false and stops here.
   if (!engine.initialize(&engine_error)) {

@@ -89,6 +89,33 @@ if(NOT DG_TARGET_PS4)
   add_test(NAME dg_ps4_runtime_engine_tests COMMAND dg_ps4_runtime_engine_tests)
 endif()
 
+# fix05: real decoded-video boot logo backend + single shared VideoService
+# wiring (P01-D). Uses a deterministic fake PS4 decode hook for default runs
+# and an env-gated real original logo decode through OpenH264 when
+# DG_FIX05_LOGO_MP4 / DG_VIDEO_ORIGINAL_DIR (or the local cache) is available.
+add_executable(dg_ps4_boot_logo_video_tests test_boot_logo_video.cpp)
+target_link_libraries(dg_ps4_boot_logo_video_tests PRIVATE
+  dg_ps4_app
+  dg_ui
+  dg_warnings
+)
+target_include_directories(dg_ps4_boot_logo_video_tests PRIVATE
+  "${CMAKE_CURRENT_SOURCE_DIR}/../runtime"
+)
+target_compile_features(dg_ps4_boot_logo_video_tests PRIVATE cxx_std_17)
+set_target_properties(dg_ps4_boot_logo_video_tests PROPERTIES CXX_EXTENSIONS OFF)
+target_compile_definitions(dg_ps4_boot_logo_video_tests PRIVATE
+  DG_BOOT_LOGO_TEST_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/../.."
+)
+if(MSVC)
+  target_compile_options(dg_ps4_boot_logo_video_tests PRIVATE /W4 /utf-8)
+else()
+  target_compile_options(dg_ps4_boot_logo_video_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()
+if(NOT DG_TARGET_PS4)
+  add_test(NAME dg_ps4_boot_logo_video_tests COMMAND dg_ps4_boot_logo_video_tests)
+endif()
+
 # p91 host entry-flow test: drives RuntimeEngine through the same per-frame
 # recovered sequence as ps4_entry.cpp (boot/title from start(), one transition
 # per presented frame, 9/9 states) with the observer bound to a real

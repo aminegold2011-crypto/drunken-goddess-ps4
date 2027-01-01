@@ -12,6 +12,7 @@
 #include <functional>
 #include <memory>
 #include <string>
+#include <string_view>
 
 #include "core/telemetry.h"
 #include "ps4_app/runtime_facade.h"
@@ -20,6 +21,10 @@
 
 namespace dg::input {
 struct FrameState;
+}
+
+namespace dg::runtime {
+class VideoService;
 }
 
 namespace dg::ps4app {
@@ -158,6 +163,29 @@ class Ps4RuntimePorts final : public RuntimePorts {
   bool lastFrameOk() const noexcept;
   // Most recent frame/presentation error (empty when the last frame was ok).
   const std::string& lastError() const noexcept;
+
+  // ---- Shared movie playback path (fix05) --------------------------------
+  // The single VideoService owned by the ports (PS4 decode backend + unified
+  // presenter uploader + Ps4AudioOutClock). ps4_entry hands this same
+  // instance to RuntimeEngineConfig::shared_video_service so only one
+  // service exists (P01-D); null when enable_video=false or before
+  // prepareTitle().
+  dg::runtime::VideoService* videoService() noexcept;
+  // Preloads a catalog movie (index/filename/logical id) through the unified
+  // PS4 presenter without starting playback; configures the presenter for the
+  // movie's decoded dimensions. Returns false + *error on failure.
+  bool preloadMovie(std::string_view movie_key, std::string* error = nullptr);
+  // Real movie playback: preloadMovie() then VideoService::play(); every
+  // presentation tick decodes/uploads the active frame through the presenter.
+  bool playMovie(std::string_view movie_key, std::string* error = nullptr);
+  // Plays the localized boot logo via the shared service: variant "EN", "JP"
+  // or "SC" maps to the catalog movie T_PRERENDER_OP_<VARIANT>.mp4.
+  bool playBootLogo(std::string_view variant, std::string* error = nullptr);
+  // Stops the current movie (closes the decoder and releases the presenter
+  // frame). False when no video service exists or it is already idle.
+  bool stopMovie();
+  // True while the shared service is actively playing a movie.
+  bool moviePlaying() const noexcept;
 
  private:
   struct Impl;

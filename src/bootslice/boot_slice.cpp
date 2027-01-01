@@ -1061,8 +1061,12 @@ struct ConvertedBootMediaPlayer::Impl {
     std::string current_uri;
     double duration = 0.0;
     double elapsed = 0.0;
+    std::shared_ptr<BootLogoVideoBackend> video_backend;
 
-    explicit Impl(std::string root) : repo_root(std::move(root)) { load_metadata(); }
+    Impl(std::string root, std::shared_ptr<BootLogoVideoBackend> backend)
+        : repo_root(std::move(root)), video_backend(std::move(backend)) {
+        load_metadata();
+    }
 
     void record_metadata_error(const std::string& message) {
         metadata_ok = false;
@@ -1259,8 +1263,10 @@ struct ConvertedBootMediaPlayer::Impl {
     }
 };
 
-ConvertedBootMediaPlayer::ConvertedBootMediaPlayer(std::string repo_root)
-    : impl_(std::make_unique<Impl>(resolve_repo_root(repo_root))) {}
+ConvertedBootMediaPlayer::ConvertedBootMediaPlayer(
+    std::string repo_root, std::shared_ptr<BootLogoVideoBackend> video_backend)
+    : impl_(std::make_unique<Impl>(resolve_repo_root(repo_root),
+                                   std::move(video_backend))) {}
 
 ConvertedBootMediaPlayer::~ConvertedBootMediaPlayer() = default;
 
@@ -1332,6 +1338,18 @@ bool ConvertedBootMediaPlayer::play(std::string_view uri,
     double duration = found->duration_seconds;
     if (!(duration > 0.0)) duration = fallback_duration_seconds;
     if (!(duration > 0.0)) duration = 1.0;
+    if (d.video_backend) {
+        std::string backend_error;
+        if (!d.video_backend->start(found->variant, found->uri,
+                                    fallback_duration_seconds, &backend_error)) {
+            d.status = boot::BootMediaStatus::Failed;
+            d.elapsed = 0.0;
+            set_error(error, backend_error.empty()
+                                 ? std::string("boot logo playback backend failed")
+                                 : backend_error);
+            return false;
+        }
+    }
     d.duration = duration;
     d.elapsed = 0.0;
     d.status = boot::BootMediaStatus::Playing;
@@ -1347,6 +1365,22 @@ boot::BootMediaStatus ConvertedBootMediaPlayer::update(double dt, std::string* e
         set_error(error, d.failure_message);
         return d.status;
     }
+    if (d.video_backend) {
+        double elapsed = d.elapsed;
+        double duration = d.duration;
+        std::string backend_error;
+        const boot::BootMediaStatus status = d.video_backend->update(
+            dt > 0.0 ? dt : 0.0, &elapsed, &duration, &backend_error);
+        d.elapsed = elapsed;
+        if (duration > 0.0) d.duration = duration;
+        d.status = status;
+        if (status == boot::BootMediaStatus::Failed && error != nullptr) {
+            *error = backend_error.empty()
+                         ? std::string("boot logo playback backend failed")
+                         : backend_error;
+        }
+        return d.status;
+    }
     if (dt > 0.0) d.elapsed += dt;
     if (d.elapsed + 1.0e-9 >= d.duration) {
         d.elapsed = d.duration;
@@ -1358,6 +1392,7 @@ boot::BootMediaStatus ConvertedBootMediaPlayer::update(double dt, std::string* e
 void ConvertedBootMediaPlayer::stop() {
     Impl& d = *impl_;
     ++d.stop_calls;
+    if (d.video_backend) d.video_backend->stop();
     d.status = boot::BootMediaStatus::Stopped;
     d.elapsed = 0.0;
 }
@@ -2020,7 +2055,8 @@ BootSliceResult run_boot_slice(const BootSliceOptions& options) {
         source_options.missing_asset = options.missing_asset;
         source_options.failing_asset = options.failing_asset;
         auto source = std::make_shared<ConvertedBootAssetSource>(repo_root, source_options);
-        auto media = std::make_shared<ConvertedBootMediaPlayer>(repo_root);
+        auto media = std::make_shared<ConvertedBootMediaPlayer>(repo_root,
+                                                                options.logo_backend);
         if (!media->metadata_ok()) {
             result.warnings.push_back("media: " + media->metadata_error());
         }
