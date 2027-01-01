@@ -361,6 +361,11 @@ struct VictoryCoinInput {
   Difficulty difficulty = Difficulty::Normal;
   int fam_rule_coin_multiplier = 1;
   bool has_miser_soul = false;
+  // Recovered IsFamOverkill 0x144df26b0 player gate (0x144df273c: cmp byte
+  // [playerStatus+0x120], 0): a busted player disables the Fam overkill coin
+  // bonus in CalcVictoryCoinReward 0x144ded2b0. Host/tool callers that do not
+  // model a player bust keep the default false.
+  bool player_busted = false;
 };
 
 struct LevelProgress {
@@ -904,8 +909,14 @@ struct OverkillEvaluation {
   std::vector<ScoringEvent> events;
 };
 
+// Recovered IsFamOverkill 0x144df26b0: returns true iff Fam excess >=
+// Rule.OverkillAlcoholMargin (+0xec, CDO 10, min 1) and the player status
+// byte_0x120 is zero (player not busted; 0x144df273c). player_busted maps to
+// that non-zero status flag and defaults false for callers without a player
+// bust state.
 OverkillEvaluation evaluate_overkill(int intoxication, int alcohol_max,
-                                     const ScoringHooks& hooks = ScoringHooks{});
+                                     const ScoringHooks& hooks = ScoringHooks{},
+                                     bool player_busted = false);
 
 // ---------------------------------------------------------------------------
 // WB_MainGame_Board_Score

@@ -1884,7 +1884,10 @@ VictoryCoinReward evaluate_victory_coin_reward(const VictoryCoinInput& input,
     const JsonValue player = JsonValue::make_object(std::move(player_obj));
     const JsonValue level_multiplier;  // Null -> recovered default 2
     JsonValue::Object status_obj;
-    status_obj["byte_0x120"] = JsonValue::make_number(0.0);
+    // IsFamOverkill 0x144df26b0 reads playerStatus.byte_0x120 == 0
+    // (0x144df273c); a busted player suppresses the +5*excess bonus.
+    status_obj["byte_0x120"] =
+        JsonValue::make_number(input.player_busted ? 1.0 : 0.0);
     const JsonValue status = JsonValue::make_object(std::move(status_obj));
     const double fam_multiplier =
         input.fam_rule_coin_multiplier > 0
@@ -2133,7 +2136,8 @@ DeckBonusDisplay build_deck_bonus_display(const DeckBonusInputs& inputs,
 }
 
 OverkillEvaluation evaluate_overkill(int intoxication, int alcohol_max,
-                                     const ScoringHooks& hooks) {
+                                     const ScoringHooks& hooks,
+                                     bool player_busted) {
   OverkillEvaluation out;
   out.intoxication = intoxication;
   out.alcohol_max = alcohol_max;
@@ -2149,7 +2153,10 @@ OverkillEvaluation evaluate_overkill(int intoxication, int alcohol_max,
   out.reference_margin = static_cast<int>(std::max(1LL, rule.overkill_margin()));
   out.widget_text_key = "SYS_05BTN_ING_070";
   JsonValue::Object status_obj;
-  status_obj["byte_0x120"] = JsonValue::make_number(0.0);
+  // 0x144df273c cmp byte [playerStatus+0x120], 0 / je -> any non-zero value
+  // (player busted) forces dl=1 and IsFamOverkill returns false.
+  status_obj["byte_0x120"] =
+      JsonValue::make_number(player_busted ? 1.0 : 0.0);
   const JsonValue status = JsonValue::make_object(std::move(status_obj));
   const bool reference = rec::is_fam_overkill(&fam, &status, &rule);
   if (hooks.overkill_predicate) {

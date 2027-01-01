@@ -775,8 +775,11 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
     if (runtime_gameplay != nullptr) {
       session_policies.on_overkill_evaluated =
           [this](const dg::gameplay::session::SessionContext& ctx) {
+            // IsFamOverkill 0x144df273c gates on playerStatus.byte_0x120 == 0;
+            // CheerState updates ctx.last_player_busted before this observer.
             const bool overkill = runtime_gameplay->apply_battle_overkill(
-                ctx.fam_intoxication, ctx.fam_alcohol_max, ctx.scoring_hooks);
+                ctx.fam_intoxication, ctx.fam_alcohol_max, ctx.scoring_hooks,
+                ctx.last_player_busted);
             ++status.gameplay_overkill_evaluations;
             if (overkill) {
               ++status.gameplay_overkill_true_count;

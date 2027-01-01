@@ -2193,4 +2193,46 @@ DG_TEST(end_to_end_growth_transition_and_event_helpers) {
   }
 }
 
+DG_TEST(overkill_player_busted_gate) {
+  // Recovered IsFamOverkill 0x144df26b0: at 0x144df273c it compares
+  // playerStatus.byte_0x120 against zero; a busted player (non-zero) forces
+  // the predicate false even when Fam excess >= margin.
+  OverkillEvaluation clear = evaluate_overkill(24, 14);
+  DG_CHECK(clear.overkill);
+  DG_CHECK_EQ(clear.excess, 10);
+  OverkillEvaluation busted = evaluate_overkill(24, 14, ScoringHooks{}, true);
+  DG_CHECK(busted.resolved);
+  DG_CHECK_EQ(busted.excess, 10);
+  DG_CHECK_EQ(busted.reference_margin, 10);
+  DG_CHECK(!busted.overkill);
+  // The hook still sees the recovered reference (false when busted).
+  bool seen_reference = true;
+  ScoringHooks hooks;
+  hooks.overkill_predicate = [&seen_reference](int, int, bool reference) {
+    seen_reference = reference;
+    return reference;
+  };
+  DG_CHECK(!evaluate_overkill(24, 14, hooks, true).overkill);
+  DG_CHECK(!seen_reference);
+
+  // CalcVictoryCoinReward 0x144ded2b0 adds +5*excess only when IsFamOverkill
+  // returns true; with the player busted the reward is base = 2*42 = 84
+  // instead of 84 + 5*12 = 144.
+  VictoryCoinInput input;
+  input.alcohol_score = 42;
+  input.game_level_index = 2;
+  input.player_level = 5;
+  input.overkill_excess = 12;
+  input.difficulty = Difficulty::Hard;
+  VictoryCoinReward clear_reward = evaluate_victory_coin_reward(input);
+  DG_CHECK(clear_reward.resolved);
+  DG_CHECK_EQ(clear_reward.coins_before_multipliers, 144);
+  DG_CHECK_EQ(clear_reward.coins, 144);
+  input.player_busted = true;
+  VictoryCoinReward busted_reward = evaluate_victory_coin_reward(input);
+  DG_CHECK(busted_reward.resolved);
+  DG_CHECK_EQ(busted_reward.coins_before_multipliers, 84);
+  DG_CHECK_EQ(busted_reward.coins, 84);
+}
+
 int main() { return run_gameplay_test_suite("dg_scoring"); }

@@ -663,10 +663,12 @@ struct SessionPolicies {
     std::function<void(SessionContext&, StateIndex)> on_state_entered;
     // P03-C: optional observer invoked after Cheer evaluates the recovered
     // p07 U08/U10 overkill predicate (IsFamOverkill 0x144df26b0 /
-    // GetExcessAlcohol 0x144daa4d0) and stores ctx.overkill_excess /
-    // ctx.battle_alcohol_score. RuntimeEngine forwards it into the event-runtime
-    // RuntimeState (apply_fam_overkill) so BCS_ChobiCondition_FamOverkill tracks
-    // the current round.
+    // GetExcessAlcohol 0x144daa4d0; playerStatus.byte_0x120 == 0 gate at
+    // 0x144df273c, so a player bust forces overkill=false) and stores
+    // ctx.overkill_excess / ctx.battle_alcohol_score. ctx.last_player_busted is
+    // updated before the observer runs. RuntimeEngine forwards it into the
+    // event-runtime RuntimeState (apply_fam_overkill) so
+    // BCS_ChobiCondition_FamOverkill tracks the current round.
     std::function<void(const SessionContext&)> on_overkill_evaluated;
 };
 

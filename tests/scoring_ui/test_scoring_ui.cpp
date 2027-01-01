@@ -1084,6 +1084,17 @@ DG_TEST(overkill_is_data_only_because_widget_tree_is_empty)
     DG_CHECK(!boundary_false.evaluation.overkill);
     DG_CHECK_EQ(boundary_false.evaluation.excess, 9);
 
+    // IsFamOverkill 0x144df26b0 player gate (0x144df273c): a busted player
+    // (playerStatus.byte_0x120 != 0) suppresses overkill at excess 20, while
+    // an explicit non-busted status still reports it.
+    const auto busted_player = sui::bind_overkill(binder, 120, 100, {}, true);
+    DG_CHECK(!busted_player.evaluation.overkill);
+    DG_CHECK(busted_player.evaluation.resolved);
+    DG_CHECK_EQ(busted_player.evaluation.excess, 20);
+    const auto clear_player = sui::bind_overkill(binder, 120, 100, {}, false);
+    DG_CHECK(clear_player.evaluation.overkill);
+    DG_CHECK_EQ(clear_player.evaluation.excess, 20);
+
     // H9/U10 native OnPaint composition metadata: 4 children + CDO band layout.
     DG_CHECK(over.native_composition);
     DG_CHECK_EQ(over.child_names[0], std::string("OverkillRoot"));

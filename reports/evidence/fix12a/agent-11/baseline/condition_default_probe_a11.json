@@ -1,0 +1,1031 @@
+{
+ "schema": "dgps4.fix12.condition_default_probe/1",
+ "generator": "tools/parity/fix12_condition_default_probe.py",
+ "source": {
+  "event_scripts_decoded": {
+   "path": "analysis/gameplay/event_scripts_decoded.json",
+   "bytes": 3447156,
+   "sha256": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c",
+   "sha256_match": true,
+   "assets": 126
+  },
+  "exe": {
+   "status": "CHECKED",
+   "file_name": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+   "bytes": 151393064,
+   "expected_bytes": 151393064,
+   "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+   "expected_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+   "sha256_match": true,
+   "image_base": "0x140000000",
+   "pe_offset": "0x220",
+   "machine": "0x8664"
+  }
+ },
+ "offline": {
+  "event_scripts_decoded": {
+   "path": "analysis/gameplay/event_scripts_decoded.json",
+   "bytes": 3447156,
+   "sha256": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c",
+   "sha256_match": true,
+   "assets": 126
+  },
+  "tracked_classes": [
+   "BCS_ChobiCondition_RemainLife",
+   "BCS_ChobiCondition_GameLevel",
+   "BCS_ChobiCondition_ChallengeBGMLevel",
+   "BCS_ChobiCondition_CurrentPhase",
+   "BCS_ChobiCondition_FamTableLevel"
+  ],
+  "occurrences": {
+   "BCS_ChobiCondition_RemainLife": {
+    "total": 6,
+    "propertyless": 2
+   },
+   "BCS_ChobiCondition_GameLevel": {
+    "total": 31,
+    "propertyless": 2
+   },
+   "BCS_ChobiCondition_ChallengeBGMLevel": {
+    "total": 3,
+    "propertyless": 1
+   },
+   "BCS_ChobiCondition_CurrentPhase": {
+    "total": 30,
+    "propertyless": 5
+   },
+   "BCS_ChobiCondition_FamTableLevel": {
+    "total": 14,
+    "propertyless": 0
+   }
+  },
+  "propertyless_total": 10,
+  "propertyless": [
+   {
+    "asset_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Bottle_Cancel",
+    "export_index": 14,
+    "export_name": "BCS_ChobiCondition_CurrentPhase_0",
+    "class_name": "BCS_ChobiCondition_CurrentPhase",
+    "properties": {
+     "Op": "ECBS_CompareOp::LessOrEqual"
+    }
+   },
+   {
+    "asset_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Bottle_Confirm",
+    "export_index": 14,
+    "export_name": "BCS_ChobiCondition_CurrentPhase_0",
+    "class_name": "BCS_ChobiCondition_CurrentPhase",
+    "properties": {
+     "Op": "ECBS_CompareOp::LessOrEqual"
+    }
+   },
+   {
+    "asset_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Bottle_Wait_Select",
+    "export_index": 91,
+    "export_name": "BCS_ChobiCondition_CurrentPhase_0",
+    "class_name": "BCS_ChobiCondition_CurrentPhase",
+    "properties": {}
+   },
+   {
+    "asset_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Cheers",
+    "export_index": 18,
+    "export_name": "BCS_ChobiCondition_CurrentPhase_0",
+    "class_name": "BCS_ChobiCondition_CurrentPhase",
+    "properties": {
+     "Op": "ECBS_CompareOp::LessOrEqual"
+    }
+   },
+   {
+    "asset_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Lose",
+    "export_index": 25,
+    "export_name": "BCS_ChobiCondition_RemainLife_0",
+    "class_name": "BCS_ChobiCondition_RemainLife",
+    "properties": {}
+   },
+   {
+    "asset_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Trick_Wait_Select",
+    "export_index": 14,
+    "export_name": "BCS_ChobiCondition_CurrentPhase_0",
+    "class_name": "BCS_ChobiCondition_CurrentPhase",
+    "properties": {
+     "Op": "ECBS_CompareOp::LessOrEqual"
+    }
+   },
+   {
+    "asset_path": "/Game/Bacchus/EventScript/Search/CS_Search_BarDrinkTalk",
+    "export_index": 843,
+    "export_name": "BCS_ChobiCondition_GameLevel_0",
+    "class_name": "BCS_ChobiCondition_GameLevel",
+    "properties": {}
+   },
+   {
+    "asset_path": "/Game/Bacchus/EventScript/Search/CS_Search_DoorToBar",
+    "export_index": 44,
+    "export_name": "BCS_ChobiCondition_RemainLife_0",
+    "class_name": "BCS_ChobiCondition_RemainLife",
+    "properties": {}
+   },
+   {
+    "asset_path": "/Game/Bacchus/EventScript/Search/CS_Search_FamTalk_Normal",
+    "export_index": 144,
+    "export_name": "BCS_ChobiCondition_ChallengeBGMLevel_0",
+    "class_name": "BCS_ChobiCondition_ChallengeBGMLevel",
+    "properties": {
+     "Op": "ECBS_CompareOp::GreaterOrEqual"
+    }
+   },
+   {
+    "asset_path": "/Game/Bacchus/EventScript/Search/CS_Serach_ConfirmFinishSearch",
+    "export_index": 12,
+    "export_name": "BCS_ChobiCondition_GameLevel_0",
+    "class_name": "BCS_ChobiCondition_GameLevel",
+    "properties": {}
+   }
+  ],
+  "key_uses": [
+   {
+    "expected": {
+     "asset_suffix": "CS_Battle_Lose",
+     "export_index": 25,
+     "class_name": "BCS_ChobiCondition_RemainLife",
+     "Op": null,
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Lose",
+     "export_index": 25,
+     "export_name": "BCS_ChobiCondition_RemainLife_0",
+     "class_name": "BCS_ChobiCondition_RemainLife",
+     "properties": {},
+     "value_property_present": false
+    },
+    "ok": true
+   },
+   {
+    "expected": {
+     "asset_suffix": "CS_Search_DoorToBar",
+     "export_index": 44,
+     "class_name": "BCS_ChobiCondition_RemainLife",
+     "Op": null,
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Search/CS_Search_DoorToBar",
+     "export_index": 44,
+     "export_name": "BCS_ChobiCondition_RemainLife_0",
+     "class_name": "BCS_ChobiCondition_RemainLife",
+     "properties": {},
+     "value_property_present": false
+    },
+    "ok": true
+   },
+   {
+    "expected": {
+     "asset_suffix": "CS_Search_BarDrinkTalk",
+     "export_index": 843,
+     "class_name": "BCS_ChobiCondition_GameLevel",
+     "Op": null,
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Search/CS_Search_BarDrinkTalk",
+     "export_index": 843,
+     "export_name": "BCS_ChobiCondition_GameLevel_0",
+     "class_name": "BCS_ChobiCondition_GameLevel",
+     "properties": {},
+     "value_property_present": false
+    },
+    "ok": true
+   },
+   {
+    "expected": {
+     "asset_suffix": "CS_Serach_ConfirmFinishSearch",
+     "export_index": 12,
+     "class_name": "BCS_ChobiCondition_GameLevel",
+     "Op": null,
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Search/CS_Serach_ConfirmFinishSearch",
+     "export_index": 12,
+     "export_name": "BCS_ChobiCondition_GameLevel_0",
+     "class_name": "BCS_ChobiCondition_GameLevel",
+     "properties": {},
+     "value_property_present": false
+    },
+    "ok": true
+   },
+   {
+    "expected": {
+     "asset_suffix": "CS_Search_FamTalk_Normal",
+     "export_index": 144,
+     "class_name": "BCS_ChobiCondition_ChallengeBGMLevel",
+     "Op": "ECBS_CompareOp::GreaterOrEqual",
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Search/CS_Search_FamTalk_Normal",
+     "export_index": 144,
+     "export_name": "BCS_ChobiCondition_ChallengeBGMLevel_0",
+     "class_name": "BCS_ChobiCondition_ChallengeBGMLevel",
+     "properties": {
+      "Op": "ECBS_CompareOp::GreaterOrEqual"
+     },
+     "value_property_present": false
+    },
+    "ok": true
+   },
+   {
+    "expected": {
+     "asset_suffix": "CS_Battle_Bottle_Wait_Select",
+     "export_index": 91,
+     "class_name": "BCS_ChobiCondition_CurrentPhase",
+     "Op": null,
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Bottle_Wait_Select",
+     "export_index": 91,
+     "export_name": "BCS_ChobiCondition_CurrentPhase_0",
+     "class_name": "BCS_ChobiCondition_CurrentPhase",
+     "properties": {},
+     "value_property_present": false
+    },
+    "ok": true
+   }
+  ],
+  "checks": [
+   {
+    "id": "offline.occurrences.BCS_ChobiCondition_RemainLife",
+    "ok": true,
+    "expected": {
+     "total": 6,
+     "propertyless": 2
+    },
+    "actual": {
+     "total": 6,
+     "propertyless": 2
+    }
+   },
+   {
+    "id": "offline.occurrences.BCS_ChobiCondition_GameLevel",
+    "ok": true,
+    "expected": {
+     "total": 31,
+     "propertyless": 2
+    },
+    "actual": {
+     "total": 31,
+     "propertyless": 2
+    }
+   },
+   {
+    "id": "offline.occurrences.BCS_ChobiCondition_ChallengeBGMLevel",
+    "ok": true,
+    "expected": {
+     "total": 3,
+     "propertyless": 1
+    },
+    "actual": {
+     "total": 3,
+     "propertyless": 1
+    }
+   },
+   {
+    "id": "offline.occurrences.BCS_ChobiCondition_CurrentPhase",
+    "ok": true,
+    "expected": {
+     "total": 30,
+     "propertyless": 5
+    },
+    "actual": {
+     "total": 30,
+     "propertyless": 5
+    }
+   },
+   {
+    "id": "offline.occurrences.BCS_ChobiCondition_FamTableLevel",
+    "ok": true,
+    "expected": {
+     "total": 14,
+     "propertyless": 0
+    },
+    "actual": {
+     "total": 14,
+     "propertyless": 0
+    }
+   },
+   {
+    "id": "offline.key_use.CS_Battle_Lose.25",
+    "ok": true,
+    "expected": {
+     "class_name": "BCS_ChobiCondition_RemainLife",
+     "Op": null,
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Lose",
+     "export_index": 25,
+     "export_name": "BCS_ChobiCondition_RemainLife_0",
+     "class_name": "BCS_ChobiCondition_RemainLife",
+     "properties": {},
+     "value_property_present": false
+    }
+   },
+   {
+    "id": "offline.key_use.CS_Search_DoorToBar.44",
+    "ok": true,
+    "expected": {
+     "class_name": "BCS_ChobiCondition_RemainLife",
+     "Op": null,
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Search/CS_Search_DoorToBar",
+     "export_index": 44,
+     "export_name": "BCS_ChobiCondition_RemainLife_0",
+     "class_name": "BCS_ChobiCondition_RemainLife",
+     "properties": {},
+     "value_property_present": false
+    }
+   },
+   {
+    "id": "offline.key_use.CS_Search_BarDrinkTalk.843",
+    "ok": true,
+    "expected": {
+     "class_name": "BCS_ChobiCondition_GameLevel",
+     "Op": null,
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Search/CS_Search_BarDrinkTalk",
+     "export_index": 843,
+     "export_name": "BCS_ChobiCondition_GameLevel_0",
+     "class_name": "BCS_ChobiCondition_GameLevel",
+     "properties": {},
+     "value_property_present": false
+    }
+   },
+   {
+    "id": "offline.key_use.CS_Serach_ConfirmFinishSearch.12",
+    "ok": true,
+    "expected": {
+     "class_name": "BCS_ChobiCondition_GameLevel",
+     "Op": null,
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Search/CS_Serach_ConfirmFinishSearch",
+     "export_index": 12,
+     "export_name": "BCS_ChobiCondition_GameLevel_0",
+     "class_name": "BCS_ChobiCondition_GameLevel",
+     "properties": {},
+     "value_property_present": false
+    }
+   },
+   {
+    "id": "offline.key_use.CS_Search_FamTalk_Normal.144",
+    "ok": true,
+    "expected": {
+     "class_name": "BCS_ChobiCondition_ChallengeBGMLevel",
+     "Op": "ECBS_CompareOp::GreaterOrEqual",
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Search/CS_Search_FamTalk_Normal",
+     "export_index": 144,
+     "export_name": "BCS_ChobiCondition_ChallengeBGMLevel_0",
+     "class_name": "BCS_ChobiCondition_ChallengeBGMLevel",
+     "properties": {
+      "Op": "ECBS_CompareOp::GreaterOrEqual"
+     },
+     "value_property_present": false
+    }
+   },
+   {
+    "id": "offline.key_use.CS_Battle_Bottle_Wait_Select.91",
+    "ok": true,
+    "expected": {
+     "class_name": "BCS_ChobiCondition_CurrentPhase",
+     "Op": null,
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Bottle_Wait_Select",
+     "export_index": 91,
+     "export_name": "BCS_ChobiCondition_CurrentPhase_0",
+     "class_name": "BCS_ChobiCondition_CurrentPhase",
+     "properties": {},
+     "value_property_present": false
+    }
+   }
+  ]
+ },
+ "exe": {
+  "status": "CHECKED",
+  "file_name": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "bytes": 151393064,
+  "expected_bytes": 151393064,
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "expected_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "sha256_match": true,
+  "image_base": "0x140000000",
+  "pe_offset": "0x220",
+  "machine": "0x8664",
+  "constructors": [
+   {
+    "class_name": "BCS_ChobiCondition_RemainLife",
+    "ctor_va": "0x144d92740",
+    "rva": "0x4d92740",
+    "file_offset": "0x4d91d40",
+    "section": ".text",
+    "pdata_size": 55,
+    "expected_pdata_size": 55,
+    "bytes_sha256": "f74490d3a52e177208355516598f659e44b0744f89a8d0cedfc261dd9df887fa",
+    "expected_bytes_sha256": "f74490d3a52e177208355516598f659e44b0744f89a8d0cedfc261dd9df887fa",
+    "full_bytes_hex": "40534883ec20488bd9e8b2fb75fc488bd0488bcbe897f7f4ff488d050090b002c6433800488903488bc3c7433c010000004883c4205bc3",
+    "op_store": {
+     "offset": 32,
+     "expected_offset": 32,
+     "bytes_hex": "c6433800",
+     "field": "byte[obj+0x38]",
+     "decoded_instruction": "mov byte ptr [rbx+0x38], 0",
+     "value": 0,
+     "enum": "ECBS_CompareOp::Equal"
+    },
+    "value_store": {
+     "offset": 42,
+     "expected_offset": 42,
+     "bytes_hex": "c7433c01000000",
+     "field": "dword[obj+0x3c]",
+     "decoded_instruction": "mov dword ptr [rbx+0x3c], 1",
+     "value": 1
+    },
+    "ok": true
+   },
+   {
+    "class_name": "BCS_ChobiCondition_GameLevel",
+    "ctor_va": "0x144d91930",
+    "rva": "0x4d91930",
+    "file_offset": "0x4d90f30",
+    "section": ".text",
+    "pdata_size": 55,
+    "expected_pdata_size": 55,
+    "bytes_sha256": "eff3fa446b8cba1f5520b1a2ad2e73a658573fb2ab0b2fce68aad610f053572a",
+    "expected_bytes_sha256": "eff3fa446b8cba1f5520b1a2ad2e73a658573fb2ab0b2fce68aad610f053572a",
+    "full_bytes_hex": "40534883ec20488bd9e8c20976fc488bd0488bcbe8a705f5ff488d056877b002c6433800488903488bc3c7433c010000004883c4205bc3",
+    "op_store": {
+     "offset": 32,
+     "expected_offset": 32,
+     "bytes_hex": "c6433800",
+     "field": "byte[obj+0x38]",
+     "decoded_instruction": "mov byte ptr [rbx+0x38], 0",
+     "value": 0,
+     "enum": "ECBS_CompareOp::Equal"
+    },
+    "value_store": {
+     "offset": 42,
+     "expected_offset": 42,
+     "bytes_hex": "c7433c01000000",
+     "field": "dword[obj+0x3c]",
+     "decoded_instruction": "mov dword ptr [rbx+0x3c], 1",
+     "value": 1
+    },
+    "ok": true
+   },
+   {
+    "class_name": "BCS_ChobiCondition_ChallengeBGMLevel",
+    "ctor_va": "0x144d90a20",
+    "rva": "0x4d90a20",
+    "file_offset": "0x4d90020",
+    "section": ".text",
+    "pdata_size": 55,
+    "expected_pdata_size": 55,
+    "bytes_sha256": "c2effb7cf287fed7a2116d31f802932826f2190378b861bf7bb3978edeec0e9f",
+    "expected_bytes_sha256": "c2effb7cf287fed7a2116d31f802932826f2190378b861bf7bb3978edeec0e9f",
+    "full_bytes_hex": "40534883ec20488bd9e8d21876fc488bd0488bcbe8b714f5ff488d05c844b002c6433800488903488bc3c7433c010000004883c4205bc3",
+    "op_store": {
+     "offset": 32,
+     "expected_offset": 32,
+     "bytes_hex": "c6433800",
+     "field": "byte[obj+0x38]",
+     "decoded_instruction": "mov byte ptr [rbx+0x38], 0",
+     "value": 0,
+     "enum": "ECBS_CompareOp::Equal"
+    },
+    "value_store": {
+     "offset": 42,
+     "expected_offset": 42,
+     "bytes_hex": "c7433c01000000",
+     "field": "dword[obj+0x3c]",
+     "decoded_instruction": "mov dword ptr [rbx+0x3c], 1",
+     "value": 1
+    },
+    "ok": true
+   },
+   {
+    "class_name": "BCS_ChobiCondition_CurrentPhase",
+    "ctor_va": "0x144d90c90",
+    "rva": "0x4d90c90",
+    "file_offset": "0x4d90290",
+    "section": ".text",
+    "pdata_size": 55,
+    "expected_pdata_size": 55,
+    "bytes_sha256": "c4825b4f5b162304cc27b4b9ab135982c7f7c9ee9f9fe248f61ef58f3965bfc6",
+    "expected_bytes_sha256": "c4825b4f5b162304cc27b4b9ab135982c7f7c9ee9f9fe248f61ef58f3965bfc6",
+    "full_bytes_hex": "40534883ec20488bd9e8621676fc488bd0488bcbe84712f5ff488d05684eb002c6433800488903488bc3c7433c010000004883c4205bc3",
+    "op_store": {
+     "offset": 32,
+     "expected_offset": 32,
+     "bytes_hex": "c6433800",
+     "field": "byte[obj+0x38]",
+     "decoded_instruction": "mov byte ptr [rbx+0x38], 0",
+     "value": 0,
+     "enum": "ECBS_CompareOp::Equal"
+    },
+    "value_store": {
+     "offset": 42,
+     "expected_offset": 42,
+     "bytes_hex": "c7433c01000000",
+     "field": "dword[obj+0x3c]",
+     "decoded_instruction": "mov dword ptr [rbx+0x3c], 1",
+     "value": 1
+    },
+    "ok": true
+   },
+   {
+    "class_name": "BCS_ChobiCondition_FamTableLevel",
+    "ctor_va": "0x144d916e0",
+    "rva": "0x4d916e0",
+    "file_offset": "0x4d90ce0",
+    "section": ".text",
+    "pdata_size": 55,
+    "expected_pdata_size": 55,
+    "bytes_sha256": "cec21e526959981e4f0a0a9a9a11a485a78856fe1f10875483a80b805760de9d",
+    "expected_bytes_sha256": "cec21e526959981e4f0a0a9a9a11a485a78856fe1f10875483a80b805760de9d",
+    "full_bytes_hex": "40534883ec20488bd9e8120c76fc488bd0488bcbe8f707f5ff488d05d070b002c6433800488903488bc3c7433c010000004883c4205bc3",
+    "op_store": {
+     "offset": 32,
+     "expected_offset": 32,
+     "bytes_hex": "c6433800",
+     "field": "byte[obj+0x38]",
+     "decoded_instruction": "mov byte ptr [rbx+0x38], 0",
+     "value": 0,
+     "enum": "ECBS_CompareOp::Equal"
+    },
+    "value_store": {
+     "offset": 42,
+     "expected_offset": 42,
+     "bytes_hex": "c7433c01000000",
+     "field": "dword[obj+0x3c]",
+     "decoded_instruction": "mov dword ptr [rbx+0x3c], 1",
+     "value": 1
+    },
+    "ok": true
+   },
+   {
+    "class_name": "CBS_Condition_ResultIndex",
+    "ctor_va": "0x14448f6f0",
+    "rva": "0x448f6f0",
+    "file_offset": "0x448ecf0",
+    "section": ".text",
+    "pdata_size": 55,
+    "expected_pdata_size": 55,
+    "bytes_sha256": "516efecf7582aa9ee3ef9e40d8bc4ad7e82fd32109d71fb99690b15205e78edf",
+    "expected_bytes_sha256": "516efecf7582aa9ee3ef9e40d8bc4ad7e82fd32109d71fb99690b15205e78edf",
+    "full_bytes_hex": "40534883ec20488bd9e8022c06fd488bd0488bcbe867f2feff488d05786a0d03c6433800488903488bc3c7433c010000004883c4205bc3",
+    "op_store": {
+     "offset": 32,
+     "expected_offset": 32,
+     "bytes_hex": "c6433800",
+     "field": "byte[obj+0x38]",
+     "decoded_instruction": "mov byte ptr [rbx+0x38], 0",
+     "value": 0,
+     "enum": "ECBS_CompareOp::Equal"
+    },
+    "value_store": {
+     "offset": 42,
+     "expected_offset": 42,
+     "bytes_hex": "c7433c01000000",
+     "field": "dword[obj+0x3c]",
+     "decoded_instruction": "mov dword ptr [rbx+0x3c], 1",
+     "value": 1
+    },
+    "ok": true
+   }
+  ],
+  "checks": [
+   {
+    "id": "exe.size_and_sha256",
+    "ok": true,
+    "expected": {
+     "bytes": 151393064,
+     "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    },
+    "actual": {
+     "bytes": 151393064,
+     "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    }
+   },
+   {
+    "id": "exe.ctor.BCS_ChobiCondition_RemainLife",
+    "ok": true,
+    "expected": {
+     "va": "0x144d92740",
+     "pdata_size": 55,
+     "bytes_sha256": "f74490d3a52e177208355516598f659e44b0744f89a8d0cedfc261dd9df887fa",
+     "op_store_offset": 32,
+     "value_store_offset": 42
+    },
+    "actual": {
+     "va": "0x144d92740",
+     "pdata_size": 55,
+     "bytes_sha256": "f74490d3a52e177208355516598f659e44b0744f89a8d0cedfc261dd9df887fa",
+     "op_store_offset": 32,
+     "value_store_offset": 42
+    }
+   },
+   {
+    "id": "exe.ctor.BCS_ChobiCondition_GameLevel",
+    "ok": true,
+    "expected": {
+     "va": "0x144d91930",
+     "pdata_size": 55,
+     "bytes_sha256": "eff3fa446b8cba1f5520b1a2ad2e73a658573fb2ab0b2fce68aad610f053572a",
+     "op_store_offset": 32,
+     "value_store_offset": 42
+    },
+    "actual": {
+     "va": "0x144d91930",
+     "pdata_size": 55,
+     "bytes_sha256": "eff3fa446b8cba1f5520b1a2ad2e73a658573fb2ab0b2fce68aad610f053572a",
+     "op_store_offset": 32,
+     "value_store_offset": 42
+    }
+   },
+   {
+    "id": "exe.ctor.BCS_ChobiCondition_ChallengeBGMLevel",
+    "ok": true,
+    "expected": {
+     "va": "0x144d90a20",
+     "pdata_size": 55,
+     "bytes_sha256": "c2effb7cf287fed7a2116d31f802932826f2190378b861bf7bb3978edeec0e9f",
+     "op_store_offset": 32,
+     "value_store_offset": 42
+    },
+    "actual": {
+     "va": "0x144d90a20",
+     "pdata_size": 55,
+     "bytes_sha256": "c2effb7cf287fed7a2116d31f802932826f2190378b861bf7bb3978edeec0e9f",
+     "op_store_offset": 32,
+     "value_store_offset": 42
+    }
+   },
+   {
+    "id": "exe.ctor.BCS_ChobiCondition_CurrentPhase",
+    "ok": true,
+    "expected": {
+     "va": "0x144d90c90",
+     "pdata_size": 55,
+     "bytes_sha256": "c4825b4f5b162304cc27b4b9ab135982c7f7c9ee9f9fe248f61ef58f3965bfc6",
+     "op_store_offset": 32,
+     "value_store_offset": 42
+    },
+    "actual": {
+     "va": "0x144d90c90",
+     "pdata_size": 55,
+     "bytes_sha256": "c4825b4f5b162304cc27b4b9ab135982c7f7c9ee9f9fe248f61ef58f3965bfc6",
+     "op_store_offset": 32,
+     "value_store_offset": 42
+    }
+   },
+   {
+    "id": "exe.ctor.BCS_ChobiCondition_FamTableLevel",
+    "ok": true,
+    "expected": {
+     "va": "0x144d916e0",
+     "pdata_size": 55,
+     "bytes_sha256": "cec21e526959981e4f0a0a9a9a11a485a78856fe1f10875483a80b805760de9d",
+     "op_store_offset": 32,
+     "value_store_offset": 42
+    },
+    "actual": {
+     "va": "0x144d916e0",
+     "pdata_size": 55,
+     "bytes_sha256": "cec21e526959981e4f0a0a9a9a11a485a78856fe1f10875483a80b805760de9d",
+     "op_store_offset": 32,
+     "value_store_offset": 42
+    }
+   },
+   {
+    "id": "exe.ctor.CBS_Condition_ResultIndex",
+    "ok": true,
+    "expected": {
+     "va": "0x14448f6f0",
+     "pdata_size": 55,
+     "bytes_sha256": "516efecf7582aa9ee3ef9e40d8bc4ad7e82fd32109d71fb99690b15205e78edf",
+     "op_store_offset": 32,
+     "value_store_offset": 42
+    },
+    "actual": {
+     "va": "0x14448f6f0",
+     "pdata_size": 55,
+     "bytes_sha256": "516efecf7582aa9ee3ef9e40d8bc4ad7e82fd32109d71fb99690b15205e78edf",
+     "op_store_offset": 32,
+     "value_store_offset": 42
+    }
+   }
+  ]
+ },
+ "checks": {
+  "offline_checks": [
+   {
+    "id": "offline.occurrences.BCS_ChobiCondition_RemainLife",
+    "ok": true,
+    "expected": {
+     "total": 6,
+     "propertyless": 2
+    },
+    "actual": {
+     "total": 6,
+     "propertyless": 2
+    }
+   },
+   {
+    "id": "offline.occurrences.BCS_ChobiCondition_GameLevel",
+    "ok": true,
+    "expected": {
+     "total": 31,
+     "propertyless": 2
+    },
+    "actual": {
+     "total": 31,
+     "propertyless": 2
+    }
+   },
+   {
+    "id": "offline.occurrences.BCS_ChobiCondition_ChallengeBGMLevel",
+    "ok": true,
+    "expected": {
+     "total": 3,
+     "propertyless": 1
+    },
+    "actual": {
+     "total": 3,
+     "propertyless": 1
+    }
+   },
+   {
+    "id": "offline.occurrences.BCS_ChobiCondition_CurrentPhase",
+    "ok": true,
+    "expected": {
+     "total": 30,
+     "propertyless": 5
+    },
+    "actual": {
+     "total": 30,
+     "propertyless": 5
+    }
+   },
+   {
+    "id": "offline.occurrences.BCS_ChobiCondition_FamTableLevel",
+    "ok": true,
+    "expected": {
+     "total": 14,
+     "propertyless": 0
+    },
+    "actual": {
+     "total": 14,
+     "propertyless": 0
+    }
+   },
+   {
+    "id": "offline.key_use.CS_Battle_Lose.25",
+    "ok": true,
+    "expected": {
+     "class_name": "BCS_ChobiCondition_RemainLife",
+     "Op": null,
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Lose",
+     "export_index": 25,
+     "export_name": "BCS_ChobiCondition_RemainLife_0",
+     "class_name": "BCS_ChobiCondition_RemainLife",
+     "properties": {},
+     "value_property_present": false
+    }
+   },
+   {
+    "id": "offline.key_use.CS_Search_DoorToBar.44",
+    "ok": true,
+    "expected": {
+     "class_name": "BCS_ChobiCondition_RemainLife",
+     "Op": null,
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Search/CS_Search_DoorToBar",
+     "export_index": 44,
+     "export_name": "BCS_ChobiCondition_RemainLife_0",
+     "class_name": "BCS_ChobiCondition_RemainLife",
+     "properties": {},
+     "value_property_present": false
+    }
+   },
+   {
+    "id": "offline.key_use.CS_Search_BarDrinkTalk.843",
+    "ok": true,
+    "expected": {
+     "class_name": "BCS_ChobiCondition_GameLevel",
+     "Op": null,
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Search/CS_Search_BarDrinkTalk",
+     "export_index": 843,
+     "export_name": "BCS_ChobiCondition_GameLevel_0",
+     "class_name": "BCS_ChobiCondition_GameLevel",
+     "properties": {},
+     "value_property_present": false
+    }
+   },
+   {
+    "id": "offline.key_use.CS_Serach_ConfirmFinishSearch.12",
+    "ok": true,
+    "expected": {
+     "class_name": "BCS_ChobiCondition_GameLevel",
+     "Op": null,
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Search/CS_Serach_ConfirmFinishSearch",
+     "export_index": 12,
+     "export_name": "BCS_ChobiCondition_GameLevel_0",
+     "class_name": "BCS_ChobiCondition_GameLevel",
+     "properties": {},
+     "value_property_present": false
+    }
+   },
+   {
+    "id": "offline.key_use.CS_Search_FamTalk_Normal.144",
+    "ok": true,
+    "expected": {
+     "class_name": "BCS_ChobiCondition_ChallengeBGMLevel",
+     "Op": "ECBS_CompareOp::GreaterOrEqual",
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Search/CS_Search_FamTalk_Normal",
+     "export_index": 144,
+     "export_name": "BCS_ChobiCondition_ChallengeBGMLevel_0",
+     "class_name": "BCS_ChobiCondition_ChallengeBGMLevel",
+     "properties": {
+      "Op": "ECBS_CompareOp::GreaterOrEqual"
+     },
+     "value_property_present": false
+    }
+   },
+   {
+    "id": "offline.key_use.CS_Battle_Bottle_Wait_Select.91",
+    "ok": true,
+    "expected": {
+     "class_name": "BCS_ChobiCondition_CurrentPhase",
+     "Op": null,
+     "Value": null
+    },
+    "actual": {
+     "asset_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Bottle_Wait_Select",
+     "export_index": 91,
+     "export_name": "BCS_ChobiCondition_CurrentPhase_0",
+     "class_name": "BCS_ChobiCondition_CurrentPhase",
+     "properties": {},
+     "value_property_present": false
+    }
+   }
+  ],
+  "exe_checks": [
+   {
+    "id": "exe.size_and_sha256",
+    "ok": true,
+    "expected": {
+     "bytes": 151393064,
+     "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    },
+    "actual": {
+     "bytes": 151393064,
+     "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    }
+   },
+   {
+    "id": "exe.ctor.BCS_ChobiCondition_RemainLife",
+    "ok": true,
+    "expected": {
+     "va": "0x144d92740",
+     "pdata_size": 55,
+     "bytes_sha256": "f74490d3a52e177208355516598f659e44b0744f89a8d0cedfc261dd9df887fa",
+     "op_store_offset": 32,
+     "value_store_offset": 42
+    },
+    "actual": {
+     "va": "0x144d92740",
+     "pdata_size": 55,
+     "bytes_sha256": "f74490d3a52e177208355516598f659e44b0744f89a8d0cedfc261dd9df887fa",
+     "op_store_offset": 32,
+     "value_store_offset": 42
+    }
+   },
+   {
+    "id": "exe.ctor.BCS_ChobiCondition_GameLevel",
+    "ok": true,
+    "expected": {
+     "va": "0x144d91930",
+     "pdata_size": 55,
+     "bytes_sha256": "eff3fa446b8cba1f5520b1a2ad2e73a658573fb2ab0b2fce68aad610f053572a",
+     "op_store_offset": 32,
+     "value_store_offset": 42
+    },
+    "actual": {
+     "va": "0x144d91930",
+     "pdata_size": 55,
+     "bytes_sha256": "eff3fa446b8cba1f5520b1a2ad2e73a658573fb2ab0b2fce68aad610f053572a",
+     "op_store_offset": 32,
+     "value_store_offset": 42
+    }
+   },
+   {
+    "id": "exe.ctor.BCS_ChobiCondition_ChallengeBGMLevel",
+    "ok": true,
+    "expected": {
+     "va": "0x144d90a20",
+     "pdata_size": 55,
+     "bytes_sha256": "c2effb7cf287fed7a2116d31f802932826f2190378b861bf7bb3978edeec0e9f",
+     "op_store_offset": 32,
+     "value_store_offset": 42
+    },
+    "actual": {
+     "va": "0x144d90a20",
+     "pdata_size": 55,
+     "bytes_sha256": "c2effb7cf287fed7a2116d31f802932826f2190378b861bf7bb3978edeec0e9f",
+     "op_store_offset": 32,
+     "value_store_offset": 42
+    }
+   },
+   {
+    "id": "exe.ctor.BCS_ChobiCondition_CurrentPhase",
+    "ok": true,
+    "expected": {
+     "va": "0x144d90c90",
+     "pdata_size": 55,
+     "bytes_sha256": "c4825b4f5b162304cc27b4b9ab135982c7f7c9ee9f9fe248f61ef58f3965bfc6",
+     "op_store_offset": 32,
+     "value_store_offset": 42
+    },
+    "actual": {
+     "va": "0x144d90c90",
+     "pdata_size": 55,
+     "bytes_sha256": "c4825b4f5b162304cc27b4b9ab135982c7f7c9ee9f9fe248f61ef58f3965bfc6",
+     "op_store_offset": 32,
+     "value_store_offset": 42
+    }
+   },
+   {
+    "id": "exe.ctor.BCS_ChobiCondition_FamTableLevel",
+    "ok": true,
+    "expected": {
+     "va": "0x144d916e0",
+     "pdata_size": 55,
+     "bytes_sha256": "cec21e526959981e4f0a0a9a9a11a485a78856fe1f10875483a80b805760de9d",
+     "op_store_offset": 32,
+     "value_store_offset": 42
+    },
+    "actual": {
+     "va": "0x144d916e0",
+     "pdata_size": 55,
+     "bytes_sha256": "cec21e526959981e4f0a0a9a9a11a485a78856fe1f10875483a80b805760de9d",
+     "op_store_offset": 32,
+     "value_store_offset": 42
+    }
+   },
+   {
+    "id": "exe.ctor.CBS_Condition_ResultIndex",
+    "ok": true,
+    "expected": {
+     "va": "0x14448f6f0",
+     "pdata_size": 55,
+     "bytes_sha256": "516efecf7582aa9ee3ef9e40d8bc4ad7e82fd32109d71fb99690b15205e78edf",
+     "op_store_offset": 32,
+     "value_store_offset": 42
+    },
+    "actual": {
+     "va": "0x14448f6f0",
+     "pdata_size": 55,
+     "bytes_sha256": "516efecf7582aa9ee3ef9e40d8bc4ad7e82fd32109d71fb99690b15205e78edf",
+     "op_store_offset": 32,
+     "value_store_offset": 42
+    }
+   }
+  ]
+ },
+ "probe_canonical_sha256": "4fc6828c3d9d18619e6ead4e68ff7af77f9abe50a0816fea8645dab7a75aed44"
+}

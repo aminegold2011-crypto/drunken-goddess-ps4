@@ -575,6 +575,11 @@ TEST_CASE("event_conditions.level_and_fam_bridges") {
   CHECK(!er::apply_fam_overkill(state, 60, 50, hooks));
   CHECK(er::apply_fam_overkill(state, 101, 50, hooks));
   CHECK(eval(state, "BCS_ChobiCondition_FamOverkill"));
+  // IsFamOverkill 0x144df273c player gate: a busted player (playerStatus
+  // byte_0x120 != 0) suppresses the predicate even when excess >= margin.
+  CHECK(!er::apply_fam_overkill(state, 60, 50, gscoring::ScoringHooks{}, true));
+  CHECK(!state.battle.fam_overkill);
+  CHECK(!eval(state, "BCS_ChobiCondition_FamOverkill"));
 
   er::apply_fam_alcohol_percent(state, 30, 60, 50);
   CHECK_EQ(state.battle.fam_alcohol_percent, 50);

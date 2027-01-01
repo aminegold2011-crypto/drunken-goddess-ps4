@@ -1,0 +1,11 @@
+event_scripts_decoded sha256=4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c bytes=3447156 assets=126
+BCS_ChobiCondition_RemainLife: total=6 propertyless=2
+BCS_ChobiCondition_GameLevel: total=31 propertyless=2
+BCS_ChobiCondition_ChallengeBGMLevel: total=3 propertyless=1
+BCS_ChobiCondition_CurrentPhase: total=30 propertyless=5
+BCS_ChobiCondition_FamTableLevel: total=14 propertyless=0
+propertyless_total=10
+exe sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 match=True constructors_ok=6/6
+offline_checks=11/11 exe_checks=7/7 probe_canonical_sha256=4fc6828c3d9d18619e6ead4e68ff7af77f9abe50a0816fea8645dab7a75aed44
+wrote reports\evidence\fix12a\agent-11\baseline\condition_default_probe_a11.json bytes=29531 sha256=d2069d3e05b8e9f1bd1f8a3953fae30edb8937057d3b22afdd31a0d7349725f4
+PASS: 11/11 offline checks, 7/7 exe checks

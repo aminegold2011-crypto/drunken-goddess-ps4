@@ -3154,3 +3154,78 @@ DG_TEST(fix12a_result_script_command_order_matches_decoded) {
         DG_CHECK(!rig.presentation->has("show_widget", "WB_CoinFlipResult"));
     }
 }
+
+DG_TEST(fix12a_bust_both_player_busted_suppresses_overkill_bonus) {
+    // Recovered IsFamOverkill 0x144df26b0 / 0x144df273c: playerStatus.byte_0x120
+    // must be 0. On a BustBoth/T27 draw both actors are busted, so the Fam
+    // excess (>= margin 10) must NOT produce overkill_excess, ShowOverkillBonus
+    // or the +5*excess bonus; CalcVictoryCoinReward pays base 2*alcohol_score.
+    {
+        bool observed_player_busted = false;
+        SessionDependencies deps;
+        deps.policies.on_overkill_evaluated = [&](const SessionContext& ctx) {
+            observed_player_busted = ctx.last_player_busted;
+        };
+        Rig rig(std::move(deps));
+        rig.progress->set_coin(0);
+        rig.ctx().active_fam_rule_id = 0;
+        rig.ctx().has_miser_soul = false;
+        rig.ctx().player_intoxication = 8;
+        rig.ctx().player_alcohol_max = 14;
+        rig.ctx().fam_intoxication = 100;
+        rig.ctx().fam_alcohol_max = 6;
+        rig.ctx().player_drink_id = 40;  // 8 + 9 = 17 >= 14 -> player bust
+        rig.ctx().fam_drink_id = 40;     // 100 + 9 = 109 >= 6 -> fam bust
+        rig.enter(StateIndex::Cheer);
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(observed_player_busted);
+        DG_CHECK(ctx.last_player_busted);
+        DG_CHECK(ctx.last_fam_busted);
+        DG_CHECK_EQ(ctx.last_bust_outcome, std::string("BustBoth"));
+        DG_CHECK_EQ(ctx.player_intoxication, 17);
+        DG_CHECK_EQ(ctx.fam_intoxication, 109);
+        DG_CHECK_EQ(ctx.overkill_excess, 0);
+        DG_CHECK_EQ(ctx.battle_alcohol_score, 126);
+        DG_CHECK(trace_has(ctx, "overkill", "Cheer",
+                           "player=17/14 fam=109/6 excess=103 margin=10 "
+                           "overkill=false alcohol_score=126"));
+        DG_CHECK_EQ(top_name(rig), std::string("PlayDrinkToBoard"));
+        DG_CHECK(trace_has(ctx, "victory_coin", "BustBoth",
+                           "base=252 coins=252 resolved=true"));
+        DG_CHECK(trace_has(ctx, "add_coin", "BustBoth",
+                           "amount=252 coin=0->252"));
+        DG_CHECK_EQ(rig.progress->coin(), 252);
+        DG_CHECK(!trace_has(ctx, "script_command", "BustBoth",
+                            "ShowOverkillBonus"));
+        DG_CHECK(!rig.presentation->has("show_widget", "WB_OverkillBonus"));
+        DG_CHECK_EQ(trace_count(ctx, "script_command", "BustBoth", "HideCoinUI"),
+                    1);
+        DG_CHECK(rig.presentation->has("out_coin_ui", "WB_MainGame"));
+        DG_CHECK(trace_has(ctx, "restart_main_game", "BustBoth",
+                           "RestartMainGame 0x144df5ed0"));
+        DG_CHECK(!rig.progress->fam_won());
+    }
+    {
+        // Defense in depth: a caller/test that populates ctx.overkill_excess
+        // while ctx.last_player_busted is true still gets no overkill bonus
+        // because evaluate_session_victory_coin feeds VictoryCoinInput::
+        // player_busted into IsFamOverkill's status gate.
+        Rig rig({}, false);
+        rig.progress->set_coin(5);
+        rig.ctx().active_fam_rule_id = 1;  // MultiplyCostCoin x2
+        rig.ctx().has_miser_soul = false;
+        rig.ctx().last_player_busted = true;
+        rig.ctx().battle_alcohol_score = 120;
+        rig.ctx().overkill_excess = 112;
+        rig.enter(StateIndex::BustBoth);
+        rig.session.pump(rig.machine);
+        rig.step(2);
+        const SessionContext& done = rig.ctx();
+        DG_CHECK(trace_has(done, "victory_coin", "BustBoth",
+                           "base=240 coins=480 resolved=true"));
+        DG_CHECK(trace_has(done, "add_coin", "BustBoth",
+                           "amount=480 coin=5->485"));
+        DG_CHECK_EQ(rig.progress->coin(), 485);
+        DG_CHECK(rig.presentation->has("coin_display", "old=5 new=485"));
+    }
+}
