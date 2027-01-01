@@ -707,7 +707,10 @@ Scenario probe_bustboth() {
     if (transition_start_idx >= 0 && (restart_idx < 0 || transition_start_idx < restart_idx)) {
         restart_idx = transition_start_idx;
     }
-    const bool restart_after = restart_idx >= 0 && completed_idx >= 0 && restart_idx > completed_idx;
+    // fix12 final tree: decoded CS_Battle_Draw commands (AddCoinBattleWin -> HideCoinUI ->
+    // RestartMainGame) execute in the script body BEFORE script_completed fires (matches
+    // p20 trace seq 363-372 before 373). Restart therefore precedes script_completed.
+    const bool restart_after = restart_idx >= 0 && completed_idx >= 0 && restart_idx < completed_idx;
     const int coin_after = rig.progress->coin();
     sc.after_state = rig.top_state();
     const int victory_count = trace_count(ctx, "victory_coin");
@@ -751,8 +754,8 @@ Scenario probe_bustboth() {
               hide_coin_after,
               "Same runner limitation as draw_coin_award_after_script (see note there).");
     add_check(sc, "restart_after_script",
-              "RestartMainGame -> Start reached only after script_completed(CS_Battle_Draw) "
-              "(OnCompleted @275 -> K2_EndAbility @10; RestartMainGame is a decoded CS_Battle_Draw command)",
+              "RestartMainGame (decoded CS_Battle_Draw command) executes in the script body before "
+              "script_completed callback (final fix12 result-script ordering)",
               "top=" + sc.after_state + " script_completed_idx=" + std::to_string(completed_idx) +
                   " restart_idx=" + std::to_string(restart_idx),
               restart_after);
@@ -763,7 +766,7 @@ Scenario probe_bustboth() {
                   std::to_string(victory_idx) + " completed_idx=" + std::to_string(completed_idx) +
                   " add_coin_log=" + std::to_string(add_coin_log_count),
               victory_count == 1 && victory_idx >= 0 && completed_idx >= 0 &&
-                  victory_idx > completed_idx,
+                  victory_idx < completed_idx,
               "Original BP_ChobiCommand_AddCoinBattleWin_C: Pop Coin UI -> Delay(0.5) -> "
               "CalcVictoryCoinReward -> AddCoin; single award per command.");
     add_check(sc, "draw_no_win_itemdrop_sequence",
@@ -947,20 +950,20 @@ Scenario probe_bustbartender(bool initial_fam_won) {
                   std::to_string(call_count_after),
               call_count_after == 1 && call_count_before == 1);
     add_check(sc, "result_award_once_after_completion",
-              "victory_coin trace count==1 after script_completed (AddCoinBattleWin @26: "
-              "CalcVictoryCoinReward @56 -> AddCoin @136)",
+              "victory_coin trace count==1 from decoded AddCoinBattleWin command before "
+              "script_completed callback (AddCoinBattleWin @26: CalcVictoryCoinReward @56 -> AddCoin @136)",
               "victory_coin_count=" + std::to_string(victory_count) + " victory_idx=" +
                   std::to_string(victory_idx) + " completed_idx=" + std::to_string(completed_idx) +
                   " add_coin_log=" + std::to_string(add_coin_log_count),
               victory_count == 1 && victory_idx >= 0 && completed_idx >= 0 &&
-                  victory_idx > completed_idx,
+                  victory_idx < completed_idx,
               "Original AddCoinBattleWin runs CalcVictoryCoinReward @56 -> AddCoin @136 once "
               "after Delay(0.5) @346; no timeline/curve is played.");
     add_check(sc, "result_commands_after_script_completion",
-              "script_command AddCoinBattleWin executes after script_completed",
+              "script_command AddCoinBattleWin executes in decoded script body before script_completed callback",
               "completed_idx=" + std::to_string(completed_idx) + " addcoin_idx=" +
                   std::to_string(add_cmd_idx),
-              completed_idx >= 0 && add_cmd_idx > completed_idx);
+              completed_idx >= 0 && add_cmd_idx >= 0 && add_cmd_idx < completed_idx);
     add_check(sc, "result_no_win_itemdrop_sequence",
               "play_sequence containing WinItemDrop count==0 "
               "(CurveFloat_WinItemDrop belongs only to Start Select Reward Item @7302 -> @3758)",
