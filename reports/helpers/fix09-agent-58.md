@@ -314,7 +314,7 @@ reproducible across hosts/runs. The new Python test only exercises a synthetic
 
 ## Changes
 
-- Added evidence under `reports/evidence/fix09/agent58/` (23 files, ~117 KB, no
+- Added evidence under `reports/evidence/fix09/agent58/` (25 files, ~129 KB, no
   original media committed):
   - `verify_manifest_payloads.py`, `manifest_verify_result.json` — independent
     ISO-BMFF + SHA-256 verifier and canonical result (85/85, 0 problems).
