@@ -1,0 +1,62 @@
+{
+  "probe": "p95 helper a34: p87 integration merge simulation",
+  "candidate": "a900566a502579624460917ada274978ec62195b (origin/agent-2/p95)",
+  "p87": "385fbe40a29e99262612b801a440b06528920ec8 (origin/agent-50/p87)",
+  "merge_base": "c108c543e0efdf735ae3db858076a084a1d36599",
+  "conflicts_forcing_stop": 8,
+  "conflict_paths": [
+    "analysis/gameplay/p87_fam_level_conformance.json (add/add -> took p87)",
+    "tools/gameplay/p87_fam_level_conformance.py (add/add -> took p87)",
+    "analysis/gameplay/r15_full_round_trace.txt (content -> took p87, stale base trace; needs regeneration)",
+    "tests/gameplay/test_p16_agent45_signed_number.py (content -> took p87 comment-only delta)",
+    "analysis/gameplay/p16_agent57_cleanroom_inventory.json (content -> kept HEAD; p87 counts differ)",
+    "docs/gameplay/session_controller.md (4 hunks -> kept HEAD + p87 test-row/trace-row edits)",
+    "src/gameplay/bar_rules.cpp (3 hunks -> kept HEAD + p87 3 deltas: FAM-GAUGE evidence, U12 text, abv_multiplier gauge step)",
+    "tests/gameplay/test_main_game_session_scenario.cpp (3 hunks -> kept HEAD; p87 golden 548/2971ef4ce91368bd conflicts with candidate golden 559/f142f4eacaa64e57; merged actual is 560/be9a6e1aeb039f74)"
+  ],
+  "note": "8 unmerged paths were present after git merge origin/agent-50/p87 into detached a900566a (matching a50 merge guide); all were resolved for the build/test probe only, then the merge was aborted without committing.",
+  "build": {
+    "generator": "Ninja",
+    "compiler": "C:/mingw64/bin/g++.exe (GNU 14.2.0 MinGW-w64)",
+    "build_dir": "C:/dgps4-a34/work/build-merged-p87",
+    "build_type": "Release",
+    "steps": 658,
+    "result": "rc 0"
+  },
+  "ctest": {
+    "total": 198,
+    "passed": 195,
+    "failed": 3,
+    "failed_tests": [
+      {
+        "name": "gameplay.session_controller",
+        "summary": "27/29 tests passed, 10 failed checks",
+        "checks": [
+          "test_main_game_session_scenario.cpp:84/85 first/second.trace.size() expected 559, got 560",
+          "test_main_game_session_scenario.cpp:96 first.trace_hash expected f142f4eacaa64e57, got be9a6e1aeb039f74",
+          "test_main_game_session_scenario.cpp:109 last_line mismatch (trace_text tail)",
+          "test_main_game_session_scenario.cpp:194 other_seed.trace.size() expected 559, got 560",
+          "test_main_game_session_scenario.cpp:197 other_seed.trace_hash expected 9e84f08d4bc2958c, got 59fceb22cffdb6e5",
+          "test_main_game_session_flow.cpp:447/448 top_name expected SelectedGlassBoth, got ChoiseSkillItem; active_state != StateIndex::SelectedGlassBoth",
+          "test_main_game_session_flow.cpp:454 ctx.cheer_safe false",
+          "test_main_game_session_flow.cpp:467 trace_has(cheer_safe) missing"
+        ]
+      },
+      {
+        "name": "dg_ps4_runtime_real_flow_tests",
+        "checks": [
+          "tests/ps4_app/test_runtime_real_flow.cpp:377 round.trace.size() == 559 (got 560)",
+          "summary line: boot=Title boot_writes=2 flow_final=gameplay score=30 pause_opens=1 settings_opens=1 round_hash=be9a6e1aeb039f74 search_result=2 save_loads=1 telemetry_coverage=9/9"
+        ]
+      },
+      {
+        "name": "dg_playthrough_cli",
+        "checks": [
+          "regex expects 'ok=1 records=732 body_records=730 .* final_screen=load'",
+          "actual: ok=1 records=733 body_records=731 final_tick=2674 final_screen=load sha256=47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+        ]
+      }
+    ]
+  },
+  "verdict": "Mechanical merge builds (658/658) but p87 is NOT integration-clean: 3 ctest failures remain (golden refresh + one semantic regression r15_select_glass_bartender_branches where merged FamAlcoholMax=6 + candidate recovered drink resolution yields ChoiseSkillItem instead of SelectedGlassBoth). Owner/integrator must reconcile before p87 can be merged."
+}
