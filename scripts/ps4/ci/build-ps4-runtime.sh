@@ -14,10 +14,13 @@
 #      links libopengnm.a + libSceGnmDriver + libSceVideoOut. The pinned
 #      OpenH264 v2.6.0 Orbis subset is always built/linked with
 #      DG_VIDEO_ENABLE_OPENH264=ON (fix05 production video decode closure).
+#      The pinned FDK-AAC v2.0.3 Orbis subset is likewise built/linked with
+#      DG_VIDEO_ENABLE_AAC=ON (fix05 production movie audio decode closure).
 #   2. readelf checks -> drunken_goddess.elf + readelf-header.txt +
 #      drunken_goddess.imports.txt (DT_NEEDED + undefined imports; asserts the
-#      s12 entry `main`, PS4 service imports, and the real OpenH264 decode
-#      backend closure markers/symbols are present; never a decode stub).
+#      s12 entry `main`, PS4 service imports, and the real OpenH264 video +
+#      FDK-AAC audio decode backend closure markers/symbols are present;
+#      never a decode stub).
 #   3. create-fself -> drunken_goddess.oelf + drunken_goddess.eboot.bin
 #      (fSELF magic 4f 15 3d 1d) with readoelf header capture.
 #   4. Stage eboot.bin + sce_sys/param.sfo + clean-room icon0.png +
@@ -47,6 +50,11 @@
 #                                      provides codec/api/wels/codec_api.h)
 #   OPENH264_ORBIS_LIBRARY             optional prebuilt Orbis libdg_openh264.a
 #                                      (otherwise built via build_openh264.py)
+#   AAC_SRC                            pinned FDK-AAC v2.0.3 source tree
+#                                      (run fetch-aac-ci.sh; required, provides
+#                                      libAACdec/include/aacdecoder_lib.h)
+#   AAC_ORBIS_LIBRARY                  optional prebuilt Orbis libdg_aac.a
+#                                      (otherwise built via build_aac.py)
 #   GLSLANG_VALIDATOR / GLSLANG_ROOT   glslang CLI or install prefix (GNM ON)
 #   PS4_PSBC_WORK / PS4_PSBC_DIST      optional persistent opengnm-psbc caches
 #   PS4_CONTENT_ID / PS4_TITLE_ID / PS4_TITLE / PS4_VERSION
@@ -255,6 +263,42 @@ fi
 [[ -s "$LIBOPENH264" ]] || die "OpenH264 Orbis archive missing: $LIBOPENH264"
 log "OpenH264 Orbis archive ready: $LIBOPENH264 ($(sha256sum "$LIBOPENH264" | awk '{print $1}'))"
 
+# ---------------------------------------------------------------------------
+# FDK-AAC v2.0.3 Orbis AAC-LC decoder (fix05 production build closure)
+# ---------------------------------------------------------------------------
+AAC_SRC="${AAC_SRC:-}"
+AAC_ORBIS_LIBRARY="${AAC_ORBIS_LIBRARY:-}"
+AAC_PS4="$BUILD_ROOT/aac-orbis"
+LIBAAC="$OUT_DIR/libdg_aac_orbis.a"
+if [[ -z "$AAC_SRC" || ! -d "$AAC_SRC" ]]; then
+    die "AAC_SRC must point to the pinned FDK-AAC v2.0.3 source tree (run scripts/ps4/ci/fetch-aac-ci.sh or pass AAC_SRC)"
+fi
+if [[ ! -f "$AAC_SRC/libAACdec/include/aacdecoder_lib.h" ]]; then
+    die "AAC_SRC=$AAC_SRC does not look like an FDK-AAC v2.0.3 checkout (missing libAACdec/include/aacdecoder_lib.h)"
+fi
+if [[ -n "$AAC_ORBIS_LIBRARY" ]]; then
+    [[ -s "$AAC_ORBIS_LIBRARY" ]] || die "AAC_ORBIS_LIBRARY does not exist or is empty: $AAC_ORBIS_LIBRARY"
+    cp "$AAC_ORBIS_LIBRARY" "$LIBAAC"
+    log "using prebuilt FDK-AAC Orbis archive: $AAC_ORBIS_LIBRARY"
+else
+    log "building FDK-AAC v2.0.3 Orbis subset libdg_aac.a (scripts/ps4/ci/build_aac.py)"
+    if ! run_logged "$OUT_DIR/aac-orbis-build.log" \
+        "$PYTHON_BIN" "$REPO_ROOT/scripts/ps4/ci/build_aac.py" \
+        --variant orbis \
+        --src "$(native "$AAC_SRC")" \
+        --out-dir "$(native "$AAC_PS4")" \
+        --toolchain "$TOOLCHAIN_NATIVE" \
+        --cxx "$(native "$CXX_BIN")" \
+        --ar "$(native "$AR_BIN")" \
+        --jobs "$JOBS"; then
+        die "FDK-AAC Orbis library build failed (log: $OUT_DIR/aac-orbis-build.log)"
+    fi
+    cp "$AAC_PS4/libdg_aac.a" "$LIBAAC"
+    cp "$AAC_PS4/aac-orbis-build-info.txt" "$OUT_DIR/aac-orbis-build-info.txt"
+fi
+[[ -s "$LIBAAC" ]] || die "FDK-AAC Orbis archive missing: $LIBAAC"
+log "FDK-AAC Orbis archive ready: $LIBAAC ($(sha256sum "$LIBAAC" | awk '{print $1}'))"
+
 COMPAT_LIBDIR="${PS4_COMPAT_LIBDIR:-}"
 if [[ -z "$COMPAT_LIBDIR" && "$PLATFORM" == linux ]]; then
     default_compat=/opt/pacbrew/ps4/libssl1.1/usr/lib/x86_64-linux-gnu
@@ -304,6 +348,10 @@ set +e
     "-DDG_VIDEO_ENABLE_OPENH264=ON" \
     "-DDG_OPENH264_INCLUDE_DIR=$(native "$OPENH264_SRC/codec/api/wels")" \
     "-DDG_OPENH264_LIBRARY=$(native "$LIBOPENH264")" \
+    "-DDG_VIDEO_ENABLE_AAC=ON" \
+    "-DDG_AAC_INCLUDE_DIR=$(native "$AAC_SRC")" \
+    "-DDG_AAC_LIBRARY=$(native "$LIBAAC")" \
+    "-DPS4_EXTRA_LINK_LIBRARIES=--undefined=aacDecoder_Open;--undefined=_ZN2dg5video10AacDecoderC1Ev" \
     "${GNM_CMAKE_ARGS[@]}" \
     "-DPS4_CLANG=$(native "$CLANG_BIN")" \
     "-DPS4_CLANGXX=$(native "$CXX_BIN")" \
@@ -407,6 +455,38 @@ grep -aq 'OpenH264 WelsCreateDecoder failed rc=' "$elf" \
     printf 'elf_bytes=%s\n' "$(wc -c < "$elf" | tr -d ' \r\n')"
     printf 'elf_sha256=%s\n' "$(sha256sum "$elf" | awk '{print $1}')"
 } > "$OUT_DIR/video-closure.txt"
+
+# fix05: the production runtime ELF must also link the real FDK-AAC-LC movie
+# audio decoder. The DG_VIDEO_ENABLE_AAC=OFF fail-closed stub has no FDK
+# aacDecoder_* symbols and carries the "AAC: decoder is not compiled in this
+# build" diagnostic, so assert the FDK entry points are defined and the stub
+# string is absent. -DPS4_EXTRA_LINK_LIBRARIES=--undefined=aacDecoder_Open
+# makes ld.lld pull the FDK archive member (all seven aacDecoder_* API entry
+# points live in that single object) even before a production
+# MovieAudioPcmSource consumer references AacDecoder in the runtime.
+for aac_sym in aacDecoder_Open aacDecoder_ConfigRaw aacDecoder_Fill aacDecoder_DecodeFrame aacDecoder_Close; do
+    if ! "$READELF_BIN" -sW "$(native "$elf")" | tr -d '\r' \
+        | awk -v sym="$aac_sym" '$7 != "UND" && $8 == sym { found = 1 }
+               END { exit found ? 0 : 1 }'; then
+        die "$elf does not define $aac_sym (libdg_aac was not linked; DG_VIDEO_ENABLE_AAC=ON not active)"
+    fi
+done
+if grep -aq 'AAC: decoder is not compiled in this build' "$elf"; then
+    die "$elf carries the fail-closed AAC decoder stub diagnostic (DG_VIDEO_ENABLE_AAC=OFF)"
+fi
+{
+    printf 'audio_decoder_backend=fdk-aac-v2.0.3-orbis\n'
+    printf 'symbol_aacDecoder_Open=defined\n'
+    printf 'symbol_aacDecoder_ConfigRaw=defined\n'
+    printf 'symbol_aacDecoder_Fill=defined\n'
+    printf 'symbol_aacDecoder_DecodeFrame=defined\n'
+    printf 'symbol_aacDecoder_Close=defined\n'
+    printf 'aac_stub_diagnostic=absent\n'
+    printf 'libdg_aac_orbis_bytes=%s\n' "$(wc -c < "$LIBAAC" | tr -d ' \r\n')"
+    printf 'libdg_aac_orbis_sha256=%s\n' "$(sha256sum "$LIBAAC" | awk '{print $1}')"
+    printf 'elf_bytes=%s\n' "$(wc -c < "$elf" | tr -d ' \r\n')"
+    printf 'elf_sha256=%s\n' "$(sha256sum "$elf" | awk '{print $1}')"
+} > "$OUT_DIR/aac-closure.txt"
 
 oelf_tmp="$BUILD_ROOT/drunken_goddess.oelf"
 eboot_tmp="$BUILD_ROOT/eboot.bin"
@@ -547,6 +627,9 @@ fi
     printf 'libdg_openh264_orbis_bytes=%s\n' "$(size_of "$LIBOPENH264")"
     printf 'libdg_openh264_orbis_sha256=%s\n' "$(sha256sum "$LIBOPENH264" | awk '{print $1}')"
     printf 'video_decoder_backend=ps4-openh264-software-decode\n'
+    printf 'audio_decoder_backend=fdk-aac-v2.0.3-orbis\n'
+    printf 'libdg_aac_orbis_bytes=%s\n' "$(size_of "$LIBAAC")"
+    printf 'libdg_aac_orbis_sha256=%s\n' "$(sha256sum "$LIBAAC" | awk '{print $1}')"
     if [[ "$RENDER_GNM" == ON ]]; then
         printf 'psbc_bytes=%s\n' "$(size_of "$GNM_PSBC_BIN")"
         printf 'psbc_sha256=%s\n' "$(sha256sum "$GNM_PSBC_BIN" | awk '{print $1}')"
@@ -579,7 +662,9 @@ checksum_files=(
     drunken_goddess.imports.txt
     drunken_goddess.pkg-build.txt
     libdg_openh264_orbis.a
+    libdg_aac_orbis.a
     video-closure.txt
+    aac-closure.txt
     build-info.txt
 )
 if [[ "$packaging_status" == "ok" ]]; then
@@ -602,6 +687,12 @@ if [[ -f "$OUT_DIR/openh264-orbis-build-info.txt" ]]; then
 fi
 if [[ -f "$OUT_DIR/openh264-orbis-build.log" ]]; then
     checksum_files+=(openh264-orbis-build.log)
+fi
+if [[ -f "$OUT_DIR/aac-orbis-build-info.txt" ]]; then
+    checksum_files+=(aac-orbis-build-info.txt)
+fi
+if [[ -f "$OUT_DIR/aac-orbis-build.log" ]]; then
+    checksum_files+=(aac-orbis-build.log)
 fi
 if [[ "$RENDER_GNM" == ON ]]; then
     checksum_files+=(shader-manifest.json psbc-build-info.txt opengnm-ps4-build-info.txt)

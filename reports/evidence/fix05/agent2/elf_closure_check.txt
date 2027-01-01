@@ -1,0 +1,4 @@
+C:\dgps4-a2\work\fix05_agent2\out-runtime\drunken_goddess.elf: bytes=10142496 sha256=91a2b60599faafade289b5dde63567eb12b27d7fd584768424f6c9d92be01163 openh264_compiled=compiled_true openh264_create=non_stub_other ffmpeg_compiled=stub_false wels=True/True openh264_ok=True gnm_ok=True
+  strings: ps4-openh264-software-decode=1, OpenH264 decode hook=28, OpenH264 decode hook: video track has zero size=1, WelsCreateDecoder=2, DG_VIDEO_ENABLE_OPENH264=ON=1, DG_VIDEO_ENABLE_OPENH264=OFF=1, OpenH264 v2.6.0 software decode hook=1, composition offsets (B-frame=0, /app0/assets/shaders=1, ps4 gnm device=44, no PS4 decode backend available=2
+  needed: libkernel.so, libScePad.so, libSceAudioOut.so, libSceUserService.so, libSceGnmDriver.so, libSceVideoOut.so
+wrote C:\dgps4-a2\repo\reports\evidence\fix05\agent2\elf_closure.json

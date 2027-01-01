@@ -1,0 +1,30 @@
+json: C:\dgps4-a48\work\fix05-owner\reports\evidence\fix05\agent48\av_parity.json
+[logo_en] presented=973 dropped=0 uploads=973 ticks=2433 audio_updates=2433 wall_updates=0 fallback=0 grains=7603 surface=0:2304@64.0x36.0t0.016,480:2304@64.0x36.0t20.000,972:0@64.0x36.0t40.512
+[logo_jp] presented=973 dropped=0 uploads=973 ticks=2433 audio_updates=2433 wall_updates=0 fallback=0 grains=7603 surface=0:2304@64.0x36.0t0.016,480:2304@64.0x36.0t20.000,972:0@64.0x36.0t40.512
+[logo_sc] presented=973 dropped=0 uploads=973 ticks=2433 audio_updates=2433 wall_updates=0 fallback=0 grains=7603 surface=0:2304@64.0x36.0t0.016,480:2304@64.0x36.0t20.000,972:0@64.0x36.0t40.512
+[movie0] presented=26 dropped=0 uploads=26 ticks=66 audio_updates=66 wall_updates=0 fallback=0 grains=206 surface=0:1834@64.0x29.1t0.016,1:1835@64.0x29.1t0.048,5:1835@64.0x29.1t0.213,12:1822@64.0x29.1t0.512,25:1789@64.0x29.1t1.045
+[cutin] presented=42 dropped=0 uploads=42 ticks=105 audio_updates=0 wall_updates=105 fallback=0 grains=- surface=0:2304@64.0x36.0t0.017,20:2112@64.0x36.0t0.833,41:2304@64.0x36.0t1.717
+[boot_logo_en] presented=973 dropped=0 ticks=2433 audio_updates=2433 mid_frame=480 mid_nonblack=2304 final_nonblack=0
+[pcm boot_logo_en] compared=1946000 max_diff_lsb=3.9995 mean_abs_lsb=0.3309 snr_db=87.09 tail=368 tail_all_zero=1
+[pcm logo_en] compared=1946000 max_diff_lsb=3.9995 mean_abs_lsb=0.3309 snr_db=87.09 tail=368 tail_all_zero=1
+[pcm logo_jp] compared=1946000 max_diff_lsb=3.9995 mean_abs_lsb=0.3309 snr_db=87.09 tail=368 tail_all_zero=1
+[pcm logo_sc] compared=1946000 max_diff_lsb=3.9995 mean_abs_lsb=0.3309 snr_db=87.09 tail=368 tail_all_zero=1
+[pcm movie0] compared=52000 max_diff_lsb=0.0000 mean_abs_lsb=0.0000 snr_db=inf tail=736 tail_all_zero=1
+[frame logo_en f0] psnr_db=60.36 max_abs=3 mean_abs=0.0478 identical=0
+[frame logo_en f480] psnr_db=48.20 max_abs=14 mean_abs=0.7217 identical=0
+[frame logo_en f972] psnr_db=inf max_abs=0 mean_abs=0.0000 identical=1
+[frame logo_jp f0] psnr_db=60.33 max_abs=3 mean_abs=0.0479 identical=0
+[frame logo_jp f480] psnr_db=48.19 max_abs=13 mean_abs=0.7214 identical=0
+[frame logo_jp f972] psnr_db=inf max_abs=0 mean_abs=0.0000 identical=1
+[frame logo_sc f0] psnr_db=60.25 max_abs=3 mean_abs=0.0486 identical=0
+[frame logo_sc f480] psnr_db=48.16 max_abs=14 mean_abs=0.7233 identical=0
+[frame logo_sc f972] psnr_db=inf max_abs=0 mean_abs=0.0000 identical=1
+[frame movie0 f0] psnr_db=47.74 max_abs=3 mean_abs=0.7687 identical=0
+[frame movie0 f1] psnr_db=47.74 max_abs=3 mean_abs=0.7681 identical=0
+[frame movie0 f5] psnr_db=47.64 max_abs=3 mean_abs=0.7810 identical=0
+[frame movie0 f12] psnr_db=47.68 max_abs=3 mean_abs=0.7756 identical=0
+[frame movie0 f25] psnr_db=47.72 max_abs=3 mean_abs=0.7713 identical=0
+[frame cutin f0] psnr_db=47.16 max_abs=2 mean_abs=0.7500 identical=0
+[frame cutin f20] psnr_db=48.50 max_abs=3 mean_abs=0.5710 identical=0
+[frame cutin f41] psnr_db=47.16 max_abs=2 mean_abs=0.7506 identical=0
+checks: 231/231 passed, 0 failed

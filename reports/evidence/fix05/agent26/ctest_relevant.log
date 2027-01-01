@@ -1,0 +1,37 @@
+Test project C:/dgps4-a26/work/build-fix05-a26
+      Start  16: dg_ps4_audio_out_tests
+      Start  17: dg_ps4_audio_runtime_tests
+ 1/16 Test  #16: dg_ps4_audio_out_tests ................   Passed    0.02 sec
+      Start 102: ps4_video_presenter_host
+ 2/16 Test #102: ps4_video_presenter_host ..............   Passed    0.01 sec
+      Start 104: dg_video_tests
+ 3/16 Test  #17: dg_ps4_audio_runtime_tests ............   Passed    0.09 sec
+      Start 105: dg_video_ps4_tests
+ 4/16 Test #104: dg_video_tests ........................   Passed    0.31 sec
+      Start 106: dg_movie_audio_tests
+ 5/16 Test #106: dg_movie_audio_tests ..................   Passed    0.03 sec
+      Start 107: dg_movie_audio_source_tests
+ 6/16 Test #107: dg_movie_audio_source_tests ...........   Passed    3.10 sec
+      Start 108: dg_movie_demuxer_audio_source_tests
+ 7/16 Test #108: dg_movie_demuxer_audio_source_tests ...   Passed    0.76 sec
+      Start 109: dg_movie_audio_runtime_tests
+ 8/16 Test #109: dg_movie_audio_runtime_tests ..........   Passed    0.01 sec
+      Start 111: dg_ps4_video_presentation_tests
+ 9/16 Test #111: dg_ps4_video_presentation_tests .......   Passed    0.03 sec
+      Start 112: dg_movie_audio_playback_tests
+10/16 Test #112: dg_movie_audio_playback_tests .........   Passed    0.32 sec
+      Start 184: dg_ps4_app_tests
+11/16 Test #184: dg_ps4_app_tests ......................   Passed    0.01 sec
+      Start 189: dg_ps4_runtime_engine_tests
+12/16 Test #189: dg_ps4_runtime_engine_tests ...........   Passed    0.80 sec
+      Start 190: dg_ps4_boot_logo_video_tests
+13/16 Test #190: dg_ps4_boot_logo_video_tests ..........   Passed    1.29 sec
+      Start 191: dg_ps4_boot_logo_present_tests
+14/16 Test #191: dg_ps4_boot_logo_present_tests ........   Passed    0.44 sec
+      Start 192: dg_boot_logo_av_integration_tests
+15/16 Test #192: dg_boot_logo_av_integration_tests .....   Passed   49.98 sec
+16/16 Test #105: dg_video_ps4_tests ....................   Passed   75.97 sec
+
+100% tests passed, 0 tests failed out of 16
+
+Total Test time (real) =  76.10 sec

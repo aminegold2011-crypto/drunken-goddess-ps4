@@ -1,0 +1,199 @@
+== symbol table entries (readelf -sW /c/dgps4-a2/work/fix05_agent2/out-runtime/drunken_goddess.elf) ==
+ 11633: 00000000005320b0   495 FUNC    GLOBAL DEFAULT    1 aacDecoder_Open
+ 11634: 00000000004b4470   108 FUNC    GLOBAL DEFAULT    1 _ZN2dg5video10AacDecoderC1Ev
+ 14635: 00000000003d7ea0   576 FUNC    GLOBAL DEFAULT    1 _ZN2dg7runtime13mixMovieAudioEPNS0_18MovieAudioPlaybackEPfm
+ 18284: 00000000003d7530   336 FUNC    GLOBAL DEFAULT    1 _ZN2dg7runtime18MovieAudioPlaybackC2Ev
+ 18285: 00000000003d7680   158 FUNC    GLOBAL DEFAULT    1 _ZN2dg7runtime18MovieAudioPlaybackD2Ev
+ 18286: 00000000003d7720    77 FUNC    GLOBAL DEFAULT    1 _ZN2dg7runtime18MovieAudioPlayback4stopEv
+ 18287: 00000000003d7770   837 FUNC    GLOBAL DEFAULT    1 _ZN2dg7runtime18MovieAudioPlayback7prepareERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPS8_
+ 18288: 00000000003d7ac0   398 FUNC    GLOBAL DEFAULT    1 _ZN2dg7runtime18MovieAudioPlayback5startEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE
+ 18289: 00000000003d7c50   396 FUNC    GLOBAL DEFAULT    1 _ZN2dg7runtime18MovieAudioPlayback4seekEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE
+ 18290: 00000000003d7de0    17 FUNC    GLOBAL DEFAULT    1 _ZN2dg7runtime18MovieAudioPlayback14clearRepaymentEv
+ 18291: 00000000003d7e00   145 FUNC    GLOBAL DEFAULT    1 _ZN2dg7runtime18MovieAudioPlayback11renderFloatEPfm
+ 18306: 00000000003d7530   336 FUNC    GLOBAL DEFAULT    1 _ZN2dg7runtime18MovieAudioPlaybackC1Ev
+ 18307: 00000000003d7680   158 FUNC    GLOBAL DEFAULT    1 _ZN2dg7runtime18MovieAudioPlaybackD1Ev
+ 19574: 00000000004b4470   108 FUNC    GLOBAL DEFAULT    1 _ZN2dg5video10AacDecoderC2Ev
+ 19575: 00000000004b44e0   239 FUNC    GLOBAL DEFAULT    1 _ZN2dg5video10AacDecoderD2Ev
+ 19576: 00000000004b6990   191 FUNC    WEAK   DEFAULT    1 _ZN2dg5video10AacDecoder4ImplD2Ev
+ 19577: 00000000004b45d0   169 FUNC    GLOBAL DEFAULT    1 _ZN2dg5video10AacDecoder5closeEv
+ 19579: 00000000004b46b0   711 FUNC    GLOBAL DEFAULT    1 _ZN2dg5video10AacDecoder4openERKNSt3__16vectorIhNS2_9allocatorIhEEEEPNS2_12basic_stringIcNS2_11char_traitsIcEENS4_IcEEEE
+ 19580: 00000000004b5b90   733 FUNC    WEAK   DEFAULT    1 _ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE
+ 19581: 00000000004b4980  1411 FUNC    GLOBAL DEFAULT    1 _ZN2dg5video10AacDecoder16decodeAccessUnitEPKhjPsj
+ 19582: 00000000004b6460   278 FUNC    WEAK   DEFAULT    1 _ZN2dg5video10AacDecoder4Impl13replayHistoryEPNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
+ 19583: 00000000004b5e70  1083 FUNC    WEAK   DEFAULT    1 _ZN2dg5video10AacDecoder4Impl9tryDecodeEPKhjPsj
+ 19584: 00000000004b62b0   418 FUNC    WEAK   DEFAULT    1 _ZN2dg5video10AacDecoder4Impl15rememberHistoryEPKhj
+ 19586: 00000000004b4f10   100 FUNC    GLOBAL DEFAULT    1 _ZN2dg5video10AacDecoder5flushEPsjjPjPNSt3__112basic_stringIcNS4_11char_traitsIcEENS4_9allocatorIcEEEE
+ 19589: 00000000005325c0   139 FUNC    GLOBAL DEFAULT    1 aacDecoder_Close
+ 19590: 00000000005319d0  1013 FUNC    GLOBAL DEFAULT    1 aacDecoder_SetParam
+ 19591: 0000000000531760   153 FUNC    GLOBAL DEFAULT    1 aacDecoder_ConfigRaw
+ 19593: 0000000000532650   116 FUNC    GLOBAL DEFAULT    1 aacDecoder_Fill
+ 19594: 00000000005326d0  7368 FUNC    GLOBAL DEFAULT    1 aacDecoder_DecodeFrame
+ 19595: 00000000004b44e0   239 FUNC    GLOBAL DEFAULT    1 _ZN2dg5video10AacDecoderD1Ev
+ 19682: 00000000004ccee0     8 FUNC    GLOBAL DEFAULT    1 _ZN2dg5video21ps4FfmpegHookCompiledEv
+ 19683: 00000000004ccf00     8 FUNC    GLOBAL DEFAULT    1 _ZN2dg5video23ps4OpenH264HookCompiledEv
+ 19686: 00000000004ccf10   372 FUNC    GLOBAL DEFAULT    1 _ZN2dg5video27createPs4OpenH264DecodeHookEv
+ 19709: 00000000004e05f0    18 FUNC    GLOBAL DEFAULT    1 WelsDestroyDecoder
+ 19711: 00000000004e05b0    52 FUNC    GLOBAL DEFAULT    1 WelsCreateDecoder
+
+== indirect call xrefs into decode libraries (objdump -d) ==
+  4b4508:	e8 b3 e0 07 00       	call   5325c0 <aacDecoder_Close>
+  4b45f5:	e8 c6 df 07 00       	call   5325c0 <aacDecoder_Close>
+  4b46e2:	e8 d9 de 07 00       	call   5325c0 <aacDecoder_Close>
+  4b5bb2:	e8 09 ca 07 00       	call   5325c0 <aacDecoder_Close>
+  4b5bd9:	e8 d2 c4 07 00       	call   5320b0 <aacDecoder_Open>
+  4b5bf4:	e8 d7 bd 07 00       	call   5319d0 <aacDecoder_SetParam>
+  4b5c06:	e8 b5 c9 07 00       	call   5325c0 <aacDecoder_Close>
+  4b5cdd:	e8 7e ba 07 00       	call   531760 <aacDecoder_ConfigRaw>
+  4b5cf3:	e8 c8 c8 07 00       	call   5325c0 <aacDecoder_Close>
+  4b5ecb:	e8 80 c7 07 00       	call   532650 <aacDecoder_Fill>
+  4b5f8c:	e8 3f c7 07 00       	call   5326d0 <aacDecoder_DecodeFrame>
+  4b6511:	e8 3a c1 07 00       	call   532650 <aacDecoder_Fill>
+  4b6521:	e8 aa c1 07 00       	call   5326d0 <aacDecoder_DecodeFrame>
+  4cfb93:	e8 58 0a 01 00       	call   4e05f0 <WelsDestroyDecoder>
+  4cfd8e:	e8 5d 08 01 00       	call   4e05f0 <WelsDestroyDecoder>
+  4cfdaa:	e8 01 08 01 00       	call   4e05b0 <WelsCreateDecoder>
+  4cfe8d:	e8 5e 07 01 00       	call   4e05f0 <WelsDestroyDecoder>
+  5321eb:	e8 d0 03 00 00       	call   5325c0 <aacDecoder_Close>
+
+== OpenH264 hook compiled + factory disassembly (non-stub) ==
+
+C:/dgps4-a2/work/fix05_agent2/out-runtime/drunken_goddess.elf:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000004ccf00 <_ZN2dg5video23ps4OpenH264HookCompiledEv>:
+  4ccf00:	55                   	push   %rbp
+  4ccf01:	48 89 e5             	mov    %rsp,%rbp
+  4ccf04:	b0 01                	mov    $0x1,%al
+  4ccf06:	5d                   	pop    %rbp
+  4ccf07:	c3                   	ret
+  4ccf08:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+  4ccf0f:	00 
+
+00000000004ccf10 <_ZN2dg5video27createPs4OpenH264DecodeHookEv>:
+  4ccf10:	55                   	push   %rbp
+  4ccf11:	48 89 e5             	mov    %rsp,%rbp
+  4ccf14:	41 56                	push   %r14
+  4ccf16:	53                   	push   %rbx
+  4ccf17:	48 89 fb             	mov    %rdi,%rbx
+  4ccf1a:	bf 70 02 00 00       	mov    $0x270,%edi
+  4ccf1f:	e8 5c 71 b7 ff       	call   44080 <_Znwm>
+  4ccf24:	49 89 c6             	mov    %rax,%r14
+  4ccf27:	48 8d 78 20          	lea    0x20(%rax),%rdi
+  4ccf2b:	ba f0 01 00 00       	mov    $0x1f0,%edx
+  4ccf30:	31 f6                	xor    %esi,%esi
+  4ccf32:	e8 f9 e4 b3 ff       	call   b430 <memset>
+  4ccf37:	48 8d 05 32 71 2d 00 	lea    0x2d7132(%rip),%rax        # 7a4070 <_ZTVN2dg5video12_GLOBAL__N_118OpenH264DecodeHookE+0x10>
+  4ccf3e:	49 89 06             	mov    %rax,(%r14)
+  4ccf41:	0f 57 c0             	xorps  %xmm0,%xmm0
+  4ccf44:	41 0f 11 46 48       	movups %xmm0,0x48(%r14)
+  4ccf49:	41 0f 11 46 58       	movups %xmm0,0x58(%r14)
+  4ccf4e:	41 0f 11 46 68       	movups %xmm0,0x68(%r14)
+  4ccf53:	41 0f 11 46 78       	movups %xmm0,0x78(%r14)
+  4ccf58:	41 0f 11 86 88 00 00 	movups %xmm0,0x88(%r14)
+  4ccf5f:	00 
+  4ccf60:	41 0f 11 86 98 00 00 	movups %xmm0,0x98(%r14)
+  4ccf67:	00 
+  4ccf68:	41 0f 11 46 08       	movups %xmm0,0x8(%r14)
+  4ccf6d:	41 0f 11 46 11       	movups %xmm0,0x11(%r14)
+  4ccf72:	41 0f 11 46 28       	movups %xmm0,0x28(%r14)
+  4ccf77:	41 0f 11 46 31       	movups %xmm0,0x31(%r14)
+  4ccf7c:	41 c6 86 a8 00 00 00 	movb   $0x4,0xa8(%r14)
+  4ccf83:	04 
+  4ccf84:	41 0f 11 86 f0 00 00 	movups %xmm0,0xf0(%r14)
+  4ccf8b:	00 
+  4ccf8c:	41 0f 11 86 00 01 00 	movups %xmm0,0x100(%r14)
+  4ccf93:	00 
+  4ccf94:	41 0f 11 86 10 01 00 	movups %xmm0,0x110(%r14)
+  4ccf9b:	00 
+  4ccf9c:	41 0f 11 86 20 01 00 	movups %xmm0,0x120(%r14)
+  4ccfa3:	00 
+  4ccfa4:	41 0f 11 86 29 01 00 	movups %xmm0,0x129(%r14)
+  4ccfab:	00 
+  4ccfac:	41 0f 11 86 b0 00 00 	movups %xmm0,0xb0(%r14)
+  4ccfb3:	00 
+  4ccfb4:	41 0f 11 86 c0 00 00 	movups %xmm0,0xc0(%r14)
+  4ccfbb:	00 
+  4ccfbc:	41 0f 11 86 d0 00 00 	movups %xmm0,0xd0(%r14)
+  4ccfc3:	00 
+  4ccfc4:	41 0f 11 86 d9 00 00 	movups %xmm0,0xd9(%r14)
+  4ccfcb:	00 
+  4ccfcc:	41 0f 11 86 a0 01 00 	movups %xmm0,0x1a0(%r14)
+  4ccfd3:	00 
+  4ccfd4:	41 0f 11 86 90 01 00 	movups %xmm0,0x190(%r14)
+  4ccfdb:	00 
+  4ccfdc:	41 0f 11 86 80 01 00 	movups %xmm0,0x180(%r14)
+  4ccfe3:	00 
+  4ccfe4:	41 0f 11 86 70 01 00 	movups %xmm0,0x170(%r14)
+  4ccfeb:	00 
+  4ccfec:	41 0f 11 86 60 01 00 	movups %xmm0,0x160(%r14)
+  4ccff3:	00 
+  4ccff4:	41 0f 11 86 50 01 00 	movups %xmm0,0x150(%r14)
+  4ccffb:	00 
+
+== OpenH264DecodeHook::resetDecoder call into WelsCreateDecoder ==
+
+C:/dgps4-a2/work/fix05_agent2/out-runtime/drunken_goddess.elf:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000004cfd60 <_ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook12resetDecoderEPNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE>:
+  4cfd60:	55                   	push   %rbp
+  4cfd61:	48 89 e5             	mov    %rsp,%rbp
+  4cfd64:	41 57                	push   %r15
+  4cfd66:	41 56                	push   %r14
+  4cfd68:	41 54                	push   %r12
+  4cfd6a:	53                   	push   %rbx
+  4cfd6b:	48 83 ec 70          	sub    $0x70,%rsp
+  4cfd6f:	48 89 f3             	mov    %rsi,%rbx
+  4cfd72:	49 89 ff             	mov    %rdi,%r15
+  4cfd75:	48 8b bf e8 01 00 00 	mov    0x1e8(%rdi),%rdi
+  4cfd7c:	48 85 ff             	test   %rdi,%rdi
+  4cfd7f:	74 1d                	je     4cfd9e <_ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook12resetDecoderEPNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE+0x3e>
+  4cfd81:	48 8b 07             	mov    (%rdi),%rax
+  4cfd84:	ff 50 08             	call   *0x8(%rax)
+  4cfd87:	49 8b bf e8 01 00 00 	mov    0x1e8(%r15),%rdi
+  4cfd8e:	e8 5d 08 01 00       	call   4e05f0 <WelsDestroyDecoder>
+  4cfd93:	49 c7 87 e8 01 00 00 	movq   $0x0,0x1e8(%r15)
+  4cfd9a:	00 00 00 00 
+  4cfd9e:	48 c7 45 b8 00 00 00 	movq   $0x0,-0x48(%rbp)
+  4cfda5:	00 
+  4cfda6:	48 8d 7d b8          	lea    -0x48(%rbp),%rdi
+  4cfdaa:	e8 01 08 01 00       	call   4e05b0 <WelsCreateDecoder>
+  4cfdaf:	48 85 c0             	test   %rax,%rax
+  4cfdb2:	0f 95 c1             	setne  %cl
+  4cfdb5:	48 8b 7d b8          	mov    -0x48(%rbp),%rdi
+  4cfdb9:	48 85 ff             	test   %rdi,%rdi
+  4cfdbc:	0f 94 c2             	sete   %dl
+  4cfdbf:	08 ca                	or     %cl,%dl
+  4cfdc1:	80 fa 01             	cmp    $0x1,%dl
+  4cfdc4:	0f                   	.byte 0xf
+  4cfdc5:	85                   	.byte 0x85
+  4cfdc6:	84 00                	test   %al,(%rax)
+	...
+
+== ps4FfmpegHookCompiled / createPs4FfmpegDecodeHook (expected stub OFF) ==
+
+C:/dgps4-a2/work/fix05_agent2/out-runtime/drunken_goddess.elf:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000004ccee0 <_ZN2dg5video21ps4FfmpegHookCompiledEv>:
+  4ccee0:	55                   	push   %rbp
+  4ccee1:	48 89 e5             	mov    %rsp,%rbp
+  4ccee4:	31 c0                	xor    %eax,%eax
+  4ccee6:	5d                   	pop    %rbp
+  4ccee7:	c3                   	ret
+  4ccee8:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+  4cceef:	00 
+
+00000000004ccef0 <_ZN2dg5video25createPs4FfmpegDecodeHookEv>:
+  4ccef0:	55                   	push   %rbp
+  4ccef1:	48 89 e5             	mov    %rsp,%rbp
+  4ccef4:	48 89 f8             	mov    %rdi,%rax
+  4ccef7:	48 c7 07 00 00 00 00 	movq   $0x0,(%rdi)
+  4ccefe:	5d                   	pop    %rbp
+  4cceff:	c3                   	ret

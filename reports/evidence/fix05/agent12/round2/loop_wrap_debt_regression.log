@@ -1,0 +1,5 @@
+fix05 agent-12 loop-wrap A/V parity regression (clock+feeder real units): rate=48000 grain=256 duration_frames=47872 audio_frames=45472 tail_deficit=2400 frames (50.0 ms)
+OLD start(0.0)+keepDebt: wrap_hw=48384 eps_frames=512 debt_at_wrap=2912 local=0.010667s | lap2 grains=150 err_frames[min=-512 max=1872 final=1872] (-10.67..39.00 ms) debt_after=512 ramp_ok=1
+NEW start(local)+clearDebt: wrap_hw=48384 eps_frames=512 debt_at_wrap=2912 local=0.010667s | lap2 grains=150 err_frames[min=0 max=0 final=0] (0.00..0.00 ms) debt_after=0 ramp_ok=1
+clearDebt primitive: debt_after_underrun=256 repay_before=16 debt_after_clear=0 repay_after_clear=0 hw_delta=512 t_delta=0.010666667s available=1 playing=1 -> PASS
+RESULT: new_aligned=1 old_broken=1 clearDebt_primitive=1 timeline_monotonic=1 -> PASS

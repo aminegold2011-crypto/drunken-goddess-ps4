@@ -240,6 +240,32 @@ SHA-256 `bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a`.
   adds the pinned OpenH264 fetch step to the `ps4-runtime` and
   `ps4-full-package` jobs, and `validate-workflow.py` rejects any regression
   that drops the fetch step, flags, or closure checks.
+- fix05 movie-audio closure: the pinned FDK-AAC v2.0.3 source is fetched and
+  SHA-256 verified by `scripts/ps4/ci/fetch-aac-ci.sh` (env `AAC_VERSION`,
+  `AAC_SHA256`, `AAC_URL`, `AAC_SRC`), and `scripts/ps4/ci/build_aac.py
+  --variant orbis` builds the 100-source decoder subset `libdg_aac.a`
+  (`scripts/ps4/ci/build-aac.sh` for host). All seven `aacDecoder_*` API entry
+  points live in one archive member (`libAACdec__src__aacdecoder_lib.cpp.o`).
+  `build-ps4-runtime.sh` and `build-ps4-full-package.sh` require `AAC_SRC`,
+  build/reuse the Orbis archive (`AAC_ORBIS_LIBRARY` optional), configure CMake
+  with `DG_VIDEO_ENABLE_AAC=ON` plus `DG_AAC_INCLUDE_DIR` (FDK source root) and
+  `DG_AAC_LIBRARY` (`libdg_aac.a`), and pass
+  `PS4_EXTRA_LINK_LIBRARIES=--undefined=aacDecoder_Open;--undefined=_ZN2dg5video10AacDecoderC1Ev`
+  so `ld.lld` (invoked directly as `CMAKE_LINKER`, so raw `--undefined=` flags,
+  not `-Wl,-u`) pulls both the `AacDecoder` wrapper object and the FDK archive
+  member even before a production `MovieAudioPcmSource` references
+  `AacDecoder`. `write_reproduce.py`/`reproduce.sh` record and re-export
+  `OPENH264_SRC` and `AAC_SRC` so a replayed build keeps the closure. Both
+  builders fail closed unless the ELF defines
+  `aacDecoder_Open`/`ConfigRaw`/`Fill`/`DecodeFrame`/`Close` and does not carry
+  the `DG_VIDEO_ENABLE_AAC=OFF` stub diagnostic `AAC: decoder is not compiled in
+  this build` (built or supplied ELF; prebuilt-eboot-only packages record
+  `audio_decoder_backend=not-checked-prebuilt-eboot`). Evidence:
+  `aac-closure.txt`, `build-info.txt` (`audio_decoder_backend=fdk-aac-v2.0.3-orbis`,
+  `libdg_aac_orbis_{bytes,sha256}`). `.github/workflows/build-ps4.yml` pins
+  `AAC_*` and runs `fetch-aac-ci.sh` in the `ps4-runtime` and
+  `ps4-full-package` jobs; `validate-workflow.py` rejects any regression that
+  drops the pins, fetch step, flags, or closure checks.
 - `dg_ps4_video_smoke` options (real-movie mode): `--movie PATH`,
   `--format yuv420p|nv12|rgba8`, `--loop/--no-loop`, `--frames N`,
   `--seek-tick T --seek-seconds S`, `--pause-tick T --pause-ticks N`,

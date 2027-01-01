@@ -112,6 +112,13 @@ env:
   OPENH264_SHA256: "7a060916a9fcb63ba51d83a4f2388660c0b58797be547c4fa5c52e8d65660a85"
   OPENH264_URL: "https://github.com/cisco/openh264/archive/652bdb7719f30b52b08e506645a7322ff1b2cc6f.tar.gz"
   OPENH264_SRC: "/opt/pacbrew/ps4/openh264-2.6.0"
+  # Pinned FDK-AAC v2.0.3 source for the Orbis AAC-LC decoder subset linked
+  # into the drunken_goddess runtime/full-package ELFs (fix05 movie audio;
+  # archive sha256 verified by fetch-aac-ci.sh).
+  AAC_VERSION: "v2.0.3"
+  AAC_SHA256: "e25671cd96b10bad896aa42ab91a695a9e573395262baed4e4a2ff178d6a3a78"
+  AAC_URL: "https://github.com/mstorsjo/fdk-aac/archive/refs/tags/v2.0.3.tar.gz"
+  AAC_SRC: "/opt/pacbrew/ps4/fdk-aac-2.0.3"
   PS4_OUT_DIR: "${{ github.workspace }}/artifacts"
 
 jobs:
@@ -298,6 +305,9 @@ jobs:
 
       - name: Fetch pinned OpenH264 v2.6.0 source for the Orbis video decoder
         run: bash scripts/ps4/ci/fetch-openh264-ci.sh
+
+      - name: Fetch pinned FDK-AAC v2.0.3 source for the Orbis AAC-LC decoder
+        run: bash scripts/ps4/ci/fetch-aac-ci.sh
 
       - name: Build drunken_goddess runtime ELF/OELF/eboot and fake PKG
         id: runtime
@@ -684,6 +694,9 @@ jobs:
 
       - name: Fetch pinned OpenH264 v2.6.0 source for the Orbis video decoder
         run: bash scripts/ps4/ci/fetch-openh264-ci.sh
+
+      - name: Fetch pinned FDK-AAC v2.0.3 source for the Orbis AAC-LC decoder
+        run: bash scripts/ps4/ci/fetch-aac-ci.sh
 
       - name: Build and validate full PS4 package (app + asset bundle + fake PKG)
         id: package
