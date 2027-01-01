@@ -192,11 +192,11 @@ int main() {
   CHECK_EQ(status.gameplay_trace_hash.size(), std::size_t(16));
   // fix12 F8 + F2 (agent-25) + W1 (agent-51/57): launch_gameplay ran the 56
   // session scripts through StoryScriptRunner over the loaded decoded story
-  // bundle (126 scripts). T26 now runs a single async CS_Battle_Win
-  // (fam_won=false) instead of the old CS_EVENT_010_00 + CS_Battle_Win pair
-  // (57 -> 56), the F1/F2 result flow produces the 577-entry trace
-  // a6ce4727d645f155, and the par03 LP residual (agent-48) reset row lp=0
-  // refreshes it to a6ce4727d645f155.
+  // bundle (126 scripts). T26 now runs a single async script selected by
+  // MarkFamWon (0x144e0d530): newly won true -> CS_EVENT_010_00 (default
+  // fresh scenario), repeat win false -> CS_Battle_Win (57 -> 56 scripts),
+  // the F1/F2 result flow + F5/F7 lifecycle + par03 LP residual reset row
+  // lp=0 produce the 597-entry / 153-tick trace a6ce4727d645f155.
   CHECK_STR(status.gameplay_trace_hash, std::string("a6ce4727d645f155"));
   CHECK_EQ(status.gameplay_script_executions, 56);
   // fix12 helper agent-49 round 2: the default StoryScriptRunner condition

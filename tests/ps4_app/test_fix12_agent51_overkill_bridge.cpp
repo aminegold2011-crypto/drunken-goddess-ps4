@@ -232,12 +232,12 @@ int main() {
   // B. run_full_round_scenario with a decoded StoryScriptRunner: the scenario
   //    bridge mirrors the original live-subsystem condition read, so turn 4
   //    (the single overkill Cheer) drives the Then branches. Session trace is
-  //    refreshed by fix12 F2 (agent-25): 577 entries / a6ce4727d645f155, 56
-  //    scripts; par03 LP residual (agent-48) reset row lp=0 -> a6ce4727d645f155.
-  //    F2 turns T26 into a single async script selected by the
-  //    pre-existing fam_won flag: this scenario (fam_won=false) dispatches
-  //    CS_Battle_Win only, so CS_EVENT_010_00 is no longer part of it (its
-  //    overkill Then branch is still asserted in section A and in the
+  //    refreshed by fix12 F2 (agent-25) + par03 LP residual (agent-48): 597
+  //    entries / 153 ticks / a6ce4727d645f155, 56 scripts, reset row lp=0.
+  //    F2 turns T26 into a single async script selected by the MarkFamWon
+  //    (0x144e0d530) result: this fresh scenario (fam_won=false -> 0->1 true)
+  //    dispatches CS_EVENT_010_00 only; CS_Battle_Win is selected only on a
+  //    repeat win (its overkill Then branch is still asserted in section A and in the
   //    fam-already-won session test). W1 drives CS_Battle_Win's overkill Then
   //    branches (+5 decoded commands vs F2's 1032 -> 1037).
   // -----------------------------------------------------------------------
