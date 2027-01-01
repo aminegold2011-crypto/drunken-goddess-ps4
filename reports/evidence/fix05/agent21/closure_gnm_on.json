@@ -1,0 +1,157 @@
+{
+ "schema": "dgps4.fix05.agent12.elf-decode-closure/1",
+ "tool": "tools/ps4/fix05/agent12/check_elf_decode_closure.py",
+ "tool_sha256": "4fe8c1693d4440cb253027475a60e34d64e8aa0d822b87f524fdf51fbf8ce87a",
+ "elfs": [
+  {
+   "path": "orbis-integ-gnm\\bin\\drunken_goddess",
+   "bytes": 10142496,
+   "sha256": "30c7db2327fbcc4ffa92e3106716377b38f67f3743deb10507a17526b3117456",
+   "machine_hex": "0x3e",
+   "symbol_table_used": "symtab",
+   "sections": {
+    ".text": {
+     "type": 1,
+     "addr": "0x0",
+     "size": 6118158
+    },
+    ".dynsym": {
+     "type": 11,
+     "addr": "0x5d64f0",
+     "size": 7032
+    },
+    ".dynstr": {
+     "type": 3,
+     "addr": "0x5d8d44",
+     "size": 6460
+    },
+    ".rodata": {
+     "type": 1,
+     "addr": "0x615450",
+     "size": 683288
+    },
+    ".dynamic": {
+     "type": 6,
+     "addr": "0x7a5638",
+     "size": 432
+    },
+    ".symtab": {
+     "type": 2,
+     "addr": "0x0",
+     "size": 513096
+    },
+    ".strtab": {
+     "type": 3,
+     "addr": "0x0",
+     "size": 1416828
+    }
+   },
+   "symbols": {
+    "_ZN2dg5video23ps4OpenH264HookCompiledEv": {
+     "name": "_ZN2dg5video23ps4OpenH264HookCompiledEv",
+     "value": "0x4ccfb0",
+     "size": 8,
+     "bind": 1,
+     "kind": 2,
+     "table": ".symtab",
+     "code_hex_prefix": "554889e5b0015dc3"
+    },
+    "_ZN2dg5video27createPs4OpenH264DecodeHookEv": {
+     "name": "_ZN2dg5video27createPs4OpenH264DecodeHookEv",
+     "value": "0x4ccfc0",
+     "size": 372,
+     "bind": 1,
+     "kind": 2,
+     "table": ".symtab",
+     "code_hex_prefix": "554889e54156534889fbbf70020000e8ac70b7ff4989c6488d7820baf0010000"
+    },
+    "_ZN2dg5video21ps4FfmpegHookCompiledEv": {
+     "name": "_ZN2dg5video21ps4FfmpegHookCompiledEv",
+     "value": "0x4ccf90",
+     "size": 8,
+     "bind": 1,
+     "kind": 2,
+     "table": ".symtab",
+     "code_hex_prefix": "554889e531c05dc3"
+    },
+    "_ZN2dg5video25createPs4FfmpegDecodeHookEv": {
+     "name": "_ZN2dg5video25createPs4FfmpegDecodeHookEv",
+     "value": "0x4ccfa0",
+     "size": 16,
+     "bind": 1,
+     "kind": 2,
+     "table": ".symtab",
+     "code_hex_prefix": "554889e54889f848c707000000005dc3"
+    },
+    "WelsCreateDecoder": {
+     "name": "WelsCreateDecoder",
+     "value": "0x4e0660",
+     "size": 52,
+     "bind": 1,
+     "kind": 2,
+     "table": ".symtab",
+     "code_hex_prefix": "4885ff7429554889e54156534889fbbf48190000e8073ab6ff4989c64889c7e8"
+    },
+    "WelsDestroyDecoder": {
+     "name": "WelsDestroyDecoder",
+     "value": "0x4e06a0",
+     "size": 18,
+     "bind": 1,
+     "kind": 2,
+     "table": ".symtab",
+     "code_hex_prefix": "554889e54885ff7407488b075dff60585dc3"
+    }
+   },
+   "hooks": {
+    "ps4OpenH264HookCompiled": {
+     "present": true,
+     "returns_true": true,
+     "classification": "compiled_true"
+    },
+    "createPs4OpenH264DecodeHook": {
+     "present": true,
+     "is_stub": false,
+     "classification": "non_stub_other",
+     "bytes_prefix_hex": "554889e54156534889fbbf70020000e8ac70b7ff4989c6488d7820baf001000031f6e849e4b3ff488d0582702d004989"
+    },
+    "ps4FfmpegHookCompiled": {
+     "present": true,
+     "returns_true": false,
+     "classification": "stub_false"
+    },
+    "createPs4FfmpegDecodeHook": {
+     "present": true,
+     "is_stub": true,
+     "classification": "stub_null_writer"
+    }
+   },
+   "wels_symbols_present": {
+    "WelsCreateDecoder": true,
+    "WelsDestroyDecoder": true
+   },
+   "strings": {
+    "ps4-openh264-software-decode": 1,
+    "OpenH264 decode hook": 28,
+    "OpenH264 decode hook: video track has zero size": 1,
+    "WelsCreateDecoder": 2,
+    "DG_VIDEO_ENABLE_OPENH264=ON": 1,
+    "DG_VIDEO_ENABLE_OPENH264=OFF": 1,
+    "OpenH264 v2.6.0 software decode hook": 1,
+    "composition offsets (B-frame": 0,
+    "/app0/assets/shaders": 1,
+    "ps4 gnm device": 44,
+    "no PS4 decode backend available": 2
+   },
+   "needed": [
+    "libkernel.so",
+    "libScePad.so",
+    "libSceAudioOut.so",
+    "libSceUserService.so",
+    "libSceGnmDriver.so",
+    "libSceVideoOut.so"
+   ],
+   "require_openh264_ok": true,
+   "require_gnm_ok": true
+  }
+ ]
+}

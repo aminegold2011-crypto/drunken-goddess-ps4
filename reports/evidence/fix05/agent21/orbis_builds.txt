@@ -1,0 +1,99 @@
+# fix05 agent-21 — independent Orbis cross-build verification of the integrated fix05 stack
+
+Date: 2027-01-01 (agent-21 RDP, C:\dgps4-a21)
+Tree: scratch integration worktree C:\dgps4-a21\work\integ, branch agent-21/fix05-integ
+Base commits:
+  58eb89f8  owner fix05: AAC wrapper fixes + Mp4MovieAudioPcmSource adapter and tests
+  d78ed761  agent-33 helper: boot logo through shared VideoService (a33)
+  a676018f  agent-43 helper: production movie audio path (a43)
+Integration commits:
+  a6703a260f869a0fa9748f1d0541ba4daf010a32 = 58eb89f8 + d78ed761 (a33 conflict add/add resolved --theirs; byte-identical a13 changes verified)
+  3da2e1d44db31300771f8e1d1312875f1c4493ae = merge of a6703a26 + a676018f (a43)
+    - src/video/mp4_movie_audio_source.{h,cpp}: a43 path-owning production source (owner adapter API superseded)
+    - src/video/aac_decoder.{h,cpp}: owner 58eb89f8 kept (already implements a42 D1-D4/M1 fixes; differs from a43 only in these two files)
+    - CMakeLists.txt / tests/video/CMakeLists.txt / tests/runtime/CMakeLists.txt: a43 targets (dg_movie_audio_source_tests, dg_movie_audio_playback_tests)
+    - ps4_app/{ps4_entry.cpp,ps4_runtime_ports.{h,cpp},runtime_engine.{h,cpp},boot_logo_video_backend.{h,cpp}}: a33 boot-logo/shared-VideoService changes combined with a43 audio callback wiring
+  diff 58eb89f8..3da2e1d4: 38 files changed, 6059 insertions(+), 305 deletions(-)
+
+## Prerequisites (independently reproduced on agent-21)
+
+OpenOrbis toolchain v0.5.4 extracted at C:\dgps4-a21\work\tc\OpenOrbis\PS4Toolchain
+  toolchain-llvm-18.tar.gz sha256 3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526 (matches a50 PAN_PIN_MATCH)
+  compiler: C:\Program Files\LLVM\bin\clang++.exe (Clang 20.1.8), ld.lld, llvm-ar, llvm-nm, llvm-objdump
+
+Orbis static libs built locally with scripts/ps4/ci/build_openh264.py / build_aac.py (LLVM clang++):
+  work\orbis_oh264\libdg_openh264.a  680894 B  sha256 b6b52ad12010a8a990d556f65f7deb0d43bc0079bab174b837043ed80328aba6  (matches a12/a50 pin)
+  work\orbis_aac\libdg_aac.a        1384316 B  sha256 20f965bc21d2f112f14832082a7f7b5316c133f6466d516460688bc393a712e1  (matches a50 build-info)
+  work\gnm_deps\libopengnm.a         440932 B  sha256 fd82adff011490d6e279b05736dfbb92153c6a0fec82696b27ff31716f5f749f  (copied from agent-12 psbc-work/opengnm build; headers from gnm_deps/opengnm_include)
+
+## Build A — Orbis, DG_RENDER_PS4_GNM=OFF (work/orbis-integ-build)
+
+cmake -S integ -B orbis-integ-build -G Ninja \
+  -DCMAKE_TOOLCHAIN_FILE=.../cmake/toolchains/ps4.cmake -DPS4_TOOLCHAIN=C:/dgps4-a21/work/tc/OpenOrbis/PS4Toolchain \
+  -DCMAKE_BUILD_TYPE=Release -DDG_BUILD_TESTS=OFF -DDG_RENDER_PS4_GNM=OFF \
+  -DDG_VIDEO_ENABLE_OPENH264=ON -DDG_OPENH264_INCLUDE_DIR=.../openh264-652bdb77.../codec/api/wels -DDG_OPENH264_LIBRARY=.../orbis_oh264/libdg_openh264.a \
+  -DDG_VIDEO_ENABLE_AAC=ON -DDG_AAC_INCLUDE_DIR=.../fdk-aac-2.0.3/libAACdec/include -DDG_AAC_LIBRARY=.../orbis_aac/libdg_aac.a \
+  -DPS4_CLANG=.../clang.exe -DPS4_CLANGXX=.../clang++.exe -DPS4_LD=.../ld.lld.exe -DPS4_AR=.../llvm-ar.exe
+cmake --build orbis-integ-build --target drunken_goddess --parallel 8   -> 248/248 steps, link OK (no errors)
+
+ELF: orbis-integ-build\bin\drunken_goddess  9849264 B  sha256 1a716930dbeb4256b28668e8899b1cfc8a880da951b5b5eb42aa50d2173ff8e2
+check_elf_decode_closure.py: openh264_compiled=compiled_true openh264_create=non_stub_other ffmpeg_compiled=stub_false wels=True/True openh264_ok=True gnm_ok=False
+needed: libkernel.so, libScePad.so, libSceAudioOut.so, libSceUserService.so, libSceVideoOut.so, libSceGnmDriver.so
+gnm strings: /app0/assets/shaders=0, ps4 gnm device=0, OpenH264 decode hook=28, ps4-openh264-software-decode=1
+
+IMPORTANT FINDING (real dead-code elimination in GNM=OFF builds):
+  src/ps4_app/ps4_runtime_ports.cpp:51-55 sets constexpr bool kGnmCompiledIn = false when DG_PS4_GNM=0;
+  prepareTitle() line 293 does `if (!kGnmCompiledIn) { ...return false; }`. At -O3 clang constant-folds
+  the rest of prepareTitle (audio open, input, VideoService + movieAudioEnabled, shared logo/movie API)
+  as unreachable. Evidence:
+    ps4_runtime_ports.cpp.obj = 60768 B, .text 0x3e1e B; prepareTitle in ELF at 0xdb570 (only ~0x270 B)
+    obj undefined symbols contain NO Ps4AudioRuntime::openWithCallback, NO mixMovieAudio, NO VideoService::movieAudio
+    obj/ELF strings: "movie audio path enabled" = 0, "PS4 runtime input ready" = 0, "PS4 audio runtime started" = 0
+    ELF still contains library-level MovieAudioPlayback/mixMovieAudio symbols (pulled via VideoService a43 TU),
+    but no call from Ps4RuntimePorts::prepareTitle. prepareTitle's only error string is the GNM-required one.
+  Consequence: GNM=OFF Orbis ELFs (including a50's runtime ELF) do NOT prove the PS4 runtime movie-audio
+  wiring is compiled/called; they only prove lib-level symbol closure.
+
+## Build B — Orbis, DG_RENDER_PS4_GNM=ON (work/orbis-integ-gnm)
+
+Same CMake args as Build A plus:
+  -DDG_RENDER_PS4_GNM=ON
+  -DDG_OPENGNM_INCLUDE_DIR=C:/dgps4-a21/work/gnm_deps/opengnm_include
+  -DDG_OPENORBIS_INCLUDE_DIR=C:/dgps4-a21/work/tc/OpenOrbis/PS4Toolchain/include
+  -DDG_OPENGNM_LIBRARY=C:/dgps4-a21/work/gnm_deps/libopengnm.a
+  -DDG_PS4_SHADER_DIR=/app0/assets/shaders
+cmake --build orbis-integ-gnm --target drunken_goddess --parallel 8   -> 248/248 steps, link OK
+  (only warnings are -Wgnu-anonymous-struct / -Wmissing-field-initializers from third-party OpenGNM headers)
+
+ELF: orbis-integ-gnm\bin\drunken_goddess  10142496 B  sha256 30c7db2327fbcc4ffa92e3106716377b38f67f3743deb10507a17526b3117456
+check_elf_decode_closure.py: openh264_compiled=compiled_true openh264_create=non_stub_other ffmpeg_compiled=stub_false wels=True/True openh264_ok=True gnm_ok=True
+needed: libkernel.so, libScePad.so, libSceAudioOut.so, libSceUserService.so, libSceGnmDriver.so, libSceVideoOut.so
+gnm strings: /app0/assets/shaders=1, ps4 gnm device=44, OpenH264 decode hook=28, WelsCreateDecoder=2
+
+Runtime wiring verified in the GNM=ON object (src/ps4_app/CMakeFiles/dg_ps4_app.dir/ps4_runtime_ports.cpp.obj, 101056 B):
+  R_X86_64_PLT32  dg::runtime::mixMovieAudio(dg::runtime::MovieAudioPlayback*, float*, unsigned long)-0x4        (audioRenderCallback)
+  R_X86_64_PLT32  dg::audio::Ps4AudioRuntime::openWithCallback(dg::audio::AudioSpec const&, ...)-0x4             (prepareTitle)
+  undefined: dg::audio::Ps4AudioRuntime::{start,stop,close,telemetry}, dg::runtime::mixMovieAudio, openWithCallback
+  strings: "movie audio path enabled: Mp4Demuxer + AAC-LC -> MovieAudioGrainFeeder -> Ps4AudioOutClock"
+           "PS4 audio runtime started (48000 Hz stereo, mixer=48000/64 voices)"
+           "PS4 runtime input ready"
+           "interactive ready has_game_save="
+  ELF defined symbols (see orbis_symbols.txt): WelsCreateDecoder/WelsDestroyDecoder, aacDecoder_{Open,ConfigRaw,Fill,DecodeFrame,Close,GetStreamInfo},
+  Ps4AudioRuntime::openWithCallback, Ps4RuntimePorts::tickBootVideo, MovieAudioPlayback::{prepare,start,seek,renderFloat}, mixMovieAudio,
+  Mp4MovieAudioPcmSource::{open,readPcm,seekTo}; undefined aacDecoder/Wels/FFmpeg symbols = 0 (all static-linked).
+
+## a50 comparison (read-only inspection)
+
+C:\dgps4-a21\work\a50_runtime.elf (from agent-50 out-runtime, 06:11): 9806760 B
+sha256 dc597d9af896fca994f9db0a07ea49272666903e183a71a416a09fd0f5b290fd
+check_elf_decode_closure.py: openh264_ok=True gnm_ok=False (same GNM=OFF dead-code caveat)
+strings: "movie audio path enabled"=0, "PS4 runtime input ready"=0, "PS4 audio runtime started"=0, "interactive ready"=2
+symbols: MovieAudioPlayback=0, mixMovieAudio=0, tickBootVideo=0, Mp4MovieAudioPcmSource=0, openWithCallback=2 (function body only),
+         WelsCreateDecoder=1, aacDecoder_Open/DecodeFrame=1 each.
+a50 ELF was built from owner 58eb89f8 + a50 production wiring, i.e. WITHOUT a43's MovieAudioPlayback/VideoService movie-audio path
+and WITHOUT a33's boot-logo tick; its GNM=OFF closure only proves OpenH264/FDK libs are present.
+
+## Evidence files in this directory
+  closure_gnm_off.json   full closure-gate JSON for 1a716930 (GNM=OFF)
+  closure_gnm_on.json    full closure-gate JSON for 30c7db23 (GNM=ON)
+  orbis_symbols.txt      defined symbol excerpt for both integrated ELFs (undefined aac/Wels = 0)

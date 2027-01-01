@@ -1,0 +1,42 @@
+# fix05 agent-21 — original-media inputs used for host decode verification
+
+Extracted from the original shipping pak on this RDP with the repo tool:
+  cd C:\dgps4-a21\work\integ
+  python tools/video/extract_videos.py --no-ffprobe --no-decode-check \
+      --out-dir C:/dgps4-a21/work/orig_video --manifest C:/dgps4-a21/work/orig_video_manifest.json
+  -> 85 .mp4 files extracted, 484012981 bytes total (extraction succeeded; the manifest-summary step
+     then raised TypeError at extract_videos.py:736 because --no-ffprobe leaves video=None; no files affected).
+Source pak: C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Content\Paks\PUKEY_GODDESS_SHOT_TRICK-Windows.pak
+
+Hashes of the key original files (Get-FileHash SHA256):
+  Logo/T_PRERENDER_OP_EN.mp4   83715183 B  3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423
+  Logo/T_PRERENDER_OP_JP.mp4   83685215 B  d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57
+  Logo/T_PRERENDER_OP_SC.mp4   53918832 B  a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a
+  Event/T_EVENT_010_090.mp4     1265876 B  6a3a400293abac597c005ab48116e9380af06002ffadc2f872a149e7b6a6e68d
+  Fam/T_FAM_RULE_CUTIN.mp4       653707 B  0e528c17f39fa6115fa473a7fffd34d618ccd53f2f9773d437017833639cf604
+
+## Integrated-tree host tests against the original movies (work/integ-build-host)
+
+dg_movie_audio_source_tests (AAC source, original mode):
+  mp4_movie_audio_source_originals: movies=85 withAudio=84 withoutAudio=1 logos=3
+    totalFrames=16916800 totalAUs=16642 tailZeroFrames=0 seekComparisons=333 elapsed=3.3664s
+    logoPcmSha256=ca3949c3314757d852d583cf57f9c8bd7276e61bba0c37920c0420dfcc2b7ecc  [ OK ]
+
+dg_video_ps4_tests (AAC decode of every original movie + OpenH264 decode of original movies):
+  aac-original-movies: movies=85 with_audio=84 without_audio=1 non_lc=0 failed=0
+    access_units=16642 pcm_frames=16916800 hash64=57d6d32059f9047e elapsed_ms=1569  [ OK ]
+  ps4_openh264_original_movies: original-movies: movies=85 failed_movies=0 bframe_movies=1
+    frames_decoded=1665 elapsed_ms=144729  [ OK ]
+  ps4_aac_decoder_contract [ OK ]; ps4_aac_edge_contracts (D2 2/3-way split AUs, D3 small-buffer, invalid ASC) [ OK ]
+
+dg_movie_audio_playback_tests (production MovieAudioPlayback + feeder + Ps4AudioOutClock):
+  playback_originals: logo frames=1946000 grains=7602
+    sha256=ca3949c3314757d852d583cf57f9c8bd7276e61bba0c37920c0420dfcc2b7ecc  [ OK ]
+
+Note on the 'prepared' test modes: DG_VIDEO_MOVIE_DIR must point to a prepared movie tree with
+files named movie_*.mp4 (prepared by the app0 preparation pipeline, not present on this RDP).
+Passing the original extracted tree as both DG_VIDEO_ORIGINAL_DIR and DG_VIDEO_MOVIE_DIR made the
+prepared-mode assertions fail by design (expected editMediaTime=1024/headTrim=2048 vs original
+editMediaTime=0/headTrim=1024; missing movie_00/01/68.mp4). That was an environment mistake in the
+first run, recorded in host_tests_initial_misconfig.log.txt; the corrected run (original-only env)
+is host_tests_original_only.log.txt and it is clean.

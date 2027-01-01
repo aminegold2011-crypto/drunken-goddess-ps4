@@ -1,0 +1,36 @@
+=== GNM=ON integrated ELF (agent-21) ===
+00000000004e0660 T WelsCreateDecoder
+00000000004e06a0 T WelsDestroyDecoder
+0000000000532160 T aacDecoder_Open
+0000000000531810 T aacDecoder_ConfigRaw
+0000000000532700 T aacDecoder_Fill
+0000000000532780 T aacDecoder_DecodeFrame
+0000000000532670 T aacDecoder_Close
+0000000000534450 T aacDecoder_GetStreamInfo
+000000000042e910 T dg::audio::Ps4AudioRuntime::openWithCallback(dg::audio::AudioSpec const&, void (*)(void*, float*, unsigned long), void*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+00000000000df680 T dg::ps4app::Ps4RuntimePorts::tickBootVideo(double, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+00000000003d7770 T dg::runtime::MovieAudioPlayback::prepare(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+00000000003d7e00 T dg::runtime::MovieAudioPlayback::renderFloat(float*, unsigned long)
+00000000003d7ea0 T dg::runtime::mixMovieAudio(dg::runtime::MovieAudioPlayback*, float*, unsigned long)
+00000000004bc5b0 T dg::video::Mp4MovieAudioPcmSource::open(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+00000000004befa0 T dg::video::Mp4MovieAudioPcmSource::readPcm(short*, unsigned long)
+undefined aac/Wels symbols: 0
+
+=== GNM=OFF integrated ELF (agent-21) ===
+00000000004b2b30 T WelsCreateDecoder
+00000000004b2b70 T WelsDestroyDecoder
+0000000000504650 T aacDecoder_Open
+0000000000503d00 T aacDecoder_ConfigRaw
+0000000000504bf0 T aacDecoder_Fill
+0000000000504c70 T aacDecoder_DecodeFrame
+0000000000504b60 T aacDecoder_Close
+0000000000506940 T aacDecoder_GetStreamInfo
+0000000000417460 T dg::audio::Ps4AudioRuntime::openWithCallback(dg::audio::AudioSpec const&, void (*)(void*, float*, unsigned long), void*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+00000000000dcdd0 T dg::ps4app::Ps4RuntimePorts::tickBootVideo(double, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+00000000003c02c0 T dg::runtime::MovieAudioPlayback::prepare(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+00000000003c0950 T dg::runtime::MovieAudioPlayback::renderFloat(float*, unsigned long)
+00000000003c09f0 T dg::runtime::mixMovieAudio(dg::runtime::MovieAudioPlayback*, float*, unsigned long)
+000000000048ea80 T dg::video::Mp4MovieAudioPcmSource::open(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+0000000000491470 T dg::video::Mp4MovieAudioPcmSource::readPcm(short*, unsigned long)
+undefined aac/Wels symbols: 0
+

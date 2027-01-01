@@ -1,0 +1,259 @@
+[1/248] Building CXX object src/video/CMakeFiles/dg_video.dir/audio_clock.cpp.obj
+[2/248] Building CXX object src/video/CMakeFiles/dg_video.dir/movie_audio_output.cpp.obj
+[3/248] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_audio_clock.cpp.obj
+[4/248] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_decode_hook.cpp.obj
+[5/248] Building CXX object src/video/CMakeFiles/dg_video.dir/mp4_movie_audio_source.cpp.obj
+[6/248] Building CXX object src/video/CMakeFiles/dg_video.dir/aac_decoder.cpp.obj
+[7/248] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_timing.cpp.obj
+[8/248] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_frame_pacer.cpp.obj
+[9/248] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_ffmpeg_hook.cpp.obj
+[10/248] Building CXX object src/video/CMakeFiles/dg_video.dir/host_sources.cpp.obj
+[11/248] Building CXX object src/video/CMakeFiles/dg_video.dir/mp4_demuxer.cpp.obj
+[12/248] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_video_decoder_selection.cpp.obj
+[13/248] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_openh264_hook.cpp.obj
+[14/248] Building CXX object src/video/CMakeFiles/dg_video.dir/video_types.cpp.obj
+[15/248] Building CXX object src/video/CMakeFiles/dg_video.dir/video_convert.cpp.obj
+[16/248] Building CXX object src/video/CMakeFiles/dg_video.dir/video_uploader.cpp.obj
+[17/248] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_videoout.cpp.obj
+[18/248] Building CXX object src/video/CMakeFiles/dg_video.dir/video_player.cpp.obj
+[19/248] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_videoout_orbis.cpp.obj
+[20/248] Building CXX object src/assets/CMakeFiles/dgpack.dir/sha256.cpp.obj
+[21/248] Building CXX object src/assets/CMakeFiles/dgpack.dir/crc32.cpp.obj
+[22/248] Building CXX object src/assets/CMakeFiles/dgpack.dir/inflate.cpp.obj
+[23/248] Building CXX object src/assets/CMakeFiles/dgpack.dir/manifest_json.cpp.obj
+[24/248] Building CXX object src/assets/CMakeFiles/dgpack.dir/dgpack.cpp.obj
+[25/248] Building CXX object src/render/CMakeFiles/dg_render.dir/renderer.cpp.obj
+[26/248] Building CXX object src/render/CMakeFiles/dg_render.dir/image_io.cpp.obj
+[27/248] Building CXX object src/render/CMakeFiles/dg_render.dir/texture_decode.cpp.obj
+[28/248] Building CXX object src/render/CMakeFiles/dg_render.dir/null_backend.cpp.obj
+[29/248] Building CXX object src/assets/CMakeFiles/dgpack.dir/asset_manifest.cpp.obj
+[30/248] Building CXX object src/assets/CMakeFiles/dgpack.dir/asset_registry.cpp.obj
+[31/248] Building CXX object src/render/CMakeFiles/dg_render.dir/ps4/ps4_gnm_device_ps4.cpp.obj
+[32/248] Building CXX object src/render/CMakeFiles/dg_render.dir/ps4/ps4_gnm_backend.cpp.obj
+[33/248] Building CXX object src/render/CMakeFiles/dg_render.dir/software_backend.cpp.obj
+[34/248] Building CXX object src/render/CMakeFiles/dg_render.dir/ps4/ps4_vulkan_hooks.cpp.obj
+[35/248] Building CXX object src/render/CMakeFiles/dg_render.dir/ps4/ps4_video_presenter.cpp.obj
+[36/248] Building CXX object src/render/CMakeFiles/dg_render.dir/ps4/ps4_gcm_hooks.cpp.obj
+[37/248] Building CXX object src/platform/CMakeFiles/dg_platform.dir/platform.cpp.obj
+[38/248] Building CXX object src/platform/CMakeFiles/dg_platform.dir/timer.cpp.obj
+[39/248] Building CXX object src/platform/CMakeFiles/dg_platform.dir/file.cpp.obj
+[40/248] Building CXX object src/platform/CMakeFiles/dg_platform.dir/paths.cpp.obj
+[41/248] Building CXX object src/platform/CMakeFiles/dg_platform.dir/fatal.cpp.obj
+[42/248] Linking CXX static library lib\libdg_video.a
+[43/248] Building CXX object src/platform/CMakeFiles/dg_platform.dir/library.cpp.obj
+[44/248] Building CXX object src/platform/CMakeFiles/dg_platform.dir/timer_ps4.cpp.obj
+[45/248] Building CXX object src/platform/CMakeFiles/dg_platform.dir/window.cpp.obj
+[46/248] Building CXX object src/platform/CMakeFiles/dg_platform.dir/platform_ps4.cpp.obj
+[47/248] Building CXX object src/platform/CMakeFiles/dg_platform.dir/file_ps4.cpp.obj
+[48/248] Building CXX object src/platform/CMakeFiles/dg_platform.dir/paths_ps4.cpp.obj
+[49/248] Building CXX object src/platform/CMakeFiles/dg_platform.dir/fatal_ps4.cpp.obj
+[50/248] Building CXX object src/platform/CMakeFiles/dg_platform.dir/library_ps4.cpp.obj
+[51/248] Building CXX object src/platform/CMakeFiles/dg_platform.dir/thread_ps4.cpp.obj
+[52/248] Building CXX object src/text/CMakeFiles/dg_text.dir/utf8.cpp.obj
+[53/248] Building CXX object src/text/CMakeFiles/dg_text.dir/unicode.cpp.obj
+[54/248] Building CXX object src/platform/CMakeFiles/dg_platform.dir/window_ps4.cpp.obj
+[55/248] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_error.cpp.obj
+[56/248] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_language.cpp.obj
+[57/248] Building CXX object src/text/CMakeFiles/dg_text.dir/json_lite.cpp.obj
+[58/248] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/audio_types.cpp.obj
+[59/248] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_validation.cpp.obj
+[60/248] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_formatter.cpp.obj
+[61/248] Building CXX object src/text/CMakeFiles/dg_text.dir/line_wrap.cpp.obj
+[62/248] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/audio_clip.cpp.obj
+[63/248] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/audio_stream.cpp.obj
+[64/248] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_runtime.cpp.obj
+[65/248] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/mixer.cpp.obj
+[66/248] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/wav_backend.cpp.obj
+[67/248] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/wav_io.cpp.obj
+[68/248] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_table.cpp.obj
+[69/248] Building CXX object src/audio/CMakeFiles/dg_audio.dir/ps4_audio_out_backend/ps4_audio_out.cpp.obj
+[70/248] Building CXX object src/audio/CMakeFiles/dg_audio.dir/ps4_audio_out_backend/ps4_audio_runtime.cpp.obj
+[71/248] Building CXX object src/CMakeFiles/dg_core_state.dir/core/event_queue.cpp.obj
+[72/248] Building CXX object src/CMakeFiles/dg_core_state.dir/core/game_loop.cpp.obj
+[73/248] Linking CXX static library lib\libdgpack.a
+[74/248] Building CXX object src/CMakeFiles/dg_core_state.dir/core/state_machine.cpp.obj
+[75/248] Building CXX object src/CMakeFiles/dg_core_state.dir/core/placeholder_states.cpp.obj
+[76/248] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/cue_manifest.cpp.obj
+[77/248] Building CXX object src/CMakeFiles/dg_core_state.dir/core/headless_host.cpp.obj
+[78/248] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/cue_controller.cpp.obj
+[79/248] Building CXX object src/ui/CMakeFiles/dg_ui.dir/font_stack.cpp.obj
+[80/248] Building CXX object src/ui/CMakeFiles/dg_ui.dir/utf8.cpp.obj
+[81/248] Building CXX object src/ui/CMakeFiles/dg_ui.dir/glyph_atlas.cpp.obj
+[82/248] Building CXX object src/ui/CMakeFiles/dg_ui.dir/text_renderer.cpp.obj
+[83/248] Building CXX object src/ui/CMakeFiles/dg_ui.dir/software_quad_sink.cpp.obj
+[84/248] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_parse.cpp.obj
+[85/248] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_json.cpp.obj
+[86/248] Building CXX object src/ui/CMakeFiles/dg_ui.dir/font_face.cpp.obj
+[87/248] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_model.cpp.obj
+[88/248] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_layout_engine.cpp.obj
+C:/dgps4-a21/work/integ/src/ui/runtime/ui_layout_engine.cpp:668:31: warning: private field 'opacity_' is not used [-Wunused-private-field]
+  668 |     const std::vector<float>& opacity_;
+      |                               ^
+1 warning generated.
+[89/248] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_native_overkill_bonus.cpp.obj
+[90/248] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_screen_renderer.cpp.obj
+[91/248] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_catalog.cpp.obj
+[92/248] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_extracted.cpp.obj
+[93/248] Linking CXX static library lib\libdg_render.a
+[94/248] Building CXX object src/ui/CMakeFiles/dg_ui.dir/flow/ui_title_state_agent12.cpp.obj
+[95/248] Building CXX object src/ui/CMakeFiles/dg_ui.dir/flow/ui_animation.cpp.obj
+[96/248] Building CXX object src/ui/CMakeFiles/dg_ui.dir/flow/ui_navigation.cpp.obj
+[97/248] Building CXX object src/ui/CMakeFiles/dg_ui.dir/flow/ui_runtime_content.cpp.obj
+[98/248] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_screen_runtime.cpp.obj
+[99/248] Building CXX object src/ui/CMakeFiles/dg_ui.dir/screens/x07_bundle.cpp.obj
+[100/248] Building CXX object src/ui/CMakeFiles/dg_ui.dir/d04_render_sink.cpp.obj
+[101/248] Building CXX object src/ui/CMakeFiles/dg_ui.dir/ui2d_scene.cpp.obj
+[102/248] Building CXX object src/ui/CMakeFiles/dg_ui.dir/real/dg_texture_library.cpp.obj
+[103/248] Building CXX object src/ui/CMakeFiles/dg_ui.dir/real/ui_texture_index.cpp.obj
+[104/248] Building CXX object src/ui/CMakeFiles/dg_ui.dir/flow/ui_flow_runtime.cpp.obj
+[105/248] Building CXX object src/ui/CMakeFiles/dg_ui.dir/screens/ui_bindings.cpp.obj
+[106/248] Building CXX object src/ui/CMakeFiles/dg_ui.dir/real/real_screen_renderer.cpp.obj
+[107/248] Building CXX object src/ui/CMakeFiles/dg_ui.dir/real/font_atlas_manifest.cpp.obj
+[108/248] Building CXX object src/ui/CMakeFiles/dg_ui.dir/screens/screen_manager.cpp.obj
+[109/248] Building CXX object src/ui/CMakeFiles/dg_ui.dir/real/font_atlas_runtime.cpp.obj
+[110/248] Building CXX object src/save/CMakeFiles/dg_save.dir/src/save_io.cpp.obj
+[111/248] Building CXX object src/save/CMakeFiles/dg_save.dir/src/json.cpp.obj
+[112/248] Building CXX object src/save/CMakeFiles/dg_save.dir/src/codec.cpp.obj
+[113/248] Building CXX object src/save/CMakeFiles/dg_save.dir/src/settings.cpp.obj
+[114/248] Building CXX object src/save/CMakeFiles/dg_save.dir/src/dgrs.cpp.obj
+[115/248] Linking CXX static library lib\libdg_text.a
+[116/248] Building CXX object src/save/CMakeFiles/dg_save.dir/src/game_user_settings.cpp.obj
+[117/248] Linking CXX static library lib\libdg_platform.a
+[118/248] Building CXX object src/save/CMakeFiles/dg_save.dir/src/paths.cpp.obj
+[119/248] Building CXX object src/save/CMakeFiles/dg_save.dir/src/settings_store.cpp.obj
+[120/248] Building CXX object src/save/CMakeFiles/dg_save.dir/src/store.cpp.obj
+[121/248] Linking CXX static library lib\libdg_audio.a
+[122/248] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/platform_timer.cpp.obj
+[123/248] Building CXX object src/save/CMakeFiles/dg_save.dir/src/gameplay.cpp.obj
+[124/248] Building CXX object src/save/CMakeFiles/dg_save.dir/src/gvas.cpp.obj
+[125/248] Building CXX object src/save/CMakeFiles/dg_save.dir/src/bcs_paths.cpp.obj
+[126/248] Building CXX object src/save/CMakeFiles/dg_save.dir/src/bcs_settings_ini.cpp.obj
+[127/248] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/audio_master_clock.cpp.obj
+[128/248] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/video_clock_bridge.cpp.obj
+[129/248] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/renderer_video_uploader.cpp.obj
+[130/248] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/runtime_integration.cpp.obj
+[131/248] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/presentation_scheduler.cpp.obj
+[132/248] Building CXX object src/CMakeFiles/dg_boot_sequence.dir/gameplay/boot_sequence.cpp.obj
+[133/248] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_data.dir/data/model.cpp.obj
+[134/248] Building CXX object src/save/CMakeFiles/dg_save.dir/src/bcs_save.cpp.obj
+[135/248] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_data.dir/data/json.cpp.obj
+[136/248] Building CXX object src/gameplay/CMakeFiles/dg_search_p16_agent39.dir/p16_agent39_level_data.cpp.obj
+[137/248] Building CXX object src/input/CMakeFiles/dg_input.dir/actions.cpp.obj
+[138/248] Building CXX object src/input/CMakeFiles/dg_input.dir/deadzone.cpp.obj
+[139/248] Linking CXX static library lib\libdg_core_state.a
+[140/248] Building CXX object src/loc_ui/CMakeFiles/dg_loc_ui.dir/font_atlas_reader.cpp.obj
+[141/248] Building CXX object src/loc_ui/CMakeFiles/dg_loc_ui.dir/font_catalog.cpp.obj
+[142/248] Building CXX object src/input/CMakeFiles/dg_input.dir/mappings.cpp.obj
+[143/248] Building CXX object src/input/CMakeFiles/dg_input.dir/input_manager.cpp.obj
+[144/248] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_input_core.cpp.obj
+[145/248] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_user_service.cpp.obj
+[146/248] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_input_integration.cpp.obj
+[147/248] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_pad_hook.cpp.obj
+[148/248] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_data.dir/data/loader.cpp.obj
+[149/248] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_input.cpp.obj
+[150/248] Building CXX object src/input/CMakeFiles/dg_input.dir/scripted_backend.cpp.obj
+[151/248] Building CXX object src/input/CMakeFiles/dg_input.dir/raw_input.cpp.obj
+[152/248] Linking CXX static library lib\libdg_ui.a
+[153/248] Building CXX object src/loc_ui/CMakeFiles/dg_loc_ui.dir/loc_ui_runtime.cpp.obj
+[154/248] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_user_service_sce.cpp.obj
+[155/248] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_runtime_input_sce.cpp.obj
+[156/248] Building CXX object src/story/CMakeFiles/dg_story.dir/src/command_table.cpp.obj
+[157/248] Building CXX object src/gameplay/CMakeFiles/dg_search_collection.dir/search_collection.cpp.obj
+[158/248] Building CXX object src/story/CMakeFiles/dg_story.dir/src/script.cpp.obj
+[159/248] Building CXX object src/story/CMakeFiles/dg_story.dir/src/recovered_bcs_handlers.cpp.obj
+[160/248] Building CXX object src/story/CMakeFiles/dg_story.dir/src/recovered_core_handlers.cpp.obj
+[161/248] Building CXX object src/story/CMakeFiles/dg_story.dir/src/recovered_condition_classes.cpp.obj
+[162/248] Building CXX object src/story/CMakeFiles/dg_story.dir/src/vm.cpp.obj
+[163/248] Building CXX object src/CMakeFiles/dg_bar_rules.dir/gameplay/bar_rules.cpp.obj
+[164/248] Building CXX object src/story/CMakeFiles/dg_story.dir/src/recovered_bcs_state_handlers.cpp.obj
+[165/248] Linking CXX static library lib\libdg_save.a
+[166/248] Building CXX object src/story/CMakeFiles/dg_story.dir/src/recovered_cbs_control.cpp.obj
+[167/248] Building CXX object src/story/CMakeFiles/dg_story.dir/src/recovered_vm.cpp.obj
+[168/248] Linking CXX static library lib\libdg_boot_sequence.a
+[169/248] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_rules.dir/rules/rules.cpp.obj
+[170/248] Building CXX object src/gameplay/CMakeFiles/dg_search_native_placement.dir/search_native_placement.cpp.obj
+[171/248] Building CXX object src/story/CMakeFiles/dg_story.dir/src/bundle.cpp.obj
+[172/248] Linking CXX static library lib\libdg_avsync.a
+[173/248] Linking CXX static library lib\libdg_gameplay_data.a
+[174/248] Building CXX object src/gameplay/CMakeFiles/dg_scoring.dir/scoring_recovered.cpp.obj
+[175/248] Building CXX object src/gameplay/CMakeFiles/dg_scoring.dir/scoring.cpp.obj
+[176/248] Linking CXX static library lib\libdg_search_collection.a
+[177/248] Building CXX object src/gameplay/CMakeFiles/dg_fam_runtime.dir/p87_agent43_fam_level_state.cpp.obj
+[178/248] Linking CXX static library lib\libdg_search_p16_agent39.a
+[179/248] Building CXX object src/gameplay/CMakeFiles/dg_scoring.dir/scoring_vector_runner.cpp.obj
+C:/dgps4-a21/work/integ/src/gameplay/scoring_vector_runner.cpp:26:15: warning: unused variable 'kIntMax' [-Wunused-const-variable]
+   26 | constexpr int kIntMax = 2147483647;
+      |               ^~~~~~~
+C:/dgps4-a21/work/integ/src/gameplay/scoring_vector_runner.cpp:27:15: warning: unused variable 'kIntMin' [-Wunused-const-variable]
+   27 | constexpr int kIntMin = -2147483648;
+      |               ^~~~~~~
+2 warnings generated.
+[180/248] Building CXX object src/gameplay/CMakeFiles/dg_fam_runtime.dir/fam_manifest.cpp.obj
+[181/248] Building CXX object src/gameplay/CMakeFiles/dg_fam_runtime.dir/fam_runtime.cpp.obj
+[182/248] Building CXX object src/gameplay/CMakeFiles/dg_fam_runtime.dir/fam_skill_runtime.cpp.obj
+[183/248] Building CXX object src/loc_ui/CMakeFiles/dg_loc_ui_boot.dir/loc_ui_boot.cpp.obj
+[184/248] Building CXX object src/persistence/CMakeFiles/dg_persistence.dir/src/paths.cpp.obj
+[185/248] Building CXX object src/persistence/CMakeFiles/dg_persistence.dir/src/language.cpp.obj
+[186/248] Building CXX object src/persistence/CMakeFiles/dg_persistence.dir/src/slot.cpp.obj
+[187/248] Building CXX object src/CMakeFiles/dg_core.dir/core/version.cpp.obj
+[188/248] Building CXX object src/persistence/CMakeFiles/dg_persistence.dir/src/boot_adapter.cpp.obj
+[189/248] Building CXX object src/CMakeFiles/dg_core.dir/core/cli.cpp.obj
+[190/248] Building CXX object src/CMakeFiles/dg_core.dir/core/log.cpp.obj
+[191/248] Building CXX object src/CMakeFiles/dg_core.dir/core/selftest.cpp.obj
+[192/248] Building CXX object src/CMakeFiles/dg_core.dir/core/app_telemetry.cpp.obj
+[193/248] Building CXX object src/CMakeFiles/dg_core.dir/core/telemetry.cpp.obj
+[194/248] Building CXX object src/persistence/CMakeFiles/dg_persistence.dir/src/service.cpp.obj
+[195/248] Linking CXX static library lib\libdg_loc_ui.a
+[196/248] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/harness.cpp.obj
+[197/248] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/player.cpp.obj
+[198/248] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/recorder.cpp.obj
+[199/248] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/replay_types.cpp.obj
+[200/248] Linking CXX static library lib\libdg_input.a
+[201/248] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/sha256.cpp.obj
+[202/248] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/shell_adapter.cpp.obj
+[203/248] Linking CXX static library lib\libdg_bar_rules.a
+[204/248] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/replay_codec.cpp.obj
+[205/248] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/regression.cpp.obj
+[206/248] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/trace.cpp.obj
+[207/248] Linking CXX static library lib\libdg_story.a
+[208/248] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_session.dir/p16_agent12_fam_session.cpp.obj
+[209/248] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_session.dir/p16_agent37_fam_session.cpp.obj
+[210/248] Building CXX object src/gameplay/CMakeFiles/dg_search_runtime.dir/search_runtime.cpp.obj
+[211/248] Linking CXX static library lib\libdg_gameplay_rules.a
+[212/248] Building CXX object src/event_runtime/CMakeFiles/dg_event_runtime.dir/src/runtime_adapter.cpp.obj
+[213/248] Linking CXX static library lib\libdg_fam_runtime.a
+[214/248] Linking CXX static library lib\libdg_search_native_placement.a
+[215/248] Linking CXX static library lib\libdg_scoring.a
+[216/248] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/sha256.cpp.obj
+[217/248] Building CXX object src/event_runtime/CMakeFiles/dg_event_runtime.dir/src/condition_providers.cpp.obj
+[218/248] Building CXX object src/event_runtime/CMakeFiles/dg_event_runtime.dir/src/event_router.cpp.obj
+[219/248] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_session.dir/main_game_session.cpp.obj
+[220/248] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/movie_audio_playback.cpp.obj
+[221/248] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/video_service.cpp.obj
+[222/248] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/ps4_video_presentation.cpp.obj
+[223/248] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/video_catalog.cpp.obj
+[224/248] Building CXX object src/event_runtime/CMakeFiles/dg_event_runtime.dir/src/trace_harness.cpp.obj
+[225/248] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/av_runtime.cpp.obj
+[226/248] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/av_loop_adapter.cpp.obj
+[227/248] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/video_manifest.cpp.obj
+[228/248] Linking CXX static library lib\libdg_persistence.a
+[229/248] Linking CXX static library lib\libdg_core.a
+[230/248] Linking CXX static library lib\libdg_loc_ui_boot.a
+[231/248] Building CXX object src/bootslice/CMakeFiles/dg_boot_slice.dir/boot_slice.cpp.obj
+[232/248] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/runtime_facade.cpp.obj
+[233/248] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/boot_logo_video_backend.cpp.obj
+[234/248] Linking CXX static library lib\libdg_replay.a
+[235/248] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/runtime_entry_flow.cpp.obj
+[236/248] Linking CXX static library lib\libdg_gameplay_session.a
+[237/248] Linking CXX static library lib\libdg_event_runtime.a
+[238/248] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/replay_runtime_input.cpp.obj
+[239/248] Linking CXX static library lib\libdg_search_runtime.a
+[240/248] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/runtime_state_telemetry.cpp.obj
+[241/248] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/device_markers.cpp.obj
+[242/248] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/runtime_engine.cpp.obj
+[243/248] Linking CXX static library lib\libdg_boot_slice.a
+[244/248] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/ps4_runtime_ports.cpp.obj
+[245/248] Building CXX object src/CMakeFiles/drunken_goddess.dir/ps4_app/ps4_entry.cpp.obj
+[246/248] Linking CXX static library lib\libdg_video_runtime.a
+[247/248] Linking CXX static library lib\libdg_ps4_app.a
+[248/248] Linking CXX executable bin\drunken_goddess
