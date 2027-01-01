@@ -1,0 +1,30 @@
+[PASS] candidate.head: HEAD=a520f1f10b4615923f5560f90e2937974afea171
+[PASS] ref.par10: origin/agent-53/par10=2a4f717efa73
+[PASS] ref.par04: origin/agent-27/par04=341db3859be0
+[PASS] ref.par08: origin/agent-26/par08=c7af6d672354
+[PASS] ref.par12: origin/agent-47/par12=dc0310e68349
+[PASS] par10.catalog_check: rc=0 AUDIO_CATALOG_OK entries=890 stream=73 ondemand=817 sha256=847cc4799802ce16db272529de4e3683f1c8ba7503a86c3f9d71032f5dbc4a92
+[PASS] par10.loop_inventory: orig assets=890 loops=37 ; catalog assets=890 loops=33 ; missing loops=['se/eve_end09_se_noise', 'se/footstep_outside', 'se/t_prerender_painful', 'se/texttype_soul']
+[MISMATCH] par10.pins_hash_artifact: report declares pins.json sha256 4f444f93...; committed blob LF sha256=78141f5ea3c95b979a66b08bb50ce1c15f74e01437453f2abfaaeab2ba72bf96 (8766 B), CRLF sha256=4f444f9396bd80796de2ffa1c21a6bc6545b147b5f1a8bd8e86df472193272ec (report hash = CRLF worktree bytes)
+[MISMATCH] par10.evidence_hashes: 15 pins: exact=5, CRLF-only=7, other=3 (p10b_host_av.txt, pipeline_outputs.txt, test_outputs.txt)
+[PASS] par10.trace_sha: p20_trace_rerun.jsonl 99258 B sha256=47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58 (matches report 47417b66...)
+[PASS] par04.a11_probe: rc=0 functions=13 instructions=553 getrerollcost_e8_callers=1 getrerollcost_e9_tail_jumpers=0 getrerollcost_abs64_refs=0 wrapper_abs64_refs=2 checks=16 sha256=f3ef6b23069efd1981d4098d35e6107988cb263f96f24b434c9f84f188232572 bytes=101826
+[PASS] par04.stale_pin_conformance: rc=1 stale-pin mismatch reproduced: p87_fam_level_conformance: FAIL: source hash changed for data/gameplay/levels.json: expected a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c, got 51dc316c10190ae2d
+[PASS] par04.stale_pin_vectors: rc=1 stale-pin mismatch reproduced: data/gameplay/levels.json hash changed: 51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e != a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c
+[PASS] par04.a41_nonative: rc=0 check_calls=7 equal_assertions=118 failed_checks=0 (no-native mode; report's 9/140 was the built native harness)
+[PASS] par04.a39_native_unicorn: rc=0 CHECK OK analysis\gameplay\p87_agent39_level_cost_native.json: levels=5 rounds=111 vectors=875 mismatches=0 cost_scaler=26 free_reroll_accessor=6 get_current_fam_alcohol_max=279 get_current_fam_table_level=11 get_fam_rule_change_cost=47 get_reroll_base_cost=146 get_reroll_cost=44 get_round_cost_base=158 get_round_data=158 sha256=8a362f74c573a729a71f392b6a9ad3243c10d5756b1ee7ffc7b528806d797515 bytes=258555
+[PASS] par04.selector_probe: rc=0 original PASS=6 candidate mismatch findings=5 json_sha256=a30a2947988b78e3c169a0fe24566d05ffa663b83f4510746c778a14fb8e6ddc (report a30a2947...)
+[PASS] par08.candidate_pins: 8/8 candidate file sha256 pins match
+[PASS] par08.story_counts: decoded assets=126 raw assets=127 raw CBS_ScriptAsset=126 exports=6547 non-root=6421 properties=6541
+[PASS] par08.story_stale_hash: compile_story --check rc=1: committed bundle/index (07185bc0/b587603b) rejected vs regenerated expected 1292aaaa/b90cff5c (single stale command_schema_sha256 field)
+[PASS] par08.story_regen: rc=0 regen bundle=1292aaaacbba index=b90cff5c3375 fragment=fff14f14cae0
+[PASS] par08.story_semantic_diff: semantic diff paths=['/source/command_schema_sha256']
+[PASS] par08.loc_compile_check: rc=0 hashes ce6fbc26/476c8019/d3033aea present=True
+[PASS] par08.loc_verify_extracts: rc=0 counts line matched=True
+[PASS] par08.av_cue_table_check: rc=0 sha 5c38fa85/25213=True
+[PASS] par08.loc_independent_counts: entries=1447 languages=15 values=21705 chars=863185
+[MISMATCH] par08.text_json_system_casing: System entries=33 keys=33 mismatched=33 missing (key,lang) lookups=99 (33 x {{zh-Hans,zh-Hant,pt-BR}}); case-normalized diffs=0; port languages=['zh-hans', 'zh-hant', 'pt-br']
+[PASS] par12.shader_manifest_pins: LF 2954 B sha=456d857f33c8 git-blob=aa35beeebebe ; CRLF 3059 B sha=8cfd506e4228 = final_delivery.shader_manifest_sha256 ; 7/7 records=True
+[MISMATCH] par12.report_git_blob_typo: par12 report cites git blob 'aa35beeb...' but actual git hash-object=aa35beeebebe04d46a52792973b3bd05d1489f1f (8th hex char typo b->e; content sha256/CRLF hashes all correct)
+SUMMARY: 28 checks, PASS=24 MISMATCH=4 FAIL=0
+wrote spot_rechecks.json sha256=3dcb127366b2f259a557776fe473ca7dd7b7c5eac6c1e21e8e3437aa81c206cc

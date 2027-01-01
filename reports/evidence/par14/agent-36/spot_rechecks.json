@@ -1,0 +1,271 @@
+{
+ "schema": "dgps4.par14.agent36.spot_rechecks/1",
+ "agent": "agent-36",
+ "row": "P14-D",
+ "candidate": "a520f1f10b4615923f5560f90e2937974afea171",
+ "refs": {
+  "par10": "2a4f717efa73c33c1ef7ba01906f9accc400e86b",
+  "par04": "341db3859be049005a444b928a0fe8a05f914768",
+  "par08": "c7af6d672354c42e0c58afc665ce947c6e4fc3f5",
+  "par12": "dc0310e68349bc7c76f67dde4b53b9b5360329fa"
+ },
+ "par10": {
+  "catalog_check": {
+   "rc": 0,
+   "match": "AUDIO_CATALOG_OK entries=890 stream=73 ondemand=817 sha256=847cc4799802ce16db272529de4e3683f1c8ba7503a86c3f9d71032f5dbc4a92"
+  },
+  "loop_inventory": {
+   "orig_loops": 37,
+   "port_loops": 33,
+   "missing_loops": [
+    "se/eve_end09_se_noise",
+    "se/footstep_outside",
+    "se/t_prerender_painful",
+    "se/texttype_soul"
+   ]
+  },
+  "pins": {
+   "blob_sha256": "78141f5ea3c95b979a66b08bb50ce1c15f74e01437453f2abfaaeab2ba72bf96",
+   "crlf_sha256": "4f444f9396bd80796de2ffa1c21a6bc6545b147b5f1a8bd8e86df472193272ec",
+   "declared_in_report": "4f444f9396bd80796de2ffa1c21a6bc6545b147b5f1a8bd8e86df472193272ec",
+   "exact": [
+    "reports/evidence/par10/p20_summary_rerun.json",
+    "reports/evidence/par10/p20_trace_rerun.jsonl",
+    "reports/evidence/par10/scripts/audit_p10a.py",
+    "reports/evidence/par10/scripts/audit_p10cd.py",
+    "reports/evidence/par10/scripts/assemble_evidence.py"
+   ],
+   "crlf_only": [
+    "reports/evidence/par10/p10a_audit.json",
+    "reports/evidence/par10/p10a_summary_extract.txt",
+    "reports/evidence/par10/p10cd_audit.json",
+    "reports/evidence/par10/build_audio_packs.json",
+    "reports/evidence/par10/convert_audio_regen.json",
+    "reports/evidence/par10/verify_audio_stats.txt",
+    "reports/evidence/par10/p20_check_golden_rerun.json"
+   ],
+   "other": [
+    {
+     "path": "reports/evidence/par10/p10b_host_av.txt",
+     "decl_bytes": 2827,
+     "blob_bytes": 2732,
+     "decl_sha": "220b12035ef2941febe7ec8a4be11e8e5ad832f71b9a6ee09ac19b347d189adb",
+     "blob_sha": "b8ff4cdcc53ddaf3058e3ec82895a7232325db6fe75106335fd827fe16acd528",
+     "crlf_bytes": 2830,
+     "crlf_sha": "1949d56d1f7a4c2c9fe2b3ee5ce348e94b0d34eef3a21268597aadf4db7f663c"
+    },
+    {
+     "path": "reports/evidence/par10/pipeline_outputs.txt",
+     "decl_bytes": 3139,
+     "blob_bytes": 3104,
+     "decl_sha": "4abb2faef5e4f1c86ab1105c72f82a429555fb44be9b4b1049671545c989a130",
+     "blob_sha": "06564d56e95906a34213e8d2948b0641281dfb84861b513b66b09d10951bab35",
+     "crlf_bytes": 3142,
+     "crlf_sha": "d8b5039d7364f6b2ea1355be38f6bf8335ee5e25644ec5b2d88e521b89882a07"
+    },
+    {
+     "path": "reports/evidence/par10/test_outputs.txt",
+     "decl_bytes": 5955,
+     "blob_bytes": 5808,
+     "decl_sha": "ffcd483f77163167b95b9c1f77ff5c5144fca2de16dfc2320550947b4125da66",
+     "blob_sha": "14b9284aedf3be18693e54fec334b48410ce02e310ffb7eb7dee7b89b78d2c4b",
+     "crlf_bytes": 5962,
+     "crlf_sha": "c06cf4ececd0053fab20b25926b48b9bf63217ab74aed0971e59a0c1dd63463e"
+    }
+   ]
+  }
+ },
+ "par04": {
+  "selector": {
+   "rc": 0,
+   "pass_checks": 6,
+   "mismatch_findings": 5,
+   "json_sha256": "a30a2947988b78e3c169a0fe24566d05ffa663b83f4510746c778a14fb8e6ddc"
+  },
+  "native_unicorn": {
+   "rc": 0,
+   "match": "CHECK OK analysis\\gameplay\\p87_agent39_level_cost_native.json: levels=5 rounds=111 vectors=875 mismatches=0 cost_scaler=26 free_reroll_accessor=6 get_current_fam_alcohol_max=279 get_current_fam_table_level=11 get_fam_rule_change_cost=47 get_reroll_base_cost=146 get_reroll_cost=44 get_round_cost_base=158 get_round_data=158 sha256=8a362f74c573a729a71f392b6a9ad3243c10d5756b1ee7ffc7b528806d797515 bytes=258555"
+  }
+ },
+ "par08": {
+  "story_keys": 126,
+  "exports": 6547,
+  "properties": 6541,
+  "loc_entries": 1447,
+  "loc_values": 21705,
+  "loc_chars": 863185,
+  "text_system_key_mismatch": 33,
+  "text_system_missing_lookups": 99
+ },
+ "par12": {
+  "lf_sha256": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073",
+  "crlf_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+  "git_blob": "aa35beeebebe04d46a52792973b3bd05d1489f1f",
+  "shader_records": {
+   "clear.frag.sb": "be391a2b",
+   "dg_2d.frag.sb": "411de9fa",
+   "dg_2d.vert.sb": "7a93aa8f",
+   "dg_scene3d.frag.sb": "3bde9545",
+   "dg_scene3d.vert.sb": "78423400",
+   "tri_static.frag.sb": "a85b5ac8",
+   "tri_static.vert.sb": "dbc2c7f4"
+  },
+  "report_git_blob_typo": {
+   "claimed": "aa35beeb...",
+   "actual": "aa35beeebebe04d46a52792973b3bd05d1489f1f"
+  },
+  "pm": "canonical .sb binaries not re-validated (no PKG extraction on this RDP; BLOCKED)"
+ },
+ "checks": [
+  {
+   "id": "candidate.head",
+   "status": "PASS",
+   "detail": "HEAD=a520f1f10b4615923f5560f90e2937974afea171"
+  },
+  {
+   "id": "ref.par10",
+   "status": "PASS",
+   "detail": "origin/agent-53/par10=2a4f717efa73"
+  },
+  {
+   "id": "ref.par04",
+   "status": "PASS",
+   "detail": "origin/agent-27/par04=341db3859be0"
+  },
+  {
+   "id": "ref.par08",
+   "status": "PASS",
+   "detail": "origin/agent-26/par08=c7af6d672354"
+  },
+  {
+   "id": "ref.par12",
+   "status": "PASS",
+   "detail": "origin/agent-47/par12=dc0310e68349"
+  },
+  {
+   "id": "par10.catalog_check",
+   "status": "PASS",
+   "detail": "rc=0 AUDIO_CATALOG_OK entries=890 stream=73 ondemand=817 sha256=847cc4799802ce16db272529de4e3683f1c8ba7503a86c3f9d71032f5dbc4a92"
+  },
+  {
+   "id": "par10.loop_inventory",
+   "status": "PASS",
+   "detail": "orig assets=890 loops=37 ; catalog assets=890 loops=33 ; missing loops=['se/eve_end09_se_noise', 'se/footstep_outside', 'se/t_prerender_painful', 'se/texttype_soul']",
+   "orig_bgm": 31,
+   "orig_se": 6,
+   "port_bgm": 31,
+   "port_se": 2
+  },
+  {
+   "id": "par10.pins_hash_artifact",
+   "status": "MISMATCH",
+   "detail": "report declares pins.json sha256 4f444f93...; committed blob LF sha256=78141f5ea3c95b979a66b08bb50ce1c15f74e01437453f2abfaaeab2ba72bf96 (8766 B), CRLF sha256=4f444f9396bd80796de2ffa1c21a6bc6545b147b5f1a8bd8e86df472193272ec (report hash = CRLF worktree bytes)"
+  },
+  {
+   "id": "par10.evidence_hashes",
+   "status": "MISMATCH",
+   "detail": "15 pins: exact=5, CRLF-only=7, other=3 (p10b_host_av.txt, pipeline_outputs.txt, test_outputs.txt)"
+  },
+  {
+   "id": "par10.trace_sha",
+   "status": "PASS",
+   "detail": "p20_trace_rerun.jsonl 99258 B sha256=47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58 (matches report 47417b66...)"
+  },
+  {
+   "id": "par04.a11_probe",
+   "status": "PASS",
+   "detail": "rc=0 functions=13 instructions=553 getrerollcost_e8_callers=1 getrerollcost_e9_tail_jumpers=0 getrerollcost_abs64_refs=0 wrapper_abs64_refs=2 checks=16 sha256=f3ef6b23069efd1981d4098d35e6107988cb263f96f24b434c9f84f188232572 bytes=101826"
+  },
+  {
+   "id": "par04.stale_pin_conformance",
+   "status": "PASS",
+   "detail": "rc=1 stale-pin mismatch reproduced: p87_fam_level_conformance: FAIL: source hash changed for data/gameplay/levels.json: expected a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c, got 51dc316c10190ae2d"
+  },
+  {
+   "id": "par04.stale_pin_vectors",
+   "status": "PASS",
+   "detail": "rc=1 stale-pin mismatch reproduced: data/gameplay/levels.json hash changed: 51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e != a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c"
+  },
+  {
+   "id": "par04.a41_nonative",
+   "status": "PASS",
+   "detail": "rc=0 check_calls=7 equal_assertions=118 failed_checks=0 (no-native mode; report's 9/140 was the built native harness)"
+  },
+  {
+   "id": "par04.a39_native_unicorn",
+   "status": "PASS",
+   "detail": "rc=0 CHECK OK analysis\\gameplay\\p87_agent39_level_cost_native.json: levels=5 rounds=111 vectors=875 mismatches=0 cost_scaler=26 free_reroll_accessor=6 get_current_fam_alcohol_max=279 get_current_fam_table_level=11 get_fam_rule_change_cost=47 get_reroll_base_cost=146 get_reroll_cost=44 get_round_cost_base=158 get_round_data=158 sha256=8a362f74c573a729a71f392b6a9ad3243c10d5756b1ee7ffc7b528806d797515 bytes=258555"
+  },
+  {
+   "id": "par04.selector_probe",
+   "status": "PASS",
+   "detail": "rc=0 original PASS=6 candidate mismatch findings=5 json_sha256=a30a2947988b78e3c169a0fe24566d05ffa663b83f4510746c778a14fb8e6ddc (report a30a2947...)"
+  },
+  {
+   "id": "par08.candidate_pins",
+   "status": "PASS",
+   "detail": "8/8 candidate file sha256 pins match"
+  },
+  {
+   "id": "par08.story_counts",
+   "status": "PASS",
+   "detail": "decoded assets=126 raw assets=127 raw CBS_ScriptAsset=126 exports=6547 non-root=6421 properties=6541"
+  },
+  {
+   "id": "par08.story_stale_hash",
+   "status": "PASS",
+   "detail": "compile_story --check rc=1: committed bundle/index (07185bc0/b587603b) rejected vs regenerated expected 1292aaaa/b90cff5c (single stale command_schema_sha256 field)"
+  },
+  {
+   "id": "par08.story_regen",
+   "status": "PASS",
+   "detail": "rc=0 regen bundle=1292aaaacbba index=b90cff5c3375 fragment=fff14f14cae0"
+  },
+  {
+   "id": "par08.story_semantic_diff",
+   "status": "PASS",
+   "detail": "semantic diff paths=['/source/command_schema_sha256']"
+  },
+  {
+   "id": "par08.loc_compile_check",
+   "status": "PASS",
+   "detail": "rc=0 hashes ce6fbc26/476c8019/d3033aea present=True"
+  },
+  {
+   "id": "par08.loc_verify_extracts",
+   "status": "PASS",
+   "detail": "rc=0 counts line matched=True"
+  },
+  {
+   "id": "par08.av_cue_table_check",
+   "status": "PASS",
+   "detail": "rc=0 sha 5c38fa85/25213=True"
+  },
+  {
+   "id": "par08.loc_independent_counts",
+   "status": "PASS",
+   "detail": "entries=1447 languages=15 values=21705 chars=863185"
+  },
+  {
+   "id": "par08.text_json_system_casing",
+   "status": "MISMATCH",
+   "detail": "System entries=33 keys=33 mismatched=33 missing (key,lang) lookups=99 (33 x {{zh-Hans,zh-Hant,pt-BR}}); case-normalized diffs=0; port languages=['zh-hans', 'zh-hant', 'pt-br']"
+  },
+  {
+   "id": "par12.shader_manifest_pins",
+   "status": "PASS",
+   "detail": "LF 2954 B sha=456d857f33c8 git-blob=aa35beeebebe ; CRLF 3059 B sha=8cfd506e4228 = final_delivery.shader_manifest_sha256 ; 7/7 records=True"
+  },
+  {
+   "id": "par12.report_git_blob_typo",
+   "status": "MISMATCH",
+   "detail": "par12 report cites git blob 'aa35beeb...' but actual git hash-object=aa35beeebebe04d46a52792973b3bd05d1489f1f (8th hex char typo b->e; content sha256/CRLF hashes all correct)"
+  }
+ ],
+ "counts": {
+  "total": 28,
+  "PASS": 24,
+  "MISMATCH": 4,
+  "FAIL": 0
+ }
+}
