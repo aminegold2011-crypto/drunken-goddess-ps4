@@ -1,0 +1,484 @@
+{
+  "schema": "dg.rendering.sources/1",
+  "uproject": {
+    "engine_association": "5.8",
+    "file_version": 3,
+    "category": "",
+    "plugins": {
+      "total": 135,
+      "enabled_count": 101,
+      "disabled_count": 34,
+      "enabled": [
+        "ActorLayerUtilities",
+        "AnimationSharing",
+        "ArchVisCharacter",
+        "AssetTags",
+        "AudioCapture",
+        "AudioInsightsRuntime",
+        "AudioSynesthesia",
+        "AudioWidgets",
+        "AvfMedia",
+        "BackChannel",
+        "BinkMedia",
+        "BlueprintAssist",
+        "CableComponent",
+        "ChaosCaching",
+        "ChaosNiagara",
+        "ChaosUserDataPT",
+        "CharacterAI",
+        "ChobiScript",
+        "ChobiScriptToolset",
+        "Chooser",
+        "ChunkDownloader",
+        "CommonUI",
+        "CompositeCore",
+        "ComputeFramework",
+        "ConsoleVariables",
+        "ControlRigPhysics",
+        "CustomMeshComponent",
+        "CustomThumbnail",
+        "Dataflow",
+        "DatasmithContent",
+        "DeformerGraph",
+        "DumpGPUServices",
+        "EOSShared",
+        "EditorToolset",
+        "ElectraPlayer",
+        "FacialAnimation",
+        "Fracture",
+        "GASToolsets",
+        "GameplayAbilities",
+        "GameplayStateTree",
+        "GeometryCollectionPlugin",
+        "GeometryDataflow",
+        "GeometryScripting",
+        "GoogleCloudMessaging",
+        "HardwareEncoders",
+        "HealthChecker",
+        "ImGui",
+        "InputDebugging",
+        "InterchangeAxfAssets",
+        "JsonBlueprintUtilities",
+        "LauncherChunkInstaller",
+        "LevelSnapshots",
+        "LiveCodingToolset",
+        "LocalizableMessage",
+        "LocalizeSystemToolset",
+        "MVVMToolset",
+        "MediaPlate",
+        "Metasound",
+        "ModelContextProtocol",
+        "ModelViewViewModel",
+        "ModelViewViewModelPreview",
+        "ModelingToolsEditorMode",
+        "MovieSceneTextTrack",
+        "MsQuic",
+        "Mutable",
+        "MutableAssetUserData",
+        "NamingTokens",
+        "NiagaraSimCaching",
+        "NiagaraToolsets",
+        "NiagaraUIRenderer",
+        "OnlineSubsystemSteam",
+        "PCG",
+        "PSD2UMG",
+        "PhysicsControl",
+        "ProceduralMeshComponent",
+        "ResonanceAudio",
+        "RuntimeTelemetry",
+        "SQLiteCore",
+        "SignificanceManager",
+        "SkeletalMerging",
+        "SoundFields",
+        "SteamInputBridge",
+        "SteamShared",
+        "Synthesis",
+        "Takes",
+        "TargetingSystem",
+        "TcpMessaging",
+        "Text3D",
+        "TextureGraph",
+        "TmvMedia",
+        "UMGToolSet",
+        "UObjectPlugin",
+        "UdpMessaging",
+        "UserToolBoxBasicCommand",
+        "UserToolBoxCore",
+        "VClipperKun",
+        "VariantManagerContent",
+        "WaveTable",
+        "WebMMedia",
+        "WebMMoviePlayer",
+        "WorldMetrics"
+      ],
+      "disabled": [
+        "AndroidDeviceProfileSelector",
+        "AndroidFileServer",
+        "AndroidMedia",
+        "AndroidMoviePlayer",
+        "AndroidPermission",
+        "AppleImageUtils",
+        "AppleMoviePlayer",
+        "Bridge",
+        "CameraShakePreviewer",
+        "ChaosCloth",
+        "ExampleDeviceProfileSelector",
+        "Fab",
+        "GLTFExporter",
+        "GitSourceControl",
+        "GooglePAD",
+        "Html2UMG",
+        "IOSDeviceProfileSelector",
+        "Interchange",
+        "InterchangeAssets",
+        "InterchangeEditor",
+        "InterchangeTests",
+        "LinuxDeviceProfileSelector",
+        "LocationServicesBPLibrary",
+        "MeshPainting",
+        "MetaHumanSDK",
+        "MobilePatchingUtils",
+        "NFORDenoise",
+        "NNEDenoiser",
+        "OnlineSubsystemGooglePlay",
+        "OnlineSubsystemIOS",
+        "PerforceSourceControl",
+        "PlasticSourceControl",
+        "SpeedTreeImporter",
+        "UnrealProtocol"
+      ]
+    }
+  },
+  "ini": {
+    "DefaultEngine.ini": {
+      "GameMapsSettings": {
+        "EditorStartupMap": "/Game/Bacchus/Maps/Boot.Boot",
+        "GameDefaultMap": "/Game/Bacchus/Maps/Boot.Boot"
+      },
+      "RendererSettings": {
+        "r.AllowStaticLighting": "False",
+        "r.AntiAliasingMethod": "1",
+        "r.CustomDepth": "3",
+        "r.DefaultFeature.AutoExposure.ExtendDefaultLuminanceRange": "True",
+        "r.DefaultFeature.AutoExposure.Method": "0",
+        "r.DefaultFeature.LocalExposure.HighlightContrastScale": "0.8",
+        "r.DefaultFeature.LocalExposure.ShadowContrastScale": "0.8",
+        "r.DefaultFeature.MotionBlur": "False",
+        "r.DynamicGlobalIlluminationMethod": "0",
+        "r.GenerateMeshDistanceFields": "False",
+        "r.Nanite": "False",
+        "r.Nanite.ProjectEnabled": "False",
+        "r.RayTracing.RayTracingProxies.ProjectEnabled": "False",
+        "r.ReflectionMethod": "0",
+        "r.Shadow.Virtual.Enable": "0",
+        "r.SkinCache.CompileShaders": "False",
+        "r.Substrate": "True",
+        "r.Substrate.ProjectGBufferFormat": "0"
+      },
+      "WindowsTargetSettings": {
+        "AudioCallbackBufferFrameSize": "1024",
+        "AudioMaxChannels": "0",
+        "AudioNumBuffersToEnqueue": "1",
+        "AudioNumSourceWorkers": "4",
+        "AudioSampleRate": "48000",
+        "AutoStreamingThreshold": "0.000000",
+        "CacheSizeKB": "65536",
+        "Compiler": "Default",
+        "CompressionOverrides": "(bOverrideCompressionTimes=False,DurationThreshold=5.000000,MaxNumRandomBranches=0,SoundCueQualityIndex=0)",
+        "CompressionQualityModifier": "1.000000",
+        "D3D11TargetedShaderFormats": [
+          "-PCD3D_SM5",
+          "+PCD3D_SM5"
+        ],
+        "D3D12TargetedShaderFormats": [
+          "-PCD3D_SM5"
+        ],
+        "DefaultGraphicsRHI": "DefaultGraphicsRHI_DX11",
+        "HighSampleRate": "32000.000000",
+        "LowSampleRate": "12000.000000",
+        "MaxChunkSizeOverrideKB": "0",
+        "MaxSampleRate": "48000.000000",
+        "MedSampleRate": "24000.000000",
+        "MinSampleRate": "8000.000000",
+        "OcclusionPlugin": "",
+        "ReverbPlugin": "",
+        "SoundCueCookQualityIndex": "-1",
+        "SourceDataOverridePlugin": "",
+        "SpatializationPlugin": "",
+        "bGenerateNaniteFallbackMeshes": "True",
+        "bResampleForDevice": "False"
+      },
+      "HardwareTargetingSettings": {
+        "AppliedDefaultGraphicsPerformance": "Maximum",
+        "AppliedTargetedHardwareClass": "Desktop",
+        "DefaultGraphicsPerformance": "Maximum",
+        "TargetedHardwareClass": "Desktop"
+      },
+      "UserInterfaceSettings": {
+        "CustomScalingRuleClass": "/Script/Bacchus.BCS_DPICustomScalingRule",
+        "FontDPI": "72",
+        "FontDPIPreset": "Standard",
+        "HardwareCursors": "((Default, (CursorPath=\"Slate/Cursors/MouseCursor_Arrow\",HotSpot=(X=0.070000,Y=0.060000))),(Hand, (CursorPath=\"Slate/Cursors/MouseCursor_Hand\",HotSpot=(X=0.150000,Y=0.060000))),(Crosshairs, (CursorPath=\"Slate/Cursors/MouseCursor_Choice\",HotSpot=(X=0.040000,Y=0.220000))))",
+        "RenderFocusRule": "Never",
+        "UIScaleRule": "Custom",
+        "bAllowHighDPIInGameMode": "True",
+        "bAuthorizeAutomaticWidgetVariableCreation": "False",
+        "bEnableDistanceFieldFontRasterization": "True"
+      },
+      "Engine": {
+        "bSmoothFrameRate": "False",
+        "WorldSettingsClassName": "/Script/Bacchus.BCS_WorldSettings",
+        "GameUserSettingsClassName": "/Script/Bacchus.BCS_GameUserSettings",
+        "GameViewportClientClassName": "/Script/UINavigation.UINavGameViewportClient",
+        "bPauseOnLossOfFocus": "False"
+      },
+      "SlateRenderer": {
+        "SdfFontAtlasSize": "2048"
+      },
+      "SystemSettings": {
+        "CommonInput.EnableGamepadPlatformCursor": "1",
+        "CommonUI.AlwaysShowCursor": "1",
+        "CommonUI.Debug.CheckGameViewportClientValid": "0",
+        "Slate.MaxFontAtlasPagesBeforeFlush": "4",
+        "Slate.MaxFontNonAtlasTexturesBeforeFlush": "4",
+        "r.TranslucencyLightingVolume": "0"
+      },
+      "PlatformFeatures": {
+        "SaveGameSystemModule": "MySaveModule"
+      },
+      "OnlineSubsystem": {
+        "DefaultPlatformService": "Steam"
+      }
+    },
+    "DefaultGame.ini": {
+      "sections": {
+        "ProjectPackagingSettings": {
+          "Build": "IfProjectHasCode",
+          "BuildConfiguration": "PPBC_Development",
+          "FullRebuild": "False",
+          "ForDistribution": "False",
+          "UsePakFile": "True",
+          "bUseIoStore": "True",
+          "bUseZenStore": "False",
+          "bCompressed": "True",
+          "PackageCompressionFormat": "Oodle",
+          "PackageCompressionMethod": "Kraken",
+          "PackageCompressionLevel_DebugDevelopment": "4",
+          "PackageCompressionLevel_TestShipping": "4",
+          "PackageCompressionLevel_Distribution": "7",
+          "bShareMaterialShaderCode": "True",
+          "bDeterministicShaderCodeOrder": "False",
+          "bSharedMaterialNativeLibraries": "True",
+          "bSkipMovies": "False",
+          "bCookMapsOnly": "True",
+          "bCookAll": "False",
+          "bSkipEditorContent": "True",
+          "MapsToCook": [
+            "+(FilePath=\"/Game/Bacchus/Maps/Boot\")",
+            "+(FilePath=\"/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame\")"
+          ],
+          "DirectoriesToAlwaysCook": [
+            "+(Path=\"/Game/Bacchus/Gameplay/MainGame\")",
+            "+(Path=\"/Game/Bacchus/ChobiScript\")",
+            "+(Path=\"/Game/Bacchus/Text\")",
+            "+(Path=\"/Game/Bacchus/Audio/Voice\")",
+            "+(Path=\"/Game/Bacchus/Audio/VoiceEffect\")",
+            "+(Path=\"/Game/Bacchus/Gameplay/Input\")",
+            "+(Path=\"/UINavigation/Input\")"
+          ],
+          "DirectoriesToNeverCook": [
+            "+(Path=\"/Game/Bacchus/Gameplay/MainGame/SkillItem/OLD\")",
+            "+(Path=\"/Game/Bacchus/Text/OLD\")",
+            "+(Path=\"/Game/Bacchus/Promotion\")",
+            "+(Path=\"/Game/Bacchus/Art/Comic/Test\")"
+          ],
+          "DirectoriesToAlwaysStageAsUFS": [
+            "+(Path=\"Movie\")",
+            "+(Path=\"Slate\")"
+          ],
+          "DirectoriesToAlwaysStageAsNonUFS": [
+            "+(Path=\"Config/SteamInput\")"
+          ],
+          "InternationalizationPreset": "All",
+          "CulturesToStage": [
+            "-en",
+            "+en",
+            "+ja",
+            "+zh-Hans",
+            "+zh-Hant",
+            "+ko",
+            "+ru",
+            "+fr",
+            "+de",
+            "+es-ES",
+            "+es-419",
+            "+it",
+            "+pt-BR",
+            "+pl",
+            "+tr",
+            "+th"
+          ]
+        },
+        "BinkMoviePlayerSettings": {
+          "BinkBufferMode": "MP_Bink_PreloadAll",
+          "BinkSoundTrack": "MP_Bink_Sound_None"
+        },
+        "CommonUISettings": {
+          "CommonButtonAcceptKeyHandling": "TriggerClick"
+        },
+        "GeneralProjectSettings": {
+          "ProjectName": "PUKEY GODDESS SHOT TRICK",
+          "ProjectVersion": "1.0.2",
+          "CompanyName": "Alliance Arts Inc.",
+          "ProjectDisplayedTitle": "PUKEY GODDESS SHOT TRICK"
+        },
+        "BCS_DeveloperSettings_Demo": {
+          "DemoLabel": "DEMO Ver.1.0.2",
+          "DemoSteamAppId": "5253020"
+        }
+      },
+      "selected_media_movie_keys": {
+        "/Script/Bacchus.BCS_ChobiSettings": {
+          "ComicMediaHandlerTag": "(TagName=\"Bacchus.Media.Handler.Comic\")",
+          "ComicMediaPlayer": "/Game/Bacchus/Art/UI/Comic/MP_Comic_Movie.MP_Comic_Movie",
+          "ComicMediaTexture": "/Game/Bacchus/Art/UI/Comic/MT_Comic_Movie.MT_Comic_Movie",
+          "FullscreenMovieSoundClass": "/Game/Bacchus/Audio/SC_SE.SC_SE"
+        },
+        "/Script/Bacchus.BCS_DeveloperSettings_Debug": {
+          "DebugMediaPlayers": [
+            "+(DisplayName=\"00\",MediaPlayer=\"/Game/Bacchus/Gameplay/Character/Fam/MP_MainGame_Fam_00.MP_MainGame_Fam_00\",MediaTexture=\"/Game/Bacchus/Gameplay/Character/Fam/MT_MainGame_Fam_00.MT_MainGame_Fam_00\")",
+            "+(DisplayName=\"01\",MediaPlayer=\"/Game/Bacchus/Gameplay/Character/Fam/MP_MainGame_Fam_01.MP_MainGame_Fam_01\",MediaTexture=\"/Game/Bacchus/Gameplay/Character/Fam/MT_MainGame_Fam_01.MT_MainGame_Fam_01\")"
+          ]
+        },
+        "/Script/Bacchus.BCS_DeveloperSettings_UserSettings": {
+          "BGMSoundClass": "/Game/Bacchus/Audio/SC_BGM.SC_BGM",
+          "MasterSoundClass": "/Game/Bacchus/Audio/SC_Master.SC_Master",
+          "SESoundClass": "/Game/Bacchus/Audio/SC_SE.SC_SE",
+          "VoiceSoundClass": "/Game/Bacchus/Audio/SC_Voice.SC_Voice"
+        },
+        "/Script/UnrealEd.ProjectPackagingSettings": {
+          "bSkipMovies": "False"
+        }
+      }
+    },
+    "DefaultScalability.ini": {
+      "PostProcessQuality@0": {
+        "r.AmbientOcclusionLevels": "0"
+      },
+      "PostProcessQuality@1": {
+        "r.AmbientOcclusionLevels": "0"
+      },
+      "PostProcessQuality@2": {
+        "r.AmbientOcclusionLevels": "0"
+      },
+      "PostProcessQuality@3": {
+        "r.AmbientOcclusionLevels": "0"
+      },
+      "PostProcessQuality@Cine": {
+        "r.AmbientOcclusionLevels": "0"
+      },
+      "ShadowQuality@2": {
+        "r.LightFunctionQuality": "1",
+        "r.ShadowQuality": "3",
+        "r.Shadow.CSM.MaxCascades": "4",
+        "r.Shadow.MaxResolution": "1024",
+        "r.Shadow.MaxCSMResolution": "1024",
+        "r.Shadow.RadiusThreshold": "0.05",
+        "r.Shadow.DistanceScale": "0.85",
+        "r.Shadow.CSM.TransitionScale": "0.8",
+        "r.Shadow.PreShadowResolutionFactor": "0.5",
+        "r.DistanceFieldShadowing": "0",
+        "r.VolumetricFog": "0",
+        "r.LightMaxDrawDistanceScale": "0.5",
+        "r.CapsuleShadows": "1",
+        "r.Shadow.Virtual.MaxPhysicalPages": "512",
+        "r.Shadow.Virtual.ResolutionLodBiasDirectional": "0.0",
+        "r.Shadow.Virtual.ResolutionLodBiasDirectionalMoving": "0.0",
+        "r.Shadow.Virtual.ResolutionLodBiasLocal": "1.0",
+        "r.Shadow.Virtual.ResolutionLodBiasLocalMoving": "2.0",
+        "r.Shadow.Virtual.SMRT.RayCountDirectional": "4",
+        "r.Shadow.Virtual.SMRT.SamplesPerRayDirectional": "2",
+        "r.Shadow.Virtual.SMRT.RayCountLocal": "4",
+        "r.Shadow.Virtual.SMRT.SamplesPerRayLocal": "2",
+        "r.Shadow.Virtual.MarkCoarsePagesLocal": "2",
+        "r.MegaLights.NumSamplesPerPixel": "2",
+        "r.MegaLights.DownsampleMode": "2",
+        "r.MegaLights.ScreenTraces.Quality": "0",
+        "r.MegaLights.FrontLayerTranslucency.Allow": "0",
+        "r.MegaLights.FrontLayerTranslucency.SpecularOnly": "1",
+        "r.MegaLights.FrontLayerTranslucency.SoftShadows": "0",
+        "r.MegaLights.FrontLayerTranslucency.TexturedRectLights": "0",
+        "r.MegaLights.Spatial.UseHistorySpatialVariance": "0",
+        "r.MegaLights.Volume.GridPixelSize": "16",
+        "r.MegaLights.Volume.GridSizeZ": "64"
+      }
+    }
+  },
+  "shader_archives": [
+    {
+      "path": "Engine/GlobalShaderCache-PCD3D_SM5.bin",
+      "kind": "global_shader_cache",
+      "bytes": 1931865,
+      "sha256": "a50bf3ce8c56df13867e60ed1b6af4fc4e1b7b755ffbd991357a167dc6bc481b"
+    },
+    {
+      "path": "PUKEY_GODDESS_SHOT_TRICK/Content/ShaderArchive-Global-PCD3D_SM5-PCD3D_SM5.ushaderbytecode",
+      "kind": "shader_archive",
+      "bytes": 107656,
+      "sha256": "86b94f982a189e1b6be218d05f1315665333a02990acb3263f581f1906b059fe"
+    },
+    {
+      "path": "PUKEY_GODDESS_SHOT_TRICK/Content/ShaderArchive-PUKEY_GODDESS_SHOT_TRICK-PCD3D_SM5-PCD3D_SM5.ushaderbytecode",
+      "kind": "shader_archive",
+      "bytes": 37528,
+      "sha256": "c48f1a8558f92865fca2b9fcc9f407bb18ab83cf4bea32c22b1f9896bdd0befb"
+    },
+    {
+      "path": "PUKEY_GODDESS_SHOT_TRICK/Content/ShaderTypeInfo-Global-PCD3D_SM5-PCD3D_SM5.stinfo",
+      "kind": "shader_type_info",
+      "bytes": 47360,
+      "sha256": "98ebe9a2f0b25d32fdf8173b92380deaf035fac50ea08db18248ada83047f513"
+    },
+    {
+      "path": "PUKEY_GODDESS_SHOT_TRICK/Content/ShaderTypeInfo-PUKEY_GODDESS_SHOT_TRICK-PCD3D_SM5-PCD3D_SM5.stinfo",
+      "kind": "shader_type_info",
+      "bytes": 13824,
+      "sha256": "bbc245ac1da2519f672de0fe053d579407b46373f0c5916739bd801abefe09bc"
+    }
+  ],
+  "other_extracted": [
+    {
+      "path": "PUKEY_GODDESS_SHOT_TRICK/AssetRegistry.bin",
+      "kind": "other_extracted",
+      "bytes": 1299548,
+      "sha256": "4732af254fc9cdb11b2a3bf4b408b1723defdc61acf25fc8100617a9e54abea1"
+    }
+  ],
+  "pak_files": [
+    {
+      "name": "PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+      "bytes": 592471391,
+      "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+    },
+    {
+      "name": "PUKEY_GODDESS_SHOT_TRICK-Windows.ucas",
+      "bytes": 390163568,
+      "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b"
+    },
+    {
+      "name": "PUKEY_GODDESS_SHOT_TRICK-Windows.utoc",
+      "bytes": 849459,
+      "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0"
+    },
+    {
+      "name": "global.ucas",
+      "bytes": 3485872,
+      "sha256": "40c9c3bb050cf4eaf2c863e80603dae1b67347465b276fccf5de6bcacef17412"
+    },
+    {
+      "name": "global.utoc",
+      "bytes": 842,
+      "sha256": "df13f8e852adcf1deefc024e1507c7e576e9f81c246750a4428d9696ff2d6ada"
+    }
+  ]
+}
