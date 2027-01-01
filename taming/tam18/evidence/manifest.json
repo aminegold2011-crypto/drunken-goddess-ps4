@@ -1,0 +1,171 @@
+{
+ "schema": "tam18-manifest/1",
+ "task": "tam18",
+ "baseline": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 275,
+  "markers_total": 23496,
+  "hard_markers_total": 0,
+  "hard_marker_files": [],
+  "per_code_top": {
+   "CS0030": 6795,
+   "CS1061": 1463,
+   "CS0019": 1235,
+   "CS0266": 769,
+   "CS0037": 685,
+   "CS0122": 680,
+   "CS0029": 294,
+   "CS0023": 211,
+   "CS0104": 169,
+   "CS0117": 147,
+   "CS1503": 77,
+   "CS1510": 67
+  }
+ },
+ "after": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 275,
+  "markers_total": 23496,
+  "hard_markers_total": 0,
+  "hard_marker_files": [],
+  "per_code_top": {
+   "CS0030": 6795,
+   "CS1061": 1463,
+   "CS0019": 1235,
+   "CS0266": 769,
+   "CS0037": 685,
+   "CS0122": 680,
+   "CS0029": 294,
+   "CS0023": 211,
+   "CS0104": 169,
+   "CS0117": 147,
+   "CS1503": 77,
+   "CS1510": 67
+  }
+ },
+ "delta": {
+  "errors": 0,
+  "files_with_errors": 0,
+  "files_zero_error": 0,
+  "files_zero_error_zero_markers": 0,
+  "markers": 0,
+  "hard_markers": 0
+ },
+ "overrides_delivered": [],
+ "overrides_count": 0,
+ "blocked_files": {
+  "WRMY/Legal/BuyFullVersionMenu.cs": {
+   "sha256_baseline": "bdf4e2adf7ae4a743015278981b39dfa6386709fd6da8d0e09b122b86b520bce",
+   "before_errors": 269,
+   "before_markers": 395,
+   "after_errors": 269,
+   "after_markers": 395,
+   "status": "blocked_documented"
+  },
+  "SleepCutController.cs": {
+   "sha256_baseline": "369b55d52be3bc8377acbe76a93b31802797f4817f83b662f4ba3275f6f36259",
+   "before_errors": 248,
+   "before_markers": 391,
+   "after_errors": 248,
+   "after_markers": 391,
+   "status": "blocked_documented"
+  },
+  "TooltipPanel.cs": {
+   "sha256_baseline": "b8f910219777fe2112fb97e68e0ac8f86ff208594b5287407c6acd5010bfda77",
+   "before_errors": 248,
+   "before_markers": 440,
+   "after_errors": 248,
+   "after_markers": 440,
+   "status": "blocked_documented"
+  },
+  "VoiceReferenceReel.cs": {
+   "sha256_baseline": "32817c7251bedd6107664131cb33b01138381e766c5be027cb2e119545847205",
+   "before_errors": 230,
+   "before_markers": 310,
+   "after_errors": 230,
+   "after_markers": 310,
+   "status": "blocked_documented"
+  },
+  "LockerMiniGame/LockerGameManager.cs": {
+   "sha256_baseline": "925f367623a6bb445888a4f38496c54e8c4715333b4bd7f8a0b26bc4a1a4ca8f",
+   "before_errors": 217,
+   "before_markers": 536,
+   "after_errors": 217,
+   "after_markers": 536,
+   "status": "blocked_documented"
+  }
+ },
+ "target_files_sha256": {
+  "WRMY/Legal/BuyFullVersionMenu.cs": "bdf4e2adf7ae4a743015278981b39dfa6386709fd6da8d0e09b122b86b520bce",
+  "SleepCutController.cs": "369b55d52be3bc8377acbe76a93b31802797f4817f83b662f4ba3275f6f36259",
+  "TooltipPanel.cs": "b8f910219777fe2112fb97e68e0ac8f86ff208594b5287407c6acd5010bfda77",
+  "VoiceReferenceReel.cs": "32817c7251bedd6107664131cb33b01138381e766c5be027cb2e119545847205",
+  "LockerMiniGame/LockerGameManager.cs": "925f367623a6bb445888a4f38496c54e8c4715333b4bd7f8a0b26bc4a1a4ca8f"
+ },
+ "evidence_files": {
+  "blockers.json": {
+   "bytes": 81084,
+   "sha256": "23a4328b45049dbd0cf4e4ba58298a6df12c537e4cf606dfb1dba2fb3c9691ef"
+  },
+  "helpers_status.json": {
+   "bytes": 1707,
+   "sha256": "25432ea7586dcfb4eb40e2bdf85a49fd686cb35fdfb5eb5a6755c371b177df25"
+  },
+  "roslyn/compile_after.json": {
+   "bytes": 19008,
+   "sha256": "4d36ff6a90020231e9d5a751ce0c48ea476b8dac3ae154fef2cb782a7e190e2e"
+  },
+  "roslyn/compile_after.log.gz": {
+   "bytes": 129698,
+   "sha256": "f8b090b24e7e5b4782bacc01e01e5792d452e9d60159fae0b5fa0e3ae0414c9c"
+  },
+  "roslyn/compile_before.json": {
+   "bytes": 19008,
+   "sha256": "a6b09c3ded174e7bfe10dd68a264597e70c31c734850a1225fc62ee1160ba280"
+  },
+  "roslyn/compile_before.log.gz": {
+   "bytes": 129555,
+   "sha256": "e1a86bd124833f06b357ba7b3f190a3f9a370e4201a00e90d3d9a01f570ed83d"
+  },
+  "roslyn/verification.json": {
+   "bytes": 4794,
+   "sha256": "6ddad8c9e26415a379cb5a1f00d9a8e8a876c290062db0496be3611c9f06a2f0"
+  },
+  "trial3_best_effort.json": {
+   "bytes": 2016,
+   "sha256": "3462e56db7f42211aa339d4b0106ac358e7ad202ee714b20fc54f33aeb3d5a65"
+  }
+ },
+ "tools": {
+  "analyze_blockers.py": {
+   "bytes": 5942,
+   "sha256": "fa66d6239c9ac1b511d901ce6bce88a6fa54e23809501170028b5ade68b3ba28"
+  },
+  "best_effort_norm_ilspy.py": {
+   "bytes": 1120,
+   "sha256": "57582ff007535f5b53ef0abafbdc3adea4d9a65b2af59c48c74efea99a506287"
+  },
+  "build_evidence.py": {
+   "bytes": 9421,
+   "sha256": "f4c1ec4744c1be79656fdb12bfe2344178352588c9ed4b55f629fec405553387"
+  },
+  "compile_real.py": {
+   "bytes": 3798,
+   "sha256": "5710de3bcf204d5857daf8a3bab38067a1ebf1d1772e496734a7a06907dcb921"
+  },
+  "verify_tam18.py": {
+   "bytes": 15337,
+   "sha256": "1d4272c918517dff2e03be74be70211353bed3f3d4c3be47e0c2bbccdb7dad0f"
+  }
+ }
+}

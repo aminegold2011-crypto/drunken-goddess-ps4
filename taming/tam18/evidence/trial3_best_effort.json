@@ -1,0 +1,56 @@
+{
+ "schema": "tam18-trial3-best-effort/1",
+ "note": "ILSpy 11.3.0.10298 decompile of C:\taming\\GameAssemblies\\Assembly-CSharp.dll for the five targets + norm_ilspy.py mechanical normalization, compiled in the 388-source wave-3 baseline tree. NOT promoted to overrides: every file still carries Cpp2IL NoteDecompilerIssue loss sites and nonzero errors; only evidence that mechanical normalization cannot resolve IL loss.",
+ "total": {
+  "baseline_errors": 12849,
+  "trial3_errors": 12965,
+  "delta_errors": 116,
+  "baseline_files_with_errors": 111,
+  "trial3_files_with_errors": 111,
+  "baseline_markers_total": 23496,
+  "trial3_markers_total": 22203,
+  "non_target_error_regressions": 0
+ },
+ "targets": {
+  "WRMY/Legal/BuyFullVersionMenu.cs": {
+   "sha256_trial3": "6539ed41332211622909997766397455519da17cacb456ccae9ad5e562b6c8a2",
+   "bytes": 58802,
+   "baseline_errors": 269,
+   "trial3_errors": 259,
+   "baseline_markers": 395,
+   "trial3_markers": 114
+  },
+  "SleepCutController.cs": {
+   "sha256_trial3": "cbf16b00d9b58503341862c5c8ca3e61577f14b2c8c51d34e7ee5bdd4601ccc4",
+   "bytes": 102697,
+   "baseline_errors": 248,
+   "trial3_errors": 302,
+   "baseline_markers": 391,
+   "trial3_markers": 124
+  },
+  "TooltipPanel.cs": {
+   "sha256_trial3": "b26039b505227cef2f7ca414250c839ad21137e14997841e14e0b623ddeb02aa",
+   "bytes": 51612,
+   "baseline_errors": 248,
+   "trial3_errors": 240,
+   "baseline_markers": 440,
+   "trial3_markers": 174
+  },
+  "VoiceReferenceReel.cs": {
+   "sha256_trial3": "132504c371ad4f569e0dc4c95a0efc8872f5ddee6f962e005fa8c75d4fe4cd25",
+   "bytes": 73476,
+   "baseline_errors": 230,
+   "trial3_errors": 232,
+   "baseline_markers": 310,
+   "trial3_markers": 136
+  },
+  "LockerMiniGame/LockerGameManager.cs": {
+   "sha256_trial3": "a417b62c7e08fdc2c34c189e2202268455ea09b8b73969a5f0049b4db94ffdf9",
+   "bytes": 110943,
+   "baseline_errors": 217,
+   "trial3_errors": 295,
+   "baseline_markers": 536,
+   "trial3_markers": 231
+  }
+ }
+}

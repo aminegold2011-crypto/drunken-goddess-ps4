@@ -1,0 +1,3149 @@
+{
+ "schema": "tam18-blockers/1",
+ "task": "tam18",
+ "baseline": {
+  "tree": "raw388 + parse fixtures + baseline overrides tam02/tam09/tam10/tam11/tam12/tam13 (wave-3), 388 sources",
+  "matches_expected_wave3": true,
+  "before": {
+   "rc": 1,
+   "sources": 388,
+   "refs": 271,
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 275,
+   "markers_total": 23496,
+   "hard_markers_total": 0,
+   "hard_marker_files": [],
+   "per_code_top": {
+    "CS0030": 6795,
+    "CS1061": 1463,
+    "CS0019": 1235,
+    "CS0266": 769,
+    "CS0037": 685,
+    "CS0122": 680,
+    "CS0029": 294,
+    "CS0023": 211,
+    "CS0104": 169,
+    "CS0117": 147,
+    "CS1503": 77,
+    "CS1510": 67
+   }
+  }
+ },
+ "note": "No clean 0-error / 0-active-marker full-file override could be produced for the five cluster-D files. All five remain at their verified wave-3 baseline counts (no partial/WIP override promoted; overrides/ is empty). Every file has Cpp2IL IL-loss notes (unresolved Method not found @180... calls, indirect calls/jumps, unmanaged-memory loads); the unique @180... call targets cannot be resolved from the provided lifted Assembly-CSharp.dll alone because no native libil2cpp binary/global-metadata is available on the RDP. Removing NoteDecompilerIssue calls or inventing the lost logic would be a fake pass, so files are documented as blocked.",
+ "overrides_delivered": [],
+ "files": {
+  "WRMY/Legal/BuyFullVersionMenu.cs": {
+   "path": "WRMY/Legal/BuyFullVersionMenu.cs",
+   "sha256_baseline": "bdf4e2adf7ae4a743015278981b39dfa6386709fd6da8d0e09b122b86b520bce",
+   "bytes": 69736,
+   "lines": 2181,
+   "before_errors": 269,
+   "before_markers": 395,
+   "before_hard_markers": 0,
+   "after_errors": 269,
+   "after_markers": 395,
+   "after_hard_markers": 0,
+   "override_applied": false,
+   "status": "blocked_documented",
+   "reason": "269 baseline Roslyn errors / 395 markers. Cpp2IL-lifted IL loses 81 decompiler-note sites: 32 unresolved calls (6 distinct @180... stubs, including @181BBCFA0 in OnSceneLoaded, @1803EDEC0 in BuildButton/Refresh, @18101C140 in FillBody and repeated type-init stubs @18032B9C0/@18032B9E0/@18032C370), 5 indirect calls through unresolved vtable/class slots, and 44 unmanaged-memory field loads (mostly Boxed Style/Color struct reads). Mechanical normalization (ilspy_all + norm_ilspy: strip //IL_, rewrite (Type)(ref x), backing fields) still leaves 259 errors / 114 markers with 0 non-target regressions; no clean 0/0 file exists, so no partial override was promoted.",
+   "marker_breakdown": {
+    "il_comments": 281,
+    "note_calls": 82,
+    "method_not_found_text": 32
+   },
+   "note_categories": {
+    "unmanaged_memory_access": 44,
+    "unresolved_call": 32,
+    "indirect_call": 5
+   },
+   "hard_note_count": 37,
+   "unresolved_addresses": {
+    "18032B9C0": {
+     "count": 11,
+     "example_lines": [
+      432,
+      692,
+      816,
+      967,
+      1257,
+      1275,
+      1293,
+      1311
+     ],
+     "methods": {
+      "BuildButton": 1,
+      "?": 4,
+      "NewText": 1,
+      "BuildContent": 1,
+      "Refresh": 2,
+      "DDay": 1,
+      "AddLink": 1
+     }
+    },
+    "18032B9E0": {
+     "count": 6,
+     "example_lines": [
+      212,
+      486,
+      489,
+      1127,
+      1130,
+      2159
+     ],
+     "methods": {
+      "?": 6
+     }
+    },
+    "18032C370": {
+     "count": 12,
+     "example_lines": [
+      438,
+      700,
+      823,
+      975,
+      1264,
+      1282,
+      1300,
+      1318
+     ],
+     "methods": {
+      "BuildButton": 1,
+      "?": 5,
+      "NewText": 1,
+      "BuildContent": 1,
+      "Refresh": 2,
+      "DDay": 1,
+      "AddLink": 1
+     }
+    },
+    "1803EDEC0": {
+     "count": 1,
+     "example_lines": [
+      246
+     ],
+     "methods": {
+      "?": 1
+     }
+    },
+    "18101C140": {
+     "count": 1,
+     "example_lines": [
+      1679
+     ],
+     "methods": {
+      "FillBody": 1
+     }
+    },
+    "181BBCFA0": {
+     "count": 1,
+     "example_lines": [
+      133
+     ],
+     "methods": {
+      "OnSceneLoaded": 1
+     }
+    }
+   },
+   "hard_notes": [
+    {
+     "line": 133,
+     "method": "OnSceneLoaded",
+     "method_line": 81,
+     "category": "unresolved_call",
+     "note": "Method not found @181BBCFA0"
+    },
+    {
+     "line": 212,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9E0"
+    },
+    {
+     "line": 246,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @1803EDEC0"
+    },
+    {
+     "line": 432,
+     "method": "BuildButton",
+     "method_line": 329,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 438,
+     "method": "BuildButton",
+     "method_line": 329,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 486,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9E0"
+    },
+    {
+     "line": 489,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9E0"
+    },
+    {
+     "line": 692,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 700,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 738,
+     "method": "?",
+     "method_line": 0,
+     "category": "indirect_call",
+     "note": "Indirect call: [v1223 @ r8_v25 (System.Single)+2A8] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 747,
+     "method": "?",
+     "method_line": 0,
+     "category": "indirect_call",
+     "note": "Indirect call: [v1247 @ r8_v27 (System.IntPtr)+2C8] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 816,
+     "method": "NewText",
+     "method_line": 780,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 823,
+     "method": "NewText",
+     "method_line": 780,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 967,
+     "method": "BuildContent",
+     "method_line": 889,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 975,
+     "method": "BuildContent",
+     "method_line": 889,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 1127,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9E0"
+    },
+    {
+     "line": 1130,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9E0"
+    },
+    {
+     "line": 1257,
+     "method": "Refresh",
+     "method_line": 1170,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 1264,
+     "method": "Refresh",
+     "method_line": 1170,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 1275,
+     "method": "Refresh",
+     "method_line": 1170,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 1282,
+     "method": "Refresh",
+     "method_line": 1170,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 1293,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 1300,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 1311,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 1318,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 1383,
+     "method": "?",
+     "method_line": 0,
+     "category": "indirect_call",
+     "note": "Indirect call: [v939 @ r8_v11+5E8] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1476,
+     "method": "?",
+     "method_line": 0,
+     "category": "indirect_call",
+     "note": "Indirect call: [v976 @ rdx_v33+628] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1493,
+     "method": "?",
+     "method_line": 0,
+     "category": "indirect_call",
+     "note": "Indirect call: [v1016 @ rdx_v47+628] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1596,
+     "method": "DDay",
+     "method_line": 1577,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 1600,
+     "method": "DDay",
+     "method_line": 1577,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 1679,
+     "method": "FillBody",
+     "method_line": 1671,
+     "category": "unresolved_call",
+     "note": "Method not found @18101C140"
+    },
+    {
+     "line": 1863,
+     "method": "AddLink",
+     "method_line": 1776,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 1874,
+     "method": "AddLink",
+     "method_line": 1776,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 1950,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 2051,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 2063,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 2159,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9E0"
+    }
+   ],
+   "methods_with_loss_notes": {
+    "? (L0)": {
+     "count": 48,
+     "hard": 21,
+     "categories": {
+      "unresolved_call": 16,
+      "unmanaged_memory_access": 27,
+      "indirect_call": 5
+     },
+     "examples": [
+      "Method not found @18032B9E0",
+      "Method not found @1803EDEC0",
+      "Method not found @18032B9E0",
+      "Method not found @18032B9E0"
+     ]
+    },
+    "AddLink (L1776)": {
+     "count": 4,
+     "hard": 2,
+     "categories": {
+      "unmanaged_memory_access": 2,
+      "unresolved_call": 2
+     },
+     "examples": [
+      "Unmanaged memory load: [v667 @ rdx_v78 (Il2CppClass<System.Type[]>)+40]",
+      "Method not found @18032B9C0",
+      "Unmanaged memory load: [v667 @ rdx_v78 (Il2CppClass<System.Type[]>)+40]",
+      "Method not found @18032C370"
+     ]
+    },
+    "BuildButton (L329)": {
+     "count": 3,
+     "hard": 2,
+     "categories": {
+      "unmanaged_memory_access": 1,
+      "unresolved_call": 2
+     },
+     "examples": [
+      "Unmanaged memory load: [v489 @ rdx_v68 (Il2CppClass<System.Type[]>)+40]",
+      "Method not found @18032B9C0",
+      "Method not found @18032C370"
+     ]
+    },
+    "BuildContent (L889)": {
+     "count": 3,
+     "hard": 2,
+     "categories": {
+      "unmanaged_memory_access": 1,
+      "unresolved_call": 2
+     },
+     "examples": [
+      "Unmanaged memory load: [v587 @ rdx_v43 (Il2CppClass<System.Type[]>)+40]",
+      "Method not found @18032B9C0",
+      "Method not found @18032C370"
+     ]
+    },
+    "CurrentFont (L1613)": {
+     "count": 1,
+     "hard": 0,
+     "categories": {
+      "unmanaged_memory_access": 1
+     },
+     "examples": [
+      "Unmanaged memory load: [1829A70C1]"
+     ]
+    },
+    "DDay (L1577)": {
+     "count": 2,
+     "hard": 2,
+     "categories": {
+      "unresolved_call": 2
+     },
+     "examples": [
+      "Method not found @18032B9C0",
+      "Method not found @18032C370"
+     ]
+    },
+    "FillBody (L1671)": {
+     "count": 5,
+     "hard": 1,
+     "categories": {
+      "unresolved_call": 1,
+      "unmanaged_memory_access": 4
+     },
+     "examples": [
+      "Method not found @18101C140",
+      "Unmanaged memory load: [v88 @ rcx_v2 (System.String)+1C]",
+      "Unmanaged memory load: [v88 @ rcx_v2 (System.String)+18]",
+      "Unmanaged memory load: [v88 @ rcx_v2 (System.String)+18]"
+     ]
+    },
+    "NewText (L780)": {
+     "count": 5,
+     "hard": 2,
+     "categories": {
+      "unmanaged_memory_access": 3,
+      "unresolved_call": 2
+     },
+     "examples": [
+      "Unmanaged memory load: [v177 @ rdx_v22 (Il2CppClass<System.Type[]>)+40]",
+      "Method not found @18032B9C0",
+      "Method not found @18032C370",
+      "Unmanaged memory load: [v320 @ r8_v7 (Il2CppClass<UnityEngine.UI.Text>)+2A8]"
+     ]
+    },
+    "OnSceneLoaded (L81)": {
+     "count": 1,
+     "hard": 1,
+     "categories": {
+      "unresolved_call": 1
+     },
+     "examples": [
+      "Method not found @181BBCFA0"
+     ]
+    },
+    "Refresh (L1170)": {
+     "count": 7,
+     "hard": 4,
+     "categories": {
+      "unmanaged_memory_access": 3,
+      "unresolved_call": 4
+     },
+     "examples": [
+      "Unmanaged memory load: [1829A70C1]",
+      "Unmanaged memory load: [v406 @ rdx_v59+40]",
+      "Method not found @18032B9C0",
+      "Method not found @18032C370"
+     ]
+    },
+    "Update (L1152)": {
+     "count": 1,
+     "hard": 0,
+     "categories": {
+      "unmanaged_memory_access": 1
+     },
+     "examples": [
+      "Unmanaged memory load: [1829A70C1]"
+     ]
+    },
+    "_003CAddLink_003Eb__0 (L21)": {
+     "count": 1,
+     "hard": 0,
+     "categories": {
+      "unmanaged_memory_access": 1
+     },
+     "examples": [
+      "Unmanaged memory load: [1829A70C1]"
+     ]
+    }
+   },
+   "best_effort_normalized": {
+    "description": "work/tam18/trial3: ilspy_all decompile + norm_ilspy.py (strips //IL_, rewrites (Type)(ref x), backing fields, Object alias); 0 non-target regressions vs baseline",
+    "errors": 259,
+    "markers": 114,
+    "note_categories": {
+     "unmanaged_memory_access": 44,
+     "unresolved_call": 32,
+     "indirect_call": 5
+    },
+    "note_calls": 81
+   }
+  },
+  "SleepCutController.cs": {
+   "path": "SleepCutController.cs",
+   "sha256_baseline": "369b55d52be3bc8377acbe76a93b31802797f4817f83b662f4ba3275f6f36259",
+   "bytes": 108004,
+   "lines": 3779,
+   "before_errors": 248,
+   "before_markers": 391,
+   "before_hard_markers": 0,
+   "after_errors": 248,
+   "after_markers": 391,
+   "after_hard_markers": 0,
+   "override_applied": false,
+   "status": "blocked_documented",
+   "reason": "248 baseline Roslyn errors / 391 markers. Cpp2IL-lifted IL loses 85 decompiler-note sites: 24 unresolved calls (10 distinct @180... stubs incl. @1803B3430 in UpdateHeartbeat, @1803EDE40 in PrepareHeartbeat, @1804E8E70 in RefreshList/ZoomBody/UpdateHeartbeat, @180502710, @181B31120, plus type-init/Reset stubs), 3 indirect calls (incl. RefreshButtonLabels), and 58 unmanaged-memory loads. Mechanical normalization leaves 302 errors / 124 markers with 0 non-target regressions; no clean 0/0 file exists, so no partial override was promoted.",
+   "marker_breakdown": {
+    "il_comments": 267,
+    "note_calls": 100,
+    "method_not_found_text": 24
+   },
+   "note_categories": {
+    "unmanaged_memory_access": 58,
+    "unresolved_call": 24,
+    "indirect_call": 3
+   },
+   "hard_note_count": 27,
+   "unresolved_addresses": {
+    "18032B9C0": {
+     "count": 3,
+     "example_lines": [
+      2114,
+      2133,
+      2152
+     ],
+     "methods": {
+      "ShowStirText": 3
+     }
+    },
+    "18032B9E0": {
+     "count": 2,
+     "example_lines": [
+      1012,
+      1065
+     ],
+     "methods": {
+      "?": 2
+     }
+    },
+    "18032C370": {
+     "count": 5,
+     "example_lines": [
+      944,
+      973,
+      2121,
+      2140,
+      2159
+     ],
+     "methods": {
+      "?": 3,
+      "ShowStirText": 2
+     }
+    },
+    "18032C750": {
+     "count": 4,
+     "example_lines": [
+      225,
+      227,
+      375,
+      377
+     ],
+     "methods": {
+      "?": 2,
+      "MoveNext": 2
+     }
+    },
+    "1803B3430": {
+     "count": 1,
+     "example_lines": [
+      3288
+     ],
+     "methods": {
+      "UpdateHeartbeat": 1
+     }
+    },
+    "1803EDE40": {
+     "count": 2,
+     "example_lines": [
+      3412,
+      3432
+     ],
+     "methods": {
+      "PrepareHeartbeat": 2
+     }
+    },
+    "1804E8E70": {
+     "count": 3,
+     "example_lines": [
+      2574,
+      3071,
+      3249
+     ],
+     "methods": {
+      "RefreshList": 1,
+      "ZoomBody": 1,
+      "UpdateHeartbeat": 1
+     }
+    },
+    "180502710": {
+     "count": 1,
+     "example_lines": [
+      1413
+     ],
+     "methods": {
+      "?": 1
+     }
+    },
+    "18101C140": {
+     "count": 2,
+     "example_lines": [
+      2587,
+      2663
+     ],
+     "methods": {
+      "RefreshList": 1,
+      "?": 1
+     }
+    },
+    "181B31120": {
+     "count": 1,
+     "example_lines": [
+      3354
+     ],
+     "methods": {
+      "?": 1
+     }
+    }
+   },
+   "hard_notes": [
+    {
+     "line": 225,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 227,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 375,
+     "method": "MoveNext",
+     "method_line": 275,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 377,
+     "method": "MoveNext",
+     "method_line": 275,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 944,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 973,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 1012,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9E0"
+    },
+    {
+     "line": 1065,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9E0"
+    },
+    {
+     "line": 1135,
+     "method": "RefreshButtonLabels",
+     "method_line": 1115,
+     "category": "indirect_call",
+     "note": "Indirect call: [v344 @ r8_v7 (Il2CppClass<System.Object>)+5E8] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1413,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @180502710"
+    },
+    {
+     "line": 2114,
+     "method": "ShowStirText",
+     "method_line": 2036,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 2121,
+     "method": "ShowStirText",
+     "method_line": 2036,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 2133,
+     "method": "ShowStirText",
+     "method_line": 2036,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 2140,
+     "method": "ShowStirText",
+     "method_line": 2036,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 2152,
+     "method": "ShowStirText",
+     "method_line": 2036,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 2159,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 2192,
+     "method": "?",
+     "method_line": 0,
+     "category": "indirect_call",
+     "note": "Indirect call: [v876 @ r8_v26 (System.IntPtr)+2C8] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 2300,
+     "method": "?",
+     "method_line": 0,
+     "category": "indirect_call",
+     "note": "Indirect call: [v878 @ r8_v21 (System.IntPtr)+2A8] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 2574,
+     "method": "RefreshList",
+     "method_line": 2500,
+     "category": "unresolved_call",
+     "note": "Method not found @1804E8E70"
+    },
+    {
+     "line": 2587,
+     "method": "RefreshList",
+     "method_line": 2500,
+     "category": "unresolved_call",
+     "note": "Method not found @18101C140"
+    },
+    {
+     "line": 2663,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18101C140"
+    },
+    {
+     "line": 3071,
+     "method": "ZoomBody",
+     "method_line": 3035,
+     "category": "unresolved_call",
+     "note": "Method not found @1804E8E70"
+    },
+    {
+     "line": 3249,
+     "method": "UpdateHeartbeat",
+     "method_line": 3214,
+     "category": "unresolved_call",
+     "note": "Method not found @1804E8E70"
+    },
+    {
+     "line": 3288,
+     "method": "UpdateHeartbeat",
+     "method_line": 3214,
+     "category": "unresolved_call",
+     "note": "Method not found @1803B3430"
+    },
+    {
+     "line": 3354,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @181B31120"
+    },
+    {
+     "line": 3412,
+     "method": "PrepareHeartbeat",
+     "method_line": 3375,
+     "category": "unresolved_call",
+     "note": "Method not found @1803EDE40"
+    },
+    {
+     "line": 3432,
+     "method": "PrepareHeartbeat",
+     "method_line": 3375,
+     "category": "unresolved_call",
+     "note": "Method not found @1803EDE40"
+    }
+   ],
+   "methods_with_loss_notes": {
+    "? (L0)": {
+     "count": 33,
+     "hard": 12,
+     "categories": {
+      "unresolved_call": 10,
+      "unmanaged_memory_access": 21,
+      "indirect_call": 2
+     },
+     "examples": [
+      "Method not found @18032C750",
+      "Method not found @18032C750",
+      "Unmanaged memory load: [181F44CC0]",
+      "Unmanaged memory load: [181F45790]"
+     ]
+    },
+    "BeginStir (L1912)": {
+     "count": 3,
+     "hard": 0,
+     "categories": {
+      "unmanaged_memory_access": 3
+     },
+     "examples": [
+      "Unmanaged memory load: [v358 @ rcx_v36 (Il2CppClass<System.Math>)+E4]",
+      "Unmanaged memory load: [v552 @ rax_v45 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+      "Unmanaged memory load: [v553 @ rcx_v39 (Il2CppStaticFields<UnityEngine.Vector2>)+4]"
+     ]
+    },
+    "EndStir (L2012)": {
+     "count": 1,
+     "hard": 0,
+     "categories": {
+      "unmanaged_memory_access": 1
+     },
+     "examples": [
+      "Unmanaged memory load: [this @ rcx (SleepCutController)+B0]"
+     ]
+    },
+    "Jolt (L3592)": {
+     "count": 3,
+     "hard": 0,
+     "categories": {
+      "unmanaged_memory_access": 3
+     },
+     "examples": [
+      "Unmanaged memory load: [v137 @ rcx_v7 (Il2CppClass<System.Math>)+E4]",
+      "Unmanaged memory load: [v195 @ rax_v10 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+      "Unmanaged memory load: [v196 @ rcx_v10 (Il2CppStaticFields<UnityEngine.Vector2>)+4]"
+     ]
+    },
+    "LabelKey (L1082)": {
+     "count": 1,
+     "hard": 0,
+     "categories": {
+      "unmanaged_memory_access": 1
+     },
+     "examples": [
+      "Unmanaged memory load: [1829A7437]"
+     ]
+    },
+    "LayoutButtons (L1142)": {
+     "count": 3,
+     "hard": 0,
+     "categories": {
+      "unmanaged_memory_access": 3
+     },
+     "examples": [
+      "Unmanaged memory load: [v127 @ rax_v9 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+      "Unmanaged memory load: [this @ rcx (SleepCutController)+44]",
+      "Unmanaged memory load: [v132 @ rcx_v7 (Il2CppStaticFields<UnityEngine.Vector2>)+4]"
+     ]
+    },
+    "MoveNext (L275)": {
+     "count": 2,
+     "hard": 2,
+     "categories": {
+      "unresolved_call": 2
+     },
+     "examples": [
+      "Method not found @18032C750",
+      "Method not found @18032C750"
+     ]
+    },
+    "MoveNext (L95)": {
+     "count": 7,
+     "hard": 0,
+     "categories": {
+      "unmanaged_memory_access": 7
+     },
+     "examples": [
+      "Unmanaged memory load: [v32 @ rbx_v1 (UnityEngine.MonoBehaviour)+20]",
+      "Unmanaged memory load: [v32 @ rbx_v1 (UnityEngine.MonoBehaviour)+20]",
+      "Unmanaged memory load: [v32 @ rbx_v1 (UnityEngine.MonoBehaviour)+90]",
+      "Unmanaged memory load: [v32 @ rbx_v1 (UnityEngine.MonoBehaviour)+20]"
+     ]
+    },
+    "PrepareHeartbeat (L3375)": {
+     "count": 2,
+     "hard": 2,
+     "categories": {
+      "unresolved_call": 2
+     },
+     "examples": [
+      "Method not found @1803EDE40",
+      "Method not found @1803EDE40"
+     ]
+    },
+    "RefreshButtonLabels (L1115)": {
+     "count": 1,
+     "hard": 1,
+     "categories": {
+      "indirect_call": 1
+     },
+     "examples": [
+      "Indirect call: [v344 @ r8_v7 (Il2CppClass<System.Object>)+5E8] (should have been resolved before IL gen)"
+     ]
+    },
+    "RefreshList (L2500)": {
+     "count": 6,
+     "hard": 2,
+     "categories": {
+      "unresolved_call": 2,
+      "unmanaged_memory_access": 4
+     },
+     "examples": [
+      "Method not found @1804E8E70",
+      "Unmanaged memory load: [v712 @ rax_v56+20]",
+      "Unmanaged memory load: [v712 @ rax_v56+20]",
+      "Method not found @18101C140"
+     ]
+    },
+    "ShowStirText (L2036)": {
+     "count": 8,
+     "hard": 5,
+     "categories": {
+      "unmanaged_memory_access": 3,
+      "unresolved_call": 5
+     },
+     "examples": [
+      "Unmanaged memory load: [v574 @ rdx_v53 (Il2CppClass<System.Type[]>)+40]",
+      "Method not found @18032B9C0",
+      "Method not found @18032C370",
+      "Unmanaged memory load: [v741 @ rdx_v51 (Il2CppClass<System.Type[]>)+40]"
+     ]
+    },
+    "SleepCutController (L3718)": {
+     "count": 3,
+     "hard": 0,
+     "categories": {
+      "unmanaged_memory_access": 3
+     },
+     "examples": [
+      "Unmanaged memory load: [v48 @ rax_v3 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+      "Unmanaged memory load: [v49 @ rcx_v3 (Il2CppStaticFields<UnityEngine.Vector2>)+4]",
+      "Unmanaged memory load: [181F45B60]"
+     ]
+    },
+    "Update (L1294)": {
+     "count": 2,
+     "hard": 0,
+     "categories": {
+      "unmanaged_memory_access": 2
+     },
+     "examples": [
+      "Unmanaged memory load: [this @ rcx (SleepCutController)+1C0]",
+      "Unmanaged memory load: [this @ rcx (SleepCutController)+1B4]"
+     ]
+    },
+    "UpdateHeartbeat (L3214)": {
+     "count": 4,
+     "hard": 2,
+     "categories": {
+      "unresolved_call": 2,
+      "unmanaged_memory_access": 2
+     },
+     "examples": [
+      "Method not found @1804E8E70",
+      "Unmanaged memory load: [v302 @ rax_v25+20]",
+      "Unmanaged memory load: [v250 @ rax_v26+1C]",
+      "Method not found @1803B3430"
+     ]
+    },
+    "UpdateStir (L1583)": {
+     "count": 3,
+     "hard": 0,
+     "categories": {
+      "unmanaged_memory_access": 3
+     },
+     "examples": [
+      "Unmanaged memory load: [v181 @ rsi_v5 (UnityEngine.Object)+D0]",
+      "Unmanaged memory load: [v181 @ rsi_v5 (UnityEngine.Object)+D0]",
+      "Unmanaged memory load: [v181 @ rsi_v5 (UnityEngine.Object)+D0]"
+     ]
+    },
+    "ZoomBody (L3035)": {
+     "count": 3,
+     "hard": 1,
+     "categories": {
+      "unresolved_call": 1,
+      "unmanaged_memory_access": 2
+     },
+     "examples": [
+      "Method not found @1804E8E70",
+      "Unmanaged memory load: [v255 @ rax_v27+20]",
+      "Unmanaged memory load: [v241 @ rdx_v21+10]"
+     ]
+    }
+   },
+   "best_effort_normalized": {
+    "description": "work/tam18/trial3: ilspy_all decompile + norm_ilspy.py (strips //IL_, rewrites (Type)(ref x), backing fields, Object alias); 0 non-target regressions vs baseline",
+    "errors": 302,
+    "markers": 124,
+    "note_categories": {
+     "unmanaged_memory_access": 58,
+     "unresolved_call": 24,
+     "indirect_call": 3
+    },
+    "note_calls": 85
+   }
+  },
+  "TooltipPanel.cs": {
+   "path": "TooltipPanel.cs",
+   "sha256_baseline": "b8f910219777fe2112fb97e68e0ac8f86ff208594b5287407c6acd5010bfda77",
+   "bytes": 61254,
+   "lines": 1676,
+   "before_errors": 248,
+   "before_markers": 440,
+   "before_hard_markers": 0,
+   "after_errors": 248,
+   "after_markers": 440,
+   "after_hard_markers": 0,
+   "override_applied": false,
+   "status": "blocked_documented",
+   "reason": "248 baseline Roslyn errors / 440 markers. Cpp2IL-lifted IL loses 126 decompiler-note sites: 48 unresolved calls (type-init/exception stubs @18032B9C0/@18032B9E0/@18032C370 repeated across Build/AddTitle/AddDot/AddDivider/AddBullet/NewBullet/NewText, plus @180003030), 2 indirect jumps (AddDot/AddDivider), and 76 unmanaged-memory loads (Style struct offsets +10/+20/+30/+40/+50/+58, Color locals at rbp_v1, Image/Graphic class slots). Mechanical normalization still leaves 240 errors / 174 markers with 0 non-target regressions; no clean 0/0 file exists, so no partial override was promoted.",
+   "marker_breakdown": {
+    "il_comments": 266,
+    "note_calls": 126,
+    "method_not_found_text": 48
+   },
+   "note_categories": {
+    "unmanaged_memory_access": 76,
+    "unresolved_call": 48,
+    "indirect_jump": 2
+   },
+   "hard_note_count": 50,
+   "unresolved_addresses": {
+    "180003030": {
+     "count": 1,
+     "example_lines": [
+      1465
+     ],
+     "methods": {
+      "?": 1
+     }
+    },
+    "18032B9C0": {
+     "count": 22,
+     "example_lines": [
+      130,
+      151,
+      172,
+      308,
+      332,
+      356,
+      591,
+      612
+     ],
+     "methods": {
+      "Build": 1,
+      "?": 7,
+      "AddTitle": 2,
+      "AddDot": 3,
+      "AddDivider": 3,
+      "AddBullet": 2,
+      "NewBullet": 2,
+      "NewText": 2
+     }
+    },
+    "18032B9E0": {
+     "count": 3,
+     "example_lines": [
+      408,
+      513,
+      1510
+     ],
+     "methods": {
+      "?": 3
+     }
+    },
+    "18032C370": {
+     "count": 22,
+     "example_lines": [
+      137,
+      158,
+      179,
+      318,
+      342,
+      366,
+      598,
+      619
+     ],
+     "methods": {
+      "Build": 1,
+      "?": 7,
+      "AddTitle": 2,
+      "AddDot": 3,
+      "AddDivider": 3,
+      "AddBullet": 2,
+      "NewBullet": 2,
+      "NewText": 2
+     }
+    }
+   },
+   "hard_notes": [
+    {
+     "line": 130,
+     "method": "Build",
+     "method_line": 30,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 137,
+     "method": "Build",
+     "method_line": 30,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 151,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 158,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 172,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 179,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 308,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 318,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 332,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 342,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 356,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 366,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 408,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9E0"
+    },
+    {
+     "line": 513,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9E0"
+    },
+    {
+     "line": 591,
+     "method": "AddTitle",
+     "method_line": 551,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 598,
+     "method": "AddTitle",
+     "method_line": 551,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 612,
+     "method": "AddTitle",
+     "method_line": 551,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 619,
+     "method": "AddTitle",
+     "method_line": 551,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 753,
+     "method": "AddDot",
+     "method_line": 710,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 759,
+     "method": "AddDot",
+     "method_line": 710,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 771,
+     "method": "AddDot",
+     "method_line": 710,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 777,
+     "method": "AddDot",
+     "method_line": 710,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 789,
+     "method": "AddDot",
+     "method_line": 710,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 795,
+     "method": "AddDot",
+     "method_line": 710,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 846,
+     "method": "?",
+     "method_line": 0,
+     "category": "indirect_jump",
+     "note": "Indirect jump: v336 @ rax_v40 (should have been resolved before IL gen)"
+    },
+    {
+     "line": 898,
+     "method": "AddDivider",
+     "method_line": 855,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 904,
+     "method": "AddDivider",
+     "method_line": 855,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 916,
+     "method": "AddDivider",
+     "method_line": 855,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 922,
+     "method": "AddDivider",
+     "method_line": 855,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 934,
+     "method": "AddDivider",
+     "method_line": 855,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 940,
+     "method": "AddDivider",
+     "method_line": 855,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 989,
+     "method": "?",
+     "method_line": 0,
+     "category": "indirect_jump",
+     "note": "Indirect jump: v365 @ rax_v35 (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1051,
+     "method": "AddBullet",
+     "method_line": 998,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 1058,
+     "method": "AddBullet",
+     "method_line": 998,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 1070,
+     "method": "AddBullet",
+     "method_line": 998,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 1077,
+     "method": "AddBullet",
+     "method_line": 998,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 1279,
+     "method": "NewBullet",
+     "method_line": 1212,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 1288,
+     "method": "NewBullet",
+     "method_line": 1212,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 1305,
+     "method": "NewBullet",
+     "method_line": 1212,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 1314,
+     "method": "NewBullet",
+     "method_line": 1212,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 1369,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 1381,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 1402,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 1414,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 1465,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @180003030"
+    },
+    {
+     "line": 1510,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9E0"
+    },
+    {
+     "line": 1581,
+     "method": "NewText",
+     "method_line": 1552,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 1589,
+     "method": "NewText",
+     "method_line": 1552,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 1603,
+     "method": "NewText",
+     "method_line": 1552,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 1611,
+     "method": "NewText",
+     "method_line": 1552,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    }
+   ],
+   "methods_with_loss_notes": {
+    "? (L0)": {
+     "count": 75,
+     "hard": 20,
+     "categories": {
+      "unmanaged_memory_access": 55,
+      "unresolved_call": 18,
+      "indirect_jump": 2
+     },
+     "examples": [
+      "Unmanaged memory load: [v642 @ rdx_v85 (Il2CppClass<System.Type[]>)+40]",
+      "Method not found @18032B9C0",
+      "Method not found @18032C370",
+      "Unmanaged memory load: [v771 @ rdx_v83 (Il2CppClass<System.Type[]>)+40]"
+     ]
+    },
+    "AddBullet (L998)": {
+     "count": 7,
+     "hard": 4,
+     "categories": {
+      "unmanaged_memory_access": 3,
+      "unresolved_call": 4
+     },
+     "examples": [
+      "Unmanaged memory load: [v254 @ rdx_v37 (Il2CppClass<System.Type[]>)+40]",
+      "Method not found @18032B9C0",
+      "Method not found @18032C370",
+      "Unmanaged memory load: [v452 @ rdx_v35 (Il2CppClass<System.Type[]>)+40]"
+     ]
+    },
+    "AddDivider (L855)": {
+     "count": 10,
+     "hard": 6,
+     "categories": {
+      "unmanaged_memory_access": 4,
+      "unresolved_call": 6
+     },
+     "examples": [
+      "Unmanaged memory load: [v175 @ rdx_v31 (Il2CppClass<System.Type[]>)+40]",
+      "Method not found @18032B9C0",
+      "Method not found @18032C370",
+      "Unmanaged memory load: [v383 @ rdx_v29 (Il2CppClass<System.Type[]>)+40]"
+     ]
+    },
+    "AddDot (L710)": {
+     "count": 9,
+     "hard": 6,
+     "categories": {
+      "unmanaged_memory_access": 3,
+      "unresolved_call": 6
+     },
+     "examples": [
+      "Unmanaged memory load: [v172 @ rdx_v31 (Il2CppClass<System.Type[]>)+40]",
+      "Method not found @18032B9C0",
+      "Method not found @18032C370",
+      "Unmanaged memory load: [v354 @ rdx_v29 (Il2CppClass<System.Type[]>)+40]"
+     ]
+    },
+    "AddTitle (L551)": {
+     "count": 7,
+     "hard": 4,
+     "categories": {
+      "unmanaged_memory_access": 3,
+      "unresolved_call": 4
+     },
+     "examples": [
+      "Unmanaged memory load: [v225 @ rdx_v32 (Il2CppClass<System.Type[]>)+40]",
+      "Method not found @18032B9C0",
+      "Method not found @18032C370",
+      "Unmanaged memory load: [v426 @ rdx_v30 (Il2CppClass<System.Type[]>)+40]"
+     ]
+    },
+    "Build (L30)": {
+     "count": 3,
+     "hard": 2,
+     "categories": {
+      "unmanaged_memory_access": 1,
+      "unresolved_call": 2
+     },
+     "examples": [
+      "Unmanaged memory load: [v352 @ rdx_v87 (Il2CppClass<System.Type[]>)+40]",
+      "Method not found @18032B9C0",
+      "Method not found @18032C370"
+     ]
+    },
+    "Clear (L517)": {
+     "count": 1,
+     "hard": 0,
+     "categories": {
+      "unmanaged_memory_access": 1
+     },
+     "examples": [
+      "Unmanaged memory load: [v206 @ rcx_v12 (Il2CppClass<UnityEngine.Object>)+E4]"
+     ]
+    },
+    "NewBullet (L1212)": {
+     "count": 8,
+     "hard": 4,
+     "categories": {
+      "unmanaged_memory_access": 4,
+      "unresolved_call": 4
+     },
+     "examples": [
+      "Unmanaged memory load: [v263 @ rdx_v51 (Il2CppClass<System.Type[]>)+40]",
+      "Method not found @18032B9C0",
+      "Unmanaged memory load: [v263 @ rdx_v51 (Il2CppClass<System.Type[]>)+40]",
+      "Method not found @18032C370"
+     ]
+    },
+    "NewText (L1552)": {
+     "count": 6,
+     "hard": 4,
+     "categories": {
+      "unmanaged_memory_access": 2,
+      "unresolved_call": 4
+     },
+     "examples": [
+      "Unmanaged memory load: [v159 @ rdx_v32 (Il2CppClass<System.Type[]>)+40]",
+      "Method not found @18032B9C0",
+      "Method not found @18032C370",
+      "Unmanaged memory load: [v337 @ rdx_v30 (Il2CppClass<System.Type[]>)+40]"
+     ]
+    }
+   },
+   "best_effort_normalized": {
+    "description": "work/tam18/trial3: ilspy_all decompile + norm_ilspy.py (strips //IL_, rewrites (Type)(ref x), backing fields, Object alias); 0 non-target regressions vs baseline",
+    "errors": 240,
+    "markers": 174,
+    "note_categories": {
+     "unmanaged_memory_access": 76,
+     "unresolved_call": 48,
+     "indirect_jump": 2
+    },
+    "note_calls": 126
+   }
+  },
+  "VoiceReferenceReel.cs": {
+   "path": "VoiceReferenceReel.cs",
+   "sha256_baseline": "32817c7251bedd6107664131cb33b01138381e766c5be027cb2e119545847205",
+   "bytes": 79903,
+   "lines": 2357,
+   "before_errors": 230,
+   "before_markers": 310,
+   "before_hard_markers": 0,
+   "after_errors": 230,
+   "after_markers": 310,
+   "after_hard_markers": 0,
+   "override_applied": false,
+   "status": "blocked_documented",
+   "reason": "230 baseline Roslyn errors / 310 markers. Cpp2IL-lifted IL loses 110 decompiler-note sites: 20 unresolved calls (real lost calls @180ED5740 in SetUpFace, @18149E770 x3 and @180C6BDF0 in FaceFor, @181007A10 x3 in Run-coroutine path, @18032C750 Reset stubs x12), 2 indirect calls, 1 indirect jump (StopRunning), and 87 unmanaged-memory loads (state-machine fields, FaceFor regex groups, PhraseTimes list/dict accesses, static init). Mechanical normalization still leaves 232 errors / 136 markers with 0 non-target regressions; no clean 0/0 file exists, so no partial override was promoted.",
+   "marker_breakdown": {
+    "il_comments": 174,
+    "note_calls": 116,
+    "method_not_found_text": 20
+   },
+   "note_categories": {
+    "unmanaged_memory_access": 87,
+    "unresolved_call": 20,
+    "indirect_call": 2,
+    "indirect_jump": 1
+   },
+   "hard_note_count": 23,
+   "unresolved_addresses": {
+    "18032C750": {
+     "count": 12,
+     "example_lines": [
+      462,
+      464,
+      705,
+      707,
+      839,
+      841,
+      950,
+      952
+     ],
+     "methods": {
+      "?": 6,
+      "MoveNext": 6
+     }
+    },
+    "180C6BDF0": {
+     "count": 1,
+     "example_lines": [
+      1936
+     ],
+     "methods": {
+      "FaceFor": 1
+     }
+    },
+    "180ED5740": {
+     "count": 1,
+     "example_lines": [
+      1847
+     ],
+     "methods": {
+      "SetUpFace": 1
+     }
+    },
+    "181007A10": {
+     "count": 3,
+     "example_lines": [
+      1423,
+      1459,
+      1479
+     ],
+     "methods": {
+      "?": 3
+     }
+    },
+    "18149E770": {
+     "count": 3,
+     "example_lines": [
+      1921,
+      1929,
+      1954
+     ],
+     "methods": {
+      "FaceFor": 3
+     }
+    }
+   },
+   "hard_notes": [
+    {
+     "line": 462,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 464,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 705,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 707,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 839,
+     "method": "MoveNext",
+     "method_line": 755,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 841,
+     "method": "MoveNext",
+     "method_line": 755,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 950,
+     "method": "MoveNext",
+     "method_line": 887,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 952,
+     "method": "MoveNext",
+     "method_line": 887,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 1033,
+     "method": "MoveNext",
+     "method_line": 998,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 1035,
+     "method": "MoveNext",
+     "method_line": 998,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 1423,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @181007A10"
+    },
+    {
+     "line": 1459,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @181007A10"
+    },
+    {
+     "line": 1462,
+     "method": "?",
+     "method_line": 0,
+     "category": "indirect_call",
+     "note": "Indirect call: [v303 @ rcx_v116+18] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1479,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @181007A10"
+    },
+    {
+     "line": 1482,
+     "method": "?",
+     "method_line": 0,
+     "category": "indirect_call",
+     "note": "Indirect call: [v306 @ rcx_v6+18] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1501,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 1503,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 1619,
+     "method": "StopRunning",
+     "method_line": 1600,
+     "category": "indirect_jump",
+     "note": "Indirect jump: v135 @ rax_v10 (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1847,
+     "method": "SetUpFace",
+     "method_line": 1808,
+     "category": "unresolved_call",
+     "note": "Method not found @180ED5740"
+    },
+    {
+     "line": 1921,
+     "method": "FaceFor",
+     "method_line": 1903,
+     "category": "unresolved_call",
+     "note": "Method not found @18149E770"
+    },
+    {
+     "line": 1929,
+     "method": "FaceFor",
+     "method_line": 1903,
+     "category": "unresolved_call",
+     "note": "Method not found @18149E770"
+    },
+    {
+     "line": 1936,
+     "method": "FaceFor",
+     "method_line": 1903,
+     "category": "unresolved_call",
+     "note": "Method not found @180C6BDF0"
+    },
+    {
+     "line": 1954,
+     "method": "FaceFor",
+     "method_line": 1903,
+     "category": "unresolved_call",
+     "note": "Method not found @18149E770"
+    }
+   ],
+   "methods_with_loss_notes": {
+    "? (L0)": {
+     "count": 65,
+     "hard": 11,
+     "categories": {
+      "unmanaged_memory_access": 54,
+      "unresolved_call": 9,
+      "indirect_call": 2
+     },
+     "examples": [
+      "Unmanaged memory load: [v442 @ rcx_v67 (System.Object)+18]",
+      "Unmanaged memory load: [v341 @ rdx_v61 (System.Collections.Generic.List`1<System.Int32>)+18]",
+      "Unmanaged memory load: [v288 @ stack_8_v6 (System.Object)+20+v394 @ rbx_v22 (System.Object)*8]",
+      "Unmanaged memory load: [v288 @ stack_8_v6 (System.Object)+20+v394 @ rbx_v22 (System.Object)*8]"
+     ]
+    },
+    "FaceFor (L1903)": {
+     "count": 4,
+     "hard": 4,
+     "categories": {
+      "unresolved_call": 4
+     },
+     "examples": [
+      "Method not found @18149E770",
+      "Method not found @18149E770",
+      "Method not found @180C6BDF0",
+      "Method not found @18149E770"
+     ]
+    },
+    "IsPlayer (L1677)": {
+     "count": 1,
+     "hard": 0,
+     "categories": {
+      "unmanaged_memory_access": 1
+     },
+     "examples": [
+      "Unmanaged memory load: [1829A673A]"
+     ]
+    },
+    "MoveNext (L1087)": {
+     "count": 1,
+     "hard": 0,
+     "categories": {
+      "unmanaged_memory_access": 1
+     },
+     "examples": [
+      "Unmanaged memory load: [v266 @ rax_v185 (System.Collections.Generic.List`1<System.ValueTuple`2<System.String, System.Func`1<System.Collections.IEnumerator>>>)+18]"
+     ]
+    },
+    "MoveNext (L514)": {
+     "count": 2,
+     "hard": 0,
+     "categories": {
+      "unmanaged_memory_access": 2
+     },
+     "examples": [
+      "Unmanaged memory load: [1829A673A]",
+      "Unmanaged memory load: [1829A673A]"
+     ]
+    },
+    "MoveNext (L755)": {
+     "count": 2,
+     "hard": 2,
+     "categories": {
+      "unresolved_call": 2
+     },
+     "examples": [
+      "Method not found @18032C750",
+      "Method not found @18032C750"
+     ]
+    },
+    "MoveNext (L84)": {
+     "count": 6,
+     "hard": 0,
+     "categories": {
+      "unmanaged_memory_access": 6
+     },
+     "examples": [
+      "Unmanaged memory load: [v1182 @ rax_v51 (System.Collections.Generic.List`1<System.Int32>)+1C]",
+      "Unmanaged memory load: [v1182 @ rax_v51 (System.Collections.Generic.List`1<System.Int32>)+10]",
+      "Unmanaged memory load: [v1182 @ rax_v51 (System.Collections.Generic.List`1<System.Int32>)+10]",
+      "Unmanaged memory load: [v1182 @ rax_v51 (System.Collections.Generic.List`1<System.Int32>)+18]"
+     ]
+    },
+    "MoveNext (L887)": {
+     "count": 2,
+     "hard": 2,
+     "categories": {
+      "unresolved_call": 2
+     },
+     "examples": [
+      "Method not found @18032C750",
+      "Method not found @18032C750"
+     ]
+    },
+    "MoveNext (L998)": {
+     "count": 2,
+     "hard": 2,
+     "categories": {
+      "unresolved_call": 2
+     },
+     "examples": [
+      "Method not found @18032C750",
+      "Method not found @18032C750"
+     ]
+    },
+    "PhraseTimes (L1717)": {
+     "count": 7,
+     "hard": 0,
+     "categories": {
+      "unmanaged_memory_access": 7
+     },
+     "examples": [
+      "Unmanaged memory load: [v82 @ stack_-40_v4 (System.Object)+18]",
+      "Unmanaged memory load: [starts @ r8 (System.Collections.Generic.List`1<System.Int32>)+18]",
+      "Unmanaged memory load: [starts @ r8 (System.Collections.Generic.List`1<System.Int32>)+18]",
+      "Unmanaged memory load: [v82 @ stack_-40_v4 (System.Object)+18]"
+     ]
+    },
+    "SetUpFace (L1808)": {
+     "count": 7,
+     "hard": 1,
+     "categories": {
+      "unresolved_call": 1,
+      "unmanaged_memory_access": 6
+     },
+     "examples": [
+      "Method not found @180ED5740",
+      "Unmanaged memory load: [v441 @ stack_-30+10]",
+      "Unmanaged memory load: [v441 @ stack_-30+10]",
+      "Unmanaged memory load: [v441 @ stack_-30+10]"
+     ]
+    },
+    "Small (L1623)": {
+     "count": 1,
+     "hard": 0,
+     "categories": {
+      "unmanaged_memory_access": 1
+     },
+     "examples": [
+      "Unmanaged memory load: [1829A6736]"
+     ]
+    },
+    "StopRunning (L1600)": {
+     "count": 3,
+     "hard": 1,
+     "categories": {
+      "unmanaged_memory_access": 2,
+      "indirect_jump": 1
+     },
+     "examples": [
+      "Unmanaged memory load: [v151 @ r8_v6 (Il2CppClass<UnityEngine.UI.Text>)+5E8]",
+      "Unmanaged memory load: [v151 @ r8_v6 (Il2CppClass<UnityEngine.UI.Text>)+5F0]",
+      "Indirect jump: v135 @ rax_v10 (should have been resolved before IL gen)"
+     ]
+    },
+    "VoiceReferenceReel (L1996)": {
+     "count": 1,
+     "hard": 0,
+     "categories": {
+      "unmanaged_memory_access": 1
+     },
+     "examples": [
+      "Unmanaged memory load: [181F44AB0]"
+     ]
+    },
+    "VoiceReferenceReel (L2009)": {
+     "count": 6,
+     "hard": 0,
+     "categories": {
+      "unmanaged_memory_access": 6
+     },
+     "examples": [
+      "Unmanaged memory load: [v4 @ rbp_v1 (System.ValueTuple`2<System.Int32, System.String[]>)-80]",
+      "Unmanaged memory load: [v4 @ rbp_v1 (System.ValueTuple`2<System.Int32, System.String[]>)-70]",
+      "Unmanaged memory load: [v4 @ rbp_v1 (System.ValueTuple`2<System.Int32, System.String[]>)-60]",
+      "Unmanaged memory load: [v4 @ rbp_v1 (System.ValueTuple`2<System.Int32, System.String[]>)-50]"
+     ]
+    }
+   },
+   "best_effort_normalized": {
+    "description": "work/tam18/trial3: ilspy_all decompile + norm_ilspy.py (strips //IL_, rewrites (Type)(ref x), backing fields, Object alias); 0 non-target regressions vs baseline",
+    "errors": 232,
+    "markers": 136,
+    "note_categories": {
+     "unmanaged_memory_access": 87,
+     "unresolved_call": 20,
+     "indirect_call": 2,
+     "indirect_jump": 1
+    },
+    "note_calls": 110
+   }
+  },
+  "LockerMiniGame/LockerGameManager.cs": {
+   "path": "LockerMiniGame/LockerGameManager.cs",
+   "sha256_baseline": "925f367623a6bb445888a4f38496c54e8c4715333b4bd7f8a0b26bc4a1a4ca8f",
+   "bytes": 120011,
+   "lines": 4497,
+   "before_errors": 217,
+   "before_markers": 536,
+   "before_hard_markers": 0,
+   "after_errors": 217,
+   "after_markers": 536,
+   "after_hard_markers": 0,
+   "override_applied": false,
+   "status": "blocked_documented",
+   "reason": "217 baseline Roslyn errors / 536 markers. Cpp2IL-lifted IL loses 142 decompiler-note sites: 72 unresolved calls (9 distinct @180... stubs incl. @1803B1560 in Update/UpdateScrewVisuals/UpdateDanger, @1804910F0, @18049CD00, @1804A2640 in UpdateCarry, @181B31120 in UpdateTick, repeated type-init/Reset stubs), 5 indirect calls, 2 indirect jumps (SetState + a MoveNext coroutine), and 63 unmanaged-memory loads. Mechanical normalization leaves 295 errors / 231 markers with 0 non-target regressions; no clean 0/0 file exists, so no partial override was promoted.",
+   "marker_breakdown": {
+    "il_comments": 305,
+    "note_calls": 159,
+    "method_not_found_text": 72
+   },
+   "note_categories": {
+    "unresolved_call": 72,
+    "unmanaged_memory_access": 63,
+    "indirect_jump": 2,
+    "indirect_call": 5
+   },
+   "hard_note_count": 79,
+   "unresolved_addresses": {
+    "18032B9C0": {
+     "count": 19,
+     "example_lines": [
+      2379,
+      2395,
+      2411,
+      2427,
+      2443,
+      2459,
+      2475,
+      2491
+     ],
+     "methods": {
+      "?": 18,
+      "UpdateSkillUI": 1
+     }
+    },
+    "18032B9E0": {
+     "count": 3,
+     "example_lines": [
+      1072,
+      1138,
+      1918
+     ],
+     "methods": {
+      "?": 2,
+      "Awake": 1
+     }
+    },
+    "18032C370": {
+     "count": 19,
+     "example_lines": [
+      2385,
+      2401,
+      2417,
+      2433,
+      2449,
+      2465,
+      2481,
+      2497
+     ],
+     "methods": {
+      "?": 18,
+      "UpdateSkillUI": 1
+     }
+    },
+    "18032C750": {
+     "count": 20,
+     "example_lines": [
+      144,
+      146,
+      348,
+      350,
+      498,
+      500,
+      766,
+      768
+     ],
+     "methods": {
+      "MoveNext": 14,
+      "?": 6
+     }
+    },
+    "1803B1560": {
+     "count": 5,
+     "example_lines": [
+      2705,
+      3950,
+      4017,
+      4036,
+      4199
+     ],
+     "methods": {
+      "Update": 1,
+      "UpdateScrewVisuals": 2,
+      "?": 1,
+      "UpdateDanger": 1
+     }
+    },
+    "1804910F0": {
+     "count": 1,
+     "example_lines": [
+      1235
+     ],
+     "methods": {
+      "MoveNext": 1
+     }
+    },
+    "18049CD00": {
+     "count": 1,
+     "example_lines": [
+      3953
+     ],
+     "methods": {
+      "UpdateScrewVisuals": 1
+     }
+    },
+    "1804A2640": {
+     "count": 2,
+     "example_lines": [
+      2860,
+      2882
+     ],
+     "methods": {
+      "UpdateCarry": 2
+     }
+    },
+    "181B31120": {
+     "count": 2,
+     "example_lines": [
+      2570,
+      4251
+     ],
+     "methods": {
+      "?": 1,
+      "UpdateTick": 1
+     }
+    }
+   },
+   "hard_notes": [
+    {
+     "line": 144,
+     "method": "MoveNext",
+     "method_line": 67,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 146,
+     "method": "MoveNext",
+     "method_line": 67,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 348,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 350,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 498,
+     "method": "MoveNext",
+     "method_line": 402,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 500,
+     "method": "MoveNext",
+     "method_line": 402,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 766,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 768,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 892,
+     "method": "MoveNext",
+     "method_line": 820,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 894,
+     "method": "MoveNext",
+     "method_line": 820,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 1072,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9E0"
+    },
+    {
+     "line": 1138,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9E0"
+    },
+    {
+     "line": 1154,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 1156,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 1235,
+     "method": "MoveNext",
+     "method_line": 1206,
+     "category": "unresolved_call",
+     "note": "Method not found @1804910F0"
+    },
+    {
+     "line": 1266,
+     "method": "MoveNext",
+     "method_line": 1206,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 1268,
+     "method": "MoveNext",
+     "method_line": 1206,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 1381,
+     "method": "MoveNext",
+     "method_line": 1314,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 1383,
+     "method": "MoveNext",
+     "method_line": 1314,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 1505,
+     "method": "MoveNext",
+     "method_line": 1433,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 1507,
+     "method": "MoveNext",
+     "method_line": 1433,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 1577,
+     "method": "MoveNext",
+     "method_line": 1563,
+     "category": "indirect_jump",
+     "note": "Indirect jump: v62 @ rcx_v3 (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1591,
+     "method": "MoveNext",
+     "method_line": 1563,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 1593,
+     "method": "MoveNext",
+     "method_line": 1563,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C750"
+    },
+    {
+     "line": 1918,
+     "method": "Awake",
+     "method_line": 1845,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9E0"
+    },
+    {
+     "line": 2263,
+     "method": "?",
+     "method_line": 0,
+     "category": "indirect_call",
+     "note": "Indirect call: [v958 @ r8_v43 (Il2CppClass<LockerMiniGame.LockerGameManager>)+2A8] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 2275,
+     "method": "?",
+     "method_line": 0,
+     "category": "indirect_call",
+     "note": "Indirect call: [v1008 @ r8_v45 (Il2CppClass<LockerMiniGame.LockerGameManager>)+2C8] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 2379,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 2385,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 2395,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 2401,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 2411,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 2417,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 2427,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 2433,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 2443,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 2449,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 2459,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 2465,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 2475,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 2481,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 2491,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 2497,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 2507,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 2513,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 2523,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 2529,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 2539,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 2545,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 2570,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @181B31120"
+    },
+    {
+     "line": 2705,
+     "method": "Update",
+     "method_line": 2650,
+     "category": "unresolved_call",
+     "note": "Method not found @1803B1560"
+    },
+    {
+     "line": 2860,
+     "method": "UpdateCarry",
+     "method_line": 2836,
+     "category": "unresolved_call",
+     "note": "Method not found @1804A2640"
+    },
+    {
+     "line": 2882,
+     "method": "UpdateCarry",
+     "method_line": 2836,
+     "category": "unresolved_call",
+     "note": "Method not found @1804A2640"
+    },
+    {
+     "line": 3126,
+     "method": "?",
+     "method_line": 0,
+     "category": "indirect_call",
+     "note": "Indirect call: [v1264 @ r8_v39 (Il2CppClass<UnityEngine.Component>)+2A8] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 3189,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 3196,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 3271,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 3281,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 3304,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 3314,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 3346,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 3354,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 3367,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 3375,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 3671,
+     "method": "UpdateSkillUI",
+     "method_line": 3630,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 3677,
+     "method": "UpdateSkillUI",
+     "method_line": 3630,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 3749,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 3757,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 3772,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032B9C0"
+    },
+    {
+     "line": 3780,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @18032C370"
+    },
+    {
+     "line": 3813,
+     "method": "SetState",
+     "method_line": 3791,
+     "category": "indirect_jump",
+     "note": "Indirect jump: v169 @ rcx_v8 (should have been resolved before IL gen)"
+    },
+    {
+     "line": 3950,
+     "method": "UpdateScrewVisuals",
+     "method_line": 3908,
+     "category": "unresolved_call",
+     "note": "Method not found @1803B1560"
+    },
+    {
+     "line": 3953,
+     "method": "UpdateScrewVisuals",
+     "method_line": 3908,
+     "category": "unresolved_call",
+     "note": "Method not found @18049CD00"
+    },
+    {
+     "line": 4017,
+     "method": "UpdateScrewVisuals",
+     "method_line": 3908,
+     "category": "unresolved_call",
+     "note": "Method not found @1803B1560"
+    },
+    {
+     "line": 4036,
+     "method": "?",
+     "method_line": 0,
+     "category": "unresolved_call",
+     "note": "Method not found @1803B1560"
+    },
+    {
+     "line": 4053,
+     "method": "?",
+     "method_line": 0,
+     "category": "indirect_call",
+     "note": "Indirect call: [v912 @ r8_v13+298] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 4073,
+     "method": "?",
+     "method_line": 0,
+     "category": "indirect_call",
+     "note": "Indirect call: [v986 @ r8_v15+2A8] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 4199,
+     "method": "UpdateDanger",
+     "method_line": 4177,
+     "category": "unresolved_call",
+     "note": "Method not found @1803B1560"
+    },
+    {
+     "line": 4251,
+     "method": "UpdateTick",
+     "method_line": 4239,
+     "category": "unresolved_call",
+     "note": "Method not found @181B31120"
+    }
+   ],
+   "methods_with_loss_notes": {
+    "? (L0)": {
+     "count": 93,
+     "hard": 51,
+     "categories": {
+      "unmanaged_memory_access": 42,
+      "unresolved_call": 46,
+      "indirect_call": 5
+     },
+     "examples": [
+      "Unmanaged memory load: [181F44AA0]",
+      "Unmanaged memory load: [v659 @ r8_v5 (Il2CppClass<UnityEngine.UI.Image>)+2B0]",
+      "Method not found @18032C750",
+      "Method not found @18032C750"
+     ]
+    },
+    "ActivePath (L4296)": {
+     "count": 1,
+     "hard": 0,
+     "categories": {
+      "unmanaged_memory_access": 1
+     },
+     "examples": [
+      "Unmanaged memory load: [v110 @ rdi_v6 (UnityEngine.Object)+20]"
+     ]
+    },
+    "ApplySkillPaths (L3572)": {
+     "count": 3,
+     "hard": 0,
+     "categories": {
+      "unmanaged_memory_access": 3
+     },
+     "examples": [
+      "Unmanaged memory load: [v209 @ rsi_v7 (UnityEngine.Object)+20]",
+      "Unmanaged memory load: [v209 @ rsi_v7 (UnityEngine.Object)+20]",
+      "Unmanaged memory load: [v209 @ rsi_v7 (UnityEngine.Object)+20]"
+     ]
+    },
+    "Awake (L1845)": {
+     "count": 1,
+     "hard": 1,
+     "categories": {
+      "unresolved_call": 1
+     },
+     "examples": [
+      "Method not found @18032B9E0"
+     ]
+    },
+    "Finish (L2969)": {
+     "count": 1,
+     "hard": 0,
+     "categories": {
+      "unmanaged_memory_access": 1
+     },
+     "examples": [
+      "Unmanaged memory load: [this @ rcx (LockerMiniGame.LockerGameManager)+1DC]"
+     ]
+    },
+    "LockerGameManager (L4486)": {
+     "count": 2,
+     "hard": 0,
+     "categories": {
+      "unmanaged_memory_access": 2
+     },
+     "examples": [
+      "Unmanaged memory load: [181F45150]",
+      "Unmanaged memory load: [181F45140]"
+     ]
+    },
+    "MoveNext (L1206)": {
+     "count": 3,
+     "hard": 3,
+     "categories": {
+      "unresolved_call": 3
+     },
+     "examples": [
+      "Method not found @1804910F0",
+      "Method not found @18032C750",
+      "Method not found @18032C750"
+     ]
+    },
+    "MoveNext (L1314)": {
+     "count": 3,
+     "hard": 2,
+     "categories": {
+      "unmanaged_memory_access": 1,
+      "unresolved_call": 2
+     },
+     "examples": [
+      "Unmanaged memory load: [v73 @ rdi_v6 (UnityEngine.Object)+20]",
+      "Method not found @18032C750",
+      "Method not found @18032C750"
+     ]
+    },
+    "MoveNext (L1433)": {
+     "count": 2,
+     "hard": 2,
+     "categories": {
+      "unresolved_call": 2
+     },
+     "examples": [
+      "Method not found @18032C750",
+      "Method not found @18032C750"
+     ]
+    },
+    "MoveNext (L1563)": {
+     "count": 4,
+     "hard": 3,
+     "categories": {
+      "unmanaged_memory_access": 1,
+      "indirect_jump": 1,
+      "unresolved_call": 2
+     },
+     "examples": [
+      "Unmanaged memory load: [v59 @ rdx_v1+4CCB54+v31 @ rax_v2 (System.Int32)*4]",
+      "Indirect jump: v62 @ rcx_v3 (should have been resolved before IL gen)",
+      "Method not found @18032C750",
+      "Method not found @18032C750"
+     ]
+    },
+    "MoveNext (L198)": {
+     "count": 1,
+     "hard": 0,
+     "categories": {
+      "unmanaged_memory_access": 1
+     },
+     "examples": [
+      "Unmanaged memory load: [v551 @ r8_v16 (Il2CppClass<UnityEngine.UI.Image>)+2D0]"
+     ]
+    },
+    "MoveNext (L402)": {
+     "count": 2,
+     "hard": 2,
+     "categories": {
+      "unresolved_call": 2
+     },
+     "examples": [
+      "Method not found @18032C750",
+      "Method not found @18032C750"
+     ]
+    },
+    "MoveNext (L552)": {
+     "count": 1,
+     "hard": 0,
+     "categories": {
+      "unmanaged_memory_access": 1
+     },
+     "examples": [
+      "Unmanaged memory load: [v210 @ rax_v83 (LockerMiniGame.ScrewView)+44]"
+     ]
+    },
+    "MoveNext (L67)": {
+     "count": 2,
+     "hard": 2,
+     "categories": {
+      "unresolved_call": 2
+     },
+     "examples": [
+      "Method not found @18032C750",
+      "Method not found @18032C750"
+     ]
+    },
+    "MoveNext (L820)": {
+     "count": 2,
+     "hard": 2,
+     "categories": {
+      "unresolved_call": 2
+     },
+     "examples": [
+      "Method not found @18032C750",
+      "Method not found @18032C750"
+     ]
+    },
+    "SetState (L3791)": {
+     "count": 2,
+     "hard": 1,
+     "categories": {
+      "unmanaged_memory_access": 1,
+      "indirect_jump": 1
+     },
+     "examples": [
+      "Unmanaged memory load: [v166 @ rdx_v4+4AC410+s @ rdx (LockerMiniGame.LockerGameManager+State)*4]",
+      "Indirect jump: v169 @ rcx_v8 (should have been resolved before IL gen)"
+     ]
+    },
+    "Update (L2650)": {
+     "count": 1,
+     "hard": 1,
+     "categories": {
+      "unresolved_call": 1
+     },
+     "examples": [
+      "Method not found @1803B1560"
+     ]
+    },
+    "UpdateCarry (L2836)": {
+     "count": 2,
+     "hard": 2,
+     "categories": {
+      "unresolved_call": 2
+     },
+     "examples": [
+      "Method not found @1804A2640",
+      "Method not found @1804A2640"
+     ]
+    },
+    "UpdateDanger (L4177)": {
+     "count": 1,
+     "hard": 1,
+     "categories": {
+      "unresolved_call": 1
+     },
+     "examples": [
+      "Method not found @1803B1560"
+     ]
+    },
+    "UpdateScrewVisuals (L3908)": {
+     "count": 4,
+     "hard": 3,
+     "categories": {
+      "unresolved_call": 3,
+      "unmanaged_memory_access": 1
+     },
+     "examples": [
+      "Method not found @1803B1560",
+      "Method not found @18049CD00",
+      "Unmanaged memory load: [v289 @ rbx_v6 (UnityEngine.Object)+48]",
+      "Method not found @1803B1560"
+     ]
+    },
+    "UpdateSkillUI (L3630)": {
+     "count": 9,
+     "hard": 2,
+     "categories": {
+      "unmanaged_memory_access": 7,
+      "unresolved_call": 2
+     },
+     "examples": [
+      "Unmanaged memory load: [1829B3678]",
+      "Unmanaged memory load: [v285 @ rdx_v43 (Il2CppClass<System.Object[]>)+40]",
+      "Method not found @18032B9C0",
+      "Method not found @18032C370"
+     ]
+    },
+    "UpdateTick (L4239)": {
+     "count": 2,
+     "hard": 1,
+     "categories": {
+      "unresolved_call": 1,
+      "unmanaged_memory_access": 1
+     },
+     "examples": [
+      "Method not found @181B31120",
+      "Unmanaged memory load: [181F44CD0]"
+     ]
+    }
+   },
+   "best_effort_normalized": {
+    "description": "work/tam18/trial3: ilspy_all decompile + norm_ilspy.py (strips //IL_, rewrites (Type)(ref x), backing fields, Object alias); 0 non-target regressions vs baseline",
+    "errors": 295,
+    "markers": 231,
+    "note_categories": {
+     "unresolved_call": 72,
+     "unmanaged_memory_access": 63,
+     "indirect_jump": 2,
+     "indirect_call": 5
+    },
+    "note_calls": 142
+   }
+  }
+ },
+ "helpers": {
+  "checked_at": "2027-01-01T12:21:03Z",
+  "note": "helper refs fetched from origin; FLEET claim commit is the only commit ahead of origin/main on each helper branch at this check; no helper override or report files present",
+  "helpers": {
+   "agent-36": {
+    "ref": "refs/heads/helpers/tam18/agent-36",
+    "head": "c6d35ca85a701e0532b686b7cb7d32a9d634151e",
+    "commit_time": "2027-01-01T12:02:19Z",
+    "subject": "FLEET {\"agent\":36,\"note\":\"auto-offered help from board next\",\"role\":\"helper\",\"status\":\"active\",\"task\":\"tam18\",\"ts\":\"2027-01-01T12:02:19Z\"}",
+    "changed_files": [
+     "agent-kit/files/scripts/ps4-fleet-stats.py",
+     "agent-kit/files/scripts/ps4-rdp-keepalive.py"
+    ]
+   },
+   "agent-60": {
+    "ref": "refs/heads/helpers/tam18/agent-60",
+    "head": "087aad133b683a5fc09fcad0de9b9c819d957be0",
+    "commit_time": "2027-01-01T12:01:53Z",
+    "subject": "FLEET {\"agent\":60,\"note\":\"auto-offered help from phone REST dispenser\",\"role\":\"helper\",\"status\":\"active\",\"task\":\"tam18\",\"ts\":\"2027-01-01T12:01:53Z\"}",
+    "changed_files": [
+     "agent-kit/files/scripts/ps4-fleet-stats.py",
+     "agent-kit/files/scripts/ps4-rdp-keepalive.py"
+    ]
+   },
+   "agent-8": {
+    "ref": "refs/heads/helpers/tam18/agent-8",
+    "head": "0b7a35c9e2fcea05ebfb354a770c9219de320f69",
+    "commit_time": "2027-01-01T12:01:46Z",
+    "subject": "FLEET {\"agent\":8,\"note\":\"auto-offered help from phone REST dispenser\",\"role\":\"helper\",\"status\":\"active\",\"task\":\"tam18\",\"ts\":\"2027-01-01T12:01:46Z\"}",
+    "changed_files": [
+     "agent-kit/files/scripts/ps4-fleet-stats.py",
+     "agent-kit/files/scripts/ps4-rdp-keepalive.py"
+    ]
+   }
+  }
+ }
+}

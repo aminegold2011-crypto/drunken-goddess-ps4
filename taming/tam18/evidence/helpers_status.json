@@ -1,0 +1,36 @@
+{
+ "checked_at": "2027-01-01T12:21:03Z",
+ "note": "helper refs fetched from origin; FLEET claim commit is the only commit ahead of origin/main on each helper branch at this check; no helper override or report files present",
+ "helpers": {
+  "agent-36": {
+   "ref": "refs/heads/helpers/tam18/agent-36",
+   "head": "c6d35ca85a701e0532b686b7cb7d32a9d634151e",
+   "commit_time": "2027-01-01T12:02:19Z",
+   "subject": "FLEET {\"agent\":36,\"note\":\"auto-offered help from board next\",\"role\":\"helper\",\"status\":\"active\",\"task\":\"tam18\",\"ts\":\"2027-01-01T12:02:19Z\"}",
+   "changed_files": [
+    "agent-kit/files/scripts/ps4-fleet-stats.py",
+    "agent-kit/files/scripts/ps4-rdp-keepalive.py"
+   ]
+  },
+  "agent-60": {
+   "ref": "refs/heads/helpers/tam18/agent-60",
+   "head": "087aad133b683a5fc09fcad0de9b9c819d957be0",
+   "commit_time": "2027-01-01T12:01:53Z",
+   "subject": "FLEET {\"agent\":60,\"note\":\"auto-offered help from phone REST dispenser\",\"role\":\"helper\",\"status\":\"active\",\"task\":\"tam18\",\"ts\":\"2027-01-01T12:01:53Z\"}",
+   "changed_files": [
+    "agent-kit/files/scripts/ps4-fleet-stats.py",
+    "agent-kit/files/scripts/ps4-rdp-keepalive.py"
+   ]
+  },
+  "agent-8": {
+   "ref": "refs/heads/helpers/tam18/agent-8",
+   "head": "0b7a35c9e2fcea05ebfb354a770c9219de320f69",
+   "commit_time": "2027-01-01T12:01:46Z",
+   "subject": "FLEET {\"agent\":8,\"note\":\"auto-offered help from phone REST dispenser\",\"role\":\"helper\",\"status\":\"active\",\"task\":\"tam18\",\"ts\":\"2027-01-01T12:01:46Z\"}",
+   "changed_files": [
+    "agent-kit/files/scripts/ps4-fleet-stats.py",
+    "agent-kit/files/scripts/ps4-rdp-keepalive.py"
+   ]
+  }
+ }
+}
