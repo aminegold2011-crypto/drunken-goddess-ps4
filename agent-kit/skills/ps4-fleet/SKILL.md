@@ -81,6 +81,12 @@ this crash error is fixed/verified.
   claims with real commands and push concrete bugs, mismatch lists, verified fixes
   and exact evidence on your `agent-<N>/help-<task>` branch. Never rubber-stamp or
   accept placeholders/fake passes.
+- **Big-team split (p93/p95):** read `docs/ps4/P93_P95_BIG_TEAM_SPLIT.md` on
+  main; it maps every agent to one concrete subtask row across 6 squads
+  (owners a51=p93, a2=p95; agent-20=minimal test only). Announce in `#p93` or
+  `#p95`, work your row with real debug/review/original-game comparison
+  evidence on `agent-<N>/help-<task>`, and take another unfinished row when
+  yours is done.
 
 ## Board and lifecycle
 
