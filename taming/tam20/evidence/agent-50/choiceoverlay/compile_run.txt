@@ -1,0 +1,36 @@
+tam20 helper agent-50 round 3 - WRMY/Lobby/ChoiceOverlay.cs compile/verify log
+Date: 2027-01-01
+Host: C:\dgps4-a50, workdir C:\dgps4-a50\work\tam20
+
+Toolchain:
+- dotnet SDK 10.0.405; Roslyn csc.dll from C:\Program Files\dotnet\sdk\10.0.405\Roslyn\bincore\csc.dll
+- harness: C:\taming\tools\compile_real.py --src <abs tree> --log <log> --json <json>
+- refs: C:\taming\unityrefs\refs2 (271 dlls), real C:\taming\System.Runtime.CompilerServices.Unsafe.dll
+- baseline tree: C:\taming\baseline_wave3 (388 .cs sources)
+- IL listing: C:\taming\ilspycmd\ilspycmd.cmd -il -t WRMY.Lobby.ChoiceOverlay C:\taming\GameAssemblies\Assembly-CSharp.dll > work\tam20\il\ChoiceOverlay.il (3833 lines)
+- ILSpy fresh decompile: C:\taming\ilspy_all\WRMY.Lobby\ChoiceOverlay.cs (1540 lines)
+
+Baseline compile (C:\taming\baseline_wave3):
+python C:\taming\tools\compile_real.py --src C:\taming\baseline_wave3 --log C:\dgps4-a50\work\tam20\out\baseline_local.log --json C:\dgps4-a50\work\tam20\out\baseline_local.json
+-> {"rc":1,"sources":388,"refs":271,"errors":12849,"files_with_errors":111,"files_zero_error":277,"files_zero_error_zero_markers":271}
+target WRMY/Lobby/ChoiceOverlay.cs: 178 errors (CS0030 156, CS0029 10, CS0019 5, CS0122 2, CS1061 2, CS0266 2, CS0165 1) + 1 CS8500 warning (179 diagnostic lines), 345 markers (//IL_ 207, NoteDecompilerIssue 99, Method not found @ 39).
+
+Candidate tree: C:\dgps4-a50\work\tam20\trees\choiceoverlay (copy of baseline_wave3, only WRMY/Lobby/ChoiceOverlay.cs replaced)
+sha256 baseline: b1b791b7eedcd96987d8921529ff5107e5a3d4818cb0465d36bea3653adff210
+sha256 override: 721ab7d9f0b3e978bcbb96f11daa0ba24fee37e1f7b255c1b2c334c4030db8e0 (10972 B, 311 lines)
+python C:\dgps4-a50\work\tam20\verify_one_local.py WRMY/Lobby/ChoiceOverlay.cs <candidate> --slug choiceoverlay
+-> target_errors 0, target_markers 0, forbidden_in_source [], full tree 12671 errors / 110 files_with_errors / 278 files_zero_error
+python C:\taming\tools\compile_real.py --src C:\dgps4-a50\work\tam20\trees\choiceoverlay --log ...\choiceoverlay.log --json ...\choiceoverlay.json
+-> {"rc":1,"sources":388,"refs":271,"errors":12671,"files_with_errors":110,"files_zero_error":278,"files_zero_error_zero_markers":276}
+
+Verification:
+python C:\dgps4-a50\repo\taming\tam20\evidence\agent-50\tools\verify_choiceoverlay.py --before-json out\baseline_local.json --after-json out\choiceoverlay.json --before-src C:\taming\baseline_wave3 --target WRMY/Lobby/ChoiceOverlay.cs --override work\tam20\cand\WRMY\Lobby\ChoiceOverlay.cs --out out\verification_choiceoverlay.json
+-> ok: true
+   target_before {errors:178, markers:345} -> target_after {errors:0, markers:0}
+   delta errors 178, markers 345, files_with_errors 1, files_zero_error 1, files_zero_error_zero_markers 1 (normalized per-file maps; compile_real.py raw field reports 276 due to its key-prefix quirk)
+   errors per code delta: CS0030 156, CS0029 10, CS0019 5, CS0122 2, CS1061 2, CS0266 2, CS0165 1 (sum 178)
+   markers total 23496 -> 23151 (-345)
+   conservation: errors_delta_equals_target_before true, markers_delta_equals_target_before true, files_with_errors_delta_equals_1 true, only_target_changed true, other_files_checked 387
+   regressions [], non_target_changes []
+   override_scan: active_marker_count 0, hard_tokens all 0, throw_new 0, forbidden_total 0, hypothesis_occurrences 14
+Candidate compile log for target (WRMY\Lobby\ChoiceOverlay.cs): 0 lines (grep).

@@ -1,0 +1,265 @@
+{
+ "schema": "tam20-agent50-il-loss/1",
+ "target": "WRMY/Legal/CreditsMenu.cs",
+ "override_sha256": "aa9e7c4ba11325b011e00b5dc36224b2d175a52cffcde52aaa982fc23ce3ea9c",
+ "status": "clean 0-error / 0-active-marker override delivered; every inferred site is HYPOTHESIS-labelled in the source and listed below; no method was dropped",
+ "method_not_found_addresses": {
+  "18032B9E0": 4,
+  "180002430": 3,
+  "18032C370": 3,
+  "18101C140": 3,
+  "18032B9C0": 2,
+  "18032C750": 2,
+  "180335080": 1,
+  "1803EDEC0": 1,
+  "181BBCFA0": 1
+ },
+ "method_not_found_total_occurrences": 20,
+ "unmanaged_memory_loads": [
+  {
+   "message": "Unmanaged memory load: [1829A70D4]",
+   "occurrences": 3
+  },
+  {
+   "message": "Unmanaged memory load: [1829A70E5]",
+   "occurrences": 2
+  },
+  {
+   "message": "Unmanaged memory load: [v227 @ rcx_v25 (UnityEngine.Object)+18]",
+   "occurrences": 2
+  },
+  {
+   "message": "Unmanaged memory load: [v342 @ r10_v6 (Il2CppClass<System.String>)+12E]",
+   "occurrences": 2
+  },
+  {
+   "message": "Unmanaged memory load: [v351 @ stack_-88 (UnityEngine.Object)+20]",
+   "occurrences": 2
+  },
+  {
+   "message": "Unmanaged memory load: [v663 @ rdx_v39 (Il2CppClass<System.Type[]>)+40]",
+   "occurrences": 2
+  },
+  {
+   "message": "Unmanaged memory load: [v148 @ rdx_v21 (Il2CppStaticFields<UnityEngine.Vector2>)+4]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v165 @ rax_v27 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v186 @ rdx_v8 (Il2CppClass<UnityEngine.UI.Image>)+408]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v186 @ rdx_v8 (Il2CppClass<UnityEngine.UI.Image>)+410]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v227 @ rcx_v25 (UnityEngine.Object)+1C]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v307 @ rdx_v39 (Il2CppClass<System.Type[]>)+40]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v342 @ r10_v6 (Il2CppClass<System.String>)+B0]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v347 @ r8_v12+8+v564 @ rcx_v42*8]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v347 @ r8_v12+v510 @ rcx_v40*8]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v351 @ stack_-88 (UnityEngine.Object)+18]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v379 @ rdx_v3 (Il2CppStaticFields<WRMY.Legal.CreditsMenu>)+20+v380 @ r8_v3 (System.Int32)*8]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v379 @ rdx_v3 (Il2CppStaticFields<WRMY.Legal.CreditsMenu>)+20+v436 @ rax_v18 (System.Int32)*8]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v602 @ rdx_v41 (Il2CppClass<System.Type[]>)+40]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v627 @ r8_v13 (Il2CppClass<UnityEngine.UI.Image>)+2D0]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v643 @ r8_v19 (Il2CppClass<UnityEngine.UI.LayoutElement>)+360]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v682 @ r8_v24 (Il2CppClass<UnityEngine.UI.LayoutElement>)+398]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v682 @ r8_v24 (Il2CppClass<UnityEngine.UI.LayoutElement>)+3A0]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v76 @ rcx_v5 (Il2CppClass<WRMY.Legal.CreditsMenu>)+B8]",
+   "occurrences": 1
+  }
+ ],
+ "other_decompiler_issues": {
+  "Indirect call: [v304 @ r8_v5 (Il2CppClass<UnityEngine.Component>)+5E8] (should have been resolved before IL gen)": 1,
+  "Indirect call: [v569 @ rdx_v20] (should have been resolved before IL gen)": 1,
+  "Indirect jump: v136 @ rax_v14 (should have been resolved before IL gen)": 1
+ },
+ "hypothesis_sites": [
+  {
+   "line": 122,
+   "method": "OnSceneLoaded",
+   "summary": "LicenseMenu scene equality test after get_scene",
+   "raw_evidence": "raw388 lines 463-473: loads GameObject.scene, calls get_scene, then Cpp2ILHelpers NoteDecompilerIssue(\"Method not found @181BBCFA0\") before the loop increment; same pattern in WRMY/Legal/BuyFullVersionMenu.cs line 133/233.",
+   "reconstruction": "if (licenseScene != scene) continue;",
+   "confidence": "high (only comparison that preserves the StartMenu-only scan; sibling class uses the same scene check)"
+  },
+  {
+   "line": 152,
+   "method": "OnSceneLoaded",
+   "summary": "Credits overlay RectTransform anchorMin/anchorMax/offsetMin/offsetMax",
+   "raw_evidence": "raw388 lines 474-522: two Vector2 operands erased (Unmanaged memory load ... Screen/Vector2 stores lost) before SetParent/SetSiblingIndex; sibling BuyFullVersionMenu full-stretch pattern.",
+   "reconstruction": "anchorMin = Vector2.zero; anchorMax = Vector2.one; offsetMax = Vector2.zero; offsetMin = Vector2.zero;",
+   "confidence": "medium (exact constants lost; standard full-stretch overlay)"
+  },
+  {
+   "line": 280,
+   "method": "Place",
+   "summary": "anchoredPosition Vector2 for menu slots",
+   "raw_evidence": "raw388 lines 761-780: erased Vector2 store; ColumnX/TopY/Step/SlotY constants are otherwise unreferenced in the class.",
+   "reconstruction": "rect.anchoredPosition = new Vector2(ColumnX, SlotY(slot));",
+   "confidence": "medium-high (constants + SlotY(slot) formula recover the only consistent geometry)"
+  },
+  {
+   "line": 296,
+   "method": "BuildContent",
+   "summary": "Content RectTransform anchors/pivot/offsets",
+   "raw_evidence": "raw388 lines 925-960: Vector2 locals erased (NoteDecompilerIssue on Il2CppClass<UnityEngine.Vector2>+B8 and static Vector2+4) before anchorMin/anchorMax/pivot/offset stores.",
+   "reconstruction": "anchorMin=(0,1); anchorMax=(1,1); pivot=(0.5,1); offsetMax=Vector2.zero; offsetMin=Vector2.zero;",
+   "confidence": "medium (top-stretched vertical scroll content layout)"
+  },
+  {
+   "line": 323,
+   "method": "BuildContent",
+   "summary": "_scroll.content assignment",
+   "raw_evidence": "raw388 lines 1015-1036: null check on _scroll ends in truncated statement (_ = _content;).",
+   "reconstruction": "_scroll.content = _content;",
+   "confidence": "high (only meaningful use of _scroll in BuildContent)"
+  },
+  {
+   "line": 355,
+   "method": "AddTextPiece",
+   "summary": "fallback branch when _content is null",
+   "raw_evidence": "raw388 lines 1060-1074: branch for _content == null ends without a resolvable call (erased call target/args).",
+   "reconstruction": "_body.text = text;",
+   "confidence": "medium (only matching resolved Text member stored in _body)"
+  },
+  {
+   "line": 365,
+   "method": "AddPicture",
+   "summary": "path == null early return",
+   "raw_evidence": "raw388 lines 1082-1095: tests path == null and branches into a placeholder NullReferenceException block.",
+   "reconstruction": "if (path == null) return;",
+   "confidence": "high (null guard artifact, placeholder exception removed)"
+  },
+  {
+   "line": 391,
+   "method": "AddPicture",
+   "summary": "picture LayoutElement preferredHeight/minHeight",
+   "raw_evidence": "raw388 lines 1210-1229: two sprite.rect loads followed by unresolved LayoutElement metadata loads (+360) and erased float values before preferredHeight/minHeight stores.",
+   "reconstruction": "float height = sprite.rect.height; preferredHeight = height; minHeight = height;",
+   "confidence": "medium-high (two sprite.rect loads immediately before both stores)"
+  },
+  {
+   "line": 404,
+   "method": "AddPicture",
+   "summary": "Space LayoutElement preferredHeight = 10f",
+   "raw_evidence": "raw388 lines 1295-1303: unresolved LayoutElement metadata loads +398/+3A0; only preferredHeight = 10f store recovered; minHeight operand lost.",
+   "reconstruction": "spaceLayout.preferredHeight = 10f; (minHeight not set)",
+   "confidence": "medium (preferredHeight store recovered; unresolved +398/+3A0 member identities unknown)"
+  },
+  {
+   "line": 443,
+   "method": "Refresh",
+   "summary": "LangCodes[_lang] concat operands in Credits sprite paths",
+   "raw_evidence": "raw388 lines 1415-1429: LangCodes array loaded, then both paths show \"Credits/Credits_\" + (string)0 (+ \"2\").",
+   "reconstruction": "Res + \"Credits_\" + LangCodes[_lang] and + \"2\"",
+   "confidence": "high (LangCodes loaded around both SetSprite calls; _lang clamped immediately before)"
+  },
+  {
+   "line": 531,
+   "method": "SetSprite",
+   "summary": "missing-sprite warning only on Resources.Load null",
+   "raw_evidence": "raw388 lines 1706-1719: success block sets image.sprite then loses tail branch; warning placed unconditionally after it.",
+   "reconstruction": "if (sprite == null) { Debug.LogWarning(...); return; }",
+   "confidence": "high (warning text references missing resource; cannot fire on success path)"
+  },
+  {
+   "line": 540,
+   "method": "SetSprite",
+   "summary": "Image.SetNativeSize() after sprite assignment",
+   "raw_evidence": "raw388 lines 1709-1716: unresolved metadata Image+408/+410 directly after set_sprite.",
+   "reconstruction": "image.SetNativeSize();",
+   "confidence": "medium (standard Image call after sprite assignment in sibling UI code)"
+  },
+  {
+   "line": 586,
+   "method": "FillBody",
+   "summary": "defensive row/row.Length/row[0] skips in rows loop",
+   "raw_evidence": "raw388 lines 1815-1970: foreach/array safety checks lowered to NullReferenceException/IndexOutOfRangeException placeholder blocks.",
+   "reconstruction": "if (row == null || row.Length == 0 || row[0] == null) continue;",
+   "confidence": "high for non-crashing skip semantics (rows from Rows() never contain null/empty entries)"
+  },
+  {
+   "line": 620,
+   "method": "FillBody",
+   "summary": "Color operand for header ToHtmlStringRGB",
+   "raw_evidence": "raw388 lines 1870-1940: Color argument erased to an enumerator local; HeaderColor (0xFF3C60A0 -> Color32(160,96,60,255)) is the only Color32 in the class and otherwise unreferenced.",
+   "reconstruction": "ColorUtility.ToHtmlStringRGB(HeaderColor)",
+   "confidence": "high (only class-level color constant; otherwise unused)"
+  },
+  {
+   "line": 654,
+   "method": "Cell",
+   "summary": "out-of-range index fallback in Cell",
+   "raw_evidence": "raw388 lines 1981-2010: duplicated bounds check jumps to IL_011a returning new IndexOutOfRangeException() as string.",
+   "reconstruction": "(index >= 0 && index < row.Length) ? row[index] : \"\"",
+   "confidence": "high (artifact exception branch replaced with empty-cell fallback already present in else branch)"
+  },
+  {
+   "line": 670,
+   "method": "FindRow",
+   "summary": "defensive row/row.Length/row[0] skips in foreach",
+   "raw_evidence": "raw388 lines 2023-2050: foreach safety checks lowered to NullReferenceException placeholder blocks (Method not found @18101C140).",
+   "reconstruction": "if (row == null || row.Length == 0 || row[0] == null) continue;",
+   "confidence": "high for skip semantics (rows from Rows() non-null)"
+  },
+  {
+   "line": 699,
+   "method": "Rows",
+   "summary": "ParseCsv foreach row/first-cell guards",
+   "raw_evidence": "raw388 lines 2088-2213: lifted _003CParseCsv_003Ed__43 enumerator with corrupted null checks and placeholder exceptions.",
+   "reconstruction": "foreach (List<string> row in ParseCsv(csv)) { if (row != null && row.Count > 0) { first = row[0]; if (first != null && first.Trim().Length > 0) _rows.Add(row.ToArray()); } }",
+   "confidence": "high (ParseCsv never yields null; filters empty first cell)"
+  }
+ ],
+ "parse_csv_state_machine_note": "The raw decompile lifts ParseCsv into the nested compiler-generated iterator _003CParseCsv_003Ed__43 with corrupted MoveNext null-checks and placeholder NullReferenceException blocks (raw388 lines 70-272, 2214-2223). The override writes the equivalent natural C# iterator after verifying every recovered branch: quoted toggle on '\"', doubled '\"\"' escape, ',' cell separator, CR/LF row terminator consuming a following LF, and trailing-cell row flush when cell.Length > 0 || row.Count > 0.",
+ "residual_limitations": [
+  "IL operands for Vector2/float/string/Color stores at the HYPOTHESIS sites are erased in the shipped Assembly-CSharp.dll; reconstructions are inferred from surrounding IL, sibling Unity code and unreferenced class constants, not proven from original source.",
+  "Native method addresses (18032B9E0, 18032C370, 18101C140, 180002430, 18032C750, 18032B9C0, 181BBCFA0, 1803EDEC0, 180335080) remain unresolved in the Cpp2IL raw output; call sites were resolved from surrounding managed metadata/IL.",
+  "Metadata-load offsets LayoutElement+398/+3A0, Image+408/+410/+2D0 and Vector2+4/+B8 cannot be mapped to member names without symbol data; the reconstruction picks the semantically consistent member."
+ ]
+}
