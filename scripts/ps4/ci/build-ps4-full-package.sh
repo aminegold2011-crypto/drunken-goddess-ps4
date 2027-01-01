@@ -29,6 +29,7 @@
 #   PS4_OUT_DIR                        artifact output dir (default ./artifacts)
 #   PS4_BUILD_ROOT                     scratch dir (default $RUNNER_TEMP/dgps4-ps4-full-package)
 #   PS4_PACKAGE_MODE                   fixture (default) or full
+#   PS4_REPO_COMMIT                    override repo commit recorded in reproduce.sh
 #   PS4_BUNDLE_DIR                     x12 bundle dir (required for full mode)
 #   PS4_ELF                            optional prebuilt app ELF
 #   PS4_EBOOT                          optional prebuilt fSELF eboot.bin
@@ -91,6 +92,7 @@ SPLIT_CHUNK_BYTES="${PS4_SPLIT_CHUNK_BYTES:-1992294400}"
 SHADER_DIR="${PS4_SHADER_DIR:-}"
 PREPARED_MANIFEST="${PS4_PREPARED_MOVIES_MANIFEST:-}"
 EXTRA_FILES="${PS4_EXTRA_FILES:-}"
+EXTRA_FILE_LIST="${PS4_EXTRA_FILE_LIST:-}"
 REFERENCE_DIR="${PS4_REFERENCE_DIR:-}"
 if [[ -n "$REFERENCE_DIR" && ! -d "$REFERENCE_DIR" && -d "$REPO_ROOT/$REFERENCE_DIR" ]]; then
     # Allow relative CI inputs such as analysis/bundle_v2 regardless of cwd.
@@ -127,6 +129,9 @@ if [[ -n "$EXTRA_FILES" ]]; then
         EXTRA_HOSTS+=("$extra_host")
         EXTRA_STAGES+=("$extra_stage")
     done <<< "$EXTRA_FILES"
+fi
+if [[ -n "$EXTRA_FILE_LIST" && ! -f "$EXTRA_FILE_LIST" ]]; then
+    die "PS4_EXTRA_FILE_LIST='$EXTRA_FILE_LIST' not found"
 fi
 if [[ "$MODE" == full ]]; then
     [[ -n "$BUNDLE_DIR" ]] || die "PS4_PACKAGE_MODE=full requires PS4_BUNDLE_DIR=<x12 bundle dir>"
@@ -448,6 +453,9 @@ if [[ ${#EXTRA_HOSTS[@]} -gt 0 ]]; then
         PKG_ARGS+=(--extra-file "$(native "${EXTRA_HOSTS[$i]}")" "${EXTRA_STAGES[$i]}")
     done
 fi
+if [[ -n "$EXTRA_FILE_LIST" ]]; then
+    PKG_ARGS+=(--extra-file-list "$(native "$EXTRA_FILE_LIST")")
+fi
 
 log "script: scripts/ps4/package_full.py"
 set +e
@@ -534,10 +542,11 @@ toolchain_meta_value() {
 TOOLCHAIN_VERSION="$(toolchain_meta_value openorbis_version "${OPENORBIS_VERSION:-}")"
 TOOLCHAIN_SHA256="$(toolchain_meta_value openorbis_sha256 "${OPENORBIS_SHA256:-}")"
 
+REPO_COMMIT="${PS4_REPO_COMMIT:-$(git -C "$REPO_ROOT" rev-parse HEAD 2>/dev/null || printf 'unknown')}"
 REPRO_ARGS=(
     --out "$(native "$OUT_DIR/reproduce.sh")"
     --repo-root "$REPO_ROOT"
-    --repo-commit "$(git -C "$REPO_ROOT" rev-parse HEAD 2>/dev/null || printf 'unknown')"
+    --repo-commit "$REPO_COMMIT"
     --mode "$MODE"
     --dry-run "$DRY_RUN"
     --content-id "$CONTENT_ID"
@@ -569,6 +578,9 @@ if [[ ${#EXTRA_HOSTS[@]} -gt 0 ]]; then
     for i in "${!EXTRA_HOSTS[@]}"; do
         REPRO_ARGS+=(--extra-file "${EXTRA_HOSTS[$i]}" "${EXTRA_STAGES[$i]}")
     done
+fi
+if [[ -n "$EXTRA_FILE_LIST" ]]; then
+    REPRO_ARGS+=(--extra-file-list "$EXTRA_FILE_LIST")
 fi
 if [[ -s "$OUT_DIR/package-report.json" ]]; then
     REPRO_ARGS+=(--build-report "$(native "$OUT_DIR/package-report.json")")
@@ -618,7 +630,26 @@ log "writing reproduce.sh"
     printf 'reproduce_script=reproduce.sh\n'
     printf 'shader_dir=%s\n' "${SHADER_DIR:-none}"
     printf 'prepared_movies_manifest=%s\n' "${PREPARED_MANIFEST:-none}"
-    printf 'extra_file_count=%s\n' "${#EXTRA_HOSTS[@]}"
+    if [[ -n "$PREPARED_MANIFEST" ]]; then
+        printf 'prepared_movies_manifest_sha256=%s\n' "$(sha256sum "$PREPARED_MANIFEST" | awk '{print $1}')"
+    fi
+    if [[ -s "$OUT_DIR/package-report.json" ]]; then
+        extra_total="$("$PYTHON_BIN" - "$(native "$OUT_DIR/package-report.json")" <<'PY'
+import json
+import sys
+
+report = json.load(open(sys.argv[1], encoding="utf-8"))
+print((report.get("staging") or {}).get("extra_asset_file_count", 0))
+PY
+)"
+    else
+        extra_total="${#EXTRA_HOSTS[@]}"
+    fi
+    printf 'extra_file_count=%s\n' "$extra_total"
+    if [[ -n "$EXTRA_FILE_LIST" ]]; then
+        printf 'extra_file_list=%s\n' "$EXTRA_FILE_LIST"
+        printf 'extra_file_list_count=%s\n' "$(grep -c . "$EXTRA_FILE_LIST" || true)"
+    fi
     if [[ ${#EXTRA_HOSTS[@]} -gt 0 ]]; then
         for i in "${!EXTRA_HOSTS[@]}"; do
             printf 'extra_file_%s=%s -> %s\n' "$((i + 1))" "${EXTRA_HOSTS[$i]}" "${EXTRA_STAGES[$i]}"
