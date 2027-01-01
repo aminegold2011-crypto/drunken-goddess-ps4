@@ -408,24 +408,23 @@ presented as recovered original behavior:
    flags); no textures/fonts are rasterized. Settings/pause screens are r23
    code-generated layouts with 5×7 fallback glyphs (no true-type font). No
    `screenshot` records are emitted; p14 parity screenshots are out of scope.
-2. **Synthetic timings.** Only the logo duration (40.541667 s from
-   `video_inventory.json`) is confirmed media metadata. `min_input_seconds=0.5`
-   → 30 ticks, `hold_seconds=0.75` → 45 ticks auto gate, `fade_in=0.25`,
-   `splash=0.1` → 6 ticks, `min_loading=0.05` → 3 ticks, `timeout=5.0` come
-   from the `boot_config.json` `timing_seconds` defaults which are marked
-   synthetic/inferred in `timing_status`. In particular the notice
-   `hold_seconds=0.75` (45 ticks) conflicts with `boot_config.notice_timeline`
-   (source `WB_Boot Start_INST` export 41: `hold_seconds=4.5`, fade-in 0.5,
-   total 5.5 s) and with p03's chat report of the BootNotice CDO
-   (`HoldTime=5.0`, `FadeInEndTime=0.5`, `MinInputTime=0.5`). The committed
-   `replay_boot_flow` scenario therefore auto-advances the notice at 45 ticks
-   rather than ~4.5–5.0 s. This is a known data/config conflict, not a
-   recovered value; see Handoff.
-3. **Splash not exercised.** `boot_config.json` has `show_splash=false` (from
-   b15/g06), so the `splash` phase is implemented but never entered by the
-   committed scenarios, and `--skip-splash` is inert. p02 observed the Alliance
-   Arts splash (~143.0 s) on a fresh launch; the splash data/length is not in
-   `boot_config.json` state data, so the harness does not claim splash timing.
+2. **Recovered/anchor timings, some still unconfirmed.** The logo duration
+   (40.541667 s from `video_inventory.json`) is confirmed media metadata.
+   Since fix01 the committed defaults are `fade_in=0.5`, `hold=4.5`,
+   `min_input=0.5`, `splash_lead_in=4.0`, `splash=11.5`, `min_loading=0.05`,
+   `timeout=5.5`, `load_timeout=10.0` (seconds): fade-in/hold/min-input/
+   timeout follow the `WB_Boot Start_INST` timeline export (`notice_timeline`,
+   b18 u2) and the splash lead-in/white card are bounded by the p49/a34
+   original captures. `hold_seconds` is only used when the opt-in
+   `notice_auto_advance=true`; with the default `false` the committed
+   scenarios wait for explicit Confirm/Cancel after `min_input_seconds`
+   (30 ticks). The unconfirmed original CDO values remain tracked as u2.
+3. **Splash uses a metadata timer, not decoded video.** Since fix01
+   `boot_config.json` has `show_splash=true`, so fresh/replay boot flow runs
+   `boot_notice -> splash -> boot_logo` (930 ticks = 4.0 s dark lead-in +
+   11.5 s white Alliance Arts card); `--skip-splash`/`-nosplash` bypasses it.
+   The stage does not decode or render the real `T_PRERENDER_OP_*` MP4 frames
+   yet (metadata/order/timing only; real decode tracked in fix09).
 4. **Title/settings/pause in non-Latin languages.** Golden files escape
    non-ASCII notice text to `?` per character for portability; full UTF-8 text
    is in `summary.json` and snapshots. Localized label text uses the
@@ -466,14 +465,16 @@ presented as recovered original behavior:
 
 ## Handoff / next probes
 
-- p03/p48: confirm whether `BootNotice` hold is 4.5 s (`notice_timeline` export
-  41), 5.0 s (CDO `HoldTime`) or `timing_seconds.hold_seconds=0.75`; update
-  `data/config/boot_config.json` and re-run the golden update command:
-  `dg_boot_harness_cli --repo-root . --scenario replay_boot_flow --fresh --output-dir <out>`
-  then copy `<out>/golden.txt` to `tests/boot_harness/golden/replay_boot_flow.txt`.
-- p02/p48: provide splash timing/asset evidence (Alliance Arts splash duration
-  ~143 s, skippability, `-nosplash` behavior) before setting `show_splash=true`;
-  implement splash length from real data rather than `splash_seconds=0.1`.
+- fix01 resolved the earlier notice/splash defaults: `hold_seconds=4.5`,
+  `fade_in_seconds=0.5`, `splash_lead_in_seconds=4.0`, `splash_seconds=11.5`,
+  `notice_auto_advance=false`, `show_splash=true`, with goldens regenerated
+  (first_run 411 ticks, replay_boot_flow 3471 ticks, returning_player 99
+  ticks). Remaining u2 probe: confirm the `BCS_BootNoticeWidget` CDO
+  `HoldTime` (5.0 s reported by p03) against the 4.5 s `Start_INST` hold; this
+  only matters when opt-in `notice_auto_advance=true` is enabled.
+- fix09: replace the splash metadata timer with real decoded frames from the
+  localized `T_PRERENDER_OP_*` MP4 (the opening ~1.75 s white Alliance Arts
+  card is the start of that movie, not a separate asset).
 - p14/p51: p75 traces validate against `dg-parity-trace-v1`
   (`run_parity.py validate` → `VALID ... records=131/117/113 source=port`).
   Console parity replay of these traces is host-generated synthetic input;

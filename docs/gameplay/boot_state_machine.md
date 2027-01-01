@@ -22,29 +22,44 @@ adapters used by host tests).
 
 ## State graph
 
+> **fix01 (2026-12-31, original p49/a34/p02):** the recovered fresh-launch
+> order is `boot_checks -> loading -> [language_select] -> [boot_notice] ->
+> [splash] -> [boot_logo] -> title`. The graph below is current; the historical
+> routing rows in the b15 evidence table further down that mention splash
+> before loading, notice before language select, or logo -> language_select
+> predate fix01 and are superseded by this graph and by
+> `docs/gameplay/boot_host_harness.md`.
+
 ```text
 [install: deferred push]
         |
         v
-  boot_checks --(splash enabled && not -NOSPLASH)--> splash --> loading
-        |                                                      ^
-        +------------------------------------------------------+
-        |
-        v
-     loading --(should_play_boot_flow)--> boot_notice --> boot_logo --+
-        |                                                             |
-        +--(should_play_boot_flow == false)---------------------------+
-        |                                                             |
-        v                                                             |
-  language_select <---(needs_language_select)-------------------------+
-        |                                                             |
-        +----------------------------> title <-------------------------+
-        |
-  (any failure in boot_checks / loading / boot_notice / boot_logo / language_select)
+  boot_checks -> loading --(needs_language_select)--> language_select --+
+        |                        |                                       |
+        |                        +--(no picker needed)-----------------+ |
+        v                                                                |
+        +--(should_play_boot_flow == false)-----------------------------> title
+        |                                                                ^
+        +--(should_play_boot_flow)--> boot_notice --[show_splash]--> splash
+                                            |                        |
+                                            +----------> boot_logo --+
+                                                             |
+  (any failure in boot_checks / loading / language_select / boot_notice / splash / boot_logo)
         v
       error --(confirm: retry)--> boot_checks
       error --(cancel)--> clear stack + request quit
 ```
+
+- `language_select` confirm saves the language, then routes to `boot_notice`
+  when the boot flow should play, else `title`.
+- `boot_notice` never auto-advances when `notice_auto_advance=false` (default);
+  Confirm/Cancel is gated by `min_input_seconds`. Opt-in auto advance uses
+  `hold_seconds`; `timeout_seconds` is not an auto-advance timer.
+- `splash` renders a dark lead-in of `splash_lead_in_seconds` (Confirm/Cancel
+  ignored), then the white Alliance Arts card of `splash_seconds` (Confirm/
+  Cancel skips when `splash_skippable`). `skip_splash`/`-NOSPLASH` bypasses it.
+- `boot_logo` completes the flow (sets `has_played_boot_flow`, saves system
+  data, failure -> `SaveWriteFailed`) and routes to `title`.
 
 `title` is terminal for this module unless r01 handles a title action; Exit clears the stack and
 requests quit directly. `AppQuit` (`dg::core::event_type::kAppQuit`) clears the stack and requests
@@ -138,13 +153,16 @@ quit from any boot state.
   `save_recovered=true`, and the next successful flow/language save overwrites the bad slot.
   `BootErrorCode::SaveReadFailed` exists in the enum for future strict policies but is not emitted
   by the default recovery path.
-- **Timing model**: `BootTiming` retains deterministic host scheduling defaults (seconds):
-  `splash_seconds=0.10`, `min_loading_seconds=0.05`, `load_timeout_seconds=10.0`,
-  `fade_in_seconds=0.25`, `hold_seconds=0.75`, `min_input_seconds=0.50`, `timeout_seconds=5.0`,
-  `logo_fallback_duration_seconds=40.541667`. Only `logo_fallback_duration_seconds` is confirmed
-  from the original containers (`T_PRERENDER_OP_*` duration 40.541667 s); the remaining values are
-  synthetic/inferred (u2). `validate_boot_config` enforces finite/non-negative values,
-  `load_timeout >= min_loading`, `fade_in <= hold <= timeout`, and `min_input <= timeout`.
+- **Timing model** (fix01): `BootTiming` defaults (seconds) are `fade_in_seconds=0.5`,
+  `hold_seconds=4.5`, `min_input_seconds=0.5`, `splash_lead_in_seconds=4.0`,
+  `splash_seconds=11.5`, `min_loading_seconds=0.05`, `load_timeout_seconds=10.0`,
+  `timeout_seconds=5.5`, `logo_fallback_duration_seconds=40.541667`.
+  `logo_fallback_duration_seconds` is confirmed from the original containers
+  (`T_PRERENDER_OP_*` duration 40.541667 s); fade-in/hold/min-input/timeout follow the
+  `WB_Boot Start_INST` timeline (b18 u2) and splash lead-in/white-card follow the p49/a34
+  original captures. `hold_seconds` is only used when opt-in `notice_auto_advance=true`;
+  `timeout_seconds` does not auto-advance. `validate_boot_config` enforces finite/non-negative
+  values, `load_timeout >= min_loading`, `fade_in <= hold <= timeout`, and `min_input <= timeout`.
 - **Confirmed notice timeline evidence**: `BootNoticeTimelineEvidence` /
   `confirmed_notice_timeline` records the original `WB_Boot Start_INST` animation metadata
   (0.5 s fade-in, 4.5 s hold, 0.5 s fade-out; 5.5 s total; 60000 ticks/s; playback range
@@ -220,8 +238,10 @@ code/tests:
    override seam; no override string is invented in code.
 7. **Boot map load/asset preflight** - logical asset identifiers mirror the 12 confirmed boot/title
    assets; preflight-before-load and timeout behavior are clean-room contracts.
-8. **Splash** - disabled by default because no project splash asset/`StartupMovies` exists; optional
-   clean-room splash supports `-NOSPLASH`/skip-splash and synthetic timeout.
+8. **Splash** - enabled by default since fix01 (`show_splash=true`): a localized boot-flow stage
+   after Legal Notice with a 4.0 s dark lead-in and an 11.5 s white Alliance Arts card (metadata
+   timer only, no MP4 decode yet — tracked in fix09); `-NOSPLASH`/skip-splash bypasses it, and
+   Confirm/Cancel before the lead-in ends is ignored.
 9. **Save shape and recovery** - `BootSystemData` is a minimal clean-room projection; the original
    `BCS_SystemSaveGame` class reflects only `SaveDataVersion` (IntProperty) and `CultureName`
    (StrProperty) (b18 u4). `HasPlayedBootFlow`/`language`/`NoLanguageSelect` storage keys and the

@@ -117,14 +117,19 @@ branch/report artifact available at compile time).
   `logo_variant_rules` records the same rule.
 - `notice_text_table` (`DA_LocalizeTextData_UI`), `notice_heading_key`
   (`SYS_ATTENTION_010`) and `notice_body_key` (`SYS_ATTENTION_020`) from the
-  b18 WB_Boot binding, `show_splash` (`false`), `splash_skippable` (`true`),
-  `notice_auto_advance` (`true`), switches,
+  b18 WB_Boot binding, `show_splash` (`true`), `splash_skippable` (`true`),
+  `notice_auto_advance` (`false`), switches,
   events (`1100..1103` navigation, `10` confirm, `11` cancel, `1` quit),
   states (8), phases (9), title actions/menu items (4), error codes (10), and
   12 required asset IDs.
-- `timing_seconds`: synthetic/inferred deterministic boot timing defaults from
-  g06; labelled `timing_status` as such because the exact original cooking
-  values are unresolved (b15 u1/u3). Runtime may override these values.
+- `timing_seconds`: `fade_in_seconds 0.5`, `hold_seconds 4.5`,
+  `min_input_seconds 0.5`, `splash_lead_in_seconds 4.0`, `splash_seconds 11.5`,
+  `min_loading_seconds 0.05`, `timeout_seconds 5.5`,
+  `load_timeout_seconds 10.0`, `logo_fallback_duration_seconds 40.541667`.
+  `fade_in`/`hold`/`min_input`/`timeout` follow the `WB_Boot Start_INST`
+  timeline evidence (b18 u2); `splash_lead_in_seconds`/`splash_seconds` follow
+  the observed p49/a34 original captures; `hold_seconds` is only consumed when
+  `notice_auto_advance=true` (fix01). Runtime may override these values.
 - `boot_system_data`, `first_run_vs_subsequent_run`, `default_settings_summary`,
   `ps4_clean_room_checklist`, `sequence_digest`, and 7 open questions
   (`u1..u7`) preserve the analysis evidence.
