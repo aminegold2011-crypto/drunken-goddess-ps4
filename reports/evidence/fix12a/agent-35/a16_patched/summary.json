@@ -1,0 +1,72 @@
+{
+  "schema": "fix12a-agent35-a16-patched-verification-v1",
+  "agent": 35,
+  "task": "fix12a",
+  "role": "helper",
+  "tree": {
+    "branch": "agent-35/help-fix12a",
+    "commit": "d9d9d2e5eb15bdb1b8079f2c37f13a99a041bac2",
+    "description": "baseline cfee040d + merge agent-16/help-fix12a @ 1a51af47 (IsFamOverkill player-busted +0x120 gate; parent 91579662); merged cleanly, no conflicts, no code edits by agent-35",
+    "baseline_commit": "cfee040d936a7a7f6d2323a10e2c45929867f7c2",
+    "a16_commit": "1a51af47df960ae0681cc63f029b238587ffdda8"
+  },
+  "build": "incremental ninja build in work\\build-a35-fix12a: 76 steps OK after merge",
+  "independent_original_exe_disasm": {
+    "tool": "work/a35-fix12a/verify_a16_exe.py (pefile 2024.8.26 + capstone 5.0.9) -> a35_exe_disasm_a16.txt",
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "checks_passed": 21,
+    "checks_total": 21,
+    "anchors": [
+      "IsFamOverkill 0x144df26b0: call GetExcessAlcohol 0x144daa4d0 @0x144df26f5; cmp byte ptr [rdx + 0x120], 0 @0x144df273c; je 0x144df2749 @0x144df2743; mov dl,1 @0x144df2745; xor dl,dl @0x144df2749; cmp esi,eax @0x144df275f; jl 0x144df2779 @0x144df2761; test dl,dl @0x144df2763; jne 0x144df2779 @0x144df2765; mov al,1 @0x144df2767",
+      "CalcVictoryCoinReward 0x144ded2b0: call IsFamOverkill 0x144df26b0 @0x144ded350; test al,al @0x144ded355; je 0x144ded3a1 @0x144ded357; call GetExcessAlcohol @0x144ded367; mov ecx,[rcx+0xf0] @0x144ded378; imul rcx,rax @0x144ded393; add rcx,rbp @0x144ded397",
+      "drink apply 0x144daa389: mov eax,[rsi+0x12c] @0x144daa389; cmp [rsi+0x124],eax @0x144daa38f; jl 0x144daa46a @0x144daa395; mov byte ptr [rsi+0x120],1 @0x144daa3a2"
+    ]
+  },
+  "a16_audit_tool": {"passed": 40, "total": 40, "failed": 0, "result": "PASS (baseline source tree: 26/40, 14 source/test fails)"},
+  "ctest": {"passed": 205, "total": 205, "result": "100% tests passed, 0 tests failed out of 205"},
+  "direct_tests": {
+    "dg_gameplay_session_tests": "63/63 tests passed (new fix12a_bust_both_draw_coin_excludes_overkill_for_busted_player OK)",
+    "dg_scoring_tests": "18/18 tests passed (new fix12a_agent16_is_fam_overkill_excludes_busted_player OK)",
+    "dg_event_runtime_tests": "96 tests run, 0 failed",
+    "dg_scoring_ui_tests": "11/11 tests passed",
+    "dg_scoring_ui_p16_agent29_tests": "10/10 tests passed",
+    "dg_fix12_agent9_saved_progress_bridge_tests": "all passed"
+  },
+  "trace_pins_after_a16": {
+    "r15_full_round_seed_20261229": {"entries": 598, "ticks": 153, "hash": "84d8b725fc947348"},
+    "r15_full_round_seed_12345": {"entries": 598, "ticks": 153, "hash": "e8295db5d337a882"},
+    "p20_full_playthrough": {"records": 770, "body_records": 768, "bytes": 106429, "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"},
+    "reference_flow": {"records": 818, "bytes": 146463, "sha256": "e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219", "runs": 2, "deterministic": true, "checks_passed": 63},
+    "note": "identical to baseline; a16 fix changes no trace row/hash and no pin refresh is needed"
+  },
+  "audits": {
+    "fix12a_agent52_polarity_bridge_audit": {"passed": 42, "total": 42, "result": "PASS"},
+    "fix12_agent53_f2_markfamwon_polarity_audit": {"passed": 36, "total": 36, "skipped": 0, "result": "PASS"},
+    "fix12a_agent56_restart_audit": {"passed": 26, "total": 26, "result": "PASS"},
+    "fix12_agent57_overkill_exe_audit": {"passed": 8, "total": 8, "result": "PASS"},
+    "fix12_agent57_overkill_branch_audit": {"passed": 17, "total": 17, "result": "PASS"},
+    "fix12_script_command_spec": {"script_checks": 81, "exe_checks": 7, "result": "PASS"},
+    "fix12_condition_default_probe": {"offline_checks": 11, "exe_checks": 7, "result": "PASS"},
+    "p07_validate_exe": {"result": "OVERALL PASS"},
+    "par03_independent_exe_audit": {"passed": 216, "total": 216, "result": "PASS"},
+    "par03_boundary_audit": {"vectors": 171, "checks": 178, "boundary_passed": 171, "defect_probes_fixed": 7, "result": "BOUNDARY_PASS"},
+    "fix12_agent6_coin_flow_order_audit": {"passed": 93, "total": 93, "result": "PASS"},
+    "fix12a_agent19_result_command_audit": {"runs": 1, "checks": 7, "mismatches": 0, "result": "PASS", "trace_hash": "84d8b725fc947348"},
+    "fix12a_agent28_abort_callback_audit": {"passed": 45, "total": 45, "result": "PASS"},
+    "fix12_agent9_save_load_f2_f7_audit": {"passed": 26, "total": 26, "skipped": 0, "errors": 0, "result": "PASS"},
+    "p20_trace_tool_validate": "PASS",
+    "p20_trace_tool_check_golden": "PASS",
+    "p20_agent47_scoring_flow_audit": {"passed": 79, "total": 79, "result": "PASS"},
+    "fix12_pin_consistency_audit": {"verdict": "PASS", "pins_checked": 40, "stale_or_missing": 0}
+  },
+  "review_notes": [
+    "a16 diff adds optional player_busted params defaulting to false; existing call sites stay source-compatible.",
+    "CheerState now resolves player_busted/fam_busted before evaluate_overkill and publishes last_player_busted before on_overkill_evaluated; trace rows unchanged.",
+    "evaluate_session_victory_coin forwards ctx.last_player_busted as VictoryCoinInput::player_busted; scoring feeds byte_0x120 accordingly and bind_overkill/apply_fam_overkill/apply_battle_overkill/RuntimeEngine forward it.",
+    "No CS_EVENT_110_00 gate, PopCoinUI sink, abort routing, result ordering, T27 restart or a9 bridge logic touched.",
+    "Behavior change matches original IsFamOverkill 0x144df26b0 / CalcVictoryCoinReward 0x144ded2b0 (independently disassembled, 21/21 anchor checks); BustBoth with busted Player no longer awards +5*excess overkill bonus."
+  ],
+  "blocked": [
+    "PS4 console / live hardware capture remains BLOCKED (host-only verification)."
+  ]
+}

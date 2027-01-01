@@ -1,0 +1,78 @@
+{
+  "schema": "fix12a-agent35-baseline-verification-v1",
+  "agent": 35,
+  "task": "fix12a",
+  "role": "helper",
+  "tree": {
+    "branch": "agent-35/help-fix12a",
+    "commit": "cfee040d936a7a7f6d2323a10e2c45929867f7c2",
+    "description": "origin/main @ 403e4dd3 + merge origin/agent-25/fix12a @ 91579662 (owner final head); source/tests/docs identical to 91579662 (only origin/main board/tasks.json + .github/workflows/ps4-emulator.yml differ)",
+    "owner_head": "9157966291f13a73a4b940cebc49c86167b22dfd"
+  },
+  "environment": {
+    "rdp": "C:\\dgps4-a35",
+    "build_dir": "C:\\dgps4-a35\\work\\build-a35-fix12a",
+    "build": "cmake -S repo -B work\\build-a35-fix12a -G Ninja -DCMAKE_BUILD_TYPE=Release -DDG_BUILD_TESTS=ON -DDG_CXX_STANDARD=20 -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe -DCMAKE_C_COMPILER=C:/mingw64/bin/gcc.exe",
+    "gxx": "MinGW g++ 14.2.0",
+    "cmake": "3.31.6",
+    "python": "3.12.10",
+    "dotnet": "11.0.101 (state_probe targets net10.0; CUE4Parse 1.2.2.202612)",
+    "original_cache": "C:\\dgps4-cache\\original (freshly fetched with bin\\ps4-fetch.py ensure)",
+    "original_exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "original_exe_bytes": 151393064
+  },
+  "build": "OK (673 steps initial Release Ninja build; 23 incremental steps after merging owner final)",
+  "ctest": {"passed": 205, "total": 205, "result": "100% tests passed, 0 tests failed out of 205"},
+  "direct_tests": {
+    "dg_gameplay_session_tests": "62/62 tests passed, 0 failed checks",
+    "dg_scoring_tests": "17/17 tests passed, 0 failed checks",
+    "dg_fix12_agent9_saved_progress_bridge_tests": "all passed"
+  },
+  "trace_pins": {
+    "r15_full_round_seed_20261229": {"entries": 598, "ticks": 153, "hash": "84d8b725fc947348"},
+    "r15_full_round_seed_12345": {"entries": 598, "ticks": 153, "hash": "e8295db5d337a882"},
+    "p20_full_playthrough": {"records": 770, "body_records": 768, "bytes": 106429, "final_tick": 2795, "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"},
+    "reference_flow": {"records": 818, "bytes": 146463, "sha256": "e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219", "runs": 2, "deterministic": true, "checks_passed": 63}
+  },
+  "original_asset_probes": {
+    "state_probe": {
+      "assets_requested": ["GA_MainGameState_BustBoth", "GA_MainGameState_BustBartender", "CS_EVENT_010_00", "CS_Battle_Draw", "CS_Battle_Win"],
+      "loaded": 5,
+      "failed": 0,
+      "probe_bytes": 541462,
+      "probe_sha256_this_run": "227a0f903e9fbb063bffc3cbd905de9554ebab1ea9cd86264499da8ee5a160ec",
+      "probe_sha256_a47_committed": "8f53290c025558b668f1f49caf4f09140d47edbb3c6d33f974a725201bfb608f",
+      "usmap_bytes": 1651197,
+      "usmap_sha256": "d43af4f51953947968efc9240a9eb132e35e58495910d6eb671f879fc08ad0de",
+      "note": "byte size identical to a47 digest; raw sha differs (asset request order/serialization); semantic checks identical"
+    },
+    "fix12a_agent47_original_kismet_probe": {"passed": 22, "total": 22, "result": "PASS"},
+    "fix12a_agent16_overkill_busted_audit_on_baseline_source": {"passed": 26, "total": 40, "failed": 14, "note": "exe/vector checks pass; 14 source/test checks fail as expected on pre-fix tree (see a16_audit_on_baseline.txt)"}
+  },
+  "audits": {
+    "fix12a_agent52_polarity_bridge_audit": {"passed": 42, "total": 42, "result": "PASS", "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"},
+    "fix12_agent53_f2_markfamwon_polarity_audit": {"passed": 36, "total": 36, "skipped": 0, "result": "PASS"},
+    "fix12a_agent56_restart_audit": {"passed": 26, "total": 26, "result": "PASS (with original exe; --repo baseline-src worktree, JSON in a56_audit.json)"},
+    "fix12_agent57_overkill_exe_audit": {"passed": 8, "total": 8, "result": "PASS"},
+    "fix12_agent57_overkill_branch_audit": {"passed": 17, "total": 17, "result": "PASS"},
+    "fix12_script_command_spec": {"script_checks": 81, "exe_checks": 7, "result": "PASS"},
+    "fix12_condition_default_probe": {"offline_checks": 11, "exe_checks": 7, "result": "PASS", "probe_canonical_sha256": "4fc6828c3d9d18619e6ead4e68ff7af77f9abe50a0816fea8645dab7a75aed44"},
+    "p07_validate_exe": {"result": "OVERALL PASS", "vectors": 476, "constants": 111, "fingerprints": 88, "data_checks": 14},
+    "par03_independent_exe_audit": {"passed": 216, "total": 216, "result": "PASS"},
+    "par03_boundary_audit": {"vectors": 171, "checks": 178, "boundary_passed": 171, "defect_probes_fixed": 7, "result": "BOUNDARY_PASS"},
+    "fix12_agent6_coin_flow_order_audit": {"passed": 93, "total": 93, "result": "PASS", "decoded_sha256": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c"},
+    "fix12a_agent19_result_command_audit": {"runs": 1, "checks": 7, "mismatches": 0, "result": "PASS", "trace_hash": "84d8b725fc947348"},
+    "fix12a_agent28_abort_callback_audit": {"passed": 45, "total": 45, "result": "PASS"},
+    "fix12_agent9_save_load_f2_f7_audit": {"passed": 26, "total": 26, "skipped": 0, "errors": 0, "result": "PASS"},
+    "p20_trace_tool_validate": "PASS",
+    "p20_trace_tool_check_golden": "PASS (sha256 a079ce1b... 770 records)",
+    "p20_agent47_scoring_flow_audit": {"passed": 79, "total": 79, "result": "PASS"},
+    "fix12_pin_consistency_audit": {"verdict": "PASS", "pins_checked": 40, "stale_or_missing": 0, "legacy_pin_scan_entries": 10},
+    "tests_parity_unittest_discover": {"tests_run": 407, "result": "OK (skipped=4)"}
+  },
+  "blocked": [
+    "PS4 console / live hardware capture (double-award question, live T26/T27 coin flow) remains BLOCKED; host-only verification claimed.",
+    "Owner marked original-exe re-probe BLOCKED on its RDP (no local original cache); this baseline re-ran those probes on RDP a35 with the freshly fetched original cache."
+  ]
+}
