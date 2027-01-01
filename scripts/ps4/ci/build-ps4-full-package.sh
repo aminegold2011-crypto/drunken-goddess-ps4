@@ -5,7 +5,10 @@
 # Pipeline (task s14; see docs/ps4/packaging.md section 8):
 #   1. Obtain the app binary: prebuilt PS4_EBOOT, prebuilt PS4_ELF, or build
 #      the CMake target (default drunken_goddess) with the verified OpenOrbis
-#      v0.5.4 headers/libs/link.x and host LLVM clang/clang++/ld.lld.
+#      v0.5.4 headers/libs/link.x and host LLVM clang/clang++/ld.lld. When
+#      building the ELF the pinned OpenH264 v2.6.0 Orbis subset is compiled/
+#      linked with DG_VIDEO_ENABLE_OPENH264=ON; any ELF is checked for the real
+#      decode backend closure markers/symbols (fix05; never a decode stub).
 #   2. Convert ELF -> fSELF eboot.bin + oelf with create-fself (unless a
 #      prebuilt PS4_EBOOT was supplied or PS4_PACKAGE_DRY_RUN=1).
 #   3. Run scripts/ps4/package_full.py:
@@ -36,6 +39,11 @@
 #   PS4_PACKAGE_DRY_RUN                1 = validate/plan only (no PKG/extract)
 #   PS4_CMAKE_TARGET                   CMake target to build (default drunken_goddess)
 #   PS4_RENDER_PS4_GNM                 DG_RENDER_PS4_GNM value (default OFF)
+#   OPENH264_SRC                       pinned OpenH264 v2.6.0 source tree
+#                                      (run fetch-openh264-ci.sh; required
+#                                      when building the app ELF)
+#   OPENH264_ORBIS_LIBRARY             optional prebuilt Orbis libdg_openh264.a
+#                                      (otherwise built via build_openh264.py)
 #   PS4_CLANG / PS4_CXX / PS4_LD / PS4_AR / PS4_RANLIB
 #                                      host LLVM tools (default clang-18/..., ld.lld-18/...)
 #   PS4_CMAKE_GENERATOR                optional CMake generator override
@@ -87,6 +95,10 @@ ELF_INPUT="${PS4_ELF:-}"
 EBOOT_INPUT="${PS4_EBOOT:-}"
 CMAKE_TARGET="${PS4_CMAKE_TARGET:-drunken_goddess}"
 RENDER_GNM="${PS4_RENDER_PS4_GNM:-OFF}"
+OPENH264_SRC="${OPENH264_SRC:-}"
+OPENH264_ORBIS_LIBRARY="${OPENH264_ORBIS_LIBRARY:-}"
+LIBOPENH264=""
+VIDEO_CLOSURE_STATUS="not-checked"
 SPLIT_RELEASE="${PS4_SPLIT_RELEASE:-0}"
 SPLIT_CHUNK_BYTES="${PS4_SPLIT_CHUNK_BYTES:-1992294400}"
 SHADER_DIR="${PS4_SHADER_DIR:-}"
@@ -201,6 +213,16 @@ choose_tool() {
     fi
 }
 
+run_logged() {
+    local logfile="$1"
+    shift
+    set +e
+    "$@" 2>&1 | tee "$logfile"
+    local rc=${PIPESTATUS[0]}
+    set -e
+    return "$rc"
+}
+
 PYTHON_BIN="$(choose_tool "${PYTHON:-}" python3 python)"
 pick_tool sha256sum >/dev/null || die "required host tool not found on PATH: sha256sum"
 pick_tool od >/dev/null || die "required host tool not found on PATH: od"
@@ -313,6 +335,38 @@ if [[ -n "$ELF_INPUT" ]]; then
     cp "$ELF_INPUT" "$APP_ELF"
     HAVE_ELF=1
 elif [[ "$NEED_BUILD" == 1 ]]; then
+    # fix05 production video closure: build/locate the pinned OpenH264 v2.6.0
+    # Orbis software decoder before configuring CMake.
+    OPENH264_PS4="$BUILD_ROOT/openh264-orbis"
+    LIBOPENH264="$OUT_DIR/libdg_openh264_orbis.a"
+    if [[ -z "$OPENH264_SRC" || ! -d "$OPENH264_SRC" ]]; then
+        die "OPENH264_SRC must point to the pinned OpenH264 v2.6.0 source tree (run scripts/ps4/ci/fetch-openh264-ci.sh or pass OPENH264_SRC)"
+    fi
+    if [[ ! -f "$OPENH264_SRC/codec/api/wels/codec_api.h" ]]; then
+        die "OPENH264_SRC=$OPENH264_SRC does not look like an OpenH264 checkout (missing codec/api/wels/codec_api.h)"
+    fi
+    if [[ -n "$OPENH264_ORBIS_LIBRARY" ]]; then
+        [[ -s "$OPENH264_ORBIS_LIBRARY" ]] || die "OPENH264_ORBIS_LIBRARY does not exist or is empty: $OPENH264_ORBIS_LIBRARY"
+        cp "$OPENH264_ORBIS_LIBRARY" "$LIBOPENH264"
+        log "using prebuilt OpenH264 Orbis archive: $OPENH264_ORBIS_LIBRARY"
+    else
+        log "building OpenH264 v2.6.0 Orbis subset libdg_openh264.a (scripts/ps4/ci/build_openh264.py)"
+        if ! run_logged "$OUT_DIR/openh264-orbis-build.log" \
+            "$PYTHON_BIN" "$REPO_ROOT/scripts/ps4/ci/build_openh264.py" \
+            --variant orbis \
+            --src "$(native "$OPENH264_SRC")" \
+            --out-dir "$(native "$OPENH264_PS4")" \
+            --toolchain "$TOOLCHAIN_NATIVE" \
+            --cxx "$(native "$CXX_BIN")" \
+            --ar "$(native "$AR_BIN")" \
+            --jobs "$JOBS"; then
+            die "OpenH264 Orbis library build failed (log: $OUT_DIR/openh264-orbis-build.log)"
+        fi
+        cp "$OPENH264_PS4/libdg_openh264.a" "$LIBOPENH264"
+        cp "$OPENH264_PS4/openh264-orbis-build-info.txt" "$OUT_DIR/openh264-orbis-build-info.txt"
+    fi
+    [[ -s "$LIBOPENH264" ]] || die "OpenH264 Orbis archive missing: $LIBOPENH264"
+    log "OpenH264 Orbis archive ready: $LIBOPENH264 ($(sha256sum "$LIBOPENH264" | awk '{print $1}'))"
     GEN_ARGS=()
     if [[ -n "${PS4_CMAKE_GENERATOR:-}" ]]; then
         GEN_ARGS=(-G "$PS4_CMAKE_GENERATOR")
@@ -339,6 +393,9 @@ elif [[ "$NEED_BUILD" == 1 ]]; then
         "-DCMAKE_BUILD_TYPE=Release" \
         "-DDG_BUILD_TESTS=OFF" \
         "-DDG_RENDER_PS4_GNM=$RENDER_GNM" \
+        "-DDG_VIDEO_ENABLE_OPENH264=ON" \
+        "-DDG_OPENH264_INCLUDE_DIR=$(native "$OPENH264_SRC/codec/api/wels")" \
+        "-DDG_OPENH264_LIBRARY=$(native "$LIBOPENH264")" \
         "-DPS4_CLANG=$(native "$CLANG_BIN")" \
         "-DPS4_CLANGXX=$(native "$CXX_BIN")" \
         "-DPS4_LD=$(native "$LD_BIN")" \
@@ -369,6 +426,39 @@ if [[ "$HAVE_ELF" == 1 ]]; then
     grep -q 'ELF64' "$OUT_DIR/drunken_goddess.readelf-header.txt" || die "$APP_ELF is not an ELF64 file"
     grep -q 'X86-64' "$OUT_DIR/drunken_goddess.readelf-header.txt" || die "$APP_ELF is not x86-64"
     grep -q 'DYN' "$OUT_DIR/drunken_goddess.readelf-header.txt" || die "$APP_ELF is not a PIE/DYN executable"
+    # fix05: never package an ELF whose video decoder is the return-false stub.
+    # Built or supplied ELFs must carry the real OpenH264 decode backend.
+    grep -aq 'ps4-openh264-software-decode' "$APP_ELF" \
+        || die "$APP_ELF is missing the ps4-openh264-software-decode backend marker (real OpenH264 decode hook was not linked)"
+    if ! "$READELF_BIN" -sW "$(native "$APP_ELF")" | tr -d '\r' \
+        | awk '$7 != "UND" && $8 ~ /createPs4OpenH264DecodeHook/ { found = 1 }
+               END { exit found ? 0 : 1 }'; then
+        die "$APP_ELF does not define createPs4OpenH264DecodeHook (OpenH264 decode hook object not linked)"
+    fi
+    if ! "$READELF_BIN" -sW "$(native "$APP_ELF")" | tr -d '\r' \
+        | awk '$7 != "UND" && $8 == "WelsCreateDecoder" { found = 1 }
+               END { exit found ? 0 : 1 }'; then
+        die "$APP_ELF does not define WelsCreateDecoder (libdg_openh264 was not linked)"
+    fi
+    grep -aq 'OpenH264 WelsCreateDecoder failed rc=' "$APP_ELF" \
+        || die "$APP_ELF is missing the real OpenH264 decode hook error path"
+    {
+        printf 'video_decoder_backend=ps4-openh264-software-decode\n'
+        printf 'backend_marker_string=present\n'
+        printf 'symbol_createPs4OpenH264DecodeHook=defined\n'
+        printf 'symbol_WelsCreateDecoder=defined\n'
+        printf 'decode_hook_error_path=present\n'
+        if [[ -n "$LIBOPENH264" && -s "$LIBOPENH264" ]]; then
+            printf 'libdg_openh264_orbis_bytes=%s\n' "$(wc -c < "$LIBOPENH264" | tr -d ' \r\n')"
+            printf 'libdg_openh264_orbis_sha256=%s\n' "$(sha256sum "$LIBOPENH264" | awk '{print $1}')"
+        fi
+        printf 'elf_bytes=%s\n' "$(wc -c < "$APP_ELF" | tr -d ' \r\n')"
+        printf 'elf_sha256=%s\n' "$(sha256sum "$APP_ELF" | awk '{print $1}')"
+    } > "$OUT_DIR/video-closure.txt"
+    VIDEO_CLOSURE_STATUS="ps4-openh264-software-decode"
+else
+    log "WARNING: only a prebuilt PS4_EBOOT was supplied; OpenH264 decode closure cannot be verified without the ELF"
+    VIDEO_CLOSURE_STATUS="not-checked-prebuilt-eboot"
 fi
 
 CREATE_FSELF="$TOOLCHAIN/bin/$CDIR/create-fself$EXE"
@@ -605,6 +695,11 @@ log "writing reproduce.sh"
     printf 'cmake_generator=%s\n' "$GENERATOR_LABEL"
     printf 'cmake_target=%s\n' "$CMAKE_TARGET"
     printf 'render_ps4_gnm=%s\n' "$RENDER_GNM"
+    printf 'video_decoder_backend=%s\n' "$VIDEO_CLOSURE_STATUS"
+    if [[ -n "$LIBOPENH264" && -s "$LIBOPENH264" ]]; then
+        printf 'libdg_openh264_orbis_bytes=%s\n' "$(size_of "$LIBOPENH264")"
+        printf 'libdg_openh264_orbis_sha256=%s\n' "$(sha256_of "$LIBOPENH264")"
+    fi
     printf 'package_mode=%s\n' "$MODE"
     printf 'package_dry_run=%s\n' "$DRY_RUN"
     printf 'content_id=%s\n' "$CONTENT_ID"

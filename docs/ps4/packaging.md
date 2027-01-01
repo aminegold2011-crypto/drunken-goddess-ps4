@@ -671,6 +671,9 @@ Checks enforced for a real (non-dry-run) build:
 export OO_PS4_TOOLCHAIN=/opt/pacbrew/ps4/openorbis
 export PS4_OUT_DIR="$PWD/artifacts"
 export PS4_COMPAT_LIBDIR=/opt/pacbrew/ps4/libssl1.1/usr/lib/x86_64-linux-gnu
+# fix05: pinned OpenH264 v2.6.0 source for the real Orbis video decoder linked into drunken_goddess
+bash scripts/ps4/ci/fetch-openh264-ci.sh
+export OPENH264_SRC=/opt/pacbrew/ps4/openh264-2.6.0
 PS4_PACKAGE_MODE=fixture bash scripts/ps4/ci/build-ps4-full-package.sh
 
 # Full mode with a real x12 bundle directory (payloads required; reference hashes enforced)
@@ -709,6 +712,11 @@ Environment knobs: `PS4_TITLE_ID`, `PS4_CONTENT_ID`, `PS4_TITLE`, `PS4_VERSION`,
 `PS4_RENDER_PS4_GNM` (default `OFF`), `PS4_CLANG/PS4_CXX/PS4_LD/PS4_AR/PS4_RANLIB`, `PS4_READELF`,
 `PS4_CMAKE_GENERATOR`, `PS4_PACKAGE_KEEP_EXTRACT=1`, `PS4_PACKAGE_NO_HARDLINK=1`, `PS4_REFERENCE_DIR`,
 `PS4_ALLOW_NONREFERENCE_BUNDLE=1`, `PS4_ELF`, `PS4_EBOOT`, `PS4_JOBS`.
+fix05 additions: `OPENH264_SRC` (required when building the ELF; pinned v2.6.0 source from
+`fetch-openh264-ci.sh`) and `OPENH264_ORBIS_LIBRARY` (optional prebuilt Orbis `libdg_openh264.a`).
+A built or supplied ELF must contain the real OpenH264 decode closure (`ps4-openh264-software-decode`,
+defined `createPs4OpenH264DecodeHook`/`WelsCreateDecoder`, hook error path) or packaging fails; a
+prebuilt `PS4_EBOOT` without an ELF records `video_decoder_backend=not-checked-prebuilt-eboot`.
 
 ### 8.5 Recorded verification run (2026-12-29, Windows Git Bash, OpenOrbis v0.5.4)
 
