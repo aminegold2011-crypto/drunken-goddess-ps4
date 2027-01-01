@@ -52,28 +52,30 @@ void Mp4MovieAudioPcmSource::close() {
 bool Mp4MovieAudioPcmSource::open(const Mp4Demuxer& demux,
                                   std::string* error) {
   close();
-  if (!demux.isOpen()) {
-    setError(error, "movie audio: demuxer is not open");
+  // Every failed open() records lastError() as well as the optional out-param
+  // so callers can inspect the source's diagnostic state uniformly.
+  auto fail = [&](const std::string& message) {
+    error_ = message;
+    setError(error, message);
     return false;
+  };
+  if (!demux.isOpen()) {
+    return fail("movie audio: demuxer is not open");
   }
   const Mp4AudioTrackInfo& audio = demux.audio();
   if (!audio.present || demux.audioSamples().empty()) {
-    setError(error, "movie audio: movie has no audio track");
-    return false;
+    return fail("movie audio: movie has no audio track");
   }
   if (!audio.aacLc) {
-    setError(error, "movie audio: unsupported audio codec '" + audio.codec +
-                        "' (only AAC-LC is supported)");
-    return false;
+    return fail("movie audio: unsupported audio codec '" + audio.codec +
+                "' (only AAC-LC is supported)");
   }
   if (audio.audioSpecificConfig.empty()) {
-    setError(error, "movie audio: missing AudioSpecificConfig");
-    return false;
+    return fail("movie audio: missing AudioSpecificConfig");
   }
   std::string decoderError;
   if (!decoder_.open(audio.audioSpecificConfig, &decoderError)) {
-    setError(error, "movie audio: " + decoderError);
-    return false;
+    return fail("movie audio: " + decoderError);
   }
   decoderInfo_ = decoder_.info();
   const uint32_t sr =
@@ -82,16 +84,14 @@ bool Mp4MovieAudioPcmSource::open(const Mp4Demuxer& demux,
       decoderInfo_.channels != 0 ? decoderInfo_.channels : audio.channels;
   if (ch == 0) ch = 2;
   if (sr != kMovieAudioSampleRate) {
-    setError(error, "movie audio: unsupported sample rate " +
-                        std::to_string(sr) + " (expected 48000)");
     decoder_.close();
-    return false;
+    return fail("movie audio: unsupported sample rate " + std::to_string(sr) +
+                " (expected 48000)");
   }
   if (ch != kMovieAudioChannels) {
-    setError(error, "movie audio: unsupported channel count " +
-                        std::to_string(ch) + " (expected 2)");
     decoder_.close();
-    return false;
+    return fail("movie audio: unsupported channel count " +
+                std::to_string(ch) + " (expected 2)");
   }
   const uint32_t frameSize =
       decoderInfo_.frameSize != 0 ? decoderInfo_.frameSize : 1024u;
@@ -163,11 +163,13 @@ void Mp4MovieAudioPcmSource::beginAtPresentationFrame(
 
 bool Mp4MovieAudioPcmSource::seekTo(double mediaSeconds, std::string* error) {
   if (!open_) {
-    setError(error, "movie audio: source is not open");
+    error_ = "movie audio: source is not open";
+    setError(error, error_);
     return false;
   }
   if (!std::isfinite(mediaSeconds) || mediaSeconds < 0.0) {
-    setError(error, "movie audio: invalid seek time");
+    error_ = "movie audio: invalid seek time";
+    setError(error, error_);
     return false;
   }
   const double framePos = mediaSeconds * static_cast<double>(sampleRate_);
@@ -185,7 +187,12 @@ bool Mp4MovieAudioPcmSource::seekTo(double mediaSeconds, std::string* error) {
   decoder_.close();
   std::string decoderError;
   if (!decoder_.open(audioSpecificConfig_, &decoderError)) {
+    // Fail closed and drop any buffered pre-seek audio so readPcm() cannot
+    // emit stale frames after a failed seek.
     failed_ = true;
+    finished_ = true;
+    queue_.clear();
+    queuePos_ = 0;
     error_ = "movie audio: seek reopen failed: " + decoderError;
     setError(error, error_);
     return false;

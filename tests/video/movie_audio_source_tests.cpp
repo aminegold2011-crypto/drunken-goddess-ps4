@@ -19,12 +19,14 @@
 #include <string>
 #include <vector>
 
+#include "aac_decoder.h"
 #include "mp4_demuxer.h"
 #include "mp4_movie_audio_source.h"
 #include "movie_audio_output.h"
 
 namespace {
 
+using dg::video::AacDecoder;
 using dg::video::Mp4Demuxer;
 using dg::video::Mp4MovieAudioPcmSource;
 using dg::video::MovieAudioGrainConfig;
@@ -206,6 +208,96 @@ std::vector<int16_t> readAll(Mp4MovieAudioPcmSource& source,
   return out;
 }
 
+// Independent decodeTrack()-equivalent reference PCM (direct AacDecoder loop;
+// discard outputDelay + editMediaTime frames at the head, keep
+// round(durationSeconds * sampleRate) frames and zero-pad any encoder-padding
+// gap). Used by the all-movies sweep to check the production source adapter
+// byte-for-byte without comparing it against itself.
+struct ReferenceTrack {
+  bool ok = false;
+  uint32_t sampleRate = 0;
+  uint32_t channels = 0;
+  uint32_t outputDelay = 0;
+  uint32_t accessUnits = 0;
+  uint64_t headTrimFrames = 0;
+  uint64_t presentedFrames = 0;
+  std::vector<int16_t> pcm;
+};
+
+ReferenceTrack decodeReferenceTrack(const Mp4Demuxer& demux) {
+  ReferenceTrack out;
+  const auto& info = demux.audio();
+  if (!info.present) return out;
+  AacDecoder decoder;
+  std::string error;
+  if (!decoder.open(info.audioSpecificConfig, &error)) return out;
+  const uint32_t channels = info.channels == 0 ? 2u : info.channels;
+  std::vector<int16_t> raw;
+  std::vector<int16_t> block(2048u * 8u);
+  const uint32_t count = static_cast<uint32_t>(demux.audioSamples().size());
+  for (uint32_t i = 0; i < count; ++i) {
+    const uint8_t* data = nullptr;
+    uint32_t size = 0;
+    if (!demux.audioSampleData(i, &data, &size, &error)) return out;
+    const dg::video::AacDecodeStatus st =
+        decoder.decodeAccessUnit(data, size, block.data(), 2048u);
+    if (!st.ok) return out;
+    ++out.accessUnits;
+    raw.insert(raw.end(), block.begin(), block.begin() + st.frames * channels);
+  }
+  const dg::video::AacDecoderInfo decInfo = decoder.info();
+  out.sampleRate = decInfo.sampleRate != 0 ? decInfo.sampleRate : info.sampleRate;
+  out.channels = decInfo.channels != 0 ? decInfo.channels : channels;
+  out.outputDelay = decInfo.outputDelay;
+  out.headTrimFrames =
+      static_cast<uint64_t>(out.outputDelay) +
+      static_cast<uint64_t>(info.editMediaTime > 0 ? info.editMediaTime : 0);
+  const uint64_t rawFrames = raw.size() / out.channels;
+  const double durFrames =
+      info.durationSeconds * static_cast<double>(out.sampleRate);
+  out.presentedFrames =
+      durFrames > 0.0
+          ? static_cast<uint64_t>(std::llround(durFrames))
+          : (rawFrames > out.headTrimFrames ? rawFrames - out.headTrimFrames : 0);
+  out.pcm.assign(static_cast<size_t>(out.presentedFrames) * out.channels, 0);
+  for (uint64_t i = 0; i < out.presentedFrames; ++i) {
+    for (uint32_t c = 0; c < out.channels; ++c) {
+      const uint64_t src = (out.headTrimFrames + i) * out.channels + c;
+      if (src < raw.size()) {
+        out.pcm[static_cast<size_t>(i) * out.channels + c] =
+            raw[static_cast<size_t>(src)];
+      }
+    }
+  }
+  out.ok = out.accessUnits == count && count > 0;
+  return out;
+}
+
+// Always-run fail-closed contract checks (no real media required).
+void testContractErrors() {
+  Mp4Demuxer closedDemux;
+  Mp4MovieAudioPcmSource src;
+  std::string error;
+  CHECK(!src.open(closedDemux, &error));
+  CHECK_MSG(error.find("demuxer is not open") != std::string::npos,
+            "error=" + error);
+  // Regression: failed open() must populate lastError(), not only the out-param.
+  CHECK_MSG(!src.lastError().empty(), "lastError() empty after failed open");
+  CHECK_MSG(src.lastError() == error,
+            "lastError='" + src.lastError() + "' error='" + error + "'");
+  CHECK(!src.isOpen());
+  CHECK(src.atEnd());
+  int16_t pcm[8] = {0};
+  CHECK(src.readPcm(pcm, 4) == 0u);
+  error.clear();
+  CHECK(!src.seekTo(0.0, &error));
+  CHECK_MSG(error.find("source is not open") != std::string::npos,
+            "error=" + error);
+  CHECK_MSG(src.lastError() == error,
+            "lastError='" + src.lastError() + "' error='" + error + "'");
+  std::cout << "  [contract] closed-demux open/seek fail closed + lastError ok\n";
+}
+
 // Runs the full decoded source through MovieAudioGrainFeeder + the device
 // clock exactly like the production audio callback does (256-frame grains).
 struct FeedResult {
@@ -375,6 +467,7 @@ void testOriginalLogoAndMovies() {
     Mp4MovieAudioPcmSource src;
     CHECK_MSG(src.open(logoDemux, &error), error);
     CHECK_MSG(src.seekTo(20.0, &error), error);
+    CHECK(src.lastError().empty());
     const std::vector<int16_t> tail = readAll(src);
     const size_t offsetSamples = 20u * 48000u * 2u;
     CHECK(tail.size() == logoPcm.size() - offsetSamples);
@@ -392,6 +485,7 @@ void testOriginalLogoAndMovies() {
     CHECK(src.atEnd());
     // Negative and non-finite seeks are rejected.
     CHECK(!src.seekTo(-1.0, &error));
+    CHECK(src.lastError().find("invalid seek time") != std::string::npos);
     CHECK(!src.seekTo(std::nan(""), &error));
     std::cout << "  [seek] logo_en seek 20.0s bit-exact (" << tail.size() / 2
               << " frames), replay from 0 == golden, end clamp ok\n";
@@ -434,11 +528,198 @@ void testOriginalLogoAndMovies() {
       CHECK(!src.open(demux, &error));
       CHECK_MSG(error.find("no audio track") != std::string::npos,
                 "error=" + error);
+      CHECK_MSG(src.lastError() == error,
+                "lastError='" + src.lastError() + "' error='" + error + "'");
       CHECK(!src.isOpen());
       CHECK(src.atEnd());
       std::cout << "  [no-audio] T_FAM_RULE_CUTIN: " << error << "\n";
     }
   }
+}
+
+// Sweeps every movie in DG_VIDEO_ORIGINAL_DIR (else DG_VIDEO_MOVIE_DIR)
+// through the production Mp4MovieAudioPcmSource and compares the presented
+// PCM byte-for-byte with the independent direct-decoder reference above,
+// plus forward/backward/past-end seeks against the continuous reference PCM.
+void testAllMoviesSourceSweep() {
+  const char* origEnv = std::getenv("DG_VIDEO_ORIGINAL_DIR");
+  const char* prepEnv = std::getenv("DG_VIDEO_MOVIE_DIR");
+  std::string dir;
+  const char* sourceKind = nullptr;
+  if (origEnv != nullptr && origEnv[0] != '\0') {
+    dir = origEnv;
+    sourceKind = "originals";
+  } else if (prepEnv != nullptr && prepEnv[0] != '\0') {
+    dir = prepEnv;
+    sourceKind = "prepared";
+  }
+  if (dir.empty()) {
+    std::cout << "  [SKIP] all-movies sweep: no DG_VIDEO_ORIGINAL_DIR/"
+                 "DG_VIDEO_MOVIE_DIR\n";
+    return;
+  }
+  if (!dg::video::aacDecoderCompiled()) {
+    std::cout << "  [SKIP] all-movies sweep: DG_VIDEO_ENABLE_AAC=OFF\n";
+    return;
+  }
+  namespace fs = std::filesystem;
+  std::error_code ec;
+  if (!fs::is_directory(dir, ec)) {
+    CHECK_MSG(false, "media dir missing: " + dir);
+    return;
+  }
+  std::vector<fs::path> movies;
+  for (const fs::directory_entry& entry :
+       fs::recursive_directory_iterator(dir, ec)) {
+    if (entry.is_regular_file(ec) && entry.path().extension() == ".mp4") {
+      movies.push_back(entry.path());
+    }
+  }
+  std::sort(movies.begin(), movies.end());
+  CHECK_MSG(!movies.empty(), "no movies under " + dir);
+  size_t withAudio = 0;
+  size_t noAudio = 0;
+  size_t failedMovies = 0;
+  uint64_t totalFrames = 0;
+  uint64_t totalAus = 0;
+  for (const fs::path& path : movies) {
+    const std::string rel = fs::relative(path, dir, ec).generic_string();
+    const int failBefore = g_failures;
+    Mp4Demuxer demux;
+    std::string error;
+    CHECK_MSG(demux.openFile(path.string(), &error), rel + ": " + error);
+    if (!demux.isOpen()) {
+      ++failedMovies;
+      continue;
+    }
+    const auto& audio = demux.audio();
+    Mp4MovieAudioPcmSource src;
+    if (!audio.present) {
+      ++noAudio;
+      error.clear();
+      CHECK_MSG(!src.open(demux, &error), rel + ": no-audio movie opened");
+      CHECK_MSG(error.find("no audio track") != std::string::npos,
+                rel + ": error=" + error);
+      CHECK_MSG(!src.lastError().empty(),
+                rel + ": lastError empty after no-audio open");
+      CHECK(src.atEnd());
+      if (g_failures != failBefore) ++failedMovies;
+      continue;
+    }
+    ++withAudio;
+    const ReferenceTrack ref = decodeReferenceTrack(demux);
+    CHECK_MSG(ref.ok, rel + ": direct-decoder reference failed aus=" +
+                          std::to_string(ref.accessUnits) + "/" +
+                          std::to_string(demux.audioSamples().size()));
+    if (!ref.ok) {
+      ++failedMovies;
+      continue;
+    }
+    totalFrames += ref.presentedFrames;
+    totalAus += ref.accessUnits;
+    CHECK_MSG(src.open(demux, &error), rel + ": " + error);
+    if (!src.isOpen()) {
+      ++failedMovies;
+      continue;
+    }
+    CHECK_MSG(src.sampleRate() == ref.sampleRate,
+              rel + ": sampleRate=" + std::to_string(src.sampleRate()));
+    CHECK_MSG(src.channels() == ref.channels,
+              rel + ": channels=" + std::to_string(src.channels()));
+    CHECK_MSG(src.frameSize() == 1024u,
+              rel + ": frameSize=" + std::to_string(src.frameSize()));
+    CHECK_MSG(src.outputDelay() == ref.outputDelay,
+              rel + ": outputDelay=" + std::to_string(src.outputDelay()) +
+                  " want " + std::to_string(ref.outputDelay));
+    CHECK_MSG(src.headTrimFrames() == ref.headTrimFrames,
+              rel + ": headTrim=" + std::to_string(src.headTrimFrames()) +
+                  " want " + std::to_string(ref.headTrimFrames));
+    CHECK_MSG(src.totalPresentationFrames() == ref.presentedFrames,
+              rel + ": presented=" +
+                  std::to_string(src.totalPresentationFrames()) + " want " +
+                  std::to_string(ref.presentedFrames));
+    CHECK_MSG(src.accessUnitCount() == ref.accessUnits,
+              rel + ": accessUnits=" + std::to_string(src.accessUnitCount()) +
+                  " want " + std::to_string(ref.accessUnits));
+    const std::vector<int16_t> pcm = readAll(src, 1024);
+    CHECK_MSG(pcm.size() == ref.pcm.size(),
+              rel + ": frames=" + std::to_string(pcm.size() / 2) + " want " +
+                  std::to_string(ref.pcm.size() / 2));
+    if (pcm.size() == ref.pcm.size()) {
+      CHECK_MSG(std::memcmp(pcm.data(), ref.pcm.data(),
+                            pcm.size() * sizeof(int16_t)) == 0,
+                rel + ": full PCM differs from direct-decoder reference");
+    }
+    CHECK(src.atEnd());
+    CHECK_MSG(src.stats().decodeErrors == 0,
+              rel + ": decodeErrors=" + std::to_string(src.stats().decodeErrors));
+    CHECK_MSG(src.stats().decodedAccessUnits == ref.accessUnits,
+              rel + ": stats decodedAccessUnits=" +
+                  std::to_string(src.stats().decodedAccessUnits));
+
+    // Seek slices against the continuous reference PCM.
+    const double dur = audio.durationSeconds;
+    const uint64_t total = ref.presentedFrames;
+    const double times[] = {0.137, dur * 0.5, dur > 0.5 ? dur - 0.5 : 0.0};
+    for (double t : times) {
+      CHECK_MSG(src.seekTo(t, &error),
+                rel + ": seekTo(" + std::to_string(t) + "): " + error);
+      uint64_t frame = static_cast<uint64_t>(std::llround(t * 48000.0));
+      if (frame > total) frame = total;
+      const size_t want =
+          static_cast<size_t>(std::min<uint64_t>(total - frame, 2048));
+      std::vector<int16_t> slice(want * 2);
+      size_t gotFrames = 0;
+      int guard = 0;
+      while (gotFrames < want && guard++ < 64) {
+        const size_t n = src.readPcm(
+            slice.data() + gotFrames * 2,
+            static_cast<uint32_t>(want - gotFrames));
+        if (n == 0) break;
+        gotFrames += n;
+      }
+      CHECK_MSG(gotFrames == want,
+                rel + ": seek(" + std::to_string(t) + ") read " +
+                    std::to_string(gotFrames) + " want " +
+                    std::to_string(want));
+      if (gotFrames == want && want > 0) {
+        CHECK_MSG(std::memcmp(slice.data(), ref.pcm.data() + frame * 2,
+                              want * 2 * sizeof(int16_t)) == 0,
+                  rel + ": seek slice differs at t=" + std::to_string(t));
+      }
+    }
+    // Backward then forward seek in the middle of the stream.
+    if (total > 30000) {
+      std::vector<int16_t> a(512 * 2);
+      std::vector<int16_t> b(512 * 2);
+      CHECK(src.seekTo(dur * 0.75, &error));
+      (void)src.readPcm(a.data(), 512);
+      CHECK(src.seekTo(dur * 0.25, &error));
+      const size_t got = src.readPcm(b.data(), 512);
+      const uint64_t f =
+          static_cast<uint64_t>(std::llround(dur * 0.25 * 48000.0));
+      CHECK(got == 512);
+      if (got == 512 && f + 512 <= total) {
+        CHECK_MSG(std::memcmp(b.data(), ref.pcm.data() + f * 2,
+                              512 * 2 * sizeof(int16_t)) == 0,
+                  rel + ": backward seek differs");
+      }
+    }
+    // Past-end seek clamps and drains nothing.
+    CHECK_MSG(src.seekTo(dur + 5.0, &error),
+              rel + ": past-end seek: " + error);
+    int16_t tail[16] = {0};
+    CHECK(src.readPcm(tail, 8) == 0u);
+    CHECK(src.atEnd());
+    if (g_failures != failBefore) ++failedMovies;
+  }
+  CHECK_MSG(failedMovies == 0,
+            "failed movies=" + std::to_string(failedMovies));
+  std::cout << "  [all-movies] kind=" << sourceKind
+            << " movies=" << movies.size() << " with_audio=" << withAudio
+            << " no_audio=" << noAudio << " pcm_frames=" << totalFrames
+            << " access_units=" << totalAus
+            << " failed_movies=" << failedMovies << "\n";
 }
 
 // Loads the prepared uniform720 pack logo (movie_68 = T_PRERENDER_OP_EN):
@@ -515,8 +796,10 @@ void testPreparedPack() {
 
 int main() {
   std::cout << "dg_movie_audio_source_tests (fix05 Mp4MovieAudioPcmSource)\n";
+  testContractErrors();
   testOriginalLogoAndMovies();
   testPreparedPack();
+  testAllMoviesSourceSweep();
   std::cout << (g_failures == 0 ? "PASS " : "FAILED ") << g_checks
             << " checks, " << g_failures << " failures\n";
   return g_failures == 0 ? 0 : 1;
