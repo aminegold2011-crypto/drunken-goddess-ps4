@@ -11,7 +11,7 @@ refresh plus direct gate commands, and I did not rubber-stamp any claim.
 - Fresh `release_gate.py` on the refreshed evidence bundle exits **2 (BLOCKED)**,
   `release_ready=false`, `host_checks_passed=false`, **20 blockers**
   (`analysis/ps4/p95/agent3/gate_refreshed_exact_verdict.json`,
-  `gate_refreshed_exact.log`). The committed (stale) evidence bundle also exits
+  `gate_refreshed_exact.txt`). The committed (stale) evidence bundle also exits
   **2 (BLOCKED)**, with 15 stale blockers
   (`gate_committed_bundle_verdict.json`).
 - Fresh host build compiles (`rc=0`, 658 steps) but **ctest is 197/198, 1 FAIL**
@@ -60,7 +60,7 @@ Overall refreshed verdict: `status=BLOCKED`, `exit_code=2`,
 `release_ready=false`, `host_checks_passed=false`, 20 blockers, console gates
 `pass=0 pending=12 fail=0 record_complete=false run_dir_verified=false`
 (generated `2027-01-01T01:14:49Z`). The full 20-blocker list is in
-`gate_refreshed_exact_verdict.json` and `gate_refreshed_exact.log`.
+`gate_refreshed_exact_verdict.json` and `gate_refreshed_exact.txt`.
 
 Concrete blockers:
 - **host_build_tests**: `host ctest failed rc=1 failed=1/198`; `p34_python_tests
@@ -68,8 +68,8 @@ Concrete blockers:
   failures: ['json-files', 'asset-pipeline-gate', 'asset-pipeline-unittest',
   'ui-recovery-validate', 'parity-harness-tests', 'placeholder-gate']`
   (`refreshed_host_build_ctest.json`,
-  `refreshed_validate_repo_quick_summary.json`, `direct_ctest_393df311.log`,
-  `p34_python_failure.log`).
+  `refreshed_validate_repo_quick_summary.json`, `direct_ctest_393df311.txt`,
+  `p34_python_failure.txt`).
 - **p29_device_markers**: `verify_p29.py --ref HEAD` rc=1, overall FAIL, 5
   PASS / 1 FAIL. Failing check `docs_stale_contract`: 12 resolved, 3 p29-owned
   staleness failures (`STALE-10 docs/ps4/release_signoff.md:71`, `STALE-11
@@ -111,7 +111,7 @@ to refresh source pins; it did not run ctest or the asset/UI tests.
    "censusSha256":"abc96512…"`; 6/7 subtests pass. Cause: hardcoded old pin at
    `tests/test_bar_runtime.cpp:496`; new `data/gameplay/config.json` pins
    `source.censusSha256=bd61f6a7…`, `extractedIndexSha256=1163b513…`. Direct
-   full ctest after reverting fixes: **197/198, rc=8** (`direct_ctest_393df311.log`).
+   full ctest after reverting fixes: **197/198, rc=8** (`direct_ctest_393df311.txt`).
 2. **Asset Python tests 4/22 FAIL** (`tests/assets/test_compile_gameplay_data.py`):
    four old pins/expectations (`6d350bec…`, `abc96512…`, `7599992a…`,
    `d1ce65b0…`, `97069611…`). Baseline `5ad3c14a` has a different failure set
@@ -119,8 +119,8 @@ to refresh source pins; it did not run ctest or the asset/UI tests.
    makes `compile_gameplay_data.py --check` pass (**rc=0**, "check ok: 25
    datasets, index, and fragment match expected bytes (index ce1c8587cbdf,
    fragment 75ca8457adcf)") while baseline is **rc=1 dataset drift**
-   (`compile_gameplay_check_candidate_393df311.log`,
-   `compile_gameplay_check_baseline_5ad3c14a.log`).
+   (`compile_gameplay_check_candidate_393df311.txt`,
+   `compile_gameplay_check_baseline_5ad3c14a.txt`).
 3. **`validate_ui_recovery.py` 32/33 FAIL** (`determinism-build` mismatch
    `screen_trees.json` expected `cf3ce81b…`, on disk `abe9336b…`). Baseline
    `5ad3c14a` PASS 33/33. Cause: `tips.json` pin refresh changes UI generator
@@ -131,10 +131,10 @@ update the hardcoded pins in `tests/test_bar_runtime.cpp` (1 line) and
 `tests/assets/test_compile_gameplay_data.py` (6 lines, including data pack bytes
 `733904`), and regenerate UI outputs with `tools\ui\build_recovered_ui_flow.py`
 + `tools\ui\render_recovered_ui_flow_doc.py`. Results: `dg_bar_runtime_tests`
-targeted ctest **1/1 PASS** (`fix_verification_bar_ctest.log`); asset tests
-**22/22 OK** (`fix_verification_compile_gameplay_tests.log`); UI validator
-**33/33 PASS** (`fix_verification_ui_regen.log`,
-`fix_verification_ui_validate.log`). The worktree was then reverted to the clean
+targeted ctest **1/1 PASS** (`fix_verification_bar_ctest.txt`); asset tests
+**22/22 OK** (`fix_verification_compile_gameplay_tests.txt`); UI validator
+**33/33 PASS** (`fix_verification_ui_regen.txt`,
+`fix_verification_ui_validate.txt`). The worktree was then reverted to the clean
 `393df311` state and the full ctest re-run confirmed 197/198 (no candidate
 changes were made by agent-3). Baseline-vs-candidate comparisons are in
 `regression_baseline_comparison.json`.
@@ -143,7 +143,7 @@ changes were made by agent-3). Baseline-vs-candidate comparisons are in
 `test_p34_ps4_build_evidence.test_source_hash_matches_current_source` fails on
 both `5ad3c14a` and `393df311`: `analysis/perf/p34_ps4_build_evidence.json`
 records `src/render/software_backend.cpp` sha256 `80db1c7b…` / 33,475 B, actual
-is `7179a4b9…` / 33,526 B (`p34_python_failure.log`); parity p16 unit suites fail
+is `7179a4b9…` / 33,526 B (`p34_python_failure.txt`); parity p16 unit suites fail
 4/18 on baseline too; `analysis/parity/p89_live_capture_a34/run_config.json`
 has a UTF-8 BOM on both trees (breaks `json-files`, `asset-pipeline-gate`,
 `asset-pipeline-unittest`); `placeholder_scan.py --gate --strict-stale` fails on
@@ -272,7 +272,7 @@ Evidence files (all referenced above):
 | File | Contents |
 |---|---|
 | `gate_refreshed_exact_verdict.json` | Exact `release_gate.py` JSON output on refreshed bundle (BLOCKED rc=2, 20 blockers) |
-| `gate_refreshed_exact.log` | Exact `release_gate.py` console output |
+| `gate_refreshed_exact.txt` | Exact `release_gate.py` console output |
 | `gate_committed_bundle_verdict.json` | Gate output on committed (stale) evidence bundle (BLOCKED rc=2, 15 blockers) |
 | `refreshed_truth_gate.json` | Fresh `release_truth_gate.py` output (rc=3, 12/12 PENDING, 0 truth errors) |
 | `refreshed_p30_reference_verify.json` | Fresh P30 reference verification (PASS 37/37) |
@@ -283,16 +283,16 @@ Evidence files (all referenced above):
 | `refreshed_parity_audit.json` | Parity audit (gate fail, ORIGINAL_PARITY_GAP) |
 | `refreshed_p28_runtime_audit.json` | p28 runtime audit (missing console command tokens) |
 | `refreshed_release_artifacts_status.json` | Release artifacts status (BLOCKED fail-closed) |
-| `direct_ctest_393df311.log` | Direct ctest full run on clean `393df311` build (197/198, #95 fail, rc=8) |
-| `p34_python_failure.log` | Direct 47-test p34 Python run (1 failure: stale software_backend hash) |
+| `direct_ctest_393df311.txt` | Direct ctest full run on clean `393df311` build (197/198, #95 fail, rc=8) |
+| `p34_python_failure.txt` | Direct 47-test p34 Python run (1 failure: stale software_backend hash) |
 | `proposed_test_pin_fix_full.diff` | Verified owner fix diff for pin-refresh test/UI breakage |
-| `fix_verification_bar_ctest.log` | `dg_bar_runtime_tests` PASS after proposed test fix |
-| `fix_verification_compile_gameplay_tests.log` | Asset Python tests 22/22 OK after proposed fix |
-| `fix_verification_ui_regen.log` | UI generator regeneration output on candidate |
-| `fix_verification_ui_validate.log` | UI validator 33/33 PASS after regeneration |
+| `fix_verification_bar_ctest.txt` | `dg_bar_runtime_tests` PASS after proposed test fix |
+| `fix_verification_compile_gameplay_tests.txt` | Asset Python tests 22/22 OK after proposed fix |
+| `fix_verification_ui_regen.txt` | UI generator regeneration output on candidate |
+| `fix_verification_ui_validate.txt` | UI validator 33/33 PASS after regeneration |
 | `regression_baseline_comparison.json` | Baseline `5ad3c14a` vs candidate `393df311` test comparisons |
-| `compile_gameplay_check_baseline_5ad3c14a.log` | Baseline `compile_gameplay_data.py --check` rc=1 drift |
-| `compile_gameplay_check_candidate_393df311.log` | Candidate `--check` rc=0 ok (index ce1c8587, fragment 75ca8457) |
+| `compile_gameplay_check_baseline_5ad3c14a.txt` | Baseline `compile_gameplay_data.py --check` rc=1 drift |
+| `compile_gameplay_check_candidate_393df311.txt` | Candidate `--check` rc=0 ok (index ce1c8587, fragment 75ca8457) |
 | `gameplay_pin_drift.json` | Per-dataset semantic/pin drift between `5ad3c14a` and `393df311` |
 | `uroot_stage_gameplay_compare.txt` | Canonical a44 stage vs `5ad3c14a`/`393df311` blob comparison (26/26 vs 1/26) |
 | `crossreview_393df311.json` | P95-30 original-logic cross-review rerun (14 PASS / 2 WARN / 0 FAIL) |
