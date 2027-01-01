@@ -1,0 +1,428 @@
+{
+ "row": "fix09 re-review (P09-A/P09-D related) by par09 helper agent-48",
+ "generated_utc": "2027-01-01T04:36:49Z",
+ "candidate": {
+  "branch": "origin/agent-1/fix09",
+  "commit": "28aa3efddec47b59c20b23cf1b5eea4e3e058ede",
+  "base_main": "46cf8cff",
+  "reviewed_at_utc": "2027-01-01T04:16:22Z commit timestamp"
+ },
+ "host": {
+  "os": "Windows Server 2022 build 20348",
+  "cpu": "AMD EPYC 7763 64-Core Processor (2 cores / 4 logical processors)",
+  "ffmpeg_sha256": "ed8f66cb877087a96f5bbb40a2944f0e764f2ad8870d5cb647360d912e62bc07",
+  "ffprobe_sha256": "df0199f606faa88e9ad192732a7c3987acfb647663534c297772e17730611a08"
+ },
+ "manifest_and_fragments": {
+  "fix09_manifest": {
+   "path": "C:\\dgps4-a48\\work\\wt_fix09\\analysis\\video\\prepared_movies_manifest.json",
+   "bytes": 292017,
+   "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+   "policy": "uniform720",
+   "videos": 85,
+   "escalated": 0,
+   "output_bytes": 118386369,
+   "pack_digest_recorded": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+  },
+  "canonical_manifest": {
+   "bytes": 292017,
+   "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+  },
+  "byte_identical_to_canonical": true,
+  "stale_main_manifest": {
+   "bytes": 165744,
+   "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+  },
+  "fragments": {
+   "uniform720": {
+    "bytes": 58168,
+    "sha256": "b6801f6b473da8977bf0d850b4508d3d8fe31f9eb403a5292c948f507c223f6e"
+   },
+   "video_fragment": {
+    "bytes": 58168,
+    "sha256": "b6801f6b473da8977bf0d850b4508d3d8fe31f9eb403a5292c948f507c223f6e"
+   }
+  }
+ },
+ "tests": {
+  "pytest_with_canonical_cache_payloads": [
+   "...............                         [100%]",
+   "15 passed, 33 subtests passed in 14.23s"
+  ],
+  "pytest_before_cache_payloads_present": [
+   "=========================== short test summary info ===========================",
+   "FAILED tests/assets/test_build_movie_pack.py::RealPayloadsTest::test_payload_hashes_and_sizes_match",
+   "1 failed, 14 passed, 33 subtests passed in 1.53s"
+  ],
+  "runtime_tests": {
+   "build": "cmake -G Ninja -S work/wt_fix09/tests/runtime -B work/build_fix09_runtime -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++ ; cmake --build ... --target dg_runtime_tests",
+   "run_exe": "work/build_fix09_runtime/dg_runtime_tests.exe",
+   "returncode": 1,
+   "fail_lines": 64,
+   "fatal_lines": 9,
+   "fatal_fixtures": [
+    "FATAL: mutation fixture 'bad-schema' could not find pattern: \"schema\":\"dgps4.prepared-movies.v1\"",
+    "FATAL: mutation fixture 'payload-committed' could not find pattern: \"payload_committed\":false",
+    "FATAL: mutation fixture 'pack-digest-mismatch' could not find pattern: \"pack_digest_sha256\":\"0ad3fad8",
+    "FATAL: mutation fixture 'output-relpath-traversal' could not find pattern: \"output_relpath\":\"movies/movie_00.mp4\"",
+    "FATAL: mutation fixture 'fps-zero-denominator' could not find pattern: \"fps\":\"24/1\"",
+    "FATAL: mutation fixture 'unknown-action' could not find pattern: \"action\":\"transcode\"",
+    "FATAL: mutation fixture 'missing-no-ctts' could not find pattern: \"no_ctts\":null,",
+    "FATAL: mutation fixture 'faststart-box-order' could not find pattern: \"top_level_boxes\":[\"ftyp\",\"moov\",\"uuid\",\"free\",\"mdat\"]",
+    "FATAL: mutation fixture 'digest-disabled' could not find pattern: \"pack_digest_sha256\":\"0ad3fad8"
+   ],
+   "fail_counts_by_line": {
+    "77": 1,
+    "78": 1,
+    "96": 1,
+    "97": 1,
+    "98": 1,
+    "100": 1,
+    "101": 1,
+    "107": 1,
+    "108": 1,
+    "109": 1,
+    "110": 1,
+    "111": 1,
+    "112": 1,
+    "114": 1,
+    "119": 1,
+    "138": 1,
+    "143": 1,
+    "145": 1,
+    "146": 1,
+    "178": 1,
+    "181": 1,
+    "218": 1,
+    "225": 1,
+    "278": 8,
+    "279": 8,
+    "280": 8,
+    "295": 9,
+    "296": 8
+   },
+   "first_fail_lines": [
+    "FAIL C:/dgps4-a48/work/wt_fix09/tests/runtime/runtime_tests.cpp:77: json.size() == 165744",
+    "FAIL C:/dgps4-a48/work/wt_fix09/tests/runtime/runtime_tests.cpp:78: sha256Hex(json) == \"1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab\"",
+    "FAIL C:/dgps4-a48/work/wt_fix09/tests/runtime/runtime_tests.cpp:96: report.copyCount == 18",
+    "FAIL C:/dgps4-a48/work/wt_fix09/tests/runtime/runtime_tests.cpp:97: report.remuxFaststartCount == 1",
+    "FAIL C:/dgps4-a48/work/wt_fix09/tests/runtime/runtime_tests.cpp:98: report.transcodeCount == 66",
+    "FAIL C:/dgps4-a48/work/wt_fix09/tests/runtime/runtime_tests.cpp:100: report.manifestBytes == 165744",
+    "FAIL C:/dgps4-a48/work/wt_fix09/tests/runtime/runtime_tests.cpp:101: report.manifestSha256 == \"1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab\"",
+    "FAIL C:/dgps4-a48/work/wt_fix09/tests/runtime/runtime_tests.cpp:107: report.resolutionCounts[\"1280x720\"] == 66",
+    "FAIL C:/dgps4-a48/work/wt_fix09/tests/runtime/runtime_tests.cpp:108: report.resolutionCounts[\"1320x600\"] == 1",
+    "FAIL C:/dgps4-a48/work/wt_fix09/tests/runtime/runtime_tests.cpp:109: report.resolutionCounts[\"1920x1080\"] == 18",
+    "FAIL C:/dgps4-a48/work/wt_fix09/tests/runtime/runtime_tests.cpp:110: report.actionCounts[\"copy\"] == 18",
+    "FAIL C:/dgps4-a48/work/wt_fix09/tests/runtime/runtime_tests.cpp:111: report.actionCounts[\"remux_faststart\"] == 1"
+   ],
+   "summary_lines": [
+    "checks=6694",
+    "failures=73",
+    "foundation_failures=73",
+    "lifecycle_failures=0",
+    "fade_loop_error_failures=0",
+    "renderer_failures=0",
+    "audio_failures=0",
+    "av_runtime_failures=0",
+    "r25_av_runtime_session_hash=f80d126820705e85",
+    "prepared_manifest_sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+    "pack_digest=0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d",
+    "TESTS FAILED"
+   ],
+   "stale_source_pins": {
+    "tests/runtime/runtime_tests.cpp:77-78": "json.size()==165744 / sha 1df0c144...",
+    "tests/runtime/runtime_tests.cpp:96-114": "copy 18 / remux 1 / transcode 66 / manifestBytes 165744 / sha 1df0c144 / 1280x720=66 / 1320x600=1 / 1920x1080=18 / output bytes 376766973",
+    "tests/runtime/runtime_tests.cpp:119,218": "computed pack digest 0ad3fad8...",
+    "tests/runtime/runtime_tests.cpp:138-146,178-181": "action-policy per-movie expectations",
+    "tests/runtime/runtime_tests.cpp:1048-1052": "hardcoded manifest sha/pack digest in report output",
+    "mutation fixtures": "9 compact-JSON replace patterns fail on 2-space pretty CRLF canonical manifest"
+   }
+  }
+ },
+ "build_movie_pack_verify_runs": {
+  "default_cache_path_verify_only": {
+   "command": "cd work/wt_fix09; python tools/ps4/build_movie_pack.py --verify-only --policy uniform720 --manifest analysis/video/prepared_movies_manifest.json --fragment analysis/video/video_fragment_uniform720.json --source-dir work/par09/orig_fresh --ffmpeg <ffmpeg 9.1> --ffprobe <ffprobe 9.1> --jobs 2",
+   "setup": "canonical 85 payloads + 370f53cf manifest staged at C:/dgps4-cache/analysis/video_prepared_720 (default out_dir / fragment source_root)",
+   "returncode": 0,
+   "log": {
+    "exists": true,
+    "bytes": 813,
+    "tail": [
+     "build_movie_pack: policy=uniform720 videos=85 prepare_wall=0.000s verify_wall=76.422s total_wall=77.112s",
+     "verify: outputs=85 input=85 size=85 sha256=85 probe=85 faststart=85 ctts=85 frames=85 fps=85 duration=85 audio=85 meta=85 decode=85 errors=0",
+     "bytes: input=484012981 (461.59 MiB) output=118386369 (112.90 MiB) ratio=0.2446",
+     "pack_digest_sha256=a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa actions={'transcode': 85}",
+     "manifest=C:\\dgps4-a48\\work\\wt_fix09\\analysis\\video\\prepared_movies_manifest.json bytes=292017 sha256=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+     "fragment=C:\\dgps4-a48\\work\\wt_fix09\\analysis\\video\\video_fragment_uniform720.json bytes=58168 sha256=b6801f6b473da8977bf0d850b4508d3d8fe31f9eb403a5292c948f507c223f6e entries=85 wrote=False mode=verify-only"
+    ]
+   }
+  },
+  "canonical_staged_layout": {
+   "command": "... --verify-only --out-dir work/par09/stage_layout48/uroot --manifest <canonical 370f53cf> --fragment analysis/video/video_fragment_uniform720.json ...",
+   "setup": "uroot/movies contains 85 canonical mp4 + canonical prepared_movies_manifest.json (same layout as canonical PKG extract)",
+   "returncode": 1,
+   "error": "prepared manifest validation found 1 error(s): unexpected files in .../uroot/movies: ['prepared_movies_manifest.json']",
+   "log": {
+    "exists": true,
+    "bytes": 172,
+    "tail": [
+     "FAILED: prepared manifest validation found 1 error(s)",
+     "  ERROR: unexpected files in C:\\dgps4-a48\\work\\par09\\stage_layout48\\uroot\\movies: ['prepared_movies_manifest.json']"
+    ]
+   }
+  },
+  "clean_stage_without_manifest_at_custom_out_dir": {
+   "command": "... --verify-only --out-dir work/par09/stage_layout48b/uroot --manifest <canonical 370f53cf> --fragment analysis/video/video_fragment_uniform720.json ...",
+   "setup": "uroot/movies contains only 85 canonical mp4; manifest kept at repo path; fragment source_root is C:/dgps4-cache/analysis/video_prepared_720",
+   "returncode": 1,
+   "error": "existing fragment .../video_fragment_uniform720.json is stale (1 difference(s)): ERROR: existing fragment source_root differs from freshly derived value",
+   "log": {
+    "exists": true,
+    "bytes": 202,
+    "tail": [
+     "FAILED: existing fragment C:\\dgps4-a48\\work\\wt_fix09\\analysis\\video\\video_fragment_uniform720.json is stale (1 difference(s))",
+     "  ERROR: existing fragment source_root differs from freshly derived value"
+    ]
+   }
+  },
+  "stale_manifest_negative_control": {
+   "command": "... --verify-only --policy uniform720 --out-dir work/par09/stale_test48/out --manifest work/par09/stale_manifest_main_1df0c144.json --fragment work/par09/stale_fragment_main.json ...",
+   "setup": "85 canonical mp4s + origin/main stale 1df0c144 manifest + main video_fragment.json",
+   "returncode": 1,
+   "error_summary": "prepared manifest validation found 66 error(s): policy action != uniform720; output.out_dir non-POSIX Windows path; videos[0] copy/1320x600/Main@L31; ...",
+   "log": {
+    "exists": true,
+    "bytes": 2898,
+    "tail": [
+     "FAILED: prepared manifest validation found 66 error(s)",
+     "  ERROR: prepared policy 'action' != requested 'uniform720'",
+     "  ERROR: output.out_dir 'C:\\\\dgps4-cache\\\\analysis\\\\video_prepared' must be a non-empty POSIX-style path label",
+     "  ERROR: videos[0].action 'copy' != 'transcode' for uniform720",
+     "  ERROR: videos[0].output resolution 1320x600 != 1280x720 for uniform720",
+     "  ERROR: videos[0].output profile Main@L31 != High@L40 for uniform720",
+     "  ERROR: videos[2].action 'copy' != 'transcode' for uniform720",
+     "  ERROR: videos[2].output resolution 1920x1080 != 1280x720 for uniform720",
+     "...",
+     "  ERROR: videos[11].action 'copy' != 'transcode' for uniform720",
+     "  ERROR: videos[11].output resolution 1920x1080 != 1280x720 for uniform720",
+     "  ERROR: videos[11].output profile High@L42 != High@L40 for uniform720",
+     "  ERROR: videos[12].action 'copy' != 'transcode' for uniform720",
+     "  ERROR: videos[12].output resolution 1920x1080 != 1280x720 for uniform720",
+     "  ERROR: videos[12].output profile High@L42 != High@L40 for uniform720",
+     "  ERROR: videos[13].action 'copy' != 'transcode' for uniform720",
+     "  ERROR: videos[13].output resolution 1920x1080 != 1280x720 for uniform720"
+    ]
+   }
+  }
+ },
+ "regen_on_agent48_host": {
+  "command": "python work/wt_fix09/tools/ps4/prepare_movies.py --policy uniform720 --source-manifest work/wt_fix09/analysis/video/extracted_manifest.json --source-dir work/par09/orig_fresh --out-dir C:/dgps4-cache/analysis/video_prepared_720 --output-manifest work/par09/regen48/prepared_manifest_regen.json --generated-utc 2026-12-31T23:57:58Z --ffmpeg <9.1> --ffprobe <9.1> --jobs 6 --x264-threads 1",
+  "returncode": 0,
+  "summary": {
+   "inputs": 85,
+   "outputs": 85,
+   "passed": 85,
+   "escalated": 0,
+   "output_bytes_regen": 118386056,
+   "output_bytes_canonical": 118386369,
+   "pack_digest_regen": "a24bbf3fa338d808c84db59b8cfb3a0bb9695921e7acd5b0928354ff819b34d2",
+   "pack_digest_canonical": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+  },
+  "regen_manifest": {
+   "path": "C:\\dgps4-a48\\work\\par09\\regen48\\prepared_manifest_regen.json",
+   "bytes": 292018,
+   "sha256": "49d5abebf7bcb21dfbea0828ae0fd10167b653f78ebd9414eb74fb5ffff8e1a0",
+   "generated_utc": "2026-12-31T23:57:58Z",
+   "wall_seconds_regen": 153.096,
+   "wall_seconds_canonical": 14.341
+  },
+  "payloads_identical": 72,
+  "payloads_differing": 13,
+  "differing_outputs": [
+   {
+    "index": 12,
+    "canon_bytes": 2658101,
+    "regen_bytes": 2657910,
+    "delta_bytes": -191,
+    "canon_sha256": "247bd7ece15b27887a24d08a0b1a264e983f9ad0c930e1e47f0b6f2ed5010ebc",
+    "regen_sha256": "b5b4b841e6150033168dc90f993bf44c858726ab19220a444ec48c7dfc9ff365",
+    "canon_video_stream_sha256": "SHA256=39ab7811f461984ff65e54ef4d7f8c1a07e171f76fd90b7e79c8aedca8868e40",
+    "regen_video_stream_sha256": "SHA256=1cf82beea7fb8719e7f1610e08d38a2e844bab4300c410cb741cbc2a40173a6b",
+    "video_stream_differs": true,
+    "audio_stream_identical": true
+   },
+   {
+    "index": 13,
+    "canon_bytes": 4968808,
+    "regen_bytes": 4968551,
+    "delta_bytes": -257,
+    "canon_sha256": "273cd6ac332fff641be6bc3829ff319046b157d32ee1381137b9859dfe2dba94",
+    "regen_sha256": "c712165c6cf20d9db1e3f3f4264a789c2f90c6e6fddb76e84ce83f12ab54b688",
+    "canon_video_stream_sha256": "SHA256=72491f366e3891666dc46e78b16f4fda53a735d45eda20bd48e954cc296ca805",
+    "regen_video_stream_sha256": "SHA256=50534cbabec898c2b75e89f04554c80caf352ee3c9ca0986a9b936c0d6ba8997",
+    "video_stream_differs": true,
+    "audio_stream_identical": true
+   },
+   {
+    "index": 17,
+    "canon_bytes": 166924,
+    "regen_bytes": 166969,
+    "delta_bytes": 45,
+    "canon_sha256": "e8f7eefb511417bacd4381e65c3796767f9e7c4b90883df4f4c707bb70908cc4",
+    "regen_sha256": "ece65ba7e18a284cfe27acdef0c1ff29aa00207a44ee16dc02200628c051e85a",
+    "canon_video_stream_sha256": "SHA256=087d59bf9de9f17fe69f0777125cc802b87713ad5bb3eef8626adf74f0399648",
+    "regen_video_stream_sha256": "SHA256=db80657db636e23ec75c289c49011b963f05003ad4d7e35e61d05c19a6eaaf24",
+    "video_stream_differs": true,
+    "audio_stream_identical": true
+   },
+   {
+    "index": 19,
+    "canon_bytes": 163619,
+    "regen_bytes": 163620,
+    "delta_bytes": 1,
+    "canon_sha256": "ea211f00be386a0a3a0407c2740c534114daad79bd334f8924aec795c80e3c4f",
+    "regen_sha256": "44049925cc87090f6e1bdea7e44905c8f925677e0430e3211dbcdb0281094bf1",
+    "canon_video_stream_sha256": "SHA256=e4ac5a7b42e44802ae9a62491c2fe10d4d9a5c96bd3275ee265177dc4f98f30f",
+    "regen_video_stream_sha256": "SHA256=82cc01422cf50dbf25c64d519ed58b8632860624565fce02a69afa79c18d151a",
+    "video_stream_differs": true,
+    "audio_stream_identical": true
+   },
+   {
+    "index": 23,
+    "canon_bytes": 163660,
+    "regen_bytes": 163660,
+    "delta_bytes": 0,
+    "canon_sha256": "aac25597fcced735a9b5bb8913c784c6b0381b1cc546d52ae97440c27fc66c40",
+    "regen_sha256": "8c705c8edaca746b045e4aa2d31787df2a657151c38b79980af3a1283abf0a10",
+    "canon_video_stream_sha256": "SHA256=32239669ca208a7dea0854d41aba225b817616a1a5f9c813b765fd3c699a00b4",
+    "regen_video_stream_sha256": "SHA256=87fa5931869306ba2e95efedcd5145cba9c380336d53149fde0e0a785822b7e3",
+    "video_stream_differs": true,
+    "audio_stream_identical": true
+   },
+   {
+    "index": 24,
+    "canon_bytes": 165573,
+    "regen_bytes": 165569,
+    "delta_bytes": -4,
+    "canon_sha256": "62a2159bf5511d63528138397737fdca97abac35076be8b7a592dd2efefa12a5",
+    "regen_sha256": "378465096c16949948687eddb95e112023dc4b6ccdfc05ebebdfd857baa8173b",
+    "canon_video_stream_sha256": "SHA256=d2be26c82b28daaf8f88868cbf1a9220c28e433ab219a89cdc352fd8d174122f",
+    "regen_video_stream_sha256": "SHA256=74822105ca9c3c5f5a285d60d60bcb2d7f7cfbb5a04574d3570e1ba7cf151307",
+    "video_stream_differs": true,
+    "audio_stream_identical": true
+   },
+   {
+    "index": 40,
+    "canon_bytes": 395780,
+    "regen_bytes": 395833,
+    "delta_bytes": 53,
+    "canon_sha256": "92329e39fd9be57cf0fdaf292767bb2bfe95aa0f2df5915f239daa0dc74888b6",
+    "regen_sha256": "7bf775e9e7c63f7174a3cc014f77bd318d10f7828a7b13f0c089058661407bdf",
+    "canon_video_stream_sha256": "SHA256=0f5d574871c47b7ec49eb6e4c94932d38668db53a970ff51bbf27ddaa997c01e",
+    "regen_video_stream_sha256": "SHA256=e9f84eca7528fe5cbf1f3edcebd8483438a3da69429bdff392122a4e1a46787a",
+    "video_stream_differs": true,
+    "audio_stream_identical": true
+   },
+   {
+    "index": 41,
+    "canon_bytes": 700430,
+    "regen_bytes": 700442,
+    "delta_bytes": 12,
+    "canon_sha256": "f7340c851f2e024126cbed564debc23bf0bd175b418fc229e6f16597ee50c5ac",
+    "regen_sha256": "bfa938f20688a6d0c9c41eedfdd2f522f0696c24e63b0b75a5f7a4d2fb74c5d4",
+    "canon_video_stream_sha256": "SHA256=b031c44780a6908f6a7b1bb99f6dbcfa5cbe20ff6fed3d61e73bd7cb843f2643",
+    "regen_video_stream_sha256": "SHA256=91f3f7a055ffb06babc52d61d49d5995c6893696ca581db9c7ed2dc1e2d181ef",
+    "video_stream_differs": true,
+    "audio_stream_identical": true
+   },
+   {
+    "index": 71,
+    "canon_bytes": 435267,
+    "regen_bytes": 435292,
+    "delta_bytes": 25,
+    "canon_sha256": "c0621adb3dd6d2033dcebba5b5d31e3b976a4867dcf83fff672a205ee6ffb2aa",
+    "regen_sha256": "d21d5e1f0b06dcba35972de5534cd853d0bacd09a7b7d9f438a29febd49e5d9e",
+    "canon_video_stream_sha256": "SHA256=78b297534a5eb5c9bd6355d8b834a62a95f3e5f09016e457e1b5995f636fe6ee",
+    "regen_video_stream_sha256": "SHA256=90c66297d0730c4363e6ae70799c36c5cf08cfe6989ff281a0eacb6b142597b3",
+    "video_stream_differs": true,
+    "audio_stream_identical": true
+   },
+   {
+    "index": 74,
+    "canon_bytes": 415696,
+    "regen_bytes": 415716,
+    "delta_bytes": 20,
+    "canon_sha256": "091aec507716e66be8d37b1d063b74a1de75c103426dea1771a80d22af60d578",
+    "regen_sha256": "e415bcdb21e81a92738d3bcd359ebba3369ddacff87c53c0ba64e7e4480aaa94",
+    "canon_video_stream_sha256": "SHA256=4bd53a795211a06cd6a1a0e28bd37252a657b9baa1f2819c92169c40630a91fd",
+    "regen_video_stream_sha256": "SHA256=76a210aed2406ae1f9aa54e64fb78a89154e1cada455aa365a198a50ed91889c",
+    "video_stream_differs": true,
+    "audio_stream_identical": true
+   },
+   {
+    "index": 77,
+    "canon_bytes": 375049,
+    "regen_bytes": 375104,
+    "delta_bytes": 55,
+    "canon_sha256": "ed0210cfad9565101aa40982c5c8cbb92d6e54a0e38e668297400e2904e2ab4e",
+    "regen_sha256": "9e57b29e27a7be42ca3374b1998d6b0cb5fc26f0f8bb7cfee60b64293aa20b32",
+    "canon_video_stream_sha256": "SHA256=6a81860f1c9b526f67c66f34cb7e7b3ac420d15d599c30e2bad9e85bb39013e2",
+    "regen_video_stream_sha256": "SHA256=0b43583881ebdab45f4fd08668cd719532cb0a88ff00a7c0b0ebbeea3f7a6b8c",
+    "video_stream_differs": true,
+    "audio_stream_identical": true
+   },
+   {
+    "index": 80,
+    "canon_bytes": 1386209,
+    "regen_bytes": 1386134,
+    "delta_bytes": -75,
+    "canon_sha256": "0f14e83da445e415a26ebd26dd1949109f79292b8c6c7e898806dc2119f26a01",
+    "regen_sha256": "aaf46af6ca25cbe0651807d05ec9a912fadd8eccfb8b8ab505ab664ca47a5155",
+    "canon_video_stream_sha256": "SHA256=f86bf08ced7c9a2d9907bdb660d0a6f62b7e0e852fb72bc16bf5e1c2035e1cc1",
+    "regen_video_stream_sha256": "SHA256=5a1bf4892754167bc29b1d06e93df30ad1f8273585a1d90d5234502d661ce04c",
+    "video_stream_differs": true,
+    "audio_stream_identical": true
+   },
+   {
+    "index": 83,
+    "canon_bytes": 2360270,
+    "regen_bytes": 2360273,
+    "delta_bytes": 3,
+    "canon_sha256": "342642e5aa180a37eba675ca57de38941c19bccb5c5d821871e426b8f0125ecd",
+    "regen_sha256": "3b5e9be64b75ae33272eff4841a7ada5ca7f2455ce016670bf10a2e01661a5ec",
+    "canon_video_stream_sha256": "SHA256=2ce7410b60e3acf6522f474d01131c76ad1c13a014b8fb09e8198801b67bf820",
+    "regen_video_stream_sha256": "SHA256=d556db1ce7949efe241e5aa6062203cede70795ac815952ac43f0de717c6ace3",
+    "video_stream_differs": true,
+    "audio_stream_identical": true
+   }
+  ],
+  "manifest_summary_diffs": {
+   "output_bytes": {
+    "regen": 118386056,
+    "canon": 118386369
+   },
+   "pack_digest_sha256": {
+    "regen": "a24bbf3fa338d808c84db59b8cfb3a0bb9695921e7acd5b0928354ff819b34d2",
+    "canon": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+   },
+   "wall_seconds": {
+    "regen": 153.096,
+    "canon": 14.341
+   }
+  },
+  "manifest_top_level_diffs_excluding_videos_summary_recipe": [],
+  "manifest_recipe_diffs": [],
+  "manifest_video_record_field_diff_counts": {
+   "output": 13
+  },
+  "host_determinism_probe": {
+   "movie": 12,
+   "command": "exact canonical ffmpeg_args from manifest video[12] on fresh original, run twice",
+   "run_sha256": "b5b4b841e6150033168dc90f993bf44c858726ab19220a444ec48c7dfc9ff365",
+   "runs_identical": true,
+   "matches_canonical": false,
+   "canonical_sha256": "247bd7ece15b27887a24d08a0b1a264e983f9ad0c930e1e47f0b6f2ed5010ebc",
+   "note": "same pinned ffmpeg 9.1 binary, x264 core 165 r3223, identical SEI options; other fleet hosts (agent-25, agent-30: Intel Xeon Platinum 8573C, Server 2022 20348) report 85/85 regen identical to canonical; hypothesis: CPU/SIMD-dependent x264 output; not root-caused."
+  }
+ }
+}
