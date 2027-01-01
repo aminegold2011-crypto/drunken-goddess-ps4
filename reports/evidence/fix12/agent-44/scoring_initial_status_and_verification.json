@@ -1,0 +1,357 @@
+{
+  "schema": "fix12.agent44.scoring_and_verification.v1",
+  "agent": "agent-44",
+  "task": "fix12",
+  "role": "helper",
+  "branch": "agent-44/help-fix12",
+  "local_worktree_branch": "a44-fix12-work",
+  "generated_on": "2027-01-01",
+  "provenance": "Derived values/evidence only; no original game bytes or media are embedded or committed.",
+  "original_exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "size": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "base_integration": {
+    "owner_fix_as_found": {
+      "branch": "origin/agent-31/fix12",
+      "commit": "c51e21314b54c6527e39877aeffbe926511fe54d"
+    },
+    "merged_helper_branches": [
+      {
+        "branch": "origin/agent-57/help-fix12",
+        "commit": "7602f5029c18c166355ede06f7b07d93a9b459fc",
+        "merge_commit": "d32450f7688d4b2d10a434b3eb18752d421ba5a7",
+        "content": "R2-3 script bridge/StartSearchMode guard, a54 BustPlayer, a52 pins"
+      },
+      {
+        "branch": "origin/agent-15/help-fix12",
+        "commit": "68d3eaf582c01dfeee64669a3326b90e62ebca9e",
+        "merge_commit": "d32450f7688d4b2d10a434b3eb18752d421ba5a7",
+        "content": "fix03 scoring corrections + par03 audits/vectors + a32 pins"
+      },
+      {
+        "branch": "origin/agent-18/help-fix12",
+        "commit": "8898db4e027d0a78ed0ae60d8f91822e4345d689",
+        "merge_commit": "69252ec4871bdf4d16045399350c0cde75dc54e2",
+        "content": "F5 GameOver Enter/WB_GameOver lifecycle (+13 trace rows)"
+      }
+    ],
+    "conflicts_resolved": [
+      "a15 tests/docs/audit script: took a15; p20 analysis JSONs: kept a57/a20 state",
+      "main_game_session.h: combined a57 F6 bridge + a18 F5 fields"
+    ]
+  },
+  "scoring_fix": {
+    "file": "src/gameplay/scoring.cpp",
+    "function": "simulate_growth_transition",
+    "before": "status_list.add_or_update(category, 0, row.value)",
+    "after": "status_list.add_or_update(category, row.value, row.value)",
+    "test_file": "tests/gameplay/test_scoring.cpp",
+    "test_name": "growth_transition_initial_level_params_old_equals_new",
+    "test_assertions": "plain run: 4 status_items old==new, arrow/new hidden, 4 StatusUpEqual, no StatusUpChanged, events registered; level-up run (xp 28, alcohol 2): 2 diffs, StatusUpChanged present, alcohol 15->16 visible",
+    "session_path_note": "Session F5 path at src/gameplay/main_game_session.cpp (~L2323-2337) already calls evaluate_status_up_update(row.value, row.value); the fix affects only standalone simulate_growth_transition / scoring_ui helper. Playthrough trace is byte-identical with and without the scoring.cpp edit.",
+    "original_exe_disassembly": {
+      "tool": "C:\\mingw64\\bin\\objdump.exe -d -M intel",
+      "MakeLevelParamsFromRow": {
+        "va": "0x144e03bd0",
+        "entry16": "40534883ec204533c94c8bc2488bd9e8",
+        "instructions": [
+          "144e03bd6: xor r9d,r9d  (flag=0)",
+          "144e03bd9: mov r8,rdx  (new/current row pointer = same row pointer as old)",
+          "144e03bdf: call 0x144e03c10 (raw builder)"
+        ]
+      },
+      "MakeLevelUpParamDiff": {
+        "va": "0x144e03bf0",
+        "entry16": "40534883ec2041b101488bd9e80f0000",
+        "instructions": [
+          "144e03bf6: mov r9b,0x1 (changed-only filter)",
+          "144e03bfc: call 0x144e03c10"
+        ]
+      },
+      "raw_builder": {
+        "va": "0x144e03c10",
+        "entry16": "4c8bdc45884b204d8943184989531041",
+        "descriptor_table": "0x14793c9e0..0x14793ca40",
+        "descriptor_stride": "0x18 (4 descriptors)",
+        "element_size": "0x28 (lea rcx,[rax+rax*4]; shl 3)",
+        "filter": "0x144e03c8c test r9b,r9b; je 0x144e03c9a (flag=0 skips cmp r15d,r12d / je 0x144e03df3); flag=1 emits only descriptors where old != new",
+        "old_write": "0x144e03deb: mov DWORD PTR [rsi+0x20], r15d",
+        "new_write": "0x144e03def: mov DWORD PTR [rsi+0x24], r12d",
+        "loop": "0x144e03df3 add rbx,0x18; cmp rbx,0x14793ca40; jne 0x144e03c80"
+      },
+      "objdump_evidence_sha256": {
+        "makeparams": "85e4e0c63e701ce38578445a12b6b9dc681988e6954d50ca832ce8b9cc15a927",
+        "builder": "073fe8e6797c2e215b31190c115ec6b94ca626e0ee2cef925ebc18e31a748c58"
+      }
+    },
+    "recovered_model": {
+      "file": "tools/gameplay/p07_scoring_model.py",
+      "function": "make_level_params_from_row",
+      "line": 1067,
+      "fingerprints": [
+        "MakeLevelParamsFromRow 0x144E03BD0",
+        "MakeLevelUpParamDiff_raw 0x144E03C10",
+        "MakeLevelUpParamDiff 0x144E03BF0"
+      ]
+    },
+    "original_vectors": [
+      {
+        "id": "H4_U04_001_level_params_row1",
+        "inputs": {
+          "row_index": 1
+        },
+        "expected": [
+          {
+            "field": "AlcoholMax",
+            "old_value": 15,
+            "new_value": 15
+          },
+          {
+            "field": "TrickCount",
+            "old_value": 0,
+            "new_value": 0
+          },
+          {
+            "field": "HandLimit",
+            "old_value": 2,
+            "new_value": 2
+          },
+          {
+            "field": "LP",
+            "old_value": 0,
+            "new_value": 0
+          }
+        ]
+      },
+      {
+        "id": "H4_U04_003_level_diff_1_to_3",
+        "inputs": {
+          "new_row": 3,
+          "old_row": 1
+        },
+        "expected": [
+          {
+            "field": "AlcoholMax",
+            "old_value": 15,
+            "new_value": 17
+          },
+          {
+            "field": "HandLimit",
+            "old_value": 2,
+            "new_value": 3
+          },
+          {
+            "field": "LP",
+            "old_value": 0,
+            "new_value": 1
+          }
+        ]
+      }
+    ]
+  },
+  "kismet_reextraction": {
+    "source_branch": "origin/agent-23/help-fix12",
+    "extractor": "reports/evidence/fix12/agent-23/extract_original_kismet_evidence.py",
+    "extractor_sha256": "235188dcd9e84f98503ed1fc7768e05313c609c7dcd91cb89cb8b99a660528a3",
+    "independent_output_size": 114635,
+    "independent_output_sha256": "b6fbd56c3db9b3a9004ad55144d5b852f48427fb52652720d73775e2b282fdae",
+    "pinned_statement_rules_checked": 142,
+    "functions_entries_checked": 23,
+    "loaded_assets": 9,
+    "failed_assets": 0,
+    "note": "Re-extracted from local C:\\dgps4-cache\\original with a23's committed extractor; extractor not duplicated on agent-44 branch (output JSON is derived evidence and matched a23's committed probe evidence)."
+  },
+  "verification": {
+    "p07_validate_exe": {
+      "command": "python -X utf8 tools/gameplay/p07_validate.py --exe",
+      "log_sha256": "23f13281943ed13fe04daa305a44935842f5803412de2aa7ac1999541d11405b",
+      "lines": [
+        "[data]     hashes 5/5 PASS",
+        "[vectors]  476/476 PASS units=30",
+        "[dossier]  items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=476 PASS",
+        "[constants] 111/111 PASS",
+        "[exe]      sha256/size + image_base + fingerprints 88/88 + data_checks 14/14 PASS",
+        "           sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 size=151393064 image_base=0x140000000",
+        "OVERALL PASS"
+      ]
+    },
+    "par03_boundary_audit": {
+      "command": "python -X utf8 tools/parity/par03_boundary_audit.py --harness <build>/bin/dg_p16_agent5_scoring_conformance.exe",
+      "result": "vectors=171 checks=178 boundary=171/171 pass (0 fail) defect_probes_fixed=7/7 open=0 verdict=BOUNDARY_PASS",
+      "detail": "defect_by_class={\"M1\": {\"open\": 0, \"pass\": 1, \"total\": 1}, \"M2\": {\"open\": 0, \"pass\": 1, \"total\": 1}, \"M3\": {\"open\": 0, \"pass\": 1, \"total\": 1}, \"M5\": {\"open\": 0, \"pass\": 3, \"total\": 3}, \"M6\": {\"open\": 0, \"pass\": 1, \"total\": 1}}"
+    },
+    "par03_independent_exe_audit": {
+      "command": "python -X utf8 tools/parity/par03_independent_exe_audit.py --exe <original exe> --candidate-root . --data-dir analysis/gameplay/extracted/data",
+      "checks": 216,
+      "passed": 216,
+      "failed": 0,
+      "verdict": "PASS",
+      "log_lines": [
+        "group candidate_metadata 17/17 pass",
+        "group cooked_data        93/93 pass",
+        "group defect_anchor      4/4 pass",
+        "group exe_identity       5/5 pass",
+        "group fresh_data_hash    24/24 pass",
+        "group instruction_anchor 32/32 pass",
+        "group rodata             31/31 pass",
+        "group source_of_truth    10/10 pass",
+        "checks=216 passed=216 failed=0 verdict=PASS"
+      ]
+    },
+    "agent43_adapted_original_exe_differential": {
+      "command": "python -X utf8 reports/evidence/fix03/par03_probe43_fix03b.py",
+      "cases": 197,
+      "match": 197,
+      "non_match": 0,
+      "log_head": [
+        "SUMMARY {'MATCH': 197} total 197",
+        "  static {'MATCH': 4}",
+        "  effective_total_xp {'MATCH': 19}",
+        "  effective_total_xp_thunk_0x144e0ad70 {'MATCH': 5}"
+      ],
+      "log_tail": [
+        "  add_coin_helper {'MATCH': 19}",
+        "  set_coin_wrapper {'MATCH': 4}",
+        "  calc_drink_deck_bonus {'MATCH': 21}",
+        "--- non-MATCH ---"
+      ]
+    },
+    "unit_tests": {
+      "dg_scoring_tests": "Summary: 18/18 tests passed, 0 failed checks",
+      "dg_gameplay_session_tests": "Summary: 46/46 tests passed, 0 failed checks",
+      "ctest": {
+        "command": "ctest --output-on-failure -j 8 (Release Ninja build, 667 targets)",
+        "total": 201,
+        "passed": 201,
+        "failed": 0,
+        "before_pin_refresh": "196/201 passed; 5 failures all stale-pin assertions (568/aa251774ca587d40, seed 11582cb9482299e1, commands 1089, playthrough 741/739) after a57+a15+a18 merge",
+        "log_sha256": "23c6462f32e71200499b47b469a3b02673c28d585fd6575345593030ef7815a4"
+      }
+    },
+    "full_round_trace": {
+      "default_seed": {
+        "entries": 581,
+        "ticks": 32,
+        "fnv_hash": "090192b9b954a3d9",
+        "stdout_bytes": 36026,
+        "stdout_sha256": "4d2d132c2df4388e9c37574a92090ed7807b22161c65d9e15d87005263658361",
+        "stdout_lines_including_summary": 585,
+        "last_entry": "581|32|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?"
+      },
+      "seed_12345": {
+        "entries": 581,
+        "ticks": 32,
+        "fnv_hash": "dcf65f02bf92e7c2",
+        "stdout_bytes": 36026,
+        "stdout_sha256": "4a7fecc0c34d9f0c8205e63f78acf006711210bac4acdf1fdf72ab162e5d1d8b"
+      }
+    },
+    "playthrough": {
+      "seed": 20261229,
+      "ok": true,
+      "records": 754,
+      "body_records": 752,
+      "final_tick": 2674,
+      "final_screen": "load",
+      "trace_bytes": 103886,
+      "trace_sha256": "6dbcff829a1d3ed9f2dc040650094d4036b85d8a505671d1e9575c8c61556861",
+      "determinism": "2 runs byte-identical; p20_trace_tool.py validate PASS",
+      "p20_agent47_scoring_flow_audit": "79/79 PASS after default pin refresh (581/090192b9b954a3d9)",
+      "counters": {
+        "script_commands_executed": 1096,
+        "script_executions": 57,
+        "script_faults": 0,
+        "script_dispatches": 57,
+        "session_entries": 581,
+        "session_ticks": 32,
+        "result_status_rows": 4,
+        "result_bound": 37,
+        "search_coins": 50
+      },
+      "scoring_fix_effect": "identical trace sha256 with scoring.cpp temporarily reverted; session F5 path already emitted old==new"
+    },
+    "unmodified_agent23_lifecycle_probe": {
+      "source": "origin/agent-23/help-fix12 tools/gameplay/fix12_lifecycle_probe (run_probe.ps1 rebuilt probe against this build dir)",
+      "total_checks": 36,
+      "passed": 17,
+      "failed": 19,
+      "scenarios": {
+        "f5_gameover": {
+          "passed": 8,
+          "total": 8,
+          "failed_checks": []
+        },
+        "f7_ending_01": {
+          "passed": 3,
+          "total": 6,
+          "failed_checks": [
+            "ending_script_once",
+            "ending_script_sync",
+            "ending_no_gameover_state_transition"
+          ]
+        },
+        "f1_f7_bustboth_t27": {
+          "passed": 2,
+          "total": 6,
+          "failed_checks": [
+            "no_restart_before_script_completion",
+            "draw_coin_award_after_script",
+            "draw_hide_coin_ui_after_script",
+            "restart_after_script"
+          ]
+        },
+        "f2_bustbartender_t26": {
+          "passed": 2,
+          "total": 8,
+          "failed_checks": [
+            "single_script_call_at_entry",
+            "script_choice_not_both",
+            "script_call_is_async",
+            "mark_fam_won_before_script",
+            "wb_coinflip_shown_at_entry",
+            "state_before_pump"
+          ]
+        },
+        "f2_bustbartender_t26_fam_already_won": {
+          "passed": 2,
+          "total": 8,
+          "failed_checks": [
+            "single_script_call_at_entry",
+            "script_choice_not_both",
+            "script_call_is_async",
+            "mark_fam_won_before_script",
+            "wb_coinflip_shown_at_entry",
+            "state_before_pump"
+          ]
+        }
+      },
+      "residual_attribution": "f5_gameover 8/8 PASS. Remaining failures are F7/F1/F2 lifecycle fixes not part of this integration base (F7 @a60 1f013c9d, F2 @a53 c0a1ebed / a20, F1 @a20/a46) and remain open for owner integration; a18 F5 lifecycle verified complete by unmodified probe."
+    }
+  },
+  "pins_and_parity_tools_refreshed": {
+    "reason": "a57+a15+a18+scoring merge yields 581 entries / 090192b9b954a3d9 (default seed), 581 / dcf65f02bf92e7c2 (seed 12345), 1096 executed script commands, playthrough 754/752",
+    "files": [
+      "tests/gameplay/test_story_script_runner.cpp",
+      "tests/gameplay/test_main_game_session_scenario.cpp",
+      "tests/ps4_app/test_runtime_real_flow.cpp",
+      "tests/ps4_app/test_runtime_engine.cpp",
+      "tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp",
+      "tests/playthrough/CMakeLists.txt",
+      "tools/parity/p20_agent47_scoring_flow_audit.py",
+      "tests/parity/test_p20_agent47_scoring_flow_audit.py"
+    ]
+  },
+  "residuals": [
+    "docs/gameplay/session_controller.md and docs/parity_playthrough.md still quote pre-F5/pre-merge counts (568/1089; 741/739); left untouched to avoid cross-branch doc conflicts; owner should refresh after full integration",
+    "analysis/gameplay/r15_full_round_trace.txt and p20 golden/trace artifacts were not regenerated in this helper slice (historical fixtures); p20 parity unittests 134 OK (2 skipped) and p20 audit 79/79 PASS against the fresh run",
+    "F1/F2/F7 lifecycle fixes are not included in this integration base (probe failures listed above); other helper branches (a60 F7, a53/a20 F2, a20/a46 F1, a13 F3/F4, a49 R2-3 residual) are pending owner integration",
+    "a57 event-ID collision note: on this tree only kGameOverSkipGrowth=1022 is allocated; a13 renumbered kCoinFlipPressed to 1023, so merging a13's round-2 branch avoids the 1022 alias"
+  ],
+  "blocked": [
+    "Live original-game runtime capture: BLOCKED (no original runtime/capture harness available in this RDP environment)",
+    "PS4 console verification: BLOCKED (no PS4 hardware/Orbis runtime on this RDP); console item remains PENDING, never claimed PASS",
+    "F2 double-award multiplicity remains BLOCKED on live-original runtime capture (per a17/a10 static evidence); retry-option bytes residual remains B_RETRY_OPTION_BYTES"
+  ]
+}

@@ -81,8 +81,8 @@ DG_TEST(r15_full_round_scenario_golden) {
     const ScenarioResult second = run_full_round_scenario();
 
     DG_CHECK_EQ(first.name, std::string("full_round"));
-    DG_CHECK_EQ(first.trace.size(), static_cast<std::size_t>(568));
-    DG_CHECK_EQ(second.trace.size(), static_cast<std::size_t>(568));
+    DG_CHECK_EQ(first.trace.size(), static_cast<std::size_t>(581));
+    DG_CHECK_EQ(second.trace.size(), static_cast<std::size_t>(581));
     DG_CHECK_EQ(first.ticks, 32ULL);
     DG_CHECK_EQ(second.ticks, 32ULL);
     // p95 merged golden (p20 recovered bar rules/state machine + p86 scoring
@@ -95,10 +95,14 @@ DG_TEST(r15_full_round_scenario_golden) {
     // and add_coin amount=1600 coin=0->1600 from the recovered p07 U08
     // reward model), agent-16 F3/F4 BustPlayer CS_Battle_Lose RemainLife=1
     // line + WB_CoinFlip/WB_CoinFlipResult/WaitDelay rows (+2 BustPlayer
-    // lines), and agent-49 R2-1/R2-2 decoded condition evaluation (1089
-    // executed script commands). Merged golden: 568 entries, 32 ticks, hash
-    // aa251774ca587d40.
-    DG_CHECK_EQ(first.trace_hash, std::string("aa251774ca587d40"));
+    // lines), and agent-49 R2-1/R2-2 + W1 decoded condition evaluation (1096
+    // executed script commands after the overkill Cheer Then branches).
+    // fix12 agent-18 F5 adds the recovered WB_GameOver lifecycle rows
+    // (+13: WB_GameOver create, skip button, gauge init, Delay 0.2, 4 initial
+    // old==new status rows, gauge update, skip enable, finish update, Delay
+    // 0.4, choice UI). Merged golden: 581 entries, 32 ticks, hash
+    // 090192b9b954a3d9 (agent-44 verified with F5 + score initial rows).
+    DG_CHECK_EQ(first.trace_hash, std::string("090192b9b954a3d9"));
     DG_CHECK_EQ(second.trace_hash, first.trace_hash);
     DG_CHECK_EQ(first.trace_text, second.trace_text);
     DG_CHECK_EQ(first.visited_states, second.visited_states);
@@ -109,7 +113,7 @@ DG_TEST(r15_full_round_scenario_golden) {
     DG_CHECK(first.trace_text.rfind(
                  "1|1|map_enter|MapEntry|options=From=NewGame?", 0) == 0);
     const std::string last_line =
-        "568|32|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?";
+        "581|32|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?";
     DG_CHECK(first.trace_text.size() > last_line.size());
     DG_CHECK(first.trace_text.compare(first.trace_text.size() - last_line.size(),
                                       last_line.size(), last_line) == 0);
@@ -204,12 +208,12 @@ DG_TEST(r15_full_round_scenario_golden) {
     // Seed sensitivity of the deterministic host RNG (deck draws / bucket masks).
     const ScenarioResult other_seed = run_full_round_scenario(12345);
     DG_CHECK_EQ(other_seed.ticks, 32ULL);
-    DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(568));
+    DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(581));
     // Integrated fix12 golden seed 12345 (pre-p87 p20 golden 9e84f08d4bc2958c;
     // refreshed after the p87 level_runtime/FamAlcoholMax merge, P03-C
-    // overkill rows + turn-4 coin reward, agent-16 F3/F4 BustPlayer lines and
-    // agent-49 R2-1/R2-2 condition evaluation).
-    DG_CHECK_EQ(other_seed.trace_hash, std::string("11582cb9482299e1"));
+    // overkill rows + turn-4 coin reward, agent-16 F3/F4 BustPlayer lines,
+    // agent-49 condition evaluation and F5's +13 GameOver rows).
+    DG_CHECK_EQ(other_seed.trace_hash, std::string("dcf65f02bf92e7c2"));
     DG_CHECK(other_seed.trace_hash != first.trace_hash);
     DG_CHECK(other_seed.trace_text != first.trace_text);
     const ScenarioResult other_seed_again = run_full_round_scenario(12345);
