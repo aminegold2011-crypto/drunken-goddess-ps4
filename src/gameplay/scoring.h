@@ -810,12 +810,24 @@ struct BattleCoinFlowPlan {
   bool known_script = false;
   bool runs_add_coin_battle_win = false; // unresolved BP_ChobiCommand_AddCoinBattleWin_C
   bool runs_hide_coin_ui = false;
+  // Decoded HideCoinUI command occurrence count. CS_EVENT_010_00 executes
+  // BP_ChobiCommand_HideCoinUI_C twice on its top-level path (export 35 at
+  // event_scripts exec index 20 and export 36 at index 41); CS_Battle_Win
+  // (export 126 @53), CS_Battle_Draw (export 27 @30) and the search key
+  // scripts execute it once. The boolean above stays for legacy callers.
+  int hide_coin_ui_count = 0;
   bool runs_restart_main_game = false;
   bool runs_start_search_mode = false;
   bool start_search_mode_win = false;
   bool direct_script_coin_amount = false;
   int direct_coin_amount = 0; // CS_Search_Rabbit AddCoin 50
+  // Decoded top-level result-script commands: ShowOverkillBonus is nested
+  // behind the recovered FamOverkill If (CS_Battle_Win If_0/If_9,
+  // CS_EVENT_010_00 If_1, CS_EVENT_110_00 ShowOverkillBonus_0); HideOverkillBonus
+  // is a separate unconditional top-level command (CS_Battle_Win #54,
+  // CS_EVENT_010_00 #21; absent from CS_EVENT_110_00), so it has its own flag.
   bool runs_show_overkill_bonus = false;
+  bool runs_hide_overkill_bonus = false;
   bool runs_show_level_up = false;
   bool coin_award_unresolved = true;
   std::vector<ScoringEvent> events;

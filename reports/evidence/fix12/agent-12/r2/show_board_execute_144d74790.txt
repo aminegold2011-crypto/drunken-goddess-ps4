@@ -1,0 +1,56 @@
+
+C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe:     file format pei-x86-64
+
+
+Disassembly of section .text:
+
+0000000144d74790 <.text+0x4d73790>:
+   144d74790:	48 89 6c 24 20       	mov    %rbp,0x20(%rsp)
+   144d74795:	56                   	push   %rsi
+   144d74796:	48 83 ec 20          	sub    $0x20,%rsp
+   144d7479a:	48 8b e9             	mov    %rcx,%rbp
+   144d7479d:	e8 9e 1f fe ff       	call   0x144d56740
+   144d747a2:	48 85 c0             	test   %rax,%rax
+   144d747a5:	74 73                	je     0x144d7481a
+   144d747a7:	48 8b c8             	mov    %rax,%rcx
+   144d747aa:	e8 f1 24 fe ff       	call   0x144d56ca0
+   144d747af:	48 85 c0             	test   %rax,%rax
+   144d747b2:	74 66                	je     0x144d7481a
+   144d747b4:	48 8b b0 a8 02 00 00 	mov    0x2a8(%rax),%rsi
+   144d747bb:	48 85 f6             	test   %rsi,%rsi
+   144d747be:	74 5a                	je     0x144d7481a
+   144d747c0:	48 89 5c 24 30       	mov    %rbx,0x30(%rsp)
+   144d747c5:	4c 8d 05 14 00 ad 02 	lea    0x2ad0014(%rip),%r8        # 0x1478447e0
+   144d747cc:	48 89 7c 24 40       	mov    %rdi,0x40(%rsp)
+   144d747d1:	48 8d 4c 24 38       	lea    0x38(%rsp),%rcx
+   144d747d6:	48 8b 7e 10          	mov    0x10(%rsi),%rdi
+   144d747da:	41 b9 01 00 00 00    	mov    $0x1,%r9d
+   144d747e0:	ba 0e 00 00 00       	mov    $0xe,%edx
+   144d747e5:	48 8b 07             	mov    (%rdi),%rax
+   144d747e8:	48 8b 98 c8 03 00 00 	mov    0x3c8(%rax),%rbx
+   144d747ef:	e8 4c f6 58 fc       	call   0x141303e40
+   144d747f4:	48 8b cf             	mov    %rdi,%rcx
+   144d747f7:	48 8b 10             	mov    (%rax),%rdx
+   144d747fa:	ff d3                	call   *%rbx
+   144d747fc:	48 8b 7c 24 40       	mov    0x40(%rsp),%rdi
+   144d74801:	48 8b 5c 24 30       	mov    0x30(%rsp),%rbx
+   144d74806:	84 c0                	test   %al,%al
+   144d74808:	74 10                	je     0x144d7481a
+   144d7480a:	f3 0f 10 8d 98 00 00 	movss  0x98(%rbp),%xmm1
+   144d74811:	00 
+   144d74812:	48 8b ce             	mov    %rsi,%rcx
+   144d74815:	e8 c6 77 f5 ff       	call   0x144ccbfe0
+   144d7481a:	48 8b 6c 24 48       	mov    0x48(%rsp),%rbp
+   144d7481f:	32 c0                	xor    %al,%al
+   144d74821:	48 83 c4 20          	add    $0x20,%rsp
+   144d74825:	5e                   	pop    %rsi
+   144d74826:	c3                   	ret
+   144d74827:	cc                   	int3
+   144d74828:	cc                   	int3
+   144d74829:	cc                   	int3
+   144d7482a:	cc                   	int3
+   144d7482b:	cc                   	int3
+   144d7482c:	cc                   	int3
+   144d7482d:	cc                   	int3
+   144d7482e:	cc                   	int3
+   144d7482f:	cc                   	int3

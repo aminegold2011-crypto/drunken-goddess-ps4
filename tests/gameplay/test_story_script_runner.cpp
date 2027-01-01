@@ -5,6 +5,7 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "dg/story/script.hpp"
@@ -99,7 +100,12 @@ struct SessionRig {
     }
 
     SessionContext& ctx() { return *session.context(); }
-    void step() { machine.step(1.0 / 60.0); }
+    void step(int count = 1) {
+        for (int i = 0; i < count; ++i) {
+            machine.step(1.0 / 60.0);
+        }
+    }
+    void push(dg::core::EventType type) { (void)machine.events().push(type); }
 };
 
 }  // namespace
@@ -341,6 +347,16 @@ DG_TEST(fix12_bust_player_story_runner_args_and_t25) {
     rig.session.enter_state(rig.machine, StateIndex::BustPlayer);
     rig.step();
 
+    // Start CoinFlip shows WB_CoinFlip and waits for OnPressed (the asset has
+    // no local caller of Start CoinFlip @3275).
+    DG_CHECK_EQ(std::string(rig.machine.top_name()), std::string("BustPlayer"));
+    DG_CHECK(trace_has(rig.ctx(), "coin_flip_start", "BustPlayer", "StartCoinFlip@3275"));
+    DG_CHECK(trace_has(rig.ctx(), "end_ability", "BustPlayer", "K2_EndAbility@368"));
+    DG_CHECK(rig.presentation->has("show_widget", "WB_CoinFlip"));
+    rig.machine.events().push(session_events::kCoinFlipPressed);
+    rig.step(); // OnPressed_Event -> Result (RandomBool -> IsFront + WaitDelay 2.0)
+    rig.step(120); // WaitDelay(2.0) @3466 -> OnFinish_37D1 -> T25
+
     const SessionContext& ctx = rig.ctx();
     DG_CHECK_EQ(std::string(rig.machine.top_name()), std::string("ChoiseSkillItem"));
     DG_CHECK_EQ(ctx.last_bust_transition, std::string("T25"));
@@ -350,9 +366,13 @@ DG_TEST(fix12_bust_player_story_runner_args_and_t25) {
     DG_CHECK(trace_has(ctx, "coin_flip_ui", "BustPlayer",
                        "WB_CoinFlip -> OnPressed_Event -> WB_CoinFlipResult IsFront=true source=fixed"));
     DG_CHECK(trace_has(ctx, "wait_delay", "BustPlayer", "WaitDelay=2.000000 IsFront=true"));
+    DG_CHECK(trace_has(ctx, "coin_flip_finish", "BustPlayer",
+                       "OnFinish_37D1@4114 RemoveFromParent(WB_CoinFlipResult)"));
+    DG_CHECK(trace_has(ctx, "end_ability", "BustPlayer", "K2_EndAbility@3260"));
     DG_CHECK(rig.presentation->has("show_widget", "WB_CoinFlip"));
     DG_CHECK(rig.presentation->has("hide_widget", "WB_CoinFlip"));
     DG_CHECK(rig.presentation->has("show_widget", "WB_CoinFlipResult"));
+    DG_CHECK(rig.presentation->has("hide_widget", "WB_CoinFlipResult"));
 
     DG_CHECK(runner->has_call("CS_Battle_Lose"));
     DG_CHECK_EQ(runner->calls().size(), static_cast<std::size_t>(1));
@@ -444,6 +464,98 @@ DG_TEST(fix12_bust_player_t23_waits_for_on_completed_and_on_aborted) {
     }
 }
 
+DG_TEST(fix12_bust_player_on_failed_distinct_from_on_aborted_and_on_completed) {
+    // a54 callback table for GA_MainGameState_BustPlayer:
+    //   8DE (LP==0, CS_EVENT_020_00): OnCompleted@305 / OnAborted@61 ->
+    //       GameOver@100 + K2_EndAbility@290; OnFailed@41 is a NO-OP.
+    //   6F6C (LP!=0, CS_Battle_Lose): OnCompleted@403 / OnFailed@349 ->
+    //       K2_EndAbility@368; OnAborted@383 is a NO-OP.
+    // A runner-reported failure (missing, faulted or unfinished script) must
+    // reach OnFailed only, never OnCompleted or OnAborted.
+    auto empty_library = std::make_shared<const story::ScriptLibrary>();
+    {
+        // 8DE OnFailed_8DE @41 no-op: a failed CS_EVENT_020_00 must NOT
+        // transition to GameOver (T23) or emit K2_EndAbility@290.
+        auto runner = std::make_shared<StoryScriptRunner>(empty_library);
+        SessionRig rig(runner);
+        rig.progress->set_lp(0);
+        rig.session.enter_state(rig.machine, StateIndex::BustPlayer);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(trace_has(ctx, "script", "BustPlayer", "CS_EVENT_020_00 async"));
+        DG_CHECK(trace_has(ctx, "script_failed", "BustPlayer", "CS_EVENT_020_00"));
+        DG_CHECK(!trace_has(ctx, "script_completed", "BustPlayer", "CS_EVENT_020_00"));
+        DG_CHECK(!trace_has(ctx, "script_aborted", "BustPlayer", "CS_EVENT_020_00"));
+        DG_CHECK(!has_transition(ctx, "T23"));
+        DG_CHECK(!trace_has(ctx, "end_ability", "BustPlayer", "K2_EndAbility@290"));
+        DG_CHECK_EQ(std::string(rig.machine.top_name()), std::string("BustPlayer"));
+        DG_CHECK(ctx.active_state == StateIndex::BustPlayer);
+        DG_CHECK_EQ(ctx.running_scripts, 0);
+        DG_CHECK_EQ(runner->aborted().size(), static_cast<std::size_t>(1));
+        DG_CHECK(runner->has_call("CS_EVENT_020_00"));
+    }
+    {
+        // 6F6C OnFailed_6F6C @349 -> K2_EndAbility @368: a failed
+        // CS_Battle_Lose must still emit the end-ability row that the old
+        // on_aborted=no-op routing silently dropped.
+        auto runner = std::make_shared<StoryScriptRunner>(empty_library);
+        SessionRig rig(runner);
+        rig.progress->set_lp(2);
+        rig.session.enter_state(rig.machine, StateIndex::BustPlayer);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(trace_has(ctx, "script", "BustPlayer",
+                           "CS_Battle_Lose async RemainLife=2"));
+        DG_CHECK(trace_has(ctx, "script_failed", "BustPlayer", "CS_Battle_Lose"));
+        DG_CHECK(trace_has(ctx, "end_ability", "BustPlayer", "K2_EndAbility@368"));
+        DG_CHECK(!trace_has(ctx, "script_aborted", "BustPlayer", "CS_Battle_Lose"));
+        DG_CHECK(!trace_has(ctx, "end_ability", "BustPlayer", "K2_EndAbility@290"));
+        DG_CHECK_EQ(ctx.running_scripts, 0);
+        DG_CHECK_EQ(runner->aborted().size(), static_cast<std::size_t>(1));
+    }
+    {
+        // 6F6C OnAborted_6F6C @383 is a no-op: aborting a pending
+        // CS_Battle_Lose must not emit K2_EndAbility@368 / script_failed,
+        // while OnCompleted (pump) does emit it.
+        const auto library = bundle_library();
+        DG_CHECK(library != nullptr);
+        if (library == nullptr) {
+            return;
+        }
+        StoryScriptRunner::Options options;
+        options.defer_async_callbacks = true;
+        {
+            auto runner = std::make_shared<StoryScriptRunner>(library, options);
+            SessionRig rig(runner);
+            rig.progress->set_lp(2);
+            rig.session.enter_state(rig.machine, StateIndex::BustPlayer);
+            rig.step();
+            const SessionContext& ctx = rig.ctx();
+            DG_CHECK_EQ(runner->pending_count(), static_cast<std::size_t>(1));
+            DG_CHECK(!trace_has(ctx, "end_ability", "BustPlayer", "K2_EndAbility@368"));
+            runner->abort_pending();
+            DG_CHECK(trace_has(ctx, "script_aborted", "BustPlayer", "CS_Battle_Lose"));
+            DG_CHECK(!trace_has(ctx, "script_failed", "BustPlayer", "CS_Battle_Lose"));
+            DG_CHECK(!trace_has(ctx, "end_ability", "BustPlayer", "K2_EndAbility@368"));
+            DG_CHECK_EQ(ctx.running_scripts, 0);
+        }
+        {
+            auto runner = std::make_shared<StoryScriptRunner>(library, options);
+            SessionRig rig(runner);
+            rig.progress->set_lp(2);
+            rig.session.enter_state(rig.machine, StateIndex::BustPlayer);
+            rig.step();
+            const SessionContext& ctx = rig.ctx();
+            DG_CHECK(!trace_has(ctx, "end_ability", "BustPlayer", "K2_EndAbility@368"));
+            rig.session.pump(rig.machine);
+            DG_CHECK(trace_has(ctx, "script_completed", "BustPlayer", "CS_Battle_Lose"));
+            DG_CHECK(trace_has(ctx, "end_ability", "BustPlayer", "K2_EndAbility@368"));
+            DG_CHECK(!trace_has(ctx, "script_failed", "BustPlayer", "CS_Battle_Lose"));
+            DG_CHECK_EQ(ctx.running_scripts, 0);
+        }
+    }
+}
+
 DG_TEST(fix12_bust_player_rng_coin_flip_deterministic_and_overridable) {
     const auto library = bundle_library();
     DG_CHECK(library != nullptr);
@@ -464,12 +576,18 @@ DG_TEST(fix12_bust_player_rng_coin_flip_deterministic_and_overridable) {
         MainGameSession session(std::move(deps));
         session.enter_state(machine, StateIndex::BustPlayer);
         machine.step(1.0 / 60.0);
+        machine.events().push(session_events::kCoinFlipPressed);
+        machine.step(1.0 / 60.0); // OnPressed -> Result draws RandomBool @3285
+        for (int i = 0; i < 120; ++i) {
+            machine.step(1.0 / 60.0); // WaitDelay(2.0) -> OnFinish_37D1
+        }
         const SessionContext& ctx = *session.context();
         t24 = has_transition(ctx, "T24");
         t25 = has_transition(ctx, "T25");
         DG_CHECK(!ctx.bust_coin_flip_fix_result);
         DG_CHECK(ctx.bust_coin_flip_result == t25);
         DG_CHECK(trace_has(ctx, "wait_delay", "BustPlayer", "WaitDelay=2.000000"));
+        DG_CHECK(trace_has(ctx, "coin_flip_finish", "BustPlayer", "OnFinish_37D1@4114"));
     };
     bool t24a = false, t25a = false, t24b = false, t25b = false;
     run_once(7, t24a, t25a);
@@ -490,15 +608,22 @@ DG_TEST(fix12_bust_player_rng_coin_flip_deterministic_and_overridable) {
     rig.step();
     rig.session.enter_state(rig.machine, StateIndex::BustPlayer);
     rig.step();
+    DG_CHECK_EQ(std::string(rig.machine.top_name()), std::string("BustPlayer"));
+    rig.machine.events().push(session_events::kCoinFlipPressed);
+    rig.step(); // OnPressed -> Result IsFront=false
+    rig.step(120); // WaitDelay(2.0) -> OnFinish -> Bust @3906 -> T24
     const SessionContext& ctx = rig.ctx();
     DG_CHECK_EQ(std::string(rig.machine.top_name()), std::string("PlayDrinkToBoard"));
     DG_CHECK(has_transition(ctx, "T24"));
     DG_CHECK(trace_has(ctx, "bust_coin_flip_result", "BustPlayer",
                        "CoinFlipResult=false"));
     DG_CHECK(trace_has(ctx, "coin_flip_ui", "BustPlayer", "source=fixed"));
+    DG_CHECK(trace_has(ctx, "lp_check", "BustPlayer",
+                       "Bust@3734 GetLP=2 EqualEqual_IntInt(0)=false"));
     DG_CHECK(rig.presentation->has("show_widget", "WB_CoinFlip"));
     DG_CHECK(rig.presentation->has("hide_widget", "WB_CoinFlip"));
     DG_CHECK(rig.presentation->has("show_widget", "WB_CoinFlipResult"));
+    DG_CHECK(rig.presentation->has("hide_widget", "WB_CoinFlipResult"));
 }
 
 DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
@@ -510,22 +635,38 @@ DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
     auto runner = std::make_shared<StoryScriptRunner>(library);
     const ScenarioResult with_runner = run_full_round_scenario(20261229, runner);
     const ScenarioResult memory_runner = run_full_round_scenario(20261229);
-    DG_CHECK_EQ(with_runner.ticks, 32ULL);
-    DG_CHECK_EQ(with_runner.trace.size(), static_cast<std::size_t>(568));
-    DG_CHECK_EQ(with_runner.trace_hash, std::string("aa251774ca587d40"));
+    DG_CHECK_EQ(with_runner.ticks, 153ULL);
+    DG_CHECK_EQ(with_runner.trace.size(), static_cast<std::size_t>(597));
+    // 597 entries after the a57/a60/a18 union + fix12c LP residual
+    // (fresh-subsystem GameOver reset row lp=0; ctor 0x144d11460 LP=MaxLP=0).
+    DG_CHECK_EQ(with_runner.trace_hash, std::string("a6ce4727d645f155"));
     DG_CHECK(with_runner.trace_text == memory_runner.trace_text);
     // The decoded runner does not alter the observed session trace, while the
-    // 57 dispatched session scripts really execute through ScriptVm.
+    // 56 dispatched session scripts really execute through ScriptVm. fix12 F2
+    // with corrected MarkFamWon polarity (0x144e0d530 returns TRUE on the first
+    // win): T26 runs a single async CS_EVENT_010_00 instead of the old
+    // CS_EVENT_010_00 + CS_Battle_Win pair (57 -> 56 dispatches).
     int script_rows = 0;
     for (const SessionTraceEntry& entry : with_runner.trace) {
         if (entry.action == "script") {
             ++script_rows;
         }
     }
-    DG_CHECK_EQ(script_rows, 57);
-    DG_CHECK_EQ(runner->calls().size(), static_cast<std::size_t>(57));
-    DG_CHECK_EQ(runner->executions().size(), static_cast<std::size_t>(57));
-    DG_CHECK_EQ(runner->completed().size(), static_cast<std::size_t>(57));
+    DG_CHECK_EQ(script_rows, 56);
+    DG_CHECK_EQ(runner->calls().size(), static_cast<std::size_t>(56));
+    DG_CHECK_EQ(runner->executions().size(), static_cast<std::size_t>(56));
+    DG_CHECK_EQ(runner->completed().size(), static_cast<std::size_t>(56));
+    int win_calls = 0;
+    int event_010_calls = 0;
+    for (const StoryScriptRunner::Call& call : runner->calls()) {
+        if (call.script == "CS_Battle_Win") {
+            ++win_calls;
+        } else if (call.script == "CS_EVENT_010_00") {
+            ++event_010_calls;
+        }
+    }
+    DG_CHECK_EQ(win_calls, 0);
+    DG_CHECK_EQ(event_010_calls, 1);
     DG_CHECK_EQ(runner->aborted().size(), static_cast<std::size_t>(0));
     DG_CHECK(!runner->has_pending());
     long long executed_commands = 0;
@@ -539,7 +680,9 @@ DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
         unknown_commands += static_cast<int>(exec.unknown_commands);
     }
     DG_CHECK_EQ(unknown_commands, 0);
-    DG_CHECK(executed_commands > 1000);
+    // T26's CS_EVENT_010_00 executes its 59 decoded commands (including the
+    // W1 FamOverkill If_1 Then branch) instead of CS_Battle_Win's 122.
+    DG_CHECK_EQ(executed_commands, 974LL);
 
     // CS_Battle_Lose in the scenario receives RemainLife=GetLP() (LP=1 ->
     // Case_0 export 28 because the omitted Value defaults to 1 per original
@@ -570,7 +713,7 @@ DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
     }
 
     // CS_Battle_GameOver executes AchieveEnding(1) / ShowEnding / WaitNext /
-    // HideEnding; CS_Battle_Win executes its decoded result commands.
+    // HideEnding; CS_EVENT_010_00 executes its decoded result commands.
     const ScriptExecution* game_over = runner->last_execution("CS_Battle_GameOver");
     DG_CHECK(game_over != nullptr);
     if (game_over != nullptr) {
@@ -591,20 +734,22 @@ DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
             DG_CHECK_EQ(payload_int(*achieve, "ending_id"), 1);
         }
     }
-    const ScriptExecution* win = runner->last_execution("CS_Battle_Win");
-    DG_CHECK(win != nullptr);
-    if (win != nullptr) {
-        DG_CHECK(win->finished && !win->faulted);
-        DG_CHECK(win->executed_commands > 100ULL);
+    const ScriptExecution* event_010 =
+        runner->last_execution("CS_EVENT_010_00");
+    DG_CHECK(event_010 != nullptr);
+    if (event_010 != nullptr) {
+        DG_CHECK(event_010->finished && !event_010->faulted);
+        DG_CHECK_EQ(event_010->executed_commands, 59);
         // AddCoinBattleWin emits its command event plus the latent Delay(0.5s)
-        // resume event (pc 26); HideCoinUI emits a single command event.
-        DG_CHECK(win->class_count("BP_ChobiCommand_AddCoinBattleWin_C") >= 1);
-        DG_CHECK(win->event_count("bp_addcoinbattlewin") >= 1);
-        DG_CHECK_EQ(win->class_count("BP_ChobiCommand_HideCoinUI_C"), 1);
-        DG_CHECK_EQ(win->class_count("BCS_ChobiCommand_HideOverkillBonus"), 1);
-        DG_CHECK_EQ(win->class_count("BCS_ChobiCommand_ShowLevelUp"), 1);
-        DG_CHECK(win->class_count("BCS_ChobiCommand_StartSearchMode") >= 1);
+        // resume event (pc 26); CS_EVENT_010_00 has two HideCoinUI commands.
+        DG_CHECK(event_010->class_count("BP_ChobiCommand_AddCoinBattleWin_C") >= 1);
+        DG_CHECK(event_010->event_count("bp_addcoinbattlewin") >= 1);
+        DG_CHECK_EQ(event_010->class_count("BP_ChobiCommand_HideCoinUI_C"), 2);
+        DG_CHECK_EQ(event_010->class_count("BCS_ChobiCommand_HideOverkillBonus"), 1);
+        DG_CHECK_EQ(event_010->class_count("BCS_ChobiCommand_ShowLevelUp"), 1);
+        DG_CHECK(event_010->class_count("BCS_ChobiCommand_StartSearchMode") >= 1);
     }
+    DG_CHECK(runner->last_execution("CS_Battle_Win") == nullptr);
 }
 
 // fix12 helper agent-49 round 2: the decoded BCS_ChobiCondition_* predicates
@@ -897,4 +1042,83 @@ DG_TEST(fix12_story_runner_unfinished_script_aborts_t23) {
     }
     DG_CHECK_EQ(std::string(rig.machine.top_name()), std::string("GameOver"));
     DG_CHECK_EQ(transition_count(rig.ctx(), "T23"), 1);
+}
+
+DG_TEST(fix12_f7_ending_flow_decoded_script_effects_applied_once) {
+    const auto library = bundle_library();
+    DG_CHECK(library != nullptr);
+    if (library == nullptr) {
+        return;
+    }
+    auto runner = std::make_shared<StoryScriptRunner>(library);
+    SessionRig rig(runner);
+    rig.session.enter_ending(rig.machine, 1);
+    rig.step();
+    const SessionContext& ctx = rig.ctx();
+
+    // Ending_01 stays the active state; CS_Battle_GameOver runs sync once.
+    DG_CHECK_EQ(std::string(rig.machine.top_name()), std::string("Ending_01"));
+    DG_CHECK_EQ(runner->calls().size(), static_cast<std::size_t>(1));
+    if (!runner->calls().empty()) {
+        DG_CHECK_EQ(runner->calls().back().script, std::string("CS_Battle_GameOver"));
+        DG_CHECK(!runner->calls().back().async);
+    }
+    const ScriptExecution* execution = runner->last_execution("CS_Battle_GameOver");
+    DG_CHECK(execution != nullptr);
+    if (execution != nullptr) {
+        DG_CHECK(execution->finished);
+        DG_CHECK(!execution->faulted);
+        DG_CHECK_EQ(execution->event_count("achieve_ending"), 1);
+        DG_CHECK_EQ(execution->event_count("show_ending"), 1);
+        DG_CHECK_EQ(execution->event_count("hide_ending"), 1);
+        DG_CHECK_EQ(execution->event_count("fade_in"), 1);
+    }
+
+    // Decoded execution effects reached the session services end-to-end:
+    // AchieveEnding(1) (deduped with the explicit WB_Ending_Kari call),
+    // ShowEnding (WB_Ending + Heading/Name text keys + Voice key audio),
+    // FadeIn(0.5), HideEnding (WB_Ending), then the direct WB_GameOver widget.
+    DG_CHECK_EQ(rig.progress->achieved_endings().size(), static_cast<std::size_t>(1));
+    if (!rig.progress->achieved_endings().empty()) {
+        DG_CHECK_EQ(rig.progress->achieved_endings()[0], 1);
+    }
+    auto presentation_count = [](const MemoryPresentationService& service,
+                                 std::string_view kind,
+                                 std::string_view detail) {
+        int count = 0;
+        for (const MemoryPresentationService::Event& event : service.events()) {
+            if (event.kind == kind && event.detail == detail) {
+                ++count;
+            }
+        }
+        return count;
+    };
+    DG_CHECK(rig.presentation->has("show_widget", "WB_Ending_Kari"));
+    DG_CHECK(rig.presentation->has("show_widget", "WB_Ending"));
+    DG_CHECK(rig.presentation->has("set_text", "WB_Ending.Heading=END_HEADING_BAD"));
+    DG_CHECK(rig.presentation->has("set_text", "WB_Ending.Name=END_000"));
+    DG_CHECK(rig.presentation->has("audio", "END_000_VOICE"));
+    DG_CHECK(rig.presentation->has("hide_widget", "WB_Ending"));
+    DG_CHECK(rig.presentation->has("camera_fade", "0.50"));
+    DG_CHECK(rig.presentation->has("show_widget", "WB_GameOver"));
+    DG_CHECK(rig.presentation->has("hide_widget", "WB_Ending_Kari"));
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_Ending"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "audio", "END_000_VOICE"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "camera_fade", "0.50"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_GameOver"), 1);
+
+    // No GameOver state transition / second execution on later ticks or pump:
+    // the execution replay cursor must not re-apply effects.
+    DG_CHECK(!has_transition(ctx, "T28"));
+    DG_CHECK(!trace_has(ctx, "transition", "Ending_01", "to=GameOver"));
+    rig.step();
+    rig.session.pump(rig.machine);
+    DG_CHECK_EQ(std::string(rig.machine.top_name()), std::string("Ending_01"));
+    DG_CHECK_EQ(runner->executions().size(), static_cast<std::size_t>(1));
+    DG_CHECK_EQ(rig.progress->achieved_endings().size(), static_cast<std::size_t>(1));
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_Ending"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "audio", "END_000_VOICE"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "camera_fade", "0.50"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_GameOver"), 1);
 }

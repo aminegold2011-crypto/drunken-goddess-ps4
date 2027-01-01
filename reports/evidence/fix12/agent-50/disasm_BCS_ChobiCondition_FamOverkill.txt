@@ -1,0 +1,18 @@
+0x144d91550: 4883ec28                 sub rsp, 0x28
+0x144d91554: e82752fcff               call 0x144d56780
+0x144d91559: 4885c0                   test rax, rax
+0x144d9155c: 7420                     je 0x144d9157e
+0x144d9155e: 488bc8                   mov rcx, rax
+0x144d91561: e83a57fcff               call 0x144d56ca0
+0x144d91566: 4885c0                   test rax, rax
+0x144d91569: 7413                     je 0x144d9157e
+0x144d9156b: 488bc8                   mov rcx, rax
+0x144d9156e: e83d110600               call 0x144df26b0
+0x144d91573: 84c0                     test al, al
+0x144d91575: 7407                     je 0x144d9157e
+0x144d91577: b001                     mov al, 1
+0x144d91579: 4883c428                 add rsp, 0x28
+0x144d9157d: c3                       ret 
+0x144d9157e: 32c0                     xor al, al
+0x144d91580: 4883c428                 add rsp, 0x28
+0x144d91584: c3                       ret 

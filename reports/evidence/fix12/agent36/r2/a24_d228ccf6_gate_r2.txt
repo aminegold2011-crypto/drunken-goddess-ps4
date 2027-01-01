@@ -1,0 +1,7 @@
+PARITY GATE PASS
+  manifest: tools/parity/p16_agent38_manifest.json sha256=15fc96119375f5d5e25481e8096702153a78d0ed97e0d711e4fe9e5ca2810d5d
+  entries: total=3 gate_passed=3 gate_failed=0 loaded_only=0 sources={'original': 0, 'synthetic': 3}
+  coverage_ok=True coverage_gaps=['boot', 'title', 'menu', 'save', 'load', 'settings']
+  [PASS] p16_agent38.fam_flow source=synthetic status=replayed records=77 compared=76 mismatches=0
+  [PASS] p16_agent38.scoring_flow source=synthetic status=replayed records=169 compared=168 mismatches=0
+  [PASS] p16_agent38.search_flow source=synthetic status=replayed records=75 compared=74 mismatches=0

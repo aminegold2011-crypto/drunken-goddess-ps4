@@ -1,0 +1,46 @@
+=== p87_agent11_level_cost_probe.py --check
+p87_agent11_level_cost_probe: functions=13 instructions=553 getrerollcost_e8_callers=1 getrerollcost_e9_tail_jumpers=0 getrerollcost_abs64_refs=0 wrapper_abs64_refs=2 checks=16 sha256=f3ef6b23069efd1981d4098d35e6107988cb263f96f24b434c9f84f188232572 bytes=101826
+CHECK OK
+rc=0
+=== p87_agent39_level_cost_native.py
+CHECK OK analysis\gameplay\p87_agent39_level_cost_native.json: levels=5 rounds=111 vectors=875 mismatches=0 cost_scaler=26 free_reroll_accessor=6 get_current_fam_alcohol_max=279 get_current_fam_table_level=11 get_fam_rule_change_cost=47 get_reroll_base_cost=146 get_reroll_cost=44 get_round_cost_base=158 get_round_data=158 sha256=8a362f74c573a729a71f392b6a9ad3243c10d5756b1ee7ffc7b528806d797515 bytes=258555
+rc=0
+=== p16_agent59_fam_data_audit.py
+PASS include_main_rule_flags: true_ids=[1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+PASS include_suggest_flags: true_ids=[1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+alcohol_max: distinct=105 min=6 max=258 mult=1.5 tie_diff_values=49 tie_diff_rounds=49
+data audit: checks=22 failures=0
+rc=0
+=== p16_agent59_fam_edge_vectors.py --check
+generated C:\dgps4-a26\repo\analysis\gameplay\p16_agent59_fam_edge_vectors.json: total=275 known_open=29 hand_literals=264 oracle_self_checks=14/14 generator_negative_controls=7/7
+vectors are byte-identical to fresh generator output
+rc=0
+=== p16_agent15_fam_parity.py
+catalog: skills=19 levels=5 rounds=111 drinks=12 cutins=9 vectors=136 groups=14
+ok python-model vectors=136/136 groups=14 failed=0
+parity ok: p16 agent-15 FAM runtime matches p08 reference model (136/136 vectors, 14 groups)
+rc=0
+=== dg_p16_agent37_fam_session_test
+[  OK  ] p16_agent37_session_femme_blessing_live
+Summary: 9/9 tests passed, 0 failed checks
+rc=0
+=== dg_bar_rules_tests
+[  OK  ] bar_rules_femme_state_machine
+Summary: 19/19 tests passed, 0 failed checks
+rc=0
+=== dg_gameplay_session_tests
+[  OK  ] r15_trace_format_and_hash
+Summary: 51/51 tests passed, 0 failed checks
+rc=0
+=== dg_p16_agent12_fam_session_test
+[  OK  ] p16_agent12_full_round_scenario_activation_is_level1_recovered
+Summary: 12/12 tests passed, 0 failed checks
+rc=0
+=== dg_p16_agent32_fam_conformance
+  combine_categories 37/37
+p16_agent32_fam_conformance: total=867 passed=867 failed=0 groups=6
+rc=0
+=== dg_p16_agent39_level_data_tests
+[  OK  ] p16_agent39_native_draw_level_data_adapter
+Summary: 8/8 tests passed, 0 failed checks
+rc=0

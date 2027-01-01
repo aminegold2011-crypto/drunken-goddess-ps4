@@ -56,8 +56,8 @@ Latest run result (observed):
 
 ```text
 [data]     hashes 5/5 PASS
-[vectors]  414/414 PASS units=30
-[dossier]  items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=414 PASS
+[vectors]  476/476 PASS units=30
+[dossier]  items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=476 PASS
 [constants] 111/111 PASS
 [exe]      sha256/size + image_base + fingerprints 88/88 + data_checks 14/14 PASS
 OVERALL PASS
@@ -86,8 +86,10 @@ forces Normal. Missing row stops the loop. Index `k` is total XP to reach level 
 * Normal (20 rows): `[0,30,63,100,141,186,236,290,349,413,482,557,637,723,815,913,1018,1129,1247,1372]`
 * Hard (20 rows): `[0,33,71,115,165,222,286,357,436,523,619,724,838,962,1096,1241,1397,1564,1743,1934]`
 * `rule+0x180` `MaxPlayerLevelOverride > 0` truncates the row count.
+* Difficulty is read from the uint8 low byte (`r8b`) only: `0x101`/`0x201` select Hard,
+  `0x100`/`0x1ff` select Normal (fix03, exe-emulated).
 
-Vectors: `H1_U01_001..008` (8).
+Vectors: `H1_U01_001..012` (12).
 
 ### H2 — Level indexing and maximum (resolved; U02)
 
@@ -96,18 +98,31 @@ Vectors: `H1_U01_001..008` (8).
 * `GetLevelRow` `0x144e0b130`: 1-based lookup; null outside `1..row_count`.
 * `CalcLevelForXP` `0x144e07fb0`: sums per-row XP column directly (not the cumulative
   array); returns `max(1, i-1)` at first row `i` where `xp < running_sum`; returns
-  `max_level` if all rows cleared; missing table → 1; invalid difficulty enum → Normal.
+  `max_level` if all rows cleared; missing table → 1; difficulty is a uint8
+  (`movzx`/`r8b`): Hard iff `(difficulty & 0xFF) == 1` (other low bytes behave as Normal).
 * Boundaries (real table): Normal `xp 0/29→1, 30/62→2, 63→3, 100→4`; Hard `32→1, 33→2, 70→2, 71→3`.
+  Low-byte difficulty: `0x101`/`0x201`/`0x301` are Hard; `0x100`/`0x1ff` are Normal.
 
-Vectors: `H2_U02_001..026` (26).
+Vectors: `H2_U02_001..031` (31).
 
 ### H3 — Run XP source / `AddBattleXP` (resolved; U03)
 
 `GetEffectiveTotalXP` (thunk `0x144e0ad70` → impl `0x144e07f00`):
 
-* Normal: `max(0, total_xp)`.
-* Hard: `m = rule+0x84` (`HardModifiers.XPMultiplier`), non-finite/negative → `1.0f`;
-  `floor(max(0,total_xp) * m)` clamped to `INT_MAX`.
+* Difficulty is the uint8 low byte (`movzx ebx, dl` at `0x144e07f17`): Hard iff
+  `(difficulty & 0xFF) == 1` and `rule != null`.
+* Normal: `max(0, int32(total_xp+0x250))`.
+* Hard: `m = f32[rule+0x84]` (`HardModifiers.XPMultiplier`). The exe calls
+  `_finite` via `call qword ptr [rip+0x1aea9b3]` at `0x144e07f57` -> IAT
+  `0x1468f2910` (`api-ms-win-crt-math-l1-1-0.dll!_finite` on `cvtps2pd(m)`):
+  `test eax,eax; je 0x144e07f69` replaces non-finite `+inf`/`-inf`/NaN with
+  `1.0f` (`0x146926338`). Otherwise `xorps xmm0,xmm0; comiss xmm6,xmm0; jae`
+  (`0x144e07f61`) keeps finite values `>= 0` (including `-0.0`); negative finite
+  values fall back to `1.0f`.
+* `floor(double(max(0,total_xp)) * double(m))` with `minsd(_, 2147483647.0)` then
+  `maxsd(_, 0.0)` and `cvttsd2si`: NaN or `+inf` from finite-multiplier overflow and
+  values above `INT_MAX` saturate to `INT_MAX` (fix03: a `+inf` XPMultiplier is
+  caught by `_finite` first, so exe `hard_posinf_37/0/-5` = 37/0/0).
 * Shipped `main_game_rule.json` omits `XPMultiplier`, so CDO default `1.0f` applies
   (`GetDefaultDifficultyModifiers` `0x144de61c0` → rodata `0x14874f600`: 3 empty TArrays
   + 7 float fields `1.0f`). Shipped Hard therefore grants the same XP as Normal.
@@ -116,19 +131,23 @@ Vectors: `H2_U02_001..026` (26).
 
 1. Reads and zeroes `RunAlcoholConsumed` (`+0x258`); negative `amount` clamps to 0.
 2. Early-out if `amount <= 0` or `DataTable(+0x2d8) == null`: no XP/level change,
-   empty param list; one-shot `+0x41a`/`+0xb0` broadcast fires only if saved
-   run-alcohol was nonzero and the flag was 0.
-3. `total_xp = min(INT_MAX, int32(total_xp + amount))` (no lower clamp; negative
-   results persist).
-4. `eff = GetEffectiveTotalXP(...)`; `diff = GetDifficulty` (`0x144e0aad0`, internal —
+   empty param list; one-shot `+0x41a`/`+0xb0` broadcast (payload byte 1) fires only
+   if saved run-alcohol was nonzero and the flag was 0.
+3. `total64 = sext(total_xp) + sext(amount)`; `total_xp = (total64 < INT_MAX) ? low32 : INT_MAX`
+   stored at `+0x250` (no lower clamp; negative results persist). Broadcasts `+0x158`
+   dword effective XP immediately.
+4. `eff = GetEffectiveTotalXP(...)`; `diff = GetDifficulty` (`0x144e0aad0`, internal -
    the call-site difficulty argument is ignored); `new_level = CalcLevelForXP(eff, diff)`.
-5. If `new_level > old_level`: store level; `ApplyLevelRow(new_row)`; LP carry
+5. If `new_level > old_level`: store level at `+0x24c`; `ApplyLevelRow(new_row)`
+   (which itself emits `+0xb0`/`+0xa0` in exe order, see H5); LP carry
    `new_lp = max(0, min(new_max_lp, old_lp + max(0, new_max_lp - old_max_lp)))` with
    `+0xc0` event when changed; `MakeLevelUpParamDiff(old_row,new_row)` only when old
-   row exists; `+0x148` level-changed event.
-6. Once-ever `+0x41a` flag / `+0xb0` broadcast.
+   row exists; `+0x148` level-changed event `{old,new}` (even if the new row is null).
+6. After the level-up block: if `byte[+0x41a] == 0` set 1 and broadcast `+0xb0` payload
+   byte 1 (so level-up with flag 0 emits a trailing `+0xb0` unless ApplyLevelRow already
+   consumed the flag).
 
-Vectors: `H3_U03_001..028` (28).
+Vectors: `H3_U03_001..047` (47).
 
 ### H4 — `GetLevelParams` / `GetLevelUpParamDiff` (resolved; U04)
 
@@ -162,11 +181,20 @@ Vectors: `H4_U04_001..007` (7) + shared U04 vectors (8 total).
 
 ### H5 — LP column interpretation (static recovery complete; runtime capture pending `B_RUNTIME_CAPTURE`)
 
-`ApplyLevelRow` `0x144e05e50` copies `row.LP` (`row+0x1c`) directly into both MaxLP
-(`+0x248`) and current LP (`+0x244`); TrickCount clamped `[0,5]`; HandLimit
-`max(0, ...)`; AlcoholMax `max(0, min(rule+0xf8 MaxAlcoholMax or INT_MAX,
-row.AlcoholMax))`; SoulCapacity/Variety raw. Level-up carry adds only the max-LP gain
-(see H3). Real LP column: rows 1–2 = 0, row 3 = 1, …, row 20 = 3.
+`ApplyLevelRow` `0x144e05e50` (exact order, fix03 verified by real-body emulation):
+(1) `new_alcohol_max = max(0, min(rule ? int32[rule+0xf8] : INT_MAX, row.AlcoholMax))`;
+if changed store `+0x23c` and if `byte[+0x41a]==0` set 1 and broadcast `+0xb0` payload
+byte 1. (2) If `byte[+0x1ec]==0`: `new = CalcCachedAlcohol(state)` (`0x144e07e80`:
+`sum = sext(s32[+0x240]) + sext(s32[+0x23c])`; if lookup `0x144e0b870(state)` returns
+non-null add `sext(s32[+0x2b0]) + sext(s32[+0x248])`; `cap = rule ? int32[+0xf8] : INT_MAX`
+with negative cap clamped to 0; result `max(0, min(sum, cap))` as int32); if
+`new != s32[+0x1e8]` store `+0x1e8` and broadcast `+0xa0` pair `{old,new}`.
+(3) `+0x248 = +0x244 = row.LP`; `+0x278 = clamp_signed(row.TrickCount, 0, 5)`.
+(4) Second check `byte[+0x41a]==0` -> set 1 and broadcast `+0xb0` payload byte 1
+(fires when alcohol was unchanged and step 1 did not consume the flag).
+(5) `+0x234 = max(0, row.HandLimit)`, `+0x264 = row.SoulCapacity`, `+0x268 = row.SoulVariety`.
+SoulCapacity/Variety raw. Level-up carry adds only the max-LP gain (see H3). Real LP
+column: rows 1-2 = 0, row 3 = 1, ., row 20 = 3.
 
 Initial LP (`B_LP_START`, recovered by agent-10 from
 `analysis/gameplay/p16_agent10_lp_start_evidence.json`): UFunction exec thunk
@@ -182,15 +210,21 @@ new level = max(1, min(20, 1)) = 1, `GetLevelRow 0x144e0b130(1)` = row 1, then
 `ApplyLevelRow` sets LP = MaxLP = row 1 LP = 0. If the DataTable is not yet loaded
 (`+0x2d8=0`), level falls back to old `+0x24c=1` and `ApplyLevelRow` is skipped,
 leaving constructor LP = MaxLP = 0. No additive base LP constant exists anywhere in
-the `StartNewGameWithDifficulty` path. The host `ProgressSnapshot` legacy default
-`lp = initial_lp = max_lp = 3` is a host mirror default kept for existing session
-tests, not the recovered fresh-save value (row 1 LP=0); callers that reproduce a
-fresh save must seed LP/MaxLP from row 1 (0).
+the `StartNewGameWithDifficulty` path. The host mirrors this: `ProgressSnapshot`
+defaults `lp = max_lp = 0` (JSON/trace included), the host-only `initial_lp`
+field was removed, and `MemoryProgressService::reset_progress_for_new_game` /
+`start_new_game_with_difficulty` call `reset_recovered_progress_baseline()`
+which reproduces the reset path above: effective difficulty
+(`get_difficulty(state, rule, false)`), `total_xp = max(0, xp)`, threshold
+`effective_total_xp`, `calc_level_for_xp`, clamp `[1, max_player_level]`, then
+`get_level_row` -> `lp = max_lp = row.lp` (row 1-2: 0, 3-5: 1, 6-9: 2,
+10-20: 3).
 
 Remaining caveat: static recovery only. Live capture should confirm no external
 gameplay code calls `SetLP 0x144e12ae0` after new-game creation (`B_RUNTIME_CAPTURE`).
 
-Vectors: `H5_U05_001..005` (5) + agent-10 fresh/level/table vectors in
+Vectors: `H5_U05_001..027` (27, incl. 10 CalcCachedAlcohol + 17 ApplyLevelRow
+matrix vectors) + agent-10 fresh/level/table vectors in
 `p16_agent10_lp_start_evidence.json`.
 
 ### H6 — Difficulty effect scope (partial; blockers `B_RULE_UNSERIALIZED`, `B_DIFFICULTY_FINAL_LEVEL`, `B_DIFFICULTY_SAVE`)
@@ -217,9 +251,10 @@ first level) and `MemoryProgressService::add_battle_xp` forwards it to
 `Rule::game_level_count()` 5) is applied on the host path even when the stored
 difficulty byte is Normal.
 
-`GetDifficultyPreview` fully recovered (H4). Live DA CDO dump remains pending.
+`GetDifficultyPreview` fully recovered (H4). Difficulty comparisons mask to the
+uint8 low byte (fix03). Live DA CDO dump remains pending.
 
-Vectors: `H6_U06_001..010` (10) + `H6_U07_001..003` (3).
+Vectors: `H6_U06_001..019` (19) + `H6_U07_001..003` (3).
 
 ### H7 — Victory/Battle coin reward (resolved; U08)
 
@@ -248,10 +283,11 @@ Vectors: `H7_U08_001..021` (21).
 ### H8 — DrinkDeckBonus / "+28" resolution (resolved; U09)
 
 `CalcDrinkDeckBonus` `0x144decde0` iterates played drink components
-(`+0x4c` alcohol int32, `+0x48` isSpecial byte ≠ 0):
+(`+0x4c` alcohol int32, `+0x48` isSpecial byte tested with `cmp byte ptr [rsi+0x48],0`
+at `0x144deceb6`; only the low 8 bits count: 256/512/0x10000 -> 0, 257 -> 1):
 
 ```text
-sum = Σ alcohol; special = count(isSpecial); same = max multiplicity of an alcohol value
+sum = Σ alcohol; special = count(isSpecial & 0xFF != 0); same = max multiplicity of an alcohol value
 base = sum + 5 * special
 base2 = trunc_i32(double(base) * 1.5) if same == 2
         int32(base * 2)               if same == 3
@@ -270,7 +306,7 @@ CDO placeholder `+28` is overwritten by `MakeSignedNumberText(OutBonusResult)`.
 Challenge bonus SE plays only when `OutSameAlcoholCount == 3`; open-panel SE always.
 Labels: `SYS_05BTN_ING_010..013`.
 
-Vectors: `H8_U09_001..013` (13) + shared H8 vectors (14 total).
+Vectors: `H8_U09_001..015` (15) + shared H8 vectors (16 total).
 
 ### H9 — Overkill predicate and `WB_OverkillBonus` (partial; blocker `B_OVERKILL_RUNTIME`)
 
@@ -326,8 +362,9 @@ SSE/double translation values).
   `sum64 = signext(coin+delta)` clamped int32 `[INT_MIN,INT_MAX]`; helper clamps to
   `[0, rule+0xe4 MaxCoins or INT_MAX]`. Equal value → no-op. Else store `+0x238`,
   broadcast `+0x40 {old,new}`; `old>0 && new==0` emits `FName COIN_ZERO`
-  (`0x14793cbd8`); gain-broadcast && `new>old` emits `COIN_EARNED` (`0x14793cbf0`) with
-  delta; one-shot `+0x41a`/`+0xb0` once.
+  (`0x14793cbd8`) with AddSaveStat value `1` (`mov r8d,1` at `0x144e128c6`; `SetCoin`
+  wrapper `mov r8b,1` at `0x144e12810`); gain-broadcast && `new>old` emits
+  `COIN_EARNED` (`0x14793cbf0`) with delta; one-shot `+0x41a`/`+0xb0` once.
 * `SetCoin` thunk `0x144d28010` calls same helper with `r8b=1` and raw value as `edx`.
 * Scripts: `CS_Battle_Win` exec `[26,53,54,60]` = AddCoinBattleWin, HideCoinUI,
   HideOverkillBonus, ShowLevelUp. `CS_Battle_Draw` exec `[26,30]` = AddCoinBattleWin,
@@ -362,7 +399,7 @@ Vectors: `H10_U14_001..013` (13) + shared H10 vectors (14 total).
 | U13 | partial | `CountUpPlayRate = CountUpLength * EndTime / Duration` fallback 1.0; duration source un-serialized | 1 | `B_BOARD_DURATION` |
 | U14 | partial | AddCoin/SetCoin helper, event scripts, `AddCoinBattleWin_C` bytecode; BustPlayer/K2 cross-check pending | 14 | `B_BP_BYTECODE`, `B_BUST_BRANCH`, `B_RUNTIME_CAPTURE` |
 | U15 | resolved | AdvanceCondition, TryAdvance/SetCurrentGameLevel, key-item loss/return, challenge skip, Chobi ops, round data | 109 | — |
-| U16 | partial | Retry text resolve, `IsLevelUpOnly` byte `+0x328`, retry options precedence (F6 re-probe: exact `+0x3f0 == 1`, `+0x1b7` before `+0x1d4`/`+0x1b5`), setup/notify/apply growth; `ShowGrowthScreenLeftOnly` body and live option-byte writer semantics unresolved | 39 | `B_RETRY_OPTION_BYTES`, `B_SHOW_GROWTH_LEFT` |
+| U16 | partial | Retry text resolve, `IsLevelUpOnly` byte `+0x328`, retry options precedence (F6 re-probe: exact `+0x3f0 == 1`, `+0x1b7` before `+0x1d4`/`+0x1b5`), setup/notify/apply growth; `ShowGrowthScreenLeftOnly` body unresolved; F6 producer writers statically pinned (`+0x3f0` only writer `0x144e134b7`, reset/prepare/delete writers, 16-case post-reset outcome table), live writer timing pending | 39 | `B_RETRY_OPTION_BYTES`, `B_SHOW_GROWTH_LEFT` |
 | U17 | partial | `GetDifficulty` reads state `+0x254`, final level forces Hard, demo forces Normal; save writer unresolved | 8 | `B_DIFFICULTY_SAVE`, `B_DIFFICULTY_FINAL_LEVEL` |
 | U18 | resolved | `MakeSignedNumberText` format `{0}{1}{2}` + sign/prefix/`AsNumber(abs)`; default `FNumberFormattingOptions::Default` (`UseGrouping=1`) groups with `,` every 3 digits for `|N| >= 1000` (`+1,234`, `-2,147,483,648`) | 10 | - |
 | U19 | partial | Rank thresholds/effective rank/required alcohol/skill-map ops; `RankAdjustmentHelper` soul writer and percent branch unresolved | 70 | `B_RANK_HELPER`, `B_RANK_PERCENT_BRANCH` |
@@ -412,6 +449,32 @@ Additional recovered detail:
   table over `(subsystem_present, challenge, continue, +0x1d4, +0x1b5)`:
   `From=NewGame?` 17, `From=Continue?` 4, `""` 11. The host policy now evaluates
   the recovered precedence via `SessionContext::retry_*` mirrors.
+  Writer side (F6 producer probe `tools/parity/fix12_agent40_retry_writers_probe.py`,
+  evidence `reports/evidence/fix12/agent-40/retry_writers_probe.json` + disasm):
+  `.rdata` name/pointer entries pin `AsyncSaveData` `0x144d1c540` → stub
+  `0x144e06500` → impl `0x144e06510`, `DeleteSaveData` `0x144d1d8a0` →
+  `0x144e09660`, `PrepareChallengeContinueFromTitle` `0x144d26330` →
+  `0x144e0df20`, `PrepareChallengeNewGameFromTitle`/`StartChallengeFromTitle`
+  `0x144d26360` → `0x144e0e010`, `PrepareNormalContinueFromTitle` `0x144d26390`
+  → `0x144e0e300`, `ResetProgressForNewGame` `0x144d273e0` → `0x144e106f0`.
+  `byte[+0x3f0]` has a single pinned writer `0x144e134b7`
+  (`mov byte[rbx+0x3f0],bpl`, same-value short circuit at `0x144e13444`, exact
+  3 direct xrefs: `0x144e0dfe8`/`0x144e0e049` call with `dl=1`,
+  `0x144e0e3c5` tail-jmps with `dl=0`). `ResetProgressForNewGame` never writes
+  `+0x3f0`; its challenge branch (`+0x3f0 == 1`) tail-jumps to `0x144e0e970`
+  and (guard `+0x419 == 0` + progress object present) clears
+  `+0x1b0..+0x1b7/+0x1b8/+0x1c0/+0x1c8/+0x1d4/+0x41c` then sets `+0x1d4=1`
+  (`""`); the generic reset clears `+0x1d4/+0x1b5/+0x1b7` and ends in
+  `From=NewGame?` unless `+0x1b4 != 0` (→ `+0x1b5=1`, `""`), `+0x1b0 != 0`
+  (helper `0x144e0e090` bounds ok → `+0x1d4=1`, `""`; bounds fail → prior
+  flags kept), or the continue tag path (`+0x1b6 != 0` and `qword[+0x1c8] != 0`
+  and `(tag & 0x10200000) == 0` → `word[+0x1b6]=0x0100`, `+0x1b7=1`,
+  `From=Continue?`). Flag-like writes inside Reset/AsyncSaveData chunkB target
+  `[subsystem+0x3d8]` (progress object) or `0x144e09c70()` and are recorded
+  separately as non-subsystem decoys. 16-case post-reset outcome table: `""` 8,
+  `From=NewGame?` 6, `From=Continue?` 2. Gameplay names/meaning for
+  `+0x1b0/+0x1b4/+0x1b6/+0x1c8` remain unassigned; live writer timing stays
+  under `B_RUNTIME_CAPTURE`.
   `ApplyGameOverGrowth` `0x144e05ce0` returns status `+0x2c=0x80`, `+0x30=-1`, sets `+0x41c=1`.
 * **U19** — `BuildRankThresholds` `0x144dcfc10`: fixed arrays cumulative-maxed and
   padded by repeating the last value; empty + non-percent duplicates `RequiredAlcohol
@@ -472,7 +535,7 @@ The JSON dossier embeds the full catalog with `title` and `next_probe` matching
 | `B_RUNTIME_CAPTURE` | cross-cutting | Integrate agent-24 live before/after save + result capture |
 | `B_AUDIO_ORDER` | U20 | Instrument `PlayManagedSE`/`StopManagedSEOfOwner` timestamps on finish/skip |
 | `B_DIFFICULTY_FINAL_LEVEL` | H3/H6/U17 | Live save at level 5 Normal: break `GetDifficulty 0x144e0aad0`, expect return 1 |
-| `B_RETRY_OPTION_BYTES` | U16 | Xref writers to subsystem `+0x1b7/+0x1d4/+0x1b5` and log at each result |
+| `B_RETRY_OPTION_BYTES` | U16 | Writers statically pinned by `tools/parity/fix12_agent40_retry_writers_probe.py` (only `+0x3f0` writer `0x144e134b7`, reset/prepare/delete writers, 16-case post-reset outcome table); remaining: live log of writer hits at each result (`B_RUNTIME_CAPTURE`) |
 | `B_BUST_BRANCH` | H10/U14 | Decode `GA_MainGameState_BustPlayer` @3285..@3921 and correlate RandomBool outcomes |
 | `B_DIFFICULTY_SAVE` | H6/U17 | Decompile save/load writer; diff live save after Normal→Hard switch |
 | `B_COIN_END_SEMANTIC` | U12 | Trigger coin change live; record `WB_Coin` PingPong End visibility |
