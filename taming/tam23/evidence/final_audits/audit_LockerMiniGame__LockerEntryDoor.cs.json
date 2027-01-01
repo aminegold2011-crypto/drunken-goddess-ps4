@@ -1,0 +1,87 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\LockerMiniGame\\LockerEntryDoor.cs",
+ "rel": "LockerMiniGame/LockerEntryDoor.cs",
+ "reference": "C:\\taming\\ilspy_all\\LockerMiniGame\\LockerEntryDoor.cs",
+ "reference_exists": true,
+ "members": {
+  "types": {
+   "ref_count": 2,
+   "cand_count": 2,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  },
+  "methods": {
+   "ref_count": 8,
+   "cand_count": 11,
+   "missing_in_override": {},
+   "extra_in_override": {
+    "MoveNext": {
+     "ref": 1,
+     "cand": 2
+    },
+    "StartCoroutine": {
+     "ref": 0,
+     "cand": 1
+    },
+    "after": {
+     "ref": 0,
+     "cand": 1
+    }
+   }
+  },
+  "properties": {
+   "ref_count": 0,
+   "cand_count": 0,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  },
+  "fields": {
+   "ref_count": 15,
+   "cand_count": 15,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  }
+ },
+ "suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 1,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 0,
+  "return false;": 3,
+  "return true;": 1,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 1,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 0,
+  "IL_comment": 0,
+  "NoteDecompilerIssue": 0,
+  "Method not found @": 0
+ },
+ "ref_suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 2,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 0,
+  "return false;": 2,
+  "return true;": 1,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 1,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 0,
+  "IL_comment": 13,
+  "NoteDecompilerIssue": 19,
+  "Method not found @": 2
+ },
+ "il": {
+  "il_path": "C:\\dgps4-a56\\work\\tam23\\il_cache_audit\\LockerMiniGame.LockerEntryDoor.il",
+  "lines": 1220,
+  "notes": 22,
+  "notimplemented": 0,
+  "methods": 15,
+  "method_decl_count": 15
+ }
+}

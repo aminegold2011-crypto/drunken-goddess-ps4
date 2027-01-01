@@ -1,0 +1,34 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\WRMY\\Lobby\\MeasureBody.cs",
+ "rel": "WRMY/Lobby/MeasureBody.cs",
+ "string_literals_cand": 1,
+ "strings_in_cand_not_in_ilspy_ref": [],
+ "strings_in_cand_not_in_IL": [],
+ "strings_in_ref_dropped_by_cand": [
+  "Unmanaged memory load: [181F44A70]",
+  "Unmanaged memory load: [181F44BAC]",
+  "Unmanaged memory load: [181F455CC]",
+  "Unmanaged memory load: [181F457F0]",
+  "Unmanaged memory load: [181F457FC]",
+  "Unmanaged memory load: [181F45804]",
+  "Unmanaged memory load: [1829A6FDB]"
+ ],
+ "artifact_counts_ref": {
+  "lost_switch_const": 0,
+  "uninit_guard": 1,
+  "throw_nre_artifact": 2,
+  "default_literal": 1,
+  "uninitialized_default": 1
+ },
+ "artifact_counts_cand": {
+  "lost_switch_const": 0,
+  "uninit_guard": 1,
+  "throw_nre_artifact": 2,
+  "default_literal": 1,
+  "uninitialized_default": 1
+ },
+ "notes_ref": 23,
+ "notes_cand": 0,
+ "il_notes": 24,
+ "hypothesis_tags": 0
+}

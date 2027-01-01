@@ -1,0 +1,45 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\LockerMiniGame\\LockerLobbyReturn.cs",
+ "rel": "LockerMiniGame/LockerLobbyReturn.cs",
+ "string_literals_cand": 17,
+ "strings_in_cand_not_in_ilspy_ref": [],
+ "strings_in_cand_not_in_IL": [
+  "After 'No need' (stays LV.1)",
+  "After 'Please' (LV.2)",
+  "Lobby dialogue window for the monologue after the changing room. Empty = none",
+  "Maker's offer (skill LV.1 failed / quit, once per save: LockerSkill)",
+  "MapManager.MoveTo name of the men's locker room",
+  "PlayerManager key of the spot in front of the locker",
+  "Resources/Dialogue/... before the choice",
+  "Resources/Dialogue/... file shown when coming back from the changing room",
+  "Row picture of the choice (Assets/Sprites/Lobby/dialogueOption.png, set by Tools > WRMY > Set Up Warumiyo Standing CG)",
+  "Wait before that monologue (scene fade-in)"
+ ],
+ "strings_in_ref_dropped_by_cand": [
+  "Indirect jump: v62 @ rcx_v3 (should have been resolved before IL gen)",
+  "Method not found @18032C750",
+  "Method not found @1803EDCE0",
+  "Method not found @1803F2F90",
+  "Method not found @1812BF240",
+  "Unmanaged memory load: [1829A6C9D]",
+  "Unmanaged memory load: [v60 @ rdx_v1+4B71F0+v31 @ rax_v2 (System.Int32)*4]"
+ ],
+ "artifact_counts_ref": {
+  "lost_switch_const": 2,
+  "uninit_guard": 1,
+  "throw_nre_artifact": 3,
+  "default_literal": 3,
+  "uninitialized_default": 3
+ },
+ "artifact_counts_cand": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 5,
+  "default_literal": 1,
+  "uninitialized_default": 1
+ },
+ "notes_ref": 12,
+ "notes_cand": 0,
+ "il_notes": 21,
+ "hypothesis_tags": 3
+}

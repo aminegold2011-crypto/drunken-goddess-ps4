@@ -1,0 +1,46 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\TMPro\\Examples\\TMP_TextSelector_A.cs",
+ "rel": "TMPro/Examples/TMP_TextSelector_A.cs",
+ "string_literals_cand": 4,
+ "strings_in_cand_not_in_ilspy_ref": [],
+ "strings_in_cand_not_in_IL": [],
+ "strings_in_ref_dropped_by_cand": [
+  "Indirect jump: v81 @ rax_v9 (should have been resolved before IL gen)",
+  "Not implemented instruction: \\\"psrldq xmm6,8\\\"",
+  "Unmanaged memory load: [v1226 @ rcx_v54+50+v147 @ rdx_v45 (TMPro.TMP_CharacterInfo[])]",
+  "Unmanaged memory load: [v1242 @ rcx_v56+64+v122 @ rdi_v14 (TMPro.TMP_CharacterInfo[])]",
+  "Unmanaged memory load: [v126 @ rdi_v11 (TMPro.TMP_MeshInfo[])+58]",
+  "Unmanaged memory load: [v136 @ rbx_v20 (TMPro.TMP_MeshInfo[])+58+v198 @ rcx_v62*8]",
+  "Unmanaged memory load: [v152 @ rdx_v52 (TMPro.TMP_MeshInfo[])+20+v1299 @ rcx_v68*8]",
+  "Unmanaged memory load: [v155 @ rdx_v35 (TMPro.TMP_LinkInfo[])+20+v1240 @ rcx_v42*8]",
+  "Unmanaged memory load: [v155 @ rdx_v35 (TMPro.TMP_LinkInfo[])+30+v1240 @ rcx_v42*8]",
+  "Unmanaged memory load: [v155 @ rdx_v35 (TMPro.TMP_LinkInfo[])+40+v1240 @ rcx_v42*8]",
+  "Unmanaged memory load: [v158 @ rdx_v16 (TMPro.TMP_WordInfo[])+20+v1292 @ rcx_v24*8]",
+  "Unmanaged memory load: [v158 @ rdx_v16 (TMPro.TMP_WordInfo[])+30+v1292 @ rcx_v24*8]",
+  "Unmanaged memory load: [v161 @ rdx_v19+114+v185 @ rax_v29 (TMPro.TMP_CharacterInfo[])]",
+  "Unmanaged memory load: [v161 @ rdx_v19+11C+v185 @ rax_v29 (TMPro.TMP_CharacterInfo[])]",
+  "Unmanaged memory load: [v210 @ rcx_v40+64+v167 @ rdx_v32 (TMPro.TMP_CharacterInfo[])]",
+  "Unmanaged memory load: [v4 @ rbp_v1+67]",
+  "Unmanaged memory load: [v4 @ rbp_v1-19]",
+  "Unmanaged memory load: [v96 @ r9_v1 (Il2CppClass<TMPro.TextMeshPro>)+7D8]",
+  "Unmanaged memory load: [v96 @ r9_v1 (Il2CppClass<TMPro.TextMeshPro>)+7E0]"
+ ],
+ "artifact_counts_ref": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 0,
+  "default_literal": 2,
+  "uninitialized_default": 2
+ },
+ "artifact_counts_cand": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 0,
+  "default_literal": 0,
+  "uninitialized_default": 0
+ },
+ "notes_ref": 37,
+ "notes_cand": 0,
+ "il_notes": 37,
+ "hypothesis_tags": 1
+}

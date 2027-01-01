@@ -1,0 +1,44 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\SaveLoadPanel.cs",
+ "rel": "SaveLoadPanel.cs",
+ "string_literals_cand": 13,
+ "strings_in_cand_not_in_ilspy_ref": [],
+ "strings_in_cand_not_in_IL": [
+  "Ask before loading. Off on the title screen (nothing to lose there)",
+  "Confirm Button",
+  "Confirm Dialog",
+  "Confirm button sprite per language: 0 JP, 1 EN, 2 KR, 3 TW, 4 CN",
+  "Number of slots including the auto save slot 0",
+  "Parent the slots are spawned under (the scroll view Content with a Vertical Layout Group)",
+  "Shown while the window is open",
+  "Slots"
+ ],
+ "strings_in_ref_dropped_by_cand": [
+  "Indirect call: v25.invoke_impl (System.IntPtr) (should have been resolved before IL gen)",
+  "Indirect jump: v99 @ rax_v12 (System.IntPtr) (should have been resolved before IL gen)",
+  "Invalid instruction: 216 Invalid \\\"Jump target not found in method: 0x1805E0000\\\"",
+  "Invalid instruction: 258 Invalid \\\"Jump target not found in method: 0x1805E0260\\\"",
+  "Method not found @18032B9E0",
+  "Method not found @1803320F0",
+  "Unmanaged memory load: [v366 @ rcx_v13 (SaveSlot)+20+v119 @ rdi_v2 (System.Int32)*8]",
+  "Unmanaged memory load: [v403 @ rdx_v8 (Il2CppClass<SaveSlot[]>)+40]"
+ ],
+ "artifact_counts_ref": {
+  "lost_switch_const": 0,
+  "uninit_guard": 1,
+  "throw_nre_artifact": 4,
+  "default_literal": 3,
+  "uninitialized_default": 3
+ },
+ "artifact_counts_cand": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 0,
+  "default_literal": 0,
+  "uninitialized_default": 0
+ },
+ "notes_ref": 13,
+ "notes_cand": 0,
+ "il_notes": 17,
+ "hypothesis_tags": 0
+}

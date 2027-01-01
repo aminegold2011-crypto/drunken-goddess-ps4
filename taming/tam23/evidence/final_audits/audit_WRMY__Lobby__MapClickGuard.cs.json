@@ -1,0 +1,74 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\WRMY\\Lobby\\MapClickGuard.cs",
+ "rel": "WRMY/Lobby/MapClickGuard.cs",
+ "reference": "C:\\taming\\ilspy_all\\WRMY.Lobby\\MapClickGuard.cs",
+ "reference_exists": true,
+ "members": {
+  "types": {
+   "ref_count": 1,
+   "cand_count": 1,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  },
+  "methods": {
+   "ref_count": 4,
+   "cand_count": 4,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  },
+  "properties": {
+   "ref_count": 0,
+   "cand_count": 0,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  },
+  "fields": {
+   "ref_count": 3,
+   "cand_count": 3,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  }
+ },
+ "suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 0,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 1,
+  "return false;": 1,
+  "return true;": 0,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 0,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 7,
+  "IL_comment": 0,
+  "NoteDecompilerIssue": 0,
+  "Method not found @": 0
+ },
+ "ref_suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 0,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 1,
+  "return false;": 0,
+  "return true;": 0,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 0,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 0,
+  "IL_comment": 23,
+  "NoteDecompilerIssue": 13,
+  "Method not found @": 8
+ },
+ "il": {
+  "il_path": "C:\\dgps4-a56\\work\\tam23\\il_cache_audit\\WRMY.Lobby.MapClickGuard.il",
+  "lines": 849,
+  "notes": 15,
+  "notimplemented": 0,
+  "methods": 6,
+  "method_decl_count": 6
+ }
+}

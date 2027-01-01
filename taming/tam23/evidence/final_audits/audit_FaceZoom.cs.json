@@ -1,0 +1,98 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\FaceZoom.cs",
+ "rel": "FaceZoom.cs",
+ "reference": "C:\\taming\\ilspy_all\\FaceZoom.cs",
+ "reference_exists": true,
+ "members": {
+  "types": {
+   "ref_count": 4,
+   "cand_count": 4,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  },
+  "methods": {
+   "ref_count": 11,
+   "cand_count": 13,
+   "missing_in_override": {
+    "FaceZoom": {
+     "ref": 1,
+     "cand": 0
+    }
+   },
+   "extra_in_override": {
+    "MoveNext": {
+     "ref": 2,
+     "cand": 4
+    },
+    "StopCoroutine": {
+     "ref": 0,
+     "cand": 1
+    }
+   }
+  },
+  "properties": {
+   "ref_count": 0,
+   "cand_count": 1,
+   "missing_in_override": {},
+   "extra_in_override": {
+    "Instance": {
+     "ref": 0,
+     "cand": 1
+    }
+   }
+  },
+  "fields": {
+   "ref_count": 26,
+   "cand_count": 25,
+   "missing_in_override": {
+    "Instance__BackingField": {
+     "ref": 1,
+     "cand": 0
+    }
+   },
+   "extra_in_override": {}
+  }
+ },
+ "suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 2,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 1,
+  "return false;": 4,
+  "return true;": 2,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 2,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 6,
+  "IL_comment": 0,
+  "NoteDecompilerIssue": 0,
+  "Method not found @": 0
+ },
+ "ref_suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 4,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 1,
+  "return false;": 3,
+  "return true;": 2,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 4,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 0,
+  "IL_comment": 51,
+  "NoteDecompilerIssue": 13,
+  "Method not found @": 4
+ },
+ "il": {
+  "il_path": "C:\\dgps4-a56\\work\\tam23\\il_cache_audit\\FaceZoom.il",
+  "lines": 1607,
+  "notes": 19,
+  "notimplemented": 0,
+  "methods": 22,
+  "method_decl_count": 22
+ }
+}

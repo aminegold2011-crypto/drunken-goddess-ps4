@@ -1,0 +1,39 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\FaceZoom.cs",
+ "rel": "FaceZoom.cs",
+ "string_literals_cand": 5,
+ "strings_in_cand_not_in_ilspy_ref": [],
+ "strings_in_cand_not_in_IL": [
+  "Normal position / scale (filled automatically; used by Restore Rest and Save Current As Zoom)",
+  "Pose name: 1, 2-1, 2-2, 3",
+  "Position / scale while zoomed on her face",
+  "Seconds to zoom back out",
+  "Seconds to zoom in"
+ ],
+ "strings_in_ref_dropped_by_cand": [
+  "Method not found @18032C750",
+  "Unmanaged memory load: [v205 @ rax_v12+18]",
+  "Unmanaged memory load: [v30 @ rdi_v1 (UnityEngine.MonoBehaviour)+2C]",
+  "Unmanaged memory load: [v30 @ rdi_v1 (UnityEngine.MonoBehaviour)+30]",
+  "Unmanaged memory load: [v30 @ rdi_v1 (UnityEngine.MonoBehaviour)+50]",
+  "Unmanaged memory load: [v78 @ rbx_v6+18]"
+ ],
+ "artifact_counts_ref": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 2,
+  "default_literal": 6,
+  "uninitialized_default": 6
+ },
+ "artifact_counts_cand": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 0,
+  "default_literal": 0,
+  "uninitialized_default": 0
+ },
+ "notes_ref": 13,
+ "notes_cand": 0,
+ "il_notes": 19,
+ "hypothesis_tags": 6
+}

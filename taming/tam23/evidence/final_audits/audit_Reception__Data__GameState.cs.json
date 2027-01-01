@@ -1,0 +1,79 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\Reception\\Data\\GameState.cs",
+ "rel": "Reception/Data/GameState.cs",
+ "reference": "C:\\taming\\ilspy_all\\Reception.Data\\GameState.cs",
+ "reference_exists": true,
+ "members": {
+  "types": {
+   "ref_count": 1,
+   "cand_count": 1,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  },
+  "methods": {
+   "ref_count": 19,
+   "cand_count": 20,
+   "missing_in_override": {},
+   "extra_in_override": {
+    "CheckArousalThreshold": {
+     "ref": 1,
+     "cand": 2
+    }
+   }
+  },
+  "properties": {
+   "ref_count": 0,
+   "cand_count": 0,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  },
+  "fields": {
+   "ref_count": 80,
+   "cand_count": 80,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  }
+ },
+ "suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 0,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 2,
+  "return false;": 2,
+  "return true;": 4,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 0,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 4,
+  "IL_comment": 0,
+  "NoteDecompilerIssue": 0,
+  "Method not found @": 0
+ },
+ "ref_suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 0,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 1,
+  "return false;": 2,
+  "return true;": 4,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 0,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 0,
+  "IL_comment": 41,
+  "NoteDecompilerIssue": 10,
+  "Method not found @": 4
+ },
+ "il": {
+  "il_path": "C:\\dgps4-a56\\work\\tam23\\il_cache_audit\\Reception.Data.GameState.il",
+  "lines": 2163,
+  "notes": 10,
+  "notimplemented": 0,
+  "methods": 23,
+  "method_decl_count": 23
+ }
+}

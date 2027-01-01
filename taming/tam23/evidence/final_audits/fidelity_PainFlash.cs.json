@@ -1,0 +1,40 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\PainFlash.cs",
+ "rel": "PainFlash.cs",
+ "string_literals_cand": 9,
+ "strings_in_cand_not_in_ilspy_ref": [
+  "Unmanaged memory load ... Behaviour+40/+48"
+ ],
+ "strings_in_cand_not_in_IL": [
+  "Glow width from the frame edge inwards (canvas pixels)",
+  "Seconds to light up / to fade away",
+  "Unmanaged memory load ... Behaviour+40/+48"
+ ],
+ "strings_in_ref_dropped_by_cand": [
+  "Method not found @18032C750",
+  "Method not found @1803EDE40",
+  "Unmanaged memory load: [v105 @ rdi_v2 (UnityEngine.Behaviour)+20]",
+  "Unmanaged memory load: [v105 @ rdi_v2 (UnityEngine.Behaviour)+40]",
+  "Unmanaged memory load: [v105 @ rdi_v2 (UnityEngine.Behaviour)+48]",
+  "Unmanaged memory load: [v647 @ rdx_v50 (Il2CppClass<System.Type[]>)+40]",
+  "Unmanaged memory load: [v695 @ rdx_v48 (Il2CppClass<System.Type[]>)+40]"
+ ],
+ "artifact_counts_ref": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 3,
+  "default_literal": 6,
+  "uninitialized_default": 6
+ },
+ "artifact_counts_cand": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 0,
+  "default_literal": 0,
+  "uninitialized_default": 0
+ },
+ "notes_ref": 13,
+ "notes_cand": 0,
+ "il_notes": 17,
+ "hypothesis_tags": 9
+}

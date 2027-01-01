@@ -1,0 +1,58 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\Hstatus1Manager.cs",
+ "rel": "Hstatus1Manager.cs",
+ "string_literals_cand": 31,
+ "strings_in_cand_not_in_ilspy_ref": [
+  "hstatus1.label.anal_creampie_count",
+  "hstatus1.label.anal_sex_count",
+  "hstatus1.label.creampie_count",
+  "hstatus1.label.cum_swallowing_count",
+  "hstatus1.label.first_experience",
+  "hstatus1.label.last_masturbation",
+  "hstatus1.label.libido",
+  "hstatus1.label.masturbation_count",
+  "hstatus1.label.oral_cum_count",
+  "hstatus1.label.oral_sex_count",
+  "hstatus1.label.orgasm_count",
+  "hstatus1.label.sex_count",
+  "hstatus1.label.thoughts_on_sex",
+  "status.times"
+ ],
+ "strings_in_cand_not_in_IL": [
+  "BG Image, X Button, Arin Position",
+  "Per-Language Objects",
+  "Row Layout"
+ ],
+ "strings_in_ref_dropped_by_cand": [
+  ".\\GameAssemblies\\Assembly-CSharp.dll",
+  "Unknown call target operand: \\\"il2cpp_value_box\\\"",
+  "Unmanaged memory load: [1829A6847]",
+  "Unmanaged memory load: [1829A6848]",
+  "Unmanaged memory load: [1829A6849]",
+  "Unmanaged memory load: [1829A684A]",
+  "Unmanaged memory load: [1829A684B]",
+  "Unmanaged memory load: [1829A684C]",
+  "Unmanaged memory load: [v52 @ rdi_v8+20+lang @ rdx (System.Int32)*8]",
+  "Unmanaged memory load: [v52 @ rdi_v8+30]",
+  "Unmanaged memory load: [v54 @ rdi_v10+20+lang @ rdx (System.Int32)*8]",
+  "Unmanaged memory load: [v54 @ rdi_v10+30]"
+ ],
+ "artifact_counts_ref": {
+  "lost_switch_const": 0,
+  "uninit_guard": 9,
+  "throw_nre_artifact": 1,
+  "default_literal": 2,
+  "uninitialized_default": 2
+ },
+ "artifact_counts_cand": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 0,
+  "default_literal": 1,
+  "uninitialized_default": 1
+ },
+ "notes_ref": 17,
+ "notes_cand": 0,
+ "il_notes": 67,
+ "hypothesis_tags": 4
+}

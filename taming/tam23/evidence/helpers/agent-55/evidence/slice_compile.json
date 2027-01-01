@@ -1,0 +1,154 @@
+{
+ "schema": "tam23-slice-verify/1",
+ "label": "gsm_v1",
+ "override_root": "C:\\dgps4-a55\\work\\tam23\\candidates",
+ "applied_files": [
+  "Reception/Controllers/DanaExpressionRotator.cs",
+  "Reception/Controllers/GameStateManager.cs",
+  "SaveSlot.cs"
+ ],
+ "skipped_extra_files": [],
+ "baseline_applied_counts": {
+  "baseline_src_copy": 388
+ },
+ "before": {
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 275,
+  "markers_total": 23496,
+  "hard_markers_total": 0
+ },
+ "after": {
+  "errors": 12773,
+  "files_with_errors": 108,
+  "files_zero_error": 280,
+  "files_zero_error_zero_markers": 278,
+  "markers_total": 23338,
+  "hard_markers_total": 0
+ },
+ "total_delta": {
+  "errors": -76,
+  "markers": -158
+ },
+ "targets": {
+  "Reception/Controllers/DanaExpressionRotator.cs": {
+   "sha256_override": "e02075d19392161f514d830224da030fe70136f60a4ae2196ade355ebbf64941",
+   "sha256_baseline": "4792c0e5e20326dfc90ac6558135163d4cd246b5e1af67bbd089c59298ec4ba3",
+   "bytes": 4885,
+   "lines": 128,
+   "before_errors": 28,
+   "after_errors": 0,
+   "delta_errors": -28,
+   "before_markers": 55,
+   "after_markers": 0,
+   "delta_markers": -55,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk": true,
+   "text_scan": {
+    "sha256": "e02075d19392161f514d830224da030fe70136f60a4ae2196ade355ebbf64941",
+    "bytes": 4885,
+    "lines": 128,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "hard_markers": 0,
+    "suspicious": {
+     "TODO": 0,
+     "FIXME": 0,
+     "NotImplementedException": 0,
+     "NotSupportedException": 0,
+     "throw new Exception": 0,
+     "HACK": 0,
+     "placeholder_word": 0
+    },
+    "hypothesis_tags": 4,
+    "active_markers": 0
+   }
+  },
+  "Reception/Controllers/GameStateManager.cs": {
+   "sha256_override": "aae370b1c7f9bdf8a4a2420d13f39313c3c2df0f1112d4d8f01c90d977328d8c",
+   "sha256_baseline": "0dd24af70c86b9290fa7696efb94398da233624925878d1c8d5385ea2d3fb456",
+   "bytes": 21239,
+   "lines": 635,
+   "before_errors": 24,
+   "after_errors": 0,
+   "delta_errors": -24,
+   "before_markers": 56,
+   "after_markers": 0,
+   "delta_markers": -56,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk": true,
+   "text_scan": {
+    "sha256": "aae370b1c7f9bdf8a4a2420d13f39313c3c2df0f1112d4d8f01c90d977328d8c",
+    "bytes": 21239,
+    "lines": 635,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "hard_markers": 0,
+    "suspicious": {
+     "TODO": 0,
+     "FIXME": 0,
+     "NotImplementedException": 0,
+     "NotSupportedException": 0,
+     "throw new Exception": 0,
+     "HACK": 0,
+     "placeholder_word": 0
+    },
+    "hypothesis_tags": 14,
+    "active_markers": 0
+   }
+  },
+  "SaveSlot.cs": {
+   "sha256_override": "0ae93fb97045fb5e3932040a7a51d132c166c6ecf572ea50a766222bf3450d7b",
+   "sha256_baseline": "ae6ca03b487f13a71b343b551af0be4224901af80664aadb2c7722f8f7ca63b2",
+   "bytes": 14066,
+   "lines": 422,
+   "before_errors": 24,
+   "after_errors": 0,
+   "delta_errors": -24,
+   "before_markers": 47,
+   "after_markers": 0,
+   "delta_markers": -47,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk": true,
+   "text_scan": {
+    "sha256": "0ae93fb97045fb5e3932040a7a51d132c166c6ecf572ea50a766222bf3450d7b",
+    "bytes": 14066,
+    "lines": 422,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "hard_markers": 0,
+    "suspicious": {
+     "TODO": 0,
+     "FIXME": 0,
+     "NotImplementedException": 0,
+     "NotSupportedException": 2,
+     "throw new Exception": 0,
+     "HACK": 0,
+     "placeholder_word": 0
+    },
+    "hypothesis_tags": 15,
+    "active_markers": 0
+   }
+  }
+ },
+ "non_target_changes": [],
+ "non_target_marker_changes": [],
+ "regressions": [],
+ "marker_regressions": [],
+ "hard_regressions": [],
+ "conservation": {
+  "target_delta_errors": -76,
+  "non_target_delta_errors": 0,
+  "total_delta_errors": -76,
+  "conserved": true
+ },
+ "all_targets_clean": true,
+ "zero_regressions": true
+}

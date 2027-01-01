@@ -1,0 +1,78 @@
+{
+ "schema": "tam23-annotations/1",
+ "note": "Owner a56 post-helper audit annotation pass. Comments-only edits add HYPOTHESIS tags for uninit-read lifted-IL locals documented by a53 evidence/round2/uninit_read_locals_all29.json; SaveSlot.cs additionally widens two members private->internal so SaveLoadPanel.cs compiles (visibility-only, no logic change). All 33 overrides were recompiled and re-verified after these edits (final_overrides_verify.json).",
+ "comment_only_files": {
+  "BubbleLine.cs": {
+   "methods": [
+    "Build(int,int)",
+    "Build(int,int,int,string)"
+   ],
+   "uninit_methods": 2,
+   "uninit_locals": 4
+  },
+  "CharacterInteractionMenu.cs": {
+   "methods": [
+    "Update",
+    "IsPointerOver",
+    "OpenArinMenu",
+    "BuildMenu",
+    "BuildArinOptions",
+    "BuildDanaOptions",
+    "OnSecretCode_Dana(lambda)",
+    "ShowReceptionTimeChoice"
+   ],
+   "uninit_methods": 8,
+   "uninit_locals": 20
+  },
+  "CustomerManager.cs": {
+   "methods": [
+    "SpawnCustomers",
+    "CreateArinInSlot",
+    "CreateCustomerInSlot"
+   ],
+   "uninit_methods": 3,
+   "uninit_locals": 3
+  },
+  "FaceZoom.cs": {
+   "methods": [
+    "_003CMove_003Ed__16::MoveNext",
+    "_003CZoomOut_003Ed__15::MoveNext",
+    "ZoomIn",
+    "Move"
+   ],
+   "uninit_methods": 4,
+   "uninit_locals": 8
+  },
+  "MassageRejection.cs": {
+   "methods": [
+    "GetAwakeIndex",
+    "GetAwakeActions",
+    "IsJump",
+    "PrevLevel",
+    "Refusal",
+    "GetRejectionIndex"
+   ],
+   "uninit_methods": 6,
+   "uninit_locals": 18
+  },
+  "Reception/Controllers/DanaAssShakeVisual.cs": {
+   "methods": [
+    "AlternateLoop(MoveNext)",
+    "SetSpriteAlpha",
+    "ClearShakeAttachments"
+   ],
+   "uninit_methods": 3,
+   "uninit_locals": 5
+  }
+ },
+ "visibility_change_file": {
+  "SaveSlot.cs": {
+   "changed": [
+    "private bool selected -> internal bool selected",
+    "private void UpdateLook() -> internal void UpdateLook()"
+   ],
+   "reason": "SaveLoadPanel.cs lines 168-169 call saveSlot.selected / saveSlot.UpdateLook(); recovered SaveLoadPanel IL inlines that private access. HYPOTHESIS comment added at header and members."
+  }
+ },
+ "source": "taming/tam23/evidence/helpers/agent-53/evidence/round2/uninit_read_locals_all29.json"
+}

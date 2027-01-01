@@ -1,0 +1,59 @@
+{
+ "override": "Reception.Controllers/GameStateManager.cs",
+ "reference": "C:\\taming\\ilspy_all\\Reception.Controllers\\GameStateManager.cs",
+ "reference_exists": true,
+ "il_evidence": "out\\GameStateManager.il",
+ "string_literals_cand": 19,
+ "strings_in_cand_not_in_ilspy_ref": [
+  "(workRateHalved ? 1 : 0) <\n//     (false ? 1 : 0)",
+  "ObdLv: {State.obedienceLevel}",
+  "Unknown call target operand: il2cpp_value_box",
+  "[GameState] Initialized. Time: {State.totalTimeSeconds:F0}s, ",
+  "[TurnEffect] Outfit exposure arousal +{0} ({1}\u2192{2})",
+  "[TurnEffect] Outfit exposure arousal +{turnEffect.arousalPerTurn} ({arousalBefore}\u2192{State.arousal})",
+  "[WorkFocus] +{0} ({1}\u2192{2})",
+  "[WorkFocus] +{State.workProgress - previousProgress} ({previousProgress}\u2192{State.workProgress})",
+  "{1}->{2}"
+ ],
+ "strings_in_cand_not_in_IL": [
+  "(workRateHalved ? 1 : 0) <\n//     (false ? 1 : 0)",
+  "Expected F4, but got I4",
+  "Expected I4, but got I8",
+  "Expected Obj, but got I4",
+  "ObdLv: {State.obedienceLevel}",
+  "Unknown call target operand: il2cpp_value_box",
+  "[GameState] Initialized. Time: {State.totalTimeSeconds:F0}s, ",
+  "[TurnEffect] Outfit exposure arousal +{0} ({1}\u2192{2})",
+  "[TurnEffect] Outfit exposure arousal +{turnEffect.arousalPerTurn} ({arousalBefore}\u2192{State.arousal})",
+  "[WorkFocus] +{0} ({1}\u2192{2})",
+  "[WorkFocus] +{State.workProgress - previousProgress} ({previousProgress}\u2192{State.workProgress})",
+  "{1}->{2}"
+ ],
+ "strings_in_ref_dropped_by_cand": [
+  "ObdLv: {arg2}",
+  "Unknown call target operand: \\\"il2cpp_value_box\\\"",
+  "Unmanaged memory load: [1829A6AED]",
+  "Unmanaged memory load: [v1034 @ rax_v61 (System.Collections.Generic.List`1<System.Int32>)+18]",
+  "[GameState] Initialized. Time: {arg:F0}s, ",
+  "[TurnEffect] Outfit exposure arousal +{arg} ({arg2}\u2192{arg3})",
+  "[WorkFocus] +{arg} ({arg2}\u2192{arg3})"
+ ],
+ "artifact_counts_ref": {
+  "lost_switch_const": 0,
+  "uninit_guard": 2,
+  "throw_nre_artifact": 3,
+  "default_literal": 15,
+  "uninitialized_default": 15
+ },
+ "artifact_counts_cand": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 0,
+  "default_literal": 0,
+  "uninitialized_default": 0
+ },
+ "notes_ref": 15,
+ "notes_cand": 0,
+ "il_notes": 26,
+ "hypothesis_tags": 14
+}

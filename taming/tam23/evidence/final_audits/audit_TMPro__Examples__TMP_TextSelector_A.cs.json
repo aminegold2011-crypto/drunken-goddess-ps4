@@ -1,0 +1,74 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\TMPro\\Examples\\TMP_TextSelector_A.cs",
+ "rel": "TMPro/Examples/TMP_TextSelector_A.cs",
+ "reference": "C:\\taming\\ilspy_all\\TMPro.Examples\\TMP_TextSelector_A.cs",
+ "reference_exists": true,
+ "members": {
+  "types": {
+   "ref_count": 1,
+   "cand_count": 1,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  },
+  "methods": {
+   "ref_count": 5,
+   "cand_count": 5,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  },
+  "properties": {
+   "ref_count": 0,
+   "cand_count": 0,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  },
+  "fields": {
+   "ref_count": 6,
+   "cand_count": 6,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  }
+ },
+ "suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 0,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 0,
+  "return false;": 0,
+  "return true;": 0,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 3,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 1,
+  "IL_comment": 0,
+  "NoteDecompilerIssue": 0,
+  "Method not found @": 0
+ },
+ "ref_suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 0,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 0,
+  "return false;": 0,
+  "return true;": 0,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 0,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 0,
+  "IL_comment": 82,
+  "NoteDecompilerIssue": 37,
+  "Method not found @": 0
+ },
+ "il": {
+  "il_path": "C:\\dgps4-a56\\work\\tam23\\il_cache_audit\\TMPro.Examples.TMP_TextSelector_A.il",
+  "lines": 1065,
+  "notes": 37,
+  "notimplemented": 0,
+  "methods": 5,
+  "method_decl_count": 5
+ }
+}

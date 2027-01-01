@@ -1,0 +1,89 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\BraPeekSlider.cs",
+ "rel": "BraPeekSlider.cs",
+ "reference": "C:\\taming\\ilspy_all\\BraPeekSlider.cs",
+ "reference_exists": true,
+ "members": {
+  "types": {
+   "ref_count": 3,
+   "cand_count": 3,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  },
+  "methods": {
+   "ref_count": 19,
+   "cand_count": 20,
+   "missing_in_override": {},
+   "extra_in_override": {
+    "MoveNext": {
+     "ref": 1,
+     "cand": 2
+    }
+   }
+  },
+  "properties": {
+   "ref_count": 0,
+   "cand_count": 1,
+   "missing_in_override": {},
+   "extra_in_override": {
+    "StirAgitated": {
+     "ref": 0,
+     "cand": 1
+    }
+   }
+  },
+  "fields": {
+   "ref_count": 35,
+   "cand_count": 34,
+   "missing_in_override": {
+    "StirAgitated__BackingField": {
+     "ref": 1,
+     "cand": 0
+    }
+   },
+   "extra_in_override": {}
+  }
+ },
+ "suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 1,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 0,
+  "return false;": 7,
+  "return true;": 1,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 1,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 10,
+  "IL_comment": 0,
+  "NoteDecompilerIssue": 0,
+  "Method not found @": 0
+ },
+ "ref_suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 2,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 0,
+  "return false;": 1,
+  "return true;": 1,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 3,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 0,
+  "IL_comment": 38,
+  "NoteDecompilerIssue": 20,
+  "Method not found @": 9
+ },
+ "il": {
+  "il_path": "C:\\dgps4-a56\\work\\tam23\\il_cache_audit\\BraPeekSlider.il",
+  "lines": 3150,
+  "notes": 28,
+  "notimplemented": 0,
+  "methods": 23,
+  "method_decl_count": 23
+ }
+}

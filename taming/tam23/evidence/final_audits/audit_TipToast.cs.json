@@ -1,0 +1,134 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\TipToast.cs",
+ "rel": "TipToast.cs",
+ "reference": "C:\\taming\\ilspy_all\\TipToast.cs",
+ "reference_exists": true,
+ "members": {
+  "types": {
+   "ref_count": 3,
+   "cand_count": 1,
+   "missing_in_override": {
+    "_003CShowRoutine_003Ed__15": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003CWaitThenShow_003Ed__14": {
+     "ref": 1,
+     "cand": 0
+    }
+   },
+   "extra_in_override": {}
+  },
+  "methods": {
+   "ref_count": 10,
+   "cand_count": 9,
+   "missing_in_override": {
+    "_003CShowRoutine_003Ed__15": {
+     "ref": 1,
+     "cand": 0
+    },
+    "MoveNext": {
+     "ref": 2,
+     "cand": 0
+    },
+    "_003CWaitThenShow_003Ed__14": {
+     "ref": 1,
+     "cand": 0
+    }
+   },
+   "extra_in_override": {
+    "ShowText": {
+     "ref": 2,
+     "cand": 3
+    },
+    "StopCoroutine": {
+     "ref": 0,
+     "cand": 2
+    }
+   }
+  },
+  "properties": {
+   "ref_count": 0,
+   "cand_count": 0,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  },
+  "fields": {
+   "ref_count": 17,
+   "cand_count": 7,
+   "missing_in_override": {
+    "_003C_003E1__state": {
+     "ref": 2,
+     "cand": 0
+    },
+    "_003C_003E2__current": {
+     "ref": 2,
+     "cand": 0
+    },
+    "_003C_003E4__this": {
+     "ref": 2,
+     "cand": 0
+    },
+    "_003Cstart_003E5__2": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003Ct_003E5__3": {
+     "ref": 1,
+     "cand": 0
+    },
+    "ready": {
+     "ref": 1,
+     "cand": 0
+    },
+    "message": {
+     "ref": 1,
+     "cand": 0
+    }
+   },
+   "extra_in_override": {}
+  }
+ },
+ "suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 1,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 4,
+  "return false;": 1,
+  "return true;": 0,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 0,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 3,
+  "IL_comment": 0,
+  "NoteDecompilerIssue": 0,
+  "Method not found @": 0
+ },
+ "ref_suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 4,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 0,
+  "return false;": 2,
+  "return true;": 3,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 2,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 0,
+  "IL_comment": 25,
+  "NoteDecompilerIssue": 25,
+  "Method not found @": 4
+ },
+ "il": {
+  "il_path": "C:\\dgps4-a56\\work\\tam23\\il_cache_audit\\TipToast.il",
+  "lines": 1575,
+  "notes": 29,
+  "notimplemented": 0,
+  "methods": 20,
+  "method_decl_count": 20
+ }
+}

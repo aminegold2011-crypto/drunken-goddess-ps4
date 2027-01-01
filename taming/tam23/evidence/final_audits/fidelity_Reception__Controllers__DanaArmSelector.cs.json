@@ -1,0 +1,47 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\Reception\\Controllers\\DanaArmSelector.cs",
+ "rel": "Reception/Controllers/DanaArmSelector.cs",
+ "string_literals_cand": 44,
+ "strings_in_cand_not_in_ilspy_ref": [],
+ "strings_in_cand_not_in_IL": [],
+ "strings_in_ref_dropped_by_cand": [
+  "Indirect jump: v49 @ rcx_v3 (should have been resolved before IL gen)",
+  "Indirect jump: v79 @ rax_v14 (should have been resolved before IL gen)",
+  "Indirect jump: v81 @ rax_v7 (should have been resolved before IL gen)",
+  "Unmanaged memory load: [1829A6A89]",
+  "Unmanaged memory load: [1829A6A8A]",
+  "Unmanaged memory load: [1829A6A8B]",
+  "Unmanaged memory load: [1829A6A8C]",
+  "Unmanaged memory load: [1829A6A8D]",
+  "Unmanaged memory load: [1829A6A8E]",
+  "Unmanaged memory load: [1829A6A8F]",
+  "Unmanaged memory load: [1829A6A90]",
+  "Unmanaged memory load: [1829A6A91]",
+  "Unmanaged memory load: [1829A6A92]",
+  "Unmanaged memory load: [1829A6A93]",
+  "Unmanaged memory load: [1829A6A94]",
+  "Unmanaged memory load: [1829A6A95]",
+  "Unmanaged memory load: [1829A6A96]",
+  "Unmanaged memory load: [v47 @ rdx_v1+468084+pose @ rcx (Reception.Data.DanaPose)*4]",
+  "Unmanaged memory load: [v83 @ rcx_v10+467A60+v21 @ rsi_v1 (Reception.Data.DanaPose)*4]",
+  "Unmanaged memory load: [v85 @ rcx_v4+467A7C+v21 @ rsi_v1 (Reception.Data.DanaPose)*4]"
+ ],
+ "artifact_counts_ref": {
+  "lost_switch_const": 6,
+  "uninit_guard": 20,
+  "throw_nre_artifact": 11,
+  "default_literal": 0,
+  "uninitialized_default": 0
+ },
+ "artifact_counts_cand": {
+  "lost_switch_const": 6,
+  "uninit_guard": 20,
+  "throw_nre_artifact": 11,
+  "default_literal": 0,
+  "uninitialized_default": 0
+ },
+ "notes_ref": 26,
+ "notes_cand": 0,
+ "il_notes": 26,
+ "hypothesis_tags": 0
+}

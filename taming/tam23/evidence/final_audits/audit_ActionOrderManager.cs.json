@@ -1,0 +1,118 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\ActionOrderManager.cs",
+ "rel": "ActionOrderManager.cs",
+ "reference": "C:\\taming\\ilspy_all\\ActionOrderManager.cs",
+ "reference_exists": true,
+ "members": {
+  "types": {
+   "ref_count": 10,
+   "cand_count": 10,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  },
+  "methods": {
+   "ref_count": 88,
+   "cand_count": 91,
+   "missing_in_override": {},
+   "extra_in_override": {
+    "StartCoroutine": {
+     "ref": 0,
+     "cand": 2
+    },
+    "StopCoroutine": {
+     "ref": 0,
+     "cand": 1
+    }
+   }
+  },
+  "properties": {
+   "ref_count": 2,
+   "cand_count": 6,
+   "missing_in_override": {},
+   "extra_in_override": {
+    "Instance": {
+     "ref": 0,
+     "cand": 1
+    },
+    "IsConfirming": {
+     "ref": 0,
+     "cand": 1
+    },
+    "SelectedCount": {
+     "ref": 0,
+     "cand": 1
+    },
+    "IsFull": {
+     "ref": 0,
+     "cand": 1
+    }
+   }
+  },
+  "fields": {
+   "ref_count": 78,
+   "cand_count": 78,
+   "missing_in_override": {
+    "Instance__BackingField": {
+     "ref": 1,
+     "cand": 0
+    },
+    "IsConfirming__BackingField": {
+     "ref": 1,
+     "cand": 0
+    }
+   },
+   "extra_in_override": {
+    "SelectedCount": {
+     "ref": 0,
+     "cand": 1
+    },
+    "IsFull": {
+     "ref": 0,
+     "cand": 1
+    }
+   }
+  }
+ },
+ "suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 6,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 5,
+  "return false;": 35,
+  "return true;": 14,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 6,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 14,
+  "IL_comment": 0,
+  "NoteDecompilerIssue": 0,
+  "Method not found @": 0
+ },
+ "ref_suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 12,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 3,
+  "return false;": 9,
+  "return true;": 11,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 12,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 0,
+  "IL_comment": 318,
+  "NoteDecompilerIssue": 95,
+  "Method not found @": 45
+ },
+ "il": {
+  "il_path": "C:\\dgps4-a56\\work\\tam23\\il_cache_audit\\ActionOrderManager.il",
+  "lines": 13396,
+  "notes": 121,
+  "notimplemented": 0,
+  "methods": 104,
+  "method_decl_count": 104
+ }
+}

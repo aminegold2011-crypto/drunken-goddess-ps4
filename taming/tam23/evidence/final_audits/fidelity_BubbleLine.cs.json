@@ -1,0 +1,43 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\BubbleLine.cs",
+ "rel": "BubbleLine.cs",
+ "string_literals_cand": 12,
+ "strings_in_cand_not_in_ilspy_ref": [],
+ "strings_in_cand_not_in_IL": [],
+ "strings_in_ref_dropped_by_cand": [
+  "Indirect jump: v440 @ rax_v37 (should have been resolved before IL gen)",
+  "Method not found @1803EDE40",
+  "Method not found @1803F2F90",
+  "Method not found @180433350",
+  "Unmanaged memory load: [v27 @ rax_v2 (System.Collections.Generic.List`1<System.Char>)+18]",
+  "Unmanaged memory load: [v27 @ rax_v2 (System.Collections.Generic.List`1<System.Int32>)+18]",
+  "Unmanaged memory load: [v29 @ rax_v2 (System.Collections.Generic.List`1<System.Int32>)+18]",
+  "Unmanaged memory load: [v329 @ rdx_v47 (System.Collections.Generic.List`1<System.Char>)+18]",
+  "Unmanaged memory load: [v331 @ rdx_v34 (System.Collections.Generic.List`1<System.Char>)+18]",
+  "Unmanaged memory load: [v332 @ rdx_v37 (System.Collections.Generic.List`1<BubbleLine+Style>)+18]",
+  "Unmanaged memory load: [v335 @ rdx_v22 (System.Collections.Generic.List`1<System.Char>)+18]",
+  "Unmanaged memory load: [v344 @ rax_v37 (System.Collections.Generic.List`1<System.Char>)+18]",
+  "Unmanaged memory load: [v40 @ rax_v2 (System.Collections.Generic.List`1<System.Char>)+18]",
+  "Unmanaged memory load: [v605 @ rdx_v30 (Il2CppClass<System.Text.StringBuilder>)+168]",
+  "Unmanaged memory load: [v605 @ rdx_v30 (Il2CppClass<System.Text.StringBuilder>)+170]",
+  "Unmanaged memory load: [v97 @ rax_v3 (System.Collections.Generic.List`1<BubbleLine+Style>)+18]"
+ ],
+ "artifact_counts_ref": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 7,
+  "default_literal": 5,
+  "uninitialized_default": 5
+ },
+ "artifact_counts_cand": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 0,
+  "default_literal": 0,
+  "uninitialized_default": 0
+ },
+ "notes_ref": 18,
+ "notes_cand": 0,
+ "il_notes": 19,
+ "hypothesis_tags": 4
+}

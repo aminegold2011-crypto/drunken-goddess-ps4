@@ -1,0 +1,79 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\TMPro\\Examples\\Benchmark01_UGUI.cs",
+ "rel": "TMPro/Examples/Benchmark01_UGUI.cs",
+ "reference": "C:\\taming\\ilspy_all\\TMPro.Examples\\Benchmark01_UGUI.cs",
+ "reference_exists": true,
+ "members": {
+  "types": {
+   "ref_count": 2,
+   "cand_count": 2,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  },
+  "methods": {
+   "ref_count": 3,
+   "cand_count": 4,
+   "missing_in_override": {},
+   "extra_in_override": {
+    "MoveNext": {
+     "ref": 1,
+     "cand": 2
+    }
+   }
+  },
+  "properties": {
+   "ref_count": 0,
+   "cand_count": 0,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  },
+  "fields": {
+   "ref_count": 14,
+   "cand_count": 14,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  }
+ },
+ "suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 1,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 0,
+  "return false;": 1,
+  "return true;": 2,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 1,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 2,
+  "IL_comment": 0,
+  "NoteDecompilerIssue": 0,
+  "Method not found @": 0
+ },
+ "ref_suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 2,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 0,
+  "return false;": 1,
+  "return true;": 1,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 1,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 0,
+  "IL_comment": 22,
+  "NoteDecompilerIssue": 48,
+  "Method not found @": 2
+ },
+ "il": {
+  "il_path": "C:\\dgps4-a56\\work\\tam23\\il_cache_audit\\TMPro.Examples.Benchmark01_UGUI.il",
+  "lines": 937,
+  "notes": 50,
+  "notimplemented": 0,
+  "methods": 8,
+  "method_decl_count": 8
+ }
+}

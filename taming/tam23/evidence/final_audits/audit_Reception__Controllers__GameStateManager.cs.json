@@ -1,0 +1,92 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\Reception\\Controllers\\GameStateManager.cs",
+ "rel": "Reception/Controllers/GameStateManager.cs",
+ "reference": "C:\\taming\\ilspy_all\\Reception.Controllers\\GameStateManager.cs",
+ "reference_exists": true,
+ "members": {
+  "types": {
+   "ref_count": 2,
+   "cand_count": 2,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  },
+  "methods": {
+   "ref_count": 20,
+   "cand_count": 20,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  },
+  "properties": {
+   "ref_count": 0,
+   "cand_count": 2,
+   "missing_in_override": {},
+   "extra_in_override": {
+    "Instance": {
+     "ref": 0,
+     "cand": 1
+    },
+    "State": {
+     "ref": 0,
+     "cand": 1
+    }
+   }
+  },
+  "fields": {
+   "ref_count": 6,
+   "cand_count": 4,
+   "missing_in_override": {
+    "Instance__BackingField": {
+     "ref": 1,
+     "cand": 0
+    },
+    "State__BackingField": {
+     "ref": 1,
+     "cand": 0
+    }
+   },
+   "extra_in_override": {}
+  }
+ },
+ "suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 0,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 0,
+  "return false;": 1,
+  "return true;": 1,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 0,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 14,
+  "IL_comment": 0,
+  "NoteDecompilerIssue": 0,
+  "Method not found @": 0
+ },
+ "ref_suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 0,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 0,
+  "return false;": 1,
+  "return true;": 1,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 0,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 0,
+  "IL_comment": 41,
+  "NoteDecompilerIssue": 15,
+  "Method not found @": 0
+ },
+ "il": {
+  "il_path": "C:\\dgps4-a56\\work\\tam23\\il_cache_audit\\Reception.Controllers.GameStateManager.il",
+  "lines": 4298,
+  "notes": 26,
+  "notimplemented": 0,
+  "methods": 25,
+  "method_decl_count": 25
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\SaveSlot.cs",
+ "rel": "SaveSlot.cs",
+ "reference": "C:\\taming\\ilspy_all\\SaveSlot.cs",
+ "reference_exists": true,
+ "members": {
+  "types": {
+   "ref_count": 3,
+   "cand_count": 3,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  },
+  "methods": {
+   "ref_count": 18,
+   "cand_count": 20,
+   "missing_in_override": {},
+   "extra_in_override": {
+    "MoveNext": {
+     "ref": 1,
+     "cand": 2
+    },
+    "StartCoroutine": {
+     "ref": 0,
+     "cand": 1
+    }
+   }
+  },
+  "properties": {
+   "ref_count": 0,
+   "cand_count": 3,
+   "missing_in_override": {},
+   "extra_in_override": {
+    "HasData": {
+     "ref": 0,
+     "cand": 1
+    },
+    "IsShaking": {
+     "ref": 0,
+     "cand": 1
+    },
+    "Available": {
+     "ref": 0,
+     "cand": 1
+    }
+   }
+  },
+  "fields": {
+   "ref_count": 29,
+   "cand_count": 26,
+   "missing_in_override": {
+    "HasData__BackingField": {
+     "ref": 1,
+     "cand": 0
+    },
+    "IsShaking__BackingField": {
+     "ref": 1,
+     "cand": 0
+    },
+    "Available__BackingField": {
+     "ref": 1,
+     "cand": 0
+    }
+   },
+   "extra_in_override": {}
+  }
+ },
+ "suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 2,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 0,
+  "return false;": 2,
+  "return true;": 1,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 1,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 18,
+  "IL_comment": 0,
+  "NoteDecompilerIssue": 0,
+  "Method not found @": 0
+ },
+ "ref_suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 2,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 0,
+  "return false;": 1,
+  "return true;": 1,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 2,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 0,
+  "IL_comment": 32,
+  "NoteDecompilerIssue": 15,
+  "Method not found @": 4
+ },
+ "il": {
+  "il_path": "C:\\dgps4-a56\\work\\tam23\\il_cache_audit\\SaveSlot.il",
+  "lines": 2091,
+  "notes": 17,
+  "notimplemented": 0,
+  "methods": 28,
+  "method_decl_count": 28
+ }
+}

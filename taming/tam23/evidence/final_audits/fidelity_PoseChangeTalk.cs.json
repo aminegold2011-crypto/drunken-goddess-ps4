@@ -1,0 +1,54 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\PoseChangeTalk.cs",
+ "rel": "PoseChangeTalk.cs",
+ "string_literals_cand": 21,
+ "strings_in_cand_not_in_ilspy_ref": [
+  "Unknown call target operand: il2cpp_value_box",
+  "Unmanaged memory load: [v50 @ rdx_v1+5A9668+...*4]",
+  "[PoseChangeTalk] TowelOffer body is unrecovered (IL lost its jump table); skipping towel offer.",
+  "pose_change_ask_{0}",
+  "pose_change_ask_{nextPose}",
+  "{0}_{1}",
+  "{prefix}_{count + 1}",
+  "{prefix}_{pick}"
+ ],
+ "strings_in_cand_not_in_IL": [
+  "Unknown call target operand: il2cpp_value_box",
+  "Unmanaged memory load: [v50 @ rdx_v1+5A9668+...*4]",
+  "[PoseChangeTalk] TowelOffer body is unrecovered (IL lost its jump table); skipping towel offer.",
+  "pose_change_ask_{nextPose}",
+  "{prefix}_{count + 1}",
+  "{prefix}_{pick}"
+ ],
+ "strings_in_ref_dropped_by_cand": [
+  "Indirect call: v153.invoke_impl (System.IntPtr) (should have been resolved before IL gen)",
+  "Indirect jump: v52 @ rcx_v3 (should have been resolved before IL gen)",
+  "Method not found @18032C750",
+  "Method not found @180502690",
+  "Method not found @180502850",
+  "Unknown call target operand: \\\"il2cpp_value_box\\\"",
+  "Unmanaged memory load: [v50 @ rdx_v1+5A9668+v31 @ rax_v2 (System.Int32)*4]",
+  "pose_change_ask_{arg}",
+  "{prefix}_{arg2}",
+  "{prefix}_{arg3}",
+  "{prefix}_{arg}"
+ ],
+ "artifact_counts_ref": {
+  "lost_switch_const": 2,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 6,
+  "default_literal": 6,
+  "uninitialized_default": 6
+ },
+ "artifact_counts_cand": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 0,
+  "default_literal": 0,
+  "uninitialized_default": 0
+ },
+ "notes_ref": 17,
+ "notes_cand": 0,
+ "il_notes": 24,
+ "hypothesis_tags": 5
+}

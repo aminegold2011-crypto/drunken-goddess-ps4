@@ -1,0 +1,62 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\WRMY\\Lobby\\LobbyEasterEggs.cs",
+ "rel": "WRMY/Lobby/LobbyEasterEggs.cs",
+ "string_literals_cand": 25,
+ "strings_in_cand_not_in_ilspy_ref": [
+  "LobbyProps/lamp_outline",
+  "PotOutline",
+  "ldloc 0; ret"
+ ],
+ "strings_in_cand_not_in_IL": [
+  "Lobby background without the tree (shown while the broken pot is cleaned away)",
+  "LobbyProps/lamp_outline",
+  "Played when Dana starts cleaning up the broken pot (her talk closes, the screen goes dark)",
+  "Played when the flower pot breaks",
+  "Played when the flower pot wobbles (not when it breaks)",
+  "Played when the lamp flickers",
+  "PotOutline",
+  "ldloc 0; ret"
+ ],
+ "strings_in_ref_dropped_by_cand": [
+  "Indirect call: v295.invoke_impl (System.IntPtr) (should have been resolved before IL gen)",
+  "Indirect jump: v144 @ rax_v13 (System.IntPtr) (should have been resolved before IL gen)",
+  "Invalid instruction: 207 Invalid \\\"Jump target not found in method: 0x1804DC870\\\"",
+  "Method not found @18032B9C0",
+  "Method not found @18032B9E0",
+  "Method not found @18032C370",
+  "Method not found @18032C750",
+  "Method not found @1803B1560",
+  "Unmanaged memory load: [181F45490]",
+  "Unmanaged memory load: [181F45560]",
+  "Unmanaged memory load: [181F45590]",
+  "Unmanaged memory load: [returnVal1 @ rax_v3 (System.Int32)+18]",
+  "Unmanaged memory load: [returnVal1 @ rax_v3 (System.Int32)+1C]",
+  "Unmanaged memory load: [returnVal1 @ rax_v3 (System.Int32)+20]",
+  "Unmanaged memory load: [v104 @ rbx_v3 (UnityEngine.Object)+3A]",
+  "Unmanaged memory load: [v131 @ rdx_v17 (Il2CppClass<System.Type[]>)+40]",
+  "Unmanaged memory load: [v150 @ rdi_v5 (UnityEngine.Object)+48]",
+  "Unmanaged memory load: [v32 @ rbx_v1 (UnityEngine.MonoBehaviour)+28]",
+  "Unmanaged memory load: [v32 @ rbx_v1 (UnityEngine.MonoBehaviour)+70]",
+  "Unmanaged memory load: [v32 @ rbx_v1 (UnityEngine.MonoBehaviour)+A0]",
+  "Unmanaged memory load: [v36 @ rax_v4 (Il2CppClass<WRMY.Lobby.LobbyEasterEggs>)+B8]",
+  "Unmanaged memory load: [v43 @ rbx_v1 (UnityEngine.Object)+48]"
+ ],
+ "artifact_counts_ref": {
+  "lost_switch_const": 0,
+  "uninit_guard": 1,
+  "throw_nre_artifact": 10,
+  "default_literal": 22,
+  "uninitialized_default": 22
+ },
+ "artifact_counts_cand": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 0,
+  "default_literal": 0,
+  "uninitialized_default": 0
+ },
+ "notes_ref": 34,
+ "notes_cand": 0,
+ "il_notes": 48,
+ "hypothesis_tags": 2
+}

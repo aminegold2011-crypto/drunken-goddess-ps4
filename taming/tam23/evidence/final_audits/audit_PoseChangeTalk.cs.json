@@ -1,0 +1,175 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\PoseChangeTalk.cs",
+ "rel": "PoseChangeTalk.cs",
+ "reference": "C:\\taming\\ilspy_all\\PoseChangeTalk.cs",
+ "reference_exists": true,
+ "members": {
+  "types": {
+   "ref_count": 4,
+   "cand_count": 1,
+   "missing_in_override": {
+    "_003CSay_003Ed__14": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003CTalkRoutine_003Ed__8": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003CTowelOffer_003Ed__9": {
+     "ref": 1,
+     "cand": 0
+    }
+   },
+   "extra_in_override": {}
+  },
+  "methods": {
+   "ref_count": 16,
+   "cand_count": 11,
+   "missing_in_override": {
+    "_003CSay_003Ed__14": {
+     "ref": 1,
+     "cand": 0
+    },
+    "MoveNext": {
+     "ref": 3,
+     "cand": 0
+    },
+    "_003CTalkRoutine_003Ed__8": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003CTowelOffer_003Ed__9": {
+     "ref": 1,
+     "cand": 0
+    }
+   },
+   "extra_in_override": {
+    "StartCoroutine": {
+     "ref": 0,
+     "cand": 1
+    }
+   }
+  },
+  "properties": {
+   "ref_count": 0,
+   "cand_count": 1,
+   "missing_in_override": {},
+   "extra_in_override": {
+    "Instance": {
+     "ref": 0,
+     "cand": 1
+    }
+   }
+  },
+  "fields": {
+   "ref_count": 23,
+   "cand_count": 1,
+   "missing_in_override": {
+    "_003C_003E1__state": {
+     "ref": 3,
+     "cand": 0
+    },
+    "_003C_003E2__current": {
+     "ref": 3,
+     "cand": 0
+    },
+    "key": {
+     "ref": 1,
+     "cand": 0
+    },
+    "rage": {
+     "ref": 3,
+     "cand": 0
+    },
+    "arin": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003C_003E4__this": {
+     "ref": 2,
+     "cand": 0
+    },
+    "nextPose": {
+     "ref": 1,
+     "cand": 0
+    },
+    "proceed": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003Cstate_003E5__2": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003ChadOrder_003E5__3": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003CobeyedPoseOrder_003E5__4": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003Cbody_003E5__2": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003Cui_003E5__3": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003Cplayer_003E5__4": {
+     "ref": 1,
+     "cand": 0
+    },
+    "Instance__BackingField": {
+     "ref": 1,
+     "cand": 0
+    }
+   },
+   "extra_in_override": {}
+  }
+ },
+ "suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 0,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 1,
+  "return false;": 5,
+  "return true;": 1,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 0,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 5,
+  "IL_comment": 0,
+  "NoteDecompilerIssue": 0,
+  "Method not found @": 0
+ },
+ "ref_suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 6,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 1,
+  "return false;": 5,
+  "return true;": 6,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 3,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 0,
+  "IL_comment": 28,
+  "NoteDecompilerIssue": 17,
+  "Method not found @": 8
+ },
+ "il": {
+  "il_path": "C:\\dgps4-a56\\work\\tam23\\il_cache_audit\\PoseChangeTalk.il",
+  "lines": 2519,
+  "notes": 24,
+  "notimplemented": 0,
+  "methods": 31,
+  "method_decl_count": 31
+ }
+}

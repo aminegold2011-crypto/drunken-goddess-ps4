@@ -1,0 +1,42 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\MassageRejection.cs",
+ "rel": "MassageRejection.cs",
+ "string_literals_cand": 0,
+ "strings_in_cand_not_in_ilspy_ref": [],
+ "strings_in_cand_not_in_IL": [],
+ "strings_in_ref_dropped_by_cand": [
+  "Method not found @180002430",
+  "Method not found @180003CD0",
+  "Method not found @180502750",
+  "Unmanaged memory load: [v103 @ rax_v9+28]",
+  "Unmanaged memory load: [v104 @ rax_v13+18]",
+  "Unmanaged memory load: [v127 @ rax_v44+28]",
+  "Unmanaged memory load: [v128 @ rax_v48+18]",
+  "Unmanaged memory load: [v46 @ rax_v4+28]",
+  "Unmanaged memory load: [v48 @ rax_v4+28]",
+  "Unmanaged memory load: [v60 @ rax_v5+28]",
+  "Unmanaged memory load: [v63 @ rax_v6+28]",
+  "Unmanaged memory load: [v64 @ rax_v20+28]",
+  "Unmanaged memory load: [v65 @ rax_v7+28]",
+  "Unmanaged memory load: [v66 @ rax_v11+28]",
+  "Unmanaged memory load: [v90 @ rax_v56+28]"
+ ],
+ "artifact_counts_ref": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 7,
+  "default_literal": 20,
+  "uninitialized_default": 20
+ },
+ "artifact_counts_cand": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 0,
+  "default_literal": 0,
+  "uninitialized_default": 0
+ },
+ "notes_ref": 31,
+ "notes_cand": 0,
+ "il_notes": 31,
+ "hypothesis_tags": 8
+}

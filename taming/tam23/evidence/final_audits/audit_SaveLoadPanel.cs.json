@@ -1,0 +1,97 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\SaveLoadPanel.cs",
+ "rel": "SaveLoadPanel.cs",
+ "reference": "C:\\taming\\ilspy_all\\SaveLoadPanel.cs",
+ "reference_exists": true,
+ "members": {
+  "types": {
+   "ref_count": 2,
+   "cand_count": 2,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  },
+  "methods": {
+   "ref_count": 17,
+   "cand_count": 20,
+   "missing_in_override": {
+    "SaveLoadPanel": {
+     "ref": 1,
+     "cand": 0
+    }
+   },
+   "extra_in_override": {
+    "Refresh": {
+     "ref": 2,
+     "cand": 3
+    },
+    "LoadSelected": {
+     "ref": 1,
+     "cand": 2
+    },
+    "action": {
+     "ref": 0,
+     "cand": 2
+    }
+   }
+  },
+  "properties": {
+   "ref_count": 0,
+   "cand_count": 0,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  },
+  "fields": {
+   "ref_count": 20,
+   "cand_count": 19,
+   "missing_in_override": {
+    "m_Saved": {
+     "ref": 1,
+     "cand": 0
+    }
+   },
+   "extra_in_override": {}
+  }
+ },
+ "suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 0,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 0,
+  "return false;": 1,
+  "return true;": 0,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 0,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 0,
+  "IL_comment": 0,
+  "NoteDecompilerIssue": 0,
+  "Method not found @": 0
+ },
+ "ref_suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 0,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 0,
+  "return false;": 0,
+  "return true;": 0,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 0,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 0,
+  "IL_comment": 31,
+  "NoteDecompilerIssue": 13,
+  "Method not found @": 4
+ },
+ "il": {
+  "il_path": "C:\\dgps4-a56\\work\\tam23\\il_cache_audit\\SaveLoadPanel.il",
+  "lines": 1955,
+  "notes": 17,
+  "notimplemented": 0,
+  "methods": 17,
+  "method_decl_count": 17
+ }
+}

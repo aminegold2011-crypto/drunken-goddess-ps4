@@ -1,0 +1,154 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\Reception\\Controllers\\GuestRoutineController.cs",
+ "rel": "Reception/Controllers/GuestRoutineController.cs",
+ "reference": "C:\\taming\\ilspy_all\\Reception.Controllers\\GuestRoutineController.cs",
+ "reference_exists": true,
+ "members": {
+  "types": {
+   "ref_count": 4,
+   "cand_count": 1,
+   "missing_in_override": {
+    "_003C_003Ec__DisplayClass20_0": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003CDanaResponseSequenceCoroutine_003Ed__25": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003CShowMyDickChoiceDelayedCoroutine_003Ed__20": {
+     "ref": 1,
+     "cand": 0
+    }
+   },
+   "extra_in_override": {}
+  },
+  "methods": {
+   "ref_count": 41,
+   "cand_count": 43,
+   "missing_in_override": {
+    "_003CShowMyDickChoiceDelayedCoroutine_003Eb__0": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003CDanaResponseSequenceCoroutine_003Ed__25": {
+     "ref": 1,
+     "cand": 0
+    },
+    "MoveNext": {
+     "ref": 2,
+     "cand": 0
+    },
+    "_003CShowMyDickChoiceDelayedCoroutine_003Ed__20": {
+     "ref": 1,
+     "cand": 0
+    }
+   },
+   "extra_in_override": {
+    "Destroy": {
+     "ref": 0,
+     "cand": 1
+    },
+    "TickGuestFace": {
+     "ref": 2,
+     "cand": 3
+    },
+    "TickAtCounterStep3Check": {
+     "ref": 1,
+     "cand": 2
+    },
+    "StartCoroutine": {
+     "ref": 0,
+     "cand": 4
+    }
+   }
+  },
+  "properties": {
+   "ref_count": 0,
+   "cand_count": 0,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  },
+  "fields": {
+   "ref_count": 16,
+   "cand_count": 3,
+   "missing_in_override": {
+    "_003C_003E4__this": {
+     "ref": 3,
+     "cand": 0
+    },
+    "slot": {
+     "ref": 2,
+     "cand": 0
+    },
+    "_003C_003E1__state": {
+     "ref": 2,
+     "cand": 0
+    },
+    "_003C_003E2__current": {
+     "ref": 2,
+     "cand": 0
+    },
+    "state": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003Cplayer_003E5__2": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003CposeCOffset_003E5__3": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003C_003E8__1": {
+     "ref": 1,
+     "cand": 0
+    }
+   },
+   "extra_in_override": {}
+  }
+ },
+ "suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 0,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 0,
+  "return false;": 21,
+  "return true;": 8,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 0,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 27,
+  "IL_comment": 0,
+  "NoteDecompilerIssue": 0,
+  "Method not found @": 0
+ },
+ "ref_suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 4,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 0,
+  "return false;": 6,
+  "return true;": 5,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 2,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 0,
+  "IL_comment": 66,
+  "NoteDecompilerIssue": 18,
+  "Method not found @": 7
+ },
+ "il": {
+  "il_path": "C:\\dgps4-a56\\work\\tam23\\il_cache_audit\\Reception.Controllers.GuestRoutineController.il",
+  "lines": 5517,
+  "notes": 24,
+  "notimplemented": 0,
+  "methods": 38,
+  "method_decl_count": 38
+ }
+}

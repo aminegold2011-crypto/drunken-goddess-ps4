@@ -1,0 +1,118 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\ButtonHoverScale.cs",
+ "rel": "ButtonHoverScale.cs",
+ "reference": "C:\\taming\\ilspy_all\\ButtonHoverScale.cs",
+ "reference_exists": true,
+ "members": {
+  "types": {
+   "ref_count": 2,
+   "cand_count": 1,
+   "missing_in_override": {
+    "_003CScaleTo_003Ed__14": {
+     "ref": 1,
+     "cand": 0
+    }
+   },
+   "extra_in_override": {}
+  },
+  "methods": {
+   "ref_count": 11,
+   "cand_count": 10,
+   "missing_in_override": {
+    "_003CScaleTo_003Ed__14": {
+     "ref": 1,
+     "cand": 0
+    },
+    "MoveNext": {
+     "ref": 1,
+     "cand": 0
+    }
+   },
+   "extra_in_override": {
+    "StopCoroutine": {
+     "ref": 0,
+     "cand": 1
+    }
+   }
+  },
+  "properties": {
+   "ref_count": 0,
+   "cand_count": 0,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  },
+  "fields": {
+   "ref_count": 13,
+   "cand_count": 7,
+   "missing_in_override": {
+    "_003C_003E1__state": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003C_003E2__current": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003C_003E4__this": {
+     "ref": 1,
+     "cand": 0
+    },
+    "target": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003Cstart_003E5__2": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003Ctimer_003E5__3": {
+     "ref": 1,
+     "cand": 0
+    }
+   },
+   "extra_in_override": {}
+  }
+ },
+ "suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 0,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 1,
+  "return false;": 0,
+  "return true;": 1,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 0,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 1,
+  "IL_comment": 0,
+  "NoteDecompilerIssue": 0,
+  "Method not found @": 0
+ },
+ "ref_suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 2,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 0,
+  "return false;": 1,
+  "return true;": 2,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 2,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 0,
+  "IL_comment": 42,
+  "NoteDecompilerIssue": 6,
+  "Method not found @": 2
+ },
+ "il": {
+  "il_path": "C:\\dgps4-a56\\work\\tam23\\il_cache_audit\\ButtonHoverScale.il",
+  "lines": 933,
+  "notes": 10,
+  "notimplemented": 0,
+  "methods": 16,
+  "method_decl_count": 16
+ }
+}

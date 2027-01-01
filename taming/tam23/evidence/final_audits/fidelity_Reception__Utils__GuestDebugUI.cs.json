@@ -1,0 +1,35 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\Reception\\Utils\\GuestDebugUI.cs",
+ "rel": "Reception/Utils/GuestDebugUI.cs",
+ "string_literals_cand": 24,
+ "strings_in_cand_not_in_ilspy_ref": [],
+ "strings_in_cand_not_in_IL": [
+  "--- Slot {arg} ---",
+  "1-{arg4}",
+  "1-{arg5}",
+  "Gender: {arg2} / Step: {arg3}"
+ ],
+ "strings_in_ref_dropped_by_cand": [
+  "Method not found @180002D70",
+  "Method not found @18101C140",
+  "Unknown call target operand: \\\"il2cpp_value_box\\\""
+ ],
+ "artifact_counts_ref": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 3,
+  "default_literal": 11,
+  "uninitialized_default": 11
+ },
+ "artifact_counts_cand": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 2,
+  "default_literal": 7,
+  "uninitialized_default": 7
+ },
+ "notes_ref": 5,
+ "notes_cand": 0,
+ "il_notes": 6,
+ "hypothesis_tags": 0
+}

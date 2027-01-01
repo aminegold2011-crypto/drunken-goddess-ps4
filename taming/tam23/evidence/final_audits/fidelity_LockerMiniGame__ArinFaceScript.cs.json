@@ -1,0 +1,38 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\LockerMiniGame\\ArinFaceScript.cs",
+ "rel": "LockerMiniGame/ArinFaceScript.cs",
+ "string_literals_cand": 11,
+ "strings_in_cand_not_in_ilspy_ref": [
+  "')\n\t\t\t\t\t{\n\t\t\t\t\t\tinQuotes = true;\n\t\t\t\t\t\tcontinue;\n\t\t\t\t\t}\n\t\t\t\t\tif (c == ',')\n\t\t\t\t\t{\n\t\t\t\t\t\tfields.Add(sb.ToString());\n\t\t\t\t\t\tsb.Length = 0;\n\t\t\t\t\t\tcontinue;\n\t\t\t\t\t}\n\t\t\t\t\tif (c == '\\r')\n\t\t\t\t\t{\n\t\t\t\t\t\tcontinue;\n\t\t\t\t\t}\n\t\t\t\t\tsb.Append(c);\n\t\t\t\t}\n\t\t\t\telse\n\t\t\t\t{\n\t\t\t\t\tif (c != '",
+  "')\n\t\t\t\t\t{\n\t\t\t\t\t\tsb.Append('"
+ ],
+ "strings_in_cand_not_in_IL": [
+  "')\n\t\t\t\t\t{\n\t\t\t\t\t\tinQuotes = true;\n\t\t\t\t\t\tcontinue;\n\t\t\t\t\t}\n\t\t\t\t\tif (c == ',')\n\t\t\t\t\t{\n\t\t\t\t\t\tfields.Add(sb.ToString());\n\t\t\t\t\t\tsb.Length = 0;\n\t\t\t\t\t\tcontinue;\n\t\t\t\t\t}\n\t\t\t\t\tif (c == '\\r')\n\t\t\t\t\t{\n\t\t\t\t\t\tcontinue;\n\t\t\t\t\t}\n\t\t\t\t\tsb.Append(c);\n\t\t\t\t}\n\t\t\t\telse\n\t\t\t\t{\n\t\t\t\t\tif (c != '",
+  "')\n\t\t\t\t\t{\n\t\t\t\t\t\tsb.Append('"
+ ],
+ "strings_in_ref_dropped_by_cand": [
+  "')\n\t\t\t\t\t{\n\t\t\t\t\t\tStringBuilder stringBuilder2 = stringBuilder.Append('",
+  "')\n\t\t\t\t{\n\t\t\t\t\tnum2++;\n\t\t\t\t\tnum++;\n\t\t\t\t\tobj = 1;\n\t\t\t\t\tnum3 = num2;\n\t\t\t\t\tcontinue;\n\t\t\t\t}\n\t\t\t\tif (c == ',')\n\t\t\t\t{\n\t\t\t\t\tstring item = stringBuilder.ToString();\n\t\t\t\t\tlist.Add(item);\n\t\t\t\t\tstringBuilder.Length = 0;\n\t\t\t\t\tnum2++;\n\t\t\t\t\tnum++;\n\t\t\t\t\tnum3 = num2;\n\t\t\t\t\tcontinue;\n\t\t\t\t}\n\t\t\t\tif (c != '\\r')\n\t\t\t\t{\n\t\t\t\t\tgoto IL_00c4;\n\t\t\t\t}\n\t\t\t}\n\t\t\telse\n\t\t\t{\n\t\t\t\tif (c != '",
+  "Unmanaged memory load: [1829A6C35]",
+  "Unmanaged memory load: [1829A6C5E]",
+  "Unmanaged memory load: [1829A6C5F]"
+ ],
+ "artifact_counts_ref": {
+  "lost_switch_const": 0,
+  "uninit_guard": 3,
+  "throw_nre_artifact": 3,
+  "default_literal": 3,
+  "uninitialized_default": 3
+ },
+ "artifact_counts_cand": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 2,
+  "default_literal": 0,
+  "uninitialized_default": 0
+ },
+ "notes_ref": 3,
+ "notes_cand": 0,
+ "il_notes": 5,
+ "hypothesis_tags": 4
+}

@@ -1,0 +1,43 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\TMPro\\Examples\\Benchmark01_UGUI.cs",
+ "rel": "TMPro/Examples/Benchmark01_UGUI.cs",
+ "string_literals_cand": 3,
+ "strings_in_cand_not_in_ilspy_ref": [],
+ "strings_in_cand_not_in_IL": [],
+ "strings_in_ref_dropped_by_cand": [
+  "Indirect call: [v602 @ r8_v4+558] (should have been resolved before IL gen)",
+  "Indirect call: [v625 @ r8_v12+5E8] (should have been resolved before IL gen)",
+  "Indirect call: [v650 @ rdx_v12+568] (should have been resolved before IL gen)",
+  "Indirect call: [v696 @ r8_v7+578] (should have been resolved before IL gen)",
+  "Indirect call: [v701 @ r8_v9+578] (should have been resolved before IL gen)",
+  "Method not found @18032C750",
+  "Not implemented instruction: \\\"imul ecx\\\"",
+  "Unmanaged memory load: [v127 @ rdx_v32+88]",
+  "Unmanaged memory load: [v156 @ rax_v48+100]",
+  "Unmanaged memory load: [v32 @ rbx_v1 (UnityEngine.Component)+20]",
+  "Unmanaged memory load: [v32 @ rbx_v1 (UnityEngine.Component)+30]",
+  "Unmanaged memory load: [v32 @ rbx_v1 (UnityEngine.Component)+38]",
+  "Unmanaged memory load: [v32 @ rbx_v1 (UnityEngine.Component)+40]",
+  "Unmanaged memory load: [v32 @ rbx_v1 (UnityEngine.Component)+48]",
+  "Unmanaged memory load: [v32 @ rbx_v1 (UnityEngine.Component)+50]",
+  "Unmanaged memory load: [v32 @ rbx_v1 (UnityEngine.Component)+58]"
+ ],
+ "artifact_counts_ref": {
+  "lost_switch_const": 0,
+  "uninit_guard": 3,
+  "throw_nre_artifact": 1,
+  "default_literal": 2,
+  "uninitialized_default": 2
+ },
+ "artifact_counts_cand": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 0,
+  "default_literal": 0,
+  "uninitialized_default": 0
+ },
+ "notes_ref": 48,
+ "notes_cand": 0,
+ "il_notes": 50,
+ "hypothesis_tags": 2
+}

@@ -1,0 +1,46 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\LockerMiniGame\\LobbyLockerDoors.cs",
+ "rel": "LockerMiniGame/LobbyLockerDoors.cs",
+ "string_literals_cand": 14,
+ "strings_in_cand_not_in_ilspy_ref": [],
+ "strings_in_cand_not_in_IL": [
+  "Arin's locker (always in use)",
+  "Chance (0-1) that a locker is in use on a given day",
+  "Id prefix of the women's locker room lockers",
+  "Lobby dialogue window for the 'locked' monologue. Empty = sound only",
+  "Locker a customer stands at after the massage (shopState 1, ML_LateGuests): the player does not walk there, only a monologue",
+  "Men's locker room after the massage",
+  "Resources/Dialogue/... file shown when a locker is in use",
+  "SoundManager.seClips indexes",
+  "Women's locker room"
+ ],
+ "strings_in_ref_dropped_by_cand": [
+  "Method not found @18032C750",
+  "Not implemented instruction: \\\"cvtsi2sd xmm0,rax\\\"",
+  "Unmanaged memory load: [1829A6C75]",
+  "Unmanaged memory load: [d @ rdx (LockerMiniGame.LobbyLockerDoors+Door)+10]",
+  "Unmanaged memory load: [i @ rdx (System.Int32)+20+v30 @ rcx_v2 (System.Boolean[])]",
+  "Unmanaged memory load: [i @ rdx (System.Int32)+20+v44 @ rcx_v3 (System.Boolean[])]",
+  "Unmanaged memory load: [v121 @ rax_v27 (System.Int32)+20+v127 @ rcx_v21 (System.Boolean[])]",
+  "Unmanaged memory load: [v376 @ rax_v20 (System.Int32)+20+v100 @ rdx_v14 (System.Boolean[])]",
+  "Unmanaged memory load: [v8 @ rsi_v1 (System.Int32)+20+v50 @ rcx_v4 (System.Boolean[])]"
+ ],
+ "artifact_counts_ref": {
+  "lost_switch_const": 0,
+  "uninit_guard": 5,
+  "throw_nre_artifact": 4,
+  "default_literal": 2,
+  "uninitialized_default": 2
+ },
+ "artifact_counts_cand": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 0,
+  "default_literal": 0,
+  "uninitialized_default": 0
+ },
+ "notes_ref": 13,
+ "notes_cand": 0,
+ "il_notes": 16,
+ "hypothesis_tags": 4
+}

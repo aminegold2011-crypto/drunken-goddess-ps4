@@ -1,0 +1,42 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\Reception\\Controllers\\DanaExpressionRotator.cs",
+ "rel": "Reception/Controllers/DanaExpressionRotator.cs",
+ "string_literals_cand": 0,
+ "strings_in_cand_not_in_ilspy_ref": [],
+ "strings_in_cand_not_in_IL": [],
+ "strings_in_ref_dropped_by_cand": [
+  "Not implemented instruction: \\\"imul ebx\\\"",
+  "Unmanaged memory load: [1829A6AE3]",
+  "Unmanaged memory load: [v494 @ rdx_v28 (Reception.Data.ExpressionTokens[])+10+v1021 @ rcx_v56*8]",
+  "Unmanaged memory load: [v494 @ rdx_v28 (Reception.Data.ExpressionTokens[])+FFFFFFF0+v1021 @ rcx_v56*8]",
+  "Unmanaged memory load: [v494 @ rdx_v28 (Reception.Data.ExpressionTokens[])+v1021 @ rcx_v56*8]",
+  "Unmanaged memory load: [v6 @ rbp_v1-19]",
+  "Unmanaged memory load: [v6 @ rbp_v1-29]",
+  "Unmanaged memory load: [v6 @ rbp_v1-39]",
+  "Unmanaged memory load: [v6 @ rbp_v1-49]",
+  "Unmanaged memory load: [v6 @ rbp_v1-59]",
+  "Unmanaged memory load: [v6 @ rbp_v1-69]",
+  "Unmanaged memory load: [v6 @ rbp_v1-79]",
+  "Unmanaged memory load: [v638 @ r8_v10 (Reception.Data.ExpressionTokens[])+20+v1011 @ rcx_v28*8]",
+  "Unmanaged memory load: [v638 @ r8_v10 (Reception.Data.ExpressionTokens[])+30+v1011 @ rcx_v28*8]",
+  "Unmanaged memory load: [v638 @ r8_v10 (Reception.Data.ExpressionTokens[])+40+v1011 @ rcx_v28*8]"
+ ],
+ "artifact_counts_ref": {
+  "lost_switch_const": 0,
+  "uninit_guard": 1,
+  "throw_nre_artifact": 0,
+  "default_literal": 1,
+  "uninitialized_default": 1
+ },
+ "artifact_counts_cand": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 0,
+  "default_literal": 0,
+  "uninitialized_default": 0
+ },
+ "notes_ref": 16,
+ "notes_cand": 0,
+ "il_notes": 17,
+ "hypothesis_tags": 4
+}

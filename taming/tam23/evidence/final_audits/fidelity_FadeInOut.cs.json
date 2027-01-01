@@ -1,0 +1,45 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\FadeInOut.cs",
+ "rel": "FadeInOut.cs",
+ "string_literals_cand": 3,
+ "strings_in_cand_not_in_ilspy_ref": [
+  "Black Image is not assigned in the\n\t// inspector!"
+ ],
+ "strings_in_cand_not_in_IL": [
+  "Black Image is not assigned in the\n\t// inspector!"
+ ],
+ "strings_in_ref_dropped_by_cand": [
+  "Indirect call: [v374 @ r8_v4+298] (should have been resolved before IL gen)",
+  "Indirect call: [v387 @ r8_v8+298] (should have been resolved before IL gen)",
+  "Indirect call: [v390 @ r8_v6 (Il2CppClass<FadeInOut+<FadeOut>d__16>)+2A8] (should have been resolved before IL gen)",
+  "Indirect call: [v442 @ r8_v10 (Il2CppClass<FadeInOut+<FadeOut>d__16>)+2A8] (should have been resolved before IL gen)",
+  "Indirect call: [v479 @ r8_v13+298] (should have been resolved before IL gen)",
+  "Indirect call: [v482 @ r8_v15 (Il2CppClass<FadeInOut+<FadeOut>d__16>)+2A8] (should have been resolved before IL gen)",
+  "Indirect call: v41.invoke_impl (System.IntPtr) (should have been resolved before IL gen)",
+  "Method not found @18032C750",
+  "Method not found @18032C990",
+  "Unmanaged memory load: [1829A6799]",
+  "Unmanaged memory load: [v374 @ r8_v4+2A0]",
+  "Unmanaged memory load: [v387 @ r8_v8+2A0]",
+  "Unmanaged memory load: [v479 @ r8_v13+2A0]",
+  "Unmanaged memory load: [v482 @ r8_v15 (Il2CppClass<FadeInOut+<FadeOut>d__16>)+2B0]"
+ ],
+ "artifact_counts_ref": {
+  "lost_switch_const": 0,
+  "uninit_guard": 1,
+  "throw_nre_artifact": 4,
+  "default_literal": 13,
+  "uninitialized_default": 13
+ },
+ "artifact_counts_cand": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 0,
+  "default_literal": 0,
+  "uninitialized_default": 0
+ },
+ "notes_ref": 23,
+ "notes_cand": 0,
+ "il_notes": 33,
+ "hypothesis_tags": 7
+}

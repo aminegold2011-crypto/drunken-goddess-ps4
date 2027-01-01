@@ -1,0 +1,36 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\WRMY\\Lobby\\MapClickGuard.cs",
+ "rel": "WRMY/Lobby/MapClickGuard.cs",
+ "string_literals_cand": 1,
+ "strings_in_cand_not_in_ilspy_ref": [],
+ "strings_in_cand_not_in_IL": [],
+ "strings_in_ref_dropped_by_cand": [
+  "Indirect jump: v98 @ rax_v5 (should have been resolved before IL gen)",
+  "Method not found @18032B9C0",
+  "Method not found @18032B9E0",
+  "Method not found @18032C370",
+  "Method not found @1803EDEC0",
+  "Unmanaged memory load: [v114 @ r8_v1 (Il2CppClass<WRMY.Lobby.MapHitArea>)+2C8]",
+  "Unmanaged memory load: [v114 @ r8_v1 (Il2CppClass<WRMY.Lobby.MapHitArea>)+2D0]",
+  "Unmanaged memory load: [v590 @ rdx_v44 (Il2CppClass<System.Type[]>)+40]",
+  "Unmanaged memory load: [v679 @ rdx_v42 (Il2CppClass<System.Type[]>)+40]"
+ ],
+ "artifact_counts_ref": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 2,
+  "default_literal": 9,
+  "uninitialized_default": 9
+ },
+ "artifact_counts_cand": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 0,
+  "default_literal": 0,
+  "uninitialized_default": 0
+ },
+ "notes_ref": 13,
+ "notes_cand": 0,
+ "il_notes": 15,
+ "hypothesis_tags": 7
+}

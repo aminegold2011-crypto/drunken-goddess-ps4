@@ -1,0 +1,178 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\WRMY\\Lobby\\LobbyEasterEggs.cs",
+ "rel": "WRMY/Lobby/LobbyEasterEggs.cs",
+ "reference": "C:\\taming\\ilspy_all\\WRMY.Lobby\\LobbyEasterEggs.cs",
+ "reference_exists": true,
+ "members": {
+  "types": {
+   "ref_count": 5,
+   "cand_count": 2,
+   "missing_in_override": {
+    "_003CBreak_003Ed__62": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003CFlicker_003Ed__52": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003CWobbleRoutine_003Ed__61": {
+     "ref": 1,
+     "cand": 0
+    }
+   },
+   "extra_in_override": {}
+  },
+  "methods": {
+   "ref_count": 37,
+   "cand_count": 43,
+   "missing_in_override": {
+    "_003CBreak_003Ed__62": {
+     "ref": 1,
+     "cand": 0
+    },
+    "MoveNext": {
+     "ref": 3,
+     "cand": 0
+    },
+    "_003CFlicker_003Ed__52": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003CWobbleRoutine_003Ed__61": {
+     "ref": 1,
+     "cand": 0
+    },
+    "LobbyEasterEggs": {
+     "ref": 1,
+     "cand": 0
+    }
+   },
+   "extra_in_override": {
+    "CreateHit": {
+     "ref": 1,
+     "cand": 2
+    },
+    "ShowPot": {
+     "ref": 2,
+     "cand": 4
+    },
+    "StartCoroutine": {
+     "ref": 0,
+     "cand": 2
+    },
+    "PlaySound": {
+     "ref": 1,
+     "cand": 4
+    },
+    "LampScold": {
+     "ref": 1,
+     "cand": 2
+    },
+    "StopCoroutine": {
+     "ref": 0,
+     "cand": 2
+    },
+    "onBlack": {
+     "ref": 0,
+     "cand": 1
+    },
+    "onEnd": {
+     "ref": 0,
+     "cand": 1
+    }
+   }
+  },
+  "properties": {
+   "ref_count": 0,
+   "cand_count": 0,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  },
+  "fields": {
+   "ref_count": 55,
+   "cand_count": 40,
+   "missing_in_override": {
+    "_003C_003E1__state": {
+     "ref": 3,
+     "cand": 0
+    },
+    "_003C_003E2__current": {
+     "ref": 3,
+     "cand": 0
+    },
+    "_003C_003E4__this": {
+     "ref": 3,
+     "cand": 0
+    },
+    "p": {
+     "ref": 1,
+     "cand": 0
+    },
+    "scold": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003Cstate_003E5__2": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003C_003E7__wrap2": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003C_003E7__wrap3": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003Ct_003E5__2": {
+     "ref": 1,
+     "cand": 0
+    }
+   },
+   "extra_in_override": {}
+  }
+ },
+ "suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 0,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 5,
+  "return false;": 3,
+  "return true;": 2,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 0,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 2,
+  "IL_comment": 0,
+  "NoteDecompilerIssue": 0,
+  "Method not found @": 0
+ },
+ "ref_suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 6,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 1,
+  "return false;": 5,
+  "return true;": 6,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 3,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 0,
+  "IL_comment": 90,
+  "NoteDecompilerIssue": 34,
+  "Method not found @": 11
+ },
+ "il": {
+  "il_path": "C:\\dgps4-a56\\work\\tam23\\il_cache_audit\\WRMY.Lobby.LobbyEasterEggs.il",
+  "lines": 4563,
+  "notes": 48,
+  "notimplemented": 0,
+  "methods": 47,
+  "method_decl_count": 47
+ }
+}

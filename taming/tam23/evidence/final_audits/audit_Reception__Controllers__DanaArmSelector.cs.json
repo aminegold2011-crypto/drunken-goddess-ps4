@@ -1,0 +1,74 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\Reception\\Controllers\\DanaArmSelector.cs",
+ "rel": "Reception/Controllers/DanaArmSelector.cs",
+ "reference": "C:\\taming\\ilspy_all\\Reception.Controllers\\DanaArmSelector.cs",
+ "reference_exists": true,
+ "members": {
+  "types": {
+   "ref_count": 1,
+   "cand_count": 1,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  },
+  "methods": {
+   "ref_count": 18,
+   "cand_count": 18,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  },
+  "properties": {
+   "ref_count": 0,
+   "cand_count": 0,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  },
+  "fields": {
+   "ref_count": 0,
+   "cand_count": 0,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  }
+ },
+ "suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 0,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 2,
+  "return false;": 0,
+  "return true;": 0,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 0,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 0,
+  "IL_comment": 0,
+  "NoteDecompilerIssue": 0,
+  "Method not found @": 0
+ },
+ "ref_suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 0,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 2,
+  "return false;": 0,
+  "return true;": 0,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 0,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 0,
+  "IL_comment": 33,
+  "NoteDecompilerIssue": 26,
+  "Method not found @": 0
+ },
+ "il": {
+  "il_path": "C:\\dgps4-a56\\work\\tam23\\il_cache_audit\\Reception.Controllers.DanaArmSelector.il",
+  "lines": 2593,
+  "notes": 26,
+  "notimplemented": 0,
+  "methods": 16,
+  "method_decl_count": 16
+ }
+}

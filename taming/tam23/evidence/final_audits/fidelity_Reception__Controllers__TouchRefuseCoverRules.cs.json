@@ -1,0 +1,35 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\Reception\\Controllers\\TouchRefuseCoverRules.cs",
+ "rel": "Reception/Controllers/TouchRefuseCoverRules.cs",
+ "string_literals_cand": 18,
+ "strings_in_cand_not_in_ilspy_ref": [],
+ "strings_in_cand_not_in_IL": [],
+ "strings_in_ref_dropped_by_cand": [
+  "Indirect jump: v111 @ rcx_v50 (should have been resolved before IL gen)",
+  "Indirect jump: v87 @ rcx_v7 (should have been resolved before IL gen)",
+  "Unmanaged memory load: [1829A6BA5]",
+  "Unmanaged memory load: [1829A6BA6]",
+  "Unmanaged memory load: [1829A6BA7]",
+  "Unmanaged memory load: [1829A6BA8]",
+  "Unmanaged memory load: [v103 @ rdx_v30+49DBFC+cat @ r8 (Reception.Data.TouchCategory)*4]",
+  "Unmanaged memory load: [v79 @ rdx_v5+49D5B0+cat @ rdx (Reception.Data.TouchCategory)*4]"
+ ],
+ "artifact_counts_ref": {
+  "lost_switch_const": 4,
+  "uninit_guard": 6,
+  "throw_nre_artifact": 3,
+  "default_literal": 0,
+  "uninitialized_default": 0
+ },
+ "artifact_counts_cand": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 0,
+  "default_literal": 0,
+  "uninitialized_default": 0
+ },
+ "notes_ref": 11,
+ "notes_cand": 0,
+ "il_notes": 11,
+ "hypothesis_tags": 7
+}

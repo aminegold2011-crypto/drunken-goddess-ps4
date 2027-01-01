@@ -1,0 +1,126 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\CharacterInteractionMenu.cs",
+ "rel": "CharacterInteractionMenu.cs",
+ "reference": "C:\\taming\\ilspy_all\\CharacterInteractionMenu.cs",
+ "reference_exists": true,
+ "members": {
+  "types": {
+   "ref_count": 4,
+   "cand_count": 2,
+   "missing_in_override": {
+    "_003C_003Ec": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003C_003Ec__DisplayClass40_0": {
+     "ref": 1,
+     "cand": 0
+    }
+   },
+   "extra_in_override": {}
+  },
+  "methods": {
+   "ref_count": 36,
+   "cand_count": 32,
+   "missing_in_override": {
+    "_003C_003Ec": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003CBuildArinOptions_003Eb__41_0": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003COnSecretCode_Dana_003Eb__53_0": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003CBuildMenu_003Eb__0": {
+     "ref": 1,
+     "cand": 0
+    },
+    "CharacterInteractionMenu": {
+     "ref": 1,
+     "cand": 0
+    }
+   },
+   "extra_in_override": {
+    "CloseAll": {
+     "ref": 6,
+     "cand": 7
+    }
+   }
+  },
+  "properties": {
+   "ref_count": 1,
+   "cand_count": 1,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  },
+  "fields": {
+   "ref_count": 42,
+   "cand_count": 38,
+   "missing_in_override": {
+    "_003C_003E9": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003C_003E9__41_0": {
+     "ref": 1,
+     "cand": 0
+    },
+    "capturedAction": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003C_003E4__this": {
+     "ref": 1,
+     "cand": 0
+    }
+   },
+   "extra_in_override": {}
+  }
+ },
+ "suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 0,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 1,
+  "return false;": 1,
+  "return true;": 1,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 0,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 10,
+  "IL_comment": 0,
+  "NoteDecompilerIssue": 0,
+  "Method not found @": 0
+ },
+ "ref_suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 0,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 1,
+  "return false;": 1,
+  "return true;": 1,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 0,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 0,
+  "IL_comment": 55,
+  "NoteDecompilerIssue": 55,
+  "Method not found @": 10
+ },
+ "il": {
+  "il_path": "C:\\dgps4-a56\\work\\tam23\\il_cache_audit\\CharacterInteractionMenu.il",
+  "lines": 3931,
+  "notes": 59,
+  "notimplemented": 0,
+  "methods": 35,
+  "method_decl_count": 35
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\MassageGaugeUI.cs",
+ "rel": "MassageGaugeUI.cs",
+ "string_literals_cand": 20,
+ "strings_in_cand_not_in_ilspy_ref": [
+  "Lv.{0}",
+  "{0}/{1}",
+  "{Mathf.Min(massageState.rageCount, 3)}/3",
+  "{Mathf.Min(rageCount, 3)}/3"
+ ],
+ "strings_in_cand_not_in_IL": [
+  "Blinks per second",
+  "M route M gauge, 0~100",
+  "M route limit gauge, 0~100",
+  "M1 limit gauge (separate UI from the M route one), 0~100",
+  "M1 tolerance exp gauge (optional)",
+  "M1 tolerance level text (key tolerance_lv, 'Lv.' + level)",
+  "Relaxation Label",
+  "Relaxation lost each time Arin gets angry (rage +1), from any cause",
+  "S route gauge (Gauge/S), 0~100",
+  "Sleep Danger",
+  "The 'relaxation' label. Switches to 'sleep depth' with a fade while relaxation is 100 or higher",
+  "{Mathf.Min(massageState.rageCount, 3)}/3",
+  "{Mathf.Min(rageCount, 3)}/3"
+ ],
+ "strings_in_ref_dropped_by_cand": [
+  "Indirect call: v666.invoke_impl (System.IntPtr) (should have been resolved before IL gen)",
+  "Indirect call: v692.invoke_impl (System.IntPtr) (should have been resolved before IL gen)",
+  "Lv.{arg3}",
+  "Method not found @18032B9E0",
+  "Method not found @18032C750",
+  "Method not found @1803B1560",
+  "Unknown call target operand: \\\"il2cpp_value_box\\\"",
+  "Unmanaged memory load: [181F44CD0]",
+  "Unmanaged memory load: [181F45A90]",
+  "Unmanaged memory load: [1829A7254]",
+  "Unmanaged memory load: [v843 @ r8_v14 (Il2CppClass<TMPro.TMP_Text>)+558]",
+  "{arg}/{arg2}"
+ ],
+ "artifact_counts_ref": {
+  "lost_switch_const": 0,
+  "uninit_guard": 1,
+  "throw_nre_artifact": 10,
+  "default_literal": 19,
+  "uninitialized_default": 19
+ },
+ "artifact_counts_cand": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 0,
+  "default_literal": 0,
+  "uninitialized_default": 0
+ },
+ "notes_ref": 26,
+ "notes_cand": 0,
+ "il_notes": 51,
+ "hypothesis_tags": 14
+}

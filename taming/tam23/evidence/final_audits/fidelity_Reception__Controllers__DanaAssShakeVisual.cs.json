@@ -1,0 +1,31 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\Reception\\Controllers\\DanaAssShakeVisual.cs",
+ "rel": "Reception/Controllers/DanaAssShakeVisual.cs",
+ "string_literals_cand": 6,
+ "strings_in_cand_not_in_ilspy_ref": [],
+ "strings_in_cand_not_in_IL": [],
+ "strings_in_ref_dropped_by_cand": [
+  "Method not found @18032C750",
+  "Method not found @18101C140",
+  "Unmanaged memory load: [1829A6A9D]",
+  "Unmanaged memory load: [v200 @ rbx_v2 (System.Int32)+64]"
+ ],
+ "artifact_counts_ref": {
+  "lost_switch_const": 0,
+  "uninit_guard": 2,
+  "throw_nre_artifact": 5,
+  "default_literal": 5,
+  "uninitialized_default": 5
+ },
+ "artifact_counts_cand": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 0,
+  "default_literal": 0,
+  "uninitialized_default": 0
+ },
+ "notes_ref": 6,
+ "notes_cand": 0,
+ "il_notes": 10,
+ "hypothesis_tags": 5
+}

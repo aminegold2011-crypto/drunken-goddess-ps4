@@ -1,0 +1,231 @@
+{
+ "override": "slice_a\\Assets\\Scripts\\Assembly-CSharp\\MassageGaugeUI.cs",
+ "rel": "MassageGaugeUI.cs",
+ "reference": "C:\\taming\\ilspy_all\\MassageGaugeUI.cs",
+ "reference_exists": true,
+ "members": {
+  "types": {
+   "ref_count": 6,
+   "cand_count": 1,
+   "missing_in_override": {
+    "_003CAnimateSleepFill_003Ed__59": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003CFadeText_003Ed__58": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003CLevelGaugeRoutine_003Ed__52": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003CRelaxationCrossRoutine_003Ed__47": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003CSwapRelaxationLabel_003Ed__56": {
+     "ref": 1,
+     "cand": 0
+    }
+   },
+   "extra_in_override": {}
+  },
+  "methods": {
+   "ref_count": 46,
+   "cand_count": 46,
+   "missing_in_override": {
+    "_003CAnimateSleepFill_003Ed__59": {
+     "ref": 1,
+     "cand": 0
+    },
+    "MoveNext": {
+     "ref": 5,
+     "cand": 0
+    },
+    "_003CFadeText_003Ed__58": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003CLevelGaugeRoutine_003Ed__52": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003CRelaxationCrossRoutine_003Ed__47": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003CSwapRelaxationLabel_003Ed__56": {
+     "ref": 1,
+     "cand": 0
+    }
+   },
+   "extra_in_override": {
+    "StopCoroutine": {
+     "ref": 0,
+     "cand": 4
+    },
+    "SetGauge": {
+     "ref": 9,
+     "cand": 11
+    },
+    "SetSleepFill": {
+     "ref": 3,
+     "cand": 5
+    },
+    "StartCoroutine": {
+     "ref": 0,
+     "cand": 1
+    },
+    "SetLabelAlpha": {
+     "ref": 1,
+     "cand": 2
+    }
+   }
+  },
+  "properties": {
+   "ref_count": 0,
+   "cand_count": 1,
+   "missing_in_override": {},
+   "extra_in_override": {
+    "Instance": {
+     "ref": 0,
+     "cand": 1
+    }
+   }
+  },
+  "fields": {
+   "ref_count": 68,
+   "cand_count": 30,
+   "missing_in_override": {
+    "_003C_003E1__state": {
+     "ref": 5,
+     "cand": 0
+    },
+    "_003C_003E2__current": {
+     "ref": 5,
+     "cand": 0
+    },
+    "_003C_003E4__this": {
+     "ref": 4,
+     "cand": 0
+    },
+    "target": {
+     "ref": 1,
+     "cand": 0
+    },
+    "duration": {
+     "ref": 4,
+     "cand": 0
+    },
+    "_003Cstart_003E5__2": {
+     "ref": 2,
+     "cand": 0
+    },
+    "_003Ctimer_003E5__3": {
+     "ref": 2,
+     "cand": 0
+    },
+    "text": {
+     "ref": 1,
+     "cand": 0
+    },
+    "targetAlpha": {
+     "ref": 1,
+     "cand": 0
+    },
+    "isM": {
+     "ref": 1,
+     "cand": 0
+    },
+    "amount": {
+     "ref": 1,
+     "cand": 0
+    },
+    "from": {
+     "ref": 2,
+     "cand": 0
+    },
+    "onLevelUp": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003Cgauge_003E5__2": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003Ccrossed_003E5__3": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003Ct_003E5__4": {
+     "ref": 1,
+     "cand": 0
+    },
+    "to": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003CsecondDuration_003E5__2": {
+     "ref": 1,
+     "cand": 0
+    },
+    "key": {
+     "ref": 1,
+     "cand": 0
+    },
+    "_003Chalf_003E5__2": {
+     "ref": 1,
+     "cand": 0
+    },
+    "Instance__BackingField": {
+     "ref": 1,
+     "cand": 0
+    }
+   },
+   "extra_in_override": {}
+  }
+ },
+ "suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 0,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 5,
+  "return false;": 0,
+  "return true;": 0,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 0,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 14,
+  "IL_comment": 0,
+  "NoteDecompilerIssue": 0,
+  "Method not found @": 0
+ },
+ "ref_suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 10,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 0,
+  "return false;": 5,
+  "return true;": 7,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 8,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 0,
+  "IL_comment": 75,
+  "NoteDecompilerIssue": 26,
+  "Method not found @": 16
+ },
+ "il": {
+  "il_path": "il_cache\\MassageGaugeUI.il",
+  "lines": 5493,
+  "notes": 51,
+  "notimplemented": 0,
+  "methods": 57,
+  "method_decl_count": 57
+ }
+}

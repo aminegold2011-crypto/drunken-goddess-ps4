@@ -1,0 +1,37 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\TipToast.cs",
+ "rel": "TipToast.cs",
+ "string_literals_cand": 2,
+ "strings_in_cand_not_in_ilspy_ref": [
+  "Method not found\n\t// @18032C750"
+ ],
+ "strings_in_cand_not_in_IL": [
+  "Method not found\n\t// @18032C750"
+ ],
+ "strings_in_ref_dropped_by_cand": [
+  "Indirect call: [v74 @ rcx_v11 (System.Func`1<System.Boolean>)+18] (should have been resolved before IL gen)",
+  "Method not found @18032C750",
+  "Unmanaged memory load: [v37 @ rbx_v1 (UnityEngine.Component)+20]",
+  "Unmanaged memory load: [v37 @ rbx_v1 (UnityEngine.Component)+30]",
+  "Unmanaged memory load: [v37 @ rbx_v1 (UnityEngine.Component)+34]",
+  "Unmanaged memory load: [v37 @ rbx_v1 (UnityEngine.Component)+38]"
+ ],
+ "artifact_counts_ref": {
+  "lost_switch_const": 0,
+  "uninit_guard": 5,
+  "throw_nre_artifact": 3,
+  "default_literal": 1,
+  "uninitialized_default": 1
+ },
+ "artifact_counts_cand": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 0,
+  "default_literal": 0,
+  "uninitialized_default": 0
+ },
+ "notes_ref": 25,
+ "notes_cand": 0,
+ "il_notes": 29,
+ "hypothesis_tags": 3
+}

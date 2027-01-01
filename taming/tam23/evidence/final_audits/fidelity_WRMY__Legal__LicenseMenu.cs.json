@@ -1,0 +1,39 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\WRMY\\Legal\\LicenseMenu.cs",
+ "rel": "WRMY/Legal/LicenseMenu.cs",
+ "string_literals_cand": 9,
+ "strings_in_cand_not_in_ilspy_ref": [],
+ "strings_in_cand_not_in_IL": [
+  "EULA per language, in PlayerPrefs \\\"Language\\\" order: JP, EN, KR, TC, SC",
+  "Extra size per language for the button image (1 = image size), same order",
+  "Font for the Simplified Chinese window text (the scene's Chinese font shows nothing).",
+  "Image button (same look as the other title menu items)",
+  "PlayerPrefs \\\"Language\\\" order: JP, EN, KR, TC, SC"
+ ],
+ "strings_in_ref_dropped_by_cand": [
+  "Method not found @18032B9E0",
+  "Unmanaged memory load: [1829A70EE]",
+  "Unmanaged memory load: [v217 @ rdx_v35 (Il2CppStaticFields<UnityEngine.Vector3>)+14]",
+  "Unmanaged memory load: [v218 @ rdx_v32 (Il2CppStaticFields<UnityEngine.Vector3>)+14]",
+  "Unmanaged memory load: [v238 @ rcx_v50 (Il2CppClass<UnityEngine.Vector3>)+B8]",
+  "Unmanaged memory load: [v239 @ rcx_v45 (Il2CppClass<UnityEngine.Vector3>)+B8]"
+ ],
+ "artifact_counts_ref": {
+  "lost_switch_const": 0,
+  "uninit_guard": 3,
+  "throw_nre_artifact": 1,
+  "default_literal": 3,
+  "uninitialized_default": 3
+ },
+ "artifact_counts_cand": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 0,
+  "default_literal": 0,
+  "uninitialized_default": 0
+ },
+ "notes_ref": 8,
+ "notes_cand": 0,
+ "il_notes": 15,
+ "hypothesis_tags": 5
+}

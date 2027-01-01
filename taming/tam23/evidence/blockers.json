@@ -1,0 +1,85 @@
+{
+ "schema": "tam23-blockers/1",
+ "summary": "3 of 36 cluster-I target files were NOT delivered as overrides: the only available candidate compiled 0e/0mk only because Cpp2IL-lifted IL corrupted behavior (fake-clean). Per task rules (no partials/fake passes; document IL-loss blockers transparently), they are recorded as blockers pending native GameAssembly.dll / jump-table recovery.",
+ "reference": {
+  "reconstructed_dll": "C:/taming/GameAssemblies/Assembly-CSharp.dll",
+  "dll_sha256": "7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9"
+ },
+ "blocked": {
+  "WRMY/Lobby/MeasureBody.cs": {
+   "status": "BLOCKED_IL_LOSS",
+   "attribution": "helper agent-54 round-1 candidate (BLOCKED, not delivered as override)",
+   "baseline_errors": 4,
+   "baseline_markers": 72,
+   "override_delivered": false,
+   "after_errors": null,
+   "after_markers": null,
+   "blocked_candidate_sha256_lf": "faba7f89912c7db68be0ef6fc84f3ed0512000ee0987ef4cfecfb61329bd4bb5",
+   "blocked_candidate_bytes": 10845,
+   "blocked_candidate_lines": 583,
+   "blocked_candidate_hypothesis_tags": 0,
+   "blocker": {
+    "candidate_sha256_lf": "faba7f89912c7db68be0ef6fc84f3ed0512000ee0987ef4cfecfb61329bd4bb5",
+    "defects": [
+     "L69 Player getter returns (PlayerData)(object)new NullReferenceException()",
+     "L73-80 Cap reads uninitialised float local 2 (raw IL L111 IL_0000 ldloc 2, no store) and always returns max",
+     "boxed int unbox casts (nint)obj / (float)obj2 at L102-105/L174-181/L215-222 throw InvalidCastException",
+     "L112-141 inverted !(nipples > 0f) zeroes positive amounts",
+     "L291-479 corrupt Depth*/AddSex zero-clamping",
+     "L538 passes boobsS for both boobs and nipples arguments",
+     "dead throw new NullReferenceException() at L576",
+     "0 HYPOTHESIS tags; 7 dropped lost-call marker strings"
+    ]
+   }
+  },
+  "Reception/Controllers/DanaArmSelector.cs": {
+   "status": "BLOCKED_IL_LOSS",
+   "attribution": "helper agent-54 round-1 candidate (BLOCKED, not delivered as override)",
+   "baseline_errors": 4,
+   "baseline_markers": 59,
+   "override_delivered": false,
+   "after_errors": null,
+   "after_markers": null,
+   "blocked_candidate_sha256_lf": "dbcc11ddaca212c6f326062ac38413e395101fc35dd32db628ae97ad4227e1bb",
+   "blocked_candidate_bytes": 14641,
+   "blocked_candidate_lines": 702,
+   "blocked_candidate_hypothesis_tags": 0,
+   "blocker": {
+    "candidate_sha256_lf": "dbcc11ddaca212c6f326062ac38413e395101fc35dd32db628ae97ad4227e1bb",
+    "defects": [
+     "6x 6442450944L lost jump-table placeholders (ChooseArmName RVA 0xf9844, GetIdleArmForPose RVA 0xf99a0)",
+     "20x (nint)0 == 0 tautology guards",
+     "11x return (string)(object)new NullReferenceException()",
+     "13 eq-null sites / boxed-bool compare at L87-90 makes ChooseArmForA always return BoobCover_AssCover",
+     "0 HYPOTHESIS tags"
+    ]
+   }
+  },
+  "Reception/Utils/GuestDebugUI.cs": {
+   "status": "BLOCKED_IL_LOSS",
+   "attribution": "helper agent-54 round-1 candidate (BLOCKED, not delivered as override)",
+   "baseline_errors": 5,
+   "baseline_markers": 20,
+   "override_delivered": false,
+   "after_errors": null,
+   "after_markers": null,
+   "blocked_candidate_sha256_lf": "0efaeb11e9841a8c7ce8feb89e6271eff3b9e24981d5ca3d5e46045f6e721fcf",
+   "blocked_candidate_bytes": 9115,
+   "blocked_candidate_lines": 334,
+   "blocked_candidate_hypothesis_tags": 0,
+   "blocker": {
+    "candidate_sha256_lf": "0efaeb11e9841a8c7ce8feb89e6271eff3b9e24981d5ca3d5e46045f6e721fcf",
+    "defects": [
+     "12 uninit-read lifted locals defaulted: OnGUI local 8 Vector2 / local 10 object / local 12 object; DrawUI local 8 GUILayoutOption[]; DrawSlotSection locals 44/82/85/88/93/134/135",
+     "BeginArea(default Rect) zero-size, scrollPosition/options default, slot label arg default",
+     "GuestGender/GuestStep default instead of reading slot fields",
+     "2 inline throw new NullReferenceException paths and default destination labels",
+     "0 HYPOTHESIS tags"
+    ]
+   }
+  }
+ },
+ "independent_review": "taming/tam23/evidence/helpers/agent-53/evidence/round2/audit_summary.json (verdict BLOCKED_FAKE_CLEAN); helper agent-54 report acknowledges round-1 candidates were not rebuilt",
+ "candidate_source": "agent-54/help-tam23 taming/tam23/helpers/agent-54/Assets/Scripts/Assembly-CSharp/{path}",
+ "unblock_command": "Obtain original Windows IL2CPP GameAssembly.dll (or a candidate generated from native jump-table recovery) and redo the affected methods (MeasureBody.Cap/BreastGain/AnalDiameter/VaginaDiameter/Depth*/AddSex/AllMaxed; DanaArmSelector switch/jump-table methods; GuestDebugUI OnGUI/DrawUI/DrawSlotSection) with HYPOTHESIS/IL-loss ledger and fresh verify_slice."
+}

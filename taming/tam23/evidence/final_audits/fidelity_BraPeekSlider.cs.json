@@ -1,0 +1,66 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\BraPeekSlider.cs",
+ "rel": "BraPeekSlider.cs",
+ "string_literals_cand": 23,
+ "strings_in_cand_not_in_ilspy_ref": [
+  "panty{step}",
+  "{braSlotName}_{step}",
+  "{text}_wet_{wetLevel}"
+ ],
+ "strings_in_cand_not_in_IL": [
+  "Bra = 2-1 Boobs sleep cut. Panty = body Spine of pose 2-2 / 3 (panty, panty_, panty_wet slots)",
+  "Finger image (a child of the slider's Handle, so it can shake without moving the handle itself)",
+  "Glow image behind the finger handle",
+  "Handle shake in pixels while snapping",
+  "How quickly accumulated penalty is drained into relaxation. Lower = slower, smoother gauge decrease",
+  "How quickly the measured speed follows the actual handle movement. Lower = smoother but slower to react",
+  "Max shake distance in pixels when moving at twice the safe speed",
+  "Relaxation lost for moving the full bar at twice the safe speed. Faster movement scales this up",
+  "Relaxation lost when released from the very top (scales with how high it was). Releasing in the lowest step is safe",
+  "Safe speed when barely asleep (relaxation 100)",
+  "Safe speed when deeply asleep (relaxation 200). Bar lengths per second (0.5 = full bar in 2 seconds)",
+  "Seconds the handle takes to snap back to the bottom",
+  "Snap Back",
+  "Speed Penalty",
+  "Speed Warning Visual",
+  "panty{step}",
+  "safeSpeed",
+  "{braSlotName}_{step}",
+  "{text}_wet_{wetLevel}"
+ ],
+ "strings_in_ref_dropped_by_cand": [
+  "Method not found @18032C750",
+  "Method not found @1803B3430",
+  "Method not found @180405B20",
+  "Method not found @180502850",
+  "Not implemented instruction: \\\"jp short 000000018055B347h\\\"",
+  "Not implemented instruction: \\\"jp short 000000018055B56Ah\\\"",
+  "Unknown call target operand: \\\"il2cpp_value_box\\\"",
+  "Unmanaged memory load: [181F44CD0]",
+  "Unmanaged memory load: [181F44D70]",
+  "Unmanaged memory load: [181F45A20]",
+  "Unmanaged memory load: [181F45A30]",
+  "Unmanaged memory load: [1829A714C]",
+  "panty{arg}",
+  "{braSlotName}_{arg3}",
+  "{text}_wet_{arg2}"
+ ],
+ "artifact_counts_ref": {
+  "lost_switch_const": 0,
+  "uninit_guard": 1,
+  "throw_nre_artifact": 2,
+  "default_literal": 13,
+  "uninitialized_default": 13
+ },
+ "artifact_counts_cand": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 0,
+  "default_literal": 0,
+  "uninitialized_default": 0
+ },
+ "notes_ref": 20,
+ "notes_cand": 0,
+ "il_notes": 28,
+ "hypothesis_tags": 10
+}

@@ -1,0 +1,288 @@
+{
+ "ActionOrderManager.cs": {
+  "exception_new": [
+   [
+    290,
+    "throw new NotSupportedException();"
+   ],
+   [
+    431,
+    "throw new NotSupportedException();"
+   ],
+   [
+    517,
+    "throw new NotSupportedException();"
+   ],
+   [
+    598,
+    "throw new NotSupportedException();"
+   ],
+   [
+    699,
+    "throw new NotSupportedException();"
+   ],
+   [
+    818,
+    "throw new NotSupportedException();"
+   ],
+   [
+    1982,
+    "throw new NullReferenceException();"
+   ]
+  ],
+  "nint_zero": [],
+  "default_decl": [
+   [
+    2045,
+    "rejectHighlightColor = default;"
+   ],
+   [
+    2046,
+    "rejectChanceSafeColor = default;"
+   ],
+   [
+    2049,
+    "rejectChanceWarningColor = default;"
+   ],
+   [
+    2053,
+    "defaultHighlightColor = default;"
+   ]
+  ],
+  "hypothesis": 14
+ },
+ "FaceZoom.cs": {
+  "exception_new": [
+   [
+    119,
+    "throw new NotSupportedException();"
+   ],
+   [
+    193,
+    "throw new NotSupportedException();"
+   ]
+  ],
+  "nint_zero": [],
+  "default_decl": [],
+  "hypothesis": 0
+ },
+ "Hstatus1Manager.cs": {
+  "exception_new": [
+   [
+    72,
+    "return (string[][])(object)new IndexOutOfRangeException();"
+   ],
+   [
+    87,
+    "return (string[][])(object)new IndexOutOfRangeException();"
+   ],
+   [
+    102,
+    "return (string[][])(object)new IndexOutOfRangeException();"
+   ],
+   [
+    117,
+    "return (string[][])(object)new IndexOutOfRangeException();"
+   ]
+  ],
+  "nint_zero": [],
+  "default_decl": [
+   [
+    186,
+    "Vector2 anchoredPosition = default;"
+   ]
+  ],
+  "hypothesis": 0
+ },
+ "LockerMiniGame/ArinFaceScript.cs": {
+  "exception_new": [
+   [
+    183,
+    "throw new NullReferenceException();"
+   ]
+  ],
+  "nint_zero": [],
+  "default_decl": [],
+  "hypothesis": 4
+ },
+ "LockerMiniGame/LockerEntryDoor.cs": {
+  "exception_new": [
+   [
+    140,
+    "throw new NotSupportedException();"
+   ]
+  ],
+  "nint_zero": [],
+  "default_decl": [],
+  "hypothesis": 0
+ },
+ "PainFlash.cs": {
+  "exception_new": [
+   [
+    144,
+    "throw new NotSupportedException();"
+   ]
+  ],
+  "nint_zero": [],
+  "default_decl": [],
+  "hypothesis": 7
+ },
+ "Reception/Controllers/DanaArmSelector.cs": {
+  "exception_new": [
+   [
+    57,
+    "return (string)(object)new NullReferenceException();"
+   ],
+   [
+    121,
+    "return (string)(object)new NullReferenceException();"
+   ],
+   [
+    154,
+    "return (string)(object)new NullReferenceException();"
+   ],
+   [
+    281,
+    "return (string)(object)new NullReferenceException();"
+   ],
+   [
+    330,
+    "return (string)(object)new NullReferenceException();"
+   ],
+   [
+    402,
+    "return (string)(object)new NullReferenceException();"
+   ],
+   [
+    421,
+    "return (string)(object)new NullReferenceException();"
+   ],
+   [
+    583,
+    "return (string)(object)new NullReferenceException();"
+   ],
+   [
+    610,
+    "return (string)(object)new NullReferenceException();"
+   ],
+   [
+    656,
+    "return (string)(object)new NullReferenceException();"
+   ],
+   [
+    698,
+    "return (string)(object)new NullReferenceException();"
+   ]
+  ],
+  "nint_zero": [
+   46,
+   64,
+   79,
+   126,
+   159,
+   175,
+   237,
+   286,
+   335,
+   368,
+   407,
+   426,
+   435,
+   451,
+   519,
+   539,
+   588,
+   615,
+   661,
+   680
+  ],
+  "default_decl": [],
+  "hypothesis": 0
+ },
+ "Reception/Data/GameState.cs": {
+  "exception_new": [],
+  "nint_zero": [
+   460,
+   580
+  ],
+  "default_decl": [],
+  "hypothesis": 2
+ },
+ "Reception/Utils/GuestDebugUI.cs": {
+  "exception_new": [
+   [
+    166,
+    "throw new NullReferenceException();"
+   ],
+   [
+    190,
+    "throw new NullReferenceException();"
+   ]
+  ],
+  "nint_zero": [],
+  "default_decl": [
+   [
+    25,
+    "Vector2 scrollPosition = default;"
+   ],
+   [
+    42,
+    "GUILayoutOption[] options = default;"
+   ],
+   [
+    64,
+    "object arg = default;"
+   ],
+   [
+    68,
+    "GuestGender guestGender = default;"
+   ],
+   [
+    70,
+    "GuestStep guestStep = default;"
+   ],
+   [
+    196,
+    "object arg4 = default;"
+   ],
+   [
+    201,
+    "object arg5 = default;"
+   ]
+  ],
+  "hypothesis": 0
+ },
+ "TMPro/Examples/Benchmark01_UGUI.cs": {
+  "exception_new": [
+   [
+    136,
+    "throw new NotSupportedException();"
+   ]
+  ],
+  "nint_zero": [],
+  "default_decl": [],
+  "hypothesis": 2
+ },
+ "WRMY/Lobby/MeasureBody.cs": {
+  "exception_new": [
+   [
+    69,
+    "return (PlayerData)(object)new NullReferenceException();"
+   ],
+   [
+    576,
+    "throw new NullReferenceException();"
+   ]
+  ],
+  "nint_zero": [
+   242
+  ],
+  "default_decl": [
+   [
+    75,
+    "float num = default;"
+   ]
+  ],
+  "hypothesis": 0
+ }
+}

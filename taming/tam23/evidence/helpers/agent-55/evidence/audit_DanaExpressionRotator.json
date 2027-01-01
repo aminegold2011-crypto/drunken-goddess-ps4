@@ -1,0 +1,74 @@
+{
+ "override": "candidates\\Assets\\Scripts\\Assembly-CSharp\\Reception\\Controllers\\DanaExpressionRotator.cs",
+ "rel": "Reception.Controllers/DanaExpressionRotator.cs",
+ "reference": "C:\\taming\\ilspy_all\\Reception.Controllers\\DanaExpressionRotator.cs",
+ "reference_exists": true,
+ "members": {
+  "types": {
+   "ref_count": 1,
+   "cand_count": 1,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  },
+  "methods": {
+   "ref_count": 2,
+   "cand_count": 2,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  },
+  "properties": {
+   "ref_count": 0,
+   "cand_count": 0,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  },
+  "fields": {
+   "ref_count": 5,
+   "cand_count": 5,
+   "missing_in_override": {},
+   "extra_in_override": {}
+  }
+ },
+ "suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 0,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 0,
+  "return false;": 0,
+  "return true;": 0,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 0,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 4,
+  "IL_comment": 0,
+  "NoteDecompilerIssue": 0,
+  "Method not found @": 0
+ },
+ "ref_suspicious": {
+  "NotImplementedException": 0,
+  "NotSupportedException": 0,
+  "throw new Exception": 0,
+  "return default;": 0,
+  "return null;": 0,
+  "return false;": 0,
+  "return true;": 0,
+  "TODO": 0,
+  "FIXME": 0,
+  "empty_method_body": 0,
+  "empty_get_set": 0,
+  "HYPOTHESIS": 0,
+  "IL_comment": 39,
+  "NoteDecompilerIssue": 16,
+  "Method not found @": 0
+ },
+ "il": {
+  "il_path": "out\\audit_il_cache\\Reception.Controllers.DanaExpressionRotator.il",
+  "lines": 765,
+  "notes": 17,
+  "notimplemented": 0,
+  "methods": 3,
+  "method_decl_count": 3
+ }
+}

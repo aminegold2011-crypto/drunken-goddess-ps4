@@ -1,0 +1,42 @@
+{
+ "override": "C:\\dgps4-a56\\work\\tam23_final\\cand_pool\\Reception\\Data\\GameState.cs",
+ "rel": "Reception/Data/GameState.cs",
+ "string_literals_cand": 6,
+ "strings_in_cand_not_in_ilspy_ref": [
+  "{0:F1}%",
+  "{orgasm:F1}%"
+ ],
+ "strings_in_cand_not_in_IL": [
+  "{orgasm:F1}%"
+ ],
+ "strings_in_ref_dropped_by_cand": [
+  "Method not found @18032B9C0",
+  "Method not found @18032C370",
+  "Method not found @1803F2F90",
+  "Method not found @180405B20",
+  "Unknown call target operand: \\\"il2cpp_value_box\\\"",
+  "Unmanaged memory load: [1829A6999]",
+  "Unmanaged memory load: [1829A699A]",
+  "Unmanaged memory load: [v110 @ rdx_v12 (Il2CppClass<Reception.Data.GuestGameState[]>)+40]",
+  "Unmanaged memory load: [v59 @ rdx_v4 (Reception.Data.GuestGameState[])+2C]",
+  "{arg:F1}%"
+ ],
+ "artifact_counts_ref": {
+  "lost_switch_const": 0,
+  "uninit_guard": 3,
+  "throw_nre_artifact": 1,
+  "default_literal": 5,
+  "uninitialized_default": 5
+ },
+ "artifact_counts_cand": {
+  "lost_switch_const": 0,
+  "uninit_guard": 2,
+  "throw_nre_artifact": 0,
+  "default_literal": 0,
+  "uninitialized_default": 0
+ },
+ "notes_ref": 10,
+ "notes_cand": 0,
+ "il_notes": 10,
+ "hypothesis_tags": 4
+}
