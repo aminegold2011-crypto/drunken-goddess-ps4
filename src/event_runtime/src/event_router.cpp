@@ -61,6 +61,25 @@ std::string payload_string(const Json& payload, std::string_view key) {
   return std::string();
 }
 
+bool payload_number(const Json& payload, std::string_view key, double* out) {
+  if (!payload.is_object() || out == nullptr) {
+    return false;
+  }
+  const Json* value = payload.find(key);
+  if (value == nullptr) {
+    return false;
+  }
+  if (value->is_real()) {
+    *out = value->as_double();
+    return true;
+  }
+  if (value->is_integer()) {
+    *out = static_cast<double>(value->as_int());
+    return true;
+  }
+  return false;
+}
+
 void add_unique(std::vector<std::string>& values, const std::string& value) {
   if (std::find(values.begin(), values.end(), value) == values.end()) {
     values.push_back(value);
@@ -220,17 +239,126 @@ int RecordingSaveService::count_kind(std::string_view kind) const {
 // Concrete runtime services
 // ---------------------------------------------------------------------------
 
+void RuntimeDialogueService::on_dialogue_event(
+    const story::OutputEvent& event) {
+  events_.push_back(event);
+  const Json& payload = event.payload;
+  if (event.kind == "dialogue") {
+    // Decoded BCS_ChobiCommand_Dialogue payload (src/story/src/vm.cpp):
+    // text_key (StringTableEntry key) and auto flag.
+    const std::string text_key = payload_string(payload, "text_key");
+    if (!text_key.empty()) {
+      state_.dialogue.last_text_key = text_key;
+    }
+    state_.dialogue.last_auto = payload_bool(payload, "auto", false);
+    state_.dialogue.dialogue_lines += 1;
+  } else {
+    // Wait-category UI flow waits (wait_next, wait_script_time,
+    // wait_select_glass, ...). Note the kind `wait` (CBS_Command_Wait) is
+    // classified as Control and never reaches this service; timed wait_*
+    // payloads expose `seconds` or `duration` when present.
+    state_.dialogue.wait_events += 1;
+    state_.dialogue.last_wait_kind = event.kind;
+    double seconds = 0.0;
+    if (payload_number(payload, "seconds", &seconds) ||
+        payload_number(payload, "duration", &seconds)) {
+      state_.dialogue.last_wait_seconds = seconds;
+      state_.dialogue.total_wait_seconds += seconds;
+    }
+  }
+}
+
+int RuntimeDialogueService::count_kind(std::string_view kind) const {
+  return count_kind_in(events_, kind);
+}
+
 void RuntimeAudioService::on_audio_event(const story::OutputEvent& event) {
   events_.push_back(event);
+  const Json& payload = event.payload;
   if (event.kind == "set_challenge_bgm_level") {
-    const int level = static_cast<int>(payload_int(event.payload, "level", 0));
+    const int level = static_cast<int>(payload_int(payload, "level", 0));
     state_.search.challenge_bgm_level = level;
     state_.challenge.bgm_game_level = level;
+  } else if (event.kind == "play_bgm") {
+    const std::string sound_path = payload_string(payload, "sound_path");
+    if (!sound_path.empty()) {
+      state_.audio.current_bgm = sound_path;
+    }
+    state_.audio.bgm_plays += 1;
+  } else if (event.kind == "stop_bgm") {
+    state_.audio.current_bgm.clear();
+    state_.audio.bgm_stops += 1;
+  } else if (event.kind == "play_se") {
+    const std::string sound_path = payload_string(payload, "sound_path");
+    if (!sound_path.empty()) {
+      state_.audio.last_se = sound_path;
+    }
+    state_.audio.se_plays += 1;
+  } else if (event.kind == "set_bgm_volume") {
+    state_.audio.bgm_volume_sets += 1;
+    double volume = 0.0;
+    if (payload_number(payload, "volume", &volume)) {
+      state_.audio.has_bgm_volume = true;
+      state_.audio.bgm_volume = volume;
+    }
   }
 }
 
 int RuntimeAudioService::count_kind(std::string_view kind) const {
   return count_kind_in(events_, kind);
+}
+
+void RuntimePresentationService::on_presentation_event(
+    RouteCategory category, const story::OutputEvent& event) {
+  events_.push_back(event);
+  categories_.push_back(category);
+  const Json& payload = event.payload;
+  if (event.kind == "show_ending") {
+    state_.presentation.ending_visible = true;
+    state_.presentation.ending_shows += 1;
+    state_.presentation.ending_heading_key =
+        payload_string(payload, "heading_key");
+    state_.presentation.ending_name_key = payload_string(payload, "name_key");
+    state_.presentation.ending_voice_key =
+        payload_string(payload, "voice_key");
+    state_.presentation.ending_image_path = payload_string(payload, "image");
+    double fade_seconds = 0.0;
+    if (payload_number(payload, "fade_seconds", &fade_seconds)) {
+      state_.presentation.ending_fade_seconds = fade_seconds;
+    }
+  } else if (event.kind == "hide_ending") {
+    state_.presentation.ending_visible = false;
+    state_.presentation.ending_hides += 1;
+    double fade_seconds = 0.0;
+    if (payload_number(payload, "fade_seconds", &fade_seconds)) {
+      state_.presentation.ending_fade_seconds = fade_seconds;
+    }
+    double keep_back_seconds = 0.0;
+    if (payload_number(payload, "keep_back_seconds", &keep_back_seconds)) {
+      state_.presentation.ending_keep_back_seconds = keep_back_seconds;
+    }
+  } else if (event.kind == "fade_in" || event.kind == "fade_out") {
+    const bool fade_out = event.kind == "fade_out";
+    state_.presentation.faded_out = fade_out;
+    if (fade_out) {
+      state_.presentation.fade_outs += 1;
+    } else {
+      state_.presentation.fade_ins += 1;
+    }
+    double duration = 0.0;
+    if (payload_number(payload, "duration", &duration)) {
+      state_.presentation.last_fade_seconds = duration;
+    }
+  }
+}
+
+int RuntimePresentationService::count_kind(std::string_view kind) const {
+  return count_kind_in(events_, kind);
+}
+
+int RuntimePresentationService::count_category(RouteCategory category) const {
+  return static_cast<int>(
+      std::count(categories_.begin(), categories_.end(), category));
 }
 
 void RuntimeGameplayService::on_gameplay_event(
@@ -371,18 +499,21 @@ int RuntimeSaveService::count_kind(std::string_view kind) const {
 void EventRouter::adopt_dialogue_service(
     std::unique_ptr<DialogueService> service) {
   dialogue_ = service.get();
+  runtime_dialogue_ = nullptr;
   owned_dialogue_.push_back(std::move(service));
 }
 
 void EventRouter::adopt_audio_service(
     std::unique_ptr<AudioService> service) {
   audio_ = service.get();
+  runtime_audio_ = nullptr;
   owned_audio_.push_back(std::move(service));
 }
 
 void EventRouter::adopt_presentation_service(
     std::unique_ptr<PresentationService> service) {
   presentation_ = service.get();
+  runtime_presentation_ = nullptr;
   owned_presentation_.push_back(std::move(service));
 }
 
@@ -399,7 +530,32 @@ void EventRouter::adopt_save_service(std::unique_ptr<SaveService> service) {
 
 RuntimeGameplayService& EventRouter::bind_runtime_services(
     RuntimeState& state, const gameplay::search::Catalog* catalog) {
-  adopt_audio_service(std::make_unique<RuntimeAudioService>(state));
+  // Dialogue/audio/presentation slots that already hold a caller-installed
+  // service keep it (the Runtime* accessors stay null for those slots).
+  // Slots created by an earlier bind_runtime_services() call are recreated so
+  // they keep updating the `state` passed here. Gameplay/save are always
+  // adopted.
+  if (dialogue_ == nullptr || dialogue_ == runtime_dialogue_) {
+    auto dialogue_service = std::make_unique<RuntimeDialogueService>(state);
+    RuntimeDialogueService* dialogue_reference = dialogue_service.get();
+    adopt_dialogue_service(std::move(dialogue_service));
+    runtime_dialogue_ = dialogue_reference;
+  }
+  if (audio_ == nullptr || audio_ == runtime_audio_) {
+    auto audio_service = std::make_unique<RuntimeAudioService>(state);
+    RuntimeAudioService* audio_reference = audio_service.get();
+    adopt_audio_service(std::move(audio_service));
+    runtime_audio_ = audio_reference;
+  }
+  if (presentation_ == nullptr || presentation_ == runtime_presentation_) {
+    auto presentation_service =
+        std::make_unique<RuntimePresentationService>(state);
+    RuntimePresentationService* presentation_reference =
+        presentation_service.get();
+    adopt_presentation_service(std::move(presentation_service));
+    runtime_presentation_ = presentation_reference;
+  }
+
   auto gameplay_service =
       std::make_unique<RuntimeGameplayService>(state, catalog);
   RuntimeGameplayService& reference = *gameplay_service;

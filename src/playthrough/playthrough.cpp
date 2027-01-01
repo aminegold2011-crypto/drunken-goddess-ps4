@@ -26,7 +26,9 @@
 #include "gameplay/main_game_session.h"
 #include "gameplay/scoring.h"
 #include "gameplay/search_runtime.h"
+#include "gameplay/story_event_bridge.h"
 #include "gameplay/story_script_runner.h"
+#include "dg/event_runtime/event_router.hpp"
 #include "scoring_ui/scoring_ui.h"
 #include "ui/flow/ui_flow_runtime.h"
 #include "ui/runtime/ui_catalog.h"
@@ -639,6 +641,17 @@ PlaythroughResult run_playthrough(const PlaythroughOptions& options) {
     if (round.trace.empty()) {
         return fail("run_full_round_scenario returned an empty trace");
     }
+    // fix12 R2-3: replay the decoded OutputEvents recorded by every
+    // StoryScriptRunner execution through EventRouter so the concrete runtime
+    // services (RuntimeDialogue/Audio/Presentation/Gameplay/SaveService) apply
+    // them over a RuntimeState; only summary counters are exported so the
+    // playthrough trace body stays unchanged.
+    dg::event_runtime::RuntimeState play_state =
+        dg::event_runtime::make_runtime_state(&search::default_catalog());
+    dg::event_runtime::EventRouter play_router;
+    play_router.bind_runtime_services(play_state, &search::default_catalog());
+    const session::StoryEventRouteSummary play_route =
+        session::route_script_events(story_runner->executions(), play_router);
     {
         Obj state;
         state["screen"] = string_field("bar_round");
@@ -788,6 +801,32 @@ PlaythroughResult run_playthrough(const PlaythroughOptions& options) {
         result.counters["script_commands_executed"] = executed_commands;
         result.counters["script_faults"] = script_faults;
     }
+    result.counters["script_events_dispatched"] =
+        static_cast<long long>(play_route.events_dispatched);
+    result.counters["script_events_routed"] =
+        static_cast<long long>(play_route.routed_events);
+    result.counters["script_events_unrouted"] =
+        static_cast<long long>(play_route.unrouted_events);
+    result.counters["script_events_lifecycle"] =
+        static_cast<long long>(play_route.lifecycle_events);
+    result.counters["script_events_control"] =
+        static_cast<long long>(play_route.control_events);
+    result.counters["script_endings_recorded"] =
+        static_cast<long long>(play_route.count_kind("achieve_ending"));
+    result.counters["script_ending_shows"] =
+        static_cast<long long>(play_route.count_kind("show_ending"));
+    result.counters["script_ending_hides"] =
+        static_cast<long long>(play_route.count_kind("hide_ending"));
+    result.counters["script_bgm_plays"] =
+        static_cast<long long>(play_route.count_kind("play_bgm"));
+    result.counters["script_bgm_stops"] =
+        static_cast<long long>(play_route.count_kind("stop_bgm"));
+    result.counters["script_se_plays"] =
+        static_cast<long long>(play_route.count_kind("play_se"));
+    result.counters["script_dialogue_events"] =
+        static_cast<long long>(play_route.count_category("dialogue"));
+    result.counters["script_wait_events"] =
+        static_cast<long long>(play_route.count_category("wait"));
     result.counters["audio_cue_records"] = audio_cue_records;
     result.counters["audio_cue_bgm"] = audio_cue_bgm;
     result.counters["audio_cue_one_shot"] = audio_cue_one_shot;
