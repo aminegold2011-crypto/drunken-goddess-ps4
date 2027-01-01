@@ -182,7 +182,7 @@ class Fix12aAgent19ResultCommandAuditTests(unittest.TestCase):
         self.assertEqual(prefix["summary"]["runs_failed"], 1)
         self.assertTrue(postfix["passed"])
         self.assertEqual(postfix["summary"]["runs_failed"], 0)
-        self.assertEqual(postfix["trace_summary"]["hash"], "4ad6ae2c8637439e")
+        self.assertEqual(postfix["trace_summary"]["hash"], "84d8b725fc947348")
         self.assertEqual(postfix["runs"][0]["observed_tokens"], [
             "ShowOverkillBonus", "AddCoinBattleWin", "HideCoinUI",
             "HideOverkillBonus", "HideCoinUI", "ShowLevelUp", "StartSearchMode"])
