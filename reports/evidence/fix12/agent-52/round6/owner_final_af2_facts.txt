@@ -1,0 +1,10 @@
+# owner final af2ddd78 source facts (reproduced by helper agent-52 at 2027-01-01)
+src/ps4_app/runtime_engine.cpp:853: status.gameplay_endings_recorded =
+src/ps4_app/runtime_engine.cpp:929: (void)search_runtime->persist();
+src/gameplay/main_game_session.cpp:2968: ctx.progress->reset_progress_for_new_game();
+tools/gameplay/fix12a_agent28_abort_callback_audit.py:470: ok = (len(a) == 5 and a[1] == "true" and a[2] == "on_done" and
+docs/parity_playthrough.md:32: Record composition of the full trace (`769` records = header + `767` body +
+docs/parity_playthrough.md:38: | `event` | 595 |
+tools/gameplay/check_duplicate_dg_tests.py present in af2ddd78: False
+--- owner af2 localStorage: source status-related lines ---
+src/gameplay/scoring.cpp:1887: status_obj["byte_0x120"] = JsonValue::make_number(0.0);

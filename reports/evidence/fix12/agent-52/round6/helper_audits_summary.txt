@@ -1,0 +1,11 @@
+=== tools\parity\fix12_agent6_coin_flow_order_audit.py rc=0 :: PASS: 93/93 checks decoded_sha256=4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c
+=== tools\parity\fix12a_agent19_result_command_audit.py rc=0 :: PASS: 1 result-script run(s), 7 checks, 0 mismatches (trace hash 84d8b725fc947348)
+=== tools\parity\fix12a_agent52_polarity_bridge_audit.py rc=0 :: fix12a-agent52-polarity-bridge: checked=42 passed=42 failed=0 -> PASS
+=== tools\parity\fix12_agent53_f2_markfamwon_polarity_audit.py rc=0 :: fix12-agent53-f2-polarity: checked=36 passed=36 failed=0 skipped=0 -> PASS
+=== tools\parity\fix12_agent57_overkill_branch_audit.py rc=0 ::   [PASS] showoverkillbonus_reachable_from_famoverkill_then
+=== tools\parity\fix12_condition_default_probe.py rc=0 :: PASS: 11/11 offline checks, 7/7 exe checks
+=== tools\parity\fix12_script_command_spec.py rc=0 :: PASS: 81 script checks, 7 exe checks
+=== tools\parity\fix12_agent57_event_id_audit.py rc=0 ::   id 1022 kGameOverSkipGrowth      line 101
+=== tools\gameplay\fix12_f5_evidence_audit.py rc=0 :: VERDICT PASS
+=== tools\gameplay\fix12a_agent56_restart_audit.py rc=0 :: Summary: 26/26 checks passed, 0 failed
+dgps4.fix12-agent9-save-load-f2-f7-audit/1 pass=1 checks=26/26 skipped=0 errors=0
