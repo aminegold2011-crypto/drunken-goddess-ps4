@@ -1,0 +1,341 @@
+{
+ "agent": 1,
+ "binaries": {
+  "dg_boot_harness_cli.exe_sha256": "d345ca4f49f2186d202a8c5a58ca14f64035d78b543a90c36c74024b1baac19a",
+  "dg_playthrough.exe_sha256": "b8435e30b613d4c20f7e2a79234ef8183ef89351a7333d8bd2941aae782993ef",
+  "dg_runtime.exe_sha256": "bbd0117a23a12e3c35f1ae514c0aab7487d8385682fe470276a312f162520122"
+ },
+ "candidate": {
+  "base_main": "eb38eb2d671d5b76367386ca4295f88bed61cb78",
+  "p93_commit": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+  "p95_commit": "a520f1f10b4615923f5560f90e2937974afea171",
+  "worktree_head": "a520f1f10b4615923f5560f90e2937974afea171"
+ },
+ "fresh_run": {
+  "body_records": 731,
+  "deterministic_runs": 2,
+  "final_screen": "load",
+  "final_tick": 2674,
+  "records": 733,
+  "save_files": {
+   "GameData.sav": {
+    "bytes": 4623,
+    "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"
+   },
+   "GameUserSettings.ini": {
+    "bytes": 464,
+    "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+   },
+   "SystemData.sav": {
+    "bytes": 1869,
+    "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071"
+   }
+  },
+  "trace_bytes": 99258,
+  "trace_sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+ },
+ "results": {
+  "ctest": {
+   "failed": 0,
+   "passed": 198,
+   "seconds": 41.6,
+   "total": 198
+  },
+  "p20_agent31_check": {
+   "checks_passed": 9,
+   "checks_total": 9,
+   "pass": true
+  },
+  "p20_agent31_check_golden_committed": {
+   "pass": false,
+   "reason": "golden schema dg-p20-trace-golden-v1 vs expected dg-p20-acceptance-golden-v1 (incompatible format; 5 schema errors)"
+  },
+  "p20_agent31_run": {
+   "checks_passed": 3,
+   "checks_total": 3,
+   "deterministic": true,
+   "pass": true
+  },
+  "p20_agent35_acceptance_audit": {
+   "failed": [
+    "deliverables.reference_trace_and_golden"
+   ],
+   "gaps": 8,
+   "hard_checks_passed": 17,
+   "hard_checks_total": 18,
+   "verdict": "FAIL"
+  },
+  "p20_agent47_scoring_flow_be9a": {
+   "failures": [
+    "session.entries"
+   ],
+   "ok": false,
+   "passed": 78,
+   "total": 79
+  },
+  "p20_agent47_scoring_flow_default": {
+   "failures": [
+    "session.entries",
+    "session.trace_hash"
+   ],
+   "ok": false,
+   "passed": 77,
+   "total": 79
+  },
+  "p20_agent9_host_integration": {
+   "checks_passed": 9,
+   "checks_total": 10,
+   "failed": [
+    "linkage"
+   ],
+   "linkage_note": "checker only matches MinGW libdg_*.a tokens; clang-cl ABI build emits lib/dg_*.lib; independent build.ninja link-line check PASS: 28 dg libs incl all 8 required, no dg_runtime, exe has no app_scene",
+   "pass": false
+  },
+  "p20_trace_tool_check_golden_committed": {
+   "mismatches": 6,
+   "pass": false
+  },
+  "p20_trace_tool_check_golden_proposed": {
+   "golden_bytes": 2595,
+   "golden_sha256": "75341afa11140aff0dffc0bc440c5b224604e93a5a7f62e469166dcc226d1574",
+   "pass": true
+  },
+  "p20_trace_tool_determinism": {
+   "identical": true,
+   "pass": true,
+   "runs": 2
+  },
+  "p20_trace_tool_validate": {
+   "pass": true
+  },
+  "p89_port_vs_original_fresh": {
+   "exact_pass": "0/6",
+   "missing_port_screens": [
+    "bar_round",
+    "cutscene",
+    "load",
+    "menu",
+    "pause",
+    "result",
+    "search",
+    "settings"
+   ],
+   "original_records": [
+    178,
+    32,
+    106
+   ],
+   "original_screenshots": 66,
+   "port_records": [
+    60,
+    60
+   ],
+   "port_replay_sha256": [
+    "ba36a83fbfe8050ade8864b30d51ecac4d06a736e1bdd7c9d8a31752bf025e54",
+    "98948815db35c5d7f240412667225a3fc6bdead50dcc44bd0fca288695054659"
+   ],
+   "port_screenshots": 0,
+   "runtime_pass": "0/6",
+   "semantic_matches": "0/6",
+   "verdict": "ORIGINAL_PARITY_GAP"
+  },
+  "python_test_p20": {
+   "failed": 0,
+   "seconds": 28.7,
+   "skipped": 2,
+   "tests": 134
+  },
+  "run_parity_gate_require_original_host_smoke": {
+   "gate_failed": 0,
+   "gate_passed": 6,
+   "host_smoke_ok": true,
+   "loaded_only": 3,
+   "pass": true,
+   "require_original": true
+  },
+  "run_parity_validate": {
+   "pass": true
+  },
+  "run_parity_validate_manifest": {
+   "coverage_gaps": [],
+   "entries": 9,
+   "gate": 6,
+   "pass": true,
+   "records": 446,
+   "sources": {
+    "original": 3,
+    "synthetic": 6
+   }
+  },
+  "state_sequence_compare": {
+   "comparisons": {
+    "p02.full_flow": {
+     "extra_port_screens": [
+      "gameplay",
+      "save",
+      "video"
+     ],
+     "input_keys_equal": false,
+     "lcs_screen_runs": 8,
+     "missing_original_screens": [
+      "cutscene"
+     ],
+     "shared_transitions": [
+      [
+       "pause",
+       "settings"
+      ],
+      [
+       "pause",
+       "title"
+      ],
+      [
+       "settings",
+       "pause"
+      ]
+     ]
+    },
+    "p49.boot_title": {
+     "extra_port_screens": [
+      "bar_round",
+      "gameplay",
+      "load",
+      "pause",
+      "result",
+      "save",
+      "search",
+      "video"
+     ],
+     "input_keys_equal": false,
+     "lcs_screen_runs": 5,
+     "missing_original_screens": [
+      "cutscene"
+     ],
+     "shared_transitions": [
+      [
+       "title",
+       "menu"
+      ]
+     ]
+    },
+    "p49.late_flow": {
+     "extra_port_screens": [
+      "boot",
+      "gameplay",
+      "load",
+      "save",
+      "video"
+     ],
+     "input_keys_equal": false,
+     "lcs_screen_runs": 4,
+     "missing_original_screens": [
+      "cutscene"
+     ],
+     "shared_transitions": [
+      [
+       "bar_round",
+       "search"
+      ],
+      [
+       "pause",
+       "settings"
+      ]
+     ]
+    }
+   },
+   "originals": {
+    "p02.full_flow": {
+     "gate": false,
+     "records": 178,
+     "runs": [
+      "boot",
+      "title",
+      "settings",
+      "menu",
+      "cutscene",
+      "bar_round",
+      "result",
+      "pause",
+      "settings",
+      "pause",
+      "title",
+      "load",
+      "bar_round",
+      "menu",
+      "search"
+     ],
+     "screenshots": 32,
+     "state_count": 15,
+     "tick_rate": 1000
+    },
+    "p49.boot_title": {
+     "gate": false,
+     "records": 32,
+     "runs": [
+      "boot",
+      "title",
+      "settings",
+      "title",
+      "menu",
+      "cutscene"
+     ],
+     "screenshots": 13,
+     "state_count": 6,
+     "tick_rate": 1000
+    },
+    "p49.late_flow": {
+     "gate": false,
+     "records": 106,
+     "runs": [
+      "title",
+      "bar_round",
+      "search",
+      "bar_round",
+      "cutscene",
+      "bar_round",
+      "result",
+      "pause",
+      "settings",
+      "menu"
+     ],
+     "screenshots": 21,
+     "state_count": 10,
+     "tick_rate": 1000
+    }
+   },
+   "port_screen_runs": [
+    "boot",
+    "video",
+    "title",
+    "gameplay",
+    "pause",
+    "settings",
+    "pause",
+    "gameplay",
+    "pause",
+    "title",
+    "menu",
+    "bar_round",
+    "search",
+    "result",
+    "save",
+    "load"
+   ],
+   "port_state_records": 74
+  }
+ },
+ "row": "P06-B",
+ "schema": "par06-p06b-evidence-summary/1",
+ "toolchain": {
+  "build_dir": "C:/dgps4-a1/work/par06b_a1/build",
+  "cmake": "3.31.6",
+  "compiler": "clang 20.1.8 (x86_64-pc-windows-msvc) + lld-link",
+  "config": "Release",
+  "ninja": "1.13.2",
+  "python": "3.12.10"
+ },
+ "verdict": {
+  "candidate_behavior_vs_committed_p20_golden": "MISMATCH (stale 732-rec golden/docs/audit pins; fresh candidate trace 733 rec/47417b66 deterministic and valid)",
+  "original_vs_port_state_sequence": "BLOCKED / ORIGINAL_PARITY_GAP (original reference traces gate=false at tick_rate 1000 with screenshots; no per-tick original runtime trace; port misses cutscene and original curated screen states; p89 fresh replays 0/6 exact/runtime/semantic)"
+ }
+}

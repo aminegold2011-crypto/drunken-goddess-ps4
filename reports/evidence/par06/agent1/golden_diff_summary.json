@@ -1,0 +1,184 @@
+{
+ "check_golden_committed": "(pass=false) 6 mismatches: trace_sha256, trace_bytes, records, record_counts, cues, save_load profile digest/size; regenerated proposed golden 2595 B sha256 75341afa11140aff0dffc0bc440c5b224604e93a5a7f62e469166dcc226d1574 validates fresh trace PASS",
+ "committed": {
+  "bytes": 99102,
+  "path": "analysis/parity/p20_full_playthrough.trace.jsonl",
+  "records": 732,
+  "sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+  "summary_counters": {
+   "body_records": 730,
+   "records": 732,
+   "save_profile_bytes": 5752,
+   "save_profile_sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+   "session_entries": 559,
+   "session_trace_hash": "f142f4eacaa64e57"
+  }
+ },
+ "diff_counts": {
+  "actual_records": 733,
+  "compared_record_pairs": 731,
+  "extra_records": 1,
+  "float_fields_compared": 0,
+  "golden_records": 732,
+  "ignored_records_actual": 0,
+  "ignored_records_golden": 0,
+  "mismatches": 514,
+  "missing_records": 0,
+  "numeric_fields_compared": 660
+ },
+ "first_extra_record": {
+  "fresh_line_1based": 140,
+  "record": {
+   "data": {
+    "seq": 10,
+    "state": "Start"
+   },
+   "detail": "level=1 round=1 fam_alcohol_max=6 round_cost_base=10 hard=false",
+   "name": "level_runtime",
+   "tick": 2571,
+   "type": "event"
+  }
+ },
+ "fresh": {
+  "bytes": 99258,
+  "path": "work/par06b_a1/run1/trace.jsonl",
+  "records": 733,
+  "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+  "summary_counters": {
+   "body_records": 731,
+   "records": 733,
+   "save_profile_bytes": 4623,
+   "save_profile_sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+   "session_entries": 560,
+   "session_trace_hash": "be9a6e1aeb039f74"
+  }
+ },
+ "fresh_header_stale_literal": "(559-entry reference trace hash be9a6e1aeb039f74) emitted by src/playthrough/playthrough.cpp:1449 while summary counters session_entries=560 and session_trace_hash=be9a6e1aeb039f74",
+ "mismatch_kinds": {
+  "extra_record": 1,
+  "value_mismatch": 513
+ },
+ "mismatch_paths": {
+  "event": 1,
+  "event.data.seq": 495,
+  "event.detail": 7,
+  "event.name": 1,
+  "save.sha256": 2,
+  "save.size": 2,
+  "summary.counters.body_records": 1,
+  "summary.counters.records": 1,
+  "summary.counters.save_profile_bytes": 1,
+  "summary.counters.save_profile_sha256": 1,
+  "summary.counters.session_entries": 1,
+  "summary.counters.session_trace_hash": 1
+ },
+ "non_event_mismatches": [
+  {
+   "actual": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+   "golden": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+   "kind": "value_mismatch",
+   "path": "save.sha256",
+   "record_index": 723,
+   "rule": "exact string equality",
+   "tick": 2651
+  },
+  {
+   "abs_delta": 1129,
+   "actual": 4623,
+   "golden": 5752,
+   "kind": "value_mismatch",
+   "path": "save.size",
+   "record_index": 723,
+   "rule": "integer equality (exact)",
+   "tick": 2651
+  },
+  {
+   "actual": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+   "golden": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+   "kind": "value_mismatch",
+   "path": "save.sha256",
+   "record_index": 727,
+   "rule": "exact string equality",
+   "tick": 2671
+  },
+  {
+   "abs_delta": 1129,
+   "actual": 4623,
+   "golden": 5752,
+   "kind": "value_mismatch",
+   "path": "save.size",
+   "record_index": 727,
+   "rule": "integer equality (exact)",
+   "tick": 2671
+  },
+  {
+   "abs_delta": 1,
+   "actual": 731,
+   "golden": 730,
+   "kind": "value_mismatch",
+   "path": "summary.counters.body_records",
+   "record_index": 731,
+   "rule": "integer equality (exact)",
+   "tick": 2674
+  },
+  {
+   "abs_delta": 1,
+   "actual": 733,
+   "golden": 732,
+   "kind": "value_mismatch",
+   "path": "summary.counters.records",
+   "record_index": 731,
+   "rule": "integer equality (exact)",
+   "tick": 2674
+  },
+  {
+   "abs_delta": 1129,
+   "actual": 4623,
+   "golden": 5752,
+   "kind": "value_mismatch",
+   "path": "summary.counters.save_profile_bytes",
+   "record_index": 731,
+   "rule": "integer equality (exact)",
+   "tick": 2674
+  },
+  {
+   "actual": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+   "golden": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+   "kind": "value_mismatch",
+   "path": "summary.counters.save_profile_sha256",
+   "record_index": 731,
+   "rule": "exact string equality",
+   "tick": 2674
+  },
+  {
+   "abs_delta": 1,
+   "actual": 560,
+   "golden": 559,
+   "kind": "value_mismatch",
+   "path": "summary.counters.session_entries",
+   "record_index": 731,
+   "rule": "integer equality (exact)",
+   "tick": 2674
+  },
+  {
+   "actual": "be9a6e1aeb039f74",
+   "golden": "f142f4eacaa64e57",
+   "kind": "value_mismatch",
+   "path": "summary.counters.session_trace_hash",
+   "record_index": 731,
+   "rule": "exact string equality",
+   "tick": 2674
+  }
+ ],
+ "schema": "par06-p06b-golden-diff-summary/1",
+ "stale_artifacts": [
+  "analysis/parity/p20_trace_golden.json",
+  "analysis/parity/p20_full_playthrough.trace.jsonl",
+  "docs/parity_playthrough.md (lines 32,53,141,151-154,164-166,207-208,214-217,226,266-269,282)",
+  "reports/tasks/p20.md (lines 11-12,40,44,51,85,90,95)",
+  "tools/parity/p20_agent47_scoring_flow_audit.py (lines 57-61)",
+  "analysis/parity/p20_agent21_reference_flow_evidence.json (559/f142f4 oracle pins)",
+  "analysis/parity/p20_agent9_host_integration.json (old 732/99102/8b579471 pins)"
+ ],
+ "tool": "commands run by agent-1 P06-B"
+}

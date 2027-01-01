@@ -1,0 +1,1973 @@
+{
+ "comparisons": {
+  "p02.full_flow": {
+   "common_screens": [
+    "bar_round",
+    "boot",
+    "load",
+    "menu",
+    "pause",
+    "result",
+    "search",
+    "settings",
+    "title"
+   ],
+   "common_transitions": [
+    [
+     "pause",
+     "settings"
+    ],
+    [
+     "pause",
+     "title"
+    ],
+    [
+     "settings",
+     "pause"
+    ]
+   ],
+   "extra_port_screens_not_in_original": [
+    "gameplay",
+    "save",
+    "video"
+   ],
+   "extra_port_transitions": [
+    [
+     "boot",
+     "video"
+    ],
+    [
+     "video",
+     "title"
+    ],
+    [
+     "title",
+     "gameplay"
+    ],
+    [
+     "gameplay",
+     "pause"
+    ],
+    [
+     "pause",
+     "gameplay"
+    ],
+    [
+     "gameplay",
+     "pause"
+    ],
+    [
+     "title",
+     "menu"
+    ],
+    [
+     "menu",
+     "bar_round"
+    ],
+    [
+     "bar_round",
+     "search"
+    ],
+    [
+     "search",
+     "result"
+    ],
+    [
+     "result",
+     "save"
+    ],
+    [
+     "save",
+     "load"
+    ]
+   ],
+   "input_keys_equal": false,
+   "lcs_screen_runs": 8,
+   "lcs_screen_runs_seq": [
+    "boot",
+    "title",
+    "settings",
+    "pause",
+    "pause",
+    "title",
+    "bar_round",
+    "search"
+   ],
+   "lcs_state_screens": 8,
+   "missing_original_screens_not_entered_by_port": [
+    "cutscene"
+   ],
+   "original_gate": false,
+   "original_input_count": 24,
+   "original_input_keys": [
+    "ENTER",
+    "ENTER",
+    "W",
+    "W",
+    "W",
+    "W",
+    "ENTER",
+    "ENTER",
+    "ENTER",
+    "ENTER",
+    "ENTER",
+    "ENTER",
+    "ENTER",
+    "ENTER",
+    "ENTER",
+    "SPACE",
+    "ESC",
+    "ESC",
+    "ESC",
+    "W",
+    "ESC",
+    "W",
+    "W",
+    "E"
+   ],
+   "original_run_screens": [
+    "boot",
+    "title",
+    "settings",
+    "menu",
+    "cutscene",
+    "bar_round",
+    "result",
+    "pause",
+    "settings",
+    "pause",
+    "title",
+    "load",
+    "bar_round",
+    "menu",
+    "search"
+   ],
+   "original_screenshot_records": 32,
+   "original_source": "original",
+   "original_status": null,
+   "original_tick_rate": 1000,
+   "original_transitions_missing_from_port": [
+    [
+     "boot",
+     "title"
+    ],
+    [
+     "title",
+     "settings"
+    ],
+    [
+     "settings",
+     "menu"
+    ],
+    [
+     "menu",
+     "cutscene"
+    ],
+    [
+     "cutscene",
+     "bar_round"
+    ],
+    [
+     "bar_round",
+     "result"
+    ],
+    [
+     "result",
+     "pause"
+    ],
+    [
+     "title",
+     "load"
+    ],
+    [
+     "load",
+     "bar_round"
+    ],
+    [
+     "bar_round",
+     "menu"
+    ],
+    [
+     "menu",
+     "search"
+    ]
+   ],
+   "port_input_count": 39,
+   "port_input_keys": [
+    "Down",
+    "Down",
+    "Enter",
+    "Enter",
+    "Escape",
+    "Escape",
+    "Enter",
+    "Enter",
+    "Down",
+    "Down",
+    "Enter",
+    "Enter",
+    "R",
+    "R",
+    "Down",
+    "Down",
+    "Enter",
+    "Enter",
+    "Backspace",
+    "Backspace",
+    "Down",
+    "Down",
+    "Enter",
+    "Enter",
+    "Enter",
+    "Enter",
+    "Escape",
+    "Escape",
+    "Escape",
+    "Escape",
+    "Down",
+    "Down",
+    "Down",
+    "Down",
+    "Enter",
+    "Enter",
+    "Left",
+    "Left",
+    "Enter"
+   ],
+   "port_run_screens": [
+    "boot",
+    "video",
+    "title",
+    "gameplay",
+    "pause",
+    "settings",
+    "pause",
+    "gameplay",
+    "pause",
+    "title",
+    "menu",
+    "bar_round",
+    "search",
+    "result",
+    "save",
+    "load"
+   ],
+   "port_screenshot_records": 0,
+   "port_tick_rate": 60,
+   "raw_state_names_common": [],
+   "record_counts_equal": false,
+   "screen_run_sequence_equal": false,
+   "state_screen_sequence_equal": false
+  },
+  "p49.boot_title": {
+   "common_screens": [
+    "boot",
+    "menu",
+    "settings",
+    "title"
+   ],
+   "common_transitions": [
+    [
+     "title",
+     "menu"
+    ]
+   ],
+   "extra_port_screens_not_in_original": [
+    "bar_round",
+    "gameplay",
+    "load",
+    "pause",
+    "result",
+    "save",
+    "search",
+    "video"
+   ],
+   "extra_port_transitions": [
+    [
+     "boot",
+     "video"
+    ],
+    [
+     "video",
+     "title"
+    ],
+    [
+     "title",
+     "gameplay"
+    ],
+    [
+     "gameplay",
+     "pause"
+    ],
+    [
+     "pause",
+     "settings"
+    ],
+    [
+     "settings",
+     "pause"
+    ],
+    [
+     "pause",
+     "gameplay"
+    ],
+    [
+     "gameplay",
+     "pause"
+    ],
+    [
+     "pause",
+     "title"
+    ],
+    [
+     "menu",
+     "bar_round"
+    ],
+    [
+     "bar_round",
+     "search"
+    ],
+    [
+     "search",
+     "result"
+    ],
+    [
+     "result",
+     "save"
+    ],
+    [
+     "save",
+     "load"
+    ]
+   ],
+   "input_keys_equal": false,
+   "lcs_screen_runs": 5,
+   "lcs_screen_runs_seq": [
+    "boot",
+    "title",
+    "settings",
+    "title",
+    "menu"
+   ],
+   "lcs_state_screens": 5,
+   "missing_original_screens_not_entered_by_port": [
+    "cutscene"
+   ],
+   "original_gate": false,
+   "original_input_count": 2,
+   "original_input_keys": [
+    "ENTER",
+    "SPACE"
+   ],
+   "original_run_screens": [
+    "boot",
+    "title",
+    "settings",
+    "title",
+    "menu",
+    "cutscene"
+   ],
+   "original_screenshot_records": 13,
+   "original_source": "original",
+   "original_status": null,
+   "original_tick_rate": 1000,
+   "original_transitions_missing_from_port": [
+    [
+     "boot",
+     "title"
+    ],
+    [
+     "title",
+     "settings"
+    ],
+    [
+     "settings",
+     "title"
+    ],
+    [
+     "menu",
+     "cutscene"
+    ]
+   ],
+   "port_input_count": 39,
+   "port_input_keys": [
+    "Down",
+    "Down",
+    "Enter",
+    "Enter",
+    "Escape",
+    "Escape",
+    "Enter",
+    "Enter",
+    "Down",
+    "Down",
+    "Enter",
+    "Enter",
+    "R",
+    "R",
+    "Down",
+    "Down",
+    "Enter",
+    "Enter",
+    "Backspace",
+    "Backspace",
+    "Down",
+    "Down",
+    "Enter",
+    "Enter",
+    "Enter",
+    "Enter",
+    "Escape",
+    "Escape",
+    "Escape",
+    "Escape",
+    "Down",
+    "Down",
+    "Down",
+    "Down",
+    "Enter",
+    "Enter",
+    "Left",
+    "Left",
+    "Enter"
+   ],
+   "port_run_screens": [
+    "boot",
+    "video",
+    "title",
+    "gameplay",
+    "pause",
+    "settings",
+    "pause",
+    "gameplay",
+    "pause",
+    "title",
+    "menu",
+    "bar_round",
+    "search",
+    "result",
+    "save",
+    "load"
+   ],
+   "port_screenshot_records": 0,
+   "port_tick_rate": 60,
+   "raw_state_names_common": [
+    "title"
+   ],
+   "record_counts_equal": false,
+   "screen_run_sequence_equal": false,
+   "state_screen_sequence_equal": false
+  },
+  "p49.late_flow": {
+   "common_screens": [
+    "bar_round",
+    "menu",
+    "pause",
+    "result",
+    "search",
+    "settings",
+    "title"
+   ],
+   "common_transitions": [
+    [
+     "bar_round",
+     "search"
+    ],
+    [
+     "pause",
+     "settings"
+    ]
+   ],
+   "extra_port_screens_not_in_original": [
+    "boot",
+    "gameplay",
+    "load",
+    "save",
+    "video"
+   ],
+   "extra_port_transitions": [
+    [
+     "boot",
+     "video"
+    ],
+    [
+     "video",
+     "title"
+    ],
+    [
+     "title",
+     "gameplay"
+    ],
+    [
+     "gameplay",
+     "pause"
+    ],
+    [
+     "settings",
+     "pause"
+    ],
+    [
+     "pause",
+     "gameplay"
+    ],
+    [
+     "gameplay",
+     "pause"
+    ],
+    [
+     "pause",
+     "title"
+    ],
+    [
+     "title",
+     "menu"
+    ],
+    [
+     "menu",
+     "bar_round"
+    ],
+    [
+     "search",
+     "result"
+    ],
+    [
+     "result",
+     "save"
+    ],
+    [
+     "save",
+     "load"
+    ]
+   ],
+   "input_keys_equal": false,
+   "lcs_screen_runs": 4,
+   "lcs_screen_runs_seq": [
+    "title",
+    "bar_round",
+    "search",
+    "result"
+   ],
+   "lcs_state_screens": 5,
+   "missing_original_screens_not_entered_by_port": [
+    "cutscene"
+   ],
+   "original_gate": false,
+   "original_input_count": 8,
+   "original_input_keys": [
+    "ENTER",
+    "E",
+    "W",
+    "W",
+    "W",
+    "E",
+    "ESC",
+    "ESC"
+   ],
+   "original_run_screens": [
+    "title",
+    "bar_round",
+    "search",
+    "bar_round",
+    "cutscene",
+    "bar_round",
+    "result",
+    "pause",
+    "settings",
+    "menu"
+   ],
+   "original_screenshot_records": 21,
+   "original_source": "original",
+   "original_status": null,
+   "original_tick_rate": 1000,
+   "original_transitions_missing_from_port": [
+    [
+     "title",
+     "bar_round"
+    ],
+    [
+     "search",
+     "bar_round"
+    ],
+    [
+     "bar_round",
+     "cutscene"
+    ],
+    [
+     "cutscene",
+     "bar_round"
+    ],
+    [
+     "bar_round",
+     "result"
+    ],
+    [
+     "result",
+     "pause"
+    ],
+    [
+     "settings",
+     "menu"
+    ]
+   ],
+   "port_input_count": 39,
+   "port_input_keys": [
+    "Down",
+    "Down",
+    "Enter",
+    "Enter",
+    "Escape",
+    "Escape",
+    "Enter",
+    "Enter",
+    "Down",
+    "Down",
+    "Enter",
+    "Enter",
+    "R",
+    "R",
+    "Down",
+    "Down",
+    "Enter",
+    "Enter",
+    "Backspace",
+    "Backspace",
+    "Down",
+    "Down",
+    "Enter",
+    "Enter",
+    "Enter",
+    "Enter",
+    "Escape",
+    "Escape",
+    "Escape",
+    "Escape",
+    "Down",
+    "Down",
+    "Down",
+    "Down",
+    "Enter",
+    "Enter",
+    "Left",
+    "Left",
+    "Enter"
+   ],
+   "port_run_screens": [
+    "boot",
+    "video",
+    "title",
+    "gameplay",
+    "pause",
+    "settings",
+    "pause",
+    "gameplay",
+    "pause",
+    "title",
+    "menu",
+    "bar_round",
+    "search",
+    "result",
+    "save",
+    "load"
+   ],
+   "port_screenshot_records": 0,
+   "port_tick_rate": 60,
+   "raw_state_names_common": [],
+   "record_counts_equal": false,
+   "screen_run_sequence_equal": false,
+   "state_screen_sequence_equal": false
+  }
+ },
+ "input_key_multiset": {
+  "originals_combined": {
+   "E": 3,
+   "ENTER": 13,
+   "ESC": 6,
+   "SPACE": 2,
+   "W": 10
+  },
+  "overlap_keys": [],
+  "port": {
+   "Backspace": 2,
+   "Down": 12,
+   "Enter": 15,
+   "Escape": 6,
+   "Left": 2,
+   "R": 2
+  }
+ },
+ "live_original_capture": {
+  "checks_passed": 23,
+  "checks_total": 23,
+  "exe_bytes": 151393064,
+  "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "limitations": [
+   "PNG frames are not committed to git (original game imagery; rule 3). Per-shot PNG SHA-256 and sizes are recorded here and present in trace.jsonl; the raw run directory on agent-34 retains the 13 PNGs.",
+   "Reference-signature MAD is computed from the trace 'sig' field (16x9 luma grid) vs tools/rev/capture/sigs/boot_title.json; pixel-level differences between runs are documented by agent-38 independent audit (pixel differ 0.03%-50.6% due to animation/video phase).",
+   "agent_done.json 'records' is the driver's counter (trace lines + 1, 219 vs 218); the raw trace.jsonl has contiguous seq 1..218 and matches the committed p49 capture's 216-line convention (done records 217).",
+   "Raw capture timestamps/wall-clock durations are not deterministic; only counts, sequences and hashes of copied files are reproducible facts."
+  ],
+  "ok": true,
+  "schema": "dgps4.p89_live_capture_evidence/1",
+  "screenshot_count": 13,
+  "screenshot_states": [
+   "lang_select",
+   "lang_select_hover",
+   "legal_notice",
+   "splash_alliance",
+   "boot_video_card",
+   "title",
+   "settings_general",
+   "settings_sound",
+   "settings_language",
+   "title",
+   "difficulty",
+   "opening_quote",
+   "opening_cutscene"
+  ],
+  "semantic_vs_committed_p49_boot_title": {
+   "all_png_sha256_differ": true,
+   "committed_trace_sha256": "472c778e8270aa259669cf40237c6c9aa5f410d0d9f4e635b49c1519d0383b4d",
+   "input_count": {
+    "committed": 11,
+    "fresh": 11
+   },
+   "input_sequence_equal": true,
+   "screenshot_count": {
+    "committed": 13,
+    "fresh": 13
+   },
+   "screenshot_state_sequence_equal": true,
+   "screenshot_tag_sequence_equal": true,
+   "step_op_count": {
+    "committed": 51,
+    "fresh": 51
+   },
+   "step_op_sequence_equal": true
+  },
+  "summary": "Fresh real-original execution of the shipping UE 5.8 build on agent-34: committed boot_title plan, fresh userdata, D3D11 WARP 960x540, screen capture. Semantic sequence matches the committed p49 boot_title bundle; PNG frames are animation/video-phase dependent and are not bit-identical (not committed per rule 3)."
+ },
+ "originals": {
+  "p02.full_flow": {
+   "bytes": 27434,
+   "header": {
+    "capture_tool": "dg_capture_interactive.py (p02)",
+    "original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "scenario": "p02_full_flow",
+    "schema": "dg-parity-trace-v1",
+    "screens": [
+     "boot",
+     "title",
+     "menu",
+     "bar_round",
+     "search",
+     "result",
+     "load",
+     "settings",
+     "pause",
+     "cutscene"
+    ],
+    "source": "original",
+    "tick_rate": 1000
+   },
+   "input_count": 24,
+   "input_keys": [
+    "ENTER",
+    "ENTER",
+    "W",
+    "W",
+    "W",
+    "W",
+    "ENTER",
+    "ENTER",
+    "ENTER",
+    "ENTER",
+    "ENTER",
+    "ENTER",
+    "ENTER",
+    "ENTER",
+    "ENTER",
+    "SPACE",
+    "ESC",
+    "ESC",
+    "ESC",
+    "W",
+    "ESC",
+    "W",
+    "W",
+    "E"
+   ],
+   "lines": 178,
+   "manifest_gate": false,
+   "manifest_gate_reason": "reference-only original capture: transcribed from real shipping-build WARP capture evidence (curated screenshots + raw SendInput trace); no port host emitter/replay spec exists yet for this full-playthrough scenario (dg_runtime currently reaches boot/title/gameplay/pause/settings only), so gate=false; counts as source=original corpus coverage and satisfies --require-original",
+   "manifest_source": "original",
+   "manifest_status": null,
+   "path": "work\\par06b_a1\\tree\\tools\\parity\\goldens\\originals\\p02\\p02.full_flow.jsonl",
+   "record_counts": {
+    "event": 105,
+    "header": 1,
+    "input": 24,
+    "screenshot": 32,
+    "state": 15,
+    "summary": 1
+   },
+   "run_screens": [
+    "boot",
+    "title",
+    "settings",
+    "menu",
+    "cutscene",
+    "bar_round",
+    "result",
+    "pause",
+    "settings",
+    "pause",
+    "title",
+    "load",
+    "bar_round",
+    "menu",
+    "search"
+   ],
+   "screen_runs": [
+    {
+     "end_tick": 32399,
+     "raw": [
+      "probe_01"
+     ],
+     "screen": "boot",
+     "start_tick": 32399,
+     "state_count": 1
+    },
+    {
+     "end_tick": 240554,
+     "raw": [
+      "video_05"
+     ],
+     "screen": "title",
+     "start_tick": 240554,
+     "state_count": 1
+    },
+    {
+     "end_tick": 319745,
+     "raw": [
+      "settings_from_title"
+     ],
+     "screen": "settings",
+     "start_tick": 319745,
+     "state_count": 1
+    },
+    {
+     "end_tick": 440732,
+     "raw": [
+      "after_newgame_click"
+     ],
+     "screen": "menu",
+     "start_tick": 440732,
+     "state_count": 1
+    },
+    {
+     "end_tick": 538924,
+     "raw": [
+      "story_a1"
+     ],
+     "screen": "cutscene",
+     "start_tick": 538924,
+     "state_count": 1
+    },
+    {
+     "end_tick": 880048,
+     "raw": [
+      "event_drink_a"
+     ],
+     "screen": "bar_round",
+     "start_tick": 880048,
+     "state_count": 1
+    },
+    {
+     "end_tick": 2598109,
+     "raw": [
+      "after_fade"
+     ],
+     "screen": "result",
+     "start_tick": 2598109,
+     "state_count": 1
+    },
+    {
+     "end_tick": 2793087,
+     "raw": [
+      "ingame_pause4"
+     ],
+     "screen": "pause",
+     "start_tick": 2793087,
+     "state_count": 1
+    },
+    {
+     "end_tick": 2814719,
+     "raw": [
+      "ingame_settings2"
+     ],
+     "screen": "settings",
+     "start_tick": 2814719,
+     "state_count": 1
+    },
+    {
+     "end_tick": 3058711,
+     "raw": [
+      "to_title_dlg_b"
+     ],
+     "screen": "pause",
+     "start_tick": 3058711,
+     "state_count": 1
+    },
+    {
+     "end_tick": 3100471,
+     "raw": [
+      "title_after_save_b"
+     ],
+     "screen": "title",
+     "start_tick": 3100471,
+     "state_count": 1
+    },
+    {
+     "end_tick": 3196514,
+     "raw": [
+      "continue_load2"
+     ],
+     "screen": "load",
+     "start_tick": 3196514,
+     "state_count": 1
+    },
+    {
+     "end_tick": 3201844,
+     "raw": [
+      "continue_load3"
+     ],
+     "screen": "bar_round",
+     "start_tick": 3201844,
+     "state_count": 1
+    },
+    {
+     "end_tick": 3286117,
+     "raw": [
+      "deception_click_b"
+     ],
+     "screen": "menu",
+     "start_tick": 3286117,
+     "state_count": 1
+    },
+    {
+     "end_tick": 3350537,
+     "raw": [
+      "explore_w3"
+     ],
+     "screen": "search",
+     "start_tick": 3350537,
+     "state_count": 1
+    }
+   ],
+   "screenshot_count": 32,
+   "sha256": "703e81912ecdd89f0ec3b40d59951b27e9955c4edac665a859d1e91dc40cf1a5",
+   "state_count": 15,
+   "state_raws": [
+    "probe_01",
+    "video_05",
+    "settings_from_title",
+    "after_newgame_click",
+    "story_a1",
+    "event_drink_a",
+    "after_fade",
+    "ingame_pause4",
+    "ingame_settings2",
+    "to_title_dlg_b",
+    "title_after_save_b",
+    "continue_load2",
+    "continue_load3",
+    "deception_click_b",
+    "explore_w3"
+   ],
+   "state_screens": [
+    "boot",
+    "title",
+    "settings",
+    "menu",
+    "cutscene",
+    "bar_round",
+    "result",
+    "pause",
+    "settings",
+    "pause",
+    "title",
+    "load",
+    "bar_round",
+    "menu",
+    "search"
+   ],
+   "summary_records": null,
+   "summary_sha256": null,
+   "transitions": [
+    [
+     "boot",
+     "title"
+    ],
+    [
+     "title",
+     "settings"
+    ],
+    [
+     "settings",
+     "menu"
+    ],
+    [
+     "menu",
+     "cutscene"
+    ],
+    [
+     "cutscene",
+     "bar_round"
+    ],
+    [
+     "bar_round",
+     "result"
+    ],
+    [
+     "result",
+     "pause"
+    ],
+    [
+     "pause",
+     "settings"
+    ],
+    [
+     "settings",
+     "pause"
+    ],
+    [
+     "pause",
+     "title"
+    ],
+    [
+     "title",
+     "load"
+    ],
+    [
+     "load",
+     "bar_round"
+    ],
+    [
+     "bar_round",
+     "menu"
+    ],
+    [
+     "menu",
+     "search"
+    ]
+   ]
+  },
+  "p49.boot_title": {
+   "bytes": 6920,
+   "header": {
+    "capture_tool": "p49_capture.py",
+    "original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "scenario": "p49_boot_title",
+    "schema": "dg-parity-trace-v1",
+    "screens": [
+     "boot",
+     "title",
+     "menu",
+     "settings",
+     "cutscene"
+    ],
+    "source": "original",
+    "tick_rate": 1000
+   },
+   "input_count": 2,
+   "input_keys": [
+    "ENTER",
+    "SPACE"
+   ],
+   "lines": 32,
+   "manifest_gate": false,
+   "manifest_gate_reason": "reference-only original capture: transcribed from real shipping-build WARP capture evidence (curated screenshots + raw SendInput trace); no port host emitter/replay spec exists yet for this full-playthrough scenario (dg_runtime currently reaches boot/title/gameplay/pause/settings only), so gate=false; counts as source=original corpus coverage and satisfies --require-original",
+   "manifest_source": "original",
+   "manifest_status": null,
+   "path": "work\\par06b_a1\\tree\\tools\\parity\\goldens\\originals\\p49\\p49.boot_title.jsonl",
+   "record_counts": {
+    "event": 9,
+    "header": 1,
+    "input": 2,
+    "screenshot": 13,
+    "state": 6,
+    "summary": 1
+   },
+   "run_screens": [
+    "boot",
+    "title",
+    "settings",
+    "title",
+    "menu",
+    "cutscene"
+   ],
+   "screen_runs": [
+    {
+     "end_tick": 37248,
+     "raw": [
+      "lang_select"
+     ],
+     "screen": "boot",
+     "start_tick": 37248,
+     "state_count": 1
+    },
+    {
+     "end_tick": 66506,
+     "raw": [
+      "title"
+     ],
+     "screen": "title",
+     "start_tick": 66506,
+     "state_count": 1
+    },
+    {
+     "end_tick": 70831,
+     "raw": [
+      "settings_general"
+     ],
+     "screen": "settings",
+     "start_tick": 70831,
+     "state_count": 1
+    },
+    {
+     "end_tick": 83408,
+     "raw": [
+      "title"
+     ],
+     "screen": "title",
+     "start_tick": 83408,
+     "state_count": 1
+    },
+    {
+     "end_tick": 87429,
+     "raw": [
+      "difficulty"
+     ],
+     "screen": "menu",
+     "start_tick": 87429,
+     "state_count": 1
+    },
+    {
+     "end_tick": 97962,
+     "raw": [
+      "opening_quote"
+     ],
+     "screen": "cutscene",
+     "start_tick": 97962,
+     "state_count": 1
+    }
+   ],
+   "screenshot_count": 13,
+   "sha256": "9a75b14cc32e83e77cf0c5861b39e04c55b860b284355e3ac9beb09263075a23",
+   "state_count": 6,
+   "state_raws": [
+    "lang_select",
+    "title",
+    "settings_general",
+    "title",
+    "difficulty",
+    "opening_quote"
+   ],
+   "state_screens": [
+    "boot",
+    "title",
+    "settings",
+    "title",
+    "menu",
+    "cutscene"
+   ],
+   "summary_records": null,
+   "summary_sha256": null,
+   "transitions": [
+    [
+     "boot",
+     "title"
+    ],
+    [
+     "title",
+     "settings"
+    ],
+    [
+     "settings",
+     "title"
+    ],
+    [
+     "title",
+     "menu"
+    ],
+    [
+     "menu",
+     "cutscene"
+    ]
+   ]
+  },
+  "p49.late_flow": {
+   "bytes": 17896,
+   "header": {
+    "capture_tool": "p49_capture.py (interactive ctl)",
+    "original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "scenario": "p49_late_flow",
+    "schema": "dg-parity-trace-v1",
+    "screens": [
+     "title",
+     "menu",
+     "bar_round",
+     "search",
+     "result",
+     "settings",
+     "pause",
+     "cutscene"
+    ],
+    "source": "original",
+    "tick_rate": 1000
+   },
+   "input_count": 8,
+   "input_keys": [
+    "ENTER",
+    "E",
+    "W",
+    "W",
+    "W",
+    "E",
+    "ESC",
+    "ESC"
+   ],
+   "lines": 106,
+   "manifest_gate": false,
+   "manifest_gate_reason": "reference-only original capture: transcribed from real shipping-build WARP capture evidence (curated screenshots + raw SendInput trace); no port host emitter/replay spec exists yet for this full-playthrough scenario (dg_runtime currently reaches boot/title/gameplay/pause/settings only), so gate=false; counts as source=original corpus coverage and satisfies --require-original",
+   "manifest_source": "original",
+   "manifest_status": null,
+   "path": "work\\par06b_a1\\tree\\tools\\parity\\goldens\\originals\\p49\\p49.late_flow.jsonl",
+   "record_counts": {
+    "event": 65,
+    "header": 1,
+    "input": 8,
+    "screenshot": 21,
+    "state": 10,
+    "summary": 1
+   },
+   "run_screens": [
+    "title",
+    "bar_round",
+    "search",
+    "bar_round",
+    "cutscene",
+    "bar_round",
+    "result",
+    "pause",
+    "settings",
+    "menu"
+   ],
+   "screen_runs": [
+    {
+     "end_tick": 212811,
+     "raw": [
+      "title_continue_available"
+     ],
+     "screen": "title",
+     "start_tick": 212811,
+     "state_count": 1
+    },
+    {
+     "end_tick": 313391,
+     "raw": [
+      "bar_explore_round2"
+     ],
+     "screen": "bar_round",
+     "start_tick": 313391,
+     "state_count": 1
+    },
+    {
+     "end_tick": 433476,
+     "raw": [
+      "talk_dialogue_bottom"
+     ],
+     "screen": "search",
+     "start_tick": 433476,
+     "state_count": 1
+    },
+    {
+     "end_tick": 575528,
+     "raw": [
+      "challenge_intro_table"
+     ],
+     "screen": "bar_round",
+     "start_tick": 575528,
+     "state_count": 1
+    },
+    {
+     "end_tick": 2201274,
+     "raw": [
+      "rule_change_cutin_water_chaser"
+     ],
+     "screen": "cutscene",
+     "start_tick": 2201274,
+     "state_count": 1
+    },
+    {
+     "end_tick": 2304704,
+     "raw": [
+      "bar_round_turn4_rule_active"
+     ],
+     "screen": "bar_round",
+     "start_tick": 2304704,
+     "state_count": 1
+    },
+    {
+     "end_tick": 2670537,
+     "raw": [
+      "round_end_dialogue"
+     ],
+     "screen": "result",
+     "start_tick": 2670537,
+     "state_count": 1
+    },
+    {
+     "end_tick": 2833248,
+     "raw": [
+      "in_game_pause_menu"
+     ],
+     "screen": "pause",
+     "start_tick": 2833248,
+     "state_count": 1
+    },
+    {
+     "end_tick": 2905533,
+     "raw": [
+      "settings_general"
+     ],
+     "screen": "settings",
+     "start_tick": 2905533,
+     "state_count": 1
+    },
+    {
+     "end_tick": 3875699,
+     "raw": [
+      "drunken_deception_deck"
+     ],
+     "screen": "menu",
+     "start_tick": 3875699,
+     "state_count": 1
+    }
+   ],
+   "screenshot_count": 21,
+   "sha256": "48f97e1d5fc74409dcec77f585befcf23394ae3d072e70a4501e83822e18b745",
+   "state_count": 10,
+   "state_raws": [
+    "title_continue_available",
+    "bar_explore_round2",
+    "talk_dialogue_bottom",
+    "challenge_intro_table",
+    "rule_change_cutin_water_chaser",
+    "bar_round_turn4_rule_active",
+    "round_end_dialogue",
+    "in_game_pause_menu",
+    "settings_general",
+    "drunken_deception_deck"
+   ],
+   "state_screens": [
+    "title",
+    "bar_round",
+    "search",
+    "bar_round",
+    "cutscene",
+    "bar_round",
+    "result",
+    "pause",
+    "settings",
+    "menu"
+   ],
+   "summary_records": null,
+   "summary_sha256": null,
+   "transitions": [
+    [
+     "title",
+     "bar_round"
+    ],
+    [
+     "bar_round",
+     "search"
+    ],
+    [
+     "search",
+     "bar_round"
+    ],
+    [
+     "bar_round",
+     "cutscene"
+    ],
+    [
+     "cutscene",
+     "bar_round"
+    ],
+    [
+     "bar_round",
+     "result"
+    ],
+    [
+     "result",
+     "pause"
+    ],
+    [
+     "pause",
+     "settings"
+    ],
+    [
+     "settings",
+     "menu"
+    ]
+   ]
+  }
+ },
+ "port_p20": {
+  "bytes": 99258,
+  "header": {
+   "capture_tool": "dg_playthrough (p20 host composition)",
+   "original_exe_sha256": null,
+   "scenario": "p20.full_playthrough",
+   "schema": "dg-parity-trace-v1",
+   "screens": [
+    "boot",
+    "title",
+    "menu",
+    "bar_round",
+    "gameplay",
+    "search",
+    "result",
+    "save",
+    "load",
+    "settings",
+    "pause",
+    "video"
+   ],
+   "source": "port",
+   "tick_rate": 60
+  },
+  "input_count": 39,
+  "input_keys": [
+   "Down",
+   "Down",
+   "Enter",
+   "Enter",
+   "Escape",
+   "Escape",
+   "Enter",
+   "Enter",
+   "Down",
+   "Down",
+   "Enter",
+   "Enter",
+   "R",
+   "R",
+   "Down",
+   "Down",
+   "Enter",
+   "Enter",
+   "Backspace",
+   "Backspace",
+   "Down",
+   "Down",
+   "Enter",
+   "Enter",
+   "Enter",
+   "Enter",
+   "Escape",
+   "Escape",
+   "Escape",
+   "Escape",
+   "Down",
+   "Down",
+   "Down",
+   "Down",
+   "Enter",
+   "Enter",
+   "Left",
+   "Left",
+   "Enter"
+  ],
+  "lines": 733,
+  "path": "work\\par06b_a1\\run1\\trace.jsonl",
+  "record_counts": {
+   "audio": 14,
+   "event": 558,
+   "header": 1,
+   "input": 39,
+   "save": 8,
+   "score": 4,
+   "state": 74,
+   "summary": 1,
+   "ui": 32,
+   "video": 2
+  },
+  "run_screens": [
+   "boot",
+   "video",
+   "title",
+   "gameplay",
+   "pause",
+   "settings",
+   "pause",
+   "gameplay",
+   "pause",
+   "title",
+   "menu",
+   "bar_round",
+   "search",
+   "result",
+   "save",
+   "load"
+  ],
+  "screen_runs": [
+   {
+    "end_tick": 11,
+    "raw": [
+     "boot_checks",
+     "boot_notice"
+    ],
+    "screen": "boot",
+    "start_tick": 0,
+    "state_count": 2
+   },
+   {
+    "end_tick": 56,
+    "raw": [
+     "boot_logo"
+    ],
+    "screen": "video",
+    "start_tick": 56,
+    "state_count": 1
+   },
+   {
+    "end_tick": 2489,
+    "raw": [
+     "title"
+    ],
+    "screen": "title",
+    "start_tick": 2489,
+    "state_count": 1
+   },
+   {
+    "end_tick": 2494,
+    "raw": [
+     "gameplay"
+    ],
+    "screen": "gameplay",
+    "start_tick": 2494,
+    "state_count": 1
+   },
+   {
+    "end_tick": 2497,
+    "raw": [
+     "pause"
+    ],
+    "screen": "pause",
+    "start_tick": 2497,
+    "state_count": 1
+   },
+   {
+    "end_tick": 2506,
+    "raw": [
+     "settings"
+    ],
+    "screen": "settings",
+    "start_tick": 2506,
+    "state_count": 1
+   },
+   {
+    "end_tick": 2518,
+    "raw": [
+     "pause"
+    ],
+    "screen": "pause",
+    "start_tick": 2518,
+    "state_count": 1
+   },
+   {
+    "end_tick": 2531,
+    "raw": [
+     "gameplay"
+    ],
+    "screen": "gameplay",
+    "start_tick": 2531,
+    "state_count": 1
+   },
+   {
+    "end_tick": 2534,
+    "raw": [
+     "pause"
+    ],
+    "screen": "pause",
+    "start_tick": 2534,
+    "state_count": 1
+   },
+   {
+    "end_tick": 2549,
+    "raw": [
+     "title"
+    ],
+    "screen": "title",
+    "start_tick": 2549,
+    "state_count": 1
+   },
+   {
+    "end_tick": 2550,
+    "raw": [
+     "difficulty_select"
+    ],
+    "screen": "menu",
+    "start_tick": 2550,
+    "state_count": 1
+   },
+   {
+    "end_tick": 2601,
+    "raw": [
+     "MapEntry",
+     "Start",
+     "PlayDrinkToBoard",
+     "ShuffleDrinksOnBoard",
+     "SelectTrickCard",
+     "SelectGlassPlayer",
+     "SelectGlassBartender",
+     "SelectedGlassBoth",
+     "Cheer",
+     "DrawCard",
+     "SuggestChangeRules",
+     "PlayDrinkToBoard",
+     "ShuffleDrinksOnBoard",
+     "SelectTrickCard",
+     "SelectGlassPlayer",
+     "SelectGlassBartender",
+     "SelectedGlassBoth",
+     "Cheer",
+     "DrawCard",
+     "SuggestChangeRules",
+     "PlayDrinkToBoard",
+     "ShuffleDrinksOnBoard",
+     "SelectTrickCard",
+     "SelectGlassPlayer",
+     "SelectGlassBartender",
+     "SelectedGlassBoth",
+     "Cheer",
+     "DrawCard",
+     "SuggestChangeRules",
+     "PlayDrinkToBoard",
+     "ShuffleDrinksOnBoard",
+     "SelectTrickCard",
+     "SelectGlassPlayer",
+     "SelectGlassBartender",
+     "SelectedGlassBoth",
+     "Cheer",
+     "BustBartender",
+     "ChoiseSkillItem",
+     "SuggestChangeRules",
+     "PlayDrinkToBoard",
+     "ShuffleDrinksOnBoard",
+     "SelectTrickCard",
+     "SelectGlassPlayer",
+     "SelectGlassBartender",
+     "SelectedGlassBoth",
+     "Cheer",
+     "BustPlayer",
+     "ChoiseSkillItem",
+     "SuggestChangeRules",
+     "PlayDrinkToBoard",
+     "ShuffleDrinksOnBoard",
+     "SelectTrickCard",
+     "SelectGlassPlayer",
+     "SelectGlassBartender",
+     "SelectedGlassBoth",
+     "Cheer",
+     "BustPlayer",
+     "GameOver"
+    ],
+    "screen": "bar_round",
+    "start_tick": 2570,
+    "state_count": 58
+   },
+   {
+    "end_tick": 2610,
+    "raw": [
+     "search_mode"
+    ],
+    "screen": "search",
+    "start_tick": 2610,
+    "state_count": 1
+   },
+   {
+    "end_tick": 2630,
+    "raw": [
+     "game_over"
+    ],
+    "screen": "result",
+    "start_tick": 2630,
+    "state_count": 1
+   },
+   {
+    "end_tick": 2650,
+    "raw": [
+     "save_profile"
+    ],
+    "screen": "save",
+    "start_tick": 2650,
+    "state_count": 1
+   },
+   {
+    "end_tick": 2670,
+    "raw": [
+     "load_profile"
+    ],
+    "screen": "load",
+    "start_tick": 2670,
+    "state_count": 1
+   }
+  ],
+  "screenshot_count": 0,
+  "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+  "state_count": 74,
+  "state_raws": [
+   "boot_checks",
+   "boot_notice",
+   "boot_logo",
+   "title",
+   "gameplay",
+   "pause",
+   "settings",
+   "pause",
+   "gameplay",
+   "pause",
+   "title",
+   "difficulty_select",
+   "MapEntry",
+   "Start",
+   "PlayDrinkToBoard",
+   "ShuffleDrinksOnBoard",
+   "SelectTrickCard",
+   "SelectGlassPlayer",
+   "SelectGlassBartender",
+   "SelectedGlassBoth",
+   "Cheer",
+   "DrawCard",
+   "SuggestChangeRules",
+   "PlayDrinkToBoard",
+   "ShuffleDrinksOnBoard",
+   "SelectTrickCard",
+   "SelectGlassPlayer",
+   "SelectGlassBartender",
+   "SelectedGlassBoth",
+   "Cheer",
+   "DrawCard",
+   "SuggestChangeRules",
+   "PlayDrinkToBoard",
+   "ShuffleDrinksOnBoard",
+   "SelectTrickCard",
+   "SelectGlassPlayer",
+   "SelectGlassBartender",
+   "SelectedGlassBoth",
+   "Cheer",
+   "DrawCard",
+   "SuggestChangeRules",
+   "PlayDrinkToBoard",
+   "ShuffleDrinksOnBoard",
+   "SelectTrickCard",
+   "SelectGlassPlayer",
+   "SelectGlassBartender",
+   "SelectedGlassBoth",
+   "Cheer",
+   "BustBartender",
+   "ChoiseSkillItem",
+   "SuggestChangeRules",
+   "PlayDrinkToBoard",
+   "ShuffleDrinksOnBoard",
+   "SelectTrickCard",
+   "SelectGlassPlayer",
+   "SelectGlassBartender",
+   "SelectedGlassBoth",
+   "Cheer",
+   "BustPlayer",
+   "ChoiseSkillItem",
+   "SuggestChangeRules",
+   "PlayDrinkToBoard",
+   "ShuffleDrinksOnBoard",
+   "SelectTrickCard",
+   "SelectGlassPlayer",
+   "SelectGlassBartender",
+   "SelectedGlassBoth",
+   "Cheer",
+   "BustPlayer",
+   "GameOver",
+   "search_mode",
+   "game_over",
+   "save_profile",
+   "load_profile"
+  ],
+  "state_screens": [
+   "boot",
+   "boot",
+   "video",
+   "title",
+   "gameplay",
+   "pause",
+   "settings",
+   "pause",
+   "gameplay",
+   "pause",
+   "title",
+   "menu",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "bar_round",
+   "search",
+   "result",
+   "save",
+   "load"
+  ],
+  "summary_records": null,
+  "summary_sha256": null,
+  "transitions": [
+   [
+    "boot",
+    "video"
+   ],
+   [
+    "video",
+    "title"
+   ],
+   [
+    "title",
+    "gameplay"
+   ],
+   [
+    "gameplay",
+    "pause"
+   ],
+   [
+    "pause",
+    "settings"
+   ],
+   [
+    "settings",
+    "pause"
+   ],
+   [
+    "pause",
+    "gameplay"
+   ],
+   [
+    "gameplay",
+    "pause"
+   ],
+   [
+    "pause",
+    "title"
+   ],
+   [
+    "title",
+    "menu"
+   ],
+   [
+    "menu",
+    "bar_round"
+   ],
+   [
+    "bar_round",
+    "search"
+   ],
+   [
+    "search",
+    "result"
+   ],
+   [
+    "result",
+    "save"
+   ],
+   [
+    "save",
+    "load"
+   ]
+  ]
+ },
+ "schema": "par06-p06b-state-sequence-compare/1",
+ "summary": {
+  "any_original_trace_has_screenshot_digest_records": {
+   "p02.full_flow": 32,
+   "p49.boot_title": 13,
+   "p49.late_flow": 21
+  },
+  "any_original_trace_has_summary": false,
+  "original_gate_flags": {
+   "p02.full_flow": false,
+   "p49.boot_title": false,
+   "p49.late_flow": false
+  },
+  "original_goldens_compared": [
+   "p02.full_flow",
+   "p49.boot_title",
+   "p49.late_flow"
+  ],
+  "port_screen_runs": 16,
+  "port_state_records": 74,
+  "rationale": "Committed p02/p49 originals are reference-only (gate=false): curated WARP capture transcriptions at tick_rate 1000 with screenshot records, no audio/save records and no per-tick EventScript trace. The p20 host trace (tick_rate 60, 733 records) is a port composition using fixed stage tick bases, not one continuous state machine. State screen sequences differ: original has cutscene states absent from the port; port has gameplay/video/save stages and bar_round per-event states absent from the curated originals. Exact/state-sequence parity vs original runtime remains unproven (no live per-tick original capture exists in the corpus).",
+  "verdict": "BLOCKED_ORIGINAL_PARITY_GAP"
+ },
+ "tool": "par06 P06-B helper agent-1 state_seq_compare.py"
+}

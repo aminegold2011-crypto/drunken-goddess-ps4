@@ -1,0 +1,439 @@
+{
+  "audit": "p20-agent47-scoring-flow-v1",
+  "checks": [
+    {
+      "detail": "expected 'dg-parity-trace-v1', got 'dg-parity-trace-v1'",
+      "id": "trace.schema",
+      "ok": true
+    },
+    {
+      "detail": "expected 'port', got 'port'",
+      "id": "trace.source",
+      "ok": true
+    },
+    {
+      "detail": "header.screens=['boot', 'title', 'menu', 'bar_round', 'gameplay', 'search', 'result', 'save', 'load', 'settings', 'pause', 'video']",
+      "id": "trace.screens.result",
+      "ok": true
+    },
+    {
+      "detail": "expected 'ok', got 'ok'",
+      "id": "trace.summary.result",
+      "ok": true
+    },
+    {
+      "detail": "expected 'summary', got 'summary'",
+      "id": "trace.summary.type",
+      "ok": true
+    },
+    {
+      "detail": "state records with screen=result: 1",
+      "id": "result.state_record",
+      "ok": true
+    },
+    {
+      "detail": "expected 'normal', got 'normal'",
+      "id": "difficulty.difficulty",
+      "ok": true
+    },
+    {
+      "detail": "expected 1, got 1",
+      "id": "difficulty.level",
+      "ok": true
+    },
+    {
+      "detail": "expected 20, got 20",
+      "id": "difficulty.max_level",
+      "ok": true
+    },
+    {
+      "detail": "expected 15, got 15",
+      "id": "difficulty.alcohol_max",
+      "ok": true
+    },
+    {
+      "detail": "expected 2, got 2",
+      "id": "difficulty.hand_limit",
+      "ok": true
+    },
+    {
+      "detail": "expected 0, got 0",
+      "id": "difficulty.initial_hand",
+      "ok": true
+    },
+    {
+      "detail": "expected 0, got 0",
+      "id": "difficulty.lp",
+      "ok": true
+    },
+    {
+      "detail": "difficulty select bound paths: 27",
+      "id": "difficulty.bound",
+      "ok": true
+    },
+    {
+      "detail": "expected '15', got '15'",
+      "id": "menu.value_alcohol_max",
+      "ok": true
+    },
+    {
+      "detail": "expected '0', got '0'",
+      "id": "menu.value_lp",
+      "ok": true
+    },
+    {
+      "detail": "expected '0', got '0'",
+      "id": "menu.value_initial_hand",
+      "ok": true
+    },
+    {
+      "detail": "expected '2', got '2'",
+      "id": "menu.value_hand_limit",
+      "ok": true
+    },
+    {
+      "detail": "expected 'Max Intoxication', got 'Max Intoxication'",
+      "id": "menu.label_alcohol_max",
+      "ok": true
+    },
+    {
+      "detail": "expected 'Lives (number of candles)', got 'Lives (number of candles)'",
+      "id": "menu.label_lp",
+      "ok": true
+    },
+    {
+      "detail": "expected 'Starting Hand Size', got 'Starting Hand Size'",
+      "id": "menu.label_initial_hand",
+      "ok": true
+    },
+    {
+      "detail": "expected 'Max Hand Size', got 'Max Hand Size'",
+      "id": "menu.label_hand_limit",
+      "ok": true
+    },
+    {
+      "detail": "expected 559, got 560",
+      "id": "session.entries",
+      "ok": false
+    },
+    {
+      "detail": "expected 32, got 32",
+      "id": "session.ticks",
+      "ok": true
+    },
+    {
+      "detail": "expected 'be9a6e1aeb039f74', got 'be9a6e1aeb039f74'",
+      "id": "session.trace_hash",
+      "ok": true
+    },
+    {
+      "detail": "expected '0', got '0'",
+      "id": "victory_coin.base",
+      "ok": true
+    },
+    {
+      "detail": "expected '0', got '0'",
+      "id": "victory_coin.coins",
+      "ok": true
+    },
+    {
+      "detail": "expected 'true', got 'true'",
+      "id": "victory_coin.resolved",
+      "ok": true
+    },
+    {
+      "detail": "expected '', got ''",
+      "id": "victory_coin.unresolved",
+      "ok": true
+    },
+    {
+      "detail": "p86 removed the synthetic victory_coin_reward=100 hook; detail='base=0 coins=0 resolved=true unresolved='",
+      "id": "victory_coin.no_synthetic_hook",
+      "ok": true
+    },
+    {
+      "detail": "expected '0', got '0'",
+      "id": "add_coin.amount",
+      "ok": true
+    },
+    {
+      "detail": "expected '0', got '0'",
+      "id": "add_coin.coin_before",
+      "ok": true
+    },
+    {
+      "detail": "expected '0', got '0'",
+      "id": "add_coin.coin_after",
+      "ok": true
+    },
+    {
+      "detail": "expected 0, got 0",
+      "id": "score.coins.delta",
+      "ok": true
+    },
+    {
+      "detail": "expected 0, got 0",
+      "id": "score.coins.value",
+      "ok": true
+    },
+    {
+      "detail": "expected '0', got '0'",
+      "id": "gameover.growth.xp_granted",
+      "ok": true
+    },
+    {
+      "detail": "expected '0', got '0'",
+      "id": "gameover.growth.total_xp_before",
+      "ok": true
+    },
+    {
+      "detail": "expected '0', got '0'",
+      "id": "gameover.growth.total_xp_after",
+      "ok": true
+    },
+    {
+      "detail": "expected '1', got '1'",
+      "id": "gameover.growth.level_before",
+      "ok": true
+    },
+    {
+      "detail": "expected '1', got '1'",
+      "id": "gameover.growth.level_after",
+      "ok": true
+    },
+    {
+      "detail": "expected '1', got '1'",
+      "id": "gameover.growth.ticks",
+      "ok": true
+    },
+    {
+      "detail": "expected 'true', got 'true'",
+      "id": "gameover.growth.finished",
+      "ok": true
+    },
+    {
+      "detail": "expected '0', got '0'",
+      "id": "gameover.add_battle_xp.xp",
+      "ok": true
+    },
+    {
+      "detail": "expected '0', got '0'",
+      "id": "gameover.add_battle_xp.total_xp",
+      "ok": true
+    },
+    {
+      "detail": "expected '1', got '1'",
+      "id": "gameover.add_battle_xp.level",
+      "ok": true
+    },
+    {
+      "detail": "expected 'SYS_05BTN_END_000', got 'SYS_05BTN_END_000'",
+      "id": "gameover.choice.left",
+      "ok": true
+    },
+    {
+      "detail": "expected 'SYS_05BTN_TTL_000', got 'SYS_05BTN_TTL_000'",
+      "id": "gameover.choice.right",
+      "ok": true
+    },
+    {
+      "detail": "expected 'false', got 'false'",
+      "id": "gameover.choice.use_money",
+      "ok": true
+    },
+    {
+      "detail": "expected 'true', got 'true'",
+      "id": "gameover.choice.retry_text_resolved",
+      "ok": true
+    },
+    {
+      "detail": "expected '/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame', got '/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame'",
+      "id": "gameover.layout.retry_map",
+      "ok": true
+    },
+    {
+      "detail": "expected '/Game/Bacchus/Maps/Boot.Boot', got '/Game/Bacchus/Maps/Boot.Boot'",
+      "id": "gameover.layout.title_map",
+      "ok": true
+    },
+    {
+      "detail": "expected 'From=Menu?', got 'From=Menu?'",
+      "id": "gameover.layout.title_option",
+      "ok": true
+    },
+    {
+      "detail": "expected '0.600000', got '0.600000'",
+      "id": "gameover.layout.fade_out_delay",
+      "ok": true
+    },
+    {
+      "detail": "expected 4, got 4",
+      "id": "result.growth.status_rows",
+      "ok": true
+    },
+    {
+      "detail": "expected True, got True",
+      "id": "result.growth.finished",
+      "ok": true
+    },
+    {
+      "detail": "expected 1, got 1",
+      "id": "result.growth.level_before",
+      "ok": true
+    },
+    {
+      "detail": "expected 1, got 1",
+      "id": "result.growth.level_after",
+      "ok": true
+    },
+    {
+      "detail": "expected 0, got 0",
+      "id": "result.growth.xp_granted",
+      "ok": true
+    },
+    {
+      "detail": "expected 0, got 0",
+      "id": "result.growth.total_xp_before",
+      "ok": true
+    },
+    {
+      "detail": "expected 0, got 0",
+      "id": "result.growth.total_xp_after",
+      "ok": true
+    },
+    {
+      "detail": "expected 1, got 1",
+      "id": "result.growth.ticks_executed",
+      "ok": true
+    },
+    {
+      "detail": "result bind bound paths: 37",
+      "id": "result.growth.bound",
+      "ok": true
+    },
+    {
+      "detail": "expected 'SYS_05BTN_END_000', got 'SYS_05BTN_END_000'",
+      "id": "result.choice.left_key",
+      "ok": true
+    },
+    {
+      "detail": "expected 'SYS_05BTN_TTL_000', got 'SYS_05BTN_TTL_000'",
+      "id": "result.choice.right_key",
+      "ok": true
+    },
+    {
+      "detail": "expected False, got False",
+      "id": "result.choice.use_money",
+      "ok": true
+    },
+    {
+      "detail": "expected True, got True",
+      "id": "result.choice.retry_text_resolved",
+      "ok": true
+    },
+    {
+      "detail": "expected False, got False",
+      "id": "result.choice.hide_retry_button",
+      "ok": true
+    },
+    {
+      "detail": "p86 scoring_ui resolves real keys without guessed-English fallback (keys='SYS_05BTN_END_000'/'SYS_05BTN_TTL_000')",
+      "id": "result.choice.no_guessed_english_fallback",
+      "ok": true
+    },
+    {
+      "detail": "expected 1, got 1",
+      "id": "result.score.xp.count",
+      "ok": true
+    },
+    {
+      "detail": "expected 1, got 1",
+      "id": "result.score.level.count",
+      "ok": true
+    },
+    {
+      "detail": "expected 0, got 0",
+      "id": "result.score.xp.value",
+      "ok": true
+    },
+    {
+      "detail": "expected 0, got 0",
+      "id": "result.score.xp.delta",
+      "ok": true
+    },
+    {
+      "detail": "expected 1, got 1",
+      "id": "result.score.level.value",
+      "ok": true
+    },
+    {
+      "detail": "expected 0, got 0",
+      "id": "result.score.level.delta",
+      "ok": true
+    },
+    {
+      "detail": "expected '1', got '1'",
+      "id": "result.ui.gauge_current_level",
+      "ok": true
+    },
+    {
+      "detail": "expected '20', got '20'",
+      "id": "result.ui.gauge_max_level",
+      "ok": true
+    },
+    {
+      "detail": "expected 'Title Screen', got 'Title Screen'",
+      "id": "result.ui.bound_choice_title",
+      "ok": true
+    },
+    {
+      "detail": "expected 4, got 4",
+      "id": "summary.result_status_rows",
+      "ok": true
+    },
+    {
+      "detail": "summary.result_bound=37",
+      "id": "summary.result_bound",
+      "ok": true
+    }
+  ],
+  "checks_passed": 78,
+  "checks_total": 79,
+  "failures": [
+    {
+      "detail": "expected 559, got 560",
+      "id": "session.entries",
+      "ok": false
+    }
+  ],
+  "observed": {
+    "header_screens": [
+      "boot",
+      "title",
+      "menu",
+      "bar_round",
+      "gameplay",
+      "search",
+      "result",
+      "save",
+      "load",
+      "settings",
+      "pause",
+      "video"
+    ],
+    "summary_counters": {
+      "result_bound": 37,
+      "result_status_rows": 4,
+      "session_entries": 560,
+      "session_ticks": 32,
+      "session_trace_hash": "be9a6e1aeb039f74"
+    }
+  },
+  "ok": false,
+  "trace": {
+    "bytes": 99258,
+    "path": "C:\\dgps4-a1\\work\\par06b_a1\\run1\\trace.jsonl",
+    "records": 733,
+    "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+  }
+}
