@@ -1,0 +1,375 @@
+{
+  "schema": "dgps4.validate-repo.v1",
+  "root": "C:\\dgps4-a56\\work\\p95_agent56\\cand_refresh",
+  "python": "3.12.10",
+  "mode": "quick",
+  "summary": {
+    "total": 45,
+    "passed": 28,
+    "failed": 7,
+    "skipped": 10,
+    "elapsed_s": 476.769
+  },
+  "checks": [
+    {
+      "id": "py-compile",
+      "category": "static",
+      "description": "py_compile all repository Python files",
+      "status": "PASS",
+      "detail": "430 Python files compiled",
+      "elapsed_s": 4.348
+    },
+    {
+      "id": "json-files",
+      "category": "static",
+      "description": "Parse committed JSON and JSONL files",
+      "status": "FAIL",
+      "detail": "1 JSON/JSONL error(s)",
+      "elapsed_s": 1.362
+    },
+    {
+      "id": "markdown-reports",
+      "category": "static",
+      "description": "Markdown report gate (headings, bytes, unchecked boxes)",
+      "status": "PASS",
+      "detail": "189 task reports + 117 helper reports passed gate (>= 900/400 B, required headings, no unchecked boxes)",
+      "elapsed_s": 0.103
+    },
+    {
+      "id": "workflow-validator",
+      "category": "static",
+      "description": "Validate build-ps4.yml workflow invariants",
+      "status": "SKIP",
+      "detail": "PyYAML not installed (pip install pyyaml to enable scripts/ps4/ci/validate-workflow.py)",
+      "elapsed_s": 0.0
+    },
+    {
+      "id": "ps-scripts-pwsh",
+      "category": "windows",
+      "description": "Parse fleet PowerShell scripts with pwsh 7 + agent-kit/board checks",
+      "status": "PASS",
+      "detail": "9 scripts parsed, agent-kit compiles, board tasks: 247",
+      "elapsed_s": 0.702
+    },
+    {
+      "id": "ps-scripts-winps51",
+      "category": "windows",
+      "description": "Parse fleet PowerShell scripts with Windows PowerShell 5.1",
+      "status": "PASS",
+      "detail": "9 scripts parsed",
+      "elapsed_s": 0.537
+    },
+    {
+      "id": "asset-pipeline-gate",
+      "category": "python",
+      "description": "tools/assets/check_asset_pipeline.py metadata + determinism + reader gate",
+      "status": "FAIL",
+      "detail": "exit 1",
+      "elapsed_s": 15.331
+    },
+    {
+      "id": "asset-pipeline-unittest",
+      "category": "python",
+      "description": "tests/assets/test_check_asset_pipeline.py gate metadata checks",
+      "status": "FAIL",
+      "detail": "exit 1",
+      "elapsed_s": 1.56
+    },
+    {
+      "id": "bar-state-machine-validate",
+      "category": "python",
+      "description": "tools/gameplay/bar_state_machine/validate_bar_state_machine.py recovered JSON + 46 trace vectors",
+      "status": "PASS",
+      "detail": "checks=870 failures=0 vectors=46/46 cites=153 anchors=30 scripts=29 commands=774",
+      "elapsed_s": 0.106
+    },
+    {
+      "id": "bar-state-machine-unittest",
+      "category": "python",
+      "description": "tests/gameplay/test_bar_state_machine.py deterministic simulator trace tests",
+      "status": "PASS",
+      "detail": "32 tests OK",
+      "elapsed_s": 0.179
+    },
+    {
+      "id": "build-manifest-unittest",
+      "category": "python",
+      "description": "tests/assets/test_build_manifest.py synthetic builder tests",
+      "status": "PASS",
+      "detail": "18 tests OK",
+      "elapsed_s": 11.002
+    },
+    {
+      "id": "build-game-bundle-unittest",
+      "category": "python",
+      "description": "tests/assets/test_build_game_bundle.py orchestrator tests",
+      "status": "PASS",
+      "detail": "8 tests OK",
+      "elapsed_s": 12.293
+    },
+    {
+      "id": "release-split-unittest",
+      "category": "python",
+      "description": "tests/ps4/test_release_split.py <2 GiB split/verify/join tests",
+      "status": "PASS",
+      "detail": "17 tests OK",
+      "elapsed_s": 1.283
+    },
+    {
+      "id": "bundle-reference-unittest",
+      "category": "python",
+      "description": "tests/ps4/test_bundle_reference.py reference + extra staging + reproduce tests",
+      "status": "PASS",
+      "detail": "15 tests OK",
+      "elapsed_s": 4.848
+    },
+    {
+      "id": "dgpack-unittest",
+      "category": "python",
+      "description": "tools/assets/test_dgpack.py unit + fixture tests",
+      "status": "PASS",
+      "detail": "9 tests OK",
+      "elapsed_s": 0.81
+    },
+    {
+      "id": "dgpack-fixture-check",
+      "category": "python",
+      "description": "tools/assets/make_fixture.py --check",
+      "status": "PASS",
+      "detail": "FIXTURE CHECK OK dir=tests/fixtures/dgpack entries=13 semantic_match=True exact_pack_bytes_equal=True",
+      "elapsed_s": 0.135
+    },
+    {
+      "id": "dgpack-verify-fixture",
+      "category": "python",
+      "description": "tools/assets/dgpack.py verify committed sample",
+      "status": "PASS",
+      "detail": "OK tests/fixtures/dgpack/sample.dgpack entries=13 stored=2 zlib=11 raw_bytes=84173 stored_bytes=15529 padding_bytes=99 total_size=16607 s...",
+      "elapsed_s": 0.083
+    },
+    {
+      "id": "manifest-builder-fixtures",
+      "category": "python",
+      "description": "tools/assets/check_manifest_builder_fixtures.py deterministic e11 fixtures",
+      "status": "PASS",
+      "detail": "dir=tests\\fixtures\\manifest_builder fragments=8 entries=14 binaries=10 source_json=3 files=21 bytes=16250",
+      "elapsed_s": 0.07
+    },
+    {
+      "id": "repo-hygiene-tests",
+      "category": "python",
+      "description": "tools/ci/test_audit_repo.py audit unit + injected integration tests",
+      "status": "FAIL",
+      "detail": "exit 1",
+      "elapsed_s": 92.625
+    },
+    {
+      "id": "repo-hygiene-audit",
+      "category": "python",
+      "description": "tools/ci/audit_repo.py tree + history hygiene audit",
+      "status": "FAIL",
+      "detail": "exit 1",
+      "elapsed_s": 199.489
+    },
+    {
+      "id": "asset-manifest-selftest",
+      "category": "python",
+      "description": "tools/ps4/selftest_validate_asset_manifest.py (20 checks)",
+      "status": "PASS",
+      "detail": "20 checks: RESULT: ALL PASS",
+      "elapsed_s": 0.104
+    },
+    {
+      "id": "asset-manifest-example",
+      "category": "python",
+      "description": "tools/ps4/validate_asset_manifest.py example manifest",
+      "status": "PASS",
+      "detail": "schema=dg.asset-manifest/1, 3 packs, 11 entries, 5242880 bytes, validator=builtin-only",
+      "elapsed_s": 0.045
+    },
+    {
+      "id": "audio-nid-verify",
+      "category": "python",
+      "description": "tools/audio/verify_ps4_audio_nids.py NID vectors",
+      "status": "PASS",
+      "detail": "23 curated, 71/71 shadPS4, 10/10 fpPS4 NIDs matched",
+      "elapsed_s": 0.023
+    },
+    {
+      "id": "iostore-utoc-selftest",
+      "category": "python",
+      "description": "tools/iostore/utoc_parser.py selftest (BLAKE3)",
+      "status": "PASS",
+      "detail": "SELFTEST OK",
+      "elapsed_s": 0.049
+    },
+    {
+      "id": "decompress-probe-selftest",
+      "category": "python",
+      "description": "tools/ue5/decompress_probe.py self-test",
+      "status": "PASS",
+      "detail": "self-test: passed=22 failed=0 blake3_backend=pure-python",
+      "elapsed_s": 0.204
+    },
+    {
+      "id": "input-manifest-unittest",
+      "category": "python",
+      "description": "tools/input/test_extract_manifest.py unittest",
+      "status": "PASS",
+      "detail": "9 tests OK",
+      "elapsed_s": 0.097
+    },
+    {
+      "id": "ui-recovery-validate",
+      "category": "python",
+      "description": "tools/ui/validate_ui_recovery.py schema + coverage + determinism gate",
+      "status": "PASS",
+      "detail": "33/33 checks passed",
+      "elapsed_s": 0.875
+    },
+    {
+      "id": "parity-trace-unittest",
+      "category": "python",
+      "description": "tests/parity/test_trace_contract.py contract/samples/schema tests",
+      "status": "PASS",
+      "detail": "19 tests OK (1 skipped)",
+      "elapsed_s": 0.27
+    },
+    {
+      "id": "device-helper-selftest",
+      "category": "python",
+      "description": "scripts/ps4/device/selftest.py loopback integration",
+      "status": "PASS",
+      "detail": "116/116 checks passed",
+      "elapsed_s": 9.601
+    },
+    {
+      "id": "parity-harness-tests",
+      "category": "python",
+      "description": "tests/parity p14 schema/diff/golden/runner unit tests",
+      "status": "FAIL",
+      "detail": "exit 1",
+      "elapsed_s": 113.813
+    },
+    {
+      "id": "parity-gate",
+      "category": "python",
+      "description": "tools/parity/run_parity.py gate synthetic seed corpus + manifest",
+      "status": "PASS",
+      "detail": "PASS total=9 gate_passed=6 gate_failed=0 loaded_only=3 sources={'original': 3, 'synthetic': 6}, coverage_ok=True",
+      "elapsed_s": 0.087
+    },
+    {
+      "id": "placeholder-scan-tests",
+      "category": "python",
+      "description": "tools/qa/test_placeholder_scan.py rule/allowlist/gate tests",
+      "status": "PASS",
+      "detail": "35 tests OK",
+      "elapsed_s": 0.248
+    },
+    {
+      "id": "placeholder-gate",
+      "category": "python",
+      "description": "tools/qa/placeholder_scan.py --gate --strict-stale against analysis/placeholder_scan.json",
+      "status": "FAIL",
+      "detail": "exit 1",
+      "elapsed_s": 2.038
+    },
+    {
+      "id": "steaminput-manifest-check",
+      "category": "original",
+      "description": "extract_steaminput_manifest.py --check (needs originals)",
+      "status": "PASS",
+      "detail": "OK manifest extraction up to date (C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Config\\SteamInput)",
+      "elapsed_s": 0.065
+    },
+    {
+      "id": "iostore-package-index-verify",
+      "category": "original",
+      "description": "verify_package_index.py against source TOCs (needs originals)",
+      "status": "PASS",
+      "detail": "VERIFY OK: 13 check groups passed",
+      "elapsed_s": 1.412
+    },
+    {
+      "id": "pak-legacy-parse",
+      "category": "original",
+      "description": "pak_legacy_parser.py hash validation (needs originals)",
+      "status": "PASS",
+      "detail": "validation ok=True, local_headers=4633/4633",
+      "elapsed_s": 0.949
+    },
+    {
+      "id": "video-extract-verify",
+      "category": "original",
+      "description": "extract_videos.py --verify-only (needs extracted video cache)",
+      "status": "SKIP",
+      "detail": "requires originals: extracted video cache (C:\\dgps4-cache\\analysis\\video or $DGPS4_CACHE/analysis/video) not found",
+      "elapsed_s": 0.001
+    },
+    {
+      "id": "video-repak-crosscheck",
+      "category": "original",
+      "description": "verify_with_repak.py (needs repak + originals)",
+      "status": "SKIP",
+      "detail": "repak module not installed (pip install repak)",
+      "elapsed_s": 0.0
+    },
+    {
+      "id": "opengnm-evaluate",
+      "category": "original",
+      "description": "evaluate_opengnm.py static evaluation (needs third-party clones)",
+      "status": "SKIP",
+      "detail": "third-party OpenGNM clones not found (set DG_THIRD_PARTY_DIR or clone into C:\\dgps4-cache\\third_party)",
+      "elapsed_s": 0.0
+    },
+    {
+      "id": "cpp-top-level-tests",
+      "category": "native",
+      "description": "CMake/CTest root all modules (C++20, inventory verified)",
+      "status": "SKIP",
+      "detail": "skipped (--quick)",
+      "elapsed_s": 0.0
+    },
+    {
+      "id": "cpp-top-level-tests-cxx17",
+      "category": "native",
+      "description": "CMake/CTest root all modules (C++17, inventory verified)",
+      "status": "SKIP",
+      "detail": "skipped (--quick)",
+      "elapsed_s": 0.0
+    },
+    {
+      "id": "cpp-audio-tests",
+      "category": "native",
+      "description": "CMake/CTest src/audio mixer + WAV tests",
+      "status": "SKIP",
+      "detail": "skipped (--quick)",
+      "elapsed_s": 0.0
+    },
+    {
+      "id": "cpp-video-tests",
+      "category": "native",
+      "description": "CMake/CTest tests/video DGFV codec tests",
+      "status": "SKIP",
+      "detail": "skipped (--quick)",
+      "elapsed_s": 0.0
+    },
+    {
+      "id": "cpp-save-tests",
+      "category": "native",
+      "description": "tools/save/run_host_tests.py persistence tests",
+      "status": "SKIP",
+      "detail": "skipped (--quick)",
+      "elapsed_s": 0.0
+    },
+    {
+      "id": "cpp-input-tests",
+      "category": "native",
+      "description": "tools/input/run_tests.py --skip-python C++ input tests",
+      "status": "SKIP",
+      "detail": "skipped (--quick)",
+      "elapsed_s": 0.0
+    }
+  ]
+}

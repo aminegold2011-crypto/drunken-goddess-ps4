@@ -1,0 +1,37 @@
+{
+ "schema": "dgps4.p95.agent56.original-asset-scan/1",
+ "generated_utc": "2027-01-01T00:43:39Z",
+ "original_cache": {
+  "exe": "C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "exe_bytes": 151393064,
+  "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "exe_matches_source_pin": "kOriginalExeSha256 in src/boot_harness/boot_harness.h",
+  "iostore_string_hits": {
+   "PUKEY_GODDESS_SHOT_TRICK-Windows.utoc": {
+    "Boot.umap": 1,
+    "BP_GameMode_Boot": 1,
+    "BP_PlayerController_Boot": 1,
+    "WB_Boot": 1,
+    "WB_LanguageSelect": 1,
+    "WB_Title": 2,
+    "WB_Setting": 8,
+    "CS_Title_NewGame": 1,
+    "CS_Title_Continue": 1,
+    "CS_Title_Settings": 1,
+    "CS_Title_Exit": 1,
+    "T_PRERENDER_OP_EN": 1,
+    "T_PRERENDER_OP_JP": 1
+   },
+   "PUKEY_GODDESS_SHOT_TRICK-Windows.ucas": {
+    "WB_Title": 2,
+    "WB_Setting": 7,
+    "CS_Title_NewGame": 2,
+    "CS_Title_Continue": 1,
+    "T_PRERENDER_OP_EN": 3,
+    "T_PRERENDER_OP_JP": 3
+   }
+  }
+ },
+ "independent_console_like_evidence": "None: no PS4 hardware run of interim or candidate package exists; all 12 console gates PENDING.",
+ "ps4_hardware_verification": false
+}

@@ -1,0 +1,218 @@
+{
+ "schema": "dgps4.p95.agent56.p93-artifact-audit/1",
+ "generated_utc": "2027-01-01T00:44:24Z",
+ "public_github_state": {
+  "releases_checked_utc": "2027-01-01T00:44:24Z",
+  "published_release_tags": [
+   "ps4-fake-pkg-v2.0",
+   "bundle-uniform720-v2",
+   "ps4-fake-pkg-v1.0",
+   "originals",
+   "bundle-uniform720-v1",
+   "agent-state"
+  ],
+  "tags_api": [
+   "ps4-fake-pkg-v2.0",
+   "ps4-fake-pkg-v1.0",
+   "originals",
+   "bundle-uniform720-v2",
+   "bundle-uniform720-v1",
+   "agent-state"
+  ],
+  "ps4_fake_pkg_v2_1_published": false,
+  "note": "No ps4-fake-pkg-v2.1 release/tag via public GitHub API; the only published full package is ps4-fake-pkg-v2.0 (old base, 2 parts). Draft releases are not visible unauth.",
+  "rechecked_utc": "2027-01-01T00:53:21Z",
+  "published_release_tags_rechecked": [
+   "ps4-fake-pkg-v2.0",
+   "bundle-uniform720-v2",
+   "ps4-fake-pkg-v1.0",
+   "originals",
+   "bundle-uniform720-v1",
+   "agent-state"
+  ]
+ },
+ "committed_in_tree_p93_evidence": {
+  "verdict": "STALE (old split release, not final single-file, not a900566a source)",
+  "reports/evidence/p93/verify_p30_release_v21_artifact.json": {
+   "sha256": "727998171806058635907e0085917931d0a7a7d551c8050ab786e44fa77b403b",
+   "generated_utc": "2026-12-30T18:35:35Z",
+   "ok": true,
+   "verdict": "PASS",
+   "mode": "release",
+   "checks": "161/161",
+   "release_dir": "C:\\dgps4-a51\\v21\\final_out\\release",
+   "full_pkg": "C:\\dgps4-a51\\v21\\final_out\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+   "expected_sha256": "50899a05d768fdf0506a2ab271d79dea1bc23dc1eeebfa0601ae2f2c126e9d2e",
+   "expected_bytes": 2578644992
+  },
+  "reports/evidence/p93/final_elf_build_info.json": {
+   "sha256": "18d316b92d6e76ceb6e58452e4313b419042f4ecfb6685a12c319b82299bad0f",
+   "elf_sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+   "elf_bytes": 8424520,
+   "source_tree_integration_commit": "ef7b95f43dca79f0469ef2de3903aa1245cfa03c",
+   "source_tree_base_commit": "6d4211a677f80b335d576c0be6a12a5e36df1bd3",
+   "shader_manifest_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2"
+  },
+  "reports/evidence/p93/release_metadata/build-info.txt": {
+   "sha256": "41fb2e91fdc96143bc5c51291ea19c4a4d8df646b34f1d2d43501d1c66b73da3",
+   "SHA256SUMS_entry": "21026ceb931951de6de29a451c4962aa90eccdc11ffdc0e5048e390a54d917e4 (mismatch vs committed file)",
+   "split_release": "1",
+   "pkg_bytes": "2578644992",
+   "pkg_sha256": "50899a05d768fdf0506a2ab271d79dea1bc23dc1eeebfa0601ae2f2c126e9d2e",
+   "elf_sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+   "elf_bytes": "8424520",
+   "extra_file_count": "0",
+   "prepared_movies_manifest": "C:/dgps4-a51/repo/analysis/video/prepared_movies_manifest.json"
+  },
+  "p30_release_dir_check_on_committed_metadata": {
+   "tool": "verify_p30_release.py --release-dir reports/evidence/p93/release_metadata",
+   "exit": 1,
+   "failed": 10,
+   "note": "not a valid release dir: only metadata subset committed; old split base"
+  }
+ },
+ "candidate_tree_boot_and_manifest_pins": {
+  "analysis/gameplay/blueprint_probe.json": {
+   "bytes": 119926,
+   "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+  },
+  "analysis/gameplay/extracted/event_scripts/title.json": {
+   "bytes": 8457,
+   "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+  },
+  "analysis/video/video_inventory.json": {
+   "bytes": 491557,
+   "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+  },
+  "analysis/video/prepared_movies_manifest.json": {
+   "bytes": 165744,
+   "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+   "policy": "action",
+   "summary_output_bytes": 376766973,
+   "status": "STALE vs required uniform720 pin"
+  }
+ },
+ "required_uniform720_manifest": {
+  "source_branch": "origin/agent-12/help-p93:reports/evidence/p93/agent12/prepared_movies_manifest.uniform720.json",
+  "bytes": 292017,
+  "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+  "policy": "uniform720",
+  "videos": 85,
+  "summary_output_bytes": 118386369,
+  "pack_digest_reported_by_agent6_audit": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+ },
+ "latest_local_candidate_on_agent30": {
+  "directory": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out",
+  "source_tree": "5ad3c14a (origin/agent-1/help-p95 = a900566a + p87 385fbe40 merge; git diff stat 63 files, +132122/-875)",
+  "verified_by_agent56_over_ssh": [
+   "pkg exists, bytes=2784952320, magic=7f434e54, mtime_utc=2027-01-01T00:30:25Z, SHA-256 recomputed in place = c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 (matches build-info.txt/SHA256SUMS/report)",
+   "SHA256SUMS.txt listed files checked in place: 19 entries; 18 non-PKG files match their hashes; PKG matches on retry (first attempt hit transient sharing lock while another process read it)",
+   "extracted tree (build/package-work/extract/uroot): 422 files; analysis/gameplay/blueprint_probe.json 119926 B f65d1295...; event_scripts/title.json 8457 B f393fbe3...; video_inventory.json 491557 B a706f8b9...; analysis/video, movies, assets copies of prepared_movies_manifest.json all 292017 B 370f53cf...; assets/shaders 7 files; uroot/eboot.bin 6904240 B magic 4f153d1d, no 'C:/Program Files/Git', one '/app0/assets/shaders'"
+  ],
+  "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "pkg_bytes": 2784952320,
+  "pkg_magic": "7f434e54",
+  "single_file": {
+   "split_release": "0",
+   "note": "one .pkg, no .part-aa/.part-ab split"
+  },
+  "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+  "elf_bytes": 8561560,
+  "elf_local_scan": "independent local byte scan: 0 'C:/', 0 'Program Files', 0 'Git/app0'; exactly one NUL-terminated '/app0/assets/shaders' at 0x5459b5",
+  "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+  "eboot_bytes": 6904240,
+  "build_info": {
+   "render_ps4_gnm": "ON",
+   "package_mode": "full",
+   "packaging": "ok",
+   "split_release": "0",
+   "extra_file_count": "321",
+   "extra_asset_total_bytes": "191388946",
+   "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+   "bundle_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+   "bundle_reference_label": "bundle-uniform720-v2",
+   "bundle_entries": "2681",
+   "bundle_packs": "10",
+   "bundle_pack_bytes": "2444803422",
+   "bundle_loose_bytes": "118386369",
+   "bundle_total_bytes": "2563189791",
+   "bundle_budget_bytes": "2684354560",
+   "pkg_validate_ok_checks": "28",
+   "pkg_validate_fail_checks": "0",
+   "pkg_extract_checked_files": "421",
+   "pkg_extract_matched_files": "421",
+   "extra_files": {
+    "assets/shaders/*.sb": "7 shader blobs",
+    "analysis/video/prepared_movies_manifest.json": "292017 B 370f53cf...",
+    "movies/prepared_movies_manifest.json": "292017 B 370f53cf...",
+    "assets/prepared_movies_manifest.json": "292017 B 370f53cf...",
+    "boot_pins": "blueprint_probe f65d1295; title.json f393fbe3; video_inventory a706f8b9"
+   }
+  },
+  "stage_and_extract_audit_agent6": {
+   "stage": "PASS 43/43",
+   "extract": "PASS 43/43",
+   "note": "peer-produced JSON copied from agent-30 out dir alongside package-report.json/reproduce.sh; agent56 independently re-checked hashes/pins/extract on agent30"
+  },
+  "package_report": {
+   "status": "ok",
+   "mode": "full",
+   "generated_utc": "2027-01-01T00:26:57Z",
+   "pkg_validate": {
+    "ok_checks": 28,
+    "fail_checks": 0
+   },
+   "pkg_extract": {
+    "checked_files": 421
+   }
+  },
+  "not_published": true,
+  "not_built_from_origin_agent2_p95_head": true,
+  "console_hardware_verified": false,
+  "note": "Local candidate only; absent from public GitHub releases/tags and not the canonical p95 branch head (a900566a lacks p87). scp of the 2.78 GB PKG to the clean VM was aborted after 40 MB (slow link); hash/extract checks were run in place over SSH on agent-30.",
+  "gofile_mirrors_peer_reported": [
+   {
+    "reported_by": "agent-25",
+    "url": "https://gofile.io/d/shdjU7So",
+    "code": "RaahfQic",
+    "reported_utc": "2027-01-01T00:39:47Z",
+    "note": "uploaded canonical c1d9a22a PKG"
+   },
+   {
+    "reported_by": "agent-38",
+    "url": "https://gofile.io/d/bIQhZEZ8",
+    "code": "p5vuES7j",
+    "reported_utc": "2027-01-01T00:44:15Z",
+    "note": "FRESH-DOWNLOAD PASS 64/64 on c1d9a22a; 2,784,952,320 B; md5 2ff15c6578807a96f54cb398f18ca41a; PkgTool 28/0, extract 422 files; agent56 did not independently re-download from gofile (GoFile API 401 without auth), independent checks were in-place on agent-30 over SSH"
+   }
+  ],
+  "not_published_as_github_release": true,
+  "official_v21_release_asset": false
+ },
+ "elf_identity_matrix": [
+  {
+   "elf": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+   "bytes": 8424520,
+   "scanned_from": "agent-30 C:/dgps4-a30/work/p93_a13_final/out/drunken_goddess.elf",
+   "host_path": "C:/Program Files/Git/app0/assets/shaders at 0x531030",
+   "clean_app0_shader_dir": false,
+   "verdict": "BAD host-mangled shader default -> GNM shader load fails on PS4"
+  },
+  {
+   "elf": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208",
+   "bytes": 8424520,
+   "scanned_from": "agent-30 C:/dgps4-a30/work/p93_a59_final/out/drunken_goddess.elf",
+   "host_path": null,
+   "clean_app0_shader_dir": true,
+   "verdict": "clean path (stale source per agents 4/6/17)"
+  },
+  {
+   "elf": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+   "bytes": 8561560,
+   "scanned_from": "agent-30 C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf",
+   "host_path": null,
+   "clean_app0_shader_dir": true,
+   "verdict": "clean path on a900566a+p87 source; used by a44 PKG c1d9a22a"
+  }
+ ]
+}

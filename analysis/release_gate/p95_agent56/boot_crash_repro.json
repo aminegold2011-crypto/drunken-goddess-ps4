@@ -1,0 +1,123 @@
+{
+ "schema": "dgps4.p95.agent56.boot-crash-repro/1",
+ "generated_utc": "2027-01-01T00:43:39Z",
+ "candidate_head": "a900566a502579624460917ada274978ec62195b",
+ "host_binary": {
+  "path": "C:/dgps4-a56/work/p95_agent56/build_a900566a/bin/dg_boot_slice_cli.exe",
+  "bytes": 3050625,
+  "sha256": "0a60fe1fad516bbef5deaf100543987a3cdcf3ea91e2ec3003c79b6948bc6030"
+ },
+ "candidate_boot_pins": {
+  "analysis/gameplay/blueprint_probe.json": {
+   "bytes": 119926,
+   "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+  },
+  "analysis/gameplay/extracted/event_scripts/title.json": {
+   "bytes": 8457,
+   "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+  },
+  "analysis/video/video_inventory.json": {
+   "bytes": 491557,
+   "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+  },
+  "analysis/video/prepared_movies_manifest.json": {
+   "bytes": 165744,
+   "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+  }
+ },
+ "original_cache": {
+  "exe": "C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "exe_bytes": 151393064,
+  "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "exe_matches_source_pin": "kOriginalExeSha256 in src/boot_harness/boot_harness.h",
+  "iostore_string_hits": {
+   "PUKEY_GODDESS_SHOT_TRICK-Windows.utoc": {
+    "Boot.umap": 1,
+    "BP_GameMode_Boot": 1,
+    "BP_PlayerController_Boot": 1,
+    "WB_Boot": 1,
+    "WB_LanguageSelect": 1,
+    "WB_Title": 2,
+    "WB_Setting": 8,
+    "CS_Title_NewGame": 1,
+    "CS_Title_Continue": 1,
+    "CS_Title_Settings": 1,
+    "CS_Title_Exit": 1,
+    "T_PRERENDER_OP_EN": 1,
+    "T_PRERENDER_OP_JP": 1
+   },
+   "PUKEY_GODDESS_SHOT_TRICK-Windows.ucas": {
+    "WB_Title": 2,
+    "WB_Setting": 7,
+    "CS_Title_NewGame": 2,
+    "CS_Title_Continue": 1,
+    "T_PRERENDER_OP_EN": 3,
+    "T_PRERENDER_OP_JP": 3
+   }
+  }
+ },
+ "repro_stages": [
+  {
+   "stage": "fixed_full_tree_root_fixed",
+   "files": "candidate data+analysis copied intact (3 boot pins present)",
+   "exit": 0,
+   "ok": true,
+   "reached_title": true,
+   "final_phase": "title",
+   "ticks": 2482,
+   "trace_hash": "f476557f2ade1144",
+   "assets_loaded": "12/12",
+   "logo_uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+   "error": ""
+  },
+  {
+   "stage": "A_interim_shape_3_boot_files_absent",
+   "exit": 1,
+   "ok": false,
+   "reached_title": false,
+   "final_phase": "error",
+   "ticks": 1,
+   "trace_hash": "8aa089cfd8f274bd",
+   "assets_loaded": "0/12",
+   "error": "AssetMissing: missing asset: Boot.umap"
+  },
+  {
+   "stage": "B_plus_blueprint_probe_only",
+   "exit": 1,
+   "ok": false,
+   "reached_title": false,
+   "final_phase": "error",
+   "ticks": 1,
+   "trace_hash": "7a16c07247bdba74",
+   "assets_loaded": "0/12",
+   "error": "AssetMissing: missing asset: CS_Title_NewGame"
+  },
+  {
+   "stage": "C_plus_title_json_only",
+   "exit": 1,
+   "ok": false,
+   "reached_title": false,
+   "final_phase": "error",
+   "ticks": 48,
+   "trace_hash": "76ead110f1f7fa13",
+   "assets_loaded": "12/12",
+   "error": "MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: C:/dgps4-a56/work/p95_agent56/root_crash/analysis/video/video_inventory.json"
+  },
+  {
+   "stage": "D_plus_all_3_boot_files",
+   "exit": 0,
+   "ok": true,
+   "reached_title": true,
+   "final_phase": "title",
+   "ticks": 2482,
+   "trace_hash": "f476557f2ade1144",
+   "assets_loaded": "12/12",
+   "logo_uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+   "error": ""
+  }
+ ],
+ "notes": [
+  "Root cause reproduced host-side: the interim TEST package shape omits three boot-required inputs, producing the fail-fast error chain AssetMissing Boot.umap -> AssetMissing CS_Title_NewGame -> MediaPlaybackFailed video_inventory.json -> title when all three are present.",
+  "dg_boot_slice_cli does not read analysis/video/prepared_movies_manifest.json; the stale action-policy manifest 1df0c144 in the candidate tree is a separate packaging/staging pin issue (expected uniform720 370f53cf / output_bytes 118386369 vs action output_bytes 376766973 for 85 videos)."
+ ]
+}
