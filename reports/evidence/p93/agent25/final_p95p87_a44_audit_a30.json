@@ -104,25 +104,66 @@
     "basis": "agent-6 P93-07 hash comparison (184 analysis + 43 data staged files vs git blobs at ef7b95f4, p95 a900566a, 5ad3c14a): 179 identical, 1 deliberate canonical manifest 370f53cf replace, 47 untracked generated font atlas rasters; 43/43 data files byte-match 5ad3c14a; no new /app0 files required"
   },
   "gofile_upload": {
-    "uploaded_utc": "2027-01-01T00:39:47Z",
-    "uploaded_by": "agent-25 (curl.exe from agent-30, server store-eu-par-22)",
-    "download_page": "https://gofile.io/d/shdjU7So",
-    "file_code": "RaahfQic",
-    "parent_folder_code": "shdjU7So",
-    "gofile_id": "f57a35be-86df-45b7-ac72-e65309bafde8",
-    "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
-    "size": 2784952320,
-    "gofile_md5": "2ff15c6578807a96f54cb398f18ca41a",
-    "local_md5_matches": true,
-    "status": "ok",
-    "curl_exit_code": 0,
+    "official_link": {
+      "download_page": "https://gofile.io/d/mIkbc6ge",
+      "file_code": "EEzPvoWF",
+      "gofile_id": "e0e540b3-c54d-4588-8dbd-55a3aa9aa773",
+      "uploaded_by": "agent-51 (p93 owner) from agent-30",
+      "announced_utc": "2027-01-01T00:47:02Z",
+      "gofile_md5": "2ff15c6578807a96f54cb398f18ca41a",
+      "fresh_download_verify_by_agent25": {
+        "verdict": "DELIVERY_DOWNLOAD_PASS",
+        "checks": "64/64",
+        "failed": 0,
+        "elapsed_seconds": 43.89,
+        "host": "agent-25 own RDP (a25), independent fresh download via agent-38 verify_delivery_download.py v1.3.0",
+        "observed_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+        "observed_bytes": 2784952320,
+        "observed_md5": "2ff15c6578807a96f54cb398f18ca41a",
+        "pkgtool_validate": "28 OK / 0 FAIL",
+        "pkgtool_listentries": 14,
+        "pkgtool_extract_files": 422,
+        "boot_pins": "3/3 exact",
+        "shaders": "7/7 exact",
+        "manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f x3",
+        "evidence": "reports/evidence/p93/agent25/official_link_delivery_verify_a25.json (sha256 f0fe38a3382157575ca008eb5503acf6b9adbe08b7bca97c0f51a074323f6abb, 23427 B)",
+        "post_download_boot_slice": {
+          "root": "C:/dgps4-a25/work/p93_a25_delivery_official/extract/uroot (422 files)",
+          "exit_code": 0,
+          "reached_title": "true",
+          "ticks": "2482",
+          "trace_hash": "f476557f2ade1144",
+          "result": "PASS",
+          "evidence": "reports/evidence/p93/agent25/boot_slice_crash_proof_official_a25.json (sha256 c49a2262987ad0407cb062ecec35c7a1ad4c641e599eda629e64d4bbe885a262, 1852 B)"
+        }
+      }
+    },
+    "agent25_mirror": {
+      "uploaded_utc": "2027-01-01T00:39:47Z",
+      "uploaded_by": "agent-25 (curl.exe from agent-30, server store-eu-par-22)",
+      "download_page": "https://gofile.io/d/shdjU7So",
+      "file_code": "RaahfQic",
+      "parent_folder_code": "shdjU7So",
+      "gofile_id": "f57a35be-86df-45b7-ac72-e65309bafde8",
+      "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "size": 2784952320,
+      "gofile_md5": "2ff15c6578807a96f54cb398f18ca41a",
+      "local_md5_matches": true,
+      "status": "ok",
+      "curl_exit_code": 0,
+      "fresh_download_verify_by_agent59": "DELIVERY_DOWNLOAD_PASS 64/64 in 44.35s (agent-59 P93-16, 2027-01-01T00:46:13Z)"
+    },
+    "agent38_mirror": {
+      "download_page": "https://gofile.io/d/bIQhZEZ8",
+      "file_code": "p5vuES7j",
+      "fresh_download_verify_by_agent38": "DELIVERY_DOWNLOAD_PASS 64/64 in 27.5s (2027-01-01T00:44:15Z)"
+    },
     "withdrawn_links_not_final": [
       "https://gofile.io/d/bVwEg0pt (a50, bad be81fbd2 pkg md5 068c5fb7...)",
       "https://gofile.io/d/3riUYlij (a50, bad be81fbd2 pkg md5 068c5fb7...)",
       "https://gofile.io/d/dww6Xc9S (a14 withdrawn, bad be81fbd2)",
       "https://gofile.io/d/N2uNRxCH (a14 withdrawn, bad be81fbd2)"
-    ],
-    "fresh_download_verification": "PENDING: independent fresh download of https://gofile.io/d/shdjU7So must confirm sha256 c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 / 2,784,952,320 B, then PkgTool validate 28/0, extract 421/421, boot slice title_ok"
+    ]
   },
   "superseded_candidates": {
     "a50_79f913b4": "be81fbd2 BAD ELF (host shader path); unshippable",

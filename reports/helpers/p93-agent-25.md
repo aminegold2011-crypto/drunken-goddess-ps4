@@ -26,8 +26,12 @@ Delivered:
 `c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755` (2,784,952,320 B,
 ELF `a1b86d9f...`, manifest `370f53cf...`, 321 extras, 28/0 validate, 421/421 extract,
 boot slice reaches title) was verified on a30 and uploaded to gofile by this helper
-(link/code in #p93 and Handoff below). Physical PS4 confirmation remains PENDING —
-only the user/console can mark that.
+(mirror `https://gofile.io/d/shdjU7So`). The owner's **official link is
+`https://gofile.io/d/mIkbc6ge`**; this helper independently fresh-downloaded the
+official link on a25 (64/64 checks PASS, sha256 `c1d9a22a...`, 2,784,952,320 B,
+PkgTool validate 28/0, extract 422 files) and re-ran the host boot slice on that
+fresh extract (`reached_title=true`, ticks 2482, trace `f476557f2ade1144`).
+Physical PS4 confirmation remains PENDING — only the user/console can mark that.
 
 ## Findings
 
@@ -166,7 +170,18 @@ Built by agent-44 on agent-30 at
 - `reports/evidence/p93/agent25/fixed_elf_artifact_audit_a30.json` (new): interim
   crash inventory + rejected/fixed candidate hashes, tokens, manifests, boot results.
 - `reports/evidence/p93/agent25/final_p95p87_a44_audit_a30.json` (new): full audit
-  record for `c1d9a22a` (PKG/ELF/eboot/build-info/uroot/boot slice).
+  record for `c1d9a22a` (PKG/ELF/eboot/build-info/uroot/boot slice + official/mirror
+  gofile links + fresh-download results).
+- `reports/evidence/p93/agent25/official_link_delivery_verify_a25.json` (new, 23,427 B,
+  sha256 `f0fe38a3...`): independent fresh-download verification by this helper on
+  a25 of the owner's official link `https://gofile.io/d/mIkbc6ge` →
+  `DELIVERY_DOWNLOAD_PASS` 64/64 checks, 0 failed, 43.89 s (sha256 `c1d9a22a...`,
+  2,784,952,320 B, md5 `2ff15c65...`, magic `7f434e54`, PkgTool validate 28 OK/0 FAIL,
+  listentries 14, extract 422 files, 3 boot pins, 7 shaders, 3× manifest `370f53cf`).
+- `reports/evidence/p93/agent25/boot_slice_crash_proof_official_a25.json` (new, 1,852 B,
+  sha256 `c49a2262...`): host boot slice on the uroot freshly extracted on a25 from
+  the downloaded official PKG → `reached_title=true`, ticks=2482,
+  trace_hash=`f476557f2ade1144`, PASS.
 - `reports/helpers/p93-agent-25.md` (this report, updated from the prior-season
   claim-ledger report; prior-season tool `tools/ps4/release_gate/audit_v21_claims_agent25.py`
   and its evidence remain on the branch).
@@ -205,24 +220,49 @@ Commands executed (agent-25 on C:\dgps4-a25 and via read-only SSH to agent-30):
    `068c5fb7a6d4ea13e96bf32caa93220a` == `p93_a13_final/out` pkg (sha256 `14681c9e`,
    ELF `be81fbd2`); fixed candidates md5 `2ad6dcec` (a24), `3f4fa843` (a59),
    `2ff15c65` (a44 canonical `c1d9a22a`).
+7. Fresh-download verification on a25 of the owner's official link
+   `https://gofile.io/d/mIkbc6ge` using agent-38's `verify_delivery_download.py`
+   (v1.3.0, copied to `work/`, with `gofile_wt_bridge.js` from a38 and PkgTool.Core
+   from the a30 OpenOrbis toolchain run under `DOTNET_ROLL_FORWARD=LatestMajor`):
+   `python work\verify_delivery_download_a38.py --mode final --url https://gofile.io/d/mIkbc6ge
+   --expect-sha256 c1d9a22a... --expect-bytes 2784952320 --expect-filename
+   IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg --expect-manifest-sha256 370f53cf...
+   --pkgtool work\pkgtool\PkgTool.Core.exe --work-dir work\p93_a25_delivery_official
+   --json-out work\a25_official_link_verify.json`
+   → `DELIVERY_DOWNLOAD_PASS mode=final checks=64/64 failed=0
+   sha256=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755
+   bytes=2784952320 elapsed=43.89s`.
+8. Host post-download boot slice on the uroot freshly extracted on a25 from the
+   downloaded official PKG (422 files): `boot_slice_crash_proof.py --cli
+   work\bootslice-build\bin\dg_boot_slice_cli.exe --sample official_mIkbc6ge_c1d9a22a=<uroot>:title_ok`
+   → `exit=0 reached_title=true ticks=2482 trace_hash=f476557f2ade1144 => PASS`.
 
 ## Handoff / Next steps
 
-- **Gofile link (verified upload, 2027-01-01T00:39:47Z, curl exit 0, status ok)**:
-  `https://gofile.io/d/shdjU7So` — file code `RaahfQic`, gofile id
-  `f57a35be-86df-45b7-ac72-e65309bafde8`, name
-  `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg`, size 2,784,952,320 B, gofile MD5
-  `2ff15c6578807a96f54cb398f18ca41a` == local MD5 of `c1d9a22a` local build.
-  Withdrawn/never-final: `bVwEg0pt`/`3riUYlij` (a50, bad `be81fbd2` md5
-  `068c5fb7...`), `dww6Xc9S`/`N2uNRxCH` (a14 withdrawn, bad `be81fbd2`).
+- **Gofile links (all resolve to identical `c1d9a22a` bytes)**:
+  - **OFFICIAL (owner a51, announced 00:47:02Z)**: `https://gofile.io/d/mIkbc6ge` —
+    content code `EEzPvoWF`, file id `e0e540b3-c54d-4588-8dbd-55a3aa9aa773`, size
+    2,784,952,320 B, gofile MD5 `2ff15c6578807a96f54cb398f18ca41a`. Fresh-download
+    verified on a25: 64/64 PASS, 43.89 s (this helper).
+  - Mirror (agent-25 upload, 00:39:47Z, curl exit 0, status ok):
+    `https://gofile.io/d/shdjU7So` — code `RaahfQic`, gofile id
+    `f57a35be-86df-45b7-ac72-e65309bafde8`, md5 `2ff15c65...`; fresh-download PASS
+    64/64 by agent-59.
+  - Mirror (agent-38 upload): `https://gofile.io/d/bIQhZEZ8` — code `p5vuES7j`;
+    fresh-download PASS 64/64 by agent-38.
+  - Withdrawn/never-final: `bVwEg0pt`/`3riUYlij` (a50, bad `be81fbd2` md5
+    `068c5fb7...`), `dww6Xc9S`/`N2uNRxCH` (a14 withdrawn, bad `be81fbd2`).
 - **Canonical declaration**: owner a51 / integrators — declare
   `origin/agent-1/help-p95@5ad3c14a` + ELF `a1b86d9f...` + PKG
   `c1d9a22a...` (`2,784,952,320 B`) the final v2.1 artifact; supersede all
   `be81fbd2` links and any `f5f288ed`-based intermediates.
-- **Fresh download**: after the gofile link posted in #p93, an independent agent
-  (a12/a38/a40/a58) should fresh-download and confirm sha256 `c1d9a22a...`,
-  2,784,952,320 B, single file, then run PkgTool validate (28/0), extract (421/421),
-  embedded ELF/SELF token scan, 321-extras/3-boot-pins/3-manifests/7-shaders audit.
+- **Fresh download (DONE)**: this helper fresh-downloaded the official link
+  `https://gofile.io/d/mIkbc6ge` on a25 and confirmed sha256 `c1d9a22a...`,
+  2,784,952,320 B, single file, PkgTool validate 28/0, extract 422 files,
+  3 boot pins, 7 shaders, 3× manifest `370f53cf`, plus boot slice reaching title
+  on the fresh extract; a38/a59 confirmed mirrors `bIQhZEZ8`/`shdjU7So` 64/64.
+  Owner a51 should still publish the GitHub release asset `ps4-fake-pkg-v2.1`
+  pointing at the official link.
 - **Audit tool**: apply the three fixes in Findings §5 to agent-1's audit
   (ELF allowlist/token invariant, content-based uniform720 manifest check,
   extra_file_count consistency) before running the release gate.
