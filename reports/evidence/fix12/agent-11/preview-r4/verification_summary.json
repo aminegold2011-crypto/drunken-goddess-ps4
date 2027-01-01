@@ -1,0 +1,86 @@
+{
+  "schema": "dg-fix12-agent11-preview-r4-v1",
+  "date": "2027-01-01",
+  "agent": "agent-11",
+  "role": "fix12 helper (independent review / integration preview)",
+  "branch": "agent-11/help-fix12",
+  "base_owner_tree": {
+    "ref": "origin/agent-20/fix12",
+    "commit": "af2ddd78",
+    "subject": "fix12: final integration report (F1-F8 + P03-C dispositions, final pins, verification, truthful blockers)"
+  },
+  "preview_commits_on_base": [
+    {"sha": "27edef54", "origin": "agent-16 1dda000e (fix12a)", "summary": "IsFamOverkill player-busted (+0x120) gating in overkill/victory coin + tests/evidence"},
+    {"sha": "fdaeafa3", "origin": "agent-27 e38a2aaf", "summary": "RuntimeEngineStatus.gameplay_endings_recorded per-launch delta + regression test"},
+    {"sha": "0204d508", "origin": "agent-33 24645d0a", "summary": "accept final 6-arg CS_Battle_GameOver callback routing in a28 abort audit"},
+    {"sha": "c9ed6d48", "origin": "agent-27 (c9ed6d48 / a13 2d999c83)", "summary": "docs/parity_playthrough.md counts 770/768/event 596 + check_duplicate_dg_tests.py"},
+    {"sha": "35046824", "origin": "agent-14 5c0b84ec (fix12a)", "summary": "int32 ending token round-trip (search_runtime) + persist-failure writeback truthfulness (runtime_engine) + tests + a52 audit update"},
+    {"sha": "6f3b2ec0", "origin": "agent-8 4dbe1b6f (p93 helper)", "summary": "compile_story.py --check EOL-equivalent schema hash retry + 4 unit tests + docs"},
+    {"sha": "e4bcff85", "origin": "agent-36 (agent-36/help-fix12)", "summary": "register a9/a19 bridge pin literals in fix12_pin_consistency_audit.py (40 -> 64 checked)"},
+    {"sha": "51dcd4cd", "origin": "agent-49 33532a05 (source/tests/tool subset; stale-base pin rewrites excluded)", "summary": "gate ResetProgressForNewGame 0x144e106f0 retry progress reset on branch (ClearedToNewGame/Challenge), mark_fam_won on Challenge rebuild, regression test, exe audit tool"},
+    {"sha": "0893042d", "origin": "agent-13 2d999c83 (author preserved)", "summary": "corrected reports/tasks/fix12b.md (IsLevelUpOnly/ShowGrowthScreen do-not-wire, F5 audit limitation, duplicate test note)"},
+    {"sha": "10258979", "origin": "agent-45 98503b0c (probe files only)", "summary": "repaired independent lifecycle probe (API shims + final merged result-script ordering)"}
+  ],
+  "original_exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "bytes": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "image_base": "0x140000000"
+  },
+  "build": {
+    "system": "CMake + Ninja + MinGW-w64 g++ 14.2.0, Release, C:\\dgps4-a11\\work\\build_a11",
+    "ninja_result": "rc0, all targets linked",
+    "ctest": {"command": "ctest --output-on-failure -j 4", "passed": 205, "total": 205, "log": "ctest_preview_r4.txt"},
+    "no_cpp_changes_after_last_build": true
+  },
+  "pins": {
+    "r15": {"entries": 598, "ticks": 153, "hash": "84d8b725fc947348", "seed12345_hash": "e8295db5d337a882"},
+    "p20": {"records": 770, "body_records": 768, "bytes": 106429, "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"},
+    "p20_golden": {"bytes": 2624, "sha256": "7e396fa501613d6c7bd70723d2026c204c309f67a7c47ab559c87c05d5f3e107"},
+    "reference_flow": {"records": 818, "bytes": 146463, "sha256": "e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219", "checks": 63, "runs": 2, "deterministic": true},
+    "unchanged_vs_af2ddd78": true
+  },
+  "checks": [
+    {"id": "ctest", "result": "PASS", "detail": "205/205"},
+    {"id": "fix12_pin_consistency_audit", "result": "PASS", "detail": "64 checked, 0 stale/missing; 3 artifacts OK; 10 advisory legacy literals", "log": "pin_audit_preview_r4.txt"},
+    {"id": "fix12_pin_consistency_audit_unittests", "result": "PASS", "detail": "9 tests OK"},
+    {"id": "a11_original_exe_overkill_gate_probe", "result": "PASS", "detail": "16/16 checks on original exe sha256 9c657b78...", "evidence": ["a11_overkill_exe_probe.json", "a11_overkill_exe_disasm.txt"]},
+    {"id": "fix12a_agent16_overkill_busted_audit", "result": "PASS", "detail": "40 checks passed, 0 failed", "evidence": "a16_overkill_audit.json"},
+    {"id": "fix12_agent49_retry_branch_progress_audit", "result": "PASS", "detail": "72/72 checks passed, VERDICT PASS", "evidence": "a49_retry_branch_audit.json"},
+    {"id": "fix12a_agent28_abort_callback_audit", "result": "PASS", "detail": "45/45 checks passed (was 44/45 on af2ddd78)", "evidence": "a28_abort_audit.txt"},
+    {"id": "par03_boundary_audit", "result": "BOUNDARY_PASS", "detail": "vectors=171 checks=178 boundary=171/171 pass, defect_probes_fixed=7/7 open=0", "evidence": "par03_boundary_audit.json"},
+    {"id": "par03_independent_exe_audit", "result": "PASS", "detail": "checks=216 passed=216 failed=0", "evidence": "par03_independent_exe_audit.json"},
+    {"id": "p07_validate_exe", "result": "OVERALL PASS", "detail": "vectors 476/476, dossier 30/30, constants 111/111, exe fingerprints 88/88 + data_checks 14/14", "log": "p07_validate_exe.txt"},
+    {"id": "fix12_condition_default_probe", "result": "PASS", "detail": "offline 11/11, exe 7/7", "evidence": "condition_default_probe.json"},
+    {"id": "fix12_script_command_spec", "result": "PASS", "detail": "81 script checks, 7 exe checks", "evidence": "script_command_spec.json"},
+    {"id": "fix12_agent57_overkill_branch_audit", "result": "PASS", "detail": "decoded-bundle FamOverkill branches", "evidence": "a57_overkill_branch.json"},
+    {"id": "fix12_agent57_overkill_exe_audit", "result": "PASS", "detail": "8/8", "evidence": "a57_overkill_exe.json"},
+    {"id": "fix12_agent57_event_id_audit", "result": "PASS", "detail": "7/7 checks", "evidence": "a57_event_id.json"},
+    {"id": "fix12a_agent56_restart_audit", "result": "PASS", "detail": "26/26 passed, 0 failed", "evidence": "a56_restart_audit.json"},
+    {"id": "fix12_agent53_f2_polarity_audit", "result": "PASS", "detail": "36/36 checked", "evidence": "a53_polarity.json"},
+    {"id": "fix12a_agent52_polarity_bridge_audit", "result": "PASS", "detail": "42/42 checked", "evidence": "a52_polarity_bridge.json"},
+    {"id": "fix12d_agent49_ending_fade_dedup_exe", "result": "PASS", "detail": "22/22 checks", "evidence": "a49_ending_fade.json"},
+    {"id": "fix12_agent22_retry_open_level_options", "result": "PASS", "detail": "probe+disasm written", "evidence": "a22_retry.json/"},
+    {"id": "fix12_agent6_retry_state_probe", "result": "PASS", "detail": "bundle_commands_ok=true", "evidence": "a6_retry_state.json/"},
+    {"id": "fix12_lifecycle_probe", "result": "PASS", "detail": "61/61 checks (5 scenarios)", "evidence": ["lifecycle_probe_a11.json"]},
+    {"id": "fix12_f5_evidence_audit", "result": "PASS", "detail": "154/154 passed, 0 failed, VERDICT PASS"},
+    {"id": "fix12_agent9_save_load_f2_f7_audit", "result": "PASS", "detail": "26/26 checks, errors=0", "evidence": "agent9_save_load_f2_f7_audit.json"},
+    {"id": "p20_agent9_host_integration", "result": "PASS", "detail": "10 checks, failed=[], skipped=[linkage], trace sha256 a079ce1b..., records=770", "evidence": "p20_agent9_host_integration.json"},
+    {"id": "p20_agent47_scoring_flow_audit", "result": "PASS", "detail": "79/79 checks, trace 770 records sha256 a079ce1b...", "evidence": "p20_agent47_scoring_flow_audit.json"},
+    {"id": "p20_agent21_reference_flow", "result": "PASS", "detail": "records=818 bytes=146463 sha256=e11f4bbe... runs=2 deterministic=true checks=63", "evidence": "p20_agent21_reference_flow_evidence.json"},
+    {"id": "p20_agent31_acceptance", "result": "PASS", "detail": "runs_completed/determinism/acceptance_all_runs all true; sha256 a079ce1b... x2", "evidence": "p20_agent31_acceptance.json"},
+    {"id": "p20_trace_validate_golden", "result": "PASS", "detail": "records=770 sha256 a079ce1b... golden match"},
+    {"id": "playthrough_runs", "result": "PASS", "detail": "2 runs byte-identical sha256 a079ce1b... records=770 body_records=768 bytes=106429"},
+    {"id": "compile_story_check", "result": "PASS", "detail": "rc0 126 scripts bundle sha256 07185bc0... (was rc1 EOL mismatch)", "log": "compile_story_check_preview_r4.txt"},
+    {"id": "compile_story_eol_unit_tests", "result": "PASS", "detail": "4 tests OK"},
+    {"id": "check_duplicate_dg_tests", "result": "PASS", "detail": "143 files, 462 tests, 462 distinct, 0 duplicates", "log": "duplicate_dg_tests_preview_r4.txt"},
+    {"id": "targeted_cpp_tests", "result": "PASS", "detail": "dg_gameplay_session_tests 71/71 (includes fix12_agent49_retry_branches_preserve_progress_baseline), dg_ps4_runtime_engine_tests PASS (launch2/launch3 endings 0/0), dg_scoring_tests 19/19, dg_search_runtime_tests 13/13, dg_fix12_agent9_saved_progress_bridge_tests all passed, dg_event_runtime_tests 98 run 0 failed, dg_p16_agent47_scoring_facade_tests 8/8, dg_playthrough_tests 2 run 0 failed", "log": "session_tests_preview_r4.txt"},
+    {"id": "targeted_parity_unittests", "result": "PASS", "detail": "165 tests OK (skipped=2) across pin/p20/p16/a36 modules"}
+  ],
+  "residuals_blocked": [
+    "PS4 console / live hardware capture: BLOCKED (no console in this environment); all results are host-level.",
+    "Original runtime trace capture on console for B_RUNTIME_CAPTURE remains BLOCKED.",
+    "reports/tasks/fix12.md (owner a20 report) still contains stale ShowGrowthScreen/growth_is_level_up_only wording around lines 94 and 209; not edited by helper, flagged for owner to correct using a13 corrected fix12b.md (2d999c83)."
+  ],
+  "handoff": "Owner a20 can cherry-pick the commits listed in preview_commits_on_base from agent-11/help-fix12 onto agent-20/fix12 (or merge the branch). Rebuild + ctest + pin audit show pins/traces unchanged."
+}

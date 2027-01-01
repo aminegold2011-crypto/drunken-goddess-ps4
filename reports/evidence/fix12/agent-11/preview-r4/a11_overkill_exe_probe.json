@@ -1,0 +1,144 @@
+{
+  "schema": "fix12a-agent11-original-exe-overkill-gate/1",
+  "exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "size": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "image_base": "0x140000000"
+  },
+  "functions": {
+    "IsFamOverkill": {
+      "va": "0x144df26b0",
+      "file_offset": "0x4df1cb0",
+      "section": ".text",
+      "instruction_count": 59
+    },
+    "GetExcessAlcohol": {
+      "va": "0x144daa4d0",
+      "file_offset": "0x4da9ad0",
+      "instruction_count": 6
+    },
+    "CalcVictoryCoinReward": {
+      "va": "0x144ded2b0",
+      "file_offset": "0x4dec8b0",
+      "calls": [
+        {
+          "at": "0x144ded319",
+          "target": "0x144df17e0"
+        },
+        {
+          "at": "0x144ded326",
+          "target": "0x144e0a880"
+        },
+        {
+          "at": "0x144ded350",
+          "target": "0x144df26b0"
+        },
+        {
+          "at": "0x144ded367",
+          "target": "0x144daa4d0"
+        },
+        {
+          "at": "0x144ded438",
+          "target": "0x144dcdc30"
+        },
+        {
+          "at": "0x144ded445",
+          "target": "0x144dcdc30"
+        }
+      ]
+    },
+    "DrinkBustUpdate": {
+      "va": "0x144da9b50",
+      "status_write_at": "0x144daa3a2",
+      "instruction_count": 613
+    }
+  },
+  "checks": [
+    {
+      "id": "exe.sha256_size",
+      "pass": true,
+      "detail": "sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 size=151393064 expected=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082/151393064"
+    },
+    {
+      "id": "isfam.player_status_byte_0x120_cmp_zero",
+      "pass": true,
+      "detail": "0x144df273c: cmp byte ptr [rdx + 0x120], 0 (bytes 80ba2001000000)"
+    },
+    {
+      "id": "isfam.player_status_pointer_chain",
+      "pass": true,
+      "detail": "0x144df2724 mov rcx,[rdi+0xb0] (player actor); 0x144df2730 mov rdx,[rcx+0x340] (player status)"
+    },
+    {
+      "id": "isfam.player_status_nonnull_guard",
+      "pass": true,
+      "detail": "0x144df2737 test rdx,rdx; 0x144df273a je 0x144df2749 (null status -> dl=0)"
+    },
+    {
+      "id": "isfam.nonzero_byte_forces_busted_flag",
+      "pass": true,
+      "detail": "0x144df2743 je 0x144df2749; 0x144df2745 mov dl,1 (non-zero); 0x144df2749 xor dl,dl (zero)"
+    },
+    {
+      "id": "isfam.final_predicate_rejects_busted",
+      "pass": true,
+      "detail": "0x144df2763 test dl,dl; 0x144df2765 jne false; 0x144df2767 mov al,1; 0x144df277e xor al,al"
+    },
+    {
+      "id": "isfam.calls_get_excess_alcohol",
+      "pass": true,
+      "detail": "call sites: ['0x144df26f5'] -> 0x144daa4d0"
+    },
+    {
+      "id": "isfam.margin_rule_offset_default_10_min_1",
+      "pass": true,
+      "detail": "0x144df2701 mov rax,[rdi+0x2d0] (rule); 0x144df270d mov eax,[rax+0xec] margin; 0x144df271f mov eax,0xa default"
+    },
+    {
+      "id": "excess.uses_0x124_minus_0x12c",
+      "pass": true,
+      "detail": "0x144daa4d0 mov edx,[rcx+0x124]; 0x144daa4d8 sub edx,[rcx+0x12c]; 0x144daa4e0 cmovg eax,edx (max(0, cur-max))"
+    },
+    {
+      "id": "calc.calls_isfamoverkill_at_0x144ded350",
+      "pass": true,
+      "detail": "call sites -> IsFamOverkill: ['0x144ded350']"
+    },
+    {
+      "id": "calc.branches_on_overkill_bool",
+      "pass": true,
+      "detail": "0x144ded355 test al,al; 0x144ded357 je 0x144ded3a1 (skip overkill bonus -> base only)"
+    },
+    {
+      "id": "calc.bonus_branch_calls_excess_and_rule_f0_default_5",
+      "pass": true,
+      "detail": "0x144ded367 call GetExcessAlcohol; 0x144ded378 mov ecx,[rcx+0xf0]; 0x144ded386 mov ecx,5 default; 0x144ded393 imul rcx,rax; 0x144ded397 add rcx,rbp"
+    },
+    {
+      "id": "calc.skip_path_uses_base_only",
+      "pass": true,
+      "detail": "0x144ded3a1 xorps xmm0,xmm0; 0x144ded3a4 cvtsi2sd xmm0,rbp (base = levelMult * (player+fam alcohol))"
+    },
+    {
+      "id": "calc.sums_player_and_fam_alcohol",
+      "pass": true,
+      "detail": "0x144ded343 lea eax,[rdi+rsi] (alcohol sum); 0x144ded349 imul rbp,rcx (x level multiplier)"
+    },
+    {
+      "id": "bust.guard_cur_ge_max_then_sets_byte_0x120",
+      "pass": true,
+      "detail": "0x144daa389 mov eax,[rsi+0x12c] max; 0x144daa38f cmp [rsi+0x124],eax; 0x144daa395 jl skip; 0x144daa3a2 mov byte [rsi+0x120],1"
+    },
+    {
+      "id": "bust.writer_inside_0x144da9b50",
+      "pass": true,
+      "detail": "disassembled 0x144da9b50 body contains 0x144daa3a2 mov byte ptr [rsi + 0x120], 1"
+    }
+  ],
+  "summary": {
+    "passed": 16,
+    "total": 16,
+    "verdict": "PASS"
+  }
+}

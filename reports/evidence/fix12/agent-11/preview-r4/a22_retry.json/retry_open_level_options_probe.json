@@ -1,0 +1,1121 @@
+{
+  "schema": "fix12.agent22.retry_open_level_options_probe.v1",
+  "task": "fix12",
+  "agent": 22,
+  "method": "raw PE byte anchors (stdlib) + optional Capstone disassembly text",
+  "exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "size": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "image_base": "0x140000000",
+    "pinned_size": 151393064,
+    "pinned_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "pinned_image_base": "0x140000000",
+    "size_ok": true,
+    "sha256_ok": true
+  },
+  "functions": {
+    "thunk": {
+      "va": "0x144d208e0",
+      "ret_va": "0x144d20959",
+      "pdata": {
+        "begin_va": "0x144d208e0",
+        "end_va": "0x144d2095a",
+        "unwind_va": "0x148175e24"
+      }
+    },
+    "impl": {
+      "va": "0x144e65a70",
+      "ret_va": "0x144e65be5",
+      "pdata": {
+        "begin_va": "0x144e65a70",
+        "end_va": "0x144e65be6",
+        "unwind_va": "0x1481efe1c"
+      }
+    },
+    "challenge_check": {
+      "va": "0x144e0c370",
+      "ret_va": "0x144e0c39a",
+      "pdata": {
+        "begin_va": "0x144e0c370",
+        "end_va": "0x144e0c39b",
+        "unwind_va": "0x148175954"
+      }
+    },
+    "shipping_demo_flag": {
+      "va": "0x144480680",
+      "pdata": null
+    }
+  },
+  "byte_checks": {
+    "total": 65,
+    "passed": 65,
+    "rows": [
+      {
+        "va": "0x144d208e0",
+        "bytes": "48895c2408574883ec30",
+        "desc": "thunk prologue: mov [rsp+8],rbx; push rdi; sub rsp,0x30",
+        "ok": true,
+        "got": "48895c2408574883ec30"
+      },
+      {
+        "va": "0x144d208ea",
+        "bytes": "4c8b4a20",
+        "desc": "thunk: mov r9,[rdx+0x20] (ctor cursor)",
+        "ok": true,
+        "got": "4c8b4a20"
+      },
+      {
+        "va": "0x144d208ee",
+        "bytes": "33c0",
+        "desc": "thunk: xor eax,eax",
+        "ok": true,
+        "got": "33c0"
+      },
+      {
+        "va": "0x144d208f0",
+        "bytes": "4d85c9",
+        "desc": "thunk: test r9,r9",
+        "ok": true,
+        "got": "4d85c9"
+      },
+      {
+        "va": "0x144d208f9",
+        "bytes": "4903c1",
+        "desc": "thunk: add rax,r9",
+        "ok": true,
+        "got": "4903c1"
+      },
+      {
+        "va": "0x144d208fc",
+        "bytes": "48894220",
+        "desc": "thunk: mov [rdx+0x20],rax (cursor += (r9?1:0)+r9)",
+        "ok": true,
+        "got": "48894220"
+      },
+      {
+        "va": "0x144d20900",
+        "bytes": "488d542420",
+        "desc": "thunk: lea rdx,[rsp+0x20] (sret buffer)",
+        "ok": true,
+        "got": "488d542420"
+      },
+      {
+        "va": "0x144d20905",
+        "bytes": "e866511400",
+        "desc": "thunk: call 0x144e65a70 GetRetryOpenLevelOptions",
+        "ok": true,
+        "got": "e866511400"
+      },
+      {
+        "va": "0x144d2091a",
+        "bytes": "e8113b4afc",
+        "desc": "thunk: call 0x1411c4430 free old [rdi]",
+        "ok": true,
+        "got": "e8113b4afc"
+      },
+      {
+        "va": "0x144d2094a",
+        "bytes": "e8e13a4afc",
+        "desc": "thunk: call 0x1411c4430 free temp sret",
+        "ok": true,
+        "got": "e8e13a4afc"
+      },
+      {
+        "va": "0x144d20959",
+        "bytes": "c3",
+        "desc": "thunk: ret",
+        "ok": true,
+        "got": "c3"
+      },
+      {
+        "va": "0x144d2095a",
+        "bytes": "cc",
+        "desc": "thunk: int3 padding after ret",
+        "ok": true,
+        "got": "cc"
+      },
+      {
+        "va": "0x144e65a70",
+        "bytes": "48895c240848896c2410565741564883ec70",
+        "desc": "impl prologue: save rbx/rbp; push rsi,rdi,r14; sub rsp,0x70",
+        "ok": true,
+        "got": "48895c240848896c2410565741564883ec70"
+      },
+      {
+        "va": "0x144e65a82",
+        "bytes": "4533f6",
+        "desc": "impl: xor r14d,r14d (zero reg for flags/empty)",
+        "ok": true,
+        "got": "4533f6"
+      },
+      {
+        "va": "0x144e65a85",
+        "bytes": "488bfa",
+        "desc": "impl: mov rdi,rdx (sret FString out)",
+        "ok": true,
+        "got": "488bfa"
+      },
+      {
+        "va": "0x144e65a90",
+        "bytes": "e87b18f2fe",
+        "desc": "impl: call 0x143d87310 (GameInstance)",
+        "ok": true,
+        "got": "e87b18f2fe"
+      },
+      {
+        "va": "0x144e65a95",
+        "bytes": "4885c0",
+        "desc": "impl: test rax,rax",
+        "ok": true,
+        "got": "4885c0"
+      },
+      {
+        "va": "0x144e65a98",
+        "bytes": "7435",
+        "desc": "impl: je 0x144e65acf (no GI -> rbx=0 -> NewGame path)",
+        "ok": true,
+        "got": "7435"
+      },
+      {
+        "va": "0x144e65a9a",
+        "bytes": "488bc8",
+        "desc": "impl: mov rcx,rax",
+        "ok": true,
+        "got": "488bc8"
+      },
+      {
+        "va": "0x144e65a9d",
+        "bytes": "e87e33f4ff",
+        "desc": "impl: call 0x144da8e20 (subsystem from GI)",
+        "ok": true,
+        "got": "e87e33f4ff"
+      },
+      {
+        "va": "0x144e65aa2",
+        "bytes": "488bd8",
+        "desc": "impl: mov rbx,rax (subsystem)",
+        "ok": true,
+        "got": "488bd8"
+      },
+      {
+        "va": "0x144e65aa5",
+        "bytes": "4885c0",
+        "desc": "impl: test rax,rax",
+        "ok": true,
+        "got": "4885c0"
+      },
+      {
+        "va": "0x144e65aa8",
+        "bytes": "7428",
+        "desc": "impl: je 0x144e65ad2 (no subsystem -> al=0 -> NewGame path)",
+        "ok": true,
+        "got": "7428"
+      },
+      {
+        "va": "0x144e65aaa",
+        "bytes": "488bc8",
+        "desc": "impl: mov rcx,rax",
+        "ok": true,
+        "got": "488bc8"
+      },
+      {
+        "va": "0x144e65aad",
+        "bytes": "e8be68faff",
+        "desc": "impl: call 0x144e0c370 (ChallengeCheck)",
+        "ok": true,
+        "got": "e8be68faff"
+      },
+      {
+        "va": "0x144e65ab2",
+        "bytes": "84c0",
+        "desc": "impl: test al,al",
+        "ok": true,
+        "got": "84c0"
+      },
+      {
+        "va": "0x144e65ab4",
+        "bytes": "740c",
+        "desc": "impl: je 0x144e65ac2 (not challenge)",
+        "ok": true,
+        "got": "740c"
+      },
+      {
+        "va": "0x144e65ab6",
+        "bytes": "4c8937",
+        "desc": "impl: mov [rdi],r14 (FString.Data = null)",
+        "ok": true,
+        "got": "4c8937"
+      },
+      {
+        "va": "0x144e65ab9",
+        "bytes": "4c897708",
+        "desc": "impl: mov [rdi+8],r14 (FString length/cap = 0)",
+        "ok": true,
+        "got": "4c897708"
+      },
+      {
+        "va": "0x144e65abd",
+        "bytes": "e90c010000",
+        "desc": "impl: jmp 0x144e65bce (return empty string)",
+        "ok": true,
+        "got": "e90c010000"
+      },
+      {
+        "va": "0x144e65ac2",
+        "bytes": "4438b3b7010000",
+        "desc": "impl: cmp byte [rbx+0x1b7],r14b (continue flag)",
+        "ok": true,
+        "got": "4438b3b7010000"
+      },
+      {
+        "va": "0x144e65ac9",
+        "bytes": "7407",
+        "desc": "impl: je 0x144e65ad2 (no continue -> al=0 path)",
+        "ok": true,
+        "got": "7407"
+      },
+      {
+        "va": "0x144e65acb",
+        "bytes": "b001",
+        "desc": "impl: mov al,1 (continue seen)",
+        "ok": true,
+        "got": "b001"
+      },
+      {
+        "va": "0x144e65acd",
+        "bytes": "eb0a",
+        "desc": "impl: jmp 0x144e65ad9",
+        "ok": true,
+        "got": "eb0a"
+      },
+      {
+        "va": "0x144e65acf",
+        "bytes": "498bde",
+        "desc": "impl: mov rbx,r14 (no GI -> subsystem null)",
+        "ok": true,
+        "got": "498bde"
+      },
+      {
+        "va": "0x144e65ad2",
+        "bytes": "32c0",
+        "desc": "impl: xor al,al",
+        "ok": true,
+        "got": "32c0"
+      },
+      {
+        "va": "0x144e65ad4",
+        "bytes": "4885db",
+        "desc": "impl: test rbx,rbx",
+        "ok": true,
+        "got": "4885db"
+      },
+      {
+        "va": "0x144e65ad7",
+        "bytes": "7453",
+        "desc": "impl: je 0x144e65b2c (NewGame literal)",
+        "ok": true,
+        "got": "7453"
+      },
+      {
+        "va": "0x144e65ad9",
+        "bytes": "4438b3d4010000",
+        "desc": "impl: cmp byte [rbx+0x1d4],r14b (block flag 1)",
+        "ok": true,
+        "got": "4438b3d4010000"
+      },
+      {
+        "va": "0x144e65ae0",
+        "bytes": "750d",
+        "desc": "impl: jne 0x144e65aef (blocked path)",
+        "ok": true,
+        "got": "750d"
+      },
+      {
+        "va": "0x144e65ae2",
+        "bytes": "4438b3b5010000",
+        "desc": "impl: cmp byte [rbx+0x1b5],r14b (block flag 2)",
+        "ok": true,
+        "got": "4438b3b5010000"
+      },
+      {
+        "va": "0x144e65ae9",
+        "bytes": "7504",
+        "desc": "impl: jne 0x144e65aef (blocked path)",
+        "ok": true,
+        "got": "7504"
+      },
+      {
+        "va": "0x144e65aeb",
+        "bytes": "84c0",
+        "desc": "impl: test al,al (continue flag?)",
+        "ok": true,
+        "got": "84c0"
+      },
+      {
+        "va": "0x144e65aed",
+        "bytes": "743d",
+        "desc": "impl: je 0x144e65b2c (NewGame literal)",
+        "ok": true,
+        "got": "743d"
+      },
+      {
+        "va": "0x144e65aef",
+        "bytes": "84c0",
+        "desc": "impl: test al,al",
+        "ok": true,
+        "got": "84c0"
+      },
+      {
+        "va": "0x144e65af1",
+        "bytes": "7425",
+        "desc": "impl: je 0x144e65b18 (empty literal branch)",
+        "ok": true,
+        "got": "7425"
+      },
+      {
+        "va": "0x144e65af3",
+        "bytes": "488d156e8ead02",
+        "desc": "impl: lea rdx,[rip+0x2ad8e6e] -> 0x14793e968",
+        "ok": true,
+        "got": "488d156e8ead02"
+      },
+      {
+        "va": "0x144e65b18",
+        "bytes": "4c89742448",
+        "desc": "impl: empty path: mov [rsp+0x48],r14 (null FString ptr)",
+        "ok": true,
+        "got": "4c89742448"
+      },
+      {
+        "va": "0x144e65b2c",
+        "bytes": "488d15558ead02",
+        "desc": "impl: lea rdx,[rip+0x2ad8e55] -> 0x14793e988",
+        "ok": true,
+        "got": "488d15558ead02"
+      },
+      {
+        "va": "0x144e65b33",
+        "bytes": "488d4c2460",
+        "desc": "impl: lea rcx,[rsp+0x60] (temp FString)",
+        "ok": true,
+        "got": "488d4c2460"
+      },
+      {
+        "va": "0x144e65b3d",
+        "bytes": "bb0c000000",
+        "desc": "impl: mov ebx,0xc (NewGame literal length)",
+        "ok": true,
+        "got": "bb0c000000"
+      },
+      {
+        "va": "0x144e65b7d",
+        "bytes": "4c8937",
+        "desc": "impl: zero sret FString data",
+        "ok": true,
+        "got": "4c8937"
+      },
+      {
+        "va": "0x144e65bc1",
+        "bytes": "4885f6",
+        "desc": "impl: test rsi,rsi (literal temp)",
+        "ok": true,
+        "got": "4885f6"
+      },
+      {
+        "va": "0x144e65be5",
+        "bytes": "c3",
+        "desc": "impl: ret",
+        "ok": true,
+        "got": "c3"
+      },
+      {
+        "va": "0x144e0c370",
+        "bytes": "40534883ec20488bd9",
+        "desc": "ChallengeCheck prologue: push rbx; sub rsp,0x20; mov rbx,rcx",
+        "ok": true,
+        "got": "40534883ec20488bd9"
+      },
+      {
+        "va": "0x144e0c379",
+        "bytes": "e8024367ff",
+        "desc": "ChallengeCheck: call 0x144480680 (ShippingDemoFlag)",
+        "ok": true,
+        "got": "e8024367ff"
+      },
+      {
+        "va": "0x144e0c37e",
+        "bytes": "84c0",
+        "desc": "ChallengeCheck: test al,al",
+        "ok": true,
+        "got": "84c0"
+      },
+      {
+        "va": "0x144e0c380",
+        "bytes": "7511",
+        "desc": "ChallengeCheck: jne 0x144e0c393 (demo build -> false)",
+        "ok": true,
+        "got": "7511"
+      },
+      {
+        "va": "0x144e0c382",
+        "bytes": "80bbf003000001",
+        "desc": "ChallengeCheck: cmp byte [rbx+0x3f0],1 (exact challenge flag)",
+        "ok": true,
+        "got": "80bbf003000001"
+      },
+      {
+        "va": "0x144e0c389",
+        "bytes": "7508",
+        "desc": "ChallengeCheck: jne 0x144e0c393 (not exactly 1 -> false)",
+        "ok": true,
+        "got": "7508"
+      },
+      {
+        "va": "0x144e0c38b",
+        "bytes": "b001",
+        "desc": "ChallengeCheck: mov al,1",
+        "ok": true,
+        "got": "b001"
+      },
+      {
+        "va": "0x144e0c393",
+        "bytes": "32c0",
+        "desc": "ChallengeCheck: xor al,al",
+        "ok": true,
+        "got": "32c0"
+      },
+      {
+        "va": "0x144e0c39a",
+        "bytes": "c3",
+        "desc": "ChallengeCheck: ret",
+        "ok": true,
+        "got": "c3"
+      },
+      {
+        "va": "0x144e0c39b",
+        "bytes": "cc",
+        "desc": "ChallengeCheck: int3 padding",
+        "ok": true,
+        "got": "cc"
+      },
+      {
+        "va": "0x144480680",
+        "bytes": "32c0c3",
+        "desc": "0x144480680: xor al,al; ret (demo flag false in Shipping exe)",
+        "ok": true,
+        "got": "32c0c3"
+      }
+    ]
+  },
+  "call_checks": {
+    "total": 10,
+    "passed": 10,
+    "rows": [
+      {
+        "va": "0x144d20905",
+        "target": "0x144e65a70",
+        "expected": "0x144e65a70",
+        "desc": "thunk -> GetRetryOpenLevelOptions impl",
+        "ok": true
+      },
+      {
+        "va": "0x144e65a90",
+        "target": "0x143d87310",
+        "expected": "0x143d87310",
+        "desc": "impl -> GameInstance getter",
+        "ok": true
+      },
+      {
+        "va": "0x144e65a9d",
+        "target": "0x144da8e20",
+        "expected": "0x144da8e20",
+        "desc": "impl -> subsystem getter",
+        "ok": true
+      },
+      {
+        "va": "0x144e65aad",
+        "target": "0x144e0c370",
+        "expected": "0x144e0c370",
+        "desc": "impl -> ChallengeCheck",
+        "ok": true
+      },
+      {
+        "va": "0x144e65b64",
+        "target": "0x1411c4430",
+        "expected": "0x1411c4430",
+        "desc": "impl -> FString free #1",
+        "ok": true
+      },
+      {
+        "va": "0x144e65b78",
+        "target": "0x1411c4430",
+        "expected": "0x1411c4430",
+        "desc": "impl -> FString free #2",
+        "ok": true
+      },
+      {
+        "va": "0x144e65bc9",
+        "target": "0x1411c4430",
+        "expected": "0x1411c4430",
+        "desc": "impl -> FString free #3",
+        "ok": true
+      },
+      {
+        "va": "0x144d2091a",
+        "target": "0x1411c4430",
+        "expected": "0x1411c4430",
+        "desc": "thunk -> FString free #1",
+        "ok": true
+      },
+      {
+        "va": "0x144d2094a",
+        "target": "0x1411c4430",
+        "expected": "0x1411c4430",
+        "desc": "thunk -> FString free #2",
+        "ok": true
+      },
+      {
+        "va": "0x144e0c379",
+        "target": "0x144480680",
+        "expected": "0x144480680",
+        "desc": "ChallengeCheck -> ShippingDemoFlag",
+        "ok": true
+      }
+    ]
+  },
+  "lea_checks": {
+    "total": 2,
+    "passed": 2,
+    "rows": [
+      {
+        "va": "0x144e65af3",
+        "target": "0x14793e968",
+        "expected_target": "0x14793e968",
+        "string": "From=Continue?",
+        "expected_string": "From=Continue?",
+        "desc": "impl Continue literal",
+        "ok": true
+      },
+      {
+        "va": "0x144e65b2c",
+        "target": "0x14793e988",
+        "expected_target": "0x14793e988",
+        "string": "From=NewGame?",
+        "expected_string": "From=NewGame?",
+        "desc": "impl NewGame literal",
+        "ok": true
+      }
+    ]
+  },
+  "recovered_precedence": [
+    "!has_gi || !subsystem_present -> 'From=NewGame?'",
+    "ChallengeCheck(subsystem, +0x3f0 == 1, demo) -> '' (empty FString; demo_build forces false)",
+    "byte [+0x1b7] != 0 -> 'From=Continue?' (checked before +0x1d4/+0x1b5)",
+    "byte [+0x1d4] != 0 || byte [+0x1b5] != 0 -> ''",
+    "else -> 'From=NewGame?'"
+  ],
+  "truth_table": {
+    "dimensions": [
+      "subsystem_present",
+      "challenge_flag_3f0_eq_1",
+      "continue_flag_1b7",
+      "flag_1d4",
+      "flag_1b5"
+    ],
+    "has_gi": true,
+    "demo_build": false,
+    "rows": [
+      {
+        "subsystem_present": false,
+        "challenge_flag_3f0_eq_1": false,
+        "continue_flag_1b7": false,
+        "flag_1d4": false,
+        "flag_1b5": false,
+        "result": "From=NewGame?"
+      },
+      {
+        "subsystem_present": false,
+        "challenge_flag_3f0_eq_1": false,
+        "continue_flag_1b7": false,
+        "flag_1d4": false,
+        "flag_1b5": true,
+        "result": "From=NewGame?"
+      },
+      {
+        "subsystem_present": false,
+        "challenge_flag_3f0_eq_1": false,
+        "continue_flag_1b7": false,
+        "flag_1d4": true,
+        "flag_1b5": false,
+        "result": "From=NewGame?"
+      },
+      {
+        "subsystem_present": false,
+        "challenge_flag_3f0_eq_1": false,
+        "continue_flag_1b7": false,
+        "flag_1d4": true,
+        "flag_1b5": true,
+        "result": "From=NewGame?"
+      },
+      {
+        "subsystem_present": false,
+        "challenge_flag_3f0_eq_1": false,
+        "continue_flag_1b7": true,
+        "flag_1d4": false,
+        "flag_1b5": false,
+        "result": "From=NewGame?"
+      },
+      {
+        "subsystem_present": false,
+        "challenge_flag_3f0_eq_1": false,
+        "continue_flag_1b7": true,
+        "flag_1d4": false,
+        "flag_1b5": true,
+        "result": "From=NewGame?"
+      },
+      {
+        "subsystem_present": false,
+        "challenge_flag_3f0_eq_1": false,
+        "continue_flag_1b7": true,
+        "flag_1d4": true,
+        "flag_1b5": false,
+        "result": "From=NewGame?"
+      },
+      {
+        "subsystem_present": false,
+        "challenge_flag_3f0_eq_1": false,
+        "continue_flag_1b7": true,
+        "flag_1d4": true,
+        "flag_1b5": true,
+        "result": "From=NewGame?"
+      },
+      {
+        "subsystem_present": false,
+        "challenge_flag_3f0_eq_1": true,
+        "continue_flag_1b7": false,
+        "flag_1d4": false,
+        "flag_1b5": false,
+        "result": "From=NewGame?"
+      },
+      {
+        "subsystem_present": false,
+        "challenge_flag_3f0_eq_1": true,
+        "continue_flag_1b7": false,
+        "flag_1d4": false,
+        "flag_1b5": true,
+        "result": "From=NewGame?"
+      },
+      {
+        "subsystem_present": false,
+        "challenge_flag_3f0_eq_1": true,
+        "continue_flag_1b7": false,
+        "flag_1d4": true,
+        "flag_1b5": false,
+        "result": "From=NewGame?"
+      },
+      {
+        "subsystem_present": false,
+        "challenge_flag_3f0_eq_1": true,
+        "continue_flag_1b7": false,
+        "flag_1d4": true,
+        "flag_1b5": true,
+        "result": "From=NewGame?"
+      },
+      {
+        "subsystem_present": false,
+        "challenge_flag_3f0_eq_1": true,
+        "continue_flag_1b7": true,
+        "flag_1d4": false,
+        "flag_1b5": false,
+        "result": "From=NewGame?"
+      },
+      {
+        "subsystem_present": false,
+        "challenge_flag_3f0_eq_1": true,
+        "continue_flag_1b7": true,
+        "flag_1d4": false,
+        "flag_1b5": true,
+        "result": "From=NewGame?"
+      },
+      {
+        "subsystem_present": false,
+        "challenge_flag_3f0_eq_1": true,
+        "continue_flag_1b7": true,
+        "flag_1d4": true,
+        "flag_1b5": false,
+        "result": "From=NewGame?"
+      },
+      {
+        "subsystem_present": false,
+        "challenge_flag_3f0_eq_1": true,
+        "continue_flag_1b7": true,
+        "flag_1d4": true,
+        "flag_1b5": true,
+        "result": "From=NewGame?"
+      },
+      {
+        "subsystem_present": true,
+        "challenge_flag_3f0_eq_1": false,
+        "continue_flag_1b7": false,
+        "flag_1d4": false,
+        "flag_1b5": false,
+        "result": "From=NewGame?"
+      },
+      {
+        "subsystem_present": true,
+        "challenge_flag_3f0_eq_1": false,
+        "continue_flag_1b7": false,
+        "flag_1d4": false,
+        "flag_1b5": true,
+        "result": ""
+      },
+      {
+        "subsystem_present": true,
+        "challenge_flag_3f0_eq_1": false,
+        "continue_flag_1b7": false,
+        "flag_1d4": true,
+        "flag_1b5": false,
+        "result": ""
+      },
+      {
+        "subsystem_present": true,
+        "challenge_flag_3f0_eq_1": false,
+        "continue_flag_1b7": false,
+        "flag_1d4": true,
+        "flag_1b5": true,
+        "result": ""
+      },
+      {
+        "subsystem_present": true,
+        "challenge_flag_3f0_eq_1": false,
+        "continue_flag_1b7": true,
+        "flag_1d4": false,
+        "flag_1b5": false,
+        "result": "From=Continue?"
+      },
+      {
+        "subsystem_present": true,
+        "challenge_flag_3f0_eq_1": false,
+        "continue_flag_1b7": true,
+        "flag_1d4": false,
+        "flag_1b5": true,
+        "result": "From=Continue?"
+      },
+      {
+        "subsystem_present": true,
+        "challenge_flag_3f0_eq_1": false,
+        "continue_flag_1b7": true,
+        "flag_1d4": true,
+        "flag_1b5": false,
+        "result": "From=Continue?"
+      },
+      {
+        "subsystem_present": true,
+        "challenge_flag_3f0_eq_1": false,
+        "continue_flag_1b7": true,
+        "flag_1d4": true,
+        "flag_1b5": true,
+        "result": "From=Continue?"
+      },
+      {
+        "subsystem_present": true,
+        "challenge_flag_3f0_eq_1": true,
+        "continue_flag_1b7": false,
+        "flag_1d4": false,
+        "flag_1b5": false,
+        "result": ""
+      },
+      {
+        "subsystem_present": true,
+        "challenge_flag_3f0_eq_1": true,
+        "continue_flag_1b7": false,
+        "flag_1d4": false,
+        "flag_1b5": true,
+        "result": ""
+      },
+      {
+        "subsystem_present": true,
+        "challenge_flag_3f0_eq_1": true,
+        "continue_flag_1b7": false,
+        "flag_1d4": true,
+        "flag_1b5": false,
+        "result": ""
+      },
+      {
+        "subsystem_present": true,
+        "challenge_flag_3f0_eq_1": true,
+        "continue_flag_1b7": false,
+        "flag_1d4": true,
+        "flag_1b5": true,
+        "result": ""
+      },
+      {
+        "subsystem_present": true,
+        "challenge_flag_3f0_eq_1": true,
+        "continue_flag_1b7": true,
+        "flag_1d4": false,
+        "flag_1b5": false,
+        "result": ""
+      },
+      {
+        "subsystem_present": true,
+        "challenge_flag_3f0_eq_1": true,
+        "continue_flag_1b7": true,
+        "flag_1d4": false,
+        "flag_1b5": true,
+        "result": ""
+      },
+      {
+        "subsystem_present": true,
+        "challenge_flag_3f0_eq_1": true,
+        "continue_flag_1b7": true,
+        "flag_1d4": true,
+        "flag_1b5": false,
+        "result": ""
+      },
+      {
+        "subsystem_present": true,
+        "challenge_flag_3f0_eq_1": true,
+        "continue_flag_1b7": true,
+        "flag_1d4": true,
+        "flag_1b5": true,
+        "result": ""
+      }
+    ],
+    "counts": {
+      "From=NewGame?": 17,
+      "From=Continue?": 4,
+      "": 11
+    }
+  },
+  "extra_cases": [
+    {
+      "case": "no_gi",
+      "inputs": {
+        "has_gi": false
+      },
+      "result": "From=NewGame?"
+    },
+    {
+      "case": "no_subsystem",
+      "inputs": {
+        "has_subsystem": false
+      },
+      "result": "From=NewGame?"
+    },
+    {
+      "case": "challenge_eq_1",
+      "inputs": {
+        "challenge_flag": 1
+      },
+      "result": ""
+    },
+    {
+      "case": "challenge_eq_2_not_challenge",
+      "inputs": {
+        "challenge_flag": 2
+      },
+      "result": "From=NewGame?"
+    },
+    {
+      "case": "challenge_beats_continue",
+      "inputs": {
+        "challenge_flag": 1,
+        "continue_flag": 1
+      },
+      "result": ""
+    },
+    {
+      "case": "challenge_beats_block",
+      "inputs": {
+        "challenge_flag": 1,
+        "flag_1d4": 1
+      },
+      "result": ""
+    },
+    {
+      "case": "continue_beats_1d4",
+      "inputs": {
+        "continue_flag": 1,
+        "flag_1d4": 1
+      },
+      "result": "From=Continue?"
+    },
+    {
+      "case": "continue_beats_1b5",
+      "inputs": {
+        "continue_flag": 1,
+        "flag_1b5": 1
+      },
+      "result": "From=Continue?"
+    },
+    {
+      "case": "continue_eq_2_nonzero",
+      "inputs": {
+        "continue_flag": 2
+      },
+      "result": "From=Continue?"
+    },
+    {
+      "case": "block_1_d4",
+      "inputs": {
+        "flag_1d4": 1
+      },
+      "result": ""
+    },
+    {
+      "case": "block_1_b5",
+      "inputs": {
+        "flag_1b5": 1
+      },
+      "result": ""
+    },
+    {
+      "case": "block_both",
+      "inputs": {
+        "flag_1d4": 1,
+        "flag_1b5": 1
+      },
+      "result": ""
+    },
+    {
+      "case": "demo_challenge_ignored",
+      "inputs": {
+        "challenge_flag": 1,
+        "demo_build": true
+      },
+      "result": "From=NewGame?"
+    }
+  ],
+  "u16_vector_crosscheck": {
+    "path": "C:\\dgps4-a11\\repo\\analysis\\gameplay\\scoring_vectors.json",
+    "checked": 10,
+    "matched": 10,
+    "rows": [
+      {
+        "id": "U16_018_retry_options_default",
+        "inputs": {},
+        "expected": "From=NewGame?",
+        "got": "From=NewGame?",
+        "ok": true
+      },
+      {
+        "id": "U16_019_retry_options_no_gi",
+        "inputs": {
+          "has_gi": false
+        },
+        "expected": "From=NewGame?",
+        "got": "From=NewGame?",
+        "ok": true
+      },
+      {
+        "id": "U16_020_retry_options_no_subsystem",
+        "inputs": {
+          "has_subsystem": false
+        },
+        "expected": "From=NewGame?",
+        "got": "From=NewGame?",
+        "ok": true
+      },
+      {
+        "id": "U16_021_retry_options_challenge",
+        "inputs": {
+          "challenge_flag_3f0": 1
+        },
+        "expected": "",
+        "got": "",
+        "ok": true
+      },
+      {
+        "id": "U16_022_retry_options_challenge_beats_continue",
+        "inputs": {
+          "challenge_flag_3f0": 1,
+          "continue_flag_1b7": 1
+        },
+        "expected": "",
+        "got": "",
+        "ok": true
+      },
+      {
+        "id": "U16_023_retry_options_demo_challenge_ignored",
+        "inputs": {
+          "challenge_flag_3f0": 1,
+          "demo_build": true
+        },
+        "expected": "From=NewGame?",
+        "got": "From=NewGame?",
+        "ok": true
+      },
+      {
+        "id": "U16_024_retry_options_continue",
+        "inputs": {
+          "continue_flag_1b7": 1
+        },
+        "expected": "From=Continue?",
+        "got": "From=Continue?",
+        "ok": true
+      },
+      {
+        "id": "U16_025_retry_options_continue_beats_1d4",
+        "inputs": {
+          "continue_flag_1b7": 1,
+          "flag_1d4": 1
+        },
+        "expected": "From=Continue?",
+        "got": "From=Continue?",
+        "ok": true
+      },
+      {
+        "id": "U16_026_retry_options_1d4",
+        "inputs": {
+          "flag_1d4": 1
+        },
+        "expected": "",
+        "got": "",
+        "ok": true
+      },
+      {
+        "id": "U16_027_retry_options_1b5",
+        "inputs": {
+          "flag_1b5": 1
+        },
+        "expected": "",
+        "got": "",
+        "ok": true
+      }
+    ]
+  },
+  "capstone": {
+    "available": true,
+    "version": "5.0.7",
+    "ranges": [
+      {
+        "name": "thunk_144d208e0_GetRetryOpenLevelOptions_ctor",
+        "start": "0x144d208e0",
+        "end": "0x144d2095a",
+        "instructions": 36
+      },
+      {
+        "name": "impl_144e65a70_GetRetryOpenLevelOptions",
+        "start": "0x144e65a70",
+        "end": "0x144e65be5",
+        "instructions": 109
+      },
+      {
+        "name": "ChallengeCheck_144e0c370",
+        "start": "0x144e0c370",
+        "end": "0x144e0c39b",
+        "instructions": 17
+      },
+      {
+        "name": "ShippingDemoFlag_144480680",
+        "start": "0x144480680",
+        "end": "0x144480682",
+        "instructions": 2
+      }
+    ]
+  },
+  "problems": [],
+  "verdict": "PASS"
+}
