@@ -1,0 +1,607 @@
+{
+ "aligned_mismatch_count": 9,
+ "aligned_mismatches": [
+  {
+   "fresh": {
+    "data": {
+     "seq": 81,
+     "state": "Cheer"
+    },
+    "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=1/6",
+    "name": "drink",
+    "tick": 2575,
+    "type": "event"
+   },
+   "fresh_line": 211,
+   "old": {
+    "data": {
+     "seq": 80,
+     "state": "Cheer"
+    },
+    "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=1/14",
+    "name": "drink",
+    "tick": 2575,
+    "type": "event"
+   },
+   "old_line": 210
+  },
+  {
+   "fresh": {
+    "data": {
+     "seq": 167,
+     "state": "Cheer"
+    },
+    "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=2/6",
+    "name": "drink",
+    "tick": 2580,
+    "type": "event"
+   },
+   "fresh_line": 297,
+   "old": {
+    "data": {
+     "seq": 166,
+     "state": "Cheer"
+    },
+    "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=2/14",
+    "name": "drink",
+    "tick": 2580,
+    "type": "event"
+   },
+   "old_line": 296
+  },
+  {
+   "fresh": {
+    "data": {
+     "seq": 252,
+     "state": "Cheer"
+    },
+    "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=3/6",
+    "name": "drink",
+    "tick": 2585,
+    "type": "event"
+   },
+   "fresh_line": 382,
+   "old": {
+    "data": {
+     "seq": 251,
+     "state": "Cheer"
+    },
+    "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=3/14",
+    "name": "drink",
+    "tick": 2585,
+    "type": "event"
+   },
+   "old_line": 381
+  },
+  {
+   "fresh": {
+    "data": {
+     "seq": 346,
+     "state": "Cheer"
+    },
+    "detail": "actor=Fam drink=40 delta=18 outcome=Busted intoxication=118/6",
+    "name": "drink",
+    "tick": 2590,
+    "type": "event"
+   },
+   "fresh_line": 476,
+   "old": {
+    "data": {
+     "seq": 345,
+     "state": "Cheer"
+    },
+    "detail": "actor=Fam drink=40 delta=18 outcome=Busted intoxication=118/14",
+    "name": "drink",
+    "tick": 2590,
+    "type": "event"
+   },
+   "old_line": 475
+  },
+  {
+   "fresh": {
+    "data": {
+     "seq": 442,
+     "state": "Cheer"
+    },
+    "detail": "actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/6",
+    "name": "drink",
+    "tick": 2596,
+    "type": "event"
+   },
+   "fresh_line": 576,
+   "old": {
+    "data": {
+     "seq": 441,
+     "state": "Cheer"
+    },
+    "detail": "actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/14",
+    "name": "drink",
+    "tick": 2596,
+    "type": "event"
+   },
+   "old_line": 575
+  },
+  {
+   "fresh": {
+    "data": {
+     "seq": 534,
+     "state": "Cheer"
+    },
+    "detail": "actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/6",
+    "name": "drink",
+    "tick": 2601,
+    "type": "event"
+   },
+   "fresh_line": 670,
+   "old": {
+    "data": {
+     "seq": 533,
+     "state": "Cheer"
+    },
+    "detail": "actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/14",
+    "name": "drink",
+    "tick": 2601,
+    "type": "event"
+   },
+   "old_line": 669
+  },
+  {
+   "fresh": {
+    "action": "save",
+    "result": "ok",
+    "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+    "size": 4623,
+    "slot": "GameData",
+    "tick": 2651,
+    "type": "save"
+   },
+   "fresh_line": 725,
+   "old": {
+    "action": "save",
+    "result": "ok",
+    "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+    "size": 5752,
+    "slot": "GameData",
+    "tick": 2651,
+    "type": "save"
+   },
+   "old_line": 724
+  },
+  {
+   "fresh": {
+    "action": "load",
+    "result": "ok",
+    "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+    "size": 4623,
+    "slot": "GameData",
+    "tick": 2671,
+    "type": "save"
+   },
+   "fresh_line": 729,
+   "old": {
+    "action": "load",
+    "result": "ok",
+    "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+    "size": 5752,
+    "slot": "GameData",
+    "tick": 2671,
+    "type": "save"
+   },
+   "old_line": 728
+  },
+  {
+   "fresh": {
+    "counters": {
+     "audio_cue_bgm": 5,
+     "audio_cue_one_shot": 9,
+     "audio_cue_records": 14,
+     "audio_cue_scripts": 5,
+     "av_cue_table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
+     "body_records": 731,
+     "boot_harness_records": 108,
+     "boot_harness_ticks": 2550,
+     "final_tick": 2674,
+     "menu_bound": 27,
+     "records": 733,
+     "result_bound": 37,
+     "result_status_rows": 4,
+     "save_profile_bytes": 4623,
+     "save_profile_sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+     "save_settings_bytes": 464,
+     "save_settings_sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+     "save_system_bytes": 1869,
+     "save_system_sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+     "script_dispatches": 57,
+     "search_coins": 50,
+     "search_events": 8,
+     "search_log_hash": "6851bd110e522968",
+     "search_log_hash_low32": 240265576,
+     "search_rabbit_coin": 50,
+     "session_entries": 560,
+     "session_score_records": 1,
+     "session_states": 15,
+     "session_ticks": 32,
+     "session_trace_hash": "be9a6e1aeb039f74"
+    },
+    "final_screen": "load",
+    "result": "ok",
+    "tick": 2674,
+    "type": "summary"
+   },
+   "fresh_line": 733,
+   "old": {
+    "counters": {
+     "audio_cue_bgm": 5,
+     "audio_cue_one_shot": 9,
+     "audio_cue_records": 14,
+     "audio_cue_scripts": 5,
+     "av_cue_table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
+     "body_records": 730,
+     "boot_harness_records": 108,
+     "boot_harness_ticks": 2550,
+     "final_tick": 2674,
+     "menu_bound": 27,
+     "records": 732,
+     "result_bound": 37,
+     "result_status_rows": 4,
+     "save_profile_bytes": 5752,
+     "save_profile_sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+     "save_settings_bytes": 464,
+     "save_settings_sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+     "save_system_bytes": 1869,
+     "save_system_sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+     "script_dispatches": 57,
+     "search_coins": 50,
+     "search_events": 8,
+     "search_log_hash": "6851bd110e522968",
+     "search_log_hash_low32": 240265576,
+     "search_rabbit_coin": 50,
+     "session_entries": 559,
+     "session_score_records": 1,
+     "session_states": 15,
+     "session_ticks": 32,
+     "session_trace_hash": "f142f4eacaa64e57"
+    },
+    "final_screen": "load",
+    "result": "ok",
+    "tick": 2674,
+    "type": "summary"
+   },
+   "old_line": 732
+  }
+ ],
+ "differences_before_line_140_1based": [
+  140
+ ],
+ "event_name_count_diffs": {
+  "level_runtime": {
+   "new": 1,
+   "old": 0
+  }
+ },
+ "header_diffs": {
+  "evidence": {
+   "new": "Stage provenance: boot/title/pause/settings from dg_boot_harness replay_boot_flow (data/config/boot_harness_scenarios.json; Boot.umap order p48/p02); menu from WB_DifficultySelect (analysis/ui/layouts) + scoring_ui::bind_difficulty_select; bar_round from r15 run_full_round_scenario seed=20261229 (559-entry reference trace hash be9a6e1aeb039f74) + WB_MainGame/WB_MainGame_Board; search from r18 SearchRuntime default catalog (event log hash 6851bd110e522968) + WB_SearchMode; result from WB_GameOver/WB_Choise + scoring_ui::bind_game_over; save/load from p73 dg_save recovered UE 5.8 format (GVAS BCS_SaveGame GameData.sav, GVAS BCS_SystemSaveGame SystemData.sav, GameUserSettings.ini BCS_GameUserSettings section); audio cues from analysis/parity/p20_av_cue_table.json sha256 5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 (tools/parity/p20_build_av_cue_table.py extracting the unconditional direct PlaySE/PlayBGM commands recovered by tools/gameplay/recover_av_cues.py p13, emitted at each executed script's dispatch tick in the r15 scenario). Original shipping exe reference sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 (not re-executed by this host run).",
+   "old": "Stage provenance: boot/title/pause/settings from dg_boot_harness replay_boot_flow (data/config/boot_harness_scenarios.json; Boot.umap order p48/p02); menu from WB_DifficultySelect (analysis/ui/layouts) + scoring_ui::bind_difficulty_select; bar_round from r15 run_full_round_scenario seed=20261229 (559-entry reference trace hash f142f4eacaa64e57) + WB_MainGame/WB_MainGame_Board; search from r18 SearchRuntime default catalog (event log hash 6851bd110e522968) + WB_SearchMode; result from WB_GameOver/WB_Choise + scoring_ui::bind_game_over; save/load from p73 dg_save recovered UE 5.8 format (GVAS BCS_SaveGame GameData.sav, GVAS BCS_SystemSaveGame SystemData.sav, GameUserSettings.ini BCS_GameUserSettings section); audio cues from analysis/parity/p20_av_cue_table.json sha256 5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 (tools/parity/p20_build_av_cue_table.py extracting the unconditional direct PlaySE/PlayBGM commands recovered by tools/gameplay/recover_av_cues.py p13, emitted at each executed script's dispatch tick in the r15 scenario). Original shipping exe reference sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 (not re-executed by this host run)."
+  }
+ },
+ "inserted_line_140": {
+  "data": {
+   "seq": 10,
+   "state": "Start"
+  },
+  "detail": "level=1 round=1 fam_alcohol_max=6 round_cost_base=10 hard=false",
+  "name": "level_runtime",
+  "tick": 2571,
+  "type": "event"
+ },
+ "new": {
+  "bytes": 99258,
+  "path": "C:\\dgps4-a12\\work\\par06_run1\\trace.jsonl",
+  "records": 733,
+  "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+ },
+ "old": {
+  "bytes": 99102,
+  "path": "C:\\dgps4-a12\\work\\par06_run_48388701\\trace.jsonl",
+  "records": 732,
+  "sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8"
+ },
+ "raw_differing_lines_upto_732": 594,
+ "raw_identical_lines": 138,
+ "save_load_new_724_733": [
+  {
+   "from": "result",
+   "phase": "replace",
+   "raw": "save_profile",
+   "screen": "save",
+   "stack_depth": 1,
+   "tick": 2650,
+   "type": "state"
+  },
+  {
+   "action": "save",
+   "result": "ok",
+   "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+   "size": 4623,
+   "slot": "GameData",
+   "tick": 2651,
+   "type": "save"
+  },
+  {
+   "action": "save",
+   "result": "ok",
+   "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+   "size": 1869,
+   "slot": "SystemData",
+   "tick": 2652,
+   "type": "save"
+  },
+  {
+   "action": "save",
+   "result": "ok",
+   "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+   "size": 464,
+   "slot": "settings",
+   "tick": 2653,
+   "type": "save"
+  },
+  {
+   "from": "save",
+   "phase": "replace",
+   "raw": "load_profile",
+   "screen": "load",
+   "stack_depth": 1,
+   "tick": 2670,
+   "type": "state"
+  },
+  {
+   "action": "load",
+   "result": "ok",
+   "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+   "size": 4623,
+   "slot": "GameData",
+   "tick": 2671,
+   "type": "save"
+  },
+  {
+   "action": "load",
+   "result": "ok",
+   "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+   "size": 1869,
+   "slot": "SystemData",
+   "tick": 2672,
+   "type": "save"
+  },
+  {
+   "action": "load",
+   "result": "ok",
+   "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+   "size": 464,
+   "slot": "settings",
+   "tick": 2673,
+   "type": "save"
+  },
+  {
+   "data": {
+    "acquired_souls": 1,
+    "coins": 50,
+    "culture_name": "en-US",
+    "format": "GVAS+INI",
+    "game_level": 1,
+    "has_acquired_rabbit_memo": false,
+    "player_level": 1,
+    "profile_equal": true,
+    "save_data_version": 3,
+    "settings_equal": true,
+    "sound_volume_master": 100,
+    "system_equal": true,
+    "unlocked_drinks": 2
+   },
+   "detail": "p73 recovered GVAS BCS_SaveGame (GameData.sav), BCS_SystemSaveGame (SystemData.sav) and GameUserSettings.ini save then re-read/parsed load; decoded values and file digests match",
+   "name": "save_load_verified",
+   "tick": 2674,
+   "type": "event"
+  },
+  {
+   "counters": {
+    "audio_cue_bgm": 5,
+    "audio_cue_one_shot": 9,
+    "audio_cue_records": 14,
+    "audio_cue_scripts": 5,
+    "av_cue_table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
+    "body_records": 731,
+    "boot_harness_records": 108,
+    "boot_harness_ticks": 2550,
+    "final_tick": 2674,
+    "menu_bound": 27,
+    "records": 733,
+    "result_bound": 37,
+    "result_status_rows": 4,
+    "save_profile_bytes": 4623,
+    "save_profile_sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+    "save_settings_bytes": 464,
+    "save_settings_sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+    "save_system_bytes": 1869,
+    "save_system_sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+    "script_dispatches": 57,
+    "search_coins": 50,
+    "search_events": 8,
+    "search_log_hash": "6851bd110e522968",
+    "search_log_hash_low32": 240265576,
+    "search_rabbit_coin": 50,
+    "session_entries": 560,
+    "session_score_records": 1,
+    "session_states": 15,
+    "session_ticks": 32,
+    "session_trace_hash": "be9a6e1aeb039f74"
+   },
+   "final_screen": "load",
+   "result": "ok",
+   "tick": 2674,
+   "type": "summary"
+  }
+ ],
+ "save_load_old_723_732": [
+  {
+   "from": "result",
+   "phase": "replace",
+   "raw": "save_profile",
+   "screen": "save",
+   "stack_depth": 1,
+   "tick": 2650,
+   "type": "state"
+  },
+  {
+   "action": "save",
+   "result": "ok",
+   "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+   "size": 5752,
+   "slot": "GameData",
+   "tick": 2651,
+   "type": "save"
+  },
+  {
+   "action": "save",
+   "result": "ok",
+   "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+   "size": 1869,
+   "slot": "SystemData",
+   "tick": 2652,
+   "type": "save"
+  },
+  {
+   "action": "save",
+   "result": "ok",
+   "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+   "size": 464,
+   "slot": "settings",
+   "tick": 2653,
+   "type": "save"
+  },
+  {
+   "from": "save",
+   "phase": "replace",
+   "raw": "load_profile",
+   "screen": "load",
+   "stack_depth": 1,
+   "tick": 2670,
+   "type": "state"
+  },
+  {
+   "action": "load",
+   "result": "ok",
+   "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+   "size": 5752,
+   "slot": "GameData",
+   "tick": 2671,
+   "type": "save"
+  },
+  {
+   "action": "load",
+   "result": "ok",
+   "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+   "size": 1869,
+   "slot": "SystemData",
+   "tick": 2672,
+   "type": "save"
+  },
+  {
+   "action": "load",
+   "result": "ok",
+   "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+   "size": 464,
+   "slot": "settings",
+   "tick": 2673,
+   "type": "save"
+  },
+  {
+   "data": {
+    "acquired_souls": 1,
+    "coins": 50,
+    "culture_name": "en-US",
+    "format": "GVAS+INI",
+    "game_level": 1,
+    "has_acquired_rabbit_memo": false,
+    "player_level": 1,
+    "profile_equal": true,
+    "save_data_version": 3,
+    "settings_equal": true,
+    "sound_volume_master": 100,
+    "system_equal": true,
+    "unlocked_drinks": 2
+   },
+   "detail": "p73 recovered GVAS BCS_SaveGame (GameData.sav), BCS_SystemSaveGame (SystemData.sav) and GameUserSettings.ini save then re-read/parsed load; decoded values and file digests match",
+   "name": "save_load_verified",
+   "tick": 2674,
+   "type": "event"
+  },
+  {
+   "counters": {
+    "audio_cue_bgm": 5,
+    "audio_cue_one_shot": 9,
+    "audio_cue_records": 14,
+    "audio_cue_scripts": 5,
+    "av_cue_table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
+    "body_records": 730,
+    "boot_harness_records": 108,
+    "boot_harness_ticks": 2550,
+    "final_tick": 2674,
+    "menu_bound": 27,
+    "records": 732,
+    "result_bound": 37,
+    "result_status_rows": 4,
+    "save_profile_bytes": 5752,
+    "save_profile_sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+    "save_settings_bytes": 464,
+    "save_settings_sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+    "save_system_bytes": 1869,
+    "save_system_sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+    "script_dispatches": 57,
+    "search_coins": 50,
+    "search_events": 8,
+    "search_log_hash": "6851bd110e522968",
+    "search_log_hash_low32": 240265576,
+    "search_rabbit_coin": 50,
+    "session_entries": 559,
+    "session_score_records": 1,
+    "session_states": 15,
+    "session_ticks": 32,
+    "session_trace_hash": "f142f4eacaa64e57"
+   },
+   "final_screen": "load",
+   "result": "ok",
+   "tick": 2674,
+   "type": "summary"
+  }
+ ],
+ "seq_delta_counts": {
+  "1": 494
+ },
+ "summary_counter_diffs": {
+  "body_records": {
+   "new": 731,
+   "old": 730
+  },
+  "records": {
+   "new": 733,
+   "old": 732
+  },
+  "save_profile_bytes": {
+   "new": 4623,
+   "old": 5752
+  },
+  "save_profile_sha256": {
+   "new": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+   "old": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7"
+  },
+  "session_entries": {
+   "new": 560,
+   "old": 559
+  },
+  "session_trace_hash": {
+   "new": "be9a6e1aeb039f74",
+   "old": "f142f4eacaa64e57"
+  }
+ }
+}
