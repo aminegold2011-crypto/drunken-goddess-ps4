@@ -1,0 +1,19 @@
+dg_fix05_av_parity_tests (agent-48 end-to-end A/V parity)
+[case] logo_en (T_PRERENDER_OP_EN.mp4, movie_68, 1920x1080 973 frames, audio=yes)
+  goldens: skipped (DG_FIX05_AV_PARITY_DIR not set) for logo_en
+av-parity: case=logo_en frames_presented=973 frames_dropped=0 uploads=973 ticks=2433 ends=1 audio_updates=2433 wall_updates=0 fallback_updates=0 presenter_audio_ticks=2432 presenter_wall_ticks=0 audio_calls=7603 clock_s=40.549333 display_seq=973 grains=7603 content_frames=1946000 frames_output=1946368 silence_frames=368 underrun_grains=2 max_drift_s=0.004667 surface=0:2304@64.0x36.0t0.016,480:2304@64.0x36.0t20.000,972:0@64.0x36.0t40.512
+[case] logo_jp (T_PRERENDER_OP_JP.mp4, movie_69, 1920x1080 973 frames, audio=yes)
+  goldens: skipped (DG_FIX05_AV_PARITY_DIR not set) for logo_jp
+av-parity: case=logo_jp frames_presented=973 frames_dropped=0 uploads=973 ticks=2433 ends=1 audio_updates=2433 wall_updates=0 fallback_updates=0 presenter_audio_ticks=2432 presenter_wall_ticks=0 audio_calls=7603 clock_s=40.549333 display_seq=973 grains=7603 content_frames=1946000 frames_output=1946368 silence_frames=368 underrun_grains=2 max_drift_s=0.004667 surface=0:2304@64.0x36.0t0.016,480:2304@64.0x36.0t20.000,972:0@64.0x36.0t40.512
+[case] logo_sc (T_PRERENDER_OP_SC.mp4, movie_70, 1920x1080 973 frames, audio=yes)
+  goldens: skipped (DG_FIX05_AV_PARITY_DIR not set) for logo_sc
+av-parity: case=logo_sc frames_presented=973 frames_dropped=0 uploads=973 ticks=2433 ends=1 audio_updates=2433 wall_updates=0 fallback_updates=0 presenter_audio_ticks=2432 presenter_wall_ticks=0 audio_calls=7603 clock_s=40.549333 display_seq=973 grains=7603 content_frames=1946000 frames_output=1946368 silence_frames=368 underrun_grains=2 max_drift_s=0.004667 surface=0:2304@64.0x36.0t0.016,480:2304@64.0x36.0t20.000,972:0@64.0x36.0t40.512
+[case] movie0 (T_EVENT_010_090.mp4, movie_0, 1320x600 26 frames, audio=yes)
+  goldens: skipped (DG_FIX05_AV_PARITY_DIR not set) for movie0
+av-parity: case=movie0 frames_presented=26 frames_dropped=0 uploads=26 ticks=66 ends=1 audio_updates=66 wall_updates=0 fallback_updates=0 presenter_audio_ticks=65 presenter_wall_ticks=0 audio_calls=206 clock_s=1.098667 display_seq=26 grains=206 content_frames=52000 frames_output=52736 silence_frames=736 underrun_grains=3 max_drift_s=0.004667 surface=0:1834@64.0x29.1t0.016,1:1835@64.0x29.1t0.048,5:1835@64.0x29.1t0.213,12:1822@64.0x29.1t0.512,25:1789@64.0x29.1t1.045
+[case] cutin (T_FAM_RULE_CUTIN.mp4, movie_51, 1920x1080 42 frames, audio=no)
+  goldens: skipped (DG_FIX05_AV_PARITY_DIR not set) for cutin
+av-parity: case=cutin frames_presented=42 frames_dropped=0 uploads=42 ticks=105 ends=1 audio_updates=0 wall_updates=105 fallback_updates=0 presenter_audio_ticks=0 presenter_wall_ticks=0 audio_calls=0 clock_s=0.000000 display_seq=42 surface=0:2304@64.0x36.0t0.017,20:2112@64.0x36.0t0.833,41:2304@64.0x36.0t1.717
+[case] boot_logo (RuntimeEngine::start -> boot slice -> VideoServiceBootLogoBackend -> Ps4VideoPresentation::tick, T_PRERENDER_OP_EN.mp4)
+av-parity: case=boot_logo_en frames_presented=973 frames_dropped=0 uploads=973 ticks=2433 ends=1 audio_updates=2433 wall_updates=0 fallback_updates=0 presenter_audio_ticks=2432 presenter_wall_ticks=0 audio_calls=7603 clock_s=40.549333 grains=7603 content_frames=1946000 frames_output=1946368 silence_frames=368 underrun_grains=2 max_drift_s=0.004667 mid_frame=480 mid_media_time=20.000 mid_nonblack=2304 final_nonblack=0
+dg_fix05_av_parity_tests: PASS checks=730 failures=0

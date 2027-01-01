@@ -1,0 +1,14 @@
+[test] real original boot logo EN (T_PRERENDER_OP_EN.mp4): audio-clock-driven 973/973 frames through merged RuntimeEngine + VideoService + Ps4VideoPresentation + FDK/OpenH264
+  skipped (set DG_VIDEO_ORIGINAL_DIR or DG_FIX05_LOGO_MP4 to run)
+[test] real original boot logo JP (T_PRERENDER_OP_JP.mp4): audio-clock-driven 973/973 frames through merged RuntimeEngine + VideoService + Ps4VideoPresentation + FDK/OpenH264
+  skipped (set DG_VIDEO_ORIGINAL_DIR or DG_FIX05_LOGO_MP4 to run)
+[test] real original boot logo SC (T_PRERENDER_OP_SC.mp4): audio-clock-driven 973/973 frames through merged RuntimeEngine + VideoService + Ps4VideoPresentation + FDK/OpenH264
+  skipped (set DG_VIDEO_ORIGINAL_DIR or DG_FIX05_LOGO_MP4 to run)
+  localized logo surface-hash checks skipped (original EN/JP/SC logos and OpenH264/FDK-AAC not available in this environment)
+[test] real original boot logo EN-jitter (T_PRERENDER_OP_EN.mp4): audio-clock-driven 973/973 frames through merged RuntimeEngine + VideoService + Ps4VideoPresentation + FDK/OpenH264 [audio callback late every 5th tick]
+  skipped (set DG_VIDEO_ORIGINAL_DIR or DG_FIX05_LOGO_MP4 to run)
+[test] real original movie_00 (T_EVENT_010_090.mp4): audio-clock play 26/26 + seek(0.5)/play replay
+  skipped (set DG_VIDEO_ORIGINAL_DIR to run)
+[test] real original movie_51 (T_FAM_RULE_CUTIN.mp4, no audio track): fail-closed audio + wall-clock 42/42
+  skipped (set DG_VIDEO_ORIGINAL_DIR to run)
+dg_boot_logo_av_integration_tests: PASS checks=0

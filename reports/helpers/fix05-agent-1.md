@@ -206,3 +206,153 @@ lib; FFmpeg NOTFOUND). Commands and observed results:
   action payloads must match the action manifest; run the CLI verifier against
   those payloads (not available on this RDP) before enabling the package.
 
+## Round 2 (helper re-joined after fix05 owner delivery `5659cee6`)
+
+### Summary
+
+The owner delivered fix05 on `origin/agent-44/fix05` @ `5659cee6` and the board
+marked fix05 done. That delivered tip **does not contain the round-1 fail-closed
+payload verifier** (`a989d1c4`). In round 2 I (1) merged the owner's delivered
+tip into `agent-1/help-fix05` (merge commit `9305a533`, conflicts resolved), so
+the branch is a ready-to-merge head = owner delivered decode stack + round-1
+fail-closed verifier + this round's fixes; (2) found and fixed a real defect on
+the delivered tip: `dg_boot_logo_av_integration_tests` failed `ctest` without
+original-media env (6 failures, rc=1); (3) independently rebuilt and re-ran the
+host decode/playback suites on the merged tree against the **real original
+85 movies** and the **real `bundle-uniform720-v2` payloads**; (4) proved that the
+committed regenerated uniform720 manifest from `origin/agent-12/help-p93`
+@ `56097fe2` (`292,017 B`, sha256 `370f53cf05af...`, pack digest `a670e088...`)
+is a **matched 85/85 pair** with the uniform720 payloads under the verifier,
+while the merged tree's committed `analysis/video/prepared_movies_manifest.json`
+(action policy `1df0c144...`) still fails 19/85 against those payloads; (5) fixed
+a second real bug found while reproducing the original extraction:
+`tools/video/extract_videos.py --no-ffprobe` crashed in `build_summary`.
+
+### Changes
+
+- **Merge** `origin/agent-44/fix05` (`5659cee6`) into `agent-1/help-fix05`
+  (commit `9305a533`). Conflicts: `tests/ps4_app/CMakeLists.txt` and
+  `tests/ps4_app/test_movie_command_routing.cpp` (add/add). Both resolved to the
+  owner's newer version after diffing: the routing test in the owner tip is
+  byte-identical to mine except one extra original-movie root candidate
+  (`<root>/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/<relpath>`); the
+  owner CMakeLists keeps a33's `dg_ps4_boot_logo_present_tests`, a39's
+  `dg_ps4_movie_command_routing_tests`, a26's `dg_boot_logo_av_integration_tests`,
+  a48's `dg_fix05_av_parity_tests` and entry-flow tests. `dg_video_payload_verify_tests`
+  (round 1, `tests/runtime/CMakeLists.txt`) auto-merged. Diff vs owner tip adds
+  the round-1 verifier files plus the two fixes below.
+- **Fix `tests/ps4_app/test_boot_logo_av_integration.cpp`**
+  (`testLocalizedBootLogoVariants()`): the six localized hash assertions
+  (`!en_hash.empty()`, `!jp_hash.empty()`, `!sc_hash.empty()`, and the three
+  pairwise-inequality checks) ran unconditionally even when
+  `runRealBootLogoCase` skipped all localized cases because no original media /
+  OpenH264 / FDK-AAC was available. Now, when **all three** surfaces are absent
+  the function prints a skip line and returns; if **any** localized case ran it
+  still requires all three hashes to be present and pairwise distinct (so a
+  partially-provisioned environment still fails closed).
+- **Fix `tools/video/extract_videos.py`** (`build_summary`): `--no-ffprobe`
+  (documented usage on line 29 of the script) leaves `probe=None` and
+  `ps4.action=needs_probe`, but `build_summary` unconditionally dereferenced
+  `p["video"][0]` and crashed with `TypeError: 'NoneType' object is not
+  subscriptable` after extracting all 85 files (manifest never written). Now
+  unprobed records are counted, `total_bytes` uses `v["bytes"]` (equal to
+  `probe.size` in normal mode; verified committed `analysis/video/extracted_manifest.json`
+  `summary.total_bytes = 484,012,981 = sum(v.bytes) = sum(probe.size)`), probe-derived
+  counters are skipped for unprobed files, and `summary.unprobed_files` is added
+  (`0` in normal mode).
+- **New evidence** committed under `reports/evidence/fix05/agent1_r2/` (18 `.txt`
+  logs + `orig_videos_manifest.noffprobe.json` 293,763 B).
+
+### Verification (round 2, all commands re-run on merged tree `9305a533` + fixes)
+
+Environment: `C:\dgps4-a1`, MinGW g++ `/mingw64`, Ninja, build dir
+`work/fix05_a1/build_base` (Release; `DG_VIDEO_ENABLE_OPENH264=ON` OpenH264 2.6.0
+host lib, `DG_VIDEO_ENABLE_AAC=ON` FDK-AAC 2.0.3 host lib, FFmpeg NOTFOUND);
+`python bin\ps4-fetch.py ensure` fetched original cache (zip sha256
+`221beba2...`), `tools/video/extract_videos.py` extracted **85 original MP4s,
+484,012,981 B** into `work/fix05_a1/orig_videos`; `bundle-uniform720-v2` release
+downloaded = 88 assets / 85 MP4 payloads **118,386,369 B** into
+`work/fix05_a1/u720/movies`. Manifests: `action_manifest.json` 165,744 B
+`1df0c144...`, `a11_u720.json` 180,459 B `beaff219...`, `u720_manifest.json`
+180,483 B `3fed24fa...`, `agent12_u720.json` 292,017 B `370f53cf...` (from
+`git show 56097fe2:reports/evidence/p93/agent12/prepared_movies_manifest.uniform720.json`).
+
+- **F2-1 negative control (owner tip without fix):** built
+  `dg_boot_logo_av_integration_tests` from `5659cee6`'s test file, no env ->
+  rc=1, `dg_boot_logo_av_integration_tests: 6 failure(s) of 6 checks`
+  (`negative_control_owner_tip_5659cee6_a26_noenv.txt`). With the fix rebuilt ->
+  rc=0 `PASS checks=0` (`merged_a26_noenv_dg_boot_logo_av_integration_tests.txt`).
+- **a26 real-media merged tree** (`DG_VIDEO_ORIGINAL_DIR` = originals Movie dir):
+  `PASS checks=772`, 156.3 s. EN/JP/SC each 973/973 presented, 2433 presents,
+  2433 audio updates, 0 dropped, max audio drift 1.01608e-12 s, mid_frame=480
+  nonblack 2304/2304, surface shas EN `9df956f5...`, JP `cc0bcce3...`, SC
+  `c0866ac2...` (pairwise distinct), final_nonblack 0, PCM ref sha
+  `ca3949c3314757d852d583cf57f9c8bd7276e61bba0c37920c0420dfcc2b7ecc`;
+  EN-jitter drift 0.0166667 s; movie0 26 frames drift 1.44e-15 PCM sha
+  `6c723ebf...`; movie51 no-audio 42/42 wall clock
+  (`merged_a26_realmedia_dg_boot_logo_av_integration_tests.txt`).
+- **Other host suites on merged tree** (env `DG_VIDEO_ORIGINAL_DIR=<orig Movie>`,
+  `DG_VIDEO_MOVIE_DIR=<u720/movies>`):
+  `dg_ps4_boot_logo_present_tests` PASS checks=126 (2433 presents, 962 uploads,
+  11 dropped, backend `ps4-openh264-software-decode`, 1920x1080 973f);
+  `dg_ps4_boot_logo_video_tests` PASS checks=168 (`frame0_rgba_sha256=32731f4b...`);
+  `dg_ps4_movie_command_routing_tests` PASS checks=799;
+  `dg_movie_audio_playback_tests` checks=9780 failures=0 (prepared movie_00/01/68
+  FNV `65f1b509...`/`a2d00c69...`/`b0ce52ee...`, logo PCM sha `ca3949c3...`);
+  `dg_video_ps4_tests` PASS 24002 checks (85/85 originals, 1665 frames, 1 B-frame
+  movie, 85/85 prepared, 129.4 s); `dg_ps4_video_presentation_tests` 683 checks
+  0 failures; `dg_runtime_tests` ALL TESTS PASSED (6694 checks, 0 failures);
+  `dg_ps4_runtime_engine_tests` PASS; `dg_fix05_av_parity_tests` PASS checks=730
+  failures=0 (golden comparisons skipped, `DG_FIX05_AV_PARITY_DIR` absent; the
+  Python/FFmpeg-golden orchestrator was not run, no FFmpeg on this RDP).
+- **Payload verifier on merged tree:** deterministic `checks=98 failures=0`;
+  real-media env run `videos=85 passed=85 failed=0`, `service_verified_preload
+  index=0 dims=1280x720 frames=26`, `service_action_manifest_fail_closed=yes`,
+  `checks=122 failures=0`.
+- **Manifest/payload CLI matrix** (`dg_video_payload_verify_tests.exe --manifest
+  <json> --movies-root work/fix05_a1/u720`, read-only):
+  - `agent12_u720.json` (292,017 B `370f53cf...`) -> rc=0, **85 passed / 0 failed**,
+    pack digest a670e088 matches (new: matched shipped-style manifest for the
+    uniform720 payloads).
+  - `a11_u720.json` (180,459 B `beaff219...`) -> rc=0, 85 passed / 0 failed.
+  - `action_manifest.json` (165,744 B `1df0c144...`) -> rc=0 with
+    `--expect-failures 19`, 66 passed / 19 failed (indices 0,2,3,4,5,6,7,8,9,10,
+    11,12,13,51,68,69,70,83,84; full FAIL detail in log).
+  - `u720_manifest.json` (180,483 B `3fed24fa...`) -> rc=1
+    `summary.escalated: must be 0 (got 19)` (pack digest matched a670e088, rejected
+    before payload inspection).
+- **Extractor fix verification:** `python tools/video/extract_videos.py --out-dir
+  ...\orig_videos --manifest ...\orig_videos_manifest.json --no-ffprobe
+  --no-decode-check` -> rc=0 in 6 s, manifest 293,763 B: `file_count=85`,
+  `total_bytes=484012981`, `unprobed_files=85`, `ps4_actions={'needs_probe':85}`,
+  `missing_referenced=0`, `extracted_unreferenced=0`
+  (`extract_videos_noffprobe_manifest_fix.txt`, `orig_videos_manifest.noffprobe.json`).
+
+### Round 2 handoff / residual (truthful)
+
+- **Owner a44 / main integrator:** merge `agent-1/help-fix05` (tip = merge
+  `9305a533` + report/fix commit) to get (a) the fail-closed payload verifier and
+  truthful video marker on top of the delivered decode stack, (b) the clean-env
+  a26 test fix (delivered tip fails plain `ctest` without media env), (c) the
+  extractor `--no-ffprobe` fix. No production decode code from the owner tip was
+  modified by the merge.
+- **Packaging (p93/p95):** ship a **matched** manifest+payload pair. The
+  committed `analysis/video/prepared_movies_manifest.json` (`1df0c144...`, action
+  policy) fails 19/85 against the `bundle-uniform720-v2` payloads and now fails
+  closed at runtime when `verifyPayload` is enabled; the regenerated
+  `prepared_movies_manifest.uniform720.json` from `56097fe2`
+  (`origin/agent-12/help-p93`, 292,017 B `370f53cf...`, pack digest `a670e088...`)
+  passes 85/85. `u720_manifest.json` (`3fed24fa...`) is rejected by the runtime
+  validator (`escalated=19`).
+- **Orbis/PS4 rebuild PENDING on this branch:** the owner's Orbis ELF
+  `91a2b605...` at `5659cee6` predates the round-1 verifier and the
+  `ps4_runtime_ports.cpp` `verifyPayload=true`/decoded-marker edits, so it does
+  not contain them; a new Orbis GNM build from the merged tree + ELF closure
+  check + on-console preload is required (not run here: no Orbis build run in
+  this round). Console boot/GNM present/AudioOut callback/packaged playback remain
+  console-PENDING.
+- **Not run here:** a48 Python/FFmpeg-golden orchestrator (no FFmpeg or parity
+  golden dir on this RDP), full `ctest` (only the 11 targeted fix05 targets were
+  built/run), Orbis/PS4 builds. The earlier round-1 limitation (no media env)
+  is superseded for the 11 targets above.
+

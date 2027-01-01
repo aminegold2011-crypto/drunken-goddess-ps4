@@ -687,6 +687,16 @@ void testLocalizedBootLogoVariants() {
   const std::string en_hash = surfaceHashFor("EN");
   const std::string jp_hash = surfaceHashFor("JP");
   const std::string sc_hash = surfaceHashFor("SC");
+  // Only compare the localized surfaces when the real-media cases ran. A
+  // clean checkout without original media (or without OpenH264/FDK-AAC) has
+  // no surfaces to compare; the default ctest environment must still pass.
+  // Once any variant ran, all three must have produced a hash and differ.
+  if (en_hash.empty() && jp_hash.empty() && sc_hash.empty()) {
+    std::cout << "  localized logo surface-hash checks skipped (original "
+                 "EN/JP/SC logos and OpenH264/FDK-AAC not available in this "
+                 "environment)\n";
+    return;
+  }
   CHECK(!en_hash.empty());
   CHECK(!jp_hash.empty());
   CHECK(!sc_hash.empty());

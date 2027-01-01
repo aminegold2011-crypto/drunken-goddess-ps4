@@ -731,8 +731,16 @@ def build_summary(videos: list) -> dict:
     audio_sig = Counter()
     total_dur = 0.0
     total_size = 0
+    unprobed = 0
     for v in videos:
         p = v["probe"]
+        total_size += int(v.get("bytes") or (p["size"] if p else 0))
+        if not p:
+            # --no-ffprobe (documented usage: pure-python MP4 parser only)
+            # leaves probe=None and ps4.action=needs_probe; the summary must
+            # count those files instead of crashing on p["video"][0].
+            unprobed += 1
+            continue
         vid = p["video"][0]
         codecs[vid["codec"]] += 1
         profiles["%s@L%s" % (vid["profile"], str(vid["level"])[:1] + "." + str(vid["level"])[1:])] += 1
@@ -749,7 +757,6 @@ def build_summary(videos: list) -> dict:
         else:
             audio_sig["none"] += 1
         total_dur += float(p["duration"])
-        total_size += int(p["size"])
     actions = Counter(v["ps4"]["action"] for v in videos)
     return {
         "file_count": len(videos),
@@ -762,6 +769,7 @@ def build_summary(videos: list) -> dict:
         "audio_tracks": dict(sorted(audio_sig.items())),
         "faststart": "moov before mdat",
         "ps4_actions": dict(sorted(actions.items())),
+        "unprobed_files": unprobed,
     }
 
 

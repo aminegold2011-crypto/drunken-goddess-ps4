@@ -1,0 +1,9 @@
+[test] h264ProfileLevelHelpers
+[test] dgfvNonIsoPayload
+[test] malformedIsoBmff
+[test] videoServiceFailClosedPreload
+[test] manifestVerifierRealMedia
+manifest=C:\dgps4-a1\work\fix05_a1\a11_u720.json movies_root=C:\dgps4-a1\work\fix05_a1\u720 videos=85 passed=85 failed=0 inspected=85 non_iso_skipped=0
+service_verified_preload index=0 dims=1280x720 frames=26
+service_action_manifest_fail_closed=yes
+[video_payload_verify] checks=122 failures=0

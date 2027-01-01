@@ -1,0 +1,20 @@
+manifest validation failed: prepared movie manifest validation failed (1 error(s)); first: summary.escalated: must be 0 (got 19)
+ok=false
+total_errors=1
+videos_checked=85
+actions: copy=0 remux_faststart=0 transcode=85
+action_counts=transcode=85
+categories=Event=14,Fam=54,Logo=3,Player=14
+resolutions=1280x720=85
+audio_tracks=84
+input_bytes=484012981
+output_bytes=118386369
+input_duration_seconds=354.183290
+output_duration_seconds=354.183332
+manifest_bytes=180483
+manifest_sha256=3fed24fa17b9d0b4622b4e73de63fa20211fa70c4524df64f9e2a38dd0a60ce9
+pack_digest_checked=true
+pack_digest_matched=true
+declared_pack_digest=a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa
+computed_pack_digest=a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa
+error[0]=summary.escalated: must be 0 (got 19)

@@ -1,0 +1,290 @@
+[ OK ] ps4_timing
+[ OK ] ps4_frame_pacer_30fps
+[ OK ] ps4_frame_pacer_24fps_cadence
+[ OK ] ps4_frame_pacer_drops_and_late
+[ OK ] ps4_frame_pacer_seek_pause_config
+[ OK ] ps4_audio_clock_config_basics
+[ OK ] ps4_audio_clock_underrun_repayment
+[ OK ] ps4_videoout_layout_packing
+[ OK ] ps4_videoout_basic_and_hold
+[ OK ] ps4_videoout_validation
+[ OK ] ps4_videoout_open_validation_cleanup
+[ OK ] ps4_videoout_fail_closed
+[ OK ] ps4_videoout_queue_bound_polling
+ps4_aac_decoder_contract: FDK-AAC wrapper compiles in; open/close/error paths OK
+[ OK ] ps4_aac_decoder_contract
+ps4_aac_edge_contracts: info=48000/2 frameSize=1024 delay=1024 invalid-asc='AAC: aacDecoder_ConfigRaw failed: AAC_DEC_UNKNOWN'
+ps4_aac_edge_contracts: D3 small-buffer reject keeps AU 5 bit-exact
+ps4_aac_edge_contracts: D2 2-way/3-way split AUs recovered bit-exactly (AU5/6/7)
+[ OK ] ps4_aac_edge_contracts
+aac-movie: Event/T_EVENT_010_090.mp4 aac-lc 48000/2 aus=52 dur_frames=52000 delay=1024 edit=0 peak=0 rms=0 hash64=65f1b509c0659983 OK
+aac-movie: Event/T_EVENT_030_030.mp4 aac-lc 48000/2 aus=111 dur_frames=112000 delay=1024 edit=0 peak=0 rms=0 hash64=a2d00c698de50b83 OK
+aac-movie: Event/T_PRERENDER_CORRIDO.mp4 aac-lc 48000/2 aus=187 dur_frames=190400 delay=1024 edit=0 peak=0 rms=0 hash64=381b06d6c13f7783 OK
+aac-movie: Event/T_PRERENDER_DOOR_OPEN.mp4 aac-lc 48000/2 aus=142 dur_frames=144000 delay=1024 edit=0 peak=0 rms=0 hash64=e633c42b64707b83 OK
+aac-movie: Event/T_PRERENDER_PAINFUL.mp4 aac-lc 48000/2 aus=472 dur_frames=481600 delay=1024 edit=0 peak=0 rms=0 hash64=9ce90af911dabf83 OK
+aac-movie: Event/T_PRERENDER_PUKEY.mp4 aac-lc 48000/2 aus=111 dur_frames=112000 delay=1024 edit=0 peak=0 rms=0 hash64=a2d00c698de50b83 OK
+aac-movie: Event/T_PRERENDER_PUKEY_CORRIDO.mp4 aac-lc 48000/2 aus=111 dur_frames=112000 delay=1024 edit=0 peak=0 rms=0 hash64=a2d00c698de50b83 OK
+aac-movie: Event/T_PRERENDER_TITLE.mp4 aac-lc 48000/2 aus=178 dur_frames=180800 delay=1024 edit=0 peak=0 rms=0 hash64=e4f35092e0626f83 OK
+aac-movie: Event/T_PRERENDER_TOILET_STAIRS.mp4 aac-lc 48000/2 aus=219 dur_frames=222400 delay=1024 edit=0 peak=0 rms=0 hash64=b5ab8140f38ae783 OK
+aac-movie: Event/T_PRERENDER_TOILET_STAIRS_DEATH.mp4 aac-lc 48000/2 aus=423 dur_frames=432000 delay=1024 edit=0 peak=0 rms=0 hash64=408cad44ae576b83 OK
+aac-movie: Event/T_SPECIALART_000.mp4 aac-lc 48000/2 aus=283 dur_frames=288000 delay=1024 edit=0 peak=0 rms=0 hash64=29f3e04d7803f383 OK
+aac-movie: Event/T_SPECIALART_010.mp4 aac-lc 48000/2 aus=472 dur_frames=482000 delay=1024 edit=0 peak=0 rms=0 hash64=113072e567ceca83 OK
+aac-movie: Event/T_SPECIALART_020.mp4 aac-lc 48000/2 aus=472 dur_frames=482000 delay=1024 edit=0 peak=0 rms=0 hash64=113072e567ceca83 OK
+aac-movie: Event/T_SPECIALART_030.mp4 aac-lc 48000/2 aus=283 dur_frames=288000 delay=1024 edit=0 peak=0 rms=0 hash64=29f3e04d7803f383 OK
+aac-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_01/T_FAM_STANDBY_A_TYPEA_01.mp4 aac-lc 48000/2 aus=95 dur_frames=96000 delay=1024 edit=0 peak=0 rms=0 hash64=f220a17d2cbf5383 OK
+aac-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_02/T_FAM_STANDBY_A_TYPEA_02.mp4 aac-lc 48000/2 aus=95 dur_frames=96000 delay=1024 edit=0 peak=0 rms=0 hash64=f220a17d2cbf5383 OK
+aac-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_03/T_FAM_STANDBY_A_TYPEA_03.mp4 aac-lc 48000/2 aus=95 dur_frames=96000 delay=1024 edit=0 peak=0 rms=0 hash64=f220a17d2cbf5383 OK
+aac-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_04/T_FAM_STANDBY_A_TYPEA_04.mp4 aac-lc 48000/2 aus=95 dur_frames=96000 delay=1024 edit=0 peak=0 rms=0 hash64=f220a17d2cbf5383 OK
+aac-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_05/T_FAM_STANDBY_A_TYPEA_05.mp4 aac-lc 48000/2 aus=95 dur_frames=96000 delay=1024 edit=0 peak=0 rms=0 hash64=f220a17d2cbf5383 OK
+aac-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_06/T_FAM_STANDBY_A_TYPEA_06.mp4 aac-lc 48000/2 aus=95 dur_frames=96000 delay=1024 edit=0 peak=0 rms=0 hash64=f220a17d2cbf5383 OK
+aac-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_07/T_FAM_STANDBY_A_TYPEA_07.mp4 aac-lc 48000/2 aus=95 dur_frames=96000 delay=1024 edit=0 peak=0 rms=0 hash64=f220a17d2cbf5383 OK
+aac-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_08/T_FAM_STANDBY_A_TYPEA_08.mp4 aac-lc 48000/2 aus=95 dur_frames=96000 delay=1024 edit=0 peak=0 rms=0 hash64=f220a17d2cbf5383 OK
+aac-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_09/T_FAM_STANDBY_A_TYPEA_09.mp4 aac-lc 48000/2 aus=95 dur_frames=96000 delay=1024 edit=0 peak=0 rms=0 hash64=f220a17d2cbf5383 OK
+aac-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_10/T_FAM_STANDBY_A_TYPEA_10.mp4 aac-lc 48000/2 aus=95 dur_frames=96000 delay=1024 edit=0 peak=0 rms=0 hash64=f220a17d2cbf5383 OK
+aac-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_11/T_FAM_STANDBY_A_TYPEA_11.mp4 aac-lc 48000/2 aus=95 dur_frames=96000 delay=1024 edit=0 peak=0 rms=0 hash64=f220a17d2cbf5383 OK
+aac-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_12/T_FAM_STANDBY_A_TYPEA_12.mp4 aac-lc 48000/2 aus=95 dur_frames=96000 delay=1024 edit=0 peak=0 rms=0 hash64=f220a17d2cbf5383 OK
+aac-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_13/T_FAM_STANDBY_A_TYPEA_13.mp4 aac-lc 48000/2 aus=95 dur_frames=96000 delay=1024 edit=0 peak=0 rms=0 hash64=f220a17d2cbf5383 OK
+aac-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_14/T_FAM_STANDBY_A_TYPEA_14.mp4 aac-lc 48000/2 aus=95 dur_frames=96000 delay=1024 edit=0 peak=0 rms=0 hash64=f220a17d2cbf5383 OK
+aac-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_15/T_FAM_STANDBY_A_TYPEA_15.mp4 aac-lc 48000/2 aus=95 dur_frames=96000 delay=1024 edit=0 peak=0 rms=0 hash64=f220a17d2cbf5383 OK
+aac-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_CLOSED/T_FAM_STANDBY_A_TYPEA_CLOSE.mp4 aac-lc 48000/2 aus=5 dur_frames=4000 delay=1024 edit=0 peak=0 rms=0 hash64=f557777c2d247183 OK
+aac-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_MABATAKI/T_FAM_STANDBY_A_TYPEA_MABATAKI.mp4 aac-lc 48000/2 aus=95 dur_frames=96000 delay=1024 edit=0 peak=0 rms=0 hash64=f220a17d2cbf5383 OK
+aac-movie: Fam/T_FAM_BOW_A.mp4 aac-lc 48000/2 aus=68 dur_frames=68000 delay=1024 edit=0 peak=0 rms=0 hash64=3367c6c1fefb5183 OK
+aac-movie: Fam/T_FAM_CHEERS_A_TYPEA.mp4 aac-lc 48000/2 aus=48 dur_frames=48000 delay=1024 edit=0 peak=0 rms=0 hash64=f36cbe2231ce2b83 OK
+aac-movie: Fam/T_FAM_CHEERS_A_TYPEA_Still.mp4 aac-lc 48000/2 aus=13 dur_frames=12000 delay=1024 edit=0 peak=0 rms=0 hash64=95e7975ad1774d83 OK
+aac-movie: Fam/T_FAM_CHEERS_A_TYPEB.mp4 aac-lc 48000/2 aus=62 dur_frames=62000 delay=1024 edit=0 peak=0 rms=0 hash64=84a396605038ac83 OK
+aac-movie: Fam/T_FAM_CHEERS_A_TYPEC_01.mp4 aac-lc 48000/2 aus=62 dur_frames=62000 delay=1024 edit=0 peak=0 rms=0 hash64=84a396605038ac83 OK
+aac-movie: Fam/T_FAM_CHEERS_A_TYPEC_02.mp4 aac-lc 48000/2 aus=162 dur_frames=164000 delay=1024 edit=0 peak=0 rms=0 hash64=e4a6c666843da183 OK
+aac-movie: Fam/T_FAM_DRINK_A_KEY.mp4 aac-lc 48000/2 aus=136 dur_frames=138000 delay=1024 edit=0 peak=0 rms=0 hash64=05f44dda10a7d683 OK
+aac-movie: Fam/T_FAM_DRINK_A_TYPEA_01.mp4 aac-lc 48000/2 aus=156 dur_frames=158000 delay=1024 edit=0 peak=0 rms=0 hash64=ffd65c614e4afc83 OK
+aac-movie: Fam/T_FAM_DRINK_A_TYPEA_02.mp4 aac-lc 48000/2 aus=169 dur_frames=172000 delay=1024 edit=0 peak=0 rms=0 hash64=761e07814a507d83 OK
+aac-movie: Fam/T_FAM_DRINK_A_TYPEC_01.mp4 aac-lc 48000/2 aus=166 dur_frames=168000 delay=1024 edit=0 peak=0 rms=0 hash64=b5e991a2d7110f83 OK
+aac-movie: Fam/T_FAM_DRINK_A_TYPEC_02.mp4 aac-lc 48000/2 aus=205 dur_frames=208000 delay=1024 edit=0 peak=0 rms=0 hash64=1d7f1f9b62875b83 OK
+aac-movie: Fam/T_FAM_DRINK_B_TYPEA_01.mp4 aac-lc 48000/2 aus=125 dur_frames=126000 delay=1024 edit=0 peak=0 rms=0 hash64=df79cc9933ef8c83 OK
+aac-movie: Fam/T_FAM_DRINK_B_TYPEA_02.mp4 aac-lc 48000/2 aus=138 dur_frames=140000 delay=1024 edit=0 peak=0 rms=0 hash64=cf2d5e06fc250d83 OK
+aac-movie: Fam/T_FAM_PUKE_A_03.mp4 aac-lc 48000/2 aus=48 dur_frames=48000 delay=1024 edit=0 peak=0 rms=0 hash64=f36cbe2231ce2b83 OK
+aac-movie: Fam/T_FAM_PUKE_A_04.mp4 aac-lc 48000/2 aus=234 dur_frames=238000 delay=1024 edit=0 peak=0 rms=0 hash64=1f735b99e64f9483 OK
+aac-movie: Fam/T_FAM_PUKE_A_05.mp4 aac-lc 48000/2 aus=48 dur_frames=48000 delay=1024 edit=0 peak=0 rms=0 hash64=f36cbe2231ce2b83 OK
+aac-movie: Fam/T_FAM_PUKE_A_06.mp4 aac-lc 48000/2 aus=259 dur_frames=264000 delay=1024 edit=0 peak=0 rms=0 hash64=71c3f962b9735f83 OK
+aac-movie: Fam/T_FAM_RESULT_A_TYPEA_02.mp4 aac-lc 48000/2 aus=27 dur_frames=26000 delay=1024 edit=0 peak=0 rms=0 hash64=6c0af384e597ce83 OK
+aac-movie: Fam/T_FAM_RESULT_A_TYPEB_02.mp4 aac-lc 48000/2 aus=27 dur_frames=26000 delay=1024 edit=0 peak=0 rms=0 hash64=6c0af384e597ce83 OK
+aac-movie: Fam/T_FAM_RESULT_A_TYPEC.mp4 aac-lc 48000/2 aus=46 dur_frames=46000 delay=1024 edit=0 peak=0 rms=0 hash64=3fca1e35482af483 OK
+aac-movie: Fam/T_FAM_RULE_CUTIN.mp4 no-audio-track OK
+aac-movie: Fam/T_FAM_SHUFFLE_A_TYPEB.mp4 aac-lc 48000/2 aus=46 dur_frames=46000 delay=1024 edit=0 peak=0 rms=0 hash64=3fca1e35482af483 OK
+aac-movie: Fam/T_FAM_STANDBY_A_TYPEB.mp4 aac-lc 48000/2 aus=48 dur_frames=48000 delay=1024 edit=0 peak=0 rms=0 hash64=f36cbe2231ce2b83 OK
+aac-movie: Fam/T_FAM_STANDBY_A_TYPEB_02.mp4 aac-lc 48000/2 aus=25 dur_frames=24000 delay=1024 edit=0 peak=0 rms=0 hash64=266b3312cb1d9783 OK
+aac-movie: Fam/T_FAM_STANDBY_A_TYPEC_01.mp4 aac-lc 48000/2 aus=13 dur_frames=12000 delay=1024 edit=0 peak=0 rms=0 hash64=95e7975ad1774d83 OK
+aac-movie: Fam/T_FAM_STANDBY_A_TYPEC_03.mp4 aac-lc 48000/2 aus=13 dur_frames=12000 delay=1024 edit=0 peak=0 rms=0 hash64=95e7975ad1774d83 OK
+aac-movie: Fam/T_FAM_STANDBY_A_TYPEC_04.mp4 aac-lc 48000/2 aus=93 dur_frames=94000 delay=1024 edit=0 peak=0 rms=0 hash64=02892a3e34941c83 OK
+aac-movie: Fam/T_FAM_STANDBY_A_TYPEC_05.mp4 aac-lc 48000/2 aus=48 dur_frames=48000 delay=1024 edit=0 peak=0 rms=0 hash64=f36cbe2231ce2b83 OK
+aac-movie: Fam/T_FAM_STANDBY_A_TYPEC_06.mp4 aac-lc 48000/2 aus=39 dur_frames=38000 delay=1024 edit=0 peak=0 rms=0 hash64=50fffdff9eac1883 OK
+aac-movie: Fam/T_FAM_STANDBY_A_TYPEC_07.mp4 aac-lc 48000/2 aus=48 dur_frames=48000 delay=1024 edit=0 peak=0 rms=0 hash64=f36cbe2231ce2b83 OK
+aac-movie: Fam/T_FAM_SUGGEST_A_TYPEA.mp4 aac-lc 48000/2 aus=29 dur_frames=28000 delay=1024 edit=0 peak=0 rms=0 hash64=061f0f75ff2d0583 OK
+aac-movie: Fam/T_FAM_SUGGEST_A_TYPEB.mp4 aac-lc 48000/2 aus=29 dur_frames=28000 delay=1024 edit=0 peak=0 rms=0 hash64=061f0f75ff2d0583 OK
+aac-movie: Fam/T_FAM_SUGGEST_A_TYPEC.mp4 aac-lc 48000/2 aus=29 dur_frames=28000 delay=1024 edit=0 peak=0 rms=0 hash64=061f0f75ff2d0583 OK
+aac-movie: Fam/T_FAM_WIN_A_TYPEB.mp4 aac-lc 48000/2 aus=25 dur_frames=24000 delay=1024 edit=0 peak=0 rms=0 hash64=266b3312cb1d9783 OK
+aac-movie: Fam/T_FAM_YES_A_TYPEA.mp4 aac-lc 48000/2 aus=17 dur_frames=16000 delay=1024 edit=0 peak=0 rms=0 hash64=f75309bcac42bb83 OK
+aac-movie: Fam/T_FAM_YES_A_TYPEB.mp4 aac-lc 48000/2 aus=17 dur_frames=16000 delay=1024 edit=0 peak=0 rms=0 hash64=f75309bcac42bb83 OK
+aac-movie: Fam/T_FAM_YES_A_TYPEC.mp4 aac-lc 48000/2 aus=17 dur_frames=16000 delay=1024 edit=0 peak=0 rms=0 hash64=f75309bcac42bb83 OK
+aac-movie: Logo/T_PRERENDER_OP_EN.mp4 aac-lc 48000/2 aus=1902 dur_frames=1946000 delay=1024 edit=0 peak=32768 rms=13462 hash64=e744a402548cecd6 OK
+aac-movie: Logo/T_PRERENDER_OP_JP.mp4 aac-lc 48000/2 aus=1902 dur_frames=1946000 delay=1024 edit=0 peak=32768 rms=13462 hash64=e744a402548cecd6 OK
+aac-movie: Logo/T_PRERENDER_OP_SC.mp4 aac-lc 48000/2 aus=1902 dur_frames=1946000 delay=1024 edit=0 peak=32768 rms=13462 hash64=e744a402548cecd6 OK
+aac-movie: Player/T_PLAYER_BELL_A.mp4 aac-lc 48000/2 aus=160 dur_frames=162000 delay=1024 edit=0 peak=0 rms=0 hash64=d41379a8717c6a83 OK
+aac-movie: Player/T_PLAYER_BLOODVOMIT_A.mp4 aac-lc 48000/2 aus=136 dur_frames=138000 delay=1024 edit=0 peak=0 rms=0 hash64=05f44dda10a7d683 OK
+aac-movie: Player/T_PLAYER_COINTOSS_A_01.mp4 aac-lc 48000/2 aus=60 dur_frames=60000 delay=1024 edit=0 peak=0 rms=0 hash64=2932b0aceed87583 OK
+aac-movie: Player/T_PLAYER_DOPING_A.mp4 aac-lc 48000/2 aus=197 dur_frames=200000 delay=1024 edit=0 peak=0 rms=0 hash64=3b4c88c55cdc7f83 OK
+aac-movie: Player/T_PLAYER_HAMMER_A.mp4 aac-lc 48000/2 aus=160 dur_frames=162000 delay=1024 edit=0 peak=0 rms=0 hash64=d41379a8717c6a83 OK
+aac-movie: Player/T_PLAYER_ICEPICK_A.mp4 aac-lc 48000/2 aus=160 dur_frames=162000 delay=1024 edit=0 peak=0 rms=0 hash64=d41379a8717c6a83 OK
+aac-movie: Player/T_PLAYER_LIGHTER_A.mp4 aac-lc 48000/2 aus=160 dur_frames=162000 delay=1024 edit=0 peak=0 rms=0 hash64=d41379a8717c6a83 OK
+aac-movie: Player/T_PLAYER_PRAY_A.mp4 aac-lc 48000/2 aus=195 dur_frames=198000 delay=1024 edit=0 peak=0 rms=0 hash64=26104ebe7d354883 OK
+aac-movie: Player/T_PLAYER_PRAY_SOUL_A.mp4 aac-lc 48000/2 aus=195 dur_frames=198000 delay=1024 edit=0 peak=0 rms=0 hash64=26104ebe7d354883 OK
+aac-movie: Player/T_PLAYER_PUKEYKISS_A.mp4 aac-lc 48000/2 aus=576 dur_frames=588000 delay=1024 edit=0 peak=0 rms=0 hash64=59d16142db852d83 OK
+aac-movie: Player/T_PLAYER_RESETSHOT_A.mp4 aac-lc 48000/2 aus=281 dur_frames=286000 delay=1024 edit=0 peak=0 rms=0 hash64=dcca4c84c5b8bc83 OK
+aac-movie: Player/T_PLAYER_TWOHAND_A.mp4 aac-lc 48000/2 aus=281 dur_frames=286000 delay=1024 edit=0 peak=0 rms=0 hash64=dcca4c84c5b8bc83 OK
+aac-movie: Player/T_PRERENDER_CRIME.mp4 aac-lc 48000/2 aus=294 dur_frames=299200 delay=1024 edit=0 peak=0 rms=0 hash64=8b2c00ddb1732783 OK
+aac-movie: Player/T_PRERENDER_PUNISHMENT.mp4 aac-lc 48000/2 aus=305 dur_frames=310400 delay=1024 edit=0 peak=0 rms=0 hash64=2b2116b869125b83 OK
+aac-original-movies: movies=85 with_audio=84 without_audio=1 non_lc=0 failed=0 access_units=16642 pcm_frames=16916800 hash64=57d6d32059f9047e elapsed_ms=1255
+[ OK ] ps4_aac_original_movies
+[ OK ] ps4_decoder_selection_policy
+[ OK ] ps4_decode_hook_selection_fallback
+[ OK ] ps4_ffmpeg_hook_config_contract
+real-movie: movie_00.mp4 frames=26 fps=24 bytes=35942400 hash64=0x3f479a7050fdd11a OK
+real-movie: movie_01.mp4 frames=56 fps=24 bytes=77414400 hash64=0x710daa9b1cb790ab OK
+real-movie: movie_02.mp4 frames=119 fps=30 bytes=164505600 hash64=0x446bc6419968ba3b OK
+real-movie: movie_03.mp4 frames=90 fps=30 bytes=124416000 hash64=0x682931f26fe53f8c OK
+real-movie: movie_04.mp4 frames=301 fps=30 bytes=416102400 hash64=0x8cd9d418a6705040 OK
+real-movie: movie_05.mp4 frames=70 fps=30 bytes=96768000 hash64=0x5630ebb44ae3ff69 OK
+real-movie: movie_06.mp4 frames=70 fps=30 bytes=96768000 hash64=0x2e3c8e62bb5a50eb OK
+real-movie: movie_07.mp4 frames=113 fps=30 bytes=156211200 hash64=0x2ad7078ecb263565 OK
+real-movie: movie_08.mp4 frames=139 fps=30 bytes=192153600 hash64=0x4c644e1142033f02 OK
+real-movie: movie_09.mp4 frames=270 fps=30 bytes=373248000 hash64=0x1ddd9c8d4d1cebe4 OK
+real-movie: movie_10.mp4 frames=144 fps=24 bytes=199065600 hash64=0x519dba3f2b83ebc9 OK
+real-movie: movie_11.mp4 frames=241 fps=24 bytes=333158400 hash64=0xa804e86032616c4d OK
+real-movie: movie_12.mp4 frames=241 fps=24 bytes=333158400 hash64=0x7f8bf48177b4fb3a OK
+real-movie: movie_13.mp4 frames=144 fps=24 bytes=199065600 hash64=0x2a8b8667330db10f OK
+real-movie: movie_14.mp4 frames=48 fps=24 bytes=66355200 hash64=0xc5c5aff58c12a81a OK
+real-movie: movie_15.mp4 frames=48 fps=24 bytes=66355200 hash64=0xf36890bb2149e7f4 OK
+real-movie: movie_16.mp4 frames=48 fps=24 bytes=66355200 hash64=0xa85936114505a9f7 OK
+real-movie: movie_17.mp4 frames=48 fps=24 bytes=66355200 hash64=0x2f9b1a01186f8ec3 OK
+real-movie: movie_18.mp4 frames=48 fps=24 bytes=66355200 hash64=0x4dbf67316bbf5a9c OK
+real-movie: movie_19.mp4 frames=48 fps=24 bytes=66355200 hash64=0x424becbc194afc1a OK
+real-movie: movie_20.mp4 frames=48 fps=24 bytes=66355200 hash64=0xc9e2f97e575fd8d9 OK
+real-movie: movie_21.mp4 frames=48 fps=24 bytes=66355200 hash64=0xb5b8d784f369956f OK
+real-movie: movie_22.mp4 frames=48 fps=24 bytes=66355200 hash64=0xb42485fdcd0b9058 OK
+real-movie: movie_23.mp4 frames=48 fps=24 bytes=66355200 hash64=0x897cdbb13b1221d7 OK
+real-movie: movie_24.mp4 frames=48 fps=24 bytes=66355200 hash64=0x16afb14a13b61ab8 OK
+real-movie: movie_25.mp4 frames=48 fps=24 bytes=66355200 hash64=0x1026a22423e46614 OK
+real-movie: movie_26.mp4 frames=48 fps=24 bytes=66355200 hash64=0x209b59cd1a3f9e73 OK
+real-movie: movie_27.mp4 frames=48 fps=24 bytes=66355200 hash64=0x79951961f6a6ffdd OK
+real-movie: movie_28.mp4 frames=48 fps=24 bytes=66355200 hash64=0x9cd81f436fa3489c OK
+real-movie: movie_29.mp4 frames=2 fps=24 bytes=2764800 hash64=0x0532d97daa1c20c6 OK
+real-movie: movie_30.mp4 frames=48 fps=24 bytes=66355200 hash64=0x4df69ffd61bb79f0 OK
+real-movie: movie_31.mp4 frames=34 fps=24 bytes=47001600 hash64=0x20d613cf98097838 OK
+real-movie: movie_32.mp4 frames=24 fps=24 bytes=33177600 hash64=0xce366ed6927d124e OK
+real-movie: movie_33.mp4 frames=6 fps=24 bytes=8294400 hash64=0xda1750682335dfe0 OK
+real-movie: movie_34.mp4 frames=31 fps=24 bytes=42854400 hash64=0x4ca026a2d9723901 OK
+real-movie: movie_35.mp4 frames=31 fps=24 bytes=42854400 hash64=0xc73b8ad432889dd2 OK
+real-movie: movie_36.mp4 frames=82 fps=24 bytes=113356800 hash64=0x02eec937cd8b6098 OK
+real-movie: movie_37.mp4 frames=69 fps=24 bytes=95385600 hash64=0x8828740f0c22dd2d OK
+real-movie: movie_38.mp4 frames=79 fps=24 bytes=109209600 hash64=0xfe303048d910d8c8 OK
+real-movie: movie_39.mp4 frames=86 fps=24 bytes=118886400 hash64=0xc171a541fd2d47b1 OK
+real-movie: movie_40.mp4 frames=84 fps=24 bytes=116121600 hash64=0x11615efb95aaf03e OK
+real-movie: movie_41.mp4 frames=104 fps=24 bytes=143769600 hash64=0xbccdac269325d06b OK
+real-movie: movie_42.mp4 frames=63 fps=24 bytes=87091200 hash64=0x1db71ba88ba1052e OK
+real-movie: movie_43.mp4 frames=70 fps=24 bytes=96768000 hash64=0xc32c98a50bdeee37 OK
+real-movie: movie_44.mp4 frames=24 fps=24 bytes=33177600 hash64=0x65f592b39a9493b0 OK
+real-movie: movie_45.mp4 frames=119 fps=24 bytes=164505600 hash64=0x8819259cf3dacb17 OK
+real-movie: movie_46.mp4 frames=24 fps=24 bytes=33177600 hash64=0x6d99d76c90fd4c86 OK
+real-movie: movie_47.mp4 frames=132 fps=24 bytes=182476800 hash64=0x53fe84b948239c9a OK
+real-movie: movie_48.mp4 frames=13 fps=24 bytes=17971200 hash64=0x5e19c8ff786e117b OK
+real-movie: movie_49.mp4 frames=13 fps=24 bytes=17971200 hash64=0xcdb137bb3ea8ed06 OK
+real-movie: movie_50.mp4 frames=23 fps=24 bytes=31795200 hash64=0x9e9ecae84e69168e OK
+real-movie: movie_51.mp4 frames=42 fps=24 bytes=58060800 hash64=0x625153e90aab41af OK
+real-movie: movie_52.mp4 frames=23 fps=24 bytes=31795200 hash64=0xee69ba580b241e26 OK
+real-movie: movie_53.mp4 frames=24 fps=24 bytes=33177600 hash64=0x4b8e80b533fe674b OK
+real-movie: movie_54.mp4 frames=12 fps=24 bytes=16588800 hash64=0x9ca6d9d32df914b7 OK
+real-movie: movie_55.mp4 frames=6 fps=24 bytes=8294400 hash64=0x3cdfe30c5b6c4c29 OK
+real-movie: movie_56.mp4 frames=6 fps=24 bytes=8294400 hash64=0xdbd2770178172b17 OK
+real-movie: movie_57.mp4 frames=47 fps=24 bytes=64972800 hash64=0xf991e94fba46eaf9 OK
+real-movie: movie_58.mp4 frames=24 fps=24 bytes=33177600 hash64=0xfc3c4cea9b346198 OK
+real-movie: movie_59.mp4 frames=19 fps=24 bytes=26265600 hash64=0x7d650982847668c4 OK
+real-movie: movie_60.mp4 frames=24 fps=24 bytes=33177600 hash64=0x28c7e08a0370eb9b OK
+real-movie: movie_61.mp4 frames=14 fps=24 bytes=19353600 hash64=0xd0ad6e6028b6ea47 OK
+real-movie: movie_62.mp4 frames=14 fps=24 bytes=19353600 hash64=0xc62d3a0e2889559f OK
+real-movie: movie_63.mp4 frames=14 fps=24 bytes=19353600 hash64=0x81cd4ed97aeb7b5f OK
+real-movie: movie_64.mp4 frames=12 fps=24 bytes=16588800 hash64=0x2b48bfc8f2721826 OK
+real-movie: movie_65.mp4 frames=8 fps=24 bytes=11059200 hash64=0x6ed4dbb422665b92 OK
+real-movie: movie_66.mp4 frames=8 fps=24 bytes=11059200 hash64=0x9b4bbd4e7ac65a88 OK
+real-movie: movie_67.mp4 frames=8 fps=24 bytes=11059200 hash64=0xf53688c58635aa27 OK
+real-movie: movie_68.mp4 frames=973 fps=24 bytes=1345075200 hash64=0x081ff2dac0049633 OK
+real-movie: movie_69.mp4 frames=973 fps=24 bytes=1345075200 hash64=0x2fdaee1ecdea7933 OK
+real-movie: movie_70.mp4 frames=973 fps=24 bytes=1345075200 hash64=0x1fd326b008b13334 OK
+real-movie: movie_71.mp4 frames=81 fps=24 bytes=111974400 hash64=0xbdfadc3d067c207d OK
+real-movie: movie_72.mp4 frames=69 fps=24 bytes=95385600 hash64=0xc18c6f9a5e5f650d OK
+real-movie: movie_73.mp4 frames=30 fps=24 bytes=41472000 hash64=0x74be7c6245002777 OK
+real-movie: movie_74.mp4 frames=100 fps=24 bytes=138240000 hash64=0x03ff446303ea6b57 OK
+real-movie: movie_75.mp4 frames=81 fps=24 bytes=111974400 hash64=0xb8cfbd911987da0f OK
+real-movie: movie_76.mp4 frames=81 fps=24 bytes=111974400 hash64=0xa1727b0971960417 OK
+real-movie: movie_77.mp4 frames=81 fps=24 bytes=111974400 hash64=0xeac221d572e0aaa7 OK
+real-movie: movie_78.mp4 frames=99 fps=24 bytes=136857600 hash64=0xecf45db18266d34c OK
+real-movie: movie_79.mp4 frames=99 fps=24 bytes=136857600 hash64=0xb3b604c7902a214c OK
+real-movie: movie_80.mp4 frames=294 fps=24 bytes=406425600 hash64=0xa47b277c802eeeb3 OK
+real-movie: movie_81.mp4 frames=143 fps=24 bytes=197683200 hash64=0xcae0238b33444b75 OK
+real-movie: movie_82.mp4 frames=143 fps=24 bytes=197683200 hash64=0x94daad7593145551 OK
+real-movie: movie_83.mp4 frames=187 fps=30 bytes=258508800 hash64=0x0e1e9ab22c6f6268 OK
+real-movie: movie_84.mp4 frames=194 fps=30 bytes=268185600 hash64=0xd20d2fc287309b1d OK
+real-movies: movies=85 failed_movies=0 fps24=75 fps30=10 frames=8811 bytes=12180326400 hash64=0x68fbee0717048681 elapsed_ms=69764
+[ OK ] ps4_openh264_real_movies
+original-movie: Event/T_EVENT_010_090.mp4 1320x600 fps=24 frames=26 f0=0xdd4fc70aaa728fe8 full=0x47b702bb299c8aed OK
+original-movie: Event/T_EVENT_030_030.mp4 2560x1440 fps=24 frames=56 f0=0xe4f6ff8d97af8fe2 full=0x2bd9264aa6c18716 OK
+original-movie: Event/T_PRERENDER_CORRIDO.mp4 1920x1080 fps=30 frames=119 f0=0x8a7a63d4803a69e3 OK
+original-movie: Event/T_PRERENDER_DOOR_OPEN.mp4 1920x1080 fps=30 frames=90 f0=0xde97cb4db682aeac OK
+original-movie: Event/T_PRERENDER_PAINFUL.mp4 1920x1080 fps=30 frames=301 f0=0xb772c66f040429bc OK
+original-movie: Event/T_PRERENDER_PUKEY.mp4 1920x1080 fps=30 frames=70 f0=0x4223f4e3dea23225 OK
+original-movie: Event/T_PRERENDER_PUKEY_CORRIDO.mp4 1920x1080 fps=30 frames=70 f0=0x77951c8d1484ab16 OK
+original-movie: Event/T_PRERENDER_TITLE.mp4 1920x1080 fps=30 frames=113 f0=0x6cc813d59c6e69b8 OK
+original-movie: Event/T_PRERENDER_TOILET_STAIRS.mp4 1920x1080 fps=30 frames=139 f0=0x8d330e9d2a2005a6 OK
+original-movie: Event/T_PRERENDER_TOILET_STAIRS_DEATH.mp4 1920x1080 fps=30 frames=270 f0=0xc2e21df13f9ac66b OK
+original-movie: Event/T_SPECIALART_000.mp4 1920x1080 fps=24 frames=144 f0=0x9ea732b2f3ef1b6d OK
+original-movie: Event/T_SPECIALART_010.mp4 1920x1080 fps=24 frames=241 f0=0xfbd64cf91f27e8c8 OK
+original-movie: Event/T_SPECIALART_020.mp4 1920x1080 fps=24 frames=241 f0=0xeada7552d09baffe OK
+original-movie: Event/T_SPECIALART_030.mp4 1920x1080 fps=24 frames=144 f0=0xefc298c8a0422364 OK
+original-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_01/T_FAM_STANDBY_A_TYPEA_01.mp4 2560x1440 fps=24 frames=48 f0=0x2401595b594f7290 full=0xd20618338ddc60ec OK
+original-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_02/T_FAM_STANDBY_A_TYPEA_02.mp4 2560x1440 fps=24 frames=48 f0=0xb6576edf16ac0026 full=0x25932bcddc73ac7b OK
+original-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_03/T_FAM_STANDBY_A_TYPEA_03.mp4 2560x1440 fps=24 frames=48 f0=0xba19d598cbd1e423 full=0x039be1ceb9d4c4ba OK
+original-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_04/T_FAM_STANDBY_A_TYPEA_04.mp4 2560x1440 fps=24 frames=48 f0=0x7eeb70abc50b177d full=0x848086f00f9f75a7 OK
+original-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_05/T_FAM_STANDBY_A_TYPEA_05.mp4 2560x1440 fps=24 frames=48 f0=0xfac7fb0200abcd4f full=0xffe2b5591f3c664d OK
+original-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_06/T_FAM_STANDBY_A_TYPEA_06.mp4 2560x1440 fps=24 frames=48 f0=0x5f0c205665ac8b65 full=0x7e246d54e7b759e3 OK
+original-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_07/T_FAM_STANDBY_A_TYPEA_07.mp4 2560x1440 fps=24 frames=48 f0=0x66aa15994565c1e6 full=0xf9d336e1a95f56b2 OK
+original-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_08/T_FAM_STANDBY_A_TYPEA_08.mp4 2560x1440 fps=24 frames=48 f0=0xa90bb1dd57f79437 full=0xd421062baa53e1e9 OK
+original-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_09/T_FAM_STANDBY_A_TYPEA_09.mp4 2560x1440 fps=24 frames=48 f0=0x8741f50b198665a2 full=0xe10e87fd221ac210 OK
+original-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_10/T_FAM_STANDBY_A_TYPEA_10.mp4 2560x1440 fps=24 frames=48 f0=0x108330debff69ee0 full=0x371b99e9a02874c5 OK
+original-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_11/T_FAM_STANDBY_A_TYPEA_11.mp4 2560x1440 fps=24 frames=48 f0=0x10764080430e1dbc full=0x8cfa0d29d851d2b1 OK
+original-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_12/T_FAM_STANDBY_A_TYPEA_12.mp4 2560x1440 fps=24 frames=48 f0=0x0646cdb94a6d4285 full=0xbea0db2ba67e6d7b OK
+original-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_13/T_FAM_STANDBY_A_TYPEA_13.mp4 2560x1440 fps=24 frames=48 f0=0x1fb819bf84ded332 full=0x46cb736d1bbd8c94 OK
+original-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_14/T_FAM_STANDBY_A_TYPEA_14.mp4 2560x1440 fps=24 frames=48 f0=0x44791e1b46640cd4 full=0xa3585a8ac7d37778 OK
+original-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_15/T_FAM_STANDBY_A_TYPEA_15.mp4 2560x1440 fps=24 frames=48 f0=0x8adf01f045ab860f full=0x8626aa90e41f714a OK
+original-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_CLOSED/T_FAM_STANDBY_A_TYPEA_CLOSE.mp4 2560x1440 fps=24 frames=2 f0=0x5f0c205665ac8b65 full=0xfb7bb4b9ab1981c2 OK
+original-movie: Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_MABATAKI/T_FAM_STANDBY_A_TYPEA_MABATAKI.mp4 2560x1440 fps=24 frames=48 f0=0x2401595b594f7290 full=0x0e3eea9ec370219b OK
+original-movie: Fam/T_FAM_BOW_A.mp4 2560x1440 fps=24 frames=34 f0=0xbd0db76811a96edd full=0xcf789ac7b3b2a919 OK
+original-movie: Fam/T_FAM_CHEERS_A_TYPEA.mp4 2560x1440 fps=24 frames=24 f0=0x27f9d33417edaca7 full=0xf7f0711c574a0e4e OK
+original-movie: Fam/T_FAM_CHEERS_A_TYPEA_Still.mp4 2560x1440 fps=24 frames=6 f0=0x27f9d33417edaca7 full=0xf6d1ed9424e37ca0 OK
+original-movie: Fam/T_FAM_CHEERS_A_TYPEB.mp4 2560x1440 fps=24 frames=31 f0=0x55887b50d368f860 full=0x71b58e7348e05fda OK
+original-movie: Fam/T_FAM_CHEERS_A_TYPEC_01.mp4 2560x1440 fps=24 frames=31 f0=0xf8f9f1dfb3ee2283 full=0x48ecdc4e7039a1c7 OK
+original-movie: Fam/T_FAM_CHEERS_A_TYPEC_02.mp4 2560x1440 fps=24 frames=82 f0=0x9edd93d250b0d155 OK
+original-movie: Fam/T_FAM_DRINK_A_KEY.mp4 2560x1440 fps=24 frames=69 f0=0xdc9d866ed24365d9 OK
+original-movie: Fam/T_FAM_DRINK_A_TYPEA_01.mp4 2560x1440 fps=24 frames=79 f0=0xb7ea2c66b84901b4 OK
+original-movie: Fam/T_FAM_DRINK_A_TYPEA_02.mp4 2560x1440 fps=24 frames=86 f0=0xb7ea2c66b84901b4 OK
+original-movie: Fam/T_FAM_DRINK_A_TYPEC_01.mp4 2560x1440 fps=24 frames=84 f0=0x861f415f2f8eab45 OK
+original-movie: Fam/T_FAM_DRINK_A_TYPEC_02.mp4 2560x1440 fps=24 frames=104 f0=0x861f415f2f8eab45 OK
+original-movie: Fam/T_FAM_DRINK_B_TYPEA_01.mp4 2560x1440 fps=24 frames=63 f0=0x4e437b180c56c66f OK
+original-movie: Fam/T_FAM_DRINK_B_TYPEA_02.mp4 2560x1440 fps=24 frames=70 f0=0x4e437b180c56c66f OK
+original-movie: Fam/T_FAM_PUKE_A_03.mp4 2560x1440 fps=24 frames=24 f0=0x7634bb00a5ae72ca full=0xa1901b2221aa92f6 OK
+original-movie: Fam/T_FAM_PUKE_A_04.mp4 2560x1440 fps=24 frames=119 f0=0x2f7ee9c4c6cda903 OK
+original-movie: Fam/T_FAM_PUKE_A_05.mp4 2560x1440 fps=24 frames=24 f0=0x414cb90043b3f2e2 full=0xd825c740bd5c355d OK
+original-movie: Fam/T_FAM_PUKE_A_06.mp4 2560x1440 fps=24 frames=132 f0=0x4a79a1dcc5453054 OK
+original-movie: Fam/T_FAM_RESULT_A_TYPEA_02.mp4 2560x1440 fps=24 frames=13 f0=0x3eb1cbbf77b26bce full=0xf54464c1d8edb726 OK
+original-movie: Fam/T_FAM_RESULT_A_TYPEB_02.mp4 2560x1440 fps=24 frames=13 f0=0x6e95dba564569a46 full=0x9b409eb39f0bb5c0 OK
+original-movie: Fam/T_FAM_RESULT_A_TYPEC.mp4 2560x1440 fps=24 frames=23 f0=0xb6ba27b4923b7e03 full=0xa9cc3c8b588ad723 OK
+original-movie: Fam/T_FAM_RULE_CUTIN.mp4 1920x1080 fps=24 frames=42 f0=0x512879807120da03 full=0x60f44e796a54cafc OK
+original-movie: Fam/T_FAM_SHUFFLE_A_TYPEB.mp4 2560x1440 fps=24 frames=23 f0=0xe428d2cc74cf6e70 full=0xf999a0d562036333 OK
+original-movie: Fam/T_FAM_STANDBY_A_TYPEB.mp4 2560x1440 fps=24 frames=24 f0=0x2216ccea0d5b2838 full=0x3fe2120a7ba346ba OK
+original-movie: Fam/T_FAM_STANDBY_A_TYPEB_02.mp4 2560x1440 fps=24 frames=12 f0=0x54c84fa436fc3124 full=0x8e730c653595f8fc OK
+original-movie: Fam/T_FAM_STANDBY_A_TYPEC_01.mp4 2560x1440 fps=24 frames=6 f0=0x50b7c5713de16db3 full=0x74dccf11438e753b OK
+original-movie: Fam/T_FAM_STANDBY_A_TYPEC_03.mp4 2560x1440 fps=24 frames=6 f0=0xf0659abec75cc028 full=0x3336ef6feed0b112 OK
+original-movie: Fam/T_FAM_STANDBY_A_TYPEC_04.mp4 2560x1440 fps=24 frames=47 f0=0x4a79a1dcc5453054 full=0x98eb4a7e9f72fac5 OK
+original-movie: Fam/T_FAM_STANDBY_A_TYPEC_05.mp4 2560x1440 fps=24 frames=24 f0=0x69188fef5b44fdfd full=0xc521070a1f721f4a OK
+original-movie: Fam/T_FAM_STANDBY_A_TYPEC_06.mp4 2560x1440 fps=24 frames=19 f0=0x5eed8b5fa5700389 full=0xeaa9e6c284b4024a OK
+original-movie: Fam/T_FAM_STANDBY_A_TYPEC_07.mp4 2560x1440 fps=24 frames=24 f0=0x56ba150d593fd19b full=0x475238f52898d865 OK
+original-movie: Fam/T_FAM_SUGGEST_A_TYPEA.mp4 2560x1440 fps=24 frames=14 f0=0x049d59645e1627fb full=0x9831b016e31aaa77 OK
+original-movie: Fam/T_FAM_SUGGEST_A_TYPEB.mp4 2560x1440 fps=24 frames=14 f0=0x9f25a2a338914dad full=0x7b764e56d15d450a OK
+original-movie: Fam/T_FAM_SUGGEST_A_TYPEC.mp4 2560x1440 fps=24 frames=14 f0=0x10219a7ac2f438af full=0x79c3e7a089c3efed OK
+original-movie: Fam/T_FAM_WIN_A_TYPEB.mp4 2560x1440 fps=24 frames=12 f0=0x07bc49d94bc500fc full=0x827f875c2f1a74a3 OK
+original-movie: Fam/T_FAM_YES_A_TYPEA.mp4 2560x1440 fps=24 frames=8 f0=0x3563f4a6dfd784a7 full=0x2a4381ad01b5641b OK
+original-movie: Fam/T_FAM_YES_A_TYPEB.mp4 2560x1440 fps=24 frames=8 f0=0x482d09c3df4f9846 full=0xd70db2b379b28a83 OK
+original-movie: Fam/T_FAM_YES_A_TYPEC.mp4 2560x1440 fps=24 frames=8 f0=0xac1970fb7a75b576 full=0x69468dd8d76f4846 OK
+original-movie: Logo/T_PRERENDER_OP_EN.mp4 1920x1080 fps=24 frames=973 f0=0x605c95a3630c6f7b OK
+original-movie: Logo/T_PRERENDER_OP_JP.mp4 1920x1080 fps=24 frames=973 f0=0x6a839d3d7b338e07 OK
+original-movie: Logo/T_PRERENDER_OP_SC.mp4 1920x1080 fps=24 frames=973 f0=0xa1395259baf79ce1 OK
+original-movie: Player/T_PLAYER_BELL_A.mp4 2560x1440 fps=24 frames=81 f0=0x226f219c8910e89c OK
+original-movie: Player/T_PLAYER_BLOODVOMIT_A.mp4 2560x1440 fps=24 frames=69 f0=0xf8f9f1dfb3ee2283 OK
+original-movie: Player/T_PLAYER_COINTOSS_A_01.mp4 2560x1440 fps=24 frames=30 f0=0xb4f01805659b5fdd full=0xe1517d4545c1bfe7 OK
+original-movie: Player/T_PLAYER_DOPING_A.mp4 2560x1440 fps=24 frames=100 f0=0x734ad952c2597c72 OK
+original-movie: Player/T_PLAYER_HAMMER_A.mp4 2560x1440 fps=24 frames=81 f0=0xd26f80c7de1d233d OK
+original-movie: Player/T_PLAYER_ICEPICK_A.mp4 2560x1440 fps=24 frames=81 f0=0x204e0917697ab13f OK
+original-movie: Player/T_PLAYER_LIGHTER_A.mp4 2560x1440 fps=24 frames=81 f0=0xe41138307b515e34 OK
+original-movie: Player/T_PLAYER_PRAY_A.mp4 2560x1440 fps=24 frames=99 f0=0x9a6eee7c73393c08 OK
+original-movie: Player/T_PLAYER_PRAY_SOUL_A.mp4 2560x1440 fps=24 frames=99 f0=0xef051217d74d77b3 OK
+original-movie: Player/T_PLAYER_PUKEYKISS_A.mp4 2560x1440 fps=24 frames=294 f0=0x416ebd74e1d7851b OK
+original-movie: Player/T_PLAYER_RESETSHOT_A.mp4 2560x1440 fps=24 frames=143 f0=0x3722d393530a9901 OK
+original-movie: Player/T_PLAYER_TWOHAND_A.mp4 2560x1440 fps=24 frames=143 f0=0xceb4d5d37a964126 OK
+original-movie: Player/T_PRERENDER_CRIME.mp4 1920x1080 fps=30 frames=187 f0=0xc7f15c36309ea6ff OK
+original-movie: Player/T_PRERENDER_PUNISHMENT.mp4 1920x1080 fps=30 frames=194 f0=0x6ace0050a6f493e0 OK
+original-movies: movies=85 failed_movies=0 bframe_movies=1 frames_decoded=1665 elapsed_ms=58342
+[ OK ] ps4_openh264_original_movies
+[ OK ] ps4_heap_allocator
+[ OK ] ps4_videoout_openorbis_abi_mirror
+[ OK ] ps4_videoout_uploader_lifecycle
+[ OK ] ps4_videoout_uploader_fail_closed_options
+[ OK ] ps4_video_convert_layout_validation
+[ OK ] ps4_video_convert_color_stride
+PASS 24002 checks

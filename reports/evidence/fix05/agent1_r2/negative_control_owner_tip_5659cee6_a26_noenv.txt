@@ -1,0 +1,19 @@
+[test] real original boot logo EN (T_PRERENDER_OP_EN.mp4): audio-clock-driven 973/973 frames through merged RuntimeEngine + VideoService + Ps4VideoPresentation + FDK/OpenH264
+  skipped (set DG_VIDEO_ORIGINAL_DIR or DG_FIX05_LOGO_MP4 to run)
+[test] real original boot logo JP (T_PRERENDER_OP_JP.mp4): audio-clock-driven 973/973 frames through merged RuntimeEngine + VideoService + Ps4VideoPresentation + FDK/OpenH264
+  skipped (set DG_VIDEO_ORIGINAL_DIR or DG_FIX05_LOGO_MP4 to run)
+[test] real original boot logo SC (T_PRERENDER_OP_SC.mp4): audio-clock-driven 973/973 frames through merged RuntimeEngine + VideoService + Ps4VideoPresentation + FDK/OpenH264
+  skipped (set DG_VIDEO_ORIGINAL_DIR or DG_FIX05_LOGO_MP4 to run)
+FAIL C:/dgps4-a1/repo/tests/ps4_app/test_boot_logo_av_integration.cpp:690: !en_hash.empty()
+FAIL C:/dgps4-a1/repo/tests/ps4_app/test_boot_logo_av_integration.cpp:691: !jp_hash.empty()
+FAIL C:/dgps4-a1/repo/tests/ps4_app/test_boot_logo_av_integration.cpp:692: !sc_hash.empty()
+FAIL C:/dgps4-a1/repo/tests/ps4_app/test_boot_logo_av_integration.cpp:693: en_hash != jp_hash (EN and JP logo surfaces are identical)
+FAIL C:/dgps4-a1/repo/tests/ps4_app/test_boot_logo_av_integration.cpp:694: en_hash != sc_hash (EN and SC logo surfaces are identical)
+FAIL C:/dgps4-a1/repo/tests/ps4_app/test_boot_logo_av_integration.cpp:695: jp_hash != sc_hash (JP and SC logo surfaces are identical)
+[test] real original boot logo EN-jitter (T_PRERENDER_OP_EN.mp4): audio-clock-driven 973/973 frames through merged RuntimeEngine + VideoService + Ps4VideoPresentation + FDK/OpenH264 [audio callback late every 5th tick]
+  skipped (set DG_VIDEO_ORIGINAL_DIR or DG_FIX05_LOGO_MP4 to run)
+[test] real original movie_00 (T_EVENT_010_090.mp4): audio-clock play 26/26 + seek(0.5)/play replay
+  skipped (set DG_VIDEO_ORIGINAL_DIR to run)
+[test] real original movie_51 (T_FAM_RULE_CUTIN.mp4, no audio track): fail-closed audio + wall-clock 42/42
+  skipped (set DG_VIDEO_ORIGINAL_DIR to run)
+dg_boot_logo_av_integration_tests: 6 failure(s) of 6 checks
