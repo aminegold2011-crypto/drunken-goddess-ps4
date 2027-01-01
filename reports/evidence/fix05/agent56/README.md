@@ -94,8 +94,8 @@ and derived compact JSON/markdown evidence.
      path; this is a documented limitation, not observed in the game's 85
      movies.
 
-4. **Host tests reproduced and hardened** (`host_tests_source_after.log`,
-   `host_tests_playback_after.log`):
+4. **Host tests reproduced and hardened** (`host_tests_source_after.txt`,
+   `host_tests_playback_after.txt`):
    * `dg_movie_audio_source_tests` with `DG_VIDEO_ORIGINAL_DIR` and
      `DG_VIDEO_MOVIE_DIR`: **checks=72,804 failures=0** (originals:
      movies=85 withAudio=84 withoutAudio=1 logos=3 totalFrames=16,916,800

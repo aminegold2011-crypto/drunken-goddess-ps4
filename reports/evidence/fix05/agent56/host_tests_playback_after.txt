@@ -1,0 +1,7 @@
+playback_prepared: movie_00.mp4 frames=52000 pad=224 fnv=65f1b509c0659983 tailZeroFrames=800
+playback_prepared: movie_01.mp4 frames=112000 pad=128 fnv=a2d00c698de50b83 tailZeroFrames=384
+playback_prepared: movie_68.mp4 sha256=683c4f667e4ddaf51b5837884ea49ae832dfdbdf5f0c0dd8b945fefb19a72c6d differs from reference pack 6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05 (host-dependent native encoder output); pinned FNV skipped, source-consistent PCM verified
+playback_prepared: movie_68.mp4 frames=1946000 pad=112 fnv=f77ce5898924d23a tailZeroFrames=400
+playback_prepared: referencePackFiles=2 hostDriftedFiles=1
+playback_originals: logo frames=1946000 grains=7602 sha256=ca3949c3314757d852d583cf57f9c8bd7276e61bba0c37920c0420dfcc2b7ecc
+checks=9785 failures=0

@@ -122,7 +122,7 @@ comments here.
   `prepared_parity_summary.json` (compact 85-track summary),
   `prepared_parity_tracks.tsv`, `prepared_pack_crosscheck.json`,
   `real_media_alignment.json`, `synthetic_trim_proof.json`,
-  `host_tests_source_after.log`, `host_tests_playback_after.log`.
+  `host_tests_source_after.txt`, `host_tests_playback_after.txt`.
 * `reports/helpers/fix05-agent-56.md` (this report).
 * **No production source changes**: `mp4_movie_audio_source.cpp`,
   `mp4_demuxer.cpp`, `aac_decoder.cpp`, `movie_audio_playback.cpp` were
