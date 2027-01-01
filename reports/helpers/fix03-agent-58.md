@@ -32,7 +32,8 @@ Confirmed on `8a4bf131`:
 - **C++ scoring chain (own g++ 15.2.0 build): all pass** — `dg_scoring_recovered_tests` 476/476 +
   19/19 Overkill, `dg_scoring_tests` 17/17, `dg_p16_agent47_scoring_facade_tests` 8/8,
   `dg_p16_agent5_scoring_conformance` 476/476 + extra 72/72 PASS, UI scoring tests 11/11, 2/2
-  (96/476 slice), 2/2, 10/10; scoring `ctest` subset 8/8 (100%).
+  (96/476 slice), 2/2, 10/10; scoring `ctest` subset 8/8 (100%); **full project build (563 ninja
+  steps) and full `ctest` 198/198 PASS (100%, 29.03 s)**.
 - **Owner archived evidence reruns**: owner `fix03_probe.py` on `8a4bf131` = 201 cases, 200 MATCH /
   0 MISMATCH / 1 MODEL_ONLY (`get_difficulty demo_build_model_only`, shipped ShippingDemoFlag is
   constant 0), parsed-JSON-identical to checked-in `fix03_probe_results.json`; `extra_m5_m6.py`
@@ -168,8 +169,9 @@ effect; recorded for completeness (same as agent-38 note).
   `par03_emu43.py`, `a58_owner_8a4bf131_results.json`, `a58_base_fa616d3c_results.json`,
   `a58_extra_probe.py` + `a58_extra_probe_results.json`, `a58_residual_earlyout.py` +
   `a58_residual_earlyout_results.json`, `a58_p07_validate_exe_output.txt`,
-  `a58_p16_agent5_conformance.txt`, `a58_ctest_scoring_subset.txt`, `a58_cpp_probe_output.txt`,
-  `a58_py_unittest_gameplay.txt`, `a58_manifest.json`.
+  `a58_p16_agent5_conformance.txt`, `a58_ctest_scoring_subset.txt`, `a58_ctest_full.txt` +
+  `a58_ctest_full_summary.json`, `a58_cpp_probe_output.txt`, `a58_py_unittest_gameplay.txt`,
+  `a58_manifest.json`.
 - Added this report `repo/reports/helpers/fix03-agent-58.md`.
 - No source/test files were modified by me; no files outside my branch/task scope were touched.
 
@@ -240,6 +242,11 @@ python tools\gameplay\p16_agent5_scoring_conformance.py --harness ...dg_p16_agen
 ctest --test-dir work\build_a58_fix03 -R ^gameplay\.(scoring|scoring_recovered|p16_agent47_scoring_facade|p16_agent5_scoring_conformance|scoring_ui|scoring_ui_recovered|scoring_ui_p16_agent7_crosscheck|scoring_ui_p16_agent29)$
   -> 100% tests passed out of 8 (8 passed, 0 failed, 8.53 s)
 
+cmake --build work\build_a58_fix03   (full build, 563 ninja steps, g++ 15.2.0)
+ctest --test-dir work\build_a58_fix03 --output-on-failure -j 4
+  -> 100% tests passed out of 198 (198 passed, 0 failed, Total Test time (real) = 29.03 sec)
+     (raw log: reports/evidence/fix03/agent-58/a58_ctest_full.txt)
+
 python work\a58_owner_fix03\fix03_probe.py --candidate ...cand_fix03_a58 --out ...
   -> {"total": 201, "match": 200, "mismatch": 0, "other": 1}; parsed JSON equal true vs checked-in
 python work\a58_owner_fix03\extra_m5_m6.py
@@ -280,6 +287,6 @@ Note on `a58_probe197.py` / `par03_probe43_fix03b.py` portability: each hardcode
   expected `.inc` file count 6 -> 7 (pre-existing drift, not fix03); optionally collapse the
   `add_coin_helper` old=0/target<0 early-out RAX difference (state/events already identical).
 - Integrator/verifier: `8a4bf131` is consistent with M1-M4 fix03 baseline (`fa616d3c`) plus the
-  three reopened corrections and has 197/197 MATCH on the adapted differential; PS4 console runtime
-  remains PENDING (no console evidence claimed). Evidence is on my branch at
-  `reports/evidence/fix03/agent-58/` with this report.
+  three reopened corrections, has 197/197 MATCH on the adapted differential, and independently
+  reproduces full `ctest` 198/198 PASS; PS4 console runtime remains PENDING (no console evidence
+  claimed). Evidence is on my branch at `reports/evidence/fix03/agent-58/` with this report.

@@ -1,7 +1,7 @@
 {
  "agent": "agent-58",
  "task": "fix03 helper independent re-verification (reopened)",
- "generated_utc": "2027-01-01T06:21:45Z",
+ "generated_utc": "2027-01-01T06:27:18Z",
  "owner_head": "8a4bf1317a0d870c5e085b37bda5af19b97a8685",
  "owner_head_parent": "f8a5d2362da7d66c30323d3606b5bae429c91606",
  "original_exe": {
@@ -667,6 +667,15 @@
    "gameplay.scoring_ui_p16_agent7_crosscheck",
    "gameplay.scoring_ui_p16_agent29"
   ],
+  "build": "cmake 4.5.0 -G Ninja -DCMAKE_CXX_COMPILER=g++ 15.2.0 -DDG_CXX_STANDARD=20 -DCMAKE_BUILD_TYPE=Release (source work/cand_fix03_a58 @ 8a4bf131)"
+ },
+ "ctest_full": {
+  "command": "cmake --build work/build_a58_fix03  (full build, 563 ninja steps) && ctest --test-dir work/build_a58_fix03 --output-on-failure -j 4",
+  "result": "100% tests passed out of 198",
+  "passed": 198,
+  "failed": 0,
+  "total": 198,
+  "total_time_real_s": 29.03,
   "build": "cmake 4.5.0 -G Ninja -DCMAKE_CXX_COMPILER=g++ 15.2.0 -DDG_CXX_STANDARD=20 -DCMAKE_BUILD_TYPE=Release (source work/cand_fix03_a58 @ 8a4bf131)"
  }
 }
