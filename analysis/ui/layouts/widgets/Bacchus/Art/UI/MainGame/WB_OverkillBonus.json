@@ -1,0 +1,120 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/MainGame/WB_OverkillBonus",
+  "file": "Bacchus/Art/UI/MainGame/WB_OverkillBonus.uasset",
+  "asset_name": "WB_OverkillBonus",
+  "counts": {
+    "exports": 3,
+    "widgets": 0,
+    "widgets_reachable": 0,
+    "slot_exports": 0,
+    "widget_slots": 0,
+    "texts": 0,
+    "animations": 0,
+    "asset_refs": 2,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_OverkillBonus_C",
+    "BCS_OverkillBonusWidget",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_OverkillBonus_C",
+    "class_export_index": 1,
+    "parent_class": "BCS_OverkillBonusWidget",
+    "class_hierarchy": [
+      "WB_OverkillBonus_C",
+      "BCS_OverkillBonusWidget",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 2,
+    "root_widget_export": null,
+    "animation_names": [],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {},
+    "default_class_object_export": "Default__WB_OverkillBonus_C",
+    "default_class_object_export_index": 0,
+    "defaults": {
+      "BandBrush": {
+        "ImageType": "ESlateBrushImageType::FullColor",
+        "ImageSize": {
+          "x": 430.0,
+          "y": 34.0
+        },
+        "ResourceObject": {
+          "name": "Bacchus_GUI_01_DaialogueBASE-02_Fam_Obi",
+          "class": "Texture2D",
+          "path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_01_DaialogueBASE-02_psd/Bacchus_GUI_01_DaialogueBASE-02_Fam_Obi.Bacchus_GUI_01_DaialogueBASE-02_Fam_Obi",
+          "kind": "import"
+        }
+      },
+      "TextFont": {
+        "FontObject": {
+          "name": "Font_Heading",
+          "class": "Font",
+          "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Heading.Font_Heading",
+          "kind": "import"
+        },
+        "TypefaceFontName": "Default",
+        "Size": 20.0
+      },
+      "BandPosition": {
+        "x": 36.0,
+        "y": 290.0
+      },
+      "BandSize": {
+        "x": 430.0,
+        "y": 34.0
+      },
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "b_class_requires_native_tick": true,
+    "widget_tree_is_empty": true,
+    "extra_properties": {
+      "bCanCallInitializedWithoutPlayerContext": true
+    }
+  },
+  "root_widget": null,
+  "widgets": [],
+  "orphan_widget_paths": [],
+  "texts": [],
+  "animations": [],
+  "asset_refs": [
+    {
+      "name": "Bacchus_GUI_01_DaialogueBASE-02_Fam_Obi",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_01_DaialogueBASE-02_psd/Bacchus_GUI_01_DaialogueBASE-02_Fam_Obi.Bacchus_GUI_01_DaialogueBASE-02_Fam_Obi",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_OverkillBonus_C.BandBrush.ResourceObject"
+      ]
+    },
+    {
+      "name": "Font_Heading",
+      "class": "Font",
+      "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Heading.Font_Heading",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_OverkillBonus_C.TextFont.FontObject"
+      ]
+    }
+  ],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "main_hud",
+    "groups": [
+      "main_hud"
+    ]
+  }
+}

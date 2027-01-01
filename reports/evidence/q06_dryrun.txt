@@ -1,0 +1,454 @@
+# q06 offline dry-run and workflow evidence capture
+# Generated offline on Windows with no PS4 console and no network sockets.
+# Python 3.12.10 on Windows 2022Server
+# Commands run from the repository root; temporary fixture dir .q06-dryrun-tmp is removed after capture.
+# Fixture payload/PKG/ELF/captures are synthetic byte patterns, not real artifacts or images.
+
+## 1. ps4_probe.py dry-run
+$ python scripts/ps4/device/ps4_probe.py 192.0.2.10 --dry-run
+PLANNED 192.0.2.10:2121 (GoldHEN FTP (public default)) - dry-run: no TCP connection attempted (timeout would be 1.5s)
+PLANNED 192.0.2.10:9090 (GoldHEN PayLoader/BinLoader (public default)) - dry-run: no TCP connection attempted (timeout would be 1.5s)
+PLANNED 192.0.2.10:3232 (GoldHEN Klog (public default)) - dry-run: no TCP connection attempted (timeout would be 1.5s)
+PLANNED 192.0.2.10:744 (ps4debug server (separate payload)) - dry-run: no TCP connection attempted (timeout would be 1.5s)
+DRY-RUN: would probe 4 port(s); no connection attempted
+
+$ python scripts/ps4/device/ps4_probe.py 192.0.2.10 --dry-run --json
+{
+  "dry_run": true,
+  "connect_attempted": false,
+  "host": "192.0.2.10",
+  "ports": [
+    {
+      "host": "192.0.2.10",
+      "port": 2121,
+      "state": "planned",
+      "elapsed_ms": 0.0,
+      "service_hint": "GoldHEN FTP (public default)",
+      "detail": "dry-run: no TCP connection attempted (timeout would be 1.5s)"
+    },
+    {
+      "host": "192.0.2.10",
+      "port": 9090,
+      "state": "planned",
+      "elapsed_ms": 0.0,
+      "service_hint": "GoldHEN PayLoader/BinLoader (public default)",
+      "detail": "dry-run: no TCP connection attempted (timeout would be 1.5s)"
+    },
+    {
+      "host": "192.0.2.10",
+      "port": 3232,
+      "state": "planned",
+      "elapsed_ms": 0.0,
+      "service_hint": "GoldHEN Klog (public default)",
+      "detail": "dry-run: no TCP connection attempted (timeout would be 1.5s)"
+    },
+    {
+      "host": "192.0.2.10",
+      "port": 744,
+      "state": "planned",
+      "elapsed_ms": 0.0,
+      "service_hint": "ps4debug server (separate payload)",
+      "detail": "dry-run: no TCP connection attempted (timeout would be 1.5s)"
+    }
+  ]
+}
+
+## 2. ps4_payload.py dry-run
+$ python scripts/ps4/device/ps4_payload.py 192.0.2.10 --status --dry-run --json
+{
+  "dry_run": true,
+  "connect_attempted": false,
+  "host": "192.0.2.10",
+  "port": 9090,
+  "mode": "status",
+  "url": "http://192.0.2.10:9090/status",
+  "timeout": 8.0
+}
+
+$ python scripts/ps4/device/ps4_payload.py 192.0.2.10 ".q06-dryrun-tmp\fake_payload.bin" --port 9090 --framing raw --dry-run --json
+{
+  "dry_run": true,
+  "connect_attempted": false,
+  "host": "192.0.2.10",
+  "port": 9090,
+  "file": ".q06-dryrun-tmp\\fake_payload.bin",
+  "sha256": "9a08a3361e72826546fee3aeee106d84584071dbcf209e4713c2a08145e1a185",
+  "bytes": 23,
+  "mode": "tcp",
+  "framing": "raw",
+  "wire_bytes": 23
+}
+
+## 3. ps4_ftp.py dry-run
+$ python scripts/ps4/device/ps4_ftp.py ls 192.0.2.10 /data --anonymous --dry-run --json
+{
+  "dry_run": true,
+  "connect_attempted": false,
+  "command": "ls",
+  "host": "192.0.2.10",
+  "port": 2121,
+  "auth_plan": {
+    "mode": "anonymous"
+  },
+  "timeout": 10.0,
+  "remote": "/data"
+}
+
+$ python scripts/ps4/device/ps4_ftp.py put 192.0.2.10 ".q06-dryrun-tmp\fake_payload.bin" /data/pkg/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg --anonymous --makedirs --dry-run --json
+{
+  "dry_run": true,
+  "connect_attempted": false,
+  "command": "put",
+  "host": "192.0.2.10",
+  "port": 2121,
+  "auth_plan": {
+    "mode": "anonymous"
+  },
+  "timeout": 10.0,
+  "local": ".q06-dryrun-tmp\\fake_payload.bin",
+  "remote": "/data/pkg/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+  "bytes": 23,
+  "sha256": "9a08a3361e72826546fee3aeee106d84584071dbcf209e4713c2a08145e1a185",
+  "makedirs": true
+}
+
+$ python scripts/ps4/device/ps4_ftp.py pull-latest 192.0.2.10 --dest .q06-dryrun-tmp/captures --kind photo --anonymous --dry-run --json
+{
+  "dry_run": true,
+  "connect_attempted": false,
+  "command": "pull-latest",
+  "host": "192.0.2.10",
+  "port": 2121,
+  "auth_plan": {
+    "mode": "anonymous"
+  },
+  "timeout": 10.0,
+  "dest": ".q06-dryrun-tmp/captures",
+  "kind": "photo",
+  "root": "/user/av_contents",
+  "max_depth": 4,
+  "max_entries": 5000
+}
+
+$ python scripts/ps4/device/ps4_ftp.py rm 192.0.2.10 /data/pkg/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg --anonymous --dry-run --json
+{
+  "dry_run": true,
+  "connect_attempted": false,
+  "command": "rm",
+  "host": "192.0.2.10",
+  "port": 2121,
+  "auth_plan": {
+    "mode": "anonymous"
+  },
+  "timeout": 10.0,
+  "remote": "/data/pkg/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg"
+}
+
+$ python scripts/ps4/device/ps4_ftp.py rmdir 192.0.2.10 /data/pkg --anonymous --dry-run --json
+{
+  "dry_run": true,
+  "connect_attempted": false,
+  "command": "rmdir",
+  "host": "192.0.2.10",
+  "port": 2121,
+  "auth_plan": {
+    "mode": "anonymous"
+  },
+  "timeout": 10.0,
+  "remote": "/data/pkg"
+}
+
+## 4. ps4_log_capture.py dry-run
+$ python scripts/ps4/device/ps4_log_capture.py 192.0.2.10 --port 3232 --out .q06-dryrun-tmp/logs/klog.log --seconds 30 --dry-run --json
+{
+  "dry_run": true,
+  "connect_attempted": false,
+  "host": "192.0.2.10",
+  "port": 3232,
+  "out": ".q06-dryrun-tmp/logs/klog.log",
+  "seconds": 30.0,
+  "idle_timeout": 0.0,
+  "max_bytes": 0,
+  "connect_timeout": 5.0
+}
+
+## 5. ps4debug_probe.py dry-run
+$ python scripts/ps4/device/ps4debug_probe.py 192.0.2.10 --port 744 --notify "DGPS4 demo start" --dry-run --json
+{
+  "dry_run": true,
+  "connect_attempted": false,
+  "host": "192.0.2.10",
+  "port": 744,
+  "timeout": 5.0,
+  "query": "CMD_VERSION",
+  "notify": true,
+  "notify_type": 222,
+  "notify_bytes": 16
+}
+
+## 6. device_run.py plan (always offline; validates artifact magic + SHA-256)
+$ python scripts/ps4/device/device_run.py plan 192.0.2.10 --run-id demo --pkg ".q06-dryrun-tmp\demo.pkg" --elf ".q06-dryrun-tmp\demo.elf"
+DRY-RUN PLAN host=192.0.2.10 run_id=demo steps=26 profile=skeleton; no network operations
+ARTIFACT pkg .q06-dryrun-tmp\demo.pkg bytes=64 sha256=49554591d55720cee13add8c85aa4050a89fac3364c65e0af698346c5b85c7b7 magic_ok=True
+ARTIFACT elf .q06-dryrun-tmp\demo.elf bytes=64 sha256=cc9d6fac1f314ccbd3003c6a0e788a426958609b1312422d8fed40a08ee0bb51 magic_ok=True
+[0.1] Record console facts and network address (firmware, GoldHEN, loader ports, LAN IP) (hardware=True)
+    evidence: docs/ps4/device_run_checklist.md filled in
+[0.2] TCP reachability probe (FTP 2121, PayLoader 9090, Klog 3232, ps4debug 744) (hardware=True)
+    $ python scripts/ps4/device/ps4_probe.py 192.0.2.10 --ports 2121,9090,3232,744 --json
+    evidence: probe JSON recorded in run notes
+[0.3] Query PayLoader/BinLoader HTTP status endpoint (hardware=True)
+    $ python scripts/ps4/device/ps4_payload.py 192.0.2.10 --port 9090 --status --json
+    evidence: loader status JSON
+[0.4] ps4debug version query and test notification marker (hardware=True)
+    $ python scripts/ps4/device/ps4debug_probe.py 192.0.2.10 --port 744 --notify "dgps4 demo start" --json
+    evidence: ps4debug version + notification on console screen
+[1.1] Verify CI artifacts (SHA256SUMS.txt / build-info.txt) and artifact hashes (hardware=False)
+    $ sha256sum -c SHA256SUMS.txt  (Linux CI)  |  Get-FileHash <artifact> -Algorithm SHA256  (Windows)
+    evidence: artifact hashes match build-info.txt
+[1.2] Confirm fake PKG metadata: TITLE_ID=DGOD00001, CONTENT_ID=IV0000-DGOD00001_00-DRUNKENGODDESS00, file=IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg, magic 7f 43 4e 54 (hardware=False)
+    evidence: PKG magic/first 4 bytes 7f434e54 and matching SHA-256
+[2.1] Create run evidence directory and pending run_record.json (hardware=False)
+    $ python scripts/ps4/device/device_run.py init-run runs/demo --run-id demo --host 192.0.2.10
+    evidence: runs/demo/run_record.json, runs/demo/checklist.md
+[2.2] Stop any running instance, upload fake PKG to /data/pkg over FTP and install via Debug Settings Package Installer (hardware=True)
+    $ python scripts/ps4/device/ps4_ftp.py put 192.0.2.10 IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg /data/pkg/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg --anonymous --makedirs --json
+    $ On console: Settings > Debug Settings > Package Installer > install /data/pkg/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg
+    evidence: PKG listed in Package Installer; app icon/title visible on XMB
+[2.3] Optional payload path: send a separate payload (e.g. ps4debug or dg_ps4_firstlight) over TCP/HTTP (hardware=True)
+    $ python scripts/ps4/device/ps4_payload.py 192.0.2.10 <payload.bin> --port 9090 --mode tcp --framing raw --json
+    evidence: payload sender exit 0 + console screen/Klog reaction
+[3.1] Start Klog capture in a second terminal before launching the app (hardware=True)
+    $ python scripts/ps4/device/ps4_log_capture.py 192.0.2.10 --port 3232 --out runs/demo/logs/klog.log --seconds 120 --json
+    evidence: runs/demo/logs/klog.log (raw bytes + sha256 summary)
+[3.2] Send ps4debug launch marker, launch installed app from XMB, capture screenshot (hardware=True)
+    $ python scripts/ps4/device/ps4debug_probe.py 192.0.2.10 --port 744 --notify "dgps4 demo launch" --json
+    $ On console: launch Drunken Goddess Reflux from XMB; capture screenshot with Share button / Remote Play
+    evidence: app starts or exits with code 0; capture timestamp correlates with telemetry UTC lines
+[3.3] Pull newest screenshot/video capture over FTP and rename to canonical capture name (hardware=True)
+    $ python scripts/ps4/device/ps4_ftp.py pull-latest 192.0.2.10 --dest runs/demo/captures --kind photo --anonymous --json
+    $ rename downloaded file to runs/demo/captures/boot_title.png (or gnm_firstlight.png / ui_2d.png / video.png)
+    evidence: runs/demo/captures/*.png|jpg
+[3.4] Pull telemetry.log over FTP if the console logDir path is confirmed (else Klog capture is the fallback) (hardware=True)
+    $ python scripts/ps4/device/ps4_ftp.py get 192.0.2.10 <logDir>/telemetry.log runs/demo/logs/telemetry.log --anonymous --json
+    evidence: runs/demo/logs/telemetry.log (or telemetry lines inside klog.log)
+[4.1] Validate boot/startup telemetry milestones and budgets offline (hardware=False)
+    $ python scripts/ps4/device/telemetry_check.py runs/demo/logs/telemetry.log --json
+    $ python scripts/ps4/device/device_run.py evaluate runs/demo --json
+    evidence: boot and telemetry_fatal pass in run_record.json
+[5.1] Run dg_ps4_firstlight (PSBC shader binaries + OpenGNM/VideoOut) with Klog capture (hardware=True)
+    $ python scripts/ps4/device/ps4_log_capture.py 192.0.2.10 --port 3232 --out runs/demo/logs/firstlight.log --seconds 30 --json
+    $ Launch dg_ps4_firstlight payload/package; expect exit code 0 and 'first-light: RESULT PASS' in Klog
+    evidence: runs/demo/logs/firstlight.log + runs/demo/captures/gnm_firstlight.png
+[5.2] Capture GNM first-light frame (dark blue clear 16,32,64 + RGB triangle) and pull it (hardware=True)
+    $ python scripts/ps4/device/ps4_ftp.py pull-latest 192.0.2.10 --dest runs/demo/captures --kind photo --anonymous --json
+    evidence: runs/demo/captures/gnm_firstlight.png
+[6.1] Run 2D UI first render check; record 'ui_2d: RESULT PASS' and captures/ui_2d.png (hardware=True)
+    evidence: logs marker 'ui_2d: RESULT PASS' + runs/demo/captures/ui_2d.png
+[6.2] Run 48 kHz stereo tone / pause-resume-seek audio checks; record audio telemetry keys (hardware=True)
+    evidence: open=true running=true sampleRate=48000 channels=2 deviceErrors=0 in logs
+[6.3] Run 720p H.264/AAC video playback check; record 'video: RESULT PASS' and capture (hardware=True)
+    evidence: logs marker 'video: RESULT PASS' + runs/demo/captures/video*.png|mp4
+[6.4] Run DS4 mapping check; record 'pad: RESULT PASS' (hardware=True)
+    evidence: logs marker 'pad: RESULT PASS'
+[6.5] Run save/load round-trip + corrupt-save recovery; record 'saves: RESULT PASS' (hardware=True)
+    evidence: logs marker 'saves: RESULT PASS'
+[7.1] Fatal path check (dg_telemetry_demo --fatal or injected fatal); save logs/fatal_injection.log (hardware=True)
+    evidence: runs/demo/logs/fatal_injection.log containing '[FATAL] crash: FATAL message='
+[7.2] Run console CLI commands (--version, --help, --self-test, --telemetry-file, --no-telemetry, --log-file); record 'console_commands: RESULT PASS' (hardware=True)
+    evidence: runs/demo/logs/console_commands.log
+[7.3] Cleanup console/workstation: remove /data/pkg/<pkg> and staging files, close captures; record 'cleanup: RESULT PASS' (hardware=True)
+    $ python scripts/ps4/device/ps4_ftp.py rm 192.0.2.10 /data/pkg/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg --anonymous --json
+    $ python scripts/ps4/device/ps4_ftp.py rmdir 192.0.2.10 /data/pkg --anonymous --json
+    evidence: runs/demo/logs/cleanup.log marker 'cleanup: RESULT PASS'
+[8.1] Hash evidence directory into evidence_manifest.json (hardware=False)
+    $ python scripts/ps4/device/evidence_manifest.py runs/demo --run-id demo --note "device run demo"
+    evidence: runs/demo/evidence_manifest.json
+[8.2] Evaluate evidence and render release sign-off table (hardware=False)
+    $ python scripts/ps4/device/device_run.py evaluate runs/demo --json
+    $ python scripts/ps4/device/device_run.py signoff runs/demo --out runs/demo/signoff.md --strict
+    $ python scripts/ps4/device/evidence_manifest.py runs/demo --verify --json
+    evidence: runs/demo/run_record.json + runs/demo/signoff.md + verified manifest
+
+## 7. device_run.py init-run dry-run (writes nothing)
+$ python scripts/ps4/device/device_run.py init-run .q06-dryrun-tmp/run-pending --run-id demo-pending --host 192.0.2.10 --dry-run
+DRY-RUN: would create .q06-dryrun-tmp\run-pending\run_record.json, .q06-dryrun-tmp\run-pending\checklist.md and directories .q06-dryrun-tmp\run-pending\captures/, .q06-dryrun-tmp\run-pending\logs/ for run_id=demo-pending host=192.0.2.10; nothing written
+
+## 8. Synthetic evidence run: evidence manifest, telemetry check, evaluate, signoff
+# Fixture files are written under .q06-dryrun-tmp/run-pass/ (removed after capture).
+$ python scripts/ps4/device/device_run.py init-run ".q06-dryrun-tmp\run-pass" --run-id demo-pass --host 192.0.2.10
+INIT-RUN .q06-dryrun-tmp\run-pass run_id=demo-pass host=192.0.2.10 record=.q06-dryrun-tmp\run-pass\run_record.json checklist=.q06-dryrun-tmp\run-pass\checklist.md
+
+$ python scripts/ps4/device/evidence_manifest.py ".q06-dryrun-tmp\run-pass" --dry-run --json
+{
+  "dry_run": true,
+  "manifest_written": false,
+  "directory": ".q06-dryrun-tmp\\run-pass",
+  "out": ".q06-dryrun-tmp\\run-pass\\evidence_manifest.json",
+  "file_count": 13,
+  "total_bytes": 1146,
+  "files": [
+    "captures/gnm_firstlight.png",
+    "captures/ui_2d.png",
+    "captures/video.png",
+    "logs/audio.log",
+    "logs/cleanup.log",
+    "logs/console_commands.log",
+    "logs/fatal_injection.log",
+    "logs/firstlight.log",
+    "logs/pad.log",
+    "logs/saves.log",
+    "logs/telemetry.log",
+    "logs/ui2d.log",
+    "logs/video.log"
+  ]
+}
+
+$ python scripts/ps4/device/evidence_manifest.py ".q06-dryrun-tmp\run-pass" --run-id demo-pass
+MANIFEST .q06-dryrun-tmp\run-pass\evidence_manifest.json files=13 total_bytes=1146 sha256=ed156a7d6b50b7a7205234382807e24da1ea0ceaed16b34998e3880ac939fc82
+
+$ python scripts/ps4/device/evidence_manifest.py ".q06-dryrun-tmp\run-pass" --verify --json
+{
+  "schema": "dgps4.evidence.v1",
+  "manifest": ".q06-dryrun-tmp\\run-pass\\evidence_manifest.json",
+  "ok": true,
+  "checked": 13,
+  "missing": [],
+  "mismatched": [],
+  "extra": [],
+  "errors": []
+}
+
+$ python scripts/ps4/device/telemetry_check.py ".q06-dryrun-tmp\run-pass/logs/telemetry.log" --json
+{
+  "schema": "dgps4.telemetry_check.v1",
+  "ok": true,
+  "profile": "skeleton",
+  "lines_total": 5,
+  "records": 5,
+  "telemetry_records": 3,
+  "sessions": 1,
+  "milestones": [
+    {
+      "name": "process_start",
+      "seq": 1,
+      "t_ms": 0,
+      "delta_ms": 0,
+      "frames": 0,
+      "mem_total_bytes": 0,
+      "over_budget": 0
+    },
+    {
+      "name": "platform_ready",
+      "seq": 2,
+      "t_ms": 42,
+      "delta_ms": 42,
+      "frames": 0,
+      "mem_total_bytes": 56623104,
+      "over_budget": 0
+    },
+    {
+      "name": "startup_complete",
+      "seq": 3,
+      "t_ms": 95,
+      "delta_ms": 53,
+      "frames": 0,
+      "mem_total_bytes": 56623104,
+      "over_budget": 0
+    }
+  ],
+  "required_milestones": [
+    "process_start",
+    "platform_ready",
+    "startup_complete"
+  ],
+  "missing_milestones": [],
+  "order_ok": true,
+  "seq_ok": true,
+  "delta_consistent": true,
+  "fatal_count": 0,
+  "fatal_messages": [],
+  "frame_stats": {
+    "count": 0,
+    "last_fps": null,
+    "max_p99_ms": null,
+    "max_over_budget": 0,
+    "budget_violation": false
+  },
+  "memory": {
+    "total_peak_bytes": 0,
+    "total_cap_bytes": 2617245696,
+    "categories": {},
+    "violations": []
+  },
+  "budget_violations": [],
+  "errors": [],
+  "file": ".q06-dryrun-tmp\\run-pass\\logs\\telemetry.log"
+}
+
+$ python scripts/ps4/device/device_run.py evaluate ".q06-dryrun-tmp\run-pass"
+EVALUATE .q06-dryrun-tmp\run-pass run_id=demo-pass overall=PASS pass=10 fail=0 pending=0 manifest=ok
+  boot               PASS    logs/telemetry.log
+  gnm_firstlight     PASS    captures/gnm_firstlight.png
+  ui_2d              PASS    captures/ui_2d.png
+  audio              PASS    open=true, running=true, sampleRate=48000, channels=2, deviceErrors=0
+  video              PASS    captures/video.png
+  pad                PASS    
+  saves              PASS    
+  telemetry_fatal    PASS    logs/telemetry.log, logs/fatal_injection.log
+  console_commands   PASS    
+  cleanup            PASS    
+
+$ python scripts/ps4/device/device_run.py signoff ".q06-dryrun-tmp\run-pass" --out ".q06-dryrun-tmp\run-pass/signoff.md" --strict
+SIGNOFF .q06-dryrun-tmp\run-pass/signoff.md overall=PASS
+
+# generated signoff.md (evaluated_at timestamp reflects capture time):
+# PS4 device test release sign-off - run `demo-pass`
+
+- Host: `192.0.2.10`
+- Created: 2026-12-29T13:22:23Z
+- Evaluated: 2026-12-29T13:22:24Z
+- Startup profile: skeleton
+- Overall: **PASS**
+
+| Item | Status | Evidence / notes |
+| --- | --- | --- |
+| `boot` | PASS | logs/telemetry.log |
+| `gnm_firstlight` | PASS | captures/gnm_firstlight.png |
+| `ui_2d` | PASS | captures/ui_2d.png |
+| `audio` | PASS | open=true, running=true, sampleRate=48000, channels=2, deviceErrors=0 |
+| `video` | PASS | captures/video.png |
+| `pad` | PASS | - |
+| `saves` | PASS | - |
+| `telemetry_fatal` | PASS | logs/telemetry.log, logs/fatal_injection.log |
+| `console_commands` | PASS | - |
+| `cleanup` | PASS | - |
+| Evidence manifest | OK | checked=13 sha256=ed156a7d6b50b7a7205234382807e24da1ea0ceaed16b34998e3880ac939fc82 |
+
+Summary: pass=10 fail=0 pending=0 total=10.
+
+Status is PASS only for subsystems with verified on-console evidence; PENDING items are not signed off.
+Hardware items must be executed on a real PS4 test kit before release approval.
+
+## 9. device_run.py evaluate on an empty/pending run (exit 3)
+$ python scripts/ps4/device/device_run.py init-run ".q06-dryrun-tmp\run-pending" --run-id demo-pending --host 192.0.2.10
+INIT-RUN .q06-dryrun-tmp\run-pending run_id=demo-pending host=192.0.2.10 record=.q06-dryrun-tmp\run-pending\run_record.json checklist=.q06-dryrun-tmp\run-pending\checklist.md
+
+$ python scripts/ps4/device/device_run.py evaluate ".q06-dryrun-tmp\run-pending"
+EVALUATE .q06-dryrun-tmp\run-pending run_id=demo-pending overall=PENDING pass=0 fail=0 pending=10 manifest=missing
+  boot               PENDING no telemetry.log or klog.log evidence yet
+  gnm_firstlight     PENDING no first-light log marker or capture yet (PSBC shaders + on-console run pending)
+  ui_2d              PENDING no UI 2D device evidence yet (harness wiring pending)
+  audio              PENDING no audio telemetry keys yet (device audio harness pending)
+  video              PENDING no video device evidence yet (on-device decoder/VideoOut check pending)
+  pad                PENDING no DS4 mapping evidence yet (input wiring/on-console check pending)
+  saves              PENDING no save/load evidence yet (PS4 save path check pending)
+  telemetry_fatal    PENDING no telemetry.log or klog.log evidence yet
+  console_commands   PENDING no on-console CLI evidence yet (console run pending)
+  cleanup            PENDING no cleanup record yet (run not executed on hardware)
+[exit 3]
+
+## 10. Selftest summary
+$ python scripts/ps4/device/selftest.py
+[exit 0]
+SELFTEST 77/77 checks passed
+
