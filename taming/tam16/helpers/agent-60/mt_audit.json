@@ -1,0 +1,3863 @@
+{
+ "inputs": {
+  "dll": {
+   "path": "C:\\taming\\GameAssemblies\\Assembly-CSharp.dll",
+   "bytes": 3726848,
+   "sha256": "7ab8169764db07236536ad198b7b1fd02585d9180608a336dc318c745cc147b9"
+  },
+  "il_dump": {
+   "path": "C:\\dgps4-a60\\work\\tam16\\mt_il.il",
+   "lines": 18415,
+   "sha256": "76e02ff24aebadcd61bda4a3b0f95eee6dd3b8f351d5f5760b7cbb0639c50e12"
+  },
+  "baseline_wave3": {
+   "lines": 5939,
+   "bytes": 166704,
+   "sha256": "5ced5b85ef9dc9d2f44d6340bf18ed338f68c839a78cdf9336719e3a6be0a22c",
+   "il_comment": 361,
+   "note_decompiler_issue": 194,
+   "method_not_found": 84,
+   "markers_total": 639,
+   "nd_sites": [
+    {
+     "line": 49,
+     "msg": "Unmanaged memory load: [1829A72C2]"
+    },
+    {
+     "line": 65,
+     "msg": "Unmanaged memory load: [1829A72C3]"
+    },
+    {
+     "line": 133,
+     "msg": "Method not found @18032B9E0"
+    },
+    {
+     "line": 740,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 742,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 847,
+     "msg": "Indirect call: v220.invoke_impl (System.IntPtr) (should have been resolved before IL gen)"
+    },
+    {
+     "line": 891,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 893,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 967,
+     "msg": "Indirect call: v97.invoke_impl (System.IntPtr) (should have been resolved before IL gen)"
+    },
+    {
+     "line": 985,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 987,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1056,
+     "msg": "Unmanaged memory load: [1829A72D9]"
+    },
+    {
+     "line": 1082,
+     "msg": "Indirect call: v147.invoke_impl (System.IntPtr) (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1107,
+     "msg": "Indirect call: v59.invoke_impl (System.IntPtr) (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1121,
+     "msg": "Indirect call: [v537 @ rcx_v29 (System.Func`1<System.Int32>)+18] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1147,
+     "msg": "Indirect call: [v152 @ rcx_v7 (System.Func`1<System.Boolean>)+18] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1175,
+     "msg": "Indirect call: [v154 @ rcx_v13 (System.Func`1<System.Boolean>)+18] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1189,
+     "msg": "Indirect call: [v561 @ rcx_v19 (System.Func`1<System.Int32>)+18] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1224,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1226,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1395,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1397,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1468,
+     "msg": "Method not found @1803EDD20"
+    },
+    {
+     "line": 1532,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1534,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1598,
+     "msg": "Unmanaged memory load: [v62 @ rdx_v1+59235C+v31 @ rax_v2 (System.Int32)*4]"
+    },
+    {
+     "line": 1600,
+     "msg": "Indirect jump: v64 @ rcx_v3 (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1614,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1616,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1738,
+     "msg": "Indirect call: [v140 @ rcx_v38 (Il2CppClass<System.Object[]>)+18] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1792,
+     "msg": "Unmanaged memory load: [v507 @ rdx_v35 (Il2CppClass<System.Object[]>)+40]"
+    },
+    {
+     "line": 1794,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 1800,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 1808,
+     "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\");"
+    },
+    {
+     "line": 1813,
+     "msg": "Unmanaged memory load: [v702 @ rdx_v33 (Il2CppClass<System.Object[]>)+40]"
+    },
+    {
+     "line": 1815,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 1821,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 1830,
+     "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\");"
+    },
+    {
+     "line": 1835,
+     "msg": "Unmanaged memory load: [v794 @ rdx_v31 (Il2CppClass<System.Object[]>)+40]"
+    },
+    {
+     "line": 1837,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 1843,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 1853,
+     "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\");"
+    },
+    {
+     "line": 1860,
+     "msg": "Unmanaged memory load: [v854 @ rdx_v29 (Il2CppClass<System.Object[]>)+40]"
+    },
+    {
+     "line": 1862,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 1870,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 1900,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1902,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1960,
+     "msg": "Unmanaged memory load: [v50 @ rdx_v1+59415C+v31 @ rax_v2 (System.Int32)*4]"
+    },
+    {
+     "line": 1962,
+     "msg": "Indirect jump: v52 @ rcx_v3 (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1976,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1978,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 2036,
+     "msg": "Unmanaged memory load: [v53 @ rcx_v2+595AC0+v31 @ rax_v2 (System.Int32)*4]"
+    },
+    {
+     "line": 2038,
+     "msg": "Indirect jump: v56 @ rdx_v2 (should have been resolved before IL gen)"
+    },
+    {
+     "line": 2052,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 2054,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 2407,
+     "msg": "Method not found @1807F5DA0"
+    },
+    {
+     "line": 2439,
+     "msg": "Unmanaged memory load: [1829A72C2]"
+    },
+    {
+     "line": 2459,
+     "msg": "Method not found @1807F5DA0"
+    },
+    {
+     "line": 2504,
+     "msg": "Unmanaged memory load: [1829A72C3]"
+    },
+    {
+     "line": 2627,
+     "msg": "Unmanaged memory load: [v225 @ rbx_v26 (UnityEngine.Object)+20]"
+    },
+    {
+     "line": 2733,
+     "msg": "Method not found @180512670"
+    },
+    {
+     "line": 2734,
+     "msg": "Unmanaged memory load: [v396 @ rax_v40+54]"
+    },
+    {
+     "line": 2743,
+     "msg": "Method not found @180512670"
+    },
+    {
+     "line": 2744,
+     "msg": "Unmanaged memory load: [v397 @ rax_v36+1C]"
+    },
+    {
+     "line": 2781,
+     "msg": "Method not found @180502750"
+    },
+    {
+     "line": 2836,
+     "msg": "Unmanaged memory load: [v87 @ rbx_v5 (UnityEngine.Object)+20]"
+    },
+    {
+     "line": 2839,
+     "msg": "Method not found @180502790"
+    },
+    {
+     "line": 2845,
+     "msg": "Method not found @180502790"
+    },
+    {
+     "line": 2851,
+     "msg": "Unmanaged memory load: [v111 @ rax_v47+20]"
+    },
+    {
+     "line": 2854,
+     "msg": "Method not found @180502790"
+    },
+    {
+     "line": 2860,
+     "msg": "Unmanaged memory load: [v112 @ rax_v48+D9]"
+    },
+    {
+     "line": 2874,
+     "msg": "Method not found @180502850"
+    },
+    {
+     "line": 2881,
+     "msg": "Method not found @180502850"
+    },
+    {
+     "line": 2894,
+     "msg": "Method not found @1805027D0"
+    },
+    {
+     "line": 2898,
+     "msg": "Method not found @1805027D0"
+    },
+    {
+     "line": 2904,
+     "msg": "Unmanaged memory load: [v114 @ rax_v42+B0]"
+    },
+    {
+     "line": 2910,
+     "msg": "Method not found @180502690"
+    },
+    {
+     "line": 2914,
+     "msg": "Method not found @180502690"
+    },
+    {
+     "line": 2920,
+     "msg": "Unmanaged memory load: [v115 @ rax_v40+160]"
+    },
+    {
+     "line": 3005,
+     "msg": "Indirect jump: v79 @ rax_v6 (System.IntPtr) (should have been resolved before IL gen)"
+    },
+    {
+     "line": 3094,
+     "msg": "Method not found @18032B9E0"
+    },
+    {
+     "line": 3540,
+     "msg": "Method not found @18032B9E0"
+    },
+    {
+     "line": 3550,
+     "msg": "Unmanaged memory load: [v44 @ rcx_v3 (Il2CppClass<MassageTutorial+<>c>)+B8]"
+    },
+    {
+     "line": 3575,
+     "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Invalid instruction: 90 Invalid \\\"Jump target not found in method: 0x180589560\\\"\");"
+    },
+    {
+     "line": 3640,
+     "msg": "Indirect call: [match @ rcx (System.Func`2<System.String, System.Boolean>)+18] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 3881,
+     "msg": "Unmanaged memory load: [v1242 @ rdx_v173 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 3883,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 3890,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 3900,
+     "msg": "Unmanaged memory load: [v1504 @ rdx_v171 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 3902,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 3909,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 3919,
+     "msg": "Unmanaged memory load: [v1592 @ rdx_v169 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 3921,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 3928,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 3938,
+     "msg": "Unmanaged memory load: [v1677 @ rdx_v167 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 3940,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 3947,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 3957,
+     "msg": "Unmanaged memory load: [v1835 @ rdx_v165 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 3959,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 3966,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 4053,
+     "msg": "Unmanaged memory load: [v452 @ rbx_v24 (UnityEngine.UI.CanvasScaler)+30]"
+    },
+    {
+     "line": 4069,
+     "msg": "Method not found @18032B9E0"
+    },
+    {
+     "line": 4089,
+     "msg": "Unmanaged memory load: [v630 @ rcx_v86 (Il2CppClass<UnityEngine.Vector2>)+B8]"
+    },
+    {
+     "line": 4091,
+     "msg": "Unmanaged memory load: [v519 @ rdx_v70 (Il2CppStaticFields<UnityEngine.Vector2>)+4]"
+    },
+    {
+     "line": 4104,
+     "msg": "Unmanaged memory load: [v2306 @ rax_v100 (Il2CppClass<UnityEngine.Vector2>)+B8]"
+    },
+    {
+     "line": 4106,
+     "msg": "Unmanaged memory load: [v2307 @ rcx_v91 (Il2CppStaticFields<UnityEngine.Vector2>)+4]"
+    },
+    {
+     "line": 4303,
+     "msg": "Unmanaged memory load: [v2420 @ rdx_v156 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 4305,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 4315,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 4325,
+     "msg": "Unmanaged memory load: [v2448 @ rdx_v154 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 4327,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 4337,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 4386,
+     "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+C4]"
+    },
+    {
+     "line": 4388,
+     "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+C8]"
+    },
+    {
+     "line": 4391,
+     "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+C4]"
+    },
+    {
+     "line": 4393,
+     "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+C8]"
+    },
+    {
+     "line": 4405,
+     "msg": "Unmanaged memory load: [v2499 @ r8_v68 (Il2CppClass<UnityEngine.Object>)+2D0]"
+    },
+    {
+     "line": 4407,
+     "msg": "Indirect call: [v2499 @ r8_v68 (Il2CppClass<UnityEngine.Object>)+2C8] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 4463,
+     "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+B4]"
+    },
+    {
+     "line": 4465,
+     "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+B8]"
+    },
+    {
+     "line": 4468,
+     "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+B4]"
+    },
+    {
+     "line": 4470,
+     "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+B8]"
+    },
+    {
+     "line": 4513,
+     "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+C4]"
+    },
+    {
+     "line": 4515,
+     "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+C8]"
+    },
+    {
+     "line": 4617,
+     "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\");"
+    },
+    {
+     "line": 4661,
+     "msg": "Unmanaged memory load: [v1963 @ rcx_v9 (UnityEngine.Transform)+18]"
+    },
+    {
+     "line": 4668,
+     "msg": "Unmanaged memory load: [v1963 @ rcx_v9 (UnityEngine.Transform)+20+v1787 @ rsi_v17 (UnityEngine.UI.CanvasScaler)*8]"
+    },
+    {
+     "line": 4673,
+     "msg": "Unmanaged memory load: [v1963 @ rcx_v9 (UnityEngine.Transform)+20+v1787 @ rsi_v17 (UnityEngine.UI.CanvasScaler)*8]"
+    },
+    {
+     "line": 4679,
+     "msg": "Unmanaged memory load: [v1963 @ rcx_v9 (UnityEngine.Transform)+20+v1787 @ rsi_v17 (UnityEngine.UI.CanvasScaler)*8]"
+    },
+    {
+     "line": 4681,
+     "msg": "Unmanaged memory load: [v1963 @ rcx_v9 (UnityEngine.Transform)+20+v1787 @ rsi_v17 (UnityEngine.UI.CanvasScaler)*8]"
+    },
+    {
+     "line": 4683,
+     "msg": "Unmanaged memory load: [v1963 @ rcx_v9 (UnityEngine.Transform)+20+v1787 @ rsi_v17 (UnityEngine.UI.CanvasScaler)*8]"
+    },
+    {
+     "line": 4701,
+     "msg": "Method not found @18032B9E0"
+    },
+    {
+     "line": 4716,
+     "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\");"
+    },
+    {
+     "line": 4717,
+     "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\");"
+    },
+    {
+     "line": 4797,
+     "msg": "Unmanaged memory load: [v384 @ rdx_v55+40]"
+    },
+    {
+     "line": 4799,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 4806,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 4815,
+     "msg": "Unmanaged memory load: [v571 @ rdx_v53+40]"
+    },
+    {
+     "line": 4817,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 4824,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 4833,
+     "msg": "Unmanaged memory load: [v643 @ rdx_v51+40]"
+    },
+    {
+     "line": 4835,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 4842,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 4851,
+     "msg": "Unmanaged memory load: [v715 @ rdx_v49+40]"
+    },
+    {
+     "line": 4853,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 4860,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 4869,
+     "msg": "Unmanaged memory load: [v787 @ rdx_v47+40]"
+    },
+    {
+     "line": 4871,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 4878,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 4919,
+     "msg": "Unmanaged memory load: [v871 @ r8_v11+5F0]"
+    },
+    {
+     "line": 4921,
+     "msg": "Indirect call: [v871 @ r8_v11+5E8] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 4932,
+     "msg": "Unmanaged memory load: [v904 @ r8_v13 (Il2CppClass<UnityEngine.UI.Text>)+5F0]"
+    },
+    {
+     "line": 4954,
+     "msg": "Unmanaged memory load: [v925 @ r8_v16 (Il2CppClass<UnityEngine.UI.Text>)+5F0]"
+    },
+    {
+     "line": 4976,
+     "msg": "Unmanaged memory load: [v946 @ r8_v19 (Il2CppClass<UnityEngine.UI.Text>)+5F0]"
+    },
+    {
+     "line": 5000,
+     "msg": "Unmanaged memory load: [v1009 @ r8_v22 (Il2CppClass<UnityEngine.UI.Text>)+5F0]"
+    },
+    {
+     "line": 5021,
+     "msg": "Indirect call: [v1052 @ r8_v24+2A8] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 5128,
+     "msg": "Unmanaged memory load: [v91 @ rax_v12 (UnityEngine.Vector2[])+20+v206 @ rdx_v7*8]"
+    },
+    {
+     "line": 5130,
+     "msg": "Unmanaged memory load: [v91 @ rax_v12 (UnityEngine.Vector2[])+24+v206 @ rdx_v7*8]"
+    },
+    {
+     "line": 5134,
+     "msg": "Unmanaged memory load: [v91 @ rax_v12 (UnityEngine.Vector2[])+20+v206 @ rdx_v7*8]"
+    },
+    {
+     "line": 5238,
+     "msg": "Unmanaged memory load: [v191 @ rcx_v6 (Il2CppClass<UnityEngine.Vector2>)+B8]"
+    },
+    {
+     "line": 5241,
+     "msg": "Unmanaged memory load: [v192 @ rax_v6 (Il2CppStaticFields<UnityEngine.Vector2>)+C]"
+    },
+    {
+     "line": 5260,
+     "msg": "Unmanaged memory load: [v349 @ rcx_v26 (Il2CppClass<UnityEngine.Vector2>)+B8]"
+    },
+    {
+     "line": 5266,
+     "msg": "Unmanaged memory load: [v347 @ rax_v31 (Il2CppStaticFields<UnityEngine.Vector2>)+4]"
+    },
+    {
+     "line": 5370,
+     "msg": "Method not found @18101C140"
+    },
+    {
+     "line": 5402,
+     "msg": "Method not found @18101C140"
+    },
+    {
+     "line": 5418,
+     "msg": "Indirect call: [v869 @ r8_v14 (Il2CppClass<UnityEngine.Behaviour>)+298] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 5419,
+     "msg": "Unmanaged memory load: [v852 @ rax_v41+C]"
+    },
+    {
+     "line": 5485,
+     "msg": "Unmanaged memory load: [ @ r9 (<>c__DisplayClass126_0&)+10]"
+    },
+    {
+     "line": 5496,
+     "msg": "Unmanaged memory load: [ @ r9 (<>c__DisplayClass126_0&)+18]"
+    },
+    {
+     "line": 5561,
+     "msg": "Unmanaged memory load: [v156 @ r8_v2 (Il2CppClass<UnityEngine.UI.Text>)+130]"
+    },
+    {
+     "line": 5563,
+     "msg": "Unmanaged memory load: [v119 @ r9_v1 (Il2CppClass<UnityEngine.UI.Graphic>)+130]"
+    },
+    {
+     "line": 5565,
+     "msg": "Unmanaged memory load: [v156 @ r8_v2 (Il2CppClass<UnityEngine.UI.Text>)+130]"
+    },
+    {
+     "line": 5568,
+     "msg": "Unmanaged memory load: [v119 @ r9_v1 (Il2CppClass<UnityEngine.UI.Graphic>)+C8]"
+    },
+    {
+     "line": 5570,
+     "msg": "Unmanaged memory load: [v172 @ rcx_v8+FFFFFFF8+v158 @ rcx_v5*8]"
+    },
+    {
+     "line": 5573,
+     "msg": "Indirect call: [v119 @ r9_v1 (Il2CppClass<UnityEngine.UI.Graphic>)+5D8] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 5578,
+     "msg": "Indirect call: [v252 @ rdx_v10 (Il2CppClass<UnityEngine.UI.Graphic>)+628] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 5584,
+     "msg": "Indirect call: [v282 @ rdx_v12 (Il2CppClass<UnityEngine.UI.Graphic>)+658] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 5588,
+     "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Not implemented instruction: \\\"imul r8d\\\"\");"
+    },
+    {
+     "line": 5589,
+     "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Not implemented instruction: \\\"imul r8d\\\"\");"
+    },
+    {
+     "line": 5595,
+     "msg": "Method not found @1811B2C80"
+    },
+    {
+     "line": 5623,
+     "msg": "Method not found @1803B1560"
+    },
+    {
+     "line": 5701,
+     "msg": "Unmanaged memory load: [v155 @ rdx_v22 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 5703,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 5710,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 5722,
+     "msg": "Unmanaged memory load: [v318 @ rdx_v20 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 5724,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 5731,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 5812,
+     "msg": "Unmanaged memory load: [v159 @ rdx_v31 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 5814,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 5821,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 5833,
+     "msg": "Unmanaged memory load: [v337 @ rdx_v29 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 5835,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 5842,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 5910,
+     "msg": "Unmanaged memory load: [181F45A80]"
+    }
+   ],
+   "hypothesis_labels": 0,
+   "forbidden": {
+    "ILSpy could not decompile": 0,
+    "Error decompiling": 0,
+    "NotImplementedException": 0
+   }
+  },
+  "raw388": {
+   "lines": 5939,
+   "bytes": 166704,
+   "sha256": "5ced5b85ef9dc9d2f44d6340bf18ed338f68c839a78cdf9336719e3a6be0a22c",
+   "il_comment": 361,
+   "note_decompiler_issue": 194,
+   "method_not_found": 84,
+   "markers_total": 639,
+   "nd_sites": [
+    {
+     "line": 49,
+     "msg": "Unmanaged memory load: [1829A72C2]"
+    },
+    {
+     "line": 65,
+     "msg": "Unmanaged memory load: [1829A72C3]"
+    },
+    {
+     "line": 133,
+     "msg": "Method not found @18032B9E0"
+    },
+    {
+     "line": 740,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 742,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 847,
+     "msg": "Indirect call: v220.invoke_impl (System.IntPtr) (should have been resolved before IL gen)"
+    },
+    {
+     "line": 891,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 893,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 967,
+     "msg": "Indirect call: v97.invoke_impl (System.IntPtr) (should have been resolved before IL gen)"
+    },
+    {
+     "line": 985,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 987,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1056,
+     "msg": "Unmanaged memory load: [1829A72D9]"
+    },
+    {
+     "line": 1082,
+     "msg": "Indirect call: v147.invoke_impl (System.IntPtr) (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1107,
+     "msg": "Indirect call: v59.invoke_impl (System.IntPtr) (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1121,
+     "msg": "Indirect call: [v537 @ rcx_v29 (System.Func`1<System.Int32>)+18] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1147,
+     "msg": "Indirect call: [v152 @ rcx_v7 (System.Func`1<System.Boolean>)+18] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1175,
+     "msg": "Indirect call: [v154 @ rcx_v13 (System.Func`1<System.Boolean>)+18] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1189,
+     "msg": "Indirect call: [v561 @ rcx_v19 (System.Func`1<System.Int32>)+18] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1224,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1226,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1395,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1397,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1468,
+     "msg": "Method not found @1803EDD20"
+    },
+    {
+     "line": 1532,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1534,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1598,
+     "msg": "Unmanaged memory load: [v62 @ rdx_v1+59235C+v31 @ rax_v2 (System.Int32)*4]"
+    },
+    {
+     "line": 1600,
+     "msg": "Indirect jump: v64 @ rcx_v3 (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1614,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1616,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1738,
+     "msg": "Indirect call: [v140 @ rcx_v38 (Il2CppClass<System.Object[]>)+18] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1792,
+     "msg": "Unmanaged memory load: [v507 @ rdx_v35 (Il2CppClass<System.Object[]>)+40]"
+    },
+    {
+     "line": 1794,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 1800,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 1808,
+     "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\");"
+    },
+    {
+     "line": 1813,
+     "msg": "Unmanaged memory load: [v702 @ rdx_v33 (Il2CppClass<System.Object[]>)+40]"
+    },
+    {
+     "line": 1815,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 1821,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 1830,
+     "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\");"
+    },
+    {
+     "line": 1835,
+     "msg": "Unmanaged memory load: [v794 @ rdx_v31 (Il2CppClass<System.Object[]>)+40]"
+    },
+    {
+     "line": 1837,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 1843,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 1853,
+     "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\");"
+    },
+    {
+     "line": 1860,
+     "msg": "Unmanaged memory load: [v854 @ rdx_v29 (Il2CppClass<System.Object[]>)+40]"
+    },
+    {
+     "line": 1862,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 1870,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 1900,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1902,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1960,
+     "msg": "Unmanaged memory load: [v50 @ rdx_v1+59415C+v31 @ rax_v2 (System.Int32)*4]"
+    },
+    {
+     "line": 1962,
+     "msg": "Indirect jump: v52 @ rcx_v3 (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1976,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1978,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 2036,
+     "msg": "Unmanaged memory load: [v53 @ rcx_v2+595AC0+v31 @ rax_v2 (System.Int32)*4]"
+    },
+    {
+     "line": 2038,
+     "msg": "Indirect jump: v56 @ rdx_v2 (should have been resolved before IL gen)"
+    },
+    {
+     "line": 2052,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 2054,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 2407,
+     "msg": "Method not found @1807F5DA0"
+    },
+    {
+     "line": 2439,
+     "msg": "Unmanaged memory load: [1829A72C2]"
+    },
+    {
+     "line": 2459,
+     "msg": "Method not found @1807F5DA0"
+    },
+    {
+     "line": 2504,
+     "msg": "Unmanaged memory load: [1829A72C3]"
+    },
+    {
+     "line": 2627,
+     "msg": "Unmanaged memory load: [v225 @ rbx_v26 (UnityEngine.Object)+20]"
+    },
+    {
+     "line": 2733,
+     "msg": "Method not found @180512670"
+    },
+    {
+     "line": 2734,
+     "msg": "Unmanaged memory load: [v396 @ rax_v40+54]"
+    },
+    {
+     "line": 2743,
+     "msg": "Method not found @180512670"
+    },
+    {
+     "line": 2744,
+     "msg": "Unmanaged memory load: [v397 @ rax_v36+1C]"
+    },
+    {
+     "line": 2781,
+     "msg": "Method not found @180502750"
+    },
+    {
+     "line": 2836,
+     "msg": "Unmanaged memory load: [v87 @ rbx_v5 (UnityEngine.Object)+20]"
+    },
+    {
+     "line": 2839,
+     "msg": "Method not found @180502790"
+    },
+    {
+     "line": 2845,
+     "msg": "Method not found @180502790"
+    },
+    {
+     "line": 2851,
+     "msg": "Unmanaged memory load: [v111 @ rax_v47+20]"
+    },
+    {
+     "line": 2854,
+     "msg": "Method not found @180502790"
+    },
+    {
+     "line": 2860,
+     "msg": "Unmanaged memory load: [v112 @ rax_v48+D9]"
+    },
+    {
+     "line": 2874,
+     "msg": "Method not found @180502850"
+    },
+    {
+     "line": 2881,
+     "msg": "Method not found @180502850"
+    },
+    {
+     "line": 2894,
+     "msg": "Method not found @1805027D0"
+    },
+    {
+     "line": 2898,
+     "msg": "Method not found @1805027D0"
+    },
+    {
+     "line": 2904,
+     "msg": "Unmanaged memory load: [v114 @ rax_v42+B0]"
+    },
+    {
+     "line": 2910,
+     "msg": "Method not found @180502690"
+    },
+    {
+     "line": 2914,
+     "msg": "Method not found @180502690"
+    },
+    {
+     "line": 2920,
+     "msg": "Unmanaged memory load: [v115 @ rax_v40+160]"
+    },
+    {
+     "line": 3005,
+     "msg": "Indirect jump: v79 @ rax_v6 (System.IntPtr) (should have been resolved before IL gen)"
+    },
+    {
+     "line": 3094,
+     "msg": "Method not found @18032B9E0"
+    },
+    {
+     "line": 3540,
+     "msg": "Method not found @18032B9E0"
+    },
+    {
+     "line": 3550,
+     "msg": "Unmanaged memory load: [v44 @ rcx_v3 (Il2CppClass<MassageTutorial+<>c>)+B8]"
+    },
+    {
+     "line": 3575,
+     "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Invalid instruction: 90 Invalid \\\"Jump target not found in method: 0x180589560\\\"\");"
+    },
+    {
+     "line": 3640,
+     "msg": "Indirect call: [match @ rcx (System.Func`2<System.String, System.Boolean>)+18] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 3881,
+     "msg": "Unmanaged memory load: [v1242 @ rdx_v173 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 3883,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 3890,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 3900,
+     "msg": "Unmanaged memory load: [v1504 @ rdx_v171 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 3902,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 3909,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 3919,
+     "msg": "Unmanaged memory load: [v1592 @ rdx_v169 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 3921,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 3928,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 3938,
+     "msg": "Unmanaged memory load: [v1677 @ rdx_v167 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 3940,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 3947,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 3957,
+     "msg": "Unmanaged memory load: [v1835 @ rdx_v165 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 3959,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 3966,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 4053,
+     "msg": "Unmanaged memory load: [v452 @ rbx_v24 (UnityEngine.UI.CanvasScaler)+30]"
+    },
+    {
+     "line": 4069,
+     "msg": "Method not found @18032B9E0"
+    },
+    {
+     "line": 4089,
+     "msg": "Unmanaged memory load: [v630 @ rcx_v86 (Il2CppClass<UnityEngine.Vector2>)+B8]"
+    },
+    {
+     "line": 4091,
+     "msg": "Unmanaged memory load: [v519 @ rdx_v70 (Il2CppStaticFields<UnityEngine.Vector2>)+4]"
+    },
+    {
+     "line": 4104,
+     "msg": "Unmanaged memory load: [v2306 @ rax_v100 (Il2CppClass<UnityEngine.Vector2>)+B8]"
+    },
+    {
+     "line": 4106,
+     "msg": "Unmanaged memory load: [v2307 @ rcx_v91 (Il2CppStaticFields<UnityEngine.Vector2>)+4]"
+    },
+    {
+     "line": 4303,
+     "msg": "Unmanaged memory load: [v2420 @ rdx_v156 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 4305,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 4315,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 4325,
+     "msg": "Unmanaged memory load: [v2448 @ rdx_v154 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 4327,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 4337,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 4386,
+     "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+C4]"
+    },
+    {
+     "line": 4388,
+     "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+C8]"
+    },
+    {
+     "line": 4391,
+     "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+C4]"
+    },
+    {
+     "line": 4393,
+     "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+C8]"
+    },
+    {
+     "line": 4405,
+     "msg": "Unmanaged memory load: [v2499 @ r8_v68 (Il2CppClass<UnityEngine.Object>)+2D0]"
+    },
+    {
+     "line": 4407,
+     "msg": "Indirect call: [v2499 @ r8_v68 (Il2CppClass<UnityEngine.Object>)+2C8] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 4463,
+     "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+B4]"
+    },
+    {
+     "line": 4465,
+     "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+B8]"
+    },
+    {
+     "line": 4468,
+     "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+B4]"
+    },
+    {
+     "line": 4470,
+     "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+B8]"
+    },
+    {
+     "line": 4513,
+     "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+C4]"
+    },
+    {
+     "line": 4515,
+     "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+C8]"
+    },
+    {
+     "line": 4617,
+     "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\");"
+    },
+    {
+     "line": 4661,
+     "msg": "Unmanaged memory load: [v1963 @ rcx_v9 (UnityEngine.Transform)+18]"
+    },
+    {
+     "line": 4668,
+     "msg": "Unmanaged memory load: [v1963 @ rcx_v9 (UnityEngine.Transform)+20+v1787 @ rsi_v17 (UnityEngine.UI.CanvasScaler)*8]"
+    },
+    {
+     "line": 4673,
+     "msg": "Unmanaged memory load: [v1963 @ rcx_v9 (UnityEngine.Transform)+20+v1787 @ rsi_v17 (UnityEngine.UI.CanvasScaler)*8]"
+    },
+    {
+     "line": 4679,
+     "msg": "Unmanaged memory load: [v1963 @ rcx_v9 (UnityEngine.Transform)+20+v1787 @ rsi_v17 (UnityEngine.UI.CanvasScaler)*8]"
+    },
+    {
+     "line": 4681,
+     "msg": "Unmanaged memory load: [v1963 @ rcx_v9 (UnityEngine.Transform)+20+v1787 @ rsi_v17 (UnityEngine.UI.CanvasScaler)*8]"
+    },
+    {
+     "line": 4683,
+     "msg": "Unmanaged memory load: [v1963 @ rcx_v9 (UnityEngine.Transform)+20+v1787 @ rsi_v17 (UnityEngine.UI.CanvasScaler)*8]"
+    },
+    {
+     "line": 4701,
+     "msg": "Method not found @18032B9E0"
+    },
+    {
+     "line": 4716,
+     "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\");"
+    },
+    {
+     "line": 4717,
+     "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\");"
+    },
+    {
+     "line": 4797,
+     "msg": "Unmanaged memory load: [v384 @ rdx_v55+40]"
+    },
+    {
+     "line": 4799,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 4806,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 4815,
+     "msg": "Unmanaged memory load: [v571 @ rdx_v53+40]"
+    },
+    {
+     "line": 4817,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 4824,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 4833,
+     "msg": "Unmanaged memory load: [v643 @ rdx_v51+40]"
+    },
+    {
+     "line": 4835,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 4842,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 4851,
+     "msg": "Unmanaged memory load: [v715 @ rdx_v49+40]"
+    },
+    {
+     "line": 4853,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 4860,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 4869,
+     "msg": "Unmanaged memory load: [v787 @ rdx_v47+40]"
+    },
+    {
+     "line": 4871,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 4878,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 4919,
+     "msg": "Unmanaged memory load: [v871 @ r8_v11+5F0]"
+    },
+    {
+     "line": 4921,
+     "msg": "Indirect call: [v871 @ r8_v11+5E8] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 4932,
+     "msg": "Unmanaged memory load: [v904 @ r8_v13 (Il2CppClass<UnityEngine.UI.Text>)+5F0]"
+    },
+    {
+     "line": 4954,
+     "msg": "Unmanaged memory load: [v925 @ r8_v16 (Il2CppClass<UnityEngine.UI.Text>)+5F0]"
+    },
+    {
+     "line": 4976,
+     "msg": "Unmanaged memory load: [v946 @ r8_v19 (Il2CppClass<UnityEngine.UI.Text>)+5F0]"
+    },
+    {
+     "line": 5000,
+     "msg": "Unmanaged memory load: [v1009 @ r8_v22 (Il2CppClass<UnityEngine.UI.Text>)+5F0]"
+    },
+    {
+     "line": 5021,
+     "msg": "Indirect call: [v1052 @ r8_v24+2A8] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 5128,
+     "msg": "Unmanaged memory load: [v91 @ rax_v12 (UnityEngine.Vector2[])+20+v206 @ rdx_v7*8]"
+    },
+    {
+     "line": 5130,
+     "msg": "Unmanaged memory load: [v91 @ rax_v12 (UnityEngine.Vector2[])+24+v206 @ rdx_v7*8]"
+    },
+    {
+     "line": 5134,
+     "msg": "Unmanaged memory load: [v91 @ rax_v12 (UnityEngine.Vector2[])+20+v206 @ rdx_v7*8]"
+    },
+    {
+     "line": 5238,
+     "msg": "Unmanaged memory load: [v191 @ rcx_v6 (Il2CppClass<UnityEngine.Vector2>)+B8]"
+    },
+    {
+     "line": 5241,
+     "msg": "Unmanaged memory load: [v192 @ rax_v6 (Il2CppStaticFields<UnityEngine.Vector2>)+C]"
+    },
+    {
+     "line": 5260,
+     "msg": "Unmanaged memory load: [v349 @ rcx_v26 (Il2CppClass<UnityEngine.Vector2>)+B8]"
+    },
+    {
+     "line": 5266,
+     "msg": "Unmanaged memory load: [v347 @ rax_v31 (Il2CppStaticFields<UnityEngine.Vector2>)+4]"
+    },
+    {
+     "line": 5370,
+     "msg": "Method not found @18101C140"
+    },
+    {
+     "line": 5402,
+     "msg": "Method not found @18101C140"
+    },
+    {
+     "line": 5418,
+     "msg": "Indirect call: [v869 @ r8_v14 (Il2CppClass<UnityEngine.Behaviour>)+298] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 5419,
+     "msg": "Unmanaged memory load: [v852 @ rax_v41+C]"
+    },
+    {
+     "line": 5485,
+     "msg": "Unmanaged memory load: [ @ r9 (<>c__DisplayClass126_0&)+10]"
+    },
+    {
+     "line": 5496,
+     "msg": "Unmanaged memory load: [ @ r9 (<>c__DisplayClass126_0&)+18]"
+    },
+    {
+     "line": 5561,
+     "msg": "Unmanaged memory load: [v156 @ r8_v2 (Il2CppClass<UnityEngine.UI.Text>)+130]"
+    },
+    {
+     "line": 5563,
+     "msg": "Unmanaged memory load: [v119 @ r9_v1 (Il2CppClass<UnityEngine.UI.Graphic>)+130]"
+    },
+    {
+     "line": 5565,
+     "msg": "Unmanaged memory load: [v156 @ r8_v2 (Il2CppClass<UnityEngine.UI.Text>)+130]"
+    },
+    {
+     "line": 5568,
+     "msg": "Unmanaged memory load: [v119 @ r9_v1 (Il2CppClass<UnityEngine.UI.Graphic>)+C8]"
+    },
+    {
+     "line": 5570,
+     "msg": "Unmanaged memory load: [v172 @ rcx_v8+FFFFFFF8+v158 @ rcx_v5*8]"
+    },
+    {
+     "line": 5573,
+     "msg": "Indirect call: [v119 @ r9_v1 (Il2CppClass<UnityEngine.UI.Graphic>)+5D8] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 5578,
+     "msg": "Indirect call: [v252 @ rdx_v10 (Il2CppClass<UnityEngine.UI.Graphic>)+628] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 5584,
+     "msg": "Indirect call: [v282 @ rdx_v12 (Il2CppClass<UnityEngine.UI.Graphic>)+658] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 5588,
+     "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Not implemented instruction: \\\"imul r8d\\\"\");"
+    },
+    {
+     "line": 5589,
+     "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Not implemented instruction: \\\"imul r8d\\\"\");"
+    },
+    {
+     "line": 5595,
+     "msg": "Method not found @1811B2C80"
+    },
+    {
+     "line": 5623,
+     "msg": "Method not found @1803B1560"
+    },
+    {
+     "line": 5701,
+     "msg": "Unmanaged memory load: [v155 @ rdx_v22 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 5703,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 5710,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 5722,
+     "msg": "Unmanaged memory load: [v318 @ rdx_v20 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 5724,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 5731,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 5812,
+     "msg": "Unmanaged memory load: [v159 @ rdx_v31 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 5814,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 5821,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 5833,
+     "msg": "Unmanaged memory load: [v337 @ rdx_v29 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 5835,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 5842,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 5910,
+     "msg": "Unmanaged memory load: [181F45A80]"
+    }
+   ],
+   "hypothesis_labels": 0,
+   "forbidden": {
+    "ILSpy could not decompile": 0,
+    "Error decompiling": 0,
+    "NotImplementedException": 0
+   }
+  },
+  "ilspy_all": {
+   "lines": 6221,
+   "bytes": 192005,
+   "sha256": "177df2d834ef5cf5b9387847a22a8498a158632fdab8e2337f72089f0b9d7256",
+   "il_comment": 615,
+   "note_decompiler_issue": 194,
+   "method_not_found": 84,
+   "markers_total": 893,
+   "nd_sites": [
+    {
+     "line": 49,
+     "msg": "Unmanaged memory load: [1829A72C2]"
+    },
+    {
+     "line": 65,
+     "msg": "Unmanaged memory load: [1829A72C3]"
+    },
+    {
+     "line": 134,
+     "msg": "Method not found @18032B9E0"
+    },
+    {
+     "line": 747,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 749,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 856,
+     "msg": "Indirect call: v220.invoke_impl (System.IntPtr) (should have been resolved before IL gen)"
+    },
+    {
+     "line": 900,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 902,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 976,
+     "msg": "Indirect call: v97.invoke_impl (System.IntPtr) (should have been resolved before IL gen)"
+    },
+    {
+     "line": 994,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 996,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1070,
+     "msg": "Unmanaged memory load: [1829A72D9]"
+    },
+    {
+     "line": 1096,
+     "msg": "Indirect call: v147.invoke_impl (System.IntPtr) (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1121,
+     "msg": "Indirect call: v59.invoke_impl (System.IntPtr) (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1135,
+     "msg": "Indirect call: [v537 @ rcx_v29 (System.Func`1<System.Int32>)+18] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1161,
+     "msg": "Indirect call: [v152 @ rcx_v7 (System.Func`1<System.Boolean>)+18] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1189,
+     "msg": "Indirect call: [v154 @ rcx_v13 (System.Func`1<System.Boolean>)+18] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1203,
+     "msg": "Indirect call: [v561 @ rcx_v19 (System.Func`1<System.Int32>)+18] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1238,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1240,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1409,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1411,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1482,
+     "msg": "Method not found @1803EDD20"
+    },
+    {
+     "line": 1546,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1548,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1612,
+     "msg": "Unmanaged memory load: [v62 @ rdx_v1+59235C+v31 @ rax_v2 (System.Int32)*4]"
+    },
+    {
+     "line": 1614,
+     "msg": "Indirect jump: v64 @ rcx_v3 (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1628,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1630,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1754,
+     "msg": "Indirect call: [v140 @ rcx_v38 (Il2CppClass<System.Object[]>)+18] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1808,
+     "msg": "Unmanaged memory load: [v507 @ rdx_v35 (Il2CppClass<System.Object[]>)+40]"
+    },
+    {
+     "line": 1810,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 1816,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 1824,
+     "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\");"
+    },
+    {
+     "line": 1829,
+     "msg": "Unmanaged memory load: [v702 @ rdx_v33 (Il2CppClass<System.Object[]>)+40]"
+    },
+    {
+     "line": 1831,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 1837,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 1846,
+     "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\");"
+    },
+    {
+     "line": 1851,
+     "msg": "Unmanaged memory load: [v794 @ rdx_v31 (Il2CppClass<System.Object[]>)+40]"
+    },
+    {
+     "line": 1853,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 1859,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 1869,
+     "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\");"
+    },
+    {
+     "line": 1876,
+     "msg": "Unmanaged memory load: [v854 @ rdx_v29 (Il2CppClass<System.Object[]>)+40]"
+    },
+    {
+     "line": 1878,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 1886,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 1916,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1918,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1976,
+     "msg": "Unmanaged memory load: [v50 @ rdx_v1+59415C+v31 @ rax_v2 (System.Int32)*4]"
+    },
+    {
+     "line": 1978,
+     "msg": "Indirect jump: v52 @ rcx_v3 (should have been resolved before IL gen)"
+    },
+    {
+     "line": 1992,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 1994,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 2052,
+     "msg": "Unmanaged memory load: [v53 @ rcx_v2+595AC0+v31 @ rax_v2 (System.Int32)*4]"
+    },
+    {
+     "line": 2054,
+     "msg": "Indirect jump: v56 @ rdx_v2 (should have been resolved before IL gen)"
+    },
+    {
+     "line": 2068,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 2070,
+     "msg": "Method not found @18032C750"
+    },
+    {
+     "line": 2438,
+     "msg": "Method not found @1807F5DA0"
+    },
+    {
+     "line": 2470,
+     "msg": "Unmanaged memory load: [1829A72C2]"
+    },
+    {
+     "line": 2490,
+     "msg": "Method not found @1807F5DA0"
+    },
+    {
+     "line": 2535,
+     "msg": "Unmanaged memory load: [1829A72C3]"
+    },
+    {
+     "line": 2658,
+     "msg": "Unmanaged memory load: [v225 @ rbx_v26 (UnityEngine.Object)+20]"
+    },
+    {
+     "line": 2764,
+     "msg": "Method not found @180512670"
+    },
+    {
+     "line": 2765,
+     "msg": "Unmanaged memory load: [v396 @ rax_v40+54]"
+    },
+    {
+     "line": 2774,
+     "msg": "Method not found @180512670"
+    },
+    {
+     "line": 2775,
+     "msg": "Unmanaged memory load: [v397 @ rax_v36+1C]"
+    },
+    {
+     "line": 2812,
+     "msg": "Method not found @180502750"
+    },
+    {
+     "line": 2867,
+     "msg": "Unmanaged memory load: [v87 @ rbx_v5 (UnityEngine.Object)+20]"
+    },
+    {
+     "line": 2870,
+     "msg": "Method not found @180502790"
+    },
+    {
+     "line": 2876,
+     "msg": "Method not found @180502790"
+    },
+    {
+     "line": 2882,
+     "msg": "Unmanaged memory load: [v111 @ rax_v47+20]"
+    },
+    {
+     "line": 2885,
+     "msg": "Method not found @180502790"
+    },
+    {
+     "line": 2891,
+     "msg": "Unmanaged memory load: [v112 @ rax_v48+D9]"
+    },
+    {
+     "line": 2905,
+     "msg": "Method not found @180502850"
+    },
+    {
+     "line": 2912,
+     "msg": "Method not found @180502850"
+    },
+    {
+     "line": 2925,
+     "msg": "Method not found @1805027D0"
+    },
+    {
+     "line": 2929,
+     "msg": "Method not found @1805027D0"
+    },
+    {
+     "line": 2935,
+     "msg": "Unmanaged memory load: [v114 @ rax_v42+B0]"
+    },
+    {
+     "line": 2941,
+     "msg": "Method not found @180502690"
+    },
+    {
+     "line": 2945,
+     "msg": "Method not found @180502690"
+    },
+    {
+     "line": 2951,
+     "msg": "Unmanaged memory load: [v115 @ rax_v40+160]"
+    },
+    {
+     "line": 3036,
+     "msg": "Indirect jump: v79 @ rax_v6 (System.IntPtr) (should have been resolved before IL gen)"
+    },
+    {
+     "line": 3125,
+     "msg": "Method not found @18032B9E0"
+    },
+    {
+     "line": 3571,
+     "msg": "Method not found @18032B9E0"
+    },
+    {
+     "line": 3581,
+     "msg": "Unmanaged memory load: [v44 @ rcx_v3 (Il2CppClass<MassageTutorial+<>c>)+B8]"
+    },
+    {
+     "line": 3606,
+     "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Invalid instruction: 90 Invalid \\\"Jump target not found in method: 0x180589560\\\"\");"
+    },
+    {
+     "line": 3671,
+     "msg": "Indirect call: [match @ rcx (System.Func`2<System.String, System.Boolean>)+18] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 3996,
+     "msg": "Unmanaged memory load: [v1242 @ rdx_v173 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 3998,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 4005,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 4015,
+     "msg": "Unmanaged memory load: [v1504 @ rdx_v171 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 4017,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 4024,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 4034,
+     "msg": "Unmanaged memory load: [v1592 @ rdx_v169 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 4036,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 4043,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 4053,
+     "msg": "Unmanaged memory load: [v1677 @ rdx_v167 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 4055,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 4062,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 4072,
+     "msg": "Unmanaged memory load: [v1835 @ rdx_v165 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 4074,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 4081,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 4168,
+     "msg": "Unmanaged memory load: [v452 @ rbx_v24 (UnityEngine.UI.CanvasScaler)+30]"
+    },
+    {
+     "line": 4184,
+     "msg": "Method not found @18032B9E0"
+    },
+    {
+     "line": 4204,
+     "msg": "Unmanaged memory load: [v630 @ rcx_v86 (Il2CppClass<UnityEngine.Vector2>)+B8]"
+    },
+    {
+     "line": 4206,
+     "msg": "Unmanaged memory load: [v519 @ rdx_v70 (Il2CppStaticFields<UnityEngine.Vector2>)+4]"
+    },
+    {
+     "line": 4219,
+     "msg": "Unmanaged memory load: [v2306 @ rax_v100 (Il2CppClass<UnityEngine.Vector2>)+B8]"
+    },
+    {
+     "line": 4221,
+     "msg": "Unmanaged memory load: [v2307 @ rcx_v91 (Il2CppStaticFields<UnityEngine.Vector2>)+4]"
+    },
+    {
+     "line": 4418,
+     "msg": "Unmanaged memory load: [v2420 @ rdx_v156 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 4420,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 4430,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 4440,
+     "msg": "Unmanaged memory load: [v2448 @ rdx_v154 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 4442,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 4452,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 4501,
+     "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+C4]"
+    },
+    {
+     "line": 4503,
+     "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+C8]"
+    },
+    {
+     "line": 4506,
+     "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+C4]"
+    },
+    {
+     "line": 4508,
+     "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+C8]"
+    },
+    {
+     "line": 4520,
+     "msg": "Unmanaged memory load: [v2499 @ r8_v68 (Il2CppClass<UnityEngine.Object>)+2D0]"
+    },
+    {
+     "line": 4522,
+     "msg": "Indirect call: [v2499 @ r8_v68 (Il2CppClass<UnityEngine.Object>)+2C8] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 4578,
+     "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+B4]"
+    },
+    {
+     "line": 4580,
+     "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+B8]"
+    },
+    {
+     "line": 4583,
+     "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+B4]"
+    },
+    {
+     "line": 4585,
+     "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+B8]"
+    },
+    {
+     "line": 4628,
+     "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+C4]"
+    },
+    {
+     "line": 4630,
+     "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+C8]"
+    },
+    {
+     "line": 4732,
+     "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\");"
+    },
+    {
+     "line": 4776,
+     "msg": "Unmanaged memory load: [v1963 @ rcx_v9 (UnityEngine.Transform)+18]"
+    },
+    {
+     "line": 4783,
+     "msg": "Unmanaged memory load: [v1963 @ rcx_v9 (UnityEngine.Transform)+20+v1787 @ rsi_v17 (UnityEngine.UI.CanvasScaler)*8]"
+    },
+    {
+     "line": 4788,
+     "msg": "Unmanaged memory load: [v1963 @ rcx_v9 (UnityEngine.Transform)+20+v1787 @ rsi_v17 (UnityEngine.UI.CanvasScaler)*8]"
+    },
+    {
+     "line": 4794,
+     "msg": "Unmanaged memory load: [v1963 @ rcx_v9 (UnityEngine.Transform)+20+v1787 @ rsi_v17 (UnityEngine.UI.CanvasScaler)*8]"
+    },
+    {
+     "line": 4796,
+     "msg": "Unmanaged memory load: [v1963 @ rcx_v9 (UnityEngine.Transform)+20+v1787 @ rsi_v17 (UnityEngine.UI.CanvasScaler)*8]"
+    },
+    {
+     "line": 4798,
+     "msg": "Unmanaged memory load: [v1963 @ rcx_v9 (UnityEngine.Transform)+20+v1787 @ rsi_v17 (UnityEngine.UI.CanvasScaler)*8]"
+    },
+    {
+     "line": 4816,
+     "msg": "Method not found @18032B9E0"
+    },
+    {
+     "line": 4831,
+     "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\");"
+    },
+    {
+     "line": 4832,
+     "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\");"
+    },
+    {
+     "line": 4926,
+     "msg": "Unmanaged memory load: [v384 @ rdx_v55+40]"
+    },
+    {
+     "line": 4928,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 4935,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 4944,
+     "msg": "Unmanaged memory load: [v571 @ rdx_v53+40]"
+    },
+    {
+     "line": 4946,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 4953,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 4962,
+     "msg": "Unmanaged memory load: [v643 @ rdx_v51+40]"
+    },
+    {
+     "line": 4964,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 4971,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 4980,
+     "msg": "Unmanaged memory load: [v715 @ rdx_v49+40]"
+    },
+    {
+     "line": 4982,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 4989,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 4998,
+     "msg": "Unmanaged memory load: [v787 @ rdx_v47+40]"
+    },
+    {
+     "line": 5000,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 5007,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 5048,
+     "msg": "Unmanaged memory load: [v871 @ r8_v11+5F0]"
+    },
+    {
+     "line": 5050,
+     "msg": "Indirect call: [v871 @ r8_v11+5E8] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 5061,
+     "msg": "Unmanaged memory load: [v904 @ r8_v13 (Il2CppClass<UnityEngine.UI.Text>)+5F0]"
+    },
+    {
+     "line": 5083,
+     "msg": "Unmanaged memory load: [v925 @ r8_v16 (Il2CppClass<UnityEngine.UI.Text>)+5F0]"
+    },
+    {
+     "line": 5105,
+     "msg": "Unmanaged memory load: [v946 @ r8_v19 (Il2CppClass<UnityEngine.UI.Text>)+5F0]"
+    },
+    {
+     "line": 5129,
+     "msg": "Unmanaged memory load: [v1009 @ r8_v22 (Il2CppClass<UnityEngine.UI.Text>)+5F0]"
+    },
+    {
+     "line": 5150,
+     "msg": "Indirect call: [v1052 @ r8_v24+2A8] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 5293,
+     "msg": "Unmanaged memory load: [v91 @ rax_v12 (UnityEngine.Vector2[])+20+v206 @ rdx_v7*8]"
+    },
+    {
+     "line": 5295,
+     "msg": "Unmanaged memory load: [v91 @ rax_v12 (UnityEngine.Vector2[])+24+v206 @ rdx_v7*8]"
+    },
+    {
+     "line": 5299,
+     "msg": "Unmanaged memory load: [v91 @ rax_v12 (UnityEngine.Vector2[])+20+v206 @ rdx_v7*8]"
+    },
+    {
+     "line": 5449,
+     "msg": "Unmanaged memory load: [v191 @ rcx_v6 (Il2CppClass<UnityEngine.Vector2>)+B8]"
+    },
+    {
+     "line": 5452,
+     "msg": "Unmanaged memory load: [v192 @ rax_v6 (Il2CppStaticFields<UnityEngine.Vector2>)+C]"
+    },
+    {
+     "line": 5471,
+     "msg": "Unmanaged memory load: [v349 @ rcx_v26 (Il2CppClass<UnityEngine.Vector2>)+B8]"
+    },
+    {
+     "line": 5476,
+     "msg": "Unmanaged memory load: [v347 @ rax_v31 (Il2CppStaticFields<UnityEngine.Vector2>)+4]"
+    },
+    {
+     "line": 5587,
+     "msg": "Method not found @18101C140"
+    },
+    {
+     "line": 5619,
+     "msg": "Method not found @18101C140"
+    },
+    {
+     "line": 5635,
+     "msg": "Indirect call: [v869 @ r8_v14 (Il2CppClass<UnityEngine.Behaviour>)+298] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 5636,
+     "msg": "Unmanaged memory load: [v852 @ rax_v41+C]"
+    },
+    {
+     "line": 5743,
+     "msg": "Unmanaged memory load: [ @ r9 (<>c__DisplayClass126_0&)+10]"
+    },
+    {
+     "line": 5754,
+     "msg": "Unmanaged memory load: [ @ r9 (<>c__DisplayClass126_0&)+18]"
+    },
+    {
+     "line": 5824,
+     "msg": "Unmanaged memory load: [v156 @ r8_v2 (Il2CppClass<UnityEngine.UI.Text>)+130]"
+    },
+    {
+     "line": 5826,
+     "msg": "Unmanaged memory load: [v119 @ r9_v1 (Il2CppClass<UnityEngine.UI.Graphic>)+130]"
+    },
+    {
+     "line": 5828,
+     "msg": "Unmanaged memory load: [v156 @ r8_v2 (Il2CppClass<UnityEngine.UI.Text>)+130]"
+    },
+    {
+     "line": 5831,
+     "msg": "Unmanaged memory load: [v119 @ r9_v1 (Il2CppClass<UnityEngine.UI.Graphic>)+C8]"
+    },
+    {
+     "line": 5833,
+     "msg": "Unmanaged memory load: [v172 @ rcx_v8+FFFFFFF8+v158 @ rcx_v5*8]"
+    },
+    {
+     "line": 5836,
+     "msg": "Indirect call: [v119 @ r9_v1 (Il2CppClass<UnityEngine.UI.Graphic>)+5D8] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 5841,
+     "msg": "Indirect call: [v252 @ rdx_v10 (Il2CppClass<UnityEngine.UI.Graphic>)+628] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 5847,
+     "msg": "Indirect call: [v282 @ rdx_v12 (Il2CppClass<UnityEngine.UI.Graphic>)+658] (should have been resolved before IL gen)"
+    },
+    {
+     "line": 5851,
+     "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Not implemented instruction: \\\"imul r8d\\\"\");"
+    },
+    {
+     "line": 5852,
+     "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Not implemented instruction: \\\"imul r8d\\\"\");"
+    },
+    {
+     "line": 5858,
+     "msg": "Method not found @1811B2C80"
+    },
+    {
+     "line": 5885,
+     "msg": "Method not found @1803B1560"
+    },
+    {
+     "line": 5968,
+     "msg": "Unmanaged memory load: [v155 @ rdx_v22 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 5970,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 5977,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 5989,
+     "msg": "Unmanaged memory load: [v318 @ rdx_v20 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 5991,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 5998,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 6081,
+     "msg": "Unmanaged memory load: [v159 @ rdx_v31 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 6083,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 6090,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 6102,
+     "msg": "Unmanaged memory load: [v337 @ rdx_v29 (Il2CppClass<System.Type[]>)+40]"
+    },
+    {
+     "line": 6104,
+     "msg": "Method not found @18032B9C0"
+    },
+    {
+     "line": 6111,
+     "msg": "Method not found @18032C370"
+    },
+    {
+     "line": 6189,
+     "msg": "Unmanaged memory load: [181F45A80]"
+    }
+   ],
+   "hypothesis_labels": 0,
+   "forbidden": {
+    "ILSpy could not decompile": 0,
+    "Error decompiling": 0,
+    "NotImplementedException": 0
+   }
+  }
+ },
+ "il": {
+  "classes_total": 15,
+  "classes_generated": 13,
+  "classes_game": 2,
+  "methods_total": 158,
+  "note_calls_total": 233,
+  "note_calls_game_classes": 158,
+  "note_calls_generated_classes": 75,
+  "methods_with_notes": 55,
+  "distinct_messages": 111,
+  "message_histogram": {
+   "Warning: Method ends with non empty stack (-28), the output could be wrong!": 26,
+   "Method not found @18032B9C0": 20,
+   "Method not found @18032C370": 20,
+   "Method not found @18032C750": 20,
+   "Warning: 'this' local not found (operand: rcx)": 10,
+   "Unknown call target operand: \\": 6,
+   "Unmanaged memory load: [v1963 @ rcx_v9 (UnityEngine.Transform)+20+v1787 @ rsi_v17 (UnityEngine.UI.CanvasScaler)*8]": 5,
+   "Method not found @18032B9E0": 4,
+   "Warning: Method ends with non empty stack (-38), the output could be wrong!": 3,
+   "Method not found @180502790": 3,
+   "Unmanaged memory load: [this @ rcx (MassageTutorial)+C4]": 3,
+   "Unmanaged memory load: [this @ rcx (MassageTutorial)+C8]": 3,
+   "Method not found @1807F5DA0": 2,
+   "Method not found @180512670": 2,
+   "Method not found @180502850": 2,
+   "Method not found @1805027D0": 2,
+   "Method not found @180502690": 2,
+   "Unmanaged memory load: [this @ rcx (MassageTutorial)+B4]": 2,
+   "Unmanaged memory load: [this @ rcx (MassageTutorial)+B8]": 2,
+   "Unmanaged memory load: [v91 @ rax_v12 (UnityEngine.Vector2[])+20+v206 @ rdx_v7*8]": 2,
+   "Method not found @18101C140": 2,
+   "Unmanaged memory load: [v156 @ r8_v2 (Il2CppClass<UnityEngine.UI.Text>)+130]": 2,
+   "Not implemented instruction: \\": 2,
+   "Unmanaged memory load: [v225 @ rbx_v26 (UnityEngine.Object)+20]": 1,
+   "Unmanaged memory load: [v396 @ rax_v40+54]": 1,
+   "Unmanaged memory load: [v397 @ rax_v36+1C]": 1,
+   "Method not found @180502750": 1,
+   "Unmanaged memory load: [v87 @ rbx_v5 (UnityEngine.Object)+20]": 1,
+   "Unmanaged memory load: [v111 @ rax_v47+20]": 1,
+   "Unmanaged memory load: [v112 @ rax_v48+D9]": 1,
+   "Unmanaged memory load: [v114 @ rax_v42+B0]": 1,
+   "Unmanaged memory load: [v115 @ rax_v40+160]": 1,
+   "Indirect jump: v79 @ rax_v6 (System.IntPtr) (should have been resolved before IL gen)": 1,
+   "Invalid instruction: 90 Invalid \\": 1,
+   "Unmanaged memory load: [v44 @ rcx_v3 (Il2CppClass<MassageTutorial+<>c>)+B8]": 1,
+   "Indirect call: [match @ rcx (System.Func`2<System.String, System.Boolean>)+18] (should have been resolved before IL gen)": 1,
+   "Unmanaged memory load: [v1242 @ rdx_v173 (Il2CppClass<System.Type[]>)+40]": 1,
+   "Unmanaged memory load: [v1504 @ rdx_v171 (Il2CppClass<System.Type[]>)+40]": 1,
+   "Unmanaged memory load: [v1592 @ rdx_v169 (Il2CppClass<System.Type[]>)+40]": 1,
+   "Unmanaged memory load: [v1677 @ rdx_v167 (Il2CppClass<System.Type[]>)+40]": 1,
+   "Unmanaged memory load: [v1835 @ rdx_v165 (Il2CppClass<System.Type[]>)+40]": 1,
+   "Unmanaged memory load: [v452 @ rbx_v24 (UnityEngine.UI.CanvasScaler)+30]": 1,
+   "Unmanaged memory load: [v1963 @ rcx_v9 (UnityEngine.Transform)+18]": 1,
+   "Unmanaged memory load: [v2420 @ rdx_v156 (Il2CppClass<System.Type[]>)+40]": 1,
+   "Unmanaged memory load: [v2448 @ rdx_v154 (Il2CppClass<System.Type[]>)+40]": 1,
+   "Unmanaged memory load: [v2499 @ r8_v68 (Il2CppClass<UnityEngine.Object>)+2D0]": 1,
+   "Indirect call: [v2499 @ r8_v68 (Il2CppClass<UnityEngine.Object>)+2C8] (should have been resolved before IL gen)": 1,
+   "Unmanaged memory load: [v630 @ rcx_v86 (Il2CppClass<UnityEngine.Vector2>)+B8]": 1,
+   "Unmanaged memory load: [v519 @ rdx_v70 (Il2CppStaticFields<UnityEngine.Vector2>)+4]": 1,
+   "Unmanaged memory load: [v2306 @ rax_v100 (Il2CppClass<UnityEngine.Vector2>)+B8]": 1,
+   "Unmanaged memory load: [v2307 @ rcx_v91 (Il2CppStaticFields<UnityEngine.Vector2>)+4]": 1,
+   "Warning: Method ends with non empty stack (-98), the output could be wrong!": 1,
+   "Unmanaged memory load: [v384 @ rdx_v55+40]": 1,
+   "Unmanaged memory load: [v571 @ rdx_v53+40]": 1,
+   "Unmanaged memory load: [v643 @ rdx_v51+40]": 1,
+   "Unmanaged memory load: [v715 @ rdx_v49+40]": 1,
+   "Unmanaged memory load: [v787 @ rdx_v47+40]": 1,
+   "Unmanaged memory load: [v871 @ r8_v11+5F0]": 1,
+   "Indirect call: [v871 @ r8_v11+5E8] (should have been resolved before IL gen)": 1,
+   "Unmanaged memory load: [v904 @ r8_v13 (Il2CppClass<UnityEngine.UI.Text>)+5F0]": 1,
+   "Unmanaged memory load: [v925 @ r8_v16 (Il2CppClass<UnityEngine.UI.Text>)+5F0]": 1,
+   "Unmanaged memory load: [v946 @ r8_v19 (Il2CppClass<UnityEngine.UI.Text>)+5F0]": 1,
+   "Unmanaged memory load: [v1009 @ r8_v22 (Il2CppClass<UnityEngine.UI.Text>)+5F0]": 1,
+   "Indirect call: [v1052 @ r8_v24+2A8] (should have been resolved before IL gen)": 1,
+   "Unmanaged memory load: [v91 @ rax_v12 (UnityEngine.Vector2[])+24+v206 @ rdx_v7*8]": 1,
+   "Unmanaged memory load: [v191 @ rcx_v6 (Il2CppClass<UnityEngine.Vector2>)+B8]": 1,
+   "Unmanaged memory load: [v192 @ rax_v6 (Il2CppStaticFields<UnityEngine.Vector2>)+C]": 1,
+   "Unmanaged memory load: [v349 @ rcx_v26 (Il2CppClass<UnityEngine.Vector2>)+B8]": 1,
+   "Unmanaged memory load: [v347 @ rax_v31 (Il2CppStaticFields<UnityEngine.Vector2>)+4]": 1,
+   "Warning: Method ends with non empty stack (-A8), the output could be wrong!": 1,
+   "Indirect call: [v869 @ r8_v14 (Il2CppClass<UnityEngine.Behaviour>)+298] (should have been resolved before IL gen)": 1,
+   "Unmanaged memory load: [v852 @ rax_v41+C]": 1,
+   "Warning: Method ends with non empty stack (-180), the output could be wrong!": 1,
+   "Unmanaged memory load: [v119 @ r9_v1 (Il2CppClass<UnityEngine.UI.Graphic>)+130]": 1,
+   "Unmanaged memory load: [v119 @ r9_v1 (Il2CppClass<UnityEngine.UI.Graphic>)+C8]": 1,
+   "Unmanaged memory load: [v172 @ rcx_v8+FFFFFFF8+v158 @ rcx_v5*8]": 1,
+   "Indirect call: [v119 @ r9_v1 (Il2CppClass<UnityEngine.UI.Graphic>)+5D8] (should have been resolved before IL gen)": 1,
+   "Indirect call: [v252 @ rdx_v10 (Il2CppClass<UnityEngine.UI.Graphic>)+628] (should have been resolved before IL gen)": 1,
+   "Method not found @1811B2C80": 1,
+   "Indirect call: [v282 @ rdx_v12 (Il2CppClass<UnityEngine.UI.Graphic>)+658] (should have been resolved before IL gen)": 1,
+   "Method not found @1803B1560": 1,
+   "Unmanaged memory load: [v155 @ rdx_v22 (Il2CppClass<System.Type[]>)+40]": 1,
+   "Unmanaged memory load: [v318 @ rdx_v20 (Il2CppClass<System.Type[]>)+40]": 1,
+   "Unmanaged memory load: [v159 @ rdx_v31 (Il2CppClass<System.Type[]>)+40]": 1,
+   "Unmanaged memory load: [v337 @ rdx_v29 (Il2CppClass<System.Type[]>)+40]": 1,
+   "Unmanaged memory load: [181F45A80]": 1,
+   "Unmanaged memory load: [ @ r9 (<>c__DisplayClass126_0&)+10]": 1,
+   "Unmanaged memory load: [ @ r9 (<>c__DisplayClass126_0&)+18]": 1,
+   "Unmanaged memory load: [1829A72C2]": 1,
+   "Unmanaged memory load: [1829A72C3]": 1,
+   "Indirect call: v220.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+   "Indirect call: v97.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+   "Unmanaged memory load: [1829A72D9]": 1,
+   "Indirect call: v147.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+   "Indirect call: v59.invoke_impl (System.IntPtr) (should have been resolved before IL gen)": 1,
+   "Indirect call: [v537 @ rcx_v29 (System.Func`1<System.Int32>)+18] (should have been resolved before IL gen)": 1,
+   "Indirect call: [v154 @ rcx_v13 (System.Func`1<System.Boolean>)+18] (should have been resolved before IL gen)": 1,
+   "Indirect call: [v561 @ rcx_v19 (System.Func`1<System.Int32>)+18] (should have been resolved before IL gen)": 1,
+   "Indirect call: [v152 @ rcx_v7 (System.Func`1<System.Boolean>)+18] (should have been resolved before IL gen)": 1,
+   "Method not found @1803EDD20": 1,
+   "Unmanaged memory load: [v62 @ rdx_v1+59235C+v31 @ rax_v2 (System.Int32)*4]": 1,
+   "Indirect jump: v64 @ rcx_v3 (should have been resolved before IL gen)": 1,
+   "Indirect call: [v140 @ rcx_v38 (Il2CppClass<System.Object[]>)+18] (should have been resolved before IL gen)": 1,
+   "Unmanaged memory load: [v507 @ rdx_v35 (Il2CppClass<System.Object[]>)+40]": 1,
+   "Unmanaged memory load: [v702 @ rdx_v33 (Il2CppClass<System.Object[]>)+40]": 1,
+   "Unmanaged memory load: [v794 @ rdx_v31 (Il2CppClass<System.Object[]>)+40]": 1,
+   "Unmanaged memory load: [v854 @ rdx_v29 (Il2CppClass<System.Object[]>)+40]": 1,
+   "Unmanaged memory load: [v50 @ rdx_v1+59415C+v31 @ rax_v2 (System.Int32)*4]": 1,
+   "Indirect jump: v52 @ rcx_v3 (should have been resolved before IL gen)": 1,
+   "Unmanaged memory load: [v53 @ rcx_v2+595AC0+v31 @ rax_v2 (System.Int32)*4]": 1,
+   "Indirect jump: v56 @ rdx_v2 (should have been resolved before IL gen)": 1
+  },
+  "address_histogram": {
+   "18032B9C0": 20,
+   "18032C370": 20,
+   "18032C750": 20,
+   "18032B9E0": 4,
+   "180502790": 3,
+   "1807F5DA0": 2,
+   "180512670": 2,
+   "180502850": 2,
+   "1805027D0": 2,
+   "180502690": 2,
+   "18101C140": 2,
+   "180502750": 1,
+   "1811B2C80": 1,
+   "1803B1560": 1,
+   "1803EDD20": 1,
+   "181F45A80": 1,
+   "1829A72C2": 1,
+   "1829A72C3": 1,
+   "1829A72D9": 1
+  },
+  "game_methods_with_notes": [
+   {
+    "class": "MassageTutorial",
+    "method": "BuildUI",
+    "notes": 48,
+    "start": 11630,
+    "end": 14161,
+    "msgs": [
+     "Unmanaged memory load: [v1242 @ rdx_v173 (Il2CppClass<System.Type[]>)+40]",
+     "Method not found @18032B9C0",
+     "Unmanaged memory load: [v1504 @ rdx_v171 (Il2CppClass<System.Type[]>)+40]",
+     "Method not found @18032B9C0",
+     "Unmanaged memory load: [v1592 @ rdx_v169 (Il2CppClass<System.Type[]>)+40]",
+     "Method not found @18032B9C0",
+     "Unmanaged memory load: [v1677 @ rdx_v167 (Il2CppClass<System.Type[]>)+40]",
+     "Method not found @18032B9C0",
+     "Unmanaged memory load: [v1835 @ rdx_v165 (Il2CppClass<System.Type[]>)+40]",
+     "Method not found @18032B9C0",
+     "Unmanaged memory load: [v452 @ rbx_v24 (UnityEngine.UI.CanvasScaler)+30]",
+     "Unmanaged memory load: [v1963 @ rcx_v9 (UnityEngine.Transform)+18]",
+     "Unmanaged memory load: [v1963 @ rcx_v9 (UnityEngine.Transform)+20+v1787 @ rsi_v17 (UnityEngine.UI.CanvasScaler)*8]",
+     "Unmanaged memory load: [v1963 @ rcx_v9 (UnityEngine.Transform)+20+v1787 @ rsi_v17 (UnityEngine.UI.CanvasScaler)*8]",
+     "Unmanaged memory load: [v1963 @ rcx_v9 (UnityEngine.Transform)+20+v1787 @ rsi_v17 (UnityEngine.UI.CanvasScaler)*8]",
+     "Unmanaged memory load: [v1963 @ rcx_v9 (UnityEngine.Transform)+20+v1787 @ rsi_v17 (UnityEngine.UI.CanvasScaler)*8]",
+     "Unmanaged memory load: [v1963 @ rcx_v9 (UnityEngine.Transform)+20+v1787 @ rsi_v17 (UnityEngine.UI.CanvasScaler)*8]",
+     "Unmanaged memory load: [v2420 @ rdx_v156 (Il2CppClass<System.Type[]>)+40]",
+     "Method not found @18032B9C0",
+     "Unmanaged memory load: [v2448 @ rdx_v154 (Il2CppClass<System.Type[]>)+40]",
+     "Method not found @18032B9C0",
+     "Unmanaged memory load: [this @ rcx (MassageTutorial)+C4]",
+     "Unmanaged memory load: [this @ rcx (MassageTutorial)+C8]",
+     "Unmanaged memory load: [this @ rcx (MassageTutorial)+C4]",
+     "Unmanaged memory load: [this @ rcx (MassageTutorial)+C8]",
+     "Unmanaged memory load: [v2499 @ r8_v68 (Il2CppClass<UnityEngine.Object>)+2D0]",
+     "Indirect call: [v2499 @ r8_v68 (Il2CppClass<UnityEngine.Object>)+2C8] (should have been resolved before IL gen)",
+     "Unmanaged memory load: [this @ rcx (MassageTutorial)+B4]",
+     "Unmanaged memory load: [this @ rcx (MassageTutorial)+B8]",
+     "Unmanaged memory load: [this @ rcx (MassageTutorial)+B4]",
+     "Unmanaged memory load: [this @ rcx (MassageTutorial)+B8]",
+     "Unmanaged memory load: [this @ rcx (MassageTutorial)+C4]",
+     "Unmanaged memory load: [this @ rcx (MassageTutorial)+C8]",
+     "Method not found @18032C370",
+     "Method not found @18032C370",
+     "Method not found @18032C370",
+     "Method not found @18032C370",
+     "Method not found @18032C370",
+     "Unknown call target operand: \\",
+     "Unmanaged memory load: [v630 @ rcx_v86 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+     "Unmanaged memory load: [v519 @ rdx_v70 (Il2CppStaticFields<UnityEngine.Vector2>)+4]",
+     "Unmanaged memory load: [v2306 @ rax_v100 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+     "Unmanaged memory load: [v2307 @ rcx_v91 (Il2CppStaticFields<UnityEngine.Vector2>)+4]",
+     "Method not found @18032C370",
+     "Method not found @18032C370",
+     "Method not found @18032B9E0",
+     "Method not found @18032B9E0",
+     "Warning: Method ends with non empty stack (-98), the output could be wrong!"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": "ApplyTexts",
+    "notes": 23,
+    "start": 14281,
+    "end": 15016,
+    "msgs": [
+     "Unmanaged memory load: [v384 @ rdx_v55+40]",
+     "Method not found @18032B9C0",
+     "Unmanaged memory load: [v571 @ rdx_v53+40]",
+     "Method not found @18032B9C0",
+     "Unmanaged memory load: [v643 @ rdx_v51+40]",
+     "Method not found @18032B9C0",
+     "Unmanaged memory load: [v715 @ rdx_v49+40]",
+     "Method not found @18032B9C0",
+     "Unmanaged memory load: [v787 @ rdx_v47+40]",
+     "Method not found @18032B9C0",
+     "Unmanaged memory load: [v871 @ r8_v11+5F0]",
+     "Indirect call: [v871 @ r8_v11+5E8] (should have been resolved before IL gen)",
+     "Unmanaged memory load: [v904 @ r8_v13 (Il2CppClass<UnityEngine.UI.Text>)+5F0]",
+     "Unmanaged memory load: [v925 @ r8_v16 (Il2CppClass<UnityEngine.UI.Text>)+5F0]",
+     "Unmanaged memory load: [v946 @ r8_v19 (Il2CppClass<UnityEngine.UI.Text>)+5F0]",
+     "Unmanaged memory load: [v1009 @ r8_v22 (Il2CppClass<UnityEngine.UI.Text>)+5F0]",
+     "Indirect call: [v1052 @ r8_v24+2A8] (should have been resolved before IL gen)",
+     "Method not found @18032C370",
+     "Method not found @18032C370",
+     "Method not found @18032C370",
+     "Method not found @18032C370",
+     "Method not found @18032C370",
+     "Warning: Method ends with non empty stack (-38), the output could be wrong!"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": "IsCalm",
+    "notes": 14,
+    "start": 8746,
+    "end": 9151,
+    "msgs": [
+     "Unmanaged memory load: [v87 @ rbx_v5 (UnityEngine.Object)+20]",
+     "Method not found @180502790",
+     "Method not found @180502790",
+     "Unmanaged memory load: [v111 @ rax_v47+20]",
+     "Method not found @180502790",
+     "Unmanaged memory load: [v112 @ rax_v48+D9]",
+     "Method not found @180502850",
+     "Method not found @180502850",
+     "Method not found @1805027D0",
+     "Method not found @1805027D0",
+     "Unmanaged memory load: [v114 @ rax_v42+B0]",
+     "Method not found @180502690",
+     "Method not found @180502690",
+     "Unmanaged memory load: [v115 @ rax_v40+160]"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": "VisibleRect",
+    "notes": 11,
+    "start": 16750,
+    "end": 16930,
+    "msgs": [
+     "Unmanaged memory load: [v156 @ r8_v2 (Il2CppClass<UnityEngine.UI.Text>)+130]",
+     "Unmanaged memory load: [v119 @ r9_v1 (Il2CppClass<UnityEngine.UI.Graphic>)+130]",
+     "Unmanaged memory load: [v156 @ r8_v2 (Il2CppClass<UnityEngine.UI.Text>)+130]",
+     "Unmanaged memory load: [v119 @ r9_v1 (Il2CppClass<UnityEngine.UI.Graphic>)+C8]",
+     "Unmanaged memory load: [v172 @ rcx_v8+FFFFFFF8+v158 @ rcx_v5*8]",
+     "Indirect call: [v119 @ r9_v1 (Il2CppClass<UnityEngine.UI.Graphic>)+5D8] (should have been resolved before IL gen)",
+     "Indirect call: [v252 @ rdx_v10 (Il2CppClass<UnityEngine.UI.Graphic>)+628] (should have been resolved before IL gen)",
+     "Method not found @1811B2C80",
+     "Indirect call: [v282 @ rdx_v12 (Il2CppClass<UnityEngine.UI.Graphic>)+658] (should have been resolved before IL gen)",
+     "Not implemented instruction: \\",
+     "Not implemented instruction: \\"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": "Update",
+    "notes": 6,
+    "start": 7917,
+    "end": 8531,
+    "msgs": [
+     "Unmanaged memory load: [v225 @ rbx_v26 (UnityEngine.Object)+20]",
+     "Method not found @180512670",
+     "Unmanaged memory load: [v396 @ rax_v40+54]",
+     "Method not found @180512670",
+     "Unmanaged memory load: [v397 @ rax_v36+1C]",
+     "Warning: Method ends with non empty stack (-38), the output could be wrong!"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": "CreateImage",
+    "notes": 6,
+    "start": 17219,
+    "end": 17513,
+    "msgs": [
+     "Unmanaged memory load: [v155 @ rdx_v22 (Il2CppClass<System.Type[]>)+40]",
+     "Method not found @18032B9C0",
+     "Unmanaged memory load: [v318 @ rdx_v20 (Il2CppClass<System.Type[]>)+40]",
+     "Method not found @18032B9C0",
+     "Method not found @18032C370",
+     "Method not found @18032C370"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": "CreateText",
+    "notes": 6,
+    "start": 17515,
+    "end": 17861,
+    "msgs": [
+     "Unmanaged memory load: [v159 @ rdx_v31 (Il2CppClass<System.Type[]>)+40]",
+     "Method not found @18032B9C0",
+     "Unmanaged memory load: [v337 @ rdx_v29 (Il2CppClass<System.Type[]>)+40]",
+     "Method not found @18032B9C0",
+     "Method not found @18032C370",
+     "Method not found @18032C370"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": "ApplyHole",
+    "notes": 5,
+    "start": 15882,
+    "end": 16314,
+    "msgs": [
+     "Unmanaged memory load: [v191 @ rcx_v6 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+     "Unmanaged memory load: [v192 @ rax_v6 (Il2CppStaticFields<UnityEngine.Vector2>)+C]",
+     "Unmanaged memory load: [v349 @ rcx_v26 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+     "Unmanaged memory load: [v347 @ rax_v31 (Il2CppStaticFields<UnityEngine.Vector2>)+4]",
+     "Warning: Method ends with non empty stack (-A8), the output could be wrong!"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": "ScreenBounds",
+    "notes": 5,
+    "start": 16383,
+    "end": 16748,
+    "msgs": [
+     "Method not found @18101C140",
+     "Method not found @18101C140",
+     "Indirect call: [v869 @ r8_v14 (Il2CppClass<UnityEngine.Behaviour>)+298] (should have been resolved before IL gen)",
+     "Unmanaged memory load: [v852 @ rax_v41+C]",
+     "Warning: Method ends with non empty stack (-180), the output could be wrong!"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": "CardPosition",
+    "notes": 3,
+    "start": 15147,
+    "end": 15789,
+    "msgs": [
+     "Unmanaged memory load: [v91 @ rax_v12 (UnityEngine.Vector2[])+20+v206 @ rdx_v7*8]",
+     "Unmanaged memory load: [v91 @ rax_v12 (UnityEngine.Vector2[])+24+v206 @ rdx_v7*8]",
+     "Unmanaged memory load: [v91 @ rax_v12 (UnityEngine.Vector2[])+20+v206 @ rdx_v7*8]"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": "Start",
+    "notes": 2,
+    "start": 7178,
+    "end": 7451,
+    "msgs": [
+     "Method not found @1807F5DA0",
+     "Method not found @1807F5DA0"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": "HandlePartChanged",
+    "notes": 2,
+    "start": 8533,
+    "end": 8645,
+    "msgs": [
+     "Method not found @180502750",
+     "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": "AutoNextRects",
+    "notes": 2,
+    "start": 10988,
+    "end": 11219,
+    "msgs": [
+     "Method not found @18032B9E0",
+     "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": "PainRects",
+    "notes": 2,
+    "start": 11221,
+    "end": 11284,
+    "msgs": [
+     "Invalid instruction: 90 Invalid \\",
+     "Unmanaged memory load: [v44 @ rcx_v3 (Il2CppClass<MassageTutorial+<>c>)+B8]"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": "ShowCard",
+    "notes": 2,
+    "start": 14163,
+    "end": 14279,
+    "msgs": [
+     "Unknown call target operand: \\",
+     "Unknown call target operand: \\"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": "LateUpdate",
+    "notes": 2,
+    "start": 16932,
+    "end": 17062,
+    "msgs": [
+     "Method not found @1803B1560",
+     "Warning: Method ends with non empty stack (-38), the output could be wrong!"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": "126_0'",
+    "notes": 2,
+    "start": 18066,
+    "end": 18385,
+    "msgs": [
+     "Unmanaged memory load: [ @ r9 (<>c__DisplayClass126_0&)+10]",
+     "Unmanaged memory load: [ @ r9 (<>c__DisplayClass126_0&)+18]"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": "OnDestroy",
+    "notes": 1,
+    "start": 7081,
+    "end": 7176,
+    "msgs": [
+     "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": "Replay",
+    "notes": 1,
+    "start": 7453,
+    "end": 7582,
+    "msgs": [
+     "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": "Area",
+    "notes": 1,
+    "start": 9354,
+    "end": 9447,
+    "msgs": [
+     "Indirect jump: v79 @ rax_v6 (System.IntPtr) (should have been resolved before IL gen)"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": "GaugeRects",
+    "notes": 1,
+    "start": 9449,
+    "end": 9532,
+    "msgs": [
+     "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": "ArousalRects",
+    "notes": 1,
+    "start": 9603,
+    "end": 9711,
+    "msgs": [
+     "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": "BondRects",
+    "notes": 1,
+    "start": 9713,
+    "end": 9821,
+    "msgs": [
+     "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": "SMRects",
+    "notes": 1,
+    "start": 9823,
+    "end": 9906,
+    "msgs": [
+     "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": "AutoSMRects",
+    "notes": 1,
+    "start": 9908,
+    "end": 10045,
+    "msgs": [
+     "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": "ListRects",
+    "notes": 1,
+    "start": 10201,
+    "end": 10284,
+    "msgs": [
+     "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": "AutoListRects",
+    "notes": 1,
+    "start": 10286,
+    "end": 10393,
+    "msgs": [
+     "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": "SlotRects",
+    "notes": 1,
+    "start": 10395,
+    "end": 10478,
+    "msgs": [
+     "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": "ConfirmRects",
+    "notes": 1,
+    "start": 10549,
+    "end": 10632,
+    "msgs": [
+     "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": "AutoConfirmRects",
+    "notes": 1,
+    "start": 10634,
+    "end": 10748,
+    "msgs": [
+     "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": "ClothesRects",
+    "notes": 1,
+    "start": 10750,
+    "end": 10833,
+    "msgs": [
+     "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": "NextRects",
+    "notes": 1,
+    "start": 10903,
+    "end": 10986,
+    "msgs": [
+     "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": "PartRects",
+    "notes": 1,
+    "start": 11343,
+    "end": 11628,
+    "msgs": [
+     "Indirect call: [match @ rcx (System.Func`2<System.String, System.Boolean>)+18] (should have been resolved before IL gen)"
+    ]
+   },
+   {
+    "class": "MassageTutorial",
+    "method": ".ctor",
+    "notes": 1,
+    "start": 17863,
+    "end": 17984,
+    "msgs": [
+     "Unmanaged memory load: [181F45A80]"
+    ]
+   }
+  ],
+  "classes": [
+   {
+    "name": "MassageTutorial",
+    "line": 1,
+    "nested": false,
+    "extends": "",
+    "methods": 69,
+    "note_calls": 158,
+    "generated": false
+   },
+   {
+    "name": "TipDef",
+    "line": 5,
+    "nested": true,
+    "extends": "",
+    "methods": 1,
+    "note_calls": 0,
+    "generated": false
+   },
+   {
+    "name": "<>c",
+    "line": 31,
+    "nested": true,
+    "extends": "",
+    "methods": 9,
+    "note_calls": 3,
+    "generated": true
+   },
+   {
+    "name": "<>c__DisplayClass126_0",
+    "line": 784,
+    "nested": true,
+    "extends": "",
+    "methods": 0,
+    "note_calls": 0,
+    "generated": true
+   },
+   {
+    "name": "<>c__DisplayClass81_0",
+    "line": 798,
+    "nested": true,
+    "extends": "",
+    "methods": 19,
+    "note_calls": 0,
+    "generated": true
+   },
+   {
+    "name": "<CardInRoutine>d__120",
+    "line": 2197,
+    "nested": true,
+    "extends": "",
+    "methods": 6,
+    "note_calls": 4,
+    "generated": true
+   },
+   {
+    "name": "<ClickStep>d__85",
+    "line": 2556,
+    "nested": true,
+    "extends": "",
+    "methods": 6,
+    "note_calls": 5,
+    "generated": true
+   },
+   {
+    "name": "<CloseRoutine>d__132",
+    "line": 3002,
+    "nested": true,
+    "extends": "",
+    "methods": 6,
+    "note_calls": 5,
+    "generated": true
+   },
+   {
+    "name": "<DoStep>d__86",
+    "line": 3278,
+    "nested": true,
+    "extends": "",
+    "methods": 6,
+    "note_calls": 11,
+    "generated": true
+   },
+   {
+    "name": "<FadeRoot>d__131",
+    "line": 3910,
+    "nested": true,
+    "extends": "",
+    "methods": 6,
+    "note_calls": 4,
+    "generated": true
+   },
+   {
+    "name": "<FollowSceneFade>d__130",
+    "line": 4435,
+    "nested": true,
+    "extends": "",
+    "methods": 6,
+    "note_calls": 5,
+    "generated": true
+   },
+   {
+    "name": "<GuideRoutine>d__81",
+    "line": 4866,
+    "nested": true,
+    "extends": "",
+    "methods": 6,
+    "note_calls": 6,
+    "generated": true
+   },
+   {
+    "name": "<GuideTip>d__82",
+    "line": 5077,
+    "nested": true,
+    "extends": "",
+    "methods": 6,
+    "note_calls": 20,
+    "generated": true
+   },
+   {
+    "name": "<TipRoutine>d__91",
+    "line": 5877,
+    "nested": true,
+    "extends": "",
+    "methods": 6,
+    "note_calls": 6,
+    "generated": true
+   },
+   {
+    "name": "<WaitMassage>d__83",
+    "line": 6085,
+    "nested": true,
+    "extends": "",
+    "methods": 6,
+    "note_calls": 6,
+    "generated": true
+   }
+  ]
+ },
+ "drift": {
+  "il_not_in_baseline": {
+   "Warning: Method ends with non empty stack (-28), the output could be wrong!": 26,
+   "Warning: 'this' local not found (operand: rcx)": 10,
+   "Unknown call target operand: \\": 6,
+   "Warning: Method ends with non empty stack (-38), the output could be wrong!": 3,
+   "Not implemented instruction: \\": 2,
+   "Invalid instruction: 90 Invalid \\": 1,
+   "Warning: Method ends with non empty stack (-98), the output could be wrong!": 1,
+   "Warning: Method ends with non empty stack (-A8), the output could be wrong!": 1,
+   "Warning: Method ends with non empty stack (-180), the output could be wrong!": 1
+  },
+  "baseline_not_in_il": {
+   "Cpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\");": 6,
+   "Cpp2ILHelpers.NoteDecompilerIssue(\"Not implemented instruction: \\\"imul r8d\\\"\");": 2,
+   "Unmanaged memory load: [1829A72C2]": 1,
+   "Unmanaged memory load: [1829A72C3]": 1,
+   "Method not found @18032B9E0": 1,
+   "Cpp2ILHelpers.NoteDecompilerIssue(\"Invalid instruction: 90 Invalid \\\"Jump target not found in method: 0x180589560\\\"\");": 1
+  }
+ },
+ "candidate": {
+  "lines": 5411,
+  "bytes": 143856,
+  "sha256": "91647dee7946af1675df5faad867f83c74b8ff8c0ae917a0156a7309cad5f22d",
+  "il_comment": 0,
+  "note_decompiler_issue": 171,
+  "method_not_found": 63,
+  "markers_total": 234,
+  "nd_sites": [
+   {
+    "line": 701,
+    "msg": "Indirect call: v220.invoke_impl (System.IntPtr) (should have been resolved before IL gen)"
+   },
+   {
+    "line": 813,
+    "msg": "Indirect call: v97.invoke_impl (System.IntPtr) (should have been resolved before IL gen)"
+   },
+   {
+    "line": 888,
+    "msg": "Unmanaged memory load: [1829A72D9]"
+   },
+   {
+    "line": 914,
+    "msg": "Indirect call: v147.invoke_impl (System.IntPtr) (should have been resolved before IL gen)"
+   },
+   {
+    "line": 937,
+    "msg": "Indirect call: v59.invoke_impl (System.IntPtr) (should have been resolved before IL gen)"
+   },
+   {
+    "line": 951,
+    "msg": "Indirect call: [v537 @ rcx_v29 (System.Func`1<System.Int32>)+18] (should have been resolved before IL gen)"
+   },
+   {
+    "line": 977,
+    "msg": "Indirect call: [v152 @ rcx_v7 (System.Func`1<System.Boolean>)+18] (should have been resolved before IL gen)"
+   },
+   {
+    "line": 1004,
+    "msg": "Indirect call: [v154 @ rcx_v13 (System.Func`1<System.Boolean>)+18] (should have been resolved before IL gen)"
+   },
+   {
+    "line": 1018,
+    "msg": "Indirect call: [v561 @ rcx_v19 (System.Func`1<System.Int32>)+18] (should have been resolved before IL gen)"
+   },
+   {
+    "line": 1280,
+    "msg": "Method not found @1803EDD20"
+   },
+   {
+    "line": 1403,
+    "msg": "Unmanaged memory load: [v62 @ rdx_v1+59235C+v31 @ rax_v2 (System.Int32)*4]"
+   },
+   {
+    "line": 1405,
+    "msg": "Indirect jump: v64 @ rcx_v3 (should have been resolved before IL gen)"
+   },
+   {
+    "line": 1519,
+    "msg": "Indirect call: [v140 @ rcx_v38 (Il2CppClass<System.Object[]>)+18] (should have been resolved before IL gen)"
+   },
+   {
+    "line": 1573,
+    "msg": "Unmanaged memory load: [v507 @ rdx_v35 (Il2CppClass<System.Object[]>)+40]"
+   },
+   {
+    "line": 1575,
+    "msg": "Method not found @18032B9C0"
+   },
+   {
+    "line": 1581,
+    "msg": "Method not found @18032C370"
+   },
+   {
+    "line": 1589,
+    "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\");"
+   },
+   {
+    "line": 1594,
+    "msg": "Unmanaged memory load: [v702 @ rdx_v33 (Il2CppClass<System.Object[]>)+40]"
+   },
+   {
+    "line": 1596,
+    "msg": "Method not found @18032B9C0"
+   },
+   {
+    "line": 1602,
+    "msg": "Method not found @18032C370"
+   },
+   {
+    "line": 1611,
+    "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\");"
+   },
+   {
+    "line": 1616,
+    "msg": "Unmanaged memory load: [v794 @ rdx_v31 (Il2CppClass<System.Object[]>)+40]"
+   },
+   {
+    "line": 1618,
+    "msg": "Method not found @18032B9C0"
+   },
+   {
+    "line": 1624,
+    "msg": "Method not found @18032C370"
+   },
+   {
+    "line": 1634,
+    "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\");"
+   },
+   {
+    "line": 1641,
+    "msg": "Unmanaged memory load: [v854 @ rdx_v29 (Il2CppClass<System.Object[]>)+40]"
+   },
+   {
+    "line": 1643,
+    "msg": "Method not found @18032B9C0"
+   },
+   {
+    "line": 1651,
+    "msg": "Method not found @18032C370"
+   },
+   {
+    "line": 1734,
+    "msg": "Unmanaged memory load: [v50 @ rdx_v1+59415C+v31 @ rax_v2 (System.Int32)*4]"
+   },
+   {
+    "line": 1736,
+    "msg": "Indirect jump: v52 @ rcx_v3 (should have been resolved before IL gen)"
+   },
+   {
+    "line": 1804,
+    "msg": "Unmanaged memory load: [v53 @ rcx_v2+595AC0+v31 @ rax_v2 (System.Int32)*4]"
+   },
+   {
+    "line": 1806,
+    "msg": "Indirect jump: v56 @ rdx_v2 (should have been resolved before IL gen)"
+   },
+   {
+    "line": 2160,
+    "msg": "Method not found @1807F5DA0"
+   },
+   {
+    "line": 2191,
+    "msg": "Unmanaged memory load: [1829A72C2]"
+   },
+   {
+    "line": 2210,
+    "msg": "Method not found @1807F5DA0"
+   },
+   {
+    "line": 2254,
+    "msg": "Unmanaged memory load: [1829A72C3]"
+   },
+   {
+    "line": 2375,
+    "msg": "Unmanaged memory load: [v225 @ rbx_v26 (UnityEngine.Object)+20]"
+   },
+   {
+    "line": 2477,
+    "msg": "Method not found @180512670"
+   },
+   {
+    "line": 2478,
+    "msg": "Unmanaged memory load: [v396 @ rax_v40+54]"
+   },
+   {
+    "line": 2487,
+    "msg": "Method not found @180512670"
+   },
+   {
+    "line": 2488,
+    "msg": "Unmanaged memory load: [v397 @ rax_v36+1C]"
+   },
+   {
+    "line": 2525,
+    "msg": "Method not found @180502750"
+   },
+   {
+    "line": 2579,
+    "msg": "Unmanaged memory load: [v87 @ rbx_v5 (UnityEngine.Object)+20]"
+   },
+   {
+    "line": 2582,
+    "msg": "Method not found @180502790"
+   },
+   {
+    "line": 2588,
+    "msg": "Method not found @180502790"
+   },
+   {
+    "line": 2594,
+    "msg": "Unmanaged memory load: [v111 @ rax_v47+20]"
+   },
+   {
+    "line": 2597,
+    "msg": "Method not found @180502790"
+   },
+   {
+    "line": 2603,
+    "msg": "Unmanaged memory load: [v112 @ rax_v48+D9]"
+   },
+   {
+    "line": 2617,
+    "msg": "Method not found @180502850"
+   },
+   {
+    "line": 2624,
+    "msg": "Method not found @180502850"
+   },
+   {
+    "line": 2637,
+    "msg": "Method not found @1805027D0"
+   },
+   {
+    "line": 2641,
+    "msg": "Method not found @1805027D0"
+   },
+   {
+    "line": 2647,
+    "msg": "Unmanaged memory load: [v114 @ rax_v42+B0]"
+   },
+   {
+    "line": 2653,
+    "msg": "Method not found @180502690"
+   },
+   {
+    "line": 2657,
+    "msg": "Method not found @180502690"
+   },
+   {
+    "line": 2663,
+    "msg": "Unmanaged memory load: [v115 @ rax_v40+160]"
+   },
+   {
+    "line": 2745,
+    "msg": "Indirect jump: v79 @ rax_v6 (System.IntPtr) (should have been resolved before IL gen)"
+   },
+   {
+    "line": 2834,
+    "msg": "Method not found @18032B9E0"
+   },
+   {
+    "line": 3273,
+    "msg": "Method not found @18032B9E0"
+   },
+   {
+    "line": 3281,
+    "msg": "Unmanaged memory load: [v44 @ rcx_v3 (Il2CppClass<MassageTutorial+<>c>)+B8]"
+   },
+   {
+    "line": 3304,
+    "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Invalid instruction: 90 Invalid \\\"Jump target not found in method: 0x180589560\\\"\");"
+   },
+   {
+    "line": 3365,
+    "msg": "Indirect call: [match @ rcx (System.Func`2<System.String, System.Boolean>)+18] (should have been resolved before IL gen)"
+   },
+   {
+    "line": 3479,
+    "msg": "Unmanaged memory load: [v1242 @ rdx_v173 (Il2CppClass<System.Type[]>)+40]"
+   },
+   {
+    "line": 3481,
+    "msg": "Method not found @18032B9C0"
+   },
+   {
+    "line": 3488,
+    "msg": "Method not found @18032C370"
+   },
+   {
+    "line": 3498,
+    "msg": "Unmanaged memory load: [v1504 @ rdx_v171 (Il2CppClass<System.Type[]>)+40]"
+   },
+   {
+    "line": 3500,
+    "msg": "Method not found @18032B9C0"
+   },
+   {
+    "line": 3507,
+    "msg": "Method not found @18032C370"
+   },
+   {
+    "line": 3517,
+    "msg": "Unmanaged memory load: [v1592 @ rdx_v169 (Il2CppClass<System.Type[]>)+40]"
+   },
+   {
+    "line": 3519,
+    "msg": "Method not found @18032B9C0"
+   },
+   {
+    "line": 3526,
+    "msg": "Method not found @18032C370"
+   },
+   {
+    "line": 3536,
+    "msg": "Unmanaged memory load: [v1677 @ rdx_v167 (Il2CppClass<System.Type[]>)+40]"
+   },
+   {
+    "line": 3538,
+    "msg": "Method not found @18032B9C0"
+   },
+   {
+    "line": 3545,
+    "msg": "Method not found @18032C370"
+   },
+   {
+    "line": 3555,
+    "msg": "Unmanaged memory load: [v1835 @ rdx_v165 (Il2CppClass<System.Type[]>)+40]"
+   },
+   {
+    "line": 3557,
+    "msg": "Method not found @18032B9C0"
+   },
+   {
+    "line": 3564,
+    "msg": "Method not found @18032C370"
+   },
+   {
+    "line": 3651,
+    "msg": "Unmanaged memory load: [v452 @ rbx_v24 (UnityEngine.UI.CanvasScaler)+30]"
+   },
+   {
+    "line": 3667,
+    "msg": "Method not found @18032B9E0"
+   },
+   {
+    "line": 3687,
+    "msg": "Unmanaged memory load: [v630 @ rcx_v86 (Il2CppClass<UnityEngine.Vector2>)+B8]"
+   },
+   {
+    "line": 3689,
+    "msg": "Unmanaged memory load: [v519 @ rdx_v70 (Il2CppStaticFields<UnityEngine.Vector2>)+4]"
+   },
+   {
+    "line": 3702,
+    "msg": "Unmanaged memory load: [v2306 @ rax_v100 (Il2CppClass<UnityEngine.Vector2>)+B8]"
+   },
+   {
+    "line": 3704,
+    "msg": "Unmanaged memory load: [v2307 @ rcx_v91 (Il2CppStaticFields<UnityEngine.Vector2>)+4]"
+   },
+   {
+    "line": 3901,
+    "msg": "Unmanaged memory load: [v2420 @ rdx_v156 (Il2CppClass<System.Type[]>)+40]"
+   },
+   {
+    "line": 3903,
+    "msg": "Method not found @18032B9C0"
+   },
+   {
+    "line": 3913,
+    "msg": "Method not found @18032C370"
+   },
+   {
+    "line": 3923,
+    "msg": "Unmanaged memory load: [v2448 @ rdx_v154 (Il2CppClass<System.Type[]>)+40]"
+   },
+   {
+    "line": 3925,
+    "msg": "Method not found @18032B9C0"
+   },
+   {
+    "line": 3935,
+    "msg": "Method not found @18032C370"
+   },
+   {
+    "line": 3984,
+    "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+C4]"
+   },
+   {
+    "line": 3986,
+    "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+C8]"
+   },
+   {
+    "line": 3989,
+    "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+C4]"
+   },
+   {
+    "line": 3991,
+    "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+C8]"
+   },
+   {
+    "line": 4003,
+    "msg": "Unmanaged memory load: [v2499 @ r8_v68 (Il2CppClass<UnityEngine.Object>)+2D0]"
+   },
+   {
+    "line": 4005,
+    "msg": "Indirect call: [v2499 @ r8_v68 (Il2CppClass<UnityEngine.Object>)+2C8] (should have been resolved before IL gen)"
+   },
+   {
+    "line": 4061,
+    "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+B4]"
+   },
+   {
+    "line": 4063,
+    "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+B8]"
+   },
+   {
+    "line": 4066,
+    "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+B4]"
+   },
+   {
+    "line": 4068,
+    "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+B8]"
+   },
+   {
+    "line": 4111,
+    "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+C4]"
+   },
+   {
+    "line": 4113,
+    "msg": "Unmanaged memory load: [this @ rcx (MassageTutorial)+C8]"
+   },
+   {
+    "line": 4215,
+    "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\");"
+   },
+   {
+    "line": 4259,
+    "msg": "Unmanaged memory load: [v1963 @ rcx_v9 (UnityEngine.Transform)+18]"
+   },
+   {
+    "line": 4266,
+    "msg": "Unmanaged memory load: [v1963 @ rcx_v9 (UnityEngine.Transform)+20+v1787 @ rsi_v17 (UnityEngine.UI.CanvasScaler)*8]"
+   },
+   {
+    "line": 4271,
+    "msg": "Unmanaged memory load: [v1963 @ rcx_v9 (UnityEngine.Transform)+20+v1787 @ rsi_v17 (UnityEngine.UI.CanvasScaler)*8]"
+   },
+   {
+    "line": 4277,
+    "msg": "Unmanaged memory load: [v1963 @ rcx_v9 (UnityEngine.Transform)+20+v1787 @ rsi_v17 (UnityEngine.UI.CanvasScaler)*8]"
+   },
+   {
+    "line": 4279,
+    "msg": "Unmanaged memory load: [v1963 @ rcx_v9 (UnityEngine.Transform)+20+v1787 @ rsi_v17 (UnityEngine.UI.CanvasScaler)*8]"
+   },
+   {
+    "line": 4281,
+    "msg": "Unmanaged memory load: [v1963 @ rcx_v9 (UnityEngine.Transform)+20+v1787 @ rsi_v17 (UnityEngine.UI.CanvasScaler)*8]"
+   },
+   {
+    "line": 4299,
+    "msg": "Method not found @18032B9E0"
+   },
+   {
+    "line": 4314,
+    "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\");"
+   },
+   {
+    "line": 4315,
+    "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\");"
+   },
+   {
+    "line": 4350,
+    "msg": "Unmanaged memory load: [v384 @ rdx_v55+40]"
+   },
+   {
+    "line": 4352,
+    "msg": "Method not found @18032B9C0"
+   },
+   {
+    "line": 4359,
+    "msg": "Method not found @18032C370"
+   },
+   {
+    "line": 4368,
+    "msg": "Unmanaged memory load: [v571 @ rdx_v53+40]"
+   },
+   {
+    "line": 4370,
+    "msg": "Method not found @18032B9C0"
+   },
+   {
+    "line": 4377,
+    "msg": "Method not found @18032C370"
+   },
+   {
+    "line": 4386,
+    "msg": "Unmanaged memory load: [v643 @ rdx_v51+40]"
+   },
+   {
+    "line": 4388,
+    "msg": "Method not found @18032B9C0"
+   },
+   {
+    "line": 4395,
+    "msg": "Method not found @18032C370"
+   },
+   {
+    "line": 4404,
+    "msg": "Unmanaged memory load: [v715 @ rdx_v49+40]"
+   },
+   {
+    "line": 4406,
+    "msg": "Method not found @18032B9C0"
+   },
+   {
+    "line": 4413,
+    "msg": "Method not found @18032C370"
+   },
+   {
+    "line": 4422,
+    "msg": "Unmanaged memory load: [v787 @ rdx_v47+40]"
+   },
+   {
+    "line": 4424,
+    "msg": "Method not found @18032B9C0"
+   },
+   {
+    "line": 4431,
+    "msg": "Method not found @18032C370"
+   },
+   {
+    "line": 4472,
+    "msg": "Unmanaged memory load: [v871 @ r8_v11+5F0]"
+   },
+   {
+    "line": 4474,
+    "msg": "Indirect call: [v871 @ r8_v11+5E8] (should have been resolved before IL gen)"
+   },
+   {
+    "line": 4485,
+    "msg": "Unmanaged memory load: [v904 @ r8_v13 (Il2CppClass<UnityEngine.UI.Text>)+5F0]"
+   },
+   {
+    "line": 4507,
+    "msg": "Unmanaged memory load: [v925 @ r8_v16 (Il2CppClass<UnityEngine.UI.Text>)+5F0]"
+   },
+   {
+    "line": 4529,
+    "msg": "Unmanaged memory load: [v946 @ r8_v19 (Il2CppClass<UnityEngine.UI.Text>)+5F0]"
+   },
+   {
+    "line": 4553,
+    "msg": "Unmanaged memory load: [v1009 @ r8_v22 (Il2CppClass<UnityEngine.UI.Text>)+5F0]"
+   },
+   {
+    "line": 4574,
+    "msg": "Indirect call: [v1052 @ r8_v24+2A8] (should have been resolved before IL gen)"
+   },
+   {
+    "line": 4666,
+    "msg": "Unmanaged memory load: [v91 @ rax_v12 (UnityEngine.Vector2[])+20+v206 @ rdx_v7*8]"
+   },
+   {
+    "line": 4668,
+    "msg": "Unmanaged memory load: [v91 @ rax_v12 (UnityEngine.Vector2[])+24+v206 @ rdx_v7*8]"
+   },
+   {
+    "line": 4672,
+    "msg": "Unmanaged memory load: [v91 @ rax_v12 (UnityEngine.Vector2[])+20+v206 @ rdx_v7*8]"
+   },
+   {
+    "line": 4771,
+    "msg": "Unmanaged memory load: [v191 @ rcx_v6 (Il2CppClass<UnityEngine.Vector2>)+B8]"
+   },
+   {
+    "line": 4774,
+    "msg": "Unmanaged memory load: [v192 @ rax_v6 (Il2CppStaticFields<UnityEngine.Vector2>)+C]"
+   },
+   {
+    "line": 4793,
+    "msg": "Unmanaged memory load: [v349 @ rcx_v26 (Il2CppClass<UnityEngine.Vector2>)+B8]"
+   },
+   {
+    "line": 4798,
+    "msg": "Unmanaged memory load: [v347 @ rax_v31 (Il2CppStaticFields<UnityEngine.Vector2>)+4]"
+   },
+   {
+    "line": 4894,
+    "msg": "Method not found @18101C140"
+   },
+   {
+    "line": 4926,
+    "msg": "Method not found @18101C140"
+   },
+   {
+    "line": 4942,
+    "msg": "Indirect call: [v869 @ r8_v14 (Il2CppClass<UnityEngine.Behaviour>)+298] (should have been resolved before IL gen)"
+   },
+   {
+    "line": 4943,
+    "msg": "Unmanaged memory load: [v852 @ rax_v41+C]"
+   },
+   {
+    "line": 5005,
+    "msg": "Unmanaged memory load: [ @ r9 (<>c__DisplayClass126_0&)+10]"
+   },
+   {
+    "line": 5016,
+    "msg": "Unmanaged memory load: [ @ r9 (<>c__DisplayClass126_0&)+18]"
+   },
+   {
+    "line": 5068,
+    "msg": "Unmanaged memory load: [v156 @ r8_v2 (Il2CppClass<UnityEngine.UI.Text>)+130]"
+   },
+   {
+    "line": 5070,
+    "msg": "Unmanaged memory load: [v119 @ r9_v1 (Il2CppClass<UnityEngine.UI.Graphic>)+130]"
+   },
+   {
+    "line": 5072,
+    "msg": "Unmanaged memory load: [v156 @ r8_v2 (Il2CppClass<UnityEngine.UI.Text>)+130]"
+   },
+   {
+    "line": 5075,
+    "msg": "Unmanaged memory load: [v119 @ r9_v1 (Il2CppClass<UnityEngine.UI.Graphic>)+C8]"
+   },
+   {
+    "line": 5077,
+    "msg": "Unmanaged memory load: [v172 @ rcx_v8+FFFFFFF8+v158 @ rcx_v5*8]"
+   },
+   {
+    "line": 5080,
+    "msg": "Indirect call: [v119 @ r9_v1 (Il2CppClass<UnityEngine.UI.Graphic>)+5D8] (should have been resolved before IL gen)"
+   },
+   {
+    "line": 5085,
+    "msg": "Indirect call: [v252 @ rdx_v10 (Il2CppClass<UnityEngine.UI.Graphic>)+628] (should have been resolved before IL gen)"
+   },
+   {
+    "line": 5091,
+    "msg": "Indirect call: [v282 @ rdx_v12 (Il2CppClass<UnityEngine.UI.Graphic>)+658] (should have been resolved before IL gen)"
+   },
+   {
+    "line": 5095,
+    "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Not implemented instruction: \\\"imul r8d\\\"\");"
+   },
+   {
+    "line": 5096,
+    "msg": "Cpp2ILHelpers.NoteDecompilerIssue(\"Not implemented instruction: \\\"imul r8d\\\"\");"
+   },
+   {
+    "line": 5102,
+    "msg": "Method not found @1811B2C80"
+   },
+   {
+    "line": 5128,
+    "msg": "Method not found @1803B1560"
+   },
+   {
+    "line": 5190,
+    "msg": "Unmanaged memory load: [v155 @ rdx_v22 (Il2CppClass<System.Type[]>)+40]"
+   },
+   {
+    "line": 5192,
+    "msg": "Method not found @18032B9C0"
+   },
+   {
+    "line": 5199,
+    "msg": "Method not found @18032C370"
+   },
+   {
+    "line": 5211,
+    "msg": "Unmanaged memory load: [v318 @ rdx_v20 (Il2CppClass<System.Type[]>)+40]"
+   },
+   {
+    "line": 5213,
+    "msg": "Method not found @18032B9C0"
+   },
+   {
+    "line": 5220,
+    "msg": "Method not found @18032C370"
+   },
+   {
+    "line": 5283,
+    "msg": "Unmanaged memory load: [v159 @ rdx_v31 (Il2CppClass<System.Type[]>)+40]"
+   },
+   {
+    "line": 5285,
+    "msg": "Method not found @18032B9C0"
+   },
+   {
+    "line": 5292,
+    "msg": "Method not found @18032C370"
+   },
+   {
+    "line": 5304,
+    "msg": "Unmanaged memory load: [v337 @ rdx_v29 (Il2CppClass<System.Type[]>)+40]"
+   },
+   {
+    "line": 5306,
+    "msg": "Method not found @18032B9C0"
+   },
+   {
+    "line": 5313,
+    "msg": "Method not found @18032C370"
+   },
+   {
+    "line": 5380,
+    "msg": "Unmanaged memory load: [181F45A80]"
+   }
+  ],
+  "hypothesis_labels": 5,
+  "forbidden": {
+   "ILSpy could not decompile": 0,
+   "Error decompiling": 0,
+   "NotImplementedException": 0
+  }
+ }
+}
