@@ -402,272 +402,150 @@ namespace WRMY.Lobby
 			{
 				return;
 			}
+			Vector2 dir;
 			int fallback;
-			if (!Input.GetKeyDown(KeyCode.RightArrow))
+			if (Input.GetKeyDown(KeyCode.RightArrow))
 			{
-				if (!Input.GetKeyDown(KeyCode.LeftArrow))
-				{
-					if (!Input.GetKeyDown(KeyCode.UpArrow))
-					{
-						if (!Input.GetKeyDown(KeyCode.DownArrow))
-						{
-							goto IL_00ec;
-						}
-						goto IL_0126;
-					}
-					fallback = -1;
-				}
-				else
-				{
-					fallback = -1;
-				}
-				goto IL_0134;
+				dir = Vector2.right;
+				fallback = 1;
 			}
-			goto IL_0126;
-			IL_0126:
-			fallback = 1;
-			goto IL_0134;
-			IL_0134:
-			Vector2 dir = default;
+			else if (Input.GetKeyDown(KeyCode.LeftArrow))
+			{
+				dir = Vector2.left;
+				fallback = -1;
+			}
+			else if (Input.GetKeyDown(KeyCode.UpArrow))
+			{
+				dir = Vector2.up;
+				fallback = -1;
+			}
+			else if (Input.GetKeyDown(KeyCode.DownArrow))
+			{
+				dir = Vector2.down;
+				fallback = 1;
+			}
+			else
+			{
+				Animate();
+				return;
+			}
 			Step(dir, fallback);
-			goto IL_00ec;
-			IL_00ec:
 			Animate();
 		}
 
-		private unsafe void Step(Vector2 dir, int fallback)
+		private void Step(Vector2 dir, int fallback)
 		{
-			Part[][] pages = Pages;
-			int page = _page;
+			Part[] array = Pages[_page];
 			Marker[] markers = _markers;
-			System.Int32Enum[] array = (System.Int32Enum[])(object)pages[page];
-			Part part = _part;
-			Marker marker = markers[(int)part];
-			Vector2 vector = dir;
-			Part? part2 = (Part?)(object)0;
-			float num = 3.4028235E+38f;
-			Part? part3 = (Part?)(object)0;
-			float x = default;
-			float x2 = default;
-			object obj2 = default;
-			object obj3 = default;
-			object obj5 = default;
-			for (Part? part4 = (Part?)(object)0; part4 < (object)array.Length; part4 = part3)
+			Marker marker = markers[(int)_part];
+			Part? best = null;
+			float bestDist = float.MaxValue;
+			for (int i = 0; i < array.Length; i++)
 			{
-				Marker[] markers2 = _markers;
-				Part part5 = Part.BreastLeft;
-				if ((nint)0 != (nint)_part)
+				Part candidate = array[i];
+				if (candidate == _part)
 				{
-					vector = (Vector2)markers2[(int)part5];
-					if (markers2[(int)part5] != null && markers[(int)part] != null)
+					continue;
+				}
+				Marker other = markers[(int)candidate];
+				if (other == null || marker == null)
+				{
+					continue;
+				}
+				Vector3 vector = Local(other.root.position);
+				Vector3 vector2 = Local(marker.root.position);
+				float dx = vector.x - vector2.x;
+				float dy = vector.y - vector2.y;
+				float dot = dx * dir.x + dy * dir.y;
+				float cone = Mathf.Abs(dy * dir.x) + Mathf.Abs(dx * dir.y);
+				if (cone < dot)
+				{
+					float dist = dx * dx + dy * dy;
+					if (bestDist > dist)
 					{
-						Vector3 position = ((Transform)0).position;
-						Vector3 vector2 = _root.InverseTransformPoint((Vector3)(&x));
-						Vector3 position2 = marker.root.position;
-						Vector3 vector3 = _root.InverseTransformPoint((Vector3)(&x2));
-						float num2 = vector2.x - vector3.x;
-						object obj = obj2 - obj3;
-						object obj4 = obj * obj5;
-						object obj6 = obj * dir;
-						float num3 = num2 * (float)dir;
-						object obj7 = obj6 & 0;
-						float num4 = num3 + (float)obj4;
-						float num5 = num2 * (float)obj5;
-						float num6 = num5 & 0;
-						float num7 = (float)obj7 + num6;
-						bool flag = !(num7 < num4);
-						x2 = position2.x;
-						x = position.x;
-						vector = (Vector2)_root;
-						if (!flag)
-						{
-							object obj8 = obj * obj;
-							num6 = num2 * num2;
-							num7 = (float)obj8 + num6;
-							bool flag2 = !(num > num7);
-							x2 = position2.x;
-							x = position.x;
-							vector = (Vector2)_root;
-							if (!flag2)
-							{
-								num2 *= num2;
-								object obj9 = obj * obj;
-								num = (float)obj9 + num2;
-								Part? part6 = (Part)(int)System.Runtime.CompilerServices.Unsafe.AsPointer(ref array[part3]);
-								x2 = position2.x;
-								x = position.x;
-								vector = (Vector2)0;
-								part2 = part6;
-							}
-						}
+						bestDist = dist;
+						best = candidate;
 					}
 				}
-				part3 = (Part?)(object)((Nullable)part3 + 1);
 			}
-			if (part2 == (object)0)
+			if (!best.HasValue)
 			{
-				int num8 = Array.IndexOf(array, (System.Int32Enum)_part);
-				object obj10 = num8 + array.Length;
-				object obj11 = obj10 + fallback;
-				object obj12 = obj11 % array.Length;
-				part2 = (Part)(int)System.Runtime.CompilerServices.Unsafe.AsPointer(ref array[obj12]);
+				int num = Array.IndexOf(array, _part);
+				int num2 = (num + array.Length + fallback) % array.Length;
+				best = array[num2];
 			}
-			Part value = part2.Value;
+			Part value = best.Value;
 			if (value != _part)
 			{
-				Part value2 = part2.Value;
-				_part = value2;
-				float unscaledTime = Time.unscaledTime;
-				_popTime = unscaledTime;
-				float unscaledTime2 = Time.unscaledTime;
-				_swapTime = unscaledTime2;
+				_part = value;
+				_popTime = Time.unscaledTime;
+				_swapTime = Time.unscaledTime;
 				Refresh();
 			}
 		}
 
-		private unsafe void Animate()
+		private void Animate()
 		{
 			float unscaledTime = Time.unscaledTime;
-			Marker[] markers = _markers;
-			float num = unscaledTime;
-			float num2 = 0.5f;
-			object obj = 0;
-			object obj2 = 0;
-			float num10 = default;
-			float num15 = default;
-			Vector3 vector = default;
-			float num16 = default;
-			float num24 = default;
-			while ((nint)obj2 < markers.Length)
+			for (int i = 0; i < _markers.Length; i++)
 			{
-				Marker[] markers2 = _markers;
-				Marker marker = markers2[obj];
-				if (markers2[obj] != null)
+				Marker marker = _markers[i];
+				if (marker == null)
 				{
-					object obj3 = obj - _part;
-					bool flag = obj3 == null;
-					if (marker.ring != null)
-					{
-						object obj4 = obj - _part;
-						bool flag2 = obj4 == null;
-						bool flag3 = !flag2;
-						marker.ring.enabled = flag3;
-						float num3 = unscaledTime * 3f;
-						object obj5 = (Nullable)_hover >> 32;
-						object obj6 = obj5 - obj;
-						bool flag4 = obj6 == null;
-						object obj7 = flag4 & (Nullable)_hover;
-						float num4 = num3 + (float)obj;
-						float num5 = num4 * num2;
-						float num6 = num5 + num2;
-						RectTransform rectTransform = marker.ring.rectTransform;
-						nint num7 = (nint)typeof(Vector3);
-						nint num8 = 0;
-						float num9 = num10 * 1.5f;
-						float num11 = 0f * 1.5f;
-						if (obj7 != null)
-						{
-							num = 1.35f;
-						}
-						else
-						{
-							float num12 = num6 * 0.18f;
-							num = num12 + 1f;
-						}
-						float num13 = num9 * num;
-						float num14 = num11 * num;
-						rectTransform.localScale = (Vector3)(&num15);
-						if (obj7 == null)
-						{
-							num13 = num10;
-						}
-						marker.ring.color = (Color)(&vector);
-						num16 = num10;
-						num15 = num10;
-						float num17 = num10;
-						num2 = 0.5f;
-					}
-					if (marker.dot != null)
-					{
-						marker.dot.enabled = flag;
-						float num18;
-						if (0f > _popTime)
-						{
-							num18 = 1f;
-						}
-						else
-						{
-							float num19 = unscaledTime - _popTime;
-							num18 = num19 * 4f;
-							if (!(0f > num18))
-							{
-								if (num18 > 1f)
-								{
-									num18 = 1f;
-								}
-							}
-							else
-							{
-								num18 = 0f;
-							}
-						}
-						RectTransform rectTransform2 = marker.dot.rectTransform;
-						bool flag5 = (nint)obj != (nint)_part;
-						float num13 = 1f;
-						if (!flag5)
-						{
-							float num20 = 1f - num18;
-							float num21 = num20 * num20;
-							float num22 = 1f - num21;
-							if (!(0f > num22))
-							{
-								if (num22 > 1f)
-								{
-									num22 = 1f;
-								}
-							}
-							else
-							{
-								num22 = 0f;
-							}
-							float num23 = num22 * -0.79999995f;
-							num13 = num23 + 1.8f;
-						}
-						num = (float)Vector3.one;
-						float num17 = num10 * num13;
-						rectTransform2.localScale = (Vector3)(&num24);
-						num24 = num10;
-						float num14 = num10;
-						num16 = (float)Vector3.one;
-					}
+					continue;
 				}
-				markers = _markers;
-				obj++;
-				obj2 = obj;
+				bool selected = i == (int)_part;
+				if (marker.ring != null)
+				{
+					marker.ring.enabled = !selected;
+					bool hovered = _hover.HasValue && (int)_hover.Value == i;
+					// Cpp2IL lost the oscillating phase result (NoteDecompilerIssue
+					// "Method not found @1803B1560"); Mathf.PingPong with the observed
+					// 3x speed and 0.5 scale/half-offset matches the surviving IL.
+					float pulse = Mathf.PingPong(unscaledTime * 3f + (float)i, 1f);
+					float phase = pulse * 0.5f + 0.5f;
+					float scale = hovered ? 1.35f : 1f + phase * 0.18f;
+					marker.ring.rectTransform.localScale = new Vector3(1.5f * scale, 1.5f * scale, 1f);
+					marker.ring.color = WithAlpha(RingPink, phase);
+				}
+				if (marker.dot != null)
+				{
+					marker.dot.enabled = selected;
+					float pop = 1f;
+					if (!(0f > _popTime))
+					{
+						pop = Mathf.Clamp01((unscaledTime - _popTime) * 4f);
+					}
+					float scale2 = 1f;
+					if (selected)
+					{
+						float inv = 1f - pop;
+						float ease = Mathf.Clamp01(1f - inv * inv);
+						scale2 = 1.8f - 0.8f * ease;
+					}
+					marker.dot.rectTransform.localScale = new Vector3(scale2, scale2, 1f);
+					marker.dot.color = WithAlpha(Pink, 1f);
+				}
 			}
+			float fade = 1f;
 			if (!(0f > _swapTime))
 			{
-				float num25 = unscaledTime - _swapTime;
-				float num26 = num25 / 0.2f;
-				if (!(0f > num26) && num26 > 1f)
-				{
-				}
+				float elapsed = unscaledTime - _swapTime;
+				fade = Mathf.Clamp01(elapsed / 0.2f);
 			}
 			if (_zoom != null)
 			{
-				_zoom.color = (Color)(&num16);
-				num16 = num10;
+				_zoom.color = new Color(1f, 1f, 1f, fade);
 			}
 			if (_lineDiag != null)
 			{
 				Image component = _lineDiag.GetComponent<Image>();
-				component.color = (Color)(&num16);
-				num16 = num10;
+				component.color = new Color(Navy.r, Navy.g, Navy.b, fade);
 			}
 			if (_lineFlat != null)
 			{
 				Image component2 = _lineFlat.GetComponent<Image>();
-				component2.color = (Color)(&num16);
+				component2.color = new Color(Navy.r, Navy.g, Navy.b, fade);
 			}
 		}
 
@@ -1256,61 +1134,40 @@ namespace WRMY.Lobby
 			}
 		}
 
-		private unsafe void PlaceLine()
+		private void PlaceLine()
 		{
 			Marker[] markers = _markers;
-			Part part = _part;
-			Marker marker = markers[(int)part];
-			if (markers[(int)part] == null || !(_zoom != null) || !(_lineDiag != null) || !(_lineFlat != null))
+			Marker marker = markers[(int)_part];
+			if (marker == null || _zoom == null || _lineDiag == null || _lineFlat == null)
 			{
 				return;
 			}
-			Vector3 position = marker.root.position;
-			object obj = default;
-			Vector3 vector = _root.InverseTransformPoint((Vector3)(&obj));
+			Vector3 vector = Local(marker.root.position);
 			Vector3[] fourCornersArray = new Vector3[4];
 			RectTransform rectTransform = _zoom.rectTransform;
 			rectTransform.GetWorldCorners(fourCornersArray);
-			object obj2 = default;
-			Vector3 vector2 = _root.InverseTransformPoint((Vector3)(&obj2));
-			object obj3 = default;
-			Vector3 vector3 = _root.InverseTransformPoint((Vector3)(&obj3));
+			Vector3 vector2 = Local(fourCornersArray[0]);
+			Vector3 vector3 = Local(fourCornersArray[2]);
 			float num = vector2.x - vector.x;
-			object obj4 = default;
-			float num2 = (float)obj4 + 40f;
+			float num2 = vector2.y + 40f;
 			float num3 = num * 0.5f;
-			Vector2 vector4 = default;
-			float num4 = (float)vector4 - 40f;
-			bool flag = !(124f > num3);
-			float num5 = 124f;
-			if (!flag)
-			{
-				num5 = num3;
-			}
+			float num4 = vector3.y - 40f;
+			float num5 = Mathf.Min(124f, num3);
 			float num6 = num5 * (91f / 124f);
-			object obj5 = default;
-			float num7 = (float)obj5 - num6;
-			if (!(num2 > num7))
+			float num7 = Mathf.Clamp(vector.y - num6, num2, num4);
+			float num8 = vector.y - num7;
+			float num9 = num;
+			float num10 = Mathf.Abs(num8) / (91f / 124f);
+			float num11 = num9 - 20f;
+			if (num10 > num11)
 			{
-				if (num7 > num4)
-				{
-					num7 = num4;
-				}
+				num10 = num11;
 			}
-			else
-			{
-				num7 = num2;
-			}
-			float num8 = (float)obj5 - num7;
-			float num9 = vector2.x - vector.x;
-			object obj6 = num8 & 0;
-			float num10 = num9 - 20f;
-			float num11 = (float)obj6 / (91f / 124f);
-			if (num11 > num10)
-			{
-			}
-			Segment(_lineDiag, vector4, vector4);
-			Segment(_lineFlat, vector4, vector4);
+			Vector2 vector4 = new Vector2(vector.x, vector.y);
+			Vector2 vector5 = new Vector2(vector.x + num10, num7);
+			Vector2 vector6 = new Vector2(vector2.x - 20f, num7);
+			Segment(_lineDiag, vector4, vector5);
+			Segment(_lineFlat, vector5, vector6);
 		}
 
 		private Vector2 Local(Vector3 world)
