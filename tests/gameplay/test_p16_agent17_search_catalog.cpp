@@ -621,9 +621,8 @@ DG_TEST(p16_agent49_u05_u10_u11_u19_native_recovery) {
     // Native model follows the exe: each +0x238 entry carries ONE qword key at
     // +0x34 (loaded at 0x144d91c27) passed to IsSoulAcquired 0x144e2ea20;
     // loop 1 validates every entry and loop 2 requires every key acquired.
-    // The p06 oracle has_escape_special_soul model (bool field_34 + soul_ids
-    // list, first complete entry wins) diverges and its 3 vectors are not used
-    // to assert native semantics here.
+    // fix06-agent-52 aligned the p06 oracle/vectors to this all-entries AND
+    // model (tools/gameplay/p06_search_rules_oracle.py has_escape_special_soul).
     DG_CHECK(!native_has_escape_special_soul({}, {}));
     std::vector<NativeEscapeSpecialSoulEntry> esc;
     esc.push_back(NativeEscapeSpecialSoulEntry{true, true, 1});

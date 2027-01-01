@@ -82,6 +82,11 @@ BYTE_CHECKS = [
     ("u10_skip_cost_record_10_800", 0x144DE6A10, "c74424600a000000c744246420030000", "GLA ctor pushes (10,800)"),
     ("u10_skip_descriptor_meta", 0x1478EFD80, "0100400000000000", "ChallengeSkipOptions descriptor qword -> +0x40"),
     ("u11_enum_registration", 0x144D2EAB0, "4883ec2880f9017533488b051015dd03", "EBCS_SoulSearchResult enum registration 0x144d2eab0"),
+    ("u11_escape_entry", 0x144D91A70, "48895c240848896c2410488974241848897c2420", "HasEscapeSpecialSoul 0x144d91a70 entry (pdata range 0x144d91a70-0x144d91c61, 497 bytes)"),
+    ("u11_escape_empty_returns_false", 0x144D91B34, "83b840020000000f8403010000", "cmp dword [rax+0x240],0; je 0x144d91c44 (empty array returns false)"),
+    ("u11_escape_loop1_key_nonzero", 0x144D91BC5, "48837f34007478", "loop 1 requires qword[entry_obj+0x34] != 0; je 0x144d91c44"),
+    ("u11_escape_success_mov_al1", 0x144D91C40, "b001eb02", "loop 2 all acquired -> mov al,1; jmp epilogue"),
+    ("u11_escape_fail_xor_al", 0x144D91C44, "32c0", "any loop failure -> xor al,al"),
     # U13 player search data/consumer
     ("u13_character_ctor", 0x144DC1F70, "48895c24104889742418574883ec4048", "BCS_SearchModeCharacter ctor 0x144dc1f70"),
     ("u13_begin_play", 0x144DC2150, "48895c24104889742418574883ec5048", "slot 111 BeginPlay 0x144dc2150"),
@@ -141,6 +146,7 @@ FUNCTION_HASHES = [
     ("GLA_native_ctor", 0x144DE6870, 576, "656a7c44aa4f66874383a7be18c6f2937c863d18f9c7331d0f5ec60b4e18ddce"),
     ("DemoBuild_stub", 0x144480680, 4, "149b18cb33e877e776f05c98821e649edc2e0933a9af7c6a2a528d7bd3c760f2"),
     ("DemoBuild_tail_jmp_caller", 0x144D90F80, 5, "cdea7921c8cb5a3a0d4aab478acadb3dfde220e795aea1790fb93ecfb9f64154"),
+    ("U11_HasEscapeSpecialSoul", 0x144D91A70, 0x1F1, "a5225931f96ebbd10459cd77a9a995b2d64f5975ecff9cf669e0c479d8eb26ca"),
 ]
 
 # Chained-aware function digests: tuple of (chunk_va, chunk_size) in VA order; the
@@ -176,6 +182,10 @@ REL32_CHECKS = [
     ("u19_impl_grant_call", 0x144E2F416, "e8", 0x144E2E240, "collect loop calls GrantKeyItem"),
     ("u15_approve_cmd_set_flag", 0x144D726FE, "e8", 0x144E29B80, "cmd_ApproveLevelAdvance calls approval setter"),
     ("u15_approve_cmd_xor_al", 0x144D72703, "32", 0, "xor al,al right after setter (always returns false)"),
+    ("u11_escape_empty_je_target", 0x144D91B3B, "0f84", 0x144D91C44, "count+0x240==0 jumps to false"),
+    ("u11_escape_loop1_resolve_call", 0x144D91B63, "e8", 0x1414AE5B0, "loop 1 resolves each +0x238 entry"),
+    ("u11_escape_loop1_class_call", 0x144D91B9E, "e8", 0x144D063E0, "loop 1 class descriptor 0x144d063e0"),
+    ("u11_escape_loop2_acquired_call", 0x144D91C2E, "e8", 0x144E2EA20, "loop 2 IsSoulAcquired for qword[entry_obj+0x34] (loaded at 0x144d91c27)"),
 ]
 
 # Descriptor metadata qword checks: (id, va, expected_qword_hex, decoded_offset, note)
@@ -286,13 +296,20 @@ def build_report(pe: PEImage, exe_size: int, exe_sha: str, disasm: bool = False)
     # Rel32 targets
     for cid, site, opcode_hex, expected_target, note in REL32_CHECKS:
         opcode = bytes.fromhex(opcode_hex)
-        actual = pe.read_va(site, 5 if len(opcode) == 1 else len(opcode))
-        if opcode_hex == "e8" or opcode_hex == "e9":
+        if opcode_hex == "0f84":
+            read_len = 6
+        elif opcode_hex in ("e8", "e9"):
+            read_len = 5
+        else:
+            read_len = 5 if len(opcode) == 1 else len(opcode)
+        actual = pe.read_va(site, read_len)
+        if opcode_hex in ("e8", "e9", "0f84"):
             ok = False
             actual_target = None
-            if actual is not None and actual[:1] == opcode and len(actual) == 5:
-                rel = struct.unpack_from("<i", actual, 1)[0]
-                actual_target = site + 5 + rel
+            insn_len = 6 if opcode_hex == "0f84" else 5
+            if actual is not None and actual[:len(opcode)] == opcode and len(actual) == insn_len:
+                rel = struct.unpack_from("<i", actual, insn_len - 4)[0]
+                actual_target = site + insn_len + rel
                 ok = actual_target == expected_target
             add(cid, "rel32", ok, site=hex(site), opcode=opcode_hex,
                 expected_target=hex(expected_target),

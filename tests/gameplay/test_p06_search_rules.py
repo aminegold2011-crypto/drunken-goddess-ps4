@@ -46,7 +46,7 @@ EXPECTED_BY_U = {
     "U19": 6, "U20": 9, "U21": 13,
 }
 ALL_U = [f"U{i:02d}" for i in range(1, 22)]
-VECTORS_SHA256 = "c88d61b3b294c4959b9135150f4f3df66415d7613ac53076b7901821f10c6d61"
+VECTORS_SHA256 = "bdecaa6420c4246b3f6e1e15183ec2ef7aa2405e1d28ef74513294cbae7c1a88"
 
 
 def load_oracle():
@@ -532,11 +532,29 @@ class TestRuleSemantics(unittest.TestCase):
         o = self.o
         self.assertTrue(o.soul_endures_recall(["KEY_SILVER", "KEY_GODDESS_FRAGMENT"]))
         self.assertFalse(o.soul_endures_recall(["KEY_SILVER", "KEY_GOLD"]))
-        esc = [{"field_34": 0, "soul_ids": ["ICE1"]}, {"field_34": 1, "soul_ids": ["ICE1", "ICE2", "ICE3"]}]
-        self.assertTrue(o.has_escape_special_soul(esc, {"ICE1": 1, "ICE2": 2, "ICE3": 1}))
-        self.assertFalse(o.has_escape_special_soul(esc, {"ICE1": 1, "ICE2": 2}))
-        self.assertFalse(o.has_escape_special_soul([{"field_34": 0, "soul_ids": ["ICE1"]}], {"ICE1": 1}))
-        self.assertFalse(o.has_escape_special_soul([{"field_34": 1, "soul_ids": []}], {}))
+        # 0x144d91a70 all-entry AND loop: every entry resolves, matches class
+        # 0x144d063e0, carries one nonzero qword key at obj+0x34, and every
+        # key passes IsSoulAcquired 0x144e2ea20 (count > 0).
+        esc = [
+            {"resolved": True, "class_ok": True, "soul_key_34": 101},
+            {"resolved": True, "class_ok": True, "soul_key_34": 202},
+            {"resolved": True, "class_ok": True, "soul_key_34": 303},
+        ]
+        acquired = {"101": 1, "202": 2, "303": 1}
+        self.assertTrue(o.has_escape_special_soul(esc, acquired))
+        self.assertTrue(o.has_escape_special_soul(esc[1:], {202: 1, 303: 1}))
+        # Empty entry list and missing/zero/negative counts fail (AND, not OR).
+        self.assertFalse(o.has_escape_special_soul([], {"101": 1}))
+        self.assertFalse(o.has_escape_special_soul(esc, {"101": 1, "202": 2}))
+        self.assertFalse(o.has_escape_special_soul(esc, {"101": 1, "202": 0, "303": 1}))
+        self.assertFalse(o.has_escape_special_soul(esc, {"101": 1, "202": -2, "303": 1}))
+        # One bad entry rejects the whole list (unresolved/class/key 0).
+        for field, bad_value in (("resolved", False), ("class_ok", False), ("soul_key_34", 0)):
+            bad = [dict(e) for e in esc]
+            bad[1][field] = bad_value
+            self.assertFalse(o.has_escape_special_soul(bad, acquired), field)
+        # Missing explicit resolution/class fields are not assumed to pass.
+        self.assertFalse(o.has_escape_special_soul([{"soul_key_34": 101}], {"101": 1}))
 
     # U12 / U18
     def test_u12_u18_reward_flow(self):
@@ -914,7 +932,7 @@ class TestRawPEProbe(unittest.TestCase):
         data = load_json(PROBE_JSON_PATH)
         self.assertEqual(data["schema"], "dgps4.p06.search_rules_probe.v1")
         checks = data["checks"]
-        self.assertEqual(len(checks), 128)
+        self.assertEqual(len(checks), 138)
         failed = [c["id"] for c in checks if not c.get("ok")]
         self.assertEqual(failed, [])
         self.assertEqual(data["exe"]["size"], 151393064)
@@ -925,7 +943,29 @@ class TestRawPEProbe(unittest.TestCase):
         text = PROBE_JSON_PATH.read_text(encoding="utf-8")
         self.assertEqual(
             hashlib.sha256(text.encode("utf-8")).hexdigest(),
-            "a6983186fc6fcd2841c4b1cbf8c54e035a7dad3d349348da1e9c3849c1938c35",
+            "c05dd225a7080e89512bb66ba6141f9edcf41a641072f10fbe3cf81ade303dd1",
+        )
+        # U11 HasEscapeSpecialSoul 0x144d91a70 anchors (exact pdata range
+        # 0x144d91a70-0x144d91c61, 497 bytes): empty array false, loop 1
+        # key nonzero, resolve/class rel32 calls, loop 2 IsSoulAcquired call,
+        # success/fail returns and whole-function digest.
+        by_id = {c["id"]: c for c in checks}
+        for cid in (
+            "u11_escape_entry", "u11_escape_empty_returns_false",
+            "u11_escape_loop1_key_nonzero", "u11_escape_success_mov_al1",
+            "u11_escape_fail_xor_al", "u11_escape_empty_je_target",
+            "u11_escape_loop1_resolve_call", "u11_escape_loop1_class_call",
+            "u11_escape_loop2_acquired_call", "fn:U11_HasEscapeSpecialSoul",
+        ):
+            self.assertIn(cid, by_id)
+            self.assertTrue(by_id[cid]["ok"], cid)
+        self.assertEqual(by_id["u11_escape_empty_je_target"]["actual_target"], "0x144d91c44")
+        self.assertEqual(by_id["u11_escape_loop1_resolve_call"]["actual_target"], "0x1414ae5b0")
+        self.assertEqual(by_id["u11_escape_loop1_class_call"]["actual_target"], "0x144d063e0")
+        self.assertEqual(by_id["u11_escape_loop2_acquired_call"]["actual_target"], "0x144e2ea20")
+        self.assertEqual(
+            by_id["fn:U11_HasEscapeSpecialSoul"]["actual_sha256"],
+            "a5225931f96ebbd10459cd77a9a995b2d64f5975ecff9cf669e0c479d8eb26ca",
         )
 
     def test_probe_replay_against_original_exe(self):
@@ -943,7 +983,7 @@ class TestRawPEProbe(unittest.TestCase):
         combined = (proc.stdout or "") + (proc.stderr or "")
         self.assertEqual(proc.returncode, 0, combined[-2000:])
         self.assertIn("PASS", combined.upper())
-        self.assertIn("128/128", combined)
+        self.assertIn("138/138", combined)
 
 
 if __name__ == "__main__":

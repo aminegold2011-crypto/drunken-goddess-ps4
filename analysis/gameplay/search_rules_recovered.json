@@ -397,7 +397,7 @@
       ],
       "rules": [
         "SoulEnduresRecall: HasKeyItem(KEY_GODDESS_FRAGMENT) on current owned key list (+0xc8/+0xd0).",
-        "HasEscapeSpecialSoul: scans entries (list +0x238/+0x240, stride 0x28, class descriptor 0x144d063e0); entry+0x34 must be nonzero; soul_ids list must be non-empty; every listed ID must satisfy IsSoulAcquired 0x144e2ea20. First complete entry returns true.",
+        "HasEscapeSpecialSoul (0x144d91a70): count +0x240 == 0 returns false; loop 1 scans every entry (list +0x238, stride 0x28) and requires resolution (0x1414ae5b0, retry 0x1414d5a90), class descriptor 0x144d063e0 and nonzero qword[obj+0x34]; loop 2 requires every entry's obj+0x34 key to satisfy IsSoulAcquired 0x144e2ea20 (map +0x78; missing/negative/zero -> false, true iff count > 0). All entries AND; true only when every key is acquired.",
         "Cooked DA_MainGameRule fields: SelfDestructUseCount = 3, SelfDestructTrick = DA_SkillItemV2_0003, EscapeSpecialSouls = [DA_Soul_Unique_Ice01, Ice02, Ice03], CheckSkillItem = DA_SkillItemV2_0001.",
         "Strings SelfDestructTrick and EscapeSpecialSouls exist in the exe (1 ASCII occurrence each), used for property/script lookup."
       ],
@@ -800,7 +800,7 @@
     "oracle": "tools/gameplay/p06_search_rules_oracle.py",
     "vectors": {"path": "analysis/gameplay/p06_search_rules_vectors.json", "schema": "dgps4.gameplay.p06_search_rules_vectors/1", "count": 311},
     "raw_pe_probe": "tools/rev/p06_search_rules_probe.py",
-    "raw_pe_probe_json": {"path": "analysis/rev/p06_search_rules_probe.json", "size": 37727, "sha256": "a6983186fc6fcd2841c4b1cbf8c54e035a7dad3d349348da1e9c3849c1938c35", "checks": "128/128"},
+    "raw_pe_probe_json": {"path": "analysis/rev/p06_search_rules_probe.json", "size": 40359, "sha256": "c05dd225a7080e89512bb66ba6141f9edcf41a641072f10fbe3cf81ade303dd1", "checks": "138/138"},
     "u07_input_modifier_probe_json": {"path": "analysis/rev/p16_agent52_input_modifier_probe.json", "size": 86929, "sha256": "b2c3d5e00f7c7a63210d62373a61109925e949f77225ad90f3c465d9f009e775", "checks": "174/174", "model_vectors": 30},
     "doc": "docs/gameplay/search_rules_recovered.md",
     "tests": "tests/gameplay/test_p06_search_rules.py",
@@ -827,7 +827,7 @@
     {"agent": "agent-52", "branch": "agent-52/help-p16", "report": "reports/helpers/p16-agent-52.md", "highlight": "U07/C01 IMC_Search input-modifier recovery: static exe probe 174/174 checks, CDO + ModifyRawValue model, 30 oracle vectors (corpus 311), host Unicorn 25,052/0, port runtime/tests/generator"}
   ],
   "ps4_status": {
-    "host_verification": "PASS: oracle evidence pins 14/14, evidence facts 14 groups, 311 deterministic vectors, raw-PE probes 128/128 + agent-52 U07 174/174 checks",
+    "host_verification": "PASS: oracle evidence pins 14/14, evidence facts 14 groups, 311 deterministic vectors, raw-PE probes 138/138 + agent-52 U07 174/174 checks",
     "console_status": "PS4 console runtime unclaimed/console-PENDING; no Orbis/GNM hardware executed in this task",
     "port_guidance": "Host runtime must replace g03 hooks/defaults for U01-U21 with the recovered rules above (U07 modifier semantics recovered statically; runtime sensitivity TArray population remains unknown with CDO 1.0f fallback); treat CS_EVENT_060_00 unreachable and use the real T_SRS_G_NoGradient asset."
   }

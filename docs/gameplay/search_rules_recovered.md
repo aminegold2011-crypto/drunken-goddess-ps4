@@ -47,11 +47,12 @@ python -m pytest tests/gameplay/test_p06_search_rules.py tests/rev/test_p16_agen
 Observed verification (owner baseline + agent-52 closure):
 
 - `p06_search_rules_oracle.py --check`: `evidence: PASS pins=14 facts_groups=14`,
-  `vectors: 311 total`, `CHECK OK` (`118,354` bytes, SHA-256
-  `c88d61b3b294c4959b9135150f4f3df66415d7613ac53076b7901821f10c6d61`).
+  `vectors: 311 total`, `CHECK OK` (`118,624` bytes, SHA-256
+  `bdecaa6420c4246b3f6e1e15183ec2ef7aa2405e1d28ef74513294cbae7c1a88`).
 - `p06_search_rules_probe.py --check --expect-json ...`: generated JSON matches
-  `analysis/rev/p06_search_rules_probe.json` (`37,727` bytes), `checks 128/128
-  passed; failed=0`.
+  `analysis/rev/p06_search_rules_probe.json` (`40,359` bytes), `checks 138/138
+  passed; failed=0` (includes U11 `HasEscapeSpecialSoul 0x144d91a70` anchors
+  added by fix06 helper agent-29).
 - `p16_agent52_input_modifier_probe.py --expect-json ... --check`: `174/174`
   checks pass (24 window hashes, 30 model vectors, 2 labelled
   `configured_test_only`), JSON
@@ -822,10 +823,13 @@ Addresses:
   `KEY_GODDESS_FRAGMENT` (`0x147939960`), calls `HasKeyItem 0x144e2e7e0`
   (current keys `soul+0xc8/+0xd0`; ever variant `0x144e2e7a0` uses
   `+0xd8/+0xe0`).
-- `0x144d91a70` — `HasEscapeSpecialSoul`: scans subsystem list
-  `+0x238/+0x240` stride `0x28`, class `0x144d063e0`; entry `+0x34` must be
-  nonzero; `soul_ids` list must be non-empty; every ID must satisfy
-  `IsSoulAcquired 0x144e2ea20`.
+- `0x144d91a70` — `HasEscapeSpecialSoul`: count at `+0x240` == 0 returns
+  false; loop 1 scans every entry (list `+0x238`/+0x240, stride `0x28`) and
+  requires resolution (`0x1414ae5b0`, retry `0x1414d5a90`), class descriptor
+  `0x144d063e0` and nonzero `qword[obj+0x34]`; loop 2 requires every entry's
+  `obj+0x34` key to satisfy `IsSoulAcquired 0x144e2ea20` (map at `+0x78`;
+  missing/negative/zero -> false, true iff count > 0). All entries AND; true
+  only when every key is acquired.
 - Strings `SelfDestructTrick` and `EscapeSpecialSouls` exist once each in the
   exe ASCII token scan.
 
@@ -1324,9 +1328,14 @@ committed artifacts (14/14 pins, 14 fact groups):
 | `analysis/input/cooked_input_assets.json` | 85,085 | `183b0a5ae17540b43fe4d90639bb1552c5554a99182eb37507048017a91abe2e` |
 | `analysis/rev/p16_agent52_input_modifier_probe.json` | 86,929 | `b2c3d5e00f7c7a63210d62373a61109925e949f77225ad90f3c465d9f009e775` |
 
-Raw-PE probe (`tools/rev/p06_search_rules_probe.py`): 128/128 checks
-pass; JSON `analysis/rev/p06_search_rules_probe.json` (37,727 bytes, SHA-256
-`a6983186fc6fcd2841c4b1cbf8c54e035a7dad3d349348da1e9c3849c1938c35`).
+Raw-PE probe (`tools/rev/p06_search_rules_probe.py`): 138/138 checks
+pass; JSON `analysis/rev/p06_search_rules_probe.json` (40,359 bytes, SHA-256
+`c05dd225a7080e89512bb66ba6141f9edcf41a641072f10fbe3cf81ade303dd1`).
+U11 escape-soul anchors verify the `0x144d91a70` empty-count false branch,
+loop-1 key nonzero guard, rel32 calls to resolve `0x1414ae5b0` / class
+`0x144d063e0`, loop-2 `IsSoulAcquired 0x144e2ea20` call, success/fail returns
+and the full 497-byte function digest
+`a5225931f96ebbd10459cd77a9a995b2d64f5975ecff9cf669e0c479d8eb26ca`.
 
 U07 input-modifier probe (`tools/rev/p16_agent52_input_modifier_probe.py`,
 agent-52): 174/174 checks pass (by_kind: bytes 91, constant 6,
@@ -1347,8 +1356,8 @@ It records the `param3 = bIsWon` caller chain and the C09 FixedSeed
 `srand(0)`/global-0 proof.
 
 Deterministic oracle: `analysis/gameplay/p06_search_rules_vectors.json`
-(118,354 bytes, SHA-256
-`c88d61b3b294c4959b9135150f4f3df66415d7613ac53076b7901821f10c6d61`, 311
+(118,624 bytes, SHA-256
+`bdecaa6420c4246b3f6e1e15183ec2ef7aa2405e1d28ef74513294cbae7c1a88`, 311
 vectors, including 30 U07 input-modifier vectors). `--check` regenerates and
 compares byte-for-byte.
 

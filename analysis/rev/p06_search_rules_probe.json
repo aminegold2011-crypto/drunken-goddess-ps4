@@ -388,6 +388,51 @@
    "va": "0x144d2eab0"
   },
   {
+   "actual_hex": "48895c240848896c2410488974241848897c2420",
+   "expected_hex": "48895c240848896c2410488974241848897c2420",
+   "id": "u11_escape_entry",
+   "kind": "bytes",
+   "note": "HasEscapeSpecialSoul 0x144d91a70 entry (pdata range 0x144d91a70-0x144d91c61, 497 bytes)",
+   "ok": true,
+   "va": "0x144d91a70"
+  },
+  {
+   "actual_hex": "83b840020000000f8403010000",
+   "expected_hex": "83b840020000000f8403010000",
+   "id": "u11_escape_empty_returns_false",
+   "kind": "bytes",
+   "note": "cmp dword [rax+0x240],0; je 0x144d91c44 (empty array returns false)",
+   "ok": true,
+   "va": "0x144d91b34"
+  },
+  {
+   "actual_hex": "48837f34007478",
+   "expected_hex": "48837f34007478",
+   "id": "u11_escape_loop1_key_nonzero",
+   "kind": "bytes",
+   "note": "loop 1 requires qword[entry_obj+0x34] != 0; je 0x144d91c44",
+   "ok": true,
+   "va": "0x144d91bc5"
+  },
+  {
+   "actual_hex": "b001eb02",
+   "expected_hex": "b001eb02",
+   "id": "u11_escape_success_mov_al1",
+   "kind": "bytes",
+   "note": "loop 2 all acquired -> mov al,1; jmp epilogue",
+   "ok": true,
+   "va": "0x144d91c40"
+  },
+  {
+   "actual_hex": "32c0",
+   "expected_hex": "32c0",
+   "id": "u11_escape_fail_xor_al",
+   "kind": "bytes",
+   "note": "any loop failure -> xor al,al",
+   "ok": true,
+   "va": "0x144d91c44"
+  },
+  {
    "actual_hex": "48895c24104889742418574883ec4048",
    "expected_hex": "48895c24104889742418574883ec4048",
    "id": "u13_character_ctor",
@@ -761,6 +806,46 @@
    "site": "0x144d72703"
   },
   {
+   "actual_target": "0x144d91c44",
+   "expected_target": "0x144d91c44",
+   "id": "u11_escape_empty_je_target",
+   "kind": "rel32",
+   "note": "count+0x240==0 jumps to false",
+   "ok": true,
+   "opcode": "0f84",
+   "site": "0x144d91b3b"
+  },
+  {
+   "actual_target": "0x1414ae5b0",
+   "expected_target": "0x1414ae5b0",
+   "id": "u11_escape_loop1_resolve_call",
+   "kind": "rel32",
+   "note": "loop 1 resolves each +0x238 entry",
+   "ok": true,
+   "opcode": "e8",
+   "site": "0x144d91b63"
+  },
+  {
+   "actual_target": "0x144d063e0",
+   "expected_target": "0x144d063e0",
+   "id": "u11_escape_loop1_class_call",
+   "kind": "rel32",
+   "note": "loop 1 class descriptor 0x144d063e0",
+   "ok": true,
+   "opcode": "e8",
+   "site": "0x144d91b9e"
+  },
+  {
+   "actual_target": "0x144e2ea20",
+   "expected_target": "0x144e2ea20",
+   "id": "u11_escape_loop2_acquired_call",
+   "kind": "rel32",
+   "note": "loop 2 IsSoulAcquired for qword[entry_obj+0x34] (loaded at 0x144d91c27)",
+   "ok": true,
+   "opcode": "e8",
+   "site": "0x144d91c2e"
+  },
+  {
    "actual_qword_hex": "0100400000000000",
    "decoded_offset": "0x40",
    "expected_offset": "0x40",
@@ -1118,6 +1203,15 @@
    "va": "0x144d90f80"
   },
   {
+   "actual_sha256": "a5225931f96ebbd10459cd77a9a995b2d64f5975ecff9cf669e0c479d8eb26ca",
+   "expected_sha256": "a5225931f96ebbd10459cd77a9a995b2d64f5975ecff9cf669e0c479d8eb26ca",
+   "id": "fn:U11_HasEscapeSpecialSoul",
+   "kind": "function_sha256",
+   "ok": true,
+   "size": 497,
+   "va": "0x144d91a70"
+  },
+  {
    "actual_sha256": "3231489b3237979f0d98a74e2f5f387bc7a57a21a79be8d7178f28e9ddbed384",
    "chunks": [
     {
@@ -1325,8 +1419,8 @@
  "generator": "tools/rev/p06_search_rules_probe.py",
  "result": {
   "checks_failed": 0,
-  "checks_passed": 128,
-  "checks_total": 128,
+  "checks_passed": 138,
+  "checks_total": 138,
   "failed": [],
   "pass": true
  },
