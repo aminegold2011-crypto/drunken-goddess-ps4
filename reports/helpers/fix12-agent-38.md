@@ -547,6 +547,14 @@ C:/mingw64/bin/g++.exe, CMake Release, Ninja, `-DDG_BUILD_TESTS=ON`):
    - `ctest` re-run after adding the harness target ->
      `100% tests passed, 0 tests failed out of 201` (count unchanged; the new
      target is a stdin-driven harness, not a ctest test).
+   - Combined `python -m pytest tests\parity tests\gameplay -q` on the merged
+     tree -> `4 failed, 888 passed, 21 skipped, 725 subtests passed in 158.71s`.
+     The 4 failures are the already-reported p16_agent38 parity-corpus drift
+     claimed by agent-36 (`test_p16_agent38_parity.py`: byte-exact replay
+     goldens, separate manifest gate, write_corpus byte-exact regeneration;
+     `test_p16_agent38_host.py`: fam binding when recovered runtime merged) -
+     not introduced by this slice and not touched here. The earlier P17
+     agent-36 `--check` failure did not recur in this run.
 
 ## Round 2 Handoff / Next steps
 
