@@ -232,19 +232,18 @@ int main() {
   // B. run_full_round_scenario with a decoded StoryScriptRunner: the scenario
   //    bridge mirrors the original live-subsystem condition read, so turn 4
   //    (the single overkill Cheer) drives the Then branches. Script totals are
-  //    unchanged (57 scripts / 1096 commands); a13 fix12 BustPlayer F3/F4 moves
-  //    the session trace 568/32 -> 576/153 / 59cf0e5d7ee1cf6e, and a18 F5
-  //    GameOver adds 13 lifecycle rows -> 589/153 / 571eb369dfbe3c52.
+  //    corrected by F1/F2 + a13 + a18 F5: 56 scripts / 974 commands, trace
+  //    597 entries / 153 ticks / d4693f732f73531a.
   // -----------------------------------------------------------------------
   {
     auto runner = std::make_shared<StoryScriptRunner>(library);
     const ScenarioResult round =
         dg::gameplay::session::run_full_round_scenario(20261229, runner);
     CHECK_EQ(round.ticks, std::uint64_t(153));
-    CHECK_EQ(round.trace.size(), std::size_t(589));
-    CHECK_STR(round.trace_hash, std::string("571eb369dfbe3c52"));
-    CHECK_EQ(runner->executions().size(), std::size_t(57));
-    CHECK_EQ(runner->completed().size(), std::size_t(57));
+    CHECK_EQ(round.trace.size(), std::size_t(597));
+    CHECK_STR(round.trace_hash, std::string("d4693f732f73531a"));
+    CHECK_EQ(runner->executions().size(), std::size_t(56));
+    CHECK_EQ(runner->completed().size(), std::size_t(56));
     CHECK_EQ(runner->aborted().size(), std::size_t(0));
     long long commands = 0;
     int faults = 0;
@@ -326,9 +325,9 @@ int main() {
       }
       const RuntimeEngineStatus& status = engine.status();
       CHECK(status.gameplay_round_ran);
-      CHECK_STR(status.gameplay_trace_hash, std::string("571eb369dfbe3c52"));
-      CHECK_EQ(status.gameplay_script_executions, 57);
-      CHECK_EQ(status.gameplay_script_commands, 1096LL);
+      CHECK_STR(status.gameplay_trace_hash, std::string("d4693f732f73531a"));
+      CHECK_EQ(status.gameplay_script_executions, 56);
+      CHECK_EQ(status.gameplay_script_commands, 974LL);
       CHECK_EQ(status.gameplay_script_faults, 0);
       CHECK_EQ(status.gameplay_overkill_evaluations, std::uint64_t(6));
       CHECK_EQ(status.gameplay_overkill_true_count, std::uint64_t(1));

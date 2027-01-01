@@ -240,7 +240,7 @@ class ReferenceFlowIntegrationTests(unittest.TestCase):
                 "entries": 589,
                 "ticks": 153,
                 "visited_states": 15,
-                "trace_hash": "571eb369dfbe3c52",
+                "trace_hash": "d4693f732f73531a",
             },
         )
         self.assertEqual(metrics["driver_stage_events"]["bar_round_steps"], 589)

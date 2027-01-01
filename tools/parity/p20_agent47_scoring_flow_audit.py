@@ -71,11 +71,11 @@ AUDIT_VERSION = "p20-agent47-scoring-flow-v1"
 #  * tests/scoring_ui/test_scoring_ui.cpp (bind_game_over status_rows == 4)
 #  * tests/gameplay/test_main_game_session_scenario.cpp (589 entries, 153 ticks,
 #    trace_hash 571eb369dfbe3c52; seed 12345 -> 589 / 0d71289b94f44938)
-P86_SESSION_TRACE_HASH = "571eb369dfbe3c52"
-P86_SESSION_ENTRIES = 589
+P86_SESSION_TRACE_HASH = "d4693f732f73531a"
+P86_SESSION_ENTRIES = 597
 P86_SESSION_TICKS = 153
-P86_SEED12345_HASH = "0d71289b94f44938"
-P86_SEED12345_ENTRIES = 589
+P86_SEED12345_HASH = "d0bde3b8aeb579cc"
+P86_SEED12345_ENTRIES = 597
 
 DIFFICULTY_SELECTED = {
     "difficulty": "normal",

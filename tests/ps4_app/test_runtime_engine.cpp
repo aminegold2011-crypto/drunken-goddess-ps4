@@ -193,15 +193,13 @@ int main() {
   CHECK_EQ(status.gameplay_round_ticks, std::uint64_t(153));
   CHECK_EQ(status.gameplay_visited_states, std::size_t(15));
   CHECK_EQ(status.gameplay_trace_hash.size(), std::size_t(16));
-  // fix12 F8: launch_gameplay ran the 57 session scripts through
-  // StoryScriptRunner over the loaded decoded story bundle (126 scripts).
-  // a25 P03-C added the 6 overkill trace rows and turn-4 coin reward (a22
-  // AddBattleXP) on top of the a16/a49 562-entry round; a13 adds the BustPlayer
-  // end-ability, coin flip and restart rows (576 / 59cf0e5d7ee1cf6e); a18 F5
-  // adds the 13 GameOver lifecycle rows: 589 entries / 571eb369dfbe3c52
-  // (seed 20261229).
-  CHECK_STR(status.gameplay_trace_hash, std::string("571eb369dfbe3c52"));
-  CHECK_EQ(status.gameplay_script_executions, 57);
+  // fix12 F8 + F1/F2 + F3/F4 + F5: launch_gameplay ran 56 session scripts
+  // through StoryScriptRunner (single CS_EVENT_010_00 at T26 on the fresh
+  // save; corrected MarkFamWon polarity), a13 async BustPlayer (153 ticks),
+  // a18 GameOver lifecycle (+13 rows) and a60 F7 Ending_01: 597 entries /
+  // d4693f732f73531a (seed 20261229).
+  CHECK_STR(status.gameplay_trace_hash, std::string("d4693f732f73531a"));
+  CHECK_EQ(status.gameplay_script_executions, 56);
   // fix12 helper agent-49 round 2: the default StoryScriptRunner condition
   // evaluator now reads a dg::event_runtime RuntimeState (game_level=1,
   // current_phase=0, ...) with the exe-backed omitted-Value default 1, so
@@ -210,11 +208,11 @@ int main() {
   // RuntimeState with the P03-C on_overkill_evaluated bridge, so turn 4 drives
   // the BCS_ChobiCondition_FamOverkill Then branches in CS_Battle_Win If_0
   // (export 235, +5 cmds) / If_9 (export 237, TiltBoard_0+ShowOverkillBonus_0)
-  // and CS_EVENT_010_00 If_1 (export 55, +2 cmds): 1089 -> 1096 commands.
-  // Both scripts execute ShowOverkillBonus (counter below); without the shared
-  // state the count drops back to 1089 and the counter is 0.
-  CHECK_EQ(status.gameplay_script_commands, 1096LL);
-  CHECK_EQ(status.gameplay_script_show_overkill_bonus_commands, 2);
+  // and CS_EVENT_010_00 If_1 (export 55, +2 cmds). With corrected F2 only
+  // CS_EVENT_010_00 runs at T26 (59 cmds): 915 + 59 = 974 commands; the
+  // ShowOverkillBonus counter is 1 without the shared state it would be 0.
+  CHECK_EQ(status.gameplay_script_commands, 974LL);
+  CHECK_EQ(status.gameplay_script_show_overkill_bonus_commands, 1);
   CHECK_EQ(status.gameplay_script_faults, 0);
   // fix12 R2-3: every decoded OutputEvent recorded by the 56 StoryScriptRunner
   // executions is dispatched through the EventRouter into the bound runtime

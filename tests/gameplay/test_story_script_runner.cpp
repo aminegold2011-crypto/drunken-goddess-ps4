@@ -637,12 +637,12 @@ DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
     const ScenarioResult memory_runner = run_full_round_scenario(20261229);
     // a13 fix12 BustPlayer F3/F4 async coin flip: +121 ticks (WaitDelay 2.0)
     // and +8 rows vs pre-a13 568/32 (576 / 59cf0e5d7ee1cf6e); a18 F5 GameOver
-    // lifecycle adds 13 rows (WB_GameOver/growth only after script completion,
-    // gauge/delay/level-params/AddBattleXP/skip/AsyncSaveData): 589 entries,
-    // 153 ticks, hash 571eb369dfbe3c52. Script totals stay 57.
+    // lifecycle adds 13 rows; corrected F2 MarkFamWon polarity runs a single
+    // CS_EVENT_010_00 at T26 (+8 rows vs a13): 597 entries, 153 ticks, hash
+    // d4693f732f73531a. Script totals 56.
     DG_CHECK_EQ(with_runner.ticks, 153ULL);
-    DG_CHECK_EQ(with_runner.trace.size(), static_cast<std::size_t>(589));
-    DG_CHECK_EQ(with_runner.trace_hash, std::string("571eb369dfbe3c52"));
+    DG_CHECK_EQ(with_runner.trace.size(), static_cast<std::size_t>(597));
+    DG_CHECK_EQ(with_runner.trace_hash, std::string("d4693f732f73531a"));
     DG_CHECK(with_runner.trace_text == memory_runner.trace_text);
     // The decoded runner does not alter the observed session trace, while the
     // 56 dispatched session scripts really execute through ScriptVm. fix12 F2

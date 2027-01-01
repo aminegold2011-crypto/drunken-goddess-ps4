@@ -497,9 +497,8 @@ void MemoryPresentationService::hide_widget(std::string_view widget) {
     push("hide_widget", std::string(widget));
 }
 
-void MemoryPresentationService::call_widget_function(std::string_view widget,
-                                                     std::string_view function) {
-    push("widget_function", std::string(widget) + "." + std::string(function));
+void MemoryPresentationService::out_coin_ui(std::string_view widget) {
+    push("out_coin_ui", std::string(widget));
 }
 
 void MemoryPresentationService::set_text(std::string_view target, std::string_view value) {
@@ -2343,8 +2342,8 @@ void apply_battle_result_script_commands(SessionContext& ctx, std::string_view s
         ctx.record("script_command", state, tick, "HideCoinUI");
         if (ctx.presentation) {
             // BP_ChobiCommand_HideCoinUI_C: enumerate WB_MainGame_C widgets
-            // (non-empty guard) and call their local virtual OutCoinUI().
-            ctx.presentation->call_widget_function("WB_MainGame", "OutCoinUI");
+            // (non-empty guard) and call their local virtual Out Coin UI().
+            ctx.presentation->out_coin_ui("WB_MainGame");
         }
     }
     if (plan.runs_hide_overkill_bonus) {

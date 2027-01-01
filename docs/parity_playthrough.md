@@ -138,7 +138,7 @@ Header (`source: "port"`, `scenario: "p20.full_playthrough"`,
 `capture_tool: "dg_playthrough (p20 host composition)"`, `tick_rate: 60`,
 `screens: [boot, title, menu, bar_round, gameplay, search, result, save, load,
 settings, pause, video]`) records staged provenance and pins the recovered
-evidence (r15 trace hash `571eb369dfbe3c52`, r18 event-log digest
+evidence (r15 trace hash `d4693f732f73531a`, r18 event-log digest
 `6851bd110e522968`, audio cue table sha256 `5c38fa85...`, original shipping
 exe sha256 `9c657b78...`; the original executable is not re-executed by this
 host run).
@@ -146,12 +146,12 @@ host run).
 Summary `counters` (all values emitted by the run, none hand-written):
 
 ```
-audio_cue_bgm 5              audio_cue_one_shot 9        audio_cue_records 14
-audio_cue_scripts 5          script_dispatches 57        av_cue_table_sha256 5c38fa85...
-body_records 760             records 762                 final_tick 2795
+audio_cue_bgm 4              audio_cue_one_shot 9        audio_cue_records 13
+audio_cue_scripts 4          script_dispatches 56        av_cue_table_sha256 5c38fa85...
+body_records 767             records 769                 final_tick 2795
 boot_harness_records 108     boot_harness_ticks 2550     menu_bound 27
-session_entries 589          session_ticks 153           session_states 15
-session_score_records 1      session_trace_hash 571eb369dfbe3c52
+session_entries 597          session_ticks 153           session_states 15
+session_score_records 1      session_trace_hash d4693f732f73531a
 result_bound 37              result_status_rows 4
 search_coins 50              search_events 8             search_log_hash 6851bd110e522968
 search_rabbit_coin 50        search_log_hash_low32 240265576
@@ -161,14 +161,14 @@ save_profile_sha256 7d65aa32...  save_settings_sha256 e57b3c0a...  save_system_s
 
 Reference artifact committed with this task (byte-identical to a fresh run):
 
-- `analysis/parity/p20_full_playthrough.trace.jsonl` - 762 records, 105076
+- `analysis/parity/p20_full_playthrough.trace.jsonl` - 769 records, 106311
   bytes, sha256
-  `1f0bf01b7fbc39bfd44ece7d404c380e2380e86ae2c3cc48d3d27862476c3db6`.
+  `a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7`.
 - `analysis/parity/p20_trace_golden.json` - p20 golden summary produced by
   `tools/parity/p20_trace_tool.py golden` (label `p20.full_playthrough`,
-  covered screens, cue counts, save/load pairs, sha256/bytes/records); 2596
+  covered screens, cue counts, save/load pairs, sha256/bytes/records); 2624
   bytes, sha256
-  `35958d2fdbd807754f7b78e4d763648b2273438145124ae4ad661305b2a84852`.
+  `034fd86cfe0b787e9b0e70973603829a97e8aa2c48cdfe4fd4a8f688d5d41228`.
 
 ## 4. Building and running
 
@@ -204,17 +204,17 @@ produce byte-identical traces and save files:
 
 | run | sha256 | bytes | records | final tick | final screen |
 | --- | --- | ---: | ---: | ---: | --- |
-| `run1` | `1f0bf01b7fbc39bfd44ece7d404c380e2380e86ae2c3cc48d3d27862476c3db6` | 105076 | 762 | 2795 | `load` |
-| `run2` | `1f0bf01b7fbc39bfd44ece7d404c380e2380e86ae2c3cc48d3d27862476c3db6` | 105076 | 762 | 2795 | `load` |
+| `run1` | `a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7` | 106311 | 769 | 2795 | `load` |
+| `run2` | `a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7` | 106311 | 769 | 2795 | `load` |
 
 Validation commands and expected output:
 
 ```powershell
 python tools\parity\run_parity.py validate --trace analysis\parity\p20_full_playthrough.trace.jsonl
-# VALID ... records=762 source=port scenario=p20.full_playthrough screens=boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video sha256=1f0bf01b...
+# VALID ... records=769 source=port scenario=p20.full_playthrough screens=boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video sha256=a419bbc5...
 
 python tools\parity\p20_trace_tool.py validate --trace analysis\parity\p20_full_playthrough.trace.jsonl
-# PASS ... sha256=1f0bf01b... bytes=105076 records=762 covered=boot,title,menu,bar_round,search,result,pause,settings,save,load
+# PASS ... sha256=a419bbc5... bytes=106311 records=769 covered=boot,title,menu,bar_round,search,result,pause,settings,save,load
 
 python tools\parity\p20_trace_tool.py determinism `
   --trace out\run1\trace.jsonl --trace out\run2\trace.jsonl
@@ -223,7 +223,7 @@ python tools\parity\p20_trace_tool.py determinism `
 python tools\parity\p20_trace_tool.py check-golden `
   --trace analysis\parity\p20_full_playthrough.trace.jsonl `
   --golden analysis\parity\p20_trace_golden.json
-# PASS golden=p20.full_playthrough trace_sha256=1f0bf01b...
+# PASS golden=p20.full_playthrough trace_sha256=a419bbc5...
 
 # regenerate the cue table and verify it matches the committed one
 python tools\parity\p20_build_av_cue_table.py --check
@@ -263,12 +263,13 @@ Helper acceptance/integration audits are rerun against this branch:
   audio cue projection scope, original golden gate status); evidence in
   `analysis/parity/p20_agent35_acceptance_audit.json`.
 - `tools/parity/p20_agent47_scoring_flow_audit.py` (helper agent-47; fix12
-  merged-tree pins refreshed by helper agent-57 for the a57+a13+a60+a18 tree:
-  589 / 153 ticks / `571eb369dfbe3c52` / seed12345 589 / `0d71289b94f44938` /
+  merged-tree pins refreshed for the current union tree (a57 R3 + a15 fix03/par03 +
+a20 r2 F1/F2 + a49 R4 + a44 F5 + a50 F7 + out_coin_ui sink):
+  597 / 153 ticks / `d4693f732f73531a` / seed12345 597 / `d0bde3b8aeb579cc` /
   `base=800 coins=1600` / `amount=1600 coin=0->1600`): 79/79 checks PASS on the
   merged trace with default pins; `tools/parity/p20_agent31_acceptance.py run`
   with the `dg_playthrough.exe` runner: PASS on two fresh runs (identical trace
-  sha256 `1f0bf01b...`, 762 records / 105076 B), evidence in
+  sha256 `a419bbc5...`, 769 records / 106311 B), evidence in
   `analysis/parity/p20_agent31_full_run_acceptance.json`; agent-9 host
   integration 10/10 PASS (`analysis/parity/p20_agent9_host_integration.json`),
   agent-35 acceptance audit PASS (`analysis/parity/p20_agent35_acceptance_audit.json`),
