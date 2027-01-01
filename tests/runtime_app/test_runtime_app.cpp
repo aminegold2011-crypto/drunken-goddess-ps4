@@ -1229,10 +1229,21 @@ DG_TEST(disk_persistence_boot_roundtrip) {
   DG_CHECK(sav_bytes.size() > 100);
   DG_CHECK(sav_bytes.compare(0, 4, "GVAS") == 0);
   const std::string ini_text = read_text(save_dir + "/GameUserSettings.ini");
+  // Fresh writer emits the captured original first-run template, not a
+  // 16-key stub: 2,232 B, ";METADATA", 4 sections, finalized borderless res.
+  DG_CHECK_EQ(ini_text.size(), std::size_t{2232});
+  DG_CHECK(ini_text.rfind(";METADATA=(Diff=true, UseCommands=true)\r\n", 0) == 0);
   DG_CHECK(ini_text.find("[/Script/Bacchus.BCS_GameUserSettings]") !=
            std::string::npos);
   DG_CHECK(ini_text.find("SoundVolumeMaster=100") != std::string::npos);
   DG_CHECK(ini_text.find("MoveKeyPreset=WASD") != std::string::npos);
+  DG_CHECK(ini_text.find("BorderlessRenderResolution=(X=960,Y=720)\r\n") !=
+           std::string::npos);
+  DG_CHECK(ini_text.find("[/Script/Engine.GameUserSettings]\r\n"
+                         "bUseDesiredScreenHeight=False\r\n") != std::string::npos);
+  DG_CHECK(ini_text.find("[/Script/Bacchus.BCS_UserSettingsSubsystem]\r\n"
+                         "LastWindowTitle=Drunken Goddess Reflux\r\n") !=
+           std::string::npos);
   DG_CHECK(first.trace_text.find("summary_save kind=disk loads=1 saves=") !=
            std::string::npos);
   DG_CHECK(first.trace_text.find("system_present=1 system_version=3 "
@@ -1273,10 +1284,12 @@ DG_TEST(disk_persistence_boot_roundtrip) {
   DG_CHECK(second.trace_text.find("state=title") != std::string::npos);
   DG_CHECK(second.trace_text.find("summary_save kind=disk loads=1 saves=0") !=
            std::string::npos);
+  // The captured template carries 42 inherited UGameUserSettings key lines
+  // (58 BCS-section keys - 16 typed BCS keys) reported as unknown/preserved.
   DG_CHECK(second.trace_text.find("system_present=1 system_version=3 "
                                   "refused_newer=0 settings_found=1 "
                                   "settings_parse_ok=1 settings_recovered=0 "
-                                  "settings_written=0 settings_unknown=0") !=
+                                  "settings_written=0 settings_unknown=42") !=
            std::string::npos);
   // Subsequent runs are deterministic against the same saved state.
   const RuntimeRunResult third = run_runtime_session(second_opts);
@@ -1691,8 +1704,9 @@ DG_TEST(recovered_bcs_settings_missing_corrupt_and_paths) {
               std::string("L/PUKEY_GODDESS_SHOT_TRICK/Saved/Config/Windows/"
                           "GameUserSettings.ini"));
 
-  // Missing INI: recovered class defaults are loaded and persisted as a clean
-  // document; the second run parses it normally.
+  // Missing INI: typed defaults of the captured original first-run template
+  // (borderless 960x720) are loaded and the 2,232 B template is persisted;
+  // the second run parses it normally (42 inherited keys preserved).
   const std::string missing_cfg = tmp.file("cfg_missing");
   AppOptions options = fast_session_options();
   options.ticks = 4;
@@ -1731,7 +1745,8 @@ DG_TEST(recovered_bcs_settings_missing_corrupt_and_paths) {
     DG_CHECK_EQ(second.settings_sound_volume_master, 100);
   }
 
-  // Corrupt INI: defaults recovered, clean document rewritten, next load OK.
+  // Corrupt INI: template defaults recovered, fresh 2,232 B template written,
+  // next load OK.
   const std::string corrupt_cfg = tmp.file("cfg_corrupt");
   const std::string corrupt_ini = corrupt_cfg + "/GameUserSettings.ini";
   ensure_parent_dir(corrupt_ini);

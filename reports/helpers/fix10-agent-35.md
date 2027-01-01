@@ -292,3 +292,183 @@ What failed / was not verified:
    preset→pixel mapping for `BorderlessRenderResolution` and `MoveKeyPreset` mapping remain
    `mapped_hypothesis` and should be checked against the recovered original writer; PS4 console
    persistence remains PENDING.
+
+## Round 2 (2027-01-01) - fresh GameUserSettings.ini template parity (C++ + Python), runtime defaults + playthrough
+
+### Summary
+
+Round-1 helper branch `agent-35/help-fix10` was merged with the owner's pushed WIP
+`origin/agent-30/fix10` (`5f5762fb`) in merge commit `512e98a1` (round-1 commit `b3000b93` preserved).
+Round 2 closes the concrete INI mismatch left on the fixed tree: the port's fresh
+`GameUserSettings.ini` was a 464-byte, 1-section, 16-key file (sha256 `e57b3c0a...`), while the
+original live capture is the 2,232-byte first-run template (4 sections, 81 CRLF lines, 72 key
+lines, `;METADATA=(Diff=true, UseCommands=true)` prelude, 58 BCS-section key occurrences,
+borderless resolution `(960,720)`; sha256 `270902ab...`). The C++ and Python INI writers now
+materialize that exact template for a fresh/empty document and apply the 16 observed BCS keys in
+place; the runtime settings loader/saver, runtime_app, playthrough, migrator compatibility path,
+tests and docs are aligned. Evidence: `reports/evidence/fix10/agent35/ini_fresh_parity.json`
+(19,533 B, sha256 `b520e492...`, 52/52 checks PASS, deterministic `--check` match).
+
+Remaining gap (owner WIP, confirmed): `src/ps4_app/runtime_engine.cpp` on `agent-30/fix10`
+`5f5762fb` still uses the legacy DGRS `PersistenceService` (no BCS/INI wiring), so the agent-33
+live-capture probe still reports 14 PASS / 5 MISMATCH on the current tree: `RT-FRESH-BCS`,
+`RT-FRESH-SYSTEMDATA`, `RT-FRESH-INI`, `RT-SEEDED-ORIGINAL`, `RT-SEEDED-LEGACY`. Both INI rows
+(`INI-ORIGINAL-LOAD`, `INI-PORT-WRITE`) now PASS. No PS4 console run (console-PENDING).
+
+### Findings
+
+1. **The template is the live original file, byte for byte.** Re-extracting the 81-entry
+   `kFreshBcsGameUserSettingsIniLines[]` array embedded in `bcs_settings_ini.cpp` and joining with
+   CRLF yields 2,232 B, sha256 `270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d`
+   - identical to the a33 live original INI blob (2151 B LF, sha256
+     `015ae55c78db2045c4c686c5da3b255db70d2319aae7dd0246cd94134cc59958`) normalised to CRLF, and
+     identical to the Python `INI_FRESH_TEMPLATE_LINES` bytes. Sections in order:
+     `[ScalabilityGroups]` (12 keys), `[/Script/Bacchus.BCS_GameUserSettings]` (58 key lines =
+     16 typed BCS keys + 42 inherited `UGameUserSettings` key lines, 35 unique unknown keys),
+     `[/Script/Engine.GameUserSettings]` (1 key), `[/Script/Bacchus.BCS_UserSettingsSubsystem]`
+     (1 key), blank line after each section, ends `LastWindowTitle=Drunken Goddess Reflux\r\n\r\n`.
+2. **Typed defaults now match the persisted template.** `BorderlessRenderResolution` in the live
+   template is `(X=960,Y=720)` (the CDO/uninitialized class default is `(X=0,Y=0)`). C++
+   `load_bcs_settings()` defaults and Python fresh writes now use typed template values with
+   borderless `(960,720)`; the writer treats the uninitialized `(0,0)` sentinel as "keep the
+   template's captured `(960,720)`", while explicit non-zero values (e.g. `(1920,1080)`) overwrite it.
+   On a missing/damaged INI, C++ clears `unknown_keys` (empty document has none); after the
+   template is written and re-read, `settings_unknown=42` inherited key lines are reported
+   (runtime_app second-run assertion updated accordingly).
+3. **Fresh-materialization policy.** Empty document + missing BCS section + `create_if_missing=true`
+   -> load the 2,232 B template and apply the 16 observed keys in place (byte-identical to the live
+   capture for default settings; explicit edits touch only the requested lines, e.g.
+   volume 42 + `EBCS_TextSpeedType_Fast` + `(1920,1080)` -> 2,231 B, delta -1 B, sha256
+   `231224fe...`, idempotent on re-apply). A non-empty document lacking the BCS section keeps the
+   old behavior (append a 16-key BCS section). Existing documents stay byte-stable. Python
+   `apply_settings_to_ini(..., fresh_template=False)` preserves the old minimal 16-key 464 B output
+   (sha256 `e57b3c0a...`) for the DGRS migrator's documented "35 engine keys defaulted" contract.
+4. **Stale owner-WIP tests corrected to the recovered original policy.** Owner commit `0489f3df`
+   removed the host `SaveDataVersion <= 3` cap (original loader `0x142890130` has no upper bound;
+   writers emit FileVersion 3, preserving stored `SaveDataVersion` and accepting FileVersion 4).
+   `test_bcs_save.cpp` `version_and_envelope_refusals` and the migrator test
+   `test_full_migration_defaults_v19` still asserted the old refusals and were updated to the
+   tolerant policy observed on this branch (v19 loads and re-serializes byte-exact). No production
+   refusal logic was weakened by this helper; the assertions now match the owner's own code and the
+   original-exe evidence.
+5. **Agent-33 probe re-run on the current tree** (driver
+   `tools/rev/fix10_agent33_live_capture_probe.py` @ `origin/agent-33/help-fix10` `66bc64c3`, source
+   sha256 `393d157a...`; C++ probe source sha256 `8d61777e...`; local work-copy patches listed in
+   evidence): **19 rows, 14 PASS, 5 MISMATCH** (baseline on the pre-fix tree: 6 PASS / 13 MISMATCH).
+   `INI-PORT-WRITE` PASS (`actual: port default write: 2232 B lines=81 sections=4 keys=72 crlf=81
+   metadata=True`), `INI-ORIGINAL-LOAD` PASS (`parse_ok=1 lines=81 sections=4 keys=72
+   bcs_section_keys=58 unknown_keys=42 crlf=81 metadata=1 reserialize_exact=1 typed_ok=1
+   borderless=960x720`). All 5 remaining mismatches are the owner-WIP `RT-*` RuntimeEngine rows
+   (fresh roots write DGRS / missing INI contents; seeded original/legacy roots are not loaded /
+   migrated). Probe JSON was produced live at `work/a35_a33run_final/probe.json` (sha256
+   `8b94130ea6d5508b7d0c083109f5360f6187f48b3688f3696c99ae7be996a02f`; rebuilt rebuilds the a33
+   live manifest `217659be...` and INI `270902ab...` blobs).
+6. **Probe reporting quirk (not a port failure).** a33's
+   `py_ini_port_default_write.borderless_render_resolution` reads the *input defaults dict*
+   `[0,0]`, not the written document; the written file actually contains
+   `BorderlessRenderResolution=(X=960,Y=720)`, verified independently here by re-parsing the
+   output (`fresh_apply_output_borderless_960x720`) and by the byte-identical 2,232 B hash.
+7. **Pre-fix 464 B hash remains only in historical p20 evidence** (`analysis/parity/
+   p20_agent31_full_run_acceptance.json` and `p20_agent35_acceptance_audit.json`); it is not
+   asserted by any test/tool in this branch. `fresh_template=False` still reproduces it exactly
+   (`e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83`, 464 B).
+
+### Changes
+
+14 tracked files modified (+519/-70) plus 2 new files; no original game files, no binaries, no
+secrets. File byte counts / line counts / sha256 are pinned in the evidence `sources` block.
+
+| File | Bytes | Lines | SHA-256 (prefix) | Change |
+|---|---:|---:|---|---|
+| `src/save/src/bcs_settings_ini.cpp` | 27,132 | 707 | `653715ff` | Fresh template array (81 lines) + materialization on empty doc, borderless sentinel skip, template helpers |
+| `src/save/include/dg/save/bcs_settings_ini.hpp` | 6,480 | 134 | `10cc643e` | API/docs for fresh template helpers and write policy |
+| `src/runtime/bcs_runtime.cpp` | 11,134 | 335 | `e7701c94` | `fresh_settings_defaults()` (borderless 960x720); `load_bcs_settings` template defaults + clear unknown keys on failure |
+| `src/runtime/bcs_runtime.h` | 5,103 | 113 | `205d61db` | Docs for template-aligned defaults |
+| `src/runtime/runtime_app.cpp` | 71,815 | 1,872 | `6bdf1b1f` | Comment updated: missing/damaged INI persists original template |
+| `src/playthrough/playthrough.cpp` | 69,516 | 1,555 | `9122a890` | Settings stage writes fresh 2,232 B INI, reloads typed settings, asserts inherited unknown-key count at load stage |
+| `src/playthrough/playthrough.h` | 5,661 | 113 | `aa587876` | Stale "16 BCS keys only" comment replaced |
+| `src/save/tests/test_bcs_save.cpp` | 88,063 | 2,021 | `569231a2` | `settings_ini_new_and_errors` template checks; `version_and_envelope_refusals` owner-policy assertions |
+| `tests/runtime_app/test_runtime_app.cpp` | 108,689 | 2,539 | `aa153c13` | Fresh INI 2,232 B + second-run `settings_unknown=42` assertions; comments |
+| `tools/gameplay/bcs_save_codec.py` | 89,354 | 2,308 | `16905218` | `INI_FRESH_TEMPLATE_LINES`, `fresh_game_user_settings_ini_bytes()`, `default_game_user_settings_ini()`, `apply_settings_to_ini(fresh_template=True)` |
+| `tests/gameplay/test_bcs_save_codec.py` | 75,088 | 1,472 | `93d92349` | `test_fresh_ini_template_and_empty_document_apply` |
+| `tools/save/dgrs_to_bcs_migrate.py` | 107,341 | 2,410 | `8250e5e4` | Passes `fresh_template=False` (minimal 464 B output + warning contract preserved) |
+| `tests/gameplay/test_dgrs_to_bcs_migrate.py` | 53,918 | 1,079 | `12b4ab7d` | v19 assertions aligned with owner tolerant policy |
+| `docs/gameplay/save_format_host.md` | 40,670 | 601 | `7bc6f000` | Section 5 fresh-template write rules + runtime path; borderless live value |
+| `tools/rev/fix10_agent35_ini_parity.py` (new) | 28,418 | 575 | `f9ce6eed` | Deterministic evidence generator (re-extracts C++ template, Python parity, prefix behavior, live comparison, probe summary) |
+| `reports/evidence/fix10/agent35/ini_fresh_parity.json` (new) | 19,533 | 620 | `b520e492` | 52/52 checks PASS, no workspace/absolute paths |
+
+### Verification
+
+All commands run on `C:\dgps4-a35` with `work/build-a35` (Ninja + g++ 14.2.0) freshly rebuilt and
+`repo` = this branch tree. No PS4 hardware run.
+
+1. `python -m unittest tests.gameplay.test_bcs_save_codec tests.gameplay.test_dgrs_to_bcs_migrate`
+   -> `Ran 91 tests ... OK` (includes the new fresh-template test).
+2. `python tools\gameplay\gen_save_vectors.py --check` -> `20 vectors + manifest.json checked,
+   0 failure(s), pinned spec hashes 11/11 match`.
+3. `python tools\gameplay\build_save_format_analysis.py --check` -> `OK
+   analysis/gameplay/save_format_recovered.json (81111 bytes sha256 d927ca11...)`.
+4. `python tools\gameplay\validate_save_format.py` -> `OK analysis/gameplay/save_format_recovered.json
+   matches schema + builder; 20 vectors checked; pinned spec hashes 11/11 match`.
+5. C++ targets rebuilt: `dg_save_bcs_tests`, `dg_save_bcs_tests_ps4sim`, `dg_runtime_app_tests`,
+   `dg_playthrough_tests`, `dg_playthrough`, `dg_save_tests`, `dg_ps4_app_tests`,
+   `dg_ps4_runtime_engine_tests`. Results:
+   - `dg_save_bcs_tests.exe` -> `bcs_save tests: 726 checks, 0 failures`
+     (`settings_ini_new_and_errors` PASS, 107 checks).
+   - `dg_save_bcs_tests_ps4sim.exe` -> `bcs_save tests: 726 checks, 0 failures`.
+   - `dg_runtime_app_tests.exe` -> `Summary: 26/26 tests passed, 0 failed checks` (fresh INI 2,232 B;
+     second run parses template and reports `settings_unknown=42`).
+   - `dg_playthrough_tests.exe` -> `2 test(s) run, 0 failed`.
+   - `dg_save_tests.exe` -> `Tests: 31, Checks: 1186, Failed tests: 0, Failed checks: 0`.
+   - `dg_ps4_app_tests.exe` -> `dg_ps4_app_tests: all checks passed`.
+   - `dg_ps4_runtime_engine_tests.exe` -> `dg_ps4_runtime_engine_tests: PASS` (legacy engine tests
+     unchanged; owner WIP).
+6. `work\build-a35\bin\dg_playthrough.exe --repo-root C:\dgps4-a35\repo --out
+   work\a35_playthrough_out --trace work\a35_playthrough_out\trace.jsonl --summary
+   work\a35_playthrough_out\summary.json` -> `ok=1 records=733 body_records=731 final_tick=2674
+   final_screen=load sha256=b495452d...`; written files: `GameData.sav` 4,623 B `7d65aa32...`,
+   `SystemData.sav` 1,869 B `d007c2b8...`, `GameUserSettings.ini` 2,232 B `270902ab...`; trace
+   save (tick 2653) and load (tick 2673) of settings both report 2,232 B / `270902ab...`;
+   `save_load_verified` has `profile_equal=true`, `system_equal=true`, `settings_equal=true`.
+7. `python tools\rev\fix10_agent35_ini_parity.py --live-ini <a33 LF blob copy> --probe-json
+   <probe.json> --emit reports/evidence/fix10/agent35/ini_fresh_parity.json` -> `emitted ... bytes=19533
+   sha256=b520e492...`; `checks=52 passed=52 failed=0`; second run with `--check` -> `evidence check
+   OK: deterministic re-run matches committed JSON`. Evidence contains C++-template vs Python
+   byte equality, live LF->CRLF comparison, 52 checks; no `C:\` or workspace paths (only the
+   toolchain path `C:/mingw64/bin/g++.exe` as in round 1).
+8. Agent-33 probe re-run against the rebuilt tree (`work\a35_a33run_final\probe.json`, 19 rows):
+   14 PASS / 5 MISMATCH; `INI-PORT-WRITE` and `INI-ORIGINAL-LOAD` PASS; all remaining mismatches
+   are `RT-*` (owner WIP `runtime_engine.cpp`).
+
+What failed / was not verified:
+
+- `agent-30/fix10` @ `5f5762fb` still has **no BCS runtime wiring** in
+  `src/ps4_app/runtime_engine.cpp` (legacy DGRS `PersistenceService`). The a33 `--expect-fixed`
+  gate and a43 `--gate` cannot pass until the owner lands that wiring; the 5 `RT-*` rows above are
+  the exact remaining gaps. This helper did not modify `runtime_engine.cpp` (owner file, and the
+  owner is actively editing it).
+- `origin/agent-33/help-fix10`'s probe scripts have gaps when run outside `tools/rev` on this
+  tree (dict `.entries` maps, stale run2 tick, relative-path print); patched only in the local
+  work copy (`work/a33_probe_a35.py`) for this evidence, not committed as helper work.
+- PS4 console persistence: console-PENDING (no hardware run, as in round 1).
+- No original binaries/media committed; original captures are referenced only as hashes and
+  cross-checked against the a33 committed blobs.
+
+### Handoff / Next steps
+
+1. **Owner agent-30:** merge/rebase `agent-35/help-fix10` (or cherry-pick the INI template +
+   runtime defaults + tests) with your next `agent-30/fix10` push; the overlapping files are
+   `bcs_settings_ini.{cpp,hpp}`, `bcs_runtime.{cpp,h}`, `runtime_app.cpp`, `playthrough.cpp/.h`,
+   `test_bcs_save.cpp`, `test_runtime_app.cpp`, `bcs_save_codec.py`, `test_bcs_save_codec.py`,
+   `dgrs_to_bcs_migrate.py`, `test_dgrs_to_bcs_migrate.py`, `save_format_host.md`.
+2. **Finish `runtime_engine.cpp` BCS persistence:** fresh root should write the 2,232 B INI
+   template (now available in C++ via `fresh_bcs_game_user_settings_ini_bytes()` /
+   `load_bcs_settings()` defaults), GVAS GameData v19 / SystemData v1 `en-US`; seeded original
+   root should load and round-trip; seeded legacy DGRS root should migrate (round-1 migrator or
+   runtime path) - then rerun the a33 probe with `--expect-fixed` (row verdicts: 5 `RT-*`).
+3. **Re-run gates after owner wiring:** a33 probe `--expect-fixed`, a43 gate, and this helper's
+   evidence generator if any defaults/templates change. `tools/rev/fix10_agent35_ini_parity.py`
+   `--check` needs the same `--live-ini`/`--probe-json` arguments used for emission (extract the
+   two a33 blobs via `git show origin/agent-33/help-fix10:...`).
+4. **Console:** once the host/CI tree is green, verify the same fresh INI bytes and GVAS saves on
+   PS4 hardware (console-PENDING here).

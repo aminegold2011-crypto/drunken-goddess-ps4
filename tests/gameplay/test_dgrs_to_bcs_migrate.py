@@ -365,10 +365,11 @@ class DgrsToBcsMigrateTests(unittest.TestCase):
             self.assertEqual(g["ChallengeBattleRound"], 0)
             self.assertFalse(g["bChallengeBattleUsesLevel4"])
             self.assertEqual(g["ChallengeBGMGameLevel"], 0)
-            # v19 is above the pre-fix host codec cap 3.
-            with self.assertRaises(codec.CodecError) as cm:
-                codec.load_typed(gd_bytes)
-            self.assertEqual(cm.exception.code, "UNSUPPORTED_VERSION")
+            # Owner-branch policy (agent-2, 0489f3df) removed the old host
+            # codec cap 3: live SaveDataVersion 19 loads and re-saves byte-exact.
+            g_tf = codec.load_typed(gd_bytes)
+            self.assertEqual(g_tf.values["SaveDataVersion"], 19)
+            self.assertEqual(codec.save_typed(g_tf), gd_bytes)
 
             # --- ChallengeData ------------------------------------------------
             cd_bytes = (out / "ChallengeData.sav").read_bytes()
@@ -382,9 +383,9 @@ class DgrsToBcsMigrateTests(unittest.TestCase):
             self.assertTrue(cd.values["bChallengeBattleUsesLevel4"])
             self.assertEqual(cd.values["ChallengeBGMGameLevel"], 3)
             self.assertEqual(cd.values["LastSavedTime"], 0)
-            with self.assertRaises(codec.CodecError) as cm:
-                codec.load_typed(cd_bytes)
-            self.assertEqual(cm.exception.code, "UNSUPPORTED_VERSION")
+            cd_tf = codec.load_typed(cd_bytes)
+            self.assertEqual(cd_tf.values["SaveDataVersion"], 19)
+            self.assertEqual(codec.save_typed(cd_tf), cd_bytes)
 
             # --- SystemData ---------------------------------------------------
             sd = typed_file(out / "SystemData.sav")

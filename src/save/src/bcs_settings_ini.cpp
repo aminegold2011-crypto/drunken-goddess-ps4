@@ -526,15 +526,44 @@ Result<void> apply_bcs_game_user_settings_to_ini(IniDocument& document,
         {"bMoveKeyPresetInitialized",
          settings.move_key_preset_initialized ? "True" : "False"},
     };
-    const bool exists = document.has_section(section);
+    bool exists = document.has_section(section);
     if (!exists && !create_if_missing) {
         return Result<void>::failure(ErrorCode::NotFound,
                                      std::string("INI section [") + section +
                                          "] is missing");
     }
+    // Fresh document (missing file, empty file, or a corrupt file replaced by
+    // the caller with an empty document): materialize the captured original
+    // first-run GameUserSettings.ini (4 sections / 72 keys / ";METADATA" /
+    // CRLF / 2,232 B, sha256 270902ab...) instead of emitting a lone BCS
+    // section with 16 keys.  Documents that already have lines but lack the
+    // BCS section keep the old append-section behavior.
+    const bool fresh_template = !exists && document.lines.empty();
+    if (fresh_template) {
+        Result<IniDocument> parsed_template =
+            IniDocument::parse(fresh_bcs_game_user_settings_ini_bytes());
+        if (!parsed_template.ok()) {
+            return Result<void>::failure(
+                ErrorCode::ParseError,
+                "fresh GameUserSettings.ini template failed to parse");
+        }
+        document = parsed_template.take();
+        exists = true;
+    }
     for (size_t i = 0; i < observed_keys.size(); ++i) {
         const std::string& key = observed_keys[i].first;
         const std::string& value = observed_keys[i].second;
+        // The captured first-run original holds BorderlessRenderResolution=
+        // (X=960,Y=720).  The uninitialized class default (0,0) is not a real
+        // resolution and appears in no observed original INI; keep the
+        // template's captured value when the caller supplies that sentinel
+        // while materializing a fresh document.  Explicit non-zero values
+        // overwrite it; existing documents keep document-local set semantics.
+        if (fresh_template && key == "BorderlessRenderResolution" &&
+            settings.borderless_render_resolution_x == 0 &&
+            settings.borderless_render_resolution_y == 0) {
+            continue;
+        }
         if (document.find(section, key) != nullptr) {
             if (!document.set(section, key, value)) {
                 return Result<void>::failure(ErrorCode::ValidationFailed,

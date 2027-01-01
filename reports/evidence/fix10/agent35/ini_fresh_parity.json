@@ -1,0 +1,620 @@
+{
+ "agent33_probe_recheck": {
+  "cpp_probe_exe_build": "manual C:/mingw64/bin/g++.exe 14.2.0 compile/link of the a33 probe source against work/build-a35 static libs (dg_ps4_app, dg_save, dg_ui, ...); ctest target not added to this branch",
+  "cpp_probe_source": "tests/ps4_app/test_fix10_agent33_live_save_probe.cpp @ origin/agent-33/help-fix10 66bc64c3",
+  "cpp_probe_source_sha256": "8d61777e797b1c6f1a31f978e5cb57330e7a884fcbc0d8bc7592f5c9be7cac54",
+  "driver": "tools/rev/fix10_agent33_live_capture_probe.py @ origin/agent-33/help-fix10 66bc64c3 (work-copy re-run)",
+  "driver_commit": "66bc64c30f333fc98696c5f77dbdfa1e2f5ce0be",
+  "driver_source_sha256": "393d157a70a972960697bd3f1f5956afd0cc76132a602474a434c2fab108cee2",
+  "ini_rows": [
+   {
+    "actual_port": "parse_ok=1 lines=81 sections=4 keys=72 bcs_section_keys=58 unknown_keys=42 crlf=81 metadata=1 reserialize_exact=1 typed_ok=1 borderless=960x720",
+    "expected_original": "parses 81 CRLF lines/4 sections/72 keys/58 keys in the BCS_GameUserSettings section (16 typed + 42 inherited UGameUserSettings keys reported unknown)/;METADATA, byte-exact reserialize, typed BCS values (Borderless 960x720)",
+    "id": "INI-ORIGINAL-LOAD",
+    "verdict": "PASS"
+   },
+   {
+    "actual_port": "port default write: 2232 B lines=81 sections=4 keys=72 crlf=81 metadata=True borderless=[0, 0]",
+    "expected_original": "original live INI: 81 lines/4 sections/72 keys/;METADATA/CRLF; writer should preserve/emit original-faithful structure and reflect active resolution",
+    "id": "INI-PORT-WRITE",
+    "verdict": "PASS"
+   }
+  ],
+  "local_work_copy_patches": [
+   "REPO set to the repo path (copy runs outside tools/rev)",
+   "a33 manifest/INI evidence paths redirected to local copies extracted from origin/agent-33/help-fix10",
+   "SeenSkillRanks .entries -> dict .items() fallback (owner Python codec maps are dicts)",
+   "GameData run2 expected tick 639343730284250000 -> 639343705084250000 (live capture value)",
+   "emit print uses absolute path (relative_to(REPO) fails for work path)"
+  ],
+  "mismatch_rows": [
+   {
+    "actual_port": "init_ok=1 save_load_ok=1 files=['save/profile.sav:44475253', 'save/profile.sav.bak:44475253'] dgrs_files=2 saves=2 loads=2",
+    "id": "RT-FRESH-BCS",
+    "root_cause": "src/ps4_app/runtime_engine.cpp builds dg::persistence::PersistenceService over DGRS stores (legacy clean-room schema/paths); zero BCS/GVAS references under src/ps4_app",
+    "severity": "high",
+    "verdict": "MISMATCH"
+   },
+   {
+    "actual_port": "no SystemData.sav at save root (fresh RuntimeEngine wrote DGRS legacy files only)",
+    "id": "RT-FRESH-SYSTEMDATA",
+    "root_cause": "port writes v3 en-US / bcs_system_culture.sav fixture; original live writes v1 en",
+    "severity": "high",
+    "verdict": "MISMATCH"
+   },
+   {
+    "actual_port": "no GameUserSettings.ini at save root (fresh RuntimeEngine wrote DGRS legacy files only)",
+    "id": "RT-FRESH-INI",
+    "root_cause": "PS4 runtime uses legacy DGRS config/settings.sav instead of GameUserSettings.ini",
+    "severity": "medium",
+    "verdict": "MISMATCH"
+   },
+   {
+    "actual_port": "init_ok=1 start_ok=1 init_has_game_save=0 loads=1 boot_phase=title boot_language=en last_error='' files=['GameData.sav:47564153', 'GameUserSettings.ini:3b4d4554', 'SystemData.sav:47564153']",
+    "id": "RT-SEEDED-ORIGINAL",
+    "root_cause": "PersistenceService probes only legacy DGRS paths (save/save/profile.sav); the live original GameData.sav/SystemData.sav at the BCS root are ignored/unreadable, and GameData v19 is refused by the cap-3 gate",
+    "severity": "high",
+    "verdict": "MISMATCH"
+   },
+   {
+    "actual_port": "init_ok=1 init_has_game_save=1 files=['save/profile.sav:44475253', 'save/profile.sav.bak:44475253']",
+    "id": "RT-SEEDED-LEGACY",
+    "root_cause": "no BCS<->legacy conversion/migration exists; RuntimeEngine only reads DGRS files (original Windows legacy scan 0x1461b0cf0 is a pure file move, not a DGRS loader)",
+    "severity": "medium",
+    "verdict": "MISMATCH"
+   }
+  ],
+  "pass_ids": [
+   "LIVE-GD-PY",
+   "LIVE-GD-CONTAINER",
+   "LIVE-GD-CPP",
+   "LIVE-GD-RUN2-CPP",
+   "LIVE-SYS-CPP",
+   "LIVE-SYS-PY",
+   "FILEVERSION4-CPP",
+   "FILEVERSION4-PY-TOLERANT",
+   "FUTURE-DATAVERSION-CPP",
+   "FUTURE-DATAVERSION-PY",
+   "CORRUPT-NEGATIVE",
+   "INI-ORIGINAL-LOAD",
+   "INI-PORT-WRITE",
+   "PS4-PATHS-LEGACY-SCAN"
+  ],
+  "probe_reporting_quirk": "py_ini_port_default_write.borderless_render_resolution is read from the input defaults dict (0,0), not the written document; the written document actually contains BorderlessRenderResolution=(X=960,Y=720), verified in this evidence by fresh_apply_output_borderless_960x720 and the byte-identical 2232 B hash.",
+  "py_ini_port_default_write": {
+   "borderless_render_resolution": [
+    0,
+    0
+   ],
+   "bytes": 2232,
+   "crlf_lines": 81,
+   "has_metadata_comment": true,
+   "key_value_lines": 72,
+   "lines": 81,
+   "section_count": 4,
+   "sections": [
+    "ScalabilityGroups",
+    "/Script/Bacchus.BCS_GameUserSettings",
+    "/Script/Engine.GameUserSettings",
+    "/Script/Bacchus.BCS_UserSettingsSubsystem"
+   ],
+   "sha256": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d"
+  },
+  "summary": {
+   "mismatch": 5,
+   "pass": 14,
+   "rows": 19,
+   "verdict": "MISMATCH"
+  }
+ },
+ "before": {
+  "fixed_equals_live_original_capture": true,
+  "fixed_fresh_ini_bytes": 2232,
+  "fixed_fresh_ini_sha256": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d",
+  "prefix_fresh_ini_bytes": 464,
+  "prefix_fresh_ini_sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+  "prefix_hash_found_in_p20_evidence": true,
+  "prefix_reproduced_by_fresh_template_false": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+  "source": "analysis/parity/p20_agent31_full_run_acceptance.json",
+  "source_bytes": 10041,
+  "source_sha256": "aa63b97d10e0d95f175103c128e7c185b82aeb801c5e25514936123f1bd1c133"
+ },
+ "checks": {
+  "agent33_probe_INI_ORIGINAL_LOAD_PASS": {
+   "ok": true
+  },
+  "agent33_probe_INI_PORT_WRITE_PASS": {
+   "ok": true
+  },
+  "agent33_probe_remaining_mismatches_only_RuntimeEngine": {
+   "detail": {
+    "mismatch_count": 5
+   },
+   "ok": true
+  },
+  "bcs_section_key_occurrences_58": {
+   "detail": {
+    "bcs_section_key_occurrences": 58,
+    "bcs_section_unknown_occurrences": 42,
+    "key_lines_total": 72
+   },
+   "ok": true
+  },
+  "bcs_section_unique_keys_51": {
+   "detail": 51,
+   "ok": true
+  },
+  "bcs_section_unknown_occurrences_42": {
+   "detail": {
+    "bcs_section_key_occurrences": 58,
+    "bcs_section_unknown_occurrences": 42,
+    "key_lines_total": 72
+   },
+   "ok": true
+  },
+  "cpp_template_binary_identical_to_live_original": {
+   "ok": true
+  },
+  "cpp_template_entries_81": {
+   "detail": 81,
+   "ok": true
+  },
+  "cpp_template_sha256_matches_pinned": {
+   "detail": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d",
+   "ok": true
+  },
+  "create_if_missing_false_leaves_empty_doc": {
+   "ok": true
+  },
+  "default_doc_reserialize_byte_exact": {
+   "ok": true
+  },
+  "explicit_edits_borderless": {
+   "ok": true
+  },
+  "explicit_edits_keep_scalability": {
+   "ok": true
+  },
+  "explicit_edits_keep_window_title": {
+   "ok": true
+  },
+  "explicit_edits_net_minus_1_byte": {
+   "detail": {
+    "bytes": 2231,
+    "sha256": "231224fe106abe5c3bb08ef6888e68fbf7c17581aa1503ce53a5afd1f9f86ae9"
+   },
+   "ok": true
+  },
+  "explicit_edits_no_gvas_only_keys": {
+   "ok": true
+  },
+  "explicit_edits_reapply_idempotent": {
+   "ok": true
+  },
+  "explicit_edits_reparse_unknown_unique_35": {
+   "detail": 35,
+   "ok": true
+  },
+  "explicit_edits_reparse_values": {
+   "ok": true
+  },
+  "explicit_edits_text_speed": {
+   "ok": true
+  },
+  "explicit_edits_volume": {
+   "ok": true
+  },
+  "fresh_apply_crlf_lines_81": {
+   "detail": 81,
+   "ok": true
+  },
+  "fresh_apply_empty_defaults_byte_exact_template": {
+   "detail": {
+    "port_bytes": 2232,
+    "port_sha256": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d"
+   },
+   "ok": true
+  },
+  "fresh_apply_has_metadata": {
+   "ok": true
+  },
+  "fresh_apply_key_lines_72": {
+   "detail": 72,
+   "ok": true
+  },
+  "fresh_apply_len_2232": {
+   "detail": 2232,
+   "ok": true
+  },
+  "fresh_apply_lines_81": {
+   "detail": 81,
+   "ok": true
+  },
+  "fresh_apply_output_borderless_960x720": {
+   "detail": [
+    960,
+    720
+   ],
+   "ok": true
+  },
+  "fresh_apply_output_unknown_unique_35": {
+   "detail": 35,
+   "ok": true
+  },
+  "fresh_apply_sections_4": {
+   "detail": [
+    "ScalabilityGroups",
+    "/Script/Bacchus.BCS_GameUserSettings",
+    "/Script/Engine.GameUserSettings",
+    "/Script/Bacchus.BCS_UserSettingsSubsystem"
+   ],
+   "ok": true
+  },
+  "fresh_apply_sha256_matches_live": {
+   "detail": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d",
+   "ok": true
+  },
+  "fresh_template_false_reproduces_prefix_464B_sha": {
+   "detail": {
+    "bytes": 464,
+    "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+   },
+   "ok": true
+  },
+  "fresh_template_false_single_section_16_keys": {
+   "ok": true
+  },
+  "live_original_crlf_2232_sha270902ab": {
+   "detail": {
+    "bytes": 2232,
+    "sha256": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d"
+   },
+   "ok": true
+  },
+  "live_original_lf_sha256_matches_a33_manifest": {
+   "detail": "015ae55c78db2045c4c686c5da3b255db70d2319aae7dd0246cd94134cc59958",
+   "ok": true
+  },
+  "non_empty_doc_append_old_behavior": {
+   "detail": {
+    "bytes": 513,
+    "sections": [
+     "ScalabilityGroups",
+     "/Script/Bacchus.BCS_GameUserSettings"
+    ],
+    "sha256": "6e21ff0e0006cbd03d6585c7e9fbc79afba53e94522862641b91ca2ebb82a5b2"
+   },
+   "ok": true
+  },
+  "p20_evidence_has_prefix_464B_hash": {
+   "ok": true
+  },
+  "port_fresh_writer_binary_identical_to_live_original": {
+   "ok": true
+  },
+  "python_template_entries_81": {
+   "detail": 81,
+   "ok": true
+  },
+  "python_template_len_2232": {
+   "detail": 2232,
+   "ok": true
+  },
+  "python_template_matches_cpp_bytes": {
+   "detail": {
+    "cpp_bytes": 2232,
+    "python_bytes": 2232
+   },
+   "ok": true
+  },
+  "python_template_sha256_matches_pinned": {
+   "detail": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d",
+   "ok": true
+  },
+  "reapply_reloaded_typed_values_byte_idempotent": {
+   "ok": true
+  },
+  "template_crlf_lines_81": {
+   "detail": 81,
+   "ok": true
+  },
+  "template_ends_with_blank_crlf": {
+   "ok": true
+  },
+  "template_key_lines_72": {
+   "detail": 72,
+   "ok": true
+  },
+  "template_lines_81": {
+   "detail": 81,
+   "ok": true
+  },
+  "template_metadata_prelude": {
+   "ok": true
+  },
+  "template_no_lf_without_cr": {
+   "ok": true
+  },
+  "template_sections_4": {
+   "detail": [
+    "ScalabilityGroups",
+    "/Script/Bacchus.BCS_GameUserSettings",
+    "/Script/Engine.GameUserSettings",
+    "/Script/Bacchus.BCS_UserSettingsSubsystem"
+   ],
+   "ok": true
+  },
+  "template_typed_defaults_with_borderless_960x720": {
+   "detail": {
+    "borderless": [
+     960,
+     720
+    ]
+   },
+   "ok": true
+  },
+  "template_typed_unknown_unique_35": {
+   "detail": 35,
+   "ok": true
+  }
+ },
+ "explicit_edits": {
+  "borderless_1920x1080": true,
+  "bytes": 2231,
+  "delta_vs_template": -1,
+  "sha256": "231224fe106abe5c3bb08ef6888e68fbf7c17581aa1503ce53a5afd1f9f86ae9",
+  "text_speed_fast": true,
+  "volume_42": true
+ },
+ "failures": [],
+ "live_original": {
+  "blob_eol": "LF",
+  "crlf_bytes": 2232,
+  "crlf_sha256": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d",
+  "lf_bytes": 2151,
+  "lf_sha256": "015ae55c78db2045c4c686c5da3b255db70d2319aae7dd0246cd94134cc59958",
+  "normalized_to": "CRLF",
+  "provided": true,
+  "source": "reports/evidence/fix10/agent33/GameUserSettings.original_live_270902ab.ini"
+ },
+ "playthrough_run_observed": {
+  "files_from_trace": {
+   "GameData": {
+    "bytes": 4623,
+    "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"
+   },
+   "SystemData": {
+    "bytes": 1869,
+    "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071"
+   },
+   "settings": {
+    "bytes": 2232,
+    "sha256": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d"
+   }
+  },
+  "save_load_verified": {
+   "culture_name": "en-US",
+   "profile_equal": true,
+   "save_data_version": 3,
+   "settings_equal": true,
+   "system_equal": true
+  },
+  "settings_save_and_load_trace_sha256": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d",
+  "summary": {
+   "body_records": 731,
+   "final_screen": "load",
+   "final_tick": 2674,
+   "ok": true,
+   "records": 733,
+   "summary_sha256": "b495452d889681554a7601f2d6d8a3585c8627323174afb215765116d75c0a8f"
+  }
+ },
+ "port_fresh_write": {
+  "agent33_gate": {
+   "crlf_lines_eq_lines": true,
+   "has_metadata_comment": true,
+   "key_value_lines_ge_72": true,
+   "section_count_ge_4": true
+  },
+  "borderless_render_resolution_output": [
+   960,
+   720
+  ],
+  "byte_identical_to_live_original": true,
+  "byte_identical_to_template": true,
+  "bytes": 2232,
+  "crlf_lines": 81,
+  "has_metadata_comment": true,
+  "key_value_lines": 72,
+  "lines": 81,
+  "section_count": 4,
+  "sections": [
+   "ScalabilityGroups",
+   "/Script/Bacchus.BCS_GameUserSettings",
+   "/Script/Engine.GameUserSettings",
+   "/Script/Bacchus.BCS_UserSettingsSubsystem"
+  ],
+  "sha256": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d"
+ },
+ "prefix_behavior_preserved": {
+  "fresh_template_false": {
+   "bytes": 464,
+   "keys": 16,
+   "sections": [
+    "/Script/Bacchus.BCS_GameUserSettings"
+   ],
+   "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+  },
+  "non_empty_doc_append": {
+   "bcs_keys": 16,
+   "bytes": 513,
+   "sections": [
+    "ScalabilityGroups",
+    "/Script/Bacchus.BCS_GameUserSettings"
+   ],
+   "sha256": "6e21ff0e0006cbd03d6585c7e9fbc79afba53e94522862641b91ca2ebb82a5b2"
+  }
+ },
+ "runtime_app_run_observed": {
+  "fresh_missing_ini": "2232 B template written; second run parses template and reports settings_unknown=42",
+  "tests": "26/26 passed, 0 failed checks"
+ },
+ "schema": "fix10-agent35.ini-fresh-parity/1",
+ "sources": {
+  "docs/gameplay/save_format_host.md": {
+   "bytes": 40670,
+   "lines": 601,
+   "sha256": "7bc6f000433123af459082b8040cf572aea8cf1b6097a821bdaaf735f6bab031"
+  },
+  "src/playthrough/playthrough.cpp": {
+   "bytes": 69516,
+   "lines": 1555,
+   "sha256": "9122a89038133cb39de2b3bb9173bcae9cab4a2154f7db1cf74231ebdc4096d2"
+  },
+  "src/playthrough/playthrough.h": {
+   "bytes": 5661,
+   "lines": 113,
+   "sha256": "aa587876dd251a098234fe7fd6c623f9b1cd9a3170232d6d02876b29be886f7d"
+  },
+  "src/runtime/bcs_runtime.cpp": {
+   "bytes": 11134,
+   "lines": 335,
+   "sha256": "e7701c9442b4a0c1dcbe8783c593bbead29719f2207b3f51778eafe73f439a48"
+  },
+  "src/runtime/bcs_runtime.h": {
+   "bytes": 5103,
+   "lines": 113,
+   "sha256": "205d61dbec143889653408c8a3c6fdf4c3b663b1eb63776c838cdea61f3aa7ca"
+  },
+  "src/runtime/runtime_app.cpp": {
+   "bytes": 71815,
+   "lines": 1872,
+   "sha256": "6bdf1b1f7f68fc4946d396827b4db3db3ba2fd4beecec64f0edea06e7321beb0"
+  },
+  "src/save/include/dg/save/bcs_settings_ini.hpp": {
+   "bytes": 6480,
+   "lines": 134,
+   "sha256": "10cc643e3cb9aa2dcf79a50018b8c6cd74f2fa40775ac3fe82f820e39e12d2cc"
+  },
+  "src/save/src/bcs_settings_ini.cpp": {
+   "bytes": 27132,
+   "lines": 707,
+   "sha256": "653715ff471b0a0faeb8c53571c585c542c854c0f96f771a7e66a39d000fc629"
+  },
+  "src/save/tests/test_bcs_save.cpp": {
+   "bytes": 88063,
+   "lines": 2021,
+   "sha256": "569231a24189cb7c1ad8bdc750311e6379426145be0ccc40f6f6e445c44328c7"
+  },
+  "tests/gameplay/test_bcs_save_codec.py": {
+   "bytes": 75088,
+   "lines": 1472,
+   "sha256": "93d92349f1e7f993466c1e0ed699eb78bf24100084025f71f0bffbf386776882"
+  },
+  "tests/gameplay/test_dgrs_to_bcs_migrate.py": {
+   "bytes": 53918,
+   "lines": 1079,
+   "sha256": "12b4ab7d6724d21e9f805b215d01685b024af93c10ee90b177f0d82aecdfe050"
+  },
+  "tests/runtime_app/test_runtime_app.cpp": {
+   "bytes": 108689,
+   "lines": 2539,
+   "sha256": "aa153c1354bcc5febdd7356fd6ed16a838d665e12269643eb272e514d7358d33"
+  },
+  "tools/gameplay/bcs_save_codec.py": {
+   "bytes": 89354,
+   "lines": 2308,
+   "sha256": "16905218cce5b9dd255fc8821beabbba60a9e1558eb1402e981a20d171324e79"
+  },
+  "tools/save/dgrs_to_bcs_migrate.py": {
+   "bytes": 107341,
+   "lines": 2410,
+   "sha256": "8250e5e4eaf62dad0783e15d36edbdb4df32aee6b1a2ab5b281ea156aa86a499"
+  }
+ },
+ "summary": {
+  "checks": 52,
+  "failed": 0,
+  "ok": true,
+  "passed": 52
+ },
+ "template": {
+  "bcs_section_key_occurrences": 58,
+  "bcs_section_unique_keys": 51,
+  "bcs_section_unknown_occurrences": 42,
+  "bcs_section_unknown_unique": 35,
+  "borderless_render_resolution": [
+   960,
+   720
+  ],
+  "bytes": 2232,
+  "cpp_template_entries": 81,
+  "cpp_template_sha256": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d",
+  "crlf_lines": 81,
+  "has_metadata_comment": true,
+  "key_lines": 72,
+  "lines": 81,
+  "python_template_matches_cpp": true,
+  "sections": [
+   "ScalabilityGroups",
+   "/Script/Bacchus.BCS_GameUserSettings",
+   "/Script/Engine.GameUserSettings",
+   "/Script/Bacchus.BCS_UserSettingsSubsystem"
+  ],
+  "sha256": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d"
+ },
+ "test_runs_observed": {
+  "commands": [
+   {
+    "command": "python -m unittest tests.gameplay.test_bcs_save_codec tests.gameplay.test_dgrs_to_bcs_migrate",
+    "result": "Ran 91 tests ... OK"
+   },
+   {
+    "command": "work/build-a35/bin/dg_save_bcs_tests.exe",
+    "result": "bcs_save tests: 726 checks, 0 failures (settings_ini_new_and_errors PASS)"
+   },
+   {
+    "command": "work/build-a35/bin/dg_save_bcs_tests_ps4sim.exe",
+    "result": "bcs_save tests: 726 checks, 0 failures"
+   },
+   {
+    "command": "work/build-a35/bin/dg_runtime_app_tests.exe",
+    "result": "Summary: 26/26 tests passed, 0 failed checks"
+   },
+   {
+    "command": "work/build-a35/bin/dg_playthrough_tests.exe",
+    "result": "2 test(s) run, 0 failed"
+   },
+   {
+    "command": "work/build-a35/bin/dg_playthrough.exe --repo-root repo --out work/a35_playthrough_out --trace work/a35_playthrough_out/trace.jsonl --summary work/a35_playthrough_out/summary.json",
+    "result": "ok=1 records=733 final_screen=load; save+load settings 2232 B sha256 270902ab...; save_load_verified settings_equal=true"
+   },
+   {
+    "command": "work/build-a35/bin/dg_save_tests.exe",
+    "result": "Tests: 31, Checks: 1186, Failed tests: 0, Failed checks: 0"
+   },
+   {
+    "command": "work/build-a35/bin/dg_ps4_app_tests.exe",
+    "result": "dg_ps4_app_tests: all checks passed"
+   },
+   {
+    "command": "work/build-a35/bin/dg_ps4_runtime_engine_tests.exe",
+    "result": "dg_ps4_runtime_engine_tests: PASS"
+   },
+   {
+    "command": "python tools/gameplay/gen_save_vectors.py --check",
+    "result": "20 vectors + manifest.json checked, 0 failure(s), pinned spec hashes 11/11 match"
+   },
+   {
+    "command": "python tools/gameplay/build_save_format_analysis.py --check",
+    "result": "OK analysis/gameplay/save_format_recovered.json (81111 bytes sha256 d927ca11728af4652525eda75a97094e669742b25a229b5c10763a45fca901bc)"
+   },
+   {
+    "command": "python tools/gameplay/validate_save_format.py",
+    "result": "OK analysis/gameplay/save_format_recovered.json matches schema + builder; 20 vectors checked; pinned spec hashes 11/11 match"
+   }
+  ],
+  "note": "observed in this helper round with the built tree (work/build-a35, g++ 14.2.0); not re-executed by this script"
+ },
+ "tool": "tools/rev/fix10_agent35_ini_parity.py"
+}

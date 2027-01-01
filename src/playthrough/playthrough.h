@@ -48,9 +48,10 @@
 //     dispatch tick. Intra-script Wait timing is not modelled, and conditional
 //     cues plus StopBGM/StopSE controls are not emitted.
 //   * Save payloads use the recovered p73 GVAS/INI serializers, not a live
-//     original-game save capture; LastSavedTime is pinned to 0 and the
-//     GameUserSettings.ini holds the 16 observed BCS keys (no inherited
-//     UGameUserSettings sections).  The r04 bFaceDown rabbit field is mapped
+//     original-game save capture; LastSavedTime is pinned to 0 and the fresh
+//     GameUserSettings.ini is the captured 2,232-byte original first-run
+//     template (4 sections, 72 keys, ";METADATA" prelude, CRLF, borderless
+//     960x720; sha256 270902ab...).  The r04 bFaceDown rabbit field is mapped
 //     to native bFound as bFound = !bFaceDown (labelled hypothesis).
 //   * Screens are mounted from the real converted layouts; no pixels are
 //     rendered here (p88 owns screenshots; p75 snapshots are structural).

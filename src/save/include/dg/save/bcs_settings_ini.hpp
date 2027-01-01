@@ -91,9 +91,22 @@ Result<BcsGameUserSettings> bcs_game_user_settings_from_ini(
 // keys observed in the original GameUserSettings.ini are updated/added in
 // observed order; DialogueTextSpeedScale and bDialogueIgnoreUserTextSpeed are
 // updated only when the file already carries them (they are absent from the
-// observed original INI even though they exist on the class).  If the section
-// is absent and create_if_missing is true, a new section is appended with the
-// 16 observed keys.  Other sections/lines are preserved.
+// observed original INI even though they exist on the class).  Other
+// sections/lines are preserved verbatim.
+//
+// Missing section:
+//   * Empty document (no lines) + create_if_missing=true: the document is
+//     materialized from fresh_bcs_game_user_settings_ini_bytes() (the live
+//     original capture: 2,232 B, 81 CRLF lines, 4 sections, 72 key lines,
+//     ";METADATA" prelude) and the 16 observed keys are applied in place.  If
+//     the caller supplies the uninitialized BorderlessRenderResolution sentinel
+//     (0,0), the template's captured (960,720) is kept (the value the original
+//     first-run wrote); an explicit non-zero value overwrites it.  With
+//     class-default settings the result is byte-identical to the capture
+//     (sha256 270902ab...).
+//   * Non-empty document without the BCS section + create_if_missing=true:
+//     a new BCS section is appended with the 16 observed keys (old behavior).
+//   * create_if_missing=false: ErrorCode::NotFound.
 Result<void> apply_bcs_game_user_settings_to_ini(IniDocument& document,
                                                  const BcsGameUserSettings& settings,
                                                  bool create_if_missing = true);
@@ -106,10 +119,12 @@ Result<std::string> serialize_ini_document(const IniDocument& document);
 // line, trailing blank CRLF line, sha256
 // 270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d).
 // Fresh PS4/runtime writes use this template so a first launch produces the
-// original-faithful INI structure (the class defaults alone would emit only
-// the BCS section with BorderlessRenderResolution=(0,0)).  Existing documents
-// are never routed through this helper: apply_bcs_game_user_settings_to_ini
-// keeps its document-local behavior for byte-stable callers (playthrough).
+// original-faithful INI structure.  apply_bcs_game_user_settings_to_ini()
+// materializes it for an empty document and save_bcs_settings() (bcs_runtime)
+// uses that path when the file is missing or unparseable; parse/typed-load of
+// the template yields BorderlessRenderResolution=(960,720), the observed
+// first-run value.  Valid existing documents are edited in place and never
+// regenerated from the template.
 std::string fresh_bcs_game_user_settings_ini_bytes();
 
 // Parses fresh_bcs_game_user_settings_ini_bytes(); serialize() is byte-exact.

@@ -1189,6 +1189,7 @@ PlaythroughResult run_playthrough(const PlaythroughOptions& options) {
     dg::save::BcsGameUserSettings settings;
     dg::save::IniDocument settings_ini;
     settings_ini.newline = "\r\n";
+    std::vector<std::string> expected_ini_unknown_keys;
     {
         const dg::save::Result<void> applied =
             dg::save::apply_bcs_game_user_settings_to_ini(settings_ini, settings, true);
@@ -1196,6 +1197,18 @@ PlaythroughResult run_playthrough(const PlaythroughOptions& options) {
             return fail("apply_bcs_game_user_settings_to_ini: " +
                         applied.error().message);
         }
+        // The fresh writer materializes the captured original template
+        // (BorderlessRenderResolution=(960,720) + inherited UGameUserSettings
+        // keys).  Its typed values and inherited keys are the saved state the
+        // load stage must reproduce byte-stably.
+        const dg::save::Result<dg::save::BcsGameUserSettings> fresh_settings =
+            dg::save::bcs_game_user_settings_from_ini(settings_ini,
+                                                     &expected_ini_unknown_keys);
+        if (!fresh_settings.ok()) {
+            return fail("bcs_game_user_settings_from_ini(GameUserSettings.ini): " +
+                        fresh_settings.error().message);
+        }
+        settings = fresh_settings.value();
     }
 
     const dg::save::Result<std::string> profile_bytes_res =
@@ -1304,9 +1317,10 @@ PlaythroughResult run_playthrough(const PlaythroughOptions& options) {
         return fail("bcs_game_user_settings_from_ini: " +
                     loaded_settings.error().message);
     }
-    if (!ini_unknown_keys.empty()) {
-        return fail("GameUserSettings.ini roundtrip has unexpected keys: " +
-                    ini_unknown_keys.front());
+    if (ini_unknown_keys != expected_ini_unknown_keys) {
+        return fail(std::string("GameUserSettings.ini roundtrip has unexpected keys: ") +
+                    (ini_unknown_keys.empty() ? std::string("<missing inherited keys>")
+                                              : ini_unknown_keys.front()));
     }
     if (loaded_profile_file.value().game != profile_file.game ||
         loaded_system_file.value().data != system_file.data ||

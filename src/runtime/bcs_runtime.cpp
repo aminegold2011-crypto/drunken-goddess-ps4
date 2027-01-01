@@ -92,6 +92,22 @@ std::string result_error_detail(const ds::Error& error) {
   return detail;
 }
 
+// Typed defaults of the original first-run GameUserSettings.ini (the captured
+// 2,232-byte template, sha256 270902ab...): BorderlessRenderResolution=
+// (960,720) and the observed BCS defaults.  Used when the INI is missing or
+// damaged so the in-memory settings match what save_bcs_settings() writes
+// (the template), and a later in-session save does not clobber the captured
+// borderless resolution with the uninitialized (0,0) CDO default.
+ds::BcsGameUserSettings fresh_settings_defaults() {
+  ds::Result<ds::IniDocument> fresh = ds::default_bcs_game_user_settings_ini();
+  if (fresh.ok()) {
+    ds::Result<ds::BcsGameUserSettings> typed =
+        ds::bcs_game_user_settings_from_ini(fresh.value());
+    if (typed.ok()) return typed.value();
+  }
+  return ds::BcsGameUserSettings{};
+}
+
 }  // namespace
 
 ds::BcsPaths bcs_runtime_paths(const std::string& local_app_data,
@@ -247,13 +263,14 @@ bool BcsBootSaveStore::save(const boot::BootSystemData& data, std::string* error
 
 BcsSettingsLoadResult load_bcs_settings(const std::string& ini_path) {
   BcsSettingsLoadResult out;
+  out.settings = fresh_settings_defaults();
   if (ini_path.empty()) {
     out.detail = "no GameUserSettings.ini path";
     return out;
   }
   std::error_code ec;
   if (!std::filesystem::is_regular_file(ini_path, ec)) {
-    out.detail = "GameUserSettings.ini not found (recovered defaults)";
+    out.detail = "GameUserSettings.ini not found (fresh captured template defaults)";
     return out;
   }
   out.file_found = true;
@@ -274,6 +291,7 @@ BcsSettingsLoadResult load_bcs_settings(const std::string& ini_path) {
       ds::bcs_game_user_settings_from_ini(parsed.value(), &out.unknown_keys);
   if (!typed.ok()) {
     out.recovered = true;
+    out.unknown_keys.clear();
     out.detail = "BCS settings validation failed: " +
                  result_error_detail(typed.error());
     return out;

@@ -944,23 +944,40 @@ TEST_CASE(version_and_envelope_refusals) {
     if (!def.ok || !future.ok || !fv4.ok) return;
 
     {
+        // Recovered original behavior: no SaveDataVersion upper bound (the
+        // shipping game writes SaveDataVersion=19; the property layout is
+        // identical and the value is preserved on re-save).
         Result<BcsSaveGame> r = load_bcs_savegame(future.bytes);
-        CHECK(!r.ok());
-        if (!r.ok()) CHECK_EQ(r.error().code, ErrorCode::UnsupportedVersion);
+        CHECK(r.ok());
+        if (r.ok()) CHECK_EQ(r.value().save_data_version, 4);
         Result<GvasDocument> generic = parse_gvas(future.bytes);
         CHECK(generic.ok());
     }
     {
+        // Recovered GVAS loader 0x142890130 accepts FileVersion >= 3 with no
+        // upper bound, so FileVersion 4 loads through the default path.
         Result<BcsSaveGame> r = load_bcs_savegame(fv4.bytes);
-        CHECK(!r.ok());
-        if (!r.ok()) CHECK_EQ(r.error().code, ErrorCode::UnsupportedVersion);
+        CHECK(r.ok());
+        if (r.ok()) CHECK_EQ(r.value().game_level, 1);
+        Result<BcsSaveGameFile> file = load_bcs_savegame_file(fv4.bytes);
+        CHECK(file.ok());
+        if (file.ok()) CHECK_EQ(file.value().unknown_fields.size(), static_cast<size_t>(0));
     }
     {
         BcsSaveGame g;
         g.save_data_version = 4;
         Result<std::string> r = save_bcs_savegame(g);
-        CHECK(!r.ok());
-        if (!r.ok()) CHECK_EQ(r.error().code, ErrorCode::UnsupportedVersion);
+        CHECK(r.ok());
+        if (r.ok()) {
+            // Writers still emit the original's FileVersion 3 while preserving
+            // the caller's SaveDataVersion value.
+            Result<GvasDocument> doc = parse_gvas(r.value());
+            CHECK(doc.ok());
+            if (doc.ok()) CHECK_EQ(doc.value().header.file_version, 3);
+            Result<BcsSaveGame> back = load_bcs_savegame(r.value());
+            CHECK(back.ok());
+            if (back.ok()) CHECK_EQ(back.value().save_data_version, 4);
+        }
         g.save_data_version = -1;
         r = save_bcs_savegame(g);
         CHECK(!r.ok());
@@ -974,8 +991,15 @@ TEST_CASE(version_and_envelope_refusals) {
         BcsSystemSaveGame sys;
         sys.save_data_version = 4;
         Result<std::string> out = save_bcs_system_savegame(sys);
-        CHECK(!out.ok());
-        if (!out.ok()) CHECK_EQ(out.error().code, ErrorCode::UnsupportedVersion);
+        CHECK(out.ok());
+        if (out.ok()) {
+            Result<GvasDocument> doc = parse_gvas(out.value());
+            CHECK(doc.ok());
+            if (doc.ok()) CHECK_EQ(doc.value().header.file_version, 3);
+            Result<BcsSystemSaveGame> back = load_bcs_system_savegame(out.value());
+            CHECK(back.ok());
+            if (back.ok()) CHECK_EQ(back.value().save_data_version, 4);
+        }
     }
     {
         std::string bad_magic = def.bytes;
@@ -1036,10 +1060,11 @@ TEST_CASE(version_and_envelope_refusals) {
         if (!r.ok()) CHECK_EQ(r.error().code, ErrorCode::ParseError);
     }
     {
-        // File version 4 also rejects typed load of a system file.
+        // FileVersion 4 is accepted by the tolerant default parse; the file is
+        // still a BCS_SaveGame, so the SystemData class check rejects it.
         Result<BcsSystemSaveFile> r = load_bcs_system_save_file(fv4.bytes);
         CHECK(!r.ok());
-        if (!r.ok()) CHECK_EQ(r.error().code, ErrorCode::UnsupportedVersion);
+        if (!r.ok()) CHECK_EQ(r.error().code, ErrorCode::KindMismatch);
     }
 }
 
@@ -1551,8 +1576,19 @@ BcsGameUserSettings read_ini_settings(const std::string& text, ErrorCode* code) 
 }
 
 TEST_CASE(settings_ini_new_and_errors) {
-    // Empty document + default settings creates the observed section layout.
+    // Empty document + default settings materializes the captured original
+    // first-run GameUserSettings.ini template (4 sections / 72 keys / CRLF /
+    // ";METADATA" prelude / 2,232 B, sha256 270902ab...).
     {
+        const std::string fresh = fresh_bcs_game_user_settings_ini_bytes();
+        CHECK_EQ(fresh.size(), static_cast<size_t>(2232));
+        Result<IniDocument> default_doc = default_bcs_game_user_settings_ini();
+        CHECK(default_doc.ok());
+        if (default_doc.ok()) {
+            CHECK_EQ(default_doc.value().serialize(), fresh);
+            CHECK_EQ(default_doc.value().section_count(), static_cast<size_t>(4));
+            CHECK_EQ(default_doc.value().lines.size(), static_cast<size_t>(81));
+        }
         Result<IniDocument> parsed = IniDocument::parse("");
         CHECK(parsed.ok());
         if (parsed.ok()) {
@@ -1569,29 +1605,81 @@ TEST_CASE(settings_ini_new_and_errors) {
                 apply_bcs_game_user_settings_to_ini(doc, BcsGameUserSettings{}, false);
             CHECK(!missing.ok());
             if (!missing.ok()) CHECK_EQ(missing.error().code, ErrorCode::NotFound);
+            CHECK(doc.lines.empty());
 
             CHECK(apply_bcs_game_user_settings_to_ini(doc, BcsGameUserSettings{}, true).ok());
             const std::string text = doc.serialize();
-            CHECK(text.find("[ /Script/Bacchus.BCS_GameUserSettings]") ==
-                  std::string::npos);
-            CHECK(text.find(std::string("[") + kBcsGameUserSettingsIniSection + "]\r\n") ==
-                  0u);
+            CHECK_EQ(text, fresh);
+            CHECK_EQ(doc.section_count(), static_cast<size_t>(4));
+            CHECK_EQ(doc.keys(kBcsGameUserSettingsIniSection).size(),
+                     static_cast<size_t>(58));
+            CHECK(text.find(";METADATA=(Diff=true, UseCommands=true)\r\n") == 0u);
             CHECK(text.find("TextSpeedType=EBCS_TextSpeedType_Normal\r\n") !=
                   std::string::npos);
             CHECK(text.find("MoveKeyPreset=WASD\r\n") != std::string::npos);
-            CHECK(text.find("BorderlessRenderResolution=(X=0,Y=0)\r\n") !=
+            // The uninitialized class default (0,0) keeps the captured
+            // first-run borderless resolution (960,720).
+            CHECK(text.find("BorderlessRenderResolution=(X=960,Y=720)\r\n") !=
                   std::string::npos);
-            CHECK_EQ(doc.keys(kBcsGameUserSettingsIniSection).size(),
-                     static_cast<size_t>(16));
-            Result<IniDocument> reparsed = IniDocument::parse(text);
-            CHECK(reparsed.ok());
-            if (reparsed.ok()) {
+            CHECK(text.find("sg.ResolutionQuality=93.75\r\n") != std::string::npos);
+            CHECK(text.find("[/Script/Engine.GameUserSettings]\r\n"
+                            "bUseDesiredScreenHeight=False\r\n") !=
+                  std::string::npos);
+            CHECK(text.find("[/Script/Bacchus.BCS_UserSettingsSubsystem]\r\n"
+                            "LastWindowTitle=Drunken Goddess Reflux\r\n") !=
+                  std::string::npos);
+            BcsGameUserSettings expected{};
+            expected.borderless_render_resolution_x = 960;
+            expected.borderless_render_resolution_y = 720;
+            {
                 std::vector<std::string> unknown2;
                 Result<BcsGameUserSettings> typed2 =
-                    bcs_game_user_settings_from_ini(reparsed.value(), &unknown2);
+                    bcs_game_user_settings_from_ini(doc, &unknown2);
                 CHECK(typed2.ok());
-                if (typed2.ok()) CHECK(typed2.value() == BcsGameUserSettings{});
-                CHECK(unknown2.empty());
+                if (typed2.ok()) CHECK(typed2.value() == expected);
+                CHECK_EQ(unknown2.size(), static_cast<size_t>(42));
+            }
+            // Re-applying the typed values is byte-idempotent.
+            CHECK(apply_bcs_game_user_settings_to_ini(doc, expected, true).ok());
+            CHECK_EQ(doc.serialize(), fresh);
+
+            // Explicit values edit only the requested BCS lines in place.
+            Result<IniDocument> fresh_custom = IniDocument::parse("");
+            CHECK(fresh_custom.ok());
+            if (fresh_custom.ok()) {
+                BcsGameUserSettings edited = expected;
+                edited.sound_volume_master = 42;
+                edited.text_speed_type = BcsTextSpeedType::Fast;
+                edited.borderless_render_resolution_x = 1920;
+                edited.borderless_render_resolution_y = 1080;
+                CHECK(apply_bcs_game_user_settings_to_ini(fresh_custom.value(),
+                                                          edited, true).ok());
+                const std::string custom = fresh_custom.value().serialize();
+                // Only the edited lines change width: Normal->Fast (-2),
+                // 100->42 (-1), 960x720->1920x1080 (+2): net -1 B.
+                CHECK_EQ(custom.size(), fresh.size() - 1);
+                CHECK(custom.find("SoundVolumeMaster=42\r\n") != std::string::npos);
+                CHECK(custom.find("TextSpeedType=EBCS_TextSpeedType_Fast\r\n") !=
+                      std::string::npos);
+                CHECK(custom.find("BorderlessRenderResolution=(X=1920,Y=1080)\r\n") !=
+                      std::string::npos);
+                CHECK(custom.find("sg.ResolutionQuality=93.75\r\n") !=
+                      std::string::npos);
+                CHECK(custom.find("LastWindowTitle=Drunken Goddess Reflux\r\n") !=
+                      std::string::npos);
+                Result<IniDocument> reparsed = IniDocument::parse(custom);
+                CHECK(reparsed.ok());
+                if (reparsed.ok()) {
+                    std::vector<std::string> unknown3;
+                    Result<BcsGameUserSettings> typed3 =
+                        bcs_game_user_settings_from_ini(reparsed.value(), &unknown3);
+                    CHECK(typed3.ok());
+                    if (typed3.ok()) CHECK(typed3.value() == edited);
+                    CHECK_EQ(unknown3.size(), static_cast<size_t>(42));
+                }
+                CHECK(apply_bcs_game_user_settings_to_ini(fresh_custom.value(),
+                                                          edited, true).ok());
+                CHECK_EQ(fresh_custom.value().serialize(), custom);
             }
         }
     }

@@ -714,8 +714,9 @@ RuntimeRunResult run_runtime_session(const AppOptions& options,
   res.settings_sound_volume_se = settings.sound_volume_se;
   res.settings_sound_volume_voice = settings.sound_volume_voice;
   res.settings_move_key_preset = settings.move_key_preset;
-  // Persist clean recovered defaults when the INI is missing or damaged, so
-  // the next session reads a valid document (unknown keys/comments in valid
+  // Persist the captured original first-run INI template (2,232 B, 4
+  // sections, 72 keys) when the INI is missing or damaged, so the next session
+  // reads the original-faithful document (unknown keys/comments in valid
   // files are preserved by load_bcs_settings()/save_bcs_settings()).
   if (!settings_ini_path.empty() &&
       (!settings_load.file_found || settings_load.recovered)) {

@@ -1660,6 +1660,97 @@ INI_OBSERVED_KEYS = (
 # already contains them.
 INI_GVAS_ONLY_KEYS = ("DialogueTextSpeedScale", "bDialogueIgnoreUserTextSpeed")
 
+# Exact line text (without EOL) of the live original Windows first-run
+# GameUserSettings.ini capture (agent-39 help-par06 / agent-33 probe):
+# 2,232 B with CRLF, 81 lines, 4 sections, 72 key-value lines, ";METADATA"
+# prelude; sha256 270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d.
+# Lines are joined with CRLF at runtime so git LF normalization cannot alter
+# the bytes.  Matches C++ kFreshBcsGameUserSettingsIniLines[] in
+# src/save/src/bcs_settings_ini.cpp.
+INI_FRESH_TEMPLATE_LINES = (
+    ";METADATA=(Diff=true, UseCommands=true)",
+    "[ScalabilityGroups]",
+    "sg.ResolutionQuality=93.75",
+    "sg.ViewDistanceQuality=0",
+    "sg.AntiAliasingQuality=0",
+    "sg.ShadowQuality=0",
+    "sg.GlobalIlluminationQuality=0",
+    "sg.ReflectionQuality=0",
+    "sg.PostProcessQuality=0",
+    "sg.TextureQuality=0",
+    "sg.EffectsQuality=3",
+    "sg.FoliageQuality=0",
+    "sg.ShadingQuality=0",
+    "sg.LandscapeQuality=0",
+    "",
+    "[/Script/Bacchus.BCS_GameUserSettings]",
+    "TextSpeedType=EBCS_TextSpeedType_Normal",
+    "SoundVolumeMaster=100",
+    "SoundVolumeBGM=100",
+    "SoundVolumeSE=100",
+    "SoundVolumeVoice=100",
+    "LookSensitivityMouse=3",
+    "LookSensitivityGamepad=3",
+    "bSpecialScreenEffect=True",
+    "SearchFieldOfView=80",
+    "SearchMoveSpeedPercent=100",
+    "bInvertLookYMouse=False",
+    "bInvertLookYGamepad=False",
+    "MoveKeyPreset=WASD",
+    "BorderlessRenderResolution=(X=960,Y=720)",
+    "bBacchusDefaultsApplied=True",
+    "bMoveKeyPresetInitialized=True",
+    "bUseVSync=False",
+    "bUseDynamicResolution=False",
+    "ResolutionSizeX=960",
+    "ResolutionSizeY=540",
+    "LastUserConfirmedResolutionSizeX=960",
+    "LastUserConfirmedResolutionSizeY=540",
+    "FullscreenMode=1",
+    "LastConfirmedFullscreenMode=1",
+    "PreferredFullscreenMode=1",
+    "DisplayID=",
+    "DisplayIndex=-1",
+    "LastUserConfirmedDisplayID=",
+    "LastUserConfirmedDisplayIndex=-1",
+    "Version=5",
+    "AudioQualityLevel=0",
+    "LastConfirmedAudioQualityLevel=0",
+    "FrameRateLimit=30.000000",
+    "DynamicResolutionFrameTarget=0.000000",
+    "DesiredScreenWidth=1280",
+    "DesiredScreenHeight=720",
+    "LastUserConfirmedDesiredScreenWidth=1280",
+    "LastUserConfirmedDesiredScreenHeight=720",
+    "LastRecommendedScreenWidth=-1.000000",
+    "LastRecommendedScreenHeight=-1.000000",
+    "LastCPUBenchmarkResult=163.497223",
+    "LastGPUBenchmarkResult=3.637414",
+    "LastCPUBenchmarkSteps=166.659622",
+    "LastCPUBenchmarkSteps=161.388962",
+    "LastGPUBenchmarkSteps=1.632271",
+    "LastGPUBenchmarkSteps=1.485639",
+    "LastGPUBenchmarkSteps=1.126598",
+    "LastGPUBenchmarkSteps=2.019072",
+    "LastGPUBenchmarkSteps=10.963841",
+    "LastGPUBenchmarkSteps=6.744454",
+    "LastGPUBenchmarkSteps=10.038966",
+    "LastGPUBenchmarkMultiplier=1.000000",
+    "bUseHDRDisplayOutput=False",
+    "bUseHDRDisplayCalibration=False",
+    "HDRDisplayOutputNits=1000",
+    "HDRPaperWhiteNits=203.000000",
+    "HDRUILuminanceNits=203.000000",
+    "bIsHDRUILuminanceSeparate=False",
+    "",
+    "[/Script/Engine.GameUserSettings]",
+    "bUseDesiredScreenHeight=False",
+    "",
+    "[/Script/Bacchus.BCS_UserSettingsSubsystem]",
+    "LastWindowTitle=Drunken Goddess Reflux",
+    "",
+)
+
 _RESOLUTION_RE = re.compile(r"^\(X=(-?\d+),Y=(-?\d+)\)$")
 
 
@@ -1936,17 +2027,48 @@ def settings_from_ini(doc: IniDocument) -> tuple[dict[str, Any], list[str]]:
     return values, unknown_keys
 
 
+def fresh_game_user_settings_ini_bytes() -> bytes:
+    """Exact bytes of the live original Windows GameUserSettings.ini capture.
+
+    2,232 B, 81 CRLF lines, 4 sections, 72 key-value lines (including the
+    duplicate benchmark-step keys), ";METADATA" prelude; sha256
+    270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d.
+    """
+    return "".join(line + "\r\n" for line in INI_FRESH_TEMPLATE_LINES).encode("utf-8")
+
+
+def default_game_user_settings_ini() -> IniDocument:
+    """Parse fresh_game_user_settings_ini_bytes(); serialize() is byte-exact."""
+    return IniDocument.parse(fresh_game_user_settings_ini_bytes())
+
+
 def apply_settings_to_ini(
     doc: IniDocument,
     values: dict[str, Any],
     *,
     create_if_missing: bool = True,
+    fresh_template: bool = True,
 ) -> None:
     """Apply typed BCS settings to an INI document in place.
 
     Updates/adds the 16 observed keys in canonical order.  The two GVAS-only
     keys are updated only when already present (they are absent from the
     observed original INI).  All other sections/lines/keys stay untouched.
+
+    Missing section:
+      * Empty document + create_if_missing=True + fresh_template=True: the
+        document is materialized from default_game_user_settings_ini() (the
+        captured original first-run file) and the typed keys are applied in
+        place.  If the caller supplies the uninitialized class default
+        BorderlessRenderResolution=(0,0), the template's captured (960,720) is
+        kept; an explicit non-zero value overwrites it.  With class-default
+        settings the result is byte-identical to the capture.
+      * Non-empty document without the BCS section: a new BCS section is
+        appended with the 16 observed keys (unchanged behavior).
+      * create_if_missing=False: document untouched.
+      fresh_template=False keeps the legacy-minimal append behavior for empty
+      documents too (used by the legacy DGRS migrator, whose contract is an
+      explicit minimal document plus a defaulted-key warning).
     """
     schema = SCHEMA_SETTINGS
     formatted: dict[str, str] = {}
@@ -1954,16 +2076,29 @@ def apply_settings_to_ini(
         if name in values:
             formatted[name] = _settings_ini_format_value(desc, values[name], name)
     section_present = INI_SETTINGS_SECTION_NAME in doc.section_names()
+    materialized = False
     if not section_present:
         if not create_if_missing:
             return
-        ordered = [(k, formatted[k]) for k in INI_OBSERVED_KEYS if k in formatted]
-        doc.ensure_section(INI_SETTINGS_SECTION_NAME, ordered)
-        return
+        if fresh_template and not doc.lines:
+            doc.lines = default_game_user_settings_ini().lines
+            materialized = True
+        else:
+            ordered = [(k, formatted[k]) for k in INI_OBSERVED_KEYS if k in formatted]
+            doc.ensure_section(INI_SETTINGS_SECTION_NAME, ordered)
+            return
     # Update/add the canonical observed keys in order.
     last_idx: int | None = None
     for key in INI_OBSERVED_KEYS:
         if key not in formatted:
+            continue
+        # Uninitialized class default (0,0) sentinel on a freshly materialized
+        # document: keep the captured first-run borderless resolution.
+        if (
+            materialized
+            and key == "BorderlessRenderResolution"
+            and formatted[key] == "(X=0,Y=0)"
+        ):
             continue
         idx = doc._find_key_index(INI_SETTINGS_SECTION_NAME, key)
         if idx is not None:

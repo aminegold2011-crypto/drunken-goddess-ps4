@@ -1852,8 +1852,11 @@ def build_bcs_settings_and_ini(settings: dict[str, Any], rep: Report,
                 "dropped_legacy_only" if not is_empty else "legacy_only_empty", detail)
 
     # --- serialize INI ------------------------------------------------------
+    # Keep the documented minimal migration document (16 BCS keys + mapped
+    # engine keys) and the explicit original_ini_keys_left_to_defaults warning;
+    # fresh runtime writers materialize the captured 2,232 B template instead.
     doc = codec.IniDocument.parse(b"")
-    codec.apply_settings_to_ini(doc, bcs, create_if_missing=True)
+    codec.apply_settings_to_ini(doc, bcs, create_if_missing=True, fresh_template=False)
     for key, value in engine.items():
         if not doc.add_key(codec.INI_SETTINGS_SECTION_NAME, key, value):
             raise MigrationError("INTERNAL_INI", f"failed to add INI key {key}")

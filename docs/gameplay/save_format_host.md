@@ -299,7 +299,7 @@ settings file is the INI described in section 5.
 | `bInvertLookYMouse` | Bool | false | yes |
 | `bInvertLookYGamepad` | Bool | false | yes |
 | `MoveKeyPreset` | Name | `"WASD"` | yes |
-| `BorderlessRenderResolution` | Struct<IntPoint> | (0,0) | yes (`(X=0,Y=0)`) |
+| `BorderlessRenderResolution` | Struct<IntPoint> | (0,0) | yes (live capture `(X=960,Y=720)`; CDO default `(X=0,Y=0)`) |
 | `DialogueTextSpeedScale` | Float | 1.0 | **no** (GVAS-only unless present in INI) |
 | `bDialogueIgnoreUserTextSpeed` | Bool | false | **no** (GVAS-only unless present) |
 | `bBacchusDefaultsApplied` | Bool | true | yes |
@@ -404,13 +404,34 @@ Rules:
   properties (e.g. the two GVAS-only keys or a forward field) are reported in
   `unknown_keys` and left untouched in the document.
 * Writing (`apply_bcs_game_user_settings_to_ini`): updates/adds the 16 observed
-  keys in the order above inside the existing section; if the section is absent
-  and `create_if_missing=true`, appends it with those 16 keys. Inherited engine
-  keys (`ResolutionSizeX/Y`, `FullscreenMode`, etc.), `[ScalabilityGroups]`,
-  `[/Script/Engine.GameUserSettings]`, `[/Script/Bacchus.BCS_UserSettingsSubsystem]`,
-  comments and all other lines stay untouched. `DialogueTextSpeedScale` and
+  keys in the order above. If the section is missing and
+  `create_if_missing=true`:
+  - empty document (missing file, 0-byte file, or a corrupt file replaced by
+    the caller with an empty document): materializes the captured original
+    first-run template (`fresh_bcs_game_user_settings_ini_bytes()`, 2,232 B,
+    81 CRLF lines, 4 sections, 72 key lines, `;METADATA=(Diff=true,
+    UseCommands=true)` prelude, sha256 `270902ab...`) and applies the typed
+    keys in place. With class-default settings the output is byte-identical
+    to the live capture. The uninitialized class default
+    `BorderlessRenderResolution=(0,0)` keeps the template's captured
+    `(960,720)`; explicit non-zero values overwrite it.
+  - non-empty document without the BCS section: appends a new section with
+    the 16 observed keys (old behavior).
+  `create_if_missing=false` on a missing section returns `NotFound`.
+  Inherited engine keys (`ResolutionSizeX/Y`, `FullscreenMode`, etc.),
+  `[ScalabilityGroups]`, `[/Script/Engine.GameUserSettings]`,
+  `[/Script/Bacchus.BCS_UserSettingsSubsystem]`, comments and all other lines
+  stay untouched. `DialogueTextSpeedScale` and
   `bDialogueIgnoreUserTextSpeed` are written **only** if the INI already
   contains them (they are absent from the observed original file).
+* Fresh runtime path (`bcs_runtime.cpp` `load_bcs_settings` /
+  `save_bcs_settings`, `runtime_app`, `playthrough`): a missing or damaged INI
+  yields the typed values of the captured template (borderless `(960,720)`,
+  BCS defaults) and saving it writes the 2,232 B template. Parsing that
+  template reports its 42 inherited `UGameUserSettings` key lines in
+  `unknown_keys` (58 keys in the BCS section - 16 typed BCS keys); a
+  missing/corrupt file reports no unknown keys until it is saved. Valid
+  existing documents are edited in place and never regenerated.
 * The committed `game_user_settings.ini` fixture (1386 B, 51 lines, CRLF) is a
   synthetic document mirroring the observed section/key layout, including
   `[ScalabilityGroups]` and the other sections, with non-default test values

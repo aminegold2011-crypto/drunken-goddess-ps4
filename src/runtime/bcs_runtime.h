@@ -88,23 +88,24 @@ class BcsBootSaveStore final : public dg::gameplay::boot::BootSaveStore {
 };
 
 struct BcsSettingsLoadResult {
-  dg::save::BcsGameUserSettings settings;  // recovered class defaults
+  dg::save::BcsGameUserSettings settings;  // fresh template defaults / parsed
   bool file_found = false;
-  bool parse_ok = false;     // false when missing or damaged -> defaults used
+  bool parse_ok = false;     // false when missing or damaged -> template defaults
   bool recovered = false;    // true when file existed but could not be parsed
   std::string detail;
   std::vector<std::string> unknown_keys;
 };
 
-// Loads GameUserSettings.ini; missing file -> recovered class defaults,
-// damaged/unreadable file -> defaults + recovered=true (next save rewrites a
-// clean document).
+// Loads GameUserSettings.ini; missing file -> typed values of the captured
+// original fresh template (BorderlessRenderResolution=(960,720), BCS defaults),
+// damaged/unreadable file -> the same template defaults + recovered=true.
 BcsSettingsLoadResult load_bcs_settings(const std::string& ini_path);
 
 // Applies settings to an existing INI document (preserving comments, other
-// sections and unknown keys) and writes the file atomically. If the existing
-// file is missing or damaged a fresh [/Script/Bacchus.BCS_GameUserSettings]
-// section is created.
+// sections and unknown keys) and writes the file atomically.  If the existing
+// file is missing or damaged, the captured original fresh template
+// (4 sections / 72 keys / ";METADATA" / CRLF / 2,232 B) is materialized and the
+// typed BCS keys are applied on top.
 bool save_bcs_settings(const std::string& ini_path,
                        const dg::save::BcsGameUserSettings& settings,
                        std::string* error);

@@ -1219,6 +1219,113 @@ class IniTests(unittest.TestCase):
         C.apply_settings_to_ini(doc, values2)
         self.assertEqual(doc.serialize(), snap)
 
+    def test_fresh_ini_template_and_empty_document_apply(self):
+        fresh = C.fresh_game_user_settings_ini_bytes()
+        self.assertEqual(len(fresh), 2232)
+        self.assertEqual(
+            sha256(fresh),
+            "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d",
+        )
+        self.assertEqual(len(C.INI_FRESH_TEMPLATE_LINES), 81)
+        self.assertTrue(fresh.startswith(b";METADATA=(Diff=true, UseCommands=true)\r\n"))
+        self.assertTrue(fresh.endswith(b"LastWindowTitle=Drunken Goddess Reflux\r\n\r\n"))
+        self.assertNotIn(b"\n", fresh.replace(b"\r\n", b""))
+
+        doc = C.default_game_user_settings_ini()
+        self.assertEqual(doc.serialize(), fresh)
+        self.assertEqual(
+            doc.section_names(),
+            [
+                "ScalabilityGroups",
+                C.INI_SETTINGS_SECTION_NAME,
+                "/Script/Engine.GameUserSettings",
+                "/Script/Bacchus.BCS_UserSettingsSubsystem",
+            ],
+        )
+        self.assertEqual(len(doc.lines), 81)
+        self.assertEqual(sum(1 for line in doc.lines if line.kind == "key"), 72)
+        self.assertEqual(sum(1 for line in doc.lines if line.eol == "\r\n"), 81)
+        # 58 key lines in the BCS section, 51 unique (7 duplicate benchmark steps).
+        self.assertEqual(len(doc.keys(C.INI_SETTINGS_SECTION_NAME)), 51)
+        defaults = {n: C.clone_default(d) for n, _, d in C.SCHEMA_SETTINGS.fields}
+        expected = dict(defaults)
+        expected["BorderlessRenderResolution"] = (960, 720)
+        vals, unknown = C.settings_from_ini(doc)
+        self.assertEqual(vals, expected)
+        self.assertEqual(len(unknown), 35)
+        self.assertEqual(doc.get("ScalabilityGroups", "sg.ResolutionQuality"), "93.75")
+        self.assertEqual(doc.get(C.INI_SETTINGS_SECTION_NAME, "ResolutionSizeX"), "960")
+        self.assertEqual(doc.get(C.INI_SETTINGS_SECTION_NAME, "DesiredScreenHeight"), "720")
+        self.assertEqual(
+            doc.get("/Script/Engine.GameUserSettings", "bUseDesiredScreenHeight"), "False"
+        )
+        self.assertEqual(
+            doc.get("/Script/Bacchus.BCS_UserSettingsSubsystem", "LastWindowTitle"),
+            "Drunken Goddess Reflux",
+        )
+
+        # Fresh empty document + class defaults -> byte-identical capture: the
+        # uninitialized (0,0) borderless sentinel keeps the template's (960,720).
+        port = C.IniDocument([])
+        C.apply_settings_to_ini(port, defaults)
+        self.assertEqual(port.serialize(), fresh)
+        self.assertEqual(len(port.section_names()), 4)
+        self.assertEqual(sum(1 for line in port.lines if line.kind == "key"), 72)
+        self.assertEqual(port.serialize().count(b"\r\n"), 81)
+        self.assertTrue(port.serialize().startswith(b";METADATA"))
+        post_vals, _ = C.settings_from_ini(port)
+        self.assertEqual(post_vals["BorderlessRenderResolution"], (960, 720))
+        # Re-applying the reloaded typed values (the real load->edit->save
+        # flow) is byte-idempotent.
+        C.apply_settings_to_ini(port, post_vals)
+        self.assertEqual(port.serialize(), fresh)
+
+        # Explicit values overwrite only the requested BCS lines in place.
+        edited = dict(defaults)
+        edited["SoundVolumeMaster"] = 42
+        edited["TextSpeedType"] = "Fast"
+        edited["BorderlessRenderResolution"] = (1920, 1080)
+        port2 = C.IniDocument([])
+        C.apply_settings_to_ini(port2, edited)
+        out = port2.serialize()
+        # Normal->Fast (-2), 100->42 (-1), 960x720->1920x1080 (+2): net -1 B.
+        self.assertEqual(len(out), len(fresh) - 1)
+        self.assertIn(b"SoundVolumeMaster=42\r\n", out)
+        self.assertIn(b"TextSpeedType=EBCS_TextSpeedType_Fast\r\n", out)
+        self.assertIn(b"BorderlessRenderResolution=(X=1920,Y=1080)\r\n", out)
+        self.assertIn(b"sg.ResolutionQuality=93.75\r\n", out)
+        self.assertIn(b"LastWindowTitle=Drunken Goddess Reflux\r\n", out)
+        repaired = C.IniDocument.parse(out)
+        vals2, _ = C.settings_from_ini(repaired)
+        self.assertEqual(vals2["SoundVolumeMaster"], 42)
+        self.assertEqual(vals2["TextSpeedType"], "Fast")
+        self.assertEqual(vals2["BorderlessRenderResolution"], (1920, 1080))
+        self.assertNotIn(b"DialogueTextSpeedScale", out)
+        self.assertNotIn(b"bDialogueIgnoreUserTextSpeed", out)
+        C.apply_settings_to_ini(port2, vals2)
+        self.assertEqual(port2.serialize(), out)
+
+        # create_if_missing=False leaves an empty doc untouched;
+        # fresh_template=False keeps the legacy minimal 16-key document.
+        untouched = C.IniDocument([])
+        C.apply_settings_to_ini(untouched, defaults, create_if_missing=False)
+        self.assertEqual(untouched.serialize(), b"")
+        self.assertEqual(untouched.lines, [])
+        minimal = C.IniDocument([])
+        C.apply_settings_to_ini(minimal, defaults, fresh_template=False)
+        self.assertEqual(minimal.section_names(), [C.INI_SETTINGS_SECTION_NAME])
+        self.assertEqual(minimal.keys(C.INI_SETTINGS_SECTION_NAME), list(C.INI_OBSERVED_KEYS))
+        self.assertIn(b"BorderlessRenderResolution=(X=0,Y=0)\r\n", minimal.serialize())
+
+        # Non-empty document without the BCS section keeps the append behavior.
+        other = C.IniDocument.parse(b"[ScalabilityGroups]\r\nsg.ResolutionQuality=100\r\n")
+        C.apply_settings_to_ini(other, defaults)
+        self.assertEqual(
+            other.section_names(), ["ScalabilityGroups", C.INI_SETTINGS_SECTION_NAME]
+        )
+        self.assertEqual(other.keys(C.INI_SETTINGS_SECTION_NAME), list(C.INI_OBSERVED_KEYS))
+        self.assertIn(b"sg.ResolutionQuality=100\r\n", other.serialize())
+
     def test_newline_selection_and_value_injection_guard(self):
         doc = C.IniDocument.parse(b"[A]\r\nk=v\r\n")
         self.assertEqual(doc.newline(), "\r\n")
