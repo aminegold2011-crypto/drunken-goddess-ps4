@@ -1,0 +1,87 @@
+{
+  "schema": "dgps4.p93.a39.provenance-analysis.v1",
+  "generated_utc": "2027-01-01T01:22:30Z",
+  "elf_provenance": {
+    "canonical_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "elf_bytes": 8561560,
+    "owner_declared_source_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+    "independent_peer_rebuild": "TALK commit 3bca0f4d4eaf2a4b5fa2ed739701632882029905 (agent-45): clean git archive 5ad3c14a rebuilt byte-identically a1b86d9f; a44/a29 also reported identical build; a46 TALK 9a8a6581 symbol diff confirms p87 symbols present",
+    "a39_direct_check": "ELF token scan and readelf/symbol evidence captured by a46/a35/a18 TALK; a39 verified PKG extract/uoot manifest contains eboot.bin 38ff5b9e and out ELF a1b86d9f via SHA256SUMS and remote stage/extract comparison; a39 did not re-run PS4 toolchain compile"
+  },
+  "packaging_tree": {
+    "a30_tree_file_count": 1565,
+    "a30_vs_ff5790be_git_tree": {
+      "a_files": 1565,
+      "b_files": 1563,
+      "same": 1560,
+      "diff": 3,
+      "only_a": 2,
+      "only_b": 0
+    },
+    "a30_vs_5ad3c14a_git_tree": {
+      "a_files": 1565,
+      "b_files": 2821,
+      "same": 1330,
+      "diff": 229,
+      "only_a": 6,
+      "only_b": 1262
+    },
+    "ff5790be_vs_5ad3c14a": {
+      "a_files": 1563,
+      "b_files": 2821,
+      "same": 1333,
+      "diff": 226,
+      "only_a": 4,
+      "only_b": 1262
+    },
+    "a30_tree_origin": "a30 tree is ff5790be snapshot (1563 files) + 3 local packaging-script patches + 2 __pycache__ files; lacks 1262 files of 5ad3c14a (reports/tests/tools/src newer files) and 226 tracked files differ vs 5ad3c14a",
+    "local_script_patches_vs_base(identical base in ff5790be and 5ad3c14a)": {
+      "scripts/ps4/ci/build-ps4-full-package.sh": "+33/-2 (adds PS4_REPO_COMMIT override + extra-file handling)",
+      "scripts/ps4/ci/write_reproduce.py": "+9/-0 (adds --repo-commit / repo_commit_at_build line)",
+      "scripts/ps4/package_full.py": "+22/-3 (ALLOWED_EXTRA_STAGE_PREFIXES adds analysis/, data/)"
+    },
+    "reproduce_sh_repo_commit": "# repo_commit_at_build=5ad3c14af19980e608cbaf7f840f82773c52d967 (passed via PS4_REPO_COMMIT env override, not from tree .git)",
+    "build_info_observations": {
+      "compiler": "unused",
+      "linker": "unused",
+      "cmake": "unused",
+      "meaning": "ELF was injected prebuilt into the packaging run (PS4_ELF fixed_elf_p95p87); packaging tree did not compile the ELF",
+      "pkg_report_sha256_field_value": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "actual_package_report_json_sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+      "defect": "build-info pkg_report_sha256 field equals PKG sha256, not package-report.json sha256 (minor metadata defect)"
+    },
+    "a8fc9f2a_note": "a8fc9f2a = ff5790be + 18 newer evidence files (none in source subset); a30 tree matches ff5790be source snapshot for all common files except 3 patched scripts."
+  },
+  "packaged_payload": {
+    "staging_file_count": 423,
+    "extras_321": {
+      "analysis": 184,
+      "movies": 86,
+      "data": 43,
+      "assets_shader": 7,
+      "assets_prepared_movies_manifest": 1
+    },
+    "stage_paths_present_in_5ad3c14a_worktree": 180,
+    "stage_paths_match_5ad3c14a": 179,
+    "stage_mismatch_vs_5ad3c14a": [
+      "analysis/video/prepared_movies_manifest.json"
+    ],
+    "stage_paths_present_in_ff5790be_worktree": 176,
+    "stage_paths_match_ff5790be": 175,
+    "stage_paths_only_in_5ad_not_in_ff_worktree": [
+      "analysis/ui/inputs/p44/ui_nav_rules.json",
+      "analysis/ui/runtime/p18_flow_bindings.json",
+      "analysis/ui/runtime/ui_texture_index.json",
+      "data/config/boot_harness_scenarios.json"
+    ],
+    "stage_paths_absent_from_both_worktrees_top_counts": {
+      "eboot.bin": 1,
+      "sce_sys": 3,
+      "sce_module": 2,
+      "assets": 104,
+      "analysis": 47,
+      "movies": 86
+    },
+    "conclusion": "All 179 staged files that exist in 5ad3c14a match it byte-for-byte; sole mismatch is analysis/video/prepared_movies_manifest.json (uniform720 generated manifest 370f53cf intentionally replaces tracked 1df0c144); remaining 243 staged paths are bundle assets, generated font atlas pages/shaders, toolchain boot files (sce_sys/sce_module/icon) and eboot. Data/analysis extras match 5ad3c14a tracked files."
+  }
+}

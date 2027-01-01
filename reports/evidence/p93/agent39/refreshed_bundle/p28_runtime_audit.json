@@ -1,0 +1,42 @@
+{
+  "schema": "dgps4.p95.p28-runtime-audit-refresh.v1",
+  "generated_utc": "2027-01-01T01:32:54Z",
+  "checks": [
+    {
+      "id": "runtime_engine_sources",
+      "ok": true,
+      "detail": "runtime_engine.h=True runtime_engine.cpp=True"
+    },
+    {
+      "id": "entry_references_runtime_engine",
+      "ok": true,
+      "detail": "ps4_entry.cpp references RuntimeEngine"
+    },
+    {
+      "id": "entry_binds_state_telemetry",
+      "ok": true,
+      "detail": "entry binds AppTelemetry/attachTelemetry/finishStateTelemetry"
+    },
+    {
+      "id": "host_runtime_tests",
+      "ok": true,
+      "detail": "test_runtime_engine.cpp=True test_runtime_real_flow.cpp=True"
+    },
+    {
+      "id": "runtime_entry_doc",
+      "ok": true,
+      "detail": "bytes=14105 missing_states=[]"
+    },
+    {
+      "id": "entry_has_console_command_support",
+      "ok": false,
+      "detail": "ps4_entry.cpp missing console-commands-check/simulate-fatal tokens"
+    }
+  ],
+  "entry_audit_agent16": null,
+  "advisories": [],
+  "blockers": [
+    "entry_has_console_command_support: ps4_entry.cpp missing console-commands-check/simulate-fatal tokens"
+  ],
+  "status": "BLOCKED"
+}

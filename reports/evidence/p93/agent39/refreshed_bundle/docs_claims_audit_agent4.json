@@ -1,0 +1,49 @@
+{
+  "schema": "dgps4.p95.docs-claims-audit-refresh.v1",
+  "generated_utc": "2027-01-01T01:32:55Z",
+  "tool_rc": {
+    "doc_audit_agent8": 0,
+    "reconcile_release_gaps_agent11": 1
+  },
+  "doc_audit_agent8_summary": {
+    "checks": {
+      "all_audited_docs_present": true,
+      "all_markdown_links_resolve": true,
+      "device_testing_on_console_all_pending": true,
+      "gap_register_internally_consistent": true,
+      "no_unresolved_64hex_hashes": true,
+      "register_artifacts_all_match": true,
+      "signoff_12_gates_all_pending_consistent": true,
+      "wave5_deliverables_merged_on_tree": false
+    },
+    "blockers": [
+      "WAVE5_NOT_ON_TREE: no p*.md wave-5 reports, docs/ps4/runtime_entry_v2.md, RELEASE_NOTES.md or wave-5 release-gate evidence are present on the audited tree (5ad3c14); wave-5 work lives on unmerged task branches. Final release signoff cannot be substantiated from main until the wave-5 integration merge lands.",
+      "OPEN_GAPS_ON_MAIN: analysis/release_gaps.json registers 66 placeholder/unknown items and 11 partial subsystems on the audited tree; wave-5 requires 0 open placeholders for ported paths or hardware-PENDING-only remainder.",
+      "HARDWARE_PENDING: all 12 release_signoff.md gates are PENDING; no console evidence exists (expected: never PASS without real on-device evidence)."
+    ],
+    "stale_claims_count": null,
+    "stale_claims_high": null,
+    "p_task_reports_on_tree": 52
+  },
+  "reconcile_agent11": {
+    "rc": 1,
+    "json_parsed": false,
+    "summary": null,
+    "blockers": null
+  },
+  "console_gates": {
+    "pass": 0,
+    "pending": 12,
+    "fail": 0
+  },
+  "blockers": [
+    "0/12 console gates PASS (12 PENDING, 0 FAIL; no PS4 hardware evidence)",
+    "WAVE5_NOT_ON_TREE: no p*.md wave-5 reports, docs/ps4/runtime_entry_v2.md, RELEASE_NOTES.md or wave-5 release-gate evidence are present on the audited tree (5ad3c14); wave-5 work lives on unmerged task branches. Final release signoff cannot be substantiated from main until the wave-5 integration merge lands.",
+    "OPEN_GAPS_ON_MAIN: analysis/release_gaps.json registers 66 placeholder/unknown items and 11 partial subsystems on the audited tree; wave-5 requires 0 open placeholders for ported paths or hardware-PENDING-only remainder.",
+    "HARDWARE_PENDING: all 12 release_signoff.md gates are PENDING; no console evidence exists (expected: never PASS without real on-device evidence).",
+    "reconcile_release_gaps_agent11.py --check failed rc=1: reconcile_release_gaps_agent11: FAIL (4 error(s)) | ERROR: baseline: docs/RELEASE_GAPS.md bytes drift: pinned 150047, actual 83018 | ERROR: baseline: docs/RELEASE_GAPS.md sha256 drift: pinned 8cbd26f20f9066984e4cd973c3a0e569d8ccaf71b757ef3415d5d20abee4af06, actual 3f21ad71cdc9aeab7066ca55a8996585f7c61cbe4b96908cbc5a0efc8940527a | ERROR: baseline: docs/ps4/release_signoff.md bytes drift: pinned 14962, actual 12125",
+    "original-vs-port parity criterion unmet",
+    "doc_audit_agent8: wave5_deliverables_merged_on_tree=false on candidate tree"
+  ],
+  "status": "BLOCKED"
+}

@@ -1,0 +1,10 @@
+Warning: Permanently added 'agent-30' (ED25519) to the list of known hosts.
+PKG {'path': 'C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg', 'bytes': 2784952320, 'sha256': 'c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755'}
+VALIDATE {'rc': 0, 'ok': 28, 'fail': 0, 'duration_s': 4.67, 'log': 'C:\\dgps4-a30\\work\\p93_a39_verify\\pkg_validate.log'}
+LISTENTRIES {'rc': 0, 'lines': 15, 'has_param_sfo': True, 'has_icon0_png': True, 'duration_s': 0.13, 'log': 'C:\\dgps4-a30\\work\\p93_a39_verify\\pkg_listentries.log'}
+EXTRACT {'rc': 0, 'duration_s': 26.1, 'uroot_exists': True, 'uroot_files': 422, 'uroot_bytes': 2762823233, 'top_counts': {'analysis': 184, 'assets': 104, 'data': 43, 'eboot.bin': 1, 'movies': 86, 'sce_module': 2, 'sce_sys': 2}, 'manifest_sha256': 'b9531a565c463d4108d34a4ded21fa1714aa45b8a3f20beb0f1495b97973c0c3', 'log': 'C:\\dgps4-a30\\work\\p93_a39_verify\\pkg_extract.log'}
+STAGE {'stage_files': 424, 'matched': 421, 'missing': 3, 'missing_sample': ['pkg.gp4', 'sce_sys/icon0.png', 'sce_sys/param.sfo'], 'mismatch': 0, 'mismatch_sample': [], 'uroot_only': ['sce_sys/keystone']}
+COUNTS {'mp4_movies_dir': 85, 'mp4_assets_video': 85, 'shaders_files': 7, 'sce_sys_files': 2, 'sce_module_files': 2, 'data_files': 43}
+SUMMARY_SHA256 fc75c98b4bce6c375d436833df42f1e2bb7e7b87b29db4a4f1bab7cb053f2c25
+DONE
+ARTIFACT_RC=0

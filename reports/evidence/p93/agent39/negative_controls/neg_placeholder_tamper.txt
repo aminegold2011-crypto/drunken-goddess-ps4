@@ -1,0 +1,16 @@
+Wave-5 no-placeholder gate (dgps4.no-placeholder-audit/1)
+[FAIL] W5-UI-PLACEHOLDER-BLOCKS (blocker): 2 finding(s) - hashed placeholder UI brush blocks in ship UI renderer
+       remediation: p18/p22: render decoded UI layouts/textures/atlases through the real asset/GNM path instead of placeholder blocks
+       - src/ui/placeholder_tamper.cpp:2: int placeholder_min = 1;
+       - src/ui/placeholder_tamper.cpp:3: int placeholder_color = 2;
+[OK]   W5-UI-5X7-FALLBACK (blocker): 0 findings
+[OK]   W5-VIDEO-FFMPEG-DEFAULT-OFF (blocker): 0 findings
+[OK]   W5-PS4-BLACKFRAME-SHELL (blocker): 0 findings
+[OK]   W5-PS4-GNM-WIRED (blocker): 0 findings
+[OK]   W5-VIDEO-DECODE-STUB-FALLBACK (warning): 0 findings
+[OK]   W5-RENDER-STUB-PROTOTYPES (warning): 0 findings
+[OK]   W5-PLATFORM-WINDOW-STUB (warning): 0 findings
+[OK]   W5-REPLAY-PLACEHOLDER-DEMO (warning): 0 findings
+[OK]   W5-GAMEPLAY-UNRESOLVED-HOOKS (warning): 0 findings
+Summary: status=FAIL blockers=2 warnings=0 findings=2 rules_triggered=1/10 files_scanned=3 strict=True
+RESULT: FAIL (wave-5 placeholder blockers remain)

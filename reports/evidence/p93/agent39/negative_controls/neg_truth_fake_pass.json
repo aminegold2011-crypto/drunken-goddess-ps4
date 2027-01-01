@@ -1,0 +1,259 @@
+{
+  "schema": "dg.release_truth_gate/1",
+  "generated_utc": "2027-01-01T01:07:59Z",
+  "tree": {
+    "root": "C:\\dgps4-a39\\work\\src_5ad3c14a",
+    "head": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+    "dirty": true
+  },
+  "inputs": {
+    "signoff": "C:\\dgps4-a39\\work\\p93_a39\\negctl\\signoff_fake_pass.md",
+    "device_testing": "docs/ps4/device_testing.md",
+    "run_dir": "",
+    "src_dir": "src",
+    "with_device_selftest": false,
+    "signoff_sha256": "111bb8e8650638034f5e7366cfa40efbc3fad199ea3ebb92d0f3c1322847d713",
+    "device_testing_sha256": "cbdf9371efb3b686da985c823ab0f1e50ae77a7cc4743f8d55db85316b1353a0"
+  },
+  "truth_errors": [
+    "gate 1 (boot): PASS claim has no verified evidence run (supply --run-dir or reference the run in the evidence cell)"
+  ],
+  "warnings": [],
+  "verdict": {
+    "status": "fail",
+    "exit_code": 2,
+    "release_ready": false,
+    "release_signed_off": false,
+    "summary": "FAIL: 1 truthfulness/verification error(s); release not signed off",
+    "truth_error_count": 1,
+    "doc_counts": {
+      "pass": 1,
+      "pending": 11,
+      "fail": 0,
+      "unknown": 0
+    },
+    "verified_passes": 0,
+    "pending_rows": 11,
+    "doc_fail_rows": 0,
+    "static_marker_all_full": null,
+    "static_marker_all_covered": null,
+    "static_marker_missing": []
+  },
+  "signoff": {
+    "counts": {
+      "pass": 1,
+      "pending": 11,
+      "fail": 0,
+      "unknown": 0
+    },
+    "gate_table_line": 48,
+    "gate_keys": [
+      "boot",
+      "gnm_firstlight",
+      "ui_2d",
+      "audio",
+      "video",
+      "pad",
+      "saves",
+      "telemetry_fatal",
+      "console_commands",
+      "cleanup",
+      "evidence_manifest",
+      "evaluation"
+    ],
+    "hardware_record_keys": [
+      "Run ID",
+      "Date (UTC)",
+      "Console model / firmware",
+      "GoldHEN build / exploit entry",
+      "Artifact IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg SHA-256",
+      "Artifact drunken_goddess.elf SHA-256 (if used)",
+      "Evidence manifest SHA-256",
+      "Startup profile",
+      "device_run.py evaluate overall",
+      "device_run.py signoff --strict",
+      "Open risks / follow-ups",
+      "Signed off by"
+    ]
+  },
+  "gates": [
+    {
+      "gate": 1,
+      "key": "boot",
+      "doc_status": "PASS",
+      "evidence_status": "unverified",
+      "evidence_detail": "no verified run directory",
+      "result": "pass-claim-unverified",
+      "is_truth_error": true,
+      "reasons": [
+        "PASS claim has no verified evidence run (supply --run-dir or reference the run in the evidence cell)"
+      ],
+      "verified_cell": "-",
+      "run_dir": ""
+    },
+    {
+      "gate": 2,
+      "key": "gnm_firstlight",
+      "doc_status": "PENDING",
+      "evidence_status": "unverified",
+      "evidence_detail": "no verified run directory",
+      "result": "ok-pending",
+      "is_truth_error": false,
+      "reasons": [
+        "documented PENDING; no hardware run supplied"
+      ],
+      "verified_cell": "-",
+      "run_dir": ""
+    },
+    {
+      "gate": 3,
+      "key": "ui_2d",
+      "doc_status": "PENDING",
+      "evidence_status": "unverified",
+      "evidence_detail": "no verified run directory",
+      "result": "ok-pending",
+      "is_truth_error": false,
+      "reasons": [
+        "documented PENDING; no hardware run supplied"
+      ],
+      "verified_cell": "-",
+      "run_dir": ""
+    },
+    {
+      "gate": 4,
+      "key": "audio",
+      "doc_status": "PENDING",
+      "evidence_status": "unverified",
+      "evidence_detail": "no verified run directory",
+      "result": "ok-pending",
+      "is_truth_error": false,
+      "reasons": [
+        "documented PENDING; no hardware run supplied"
+      ],
+      "verified_cell": "-",
+      "run_dir": ""
+    },
+    {
+      "gate": 5,
+      "key": "video",
+      "doc_status": "PENDING",
+      "evidence_status": "unverified",
+      "evidence_detail": "no verified run directory",
+      "result": "ok-pending",
+      "is_truth_error": false,
+      "reasons": [
+        "documented PENDING; no hardware run supplied"
+      ],
+      "verified_cell": "-",
+      "run_dir": ""
+    },
+    {
+      "gate": 6,
+      "key": "pad",
+      "doc_status": "PENDING",
+      "evidence_status": "unverified",
+      "evidence_detail": "no verified run directory",
+      "result": "ok-pending",
+      "is_truth_error": false,
+      "reasons": [
+        "documented PENDING; no hardware run supplied"
+      ],
+      "verified_cell": "-",
+      "run_dir": ""
+    },
+    {
+      "gate": 7,
+      "key": "saves",
+      "doc_status": "PENDING",
+      "evidence_status": "unverified",
+      "evidence_detail": "no verified run directory",
+      "result": "ok-pending",
+      "is_truth_error": false,
+      "reasons": [
+        "documented PENDING; no hardware run supplied"
+      ],
+      "verified_cell": "-",
+      "run_dir": ""
+    },
+    {
+      "gate": 8,
+      "key": "telemetry_fatal",
+      "doc_status": "PENDING",
+      "evidence_status": "unverified",
+      "evidence_detail": "no verified run directory",
+      "result": "ok-pending",
+      "is_truth_error": false,
+      "reasons": [
+        "documented PENDING; no hardware run supplied"
+      ],
+      "verified_cell": "-",
+      "run_dir": ""
+    },
+    {
+      "gate": 9,
+      "key": "console_commands",
+      "doc_status": "PENDING",
+      "evidence_status": "unverified",
+      "evidence_detail": "no verified run directory",
+      "result": "ok-pending",
+      "is_truth_error": false,
+      "reasons": [
+        "documented PENDING; no hardware run supplied"
+      ],
+      "verified_cell": "-",
+      "run_dir": ""
+    },
+    {
+      "gate": 10,
+      "key": "cleanup",
+      "doc_status": "PENDING",
+      "evidence_status": "unverified",
+      "evidence_detail": "no verified run directory",
+      "result": "ok-pending",
+      "is_truth_error": false,
+      "reasons": [
+        "documented PENDING; no hardware run supplied"
+      ],
+      "verified_cell": "-",
+      "run_dir": ""
+    },
+    {
+      "gate": 11,
+      "key": "evidence_manifest",
+      "doc_status": "PENDING",
+      "evidence_status": "unverified",
+      "evidence_detail": "no verified run directory",
+      "result": "ok-pending",
+      "is_truth_error": false,
+      "reasons": [
+        "documented PENDING; no hardware run supplied"
+      ],
+      "verified_cell": "-",
+      "run_dir": ""
+    },
+    {
+      "gate": 12,
+      "key": "evaluation",
+      "doc_status": "PENDING",
+      "evidence_status": "unverified",
+      "evidence_detail": "no verified run directory",
+      "result": "ok-pending",
+      "is_truth_error": false,
+      "reasons": [
+        "documented PENDING; no hardware run supplied"
+      ],
+      "verified_cell": "-",
+      "run_dir": ""
+    }
+  ],
+  "run_dirs": [],
+  "hardware_record": {
+    "checked": false,
+    "ok": null,
+    "reason": "not required until all 12 gates claim PASS"
+  },
+  "advisories": [],
+  "device_selftest": {
+    "skipped": true
+  }
+}

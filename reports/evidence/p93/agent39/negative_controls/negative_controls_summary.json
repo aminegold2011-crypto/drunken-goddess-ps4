@@ -1,0 +1,57 @@
+{
+  "schema": "dgps4.p93.a39.negative-controls-and-tool-scope.v1",
+  "controls": [
+    {
+      "id": "A_evidence_bundle_tamper",
+      "action": "Copied accepted candidate analysis/release_gate/final bundle to work/p93_a39/negctl/ev_tamper and appended TAMPERED_BY_AGENT39 to host_ctest_final.txt; ran release_gate.py --root src_5ad3c14a --evidence-dir negctl/ev_tamper",
+      "observed": "rc=2 BLOCKED; component evidence_integrity BLOCKED - evidence missing/unverifiable (hash anchor mismatch)",
+      "files": [
+        "neg_evidence_tamper.json",
+        "neg_evidence_tamper.txt"
+      ]
+    },
+    {
+      "id": "B_fake_console_PASS_signoff",
+      "action": "Copied docs/ps4/release_signoff.md, changed gate row 1 Boot from PENDING to PASS; ran release_truth_gate.py --root src_5ad3c14a --signoff negctl/signoff_fake_pass.md --device-testing docs/ps4/device_testing.md --skip-marker-scan",
+      "observed": "truth error: ERROR: gate 1 (boot): PASS claim has no verified evidence run (supply --run-dir or reference the run in the evidence cell); rc nonzero (see json)",
+      "files": [
+        "neg_truth_fake_pass.json",
+        "neg_truth_fake_pass.md",
+        "neg_truth_fake_pass.txt"
+      ]
+    },
+    {
+      "id": "C_placeholder_scan_tamper",
+      "action": "Scratch ph_root/src/ui/placeholder_tamper.cpp with placeholder_min/placeholder_color; ran check_wave5_no_placeholders.py --root negctl/ph_root --strict",
+      "observed": "rc=1 FAIL: W5-UI-PLACEHOLDER-BLOCKS blocker 2 findings; status=FAIL blockers=2 warnings=0 findings=2 rules_triggered=1/10 files_scanned=3",
+      "files": [
+        "neg_placeholder_tamper.json",
+        "neg_placeholder_tamper.txt"
+      ]
+    },
+    {
+      "id": "D_bundle_v2_reference_tamper",
+      "action": "Copied analysis/bundle_v2 to negctl/bundle_v2_tamper and appended one byte to manifest.json; ran verify_p30_release.py --reference-dir negctl/bundle_v2_tamper",
+      "observed": "rc nonzero; FAIL reference.files.manifest.json bytes/sha mismatch, reference.SHA256SUMS.hashes and reference.lock; mode=reference checks=33/37 failed=4 errors=4",
+      "files": [
+        "neg_p30_ref_tamper.json",
+        "neg_p30_ref_tamper.txt"
+      ]
+    },
+    {
+      "id": "E_single_file_pkg_release_mode",
+      "action": "Ran verify_p30_release.py --release-dir negctl/fake_release (empty) to test whether release mode supports single-file v2.1 PKG layout",
+      "observed": "rc nonzero; FAIL manifest.exists: missing release-manifest.json; tool expects multi-file split release dir and has no single-file PKG (asset-dir) verification mode -> tooling gap; independent PKG verification must be done via PkgTool + own extractor (as in this report)",
+      "files": [
+        "neg_p30_singlefile_release.json",
+        "neg_p30_singlefile_release.txt"
+      ]
+    },
+    {
+      "id": "F_release_gate_artifact_dir_is_metadata_only",
+      "action": "Code inspection of tools/ps4/release_gate/release_gate.py lines 854-872 and grep artifact_dir",
+      "observed": "--artifact-dir/--bundle-dir only check directory existence and record path + file_count in inputs; no hash/content verification of supplied artifact; artifact trust must come from independent hash/validate/extract evidence"
+    }
+  ],
+  "note": "All controls were run against candidate tool copies in work/src_5ad3c14a; outputs stored in repo reports/evidence/p93/agent39/negative_controls/."
+}

@@ -1,0 +1,104 @@
+{
+  "schema": "dgps4.p93.a39.artifact-verify.v1",
+  "generated_utc": "2027-01-01T01:06:52Z",
+  "pkg": {
+    "path": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "bytes": 2784952320,
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+  },
+  "pkg_validate": {
+    "rc": 0,
+    "ok": 28,
+    "fail": 0,
+    "duration_s": 4.67,
+    "log": "C:\\dgps4-a30\\work\\p93_a39_verify\\pkg_validate.log"
+  },
+  "pkg_listentries": {
+    "rc": 0,
+    "lines": 15,
+    "has_param_sfo": true,
+    "has_icon0_png": true,
+    "duration_s": 0.13,
+    "log": "C:\\dgps4-a30\\work\\p93_a39_verify\\pkg_listentries.log"
+  },
+  "pkg_extract": {
+    "rc": 0,
+    "duration_s": 26.1,
+    "uroot_exists": true,
+    "uroot_files": 422,
+    "uroot_bytes": 2762823233,
+    "top_counts": {
+      "analysis": 184,
+      "assets": 104,
+      "data": 43,
+      "eboot.bin": 1,
+      "movies": 86,
+      "sce_module": 2,
+      "sce_sys": 2
+    },
+    "manifest_sha256": "b9531a565c463d4108d34a4ded21fa1714aa45b8a3f20beb0f1495b97973c0c3",
+    "log": "C:\\dgps4-a30\\work\\p93_a39_verify\\pkg_extract.log"
+  },
+  "stage_compare": {
+    "stage_files": 424,
+    "matched": 421,
+    "missing": 3,
+    "missing_sample": [
+      "pkg.gp4",
+      "sce_sys/icon0.png",
+      "sce_sys/param.sfo"
+    ],
+    "mismatch": 0,
+    "mismatch_sample": [],
+    "uroot_only": [
+      "sce_sys/keystone"
+    ]
+  },
+  "key_files_in_uroot": {
+    "eboot.bin": {
+      "bytes": 6904240,
+      "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+    },
+    "analysis/gameplay/blueprint_probe.json": {
+      "bytes": 119926,
+      "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+    },
+    "analysis/gameplay/extracted/event_scripts/title.json": {
+      "bytes": 8457,
+      "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+    },
+    "analysis/video/video_inventory.json": {
+      "bytes": 491557,
+      "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+    },
+    "assets/prepared_movies_manifest.json": {
+      "bytes": 292017,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    },
+    "assets/manifest.json": {
+      "bytes": 1131680,
+      "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+    }
+  },
+  "out_drunken_goddess.eboot.bin": {
+    "bytes": 6904240,
+    "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+  },
+  "out_drunken_goddess.elf": {
+    "bytes": 8561560,
+    "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+  },
+  "out_drunken_goddess.oelf": {
+    "bytes": 8797320,
+    "sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3"
+  },
+  "uroot_eboot_matches_out_eboot": true,
+  "counts": {
+    "mp4_movies_dir": 85,
+    "mp4_assets_video": 85,
+    "shaders_files": 7,
+    "sce_sys_files": 2,
+    "sce_module_files": 2,
+    "data_files": 43
+  }
+}

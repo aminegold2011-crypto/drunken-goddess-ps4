@@ -1,0 +1,58 @@
+{
+  "schema": "dgps4.p93.a39.original-comparison.v1",
+  "original_shipping_pak_observed_on_agent_1": {
+    "path": "C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+    "bytes": 592471391,
+    "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+    "matches_video_inventory_source_pak_sha256": true
+  },
+  "original_other_paks_observed_on_agent_1": {
+    "global.ucas": {
+      "bytes": 3485872,
+      "sha256": "40c9c3bb050cf4eaf2c863e80603dae1b67347465b276fccf5de6bcacef17412"
+    },
+    "global.utoc": {
+      "bytes": 842,
+      "sha256": "df13f8e852adcf1deefc024e1507c7e576e9f81c246750a4428d9696ff2d6ada"
+    },
+    "PUKEY_GODDESS_SHOT_TRICK-Windows.ucas": {
+      "bytes": 390163568,
+      "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b"
+    },
+    "PUKEY_GODDESS_SHOT_TRICK-Windows.utoc": {
+      "bytes": 849459,
+      "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0"
+    }
+  },
+  "video_inventory": {
+    "movie_count": 85,
+    "total_bytes": 484012981,
+    "source_extracted_root_metadata": "C:/dgps4-cache/analysis/video (not present on a39; metadata from JSON only)"
+  },
+  "prepared_movies_manifest": {
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "bytes": 292017,
+    "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+    "inputs": 85,
+    "outputs": 85,
+    "input_bytes": 484012981,
+    "output_bytes": 118386369,
+    "output_resolutions": {
+      "1280x720": 85
+    },
+    "actions": {
+      "transcode": 85
+    }
+  },
+  "comparison": {
+    "input_sha_and_size_match_video_inventory": "85/85",
+    "output_sha_and_size_match_pkg_uroot_movies": "85/85",
+    "packaged_movies_bytes": 118386369,
+    "packaged_movies_count": 85
+  },
+  "limitations": [
+    "No original Windows runtime capture or original-vs-port frame/audio parity evidence was produced by agent-39; original cache absent on a39 and 7/8 probed peers (only agent-1 has C:/dgps4-cache/original).",
+    "Video payload content is compared by SHA-256/bytes only; transcode output is 1280x720 uniform720, not bitstream-identical to originals by design.",
+    "No PS4 console execution evidence; 12/12 console gates PENDING."
+  ]
+}

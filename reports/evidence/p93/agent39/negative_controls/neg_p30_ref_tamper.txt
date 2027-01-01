@@ -1,0 +1,5 @@
+[p30-verify] FAIL reference.files.manifest.json: declared bytes=1131680 sha256='e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953', actual bytes=1131683 sha256='8145b6ebc93bc1d1602386844001d66e9f2f3d8a436532f2a61d17aae3ded69a'
+[p30-verify] FAIL reference.SHA256SUMS.hashes: mismatched entries: ['manifest.json']
+[p30-verify] FAIL reference.index.values: mismatched: ['manifest.json']
+[p30-verify] FAIL reference.lock.manifest.sha256: lock={'bytes': 1131680, 'entries': 2681, 'loose': 85, 'packs': 10, 'path': 'manifest.json', 'sha256': 'e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953'} actual bytes=1131683 sha='8145b6ebc93bc1d1602386844001d66e9f2f3d8a436532f2a61d17aae3ded69a'
+[p30-verify] FAIL mode=reference checks=33/37 failed=4 errors=4 warnings=0
