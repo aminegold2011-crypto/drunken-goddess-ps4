@@ -111,7 +111,7 @@ PKG_LISTENTRIES_MIN = 14
 # x12 reference bundle (analysis/bundle, build_id=game-bundle-v1, uniform720).
 REFERENCE_SHA256 = {
     "manifest.json": "2e4720f653ec92861d2d9f07afed606812882a5b48cb08c47b95482b79afd4c8",
-    "bundle_lock.json": "21a572d85ce42754ca03328aee855e018250392806a11a723e7b18469e4a64a5",
+    "bundle_lock.json": "796a2fa3856ea90a7df7178b2115a72933250ac849410f2abd43b53d99540246",
     "sha256_index.json": "7a8e888e32fcfda8e15de4906a3c4cee6f203943efa65d64083d2d8cb1f64d8a",
     "SHA256SUMS": "25e61b00f802a3c49f21b3b5e66f3f05cde853cdaff8b311952ac5df61a5271e",
 }

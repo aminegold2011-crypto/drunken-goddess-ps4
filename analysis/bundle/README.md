@@ -10,17 +10,26 @@ byte.
 | File | Bytes | SHA-256 |
 | --- | ---: | --- |
 | `manifest.json` | 1,111,625 | `2e4720f653ec92861d2d9f07afed606812882a5b48cb08c47b95482b79afd4c8` |
-| `bundle_lock.json` | 21,241 | `21a572d85ce42754ca03328aee855e018250392806a11a723e7b18469e4a64a5` |
+| `bundle_lock.json` | 21,241 | `796a2fa3856ea90a7df7178b2115a72933250ac849410f2abd43b53d99540246` |
 | `sha256_index.json` | 15,061 | `7a8e888e32fcfda8e15de4906a3c4cee6f203943efa65d64083d2d8cb1f64d8a` |
 | `SHA256SUMS` | 8,165 | `25e61b00f802a3c49f21b3b5e66f3f05cde853cdaff8b311952ac5df61a5271e` |
-| `budget_report.json` | 22,408 | `b520d69ac1b4f4e622a8611daf8829f16a5b446d0407f7e60cc3a0fb17ef5701` |
-| `budget_report.md` | 12,939 | `1d54afa8cd36f13a70783ec2f3b2e612288c587d2279a54f110a5d321525e2f0` |
-| `bundle_report.json` | 60,932 | `079315377c7abcca139fb5e1a7700f047e9185d3baa7badc65d25bba9be1ca71` |
+| `budget_report.json` | 22,408 | `efc2de94094a03ab7fb9c25e8ae59cdc99faa1e1b4b7fbf1b637b445ffca6d1c` |
+| `budget_report.md` | 12,939 | `7bcc9bda182663ef614ec8c6c471a854d54763569da6973f409596842317a011` |
+| `bundle_report.json` | 60,932 | `4e0e2071cf22abb6e54a236991b339b3d7c5565f9355005b71219522427c28d8` |
 
 ## Reference build facts
 
 - Build ID `game-bundle-v1`, generated UTC `2026-01-01T00:00:00Z`, video
   variant `uniform720` (`analysis/video/video_fragment_uniform720.json`).
+- fix09 (2027-01-01) refreshed the x10/x11 fragment pins in `bundle_lock.json`,
+  `budget_report.json`, `budget_report.md` and `bundle_report.json` to match the
+  canonical committed fragments: x10 = 58,168 B / `b6801f6b473da8977bf0d850b4508d3d8fe31f9eb403a5292c948f507c223f6e`
+  (identical to `video_fragment.json`), x11 = 2,993 B /
+  `af8d1689d59af8ef4a7c9d955f0c138863e3d45219ae0236aa2e9bc1cb59ab3c`. Manifest,
+  pack, loose-video hashes and totals are unchanged; `budget_report.json` keeps
+  `resolution: overlay` provenance for x01/x04/x05 from the original overlay build,
+  and `package_full.py` `REFERENCE_SHA256["bundle_lock.json"]` was refreshed to
+  the new lock hash; `tools/assets/check_movie_pins.py` verifies all of these pins.
 - 11/11 registry fragments (x01-x11), 2,633/2,633 entries, 0 gaps.
 - 10 packs / 2,548 packed entries / 2,424,889,454 bytes; 85 loose videos /
   118,386,369 bytes; total payload 2,543,275,823 bytes of the 2.5 GiB

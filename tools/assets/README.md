@@ -179,6 +179,33 @@ The gate is wired into `tools/ci/validate_repo.py` as `asset-pipeline-gate`
 `build-manifest-unittest`, and runs in both jobs of
 `.github/workflows/build-host.yml` (Linux GCC and Windows MSVC).
 
+## Canonical movie/bundle pin checker (`check_movie_pins.py`; fix09)
+
+`tools/assets/check_movie_pins.py` is a deterministic, offline, stdlib-only
+checker for the canonical prepared-movie pack and every downstream pin that
+records it. It exits 0 when all checks pass and 1 otherwise; `--json` prints a
+machine-readable result and `--repo-root DIR` checks another tree (used by the
+tests to prove stale pins are rejected).
+
+```sh
+python3 tools/assets/check_movie_pins.py
+python3 tools/assets/check_movie_pins.py --json
+python3 tests/assets/test_check_movie_pins.py -v
+```
+
+It verifies the canonical `analysis/video/prepared_movies_manifest.json`
+(292,017 B CRLF, SHA-256 `370f53cf...`, 85 `uniform720` transcodes,
+`escalated=0`, recomputed `pack_digest_sha256 a670e088...`), both byte-identical
+58,168 B video fragments (`b6801f6b...`), all 11 fragment pins and metadata
+artifact hashes in `analysis/bundle/` (`bundle_lock.json`,
+`budget_report.json`/`.md`, `bundle_report.json`, `manifest.json`, `README.md`),
+`scripts/ps4/package_full.py` reference hashes/counts,
+`analysis/release_gaps.json` artifacts and action-variant arithmetic,
+`docs/RELEASE_GAPS.md` artifact rows, and the movie/bundle doc pins. It also
+rejects stale pre-fix09 hashes/sizes (for example the old `60,170` B x10 lock
+pin, the old compact manifest, and the superseded action-variant projection) in
+the active metadata/doc files.
+
 ## Texture converter (`convert_textures.py`, `derive_texture_semantics.py`; x01)
 
 `tools/assets/convert_textures.py` converts the e01 extracted PNG cache

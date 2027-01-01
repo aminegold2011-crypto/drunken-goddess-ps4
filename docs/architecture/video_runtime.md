@@ -61,9 +61,10 @@ Committed canonical manifest checked by the tests (fix09, 2027-01-01;
   `frames_ok=85`, `fps_ok=85`, `duration_ok=85`, `audio_ok=85`,
   `no_ctts_ok=85` (zero-valued check counters are kept in the derived map so
   compact manifests compare equal too).
-- The legacy `action` manifest (165,744 bytes, `1df0c144…`, pack digest
-  `0ad3fad8…`, 18 copy + 1 remux + 66 transcode) is superseded; see
-  `docs/ps4/movie_preparation.md` and `reports/tasks/fix09.md`.
+- The superseded pre-fix09 `action` manifest (18 copy + 1 remux + 66
+  transcode) is no longer shipped; `policy=uniform720` above is canonical (see
+  `docs/ps4/movie_preparation.md`, `reports/tasks/fix09.md`, and
+  `tools/assets/check_movie_pins.py` which verifies these pins).
 
 Validation (`validatePreparedMovieManifest` / `parsePreparedMovieManifest` /
 `loadPreparedMovieManifest`) checks schema, `index` contiguity and uniqueness,

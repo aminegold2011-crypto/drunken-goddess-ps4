@@ -82,23 +82,23 @@ fragment) without affecting x01-x11 completeness.
 The pipeline budget is **2.5 GiB = 2,684,354,560 bytes** (per-pack schema cap
 2 GiB = 2,147,483,648 bytes; `build_manifest.py` enforces both).
 
-- `--video-variant action` (builder CLI default, legacy) uses
-  `analysis/video/video_fragment.json`. Its historical payload set was 85 MP4s
-  totalling 376,766,973 raw bytes (18 copy + 1 remux + 66 transcode); with all
-  other converted payloads the projected bundle is 2,801,656,427 bytes, over
-  budget by 117,301,867 bytes (111.87 MiB). The committed
-  `video_fragment.json` is now identical to the canonical uniform720 fragment
-  (see next bullet); the action-style payloads are not shipped.
-- `--video-variant uniform720` (canonical PS4 package policy, chosen by fix09)
-  uses `analysis/video/video_fragment_uniform720.json` (identical to
-  `analysis/video/video_fragment.json`: 58,168 bytes, SHA-256 `b6801f6b…`,
-  derived from the canonical prepared manifest `370f53cf…`). Its 85 uniform
-  720p MP4 payloads total 118,386,369 raw bytes, bringing the complete bundle
-  to 2,543,275,823 bytes with 141,078,737 bytes (134.54 MiB) headroom under the
-  2.5 GiB ceiling. `package_full.py` stages the bundle loose `video/movie_XX.mp4`
-  entries to `/app0/movies/movie_XX.mp4` plus the manifest once at
+- `--video-variant uniform720` is the canonical PS4 package policy chosen by
+  fix09 and uses `analysis/video/video_fragment_uniform720.json` (58,168 bytes,
+  SHA-256 `b6801f6b...`, derived from the canonical prepared manifest
+  `370f53cf...`, `policy=uniform720`). Its 85 uniform 720p MP4 payloads total
+  118,386,369 raw bytes, bringing the complete bundle to 2,543,275,823 bytes
+  with 141,078,737 bytes (134.54 MiB) headroom under the 2.5 GiB ceiling.
+  `package_full.py` stages the bundle loose `video/movie_XX.mp4` entries to
+  `/app0/movies/movie_XX.mp4` plus the manifest once at
   `/app0/movies/prepared_movies_manifest.json` (no `/app0/assets/video/`
   duplicate).
+- `--video-variant action` (builder CLI default kept for backward
+  compatibility) uses `analysis/video/video_fragment.json`; since fix09 that
+  file is byte-identical to the canonical uniform720 fragment (`b6801f6b...`,
+  58,168 bytes). The superseded pre-fix09 mixed action policy (18 copies, 1
+  remux, 66 transcodes from 1080p sources) was over the 2.5 GiB budget and is
+  no longer shipped; both current CLI variants therefore produce the same
+  canonical 2,543,275,823-byte bundle.
 
 Over budget handling: `build_manifest.py` fails fast before packing when its
 estimated total exceeds `--total-budget-bytes`. Passing `--allow-over-budget`
@@ -154,12 +154,12 @@ python tools\assets\build_game_bundle.py `
 | Artifact | SHA-256 |
 | --- | --- |
 | `manifest.json` | `2e4720f653ec92861d2d9f07afed606812882a5b48cb08c47b95482b79afd4c8` |
-| `bundle_lock.json` | `21a572d85ce42754ca03328aee855e018250392806a11a723e7b18469e4a64a5` |
+| `bundle_lock.json` | `796a2fa3856ea90a7df7178b2115a72933250ac849410f2abd43b53d99540246` |
 | `sha256_index.json` | `7a8e888e32fcfda8e15de4906a3c4cee6f203943efa65d64083d2d8cb1f64d8a` |
 | `SHA256SUMS` | `25e61b00f802a3c49f21b3b5e66f3f05cde853cdaff8b311952ac5df61a5271e` |
-| `budget_report.json` | `b520d69ac1b4f4e622a8611daf8829f16a5b446d0407f7e60cc3a0fb17ef5701` |
-| `budget_report.md` | `1d54afa8cd36f13a70783ec2f3b2e612288c587d2279a54f110a5d321525e2f0` |
-| `bundle_report.json` | `079315377c7abcca139fb5e1a7700f047e9185d3baa7badc65d25bba9be1ca71` |
+| `budget_report.json` | `efc2de94094a03ab7fb9c25e8ae59cdc99faa1e1b4b7fbf1b637b445ffca6d1c` |
+| `budget_report.md` | `7bcc9bda182663ef614ec8c6c471a854d54763569da6973f409596842317a011` |
+| `bundle_report.json` | `4e0e2071cf22abb6e54a236991b339b3d7c5565f9355005b71219522427c28d8` |
 
 The x01/x04/x05 fragments in the overlay were taken verbatim from the
 completed task branches `agent-39/x01`, `agent-42/x04`, and `agent-26/x05`
@@ -169,18 +169,27 @@ dropped once those branches are merged into `main`; a fresh
 `budget_report.json` will then show `resolution: repo` instead of `overlay`
 for those rows (the lock/manifest hashes are unaffected).
 
-**Legacy v1 metadata note (fix09, 2027-01-01):** the committed
-`analysis/bundle/` reference metadata was produced on 2026-12-29 before fix09
-canonicalized the x10 uniform720 fragment and the x11 boot-config fragment.
-`bundle_lock.json` still lists the old x10 hash (60,170 B / `7feb5f94…`, CRLF
-historic fragment) and old x11 hash (`b1655f48…`), and `budget_report.json`
-still shows `resolution: overlay` for x01/x04/x05. Those files cannot be
-regenerated on a host without the full ~2.5 GiB payloads; `package_full.py`
-full mode keeps pinning them as the x12 reference (pass
-`--allow-nonreference-bundle` to package a freshly built valid bundle). A
-synthetic-pack bundle carrying the 85 real canonical movie payloads and the
-canonical prepared manifest was built and packaged in full mode by fix09
-(see `reports/tasks/fix09.md`).
+**fix09 pin reconciliation note (2027-01-01):** the committed
+`analysis/bundle/` reference metadata was originally produced on 2026-12-29
+before fix09 canonicalized the x10 uniform720 fragment, the x11 boot-config
+fragment and the prepared-movies manifest. The fix09 helper refreshed the
+recorded pins in place: `bundle_lock.json`, `budget_report.json`/`.md` and
+`bundle_report.json` now record x10 = 58,168 B / `b6801f6b...` and x11 =
+2,993 B / `af8d1689...`, and the derived metadata artifact hashes (including
+`package_full.py` `REFERENCE_SHA256["bundle_lock.json"]`, the table above and
+`docs/RELEASE_GAPS.md`) were updated to match. Manifest, pack, loose-video and
+total hashes are unchanged. `budget_report.json` still shows
+`resolution: overlay` for x01/x04/x05 from the original overlay build because
+the ~2.5 GiB payloads are not present on the fix09 host; a fresh in-repo
+rebuild will switch those rows to `repo` and change the `budget_report.json`/
+`.md`/`bundle_report.json` hashes while `bundle_lock.json` stays identical.
+`package_full.py` full mode keeps pinning the refreshed `analysis/bundle/`
+metadata as the x12 reference (pass `--allow-nonreference-bundle` to package a
+freshly built valid bundle). A synthetic-pack bundle carrying the 85 real
+canonical movie payloads and the canonical prepared manifest was built and
+packaged in full mode by fix09 (see `reports/tasks/fix09.md`).
+`tools/assets/check_movie_pins.py` (stdlib-only, offline) verifies every pin
+listed here and fails on stale pre-fix09 hashes/sizes.
 
 ## Verification performed
 
@@ -251,7 +260,7 @@ hashes (`game-bundle-v1` / `2026-01-01T00:00:00Z`); pass them to label a new
 release candidate. Other useful invocations:
 
 ```powershell
-# Action-policy video variant, measuring the budget overage
+# Legacy action alias (byte-identical to the canonical uniform720 fragment after fix09)
 python tools\assets\build_game_bundle.py --video-variant action --allow-over-budget `
   --out build\assets\bundle_action --clean
 
@@ -300,3 +309,10 @@ python3 tests/assets/test_build_game_bundle.py -v
 
 The suite is wired into `tools/ci/validate_repo.py` as
 `build-game-bundle-unittest` (see `tools/assets/README.md`).
+
+`tests/assets/test_check_movie_pins.py` (16 tests) exercises the pin gate
+`tools/assets/check_movie_pins.py` against the repository and against a
+minimal fixture tree with deliberately stale pins (x10/x11 lock records,
+fragment drift, manifest action mutation, stale metadata hashes,
+`package_full.py` reference hash, release-gap artifact/action-variant
+values, docs, and CLI exit codes).

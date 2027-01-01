@@ -131,8 +131,8 @@ Total loose files: 85; loose bytes: 118386369.
 | x07 | ui | `analysis/ui/ui_fragment.json` | registry | yes | 1/1 | 0 | 713 | `6dd535c4634ecf1f7909cf6e9847c17767ea21ca40134beb6742f8b438076ef2` |
 | x08 | models | `analysis/models/model_fragment.json` | registry | yes | 354/354 | 0 | 128186 | `223a50e048e98b321beb8b54977836227ced9a85036c161e890726253a4afd23` |
 | x09 | flipbooks | `analysis/flipbooks/flipbook_fragment.json` | registry | yes | 152/152 | 0 | 98510 | `0ccae13a6c0c147c71508790977d7b66abeb79857afa745418a1c2e83b9fbea6` |
-| x10 | video | `analysis/video/video_fragment_uniform720.json` | registry | yes | 85/85 | 0 | 60170 | `7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32` |
-| x11 | config | `analysis/config/config_fragment.json` | registry | yes | 5/5 | 0 | 2993 | `b1655f489a84e6f487a9ac3ec8bd10e785208531e45eeff5046c1542a435d60b` |
+| x10 | video | `analysis/video/video_fragment_uniform720.json` | registry | yes | 85/85 | 0 | 58168 | `b6801f6b473da8977bf0d850b4508d3d8fe31f9eb403a5292c948f507c223f6e` |
+| x11 | config | `analysis/config/config_fragment.json` | registry | yes | 5/5 | 0 | 2993 | `af8d1689d59af8ef4a7c9d955f0c138863e3d45219ae0236aa2e9bc1cb59ab3c` |
 
 ## Gaps
 
