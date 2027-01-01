@@ -5,7 +5,8 @@ This table is the release gate for on-console PS4 validation of Drunken Goddess 
 It is filled from a verified `device_run.py` run record and evidence manifest; raw
 logs/captures remain outside git. Canonical snapshot:
 [project_status.md](../project_status.md); release reconciliation (v2.0 prereleases
-published and verified, v2.1 repack pending): [RELEASE_NOTES.md](../RELEASE_NOTES.md);
+superseded; v2.1 final single-file PKG published and verified, see
+[reports/tasks/p93.md](../../reports/tasks/p93.md)): [RELEASE_NOTES.md](../RELEASE_NOTES.md);
 ports status: [real_port_plan.md](real_port_plan.md).
 
 * Runbook: [`docs/ps4/device_testing.md`](device_testing.md)
@@ -16,20 +17,27 @@ ports status: [real_port_plan.md](real_port_plan.md).
 ## Current status (reconciled 2027-01-01, task `p95`; table created by `q06`)
 
 **No physical PS4 hardware run has been executed.** Wave-5 work is integrated
-on the `agent-2/p95` candidate branch (p87 merge + P95-30 cross-review + data
-pins/tests refresh); `origin/main` still has no wave-5 integration. The p85 gate
-(`agent-2/p85` @ `f32138b4`) delivered verdict **BLOCKED (exit 2)** with 15
-explicit blockers, 14 components (8 PASS / 5 BLOCKED / 1 FAIL `no_placeholder`)
-and 12/12 console gates PENDING. The `p95` final-gate rerun on `agent-2/p95`
-re-ran the host Release build/CTest (198/198 PASS), refreshed the final
-evidence bundle under `analysis/release_gate/final/`, and re-verified the
-user-crash-fix package. Truthful verdict remains **BLOCKED (exit 2,
+on the `agent-2/p95` candidate branch (p87/p90/p88 merges + p93 final v2.1
+delivery + P95-30 cross-review + data pins/tests refresh); `origin/main` still
+has no wave-5 integration. The p85 gate (`agent-2/p85` @ `f32138b4`) delivered
+verdict **BLOCKED (exit 2)** with 15 explicit blockers, 14 components
+(8 PASS / 5 BLOCKED / 1 FAIL `no_placeholder`) and 12/12 console gates PENDING.
+The `p95` final-gate rerun on `agent-2/p95` re-ran the host Release
+build/CTest (198/198 PASS), refreshed the final evidence bundle under
+`analysis/release_gate/final/` from that clean candidate tree, re-ran the exact
+final gate commands, and verified the published canonical v2.1 single-file PKG
+`c1d9a22a...` (2,784,952,320 B, official `https://gofile.io/d/mIkbc6ge`,
+ELF `a1b86d9f...`, eboot `38ff5b9e...`): the user-reported crash on the interim
+TEST-ONLY package `6c411665...` is root-caused (3 missing `/app0` boot pins,
+stale action-policy movie manifest, host-mangled shader path) and the fixed
+payload's boot slice reaches title on the host (`reached_title=true`, ticks
+2482, trace `f476557f2ade1144`). Truthful verdict remains **BLOCKED (exit 2,
 `release_ready=false`)**: **0/12 console gates PASS** (12 PENDING / 0 FAIL; no
-PS4 hardware evidence exists), and the release/provenance/parity/p34/docs
-components remain open. Every numbered row below is therefore **PENDING**
-(0 PASS / 12 PENDING / 0 FAIL); none of these items may be signed off from
-offline tests, emulator attempts, synthetic marker fixtures, or v2.0
-prerelease artifacts.
+PS4 hardware run of the final package exists, so the console crash re-test is
+PENDING), and the release/provenance/parity/p34/docs/OpenH264 components remain
+open. Every numbered row below is therefore **PENDING** (0 PASS / 12 PENDING /
+0 FAIL); none of these items may be signed off from offline tests, emulator
+attempts, synthetic marker fixtures, or v2.0 prerelease artifacts.
 Full evidence: [`analysis/release_gate/final_verdict.json`](../../analysis/release_gate/final_verdict.json)
 (p95 refreshed run; 15-blocker closure table and exact commands in
 [`reports/tasks/p95.md`](../../reports/tasks/p95.md)),
@@ -41,20 +49,20 @@ Full evidence: [`analysis/release_gate/final_verdict.json`](../../analysis/relea
 
 | Item | Snapshot status | Evidence / limitation |
 | --- | --- | --- |
-| `p28` real runtime wired into PS4 entry | **Claimed (agent-13, 25%), branch `agent-13/p28` @ `20ad5406c69a530dd7d48cb55086854796d623eb`; WIP, no `reports/tasks/p28.md`** | p85 audit: PS4 entry on owner branch does not wire RuntimeEngine / real-flow host driver (2/10 source symbols); runtime modules absent from p85 tree; no `runtime_engine.*` / `docs/ps4/runtime_entry_v2.md`. Split follow-ups `p91` (entry wiring, 5%) and `p92` (GNM-ON ELF/audit, 5%) claimed. `origin/main` still has the wave-1-4 service shell. |
-| `p29` markers/telemetry/evaluator wiring | **Done as branch `agent-18/p29` @ `719e5cba4372972d73d987e848b837a8956d6f7c`; merged on p85 candidate tree and `agent-4/p30`; not merged to `main`** | p85 `p29_device_markers` PASS in candidate tree: canonical emitters + `--simulate-fatal` entry wiring; emitter contract 12/12; console PENDING. **Published PKG v2.0 does not contain p29 emitters** (it embeds the p21 ELF `796913c1...`); v2.1 repack (`p93`) required. |
+| `p28` real runtime wired into PS4 entry | **Done as branches `agent-13/p28` @ `5b7ab1b0`, `agent-23/p91` @ `6d4211a6` (entry wiring) and `agent-48/p92` (GNM-ON ELF/audit); integrated on the `agent-2/p95` candidate tree; not merged to `main`** | `reports/tasks/p28.md`, `reports/tasks/p91.md`, `reports/tasks/p92.md` are on the candidate tree with `runtime_engine.*` and `docs/ps4/runtime_entry_v2.md`; PS4 entry wires the real RuntimeEngine flow. `origin/main` still has the old service shell. Console execution PENDING. |
+| `p29` markers/telemetry/evaluator wiring | **Done as branch `agent-18/p29` @ `719e5cba4372972d73d987e848b837a8956d6f7c`; integrated on the `agent-2/p95` candidate tree; not merged to `main`** | `verify_p29` PASS on the candidate tree: canonical emitters + `--simulate-fatal` entry wiring; emitter contract 12/12; console PENDING. Published v2.0 PKG (p21 ELF `796913c1...`) is superseded by the v2.1 single-file PKG `c1d9a22a...` (ELF `a1b86d9f...`) from `p93`; on-console marker evidence remains PENDING. |
 | `p31` hardware validation | **Done as branch `agent-7/p31` @ `58e74e593261ee232b434716f025b18799656b57` with blocked report `reports/tasks/p31.md` (19,262 B, SHA-256 `0fdf631cfac6f5160a4ccc894a1f146e44bdaeebac75f3ee189bbb0818d93db1`)** | **No PS4 console/GoldHEN available.** Reachability probe: 8,186 hosts x 4 ports = 32,744 connect attempts, **0 open endpoints**, `console_reachable=false`. Attempt run outside git (`run-p31-20261230`): 3-file manifest verifies (23,845 B, SHA-256 `8dc8e561...`); `device_run.py evaluate --full-startup --strict-frames --require-manifest` exit 3 / `overall=pending` / 0 pass / 0 fail / 10 pending; `signoff --strict` exit 3 / `overall=PENDING`. Report totals: **0 PASS / 12 PENDING / 0 FAIL**. Host-only fpPS4/shadPS4 attempts are not hardware evidence: p68 fpPS4 hangs at `madvise` (`/temp0` EACCES; no-op diagnostic reaches only old v1 shell frames with no `RESULT PASS`), p31 fpPS4 exits `0xE0465043`/`0xC0000005`/`0xD9` with no RESULT markers; shadPS4/lavapipe fails `Present: Swapchain presentation failed: ErrorMemoryMapFailed`. |
 | `p82` device-marker contract | Done as branch `agent-32/p82` (not merged to `main`) | 12 gates / 48 markers; `validate-spec` 16/16, `marker_selftest.py` 118/118, `selftest.py` 90/90, `probe_run.py selftest` 18/18; synthetic fixtures labelled non-evidence; all 12 gates PENDING. |
 | `p21` / `p67` GNM artifacts | Done as branches `agent-4/p21`, `agent-56/p67` (not merged to `main`) | 5 + 37 `.sb` host-validated; GNM-ON ELFs/PKGs built; **console execution never observed**. |
-| `p30` / `p84` / `p66` v2 release | **p30 done (branch `agent-4/p30` @ `75e58829e1b0ba9230b0bef297bdadaef59a6fe2`); p84/p66 done** | `bundle-uniform720-v2` (102 assets, 2,564,463,802 B) and `ps4-fake-pkg-v2.0` (7 assets, 2,574,936,406 B) published as prereleases and live-verified (109/109 assets). **v2.1 repack with final p29+p28 runtime required** (`p93`, 15%); branches not merged to `main`. |
+| `p30` / `p84` / `p66` v2 release | **p30 done (branch `agent-4/p30` @ `75e58829e1b0ba9230b0bef297bdadaef59a6fe2`); p84/p66 done; superseded by `p93` v2.1 delivery** | `bundle-uniform720-v2` and `ps4-fake-pkg-v2.0` prereleases are superseded by the v2.1 single-file PKG `c1d9a22a...` (2,784,952,320 B, official `https://gofile.io/d/mIkbc6ge`, ELF `a1b86d9f...`, eboot `38ff5b9e...`, 321 extras, 3 boot pins, uniform720 manifest `370f53cf...`), freshly downloaded and independently verified (`reports/tasks/p93.md`). Acceptance checks PASS 160/160 (p30 artifact mode). Branches not merged to `main`. |
 | `p85` final gate | **Done as branch `agent-2/p85` @ `f32138b4f01e1ce838db38ff289ba395c95d1103`** | Verdict **BLOCKED** (exit 2, `release_ready=false`), 15 blockers (all `OPEN_BLOCKED`), 14 components (8 PASS / 5 BLOCKED / 1 FAIL `no_placeholder`), host CTest 144/144 PASS, evidence 36 manifest files / 1,080,011 B verified, console gates 12/12 PENDING. Superseded by the p95 rerun row below. |
-| `p94` docs/evidence reconciliation | Done as branch `agent-35/p94` | Reconciled README/status/RELEASE_NOTES/signoff/plan/packaging to p85 evidence; docs claims branch-local until integration merge. Historical q08 gap register retained as provenance. |
-| `p95` final gate rerun & crash-fix sign-off | **Done as branch `agent-2/p95` (p87 merge + P95-30 + refreshed data pins/tests + refreshed final evidence bundle); not merged to `main`** | Merged p87 (`385fbe40`) and P95-30 cross-review; refreshed `data/gameplay` source pins and tests (`compile_gameplay_data.py --check` rc0; P95-30 crossreview **PASS 14 PASS / 2 WARN / 0 FAIL**; host CTest **198/198 PASS**); refreshed `analysis/release_gate/final` evidence bundle. **User-crash root cause (interim TEST-ONLY `6c411665...`):** missing 3 boot files (`analysis/gameplay/blueprint_probe.json`, `analysis/gameplay/extracted/event_scripts/title.json`, `analysis/video/video_inventory.json`), stale action-policy movie manifest `1df0c144...` instead of uniform720 `370f53cf...`, and MSYS-mangled ELF/eboot shader path `C:/Program Files/Git/app0/assets/shaders` (build-time path-conversion guard in `683910ea`). Canonical single-file PKG `c1d9a22a...` (2,784,952,320 B; official `https://gofile.io/d/mIkbc6ge`, mirrors `shdjU7So`/`bIQhZEZ8`; ELF `a1b86d9f...`, eboot `38ff5b9e...`) was freshly downloaded from the official link and independently verified; the extracted payload's boot slice reaches title (`reached_title=true`, ticks=2482, trace `f476557f2ade1144`), while the 3-file-removed negative control fails with `AssetMissing: missing asset: Boot.umap` (rc1). **Not closed:** physical PS4 boot/crash re-test is PENDING (no console); embedded ELF `a1b86d9f` has `DG_VIDEO_ENABLE_OPENH264=OFF` (PS4 movie decode hook null; a29 OPENH264=ON build not embedded); canonical packaging tree provenance is not a from-source rebuild of the evidenced tip. Verdict remains **BLOCKED**; see [`reports/tasks/p95.md`](../../reports/tasks/p95.md). |
+| `p94` docs/evidence reconciliation | Done as branch `agent-35/p94`; integrated on `agent-2/p95` | Reconciled README/status/RELEASE_NOTES/signoff/plan/packaging to p85 evidence; refreshed by p95 as slice deliverables landed. Historical q08 gap register retained as provenance. |
+| `p95` final gate rerun & crash-fix sign-off | **Done as branch `agent-2/p95` (p87/p90/p88 merges + p93 final v2.1 delivery merge + P95-30 + refreshed data pins/tests + refreshed final evidence bundle/verdict); not merged to `main`** | Merged p87 (`385fbe40`), p90 (`ca30da08`), p88 (`b9c4a242`) and the p93 final v2.1 delivery (`d8d0a25f`); P95-30 cross-review **PASS 14 PASS / 2 WARN / 0 FAIL**; host Release build/CTest **198/198 PASS**; refreshed `analysis/release_gate/final` evidence bundle and `analysis/release_gate/final_verdict.json` show **BLOCKED (exit 2, `release_ready=false`, 0/12 console gates PASS)**. **User-crash root cause (interim TEST-ONLY `6c411665...`):** missing 3 boot files (`analysis/gameplay/blueprint_probe.json` `f65d1295...`, `analysis/gameplay/extracted/event_scripts/title.json` `f393fbe3...`, `analysis/video/video_inventory.json` `a706f8b9...`), stale action-policy movie manifest `1df0c144...` instead of uniform720 `370f53cf...`, and MSYS-mangled ELF/eboot shader path `C:/Program Files/Git/app0/assets/shaders` (build-time path-conversion guard in `683910ea`). Canonical single-file PKG `c1d9a22a...` (2,784,952,320 B; official `https://gofile.io/d/mIkbc6ge`, mirrors `shdjU7So`/`bIQhZEZ8`; ELF `a1b86d9f...`, eboot `38ff5b9e...`) was freshly downloaded from the official link and independently verified; the extracted payload's boot slice reaches title (`reached_title=true`, ticks=2482, trace `f476557f2ade1144`), while the 3-file-removed negative control fails with `AssetMissing: missing asset: Boot.umap` (rc1). **Not closed (remaining blockers):** physical PS4 boot/crash re-test is PENDING (no console, 12/12 gates PENDING); embedded ELF `a1b86d9f` has `DG_VIDEO_ENABLE_OPENH264=OFF` (PS4 movie decode hook null); p16 post-closure delta `7fbce423` and repo-tracked default manifest `370f53cf` are not in the canonical package; tag/package provenance is not a from-source rebuild of the final evidenced tree. See [`reports/tasks/p95.md`](../../reports/tasks/p95.md). |
 | `q08` gap register | Historical 2026-12-29 (wave-4) | [RELEASE_GAPS.md](../RELEASE_GAPS.md) 15 subsystems / 66 placeholder-unknown items / 12 PENDING gates is retained as provenance, not a wave-5 audit. |
 
 | # | Gate | Status | Required evidence | Verified run / manifest SHA-256 |
 | --- | --- | --- | --- | --- |
-| 1 | Boot / startup milestones (`boot`) | PENDING | `logs/telemetry.log` (or Klog fallback) passes `telemetry_check.py`; skeleton or full-startup profile as planned | - |
+| 1 | Boot / startup milestones (`boot`) | PENDING | `logs/telemetry.log` (or Klog fallback) passes `telemetry_check.py`; `--full-startup` profile is required for release sign-off (skeleton profile is bring-up only) | - |
 | 2 | GNM first-light (`gnm_firstlight`) | PENDING | `logs/firstlight.log` with `first-light: RESULT PASS` + `rejected=0`; valid `captures/gnm_firstlight.png`; PSBC shaders staged | - |
 | 3 | 2D UI first render (`ui_2d`) | PENDING | `ui_2d: RESULT PASS` marker + valid `captures/ui_2d.png`; device UI harness wired | - |
 | 4 | Audio output (`audio`) | PENDING | `open=true running=true sampleRate=48000 channels=2 deviceErrors=0`; 9 audio checks in runbook section 5.3 | - |
@@ -75,7 +83,8 @@ Full evidence: [`analysis/release_gate/final_verdict.json`](../../analysis/relea
 * `device_run.py signoff <run-dir> --strict` exits `0` only when overall status is `PASS`,
   `3` when anything is pending, and `2` on any failure or manifest mismatch.
 * Startup profile: the default `skeleton` profile checks `process_start`, `platform_ready`,
-  `startup_complete` (what the current runtime skeleton in `src/main.cpp` emits). The
+  `startup_complete` (the runtime entry in `src/ps4_app/ps4_entry.cpp` emits the device
+  markers; `--full-startup` is required for release sign-off, skeleton is bring-up only). The
   `--full-startup` profile additionally requires `package_ready`, `title_ready` and
   `interactive_ready`; it is expected to fail until those milestones are implemented by the
   boot/package/title tasks and measured within the hard caps in `docs/architecture/telemetry.md`.

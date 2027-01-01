@@ -7,8 +7,8 @@
 > Current status: [project_status.md](../project_status.md); wave-5 plan:
 > [real_port_plan.md](real_port_plan.md).
 
-Target: Clean-room PS4 port baseline for **Drunken Goddess Reflux** (original Windows
-**UE 5.8** shipping build, `PUKEY_GODDESS_SHOT_TRICK`). This document records the platform
+Target: Faithful reverse-engineered PS4 port of **Drunken Goddess Reflux** (original
+Windows **UE 5.8** shipping build, `PUKEY_GODDESS_SHOT_TRICK`). This document records the platform
 constraints that shape the runtime, the media/memory/CPU/IO budgets we design against, and the
 rules the clean-room C++ runtime must follow. It does not choose the final renderer backend by
 itself; task `c06` owns the triangle/clear prototype and final selection between the options
