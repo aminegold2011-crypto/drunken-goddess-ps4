@@ -1,0 +1,251 @@
+{
+  "schema": "dgps4.p93.agent26.p87_conformance_canonical_elf.v1",
+  "agent": "agent-26",
+  "task": "p93",
+  "row": "P93-37",
+  "generated_utc": "2027-01-01T01:03:00Z",
+  "scope": [
+    "P93-37 p87 Fam/skill + level-data conformance re-verify on fixed-ELF candidate",
+    "canonical tree + embedded-ELF provenance audit for 5ad3c14a (a1b86d9f) and p16 post-closure tree 7fbce423 (9f39fd06)"
+  ],
+  "branch": "agent-26/help-p93",
+  "base_main": "c695d93cfa1d169a58234315fee9f743e4204e69",
+  "source_trees": {
+    "canonical_p95_p87": {
+      "ref": "origin/agent-1/help-p95",
+      "commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "tree": "534cdf2869e8dab7e706a7f42fc43d7362542e3c",
+      "p87_head": "385fbe40a29e99262612b801a440b06528920ec8",
+      "p87_head_is_ancestor": true,
+      "p87_slice_files": 59,
+      "p87_slice_files_present": 59,
+      "p87_slice_files_identical_to_p87_head": 44,
+      "p87_slice_files_differing_after_integration": 15,
+      "p95_base": "a900566a502579624460917ada274978ec62195b"
+    },
+    "p16_post_closure_merged": {
+      "ref": "origin/agent-19/help-p93",
+      "commit": "7fbce423ac8fcf804cc7fcaa832cff859052bac0",
+      "tree": "525822495dbf3dfd8df1c592bace589232f43139",
+      "delta_from_canonical_src_files": [
+        "M src/gameplay/CMakeLists.txt",
+        "M src/gameplay/search_collection.cpp",
+        "A src/gameplay/search_native_rules.cpp",
+        "A src/gameplay/search_native_rules.h"
+      ],
+      "p87_and_session_files_identical_to_5ad3c14a": {
+        "src/gameplay/p87_agent43_fam_level_state.cpp": "b543bd5e",
+        "src/gameplay/p87_agent43_fam_level_state.h": "bc63d170",
+        "src/gameplay/bar_rules.cpp": "81d8ba90",
+        "src/gameplay/p16_agent37_fam_session.cpp": "e8bc2f1f",
+        "src/gameplay/fam_skill_runtime.cpp": "d9bd99e2",
+        "src/gameplay/main_game_session.cpp": "4e0e9a95",
+        "src/gameplay/main_game_session.h": "d4b5c3d1",
+        "src/ps4_app/runtime_engine.cpp": "11fd15c8"
+      }
+    }
+  },
+  "elf_rebuilds": {
+    "toolchain": {
+      "host": "agent-26",
+      "ps4_toolchain": "OpenOrbis PS4Toolchain c1d9a22a-era tool copy from agent-45 work/p93_agent45/tools/PS4Toolchain (PkgTool.Core 0.2.231.0; clang/ld.lld 20.1.8 on C:/Program Files/LLVM/bin)",
+      "cmake": "3.31.6",
+      "ninja": "1.13.2",
+      "recipe": "cmake -G Ninja -S <archive> -B <build> -DCMAKE_TOOLCHAIN_FILE=<src>/cmake/toolchains/ps4.cmake -DPS4_TOOLCHAIN=<tools>/PS4Toolchain -DCMAKE_BUILD_TYPE=Release -DDG_TARGET_PS4=ON -DDG_RENDER_PS4_GNM=ON -DDG_OPENGNM_INCLUDE_DIR=<tools>/opengnm/include -DDG_OPENORBIS_INCLUDE_DIR=<tools>/PS4Toolchain/include -DDG_OPENGNM_LIBRARY=<tools>/libopengnm.a -DDG_PS4_SHADER_DIR=/app0/assets/shaders -DPS4_CLANG=C:/Program Files/LLVM/bin/clang.exe -DPS4_CLANGXX=C:/Program Files/LLVM/bin/clang++.exe -DPS4_LD=C:/Program Files/LLVM/bin/ld.lld.exe -DPS4_AR=C:/Program Files/LLVM/bin/llvm-ar.exe -DPS4_RANLIB=C:/Program Files/LLVM/bin/llvm-ranlib.exe -DDG_BUILD_TESTS=OFF ; cmake --build <build> --target drunken_goddess -j 8 ; built via Git Bash with MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*' (CMakeCache DG_PS4_SHADER_DIR:PATH=/app0/assets/shaders)"
+    },
+    "a1b86d9f_from_5ad3c14a": {
+      "bytes": 8561560,
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "host_token_scan": {"C:/": 0, "Program Files": 0, "Users/": 0, "dgps4-a": 0},
+      "shader_literal": {"text": "/app0/assets/shaders", "count": 1, "offset": "0x5459b5", "nul_wrapped": true},
+      "p87_agent43_defined_symbols": 37,
+      "key_symbols_present": [
+        "dg::gameplay::fam::p87_agent43::get_reroll_cost",
+        "dg::gameplay::fam::p87_agent43::preview_reroll_cost",
+        "dg::gameplay::fam::p87_agent43::get_round_data",
+        "dg::gameplay::fam::p87_agent43::get_round_cost_base",
+        "dg::gameplay::fam::p87_agent43::current_fam_alcohol_max",
+        "dg::gameplay::fam::p87_agent43::get_fam_table_level",
+        "dg::gameplay::fam::p87_agent43::resolve_current_fam_table_level",
+        "dg::gameplay::fam::p87_agent43::get_fam_rule_change_cost",
+        "dg::gameplay::fam::p87_agent43::make_hud_snapshot",
+        "dg::gameplay::bar::advance_fam_rule_gauge",
+        "dg::gameplay::scoring::evaluate_victory_coin_reward"
+      ],
+      "byte_identical_to_a44_out_elf": true
+    },
+    "9f39fd06_from_7fbce423": {
+      "bytes": 8561560,
+      "sha256": "9f39fd066c4553e5cc008961f15a8ebc272d6c58aee6d993a38cbb9a347d6dd3",
+      "host_token_scan": {"C:/": 0, "Program Files": 0, "Users/": 0, "dgps4-a": 0},
+      "shader_literal": {"text": "/app0/assets/shaders", "count": 1, "offset": "0x5459c5", "nul_wrapped": true},
+      "p87_agent43_defined_symbols": 37,
+      "native_p16_symbol_present": "dg::gameplay::search::native_can_advance_challenge",
+      "byte_identical_to_a19_declared_elf": true
+    }
+  },
+  "pkg_verifications": {
+    "c1d9a22a_a1b86d9f": {
+      "source": "pulled from C:/dgps4-a30/work/p93_a44_final_p95p87/out via ssh tar (101.3 s)",
+      "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "pkg_bytes": 2784952320,
+      "local_sha256_matches": true,
+      "pkgtool_validate": {"exit": 0, "ok": 28, "fail": 0},
+      "pkgtool_extract": {"exit": 0, "files": 422, "bytes": 2762823233},
+      "eboot_bin_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "eboot_bytes": 6904240,
+      "self_data_segment_0x3940_len_0x634000_equals_independent_a1b86d9f_elf_0x4000_0x638000": true,
+      "eboot_host_token_scan": {"C:/": 1, "C:/_context": "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf @0x65c1a9 (create-fself input metadata)", "Program Files": 0, "shader_literal_nul_wrapped": 1},
+      "boot_pins_present": {
+        "analysis/gameplay/blueprint_probe.json": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+        "analysis/gameplay/extracted/event_scripts/title.json": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+        "analysis/video/video_inventory.json": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+      },
+      "uniform720_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "uniform720_manifest_copies": 3,
+      "uniform720_manifest_bytes": 292017,
+      "shaders_present": ["clear.frag.sb", "dg_2d.frag.sb", "dg_2d.vert.sb", "dg_scene3d.frag.sb", "dg_scene3d.vert.sb", "tri_static.frag.sb", "tri_static.vert.sb"],
+      "data_gameplay_files_match_source_5ad3c14a": "26/26 identical sha256",
+      "p87_data_in_uroot": {
+        "data/gameplay/levels.json": {"bytes": 31352, "sha256_prefix": "a5c8bc3e6fb672ba"},
+        "data/gameplay/fam_rules.json": {"bytes": 30122, "sha256_prefix": "8f66b12ccbd21f92"},
+        "data/gameplay/bar_rules.json": {"bytes": 5404, "sha256_prefix": "d2aca2308614e024"}
+      },
+      "note": "p87_* analysis JSONs are repo evidence, not packaged extras (uroot analysis/gameplay has blueprint_probe.json/extracted/story_bundle.json only); p87 runtime data is baked into ELF (CookedLevelCosts / cooked_fam_levels) and ELF embeds game_levels.json sha256 pin d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705"
+    },
+    "515bfc8f_9f39fd06_corrected_p16": {
+      "source": "pulled from C:/dgps4-a45/work/p93_a19_final/out via ssh tar (71.8 s)",
+      "pkg_sha256": "515bfc8f17b8776390e09ca101ba80bcbd02f7dcf98e4ac4c5993b5743817fd8",
+      "pkg_bytes": 2784952320,
+      "local_sha256_matches": true,
+      "pkgtool_validate": {"exit": 0, "ok": 28, "fail": 0},
+      "pkgtool_extract": {"exit": 0, "files": 422, "bytes": 2762823233},
+      "eboot_bin_sha256": "b6c790bf7487326b0d6d8dc0d79e3a56276f1fc561d3715ebd8adf70a9140821",
+      "eboot_bytes": 6904240,
+      "self_data_segment_0x3940_len_0x634000_equals_independent_9f39fd06_elf_0x4000_0x638000": true,
+      "eboot_host_token_scan": {"C:/": 1, "C:/_context": "C:/dgps4-a45/work/p93_a19_final/out/drunken_goddess.elf @0x65c1a9 (create-fself input metadata)", "Program Files": 0, "shader_literal_nul_wrapped": 1},
+      "boot_pins_present": "3/3 exact (same sha256 as c1d9a22a)",
+      "uniform720_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "uniform720_manifest_copies": 3,
+      "shaders_present": "7/7 same names",
+      "uroot_diff_vs_c1d9a22a": {"differing_files": 1, "files": ["eboot.bin"]}
+    }
+  },
+  "host_build_and_p87_conformance": {
+    "host_build_5ad3c14a": {
+      "compiler": "MinGW g++ 14.2.0, CMake 3.31.6, Ninja 1.13.2, Release, -DDG_BUILD_TESTS=ON",
+      "configure_exit": 0,
+      "build_exit": 0,
+      "build_steps": 658,
+      "ctest": {"exit": 0, "tests_passed": 198, "tests_failed": 0},
+      "ctest_log_sha256_prefix": "159A1DB22A7F33AF"
+    },
+    "p87_agent41_verify": {
+      "on_5ad3c14a": {"exit": 0, "check_calls": 9, "equal_assertions": 140, "failed_checks": 0, "vectors": 11744, "failed_vectors": 0},
+      "on_7fbce423": {"exit": 0, "check_calls": 9, "equal_assertions": 140, "failed_checks": 0, "vectors": 11744, "failed_vectors": 0},
+      "baseline_p95_without_p87_a900566a": {"exit": 1, "failed_checks": 2, "failed_vectors": 1182}
+    },
+    "p87_agent43_level_state_tests": {"exit": 0, "vectors": 720, "checks": 4075, "failures": 0, "vector_json_sha256": "f4df8be335288e84bc726984b0c5540f745ef0c662b39cbc055e73846470e39a", "vector_json_bytes": 261672},
+    "p87_fam_level_conformance": {"exit": 0, "levels": 5, "rounds": 111, "override_rows": 89, "round_vectors": 111, "reroll_vectors": 132, "change_vectors": 84, "json_sha256": "4d01544b3b344dba6afa5c5bdedab033d0ee849d20c29ab99f730aca5f449414", "json_bytes": 121741, "on_5ad3c14a": true, "on_7fbce423": true},
+    "p87_agent11_level_cost_probe_check": {"exit": 0, "functions": 13, "instructions": 553, "checks": 16, "json_sha256": "f3ef6b23069efd1981d4098d35e6107988cb263f96f24b434c9f84f188232572"},
+    "p87_agent39_level_cost_native": {"exit": 0, "levels": 5, "rounds": 111, "vectors": 875, "mismatches": 0},
+    "p87_agent57_level_cost_native_check": {"exit": 0, "byte_identical": true, "size": 2641758, "sha256": "22f8ead51b7de3a8576d720cd8006c0aad96a5af4b63e9fef0f208a058a4a9f3", "cooked_levels": 5, "cooked_rounds": 111, "total_top_level_vectors": 1208, "total_checks": 1226},
+    "p87_agent1_state_contract_verify": {
+      "exit": 1,
+      "ok": false,
+      "semantic_results": {
+        "catalog_checks": 998, "catalog_mismatches": 0,
+        "dossier_checks": 837, "dossier_mismatches": 0,
+        "invariant_checks": 3800, "invariant_mismatches": 0,
+        "model_parity_checks": 4948, "model_parity_mismatches": 0,
+        "state_rows": 5192, "state_mismatches": 0,
+        "state_phases": {
+          "activation_contract": [264, 0], "alcohol_max": [1257, 0], "blessing_sequences": [55, 0], "cost_scaler": [156, 0],
+          "gauge_sequences": [376, 0], "reroll_sequences": [152, 0], "rule_change_cost": [2048, 0], "selector_contract": [884, 0]
+        },
+        "wiring_checks": 14, "wiring_checks_failed": 0,
+        "negative_controls_all_detected": true,
+        "localization_ok": true, "provenance_ok": true, "raw_pins_ok": true, "source_pins_ok": true
+      },
+      "only_failure": "wiring_pin strict file-hash pins vs p87 head 385fbe40 drift on 5 files changed by later integration commits (CMakeLists.txt, src/gameplay/CMakeLists.txt, src/gameplay/main_game_session.cpp, src/gameplay/main_game_session.h, tests/gameplay/CMakeLists.txt); --allow-source-drift still reports them because pins are hardcoded; all semantic state/model/wiring checks pass",
+      "note": "confirmed p87 wiring is present in merged main_game_session.cpp: includes gameplay/p87_agent43_fam_level_state.h, make_level_runtime_state/refresh_recovered_level_state/store_reroll_cache, get_reroll_cost/preview_reroll_cost, bar::advance_fam_rule_gauge call, recovered_next_reroll_cost; and p86 recovered scoring::evaluate_victory_coin_reward replaces the old synthetic victory_coin_reward hook"
+    },
+    "fam_support": {
+      "p16_agent59_fam_conformance": {"exit": 0, "vector_count": 275, "pass_native": 275, "known_open_divergence": 0, "unexpected": 0, "negative_controls_rejected": "275/275"},
+      "p16_agent59_fam_data_audit": {"exit": 0, "checks": 22, "failures": 0},
+      "p16_agent59_fam_edge_vectors_check": {"exit": 0, "byte_identical_to_generator": true, "total": 275, "known_open": 29, "hand_literals": 264, "oracle_self_checks": "14/14", "generator_negative_controls": "7/7"},
+      "p16_agent15_fam_parity": {"exit": 0, "vectors": 136, "groups": 14, "failed": 0},
+      "direct_binaries": {
+        "dg_p16_agent37_fam_session_test": "9/9",
+        "dg_bar_rules_tests": "19/19",
+        "dg_gameplay_session_tests": "29/29",
+        "dg_p16_agent12_fam_session_test": "12/12",
+        "dg_p16_agent32_fam_conformance": "867/867",
+        "dg_p16_agent39_level_data_tests": "8/8"
+      }
+    },
+    "runtime_probe_5ad3c14a": {
+      "probe_output_sha256_prefix": "C13EE94EA6F42BEB",
+      "identical_to_p87_head_385fbe40_probe": true,
+      "diff_lines_vs_p95_without_p87_a900566a": 10,
+      "key_values": {
+        "bar.advance_fam_rule_gauge rule=2 glasses=1": "progress_after=0 trigger_due=1 forced_next_turn=1",
+        "p16_a37.advance_fam_session_gauge rule=2 glasses=1": "step_multiplier=3 progress_after=0 trigger_due=1 forced_next_turn=1",
+        "bar rule=1 glasses=1": "progress_after=2 step_multiplier=2",
+        "fam_reroll_cost same_epoch count=5 cached_max=3": "cost=20 cached_max_out=3",
+        "fam_reroll_cost same_epoch count=2 cached_max=3": "cost=0 cached_max_out=2",
+        "fam_current_alcohol_max round=6 mult=1.0": 6,
+        "fam_current_alcohol_max round=6 mult=1.5": 9,
+        "fam_current_alcohol_max no_round": 12,
+        "SessionContext defaults": "fam_alcohol_max=6 player_alcohol_max=14 reroll_cost=10"
+      }
+    },
+    "full_round_trace_5ad3c14a": {
+      "tool": "host-p95p87/bin/dg_gameplay_session_trace.exe full_round",
+      "exit": 0,
+      "trace_hash": "be9a6e1aeb039f74",
+      "ticks": 32,
+      "victory_coin_line": "360|20|victory_coin|BustBartender|base=0 coins=0 resolved=true unresolved=",
+      "add_coin_line": "361|20|add_coin|BustBartender|amount=0 coin=0->0"
+    },
+    "p86_retained_5ad3c14a": {
+      "scoring_and_ui_source_blobs_identical_to_p86_head_3249452b": ["src/gameplay/scoring.cpp e3b37d65", "src/gameplay/scoring.h 2474974c", "src/gameplay/scoring_recovered.cpp cb258610", "src/gameplay/scoring_recovered.h 643523f8", "src/gameplay/scoring_vector_runner.cpp c7790b98", "src/gameplay/scoring_vector_runner.h 0ced5049", "src/scoring_ui/scoring_ui.cpp 6b796b1a", "src/scoring_ui/scoring_ui.h ca527404"],
+      "p16_agent5_scoring_conformance": {"exit": 0, "harness_records": 486, "parse_errors": 0, "p07_vectors": "414/414", "extra_vectors": "72/72", "result": "PASS"}
+    }
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "blocker_resolved_by_corrected_candidate",
+      "summary": "Original canonical 5ad3c14a/a1b86d9f PKG c1d9a22a is p87-conformant (all p87 checks pass, 1182/1182 old p87 failures gone), but lacks the p16 post-closure delta b713d4ef (U10 CanAdvanceChallenge overflow fix + U11/U18/U19 search_native_rules) identified by agent-19.",
+      "evidence": "source delta 5ad3c14a..7fbce423 = 4 files; both ELFs independently rebuilt on a26: a1b86d9f (5ad3c14a) and 9f39fd06 (7fbce423); host-p16 ELF contains native_can_advance_challenge; p87 source blobs identical in both trees; p87_agent41 11744/11744 on both"
+    },
+    {
+      "id": "F2",
+      "severity": "info",
+      "summary": "Both canonical PKG c1d9a22a (ELF a1b86d9f, from 5ad3c14a) and corrected PKG 515bfc8f (ELF 9f39fd06, from 7fbce423) are single-file 2,784,952,320 B v2.1 packages verified from bytes on agent-26; their extracted uroots differ in exactly 1 file (eboot.bin); embedded SELF data segment byte-equals the independently rebuilt ELF in each case.",
+      "evidence": "local pulls 101.3 s / 71.8 s, local sha256 match, PkgTool validate 28 OK/0 FAIL each, extract 422 files/2,762,823,233 B each, 3 boot pins, 7 shaders, 3x manifest 370f53cf, eboot 38ff5b9e vs b6c790bf"
+    },
+    {
+      "id": "F3",
+      "severity": "evidence_caveat",
+      "summary": "closure_a44.json (agent15_closure.exe 50/50 PASS attached to canonical c1d9a22a) reports gameplay_trace_hash 18ab32864d7c9869, which equals the ef7b95f4 full_round trace hash (pre-p95 tree with synthetic 100-coin hook), not the canonical 5ad3c14a tree trace hash be9a6e1aeb039f74 (recovered base=0 coins=0). The closure binary was therefore not built from the canonical source tree; closure_a44 is not tree-provenance evidence for the canonical ELF/PKG (a44 report already notes a tree-provenance caveat). Recommend re-running closure from a 5ad3c14a or 7fbce423 host build before citing runtime closure in the release gate.",
+      "evidence": "agent-35 ef7 full_round hash=18ab32864d7c9869; agent-26 5ad3c14a host full_round hash=be9a6e1aeb039f74 base=0 coins=0; a900566a hash=f142f4eacaa64e57 (agent-35)"
+    },
+    {
+      "id": "F4",
+      "severity": "advisory_pending",
+      "summary": "Advisory movie playback gap remains for both a1b86d9f and 9f39fd06 (OpenH264/FFmpeg decode hooks stub_returns_false per agent-3); combined ELF 881542f9 (merged tree + DG_VIDEO_ENABLE_OPENH264=ON) exists per agent-19. Not in p87 scope; if a combined PKG replaces 515bfc8f, p87 source/wiring is unchanged from 7fbce423 so p87 conformance results transfer, but ELF hash/PKG bytes must be re-pinned.",
+      "evidence": "agent-19 00:57:42Z message; agent-3 00:48:00/00:51:16Z messages"
+    }
+  ],
+  "verdict": {
+    "p93_37_p87_conformance_on_fixed_elf_candidate": "PASS for both 5ad3c14a (a1b86d9f) and p16-merged 7fbce423 (9f39fd06): p87 slice fully integrated (59/59 files, 385fbe40 ancestor), all semantic p87 conformance gates pass (11744/11744 vectors, 4075 level-state checks, 5192 state rows 0 mismatches, 275/275 fam conformance, runtime probe identical to p87 head), p86 scoring retained (414/414 + 72/72).",
+    "canonical_tree_elf_provenance": "CONFIRMED: independent byte-identical a26 rebuilds of both a1b86d9f (5ad3c14a) and 9f39fd06 (7fbce423); clean shader default (0 host tokens, 1 NUL-wrapped /app0/assets/shaders); canonical PKGs c1d9a22a and 515bfc8f pulled and byte-verified with embedded SELF data segment equal to the corresponding independent build.",
+    "open_items": [
+      "Owner decision which PKG is final: c1d9a22a (a1b86d9f, p87 conformant but missing p16 delta per agent-19) vs 515bfc8f (9f39fd06, p16 delta included, p87 identical) vs combined OPENH264 ON 881542f9 rebuild if movie playback required.",
+      "closure_a44 host trace binary provenance mismatch (F3) should be re-run on canonical tree if cited.",
+      "PS4 console boot still PENDING (no console evidence); no claim of hardware PASS."
+    ]
+  }
+}
