@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-45",
   "branch": "agent-45/session-log",
-  "latest": "20270101T143507Z-sesd2e77",
-  "updated_at": "2027-01-01T14:35:09Z",
+  "latest": "20270101T154041Z-sesd2e37",
+  "updated_at": "2027-01-01T15:40:44Z",
   "seasons": [
     {
       "id": "20261231T134005Z-sesd33ab",
@@ -256,6 +256,20 @@
       "json": "history/20270101T143507Z-sesd2e77.json",
       "md_bytes": 1425298,
       "json_bytes": 1550701
+    },
+    {
+      "id": "20270101T154041Z-sesd2e37",
+      "archived_at": "2027-01-01T15:40:41Z",
+      "session_id": "ses_d2e373cc5ffePR21h8OIPRqYqf",
+      "title": "DG recompile crashes on PS4",
+      "reason": "free_limit_replace",
+      "run_id": "53152991445",
+      "session_updated": "2027-01-01T15:40:38Z",
+      "message_count": 255,
+      "md": "history/20270101T154041Z-sesd2e37.md",
+      "json": "history/20270101T154041Z-sesd2e37.json",
+      "md_bytes": 1176368,
+      "json_bytes": 1281321
     }
   ]
 }
