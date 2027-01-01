@@ -1,0 +1,94 @@
+{
+  "helper": "agent-6",
+  "task": "fix12",
+  "verified_owner_head": "af2ddd78",
+  "verified_source_tree": "5cb71c28",
+  "branch": "agent-6/help-fix12",
+  "environment": {
+    "host": "C:/dgps4-a6",
+    "compiler": "g++ (MinGW-builds) 14.2.0",
+    "cmake": "3.31.6",
+    "generator": "Ninja",
+    "python": "3.12.10",
+    "pip_capstone": "5.0.9 (reports 5.0.7)",
+    "pip_pefile": "2024.8.26",
+    "pip_unicorn": "2.1.4",
+    "original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "original_exe_bytes": 151393064
+  },
+  "fresh_release_build": {"dir": "work/build-fix12-a6", "result": "exit 0 (673 edges)", "ctest": "205/205 passed (17.20s)"},
+  "session_tests": "69/69 tests passed, 0 failed checks",
+  "pins": {"verdict": "PASS", "checked": 40, "stale_missing": 0, "legacy_advisory": 10, "refresh_idempotent_git_clean": true},
+  "par03_boundary": {"vectors": 171, "checks": 178, "boundary": "171/171", "defect_probes_fixed": "7/7", "open": 0, "verdict": "BOUNDARY_PASS"},
+  "par03_independent_exe_audit": {"checks": 216, "passed": 216, "failed": 0, "verdict": "PASS"},
+  "p20": {
+    "fresh_playthrough": {"ok": 1, "records": 770, "body_records": 768, "final_tick": 2795, "final_screen": "load", "bytes": 106429, "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"},
+    "validate": "PASS", "check_golden": "PASS", "run_parity_validate": "VALID 770 records 12 screens",
+    "determinism": "PASS identical=true", "a31_acceptance": "PASS 2 runs identical",
+    "a35_acceptance_audit": "PASS", "a47_scoring_flow": "79/79 PASS", "a9_host_integration": "PASS 10/10 skipped=[] gaps=[]"
+  },
+  "reference_flow": {"records": 818, "bytes": 146463, "sha256": "e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219", "oracle_checks": "63/63", "runs": 2, "deterministic": true},
+  "committed_artifact_hashes_verified": {
+    "analysis/gameplay/r15_full_round_trace.txt": {"bytes": 37580, "sha256": "4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2"},
+    "analysis/parity/p20_full_playthrough.trace.jsonl": {"bytes": 106429, "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"},
+    "analysis/parity/p20_trace_golden.json": {"bytes": 2624, "sha256": "7e396fa501613d6c7bd70723d2026c204c309f67a7c47ab559c87c05d5f3e107"},
+    "analysis/parity/p20_agent21_reference_flow_evidence.json": {"bytes": 7960, "sha256": "00012d1fdae07d327da79cf9060c80b3dc6c37619cb7e9d19f3761b8f4906ec5"}
+  },
+  "parity_unittests": {
+    "owner_head_bare_rdp_without_capstone": "407 tests, 1 failure (test_fix12_agent40_retry_writers_probe.test_full_exe_check_when_original_available: writer_scan SKIPPED No module named capstone vs reference available=True)",
+    "owner_head_with_capstone_pefile": "407 tests OK (skipped=4)",
+    "helper_branch_with_new_tests": "410 tests OK (skipped=4)"
+  },
+  "original_exe_probes": {
+    "fix12_agent6_retry_state_probe": "PASS (byte 100/100, call 17/17, jmp 2/2, model 23/23, bundle ok)",
+    "fix12a_agent52_polarity_bridge_audit": "42/42 PASS",
+    "fix12_agent53_f2_markfamwon_polarity_audit_with_exe": "36/36 PASS",
+    "fix12_script_command_spec_with_exe": "PASS 81 script + 7 exe checks",
+    "fix12_agent57_overkill_exe_audit": "PASS",
+    "fix12_agent57_overkill_branch_audit": "17/17 PASS on analysis/gameplay/event_scripts_decoded.json (3,447,156 B sha 4033434e...)",
+    "fix12_agent57_event_id_audit": "PASS",
+    "fix12d_agent49_ending_fade_dedup_exe": "22/22 PASS",
+    "fix12a_agent19_result_command_audit": "PASS (1 result-script run, 7 checks, 0 mismatches, trace hash 84d8b725fc947348)",
+    "fix12_agent6_coin_flow_order_audit": "93/93 PASS",
+    "fix12_agent9_save_load_f2_f7_audit": "26/26 PASS skipped=0",
+    "fix12_agent22_retry_open_level_options": "PASS (u16 vectors 10/10 matched)",
+    "fix12_agent40_retry_writers_probe_with_exe": "PASS (named 7/7, byte 115/115, call 19/19, pdata 9/9, xrefs 10/10, writer 10/10)",
+    "fix12a_agent56_restart_audit": "exit 0",
+    "fix12_agent36_p16_corpus_anchors": "exit 0 pass",
+    "fix12_f5_evidence_audit": "154/154 PASS",
+    "fix12_condition_default_probe": "11/11 offline + 7/7 exe PASS",
+    "p07_validate": "OVERALL PASS (vectors 476/476, dossier 30/30, constants 111/111, exe 88/88 + 14/14)",
+    "fix12_agent43_cpp_exe_scoring_conformance_on_final_harness": "193/193 MATCH, 5 documented add_coin early-out rax register residuals",
+    "fresh_unicorn_probe_cpp_probe43": "197/197 MATCH (content identical to committed probe results; only CRLF/LF diff)"
+  },
+  "findings": [
+    {
+      "id": "A6-FIX12-1",
+      "severity": "audit-tool-regression",
+      "status": "FIXED_ON_HELPER_BRANCH",
+      "summary": "tools/gameplay/fix12a_agent28_abort_callback_audit.py failed 44/45 (exit 1) on final tree af2ddd78: gameover_callbacks_shared_completion required len(args)==5 but fix12b F5 merged 6-arg run_script(\"CS_Battle_GameOver\", true, on_done, ScriptRunArgs{}, on_done, on_done) with distinct OnFailed.",
+      "fix": "accept 5 args (fix12a slice) or 6 args with failed==on_done; report failed and argc in detail; classify text includes failed; added tests/parity/test_fix12a_agent28_abort_callback_audit_final.py (3 tests: real tree 45/45, wrong OnFailed rejected, 5-arg legacy accepted).",
+      "evidence": "reports/evidence/fix12/agent-6/a28_abort_audit_final_a6.json"
+    },
+    {
+      "id": "A6-FIX12-2",
+      "severity": "integration-gap-docs-tooling",
+      "status": "OPEN_FOR_OWNER",
+      "summary": "fix12b final tip 2d999c83 is not merged into af2ddd78 (final merged 40c8da8b + manual dedup 858... 8f8587f4): reports/tasks/fix12b.md is the pre-correction 40c8da8b version and tools/gameplay/check_duplicate_dg_tests.py is absent.",
+      "verification": "my own DG_TEST scan: 459 distinct names / 143 files, 0 duplicates; extracted 2d999c83 guard tool run on final tree: ok=true, 459/459 distinct. Recommendation: owner cherry-pick 2d999c83 (guard + corrected fix12b report only; do not take e3bfee98 docs row over final refreshed docs)."
+    },
+    {
+      "id": "A6-FIX12-3",
+      "severity": "environment-prerequisite",
+      "status": "DOCUMENTED",
+      "summary": "On a bare RDP with original exe cached but no capstone/pefile, tests/parity has 1 failure (test_fix12_agent40_retry_writers_probe.test_full_exe_check_when_original_available: writer_scan SKIPPED vs reference available). After pip install capstone pefile: 407 OK (skipped=4)."
+    }
+  ],
+  "residuals_confirmed_blocked": [
+    "B_RUNTIME_CAPTURE (no live original/PS4 capture; RandomBool stream/seed, external Start CoinFlip, BustBartender PopCoin @5828 sync-vs-Delay timing)",
+    "B_BP_BYTECODE (remaining K2/Blueprint bytecode cross-checks)",
+    "B_RETRY_OPTION_BYTES (live per-result byte state at GetRetryOpenLevelOptions)",
+    "PS4 hardware 0/12",
+    "Ending_02 CS_EVENT_100_00 optional follow-up; ShowGrowthScreen unhandled; growth_is_level_up_only no writer; Delay(5.0) tick-1; HideEnding/SetBGMVolume durations"
+  ]
+}
