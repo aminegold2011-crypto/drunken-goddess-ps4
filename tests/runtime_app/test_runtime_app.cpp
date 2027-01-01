@@ -905,6 +905,61 @@ DG_TEST(asset_registry_mount_probe_strict_and_fallback) {
   DG_CHECK(bad_probe.err.find("asset probe") != std::string::npos);
 }
 
+DG_TEST(asset_registry_mounts_single_movies_layout_without_loose_video) {
+  // fix09: packaged movies live only under /app0/movies (movie_XX.mp4 +
+  // prepared_movies_manifest.json), so /app0/assets/video/movie_XX.mp4 is
+  // absent even though the bundle manifest declares 85 loose video entries.
+  // mount_app_assets must still mount, verifying pack SHA-256 at mount and
+  // treating loose validation as lazy.
+  const std::string fixture = DG_RUNTIME_APP_ASSET_FIXTURE_DIR;
+  if (fixture.empty() || !file_exists(fixture + "/manifest.json")) {
+    std::fprintf(stderr,
+                 "    asset fixture unavailable (Python3 missing at configure?)\n");
+    return;
+  }
+  const TempDir tmp("movies_layout");
+  std::error_code ec;
+  std::filesystem::create_directories(std::filesystem::path(tmp.str()) / "packs", ec);
+  DG_CHECK(!ec);
+  DG_CHECK(std::filesystem::copy_file(
+      std::filesystem::path(fixture) / "manifest.json",
+      std::filesystem::path(tmp.str()) / "manifest.json",
+      std::filesystem::copy_options::overwrite_existing, ec));
+  DG_CHECK(!ec);
+  for (const auto& entry :
+       std::filesystem::directory_iterator(std::filesystem::path(fixture) / "packs")) {
+    if (!entry.is_regular_file()) {
+      continue;
+    }
+    DG_CHECK(std::filesystem::copy_file(
+        entry.path(),
+        std::filesystem::path(tmp.str()) / "packs" / entry.path().filename(),
+        std::filesystem::copy_options::overwrite_existing, ec));
+    DG_CHECK(!ec);
+  }
+  // No loose video/intro.mp4 is staged in tmp (single /app0/movies layout).
+  DG_CHECK(!file_exists(tmp.str() + "/video/intro.mp4"));
+
+  AppOptions options = fast_session_options();
+  options.ticks = 24;
+  options.assets_dir = tmp.str();
+  options.manifest_name = "manifest.json";
+  options.strict_assets = false;
+  options.asset_probe = "testdata/stream/probe";
+  const RuntimeRunResult res = run_runtime_session(options);
+  DG_CHECK(res.ok);
+  if (!res.ok) {
+    std::fprintf(stderr, "    movies-layout session error: %s\n", res.error.c_str());
+    return;
+  }
+  DG_CHECK(res.assets_mounted);
+  DG_CHECK(res.asset_probe_ok);
+  DG_CHECK_EQ(res.asset_probe_size, std::uint64_t{10000});
+  DG_CHECK(res.assets_trace.find("assets status=mounted") != std::string::npos);
+  DG_CHECK(res.assets_trace.find("packs=9") != std::string::npos);
+  DG_CHECK(res.assets_trace.find("probe_sha256=") != std::string::npos);
+}
+
 DG_TEST(video_manifest_validation) {
   const std::string manifest =
       repo_root() + "/analysis/video/prepared_movies_manifest.json";

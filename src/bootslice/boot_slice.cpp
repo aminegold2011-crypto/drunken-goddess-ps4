@@ -59,6 +59,10 @@ constexpr const char* kBootConfigRel = "data/config/boot_config.json";
 constexpr const char* kBlueprintProbeRel = "analysis/gameplay/blueprint_probe.json";
 constexpr const char* kTitleScriptsRel = "analysis/gameplay/extracted/event_scripts/title.json";
 constexpr const char* kVideoInventoryRel = "analysis/video/video_inventory.json";
+constexpr const char* kPreparedManifestRel =
+    "analysis/video/prepared_movies_manifest.json";
+constexpr const char* kPreparedManifestSchema = "dgps4.prepared-movies.v1";
+constexpr const char* kPreparedManifestPolicy = "uniform720";
 constexpr const char* kBootConfigSchema = "dg.config.boot_config/1";
 constexpr const char* kWidgetLayoutSchema = "dgps4.ui_widget_layout/1";
 constexpr const char* kGoldenSchema = "boot-slice-golden-v1";
@@ -1047,6 +1051,182 @@ void ConvertedBootAssetSource::clear_forced_faults() {
 // ConvertedBootMediaPlayer
 // ===========================================================================
 
+bool verify_prepared_logo(const JsonValue& manifest, int index,
+                          const std::string& name, const std::string& inventory_sha,
+                          double inventory_data_size, double inventory_duration,
+                          ConvertedLogoMediaInfo* info, std::string* error) {
+    auto fail = [&](const std::string& message) {
+        set_error(error, "prepared manifest " + name + ": " + message);
+        return false;
+    };
+    const JsonValue* videos = manifest.find("videos");
+    if (videos == nullptr || !videos->is_array()) {
+        return fail("missing videos array");
+    }
+    const JsonValue* rec = nullptr;
+    for (const JsonValue& candidate : videos->array_items) {
+        if (!candidate.is_object()) continue;
+        int candidate_index = -1;
+        std::string why;
+        if (get_int_field(candidate, "index", &candidate_index, &why) &&
+            candidate_index == index) {
+            rec = &candidate;
+            break;
+        }
+    }
+    if (rec == nullptr) {
+        return fail("missing prepared movie index " + std::to_string(index));
+    }
+    const std::string expected_filename = name + ".mp4";
+    char buf[64];
+    std::snprintf(buf, sizeof(buf), "movies/movie_%02d.mp4", index);
+    const std::string expected_output = buf;
+    std::snprintf(buf, sizeof(buf), "/app0/movies/movie_%02d.mp4", index);
+    const std::string expected_app0 = buf;
+
+    std::string why;
+    std::string filename, category, action, output_relpath, app0_path;
+    if (!get_nonempty_string_field(*rec, "filename", &filename, &why) ||
+        filename != expected_filename) {
+        return fail("filename mismatch (expected " + expected_filename + ")");
+    }
+    if (!get_nonempty_string_field(*rec, "category", &category, &why) ||
+        category != "Logo") {
+        return fail("category is not Logo");
+    }
+    std::string source_relpath;
+    if (get_string_field(*rec, "source_relpath", &source_relpath, &why)) {
+        const std::string suffix = "/Logo/" + expected_filename;
+        if (source_relpath.size() < suffix.size() ||
+            source_relpath.compare(source_relpath.size() - suffix.size(),
+                                   suffix.size(), suffix) != 0) {
+            return fail("source_relpath mismatch");
+        }
+    }
+    const JsonValue* input = rec->find("input");
+    if (input == nullptr || !input->is_object()) {
+        return fail("missing input metadata");
+    }
+    double input_bytes = 0.0;
+    std::string input_sha;
+    if (!get_number_field(*input, "bytes", &input_bytes, &why) ||
+        input_bytes != inventory_data_size) {
+        return fail("input.bytes disagrees with video_inventory.json");
+    }
+    if (!get_nonempty_string_field(*input, "sha256", &input_sha, &why) ||
+        input_sha != inventory_sha) {
+        return fail("input.sha256 disagrees with video_inventory.json");
+    }
+    if (!get_nonempty_string_field(*rec, "action", &action, &why) ||
+        action != "transcode") {
+        return fail("action is not transcode");
+    }
+    if (!get_nonempty_string_field(*rec, "output_relpath", &output_relpath, &why) ||
+        output_relpath != expected_output) {
+        return fail("output_relpath mismatch (expected " + expected_output + ")");
+    }
+    if (!get_nonempty_string_field(*rec, "app0_path", &app0_path, &why) ||
+        app0_path != expected_app0) {
+        return fail("app0_path mismatch (expected " + expected_app0 + ")");
+    }
+    const JsonValue* output = rec->find("output");
+    if (output == nullptr || !output->is_object()) {
+        return fail("missing output metadata");
+    }
+    double out_bytes = 0.0, out_duration = 0.0, audio_duration = 0.0;
+    double audio_rate = 0.0;
+    int out_width = 0, out_height = 0, out_level = 0, out_frames = 0;
+    int audio_channels = 0;
+    std::string out_sha, out_vcodec, out_profile, out_pix, out_fps, out_acodec,
+        out_aprofile;
+    const JsonValue* faststart = output->find("faststart");
+    const JsonValue* has_ctts = output->find("has_ctts");
+    if (!get_number_field(*output, "bytes", &out_bytes, &why) ||
+        out_bytes <= 0.0 || std::floor(out_bytes) != out_bytes) {
+        return fail("invalid output.bytes");
+    }
+    if (!get_nonempty_string_field(*output, "sha256", &out_sha, &why) ||
+        !is_lower_hex_sha256(out_sha)) {
+        return fail("invalid output.sha256");
+    }
+    if (!get_int_field(*output, "width", &out_width, &why) || out_width != 1280 ||
+        !get_int_field(*output, "height", &out_height, &why) || out_height != 720) {
+        return fail("output is not 1280x720");
+    }
+    if (!get_nonempty_string_field(*output, "video_codec", &out_vcodec, &why) ||
+        out_vcodec != "h264") {
+        return fail("output.video_codec is not h264");
+    }
+    if (!get_nonempty_string_field(*output, "profile", &out_profile, &why) ||
+        out_profile != "High") {
+        return fail("output.profile is not High");
+    }
+    if (!get_int_field(*output, "level", &out_level, &why) || out_level != 40) {
+        return fail("output.level is not 40 (High@L4.0)");
+    }
+    if (!get_nonempty_string_field(*output, "pix_fmt", &out_pix, &why) ||
+        out_pix != "yuv420p") {
+        return fail("output.pix_fmt is not yuv420p");
+    }
+    if (!get_nonempty_string_field(*output, "fps", &out_fps, &why) ||
+        out_fps != "24/1") {
+        return fail("output.fps is not 24/1");
+    }
+    if (!get_int_field(*output, "nb_frames", &out_frames, &why) ||
+        out_frames != 973) {
+        return fail("output.nb_frames is not 973");
+    }
+    if (!get_number_field(*output, "duration", &out_duration, &why) ||
+        std::fabs(out_duration - inventory_duration) > 1.0e-6) {
+        return fail("output.duration disagrees with video_inventory.json");
+    }
+    if (!get_nonempty_string_field(*output, "audio_codec", &out_acodec, &why) ||
+        out_acodec != "aac") {
+        return fail("output.audio_codec is not aac");
+    }
+    if (!get_nonempty_string_field(*output, "audio_profile", &out_aprofile, &why) ||
+        out_aprofile != "LC") {
+        return fail("output.audio_profile is not LC");
+    }
+    if (!get_number_field(*output, "audio_sample_rate", &audio_rate, &why) ||
+        audio_rate != 48000.0) {
+        return fail("output.audio_sample_rate is not 48000");
+    }
+    if (!get_int_field(*output, "audio_channels", &audio_channels, &why) ||
+        audio_channels != 2) {
+        return fail("output.audio_channels is not 2");
+    }
+    if (!get_number_field(*output, "audio_duration", &audio_duration, &why) ||
+        std::fabs(audio_duration - inventory_duration) > 1.0e-6) {
+        return fail("output.audio_duration disagrees with video_inventory.json");
+    }
+    if (faststart == nullptr || !faststart->is_bool() || !faststart->bool_value) {
+        return fail("output.faststart is not true");
+    }
+    if (has_ctts == nullptr || !has_ctts->is_bool() || has_ctts->bool_value) {
+        return fail("output.has_ctts is not false");
+    }
+    const JsonValue* verify = rec->find("verify");
+    if (verify == nullptr || !verify->is_object()) {
+        return fail("missing verify metadata");
+    }
+    const char* verify_keys[] = {"probe", "faststart", "decode", "frames",
+                                 "fps", "duration", "audio", "no_ctts"};
+    for (const char* key : verify_keys) {
+        const JsonValue* flag = verify->find(key);
+        if (flag == nullptr || !flag->is_bool() || !flag->bool_value) {
+            return fail(std::string("verify.") + key + " is not true");
+        }
+    }
+    info->prepared_verified = true;
+    info->prepared_app0_path = app0_path;
+    info->prepared_bytes = static_cast<std::uint64_t>(out_bytes);
+    info->prepared_sha256 = out_sha;
+    info->prepared_width = out_width;
+    info->prepared_height = out_height;
+    return true;
+}
+
 struct ConvertedBootMediaPlayer::Impl {
     std::string repo_root;
     std::vector<ConvertedLogoMediaInfo> logos;
@@ -1120,14 +1300,58 @@ struct ConvertedBootMediaPlayer::Impl {
             return;
         }
 
+        JsonValue prepared;
+        bool prepared_loaded = false;
+        {
+            std::string prep_err;
+            if (!dg::ui::load_json_file(
+                    dg::platform::pathJoin(repo_root, kPreparedManifestRel),
+                    &prepared, &prep_err)) {
+                record_metadata_error(std::string("load ") + kPreparedManifestRel +
+                                      ": " + prep_err);
+            } else if (!prepared.is_object()) {
+                record_metadata_error(std::string(kPreparedManifestRel) +
+                                      ": root is not an object");
+            } else if (prepared.get_string("schema") != kPreparedManifestSchema) {
+                record_metadata_error(std::string(kPreparedManifestRel) +
+                                      ": unsupported schema");
+            } else if (prepared.get_string("policy") != kPreparedManifestPolicy) {
+                record_metadata_error(std::string(kPreparedManifestRel) +
+                                      ": policy is not " +
+                                      kPreparedManifestPolicy);
+            } else {
+                std::string prep_why;
+                const JsonValue* prep_summary = prepared.find("summary");
+                int prep_escalated = -1;
+                int prep_outputs = -1;
+                const JsonValue* prep_videos = prepared.find("videos");
+                if (prep_videos == nullptr || !prep_videos->is_array()) {
+                    record_metadata_error(std::string(kPreparedManifestRel) +
+                                          ": missing videos array");
+                } else if (prep_summary == nullptr || !prep_summary->is_object() ||
+                           !get_int_field(*prep_summary, "escalated",
+                                          &prep_escalated, &prep_why) ||
+                           prep_escalated != 0 ||
+                           !get_int_field(*prep_summary, "outputs", &prep_outputs,
+                                          &prep_why) ||
+                           prep_outputs != 85) {
+                    record_metadata_error(std::string(kPreparedManifestRel) +
+                                          ": summary is not 85 outputs / 0 escalated");
+                } else {
+                    prepared_loaded = true;
+                }
+            }
+        }
+
         struct VariantSpec {
             std::string variant;
             std::string name;
+            int index;
         };
         const VariantSpec variants[] = {
-            {"EN", "T_PRERENDER_OP_EN"},
-            {"JP", "T_PRERENDER_OP_JP"},
-            {"SC", "T_PRERENDER_OP_SC"},
+            {"EN", "T_PRERENDER_OP_EN", 68},
+            {"JP", "T_PRERENDER_OP_JP", 69},
+            {"SC", "T_PRERENDER_OP_SC", 70},
         };
 
         bool all_ok = true;
@@ -1228,20 +1452,32 @@ struct ConvertedBootMediaPlayer::Impl {
                             local_error = spec.name + ": boot_config duration mismatch";
                         } else {
                             (void)dummy;
-                            info.relative_path = relative_path;
-                            info.uri = "Movie/" + relative_path;
-                            info.data_size = static_cast<std::uint64_t>(data_size);
-                            info.sha256 = sha;
-                            info.duration_seconds = container_duration;
-                            info.width = width;
-                            info.height = height;
-                            info.video_codec = video_codec;
-                            info.audio_codec = audio_codec;
-                            info.metadata_verified = true;
-                            info.payload_present = false;
-                            info.detail =
-                                "metadata verified from video_inventory.json + "
-                                "boot_config.json; MP4 payload is original media and not committed";
+                            std::string prepared_error;
+                            if (!prepared_loaded) {
+                                local_error = spec.name +
+                                    ": prepared movies manifest unavailable";
+                            } else if (!verify_prepared_logo(
+                                           prepared, spec.index, spec.name, sha,
+                                           data_size, container_duration, &info,
+                                           &prepared_error)) {
+                                local_error = prepared_error;
+                            } else {
+                                info.relative_path = relative_path;
+                                info.uri = "Movie/" + relative_path;
+                                info.data_size = static_cast<std::uint64_t>(data_size);
+                                info.sha256 = sha;
+                                info.duration_seconds = container_duration;
+                                info.width = width;
+                                info.height = height;
+                                info.video_codec = video_codec;
+                                info.audio_codec = audio_codec;
+                                info.metadata_verified = true;
+                                info.payload_present = false;
+                                info.detail =
+                                    "metadata verified from video_inventory.json + "
+                                    "boot_config.json + prepared_movies_manifest.json; "
+                                    "MP4 payload is original media and not committed";
+                            }
                         }
                     }
                 }

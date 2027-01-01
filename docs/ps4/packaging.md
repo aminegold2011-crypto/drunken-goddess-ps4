@@ -244,7 +244,11 @@ Observed output (`pkg_extract`) and OpenOrbis sample sources establish this layo
     libc.prx                        # OpenOrbis stub module (v0.5+ changelog); sample size 52,800
     libSceFios2.prx                 # OpenOrbis stub module; sample size 52,816
   assets/
-    audio/ fonts/ images/ misc/ videos/   # arbitrary runtime assets included via GP4
+    manifest.json                   # DG package: dg.asset-manifest/1 (see section 8.3)
+    packs/*.dgpack                  # DG package: packed assets (see section 8.3)
+  movies/
+    movie_XX.mp4                    # DG package: 85 loose uniform720 movies (single /app0/movies layout)
+    prepared_movies_manifest.json   # DG package: canonical prepared manifest, staged once
 ```
 
 Enforcement and provenance (Confirmed):
@@ -565,7 +569,7 @@ Task `s14` adds the end-to-end packaging path that combines the runtime app bina
 | Path | Role |
 | --- | --- |
 | `scripts/ps4/ci/build-ps4-full-package.sh` | Entry point: builds/accepts the app ELF, runs `create-fself` (unless a prebuilt `PS4_EBOOT` is given or dry-run), invokes `package_full.py`, writes `build-info.txt` + `SHA256SUMS.txt`. |
-| `scripts/ps4/package_full.py` | Validation + staging + packaging + extraction verifier. Supports `--mode fixture\|full`, `--dry-run`, metadata, reference dir, hardlink control, `--keep-extract`. Emits `package-report.json` (`dg.ps4-package-report/1`). |
+| `scripts/ps4/package_full.py` | Validation + staging + packaging + extraction verifier. Supports `--mode fixture\|full`, `--dry-run`, metadata, reference dir, hardlink control, `--keep-extract`, `--prepared-movies-manifest` (full mode; default committed canonical `analysis/video/prepared_movies_manifest.json`). Emits `package-report.json` (`dg.ps4-package-report/1`) with `staging.movie_layout=single-/app0/movies`, `assets_video_duplicate_count`, `prepared_movies_manifest`, asset/movie counts+bytes, and `validation.pkg_extract.movies_files_checked`. |
 | `scripts/ps4/ci/make_fixture_bundle.py` | Builds the tiny synthetic `x12`-format bundle (committed fixtures via `tools/assets/build_game_bundle.py`) for fixture mode. Not shippable game data. |
 | `scripts/ps4/build_pkg.py` | Unchanged `c04` staging→SFO→`create-gp4`→`pkg_build`→`pkg_validate` helper reused by `package_full.py`. |
 | `.github/workflows/build-ps4.yml` job `ps4-full-package` | `ubuntu-latest`, timeout 45 min, pinned actions; restores/verifies OpenOrbis v0.5.4, installs clang-18/lld-18/binutils/ninja-build + PkgTool.Core libssl1.1 compat, runs `build-ps4-full-package.sh` (fixture mode by default), uploads `ps4-full-package-<run_id>-<run_attempt>` from `$PS4_OUT_DIR`, publishes build info/checksums/PKG log tail to the job summary. |
@@ -579,7 +583,7 @@ the shared `upload_artifacts`.
 | Mode | Input | What it does |
 | --- | --- | --- |
 | `fixture` (default) | App target `drunken_goddess` built with `cmake/toolchains/ps4.cmake` (or `PS4_ELF` / `PS4_EBOOT`), synthetic bundle auto-generated into scratch. | Full validation → staging → GP4 → PKG → `pkg_validate` → `pkg_extract` hash comparison → checksums. Used by CI while the final `s12` ELF and the real ~2.5 GiB bundle payloads are unavailable on `main`. |
-| `full` | `PS4_BUNDLE_DIR=<x12 bundle dir>` + app target/ELF/eboot. | Same code path, but validates the real bundle: `validate_asset_manifest.py --verify-payloads`, explicit loose payload SHA-256 checks, `bundle_lock.json` packs/loose/totals consistency, 2.5 GiB budget, and by default exact match against the pinned `analysis/bundle` reference hashes/counts (`--reference-dir` is verified against those pins). `PS4_ALLOW_NONREFERENCE_BUNDLE=1` accepts another valid bundle (used for smoke-testing with the fixture bundle). |
+| `full` | `PS4_BUNDLE_DIR=<x12 bundle dir>` + app target/ELF/eboot (+ optional `PS4_PREPARED_MOVIES_MANIFEST`, default committed canonical manifest). | Same code path, but validates the real bundle: `validate_asset_manifest.py --verify-payloads`, explicit loose payload SHA-256 checks, `bundle_lock.json` packs/loose/totals consistency, 2.5 GiB budget, and by default exact match against the pinned `analysis/bundle` reference hashes/counts (`--reference-dir` is verified against those pins). `PS4_ALLOW_NONREFERENCE_BUNDLE=1` accepts another valid bundle (used for smoke-testing with the fixture bundle or freshly built bundles). Loose `video/movie_XX.mp4` entries are staged at `movies/movie_XX.mp4` (single `/app0/movies` layout); the prepared manifest is strictly validated against the staged movie payloads (85 videos, schema/policy `uniform720`, contiguous indices, `output_relpath`/`app0_path`, output bytes/SHA-256, summary outputs/passed/inputs/failed/escalated/output_bytes/pack digest recomputation) and staged once at `movies/prepared_movies_manifest.json`. No `/app0/assets/video/` entries are created. |
 | dry-run | `PS4_PACKAGE_DRY_RUN=1` (or `package_full.py --dry-run`) with either mode. | Builds/validates app inputs and bundle (schema/payloads/budget/reference), verifies every planned bundle asset source exists and matches its recorded size, and writes `package-report.json` with the planned asset records and app input state (`fself=would-run-create-fself` when only the ELF is supplied); creates no staging tree, PKG, GP4 or extraction. |
 
 Fixture mode is a packaging/validation harness only: the synthetic bundle has 9 packs, 18 entries (17 packed
@@ -603,11 +607,22 @@ Staging tree (`work-dir/stage`, removed or kept only in scratch; `--keep-extract
 | `sce_sys/icon0.png` | clean-room `scripts/ps4/ci/make_ps4_icon.py` (or `--icon`) | 38,221 | PKG header (`ICON0_PNG`) |
 | `assets/manifest.json` | bundle manifest | 8,269 | inner PFS |
 | `assets/packs/*.dgpack` | every manifest pack (hardlinked, else copied) | 16,494 total | inner PFS |
-| `assets/video/*.mp4` | every loose manifest entry | 1,503 total | inner PFS |
+| `movies/movie_XX.mp4` | every loose bundle `video/*.mp4` entry, mapped to the single `/app0/movies` layout (fix09) | 1,503 (`movies/intro.mp4`) | inner PFS |
+| `movies/prepared_movies_manifest.json` | full mode only: validated canonical prepared manifest, staged once | — (fixture has none) | inner PFS |
 
-Fixture staging: 17 files / 1,706,223 bytes (11 asset files = 26,266 bytes, 11 hardlinks, 0 copies). Full mode
-would stage 1 manifest + 10 packs + 85 loose videos + eboot + 3 modules = 100 inner-PFS files plus the two PKG
-header entries (expected from `analysis/bundle/manifest.json`; not executed here because payloads/s12 are absent).
+Fixture staging (fix09, OpenOrbis v0.5.4 with a fake fSELF eboot): 17 staged files / 274,526 bytes,
+11 hardlinks, 0 copies; 10 asset files (24,763 B = manifest 8,269 B + 9 packs 16,494 B) + 1 movie
+(`movies/intro.mp4`, 1,503 B) = 11 asset/movie records; no prepared manifest and no `assets/video/`.
+`pkg_extract` verified 15/15 inner-PFS files with 1/1 movies matched. Full mode with the 85-movie bundle
+stages 1 manifest + 9 packs = 10 asset files (57,785 B in the fix09 synthetic-pack proof) + 85 movie payloads
++ 1 prepared manifest (118,678,386 B) = 96 records, 102 staged files / 118,984,431 bytes, 96 hardlinks;
+`pkg_extract` verified 100/100 inner-PFS files with 86/86 movies matched and 0 `assets/video/` entries.
+
+Checks enforced for the single movie layout: bundle loose `video/...` names must be flat `video/movie_XX.mp4`
+(or `movies/...`), any `assets/video/` or nested/unsafe name is rejected; the prepared manifest must describe
+exactly the staged movies (matching bytes and SHA-256 per index, no missing/extra entries) and be byte-identical
+to the staged file; `pkg_extract` verifies the exact expected sets under `uroot/assets/` and `uroot/movies/`
+(no extra, missing or duplicate `assets/video` copies).
 
 Checks enforced for a real (non-dry-run) build:
 
@@ -622,8 +637,9 @@ Checks enforced for a real (non-dry-run) build:
 4. **PKG:** magic `7f434e54`; `PkgTool.Core pkg_validate` reports exactly 28 `[OK]` (1 `Limit`, 25 `Hash`,
    2 `Signature`) and 0 `[FAIL]`; `pkg_listentries` reports ≥14 entries including `PARAM_SFO` and `ICON0_PNG`.
 5. **Extraction:** `PkgTool.Core pkg_extract --verbose` extracts into scratch; every staged inner-PFS file
-   (eboot, 3 sample files, all `assets/**`) must exist under `uroot/` with identical size and SHA-256, and no
-   unexpected or missing files may appear under `uroot/assets/`.
+   (eboot, 3 sample files, all `assets/**` and `movies/**`) must exist under `uroot/` with identical size and
+   SHA-256, and no unexpected or missing files may appear under `uroot/assets/` or `uroot/movies/`
+   (in particular `uroot/assets/video/` must be empty/absent).
 6. **Artifacts/checksums:** `package-report.json`, `full-package.pkg-build.txt`, `pkg-listentries.txt`,
    `pkg-extract.log`, `pkg.gp4`, the PKG, ELF/OELF/eboot, build/fixture/icon/manifest logs, `build-info.txt`
    (mode, metadata, hashes/sizes, validation counts) and `SHA256SUMS.txt` (SHA-256 of every top-level file in
@@ -673,7 +689,9 @@ python scripts/ps4/package_full.py --mode full --bundle-dir /path/to/x12-bundle 
 Environment knobs: `PS4_TITLE_ID`, `PS4_CONTENT_ID`, `PS4_TITLE`, `PS4_VERSION`, `PS4_CMAKE_TARGET`,
 `PS4_RENDER_PS4_GNM` (default `OFF`), `PS4_CLANG/PS4_CXX/PS4_LD/PS4_AR/PS4_RANLIB`, `PS4_READELF`,
 `PS4_CMAKE_GENERATOR`, `PS4_PACKAGE_KEEP_EXTRACT=1`, `PS4_PACKAGE_NO_HARDLINK=1`, `PS4_REFERENCE_DIR`,
-`PS4_ALLOW_NONREFERENCE_BUNDLE=1`, `PS4_ELF`, `PS4_EBOOT`, `PS4_JOBS`.
+`PS4_ALLOW_NONREFERENCE_BUNDLE=1`, `PS4_PREPARED_MOVIES_MANIFEST`, `PS4_ELF`, `PS4_EBOOT`, `PS4_JOBS`.
+`build-info.txt` also emits `staging_movie_layout`, `staging_asset_file_count`, `staging_asset_total_bytes`,
+`staging_movie_file_count`, `staging_movie_total_bytes` and `pkg_extract_movies_files`.
 
 ### 8.5 Recorded verification run (2026-12-29, Windows Git Bash, OpenOrbis v0.5.4)
 
@@ -729,10 +747,25 @@ Additional runs:
   input ELF path differs even with identical content (observed with a copied ELF). `create-gp4`/PkgTool also
   embed the current local/UTC timestamps (`volume_ts`, `PUBTOOLINFO c_date`), so the PKG, `pkg.gp4`, logs and
   `SHA256SUMS.txt` are **not** byte-reproducible across builds/days; always record the timestamp and hash together.
-- Not yet executed: real `x12` payload bundle + final `s12` app ELF packaging (payloads ~2.5 GiB and `C:\dgps4-cache`
-  are absent on this agent; `s12` was still in progress). The Linux `ps4-full-package` CI job was added and
-  statically validated (`scripts/ps4/ci/validate-workflow.py`: 0 errors) but has not run on GitHub Actions from
-  this Windows agent. Next full-path command once the bundle directory and ELF exist:
+- fix09 full-mode proof (2027-01-01, Windows, OpenOrbis v0.5.4 + fake fSELF eboot): a valid synthetic-pack
+  bundle (9 packs / 17 packed entries from committed fixtures + the 85 real canonical `uniform720` loose
+  movie payloads = 102 entries, 118,402,863 B total) packaged with `--mode full --allow-nonreference-bundle`
+  and the committed canonical prepared manifest. Result: `status=ok`, `reference_verified=false`, staging
+  `assets=10 (57,785 B)`, `movies=86 (118,678,386 B)` (`movie_layout=single-/app0/movies`,
+  `assets_video_duplicate_count=0`, prepared manifest `movies/prepared_movies_manifest.json` 292,017 B sha256
+  `370f53cf…`), PKG 124,321,792 B sha256 `eaa167b2bc59a458936b4c8b5c34bc36647dd8dca5d97ca705c8474d671b1118`,
+  28/28 `pkg_validate` `[OK]` / 0 `[FAIL]`, `pkg_extract` 100/100 inner-PFS files matched (86/86 movies),
+  extracted `uroot/movies/` = 85 `movie_XX.mp4` + `prepared_movies_manifest.json`, `uroot/assets/video/` absent.
+  Evidence: `reports/evidence/fix09/owner/package_full/`. Fixture mode re-run in the same session: PKG
+  6,619,136 B sha256 `7e7af77e11cb1891…`, 28/28 `pkg_validate` OK, 15/15 `pkg_extract` matched,
+  `movies/intro.mp4` only.
+- Not yet executed: real `x12` payload bundle (2.5 GiB real packs, 2,633 entries) + final `s12` app ELF
+  packaging on console (payloads ~2.5 GiB and `C:\dgps4-cache` are absent on this agent; `s12` was still in
+  progress). The Linux `ps4-full-package` CI job was added and statically validated
+  (`scripts/ps4/ci/validate-workflow.py`: 0 errors) but has not run on GitHub Actions from this Windows agent.
+  Next full-path command once the bundle directory and ELF exist:
   `PS4_PACKAGE_MODE=full PS4_BUNDLE_DIR=<x12-bundle> bash scripts/ps4/ci/build-ps4-full-package.sh`
   (expected inner-PFS count 100 files, 2,633 manifest entries, 10 packs, 85 loose files; default metadata
-  `DGOD00001` / `IV0000-DGOD00001_00-DRUNKENGODDESS00`).
+  `DGOD00001` / `IV0000-DGOD00001_00-DRUNKENGODDESS00`) — note that the legacy v1 `bundle_lock` x10/x11
+  hashes drift from current fragments (see `docs/RELEASE_GAPS.md` section 6.2), so a freshly built bundle
+  either needs `PS4_ALLOW_NONREFERENCE_BUNDLE=1` or regenerated reference metadata.

@@ -45,19 +45,25 @@ The model mirrors the e10 output in `analysis/video/prepared_movies_manifest.jso
 - `PreparedVerifyInfo::noCtts` is tri-state: `-1` = null (not checked for
   preserved copies/remuxes), `0` = false, `1` = true.
 
-Committed manifest checked by the tests:
+Committed canonical manifest checked by the tests (fix09, 2027-01-01;
+`policy=uniform720`, 2-space pretty JSON with CRLF pinned in `.gitattributes`):
 
-- 85 movies, schema `dgps4.prepared-movies.v1`, 165744 bytes,
-  SHA-256 `1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab`.
-- Pack digest `0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d`.
-- Actions: `copy=18`, `remux_faststart=1` (index 51,
-  `T_FAM_RULE_CUTIN.mp4`), `transcode=66`.
+- 85 movies, schema `dgps4.prepared-movies.v1`, 292,017 bytes,
+  SHA-256 `370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f`.
+- Pack digest `a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa`.
+- Actions: `transcode=85` (all 1280x720 High@L4.0, faststart, `ctts`-free;
+  index 0 letterboxed on the 720p canvas, index 51 `-an` video-only); total
+  output 118,386,369 bytes; `summary.escalated=0`.
 - Categories: `Event=14`, `Fam=54`, `Logo=3`, `Player=14`; 84 output audio
-  tracks; resolutions `1280x720=66`, `1320x600=1`, `1920x1080=18`.
+  tracks; resolutions `1280x720=85`; boot logos 68/69/70 are 1280x720 24 fps
+  973 frames 40.541667 s AAC-LC 48 kHz stereo (EN/JP/SC).
 - `summary.checks` counts: `probe_ok=85`, `faststart_ok=85`, `decode_ok=85`,
   `frames_ok=85`, `fps_ok=85`, `duration_ok=85`, `audio_ok=85`,
-  `no_ctts_ok=66` (zero-valued check counters are kept in the derived map so
+  `no_ctts_ok=85` (zero-valued check counters are kept in the derived map so
   compact manifests compare equal too).
+- The legacy `action` manifest (165,744 bytes, `1df0c144…`, pack digest
+  `0ad3fad8…`, 18 copy + 1 remux + 66 transcode) is superseded; see
+  `docs/ps4/movie_preparation.md` and `reports/tasks/fix09.md`.
 
 Validation (`validatePreparedMovieManifest` / `parsePreparedMovieManifest` /
 `loadPreparedMovieManifest`) checks schema, `index` contiguity and uniqueness,
@@ -260,7 +266,7 @@ failure sets `lastError` and increments `stats.uploadFailures`.
   `scripts/build_runtime_host.ps1` / `.sh`).
 - Root build: `cmake -S . -B build/host -DDG_BUILD_TESTS=ON` then CTest
   includes `dg_runtime_tests`.
-- Current suite: 4238 checks, 0 failures across foundation/manifest/catalog/
+- Current suite: 6701 checks, 0 failures across foundation/manifest/catalog/
   path resolution, lifecycle, fade/loop/error, renderer-upload and audio-clock
   groups; committed manifest SHA-256 and pack digest are asserted above.
 
@@ -270,10 +276,16 @@ For **r12** (real-data boot-to-title runtime slice):
 
 - Configure `VideoServiceConfig.paths.app0Root` to the staged `/app0` root
   (host: prepared-pack output directory; PS4: `/app0`), call
-  `loadManifest("analysis/video/prepared_movies_manifest.json", ...)` or ship
-  the validated manifest in the pack, then drive `update(dt)` from the fixed
-  loop and render using `textureId()` (owned uploader) or the injected
-  uploader's texture.
+  `loadManifest("analysis/video/prepared_movies_manifest.json", ...)` against
+  the validated canonical manifest; in the packaged single-movie layout the
+  same file ships at `/app0/movies/prepared_movies_manifest.json` (staged once
+  by `scripts/ps4/package_full.py`, with the 85 payloads at
+  `/app0/movies/movie_XX.mp4`). The runtime probe order already checks
+  `/app0/movies/prepared_movies_manifest.json` first; `/app0/assets/video/` is
+  never populated (asset registry mounts with `validate_loose_on_mount=false`
+  because no video is read through the AssetRegistry). Then drive `update(dt)`
+  from the fixed loop and render using `textureId()` (owned uploader) or the
+  injected uploader's texture.
 - Use `catalog().find()` with original filenames/logical IDs/categories, or
   `byCategory()` for boot/logo/Event/Fam sequences. Preload before showing,
   `play(fade)` for logo/movie transitions, `fadeOut()` to return to UI, and
@@ -292,7 +304,8 @@ For **s10** (PS4 VideoOut presenter integration):
   consistent: `RendererVideoUploader` expects RGBA8 `createTexture`/
   `updateTexture` support; an injected uploader bypasses it.
 - Use `backend = Ps4Decode` with s05's `createPs4VideoDecodeHook()` and the
-  prepared H.264 movies from `/app0/movies/movie_XX.mp4`; use
+  prepared H.264 movies from `/app0/movies/movie_XX.mp4` (canonical uniform720:
+  85/85 1280x720 High@L4.0); use
   `Ps4AudioOutClock` with the real `sceAudioOut` sink or `AudioMaster` if the
   r09 scheduler feeds samples. Ensure `app0Root` resolves to the packaged
   `/app0`.

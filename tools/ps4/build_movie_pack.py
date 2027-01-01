@@ -76,11 +76,6 @@ FRAGMENT_SCHEMA = "dg.asset-fragment/1"
 FRAGMENT_PRODUCER = "x10-video/1.0"
 EXPECTED_VIDEOS = 85
 VIDEO_SUBDIR = "movies"
-# Single canonical /app0/movies layout stages the prepared manifest once
-# beside the 85 payloads at movies/prepared_movies_manifest.json. It is the
-# only non-payload file allowed in movies/ and must equal the manifest under
-# validation (stale or malformed staged copies are rejected).
-STAGED_MANIFEST_NAME = "prepared_movies_manifest.json"
 FRAGMENT_PATH_PREFIX = "video"
 FRAGMENT_PRIORITY = 128
 FRAGMENT_ALIGN = 4096
@@ -495,6 +490,8 @@ def validate_prepared_manifest(
     ffmpeg: str,
     ffprobe: str,
     out_dir: Path,
+    *,
+    manifest_path: Path | None = None,
 ) -> list[str]:
     errs: list[str] = []
     if manifest.get("schema") != PREPARED_SCHEMA:
@@ -647,26 +644,36 @@ def validate_prepared_manifest(
     if movies_dir.is_dir():
         expected_names = {f"movie_{i:02d}.mp4" for i in range(EXPECTED_VIDEOS)}
         actual_names = {p.name for p in movies_dir.iterdir() if p.is_file()}
-        extra = sorted(actual_names - expected_names - {STAGED_MANIFEST_NAME})
+        extra_names = set(actual_names - expected_names)
+        # The canonical staged single /app0/movies layout places one copy of
+        # the prepared manifest at movies/prepared_movies_manifest.json. Allow
+        # it only when it is byte-identical to the manifest being validated.
+        companion_name = "prepared_movies_manifest.json"
+        if companion_name in extra_names:
+            companion = movies_dir / companion_name
+            identical = False
+            if manifest_path is not None:
+                try:
+                    identical = (
+                        sha256_file(companion) == sha256_file(Path(manifest_path))
+                        if Path(manifest_path).is_file()
+                        else False
+                    )
+                except OSError:
+                    identical = False
+            if identical:
+                extra_names.discard(companion_name)
+            else:
+                errs.append(
+                    f"{companion_name} in {movies_dir} does not match prepared manifest "
+                    f"{manifest_path} (must be byte-identical or absent)"
+                )
+        extra = sorted(extra_names)
         if extra:
             errs.append(f"unexpected files in {movies_dir}: {extra[:10]}")
         stray_dirs = sorted(p.name for p in movies_dir.iterdir() if p.is_dir())
         if stray_dirs:
             errs.append(f"unexpected directories in {movies_dir}: {stray_dirs[:10]}")
-        staged_manifest = movies_dir / STAGED_MANIFEST_NAME
-        if staged_manifest.exists():
-            if not staged_manifest.is_file():
-                errs.append(f"{staged_manifest} is not a regular file")
-            else:
-                try:
-                    staged_doc = json.loads(staged_manifest.read_text(encoding="utf-8"))
-                except (OSError, json.JSONDecodeError) as exc:
-                    errs.append(f"{staged_manifest} is not valid JSON: {exc}")
-                else:
-                    if staged_doc != manifest:
-                        errs.append(
-                            f"{staged_manifest} differs from the prepared manifest under validation"
-                        )
     else:
         errs.append(f"movies directory missing: {movies_dir}")
     return errs
@@ -1340,7 +1347,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     prep_errors = validate_prepared_manifest(
-        manifest, source_manifest_path, args.policy, ffmpeg, ffprobe, out_dir
+        manifest, source_manifest_path, args.policy, ffmpeg, ffprobe, out_dir,
+        manifest_path=manifest_path,
     )
     if prep_errors:
         print(f"FAILED: prepared manifest validation found {len(prep_errors)} error(s)", file=sys.stderr)

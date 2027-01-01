@@ -83,10 +83,22 @@ FIXTURE_BUNDLE_SCRIPT = SCRIPT_DIR / "ci" / "make_fixture_bundle.py"
 MANIFEST_VALIDATOR = REPO_ROOT / "tools" / "ps4" / "validate_asset_manifest.py"
 SCHEMA_PATH = REPO_ROOT / "docs" / "ps4" / "asset_manifest.schema.json"
 DEFAULT_REFERENCE_DIR = REPO_ROOT / "analysis" / "bundle"
+DEFAULT_PREPARED_MANIFEST = REPO_ROOT / "analysis" / "video" / "prepared_movies_manifest.json"
 
 REPORT_SCHEMA = "dg.ps4-package-report/1"
 BUDGET_BYTES = 2684354560  # 2.5 GiB bundle ceiling from x12
 MAX_PACK_BYTES = 2 * 1024 * 1024 * 1024
+
+# Single /app0/movies layout (fix09): bundle loose entries under video/ are
+# staged as movies/<name> and the prepared manifest is staged once at
+# movies/prepared_movies_manifest.json. No assets/video/ duplicates are staged.
+MOVIES_BUCKET = "movies"
+PREPARED_MANIFEST_NAME = "prepared_movies_manifest.json"
+PREPARED_SCHEMA = "dgps4.prepared-movies.v1"
+PREPARED_POLICY = "uniform720"
+EXPECTED_PREPARED_MOVIES = 85
+MOVIE_NAME_RE = re.compile(r"^movie_\d{2}\.mp4$")
+SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
 PKG_MAGIC = "7f434e54"  # \x7fCNT fake PKG
 FSELF_MAGIC = "4f153d1d"
@@ -705,13 +717,279 @@ def validate_app_inputs(
 # ---------------------------------------------------------------------------
 
 
-def plan_assets(bundle_dir: Path, bundle_info: dict) -> list[dict]:
-    """Return ordered asset records to mirror under <staging>/assets/."""
+def _compute_prepared_pack_digest(videos: list[dict]) -> str:
+    """Mirror build_movie_pack.compute_pack_digest / runtime pack digest."""
+    lines: list[str] = []
+    for rec in sorted(videos, key=lambda r: r["index"]):
+        out = rec.get("output") or {}
+        lines.append(
+            "{}\t{}\t{}\t{}\t{}\n".format(
+                rec["index"],
+                rec["action"],
+                (rec.get("input") or {}).get("sha256", ""),
+                out.get("sha256", ""),
+                out.get("bytes", 0),
+            )
+        )
+    return hashlib.sha256("".join(lines).encode("utf-8")).hexdigest()
+
+
+def loose_stage_rel(rel: str) -> str:
+    """Map a bundle loose entry to its single staged path.
+
+    Canonical bundle v1/v2 loose movies are ``video/movie_XX.mp4`` and are
+    staged under ``/app0/movies``; the duplicate ``assets/video`` layout is
+    never produced. A loose entry named ``prepared_movies_manifest.json``
+    would collide with the manifest staged at ``movies/`` and is rejected.
+    """
+    if not isinstance(rel, str) or not rel:
+        raise PackageError(f"unsupported loose bundle path {rel!r}")
+    if rel.startswith("video/"):
+        name = rel[len("video/"):]
+    elif rel.startswith("movies/"):
+        name = rel[len("movies/"):]
+    else:
+        raise PackageError(f"unsupported loose video path {rel!r}: expected video/<name>")
+    if name == PREPARED_MANIFEST_NAME or rel.endswith("/" + PREPARED_MANIFEST_NAME):
+        raise PackageError(
+            f"bundle loose path {rel!r} collides with the staged prepared movies manifest "
+            f"{MOVIES_BUCKET}/{PREPARED_MANIFEST_NAME}"
+        )
+    if "/" in name or name in ("", ".", ".."):
+        raise PackageError(
+            f"unsupported loose video path {rel!r}: expected a flat video/<name> entry"
+        )
+    return f"{MOVIES_BUCKET}/{name}"
+
+
+def validate_prepared_movies_manifest(
+    manifest_path: Path,
+    movie_records: list[dict],
+) -> dict:
+    """Validate the prepared-movies manifest against the staged movie payloads.
+
+    The manifest must be the canonical ``uniform720`` 85-movie manifest
+    (schema/policy, contiguous indices 0..84, ``movies/movie_XX.mp4`` paths,
+    ``/app0/movies/movie_XX.mp4`` app0 paths, zero escalated entries, summary
+    output count/bytes and pack digest), and every bundle loose movie routed
+    to ``movies/<name>`` must match one entry's byte size and SHA-256 exactly,
+    with no missing or extra movies. Returns manifest metadata or raises
+    PackageError listing every mismatch.
+    """
+    if not manifest_path.is_file():
+        raise PackageError(f"prepared movies manifest not found: {manifest_path}")
+    raw = manifest_path.read_bytes()
+    manifest_sha = hashlib.sha256(raw).hexdigest()
+    try:
+        manifest = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise PackageError(f"cannot parse prepared movies manifest {manifest_path}: {exc}") from exc
+    if not isinstance(manifest, dict):
+        raise PackageError("prepared movies manifest root must be an object")
+
+    errs: list[str] = []
+    if manifest.get("schema") != PREPARED_SCHEMA:
+        errs.append(
+            f"prepared movies manifest schema {manifest.get('schema')!r} != {PREPARED_SCHEMA!r}"
+        )
+    if manifest.get("policy") != PREPARED_POLICY:
+        errs.append(
+            f"prepared movies manifest policy {manifest.get('policy')!r} != {PREPARED_POLICY!r} "
+            "(fix09 stages only the canonical uniform720 manifest)"
+        )
+    output_meta = manifest.get("output")
+    if not isinstance(output_meta, dict):
+        errs.append("prepared movies manifest is missing 'output' metadata")
+    else:
+        if output_meta.get("movies_subdir") != "movies":
+            errs.append(
+                f"prepared manifest output.movies_subdir {output_meta.get('movies_subdir')!r} != 'movies'"
+            )
+        if output_meta.get("app0_prefix") != "/app0/movies":
+            errs.append(
+                f"prepared manifest output.app0_prefix {output_meta.get('app0_prefix')!r} != '/app0/movies'"
+            )
+    videos = manifest.get("videos")
+    if not isinstance(videos, list) or not videos:
+        raise PackageError("prepared movies manifest must contain a non-empty 'videos' list")
+
+    if len(videos) != EXPECTED_PREPARED_MOVIES:
+        errs.append(
+            f"prepared manifest has {len(videos)} videos, expected {EXPECTED_PREPARED_MOVIES}"
+        )
+
+    by_output: dict[str, dict] = {}
+    by_index: dict[int, dict] = {}
+    ordered_indices: list[int] = []
+    for pos, rec in enumerate(videos):
+        if not isinstance(rec, dict):
+            errs.append(f"prepared videos[{pos}] is not an object")
+            continue
+        index = rec.get("index")
+        if not isinstance(index, int) or isinstance(index, bool) or index < 0:
+            errs.append(f"prepared videos[{pos}].index is invalid: {index!r}")
+            continue
+        ordered_indices.append(index)
+        expected_rel = f"movies/movie_{index:02d}.mp4"
+        if rec.get("output_relpath") != expected_rel:
+            errs.append(
+                f"prepared videos[{pos}] output_relpath {rec.get('output_relpath')!r} != {expected_rel!r}"
+            )
+        expected_app0 = f"/app0/movies/movie_{index:02d}.mp4"
+        if rec.get("app0_path") != expected_app0:
+            errs.append(
+                f"prepared videos[{pos}] app0_path {rec.get('app0_path')!r} != {expected_app0!r}"
+            )
+        if rec.get("action") not in ("copy", "remux_faststart", "transcode"):
+            errs.append(f"prepared videos[{pos}] action {rec.get('action')!r} is unsupported")
+        out = rec.get("output")
+        if not isinstance(out, dict):
+            errs.append(f"prepared videos[{pos}] is missing output metadata")
+            continue
+        sha = out.get("sha256")
+        size = out.get("bytes")
+        if not isinstance(sha, str) or not SHA256_RE.match(sha):
+            errs.append(f"prepared videos[{pos}] output.sha256 is invalid: {sha!r}")
+        if not isinstance(size, int) or isinstance(size, bool) or size <= 0:
+            errs.append(f"prepared videos[{pos}] output.bytes is invalid: {size!r}")
+        if index in by_index:
+            errs.append(f"prepared manifest has duplicate index {index}")
+        else:
+            by_index[index] = rec
+        if expected_rel in by_output:
+            errs.append(f"prepared manifest has duplicate output_relpath {expected_rel!r}")
+        elif isinstance(sha, str) and SHA256_RE.match(sha) and isinstance(size, int):
+            by_output[expected_rel] = rec
+
+    if ordered_indices != list(range(len(videos))):
+        errs.append(
+            "prepared videos indices are not contiguous 0.."
+            f"{max(len(videos) - 1, 0)} in order"
+        )
+
+    summary = manifest.get("summary")
+    total_out = 0
+    digest = ""
+    if not isinstance(summary, dict):
+        errs.append("prepared movies manifest is missing 'summary'")
+    else:
+        if summary.get("outputs") != len(videos):
+            errs.append(f"summary.outputs {summary.get('outputs')} != {len(videos)}")
+        if summary.get("passed") != len(videos):
+            errs.append(f"summary.passed {summary.get('passed')} != {len(videos)}")
+        if summary.get("inputs") != EXPECTED_PREPARED_MOVIES:
+            errs.append(
+                f"summary.inputs {summary.get('inputs')} != {EXPECTED_PREPARED_MOVIES}"
+            )
+        if summary.get("failed") != 0:
+            errs.append(f"summary.failed {summary.get('failed')} != 0")
+        if summary.get("escalated") != 0:
+            errs.append(f"prepared manifest summary.escalated {summary.get('escalated')!r} != 0")
+        if len(by_index) == EXPECTED_PREPARED_MOVIES and len(by_index) == len(videos):
+            total_out = sum(int(rec["output"]["bytes"]) for rec in by_index.values())
+            if summary.get("output_bytes") != total_out:
+                errs.append(
+                    f"summary.output_bytes {summary.get('output_bytes')!r} != {total_out}"
+                )
+        if len(by_index) == len(videos) and ordered_indices == list(range(len(videos))):
+            digest = _compute_prepared_pack_digest([by_index[i] for i in ordered_indices])
+            if summary.get("pack_digest_sha256") != digest:
+                errs.append(
+                    "summary.pack_digest_sha256 "
+                    f"{summary.get('pack_digest_sha256')!r} != recomputed {digest}"
+                )
+
+    loose_movies = [rec for rec in movie_records if rec.get("kind") == "loose"]
+    if not loose_movies:
+        errs.append("bundle has no loose video entries to validate against the prepared manifest")
+    staged_map: dict[str, dict] = {}
+    for rec in loose_movies:
+        rel = rec.get("rel", "")
+        stage_rel = rec.get("stage_rel") or ""
+        name = stage_rel[len(MOVIES_BUCKET) + 1:] if stage_rel.startswith(MOVIES_BUCKET + "/") else ""
+        if (
+            not isinstance(rel, str)
+            or not isinstance(stage_rel, str)
+            or not MOVIE_NAME_RE.match(name)
+            or not stage_rel.startswith(MOVIES_BUCKET + "/")
+        ):
+            errs.append(
+                f"unsupported loose video path {rel!r}: "
+                "prepared manifest requires video/movie_XX.mp4 entries"
+            )
+            continue
+        if stage_rel in staged_map:
+            errs.append(f"bundle has duplicate loose video entry {stage_rel}")
+        staged_map[stage_rel] = rec
+
+    if loose_movies:
+        if len(by_output) != len(staged_map) or len(by_output) != len(videos):
+            errs.append(
+                f"prepared manifest describes {len(videos)} movies but bundle has "
+                f"{len(staged_map)} loose video entries"
+            )
+        missing_from_bundle = sorted(set(by_output) - set(staged_map))
+        missing_from_manifest = sorted(set(staged_map) - set(by_output))
+        if missing_from_bundle:
+            errs.append(f"bundle is missing loose movie(s): {', '.join(missing_from_bundle[:5])}")
+        if missing_from_manifest:
+            errs.append(
+                f"bundle has loose movie(s) not in prepared manifest: {', '.join(missing_from_manifest[:5])}"
+            )
+        for staged_rel in sorted(set(staged_map) & set(by_output)):
+            entry = by_output[staged_rel]
+            rec = staged_map[staged_rel]
+            index = entry["index"]
+            out = entry["output"]
+            if out["sha256"] != rec["sha256"]:
+                errs.append(
+                    f"videos[{index}] sha256 mismatch for {staged_rel}: manifest {out['sha256']} "
+                    f"!= bundle loose {rec['sha256']}"
+                )
+            if out["bytes"] != rec["bytes"]:
+                errs.append(
+                    f"videos[{index}] bytes mismatch for {staged_rel}: manifest {out['bytes']} "
+                    f"!= bundle loose {rec['bytes']}"
+                )
+
+    if errs:
+        raise PackageError(
+            "prepared movies manifest validation failed: " + "; ".join(errs[:20])
+        )
+    return {
+        "path": str(manifest_path),
+        "bytes": len(raw),
+        "sha256": manifest_sha,
+        "schema": manifest["schema"],
+        "policy": manifest.get("policy"),
+        "video_count": len(videos),
+        "total_output_bytes": total_out,
+        "pack_digest_sha256": digest,
+        "escalated": summary.get("escalated"),
+    }
+
+
+def plan_assets(
+    bundle_dir: Path,
+    bundle_info: dict,
+    *,
+    prepared_manifest_path: Path | None = None,
+    require_prepared_manifest: bool = False,
+) -> list[dict]:
+    """Return staged records for <staging>/assets/ and <staging>/movies/.
+
+    Bundle loose entries under ``video/`` are mapped to the single canonical
+    ``movies/<name>`` layout (never ``assets/video/``). When a prepared-movies
+    manifest is supplied it is validated against the staged movie payloads and
+    staged once at ``movies/prepared_movies_manifest.json``.
+    """
     records: list[dict] = []
     manifest = bundle_info["manifest"]
     records.append(
         {
+            "bucket": "assets",
             "rel": "manifest.json",
+            "stage_rel": "assets/manifest.json",
             "kind": "manifest",
             "bytes": manifest["bytes"],
             "sha256": manifest["sha256"],
@@ -721,7 +999,9 @@ def plan_assets(bundle_dir: Path, bundle_info: dict) -> list[dict]:
     for pack in bundle_info["packs"]:
         records.append(
             {
+                "bucket": "assets",
                 "rel": pack["path"],
+                "stage_rel": f"assets/{pack['path']}",
                 "kind": "pack",
                 "pack_id": pack["id"],
                 "bytes": pack["bytes"],
@@ -729,33 +1009,76 @@ def plan_assets(bundle_dir: Path, bundle_info: dict) -> list[dict]:
                 "source": bundle_dir / pack["path"],
             }
         )
+    movie_records: list[dict] = []
     for loose in bundle_info["loose"]:
+        loose_path = loose["path"]
         expected = loose["sha256"]
-        src = bundle_dir / loose["path"]
+        src = bundle_dir / loose_path
         if not expected:
             if not src.is_file():
                 raise PackageError(f"loose bundle file missing: {src}")
             expected = sha256_file(src)
-        records.append(
-            {
-                "rel": loose["path"],
+        if loose_path.startswith("video/") or loose_path.startswith("movies/"):
+            stage_rel = loose_stage_rel(loose_path)
+            rec = {
+                "bucket": MOVIES_BUCKET,
+                "rel": loose_path,
+                "stage_rel": stage_rel,
                 "kind": "loose",
                 "bytes": loose["bytes"],
                 "sha256": expected,
                 "source": src,
             }
+            movie_records.append(rec)
+        else:
+            rec = {
+                "bucket": "assets",
+                "rel": loose_path,
+                "stage_rel": f"assets/{loose_path}",
+                "kind": "loose",
+                "bytes": loose["bytes"],
+                "sha256": expected,
+                "source": src,
+            }
+        records.append(rec)
+
+    if prepared_manifest_path is not None:
+        mpath = Path(prepared_manifest_path).expanduser().resolve()
+        manifest_info = validate_prepared_movies_manifest(mpath, movie_records)
+        records.append(
+            {
+                "bucket": MOVIES_BUCKET,
+                "rel": PREPARED_MANIFEST_NAME,
+                "stage_rel": f"{MOVIES_BUCKET}/{PREPARED_MANIFEST_NAME}",
+                "kind": "prepared-movies-manifest",
+                "bytes": manifest_info["bytes"],
+                "sha256": manifest_info["sha256"],
+                "source": mpath,
+                "prepared": manifest_info,
+            }
         )
+    elif require_prepared_manifest:
+        raise PackageError(
+            "--prepared-movies-manifest is required when packaging a full bundle "
+            "(stages movies/prepared_movies_manifest.json)"
+        )
+
     seen: set[str] = set()
     for rec in records:
+        stage_rel = rec["stage_rel"]
+        if stage_rel in seen:
+            raise PackageError(f"duplicate staged path: {stage_rel}")
+        seen.add(stage_rel)
         rel = rec["rel"]
-        if rel in seen:
-            raise PackageError(f"duplicate staged asset path: assets/{rel}")
-        seen.add(rel)
-        if rel.startswith("/") or any(part in ("", ".", "..") for part in rel.split("/")):
-            raise PackageError(f"unsafe staged asset path: {rel!r}")
-        if any(ch.isspace() or ch in UNSAFE_STAGE_CHARS for ch in rel):
+        if (
+            rel.startswith("/")
+            or stage_rel.startswith("/")
+            or any(part in ("", ".", "..") for part in stage_rel.split("/"))
+        ):
+            raise PackageError(f"unsafe locked staged path: {stage_rel!r}")
+        if any(ch.isspace() or ch in UNSAFE_STAGE_CHARS for ch in stage_rel):
             raise PackageError(
-                f"unsupported character in staged asset path {rel!r}: create-gp4 splits --files "
+                f"unsupported character in staged path {stage_rel!r}: create-gp4 splits --files "
                 "on spaces and writes unescaped XML"
             )
     return records
@@ -859,33 +1182,44 @@ def stage_assets(
     hardlink: bool,
     dry_run: bool,
 ) -> tuple[list[dict], dict]:
-    """Mirror bundle files under <staging>/assets/, verifying sizes; report methods."""
+    """Mirror staged records under <staging>/assets/ and <staging>/movies/.
+
+    Every source is checked by size and SHA-256 before staging (dry-run too)
+    and the staged file is re-hashed afterwards; a mismatch raises
+    PackageError ("changed on disk") so tampered payloads/manifests can never
+    be packaged silently.
+    """
     out_records: list[dict] = []
     methods = {"hardlink": 0, "copy": 0}
     for rec in asset_records:
         src = Path(rec["source"])
-        dst = staging / "assets" / Path(*rec["rel"].split("/"))
+        stage_rel = rec.get("stage_rel") or f"{rec.get('bucket', 'assets')}/{rec['rel']}"
+        bucket = stage_rel.split("/", 1)[0]
+        dst = staging / Path(*stage_rel.split("/"))
         entry = {
-            "path": f"assets/{rec['rel']}",
+            "path": stage_rel,
+            "bucket": bucket,
             "kind": rec["kind"],
             "bytes": rec["bytes"],
             "sha256": rec["sha256"],
         }
-        if "pack_id" in rec:
-            entry["pack_id"] = rec["pack_id"]
+        for extra in ("pack_id", "source_rel", "prepared"):
+            if extra in rec:
+                entry[extra] = rec[extra]
+        if not src.is_file():
+            raise PackageError(f"staged payload source missing: {src}")
+        src_size = src.stat().st_size
+        src_sha = sha256_file(src)
+        if src_size != rec["bytes"] or src_sha != rec["sha256"]:
+            raise PackageError(
+                f"source for {stage_rel} changed on disk: size={src_size} "
+                f"sha256={src_sha} != recorded bytes={rec['bytes']} sha256={rec['sha256']}"
+            )
         if dry_run:
-            if not src.is_file():
-                raise PackageError(f"bundle payload missing: {src}")
-            if src.stat().st_size != rec["bytes"]:
-                raise PackageError(
-                    f"bundle payload size changed for {rec['rel']}: {src.stat().st_size} != {rec['bytes']}"
-                )
             entry["source"] = str(src)
             entry["method"] = "planned"
             out_records.append(entry)
             continue
-        if not src.is_file():
-            raise PackageError(f"bundle payload missing: {src}")
         dst.parent.mkdir(parents=True, exist_ok=True)
         method = "copy"
         if hardlink:
@@ -899,17 +1233,20 @@ def stage_assets(
             shutil.copyfile(src, dst)
         size = dst.stat().st_size
         if size != rec["bytes"]:
-            raise PackageError(f"staged size mismatch for assets/{rec['rel']}: {size} != {rec['bytes']}")
+            raise PackageError(
+                f"staged {stage_rel} changed on disk: size {size} != {rec['bytes']}"
+            )
+        digest = sha256_file(dst)
+        if digest != rec["sha256"]:
+            raise PackageError(
+                f"staged {stage_rel} changed on disk: sha256 {digest} != {rec['sha256']}"
+            )
         methods[method] += 1
         entry["source"] = str(src)
         entry["method"] = method
         out_records.append(entry)
     return out_records, methods
 
-
-# ---------------------------------------------------------------------------
-# Packaging, PKG validation and extraction verification
-# ---------------------------------------------------------------------------
 
 
 def run_pkg_package(
@@ -1101,24 +1438,27 @@ def verify_pkg_extract(
             continue
         matched += 1
 
-    # Sanity: no unexpected files under uroot/assets.
+    # Sanity: no unexpected files under uroot/assets or uroot/movies.
+    # In particular assets/video/* must never exist after fix09 dedup.
     if not mismatches:
-        expected_asset_rels = {
-            rec["path"] for rec in expected if rec["path"].startswith("assets/")
-        }
-        assets_root = root / "assets"
-        if assets_root.is_dir():
-            actual_asset_rels = {
-                p.relative_to(root).as_posix()
-                for p in assets_root.rglob("*")
-                if p.is_file()
+        for bucket in ("assets", MOVIES_BUCKET):
+            expected_bucket_rels = {
+                rec["path"] for rec in expected if rec["path"].startswith(bucket + "/")
             }
-            extra = sorted(actual_asset_rels - expected_asset_rels)
-            missing = sorted(expected_asset_rels - actual_asset_rels)
+            bucket_root = root / bucket
+            actual_bucket_rels: set[str] = set()
+            if bucket_root.is_dir():
+                actual_bucket_rels = {
+                    p.relative_to(root).as_posix()
+                    for p in bucket_root.rglob("*")
+                    if p.is_file()
+                }
+            extra = sorted(actual_bucket_rels - expected_bucket_rels)
+            missing = sorted(expected_bucket_rels - actual_bucket_rels)
             if extra:
-                mismatches.append(f"unexpected extracted assets: {', '.join(extra[:5])}")
+                mismatches.append(f"unexpected extracted {bucket}: {', '.join(extra[:5])}")
             if missing:
-                mismatches.append(f"missing extracted assets: {', '.join(missing[:5])}")
+                mismatches.append(f"missing extracted {bucket}: {', '.join(missing[:5])}")
 
     if mismatches:
         # Keep the extraction tree for debugging on failure.
@@ -1133,11 +1473,14 @@ def verify_pkg_extract(
     if not keep_extract:
         shutil.rmtree(extract_dir, ignore_errors=True)
         removed = True
+    movie_count = sum(1 for rec in expected if rec["path"].startswith(MOVIES_BUCKET + "/"))
     return {
         "exit_code": rc,
         "root": "uroot",
         "checked_files": checked,
         "matched_files": matched,
+        "movies_files_checked": movie_count,
+        "movies_files_matched": movie_count if matched == checked else 0,
         "mismatches": [],
         "log": "pkg-extract.log",
         "log_sha256": sha256_file(log_path),
@@ -1168,7 +1511,31 @@ def build_report(
     extract_info: dict | None,
     fixture_summary: dict | None,
 ) -> dict:
-    assets_total = sum(rec["bytes"] for rec in asset_records)
+    def _entry_path(rec: dict) -> str:
+        path = rec.get("path")
+        if isinstance(path, str):
+            return path
+        return rec.get("stage_rel") or f"{rec.get('bucket', 'assets')}/{rec['rel']}"
+
+    asset_only = [rec for rec in asset_records if _entry_path(rec).startswith("assets/")]
+    movie_only = [rec for rec in asset_records if _entry_path(rec).startswith(MOVIES_BUCKET + "/")]
+    assets_total = sum(rec["bytes"] for rec in asset_only)
+    movies_total = sum(rec["bytes"] for rec in movie_only)
+    assets_video_duplicates = sum(
+        1 for rec in asset_records if _entry_path(rec).startswith("assets/video/")
+    )
+    prepared_info = None
+    for rec in asset_records:
+        if rec.get("kind") == "prepared-movies-manifest":
+            prepared_info = dict(rec.get("prepared") or {})
+            prepared_info.update(
+                {
+                    "path": _entry_path(rec),
+                    "bytes": rec["bytes"],
+                    "sha256": rec["sha256"],
+                }
+            )
+            break
     staged_total = sum(rec["bytes"] for rec in (staged_files or []))
     return {
         "schema": REPORT_SCHEMA,
@@ -1197,14 +1564,16 @@ def build_report(
         "staging": {
             "planned": True,
             "staging_dir": str(args._staging_dir),
-            "assets": [
-                {
-                    k: v for k, v in rec.items() if k not in ("source",)
-                }
-                for rec in asset_records
-            ],
-            "asset_file_count": len(asset_records),
+            "movie_layout": "single-/app0/movies",
+            "assets_video_duplicate_count": assets_video_duplicates,
+            "prepared_movies_manifest": prepared_info,
+            "assets": asset_only,
+            "asset_file_count": len(asset_only),
             "asset_total_bytes": assets_total,
+            "movies": movie_only,
+            "movie_file_count": len(movie_only),
+            "movie_total_bytes": movies_total,
+            "records_total": len(asset_only) + len(movie_only),
             "files": staged_files,
             "file_count": len(staged_files) if staged_files is not None else None,
             "total_bytes": staged_total if staged_files is not None else None,
@@ -1255,6 +1624,13 @@ def print_summary(report: dict, report_path: Path) -> None:
         f"reference_verified={bundle['reference']['reference_verified']}",
         flush=True,
     )
+    staging = report["staging"]
+    print(
+        f"[package-full] staging: assets={staging['asset_file_count']} "
+        f"({staging['asset_total_bytes']} B) movies={staging['movie_file_count']} "
+        f"({staging['movie_total_bytes']} B, layout={staging.get('movie_layout')})",
+        flush=True,
+    )
     app = report["app"]
     print(
         "[package-full] app: "
@@ -1292,6 +1668,15 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--mode", choices=("full", "fixture"), default="full", help="packaging mode")
     parser.add_argument("--bundle-dir", default=None, help="x12 bundle directory (required in full mode)")
+    parser.add_argument(
+        "--prepared-movies-manifest",
+        default=None,
+        help=(
+            "prepared-movies manifest staged once at movies/prepared_movies_manifest.json and "
+            "validated against the staged movie payloads (full mode default: "
+            "analysis/video/prepared_movies_manifest.json; not valid in fixture mode)"
+        ),
+    )
     parser.add_argument("--elf", default=None, help="app ELF (create-fself runs if --eboot is not given)")
     parser.add_argument("--eboot", default=None, help="prebuilt fSELF eboot.bin")
     parser.add_argument(
@@ -1356,6 +1741,21 @@ def main(argv: list[str] | None = None) -> int:
             raise PackageError("--bundle-dir is required in full mode")
         if mode == "fixture" and args.bundle_dir:
             raise PackageError("--bundle-dir is only valid in full mode (fixture mode generates its own)")
+        if mode == "full":
+            prepared_manifest_path = (
+                Path(args.prepared_movies_manifest).expanduser().resolve()
+                if args.prepared_movies_manifest
+                else DEFAULT_PREPARED_MANIFEST
+            )
+            require_prepared_manifest = True
+        else:
+            if args.prepared_movies_manifest:
+                raise PackageError(
+                    "--prepared-movies-manifest is only valid in full mode "
+                    "(fixture mode packages a synthetic single-video bundle)"
+                )
+            prepared_manifest_path = None
+            require_prepared_manifest = False
 
         if args.icon:
             build_pkg.check_icon(Path(args.icon).expanduser().resolve())
@@ -1401,8 +1801,12 @@ def main(argv: list[str] | None = None) -> int:
             args, tools=tools, env=env, work_dir=work_dir, out_dir=out_dir, dry_run=dry_run
         )
 
-        # 3. Staging plan.
-        asset_records = plan_assets(bundle_dir, bundle_info)
+        # 3. Staging plan (single /app0/movies layout + prepared manifest).
+        asset_records = plan_assets(
+            bundle_dir, bundle_info,
+            prepared_manifest_path=prepared_manifest_path,
+            require_prepared_manifest=require_prepared_manifest,
+        )
 
         if dry_run:
             # Plan asset staging without touching stage/ (still verify sources exist).

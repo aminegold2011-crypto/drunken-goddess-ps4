@@ -399,6 +399,57 @@ class Uniform720ContractTest(unittest.TestCase):
         self.assertNotIn("regenerated_from", action_doc["recipe"])
 
 
+class PrepareMoviesCliPinsTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+
+    def test_wall_seconds_flag_pins_manifest_summary_value(self):
+        args = pm.parse_args([
+            "--policy", "uniform720",
+            "--out-dir", "C:/dgps4-cache/analysis/video_prepared_720",
+            "--generated-utc", "2026-12-31T23:57:58Z",
+            "--wall-seconds", "14.341",
+        ])
+        self.assertEqual(args.wall_seconds, 14.341)
+        self.assertEqual(args.generated_utc, "2026-12-31T23:57:58Z")
+        self.assertEqual(args.policy, "uniform720")
+        self.assertEqual(args.out_dir, "C:/dgps4-cache/analysis/video_prepared_720")
+        self.assertIsNone(pm.parse_args([]).wall_seconds)
+
+    def test_defaults_match_canonical_policy_and_protect_committed_manifest(self):
+        args = pm.parse_args([])
+        self.assertEqual(args.policy, "uniform720")
+        self.assertTrue(
+            Path(args.out_dir).as_posix().endswith("analysis/video_prepared_720")
+        )
+        self.assertEqual(
+            Path(args.output_manifest).resolve(),
+            (Path(args.out_dir) / "prepared_movies_manifest.json").resolve(),
+        )
+        self.assertNotEqual(
+            Path(args.output_manifest).resolve(),
+            (REPO_ROOT / "analysis" / "video" / "prepared_movies_manifest.json").resolve(),
+        )
+        self.assertIsNone(args.generated_utc)
+
+    def test_wall_seconds_flag_rejects_negative_and_nan(self):
+        for bad in ("-1", "nan", "inf"):
+            with self.assertRaises(SystemExit) as ctx:
+                pm.parse_args(["--wall-seconds", bad])
+            self.assertEqual(ctx.exception.code, 2)
+
+    def test_canonical_manifest_contains_pinned_wall_seconds(self):
+        self.assertEqual(self.manifest["summary"]["wall_seconds"], 14.341)
+        self.assertEqual(
+            self.manifest["generated_utc"], "2026-12-31T23:57:58Z"
+        )
+        self.assertEqual(
+            self.manifest["output"]["out_dir"],
+            "C:/dgps4-cache/analysis/video_prepared_720",
+        )
+
+
 class PathAndMetaRulesTest(unittest.TestCase):
     def test_path_problem_rules(self):
         good = ["video/movie_00.mp4", "a/b/c", "video/movie_84.mp4"]

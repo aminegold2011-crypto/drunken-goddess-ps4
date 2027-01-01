@@ -70,7 +70,7 @@ class StagedManifestLayoutTest(unittest.TestCase):
     def setUpClass(cls):
         cls.manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
 
-    def _synthetic(self, tmp: Path) -> tuple[dict, Path, str, str, Path]:
+    def _synthetic(self, tmp: Path):
         ffmpeg = tmp / "ffmpeg.bin"
         ffprobe = tmp / "ffprobe.bin"
         ffmpeg.write_bytes(b"synthetic ffmpeg placeholder")
@@ -80,51 +80,65 @@ class StagedManifestLayoutTest(unittest.TestCase):
         doc = copy.deepcopy(self.manifest)
         doc["tools"]["ffmpeg_sha256"] = sha256_file(ffmpeg)
         doc["tools"]["ffprobe_sha256"] = sha256_file(ffprobe)
-        return doc, out_dir, str(ffmpeg), str(ffprobe), tmp
+        manifest_file = tmp / "prepared_movies_manifest.json"
+        manifest_file.write_bytes(pm.serialize_manifest_bytes(doc))
+        return doc, out_dir, str(ffmpeg), str(ffprobe), manifest_file
 
-    def _validate(self, doc, out_dir, ffmpeg, ffprobe):
+    def _validate(self, doc, out_dir, ffmpeg, ffprobe, manifest_path):
         return bmp.validate_prepared_manifest(
-            doc, SOURCE_MANIFEST_PATH, "uniform720", ffmpeg, ffprobe, out_dir
+            doc, SOURCE_MANIFEST_PATH, "uniform720", ffmpeg, ffprobe, out_dir,
+            manifest_path=manifest_path,
         )
 
-    def test_matching_staged_manifest_in_movies_is_allowed(self):
+    def test_matching_byte_identical_staged_manifest_is_allowed(self):
         with tempfile.TemporaryDirectory() as td:
-            doc, out_dir, ffmpeg, ffprobe, _ = self._synthetic(Path(td))
-            # No staged manifest yet: legacy layout still validates.
-            self.assertEqual(self._validate(doc, out_dir, ffmpeg, ffprobe), [])
-
-            staged = out_dir / "movies" / bmp.STAGED_MANIFEST_NAME
-            staged.write_bytes(pm.serialize_manifest_bytes(doc))
-            self.assertEqual(self._validate(doc, out_dir, ffmpeg, ffprobe), [])
+            doc, out_dir, ffmpeg, ffprobe, manifest_file = self._synthetic(Path(td))
+            # No staged manifest yet: cache layout still validates.
+            self.assertEqual(
+                self._validate(doc, out_dir, ffmpeg, ffprobe, manifest_file), []
+            )
+            staged = out_dir / "movies" / "prepared_movies_manifest.json"
+            staged.write_bytes(manifest_file.read_bytes())
+            self.assertEqual(
+                self._validate(doc, out_dir, ffmpeg, ffprobe, manifest_file), []
+            )
+            # Without manifest_path the companion cannot be proven identical.
+            errs = bmp.validate_prepared_manifest(
+                doc, SOURCE_MANIFEST_PATH, "uniform720", ffmpeg, ffprobe, out_dir
+            )
+            self.assertTrue(any("does not match prepared manifest" in e for e in errs), errs)
+            self.assertTrue(any("unexpected files" in e for e in errs), errs)
 
     def test_stale_or_malformed_staged_manifest_is_rejected(self):
         with tempfile.TemporaryDirectory() as td:
-            doc, out_dir, ffmpeg, ffprobe, _ = self._synthetic(Path(td))
-            staged = out_dir / "movies" / bmp.STAGED_MANIFEST_NAME
+            doc, out_dir, ffmpeg, ffprobe, manifest_file = self._synthetic(Path(td))
+            staged = out_dir / "movies" / "prepared_movies_manifest.json"
 
             stale = copy.deepcopy(doc)
             stale["summary"]["escalated"] = 19
             staged.write_bytes(pm.serialize_manifest_bytes(stale))
-            errs = self._validate(doc, out_dir, ffmpeg, ffprobe)
+            errs = self._validate(doc, out_dir, ffmpeg, ffprobe, manifest_file)
             self.assertTrue(
-                any("differs from the prepared manifest" in e for e in errs), errs
+                any("does not match prepared manifest" in e for e in errs), errs
             )
+            self.assertTrue(any("unexpected files" in e for e in errs), errs)
 
             staged.write_text("{not json", encoding="utf-8")
-            errs = self._validate(doc, out_dir, ffmpeg, ffprobe)
-            self.assertTrue(any("not valid JSON" in e for e in errs), errs)
+            errs = self._validate(doc, out_dir, ffmpeg, ffprobe, manifest_file)
+            self.assertTrue(
+                any("does not match prepared manifest" in e for e in errs), errs
+            )
 
             staged.unlink()
             staged.mkdir()
-            errs = self._validate(doc, out_dir, ffmpeg, ffprobe)
-            self.assertTrue(any("not a regular file" in e for e in errs), errs)
+            errs = self._validate(doc, out_dir, ffmpeg, ffprobe, manifest_file)
             self.assertTrue(any("unexpected directories" in e for e in errs), errs)
 
     def test_other_stray_files_still_rejected(self):
         with tempfile.TemporaryDirectory() as td:
-            doc, out_dir, ffmpeg, ffprobe, _ = self._synthetic(Path(td))
+            doc, out_dir, ffmpeg, ffprobe, manifest_file = self._synthetic(Path(td))
             (out_dir / "movies" / "stray.mp4").write_bytes(b"x")
-            errs = self._validate(doc, out_dir, ffmpeg, ffprobe)
+            errs = self._validate(doc, out_dir, ffmpeg, ffprobe, manifest_file)
             self.assertTrue(any("unexpected files" in e for e in errs), errs)
 
 
@@ -181,13 +195,20 @@ class PrepareMoviesDefaultsAndContractTest(unittest.TestCase):
             Path(args.out_dir),
             pm.DEFAULT_CACHE / "analysis" / "video_prepared_720",
         )
-        self.assertEqual(Path(args.output_manifest), MANIFEST_PATH)
+        # Default manifest lives under the cache out-dir and never overwrites
+        # the committed canonical manifest unless passed explicitly.
         self.assertEqual(
-            pm.DEFAULT_OUTPUT_MANIFEST,
-            REPO_ROOT / "analysis" / "video" / "prepared_movies_manifest.json",
+            Path(args.output_manifest),
+            pm.DEFAULT_OUT_DIR / "prepared_movies_manifest.json",
         )
-        # Legacy policy remains selectable explicitly.
+        self.assertNotEqual(Path(args.output_manifest), MANIFEST_PATH)
+        self.assertIsNone(args.wall_seconds)
+        # Legacy policy and explicit manifest path remain selectable.
         self.assertEqual(pm.parse_args(["--policy", "action"]).policy, "action")
+        self.assertEqual(
+            Path(pm.parse_args(["--output-manifest", str(MANIFEST_PATH)]).output_manifest),
+            MANIFEST_PATH,
+        )
         # Committed manifest source_manifest contract matches the repo file.
         src = self.manifest["source_manifest"]
         self.assertEqual(src["schema"], pm.SOURCE_SCHEMA)
@@ -228,6 +249,24 @@ class PrepareMoviesDefaultsAndContractTest(unittest.TestCase):
                 mutate(lambda d: d["videos"][0].__setitem__("action", "copy")),
                 "uniform720",
                 "action",
+            ),
+            (
+                "output_relpath",
+                mutate(lambda d: d["videos"][0].__setitem__("output_relpath", "assets/video/movie_00.mp4")),
+                "uniform720",
+                "output_relpath",
+            ),
+            (
+                "app0_path",
+                mutate(lambda d: d["videos"][0].__setitem__("app0_path", "/app0/assets/video/movie_00.mp4")),
+                "uniform720",
+                "app0_path",
+            ),
+            (
+                "summary_actions",
+                mutate(lambda d: d["summary"].__setitem__("actions", {"transcode": 84, "copy": 1})),
+                "uniform720",
+                "summary.actions",
             ),
             (
                 "resolution",
@@ -280,6 +319,7 @@ class PrepareMoviesDefaultsAndContractTest(unittest.TestCase):
         args = pm.parse_args(["--verify-only"])
         self.assertEqual(args.policy, "uniform720")
         self.assertTrue(args.verify_only)
+        self.assertIsNone(args.wall_seconds)
         # A mutated manifest file is rejected by the pure contract check
         # (CLI evidence is recorded in reports/helpers/fix09-agent-34.md).
         doc = copy.deepcopy(self.manifest)

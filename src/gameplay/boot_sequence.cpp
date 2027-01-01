@@ -37,6 +37,13 @@ bool iequals(std::string_view a, std::string_view b) {
     return true;
 }
 
+bool istarts_with(std::string_view text, std::string_view prefix) {
+    if (text.size() < prefix.size()) {
+        return false;
+    }
+    return iequals(text.substr(0, prefix.size()), prefix);
+}
+
 bool finite_non_negative(double value) {
     return std::isfinite(value) && value >= 0.0;
 }
@@ -56,6 +63,27 @@ int language_index_in(const std::vector<BootLanguage>& languages, std::string_vi
         if (iequals(languages[i].code, code)) {
             return static_cast<int>(i);
         }
+    }
+    return -1;
+}
+
+int language_index_for_system_culture(const std::vector<BootLanguage>& languages,
+                                      std::string_view culture) {
+    const int exact = language_index_in(languages, culture);
+    if (exact >= 0) {
+        return exact;
+    }
+    // Console/system culture tags may carry region/script qualifiers. The
+    // original BCS_BootNoticeWidget::GetLocalizedLogoMovie (VA 0x144e488c0)
+    // recognizes the ja*, zh-Hans*, zh-CN and zh-SG culture families; resolve
+    // those to the supported table entry so initial UI language/logo parity
+    // is preserved for tags like ja-JP, zh-CN, zh-SG and zh-Hans-CN.
+    if (istarts_with(culture, "ja")) {
+        return language_index_in(languages, "ja");
+    }
+    if (istarts_with(culture, "zh-Hans") || iequals(culture, "zh-CN") ||
+        iequals(culture, "zh-SG")) {
+        return language_index_in(languages, "zh-Hans");
     }
     return -1;
 }
@@ -130,13 +158,25 @@ const char* logo_variant_name(LogoVariant variant) {
 }
 
 LogoVariant logo_variant_for_language(std::string_view language_code) {
-    // b18 WB_Title_Logo.Update Image uses KismetStringLibrary:NotEqual_StriStri,
-    // an exact case-insensitive switch on "en", "ja" and "zh-Hans"; every
-    // other culture (including zh-Hant, zh, jp) falls through to EN.
-    if (iequals(language_code, "ja")) {
+    // Original BCS_BootNoticeWidget::GetLocalizedLogoMovie (exe RVA 0x4e488c0,
+    // VA 0x144e488c0) reads the current culture name (FCulture::GetName()) and
+    // selects the boot logo FileMediaSource with:
+    //   FString::StartsWith("ja", 2, IgnoreCase=1)      -> LogoMovieJP  (+0x348)
+    //   FString::StartsWith("zh-Hans", 7, IgnoreCase=1) -> LogoMovieSC  (+0x358)
+    //   _wcsicmp(culture, "zh-CN") == 0                 -> LogoMovieSC  (+0x358)
+    //   _wcsicmp(culture, "zh-SG") == 0                 -> LogoMovieSC  (+0x358)
+    //   otherwise                                       -> LogoMovieEN  (+0x350)
+    // A null JP/SC media source also falls back to LogoMovieEN. Property
+    // offsets are proven by the UE property metadata in the original exe
+    // (LogoMovieJP @0x14784c0c0 offset 0x348, LogoMovieEN @0x14784c100 offset
+    // 0x350, LogoMovieSC @0x14784c140 offset 0x358).
+    // Note: WB_Title_Logo.Update Image uses a separate exact case-insensitive
+    // switch for the title-screen texture; that is not this movie selector.
+    if (istarts_with(language_code, "ja")) {
         return LogoVariant::JP;
     }
-    if (iequals(language_code, "zh-Hans")) {
+    if (istarts_with(language_code, "zh-Hans") || iequals(language_code, "zh-CN") ||
+        iequals(language_code, "zh-SG")) {
         return LogoVariant::SC;
     }
     return LogoVariant::EN;
@@ -718,7 +758,8 @@ public:
             }
         }
         if (needs_language) {
-            int initial = language_index_in(config.languages, ctx.system_language_code);
+            int initial =
+                language_index_for_system_culture(config.languages, ctx.system_language_code);
             if (initial < 0) {
                 initial = language_index_in(config.languages, config.default_language);
             }

@@ -157,6 +157,10 @@ bool Ps4RuntimePorts::preparePackage(std::string* error) {
     mount_options.asset_root =
         impl_->config.asset_root.empty() ? std::string(kAssetRootDefault)
                                          : impl_->config.asset_root;
+    // fix09 single /app0/movies layout: loose video/movie_XX.mp4 payloads are
+    // staged once under /app0/movies (never /app0/assets/video); pack SHA-256
+    // still verified at mount, loose entries checked lazily if ever loaded.
+    mount_options.validate_loose_on_mount = false;
     const dg::assets::Status status =
         dg::assets::AssetRegistry::mount(mount_options, *impl_->assets);
     if (!status.ok()) {

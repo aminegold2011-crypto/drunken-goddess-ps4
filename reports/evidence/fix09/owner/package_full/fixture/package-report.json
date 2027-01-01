@@ -1,0 +1,696 @@
+{
+  "app": {
+    "eboot": {
+      "bytes": 1055,
+      "magic": "4f153d1d",
+      "path": "C:\\dgps4-a1\\work\\fix09\\fake-eboot.bin",
+      "sha256": "eef45cd2f6701678c573d1d7a2b9fd7b30ed461f39e2b3015265e8d1626bc8cd"
+    },
+    "elf": null,
+    "fself": "provided-eboot",
+    "oelf": null
+  },
+  "bundle": {
+    "aux": {
+      "SHA256SUMS": {
+        "bytes": 937,
+        "sha256": "10d3d134a2cf49e4b27fe03a9eda416991726e16d38a19d008d3fb3b4a8cb8e7"
+      },
+      "bundle_lock.json": {
+        "bytes": 8130,
+        "sha256": "8850ef42dbe95417eac948e71b735aeb2ae99e928837c0a1df10c77735373cba"
+      },
+      "sha256_index.json": {
+        "bytes": 1819,
+        "sha256": "bfa802aa6a28f25d193d6234a2632e2c19611390bb35694a817b2baa1060bcef"
+      }
+    },
+    "bundle_dir": "C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\fixture-bundle",
+    "counts": {
+      "entries": 18,
+      "loose_entries": 1,
+      "loose_hashes_verified": 1,
+      "packed_entries": 17,
+      "packs": 9
+    },
+    "fixture_summary": {
+      "budget_compliant": true,
+      "build_id": "ps4-fixture-bundle-v1",
+      "complete": true,
+      "log": "fixture-bundle.log",
+      "log_sha256": "74dcbeb54df9d70ea01fa8f1d0e8b0d266f07f8cec8e09814ffbe1e563296d8e",
+      "ok": true
+    },
+    "lock": {
+      "build_id": "ps4-fixture-bundle-v1",
+      "complete": true,
+      "fragment_count": 12,
+      "sha256": "8850ef42dbe95417eac948e71b735aeb2ae99e928837c0a1df10c77735373cba"
+    },
+    "loose": [
+      {
+        "bytes": 1503,
+        "path": "video/intro.mp4",
+        "sha256": "d8b80998325f5f577d3151f570124fb9a9cbf5bb8a8728a0b081638f869090fd"
+      }
+    ],
+    "manifest": {
+      "asset_root": "/app0/assets",
+      "build_id": "ps4-fixture-bundle-v1",
+      "bytes": 8269,
+      "game_id": "drunken-goddess-reflux",
+      "generated_utc": "2026-01-01T00:00:00Z",
+      "generator": "tools/assets/build_manifest.py/1.0",
+      "path": "manifest.json",
+      "schema": "dg.asset-manifest/1",
+      "sha256": "0d811c69aea707ebce8568f771b600eef8ad0fc1ae6f1b67500663cbec3725ca"
+    },
+    "mode": "fixture",
+    "packs": [
+      {
+        "bytes": 720,
+        "id": "core",
+        "path": "packs/core.dgpack",
+        "sha256": "7fd7082a871fda233f151f75cf562cbd4940816d007add48d2df44c8cd8bf683"
+      },
+      {
+        "bytes": 1442,
+        "id": "data",
+        "path": "packs/data.dgpack",
+        "sha256": "1f6a8a240f816744c80620b0a46d85f1c1326cfedf11cb4c739ebfefde8a3692"
+      },
+      {
+        "bytes": 208,
+        "id": "fonts",
+        "path": "packs/fonts.dgpack",
+        "sha256": "32f729dc5481f1b58e3c4ba7bd14e7b915260972a4477148453cb7dcc5ddaaa3"
+      },
+      {
+        "bytes": 512,
+        "id": "ui",
+        "path": "packs/ui.dgpack",
+        "sha256": "954bdaa23c6d09a7d6c258ec0b871902d6c64c49753fe0b1a86a3e44f7734945"
+      },
+      {
+        "bytes": 6144,
+        "id": "audio_bgm",
+        "path": "packs/audio_bgm.dgpack",
+        "sha256": "38e41b83c479074830219f6b57eefb5bf4932ce95abeebd3dc540247b350ea2e"
+      },
+      {
+        "bytes": 768,
+        "id": "audio_se",
+        "path": "packs/audio_se.dgpack",
+        "sha256": "ce3a0370ef68c350786bd92564c8bac80aca2b2ba866c11af046528de637d717"
+      },
+      {
+        "bytes": 5120,
+        "id": "audio_voice",
+        "path": "packs/audio_voice.dgpack",
+        "sha256": "cee1a619a7afa3ff8c01aa0ed377f5358c9b1b4dd93cfaeb0d9e24258102d11d"
+      },
+      {
+        "bytes": 768,
+        "id": "textures",
+        "path": "packs/textures.dgpack",
+        "sha256": "55d07f942a6a36ec5241e589640b5b8b87ad83519c9e18e7ec9d06d2bcd47d11"
+      },
+      {
+        "bytes": 812,
+        "id": "misc",
+        "path": "packs/misc.dgpack",
+        "sha256": "c0519b9f977dd8b15dedba4fb6bb1fda0567a0e582a1bf6d92897dd4bd05313f"
+      }
+    ],
+    "reference": {
+      "allow_nonreference": false,
+      "expected_hashes": null,
+      "is_reference_bundle": false,
+      "reference_dir": "C:\\dgps4-a1\\repo\\analysis\\bundle",
+      "reference_verified": false
+    },
+    "totals": {
+      "budget_bytes": 2684354560,
+      "budget_compliant": true,
+      "budget_headroom": 2684336563,
+      "loose_bytes": 1503,
+      "pack_bytes": 16494,
+      "total_bytes": 17997
+    },
+    "validator": {
+      "exit_code": 0,
+      "line": "OK C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\fixture-bundle\\manifest.json: schema=dg.asset-manifest/1 packs=9 entries=18 pack_bytes=16494 validator=builtin-only root_checked=C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\fixture-bundle payloads=verified",
+      "script": "C:\\dgps4-a1\\repo\\tools\\ps4\\validate_asset_manifest.py",
+      "verify_payloads": true
+    }
+  },
+  "dry_run": false,
+  "fixture": {
+    "budget_bytes": 2684354560,
+    "budget_compliant": true,
+    "build_id": "ps4-fixture-bundle-v1",
+    "complete": true,
+    "entries": 18,
+    "fragments": [
+      {
+        "entries_in_fragment": 2,
+        "entries_included": 2,
+        "id": "x01",
+        "present": true
+      },
+      {
+        "entries_in_fragment": 3,
+        "entries_included": 3,
+        "id": "x02",
+        "present": true
+      },
+      {
+        "entries_in_fragment": 2,
+        "entries_included": 2,
+        "id": "x03",
+        "present": true
+      },
+      {
+        "entries_in_fragment": 1,
+        "entries_included": 1,
+        "id": "x04",
+        "present": true
+      },
+      {
+        "entries_in_fragment": 3,
+        "entries_included": 3,
+        "id": "x05",
+        "present": true
+      },
+      {
+        "entries_in_fragment": 1,
+        "entries_included": 1,
+        "id": "x06",
+        "present": true
+      },
+      {
+        "entries_in_fragment": 1,
+        "entries_included": 1,
+        "id": "x07",
+        "present": true
+      },
+      {
+        "entries_in_fragment": 1,
+        "entries_included": 1,
+        "id": "x08",
+        "present": true
+      },
+      {
+        "entries_in_fragment": 1,
+        "entries_included": 1,
+        "id": "x09",
+        "present": true
+      },
+      {
+        "entries_in_fragment": 1,
+        "entries_included": 1,
+        "id": "x10",
+        "present": true
+      },
+      {
+        "entries_in_fragment": 1,
+        "entries_included": 1,
+        "id": "x11",
+        "present": true
+      },
+      {
+        "entries_in_fragment": 1,
+        "entries_included": 1,
+        "id": "extra0:shader_fragment",
+        "present": true
+      }
+    ],
+    "gaps": {
+      "budget_overage_bytes": 0,
+      "complete": true,
+      "missing_fragments": [],
+      "missing_payloads": {}
+    },
+    "generated_utc": "2026-01-01T00:00:00Z",
+    "headroom_bytes": 2684336563,
+    "loose_bytes": 1503,
+    "ok": true,
+    "out": "C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\fixture-bundle",
+    "pack_bytes": 16494,
+    "packs": [
+      {
+        "bytes": 720,
+        "entries": 3,
+        "id": "core",
+        "sha256": "7fd7082a871fda233f151f75cf562cbd4940816d007add48d2df44c8cd8bf683"
+      },
+      {
+        "bytes": 1442,
+        "entries": 5,
+        "id": "data",
+        "sha256": "1f6a8a240f816744c80620b0a46d85f1c1326cfedf11cb4c739ebfefde8a3692"
+      },
+      {
+        "bytes": 208,
+        "entries": 1,
+        "id": "fonts",
+        "sha256": "32f729dc5481f1b58e3c4ba7bd14e7b915260972a4477148453cb7dcc5ddaaa3"
+      },
+      {
+        "bytes": 512,
+        "entries": 1,
+        "id": "ui",
+        "sha256": "954bdaa23c6d09a7d6c258ec0b871902d6c64c49753fe0b1a86a3e44f7734945"
+      },
+      {
+        "bytes": 6144,
+        "entries": 1,
+        "id": "audio_bgm",
+        "sha256": "38e41b83c479074830219f6b57eefb5bf4932ce95abeebd3dc540247b350ea2e"
+      },
+      {
+        "bytes": 768,
+        "entries": 1,
+        "id": "audio_se",
+        "sha256": "ce3a0370ef68c350786bd92564c8bac80aca2b2ba866c11af046528de637d717"
+      },
+      {
+        "bytes": 5120,
+        "entries": 1,
+        "id": "audio_voice",
+        "sha256": "cee1a619a7afa3ff8c01aa0ed377f5358c9b1b4dd93cfaeb0d9e24258102d11d"
+      },
+      {
+        "bytes": 768,
+        "entries": 2,
+        "id": "textures",
+        "sha256": "55d07f942a6a36ec5241e589640b5b8b87ad83519c9e18e7ec9d06d2bcd47d11"
+      },
+      {
+        "bytes": 812,
+        "entries": 2,
+        "id": "misc",
+        "sha256": "c0519b9f977dd8b15dedba4fb6bb1fda0567a0e582a1bf6d92897dd4bd05313f"
+      }
+    ],
+    "total_bytes": 17997,
+    "verification": {
+      "cpp_probe": "SKIP",
+      "determinism": null,
+      "dgpack_cli_verify": true,
+      "errors": [],
+      "manifest_validator": true
+    }
+  },
+  "generated_utc": "2026-01-01T00:00:00Z",
+  "metadata": {
+    "app_type": 1,
+    "attribute": 0,
+    "category": "gd",
+    "content_id": "IV0000-DGOD00001_00-DRUNKENGODDESS00",
+    "download_data_size": 0,
+    "system_ver": 0,
+    "title": "Drunken Goddess Reflux",
+    "title_id": "DGOD00001",
+    "version": "1.00"
+  },
+  "mode": "fixture",
+  "package": {
+    "bytes": 6619136,
+    "gp4": {
+      "bytes": 2380,
+      "path": "C:\\dgps4-a1\\work\\fix09\\pkg-fixture\\pkg.gp4",
+      "sha256": "b11e9c5656c993dcb6662916c526549af8f2f680c3721b103b9a2f9b727a6a8c"
+    },
+    "magic": "7f434e54",
+    "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "path": "C:\\dgps4-a1\\work\\fix09\\pkg-fixture\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "pkg_listentries": {
+      "entries": 14,
+      "has_icon0_png": true,
+      "has_param_sfo": true,
+      "log": "pkg-listentries.txt",
+      "log_sha256": "26aac80c267da2ac5f3f9b66c9ce54107678748e9839fd1b5b9068b0d4437227"
+    },
+    "pkg_validate": {
+      "exit_code": 0,
+      "fail_checks": 0,
+      "log": "full-package.pkg-build.txt",
+      "log_sha256": "b17c14d51f65192f86d6f9f45145c0fa9df6a53a713fd7620324b4ddb9eb2521",
+      "ok_checks": 28,
+      "ok_types": {
+        "Hash": 25,
+        "Limit": 1,
+        "Signature": 2
+      }
+    },
+    "sfo": {
+      "fields": {
+        "APP_VER": "1.00",
+        "CATEGORY": "gd",
+        "CONTENT_ID": "IV0000-DGOD00001_00-DRUNKENGODDESS00",
+        "TITLE": "Drunken Goddess Reflux",
+        "TITLE_ID": "DGOD00001",
+        "VERSION": "1.00"
+      },
+      "sha256": "f8b6ad254decbdbdddb9cf96baa23f2a96b72efa62ca31181c2f80a991a5925a"
+    },
+    "sha256": "7e7af77e11cb18914a508c01e80cf78a79c365a284547cb3c266d7e6cc77f193"
+  },
+  "schema": "dg.ps4-package-report/1",
+  "staging": {
+    "asset_file_count": 10,
+    "asset_total_bytes": 24763,
+    "assets": [
+      {
+        "bucket": "assets",
+        "bytes": 8269,
+        "kind": "manifest",
+        "method": "hardlink",
+        "path": "assets/manifest.json",
+        "sha256": "0d811c69aea707ebce8568f771b600eef8ad0fc1ae6f1b67500663cbec3725ca",
+        "source": "C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\fixture-bundle\\manifest.json"
+      },
+      {
+        "bucket": "assets",
+        "bytes": 720,
+        "kind": "pack",
+        "method": "hardlink",
+        "pack_id": "core",
+        "path": "assets/packs/core.dgpack",
+        "sha256": "7fd7082a871fda233f151f75cf562cbd4940816d007add48d2df44c8cd8bf683",
+        "source": "C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\fixture-bundle\\packs\\core.dgpack"
+      },
+      {
+        "bucket": "assets",
+        "bytes": 1442,
+        "kind": "pack",
+        "method": "hardlink",
+        "pack_id": "data",
+        "path": "assets/packs/data.dgpack",
+        "sha256": "1f6a8a240f816744c80620b0a46d85f1c1326cfedf11cb4c739ebfefde8a3692",
+        "source": "C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\fixture-bundle\\packs\\data.dgpack"
+      },
+      {
+        "bucket": "assets",
+        "bytes": 208,
+        "kind": "pack",
+        "method": "hardlink",
+        "pack_id": "fonts",
+        "path": "assets/packs/fonts.dgpack",
+        "sha256": "32f729dc5481f1b58e3c4ba7bd14e7b915260972a4477148453cb7dcc5ddaaa3",
+        "source": "C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\fixture-bundle\\packs\\fonts.dgpack"
+      },
+      {
+        "bucket": "assets",
+        "bytes": 512,
+        "kind": "pack",
+        "method": "hardlink",
+        "pack_id": "ui",
+        "path": "assets/packs/ui.dgpack",
+        "sha256": "954bdaa23c6d09a7d6c258ec0b871902d6c64c49753fe0b1a86a3e44f7734945",
+        "source": "C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\fixture-bundle\\packs\\ui.dgpack"
+      },
+      {
+        "bucket": "assets",
+        "bytes": 6144,
+        "kind": "pack",
+        "method": "hardlink",
+        "pack_id": "audio_bgm",
+        "path": "assets/packs/audio_bgm.dgpack",
+        "sha256": "38e41b83c479074830219f6b57eefb5bf4932ce95abeebd3dc540247b350ea2e",
+        "source": "C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\fixture-bundle\\packs\\audio_bgm.dgpack"
+      },
+      {
+        "bucket": "assets",
+        "bytes": 768,
+        "kind": "pack",
+        "method": "hardlink",
+        "pack_id": "audio_se",
+        "path": "assets/packs/audio_se.dgpack",
+        "sha256": "ce3a0370ef68c350786bd92564c8bac80aca2b2ba866c11af046528de637d717",
+        "source": "C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\fixture-bundle\\packs\\audio_se.dgpack"
+      },
+      {
+        "bucket": "assets",
+        "bytes": 5120,
+        "kind": "pack",
+        "method": "hardlink",
+        "pack_id": "audio_voice",
+        "path": "assets/packs/audio_voice.dgpack",
+        "sha256": "cee1a619a7afa3ff8c01aa0ed377f5358c9b1b4dd93cfaeb0d9e24258102d11d",
+        "source": "C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\fixture-bundle\\packs\\audio_voice.dgpack"
+      },
+      {
+        "bucket": "assets",
+        "bytes": 768,
+        "kind": "pack",
+        "method": "hardlink",
+        "pack_id": "textures",
+        "path": "assets/packs/textures.dgpack",
+        "sha256": "55d07f942a6a36ec5241e589640b5b8b87ad83519c9e18e7ec9d06d2bcd47d11",
+        "source": "C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\fixture-bundle\\packs\\textures.dgpack"
+      },
+      {
+        "bucket": "assets",
+        "bytes": 812,
+        "kind": "pack",
+        "method": "hardlink",
+        "pack_id": "misc",
+        "path": "assets/packs/misc.dgpack",
+        "sha256": "c0519b9f977dd8b15dedba4fb6bb1fda0567a0e582a1bf6d92897dd4bd05313f",
+        "source": "C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\fixture-bundle\\packs\\misc.dgpack"
+      }
+    ],
+    "assets_video_duplicate_count": 0,
+    "file_count": 17,
+    "files": [
+      {
+        "bytes": 1055,
+        "kind": "app",
+        "path": "eboot.bin",
+        "sha256": "eef45cd2f6701678c573d1d7a2b9fd7b30ed461f39e2b3015265e8d1626bc8cd",
+        "source": "C:\\dgps4-a1\\work\\fix09\\fake-eboot.bin"
+      },
+      {
+        "bytes": 102864,
+        "kind": "toolchain-sample",
+        "path": "sce_sys/about/right.sprx",
+        "sha256": "e3416f9c6152276b494982baf7b65ebcd8052274ffc42f95a776318022842b64",
+        "source": "C:\\dgps4-cache\\tools\\openorbis\\root\\OpenOrbis\\PS4Toolchain\\samples\\hello_world\\sce_sys\\about\\right.sprx"
+      },
+      {
+        "bytes": 52800,
+        "kind": "toolchain-sample",
+        "path": "sce_module/libc.prx",
+        "sha256": "39ad53672bb0b14895f8465eb1619478ab935f5afe5dbf69c15f02cfc0a75ce6",
+        "source": "C:\\dgps4-cache\\tools\\openorbis\\root\\OpenOrbis\\PS4Toolchain\\samples\\hello_world\\sce_module\\libc.prx"
+      },
+      {
+        "bytes": 52816,
+        "kind": "toolchain-sample",
+        "path": "sce_module/libSceFios2.prx",
+        "sha256": "3f8236c5996cf8e9917b8d27706d9743f6603d89de3b9859eacbb9f466b19c01",
+        "source": "C:\\dgps4-cache\\tools\\openorbis\\root\\OpenOrbis\\PS4Toolchain\\samples\\hello_world\\sce_module\\libSceFios2.prx"
+      },
+      {
+        "bytes": 38221,
+        "header_entry": true,
+        "kind": "icon",
+        "path": "sce_sys/icon0.png",
+        "sha256": "594aa72c10f0a0106599011788f4f1a1225f3d3b290fde442e93e2d860a1510e",
+        "source": "make_ps4_icon.py"
+      },
+      {
+        "bucket": "assets",
+        "bytes": 8269,
+        "kind": "manifest",
+        "method": "hardlink",
+        "path": "assets/manifest.json",
+        "sha256": "0d811c69aea707ebce8568f771b600eef8ad0fc1ae6f1b67500663cbec3725ca",
+        "source": "C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\fixture-bundle\\manifest.json"
+      },
+      {
+        "bucket": "assets",
+        "bytes": 720,
+        "kind": "pack",
+        "method": "hardlink",
+        "pack_id": "core",
+        "path": "assets/packs/core.dgpack",
+        "sha256": "7fd7082a871fda233f151f75cf562cbd4940816d007add48d2df44c8cd8bf683",
+        "source": "C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\fixture-bundle\\packs\\core.dgpack"
+      },
+      {
+        "bucket": "assets",
+        "bytes": 1442,
+        "kind": "pack",
+        "method": "hardlink",
+        "pack_id": "data",
+        "path": "assets/packs/data.dgpack",
+        "sha256": "1f6a8a240f816744c80620b0a46d85f1c1326cfedf11cb4c739ebfefde8a3692",
+        "source": "C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\fixture-bundle\\packs\\data.dgpack"
+      },
+      {
+        "bucket": "assets",
+        "bytes": 208,
+        "kind": "pack",
+        "method": "hardlink",
+        "pack_id": "fonts",
+        "path": "assets/packs/fonts.dgpack",
+        "sha256": "32f729dc5481f1b58e3c4ba7bd14e7b915260972a4477148453cb7dcc5ddaaa3",
+        "source": "C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\fixture-bundle\\packs\\fonts.dgpack"
+      },
+      {
+        "bucket": "assets",
+        "bytes": 512,
+        "kind": "pack",
+        "method": "hardlink",
+        "pack_id": "ui",
+        "path": "assets/packs/ui.dgpack",
+        "sha256": "954bdaa23c6d09a7d6c258ec0b871902d6c64c49753fe0b1a86a3e44f7734945",
+        "source": "C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\fixture-bundle\\packs\\ui.dgpack"
+      },
+      {
+        "bucket": "assets",
+        "bytes": 6144,
+        "kind": "pack",
+        "method": "hardlink",
+        "pack_id": "audio_bgm",
+        "path": "assets/packs/audio_bgm.dgpack",
+        "sha256": "38e41b83c479074830219f6b57eefb5bf4932ce95abeebd3dc540247b350ea2e",
+        "source": "C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\fixture-bundle\\packs\\audio_bgm.dgpack"
+      },
+      {
+        "bucket": "assets",
+        "bytes": 768,
+        "kind": "pack",
+        "method": "hardlink",
+        "pack_id": "audio_se",
+        "path": "assets/packs/audio_se.dgpack",
+        "sha256": "ce3a0370ef68c350786bd92564c8bac80aca2b2ba866c11af046528de637d717",
+        "source": "C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\fixture-bundle\\packs\\audio_se.dgpack"
+      },
+      {
+        "bucket": "assets",
+        "bytes": 5120,
+        "kind": "pack",
+        "method": "hardlink",
+        "pack_id": "audio_voice",
+        "path": "assets/packs/audio_voice.dgpack",
+        "sha256": "cee1a619a7afa3ff8c01aa0ed377f5358c9b1b4dd93cfaeb0d9e24258102d11d",
+        "source": "C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\fixture-bundle\\packs\\audio_voice.dgpack"
+      },
+      {
+        "bucket": "assets",
+        "bytes": 768,
+        "kind": "pack",
+        "method": "hardlink",
+        "pack_id": "textures",
+        "path": "assets/packs/textures.dgpack",
+        "sha256": "55d07f942a6a36ec5241e589640b5b8b87ad83519c9e18e7ec9d06d2bcd47d11",
+        "source": "C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\fixture-bundle\\packs\\textures.dgpack"
+      },
+      {
+        "bucket": "assets",
+        "bytes": 812,
+        "kind": "pack",
+        "method": "hardlink",
+        "pack_id": "misc",
+        "path": "assets/packs/misc.dgpack",
+        "sha256": "c0519b9f977dd8b15dedba4fb6bb1fda0567a0e582a1bf6d92897dd4bd05313f",
+        "source": "C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\fixture-bundle\\packs\\misc.dgpack"
+      },
+      {
+        "bucket": "movies",
+        "bytes": 1503,
+        "kind": "loose",
+        "method": "hardlink",
+        "path": "movies/intro.mp4",
+        "sha256": "d8b80998325f5f577d3151f570124fb9a9cbf5bb8a8728a0b081638f869090fd",
+        "source": "C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\fixture-bundle\\video\\intro.mp4"
+      },
+      {
+        "bytes": 504,
+        "header_entry": true,
+        "kind": "generated-sfo",
+        "path": "sce_sys/param.sfo",
+        "sha256": "f8b6ad254decbdbdddb9cf96baa23f2a96b72efa62ca31181c2f80a991a5925a"
+      }
+    ],
+    "methods": {
+      "copy": 0,
+      "hardlink": 11
+    },
+    "movie_file_count": 1,
+    "movie_layout": "single-/app0/movies",
+    "movie_total_bytes": 1503,
+    "movies": [
+      {
+        "bucket": "movies",
+        "bytes": 1503,
+        "kind": "loose",
+        "method": "hardlink",
+        "path": "movies/intro.mp4",
+        "sha256": "d8b80998325f5f577d3151f570124fb9a9cbf5bb8a8728a0b081638f869090fd",
+        "source": "C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\fixture-bundle\\video\\intro.mp4"
+      }
+    ],
+    "planned": true,
+    "prepared_movies_manifest": null,
+    "records_total": 11,
+    "staging_dir": "C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\stage",
+    "total_bytes": 274526
+  },
+  "status": "ok",
+  "toolchain": {
+    "platform_bindir": "C:\\dgps4-cache\\tools\\openorbis\\root\\OpenOrbis\\PS4Toolchain\\bin\\windows",
+    "root": "C:\\dgps4-cache\\tools\\openorbis\\root\\OpenOrbis\\PS4Toolchain"
+  },
+  "validation": {
+    "budget": {
+      "budget_bytes": 2684354560,
+      "compliant": true,
+      "headroom_bytes": 2684336563,
+      "total_bytes": 17997
+    },
+    "bundle_manifest": {
+      "exit_code": 0,
+      "line": "OK C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\fixture-bundle\\manifest.json: schema=dg.asset-manifest/1 packs=9 entries=18 pack_bytes=16494 validator=builtin-only root_checked=C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\fixture-bundle payloads=verified",
+      "script": "C:\\dgps4-a1\\repo\\tools\\ps4\\validate_asset_manifest.py",
+      "verify_payloads": true
+    },
+    "pkg_extract": {
+      "checked_files": 15,
+      "exit_code": 0,
+      "extract_dir": "C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\extract",
+      "extract_removed": false,
+      "log": "pkg-extract.log",
+      "log_sha256": "8badbf841aa9d2af661b7a137e0d0e9a20a583d4f06ec0b2cc299640dfb6e575",
+      "matched_files": 15,
+      "mismatches": [],
+      "movies_files_checked": 1,
+      "movies_files_matched": 1,
+      "root": "uroot"
+    },
+    "pkg_listentries": {
+      "entries": 14,
+      "has_icon0_png": true,
+      "has_param_sfo": true,
+      "log": "pkg-listentries.txt",
+      "log_sha256": "26aac80c267da2ac5f3f9b66c9ce54107678748e9839fd1b5b9068b0d4437227"
+    },
+    "pkg_validate": {
+      "exit_code": 0,
+      "fail_checks": 0,
+      "log": "full-package.pkg-build.txt",
+      "log_sha256": "b17c14d51f65192f86d6f9f45145c0fa9df6a53a713fd7620324b4ddb9eb2521",
+      "ok_checks": 28,
+      "ok_types": {
+        "Hash": 25,
+        "Limit": 1,
+        "Signature": 2
+      }
+    },
+    "reference_verified": false
+  }
+}
