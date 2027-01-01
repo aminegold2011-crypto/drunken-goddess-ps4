@@ -60,18 +60,29 @@ class AacDecoder {
 
   // Decodes one raw AAC access unit into interleaved S16 PCM.
   // `pcmOut` holds up to `maxFramesPerChannel * channels` int16 samples.
+  // `maxFramesPerChannel` must be at least one decoder frame (1024 for
+  // AAC-LC); smaller buffers are rejected before any bytes are consumed so
+  // the access unit is never dropped. A split/truncated access unit is
+  // buffered and reported with needMoreInput=true; passing the remaining
+  // bytes in the next call completes and decodes the assembled access unit.
   AacDecodeStatus decodeAccessUnit(const uint8_t* data, uint32_t size,
                                    int16_t* pcmOut,
                                    uint32_t maxFramesPerChannel);
 
-  // Flushes decoder delay at end of stream: repeatedly emits remaining PCM
-  // frames with the concealment flag until the decoder reports no more data
-  // or `maxCalls` frames have been emitted. Each emitted call is appended to
-  // `pcmOut` as interleaved S16; `framesWritten` is updated.
+  // End-of-stream drain. Raw AAC-LC has no delayed tail beyond the frames
+  // already emitted by decodeAccessUnit (the 1024-frame priming delay is at
+  // the head and reported as outputDelay). FDK's AACDEC_FLUSH keeps returning
+  // AAC_DEC_OK with 1024 all-zero concealment frames indefinitely, so flush()
+  // writes nothing, sets *framesWritten = 0 and returns true. It returns false
+  // only when the decoder is not open or the output buffer arguments are
+  // invalid.
   bool flush(int16_t* pcmOut, uint32_t maxFramesPerChannel,
              uint32_t maxCalls, uint32_t* framesWritten,
              std::string* error = nullptr);
 
+  // Stream parameters. Populated from the AudioSpecificConfig at open() (and
+  // refreshed from FDK's CStreamInfo after decoding), so sampleRate/channels
+  // are valid before the first decodeAccessUnit() call.
   AacDecoderInfo info() const noexcept;
 
  private:

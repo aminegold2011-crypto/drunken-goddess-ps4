@@ -1,131 +1,113 @@
-// Production MovieAudioPcmSource backed by the in-tree Mp4Demuxer + AAC-LC
-// decoder wrapper (task fix05, agent-43 helper).
+// MP4 movie audio PCM source for PS4 movie playback (task fix05).
 //
-// A movie's AAC audio track is presented on the movie timeline:
-//   * t = 0 is the first presented audio frame: the decoder priming delay
-//     (AacDecoderInfo::outputDelay, 1024 frames on the shipping originals)
-//     plus any positive audio edit-list media_time (1024 frames on the
-//     prepared uniform720 pack) are trimmed at the head;
-//   * the stream is clipped or zero-padded at the tail to the track
-//     presentation duration round(audio().durationSeconds * sampleRate);
-//   * seekTo() reopens the decoder and starts two access units early so the
-//     FDK-AAC filterbank/MDCT overlap state reproduces the continuous decode
-//     bit-exactly from the requested frame (verified in
-//     tests/video/mp4_movie_audio_source_tests.cpp);
-//   * unsupported tracks (no audio track, non AAC-LC, non 48 kHz stereo,
-//     empty AudioSpecificConfig, decoder not compiled, decode errors) fail
-//     closed with a diagnostic instead of emitting fabricated PCM.
+// Adapts an opened Mp4Demuxer + the in-tree FDK-AAC wrapper (AacDecoder) to
+// the MovieAudioPcmSource interface consumed by MovieAudioGrainFeeder
+// (movie_audio_output.h). The source owns the emitted stream layout:
 //
-// Threading: one audio thread calls readPcm(); repositioning (open/close/
-// seekTo) happens on the control thread. MovieAudioGrainFeeder serializes all
-// of them with its own lock, so direct callers must do the same.
+//   * Head trim: decoded samples [0, outputDelay + editMediaTime) are the
+//     AAC-LC decoder priming plus the track edit-list media_time. Originals
+//     carry editMediaTime=0 (trim 1024); the prepared uniform720 pack carries
+//     editMediaTime=1024 (trim 2048). This matches decodeTrack() in
+//     tests/video/aac_decode_tests.cpp (the AAC PCM golden oracle).
+//   * Presentation length: llround(audio().durationSeconds * sampleRate)
+//     frames (tkhd/elst presentation length). Decoder output beyond that
+//     length (encoder padding) is clipped; a shorter decoded tail is zero
+//     padded (no FDK flush loop: AACDEC_FLUSH returns zero frames forever).
+//   * seekTo(t): repositions to presentation frame round(t * sampleRate) by
+//     reopening the decoder and pre-rolling up to 8 access units earlier so
+//     MDCT overlap / synthesis filterbank state matches continuous decoding,
+//     then discarding raw samples before the target frame.
+//
+// Threading: like the other MovieAudioPcmSource implementations, readPcm() and
+// atEnd() are called on the audio callback thread while seekTo() is issued by
+// the game thread; MovieAudioGrainFeeder serializes both under its grain lock.
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 #include <string>
 #include <vector>
 
 #include "aac_decoder.h"
-#include "mp4_demuxer.h"
 #include "movie_audio_output.h"
+#include "mp4_demuxer.h"
 
 namespace dg::video {
 
-struct Mp4MovieAudioSourceInfo {
-  bool open = false;
-  uint32_t sampleRate = 0;
-  uint32_t channels = 0;
-  uint32_t frameSize = 0;       // PCM frames per AAC access unit (1024 AAC-LC)
-  uint32_t outputDelay = 0;     // decoder priming delay at stream start
-  uint64_t editMediaTime = 0;   // positive audio edit-list media_time (ticks)
-  uint64_t headTrimFrames = 0;  // outputDelay + editMediaTime removed at head
-  double durationSeconds = 0.0; // demuxer presentation duration
-  uint64_t presentedFrames = 0; // timeline length round(duration * sampleRate)
-  uint32_t accessUnits = 0;     // audio sample count in the MP4
+struct Mp4MovieAudioSourceStats {
+  uint64_t seeks = 0;
+  uint64_t decodedAccessUnits = 0;
+  uint64_t decodedRawFrames = 0;   // decoder output before trim (this epoch)
+  uint64_t decodeErrors = 0;
 };
 
 class Mp4MovieAudioPcmSource final : public MovieAudioPcmSource {
  public:
-  // FDK-AAC emits at most 2048 PCM frames per access unit (AAC-LC: 1024).
-  static constexpr uint32_t kMaxFramesPerAccessUnit = 2048;
-  // Fresh FDK decoders need two access units before their output matches the
-  // continuous decode bit-exactly (measured against the shipping originals:
-  // output block i >= 2 of a restart at AU k equals continuous block k + i).
-  static constexpr uint32_t kSeekPrerollAccessUnits = 2;
-
   Mp4MovieAudioPcmSource();
   ~Mp4MovieAudioPcmSource() override;
 
   Mp4MovieAudioPcmSource(const Mp4MovieAudioPcmSource&) = delete;
   Mp4MovieAudioPcmSource& operator=(const Mp4MovieAudioPcmSource&) = delete;
 
-  // Opens an MP4 file, requires a decodable AAC-LC 48 kHz stereo audio track
-  // and positions the stream at t = 0. On failure the source is closed and
-  // *error explains why.
-  bool open(const std::string& path, std::string* error = nullptr);
-  void close() noexcept;
+  // Opens the demuxer's AAC-LC track and the decoder. Fails closed when the
+  // demuxer has no audio track, the AudioSpecificConfig is missing/not
+  // AAC-LC, the decoder is not compiled in, or the track is not 48 kHz
+  // stereo (the PS4 AudioOut device format; no resampling is done here).
+  // The demuxer must stay alive and open while the source is used.
+  bool open(const Mp4Demuxer& demux, std::string* error = nullptr);
+  void close();
   bool isOpen() const noexcept { return open_; }
 
+  // Presentation facts. Valid after open().
+  uint32_t sampleRate() const noexcept { return sampleRate_; }
+  uint32_t channels() const noexcept { return channels_; }
+  uint32_t frameSize() const noexcept { return frameSize_; }       // 1024
+  uint32_t outputDelay() const noexcept { return outputDelay_; }   // 1024
+  uint64_t headTrimFrames() const noexcept { return headTrim_; }
+  uint64_t totalPresentationFrames() const noexcept { return targetFrames_; }
+  uint32_t accessUnitCount() const noexcept { return audioSampleCount_; }
+  const AacDecoderInfo& decoderInfo() const noexcept { return decoderInfo_; }
+  const Mp4MovieAudioSourceStats& stats() const noexcept { return stats_; }
+  const std::string& lastError() const noexcept { return error_; }
+
   // MovieAudioPcmSource.
-  bool seekTo(double mediaSeconds, std::string* error = nullptr) override;
+  bool seekTo(double mediaSeconds, std::string* error) override;
   size_t readPcm(int16_t* dstStereo, size_t maxFrames) override;
   bool atEnd() const override;
 
-  const Mp4MovieAudioSourceInfo& info() const noexcept { return info_; }
-  const std::string& path() const noexcept { return path_; }
-  const std::string& lastError() const noexcept { return lastError_; }
-  bool failed() const noexcept { return failed_; }
-
-  // Diagnostics (cumulative since open()).
-  uint64_t framesDelivered() const noexcept { return framesDelivered_; }
-  uint64_t timelinePositionFrames() const noexcept {
-    return nextTimelineFrame_;
-  }
-  uint64_t accessUnitsDecoded() const noexcept {
-    return accessUnitsDecoded_;
-  }
-  uint64_t decodeErrors() const noexcept { return decodeErrors_; }
-  uint64_t seeks() const noexcept { return seekCount_; }
-  uint64_t tailZeroFrames() const noexcept { return tailZeroFrames_; }
-
  private:
-  bool fail(const std::string& message, std::string* error);
-  bool openDecoderLocked(std::string* error);
-  bool beginAtTimelineFrameLocked(uint64_t timelineFrame,
-                                  std::string* error);
-  bool decodeNextAccessUnitLocked();
-  void clearPendingLocked() noexcept;
-  size_t pendingFramesLocked() const noexcept;
+  bool decodeNextAccessUnit();
+  void beginAtPresentationFrame(uint64_t presentationFrame);
+  void drainQueue(int16_t* dstStereo, size_t maxFrames, size_t* written);
 
-  Mp4Demuxer demux_;
+  const Mp4Demuxer* demux_ = nullptr;
   AacDecoder decoder_;
-  std::string path_;
-  std::vector<uint8_t> audioSpecificConfig_;
-  Mp4MovieAudioSourceInfo info_;
-
-  std::vector<int16_t> decodeScratch_;
-  std::vector<int16_t> pending_;
-  size_t pendingOffsetFrames_ = 0;
-
-  uint32_t frameSize_ = 0;
-  uint64_t headTrimFrames_ = 0;
-  uint64_t totalFrames_ = 0;
-  uint64_t nextTimelineFrame_ = 0;
-  uint32_t accessUnitCount_ = 0;
-  uint32_t nextAccessUnit_ = 0;
-  uint64_t skipRawFrames_ = 0;
-  uint64_t rawEmittedFrames_ = 0;
-
+  AacDecoderInfo decoderInfo_{};
   bool open_ = false;
-  bool failed_ = false;
-  std::string lastError_;
 
-  uint64_t framesDelivered_ = 0;
-  uint64_t accessUnitsDecoded_ = 0;
-  uint64_t decodeErrors_ = 0;
-  uint64_t seekCount_ = 0;
-  uint64_t tailZeroFrames_ = 0;
+  std::vector<uint8_t> audioSpecificConfig_;
+  uint32_t audioSampleCount_ = 0;
+  uint32_t sampleRate_ = 0;
+  uint32_t channels_ = 0;
+  uint32_t frameSize_ = 0;
+  uint32_t outputDelay_ = 0;
+  uint64_t headTrim_ = 0;
+  uint64_t targetFrames_ = 0;  // 0 = container reports no duration
+
+  // Stream cursor for the current epoch.
+  uint32_t nextAu_ = 0;
+  uint64_t rawPos_ = 0;        // absolute raw frame index of next AU output
+  uint64_t wantStartRaw_ = 0;  // absolute raw index of presentation frame 0
+  uint64_t endRaw_ = 0;        // absolute raw index where presentation ends
+  bool hasEndRaw_ = false;
+  bool finished_ = false;
+  bool failed_ = false;
+
+  std::vector<int16_t> auPcm_;
+  std::vector<int16_t> queue_;
+  size_t queuePos_ = 0;
+  std::string error_;
+  Mp4MovieAudioSourceStats stats_;
+  uint64_t epochRawFrames_ = 0;
 };
 
 }  // namespace dg::video

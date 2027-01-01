@@ -164,6 +164,10 @@ def main() -> int:
                         help="Clang target triple for --variant orbis")
     args = parser.parse_args()
 
+    # Reproducible archives: FDK's version.cpp embeds __DATE__/__TIME__; pin
+    # SOURCE_DATE_EPOCH (caller override honored) so hosts hash equal.
+    os.environ.setdefault("SOURCE_DATE_EPOCH", "0")
+
     src = args.src.resolve()
     out_dir = args.out_dir.resolve()
     sources = discover_sources(src)
