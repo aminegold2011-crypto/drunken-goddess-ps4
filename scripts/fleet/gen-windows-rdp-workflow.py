@@ -104,29 +104,15 @@ jobs:
           if ($LASTEXITCODE -ne 0) {{ throw "Fleet script validation failed under Windows PowerShell 5.1" }}
           python --version
 
-      - name: Restore saved OpenCode/REA cache
-        id: tools-cache
-        uses: actions/cache/restore@v4
-        continue-on-error: true
-        with:
-          path: 'C:\npm\prefix'
-          key: windows-rdp-tools-v1
-
       - name: Install OpenCode CLI and REA
         shell: pwsh
         run: pwsh -NoProfile -File project/scripts/windows-rdp/setup-opencode.ps1
 
-      - name: Save OpenCode/REA cache
-        if: success() && steps.tools-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
-        continue-on-error: true
-        with:
-          path: 'C:\npm\prefix'
-          key: windows-rdp-tools-v1
-
       - name: Configure REA for OpenCode
         shell: pwsh
-        run: pwsh -NoProfile -File project/scripts/windows-rdp/configure-rea.ps1
+        run: |
+          & pwsh -NoProfile -File project/scripts/windows-rdp/configure-rea.ps1
+          if ($LASTEXITCODE -ne 0) {{ throw "configure-rea.ps1 failed ($LASTEXITCODE)" }}
 
       - name: Create RDP user and resolve profile paths
         shell: pwsh
@@ -161,9 +147,16 @@ jobs:
       - name: Install agent kit into per-agent workspace
         shell: pwsh
         run: |
+          $agentNum = "$env:DG_AGENT_NUMBER".Trim()
+          $extraArgs = @()
+          if ($agentNum -eq "20") {{
+            $extraArgs += @("-SkillsOnly")
+            Write-Host "agent-20 minimal provisioning: REA MCP + repo skills (no workspace kit, repo, board, task, progress or restore)"
+          }}
           $workDir = $env:DG_WORK_DIR
           Write-Host "Per-agent workspace: $workDir"
-          pwsh -NoProfile -File project/scripts/windows-rdp/install-agent-kit.ps1 -KitDir "$env:GITHUB_WORKSPACE\project\agent-kit" -RdpUser "$env:DG_RDP_USER" -WorkDir "$workDir"
+          & pwsh -NoProfile -File project/scripts/windows-rdp/install-agent-kit.ps1 -KitDir "$env:GITHUB_WORKSPACE\project\agent-kit" -RdpUser "$env:DG_RDP_USER" -WorkDir "$workDir" @extraArgs
+          if ($LASTEXITCODE -ne 0) {{ throw "install-agent-kit.ps1 failed ($LASTEXITCODE)" }}
 
       - name: Baseline and restore agent checkpoint
         shell: pwsh
@@ -173,6 +166,10 @@ jobs:
           DG_RUN_ID: ${{{{ github.run_id }}}}
           DG_RUN_NUMBER: ${{{{ github.run_number }}}}
         run: |
+          if ("$env:DG_AGENT_NUMBER".Trim() -eq "20") {{
+            Write-Host "agent-20 minimal provisioning: skipping checkpoint baseline/restore (no workspace/task/progress/session restore; REA MCP + repo skills)"
+            exit 0
+          }}
           $agent = "agent-$env:DG_AGENT_NUMBER"
           $work = $env:DG_WORK_DIR
           New-Item -ItemType Directory -Force -Path "C:\ProgramData\opencode\checkpoint", (Split-Path -Parent $env:DG_OPENCODE_DB), $env:DG_DOWNLOADS_DIR | Out-Null
@@ -183,22 +180,30 @@ jobs:
           & $py project/agent-kit/checkpoint.py restore --work $work --agent $agent
           $restoreRc = $LASTEXITCODE
           if ($restoreRc -eq 3) {{
-            Write-Warning "All saved checkpoints for $agent failed integrity verification; workspace was left untouched, starting fresh (no partial restore)."
+            Write-Warning "Checkpoint restore failed/unavailable for $agent (integrity, rate-limit or API error); workspace was left untouched, starting fresh (no partial restore)."
+            $global:LASTEXITCODE = 0
           }} elseif ($restoreRc -ne 0) {{
             throw "checkpoint restore failed ($restoreRc)"
           }}
-          $db = $env:DG_OPENCODE_DB
-          if (Test-Path -LiteralPath $db) {{
-            try {{ & icacls.exe $db /grant ("{{0}}:(M)" -f $env:DG_RDP_USER) /Q | Out-Null }} catch {{}}
-            $len = (Get-Item -LiteralPath $db).Length
-            Write-Host "Keeping restored OpenCode session DB for $agent ($len bytes, workspace=$work)"
-          }} else {{
-            Write-Host "No restored OpenCode DB for $agent; a fresh session will be created (workspace=$work)"
-          }}
+          # Strict restore allowlist: only durable agent files are restored
+          # (workspace repo/work, task progress/current-task, AGENTS.md/GLOBAL_AGENTS.md
+          # and agent-kit helpers). OpenCode runtime/session/auth/cache, the local
+          # share-folder copy, diagnostics and Downloads are never restored; the
+          # profile share folder is re-provisioned fresh from repo agent-kit/files.
+          # Previous-session seasons (plural, history preserved) are archived
+          # externally to repo seasons/agent-<N>/history/<season-id>.md + .json with
+          # history/index.json + latest.md (branch agent-<N>/session-log) and fetched
+          # by the watchdog into .agent/session-log/latest.md + history/ (not injected);
+          # list/read any season with session_archive.py list|read.
+          Write-Host "OpenCode runtime left fresh; profile share folder re-provisioned from repo agent-kit/files; restored allowlisted agent files (repo/work + task progress + AGENTS/kit); fresh session will be created for $agent (workspace=$work)"
 
-      - name: Refresh fleet helpers after checkpoint restore
+      - name: Refresh fleet helpers and shared skills after checkpoint restore
         shell: pwsh
         run: |
+          if ("$env:DG_AGENT_NUMBER".Trim() -eq "20") {{
+            Write-Host "agent-20 minimal provisioning: skipping fleet helper/workspace refresh (REA MCP + repo skills; no workspace restore)"
+            exit 0
+          }}
           $work = $env:DG_WORK_DIR
           $kit = Join-Path $env:GITHUB_WORKSPACE "project\agent-kit"
           foreach ($rel in @("bin","skills")) {{
@@ -208,12 +213,22 @@ jobs:
             if (Test-Path -LiteralPath $dst) {{ Remove-Item -LiteralPath $dst -Recurse -Force }}
             Copy-Item -LiteralPath $src -Destination $dst -Recurse -Force
           }}
-          foreach ($f in @("AGENTS.md","checkpoint.py")) {{
+          foreach ($f in @("AGENTS.md","GLOBAL_AGENTS.md","checkpoint.py")) {{
             $src = Join-Path $kit $f
             if (Test-Path -LiteralPath $src) {{ Copy-Item -LiteralPath $src -Destination (Join-Path $work $f) -Force }}
           }}
+          # The repo share snapshot (agent-kit\files, synced from the coordinator
+          # phone) stays in repo\agent-kit\files and is copied fresh into the RDP
+          # profile share folder by setup below. Only the old workspace files\
+          # mirror is removed; never delete the repo checkout's agent-kit\files.
+          $workspaceShare = Join-Path $work "files"
+          if (Test-Path -LiteralPath $workspaceShare) {{ Remove-Item -LiteralPath $workspaceShare -Recurse -Force -ErrorAction SilentlyContinue }}
+          # Allowlisted restore keeps repo/work + .agent progress; kit helpers/skills/AGENTS
+          # are refreshed from this repository; the share snapshot is provisioned fresh
+          # from repo agent-kit\files into %USERPROFILE%\.local\share\opencode\files
+          # (real local copy; never restored across replacement RDPs).
           # Container repo .git/config carries no token; ps4-git.py uses an env credential helper.
-          Write-Host "Refreshed fleet helpers into $work"
+          Write-Host "Refreshed fleet helpers + shared skills into $work (allowlisted agent files preserved; share folder provisioned from repo agent-kit/files)"
 
       - name: Install board-driven watchdog and start OpenCode service
         shell: pwsh
@@ -222,16 +237,22 @@ jobs:
           PROJECT_TOKEN: ${{{{ secrets.PROJECT_TOKEN }}}}
           DG_PROJECT_REPO: aminegold2011-crypto/drunken-goddess-ps4
           RDP_PASSWORD: ${{{{ inputs.password || secrets.RDP_PASSWORD }}}}
+          RUNNER_OS_REQUEST: ${{{{ inputs.runner_os }}}}
         run: |
           $n = [int]$env:DG_AGENT_NUMBER
           $workDir = $env:DG_WORK_DIR
-          powershell.exe -NoProfile -ExecutionPolicy Bypass -File project/scripts/windows-rdp/setup-agent-automation.ps1 `
+          $extraArgs = @()
+          if ($n -eq 20) {{
+            $extraArgs += @("-SimpleTask", "test")
+            Write-Host "agent-20 simple watchdog task: prompt='test' (REA MCP + repo skills; no restore)"
+          }}
+          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File project/scripts/windows-rdp/setup-agent-automation.ps1 `
             -WatchdogFile "$env:GITHUB_WORKSPACE\project\scripts\windows-rdp\quota-recovery.ps1" `
             -CheckpointFile "$env:GITHUB_WORKSPACE\project\agent-kit\checkpoint.py" `
             -RdpUser "$env:DG_RDP_USER" -RdpPassword "$env:RDP_PASSWORD" `
             -AgentNumber $n -Repo "${{{{ github.repository }}}}" `
             -ProjectRepo "aminegold2011-crypto/drunken-goddess-ps4" `
-            -WorkDir $workDir
+            -WorkDir $workDir -ShareSourceDir "$env:GITHUB_WORKSPACE\project\agent-kit\files" @extraArgs
           if ($LASTEXITCODE -ne 0) {{ throw "setup-agent-automation.ps1 failed ($LASTEXITCODE)" }}
 
       - name: Enable RDP/SSH and join Tailscale as agent-N
