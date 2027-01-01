@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-22",
   "branch": "agent-22/session-log",
-  "latest": "20270101T003606Z-sesd3182",
-  "updated_at": "2027-01-01T00:36:07Z",
+  "latest": "20270101T012941Z-sesd3148",
+  "updated_at": "2027-01-01T01:29:42Z",
   "seasons": [
     {
       "id": "20261231T134019Z-sesd33ab",
@@ -32,6 +32,20 @@
       "json": "history/20270101T003606Z-sesd3182.json",
       "md_bytes": 1438725,
       "json_bytes": 1541840
+    },
+    {
+      "id": "20270101T012941Z-sesd3148",
+      "archived_at": "2027-01-01T01:29:41Z",
+      "session_id": "ses_d3148b045ffeJLiWO6MNfA4FxB",
+      "title": "p93 PKG crash verification",
+      "reason": "task_complete:p93",
+      "run_id": "53063376415",
+      "session_updated": "2027-01-01T01:28:49Z",
+      "message_count": 212,
+      "md": "history/20270101T012941Z-sesd3148.md",
+      "json": "history/20270101T012941Z-sesd3148.json",
+      "md_bytes": 1011894,
+      "json_bytes": 1085140
     }
   ]
 }
