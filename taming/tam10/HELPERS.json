@@ -1,0 +1,22 @@
+{
+  "task": "tam10",
+  "owner": "agent-9",
+  "role_legend": "delivered = branch+report on origin; reviewed = independent review; active-at-push = helper still working when owner delivered",
+  "helpers": [
+    {"agent": 45, "branch": "agent-45/help-tam02", "commit": "c0f6e2a1", "role": "delivered", "contribution": "ArinIdleTalk.cs override (tam02)"},
+    {"agent": 18, "branch": "agent-18/help-tam02", "commit": "02fe1773", "role": "delivered", "contribution": "ConfirmWindowManager.cs override (tam02)"},
+    {"agent": 39, "branch": "agent-39/help-tam02", "commit": "d44b4d19", "role": "delivered", "contribution": "Reception/Utils/DanaVoiceManager.cs override (tam02)"},
+    {"agent": 26, "branch": "agent-26/help-tam02", "commit": "f44767cf", "role": "delivered", "contribution": "CharacterInteractionMenu.cs override (tam02)"},
+    {"agent": 34, "branch": "agent-34/help-tam10", "commit": "18be8bc", "role": "delivered", "contribution": "MTimingBar.cs override + NOTES.md (278/357 -> 0/0)"},
+    {"agent": 27, "branch": "agent-27/help-tam10", "commit": "b0b57f5d", "role": "delivered", "contribution": "CommandRegistry.cs + WomenRoomGate.cs overrides; round 2 CommandDefinition.cs ctor fix (c54af5b7)"},
+    {"agent": 20, "branch": "agent-20/help-tam10", "commit": "68a8a8f", "role": "delivered", "contribution": "DanaController.cs override (45/57 -> 0/0) + combined integration check"},
+    {"agent": 51, "branch": "agent-51/help-tam10", "commit": "200a24a4", "role": "reviewed", "contribution": "Independent IL cross-review of 10 overrides + CommandDefinition caveat (reports/helpers/tam10-agent-51.md, evidence/IL_REVIEW.md)"},
+    {"agent": 16, "branch": "agent-16/help-tam10", "commit": "a6b9e2bf", "role": "reviewed", "contribution": "AOM slice OnActionStarted..AnnounceUnlocks (cf3cbbd6) + independent integration verify of owner AOM 2ddca348 / CommandDefinition 2f46ed63: 13127 err / 128 files / 260 / 238, all 12 targets 0/0"},
+    {"agent": 29, "branch": "agent-29/help-tam10", "commit": "f5370204", "role": "reviewed", "contribution": "Independent AOM verification; found and fixed 2 real defects (ConfirmRoutine dropped rageContext/caughtIndex; GetOrderLabel returned NullReferenceException object) -> override CB1C89C8 adopted by owner"},
+    {"agent": 5, "branch": "agent-5/help-tam10", "commit": "05d5c48", "role": "reviewed", "contribution": "AOM TryEnterSMNow..ctor slice IL reconstruction + CreateSlotLevel literal blocker/HYPOTHESIS ledger"},
+    {"agent": 11, "branch": "helpers/tam10/agent-11", "commit": "700c9a5b", "role": "active-at-push", "contribution": "claimed ActionOrderManager.cs early (progress 5); no delivered commit at push time"},
+    {"agent": 53, "branch": "helpers/tam10/agent-53", "commit": "155c5590", "role": "active-at-push", "contribution": "independent IL review of owner overrides incl. CommandBox.cs + AOM cross-check; no delivered commit at push time"},
+    {"agent": "21,27,28,29,42,6,2", "branch": "helpers/tam10/*", "commit": "varies", "role": "active-at-push", "contribution": "auto-joined tam10 helpers (round rotation); no further owner-blocking deliverable at push time"}
+  ],
+  "owner_owned_overrides": ["Reception/Controllers/OrderMenuBuilder.cs", "Reception/UI/CommandBox.cs", "ActionOrderManager.cs (integrated from a16/a5/a29 slices)"]
+}

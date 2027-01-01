@@ -1,0 +1,44 @@
+# tam10 before compile errors for LockerMiniGame/WomenRoomGate.cs (raw combined tree)
+# source row: errors=42 markers=77
+LockerMiniGame/WomenRoomGate.cs(1136,26): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+LockerMiniGame/WomenRoomGate.cs(1139,32): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+LockerMiniGame/WomenRoomGate.cs(1142,34): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+LockerMiniGame/WomenRoomGate.cs(1146,22): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+LockerMiniGame/WomenRoomGate.cs(1150,6): error CS0023: Operator '++' cannot be applied to operand of type 'object'
+LockerMiniGame/WomenRoomGate.cs(1284,46): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+LockerMiniGame/WomenRoomGate.cs(1285,44): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+LockerMiniGame/WomenRoomGate.cs(1306,10): error CS0023: Operator '++' cannot be applied to operand of type 'object'
+LockerMiniGame/WomenRoomGate.cs(133,18): error CS0030: Cannot convert type 'int' to 'UnityEngine.Component'
+LockerMiniGame/WomenRoomGate.cs(136,31): error CS0019: Operator '-' cannot be applied to operands of type 'Component' and 'int'
+LockerMiniGame/WomenRoomGate.cs(143,11): error CS0030: Cannot convert type 'UnityEngine.Component' to 'nint'
+LockerMiniGame/WomenRoomGate.cs(178,20): error CS0030: Cannot convert type 'int' to 'UnityEngine.Component'
+LockerMiniGame/WomenRoomGate.cs(181,31): error CS0030: Cannot convert type 'int' to 'UnityEngine.Component'
+LockerMiniGame/WomenRoomGate.cs(188,14): error CS0030: Cannot convert type 'UnityEngine.Transform' to 'nint'
+LockerMiniGame/WomenRoomGate.cs(190,15): error CS0030: Cannot convert type 'UnityEngine.Transform' to 'nint'
+LockerMiniGame/WomenRoomGate.cs(194,30): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+LockerMiniGame/WomenRoomGate.cs(195,38): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+LockerMiniGame/WomenRoomGate.cs(199,32): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+LockerMiniGame/WomenRoomGate.cs(207,37): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+LockerMiniGame/WomenRoomGate.cs(215,38): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+LockerMiniGame/WomenRoomGate.cs(217,30): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+LockerMiniGame/WomenRoomGate.cs(288,34): error CS0019: Operator '+' cannot be applied to operands of type 'Transform' and 'int'
+LockerMiniGame/WomenRoomGate.cs(305,31): error CS0019: Operator '+' cannot be applied to operands of type 'Component' and 'int'
+LockerMiniGame/WomenRoomGate.cs(420,18): error CS0030: Cannot convert type 'System.IndexOutOfRangeException' to 'int'
+LockerMiniGame/WomenRoomGate.cs(442,18): error CS0030: Cannot convert type 'System.Collections.Generic.List<object>.Enumerator*' to 'UnityEngine.Component'
+LockerMiniGame/WomenRoomGate.cs(467,29): error CS0019: Operator '+' cannot be applied to operands of type 'WomenRoomGate._003CBargeIn_003Ed__18' and 'int'
+LockerMiniGame/WomenRoomGate.cs(475,14): error CS0030: Cannot convert type 'UnityEngine.Transform' to 'nint'
+LockerMiniGame/WomenRoomGate.cs(475,83): error CS0019: Operator '+' cannot be applied to operands of type 'Transform' and 'int'
+LockerMiniGame/WomenRoomGate.cs(477,12): error CS0030: Cannot convert type 'UnityEngine.Transform' to 'nint'
+LockerMiniGame/WomenRoomGate.cs(485,67): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+LockerMiniGame/WomenRoomGate.cs(654,33): error CS0030: Cannot convert type 'int' to 'string'
+LockerMiniGame/WomenRoomGate.cs(671,33): error CS0030: Cannot convert type 'int' to 'string'
+LockerMiniGame/WomenRoomGate.cs(708,18): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+LockerMiniGame/WomenRoomGate.cs(727,10): error CS0030: Cannot convert type 'int' to 'UnityEngine.Object'
+LockerMiniGame/WomenRoomGate.cs(730,33): error CS0030: Cannot convert type 'int' to 'string'
+LockerMiniGame/WomenRoomGate.cs(740,40): error CS0030: Cannot convert type 'int' to 'string'
+LockerMiniGame/WomenRoomGate.cs(740,9): error CS0030: Cannot convert type 'nint' to 'PlayerManager'
+LockerMiniGame/WomenRoomGate.cs(744,12): error CS0030: Cannot convert type 'int' to 'UnityEngine.Object'
+LockerMiniGame/WomenRoomGate.cs(752,33): error CS0030: Cannot convert type 'int' to 'PlayerManager'
+LockerMiniGame/WomenRoomGate.cs(786,9): error CS0030: Cannot convert type 'int' to 'UnityEngine.Object'
+LockerMiniGame/WomenRoomGate.cs(808,10): error CS0030: Cannot convert type 'int' to 'DialogueManager'
+LockerMiniGame/WomenRoomGate.cs(934,18): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'

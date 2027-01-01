@@ -1,0 +1,47 @@
+# tam10 before compile errors for Reception/Controllers/DanaController.cs (raw combined tree)
+# source row: errors=45 markers=57
+Reception/Controllers/DanaController.cs(1034,29): error CS0030: Cannot convert type 'string' to 'Reception.Data.ExpressionTokens'
+Reception/Controllers/DanaController.cs(1040,17): error CS0030: Cannot convert type 'string' to 'Reception.Data.ExpressionTokens'
+Reception/Controllers/DanaController.cs(1066,17): error CS0030: Cannot convert type 'string' to 'Reception.Data.ExpressionTokens'
+Reception/Controllers/DanaController.cs(1093,75): error CS0030: Cannot convert type 'object*' to 'Reception.Data.GameState'
+Reception/Controllers/DanaController.cs(1094,8): error CS0019: Operator '!=' cannot be applied to operands of type 'ExpressionTokens' and 'ExpressionTokens'
+Reception/Controllers/DanaController.cs(1098,17): error CS0030: Cannot convert type 'object*' to 'Reception.Data.ExpressionTokens'
+Reception/Controllers/DanaController.cs(1168,21): error CS1061: 'List<string>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+Reception/Controllers/DanaController.cs(1168,29): error CS0030: Cannot convert type 'string' to 'nint'
+Reception/Controllers/DanaController.cs(1203,18): error CS0030: Cannot convert type 'object*' to 'Reception.Data.ExpressionTokens'
+Reception/Controllers/DanaController.cs(1271,45): error CS0030: Cannot convert type 'object*' to 'UnityEngine.Vector3'
+Reception/Controllers/DanaController.cs(1341,46): error CS0030: Cannot convert type 'System.Collections.Generic.List<object>.Enumerator*' to 'System.Collections.Generic.List<object>.Enumerator'
+Reception/Controllers/DanaController.cs(1442,19): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+Reception/Controllers/DanaController.cs(1444,30): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+Reception/Controllers/DanaController.cs(1445,16): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+Reception/Controllers/DanaController.cs(1445,29): error CS0030: Cannot convert type 'float*' to 'UnityEngine.Color'
+Reception/Controllers/DanaController.cs(1447,5): error CS0023: Operator '++' cannot be applied to operand of type 'object'
+Reception/Controllers/DanaController.cs(1475,21): error CS1061: 'List<string>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+Reception/Controllers/DanaController.cs(1475,29): error CS0030: Cannot convert type 'string' to 'nint'
+Reception/Controllers/DanaController.cs(1510,18): error CS0030: Cannot convert type 'object*' to 'Reception.Data.ExpressionTokens'
+Reception/Controllers/DanaController.cs(1570,45): error CS0030: Cannot convert type 'object*' to 'UnityEngine.Vector3'
+Reception/Controllers/DanaController.cs(222,37): error CS0030: Cannot convert type 'object*' to 'Reception.Data.ExpressionTokens'
+Reception/Controllers/DanaController.cs(243,78): error CS0030: Cannot convert type 'object*' to 'Reception.Data.GameState'
+Reception/Controllers/DanaController.cs(244,11): error CS0019: Operator '!=' cannot be applied to operands of type 'ExpressionTokens' and 'ExpressionTokens'
+Reception/Controllers/DanaController.cs(248,38): error CS0030: Cannot convert type 'object*' to 'Reception.Data.ExpressionTokens'
+Reception/Controllers/DanaController.cs(255,18): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+Reception/Controllers/DanaController.cs(316,20): error CS1061: 'List<string>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+Reception/Controllers/DanaController.cs(317,23): error CS1061: 'List<string>' does not contain a definition for '_version' and no accessible extension method '_version' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+Reception/Controllers/DanaController.cs(318,9): error CS1061: 'List<string>' does not contain a definition for '_version' and no accessible extension method '_version' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+Reception/Controllers/DanaController.cs(319,9): error CS1061: 'List<string>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+Reception/Controllers/DanaController.cs(320,13): error CS1061: 'List<string>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+Reception/Controllers/DanaController.cs(322,22): error CS1061: 'List<string>' does not contain a definition for '_items' and no accessible extension method '_items' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+Reception/Controllers/DanaController.cs(322,38): error CS1061: 'List<string>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+Reception/Controllers/DanaController.cs(340,26): error CS1061: 'List<object>' does not contain a definition for '_version' and no accessible extension method '_version' accepting a first argument of type 'List<object>' could be found (are you missing a using directive or an assembly reference?)
+Reception/Controllers/DanaController.cs(341,11): error CS1061: 'List<object>' does not contain a definition for '_version' and no accessible extension method '_version' accepting a first argument of type 'List<object>' could be found (are you missing a using directive or an assembly reference?)
+Reception/Controllers/DanaController.cs(342,28): error CS1061: 'List<object>' does not contain a definition for '_items' and no accessible extension method '_items' accepting a first argument of type 'List<object>' could be found (are you missing a using directive or an assembly reference?)
+Reception/Controllers/DanaController.cs(343,15): error CS1061: 'List<object>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<object>' could be found (are you missing a using directive or an assembly reference?)
+Reception/Controllers/DanaController.cs(345,12): error CS1061: 'List<object>' does not contain a definition for 'AddWithResize' and no accessible extension method 'AddWithResize' accepting a first argument of type 'List<object>' could be found (are you missing a using directive or an assembly reference?)
+Reception/Controllers/DanaController.cs(350,24): error CS1061: 'List<object>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<object>' could be found (are you missing a using directive or an assembly reference?)
+Reception/Controllers/DanaController.cs(351,12): error CS1061: 'List<object>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<object>' could be found (are you missing a using directive or an assembly reference?)
+Reception/Controllers/DanaController.cs(661,30): error CS0030: Cannot convert type 'int' to 'string'
+Reception/Controllers/DanaController.cs(662,6): error CS0023: Operator '++' cannot be applied to operand of type 'object'
+Reception/Controllers/DanaController.cs(699,47): error CS0030: Cannot convert type 'System.Collections.Generic.HashSet<object>.Enumerator*' to 'System.Collections.Generic.HashSet<object>'
+Reception/Controllers/DanaController.cs(711,49): error CS0030: Cannot convert type 'System.Collections.Generic.HashSet<object>.Enumerator*' to 'System.Collections.Generic.HashSet<object>.Enumerator'
+Reception/Controllers/DanaController.cs(858,19): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+Reception/Controllers/DanaController.cs(96,20): error CS0030: Cannot convert type 'System.IndexOutOfRangeException' to 'int'

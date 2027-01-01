@@ -1,0 +1,543 @@
+{
+  "task": "tam10",
+  "owner": "agent-9",
+  "branch": "agent-9/tam10",
+  "method": "Roslyn csc via tools/compile_real.py (388 sources, 167 refs, -langversion:latest -unsafe+)",
+  "baseline": {
+    "label": "raw combined Cpp2IL tree (388 .cs, no tam10 overrides)",
+    "errors": 13968,
+    "files_with_errors": 139,
+    "files_zero_error": 249,
+    "files_zero_error_zero_markers": 226,
+    "markers_total": 27540
+  },
+  "after": {
+    "label": "raw combined tree + 12 tam10 overrides",
+    "errors": 13127,
+    "files_with_errors": 128,
+    "files_zero_error": 260,
+    "files_zero_error_zero_markers": 238,
+    "markers_total": 26122
+  },
+  "totals": {
+    "error_delta": 841,
+    "marker_delta": 1418,
+    "target_errors_before": 841,
+    "target_errors_after": 0,
+    "target_markers_before": 1418,
+    "target_markers_after": 0,
+    "error_conservation_ok": true,
+    "marker_conservation_ok": true
+  },
+  "regression_check": {
+    "other_files_compared": 376,
+    "other_file_error_or_marker_diffs": [],
+    "passed": true
+  },
+  "targets": [
+    {
+      "file": "ArinIdleTalk.cs",
+      "provenance": "helper agent-45 tam02 override; IL cross-reviewed by agent-51",
+      "override": {
+        "sha256": "58f436108b1da5d4ab1e30f1b39412bd12eda573236ac84bec997d57a7f2fdac",
+        "bytes": 2571,
+        "lines": 125
+      },
+      "before": {
+        "errors": 5,
+        "markers": 34
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      },
+      "delta": {
+        "errors": 5,
+        "markers": 34
+      },
+      "source_marker_scan": {
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "_size": 0
+        },
+        "markers_total": 0,
+        "placeholder_tokens": {
+          "TODO": 0,
+          "FIXME": 0,
+          "NotImplemented": 0,
+          "placeholder": 0,
+          "NotSupported": 0
+        },
+        "hypothesis_comments": 0
+      },
+      "per_file_logs": {
+        "before": "evidence/per_file_logs/ArinIdleTalk.cs.before.txt",
+        "after": "evidence/per_file_logs/ArinIdleTalk.cs.after.txt"
+      }
+    },
+    {
+      "file": "ConfirmWindowManager.cs",
+      "provenance": "helper agent-18 tam02 override; IL cross-reviewed by agent-51",
+      "override": {
+        "sha256": "f39924794b3639a92ba62af6bfced442954537ca3b2929320bfd5886e27c8cb2",
+        "bytes": 4872,
+        "lines": 181
+      },
+      "before": {
+        "errors": 8,
+        "markers": 6
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      },
+      "delta": {
+        "errors": 8,
+        "markers": 6
+      },
+      "source_marker_scan": {
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "_size": 0
+        },
+        "markers_total": 0,
+        "placeholder_tokens": {
+          "TODO": 0,
+          "FIXME": 0,
+          "NotImplemented": 0,
+          "placeholder": 0,
+          "NotSupported": 0
+        },
+        "hypothesis_comments": 1
+      },
+      "per_file_logs": {
+        "before": "evidence/per_file_logs/ConfirmWindowManager.cs.before.txt",
+        "after": "evidence/per_file_logs/ConfirmWindowManager.cs.after.txt"
+      }
+    },
+    {
+      "file": "Reception/Utils/DanaVoiceManager.cs",
+      "provenance": "helper agent-39 tam02 override; IL cross-reviewed by agent-51",
+      "override": {
+        "sha256": "a3140ac96d505f613d1789839a0dc323e6eaca216add9b2970c33e979fd5bf9e",
+        "bytes": 3767,
+        "lines": 178
+      },
+      "before": {
+        "errors": 9,
+        "markers": 23
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      },
+      "delta": {
+        "errors": 9,
+        "markers": 23
+      },
+      "source_marker_scan": {
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "_size": 0
+        },
+        "markers_total": 0,
+        "placeholder_tokens": {
+          "TODO": 0,
+          "FIXME": 0,
+          "NotImplemented": 0,
+          "placeholder": 0,
+          "NotSupported": 0
+        },
+        "hypothesis_comments": 0
+      },
+      "per_file_logs": {
+        "before": "evidence/per_file_logs/Reception__Utils__DanaVoiceManager.cs.before.txt",
+        "after": "evidence/per_file_logs/Reception__Utils__DanaVoiceManager.cs.after.txt"
+      }
+    },
+    {
+      "file": "CharacterInteractionMenu.cs",
+      "provenance": "helper agent-26 tam02 override; IL cross-reviewed by agent-51",
+      "override": {
+        "sha256": "6a96e335a4f6dddcbfc27d97a6cb430e80b43659c7d77787ece5d490aefe4923",
+        "bytes": 12098,
+        "lines": 511
+      },
+      "before": {
+        "errors": 71,
+        "markers": 103
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      },
+      "delta": {
+        "errors": 71,
+        "markers": 103
+      },
+      "source_marker_scan": {
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "_size": 0
+        },
+        "markers_total": 0,
+        "placeholder_tokens": {
+          "TODO": 0,
+          "FIXME": 0,
+          "NotImplemented": 0,
+          "placeholder": 0,
+          "NotSupported": 0
+        },
+        "hypothesis_comments": 0
+      },
+      "per_file_logs": {
+        "before": "evidence/per_file_logs/CharacterInteractionMenu.cs.before.txt",
+        "after": "evidence/per_file_logs/CharacterInteractionMenu.cs.after.txt"
+      }
+    },
+    {
+      "file": "MTimingBar.cs",
+      "provenance": "helper agent-34 (agent-34/help-tam10 @18be8bc); IL cross-reviewed by agent-51",
+      "override": {
+        "sha256": "f4e205db0a1f5a1dabe0d801766e426c074850f8e212a2976a45b342aad4a271",
+        "bytes": 11032,
+        "lines": 400
+      },
+      "before": {
+        "errors": 278,
+        "markers": 357
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      },
+      "delta": {
+        "errors": 278,
+        "markers": 357
+      },
+      "source_marker_scan": {
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "_size": 0
+        },
+        "markers_total": 0,
+        "placeholder_tokens": {
+          "TODO": 0,
+          "FIXME": 0,
+          "NotImplemented": 0,
+          "placeholder": 0,
+          "NotSupported": 1
+        },
+        "hypothesis_comments": 0
+      },
+      "per_file_logs": {
+        "before": "evidence/per_file_logs/MTimingBar.cs.before.txt",
+        "after": "evidence/per_file_logs/MTimingBar.cs.after.txt"
+      }
+    },
+    {
+      "file": "Reception/Controllers/CommandRegistry.cs",
+      "provenance": "helper agent-27 (agent-27/help-tam10 @b0b57f5d); IL cross-reviewed by agent-51",
+      "override": {
+        "sha256": "804f4aa56414c269a08e8ed3c49cf68ae3e679cf522c82672d7fbec0e2e99361",
+        "bytes": 10365,
+        "lines": 219
+      },
+      "before": {
+        "errors": 46,
+        "markers": 186
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      },
+      "delta": {
+        "errors": 46,
+        "markers": 186
+      },
+      "source_marker_scan": {
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "_size": 0
+        },
+        "markers_total": 0,
+        "placeholder_tokens": {
+          "TODO": 0,
+          "FIXME": 0,
+          "NotImplemented": 0,
+          "placeholder": 0,
+          "NotSupported": 0
+        },
+        "hypothesis_comments": 1
+      },
+      "per_file_logs": {
+        "before": "evidence/per_file_logs/Reception__Controllers__CommandRegistry.cs.before.txt",
+        "after": "evidence/per_file_logs/Reception__Controllers__CommandRegistry.cs.after.txt"
+      }
+    },
+    {
+      "file": "LockerMiniGame/WomenRoomGate.cs",
+      "provenance": "helper agent-27 (agent-27/help-tam10 @b0b57f5d); IL cross-reviewed by agent-51",
+      "override": {
+        "sha256": "e0b5a44b69623fb4553d487f70a0e04dff8d01b30568b0e3875b8e07e521f679",
+        "bytes": 16878,
+        "lines": 634
+      },
+      "before": {
+        "errors": 42,
+        "markers": 77
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      },
+      "delta": {
+        "errors": 42,
+        "markers": 77
+      },
+      "source_marker_scan": {
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "_size": 0
+        },
+        "markers_total": 0,
+        "placeholder_tokens": {
+          "TODO": 0,
+          "FIXME": 0,
+          "NotImplemented": 0,
+          "placeholder": 0,
+          "NotSupported": 3
+        },
+        "hypothesis_comments": 3
+      },
+      "per_file_logs": {
+        "before": "evidence/per_file_logs/LockerMiniGame__WomenRoomGate.cs.before.txt",
+        "after": "evidence/per_file_logs/LockerMiniGame__WomenRoomGate.cs.after.txt"
+      }
+    },
+    {
+      "file": "Reception/Controllers/DanaController.cs",
+      "provenance": "helper agent-20 (agent-20/help-tam10 @68a8a8f); compile-verified",
+      "override": {
+        "sha256": "81e47c5b500000e7e3b0cf9817e3b39da8980b4e4e4ea319cf89a0b776c1a23f",
+        "bytes": 25651,
+        "lines": 1114
+      },
+      "before": {
+        "errors": 45,
+        "markers": 57
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      },
+      "delta": {
+        "errors": 45,
+        "markers": 57
+      },
+      "source_marker_scan": {
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "_size": 0
+        },
+        "markers_total": 0,
+        "placeholder_tokens": {
+          "TODO": 0,
+          "FIXME": 0,
+          "NotImplemented": 0,
+          "placeholder": 0,
+          "NotSupported": 2
+        },
+        "hypothesis_comments": 0
+      },
+      "per_file_logs": {
+        "before": "evidence/per_file_logs/Reception__Controllers__DanaController.cs.before.txt",
+        "after": "evidence/per_file_logs/Reception__Controllers__DanaController.cs.after.txt"
+      }
+    },
+    {
+      "file": "Reception/Controllers/OrderMenuBuilder.cs",
+      "provenance": "owner agent-9; PARTIAL: 3 IL-lost switch methods + 3 state-dependent entries omitted; reviewed by agent-51 (IL_REVIEW.md)",
+      "override": {
+        "sha256": "2572bfc866ad56f0326a6520574fb329eda11cbcba84e4a8ab994788d2ca4aa9",
+        "bytes": 9524,
+        "lines": 317
+      },
+      "before": {
+        "errors": 3,
+        "markers": 29
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      },
+      "delta": {
+        "errors": 3,
+        "markers": 29
+      },
+      "source_marker_scan": {
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "_size": 0
+        },
+        "markers_total": 0,
+        "placeholder_tokens": {
+          "TODO": 0,
+          "FIXME": 0,
+          "NotImplemented": 0,
+          "placeholder": 0,
+          "NotSupported": 0
+        },
+        "hypothesis_comments": 0
+      },
+      "per_file_logs": {
+        "before": "evidence/per_file_logs/Reception__Controllers__OrderMenuBuilder.cs.before.txt",
+        "after": "evidence/per_file_logs/Reception__Controllers__OrderMenuBuilder.cs.after.txt"
+      }
+    },
+    {
+      "file": "Reception/UI/CommandBox.cs",
+      "provenance": "owner agent-9 reconstruction from recovered IL; compile-verified",
+      "override": {
+        "sha256": "f62e95c3726d8e257cc635ff4f42fd7a236fa59986b92a4f521e51e31631d98c",
+        "bytes": 19701,
+        "lines": 791
+      },
+      "before": {
+        "errors": 70,
+        "markers": 144
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      },
+      "delta": {
+        "errors": 70,
+        "markers": 144
+      },
+      "source_marker_scan": {
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "_size": 0
+        },
+        "markers_total": 0,
+        "placeholder_tokens": {
+          "TODO": 0,
+          "FIXME": 0,
+          "NotImplemented": 0,
+          "placeholder": 0,
+          "NotSupported": 1
+        },
+        "hypothesis_comments": 0
+      },
+      "per_file_logs": {
+        "before": "evidence/per_file_logs/Reception__UI__CommandBox.cs.before.txt",
+        "after": "evidence/per_file_logs/Reception__UI__CommandBox.cs.after.txt"
+      }
+    },
+    {
+      "file": "Reception/Data/CommandDefinition.cs",
+      "provenance": "helper agent-27 round 2 (c54af5b7) ctor stores costSeconds/reaction/isLewd; adopted on agent-51 recommendation",
+      "override": {
+        "sha256": "c54af5b70d3e6ed01f9bfc78f792dd80a909a56126e49bd49e477f126072ef40",
+        "bytes": 796,
+        "lines": 43
+      },
+      "before": {
+        "errors": 0,
+        "markers": 2
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      },
+      "delta": {
+        "errors": 0,
+        "markers": 2
+      },
+      "source_marker_scan": {
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "_size": 0
+        },
+        "markers_total": 0,
+        "placeholder_tokens": {
+          "TODO": 0,
+          "FIXME": 0,
+          "NotImplemented": 0,
+          "placeholder": 0,
+          "NotSupported": 0
+        },
+        "hypothesis_comments": 0
+      },
+      "per_file_logs": {
+        "before": "evidence/per_file_logs/Reception__Data__CommandDefinition.cs.before.txt",
+        "after": "evidence/per_file_logs/Reception__Data__CommandDefinition.cs.after.txt"
+      }
+    },
+    {
+      "file": "ActionOrderManager.cs",
+      "provenance": "owner agent-9 candidate 2DDCA348 + helper agent-29 fixes (agent-29/help-tam10 @f5370204, override CB1C89C8); verified by agent-16 @a6b9e2bf and agent-29",
+      "override": {
+        "sha256": "cb1c89c8a806ff032c9d5894ab3dc5176a73e60a26a1826a14badef36e68b927",
+        "bytes": 53313,
+        "lines": 2078
+      },
+      "before": {
+        "errors": 264,
+        "markers": 400
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      },
+      "delta": {
+        "errors": 264,
+        "markers": 400
+      },
+      "source_marker_scan": {
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "_size": 0
+        },
+        "markers_total": 0,
+        "placeholder_tokens": {
+          "TODO": 0,
+          "FIXME": 0,
+          "NotImplemented": 0,
+          "placeholder": 0,
+          "NotSupported": 6
+        },
+        "hypothesis_comments": 14
+      },
+      "per_file_logs": {
+        "before": "evidence/per_file_logs/ActionOrderManager.cs.before.txt",
+        "after": "evidence/per_file_logs/ActionOrderManager.cs.after.txt"
+      }
+    }
+  ]
+}

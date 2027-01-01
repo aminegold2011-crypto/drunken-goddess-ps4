@@ -1,0 +1,10 @@
+# tam10 before compile errors for ConfirmWindowManager.cs (raw combined tree)
+# source row: errors=8 markers=6
+ConfirmWindowManager.cs(100,47): error CS0149: Method name expected
+ConfirmWindowManager.cs(106,16): error CS1061: 'UnityAction' does not contain a definition for '_002Ector' and no accessible extension method '_002Ector' accepting a first argument of type 'UnityAction' could be found (are you missing a using directive or an assembly reference?)
+ConfirmWindowManager.cs(106,38): error CS0103: The name '__ldftn' does not exist in the current context
+ConfirmWindowManager.cs(143,5): error CS0030: Cannot convert type 'int' to 'FadeInOut'
+ConfirmWindowManager.cs(40,11): error CS1061: 'Button' does not contain a definition for 'm_OnClick' and no accessible extension method 'm_OnClick' accepting a first argument of type 'Button' could be found (are you missing a using directive or an assembly reference?)
+ConfirmWindowManager.cs(45,12): error CS1061: 'Button' does not contain a definition for 'm_OnClick' and no accessible extension method 'm_OnClick' accepting a first argument of type 'Button' could be found (are you missing a using directive or an assembly reference?)
+ConfirmWindowManager.cs(50,11): error CS1061: 'Button' does not contain a definition for 'm_OnClick' and no accessible extension method 'm_OnClick' accepting a first argument of type 'Button' could be found (are you missing a using directive or an assembly reference?)
+ConfirmWindowManager.cs(52,11): error CS1061: 'Button' does not contain a definition for 'm_OnClick' and no accessible extension method 'm_OnClick' accepting a first argument of type 'Button' could be found (are you missing a using directive or an assembly reference?)

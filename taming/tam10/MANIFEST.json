@@ -1,0 +1,404 @@
+{
+  "task": "tam10",
+  "owner": "agent-9",
+  "branch": "agent-9/tam10",
+  "compile_command": "python C:\\taming\\tools\\compile_real.py --src <tree> --log <log> --json <json> [--refs C:\\taming\\unityrefs\\refs2 --real-unsafe C:\\taming\\System.Runtime.CompilerServices.Unsafe.dll]",
+  "toolchain": {
+    "sources": 388,
+    "refs": 167,
+    "csc": "C:\\Program Files\\dotnet\\sdk\\9.0.321\\Roslyn\\bincore\\csc.dll",
+    "unsafe_dll_sha256": "b8a7092b51965f522349ab3415f42020380165ffd7e898aa4cecfd22de24680f"
+  },
+  "totals": {
+    "error_delta": 841,
+    "marker_delta": 1418,
+    "target_errors_before": 841,
+    "target_errors_after": 0,
+    "target_markers_before": 1418,
+    "target_markers_after": 0,
+    "error_conservation_ok": true,
+    "marker_conservation_ok": true
+  },
+  "summary": {
+    "before": {
+      "label": "raw combined Cpp2IL tree (388 .cs, no tam10 overrides)",
+      "errors": 13968,
+      "files_with_errors": 139,
+      "files_zero_error": 249,
+      "files_zero_error_zero_markers": 226,
+      "markers_total": 27540
+    },
+    "after": {
+      "label": "raw combined tree + 12 tam10 overrides",
+      "errors": 13127,
+      "files_with_errors": 128,
+      "files_zero_error": 260,
+      "files_zero_error_zero_markers": 238,
+      "markers_total": 26122
+    },
+    "regression_check": {
+      "other_files_compared": 376,
+      "other_file_error_or_marker_diffs": [],
+      "passed": true
+    }
+  },
+  "overrides": [
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/ArinIdleTalk.cs",
+      "source_path": "ArinIdleTalk.cs",
+      "sha256": "58f436108b1da5d4ab1e30f1b39412bd12eda573236ac84bec997d57a7f2fdac",
+      "bytes": 2571,
+      "lines": 125,
+      "before": {
+        "errors": 5,
+        "markers": 34
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      },
+      "provenance": "helper agent-45 tam02 override; IL cross-reviewed by agent-51"
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/ConfirmWindowManager.cs",
+      "source_path": "ConfirmWindowManager.cs",
+      "sha256": "f39924794b3639a92ba62af6bfced442954537ca3b2929320bfd5886e27c8cb2",
+      "bytes": 4872,
+      "lines": 181,
+      "before": {
+        "errors": 8,
+        "markers": 6
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      },
+      "provenance": "helper agent-18 tam02 override; IL cross-reviewed by agent-51"
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/DanaVoiceManager.cs",
+      "source_path": "Reception/Utils/DanaVoiceManager.cs",
+      "sha256": "a3140ac96d505f613d1789839a0dc323e6eaca216add9b2970c33e979fd5bf9e",
+      "bytes": 3767,
+      "lines": 178,
+      "before": {
+        "errors": 9,
+        "markers": 23
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      },
+      "provenance": "helper agent-39 tam02 override; IL cross-reviewed by agent-51"
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/CharacterInteractionMenu.cs",
+      "source_path": "CharacterInteractionMenu.cs",
+      "sha256": "6a96e335a4f6dddcbfc27d97a6cb430e80b43659c7d77787ece5d490aefe4923",
+      "bytes": 12098,
+      "lines": 511,
+      "before": {
+        "errors": 71,
+        "markers": 103
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      },
+      "provenance": "helper agent-26 tam02 override; IL cross-reviewed by agent-51"
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/MTimingBar.cs",
+      "source_path": "MTimingBar.cs",
+      "sha256": "f4e205db0a1f5a1dabe0d801766e426c074850f8e212a2976a45b342aad4a271",
+      "bytes": 11032,
+      "lines": 400,
+      "before": {
+        "errors": 278,
+        "markers": 357
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      },
+      "provenance": "helper agent-34 (agent-34/help-tam10 @18be8bc); IL cross-reviewed by agent-51"
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandRegistry.cs",
+      "source_path": "Reception/Controllers/CommandRegistry.cs",
+      "sha256": "804f4aa56414c269a08e8ed3c49cf68ae3e679cf522c82672d7fbec0e2e99361",
+      "bytes": 10365,
+      "lines": 219,
+      "before": {
+        "errors": 46,
+        "markers": 186
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      },
+      "provenance": "helper agent-27 (agent-27/help-tam10 @b0b57f5d); IL cross-reviewed by agent-51"
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/WomenRoomGate.cs",
+      "source_path": "LockerMiniGame/WomenRoomGate.cs",
+      "sha256": "e0b5a44b69623fb4553d487f70a0e04dff8d01b30568b0e3875b8e07e521f679",
+      "bytes": 16878,
+      "lines": 634,
+      "before": {
+        "errors": 42,
+        "markers": 77
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      },
+      "provenance": "helper agent-27 (agent-27/help-tam10 @b0b57f5d); IL cross-reviewed by agent-51"
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/DanaController.cs",
+      "source_path": "Reception/Controllers/DanaController.cs",
+      "sha256": "81e47c5b500000e7e3b0cf9817e3b39da8980b4e4e4ea319cf89a0b776c1a23f",
+      "bytes": 25651,
+      "lines": 1114,
+      "before": {
+        "errors": 45,
+        "markers": 57
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      },
+      "provenance": "helper agent-20 (agent-20/help-tam10 @68a8a8f); compile-verified"
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/OrderMenuBuilder.cs",
+      "source_path": "Reception/Controllers/OrderMenuBuilder.cs",
+      "sha256": "2572bfc866ad56f0326a6520574fb329eda11cbcba84e4a8ab994788d2ca4aa9",
+      "bytes": 9524,
+      "lines": 317,
+      "before": {
+        "errors": 3,
+        "markers": 29
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      },
+      "provenance": "owner agent-9; PARTIAL: 3 IL-lost switch methods + 3 state-dependent entries omitted; reviewed by agent-51 (IL_REVIEW.md)"
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/CommandBox.cs",
+      "source_path": "Reception/UI/CommandBox.cs",
+      "sha256": "f62e95c3726d8e257cc635ff4f42fd7a236fa59986b92a4f521e51e31631d98c",
+      "bytes": 19701,
+      "lines": 791,
+      "before": {
+        "errors": 70,
+        "markers": 144
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      },
+      "provenance": "owner agent-9 reconstruction from recovered IL; compile-verified"
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Data/CommandDefinition.cs",
+      "source_path": "Reception/Data/CommandDefinition.cs",
+      "sha256": "c54af5b70d3e6ed01f9bfc78f792dd80a909a56126e49bd49e477f126072ef40",
+      "bytes": 796,
+      "lines": 43,
+      "before": {
+        "errors": 0,
+        "markers": 2
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      },
+      "provenance": "helper agent-27 round 2 (c54af5b7) ctor stores costSeconds/reaction/isLewd; adopted on agent-51 recommendation"
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/ActionOrderManager.cs",
+      "source_path": "ActionOrderManager.cs",
+      "sha256": "cb1c89c8a806ff032c9d5894ab3dc5176a73e60a26a1826a14badef36e68b927",
+      "bytes": 53313,
+      "lines": 2078,
+      "before": {
+        "errors": 264,
+        "markers": 400
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      },
+      "provenance": "owner agent-9 candidate 2DDCA348 + helper agent-29 fixes (agent-29/help-tam10 @f5370204, override CB1C89C8); verified by agent-16 @a6b9e2bf and agent-29"
+    }
+  ],
+  "evidence_files": [
+    {
+      "path": "evidence/compile_after.json",
+      "bytes": 18983,
+      "sha256": "02bc611b545f0f3cbfa8dff45d8010b11fad14a6a1f106230e95ca0782d36470"
+    },
+    {
+      "path": "evidence/compile_before.json",
+      "bytes": 19447,
+      "sha256": "1ba914e88562aef58257b3836b19be927ab3531fec211902fc4b0f759710f2c0"
+    },
+    {
+      "path": "evidence/compile_excerpt.txt",
+      "bytes": 2622,
+      "sha256": "68a474d3bc0cfa55b4f9be0b2fac42ca47fefc158dac5e1936d948b1af13c09a"
+    },
+    {
+      "path": "evidence/per_file_logs/ActionOrderManager.cs.after.txt",
+      "bytes": 107,
+      "sha256": "cb30aad0a3e270baf2df782cbc79d59ac497f9111422daaa4d29a467f2515e0e"
+    },
+    {
+      "path": "evidence/per_file_logs/ActionOrderManager.cs.before.txt",
+      "bytes": 45591,
+      "sha256": "636ea1e40b8cff81f6068712a144483ee7ac2a4a72e37e3de4bb45b9785b8a2c"
+    },
+    {
+      "path": "evidence/per_file_logs/ArinIdleTalk.cs.after.txt",
+      "bytes": 101,
+      "sha256": "1ab1e90abd3b7e801619efd2d8af9007cc3d7d20c711e49999cd860693c187b2"
+    },
+    {
+      "path": "evidence/per_file_logs/ArinIdleTalk.cs.before.txt",
+      "bytes": 731,
+      "sha256": "cb71a640f83a9fcd44a9282f9c0600a6a02570df4400d6aea0f8d377590517b7"
+    },
+    {
+      "path": "evidence/per_file_logs/CharacterInteractionMenu.cs.after.txt",
+      "bytes": 113,
+      "sha256": "ae44201ca3ef1e0808687909a04d2c949950bd387825dc778cd6a4ca27bf926f"
+    },
+    {
+      "path": "evidence/per_file_logs/CharacterInteractionMenu.cs.before.txt",
+      "bytes": 15931,
+      "sha256": "b00a2235651b116c1d3f31d4e84d98a7a5001ab9bfaaad4ce7428cd781cb6682"
+    },
+    {
+      "path": "evidence/per_file_logs/ConfirmWindowManager.cs.after.txt",
+      "bytes": 109,
+      "sha256": "c28b8be8187c5412839f822361b88620db6e89790eb37bd1fa26950918567f65"
+    },
+    {
+      "path": "evidence/per_file_logs/ConfirmWindowManager.cs.before.txt",
+      "bytes": 1726,
+      "sha256": "27b20cf478d8d3808697baf36dc7465606a92283a3a3830735ac6404ad3a9839"
+    },
+    {
+      "path": "evidence/per_file_logs/LockerMiniGame__WomenRoomGate.cs.after.txt",
+      "bytes": 117,
+      "sha256": "2b7e5bb6ac55677c6cbea1fdda874cc52d90f6e48c27e8fef4f7a016cddab930"
+    },
+    {
+      "path": "evidence/per_file_logs/LockerMiniGame__WomenRoomGate.cs.before.txt",
+      "bytes": 5481,
+      "sha256": "80f2c12baca695c383f722e933307d653ec5a3a9b973ba1f9a4261c406c42f91"
+    },
+    {
+      "path": "evidence/per_file_logs/MTimingBar.cs.after.txt",
+      "bytes": 99,
+      "sha256": "37f7dbb3a49f2315bbb5403d9109d7982c479d0f168a6cdfd49c17bf26e5147b"
+    },
+    {
+      "path": "evidence/per_file_logs/MTimingBar.cs.before.txt",
+      "bytes": 31354,
+      "sha256": "77ff7b1e2af7097e1676ea91b0c183a439ae682b942bf4063d3a12cc8983b418"
+    },
+    {
+      "path": "evidence/per_file_logs/Reception__Controllers__CommandRegistry.cs.after.txt",
+      "bytes": 126,
+      "sha256": "8a2ead0387325a73c9e8345748f586a6fdf5381630b0679859e16083a238ef7b"
+    },
+    {
+      "path": "evidence/per_file_logs/Reception__Controllers__CommandRegistry.cs.before.txt",
+      "bytes": 5781,
+      "sha256": "ee5e2232a8f0cdd3f37eb8b30115b299eb14ae3a2ad4a9da6f85a51f707ad2e0"
+    },
+    {
+      "path": "evidence/per_file_logs/Reception__Controllers__DanaController.cs.after.txt",
+      "bytes": 125,
+      "sha256": "6719a326fa4b6d692c781deaa24c29534684cb44dc4f3b66bcf5065d133b4b0a"
+    },
+    {
+      "path": "evidence/per_file_logs/Reception__Controllers__DanaController.cs.before.txt",
+      "bytes": 8787,
+      "sha256": "ebf324232a82b4db3839b62963a7dda062a36d0ee296d8de9e6dd980f4b8bbd6"
+    },
+    {
+      "path": "evidence/per_file_logs/Reception__Controllers__OrderMenuBuilder.cs.after.txt",
+      "bytes": 127,
+      "sha256": "b71a5ffc56ef48841ce5dd48e7908ac850166be69705cdb87143826583b2112f"
+    },
+    {
+      "path": "evidence/per_file_logs/Reception__Controllers__OrderMenuBuilder.cs.before.txt",
+      "bytes": 598,
+      "sha256": "4742542bbf8140718dc8040d92e90f9c1b13815a081831b86c8549f5ff06819f"
+    },
+    {
+      "path": "evidence/per_file_logs/Reception__Data__CommandDefinition.cs.after.txt",
+      "bytes": 121,
+      "sha256": "bc27d335d8295b9d27de1c3ce2b087c0eaf3722efcd977613b6686ffc6f9e90a"
+    },
+    {
+      "path": "evidence/per_file_logs/Reception__Data__CommandDefinition.cs.before.txt",
+      "bytes": 123,
+      "sha256": "ee47033cbcbcc82994c1808f01806435534534f5156842e38ae3736f596c70bd"
+    },
+    {
+      "path": "evidence/per_file_logs/Reception__UI__CommandBox.cs.after.txt",
+      "bytes": 112,
+      "sha256": "83d3b9353f71933cc1e8bf8dca85ceada9940f6ae39f134c8bd697ac46266daf"
+    },
+    {
+      "path": "evidence/per_file_logs/Reception__UI__CommandBox.cs.before.txt",
+      "bytes": 16315,
+      "sha256": "f60a8c2536ad350b7aa31f88eddebfed961a38e67bb0e1f71d1a321879819f0d"
+    },
+    {
+      "path": "evidence/per_file_logs/Reception__Utils__DanaVoiceManager.cs.after.txt",
+      "bytes": 121,
+      "sha256": "b0a3ae52460b71aeb0554daddbd2d3b78a9ea273944fd77375cd3b77edc29328"
+    },
+    {
+      "path": "evidence/per_file_logs/Reception__Utils__DanaVoiceManager.cs.before.txt",
+      "bytes": 1487,
+      "sha256": "911df24dc3e33911f5972cec301d325f6bc86048b09ca06ce23f5ffab74b639c"
+    },
+    {
+      "path": "evidence/verify.json",
+      "bytes": 14922,
+      "sha256": "09acec537279ab975f59c0ce42453bea20f9f2ab354ef04edfbd485c7d9576d8"
+    }
+  ],
+  "note": "MANIFEST.json itself is excluded from evidence_files because its hash depends on this list.",
+  "supporting_docs": [
+    {
+      "path": "reports/taming/tam10.md",
+      "bytes": 13002,
+      "sha256": "d542e2f9aecf37ae6564c1a07e3a73e3d810d1d3851aa9c9324504816b15ef7f"
+    },
+    {
+      "path": "taming/tam10/HYPOTHESES.md",
+      "bytes": 9032,
+      "sha256": "a546a0f3c316c363b0bf0f40140e024ab4835a215e4ebd7bec31a3cc371caf32"
+    },
+    {
+      "path": "taming/tam10/HELPERS.json",
+      "bytes": 3303,
+      "sha256": "15d3080b6f8c57fd1e4ee801f5c12ddb24296508fc673255d85f3a2733d5f69a"
+    },
+    {
+      "path": "taming/tam10/tools/verify_tam10.py",
+      "bytes": 14416,
+      "sha256": "9708d4bbd98b2525146bb5333b877e2e06324f9c3f684041a1a60e89d355e510"
+    }
+  ]
+}

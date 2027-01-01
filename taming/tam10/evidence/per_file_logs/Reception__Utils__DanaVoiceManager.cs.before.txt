@@ -1,0 +1,11 @@
+# tam10 before compile errors for Reception/Utils/DanaVoiceManager.cs (raw combined tree)
+# source row: errors=9 markers=23
+Reception/Utils/DanaVoiceManager.cs(102,42): error CS0030: Cannot convert type 'int' to 'string'
+Reception/Utils/DanaVoiceManager.cs(107,23): error CS0030: Cannot convert type 'int' to 'UnityEngine.Object'
+Reception/Utils/DanaVoiceManager.cs(123,32): error CS0030: Cannot convert type 'int' to 'System.Collections.Generic.Dictionary<string, UnityEngine.AudioClip>'
+Reception/Utils/DanaVoiceManager.cs(127,24): error CS0030: Cannot convert type 'int' to 'string'
+Reception/Utils/DanaVoiceManager.cs(136,66): error CS0030: Cannot convert type 'int' to 'string'
+Reception/Utils/DanaVoiceManager.cs(136,79): error CS0030: Cannot convert type 'int' to 'UnityEngine.AudioClip'
+Reception/Utils/DanaVoiceManager.cs(200,13): error CS1061: 'List<string>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+Reception/Utils/DanaVoiceManager.cs(202,50): error CS1061: 'List<string>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+Reception/Utils/DanaVoiceManager.cs(304,9): error CS0117: 'MonoBehaviour' does not contain a definition for '_002Ector'

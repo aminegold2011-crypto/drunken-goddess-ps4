@@ -1,0 +1,5 @@
+# tam10 before compile errors for Reception/Controllers/OrderMenuBuilder.cs (raw combined tree)
+# source row: errors=3 markers=29
+Reception/Controllers/OrderMenuBuilder.cs(108,96): error CS1678: Parameter 1 is declared as type 'Reception.Data.MenuEntry' but should be 'object'
+Reception/Controllers/OrderMenuBuilder.cs(108,99): error CS1661: Cannot convert lambda expression to type 'Predicate<object>' because the parameter types do not match the delegate parameter types
+Reception/Controllers/OrderMenuBuilder.cs(42,18): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
