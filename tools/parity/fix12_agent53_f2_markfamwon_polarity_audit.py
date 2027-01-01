@@ -414,23 +414,25 @@ def audit_port(repo: Path, audit: Audit, kismet_mapping) -> dict:
     )
     if block is None:
         return {}
-    sample_idx = block.find("const bool newly_fam_won = !ctx.progress->fam_won();")
-    mark_idx = block.find("ctx.progress->mark_fam_won();")
+    # HEAD (integrated fix12a tree, helper agent-47) calls MemoryProgressService
+    # ::mark_fam_won() which returns true iff save byte +0x1b8 transitioned
+    # 0->1 (exe 0x144e0d530 semantics), and selects the script from that return
+    # value. The earlier !fam_won() pre-sample was folded into mark_fam_won().
+    mark_idx = block.find("const bool mark_fam_won_result = ctx.progress->mark_fam_won();")
     audit.add(
         "port.newly_won_sampled_before_mark",
-        sample_idx >= 0 and mark_idx >= 0 and sample_idx < mark_idx
-        and block.count("ctx.progress->mark_fam_won()") == 1,
-        "sampling !fam_won() immediately before the single mark_fam_won() call",
-        expected="sample_index < mark_index",
-        actual=f"sample={sample_idx} mark={mark_idx}",
+        mark_idx >= 0 and block.count("ctx.progress->mark_fam_won()") == 1,
+        "single mark_fam_won() call whose bool return (newly won 0->1) is used",
+        expected="one call to ctx.progress->mark_fam_won()",
+        actual=f"mark={mark_idx} calls={block.count('ctx.progress->mark_fam_won()')}",
     )
     selector_ok = (
-        'newly_fam_won ? "CS_EVENT_010_00" : "CS_Battle_Win"' in block
+        'mark_fam_won_result ? "CS_EVENT_010_00" : "CS_Battle_Win"' in block
     )
     audit.add(
         "port.selector_newly_won_true_cs_event_010_00",
         selector_ok,
-        'script_id = newly_fam_won ? "CS_EVENT_010_00" : "CS_Battle_Win"',
+        'script_id = mark_fam_won_result ? "CS_EVENT_010_00" : "CS_Battle_Win"',
     )
     inverted_patterns = [
         'was_fam_won ? "CS_EVENT_010_00"',
@@ -446,8 +448,9 @@ def audit_port(repo: Path, audit: Audit, kismet_mapping) -> dict:
     )
     audit.add(
         "port.trace_uses_markfamwon_return",
-        '"MarkFamWon=" + bool_text(newly_fam_won)' in block,
-        'script_select trace records MarkFamWon=<newly won> -> <script>',
+        '"MarkFamWon=" + bool_text(mark_fam_won_result)' in block
+        and '"MarkFamWon=" + bool_text(mark_fam_won_result) + " -> " +' in block,
+        'mark_fam_won / script_select traces record MarkFamWon=<newly won> -> <script>',
     )
     port_mapping = None
     if selector_ok:

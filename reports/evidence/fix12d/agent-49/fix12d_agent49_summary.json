@@ -1,0 +1,159 @@
+{
+  "schema": "dgps4.fix12d.agent49.summary/1",
+  "agent": 49,
+  "task": "fix12d",
+  "role": "helper",
+  "slice": "ShowEnding/HideEnding separate fade state + deduplicated endings-recorded counters (agent-49 r4 492fcb4c), verified on the fix12d integration preview",
+  "owner_head": {
+    "branch": "agent-60/fix12d",
+    "present_on_origin": false,
+    "note": "git ls-remote origin refs/heads/agent-60/fix12d returned no ref at 2027-01-01T09:50Z and 10:00Z; exact-owner-head verification is pending owner push."
+  },
+  "commits": {
+    "base": "c73d1677 (agent-20/fix12, owner a20)",
+    "r4_original_fix12": "492fcb4c (parent bf31797d; 10 files, +505/-7)",
+    "helper_branch": "agent-49/help-fix12d",
+    "r4_cherry_picked_on_helper": "38df488e (clean cherry-pick of 492fcb4c onto c73d1677)",
+    "preview_branch": "a49/preview-fix12d (local worktree work/wt_a49_preview)",
+    "preview_commits": [
+      "e8c387bd fix12 helper agent-49 round 4 (cherry-pick of 492fcb4c onto c73d1677)",
+      "f7736f95 fix12 helper agent-50 r2: WB_GameOver On Retry/On Title in Ending_01/Ending_02 (fd87de64 content; main_game_session.cpp conflict resolved keeping base GameOverState F5 flow-gated handlers, only Ending_01/02 get handle_wb_gameover_navigation)",
+      "edcb693b fix12 helper agent-11: F7 residuals (bb4b8fa6 = clean cherry-pick of 853bae1e onto c73d1677; decoded ending effects on state-machine clock, Ending_02 suppression)",
+      "4243f58b preview test fix: keep r4 dedup bridge test tick-agnostic (round is 153 ticks on c73d1677; r4 wrote 32 on bf31797d)"
+    ],
+    "preview_fix_same_content_on_helper_branch": true,
+    "a35_cross_review": "7ac841c0 is evidence/report-only (no src changes); not part of the source preview."
+  },
+  "slice_findings": [
+    {
+      "id": "R4-RESIDUAL-1",
+      "status": "verified",
+      "detail": "RuntimePresentationState separates ShowEnding FadeSeconds (ending_fade_seconds) from HideEnding FadeSeconds (ending_hide_fade_seconds); hide_ending writes only ending_hide_fade_seconds and keep_back_seconds. Unit test event_router.ending_show_and_hide_fades_are_separate (0.8 show / 0.2 hide / 0.4 keep_back) passes in dg_event_runtime_tests."
+    },
+    {
+      "id": "R4-RESIDUAL-2",
+      "status": "verified",
+      "detail": "RuntimeSaveService::new_endings_recorded() counts only achieve_ending ids (>0) not already in profile.achieved_ending_ids before the event; EventRouter::runtime_save() exposes the router-owned service; runtime_engine.cpp gameplay_endings_recorded and playthrough.cpp script_endings_recorded use it with raw count_kind('achieve_ending') fallback when unbound. Unit test event_router.endings_recorded_counts_deduplicated_new_entries (preloaded id 2, new 1, duplicate 1, preloaded 2, new 3, non-positive 0, service replacement/rebind) passes; runtime_engine CHECK_EQ(status.gameplay_endings_recorded, 1) passes (only the inherited hash pin fails in that test); full-round bridge dedup test passes after the tick-pin fix."
+    },
+    {
+      "id": "R4-CHERRY-PICK-DEFECT",
+      "status": "fixed_in_helper_and_preview",
+      "detail": "r4's new test fix12_bridge_full_round_endings_recorded_is_deduplicated pinned round.ticks == 32 (bf31797d value). On c73d1677 the recovered F3/F4 BustPlayer coin-flip chain makes the full round 153 ticks, so the cherry-pick failed this new test (got 153 vs 32; 4/5 bridge tests, 1 failed check). Fixed by making the dedup test tick-agnostic (DG_CHECK(round.ticks > 0ULL)); full-round tick/golden pins remain owned by the session/playthrough tests. Re-run dg_story_event_bridge_tests: 5/5 tests passed, 0 failed checks."
+    }
+  ],
+  "original_exe_evidence": {
+    "exe": {
+      "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "size_bytes": 151393064,
+      "image_base": "0x140000000"
+    },
+    "new_tool": {
+      "path": "tools/parity/fix12d_agent49_ending_fade_dedup_exe.py",
+      "command": "python -X utf8 tools/parity/fix12d_agent49_ending_fade_dedup_exe.py --json reports/evidence/fix12d/agent-49/exe_audit.json",
+      "result": "PASS 22/22 checks",
+      "facts": {
+        "ShowEnding": {
+          "ctor": "0x144d86520 defaults FadeSeconds at +0xd8 to 0.5f (mov dword [rbx+0xd8],0x3f000000) and Wait +0xdc=0",
+          "execute": "0x144d86610 loads movss xmm0,[rbx+0xd8] before call 0x144d99e70"
+        },
+        "HideEnding": {
+          "ctor": "0x144d7ef80 zeroes qword [rbx+0x98] (FadeSeconds+KeepBackSeconds) and sets Wait +0xa0=1",
+          "execute": "0x144d7f010 loads movss xmm2,[rbx+0x9c] and movss xmm1,[rbx+0x98] before call 0x144d99770"
+        },
+        "AchieveEnding": {
+          "wrapper": "0x144d72190 reads EndingID [rsi+0x98], rejects <=0 (jle 0x144d7235d), scans 0x38-stride entries for byte[+0x18]==0 and dword[+0x20]==EndingID, calls impl 0x144e051a0 only when found",
+          "impl": "0x144e051a0 guards edx==0 (je 0x144e05387); both ending-id arrays ([save+0x158] and [save+0x168]) scan existing int32 entries, je-skip when id already present, and only append (mov [rax+rcx*4],edi) when absent before call 0x14211c740",
+          "e8_callers": ["0x144d1abde", "0x144d72391"]
+        }
+      }
+    },
+    "decoded_bundle": {
+      "source": "analysis/gameplay/story_bundle.json",
+      "ShowEnding_exports": 11,
+      "ShowEnding_FadeSeconds_distinct": [0.0, 0.3],
+      "HideEnding_exports": 11,
+      "HideEnding_FadeSeconds_distinct": [0.3],
+      "HideEnding_KeepBackSeconds_distinct": [0.2, 0.7, 1.0],
+      "note": "CS_Battle_GameOver ShowEnding FadeSeconds=0.3, HideEnding FadeSeconds=0.3 KeepBackSeconds=0.2; every ShowEnding/HideEnding export serializes its own class's properties (separate classes/properties in the exe)."
+    },
+    "existing_verifiers": {
+      "verify_av_cues_exe": "PASS 42/42 commands, 386 checks, 130 ctor fields (sha256 matches generator)",
+      "p15_agent34_ending_closure": "check OK self_digest=sha256:d6fdbdba3e3d554d89018107840971a2ecc85a9705d660f49ab50e74d85fe540 states=22 next_links=10 imports=54 ending_scripts=11 exe=verified"
+    }
+  },
+  "verification": {
+    "toolchain": {
+      "cmake": "3.31.6",
+      "ninja": "1.13.2",
+      "compiler": "g++ (x86_64-posix-seh-rev2, MinGW-Builds) 14.2.0",
+      "python": "3.12.10"
+    },
+    "configure": "cmake -G Ninja -S work/wt_a49_preview -B work/build-a49-preview -DCMAKE_BUILD_TYPE=Release -DDG_BUILD_TESTS=ON -> rc 0",
+    "build": "cmake --build work/build-a49-preview -j 8 -> EXIT=0 (first attempt stopped by client 600 s timeout after 458 objects; restarted incrementally to completion)",
+    "full_ctest": {
+      "command": "ctest --test-dir work/build-a49-preview --output-on-failure -j 8",
+      "result": "97% tests passed, 6 tests failed out of 201 (195/201)",
+      "failed_tests": [
+        "137 gameplay.session_controller (51/53 tests, 12 failed checks: stale 32/576/3a80607ffc002bcb and seed12345 4e4b5d9d06901372 pins; actual 153/597/d4693f732f73531a and d0bde3b8aeb579cc)",
+        "185 dg_ps4_runtime_real_flow_tests (stale 32/576 pins; actual 153/597)",
+        "186 dg_ps4_runtime_engine_tests (only stale hash pin 3a80607ffc002bcb vs actual d4693f732f73531a; gameplay_endings_recorded==1 check passed)",
+        "190 dg_fix12_agent51_overkill_bridge_tests (stale 32/576/3a80607ffc002bcb pins vs 153/597/d4693f732f73531a)",
+        "199 dg_playthrough_tests (stale session_entries 576 vs 597)",
+        "200 dg_playthrough_cli (stale regex records=748 body_records=746 vs actual 769/767)"
+      ],
+      "note": "The same six stale-pin tests fail on the unmodified base c73d1677 (reported independently by a7/a32/a43 and by a11 on c73d1677); all are pre-existing base pin/golden mismatches (576/32/3a80607f/4e4b5d9d/748), none involve endings, fades, dedup counters or F7 navigation. Preview has 0 new failures versus base."
+    },
+    "targeted_tests": {
+      "dg_event_runtime_tests": "97 test(s) run, 0 failed (includes event_router.ending_show_and_hide_fades_are_separate and event_router.endings_recorded_counts_deduplicated_new_entries)",
+      "dg_story_event_bridge_tests": "5/5 tests passed, 0 failed checks after tick-pin fix (before fix: 4/5, 1 failed check test_story_event_bridge.cpp:320 round.ticks==32 got 153)",
+      "dg_fix12_agent20_r23_bridge_tests": "3/3 tests passed, 0 failed checks",
+      "dg_ps4_runtime_engine_tests": "1 failure: test_runtime_engine.cpp:203 stale hash pin (actual d4693f732f73531a); r4 CHECK_EQ(status.gameplay_endings_recorded, 1) passed",
+      "dg_gameplay_session_tests": "51/53 tests passed, 12 failed checks, all stale 32/576/3a80607f/4e4b5d9d pins (no ending/fade/F7-nav failure; a50 nav regression test passes)"
+    },
+    "trace_full_round": {
+      "command": "work/build-a49-preview/bin/dg_gameplay_session_trace.exe full_round",
+      "lines": 601,
+      "trace_rows": 597,
+      "bytes": 37533,
+      "sha256": "162868c6aa1799742baa4dbeb8f8048dc503aab3677f6fff164ceae44257bc8c",
+      "ticks": 153,
+      "hash": "d4693f732f73531a",
+      "matches_c73d1677_base_actual": true,
+      "seed_12345": {
+        "lines": 601,
+        "bytes": 38134,
+        "sha256": "3d1d5a5aebb21ffe94c7cf84da4a10c3553f9f1a099b3bb0e48c2c1be1def299",
+        "hash": "d0bde3b8aeb579cc",
+        "matches_c73d1677_base_actual": true
+      }
+    },
+    "playthrough": {
+      "command": "work/build-a49-preview/bin/dg_playthrough.exe --repo-root C:/dgps4-a49/work/wt_a49_preview --out <dir> --trace <dir>/trace.jsonl --summary <dir>/summary.json",
+      "result": "ok=1 records=769 body_records=767 final_tick=2795 final_screen=load",
+      "trace_bytes": 106311,
+      "trace_sha256": "a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7",
+      "summary_sha256": "1dcc168ba05d7c7156702816fc96eb77a32306ecd493913a6db88a478b569d23",
+      "second_run_byte_identical": true,
+      "matches_c73d1677_base_actual": true,
+      "counters": {
+        "script_endings_recorded": 1,
+        "script_ending_shows": 1,
+        "script_ending_hides": 1,
+        "session_entries": 597,
+        "session_ticks": 153,
+        "script_executions": 56,
+        "script_commands_executed": 974,
+        "script_events_dispatched": 658,
+        "script_events_routed": 333,
+        "script_events_unrouted": 0,
+        "script_faults": 0
+      }
+    }
+  },
+  "blockers": {
+    "owner_head_exact_verification": "PENDING: agent-60/fix12d not pushed to origin yet; re-verify exact head once available (r4 cherry-pick 38df488e is ready for owner).",
+    "live_original_capture": "BLOCKED (no original runtime capture)",
+    "ps4_console": "PENDING (host/static tests only, not claimed PASS)"
+  }
+}

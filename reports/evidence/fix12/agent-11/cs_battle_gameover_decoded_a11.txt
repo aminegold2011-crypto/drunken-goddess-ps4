@@ -1,0 +1,37 @@
+story_bundle.json bytes=3475630 sha256=07185bc0632f4bceee3849624b2385bfb8a5233f96ec7f51a8c7437f9c444e70
+event_scripts_decoded.json bytes=3447156 sha256=4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c
+
+CS_Battle_GameOver decoded top-level command order (story_bundle.json):
+  export= 6 order=   0 class=CBS_Command_Comment event_kind=None props=[]
+  export= 7 order=   1 class=CBS_Command_Comment event_kind=None props=[]
+  export= 8 order=   2 class=CBS_Command_Comment event_kind=None props=[]
+  export=11 order=   3 class=CBS_Command_Comment event_kind=None props=[]
+  export=12 order=   4 class=CBS_Command_Comment event_kind=None props=[]
+  export= 0 order=   5 class=BCS_ChobiCommand_AchieveEnding event_kind=command props=[EndingID=1]
+  export=13 order=   6 class=CBS_Command_Comment event_kind=None props=[]
+  export= 4 order=   7 class=BCS_ChobiCommand_ShowEnding event_kind=command props=[Image={"instanced_struct": {"properties": {"Path": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_000.T_ENDING_000"}}}, Heading={"flags": 0, "history_type": "StringTableEntry", "table_id": "DA_LocalizeTextData_EndingCall", "key": "END_HEADING_BAD", "source_string": "", "localized_string": ""}, Voice={"flags": 0, "history_type": "StringTableEntry", "table_id": "DA_LocalizeTextData_EndingCall", "key": "END_000_VOICE", "source_string": "", "localized_string": ""}, Name={"flags": 0, "history_type": "StringTableEntry", "table_id": "DA_LocalizeTextData_EndingCall", "key": "END_000", "source_string": "", "localized_string": ""}, FadeSeconds=0.30000001192092896]
+  export= 1 order=   8 class=BCS_ChobiCommand_FadeIn event_kind=fade_in props=[Duration=0.5]
+  export=14 order=   9 class=CBS_Command_Comment event_kind=None props=[]
+  export=15 order=  10 class=CBS_Command_Comment event_kind=None props=[]
+  export= 3 order=  11 class=BCS_ChobiCommand_SetBGMVolume event_kind=set_bgm_volume props=[Volume=0.30000001192092896, Duration=0.30000001192092896]
+  export=16 order=  12 class=CBS_Command_Comment event_kind=None props=[]
+  export=18 order=  13 class=CBS_Command_Wait event_kind=wait props=[Seconds=2.0]
+  export=17 order=  14 class=CBS_Command_Comment event_kind=None props=[]
+  export= 5 order=  15 class=BCS_ChobiCommand_WaitNext event_kind=wait_next props=[]
+  export= 9 order=  16 class=CBS_Command_Comment event_kind=None props=[]
+  export=10 order=  17 class=CBS_Command_Comment event_kind=None props=[]
+  export= 2 order=  18 class=BCS_ChobiCommand_HideEnding event_kind=command props=[FadeSeconds=0.30000001192092896, KeepBackSeconds=0.20000000298023224]
+  execution_order_export_indices=[6, 7, 8, 11, 12, 0, 13, 4, 1, 14, 15, 3, 16, 18, 17, 5, 9, 10, 2]
+
+bar_state_machine_recovered.json bytes=328429 sha256=1608043810dbb0e3f57109af3b8605732d6ca0bdf855444eea49287619e34649
+Ending_01 / Ending_02 recovered state records:
+  id=Ending_01 index=21 cdo_properties={"Ending ID": 1, "Ending Name": "敗北"}
+    behaviour_summary=Defeat ending asset (Ending ID=1, 敗北). K2_ActivateAbility creates WB_Ending_Kari_C, sets Ending ID/Message, AddToPlayerScreen, then super. WB_Ending_Kari creates WB_GameOver, runs CS_Battle_GameOver, formats message, delays, calls BCS_PlayerProgressSubsystem:AchieveEnding and To GameOver. b16 scans found no external package references to Ending_01_C; shipped CS_Battle_GameOver separately calls AchieveEnding + ShowEnding (ID 1, T_ENDING_000/END_HEADING_BAD), so this Blueprint ending asset appears superseded/legacy.
+    key_functions=[]
+  id=Ending_02 index=22 cdo_properties={"Ending ID": 2, "Ending Name": "通常勝利"}
+    behaviour_summary=Normal-victory ending asset (Ending ID=2, 通常勝利). Package is CDO-only (2 exports, 0 functions) and inherits BCS_MainGameStateAbility behavior (no child override observed). b16 scans found no external references; shipped event-script ending CS_EVENT_100_00 shows ShowEnding ID 2 (T_ENDING_010), and CS_EVENT_END02_00 conditionally calls AchieveEnding 3 with T_ENDING_020/END_HEADING_TRUE_Q. Q2 resolved: Ending_02 is a data-only child with no override; reachable shipped endings are script-driven, not through this asset.
+    key_functions=[]
+
+CS_Battle_GameOver execution order names (event_scripts_decoded.json):
+  ["CBS_Command_Comment_0", "CBS_Command_Comment_1", "CBS_Command_Comment_2", "CBS_Command_Comment_3", "CBS_Command_Comment_4", "BCS_ChobiCommand_AchieveEnding_0", "CBS_Command_Comment_5", "BCS_ChobiCommand_ShowEnding_0", "BCS_ChobiCommand_FadeIn_0", "CBS_Command_Comment_6", "CBS_Command_Comment_7", "BCS_ChobiCommand_SetBGMVolume_0", "CBS_Command_Comment_8", "CBS_Command_Wait_0", "CBS_Command_Comment_9", "BCS_ChobiCommand_WaitNext_0", "CBS_Command_Comment_20", "CBS_Command_Comment_23", "BCS_ChobiCommand_HideEnding_0"]
+  wait export=18 props=[{"name": "Seconds", "type": "FloatProperty", "value": 2.0}]

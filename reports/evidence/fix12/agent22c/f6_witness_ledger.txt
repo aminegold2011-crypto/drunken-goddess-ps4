@@ -1,0 +1,95 @@
+# fix12c F6 GetRetryOpenLevelOptions witness ledger
+schema: fix12.agent22c.f6_retry_witness_ledger.v1
+verdict: PASS
+anchors: thunk 0x144d208e0 impl 0x144e65a70..0x144e65be6 ChallengeCheck 0x144e0c370 ShippingDemoFlag 0x144480680
+precedence:
+  - !has_gi || !subsystem_present -> From=NewGame?
+  - ChallengeCheck(subsystem, challenge_flag_3f0 low byte == 1, demo_build) -> empty
+  - continue_flag_1b7 low byte != 0 -> From=Continue? (before +0x1d4/+0x1b5)
+  - flag_1d4 low byte != 0 || flag_1b5 low byte != 0 -> empty
+  - else -> From=NewGame?
+base rows: 64 counts: new=49 continue=4 empty=11
+raw byte edge rows (C++): 210
+agent22 probe: ok=True truth_rows=32 extra_cases=13 counts={'From=NewGame?': 17, '': 11, 'From=Continue?': 4}
+agent40 probe: ok=True writer_sites=35 decoy_writes=15 outcome_rows=16 counts={'': 8, 'From=NewGame?': 6, 'From=Continue?': 2} canonical_sha256=bf93827b978bdce753f385891ccabf839c34c194dc2bb692143ea198e2d9e2e9
+C++ witness test line observed: 'fix12c_f6_witness: base_rows=64 raw_rows=210 counts new=49 continue=4 empty=11' checked=True
+
+has_gi	subsystem	challenge_3f0	continue_1b7	flag_1d4	flag_1b5	expected	forced_by_challenge_choice_only
+0	0	0	0	0	0	From=NewGame?	From=NewGame?
+0	0	0	0	0	1	From=NewGame?	From=NewGame?
+0	0	0	0	1	0	From=NewGame?	From=NewGame?
+0	0	0	0	1	1	From=NewGame?	From=NewGame?
+0	0	0	1	0	0	From=NewGame?	From=NewGame?
+0	0	0	1	0	1	From=NewGame?	From=NewGame?
+0	0	0	1	1	0	From=NewGame?	From=NewGame?
+0	0	0	1	1	1	From=NewGame?	From=NewGame?
+0	0	1	0	0	0	From=NewGame?	From=NewGame?
+0	0	1	0	0	1	From=NewGame?	From=NewGame?
+0	0	1	0	1	0	From=NewGame?	From=NewGame?
+0	0	1	0	1	1	From=NewGame?	From=NewGame?
+0	0	1	1	0	0	From=NewGame?	From=NewGame?
+0	0	1	1	0	1	From=NewGame?	From=NewGame?
+0	0	1	1	1	0	From=NewGame?	From=NewGame?
+0	0	1	1	1	1	From=NewGame?	From=NewGame?
+0	1	0	0	0	0	From=NewGame?	From=NewGame?
+0	1	0	0	0	1	From=NewGame?	From=NewGame?
+0	1	0	0	1	0	From=NewGame?	From=NewGame?
+0	1	0	0	1	1	From=NewGame?	From=NewGame?
+0	1	0	1	0	0	From=NewGame?	From=NewGame?
+0	1	0	1	0	1	From=NewGame?	From=NewGame?
+0	1	0	1	1	0	From=NewGame?	From=NewGame?
+0	1	0	1	1	1	From=NewGame?	From=NewGame?
+0	1	1	0	0	0	From=NewGame?	From=NewGame?
+0	1	1	0	0	1	From=NewGame?	From=NewGame?
+0	1	1	0	1	0	From=NewGame?	From=NewGame?
+0	1	1	0	1	1	From=NewGame?	From=NewGame?
+0	1	1	1	0	0	From=NewGame?	From=NewGame?
+0	1	1	1	0	1	From=NewGame?	From=NewGame?
+0	1	1	1	1	0	From=NewGame?	From=NewGame?
+0	1	1	1	1	1	From=NewGame?	From=NewGame?
+1	0	0	0	0	0	From=NewGame?	From=NewGame?
+1	0	0	0	0	1	From=NewGame?	From=NewGame?
+1	0	0	0	1	0	From=NewGame?	From=NewGame?
+1	0	0	0	1	1	From=NewGame?	From=NewGame?
+1	0	0	1	0	0	From=NewGame?	From=NewGame?
+1	0	0	1	0	1	From=NewGame?	From=NewGame?
+1	0	0	1	1	0	From=NewGame?	From=NewGame?
+1	0	0	1	1	1	From=NewGame?	From=NewGame?
+1	0	1	0	0	0	From=NewGame?	From=NewGame?
+1	0	1	0	0	1	From=NewGame?	From=NewGame?
+1	0	1	0	1	0	From=NewGame?	From=NewGame?
+1	0	1	0	1	1	From=NewGame?	From=NewGame?
+1	0	1	1	0	0	From=NewGame?	From=NewGame?
+1	0	1	1	0	1	From=NewGame?	From=NewGame?
+1	0	1	1	1	0	From=NewGame?	From=NewGame?
+1	0	1	1	1	1	From=NewGame?	From=NewGame?
+1	1	0	0	0	0	From=NewGame?	<empty>
+1	1	0	0	0	1	<empty>	<empty>
+1	1	0	0	1	0	<empty>	<empty>
+1	1	0	0	1	1	<empty>	<empty>
+1	1	0	1	0	0	From=Continue?	<empty>
+1	1	0	1	0	1	From=Continue?	<empty>
+1	1	0	1	1	0	From=Continue?	<empty>
+1	1	0	1	1	1	From=Continue?	<empty>
+1	1	1	0	0	0	<empty>	<empty>
+1	1	1	0	0	1	<empty>	<empty>
+1	1	1	0	1	0	<empty>	<empty>
+1	1	1	0	1	1	<empty>	<empty>
+1	1	1	1	0	0	<empty>	<empty>
+1	1	1	1	0	1	<empty>	<empty>
+1	1	1	1	1	0	<empty>	<empty>
+1	1	1	1	1	1	<empty>	<empty>
+
+evidence ledger:
+  - F6_READER_BYTES: VERIFIED — 0x144e65a70..0x144e65be6 impl, thunk 0x144d208e0, ChallengeCheck 0x144e0c370, ShippingDemoFlag 0x144480680=false; byte/call/lea anchors all pass; U16 vectors 10/10.
+  - F6_TRUTH_TABLE: VERIFIED — 64 base rows (has_gi x 32 flag combinations): new=49, continue=4, empty=11; 210 raw-byte edge rows; rec_scoring == scoring_ui duplicate == SessionContext policy; challenge_choice_only forces +0x3f0==1; demo bypass and GI/subsystem short-circuit verified.
+  - F6_WRITERS_STATIC: VERIFIED_STATIC — a40 independent verification: named_entries 7/7, byte_anchors 115/115, call_checks 19/19, pdata_chunks 9/9, xrefs 10/10; writer_sites=35, decoy_writes=15, +0x3f0 only writer 0x144e134b7; 16-case post-reset outcome table matches F6 reader precedence; canonical sha256 bf93827b978bdce753f385891ccabf839c34c194dc2bb692143ea198e2d9e2e9.
+  - F6_LIVE_WRITER_TIMING: BLOCKED blocker=B_RETRY_OPTION_BYTES — Static writer sites and post-reset outcomes are pinned, but the live per-result byte state at GetRetryOpenLevelOptions time was not captured from the original runtime (needs B_RUNTIME_CAPTURE). No fake pass is claimed.
+  - CURRENT_GAME_LEVEL: VERIFIED — ProgressSnapshot.current_game_level defaults to 1; getter/setter preserved; get_difficulty forces Hard (1) when current_game_level == game_level_count (default 5); reset path compares saved level against game level count (0x144e11193..a0).
+  - LP_CTOR_DEFAULT: VERIFIED — ProgressSnapshot lp=0, max_lp=0; ctor 0x144d11460 @0x144d11683 LP=MaxLP=0, level=1, XP=0, difficulty=0; initial_lp member removed from src/tests.
+  - LP_RESET_RECOMPUTE: VERIFIED — ApplyLevelRow 0x144e05e50 copies row+0x1c LP into +0x248/+0x244; reset core 0x144e106f0 recomputes effective difficulty/XP/level/DT row; r15 reset trace row is lp=0; a48 matrix covers XP=0/L1/LP0, Normal 63/L3/LP1, Hard 63/L2/LP0, Hard 71/L3/LP1, Normal 413/L10/LP3, XP=-25/L1/LP0.
+  - ADD_BATTLE_XP: VERIFIED — Service snapshots PlayerState (total_xp, difficulty, current_game_level), calls rec_scoring::add_battle_xp with DT_PlayerLevelStatus rows and recovered rule, clamps XP, recomputes level/LP; GameOver growth flow records add_battle_xp.
+  - RUNTIME_CAPTURE: BLOCKED blocker=B_RUNTIME_CAPTURE — All F6/LP evidence is static original-exe bytes + recovered vectors/unit tests on this host; no live original runtime or PS4 console capture was performed.
+  - OTHER_RESIDUALS: BLOCKED blocker=B_SHOW_GROWTH_LEFT — ShowGrowthScreenLeftOnly body remains undecoded; unrecovered names for +0x1b0/+0x1b4/+0x1b6/+0x1c8; PS4 console evidence pending.
+
+problems: none

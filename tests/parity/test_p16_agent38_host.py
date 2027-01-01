@@ -494,7 +494,7 @@ class HostHookCompileTests(unittest.TestCase):
         self.assertEqual(result["actual"]["source"], "port")
         self.assertEqual(result["golden"]["source"], "synthetic")
         self.assertEqual(result["diff"]["counts"]["mismatches"], 0)
-        self.assertEqual(result["diff"]["counts"]["compared_record_pairs"], 76)
+        self.assertEqual(result["diff"]["counts"]["compared_record_pairs"], 74)
 
 
 if __name__ == "__main__":

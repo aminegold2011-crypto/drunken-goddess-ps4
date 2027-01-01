@@ -1,0 +1,219 @@
+{
+  "schema": "dgps4.agent28.fix12.state_probe_digest/1",
+  "note": "Compact derived Kismet metadata from the original shipping uassets via tools/gameplay/state_probe (CUE4Parse disassembly). No raw original asset bytes are included.",
+  "source": {
+    "probe_json_sha256": "8754a7e9012fe6b40cf592df92e971afd7b9c71e38cdd2e40416954d4e58935c",
+    "probe_json_bytes": 267722,
+    "probe_tool": "tools/gameplay/state_probe",
+    "cue4parse_version": "1.2.2.202612",
+    "requested_count": 2,
+    "loaded_count": 2,
+    "failed_count": 0,
+    "original_exe": {
+      "relative_path": "PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "bytes": 151393064,
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    },
+    "probe_command": "dotnet run --project tools\\gameplay\\state_probe -c Release --no-build -- --out \"$env:TEMP\\opencode\\a28_bust_probe.json\" --assets \"@$env:TEMP\\opencode\\a28_state_assets.txt\"",
+    "asset_list": [
+      "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset",
+      "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBoth.uasset"
+    ]
+  },
+  "assets": [
+    {
+      "name": "GA_MainGameState_BustBartender",
+      "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset",
+      "package": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender",
+      "export_count": 31,
+      "function_count": 29,
+      "ubergraph_statements": 334,
+      "callbacks": [
+        {
+          "callback": "OnFailed",
+          "export_index": 13,
+          "function_name": "OnFailed_9DDB310C496DD206FCBDC2B570A3F23B",
+          "ubergraph_entry_offset": 4239,
+          "function_statements": [
+            "EX_LetValueOnPersistentFrame<EX_LetValueOnPersistentFrame>@0 AssignmentExpression=EX_LocalVariable(Variable={New:{Path:[Instance]}}) DestinationProperty={New:{Path:[K2Node_CustomEvent_Instance_3]}}",
+            "EX_LocalFinalFunction<EX_LocalFinalFunction>@18 Parameters=[EX_IntConst(Value=4239)] StackNode=Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.GA_MainGameState_BustBartender_C:ExecuteUbergraph_GA_MainGameState_BustBartender'",
+            "EX_Return<EX_Return>@33 ReturnExpression=EX_Nothing()",
+            "EX_EndOfScript<EX_EndOfScript>@35"
+          ],
+          "ubergraph_statements": [
+            "EX_LetObj<EX_LetObj>@4239 Assignment=EX_LocalVariable(Variable={New:{Path:[K2Node_CustomEvent_Instance_3]}}) Variable=EX_LocalVariable(Variable={New:{Path:[Temp_object_Variable]}})",
+            "EX_PopExecutionFlow<EX_PopExecutionFlow>@4258"
+          ]
+        },
+        {
+          "callback": "OnAborted",
+          "export_index": 11,
+          "function_name": "OnAborted_9DDB310C496DD206FCBDC2B570A3F23B",
+          "ubergraph_entry_offset": 4259,
+          "function_statements": [
+            "EX_LetValueOnPersistentFrame<EX_LetValueOnPersistentFrame>@0 AssignmentExpression=EX_LocalVariable(Variable={New:{Path:[Instance]}}) DestinationProperty={New:{Path:[K2Node_CustomEvent_Instance_2]}}",
+            "EX_LocalFinalFunction<EX_LocalFinalFunction>@18 Parameters=[EX_IntConst(Value=4259)] StackNode=Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.GA_MainGameState_BustBartender_C:ExecuteUbergraph_GA_MainGameState_BustBartender'",
+            "EX_Return<EX_Return>@33 ReturnExpression=EX_Nothing()",
+            "EX_EndOfScript<EX_EndOfScript>@35"
+          ],
+          "ubergraph_statements": [
+            "EX_LetObj<EX_LetObj>@4259 Assignment=EX_LocalVariable(Variable={New:{Path:[K2Node_CustomEvent_Instance_2]}}) Variable=EX_LocalVariable(Variable={New:{Path:[Temp_object_Variable]}})",
+            "EX_PopExecutionFlow<EX_PopExecutionFlow>@4278"
+          ]
+        },
+        {
+          "callback": "OnCompleted",
+          "export_index": 12,
+          "function_name": "OnCompleted_9DDB310C496DD206FCBDC2B570A3F23B",
+          "ubergraph_entry_offset": 4279,
+          "function_statements": [
+            "EX_LetValueOnPersistentFrame<EX_LetValueOnPersistentFrame>@0 AssignmentExpression=EX_LocalVariable(Variable={New:{Path:[Instance]}}) DestinationProperty={New:{Path:[K2Node_CustomEvent_Instance_1]}}",
+            "EX_LocalFinalFunction<EX_LocalFinalFunction>@18 Parameters=[EX_IntConst(Value=4279)] StackNode=Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.GA_MainGameState_BustBartender_C:ExecuteUbergraph_GA_MainGameState_BustBartender'",
+            "EX_Return<EX_Return>@33 ReturnExpression=EX_Nothing()",
+            "EX_EndOfScript<EX_EndOfScript>@35"
+          ],
+          "ubergraph_statements": [
+            "EX_LetObj<EX_LetObj>@4279 Assignment=EX_LocalVariable(Variable={New:{Path:[K2Node_CustomEvent_Instance_1]}}) Variable=EX_LocalVariable(Variable={New:{Path:[Temp_object_Variable]}})",
+            "EX_PopExecutionFlow<EX_PopExecutionFlow>@4298"
+          ]
+        },
+        {
+          "callback": "OnStarted",
+          "export_index": 20,
+          "function_name": "OnStarted_9DDB310C496DD206FCBDC2B570A3F23B",
+          "ubergraph_entry_offset": 4299,
+          "function_statements": [
+            "EX_LetValueOnPersistentFrame<EX_LetValueOnPersistentFrame>@0 AssignmentExpression=EX_LocalVariable(Variable={New:{Path:[Instance]}}) DestinationProperty={New:{Path:[K2Node_CustomEvent_Instance]}}",
+            "EX_LocalFinalFunction<EX_LocalFinalFunction>@18 Parameters=[EX_IntConst(Value=4299)] StackNode=Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.GA_MainGameState_BustBartender_C:ExecuteUbergraph_GA_MainGameState_BustBartender'",
+            "EX_Return<EX_Return>@33 ReturnExpression=EX_Nothing()",
+            "EX_EndOfScript<EX_EndOfScript>@35"
+          ],
+          "ubergraph_statements": [
+            "EX_LetObj<EX_LetObj>@4299 Assignment=EX_LocalVariable(Variable={New:{Path:[K2Node_CustomEvent_Instance]}}) Variable=EX_LocalVariable(Variable={New:{Path:[Temp_object_Variable]}})",
+            "EX_PopExecutionFlow<EX_PopExecutionFlow>@4318"
+          ]
+        }
+      ],
+      "key_ubergraph_anchors": {
+        "K2_ActivateAbility_entry": 6087,
+        "recover_coinflip_branch_jumpifnot_bIsRecoverCoinFlip": 6117,
+        "start_coinflip_branch": 6153,
+        "bust_branch": 6168,
+        "bust_function_jump_at_6909_to_6183_then_4319": 6909,
+        "GetGameInstanceSubsystem_BCS_PlayerProgressSubsystem": 4319,
+        "MarkFamWon": 4349,
+        "script_choice_CS_EVENT_010_00": 4410,
+        "script_choice_CS_Battle_Win": 4429,
+        "SwitchValue_and_RunScriptAsync": 4546,
+        "IsValid_check": 4631,
+        "PopExecutionFlowIfNot": 4660,
+        "bind_OnStarted": 4670,
+        "bind_OnCompleted": 4734,
+        "bind_OnAborted": 4798,
+        "bind_OnFailed": 4862,
+        "Activate": 4926,
+        "PopExecutionFlow_return": 4962,
+        "Start_CoinFlip_jump_at_7297_via_7160_push_7170": 7297,
+        "Create_WB_CoinFlip": 4963,
+        "AddToViewport_0": 5035,
+        "post_script_continuation_CalcVictoryCoinReward": 1596,
+        "post_script_continuation_AddCoin": 1646,
+        "post_script_continuation_Delay_3_0": 1687,
+        "post_script_continuation_Out_Coin_UI": 1485,
+        "post_script_continuation_OnPressedAccept": 1521,
+        "post_script_continuation_Turn_End": 875
+      },
+      "interpretation": "OnStarted/OnCompleted/OnAborted/OnFailed callbacks are identical wiring stubs: EX_LetObj stores Instance and EX_PopExecutionFlow returns. No script commands, coin award, HideCoinUI, Delay/OutCoinUI/Turn.End or transition is executed by any callback. Decoded script commands run inside the CBS_ScriptAsset via RunScriptAsync @4546. Coin/UI continuation belongs to the later widget/accept flow (@1521/@875/@1485/@1596/@1646/@1687), not the completion callbacks."
+    },
+    {
+      "name": "GA_MainGameState_BustBoth",
+      "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBoth.uasset",
+      "package": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBoth",
+      "export_count": 8,
+      "function_count": 6,
+      "ubergraph_statements": 28,
+      "callbacks": [
+        {
+          "callback": "OnFailed",
+          "export_index": 5,
+          "function_name": "OnFailed_01403D9A4A349D33227A68B66A3057ED",
+          "ubergraph_entry_offset": 508,
+          "function_statements": [
+            "EX_LetValueOnPersistentFrame<EX_LetValueOnPersistentFrame>@0 AssignmentExpression=EX_LocalVariable(Variable={New:{Path:[Instance]}}) DestinationProperty={New:{Path:[K2Node_CustomEvent_Instance_3]}}",
+            "EX_LocalFinalFunction<EX_LocalFinalFunction>@18 Parameters=[EX_IntConst(Value=508)] StackNode=Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBoth.GA_MainGameState_BustBoth_C:ExecuteUbergraph_GA_MainGameState_BustBoth'",
+            "EX_Return<EX_Return>@33 ReturnExpression=EX_Nothing()",
+            "EX_EndOfScript<EX_EndOfScript>@35"
+          ],
+          "ubergraph_statements": [
+            "EX_LetObj<EX_LetObj>@508 Assignment=EX_LocalVariable(Variable={New:{Path:[K2Node_CustomEvent_Instance_3]}}) Variable=EX_LocalVariable(Variable={New:{Path:[Temp_object_Variable]}})",
+            "EX_Jump<EX_Jump>@527 CodeOffset=10"
+          ]
+        },
+        {
+          "callback": "OnAborted",
+          "export_index": 3,
+          "function_name": "OnAborted_01403D9A4A349D33227A68B66A3057ED",
+          "ubergraph_entry_offset": 532,
+          "function_statements": [
+            "EX_LetValueOnPersistentFrame<EX_LetValueOnPersistentFrame>@0 AssignmentExpression=EX_LocalVariable(Variable={New:{Path:[Instance]}}) DestinationProperty={New:{Path:[K2Node_CustomEvent_Instance_2]}}",
+            "EX_LocalFinalFunction<EX_LocalFinalFunction>@18 Parameters=[EX_IntConst(Value=532)] StackNode=Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBoth.GA_MainGameState_BustBoth_C:ExecuteUbergraph_GA_MainGameState_BustBoth'",
+            "EX_Return<EX_Return>@33 ReturnExpression=EX_Nothing()",
+            "EX_EndOfScript<EX_EndOfScript>@35"
+          ],
+          "ubergraph_statements": [
+            "EX_LetObj<EX_LetObj>@532 Assignment=EX_LocalVariable(Variable={New:{Path:[K2Node_CustomEvent_Instance_2]}}) Variable=EX_LocalVariable(Variable={New:{Path:[Temp_object_Variable]}})",
+            "EX_Jump<EX_Jump>@551 CodeOffset=10"
+          ]
+        },
+        {
+          "callback": "OnCompleted",
+          "export_index": 4,
+          "function_name": "OnCompleted_01403D9A4A349D33227A68B66A3057ED",
+          "ubergraph_entry_offset": 556,
+          "function_statements": [
+            "EX_LetValueOnPersistentFrame<EX_LetValueOnPersistentFrame>@0 AssignmentExpression=EX_LocalVariable(Variable={New:{Path:[Instance]}}) DestinationProperty={New:{Path:[K2Node_CustomEvent_Instance_1]}}",
+            "EX_LocalFinalFunction<EX_LocalFinalFunction>@18 Parameters=[EX_IntConst(Value=556)] StackNode=Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBoth.GA_MainGameState_BustBoth_C:ExecuteUbergraph_GA_MainGameState_BustBoth'",
+            "EX_Return<EX_Return>@33 ReturnExpression=EX_Nothing()",
+            "EX_EndOfScript<EX_EndOfScript>@35"
+          ],
+          "ubergraph_statements": [
+            "EX_LetObj<EX_LetObj>@556 Assignment=EX_LocalVariable(Variable={New:{Path:[K2Node_CustomEvent_Instance_1]}}) Variable=EX_LocalVariable(Variable={New:{Path:[Temp_object_Variable]}})",
+            "EX_Jump<EX_Jump>@575 CodeOffset=10"
+          ]
+        },
+        {
+          "callback": "OnStarted",
+          "export_index": 6,
+          "function_name": "OnStarted_01403D9A4A349D33227A68B66A3057ED",
+          "ubergraph_entry_offset": 580,
+          "function_statements": [
+            "EX_LetValueOnPersistentFrame<EX_LetValueOnPersistentFrame>@0 AssignmentExpression=EX_LocalVariable(Variable={New:{Path:[Instance]}}) DestinationProperty={New:{Path:[K2Node_CustomEvent_Instance]}}",
+            "EX_LocalFinalFunction<EX_LocalFinalFunction>@18 Parameters=[EX_IntConst(Value=580)] StackNode=Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBoth.GA_MainGameState_BustBoth_C:ExecuteUbergraph_GA_MainGameState_BustBoth'",
+            "EX_Return<EX_Return>@33 ReturnExpression=EX_Nothing()",
+            "EX_EndOfScript<EX_EndOfScript>@35"
+          ],
+          "ubergraph_statements": [
+            "EX_LetObj<EX_LetObj>@580 Assignment=EX_LocalVariable(Variable={New:{Path:[K2Node_CustomEvent_Instance]}}) Variable=EX_LocalVariable(Variable={New:{Path:[Temp_object_Variable]}})",
+            "EX_Jump<EX_Jump>@599 CodeOffset=609"
+          ]
+        }
+      ],
+      "key_ubergraph_anchors": {
+        "ubergraph_computed_jump": 0,
+        "K2_EndAbility": 10,
+        "K2_ActivateAbility_jump_604_to_29": 604,
+        "RunScriptAsync_CS_Battle_Draw": 127,
+        "IsValid_168_jumpifnot_197_to_609": 168,
+        "bind_OnStarted_211": 211,
+        "add_multicast_OnFailed": 426,
+        "Activate": 467,
+        "OnCompleted_556_jump_575_to_10": 556,
+        "OnAborted_532_jump_551_to_10": 532,
+        "OnFailed_508_jump_527_to_10": 508,
+        "OnStarted_580_jump_599_to_609": 580,
+        "Return": 609
+      },
+      "interpretation": "K2_ActivateAbility @604 -> RunScriptAsync(CS_Battle_Draw) @127; OnStarted @580 is a store + jump to return; OnCompleted @556 -> @575 -> K2_EndAbility @10; OnAborted @532 -> @551 -> @10; OnFailed @508 -> @527 -> @10. Aborted/failed callbacks never execute CS_Battle_Draw commands (AddCoinBattleWin -> HideCoinUI -> RestartMainGame). Matches agent-46 digest."
+    }
+  ]
+}

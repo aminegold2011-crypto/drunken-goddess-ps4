@@ -1,0 +1,250 @@
+{
+ "schema": "fix12-agent53-f2-markfamwon-polarity-audit-v1",
+ "audit_version": "fix12-agent53-f2-markfamwon-polarity-v1",
+ "original_exe": {
+  "checked": false,
+  "skip_reason": "--skip-exe"
+ },
+ "original_kismet": {
+  "excerpt": "reports/evidence/fix12/agent-53/bustbartender_markfamwon_kismet_excerpt.json",
+  "source_blob_sha256": "6b35090c188cdc9fd710a17f5c18d64da2eddaa8b84c303f75cf03074de32334",
+  "mapping": {
+   "mark_fam_won_true": "CS_EVENT_010_00",
+   "mark_fam_won_false": "CS_Battle_Win"
+  }
+ },
+ "port": {
+  "source": "src/gameplay/main_game_session.cpp",
+  "tests": "tests/gameplay/test_main_game_session_results.cpp",
+  "mapping": {
+   "mark_fam_won_true": "CS_EVENT_010_00",
+   "mark_fam_won_false": "CS_Battle_Win"
+  },
+  "regression_assertions": {
+   "first_win_selects_event010": true,
+   "repeat_win_selects_battlewin": true,
+   "r15_cheer_first_win_event010": true
+  }
+ },
+ "expected_mapping": {
+  "first_win_fam_won_false_before_call": "CS_EVENT_010_00",
+  "repeat_win_fam_won_true_before_call": "CS_Battle_Win"
+ },
+ "checks": [
+  {
+   "id": "exe.impl.load_save_ptr",
+   "pass": null,
+   "skipped": true,
+   "detail": "--skip-exe"
+  },
+  {
+   "id": "exe.impl.cmp_bfamwon",
+   "pass": null,
+   "skipped": true,
+   "detail": "--skip-exe"
+  },
+  {
+   "id": "exe.impl.je_set_path",
+   "pass": null,
+   "skipped": true,
+   "detail": "--skip-exe"
+  },
+  {
+   "id": "exe.impl.already_set_returns_false",
+   "pass": null,
+   "skipped": true,
+   "detail": "--skip-exe"
+  },
+  {
+   "id": "exe.impl.already_set_ret",
+   "pass": null,
+   "skipped": true,
+   "detail": "--skip-exe"
+  },
+  {
+   "id": "exe.impl.newly_sets_bfamwon",
+   "pass": null,
+   "skipped": true,
+   "detail": "--skip-exe"
+  },
+  {
+   "id": "exe.impl.jne_return_true",
+   "pass": null,
+   "skipped": true,
+   "detail": "--skip-exe"
+  },
+  {
+   "id": "exe.impl.newly_returns_true",
+   "pass": null,
+   "skipped": true,
+   "detail": "--skip-exe"
+  },
+  {
+   "id": "exe.impl.ret_true",
+   "pass": null,
+   "skipped": true,
+   "detail": "--skip-exe"
+  },
+  {
+   "id": "exe.reset.xor_esi",
+   "pass": null,
+   "skipped": true,
+   "detail": "--skip-exe"
+  },
+  {
+   "id": "exe.reset.clears_bfamwon",
+   "pass": null,
+   "skipped": true,
+   "detail": "--skip-exe"
+  },
+  {
+   "id": "exe.sha256",
+   "pass": null,
+   "skipped": true,
+   "detail": "--skip-exe"
+  },
+  {
+   "id": "exe.pe_image_base",
+   "pass": null,
+   "skipped": true,
+   "detail": "--skip-exe"
+  },
+  {
+   "id": "exe.table.entry_101",
+   "pass": null,
+   "skipped": true,
+   "detail": "--skip-exe"
+  },
+  {
+   "id": "exe.table.entry_101_name",
+   "pass": null,
+   "skipped": true,
+   "detail": "--skip-exe"
+  },
+  {
+   "id": "exe.table.neighbors",
+   "pass": null,
+   "skipped": true,
+   "detail": "--skip-exe"
+  },
+  {
+   "id": "exe.thunk.call_impl",
+   "pass": null,
+   "skipped": true,
+   "detail": "--skip-exe"
+  },
+  {
+   "id": "exe.thunk.store_al_return",
+   "pass": null,
+   "skipped": true,
+   "detail": "--skip-exe"
+  },
+  {
+   "id": "exe.impl.branch_targets",
+   "pass": null,
+   "skipped": true,
+   "detail": "--skip-exe"
+  },
+  {
+   "id": "kismet.provenance",
+   "pass": true,
+   "detail": "Kismet excerpt provenance (BustBartender ubergraph, a46 state_probe)",
+   "expected": "ExecuteUbergraph_GA_MainGameState_BustBartender",
+   "actual": "ExecuteUbergraph_GA_MainGameState_BustBartender"
+  },
+  {
+   "id": "kismet.4349_calls_markfamwon",
+   "pass": true,
+   "detail": "@4349 calls MarkFamWon into CallFunc_MarkFamWon_ReturnValue"
+  },
+  {
+   "id": "kismet.4391_return_to_temp_bool",
+   "pass": true,
+   "detail": "@4391 Temp_bool_Variable = CallFunc_MarkFamWon_ReturnValue"
+  },
+  {
+   "id": "kismet.4410_var1_cs_event_010_00",
+   "pass": true,
+   "detail": "@4410 Temp_object_Variable_1 = CS_EVENT_010_00"
+  },
+  {
+   "id": "kismet.4429_var2_cs_battle_win",
+   "pass": true,
+   "detail": "@4429 Temp_object_Variable_2 = CS_Battle_Win"
+  },
+  {
+   "id": "kismet.4546_switch_true_event010_false_battlewin",
+   "pass": true,
+   "detail": "@4546 SwitchValue(Temp_bool_Variable): true->Temp_object_Variable_1 (CS_EVENT_010_00), false->Temp_object_Variable_2 (CS_Battle_Win), empty CBS_ScriptArgs, RunScriptAsync"
+  },
+  {
+   "id": "port.bustbartender_block_found",
+   "pass": true,
+   "detail": "BustBartenderState::on_enter block located in main_game_session.cpp"
+  },
+  {
+   "id": "port.newly_won_sampled_before_mark",
+   "pass": true,
+   "detail": "single mark_fam_won() call whose bool return (newly won 0->1) is used",
+   "expected": "one call to ctx.progress->mark_fam_won()",
+   "actual": "mark=5115 calls=1"
+  },
+  {
+   "id": "port.selector_newly_won_true_cs_event_010_00",
+   "pass": true,
+   "detail": "script_id = mark_fam_won_result ? \"CS_EVENT_010_00\" : \"CS_Battle_Win\""
+  },
+  {
+   "id": "port.no_inverted_was_fam_won_selector",
+   "pass": true,
+   "detail": "no already-won (was_fam_won) selector remains",
+   "expected": false,
+   "actual": false
+  },
+  {
+   "id": "port.trace_uses_markfamwon_return",
+   "pass": true,
+   "detail": "mark_fam_won / script_select traces record MarkFamWon=<newly won> -> <script>"
+  },
+  {
+   "id": "port.mapping_matches_original_kismet",
+   "pass": true,
+   "detail": "port selector mapping equals original Kismet SwitchValue mapping",
+   "expected": {
+    "mark_fam_won_true": "CS_EVENT_010_00",
+    "mark_fam_won_false": "CS_Battle_Win"
+   },
+   "actual": {
+    "mark_fam_won_true": "CS_EVENT_010_00",
+    "mark_fam_won_false": "CS_Battle_Win"
+   }
+  },
+  {
+   "id": "port.test_file_present",
+   "pass": true,
+   "detail": "tests/gameplay/test_main_game_session_results.cpp readable"
+  },
+  {
+   "id": "port.regression.first_win_selects_event010",
+   "pass": true,
+   "detail": "regression assertion present"
+  },
+  {
+   "id": "port.regression.repeat_win_selects_battlewin",
+   "pass": true,
+   "detail": "regression assertion present"
+  },
+  {
+   "id": "port.regression.r15_cheer_first_win_event010",
+   "pass": true,
+   "detail": "regression assertion present"
+  }
+ ],
+ "summary": {
+  "checked": 16,
+  "passed": 16,
+  "failed": 0,
+  "skipped": 19,
+  "result": "PASS"
+ }
+}

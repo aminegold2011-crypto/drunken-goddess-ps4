@@ -1,0 +1,4424 @@
+{
+  "schema": "dgps4.par03.boundary-audit.v1",
+  "task": "par03",
+  "row": "P03-D",
+  "owner": "agent-60",
+  "pinned_candidate": "origin/agent-2/p95 @ a520f1f10b4615923f5560f90e2937974afea171",
+  "original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "vectors_file": "C:\\dgps4-a60\\repo\\analysis\\parity\\par03_boundary_vectors.json",
+  "vectors_sha256": "c960b677c6358d666e32e2ea9999e8d999313c67b7762f3b2965c5dee790de14",
+  "vector_count": 171,
+  "actual_source": "harness:C:\\dgps4-a60\\work\\cand_par03\\build\\bin\\dg_p16_agent5_scoring_conformance.exe rc:0 stdout_sha256:8cf2019aa32c540588f6c5a419486a2ad2a31e0e43d2fcfae84a1b39130ae106",
+  "harness_command": [
+    "C:\\dgps4-a60\\work\\cand_par03\\build\\bin\\dg_p16_agent5_scoring_conformance.exe",
+    "--vectors",
+    "C:\\dgps4-a60\\repo\\analysis\\parity\\par03_boundary_vectors.json"
+  ],
+  "parse_errors": [],
+  "missing_outputs": [],
+  "unknown_check_vectors": [],
+  "run_errors": {},
+  "uninspected_vectors": [],
+  "summary": {
+    "boundary_total": 171,
+    "boundary_passed": 171,
+    "boundary_failed": 0,
+    "defect_probes_total": 7,
+    "defect_probes_fixed": 0,
+    "defect_probes_open": 7,
+    "defect_by_class": {
+      "M1": {
+        "total": 1,
+        "pass": 0,
+        "open": 1
+      },
+      "M5": {
+        "total": 3,
+        "pass": 0,
+        "open": 3
+      },
+      "M6": {
+        "total": 1,
+        "pass": 0,
+        "open": 1
+      },
+      "M2": {
+        "total": 1,
+        "pass": 0,
+        "open": 1
+      },
+      "M3": {
+        "total": 1,
+        "pass": 0,
+        "open": 1
+      }
+    },
+    "checks_total": 178,
+    "mismatch_count": 7,
+    "verdict": "BOUNDARY_PASS_KNOWN_DEFECTS_OPEN"
+  },
+  "mismatches": [
+    {
+      "check": "B29_effective_xp_diff257_hard15::defect_M1",
+      "vector": "B29_effective_xp_diff257_hard15",
+      "runner": "effective_total_xp",
+      "group": "defect",
+      "defect": "M1",
+      "kind": "fields",
+      "note": "exe uint8 difficulty: 0x101 low byte 1 -> Hard -> 55",
+      "subchecks": [
+        {
+          "path": "__root__",
+          "expected": 55,
+          "actual": 37,
+          "missing": false,
+          "pass": false
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "check": "B32_add_coin_clamp_zero::defect_M5",
+      "vector": "B32_add_coin_clamp_zero",
+      "runner": "add_coin",
+      "group": "defect",
+      "defect": "M5",
+      "kind": "fields",
+      "note": "exe AddCoinHelper mov r8d,1 at 0x144e128c6 -> COIN_ZERO save-stat value 1; port emits 0",
+      "subchecks": [
+        {
+          "path": "events[1]",
+          "expected": [
+            "COIN_ZERO",
+            {
+              "fname_va": 5495835608,
+              "value": 1
+            }
+          ],
+          "actual": [
+            "COIN_ZERO",
+            {
+              "fname_va": 5495835608,
+              "value": 0
+            }
+          ],
+          "missing": false,
+          "pass": false
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "check": "B37_set_coin_negative::defect_M5",
+      "vector": "B37_set_coin_negative",
+      "runner": "set_coin",
+      "group": "defect",
+      "defect": "M5",
+      "kind": "fields",
+      "note": "exe SetCoin wrapper mov r8b,1 -> COIN_ZERO value 1; port emits 0",
+      "subchecks": [
+        {
+          "path": "events[1]",
+          "expected": [
+            "COIN_ZERO",
+            {
+              "fname_va": 5495835608,
+              "value": 1
+            }
+          ],
+          "actual": [
+            "COIN_ZERO",
+            {
+              "fname_va": 5495835608,
+              "value": 0
+            }
+          ],
+          "missing": false,
+          "pass": false
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "check": "B40_set_coin_intmin::defect_M5",
+      "vector": "B40_set_coin_intmin",
+      "runner": "set_coin",
+      "group": "defect",
+      "defect": "M5",
+      "kind": "fields",
+      "note": "exe COIN_ZERO payload value 1; port emits 0",
+      "subchecks": [
+        {
+          "path": "events[1]",
+          "expected": [
+            "COIN_ZERO",
+            {
+              "fname_va": 5495835608,
+              "value": 1
+            }
+          ],
+          "actual": [
+            "COIN_ZERO",
+            {
+              "fname_va": 5495835608,
+              "value": 0
+            }
+          ],
+          "missing": false,
+          "pass": false
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "check": "B64_deck_special_byte256::defect_M6",
+      "vector": "B64_deck_special_byte256",
+      "runner": "calc_drink_deck_bonus",
+      "group": "defect",
+      "defect": "M6",
+      "kind": "fields",
+      "note": "exe cmp byte ptr [rsi+0x48],0 at 0x144deceb6 tests low byte: is_special=256 is NOT special; port emits special_count 1 bonus 35",
+      "subchecks": [
+        {
+          "path": "__root__",
+          "expected": {
+            "sum_alcohol": 30,
+            "special_count": 0,
+            "same_alcohol_count": 1,
+            "bonus": 30
+          },
+          "actual": {
+            "bonus": 35,
+            "same_alcohol_count": 1,
+            "special_count": 1,
+            "sum_alcohol": 30
+          },
+          "missing": false,
+          "pass": false
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "check": "B144_apply_row6::defect_M2",
+      "vector": "B144_apply_row6",
+      "runner": "apply_level_row",
+      "group": "defect",
+      "defect": "M2",
+      "kind": "fields",
+      "note": "exe ApplyLevelRow sets +0x41a and broadcasts +0xb0 byte 1 even when called directly; port leaves broadcast_flag 0",
+      "subchecks": [
+        {
+          "path": "state.broadcast_flag",
+          "expected": 1,
+          "actual": 0,
+          "missing": false,
+          "pass": false
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "check": "B148_xp_exact_level2::defect_M3",
+      "vector": "B148_xp_exact_level2",
+      "runner": "add_battle_xp",
+      "group": "defect",
+      "defect": "M3",
+      "kind": "fields",
+      "note": "exe order: +0x158 effective, +0xb0 one-shot (inside ApplyLevelRow) before +0x148 level; port puts one_shot last and injects synthetic alcohol_max_changed",
+      "subchecks": [
+        {
+          "path": "events",
+          "expected": [
+            [
+              "effective_xp_changed",
+              30
+            ],
+            [
+              "one_shot_flag_broadcast",
+              true
+            ],
+            [
+              "level_changed",
+              [
+                1,
+                2
+              ]
+            ]
+          ],
+          "actual": [
+            [
+              "effective_xp_changed",
+              30
+            ],
+            [
+              "alcohol_max_changed",
+              [
+                0,
+                16
+              ]
+            ],
+            [
+              "level_changed",
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              "one_shot_flag_broadcast",
+              true
+            ]
+          ],
+          "missing": false,
+          "pass": false
+        }
+      ],
+      "status": "FAIL"
+    }
+  ],
+  "checks": [
+    {
+      "check": "B01_get_level_row_0",
+      "vector": "B01_get_level_row_0",
+      "runner": "get_level_row",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "1-based lookup: level 0 -> null",
+      "expected": null,
+      "actual": null,
+      "status": "PASS"
+    },
+    {
+      "check": "B02_get_level_row_neg1",
+      "vector": "B02_get_level_row_neg1",
+      "runner": "get_level_row",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "negative level -> null",
+      "expected": null,
+      "actual": null,
+      "status": "PASS"
+    },
+    {
+      "check": "B03_get_level_row_21",
+      "vector": "B03_get_level_row_21",
+      "runner": "get_level_row",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "beyond 20 rows -> null",
+      "expected": null,
+      "actual": null,
+      "status": "PASS"
+    },
+    {
+      "check": "B04_get_level_row_20",
+      "vector": "B04_get_level_row_20",
+      "runner": "get_level_row",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "row 20 exact values from DT_PlayerLevelStatus",
+      "expected": {
+        "AlcoholMax": 34,
+        "HandLimit": 7,
+        "LP": 3,
+        "SoulCapacity": 7,
+        "SoulVariety": 13,
+        "TrickCount": 2,
+        "XPToThisLevel": 125,
+        "XPToThisLevelHard": 191
+      },
+      "actual": {
+        "AlcoholMax": 34,
+        "HandLimit": 7,
+        "LP": 3,
+        "SoulCapacity": 7,
+        "SoulVariety": 13,
+        "TrickCount": 2,
+        "XPToThisLevel": 125,
+        "XPToThisLevelHard": 191
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "B05_get_level_row_rows_null",
+      "vector": "B05_get_level_row_rows_null",
+      "runner": "get_level_row",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "null rows -> null",
+      "expected": null,
+      "actual": null,
+      "status": "PASS"
+    },
+    {
+      "check": "B06_max_level_null_rows",
+      "vector": "B06_max_level_null_rows",
+      "runner": "max_player_level",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "null rows default count 20",
+      "expected": 20,
+      "actual": 20,
+      "status": "PASS"
+    },
+    {
+      "check": "B07_max_level_empty_rows",
+      "vector": "B07_max_level_empty_rows",
+      "runner": "max_player_level",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "empty rows max(count,1)=1",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "check": "B08_max_level_override_0",
+      "vector": "B08_max_level_override_0",
+      "runner": "max_player_level",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "override<1 ignored",
+      "expected": 20,
+      "actual": 20,
+      "status": "PASS"
+    },
+    {
+      "check": "B09_max_level_override_25",
+      "vector": "B09_max_level_override_25",
+      "runner": "max_player_level",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "override clamped to row count",
+      "expected": 20,
+      "actual": 20,
+      "status": "PASS"
+    },
+    {
+      "check": "B10_max_level_override_5",
+      "vector": "B10_max_level_override_5",
+      "runner": "max_player_level",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "override 5 < 20",
+      "expected": 5,
+      "actual": 5,
+      "status": "PASS"
+    },
+    {
+      "check": "B11_cum_rows_null",
+      "vector": "B11_cum_rows_null",
+      "runner": "cumulative_xp_table",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "null rows -> empty table",
+      "expected": [],
+      "actual": [],
+      "status": "PASS"
+    },
+    {
+      "check": "B12_cum_rows_empty",
+      "vector": "B12_cum_rows_empty",
+      "runner": "cumulative_xp_table",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "empty rows -> row1 missing -> break -> []",
+      "expected": [],
+      "actual": [],
+      "status": "PASS"
+    },
+    {
+      "check": "B13_cum_single_row1",
+      "vector": "B13_cum_single_row1",
+      "runner": "cumulative_xp_table",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "row1 XP 0 -> [0]",
+      "expected": [
+        0
+      ],
+      "actual": [
+        0
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B14_cum_override1",
+      "vector": "B14_cum_override1",
+      "runner": "cumulative_xp_table",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "override 1 -> only row1 (XP 0)",
+      "expected": [
+        0
+      ],
+      "actual": [
+        0
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B15_cum_hard_override1",
+      "vector": "B15_cum_hard_override1",
+      "runner": "cumulative_xp_table",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "hard row1 XPToThisLevelHard 0 -> [0]",
+      "expected": [
+        0
+      ],
+      "actual": [
+        0
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B16_calc_level_xp0",
+      "vector": "B16_calc_level_xp0",
+      "runner": "calc_level_for_xp",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "xp 0 -> level 1",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "check": "B17_calc_level_xp29",
+      "vector": "B17_calc_level_xp29",
+      "runner": "calc_level_for_xp",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "29 < row2 XP 30 -> level 1",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "check": "B18_calc_level_xp30_norm",
+      "vector": "B18_calc_level_xp30_norm",
+      "runner": "calc_level_for_xp",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "xp==30: i2 acc30 not <, i3 acc63 -> 2",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "check": "B19_calc_level_xp30_hard",
+      "vector": "B19_calc_level_xp30_hard",
+      "runner": "calc_level_for_xp",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "hard row2 XP 33: 30<33 -> 1",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "check": "B20_calc_level_xp33_hard",
+      "vector": "B20_calc_level_xp33_hard",
+      "runner": "calc_level_for_xp",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "hard: 33 not <33, next acc71 -> 2",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "check": "B21_calc_level_xp_max",
+      "vector": "B21_calc_level_xp_max",
+      "runner": "calc_level_for_xp",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "INT_MAX finishes loop -> max_level 20",
+      "expected": 20,
+      "actual": 20,
+      "status": "PASS"
+    },
+    {
+      "check": "B22_calc_level_xp_neg1",
+      "vector": "B22_calc_level_xp_neg1",
+      "runner": "calc_level_for_xp",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "negative xp -> i1 acc0: -1<0 -> max(1,0)=1",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "check": "B23_calc_level_rows_null",
+      "vector": "B23_calc_level_rows_null",
+      "runner": "calc_level_for_xp",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "null rows -> 1",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "check": "B24_effective_xp_zero_hard15",
+      "vector": "B24_effective_xp_zero_hard15",
+      "runner": "effective_total_xp",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "0 * 1.5 = 0",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "B25_effective_xp_37_hard15",
+      "vector": "B25_effective_xp_37_hard15",
+      "runner": "effective_total_xp",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "floor(37*1.5)=55 (Hard XPMultiplier 1.5)",
+      "expected": 55,
+      "actual": 55,
+      "status": "PASS"
+    },
+    {
+      "check": "B26_effective_xp_neg5_hard15",
+      "vector": "B26_effective_xp_neg5_hard15",
+      "runner": "effective_total_xp",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "raw total clamped >=0 before multiply",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "B27_effective_xp_max_norm",
+      "vector": "B27_effective_xp_max_norm",
+      "runner": "effective_total_xp",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "Normal multiplier 1.0",
+      "expected": 2147483647,
+      "actual": 2147483647,
+      "status": "PASS"
+    },
+    {
+      "check": "B28_effective_xp_max_hard15",
+      "vector": "B28_effective_xp_max_hard15",
+      "runner": "effective_total_xp",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "floor(INT_MAX*1.5) clamped to INT_MAX",
+      "expected": 2147483647,
+      "actual": 2147483647,
+      "status": "PASS"
+    },
+    {
+      "check": "B29_effective_xp_diff257_hard15::defect_M1",
+      "vector": "B29_effective_xp_diff257_hard15",
+      "runner": "effective_total_xp",
+      "group": "defect",
+      "defect": "M1",
+      "kind": "fields",
+      "note": "exe uint8 difficulty: 0x101 low byte 1 -> Hard -> 55",
+      "subchecks": [
+        {
+          "path": "__root__",
+          "expected": 55,
+          "actual": 37,
+          "missing": false,
+          "pass": false
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "check": "B30_add_coin_zero_delta",
+      "vector": "B30_add_coin_zero_delta",
+      "runner": "add_coin",
+      "group": "boundary",
+      "defect": null,
+      "kind": "fields",
+      "note": "delta 0: new==old early-out, no store/broadcast",
+      "subchecks": [
+        {
+          "path": "return",
+          "expected": 100,
+          "actual": 100,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.coin",
+          "expected": 100,
+          "actual": 100,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.broadcast_flag",
+          "expected": 0,
+          "actual": 0,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "events",
+          "expected": [],
+          "actual": [],
+          "missing": false,
+          "pass": true
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B31_add_coin_from_zero_50",
+      "vector": "B31_add_coin_from_zero_50",
+      "runner": "add_coin",
+      "group": "boundary",
+      "defect": null,
+      "kind": "fields",
+      "note": "from 0: no COIN_ZERO (old not > 0), COIN_EARNED then one-shot",
+      "subchecks": [
+        {
+          "path": "return",
+          "expected": 50,
+          "actual": 50,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.coin",
+          "expected": 50,
+          "actual": 50,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.broadcast_flag",
+          "expected": 1,
+          "actual": 1,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "events",
+          "expected": [
+            [
+              "coin_changed_0x40",
+              [
+                0,
+                50
+              ]
+            ],
+            [
+              "COIN_EARNED",
+              {
+                "amount": 50,
+                "fname_va": 5495835632
+              }
+            ],
+            [
+              "one_shot_flag_broadcast",
+              true
+            ]
+          ],
+          "actual": [
+            [
+              "coin_changed_0x40",
+              [
+                0,
+                50
+              ]
+            ],
+            [
+              "COIN_EARNED",
+              {
+                "amount": 50,
+                "fname_va": 5495835632
+              }
+            ],
+            [
+              "one_shot_flag_broadcast",
+              true
+            ]
+          ],
+          "missing": false,
+          "pass": true
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B32_add_coin_clamp_zero",
+      "vector": "B32_add_coin_clamp_zero",
+      "runner": "add_coin",
+      "group": "boundary",
+      "defect": null,
+      "kind": "fields",
+      "note": "10 + (-25) clamps to 0",
+      "subchecks": [
+        {
+          "path": "return",
+          "expected": 0,
+          "actual": 0,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.coin",
+          "expected": 0,
+          "actual": 0,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.broadcast_flag",
+          "expected": 1,
+          "actual": 1,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "events[0]",
+          "expected": [
+            "coin_changed_0x40",
+            [
+              10,
+              0
+            ]
+          ],
+          "actual": [
+            "coin_changed_0x40",
+            [
+              10,
+              0
+            ]
+          ],
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "events[2]",
+          "expected": [
+            "one_shot_flag_broadcast",
+            true
+          ],
+          "actual": [
+            "one_shot_flag_broadcast",
+            true
+          ],
+          "missing": false,
+          "pass": true
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B32_add_coin_clamp_zero::defect_M5",
+      "vector": "B32_add_coin_clamp_zero",
+      "runner": "add_coin",
+      "group": "defect",
+      "defect": "M5",
+      "kind": "fields",
+      "note": "exe AddCoinHelper mov r8d,1 at 0x144e128c6 -> COIN_ZERO save-stat value 1; port emits 0",
+      "subchecks": [
+        {
+          "path": "events[1]",
+          "expected": [
+            "COIN_ZERO",
+            {
+              "fname_va": 5495835608,
+              "value": 1
+            }
+          ],
+          "actual": [
+            "COIN_ZERO",
+            {
+              "fname_va": 5495835608,
+              "value": 0
+            }
+          ],
+          "missing": false,
+          "pass": false
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "check": "B33_add_coin_intmax_overflow",
+      "vector": "B33_add_coin_intmax_overflow",
+      "runner": "add_coin",
+      "group": "boundary",
+      "defect": null,
+      "kind": "fields",
+      "note": "INT_MAX + 100 saturates to INT_MAX == old -> early-out",
+      "subchecks": [
+        {
+          "path": "return",
+          "expected": 2147483647,
+          "actual": 2147483647,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.coin",
+          "expected": 2147483647,
+          "actual": 2147483647,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.broadcast_flag",
+          "expected": 0,
+          "actual": 0,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "events",
+          "expected": [],
+          "actual": [],
+          "missing": false,
+          "pass": true
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B34_add_coin_rule_cap_999",
+      "vector": "B34_add_coin_rule_cap_999",
+      "runner": "add_coin",
+      "group": "boundary",
+      "defect": null,
+      "kind": "fields",
+      "note": "default MaxCoins 999 clamps 1010 -> 999",
+      "subchecks": [
+        {
+          "path": "return",
+          "expected": 999,
+          "actual": 999,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.coin",
+          "expected": 999,
+          "actual": 999,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.broadcast_flag",
+          "expected": 1,
+          "actual": 1,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "events",
+          "expected": [
+            [
+              "coin_changed_0x40",
+              [
+                990,
+                999
+              ]
+            ],
+            [
+              "COIN_EARNED",
+              {
+                "amount": 9,
+                "fname_va": 5495835632
+              }
+            ],
+            [
+              "one_shot_flag_broadcast",
+              true
+            ]
+          ],
+          "actual": [
+            [
+              "coin_changed_0x40",
+              [
+                990,
+                999
+              ]
+            ],
+            [
+              "COIN_EARNED",
+              {
+                "amount": 9,
+                "fname_va": 5495835632
+              }
+            ],
+            [
+              "one_shot_flag_broadcast",
+              true
+            ]
+          ],
+          "missing": false,
+          "pass": true
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B35_add_coin_already_flagged",
+      "vector": "B35_add_coin_already_flagged",
+      "runner": "add_coin",
+      "group": "boundary",
+      "defect": null,
+      "kind": "fields",
+      "note": "broadcast_flag already 1 -> no second one-shot broadcast",
+      "subchecks": [
+        {
+          "path": "return",
+          "expected": 105,
+          "actual": 105,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.coin",
+          "expected": 105,
+          "actual": 105,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.broadcast_flag",
+          "expected": 1,
+          "actual": 1,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "events",
+          "expected": [
+            [
+              "coin_changed_0x40",
+              [
+                100,
+                105
+              ]
+            ],
+            [
+              "COIN_EARNED",
+              {
+                "amount": 5,
+                "fname_va": 5495835632
+              }
+            ]
+          ],
+          "actual": [
+            [
+              "coin_changed_0x40",
+              [
+                100,
+                105
+              ]
+            ],
+            [
+              "COIN_EARNED",
+              {
+                "amount": 5,
+                "fname_va": 5495835632
+              }
+            ]
+          ],
+          "missing": false,
+          "pass": true
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B36_add_coin_gain_false",
+      "vector": "B36_add_coin_gain_false",
+      "runner": "add_coin",
+      "group": "boundary",
+      "defect": null,
+      "kind": "fields",
+      "note": "broadcast_gain=false suppresses COIN_EARNED",
+      "subchecks": [
+        {
+          "path": "return",
+          "expected": 105,
+          "actual": 105,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.coin",
+          "expected": 105,
+          "actual": 105,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.broadcast_flag",
+          "expected": 1,
+          "actual": 1,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "events",
+          "expected": [
+            [
+              "coin_changed_0x40",
+              [
+                100,
+                105
+              ]
+            ],
+            [
+              "one_shot_flag_broadcast",
+              true
+            ]
+          ],
+          "actual": [
+            [
+              "coin_changed_0x40",
+              [
+                100,
+                105
+              ]
+            ],
+            [
+              "one_shot_flag_broadcast",
+              true
+            ]
+          ],
+          "missing": false,
+          "pass": true
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B37_set_coin_negative",
+      "vector": "B37_set_coin_negative",
+      "runner": "set_coin",
+      "group": "boundary",
+      "defect": null,
+      "kind": "fields",
+      "note": "SetCoin wrapper r8b=1, value -5 clamps to 0",
+      "subchecks": [
+        {
+          "path": "return",
+          "expected": 0,
+          "actual": 0,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.coin",
+          "expected": 0,
+          "actual": 0,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.broadcast_flag",
+          "expected": 1,
+          "actual": 1,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "events[0]",
+          "expected": [
+            "coin_changed_0x40",
+            [
+              300,
+              0
+            ]
+          ],
+          "actual": [
+            "coin_changed_0x40",
+            [
+              300,
+              0
+            ]
+          ],
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "events[2]",
+          "expected": [
+            "one_shot_flag_broadcast",
+            true
+          ],
+          "actual": [
+            "one_shot_flag_broadcast",
+            true
+          ],
+          "missing": false,
+          "pass": true
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B37_set_coin_negative::defect_M5",
+      "vector": "B37_set_coin_negative",
+      "runner": "set_coin",
+      "group": "defect",
+      "defect": "M5",
+      "kind": "fields",
+      "note": "exe SetCoin wrapper mov r8b,1 -> COIN_ZERO value 1; port emits 0",
+      "subchecks": [
+        {
+          "path": "events[1]",
+          "expected": [
+            "COIN_ZERO",
+            {
+              "fname_va": 5495835608,
+              "value": 1
+            }
+          ],
+          "actual": [
+            "COIN_ZERO",
+            {
+              "fname_va": 5495835608,
+              "value": 0
+            }
+          ],
+          "missing": false,
+          "pass": false
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "check": "B38_set_coin_same",
+      "vector": "B38_set_coin_same",
+      "runner": "set_coin",
+      "group": "boundary",
+      "defect": null,
+      "kind": "fields",
+      "note": "same value early-out",
+      "subchecks": [
+        {
+          "path": "return",
+          "expected": 120,
+          "actual": 120,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.coin",
+          "expected": 120,
+          "actual": 120,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.broadcast_flag",
+          "expected": 0,
+          "actual": 0,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "events",
+          "expected": [],
+          "actual": [],
+          "missing": false,
+          "pass": true
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B39_set_coin_cap_999",
+      "vector": "B39_set_coin_cap_999",
+      "runner": "set_coin",
+      "group": "boundary",
+      "defect": null,
+      "kind": "fields",
+      "note": "5000 capped to MaxCoins 999",
+      "subchecks": [
+        {
+          "path": "return",
+          "expected": 999,
+          "actual": 999,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.coin",
+          "expected": 999,
+          "actual": 999,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.broadcast_flag",
+          "expected": 1,
+          "actual": 1,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "events",
+          "expected": [
+            [
+              "coin_changed_0x40",
+              [
+                0,
+                999
+              ]
+            ],
+            [
+              "COIN_EARNED",
+              {
+                "amount": 999,
+                "fname_va": 5495835632
+              }
+            ],
+            [
+              "one_shot_flag_broadcast",
+              true
+            ]
+          ],
+          "actual": [
+            [
+              "coin_changed_0x40",
+              [
+                0,
+                999
+              ]
+            ],
+            [
+              "COIN_EARNED",
+              {
+                "amount": 999,
+                "fname_va": 5495835632
+              }
+            ],
+            [
+              "one_shot_flag_broadcast",
+              true
+            ]
+          ],
+          "missing": false,
+          "pass": true
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B40_set_coin_intmin",
+      "vector": "B40_set_coin_intmin",
+      "runner": "set_coin",
+      "group": "boundary",
+      "defect": null,
+      "kind": "fields",
+      "note": "INT_MIN clamps to 0",
+      "subchecks": [
+        {
+          "path": "return",
+          "expected": 0,
+          "actual": 0,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.coin",
+          "expected": 0,
+          "actual": 0,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.broadcast_flag",
+          "expected": 1,
+          "actual": 1,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "events[0]",
+          "expected": [
+            "coin_changed_0x40",
+            [
+              300,
+              0
+            ]
+          ],
+          "actual": [
+            "coin_changed_0x40",
+            [
+              300,
+              0
+            ]
+          ],
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "events[2]",
+          "expected": [
+            "one_shot_flag_broadcast",
+            true
+          ],
+          "actual": [
+            "one_shot_flag_broadcast",
+            true
+          ],
+          "missing": false,
+          "pass": true
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B40_set_coin_intmin::defect_M5",
+      "vector": "B40_set_coin_intmin",
+      "runner": "set_coin",
+      "group": "defect",
+      "defect": "M5",
+      "kind": "fields",
+      "note": "exe COIN_ZERO payload value 1; port emits 0",
+      "subchecks": [
+        {
+          "path": "events[1]",
+          "expected": [
+            "COIN_ZERO",
+            {
+              "fname_va": 5495835608,
+              "value": 1
+            }
+          ],
+          "actual": [
+            "COIN_ZERO",
+            {
+              "fname_va": 5495835608,
+              "value": 0
+            }
+          ],
+          "missing": false,
+          "pass": false
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "check": "B41_victory_zero",
+      "vector": "B41_victory_zero",
+      "runner": "calc_victory_coin_reward",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "all zero -> 0",
+      "expected": {
+        "multiplier": 2,
+        "alcohol_sum": 0,
+        "base": 0,
+        "overkill": false,
+        "pre_multiplier_reward": 0,
+        "reward": 0
+      },
+      "actual": {
+        "alcohol_sum": 0,
+        "base": 0,
+        "multiplier": 2,
+        "overkill": false,
+        "pre_multiplier_reward": 0,
+        "reward": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "B42_victory_null_fam",
+      "vector": "B42_victory_null_fam",
+      "runner": "calc_victory_coin_reward",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "null fam contributes 0",
+      "expected": {
+        "multiplier": 2,
+        "alcohol_sum": 7,
+        "base": 14,
+        "overkill": false,
+        "pre_multiplier_reward": 14,
+        "reward": 14
+      },
+      "actual": {
+        "alcohol_sum": 7,
+        "base": 14,
+        "multiplier": 2,
+        "overkill": false,
+        "pre_multiplier_reward": 14,
+        "reward": 14
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "B43_victory_overkill_below_margin",
+      "vector": "B43_victory_overkill_below_margin",
+      "runner": "calc_victory_coin_reward",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "excess 9 < default margin 10",
+      "expected": {
+        "multiplier": 2,
+        "alcohol_sum": 20,
+        "base": 40,
+        "overkill": false,
+        "pre_multiplier_reward": 40,
+        "reward": 40
+      },
+      "actual": {
+        "alcohol_sum": 20,
+        "base": 40,
+        "multiplier": 2,
+        "overkill": false,
+        "pre_multiplier_reward": 40,
+        "reward": 40
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "B44_victory_overkill_at_margin",
+      "vector": "B44_victory_overkill_at_margin",
+      "runner": "calc_victory_coin_reward",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "excess 10 >= 10: 2*21 + 10*5 = 92",
+      "expected": {
+        "multiplier": 2,
+        "alcohol_sum": 21,
+        "base": 92,
+        "overkill": true,
+        "pre_multiplier_reward": 92,
+        "reward": 92
+      },
+      "actual": {
+        "alcohol_sum": 21,
+        "base": 92,
+        "multiplier": 2,
+        "overkill": true,
+        "pre_multiplier_reward": 92,
+        "reward": 92
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "B45_victory_overkill_status_flag1",
+      "vector": "B45_victory_overkill_status_flag1",
+      "runner": "calc_victory_coin_reward",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "player_status byte_0x120 != 0 disables overkill",
+      "expected": {
+        "multiplier": 2,
+        "alcohol_sum": 21,
+        "base": 42,
+        "overkill": false,
+        "pre_multiplier_reward": 42,
+        "reward": 42
+      },
+      "actual": {
+        "alcohol_sum": 21,
+        "base": 42,
+        "multiplier": 2,
+        "overkill": false,
+        "pre_multiplier_reward": 42,
+        "reward": 42
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "B46_victory_overkill_margin5_per3",
+      "vector": "B46_victory_overkill_margin5_per3",
+      "runner": "calc_victory_coin_reward",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "margin 5, per-alcohol 3: 2*15 + 5*3 = 45",
+      "expected": {
+        "multiplier": 2,
+        "alcohol_sum": 15,
+        "base": 45,
+        "overkill": true,
+        "pre_multiplier_reward": 45,
+        "reward": 45
+      },
+      "actual": {
+        "alcohol_sum": 15,
+        "base": 45,
+        "multiplier": 2,
+        "overkill": true,
+        "pre_multiplier_reward": 45,
+        "reward": 45
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "B47_victory_overkill_per_neg",
+      "vector": "B47_victory_overkill_per_neg",
+      "runner": "calc_victory_coin_reward",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "negative per-alcohol clamped to 0",
+      "expected": {
+        "multiplier": 2,
+        "alcohol_sum": 20,
+        "base": 40,
+        "overkill": true,
+        "pre_multiplier_reward": 40,
+        "reward": 40
+      },
+      "actual": {
+        "alcohol_sum": 20,
+        "base": 40,
+        "multiplier": 2,
+        "overkill": true,
+        "pre_multiplier_reward": 40,
+        "reward": 40
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "B48_victory_level_mult_neg",
+      "vector": "B48_victory_level_mult_neg",
+      "runner": "calc_victory_coin_reward",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "negative level multiplier -> 0",
+      "expected": {
+        "multiplier": 0,
+        "alcohol_sum": 15,
+        "base": 0,
+        "overkill": false,
+        "pre_multiplier_reward": 0,
+        "reward": 0
+      },
+      "actual": {
+        "alcohol_sum": 15,
+        "base": 0,
+        "multiplier": 0,
+        "overkill": false,
+        "pre_multiplier_reward": 0,
+        "reward": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "B49_victory_level_mult_null",
+      "vector": "B49_victory_level_mult_null",
+      "runner": "calc_victory_coin_reward",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "null multiplier fallback 2",
+      "expected": {
+        "multiplier": 2,
+        "alcohol_sum": 15,
+        "base": 30,
+        "overkill": false,
+        "pre_multiplier_reward": 30,
+        "reward": 30
+      },
+      "actual": {
+        "alcohol_sum": 15,
+        "base": 30,
+        "multiplier": 2,
+        "overkill": false,
+        "pre_multiplier_reward": 30,
+        "reward": 30
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "B50_victory_multiplier_inf",
+      "vector": "B50_victory_multiplier_inf",
+      "runner": "calc_victory_coin_reward",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "_finite(+inf)=0 -> multiplier a falls back 1.0; 30*1*1.5=45",
+      "expected": {
+        "multiplier": 2,
+        "alcohol_sum": 15,
+        "base": 30,
+        "overkill": false,
+        "pre_multiplier_reward": 30,
+        "reward": 45
+      },
+      "actual": {
+        "alcohol_sum": 15,
+        "base": 30,
+        "multiplier": 2,
+        "overkill": false,
+        "pre_multiplier_reward": 30,
+        "reward": 45
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "B51_excess_zero",
+      "vector": "B51_excess_zero",
+      "runner": "get_excess_alcohol",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "10-10=0",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "B52_excess_negative",
+      "vector": "B52_excess_negative",
+      "runner": "get_excess_alcohol",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "5-10<0 -> 0",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "B53_excess_null",
+      "vector": "B53_excess_null",
+      "runner": "get_excess_alcohol",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "null fam -> 0",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "B54_excess_pos",
+      "vector": "B54_excess_pos",
+      "runner": "get_excess_alcohol",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "25-10=15",
+      "expected": 15,
+      "actual": 15,
+      "status": "PASS"
+    },
+    {
+      "check": "B55_overkill_margin_min1",
+      "vector": "B55_overkill_margin_min1",
+      "runner": "is_fam_overkill",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "margin max(1,0)=1, excess 1 >= 1, status 0",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "check": "B56_overkill_excess_zero",
+      "vector": "B56_overkill_excess_zero",
+      "runner": "is_fam_overkill",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "excess 0 < 1",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "check": "B57_overkill_null_status",
+      "vector": "B57_overkill_null_status",
+      "runner": "is_fam_overkill",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "null player_status -> false",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "check": "B58_overkill_default_margin_exact",
+      "vector": "B58_overkill_default_margin_exact",
+      "runner": "is_fam_overkill",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "excess 10 >= default 10",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "check": "B59_deck_empty",
+      "vector": "B59_deck_empty",
+      "runner": "calc_drink_deck_bonus",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "empty deck",
+      "expected": {
+        "sum_alcohol": 0,
+        "special_count": 0,
+        "same_alcohol_count": 0,
+        "bonus": 0
+      },
+      "actual": {
+        "bonus": 0,
+        "same_alcohol_count": 0,
+        "special_count": 0,
+        "sum_alcohol": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "B60_deck_negative_sum",
+      "vector": "B60_deck_negative_sum",
+      "runner": "calc_drink_deck_bonus",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "negative base -> bonus 0",
+      "expected": {
+        "sum_alcohol": -10,
+        "special_count": 0,
+        "same_alcohol_count": 1,
+        "bonus": 0
+      },
+      "actual": {
+        "bonus": 0,
+        "same_alcohol_count": 1,
+        "special_count": 0,
+        "sum_alcohol": -10
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "B61_deck_pair_tie",
+      "vector": "B61_deck_pair_tie",
+      "runner": "calc_drink_deck_bonus",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "same==2: trunc(10*1.5)=15",
+      "expected": {
+        "sum_alcohol": 10,
+        "special_count": 0,
+        "same_alcohol_count": 2,
+        "bonus": 15
+      },
+      "actual": {
+        "bonus": 15,
+        "same_alcohol_count": 2,
+        "special_count": 0,
+        "sum_alcohol": 10
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "B62_deck_triple",
+      "vector": "B62_deck_triple",
+      "runner": "calc_drink_deck_bonus",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "same==3: 12*2=24",
+      "expected": {
+        "sum_alcohol": 12,
+        "special_count": 0,
+        "same_alcohol_count": 3,
+        "bonus": 24
+      },
+      "actual": {
+        "bonus": 24,
+        "same_alcohol_count": 3,
+        "special_count": 0,
+        "sum_alcohol": 12
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "B63_deck_special_count",
+      "vector": "B63_deck_special_count",
+      "runner": "calc_drink_deck_bonus",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "3 + 5*2 = 13",
+      "expected": {
+        "sum_alcohol": 3,
+        "special_count": 2,
+        "same_alcohol_count": 1,
+        "bonus": 13
+      },
+      "actual": {
+        "bonus": 13,
+        "same_alcohol_count": 1,
+        "special_count": 2,
+        "sum_alcohol": 3
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "B64_deck_special_byte256::defect_M6",
+      "vector": "B64_deck_special_byte256",
+      "runner": "calc_drink_deck_bonus",
+      "group": "defect",
+      "defect": "M6",
+      "kind": "fields",
+      "note": "exe cmp byte ptr [rsi+0x48],0 at 0x144deceb6 tests low byte: is_special=256 is NOT special; port emits special_count 1 bonus 35",
+      "subchecks": [
+        {
+          "path": "__root__",
+          "expected": {
+            "sum_alcohol": 30,
+            "special_count": 0,
+            "same_alcohol_count": 1,
+            "bonus": 30
+          },
+          "actual": {
+            "bonus": 35,
+            "same_alcohol_count": 1,
+            "special_count": 1,
+            "sum_alcohol": 30
+          },
+          "missing": false,
+          "pass": false
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "check": "B65_deck_mult_zero",
+      "vector": "B65_deck_mult_zero",
+      "runner": "calc_drink_deck_bonus",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "mult_a 0 -> bonus 0",
+      "expected": {
+        "sum_alcohol": 10,
+        "special_count": 0,
+        "same_alcohol_count": 1,
+        "bonus": 0
+      },
+      "actual": {
+        "bonus": 0,
+        "same_alcohol_count": 1,
+        "special_count": 0,
+        "sum_alcohol": 10
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "B66_deck_mult_neg",
+      "vector": "B66_deck_mult_neg",
+      "runner": "calc_drink_deck_bonus",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "negative mult_a -> fallback 1.0",
+      "expected": {
+        "sum_alcohol": 10,
+        "special_count": 0,
+        "same_alcohol_count": 1,
+        "bonus": 10
+      },
+      "actual": {
+        "bonus": 10,
+        "same_alcohol_count": 1,
+        "special_count": 0,
+        "sum_alcohol": 10
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "B67_mult_reward_zero",
+      "vector": "B67_mult_reward_zero",
+      "runner": "apply_coin_gained_multiplier",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "reward 0 early-out",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "B68_mult_reward_neg",
+      "vector": "B68_mult_reward_neg",
+      "runner": "apply_coin_gained_multiplier",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "reward<=0 returned unchanged",
+      "expected": -10,
+      "actual": -10,
+      "status": "PASS"
+    },
+    {
+      "check": "B69_mult_reward_1",
+      "vector": "B69_mult_reward_1",
+      "runner": "apply_coin_gained_multiplier",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "floor(1*1.5*1.5)=floor(2.25)=2",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "check": "B70_mult_inf_a",
+      "vector": "B70_mult_inf_a",
+      "runner": "apply_coin_gained_multiplier",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "_finite(+inf)=0 -> a=1.0; 100*1*2=200",
+      "expected": 200,
+      "actual": 200,
+      "status": "PASS"
+    },
+    {
+      "check": "B71_mult_neg_a",
+      "vector": "B71_mult_neg_a",
+      "runner": "apply_coin_gained_multiplier",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "negative a -> 1.0",
+      "expected": 100,
+      "actual": 100,
+      "status": "PASS"
+    },
+    {
+      "check": "B72_mult_nan_a",
+      "vector": "B72_mult_nan_a",
+      "runner": "apply_coin_gained_multiplier",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "NaN a -> 1.0; 100*1*1.5=150",
+      "expected": 150,
+      "actual": 150,
+      "status": "PASS"
+    },
+    {
+      "check": "B73_mult_huge_clamp",
+      "vector": "B73_mult_huge_clamp",
+      "runner": "apply_coin_gained_multiplier",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "floor(INT_MAX*4) clamped INT_MAX",
+      "expected": 2147483647,
+      "actual": 2147483647,
+      "status": "PASS"
+    },
+    {
+      "check": "B74_signed_zero_space",
+      "vector": "B74_signed_zero_space",
+      "runner": "make_signed_number_text",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "zero positive with leading space",
+      "expected": "+ 0",
+      "actual": "+ 0",
+      "status": "PASS"
+    },
+    {
+      "check": "B75_signed_neg_group",
+      "vector": "B75_signed_neg_group",
+      "runner": "make_signed_number_text",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "grouping every 3 digits",
+      "expected": "-1,234",
+      "actual": "-1,234",
+      "status": "PASS"
+    },
+    {
+      "check": "B76_signed_pos_space",
+      "vector": "B76_signed_pos_space",
+      "runner": "make_signed_number_text",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "plus + leading space + grouping",
+      "expected": "+ 1,234,567",
+      "actual": "+ 1,234,567",
+      "status": "PASS"
+    },
+    {
+      "check": "B77_signed_intmin",
+      "vector": "B77_signed_intmin",
+      "runner": "make_signed_number_text",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "abs(INT_MIN) as 64-bit",
+      "expected": "-2,147,483,648",
+      "actual": "-2,147,483,648",
+      "status": "PASS"
+    },
+    {
+      "check": "B78_thr_scalar_neg",
+      "vector": "B78_thr_scalar_neg",
+      "runner": "build_rank_thresholds",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "non-percent scalar no clamp",
+      "expected": [
+        -5,
+        -5,
+        -5,
+        -5
+      ],
+      "actual": [
+        -5,
+        -5,
+        -5,
+        -5
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B79_thr_pct_zero_max",
+      "vector": "B79_thr_pct_zero_max",
+      "runner": "build_rank_thresholds",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "percent && max_alcohol<=0 -> zeros",
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B80_thr_monotonic",
+      "vector": "B80_thr_monotonic",
+      "runner": "build_rank_thresholds",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "cumulative max over [10,3,7]",
+      "expected": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "actual": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B81_thr_offset_max0",
+      "vector": "B81_thr_offset_max0",
+      "runner": "build_rank_thresholds",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "offset mode && max_alcohol<=0 -> zeros",
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B82_thr_item1_real",
+      "vector": "B82_thr_item1_real",
+      "runner": "build_rank_thresholds",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "real DA_SkillItemV2_0001 thresholds at max 20",
+      "expected": [
+        1,
+        13,
+        25,
+        37
+      ],
+      "actual": [
+        1,
+        13,
+        25,
+        37
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B83_rank_adj_null_item",
+      "vector": "B83_rank_adj_null_item",
+      "runner": "rank_adjustment_helper",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "null item -> 0",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "B84_rank_adj_this_absent",
+      "vector": "B84_rank_adj_this_absent",
+      "runner": "rank_adjustment_helper",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "this absent -> 0",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "B85_rank_adj_offset_item",
+      "vector": "B85_rank_adj_offset_item",
+      "runner": "rank_adjustment_helper",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "offset-mode item -> 0",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "B86_rank_adj_fam_skill",
+      "vector": "B86_rank_adj_fam_skill",
+      "runner": "rank_adjustment_helper",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "fam skill -> 0",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "B87_rank_adj_owner_absent",
+      "vector": "B87_rank_adj_owner_absent",
+      "runner": "rank_adjustment_helper",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "owner absent -> 0",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "B88_rank_adj_owner228_absent",
+      "vector": "B88_rank_adj_owner228_absent",
+      "runner": "rank_adjustment_helper",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "owner+0x228 absent -> 0",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "B89_rank_adj_soul_absent",
+      "vector": "B89_rank_adj_soul_absent",
+      "runner": "rank_adjustment_helper",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "soul subsystem absent -> 0",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "B90_rank_adj_ok_neg",
+      "vector": "B90_rank_adj_ok_neg",
+      "runner": "rank_adjustment_helper",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "all gates pass -> raw soul+0x2bc (negative preserved)",
+      "expected": -3,
+      "actual": -3,
+      "status": "PASS"
+    },
+    {
+      "check": "B91_rank_adj_ok_7",
+      "vector": "B91_rank_adj_ok_7",
+      "runner": "rank_adjustment_helper",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "all gates pass -> 7",
+      "expected": 7,
+      "actual": 7,
+      "status": "PASS"
+    },
+    {
+      "check": "B92_rank_item1_current13_rank3",
+      "vector": "B92_rank_item1_current13_rank3",
+      "runner": "get_effective_trick_rank",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "thresholds [1,13,25,37] scale 1.0 base 0 adj 0: rank3 req37 fail, rank2 req25 fail, rank1 req13 pass -> 1",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "check": "B93_rank_item1_current12_rank3",
+      "vector": "B93_rank_item1_current12_rank3",
+      "runner": "get_effective_trick_rank",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "12 < req 13 -> 0",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "B94_rank_item1_current37_rank3",
+      "vector": "B94_rank_item1_current37_rank3",
+      "runner": "get_effective_trick_rank",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "37 >= req 37 -> 3",
+      "expected": 3,
+      "actual": 3,
+      "status": "PASS"
+    },
+    {
+      "check": "B95_rank_item1_stored_neg",
+      "vector": "B95_rank_item1_stored_neg",
+      "runner": "get_effective_trick_rank",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "stored -1 clamps to 0 -> 0",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "B96_rank_item1_stored7_cap3",
+      "vector": "B96_rank_item1_stored7_cap3",
+      "runner": "get_effective_trick_rank",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "stored 7 clamps to rank 3; 37 -> 3",
+      "expected": 3,
+      "actual": 3,
+      "status": "PASS"
+    },
+    {
+      "check": "B97_effective_rank_null_item",
+      "vector": "B97_effective_rank_null_item",
+      "runner": "get_effective_trick_rank",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "null item -> 0",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "B98_get_difficulty_demo",
+      "vector": "B98_get_difficulty_demo",
+      "runner": "get_difficulty",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "ShippingDemoFlag true -> 0",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "B99_get_difficulty_final_hard",
+      "vector": "B99_get_difficulty_final_hard",
+      "runner": "get_difficulty",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "final game level 5 of 5 forced Hard",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "check": "B100_get_difficulty_nonfinal",
+      "vector": "B100_get_difficulty_nonfinal",
+      "runner": "get_difficulty",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "level 4 not final -> persisted 0",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "B101_get_difficulty_explicit1",
+      "vector": "B101_get_difficulty_explicit1",
+      "runner": "get_difficulty",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "persisted difficulty 1",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "check": "B102_get_difficulty_count1",
+      "vector": "B102_get_difficulty_count1",
+      "runner": "get_difficulty",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "game_level_count 1 not >1 -> no force",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "B103_get_difficulty_count3_level3",
+      "vector": "B103_get_difficulty_count3_level3",
+      "runner": "get_difficulty",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "count 3, level 3 final -> Hard",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "check": "B104_challenge_check_absent",
+      "vector": "B104_challenge_check_absent",
+      "runner": "challenge_check",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "no subsystem -> false",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "check": "B105_challenge_check_demo",
+      "vector": "B105_challenge_check_demo",
+      "runner": "challenge_check",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "demo build -> false",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "check": "B106_challenge_check_byte256",
+      "vector": "B106_challenge_check_byte256",
+      "runner": "challenge_check",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "byte 0 != 1",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "check": "B107_challenge_check_flag2",
+      "vector": "B107_challenge_check_flag2",
+      "runner": "challenge_check",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "byte 2 != 1",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "check": "B108_challenge_check_true",
+      "vector": "B108_challenge_check_true",
+      "runner": "challenge_check",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "byte 1 -> true",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "check": "B109_retry_hide",
+      "vector": "B109_retry_hide",
+      "runner": "resolve_retry_button_text",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "hide flag -> empty text",
+      "expected": "",
+      "actual": "",
+      "status": "PASS"
+    },
+    {
+      "check": "B110_retry_override",
+      "vector": "B110_retry_override",
+      "runner": "resolve_retry_button_text",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "non-empty override",
+      "expected": "X",
+      "actual": "X",
+      "status": "PASS"
+    },
+    {
+      "check": "B111_retry_default_null",
+      "vector": "B111_retry_default_null",
+      "runner": "resolve_retry_button_text",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "null override -> default",
+      "expected": "D",
+      "actual": "D",
+      "status": "PASS"
+    },
+    {
+      "check": "B112_retry_empty_override",
+      "vector": "B112_retry_empty_override",
+      "runner": "resolve_retry_button_text",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "empty override -> default",
+      "expected": "D",
+      "actual": "D",
+      "status": "PASS"
+    },
+    {
+      "check": "B113_level_up_only_byte256",
+      "vector": "B113_level_up_only_byte256",
+      "runner": "is_level_up_only",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "low byte 0 -> false",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "check": "B114_level_up_only_byte1",
+      "vector": "B114_level_up_only_byte1",
+      "runner": "is_level_up_only",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "low byte 1 -> true",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "check": "B115_set_level_up_only_preserve_high",
+      "vector": "B115_set_level_up_only_preserve_high",
+      "runner": "set_level_up_only",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "preserve high bytes, set low byte 1",
+      "expected": 257,
+      "actual": 257,
+      "status": "PASS"
+    },
+    {
+      "check": "B116_set_level_up_only_clear",
+      "vector": "B116_set_level_up_only_clear",
+      "runner": "set_level_up_only",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "clear low byte, preserve high",
+      "expected": 256,
+      "actual": 256,
+      "status": "PASS"
+    },
+    {
+      "check": "B117_retry_opts_no_gi",
+      "vector": "B117_retry_opts_no_gi",
+      "runner": "get_retry_open_level_options",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "no GI",
+      "expected": "From=NewGame?",
+      "actual": "From=NewGame?",
+      "status": "PASS"
+    },
+    {
+      "check": "B118_retry_opts_challenge",
+      "vector": "B118_retry_opts_challenge",
+      "runner": "get_retry_open_level_options",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "ChallengeCheck true -> empty",
+      "expected": "",
+      "actual": "",
+      "status": "PASS"
+    },
+    {
+      "check": "B119_retry_opts_continue",
+      "vector": "B119_retry_opts_continue",
+      "runner": "get_retry_open_level_options",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "flag 0x1b7 -> Continue",
+      "expected": "From=Continue?",
+      "actual": "From=Continue?",
+      "status": "PASS"
+    },
+    {
+      "check": "B120_retry_opts_flag1d4",
+      "vector": "B120_retry_opts_flag1d4",
+      "runner": "get_retry_open_level_options",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "flag 0x1d4 -> empty",
+      "expected": "",
+      "actual": "",
+      "status": "PASS"
+    },
+    {
+      "check": "B121_retry_opts_default",
+      "vector": "B121_retry_opts_default",
+      "runner": "get_retry_open_level_options",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "default",
+      "expected": "From=NewGame?",
+      "actual": "From=NewGame?",
+      "status": "PASS"
+    },
+    {
+      "check": "B122_growth_all_true",
+      "vector": "B122_growth_all_true",
+      "runner": "apply_game_over_growth",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "all five conditions true -> copy 0x100",
+      "expected": {
+        "path": "copy_0x100_from_1c8_plus_0x280_to_3d8_plus_0x280",
+        "sets_0x41c": true,
+        "status_0x2c": 128,
+        "status_0x30": -1
+      },
+      "actual": {
+        "path": "copy_0x100_from_1c8_plus_0x280_to_3d8_plus_0x280",
+        "sets_0x41c": true,
+        "status_0x2c": 128,
+        "status_0x30": -1
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "B123_growth_widget_only",
+      "vector": "B123_growth_widget_only",
+      "runner": "apply_game_over_growth",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "only ptr[3d8] true -> reset",
+      "expected": {
+        "path": "reset_zero_0x100_at_3d8_plus_0x280",
+        "sets_0x41c": true,
+        "status_0x2c": 128,
+        "status_0x30": -1
+      },
+      "actual": {
+        "path": "reset_zero_0x100_at_3d8_plus_0x280",
+        "sets_0x41c": true,
+        "status_0x2c": 128,
+        "status_0x30": -1
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "B124_growth_none",
+      "vector": "B124_growth_none",
+      "runner": "apply_game_over_growth",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "no widget -> no_widget",
+      "expected": {
+        "path": "no_widget",
+        "sets_0x41c": true,
+        "status_0x2c": 128,
+        "status_0x30": -1
+      },
+      "actual": {
+        "path": "no_widget",
+        "sets_0x41c": true,
+        "status_0x2c": 128,
+        "status_0x30": -1
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "B125_growth_short_list",
+      "vector": "B125_growth_short_list",
+      "runner": "apply_game_over_growth",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "short conds padded false -> no_widget",
+      "expected": {
+        "path": "no_widget",
+        "sets_0x41c": true,
+        "status_0x2c": 128,
+        "status_0x30": -1
+      },
+      "actual": {
+        "path": "no_widget",
+        "sets_0x41c": true,
+        "status_0x2c": 128,
+        "status_0x30": -1
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "B126_chobi_eq_true",
+      "vector": "B126_chobi_eq_true",
+      "runner": "chobi_game_level_condition",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "op 0 ==: 10==10",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "check": "B127_chobi_lt_true",
+      "vector": "B127_chobi_lt_true",
+      "runner": "chobi_game_level_condition",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "op 2 <: 9<10",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "check": "B128_chobi_lt_equal_false",
+      "vector": "B128_chobi_lt_equal_false",
+      "runner": "chobi_game_level_condition",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "op 2 <: 10<10 false",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "check": "B129_chobi_ge_true",
+      "vector": "B129_chobi_ge_true",
+      "runner": "chobi_game_level_condition",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "op 5 >=: 10>=10",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "check": "B130_wb_coin_step_equal",
+      "vector": "B130_wb_coin_step_equal",
+      "runner": "wb_coin_step",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "max(1,(0+24)//25)=1",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "check": "B131_wb_coin_step_1",
+      "vector": "B131_wb_coin_step_1",
+      "runner": "wb_coin_step",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "(1+24)//25=1",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "check": "B132_wb_coin_step_100",
+      "vector": "B132_wb_coin_step_100",
+      "runner": "wb_coin_step",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "(100+24)//25=4",
+      "expected": 4,
+      "actual": 4,
+      "status": "PASS"
+    },
+    {
+      "check": "B133_wb_coin_step_negdiff",
+      "vector": "B133_wb_coin_step_negdiff",
+      "runner": "wb_coin_step",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "abs(-100)=100 -> 4",
+      "expected": 4,
+      "actual": 4,
+      "status": "PASS"
+    },
+    {
+      "check": "B134_wb_coin_tick_equal",
+      "vector": "B134_wb_coin_tick_equal",
+      "runner": "wb_coin_tick_sequence",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "equal start/goal: one tick stays at 10, trace [10]",
+      "expected": {
+        "trace": [
+          10
+        ],
+        "final": 10,
+        "reached": true,
+        "step_from_start": 1
+      },
+      "actual": {
+        "final": 10,
+        "reached": true,
+        "step_from_start": 1,
+        "trace": [
+          10
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "B135_wb_coin_tick_0_to_5",
+      "vector": "B135_wb_coin_tick_0_to_5",
+      "runner": "wb_coin_tick_sequence",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "step 1 moves 0->1..5 without overshoot",
+      "expected": {
+        "trace": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "final": 5,
+        "reached": true,
+        "step_from_start": 1
+      },
+      "actual": {
+        "final": 5,
+        "reached": true,
+        "step_from_start": 1,
+        "trace": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "B136_wb_coin_tick_down",
+      "vector": "B136_wb_coin_tick_down",
+      "runner": "wb_coin_tick_sequence",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "downward count 5->0",
+      "expected": {
+        "trace": [
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "final": 0,
+        "reached": true,
+        "step_from_start": 1
+      },
+      "actual": {
+        "final": 0,
+        "reached": true,
+        "step_from_start": 1,
+        "trace": [
+          4,
+          3,
+          2,
+          1,
+          0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "B137_plan_overkill_missing",
+      "vector": "B137_plan_overkill_missing",
+      "runner": "plan_show_overkill_bonus",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "no widget",
+      "expected": {
+        "create_widget": true,
+        "call_show": true,
+        "restart_slide": true,
+        "set_text": true
+      },
+      "actual": {
+        "call_show": true,
+        "create_widget": true,
+        "restart_slide": true,
+        "set_text": true
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "B138_plan_overkill_exists",
+      "vector": "B138_plan_overkill_exists",
+      "runner": "plan_show_overkill_bonus",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "existing, no fade",
+      "expected": {
+        "create_widget": false,
+        "call_show": false,
+        "restart_slide": false,
+        "set_text": true
+      },
+      "actual": {
+        "call_show": false,
+        "create_widget": false,
+        "restart_slide": false,
+        "set_text": true
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "B139_plan_overkill_fade",
+      "vector": "B139_plan_overkill_fade",
+      "runner": "plan_show_overkill_bonus",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "fade active -> restart slide",
+      "expected": {
+        "create_widget": false,
+        "call_show": false,
+        "restart_slide": true,
+        "set_text": true
+      },
+      "actual": {
+        "call_show": false,
+        "create_widget": false,
+        "restart_slide": true,
+        "set_text": true
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "B140_preview_zero_xp",
+      "vector": "B140_preview_zero_xp",
+      "runner": "get_difficulty_preview",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "zero state -> level1 row, no bonuses",
+      "expected": [
+        1,
+        20,
+        0,
+        0,
+        15,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        1,
+        20,
+        0,
+        0,
+        15,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B141_preview_max_xp",
+      "vector": "B141_preview_max_xp",
+      "runner": "get_difficulty_preview",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "INT_MAX xp -> level 20 row + bonuses vs row1",
+      "expected": [
+        20,
+        20,
+        2147483647,
+        999,
+        34,
+        3,
+        2,
+        7,
+        19,
+        3,
+        2,
+        5
+      ],
+      "actual": [
+        20,
+        20,
+        2147483647,
+        999,
+        34,
+        3,
+        2,
+        7,
+        19,
+        3,
+        2,
+        5
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B142_preview_override_maxlevel_10",
+      "vector": "B142_preview_override_maxlevel_10",
+      "runner": "get_difficulty_preview",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "override max level 10 -> row10",
+      "expected": [
+        10,
+        10,
+        2147483647,
+        999,
+        24,
+        3,
+        1,
+        4,
+        9,
+        3,
+        1,
+        2
+      ],
+      "actual": [
+        10,
+        10,
+        2147483647,
+        999,
+        24,
+        3,
+        1,
+        4,
+        9,
+        3,
+        1,
+        2
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B143_preview_rule_alc_cap10",
+      "vector": "B143_preview_rule_alc_cap10",
+      "runner": "get_difficulty_preview",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "rule+0xf8 cap 10 clamps row1 AlcoholMax 15 -> 10",
+      "expected": [
+        1,
+        20,
+        0,
+        300,
+        10,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        1,
+        20,
+        0,
+        300,
+        10,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B144_apply_row6",
+      "vector": "B144_apply_row6",
+      "runner": "apply_level_row",
+      "group": "boundary",
+      "defect": null,
+      "kind": "fields",
+      "note": "row6 core fields",
+      "subchecks": [
+        {
+          "path": "state.alcohol_max",
+          "expected": 20,
+          "actual": 20,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.lp",
+          "expected": 2,
+          "actual": 2,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.max_lp",
+          "expected": 2,
+          "actual": 2,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.trick_count",
+          "expected": 1,
+          "actual": 1,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.hand_limit",
+          "expected": 4,
+          "actual": 4,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.soul_capacity",
+          "expected": 4,
+          "actual": 4,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.soul_variety",
+          "expected": 7,
+          "actual": 7,
+          "missing": false,
+          "pass": true
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B144_apply_row6::defect_M2",
+      "vector": "B144_apply_row6",
+      "runner": "apply_level_row",
+      "group": "defect",
+      "defect": "M2",
+      "kind": "fields",
+      "note": "exe ApplyLevelRow sets +0x41a and broadcasts +0xb0 byte 1 even when called directly; port leaves broadcast_flag 0",
+      "subchecks": [
+        {
+          "path": "state.broadcast_flag",
+          "expected": 1,
+          "actual": 0,
+          "missing": false,
+          "pass": false
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "check": "B145_xp_zero_early_out_run8",
+      "vector": "B145_xp_zero_early_out_run8",
+      "runner": "add_battle_xp",
+      "group": "boundary",
+      "defect": null,
+      "kind": "fields",
+      "note": "amount 0 early-out: run alcohol zeroed, one-shot fires because run was 8",
+      "subchecks": [
+        {
+          "path": "run_before",
+          "expected": 8,
+          "actual": 8,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.run_alcohol_consumed",
+          "expected": 0,
+          "actual": 0,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.total_xp",
+          "expected": 10,
+          "actual": 10,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.level",
+          "expected": 1,
+          "actual": 1,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.broadcast_flag",
+          "expected": 1,
+          "actual": 1,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "result.total_xp",
+          "expected": 10,
+          "actual": 10,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "result.effective_xp",
+          "expected": null,
+          "actual": null,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "result.level",
+          "expected": 1,
+          "actual": 1,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "result.leveled_up",
+          "expected": false,
+          "actual": false,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "result.level_up_params",
+          "expected": [],
+          "actual": [],
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "events",
+          "expected": [
+            [
+              "one_shot_flag_broadcast",
+              true
+            ]
+          ],
+          "actual": [
+            [
+              "one_shot_flag_broadcast",
+              true
+            ]
+          ],
+          "missing": false,
+          "pass": true
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B146_xp_negative_clamp_early_out",
+      "vector": "B146_xp_negative_clamp_early_out",
+      "runner": "add_battle_xp",
+      "group": "boundary",
+      "defect": null,
+      "kind": "fields",
+      "note": "negative amount clamps to 0 early-out, run 0 -> no one-shot",
+      "subchecks": [
+        {
+          "path": "run_before",
+          "expected": 0,
+          "actual": 0,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.run_alcohol_consumed",
+          "expected": 0,
+          "actual": 0,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.total_xp",
+          "expected": 10,
+          "actual": 10,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.level",
+          "expected": 1,
+          "actual": 1,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.broadcast_flag",
+          "expected": 0,
+          "actual": 0,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "result.total_xp",
+          "expected": 10,
+          "actual": 10,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "result.effective_xp",
+          "expected": null,
+          "actual": null,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "result.level",
+          "expected": 1,
+          "actual": 1,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "result.leveled_up",
+          "expected": false,
+          "actual": false,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "result.level_up_params",
+          "expected": [],
+          "actual": [],
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "events",
+          "expected": [],
+          "actual": [],
+          "missing": false,
+          "pass": true
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B147_xp_negative_total_persist",
+      "vector": "B147_xp_negative_total_persist",
+      "runner": "add_battle_xp",
+      "group": "boundary",
+      "defect": null,
+      "kind": "fields",
+      "note": "no lower clamp on raw total: -20+5=-15, effective XP clamps at 0, level stays 1",
+      "subchecks": [
+        {
+          "path": "run_before",
+          "expected": 0,
+          "actual": 0,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.total_xp",
+          "expected": -15,
+          "actual": -15,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.level",
+          "expected": 1,
+          "actual": 1,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.broadcast_flag",
+          "expected": 1,
+          "actual": 1,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "result.total_xp",
+          "expected": -15,
+          "actual": -15,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "result.effective_xp",
+          "expected": 0,
+          "actual": 0,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "result.level",
+          "expected": 1,
+          "actual": 1,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "result.leveled_up",
+          "expected": false,
+          "actual": false,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "result.level_up_params",
+          "expected": [],
+          "actual": [],
+          "missing": false,
+          "pass": true
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B148_xp_exact_level2",
+      "vector": "B148_xp_exact_level2",
+      "runner": "add_battle_xp",
+      "group": "boundary",
+      "defect": null,
+      "kind": "fields",
+      "note": "amount 30 reaches exact Normal level-2 threshold",
+      "subchecks": [
+        {
+          "path": "state.total_xp",
+          "expected": 30,
+          "actual": 30,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.level",
+          "expected": 2,
+          "actual": 2,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.alcohol_max",
+          "expected": 16,
+          "actual": 16,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.hand_limit",
+          "expected": 3,
+          "actual": 3,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.trick_count",
+          "expected": 0,
+          "actual": 0,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.soul_capacity",
+          "expected": 3,
+          "actual": 3,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.soul_variety",
+          "expected": 7,
+          "actual": 7,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.lp",
+          "expected": 0,
+          "actual": 0,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.max_lp",
+          "expected": 0,
+          "actual": 0,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.broadcast_flag",
+          "expected": 1,
+          "actual": 1,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.run_alcohol_consumed",
+          "expected": 0,
+          "actual": 0,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "result.total_xp",
+          "expected": 30,
+          "actual": 30,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "result.effective_xp",
+          "expected": 30,
+          "actual": 30,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "result.level",
+          "expected": 2,
+          "actual": 2,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "result.leveled_up",
+          "expected": true,
+          "actual": true,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "run_before",
+          "expected": 0,
+          "actual": 0,
+          "missing": false,
+          "pass": true
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B148_xp_exact_level2::params",
+      "vector": "B148_xp_exact_level2",
+      "runner": "add_battle_xp",
+      "group": "boundary",
+      "defect": null,
+      "kind": "fields",
+      "note": "row1->row2 diff emits only changed descriptors (AlcoholMax, HandLimit); LP/Trick unchanged",
+      "subchecks": [
+        {
+          "path": "result.level_up_params",
+          "expected": [
+            [
+              "AlcoholMax",
+              15,
+              16
+            ],
+            [
+              "HandLimit",
+              2,
+              3
+            ]
+          ],
+          "actual": [
+            [
+              "AlcoholMax",
+              15,
+              16
+            ],
+            [
+              "HandLimit",
+              2,
+              3
+            ]
+          ],
+          "missing": false,
+          "pass": true
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B148_xp_exact_level2::defect_M3",
+      "vector": "B148_xp_exact_level2",
+      "runner": "add_battle_xp",
+      "group": "defect",
+      "defect": "M3",
+      "kind": "fields",
+      "note": "exe order: +0x158 effective, +0xb0 one-shot (inside ApplyLevelRow) before +0x148 level; port puts one_shot last and injects synthetic alcohol_max_changed",
+      "subchecks": [
+        {
+          "path": "events",
+          "expected": [
+            [
+              "effective_xp_changed",
+              30
+            ],
+            [
+              "one_shot_flag_broadcast",
+              true
+            ],
+            [
+              "level_changed",
+              [
+                1,
+                2
+              ]
+            ]
+          ],
+          "actual": [
+            [
+              "effective_xp_changed",
+              30
+            ],
+            [
+              "alcohol_max_changed",
+              [
+                0,
+                16
+              ]
+            ],
+            [
+              "level_changed",
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              "one_shot_flag_broadcast",
+              true
+            ]
+          ],
+          "missing": false,
+          "pass": false
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "check": "B149_xp_just_below_level2",
+      "vector": "B149_xp_just_below_level2",
+      "runner": "add_battle_xp",
+      "group": "boundary",
+      "defect": null,
+      "kind": "fields",
+      "note": "29 < 30: no level-up, one-shot fires at end",
+      "subchecks": [
+        {
+          "path": "state.total_xp",
+          "expected": 29,
+          "actual": 29,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.level",
+          "expected": 1,
+          "actual": 1,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.alcohol_max",
+          "expected": 0,
+          "actual": 0,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.hand_limit",
+          "expected": 0,
+          "actual": 0,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.broadcast_flag",
+          "expected": 1,
+          "actual": 1,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "result.total_xp",
+          "expected": 29,
+          "actual": 29,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "result.effective_xp",
+          "expected": 29,
+          "actual": 29,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "result.level",
+          "expected": 1,
+          "actual": 1,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "result.leveled_up",
+          "expected": false,
+          "actual": false,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "result.level_up_params",
+          "expected": [],
+          "actual": [],
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "events",
+          "expected": [
+            [
+              "effective_xp_changed",
+              29
+            ],
+            [
+              "one_shot_flag_broadcast",
+              true
+            ]
+          ],
+          "actual": [
+            [
+              "effective_xp_changed",
+              29
+            ],
+            [
+              "one_shot_flag_broadcast",
+              true
+            ]
+          ],
+          "missing": false,
+          "pass": true
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B150_xp_intmax_saturate",
+      "vector": "B150_xp_intmax_saturate",
+      "runner": "add_battle_xp",
+      "group": "boundary",
+      "defect": null,
+      "kind": "fields",
+      "note": "INT_MAX+100 saturates at INT_MAX -> level 20 row20 LP carry 0->3",
+      "subchecks": [
+        {
+          "path": "state.total_xp",
+          "expected": 2147483647,
+          "actual": 2147483647,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.level",
+          "expected": 20,
+          "actual": 20,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.lp",
+          "expected": 3,
+          "actual": 3,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.max_lp",
+          "expected": 3,
+          "actual": 3,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.alcohol_max",
+          "expected": 34,
+          "actual": 34,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.trick_count",
+          "expected": 2,
+          "actual": 2,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.hand_limit",
+          "expected": 7,
+          "actual": 7,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.soul_capacity",
+          "expected": 7,
+          "actual": 7,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.soul_variety",
+          "expected": 13,
+          "actual": 13,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.broadcast_flag",
+          "expected": 1,
+          "actual": 1,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "state.run_alcohol_consumed",
+          "expected": 0,
+          "actual": 0,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "result.total_xp",
+          "expected": 2147483647,
+          "actual": 2147483647,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "result.effective_xp",
+          "expected": 2147483647,
+          "actual": 2147483647,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "result.level",
+          "expected": 20,
+          "actual": 20,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "result.leveled_up",
+          "expected": true,
+          "actual": true,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "run_before",
+          "expected": 0,
+          "actual": 0,
+          "missing": false,
+          "pass": true
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B150_xp_intmax_saturate::params",
+      "vector": "B150_xp_intmax_saturate",
+      "runner": "add_battle_xp",
+      "group": "boundary",
+      "defect": null,
+      "kind": "fields",
+      "note": "row1->row20 emits all four changed descriptors in table order",
+      "subchecks": [
+        {
+          "path": "result.level_up_params",
+          "expected": [
+            [
+              "AlcoholMax",
+              15,
+              34
+            ],
+            [
+              "TrickCount",
+              0,
+              2
+            ],
+            [
+              "HandLimit",
+              2,
+              7
+            ],
+            [
+              "LP",
+              0,
+              3
+            ]
+          ],
+          "actual": [
+            [
+              "AlcoholMax",
+              15,
+              34
+            ],
+            [
+              "TrickCount",
+              0,
+              2
+            ],
+            [
+              "HandLimit",
+              2,
+              7
+            ],
+            [
+              "LP",
+              0,
+              3
+            ]
+          ],
+          "missing": false,
+          "pass": true
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B151_skip_lookup_exact",
+      "vector": "B151_skip_lookup_exact",
+      "runner": "challenge_skip_lookup",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "pair [5,20] -> 20",
+      "expected": 20,
+      "actual": 20,
+      "status": "PASS"
+    },
+    {
+      "check": "B152_skip_lookup_missing",
+      "vector": "B152_skip_lookup_missing",
+      "runner": "challenge_skip_lookup",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "n=7 not in table -> -1",
+      "expected": -1,
+      "actual": -1,
+      "status": "PASS"
+    },
+    {
+      "check": "B153_advance_cleared_lt",
+      "vector": "B153_advance_cleared_lt",
+      "runner": "advance_cleared_round_index",
+      "group": "boundary",
+      "defect": null,
+      "kind": "fields",
+      "note": "cleared 0 < round 2: increment map/win_count/cleared, clear pending",
+      "subchecks": [
+        {
+          "path": "cleared_round",
+          "expected": 1,
+          "actual": 1,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "win_count",
+          "expected": 1,
+          "actual": 1,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "round_wins",
+          "expected": {
+            "0": 1
+          },
+          "actual": {
+            "0": 1
+          },
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "pending_win",
+          "expected": 0,
+          "actual": 0,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "pending_flag",
+          "expected": false,
+          "actual": false,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "events",
+          "expected": [
+            "broadcast +0x110 {0,1}",
+            "mark_dirty +0xb0"
+          ],
+          "actual": [
+            "broadcast +0x110 {0,1}",
+            "mark_dirty +0xb0"
+          ],
+          "missing": false,
+          "pass": true
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B154_advance_cleared_eq_noop",
+      "vector": "B154_advance_cleared_eq_noop",
+      "runner": "advance_cleared_round_index",
+      "group": "boundary",
+      "defect": null,
+      "kind": "fields",
+      "note": "cleared == round: pending cleared, no increment/broadcast",
+      "subchecks": [
+        {
+          "path": "cleared_round",
+          "expected": 2,
+          "actual": 2,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "win_count",
+          "expected": 4,
+          "actual": 4,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "round_wins",
+          "expected": {},
+          "actual": {},
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "pending_win",
+          "expected": 0,
+          "actual": 0,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "pending_flag",
+          "expected": false,
+          "actual": false,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "events",
+          "expected": [],
+          "actual": [],
+          "missing": false,
+          "pass": true
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B155_reset_cleared_round",
+      "vector": "B155_reset_cleared_round",
+      "runner": "reset_cleared_round_index",
+      "group": "boundary",
+      "defect": null,
+      "kind": "fields",
+      "note": "reset clears map/win_count/cleared, dirty broadcast only",
+      "subchecks": [
+        {
+          "path": "cleared_round",
+          "expected": 0,
+          "actual": 0,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "win_count",
+          "expected": 0,
+          "actual": 0,
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "round_wins",
+          "expected": {},
+          "actual": {},
+          "missing": false,
+          "pass": true
+        },
+        {
+          "path": "events",
+          "expected": [
+            "mark_dirty +0xb0"
+          ],
+          "actual": [
+            "mark_dirty +0xb0"
+          ],
+          "missing": false,
+          "pass": true
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "B156_eval_win_exact",
+      "vector": "B156_eval_win_exact",
+      "runner": "evaluate_advance_condition",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "win_count 5 == required 5",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "check": "B157_eval_win_below",
+      "vector": "B157_eval_win_below",
+      "runner": "evaluate_advance_condition",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "win_count 4 < 5",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "check": "B158_eval_extra_wins",
+      "vector": "B158_eval_extra_wins",
+      "runner": "evaluate_advance_condition",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "4 + extra 1 >= 5",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "check": "B159_eval_disabled",
+      "vector": "B159_eval_disabled",
+      "runner": "evaluate_advance_condition",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "bEnabled false -> false",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "check": "B160_eval_script_approval_missing",
+      "vector": "B160_eval_script_approval_missing",
+      "runner": "evaluate_advance_condition",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "script approval required, latch false",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "check": "B161_eval_script_approval_set",
+      "vector": "B161_eval_script_approval_set",
+      "runner": "evaluate_advance_condition",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "script approval latch set",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "check": "B162_eval_key_missing",
+      "vector": "B162_eval_key_missing",
+      "runner": "evaluate_advance_condition",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "required key K1 not owned",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "check": "B163_eval_key_owned",
+      "vector": "B163_eval_key_owned",
+      "runner": "evaluate_advance_condition",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "required key K1 owned",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "check": "B164_final_cleared_true",
+      "vector": "B164_final_cleared_true",
+      "runner": "is_final_level_cleared",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "current==max level and condition satisfied",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "check": "B165_final_cleared_not_final",
+      "vector": "B165_final_cleared_not_final",
+      "runner": "is_final_level_cleared",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "current 1 < max 2 -> false",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "check": "B166_challenge_exact_fit",
+      "vector": "B166_challenge_exact_fit",
+      "runner": "can_advance_challenge_rounds",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "win+1+n = 15+5 = 20 <= RequiredLevelWinCount 20; cost 20 <= 25",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "check": "B167_challenge_over_required",
+      "vector": "B167_challenge_over_required",
+      "runner": "can_advance_challenge_rounds",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "win+1+n = 16+5 = 21 > 20",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "check": "B168_challenge_cost_too_high",
+      "vector": "B168_challenge_cost_too_high",
+      "runner": "can_advance_challenge_rounds",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "cost 20 > skip_resource 19",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "check": "B169_challenge_cost_exact_resource",
+      "vector": "B169_challenge_cost_exact_resource",
+      "runner": "can_advance_challenge_rounds",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "cost 20 == skip_resource 20 allowed",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "check": "B170_challenge_client",
+      "vector": "B170_challenge_client",
+      "runner": "can_advance_challenge_rounds",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "client mode always false",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "check": "B171_challenge_not_last_level",
+      "vector": "B171_challenge_not_last_level",
+      "runner": "can_advance_challenge_rounds",
+      "group": "boundary",
+      "defect": null,
+      "kind": "exact",
+      "note": "current_level 4 != max level 5",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    }
+  ]
+}
