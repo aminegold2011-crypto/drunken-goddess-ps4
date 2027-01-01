@@ -1,0 +1,580 @@
+{
+  "schema": "dgps4.p93.agent60.canonical_v21_verification.v1",
+  "tool": "tools/ps4/p93/agent60/verify_canonical_v21_a60.py",
+  "generated_utc": "2027-01-01T01:00:13Z",
+  "inputs": {
+    "pkg": "C:\\dgps4-a60\\work\\a60-pkg\\delivery\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "elf": "C:\\dgps4-a60\\work\\a60-pkg\\canon_a1b86d9f.elf",
+    "pkgtool": "C:\\dgps4-a60\\work\\a60-pkg\\pkgtool\\PkgTool.Core.exe",
+    "work_dir": "C:\\dgps4-a60\\work\\a60-verify",
+    "controls_dir": "C:\\dgps4-a60\\work\\a60-pkg\\controls"
+  },
+  "pkg": {
+    "file": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "bytes": 2784952320,
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "md5": "2ff15c6578807a96f54cb398f18ca41a",
+    "magic": "7f434e54"
+  },
+  "pkgtool": {
+    "pkgtool": "C:\\dgps4-a60\\work\\a60-pkg\\pkgtool\\PkgTool.Core.exe",
+    "version": [
+      "PkgTool (c) 2020 Maxton",
+      "LibOrbisPkg version 0.2.231.0",
+      "PkgTool version 0.2.231.0"
+    ],
+    "validate": {
+      "label": "pkg_validate",
+      "args": [
+        "C:\\dgps4-a60\\work\\a60-pkg\\delivery\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg"
+      ],
+      "rc": 0,
+      "elapsed_seconds": 2.99,
+      "output_tail": "[OK]    (Limit) PKG Size @ 0x418\n[OK]    (Hash) Content Digest @ 0x2920\n[OK]    (Hash) Game Digest @ 0x2940\n[OK]    (Hash) Header Digest @ 0x2960\n[OK]    (Hash) Major Param Digest @ 0x29A0\n[OK]    (Hash) Param Digest @ 0x29C0\n[OK]    (Hash) ENTRY_KEYS digest @ 0x2C60\n[OK]    (Hash) IMAGE_KEY digest @ 0x2C80\n[OK]    (Hash) GENERAL_DIGESTS digest @ 0x2CA0\n[OK]    (Hash) METAS digest @ 0x2CC0\n[OK]    (Hash) ENTRY_NAMES digest @ 0x2CE0\n[OK]    (Hash) LICENSE_DAT digest @ 0x2D00\n[OK]    (Hash) LICENSE_INFO digest @ 0x2D20\n[OK]    (Hash) PSRESERVED_DAT digest @ 0x2D40\n[OK]    (Hash) PARAM_SFO digest @ 0x2D60\n[OK]    (Hash) PLAYGO_CHUNK_DAT digest @ 0x2D80\n[OK]    (Hash) PLAYGO_CHUNK_SHA digest @ 0x2DA0\n[OK]    (Hash) PLAYGO_MANIFEST_XML digest @ 0x2DC0\n[OK]    (Hash) ICON0_PNG digest @ 0x2DE0\n[OK]    (Hash) PFS Signed Digest @ 0x460\n[OK]    (Hash) PFS Image Digest @ 0x440\n[OK]    (Hash) Body Digest @ 0x160\n[OK]    (Hash) Digest Table Hash @ 0x140\n[OK]    (Hash) SC Entries Hash 1 @ 0x100\n[OK]    (Hash) SC Entries Hash 2 @ 0x120\n[OK]    (Hash) PKG Header Digest @ 0xFE0\n[OK]    (Signature) PKG Header Signature @ 0x1000\n[OK]    (Signature) Debug RIF Signature @ 0x2CC70",
+      "output_size": 1178,
+      "ok_lines": 28,
+      "fail_lines": 0
+    },
+    "listentries": {
+      "label": "pkg_listentries",
+      "args": [
+        "C:\\dgps4-a60\\work\\a60-pkg\\delivery\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg"
+      ],
+      "rc": 0,
+      "elapsed_seconds": 0.07,
+      "output_tail": "Offset      Size      Flags      Index Enc? Name\n0x2C40      0x1C0     40000000   0          DIGESTS\n0x2000      0x800     60000000   1          ENTRY_KEYS\n0x2800      0x100     E0000000   2     3    IMAGE_KEY\n0x2900      0x180     60000000   3          GENERAL_DIGESTS\n0x2A80      0x1C0     60000000   4          METAS\n0x2E00      0x4B      40000000   5          ENTRY_NAMES\n0x2C970     0x400     80000000   6     3    LICENSE_DAT\n0x2CD70     0x200     80000000   7     2    LICENSE_INFO\n0x2D3B0     0x2000    00000000   8          PSRESERVED_DAT\n0x2CF70     0x434     00000000   9          PARAM_SFO\n0x2E50      0x1A0     00000000   10         PLAYGO_CHUNK_DAT\n0x2FF0      0x297FC   00000000   11         PLAYGO_CHUNK_SHA\n0x2C800     0x170     00000000   12         PLAYGO_MANIFEST_XML\n0x2F3B0     0x954D    00000000   13         ICON0_PNG",
+      "output_size": 842,
+      "entry_lines": 14
+    },
+    "extract": {
+      "label": "pkg_extract",
+      "args": [
+        "C:\\dgps4-a60\\work\\a60-pkg\\delivery\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "C:\\dgps4-a60\\work\\a60-verify\\extract"
+      ],
+      "rc": 0,
+      "elapsed_seconds": 16.14,
+      "output_tail": "Extracting in parallel...",
+      "output_size": 26
+    }
+  },
+  "payload": {
+    "payload_total_bytes": 2755710417,
+    "extras_catalog_a60": {
+      "format": "sha256 over sorted ASCII lines 'relpath<TAB>bytes<TAB>sha256\\n'",
+      "count": 321,
+      "bytes": 191388946,
+      "sha256": "25ae8640adf7931c305cdfe653cdc8d9b8649955e2ad19d3dac5be886fb70dee"
+    },
+    "shader_set_a60_sha256": "d50394570d388e82abe732abff8b16b83b01dbf11307776a8b4cba81f9278837",
+    "manifest_pack_digest": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+    "bundle": {
+      "packs": 10,
+      "entries": 2681,
+      "loose": 85,
+      "pack_bytes": 2444803422,
+      "loose_bytes": 118386369,
+      "total_bytes": 2563189791,
+      "headroom_bytes": 121164769
+    }
+  },
+  "eboot_scan": {
+    "role": "eboot",
+    "bytes": 6904240,
+    "program_files_count": 0,
+    "git_app0_count": 0,
+    "shader_token_plain_count": 1,
+    "shader_token_nulwrapped_count": 1,
+    "shader_token_nul_bounded_count": 1,
+    "shader_token_positions": [
+      "0x5452f5"
+    ],
+    "dg_ps4_shader_dir_env_count": 1,
+    "drive_tokens": [
+      {
+        "offset": 6668713,
+        "offset_hex": "0x65c1a9",
+        "text": "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf",
+        "bytes_hex": "433a2f64677073342d6133302f776f726b2f7039335f6134345f66696e616c5f7039357038372f6f75742f6472756e6b656e5f676f64646573732e656c66"
+      }
+    ]
+  },
+  "elf_scan": {
+    "role": "elf",
+    "bytes": 8561560,
+    "program_files_count": 0,
+    "git_app0_count": 0,
+    "shader_token_plain_count": 1,
+    "shader_token_nulwrapped_count": 1,
+    "shader_token_nul_bounded_count": 1,
+    "shader_token_positions": [
+      "0x5459b5"
+    ],
+    "dg_ps4_shader_dir_env_count": 1,
+    "drive_tokens": []
+  },
+  "embedded_elf_proof": {
+    "segments": [
+      {
+        "load_slot": 0,
+        "elf_offset": 16384,
+        "filesz": 5001232,
+        "eboot_offset": 14656,
+        "delta": 1728,
+        "probe_rel": 0,
+        "mode": "exact",
+        "matched_bytes": 5001232
+      },
+      {
+        "load_slot": 1,
+        "elf_offset": 5017616,
+        "filesz": 1491400,
+        "eboot_offset": 5015888,
+        "delta": 1728,
+        "probe_rel": 0,
+        "mode": "exact",
+        "matched_bytes": 1491400
+      },
+      {
+        "load_slot": 2,
+        "elf_offset": 6520832,
+        "filesz": 116304,
+        "eboot_offset": 6519392,
+        "delta": 1440,
+        "probe_rel": 58152,
+        "mode": "exact",
+        "matched_bytes": 116304
+      },
+      {
+        "load_slot": 3,
+        "elf_offset": 6651904,
+        "filesz": 17496,
+        "eboot_offset": 6650464,
+        "delta": 1440,
+        "probe_rel": 0,
+        "mode": "prefix+ORBI(+0x20)",
+        "matched_bytes": 16396
+      }
+    ],
+    "matched_bytes": 6625332,
+    "elf_pt_load_total_bytes": 6626432
+  },
+  "negative_controls": {
+    "d6942f9a.elf": {
+      "sha256": "d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35",
+      "bytes": 7950664,
+      "violations": [
+        "'Program Files' present 1x",
+        "'Git/app0' present 1x",
+        "NUL-wrapped '/app0/assets/shaders' count 0 != 1",
+        "NUL-bounded '/app0/assets/shaders' count 0 != 1",
+        "drive-letter path tokens in ELF: ['C:\\\\1\\\\xffM\\\\x89\\\\xfet\\\\xe4\\\\xeb\\\\xc2H\\\\x8du\\\\xc1@\\\\xf6\\\\xc7\\x01\\x0f\\\\x85\\x13\\\\xff\\\\xff\\\\xff@\\\\x80\\\\xff\\x02r%1\\\\xd2fff.\\x0f\\x1f\\\\x84', 'C:/Program Files/Git/app0/assets/shaders']"
+      ]
+    },
+    "d6942f9a.eboot.bin": {
+      "sha256": "7922a2a2d695c710905ce5bf7639705bba3fbe6f680b4c6b3022d599732f716f",
+      "bytes": 6372928,
+      "violations": [
+        "'Program Files' present 1x",
+        "'Git/app0' present 1x",
+        "NUL-wrapped '/app0/assets/shaders' count 0 != 1",
+        "NUL-bounded '/app0/assets/shaders' count 0 != 1",
+        "eboot drive tokens != [create-fself -in path]: ['C:\\\\1\\\\xffM\\\\x89\\\\xfet\\\\xe4\\\\xeb\\\\xc2H\\\\x8du\\\\xc1@\\\\xf6\\\\xc7\\x01\\x0f\\\\x85\\x13\\\\xff\\\\xff\\\\xff@\\\\x80\\\\xff\\x02r%1\\\\xd2fff.\\x0f\\x1f\\\\x84', 'C:/Program Files/Git/app0/assets/shaders', 'C:/dgps4-a30/work/p93/interim_out/drunken_goddess.elf']"
+      ]
+    },
+    "be81fbd2.elf": {
+      "sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+      "bytes": 8424520,
+      "violations": [
+        "'Program Files' present 1x",
+        "'Git/app0' present 1x",
+        "NUL-wrapped '/app0/assets/shaders' count 0 != 1",
+        "NUL-bounded '/app0/assets/shaders' count 0 != 1",
+        "drive-letter path tokens in ELF: ['C:/Program Files/Git/app0/assets/shaders']"
+      ]
+    },
+    "be81fbd2.eboot.bin": {
+      "sha256": "2f68c5f5cb12a0d495fb630d84c19f2b60619ee4b5a2712a954d6a803b98f126",
+      "bytes": 6786192,
+      "violations": [
+        "'Program Files' present 1x",
+        "'Git/app0' present 1x",
+        "NUL-wrapped '/app0/assets/shaders' count 0 != 1",
+        "NUL-bounded '/app0/assets/shaders' count 0 != 1",
+        "eboot drive tokens != [create-fself -in path]: ['C:/Program Files/Git/app0/assets/shaders', 'C:/dgps4-a30/work/p93_a13_final/out/drunken_goddess.elf']"
+      ]
+    }
+  },
+  "checks": [
+    {
+      "name": "pkg_filename_pinned",
+      "ok": true,
+      "detail": "got='IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg' want='IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg'"
+    },
+    {
+      "name": "pkg_filename_clean",
+      "ok": true,
+      "detail": "dirty_tokens=[]"
+    },
+    {
+      "name": "pkg_is_file",
+      "ok": true,
+      "detail": "C:\\dgps4-a60\\work\\a60-pkg\\delivery\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg"
+    },
+    {
+      "name": "pkg_bytes_pinned",
+      "ok": true,
+      "detail": "got=2784952320 want=2784952320"
+    },
+    {
+      "name": "pkg_sha256_pinned",
+      "ok": true,
+      "detail": "got='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755' want='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755'"
+    },
+    {
+      "name": "pkg_md5_pinned",
+      "ok": true,
+      "detail": "got='2ff15c6578807a96f54cb398f18ca41a' want='2ff15c6578807a96f54cb398f18ca41a'"
+    },
+    {
+      "name": "pkg_magic_pinned",
+      "ok": true,
+      "detail": "got='7f434e54' want='7f434e54'"
+    },
+    {
+      "name": "pkgtool_exists",
+      "ok": true,
+      "detail": "C:\\dgps4-a60\\work\\a60-pkg\\pkgtool\\PkgTool.Core.exe"
+    },
+    {
+      "name": "pkgtool_validate_rc0",
+      "ok": true,
+      "detail": "got=0 want=0"
+    },
+    {
+      "name": "pkgtool_validate_ok28",
+      "ok": true,
+      "detail": "got=28 want=28"
+    },
+    {
+      "name": "pkgtool_validate_fail0",
+      "ok": true,
+      "detail": "got=0 want=0"
+    },
+    {
+      "name": "pkgtool_listentries_rc0",
+      "ok": true,
+      "detail": "got=0 want=0"
+    },
+    {
+      "name": "pkgtool_listentries_14",
+      "ok": true,
+      "detail": "got=14 want=14"
+    },
+    {
+      "name": "pkgtool_extract_rc0",
+      "ok": true,
+      "detail": "got=0 want=0"
+    },
+    {
+      "name": "uroot_exists",
+      "ok": true,
+      "detail": "C:\\dgps4-a60\\work\\a60-verify\\extract\\uroot"
+    },
+    {
+      "name": "extract_file_count_422",
+      "ok": true,
+      "detail": "got=422 want=422"
+    },
+    {
+      "name": "extracted_prefix_counts",
+      "ok": true,
+      "detail": "got={'analysis': 184, 'assets': 104, 'data': 43, 'eboot.bin': 1, 'movies': 86, 'sce_module': 2, 'sce_sys': 2} want={'analysis': 184, 'assets': 104, 'data': 43, 'eboot.bin': 1, 'movies': 86, 'sce_module': 2, 'sce_sys': 2}"
+    },
+    {
+      "name": "expected_payload_tsv_sha256_pinned",
+      "ok": true,
+      "detail": "sha256=b31a4dd3f9e65347caec677566e46871f5be708b3731d3924cac2feb4ed33caf"
+    },
+    {
+      "name": "payload_417_count",
+      "ok": true,
+      "detail": "got=417 want=417"
+    },
+    {
+      "name": "payload_417_file_set_exact",
+      "ok": true,
+      "detail": "got=['analysis/fonts/atlas/font_atlas_000.r8', 'analysis/fonts/atlas/font_atlas_001.r8', 'analysis/fonts/atlas/font_atlas_002.r8', 'analysis/fonts/atlas/font_atlas_003.r8', 'analysis/fonts/atlas/font_atlas_004.r8', 'analysis/fonts/atlas/font_atlas_005.r8', 'analysis/fonts/atlas/font_atlas_006.r8', 'analysis/fonts/atlas/font_atlas_007.r8', 'analysis/fonts/atlas/font_atlas_008.r8', 'analysis/fonts/atlas/font_atlas_009.r8', 'analysis/fonts/atlas/font_atlas_010.r8', 'analysis/fonts/atlas/font_atlas_011.r8', 'analysis/fonts/atlas/font_atlas_012.r8', 'analysis/fonts/atlas/font_atlas_013.r8', 'analysis/fonts/atlas/font_atlas_014.r8', 'analysis/fonts/atlas/font_atlas_015.r8', 'analysis/fonts/atlas/font_atlas_016.r8', 'analysis/fonts/atlas/font_atlas_017.r8', 'analysis/fonts/atlas/font_atlas_018.r8', 'analysis/fonts/atlas/font_atlas_019.r8', 'analysis/fonts/atlas/font_atlas_020.r8', 'analysis/fonts/atlas/font_atlas_021.r8', 'analysis/fonts/atlas/font_atlas_022.r8', 'analysis/fonts/atlas/font_atlas_023.r8', 'analysis/fonts/atlas/font_atlas_024.r8', 'analysis/fonts/atlas/font_atlas_025.r8', 'analysis/fonts/atlas/font_atlas_026.r8', 'analysis/fonts/atlas/font_atlas_027.r8', 'analysis/fonts/atlas/font_atlas_028.r8', 'analysis/fonts/atlas/font_atlas_029.r8', 'analysis/fonts/atlas/font_atlas_030.r8', 'analysis/fonts/atlas/font_atlas_031.r8', 'analysis/fonts/atlas/font_atlas_032.r8', 'analysis/fonts/atlas/font_atlas_033.r8', 'analysis/fonts/atlas/font_atlas_034.r8', 'analysis/fonts/atlas/font_atlas_035.r8', 'analysis/fonts/atlas/font_atlas_036.r8', 'analysis/fonts/atlas/font_atlas_037.r8', 'analysis/fonts/atlas/font_atlas_038.r8', 'analysis/fonts/atlas/font_atlas_039.r8', 'analysis/fonts/atlas/font_atlas_040.r8', 'analysis/fonts/atlas/font_atlas_041.r8', 'analysis/fonts/atlas/font_atlas_042.r8', 'analysis/fonts/atlas/font_atlas_043.r8', 'analysis/fonts/atlas/font_atlas_044.r8', 'analysis/fonts/atlas/font_atlas_045.r8', 'analysis/fonts/atlas/font_atlas_046.r8', 'analysis/fonts/font_atlas_corpus.json', 'analysis/fonts/font_atlas_coverage.json', 'analysis/fonts/font_atlas_fragment.json', 'analysis/fonts/font_atlas_manifest.json', 'analysis/fonts/font_fragment.json', 'analysis/fonts/font_inventory.json', 'analysis/gameplay/blueprint_probe.json', 'analysis/gameplay/extracted/event_scripts/title.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_BarTalk.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_Bar_Femme.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_Bar_Souls.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_Battle.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_DEMO.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_Drink.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_EndingCall.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_Event.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_FamRule.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_Help.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_Item.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_Past.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_SoulsSkill.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_System.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_Trick.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_Trophy.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_UI.json', 'analysis/gameplay/extracted/text/index.json', 'analysis/gameplay/story_bundle.json', 'analysis/ui/inputs/p44/ui_nav_rules.json', 'analysis/ui/layouts/README.md', 'analysis/ui/layouts/index.json', 'analysis/ui/layouts/screens.json', 'analysis/ui/layouts/widgets/Bacchus/Art/Prop/Skill/BurnFX/WB_CardBurnFX.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Boot/WB_Boot.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Boot/WB_LanguageSelect.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Choice/WB_Choise.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Choice/WB_ChoiseHandItem_Right.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Choice/WB_ChoiseSimple.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Choice/WB_ChoiseSimpleButton.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Comic/WB_ComicEvent.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_ApproachMessage.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_AutoSaveToast.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_Coin.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_CommonButton.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_CommonDialogue.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_CommonDialogue_ForSearch.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_Common_Frame.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_Common_SkipButton.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_Common_TrickCancelButton.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_Guide_Button.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_LetterBox.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_MessageBlackBelt.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_PaperFlipbook.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_SharedDialogue.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_ShowImageCommand.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_TutorialDialog.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_TutorialDialogButton.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Ending/WB_Ending.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/GameMenu/WB_GameMenu.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/GameMenu/WB_GameMenu_OpenButton.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/GameMenu/WB_GameMenu_QuitDialogue.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/GameMenu/WB_GameMenu_SoulButton.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/GameMenu/WB_TrickList.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/GameMenu/WB_TrickList_Card.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/GameMenu/WB_TrickList_RankPanel.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/GameOver/WB_GameOver.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/GameOver/WB_GameOver_StatusUp.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/GameOver/WB_LevelUpOk.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Logo/WB_Title_Logo.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/BeforeStart/WB_MainGame_BeforeStart.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/BeforeStart/WB_MainGame_BeforeStart_V2.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/BeforeStart/WB_MainGame_SkillCard.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Back.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Drink.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/CoinFlip/WB_CoinFlip.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/CoinFlip/WB_CoinFlipResult.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/DrawCard/WB_MainGame_DrawCard.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/DrawCard/WB_MainGame_SkillCard_Draw.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/DrinkResult/WB_MainGame_DrinkResult.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/DrinkResult/WB_MainGame_DrinkResult_Number.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/FamRule/WB_MainGame_CurrentFamRule.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/FamRule/WB_MainGame_FamTrickHelpDialog.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/FamRule/WB_MainGame_SuggestFamRule.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/Rope/WB_MainGame_Rope.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/Round/WB_MainGame_RountTurnCount.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/RunSkill/WB_MainGame_RunSkill.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/SelectGlass/WB_MainGame_SelectGlassGuide.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/SelectSkillCard/WB_MainGame_SelectSkillCard.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/SelectSkillItem/WB_MainGame_SelectSkillItem.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/SelectSkillItem/WB_MainGame_SelectSkillItem_Hover.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_HandCheck.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_HandCheckButton.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_StatusCheck.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_StatusCheckButton.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/WB_MainGame.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/WB_MainGame_DialogueText.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/WB_MainGame_DrinkDeckBonus.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/WB_OverkillBonus.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/OperateGuide/WB_Common_OperateGuide.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/OperateGuide/WB_Common_OperateGuideItem.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/PlayerAnimation/WB_PlayerAnimation.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/SeachMode/WB_InteractInputButton.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/SeachMode/WB_ItemGet.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/SeachMode/WB_RewardAcceptDialogue.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/SeachMode/WB_SearchLevelRoundBanner.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/SeachMode/WB_SearchMode.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/SeachMode/WB_SoulResult.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/SeachMode/WB_SoulResult_SoulIcon.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/SeachMode/WB_SoulTrickHelpDialog.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/SeachMode/WB_SoulTrickResult.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting_ChoiceButton.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting_ChoiceButtonLang.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting_Confirm.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting_OptionList.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting_OptionRow.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting_TabButton.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting_VolumeRow.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Tips/WB_TipsList.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Tips/WB_TipsList_Entry.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Title/WB_Credits.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Title/WB_DifficultyCard.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Title/WB_DifficultySelect.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Title/WB_Title.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/UINav/WB_UINavButton_NoImage.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/UINav/WB_UINavButton_Text.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/UINav/WB_UINavButton_UseImage.json', 'analysis/ui/layouts/widgets/Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari.json', 'analysis/ui/layouts/widgets/Bacchus/Gameplay/Prop/Glass/WB_GlassLabel.json', 'analysis/ui/layouts/widgets/Engine/Plugins/Runtime/CommonUI/Content/WBP_VirtualPointer.json', 'analysis/ui/runtime/p18_flow_bindings.json', 'analysis/ui/runtime/ui_texture_index.json', 'analysis/ui/widget_inventory.json', 'analysis/video/prepared_movies_manifest.json', 'analysis/video/video_inventory.json', 'assets/manifest.json', 'assets/packs/audio.dgpack', 'assets/packs/audio_bgm.dgpack', 'assets/packs/audio_se.dgpack', 'assets/packs/audio_voice.dgpack', 'assets/packs/core.dgpack', 'assets/packs/data.dgpack', 'assets/packs/fonts.dgpack', 'assets/packs/misc.dgpack', 'assets/packs/textures.dgpack', 'assets/packs/ui.dgpack', 'assets/prepared_movies_manifest.json', 'assets/shaders/clear.frag.sb', 'assets/shaders/dg_2d.frag.sb', 'assets/shaders/dg_2d.vert.sb', 'assets/shaders/dg_scene3d.frag.sb', 'assets/shaders/dg_scene3d.vert.sb', 'assets/shaders/tri_static.frag.sb', 'assets/shaders/tri_static.vert.sb', 'assets/video/movie_00.mp4', 'assets/video/movie_01.mp4', 'assets/video/movie_02.mp4', 'assets/video/movie_03.mp4', 'assets/video/movie_04.mp4', 'assets/video/movie_05.mp4', 'assets/video/movie_06.mp4', 'assets/video/movie_07.mp4', 'assets/video/movie_08.mp4', 'assets/video/movie_09.mp4', 'assets/video/movie_10.mp4', 'assets/video/movie_11.mp4', 'assets/video/movie_12.mp4', 'assets/video/movie_13.mp4', 'assets/video/movie_14.mp4', 'assets/video/movie_15.mp4', 'assets/video/movie_16.mp4', 'assets/video/movie_17.mp4', 'assets/video/movie_18.mp4', 'assets/video/movie_19.mp4', 'assets/video/movie_20.mp4', 'assets/video/movie_21.mp4', 'assets/video/movie_22.mp4', 'assets/video/movie_23.mp4', 'assets/video/movie_24.mp4', 'assets/video/movie_25.mp4', 'assets/video/movie_26.mp4', 'assets/video/movie_27.mp4', 'assets/video/movie_28.mp4', 'assets/video/movie_29.mp4', 'assets/video/movie_30.mp4', 'assets/video/movie_31.mp4', 'assets/video/movie_32.mp4', 'assets/video/movie_33.mp4', 'assets/video/movie_34.mp4', 'assets/video/movie_35.mp4', 'assets/video/movie_36.mp4', 'assets/video/movie_37.mp4', 'assets/video/movie_38.mp4', 'assets/video/movie_39.mp4', 'assets/video/movie_40.mp4', 'assets/video/movie_41.mp4', 'assets/video/movie_42.mp4', 'assets/video/movie_43.mp4', 'assets/video/movie_44.mp4', 'assets/video/movie_45.mp4', 'assets/video/movie_46.mp4', 'assets/video/movie_47.mp4', 'assets/video/movie_48.mp4', 'assets/video/movie_49.mp4', 'assets/video/movie_50.mp4', 'assets/video/movie_51.mp4', 'assets/video/movie_52.mp4', 'assets/video/movie_53.mp4', 'assets/video/movie_54.mp4', 'assets/video/movie_55.mp4', 'assets/video/movie_56.mp4', 'assets/video/movie_57.mp4', 'assets/video/movie_58.mp4', 'assets/video/movie_59.mp4', 'assets/video/movie_60.mp4', 'assets/video/movie_61.mp4', 'assets/video/movie_62.mp4', 'assets/video/movie_63.mp4', 'assets/video/movie_64.mp4', 'assets/video/movie_65.mp4', 'assets/video/movie_66.mp4', 'assets/video/movie_67.mp4', 'assets/video/movie_68.mp4', 'assets/video/movie_69.mp4', 'assets/video/movie_70.mp4', 'assets/video/movie_71.mp4', 'assets/video/movie_72.mp4', 'assets/video/movie_73.mp4', 'assets/video/movie_74.mp4', 'assets/video/movie_75.mp4', 'assets/video/movie_76.mp4', 'assets/video/movie_77.mp4', 'assets/video/movie_78.mp4', 'assets/video/movie_79.mp4', 'assets/video/movie_80.mp4', 'assets/video/movie_81.mp4', 'assets/video/movie_82.mp4', 'assets/video/movie_83.mp4', 'assets/video/movie_84.mp4', 'data/audio/audio_catalog.json', 'data/audio/audio_cue_manifest.json', 'data/config/audio_cues.json', 'data/config/boot_config.json', 'data/config/boot_harness_scenarios.json', 'data/config/index.json', 'data/config/input_map.json', 'data/config/replay_version.json', 'data/config/save_schema.json', 'data/gameplay/asset_census.json', 'data/gameplay/audio_metadata.json', 'data/gameplay/bar_rules.json', 'data/gameplay/chobi_assets.json', 'data/gameplay/config.json', 'data/gameplay/curves.json', 'data/gameplay/decks.json', 'data/gameplay/diagnostics.json', 'data/gameplay/drinks.json', 'data/gameplay/fam_animations.json', 'data/gameplay/fam_mouth_table.json', 'data/gameplay/fam_rules.json', 'data/gameplay/index.json', 'data/gameplay/level_looks.json', 'data/gameplay/levels.json', 'data/gameplay/localization_keys.json', 'data/gameplay/nega_pulse.json', 'data/gameplay/r03_bundle.json', 'data/gameplay/scoring.json', 'data/gameplay/script_metadata.json', 'data/gameplay/search_mode.json', 'data/gameplay/skill_items.json', 'data/gameplay/souls.json', 'data/gameplay/text.json', 'data/gameplay/tips.json', 'data/gameplay/ui_metadata.json', 'data/input/steaminput_manifest.json', 'data/localization/index.json', 'data/localization/localization.json', 'data/text/localization_extract_subset.compact.json', 'data/text/localization_extract_subset.coverage.json', 'data/text/localization_extract_subset.manifest.json', 'data/ui/font_cmap_ranges.json', 'data/ui/font_manifest.json', 'movies/movie_00.mp4', 'movies/movie_01.mp4', 'movies/movie_02.mp4', 'movies/movie_03.mp4', 'movies/movie_04.mp4', 'movies/movie_05.mp4', 'movies/movie_06.mp4', 'movies/movie_07.mp4', 'movies/movie_08.mp4', 'movies/movie_09.mp4', 'movies/movie_10.mp4', 'movies/movie_11.mp4', 'movies/movie_12.mp4', 'movies/movie_13.mp4', 'movies/movie_14.mp4', 'movies/movie_15.mp4', 'movies/movie_16.mp4', 'movies/movie_17.mp4', 'movies/movie_18.mp4', 'movies/movie_19.mp4', 'movies/movie_20.mp4', 'movies/movie_21.mp4', 'movies/movie_22.mp4', 'movies/movie_23.mp4', 'movies/movie_24.mp4', 'movies/movie_25.mp4', 'movies/movie_26.mp4', 'movies/movie_27.mp4', 'movies/movie_28.mp4', 'movies/movie_29.mp4', 'movies/movie_30.mp4', 'movies/movie_31.mp4', 'movies/movie_32.mp4', 'movies/movie_33.mp4', 'movies/movie_34.mp4', 'movies/movie_35.mp4', 'movies/movie_36.mp4', 'movies/movie_37.mp4', 'movies/movie_38.mp4', 'movies/movie_39.mp4', 'movies/movie_40.mp4', 'movies/movie_41.mp4', 'movies/movie_42.mp4', 'movies/movie_43.mp4', 'movies/movie_44.mp4', 'movies/movie_45.mp4', 'movies/movie_46.mp4', 'movies/movie_47.mp4', 'movies/movie_48.mp4', 'movies/movie_49.mp4', 'movies/movie_50.mp4', 'movies/movie_51.mp4', 'movies/movie_52.mp4', 'movies/movie_53.mp4', 'movies/movie_54.mp4', 'movies/movie_55.mp4', 'movies/movie_56.mp4', 'movies/movie_57.mp4', 'movies/movie_58.mp4', 'movies/movie_59.mp4', 'movies/movie_60.mp4', 'movies/movie_61.mp4', 'movies/movie_62.mp4', 'movies/movie_63.mp4', 'movies/movie_64.mp4', 'movies/movie_65.mp4', 'movies/movie_66.mp4', 'movies/movie_67.mp4', 'movies/movie_68.mp4', 'movies/movie_69.mp4', 'movies/movie_70.mp4', 'movies/movie_71.mp4', 'movies/movie_72.mp4', 'movies/movie_73.mp4', 'movies/movie_74.mp4', 'movies/movie_75.mp4', 'movies/movie_76.mp4', 'movies/movie_77.mp4', 'movies/movie_78.mp4', 'movies/movie_79.mp4', 'movies/movie_80.mp4', 'movies/movie_81.mp4', 'movies/movie_82.mp4', 'movies/movie_83.mp4', 'movies/movie_84.mp4', 'movies/prepared_movies_manifest.json'] want=['analysis/fonts/atlas/font_atlas_000.r8', 'analysis/fonts/atlas/font_atlas_001.r8', 'analysis/fonts/atlas/font_atlas_002.r8', 'analysis/fonts/atlas/font_atlas_003.r8', 'analysis/fonts/atlas/font_atlas_004.r8', 'analysis/fonts/atlas/font_atlas_005.r8', 'analysis/fonts/atlas/font_atlas_006.r8', 'analysis/fonts/atlas/font_atlas_007.r8', 'analysis/fonts/atlas/font_atlas_008.r8', 'analysis/fonts/atlas/font_atlas_009.r8', 'analysis/fonts/atlas/font_atlas_010.r8', 'analysis/fonts/atlas/font_atlas_011.r8', 'analysis/fonts/atlas/font_atlas_012.r8', 'analysis/fonts/atlas/font_atlas_013.r8', 'analysis/fonts/atlas/font_atlas_014.r8', 'analysis/fonts/atlas/font_atlas_015.r8', 'analysis/fonts/atlas/font_atlas_016.r8', 'analysis/fonts/atlas/font_atlas_017.r8', 'analysis/fonts/atlas/font_atlas_018.r8', 'analysis/fonts/atlas/font_atlas_019.r8', 'analysis/fonts/atlas/font_atlas_020.r8', 'analysis/fonts/atlas/font_atlas_021.r8', 'analysis/fonts/atlas/font_atlas_022.r8', 'analysis/fonts/atlas/font_atlas_023.r8', 'analysis/fonts/atlas/font_atlas_024.r8', 'analysis/fonts/atlas/font_atlas_025.r8', 'analysis/fonts/atlas/font_atlas_026.r8', 'analysis/fonts/atlas/font_atlas_027.r8', 'analysis/fonts/atlas/font_atlas_028.r8', 'analysis/fonts/atlas/font_atlas_029.r8', 'analysis/fonts/atlas/font_atlas_030.r8', 'analysis/fonts/atlas/font_atlas_031.r8', 'analysis/fonts/atlas/font_atlas_032.r8', 'analysis/fonts/atlas/font_atlas_033.r8', 'analysis/fonts/atlas/font_atlas_034.r8', 'analysis/fonts/atlas/font_atlas_035.r8', 'analysis/fonts/atlas/font_atlas_036.r8', 'analysis/fonts/atlas/font_atlas_037.r8', 'analysis/fonts/atlas/font_atlas_038.r8', 'analysis/fonts/atlas/font_atlas_039.r8', 'analysis/fonts/atlas/font_atlas_040.r8', 'analysis/fonts/atlas/font_atlas_041.r8', 'analysis/fonts/atlas/font_atlas_042.r8', 'analysis/fonts/atlas/font_atlas_043.r8', 'analysis/fonts/atlas/font_atlas_044.r8', 'analysis/fonts/atlas/font_atlas_045.r8', 'analysis/fonts/atlas/font_atlas_046.r8', 'analysis/fonts/font_atlas_corpus.json', 'analysis/fonts/font_atlas_coverage.json', 'analysis/fonts/font_atlas_fragment.json', 'analysis/fonts/font_atlas_manifest.json', 'analysis/fonts/font_fragment.json', 'analysis/fonts/font_inventory.json', 'analysis/gameplay/blueprint_probe.json', 'analysis/gameplay/extracted/event_scripts/title.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_BarTalk.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_Bar_Femme.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_Bar_Souls.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_Battle.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_DEMO.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_Drink.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_EndingCall.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_Event.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_FamRule.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_Help.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_Item.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_Past.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_SoulsSkill.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_System.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_Trick.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_Trophy.json', 'analysis/gameplay/extracted/text/DA_LocalizeTextData_UI.json', 'analysis/gameplay/extracted/text/index.json', 'analysis/gameplay/story_bundle.json', 'analysis/ui/inputs/p44/ui_nav_rules.json', 'analysis/ui/layouts/README.md', 'analysis/ui/layouts/index.json', 'analysis/ui/layouts/screens.json', 'analysis/ui/layouts/widgets/Bacchus/Art/Prop/Skill/BurnFX/WB_CardBurnFX.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Boot/WB_Boot.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Boot/WB_LanguageSelect.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Choice/WB_Choise.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Choice/WB_ChoiseHandItem_Right.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Choice/WB_ChoiseSimple.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Choice/WB_ChoiseSimpleButton.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Comic/WB_ComicEvent.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_ApproachMessage.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_AutoSaveToast.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_Coin.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_CommonButton.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_CommonDialogue.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_CommonDialogue_ForSearch.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_Common_Frame.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_Common_SkipButton.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_Common_TrickCancelButton.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_Guide_Button.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_LetterBox.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_MessageBlackBelt.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_PaperFlipbook.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_SharedDialogue.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_ShowImageCommand.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_TutorialDialog.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_TutorialDialogButton.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Ending/WB_Ending.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/GameMenu/WB_GameMenu.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/GameMenu/WB_GameMenu_OpenButton.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/GameMenu/WB_GameMenu_QuitDialogue.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/GameMenu/WB_GameMenu_SoulButton.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/GameMenu/WB_TrickList.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/GameMenu/WB_TrickList_Card.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/GameMenu/WB_TrickList_RankPanel.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/GameOver/WB_GameOver.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/GameOver/WB_GameOver_StatusUp.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/GameOver/WB_LevelUpOk.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Logo/WB_Title_Logo.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/BeforeStart/WB_MainGame_BeforeStart.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/BeforeStart/WB_MainGame_BeforeStart_V2.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/BeforeStart/WB_MainGame_SkillCard.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Back.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Drink.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/CoinFlip/WB_CoinFlip.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/CoinFlip/WB_CoinFlipResult.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/DrawCard/WB_MainGame_DrawCard.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/DrawCard/WB_MainGame_SkillCard_Draw.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/DrinkResult/WB_MainGame_DrinkResult.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/DrinkResult/WB_MainGame_DrinkResult_Number.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/FamRule/WB_MainGame_CurrentFamRule.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/FamRule/WB_MainGame_FamTrickHelpDialog.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/FamRule/WB_MainGame_SuggestFamRule.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/Rope/WB_MainGame_Rope.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/Round/WB_MainGame_RountTurnCount.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/RunSkill/WB_MainGame_RunSkill.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/SelectGlass/WB_MainGame_SelectGlassGuide.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/SelectSkillCard/WB_MainGame_SelectSkillCard.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/SelectSkillItem/WB_MainGame_SelectSkillItem.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/SelectSkillItem/WB_MainGame_SelectSkillItem_Hover.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_HandCheck.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_HandCheckButton.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_StatusCheck.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_StatusCheckButton.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/WB_MainGame.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/WB_MainGame_DialogueText.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/WB_MainGame_DrinkDeckBonus.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/WB_OverkillBonus.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/OperateGuide/WB_Common_OperateGuide.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/OperateGuide/WB_Common_OperateGuideItem.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/PlayerAnimation/WB_PlayerAnimation.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/SeachMode/WB_InteractInputButton.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/SeachMode/WB_ItemGet.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/SeachMode/WB_RewardAcceptDialogue.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/SeachMode/WB_SearchLevelRoundBanner.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/SeachMode/WB_SearchMode.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/SeachMode/WB_SoulResult.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/SeachMode/WB_SoulResult_SoulIcon.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/SeachMode/WB_SoulTrickHelpDialog.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/SeachMode/WB_SoulTrickResult.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting_ChoiceButton.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting_ChoiceButtonLang.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting_Confirm.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting_OptionList.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting_OptionRow.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting_TabButton.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting_VolumeRow.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Tips/WB_TipsList.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Tips/WB_TipsList_Entry.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Title/WB_Credits.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Title/WB_DifficultyCard.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Title/WB_DifficultySelect.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/Title/WB_Title.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/UINav/WB_UINavButton_NoImage.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/UINav/WB_UINavButton_Text.json', 'analysis/ui/layouts/widgets/Bacchus/Art/UI/UINav/WB_UINavButton_UseImage.json', 'analysis/ui/layouts/widgets/Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari.json', 'analysis/ui/layouts/widgets/Bacchus/Gameplay/Prop/Glass/WB_GlassLabel.json', 'analysis/ui/layouts/widgets/Engine/Plugins/Runtime/CommonUI/Content/WBP_VirtualPointer.json', 'analysis/ui/runtime/p18_flow_bindings.json', 'analysis/ui/runtime/ui_texture_index.json', 'analysis/ui/widget_inventory.json', 'analysis/video/prepared_movies_manifest.json', 'analysis/video/video_inventory.json', 'assets/manifest.json', 'assets/packs/audio.dgpack', 'assets/packs/audio_bgm.dgpack', 'assets/packs/audio_se.dgpack', 'assets/packs/audio_voice.dgpack', 'assets/packs/core.dgpack', 'assets/packs/data.dgpack', 'assets/packs/fonts.dgpack', 'assets/packs/misc.dgpack', 'assets/packs/textures.dgpack', 'assets/packs/ui.dgpack', 'assets/prepared_movies_manifest.json', 'assets/shaders/clear.frag.sb', 'assets/shaders/dg_2d.frag.sb', 'assets/shaders/dg_2d.vert.sb', 'assets/shaders/dg_scene3d.frag.sb', 'assets/shaders/dg_scene3d.vert.sb', 'assets/shaders/tri_static.frag.sb', 'assets/shaders/tri_static.vert.sb', 'assets/video/movie_00.mp4', 'assets/video/movie_01.mp4', 'assets/video/movie_02.mp4', 'assets/video/movie_03.mp4', 'assets/video/movie_04.mp4', 'assets/video/movie_05.mp4', 'assets/video/movie_06.mp4', 'assets/video/movie_07.mp4', 'assets/video/movie_08.mp4', 'assets/video/movie_09.mp4', 'assets/video/movie_10.mp4', 'assets/video/movie_11.mp4', 'assets/video/movie_12.mp4', 'assets/video/movie_13.mp4', 'assets/video/movie_14.mp4', 'assets/video/movie_15.mp4', 'assets/video/movie_16.mp4', 'assets/video/movie_17.mp4', 'assets/video/movie_18.mp4', 'assets/video/movie_19.mp4', 'assets/video/movie_20.mp4', 'assets/video/movie_21.mp4', 'assets/video/movie_22.mp4', 'assets/video/movie_23.mp4', 'assets/video/movie_24.mp4', 'assets/video/movie_25.mp4', 'assets/video/movie_26.mp4', 'assets/video/movie_27.mp4', 'assets/video/movie_28.mp4', 'assets/video/movie_29.mp4', 'assets/video/movie_30.mp4', 'assets/video/movie_31.mp4', 'assets/video/movie_32.mp4', 'assets/video/movie_33.mp4', 'assets/video/movie_34.mp4', 'assets/video/movie_35.mp4', 'assets/video/movie_36.mp4', 'assets/video/movie_37.mp4', 'assets/video/movie_38.mp4', 'assets/video/movie_39.mp4', 'assets/video/movie_40.mp4', 'assets/video/movie_41.mp4', 'assets/video/movie_42.mp4', 'assets/video/movie_43.mp4', 'assets/video/movie_44.mp4', 'assets/video/movie_45.mp4', 'assets/video/movie_46.mp4', 'assets/video/movie_47.mp4', 'assets/video/movie_48.mp4', 'assets/video/movie_49.mp4', 'assets/video/movie_50.mp4', 'assets/video/movie_51.mp4', 'assets/video/movie_52.mp4', 'assets/video/movie_53.mp4', 'assets/video/movie_54.mp4', 'assets/video/movie_55.mp4', 'assets/video/movie_56.mp4', 'assets/video/movie_57.mp4', 'assets/video/movie_58.mp4', 'assets/video/movie_59.mp4', 'assets/video/movie_60.mp4', 'assets/video/movie_61.mp4', 'assets/video/movie_62.mp4', 'assets/video/movie_63.mp4', 'assets/video/movie_64.mp4', 'assets/video/movie_65.mp4', 'assets/video/movie_66.mp4', 'assets/video/movie_67.mp4', 'assets/video/movie_68.mp4', 'assets/video/movie_69.mp4', 'assets/video/movie_70.mp4', 'assets/video/movie_71.mp4', 'assets/video/movie_72.mp4', 'assets/video/movie_73.mp4', 'assets/video/movie_74.mp4', 'assets/video/movie_75.mp4', 'assets/video/movie_76.mp4', 'assets/video/movie_77.mp4', 'assets/video/movie_78.mp4', 'assets/video/movie_79.mp4', 'assets/video/movie_80.mp4', 'assets/video/movie_81.mp4', 'assets/video/movie_82.mp4', 'assets/video/movie_83.mp4', 'assets/video/movie_84.mp4', 'data/audio/audio_catalog.json', 'data/audio/audio_cue_manifest.json', 'data/config/audio_cues.json', 'data/config/boot_config.json', 'data/config/boot_harness_scenarios.json', 'data/config/index.json', 'data/config/input_map.json', 'data/config/replay_version.json', 'data/config/save_schema.json', 'data/gameplay/asset_census.json', 'data/gameplay/audio_metadata.json', 'data/gameplay/bar_rules.json', 'data/gameplay/chobi_assets.json', 'data/gameplay/config.json', 'data/gameplay/curves.json', 'data/gameplay/decks.json', 'data/gameplay/diagnostics.json', 'data/gameplay/drinks.json', 'data/gameplay/fam_animations.json', 'data/gameplay/fam_mouth_table.json', 'data/gameplay/fam_rules.json', 'data/gameplay/index.json', 'data/gameplay/level_looks.json', 'data/gameplay/levels.json', 'data/gameplay/localization_keys.json', 'data/gameplay/nega_pulse.json', 'data/gameplay/r03_bundle.json', 'data/gameplay/scoring.json', 'data/gameplay/script_metadata.json', 'data/gameplay/search_mode.json', 'data/gameplay/skill_items.json', 'data/gameplay/souls.json', 'data/gameplay/text.json', 'data/gameplay/tips.json', 'data/gameplay/ui_metadata.json', 'data/input/steaminput_manifest.json', 'data/localization/index.json', 'data/localization/localization.json', 'data/text/localization_extract_subset.compact.json', 'data/text/localization_extract_subset.coverage.json', 'data/text/localization_extract_subset.manifest.json', 'data/ui/font_cmap_ranges.json', 'data/ui/font_manifest.json', 'movies/movie_00.mp4', 'movies/movie_01.mp4', 'movies/movie_02.mp4', 'movies/movie_03.mp4', 'movies/movie_04.mp4', 'movies/movie_05.mp4', 'movies/movie_06.mp4', 'movies/movie_07.mp4', 'movies/movie_08.mp4', 'movies/movie_09.mp4', 'movies/movie_10.mp4', 'movies/movie_11.mp4', 'movies/movie_12.mp4', 'movies/movie_13.mp4', 'movies/movie_14.mp4', 'movies/movie_15.mp4', 'movies/movie_16.mp4', 'movies/movie_17.mp4', 'movies/movie_18.mp4', 'movies/movie_19.mp4', 'movies/movie_20.mp4', 'movies/movie_21.mp4', 'movies/movie_22.mp4', 'movies/movie_23.mp4', 'movies/movie_24.mp4', 'movies/movie_25.mp4', 'movies/movie_26.mp4', 'movies/movie_27.mp4', 'movies/movie_28.mp4', 'movies/movie_29.mp4', 'movies/movie_30.mp4', 'movies/movie_31.mp4', 'movies/movie_32.mp4', 'movies/movie_33.mp4', 'movies/movie_34.mp4', 'movies/movie_35.mp4', 'movies/movie_36.mp4', 'movies/movie_37.mp4', 'movies/movie_38.mp4', 'movies/movie_39.mp4', 'movies/movie_40.mp4', 'movies/movie_41.mp4', 'movies/movie_42.mp4', 'movies/movie_43.mp4', 'movies/movie_44.mp4', 'movies/movie_45.mp4', 'movies/movie_46.mp4', 'movies/movie_47.mp4', 'movies/movie_48.mp4', 'movies/movie_49.mp4', 'movies/movie_50.mp4', 'movies/movie_51.mp4', 'movies/movie_52.mp4', 'movies/movie_53.mp4', 'movies/movie_54.mp4', 'movies/movie_55.mp4', 'movies/movie_56.mp4', 'movies/movie_57.mp4', 'movies/movie_58.mp4', 'movies/movie_59.mp4', 'movies/movie_60.mp4', 'movies/movie_61.mp4', 'movies/movie_62.mp4', 'movies/movie_63.mp4', 'movies/movie_64.mp4', 'movies/movie_65.mp4', 'movies/movie_66.mp4', 'movies/movie_67.mp4', 'movies/movie_68.mp4', 'movies/movie_69.mp4', 'movies/movie_70.mp4', 'movies/movie_71.mp4', 'movies/movie_72.mp4', 'movies/movie_73.mp4', 'movies/movie_74.mp4', 'movies/movie_75.mp4', 'movies/movie_76.mp4', 'movies/movie_77.mp4', 'movies/movie_78.mp4', 'movies/movie_79.mp4', 'movies/movie_80.mp4', 'movies/movie_81.mp4', 'movies/movie_82.mp4', 'movies/movie_83.mp4', 'movies/movie_84.mp4', 'movies/prepared_movies_manifest.json']"
+    },
+    {
+      "name": "payload_417_each_bytes_sha256",
+      "ok": true,
+      "detail": "mismatches=0"
+    },
+    {
+      "name": "payload_417_total_bytes",
+      "ok": true,
+      "detail": "got=2755710417 want=2755710417"
+    },
+    {
+      "name": "extras_321_count",
+      "ok": true,
+      "detail": "got=321 want=321"
+    },
+    {
+      "name": "extras_321_total_bytes",
+      "ok": true,
+      "detail": "got=191388946 want=191388946"
+    },
+    {
+      "name": "boot_pin:analysis/gameplay/blueprint_probe.json",
+      "ok": true,
+      "detail": "bytes=119926 sha=f65d1295f700"
+    },
+    {
+      "name": "boot_pin:analysis/gameplay/extracted/event_scripts/title.json",
+      "ok": true,
+      "detail": "bytes=8457 sha=f393fbe3eca5"
+    },
+    {
+      "name": "boot_pin:analysis/video/video_inventory.json",
+      "ok": true,
+      "detail": "bytes=491557 sha=a706f8b9012a"
+    },
+    {
+      "name": "support_pin:sce_sys/keystone",
+      "ok": true,
+      "detail": "bytes=96 sha=d09eb8ab5f3b"
+    },
+    {
+      "name": "support_pin:sce_sys/about/right.sprx",
+      "ok": true,
+      "detail": "bytes=102864 sha=e3416f9c6152"
+    },
+    {
+      "name": "support_pin:sce_module/libc.prx",
+      "ok": true,
+      "detail": "bytes=52800 sha=39ad53672bb0"
+    },
+    {
+      "name": "support_pin:sce_module/libSceFios2.prx",
+      "ok": true,
+      "detail": "bytes=52816 sha=3f8236c5996c"
+    },
+    {
+      "name": "shaders_7_set",
+      "ok": true,
+      "detail": "got=['clear.frag.sb', 'dg_2d.frag.sb', 'dg_2d.vert.sb', 'dg_scene3d.frag.sb', 'dg_scene3d.vert.sb', 'tri_static.frag.sb', 'tri_static.vert.sb'] want=['clear.frag.sb', 'dg_2d.frag.sb', 'dg_2d.vert.sb', 'dg_scene3d.frag.sb', 'dg_scene3d.vert.sb', 'tri_static.frag.sb', 'tri_static.vert.sb']"
+    },
+    {
+      "name": "shaders_7_pinned_bytes_sha256",
+      "ok": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "manifest_3_copies_pinned",
+      "ok": true,
+      "detail": {
+        "assets/prepared_movies_manifest.json": {
+          "exists": true,
+          "bytes": 292017,
+          "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+        },
+        "analysis/video/prepared_movies_manifest.json": {
+          "exists": true,
+          "bytes": 292017,
+          "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+        },
+        "movies/prepared_movies_manifest.json": {
+          "exists": true,
+          "bytes": 292017,
+          "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+        }
+      }
+    },
+    {
+      "name": "manifest_3_copies_byte_identical",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest_schema_policy",
+      "ok": true,
+      "detail": "schema=dgps4.prepared-movies.v1 policy=uniform720 task=e10"
+    },
+    {
+      "name": "manifest_85_uniform720",
+      "ok": true,
+      "detail": "n=85 resolutions={'1280x720': 85} summary_failed=0"
+    },
+    {
+      "name": "manifest_per_video_contract",
+      "ok": true,
+      "detail": "errors=0 []"
+    },
+    {
+      "name": "manifest_movies_170_payloads_bytes_sha256",
+      "ok": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "manifest_pack_digest_recomputed",
+      "ok": true,
+      "detail": "recomputed=a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+    },
+    {
+      "name": "bundle_manifest_sha256_bytes_pinned",
+      "ok": true,
+      "detail": "bytes=1131680 sha=e74af7a2dbd5a71e"
+    },
+    {
+      "name": "bundle_build_id_packs_entries",
+      "ok": true,
+      "detail": "build_id=game-bundle-v2 packs=10 entries=2681"
+    },
+    {
+      "name": "bundle_10_packs_verified",
+      "ok": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "bundle_pack_bytes",
+      "ok": true,
+      "detail": "got=2444803422 want=2444803422"
+    },
+    {
+      "name": "bundle_loose_85_count",
+      "ok": true,
+      "detail": "got=85 want=85"
+    },
+    {
+      "name": "bundle_85_loose_verified",
+      "ok": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "bundle_loose_bytes",
+      "ok": true,
+      "detail": "got=118386369 want=118386369"
+    },
+    {
+      "name": "bundle_total_within_budget",
+      "ok": true,
+      "detail": "total=2563189791 budget=2684354560 headroom=121164769"
+    },
+    {
+      "name": "eboot_bytes_pinned",
+      "ok": true,
+      "detail": "got=6904240 want=6904240"
+    },
+    {
+      "name": "eboot_magic_pinned",
+      "ok": true,
+      "detail": "got='4f153d1d' want='4f153d1d'"
+    },
+    {
+      "name": "eboot_sha256_pinned",
+      "ok": true,
+      "detail": "got='38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70' want='38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70'"
+    },
+    {
+      "name": "eboot_token_scan_fail_closed",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "elf_bytes_pinned",
+      "ok": true,
+      "detail": "got=8561560 want=8561560"
+    },
+    {
+      "name": "elf_magic_pinned",
+      "ok": true,
+      "detail": "got='7f454c46' want='7f454c46'"
+    },
+    {
+      "name": "elf_sha256_pinned",
+      "ok": true,
+      "detail": "got='a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7' want='a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7'"
+    },
+    {
+      "name": "elf_header_type_machine",
+      "ok": true,
+      "detail": "e_type=3 e_machine=62"
+    },
+    {
+      "name": "elf_token_scan_fail_closed",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "eboot_embeds_canonical_elf_segments",
+      "ok": true,
+      "detail": "matched=6625332/6626432 segments=[(14656, 5001232, 'exact'), (5015888, 1491400, 'exact'), (6519392, 116304, 'exact'), (6650464, 17496, 'prefix+ORBI(+0x20)')]"
+    },
+    {
+      "name": "negative_control_rejected:d6942f9a.elf",
+      "ok": true,
+      "detail": {
+        "sha256": "d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35",
+        "bytes": 7950664,
+        "violations": [
+          "'Program Files' present 1x",
+          "'Git/app0' present 1x",
+          "NUL-wrapped '/app0/assets/shaders' count 0 != 1",
+          "NUL-bounded '/app0/assets/shaders' count 0 != 1"
+        ]
+      }
+    },
+    {
+      "name": "negative_control_rejected:d6942f9a.eboot.bin",
+      "ok": true,
+      "detail": {
+        "sha256": "7922a2a2d695c710905ce5bf7639705bba3fbe6f680b4c6b3022d599732f716f",
+        "bytes": 6372928,
+        "violations": [
+          "'Program Files' present 1x",
+          "'Git/app0' present 1x",
+          "NUL-wrapped '/app0/assets/shaders' count 0 != 1",
+          "NUL-bounded '/app0/assets/shaders' count 0 != 1"
+        ]
+      }
+    },
+    {
+      "name": "negative_control_rejected:be81fbd2.elf",
+      "ok": true,
+      "detail": {
+        "sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+        "bytes": 8424520,
+        "violations": [
+          "'Program Files' present 1x",
+          "'Git/app0' present 1x",
+          "NUL-wrapped '/app0/assets/shaders' count 0 != 1",
+          "NUL-bounded '/app0/assets/shaders' count 0 != 1"
+        ]
+      }
+    },
+    {
+      "name": "negative_control_rejected:be81fbd2.eboot.bin",
+      "ok": true,
+      "detail": {
+        "sha256": "2f68c5f5cb12a0d495fb630d84c19f2b60619ee4b5a2712a954d6a803b98f126",
+        "bytes": 6786192,
+        "violations": [
+          "'Program Files' present 1x",
+          "'Git/app0' present 1x",
+          "NUL-wrapped '/app0/assets/shaders' count 0 != 1",
+          "NUL-bounded '/app0/assets/shaders' count 0 != 1"
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "total": 62,
+    "passed": 62,
+    "failed": 0,
+    "failures": []
+  },
+  "verdict": "PASS",
+  "elapsed_seconds": 33.16
+}

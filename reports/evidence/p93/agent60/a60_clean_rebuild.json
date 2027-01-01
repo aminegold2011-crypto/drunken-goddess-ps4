@@ -1,0 +1,70 @@
+{
+  "schema": "dgps4.p93.agent60.clean_rebuild.v1",
+  "generated_utc": "2027-01-01T01:01:21Z",
+  "purpose": "Independent byte-for-byte ELF rebuild of canonical pin a1b86d9f... from source 5ad3c14a on host C:/dgps4-a60 (agent-60, Windows)",
+  "source": {
+    "worktree": "C:\\dgps4-a60\\work\\a60-src\\5ad3c14a",
+    "commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+    "git_status_clean": true,
+    "git_status_porcelain": "",
+    "build_info_source_commit_note": "canonical a44 package build-info does not record a source commit; agent-12 cross-review found 5ad3c14a = final compile source (a1 final cross-review 110606d3 differs only in tools/analysis/report)"
+  },
+  "toolchain": {
+    "openorbis": "v0.5.4 (subset include/, lib/, bin/windows, link.x copied from agent-30 PS4Toolchain; canonical build-info cites openorbis_sha256 3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526)",
+    "opengnm_library": {
+      "path": "C:/dgps4-a60/work/a60-pkg/libopengnm.a",
+      "bytes": 440932,
+      "sha256": "fd82adff011490d6e279b05736dfbb92153c6a0fec82696b27ff31716f5f749f",
+      "opengnm_commit_from_build_info": "4b295ca54c82c83acf308d1c646a2dfa9ae57350",
+      "build_info": "OpenGNM Orbis static library build (scripts/ps4/opengnm/build_opengnm_ps4.py)\nopengnm_commit: 4b295ca54c82c83acf308d1c646a2dfa9ae57350\nsource_count: 27\ntarget: x86_64-pc-freebsd12-elf\ncompiler: C:/Program Files/LLVM/bin\\clang.exe\narchiver: C:/Program Files/LLVM/bin\\llvm-ar.exe\nlibrary: libopengnm.a\nsize: 440932\nsha256: fd82adff011490d6e279b05736dfbb92153c6a0fec82696b27ff31716f5f749f"
+    },
+    "openorbis_include_dir": "C:/dgps4-a60/work/a60-oo/include (OpenOrbis include + OpenGNM include merged)"
+  },
+  "commands": {
+    "configure": "cmake -S C:/dgps4-a60/work/a60-src/5ad3c14a -B C:/dgps4-a60/work/a60-rebuild/build -G Ninja -DCMAKE_TOOLCHAIN_FILE=C:/dgps4-a60/work/a60-src/5ad3c14a/cmake/toolchains/ps4.cmake -DPS4_TOOLCHAIN=C:/dgps4-a60/work/a60-oo -DCMAKE_BUILD_TYPE=Release -DDG_BUILD_TESTS=OFF -DDG_RENDER_PS4_GNM=ON -DDG_OPENGNM_INCLUDE_DIR=C:/dgps4-a60/work/a60-oo/include -DDG_OPENORBIS_INCLUDE_DIR=C:/dgps4-a60/work/a60-oo/include -DDG_OPENGNM_LIBRARY=C:/dgps4-a60/work/a60-pkg/libopengnm.a -DDG_PS4_SHADER_DIR=/app0/assets/shaders",
+    "build": "cmake --build C:/dgps4-a60/work/a60-rebuild/build --target drunken_goddess --parallel 16"
+  },
+  "configure_output_excerpt": [
+    "-- Detecting CXX compile features - done",
+    "-- dg::platform: PS4 backend using OpenOrbis headers from C:/dgps4-a60/work/a60-oo/include",
+    "-- dg_video: OpenOrbis VideoOut backend enabled (C:/dgps4-a60/work/a60-oo)",
+    "-- dg_video: FFmpeg development files not found (missing: libavcodec/avcodec.h;avformat;avcodec;swscale;avutil); the FFmpeg software decode hook is not compiled. Install FFmpeg development files or pass -DDG_FFMPEG_INCLUDE_DIR=... and -DDG_FFMPEG_LIBRARY_DIR=... to enable it, or pass -DDG_VIDEO_ENABLE_OPENH264=ON for the in-tree OpenH264 hook.",
+    "-- dg_ui: d04 renderer adapter enabled (C:/dgps4-a60/work/a60-src/5ad3c14a/src/ui/../render)",
+    "-- dg_ui: wave-5 real-asset renderer enabled (dgpack + font atlas)",
+    "-- dg_runtime_app: skipped (host app shell requires the full root module set)",
+    "-- dg_host_av: skipped on PS4 target (host FFmpeg CLI path)",
+    "-- drunken_goddess 0.1.0: cxx_std=20 target_ps4=ON tests=OFF",
+    "-- Configuring done (5.9s)",
+    "-- Generating done (0.3s)",
+    "-- Build files have been written to: C:/dgps4-a60/work/a60-rebuild/build"
+  ],
+  "openh264_ffmpeg_lines": [
+    "-- dg_video: FFmpeg development files not found (missing: libavcodec/avcodec.h;avformat;avcodec;swscale;avutil); the FFmpeg software decode hook is not compiled. Install FFmpeg development files or pass -DDG_FFMPEG_INCLUDE_DIR=... and -DDG_FFMPEG_LIBRARY_DIR=... to enable it, or pass -DDG_VIDEO_ENABLE_OPENH264=ON for the in-tree OpenH264 hook.",
+    "-- dg_host_av: skipped on PS4 target (host FFmpeg CLI path)"
+  ],
+  "configure_log": {
+    "bytes": 1766,
+    "sha256": "0b99c5583a7d40a4e3680f0a65d68abce1ea918c237cc302c0bf26e53405f204"
+  },
+  "build_log": {
+    "bytes": 22040,
+    "sha256": "538a4d1cf3f27cbd745cdf1ac8f2d343cafa5f94ddb1be952682e6a6d0cbfe3a"
+  },
+  "rebuilt_elf": {
+    "path": "C:\\dgps4-a60\\work\\a60-rebuild\\build\\bin\\drunken_goddess",
+    "bytes": 8561560,
+    "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+  },
+  "canonical_pin": {
+    "path": "C:\\dgps4-a60\\work\\a60-pkg\\canon_a1b86d9f.elf",
+    "bytes": 8561560,
+    "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "expected_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+  },
+  "byte_identical_to_canonical": true,
+  "sha256_equals_pin": true,
+  "notes": [
+    "DG_RENDER_PS4_GNM=ON, DG_PS4_SHADER_DIR=/app0/assets/shaders; DG_VIDEO_ENABLE_OPENH264 not passed -> OFF (matches canonical ELF: no OpenH264/FFmpeg hook compiled, see openh264_ffmpeg_lines).",
+    "Clean rebuild produced a byte-identical ELF to the canonical pin, independently corroborating that canonical ELF a1b86d9f is the deterministic build of source 5ad3c14a with OpenGNM + OpenOrbis v0.5.4 + clang 20.1.8."
+  ]
+}

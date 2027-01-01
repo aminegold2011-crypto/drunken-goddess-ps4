@@ -1,0 +1,56 @@
+{
+  "schema": "dgps4.p93.agent60.payload_source_audit.v1",
+  "generated_utc": "2027-01-01T01:20:00Z",
+  "agent": "agent-60",
+  "task": "p93",
+  "method": "Compared every file extracted from canonical PKG c1d9a22a (422 files; 417 payload under /app0 analysis|assets|data|movies) against git trees ef7b95f4, 5ad3c14a and origin/main; plus static scan of source-literal path strings in the PS4 runtime closure at 5ad3c14a against the staged payload.",
+  "payload_vs_git": {
+    "payload_files": 417,
+    "payload_bytes": 2755710417,
+    "extras_321_definition": "analysis/ + data/ + movies/ + assets/shaders/ + assets/prepared_movies_manifest.json",
+    "extras_321_count": 321,
+    "extras_321_bytes": 191388946,
+    "analysis": {
+      "total": 184,
+      "byte_identical_at_ef7b95f4": 136,
+      "byte_identical_at_5ad3c14a": 136,
+      "generated_not_in_git": 47,
+      "generated_note": "47 generated font atlas pages analysis/fonts/atlas/font_atlas_000..046.r8",
+      "intended_diff": "analysis/video/prepared_movies_manifest.json staged sha256 370f53cf... 292017 B (uniform720 85/85) vs repo 5ad3c14a action manifest 1df0c144... 165744 B; documented by agent-11/agent-12 as the intended uniform720 replacement"
+    },
+    "data": {
+      "total": 43,
+      "byte_identical_at_ef7b95f4": 43,
+      "byte_identical_at_5ad3c14a": 43
+    },
+    "assets": {
+      "total": 104,
+      "generated_not_in_git": 104,
+      "note": "assets/manifest.json + 10 packs + 7 shaders + 85 assets/video/movie_XX.mp4 + assets/prepared_movies_manifest.json; all hash-verified by verify_canonical_v21_a60.py and bundle manifest e74af7a2"
+    },
+    "movies": {
+      "total": 86,
+      "generated_not_in_git": 86,
+      "note": "movies/movie_00..84.mp4 (85) + movies/prepared_movies_manifest.json; all 85 verified against manifest outputs (bytes+sha256) and all 85 assets/video mirrors"
+    },
+    "conclusion": "Payload matches the 5ad3c14a data/ tree byte-for-byte (43/43 data files identical) plus generated font-atlas pages, prepared uniform720 movies/manifest, validated shader set and bundle-v2 packs; the only repo-vs-payload difference is the intended uniform720 manifest replacement."
+  },
+  "runtime_literal_paths_5ad3c14a": {
+    "distinct_literal_paths": 64,
+    "present_in_321_extra_payload": 31,
+    "absent_from_321_extra_payload": 33,
+    "absent_classification": {
+      "directory_prefixes_or_include_or_pattern_strings": 10,
+      "host_tooling_tests_demo_audit_playthrough_strings": 11,
+      "evidence_ref_metadata_strings_in_scoring_cpp_and_search_collection_cpp": 11,
+      "host_only_screen_manager_ui_layouts_bundle": 1
+    },
+    "notes": [
+      "analysis/fonts/atlas, analysis/gameplay/extracted/text, analysis/ui/layouts, analysis/ui/layouts/widgets/Bacchus/Art/UI/, analysis/ui/runtime/, data/models/materials/ are directory prefixes (staged directories exist); movies/movie_XX.mp4 is a printf pattern (85 movie_XX.mp4 files present); assets/asset_registry.h, assets/dgpack.h, assets/sha256.h are C++ #include path strings.",
+      "scoring.cpp / search_collection.cpp hits are EvidenceRef provenance metadata strings (e.g. scoring.json, event_scripts_decoded.json), not file loads.",
+      "Host-only tools/tests/demo/audit/playthrough paths (perf_harness_main.cpp, test_ui_*.cpp, ps4_scene3d_main.cpp, loc_ui/audit_main.cpp, playthrough.cpp, slice/vertical_slice.cpp fixture) are not loaded by the PS4 app runtime.",
+      "Only real-load literal absent from payload is analysis/ui/runtime/ui_layouts_bundle.json at src/ui/screens/screen_manager.cpp:290; ScreenManager is referenced only by its own src and src/ui/tests/test_ui_screens.cpp, not by the PS4 RuntimeEngine/PS4 entry.",
+      "ui_catalog.cpp loads layouts/index.json + screens.json + widgets (101 staged) + widget_inventory.json + extracted/text DA_LocalizeTextData_{UI,System,Trick} (all staged); runtime_engine.cpp loads font_atlas_manifest, fonts/atlas pages, data/ui/font_manifest.json, assets/, ui_texture_index.json, p18_flow_bindings.json, story_bundle.json, audio_cue_manifest.json, analysis/video/prepared_movies_manifest.json (all staged)."
+    ]
+  }
+}
