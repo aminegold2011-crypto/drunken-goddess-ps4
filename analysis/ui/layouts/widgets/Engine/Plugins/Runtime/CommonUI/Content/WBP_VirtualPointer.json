@@ -1,0 +1,238 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/CommonUI/WBP_VirtualPointer",
+  "file": "Engine/Plugins/Runtime/CommonUI/Content/WBP_VirtualPointer.uasset",
+  "asset_name": "WBP_VirtualPointer",
+  "counts": {
+    "exports": 18,
+    "widgets": 3,
+    "widgets_reachable": 3,
+    "slot_exports": 2,
+    "widget_slots": 2,
+    "texts": 0,
+    "animations": 0,
+    "asset_refs": 2,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WBP_VirtualPointer_C",
+    "CommonUserWidget",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WBP_VirtualPointer_C",
+    "class_export_index": 16,
+    "parent_class": "CommonUserWidget",
+    "class_hierarchy": [
+      "WBP_VirtualPointer_C",
+      "CommonUserWidget",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 17,
+    "root_widget_export": "GridPanel_56",
+    "animation_names": [],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {
+      "Image_HoldProgress": "2CD8B45D4D5F7673678A259DA7D02910",
+      "Image_Pointer": "DB92AE074EF3204862A6799239262E09",
+      "MID_HoldProgress": "B966EA7B469F751BBFFB8FBF61B29DD3",
+      "MID_Pointer": "2BB685254CD6A7EB50AD2E8C84C8F567"
+    },
+    "default_class_object_export": "Default__WBP_VirtualPointer_C",
+    "default_class_object_export_index": 15,
+    "defaults": {
+      "UberGraphFrame": {},
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "uber_graph_function": {
+      "name": "ExecuteUbergraph_WBP_VirtualPointer",
+      "class": "Function",
+      "path": "/CommonUI/WBP_VirtualPointer.WBP_VirtualPointer_C:ExecuteUbergraph_WBP_VirtualPointer",
+      "kind": "export",
+      "export_index": 1
+    },
+    "extra_properties": {
+      "bCanCallInitializedWithoutPlayerContext": true
+    }
+  },
+  "root_widget": "GridPanel_56",
+  "widgets": [
+    {
+      "path": "GridPanel_56",
+      "name": "GridPanel_56",
+      "export_index": 10,
+      "class": "GridPanel",
+      "class_hierarchy": [
+        "GridPanel",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "ColumnFill": [
+          0.0
+        ],
+        "RowFill": [
+          0.0
+        ]
+      },
+      "children": [
+        "GridPanel_56/Image_Pointer",
+        "GridPanel_56/Image_HoldProgress"
+      ],
+      "children_count": 2
+    },
+    {
+      "path": "GridPanel_56/Image_Pointer",
+      "name": "Image_Pointer",
+      "export_index": 14,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "GridPanel_56",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "GridSlot_0",
+        "export_index": 11,
+        "class": "GridSlot",
+        "order": 0,
+        "padding": {
+          "left": -60.0,
+          "top": -60.0,
+          "right": -60.0,
+          "bottom": -60.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "row": 0,
+        "column": 0,
+        "layer": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "ImageType": "ESlateBrushImageType::FullColor",
+          "ImageSize": {
+            "x": 120.0,
+            "y": 120.0
+          },
+          "ResourceObject": {
+            "name": "M_UI_VirtualPointer",
+            "class": "Material",
+            "path": "/CommonUI/M_UI_VirtualPointer.M_UI_VirtualPointer",
+            "kind": "import"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "GridPanel_56/Image_HoldProgress",
+      "name": "Image_HoldProgress",
+      "export_index": 13,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "GridPanel_56",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "GridSlot_2",
+        "export_index": 12,
+        "class": "GridSlot",
+        "order": 1,
+        "padding": {
+          "left": -60.0,
+          "top": -60.0,
+          "right": -60.0,
+          "bottom": -60.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "row": 0,
+        "column": 0,
+        "layer": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "ImageType": "ESlateBrushImageType::FullColor",
+          "ImageSize": {
+            "x": 120.0,
+            "y": 120.0
+          },
+          "ResourceObject": {
+            "name": "M_UI_HoldProgress",
+            "class": "Material",
+            "path": "/CommonUI/M_UI_HoldProgress.M_UI_HoldProgress",
+            "kind": "import"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [],
+  "animations": [],
+  "asset_refs": [
+    {
+      "name": "M_UI_HoldProgress",
+      "class": "Material",
+      "path": "/CommonUI/M_UI_HoldProgress.M_UI_HoldProgress",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:GridPanel_56/Image_HoldProgress.Brush.ResourceObject"
+      ]
+    },
+    {
+      "name": "M_UI_VirtualPointer",
+      "class": "Material",
+      "path": "/CommonUI/M_UI_VirtualPointer.M_UI_VirtualPointer",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:GridPanel_56/Image_Pointer.Brush.ResourceObject"
+      ]
+    }
+  ],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "engine_common",
+    "groups": [
+      "engine_common"
+    ]
+  }
+}
