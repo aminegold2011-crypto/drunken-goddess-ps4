@@ -419,15 +419,17 @@ def check_port(audit: Audit, repo_root: Path) -> dict:
     seed_pos = launch_body.find("restore_saved_progress(*session_progress, bridge);")
     round_pos = launch_body.find("run_full_round_scenario(")
     wb_pos = launch_body.find("apply_round_progress_to_saved_profile(round_fam_won,")
-    persist_pos = launch_body.find("(void)search_runtime->persist();")
+    persist_pos = launch_body.find("search_runtime->persist();")
     audit.add("bridge.runtime_launch_seeds_progress",
               seed_pos > 0 and 0 < seed_pos < round_pos and "saved_progress_from_profile_save" in launch_body[:seed_pos],
               "launch_gameplay seeds MemoryProgressService from saved profile before run_full_round_scenario")
     audit.add("bridge.runtime_round_writeback_persists",
               round_pos > 0 and wb_pos > round_pos and persist_pos > wb_pos
+              and "(void)search_runtime->persist()" not in launch_body
+              and "status.gameplay_progress_written_back = persisted;" in launch_body
               and "const bool round_fam_won = session_progress->fam_won();" in launch_body
               and "import_profile_save(" in launch_body[wb_pos:persist_pos + 200],
-              "launch_gameplay writes round fam_won/endings back to SearchRuntime, syncs story_state, persists profile")
+              "launch_gameplay writes round fam_won/endings back to SearchRuntime, syncs story_state, persists profile (checked result)")
     audit.add("bridge.status_fields",
               all(f in engine_h for f in [
                   "gameplay_progress_seeded_from_save", "gameplay_saved_has_won_against_fam",
