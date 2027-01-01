@@ -9613,8 +9613,9 @@ namespace Reception.Controllers
 
 		public Reaction ExecuteOutfit(string commandId, OutfitState targetState)
 		{
+			// HYPOTHESIS: the lifted prologue lost the copy of the targetState argument
+			// (Cpp2IL read local 8 as default(OutfitState)); the parameter is used directly.
 			OutfitState outfitState = default;
-			OutfitState targetState2 = outfitState;
 			CommandDefinition commandDefinition = CommandRegistry.Get(commandId);
 			CommandDefinition cmd = commandDefinition;
 			GameState state;
@@ -9753,45 +9754,46 @@ namespace Reception.Controllers
 				{
 					CommandDefinition commandDefinition2 = cmd;
 					ObedienceTier tier = gameState8.GetTier();
-					GameState state2 = default;
-					if (System.Runtime.CompilerServices.Unsafe.As<object, UIntPtr>(ref (object)tier) > System.Runtime.CompilerServices.Unsafe.As<ReactionThreshold, UIntPtr>(ref commandDefinition2.reaction))
+					GameState state2 = state;
+					// HYPOTHESIS: the lifted IL compares tier with the reaction threshold
+					// struct via scalar cgt/ceq branches; ReactionThreshold.Resolve(tier)
+					// reproduces that branch ladder (refuse -> strain -> ok).
+					Reaction reaction = commandDefinition2.reaction.Resolve((int)tier);
+					if (reaction == Reaction.Refused)
 					{
-						if ((nint)tier < (nint)0)
+						IEnumerator routine = RefusedOutfitCoroutine(commandId, targetState, commandDefinition2, state2);
+						Coroutine coroutine = StartCoroutine(routine);
+						goto IL_06bb;
+					}
+					if (reaction == Reaction.Strained)
+					{
+						// HYPOTHESIS: "Method not found @1804332D0" at IL_0539 was the
+						// ChoiceUI.Instance getter feeding ldloc 63; restored here.
+						ChoiceUI choiceUI = ChoiceUI.Instance;
+						if (choiceUI == null)
 						{
-							if ((nint)tier <= (nint)0)
+							StartOutfitChangeFlow(commandId, targetState, commandDefinition2, state2);
+							return Reaction.Strained;
+						}
+						string[] array = new string[2];
+						if (array.Length > 0)
+						{
+							array[0] = "choice.strain.push";
+							if (array.Length > 1)
 							{
-								UnityEngine.Object obj6 = default;
-								if (!(obj6 != null))
+								array[1] = "choice.strain.give_up";
+								Action<int> onSelectedCallback = (int selected) =>
 								{
-									StartOutfitChangeFlow(commandId, targetState2, cmd, state2);
-									return Reaction.Strained;
-								}
-								string[] array = new string[2];
-								if (array.Length > 0)
-								{
-									array[0] = "choice.strain.push";
-									if (array.Length > 1)
-									{
-										array[1] = "choice.strain.give_up";
-										Action<int> onSelectedCallback = (int selected) =>
-										{
-											CommandDefinition cmd2 = default;
-											GameState state3 = default;
-											OnStrainOutfitChoice(selected, commandId, targetState2, cmd2, state3);
-										};
-										((ChoiceUI)obj6).ShowChoice("choice.strain.title", array, onSelectedCallback);
-										return Reaction.Strained;
-									}
-								}
-								throw new IndexOutOfRangeException();
+									OnStrainOutfitChoice(selected, commandId, targetState, cmd, state);
+								};
+								choiceUI.ShowChoice("choice.strain.title", array, onSelectedCallback);
+								return Reaction.Strained;
 							}
 						}
-						StartOutfitChangeFlow(commandId, targetState2, commandDefinition2, state2);
-						return Reaction.Performed;
+						throw new IndexOutOfRangeException();
 					}
-					IEnumerator routine = RefusedOutfitCoroutine(commandId, targetState2, commandDefinition2, state2);
-					Coroutine coroutine = StartCoroutine(routine);
-					goto IL_06bb;
+					StartOutfitChangeFlow(commandId, targetState, commandDefinition2, state2);
+					return Reaction.Performed;
 				}
 				key = "sex.refuse.outfit";
 			}
@@ -9849,53 +9851,18 @@ namespace Reception.Controllers
 				}
 				return;
 			}
-			int currentTier;
-			if ((nint)0 > (nint)5)
+			// HYPOTHESIS: the lifted tier ladder lost its operand register (Cpp2IL
+			// emitted unmanaged memory loads of state.obedienceLevel as 0); use the
+			// canonical obedience->tier mapping in GameState.GetTier().
+			int currentTier = (int)state.GetTier();
+			if (!StrainResolver.TryStrain(cmd.reaction, currentTier))
 			{
-				if ((nint)0 > (nint)10)
-				{
-					if ((nint)0 > (nint)15)
-					{
-						if ((nint)0 > (nint)20)
-						{
-							bool flag = (nint)0 < (nint)25;
-							object obj = -25;
-							bool flag2 = obj == null;
-							bool flag3 = !flag;
-							bool flag4 = !flag2;
-							object obj2 = flag4 & flag3;
-							currentTier = obj2 + 5;
-						}
-						else
-						{
-							currentTier = 4;
-						}
-					}
-					else
-					{
-						currentTier = 3;
-					}
-				}
-				else
-				{
-					currentTier = 2;
-				}
-			}
-			else
-			{
-				currentTier = 1;
-			}
-			object obj3 = default;
-			CommandDefinition cmd2 = default;
-			GameState state2 = default;
-			if (!StrainResolver.TryStrain((ReactionThreshold)(&obj3), currentTier))
-			{
-				IEnumerator routine = RefusedOutfitCoroutine(commandId, targetState, cmd2, state2);
+				IEnumerator routine = RefusedOutfitCoroutine(commandId, targetState, cmd, state);
 				Coroutine coroutine = StartCoroutine(routine);
 			}
 			else
 			{
-				StartOutfitChangeFlow(commandId, targetState, cmd2, state2);
+				StartOutfitChangeFlow(commandId, targetState, cmd, state);
 			}
 		}
 
@@ -9917,83 +9884,32 @@ namespace Reception.Controllers
 
 		private void StartOutfitChangeFlow(string commandId, OutfitState targetState, CommandDefinition cmd, GameState state)
 		{
-			GameState gameState = default;
-			GameState state2 = gameState;
-			GameState gameState2 = state2;
+			// HYPOTHESIS: the lifted prologue lost the captured state (Cpp2IL read
+			// DisplayClass18_0.state into a null local); use the state parameter directly.
+			GameState gameState2 = state;
 			bool flag;
 			if (gameState2.currentOutfit == OutfitState.Off)
 			{
-				if (targetState != OutfitState.Top0Bot0)
-				{
-					goto IL_00c7;
-				}
-				flag = true;
+				flag = targetState == OutfitState.Top0Bot0;
+			}
+			else if (gameState2.currentOutfit == OutfitState.Top0Bot0)
+			{
+				flag = targetState == OutfitState.Off;
 			}
 			else
 			{
-				if (gameState2.currentOutfit != OutfitState.Top0Bot0)
-				{
-					goto IL_00c7;
-				}
-				object obj = targetState - 6;
-				bool flag2 = obj == null;
-				flag = flag2;
+				flag = false;
 			}
-			goto IL_03f0;
-			IL_00c7:
-			flag = false;
-			goto IL_03f0;
-			IL_03f0:
-			(int, int) tuple = OutfitHelper.ToIndices(gameState2.currentOutfit);
-			(int, int) tuple2 = OutfitHelper.ToIndices(targetState);
-			bool flag3;
-			object obj4 = default;
-			if (tuple == tuple2)
-			{
-				flag3 = false;
-			}
-			else
-			{
-				object obj2 = tuple2 >> 32;
-				object obj3 = obj4 - obj2;
-				bool flag4 = obj3 == null;
-				flag3 = flag4;
-			}
-			GameState gameState3 = state2;
-			(int, int) tuple3 = OutfitHelper.ToIndices(gameState3.currentOutfit);
-			(int, int) tuple4 = OutfitHelper.ToIndices(targetState);
-			object obj5 = tuple4 >> 32;
-			bool flag5;
-			if (obj4 == obj5)
-			{
-				flag5 = false;
-			}
-			else
-			{
-				object obj6 = tuple3 - tuple4;
-				bool flag6 = obj6 == null;
-				flag5 = flag6;
-			}
-			GameState gameState4 = state2;
-			(int, int) tuple5 = OutfitHelper.ToIndices(gameState4.currentOutfit);
-			(int, int) tuple6 = OutfitHelper.ToIndices(targetState);
-			bool isUndressing;
-			if (tuple6 < tuple5)
-			{
-				isUndressing = true;
-			}
-			else
-			{
-				object obj7 = tuple6 >> 32;
-				object obj8 = obj7 - obj4;
-				object obj9 = obj7 ^ obj4;
-				object obj10 = obj7 ^ obj8;
-				object obj11 = obj9 & obj10;
-				bool flag7 = (nint)obj11 < 0;
-				bool flag8 = (nint)obj8 < 0;
-				isUndressing = flag8 != flag7;
-			}
-			GameState gameState5 = default;
+			// HYPOTHESIS: the lifter treated ValueTuple<int,int> as a packed 64-bit
+			// scalar (>> 32, sub, xor sign tricks). ToIndices returns (top, bottom);
+			// the intended booleans are top/bottom index changes and undress direction.
+			GameState state2 = state;
+			(int top, int bottom) tuple = OutfitHelper.ToIndices(gameState2.currentOutfit);
+			(int top, int bottom) tuple2 = OutfitHelper.ToIndices(targetState);
+			bool flag3 = tuple2.top != tuple.top;
+			bool flag5 = tuple2.bottom != tuple.bottom;
+			bool isUndressing = tuple2.top < tuple.top || (tuple2.top == tuple.top && tuple2.bottom < tuple.bottom);
+			GameState gameState5 = state2;
 			TriggerOutfitExpression(targetState, flag3, flag5, gameState5);
 			Action action = () =>
 			{
@@ -10017,7 +9933,7 @@ namespace Reception.Controllers
 					else
 					{
 						GameState gameState6 = state2;
-						PlayerActionSequencer.Instance.PlayBottomChangeSequence(gameState6.currentDanaPose, isUndressing, onOutfitChange, (Action)(object)gameState5);
+						PlayerActionSequencer.Instance.PlayBottomChangeSequence(gameState6.currentDanaPose, isUndressing, onOutfitChange, onFinish);
 					}
 					return;
 				}
