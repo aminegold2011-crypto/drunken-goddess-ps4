@@ -332,7 +332,8 @@ Not a rubber stamp — findings on `af2ddd78`:
    `par03_independent_exe_audit.py` ("No module named 'capstone'"); after
    `pip install capstone pefile` (capstone 5.0.7, pefile 2024.8.26) the probe
    test class is 10/10 OK and par03 independent exe audit is 216/216 PASS.
-   Full parity suite rerun with capstone recorded in evidence.
+   Full parity suite rerun with capstone installed: **Ran 407 tests, OK
+   (skipped=4)**, exit 0 (`unittest_parity_capstone.txt`).
 
 ## Changes
 
@@ -375,7 +376,7 @@ python tools\parity\p20_trace_tool.py validate / check-golden # PASS a079ce1b...
 python tools\parity\p20_agent47_scoring_flow_audit.py --trace analysis\parity\p20_full_playthrough.trace.jsonl # 79/79
 python tools\gameplay\fix12a_agent28_abort_callback_audit.py --json ... # pre-fix 44/45 exit 1 -> post-fix 45/45 exit 0
 python <a16 audit from 1a51af47> --exe <orig.exe> --repo . --json # af2ddd78 26/40 failed=14
-python -m unittest discover -s tests\parity -p "test_*.py" # bare: 407 ran, 1 env failure (capstone); after pip install capstone: a40 probe class 10/10 OK, full rerun in evidence
+python -m unittest discover -s tests\parity -p "test_*.py" # bare: 407 ran, 1 env failure (capstone); after pip install capstone: a40 probe class 10/10 OK, full rerun 407 OK (skipped=4)
 
 # Combined local test (af2ddd78 + 5c0b84ec diff + 1a51af47 diff w/ test_scoring union + a28 audit fix)
 ninja -C work\build_fix12_a14           # 81 targets, exit 0
