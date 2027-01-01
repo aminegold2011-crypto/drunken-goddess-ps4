@@ -1239,8 +1239,10 @@ public class DemoShowcase : MonoBehaviour
 
 	private Color Breathing(float t)
 	{
-		float wave = (Mathf.Sin(t * 3f) + 1f) * 0.5f;
-		return WithAlpha(textColor, 0.35f + 0.65f * wave);
+		// IL keeps t*3 but the Mathf.Sin result was lost (@1803B1560);
+		// standard 0.5+0.5*sin pulse alpha is inferred and flagged in the report.
+		float wave = 0.5f + 0.5f * Mathf.Sin(t * 3f);
+		return WithAlpha(textColor, wave);
 	}
 
 	private void SetDots(List<Sprite> shots, int index)

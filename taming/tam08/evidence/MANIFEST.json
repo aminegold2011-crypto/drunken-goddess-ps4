@@ -9,7 +9,7 @@
    "after_errors": 356,
    "before_markers": 679,
    "after_markers": 49,
-   "after_sha256": "9cb38de0775e1841e59be7cab17bed9a85e0ead29394a6a516ed5ea22c02f206"
+   "after_sha256": "b6ffca3e8fb63fde6f80d3c389901f225fe59d1df0953b6b417919a65a962aea"
   },
   "FacePartTransitions.cs": {
    "before_errors": 423,
@@ -64,13 +64,13 @@
  "files": [
   {
    "path": "wip/DemoShowcase.cs",
-   "bytes": 91895,
-   "sha256": "9cb38de0775e1841e59be7cab17bed9a85e0ead29394a6a516ed5ea22c02f206"
+   "bytes": 92024,
+   "sha256": "b6ffca3e8fb63fde6f80d3c389901f225fe59d1df0953b6b417919a65a962aea"
   },
   {
    "path": "wip/patches/apply_demo_patches.py",
-   "bytes": 1204,
-   "sha256": "c90f8801e7c0dc1195715335156ba8f430370e4415d1015c332f1a9619ace100"
+   "bytes": 1217,
+   "sha256": "dae2480dc773823fc38ca79927cba24679f6577b67b2167b19e3a4c509c373f5"
   },
   {
    "path": "wip/patches/patch1.py",
@@ -93,14 +93,19 @@
    "sha256": "88b0be27d29f7e139dd37dd75d09fd556bb643af346482ecd5822ceb2ba998f5"
   },
   {
+   "path": "wip/patches/patch5.py",
+   "bytes": 732,
+   "sha256": "0aec596d3daa2754ac938b7bce4af89cff9ec3094d5f12b7e16bca1772f4d16d"
+  },
+  {
    "path": "evidence/after_compile.json",
    "bytes": 20020,
-   "sha256": "d0a74c3e2ed8fbcf2ff90ec1d56dd685631b702ebec26b6dca138eef0f935ea7"
+   "sha256": "9f28988c6f166041e8ce0d813ed2fd276df3003f434afb0a842257cc82adfdf4"
   },
   {
    "path": "evidence/after_DemoShowcase_errors.log.txt",
    "bytes": 42149,
-   "sha256": "4104fdf0b51a0dc0763f438002834d67a97248d9db16c2c0354589afbfc1637d"
+   "sha256": "765bfdf61773273278f427a633e800702d66d891aa4b9cd3c839e61cc8b2a414"
   },
   {
    "path": "evidence/after_FacePartTransitions_errors.log.txt",
@@ -115,12 +120,12 @@
   {
    "path": "evidence/after_Reception__Controllers__CommandExecutor_errors.log.txt",
    "bytes": 65210,
-   "sha256": "0ef0f3f2c4a7c67dbe4418919774348f27595bbbbb798474a90f7143a2b10daa"
+   "sha256": "548bfe72071375f99c3e55b2c4ed3b41ed5485763c45852b11ac46f79f9396fb"
   },
   {
    "path": "evidence/after_WRMY__Lobby__MeasureDetailPage_errors.log.txt",
    "bytes": 58447,
-   "sha256": "e684e164c75250777b76b03660d41b168fa6f2276fc15d41a29755964de099bb"
+   "sha256": "6e92b031ffd53b8bd4a8539b2fe58cb20bdd187cbdaf2acd94e4a459ef9a2354"
   },
   {
    "path": "evidence/before_compile.json",
@@ -154,13 +159,13 @@
   },
   {
    "path": "evidence/blocker_inventory.json",
-   "bytes": 13154,
-   "sha256": "7d9d0929d501cc2d80b5a931c8440fb97ac52db5dca1e278e0eaf739c224a0a7"
+   "bytes": 14163,
+   "sha256": "1851de2daa3874297e50270090060c98681d3de8066b8c03a1ea06edda842d03"
   },
   {
    "path": "evidence/summary.json",
    "bytes": 5563,
-   "sha256": "5365ec9663ef6b9d9a6031fb8b98e5fc2a56a7142b2e3c9322ff961bbc19d046"
+   "sha256": "3d43c7064e7e3ef1febe59aa67a6f98f956aafbc8b4ccd659b532c257bd4960e"
   }
  ]
 }

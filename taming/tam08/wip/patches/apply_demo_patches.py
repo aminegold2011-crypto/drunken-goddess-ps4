@@ -2,7 +2,7 @@
 """Reproduce the tam08 DemoShowcase WIP from the tam02 wip_partial base."""
 import hashlib, os, pathlib, runpy, shutil, sys
 BASE_SHA = "3022949768f85b1254a34f128c7e95bc1161a4c99f053120e380a65ee31d871a"
-EXPECTED_SHA = "9cb38de0775e1841e59be7cab17bed9a85e0ead29394a6a516ed5ea22c02f206"
+EXPECTED_SHA = "b6ffca3e8fb63fde6f80d3c389901f225fe59d1df0953b6b417919a65a962aea"
 def main():
     base = pathlib.Path(sys.argv[1]); out = pathlib.Path(sys.argv[2])
     bsha = hashlib.sha256(base.read_bytes()).hexdigest()
@@ -13,7 +13,7 @@ def main():
     shutil.copyfile(base, out)
     os.environ["TAM08_DEMO_FILE"] = str(out)
     here = pathlib.Path(__file__).resolve().parent
-    for n in ["patch1.py", "patch2_tail.py", "patch3_safe.py", "patch4.py"]:
+    for n in ["patch1.py", "patch2_tail.py", "patch3_safe.py", "patch4.py", "patch5.py"]:
         print("running", n)
         runpy.run_path(str(here / n), run_name="__main__")
     osha = hashlib.sha256(out.read_bytes()).hexdigest()

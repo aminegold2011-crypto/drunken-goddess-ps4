@@ -24,15 +24,15 @@
    "sha256": "3022949768f85b1254a34f128c7e95bc1161a4c99f053120e380a65ee31d871a"
   },
   "after": {
-   "bytes": 88929,
-   "lines": 2966,
-   "sha256": "9cb38de0775e1841e59be7cab17bed9a85e0ead29394a6a516ed5ea22c02f206"
+   "bytes": 89056,
+   "lines": 2968,
+   "sha256": "b6ffca3e8fb63fde6f80d3c389901f225fe59d1df0953b6b417919a65a962aea"
   },
   "non_build_errors_after": 0,
   "build_blocker": {
    "lines": [
-    1370,
-    2793
+    1372,
+    2795
    ],
    "after_errors": 356,
    "error_codes": {
@@ -45,40 +45,40 @@
     "CS0019": 1
    },
    "note_lines": [
-    1441,
-    1478,
-    1484,
-    1515,
-    1540,
-    1627,
+    1443,
+    1480,
+    1486,
+    1517,
+    1542,
     1629,
-    1686,
-    1713,
-    1802,
-    1882,
-    1917,
-    2086,
-    2119,
-    2225,
-    2361,
-    2396,
-    2431,
-    2517,
+    1631,
+    1688,
+    1715,
+    1804,
+    1884,
+    1919,
+    2088,
+    2121,
+    2227,
+    2363,
+    2398,
+    2433,
     2519,
     2521,
     2523,
-    2543,
-    2550,
-    2619,
-    2622,
+    2525,
+    2545,
+    2552,
+    2621,
     2624,
-    2652,
-    2667,
-    2671,
-    2777,
-    2780,
-    2783,
-    2788
+    2626,
+    2654,
+    2669,
+    2673,
+    2779,
+    2782,
+    2785,
+    2790
    ],
    "note_count": 34,
    "il": {
@@ -215,7 +215,15 @@
    "460": "Cpp2ILHelpers.NoteDecompilerIssue(\"Indirect jump: v70 @ rcx_v3 (should have been resolved before IL gen)\");",
    "641": "Cpp2ILHelpers.NoteDecompilerIssue(\"Unmanaged memory load: [v52 @ rdx_v1+41D08C+v31 @ rax_v2 (System.Int32)*4]\");",
    "643": "Cpp2ILHelpers.NoteDecompilerIssue(\"Indirect jump: v54 @ rcx_v3 (should have been resolved before IL gen)\");"
-  }
+  },
+  "inferred_semantics_flagged": [
+   "Breathing(t): IL keeps t*3 and a lost Mathf.Sin call (@1803B1560); alpha pulse 0.5+0.5*sin(t*3) is inferred, not byte-exact.",
+   "WaitClick.MoveNext / ShowShots.MoveNext initial clickHint color: IL set_color reads an uninitialized local (WithAlpha call lost); WithAlpha(textColor, 0f) inferred.",
+   "ShowShots.MoveNext pose crossfade: IL set_color reads a lost Color local; WithAlpha(Color.white, Clamp01(t/poseFadeSeconds)) inferred.",
+   "SetDots label: IL ldstr renders as '?'; reconstructed as '\u25cf' (recovered DLL contains UTF-16LE bullet U+25CF; non-ASCII ldstr appears lossy in lifted IL).",
+   "SetDots normal/hover colors and ShowCard link button colors: Color locals uninitialized in lifted IL; mapped to textColor/subTextColor/Color.white from field context.",
+   "ShowCard/Card link iteration and SetDots child clear loops: lifted IL loop enumerators were corrupted; rebuilt as foreach over Transform/linkRow and a for loop to shots.Count."
+  ]
  },
  "other_targets": {
   "FacePartTransitions.cs": {

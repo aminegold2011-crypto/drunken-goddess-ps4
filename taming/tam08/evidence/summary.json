@@ -1,6 +1,6 @@
 {
  "command_before": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\combined --log C:\\taming\\owner_base.log --json C:\\taming\\owner_base.json",
- "command_after": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\combined --log C:\\taming\\o2.log --json C:\\taming\\o2.json",
+ "command_after": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\combined --log C:\\taming\\o3.log --json C:\\taming\\o3.json",
  "toolchain": "Roslyn csc from dotnet SDK (see compile_real.py); Unity 6000.0.85f1 refs2 (167 refs incl. real Unsafe.dll); 388 sources",
  "global_before": {
   "rc": 1,
@@ -23,9 +23,9 @@
  "targets": {
   "DemoShowcase.cs": {
    "slug": "DemoShowcase",
-   "file_bytes": 91895,
-   "file_lines": 2966,
-   "file_sha256": "9cb38de0775e1841e59be7cab17bed9a85e0ead29394a6a516ed5ea22c02f206",
+   "file_bytes": 92024,
+   "file_lines": 2968,
+   "file_sha256": "b6ffca3e8fb63fde6f80d3c389901f225fe59d1df0953b6b417919a65a962aea",
    "before_errors": 575,
    "after_errors": 356,
    "before_markers": 679,
