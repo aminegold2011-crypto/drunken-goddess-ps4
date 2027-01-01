@@ -1,0 +1,7 @@
+ docs/gameplay/story_bundle.md                      |  24 +-
+ src/gameplay/main_game_session.cpp                 |  18 ++
+ tests/assets/test_compile_story_eol_check.py       | 144 ++++++++++
+ tests/gameplay/test_main_game_session_results.cpp  |  88 +++++-
+ tools/assets/compile_story.py                      |  52 +++-
+ .../gameplay/fix12a_agent1_restart_reset_audit.py  | 305 +++++++++++++++++++++
+ 6 files changed, 621 insertions(+), 10 deletions(-)

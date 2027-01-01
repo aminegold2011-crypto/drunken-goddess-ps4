@@ -1,0 +1,113 @@
+diff --git a/src/gameplay/main_game_session.cpp b/src/gameplay/main_game_session.cpp
+index 2b2e228c..a9253fd8 100644
+--- a/src/gameplay/main_game_session.cpp
++++ b/src/gameplay/main_game_session.cpp
+@@ -2927,6 +2927,24 @@ public:
+                 c.fam_glass_slot = -1;
+                 c.both_glass_slot = -1;
+                 c.fam_glass_selected = false;
++                // fix12a helper agent-1: Native RestartMainGame 0x144df5ed0
++                // resets BOTH actor slots {+0xb0, +0xb8} before StartGamePhase:
++                // 0x144df5f05..0x144df5f5a loops over the two actors, resolves
++                // status [actor+0x340], clears the busted flag with
++                // `mov byte ptr [rax+0x120], 0` (0x144df5f36) and calls
++                // 0x144dab010(status, 0, 0) (0x144df5f49), which sets
++                // current (+0x124) = max(0, edx) = 0 and prev (+0x128) = 0
++                // (0x144dab016..0x144dab03b, r8b=0). The T27 draw restart must
++                // therefore start the same round with Player/Fam alcohol 0 and
++                // the live player status byte +0x120 cleared, not the bust
++                // values from the previous Cheer (which would poison the next
++                // Cheer's IsFamOverkill/CalcVictoryCoinReward inputs).
++                c.player_intoxication = 0;
++                c.fam_intoxication = 0;
++                c.last_player_busted = false;
++                c.last_fam_busted = false;
++                c.overkill_excess = 0;
++                c.battle_alcohol_score = 0;
+                 c.start_game_phase_finished_opening = true;
+                 // Native RestartMainGame 0x144df5ed0 sets +0x459=1 at
+                 // 0x144df5ef8 around the StartGamePhase override; T27's
+diff --git a/tools/assets/compile_story.py b/tools/assets/compile_story.py
+index 73467a99..0cfc4526 100644
+--- a/tools/assets/compile_story.py
++++ b/tools/assets/compile_story.py
+@@ -1384,6 +1384,9 @@ def main(argv: list[str] | None = None) -> int:
+         fragment_path = Path(args.fragment)
+         split_dir = Path(args.split_dir) if args.split_dir else None
+         if args.check:
++            schema_sha256_worktree = sha256_text(schema_text)
++            schema_eol_equivalent = False
++            schema_eol_variant: str | None = None
+             ok, mismatches = check_artifacts(
+                 compiled,
+                 bundle_path=bundle_path,
+@@ -1391,21 +1394,68 @@ def main(argv: list[str] | None = None) -> int:
+                 fragment_path=fragment_path,
+                 split_dir=split_dir,
+             )
++            if not ok:
++                # The committed story_bundle.json pins the SHA-256 of the raw
++                # CRLF bytes of event_command_schema.json (553d6405...), which
++                # is also what src/story/src/bundle.cpp (kCommandSchemaSha256)
++                # enforces at runtime.  The repository stores that schema as an
++                # LF-normalized blob (d53eb1ef..., see .gitattributes default
++                # `text=auto eol=lf`), so a fresh checkout materializes LF bytes
++                # and the raw compile hashes differ even though the parsed JSON
++                # is identical.  Accept an alternate-EOL re-encoding of the
++                # schema ONLY when the regenerated artifacts byte-match the
++                # committed files; real metadata drift still fails below.
++                if "\r\n" in schema_text:
++                    alt_schema_text = schema_text.replace("\r\n", "\n")
++                    variant = "crlf->lf"
++                else:
++                    alt_schema_text = schema_text.replace("\n", "\r\n")
++                    variant = "lf->crlf"
++                if alt_schema_text != schema_text:
++                    alt_compiled = compile_from_text(decoded_text, alt_schema_text)
++                    alt_compiled.summary["localization_text_keys_checked"] = checked_keys
++                    alt_ok, alt_mismatches = check_artifacts(
++                        alt_compiled,
++                        bundle_path=bundle_path,
++                        index_path=index_path,
++                        fragment_path=fragment_path,
++                        split_dir=split_dir,
++                    )
++                    if alt_ok:
++                        ok = True
++                        mismatches = []
++                        compiled = alt_compiled
++                        schema_eol_equivalent = True
++                        schema_eol_variant = variant
++                    else:
++                        mismatches = mismatches + [
++                            f"schema {variant} retry: {item}" for item in alt_mismatches
++                        ]
+             result = {
+                 "ok": ok,
+                 "checked": True,
+                 "scripts": compiled.summary["scripts"],
+                 "bundle_sha256": compiled.summary["bundle_sha256"],
+                 "index_sha256": compiled.summary["index_sha256"],
++                "schema_sha256_worktree": schema_sha256_worktree,
++                "schema_sha256_used": compiled.bundle["source"]["command_schema_sha256"],
++                "schema_eol_equivalent": schema_eol_equivalent,
++                "schema_eol_variant": schema_eol_variant,
+                 "mismatches": mismatches,
+             }
+             if args.json:
+                 print(compact_dumps(result))
+             elif not args.quiet:
+                 if ok:
++                    note = (
++                        f" (schema EOL-equivalent via {schema_eol_variant}; "
++                        "committed artifacts match byte-exact)"
++                        if schema_eol_equivalent
++                        else ""
++                    )
+                     print(
+                         f"[compile_story] check OK: 126 scripts, bundle sha256="
+-                        f"{compiled.summary['bundle_sha256']}"
++                        f"{compiled.summary['bundle_sha256']}{note}"
+                     )
+                 else:
+                     for item in mismatches:

@@ -1,0 +1,187 @@
+[
+    {
+        "check":  "ctest",
+        "rc":  0,
+        "note":  "platform    =   2.55 sec*proc (7 tests) | unit        =   2.55 sec*proc (7 tests) |  | Total Test time (real) =  31.72 sec"
+    },
+    {
+        "check":  "session_tests",
+        "rc":  0,
+        "note":  "fix12c_f6_witness: base_rows=64 raw_rows=210 counts new=49 continue=4 empty=11 | [  OK  ] fix12c_f6_retry_open_level_witness_table | Summary: 72/72 tests passed, 0 failed checks"
+    },
+    {
+        "check":  "pin_audit",
+        "rc":  0,
+        "note":  "  LEGACY tools/parity/fix12_pin_consistency_audit.py:200 (4e4b5d9d06901372) |   LEGACY tools/parity/fix12_pin_consistency_audit.py:201 (0d71289b94f44938) |   LEGACY tools/parity/fix12_pin_consistency_audit.py:202 (b4422c30a78f493ab985f260ba1e7420dd216bd249787661c225c0e9d9d0e7dc)"
+    },
+    {
+        "check":  "p20_trace_validate",
+        "rc":  0,
+        "note":  "PASS trace=analysis/parity/p20_full_playthrough.trace.jsonl sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 bytes=106429 records=770 source=port scenario=p20.full_playthrough covered=boot,title,menu,bar_round,search,result,pause,settings,save,load"
+    },
+    {
+        "check":  "p20_check_golden",
+        "rc":  0,
+        "note":  "PASS golden=analysis/parity/p20_full_playthrough.trace.jsonl trace_sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 bytes=106429 records=770"
+    },
+    {
+        "check":  "p20_run_parity_validate",
+        "rc":  0,
+        "note":  "VALID trace=analysis\\parity\\p20_full_playthrough.trace.jsonl records=770 source=port scenario=p20.full_playthrough screens=boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
+    },
+    {
+        "check":  "playthrough_run1",
+        "rc":  0,
+        "note":  "{\"body_records\":768,\"counters\":{\"audio_cue_bgm\":4,\"audio_cue_one_shot\":9,\"audio_cue_records\":13,\"audio_cue_scripts\":4,\"body_records\":768,\"boot_harness_records\":108,\"boot_harness_ticks\":2550,\"final_tick\":2795,\"menu_bound\":27,\"records\":770,\"result_bound\":37,\"result_status_rows\":4,\"save_profile_bytes\":4623,\"save_settings_bytes\":464,\"save_system_bytes\":1869,\"script_bgm_plays\":6,\"script_bgm_stops\":2,\"script_commands_executed\":974,\"script_dialogue_events\":78,\"script_dispatches\":56,\"script_ending_hides\":1,\"script_ending_shows\":1,\"script_endings_recorded\":1,\"script_events_control\":158,\"script_events_dispatched\":658,\"script_events_lifecycle\":167,\"script_events_routed\":333,\"script_events_unrouted\":0,\"script_executions\":56,\"script_faults\":0,\"script_se_plays\":17,\"script_wait_events\":13,\"search_coins\":50,\"search_events\":8,\"search_log_hash_low32\":240265576,\"search_rabbit_coin\":50,\"session_entries\":598,\"session_score_records\":1,\"session_states\":15,\"session_ticks\":153},\"final_screen\":\"load\",\"final_tick\":2795,\"notes\":[\"boot/title/pause/settings prefix = dg_boot_harness replay_boot_flow records 0..2549; the scripted Quit Game tail after the final title_entered event is omitted so the playthrough continues Title -\u003e menu (no title_action exit record)\",\"menu = extracted WB_DifficultySelect driven by UiFlowRuntime scenario difficulty_select + scoring_ui::bind_difficulty_select\",\"bar_round = r15 run_full_round_scenario(seed=20261229) entries=598 ticks=153 fnv_hash=84d8b725fc947348; WB_MainGame/WB_MainGame_Board mounted from extracted layouts; 13 audio cue records from 4 executed scripts via recovered p13 table; session scripts executed via StoryScriptRunner over decoded story_bundle.json (56 executions, 974 commands, 0 faults)\",\"search = r18 SearchRuntime(default_catalog): start_search_from_lose, execute_interaction(ToiletMirror), collect_soul_at_spot(WallMirror, SOULS_SPECIAL_SILVER01), resolve_rabbit(RabbitBarTable) +50 coins, reduce_search_count; events=8 hash=6851bd110e522968\",\"result = WB_GameOver + WB_Choise mounted over real WB_MainGame layout; growth transition input matches the r15 GameOver trace (xp 0, level 1, run alcohol 0); status rows=4 bound=37\",\"save/load = recovered p73 dg_save format: GVAS BCS_SaveGame (GameData.sav), GVAS BCS_SystemSaveGame (SystemData.sav), GameUserSettings.ini [/Script/Bacchus.BCS_GameUserSettings]; bytes written by the recovered serializers, re-read from disk and parsed by the recovered loaders; digests/sizes read from the written files\"],\"ok\":true,\"records\":770,\"screens\":[\"boot\",\"title\",\"menu\",\"bar_round\",\"gameplay\",\"search\",\"result\",\"save\",\"load\",\"settings\",\"pause\",\"video\"],\"sha256\":\"a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77\"}"
+    },
+    {
+        "check":  "playthrough_validate1",
+        "rc":  0,
+        "note":  "PASS trace=trace1.jsonl sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 bytes=106429 records=770 source=port scenario=p20.full_playthrough covered=boot,title,menu,bar_round,search,result,pause,settings,save,load"
+    },
+    {
+        "check":  "playthrough_run2",
+        "rc":  0,
+        "note":  "{\"body_records\":768,\"counters\":{\"audio_cue_bgm\":4,\"audio_cue_one_shot\":9,\"audio_cue_records\":13,\"audio_cue_scripts\":4,\"body_records\":768,\"boot_harness_records\":108,\"boot_harness_ticks\":2550,\"final_tick\":2795,\"menu_bound\":27,\"records\":770,\"result_bound\":37,\"result_status_rows\":4,\"save_profile_bytes\":4623,\"save_settings_bytes\":464,\"save_system_bytes\":1869,\"script_bgm_plays\":6,\"script_bgm_stops\":2,\"script_commands_executed\":974,\"script_dialogue_events\":78,\"script_dispatches\":56,\"script_ending_hides\":1,\"script_ending_shows\":1,\"script_endings_recorded\":1,\"script_events_control\":158,\"script_events_dispatched\":658,\"script_events_lifecycle\":167,\"script_events_routed\":333,\"script_events_unrouted\":0,\"script_executions\":56,\"script_faults\":0,\"script_se_plays\":17,\"script_wait_events\":13,\"search_coins\":50,\"search_events\":8,\"search_log_hash_low32\":240265576,\"search_rabbit_coin\":50,\"session_entries\":598,\"session_score_records\":1,\"session_states\":15,\"session_ticks\":153},\"final_screen\":\"load\",\"final_tick\":2795,\"notes\":[\"boot/title/pause/settings prefix = dg_boot_harness replay_boot_flow records 0..2549; the scripted Quit Game tail after the final title_entered event is omitted so the playthrough continues Title -\u003e menu (no title_action exit record)\",\"menu = extracted WB_DifficultySelect driven by UiFlowRuntime scenario difficulty_select + scoring_ui::bind_difficulty_select\",\"bar_round = r15 run_full_round_scenario(seed=20261229) entries=598 ticks=153 fnv_hash=84d8b725fc947348; WB_MainGame/WB_MainGame_Board mounted from extracted layouts; 13 audio cue records from 4 executed scripts via recovered p13 table; session scripts executed via StoryScriptRunner over decoded story_bundle.json (56 executions, 974 commands, 0 faults)\",\"search = r18 SearchRuntime(default_catalog): start_search_from_lose, execute_interaction(ToiletMirror), collect_soul_at_spot(WallMirror, SOULS_SPECIAL_SILVER01), resolve_rabbit(RabbitBarTable) +50 coins, reduce_search_count; events=8 hash=6851bd110e522968\",\"result = WB_GameOver + WB_Choise mounted over real WB_MainGame layout; growth transition input matches the r15 GameOver trace (xp 0, level 1, run alcohol 0); status rows=4 bound=37\",\"save/load = recovered p73 dg_save format: GVAS BCS_SaveGame (GameData.sav), GVAS BCS_SystemSaveGame (SystemData.sav), GameUserSettings.ini [/Script/Bacchus.BCS_GameUserSettings]; bytes written by the recovered serializers, re-read from disk and parsed by the recovered loaders; digests/sizes read from the written files\"],\"ok\":true,\"records\":770,\"screens\":[\"boot\",\"title\",\"menu\",\"bar_round\",\"gameplay\",\"search\",\"result\",\"save\",\"load\",\"settings\",\"pause\",\"video\"],\"sha256\":\"a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77\"}"
+    },
+    {
+        "check":  "playthrough_validate2",
+        "rc":  0,
+        "note":  "PASS trace=trace2.jsonl sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 bytes=106429 records=770 source=port scenario=p20.full_playthrough covered=boot,title,menu,bar_round,search,result,pause,settings,save,load"
+    },
+    {
+        "check":  "playthrough_run3",
+        "rc":  0,
+        "note":  "{\"body_records\":768,\"counters\":{\"audio_cue_bgm\":4,\"audio_cue_one_shot\":9,\"audio_cue_records\":13,\"audio_cue_scripts\":4,\"body_records\":768,\"boot_harness_records\":108,\"boot_harness_ticks\":2550,\"final_tick\":2795,\"menu_bound\":27,\"records\":770,\"result_bound\":37,\"result_status_rows\":4,\"save_profile_bytes\":4623,\"save_settings_bytes\":464,\"save_system_bytes\":1869,\"script_bgm_plays\":6,\"script_bgm_stops\":2,\"script_commands_executed\":974,\"script_dialogue_events\":78,\"script_dispatches\":56,\"script_ending_hides\":1,\"script_ending_shows\":1,\"script_endings_recorded\":1,\"script_events_control\":158,\"script_events_dispatched\":658,\"script_events_lifecycle\":167,\"script_events_routed\":333,\"script_events_unrouted\":0,\"script_executions\":56,\"script_faults\":0,\"script_se_plays\":17,\"script_wait_events\":13,\"search_coins\":50,\"search_events\":8,\"search_log_hash_low32\":240265576,\"search_rabbit_coin\":50,\"session_entries\":598,\"session_score_records\":1,\"session_states\":15,\"session_ticks\":153},\"final_screen\":\"load\",\"final_tick\":2795,\"notes\":[\"boot/title/pause/settings prefix = dg_boot_harness replay_boot_flow records 0..2549; the scripted Quit Game tail after the final title_entered event is omitted so the playthrough continues Title -\u003e menu (no title_action exit record)\",\"menu = extracted WB_DifficultySelect driven by UiFlowRuntime scenario difficulty_select + scoring_ui::bind_difficulty_select\",\"bar_round = r15 run_full_round_scenario(seed=20261229) entries=598 ticks=153 fnv_hash=84d8b725fc947348; WB_MainGame/WB_MainGame_Board mounted from extracted layouts; 13 audio cue records from 4 executed scripts via recovered p13 table; session scripts executed via StoryScriptRunner over decoded story_bundle.json (56 executions, 974 commands, 0 faults)\",\"search = r18 SearchRuntime(default_catalog): start_search_from_lose, execute_interaction(ToiletMirror), collect_soul_at_spot(WallMirror, SOULS_SPECIAL_SILVER01), resolve_rabbit(RabbitBarTable) +50 coins, reduce_search_count; events=8 hash=6851bd110e522968\",\"result = WB_GameOver + WB_Choise mounted over real WB_MainGame layout; growth transition input matches the r15 GameOver trace (xp 0, level 1, run alcohol 0); status rows=4 bound=37\",\"save/load = recovered p73 dg_save format: GVAS BCS_SaveGame (GameData.sav), GVAS BCS_SystemSaveGame (SystemData.sav), GameUserSettings.ini [/Script/Bacchus.BCS_GameUserSettings]; bytes written by the recovered serializers, re-read from disk and parsed by the recovered loaders; digests/sizes read from the written files\"],\"ok\":true,\"records\":770,\"screens\":[\"boot\",\"title\",\"menu\",\"bar_round\",\"gameplay\",\"search\",\"result\",\"save\",\"load\",\"settings\",\"pause\",\"video\"],\"sha256\":\"a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77\"}"
+    },
+    {
+        "check":  "playthrough_validate3",
+        "rc":  0,
+        "note":  "PASS trace=trace3.jsonl sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 bytes=106429 records=770 source=port scenario=p20.full_playthrough covered=boot,title,menu,bar_round,search,result,pause,settings,save,load"
+    },
+    {
+        "check":  "p20_determinism",
+        "rc":  0,
+        "note":  "PASS determinism runs=3 identical=true sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 bytes=106429 records=770"
+    },
+    {
+        "check":  "p20_matches_committed",
+        "rc":  0,
+        "note":  "IDENTICAL a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
+    },
+    {
+        "check":  "p20_agent31",
+        "rc":  0,
+        "note":  "  \"tool_version\": \"p20-agent31-acceptance-v1\" | }"
+    },
+    {
+        "check":  "p20_agent9",
+        "rc":  0,
+        "note":  "PASS checks=10 failed=[] skipped=[] gaps=[] trace_sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 records=770"
+    },
+    {
+        "check":  "p20_agent47",
+        "rc":  0,
+        "note":  "checks passed: 79/79 | RESULT: PASS (p86 scoring/result transitions conform)"
+    },
+    {
+        "check":  "p20_agent35",
+        "rc":  0,
+        "note":  "  \"verdict\": \"PASS\" | }"
+    },
+    {
+        "check":  "reference_flow",
+        "rc":  0,
+        "note":  "reference_flow scenario=p20_agent21_full_playthrough records=818 bytes=146463 sha256=e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219 runs=2 deterministic=true checks=63 passed"
+    },
+    {
+        "check":  "r15_full_round",
+        "rc":  0,
+        "note":  "states=MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver | hash=84d8b725fc947348"
+    },
+    {
+        "check":  "r15_seed12345",
+        "rc":  0,
+        "note":  "states=MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver | hash=e8295db5d337a882"
+    },
+    {
+        "check":  "par03_boundary",
+        "rc":  0,
+        "note":  "vectors=171 checks=178 boundary=171/171 pass (0 fail) defect_probes_fixed=7/7 open=0 verdict=BOUNDARY_PASS | defect_by_class={\"M1\": {\"open\": 0, \"pass\": 1, \"total\": 1}, \"M2\": {\"open\": 0, \"pass\": 1, \"total\": 1}, \"M3\": {\"open\": 0, \"pass\": 1, \"total\": 1}, \"M5\": {\"open\": 0, \"pass\": 3, \"total\": 3}, \"M6\": {\"open\": 0, \"pass\": 1, \"total\": 1}}"
+    },
+    {
+        "check":  "par03_independent_exe",
+        "rc":  0,
+        "note":  "group source_of_truth    10/10 pass | checks=216 passed=216 failed=0 verdict=PASS"
+    },
+    {
+        "check":  "p07_validate",
+        "rc":  0,
+        "note":  "           sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 size=151393064 image_base=0x140000000 | OVERALL PASS"
+    },
+    {
+        "check":  "a16_overkill_audit",
+        "rc":  0,
+        "note":  "PASS full-round StoryScriptRunner apply_fam_overkill receives ctx.last_player_busted | Summary: 40/40 checks passed, 0 failed"
+    },
+    {
+        "check":  "a49_retry_audit",
+        "rc":  0,
+        "note":  "wrote: C:\\dgps4-a47\\work\\a47_fix12\\preview\\a49_audit.json | VERDICT: PASS"
+    },
+    {
+        "check":  "a28_abort_audit",
+        "rc":  0,
+        "note":  "  line 2989 BustBothState: script=\"CS_Battle_Draw\" args=7 complete=on_script_completed aborted=on_script_aborted failed=ScriptDone{} executed=execute_script_body -\u003e abort=Kismet-noop-stub(store Instance + K2_EndAbility @10); complete=decoded commands+restart |   line 3205 GameOverState: script=\"CS_Battle_GameOver\" args=6 complete=on_done aborted=on_done failed=on_done executed= -\u003e abort/complete/failed=shared @508 completion block"
+    },
+    {
+        "check":  "a57_overkill_exe",
+        "rc":  0,
+        "note":  "  [PASS] is_fam_overkill_player_status_byte_0x120_must_be_zero |   [PASS] is_fam_overkill_excess_ge_margin"
+    },
+    {
+        "check":  "a37_growth",
+        "rc":  0,
+        "note":  "summary: 59/59 checks passed, 0 failed | out: C:\\dgps4-a47\\work\\a47_fix12\\preview\\a37_growth.json"
+    },
+    {
+        "check":  "a53_polarity",
+        "rc":  0,
+        "note":  "[PASS] cross.exe_impl_returns_true_iff_newly_won_matches_kismet_true_branch: MarkFamWon()==true \u003c=\u003e bFamWon 0-\u003e1 =\u003e SwitchValue true =\u003e CS_EVENT_010_00; false =\u003e CS_Battle_Win | fix12-agent53-f2-polarity: checked=36 passed=36 failed=0 skipped=0 -\u003e PASS"
+    },
+    {
+        "check":  "a52_bridge",
+        "rc":  0,
+        "note":  "[PASS] bridge.test_pins_bridge_and_writeback: bridge regression test pins polarity, GVAS roundtrip, engine seeding/reset + post-round write-back | fix12a-agent52-polarity-bridge: checked=42 passed=42 failed=0 -\u003e PASS"
+    },
+    {
+        "check":  "a6_order",
+        "rc":  0,
+        "note":  "} | PASS: 93/93 checks decoded_sha256=4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c"
+    },
+    {
+        "check":  "a19_result",
+        "rc":  0,
+        "note":  "PASS CS_EVENT_010_00@BustBartender seq=362 overkill=True commands_before_script_completed=True | PASS: 1 result-script run(s), 7 checks, 0 mismatches (trace hash 84d8b725fc947348)"
+    },
+    {
+        "check":  "a9_save_load",
+        "rc":  0,
+        "note":  "dgps4.fix12-agent9-save-load-f2-f7-audit/1 pass=1 checks=26/26 skipped=0 errors=0"
+    },
+    {
+        "check":  "duplicate_guard",
+        "rc":  0,
+        "note":  "files_scanned=144 total_tests=467 distinct_names=467 duplicates=0 | RESULT PASS"
+    },
+    {
+        "check":  "compile_story_check",
+        "rc":  0,
+        "note":  "{\"ok\":true,\"checked\":true,\"scripts\":126,\"bundle_sha256\":\"07185bc0632f4bceee3849624b2385bfb8a5233f96ec7f51a8c7437f9c444e70\",\"index_sha256\":\"b587603b503f92cd66dabf75470ac3494784f61a11828e56a2deffaf665be"
+    },
+    {
+        "check":  "unittest_parity",
+        "rc":  0,
+        "note":  "---------------------------------------------------------------------- | Ran 410 tests in 211.635s |  | OK (skipped=4)"
+    }
+]

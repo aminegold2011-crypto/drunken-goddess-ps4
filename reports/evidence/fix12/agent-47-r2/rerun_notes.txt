@@ -1,0 +1,35 @@
+fix12 helper agent-47 round 2 -- evidence notes
+================================================
+Base = owner final origin/agent-20/fix12 @ e4803e4d (source tree 168120a5), checked out in
+  C:\dgps4-a47\work\wt-a47-fix12final ; built Release/Ninja g++ 14.2.0 in C:\dgps4-a47\work\build-a47-fix12final
+Preview = agent-47/help-fix12 @ ff51e42f = e4803e4d + cherry-picks 03d9812b (a8 story EOL check) and
+  ff51e42f (a1 T27 RestartMainGame actor-status reset); built in C:\dgps4-a47\work\build-a47-preview
+  (worktree C:\dgps4-a47\repo).
+Original exe: C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe
+  151393064 bytes, sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+
+The base verification ran with verify.ps1 revision 1, which had two wrong CLI invocations
+(script bug only, not product defects); the base/ files for those checks were re-run afterwards
+with the corrected arguments and overwrote the stale outputs in base/:
+
+1. a9_save_load (fix12_agent9_save_load_f2_f7_audit.py): first run lacked --build-dir ->
+   ERROR executables: --build-dir is required unless --skip-exe is passed (rc=1).
+   Re-run with --build-dir <base build>:
+     dgps4.fix12-agent9-save-load-f2-f7-audit/1 pass=1 checks=26/26 skipped=0 errors=0 (rc=0)
+2. p20_agent9 (p20_agent9_host_integration_check.py): first run lacked --build-dir -> skipped=['linkage'].
+   Re-run with --build-dir <base build>:
+     PASS checks=10 failed=[] skipped=[] gaps=[] trace_sha256=a079ce1b... records=770 (rc=0)
+3. p20_agent31 (p20_agent31_acceptance.py run): first run passed a non-argv runner string -> rc=2.
+   Re-run with JSON argv runner spec (same as preview verify.ps1):
+     dg_p20_acceptance_run_v1 pass=true, 2 runs, identical=True, sha256 a079ce1b... both runs, rc=0.
+
+base/summary.json is the raw summary of the first base run (36 checks; non-zero entries:
+p20_agent31=2, a9_save_load=1 = script invocation bugs above; compile_story_check=1 = REAL defect D1).
+preview/summary.json is the final script run (37 checks, all rc=0; p20_matches_committed added).
+
+D1 base failure (compile_story_check.txt):
+  ok=false; expected story_bundle.json 1292aa... vs got 07185b...; expected story_index.json b90cff... vs got b58760...
+  because worktree schema LF sha d53eb1ef... vs bundle-embedded CRLF sha 553d6405...
+D2 base failure (base/a1_restart_reset_audit_on_base.txt): a1 tool run against base repo
+  with original exe: Summary 23/31 checks passed, 8 failed (six reset assignments, combined
+  reset check, regression test presence). On preview: 38/38 passed (preview/a1_restart_reset_audit.txt).

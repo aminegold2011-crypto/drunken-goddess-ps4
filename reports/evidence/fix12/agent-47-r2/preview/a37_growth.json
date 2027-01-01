@@ -1,0 +1,950 @@
+{
+  "tool": "fix12_agent37_growth_widget_audit",
+  "schema": "dgps4.fix12_agent37_growth_widget_audit/1",
+  "bundle": {
+    "path": "story_bundle.json",
+    "bytes": 3475630,
+    "sha256": "07185bc0632f4bceee3849624b2385bfb8a5233f96ec7f51a8c7437f9c444e70",
+    "counts": {
+      "show_growth_screen": 8,
+      "show_growth_screen_scripts": 8,
+      "show_growth_screen_left_only": 2,
+      "show_growth_screen_left_only_scripts": 2,
+      "show_level_up": 3,
+      "show_level_up_scripts": 3
+    },
+    "command_classes": {
+      "BCS_ChobiCommand_ShowGrowthScreen": {
+        "super_type": "BCS_ChobiCommand",
+        "export_count": 8,
+        "script_count": 8,
+        "observed_properties": [
+          "RetryText"
+        ],
+        "schema_properties": [
+          "RetryText",
+          "ActiveWidget",
+          "RequiredContextClass",
+          "ActiveInstance",
+          "TimerWorld"
+        ]
+      },
+      "BCS_ChobiCommand_ShowGrowthScreenLeftOnly": {
+        "super_type": "BCS_ChobiCommand_ShowGrowthScreen",
+        "export_count": 2,
+        "script_count": 2,
+        "observed_properties": [],
+        "schema_properties": [
+          "RetryText",
+          "ActiveWidget",
+          "RequiredContextClass",
+          "ActiveInstance",
+          "TimerWorld"
+        ]
+      },
+      "BCS_ChobiCommand_ShowLevelUp": {
+        "super_type": "BCS_ChobiCommand",
+        "export_count": 3,
+        "script_count": 3,
+        "observed_properties": [],
+        "schema_properties": [
+          "FadeSeconds",
+          "MaxWaitSeconds",
+          "ActiveWidget",
+          "OkDialog",
+          "RequiredContextClass",
+          "ActiveInstance",
+          "TimerWorld"
+        ]
+      }
+    },
+    "show_growth_screen": [
+      {
+        "script": "CS_EVENT_100_00",
+        "export_index": 16,
+        "name": "BCS_ChobiCommand_ShowGrowthScreen_0",
+        "class_name": "BCS_ChobiCommand_ShowGrowthScreen",
+        "top_level_order": 40,
+        "properties": {
+          "RetryText": {
+            "type": "TextProperty",
+            "key": "SYS_05BTN_END_020",
+            "history_type": "StringTableEntry",
+            "table_id": "DA_LocalizeTextData_UI"
+          }
+        }
+      },
+      {
+        "script": "CS_EVENT_END02_00",
+        "export_index": 62,
+        "name": "BCS_ChobiCommand_ShowGrowthScreen_0",
+        "class_name": "BCS_ChobiCommand_ShowGrowthScreen",
+        "top_level_order": null,
+        "properties": {
+          "RetryText": {
+            "type": "TextProperty",
+            "key": "SYS_05BTN_END_020",
+            "history_type": "StringTableEntry",
+            "table_id": "DA_LocalizeTextData_UI"
+          }
+        }
+      },
+      {
+        "script": "CS_EVENT_END03_00",
+        "export_index": 33,
+        "name": "BCS_ChobiCommand_ShowGrowthScreen_0",
+        "class_name": "BCS_ChobiCommand_ShowGrowthScreen",
+        "top_level_order": 77,
+        "properties": {
+          "RetryText": {
+            "type": "TextProperty",
+            "key": "SYS_05BTN_END_020",
+            "history_type": "StringTableEntry",
+            "table_id": "DA_LocalizeTextData_UI"
+          }
+        }
+      },
+      {
+        "script": "CS_EVENT_END05_00",
+        "export_index": 16,
+        "name": "BCS_ChobiCommand_ShowGrowthScreen_1",
+        "class_name": "BCS_ChobiCommand_ShowGrowthScreen",
+        "top_level_order": 41,
+        "properties": {
+          "RetryText": {
+            "type": "TextProperty",
+            "key": "SYS_05BTN_END_020",
+            "history_type": "StringTableEntry",
+            "table_id": "DA_LocalizeTextData_UI"
+          }
+        }
+      },
+      {
+        "script": "CS_EVENT_END06_00",
+        "export_index": 25,
+        "name": "BCS_ChobiCommand_ShowGrowthScreen_0",
+        "class_name": "BCS_ChobiCommand_ShowGrowthScreen",
+        "top_level_order": 57,
+        "properties": {
+          "RetryText": {
+            "type": "TextProperty",
+            "key": "SYS_05BTN_END_020",
+            "history_type": "StringTableEntry",
+            "table_id": "DA_LocalizeTextData_UI"
+          }
+        }
+      },
+      {
+        "script": "CS_EVENT_END07_01",
+        "export_index": 39,
+        "name": "BCS_ChobiCommand_ShowGrowthScreen_1",
+        "class_name": "BCS_ChobiCommand_ShowGrowthScreen",
+        "top_level_order": 86,
+        "properties": {
+          "RetryText": {
+            "type": "TextProperty",
+            "key": "SYS_05BTN_END_020",
+            "history_type": "StringTableEntry",
+            "table_id": "DA_LocalizeTextData_UI"
+          }
+        }
+      },
+      {
+        "script": "CS_EVENT_END08_00",
+        "export_index": 42,
+        "name": "BCS_ChobiCommand_ShowGrowthScreen_1",
+        "class_name": "BCS_ChobiCommand_ShowGrowthScreen",
+        "top_level_order": 76,
+        "properties": {
+          "RetryText": {
+            "type": "TextProperty",
+            "key": "SYS_05BTN_END_020",
+            "history_type": "StringTableEntry",
+            "table_id": "DA_LocalizeTextData_UI"
+          }
+        }
+      },
+      {
+        "script": "CS_EVENT_END09_00",
+        "export_index": 35,
+        "name": "BCS_ChobiCommand_ShowGrowthScreen_2",
+        "class_name": "BCS_ChobiCommand_ShowGrowthScreen",
+        "top_level_order": 87,
+        "properties": {
+          "RetryText": {
+            "type": "TextProperty",
+            "key": "SYS_05BTN_END_020",
+            "history_type": "StringTableEntry",
+            "table_id": "DA_LocalizeTextData_UI"
+          }
+        }
+      }
+    ],
+    "show_growth_screen_left_only": [
+      {
+        "script": "CS_EVENT_CHALLENGE_100_00",
+        "export_index": 35,
+        "name": "BCS_ChobiCommand_ShowGrowthScreenLeftOnly_2",
+        "class_name": "BCS_ChobiCommand_ShowGrowthScreenLeftOnly",
+        "top_level_order": 74,
+        "properties": {}
+      },
+      {
+        "script": "CS_EVENT_END10_00",
+        "export_index": 46,
+        "name": "BCS_ChobiCommand_ShowGrowthScreenLeftOnly_0",
+        "class_name": "BCS_ChobiCommand_ShowGrowthScreenLeftOnly",
+        "top_level_order": 105,
+        "properties": {}
+      }
+    ],
+    "show_level_up": [
+      {
+        "script": "CS_Battle_Win",
+        "export_index": 65,
+        "name": "BCS_ChobiCommand_ShowLevelUp_1",
+        "class_name": "BCS_ChobiCommand_ShowLevelUp",
+        "top_level_order": 60,
+        "properties": {}
+      },
+      {
+        "script": "CS_EVENT_010_00",
+        "export_index": 26,
+        "name": "BCS_ChobiCommand_ShowLevelUp_0",
+        "class_name": "BCS_ChobiCommand_ShowLevelUp",
+        "top_level_order": 44,
+        "properties": {}
+      },
+      {
+        "script": "CS_Search_StartFromLose",
+        "export_index": 7,
+        "name": "BCS_ChobiCommand_ShowLevelUp_0",
+        "class_name": "BCS_ChobiCommand_ShowLevelUp",
+        "top_level_order": null,
+        "properties": {}
+      }
+    ]
+  },
+  "exe": {
+    "path": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "bytes": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "image_base": 5368709120,
+    "anchors": [
+      {
+        "label": "BCS_ChobiCommand_ShowGrowthScreen.Execute",
+        "va": "0x144d86f30",
+        "pdata_begin": "0x144d86f30",
+        "pdata_size": 853,
+        "sha256_first32": "a813bc0100e38831bf02af1fdfceb31c559293b2282da780d9a60a60ab9539ef",
+        "ok": true
+      },
+      {
+        "label": "BCS_ChobiCommand_ShowGrowthScreenLeftOnly.virtual_0x2e8",
+        "va": "0x144d872c0",
+        "pdata_begin": "0x144d872c0",
+        "pdata_size": 38,
+        "sha256_first32": "4dd3395bb844a107e21939c904f85e57c583a38c99186e5242e1ac609b9e1c49",
+        "ok": true
+      },
+      {
+        "label": "BCS_ChobiCommand_ShowLevelUp.Execute",
+        "va": "0x144d890b0",
+        "pdata_begin": "0x144d890b0",
+        "pdata_size": 550,
+        "sha256_first32": "1dc02cb7e43867c5e9374e0ddc7b5b419336c825c05632113104e7a2211baa51",
+        "ok": true
+      },
+      {
+        "label": "ResolveRetryButtonText",
+        "va": "0x144e65ec0",
+        "pdata_begin": "0x144e65ec0",
+        "pdata_size": 134,
+        "sha256_first32": "77f0e98d5c9f4ddc160e5a386e96a678b2c2e57ca3af60acb5f8b6dd530f3c1f",
+        "ok": true
+      },
+      {
+        "label": "SetRetryText",
+        "va": "0x144e65f60",
+        "pdata_begin": "0x144e65f60",
+        "pdata_size": 103,
+        "sha256_first32": "ea656a1c942989b5c20184f8a08c59c4b64fa7bf766b0a2393f0a94051c51fd1",
+        "ok": true
+      },
+      {
+        "label": "SetLevelUpOnly.leaf",
+        "va": "0x144e65f50",
+        "pdata_begin": null,
+        "pdata_size": null,
+        "sha256_first32": null,
+        "ok": true
+      },
+      {
+        "label": "OnGrowthFinished",
+        "va": "0x144d89400",
+        "pdata_begin": "0x144d89400",
+        "pdata_size": 160,
+        "sha256_first32": "c5363923dadbf7dbc75b8bffbc058db61794e91b84a40304e884725c38eb85da",
+        "ok": true
+      },
+      {
+        "label": "CreateWidget",
+        "va": "0x143dc77f0",
+        "pdata_begin": "0x143dc77f0",
+        "pdata_size": 425,
+        "sha256_first32": "caa64d054ca0609392e6d701d3be3e038e26b50268c253081dca8122dc1c2a90",
+        "ok": true
+      },
+      {
+        "label": "WidgetClassLookup",
+        "va": "0x144d61f60",
+        "pdata_begin": "0x144d61f60",
+        "pdata_size": 126,
+        "sha256_first32": "d6e3464081f304b03488569032a64384596e5fad9dce67984c94c28331e88775",
+        "ok": true
+      }
+    ],
+    "instructions": [
+      {
+        "label": "ShowGrowthScreen.SetLevelUpOnly.arg0",
+        "va": "0x144d870eb",
+        "expected": "33d2",
+        "actual": "33d2",
+        "ok": true
+      },
+      {
+        "label": "ShowGrowthScreen.SetLevelUpOnly.load_rcx",
+        "va": "0x144d870f4",
+        "expected": "488bcf",
+        "actual": "488bcf",
+        "ok": true
+      },
+      {
+        "label": "ShowGrowthScreen.call_SetLevelUpOnly",
+        "va": "0x144d870f7",
+        "expected": "e854ee0d00",
+        "actual": "e854ee0d00",
+        "ok": true
+      },
+      {
+        "label": "ShowGrowthScreen.lea_retry_text",
+        "va": "0x144d870fc",
+        "expected": "488d9398000000",
+        "actual": "488d9398000000",
+        "ok": true
+      },
+      {
+        "label": "ShowGrowthScreen.call_SetRetryText",
+        "va": "0x144d87106",
+        "expected": "e855ee0d00",
+        "actual": "e855ee0d00",
+        "ok": true
+      },
+      {
+        "label": "ShowGrowthScreen.call_virtual_0x2e8",
+        "va": "0x144d87114",
+        "expected": "ff90e8020000",
+        "actual": "ff90e8020000",
+        "ok": true
+      },
+      {
+        "label": "LeftOnly.call_GetEmpty",
+        "va": "0x144d872c9",
+        "expected": "e8b28b47fc",
+        "actual": "e8b28b47fc",
+        "ok": true
+      },
+      {
+        "label": "LeftOnly.call_SetRetryText",
+        "va": "0x144d872d4",
+        "expected": "e887ec0d00",
+        "actual": "e887ec0d00",
+        "ok": true
+      },
+      {
+        "label": "LeftOnly.mov_hide_1",
+        "va": "0x144d872d9",
+        "expected": "c6834003000001",
+        "actual": "c6834003000001",
+        "ok": true
+      },
+      {
+        "label": "ShowLevelUp.mov_dl_1",
+        "va": "0x144d89288",
+        "expected": "b201",
+        "actual": "b201",
+        "ok": true
+      },
+      {
+        "label": "ShowLevelUp.store_widget",
+        "va": "0x144d8928a",
+        "expected": "4889b3a0000000",
+        "actual": "4889b3a0000000",
+        "ok": true
+      },
+      {
+        "label": "ShowLevelUp.call_SetLevelUpOnly",
+        "va": "0x144d89294",
+        "expected": "e8b7cc0d00",
+        "actual": "e8b7cc0d00",
+        "ok": true
+      },
+      {
+        "label": "ShowLevelUp.lea_delegate",
+        "va": "0x144d89299",
+        "expected": "488d8e50030000",
+        "actual": "488d8e50030000",
+        "ok": true
+      },
+      {
+        "label": "ShowLevelUp.lea_OnGrowthFinished",
+        "va": "0x144d892a3",
+        "expected": "4c8d0d56010000",
+        "actual": "4c8d0d56010000",
+        "ok": true
+      },
+      {
+        "label": "ShowLevelUp.call_bind_delegate",
+        "va": "0x144d892b2",
+        "expected": "e889c86fff",
+        "actual": "e889c86fff",
+        "ok": true
+      },
+      {
+        "label": "Resolve.cmp_hide_0x340",
+        "va": "0x144e65ecf",
+        "expected": "80b94003000000",
+        "actual": "80b94003000000",
+        "ok": true
+      },
+      {
+        "label": "Resolve.call_FText_GetEmpty",
+        "va": "0x144e65ede",
+        "expected": "e89d9f39fc",
+        "actual": "e89d9f39fc",
+        "ok": true
+      },
+      {
+        "label": "Resolve.lea_override_0x330",
+        "va": "0x144e65f00",
+        "expected": "488db930030000",
+        "actual": "488db930030000",
+        "ok": true
+      },
+      {
+        "label": "Resolve.call_FText_IsEmpty",
+        "va": "0x144e65f0a",
+        "expected": "e821fe39fc",
+        "actual": "e821fe39fc",
+        "ok": true
+      },
+      {
+        "label": "Resolve.cmovne_rdi_rsi",
+        "va": "0x144e65f18",
+        "expected": "480f45fe",
+        "actual": "480f45fe",
+        "ok": true
+      },
+      {
+        "label": "SetLevelUpOnly.body",
+        "va": "0x144e65f50",
+        "expected": "889128030000c3",
+        "actual": "889128030000c3",
+        "ok": true
+      },
+      {
+        "label": "SetRetryText.store_override_0x330",
+        "va": "0x144e65f84",
+        "expected": "48898b30030000",
+        "actual": "48898b30030000",
+        "ok": true
+      }
+    ],
+    "ascii_strings": [
+      {
+        "needle": "OnGrowthFinished",
+        "count": 2,
+        "expected_count": 2
+      },
+      {
+        "needle": "ResolveRetryButtonText",
+        "count": 1,
+        "expected_count": 1
+      }
+    ],
+    "sections": [
+      {
+        "name": ".text",
+        "virtual_size": 110033836,
+        "virtual_address": 4096,
+        "raw_size": 110033920,
+        "raw_offset": 1536
+      },
+      {
+        "name": ".rdata",
+        "virtual_size": 30649836,
+        "virtual_address": 110039040,
+        "raw_size": 30649856,
+        "raw_offset": 110035456
+      },
+      {
+        "name": ".data",
+        "virtual_size": 5535976,
+        "virtual_address": 140689408,
+        "raw_size": 1881600,
+        "raw_offset": 140685312
+      },
+      {
+        "name": ".pdata",
+        "virtual_size": 5503500,
+        "virtual_address": 146227200,
+        "raw_size": 5504000,
+        "raw_offset": 142566912
+      },
+      {
+        "name": ".msvcjmc",
+        "virtual_size": 8,
+        "virtual_address": 151732224,
+        "raw_size": 512,
+        "raw_offset": 148070912
+      },
+      {
+        "name": "_RDATA",
+        "virtual_size": 381968,
+        "virtual_address": 151736320,
+        "raw_size": 382464,
+        "raw_offset": 148071424
+      },
+      {
+        "name": ".rsrc",
+        "virtual_size": 575212,
+        "virtual_address": 152121344,
+        "raw_size": 575488,
+        "raw_offset": 148453888
+      },
+      {
+        "name": ".reloc",
+        "virtual_size": 2347544,
+        "virtual_address": 152698880,
+        "raw_size": 2348032,
+        "raw_offset": 149029376
+      }
+    ],
+    "call_targets": [
+      {
+        "label": "ShowGrowthScreen.call_SetLevelUpOnly",
+        "va": "0x144d870f7",
+        "expected_target": "0x144e65f50",
+        "actual_target": "0x144e65f50",
+        "ok": true
+      },
+      {
+        "label": "ShowGrowthScreen.call_SetRetryText",
+        "va": "0x144d87106",
+        "expected_target": "0x144e65f60",
+        "actual_target": "0x144e65f60",
+        "ok": true
+      },
+      {
+        "label": "LeftOnly.call_GetEmpty",
+        "va": "0x144d872c9",
+        "expected_target": "0x1411ffe80",
+        "actual_target": "0x1411ffe80",
+        "ok": true
+      },
+      {
+        "label": "LeftOnly.call_SetRetryText",
+        "va": "0x144d872d4",
+        "expected_target": "0x144e65f60",
+        "actual_target": "0x144e65f60",
+        "ok": true
+      },
+      {
+        "label": "ShowLevelUp.call_SetLevelUpOnly",
+        "va": "0x144d89294",
+        "expected_target": "0x144e65f50",
+        "actual_target": "0x144e65f50",
+        "ok": true
+      },
+      {
+        "label": "ShowLevelUp.call_bind_delegate",
+        "va": "0x144d892b2",
+        "expected_target": "0x144485b40",
+        "actual_target": "0x144485b40",
+        "ok": true
+      },
+      {
+        "label": "Resolve.call_FText_GetEmpty",
+        "va": "0x144e65ede",
+        "expected_target": "0x1411ffe80",
+        "actual_target": "0x1411ffe80",
+        "ok": true
+      },
+      {
+        "label": "Resolve.call_FText_IsEmpty",
+        "va": "0x144e65f0a",
+        "expected_target": "0x141205d30",
+        "actual_target": "0x141205d30",
+        "ok": true
+      }
+    ],
+    "lea_targets": [
+      {
+        "label": "ShowLevelUp.lea_OnGrowthFinished",
+        "va": "0x144d892a3",
+        "expected_target": "0x144d89400",
+        "actual_target": "0x144d89400",
+        "ok": true
+      }
+    ],
+    "resolve_retry_button_text_callers": [
+      "0x144d27570"
+    ]
+  },
+  "cpp": {
+    "files": {
+      "src/gameplay/growth_widget_state.h": {
+        "bytes": 5940,
+        "sha256": "d228647f562135732b8a630728d99cf4983fd27025ae4f748fb998eca12fbfc7",
+        "tokens_checked": 9,
+        "missing_tokens": []
+      },
+      "src/gameplay/main_game_session.h": {
+        "bytes": 56214,
+        "sha256": "ff3f6d88677e9e342fef044e0eecc40b1b7a8522463bbd685571f2a9b4de237c",
+        "tokens_checked": 2,
+        "missing_tokens": []
+      },
+      "src/gameplay/main_game_session.cpp": {
+        "bytes": 237353,
+        "sha256": "4eabe80663e4b10ff26968c4b59a85abe13d9b13924f706e500d6fa96d75612e",
+        "tokens_checked": 7,
+        "missing_tokens": []
+      },
+      "src/event_runtime/include/dg/event_runtime/condition_providers.hpp": {
+        "bytes": 21760,
+        "sha256": "313455bc5aada1f32fe474aeb638eccc1a08fc44a1a570b4725164b69665d439",
+        "tokens_checked": 2,
+        "missing_tokens": []
+      },
+      "src/event_runtime/src/event_router.cpp": {
+        "bytes": 34102,
+        "sha256": "2e412d99ff345896f92a866dfc73b67fa44b8ba85905c326f6fe954edb6365c1",
+        "tokens_checked": 7,
+        "missing_tokens": []
+      },
+      "src/ps4_app/runtime_engine.cpp": {
+        "bytes": 51667,
+        "sha256": "a6b5765b46388003c4d41bc2fe090f289e8d45e0a69f350fdd4ed9f86ade643d",
+        "tokens_checked": 3,
+        "missing_tokens": []
+      }
+    },
+    "harness": {
+      "skipped": true
+    }
+  },
+  "checks": [
+    {
+      "name": "bundle.show_growth_screen.count",
+      "ok": true,
+      "detail": "8 exports in 8 scripts"
+    },
+    {
+      "name": "bundle.show_growth_screen.retry_text_override",
+      "ok": true,
+      "detail": "all 8 exports carry RetryText DA_LocalizeTextData_UI/SYS_05BTN_END_020"
+    },
+    {
+      "name": "bundle.show_growth_screen_left_only.count_and_props",
+      "ok": true,
+      "detail": "2 exports in 2 scripts, 0 properties"
+    },
+    {
+      "name": "bundle.show_level_up.count_and_props",
+      "ok": true,
+      "detail": "3 exports in 3 scripts, 0 properties"
+    },
+    {
+      "name": "bundle.left_only.inherits_show_growth_screen",
+      "ok": true,
+      "detail": "super_type=BCS_ChobiCommand_ShowGrowthScreen"
+    },
+    {
+      "name": "bundle.command_classes.export_counts",
+      "ok": true,
+      "detail": "command_classes export_count matches decoded export scan"
+    },
+    {
+      "name": "exe.size",
+      "ok": true,
+      "detail": "151393064 bytes"
+    },
+    {
+      "name": "exe.sha256",
+      "ok": true,
+      "detail": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    },
+    {
+      "name": "exe.image_base",
+      "ok": true,
+      "detail": "0x140000000"
+    },
+    {
+      "name": "exe.pdata.count",
+      "ok": true,
+      "detail": "458625 RUNTIME_FUNCTION entries"
+    },
+    {
+      "name": "exe.anchor.BCS_ChobiCommand_ShowGrowthScreen.Execute",
+      "ok": true,
+      "detail": "va=0x144d86f30 pdata_size=853 (expected 853) sha256_first32=a813bc0100e38831bf02af1fdfceb31c559293b2282da780d9a60a60ab9539ef"
+    },
+    {
+      "name": "exe.anchor.BCS_ChobiCommand_ShowGrowthScreenLeftOnly.virtual_0x2e8",
+      "ok": true,
+      "detail": "va=0x144d872c0 pdata_size=38 (expected 38) sha256_first32=4dd3395bb844a107e21939c904f85e57c583a38c99186e5242e1ac609b9e1c49"
+    },
+    {
+      "name": "exe.anchor.BCS_ChobiCommand_ShowLevelUp.Execute",
+      "ok": true,
+      "detail": "va=0x144d890b0 pdata_size=550 (expected 550) sha256_first32=1dc02cb7e43867c5e9374e0ddc7b5b419336c825c05632113104e7a2211baa51"
+    },
+    {
+      "name": "exe.anchor.ResolveRetryButtonText",
+      "ok": true,
+      "detail": "va=0x144e65ec0 pdata_size=134 (expected 134) sha256_first32=77f0e98d5c9f4ddc160e5a386e96a678b2c2e57ca3af60acb5f8b6dd530f3c1f"
+    },
+    {
+      "name": "exe.anchor.SetRetryText",
+      "ok": true,
+      "detail": "va=0x144e65f60 pdata_size=103 (expected 103) sha256_first32=ea656a1c942989b5c20184f8a08c59c4b64fa7bf766b0a2393f0a94051c51fd1"
+    },
+    {
+      "name": "exe.anchor.SetLevelUpOnly.leaf",
+      "ok": true,
+      "detail": "leaf without .pdata entry (checked by byte body)"
+    },
+    {
+      "name": "exe.anchor.OnGrowthFinished",
+      "ok": true,
+      "detail": "va=0x144d89400 pdata_size=160 (expected 160) sha256_first32=c5363923dadbf7dbc75b8bffbc058db61794e91b84a40304e884725c38eb85da"
+    },
+    {
+      "name": "exe.anchor.CreateWidget",
+      "ok": true,
+      "detail": "va=0x143dc77f0 pdata_size=425 (expected 425) sha256_first32=caa64d054ca0609392e6d701d3be3e038e26b50268c253081dca8122dc1c2a90"
+    },
+    {
+      "name": "exe.anchor.WidgetClassLookup",
+      "ok": true,
+      "detail": "va=0x144d61f60 pdata_size=126 (expected 126) sha256_first32=d6e3464081f304b03488569032a64384596e5fad9dce67984c94c28331e88775"
+    },
+    {
+      "name": "exe.insn.ShowGrowthScreen.SetLevelUpOnly.arg0",
+      "ok": true,
+      "detail": "va=0x144d870eb expected=33d2 actual=33d2"
+    },
+    {
+      "name": "exe.insn.ShowGrowthScreen.SetLevelUpOnly.load_rcx",
+      "ok": true,
+      "detail": "va=0x144d870f4 expected=488bcf actual=488bcf"
+    },
+    {
+      "name": "exe.insn.ShowGrowthScreen.call_SetLevelUpOnly",
+      "ok": true,
+      "detail": "va=0x144d870f7 expected=e854ee0d00 actual=e854ee0d00"
+    },
+    {
+      "name": "exe.insn.ShowGrowthScreen.lea_retry_text",
+      "ok": true,
+      "detail": "va=0x144d870fc expected=488d9398000000 actual=488d9398000000"
+    },
+    {
+      "name": "exe.insn.ShowGrowthScreen.call_SetRetryText",
+      "ok": true,
+      "detail": "va=0x144d87106 expected=e855ee0d00 actual=e855ee0d00"
+    },
+    {
+      "name": "exe.insn.ShowGrowthScreen.call_virtual_0x2e8",
+      "ok": true,
+      "detail": "va=0x144d87114 expected=ff90e8020000 actual=ff90e8020000"
+    },
+    {
+      "name": "exe.insn.LeftOnly.call_GetEmpty",
+      "ok": true,
+      "detail": "va=0x144d872c9 expected=e8b28b47fc actual=e8b28b47fc"
+    },
+    {
+      "name": "exe.insn.LeftOnly.call_SetRetryText",
+      "ok": true,
+      "detail": "va=0x144d872d4 expected=e887ec0d00 actual=e887ec0d00"
+    },
+    {
+      "name": "exe.insn.LeftOnly.mov_hide_1",
+      "ok": true,
+      "detail": "va=0x144d872d9 expected=c6834003000001 actual=c6834003000001"
+    },
+    {
+      "name": "exe.insn.ShowLevelUp.mov_dl_1",
+      "ok": true,
+      "detail": "va=0x144d89288 expected=b201 actual=b201"
+    },
+    {
+      "name": "exe.insn.ShowLevelUp.store_widget",
+      "ok": true,
+      "detail": "va=0x144d8928a expected=4889b3a0000000 actual=4889b3a0000000"
+    },
+    {
+      "name": "exe.insn.ShowLevelUp.call_SetLevelUpOnly",
+      "ok": true,
+      "detail": "va=0x144d89294 expected=e8b7cc0d00 actual=e8b7cc0d00"
+    },
+    {
+      "name": "exe.insn.ShowLevelUp.lea_delegate",
+      "ok": true,
+      "detail": "va=0x144d89299 expected=488d8e50030000 actual=488d8e50030000"
+    },
+    {
+      "name": "exe.insn.ShowLevelUp.lea_OnGrowthFinished",
+      "ok": true,
+      "detail": "va=0x144d892a3 expected=4c8d0d56010000 actual=4c8d0d56010000"
+    },
+    {
+      "name": "exe.insn.ShowLevelUp.call_bind_delegate",
+      "ok": true,
+      "detail": "va=0x144d892b2 expected=e889c86fff actual=e889c86fff"
+    },
+    {
+      "name": "exe.insn.Resolve.cmp_hide_0x340",
+      "ok": true,
+      "detail": "va=0x144e65ecf expected=80b94003000000 actual=80b94003000000"
+    },
+    {
+      "name": "exe.insn.Resolve.call_FText_GetEmpty",
+      "ok": true,
+      "detail": "va=0x144e65ede expected=e89d9f39fc actual=e89d9f39fc"
+    },
+    {
+      "name": "exe.insn.Resolve.lea_override_0x330",
+      "ok": true,
+      "detail": "va=0x144e65f00 expected=488db930030000 actual=488db930030000"
+    },
+    {
+      "name": "exe.insn.Resolve.call_FText_IsEmpty",
+      "ok": true,
+      "detail": "va=0x144e65f0a expected=e821fe39fc actual=e821fe39fc"
+    },
+    {
+      "name": "exe.insn.Resolve.cmovne_rdi_rsi",
+      "ok": true,
+      "detail": "va=0x144e65f18 expected=480f45fe actual=480f45fe"
+    },
+    {
+      "name": "exe.insn.SetLevelUpOnly.body",
+      "ok": true,
+      "detail": "va=0x144e65f50 expected=889128030000c3 actual=889128030000c3"
+    },
+    {
+      "name": "exe.insn.SetRetryText.store_override_0x330",
+      "ok": true,
+      "detail": "va=0x144e65f84 expected=48898b30030000 actual=48898b30030000"
+    },
+    {
+      "name": "exe.call_target.ShowGrowthScreen.call_SetLevelUpOnly",
+      "ok": true,
+      "detail": "va=0x144d870f7 target=0x144e65f50 expected=0x144e65f50"
+    },
+    {
+      "name": "exe.call_target.ShowGrowthScreen.call_SetRetryText",
+      "ok": true,
+      "detail": "va=0x144d87106 target=0x144e65f60 expected=0x144e65f60"
+    },
+    {
+      "name": "exe.call_target.LeftOnly.call_GetEmpty",
+      "ok": true,
+      "detail": "va=0x144d872c9 target=0x1411ffe80 expected=0x1411ffe80"
+    },
+    {
+      "name": "exe.call_target.LeftOnly.call_SetRetryText",
+      "ok": true,
+      "detail": "va=0x144d872d4 target=0x144e65f60 expected=0x144e65f60"
+    },
+    {
+      "name": "exe.call_target.ShowLevelUp.call_SetLevelUpOnly",
+      "ok": true,
+      "detail": "va=0x144d89294 target=0x144e65f50 expected=0x144e65f50"
+    },
+    {
+      "name": "exe.call_target.ShowLevelUp.call_bind_delegate",
+      "ok": true,
+      "detail": "va=0x144d892b2 target=0x144485b40 expected=0x144485b40"
+    },
+    {
+      "name": "exe.call_target.Resolve.call_FText_GetEmpty",
+      "ok": true,
+      "detail": "va=0x144e65ede target=0x1411ffe80 expected=0x1411ffe80"
+    },
+    {
+      "name": "exe.call_target.Resolve.call_FText_IsEmpty",
+      "ok": true,
+      "detail": "va=0x144e65f0a target=0x141205d30 expected=0x141205d30"
+    },
+    {
+      "name": "exe.lea_target.ShowLevelUp.lea_OnGrowthFinished",
+      "ok": true,
+      "detail": "va=0x144d892a3 target=0x144d89400 expected=0x144d89400"
+    },
+    {
+      "name": "exe.resolve_retry_button_text.single_caller",
+      "ok": true,
+      "detail": "callers=['0x144d27570'] call_bytes=e84be91300"
+    },
+    {
+      "name": "exe.ascii.OnGrowthFinished",
+      "ok": true,
+      "detail": "count=2 expected=2"
+    },
+    {
+      "name": "exe.ascii.ResolveRetryButtonText",
+      "ok": true,
+      "detail": "count=1 expected=1"
+    },
+    {
+      "name": "cpp.src/gameplay/growth_widget_state.h.tokens",
+      "ok": true,
+      "detail": "9 tokens checked, 0 missing"
+    },
+    {
+      "name": "cpp.src/gameplay/main_game_session.h.tokens",
+      "ok": true,
+      "detail": "2 tokens checked, 0 missing"
+    },
+    {
+      "name": "cpp.src/gameplay/main_game_session.cpp.tokens",
+      "ok": true,
+      "detail": "7 tokens checked, 0 missing"
+    },
+    {
+      "name": "cpp.src/event_runtime/include/dg/event_runtime/condition_providers.hpp.tokens",
+      "ok": true,
+      "detail": "2 tokens checked, 0 missing"
+    },
+    {
+      "name": "cpp.src/event_runtime/src/event_router.cpp.tokens",
+      "ok": true,
+      "detail": "7 tokens checked, 0 missing"
+    },
+    {
+      "name": "cpp.src/ps4_app/runtime_engine.cpp.tokens",
+      "ok": true,
+      "detail": "3 tokens checked, 0 missing"
+    }
+  ],
+  "summary": {
+    "total": 59,
+    "passed": 59,
+    "failed": 0,
+    "failed_names": []
+  }
+}
