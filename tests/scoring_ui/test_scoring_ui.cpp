@@ -1072,6 +1072,15 @@ DG_TEST(overkill_is_data_only_because_widget_tree_is_empty)
     DG_CHECK(!under.evaluation.overkill);
     DG_CHECK_EQ(under.evaluation.excess, 5);
 
+    // a46 F5: IsFamOverkill 0x144df26b0 rejects overkill when the live player
+    // status bust flag byte[+0x120] is set (0x144df273c-0x144df2747), even
+    // when excess (20) >= margin (10).
+    const auto busted = sui::bind_overkill(binder, 120, 100, {}, true);
+    DG_CHECK(!busted.evaluation.overkill);
+    DG_CHECK(busted.evaluation.player_busted);
+    DG_CHECK_EQ(busted.evaluation.excess, 20);
+    DG_CHECK(!over.evaluation.player_busted);
+
     // GetExcessAlcohol clamps negative/exact-max differences to 0; IsFamOverkill
     // requires excess >= 10 (boundary 110 true, 109 false).
     const auto negative = sui::bind_overkill(binder, 90, 100);

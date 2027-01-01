@@ -361,6 +361,11 @@ struct VictoryCoinInput {
   Difficulty difficulty = Difficulty::Normal;
   int fam_rule_coin_multiplier = 1;
   bool has_miser_soul = false;
+  // IsFamOverkill 0x144df26b0 requires byte[playerStatus+0x120]==0 (player not
+  // busted). CalcVictoryCoinReward 0x144ded2b0 passes the live player status,
+  // so a round where the player busted (T27 BustBoth) never gets the overkill
+  // bonus. Default false preserves callers that model a non-busted player.
+  bool player_busted = false;
 };
 
 struct LevelProgress {
@@ -900,12 +905,19 @@ struct OverkillEvaluation {
   int reference_margin = 10; // SYS_01RUL_14_01 "+10"; strictness U10
   bool overkill = false;
   bool resolved = false;
+  bool player_busted = false; // byte[playerStatus+0x120] fed to IsFamOverkill
   std::string_view widget_text_key = "SYS_05BTN_ING_070";
   std::vector<ScoringEvent> events;
 };
 
+// IsFamOverkill 0x144df26b0: true iff fam excess >= max(rule+0xec, 1) (CDO 10)
+// AND fam status / player object / player status present AND
+// byte[playerStatus+0x120] == 0. player_busted models that +0x120 bust flag
+// (set by the drink apply 0x144da9b50 when new >= max, cleared by
+// RestartMainGame 0x144df5ed0 / 0x144dab010).
 OverkillEvaluation evaluate_overkill(int intoxication, int alcohol_max,
-                                     const ScoringHooks& hooks = ScoringHooks{});
+                                     const ScoringHooks& hooks = ScoringHooks{},
+                                     bool player_busted = false);
 
 // ---------------------------------------------------------------------------
 // WB_MainGame_Board_Score

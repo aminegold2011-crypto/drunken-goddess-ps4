@@ -1,0 +1,20 @@
+round5 a28 abort audit stale on owner final tree af2ddd78 (finding a46-R5-2)
+command (in C:\dgps4-a46\work\fix12_v\owner):
+  python tools\gameplay\fix12a_agent28_abort_callback_audit.py
+result: EXIT=1
+  fix12a agent-28 abort callback audit: 44/45 checks passed
+  [FAIL] gameover_callbacks_shared_completion: complete=on_done aborted=on_done (Kismet all callbacks -> @508)
+
+committed evidence on the final tree reports/evidence/fix12a/agent-25/a28_abort_audit.json claims 45/45:
+  gameover_call_found: ok=true, detail="1 ctx.run_script call(s) with CS_Battle_GameOver at lines [2825]"
+  gameover_callbacks_shared_completion: ok=true, detail="complete=on_done aborted=on_done (Kismet all callbacks -> @508)"
+  total=45 passed=45  (stale: describes pre-fix12b 5-arg call at line 2825)
+
+actual final source src/gameplay/main_game_session.cpp:3095 (GameOverState::on_enter):
+  ctx.run_script("CS_Battle_GameOver", true, on_done, ScriptRunArgs{}, on_done,
+                 on_done);
+  -> 6 args (a21/F5 OnFailed routing), distinct aborted/failed callback slots both bound to on_done
+(the only other CS_Battle_GameOver call in the file is line 3507 ctx.run_script("CS_Battle_GameOver", false))
+
+tool src lines ~: check gameover_callbacks_shared_completion still requires len(a)==5 and a[4]=="on_done".
+This reproduces independently the a33/a53 finding; owner report table still lists a28_abort_audit.json as F1 evidence.

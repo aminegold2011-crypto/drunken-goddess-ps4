@@ -1,0 +1,90 @@
+imagebase 0x140000000
+=== IsFamOverkill 0x144df26b0 ===
+0000000144df26b0: mov      qword ptr [rsp + 8], rbx
+0000000144df26b5: mov      qword ptr [rsp + 0x10], rsi
+0000000144df26ba: push     rdi
+0000000144df26bb: sub      rsp, 0x20
+0000000144df26bf: mov      rbx, qword ptr [rcx + 0xb8]
+0000000144df26c6: xor      esi, esi
+0000000144df26c8: mov      rdi, rcx
+0000000144df26cb: test     rbx, rbx
+0000000144df26ce: je       0x144df26fe
+0000000144df26d0: cmp      byte ptr [rip + 0x3b262e9], sil
+0000000144df26d7: mov      rbx, qword ptr [rbx + 0x340]
+0000000144df26de: je       0x144df26ed
+0000000144df26e0: test     rbx, rbx
+0000000144df26e3: je       0x144df2701
+0000000144df26e5: mov      rcx, rbx
+0000000144df26e8: call     0x14141a2a0
+0000000144df26ed: test     rbx, rbx
+0000000144df26f0: je       0x144df2701
+0000000144df26f2: mov      rcx, rbx
+0000000144df26f5: call     0x144daa4d0
+0000000144df26fa: mov      esi, eax
+0000000144df26fc: jmp      0x144df2701
+0000000144df26fe: mov      rbx, rsi
+0000000144df2701: mov      rax, qword ptr [rdi + 0x2d0]
+0000000144df2708: test     rax, rax
+0000000144df270b: je       0x144df271f
+0000000144df270d: mov      eax, dword ptr [rax + 0xec]
+0000000144df2713: mov      ecx, 1
+0000000144df2718: cmp      eax, ecx
+0000000144df271a: cmovl    eax, ecx
+0000000144df271d: jmp      0x144df2724
+0000000144df271f: mov      eax, 0xa
+0000000144df2724: mov      rcx, qword ptr [rdi + 0xb0]
+0000000144df272b: test     rcx, rcx
+0000000144df272e: je       0x144df2749
+0000000144df2730: mov      rdx, qword ptr [rcx + 0x340]
+0000000144df2737: test     rdx, rdx
+0000000144df273a: je       0x144df2749
+0000000144df273c: cmp      byte ptr [rdx + 0x120], 0
+0000000144df2743: je       0x144df2749
+0000000144df2745: mov      dl, 1
+0000000144df2747: jmp      0x144df274b
+0000000144df2749: xor      dl, dl
+0000000144df274b: test     rbx, rbx
+0000000144df274e: je       0x144df2779
+0000000144df2750: test     rcx, rcx
+0000000144df2753: je       0x144df2779
+0000000144df2755: cmp      qword ptr [rcx + 0x340], 0
+0000000144df275d: je       0x144df2779
+0000000144df275f: cmp      esi, eax
+0000000144df2761: jl       0x144df2779
+0000000144df2763: test     dl, dl
+0000000144df2765: jne      0x144df2779
+0000000144df2767: mov      al, 1
+0000000144df2769: mov      rbx, qword ptr [rsp + 0x30]
+0000000144df276e: mov      rsi, qword ptr [rsp + 0x38]
+0000000144df2773: add      rsp, 0x20
+0000000144df2777: pop      rdi
+0000000144df2778: ret      
+0000000144df2779: mov      rbx, qword ptr [rsp + 0x30]
+0000000144df277e: xor      al, al
+0000000144df2780: mov      rsi, qword ptr [rsp + 0x38]
+0000000144df2785: add      rsp, 0x20
+0000000144df2789: pop      rdi
+0000000144df278a: ret      
+0000000144df278b: int3     
+0000000144df278c: int3     
+0000000144df278d: int3     
+0000000144df278e: int3     
+0000000144df278f: int3     
+0000000144df2790: mov      rax, qword ptr [rcx + 0x2d0]
+0000000144df2797: test     rax, rax
+0000000144df279a: je       0x144df27b6
+0000000144df279c: mov      eax, dword ptr [rax + 0x1f8]
+0000000144df27a2: mov      edx, 1
+0000000144df27a7: cmp      eax, edx
+0000000144df27a9: cmovl    eax, edx
+0000000144df27ac: cmp      dword ptr [rcx + 0x630], eax
+0000000144df27b2: setge    al
+0000000144df27b5: ret      
+0000000144df27b6: mov      eax, 3
+0000000144df27bb: mov      edx, 1
+0000000144df27c0: cmp      eax, edx
+0000000144df27c2: cmovl    eax, edx
+0000000144df27c5: cmp      dword ptr [rcx + 0x630], eax
+0000000144df27cb: setge    al
+0000000144df27ce: ret      
+0000000144df27cf: int3     

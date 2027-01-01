@@ -625,7 +625,7 @@ bool set_board_score_value(ui::ScreenRuntime& rt, int value, BindingReport* repo
 }
 
 OverkillUiResult bind_overkill(const ScoringUiBinder& texts, int intoxication, int alcohol_max,
-                               const scoring::ScoringHooks& hooks)
+                               const scoring::ScoringHooks& hooks, bool player_busted)
 {
     OverkillUiResult result;
     result.evaluation.intoxication = intoxication;
@@ -634,15 +634,18 @@ OverkillUiResult bind_overkill(const ScoringUiBinder& texts, int intoxication, i
     result.evaluation.reference_margin = 10;
     result.evaluation.widget_text_key = recovered::kOverkillTextKey;
     // H9/U10 IsFamOverkill: excess >= max(1, rule margin) and player status
-    // byte_0x120 == 0. Default rule margin 10; fam and status present.
+    // byte_0x120 == 0. byte_0x120 is the player bust flag (IsBusted 0x144cf8d45;
+    // set by the drink apply when new >= max), so a busted player suppresses
+    // the overkill branch. Default rule margin 10; fam and status present.
     recovered::OverkillPredicateInput predicate;
     predicate.fam_component_present = true;
     predicate.fam_alcohol = intoxication;
     predicate.fam_alcohol_max = alcohol_max;
     predicate.player_status_present = true;
-    predicate.player_status_byte_0x120 = 0;
+    predicate.player_status_byte_0x120 = player_busted ? 1u : 0u;
     predicate.rule_present = true;
     predicate.overkill_margin = 10;
+    result.evaluation.player_busted = player_busted;
     const bool reference_overkill = recovered::is_fam_overkill(predicate);
     if (hooks.overkill_predicate) {
         result.evaluation.overkill =

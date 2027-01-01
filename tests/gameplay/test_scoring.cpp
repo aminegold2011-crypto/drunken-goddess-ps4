@@ -1224,6 +1224,18 @@ DG_TEST(victory_coin_reward_and_battle_flow) {
     DG_CHECK(unresolved.events[0].confidence == Confidence::Confirmed);
   }
 
+  // a46 F5 (IsFamOverkill 0x144df26b0): CalcVictoryCoinReward 0x144ded2b0
+  // passes the live player status to IsFamOverkill, whose byte[status+0x120]
+  // (player bust flag, set by the drink apply 0x144daa3a2) must be 0. A busted
+  // player therefore suppresses the +5*excess overkill bonus: 2*42 = 84 only.
+  VictoryCoinInput busted_input = input;
+  busted_input.player_busted = true;
+  VictoryCoinReward busted = evaluate_victory_coin_reward(busted_input);
+  DG_CHECK(busted.resolved);
+  DG_CHECK_EQ(busted.coins_before_multipliers, 84);
+  DG_CHECK_EQ(busted.coins, 84);
+  DG_CHECK(!busted.multipliers_applied);
+
   ScoringHooks coin_hooks;
   coin_hooks.victory_coin_reward = [](const VictoryCoinInput& in) -> std::optional<int> {
     return in.alcohol_score + in.overkill_excess;
@@ -1499,6 +1511,18 @@ DG_TEST(deck_bonus_overkill_and_board_score) {
   DG_CHECK_EQ(at.excess, 10);
   DG_CHECK(at.overkill);
   DG_CHECK(at.resolved);
+
+  // a46 F5: IsFamOverkill 0x144df26b0 returns false when the live player
+  // status byte[+0x120] (bust flag) is non-zero even though excess >= margin.
+  OverkillEvaluation busted = evaluate_overkill(24, 14, ScoringHooks{}, true);
+  DG_CHECK_EQ(busted.excess, 10);
+  DG_CHECK_EQ(busted.reference_margin, 10);
+  DG_CHECK(busted.player_busted);
+  DG_CHECK(!busted.overkill);
+  DG_CHECK(busted.resolved);
+  OverkillEvaluation live = evaluate_overkill(24, 14, ScoringHooks{}, false);
+  DG_CHECK(!live.player_busted);
+  DG_CHECK(live.overkill);
 
   bool predicate_seen = false;
   ScoringHooks overkill_hooks;

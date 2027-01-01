@@ -1,0 +1,16 @@
+=== apply 0x144da9b50 full ===
+0000000144daa23a: mov      eax, dword ptr [rsi + 0x124]
+0000000144daa258: mov      dword ptr [rsi + 0x124], eax
+0000000144daa362: mov      eax, dword ptr [rsi + 0x124]
+0000000144daa38f: cmp      dword ptr [rsi + 0x124], eax
+0000000144daa3a2: mov      byte ptr [rsi + 0x120], 1
+0000000144daa4d0: mov      edx, dword ptr [rcx + 0x124]
+0000000144daa4fa: movd     xmm0, dword ptr [rcx + 0x124]
+=== apply2 0x144dab010 ===
+0000000144dab016: mov      eax, dword ptr [rcx + 0x124]
+0000000144dab02c: mov      dword ptr [rcx + 0x124], eax
+0000000144dab4dd: mov      edx, dword ptr [rbx + 0x124]
+0000000144dab9e3: movzx    eax, byte ptr [r15 + 0x120]
+0000000144daba08: mov      eax, dword ptr [r15 + 0x124]
+0000000144dabb2d: cmp      dword ptr [r15 + 0x124], ecx
+0000000144dabe78: mov      eax, dword ptr [r10 + 0x124]

@@ -1884,7 +1884,10 @@ VictoryCoinReward evaluate_victory_coin_reward(const VictoryCoinInput& input,
     const JsonValue player = JsonValue::make_object(std::move(player_obj));
     const JsonValue level_multiplier;  // Null -> recovered default 2
     JsonValue::Object status_obj;
-    status_obj["byte_0x120"] = JsonValue::make_number(0.0);
+    // CalcVictoryCoinReward 0x144ded2b0 calls IsFamOverkill with the live
+    // player status object; byte[+0x120] is the bust flag (0x144cf8d45
+    // IsBusted). Pass the recovered player busted state, not a constant 0.
+    status_obj["byte_0x120"] = JsonValue::make_number(input.player_busted ? 1.0 : 0.0);
     const JsonValue status = JsonValue::make_object(std::move(status_obj));
     const double fam_multiplier =
         input.fam_rule_coin_multiplier > 0
@@ -2133,13 +2136,16 @@ DeckBonusDisplay build_deck_bonus_display(const DeckBonusInputs& inputs,
 }
 
 OverkillEvaluation evaluate_overkill(int intoxication, int alcohol_max,
-                                     const ScoringHooks& hooks) {
+                                     const ScoringHooks& hooks,
+                                     bool player_busted) {
   OverkillEvaluation out;
   out.intoxication = intoxication;
   out.alcohol_max = alcohol_max;
   // Recovered p07 U10: GetExcessAlcohol(Fam) clamps negative excess to 0;
   // IsFamOverkill requires excess >= Rule.OverkillAlcoholMargin (+0xec, CDO 10)
-  // and playerStatus.byte_0x120 == 0 (world state, not a graphic option).
+  // and playerStatus.byte_0x120 == 0 (world state: the player bust flag set by
+  // the drink apply when new >= max, not a graphic option). The final
+  // condition [rdx+0x120] != 0 -> false is disassembled at 0x144df273c-0x144df2747.
   const rec::Rule rule;
   JsonValue::Object fam_obj;
   fam_obj["alcohol"] = JsonValue::make_number(static_cast<double>(intoxication));
@@ -2147,9 +2153,10 @@ OverkillEvaluation evaluate_overkill(int intoxication, int alcohol_max,
   const JsonValue fam = JsonValue::make_object(std::move(fam_obj));
   out.excess = static_cast<int>(rec::get_excess_alcohol(&fam));
   out.reference_margin = static_cast<int>(std::max(1LL, rule.overkill_margin()));
+  out.player_busted = player_busted;
   out.widget_text_key = "SYS_05BTN_ING_070";
   JsonValue::Object status_obj;
-  status_obj["byte_0x120"] = JsonValue::make_number(0.0);
+  status_obj["byte_0x120"] = JsonValue::make_number(player_busted ? 1.0 : 0.0);
   const JsonValue status = JsonValue::make_object(std::move(status_obj));
   const bool reference = rec::is_fam_overkill(&fam, &status, &rule);
   if (hooks.overkill_predicate) {

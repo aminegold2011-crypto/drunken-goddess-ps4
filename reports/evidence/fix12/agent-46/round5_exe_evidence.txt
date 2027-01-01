@@ -1,0 +1,41 @@
+round5 original shipping exe evidence for IsFamOverkill player bust flag (agent-46, independent)
+exe: C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe
+sha256: 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082  size: 151,393,064 B  ImageBase 0x140000000
+tools: python 3.12.10 + capstone 5.0.7 + pefile 2024.8.26
+
+1) IsFamOverkill 0x144df26b0 (full disasm in round5_is_fam_overkill_disasm.txt)
+   [rcx+0xb8]  Fam actor  -> [Fam+0x340] status -> 0x144daa4d0 GetExcessAlcohol -> esi
+   [rdi+0x2d0] Rule       -> [Rule+0xec] margin, max(1, x) / default 10
+   [rdi+0xb0]  Player actor -> rcx; [rcx+0x340] -> rdx (player status, non-null gate at 0x144df2755)
+   0x144df273c  cmp byte ptr [rdx + 0x120], 0
+   0x144df2743  je  0x144df2749      ; byte==0 -> dl=0 (not busted)
+   0x144df2745  mov dl, 1            ; byte!=0 -> dl=1 (busted)
+   0x144df275f  cmp esi, eax / jl  0x144df2779   ; excess < margin -> false
+   0x144df2763  test dl, dl / jne 0x144df2779   ; busted -> false
+   0x144df2767  mov al, 1 / ret                 ; else true
+   => IsFamOverkill == true iff fam status present && player actor/status present &&
+      fam excess >= max(1, rule+0xec) && byte[playerStatus+0x120] == 0.
+
+2) CalcVictoryCoinReward 0x144ded2b0
+   0x144ded2ca..0x144ded2ee  reads live Fam status [[rcx+0xb8]+0x340] +0x124
+   0x144ded2f3..0x144ded30b  reads live Player status [[rcx+0xb0]+0x340] +0x124
+   0x144ded343  base = (rule+0x54 or default 2) * (fam_intox + player_intox)
+   0x144ded350  call 0x144df26b0 (IsFamOverkill) with rcx = this (live actors)
+   0x144ded355  test al, al / je 0x144ded3a1   ; false -> no overkill bonus
+   0x144ded359..0x144ded39a  overkill bonus = (rule+0xf0 or default 5) * GetExcessAlcohol(Fam)
+
+3) bust flag writers:
+   drink apply 0x144da9b50: 0x144daa3a2 mov byte ptr [rsi+0x120], 1
+     (status +0x124 new >= threshold; cleared/guarded path)
+   RestartMainGame 0x144df5ed0 clears [status+0x120] at 0x144df5f36
+   IsBusted 0x144cf8d45: movzx byte [rcx+0x120]
+   (see round5_bust_flag_writes.txt; full xrefs in work/fix12_v/evidence/bust_flag_xrefs.txt on agent-46 RDP)
+
+4) callers of IsFamOverkill 0x144df26b0 (round5_is_fam_overkill_callers.txt):
+   0x144d2398e, 0x144d9156e, 0x144ded350 (CalcVictoryCoinReward), 0x144df7f66
+
+conclusion: the original evaluates IsFamOverkill against the LIVE player status object, so when the
+player is busted in the same round (e.g. T27 BustBoth: player 17/14 busted, Fam 17/6 excess 11 >= 10)
+IsFamOverkill returns false and CalcVictoryCoinReward pays only the base reward (no +5*excess bonus,
+no ShowOverkillBonus path). Owner final af2ddd78 hardcoded status_obj["byte_0x120"]=0 in scoring.cpp
+and called evaluate_overkill before computing player_busted in Cheer; fixed on agent-46/help-fix12.

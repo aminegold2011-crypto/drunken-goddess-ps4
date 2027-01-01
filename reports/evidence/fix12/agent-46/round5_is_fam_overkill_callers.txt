@@ -1,0 +1,74 @@
+callers of IsFamOverkill: ['0x144d2398e', '0x144d9156e', '0x144ded350', '0x144df7f66']
+--- context around caller 0x144d2398e ---
+--- context around caller 0x144d9156e ---
+0000000144d9153e: mov      al, 2
+0000000144d91540: mov      qword ptr [rbx], rax
+0000000144d91543: mov      rax, rbx
+0000000144d91546: add      rsp, 0x20
+0000000144d9154a: pop      rbx
+0000000144d9154b: ret      
+0000000144d9154c: int3     
+0000000144d9154d: int3     
+0000000144d9154e: int3     
+0000000144d9154f: int3     
+0000000144d91550: sub      rsp, 0x28
+0000000144d91554: call     0x144d56780
+0000000144d91559: test     rax, rax
+0000000144d9155c: je       0x144d9157e
+0000000144d9155e: mov      rcx, rax
+0000000144d91561: call     0x144d56ca0
+0000000144d91566: test     rax, rax
+0000000144d91569: je       0x144d9157e
+0000000144d9156b: mov      rcx, rax
+0000000144d9156e: call     0x144df26b0 <== CALL IsFamOverkill
+0000000144d91573: test     al, al
+0000000144d91575: je       0x144d9157e
+0000000144d91577: mov      al, 1
+0000000144d91579: add      rsp, 0x28
+0000000144d9157d: ret      
+0000000144d9157e: xor      al, al
+0000000144d91580: add      rsp, 0x28
+0000000144d91584: ret      
+0000000144d91585: int3     
+0000000144d91586: int3     
+0000000144d91587: int3     
+0000000144d91588: int3     
+0000000144d91589: int3     
+0000000144d9158a: int3     
+0000000144d9158b: int3     
+0000000144d9158c: int3     
+0000000144d9158d: int3     
+0000000144d9158e: int3     
+0000000144d9158f: int3     
+0000000144d91590: push     rbx
+0000000144d91592: sub      rsp, 0x20
+0000000144d91596: mov      rbx, rcx
+0000000144d91599: call     0x1414f2300
+--- context around caller 0x144ded350 ---
+0000000144ded320: sal      byte ptr [rdx + rdx + 0x48], 0x8b
+0000000144ded325: enter    0x55e8, -0x2b
+0000000144ded329: add      dword ptr [rax], eax
+0000000144ded32b: test     rax, rax
+0000000144ded32e: je       0x144ded335
+0000000144ded330: mov      eax, dword ptr [rax + 0x54]
+0000000144ded333: jmp      0x144ded33a
+0000000144ded335: mov      eax, 2
+0000000144ded33a: test     eax, eax
+0000000144ded33c: cmovs    eax, r14d
+0000000144ded340: movsxd   rbp, eax
+0000000144ded343: lea      eax, [rdi + rsi]
+0000000144ded346: movsxd   rcx, eax
+0000000144ded349: imul     rbp, rcx
+0000000144ded34d: mov      rcx, rbx
+0000000144ded350: call     0x144df26b0 <== CALL IsFamOverkill
+0000000144ded355: test     al, al
+0000000144ded357: je       0x144ded3a1
+0000000144ded359: mov      rcx, qword ptr [rbx + 0xb8]
+0000000144ded360: mov      rcx, qword ptr [rcx + 0x340]
+0000000144ded367: call     0x144daa4d0
+0000000144ded36c: mov      rcx, qword ptr [rbx + 0x2d0]
+0000000144ded373: test     rcx, rcx
+0000000144ded376: je       0x144ded386
+0000000144ded378: mov      ecx, dword ptr [rcx + 0xf0]
+0000000144ded37e: test     ecx, ecx
+--- context around caller 0x144df7f66 ---

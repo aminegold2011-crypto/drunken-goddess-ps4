@@ -516,6 +516,19 @@ DG_TEST(r15_cheer_bust_routing_bartender_and_both) {
         DG_CHECK(trace_has(ctx, "transition", "Cheer",
                            "to=BustBoth T22 (K2Node_Select Busted)"));
         DG_CHECK(trace_has(ctx, "enter", "BustBoth"));
+        // a46 F5: original IsFamOverkill 0x144df26b0 rejects overkill when the
+        // player status bust flag byte[+0x120] is set (0x144df273c-0x144df2747,
+        // set by the drink apply 0x144daa3a2). Here both actors busted
+        // (player 17/14, Fam 17/6 => excess 11 >= margin 10), so overkill must
+        // be false and the CS_Battle_Draw CalcVictoryCoinReward awards only
+        // 2*(17+17)=68, not 2*34+5*11=123.
+        DG_CHECK_EQ(ctx.overkill_excess, 0);
+        DG_CHECK_EQ(ctx.battle_alcohol_score, 34);
+        DG_CHECK(trace_has(ctx, "overkill", "Cheer",
+                           "player=17/14 fam=17/6 excess=11 margin=10 overkill=false "
+                           "alcohol_score=34"));
+        DG_CHECK(trace_has(ctx, "victory_coin", "BustBoth",
+                           "base=68 coins=68 resolved=true"));
         DG_CHECK(trace_has(ctx, "script", "BustBoth", "CS_Battle_Draw async"));
         DG_CHECK(trace_has(ctx, "script_command", "BustBoth",
                            "AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin"));

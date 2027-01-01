@@ -1,0 +1,37 @@
+round5 helper fix verification (agent-46/help-fix12 @ 44f513da + working-tree fix, based on origin/agent-20/fix12 af2ddd78)
+fixed source tree: C:\dgps4-a46\repo (diff: 10 src files + 3 test files + 2 extra test files touched; see report/commit)
+build dir: C:\dgps4-a46\work\fix12_v\build_fix (Release Ninja, -DDG_BUILD_TESTS=ON, C:/mingw64/bin/g++.exe 15.2.0, CMake 3.31.6)
+full build: cmake --build work\fix12_v\build_fix -j 4 -> FULLBUILD_EXIT=0 (384 edges); incremental after late test/UI edits -> INCR_EXIT=0 (14 edges)
+ctest --test-dir work\fix12_v\build_fix --output-on-failure -j 6 -> CTEST_FIXED_EXIT=0, 100% tests passed out of 205 (28.37 s)
+
+target suites on fixed build:
+  dg_scoring_tests.exe                 18/18 tests passed, 0 failed checks (includes new busted-player coin/overkill checks)
+  dg_gameplay_session_tests.exe        69/69 tests passed, 0 failed checks (includes new BustBoth overkill=false / victory_coin base=68 coins=68 checks)
+  dg_scoring_ui_tests.exe              11/11 tests passed, 0 failed checks (includes bind_overkill busted check)
+  dg_event_runtime_tests.exe           98 test(s) run, 0 failed (includes apply_fam_overkill/apply_battle_overkill busted + condition checks)
+  dg_p16_agent47_scoring_facade_tests  8/8 tests passed, 0 failed checks
+  dg_fix12_agent51_overkill_bridge_tests  PASS
+
+pins / parity on fixed tree (unchanged from owner af2ddd78):
+  fix12_pin_consistency_audit.py --repo-root . --build-dir ...build_fix -> EXIT 0, verdict=PASS, pins: 40 checked, 0 stale/missing
+    r15 full_round(20261229): entries=598 ticks=153 hash=84d8b725fc947348 bytes=37580 sha256=4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2
+    r15 full_round(12345):    entries=598 ticks=153 hash=e8295db5d337a882 bytes=37580 sha256=d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b
+    p20 playthrough: records=770 body=768 bytes=106429 sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 final_tick=2795 deterministic=True
+  fresh dg_gameplay_session_trace.exe full_round (fixed build): seed20261229 hash=84d8b725fc947348 598/153; seed12345 hash=e8295db5d337a882 598/153
+  fresh dg_playthrough.exe (fixed build): exit 0, trace 106,429 B sha256 a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77
+  par03_boundary_audit.py --harness ...build_fix\bin\dg_p16_agent5_scoring_conformance.exe -> EXIT 0, 171/171 boundary, 7/7 defect probes, BOUNDARY_PASS
+  par03_independent_exe_audit.py --exe <orig 9c657b78...> --candidate-root <fixed repo> -> EXIT 0, checks=216 passed=216 failed=0 verdict=PASS
+
+negative control (owner lib vs fixed lib):
+  work\fix12_v\negctl\negctl_owner.txt: owner af2ddd78 evaluate_overkill(24,14): excess=10 margin=10 overkill=1 resolved=1
+  work\fix12_v\negctl\negctl_fixed.txt: fixed live(false): overkill=1 player_busted=0 | busted(true): overkill=0 player_busted=1
+
+why pins do not move: neither pinned flow has a busted player with Fam excess >= margin.
+  r15 overkill rows: 82 (player 1/14), 169 (2/14), 255 (3/14), 350 (fam 118/6 excess 112 overkill=true, player 2/14 not busted), 456/558 (player 118/14 busted, fam 2/6 excess 0).
+  p20 trace: same 6 overkill rows (seq 82,169,255,350,456,558); no BustBoth state in pinned trace.
+  new session assertion covers T27 BustBoth where both actors bust (player 17/14, fam 17/6 excess 11): fixed -> overkill=false, ctx.overkill_excess=0, battle_alcohol_score=34, victory_coin base=68 coins=68; owner -> overkill=true, excess=11, base=123.
+
+added propagation tests:
+  tests/event_runtime/test_event_conditions.cpp  apply_fam_overkill(state,60,50,{},true) false, fam_overkill false, condition false; false->true
+  tests/event_runtime/test_event_router.cpp      apply_battle_overkill(60,50,{},true) false, state cleared; false -> true
+  tests/scoring_ui/test_scoring_ui.cpp           bind_overkill(binder,120,100,{},true) overkill false, player_busted true, excess 20

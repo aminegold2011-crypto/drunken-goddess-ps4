@@ -1,0 +1,18 @@
+round5 fix12b post-delivery correction (2d999c83) is NOT in owner final tree af2ddd78 (finding a46-R5-3)
+origin/agent-13/fix12b head = 2d999c83975e515d1347e8ab9c3c07e83e239575
+  2d999c83 --stat vs 1ea063f7: docs/parity_playthrough.md (2), reports/tasks/fix12b.md (217), tools/gameplay/check_duplicate_dg_tests.py (94) -- no C++/test/runtime changes
+git -C repo merge-base --is-ancestor 40c8da8b af2ddd78  -> exit 0 (old fix12b slice head 40c8da8b is merged)
+git -C repo merge-base --is-ancestor 2d999c83 af2ddd78  -> exit 1 (post-delivery correction is absent)
+
+absent on af2ddd78:
+  - tools/gameplay/check_duplicate_dg_tests.py (a42 guard; git cat-file -e -> path does not exist)
+  - corrected reports/tasks/fix12b.md: final tree has 22,693 B sha256 96d06f1ae4ffc425... (old 40c8da8b text) vs 2d999c83 34,338 B sha256 ab4c79a3749e86c1...
+    old text still says: "Upstream wiring gap (a58/a21/a44): growth_is_level_up_only ... has no production writer ... IsLevelUpOnly=true path coverage is test-only until a42/a20 wire the writer."
+    corrected text says: "NOT a wiring gap - do NOT wire ShowLevelUp into ctx.growth_is_level_up_only (a45 + a42 exe evidence) ... GameOver @508 creates its own fresh WB_GameOver_C whose +0x328 is false ... CS_Battle_GameOver contains no ShowLevelUp/ShowGrowthScreen"
+    final reports/tasks/fix12.md handoff repeats the stale guidance: "wire ShowGrowthScreen / growth_is_level_up_only".
+  - corrected fix12b report also documents: 40c8da8b duplicate DG_TEST regression (owner deduped in 8f8587f4, so final tree code is fine), a44 static-list limitation of fix12_f5_evidence_audit.py, pre-existing ShowLevelUp/ShowGrowthScreen residuals, generated game_over_choice.is_level_up_only text inversion.
+
+verified on final tree to bound the impact:
+  - DG_TEST duplicate scan of tests/**/*.cpp: 459 test names, 0 duplicates (owner dedup commit 8f8587f4 did remove the duplicate)
+  - fix12_f5_evidence_audit.py rerun PASS (supplementary static audit only)
+  - no source/test/trace delta is missing; this is a report/guidance + guard-tool gap only.

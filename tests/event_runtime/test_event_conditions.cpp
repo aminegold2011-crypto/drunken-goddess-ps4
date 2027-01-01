@@ -575,6 +575,15 @@ TEST_CASE("event_conditions.level_and_fam_bridges") {
   CHECK(!er::apply_fam_overkill(state, 60, 50, hooks));
   CHECK(er::apply_fam_overkill(state, 101, 50, hooks));
   CHECK(eval(state, "BCS_ChobiCondition_FamOverkill"));
+  // a46 F5: IsFamOverkill 0x144df26b0 returns false when the live player
+  // status bust flag byte[+0x120] is set; BCS_ChobiCondition_FamOverkill must
+  // follow the same gate (excess 10 >= margin 10 here).
+  CHECK(!er::apply_fam_overkill(state, 60, 50, gscoring::ScoringHooks{}, true));
+  CHECK(!state.battle.fam_overkill);
+  CHECK(!eval(state, "BCS_ChobiCondition_FamOverkill"));
+  CHECK(er::apply_fam_overkill(state, 60, 50, gscoring::ScoringHooks{}, false));
+  CHECK(state.battle.fam_overkill);
+  CHECK(eval(state, "BCS_ChobiCondition_FamOverkill"));
 
   er::apply_fam_alcohol_percent(state, 30, 60, 50);
   CHECK_EQ(state.battle.fam_alcohol_percent, 50);

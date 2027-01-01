@@ -437,6 +437,13 @@ TEST_CASE("event_router.runtime_gameplay_apply_battle_overkill") {
   CHECK(!state.battle.fam_overkill);
   CHECK(!eval(state, "BCS_ChobiCondition_FamOverkill"));
 
+  // a46 F5: a busted player (live status byte[+0x120] != 0) makes
+  // IsFamOverkill 0x144df26b0 false even at excess 10 >= margin 10, and the
+  // runtime state condition must be cleared.
+  CHECK(!gameplay.apply_battle_overkill(60, 50, {}, true));
+  CHECK(!state.battle.fam_overkill);
+  CHECK(!eval(state, "BCS_ChobiCondition_FamOverkill"));
+
   // ScoringHooks.overkill_predicate overrides the recovered predicate.
   dg::gameplay::scoring::ScoringHooks suppress;
   suppress.overkill_predicate = [](int, int, bool) { return false; };

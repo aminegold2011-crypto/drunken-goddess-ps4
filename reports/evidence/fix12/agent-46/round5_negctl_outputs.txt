@@ -1,0 +1,13 @@
+round5 negative control: owner af2ddd78 vs agent-46 fixed scoring (evaluate_overkill)
+compiled C:\mingw64\bin\g++.exe 15.2.0 -std=c++20 -O1, linked each tree's libdg_scoring.a + libdg_gameplay_data.a
+
+owner tree (work\fix12_v\owner @ af2ddd78, old 3-arg API has no player_busted input):
+  $ .\negctl_owner.exe
+  owner af2ddd78 evaluate_overkill(24,14): excess=10 margin=10 overkill=1 resolved=1
+
+fixed tree (C:\dgps4-a46\repo working tree, new bool player_busted arg):
+  $ .\negctl_fixed.exe
+  fixed live(false): overkill=1 player_busted=0 | busted(true): overkill=0 player_busted=1
+
+=> with excess=10 >= margin 10 a busted player (byte+0x120 != 0) is reported overkill=true on owner
+   final tree and overkill=false with the fix, matching IsFamOverkill 0x144df26b0.

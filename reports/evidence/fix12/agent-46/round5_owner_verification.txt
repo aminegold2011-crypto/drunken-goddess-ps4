@@ -1,0 +1,64 @@
+round5 owner final-tree verification (agent-46, branch agent-46/help-fix12)
+subject: origin/agent-20/fix12 @ af2ddd78 (source tree 5cb71c28)
+worktree: C:\dgps4-a46\work\fix12_v\owner (detached, clean)
+build:    C:\dgps4-a46\work\fix12_v\build (fresh Release Ninja, MinGW g++ 15.2.0, CMake 3.31.6)
+original exe: C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe
+  sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082, 151,393,064 B
+
+ctest --test-dir work\fix12_v\build --output-on-failure -j 6
+  100% tests passed out of 205  (0 failed; Total Test time real = 30.28 s)
+  log sha256 = 83d3dd1b76b5d80a7ee371a97cd348800499eb227c2e3dcdc4066e5f65987248
+
+dg_gameplay_session_tests.exe
+  Summary: 69/69 tests passed, 0 failed checks (exit 0)
+
+fix12_pin_consistency_audit.py --repo-root . --build-dir C:\dgps4-a46\work\fix12_v\build
+  verdict=PASS; pins: 40 checked, 0 stale/missing, 3 artifacts OK, 10 advisory legacy literals
+  r15 full_round(20261229): entries=598 ticks=153 hash=84d8b725fc947348 bytes=37580 sha256=4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2
+  r15 full_round(12345):    entries=598 ticks=153 hash=e8295db5d337a882 bytes=37580 sha256=d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b
+  p20 playthrough: records=770 body=768 bytes=106429 sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 final_tick=2795 deterministic=True
+
+fresh dg_gameplay_session_trace.exe full_round captures (PowerShell '*>' added CRLF; LF-normalized bytes identical to committed trace)
+  seed 20261229: 598 entries / 153 ticks / hash 84d8b725fc947348 / committed file sha256 4417b1ab...
+  seed 12345:    598 entries / 153 ticks / hash e8295db5d337a882 / committed file sha256 d59f5e2c...
+  normalized fresh capture == committed analysis/gameplay/r15_full_round_trace.txt: True
+
+fresh dg_playthrough.exe x2 (separate out/save dirs)
+  both exit 0; trace 106,429 B sha256 a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77; summary records=770 body_records=768 final_tick=2795 final_screen=load
+  counters script_executions=56 script_commands_executed=974 script_faults=0 audio_cue_records=13 session_entries=598 session_ticks=153 save_profile_bytes=4623
+  p20_trace_tool.py validate: PASS sha256=a079ce1b... bytes=106429 records=770
+  p20_trace_tool.py check-golden: PASS golden=analysis/parity/p20_full_playthrough.trace.jsonl
+  p20_trace_tool.py determinism (run1, run2, committed): PASS identical=true
+  run_parity.py validate: VALID 770 records, screens=boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video
+  p20_agent31_acceptance.py run --runs 2: PASS runs_completed/determinism/acceptance_all_runs, identical traces a079ce1b...
+  p20_agent9_host_integration_check.py: PASS checks=10 failed=[] skipped=[] gaps=[] trace_sha256=a079ce1b... records=770
+  p20_agent47_scoring_flow_audit.py: RESULT: PASS (see audits/)
+  p20_agent35_acceptance_audit.py: verdict PASS
+  p20_build_av_cue_table.py --check: OK sha256=5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 25213 B
+
+run_reference_flow.py --build-dir C:\dgps4-a46\work\fix12_v\build --runs 2
+  records=818 bytes=146463 sha256=e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219 runs=2 deterministic=true checks=63 passed
+
+par03_boundary_audit.py --vectors analysis\parity\par03_boundary_vectors.json --harness build\bin\dg_p16_agent5_scoring_conformance.exe
+  vectors=171 checks=178 boundary=171/171 pass (0 fail) defect_probes_fixed=7/7 open=0 verdict=BOUNDARY_PASS
+
+par03_independent_exe_audit.py --exe <original exe sha256 9c657b78...> --candidate-root . --data-dir analysis\gameplay\extracted\data
+  checks=216 passed=216 failed=0 verdict=PASS
+  candidate_metadata 17/17, cooked_data 93/93, defect_anchor 4/4, exe_identity 5/5, fresh_data_hash 24/24, instruction_anchor 32/32, rodata 31/31, source_of_truth 10/10
+
+python -m unittest discover -s tests\parity -p "test_*.py"
+  Ran 407 tests in 174.807s -- OK (skipped=4)
+
+static/evidence audits (tools\parity, owner tree must remain clean):
+  fix12_agent6_coin_flow_order_audit.py            EXIT 0  PASS 93/93 decoded_sha256=4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c
+  fix12a_agent19_result_command_audit.py           EXIT 0  PASS 1 result-script run, 7 checks, 0 mismatches (trace hash 84d8b725fc947348)
+  fix12a_agent56_restart_audit.py                  EXIT 0  Summary 26/26 checks passed, 0 failed
+  fix12_agent57_overkill_branch_audit.py           EXIT 0  PASS
+  fix12_agent57_overkill_exe_audit.py              EXIT 0  PASS (exe 9c657b78)
+  fix12a_agent52_polarity_bridge_audit.py          EXIT 0  checked=42 passed=42 failed=0 PASS
+  fix12_agent53_f2_markfamwon_polarity_audit.py    EXIT 0  checked=36 passed=36 failed=0 skipped=0 PASS
+  fix12d_agent49_ending_fade_dedup_exe.py          EXIT 0  RESULT: PASS
+  fix12_f5_evidence_audit.py                       EXIT 0  VERDICT PASS
+  fix12_agent9_save_load_f2_f7_audit.py --build-dir ... (full exe mode) EXIT 0 pass=1 checks=26/26 skipped=0 errors=0
+  fix12_agent22_retry_open_level_options.py --exe <orig>  EXIT 0 VERDICT PASS (call_checks 10/10 lea 2/2 u16 vectors 10/10 truth table 17/4/11)
+  fix12a_agent28_abort_callback_audit.py           EXIT 1  44/45 FAIL gameover_callbacks_shared_completion (STALE tool; see round5_owner_a28_stale.txt)
