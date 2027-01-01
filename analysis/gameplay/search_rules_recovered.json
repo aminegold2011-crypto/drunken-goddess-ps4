@@ -397,7 +397,7 @@
       ],
       "rules": [
         "SoulEnduresRecall: HasKeyItem(KEY_GODDESS_FRAGMENT) on current owned key list (+0xc8/+0xd0).",
-        "HasEscapeSpecialSoul: scans entries (list +0x238/+0x240, stride 0x28, class descriptor 0x144d063e0); entry+0x34 must be nonzero; soul_ids list must be non-empty; every listed ID must satisfy IsSoulAcquired 0x144e2ea20. First complete entry returns true.",
+        "HasEscapeSpecialSoul (0x144d91a70): count +0x240 == 0 returns false; loop 1 scans every entry (list +0x238, stride 0x28) and requires resolution (0x1414ae5b0, retry 0x1414d5a90), class descriptor 0x144d063e0 and nonzero qword[obj+0x34]; loop 2 requires every entry's obj+0x34 key to satisfy IsSoulAcquired 0x144e2ea20 (map +0x78; missing/negative/zero -> false, true iff count > 0). All entries AND; true only when every key is acquired.",
         "Cooked DA_MainGameRule fields: SelfDestructUseCount = 3, SelfDestructTrick = DA_SkillItemV2_0003, EscapeSpecialSouls = [DA_Soul_Unique_Ice01, Ice02, Ice03], CheckSkillItem = DA_SkillItemV2_0001.",
         "Strings SelfDestructTrick and EscapeSpecialSouls exist in the exe (1 ASCII occurrence each), used for property/script lookup."
       ],

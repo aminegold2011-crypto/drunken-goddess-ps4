@@ -964,13 +964,37 @@ def soul_endures_recall(current_keys: list[str]) -> bool:
 
 
 def has_escape_special_soul(souls: list[dict], acquired: dict) -> bool:
-    """0x144d91a70: obj+0x34 nonzero, non-empty ids, all acquired via 0x144e2ea20."""
+    """0x144d91a70: all-entry AND model matching the exe loops.
+
+    Loop 1 (0x144d91b60-0x144d91bd3): count = dword[subsystem+0x240]; empty
+    returns false; every entry (list +0x238, stride 0x28) must resolve
+    (0x1414ae5b0, retry 0x1414d5a90) with class_ok (descriptor 0x144d063e0)
+    and carry one nonzero qword key at obj+0x34 (`soul_key_34`).
+    Loop 2 (0x144d91bf0-0x144d91c3e): every entry's key must pass
+    IsSoulAcquired 0x144e2ea20 (map at subsystem+0x78; missing or <= 0 is
+    false). Returns true only when every entry passes. Input entries carry
+    {"resolved", "class_ok", "soul_key_34"}; acquired keys may be int or str.
+    """
+    if not souls:
+        return False
+    keys: list[int] = []
     for s in souls:
-        if s.get("class_ok", True) and int(s.get("field_34", 0)) != 0:
-            ids = list(s.get("soul_ids", []))
-            if ids and all(int(acquired.get(i, 0)) >= 1 for i in ids):
-                return True
-    return False
+        if not bool(s.get("resolved", False)) or not bool(s.get("class_ok", False)):
+            return False
+        key = int(s.get("soul_key_34", 0))
+        if key == 0:
+            return False
+        keys.append(key)
+    counts: dict[int, int] = {}
+    for raw_key, raw_count in acquired.items():
+        try:
+            counts[int(raw_key)] = int(raw_count)
+        except (TypeError, ValueError):
+            continue
+    for key in keys:
+        if counts.get(key, 0) <= 0:
+            return False
+    return True
 
 
 # ---------------------------------------------------------------------------
@@ -2131,10 +2155,18 @@ def build_vectors() -> list[dict]:
     # U11
     vs.append(_v("U11_endures_recall_true", "U11", "soul_endures_recall", {"current_keys": ["KEY_SILVER", "KEY_GODDESS_FRAGMENT"]}, True))
     vs.append(_v("U11_endures_recall_false", "U11", "soul_endures_recall", {"current_keys": ["KEY_SILVER", "KEY_GOLD"]}, False))
-    esc = [{"field_34": 0, "soul_ids": ["ICE1"]}, {"field_34": 1, "soul_ids": ["ICE1", "ICE2", "ICE3"]}]
-    vs.append(_v("U11_escape_all_acquired", "U11", "has_escape_special_soul", {"souls": esc, "acquired": {"ICE1": 1, "ICE2": 2, "ICE3": 1}}, True))
-    vs.append(_v("U11_escape_partial", "U11", "has_escape_special_soul", {"souls": esc, "acquired": {"ICE1": 1, "ICE2": 2}}, False))
-    vs.append(_v("U11_escape_zero_field", "U11", "has_escape_special_soul", {"souls": [{"field_34": 0, "soul_ids": ["ICE1"]}], "acquired": {"ICE1": 1}}, False))
+    esc = [
+        {"resolved": True, "class_ok": True, "soul_key_34": 101},
+        {"resolved": True, "class_ok": True, "soul_key_34": 202},
+        {"resolved": True, "class_ok": True, "soul_key_34": 303},
+    ]
+    vs.append(_v("U11_escape_all_acquired", "U11", "has_escape_special_soul", {"souls": esc, "acquired": {"101": 1, "202": 2, "303": 1}}, True))
+    vs.append(_v("U11_escape_partial", "U11", "has_escape_special_soul", {"souls": esc, "acquired": {"101": 1, "202": 2}}, False))
+    esc_bad = [
+        {"resolved": True, "class_ok": True, "soul_key_34": 101},
+        {"resolved": False, "class_ok": True, "soul_key_34": 202},
+    ]
+    vs.append(_v("U11_escape_unresolved_entry", "U11", "has_escape_special_soul", {"souls": esc_bad, "acquired": {"101": 1, "202": 1}}, False))
 
     # U12 BP reward state machine
     for name, effects, spend, fired in [

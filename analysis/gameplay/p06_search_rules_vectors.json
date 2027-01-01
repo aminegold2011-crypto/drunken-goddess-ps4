@@ -4784,24 +4784,25 @@
    "id": "U11_escape_all_acquired",
    "input": {
     "acquired": {
-     "ICE1": 1,
-     "ICE2": 2,
-     "ICE3": 1
+     "101": 1,
+     "202": 2,
+     "303": 1
     },
     "souls": [
      {
-      "field_34": 0,
-      "soul_ids": [
-       "ICE1"
-      ]
+      "class_ok": true,
+      "resolved": true,
+      "soul_key_34": 101
      },
      {
-      "field_34": 1,
-      "soul_ids": [
-       "ICE1",
-       "ICE2",
-       "ICE3"
-      ]
+      "class_ok": true,
+      "resolved": true,
+      "soul_key_34": 202
+     },
+     {
+      "class_ok": true,
+      "resolved": true,
+      "soul_key_34": 303
      }
     ]
    },
@@ -4813,23 +4814,24 @@
    "id": "U11_escape_partial",
    "input": {
     "acquired": {
-     "ICE1": 1,
-     "ICE2": 2
+     "101": 1,
+     "202": 2
     },
     "souls": [
      {
-      "field_34": 0,
-      "soul_ids": [
-       "ICE1"
-      ]
+      "class_ok": true,
+      "resolved": true,
+      "soul_key_34": 101
      },
      {
-      "field_34": 1,
-      "soul_ids": [
-       "ICE1",
-       "ICE2",
-       "ICE3"
-      ]
+      "class_ok": true,
+      "resolved": true,
+      "soul_key_34": 202
+     },
+     {
+      "class_ok": true,
+      "resolved": true,
+      "soul_key_34": 303
      }
     ]
    },
@@ -4838,17 +4840,22 @@
   },
   {
    "expected": false,
-   "id": "U11_escape_zero_field",
+   "id": "U11_escape_unresolved_entry",
    "input": {
     "acquired": {
-     "ICE1": 1
+     "101": 1,
+     "202": 1
     },
     "souls": [
      {
-      "field_34": 0,
-      "soul_ids": [
-       "ICE1"
-      ]
+      "class_ok": true,
+      "resolved": true,
+      "soul_key_34": 101
+     },
+     {
+      "class_ok": true,
+      "resolved": false,
+      "soul_key_34": 202
      }
     ]
    },

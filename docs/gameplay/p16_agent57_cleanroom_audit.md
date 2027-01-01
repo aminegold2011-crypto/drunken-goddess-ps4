@@ -11,8 +11,8 @@ and maps each finding to the recovered dossier (p06 search U01-U21, p07 scoring
 H1-H10/U01-U20, p08 Fam runtime/rule-0010/manifest-gaps/open-blockers).
 
 Baseline inventory: `analysis/gameplay/p16_agent57_cleanroom_inventory.json`
-(sha256 `6a6470f966b86a2089ba6dbedd8bacc25a3bf70512fb9af363b25dd4b514a871`,
-271,119 B: merged p95/p87 refresh + agent-52 U07/C01 closure),
+(sha256 `56c88bf5a551191705706587cdda0c67613708b1db89b246e5689add312a29d0`,
+271,119 B: merged p95/p87 refresh + agent-52 U07/C01 closure + fix06 U11 pin),
 generated deterministically by `tools/gameplay/p16_agent57_cleanroom_audit.py`
 at baseline commit `0b1f53703fc81e9db1e57f6b3ee78656155089d7`
 (`origin/agent-60/p16`, 2026-12-30T11:02:01Z).
@@ -57,10 +57,10 @@ committed source files and the three committed recovered JSON dossiers.
   `0b1f53703fc81e9db1e57f6b3ee78656155089d7` (working tree clean before this audit).
 - Recovered dossiers pinned by sha256 in the inventory:
   - `analysis/gameplay/search_rules_recovered.json`
-    `bec992e9f0562d982589718c8dff505b9f2a4962aaf2fef1db0b295608d89360` (82,740 B)
+    `5c2b4562abe4379dacd3f7d53cbc3d83d63e8d0d3dbd1cadc27735171afe20b7` (82,924 B)
     (refreshed after agent-52 C03 ctor `0x14448f6f0` closure + U10/U06
-    updates and then U07/C01 input-modifier recovery: `SRCH-UNRES-U07` now
-    resolves as `recovered_with_caveats` / `update_stale_fact`; 14 oracle pins)
+    updates and then U07/C01 input-modifier recovery; fix06-agent-52 aligned
+    U11 `HasEscapeSpecialSoul` to the exe all-entries AND loop: 14 oracle pins)
   - `analysis/gameplay/scoring_recovered.json`
     `4dd09a445f1672f57a3f031dd1e77973bb3fcfad483d22ec765eb89af6aa8341` (80,687 B)
     (refreshed after agent-45 resolved p07 U18 `MakeSignedNumberText` comma
@@ -420,6 +420,13 @@ Commands run at baseline `0b1f537`:
   next-probe, `GAP-SEARCH-RULES` and the pinned `search_rules_recovered.json`
   source hash/bytes were updated to the new dossier; the dynamic resolution
   prefix bug (`p0:` instead of `p06`/`p07`) was fixed in the tool.
+- fix06-agent-52 refresh (U11 oracle/vector alignment): only the pinned
+  `search_rules_recovered.json` source hash/bytes in
+  `analysis/gameplay/p16_agent57_cleanroom_inventory.json` were updated to
+  `5c2b4562...` (82,924 B after the U11 AND-loop rule text), yielding
+  inventory sha256
+  `56c88bf5a551191705706587cdda0c67613708b1db89b246e5689add312a29d0`
+  (271,119 B; findings/anchors unchanged).
 - `--check` at the baseline target snapshot with current dossiers ->
   `OK: analysis/gameplay/p16_agent57_cleanroom_inventory.json matches current scan (findings=231, unclassified=0)`.
   In the merged tree, `--diff` reports drifted target files from other helper

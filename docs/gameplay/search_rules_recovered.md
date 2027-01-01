@@ -47,8 +47,8 @@ python -m pytest tests/gameplay/test_p06_search_rules.py tests/rev/test_p16_agen
 Observed verification (owner baseline + agent-52 closure):
 
 - `p06_search_rules_oracle.py --check`: `evidence: PASS pins=14 facts_groups=14`,
-  `vectors: 311 total`, `CHECK OK` (`118,354` bytes, SHA-256
-  `c88d61b3b294c4959b9135150f4f3df66415d7613ac53076b7901821f10c6d61`).
+  `vectors: 311 total`, `CHECK OK` (`118,624` bytes, SHA-256
+  `bdecaa6420c4246b3f6e1e15183ec2ef7aa2405e1d28ef74513294cbae7c1a88`).
 - `p06_search_rules_probe.py --check --expect-json ...`: generated JSON matches
   `analysis/rev/p06_search_rules_probe.json` (`37,727` bytes), `checks 128/128
   passed; failed=0`.
@@ -822,10 +822,13 @@ Addresses:
   `KEY_GODDESS_FRAGMENT` (`0x147939960`), calls `HasKeyItem 0x144e2e7e0`
   (current keys `soul+0xc8/+0xd0`; ever variant `0x144e2e7a0` uses
   `+0xd8/+0xe0`).
-- `0x144d91a70` — `HasEscapeSpecialSoul`: scans subsystem list
-  `+0x238/+0x240` stride `0x28`, class `0x144d063e0`; entry `+0x34` must be
-  nonzero; `soul_ids` list must be non-empty; every ID must satisfy
-  `IsSoulAcquired 0x144e2ea20`.
+- `0x144d91a70` — `HasEscapeSpecialSoul`: count at `+0x240` == 0 returns
+  false; loop 1 scans every entry (list `+0x238`/+0x240, stride `0x28`) and
+  requires resolution (`0x1414ae5b0`, retry `0x1414d5a90`), class descriptor
+  `0x144d063e0` and nonzero `qword[obj+0x34]`; loop 2 requires every entry's
+  `obj+0x34` key to satisfy `IsSoulAcquired 0x144e2ea20` (map at `+0x78`;
+  missing/negative/zero -> false, true iff count > 0). All entries AND; true
+  only when every key is acquired.
 - Strings `SelfDestructTrick` and `EscapeSpecialSouls` exist once each in the
   exe ASCII token scan.
 
@@ -1347,8 +1350,8 @@ It records the `param3 = bIsWon` caller chain and the C09 FixedSeed
 `srand(0)`/global-0 proof.
 
 Deterministic oracle: `analysis/gameplay/p06_search_rules_vectors.json`
-(118,354 bytes, SHA-256
-`c88d61b3b294c4959b9135150f4f3df66415d7613ac53076b7901821f10c6d61`, 311
+(118,624 bytes, SHA-256
+`bdecaa6420c4246b3f6e1e15183ec2ef7aa2405e1d28ef74513294cbae7c1a88`, 311
 vectors, including 30 U07 input-modifier vectors). `--check` regenerates and
 compares byte-for-byte.
 

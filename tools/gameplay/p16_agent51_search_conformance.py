@@ -55,7 +55,7 @@ EXTRA_VECTORS_REL = Path("analysis/gameplay/p16_agent51_extra_vectors.json")
 
 P06_SCHEMA = "dgps4.gameplay.p06_search_rules_vectors/1"
 P06_VECTOR_COUNT = 311
-P06_DISK_SHA256 = "c88d61b3b294c4959b9135150f4f3df66415d7613ac53076b7901821f10c6d61"
+P06_DISK_SHA256 = "bdecaa6420c4246b3f6e1e15183ec2ef7aa2405e1d28ef74513294cbae7c1a88"
 P06_UNITS = {
     "U01": 7, "U02": 32, "U03": 2, "U04": 21, "U05": 5, "U06": 4,
     "U07": 30, "U08": 24, "U09": 21, "U10": 26, "U11": 5, "U12": 5,

@@ -46,7 +46,7 @@ EXPECTED_BY_U = {
     "U19": 6, "U20": 9, "U21": 13,
 }
 ALL_U = [f"U{i:02d}" for i in range(1, 22)]
-VECTORS_SHA256 = "c88d61b3b294c4959b9135150f4f3df66415d7613ac53076b7901821f10c6d61"
+VECTORS_SHA256 = "bdecaa6420c4246b3f6e1e15183ec2ef7aa2405e1d28ef74513294cbae7c1a88"
 
 
 def load_oracle():
@@ -532,11 +532,29 @@ class TestRuleSemantics(unittest.TestCase):
         o = self.o
         self.assertTrue(o.soul_endures_recall(["KEY_SILVER", "KEY_GODDESS_FRAGMENT"]))
         self.assertFalse(o.soul_endures_recall(["KEY_SILVER", "KEY_GOLD"]))
-        esc = [{"field_34": 0, "soul_ids": ["ICE1"]}, {"field_34": 1, "soul_ids": ["ICE1", "ICE2", "ICE3"]}]
-        self.assertTrue(o.has_escape_special_soul(esc, {"ICE1": 1, "ICE2": 2, "ICE3": 1}))
-        self.assertFalse(o.has_escape_special_soul(esc, {"ICE1": 1, "ICE2": 2}))
-        self.assertFalse(o.has_escape_special_soul([{"field_34": 0, "soul_ids": ["ICE1"]}], {"ICE1": 1}))
-        self.assertFalse(o.has_escape_special_soul([{"field_34": 1, "soul_ids": []}], {}))
+        # 0x144d91a70 all-entry AND loop: every entry resolves, matches class
+        # 0x144d063e0, carries one nonzero qword key at obj+0x34, and every
+        # key passes IsSoulAcquired 0x144e2ea20 (count > 0).
+        esc = [
+            {"resolved": True, "class_ok": True, "soul_key_34": 101},
+            {"resolved": True, "class_ok": True, "soul_key_34": 202},
+            {"resolved": True, "class_ok": True, "soul_key_34": 303},
+        ]
+        acquired = {"101": 1, "202": 2, "303": 1}
+        self.assertTrue(o.has_escape_special_soul(esc, acquired))
+        self.assertTrue(o.has_escape_special_soul(esc[1:], {202: 1, 303: 1}))
+        # Empty entry list and missing/zero/negative counts fail (AND, not OR).
+        self.assertFalse(o.has_escape_special_soul([], {"101": 1}))
+        self.assertFalse(o.has_escape_special_soul(esc, {"101": 1, "202": 2}))
+        self.assertFalse(o.has_escape_special_soul(esc, {"101": 1, "202": 0, "303": 1}))
+        self.assertFalse(o.has_escape_special_soul(esc, {"101": 1, "202": -2, "303": 1}))
+        # One bad entry rejects the whole list (unresolved/class/key 0).
+        for field, bad_value in (("resolved", False), ("class_ok", False), ("soul_key_34", 0)):
+            bad = [dict(e) for e in esc]
+            bad[1][field] = bad_value
+            self.assertFalse(o.has_escape_special_soul(bad, acquired), field)
+        # Missing explicit resolution/class fields are not assumed to pass.
+        self.assertFalse(o.has_escape_special_soul([{"soul_key_34": 101}], {"101": 1}))
 
     # U12 / U18
     def test_u12_u18_reward_flow(self):
