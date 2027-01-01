@@ -1,0 +1,489 @@
+{
+ "schema": "dgps4.fix06.agent52.ps4_elf_verification/1",
+ "task": "fix06",
+ "agent": 52,
+ "role": "helper",
+ "generated_utc": "2027-01-01T05:18:05Z",
+ "verified_tree_commit": "27c02804ed7ba4c0b2dd7344eece4ec9b5345732",
+ "verified_tree_ref": "agent-52/help-fix06 commit 1 (U11 oracle/vector alignment on top of owner fix06 tree 22cdb8c8; evidence/report commit follows). Owner fix06 done ref 1906c997 remains the task completion record.",
+ "fix06_done_ref": {
+  "sha": "1906c997cc89eca76f896add087d2964f98f134e",
+  "ts_utc": "2027-01-01T05:01:03Z",
+  "agent": 28,
+  "note": "PS4 gating of Memory*/Synthetic*/Mock* + real EventScript gameplay launch (closure check tools+tests+CI gate); search unresolved 21->10 residual (11 resolved removed, U05/U10/U11/U19 natives implemented; helpers a49/a52/a59 integrated); scoring U10-U20 pending agent-17; 46->35 residual; host 198/198"
+ },
+ "original_exe": {
+  "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "bytes": 151393064,
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "image_base": "0x140000000"
+ },
+ "host_build": {
+  "build_dir": "C:\\dgps4-a52\\work\\fix06_a52\\build",
+  "ctest": {
+   "command": "ctest --test-dir C:\\dgps4-a52\\work\\fix06_a52\\build -j 4 --output-on-failure",
+   "tests_total": 198,
+   "tests_passed": 198,
+   "tests_failed": 0,
+   "seconds": 18.02,
+   "log": "C:\\dgps4-a52\\work\\fix06_a52\\ctest_helper_fix.log",
+   "note": "100% tests passed, 0 failed out of 198 (18.02s) on helper tree 27c02804; the same 198/198 passed on owner tree 22cdb8c8 before the U11 fix."
+  },
+  "dg_ps4_runtime_engine_tests": "PASS (rerun on helper tree 27c02804)",
+  "python_tests": {
+   "tests.ps4.test_fix06_ps4_gameplay_path_check": "Ran 21 tests ... OK (2.498s)",
+   "tests.ps4.test_fix06_ps4_closure_audit": "Ran 47 tests ... OK (0.808s)",
+   "tests.gameplay.test_p06_search_rules+tests.ps4.test_fix06_ps4_gameplay_path_check": "Ran 62 tests ... OK (3.428s)",
+   "p06_oracle_check": "CHECK OK: analysis/gameplay/p06_search_rules_vectors.json sha256=bdecaa6420c4246b3f6e1e15183ec2ef7aa2405e1d28ef74513294cbae7c1a88; evidence: PASS pins=14 facts_groups=14; vectors: 311 total; RESULT: PASS",
+   "u11_p16_cleanroom_unittest": "python -X utf8 -m unittest tests.gameplay.test_p06_search_rules tests.gameplay.test_p16_agent51_search_conformance tests.gameplay.test_p16_agent57_cleanroom_audit -> Ran 66 tests in 1.337s, OK (skipped=1: cleanroom baseline target snapshot drift by design)",
+   "p16_agent51_audit": "audit-corpus PASS: sha256=bdecaa6420c4246b3f6e1e15183ec2ef7aa2405e1d28ef74513294cbae7c1a88, 311 vectors / 53 rules / 21 units, canonical-match, independent cross-check 81 vectors / 142 assertions / 0 failures; check-extra PASS: sha256=128168648d714f39b856e210bba8888a146c5c6d953ae3ac75801074b36a2b0e, 160 vectors, model 160/160, oracle cross-check 47/47; selftest PASS 28 checks"
+  }
+ },
+ "ps4_build": {
+  "build_dir": "C:\\dgps4-a52\\work\\fix06_a52\\build_ps4_final",
+  "toolchain": {
+   "openorbis_dir": "C:\\dgps4-a52\\work\\openorbis\\OpenOrbis\\PS4Toolchain",
+   "openorbis_note": "extracted from toolchain-llvm-18.tar.gz (158,688,666 bytes); CHANGELOG latest entry v0.5.2",
+   "clang": "clang version 20.1.8 (C:\\Program Files\\LLVM\\bin\\clang.exe, target x86_64-pc-windows-msvc)",
+   "cmake_args": [
+    "-S C:\\dgps4-a52\\repo",
+    "-B C:\\dgps4-a52\\work\\fix06_a52\\build_ps4_final",
+    "-G Ninja",
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DCMAKE_TOOLCHAIN_FILE=C:/dgps4-a52/repo/cmake/toolchains/ps4.cmake",
+    "-DPS4_TOOLCHAIN=C:/dgps4-a52/work/openorbis/OpenOrbis/PS4Toolchain",
+    "-DPS4_CLANG=C:/Program Files/LLVM/bin/clang.exe",
+    "-DPS4_CLANGXX=C:/Program Files/LLVM/bin/clang++.exe",
+    "-DPS4_LD=C:/Program Files/LLVM/bin/ld.lld.exe",
+    "-DPS4_AR=C:/Program Files/LLVM/bin/llvm-ar.exe",
+    "-DPS4_RANLIB=C:/Program Files/LLVM/bin/llvm-ranlib.exe",
+    "-DDG_RENDER_PS4_GNM=OFF"
+   ],
+   "gnm": "OFF (no OpenGNM library on this RDP; compile/link closure proof only, not a GNM-ON ELF)"
+  },
+  "build_result": {
+   "full_build": {
+    "tree": "22cdb8c8",
+    "targets": "318/318",
+    "compile_errors": 0,
+    "warnings": 8,
+    "warning_summary": "unused-function/unused-variable/unused-private-field/unused-lambda-capture only",
+    "stdout_log": "C:\\dgps4-a52\\work\\fix06_a52\\build_ps4_final.log",
+    "stderr_log": "C:\\dgps4-a52\\work\\fix06_a52\\build_ps4_final.err",
+    "stderr_bytes": 0
+   },
+   "incremental_after_u11_fix": {
+    "tree": "27c02804",
+    "targets": "[1/3] search_collection.cpp.obj, [2/3] libdg_search_collection.a, [3/3] bin\\drunken_goddess",
+    "compile_errors": 0,
+    "rc": 0,
+    "log": "C:\\dgps4-a52\\work\\fix06_a52\\build_ps4_helper_fix.log"
+   }
+  },
+  "elf": {
+   "path": "C:\\dgps4-a52\\work\\fix06_a52\\build_ps4_final\\bin\\drunken_goddess",
+   "bytes": 7895640,
+   "sha256": "3561be344c6359d927c3531f407132aca73f084d4656bee4935ff87056b293d0",
+   "format": "elf64-x86-64",
+   "entry_symbol": "_start @ 0x00000000000b9b98",
+   "main_symbol": "main @ 0x0000000000000020",
+   "dt_needed": [
+    "libkernel.so",
+    "libScePad.so",
+    "libSceAudioOut.so",
+    "libSceUserService.so",
+    "libSceVideoOut.so",
+    "libSceGnmDriver.so"
+   ],
+   "llvm_nm_defined_lines": 16810,
+   "llvm_nm_undefined_lines": 113,
+   "sce_undefined_symbols": 49,
+   "elf_string_presence": {
+    "/Game/Bacchus/EventScript/Event/EVENT_000/CS_EVENT_000_00": "0x4b63ba",
+    "/Game/Bacchus/EventScript/Battle/CS_Battle_Start": "0x4d356f",
+    "analysis/gameplay/story_bundle.json": "0x4da866",
+    "launch_gameplay requires the recovered EventScript runtime": "0x4ac94b"
+   }
+  },
+  "launch_gameplay_disassembly": {
+   "symbol": "dg::ps4app::RuntimeEngine::Impl::launch_gameplay(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+   "va": "0xbfb90",
+   "size_hex": "0x167d",
+   "calls_total": 107,
+   "call_sites_of_interest": {
+    "RuntimeAdapter::run_script": "0xbfe34 -> 0x255050",
+    "RuntimeStateTelemetry::enter": "0xbfbe7 -> 0xd7f10",
+    "RuntimeEngine::Impl::apply_ui_scenario": "0xbfc1b -> 0xc57d0"
+   },
+   "forbidden_call_names_in_body": 0,
+   "disasm_file": "C:\\dgps4-a52\\work\\fix06_a52\\launch_gameplay_disasm_helper.txt",
+   "note": "Disassembled from helper-tree ELF sha256 3561be34...; same launch_gameplay VA 0xbfb90, size 0x167d and call sites as the owner-tree ELF d3f1eba8...."
+  },
+  "forbidden_symbol_scan": {
+   "tool": "llvm-nm -C --defined-only / --undefined-only",
+   "patterns": [
+    "MemoryScriptRunner",
+    "MemoryProgressService",
+    "MemoryPresentationService",
+    "MemorySearchModeService",
+    "MemoryMapNavigationService",
+    "MemoryGameMenuService",
+    "MemoryBootAssetSource",
+    "MemoryBootSaveStore",
+    "MemoryBootMediaPlayer",
+    "SyntheticBootMediaPlayer",
+    "MockConditionProvider",
+    "build_synthetic_screen",
+    "load_synthetic_screen",
+    "ScreenRuntime::load_synthetic",
+    "run_full_round_scenario",
+    "SyntheticBuilder",
+    "MainGameSession"
+   ],
+   "host_only_patterns": [
+    "dg::boot_harness::",
+    "dg::scoring_ui::"
+   ],
+   "drunken_goddess": {
+    "forbidden_defined": 0,
+    "forbidden_undefined": 0,
+    "host_only_defined": 0
+   },
+   "all_binaries": {
+    "dg_boot_harness_cli": {
+     "bytes": 4872008,
+     "defined_lines": 11917,
+     "undefined_lines": 71,
+     "forbidden_defined": 0,
+     "forbidden_undefined": 0,
+     "host_only_defined": {
+      "dg::boot_harness::": 128
+     }
+    },
+    "dg_boot_slice_cli": {
+     "bytes": 4220816,
+     "defined_lines": 11335,
+     "undefined_lines": 71,
+     "forbidden_defined": 0,
+     "forbidden_undefined": 0,
+     "host_only_defined": {}
+    },
+    "dg_headless_loop": {
+     "bytes": 2061376,
+     "defined_lines": 7728,
+     "undefined_lines": 71,
+     "forbidden_defined": 0,
+     "forbidden_undefined": 0,
+     "host_only_defined": {}
+    },
+    "dg_perf_ps4_sample": {
+     "bytes": 2063024,
+     "defined_lines": 7625,
+     "undefined_lines": 71,
+     "forbidden_defined": 0,
+     "forbidden_undefined": 0,
+     "host_only_defined": {}
+    },
+    "dg_ps4_probe": {
+     "bytes": 2151064,
+     "defined_lines": 7626,
+     "undefined_lines": 79,
+     "forbidden_defined": 0,
+     "forbidden_undefined": 0,
+     "host_only_defined": {}
+    },
+    "dg_ps4_video_smoke_host": {
+     "bytes": 2039296,
+     "defined_lines": 7292,
+     "undefined_lines": 46,
+     "forbidden_defined": 0,
+     "forbidden_undefined": 0,
+     "host_only_defined": {}
+    },
+    "dg_regression_runner": {
+     "bytes": 2635240,
+     "defined_lines": 9057,
+     "undefined_lines": 62,
+     "forbidden_defined": 0,
+     "forbidden_undefined": 0,
+     "host_only_defined": {}
+    },
+    "dg_replay": {
+     "bytes": 2096600,
+     "defined_lines": 7450,
+     "undefined_lines": 47,
+     "forbidden_defined": 0,
+     "forbidden_undefined": 0,
+     "host_only_defined": {}
+    },
+    "dg_scene3d_cli": {
+     "bytes": 2149320,
+     "defined_lines": 7358,
+     "undefined_lines": 48,
+     "forbidden_defined": 0,
+     "forbidden_undefined": 0,
+     "host_only_defined": {}
+    },
+    "dg_telemetry_demo": {
+     "bytes": 1970784,
+     "defined_lines": 7495,
+     "undefined_lines": 71,
+     "forbidden_defined": 0,
+     "forbidden_undefined": 0,
+     "host_only_defined": {}
+    },
+    "dg_vertical_slice": {
+     "bytes": 2800456,
+     "defined_lines": 9394,
+     "undefined_lines": 67,
+     "forbidden_defined": 0,
+     "forbidden_undefined": 0,
+     "host_only_defined": {}
+    },
+    "drunken_goddess": {
+     "bytes": 7895640,
+     "defined_lines": 16810,
+     "undefined_lines": 113,
+     "forbidden_defined": 0,
+     "forbidden_undefined": 0,
+     "host_only_defined": {}
+    },
+    "loc_ui_audit": {
+     "bytes": 2708192,
+     "defined_lines": 8237,
+     "undefined_lines": 47,
+     "forbidden_defined": 0,
+     "forbidden_undefined": 0,
+     "host_only_defined": {}
+    }
+   },
+   "note": "dg_boot_harness_cli is a standalone dev CLI built as a separate PS4 output; it is outside the drunken_goddess link closure (verified by agent-59 audit) and its dg::boot_harness:: symbols do not enter drunken_goddess. ELF symbol counts differ slightly across tools because of local/weak/alias accounting."
+  }
+ },
+ "closure_checks": {
+  "owner_tool": {
+   "command": "python -X utf8 tools\\ps4\\fix06\\ps4_gameplay_path_check.py --repo . --elf C:\\dgps4-a52\\work\\fix06_a52\\build_ps4_final\\bin\\drunken_goddess --json C:\\dgps4-a52\\work\\fix06_a52\\owner_check_helper.json",
+   "output": [
+    "schema=dgps4.fix06.ps4_gameplay_path_check.v1",
+    "cmake_ps4_define: PASS",
+    "ps4_gameplay_entry: PASS",
+    "ps4_guard_scan: PASS files=565 host_only_skipped=47 violations=0",
+    "elf_symbols: PASS defined=17240 forbidden=0",
+    "RESULT PASS"
+   ],
+   "elf_sha256": "3561be344c6359d927c3531f407132aca73f084d4656bee4935ff87056b293d0"
+  },
+  "agent59_audit": {
+   "command": "python -X utf8 tools\\ps4\\fix06\\audit_fix06_ps4_closure.py --tree . --elf C:\\dgps4-a52\\work\\fix06_a52\\build_ps4_final\\bin\\drunken_goddess --build-dir C:\\dgps4-a52\\work\\fix06_a52\\build_ps4_final --json-out C:\\dgps4-a52\\work\\fix06_a52\\closure_audit_agent59_helper.json --md-out C:\\dgps4-a52\\work\\fix06_a52\\closure_audit_agent59_helper.md",
+   "result": "PASS",
+   "elf_sha256": "3561be344c6359d927c3531f407132aca73f084d4656bee4935ff87056b293d0",
+   "elf_bytes": 7895640,
+   "closure_targets": 34,
+   "closure_sources": 124,
+   "host_only_targets_outside_closure": true,
+   "elf_symbols": 17353,
+   "blocking_symbols": 0,
+   "note": "PASS on both the owner-tree ELF d3f1eba8... and the helper-tree ELF 3561be34... (same closure sizes and symbol counts)."
+  },
+  "ci_gate_wrapper": {
+   "command": "bash scripts/ps4/ci/fix06_ps4_closure_gate.sh --repo C:/dgps4-a52/repo --elf C:/dgps4-a52/work/fix06_a52/build_ps4_final/bin/drunken_goddess --build-dir C:/dgps4-a52/work/fix06_a52/build_ps4_final --out-dir C:/dgps4-a52/work/fix06_a52/gate_out_helper --python C:/hostedtoolcache/windows/Python/3.12.10/x64/python.exe",
+   "result": "PASS",
+   "audit_unit_tests": "Ran 47 tests in 0.839s OK",
+   "artifacts": {
+    "fix06-audit-tests.log": 5987,
+    "fix06-ps4-closure-audit.json": 32792,
+    "fix06-ps4-closure-audit.md": 2089
+   },
+   "elf_sha256": "3561be344c6359d927c3531f407132aca73f084d4656bee4935ff87056b293d0"
+  }
+ },
+ "entry_script_run": {
+  "tool": "C:\\dgps4-a52\\work\\fix06_a52\\build\\bin\\dg_eventscript_harness.exe",
+  "command": "dg_eventscript_harness.exe --bundle C:\\dgps4-a52\\repo\\analysis\\gameplay\\story_bundle.json --script /Game/Bacchus/EventScript/Event/EVENT_000/CS_EVENT_000_00 --script /Game/Bacchus/EventScript/Battle/CS_Battle_Start --shared-state --out C:\\dgps4-a52\\work\\fix06_a52\\entry_scripts_trace_helper.jsonl",
+  "summary": "eventscript_harness: OK scripts=2 finished=2 faulted=0 events=217 diagnostics=0 commands=310 unknown=0 records_sha256=14d2366b6087bac0347ca8ed8b12299f6c9fc865cda637148448ff9c21d477c9 suite_trace_hash=49f2d065e92f7d31",
+  "trace_records": 220,
+  "event_kinds_subset": {
+   "start_search_mode": 1,
+   "start_main_game": 2,
+   "show_board": 2,
+   "hide_board": 2,
+   "apply_battle_start_bonus": 1,
+   "run_script": 15,
+   "script_started": 17,
+   "script_finished": 17,
+   "wait": 23,
+   "wait_next": 2,
+   "wait_event": 1,
+   "wait_select_glass": 1,
+   "wait_choice": 1,
+   "choice_selected": 1,
+   "play_movie": 1,
+   "external_resume": 2,
+   "dialogue": 25
+  },
+  "note": "Rerun on helper tree 27c02804; identical summary/hash."
+ },
+ "unresolved_counts": {
+  "search_collection": {
+   "count": 10,
+   "ids": [
+    "U01",
+    "U02",
+    "U05",
+    "U07",
+    "U08",
+    "U11",
+    "U12",
+    "U18",
+    "U19",
+    "U21"
+   ]
+  },
+  "scoring": {
+   "count": 9,
+   "ids": [
+    "U10",
+    "U11",
+    "U12",
+    "U13",
+    "U14",
+    "U16",
+    "U17",
+    "U19",
+    "U20"
+   ]
+  },
+  "bar_rules": {
+   "count": 16,
+   "ids": [
+    "U03",
+    "U04",
+    "U05",
+    "U06",
+    "U07",
+    "U08",
+    "U09",
+    "U12",
+    "U14",
+    "U16",
+    "U17",
+    "U18",
+    "U19",
+    "U20",
+    "U21",
+    "U24"
+   ]
+  },
+  "total": 35,
+  "note": "matches owner report 46 -> 35; scoring U10-U20 (agent-17) and bar 16 are not reduced in this tree"
+ },
+ "original_asset_evidence": {
+  "utoc_ascii_hits": {
+   "CS_Battle_Start": "0x9978e",
+   "CS_EVENT_000_00": "0x7f035",
+   "GA_MainGameState_Start": "0xa1f70"
+  },
+  "exe_utf16_markers": {
+   "BCS_MainGameSubsystem": [
+    "0x78ea042",
+    "0x7915060"
+   ],
+   "BCS_ChobiCommand_StartMainGame": [
+    "0x78843a2",
+    "0x788e180"
+   ]
+  },
+  "cooked_export_manifest": {
+   "Bacchus/EventScript/Battle/CS_Battle_Start.uasset": {
+    "cooked_class": "CBS_ScriptAsset",
+    "import_count": 31,
+    "export_count": 39,
+    "property_count": 27,
+    "reference_count": 43,
+    "json_sha256": "4beb4ac57165b2fecaf93c2df92aa75a284762ae360c3bbb107a589c4b01b70f"
+   },
+   "Bacchus/EventScript/Event/EVENT_000/CS_EVENT_000_00.uasset": {
+    "cooked_class": "CBS_ScriptAsset",
+    "import_count": 68,
+    "export_count": 77,
+    "property_count": 56,
+    "reference_count": 98,
+    "json_sha256": "a9961518c92fa435627dc374099892ff02e104b325bee1a8f73ec8fca87ec6bd"
+   },
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_Start.uasset": {
+    "cooked_class": "BlueprintGeneratedClass",
+    "import_count": 84,
+    "export_count": 16,
+    "property_count": 4,
+    "reference_count": 2,
+    "json_sha256": "df2ee57bbc8bd870be7e4d6aab5d6bde4901d4810a562df397bb6647a67ba7c9a"
+   }
+  }
+ },
+ "u11_escape_disasm": {
+  "function": "HasEscapeSpecialSoul",
+  "va": "0x144d91a70",
+  "loop1": "0x144d91b60-0x144d91bd3: count = dword[rsi+0x240]; empty -> false; entries = qword[rsi+0x238], stride 0x28; every entry must resolve (0x1414ae5b0, retry 0x1414d5a90), match class descriptor 0x144d063e0, and carry qword[obj+0x34] != 0",
+  "loop2": "0x144d91bf0-0x144d91c3e: every entry key qword[obj+0x34] must pass IsSoulAcquired 0x144e2ea20; returns false on first failure, true only when all entries pass",
+  "is_soul_acquired": "0x144e2ea20: map lookup at r14+0x78; missing -> 0; negative count cleared via cmovs; true iff count > 0",
+  "oracle_current": "FIXED in helper commit 27c02804ed7ba4c0b2dd7344eece4ec9b5345732: tools/gameplay/p06_search_rules_oracle.py has_escape_special_soul now implements the exe all-entries AND loop: empty list -> false; every entry must have resolved=True, class_ok=True, nonzero soul_key_34; every key's acquired count (int/str map keys; missing/<=0 false) must be > 0. The 3 has_escape_special_soul vectors in p06_search_rules_vectors.json were rewritten to {resolved, class_ok, soul_key_34} + acquired count maps (U11 still 5 vectors; U11_escape_unresolved_entry replaces U11_escape_zero_field).",
+  "disposition": "FIXED in helper commit 27c02804: p06 vectors sha changed c88d61b3...->bdecaa6420c4246b3f6e1e15183ec2ef7aa2405e1d28ef74513294cbae7c1a88 (118,624 B); tests/gameplay/test_p06_search_rules.py VECTORS_SHA256 and direct U11 test updated with exe-shaped positives/negatives; analysis/gameplay/search_rules_recovered.json U11 rule text and docs/gameplay/search_rules_recovered.md updated; p16 agent-51 tool P06_DISK_SHA256 + regenerated p16_agent51_extra_vectors.json (sha 12816864..., 131,689 B) + docs updated; cleanroom inventory pin for search_rules_recovered.json refreshed (inventory sha 56c88bf5..., 271,119 B) + docs updated; search_collection.cpp U11 caveat/follow-up text and test_p16_agent17_search_catalog.cpp comment no longer claim oracle divergence. p06 oracle --check PASS; ctest 198/198 PASS; p16 conformance and cleanroom audit unittests PASS (66 tests, 1 expected skip)."
+ },
+ "findings": [
+  "PS4 ELF closure verified on the real fix06 tree with the Orbis toolchain: 0 mock/memory/synthetic symbols in drunken_goddess and all 13 PS4-built binaries; launch_gameplay calls RuntimeAdapter::run_script at 0xbfe34 and has no forbidden calls. Verified on both owner tree 22cdb8c8 (ELF d3f1eba8...) and helper tree 27c02804 (ELF 3561be34..., rebuilt incrementally after the U11 oracle/caveat-text fix).",
+  "Owner and agent-59 closure checks (including the CI gate wrapper) PASS against the real ELF, confirming the owner report's PENDING local-Orbis limitation is now closed at build level (GNM OFF).",
+  "Real recovered EventScript entry scripts run in the shared-state harness: 2 scripts finished, 0 faults, 0 unknown commands, 217 events, 310 commands (identical records_sha256/suite_trace_hash on owner and helper trees).",
+  "Residual mechanics remain 35 (search 10, scoring 9, bar 16); scoring U10-U20 and bar 16 are unchanged from the owner report.",
+  "U11 p06 oracle/vector divergence was independently confirmed by raw exe disassembly (0x144d91a70 all-entries AND vs old OR model) and is FIXED in helper commit 27c02804 with regenerated vectors, updated tests/docs, and p16/cleanroom pin refreshes; host ctest stays 198/198.",
+  "PS4 package staging gap remains: RuntimeEngine with allow_missing_assets=false requires /app0/analysis/** and /app0/data/** (including /app0/analysis/gameplay/story_bundle.json for launch_gameplay) while package_full.py stages assets/ and movies/ extras only; p93 staging rows own this.",
+  "launch_gameplay drives both entry scripts with default ScriptRunPolicy auto_advance=true, auto_resume_external=true, default_choice=1 synchronously to Finished; interactive waits/choices/movie waits in the traced scripts are auto-resolved."
+ ],
+ "limitations": [
+  "Local PS4 build used -DDG_RENDER_PS4_GNM=OFF because OpenGNM is not installed on this RDP; no GNM-ON ELF build and no PS4 hardware run.",
+  "Host build uses MinGW g++ / CMake / Ninja; PS4 build uses LLVM clang 20.1.8 with OpenOrbis PS4Toolchain.",
+  "Harness auto-driver run is not a console playthrough; it proves the decoded scripts execute on the host runtime with the shared RuntimeState.",
+  "The cleanroom inventory pin refresh is surgical: baseline target snapshot hashes/findings were left as historical baseline (already drifted since 0b1f537); only the pinned search_rules_recovered.json source hash/bytes and its documented inventory hash were updated."
+ ],
+ "u11_escape_oracle_fix": {
+  "helper_commit": "27c02804ed7ba4c0b2dd7344eece4ec9b5345732",
+  "oracle_file": "tools/gameplay/p06_search_rules_oracle.py",
+  "vectors_file": "analysis/gameplay/p06_search_rules_vectors.json",
+  "vectors_bytes": 118624,
+  "vectors_sha256": "bdecaa6420c4246b3f6e1e15183ec2ef7aa2405e1d28ef74513294cbae7c1a88",
+  "vectors_sha256_before": "c88d61b3b294c4959b9135150f4f3df66415d7613ac53076b7901821f10c6d61",
+  "vectors_count": 311,
+  "u11_vectors": 5,
+  "u11_escape_vectors": [
+   {
+    "id": "U11_escape_all_acquired",
+    "expected": true
+   },
+   {
+    "id": "U11_escape_partial",
+    "expected": false
+   },
+   {
+    "id": "U11_escape_unresolved_entry",
+    "expected": false
+   }
+  ],
+  "direct_test_negatives": [
+   "empty entries",
+   "missing acquired key",
+   "zero count",
+   "negative count (exe clamps to 0)",
+   "resolved False",
+   "class_ok False",
+   "soul_key_34 0",
+   "missing explicit resolved/class_ok fields"
+  ],
+  "p16_refresh": {
+   "p06_disk_sha256_constant": "bdecaa6420c4246b3f6e1e15183ec2ef7aa2405e1d28ef74513294cbae7c1a88",
+   "extra_vectors_sha256": "128168648d714f39b856e210bba8888a146c5c6d953ae3ac75801074b36a2b0e",
+   "extra_vectors_bytes": 131689,
+   "cleanroom_inventory_sha256": "56c88bf5a551191705706587cdda0c67613708b1db89b246e5689add312a29d0"
+  },
+  "native_model": "src/gameplay/search_collection.cpp native_has_escape_special_soul already matched the exe AND loop; unchanged, C++ tests in tests/gameplay/test_p16_agent17_search_catalog.cpp pass.",
+  "residual_caveat": "C05 battle/drink effect combination and consumption math remains pending."
+ }
+}
