@@ -1,0 +1,1169 @@
+{
+ "schema": "tam23-slice-verify/1",
+ "label": "trial_ilspy",
+ "override_root": "C:\\dgps4-a56\\work\\tam23\\cand_trial",
+ "applied_files": [
+  "BraPeekSlider.cs",
+  "FadeInOut.cs",
+  "LockerMiniGame/ArinFaceScript.cs",
+  "LockerMiniGame/ArinStandingLook.cs",
+  "LockerMiniGame/LockerLobbyReturn.cs",
+  "Reception/Controllers/DanaExpressionRotator.cs",
+  "Reception/Controllers/GameStateManager.cs",
+  "Reception/Controllers/GuestRoutineController.cs",
+  "Reception/Controllers/TouchRefuseCoverRules.cs",
+  "SaveLoadPanel.cs",
+  "SaveSlot.cs",
+  "TipToast.cs",
+  "WRMY/Legal/LicenseMenu.cs",
+  "WRMY/Lobby/FertilityPulse.cs",
+  "WRMY/Lobby/MapClickGuard.cs"
+ ],
+ "skipped_extra_files": [],
+ "baseline_applied_counts": {
+  "fixtures": 4,
+  "tam02": 228,
+  "tam09": 2,
+  "tam10": 12,
+  "tam11": 10,
+  "tam12": 253,
+  "tam13": 26
+ },
+ "before": {
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 275,
+  "markers_total": 23496,
+  "hard_markers_total": 0
+ },
+ "after": {
+  "errors": 14,
+  "files_with_errors": 6,
+  "files_zero_error": 382,
+  "files_zero_error_zero_markers": 275,
+  "markers_total": 23588,
+  "hard_markers_total": 0
+ },
+ "total_delta": {
+  "errors": -12835,
+  "markers": 92
+ },
+ "targets": {
+  "BraPeekSlider.cs": {
+   "sha256_override": "c48c6a4f5c92ce825672e8a5b92ee2ad360f98a08118fe24ef70abaf28c7cb74",
+   "sha256_baseline": "87dcc98da7ea1fd6e03b4d4d7a07dae7e34ad3cf16607539ac238a8fc54875fd",
+   "bytes": 22742,
+   "lines": 887,
+   "before_errors": 16,
+   "after_errors": 2,
+   "delta_errors": -14,
+   "before_markers": 57,
+   "after_markers": 67,
+   "delta_markers": 10,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk": false,
+   "text_scan": {
+    "sha256": "c48c6a4f5c92ce825672e8a5b92ee2ad360f98a08118fe24ef70abaf28c7cb74",
+    "bytes": 22742,
+    "lines": 887,
+    "markers_il": 38,
+    "markers_note": 20,
+    "markers_notfound": 9,
+    "hard_markers": 0,
+    "suspicious": {
+     "TODO": 0,
+     "FIXME": 0,
+     "NotImplementedException": 0,
+     "NotSupportedException": 2,
+     "throw new Exception": 0,
+     "HACK": 0,
+     "placeholder_word": 0
+    },
+    "hypothesis_tags": 0,
+    "active_markers": 67
+   }
+  },
+  "FadeInOut.cs": {
+   "sha256_override": "13dd64d1a2a701c0a9e7008398d044614b911345ceee21d5cbcb4d9eb4b07087",
+   "sha256_baseline": "48a196496e54dbde2f64288b498381c4dee63aa313f4c4813d23925d9d3ee7f0",
+   "bytes": 25838,
+   "lines": 970,
+   "before_errors": 29,
+   "after_errors": 4,
+   "delta_errors": -25,
+   "before_markers": 82,
+   "after_markers": 90,
+   "delta_markers": 8,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk": false,
+   "text_scan": {
+    "sha256": "13dd64d1a2a701c0a9e7008398d044614b911345ceee21d5cbcb4d9eb4b07087",
+    "bytes": 25838,
+    "lines": 970,
+    "markers_il": 56,
+    "markers_note": 23,
+    "markers_notfound": 11,
+    "hard_markers": 0,
+    "suspicious": {
+     "TODO": 0,
+     "FIXME": 0,
+     "NotImplementedException": 0,
+     "NotSupportedException": 10,
+     "throw new Exception": 0,
+     "HACK": 0,
+     "placeholder_word": 0
+    },
+    "hypothesis_tags": 0,
+    "active_markers": 90
+   }
+  },
+  "LockerMiniGame/ArinFaceScript.cs": {
+   "sha256_override": "7c7f725f7f7076f6eba89232b28a898f18caf865b99ac441f570489f840471bf",
+   "sha256_baseline": "b4b4e94a3fbe240ee1d3f977a00575a19a35aedb91b3623c20da9115fa2dea46",
+   "bytes": 9854,
+   "lines": 414,
+   "before_errors": 33,
+   "after_errors": 0,
+   "delta_errors": -33,
+   "before_markers": 30,
+   "after_markers": 30,
+   "delta_markers": 0,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk": false,
+   "text_scan": {
+    "sha256": "7c7f725f7f7076f6eba89232b28a898f18caf865b99ac441f570489f840471bf",
+    "bytes": 9854,
+    "lines": 414,
+    "markers_il": 27,
+    "markers_note": 3,
+    "markers_notfound": 0,
+    "hard_markers": 0,
+    "suspicious": {
+     "TODO": 0,
+     "FIXME": 0,
+     "NotImplementedException": 0,
+     "NotSupportedException": 0,
+     "throw new Exception": 0,
+     "HACK": 0,
+     "placeholder_word": 0
+    },
+    "hypothesis_tags": 0,
+    "active_markers": 30
+   }
+  },
+  "LockerMiniGame/ArinStandingLook.cs": {
+   "sha256_override": "917e866b7503e6ff74a0754045d3eff067ff2ee5a1637f3f6ffc2fed926248be",
+   "sha256_baseline": "f3744be230bee88c659efc31d40174d584ab8801113fbf5669c73ee6f415345b",
+   "bytes": 12946,
+   "lines": 467,
+   "before_errors": 12,
+   "after_errors": 0,
+   "delta_errors": -12,
+   "before_markers": 32,
+   "after_markers": 36,
+   "delta_markers": 4,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk": false,
+   "text_scan": {
+    "sha256": "917e866b7503e6ff74a0754045d3eff067ff2ee5a1637f3f6ffc2fed926248be",
+    "bytes": 12946,
+    "lines": 467,
+    "markers_il": 27,
+    "markers_note": 9,
+    "markers_notfound": 0,
+    "hard_markers": 0,
+    "suspicious": {
+     "TODO": 0,
+     "FIXME": 0,
+     "NotImplementedException": 0,
+     "NotSupportedException": 0,
+     "throw new Exception": 0,
+     "HACK": 0,
+     "placeholder_word": 0
+    },
+    "hypothesis_tags": 0,
+    "active_markers": 36
+   }
+  },
+  "LockerMiniGame/LockerLobbyReturn.cs": {
+   "sha256_override": "ab52e5ce98bcca3e0512ea73e8c1666ba252483c496c169edb7e916cc6b4c5ed",
+   "sha256_baseline": "ade2a0df1c54fa460e1501452d19a070cab68c7c179f551dc9a1f6d0a3871f98",
+   "bytes": 18056,
+   "lines": 639,
+   "before_errors": 10,
+   "after_errors": 0,
+   "delta_errors": -10,
+   "before_markers": 37,
+   "after_markers": 39,
+   "delta_markers": 2,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk": false,
+   "text_scan": {
+    "sha256": "ab52e5ce98bcca3e0512ea73e8c1666ba252483c496c169edb7e916cc6b4c5ed",
+    "bytes": 18056,
+    "lines": 639,
+    "markers_il": 18,
+    "markers_note": 12,
+    "markers_notfound": 9,
+    "hard_markers": 0,
+    "suspicious": {
+     "TODO": 0,
+     "FIXME": 0,
+     "NotImplementedException": 0,
+     "NotSupportedException": 6,
+     "throw new Exception": 0,
+     "HACK": 0,
+     "placeholder_word": 0
+    },
+    "hypothesis_tags": 0,
+    "active_markers": 39
+   }
+  },
+  "Reception/Controllers/DanaExpressionRotator.cs": {
+   "sha256_override": "8000eafedc8243cfe126e9182fe407d8e7bd83f494bbfca1490117f0757583cf",
+   "sha256_baseline": "4792c0e5e20326dfc90ac6558135163d4cd246b5e1af67bbd089c59298ec4ba3",
+   "bytes": 9756,
+   "lines": 265,
+   "before_errors": 28,
+   "after_errors": 0,
+   "delta_errors": -28,
+   "before_markers": 55,
+   "after_markers": 55,
+   "delta_markers": 0,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk": false,
+   "text_scan": {
+    "sha256": "8000eafedc8243cfe126e9182fe407d8e7bd83f494bbfca1490117f0757583cf",
+    "bytes": 9756,
+    "lines": 265,
+    "markers_il": 39,
+    "markers_note": 16,
+    "markers_notfound": 0,
+    "hard_markers": 0,
+    "suspicious": {
+     "TODO": 0,
+     "FIXME": 0,
+     "NotImplementedException": 0,
+     "NotSupportedException": 0,
+     "throw new Exception": 0,
+     "HACK": 0,
+     "placeholder_word": 0
+    },
+    "hypothesis_tags": 0,
+    "active_markers": 55
+   }
+  },
+  "Reception/Controllers/GameStateManager.cs": {
+   "sha256_override": "fe8feab089d4bc333ccdec3698b2e892e1b3f28beb1d4479af12cc6e02c3ec78",
+   "sha256_baseline": "0dd24af70c86b9290fa7696efb94398da233624925878d1c8d5385ea2d3fb456",
+   "bytes": 31465,
+   "lines": 1031,
+   "before_errors": 24,
+   "after_errors": 0,
+   "delta_errors": -24,
+   "before_markers": 56,
+   "after_markers": 56,
+   "delta_markers": 0,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk": false,
+   "text_scan": {
+    "sha256": "fe8feab089d4bc333ccdec3698b2e892e1b3f28beb1d4479af12cc6e02c3ec78",
+    "bytes": 31465,
+    "lines": 1031,
+    "markers_il": 41,
+    "markers_note": 15,
+    "markers_notfound": 0,
+    "hard_markers": 0,
+    "suspicious": {
+     "TODO": 0,
+     "FIXME": 0,
+     "NotImplementedException": 0,
+     "NotSupportedException": 0,
+     "throw new Exception": 0,
+     "HACK": 0,
+     "placeholder_word": 0
+    },
+    "hypothesis_tags": 0,
+    "active_markers": 56
+   }
+  },
+  "Reception/Controllers/GuestRoutineController.cs": {
+   "sha256_override": "edc9aa7b5db552dd93372b33c30800cddf4934cc6f5ac808f0a8eb94aa8f8ebd",
+   "sha256_baseline": "86a0c91d99bb77823a5a0222468787e55c436dfbd6d674bdb1ed1fd161966718",
+   "bytes": 40696,
+   "lines": 1504,
+   "before_errors": 19,
+   "after_errors": 0,
+   "delta_errors": -19,
+   "before_markers": 87,
+   "after_markers": 91,
+   "delta_markers": 4,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk": false,
+   "text_scan": {
+    "sha256": "edc9aa7b5db552dd93372b33c30800cddf4934cc6f5ac808f0a8eb94aa8f8ebd",
+    "bytes": 40696,
+    "lines": 1504,
+    "markers_il": 66,
+    "markers_note": 18,
+    "markers_notfound": 7,
+    "hard_markers": 0,
+    "suspicious": {
+     "TODO": 0,
+     "FIXME": 0,
+     "NotImplementedException": 0,
+     "NotSupportedException": 4,
+     "throw new Exception": 0,
+     "HACK": 0,
+     "placeholder_word": 0
+    },
+    "hypothesis_tags": 0,
+    "active_markers": 91
+   }
+  },
+  "Reception/Controllers/TouchRefuseCoverRules.cs": {
+   "sha256_override": "0ccf17a30a5951c0baf8cb1058cf01b7c4ac6b93a274fcc2e0ba6a86e9d2ea3a",
+   "sha256_baseline": "c4a4f5d5ad48626bd72cab94c83e4d4ed252b398abc7b129fed8dabf1a5a2bee",
+   "bytes": 11311,
+   "lines": 418,
+   "before_errors": 2,
+   "after_errors": 0,
+   "delta_errors": -2,
+   "before_markers": 48,
+   "after_markers": 48,
+   "delta_markers": 0,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk": false,
+   "text_scan": {
+    "sha256": "0ccf17a30a5951c0baf8cb1058cf01b7c4ac6b93a274fcc2e0ba6a86e9d2ea3a",
+    "bytes": 11311,
+    "lines": 418,
+    "markers_il": 37,
+    "markers_note": 11,
+    "markers_notfound": 0,
+    "hard_markers": 0,
+    "suspicious": {
+     "TODO": 0,
+     "FIXME": 0,
+     "NotImplementedException": 0,
+     "NotSupportedException": 0,
+     "throw new Exception": 0,
+     "HACK": 0,
+     "placeholder_word": 0
+    },
+    "hypothesis_tags": 0,
+    "active_markers": 48
+   }
+  },
+  "SaveLoadPanel.cs": {
+   "sha256_override": "34b5da6d79a38428a38953586d37ad8ad6140b86f34caf1f1f3604a0869a7605",
+   "sha256_baseline": "cbd4792439e716f100ffa84bf5cd9d9686486a1c942b9c9068af536c757c7133",
+   "bytes": 15392,
+   "lines": 593,
+   "before_errors": 30,
+   "after_errors": 0,
+   "delta_errors": -30,
+   "before_markers": 36,
+   "after_markers": 48,
+   "delta_markers": 12,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk": false,
+   "text_scan": {
+    "sha256": "34b5da6d79a38428a38953586d37ad8ad6140b86f34caf1f1f3604a0869a7605",
+    "bytes": 15392,
+    "lines": 593,
+    "markers_il": 31,
+    "markers_note": 13,
+    "markers_notfound": 4,
+    "hard_markers": 0,
+    "suspicious": {
+     "TODO": 0,
+     "FIXME": 0,
+     "NotImplementedException": 0,
+     "NotSupportedException": 0,
+     "throw new Exception": 0,
+     "HACK": 0,
+     "placeholder_word": 0
+    },
+    "hypothesis_tags": 0,
+    "active_markers": 48
+   }
+  },
+  "SaveSlot.cs": {
+   "sha256_override": "31400d889977e2da3531dde64ec33bef7b0bb62041365caf58fd17e6204b9e47",
+   "sha256_baseline": "ae6ca03b487f13a71b343b551af0be4224901af80664aadb2c7722f8f7ca63b2",
+   "bytes": 16546,
+   "lines": 651,
+   "before_errors": 24,
+   "after_errors": 4,
+   "delta_errors": -20,
+   "before_markers": 47,
+   "after_markers": 51,
+   "delta_markers": 4,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk": false,
+   "text_scan": {
+    "sha256": "31400d889977e2da3531dde64ec33bef7b0bb62041365caf58fd17e6204b9e47",
+    "bytes": 16546,
+    "lines": 651,
+    "markers_il": 32,
+    "markers_note": 15,
+    "markers_notfound": 4,
+    "hard_markers": 0,
+    "suspicious": {
+     "TODO": 0,
+     "FIXME": 0,
+     "NotImplementedException": 0,
+     "NotSupportedException": 2,
+     "throw new Exception": 0,
+     "HACK": 0,
+     "placeholder_word": 0
+    },
+    "hypothesis_tags": 0,
+    "active_markers": 51
+   }
+  },
+  "TipToast.cs": {
+   "sha256_override": "faf9ad975274cb15346a9eb086a5a2698210f1b26f7b8e99d2964015722617b5",
+   "sha256_baseline": "9c0d6a777acf229d794b029aad1260dcad03fcfddbd1ddd98f5886919c1f3105",
+   "bytes": 13629,
+   "lines": 507,
+   "before_errors": 19,
+   "after_errors": 0,
+   "delta_errors": -19,
+   "before_markers": 57,
+   "after_markers": 54,
+   "delta_markers": -3,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk": false,
+   "text_scan": {
+    "sha256": "faf9ad975274cb15346a9eb086a5a2698210f1b26f7b8e99d2964015722617b5",
+    "bytes": 13629,
+    "lines": 507,
+    "markers_il": 25,
+    "markers_note": 25,
+    "markers_notfound": 4,
+    "hard_markers": 0,
+    "suspicious": {
+     "TODO": 0,
+     "FIXME": 0,
+     "NotImplementedException": 0,
+     "NotSupportedException": 4,
+     "throw new Exception": 0,
+     "HACK": 0,
+     "placeholder_word": 0
+    },
+    "hypothesis_tags": 0,
+    "active_markers": 54
+   }
+  },
+  "WRMY/Legal/LicenseMenu.cs": {
+   "sha256_override": "c5b49482ebd67b4372c1dcd38812fdbd7d71a93e0fcdd054d4dade1cbf3a86e5",
+   "sha256_baseline": "3d3cc2bc2b643865935398a1cb4eb7de9856b3b0767e5a1d68c07a4ebb7d5e2c",
+   "bytes": 14724,
+   "lines": 547,
+   "before_errors": 19,
+   "after_errors": 2,
+   "delta_errors": -17,
+   "before_markers": 33,
+   "after_markers": 57,
+   "delta_markers": 24,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk": false,
+   "text_scan": {
+    "sha256": "c5b49482ebd67b4372c1dcd38812fdbd7d71a93e0fcdd054d4dade1cbf3a86e5",
+    "bytes": 14724,
+    "lines": 547,
+    "markers_il": 48,
+    "markers_note": 8,
+    "markers_notfound": 1,
+    "hard_markers": 0,
+    "suspicious": {
+     "TODO": 0,
+     "FIXME": 0,
+     "NotImplementedException": 0,
+     "NotSupportedException": 0,
+     "throw new Exception": 0,
+     "HACK": 0,
+     "placeholder_word": 0
+    },
+    "hypothesis_tags": 0,
+    "active_markers": 57
+   }
+  },
+  "WRMY/Lobby/FertilityPulse.cs": {
+   "sha256_override": "6934aeb72b97bcab87291500400b681898fd058cd65ccba91229039c6a5d213b",
+   "sha256_baseline": "30132c0130e8da29b4352e01ee6fc1c7b4954d482bcd3ba07211dfdcb2bfca8f",
+   "bytes": 20068,
+   "lines": 623,
+   "before_errors": 31,
+   "after_errors": 1,
+   "delta_errors": -30,
+   "before_markers": 128,
+   "after_markers": 146,
+   "delta_markers": 18,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk": false,
+   "text_scan": {
+    "sha256": "6934aeb72b97bcab87291500400b681898fd058cd65ccba91229039c6a5d213b",
+    "bytes": 20068,
+    "lines": 623,
+    "markers_il": 81,
+    "markers_note": 56,
+    "markers_notfound": 9,
+    "hard_markers": 0,
+    "suspicious": {
+     "TODO": 0,
+     "FIXME": 0,
+     "NotImplementedException": 0,
+     "NotSupportedException": 0,
+     "throw new Exception": 0,
+     "HACK": 0,
+     "placeholder_word": 0
+    },
+    "hypothesis_tags": 0,
+    "active_markers": 146
+   }
+  },
+  "WRMY/Lobby/MapClickGuard.cs": {
+   "sha256_override": "c09680f5ee793d275fbe5dc96b2f9b197ce6b373ad7be4e7582cb99e3d8ace28",
+   "sha256_baseline": "c0667f7ec70a91f8313d5cb8e24e94658cfe94875a4dd2d1183a7daa6381f3ab",
+   "bytes": 8412,
+   "lines": 247,
+   "before_errors": 13,
+   "after_errors": 1,
+   "delta_errors": -12,
+   "before_markers": 35,
+   "after_markers": 44,
+   "delta_markers": 9,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk": false,
+   "text_scan": {
+    "sha256": "c09680f5ee793d275fbe5dc96b2f9b197ce6b373ad7be4e7582cb99e3d8ace28",
+    "bytes": 8412,
+    "lines": 247,
+    "markers_il": 23,
+    "markers_note": 13,
+    "markers_notfound": 8,
+    "hard_markers": 0,
+    "suspicious": {
+     "TODO": 0,
+     "FIXME": 0,
+     "NotImplementedException": 0,
+     "NotSupportedException": 0,
+     "throw new Exception": 0,
+     "HACK": 0,
+     "placeholder_word": 0
+    },
+    "hypothesis_tags": 0,
+    "active_markers": 44
+   }
+  }
+ },
+ "non_target_changes": [
+  {
+   "path": "ActionEntryButton.cs",
+   "before_errors": 124,
+   "after_errors": 0,
+   "delta": -124
+  },
+  {
+   "path": "ActionOrderManager.cs",
+   "before_errors": 15,
+   "after_errors": 0,
+   "delta": -15
+  },
+  {
+   "path": "ArinMood.cs",
+   "before_errors": 184,
+   "after_errors": 0,
+   "delta": -184
+  },
+  {
+   "path": "ArinNextPanel.cs",
+   "before_errors": 89,
+   "after_errors": 0,
+   "delta": -89
+  },
+  {
+   "path": "ArinRequest.cs",
+   "before_errors": 387,
+   "after_errors": 0,
+   "delta": -387
+  },
+  {
+   "path": "BodyPoseController.cs",
+   "before_errors": 150,
+   "after_errors": 0,
+   "delta": -150
+  },
+  {
+   "path": "BubbleLine.cs",
+   "before_errors": 20,
+   "after_errors": 0,
+   "delta": -20
+  },
+  {
+   "path": "ButtonHoverScale.cs",
+   "before_errors": 18,
+   "after_errors": 0,
+   "delta": -18
+  },
+  {
+   "path": "CharacterInteractionMenu.cs",
+   "before_errors": 11,
+   "after_errors": 0,
+   "delta": -11
+  },
+  {
+   "path": "CustomerManager.cs",
+   "before_errors": 29,
+   "after_errors": 0,
+   "delta": -29
+  },
+  {
+   "path": "DemoShowcase.cs",
+   "before_errors": 593,
+   "after_errors": 0,
+   "delta": -593
+  },
+  {
+   "path": "DialogueManager.cs",
+   "before_errors": 165,
+   "after_errors": 0,
+   "delta": -165
+  },
+  {
+   "path": "DialogueTrigger.cs",
+   "before_errors": 118,
+   "after_errors": 0,
+   "delta": -118
+  },
+  {
+   "path": "FaceController.cs",
+   "before_errors": 147,
+   "after_errors": 0,
+   "delta": -147
+  },
+  {
+   "path": "FacePartTransitions.cs",
+   "before_errors": 423,
+   "after_errors": 0,
+   "delta": -423
+  },
+  {
+   "path": "FaceZoom.cs",
+   "before_errors": 22,
+   "after_errors": 0,
+   "delta": -22
+  },
+  {
+   "path": "Hstatus1Manager.cs",
+   "before_errors": 4,
+   "after_errors": 0,
+   "delta": -4
+  },
+  {
+   "path": "LanguageManager.cs",
+   "before_errors": 42,
+   "after_errors": 0,
+   "delta": -42
+  },
+  {
+   "path": "Lobby/DateSkip/DateSkipController.cs",
+   "before_errors": 105,
+   "after_errors": 0,
+   "delta": -105
+  },
+  {
+   "path": "Lobby/DateSkip/DateSkipSidePanel.cs",
+   "before_errors": 102,
+   "after_errors": 0,
+   "delta": -102
+  },
+  {
+   "path": "LockerMiniGame/ArinLobbyFlow.cs",
+   "before_errors": 84,
+   "after_errors": 0,
+   "delta": -84
+  },
+  {
+   "path": "LockerMiniGame/ChangingRoomManager.cs",
+   "before_errors": 456,
+   "after_errors": 0,
+   "delta": -456
+  },
+  {
+   "path": "LockerMiniGame/LobbyLockerDoors.cs",
+   "before_errors": 35,
+   "after_errors": 0,
+   "delta": -35
+  },
+  {
+   "path": "LockerMiniGame/LockerEntryDoor.cs",
+   "before_errors": 11,
+   "after_errors": 0,
+   "delta": -11
+  },
+  {
+   "path": "LockerMiniGame/LockerGameManager.cs",
+   "before_errors": 217,
+   "after_errors": 0,
+   "delta": -217
+  },
+  {
+   "path": "LockerMiniGame/TimerGauge.cs",
+   "before_errors": 53,
+   "after_errors": 0,
+   "delta": -53
+  },
+  {
+   "path": "M1Massage.cs",
+   "before_errors": 101,
+   "after_errors": 0,
+   "delta": -101
+  },
+  {
+   "path": "MRouteMassage.cs",
+   "before_errors": 84,
+   "after_errors": 0,
+   "delta": -84
+  },
+  {
+   "path": "MapManager.cs",
+   "before_errors": 92,
+   "after_errors": 0,
+   "delta": -92
+  },
+  {
+   "path": "MassageEnding.cs",
+   "before_errors": 131,
+   "after_errors": 0,
+   "delta": -131
+  },
+  {
+   "path": "MassageGaugeUI.cs",
+   "before_errors": 34,
+   "after_errors": 0,
+   "delta": -34
+  },
+  {
+   "path": "MassageModeUI.cs",
+   "before_errors": 55,
+   "after_errors": 0,
+   "delta": -55
+  },
+  {
+   "path": "MassageRejection.cs",
+   "before_errors": 22,
+   "after_errors": 0,
+   "delta": -22
+  },
+  {
+   "path": "MassageTutorial.cs",
+   "before_errors": 420,
+   "after_errors": 0,
+   "delta": -420
+  },
+  {
+   "path": "ModeRuleHint.cs",
+   "before_errors": 105,
+   "after_errors": 0,
+   "delta": -105
+  },
+  {
+   "path": "OptionButtons.cs",
+   "before_errors": 93,
+   "after_errors": 0,
+   "delta": -93
+  },
+  {
+   "path": "OrderSlotDrag.cs",
+   "before_errors": 60,
+   "after_errors": 0,
+   "delta": -60
+  },
+  {
+   "path": "PainFlash.cs",
+   "before_errors": 37,
+   "after_errors": 0,
+   "delta": -37
+  },
+  {
+   "path": "PartCondition.cs",
+   "before_errors": 118,
+   "after_errors": 0,
+   "delta": -118
+  },
+  {
+   "path": "PlaybackSpeedButton.cs",
+   "before_errors": 154,
+   "after_errors": 0,
+   "delta": -154
+  },
+  {
+   "path": "PoseChangeTalk.cs",
+   "before_errors": 15,
+   "after_errors": 0,
+   "delta": -15
+  },
+  {
+   "path": "RageReaction.cs",
+   "before_errors": 159,
+   "after_errors": 0,
+   "delta": -159
+  },
+  {
+   "path": "Reception/Controllers/CommandExecutor.cs",
+   "before_errors": 422,
+   "after_errors": 0,
+   "delta": -422
+  },
+  {
+   "path": "Reception/Controllers/DanaArmSelector.cs",
+   "before_errors": 4,
+   "after_errors": 0,
+   "delta": -4
+  },
+  {
+   "path": "Reception/Controllers/DanaAssShakeVisual.cs",
+   "before_errors": 12,
+   "after_errors": 0,
+   "delta": -12
+  },
+  {
+   "path": "Reception/Controllers/ExpressionResolver.cs",
+   "before_errors": 288,
+   "after_errors": 0,
+   "delta": -288
+  },
+  {
+   "path": "Reception/Controllers/GuestController.cs",
+   "before_errors": 150,
+   "after_errors": 0,
+   "delta": -150
+  },
+  {
+   "path": "Reception/Controllers/PlayerActionSequencer.cs",
+   "before_errors": 59,
+   "after_errors": 0,
+   "delta": -59
+  },
+  {
+   "path": "Reception/Controllers/PlayerController.cs",
+   "before_errors": 84,
+   "after_errors": 0,
+   "delta": -84
+  },
+  {
+   "path": "Reception/Data/GameState.cs",
+   "before_errors": 17,
+   "after_errors": 0,
+   "delta": -17
+  },
+  {
+   "path": "Reception/UI/ObedienceLevelHint.cs",
+   "before_errors": 83,
+   "after_errors": 0,
+   "delta": -83
+  },
+  {
+   "path": "Reception/Utils/GuestDebugUI.cs",
+   "before_errors": 5,
+   "after_errors": 0,
+   "delta": -5
+  },
+  {
+   "path": "ResultPanel.cs",
+   "before_errors": 216,
+   "after_errors": 0,
+   "delta": -216
+  },
+  {
+   "path": "S1Massage.cs",
+   "before_errors": 181,
+   "after_errors": 0,
+   "delta": -181
+  },
+  {
+   "path": "SMMassage.cs",
+   "before_errors": 109,
+   "after_errors": 0,
+   "delta": -109
+  },
+  {
+   "path": "SRouteMassage.cs",
+   "before_errors": 140,
+   "after_errors": 0,
+   "delta": -140
+  },
+  {
+   "path": "SelfActions.cs",
+   "before_errors": 149,
+   "after_errors": 0,
+   "delta": -149
+  },
+  {
+   "path": "SleepCutController.cs",
+   "before_errors": 248,
+   "after_errors": 0,
+   "delta": -248
+  },
+  {
+   "path": "StatusPageBuilder.cs",
+   "before_errors": 89,
+   "after_errors": 0,
+   "delta": -89
+  },
+  {
+   "path": "SubPoseTogglePill.cs",
+   "before_errors": 105,
+   "after_errors": 0,
+   "delta": -105
+  },
+  {
+   "path": "TMPro/Examples/Benchmark01_UGUI.cs",
+   "before_errors": 19,
+   "after_errors": 0,
+   "delta": -19
+  },
+  {
+   "path": "TMPro/Examples/TMP_TextSelector_A.cs",
+   "before_errors": 25,
+   "after_errors": 0,
+   "delta": -25
+  },
+  {
+   "path": "TooltipPanel.cs",
+   "before_errors": 248,
+   "after_errors": 0,
+   "delta": -248
+  },
+  {
+   "path": "UIManager.cs",
+   "before_errors": 103,
+   "after_errors": 0,
+   "delta": -103
+  },
+  {
+   "path": "VoiceReferenceReel.cs",
+   "before_errors": 230,
+   "after_errors": 0,
+   "delta": -230
+  },
+  {
+   "path": "WRMY/Legal/BuyFullVersionMenu.cs",
+   "before_errors": 269,
+   "after_errors": 0,
+   "delta": -269
+  },
+  {
+   "path": "WRMY/Legal/CreditsMenu.cs",
+   "before_errors": 160,
+   "after_errors": 0,
+   "delta": -160
+  },
+  {
+   "path": "WRMY/Lobby/AnalPulse.cs",
+   "before_errors": 45,
+   "after_errors": 0,
+   "delta": -45
+  },
+  {
+   "path": "WRMY/Lobby/ChatTable.cs",
+   "before_errors": 76,
+   "after_errors": 0,
+   "delta": -76
+  },
+  {
+   "path": "WRMY/Lobby/ChoiceOverlay.cs",
+   "before_errors": 178,
+   "after_errors": 0,
+   "delta": -178
+  },
+  {
+   "path": "WRMY/Lobby/DanaLaundryDay.cs",
+   "before_errors": 38,
+   "after_errors": 0,
+   "delta": -38
+  },
+  {
+   "path": "WRMY/Lobby/EEPRoomTooltip.cs",
+   "before_errors": 129,
+   "after_errors": 0,
+   "delta": -129
+  },
+  {
+   "path": "WRMY/Lobby/EroUnlocks.cs",
+   "before_errors": 44,
+   "after_errors": 0,
+   "delta": -44
+  },
+  {
+   "path": "WRMY/Lobby/FertilityCycle.cs",
+   "before_errors": 130,
+   "after_errors": 0,
+   "delta": -130
+  },
+  {
+   "path": "WRMY/Lobby/FertilityIcon.cs",
+   "before_errors": 48,
+   "after_errors": 0,
+   "delta": -48
+  },
+  {
+   "path": "WRMY/Lobby/FertilityPage.cs",
+   "before_errors": 158,
+   "after_errors": 0,
+   "delta": -158
+  },
+  {
+   "path": "WRMY/Lobby/HStatus.cs",
+   "before_errors": 67,
+   "after_errors": 0,
+   "delta": -67
+  },
+  {
+   "path": "WRMY/Lobby/HStatusPage.cs",
+   "before_errors": 212,
+   "after_errors": 0,
+   "delta": -212
+  },
+  {
+   "path": "WRMY/Lobby/LobbyCuts.cs",
+   "before_errors": 116,
+   "after_errors": 0,
+   "delta": -116
+  },
+  {
+   "path": "WRMY/Lobby/LobbyEasterEggs.cs",
+   "before_errors": 1,
+   "after_errors": 0,
+   "delta": -1
+  },
+  {
+   "path": "WRMY/Lobby/LobbyToast.cs",
+   "before_errors": 137,
+   "after_errors": 0,
+   "delta": -137
+  },
+  {
+   "path": "WRMY/Lobby/MeasureBody.cs",
+   "before_errors": 4,
+   "after_errors": 0,
+   "delta": -4
+  },
+  {
+   "path": "WRMY/Lobby/MeasureDatabasePage.cs",
+   "before_errors": 131,
+   "after_errors": 0,
+   "delta": -131
+  },
+  {
+   "path": "WRMY/Lobby/MeasureDetailPage.cs",
+   "before_errors": 403,
+   "after_errors": 0,
+   "delta": -403
+  },
+  {
+   "path": "WRMY/Lobby/OpeningStageScript.cs",
+   "before_errors": 302,
+   "after_errors": 0,
+   "delta": -302
+  },
+  {
+   "path": "WRMY/Lobby/ProfileArinLook.cs",
+   "before_errors": 182,
+   "after_errors": 0,
+   "delta": -182
+  },
+  {
+   "path": "WRMY/Lobby/SecretCodeWindow.cs",
+   "before_errors": 152,
+   "after_errors": 0,
+   "delta": -152
+  },
+  {
+   "path": "WRMY/Lobby/SensitivityPage.cs",
+   "before_errors": 134,
+   "after_errors": 0,
+   "delta": -134
+  },
+  {
+   "path": "WRMY/Lobby/SpeakerFocus.cs",
+   "before_errors": 107,
+   "after_errors": 0,
+   "delta": -107
+  },
+  {
+   "path": "WRMY/Lobby/StandingFace.cs",
+   "before_errors": 100,
+   "after_errors": 0,
+   "delta": -100
+  },
+  {
+   "path": "WRMY/Lobby/StartButtonGlow.cs",
+   "before_errors": 65,
+   "after_errors": 0,
+   "delta": -65
+  },
+  {
+   "path": "WRMY/Lobby/TimeSlotCard.cs",
+   "before_errors": 203,
+   "after_errors": 0,
+   "delta": -203
+  },
+  {
+   "path": "WRMY/Lobby/XwitterFeed.cs",
+   "before_errors": 131,
+   "after_errors": 0,
+   "delta": -131
+  },
+  {
+   "path": "WRMY/Opening/OpeningCuts.cs",
+   "before_errors": 164,
+   "after_errors": 0,
+   "delta": -164
+  },
+  {
+   "path": "WRMY/Opening/OpeningIntro.cs",
+   "before_errors": 112,
+   "after_errors": 0,
+   "delta": -112
+  },
+  {
+   "path": "WRMY/Opening/PlayerNameEntry.cs",
+   "before_errors": 272,
+   "after_errors": 0,
+   "delta": -272
+  }
+ ],
+ "non_target_marker_changes": [],
+ "regressions": [],
+ "marker_regressions": [],
+ "hard_regressions": [],
+ "conservation": {
+  "target_delta_errors": -295,
+  "non_target_delta_errors": -12540,
+  "total_delta_errors": -12835,
+  "conserved": true
+ },
+ "all_targets_clean": false,
+ "zero_regressions": true
+}
