@@ -20,30 +20,39 @@ or decode MP4 video: those are supplied through the `BootAssetSource`, `BootSave
 `BootMediaPlayer` adapters by `d03`, `d09` and `d11` (or the deterministic memory/synthetic
 adapters used by host tests).
 
-## State graph
+## State graph (fix01: observed original order)
+
+Fresh-launch order confirmed against the original p49/a34 captures and p02:
+`boot_checks -> loading -> language_select -> boot_notice -> splash -> boot_logo -> title`.
+`loading` and `boot_checks` are host preflight phases that draw no frame; the
+first visible frame is Language Select. Splash was moved after Legal Notice and
+before the localized logo movie (previously it was routed from `boot_checks`).
 
 ```text
 [install: deferred push]
         |
         v
-  boot_checks --(splash enabled && not -NOSPLASH)--> splash --> loading
-        |                                                      ^
-        +------------------------------------------------------+
-        |
-        v
-     loading --(should_play_boot_flow)--> boot_notice --> boot_logo --+
-        |                                                             |
-        +--(should_play_boot_flow == false)---------------------------+
-        |                                                             |
-        v                                                             |
-  language_select <---(needs_language_select)-------------------------+
-        |                                                             |
-        +----------------------------> title <-------------------------+
-        |
-  (any failure in boot_checks / loading / boot_notice / boot_logo / language_select)
-        v
-      error --(confirm: retry)--> boot_checks
-      error --(cancel)--> clear stack + request quit
+  boot_checks --(always; checks assets/save/config)--> loading
+        |                                               |
+        |  (missing asset / load timeout)               +--(needs_language_select)--> language_select
+        |                                               |                                  |
+        |                                               |  (confirm: apply+save)           |
+        |                                               |                                  v
+        |                                               +--(all loaded && elapsed >= min_loading_seconds)--> route_to_boot_stage
+        v                                                                                                   |
+      error --(confirm: retry)--> boot_checks                                                                 v
+      error --(cancel)--> clear stack + request quit        route_to_boot_stage:
+                                                              !should_play_boot_flow -> title
+                                                              should_play_boot_flow  -> boot_notice
+                                                                  --(Confirm/Cancel at/after min_input_seconds;
+                                                                     never auto-advances when notice_auto_advance=false)-->
+                                                              [splash when show_splash && !skip_splash]
+                                                                  --(elapsed >= splash_lead_in + splash_seconds,
+                                                                     or Confirm/Cancel at/after splash_lead_in)-->
+                                                              boot_logo
+                                                                  --(media Finished, or Confirm/Cancel at/after min_input_seconds;
+                                                                     saves has_played_boot_flow)-->
+                                                              title
 ```
 
 `title` is terminal for this module unless r01 handles a title action; Exit clears the stack and
@@ -88,30 +97,30 @@ quit from any boot state.
 | `boot_checks` | Valid saved language exists | `needs_language_select=false`; active language from save; compute logo variant via exact switch | stay | b15 section 8 later-runs row; `WB_Title_Logo.Update Image` (u5) | Confirmed logo switch; policy inferred |
 | `boot_checks` | `switches.replay_boot_flow \|\| !has_played_boot_flow` | `should_play_boot_flow=true` (else false) | stay | `HasPlayedBootFlow`/`ShouldPlayBootFlow`; b15 checklist items 8/15; replay switch from item 3 | Core gate confirmed; exact skip branch hypothesis (u5) |
 | `boot_checks` | `offline == false` and `initialize_online` bound | Call adapter once; false is non-fatal (`online_available=false`) | stay | `-NoEOS` `0x7554ae0`, Steam/EOS config; b15 section 7 + checklist item 16 | Policy inferred; offline default is clean-room |
-| `boot_checks` | `show_splash && !switches.skip_splash` | Route to splash | `splash` | `FPlatformSplash::Show()` `0x75534b0`, `WindowsApplication.ShowSplash`, `-NOSPLASH` `0x69e8698`; b15 checklist item 5 | Optional clean-room splash; behavior inferred |
-| `boot_checks` | No splash | Route to loading | `loading` | No project splash asset; `Boot.umap` loading in b15 item 6 | Inferred |
-| `splash` | Confirm/Cancel and `splash_skippable` | Trace skip, route to loading | `loading` | b15 checklist item 3/5 (`-NoSplash`/skip-splash) | Inferred clean-room splash |
-| `splash` | Confirm/Cancel and not skippable | Increment `ignored_inputs`, trace ignored | stay | Defensive config behavior | Inferred |
-| `splash` | Update: elapsed >= `splash_seconds` | Trace `splash_timeout`, route to loading | `loading` | Splash timing unresolved; synthetic clean-room duration | Synthetic |
+| `boot_checks` | Always after checks/online init (fix01) | Record gate flags; route to loading | `loading` | p49/a34 fresh-launch order: Language Select is the first visible frame, splash comes after Legal Notice | Confirmed by p49/a34 capture |
+| `splash` | Confirm/Cancel before `splash_lead_in_seconds` | Increment `ignored_inputs`, trace ignored | stay | Original dark lead-in is not skippable (p49/a34, fix01) | Observed capture timing |
+| `splash` | Confirm/Cancel at/after `splash_lead_in_seconds` and `splash_skippable` | Trace skip, mark `splash_completed`, route to next boot stage | `boot_logo` / next stage | b15 checklist item 3/5 (`-NoSplash`/skip-splash) | Inferred skippable window |
+| `splash` | Confirm/Cancel at/after lead-in and not skippable | Increment `ignored_inputs`, trace ignored | stay | Defensive config behavior | Inferred |
+| `splash` | Update: elapsed >= `splash_lead_in_seconds + splash_seconds` | Trace `splash_timeout`, mark `splash_completed`, route to next boot stage | `boot_logo` / next stage | Dark lead-in + white Alliance Arts card duration bounded by p49/a34 captures (fix01) | Observed capture timing |
 | `loading` | Enter | Preflight every `required_assets` with `has_asset`; any missing -> `AssetMissing`; call `begin_load` on all; any false -> `AssetLoadFailed` | stay / `error` | b15 item 6 (`Boot.umap`, `BP_GameMode_Boot`, `BP_PlayerController_Boot`, `WB_Boot`, `WB_LanguageSelect`, `WB_Title`, `WB_Title_Logo`, `WB_Setting`, `CS_Title_*`) and item 7 (atomic/versioned, recover) | Asset IDs confirmed names; preflight semantics inferred |
-| `loading` | Update: poll assets; all loaded AND elapsed >= `min_loading_seconds` | If `should_play_boot_flow` -> notice; else if `needs_language_select` -> language; else -> title | `boot_notice` / `language_select` / `title` | b15 section 8 + checklist items 9/10/15; map/asset load before boot flow in section 1 | Sequencing hypothesis grounded in b15 |
+| `loading` | Update: poll assets; all loaded AND elapsed >= `min_loading_seconds` | If `needs_language_select` -> language_select; else `route_to_boot_stage` (`boot_notice` if `should_play_boot_flow`, else `title`) | `language_select` / `boot_notice` / `title` | p49/a34 fresh-launch order (Language Select before Legal Notice); b15 section 8 + checklist items 9/10/15 | Observed order |
 | `loading` | Update: elapsed >= `load_timeout_seconds` before all loaded | Set `AssetLoadTimeout` with loaded/total detail | `error` | No explicit original timeout string; defensive clean-room policy | Inferred |
 | `boot_notice` | Enter | Trace notice source (`table=DA_LocalizeTextData_UI heading=SYS_ATTENTION_010 body=SYS_ATTENTION_020` when no override) and auto-advance flag | stay | WB_Boot `TextBlock_Heading`/`TextBlock_Body` bindings (u1); `Start_INST` timeline (u2); `BootNoticeAutoAdvance` UTF-16 `0x793cd58` | Confirmed keys/timeline; override seam and auto-advance policy inferred |
 | `boot_notice` | Confirm/Cancel before `min_input_seconds` | Increment `ignored_inputs`, trace ignored | stay | `MinInputTime` reflected on `BCS_BootNoticeWidget`; `bSkipped`, `WaitDelayOrInput`; `Start_INST` has no input gate metadata | Timing gate inferred; CDO value synthetic |
-| `boot_notice` | Confirm/Cancel at/after `min_input_seconds` | Increment `notice_skips`, trace skip, enter logo | `boot_logo` | `SkipButton` (`WB_Common_SkipButton_C`), `InterruptInputAction`, `IsSkipping`; b15 section 3 | Confirmed concept; exact gate value unresolved |
-| `boot_notice` | Update: `notice_auto_advance` and elapsed >= `hold_seconds` | Trace hold_time advance, enter logo | `boot_logo` | `Start_INST` 0.5 s fade-in + 4.5 s hold + 0.5 s fade-out = 5.5 s animation (u2); `BootNoticeAutoAdvance`, `HoldTime`/`FadeInEndTime` CDO unresolved | Animation timeline confirmed; host `hold_seconds` synthetic |
-| `boot_notice` | Update: `!notice_auto_advance` and elapsed >= `timeout_seconds` | Trace timeout advance, enter logo | `boot_logo` | `TimeoutSeconds`, `BootNoticeAutoAdvance` | Confirmed fields; semantics/value inferred |
+| `boot_notice` | Confirm/Cancel at/after `min_input_seconds` | Increment `notice_skips`, mark `notice_completed`, `route_to_boot_stage` (splash if enabled, else logo) | `splash` / `boot_logo` / next stage | `SkipButton` (`WB_Common_SkipButton_C`), `InterruptInputAction`, `IsSkipping`; p49/a34 ENTER dismissal at 43.2 s; b15 section 3 | Confirmed interaction |
+| `boot_notice` | Update: `notice_auto_advance` and elapsed >= `hold_seconds` | Trace hold_time advance, mark `notice_completed`, `route_to_boot_stage` | next stage | `Start_INST` 0.5 s fade-in + 4.5 s hold + 0.5 s fade-out = 5.5 s animation (u2); opt-in only (default `false`) | Animation timeline confirmed; auto-advance disabled by default |
+| `boot_notice` | Update: `!notice_auto_advance` | No timeout; wait indefinitely for user Confirm/Cancel | stay | Original Legal Notice waits for ENTER (p49/a34: shown 41.5 s, dismissed 43.2 s); fix01 removed the old forced timeout | Observed original behavior |
 | `boot_logo` | Enter | Select localized URI/logo variant by confirmed switch, call `media->play(uri, fallback_duration)`; false -> `MediaPlaybackFailed` | stay / `error` | `RequestStart` Fam clip -> `Play LogoMovie` -> `GetLocalizedLogoMovie` -> `OpenSourceLatent` -> `BeginLogoMovie(MediaPlayer/MP_Logo)`; `AA_logo`/`MP_Logo_Video_Mat`; `T_PRERENDER_OP_*` MP4 (u3/u5/u7) | Confirmed media path; adapter mapping to PS4 decoder is clean-room |
 | `boot_logo` | Confirm/Cancel before `min_input_seconds` | Increment `ignored_inputs`, trace ignored | stay | `MinInputTime` reflected; `bSkipped` | Gate inferred |
-| `boot_logo` | Confirm/Cancel at/after `min_input_seconds` | Increment `logo_skips`, trace skip, call `media->stop()`, complete flow | `language_select` / `title` | `bSkipped`, `bWasInterrupted`, `IsSkipping`, `HandleLogoMovieEndReached`; `OnLogoMovieFinished(bSkipped)` calls `OnFinishFadeOut` | Confirmed hooks; exact skip edge behavior inferred |
-| `boot_logo` | Update: media reports `Finished` | Trace `logo_finished`, complete flow | `language_select` / `title` | `OnLogoMovieFinished`, `OnFinishFadeOut`, `HandleLogoMovieEndReached` (u3) | Confirmed hooks; backend behavior unresolved (u7) |
+| `boot_logo` | Confirm/Cancel at/after `min_input_seconds` | Increment `logo_skips`, trace skip, call `media->stop()`, complete flow | `title` (or `language_select` only if a direct caller still needs it) | `bSkipped`, `bWasInterrupted`, `IsSkipping`, `HandleLogoMovieEndReached`; `OnLogoMovieFinished(bSkipped)` calls `OnFinishFadeOut` | Confirmed hooks; exact skip edge behavior inferred |
+| `boot_logo` | Update: media reports `Finished` | Trace `logo_finished`, complete flow | `title` (or `language_select` only if a direct caller still needs it) | `OnLogoMovieFinished`, `OnFinishFadeOut`, `HandleLogoMovieEndReached` (u3) | Confirmed hooks; backend behavior unresolved (u7) |
 | `boot_logo` | Update: media reports `Failed` or `Stopped` | Set `MediaPlaybackFailed` | `error` | Defensive handling for `LogoMediaPlayer`; b15 open question u7 | Inferred |
-| `boot_logo` | Complete flow (finished or skipped) | Transactionally set `has_played_boot_flow=true`, save system data (failure -> `SaveWriteFailed`), then route language if `needs_language_select`, else title | `language_select` / `title` | `HasPlayedBootFlow`/`ShouldPlayBootFlow`; b15 section 8 save row and checklist items 11/15 | Write point inferred; save fields confirmed names |
+| `boot_logo` | Complete flow (finished or skipped) | Transactionally set `has_played_boot_flow=true`, save system data (failure -> `SaveWriteFailed`), mark `logo_completed`, then `route_to_boot_stage` -> title | `title` / next stage | `HasPlayedBootFlow`/`ShouldPlayBootFlow`; b15 section 8 save row and checklist items 11/15 | Write point inferred; save fields confirmed names |
 | `language_select` | Navigate Up/Left or Down/Right | Move highlight -1/+1 wrapping across 15 languages; highlight only (active language unchanged) | stay | `WB_LanguageSelect` `0x8c199`, 15-language list `DefaultGame.ini:533-547`, `SetLanguageByIndex` `0x7929a48` | Navigation mapping inferred clean-room |
 | `language_select` | Cancel | Increment `ignored_inputs`, trace ignored | stay | First language select is required; `b15` section 4 does not define cancel | Inferred |
 | `language_select` | Confirm, `apply_language` returns false | Set `LanguageApplyFailed`; no save | `error` | `HandleLanguageDecided`, `SetLanguageByIndex`, `SaveCurrentLanguageIfNotSaved`; b15 section 4 | Inferred transactional policy |
 | `language_select` | Confirm, save returns false | Set `SaveWriteFailed`; in-memory data unchanged | `error` | `SaveCurrentLanguageIfNotSaved` `0x79298f8`; b15 checklist item 11 | Inferred transactional policy |
-| `language_select` | Confirm, apply + save succeed | Store `has_saved_language=true`, `language_code`; update active language and logo variant; clear `needs_language_select`; route title | `title` | `SaveCurrentLanguageIfNotSaved`, `GetLocalizedLogoMovie`; b15 checklist items 11/12 | Confirmed concepts; order inferred |
+| `language_select` | Confirm, apply + save succeed | Store `has_saved_language=true`, `language_code`; update active language and logo variant; clear `needs_language_select`; `route_to_boot_stage` (notice if should play boot flow, else title) | `boot_notice` / `title` | `SaveCurrentLanguageIfNotSaved`, `GetLocalizedLogoMovie`; p49/a34 order (Language Select -> Legal Notice); b15 checklist items 11/12 | Observed order |
 | `title` | Enter | Set `title_reached=true`, enable Continue iff `has_game_save`; reset selection to New Game if Continue disabled | stay | `WB_Title` `0x92be2`, `WB_Title_Logo` `0x8d5e8`, `CS_Title_*`; b15 section 5 | Menu composition inferred |
 | `title` | Navigate Up/Down | Wrap through NewGame, Continue, Settings, Exit, skipping Continue when `!has_game_save` | stay | `CS_Title_NewGame/Continue/Settings/Exit`; b15 section 5 | Order and skip policy inferred |
 | `title` | Cancel | Increment `ignored_inputs`, trace ignored | stay | No back action defined on title | Inferred |
@@ -127,10 +136,13 @@ quit from any boot state.
 - **First-run condition**: `should_play_boot_flow = replay_boot_flow || !has_played_boot_flow`.
   `has_played_boot_flow` becomes true and is saved only after the logo finishes or is skipped. If the
   save fails the state machine enters `error` and does not route to title; retry re-runs checks.
+  Fresh profiles resolve Language Select before the boot flow (p49/a34), so the flow order is
+  language_select (if needed) -> boot_notice -> [splash] -> boot_logo -> title.
 - **Language condition**: `needs_language_select = !(has_saved_language && language supported)`.
   Confirming applies culture before saving; a rejected culture (`apply_language` false) or save
   failure leaves persisted state unchanged. Unsupported saved cultures are normalized to "not
-  saved" so the picker reappears.
+  saved" so the picker reappears. Confirming Language Select routes through `route_to_boot_stage`
+  (Legal Notice next on a fresh profile, Title on a returned profile).
 - **Logo variant**: `logo_variant_for_language` mirrors the confirmed `WB_Title_Logo.Update Image`
   switch: exact case-insensitive `ja` -> JP, `zh-Hans` -> SC, everything else (including `zh-Hant`,
   `zh`, `jp`) -> EN.
@@ -138,19 +150,26 @@ quit from any boot state.
   `save_recovered=true`, and the next successful flow/language save overwrites the bad slot.
   `BootErrorCode::SaveReadFailed` exists in the enum for future strict policies but is not emitted
   by the default recovery path.
-- **Timing model**: `BootTiming` retains deterministic host scheduling defaults (seconds):
-  `splash_seconds=0.10`, `min_loading_seconds=0.05`, `load_timeout_seconds=10.0`,
-  `fade_in_seconds=0.25`, `hold_seconds=0.75`, `min_input_seconds=0.50`, `timeout_seconds=5.0`,
-  `logo_fallback_duration_seconds=40.541667`. Only `logo_fallback_duration_seconds` is confirmed
-  from the original containers (`T_PRERENDER_OP_*` duration 40.541667 s); the remaining values are
-  synthetic/inferred (u2). `validate_boot_config` enforces finite/non-negative values,
-  `load_timeout >= min_loading`, `fade_in <= hold <= timeout`, and `min_input <= timeout`.
+- **Timing model (fix01)**: `BootTiming` defaults (seconds):
+  `fade_in_seconds=0.5`, `hold_seconds=4.5`, `min_input_seconds=0.5`,
+  `splash_lead_in_seconds=4.0`, `splash_seconds=11.5`, `min_loading_seconds=0.05`,
+  `timeout_seconds=5.5`, `load_timeout_seconds=10.0`,
+  `logo_fallback_duration_seconds=40.541667`. Splash lead-in (dark) + white card
+  (`splash_seconds`) are bounded by the original p49/a34 captures (dark band ~t=224,
+  white card ~t=354 at 60 Hz); notice fade-in/hold follow the confirmed `WB_Boot Start_INST`
+  timeline; the logo duration is confirmed from `T_PRERENDER_OP_*` (40.541667 s). Host
+  values are still deterministic scheduler defaults because `BCS_BootNoticeWidget` /
+  splash CDO float values are only partially confirmed (u2). `notice_auto_advance=false`
+  by default, so `hold_seconds` only acts when a caller opts in; `timeout_seconds` is
+  retained for validation/caller scripts, not a forced notice advance.
+  `validate_boot_config` enforces finite/non-negative values, `load_timeout >= min_loading`,
+  `fade_in <= hold <= timeout`, and `min_input <= timeout`.
 - **Confirmed notice timeline evidence**: `BootNoticeTimelineEvidence` /
   `confirmed_notice_timeline` records the original `WB_Boot Start_INST` animation metadata
   (0.5 s fade-in, 4.5 s hold, 0.5 s fade-out; 5.5 s total; 60000 ticks/s; playback range
-  0..330001 exclusive; 1.0 s `T_FAM_STANDBY_A_TYPEC_07` clip). It is descriptive evidence only; it
-  does not silently replace the host `BootTiming` scheduler because the `BCS_BootNoticeWidget`
-  CDO float defaults remain unresolved.
+  0..330001 exclusive; 1.0 s `T_FAM_STANDBY_A_TYPEC_07` clip). `fade_in_seconds`/`hold_seconds`
+  mirror this timeline; the notice stays on screen until the user confirms because the original
+  Legal Notice waits for ENTER (p49/a34: shown 41.5 s, dismissed 43.2 s).
 - **Trace**: every enter/exit/event/decision appends `{tick, sequence, action, state, detail}`.
   `BootFlow::format_trace` renders `<sequence>|<tick>|<action>|<state>[|<detail>]` lines joined by
   `\n`; `BootFlow::hash_trace` returns a 16-char lowercase FNV-1a 64-bit hex digest of that text.
@@ -211,17 +230,23 @@ code/tests:
    one logical MP4 URI per variant through `BootMediaPlayer`; adapter owns decoder/backend mapping.
 5. **Notice/logo timing** - `logo_fallback_duration_seconds=40.541667` is confirmed from the MP4
    containers; `Start_INST` metadata (0.5 s/4.5 s/0.5 s, 5.5 s total) is recorded in
-   `confirmed_notice_timeline`; other `BootTiming` defaults and `BCS_BootNoticeWidget` CDO float
-   defaults (`HoldTime`/`FadeInEndTime`/`MinInputTime`/`TimeoutSeconds`) remain synthetic/unresolved
-   (b18 u2). `BootNoticeAutoAdvance=true` default is inferred from the property name.
+   `confirmed_notice_timeline` and mirrored by `fade_in_seconds`/`hold_seconds`; the splash
+   lead-in/white card (`4.0 s` + `11.5 s`) are bounded by the original p49/a34 captures; other
+   `BootTiming` defaults and `BCS_BootNoticeWidget` CDO float defaults
+   (`HoldTime`/`FadeInEndTime`/`MinInputTime`/`TimeoutSeconds`) remain synthetic/unresolved
+   (b18 u2). `notice_auto_advance=false` matches the observed original Legal Notice, which waits
+   for ENTER (p49/a34).
 6. **Notice text** - confirmed keys are `DA_LocalizeTextData_UI` `SYS_ATTENTION_010` (heading) and
    `SYS_ATTENTION_020` (body) with 15 localized strings (b18 u1); `SYS_STARTUP_000/010` are
    unrelated System-table entries. `BootOptions.notice_text` remains an optional UI/localization
    override seam; no override string is invented in code.
 7. **Boot map load/asset preflight** - logical asset identifiers mirror the 12 confirmed boot/title
    assets; preflight-before-load and timeout behavior are clean-room contracts.
-8. **Splash** - disabled by default because no project splash asset/`StartupMovies` exists; optional
-   clean-room splash supports `-NOSPLASH`/skip-splash and synthetic timeout.
+8. **Splash** - enabled by default (`show_splash=true`, fix01) and placed after Legal Notice and
+   before the localized logo movie, matching p49/a34: dark lead-in (`splash_lead_in_seconds=4.0`,
+   not skippable), then white Alliance Arts card (`splash_seconds=11.5`, skippable after lead-in);
+   supports `-NOSPLASH`/skip-splash. The duration is bounded from captures, not decoded from a
+   committed splash asset (`StartupMovies` has no override).
 9. **Save shape and recovery** - `BootSystemData` is a minimal clean-room projection; the original
    `BCS_SystemSaveGame` class reflects only `SaveDataVersion` (IntProperty) and `CultureName`
    (StrProperty) (b18 u4). `HasPlayedBootFlow`/`language`/`NoLanguageSelect` storage keys and the
