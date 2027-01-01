@@ -1,0 +1,126 @@
+{
+  "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "exe_size": 151393064,
+  "checks": [
+    {
+      "check": "exe_identity",
+      "ok": true,
+      "detail": "size=151393064 sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    },
+    {
+      "check": "wait_bytes",
+      "ok": true,
+      "detail": "4883ec28f30f108980000000e80f75ffffb0014883c428c3"
+    },
+    {
+      "check": "wait_shape",
+      "ok": true,
+      "detail": "14448f1f0: sub rsp, 0x28; 14448f1f4: movss xmm1, dword ptr [rcx + 0x80]; 14448f1fc: call 0x144486710; 14448f201: mov al, 1; 14448f203: add rsp, 0x28; 14448f207: ret "
+    },
+    {
+      "check": "wait_helper_markers",
+      "ok": true,
+      "detail": "{\"abort_xorps_zero\": true, \"alloc_0x28\": true, \"cb_144486980_lea\": true, \"cmd4d_set\": true, \"cmd_init_call_144486310\": true, \"ctx135_check\": true, \"delayed_path_144485d00\": true, \"fallback_cb_144486cf0\": true, \"fallback_handle_plus58\": true, \"handle_plus50\": true, \"immediate_path_144485fc0\": true, \"maxss_delay_zero\": true, \"vtable170_call\": true, \"weakctx_141504aa0\": true}"
+    },
+    {
+      "check": "wait_callback_markers",
+      "ok": true,
+      "detail": "{\"cmd4c_zero\": true, \"current_cmd_cmp\": true, \"gen_cmp\": true, \"seq_cmp\": true, \"set_cmd4c\": true, \"state1\": true, \"state2\": true, \"tail_resume_14448a680\": true, \"weakctx_141504aa0\": true}"
+    },
+    {
+      "check": "jump_execute_shape",
+      "ok": true,
+      "detail": "14448e4d0: push rbx; 14448e4d2: sub rsp, 0x20; 14448e4d6: mov rbx, rcx; 14448e4d9: add rcx, 0x30; 14448e4dd: call 0x141504aa0; 14448e4e2: test rax, rax; 14448e4e5: je 0x14448e4f2; 14448e4e7: mov rdx, rbx; 14448e4ea: mov rcx, rax; 14448e4ed: call 0x14448aa80; 14448e4f2: xor al, al; 14448e4f4: add rsp, 0x20; 14448e4f8: pop rbx; 14448e4f9: ret "
+    },
+    {
+      "check": "jump_register_markers",
+      "ok": true,
+      "detail": "{\"cmp_rax_rdx\": true, \"current_cmd_plus_c8\": true, \"gen_cmp\": true, \"seq_cmp\": true, \"state3\": true, \"state4\": true, \"store_ctx_b8\": true}"
+    },
+    {
+      "check": "e7a0_not_function_start",
+      "ok": true,
+      "detail": "pdata_begin=False enclosing_function_start=0x14448e6fa"
+    },
+    {
+      "check": "jump_handler_entry_markers",
+      "ok": true,
+      "detail": "{\"clear_ctx_b8\": true, \"gen_cmp\": true, \"load_ctx_b8\": true, \"state3\": true, \"state4\": true, \"vtable_global_14891bb00\": true}"
+    },
+    {
+      "check": "random_iat_slots",
+      "ok": true,
+      "detail": "rand@0x1468f2e28='rand' finite@0x1468f2910='_finite'"
+    },
+    {
+      "check": "random_constants",
+      "ok": true,
+      "detail": "scale@0x146952cb4=0x38000100 one@0x146926338=0x3f800000"
+    },
+    {
+      "check": "random_single_rand_call",
+      "ok": true,
+      "detail": "rand_calls=['0x14448e7e8']"
+    },
+    {
+      "check": "random_finite_calls",
+      "ok": true,
+      "detail": "finite_calls=['0x14448e7d2', '0x14448e845', '0x14448e8a5']"
+    },
+    {
+      "check": "random_order_and_markers",
+      "ok": true,
+      "detail": "{\"cache_weights_loop_range\": true, \"count_check_after_rand\": true, \"cumulative_comisd_ja_e8b8\": true, \"cvtdq2ps\": true, \"cvtss2sd_e887\": true, \"fail_xor_bl\": true, \"fallback_last_positive_e8c4\": true, \"fname_selected_candidate_14755f980\": true, \"frame_push_144486e60\": true, \"last_fail_e870\": true, \"last_positive_e854\": true, \"mask_7fff\": true, \"maxss_e882\": true, \"minss_after_validation_e879\": true, \"mulss_scale\": true, \"rand_at_e7e8\": true, \"selected_candidate_append\": true, \"success_bl1\": true, \"sum_loop_addsd_e84f\": true, \"threshold_mulsd_e88c\": true, \"total_fail_e866\": true}"
+    },
+    {
+      "check": "cond_random_markers",
+      "ok": true,
+      "detail": "{\"and_7fff\": true, \"comiss_prob_roll\": true, \"cvtdq2ps\": true, \"load_prob_plus38\": true, \"maxss_zero\": true, \"minss_one\": true, \"mulss_scale\": true, \"rand_call_first_e6a9\": true, \"seta_strict_above\": true}"
+    },
+    {
+      "check": "cond_random_ctor_default_0_5f",
+      "ok": true,
+      "detail": "14448f660: push rbx; 14448f662: sub rsp, 0x20; 14448f666: mov rbx, rcx; 14448f669: call 0x1414f2300; 14448f66e: mov rdx, rax; 14448f671: mov rcx, rbx; 14448f674: call 0x14447e970; 14448f679: lea rax, [rip + 0x30d6828]; 14448f680: mov dword ptr [rbx + 0x38], 0x3f000000; 14448f687: mov qword ptr [rbx], rax; 14448f68a: mov rax, rbx; 14448f68d: add rsp, 0x20; 14448f691: pop rbx; 14448f692: ret ; 14448f693: int3 ; 14448f694: int3 ; 14448f695: int3 ; 14448f696: int3 ; 14448f697: int3 ; 14448f698: int3 ; 14448f699: int3 ; 14448f69a: int3 ; 14448f69b: int3 ; 14448f69c: int3 ; 14448f69d: int3 ; 14448f69e: int3 ; 14448f69f: int3 "
+    },
+    {
+      "check": "float32_roll_r32767_is_1_0",
+      "ok": true,
+      "detail": "native=1 bits=0x3f800000 old_double=0.99999999906867743"
+    },
+    {
+      "check": "float32_roll_r16384",
+      "ok": true,
+      "detail": "native=0.5000152587890625 bits=0x3f000100"
+    },
+    {
+      "check": "random_tiny_weight_counterexample",
+      "ok": true,
+      "detail": "weights=[1.0, 1.000000013351432e-10] total=1.0000000001 native_roll=1 old_roll=0.99999999906867743 old_pick=0 native_pick=1"
+    },
+    {
+      "check": "condition_random_counterexamples",
+      "ok": true,
+      "detail": "{\"prob0_5_r16383_true\": true, \"prob0_5_r16384_false\": true, \"prob0_6_r16384_true\": true, \"prob1_0_r32767_strict_false\": true, \"prob_1_0_r0_true\": true, \"prob_nan_minss_1_0_r32767_false\": true, \"prob_neg_inf_clamped_0_false\": true, \"prob_pos_inf_clamped_1_r0_true\": true}"
+    },
+    {
+      "check": "random_failed_still_consumes_rand",
+      "ok": true,
+      "detail": "failed_random consumed first rand=32767 -> next value 0 -> Condition_Random(1.0)=True; WIP order would see 32767 -> Condition_Random(1.0)=False"
+    },
+    {
+      "check": "random_empty_candidates_consumes_rand",
+      "ok": true,
+      "detail": "empty candidates still consumed rand: {'pick': None, 'roll': 1.0, 'rand_left': []}"
+    },
+    {
+      "check": "wait_seconds_float32_precision",
+      "ok": true,
+      "detail": "property 0.1 -> native float32 0.10000000149011612 (bits 0x3dcccccd) vs double 0.10000000000000001"
+    }
+  ],
+  "summary": {
+    "checks": 23,
+    "pass": 23,
+    "fail": 0
+  }
+}
