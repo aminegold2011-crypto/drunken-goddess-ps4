@@ -1,0 +1,1095 @@
+{
+ "schema": "dgps4.par01.agent5.original-input-contract/1",
+ "source": "local original-ue5-core cache (not committed)",
+ "original_root": "C:\\dgps4-cache\\original",
+ "loose_inventory": {
+  "file_count": 108,
+  "total_bytes": 1195382739,
+  "top_level_counts": {
+   ".dgps4-core-ready-v1": 1,
+   "Engine": 88,
+   "PUKEY_GODDESS_SHOT_TRICK.exe": 1,
+   "PUKEY_GODDESS_SHOT_TRICK": 18
+  }
+ },
+ "key_files": {
+  "PUKEY_GODDESS_SHOT_TRICK.exe": {
+   "bytes": 736048,
+   "sha256": "dfbaba080d024d80800c4b28fb36b13369e474a72083ab16439cbe0223a7c41a"
+  },
+  "PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe": {
+   "bytes": 151393064,
+   "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak": {
+   "bytes": 592471391,
+   "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+  },
+  "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.ucas": {
+   "bytes": 390163568,
+   "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b"
+  },
+  "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.utoc": {
+   "bytes": 849459,
+   "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0"
+  },
+  "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.ucas": {
+   "bytes": 3485872,
+   "sha256": "40c9c3bb050cf4eaf2c863e80603dae1b67347465b276fccf5de6bcacef17412"
+  },
+  "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.utoc": {
+   "bytes": 842,
+   "sha256": "df13f8e852adcf1deefc024e1507c7e576e9f81c246750a4428d9696ff2d6ada"
+  },
+  "Engine/Config/StagedBuild_PUKEY_GODDESS_SHOT_TRICK.ini": {
+   "bytes": 3,
+   "sha256": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+   "content_hex": "efbbbf",
+   "content_ascii": "..."
+  },
+  "Engine/Binaries/ThirdParty/Steamworks/Steamv164/Win64/steam_settings/steam_appid.txt": {
+   "bytes": 8,
+   "sha256": "f609cbc5e0005ddcec8b4446c55d70f6ebd645b467d33db8dba839f2ed607feb",
+   "content_hex": "343135303732300a",
+   "content_ascii": "4150720."
+  },
+  "Engine/Binaries/ThirdParty/Steamworks/Steamv164/Win64/steam_settings/supported_languages.txt": {
+   "bytes": 117,
+   "sha256": "4e615a6d24bf669bb98fdcc4bcb9f6268e439236d6dbbfcffe145f5de849edd2"
+  }
+ },
+ "steam_input_vdfs": {
+  "game_actions_4150720.vdf": {
+   "bytes": 2961,
+   "sha256": "008b6a2eb3fdcb00e7524b8034a604c5dd355b1ea40fbb19983433328a1e55b4"
+  },
+  "ps4_controller.vdf": {
+   "bytes": 7989,
+   "sha256": "5cf4468388333de4d2f38412456e804faac6e7d9b9a11ccc03b4cfaf6cf7af17"
+  },
+  "ps5_controller.vdf": {
+   "bytes": 7985,
+   "sha256": "e69dda08803e511d490b07d57373fd92d2f36caa6da8e171e86cb987446f6711"
+  },
+  "ps5_edge_controller.vdf": {
+   "bytes": 8000,
+   "sha256": "6575f7d33cb984a7e5fefa5afe090685220b4621380f7e31dbc9d4e163e6355b"
+  },
+  "steam_controller_2026.vdf": {
+   "bytes": 8580,
+   "sha256": "4cae2d80b8d6f1aff0ab6f452eccdefae2b3fb53094e4b6f208495b39eeb1202"
+  },
+  "steam_deck_controller.vdf": {
+   "bytes": 8555,
+   "sha256": "0dac56d379e543b2d9acd1bd781d0f9c8d0abbbef01b2ba68f7ef65fc3140055"
+  },
+  "switch2_pro_controller.vdf": {
+   "bytes": 8017,
+   "sha256": "a1e926d1ff6a9a1b1c1058895ea72c3d2f5000291bfb3b2b79ebec36a47713e3"
+  },
+  "switch_joycon_pair_controller.vdf": {
+   "bytes": 8006,
+   "sha256": "e698341749b116d2ab0421590963506229e014f12e49e3d557e4ef0be060217d"
+  },
+  "switch_pro_controller.vdf": {
+   "bytes": 8012,
+   "sha256": "829adce8dd4bd35f84afc307d970c2cea9521a92fe580f7d334d66f1db8c3e81"
+  },
+  "xbox_controller.vdf": {
+   "bytes": 7979,
+   "sha256": "300d3e2375c5bf2a514ce8e205debabe51ea940f0087ed919ea5442089c8e903"
+  }
+ },
+ "pe": {
+  "launcher": {
+   "file_size": 736048,
+   "pe_offset": "0x110",
+   "signature": "PE\u0000\u0000",
+   "machine": "0x8664",
+   "sections_count": 6,
+   "timestamp": "0xb97608d",
+   "optional_magic": "0x20b",
+   "entry_rva": "0x2848",
+   "image_base": "0x140000000",
+   "subsystem": 2,
+   "size_of_image": 741376,
+   "sections": [
+    {
+     "name": ".text",
+     "vsize": 86048,
+     "vaddr": 4096,
+     "raw_size": 86528,
+     "raw_ptr": 1024
+    },
+    {
+     "name": ".rdata",
+     "vsize": 46450,
+     "vaddr": 94208,
+     "raw_size": 46592,
+     "raw_ptr": 87552
+    },
+    {
+     "name": ".data",
+     "vsize": 6192,
+     "vaddr": 143360,
+     "raw_size": 3072,
+     "raw_ptr": 134144
+    },
+    {
+     "name": ".pdata",
+     "vsize": 4776,
+     "vaddr": 151552,
+     "raw_size": 5120,
+     "raw_ptr": 137216
+    },
+    {
+     "name": ".rsrc",
+     "vsize": 575728,
+     "vaddr": 159744,
+     "raw_size": 576000,
+     "raw_ptr": 142336
+    },
+    {
+     "name": ".reloc",
+     "vsize": 1664,
+     "vaddr": 737280,
+     "raw_size": 2048,
+     "raw_ptr": 718336
+    }
+   ],
+   "imports": {
+    "dlls": [
+     {
+      "dll": "KERNEL32.dll",
+      "functions": 78
+     },
+     {
+      "dll": "USER32.dll",
+      "functions": 2
+     },
+     {
+      "dll": "ADVAPI32.dll",
+      "functions": 3
+     },
+     {
+      "dll": "SHELL32.dll",
+      "functions": 1
+     },
+     {
+      "dll": "SHLWAPI.dll",
+      "functions": 3
+     },
+     {
+      "dll": "VERSION.dll",
+      "functions": 3
+     }
+    ],
+    "descriptor_count": 6,
+    "function_count": 90
+   },
+   "delay_import_rva": "0x0",
+   "delay_import_size": 0
+  },
+  "shipping": {
+   "file_size": 151393064,
+   "pe_offset": "0x220",
+   "signature": "PE\u0000\u0000",
+   "machine": "0x8664",
+   "sections_count": 8,
+   "timestamp": "0x8ed99cff",
+   "optional_magic": "0x20b",
+   "entry_rva": "0x67cb628",
+   "image_base": "0x140000000",
+   "subsystem": 2,
+   "size_of_image": 155049984,
+   "sections": [
+    {
+     "name": ".text",
+     "vsize": 110033836,
+     "vaddr": 4096,
+     "raw_size": 110033920,
+     "raw_ptr": 1536
+    },
+    {
+     "name": ".rdata",
+     "vsize": 30649836,
+     "vaddr": 110039040,
+     "raw_size": 30649856,
+     "raw_ptr": 110035456
+    },
+    {
+     "name": ".data",
+     "vsize": 5535976,
+     "vaddr": 140689408,
+     "raw_size": 1881600,
+     "raw_ptr": 140685312
+    },
+    {
+     "name": ".pdata",
+     "vsize": 5503500,
+     "vaddr": 146227200,
+     "raw_size": 5504000,
+     "raw_ptr": 142566912
+    },
+    {
+     "name": ".msvcjmc",
+     "vsize": 8,
+     "vaddr": 151732224,
+     "raw_size": 512,
+     "raw_ptr": 148070912
+    },
+    {
+     "name": "_RDATA",
+     "vsize": 381968,
+     "vaddr": 151736320,
+     "raw_size": 382464,
+     "raw_ptr": 148071424
+    },
+    {
+     "name": ".rsrc",
+     "vsize": 575212,
+     "vaddr": 152121344,
+     "raw_size": 575488,
+     "raw_ptr": 148453888
+    },
+    {
+     "name": ".reloc",
+     "vsize": 2347544,
+     "vaddr": 152698880,
+     "raw_size": 2348032,
+     "raw_ptr": 149029376
+    }
+   ],
+   "imports": {
+    "dlls": [
+     {
+      "dll": "dxgi.dll",
+      "functions": 3
+     },
+     {
+      "dll": "DSOUND.dll",
+      "functions": 6
+     },
+     {
+      "dll": "WS2_32.dll",
+      "functions": 42
+     },
+     {
+      "dll": "WINMM.dll",
+      "functions": 3
+     },
+     {
+      "dll": "KERNEL32.dll",
+      "functions": 254
+     },
+     {
+      "dll": "USER32.dll",
+      "functions": 152
+     },
+     {
+      "dll": "GDI32.dll",
+      "functions": 35
+     },
+     {
+      "dll": "ADVAPI32.dll",
+      "functions": 34
+     },
+     {
+      "dll": "SHELL32.dll",
+      "functions": 5
+     },
+     {
+      "dll": "ole32.dll",
+      "functions": 15
+     },
+     {
+      "dll": "OLEAUT32.dll",
+      "functions": 5
+     },
+     {
+      "dll": "IPHLPAPI.DLL",
+      "functions": 9
+     },
+     {
+      "dll": "SETUPAPI.dll",
+      "functions": 6
+     },
+     {
+      "dll": "api-ms-win-core-synch-l1-2-0.dll",
+      "functions": 2
+     },
+     {
+      "dll": "dwmapi.dll",
+      "functions": 4
+     },
+     {
+      "dll": "IMM32.dll",
+      "functions": 12
+     },
+     {
+      "dll": "CRYPT32.dll",
+      "functions": 12
+     },
+     {
+      "dll": "UIAutomationCore.DLL",
+      "functions": 5
+     },
+     {
+      "dll": "api-ms-win-shcore-scaling-l1-1-1.dll",
+      "functions": 3
+     },
+     {
+      "dll": "WINHTTP.dll",
+      "functions": 2
+     },
+     {
+      "dll": "OPENGL32.dll",
+      "functions": 6
+     },
+     {
+      "dll": "MSVCP140.dll",
+      "functions": 92
+     },
+     {
+      "dll": "VERSION.dll",
+      "functions": 3
+     },
+     {
+      "dll": "tbs.dll",
+      "functions": 1
+     },
+     {
+      "dll": "bcrypt.dll",
+      "functions": 1
+     },
+     {
+      "dll": "UxTheme.dll",
+      "functions": 1
+     },
+     {
+      "dll": "VCRUNTIME140.dll",
+      "functions": 27
+     },
+     {
+      "dll": "VCRUNTIME140_1.dll",
+      "functions": 1
+     },
+     {
+      "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+      "functions": 10
+     },
+     {
+      "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+      "functions": 18
+     },
+     {
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "functions": 55
+     },
+     {
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "functions": 38
+     },
+     {
+      "dll": "api-ms-win-crt-utility-l1-1-0.dll",
+      "functions": 6
+     },
+     {
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "functions": 32
+     },
+     {
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "functions": 40
+     },
+     {
+      "dll": "api-ms-win-crt-locale-l1-1-0.dll",
+      "functions": 2
+     },
+     {
+      "dll": "api-ms-win-crt-environment-l1-1-0.dll",
+      "functions": 4
+     },
+     {
+      "dll": "api-ms-win-crt-conio-l1-1-0.dll",
+      "functions": 1
+     },
+     {
+      "dll": "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "functions": 8
+     },
+     {
+      "dll": "api-ms-win-crt-time-l1-1-0.dll",
+      "functions": 7
+     },
+     {
+      "dll": "api-ms-win-crt-multibyte-l1-1-0.dll",
+      "functions": 1
+     }
+    ],
+    "descriptor_count": 41,
+    "function_count": 963
+   },
+   "export_directory": {
+    "rva": "0x8623bf0",
+    "size": 3804,
+    "name_count": 94,
+    "function_count": 94
+   },
+   "delay_import_rva": "0x86217d4",
+   "delay_import_size": 448
+  }
+ },
+ "shipping_marker_scan": {
+  "GameDefaultMap": {
+   "ascii": 1,
+   "ascii_first_file_offset": "0x6c14a10",
+   "utf16le": 0,
+   "utf16le_first_file_offset": null
+  },
+  "EditorStartupMap": {
+   "ascii": 0,
+   "ascii_first_file_offset": null,
+   "utf16le": 0,
+   "utf16le_first_file_offset": null
+  },
+  "/Game/Bacchus/Maps/Boot.Boot": {
+   "ascii": 0,
+   "ascii_first_file_offset": null,
+   "utf16le": 0,
+   "utf16le_first_file_offset": null
+  },
+  "Boot.umap": {
+   "ascii": 0,
+   "ascii_first_file_offset": null,
+   "utf16le": 0,
+   "utf16le_first_file_offset": null
+  },
+  "T_PRERENDER_OP_EN": {
+   "ascii": 0,
+   "ascii_first_file_offset": null,
+   "utf16le": 0,
+   "utf16le_first_file_offset": null
+  },
+  "T_PRERENDER_OP_JP": {
+   "ascii": 0,
+   "ascii_first_file_offset": null,
+   "utf16le": 0,
+   "utf16le_first_file_offset": null
+  },
+  "T_PRERENDER_OP_SC": {
+   "ascii": 0,
+   "ascii_first_file_offset": null,
+   "utf16le": 0,
+   "utf16le_first_file_offset": null
+  },
+  "T_PRERENDER_TITLE": {
+   "ascii": 0,
+   "ascii_first_file_offset": null,
+   "utf16le": 0,
+   "utf16le_first_file_offset": null
+  },
+  "Movie/Logo/": {
+   "ascii": 0,
+   "ascii_first_file_offset": null,
+   "utf16le": 0,
+   "utf16le_first_file_offset": null
+  },
+  "SaveGames/": {
+   "ascii": 0,
+   "ascii_first_file_offset": null,
+   "utf16le": 2,
+   "utf16le_first_file_offset": "0x705ecb8"
+  },
+  "MySaveModule": {
+   "ascii": 0,
+   "ascii_first_file_offset": null,
+   "utf16le": 1,
+   "utf16le_first_file_offset": "0x7e4c468"
+  },
+  "BCS_BootFlowSubsystem": {
+   "ascii": 0,
+   "ascii_first_file_offset": null,
+   "utf16le": 2,
+   "utf16le_first_file_offset": "0x784a6fa"
+  },
+  "BCS_BootNoticeWidget": {
+   "ascii": 0,
+   "ascii_first_file_offset": null,
+   "utf16le": 2,
+   "utf16le_first_file_offset": "0x784b7da"
+  },
+  "HasPlayedBootFlow": {
+   "ascii": 1,
+   "ascii_first_file_offset": "0x784a058",
+   "utf16le": 0,
+   "utf16le_first_file_offset": null
+  },
+  "ShouldPlayBootFlow": {
+   "ascii": 1,
+   "ascii_first_file_offset": "0x784a480",
+   "utf16le": 0,
+   "utf16le_first_file_offset": null
+  },
+  "SkipBootFlow": {
+   "ascii": 1,
+   "ascii_first_file_offset": "0x7868fd0",
+   "utf16le": 0,
+   "utf16le_first_file_offset": null
+  },
+  "NeedsFirstLanguageSelect": {
+   "ascii": 1,
+   "ascii_first_file_offset": "0x79290d0",
+   "utf16le": 0,
+   "utf16le_first_file_offset": null
+  },
+  "UBCS_AsyncAction_FirstLanguageSelect": {
+   "ascii": 0,
+   "ascii_first_file_offset": null,
+   "utf16le": 1,
+   "utf16le_first_file_offset": "0x784f340"
+  },
+  "BCS_LanguageSelectWidget": {
+   "ascii": 0,
+   "ascii_first_file_offset": null,
+   "utf16le": 2,
+   "utf16le_first_file_offset": "0x78eeaa2"
+  },
+  "BCS_UserSettingsSubsystem": {
+   "ascii": 0,
+   "ascii_first_file_offset": null,
+   "utf16le": 4,
+   "utf16le_first_file_offset": "0x75549d0"
+  },
+  "BCS_SystemSaveGame": {
+   "ascii": 0,
+   "ascii_first_file_offset": null,
+   "utf16le": 2,
+   "utf16le_first_file_offset": "0x792691a"
+  },
+  "BCS_GameUserSettings": {
+   "ascii": 0,
+   "ascii_first_file_offset": null,
+   "utf16le": 2,
+   "utf16le_first_file_offset": "0x78d37d2"
+  },
+  "LogoMovieEN": {
+   "ascii": 1,
+   "ascii_first_file_offset": "0x784b630",
+   "utf16le": 0,
+   "utf16le_first_file_offset": null
+  },
+  "LogoMovieJP": {
+   "ascii": 1,
+   "ascii_first_file_offset": "0x784b620",
+   "utf16le": 0,
+   "utf16le_first_file_offset": null
+  },
+  "LogoMovieSC": {
+   "ascii": 1,
+   "ascii_first_file_offset": "0x784b678",
+   "utf16le": 0,
+   "utf16le_first_file_offset": null
+  },
+  " -NoEOS": {
+   "ascii": 0,
+   "ascii_first_file_offset": null,
+   "utf16le": 1,
+   "utf16le_first_file_offset": "0x7554ae0"
+  },
+  "-NOSPLASH": {
+   "ascii": 0,
+   "ascii_first_file_offset": null,
+   "utf16le": 0,
+   "utf16le_first_file_offset": null
+  },
+  "-language": {
+   "ascii": 2,
+   "ascii_first_file_offset": "0x807b52e",
+   "utf16le": 0,
+   "utf16le_first_file_offset": null
+  },
+  "T_PRERENDER_TITLE.mp4": {
+   "ascii": 0,
+   "ascii_first_file_offset": null,
+   "utf16le": 0,
+   "utf16le_first_file_offset": null
+  },
+  "Movie/Event/T_PRERENDER_TITLE.mp4": {
+   "ascii": 0,
+   "ascii_first_file_offset": null,
+   "utf16le": 0,
+   "utf16le_first_file_offset": null
+  }
+ },
+ "shipping_ascii_utf16_string_count_estimate": null,
+ "launcher_marker_scan": {
+  "PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe": {
+   "ascii": 0,
+   "ascii_first_file_offset": null,
+   "utf16le": 1,
+   "utf16le_first_file_offset": "0xaeb54"
+  },
+  "GameInputRedist.msi": {
+   "ascii": 0,
+   "ascii_first_file_offset": null,
+   "utf16le": 3,
+   "utf16le_first_file_offset": "0x15bd6"
+  },
+  "vc_redist.x64.exe": {
+   "ascii": 0,
+   "ascii_first_file_offset": null,
+   "utf16le": 1,
+   "utf16le_first_file_offset": "0x16206"
+  },
+  "CreateProcessW": {
+   "ascii": 1,
+   "ascii_first_file_offset": "0x20518",
+   "utf16le": 0,
+   "utf16le_first_file_offset": null
+  }
+ },
+ "main_pak": {
+  "file_size": 592471391,
+  "footer_magic": "0x5a6f12e1",
+  "footer_version": 12,
+  "index_offset": 592148378,
+  "index_size": 76402,
+  "mount_point": "../../../",
+  "primary_num_entries": 4633,
+  "path_hash_seed": "0xc0d6196",
+  "has_path_hash_index": 1,
+  "path_hash_index_offset": 592224780,
+  "path_hash_index_size": 135227,
+  "path_hash_index_hash": "04d959a109c42b18b2ce320f46f7472a3cad238c",
+  "has_full_directory_index": 1,
+  "directory_index_offset": 592360007,
+  "directory_index_size": 111163,
+  "directory_index_hash": "8a159ea7d150c24889be3403f485458ba17017a8",
+  "encoded_pak_entries_size": 76288,
+  "primary_index_end": 592224780,
+  "index_regions_contiguous": true,
+  "directory_count": 364,
+  "parsed_file_count": 4633,
+  "directory_index_bytes_consumed": 111163,
+  "directory_index_bytes_declared": 111163,
+  "directory_index_parse_ok": true,
+  "interesting_entries": {
+   "PUKEY_GODDESS_SHOT_TRICK/Config/DefaultEngine.ini": 67236,
+   "PUKEY_GODDESS_SHOT_TRICK/Config/DefaultGame.ini": 67252,
+   "PUKEY_GODDESS_SHOT_TRICK/Config/DefaultGameplayTags.ini": 67268,
+   "PUKEY_GODDESS_SHOT_TRICK/Config/DefaultInput.ini": 67284,
+   "PUKEY_GODDESS_SHOT_TRICK/Config/DefaultScalability.ini": 67300,
+   "PUKEY_GODDESS_SHOT_TRICK/Config/DefaultUINavSettings.ini": 67316,
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_EVENT_010_090.mp4": 74824,
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_EVENT_030_030.mp4": 74836,
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_CORRIDO.mp4": 74848,
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_DOOR_OPEN.mp4": 74860,
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_PAINFUL.mp4": 74872,
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_PUKEY.mp4": 74884,
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_PUKEY_CORRIDO.mp4": 74896,
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_TITLE.mp4": 74908,
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_TOILET_STAIRS.mp4": 74920,
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_TOILET_STAIRS_DEATH.mp4": 74932,
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_SPECIALART_000.mp4": 74944,
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_SPECIALART_010.mp4": 74956,
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_SPECIALART_020.mp4": 74968,
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_SPECIALART_030.mp4": 74980,
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/T_PRERENDER_OP_EN.mp4": 75640,
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/T_PRERENDER_OP_JP.mp4": 75652,
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/T_PRERENDER_OP_SC.mp4": 75664
+  },
+  "movie_entries": [
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_EVENT_010_090.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_EVENT_030_030.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_CORRIDO.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_DOOR_OPEN.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_PAINFUL.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_PUKEY.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_PUKEY_CORRIDO.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_TITLE.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_TOILET_STAIRS.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_TOILET_STAIRS_DEATH.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_SPECIALART_000.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_SPECIALART_010.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_SPECIALART_020.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_SPECIALART_030.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_01/T_FAM_STANDBY_A_TYPEA_01.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_02/T_FAM_STANDBY_A_TYPEA_02.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_03/T_FAM_STANDBY_A_TYPEA_03.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_04/T_FAM_STANDBY_A_TYPEA_04.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_05/T_FAM_STANDBY_A_TYPEA_05.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_06/T_FAM_STANDBY_A_TYPEA_06.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_07/T_FAM_STANDBY_A_TYPEA_07.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_08/T_FAM_STANDBY_A_TYPEA_08.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_09/T_FAM_STANDBY_A_TYPEA_09.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_10/T_FAM_STANDBY_A_TYPEA_10.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_11/T_FAM_STANDBY_A_TYPEA_11.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_12/T_FAM_STANDBY_A_TYPEA_12.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_13/T_FAM_STANDBY_A_TYPEA_13.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_14/T_FAM_STANDBY_A_TYPEA_14.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_15/T_FAM_STANDBY_A_TYPEA_15.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_CLOSED/T_FAM_STANDBY_A_TYPEA_CLOSE.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_MABATAKI/T_FAM_STANDBY_A_TYPEA_MABATAKI.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_BOW_A.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_CHEERS_A_TYPEA.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_CHEERS_A_TYPEA_Still.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_CHEERS_A_TYPEB.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_CHEERS_A_TYPEC_01.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_CHEERS_A_TYPEC_02.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_DRINK_A_KEY.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_DRINK_A_TYPEA_01.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_DRINK_A_TYPEA_02.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_DRINK_A_TYPEC_01.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_DRINK_A_TYPEC_02.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_DRINK_B_TYPEA_01.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_DRINK_B_TYPEA_02.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_PUKE_A_03.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_PUKE_A_04.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_PUKE_A_05.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_PUKE_A_06.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_RESULT_A_TYPEA_02.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_RESULT_A_TYPEB_02.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_RESULT_A_TYPEC.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_RULE_CUTIN.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_SHUFFLE_A_TYPEB.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEB.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEB_02.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEC_01.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEC_03.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEC_04.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEC_05.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEC_06.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEC_07.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_SUGGEST_A_TYPEA.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_SUGGEST_A_TYPEB.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_SUGGEST_A_TYPEC.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_WIN_A_TYPEB.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_YES_A_TYPEA.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_YES_A_TYPEB.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_YES_A_TYPEC.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/T_PRERENDER_OP_EN.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/T_PRERENDER_OP_JP.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/T_PRERENDER_OP_SC.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_BELL_A.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_BLOODVOMIT_A.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_COINTOSS_A_01.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_DOPING_A.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_HAMMER_A.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_ICEPICK_A.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_LIGHTER_A.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_PRAY_A.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_PRAY_SOUL_A.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_PUKEYKISS_A.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_RESETSHOT_A.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_TWOHAND_A.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PRERENDER_CRIME.mp4",
+   "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PRERENDER_PUNISHMENT.mp4"
+  ],
+  "config_ini_names": [
+   "PUKEY_GODDESS_SHOT_TRICK/Config/DefaultEngine.ini",
+   "PUKEY_GODDESS_SHOT_TRICK/Config/DefaultGame.ini",
+   "PUKEY_GODDESS_SHOT_TRICK/Config/DefaultGameplayTags.ini",
+   "PUKEY_GODDESS_SHOT_TRICK/Config/DefaultInput.ini",
+   "PUKEY_GODDESS_SHOT_TRICK/Config/DefaultScalability.ini",
+   "PUKEY_GODDESS_SHOT_TRICK/Config/DefaultUINavSettings.ini"
+  ],
+  "total_names": 4633
+ },
+ "main_utoc_scan": {
+  "file": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.utoc",
+  "bytes": 849459,
+  "markers": {
+   "Boot.umap": {
+    "utf8_count": 1,
+    "first_offset": "0x9b88c"
+   },
+   "BP_GameMode_Boot": {
+    "utf8_count": 1,
+    "first_offset": "0x8c00a"
+   },
+   "BP_PlayerController_Boot": {
+    "utf8_count": 1,
+    "first_offset": "0x92124"
+   },
+   "WB_Boot": {
+    "utf8_count": 1,
+    "first_offset": "0xa4cf4"
+   },
+   "WB_LanguageSelect": {
+    "utf8_count": 1,
+    "first_offset": "0x8c199"
+   },
+   "WB_Title": {
+    "utf8_count": 2,
+    "first_offset": "0x8d5e8"
+   },
+   "WB_Title_Logo": {
+    "utf8_count": 1,
+    "first_offset": "0x8d5e8"
+   },
+   "WB_Setting": {
+    "utf8_count": 8,
+    "first_offset": "0x8167b"
+   },
+   "CS_Title_NewGame": {
+    "utf8_count": 1,
+    "first_offset": "0x910bd"
+   },
+   "CS_Title_Continue": {
+    "utf8_count": 1,
+    "first_offset": "0xab53f"
+   },
+   "CS_Title_Settings": {
+    "utf8_count": 1,
+    "first_offset": "0x82fa0"
+   },
+   "CS_Title_Exit": {
+    "utf8_count": 1,
+    "first_offset": "0xa2721"
+   },
+   "MP_Logo": {
+    "utf8_count": 3,
+    "first_offset": "0x85eb8"
+   },
+   "T_PRERENDER_OP_EN": {
+    "utf8_count": 1,
+    "first_offset": "0x921c3"
+   },
+   "T_PRERENDER_TITLE": {
+    "utf8_count": 1,
+    "first_offset": "0x9d8e4"
+   },
+   "DA_ComicMovie_Title": {
+    "utf8_count": 1,
+    "first_offset": "0x92d87"
+   },
+   "window_title": {
+    "utf8_count": 0,
+    "first_offset": null
+   },
+   "BacchusBoot": {
+    "utf8_count": 0,
+    "first_offset": null
+   },
+   "LogoMovieEN": {
+    "utf8_count": 0,
+    "first_offset": null
+   },
+   "FirstLanguageSelect": {
+    "utf8_count": 0,
+    "first_offset": null
+   }
+  }
+ },
+ "main_ucas_scan": {
+  "file": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.ucas",
+  "bytes": 390163568,
+  "markers": {
+   "Boot.umap": {
+    "utf8_count": 0,
+    "first_offset": null
+   },
+   "BP_GameMode_Boot": {
+    "utf8_count": 0,
+    "first_offset": null
+   },
+   "BP_PlayerController_Boot": {
+    "utf8_count": 0,
+    "first_offset": null
+   },
+   "WB_Boot": {
+    "utf8_count": 0,
+    "first_offset": null
+   },
+   "WB_LanguageSelect": {
+    "utf8_count": 0,
+    "first_offset": null
+   },
+   "WB_Title": {
+    "utf8_count": 2,
+    "first_offset": "0x350c9fe"
+   },
+   "WB_Title_Logo": {
+    "utf8_count": 1,
+    "first_offset": "0x350c9fe"
+   },
+   "WB_Setting": {
+    "utf8_count": 7,
+    "first_offset": "0x2147a0f"
+   },
+   "CS_Title_NewGame": {
+    "utf8_count": 2,
+    "first_offset": "0x3464a44"
+   },
+   "CS_Title_Continue": {
+    "utf8_count": 1,
+    "first_offset": "0x341b517"
+   },
+   "CS_Title_Settings": {
+    "utf8_count": 0,
+    "first_offset": null
+   },
+   "CS_Title_Exit": {
+    "utf8_count": 0,
+    "first_offset": null
+   },
+   "MP_Logo": {
+    "utf8_count": 6,
+    "first_offset": "0x3463a00"
+   },
+   "T_PRERENDER_OP_EN": {
+    "utf8_count": 3,
+    "first_offset": "0x3464d37"
+   },
+   "T_PRERENDER_TITLE": {
+    "utf8_count": 4,
+    "first_offset": "0x3464ece"
+   },
+   "DA_ComicMovie_Title": {
+    "utf8_count": 2,
+    "first_offset": "0x7f118a0"
+   },
+   "window_title": {
+    "utf8_count": 0,
+    "first_offset": null
+   },
+   "BacchusBoot": {
+    "utf8_count": 0,
+    "first_offset": null
+   },
+   "LogoMovieEN": {
+    "utf8_count": 0,
+    "first_offset": null
+   },
+   "FirstLanguageSelect": {
+    "utf8_count": 0,
+    "first_offset": null
+   }
+  }
+ },
+ "global_ucas_scan": {
+  "file": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.ucas",
+  "bytes": 3485872,
+  "markers": {
+   "BCS_BootFlowSubsystem": {
+    "utf8_count": 2,
+    "first_offset": "0x8ac72"
+   },
+   "BCS_BootNoticeWidget": {
+    "utf8_count": 2,
+    "first_offset": "0x8acaa"
+   },
+   "BCS_AsyncAction_FirstLanguageSelect": {
+    "utf8_count": 2,
+    "first_offset": "0x8a78f"
+   },
+   "BCS_LanguageSelectWidget": {
+    "utf8_count": 2,
+    "first_offset": "0x8f69c"
+   },
+   "BCS_UserSettingsSubsystem": {
+    "utf8_count": 2,
+    "first_offset": "0x92ba5"
+   },
+   "BCS_SystemSaveGame": {
+    "utf8_count": 2,
+    "first_offset": "0x9292c"
+   },
+   "BCS_GameUserSettings": {
+    "utf8_count": 2,
+    "first_offset": "0x8ea8f"
+   },
+   "HasPlayedBootFlow": {
+    "utf8_count": 1,
+    "first_offset": "0x8ac87"
+   },
+   "SkipBootFlow": {
+    "utf8_count": 0,
+    "first_offset": null
+   },
+   "NeedsFirstLanguageSelect": {
+    "utf8_count": 1,
+    "first_offset": "0x92c72"
+   },
+   "SaveCurrentLanguageIfNotSaved": {
+    "utf8_count": 1,
+    "first_offset": "0x92cd1"
+   },
+   "DeleteSavedLanguage": {
+    "utf8_count": 1,
+    "first_offset": "0x92c04"
+   },
+   "ShouldPlayBootFlow": {
+    "utf8_count": 1,
+    "first_offset": "0x8ac98"
+   },
+   "SaveGames/": {
+    "utf8_count": 0,
+    "first_offset": null
+   }
+  }
+ },
+ "global_utoc_scan": {
+  "file": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.utoc",
+  "bytes": 842,
+  "markers": {
+   "BCS_BootFlowSubsystem": {
+    "utf8_count": 0,
+    "first_offset": null
+   },
+   "BCS_BootNoticeWidget": {
+    "utf8_count": 0,
+    "first_offset": null
+   },
+   "BCS_AsyncAction_FirstLanguageSelect": {
+    "utf8_count": 0,
+    "first_offset": null
+   },
+   "BCS_LanguageSelectWidget": {
+    "utf8_count": 0,
+    "first_offset": null
+   },
+   "BCS_UserSettingsSubsystem": {
+    "utf8_count": 0,
+    "first_offset": null
+   },
+   "BCS_SystemSaveGame": {
+    "utf8_count": 0,
+    "first_offset": null
+   },
+   "BCS_GameUserSettings": {
+    "utf8_count": 0,
+    "first_offset": null
+   },
+   "HasPlayedBootFlow": {
+    "utf8_count": 0,
+    "first_offset": null
+   },
+   "SkipBootFlow": {
+    "utf8_count": 0,
+    "first_offset": null
+   },
+   "NeedsFirstLanguageSelect": {
+    "utf8_count": 0,
+    "first_offset": null
+   },
+   "SaveCurrentLanguageIfNotSaved": {
+    "utf8_count": 0,
+    "first_offset": null
+   },
+   "DeleteSavedLanguage": {
+    "utf8_count": 0,
+    "first_offset": null
+   },
+   "ShouldPlayBootFlow": {
+    "utf8_count": 0,
+    "first_offset": null
+   },
+   "SaveGames/": {
+    "utf8_count": 0,
+    "first_offset": null
+   }
+  }
+ }
+}
