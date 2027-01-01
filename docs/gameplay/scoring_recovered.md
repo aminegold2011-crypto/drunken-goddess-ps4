@@ -182,7 +182,10 @@ new level = max(1, min(20, 1)) = 1, `GetLevelRow 0x144e0b130(1)` = row 1, then
 `ApplyLevelRow` sets LP = MaxLP = row 1 LP = 0. If the DataTable is not yet loaded
 (`+0x2d8=0`), level falls back to old `+0x24c=1` and `ApplyLevelRow` is skipped,
 leaving constructor LP = MaxLP = 0. No additive base LP constant exists anywhere in
-the `StartNewGameWithDifficulty` path.
+the `StartNewGameWithDifficulty` path. The host `ProgressSnapshot` legacy default
+`lp = initial_lp = max_lp = 3` is a host mirror default kept for existing session
+tests, not the recovered fresh-save value (row 1 LP=0); callers that reproduce a
+fresh save must seed LP/MaxLP from row 1 (0).
 
 Remaining caveat: static recovery only. Live capture should confirm no external
 gameplay code calls `SetLP 0x144e12ae0` after new-game creation (`B_RUNTIME_CAPTURE`).
@@ -207,6 +210,12 @@ Shipped `HardModifiers`: `FamAlcoholMaxMultiplier=1.5`,
 (`SpecialDrinkRate`, `DrinkRerollCost`, `FamRuleChangeCost`, `TrickUseCoinCost`,
 `SoulCost`, `XPMultiplier`, `FamAlcoholMaxMultiplier`) are all `1.0f` in the CDO
 default block (`0x30..0x48`); rule offsets are `+0x70..+0x88`.
+
+Host modelling note: `ProgressSnapshot` carries `current_game_level` (default 1,
+first level) and `MemoryProgressService::add_battle_xp` forwards it to
+`rec_scoring::add_battle_xp`, so the final-level Hard force (level 5 ==
+`Rule::game_level_count()` 5) is applied on the host path even when the stored
+difficulty byte is Normal.
 
 `GetDifficultyPreview` fully recovered (H4). Live DA CDO dump remains pending.
 
@@ -353,7 +362,7 @@ Vectors: `H10_U14_001..013` (13) + shared H10 vectors (14 total).
 | U13 | partial | `CountUpPlayRate = CountUpLength * EndTime / Duration` fallback 1.0; duration source un-serialized | 1 | `B_BOARD_DURATION` |
 | U14 | partial | AddCoin/SetCoin helper, event scripts, `AddCoinBattleWin_C` bytecode; BustPlayer/K2 cross-check pending | 14 | `B_BP_BYTECODE`, `B_BUST_BRANCH`, `B_RUNTIME_CAPTURE` |
 | U15 | resolved | AdvanceCondition, TryAdvance/SetCurrentGameLevel, key-item loss/return, challenge skip, Chobi ops, round data | 109 | — |
-| U16 | partial | Retry text resolve, `IsLevelUpOnly` byte `+0x328`, retry options, setup/notify/apply growth; `ShowGrowthScreenLeftOnly` body and option-byte writers unresolved | 39 | `B_RETRY_OPTION_BYTES`, `B_SHOW_GROWTH_LEFT` |
+| U16 | partial | Retry text resolve, `IsLevelUpOnly` byte `+0x328`, retry options precedence (F6 re-probe: exact `+0x3f0 == 1`, `+0x1b7` before `+0x1d4`/`+0x1b5`), setup/notify/apply growth; `ShowGrowthScreenLeftOnly` body and live option-byte writer semantics unresolved | 39 | `B_RETRY_OPTION_BYTES`, `B_SHOW_GROWTH_LEFT` |
 | U17 | partial | `GetDifficulty` reads state `+0x254`, final level forces Hard, demo forces Normal; save writer unresolved | 8 | `B_DIFFICULTY_SAVE`, `B_DIFFICULTY_FINAL_LEVEL` |
 | U18 | resolved | `MakeSignedNumberText` format `{0}{1}{2}` + sign/prefix/`AsNumber(abs)`; default `FNumberFormattingOptions::Default` (`UseGrouping=1`) groups with `,` every 3 digits for `|N| >= 1000` (`+1,234`, `-2,147,483,648`) | 10 | - |
 | U19 | partial | Rank thresholds/effective rank/required alcohol/skill-map ops; `RankAdjustmentHelper` soul writer and percent branch unresolved | 70 | `B_RANK_HELPER`, `B_RANK_PERCENT_BRANCH` |
@@ -391,9 +400,18 @@ Additional recovered detail:
   override `+0x330` → override; else default arg. `IsLevelUpOnly` `0x144d23aa0` tests
   only low byte of `+0x328`; setter preserves upper bytes and stores retry text at
   `+0x330`. `ShowGrowthScreen` `0x144d86f30` sets IsLevelUpOnly=0; `ShowLevelUp`
-  `0x144d890b0` sets =1. `GetRetryOpenLevelOptions` `0x144e65a70`: no GI/subsystem →
-  `From=NewGame?`; `ChallengeCheck` (`+0x3f0 != 0 && !demo`, `0x144e0c370`) → `""`;
-  byte `+0x1b7` → `From=Continue?`; byte `+0x1d4` or `+0x1b5` → `""`; else `From=NewGame?`.
+  `0x144d890b0` sets =1. `GetRetryOpenLevelOptions` `0x144e65a70` (F6 re-verified from the original Shipping
+  exe by `tools/parity/fix12_agent22_retry_open_level_options.py`, evidence
+  `reports/evidence/fix12/agent22/retry_open_level_options_probe.json` + disasm):
+  no GI (call `0x143d87310`) or no subsystem (`0x144da8e20`) → `From=NewGame?`;
+  `ChallengeCheck` (`0x144e0c370`: `byte[+0x3f0] == 1` exactly, demo flag
+  `0x144480680` = `32 c0 c3` false in Shipping) → `""`; byte `+0x1b7` →
+  `From=Continue?` (checked **before** `+0x1d4`/`+0x1b5`, so continue wins over
+  them); byte `+0x1d4` or `+0x1b5` → `""`; else `From=NewGame?`. Literals
+  `From=Continue?` at `0x14793e968` and `From=NewGame?` at `0x14793e988`. Truth
+  table over `(subsystem_present, challenge, continue, +0x1d4, +0x1b5)`:
+  `From=NewGame?` 17, `From=Continue?` 4, `""` 11. The host policy now evaluates
+  the recovered precedence via `SessionContext::retry_*` mirrors.
   `ApplyGameOverGrowth` `0x144e05ce0` returns status `+0x2c=0x80`, `+0x30=-1`, sets `+0x41c=1`.
 * **U19** — `BuildRankThresholds` `0x144dcfc10`: fixed arrays cumulative-maxed and
   padded by repeating the last value; empty + non-percent duplicates `RequiredAlcohol

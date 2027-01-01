@@ -19,11 +19,13 @@ rules (`bar_rules.*`: 24 units = 8 resolved, 14 partial, 2 blocked; 9
 `ActiveBlocked` + 6 `RemovedProven` hooks), and the Q6/Q8 helper modules
 (`game_menu_flow.*`, `native_script_effects.*`).
 
-Four `SessionPolicies` fields remain documented advisory seams for exact
+Three `SessionPolicies` fields remain documented advisory seams for exact
 questions that are still open (T12 `suggest_rules_fast_path`, T13
-`accept_fam_rule_suggestion`, G10 `retry_open_level_options`, U16
-`retry_text_override_key`); see sections 6 and 11. No iOS-port code, report,
-or asset was consulted; no original game files are committed.
+`accept_fam_rule_suggestion`, U16 `retry_text_override_key`); the G10
+`retry_open_level_options` default now implements the F6-recovered
+`GetRetryOpenLevelOptions` (`0x144e65a70`) precedence and remains overridable;
+see sections 6 and 11. No iOS-port code, report, or asset was consulted; no
+original game files are committed.
 
 ## 1. Scope and boundaries
 
@@ -193,7 +195,7 @@ parity.
 | 16 | `BustPlayer` | `main_game_result` | Tag `.Camera.Mode.Near`, achievement `FAM_LOSE`; `GetLP == 0` -> T23 `CS_EVENT_020_00` async, waits OnCompleted/OnAborted then `GameOver`; `LP != 0` -> `CS_Battle_Lose` async with `RemainLife=GetLP()`, `WB_CoinFlip -> WB_CoinFlipResult IsFront=RandomBool()` + `WaitDelay(2.0)`, `bust_coin_flip_result`: false -> T24 record SearchMode transition, `SearchModeService::start(false, false)@3867`, `end_ability`, pop; true -> T25 `Shuffle(false)`, restart glasses, broadcast `Turn.End`, replace `ChoiseSkillItem`. |
 | 17 | `BustBartender` | `main_game_result` | Tag `.Camera.Mode.Near`, achievement `FAM_WIN`; `CS_EVENT_010_00` async, `CS_Battle_Win` sync, victory coin via scoring (`evaluate_victory_coin_reward`, `ScoringHooks::victory_coin_reward`), `add_coin`, coin display + `CurveFloat_WinItemDrop`, `mark_fam_won`, sends `Turn.End`; T26 replace `ChoiseSkillItem`. |
 | 18 | `BustBoth` | `main_game_result` | Tag `.Camera.Mode.Near`; `CS_Battle_Draw` async (`K[4]`), records recovered restart chain, clears board glasses/slots, sets `start_game_phase_finished_opening=true`, records `StartGamePhase 0x144df8240 -> GA_MainGameState_Start`, T27 replace `Start` (recovered `RestartMainGame` resume; no longer terminal). Legacy `terminal` spec flag remains in b05 parity JSON. |
-| 19 | `GameOver` | `game_over` | `CS_Battle_GameOver` async, `WB_GameOver`; growth via scoring `simulate_growth_transition` (`GetRunAlcoholConsumed` -> `AddBattleXP`), `AsyncSaveData`; retry label via `retry_text_override_key` (default empty -> scoring reference key), `WB_Choise` left `SYS_05BTN_END_000`, right `ResolveRetryButtonText(SYS_05BTN_TTL_000)`. Retry event -> fade 0.6, `reset_progress_for_new_game`, `AsyncSaveData`, `bStartNewGame = !challenge_choice_only`, `retry_open_level_options` (default empty), `OpenLevel LV_Sandbox_MainGame` (G10), clear. Title event -> fade 0.6, `OpenLevel Boot From=Menu?` (G11), clear. |
+| 19 | `GameOver` | `game_over` | `CS_Battle_GameOver` async, `WB_GameOver`; growth via scoring `simulate_growth_transition` (`GetRunAlcoholConsumed` -> `AddBattleXP`), `AsyncSaveData`; retry label via `retry_text_override_key` (default empty -> scoring reference key), `WB_Choise` left `SYS_05BTN_END_000`, right `ResolveRetryButtonText(SYS_05BTN_TTL_000)`. Retry event -> fade 0.6, `reset_progress_for_new_game`, `AsyncSaveData`, `bStartNewGame = !challenge_choice_only`, `retry_open_level_options` (default F6 recovered precedence via `SessionContext::retry_*`: no GI/subsystem -> `From=NewGame?`, challenge (`challenge_choice_only` or `+0x3f0 == 1`) -> `""`, continue `+0x1b7` -> `From=Continue?`, block `+0x1d4`/`+0x1b5` -> `""`, else `From=NewGame?`), `OpenLevel LV_Sandbox_MainGame` (G10), clear. Title event -> fade 0.6, `OpenLevel Boot From=Menu?` (G11), clear. |
 | 20 | `Ending` | `ending` | Template host seam (`Ending ID=-1`): `ending_template`, no successor; entered for unknown ids via `enter_ending`. Event-script endings are Q8 `AchieveEnding`/`ShowEnding`/`HideEnding` IDs 1..11; Blueprint Ending assets have zero external refs and T29 inbound trigger stays blocked. |
 | 21 | `Ending_01` | `ending` | `Ending ID=1` host parity seam: `WB_Ending_Kari`, `CS_Battle_GameOver`, `Delay`, `AchieveEnding(1)`, T28 -> `GameOver`. Blueprint asset unreferenced (`B-T29-BLUEPRINT-ENDING-TRIGGER`). |
 | 22 | `Ending_02` | `ending` | `Ending ID=2` CDO-only child of `Ending_C`; host growth-screen/retry-map seam (`resolve_ending_presentation`), T28 inherited -> `GameOver`; Blueprint asset unreferenced. |
@@ -249,7 +251,7 @@ for API compatibility.
 | G07 | Map -> CS_Search_Continue (Continue) | confirmed | `From=Continue?` (`LV K[11]/K[12]/K[31]`). |
 | G08 | Map -> StartGamePhase (direct) | confirmed | absent/other `From` -> `StartGamePhase` only (`LV K[13]-K[15]`); BeginPlay fade/dialogue kept separate. |
 | G09 | StartGamePhase -> Start | confirmed | Base `0x144dd6b90` guards `+0x58`, sets it, calls peer EndGamePhase, broadcasts `OnStartGamePhase`; `BP_Drinker_Player @1209` grants `GA_MainGameState_Start_C` with `Level=FinishedOpening?1:0`; implemented in `maybe_start_game_phase` (host queue + trace, no legacy policy). |
-| G10 | WB_GameOver -> LV_Sandbox_MainGame (Retry) | confirmed | Retry event: fade 0.6, reset/save, `bStartNewGame`, `retry_open_level_options` (default empty), `OpenLevelBySoftObjectPtr` (`K[40]-K[47]`). |
+| G10 | WB_GameOver -> LV_Sandbox_MainGame (Retry) | confirmed | Retry event: fade 0.6, reset/save, `bStartNewGame`, `retry_open_level_options` (default F6 precedence: challenge -> `""`, `+0x1b7` -> `From=Continue?`, `+0x1d4`/`+0x1b5` -> `""`, else `From=NewGame?`), `OpenLevelBySoftObjectPtr` (`K[40]-K[47]`). |
 | G11 | WB_GameOver -> Boot (Title) | confirmed | Title event: fade 0.6, `OpenLevel Boot From=Menu?` (`K[49] @1594`). |
 | G13 | Boot -> LV_Sandbox_MainGame shortcut | confirmed_dev_path | Not wired as normal path: normal startup preloads `LoadAsset @216` only; `OpenLevelBySoftObjectPtr @379` is `DevelopmentBuild()`-gated `InpActEvt_Two @1319` one-shot. |
 
@@ -269,7 +271,7 @@ gate; the fifth is an observer.
 | --- | --- | --- | --- |
 | `suggest_rules_fast_path(const SessionContext&)` | T12 vs T13 branch | `false` (T13 host path) | **Advisory seam.** Kismet predicate `BooleanOR(IsFamRuleGaugeFull(), ForceSuggest)` decoded (agent-36); native helper bodies / `ForceSuggest` writer and exact host branch mapping remain open. |
 | `accept_fam_rule_suggestion(const SessionContext&, int rule_id)` | T13 accept/reject | `rule_id > 0` | **Advisory seam.** `PayFamRuleChangeCost` / coin/cost predicate unresolved beyond recovered Kismet call sites. |
-| `retry_open_level_options(const SessionContext&)` | G10 options | `""` | **Advisory seam.** `GetRetryOpenLevelOptions()` native body unresolved. |
+| `retry_open_level_options(const SessionContext&)` | G10 options | F6 recovered precedence (`rec_scoring::get_retry_open_level_options` over `SessionContext::retry_*`) | **Recovered default** (still overridable). `GetRetryOpenLevelOptions` `0x144e65a70` + thunk `0x144d208e0` byte-pinned by `tools/parity/fix12_agent22_retry_open_level_options.py`: no GI/subsystem -> `From=NewGame?`; challenge (`challenge_choice_only` or subsystem `+0x3f0 == 1`) -> `""`; `+0x1b7` -> `From=Continue?`; `+0x1d4`/`+0x1b5` -> `""`; else `From=NewGame?`. Live writer timing remains `B_RETRY_OPTION_BYTES`. |
 | `retry_text_override_key(const SessionContext&)` | WB_GameOver retry label (Q6/U16) | `""` -> scoring reference key | **Advisory seam.** `ResolveRetryButtonText` override key U16 unresolved; `SYS_05BTN_END_000` is GameOver left/title text (`WB_GameOver K[97]`); `WB_GameMenu` confirms use `SYS_05BTN_MNU_040/041` and TitleButton `SYS_05BTN_MNU_012`. |
 | `on_state_entered(SessionContext&, StateIndex)` | observer for UI/r14 | none | Host observer seam (not a blocker). |
 
@@ -291,7 +293,7 @@ members in `bar_rules.h`, 6 removed), `scoring_hooks.victory_coin_reward`,
 | Interface | Methods | Memory adapter |
 | --- | --- | --- |
 | `ScriptRunner` | `run_script(id, async, done)`, `run_script(ScriptRequest{script_id, async, args}, done, on_aborted)`, `pump()`, `has_pending()` | `MemoryScriptRunner(complete_immediately=true)` records `Call{script, async, args}`, can defer async completion; `StoryScriptRunner` runs the decoded EventScript through `dg::story::ScriptVm` with `CBS_ScriptArgs` and exposes executed command events. Its default host evaluator reads the 38 `BCS_ChobiCondition_*` providers over `condition_state()` (`dg::event_runtime::RuntimeState`, seeded per call by matching `ScriptRunArgs.Ints` keys); `options.evaluate_runtime_conditions=false` restores the always-false fallback. `run_full_round_scenario(seed, runner)`, `dg_playthrough`, `RuntimeEngine::launch_gameplay` and `dg_gameplay_session_trace` wire `StoryScriptRunner` over `analysis/gameplay/story_bundle.json`; the record-only memory runner remains only the unit-test/default fallback |
-| `ProgressService` | LP, coin, fam_won, run alcohol, XP/level, endings, reset, save, start-new-game flag, difficulty, level-advance flag | `MemoryProgressService` (`ProgressSnapshot`: LP=3, level=1, difficulty Normal) |
+| `ProgressService` | LP, coin, fam_won, run alcohol, XP/level, endings, reset, save, start-new-game flag, difficulty, level-advance flag | `MemoryProgressService` (`ProgressSnapshot`: LP=3 host default, level=1, `current_game_level=1`, difficulty Normal; `add_battle_xp` forwards `current_game_level` so game level 5 forces Hard XP thresholds) |
 | `PresentationService` | widget show/hide, text, audio, sequence, camera mode/fade, choice dialog, coin display, draw cards | `MemoryPresentationService` records `Event{kind, detail}` |
 | `SearchModeService` | `start(arg_a, arg_b)` | `MemorySearchModeService` records calls |
 | `MapNavigationService` | `open_level_by_soft_object_ptr(map, absolute, options)` | `MemoryMapNavigationService` records G10/G11 requests |
@@ -412,7 +414,7 @@ condition fell through to false.
 
 ## 11. Open blockers and next steps
 
-### Residual advisory policy seams (4, accepted by gate)
+### Residual advisory policy seams (3 open; G10 default recovered by fix12/F6)
 
 1. `suggest_rules_fast_path` / T12/T13: fold agent-36's full Kismet decode
    (`BooleanOR(IsFamRuleGaugeFull(), ForceSuggest)`, true -> Suggest Rule flow,
@@ -420,8 +422,13 @@ condition fell through to false.
    contract/session default and re-baseline T12 status in a follow-up task.
 2. `accept_fam_rule_suggestion` / T13: resolve `PayFamRuleChangeCost` and the
    exact accept/reject coin predicate (writer/callers) before removing the seam.
-3. `retry_open_level_options` / G10: disassemble `GetRetryOpenLevelOptions()`
-   native body to recover the exact retry launch options.
+3. `retry_open_level_options` / G10: **default recovered in fix12/F6** — original
+   impl `0x144e65a70` + thunk `0x144d208e0` and `ChallengeCheck` `0x144e0c370`
+   are byte-pinned by `tools/parity/fix12_agent22_retry_open_level_options.py`
+   (evidence `reports/evidence/fix12/agent22/retry_open_level_options_probe.json`
+   + disasm); default policy delegates to `rec_scoring::get_retry_open_level_options`.
+   Remaining live check: subsystem `+0x1b7/+0x1d4/+0x1b5` writer timing
+   (`B_RETRY_OPTION_BYTES`).
 4. `retry_text_override_key` / U16: resolve `ResolveRetryButtonText` override
    behavior (p04 U16 blocker) plus CS_Menu_Exit direct trigger (Q6 residual).
 
