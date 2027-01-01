@@ -1,0 +1,30 @@
+# agent-5 fix12 round 2 — verification of merged helper branch agent-5/help-fix12
+# HEAD at verification: 1cac11a0 = merge(315af0b5 [round-1 B_BP_BYTECODE], origin/agent-20/help-fix12 f973d763)
+# Worktree: C:\dgps4-a5\repo (clean code tree at merge commit); build dir: work\a5_fix12\build_r2
+# Toolchain: CMake 3.31.6, Ninja 1.13.2, MinGW g++ 14.2.0, Release, -DDG_BUILD_TESTS=ON
+
+cmake -S repo -B work\a5_fix12\build_r2 -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++ -DDG_BUILD_TESTS=ON
+cmake --build work\a5_fix12\build_r2 -j 8
+  -> 667 steps, exit=0
+
+ctest --test-dir work\a5_fix12\build_r2 -j 8 --output-on-failure
+  -> 100% tests passed, 0 tests failed out of 201   (exit=0)
+
+work\a5_fix12\build_r2\bin\dg_event_runtime_tests.exe
+  -> [==========] 96 test(s) run, 0 failed
+work\a5_fix12\build_r2\bin\dg_story_event_bridge_tests.exe
+  -> 5/5 tests passed, 0 failed checks (includes round-1 fix12_bridge_routes_bp_commands_to_presentation_state)
+
+work\a5_fix12\build_r2\bin\dg_gameplay_session_trace.exe full_round
+  -> 576 trace rows, trailer hash=3a80607ffc002bcb
+  -> LF-normalized 34,823 B sha256 081074fbe5c543b3be4dd3cd0e8341715676f68e8a5cd002140c4deebffeab7e
+     (byte-identical to a20 f973d763 pins and committed analysis/gameplay/r15_full_round_trace.txt)
+
+# Round-2 agent-5 evidence file hashes (sha256 / bytes):
+3d49cdec3a6c644135899c28b2efe3b651f51a34e2a3b61df2f4307f2ab569d9  31580  r2_a20_ctest.txt
+5962c55afe5a90c1c72b34d79c3f4d2f171ae74000864d763f6e04822dd8b0aa   2714  r2_a20_playthrough_summary.json
+81616a6e8db1ca12478daaa89c9c4d390acf8ea224cd60b8322ca1534eacd833   3082  r2_a20_probe_call_widget_function_compat.patch
+2477b22eb43fdde06a195fdc85fb23e4684480a10050067aed61d89c30a249a6   2315  r2_a20_probe_v2_call_widget_function_compat_summary.json
+1efe5c166ff440288f45bce677a80ae8c982455d5cbf6acf93195e133f8e9dc3  30450  r2_a20_probe_v2_call_widget_function_compat.json
+ef4e52b8dd62b77dfc5fcef121616e24a38e5e6c25ea63a3fb9e73717b7ccfff   4573  r2_a20_probe_v2_unmodified_fail.txt
+b6beda0f48c241be1ba97c1c6b1a66aca47174b403c235306439863a1e46f655   6063  r2_a20_verification_summary.txt
