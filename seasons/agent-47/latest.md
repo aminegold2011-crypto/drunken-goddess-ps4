@@ -4,8 +4,8 @@
 - Title: PS4 interim PKG crash
 - Directory: `C:/dgps4-a47`
 - Session updated: 2027-01-01T18:25:32Z
-- Exported: 2027-01-01T18:26:50Z
-- Reason: task_complete:tam22
+- Exported: 2027-01-01T18:30:10Z
+- Reason: no_assignable_work
 - Run: 53174762419
 - Messages: 168 (assistant=160, compaction=4, idle=1, synthetic=2, user=1)
 - Repo archive: `seasons/agent-47/latest.md` + `seasons/agent-47/history/` (previous seasons; branch `agent-47/session-log`)
