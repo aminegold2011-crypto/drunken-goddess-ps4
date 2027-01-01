@@ -6,6 +6,15 @@ Owner: agent-34, branch `agent-34/par07` (base `origin/main` `eb38eb2d671d5b7636
 Pinned candidate: `origin/agent-2/p95` @ `2c594d427ecd8ce812937b0572227aa940326d69`
 ("p95 owner: refreshed final evidence bundle from candidate 4bf6eace ..."),
 worktree `C:\dgps4-a34\work\cand-p95` (clean).
+Candidate head later advanced to `a520f1f10b4615923f5560f90e2937974afea171`
+(`p95 owner: reconcile release_signoff prerequisites/status to p93 final v2.1
+delivery ...`); `git diff --stat 2c594d42..a520f1f1` touches only p93 release
+metadata/reports/docs/scripts/ps4/tests/ps4/tools/ps4 (no `src/save`, `src/runtime`,
+`src/ps4_app`, `src/playthrough`, `src/persistence`, `src/gameplay`,
+`tests/*`, `analysis/gameplay`, `docs/gameplay`, `analysis/parity` or
+`analysis/gameplay/extracted` changes), confirmed independently by owner and
+helpers `par07-agent-37`/`par07-agent-44`. Build/run evidence below stays pinned
+to `2c594d42` and is not stale for save/load/progression.
 Original source of truth: `C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`,
 151,393,064 B, sha256 `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`
 (re-hashed by `tools/gameplay/p95_agent1_original_crossreview.py`).
@@ -27,8 +36,12 @@ Truthful row verdicts (pinned candidate `2c594d42`):
 | P07-E Progression/unlock/economy | **MISMATCH** | Recovered tables/rule data match original (cross-review 14 PASS / 2 WARN / 0 FAIL; scoring 414/414; p87 4075 checks); 2 live wiring gaps: level advance/rule-change cost never called (`game_level_index` stays 1), `price_scale`/rule-only cost layer not wired or proven. |
 
 Helper split: board auto-assigned helpers agent-24 (P07-A), agent-37 (P07-B),
-agent-44 (P07-C); owner covered P07-D/P07-E and cross-checked all rows. See
-"Helper coverage" below for what was actually delivered at report time.
+agent-44 (P07-C); all three delivered reports on `agent-<N>/help-par07`
+(`reports/helpers/par07-agent-24.md` 42,684 B @ `a1654f42`,
+`par07-agent-37.md` 23,860 B @ `d489fd28`, `par07-agent-44.md` 24,382 B @
+`e269c72e`) and board `helper-done`; owner covered P07-D/P07-E, independently
+reproduced helper claims and folded their findings into P07-A/B/C. See
+"Helper coverage" below.
 
 ## Findings
 
@@ -95,7 +108,17 @@ agent-44 (P07-C); owner covered P07-D/P07-E and cross-checked all rows. See
   `git grep` finds
   **zero** BCS/GVAS/`GameData.sav` references under `src/ps4_app`. `RuntimeEngine`
   (`runtime_engine.cpp:323-340,451-463,467-483,709-719,839-870`) persists through
-  legacy r28 `dg::persistence::PersistenceService` DGRS stores (`dg_persistence`).
+  legacy r28 `dg::persistence::PersistenceService` DGRS stores (`dg_persistence`);
+  the recovered BCS objects in `src/save` are unreferenced by any PS4-linked
+  object, and `bcs_paths_for_ps4` has no production caller (helper
+  `par07-agent-24` build-graph audit; confirmed by owner grep). The DGRS
+  container is a 48-byte header (`DGRS` magic, envelope 1, JSON encoding 1,
+  payload length, CRC-32, SHA-256[32]) + UTF-8 JSON; `dgrs.hpp` header states
+  "DGRS is NOT compatible with any original UE save container",
+  `gameplay.hpp:12-14`/`game_user_settings.hpp:8` state the payloads are NOT
+  compatible with original saves/settings, and
+  `docs/architecture/save_schema_evidence.md:11-18` calls envelope/types/defaults/layout
+  clean-room choices.
 - Legacy DGRS schema (`src/save/include/dg/save/gameplay.hpp`,
   `game_user_settings.hpp`) differs field-by-field from the original:
   - `ProfileSave` uses string ID vectors/maps (`std::vector<std::string>`,
@@ -123,11 +146,29 @@ agent-44 (P07-C); owner covered P07-D/P07-E and cross-checked all rows. See
     `dialogue_text_speed_scale` double; extra guessed engine/display fields), stored
     in DGRS `config/settings.sav`, not `GameUserSettings.ini`.
   - Paths: legacy DGRS writes `<root>/save/profile.sav`, `challenge.sav`,
-    `system.sav`, `save/slots/slot_<n>.sav`, `config/settings.sav`; on PS4 root
-    resolves `/data/<app>/save` (`app_name="DrunkenGoddessReflux"`) so
-    `/data/DrunkenGoddessReflux/save/profile.sav` etc., while the recovered BCS
-    layout uses `/data/DrunkenGoddessReflux/{GameData,SystemData,ChallengeData}.sav`
-    + `GameUserSettings.ini`.
+    `system.sav`, `save/slots/slot_<n>.sav`, `config/settings.sav`; on PS4
+    `platformDefaultSaveRoot("DrunkenGoddessReflux")` is `/data/DrunkenGoddessReflux/save`
+    (`src/platform/paths_ps4.cpp:85-87`, `app_name="DrunkenGoddessReflux"`), so the
+    default active files land under the **double-`save`** layout
+    `/data/DrunkenGoddessReflux/save/save/{profile,challenge,system}.sav` and
+    `/data/DrunkenGoddessReflux/save/save/slots/slot_<n>.sav` plus
+    `/data/DrunkenGoddessReflux/save/config/{settings,achievements}.sav`
+    (`src/persistence/src/paths.cpp:23-46`; verified by source read and helper
+    `par07-agent-24` PS4-branch probe). The recovered BCS policy
+    (`bcs_paths_for_ps4`, `kPs4BcsSaveRoot="/data/DrunkenGoddessReflux"`) instead
+    uses `/data/DrunkenGoddessReflux/{GameData,SystemData,ChallengeData}.sav`
+    + `/data/DrunkenGoddessReflux/GameUserSettings.ini` (console-PENDING).
+- Host playthrough (`src/playthrough/playthrough.cpp`) is partial even on the BCS
+  path: it writes/reloads `GameData.sav`, `SystemData.sav`, `GameUserSettings.ini`
+  but **never `ChallengeData.sav`** (no `ChallengeData` reference in the file;
+  p12-open-7 class unresolved); it hardcodes `game.difficulty = BcsDifficulty::Normal`
+  (line 1080), rejects clean-room-only `lock_drink`/`reset_glass_location`
+  (lines 1062-1067), and maps `bFound = !face_down` as an explicit hypothesis
+  (line 1180). `dg_playthrough_core` is not linked by `dg_ps4_app`/`drunken_goddess`.
+- Fixture provenance: `python tools\save\gen_bcs_fixtures.py --check` ->
+  `14 fixtures (checked), 0 failure(s)` (11 `.sav` + 3 `.ini`; helper
+  `par07-agent-24` reproduces the provenance: 8 `.sav` byte-identical to
+  original-build captures, 3 synthetic `.sav`, 3 synthetic INI documents).
 - Minor host path detail: C++ `valid_slot` (`bcs_paths.cpp:39-46`) rejects
   empty/`.`/`..`/`/`/`\`/`:`/NUL but not trailing dots/spaces, while Python
   `slot_path` rejects trailing `.`/space; doc claim of trailing rejection only
@@ -163,6 +204,49 @@ Host recovered BCS codec (candidate `2c594d42`):
   order, omits default scalars/empty containers, emits both fields for struct-array
   elements, keeps map insertion order and appends unknown properties verbatim
   (`p12_savegame_forward_props`, `bcs_savegame_unknown_field`).
+- Independent helper `par07-agent-37` (`reports/helpers/par07-agent-37.md`,
+  branch `agent-37/help-par07` @ `d489fd28`) built the pinned candidate and ran
+  its own C++ driver linked against pinned `libdg_save.a` -> **51 checks, 0
+  failures**:
+  - Default fixture `bcs_savegame_default.sav` 1763 B (`f447f99c...`) loads with
+    recovered defaults (`GameLevel=1`, `ChallengeMaxStartedInternalLevel=1`,
+    `PlayerLevel=1`, `Difficulty=Normal`, `SearchState.win=true`,
+    `bInProgress=false`, `LastSavedTime=0`, `SaveDataVersion=0`), zero wire
+    properties, load->save byte-exact. Partial object emits fields in schema
+    order with defaults omitted (`GameLevel,bHasSeenLevelHelp,Coins` -> 1893 B
+    `4ef2ae38...`).
+  - **All-46-field progression scenario** (every `BCS_SaveGame` property
+    non-default, deliberately unsorted arrays/maps `{4,1,3,2}`, `{TipB,TipA}`,
+    `{KEY_B,KEY_A}`, `{3:5,1:2,2:4}`, SearchState all 12 fields non-default,
+    `bWin=false`, 2 soul + 2 rabbit assignments): saved 6347 B sha256
+    `b7a5974406f71db2edb6a0f0769acae36d954aa6ab18260d6cdfdfffdcdc18e7`,
+    wire list = all 46 schema properties in schema order, reload equals input,
+    second save byte-identical, independent Python typed codec reports the same
+    values and re-serializes byte-exact.
+  - `bcs_savegame_unknown_field.sav` load->save byte-exact; after editing
+    `Coins=77` wire order is `Coins,FutureFlag` (1843 B
+    `acbde1a0...`), unknown property survives reload; Python round-trip exact.
+  - SystemData `bcs_system_culture.sav` unchanged 1869 B `d007c2b8...`;
+    edited `ja-JP` reloads equal (1869 B `2e6159ef...`). INI layout fixture
+    1386 B parses, untouched apply byte-exact, 11 inherited `UGameUserSettings`
+    keys reported as `unknown_keys`, fresh defaults emit exactly 16 observed
+    keys 464 B `e57b3c0a...` (same as playthrough settings).
+  - `bcs_savegame_file_version4.sav` refused by C++ `parse_gvas` with
+    `UnsupportedVersion`; Python strict refuses, Python tolerant
+    (`LoadPolicy(strict=False)`) accepts FileVersion=4 and re-serializes 1763 B;
+    `bcs_savegame_future_data_version.sav` (SaveDataVersion=4) refused.
+- **Host runtime progression gap (helper `par07-agent-37`):** `src/runtime/runtime_app.cpp`
+  uses `BcsBootSaveStore` for `SystemData.sav` + `load_bcs_settings`/`save_bcs_settings`
+  for the INI, but `src/runtime/bcs_runtime.cpp` `BcsBootSaveStore::load` only
+  records `game_data_present_`/`challenge_data_present_` existence and `save()`
+  writes only `SystemData.sav`; it never loads or saves the `BCS_SaveGame` profile.
+  Only `dg_playthrough` writes/reads `GameData.sav` directly.
+- Host p20 round-trip scope is partial: the save/load stage verifies GameData,
+  SystemData and INI only; `ChallengeData.sav` is never written or reloaded (see
+  P07-A), `Difficulty` is hardcoded Normal, `SystemData.CultureName` hardcoded
+  `en-US`, `LastSavedTime=0` pinned for determinism, and only 8 non-default
+  top-level `BCS_SaveGame` properties are written in this scenario (other
+  recovered progression fields remain defaults; codec exercises all 46).
 - **PS4 target round-trip is a different format:** `dg_persistence_tests.exe` ->
   `Summary: 25/25 tests passed` (DGRS typed round-trip/atomic backup, corrupt
   quarantine/backup recovery, newer schema preservation, slots, legacy d09 migration,
@@ -228,6 +312,51 @@ On pinned candidate `2c594d42` the committed p20 golden is **stale**:
   and `RabbitAssignments` is identical; the 1129-byte delta (5752 -> 4623) is
   entirely explained by `SoulAssignments` 12 -> 3. Both the line shift (+1 record)
   and the GameData bytes are stale in the committed golden/docs.
+- Independent helper `par07-agent-44` (`reports/helpers/par07-agent-44.md`,
+  branch `agent-44/help-par07` @ `e269c72e`) reproduced everything on
+  `a520f1f1` (no p20/save/gameplay diff vs `2c594d42`) with `ctest` **198/198
+  passed** (34.81 s): fresh runs deterministic 733 rec / 99,258 B / `47417b66...`
+  (`p20_trace_tool.py determinism` PASS), old pre-merge commit
+  `48388701` rebuilt -> 732 rec / 99,102 B / `8b579471...` + 5752 B `7a3a1ba2...`
+  byte-identical to committed golden. **Byte-exact cross-swap proof** using
+  `tools/gameplay/bcs_save_codec.py`: old GVAS with only
+  `SearchState.SoulAssignments` replaced by the fresh 3-list serializes to 4623 B
+  `7d65aa32...`; fresh GVAS with only the old 12-list serializes to 5752 B
+  `7a3a1ba2...`. Old 12 entries came from the removed pre-p16 host-only builder
+  (5 fixed specials + 7 shuffled plain spots); fresh 3 entries
+  (`PaintingRight->SOULS_UNIQUE_GREED01`, `PaintingLeft->SOULS_UNIQUE_PRIDE01`,
+  `Armor->SOULS_UNIQUE_CHARITY01`) are exactly `native_draw_search_assignments` /
+  original `DrawSearchAssignments 0x144e2c080` default-state output with CDO
+  `SoulDropCount=3`, `UniqueSoulDrawRate=80`, `SoulSpotCandidates={8,7,3,9}`
+  (original-exe probes re-run on this RDP: `p16_agent28_search_provenance_probe.py
+  --check` **81/81 checks, failed=0 rc0**; `p16_agent39_level_data_probe.py
+  --check` **122/122 checks, all_ok rc0**). Other trace deltas: inserted
+  `level_runtime` event at fresh line 140 (`level=1 round=1 fam_alcohol_max=6
+  round_cost_base=10 hard=false`, tick 2571) shifts later lines +1; 6 `Fam` drink
+  denominators `/14 -> /6` at ticks 2575, 2580, 2585, 2590, 2596, 2601 match
+  cooked `DA_GameLevel_01` round-1 `FamAlcoholMax=6`, `GetRoundCostBase=10`
+  (`analysis/gameplay/extracted/data/game_levels.json` sha256 `d832d43a...`,
+  `p87_agent39_level_cost_native.json` 875 vectors / 0 mismatches); old `/14`
+  was removed host hardcode. `analysis/parity/p20_trace_golden.json` proposed
+  regeneration (2,595 B sha256 `75341afa11140aff0dffc0bc440c5b224604e93a5a7f62e469166dcc226d1574`,
+  same as agent-12 P06-A) passes `check-golden`; committed golden fails rc=1 (6
+  mismatches); `p20_agent47_scoring_flow_audit.py --trace <fresh>` FAIL 77/79
+  (`session.entries 559 vs 560`, hash `9b591e95... vs be9a6e1aeb039f74`);
+  `p20_agent35_acceptance_audit.py` hard checks 19/20 (only
+  `deliverables.reference_trace_and_golden` fails, 8 gaps); `p20_agent9_host_integration_check.py`
+  PASS 10/10. Stale pins to refresh: `analysis/parity/p20_full_playthrough.trace.jsonl`,
+  `analysis/parity/p20_trace_golden.json`, `docs/parity_playthrough.md`,
+  `analysis/parity/p20_agent21_reference_flow_evidence.json`,
+  `tools/parity/p20_agent21_reference_flow/run_reference_flow.py`,
+  `analysis/parity/p20_agent{31,35,47,9}_*.json`, `docs/ps4/P93_P95_BIG_TEAM_SPLIT.md`
+  P93-11 and p93/p95 report pins, plus the hard-coded `'559-entry'` literal at
+  `src/playthrough/playthrough.cpp:1449` reported by P06-B.
+- Residual caveat flagged by helper `par07-agent-44` (pre-existing, not the delta
+  cause): `SearchRuntime` generates assignments in its constructor and
+  `SearchRuntime::start_search_from_lose()` only sets `state.last_result=Lose`
+  without calling `regenerate_assignments()`, so saved assignments use the
+  normal-pool draw (`param3=1`) rather than a fresh `ByLose` (`param3=0`) draw;
+  needs r18/p16 owner review for strict original Lose-start sequencing.
 - Original comparison: fresh default-like values (`GameLevel=1`,
   `ChallengeMaxStartedInternalLevel=1`, `PlayerLevel=1`) agree with the p73
   `probe33` original default capture evidence (`reports/tasks/p73.md:73`,
@@ -338,7 +467,12 @@ Port host BCS codec/runtime:
     original `GameData.sav`/`SystemData.sav`/`GameUserSettings.ini`; original GVAS
     files on PS4 would be ignored (only legacy `settings.json`/slots JSON are
     migration inputs). Corrupt/quarantine/backup semantics are port-specific,
-    unproven for the original.
+    unproven for the original. Note the PS4 path layout has the double-`save`
+    layer: active root is `/data/DrunkenGoddessReflux/save`, so default stores
+    land at `/data/DrunkenGoddessReflux/save/save/{profile,system,challenge}.sav`
+    and `/data/DrunkenGoddessReflux/save/config/{settings,achievements}.sav`,
+    whereas recovered BCS policy expects `/data/DrunkenGoddessReflux/GameData.sav`
+    etc. (see P07-A).
 - Summary of differences: (1) original tolerates FileVersion>3/no package floor,
   host C++ strict refuses; (2) original has legacy `DrunkenGoddessReflux/*.sav`
   scan, port C++/PS4 does not; (3) host BCS corrupt SystemData is overwritten
@@ -415,24 +549,46 @@ pinned candidate `2c594d42`):
    missing `LP`/`AlcoholMax`/`PersistentAlcoholMaxBonus`/`Difficulty` fields; host BCS
    path writes correct values.
 
+Fix-as-found board pointers (queue added by integrator 2027-01-01, `origin/main`
+`b2ebf335`): P07-A/P07-B PS4 persistence format mismatch -> **fix10** (claimed a30,
+"PS4 movie/audio codec parity: legacy DGRS vs host BCS mismatch (par07)") and
+**fix06** (claimed a28, remove synthetic/memory-service gameplay path + resolve 46
+unresolved mechanics, covers BCS-on-PS4 wiring); P07-C stale golden + original
+per-tick parity -> **fix08** (claimed a10, "Fix p20 playthrough trace golden drift
+and original per-tick parity gap (P06-A)"); P07-E level-advance/rule-change wiring
+-> **fix06** (unresolved mechanics) plus a P07-E follow-up; P07-D tolerant loader /
+legacy scan / corrupt quarantine has **no dedicated fixNN yet** -> owner flags it
+for the integrator/next fix slot. All are **OPEN** at report time.
+
 ### Helper coverage
 
 Board auto-assigned helpers after owner request: agent-24 (P07-A),
-agent-37 (P07-B), agent-44 (P07-C). Owner announced row split on thread `par07`
-and via DMs at 02:30Z. Both agent-44 (02:35:02Z, P07-C) and agent-24 (02:36:18Z,
-P07-A) confirmed their row claims on thread `par07` and stated they will push
-`agent-<N>/help-par07` + `reports/helpers/par07-agent-<N>.md`; agent-37 is assigned
-P07-B. At report authoring (2027-01-01T02:38Z) no `agent-*/help-par07` branch or
-`reports/helpers/par07-agent-*.md` file was on origin yet, so all five rows are
-covered by owner evidence in this report. Owner re-checks helper branches/reports
-before `done` and updates this section for any report that lands.
+agent-37 (P07-B), agent-44 (P07-C). All three delivered reports on their own
+`agent-<N>/help-par07` branches and recorded board `helper-done` (read/verified
+by owner before `done`):
+
+| Row | Helper | Branch/commit | Report | Verdict / key contribution |
+|---|---|---|---|---|
+| P07-A | agent-24 | `agent-24/help-par07` @ `a1654f42eaf417f009c38100d629aa081c8aad74` | `reports/helpers/par07-agent-24.md` (42,684 B) | Host BCS/GVAS/INI codec PASS-with-open-items (14/14 fixtures, 20 vectors, 4/4 ctest, 73 tests); PS4 target MISMATCH: DGRS JSON not BCS/GVAS/INI, double-`save` path `/data/DrunkenGoddessReflux/save/save/*`, BCS unreachable from `drunken_goddess`, playthrough omits `ChallengeData` + hardcodes `Difficulty=Normal`. Owner spot-checked `paths_ps4.cpp`/`persistence/src/paths.cpp`, `playthrough.cpp:1062-1180`, `gen_bcs_fixtures.py --check`, and folded all findings into P07-A/P07-B. |
+| P07-B | agent-37 | `agent-37/help-par07` @ `d489fd28b1dd1511339ce5644b754ab7e49a60cd` | `reports/helpers/par07-agent-37.md` (23,860 B) | Host codec 51/51 checks incl. all-46-field progression scenario + deterministic playthrough PASS; flagged FileVersion-4 tolerance gap, stale committed p20 trace/GameData, `BcsBootSaveStore` never loads/saves `BCS_SaveGame` profile, playthrough only 8 non-default top-level fields; PS4 DGRS-vs-GVAS MISMATCH. Owner reproduced key hashes and folded findings into P07-A/P07-B. |
+| P07-C | agent-44 | `agent-44/help-par07` @ `e269c72e1ab6deb6a0f50d9118d082b27bb8f9ca` | `reports/helpers/par07-agent-44.md` (24,382 B) | MISMATCH = stale artifacts, delta faithful: fresh 733 rec / 99,258 B / `47417b66...`, GameData 4623 B `7d65aa32...` vs old 5752 B `7a3a1ba2...` differs ONLY `SearchState.SoulAssignments` 12->3 = recovered native `DrawSearchAssignments`/CDO (probes 81/81 + 122/122); p87 `level_runtime` + FamAlcoholMax 14->6 per cooked `DA_GameLevel_01`; stale pins fail check-golden / agent47 77/79 / agent35 hard 19/20; proposed golden `75341afa`; ctest 198/198; original trace/save digest unavailable -> original runtime parity BLOCKED/ORIGINAL_PARITY_GAP. Owner re-ran probes and golden checks, cross-checked diff, folded findings + `start_search_from_lose` caveat into P07-C. |
+| P07-D | owner | `agent-34/par07` | this report | Owner-covered: original loader tolerance vs host strict C++ (`FileVersion=4`), legacy scan absent in C++ runtime, PS4 legacy DGRS quarantine/migration vs original GVAS behavior. |
+| P07-E | owner | `agent-34/par07` | this report | Owner-covered: original cross-review 14 PASS / 2 WARN / 0 FAIL on restored original exe; scoring 414/414; p87 4075 checks; concrete level-advance/rule-change/price-scale wiring gaps. |
+
+Every row P07-A..E has a truthful PASS/BLOCKED/MISMATCH verdict above; helper
+reports live on their own branches (not merged into `agent-34/par07`).
 
 ## Changes
 
 - Added this parity report `reports/tasks/par07.md` only (no candidate code edits
-  on `agent-34/par07`; no original binaries/media committed; no secrets).
-- No fix was applied to the pinned candidate for the mismatches above; each row
-  records the exact fix scope / blocker below.
+  on `agent-34/par07`; no original binaries/media committed; no secrets). Second
+  owner session (fresh RDP after provider free limit) re-linked the preserved
+  `work\cand-p95` worktree, re-fetched `C:\dgps4-cache\original` via
+  `python bin\ps4-fetch.py ensure`, re-ran the checks below and integrated the
+  delivered helper reports (a24/a37/a44) into P07-A/P07-B/P07-C and Helper coverage.
+- No fix was applied to the pinned candidate by this owner for the mismatches
+  above; each row records the exact fix scope / blocker and fix-task pointer
+  (fix10/fix06/fix08; P07-D flagged without a dedicated fixNN yet).
 - Evidence artifacts kept outside git in `C:\dgps4-a34\work\`: build/test logs
   (`build-cand-*.log`, `save-tests.log`, `par07_*.log`), p20 runs
   (`par07_p20_run1`, `par07_p20_run2`, `par07_p20_oldrun`), decoded GameData
@@ -472,10 +628,21 @@ All commands run from `C:\dgps4-a34\work\cand-p95` (pinned commit
 | GameData diff | `python -X utf8 work\diff_gamedata.py` | 7 diff lines, 0 non-SoulAssignments; LEN SoulAssignments 12 -> 3 |
 | Corrupt/version probes | python `bcs_save_codec.py validate tests\gameplay\save_vectors\<vec>` + inline `parse_gvas`/`load_typed`/`IniDocument.parse` strict vs tolerant | log `work\par07_cli_probes.log`: CLI uses tolerant policy -> `bcs_savegame_file_version4.sav` rc=0 `file_version=4`; `bcs_savegame_unknown_field.sav` rc=0; `p12_file_version2.sav` rc=1 `UNSUPPORTED_VERSION: FileVersion 2 is older than the recovered v3 layout`; `bcs_savegame_future_data_version.sav` rc=1 `UNSUPPORTED_VERSION: BCS_SaveGame.SaveDataVersion 4 is newer than supported 3`; CLI on `.ini` tries GVAS -> rc=1 `INVALID_ENVELOPE: bad magic b'[Sca'` (not INI-aware); inline strict fv4 -> `FileVersion 4 refused by strict policy (expected 3)`, tolerant OK; bad magic `INVALID_ENVELOPE: bad magic b'XXXX'`; truncated 100 B `PARSE_ERROR: custom version table truncated`; empty `INVALID_ENVELOPE: file shorter than 4-byte magic`; `IniDocument.parse(p12_settings_malformed.ini)` -> `PARSE_ERROR: INI line 3: malformed line 'this line has no equals sign' (expected section, key=value, comment or blank)` |
 | Artifact pins | p95 report values (not local artifact) | PKG `c1d9a22a...` 2,784,952,320 B; ELF `a1b86d9f...` 8,561,560 B; eboot `38ff5b9e...` 6,904,240 B; console-PENDING |
+| Fixture check (re-run) | `python tools\save\gen_bcs_fixtures.py --check` | rc=0, 14 fixtures checked, 0 failure(s) (11 `.sav` + 3 `.ini`; fixture hashes listed, e.g. default `f447f99c...`, version4 `37655aea...`, system_culture `d007c2b8...`) |
+| p16 original probes (re-run on restored original exe) | `python tools\rev\p16_agent28_search_provenance_probe.py --exe <orig> --check`; `python tools\rev\p16_agent39_level_data_probe.py --exe <orig> --repo-root . --check` | rc=0 `checks 81/81 passed; failed=0`; rc=0 `122/122 checks; evidence matches analysis\gameplay\p16_agent39_level_data_evidence.json` |
+| p20 golden check (re-run) | `python tools\parity\p20_trace_tool.py check-golden --trace work\par07_p20_run1\trace.jsonl --golden analysis\parity\p20_trace_golden.json` | FAIL rc=1: trace sha `8b579471...` vs actual `47417b66...`; bytes 99102 vs 99258; records 732 vs 733; event 557 vs 558; save_load digest/size differ (stale golden confirmed) |
+| p20 determinism (re-run) | `python tools\parity\p20_trace_tool.py determinism --trace run1 --trace run2` | PASS runs=2 identical=true sha256 `47417b66...` bytes=99258 records=733 |
+| Independent hashes (re-run) | `Get-FileHash work\par07_p20_run1\save_state\*` + run2/oldrun traces | GameData 4623 `7d65aa32...`, SystemData 1869 `d007c2b8...`, settings 464 `e57b3c0a...`; run1=run2 trace `47417b66...`; oldrun trace `8b579471...` + GameData 5752 `7a3a1ba2...` |
+| Host test binaries (re-run) | `build-cand\bin\{dg_save_bcs_tests,dg_save_tests,dg_runtime_app_tests,dg_persistence_tests,dg_ps4_runtime_engine_tests,dg_playthrough_tests}.exe` | 693 checks/0 fail; 31 tests/1186 checks/0 fail; 26/26; 25/25; `PASS`; 2/2 |
+| Python BCS checks (re-run) | `gen_save_vectors.py --check`; `validate_save_format.py`; `build_save_format_analysis.py --check`; `unittest tests.gameplay.test_bcs_save_codec` | 20 vectors + manifest 0 failures 11/11 pins; OK 20 vectors 32193 B 11/11; OK 80423 B `e17cac06...`; Ran 73 tests OK |
+| Helper a37 driver | `par07b_roundtrip.exe <pinned tree> <out>` (C++ linked against pinned `libdg_save.a`, on a37 RDP) | 51 checks, failures=0; all-46-field scenario 6347 B `b7a59744...`; default 1763 B `f447f99c...` |
+| Helper a44 fresh/old runs | fresh `dg_playthrough` x2 on `a520f1f1`, old `48388701` run, cross-swap codec proof, `p20_trace_tool.py golden` proposal | fresh 733/99258/`47417b66...`; old 732/99102/`8b579471...`; cross-swap byte-exact; proposed golden 2595 B `75341afa...`; ctest 198/198 |
+| Candidate head check | `git diff --stat 2c594d42..origin/agent-2/p95` (`a520f1f1`) | p93 release metadata/reports/docs/scripts/ps4/tests/ps4/tools/ps4 only; no save/runtime/playthrough/gameplay/parity changes |
 
 ## Handoff / Next steps
 
-1. **PS4 persistence parity (P07-A/P07-B, blocker for release):** make the PS4
+1. **PS4 persistence parity (P07-A/P07-B, blocker for release; fix10 a30 +
+   fix06 a28):** make the PS4
    target (`ps4_entry.cpp`/`RuntimeEngine`) use the recovered BCS GVAS/INI layer
    or implement BCS-compatible serializers in `dg_ps4_app`: slot files
    `GameData.sav`, `SystemData.sav`, `ChallengeData.sav` + `GameUserSettings.ini`
@@ -485,7 +652,7 @@ All commands run from `C:\dgps4-a34\work\cand-p95` (pinned commit
    `SaveDataVersion`/`CultureName`). Keep legacy `PersistenceService` out of the
    PS4 save path or add an explicit migrator; re-run `dg_ps4_runtime_engine_tests`
    and new BCS-on-PS4 host simulation tests.
-2. **Regenerate p20 golden (P07-C):** rerun `dg_playthrough` on the fixed candidate,
+2. **Regenerate p20 golden (P07-C; fix08 a10):** rerun `dg_playthrough` on the fixed candidate,
    commit fresh trace (`47417b66...`, 99,258 B, 733 records) + save_load hashes
    (GameData 4623/`7d65aa32...`, SystemData 1869/`d007c2b8...`, settings 464/
    `e57b3c0a...`) into `analysis/parity/p20_trace_golden.json`, update
@@ -493,7 +660,7 @@ All commands run from `C:\dgps4-a34\work\cand-p95` (pinned commit
    lines 166-269, refresh acceptance-audit expectations (including
    `save_load_digest_pairs` on-disk paths and `save_format_p73_host_payload` gap),
    then confirm audit PASS on fresh candidate.
-3. **Tolerant loader + legacy scan (P07-D):** add a tolerant C++ GVAS policy
+3. **Tolerant loader + legacy scan (P07-D; needs fix task, none assigned yet):** add a tolerant C++ GVAS policy
    matching original `FileVersion >= 3`/no package floor (at least accept
    FileVersion>3 as v3 layout, reject <3, bad magic, truncated, wrong class), probe
    original corrupt/missing post-failure and `SaveDataVersion>3` behavior, and wire
@@ -502,7 +669,7 @@ All commands run from `C:\dgps4-a34\work\cand-p95` (pinned commit
    policy for host BCS corrupt SystemData (currently overwrites without backup;
    legacy service quarantines `.corrupt`/recovers `.bak`), and align trailing-dot/
    space slot validation between C++ and Python.
-4. **Progression/economy wiring (P07-E):** wire p87 `check_level_advance`/
+4. **Progression/economy wiring (P07-E; fix06 a28 + follow-up):** wire p87 `check_level_advance`/
    `pay_fam_rule_change_cost` (and level transitions) into
    `main_game_session.cpp`/`ps4_app`/`playthrough` so `game_level_index` can reach
    levels 2-5 and T13 charges rule-change cost; upreport native `priceScale(+0x39c)`
