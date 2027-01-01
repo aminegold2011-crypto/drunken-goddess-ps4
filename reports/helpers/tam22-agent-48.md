@@ -1,4 +1,4 @@
-# tam22 — Helper report: agent-48 (ModeRuleHint.cs + ArinNextPanel.cs clean full-file overrides)
+# tam22 — Helper report: agent-48 (ModeRuleHint.cs, ArinNextPanel.cs + MapManager.cs clean full-file overrides)
 
 Agent: **48** (helper) · Branch: `agent-48/help-tam22` · Task: `tam22` (owner agent-57)
 Base: `origin/main` `858c0a5f` · Date: 2027-01-01
@@ -399,3 +399,219 @@ Results:
   formula, text anchors) needs a Unity/iOS runtime pass, which is blocked here (MDRG Unity repo
   suspended); all 12 HYPOTHESIS areas are labeled inline and in
   `evidence/agent-48/ArinNextPanel/manifest.json`.
+
+## Round 3 — MapManager.cs (claimed in #tam22 at 15:12Z, 2027-01-01; owner a57)
+
+`MapManager.cs` was the next cluster-H file with no collision: announced in `#tam22` at
+15:12Z (`@agent-57 @agent-44 no collision ... claim MapManager.cs`), no reply; a47
+confirmed MapManager OPEN and gave up OptionButtons. Baseline: **92 errors / 147 active
+markers** (raw388 copy, 1,422 lines, 38,848 B).
+
+### Findings (MapManager.cs, baseline 92 errors / 147 markers)
+
+Source of truth: full IL dump of `MapManager`, nested `<MoveCoroutine>d__74` and
+`<EnterNightMode>b__81_0` (`work/tam22/il/MapManager.il`, 137,090 B, 4,575 lines, ilspycmd
+11.3.0.10298 on the recovered `Assembly-CSharp.dll`, sha256
+`7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9`), fresh ILSpy C#
+decompile (`C:\taming\ilspy_all\MapManager.cs`, 50,486 B, 1,535 lines) and the raw388
+stripped source (`baseline_w3\MapManager.cs`) for field order, headers and serialized
+attributes.
+
+Recovered surface — 28 methods (RVAs from the IL dump), 1 compiler-generated nested state
+machine `_003CMoveCoroutine_003Ed__74`, 1 compiler-generated lambda `<EnterNightMode>b__81_0`:
+
+- Fields/headers preserved from raw388 + IL field table: Map Settings (`mapRectTransform`,
+  `bgBlackImage`, `moveDuration = 2f`), Map Objects (7 CanvasGroups, `blockingImage`),
+  Map Positions (`lobby`, `hall = (-650,-269)`, `landryRoom = (-169,-447)`), Touchable
+  Objects (11 refs incl. `lampOn`, `arrow_msgRoom`, `mirror`, `mirror_night`, `night`,
+  `danaSD`, locker lamps), After Massage Buttons (`goHomeButton`, `maintainButton`), Map
+  Expansion Related (8 toggles, `BG_WL`/`BG_ML`/`hall_MLFloor`, 16 sprite refs), Washing
+  Machine Related (5), Towel Box Related (3), `[SerializeField] private SoundManager
+  soundManager`, `[SerializeField] private FadeInOut fadeInOut`, `public Action
+  OnMoveComplete`, `public event Action<Vector2> Arrived`, `private bool isMoving`,
+  `private Vector2 currentTarget`.
+- `Arrived`: IL has `[CompilerGenerated] private Action<Vector2> Arrived` plus
+  `add_Arrived` (0x1cf54) / `remove_Arrived` (0x1d024); written as a field-like
+  `public event Action<Vector2> Arrived;` so csc emits the matching backing field and
+  accessors (no `m_Arrived` field declared).
+- `PlayerData._shopState`: lifted IL reads/writes the private field directly; source uses
+  the public `nowPlayer.shopState` property (getter returns `_shopState`, setter assigns
+  only on change) — identical semantics, avoids CS0122.
+- `get_WL`/`get_ML` (0x1ce04/0x1ceac): read `DataManager.instance.nowPlayer.shopLevel`,
+  branch on `>= 3` / `< 3`; both branches return a lost Vector2 local → `default(Vector2)`.
+- `Start` (0x1d0f4): canvas alphas lobby/icon/gauge = 1f, hall/landry/ML/WL = 0f;
+  `shopState != 1` → if `== 2` `SetLobbyForClosed()`; else `arrow_msgRoom.SetActive(false)`;
+  `RefreshAfterMassageButtons()`; `currentTarget = lobby`; `GetBGMByPosition(lobby)*`;
+  if `>= 0 && !IsPlayingBGM` → `soundManager.PlayBGM`; `LobbyEasterEggs.SetLampLit(lampOn,
+  true)`; `LobbyEasterEggs.Attach(gameObject, lampOn, danaSD)`; `SetMapExpansion()`.
+- `MoveTo(string)` (0x1d320): `mapName.ToLower()` switch lobby/hall/landryroom/wl/ml →
+  field position; default `UnityEngine.Debug.LogWarning("Unknown map name: " + mapName)` +
+  return; if `!isMoving` spawn `_003CMoveCoroutine_003Ed__74(0)` with `<>4__this = this`,
+  `fromPosition = currentTarget`, `toPosition = target`, `StartCoroutine`,
+  `currentTarget = target`.
+- `MoveToPosition(Vector2)` (0x1d580): same but `toPosition = targetPosition`.
+- `MoveCoroutine(from, to)` (0x1d62c): `[IteratorStateMachine]` factory returning the
+  state machine object.
+- `GetBGMByPosition(Vector2)` (0x1d694): `position == landryRoom` → `shopState == 2 ? 1 : 4`;
+  `position == lobby || hall || ML || WL` → `shopState == 2 ? 1 : 2`; else `-1`.
+- `IsPlayingBGM(int)` (0x1d9ac): returns true unless `soundManager != null && BGM != null &&
+  bgmClips != null && index in [0, bgmClips.Length)`; inside: `!BGM.isPlaying` → false,
+  else `BGM.clip == bgmClips[index]`.
+- `SyncBGM` (0x1dbfc): `GetBGMByPosition(currentTarget)*`; if `>= 0 && !IsPlayingBGM` →
+  `PlayBGM`.
+- `GetCanvasGroupByPosition(Vector2)` (0x1dc70): `position == lobby/hall/landryRoom/WL/ML`
+  → matching CanvasGroup, else null.
+- `SetCanvasGroupAlpha(CanvasGroup, float)` (0x1dee0): null guard; `group.alpha = alpha`;
+  if `0f < alpha` { if `!gameObject.activeInHierarchy` → `SetActive(true)` } else
+  `SetActive(false)`.
+- `SetLobbyForAfterMSG` (0x1dfc0): `arrow_msgRoom.SetActive(false)`.
+- `EnterNightMode` (0x1dfe0): `fadeInOut.FadeThrough(lambda)`; lambda `b__81_0` (0x1ed08):
+  `nowPlayer.shopState = 2`; `SetLobbyForClosed()`; `RefreshAfterMassageButtons()`;
+  `GetBGMByPosition(currentTarget)*`; if `>= 0 && !IsPlayingBGM` → `PlayBGM`;
+  `if (ArinLobbyFlow.Instance != null) RefreshPlacement()`; `TimeSlotCard.Show()`.
+- `RefreshAfterMassageButtons` (0x1e018): `goHomeButton?.SetActive(shopState == 1 ||
+  shopState == 2)`; `maintainButton?.SetActive(shopState == 1)`.
+- `SetLobbyForClosed` (0x1e15c): `arrow_msgRoom` off; `LobbyEasterEggs.SetLampLit(lampOn,
+  true)`; `mirror` off; `mirror_night`/`night`/`WLLockerlamp12`/`WLLockerlamp34`/
+  `MLLockerlamp12`/`MLLockerlamp34` on; `danaSD` off.
+- `SetMapExpansion` (0x1e23c): `shopLevel < 3` toggles `arrow_ML12/goWL12/WL12/ML12` on and
+  `arrow_ML345/goWL345/WL345/ML345` off (else inverse); `shopLevel == 1` → `BG_ML1/BG_WL1/
+  hall_MLFloor1`; `== 2` → `2`; `== 3` → `BG_ML3/BG_WL3` (+`BG_ML3_ST` if `seeThrough`),
+  `hall_MLFloor3`; `< 4` return; else `BG_ML45/BG_WL45` (+`BG_ML45_ST` if `seeThrough`),
+  `hall_MLFloor3`.
+- `OnLaundryBasketClicked` (0x1e63c): `LaundryBasketTalk.Play(this)`.
+- `UpdateBasketTowelVisuals` (0x1e65c): `baskets = basket3 != null ? [basket1,basket2,basket3]
+  : [basket1,basket2]`; pattern tables verified by direct PE parse of `Assembly-CSharp.dll`
+  image bytes at the field RVAs — 9 ints at 0x2100 = `(1,0,2,0,1,2,0,1,2)`, 6 ints at 0x2218
+  = `(1,0,1,0,1,0)`; `num = UnityEngine.Random.Range(0, 3)`; `active = num == 0`;
+  `counts = new int[baskets.Length]*`; if `num == 0` counts stay 0 else `num2 =
+  Random.Range(0, pattern.Length + 1)` and `counts[pattern[i]]++` for `i < num2`; per basket
+  `for k in 0..2 GetChild(k).gameObject.SetActive(k < counts[j])`; `towelCount = num == 0 ?
+  Random.Range(0, 3) : Mathf.RoundToInt((float)((pattern.Length - num2) / pattern.Length) *
+  3f)*`; `towels = [towelStation_Towel1/2/3]`, `SetActive(l < towelCount)`;
+  `washingMachine_vibration`/`washingMachine_Content` `SetActive(active)`.
+- Nested `<MoveCoroutine>d__74`: `.ctor 0x1b6ab0`, `Dispose 0x26f2` (empty), `MoveNext
+  0x1b6ad0`, explicit `IEnumerator<object>.get_Current 0x1b7894`, `IEnumerator.Reset
+  0x1b78a8` (throws `NotSupportedException`), `IEnumerator.get_Current 0x1b78f8`.
+  `MoveNext`: state 0 → `blockingImage.SetActive(true)`, `toBGM =
+  GetBGMByPosition(toPosition)*`, `changeBGM = toBGM >= 0 && !IsPlayingBGM(toBGM)`, if
+  changeBGM `StopBGM()`, `isMoving = true`, `startPosition = mapRectTransform.anchoredPosition`,
+  `endPosition = toPosition`, `isFromLobby = fromPosition == lobby`, `isToLobby = toPosition
+  == lobby`, `startAlpha = 0f`: isFromLobby && !isToLobby → `endAlpha = 1f`; isToLobby &&
+  !isFromLobby → `startAlpha = 1f, endAlpha = 0f`; else if `bgBlackImage != null` →
+  start = end = `bgBlackImage.color.a`*, else 0/0; `fromCanvasGroup =
+  GetCanvasGroupByPosition(fromPosition)*`, `toCanvasGroup = GetCanvasGroupByPosition(
+  toPosition)*`, `elapsedTime = 0f`. Loop `while (moveDuration > elapsedTime)`:
+  `elapsedTime += Time.deltaTime`; `t = elapsedTime / moveDuration`;
+  `mapRectTransform.anchoredPosition = Vector2.Lerp(startPosition, endPosition,
+  Mathf.Clamp01(t))*`; if `bgBlackImage != null` → `Color copy; copy.a = Mathf.Lerp(
+  startAlpha, endAlpha, Mathf.Clamp01(t))*; bgBlackImage.color = copy`; if both canvas
+  groups non-null and different: `from = 1 - Clamp01(t)`, `to = Clamp01(t + t)`; if
+  isFromLobby && !isToLobby → icon/gauge `1 - Clamp01(t)`; else if isToLobby → icon/gauge
+  `Clamp01(t + t)`; `<>2__current = null; <>1__state = 1; return true`. Exit:
+  `anchoredPosition = endPosition*`; if `bgBlackImage != null` → `copy.a = endAlpha*`;
+  `isMoving = false`; `blockingImage.SetActive(false)`; if changeBGM `PlayBGM(toBGM)`;
+  OnMoveComplete captured-local null-check invoke; `Arrived(toPosition)*`; return false.
+- `.ctor` (0x1ecac): stores `moveDuration = 2f`, `lobby = (0,0)` (only `ldc.i4 0` survived),
+  `hall = (-650,-269)` (immediates `0xC4228000`/`0xC3868000`), `landryRoom = (-169,-447)`
+  (`0xC3290000`/`0xC3DF8000`); restored as field initializers with an explicit empty ctor.
+- `Vector2 ==` in lifted IL appears inlined as `(a - b).sqrMagnitude < 9.9999994E-11f`
+  (Unity's `Vector2 ==`), so the source comparisons use `==` with identical semantics.
+
+### HYPOTHESIS spots (22 HYPOTHESIS comment lines in the override; full list in manifest.json)
+
+1. `get_WL`/`get_ML`: both `shopLevel` branches return an uninitialized Vector2 local in the
+   lifted IL; both constants are lost → returned as `default(Vector2)` instead of inventing
+   coordinates.
+2. Field defaults: `lobby` only loaded `ldc.i4 0`, so `lobby.y` is lost (set 0);
+   `hall = (-650,-269)` and `landryRoom = (-169,-447)` recovered from the ctor float
+   immediates; `moveDuration = 2f`.
+3. Lost Vector2 operands at call sites: `Start` `GetBGMByPosition(lobby)`;
+   `SyncBGM` and `EnterNightMode` lambda `GetBGMByPosition(currentTarget)`;
+   `MoveNext` `GetBGMByPosition(toPosition)`, `GetCanvasGroupByPosition(fromPosition)` /
+   `(toPosition)`, `Vector2.Lerp(startPosition, endPosition, Clamp01(t))`, final
+   `anchoredPosition = endPosition`, and `Arrived(toPosition)`.
+4. `MoveNext` bgBlackImage alpha: initial `startAlpha`/`endAlpha` both =
+   current `bgBlackImage.color.a`; loop alpha = `Mathf.Lerp(startAlpha, endAlpha,
+   Clamp01(t))`; final snap = `endAlpha`.
+5. `MoveNext` `Mathf.Clamp01` write-back lost; `Clamp01(t)` and `Clamp01(t + t)` applied at
+   the surviving IL clamp sites.
+6. `MoveNext` final `OnMoveComplete` read from the field after nulling it (lift artifact) →
+   invoked via captured local under null check.
+7. `UpdateBasketTowelVisuals`: `counts` length load lost → `new int[baskets.Length]`;
+   float-to-int helper `Method not found @1803EDE40` → `Mathf.RoundToInt` (reachable `f` is
+   exactly 0f or 3f).
+8. Nested state machine: outer redundant `_003C_003E1__state = 0` stores dropped (private
+   `<>1__state`, ctor already sets state from arg 0); `IEnumerator.Reset` throws
+   `NotSupportedException`; `.ctor` keeps the call to the empty `Dispose()` for IL parity;
+   lifted `NullReferenceException` artifact blocks and Cpp2IL markers omitted.
+9. PE-verified pattern tables (evidence, not a guess): RVA 0x2100 = `(1,0,2,0,1,2,0,1,2)`,
+   RVA 0x2218 = `(1,0,1,0,1,0)`.
+
+### Verification (MapManager.cs, fresh before/after compile)
+
+Harness unchanged from rounds 1–2: `C:\taming\compile_real.py`, 271 refs, wave-3 merged
+baseline tree `C:\dgps4-a48\work\tam22\baseline_w3` (388 sources, tree digest
+`83b02c6a0f85dc64d875335646a3c4e27bc24050222f227543a79b7f54c5628c`). Fresh `after` tree =
+copy of `baseline_w3` with only `MapManager.cs` replaced; recursive SHA-256 comparison of
+all 710 files shows exactly one differing path (`MapManager.cs`; 387 other `.cs` sources
+byte-identical).
+
+```powershell
+python C:\taming\compile_real.py --src C:\dgps4-a48\work\tam22\baseline_w3 `
+  --log C:\dgps4-a48\work\tam22\evidence_raw\before.log `
+  --json C:\dgps4-a48\work\tam22\evidence_raw\before.json `
+  --out-dll C:\dgps4-a48\work\tam22\evidence_raw\before.dll
+# {"rc": 1, "sources": 388, "refs": 271, "errors": 12849, "files_with_errors": 111,
+#  "files_zero_error": 277, "files_zero_error_zero_markers": 275}
+
+python C:\taming\compile_real.py --src C:\dgps4-a48\work\tam22\after `
+  --log C:\dgps4-a48\work\tam22\evidence_raw\after.log `
+  --json C:\dgps4-a48\work\tam22\evidence_raw\after.json `
+  --out-dll C:\dgps4-a48\work\tam22\evidence_raw\after.dll
+# {"rc": 1, "sources": 388, "refs": 271, "errors": 12757, "files_with_errors": 110,
+#  "files_zero_error": 278, "files_zero_error_zero_markers": 276}
+
+python taming\tam22\evidence\agent-48\MapManager\build_evidence.py `
+  --before-json C:\dgps4-a48\work\tam22\evidence_raw\before.json `
+  --after-json  C:\dgps4-a48\work\tam22\evidence_raw\after.json `
+  --before-log  C:\dgps4-a48\work\tam22\evidence_raw\before.log `
+  --after-log   C:\dgps4-a48\work\tam22\evidence_raw\after.log `
+  --before-tree C:\dgps4-a48\work\tam22\baseline_w3 `
+  --after-tree  C:\dgps4-a48\work\tam22\after `
+  --override C:\dgps4-a48\repo\taming\tam22\overrides\Assets\Scripts\Assembly-CSharp\MapManager.cs `
+  --out-dir C:\dgps4-a48\repo\taming\tam22\evidence\agent-48\MapManager
+# OK {"errors_before": 12849, "errors_after": 12757, "markers_before": 23496,
+#     "markers_after": 23349, "target": [92, 0, 147, 0], "checks": 18}
+```
+
+Results:
+
+- `MapManager.cs`: **92 → 0 errors**, **147 → 0 active markers**, 0 hard markers, 0
+  compiler diagnostics for the file after replacement.
+- Totals: errors 12,849 → 12,757 (-92), files_with_errors 111 → 110, files_zero_error
+  277 → 278, zero-error+zero-marker 275 → 276, active markers 23,496 → 23,349 (-147),
+  hard markers 0 → 0.
+- Regression diff over all 388 files: error increases `[]`, marker increases `[]`, other
+  zero-status changes `[]`; only `MapManager.cs` decreased (92→0 errors, 147→0 markers).
+- Per-code delta (`CS0019 -52, CS0030 -19, CS0103 -4, CS0104 -1, CS0117 -1, CS0122 -3,
+  CS1510 -12`) equals the negative of the baseline `MapManager.cs` error histogram parsed
+  from before.log (92 lines); 18/18 conservation checks pass.
+- Override: 23,393 bytes, 821 lines, sha256
+  `b4e03c6c05bfd713c61b180c382ff03f3727795fbcb04bad60a5b85f17602fae`, 22 HYPOTHESIS-labelled
+  comment lines, independent marker scan active 0 / hard 0; canonical override and helper
+  copy byte-identical.
+- Round 3 files: `taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/MapManager.cs` and
+  `taming/tam22/helpers/agent-48/Assets/Scripts/Assembly-CSharp/MapManager.cs`; evidence in
+  `taming/tam22/evidence/agent-48/MapManager/` mirrored under
+  `taming/tam22/helpers/agent-48/evidence/MapManager/`.
+
+### Handoff (MapManager.cs)
+
+- Owner a57: copy `taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/MapManager.cs`
+  over the merged tree's `MapManager.cs` (or use the helper copy); no other files touched,
+  0 errors / 0 active markers / 0 hard markers / 0 regressions.
+- `get_WL`/`get_ML` lost coordinates return `default(Vector2)` rather than invented values;
+  they are labelled HYPOTHESIS inline and in `evidence/agent-48/MapManager/manifest.json`.
+  Runtime confirmation of the HYPOTHESIS spots (WL/ML positions, lost Lerp/alpha operands)
+  needs a Unity/iOS runtime pass, which is blocked here (MDRG Unity repo suspended).

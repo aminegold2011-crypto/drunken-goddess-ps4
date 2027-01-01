@@ -1,0 +1,204 @@
+{
+ "task": "tam22",
+ "helper": "agent-48",
+ "role": "helper",
+ "branch": "agent-48/help-tam22",
+ "round": 3,
+ "date_utc": "2027-01-01",
+ "slice": "MapManager.cs (full-file clean override; 92 -> 0 errors, 147 -> 0 active markers)",
+ "il_source": {
+  "dll": "Assembly-CSharp.dll recovered by Cpp2IL (host-only, not committed)",
+  "bytes": 3726848,
+  "sha256": "7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9",
+  "tools": [
+   "ilspycmd 11.3.0.10298 IL dump (C:\\dgps4-a48\\work\\tam22\\il\\MapManager.il, 137,090 B, 4,575 lines)",
+   "ILSpy 11.3.0.10298 C# decompile (C:\\taming\\ilspy_all\\MapManager.cs, 50,486 B, 1,535 lines)",
+   "raw stripped source baseline_w3\\MapManager.cs (38,848 B, 1,422 lines) for field/method signatures, headers and attributes"
+  ],
+  "methods": {
+   "MapManager+<MoveCoroutine>d__74..ctor": "0x1b6ab0",
+   "MapManager+<MoveCoroutine>d__74.Dispose": "0x26f2",
+   "MapManager+<MoveCoroutine>d__74.MoveNext": "0x1b6ad0",
+   "MapManager+<MoveCoroutine>d__74.IEnumerator<object>.get_Current": "0x1b7894",
+   "MapManager+<MoveCoroutine>d__74.IEnumerator.Reset": "0x1b78a8",
+   "MapManager+<MoveCoroutine>d__74.IEnumerator.get_Current": "0x1b78f8",
+   "get_WL": "0x1ce04",
+   "get_ML": "0x1ceac",
+   "add_Arrived": "0x1cf54",
+   "remove_Arrived": "0x1d024",
+   "Start": "0x1d0f4",
+   "MoveTo": "0x1d320",
+   "MoveToPosition": "0x1d580",
+   "MoveCoroutine": "0x1d62c",
+   "GetBGMByPosition": "0x1d694",
+   "IsPlayingBGM": "0x1d9ac",
+   "SyncBGM": "0x1dbfc",
+   "GetCanvasGroupByPosition": "0x1dc70",
+   "SetCanvasGroupAlpha": "0x1dee0",
+   "SetLobbyForAfterMSG": "0x1dfc0",
+   "EnterNightMode": "0x1dfe0",
+   "RefreshAfterMassageButtons": "0x1e018",
+   "SetLobbyForClosed": "0x1e15c",
+   "SetMapExpansion": "0x1e23c",
+   "OnLaundryBasketClicked": "0x1e63c",
+   "UpdateBasketTowelVisuals": "0x1e65c",
+   "MapManager..ctor": "0x1ecac",
+   "<EnterNightMode>b__81_0": "0x1ed08"
+  }
+ },
+ "compiler": {
+  "harness": "C:\\taming\\compile_real.py (rebuilt harness copy of taming/tam13/tools/compile_real.py)",
+  "csc": "C:\\Program Files\\dotnet\\sdk\\11.0.101\\Roslyn\\bincore\\csc.dll",
+  "sources": 388,
+  "refs": 271,
+  "refs_dir": "C:\\taming\\unityrefs\\refs2 (270 Unity 6000.0.85f1 DLLs) + real System.Runtime.CompilerServices.Unsafe.dll"
+ },
+ "baseline": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 275,
+  "markers_total": 23496,
+  "hard_markers_total": 0
+ },
+ "after": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12757,
+  "files_with_errors": 110,
+  "files_zero_error": 278,
+  "files_zero_error_zero_markers": 276,
+  "markers_total": 23349,
+  "hard_markers_total": 0
+ },
+ "delta": {
+  "errors": -92,
+  "files_with_errors": -1,
+  "files_zero_error": 1,
+  "files_zero_error_zero_markers": 1,
+  "markers": -147,
+  "hard_markers": 0,
+  "target_errors": -92,
+  "target_markers": -147
+ },
+ "files": [
+  {
+   "file": "MapManager.cs",
+   "repo_path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/MapManager.cs",
+   "helper_copy": "taming/tam22/helpers/agent-48/Assets/Scripts/Assembly-CSharp/MapManager.cs",
+   "bytes": 23393,
+   "lines": 821,
+   "sha256": "b4e03c6c05bfd713c61b180c382ff03f3727795fbcb04bad60a5b85f17602fae",
+   "baseline_errors": 92,
+   "baseline_markers": 147,
+   "after_errors": 0,
+   "after_markers": 0,
+   "active_marker_scan": 0,
+   "hard_marker_scan": 0,
+   "compiler_diagnostics_for_file": 0,
+   "hypothesis_labels": 22,
+   "no_cpp2il_markers": true
+  }
+ ],
+ "regressions": {
+  "per_file_errors": [],
+  "per_file_markers": [],
+  "other_zero_status_changes": []
+ },
+ "tree_diff_files": [
+  "MapManager.cs"
+ ],
+ "conservation": {
+  "all_files_checked": 388,
+  "checks": {
+   "before_totals_match_expected_baseline": true,
+   "after_totals_match_expected": true,
+   "error_delta_conserved": true,
+   "marker_delta_conserved": true,
+   "per_code_delta_matches_target_before_log": true,
+   "zero_error_file_delta_conserved": true,
+   "zero_error_zero_marker_delta_conserved": true,
+   "no_error_regressions_in_any_file": true,
+   "no_marker_regressions_in_any_file": true,
+   "no_other_file_zero_status_changed": true,
+   "only_target_file_differs_between_trees": true,
+   "target_zero_errors": true,
+   "target_zero_active_markers": true,
+   "target_zero_hard_markers": true,
+   "override_no_active_marker_text": true,
+   "override_no_hard_marker_text": true,
+   "sources_388_both": true,
+   "refs_271_both": true
+  },
+  "all_ok": true
+ },
+ "il_recovered": [
+  "Fields/headers (raw388 + IL field table): Map Settings {mapRectTransform, bgBlackImage, moveDuration=2f}; Map Objects {lobbyCanvasGroup, hallCanvasGroup, landryRoomCanvasGroup, iconCanvasGroup, gaugeBarCanvasGroup, WLCanvasGroup, MLCanvasGroup, blockingImage}; Map Positions {lobby, hall=(-650,-269), landryRoom=(-169,-447)}; Touchable Objects {bgImage, lampOn, arrow_msgRoom, night, mirror, mirror_night, WLLockerlamp12, WLLockerlamp34, MLLockerlamp12, MLLockerlamp34, danaSD}; After Massage Buttons {goHomeButton, maintainButton}; Map Expansion Related {arrow_ML12, arrow_ML345, goWL12, goWL345, WL12, WL345, ML12, ML345, BG_WL, BG_ML, hall_MLFloor, sprite fields BG_ML1/2/3/3_ST/45/45_ST, BG_WL1/2/3/45, hall_MLFloor1/2/3}; Washing Machine Related {washingMachine_Content, washingMachine_vibration, basket1, basket2, basket3}; Towel Box Related {towelStation_Towel1/2/3}; Other Script References {[SerializeField] private SoundManager soundManager, [SerializeField] private FadeInOut fadeInOut}; public Action OnMoveComplete; public event Action<Vector2> Arrived (compiler backing field + add/remove accessors); private bool isMoving; private Vector2 currentTarget",
+  "Nested state machine: [CompilerGenerated] private sealed class _003CMoveCoroutine_003Ed__74 : IEnumerator<object>, IEnumerator, IDisposable with private <>1__state, <>2__current, 5__2..5__12 fields and public <>4__this, toPosition, fromPosition; MoveNext 0x1b6ad0, Dispose 0x26f2, .ctor 0x1b6ab0, explicit IEnumerator members 0x1b7894/0x1b78a8/0x1b78f8",
+  "get_WL/get_ML: reads DataManager.instance.nowPlayer.shopLevel; branches on shopLevel >= 3 (< 3) and returns a lost Vector2 local in each branch -> default(Vector2) (HYPOTHESIS)",
+  "Start: SetCanvasGroupAlpha lobby/icon/gauge=1f, hall/landry/ML/WL=0f; if shopState != 1 { if shopState == 2 SetLobbyForClosed(); } else arrow_msgRoom.SetActive(false); RefreshAfterMassageButtons(); currentTarget=lobby; bGM=GetBGMByPosition(lobby)*; if bGM>=0 && !IsPlayingBGM(bGM) soundManager.PlayBGM(bGM); LobbyEasterEggs.SetLampLit(lampOn,true); LobbyEasterEggs.Attach(gameObject,lampOn,danaSD); SetMapExpansion()",
+  "MoveTo(string): mapName.ToLower() switch lobby/hall/landryroom/wl/ml -> field position; default Debug.LogWarning(\"Unknown map name: \"+mapName)+return; if !isMoving spawn _003CMoveCoroutine_003Ed__74(0) with <>4__this=this, fromPosition=currentTarget, toPosition=target, StartCoroutine, currentTarget=target",
+  "MoveToPosition(Vector2): if !isMoving spawn coroutine with toPosition=targetPosition, fromPosition=currentTarget, StartCoroutine, currentTarget=targetPosition",
+  "MoveCoroutine(from,to): allocates _003CMoveCoroutine_003Ed__74(0), sets <>4__this=this, fromPosition, toPosition and returns it ([IteratorStateMachine])",
+  "GetBGMByPosition(Vector2): position==landryRoom -> (shopState==2 ? 1 : 4); position==lobby||hall||ML||WL -> (shopState==2 ? 1 : 2); else -1; equality is inlined Vector2 == as (a-b).sqrMagnitude < 9.9999994E-11f",
+  "IsPlayingBGM(int): true unless (soundManager!=null && BGM!=null && bgmClips!=null && index>=0 && index<bgmClips.Length) with !BGM.isPlaying -> false else BGM.clip == bgmClips[index]",
+  "SyncBGM: GetBGMByPosition(currentTarget)*; if >=0 && !IsPlayingBGM -> soundManager.PlayBGM(bGM)",
+  "GetCanvasGroupByPosition(Vector2): position==lobby/hall/landryRoom/WL/ML -> matching CanvasGroup, else null (Vector2 == inlined as epsilon test)",
+  "SetCanvasGroupAlpha(CanvasGroup,float): null guard; group.alpha=alpha; if 0f < alpha { if !gameObject.activeInHierarchy SetActive(true) } else SetActive(false)",
+  "SetLobbyForAfterMSG: arrow_msgRoom.SetActive(false)",
+  "EnterNightMode: fadeInOut.FadeThrough(lambda <EnterNightMode>b__81_0): nowPlayer.shopState=2 (via set_shopState); SetLobbyForClosed(); RefreshAfterMassageButtons(); bGM=GetBGMByPosition(currentTarget)*; if >=0 && !IsPlayingBGM soundManager.PlayBGM(bGM); if ArinLobbyFlow.Instance != null RefreshPlacement(); TimeSlotCard.Show()",
+  "RefreshAfterMassageButtons: if goHomeButton!=null SetActive(shopState==1 || shopState==2); if maintainButton!=null SetActive(shopState==1)",
+  "SetLobbyForClosed: arrow_msgRoom.SetActive(false); LobbyEasterEggs.SetLampLit(lampOn,true); mirror=false; mirror_night=true; night=true; WLLockerlamp12/34=true; MLLockerlamp12/34=true; danaSD=false",
+  "SetMapExpansion: shopLevel<3 -> arrow_ML12/goWL12/WL12/ML12=true and arrow_ML345/goWL345/WL345/ML345=false (else inverse); shopLevel==1 BG_ML1/BG_WL1/hall_MLFloor1; ==2 BG_ML2/BG_WL2/hall_MLFloor2; ==3 BG_ML3/BG_WL3 (+BG_ML3_ST if seeThrough) hall_MLFloor3; <4 return; else BG_ML45/BG_WL45 (+BG_ML45_ST if seeThrough) hall_MLFloor3",
+  "OnLaundryBasketClicked: LaundryBasketTalk.Play(this)",
+  "UpdateBasketTowelVisuals: baskets = basket3!=null ? [basket1,basket2,basket3] : [basket1,basket2]; pattern int[] selected by baskets.Length==3 ([1,0,2,0,1,2,0,1,2] 9 ints at PE RVA 0x2100) or [1,0,1,0,1,0] (6 ints at RVA 0x2218) verified by direct PE parse; num=Random.Range(0,3); active=num==0; counts=new int[baskets.Length]*; if num==0 counts all 0 else num2=Random.Range(0,pattern.Length+1) and counts[pattern[i]]++ for i<num2; for each basket j if != null for k in 0..2 GetChild(k).gameObject.SetActive(k<counts[j]); towelCount = num==0 ? Random.Range(0,3) : float-to-int((float)((pattern.Length-num2)/pattern.Length)*3f)*; towels=[towel1,towel2,towel3], SetActive(l<towelCount); washingMachine_vibration.SetActive(active); washingMachine_Content.SetActive(active)",
+  "MapManager..ctor: stores moveDuration=2f, lobby=(0,0), hall=(-650,-269), landryRoom=(-169,-447) restored as field initializers (HYPOTHESIS for lost lobby y)",
+  "MoveNext: state 0 -> blockingImage on, toBGM=GetBGMByPosition(toPosition)*, changeBGM=toBGM>=0 && !IsPlayingBGM, if changeBGM StopBGM, isMoving=true, startPosition=mapRectTransform.anchoredPosition, endPosition=toPosition, isFromLobby=fromPosition==lobby, isToLobby=toPosition==lobby, startAlpha=0: isFromLobby&&!isToLobby -> endAlpha=1; isToLobby&&!isFromLobby -> startAlpha=1,endAlpha=0; else if bgBlackImage!=null -> start=end=bgBlackImage.color.a*, else 0/0; fromCanvasGroup=GetCanvasGroupByPosition(fromPosition)*, toCanvasGroup=GetCanvasGroupByPosition(toPosition)*, elapsedTime=0; loop while moveDuration>elapsedTime: elapsedTime+=Time.deltaTime, t=elapsedTime/moveDuration, anchoredPosition=Vector2.Lerp(start,end,Clamp01(t))*, bgBlackImage.color.a=Mathf.Lerp(startAlpha,endAlpha,Clamp01(t))*; canvas fades if both groups != null and != each other: from=1-Clamp01(t), to=Clamp01(t+t), and isFromLobby&&!isToLobby -> icon/gauge 1-Clamp01(t); else isToLobby -> icon/gauge Clamp01(t+t); yield null; exit: anchoredPosition=endPosition*, bgBlackImage.color.a=endAlpha*, isMoving=false, blockingImage off, if changeBGM PlayBGM(toBGM), OnMoveComplete captured-null-invoke, Arrived(toPosition)*"
+ ],
+ "hypotheses": [
+  "get_WL/get_ML: both shopLevel branches return an uninitialized Vector2 local in the lifted IL; both constants are lost and returned as default(Vector2) instead of inventing coordinates",
+  "Field defaults: lifted .ctor stores moveDuration=2f, lobby from ldc.i4 0 (lobby.y lost, set 0), hall from immediates 0xC4228000/0xC3868000 = (-650,-269), landryRoom from 0xC3290000/0xC3DF8000 = (-169,-447)",
+  "Vector2 equality tests in Start/GetBGMByPosition/GetCanvasGroupByPosition/MoveNext are written as == because lifted IL inlines them as sqrMagnitude < 9.9999994E-11f",
+  "Lost Vector2 operands: Start GetBGMByPosition(lobby); SyncBGM and EnterNightMode lambda GetBGMByPosition(currentTarget); MoveNext GetBGMByPosition(toPosition), GetCanvasGroupByPosition(fromPosition/toPosition), Vector2.Lerp(startPosition,endPosition,Clamp01(t)), final anchoredPosition=endPosition, Arrived(toPosition)",
+  "MoveNext bgBlackImage alpha: initial startAlpha/endAlpha both = current bgBlackImage.color.a; loop alpha = Mathf.Lerp(startAlpha,endAlpha,Clamp01(t)); final alpha = endAlpha",
+  "MoveNext Mathf.Clamp01 write-back lost; Clamp01(t) and Clamp01(t+t) applied per surviving IL clamp sites",
+  "MoveNext final OnMoveComplete read from field after nulling it instead of a local (lift artifact) -> invoke captured local under null check",
+  "UpdateBasketTowelVisuals counts array length load lost -> new int[baskets.Length]; float-to-int helper 0x1803EDE40 -> Mathf.RoundToInt (reachable f is exactly 0f or 3f)",
+  "Nested state machine: outer redundant _003C_003E1__state=0 stores dropped (private <>1__state, ctor already sets it); IEnumerator.Reset throws NotSupportedException; .ctor keeps call to empty Dispose(); lifted NullReferenceException artifact blocks omitted",
+  "PE-verified pattern tables: 9 ints at RVA 0x2100 = (1,0,2,0,1,2,0,1,2); 6 ints at RVA 0x2218 = (1,0,1,0,1,0) parsed from Assembly-CSharp.dll image bytes"
+ ],
+ "evidence_files": {
+  "compile_before.json": {
+   "bytes": 19107,
+   "sha256": "4e2c18ada3c6245ab12ba24f41c265c0d9da80b6dd337814ea82b2fc155baa4c"
+  },
+  "compile_after.json": {
+   "bytes": 19074,
+   "sha256": "ab7ea22a717e3c47a565c9b2641bbfbbd17f28b576926f621e2689f3554f9be1"
+  },
+  "verification.json": {
+   "bytes": 4403,
+   "sha256": "0f1c89e62a38f9fe2fc97c914882cab6d0e28c3af89c94bf2fb717f645ab7239"
+  },
+  "compile_run.txt": {
+   "bytes": 4004,
+   "sha256": "4325a7b07b7abcfa0b6de13ecc5d30c1dcb39cda2aea3ac3bec4c82b7de26624"
+  },
+  "baseline_MapManager_errors.txt": {
+   "bytes": 12033,
+   "sha256": "f9e5b506ed86ee5fdb1ff4d4d91ad425cb37b847bab42cca42c87bbe5782c5fa"
+  },
+  "build_evidence.py": {
+   "bytes": 34472,
+   "sha256": "f77db1bd4638ae7feefa5eefcd87a16621f96d795f2bf8d79a328853d123b77c"
+  }
+ },
+ "not_done": [
+  "MapManager.cs only in this round; other cluster-H files remain for owner/other helpers. No partial candidates were left behind.",
+  "Unity Editor/iOS compile blocked (MDRG Unity repo account suspended); full-tree Roslyn compile (388 sources / 271 refs) is the build verification. Lost WL/ML Vector2 constants and lost Vector2 operands are labelled HYPOTHESIS inline and cannot be recovered from managed IL alone."
+ ]
+}

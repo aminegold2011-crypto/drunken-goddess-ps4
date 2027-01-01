@@ -1,0 +1,63 @@
+tam22 helper agent-48 - full-tree Roslyn compile evidence (MapManager.cs, round 3)
+
+IL source: recovered Cpp2IL Assembly-CSharp.dll (host-only, not committed)
+  3,726,848 bytes
+  SHA-256 7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9
+  ilspycmd 11.3.0.10298 IL dump C:\dgps4-a48\work\tam22\il\MapManager.il (137,090 B, 4,575 lines)
+  ILSpy C# decompile C:\taming\ilspy_all\MapManager.cs (50,486 B, 1,535 lines)
+  Method RVAs from IL dump comments: .ctor 0x1b6ab0, <MoveCoroutine>d__74.Dispose 0x26f2,
+    MoveNext 0x1b6ad0, IEnumerator<object>.get_Current 0x1b7894, IEnumerator.Reset 0x1b78a8,
+    IEnumerator.get_Current 0x1b78f8, get_WL 0x1ce04, get_ML 0x1ceac, add_Arrived 0x1cf54,
+    remove_Arrived 0x1d024, Start 0x1d0f4, MoveTo 0x1d320, MoveToPosition 0x1d580,
+    MoveCoroutine 0x1d62c, GetBGMByPosition 0x1d694, IsPlayingBGM 0x1d9ac, SyncBGM 0x1dbfc,
+    GetCanvasGroupByPosition 0x1dc70, SetCanvasGroupAlpha 0x1dee0, SetLobbyForAfterMSG 0x1dfc0,
+    EnterNightMode 0x1dfe0, RefreshAfterMassageButtons 0x1e018, SetLobbyForClosed 0x1e15c,
+    SetMapExpansion 0x1e23c, OnLaundryBasketClicked 0x1e63c,
+    UpdateBasketTowelVisuals 0x1e65c, .ctor 0x1ecac, <EnterNightMode>b__81_0 0x1ed08
+
+Candidate file:
+  C:\dgps4-a48\repo\taming\tam22\overrides\Assets\Scripts\Assembly-CSharp\MapManager.cs
+  23393 bytes, 821 lines
+  SHA-256 b4e03c6c05bfd713c61b180c382ff03f3727795fbcb04bad60a5b85f17602fae
+  Active marker scan (//IL_, NoteDecompilerIssue, Method not found @): 0
+  Hard marker scan (/*Error, Error near IL_, Stack underflow, void x =): 0
+  HYPOTHESIS-labelled comment lines: 22
+
+Tree construction:
+  baseline_w3 = raw388 + parse_fixtures + tam02/09/10/11/12/13 overrides (388 .cs sources)
+  after       = copy of baseline_w3 with only MapManager.cs replaced by the override
+  diff check  = 387 other sources byte-identical (full recursive file hash comparison)
+
+Commands:
+  python C:\taming\compile_real.py --src C:\dgps4-a48\work\tam22\baseline_w3 --log C:\dgps4-a48\work\tam22\evidence_raw\before.log --json C:\dgps4-a48\work\tam22\evidence_raw\before.json --out-dll C:\dgps4-a48\work\tam22\evidence_raw\before.dll
+  python C:\taming\compile_real.py --src C:\dgps4-a48\work\tam22\after --log C:\dgps4-a48\work\tam22\evidence_raw\after.log --json C:\dgps4-a48\work\tam22\evidence_raw\after.json --out-dll C:\dgps4-a48\work\tam22\evidence_raw\after.dll
+
+Harness output:
+  before: {"rc": 1, "sources": 388, "refs": 271, "errors": 12849, "files_with_errors": 111, "files_zero_error": 277, "files_zero_error_zero_markers": 275}
+  after:  {"rc": 1, "sources": 388, "refs": 271, "errors": 12757, "files_with_errors": 110, "files_zero_error": 278, "files_zero_error_zero_markers": 276}
+
+Per-file check (MapManager.cs):
+  before: 92 errors / 147 active markers
+  after:  0 errors / 0 active markers / 0 hard markers
+  baseline error codes fixed: CS0019=52, CS0030=19, CS0103=4, CS0104=1, CS0117=1, CS0122=3, CS1510=12
+
+Totals:
+  before: 12849 errors / 111 files_with_errors / 277 files_zero_error / 275 zero-error+zero-marker / 23496 active markers / 0 hard markers
+  after:  12757 errors / 110 files_with_errors / 278 files_zero_error / 276 zero-error+zero-marker / 23349 active markers / 0 hard markers
+  delta:  -92 errors / -1 files_with_errors / +1 files_zero_error / +1 zero-error+zero-marker / -147 markers / 0 hard markers
+
+Regression diff over all 388 files (per_file_errors and per_file_markers):
+  error increases: []
+  marker increases: []
+  other zero-status changes: []
+  error decreases: [['MapManager.cs', 92, 0]]
+  marker decreases: [['MapManager.cs', 147, 0]]
+
+Conservation checks (18/18 ok):
+  all_ok=True
+  per_code_delta={'CS0019': -52, 'CS0030': -19, 'CS0103': -4, 'CS0104': -1, 'CS0117': -1, 'CS0122': -3, 'CS1510': -12}
+  target_before_codes={'CS0019': 52, 'CS0030': 19, 'CS0103': 4, 'CS0104': 1, 'CS0117': 1, 'CS0122': 3, 'CS1510': 12}
+
+Marker scan of the override itself:
+  active: {}
+  hard: {}
