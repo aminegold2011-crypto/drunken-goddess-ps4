@@ -488,19 +488,6 @@ def _f32_finite_nonneg_or_one(x: float) -> float:
     return v
 
 
-def _f32_keep_nonneg_or_one(x: float) -> float:
-    """GetEffectiveTotalXP_impl 0x144e07f61-0x144e07f69 predicate.
-
-    ``xorps xmm0, xmm0; comiss xmm6, xmm0; jae keep`` keeps every ordered value
-    >= 0.0 (including +inf and -0.0); only NaN, negative values and -inf fall
-    through to ``movss xmm6, 1.0f``.
-    """
-    v = f32(x)
-    if math.isnan(v) or v < 0.0:
-        return 1.0
-    return v
-
-
 def _floor_clamp_i32(x: float) -> int:
     """roundpd imm=1 (floor), clamp [0, 2147483647.0], cvttsd2si."""
     if math.isnan(x):
@@ -921,25 +908,24 @@ def effective_total_xp(total_xp: int, difficulty: int, rule: Optional[Rule]) -> 
 
     exe 0x144e07f17 ``movzx ebx, dl`` (uint8 difficulty) -> Hard when low
     byte == 1 and rule != null, multiplier = f32[rule+0x84], else default 1.0f.
-    0x144e07f61 ``xorps xmm0,xmm0; comiss xmm6,xmm0; jae`` keeps +inf/-0.0 and
-    replaces only NaN/negative/-inf with 1.0f.  Product is double(raw) * double(m)
-    (so 0 * +inf = NaN).  0x144e07f97 ``minsd xmm3, 2147483647.0`` returns the
-    source INT_MAX for NaN and caps +inf/>INT_MAX; ``maxsd xmm3, 0.0`` floors
-    negatives at 0; ``cvttsd2si`` truncates.
+    ``cvtps2pd`` widens the f32 multiplier to double, then 0x144e07f57
+    ``call qword ptr [rip+0x1aea9b3]`` resolves through IAT 0x1468f2910 to
+    api-ms-win-crt-math-l1-1-0.dll!_finite; ``test eax,eax; je 0x144e07f69``
+    falls back to 1.0f (0x146926338) for NaN and +/-inf.  For finite values
+    0x144e07f61 ``xorps xmm0,xmm0; comiss xmm6,xmm0; jae`` keeps m >= 0.0
+    (including -0.0) and replaces finite negatives with 1.0f.
+    Product is double(max(0, s32 total_xp)) * double(m); 0x144e07f91
+    ``roundpd xmm3, xmm2, 1`` floors; ``minsd xmm3, 2147483647.0`` caps at
+    INT_MAX; ``maxsd xmm3, 0.0`` floors negatives at 0; ``cvttsd2si`` truncates.
     """
     diff = int(difficulty) & 0xFF
     if diff == DIFFICULTY_HARD and rule is not None:
         m = rule.xp_multiplier  # HardModifiers.XPMultiplier (rule+0x84)
     else:
         m = 1.0  # GetDefaultDifficultyModifiers() +0x44 == 1.0f
-    m = _f32_keep_nonneg_or_one(m)
+    m = _f32_finite_nonneg_or_one(m)
     raw = total_xp if total_xp >= 0 else 0
-    prod = float(raw) * float(m)
-    if math.isnan(prod) or math.isinf(prod) or prod >= float(INT_MAX):
-        return INT_MAX
-    if prod <= 0.0:
-        return 0
-    return int(math.floor(prod))
+    return _floor_clamp_i32(float(raw) * float(m))
 
 
 def calc_level_for_xp(
@@ -1247,9 +1233,11 @@ def _add_coin_helper(state: PlayerState, edx: int, rule: Optional[Rule], broadca
     If new == old the helper returns immediately: no store, no +0x40 broadcast,
     no COIN_ZERO/COIN_EARNED events and no +0x41a one-shot broadcast.
     Otherwise store +0x238, broadcast +0x40 {old,new}; if a listener context is
-    resolvable: old>0 && new==0 -> FName COIN_ZERO (0x14793cbd8), and
+    resolvable: old>0 && new==0 -> 0x144e128c6 ``mov r8d, 1`` + call
+    0x144dd9de0 with FName COIN_ZERO (0x14793cbd8), so the event value is 1;
     (r8b=broadcast_gain) && new>old -> FName COIN_EARNED (0x14793cbf0) with
-    amount new-old; finally if byte[+0x41a]==0 set 1 and broadcast +0xb0 {1}.
+    amount new-old (r8d=edi); finally if byte[+0x41a]==0 set 1 and broadcast
+    +0xb0 {1}.
     """
     old = int(state.coin)
     cap = rule.max_coins if rule is not None else INT_MAX
@@ -1259,7 +1247,7 @@ def _add_coin_helper(state: PlayerState, edx: int, rule: Optional[Rule], broadca
     state.coin = new
     state.events.append(("coin_changed_0x40", (old, new)))
     if old > 0 and new == 0:
-        state.events.append(("COIN_ZERO", {"fname_va": 0x14793CBD8, "value": 0}))
+        state.events.append(("COIN_ZERO", {"fname_va": 0x14793CBD8, "value": 1}))
     if broadcast_gain and new > old:
         state.events.append(("COIN_EARNED", {
             "fname_va": 0x14793CBF0, "amount": new - old}))
@@ -1393,8 +1381,10 @@ def calc_drink_deck_bonus(
 ) -> Dict[str, int]:
     """CalcDrinkDeckBonus 0x144decde0.
 
-    components[i] exposes +0x4c alcohol (int) and +0x48 isSpecial (byte != 0).
-    sum = sum(alcohol); special = count(isSpecial); same = max multiplicity of
+    components[i] exposes +0x4c alcohol (int) and +0x48 isSpecial (byte).
+    0x144deceb6 ``cmp byte ptr [rsi+0x48], 0; je`` tests only the low 8 bits,
+    so is_special is interpreted as ``value & 0xFF`` (256 -> 0 not special).
+    sum = sum(alcohol); special = count(isSpecial & 0xFF != 0); same = max multiplicity of
     an alcohol value.  base = sum + 5*special; if same==2 base2 =
     trunc_to_i32(double(base)*1.5); if same==3 base2 = int32(base*2); else base.
     bonus = max(0, base2); if bonus>0: floor(bonus * a * b) clamped [0,INT_MAX]
@@ -1408,7 +1398,7 @@ def calc_drink_deck_bonus(
             continue
         alc = s32(int(comp["alcohol"]))
         total = s32(total + alc)
-        if int(comp.get("is_special", 0)) != 0:
+        if (int(comp.get("is_special", 0)) & 0xFF) != 0:
             special += 1
         counts[alc] = counts.get(alc, 0) + 1
     same = max(counts.values()) if counts else 0

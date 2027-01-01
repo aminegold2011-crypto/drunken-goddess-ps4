@@ -246,6 +246,16 @@ def check_known_constants() -> Tuple[List[str], int]:
     eq("effective xp hard default mult1", m.effective_total_xp(37, 1, rule), 37)
     eq("effective xp hard mult1.5 floor", m.effective_total_xp(39, 1,
        m.Rule({"modifiers": {"XPMultiplier": 1.5}})), 58)
+    # par03/fix03: 0x144e07f57 IAT 0x1468f2910 CRT _finite(); +inf/-inf/NaN
+    # fail the gate and fall back to 1.0f (never a +inf multiplier keep).
+    inf_rule = m.Rule({"modifiers": {"XPMultiplier": "inf"}})
+    eq("effective xp hard +inf fallback total37", m.effective_total_xp(37, 1, inf_rule), 37)
+    eq("effective xp hard +inf fallback total0", m.effective_total_xp(0, 1, inf_rule), 0)
+    eq("effective xp hard +inf fallback neg5", m.effective_total_xp(-5, 1, inf_rule), 0)
+    eq("effective xp hard nan fallback", m.effective_total_xp(
+       37, 1, m.Rule({"modifiers": {"XPMultiplier": "nan"}})), 37)
+    eq("effective xp hard -inf fallback", m.effective_total_xp(
+       37, 1, m.Rule({"modifiers": {"XPMultiplier": "-inf"}})), 37)
     eq("rule InitialCoins default", rule.initial_coins if hasattr(rule, "initial_coins") else rule.i32(0xE0), 300)
     eq("rule MaxCoins default", rule.i32(0xE4), 999)
     eq("rule OverkillAlcoholMargin default", rule.i32(0xEC), 10)
@@ -278,6 +288,8 @@ def check_known_constants() -> Tuple[List[str], int]:
     m.add_coin(st, -10, rule, True)
     eq("coin zero clamp", st.coin, 0)
     eq("coin zero event", [e[0] for e in st.events if e[0] == "COIN_ZERO"], ["COIN_ZERO"])
+    eq("coin zero event value r8d=1", [e[1].get("value") for e in st.events
+       if e[0] == "COIN_ZERO"], [1])
 
     eq("victory reward default", m.calc_victory_coin_reward(
         {"alcohol": 20, "alcohol_max": 50}, {"alcohol": 10}, None, rule)["reward"], 60)
@@ -295,6 +307,13 @@ def check_known_constants() -> Tuple[List[str], int]:
         [{"alcohol": 3}, {"alcohol": 3}, {"alcohol": 3}])["bonus"], 18)
     eq("deck bonus mixed pair trunc", m.calc_drink_deck_bonus(
         [{"alcohol": 3}, {"alcohol": 3}, {"alcohol": 1}])["bonus"], 10)
+    # M6: 0x144deceb6 cmp byte ptr [rsi+0x48],0 -> low 8 bits only.
+    d256 = m.calc_drink_deck_bonus([{"alcohol": 7, "is_special": 256}])
+    eq("deck bonus special 256 ignored", (d256["special_count"], d256["bonus"]), (0, 7))
+    d257 = m.calc_drink_deck_bonus([{"alcohol": 7, "is_special": 257}])
+    eq("deck bonus special 257 special", (d257["special_count"], d257["bonus"]), (1, 12))
+    dneg1 = m.calc_drink_deck_bonus([{"alcohol": 7, "is_special": -1}])
+    eq("deck bonus special -1 low byte ff", (dneg1["special_count"], dneg1["bonus"]), (1, 12))
 
     eq("signed +28", m.make_signed_number_text(28, False), "+28")
     eq("signed + 28", m.make_signed_number_text(28, True), "+ 28")

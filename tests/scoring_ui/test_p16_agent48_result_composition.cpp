@@ -287,7 +287,8 @@ DG_TEST(recovered_result_vectors_h8_h9_u12_u16_u18)
                 } else {
                     rec::DeckDrinkComponent comp;
                     comp.alcohol = get_int(c, "alcohol");
-                    comp.is_special = get_int(c, "is_special", 0) != 0;
+                    // exe 0x144deceb6 cmp byte ptr [rsi+0x48],0: low byte only.
+                    comp.is_special = (get_int(c, "is_special", 0) & 0xFF) != 0;
                     components.push_back(comp);
                 }
             }
@@ -514,7 +515,7 @@ DG_TEST(recovered_result_vectors_h8_h9_u12_u16_u18)
         }
     }
 
-    DG_CHECK_EQ(deck, 13);
+    DG_CHECK_EQ(deck, 16);
     DG_CHECK_EQ(signed_text, 9);
     DG_CHECK_EQ(excess, 4);
     DG_CHECK_EQ(overkill, 8);
@@ -528,10 +529,10 @@ DG_TEST(recovered_result_vectors_h8_h9_u12_u16_u18)
     DG_CHECK_EQ(coin_step, 6);
     DG_CHECK_EQ(coin_tick, 3);
     DG_CHECK_EQ(snapshots_handled, 5);
-    DG_CHECK_EQ(handled, 94);
-    DG_CHECK_EQ(out_of_scope, 320);
+    DG_CHECK_EQ(handled, 97);
+    DG_CHECK_EQ(out_of_scope, 380);
     std::printf(
-        "p16_agent48 result-UI slice vectors matched: %d/414 (deck=%d signed=%d excess=%d "
+        "p16_agent48 result-UI slice vectors matched: %d/477 (deck=%d signed=%d excess=%d "
         "overkill=%d retry=%d levelup=%d setlevel=%d challenge=%d options=%d plans=%d seq=%d "
         "coin_step=%d coin_tick=%d snapshots=%d; %d out-of-slice handled by agent-36 runner)\n",
         handled, deck, signed_text, excess, overkill, retry_text, level_up_only, set_level_up,

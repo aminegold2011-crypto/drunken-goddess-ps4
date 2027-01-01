@@ -57,7 +57,7 @@ namespace dg::scoring_ui::recovered {
 //   [0, INT_MAX]; each multiplier is float32 finite && >= 0, else 1.0f.
 struct DeckDrinkComponent {
     std::int32_t alcohol = 0;  // component +0x4c
-    bool is_special = false;   // component +0x48 != 0
+    bool is_special = false;   // component +0x48 low byte != 0 (0x144deceb6 cmp byte)
 };
 
 struct DeckBonusTotals {

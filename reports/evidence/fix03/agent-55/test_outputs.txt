@@ -1,0 +1,181 @@
+$ python -X utf8 tools/gameplay/p07_validate.py --exe
+[exit 0]
+[data]     hashes 5/5 PASS
+[vectors]  477/477 PASS units=30
+[dossier]  items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=477 PASS
+[constants] 120/120 PASS
+[exe]      sha256/size + image_base + fingerprints 88/88 + data_checks 14/14 PASS
+           sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 size=151393064 image_base=0x140000000
+OVERALL PASS
+
+$ python tools/gameplay/gen_scoring_recovered_data.py --check
+[exit 0]
+ok src\gameplay\scoring_recovered_data.inc sha256=0d4a4b27d60802e9272001d485b19eb97d1f7efe33b2d35fc44861616e91f20c
+
+$ python -X utf8 reports/evidence/fix03/agent-55/exe_anchor_check.py
+[exit 0]
+{"checks_passed": 7, "checks_total": 7, "all_pass": true}
+  PASS exe_sha256_size_image_base
+  PASS call_0x144e07f57_indirect_iat
+  PASS iat_0x1468f2910_finite_import
+  PASS finite_gate_test_je_fallback
+  PASS fallback_const_0x146926338_is_1_0f
+  PASS m5_0x144e128c6_mov_r8d_1_before_call
+  PASS m6_0x144deceb6_cmp_byte_rsi_0x48_zero
+
+$ python -X utf8 tools/gameplay/p16_agent5_scoring_conformance.py --audit-corpus --self-reference
+[exit 0]
+[audit] analysis\gameplay\scoring_vectors.json bytes=289056 canonical_bytes=194505
+[audit] canonical_sha256=b462f8174bbb67a7eb4da37153874d3f9d5011cb081e0a03ff6a3cb43385ad0c
+[audit] vectors=477 unique_ids=477 runners=61 units=30
+[audit] model_sha256=d7c2dfaacfa1386ae290085f133204c463ce1e13bd9e5d2f6d3e486ef4fd7407
+[audit] PASS schema/counts/coverage/canonical-hash/model-sha
+[reference] checked=477 passed=477 failed=0
+[reference] PASS p07 model reproduces all stored expected outputs
+[result] PASS
+
+$ python -X utf8 tools/gameplay/p16_agent5_scoring_conformance.py --harness build_a55_gp/dg_p16_agent5_scoring_conformance.exe --extra-vectors analysis/gameplay/p16_agent5_extra_vectors.json
+[exit 0]
+[harness] exec: C:\dgps4-a55\work\build_a55_gp\dg_p16_agent5_scoring_conformance.exe --vectors C:\dgps4-a55\repo\analysis\gameplay\scoring_vectors.json --extra-vectors analysis\gameplay\p16_agent5_extra_vectors.json
+[harness] exit=0 records=549 parse_errors=0
+[compare:p07_477] total=477 passed=477 failed=0 missing=0 extra=0 float_near_miss=0
+[compare:p07_477] PASS 477/477 exact expected conformance
+[compare:extra] total=72 passed=72 failed=0 missing=0 extra=0 float_near_miss=0
+[compare:extra] PASS 72/72 exact expected conformance
+[result] PASS
+
+$ python -X utf8 tools/gameplay/p16_agent4_result_ui_oracle.py --check
+[exit 0]
+crosschecked 110 p07 vectors against agent-4 oracle (differences=0, known=0, unexpected=0)
+p16_agent4 oracle check OK
+
+$ python -m unittest tests.gameplay.test_p16_agent4_result_ui_audit tests.gameplay.test_p16_agent57_cleanroom_audit tests.gameplay.test_p16_agent10_lp_start_probe tests.gameplay.test_p16_agent45_signed_number
+[exit 0]
+...............................s........................
+----------------------------------------------------------------------
+Ran 56 tests in 0.971s
+
+OK (skipped=1)
+
+$ dg_scoring_recovered_tests.exe
+[exit 0]
+scoring recovered conformance vectors: 477/477 matched (0 failed)
+scoring recovered Overkill NaN/SSE behavior checks: 19/19 passed
+
+$ dg_p16_agent47_scoring_facade_tests.exe
+[exit 0]
+[  OK  ] p16_agent47_trick_rank_parity
+[ RUN  ] p16_agent47_growth_gauge_and_transition_parity
+[  OK  ] p16_agent47_growth_gauge_and_transition_parity
+Summary: 8/8 tests passed, 0 failed checks
+
+$ dg_scoring_tests.exe
+[exit 0]
+[  OK  ] trick_ranks_and_required_text
+[ RUN  ] end_to_end_growth_transition_and_event_helpers
+[  OK  ] end_to_end_growth_transition_and_event_helpers
+Summary: 17/17 tests passed, 0 failed checks
+
+$ ctest --output-on-failure (C:/dgps4-a55/work/build_a55_gp, 22 gameplay tests)
+[exit 0]
+      Start 10: gameplay.p16_agent53_count_drinks_tests
+10/22 Test #10: gameplay.p16_agent53_count_drinks_tests ..............   Passed    0.02 sec
+      Start 11: gameplay.search_p16_agent2_placement
+11/22 Test #11: gameplay.search_p16_agent2_placement .................   Passed    0.03 sec
+      Start 12: gameplay.p16_agent39_level_data_tests
+12/22 Test #12: gameplay.p16_agent39_level_data_tests ................   Passed    0.01 sec
+      Start 13: gameplay.p16_owner_recovered_placement_integration
+13/22 Test #13: gameplay.p16_owner_recovered_placement_integration ...   Passed    0.01 sec
+      Start 14: gameplay.scoring
+14/22 Test #14: gameplay.scoring .....................................   Passed    0.01 sec
+      Start 15: gameplay.scoring_recovered
+15/22 Test #15: gameplay.scoring_recovered ...........................   Passed    0.02 sec
+      Start 16: gameplay.p16_agent47_scoring_facade
+16/22 Test #16: gameplay.p16_agent47_scoring_facade ..................   Passed    0.01 sec
+      Start 17: gameplay.p16_agent5_scoring_conformance
+17/22 Test #17: gameplay.p16_agent5_scoring_conformance ..............   Passed    0.13 sec
+      Start 18: gameplay.p16_agent51_search_conformance
+18/22 Test #18: gameplay.p16_agent51_search_conformance ..............   Passed    0.12 sec
+      Start 19: gameplay.p16_agent29_search_exe_conformance
+19/22 Test #19: gameplay.p16_agent29_search_exe_conformance ..........   Passed    0.10 sec
+      Start 20: gameplay.p16_agent53_count_drinks_conformance
+20/22 Test #20: gameplay.p16_agent53_count_drinks_conformance ........   Passed    0.09 sec
+      Start 21: gameplay.p16_agent45_signed_number
+21/22 Test #21: gameplay.p16_agent45_signed_number ...................   Passed    0.35 sec
+      Start 22: gameplay.p16_agent20_p89_search_trace
+22/22 Test #22: gameplay.p16_agent20_p89_search_trace ................   Passed    0.19 sec
+
+100% tests passed out of 22
+
+Total Test time (real) =   1.35 sec
+
+$ dg_scoring_ui_tests.exe
+[exit 0]
+[ RUN  ] overkill_is_data_only_because_widget_tree_is_empty
+[  OK  ] overkill_is_data_only_because_widget_tree_is_empty
+Summary: 11/11 tests passed, 0 failed checks
+
+$ dg_scoring_ui_recovered_tests.exe
+[exit 0]
+p16_agent48 result-UI slice vectors matched: 97/477 (deck=16 signed=9 excess=4 overkill=8 retry=5 levelup=4 setlevel=3 challenge=5 options=10 plans=3 seq=16 coin_step=6 coin_tick=3 snapshots=5; 380 out-of-slice handled by agent-36 runner)
+[  OK  ] recovered_result_vectors_h8_h9_u12_u16_u18
+[ RUN  ] recovered_result_edge_cases_and_visuals
+[  OK  ] recovered_result_edge_cases_and_visuals
+Summary: 2/2 tests passed, 0 failed checks
+
+$ dg_scoring_ui_p16_agent7_crosscheck.exe
+[exit 0]
+[  OK  ] p16_agent7_agent4_result_ui_vectors_crosscheck
+[ RUN  ] p16_agent7_native_nan_and_double_precision_edges
+[  OK  ] p16_agent7_native_nan_and_double_precision_edges
+Summary: 2/2 tests passed, 0 failed checks
+
+$ dg_scoring_ui_p16_agent29_tests.exe
+[exit 0]
+[  OK  ] p16_agent29_board_score_play_rate_and_plan_parity
+[ RUN  ] p16_agent29_result_script_plan_coverage
+[  OK  ] p16_agent29_result_script_plan_coverage
+Summary: 10/10 tests passed, 0 failed checks
+
+$ cpp_probe_fix03 (recompiled against fixed libs)
+[exit 0]
+M1_inf_37=37
+M1_inf_0=0
+M1_inf_neg5=0
+M1_nan_37=37
+M1_neginf_37=37
+M1_negzero_37=0
+M1_rule_null_37=37
+M1_diff0x101_37=55
+M1_diff0x201_37=55
+M1_diff0x100_37=37
+M1_diff0x1ff_37=37
+M4_calc_0x101_xp30=1
+M4_calc_0x100_xp30=2
+M4_calc_0x201_xp33=2
+M4_calc_0x1ff_xp30=2
+M4_cum_0x101_second=33_n=20
+M4_cum_0x100_second=30_n=20
+M4_preview_posinf_lvl_maxlvl_eff_coin_alc=2,20,37,50,16
+M4_preview_0x101_lvl_alc_hand=1,20,2
+M4_get_difficulty_saved0x101=1
+M2_cached_base=15
+M2_cached_progress=22
+M2_cached_progress_neg=0
+M2_cached_cap=12
+M2_cached_cap_neg=0
+M2_cached_progress_cap=12
+M2_cached_overflow=2147483647
+M2_cached_intmaxcap=2147483647
+M2_apply_flag0_f1ec0: flag=1 f1ec=0 f1e8=23 alc=20 lp=2 maxlp=2 trick=1 hand=4 events=[["one_shot_flag_broadcast",true],["cached_alcohol_changed",[0,23]]]
+M2_apply_flag1_f1ec0_same: flag=1 f1e8=23 events=[]
+M2_apply_flag0_f1ec1_unchanged: flag=1 f1e8=7 events=[["one_shot_flag_broadcast",true]]
+M2_apply_flag0_f1ec1_changed: flag=1 alc=20 events=[["one_shot_flag_broadcast",true]]
+M2_apply_synthetic_caps: alc=99 trick=5 hand=0 lp=5 maxlp=5 soulcap=3 soulvar=3
+M2_apply_negative_fields: alc=0 trick=0 hand=0 lp=-1 maxlp=-1 soulcap=-4 soulvar=-5
+M3_xp50_flag0_f1ec0: total=50 level=2 lp=0 maxlp=0 alc=16 f1e8=16 eff=50 leveled=1 events=[["effective_xp_changed",50],["one_shot_flag_broadcast",true],["cached_alcohol_changed",[0,16]],["level_changed",[1,2]]]
+M3_xp150_flag0_f1ec0: total=150 level=5 lp=1 maxlp=1 alc=19 events=[["effective_xp_changed",150],["one_shot_flag_broadcast",true],["cached_alcohol_changed",[0,19]],["lp_changed",[0,1]],["level_changed",[1,5]]]
+M3_early_amount0_run8: run=0 flag=1 events=[["one_shot_flag_broadcast",true]]
+M3_posinf_hard: total=47 eff=47 level=2 events=[["effective_xp_changed",47],["one_shot_flag_broadcast",true],["level_changed",[1,2]]]
+M3_difficulty_0x101_xp30: total=30 level=1 events=[["effective_xp_changed",30],["one_shot_flag_broadcast",true]]
+M3_xp50_flag1_f1ec0_base5: f1e8=21 events=[["effective_xp_changed",50],["cached_alcohol_changed",[0,21]],["level_changed",[1,2]]]

@@ -8,7 +8,7 @@
 // model the x86 int32/int64 behaviour explicitly.  Nothing here is guessed:
 // items the exe does not settle remain listed in the p07 blocker dossier.
 //
-// The vector adapter for the 414 committed vectors lives in
+// The vector adapter for the 477 committed vectors lives in
 // gameplay/scoring_vector_runner.h and builds on this API.
 #pragma once
 

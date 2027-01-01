@@ -101,6 +101,11 @@
    "report": "reports/helpers/p16-agent-47.md",
    "summary": "Fixed p07 LP descriptor fallback VA 0x14793cae0->0x14793caf0 and Overkill_Tick native SSE/double/NaN order in p07 model + C++ runtime; added 6 H9 edge vectors (408->414); verified with new exe probe, agent-4 oracle and agent-5 conformance."
   },
+  "agent-55": {
+   "branch": "agent-55/help-fix03",
+   "report": "reports/helpers/fix03-agent-55.md",
+   "summary": "Reopened fix03/par03 fixes: restored real CRT _finite gate via IAT 0x1468f2910 (H3_U03_029..031 37/0/0 + NaN/-inf cases), M5 COIN_ZERO AddSaveStat value 1 (H10_U14_004/007/011), M6 is_special & 0xFF + H8_U09_014..016 (474->477 vectors); adapted 197-case exe differential 186/11 -> 197/0."
+  },
   "agent-56": {
    "branch": "origin/agent-56/help-p07",
    "commit": "306dd40",
@@ -180,7 +185,7 @@
    ],
    "id": "H10",
    "native_functions": {},
-   "recovered": "AddCoin thunk 0x144d1b310 -> wrapper 0x144e12810 -> AddCoinHelper 0x144e12820: sum64 = signext(coin+delta), clamped to int32 [INT_MIN,INT_MAX] then helper clamps to [0, rule+0xe4 MaxCoins or INT_MAX]; if new==old no-op; else stores +0x238, broadcasts +0x40{old,new}, old>0&&new==0 emits FName COIN_ZERO (0x14793cbd8), gain broadcast && new>old emits COIN_EARNED (0x14793cbf0) with delta, one-shot +0x41a/+0xb0 broadcast once. SetCoin thunk 0x144d28010 calls the same helper with r8b=1 and the raw value as edx. Result scripts: CS_Battle_Win exec [26,53,54,60] = AddCoinBattleWin, HideCoinUI, HideOverkillBonus, ShowLevelUp; CS_Battle_Draw exec [26,30] = AddCoinBattleWin, HideCoinUI then battle restarts; CS_Battle_Lose has no decoded result commands. AddCoinBattleWin_C bytecode: PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin(reward) -> FinishExecute. WB_Coin: Step=max(1,(abs(Goal-Current)+24)/25), tick clamps Goal into [Current-Step,Current+Step], 0.02s timer, End anim (0,1,1) PingPong 2.0, Gain/Lose SE and label Format('+{value}'). Remainder: BustPlayer RandomBool branches and full K2 command graph not independently cross-checked.",
+   "recovered": "AddCoin thunk 0x144d1b310 -> wrapper 0x144e12810 -> AddCoinHelper 0x144e12820: sum64 = signext(coin+delta), clamped to int32 [INT_MIN,INT_MAX] then helper clamps to [0, rule+0xe4 MaxCoins or INT_MAX]; if new==old no-op; else stores +0x238, broadcasts +0x40{old,new}, old>0&&new==0 emits FName COIN_ZERO (0x14793cbd8) via 0x144e128c6 mov r8d,1 + call AddSaveStat 0x144dd9de0 with value 1, gain broadcast && new>old emits COIN_EARNED (0x14793cbf0) with delta, one-shot +0x41a/+0xb0 broadcast once. SetCoin thunk 0x144d28010 calls the same helper with r8b=1 and the raw value as edx. Result scripts: CS_Battle_Win exec [26,53,54,60] = AddCoinBattleWin, HideCoinUI, HideOverkillBonus, ShowLevelUp; CS_Battle_Draw exec [26,30] = AddCoinBattleWin, HideCoinUI then battle restarts; CS_Battle_Lose has no decoded result commands. AddCoinBattleWin_C bytecode: PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin(reward) -> FinishExecute. WB_Coin: Step=max(1,(abs(Goal-Current)+24)/25), tick clamps Goal into [Current-Step,Current+Step], 0.02s timer, End anim (0,1,1) PingPong 2.0, Gain/Lose SE and label Format('+{value}'). Remainder: BustPlayer RandomBool branches and full K2 command graph not independently cross-checked.",
    "status": "partial",
    "title": "Lose/draw coin handling and result-screen coin flow",
    "vectors": [
@@ -284,7 +289,7 @@
    ],
    "id": "H3",
    "native_functions": {},
-   "recovered": "GetEffectiveTotalXP (thunk 0x144e0ad70 -> impl 0x144e07f00): difficulty is a uint8 (movzx ebx,dl) and Hard means (difficulty & 0xFF) == 1 with non-null rule; multiplier = f32[rule+0x84] (HardModifiers.XPMultiplier) else 1.0f. The guard xorpd/comiss against 0.0 + jae keeps every ordered value >= 0 including +inf and -0.0, and replaces only NaN, negative and -inf with 1.0f. total_xp is the signed int32 +0x250 clamped to max(0,total); floor(double(total) * double(mult)) is clamped to [0, INT_MAX] with minsd(_,2147483647.0) and cvttsd2si, so +inf or NaN (e.g. 0*+inf) saturates to INT_MAX. ShippingDemoFlag forces Normal. Shipped HardModifiers omits XPMultiplier so the CDO default 1.0f applies (GetDefaultDifficultyModifiers 0x144de61c0 returns 7 float fields = 1.0). AddBattleXP 0x144e05570 reads+zeros RunAlcoholConsumed (+0x258), clamps negative amount to 0; if amount<=0 or DataTable(+0x2d8)==null it returns an empty TArray, broadcasting one-shot +0x41a/+0xb0 (payload byte 1) only if saved run-alcohol != 0 and the flag was 0. Otherwise total64 = sext(total_xp)+sext(amount); total_xp = (total64 < INT_MAX) ? low32 : INT_MAX (lower clamp absent, negative totals persist), store +0x250; broadcast +0x158 dword effective_xp; eff=GetEffectiveTotalXP(state); diff=GetDifficulty 0x144e0aad0 (internal; call-site difficulty ignored, returns byte[+0x254], final game level forces Hard); new_level=CalcLevelForXP(eff,diff). On new_level>old_level: store +0x24c; ApplyLevelRow(new row, 0x144e05e50) which itself emits +0xb0/+0xa0; LP = max(0, min(new_max_lp, old_lp + max(0,new_max_lp-old_max_lp))) stored at +0x244 with +0xc0 pair broadcast if changed; MakeLevelUpParamDiff(old_row,new_row) only if old row exists; broadcast +0x148 level-change pair {old,new} even when the new row is null. Finally, after the level-up block, if byte[+0x41a]==0 set it to 1 and broadcast +0xb0 payload byte 1 (so a level-up with flag 0 gets a trailing +0xb0). Returns total_xp/effective_xp/level/level_up_params.",
+   "recovered": "GetEffectiveTotalXP (thunk 0x144e0ad70 -> impl 0x144e07f00): difficulty is a uint8 (movzx ebx,dl) and Hard means (difficulty & 0xFF) == 1 with non-null rule; multiplier = f32[rule+0x84] (HardModifiers.XPMultiplier) else 1.0f. At 0x144e07f51 cvtps2pd widens the float multiplier to double and 0x144e07f57 call qword ptr [rip+0x1aea9b3] resolves via IAT 0x1468f2910 to api-ms-win-crt-math-l1-1-0.dll!_finite; test eax,eax; je 0x144e07f69 falls back to 1.0f (0x146926338) for NaN and +/-inf (fix03/par03: the earlier claim that +inf is kept and saturates to INT_MAX was a harness false positive caused by patching the call site). For finite values 0x144e07f61 xorps/comiss xmm6,0; jae keeps m >= 0.0 including -0.0 and replaces finite negatives with 1.0f. total_xp is the signed int32 +0x250 clamped to max(0,total); 0x144e07f91 roundpd floor of double(total) * double(mult), minsd(_,2147483647.0) caps at INT_MAX, maxsd(_,0.0), cvttsd2si. ShippingDemoFlag forces Normal. Shipped HardModifiers omits XPMultiplier so the CDO default 1.0f applies (GetDefaultDifficultyModifiers 0x144de61c0 returns 7 float fields = 1.0). AddBattleXP 0x144e05570 reads+zeros RunAlcoholConsumed (+0x258), clamps negative amount to 0; if amount<=0 or DataTable(+0x2d8)==null it returns an empty TArray, broadcasting one-shot +0x41a/+0xb0 (payload byte 1) only if saved run-alcohol != 0 and the flag was 0. Otherwise total64 = sext(total_xp)+sext(amount); total_xp = (total64 < INT_MAX) ? low32 : INT_MAX (lower clamp absent, negative totals persist), store +0x250; broadcast +0x158 dword effective_xp; eff=GetEffectiveTotalXP(state); diff=GetDifficulty 0x144e0aad0 (internal; call-site difficulty ignored, returns byte[+0x254], final game level forces Hard); new_level=CalcLevelForXP(eff,diff). On new_level>old_level: store +0x24c; ApplyLevelRow(new row, 0x144e05e50) which itself emits +0xb0/+0xa0; LP = max(0, min(new_max_lp, old_lp + max(0,new_max_lp-old_max_lp))) stored at +0x244 with +0xc0 pair broadcast if changed; MakeLevelUpParamDiff(old_row,new_row) only if old row exists; broadcast +0x148 level-change pair {old,new} even when the new row is null. Finally, after the level-up block, if byte[+0x41a]==0 set it to 1 and broadcast +0xb0 payload byte 1 (so a level-up with flag 0 gets a trailing +0xb0). Returns total_xp/effective_xp/level/level_up_params.",
    "status": "resolved",
    "title": "Run XP source and AddBattleXP (GetEffectiveTotalXP / AddBattleXP)",
    "vectors": [
@@ -459,7 +464,7 @@
    ],
    "id": "H6",
    "native_functions": {},
-   "recovered": "GetDifficulty 0x144e0aad0: if ShippingDemoFlag (0x144480680, shipped 0) return Normal(0); if rule != null and int32[rule+0x120] > 1 and state.current_game_level(+0x19c) == rule+0x120 then return Hard(1) (final level forced Hard); else return byte[state+0x254] persisted difficulty selection. Shipped serialized HardModifiers: FamAlcoholMaxMultiplier=1.5, FamSkillsIgnoringFamAlcoholCondition=['0006'], FamSkillComboWeightMultipliers [{0006:2.0}]; the 7 scalar DifficultyModifiers fields are un-serialized and default to 1.0f in the CDO block (GetDefaultDifficultyModifiers 0x144de61c0 -> 0x14874f600). GetDifficultyPreview 0x144e0abb0 fully decoded (see H4). Full scope of every modifier (drink special rate, reroll cost, Fam rule cost, trick coin cost, soul cost, XP multiplier, FamSkillWeight) is constrained only by declared CDO defaults; live CDO dump pending. Difficulty comparisons use the uint8 low byte of difficulty (fix03), and GetDifficultyPreview propagates the saturated INT_MAX effective XP when Hard XPMultiplier=+inf.",
+   "recovered": "GetDifficulty 0x144e0aad0: if ShippingDemoFlag (0x144480680, shipped 0) return Normal(0); if rule != null and int32[rule+0x120] > 1 and state.current_game_level(+0x19c) == rule+0x120 then return Hard(1) (final level forced Hard); else return byte[state+0x254] persisted difficulty selection. Shipped serialized HardModifiers: FamAlcoholMaxMultiplier=1.5, FamSkillsIgnoringFamAlcoholCondition=['0006'], FamSkillComboWeightMultipliers [{0006:2.0}]; the 7 scalar DifficultyModifiers fields are un-serialized and default to 1.0f in the CDO block (GetDefaultDifficultyModifiers 0x144de61c0 -> 0x14874f600). GetDifficultyPreview 0x144e0abb0 fully decoded (see H4). Full scope of every modifier (drink special rate, reroll cost, Fam rule cost, trick coin cost, soul cost, XP multiplier, FamSkillWeight) is constrained only by declared CDO defaults; live CDO dump pending. Difficulty comparisons use the uint8 low byte of difficulty (fix03), and GetDifficultyPreview carries the effective XP from GetEffectiveTotalXP, so Hard XPMultiplier=+inf fails the 0x144e07f57 _finite gate -> fallback 1.0f -> effective_xp=max(0,total) (fix03/par03 corrected).",
    "status": "partial",
    "title": "Difficulty effect scope and GetDifficulty/GetDifficultyPreview",
    "vectors": [
@@ -555,7 +560,7 @@
    ],
    "id": "H8",
    "native_functions": {},
-   "recovered": "CalcDrinkDeckBonus 0x144decde0 iterates played drink components (+0x4c alcohol int32, +0x48 isSpecial byte !=0): sum=sum(alcohol), special=count(isSpecial), same=max multiplicity of an alcohol value. base = sum + 5*special; same==2 -> trunc_to_i32(double(base)*1.5); same==3 -> int32(base*2); else base. bonus=max(0, base2); if bonus>0 apply floor(bonus * f32(a) * f32(b)) clamped [0, INT_MAX] with each multiplier float32 finite/>=0 else 1.0f. WB_MainGame_DrinkDeckBonus displays Base=OutSumAlcohol, House Special=OutSpecialDrinkCount*5, Type Bonus x1.5/x2 for counts 2/3, and its CoinBonus CDO placeholder '+28' is overwritten by MakeSignedNumberText(OutBonusResult); challenge bonus SE plays only when OutSameAlcoholCount==3, open panel SE always.",
+   "recovered": "CalcDrinkDeckBonus 0x144decde0 iterates played drink components (+0x4c alcohol int32, +0x48 isSpecial byte): 0x144deceb6 cmp byte ptr [rsi+0x48],0 tests only the low 8 bits (is_special & 0xFF; 256 -> 0 not special, 257/-1 -> special). sum=sum(alcohol), special=count(isSpecial & 0xFF != 0), same=max multiplicity of an alcohol value. base = sum + 5*special; same==2 -> trunc_to_i32(double(base)*1.5); same==3 -> int32(base*2); else base. bonus=max(0, base2); if bonus>0 apply floor(bonus * f32(a) * f32(b)) clamped [0, INT_MAX] with each multiplier float32 finite/>=0 else 1.0f. WB_MainGame_DrinkDeckBonus displays Base=OutSumAlcohol, House Special=OutSpecialDrinkCount*5, Type Bonus x1.5/x2 for counts 2/3, and its CoinBonus CDO placeholder '+28' is overwritten by MakeSignedNumberText(OutBonusResult); challenge bonus SE plays only when OutSameAlcoholCount==3, open panel SE always.",
    "status": "resolved",
    "title": "DrinkDeckBonus formula (+28 placeholder resolution)",
    "vectors": [
@@ -572,7 +577,10 @@
     "H8_U09_011_deck_multipliers_1_5_2",
     "H8_U09_012_deck_multiplier_negative_fallback",
     "H8_U09_013_deck_ignores_none_component",
-    "U18_010_deck_bonus_widget_strings"
+    "U18_010_deck_bonus_widget_strings",
+    "H8_U09_014_deck_special_256_lowbyte_zero",
+    "H8_U09_015_deck_special_257_lowbyte_one",
+    "H8_U09_016_deck_special_neg1_lowbyte_ff"
    ]
   },
   "H9": {
@@ -755,7 +763,7 @@
    ],
    "id": "U03",
    "native_functions": {},
-   "recovered": "AddBattleXP 0x144e05570 recovered in full: run-alcohol consume/zero, amount clamp, total_xp 64-bit add capped at INT_MAX (no lower clamp), +0x158 effective-XP broadcast, GetEffectiveTotalXP (Hard iff uint8 difficulty==1 and multiplier kept when ordered >=0 incl +inf/-0.0, NaN/negative/-inf -> 1.0f, product floored and saturated to [0,INT_MAX]), GetDifficulty (low byte +0x254, final game level forces Hard), CalcLevelForXP (low-byte difficulty), ApplyLevelRow (+0xb0/+0xa0 broadcasts in its own order), LP carry formula, MakeLevelUpParamDiff, +0xc0 LP event, +0x148 level event, trailing one-shot +0xb0. Shipped HardModifiers omits XPMultiplier and the CDO block is 1.0f, so shipped Hard grants the same XP as Normal until a custom multiplier is set. fix03 differential: 0 MISMATCH over the extended exe-emulation suite (201 cases incl. 1 MODEL_ONLY demo).",
+   "recovered": "AddBattleXP 0x144e05570 recovered in full: run-alcohol consume/zero, amount clamp, total_xp 64-bit add capped at INT_MAX (no lower clamp), +0x158 effective-XP broadcast, GetEffectiveTotalXP (Hard iff uint8 difficulty==1; 0x144e07f57 calls IAT 0x1468f2910 CRT _finite so NaN/+inf/-inf -> 1.0f, then comiss xmm6,0; jae keeps finite m>=0 incl -0.0, negative -> 1.0f; product floored and capped [0,INT_MAX]), GetDifficulty (low byte +0x254, final game level forces Hard), CalcLevelForXP (low-byte difficulty), ApplyLevelRow (+0xb0/+0xa0 broadcasts in its own order), LP carry formula, MakeLevelUpParamDiff, +0xc0 LP event, +0x148 level event, trailing one-shot +0xb0. Shipped HardModifiers omits XPMultiplier and the CDO block is 1.0f, so shipped Hard grants the same XP as Normal until a custom multiplier is set. fix03/par03 differential: 0 MISMATCH over the adapted 197-case exe-body harness (agent-43) and 0 MISMATCH over the 201-case owner harness (200 MATCH + 1 MODEL_ONLY demo); 477 vectors.",
    "status": "resolved",
    "title": "AddBattleXP result and Hard XPMultiplier",
    "vectors": [
@@ -913,7 +921,7 @@
    "helper_refs": [],
    "id": "U06",
    "native_functions": {},
-   "recovered": "GetDifficultyPreview 0x144e0abb0 returns 12 ints: [level=clamp(CalcLevelForXP(eff) or state.level,1,max_level), max_level, effective_xp, coin, max(0,min(rule+0xf8 or INT_MAX,row.AlcoholMax)), raw row.LP, raw row.TrickCount (unclamped), max(0,row.HandLimit), 4x max(0, preview[4..7]-level1 row values)]. Invalid difficulty enum falls back to Normal in CalcLevelForXP/GetEffectiveTotalXP. GetDifficultyPreview/CalcLevelForXP use the uint8 low byte of difficulty; Hard +inf XPMultiplier yields effective_xp=INT_MAX via GetEffectiveTotalXP.",
+   "recovered": "GetDifficultyPreview 0x144e0abb0 returns 12 ints: [level=clamp(CalcLevelForXP(eff) or state.level,1,max_level), max_level, effective_xp, coin, max(0,min(rule+0xf8 or INT_MAX,row.AlcoholMax)), raw row.LP, raw row.TrickCount (unclamped), max(0,row.HandLimit), 4x max(0, preview[4..7]-level1 row values)]. Invalid difficulty enum falls back to Normal in CalcLevelForXP/GetEffectiveTotalXP. GetDifficultyPreview/CalcLevelForXP use the uint8 low byte of difficulty; Hard +inf XPMultiplier yields effective_xp=max(0,total) because _finite(+inf)=0 falls back to 1.0f in GetEffectiveTotalXP (0x144e07f57 IAT 0x1468f2910).",
    "status": "resolved",
    "title": "Difficulty preview arithmetic and invalid raw enum",
    "vectors": [
@@ -1042,7 +1050,7 @@
    ],
    "id": "U09",
    "native_functions": {},
-   "recovered": "CalcDrinkDeckBonus 0x144decde0: base=sum(alcohol)+5*count(isSpecial); max multiplicity 2 -> trunc(base*1.5), 3 -> base*2, else base; max(0,base) then float32 multiplier pair (finite/non-negative else 1.0) floor + clamp [0,INT_MAX]. Verified cases: two 3s -> 9; three 3s -> 18; two 3s+1 -> 10; 5 special+5+9 special -> 43; both special 3s -> 24. Display strings from WB_MainGame_DrinkDeckBonus with CoinBonus CDO '+28' overwritten by MakeSignedNumberText.",
+   "recovered": "CalcDrinkDeckBonus 0x144decde0: base=sum(alcohol)+5*count(isSpecial & 0xFF != 0) (0x144deceb6 byte compare at +0x48; 256 is not special); max multiplicity 2 -> trunc(base*1.5), 3 -> base*2, else base; max(0,base) then float32 multiplier pair (finite/non-negative else 1.0) floor + clamp [0,INT_MAX]. Verified cases: two 3s -> 9; three 3s -> 18; two 3s+1 -> 10; 5 special+5+9 special -> 43; both special 3s -> 24. Display strings from WB_MainGame_DrinkDeckBonus with CoinBonus CDO '+28' overwritten by MakeSignedNumberText.",
    "status": "resolved",
    "title": "CalcDrinkDeckBonus OutBonusResult",
    "vectors": [
@@ -1058,7 +1066,10 @@
     "H8_U09_010_deck_negative_base_zero",
     "H8_U09_011_deck_multipliers_1_5_2",
     "H8_U09_012_deck_multiplier_negative_fallback",
-    "H8_U09_013_deck_ignores_none_component"
+    "H8_U09_013_deck_ignores_none_component",
+    "H8_U09_014_deck_special_256_lowbyte_zero",
+    "H8_U09_015_deck_special_257_lowbyte_one",
+    "H8_U09_016_deck_special_neg1_lowbyte_ff"
    ]
   },
   "U10": {
@@ -1236,7 +1247,7 @@
    ],
    "id": "U14",
    "native_functions": {},
-   "recovered": "AddCoin/SetCoin shared helper semantics recovered in full (int32 clamp then [0, MaxCoins] cap, +0x40 change event, COIN_ZERO when old>0&&new==0, COIN_EARNED when gain broadcast and new>old, one-shot +0x41a flag; no-op if equal). Event script command orders: CS_Battle_Win [AddCoinBattleWin, HideCoinUI, HideOverkillBonus, ShowLevelUp]; CS_Battle_Draw [AddCoinBattleWin, HideCoinUI] then restart; CS_Battle_Lose none. AddCoinBattleWin_C bytecode: PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin(reward). BustPlayer RandomBool branches and independent K2 bytecode cross-check remain open.",
+   "recovered": "AddCoin/SetCoin shared helper semantics recovered in full (int32 clamp then [0, MaxCoins] cap, +0x40 change event, COIN_ZERO when old>0&&new==0 (AddSaveStat value 1; 0x144e128c6 mov r8d,1), COIN_EARNED when gain broadcast and new>old, one-shot +0x41a flag; no-op if equal). Event script command orders: CS_Battle_Win [AddCoinBattleWin, HideCoinUI, HideOverkillBonus, ShowLevelUp]; CS_Battle_Draw [AddCoinBattleWin, HideCoinUI] then restart; CS_Battle_Lose none. AddCoinBattleWin_C bytecode: PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin(reward). BustPlayer RandomBool branches and independent K2 bytecode cross-check remain open.",
    "status": "partial",
    "title": "AddCoinBattleWin_C / HideCoinUI_C graphs and draw/lose coin consequences",
    "vectors": [
@@ -1712,7 +1723,7 @@
    ]
   }
  },
- "methodology": "Owner reverse-engineered the UE 5.8 shipping exe with capstone/Ghidra 12.2 plus independent helper probes (agent-14, agent-36, agent-47, agent-56, agent-45) and cooked data diffs. Every formula is encoded in tools/gameplay/p07_scoring_model.py (pure stdlib reference model), exercised by 474 deterministic vectors in analysis/gameplay/scoring_vectors.json, and revalidated by tools/gameplay/p07_validate.py (data SHA-256, vector recomputation, independent constants, dossier coverage, optional PE byte/fingerprint checks). Runtime/console confirmation items are listed as explicit blockers with next probes.",
+ "methodology": "Owner reverse-engineered the UE 5.8 shipping exe with capstone/Ghidra 12.2 plus independent helper probes (agent-14, agent-36, agent-47, agent-56, agent-45) and cooked data diffs. Every formula is encoded in tools/gameplay/p07_scoring_model.py (pure stdlib reference model), exercised by 477 deterministic vectors in analysis/gameplay/scoring_vectors.json, and revalidated by tools/gameplay/p07_validate.py (data SHA-256, vector recomputation, independent constants, dossier coverage, optional PE byte/fingerprint checks). Runtime/console confirmation items are listed as explicit blockers with next probes.",
  "schema": "dgps4.p07.scoring-recovered.v1",
  "source_of_truth": {
   "cooked_data": "analysis/gameplay/extracted/data (extracted from original C:\\dgps4-cache\\original)",
@@ -1734,8 +1745,8 @@
   "items": 30,
   "partial": 12,
   "resolved": 18,
-  "vectors": 474,
-  "vectors_referenced": 474
+  "vectors": 477,
+  "vectors_referenced": 477
  },
  "task": "p07",
  "title": "Scoring, difficulty, rank and result-screen logic recovered from the original shipping exe",

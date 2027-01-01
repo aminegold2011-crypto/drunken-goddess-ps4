@@ -194,9 +194,10 @@ class Probe:
         for label, inputs, emu, port in cases:
             note = ""
             if label.startswith("hard_posinf"):
-                note = ("exe: comiss xmm6,0; jae keeps +inf -> double(total)*inf -> "
-                        "roundpd/min(max?) -> INT_MAX (NaN for total=0 clamped to INT_MAX by minsd); "
-                        "port f32_finite_nonneg_or_one replaces +inf with 1.0")
+                note = ("exe: 0x144e07f57 call [IAT 0x1468f2910] = CRT _finite; "
+                        "_finite(+inf)=0 -> je 0x144e07f69 falls back to 1.0f "
+                        "(0x146926338), so effective = max(0,total)*1.0 = total; "
+                        "port f32_finite_nonneg_or_one matches")
             elif label.startswith("difficulty_0x"):
                 note = "exe reads uint8 difficulty (dl / r8b); port compares full integer == 1"
             self.add("effective_total_xp", label, inputs, emu, port, note=note)
@@ -400,7 +401,8 @@ class Probe:
             if label.startswith("difficulty_0x"):
                 note = "exe truncates difficulty to r8b (low byte); port model masks & 0xFF"
             if label.startswith("posinf_mult"):
-                note = "+inf XPMultiplier: effective_total_xp saturation propagated into preview"
+                note = ("+inf XPMultiplier: _finite(+inf)=0 -> fallback 1.0f -> "
+                        "effective_total_xp = max(0,total); preview carries that value")
             self.add("get_difficulty_preview", label, {"difficulty": diff, "state": state_d, "rule": ov}, emu, port, note=note)
 
     def set_progress(self, p2b0=0, p248=0):
@@ -733,7 +735,8 @@ def main():
     args = ap.parse_args()
     p = Probe(Path(args.candidate))
     out = p.run()
-    Path(args.out).write_text(json.dumps(out, indent=1, ensure_ascii=True), encoding="utf-8")
+    with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(out, indent=1, ensure_ascii=True))
     print(json.dumps(out["summary"], indent=1))
     for r in out["results"]:
         if r["status"] != MATCH:

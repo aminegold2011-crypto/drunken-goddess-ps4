@@ -56,9 +56,9 @@ Latest run result (observed):
 
 ```text
 [data]     hashes 5/5 PASS
-[vectors]  474/474 PASS units=30
-[dossier]  items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=474 PASS
-[constants] 111/111 PASS
+[vectors]  477/477 PASS units=30
+[dossier]  items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=477 PASS
+[constants] 120/120 PASS
 [exe]      sha256/size + image_base + fingerprints 88/88 + data_checks 14/14 PASS
 OVERALL PASS
 
@@ -112,13 +112,18 @@ Vectors: `H2_U02_001..031` (31).
 * Difficulty is the uint8 low byte (`movzx ebx, dl` at `0x144e07f17`): Hard iff
   `(difficulty & 0xFF) == 1` and `rule != null`.
 * Normal: `max(0, int32(total_xp+0x250))`.
-* Hard: `m = f32[rule+0x84]` (`HardModifiers.XPMultiplier`). The guard is
-  `xorpd xmm0,xmm0; comiss xmm6,xmm0; jae` (`0x144e07f61`), i.e. every ordered
-  value `>= 0` is kept, including `+inf` and `-0.0`; only NaN, negative and `-inf`
-  fall back to `1.0f`.
+* Hard: `m = f32[rule+0x84]` (`HardModifiers.XPMultiplier`). `0x144e07f51`
+  `cvtps2pd` widens the float multiplier to double, then `0x144e07f57`
+  `call qword ptr [rip+0x1aea9b3]` resolves via IAT `0x1468f2910` to
+  `api-ms-win-crt-math-l1-1-0.dll!_finite`; `test eax,eax; je 0x144e07f69`
+  falls back to `1.0f` (`0x146926338`) for NaN and `+/-inf` (fix03/par03: the
+  earlier `+inf` kept -> `INT_MAX` claim was a harness false positive from
+  patching the call site). For finite values, `xorpd xmm0,xmm0; comiss xmm6,xmm0;
+  `jae` (`0x144e07f61`) keeps `m >= 0` (including `-0.0`) and replaces finite
+  negatives with `1.0f`.
 * `floor(double(max(0,total_xp)) * double(m))` with `minsd(_, 2147483647.0)` then
-  `maxsd(_, 0.0)` and `cvttsd2si`: NaN or `+inf` (including `0 * +inf`) and values
-  above `INT_MAX` saturate to `INT_MAX` (fix03: exe `hard_posinf_37/0/-5` = 2147483647).
+  `maxsd(_, 0.0)` and `cvttsd2si`: values above `INT_MAX` cap at `INT_MAX`
+  (fix03/par03: exe `hard_posinf_37/0/-5` = 37/0/0, NaN and `-inf` fall back to 1.0f).
 * Shipped `main_game_rule.json` omits `XPMultiplier`, so CDO default `1.0f` applies
   (`GetDefaultDifficultyModifiers` `0x144de61c0` → rodata `0x14874f600`: 3 empty TArrays
   + 7 float fields `1.0f`). Shipped Hard therefore grants the same XP as Normal.
@@ -265,10 +270,11 @@ Vectors: `H7_U08_001..021` (21).
 ### H8 — DrinkDeckBonus / "+28" resolution (resolved; U09)
 
 `CalcDrinkDeckBonus` `0x144decde0` iterates played drink components
-(`+0x4c` alcohol int32, `+0x48` isSpecial byte ≠ 0):
+(`+0x4c` alcohol int32, `+0x48` isSpecial byte; `0x144deceb6`
+`cmp byte ptr [rsi+0x48], 0` tests only the low 8 bits):
 
 ```text
-sum = Σ alcohol; special = count(isSpecial); same = max multiplicity of an alcohol value
+sum = Σ alcohol; special = count(isSpecial & 0xFF != 0); same = max multiplicity of an alcohol value
 base = sum + 5 * special
 base2 = trunc_i32(double(base) * 1.5) if same == 2
         int32(base * 2)               if same == 3
@@ -287,7 +293,7 @@ CDO placeholder `+28` is overwritten by `MakeSignedNumberText(OutBonusResult)`.
 Challenge bonus SE plays only when `OutSameAlcoholCount == 3`; open-panel SE always.
 Labels: `SYS_05BTN_ING_010..013`.
 
-Vectors: `H8_U09_001..013` (13) + shared H8 vectors (14 total).
+Vectors: `H8_U09_001..016` (16) + shared H8 vectors (17 total).
 
 ### H9 — Overkill predicate and `WB_OverkillBonus` (partial; blocker `B_OVERKILL_RUNTIME`)
 
@@ -343,7 +349,8 @@ SSE/double translation values).
   `sum64 = signext(coin+delta)` clamped int32 `[INT_MIN,INT_MAX]`; helper clamps to
   `[0, rule+0xe4 MaxCoins or INT_MAX]`. Equal value → no-op. Else store `+0x238`,
   broadcast `+0x40 {old,new}`; `old>0 && new==0` emits `FName COIN_ZERO`
-  (`0x14793cbd8`); gain-broadcast && `new>old` emits `COIN_EARNED` (`0x14793cbf0`) with
+  (`0x14793cbd8`) through `0x144e128c6 mov r8d,1` + `AddSaveStat 0x144dd9de0`
+  with value `1`; gain-broadcast && `new>old` emits `COIN_EARNED` (`0x14793cbf0`) with
   delta; one-shot `+0x41a`/`+0xb0` once.
 * `SetCoin` thunk `0x144d28010` calls same helper with `r8b=1` and raw value as `edx`.
 * Scripts: `CS_Battle_Win` exec `[26,53,54,60]` = AddCoinBattleWin, HideCoinUI,
@@ -366,10 +373,10 @@ Vectors: `H10_U14_001..013` (13) + shared H10 vectors (14 total).
 | --- | --- | --- | --- | --- |
 | U01 | resolved | `GetCumulativeXPTable` prefix sums as H1; real Normal/Hard tables match | 8 | — |
 | U02 | resolved | 1-based indexing, max level 20 / override `rule+0x180`, `CalcLevelForXP` boundaries | 26 | — |
-| U03 | resolved | `AddBattleXP` full control flow, run-alcohol consume, LP carry, CDO XP multiplier 1.0 | 28 | `B_DIFFICULTY_FINAL_LEVEL`, `B_RUNTIME_CAPTURE` |
+| U03 | resolved | `AddBattleXP` full control flow, run-alcohol consume, LP carry, CDO XP multiplier 1.0; `_finite` fallback 1.0f | 47 | `B_DIFFICULTY_FINAL_LEVEL`, `B_RUNTIME_CAPTURE` |
 | U04 | resolved | Descriptor table `0x14793c9e0` (4×`0x18`-byte records; LP fallback `0x14793caf0`) and preview 12-int layout | 8 | — |
 | U05 | resolved (static) | `ApplyLevelRow` writes raw row.LP to current/max LP; `StartNewGameWithDifficulty` fresh reset -> level 1, LP = MaxLP = row1.LP = 0, no base constant | 5 + agent-10 vectors | `B_RUNTIME_CAPTURE` |
-| U06 | resolved | `GetDifficultyPreview` layout + raw enum fallback Normal | 18 | — |
+| U06 | resolved | `GetDifficultyPreview` layout + raw enum fallback Normal; `_finite` fallback 1.0f | 28 | — |
 | U07 | resolved | `GetDefaultDifficultyModifiers` block: 3 empty TArrays + 7×`1.0f`; shipped HardModifiers serialized fields | 2 | `B_RULE_UNSERIALIZED` |
 | U08 | resolved | Victory coin reward + `ApplyCoinGainedMultiplier`; per-level field missing → 2 | 21 | `B_LEVEL_MULT_RUNTIME`, `B_OVERKILL_RUNTIME`, `B_RUNTIME_CAPTURE` |
 | U09 | resolved | `CalcDrinkDeckBonus` formula, tie-break by max multiplicity, multiplier floor | 13 | — |
@@ -377,7 +384,7 @@ Vectors: `H10_U14_001..013` (13) + shared H10 vectors (14 total).
 | U11 | partial | Rule ctor core defaults recovered (InitialCoins 300, MaxCoins 999, margin 10, per-alcohol 5, InitialAlcoholMax 14, MaxAlcoholMax 99, GameLevelDatas 5, MaxPlayerLevelOverride 0) | 3 | `B_RULE_UNSERIALIZED` |
 | U12 | partial | `WB_Coin` Step/Tick clamp algebra + timer/SE; End PingPong 2.0 intent unverified live | 10 | `B_COIN_END_SEMANTIC` |
 | U13 | partial | `CountUpPlayRate = CountUpLength * EndTime / Duration` fallback 1.0; duration source un-serialized | 1 | `B_BOARD_DURATION` |
-| U14 | partial | AddCoin/SetCoin helper, event scripts, `AddCoinBattleWin_C` bytecode; BustPlayer/K2 cross-check pending | 14 | `B_BP_BYTECODE`, `B_BUST_BRANCH`, `B_RUNTIME_CAPTURE` |
+| U14 | partial | AddCoin/SetCoin helper (COIN_ZERO AddSaveStat value 1), event scripts, `AddCoinBattleWin_C` bytecode; BustPlayer/K2 cross-check pending | 14 | `B_BP_BYTECODE`, `B_BUST_BRANCH`, `B_RUNTIME_CAPTURE` |
 | U15 | resolved | AdvanceCondition, TryAdvance/SetCurrentGameLevel, key-item loss/return, challenge skip, Chobi ops, round data | 109 | — |
 | U16 | partial | Retry text resolve, `IsLevelUpOnly` byte `+0x328`, retry options, setup/notify/apply growth; `ShowGrowthScreenLeftOnly` body and option-byte writers unresolved | 39 | `B_RETRY_OPTION_BYTES`, `B_SHOW_GROWTH_LEFT` |
 | U17 | partial | `GetDifficulty` reads state `+0x254`, final level forces Hard, demo forces Normal; save writer unresolved | 8 | `B_DIFFICULTY_SAVE`, `B_DIFFICULTY_FINAL_LEVEL` |

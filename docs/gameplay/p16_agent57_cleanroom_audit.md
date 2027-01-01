@@ -11,7 +11,9 @@ and maps each finding to the recovered dossier (p06 search U01-U21, p07 scoring
 H1-H10/U01-U20, p08 Fam runtime/rule-0010/manifest-gaps/open-blockers).
 
 Baseline inventory: `analysis/gameplay/p16_agent57_cleanroom_inventory.json`
-(sha256 `601945631c17def94e769cafdb9765562f90ec0dfb435269aff1dad785619ad3`),
+(sha256 `601945631c17def94e769cafdb9765562f90ec0dfb435269aff1dad785619ad3`;
+current merged-tree pin after fix03/par03 scoring_recovered refresh:
+`57611ba2f09eeba6e086cf92eaa570f6da9c805593ba7e6e4cc298d54998d41c`),
 generated deterministically by `tools/gameplay/p16_agent57_cleanroom_audit.py`
 at baseline commit `0b1f53703fc81e9db1e57f6b3ee78656155089d7`
 (`origin/agent-60/p16`, 2026-12-30T11:02:01Z).
@@ -60,10 +62,10 @@ committed source files and the three committed recovered JSON dossiers.
     (refreshed after agent-52 C03 ctor `0x14448f6f0` closure + U10/U06
     updates; p06 U17 findings now resolve as `recovered`)
   - `analysis/gameplay/scoring_recovered.json`
-    `4dd09a445f1672f57a3f031dd1e77973bb3fcfad483d22ec765eb89af6aa8341` (80,687 B)
-    (refreshed after agent-45 resolved p07 U18 `MakeSignedNumberText` comma
-    grouping and agent-10 resolved H5/U05 base LP; p07 H5/U05 findings now
-    resolve as `resolved`, 16 open blockers)
+    `5dbccc20bd395a4b14d274b9ef18b53b120d8ce40f0368d8532ce12bc1eaf921` (92,886 B)
+    (refreshed by fix03/par03 after M1 `_finite`/IAT fallback, M5 COIN_ZERO
+    value 1, M6 `is_special & 0xFF` and 477-vector refresh; agent-45/agent-10
+    U18/H5/U05 resolutions unchanged)
   - `analysis/gameplay/fam_runtime_recovered.json`
     `cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8` (137,106 B; refreshed with p87 Fam rule/level recovery)
     (refreshed after agent-21 corrected the inverted p08 Femme rule predicate

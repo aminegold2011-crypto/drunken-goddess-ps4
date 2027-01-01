@@ -48,22 +48,21 @@ DEFAULT_MODEL = REPO_ROOT / "tools" / "gameplay" / "p07_scoring_model.py"
 
 EXPECTED_SCHEMA = "dgps4.p07.scoring-vectors.v1"
 EXPECTED_TASK = "p07"
-EXPECTED_TOTAL = 414
-EXPECTED_RUNNERS = 60
+EXPECTED_TOTAL = 477
+EXPECTED_RUNNERS = 61
 EXPECTED_UNITS = [f"H{i}" for i in range(1, 11)] + [f"U{i:02d}" for i in range(1, 21)]
 EXPECTED_BY_UNIT = {
-    "H1": 8, "H2": 26, "H3": 28, "H4": 7, "H5": 5, "H6": 13, "H7": 21,
-    "H8": 14, "H9": 32, "H10": 14, "U01": 8, "U02": 26, "U03": 28, "U04": 8,
-    "U05": 5, "U06": 18, "U07": 2, "U08": 21, "U09": 13, "U10": 32, "U11": 3,
-    "U12": 10, "U13": 1, "U14": 14, "U15": 109, "U16": 39, "U17": 8, "U18": 10,
-    "U19": 70, "U20": 1,
+    "H1": 12, "H2": 31, "H3": 47, "H4": 7, "H5": 27, "H6": 19, "H7": 21,
+    "H8": 17, "H9": 32, "H10": 14, "U01": 12, "U02": 31, "U03": 47,
+    "U04": 8, "U05": 27, "U06": 28, "U07": 2, "U08": 21, "U09": 16,
+    "U10": 32, "U11": 3, "U12": 10, "U13": 1, "U14": 14, "U15": 109,
+    "U16": 39, "U17": 12, "U18": 10, "U19": 70, "U20": 1,
 }
 # SHA-256 over the canonical JSON encoding produced by _canonical_bytes().
-# p86 refresh: analysis/gameplay/scoring_vectors.json at b6fd9a2/p86 carries the
-# agent-10 B_LP_START resolution (H5/U05 resolved) and is still 414 vectors / 60
-# runners / 30 units; only the canonical bytes/sha pins changed.
-EXPECTED_CANONICAL_SHA256 = "41d5367e1d377d84856471f3e3e852f343ca1a84544c23cb2328dba36b3bdd36"
-EXPECTED_CANONICAL_BYTES = 164377
+# fix03/par03 refresh: analysis/gameplay/scoring_vectors.json now carries
+# 477 vectors / 61 runners / 30 units (H3_U03_029..031 _finite fallback and H8_U09_014..016 is_special low-byte vectors added).
+EXPECTED_CANONICAL_SHA256 = "b462f8174bbb67a7eb4da37153874d3f9d5011cb081e0a03ff6a3cb43385ad0c"
+EXPECTED_CANONICAL_BYTES = 194505
 ID_RE = re.compile(r"^[A-Za-z0-9_]+$")
 
 
@@ -642,7 +641,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             extra_records = []
         errs, info = evaluate(
             vectors, main_records, units_of,
-            args.float_rel_tol, args.float_abs_tol, args.max_report, "p07_414", verbose
+            args.float_rel_tol, args.float_abs_tol, args.max_report, "p07_477", verbose
         )
         report["conformance"] = info
         all_errors += errs

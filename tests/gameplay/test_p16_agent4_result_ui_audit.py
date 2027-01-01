@@ -127,10 +127,11 @@ class TestOracleVectors(unittest.TestCase):
     def test_p07_crosscheck_is_exactly_frozen(self) -> None:
         # Owner agent-60 fixed both p07 defects (Overkill Tick SSE order and
         # LP fallback VA).  The oracle and all overlapping p07 vectors must now
-        # agree exactly; p07 has 414 vectors (6 H9_U10_115..120 edge vectors).
+        # agree exactly; p07 has 477 vectors (fix03/par03 added H8_U09_014..016
+        # is_special low-byte vectors, so the overlapping crosscheck count is 110).
         report = oracle.crosscheck_p07(REPO_ROOT)
         self.assertEqual(report["errors"], [])
-        self.assertEqual(report["checked"], 107)
+        self.assertEqual(report["checked"], 110)
         self.assertEqual(len(report["diffs"]), 0)
         self.assertEqual(len(report["known"]), 0)
         self.assertEqual(report["unexpected"], [])

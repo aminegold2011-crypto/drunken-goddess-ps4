@@ -1,0 +1,161 @@
+{
+ "agent": "agent-55 (help-fix03)",
+ "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+ "exe_size": 151393064,
+ "image_base": "0x140000000",
+ "checks_total": 7,
+ "checks_passed": 7,
+ "all_pass": true,
+ "checks": [
+  {
+   "name": "exe_sha256_size_image_base",
+   "pass": true,
+   "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+   "size": 151393064,
+   "image_base": "0x140000000"
+  },
+  {
+   "name": "call_0x144e07f57_indirect_iat",
+   "pass": true,
+   "va": "0x144e07f57",
+   "raw": "ff15b3a9ae01",
+   "disasm": {
+    "va": "0x144e07f57",
+    "bytes": "ff15b3a9ae01",
+    "text": "call qword ptr [rip + 0x1aea9b3]"
+   },
+   "target": "0x1468f2910"
+  },
+  {
+   "name": "iat_0x1468f2910_finite_import",
+   "pass": true,
+   "iat_va": "0x1468f2910",
+   "dll": "api-ms-win-crt-math-l1-1-0.dll",
+   "symbol": "_finite"
+  },
+  {
+   "name": "finite_gate_test_je_fallback",
+   "pass": true,
+   "disasm": [
+    {
+     "va": "0x144e07f3e",
+     "bytes": "05e87ce2fd",
+     "text": "add eax, 0xfde27ce8"
+    },
+    {
+     "va": "0x144e07f43",
+     "bytes": "ff8b9f500200",
+     "text": "dec dword ptr [rbx + 0x2509f]"
+    },
+    {
+     "va": "0x144e07f49",
+     "bytes": "0085dbf30f10",
+     "text": "add byte ptr [rbp + 0x100ff3db], al"
+    },
+    {
+     "va": "0x144e07f4f",
+     "bytes": "7044",
+     "text": "jo 0x144e07f95"
+    },
+    {
+     "va": "0x144e07f51",
+     "bytes": "0f5ac6",
+     "text": "cvtps2pd xmm0, xmm6"
+    },
+    {
+     "va": "0x144e07f54",
+     "bytes": "0f48de",
+     "text": "cmovs ebx, esi"
+    },
+    {
+     "va": "0x144e07f57",
+     "bytes": "ff15b3a9ae01",
+     "text": "call qword ptr [rip + 0x1aea9b3]"
+    },
+    {
+     "va": "0x144e07f5d",
+     "bytes": "85c0",
+     "text": "test eax, eax"
+    },
+    {
+     "va": "0x144e07f5f",
+     "bytes": "7408",
+     "text": "je 0x144e07f69"
+    },
+    {
+     "va": "0x144e07f61",
+     "bytes": "0f57c0",
+     "text": "xorps xmm0, xmm0"
+    },
+    {
+     "va": "0x144e07f64",
+     "bytes": "0f2ff0",
+     "text": "comiss xmm6, xmm0"
+    },
+    {
+     "va": "0x144e07f67",
+     "bytes": "7308",
+     "text": "jae 0x144e07f71"
+    },
+    {
+     "va": "0x144e07f69",
+     "bytes": "f30f1035c7e3b101",
+     "text": "movss xmm6, dword ptr [rip + 0x1b1e3c7]"
+    },
+    {
+     "va": "0x144e07f71",
+     "bytes": "488b742448",
+     "text": "mov rsi, qword ptr [rsp + 0x48]"
+    }
+   ]
+  },
+  {
+   "name": "fallback_const_0x146926338_is_1_0f",
+   "pass": true,
+   "va": "0x146926338",
+   "raw": "0000803f",
+   "float32": 1.0
+  },
+  {
+   "name": "m5_0x144e128c6_mov_r8d_1_before_call",
+   "pass": true,
+   "va": "0x144e128c6",
+   "raw": "41b801000000",
+   "disasm": [
+    {
+     "va": "0x144e128c6",
+     "bytes": "41b801000000",
+     "text": "mov r8d, 1"
+    },
+    {
+     "va": "0x144e128cc",
+     "bytes": "488bcd",
+     "text": "mov rcx, rbp"
+    },
+    {
+     "va": "0x144e128cf",
+     "bytes": "488b10",
+     "text": "mov rdx, qword ptr [rax]"
+    },
+    {
+     "va": "0x144e128d2",
+     "bytes": "e80975fcff",
+     "text": "call 0x144dd9de0"
+    }
+   ],
+   "call_va": "0x144e128d2",
+   "call_target": "0x144dd9de0"
+  },
+  {
+   "name": "m6_0x144deceb6_cmp_byte_rsi_0x48_zero",
+   "pass": true,
+   "va": "0x144deceb6",
+   "raw": "807e480074",
+   "disasm": {
+    "va": "0x144deceb6",
+    "bytes": "807e4800",
+    "text": "cmp byte ptr [rsi + 0x48], 0"
+   }
+  }
+ ]
+}

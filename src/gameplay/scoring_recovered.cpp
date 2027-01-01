@@ -723,24 +723,20 @@ std::vector<long long> get_cumulative_xp_table(
 
 long long effective_total_xp(long long total_xp, long long difficulty,
                              const Rule* rule) {
-  // 0x144e07f17 movzx ebx, dl; 0x144e07f61 comiss xmm6,0; jae keeps every
-  // ordered value >= 0.0 (+inf and -0.0 included); only NaN/negative/-inf
-  // fall through to 1.0f.
+  // 0x144e07f17 movzx ebx, dl (uint8 difficulty); cvtps2pd widens the f32
+  // multiplier then 0x144e07f57 call qword ptr [rip+0x1aea9b3] resolves via
+  // IAT 0x1468f2910 to CRT _finite; test eax,eax; je 0x144e07f69 falls back
+  // to 1.0f (0x146926338) for NaN and +/-inf.  For finite m, 0x144e07f61
+  // xorps/comiss xmm6,0; jae keeps m >= 0.0 (including -0.0) and replaces
+  // finite negatives with 1.0f.  Product double(max(0,total)) * double(m);
+  // 0x144e07f91 roundpd floor, minsd(_, 2147483647.0), maxsd(_, 0.0),
+  // cvttsd2si.
   const int diff = static_cast<int>(difficulty) & 0xFF;
   double m = 1.0;
   if (diff == 1 && rule != nullptr) m = rule->xp_multiplier();
-  m = f32(m);
-  if (std::isnan(m) || m < 0.0) m = 1.0;
+  m = f32_finite_nonneg_or_one(m);
   const double raw = total_xp >= 0 ? static_cast<double>(total_xp) : 0.0;
-  const double prod = raw * m;  // double(raw) * cvtps2pd(m); 0 * +inf = NaN
-  // 0x144e07f91 roundpd floor; minsd(_, 2147483647.0) returns src on NaN and
-  // caps +inf; maxsd(_, 0.0); cvttsd2si.
-  if (std::isnan(prod) || std::isinf(prod) ||
-      prod >= static_cast<double>(kIntMax)) {
-    return kIntMax;
-  }
-  if (prod <= 0.0) return 0;
-  return static_cast<long long>(std::floor(prod));
+  return static_cast<long long>(floor_clamp_i32(raw * m));
 }
 
 long long calc_level_for_xp(long long xp, long long difficulty,
@@ -994,8 +990,9 @@ int add_coin_helper(PlayerState& state, long long edx, const Rule* rule,
       event2("coin_changed_0x40", pair_num(old, new_coin)));
   if (old > 0 && new_coin == 0) {
     JsonValue::Object o;
+    // 0x144e128c6 mov r8d,1; 0x144e128d2 call 0x144dd9de0 (AddSaveStat)
     o["fname_va"] = jint(0x14793CBD8LL);
-    o["value"] = jint(0);
+    o["value"] = jint(1);
     state.events.push_back(event2("COIN_ZERO", jobj(std::move(o))));
   }
   if (broadcast_gain && new_coin > old) {
@@ -1134,7 +1131,8 @@ DrinkDeckBonus calc_drink_deck_bonus(const JsonValue& components, double mult_a,
       if (is_special != nullptr && !is_special->is_null()) {
         special_v = to_ll(is_special);
       }
-      if (special_v != 0) ++special;
+      // 0x144deceb6 cmp byte ptr [rsi+0x48], 0 -> low 8 bits only
+      if ((special_v & 0xFF) != 0) ++special;
       counts[alc] += 1;
     }
   }
