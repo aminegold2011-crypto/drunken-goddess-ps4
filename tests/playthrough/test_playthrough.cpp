@@ -148,10 +148,10 @@ TEST_CASE("playthrough.compose_full_flow") {
                         CHECK_EQ(counters->get_number("script_commands_executed", 0),
                                  974.0);
                         CHECK_EQ(counters->get_number("script_faults", 0), 0.0);
-                        CHECK_EQ(counters->get_number("session_entries", 0), 597.0);
+                        CHECK_EQ(counters->get_number("session_entries", 0), 598.0);
                         CHECK_EQ(counters->get_number("session_ticks", 0), 153.0);
                         CHECK_EQ(counters->get_string("session_trace_hash", ""),
-                                 std::string("a6ce4727d645f155"));
+                                 std::string("84d8b725fc947348"));
                     }
                 }
             } else if (type == "save") {

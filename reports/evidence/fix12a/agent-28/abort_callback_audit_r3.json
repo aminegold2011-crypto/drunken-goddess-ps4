@@ -1,0 +1,515 @@
+{
+  "checks": [
+    {
+      "name": "BustBothState_call_found",
+      "ok": true,
+      "detail": "1 ctx.run_script call(s) with CS_Battle_Draw at lines [2742]"
+    },
+    {
+      "name": "BustBothState_async_true",
+      "ok": true,
+      "detail": "async arg=true"
+    },
+    {
+      "name": "BustBothState_split_7arg_call",
+      "ok": true,
+      "detail": "argc=7 args=['on_script_completed', 'ScriptRunArgs{}', 'on_script_aborted', '{}', 'execute_script_body']"
+    },
+    {
+      "name": "BustBothState_abort_handler_distinct",
+      "ok": true,
+      "detail": "complete=on_script_completed aborted=on_script_aborted"
+    },
+    {
+      "name": "BustBothState_no_on_failed_fallback_to_abort",
+      "ok": true,
+      "detail": "argc=7 on_failed={} (runner falls back to on_aborted)"
+    },
+    {
+      "name": "BustBothState_abort_lambda_present",
+      "ok": true,
+      "detail": "offset=165351"
+    },
+    {
+      "name": "BustBothState_abort_lambda_no_continuation",
+      "ok": true,
+      "detail": "forbidden hits=[]"
+    },
+    {
+      "name": "BustBothState_abort_lambda_only_records_handler",
+      "ok": true,
+      "detail": "record() calls in abort lambda=['script_abort_handler']"
+    },
+    {
+      "name": "BustBothState_abort_lambda_evidence_detail",
+      "ok": true,
+      "detail": "detail mentions 'K2_EndAbility @10'"
+    },
+    {
+      "name": "BustBothState_completion_lambda_present",
+      "ok": true,
+      "detail": "offset=164170"
+    },
+    {
+      "name": "BustBothState_script_body_lambda_present",
+      "ok": true,
+      "detail": "offset=162672"
+    },
+    {
+      "name": "BustBothState_script_body_runs_decoded_commands",
+      "ok": true,
+      "detail": "execute_script_body guards active_state and applies decoded commands"
+    },
+    {
+      "name": "BustBothState_completion_lambda_real_work",
+      "ok": true,
+      "detail": "required tokens missing=[]"
+    },
+    {
+      "name": "BustBothState_completion_lambda_not_same_as_abort",
+      "ok": true,
+      "detail": "completion and abort bodies differ"
+    },
+    {
+      "name": "BustBartenderState_call_found",
+      "ok": true,
+      "detail": "1 ctx.run_script call(s) with script_id at lines [2643]"
+    },
+    {
+      "name": "BustBartenderState_async_true",
+      "ok": true,
+      "detail": "async arg=true"
+    },
+    {
+      "name": "BustBartenderState_split_7arg_call",
+      "ok": true,
+      "detail": "argc=7 args=['on_script_completed', 'ScriptRunArgs{}', 'on_script_aborted', '{}', 'execute_script_body']"
+    },
+    {
+      "name": "BustBartenderState_abort_handler_distinct",
+      "ok": true,
+      "detail": "complete=on_script_completed aborted=on_script_aborted"
+    },
+    {
+      "name": "BustBartenderState_no_on_failed_fallback_to_abort",
+      "ok": true,
+      "detail": "argc=7 on_failed={} (runner falls back to on_aborted)"
+    },
+    {
+      "name": "BustBartenderState_abort_lambda_present",
+      "ok": true,
+      "detail": "offset=159927"
+    },
+    {
+      "name": "BustBartenderState_abort_lambda_no_continuation",
+      "ok": true,
+      "detail": "forbidden hits=[]"
+    },
+    {
+      "name": "BustBartenderState_abort_lambda_only_records_handler",
+      "ok": true,
+      "detail": "record() calls in abort lambda=['script_abort_handler']"
+    },
+    {
+      "name": "BustBartenderState_abort_lambda_evidence_detail",
+      "ok": true,
+      "detail": "detail mentions 'PopExecutionFlow'"
+    },
+    {
+      "name": "BustBartenderState_completion_lambda_present",
+      "ok": true,
+      "detail": "offset=158149"
+    },
+    {
+      "name": "BustBartenderState_script_body_lambda_present",
+      "ok": true,
+      "detail": "offset=157440"
+    },
+    {
+      "name": "BustBartenderState_script_body_runs_decoded_commands",
+      "ok": true,
+      "detail": "execute_script_body guards active_state and applies decoded commands"
+    },
+    {
+      "name": "BustBartenderState_completion_lambda_real_work",
+      "ok": true,
+      "detail": "required tokens missing=[]"
+    },
+    {
+      "name": "BustBartenderState_completion_lambda_not_same_as_abort",
+      "ok": true,
+      "detail": "completion and abort bodies differ"
+    },
+    {
+      "name": "run_script_has_on_failed_arg",
+      "ok": true,
+      "detail": "SessionContext::run_script signature carries on_failed"
+    },
+    {
+      "name": "run_script_has_on_executed_arg",
+      "ok": true,
+      "detail": "SessionContext::run_script signature carries trailing on_executed body hook"
+    },
+    {
+      "name": "run_script_fail_only_when_callback_supplied",
+      "ok": true,
+      "detail": "empty on_failed leaves runner fallback to on_aborted/on_complete"
+    },
+    {
+      "name": "run_script_body_before_script_completed",
+      "ok": true,
+      "detail": "body() offset=765 script_completed offset=912"
+    },
+    {
+      "name": "run_script_abort_lambda_skips_body",
+      "ok": true,
+      "detail": "abort lambda forbidden hits=[]"
+    },
+    {
+      "name": "apply_has_hide_coin_ui_emit_helper",
+      "ok": true,
+      "detail": "apply_battle_result_script_commands splits HideCoinUI around HideOverkillBonus"
+    },
+    {
+      "name": "apply_hide_coin_ui_split_around_hide_overkill",
+      "ok": true,
+      "detail": "HideCoinUI(before) -> HideOverkillBonus -> HideCoinUI(after) -> ShowLevelUp"
+    },
+    {
+      "name": "plan_declares_hide_coin_ui_after_overkill_count",
+      "ok": true,
+      "detail": "BattleCoinFlowPlan.hide_coin_ui_after_overkill_count"
+    },
+    {
+      "name": "plan_event010_hide_coin_ui_after_overkill_is_1",
+      "ok": true,
+      "detail": "CS_EVENT_010_00 offset=86843 assign offset=87256"
+    },
+    {
+      "name": "plan_hide_coin_ui_after_overkill_default_zero",
+      "ok": true,
+      "detail": "default 0 (Win/Draw/search key scripts keep all HideCoinUI before)"
+    },
+    {
+      "name": "decoded_commands_use_real_services",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "hide_coin_ui_uses_out_coin_ui_not_hide_widget",
+      "ok": true,
+      "detail": "HideCoinUI -> presentation->out_coin_ui(WB_MainGame)"
+    },
+    {
+      "name": "bust_player_event020_call_found",
+      "ok": true,
+      "detail": "1 ctx.run_script call(s) with CS_EVENT_020_00 at lines [2178]"
+    },
+    {
+      "name": "bust_player_event020_callbacks",
+      "ok": true,
+      "detail": "complete=on_script_finished aborted=on_script_finished failed=[]() {} (Kismet @305/@61 -> T23, @41 no-op)"
+    },
+    {
+      "name": "bust_player_event020_completion_real_work",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "bust_player_lose_call_found",
+      "ok": true,
+      "detail": "1 ctx.run_script call(s) with CS_Battle_Lose at lines [2197]"
+    },
+    {
+      "name": "bust_player_lose_callbacks",
+      "ok": true,
+      "detail": "complete=on_lose_end aborted=[]() {} failed=on_lose_end (Kismet @403/@349 -> EndAbility@368, @383 no-op)"
+    },
+    {
+      "name": "bust_player_lose_end_ability_handler",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "gameover_call_found",
+      "ok": true,
+      "detail": "1 ctx.run_script call(s) with CS_Battle_GameOver at lines [2795]"
+    },
+    {
+      "name": "gameover_callbacks_shared_completion",
+      "ok": true,
+      "detail": "complete=on_done aborted=on_done (Kismet all callbacks -> @508)"
+    },
+    {
+      "name": "gameover_completion_real_work",
+      "ok": true,
+      "detail": "on_done invokes run_completion(@508)"
+    },
+    {
+      "name": "map_entry_plan_script_call_found",
+      "ok": true,
+      "detail": "calls=1 at lines [1227]"
+    },
+    {
+      "name": "map_entry_completion_real_work",
+      "ok": true,
+      "detail": "OnCompleted CS_EVENT_000_00 bStartNewGame=false"
+    },
+    {
+      "name": "all_result_script_callbacks_classified",
+      "ok": true,
+      "detail": "unclassified=[]"
+    },
+    {
+      "name": "decoded_CS_Battle_Draw_commands_match_plan",
+      "ok": true,
+      "detail": "rows=[{'prefix': 'BP_ChobiCommand_AddCoinBattleWin_C_', 'expected_count': 1, 'expected_indices': [26], 'actual_indices': [26]}, {'prefix': 'BP_ChobiCommand_HideCoinUI_C_', 'expected_count': 1, 'expected_indices': [30], 'actual_indices': [30]}, {'prefix': 'BCS_ChobiCommand_RestartMainGame_', 'expected_count': 1, 'expected_indices': [45], 'actual_indices': [45]}]"
+    },
+    {
+      "name": "decoded_CS_Battle_Win_commands_match_plan",
+      "ok": true,
+      "detail": "rows=[{'prefix': 'BP_ChobiCommand_AddCoinBattleWin_C_', 'expected_count': 1, 'expected_indices': [26], 'actual_indices': [26]}, {'prefix': 'BP_ChobiCommand_HideCoinUI_C_', 'expected_count': 1, 'expected_indices': [53], 'actual_indices': [53]}, {'prefix': 'BCS_ChobiCommand_HideOverkillBonus_', 'expected_count': 1, 'expected_indices': [54], 'actual_indices': [54]}, {'prefix': 'BCS_ChobiCommand_ShowLevelUp_', 'expected_count': 1, 'expected_indices': [60], 'actual_indices': [60]}, {'prefix': 'BCS_ChobiCommand_StartSearchMode_', 'expected_count': 3, 'expected_indices': [66, 79, 92], 'actual_indices': [66, 79, 92]}]"
+    },
+    {
+      "name": "decoded_CS_EVENT_010_00_commands_match_plan",
+      "ok": true,
+      "detail": "rows=[{'prefix': 'BP_ChobiCommand_AddCoinBattleWin_C_', 'expected_count': 1, 'expected_indices': [8], 'actual_indices': [8]}, {'prefix': 'BP_ChobiCommand_HideCoinUI_C_', 'expected_count': 2, 'expected_indices': [20, 41], 'actual_indices': [20, 41]}, {'prefix': 'BCS_ChobiCommand_HideOverkillBonus_', 'expected_count': 1, 'expected_indices': [21], 'actual_indices': [21]}, {'prefix': 'BCS_ChobiCommand_ShowLevelUp_', 'expected_count': 1, 'expected_indices': [44], 'actual_indices': [44]}, {'prefix': 'BCS_ChobiCommand_StartSearchMode_', 'expected_count': 1, 'expected_indices': [46], 'actual_indices': [46]}]"
+    },
+    {
+      "name": "decoded_CS_EVENT_010_00_hide_overkill_between_coin_ui",
+      "ok": true,
+      "detail": "HideCoinUI=[20, 41] HideOverkillBonus=[21]"
+    },
+    {
+      "name": "decoded_CS_Battle_Win_hide_coin_ui_before_hide_overkill",
+      "ok": true,
+      "detail": "HideCoinUI=[53] HideOverkillBonus=[54]"
+    }
+  ],
+  "passed": 57,
+  "total": 57,
+  "callable_run_script_sites": [
+    {
+      "line": 1227,
+      "class": "MapEntryState",
+      "n_args": 3,
+      "script": "plan.script",
+      "complete": "[self]() { self->progress->set_b_start_new_game(false); self->record(\"clear_start_new_game\", kMapEntryStateName, self->current_tick, \"OnCompleted CS_EVENT_000_00 bStartNewGame=false\"); }",
+      "aborted": "",
+      "failed": "",
+      "executed": "",
+      "classification": "complete=clear bStartNewGame (real progress mutation)"
+    },
+    {
+      "line": 2178,
+      "class": "BustPlayerState",
+      "n_args": 6,
+      "script": "\"CS_EVENT_020_00\"",
+      "complete": "on_script_finished",
+      "aborted": "on_script_finished",
+      "failed": "[]() {}",
+      "executed": "",
+      "classification": "abort/complete=GameOver T23; failed=Kismet no-op @41"
+    },
+    {
+      "line": 2197,
+      "class": "BustPlayerState",
+      "n_args": 6,
+      "script": "\"CS_Battle_Lose\"",
+      "complete": "on_lose_end",
+      "aborted": "[]() {}",
+      "failed": "on_lose_end",
+      "executed": "",
+      "classification": "abort=Kismet no-op @383; complete/failed=EndAbility @368"
+    },
+    {
+      "line": 2643,
+      "class": "BustBartenderState",
+      "n_args": 7,
+      "script": "script_id",
+      "complete": "on_script_completed",
+      "aborted": "on_script_aborted",
+      "failed": "{}",
+      "executed": "execute_script_body",
+      "classification": "abort=Kismet-noop-stub(store Instance + PopExecutionFlow); body=decoded commands(before script_completed); complete=coin UI+Turn.End+T26"
+    },
+    {
+      "line": 2742,
+      "class": "BustBothState",
+      "n_args": 7,
+      "script": "\"CS_Battle_Draw\"",
+      "complete": "on_script_completed",
+      "aborted": "on_script_aborted",
+      "failed": "{}",
+      "executed": "execute_script_body",
+      "classification": "abort=Kismet-noop-stub(store Instance + K2_EndAbility @10); body=decoded commands+restart(before script_completed); complete=T27 transition"
+    },
+    {
+      "line": 2795,
+      "class": "GameOverState",
+      "n_args": 5,
+      "script": "\"CS_Battle_GameOver\"",
+      "complete": "on_done",
+      "aborted": "on_done",
+      "failed": "",
+      "executed": "",
+      "classification": "abort/complete=shared @508 completion block"
+    }
+  ],
+  "decoded_scripts": [
+    {
+      "script": "CS_Battle_Draw",
+      "rows": [
+        {
+          "prefix": "BP_ChobiCommand_AddCoinBattleWin_C_",
+          "expected_count": 1,
+          "expected_indices": [
+            26
+          ],
+          "actual_indices": [
+            26
+          ]
+        },
+        {
+          "prefix": "BP_ChobiCommand_HideCoinUI_C_",
+          "expected_count": 1,
+          "expected_indices": [
+            30
+          ],
+          "actual_indices": [
+            30
+          ]
+        },
+        {
+          "prefix": "BCS_ChobiCommand_RestartMainGame_",
+          "expected_count": 1,
+          "expected_indices": [
+            45
+          ],
+          "actual_indices": [
+            45
+          ]
+        }
+      ],
+      "export_count": 48
+    },
+    {
+      "script": "CS_Battle_Win",
+      "rows": [
+        {
+          "prefix": "BP_ChobiCommand_AddCoinBattleWin_C_",
+          "expected_count": 1,
+          "expected_indices": [
+            26
+          ],
+          "actual_indices": [
+            26
+          ]
+        },
+        {
+          "prefix": "BP_ChobiCommand_HideCoinUI_C_",
+          "expected_count": 1,
+          "expected_indices": [
+            53
+          ],
+          "actual_indices": [
+            53
+          ]
+        },
+        {
+          "prefix": "BCS_ChobiCommand_HideOverkillBonus_",
+          "expected_count": 1,
+          "expected_indices": [
+            54
+          ],
+          "actual_indices": [
+            54
+          ]
+        },
+        {
+          "prefix": "BCS_ChobiCommand_ShowLevelUp_",
+          "expected_count": 1,
+          "expected_indices": [
+            60
+          ],
+          "actual_indices": [
+            60
+          ]
+        },
+        {
+          "prefix": "BCS_ChobiCommand_StartSearchMode_",
+          "expected_count": 3,
+          "expected_indices": [
+            66,
+            79,
+            92
+          ],
+          "actual_indices": [
+            66,
+            79,
+            92
+          ]
+        }
+      ],
+      "export_count": 103
+    },
+    {
+      "script": "CS_EVENT_010_00",
+      "rows": [
+        {
+          "prefix": "BP_ChobiCommand_AddCoinBattleWin_C_",
+          "expected_count": 1,
+          "expected_indices": [
+            8
+          ],
+          "actual_indices": [
+            8
+          ]
+        },
+        {
+          "prefix": "BP_ChobiCommand_HideCoinUI_C_",
+          "expected_count": 2,
+          "expected_indices": [
+            20,
+            41
+          ],
+          "actual_indices": [
+            20,
+            41
+          ]
+        },
+        {
+          "prefix": "BCS_ChobiCommand_HideOverkillBonus_",
+          "expected_count": 1,
+          "expected_indices": [
+            21
+          ],
+          "actual_indices": [
+            21
+          ]
+        },
+        {
+          "prefix": "BCS_ChobiCommand_ShowLevelUp_",
+          "expected_count": 1,
+          "expected_indices": [
+            44
+          ],
+          "actual_indices": [
+            44
+          ]
+        },
+        {
+          "prefix": "BCS_ChobiCommand_StartSearchMode_",
+          "expected_count": 1,
+          "expected_indices": [
+            46
+          ],
+          "actual_indices": [
+            46
+          ]
+        }
+      ],
+      "export_count": 57
+    }
+  ]
+}

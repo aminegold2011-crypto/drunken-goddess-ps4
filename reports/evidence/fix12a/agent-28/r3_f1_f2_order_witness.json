@@ -1,0 +1,341 @@
+{
+ "r15": {
+  "path": "analysis/gameplay/r15_full_round_trace.txt",
+  "bytes": 37580,
+  "sha256": "4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2",
+  "entries": 598,
+  "ticks": 153,
+  "hash": "84d8b725fc947348",
+  "rows_356_377": [
+   "355|20|transition|Cheer|to=BustBartender T21 (K2Node_Select Busted)",
+   "356|20|enter|BustBartender",
+   "357|20|achievement_stat|BustBartender|FAM_WIN",
+   "358|20|tag|BustBartender|Bacchus.MainGame.Camera.Mode.Near",
+   "359|20|camera_mode|BustBartender|Near",
+   "360|20|mark_fam_won|BustBartender|MarkFamWon=true fam_won=true (bHasWonAgainstFam @0x1b8)",
+   "361|20|script_select|BustBartender|MarkFamWon=true -> CS_EVENT_010_00 (SwitchValue @4546)",
+   "362|20|script|BustBartender|CS_EVENT_010_00 async",
+   "363|20|script_command|BustBartender|ShowOverkillBonus",
+   "364|20|script_command|BustBartender|AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin",
+   "365|20|victory_coin|BustBartender|base=800 coins=1600 resolved=true unresolved=",
+   "366|20|add_coin|BustBartender|amount=1600 coin=0->1600",
+   "367|20|script_command|BustBartender|HideCoinUI",
+   "368|20|script_command|BustBartender|HideOverkillBonus",
+   "369|20|script_command|BustBartender|HideCoinUI",
+   "370|20|script_command|BustBartender|ShowLevelUp",
+   "371|20|script_command|BustBartender|StartSearchMode win=true",
+   "372|20|search_mode_start|BustBartender|SearchModeService::start(true, false) <- CS_EVENT_010_00 StartSearchMode",
+   "373|20|script_completed|BustBartender|CS_EVENT_010_00",
+   "374|20|wait_delay|BustBartender|Delay=3.000000 SkipOffset=1367",
+   "375|20|coin_ui|BustBartender|WB_MainGame Out Coin UI -> OnPressedAccept",
+   "376|20|send_event|BustBartender|Turn.End"
+  ]
+ },
+ "p20": {
+  "path": "analysis/parity/p20_full_playthrough.trace.jsonl",
+  "bytes": 106429,
+  "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+  "records": 770,
+  "body_records": 768,
+  "final_tick": 2795,
+  "bar_round_t26_records": [
+   {
+    "line": 490,
+    "tick": 2590,
+    "type": "event",
+    "name": "mark_fam_won",
+    "detail": "MarkFamWon=true fam_won=true (bHasWonAgainstFam @0x1b8)",
+    "data": {
+     "seq": 360,
+     "state": "BustBartender"
+    }
+   },
+   {
+    "line": 491,
+    "tick": 2590,
+    "type": "event",
+    "name": "script_select",
+    "detail": "MarkFamWon=true -> CS_EVENT_010_00 (SwitchValue @4546)",
+    "data": {
+     "seq": 361,
+     "state": "BustBartender"
+    }
+   },
+   {
+    "line": 492,
+    "tick": 2590,
+    "type": "event",
+    "name": "script",
+    "detail": "CS_EVENT_010_00 async",
+    "data": {
+     "seq": 362,
+     "state": "BustBartender"
+    }
+   },
+   {
+    "line": 495,
+    "tick": 2590,
+    "type": "event",
+    "name": "script_command",
+    "detail": "ShowOverkillBonus",
+    "data": {
+     "seq": 363,
+     "state": "BustBartender"
+    }
+   },
+   {
+    "line": 496,
+    "tick": 2590,
+    "type": "event",
+    "name": "script_command",
+    "detail": "AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin",
+    "data": {
+     "seq": 364,
+     "state": "BustBartender"
+    }
+   },
+   {
+    "line": 497,
+    "tick": 2590,
+    "type": "event",
+    "name": "victory_coin",
+    "detail": "base=800 coins=1600 resolved=true unresolved=",
+    "data": {
+     "seq": 365,
+     "state": "BustBartender"
+    }
+   },
+   {
+    "line": 498,
+    "tick": 2590,
+    "type": "event",
+    "name": "add_coin",
+    "detail": "amount=1600 coin=0->1600",
+    "data": {
+     "seq": 366,
+     "state": "BustBartender"
+    }
+   },
+   {
+    "line": 500,
+    "tick": 2590,
+    "type": "event",
+    "name": "script_command",
+    "detail": "HideCoinUI",
+    "data": {
+     "seq": 367,
+     "state": "BustBartender"
+    }
+   },
+   {
+    "line": 501,
+    "tick": 2590,
+    "type": "event",
+    "name": "script_command",
+    "detail": "HideOverkillBonus",
+    "data": {
+     "seq": 368,
+     "state": "BustBartender"
+    }
+   },
+   {
+    "line": 502,
+    "tick": 2590,
+    "type": "event",
+    "name": "script_command",
+    "detail": "HideCoinUI",
+    "data": {
+     "seq": 369,
+     "state": "BustBartender"
+    }
+   },
+   {
+    "line": 503,
+    "tick": 2590,
+    "type": "event",
+    "name": "script_command",
+    "detail": "ShowLevelUp",
+    "data": {
+     "seq": 370,
+     "state": "BustBartender"
+    }
+   },
+   {
+    "line": 504,
+    "tick": 2590,
+    "type": "event",
+    "name": "script_command",
+    "detail": "StartSearchMode win=true",
+    "data": {
+     "seq": 371,
+     "state": "BustBartender"
+    }
+   },
+   {
+    "line": 505,
+    "tick": 2590,
+    "type": "event",
+    "name": "search_mode_start",
+    "detail": "SearchModeService::start(true, false) <- CS_EVENT_010_00 StartSearchMode",
+    "data": {
+     "seq": 372,
+     "state": "BustBartender"
+    }
+   },
+   {
+    "line": 506,
+    "tick": 2590,
+    "type": "event",
+    "name": "script_completed",
+    "detail": "CS_EVENT_010_00",
+    "data": {
+     "seq": 373,
+     "state": "BustBartender"
+    }
+   },
+   {
+    "line": 507,
+    "tick": 2590,
+    "type": "event",
+    "name": "wait_delay",
+    "detail": "Delay=3.000000 SkipOffset=1367",
+    "data": {
+     "seq": 374,
+     "state": "BustBartender"
+    }
+   },
+   {
+    "line": 508,
+    "tick": 2590,
+    "type": "event",
+    "name": "coin_ui",
+    "detail": "WB_MainGame Out Coin UI -> OnPressedAccept",
+    "data": {
+     "seq": 375,
+     "state": "BustBartender"
+    }
+   },
+   {
+    "line": 509,
+    "tick": 2590,
+    "type": "event",
+    "name": "send_event",
+    "detail": "Turn.End",
+    "data": {
+     "seq": 376,
+     "state": "BustBartender"
+    }
+   },
+   {
+    "line": 510,
+    "tick": 2590,
+    "type": "event",
+    "name": "transition",
+    "detail": "to=ChoiseSkillItem T26 after CS_EVENT_010_00 completion (MarkFamWon @4349 -> RunScriptAsync @4546; port result continuation)",
+    "data": {
+     "seq": 377,
+     "state": "BustBartender"
+    }
+   },
+   {
+    "line": 512,
+    "tick": 2590,
+    "type": "event",
+    "name": "setup_skill_item_options",
+    "detail": "SelectSkillCard",
+    "data": {
+     "seq": 379,
+     "state": "ChoiseSkillItem"
+    }
+   }
+  ]
+ },
+ "reference_flow": {
+  "oracle_all_passed": true,
+  "oracle_check_count": 63,
+  "bar_round": {
+   "entries": 598,
+   "ticks": 153,
+   "trace_hash": "84d8b725fc947348",
+   "visited_states": 15
+  },
+  "trace": {
+   "body_type_counts": {
+    "audio": 1,
+    "event": 700,
+    "input": 59,
+    "save": 4,
+    "score": 5,
+    "state": 23,
+    "ui": 22,
+    "video": 2
+   },
+   "bytes": 146463,
+   "deterministic": true,
+   "final_screen": "title",
+   "record_counts": {
+    "audio": 1,
+    "event": 700,
+    "header": 1,
+    "input": 59,
+    "save": 4,
+    "score": 5,
+    "state": 23,
+    "summary": 1,
+    "ui": 22,
+    "video": 2
+   },
+   "records": 818,
+   "runs": [
+    {
+     "boot_raw_bytes": 17553,
+     "boot_records": 117,
+     "boot_summary_result": "quit",
+     "boot_trace_sha256": "ddd5c5739afbade4932033dc100ec72e8dd20df7ea3cbbaf4d06b7ff3b791143",
+     "bytes": 146463,
+     "driver_records": 701,
+     "index": 1,
+     "records": 818,
+     "save_sha256": "afdeda843b3271773d40b775477974c281255230bbaa86765139e312c2c0d73f",
+     "save_size": 3464,
+     "sha256": "e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219",
+     "tick_offset": 2556
+    },
+    {
+     "boot_raw_bytes": 17553,
+     "boot_records": 117,
+     "boot_summary_result": "quit",
+     "boot_trace_sha256": "ddd5c5739afbade4932033dc100ec72e8dd20df7ea3cbbaf4d06b7ff3b791143",
+     "bytes": 146463,
+     "driver_records": 701,
+     "index": 2,
+     "records": 818,
+     "save_sha256": "afdeda843b3271773d40b775477974c281255230bbaa86765139e312c2c0d73f",
+     "save_size": 3464,
+     "sha256": "e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219",
+     "tick_offset": 2556
+    }
+   ],
+   "scenario": "p20_agent21_full_playthrough",
+   "schema": "dg-parity-trace-v1",
+   "screens": [
+    "boot",
+    "title",
+    "menu",
+    "bar_round",
+    "gameplay",
+    "search",
+    "result",
+    "save",
+    "load",
+    "settings",
+    "pause",
+    "video"
+   ],
+   "sha256": "e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219",
+   "source": "port",
+   "summary_result": "ok",
+   "tick_rate": 60
+  }
+ }
+}

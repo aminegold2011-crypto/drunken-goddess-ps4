@@ -237,13 +237,13 @@ class ReferenceFlowIntegrationTests(unittest.TestCase):
         self.assertEqual(
             metrics["bar_round"],
             {
-                "entries": 597,
+                "entries": 598,
                 "ticks": 153,
                 "visited_states": 15,
-                "trace_hash": "a6ce4727d645f155",
+                "trace_hash": "84d8b725fc947348",
             },
         )
-        self.assertEqual(metrics["driver_stage_events"]["bar_round_steps"], 597)
+        self.assertEqual(metrics["driver_stage_events"]["bar_round_steps"], 598)
         self.assertEqual(
             metrics["search"],
             {
@@ -319,9 +319,9 @@ class ReferenceFlowIntegrationTests(unittest.TestCase):
             self.assertEqual(record["sha256"], sha)
             self.assertEqual(record["size"], size)
         # Local ticks +8 vs the previous 618/620 pins: the fix12 F1/F2 union
-        # adds 8 bar_round step rows over the a57+a13+a60+a18 tree (589 -> 597
-        # entries, 153 ticks; fix12c LP residual keeps the same row count and
-        # refreshes the trace hash to a6ce4727d645f155).
+        # adds bar_round step rows over the a57+a13+a60+a18 tree (589 -> 598
+        # entries, 153 ticks; the fix12a integration adds the a34 script-command
+        # ordering row and refreshes the trace hash to 84d8b725fc947348).
         self.assertEqual(saves[0]["tick"], metrics["tick_offset"] + 626)
         self.assertEqual(loads[0]["tick"], metrics["tick_offset"] + 628)
         self.one_event("save.slot_created", slot=2, coins=550, owned_key_items="KEY_SILVER")
