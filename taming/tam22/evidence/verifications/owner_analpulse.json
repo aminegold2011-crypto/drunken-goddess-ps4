@@ -1,0 +1,43 @@
+{
+ "name": "owner_analpulse",
+ "targets": [
+  {
+   "path": "WRMY/Lobby/AnalPulse.cs",
+   "override_file": "C:\\dgps4-a57\\repo\\taming\\tam22\\overrides\\Assets\\Scripts\\Assembly-CSharp\\WRMY\\Lobby\\AnalPulse.cs",
+   "override_sha256": "9c6f5d4039c975193ede8f9e0d251b49158f7c4e6535c4da16d9f80322adb74f",
+   "baseline_file_sha256": "291dd3533258f03838624744d837f0a6378c016c44370c88edb8b21782c24bc8",
+   "baseline_file_markers": 126,
+   "override_file_markers": 0,
+   "override_hard_markers": 0,
+   "bytes": 9245,
+   "before_errors": 45,
+   "after_errors": 0,
+   "before_markers": 126,
+   "after_markers": 0,
+   "clean": true,
+   "errors_delta": -45,
+   "markers_delta": -126
+  }
+ ],
+ "totals": {
+  "baseline": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 275
+  },
+  "after": {
+   "errors": 12804,
+   "files_with_errors": 110,
+   "files_zero_error": 278,
+   "files_zero_error_zero_markers": 276
+  },
+  "baseline_markers_total": 23496,
+  "after_markers_total": 23370,
+  "hard_markers_total_after": 0,
+  "regressions": [],
+  "non_target_improvements": [],
+  "all_targets_clean": true
+ },
+ "hard_markers_by_file_count": 0
+}
