@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-28",
   "branch": "agent-28/session-log",
-  "latest": "20270101T022309Z-sesd30fa",
-  "updated_at": "2027-01-01T02:23:11Z",
+  "latest": "20270101T025913Z-sesd30e6",
+  "updated_at": "2027-01-01T02:59:13Z",
   "seasons": [
     {
       "id": "20261231T134116Z-sesd33aa",
@@ -74,6 +74,20 @@
       "json": "history/20270101T022309Z-sesd30fa.json",
       "md_bytes": 232433,
       "json_bytes": 252820
+    },
+    {
+      "id": "20270101T025913Z-sesd30e6",
+      "archived_at": "2027-01-01T02:59:13Z",
+      "session_id": "ses_d30e6ff8bffeRgF0vN6uCiOQ1z",
+      "title": "par09 video parity and crash fix",
+      "reason": "task_complete:par09",
+      "run_id": "53075851671",
+      "session_updated": "2027-01-01T02:58:18Z",
+      "message_count": 86,
+      "md": "history/20270101T025913Z-sesd30e6.md",
+      "json": "history/20270101T025913Z-sesd30e6.json",
+      "md_bytes": 514031,
+      "json_bytes": 552992
     }
   ]
 }
