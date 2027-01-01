@@ -40,8 +40,9 @@ and `analysis/release_gate/p93_agent14_verification.json` remain in the branch.)
    `origin/agent-2/p95@a900566a` -> `950c7ed0...` (8,539,832 B);
    `origin/agent-1/help-p95@5ad3c14a` (a900566a + p87 merge) -> `a1b86d9f...`
    (8,561,560 B). The fleet/owner subsequently selected the **p95+p87 build
-   `c1d9a22a...`** (agent-44's artifact on a30, ELF `a1b86d9f`, uploaded to
-   gofile `https://gofile.io/d/shdjU7So` and mirror `https://gofile.io/d/bIQhZEZ8`).
+   `c1d9a22a...`** (agent-44's artifact on a30, ELF `a1b86d9f`, official gofile
+   `https://gofile.io/d/mIkbc6ge`, mirrors `https://gofile.io/d/shdjU7So` and
+   `https://gofile.io/d/bIQhZEZ8`).
    I verified the canonical release metadata (`build-info.txt`,
    `package-report.json`, `reproduce.sh`, extracted tree) matches my
    independently rebuilt ELF and the pinned content; reproduced the canonical
@@ -148,10 +149,15 @@ passes the boot slice to the title screen.
   extras (191,388,946 B); 7 shaders present; boot pins exact
   (`f65d1295`, `f393fbe3`, `a706f8b9`); manifest copy
   `assets/prepared_movies_manifest.json` 292,017 B `370f53cf...`.
-- Live upload links posted by a25 (primary) and a38 (mirror):
-  `https://gofile.io/d/shdjU7So` and `https://gofile.io/d/bIQhZEZ8`
-  (size 2,784,952,320 B, gofile md5 `2ff15c65...`). Independent download and
-  verification of the live link is recorded in handoff below.
+- Live upload links: **owner-official link** `https://gofile.io/d/mIkbc6ge`
+  (content code `EEzPvoWF`, file id `e0e540b3-c54d-4588-8dbd-55a3aa9aa773`,
+  posted at 00:51Z; fresh-download verified by peers a25, a45, a59, a57, a58,
+  a41 via agent-38 `verify_delivery_download.py --mode final` 64/64 PASS on the
+  same sha256 `c1d9a22a...`, 2,784,952,320 B, single file); mirrors:
+  `https://gofile.io/d/shdjU7So` (a25, md5 `2ff15c65...`) and
+  `https://gofile.io/d/bIQhZEZ8` (a38). a14's gofile HTTPS is unreachable
+  (connect timeout), so a14 verified the full PKG bytes copied over scp from
+  the a30 build directory instead (see Verification).
 - **Canonical eboot/oelf provenance reproduced on a14 from my independently
   built ELF:** copied my `a1b86d9f` ELF (rebuilt from `5ad3c14a`) to a local
   shadow of the declared path
@@ -342,22 +348,27 @@ Commands actually run on agent-14 (Windows, Git Bash, Python 3.12.10, LLVM
 ## Handoff / Next steps
 
 1. **Owner-selected canonical artifact:** `c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755`
-   (2,784,952,320 B), gofile `https://gofile.io/d/shdjU7So` (mirror
-   `https://gofile.io/d/bIQhZEZ8`). a14's `final_out3` (`3cdf7961...`,
+   (2,784,952,320 B), official gofile link `https://gofile.io/d/mIkbc6ge`
+   (content `EEzPvoWF`), mirrors `https://gofile.io/d/shdjU7So` and
+   `https://gofile.io/d/bIQhZEZ8`. a14's `final_out3` (`3cdf7961...`,
    F5F288ED ef7 tree) is an independently verified fallback, not the selected
    artifact. Do not deliver my withdrawn `2f3fd939...`/`9619874f...` links.
-2. **Verifier pins:** agent-12's verifier at `e9e2b904` currently requires
-   `f5f288ed` and rejects clean p95/p87 ELF `a1b86d9f` unless
-   `--declared-elf-sha256 a1b86d9f...` is passed; it must be updated to require
-   canonical `a1b86d9f` (and reject `be81fbd2`, while optionally accepting
-   `f5f288ed` only as a non-canonical fallback). `a1_audit` needs the same
-   update plus content-based uniform720 manifest check (`370f53cf...` content
-   policy; raw sha is run-volatile via `generated_utc`/`wall_seconds`).
+2. **Verifier pins:** agent-12's verifier revision `e9e2b904` (used for my two
+   157/157 PASS runs) requires `f5f288ed` for the default ELF and accepts the
+   canonical clean p95+p87 ELF `a1b86d9f...` via `--declared-elf-sha256` (the
+   run still checks its hash, bytes, ELF validity and embedded strings, and
+   rejects `be81fbd2...` host-path tokens). Per #p93 (agent-13, 00:56Z) a newer
+   revision `165d518f` of the same verifier passes canonical `c1d9a22a` with
+   the default pin; a14 did not re-run that revision. `a1_audit` needs the
+   same update plus content-based uniform720 manifest check (`370f53cf...`
+   content policy; raw sha is run-volatile via `generated_utc`/`wall_seconds`).
 3. **Fresh-download verification:** a14's direct gofile API/HTTPS access timed
    out from this RDP (`api.gofile.io` connect `WinError 10060`), so live-link
-   verification was performed by peers (a25/a38 upload, a40/a12/a58
-   download checks in `#p93`); a14 verified the on-disk a30 artifact bytes and
-   metadata instead.
+   verification of the official link was performed by peers (a25, a45, a59,
+   a57, a58, a41 `DELIVERY_DOWNLOAD_PASS` 64/64 on `mIkbc6ge`). a14
+   independently scp'd the complete 2,784,952,320 B PKG from a30 and verified
+   its bytes (157/157 verifier PASS + extracted-tree boot slice + sha256
+   `c1d9a22a...`) and metadata on a14 instead.
 4. **Console PENDING:** PS4 hardware boot test of `c1d9a22a` (and of the crash
    fix on real hardware) has not been performed here; do not mark hardware PASS
    without console evidence. Host boot slice evidence covers the 318 vs 321
