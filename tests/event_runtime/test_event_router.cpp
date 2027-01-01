@@ -1012,3 +1012,109 @@ TEST_CASE("event_router.runtime_presentation_bp_commands") {
   CHECK_EQ(state.search.coins, search_coins_before);
   CHECK_EQ(state.profile.coins, profile_coins_before);
 }
+
+// fix12 helper agent-49 (R2-3 residual flagged by agent-20): ShowEnding and
+// HideEnding carry independent FadeSeconds properties (BCS_ChobiCommand_
+// ShowEnding / HideEnding). HideEnding must not overwrite the ShowEnding fade.
+TEST_CASE("event_router.ending_show_and_hide_fades_are_separate") {
+  const gsearch::Catalog& catalog = gsearch::default_catalog();
+  er::RuntimeState state = er::make_runtime_state(&catalog);
+  er::EventRouter router;
+  router.bind_runtime_services(state, &catalog);
+
+  CHECK(router.dispatch(make_event(
+            "show_ending",
+            "",
+            props({{"fade_seconds", Json(0.8)},
+                   {"heading_key", Json("END_HEADING_BAD")},
+                   {"name_key", Json("END_000")}}))) ==
+        er::RouteCategory::Ui);
+  CHECK(state.presentation.ending_visible);
+  CHECK(std::abs(state.presentation.ending_fade_seconds - 0.8) < 1e-9);
+  CHECK(std::abs(state.presentation.ending_hide_fade_seconds) < 1e-9);
+
+  CHECK(router.dispatch(make_event(
+            "hide_ending",
+            "",
+            props({{"fade_seconds", Json(0.2)},
+                   {"keep_back_seconds", Json(0.4)}}))) ==
+        er::RouteCategory::Ui);
+  CHECK(!state.presentation.ending_visible);
+  // The show fade is preserved; the hide fade is reported separately.
+  CHECK(std::abs(state.presentation.ending_fade_seconds - 0.8) < 1e-9);
+  CHECK(std::abs(state.presentation.ending_hide_fade_seconds - 0.2) < 1e-9);
+  CHECK(std::abs(state.presentation.ending_keep_back_seconds - 0.4) < 1e-9);
+  CHECK_EQ(state.presentation.ending_shows, 1);
+  CHECK_EQ(state.presentation.ending_hides, 1);
+}
+
+// fix12 helper agent-49 (R2-3 residual flagged by agent-20):
+// RuntimeSaveService::new_endings_recorded() counts only deduplicated newly
+// recorded ending ids; repeated achieve_ending events and ids already in the
+// loaded profile are dispatched (count_kind) but do not increment the save
+// record counter.
+TEST_CASE("event_router.endings_recorded_counts_deduplicated_new_entries") {
+  const gsearch::Catalog& catalog = gsearch::default_catalog();
+  er::RuntimeState state = er::make_runtime_state(&catalog);
+  // Loaded save already contains ending 2.
+  state.profile.achieved_ending_ids = {"2"};
+  er::EventRouter router;
+  router.bind_runtime_services(state, &catalog);
+  CHECK(router.runtime_save() != nullptr);
+  if (router.runtime_save() == nullptr) {
+    return;
+  }
+  auto send_ending = [&](int ending_id) {
+    CHECK(router.dispatch(make_event(
+              "achieve_ending", "",
+              props({{"ending_id", Json(ending_id)}}))) ==
+          er::RouteCategory::Save);
+  };
+
+  CHECK_EQ(router.runtime_save()->new_endings_recorded(), 0);
+  send_ending(1);
+  CHECK_EQ(router.runtime_save()->new_endings_recorded(), 1);
+  CHECK(std::find(state.profile.achieved_ending_ids.begin(),
+                  state.profile.achieved_ending_ids.end(),
+                  std::string("1")) != state.profile.achieved_ending_ids.end());
+  CHECK_EQ(state.search.endings_achieved.size(), std::size_t(1));
+  CHECK_EQ(router.runtime_save()->count_kind("achieve_ending"), 1);
+
+  // Duplicate id: event still dispatched/recorded in the event list, but not
+  // a new save entry and not double counted in the state vectors.
+  send_ending(1);
+  CHECK_EQ(router.runtime_save()->new_endings_recorded(), 1);
+  CHECK_EQ(router.runtime_save()->count_kind("achieve_ending"), 2);
+  CHECK_EQ(state.profile.achieved_ending_ids.size(), std::size_t(2));
+  CHECK_EQ(state.profile.ending_ids_reached_this_run.size(), std::size_t(1));
+  CHECK_EQ(state.search.endings_achieved.size(), std::size_t(1));
+
+  // Id already present in the loaded save is not newly recorded.
+  send_ending(2);
+  CHECK_EQ(router.runtime_save()->new_endings_recorded(), 1);
+  CHECK_EQ(router.runtime_save()->count_kind("achieve_ending"), 3);
+  CHECK_EQ(state.profile.achieved_ending_ids.size(), std::size_t(2));
+  CHECK_EQ(state.search.endings_achieved.size(), std::size_t(2));
+
+  // New id 3 increments the deduplicated record counter.
+  send_ending(3);
+  CHECK_EQ(router.runtime_save()->new_endings_recorded(), 2);
+  CHECK_EQ(router.runtime_save()->count_kind("achieve_ending"), 4);
+  CHECK_EQ(state.profile.achieved_ending_ids.size(), std::size_t(3));
+  CHECK_EQ(state.search.endings_achieved.size(), std::size_t(3));
+
+  // Non-positive ids are not valid endings and are ignored.
+  send_ending(0);
+  CHECK_EQ(state.profile.achieved_ending_ids.size(), std::size_t(3));
+
+  // Replacing the bound save service clears the runtime_save() accessor and
+  // rebinding recreates a router-owned RuntimeSaveService over the state.
+  er::RecordingSaveService recording;
+  router.set_save_service(&recording);
+  CHECK(router.runtime_save() == nullptr);
+  router.bind_runtime_services(state, &catalog);
+  CHECK(router.runtime_save() != nullptr);
+  if (router.runtime_save() != nullptr) {
+    CHECK_EQ(router.runtime_save()->new_endings_recorded(), 0);
+  }
+}
