@@ -123,7 +123,12 @@ bool mount_app_assets(AppAssets& out, const std::string& assets_dir,
   options.verify_pack_sha256 = true;
   options.verify_loose_sha256 = false;
   options.verify_entry_sha256 = false;
-  options.validate_loose_on_mount = true;
+  // fix09 single /app0/movies layout: the bundle manifest declares 85 loose
+  // video/movie_XX.mp4 entries, but packaged movies live only under
+  // /app0/movies (staged by package_full.py) and are read directly by
+  // VideoService. Loose files are therefore validated lazily on access, not
+  // at mount; pack SHA-256 is still verified at mount.
+  options.validate_loose_on_mount = false;
 
   dg::assets::AssetRegistry registry;
   const dg::assets::Status status =

@@ -121,7 +121,7 @@
     {
       "path": "analysis/config/config_fragment.json",
       "bytes": 2993,
-      "sha256": "b00a5094386e998c961874311018a3cb2f244a5cb4fd3c5a6eaf1d8ae7dd8dd8"
+      "sha256": "af8d1689d59af8ef4a7c9d955f0c138863e3d45219ae0236aa2e9bc1cb59ab3c"
     },
     {
       "path": "analysis/fonts/font_atlas_manifest.json",
@@ -1065,7 +1065,7 @@
         {
           "id": "PKG-02",
           "kind": "drift",
-          "item": "bundle_lock drift: x10 lock records 60,170 B / sha256 7feb5f94... (CRLF form of current 58,122 B / 326d39c7...); x11 lock sha256 b1655f48... vs current b00a5094...; budget_report.json still shows resolution=overlay for x01/x04/x05.",
+          "item": "bundle_lock drift: legacy x10 lock records 60,170 B / sha256 7feb5f94... vs current committed uniform720 fragment 58,168 B / b6801f6b... (canonical 370f53cf... manifest); x11 lock sha256 b1655f48... vs current config fragment 2,993 B / af8d1689...; budget_report.json still shows resolution=overlay for x01/x04/x05. fix09 packages one /app0/movies layout plus movies/prepared_movies_manifest.json; legacy v1 bundle metadata is not regenerated on this host (no full payloads).",
           "evidence": "analysis/bundle/bundle_lock.json"
         },
         {

@@ -58,7 +58,7 @@ The original build was inspected only from `C:\dgps4-cache\original\PUKEY_GODDES
 | Action video variant | raw video 376,766,973 B; projected total 2,801,656,427 B, over budget by 117,301,867 B |
 
 Reference metadata: [`analysis/bundle/manifest.json`](../analysis/bundle/manifest.json), [`analysis/bundle/budget_report.json`](../analysis/bundle/budget_report.json), [`reports/tasks/x12.md`](../reports/tasks/x12.md), [`docs/ps4/bundle_build.md`](../docs/ps4/bundle_build.md).
-The bundle lock and budget report have known drift (section 6.2); no real reference payload has been packaged in full mode.
+The bundle lock and budget report have known drift (section 6.2); the real ~2.5 GiB reference payload bundle has not been packaged in full mode. `fix09` (2027-01-01) did execute full-mode `package_full.py` with a valid bundle carrying synthetic packs plus the 85 canonical `uniform720` movie payloads (118,386,369 B) and the canonical manifest (`370f53cf…`, staged once at `movies/prepared_movies_manifest.json`, single `/app0/movies` layout, zero `assets/video` entries) — see `reports/tasks/fix09.md`.
 
 ## 2. Scope, method and status vocabulary
 
@@ -206,6 +206,7 @@ Host video runtime, A/V sync runtime, PS4 presenter/bridge/GNM flip queue and th
 - r25 A/V sync and presentation scheduler runtime integration tests pass on host.
 - s10 PS4 presenter, bridge and 3-target GNM flip queue plus RGBA8/YUV420p/NV12 conversion host-tested; report records 4 targeted binaries green and host CTest 133/133.
 - x10 prepared 85 movies: uniform720 variant 118,386,369 B fits the budget; action variant 376,766,973 B is over budget.
+- fix09 canonicalized the prepared manifest to uniform720 (`370f53cf…`, 85 transcodes, pack digest `a670e088…`), staged a single `/app0/movies` layout with `movies/prepared_movies_manifest.json` in full-mode `package_full.py` (85 movie payloads + manifest, `pkg_validate` 28/28 OK, `pkg_extract` 100/100), and added the boot-logo localized movie selection tests. Console decode/playback remains PENDING.
 
 **Remaining acceptance checks:**
 
@@ -523,7 +524,7 @@ All **66** explicit placeholders, unknowns, assumptions, unwired paths, limitati
 | `REND-03` | `renderer` | `placeholder` | window_ps4.cpp remains a boundary stub (present/pacing/pad TODOs); no on-console frame has been presented. | [`reports/tasks/s03.md`](../reports/tasks/s03.md) |
 | `REND-04` | `renderer` | `unknown` | The s06 firstlight ELF was built but never executed; s08 .sb artifacts were produced only by hosted Linux CI, which was not observed locally. | [`reports/tasks/s06.md`](../reports/tasks/s06.md) |
 | `PKG-01` | `packaging` | `unknown` | Real ~2.5 GiB reference payload full-mode packaging has never executed; only fixture, dry-run, non-reference full-mode smoke and reference-rejection were tested. | [`reports/tasks/s14.md`](../reports/tasks/s14.md) |
-| `PKG-02` | `packaging` | `drift` | bundle_lock drift: x10 lock records 60,170 B / sha256 7feb5f94... (CRLF form of current 58,122 B / 326d39c7...); x11 lock sha256 b1655f48... vs current b00a5094...; budget_report.json still shows resolution=overlay for x01/x04/x05. | [`analysis/bundle/bundle_lock.json`](../analysis/bundle/bundle_lock.json) |
+| `PKG-02` | `packaging` | `drift` | bundle_lock drift: legacy x10 lock records 60,170 B / sha256 7feb5f94... vs current committed uniform720 fragment 58,168 B / b6801f6b... (canonical 370f53cf... manifest); x11 lock sha256 b1655f48... vs current config fragment 2,993 B / af8d1689...; budget_report.json still shows resolution=overlay for x01/x04/x05. fix09 packages one /app0/movies layout plus movies/prepared_movies_manifest.json; legacy v1 bundle metadata is not regenerated on this host (no full payloads). | [`analysis/bundle/bundle_lock.json`](../analysis/bundle/bundle_lock.json) |
 | `PKG-03` | `packaging` | `limitation` | Action video variant is projected at 2,801,656,427 B, over the 2,684,354,560 B budget by 117,301,867 B; only the uniform720 variant fits. | [`analysis/bundle/budget_report.json`](../analysis/bundle/budget_report.json) |
 | `PKG-04` | `packaging` | `unknown` | Hosted build-ps4.yml jobs were never observed; s10 video smoke (DGOD00004) was not locally cross-compiled/packaged/run; s15 dg_ps4_probe PS4 ELF was not locally compiled. | [`reports/tasks/s10.md`](../reports/tasks/s10.md) |
 | `PKG-05` | `packaging` | `placeholder` | Runtime/full package scripts set DG_RENDER_PS4_GNM=OFF because PSBC .sb shaders are absent; icon0.png is a clean-room procedural goblet mark (custom --icon supported). | [`scripts/ps4/ci/build-ps4-full-package.sh`](../scripts/ps4/ci/build-ps4-full-package.sh) |
@@ -546,8 +547,8 @@ These committed metadata/derived files were hashed during the audit. The same ro
 | [`analysis/bundle/sha256_index.json`](../analysis/bundle/sha256_index.json) | 15,061 | `7a8e888e32fcfda8e15de4906a3c4cee6f203943efa65d64083d2d8cb1f64d8a` |
 | [`analysis/bundle/SHA256SUMS`](../analysis/bundle/SHA256SUMS) | 8,165 | `25e61b00f802a3c49f21b3b5e66f3f05cde853cdaff8b311952ac5df61a5271e` |
 | [`analysis/bundle/budget_report.json`](../analysis/bundle/budget_report.json) | 22,408 | `b520d69ac1b4f4e622a8611daf8829f16a5b446d0407f7e60cc3a0fb17ef5701` |
-| [`analysis/video/video_fragment_uniform720.json`](../analysis/video/video_fragment_uniform720.json) | 58,122 | `326d39c7ac0981c70796d58eaac8172d4ac6044018c3a246dbee39a222308972` |
-| [`analysis/config/config_fragment.json`](../analysis/config/config_fragment.json) | 2,993 | `b00a5094386e998c961874311018a3cb2f244a5cb4fd3c5a6eaf1d8ae7dd8dd8` |
+| [`analysis/video/video_fragment_uniform720.json`](../analysis/video/video_fragment_uniform720.json) | 58,168 | `b6801f6b473da8977bf0d850b4508d3d8fe31f9eb403a5292c948f507c223f6e` |
+| [`analysis/config/config_fragment.json`](../analysis/config/config_fragment.json) | 2,993 | `af8d1689d59af8ef4a7c9d955f0c138863e3d45219ae0236aa2e9bc1cb59ab3c` |
 | [`analysis/fonts/font_atlas_manifest.json`](../analysis/fonts/font_atlas_manifest.json) | 4,096,679 | `85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f` |
 | [`analysis/fonts/font_atlas_fragment.json`](../analysis/fonts/font_atlas_fragment.json) | 32,509 | `6790d7488b66bc095031d5c0ebeacb352ae0d770aaae9a91664694d0da7d9aa8` |
 | [`data/audio/audio_cue_manifest.json`](../data/audio/audio_cue_manifest.json) | 125,487 | `2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3` |
@@ -559,8 +560,8 @@ These committed metadata/derived files were hashed during the audit. The same ro
 
 ### 6.2 Known drift that must be reconciled before real packaging
 
-- **`x10` video fragment lock drift:** `bundle_lock.json` records 60,170 B / SHA-256 `7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32` (CRLF form), while the committed LF `analysis/video/video_fragment_uniform720.json` is 58,122 B / `326d39c7ac0981c70796d58eaac8172d4ac6044018c3a246dbee39a222308972`. Same entries, line-ending mismatch.
-- **`x11` config fragment lock drift:** `bundle_lock.json` records SHA-256 `b1655f489a84e6f487a9ac3ec8bd10e785208531e45eeff5046c1542a435d60b` (pre-`b18` form), while the current `analysis/config/config_fragment.json` is 2,993 B / `b00a5094386e998c961874311018a3cb2f244a5cb4fd3c5a6eaf1d8ae7dd8dd8`.
+- **`x10` video fragment lock drift:** legacy `bundle_lock.json` records 60,170 B / SHA-256 `7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32` (historical CRLF action fragment), while the committed canonical LF `analysis/video/video_fragment_uniform720.json` (and `video_fragment.json`) is 58,168 B / `b6801f6b473da8977bf0d850b4508d3d8fe31f9eb403a5292c948f507c223f6e`, derived from the canonical uniform720 manifest `370f53cf…`. `bundle_lock.json` is legacy v1 reference metadata; `package_full.py` full mode still pins its hashes as the x12 reference (use `--allow-nonreference-bundle` for a freshly built bundle).
+- **`x11` config fragment lock drift:** `bundle_lock.json` records SHA-256 `b1655f489a84e6f487a9ac3ec8bd10e785208531e45eeff5046c1542a435d60b` (pre-`b18` form), while the current `analysis/config/config_fragment.json` is 2,993 B / `af8d1689d59af8ef4a7c9d955f0c138863e3d45219ae0236aa2e9bc1cb59ab3c` (includes the `fix09` boot-logo language selection config).
 - **`budget_report.json` stale resolution:** it still records `resolution: overlay` for `x01`, `x04` and `x05`, whose branches are now merged into `main`.
 - **Action vs uniform720 video variant:** only `uniform720` fits the 2,684,354,560 B budget; `action` is projected at 2,801,656,427 B (over by 117,301,867 B).
 - **Audio cue manifest stale counter:** `pending_conversion` still claims 0 converted / 890 pending, stale against `x02` (890/890 converted).

@@ -348,14 +348,26 @@ TEST_CASE("bootslice.converted_media_player") {
         const char* name;
         std::uint64_t size;
         const char* sha;
+        std::uint64_t prepared_size;
+        const char* prepared_sha;
+        const char* prepared_app0;
     };
     const Expected expected[] = {
         {"EN", "T_PRERENDER_OP_EN", 83715183u,
-         "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423"},
+         "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+         20567661u,
+         "6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05",
+         "/app0/movies/movie_68.mp4"},
         {"JP", "T_PRERENDER_OP_JP", 83685215u,
-         "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57"},
+         "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+         20693764u,
+         "a72717add20866128a0219047f292f5e34e5db8504f56dc6d4716647060aa974",
+         "/app0/movies/movie_69.mp4"},
         {"SC", "T_PRERENDER_OP_SC", 53918832u,
-         "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a"},
+         "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+         20171956u,
+         "bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a",
+         "/app0/movies/movie_70.mp4"},
     };
     for (std::size_t i = 0; i < 3; ++i) {
         const auto& logo = logos[i];
@@ -374,6 +386,61 @@ TEST_CASE("bootslice.converted_media_player") {
         CHECK(logo.metadata_verified);
         CHECK(!logo.payload_present);
         CHECK(!logo.detail.empty());
+        // fix09: prepared /app0/movies payload cross-checked from the
+        // committed canonical uniform720 manifest (1280x720 High@L4.0).
+        CHECK(logo.prepared_verified);
+        CHECK_EQ(logo.prepared_width, 1280);
+        CHECK_EQ(logo.prepared_height, 720);
+        CHECK_EQ(logo.prepared_bytes, expected[i].prepared_size);
+        CHECK_EQ(logo.prepared_sha256, std::string(expected[i].prepared_sha));
+        CHECK_EQ(logo.prepared_app0_path, std::string(expected[i].prepared_app0));
+    }
+
+    // fix09 tamper checks: the canonical prepared manifest is part of the
+    // verified metadata contract. A mutated app0_path must fail verification.
+    {
+        TempDir prep_tmp;
+        const std::filesystem::path root(prep_tmp.root_string());
+        std::error_code ec;
+        std::filesystem::create_directories(root / "analysis" / "video", ec);
+        std::filesystem::create_directories(root / "data" / "config", ec);
+        REQUIRE(!ec);
+        const std::string inv_rel = "analysis/video/video_inventory.json";
+        const std::string cfg_rel = "data/config/boot_config.json";
+        const std::string prep_rel = "analysis/video/prepared_movies_manifest.json";
+        CHECK(std::filesystem::copy_file(
+            std::filesystem::path(kRepoRoot) / inv_rel, root / inv_rel,
+            std::filesystem::copy_options::overwrite_existing, ec));
+        CHECK(std::filesystem::copy_file(
+            std::filesystem::path(kRepoRoot) / cfg_rel, root / cfg_rel,
+            std::filesystem::copy_options::overwrite_existing, ec));
+        const std::string manifest_text = read_file_text(kRepoRoot + "/" + prep_rel);
+        REQUIRE(!manifest_text.empty());
+        const std::string needle = "\"/app0/movies/movie_68.mp4\"";
+        const std::size_t pos = manifest_text.find(needle);
+        REQUIRE(pos != std::string::npos);
+        std::string mutated = manifest_text;
+        mutated.replace(pos, needle.size(), "\"/app0/movies/movie_68_bad.mp4\"");
+        REQUIRE(write_file_text(prep_tmp.sub(prep_rel), mutated));
+        dg::bootslice::ConvertedBootMediaPlayer tampered(prep_tmp.root_string());
+        CHECK(!tampered.metadata_ok());
+        CHECK(contains_text(tampered.metadata_error(), "app0_path mismatch"));
+
+        // Missing prepared manifest: verification fails loudly, not silently.
+        TempDir missing_tmp;
+        const std::filesystem::path missing_root(missing_tmp.root_string());
+        std::filesystem::create_directories(missing_root / "analysis" / "video", ec);
+        std::filesystem::create_directories(missing_root / "data" / "config", ec);
+        REQUIRE(std::filesystem::copy_file(
+            std::filesystem::path(kRepoRoot) / inv_rel, missing_root / inv_rel,
+            std::filesystem::copy_options::overwrite_existing, ec));
+        REQUIRE(std::filesystem::copy_file(
+            std::filesystem::path(kRepoRoot) / cfg_rel, missing_root / cfg_rel,
+            std::filesystem::copy_options::overwrite_existing, ec));
+        dg::bootslice::ConvertedBootMediaPlayer missing(missing_tmp.root_string());
+        CHECK(!missing.metadata_ok());
+        CHECK(contains_text(missing.metadata_error(),
+                            "load analysis/video/prepared_movies_manifest.json"));
     }
 
     CHECK(player.status() == boot::BootMediaStatus::Stopped);

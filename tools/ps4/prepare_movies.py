@@ -26,21 +26,37 @@ Pipeline (docs/ps4/video_playback.md section 5.1 + analysis/video/extracted_mani
 Every output is verified with ffprobe, a pure-Python ISO-BMFF box scan
 (faststart: moov before mdat; ctts absent on transcodes) and a full strict
 decode (``ffmpeg -v error -xerror -i out -f null -``).  Outputs live in a
-cache directory (default ``C:\\dgps4-cache\\analysis\\video_prepared\\movies\\movie_XX.mp4``);
-never commit movie payloads.  The compact manifest is committed at
-``analysis/video/prepared_movies_manifest.json``.
+cache directory (default
+``C:\\dgps4-cache\\analysis\\video_prepared_720\\movies\\movie_XX.mp4``) and
+the default manifest is
+``C:\\dgps4-cache\\analysis\\video_prepared_720\\prepared_movies_manifest.json``;
+never commit movie payloads.  The committed canonical manifest is
+``analysis/video/prepared_movies_manifest.json`` (pass it explicitly with
+``--output-manifest`` to rewrite it).
 
-Alternative policy ``--policy uniform720`` transcodes all 85 movies with the
+The default policy is ``uniform720``: all 85 movies are transcoded with the
 same section 5.1 recipe (pillarboxing index 0, ``-an`` for index 51), matching
-c09's uniform 720p derived-pack measurement.
+the canonical PS4 package manifest (370f53cf...).  The legacy ``--policy
+action`` policy follows e04 ``ps4.action`` (18 copy / 1 remux / 66 transcode).
 
 Usage
 -----
     python tools/ps4/prepare_movies.py
     python tools/ps4/prepare_movies.py --verify-only
-    python tools/ps4/prepare_movies.py --policy uniform720 \\
-        --out-dir C:/dgps4-cache/analysis/video_prepared_720 \\
-        --output-manifest C:/Users/.../prepared_movies_720_manifest.json
+    python tools/ps4/prepare_movies.py --policy action \\
+        --out-dir C:/dgps4-cache/analysis/video_prepared \\
+        --output-manifest C:/Users/.../prepared_movies_action_manifest.json
+
+Canonical manifest reproduction (fix09): the committed
+``analysis/video/prepared_movies_manifest.json`` (sha256 370f53cf...) records
+both measured ``summary.wall_seconds`` and ``generated_utc``.  Pass
+``--wall-seconds 14.341 --generated-utc 2026-12-31T23:57:58Z`` together with
+the pinned ffmpeg/ffprobe 9.1 builds (see the manifest's ``tools`` block),
+``--x264-threads 1``, Python 3.12.10, and out-dir
+``C:/dgps4-cache/analysis/video_prepared_720`` to make the manifest bytes
+reproducible.  Transcoded payload bytes are still host libx264-build
+dependent (a host with a different x264 SIMD build can differ on some
+outputs); see reports/tasks/fix09.md.
 
 Only the Python standard library plus host ``ffmpeg``/``ffprobe`` are needed.
 """
@@ -52,6 +68,7 @@ import concurrent.futures
 import datetime as _dt
 import hashlib
 import json
+import math
 import os
 import platform
 import shutil
@@ -76,9 +93,12 @@ SOURCE_SCHEMA = "dgps4.video-extraction.v1"
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CACHE = Path(os.environ.get("DGPS4_CACHE", r"C:\dgps4-cache"))
 DEFAULT_SOURCE_MANIFEST = REPO_ROOT / "analysis" / "video" / "extracted_manifest.json"
-DEFAULT_OUTPUT_MANIFEST = REPO_ROOT / "analysis" / "video" / "prepared_movies_manifest.json"
 DEFAULT_SOURCE_DIR = DEFAULT_CACHE / "analysis" / "video"
-DEFAULT_OUT_DIR = DEFAULT_CACHE / "analysis" / "video_prepared"
+DEFAULT_OUT_DIR = DEFAULT_CACHE / "analysis" / "video_prepared_720"
+# Safe default: never overwrite the committed canonical manifest
+# (analysis/video/prepared_movies_manifest.json) unless it is passed
+# explicitly via --output-manifest.
+DEFAULT_OUTPUT_MANIFEST = DEFAULT_OUT_DIR / "prepared_movies_manifest.json"
 MOVIES_SUBDIR = "movies"
 APP0_PREFIX = "/app0/movies"
 
@@ -1294,11 +1314,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     ap.add_argument("--source-dir", default=None,
                     help="directory holding the extracted movies (default: manifest extraction.out_dir)")
     ap.add_argument("--out-dir", default=str(DEFAULT_OUT_DIR),
-                    help="prepared output root (default: C:\\dgps4-cache\\analysis\\video_prepared)")
+                    help="prepared output root (default: C:\\dgps4-cache\\analysis\\video_prepared_720)")
     ap.add_argument("--output-manifest", default=str(DEFAULT_OUTPUT_MANIFEST),
-                    help="manifest JSON to write (or read with --verify-only)")
-    ap.add_argument("--policy", choices=POLICIES, default="action",
-                    help="action: follow e04 ps4.action (copy/remux/transcode); uniform720: transcode all 85")
+                    help="manifest JSON to write (or read with --verify-only); default lives under --out-dir, never the committed canonical manifest")
+    ap.add_argument("--policy", choices=POLICIES, default="uniform720",
+                    help="uniform720: transcode all 85 (canonical package policy); action: legacy per-clip copy/remux/transcode from e04 ps4.action")
     ap.add_argument("--ffmpeg", default=None, help="ffmpeg executable path")
     ap.add_argument("--ffprobe", default=None, help="ffprobe executable path")
     ap.add_argument("--x264-threads", type=int, default=1,
@@ -1311,7 +1331,13 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                     help="skip the full ffmpeg decode pass during build (manifest will record decode_ok=0)")
     ap.add_argument("--generated-utc", default=None,
                     help="explicit generated_utc timestamp for reproducible manifest bytes (default: now UTC)")
-    return ap.parse_args(argv)
+    ap.add_argument("--wall-seconds", type=float, default=None,
+                    help="explicit summary.wall_seconds value for reproducible manifest bytes (default: measured)")
+    args = ap.parse_args(argv)
+    if args.wall_seconds is not None and (
+            not math.isfinite(args.wall_seconds) or args.wall_seconds < 0.0):
+        ap.error("--wall-seconds must be a non-negative finite number")
+    return args
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -1417,7 +1443,8 @@ def main(argv: list[str] | None = None) -> int:
                 for e in rec["errors"]:
                     print(f"    ERROR index={rec['index']:02d}: {e}", flush=True)
 
-    wall = time.time() - t0
+    measured_wall = time.time() - t0
+    wall = args.wall_seconds if args.wall_seconds is not None else measured_wall
     manifest = build_manifest(
         source_manifest_path,
         source_manifest_sha,
@@ -1457,8 +1484,8 @@ def main(argv: list[str] | None = None) -> int:
         "fps={fps_ok} duration={duration_ok} audio={audio_ok} no_ctts={no_ctts_ok}".format(**s["checks"])
     )
     print(
-        "pack_digest_sha256={} wall_seconds={:.3f} pruned_stale={}".format(
-            s["pack_digest_sha256"], wall, pruned
+        "pack_digest_sha256={} wall_seconds={:.3f} measured_wall_seconds={:.3f} pruned_stale={}".format(
+            s["pack_digest_sha256"], wall, measured_wall, pruned
         )
     )
     print(

@@ -258,15 +258,26 @@ DG_TEST(logo_variant_mapping_and_names) {
     DG_CHECK_EQ(std::string(logo_variant_name(LogoVariant::EN)), std::string("EN"));
     DG_CHECK_EQ(std::string(logo_variant_name(LogoVariant::JP)), std::string("JP"));
     DG_CHECK_EQ(std::string(logo_variant_name(LogoVariant::SC)), std::string("SC"));
+    // Original BCS_BootNoticeWidget::GetLocalizedLogoMovie (VA 0x144e488c0):
+    // StartsWith ci "ja" -> JP, StartsWith ci "zh-Hans" -> SC,
+    // _wcsicmp "zh-CN"/"zh-SG" -> SC, otherwise EN (WB_Title_Logo exact switch
+    // is a separate title-texture selector, not the logo movie selector).
     DG_CHECK(logo_variant_for_language("ja") == LogoVariant::JP);
     DG_CHECK(logo_variant_for_language("JA") == LogoVariant::JP);
+    DG_CHECK(logo_variant_for_language("ja-JP") == LogoVariant::JP);
+    DG_CHECK(logo_variant_for_language("ja_JP") == LogoVariant::JP);
+    DG_CHECK(logo_variant_for_language("JAPANESE") == LogoVariant::JP);
     DG_CHECK(logo_variant_for_language("zh-Hans") == LogoVariant::SC);
     DG_CHECK(logo_variant_for_language("ZH-HANS") == LogoVariant::SC);
+    DG_CHECK(logo_variant_for_language("zh-hans-CN") == LogoVariant::SC);
+    DG_CHECK(logo_variant_for_language("zh-Hans-SG") == LogoVariant::SC);
+    DG_CHECK(logo_variant_for_language("zh-CN") == LogoVariant::SC);
+    DG_CHECK(logo_variant_for_language("ZH-cn") == LogoVariant::SC);
+    DG_CHECK(logo_variant_for_language("zh-SG") == LogoVariant::SC);
     DG_CHECK(logo_variant_for_language("zh-Hant") == LogoVariant::EN);
+    DG_CHECK(logo_variant_for_language("zh-Hant-TW") == LogoVariant::EN);
     DG_CHECK(logo_variant_for_language("zh") == LogoVariant::EN);
     DG_CHECK(logo_variant_for_language("jp") == LogoVariant::EN);
-    DG_CHECK(logo_variant_for_language("zh-hans-CN") == LogoVariant::EN);
-    DG_CHECK(logo_variant_for_language("ja-JP") == LogoVariant::EN);
     DG_CHECK(logo_variant_for_language("en") == LogoVariant::EN);
     DG_CHECK(logo_variant_for_language("fr") == LogoVariant::EN);
     DG_CHECK(logo_variant_for_language("unknown") == LogoVariant::EN);
@@ -877,6 +888,67 @@ DG_TEST(system_language_seeds_first_run_highlight_and_jp_logo) {
     send_event(machine, boot_events::kConfirm);
     DG_CHECK(ctx->phase == BootPhase::Title);
     DG_CHECK_EQ(rig.save->stored_data().language_code, std::string("ja"));
+}
+
+DG_TEST(system_language_culture_aliases_seed_supported_language_and_logo) {
+    // Original GetLocalizedLogoMovie culture families: ja* -> JP, zh-Hans*/
+    // zh-CN/zh-SG -> SC. Console/system tags like ja-JP / zh-CN / zh-Hans-CN
+    // must seed the matching supported table entry (and therefore the logo
+    // movie) rather than falling back to en/EN.
+    struct Case {
+        const char* system_code;
+        const char* expected_code;
+        int expected_index;
+        LogoVariant expected_variant;
+    };
+    const Case cases[] = {
+        {"ja-JP", "ja", 1, LogoVariant::JP},
+        {"ja_JP", "ja", 1, LogoVariant::JP},
+        {"zh-CN", "zh-Hans", 2, LogoVariant::SC},
+        {"zh-SG", "zh-Hans", 2, LogoVariant::SC},
+        {"zh-hans-CN", "zh-Hans", 2, LogoVariant::SC},
+        {"ZH-HANS", "zh-Hans", 2, LogoVariant::SC},
+    };
+    for (const Case& c : cases) {
+        BootConfig config = fast_config();
+        Rig rig = make_rig(config);
+        BootOptions options;
+        options.system_language_code = c.system_code;
+        BootFlow flow(config, options, std::move(rig.deps));
+        auto ctx = flow.context();
+        StateMachine machine;
+        flow.install(machine);
+
+        run_until(machine, [&ctx]() { return ctx->phase == BootPhase::LanguageSelect; }, 200);
+        DG_CHECK(ctx->phase == BootPhase::LanguageSelect);
+        DG_CHECK(ctx->needs_language_select);
+        DG_CHECK_EQ(ctx->selected_language_index, c.expected_index);
+        DG_CHECK_EQ(ctx->active_language_code, std::string(c.expected_code));
+        DG_CHECK(ctx->logo_variant == c.expected_variant);
+        const std::string expected_uri =
+            c.expected_variant == LogoVariant::JP   ? config.logo_movie_jp
+            : c.expected_variant == LogoVariant::SC ? config.logo_movie_sc
+                                                    : config.logo_movie_en;
+        DG_CHECK_EQ(ctx->logo_uri, expected_uri);
+        DG_CHECK_EQ(rig.media->current_uri(), expected_uri);
+    }
+}
+
+DG_TEST(system_language_zh_hant_alias_still_falls_back_to_en_logo) {
+    BootConfig config = fast_config();
+    Rig rig = make_rig(config);
+    BootOptions options;
+    options.system_language_code = "zh-Hant-TW";
+    BootFlow flow(config, options, std::move(rig.deps));
+    auto ctx = flow.context();
+    StateMachine machine;
+    flow.install(machine);
+
+    run_until(machine, [&ctx]() { return ctx->phase == BootPhase::LanguageSelect; }, 200);
+    DG_CHECK(ctx->phase == BootPhase::LanguageSelect);
+    DG_CHECK_EQ(ctx->active_language_code, std::string("en"));
+    DG_CHECK(ctx->logo_variant == LogoVariant::EN);
+    DG_CHECK_EQ(ctx->logo_uri, config.logo_movie_en);
 }
 
 DG_TEST(default_language_used_when_system_language_unsupported) {

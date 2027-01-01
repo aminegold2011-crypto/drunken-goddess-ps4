@@ -522,7 +522,7 @@ then a binary sidecar index (v2 schema), not a new packaging model.
 | Decompression | Bundled zlib/miniz, same code as PS4 | Same bundled code; no Oodle, no FIOS2 archive filters |
 | Path case sensitivity | Windows dev FS is case-insensitive and hides case bugs | PFS is case-sensitive; lowercase canonical paths + validator prevent mismatch |
 | Endianness | x86_64 little-endian (ARM Linux host tests also possible) | x86_64 little-endian; reader still parses explicit little-endian fields |
-| Loose video playback | Host stub player / ffmpeg test harness (`d11`) reads `video/*.mp4` | System/AvPlayer path from `/app0/assets/video/*.mp4` (`c09`); manifest is the same |
+| Loose video playback | Host stub player / ffmpeg test harness (`d11`) reads bundle `video/*.mp4` staged as `/app0/movies/movie_XX.mp4`; `VideoService` probes `/app0/movies/prepared_movies_manifest.json` first | System/AvPlayer path from `/app0/movies/movie_XX.mp4` (`c09`, canonical single layout from fix09); manifest at `/app0/movies/prepared_movies_manifest.json`; no `/app0/assets/video/` copy and AssetRegistry mounts with `validate_loose_on_mount=false` |
 | Audio decode | Software mixer path fed from raw/stream payloads (`d06`/`c10`) | PS4 audio output backend; same ring-buffer/chunk contract |
 | Timing | Host timers for parse/hash tests; CI runs validator + self-test | `sceKernelGetProcessTime`/TSC markers for `c12` telemetry |
 | Filesystem constraints tested | Validator enforces lowercase/FAT32-safe names, ≤ 2 GiB packs, path length limits even on host | Same manifest; additionally PKG install layout (`c04`) |
@@ -593,9 +593,11 @@ and the self-test fixture here, without any game data.
    (`vorbis` vs `at9`/`mp3` vs `s16le`) and confirm loose MP4 paths/sizes for AvPlayer. If a format
    outside the current `audioMeta.sample_format`/`videoMeta` enums is needed, bump the schema in the
    same PR as the converter change.
-8. **PKG packaging (`c04`).** Add `assets/manifest.json`, `assets/packs/*.dgpack`, `assets/video/*.mp4`
-   to the PKG project; verify installed `/app0/assets/` contents on console, file sizes, and install
-   time; confirm single-part PKG limits and document the chosen artifact layout in
+8. **PKG packaging (`c04`, fix09).** Add `assets/manifest.json`, `assets/packs/*.dgpack`,
+   `movies/movie_XX.mp4` (85 loose movies) and `movies/prepared_movies_manifest.json`
+   (staged once) to the PKG project; do not create `/app0/assets/video/`. Verify installed
+   `/app0/assets/` and `/app0/movies/` contents on console, file sizes, and install time;
+   confirm single-part PKG limits and document the chosen artifact layout in
    `docs/ps4/packaging.md`.
 9. **CI gates.** Linux workflow runs `validate_asset_manifest.py` on synthetic fixtures + converter
    fragments/manifests, runs `selftest_validate_asset_manifest.py`, checks 2 GiB pack cap, 2.5 GiB
@@ -614,7 +616,7 @@ and the self-test fixture here, without any game data.
 | 4 | Actual usable memory on target firmware (4,608 MiB assumed). | `c05`/`c12` | Query `sceKernelGetDirectMemorySize`/`sceKernelAvailableDirectMemorySize` on device; update §9.1. |
 | 5 | Single-part PKG size limit and large-payload install behaviour with current tooling. | `c04` | Build a synthetic ~1 GiB and ~2.5 GiB PKG and install; document outcome. |
 | 6 | Audio codec: software Vorbis vs hardware AT9/MP3 decode vs PCM streaming; encoder availability offline. | `c10`/`e03` | Pick format, verify PS4 decoder path and CPU cost; update `audioMeta.sample_format` if needed. |
-| 7 | Video container/codec accepted by the PS4 player path and loose-file access from `/app0/assets/video/`. | `c09`/`e04`/`c12` | Test playback on hardware; record exact `videoMeta` values from `ffprobe` of converted movies. |
+| 7 | Video container/codec accepted by the PS4 player path and loose-file access from `/app0/movies/` (single canonical layout; 85 uniform720 H.264 High@L4.0 + `prepared_movies_manifest.json`). | `c09`/`e04`/`c12` | Test playback on hardware; record exact `videoMeta` values from `ffprobe` of converted movies. |
 | 8 | Converted asset census and real total size (planning 1.0–2.0 GiB, ceiling 2.5 GiB based on 941 MiB compressed source). | `e01`–`e08`, `a10`–`a12` | Run converters, publish inventories, run manifest builder; adjust pack split/targets. |
 | 9 | Manifest JSON parse time on PS4 if entries grow beyond ~3,000 (2 MiB budget). | `d03`/`c12` | Benchmark 1 MiB synthetic manifest on hardware; if over budget, compact JSON → binary sidecar index (schema v2). |
 | 10 | FIOS2 / libkernel AIO not callable from OpenOrbis headers as shipped; if higher async throughput is ever needed, evidence would be required. | `c05`/`c12` | Only revisit with verified prototypes and ABI tests; no dependency in current design. |
