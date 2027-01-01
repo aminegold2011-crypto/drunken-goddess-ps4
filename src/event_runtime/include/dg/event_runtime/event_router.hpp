@@ -209,6 +209,13 @@ class RuntimeGameplayService final : public GameplayService {
       const gameplay::search::Catalog* catalog = nullptr)
       : state_(state), catalog_(catalog) {}
   void on_gameplay_event(const story::OutputEvent& event) override;
+  // P03-C: evaluates the recovered g02/p07 overkill predicate for the Fam
+  // actor (IsFamOverkill 0x144df26b0 / GetExcessAlcohol 0x144daa4d0, margin
+  // Rule+0xec CDO 10) and stores state.battle.fam_overkill so
+  // BCS_ChobiCondition_FamOverkill reflects the current battle round.
+  // Returns the evaluated predicate.
+  bool apply_battle_overkill(int fam_intoxication, int fam_alcohol_max,
+                             const gameplay::scoring::ScoringHooks& hooks = {});
   const std::vector<std::string>& applied() const { return applied_; }
   const std::vector<story::OutputEvent>& events() const { return events_; }
   int count_kind(std::string_view kind) const;

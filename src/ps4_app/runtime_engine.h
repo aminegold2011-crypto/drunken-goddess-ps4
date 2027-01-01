@@ -109,6 +109,11 @@ struct RuntimeEngineStatus {
   int gameplay_script_executions = 0;
   long long gameplay_script_commands = 0;
   int gameplay_script_faults = 0;
+  // P03-C: recovered g02/p07 overkill pushed into RuntimeState.battle through
+  // RuntimeGameplayService::apply_battle_overkill on every Cheer evaluation.
+  std::uint64_t gameplay_overkill_evaluations = 0;
+  std::uint64_t gameplay_overkill_true_count = 0;
+  bool gameplay_fam_overkill = false;
   bool search_started = false;
   bool search_active = false;
   std::uint64_t search_events = 0;

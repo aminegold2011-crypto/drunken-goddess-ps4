@@ -202,6 +202,14 @@ int main() {
   // non-RemainLife condition hard-false).
   CHECK_EQ(status.gameplay_script_commands, 1089LL);
   CHECK_EQ(status.gameplay_script_faults, 0);
+  // P03-C: each Cheer forwarded its recovered overkill evaluation into the
+  // event-runtime RuntimeState via RuntimeGameplayService::apply_battle_overkill.
+  // The full-round scenario turns 1-3/5-6 are not overkill; turn 4 (Fam 118/6,
+  // excess 112 >= margin 10) is the single overkill round. The final Cheer
+  // (turn 6) leaves Fam 2/6, so the live state ends false.
+  CHECK_EQ(status.gameplay_overkill_evaluations, std::uint64_t(6));
+  CHECK_EQ(status.gameplay_overkill_true_count, std::uint64_t(1));
+  CHECK(!status.gameplay_fam_overkill);
   CHECK(status.search_started);
   CHECK_STR(status.search_last_result, std::string("win"));
   CHECK(status.search_events > 0);

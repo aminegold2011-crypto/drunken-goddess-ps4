@@ -53,12 +53,12 @@ def make_valid_trace():
         {"type": "state", "screen": "search", "tick": 2610},
         {"type": "event", "name": "victory_coin", "tick": 2590,
          "data": {"seq": 359, "state": "BustBartender"},
-         "detail": "base=0 coins=0 resolved=true unresolved="},
+         "detail": "base=800 coins=1600 resolved=true unresolved="},
         {"type": "event", "name": "add_coin", "tick": 2590,
          "data": {"seq": 360, "state": "BustBartender"},
-         "detail": "amount=0 coin=0->0"},
-        {"type": "score", "tick": 2590, "target": "coins", "value": 0,
-         "delta": 0, "reason": "bust_bartender_victory_coin"},
+         "detail": "amount=1600 coin=0->1600"},
+        {"type": "score", "tick": 2590, "target": "coins", "value": 1600,
+         "delta": 1600, "reason": "bust_bartender_victory_coin"},
         {"type": "event", "name": "growth_transition", "tick": 2601,
          "data": {"seq": 550, "state": "GameOver"},
          "detail": "xp_granted=0 total_xp=0->0 level=1->1 ticks=1 finished=true"},
@@ -107,8 +107,8 @@ def make_valid_trace():
     summary = {
         "type": "summary", "result": "ok", "tick": 2673, "final_screen": "load",
         "counters": {
-            "session_entries": 559, "session_ticks": 32,
-            "session_trace_hash": "9b591e95711a7b4e",
+            "session_entries": 566, "session_ticks": 32,
+            "session_trace_hash": "1f78bbcd77032a08",
             "result_status_rows": 4, "result_bound": 41,
         },
     }

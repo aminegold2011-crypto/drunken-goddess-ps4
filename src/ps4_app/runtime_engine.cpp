@@ -128,6 +128,8 @@ struct RuntimeEngine::Impl {
   dg::event_runtime::ConditionEvaluator condition_evaluator;
   std::unique_ptr<dg::event_runtime::EventRouter> event_router;
   std::unique_ptr<dg::event_runtime::RuntimeAdapter> story_adapter;
+  // P03-C: RuntimeGameplayService owned by event_router (bind_runtime_services).
+  dg::event_runtime::RuntimeGameplayService* runtime_gameplay = nullptr;
 
   // Gameplay / search runtime.
   const dg::gameplay::search::Catalog* search_catalog = nullptr;
@@ -437,7 +439,8 @@ bool RuntimeEngine::Impl::initialize(std::string* error) {
           dg::event_runtime::make_runtime_state(search_catalog));
       condition_evaluator.set_state(*story_state);
       event_router = std::make_unique<dg::event_runtime::EventRouter>();
-      event_router->bind_runtime_services(*story_state, search_catalog);
+      runtime_gameplay =
+          &event_router->bind_runtime_services(*story_state, search_catalog);
       story_adapter = std::make_unique<dg::event_runtime::RuntimeAdapter>(
           *story_vm, *story_state, condition_evaluator, *event_router);
       story_adapter->attach();
@@ -609,6 +612,7 @@ void RuntimeEngine::Impl::teardown_modules() {
   host_overlay_sink.reset();
   last_overlay_sink = nullptr;
   story_adapter.reset();
+  runtime_gameplay = nullptr;
   event_router.reset();
   story_vm.reset();
   story_library.reset();
@@ -730,6 +734,23 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
     return false;
   }
   if (config.enable_gameplay) {
+    // P03-C: forward each Cheer's recovered overkill evaluation into the
+    // event-runtime RuntimeState so BCS_ChobiCondition_FamOverkill is driven
+    // by real round state instead of staying permanently false.
+    dg::gameplay::session::SessionPolicies session_policies;
+    if (runtime_gameplay != nullptr) {
+      session_policies.on_overkill_evaluated =
+          [this](const dg::gameplay::session::SessionContext& ctx) {
+            const bool overkill = runtime_gameplay->apply_battle_overkill(
+                ctx.fam_intoxication, ctx.fam_alcohol_max, ctx.scoring_hooks);
+            ++status.gameplay_overkill_evaluations;
+            if (overkill) {
+              ++status.gameplay_overkill_true_count;
+            }
+            status.gameplay_fam_overkill =
+                story_state != nullptr && story_state->battle.fam_overkill;
+          };
+    }
     // fix12 F8: execute the recovered decoded EventScripts (commands and
     // CBS_ScriptArgs) through StoryScriptRunner when the story bundle is
     // loaded; keep the memory runner only when story loading is disabled or
@@ -740,7 +761,8 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
           story_library.get(), [](const dg::story::ScriptLibrary*) {});
       auto script_runner =
           std::make_shared<dg::gameplay::session::StoryScriptRunner>(std::move(library));
-      round = dg::gameplay::session::run_full_round_scenario(20261229, script_runner);
+      round = dg::gameplay::session::run_full_round_scenario(
+          20261229, script_runner, std::move(session_policies));
       status.gameplay_script_executions =
           static_cast<int>(script_runner->executions().size());
       int faults = 0;
@@ -755,7 +777,8 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
       status.gameplay_script_commands = commands;
       status.gameplay_script_faults = faults;
     } else {
-      round = dg::gameplay::session::run_full_round_scenario();
+      round = dg::gameplay::session::run_full_round_scenario(
+          20261229, std::move(session_policies));
     }
     status.gameplay_round_ran = true;
     status.gameplay_round_ticks = round.ticks;

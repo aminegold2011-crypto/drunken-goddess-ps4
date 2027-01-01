@@ -556,6 +556,13 @@ struct SessionPolicies {
     std::function<bool(const SessionContext&)> retry_text_hidden;
     // Optional observer invoked after each gameplay state enter.
     std::function<void(SessionContext&, StateIndex)> on_state_entered;
+    // P03-C: optional observer invoked after Cheer evaluates the recovered
+    // p07 U08/U10 overkill predicate (IsFamOverkill 0x144df26b0 /
+    // GetExcessAlcohol 0x144daa4d0) and stores ctx.overkill_excess /
+    // ctx.battle_alcohol_score. RuntimeEngine forwards it into the event-runtime
+    // RuntimeState (apply_fam_overkill) so BCS_ChobiCondition_FamOverkill tracks
+    // the current round.
+    std::function<void(const SessionContext&)> on_overkill_evaluated;
 };
 
 SessionPolicies default_session_policies();
@@ -839,7 +846,11 @@ struct ScenarioResult {
 // setup chain, Cheer, Turn.End forward, DrawCard, SuggestChangeRules fast and
 // main paths, BustBartender -> ChoiseSkillItem, BustPlayer (>0 LP) ->
 // ChoiseSkillItem and BustPlayer (LP 0) -> GameOver -> Retry navigation.
-ScenarioResult run_full_round_scenario(std::uint64_t rng_seed = 20261229);
+// `policies` supplies optional observers (for example on_overkill_evaluated);
+// the scenario's own deterministic suggest_rules_fast_path policy is applied
+// on top of it.
+ScenarioResult run_full_round_scenario(std::uint64_t rng_seed = 20261229,
+                                       SessionPolicies policies = {});
 
 // Same deterministic scenario with an injected ScriptRunner (for example
 // StoryScriptRunner over the decoded story bundle so the recovered script
@@ -847,5 +858,12 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed = 20261229);
 // the record-only host MemoryScriptRunner(true).
 ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
                                        std::shared_ptr<ScriptRunner> script_runner);
+
+// Combined form (fix12 owner integration): injected decoded ScriptRunner plus
+// SessionPolicies observers (P03-C on_overkill_evaluated / suggest_rules fast
+// path host).
+ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
+                                       std::shared_ptr<ScriptRunner> script_runner,
+                                       SessionPolicies policies);
 
 } // namespace dg::gameplay::session

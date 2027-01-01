@@ -1,0 +1,273 @@
+{
+  "audit_results": {
+    "ctest": "198/198 passed",
+    "p20_agent21_reference_flow": {
+      "bytes": 138618,
+      "deterministic": true,
+      "oracle_checks": "63/63 passed",
+      "records": 786,
+      "runs": 2,
+      "sha256": "fec307c7d19c8ca40c183ef9064547d0ac907d1981dc1fae1248bd2557a5b0e4"
+    },
+    "p20_agent31_acceptance": {
+      "checks": [
+        {
+          "id": "runs_completed",
+          "ok": true
+        },
+        {
+          "id": "determinism",
+          "ok": true
+        },
+        {
+          "id": "acceptance_all_runs",
+          "ok": true
+        }
+      ],
+      "exit": 0,
+      "pass": true,
+      "trace": {
+        "bytes": 100266,
+        "record_counts": {
+          "audio": 14,
+          "event": 564,
+          "header": 1,
+          "input": 39,
+          "save": 8,
+          "score": 4,
+          "state": 74,
+          "summary": 1,
+          "ui": 32,
+          "video": 2
+        },
+        "records": 739,
+        "sha256": "0ff5ad29e6a076cf0af2af58d5127212759e2e730096dfe4d688002e4657d05b"
+      }
+    },
+    "p20_agent35_acceptance_audit": {
+      "exit": 0,
+      "hard_checks": "deliverables/recovered/run PASS",
+      "remaining_gaps": "documented project gaps (eventscript_vm_not_linked, post_title_inputs, host_composed_ticks, growth_result_inputs, audio_cue_scope, original_golden_gate_status, docs_honesty_keywords)",
+      "self_test": "PASS"
+    },
+    "p20_agent47_scoring_flow_audit": {
+      "checks_passed": "79/79",
+      "command": "python -X utf8 tools/parity/p20_agent47_scoring_flow_audit.py --trace analysis/parity/p20_full_playthrough.trace.jsonl",
+      "exit": 0,
+      "json": {
+        "note": "full json saved as p20_agent47_audit_fresh.json"
+      },
+      "result": "PASS (p86 scoring/result transitions conform)"
+    },
+    "p20_agent9_host_integration": {
+      "checks": "10",
+      "exit": 0,
+      "failed": [],
+      "records": 739,
+      "trace_sha256": "0ff5ad29e6a076cf0af2af58d5127212759e2e730096dfe4d688002e4657d05b"
+    },
+    "p20_trace_tool_validate": "PASS trace=analysis/parity/p20_full_playthrough.trace.jsonl sha256=0ff5ad29... bytes=100266 records=739 source=port scenario=p20.full_playthrough covered=boot,title,menu,bar_round,search,result,pause,settings,save,load"
+  },
+  "committed_trace": {
+    "add_coin": [
+      "amount=1600 coin=0->1600"
+    ],
+    "file": {
+      "bytes": 100266,
+      "path": "analysis/parity/p20_full_playthrough.trace.jsonl",
+      "sha256": "0ff5ad29e6a076cf0af2af58d5127212759e2e730096dfe4d688002e4657d05b"
+    },
+    "header_r15_provenance": [
+      "Stage provenance: boot/title/pause/settings from dg_boot_harness replay_boot_flow (data/config/boot_harness_scenarios.json; Boot.umap order p48/p02); menu from WB_DifficultySelect (analysis/ui/layouts) + scoring_ui::bind_difficulty_select; bar_round from r15 run_full_round_scenario seed=20261229 (566-entry reference trace hash 1f78bbcd77032a08) + WB_MainGame/WB_MainGame_Board; search from r18 SearchRuntime default catalog (event log hash 6851bd110e522968) + WB_SearchMode; result from WB_GameOver/WB_Choise + scoring_ui::bind_game_over; save/load from p73 dg_save recovered UE 5.8 format (GVAS BCS_SaveGame GameData.sav, GVAS BCS_SystemSaveGame SystemData.sav, GameUserSettings.ini BCS_GameUserSettings section); audio cues from analysis/parity/p20_av_cue_table.json sha256 5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 (tools/parity/p20_build_av_cue_table.py extracting the unconditional direct PlaySE/PlayBGM commands recovered by tools/gameplay/recover_av_cues.py p13, emitted at each executed script's dispatch tick in the r15 scenario). Original shipping exe reference sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 (not re-executed by this host run)."
+    ],
+    "overkill_events": [
+      "player=1/14 fam=1/6 excess=0 margin=10 overkill=false alcohol_score=2",
+      "player=2/14 fam=2/6 excess=0 margin=10 overkill=false alcohol_score=4",
+      "player=3/14 fam=3/6 excess=0 margin=10 overkill=false alcohol_score=6",
+      "player=2/14 fam=118/6 excess=112 margin=10 overkill=true alcohol_score=120",
+      "player=118/14 fam=2/6 excess=0 margin=10 overkill=false alcohol_score=120",
+      "player=118/14 fam=2/6 excess=0 margin=10 overkill=false alcohol_score=120"
+    ],
+    "record_counts": {
+      "audio": 14,
+      "event": 564,
+      "header": 1,
+      "input": 39,
+      "save": 8,
+      "score": 4,
+      "state": 74,
+      "summary": 1,
+      "ui": 32,
+      "video": 2
+    },
+    "records": 739,
+    "result_bound": 37,
+    "result_status_rows": 4,
+    "save_profile_bytes": 4623,
+    "save_profile_sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+    "session_entries": 566,
+    "session_ticks": 32,
+    "session_trace_hash": "1f78bbcd77032a08",
+    "victory_coin": [
+      "base=800 coins=1600 resolved=true unresolved="
+    ]
+  },
+  "console_status": "BLOCKED/PENDING: no PS4 hardware or live-original capture evidence on this host",
+  "fresh_runs": {
+    "command": "work\\build_fix12_a25\\bin\\dg_playthrough.exe --repo-root . --out <fresh dir> --trace <fresh dir>\\trace.jsonl --summary <fresh dir>\\summary.json",
+    "identical": true,
+    "run1": {
+      "body_records": 737,
+      "counters": {
+        "audio_cue_bgm": 5,
+        "audio_cue_one_shot": 9,
+        "audio_cue_records": 14,
+        "audio_cue_scripts": 5,
+        "body_records": 737,
+        "boot_harness_records": 108,
+        "boot_harness_ticks": 2550,
+        "final_tick": 2674,
+        "menu_bound": 27,
+        "records": 739,
+        "result_bound": 37,
+        "result_status_rows": 4,
+        "save_profile_bytes": 4623,
+        "save_settings_bytes": 464,
+        "save_system_bytes": 1869,
+        "script_dispatches": 57,
+        "search_coins": 50,
+        "search_events": 8,
+        "search_log_hash_low32": 240265576,
+        "search_rabbit_coin": 50,
+        "session_entries": 566,
+        "session_score_records": 1,
+        "session_states": 15,
+        "session_ticks": 32
+      },
+      "final_screen": "load",
+      "final_tick": 2674,
+      "notes": [
+        "boot/title/pause/settings prefix = dg_boot_harness replay_boot_flow records 0..2549; the scripted Quit Game tail after the final title_entered event is omitted so the playthrough continues Title -> menu (no title_action exit record)",
+        "menu = extracted WB_DifficultySelect driven by UiFlowRuntime scenario difficulty_select + scoring_ui::bind_difficulty_select",
+        "bar_round = r15 run_full_round_scenario(seed=20261229) entries=566 ticks=32 fnv_hash=1f78bbcd77032a08; WB_MainGame/WB_MainGame_Board mounted from extracted layouts; 14 audio cue records from 5 executed scripts via recovered p13 table",
+        "search = r18 SearchRuntime(default_catalog): start_search_from_lose, execute_interaction(ToiletMirror), collect_soul_at_spot(WallMirror, SOULS_SPECIAL_SILVER01), resolve_rabbit(RabbitBarTable) +50 coins, reduce_search_count; events=8 hash=6851bd110e522968",
+        "result = WB_GameOver + WB_Choise mounted over real WB_MainGame layout; growth transition input matches the r15 GameOver trace (xp 0, level 1, run alcohol 0); status rows=4 bound=37",
+        "save/load = recovered p73 dg_save format: GVAS BCS_SaveGame (GameData.sav), GVAS BCS_SystemSaveGame (SystemData.sav), GameUserSettings.ini [/Script/Bacchus.BCS_GameUserSettings]; bytes written by the recovered serializers, re-read from disk and parsed by the recovered loaders; digests/sizes read from the written files"
+      ],
+      "ok": true,
+      "records": 739,
+      "screens": [
+        "boot",
+        "title",
+        "menu",
+        "bar_round",
+        "gameplay",
+        "search",
+        "result",
+        "save",
+        "load",
+        "settings",
+        "pause",
+        "video"
+      ],
+      "sha256": "0ff5ad29e6a076cf0af2af58d5127212759e2e730096dfe4d688002e4657d05b"
+    },
+    "run2": {
+      "body_records": 737,
+      "counters": {
+        "audio_cue_bgm": 5,
+        "audio_cue_one_shot": 9,
+        "audio_cue_records": 14,
+        "audio_cue_scripts": 5,
+        "body_records": 737,
+        "boot_harness_records": 108,
+        "boot_harness_ticks": 2550,
+        "final_tick": 2674,
+        "menu_bound": 27,
+        "records": 739,
+        "result_bound": 37,
+        "result_status_rows": 4,
+        "save_profile_bytes": 4623,
+        "save_settings_bytes": 464,
+        "save_system_bytes": 1869,
+        "script_dispatches": 57,
+        "search_coins": 50,
+        "search_events": 8,
+        "search_log_hash_low32": 240265576,
+        "search_rabbit_coin": 50,
+        "session_entries": 566,
+        "session_score_records": 1,
+        "session_states": 15,
+        "session_ticks": 32
+      },
+      "final_screen": "load",
+      "final_tick": 2674,
+      "notes": [
+        "boot/title/pause/settings prefix = dg_boot_harness replay_boot_flow records 0..2549; the scripted Quit Game tail after the final title_entered event is omitted so the playthrough continues Title -> menu (no title_action exit record)",
+        "menu = extracted WB_DifficultySelect driven by UiFlowRuntime scenario difficulty_select + scoring_ui::bind_difficulty_select",
+        "bar_round = r15 run_full_round_scenario(seed=20261229) entries=566 ticks=32 fnv_hash=1f78bbcd77032a08; WB_MainGame/WB_MainGame_Board mounted from extracted layouts; 14 audio cue records from 5 executed scripts via recovered p13 table",
+        "search = r18 SearchRuntime(default_catalog): start_search_from_lose, execute_interaction(ToiletMirror), collect_soul_at_spot(WallMirror, SOULS_SPECIAL_SILVER01), resolve_rabbit(RabbitBarTable) +50 coins, reduce_search_count; events=8 hash=6851bd110e522968",
+        "result = WB_GameOver + WB_Choise mounted over real WB_MainGame layout; growth transition input matches the r15 GameOver trace (xp 0, level 1, run alcohol 0); status rows=4 bound=37",
+        "save/load = recovered p73 dg_save format: GVAS BCS_SaveGame (GameData.sav), GVAS BCS_SystemSaveGame (SystemData.sav), GameUserSettings.ini [/Script/Bacchus.BCS_GameUserSettings]; bytes written by the recovered serializers, re-read from disk and parsed by the recovered loaders; digests/sizes read from the written files"
+      ],
+      "ok": true,
+      "records": 739,
+      "screens": [
+        "boot",
+        "title",
+        "menu",
+        "bar_round",
+        "gameplay",
+        "search",
+        "result",
+        "save",
+        "load",
+        "settings",
+        "pause",
+        "video"
+      ],
+      "sha256": "0ff5ad29e6a076cf0af2af58d5127212759e2e730096dfe4d688002e4657d05b"
+    }
+  },
+  "golden": {
+    "check_golden": "PASS golden=p20.full_playthrough trace_sha256=0ff5ad29... bytes=100266 records=739",
+    "determinism": "PASS determinism runs=2 identical=true sha256=0ff5ad29... bytes=100266 records=739",
+    "file": {
+      "bytes": 2596,
+      "path": "analysis/parity/p20_trace_golden.json",
+      "sha256": "a3b3cb8e1cfdb5d8393e483ce84915a2d0b700f8a2d62e4b0a14388ea0533c2a"
+    },
+    "label": "p20.full_playthrough",
+    "records": 739,
+    "schema": "dg-p20-trace-golden-v1",
+    "trace_bytes": 100266,
+    "trace_sha256": "0ff5ad29e6a076cf0af2af58d5127212759e2e730096dfe4d688002e4657d05b"
+  },
+  "helper_agent": 25,
+  "historical_pins_not_edited": [
+    "reports/tasks/p86.md, reports/tasks/p20.md, reports/helpers/p20-agent-47.md, reports/helpers/p20-agent-21.md, reports/helpers/p95-agent-1.md, reports/tasks/r15.md, reports/tasks/p15.md, reports/helpers/p91-agent-15.md: other agents' historical reports kept untouched per AGENTS.md rule 6; their old 547/559/560 hashes are historical only. Current pins live in docs/, tools/, tests/ and analysis/parity/.",
+    "analysis/parity/p20_agent9_trace_pre_p86.jsonl, p20_agent31_edge_flows.json, p20_agent35_verification.json: historical point-in-time artifacts tied to earlier commits, left untouched."
+  ],
+  "owner_agent": 31,
+  "pin_refresh": {
+    "analysis/parity/p20_agent21_reference_flow_evidence.json": "regenerated: 786 records, 138618 B, sha256 fec307c7d19c8ca40c183ef9064547d0ac907d1981dc1fae1248bd2557a5b0e4, 2 runs deterministic, 63/63 oracle checks, bar_round 566/1f78bbcd77032a08, save 3464/afdeda84...",
+    "analysis/parity/p20_agent31_full_run_acceptance.json": "regenerated via p20_agent31_acceptance.py run --runs 2: PASS runs_completed/determinism/acceptance_all_runs, trace 739/100266/0ff5ad29, cues event 564",
+    "analysis/parity/p20_agent35_acceptance_audit.json": "regenerated (exit 0): recovered.p86_scoring_conformance PASS victory_coin base=800 coins=1600 resolved=true unresolved=; reference trace sha matches",
+    "analysis/parity/p20_agent47_p86_scoring_flow_evidence.json": "historical pre-p86 sections kept verbatim; added fix12_p03c_refresh block with current pins/full playthrough/audit results; status updated",
+    "analysis/parity/p20_full_playthrough.trace.jsonl": "regenerated (732/99102/8b579471 -> 739/100266/0ff5ad29; session_entries 559->566; session_trace_hash f142f4eacaa64e57->1f78bbcd77032a08; save_profile 5752/7a3a1ba2->4623/7d65aa32)",
+    "analysis/parity/p20_trace_golden.json": "regenerated with --label p20.full_playthrough (2596 B, sha256 a3b3cb8e1cfdb5d8393e483ce84915a2d0b700f8a2d62e4b0a14388ea0533c2a)",
+    "docs/gameplay/session_controller.md": "session golden 566/1f78bbcd77032a08/seed 5f1362b3cb90180d; r15 reference trace 566/33880 B/80425901...; observed output table; tests 30/30",
+    "docs/parity_playthrough.md": "bar_round 584 records/event 509/hash 1f78bbcd77032a08/victory_coin 800/1600; composition 739=737+2, event 564; save table 4623/7d65aa32; header hash; summary counters 566/1f78bbcd77032a08/4623/7d65aa32; reference artifact 739/100266/0ff5ad29; golden 2596/a3b3cb8e; determinism table; validation outputs; agent47/agent31 notes; dg_playthrough_cli regex 739/737",
+    "tests/parity/test_p20_agent21_reference_flow.py": "bar_round fixture 566/1f78bbcd77032a08/steps 566; save slot size 4250->3464 (p73 GVAS) and ticks +595/+597; 16 tests OK",
+    "tests/parity/test_p20_agent47_scoring_flow_audit.py": "synthetic post-p86 fixture refreshed to base=800/coins=1600/amount=1600/session 566/1f78bbcd77032a08; 9 tests OK",
+    "tests/parity/test_p20_agent9_host_integration.py / test_p20_agent31_acceptance.py": "no stale pins found (pure synthetic/CLI tests); 28 and 40 tests OK (1 skipped)",
+    "tests/playthrough/CMakeLists.txt": "dg_playthrough_cli PASS_REGULAR_EXPRESSION 739/737",
+    "tools/parity/p20_agent21_reference_flow/run_reference_flow.py": "bar_round pins 566/1f78bbcd77032a08/steps 566; DRIVER_LIBS adds libdg_search_native_placement.a + libdg_search_p16_agent39.a needed by merged p16 search runtime; search.start_result/search.progress expectations soul_assignments 12->4 (p16 recovered catalog placement: 4 souls + 8 rabbits)",
+    "tools/parity/p20_agent47_scoring_flow_audit.py": "P86_SESSION_TRACE_HASH=1f78bbcd77032a08, P86_SESSION_ENTRIES=566, P86_SEED12345_HASH=5f1362b3cb90180d, P86_SEED12345_ENTRIES=566, VICTORY_COIN base=800 coins=1600, ADD_COIN amount=1600 coin_before=0 coin_after=1600, docstring/help updated, score.coins check renamed to score.coins.no_mismatched_reward expecting ADD_COIN amount",
+    "tools/parity/p20_agent9_host_integration_check.py + analysis/parity/p20_agent9_host_integration.json": "regenerated: PASS checks=10 failed=[] trace_sha256=0ff5ad29... records=739",
+    "tools/qa/p20_agent35_acceptance_audit.py": "p86_scoring_audit docstring/expected_post_p86 updated to base=800 coins=1600 with fix12 P03-C basis; failure-gap text refreshed"
+  },
+  "schema": "dgps4.fix12.agent25.p20-refresh/1",
+  "task": "fix12",
+  "why": "P03-C overkill wiring changed the r15 session trace (+6 overkill rows, turn-4 victory_coin base=0->800 coins=0->1600), so the p20 full-playthrough trace, golden, audits, reference flow, tests and docs were regenerated/refreshed."
+}

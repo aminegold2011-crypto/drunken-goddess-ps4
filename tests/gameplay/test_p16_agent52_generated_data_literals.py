@@ -196,18 +196,21 @@ class TestLiteralAudit(unittest.TestCase):
         report = self.audit.audit_paths(self.audit.default_targets(REPO_ROOT),
                                         REPO_ROOT)
         self.assertTrue(report["summary"]["all_ok"], report)
-        # 6 gameplay *.inc files at p16 owner head: the 5 audited by agent-52
-        # plus p16_agent12_fam_levels_data.inc merged after the original slice.
-        self.assertEqual(report["summary"]["files"], 6)
+        # 7 gameplay *_data.inc files at the merged p95 candidate: the 6 at the
+        # p16 owner head (the 5 audited by agent-52 plus
+        # p16_agent12_fam_levels_data.inc merged after the original slice) plus
+        # search_collection_data.inc merged by p95 (p16 search collection).
+        self.assertEqual(report["summary"]["files"], 7)
         self.assertEqual(report["summary"]["violations"], 0)
         self.assertEqual(report["summary"]["max_raw_literal"], 12017)
         self.assertLessEqual(report["summary"]["max_line"], 16384)
         paths = {entry["path"] for entry in report["files"]}
         self.assertIn("src/gameplay/scoring_recovered_data.inc", paths)
+        self.assertIn("src/gameplay/search_collection_data.inc", paths)
 
     def test_all_src_inc_files_within_limits(self):
         include_files = sorted((REPO_ROOT / "src").rglob("*.inc"))
-        self.assertGreaterEqual(len(include_files), 6)
+        self.assertGreaterEqual(len(include_files), 7)
         report = self.audit.audit_paths(include_files, REPO_ROOT)
         self.assertTrue(report["summary"]["all_ok"], report)
 
@@ -264,14 +267,14 @@ class TestLiteralAudit(unittest.TestCase):
         self.assertEqual(data["schema"], "p16_agent52_literal_audit/v1")
         self.assertEqual(data["limits"]["msvc_single_literal"], 16384)
         self.assertTrue(data["summary"]["all_ok"])
-        self.assertEqual(data["summary"]["files"], 6)
+        self.assertEqual(data["summary"]["files"], 7)
 
     def test_cli_subprocess_check_passes(self):
         proc = subprocess.run(
             [sys.executable, str(AUDIT_PATH), "--check"],
             cwd=str(REPO_ROOT), capture_output=True, text=True, check=False)
         self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
-        self.assertIn("PASS files=6", proc.stdout)
+        self.assertIn("PASS files=7", proc.stdout)
         self.assertIn("violations=0", proc.stdout)
 
 
