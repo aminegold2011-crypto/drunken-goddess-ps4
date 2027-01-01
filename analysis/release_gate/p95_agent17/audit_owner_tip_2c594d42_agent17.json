@@ -1,0 +1,187 @@
+{
+  "schema": "dgps4.p95.agent17.owner_tip_audit.v1",
+  "repo_root": "C:\\dgps4-a17\\repo",
+  "checks": [
+    {
+      "id": "evidence_manifest.count",
+      "ok": true,
+      "detail": "file_count=44 files=44"
+    },
+    {
+      "id": "evidence_manifest.hashes",
+      "ok": true,
+      "detail": "mismatches=0 missing=0"
+    },
+    {
+      "id": "components.refreshed_not_p85",
+      "ok": true,
+      "detail": "2027-01-01T01:17:33Z"
+    },
+    {
+      "id": "components.candidate_head_4bf6eace",
+      "ok": true,
+      "detail": "{'head': '4bf6eace09bed2e67c4a5e47717a58f98bb63a49', 'branch': 'agent-2/p95'}"
+    },
+    {
+      "id": "components.blockers_19",
+      "ok": true,
+      "detail": "blockers=19 status_counts={'FAIL': 4, 'BLOCKED': 5, 'PASS': 4}"
+    },
+    {
+      "id": "final_verdict.not_stale_p85_sha",
+      "ok": false,
+      "detail": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304"
+    },
+    {
+      "id": "final_verdict.tree_not_p85",
+      "ok": false,
+      "detail": "tree=df88f5dd0d5d06f03e421d0278679261cf76d727"
+    },
+    {
+      "id": "final_verdict.matches_components_head",
+      "ok": false,
+      "detail": "verdict_tree=df88f5dd0d5d06f03e421d0278679261cf76d727 components_tree=4bf6eace09bed2e67c4a5e47717a58f98bb63a49"
+    },
+    {
+      "id": "final_verdict.blockers_match_components",
+      "ok": false,
+      "detail": "verdict=15 components=19"
+    },
+    {
+      "id": "report.claims_refreshed_final_verdict",
+      "ok": false,
+      "detail": "claims analysis/release_gate/final_verdict.json refreshed"
+    },
+    {
+      "id": "report.gate_results_section_present",
+      "ok": true,
+      "detail": "report says gate-results section appended below after refresh; section present=True"
+    },
+    {
+      "id": "p93.integrated_on_owner_tip",
+      "ok": false,
+      "detail": "p93.md=False release_metadata=True verifier_single_mode=False"
+    },
+    {
+      "id": "p95_owner.evidence_pins",
+      "ok": true,
+      "detail": "{\"official_verify.json\": true, \"bootslice_positive.json\": true, \"bootslice_negative.txt\": true}"
+    },
+    {
+      "id": "host.ctest_198",
+      "ok": true,
+      "detail": "passed=198/198"
+    },
+    {
+      "id": "host.validate_repo_zero_failures",
+      "ok": false,
+      "detail": "failed=8 ids=['json-files', 'asset-pipeline-gate', 'asset-pipeline-unittest', 'repo-hygiene-tests', 'repo-hygiene-audit', 'ui-recovery-validate', 'parity-harness-tests', 'placeholder-gate']"
+    }
+  ],
+  "head": "2c594d427ecd8ce812937b0572227aa940326d69",
+  "branch": "agent-17/help-p95",
+  "components_summary": {
+    "generated_utc": "2027-01-01T01:17:33Z",
+    "tree_label": "p95-owner-4bf6eace",
+    "candidate_tree": {
+      "head": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+      "branch": "agent-2/p95"
+    },
+    "status_counts": {
+      "FAIL": 4,
+      "BLOCKED": 5,
+      "PASS": 4
+    },
+    "blockers": 19,
+    "statuses": {
+      "host_build_tests": "FAIL",
+      "release_artifacts": "BLOCKED",
+      "parity_original": "BLOCKED",
+      "no_placeholder": "PASS",
+      "device_evaluator_machinery": "PASS",
+      "signoff_truth": "PASS",
+      "release_pipeline": "PASS",
+      "p28_runtime": "BLOCKED",
+      "p29_device_markers": "FAIL",
+      "p30_release": "BLOCKED",
+      "p31_hardware_attempt": "FAIL",
+      "p34_performance": "FAIL",
+      "docs_claims": "BLOCKED"
+    }
+  },
+  "committed_final_verdict": {
+    "sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304",
+    "generated_utc": "2026-12-30T15:41:38Z",
+    "tree_head": "df88f5dd0d5d06f03e421d0278679261cf76d727",
+    "branch": "agent-2/p85",
+    "status": "BLOCKED",
+    "exit_code": 2,
+    "blockers": 15,
+    "components": {
+      "evidence_integrity": "PASS",
+      "host_build_tests": "PASS",
+      "release_artifacts": "BLOCKED",
+      "parity_original": "BLOCKED",
+      "no_placeholder": "FAIL",
+      "device_evaluator_machinery": "PASS",
+      "signoff_truth": "PASS",
+      "release_pipeline": "PASS",
+      "p28_runtime": "BLOCKED",
+      "p29_device_markers": "PASS",
+      "p30_release": "BLOCKED",
+      "p31_hardware_attempt": "PASS",
+      "p34_performance": "PASS",
+      "docs_claims": "BLOCKED"
+    }
+  },
+  "p93_integration": {
+    "p93_report_present": false,
+    "release_metadata_present": true,
+    "verifier_single_file_mode": false
+  },
+  "owner_refresh_host": {
+    "build_rc": 0,
+    "build_steps": 658,
+    "ctest_rc": 0,
+    "ctest_passed": 198,
+    "ctest_total": 198,
+    "p34_python": {
+      "ran": 47,
+      "passed": 46,
+      "failures": 1,
+      "errors": 0,
+      "rc": 1,
+      "ok": false,
+      "pattern": "test_p34_*.py",
+      "duration_s": 0.516
+    },
+    "validate_repo_quick": {
+      "rc": 1,
+      "passed": 27,
+      "failed": 8,
+      "skipped": 10,
+      "total": 45,
+      "failed_ids": [
+        "json-files",
+        "asset-pipeline-gate",
+        "asset-pipeline-unittest",
+        "repo-hygiene-tests",
+        "repo-hygiene-audit",
+        "ui-recovery-validate",
+        "parity-harness-tests",
+        "placeholder-gate"
+      ],
+      "duration_s": 601.437
+    }
+  },
+  "ok": false,
+  "failed_checks": [
+    "final_verdict.not_stale_p85_sha",
+    "final_verdict.tree_not_p85",
+    "final_verdict.matches_components_head",
+    "final_verdict.blockers_match_components",
+    "report.claims_refreshed_final_verdict",
+    "p93.integrated_on_owner_tip",
+    "host.validate_repo_zero_failures"
+  ]
+}
