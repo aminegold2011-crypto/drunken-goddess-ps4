@@ -1,0 +1,63 @@
+test_auxiliary_controls_three_runs_each (test_p34_compare.P34CommittedEvidenceTests.test_auxiliary_controls_three_runs_each) ... ok
+test_before_after_improves_and_budgets_clear (test_p34_compare.P34CommittedEvidenceTests.test_before_after_improves_and_budgets_clear) ... ok
+test_frame_pacing_headroom (test_p34_compare.P34CommittedEvidenceTests.test_frame_pacing_headroom) ... ok
+test_markdown_has_no_unchecked_boxes (test_p34_compare.P34CommittedEvidenceTests.test_markdown_has_no_unchecked_boxes) ... ok
+test_missing_run_returns_error (test_p34_compare.P34CommittedEvidenceTests.test_missing_run_returns_error) ... ok
+test_ps4_build_path_summary_embedded (test_p34_compare.P34CommittedEvidenceTests.test_ps4_build_path_summary_embedded) ... ok
+test_regenerated_json_and_markdown_byte_identical (test_p34_compare.P34CommittedEvidenceTests.test_regenerated_json_and_markdown_byte_identical) ... ok
+test_schema_labels_and_inputs (test_p34_compare.P34CommittedEvidenceTests.test_schema_labels_and_inputs) ... ok
+test_trace_parity_identical (test_p34_compare.P34CommittedEvidenceTests.test_trace_parity_identical) ... ok
+test_combine_snapshots_median_and_runs (test_p34_compare.P34CompareParserTests.test_combine_snapshots_median_and_runs) ... ok
+test_parse_kv_types (test_p34_compare.P34CompareParserTests.test_parse_kv_types) ... ok
+test_parse_perf_log_rejects_missing_session (test_p34_compare.P34CompareParserTests.test_parse_perf_log_rejects_missing_session) ... ok
+test_parse_perf_log_synthetic (test_p34_compare.P34CompareParserTests.test_parse_perf_log_synthetic) ... ok
+test_build_evidence_end_to_end_synthetic_layout (test_p34_ps4_build_evidence.P34PS4BuildEvidenceParserTests.test_build_evidence_end_to_end_synthetic_layout) ... ok
+test_parse_archive_detects_member_name (test_p34_ps4_build_evidence.P34PS4BuildEvidenceParserTests.test_parse_archive_detects_member_name) ... ok
+test_parse_cmake_cache (test_p34_ps4_build_evidence.P34PS4BuildEvidenceParserTests.test_parse_cmake_cache) ... ok
+test_parse_elf_header_ok (test_p34_ps4_build_evidence.P34PS4BuildEvidenceParserTests.test_parse_elf_header_ok) ... ok
+test_parse_elf_header_rejects_bad_input (test_p34_ps4_build_evidence.P34PS4BuildEvidenceParserTests.test_parse_elf_header_rejects_bad_input) ... ok
+test_compile_flags (test_p34_ps4_build_evidence.P34PS4CommittedEvidenceTests.test_compile_flags) ... ok
+test_markdown_matches_renderer_output (test_p34_ps4_build_evidence.P34PS4CommittedEvidenceTests.test_markdown_matches_renderer_output) ... ok
+test_p81_sample_evidence (test_p34_ps4_build_evidence.P34PS4CommittedEvidenceTests.test_p81_sample_evidence) ... ok
+test_render_artifacts (test_p34_ps4_build_evidence.P34PS4CommittedEvidenceTests.test_render_artifacts) ... ok
+test_schema_and_checks_pass (test_p34_ps4_build_evidence.P34PS4CommittedEvidenceTests.test_schema_and_checks_pass) ... ok
+test_source_hash_matches_current_source (test_p34_ps4_build_evidence.P34PS4CommittedEvidenceTests.test_source_hash_matches_current_source) ... FAIL
+test_low_latency_alternative (test_p34_resolution_budget.AudioModelTests.test_low_latency_alternative) ... ok
+test_recommended_ring_and_latency (test_p34_resolution_budget.AudioModelTests.test_recommended_ring_and_latency) ... ok
+test_streaming_ring_capacity (test_p34_resolution_budget.AudioModelTests.test_streaming_ring_capacity) ... ok
+test_subbudgets_and_cap_gap (test_p34_resolution_budget.AudioModelTests.test_subbudgets_and_cap_gap) ... ok
+test_base_ps4_profile_constants_match_footprint_model (test_p34_resolution_budget.BudgetProfileTests.test_base_ps4_profile_constants_match_footprint_model) ... ok
+test_cli_writes_evidence_identical_to_committed (test_p34_resolution_budget.EvidenceAndEndToEndTests.test_cli_writes_evidence_identical_to_committed) ... ok
+test_committed_frame_samples (test_p34_resolution_budget.EvidenceAndEndToEndTests.test_committed_frame_samples) ... ok
+test_committed_resolution_samples (test_p34_resolution_budget.EvidenceAndEndToEndTests.test_committed_resolution_samples) ... ok
+test_end_to_end_analysis_deterministic (test_p34_resolution_budget.EvidenceAndEndToEndTests.test_end_to_end_analysis_deterministic) ... ok
+test_60fps_and_30fps_budgets (test_p34_resolution_budget.FrameBudgetTests.test_60fps_and_30fps_budgets) ... ok
+test_1080p_base_layout_is_just_under_target (test_p34_resolution_budget.ResolutionTargetTests.test_1080p_base_layout_is_just_under_target) ... ok
+test_1080p_scene_rt_over_target_but_under_cap (test_p34_resolution_budget.ResolutionTargetTests.test_1080p_scene_rt_over_target_but_under_cap) ... ok
+test_720p_layouts_fit_target (test_p34_resolution_budget.ResolutionTargetTests.test_720p_layouts_fit_target) ... ok
+test_frame_sizes (test_p34_resolution_budget.ResolutionTargetTests.test_frame_sizes) ... ok
+test_texture_pool_and_staging_slots (test_p34_resolution_budget.TextureModelTests.test_texture_pool_and_staging_slots) ... ok
+test_decode_ring_slots (test_p34_resolution_budget.VideoModelTests.test_decode_ring_slots) ... ok
+test_prepared_movie_totals_and_stream_rate (test_p34_resolution_budget.VideoModelTests.test_prepared_movie_totals_and_stream_rate) ... ok
+test_empty_input (test_p34_resolution_budget.VsyncSimulationTests.test_empty_input) ... ok
+test_exact_period_work_still_hits_next_vsync (test_p34_resolution_budget.VsyncSimulationTests.test_exact_period_work_still_hits_next_vsync) ... ok
+test_just_over_period_misses_one_vsync (test_p34_resolution_budget.VsyncSimulationTests.test_just_over_period_misses_one_vsync) ... ok
+test_mixed_series_excludes_first_frame_latency (test_p34_resolution_budget.VsyncSimulationTests.test_mixed_series_excludes_first_frame_latency) ... ok
+test_single_period_hits_every_vsync (test_p34_resolution_budget.VsyncSimulationTests.test_single_period_hits_every_vsync) ... ok
+test_three_and_four_period_frames (test_p34_resolution_budget.VsyncSimulationTests.test_three_and_four_period_frames) ... ok
+
+======================================================================
+FAIL: test_source_hash_matches_current_source (test_p34_ps4_build_evidence.P34PS4CommittedEvidenceTests.test_source_hash_matches_current_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a44\work\p95_a44\tests\ps4\test_p34_ps4_build_evidence.py", line 186, in test_source_hash_matches_current_source
+    self.assertEqual(self.data["source"]["sha256"], digest)
+AssertionError: '80db1c7bc15528ef19d9bf92589a203bfac5efa41ade6d5348c01f057fb839cc' != '7179a4b9bd1e7d489be555674b4c7bc6b2637055c674e2eb241871bbc5c929e8'
+- 80db1c7bc15528ef19d9bf92589a203bfac5efa41ade6d5348c01f057fb839cc
++ 7179a4b9bd1e7d489be555674b4c7bc6b2637055c674e2eb241871bbc5c929e8
+
+
+----------------------------------------------------------------------
+Ran 47 tests in 0.451s
+
+FAILED (failures=1)

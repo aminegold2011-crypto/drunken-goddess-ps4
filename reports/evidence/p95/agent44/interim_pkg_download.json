@@ -1,0 +1,171 @@
+{
+  "schema": "dgps4.p93.agent41-audit/1",
+  "tool": "tools/ps4/p93/agent41/verify_p93_agent41.py",
+  "version": "1.0.0",
+  "mode": "fetch",
+  "generated_utc": "2027-01-01T02:12:45Z",
+  "share_url": "https://gofile.io/d/izfkEH6A",
+  "content_code": "izfkEH6A",
+  "checks": [
+    {
+      "group": "delivery",
+      "name": "guest_account_created",
+      "ok": true,
+      "detail": "{'status': 200, 'error': '', 'guest_account_created': True, 'account_id_present': True}"
+    },
+    {
+      "group": "delivery",
+      "name": "website_token_generated",
+      "ok": true,
+      "detail": "wt.obf.js evaluated by node bridge"
+    },
+    {
+      "group": "delivery",
+      "name": "single_file_in_folder",
+      "ok": true,
+      "detail": "entries=['TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg']"
+    },
+    {
+      "group": "delivery",
+      "name": "no_folders_or_multipart_siblings",
+      "ok": true,
+      "detail": "entries=['TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg']"
+    },
+    {
+      "group": "delivery",
+      "name": "filename_is_declared_final",
+      "ok": false,
+      "detail": "got='TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg' want='IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg'"
+    },
+    {
+      "group": "delivery",
+      "name": "filename_clean_final_label",
+      "ok": false,
+      "detail": "got=['TEST/INTERIM/DEBUG label token in filename', 'filename != declared IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg'] want=[]"
+    },
+    {
+      "group": "delivery",
+      "name": "filename_no_split_tokens",
+      "ok": true,
+      "detail": "got=[] want=[]"
+    },
+    {
+      "group": "delivery",
+      "name": "folder_file_size_matches_declared",
+      "ok": true,
+      "detail": "got=2783248384 want=2783248384"
+    },
+    {
+      "group": "delivery",
+      "name": "not_interim_test_package",
+      "ok": false,
+      "detail": "name=TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg size=2783248384"
+    },
+    {
+      "group": "delivery",
+      "name": "download_host_is_gofile",
+      "ok": true,
+      "detail": "store-eu-par-20.gofile.io"
+    },
+    {
+      "group": "delivery",
+      "name": "download_completed",
+      "ok": true,
+      "detail": "2783248384 bytes in 21.41s"
+    },
+    {
+      "group": "delivery",
+      "name": "downloaded_bytes_match_declared",
+      "ok": true,
+      "detail": "got=2783248384 want=2783248384"
+    },
+    {
+      "group": "delivery",
+      "name": "downloaded_sha256_match_declared",
+      "ok": true,
+      "detail": "got='6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191' want='6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191'"
+    },
+    {
+      "group": "delivery",
+      "name": "downloaded_md5_match_declared",
+      "ok": false,
+      "detail": "got='b969116a7c79717b5c768f4bb501d628' want='2ff15c6578807a96f54cb398f18ca41a'"
+    },
+    {
+      "group": "delivery",
+      "name": "gofile_api_md5_matches_download",
+      "ok": true,
+      "detail": "got='b969116a7c79717b5c768f4bb501d628' want='b969116a7c79717b5c768f4bb501d628'"
+    },
+    {
+      "group": "delivery",
+      "name": "pkg_magic_7f434e54",
+      "ok": true,
+      "detail": "got='7f434e54' want='7f434e54'"
+    },
+    {
+      "group": "delivery",
+      "name": "downloaded_bytes_not_interim",
+      "ok": false,
+      "detail": "sha=6c41166548b9588d bytes=2783248384"
+    },
+    {
+      "group": "delivery",
+      "name": "single_pkg_file_on_disk",
+      "ok": true,
+      "detail": "C:\\dgps4-a44\\work\\dl_interim\\TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg"
+    }
+  ],
+  "account": {
+    "status": 200,
+    "error": "",
+    "guest_account_created": true,
+    "account_id_present": true
+  },
+  "wt": {
+    "status": 200,
+    "error": "",
+    "script_bytes": 46012,
+    "script_sha256": "db9ddf45742b624ecd1773088f857964aca26e58957a42aac9c83f7ad29d43fa",
+    "script_path_used": true,
+    "wt_generated": true
+  },
+  "folder": {
+    "content_id_present": true,
+    "children_total": 1,
+    "file_children": 1,
+    "non_file_children": 0,
+    "children_summary": [
+      {
+        "name": "TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg",
+        "size": 2783248384,
+        "type": "file",
+        "md5": "b969116a7c79717b5c768f4bb501d628",
+        "createTime": 1798659678
+      }
+    ]
+  },
+  "file": {
+    "name": "TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg",
+    "size": 2783248384,
+    "md5": "b969116a7c79717b5c768f4bb501d628",
+    "createTime": 1798659678,
+    "download_link_host": "store-eu-par-20.gofile.io"
+  },
+  "download": {
+    "path": "C:\\dgps4-a44\\work\\dl_interim\\TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg",
+    "bytes": 2783248384,
+    "sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191",
+    "md5": "b969116a7c79717b5c768f4bb501d628",
+    "magic_hex": "7f434e54",
+    "elapsed_s": 21.41,
+    "mib_per_s": 123.98
+  },
+  "summary": {
+    "total": 18,
+    "passed": 13,
+    "failed": 5,
+    "verdict": "FAIL"
+  },
+  "finished_utc": "2027-01-01T02:13:08Z"
+}

@@ -1,0 +1,204 @@
+{
+  "schema": "dgps4.p95.agent44.boot-slice-differential.v1",
+  "cli": "C:\\dgps4-a44\\work\\p95_a44_build\\bin\\dg_boot_slice_cli.exe",
+  "cli_sha256": "c07623cd815e9fc1463df5d70ac39a9500c7234cc606800ddd93b33bfbbbdda3",
+  "cases": {
+    "canonical_full": {
+      "rc": 0,
+      "summary": {
+        "ok": true,
+        "reached_title": true,
+        "error_code": "",
+        "error_detail": "",
+        "error": "",
+        "ticks": 2482,
+        "final_phase": "title",
+        "entered_states": [
+          "boot_checks",
+          "loading",
+          "boot_notice",
+          "boot_logo",
+          "language_select",
+          "title"
+        ],
+        "trace": {
+          "lines": 35,
+          "entries": 26,
+          "hash": "f476557f2ade1144"
+        },
+        "logo": {
+          "variant": "EN",
+          "uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+          "played": true,
+          "finished": true,
+          "duration_seconds": 40.541667
+        }
+      },
+      "assets_loaded": 12,
+      "assets_total": 12,
+      "stdout_tail": "ok=true\nreached_title=true\nfinal_phase=title\nentered_states=boot_checks,loading,boot_notice,boot_logo,language_select,title\nticks=2482\ntrace_lines=35\ntrace_hash=f476557f2ade1144\nassets_loaded=12/12\nactive_language=en\nui_language=en\nlogo_uri=Movie/Logo/T_PRERENDER_OP_EN.mp4\nlogo_played=true\nsave_mode=memory\nsave_recovered=false\nsave_writes=2\nerror_code=\nerror="
+    },
+    "canonical_minus_all_3_boot_pins": {
+      "rc": 1,
+      "summary": {
+        "ok": false,
+        "reached_title": false,
+        "error_code": "AssetMissing",
+        "error_detail": "missing asset: Boot.umap",
+        "error": "AssetMissing: missing asset: Boot.umap",
+        "ticks": 1,
+        "final_phase": "error",
+        "entered_states": [
+          "boot_checks",
+          "loading",
+          "error"
+        ],
+        "trace": {
+          "lines": 9,
+          "entries": 9,
+          "hash": "8aa089cfd8f274bd"
+        },
+        "logo": {
+          "variant": "",
+          "uri": "",
+          "played": false,
+          "finished": false,
+          "duration_seconds": 0.0
+        }
+      },
+      "assets_loaded": 0,
+      "assets_total": 12,
+      "stdout_tail": "ok=false\nreached_title=false\nfinal_phase=error\nentered_states=boot_checks,loading,error\nticks=1\ntrace_lines=9\ntrace_hash=8aa089cfd8f274bd\nassets_loaded=0/12\nactive_language=en\nui_language=en\nlogo_uri=\nlogo_played=false\nsave_mode=memory\nsave_recovered=false\nsave_writes=0\nerror_code=AssetMissing\nerror=AssetMissing: missing asset: Boot.umap"
+    },
+    "canonical_minus_blueprint_probe": {
+      "rc": 1,
+      "summary": {
+        "ok": false,
+        "reached_title": false,
+        "error_code": "AssetMissing",
+        "error_detail": "missing asset: Boot.umap",
+        "error": "AssetMissing: missing asset: Boot.umap",
+        "ticks": 1,
+        "final_phase": "error",
+        "entered_states": [
+          "boot_checks",
+          "loading",
+          "error"
+        ],
+        "trace": {
+          "lines": 9,
+          "entries": 9,
+          "hash": "8aa089cfd8f274bd"
+        },
+        "logo": {
+          "variant": "",
+          "uri": "",
+          "played": false,
+          "finished": false,
+          "duration_seconds": 0.0
+        }
+      },
+      "assets_loaded": 0,
+      "assets_total": 12,
+      "stdout_tail": "ok=false\nreached_title=false\nfinal_phase=error\nentered_states=boot_checks,loading,error\nticks=1\ntrace_lines=9\ntrace_hash=8aa089cfd8f274bd\nassets_loaded=0/12\nactive_language=en\nui_language=en\nlogo_uri=\nlogo_played=false\nsave_mode=memory\nsave_recovered=false\nsave_writes=0\nerror_code=AssetMissing\nerror=AssetMissing: missing asset: Boot.umap"
+    },
+    "canonical_minus_title_event_script": {
+      "rc": 1,
+      "summary": {
+        "ok": false,
+        "reached_title": false,
+        "error_code": "AssetMissing",
+        "error_detail": "missing asset: CS_Title_NewGame",
+        "error": "AssetMissing: missing asset: CS_Title_NewGame",
+        "ticks": 1,
+        "final_phase": "error",
+        "entered_states": [
+          "boot_checks",
+          "loading",
+          "error"
+        ],
+        "trace": {
+          "lines": 9,
+          "entries": 9,
+          "hash": "7a16c07247bdba74"
+        },
+        "logo": {
+          "variant": "",
+          "uri": "",
+          "played": false,
+          "finished": false,
+          "duration_seconds": 0.0
+        }
+      },
+      "assets_loaded": 0,
+      "assets_total": 12,
+      "stdout_tail": "ok=false\nreached_title=false\nfinal_phase=error\nentered_states=boot_checks,loading,error\nticks=1\ntrace_lines=9\ntrace_hash=7a16c07247bdba74\nassets_loaded=0/12\nactive_language=en\nui_language=en\nlogo_uri=\nlogo_played=false\nsave_mode=memory\nsave_recovered=false\nsave_writes=0\nerror_code=AssetMissing\nerror=AssetMissing: missing asset: CS_Title_NewGame"
+    },
+    "canonical_minus_video_inventory": {
+      "rc": 1,
+      "summary": {
+        "ok": false,
+        "reached_title": false,
+        "error_code": "MediaPlaybackFailed",
+        "error_detail": "logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: C:/dgps4-a44/work/canon_uroot/uroot/analysis/video/video_inventory.json",
+        "error": "MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: C:/dgps4-a44/work/canon_uroot/uroot/analysis/video/video_inventory.json",
+        "ticks": 48,
+        "final_phase": "error",
+        "entered_states": [
+          "boot_checks",
+          "loading",
+          "boot_notice",
+          "boot_logo",
+          "error"
+        ],
+        "trace": {
+          "lines": 26,
+          "entries": 17,
+          "hash": "66195b6d09e85c03"
+        },
+        "logo": {
+          "variant": "EN",
+          "uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+          "played": true,
+          "finished": false,
+          "duration_seconds": 0.0
+        }
+      },
+      "assets_loaded": 12,
+      "assets_total": 12,
+      "stdout_tail": "ok=false\nreached_title=false\nfinal_phase=error\nentered_states=boot_checks,loading,boot_notice,boot_logo,error\nticks=48\ntrace_lines=26\ntrace_hash=66195b6d09e85c03\nassets_loaded=12/12\nactive_language=en\nui_language=en\nlogo_uri=Movie/Logo/T_PRERENDER_OP_EN.mp4\nlogo_played=true\nsave_mode=memory\nsave_recovered=false\nsave_writes=0\nerror_code=MediaPlaybackFailed\nerror=MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: C:/dgps4-a44/work/canon_uroot/uroot/analysis/video/video_inventory.json"
+    },
+    "interim_6c411665_full": {
+      "rc": 1,
+      "summary": {
+        "ok": false,
+        "reached_title": false,
+        "error_code": "AssetMissing",
+        "error_detail": "missing asset: Boot.umap",
+        "error": "AssetMissing: missing asset: Boot.umap",
+        "ticks": 1,
+        "final_phase": "error",
+        "entered_states": [
+          "boot_checks",
+          "loading",
+          "error"
+        ],
+        "trace": {
+          "lines": 9,
+          "entries": 9,
+          "hash": "8aa089cfd8f274bd"
+        },
+        "logo": {
+          "variant": "",
+          "uri": "",
+          "played": false,
+          "finished": false,
+          "duration_seconds": 0.0
+        }
+      },
+      "assets_loaded": 0,
+      "assets_total": 12,
+      "stdout_tail": "ok=false\nreached_title=false\nfinal_phase=error\nentered_states=boot_checks,loading,error\nticks=1\ntrace_lines=9\ntrace_hash=8aa089cfd8f274bd\nassets_loaded=0/12\nactive_language=en\nui_language=en\nlogo_uri=\nlogo_played=false\nsave_mode=memory\nsave_recovered=false\nsave_writes=0\nerror_code=AssetMissing\nerror=AssetMissing: missing asset: Boot.umap"
+    }
+  }
+}

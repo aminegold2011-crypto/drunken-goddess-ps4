@@ -1,0 +1,287 @@
+{
+  "schema": "dgps4.p95.agent44.payload-audit.v1",
+  "canonical_root": {
+    "root": "C:\\dgps4-a44\\work\\canon_uroot\\uroot",
+    "file_count": 422,
+    "total_bytes": 2762823233
+  },
+  "interim_root": {
+    "root": "C:\\dgps4-a44\\work\\interim_uroot\\uroot",
+    "file_count": 419,
+    "total_bytes": 2761293162
+  },
+  "boot_pins_canonical": {
+    "analysis/gameplay/blueprint_probe.json": {
+      "present": true,
+      "bytes": 119926,
+      "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+      "matches_expected": true
+    },
+    "analysis/gameplay/extracted/event_scripts/title.json": {
+      "present": true,
+      "bytes": 8457,
+      "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+      "matches_expected": true
+    },
+    "analysis/video/video_inventory.json": {
+      "present": true,
+      "bytes": 491557,
+      "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+      "matches_expected": true
+    }
+  },
+  "boot_pins_interim": {
+    "analysis/gameplay/blueprint_probe.json": {
+      "present": false
+    },
+    "analysis/gameplay/extracted/event_scripts/title.json": {
+      "present": false
+    },
+    "analysis/video/video_inventory.json": {
+      "present": false
+    }
+  },
+  "canonical_prepared_manifests": [
+    {
+      "path": "analysis/video/prepared_movies_manifest.json",
+      "bytes": 292017,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "is_uniform720_370f53cf": true
+    },
+    {
+      "path": "assets/prepared_movies_manifest.json",
+      "bytes": 292017,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "is_uniform720_370f53cf": true
+    },
+    {
+      "path": "movies/prepared_movies_manifest.json",
+      "bytes": 292017,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "is_uniform720_370f53cf": true
+    }
+  ],
+  "tracked_repo_prepared_manifest": {
+    "path": "C:\\dgps4-a44\\work\\p95_a44\\analysis\\video\\prepared_movies_manifest.json",
+    "bytes": 165744,
+    "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+    "is_stale_1df0c144": true,
+    "is_uniform720_370f53cf": false
+  },
+  "canonical_shaders": [
+    {
+      "name": "clear.frag.sb",
+      "bytes": 240,
+      "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+      "contains_nul": true,
+      "contains_program_files_git": false
+    },
+    {
+      "name": "dg_2d.frag.sb",
+      "bytes": 340,
+      "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+      "contains_nul": true,
+      "contains_program_files_git": false
+    },
+    {
+      "name": "dg_2d.vert.sb",
+      "bytes": 228,
+      "sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+      "contains_nul": true,
+      "contains_program_files_git": false
+    },
+    {
+      "name": "dg_scene3d.frag.sb",
+      "bytes": 384,
+      "sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+      "contains_nul": true,
+      "contains_program_files_git": false
+    },
+    {
+      "name": "dg_scene3d.vert.sb",
+      "bytes": 308,
+      "sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+      "contains_nul": true,
+      "contains_program_files_git": false
+    },
+    {
+      "name": "tri_static.frag.sb",
+      "bytes": 248,
+      "sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+      "contains_nul": true,
+      "contains_program_files_git": false
+    },
+    {
+      "name": "tri_static.vert.sb",
+      "bytes": 304,
+      "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c",
+      "contains_nul": true,
+      "contains_program_files_git": false
+    }
+  ],
+  "canonical_eboot": {
+    "present": true,
+    "bytes": 6904240,
+    "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "magic_hex": "4f153d1d",
+    "count_program_files": 0,
+    "count_program_files_git": 0,
+    "count_app0_assets_shaders": 1,
+    "app0_assets_shaders_offset_hex": "0x5452f5",
+    "app0_assets_shaders_nul_terminated": true,
+    "count_OPENH264": 2,
+    "count_WelsCreateDecoder": 0,
+    "contains_OPENH264_OFF_msg": true,
+    "count_ps4_gnm_device": 39,
+    "count_gnm_scene3d": 0
+  },
+  "interim_eboot": {
+    "present": true,
+    "bytes": 6372928,
+    "sha256": "7922a2a2d695c710905ce5bf7639705bba3fbe6f680b4c6b3022d599732f716f",
+    "magic_hex": "4f153d1d",
+    "count_program_files": 1,
+    "count_program_files_git": 1,
+    "count_app0_assets_shaders": 1,
+    "app0_assets_shaders_offset_hex": "0x4d7e9f",
+    "app0_assets_shaders_nul_terminated": true,
+    "count_OPENH264": 2,
+    "count_WelsCreateDecoder": 0,
+    "contains_OPENH264_OFF_msg": true,
+    "count_ps4_gnm_device": 39,
+    "count_gnm_scene3d": 0
+  },
+  "interim_prepared_manifests": [
+    {
+      "path": "analysis/video/prepared_movies_manifest.json",
+      "bytes": 165744,
+      "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+      "is_stale_1df0c144": true
+    },
+    {
+      "path": "assets/prepared_movies_manifest.json",
+      "bytes": 165744,
+      "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+      "is_stale_1df0c144": true
+    },
+    {
+      "path": "movies/prepared_movies_manifest.json",
+      "bytes": 165744,
+      "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+      "is_stale_1df0c144": true
+    }
+  ],
+  "movie_manifest": {
+    "schema": "dgps4.prepared-movies.v1",
+    "policy": "uniform720",
+    "generated_utc": "2026-12-31T23:57:58Z",
+    "source_manifest": {
+      "schema": "dgps4.video-extraction.v1",
+      "path": "analysis/video/extracted_manifest.json",
+      "sha256": "5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b",
+      "videos": 85
+    },
+    "summary": {
+      "inputs": 85,
+      "outputs": 85,
+      "passed": 85,
+      "failed": 0,
+      "actions": {
+        "transcode": 85
+      },
+      "escalated": 0,
+      "input_audio_tracks": 84,
+      "input_bytes": 484012981,
+      "output_bytes": 118386369,
+      "output_ratio": 0.244593,
+      "input_duration_seconds": 354.18329,
+      "output_duration_seconds": 354.183332,
+      "output_resolutions": {
+        "1280x720": 85
+      },
+      "output_video_profiles": {
+        "High@L4.0": 85
+      },
+      "checks": {
+        "probe_ok": 85,
+        "faststart_ok": 85,
+        "decode_ok": 85,
+        "frames_ok": 85,
+        "fps_ok": 85,
+        "duration_ok": 85,
+        "audio_ok": 85,
+        "no_ctts_ok": 85
+      },
+      "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+      "pack_digest_recipe": "sha256 over ASCII lines 'index\\taction\\tinput_sha256\\toutput_sha256\\toutput_bytes\\n' for index 0..84 in ascending order",
+      "wall_seconds": 14.341
+    },
+    "video_count": 85,
+    "outputs": {
+      "checked": 85,
+      "missing": [],
+      "mismatches": [],
+      "total_output_bytes": 118386369,
+      "summary_output_bytes": 118386369,
+      "layout_1280x720_High_L4_0_count": 85,
+      "pack_digest_recomputed": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+      "pack_digest_expected": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+      "pack_digest_matches": true,
+      "input_mismatches_vs_video_inventory": [],
+      "input_bytes_sum": 484012981
+    }
+  },
+  "original_game": {
+    "root": "C:\\dgps4-cache\\original",
+    "exe": {
+      "path_exists": true,
+      "bytes": 151393064,
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "matches_pin": true
+    },
+    "pak": {
+      "bytes": 592471391,
+      "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+      "matches_inventory": true,
+      "matches_5ce71aed": true
+    },
+    "movie_payloads": {
+      "checked": 85,
+      "sha256_matched": 85,
+      "mismatches": [],
+      "total_bytes": 484012981,
+      "inventory_total_bytes": 484012981
+    },
+    "boot_pin_provenance": {
+      "blueprint_probe": {
+        "schema": "dgps4.blueprint_probe/1",
+        "paks_dir": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks",
+        "packages_scanned": 4201,
+        "packages_ok": 4201,
+        "packages_failed": 0,
+        "blueprint_classes": 275,
+        "widget_classes": 101,
+        "entries_len": 275,
+        "entry_package_prefix_/Game/ count": 272
+      },
+      "title_event_script": {
+        "assetCount": 4,
+        "assets": [
+          "CS_Title_Continue",
+          "CS_Title_Exit",
+          "CS_Title_NewGame",
+          "CS_Title_Settings"
+        ],
+        "classes": [
+          "CBS_ScriptAsset"
+        ]
+      },
+      "video_inventory": {
+        "schema": "drunken-goddess-ps4/video-inventory/v1",
+        "movie_count": 85,
+        "pak_sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+        "pak_size_bytes": 592471391
+      }
+    }
+  }
+}

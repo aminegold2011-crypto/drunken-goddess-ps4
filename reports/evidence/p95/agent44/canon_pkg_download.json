@@ -1,0 +1,171 @@
+{
+  "schema": "dgps4.p93.agent41-audit/1",
+  "tool": "tools/ps4/p93/agent41/verify_p93_agent41.py",
+  "version": "1.0.0",
+  "mode": "fetch",
+  "generated_utc": "2027-01-01T02:05:46Z",
+  "share_url": "https://gofile.io/d/mIkbc6ge",
+  "content_code": "mIkbc6ge",
+  "checks": [
+    {
+      "group": "delivery",
+      "name": "guest_account_created",
+      "ok": true,
+      "detail": "{'status': 200, 'error': '', 'guest_account_created': True, 'account_id_present': True}"
+    },
+    {
+      "group": "delivery",
+      "name": "website_token_generated",
+      "ok": true,
+      "detail": "wt.obf.js evaluated by node bridge"
+    },
+    {
+      "group": "delivery",
+      "name": "single_file_in_folder",
+      "ok": true,
+      "detail": "entries=['IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg']"
+    },
+    {
+      "group": "delivery",
+      "name": "no_folders_or_multipart_siblings",
+      "ok": true,
+      "detail": "entries=['IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg']"
+    },
+    {
+      "group": "delivery",
+      "name": "filename_is_declared_final",
+      "ok": true,
+      "detail": "got='IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg' want='IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg'"
+    },
+    {
+      "group": "delivery",
+      "name": "filename_clean_final_label",
+      "ok": true,
+      "detail": "got=[] want=[]"
+    },
+    {
+      "group": "delivery",
+      "name": "filename_no_split_tokens",
+      "ok": true,
+      "detail": "got=[] want=[]"
+    },
+    {
+      "group": "delivery",
+      "name": "folder_file_size_matches_declared",
+      "ok": true,
+      "detail": "got=2784952320 want=2784952320"
+    },
+    {
+      "group": "delivery",
+      "name": "not_interim_test_package",
+      "ok": true,
+      "detail": "name=IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg size=2784952320"
+    },
+    {
+      "group": "delivery",
+      "name": "download_host_is_gofile",
+      "ok": true,
+      "detail": "store-eu-par-22.gofile.io"
+    },
+    {
+      "group": "delivery",
+      "name": "download_completed",
+      "ok": true,
+      "detail": "2784952320 bytes in 19.62s"
+    },
+    {
+      "group": "delivery",
+      "name": "downloaded_bytes_match_declared",
+      "ok": true,
+      "detail": "got=2784952320 want=2784952320"
+    },
+    {
+      "group": "delivery",
+      "name": "downloaded_sha256_match_declared",
+      "ok": true,
+      "detail": "got='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755' want='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755'"
+    },
+    {
+      "group": "delivery",
+      "name": "downloaded_md5_match_declared",
+      "ok": true,
+      "detail": "got='2ff15c6578807a96f54cb398f18ca41a' want='2ff15c6578807a96f54cb398f18ca41a'"
+    },
+    {
+      "group": "delivery",
+      "name": "gofile_api_md5_matches_download",
+      "ok": true,
+      "detail": "got='2ff15c6578807a96f54cb398f18ca41a' want='2ff15c6578807a96f54cb398f18ca41a'"
+    },
+    {
+      "group": "delivery",
+      "name": "pkg_magic_7f434e54",
+      "ok": true,
+      "detail": "got='7f434e54' want='7f434e54'"
+    },
+    {
+      "group": "delivery",
+      "name": "downloaded_bytes_not_interim",
+      "ok": true,
+      "detail": "sha=c1d9a22a29b881b2 bytes=2784952320"
+    },
+    {
+      "group": "delivery",
+      "name": "single_pkg_file_on_disk",
+      "ok": true,
+      "detail": "C:\\dgps4-a44\\work\\dl_canon\\DRUNKENGODDESS00.pkg"
+    }
+  ],
+  "account": {
+    "status": 200,
+    "error": "",
+    "guest_account_created": true,
+    "account_id_present": true
+  },
+  "wt": {
+    "status": 200,
+    "error": "",
+    "script_bytes": 46012,
+    "script_sha256": "db9ddf45742b624ecd1773088f857964aca26e58957a42aac9c83f7ad29d43fa",
+    "script_path_used": true,
+    "wt_generated": true
+  },
+  "folder": {
+    "content_id_present": true,
+    "children_total": 1,
+    "file_children": 1,
+    "non_file_children": 0,
+    "children_summary": [
+      {
+        "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "size": 2784952320,
+        "type": "file",
+        "md5": "2ff15c6578807a96f54cb398f18ca41a",
+        "createTime": 1798764262
+      }
+    ]
+  },
+  "file": {
+    "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "size": 2784952320,
+    "md5": "2ff15c6578807a96f54cb398f18ca41a",
+    "createTime": 1798764262,
+    "download_link_host": "store-eu-par-22.gofile.io"
+  },
+  "download": {
+    "path": "C:\\dgps4-a44\\work\\dl_canon\\DRUNKENGODDESS00.pkg",
+    "bytes": 2784952320,
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "md5": "2ff15c6578807a96f54cb398f18ca41a",
+    "magic_hex": "7f434e54",
+    "elapsed_s": 19.62,
+    "mib_per_s": 135.37
+  },
+  "summary": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "verdict": "PASS"
+  },
+  "finished_utc": "2027-01-01T02:06:09Z"
+}

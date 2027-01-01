@@ -1,0 +1,105 @@
+{
+  "schema": "dgps4.p95.agent44.bundle-audit.v1",
+  "worktree": "C:\\dgps4-a44\\work\\p95_a44",
+  "head": "2c594d427ecd8ce812937b0572227aa940326d69",
+  "evidence_manifest": {
+    "schema": "dgps4.p85.evidence-manifest.v1",
+    "generated_at": "2027-01-01T01:17:33Z",
+    "file_count_declared": 44,
+    "files_listed": 44,
+    "missing": [],
+    "hash_or_size_mismatches": [],
+    "verified_ok": 44,
+    "extra_files_not_in_manifest": [
+      "components.json",
+      "evidence_manifest.json"
+    ]
+  },
+  "components": {
+    "path": "analysis/release_gate/final/components.json",
+    "bytes": 50792,
+    "sha256": "4fda8ec01d2bcc67fb05ee389cc424e3697c50c413671c05198f917caacef120",
+    "schema": "dgps4.p85.release-gate-components.v1",
+    "generated_utc": "2027-01-01T01:17:33Z",
+    "candidate_tree": {
+      "head": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+      "branch": "agent-2/p95"
+    },
+    "component_count": 13,
+    "status_counts": {
+      "FAIL": 4,
+      "BLOCKED": 5,
+      "PASS": 4
+    },
+    "blocker_count": 19,
+    "gate_run_comparison": {
+      "blockers_equal": true,
+      "committed_blocker_count": 19,
+      "gate_run_blocker_count": 19,
+      "verdict": "BLOCKED",
+      "exit_code": 2,
+      "release_ready": false,
+      "host_checks_passed": false
+    }
+  },
+  "stale_committed_final_verdict": {
+    "path": "analysis/release_gate/final_verdict.json",
+    "bytes": 25856,
+    "sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304",
+    "schema": "dgps4.p85.release-gate-verdict.v1",
+    "generated_utc": "2026-12-30T15:41:38Z",
+    "verdict_status": "BLOCKED",
+    "exit_code": 2,
+    "release_ready": false,
+    "blocker_count": 15,
+    "tree": {
+      "head": "df88f5dd0d5d06f03e421d0278679261cf76d727",
+      "branch": "agent-2/p85",
+      "dirty": false,
+      "error": "",
+      "label": "agent-2/p85 final candidate"
+    },
+    "p85_baseline_sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304",
+    "is_stale_p85_snapshot": true
+  },
+  "refresh_run": {
+    "generated_utc": "2027-01-01T01:17:33Z",
+    "tool": "tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py",
+    "tool_sha256_recorded": "8be7ca933f2b329bdf8f1fef937310083bacce0e90f11635229d4a89bea5779d",
+    "tool_sha256_current": "8be7ca933f2b329bdf8f1fef937310083bacce0e90f11635229d4a89bea5779d",
+    "tool_sha_matches": true,
+    "tree": {
+      "head": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+      "branch": "agent-2/p95",
+      "dirty_at_start": false,
+      "tree_label": "p95-owner-4bf6eace"
+    },
+    "argv": [
+      "p95_refresh_final_evidence_agent4.py",
+      "--repo-root",
+      ".",
+      "--out-dir",
+      "analysis/release_gate/final",
+      "--tree-label",
+      "p95-owner-4bf6eace",
+      "--build-dir",
+      "C:\\Users\\RDP\\AppData\\Local\\Temp\\p95_build_a2",
+      "--p31-full-tests"
+    ]
+  },
+  "owner_report_claims": {
+    "mentions_final_verdict_path": true,
+    "mentions_refreshed_bundle": true
+  },
+  "git": {
+    "head": "2c594d427ecd8ce812937b0572227aa940326d69",
+    "tag_ps4_fake_pkg_v2_1": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+    "tip_is_ancestor_of_main": false,
+    "p30_75e5882_is_ancestor_of_tip": false,
+    "p16_7fbce423_is_ancestor_of_tip": false,
+    "tag_contains_declared_source_5ad3c14a": false,
+    "tag_merge_base_with_5ad3c14a": "a8fc9f2a99a2a44a6eb0f12235395ec40e551abf",
+    "tag_tree_file_count": 1588,
+    "tip_tree_file_count": 2837
+  }
+}

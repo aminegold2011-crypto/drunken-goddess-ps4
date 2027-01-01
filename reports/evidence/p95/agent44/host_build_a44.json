@@ -1,0 +1,75 @@
+{
+  "schema": "dgps4.p95.agent44.host-build.v1",
+  "worktree": "C:\\dgps4-a44\\work\\p95_a44",
+  "worktree_head": "2c594d427ecd8ce812937b0572227aa940326d69",
+  "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/build_host.ps1 -Config Release -CxxStandard 20 -Generator Ninja -BuildDir C:\\dgps4-a44\\work\\p95_a44_build",
+  "toolchain": {
+    "cmake": "3.31.6",
+    "ninja": "1.13.2",
+    "g++": "14.2.0 (MinGW-Builds x86_64-posix-seh-rev2)",
+    "python": "3.12.10"
+  },
+  "build_rc": 0,
+  "build_steps": 658,
+  "ctest": {
+    "ran": 198,
+    "passed": 198,
+    "failed": 0,
+    "rc": 0,
+    "duration_s": 77.13,
+    "log_line": "100% tests passed, 0 tests failed out of 198"
+  },
+  "dg_boot_slice_cli": {
+    "built": true,
+    "path": "C:\\dgps4-a44\\work\\p95_a44_build\\bin\\dg_boot_slice_cli.exe"
+  },
+  "independent_python_suites": {
+    "p34_python_tests": {
+      "ran": 47,
+      "passed": 46,
+      "failures": 1,
+      "rc": 1,
+      "failing_test": "test_p34_ps4_build_evidence.P34PS4CommittedEvidenceTests.test_source_hash_matches_current_source",
+      "detail": "committed 80db1c7bc15528ef19d9bf92589a203bfac5efa41ade6d5348c01f057fb839cc != current 7179a4b9bd1e7d489be555674b4c7bc6b2637055c674e2eb241871bbc5c929e8"
+    },
+    "agent51_live_release_tests": {
+      "ran": 17,
+      "passed": 17,
+      "rc": 0
+    },
+    "agent56_bundle_tests": {
+      "ran": 11,
+      "passed": 11,
+      "rc": 0
+    }
+  },
+  "note": "p34 source-hash pin stale vs current src/video/software_backend.cpp (7179a4b9); validate_repo.py --quick was not re-run locally; owner bundle records 27 PASS/8 FAIL/10 SKIP and gate reproduced the 6 unexpected blockers from committed evidence. Standalone strict placeholder scan independently passed 0 findings/292 files.",
+  "validate_repo_quick_committed": {
+    "source": "analysis/release_gate/final/validate_repo_quick.json (owner refresh bundle, not re-run locally)",
+    "summary": {
+      "total": 45,
+      "passed": 27,
+      "failed": 8,
+      "skipped": 10,
+      "elapsed_s": 601.327
+    },
+    "failed_ids": [
+      "json-files",
+      "asset-pipeline-gate",
+      "asset-pipeline-unittest",
+      "repo-hygiene-tests",
+      "repo-hygiene-audit",
+      "ui-recovery-validate",
+      "parity-harness-tests",
+      "placeholder-gate"
+    ],
+    "unexpected_failures_used_as_blockers": [
+      "json-files",
+      "asset-pipeline-gate",
+      "asset-pipeline-unittest",
+      "ui-recovery-validate",
+      "parity-harness-tests",
+      "placeholder-gate"
+    ]
+  }
+}
