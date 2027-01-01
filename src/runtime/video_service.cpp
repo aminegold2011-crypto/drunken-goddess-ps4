@@ -932,14 +932,28 @@ VideoServiceUpdateResult VideoService::update(double deltaSeconds) {
   // device clock timeline stays monotonic (VideoPlayer computes the lap from
   // the unwrapped audio master time). Not needed when this update ends
   // playback; play() from Ended restarts the source at t=0 itself.
+  //
+  // The audio clock timeline keeps running across laps, so the player's
+  // clip-local time on the wrap tick is (masterTime - lap * duration), i.e.
+  // the small overshoot epsilon past the loop boundary. The PCM source must
+  // restart at that same local position (not at 0), matching the frames the
+  // video skips at the head of the new lap; restarting at 0 kept audio behind
+  // video by epsilon for the whole lap. Underrun debt accumulated at the end
+  // of the previous lap (tail silence when audio is shorter than video) is
+  // also cleared here: it belongs to the old lap and must not make the feeder
+  // drop frames at the head of the new lap.
   if (upd.loopsCrossed > 0 && !upd.ended && currentHasAudio_ &&
       config_.movieAudioEnabled && movieAudio_.isPrepared()) {
+    const double loopPosition = player_.positionSeconds();
     std::string audioError;
-    if (!movieAudio_.start(0.0, &audioError)) {
+    if (!movieAudio_.start(loopPosition, &audioError)) {
       lastError_ = "loop restart failed: " +
                    (audioError.empty()
                         ? std::string("movie audio restart failed")
                         : audioError);
+    } else {
+      ps4AudioClock_.clearDebt();
+      movieAudio_.clearRepayment();
     }
   }
 

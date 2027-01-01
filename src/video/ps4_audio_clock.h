@@ -111,6 +111,13 @@ class Ps4AudioOutClock final : public AudioClock {
     return (flags_.load(std::memory_order_acquire) & kFlagPlaying) != 0;
   }
 
+  // Clears accumulated underrun debt without moving the device timeline.
+  // Used at loop wrap: tail silence from the previous lap (audio shorter
+  // than video) must not make the feeder drop frames at the head of the new
+  // lap once the PCM source has been repositioned to the loop-local time.
+  // Safe from the game thread while the audio thread submits grains.
+  void clearDebt() noexcept;
+
   void setAvSyncOffsetMs(double offsetMs) noexcept;
   double avSyncOffsetMs() const noexcept {
     return bitsToDouble(avOffsetBits_.load(std::memory_order_relaxed));
