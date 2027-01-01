@@ -1,0 +1,29 @@
+{
+  "source": "synthetic long-format fixture (not original game text)",
+  "default_language": "en",
+  "languages": ["en", "ja", "zh-Hans", "ko", "fr"],
+  "fallback": {
+    "zh-Hans": ["en"],
+    "ko": ["en", "ja"]
+  },
+  "records": [
+    {"namespace": "UI", "key": "MENU.START", "lang": "en", "text": "Start Synthetic Game"},
+    {"namespace": "UI", "key": "MENU.START", "lang": "ja", "text": "合成ゲームを開始"},
+    {"namespace": "UI", "key": "MENU.START", "lang": "zh-hans", "text": "开始合成游戏"},
+    {"namespace": "UI", "key": "MENU.START", "lang": "ko", "text": "합성 게임 시작"},
+
+    {"namespace": "UI", "key": "HUD.SCORE", "lang": "en", "text": "Score: {score}"},
+    {"namespace": "UI", "key": "HUD.SCORE", "lang": "ja", "text": "スコア: {score}"},
+    {"namespace": "UI", "key": "HUD.SCORE", "lang": "zh-Hans", "text": "分数：{score}"},
+    {"namespace": "UI", "key": "HUD.SCORE", "lang": "ko", "text": "점수: {score}"},
+    {"namespace": "UI", "key": "HUD.SCORE", "lang": "fr", "text": "Score : {score}"},
+
+    {"namespace": "UI", "key": "DIALOG.GREET", "lang": "en", "text": "Hello, {player}! You have {count} coins."},
+    {"namespace": "UI", "key": "DIALOG.GREET", "lang": "ja", "text": "{player}さん、こんにちは！コインは{count}枚です。"},
+
+    {"namespace": "UI", "key": "NOTE.EMPTY", "lang": "en", "text": ""},
+
+    {"namespace": "UI", "key": "NOTE.NULL", "lang": "en", "text": null},
+    {"namespace": "UI", "key": "NOTE.NULL", "lang": "ja", "text": "合成メモ"}
+  ]
+}
