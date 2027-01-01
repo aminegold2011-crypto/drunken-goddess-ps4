@@ -511,8 +511,11 @@ DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
     const ScenarioResult with_runner = run_full_round_scenario(20261229, runner);
     const ScenarioResult memory_runner = run_full_round_scenario(20261229);
     DG_CHECK_EQ(with_runner.ticks, 32ULL);
-    DG_CHECK_EQ(with_runner.trace.size(), static_cast<std::size_t>(577));
-    DG_CHECK_EQ(with_runner.trace_hash, std::string("9f4a407c8322093e"));
+    // fix12 agent-30 cross-review: default bIsRecoverCoinFlip=false takes
+    // Bust @6168 (no WB_CoinFlip_C @4963 row), so the a25 577-entry trace
+    // becomes 576 entries / b4a8abc94d70b79f.
+    DG_CHECK_EQ(with_runner.trace.size(), static_cast<std::size_t>(576));
+    DG_CHECK_EQ(with_runner.trace_hash, std::string("b4a8abc94d70b79f"));
     DG_CHECK(with_runner.trace_text == memory_runner.trace_text);
     // The decoded runner does not alter the observed session trace, while the
     // 56 dispatched session scripts really execute through ScriptVm. fix12 F2

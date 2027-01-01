@@ -373,12 +373,13 @@ int main() {
   CHECK(round.ticks == 32);
   // p95 merged golden + fix12 (p20 recovered bar rules/state machine + p86
   // scoring + p87 level runtime + fix12 P03-C overkill wiring + F1/F2 result
-  // flow): 577 trace entries, 32 ticks, hash 9f4a407c8322093e. fix12 F1/F2
-  // (agent-25) rebuilds T26/T27 from the original Kismet and decoded scripts
-  // (+9 rows vs the 568-entry pre-F1/F2 trace: single async CS_Battle_Win at
-  // T26, decoded result commands, Delay(3.0)/Out Coin UI/Turn.End; CS_Battle_Draw
-  // completion drives AddCoinBattleWin/HideCoinUI/RestartMainGame at T27).
-  CHECK(round.trace.size() == 577);
+  // flow): 576 trace entries, 32 ticks, hash b4a8abc94d70b79f. fix12 F1/F2
+  // (agent-25) rebuilt T26/T27 from the original Kismet and decoded scripts
+  // (577 rows / 9f4a407c8322093e); agent-30 cross-review removed the
+  // WB_CoinFlip_C @4963 row from the default bIsRecoverCoinFlip=false path
+  // (Bust @6168 -> MarkFamWon @4349 -> RunScriptAsync @4546) and the
+  // unsupported CurveFloat_WinItemDrop play_sequence.
+  CHECK(round.trace.size() == 576);
   CHECK(round.visited_states.size() == 15);
   CHECK(round.visited_states.front() == std::string("MapEntry"));
   CHECK(round.visited_states.back() == std::string("GameOver"));

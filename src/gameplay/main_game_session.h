@@ -639,6 +639,13 @@ struct SessionContext {
     int current_turn = 0;
     bool b_is_finished_1st_cheer = false;
     bool b_is_reverse_glass_select = false;
+    // F2: BCS_MainGameSubsystem.bIsRecoverCoinFlip (BoolProperty on the
+    // subsystem; original live snapshot analysis/rev/snapshots/bar_round.jsonl
+    // shows false). GA_MainGameState_BustBartender @6117 JumpIfNot
+    // bIsRecoverCoinFlip: true -> Start CoinFlip @6153 (WB_CoinFlip @4963),
+    // false -> Bust @6168 -> @6909 MarkFamWon() @4349 -> RunScriptAsync @4546
+    // -> PopExecutionFlow @4962 (no WB_CoinFlip on the Bust path).
+    bool b_is_recover_coin_flip = false;
     bool b_is_event_scene = false;
     int fam_rule_gauge = 0;
     int fam_rule_gauge_max = 3; // reference threshold used by bar::advance_fam_rule_gauge
@@ -756,6 +763,11 @@ struct SessionContext {
     // T18/T19: CoinFlip RandResult 1..6; FixResult.Front forces 6.
     int coin_flip_rand_result = 6;
     bool coin_flip_fix_result_front = false;
+    // F2 recover-CoinFlip path (b_is_recover_coin_flip == true):
+    // WB_CoinFlipResult IsFront = RandomBool() @6919 drawn from ctx.rng unless
+    // a host test fixes the outcome here.
+    bool recover_coin_flip_result = false;
+    bool recover_coin_flip_fix_result = false;
     // T23/T24/T25: BustPlayer LP!=0 -> CS_Battle_Lose -> WB_CoinFlip Result
     // (OnFinish_37D1): RandomBool() -> CoinFlipResult; true -> T25
     // Turn.End/ChoiseSkillItem, false -> T24
