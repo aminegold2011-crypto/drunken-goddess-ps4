@@ -1,0 +1,97 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/Common/WB_ShowImageCommand",
+  "file": "Bacchus/Art/UI/Common/WB_ShowImageCommand.uasset",
+  "asset_name": "WB_ShowImageCommand",
+  "counts": {
+    "exports": 7,
+    "widgets": 1,
+    "widgets_reachable": 1,
+    "slot_exports": 0,
+    "widget_slots": 0,
+    "texts": 0,
+    "animations": 0,
+    "asset_refs": 0,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_ShowImageCommand_C",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_ShowImageCommand_C",
+    "class_export_index": 5,
+    "parent_class": "UserWidget",
+    "class_hierarchy": [
+      "WB_ShowImageCommand_C",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 6,
+    "root_widget_export": "Image_31",
+    "animation_names": [],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {
+      "Image_31": "14A6777049EE6A94E55A1898D10141B9",
+      "Texture": "2AC3F3424F984DDEE7FCA1A2FA26A319"
+    },
+    "default_class_object_export": "Default__WB_ShowImageCommand_C",
+    "default_class_object_export_index": 4,
+    "defaults": {
+      "UberGraphFrame": {},
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "uber_graph_function": {
+      "name": "ExecuteUbergraph_WB_ShowImageCommand",
+      "class": "Function",
+      "path": "/Game/Bacchus/Art/UI/Common/WB_ShowImageCommand.WB_ShowImageCommand_C:ExecuteUbergraph_WB_ShowImageCommand",
+      "kind": "export",
+      "export_index": 1
+    }
+  },
+  "root_widget": "Image_31",
+  "widgets": [
+    {
+      "path": "Image_31",
+      "name": "Image_31",
+      "export_index": 3,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [],
+  "animations": [],
+  "asset_refs": [],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "common_ui",
+    "groups": [
+      "common_ui"
+    ]
+  }
+}
