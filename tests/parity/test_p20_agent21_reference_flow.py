@@ -234,16 +234,19 @@ class ReferenceFlowIntegrationTests(unittest.TestCase):
 
     def test_bar_round_and_search_stage_values(self) -> None:
         metrics = self.result["metrics"]
+        self.one_event(
+            "search.start_result", result="Win", soul_assignments=4, rabbit_assignments=8
+        )
         self.assertEqual(
             metrics["bar_round"],
             {
-                "entries": 559,
+                "entries": 560,
                 "ticks": 32,
                 "visited_states": 15,
-                "trace_hash": "f142f4eacaa64e57",
+                "trace_hash": "be9a6e1aeb039f74",
             },
         )
-        self.assertEqual(metrics["driver_stage_events"]["bar_round_steps"], 559)
+        self.assertEqual(metrics["driver_stage_events"]["bar_round_steps"], 560)
         self.assertEqual(
             metrics["search"],
             {
@@ -263,7 +266,10 @@ class ReferenceFlowIntegrationTests(unittest.TestCase):
         )
         self.one_event("search.rabbit_resolved", coin_awarded=50, coins_after=550, rabbit_spot_index=21)
         self.one_event("search.level_advance", ok=1, from_level=1, to_level=2, deny="None")
-        self.one_event("search.progress", game_level=2, coins=550, wins_total=1, max_search_count=4)
+        self.one_event(
+            "search.progress", game_level=2, coins=550, wins_total=1, max_search_count=4,
+            soul_assignments=4, rabbit_assignments=8,
+        )
         self.one_event("search.event_log", events=14, hash="ee348ba7ab83a6e8")
         rabbit_scores = [
             r for r in self.body()
@@ -307,7 +313,7 @@ class ReferenceFlowIntegrationTests(unittest.TestCase):
         sha, size = rr.sha256_file(slot_path)
         self.assertEqual(sha, metrics["save_sha256"])
         self.assertEqual(size, metrics["save_size"])
-        self.assertEqual(size, 4250)
+        self.assertEqual(size, 3464)
         saves = [r for r in self.body() if r["type"] == "save" and r["action"] == "save" and r["slot"] == "2"]
         loads = [r for r in self.body() if r["type"] == "save" and r["action"] == "load" and r["slot"] == "2"]
         self.assertEqual(len(saves), 1)
@@ -316,8 +322,8 @@ class ReferenceFlowIntegrationTests(unittest.TestCase):
             self.assertEqual(record["result"], "ok")
             self.assertEqual(record["sha256"], sha)
             self.assertEqual(record["size"], size)
-        self.assertEqual(saves[0]["tick"], metrics["tick_offset"] + 588)
-        self.assertEqual(loads[0]["tick"], metrics["tick_offset"] + 590)
+        self.assertEqual(saves[0]["tick"], metrics["tick_offset"] + 589)
+        self.assertEqual(loads[0]["tick"], metrics["tick_offset"] + 591)
         self.one_event("save.slot_created", slot=2, coins=550, owned_key_items="KEY_SILVER")
         self.one_event("load.slot_verified", slot=2, usable=1, equal=1, coins=550)
         self.one_event("save.slot_created", slot=2, play_time_seconds=1234)

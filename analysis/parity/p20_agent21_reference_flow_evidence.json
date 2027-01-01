@@ -96,9 +96,9 @@
   "schema": "dg-p20-agent21-reference-flow-evidence-v1",
   "stages": {
     "bar_round": {
-      "entries": 559,
+      "entries": 560,
       "ticks": 32,
-      "trace_hash": "18ab32864d7c9869",
+      "trace_hash": "be9a6e1aeb039f74",
       "visited_states": 15
     },
     "boot": {
@@ -112,12 +112,12 @@
     },
     "driver": {
       "first_global_tick": 2556,
-      "last_global_tick": 3148,
-      "local_ticks": 593,
-      "records": 662
+      "last_global_tick": 3149,
+      "local_ticks": 594,
+      "records": 663
     },
     "driver_stage_events": {
-      "bar_round_steps": 559,
+      "bar_round_steps": 560,
       "menu_actions": 13,
       "search_events": 14
     },
@@ -125,8 +125,8 @@
       "drink_deck_bonus": 43,
       "victory_coin_reward": 90
     },
-    "save_sha256": "b6e7957c75f60666a9f16fb4cba15451d607f6f533b7196830f819c93eba12bf",
-    "save_size": 4250,
+    "save_sha256": "afdeda843b3271773d40b775477974c281255230bbaa86765139e312c2c0d73f",
+    "save_size": 3464,
     "search": {
       "coins": 550,
       "event_log_hash": "ee348ba7ab83a6e8",
@@ -146,7 +146,7 @@
   "trace": {
     "body_type_counts": {
       "audio": 1,
-      "event": 661,
+      "event": 662,
       "input": 59,
       "save": 4,
       "score": 5,
@@ -154,12 +154,12 @@
       "ui": 22,
       "video": 2
     },
-    "bytes": 137056,
+    "bytes": 137275,
     "deterministic": true,
     "final_screen": "title",
     "record_counts": {
       "audio": 1,
-      "event": 661,
+      "event": 662,
       "header": 1,
       "input": 59,
       "save": 4,
@@ -169,20 +169,20 @@
       "ui": 22,
       "video": 2
     },
-    "records": 779,
+    "records": 780,
     "runs": [
       {
         "boot_raw_bytes": 17553,
         "boot_records": 117,
         "boot_summary_result": "quit",
         "boot_trace_sha256": "ddd5c5739afbade4932033dc100ec72e8dd20df7ea3cbbaf4d06b7ff3b791143",
-        "bytes": 137056,
-        "driver_records": 662,
+        "bytes": 137275,
+        "driver_records": 663,
         "index": 1,
-        "records": 779,
-        "save_sha256": "b6e7957c75f60666a9f16fb4cba15451d607f6f533b7196830f819c93eba12bf",
-        "save_size": 4250,
-        "sha256": "f4688814fc06e1a04fbb6e69eeba9c191ddc321daca6454d68dce39072d329de",
+        "records": 780,
+        "save_sha256": "afdeda843b3271773d40b775477974c281255230bbaa86765139e312c2c0d73f",
+        "save_size": 3464,
+        "sha256": "88de08c891eb17ae92433a2f68ffcb93a7a9508dea319c923cab2821c238a694",
         "tick_offset": 2556
       },
       {
@@ -190,13 +190,13 @@
         "boot_records": 117,
         "boot_summary_result": "quit",
         "boot_trace_sha256": "ddd5c5739afbade4932033dc100ec72e8dd20df7ea3cbbaf4d06b7ff3b791143",
-        "bytes": 137056,
-        "driver_records": 662,
+        "bytes": 137275,
+        "driver_records": 663,
         "index": 2,
-        "records": 779,
-        "save_sha256": "b6e7957c75f60666a9f16fb4cba15451d607f6f533b7196830f819c93eba12bf",
-        "save_size": 4250,
-        "sha256": "f4688814fc06e1a04fbb6e69eeba9c191ddc321daca6454d68dce39072d329de",
+        "records": 780,
+        "save_sha256": "afdeda843b3271773d40b775477974c281255230bbaa86765139e312c2c0d73f",
+        "save_size": 3464,
+        "sha256": "88de08c891eb17ae92433a2f68ffcb93a7a9508dea319c923cab2821c238a694",
         "tick_offset": 2556
       }
     ],
@@ -216,7 +216,7 @@
       "pause",
       "video"
     ],
-    "sha256": "f4688814fc06e1a04fbb6e69eeba9c191ddc321daca6454d68dce39072d329de",
+    "sha256": "88de08c891eb17ae92433a2f68ffcb93a7a9508dea319c923cab2821c238a694",
     "source": "port",
     "summary_result": "ok",
     "tick_rate": 60
