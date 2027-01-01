@@ -150,6 +150,33 @@ def main():
         ia_text = read_text(ia_p)
         ia_bytes = ia_p.read_bytes()
 
+        def il_key_is_generated(key):
+            owner, name = key.split("::", 1)
+            return ("<" in owner or "d__" in owner or "<" in name or ">" in name)
+
+        def il_subset(ms):
+            cats = collections.Counter()
+            addrs = set()
+            calls = 0
+            for m in ms:
+                calls += m["note_count"]
+                cats.update(n["cat"] for n in m["notes"])
+                addrs.update(n["addr"] for n in m["notes"] if n["addr"])
+            return {"methods": len(ms), "note_calls": calls,
+                    "categories": dict(cats.most_common()),
+                    "addresses": sorted(addrs)}
+
+        with_notes = [m for m in methods if m["note_count"]]
+        gen_ms = [m for m in with_notes if il_key_is_generated(m["key"])]
+        game_ms = [m for m in with_notes if not il_key_is_generated(m["key"])]
+        reset_ms = [m for m in with_notes if m["key"].endswith("System.Collections.IEnumerator.Reset")]
+        reset_addr_uses = collections.Counter(
+            n["addr"] for m in reset_ms for n in m["notes"] if n["addr"])
+        all_addr_uses = collections.Counter(
+            n["addr"] for m in methods for n in m["notes"] if n["addr"])
+        reset_only_addrs = sorted(
+            a for a, c in reset_addr_uses.items() if c == all_addr_uses.get(a, 0))
+
         entry = {
             "rel": rel,
             "short": short,
@@ -173,6 +200,21 @@ def main():
                 "compile_hard_markers": compile_after.get("per_file_hard_markers", {}).get(rel, 0),
             },
             "layer_hits": [{"layer": n, "equals_raw388": s} for n, s in hits],
+            "generated_vs_game_code": {
+                "compiler_generated_methods_with_notes": il_subset(gen_ms),
+                "game_code_methods_with_notes": il_subset(game_ms),
+                "generated_Reset_methods": {
+                    "methods": len(reset_ms),
+                    "note_calls": sum(m["note_count"] for m in reset_ms),
+                    "addresses": dict(reset_addr_uses.most_common()),
+                    "addresses_used_only_in_Reset": reset_only_addrs,
+                },
+                "rule": "generated if IL key owner or method name contains < or > or owner contains d__",
+                "game_code_top_methods": [
+                    {"key": m["key"], "notes": m["note_count"]}
+                    for m in sorted(game_ms, key=lambda m: (-m["note_count"], m["key"]))[:12]
+                ],
+            },
             "il_dump": {
                 "file": str(dump_path),
                 "sha256": sha256_file(dump_path),

@@ -130,6 +130,29 @@ for short, e in audit["files"].items():
             A(f"- {v} x `{k[:150]}`")
     A("")
 
+A("## Compiler-generated vs game-code blockers")
+A("")
+A("The IL dumps contain compiler-generated state machines / lambdas (nested type or method name contains `<`, `>`, or `d__`). Splitting note calls into compiler-generated vs game-code shows that a large share of the raw note counts is iterator/closure boilerplate rather than lost gameplay logic:")
+A("")
+A("| File | Generated methods w/ notes | Generated note calls | Game-code methods w/ notes | Game-code note calls | Generated IEnumerator.Reset methods | Reset note calls | Addresses used only in Reset |")
+A("|---|---|---|---|---|---|---|---|")
+for short, e in audit["files"].items():
+    g = e["generated_vs_game_code"]
+    r = g["generated_Reset_methods"]
+    A(f"| {short} | {g['compiler_generated_methods_with_notes']['methods']} | {g['compiler_generated_methods_with_notes']['note_calls']} | "
+      f"{g['game_code_methods_with_notes']['methods']} | {g['game_code_methods_with_notes']['note_calls']} | "
+      f"{r['methods']} | {r['note_calls']} | {', '.join(r['addresses_used_only_in_Reset']) or '-'} |")
+A("")
+A("Observed IL pattern (confirmed from dump bodies, not inferred): every compiler-generated `System.Collections.IEnumerator.Reset` body contains `NoteDecompilerIssue(\"Method not found @18032C750\")`, `newobj System.NotSupportedException::.ctor()`, stores, and a `throw`; the address `18032C750` appears **only** inside those Reset methods (CE 51 methods / 102 uses; MT 10 methods / 20 uses). This is standard C# iterator Reset boilerplate (`throw new NotSupportedException()`), not gameplay logic; HYPOTHESIS: 18032C750 is the IL2CPP runtime helper behind the NotSupportedException ctor/throw, but the boilerplate classification follows directly from the method bodies.")
+A("")
+A("Similarly, `18032B9C0` / `18032C370` call sites in generated `MoveNext` and in game-code methods sit directly next to `newobj System.IndexOutOfRangeException::.ctor()` / `throw` blocks and exception-helper dispatch (`ldloc; throw`), consistent with IL2CPP exception/throw helpers rather than lost game methods (HYPOTHESIS on the exact helper identity; call-site pattern is observed IL).")
+A("")
+A("Game-code method counts are therefore the better workload estimate for recovery:")
+for short, e in audit["files"].items():
+    g = e["generated_vs_game_code"]
+    top = ", ".join(f"{m['key'].split('::')[-1]} {m['notes']}" for m in g["game_code_top_methods"][:8])
+    A(f"- **{short}** game-code top methods: {top}.")
+A("")
 A("## Per-file blocker detail")
 A("")
 for short in ("CommandExecutor", "MassageTutorial", "MeasureDetailPage"):
@@ -180,7 +203,7 @@ A("")
 A("Full per-address/per-method map: `unresolved_address_index.json` and `il_loss_audit.json`.")
 A("")
 A("Notable address facts:")
-A("- `18032C750` is the single dominant Method-not-found address in CommandExecutor (102 uses) and also appears in MassageTutorial (20 uses); 18032B9C0, 18032C370, 18032B9E0 are shared across all three files, suggesting common unresolved Unity/IL2CPP helper calls rather than per-method unique logic.")
+A("- `18032C750` is the single dominant Method-not-found address in CommandExecutor (102 uses) and also appears in MassageTutorial (20 uses), but **all** of its uses are inside compiler-generated `System.Collections.IEnumerator.Reset` boilerplate (see compiler-generated vs game-code section), not gameplay logic. `18032B9C0`, `18032C370`, `18032B9E0` are shared across all three files and sit in exception-helper patterns (`IndexOutOfRangeException` / `throw`) as well as ordinary code, suggesting shared IL2CPP/runtime helpers rather than per-method unique game logic.")
 A("- The 0x18xxxxxxx addresses are reported by Cpp2IL as native VAs; mapping each to a specific managed callee requires the original native binary/data (not present in this recovered DLL) or IL call-site pattern matching. Anything reconstructed without that native proof must be marked HYPOTHESIS by the owner.")
 A("")
 A("## Method inventory cross-check (Roslyn syntax, csaudit)")
