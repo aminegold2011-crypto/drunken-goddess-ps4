@@ -1,0 +1,1125 @@
+{
+ "il_file": "C:\\dgps4-a51\\work\\tam15\\refs_il_FacePartTransitions.il.u8.txt",
+ "source_file": "C:\\dgps4-a51\\work\\tam15\\final\\FacePartTransitions.cs",
+ "method_count": 41,
+ "il_instructions_total": 7805,
+ "note_sites_total": 168,
+ "categories_total": {
+  "unmanaged_load": 139,
+  "unresolved_call": 19,
+  "stack_warning": 8,
+  "not_implemented": 2,
+  "other": 0
+ },
+ "source_hypothesis_labels": 15,
+ "source_il_confirmed_labels": 10,
+ "methods": [
+  {
+   "method": "ctor",
+   "il_lines": 12,
+   "note_sites": 0,
+   "notes": []
+  },
+  {
+   "method": "ctor",
+   "il_lines": 3,
+   "note_sites": 0,
+   "notes": []
+  },
+  {
+   "method": "ctor",
+   "il_lines": 3,
+   "note_sites": 0,
+   "notes": []
+  },
+  {
+   "method": "<IsCut>b__0",
+   "il_lines": 57,
+   "note_sites": 0,
+   "notes": []
+  },
+  {
+   "method": "ctor",
+   "il_lines": 3,
+   "note_sites": 0,
+   "notes": []
+  },
+  {
+   "method": "<PlayTransition>b__0",
+   "il_lines": 37,
+   "note_sites": 0,
+   "notes": []
+  },
+  {
+   "method": "Init",
+   "il_lines": 895,
+   "note_sites": 14,
+   "notes": [
+    {
+     "il_line": 849,
+     "category": "unresolved_call",
+     "message": "Method not found @180ED5740"
+    },
+    {
+     "il_line": 865,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v1637 @ stack_-68+10]"
+    },
+    {
+     "il_line": 883,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v1637 @ stack_-68+10]"
+    },
+    {
+     "il_line": 896,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v1637 @ stack_-68+20]"
+    },
+    {
+     "il_line": 901,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v1637 @ stack_-68+20]"
+    },
+    {
+     "il_line": 932,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v667 @ rax_v94+20]"
+    },
+    {
+     "il_line": 937,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v667 @ rax_v94+20]"
+    },
+    {
+     "il_line": 982,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v1637 @ stack_-68+10]"
+    },
+    {
+     "il_line": 1029,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v1637 @ stack_-68+10]"
+    },
+    {
+     "il_line": 1044,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v1637 @ stack_-68+10]"
+    },
+    {
+     "il_line": 1109,
+     "category": "unresolved_call",
+     "message": "Method not found @18101C140"
+    },
+    {
+     "il_line": 1166,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v1637 @ stack_-68+18]"
+    },
+    {
+     "il_line": 1181,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v1637 @ stack_-68+18]"
+    },
+    {
+     "il_line": 1503,
+     "category": "stack_warning",
+     "message": "Warning: Method ends with non empty stack (-A8), the output could be wrong!"
+    }
+   ]
+  },
+  {
+   "method": "AddSlot",
+   "il_lines": 171,
+   "note_sites": 0,
+   "notes": []
+  },
+  {
+   "method": "OnDestroy",
+   "il_lines": 76,
+   "note_sites": 1,
+   "notes": [
+    {
+     "il_line": 1866,
+     "category": "stack_warning",
+     "message": "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+    }
+   ]
+  },
+  {
+   "method": "OnStart",
+   "il_lines": 210,
+   "note_sites": 1,
+   "notes": [
+    {
+     "il_line": 1912,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [1829A7181]"
+    }
+   ]
+  },
+  {
+   "method": "get_OverName",
+   "il_lines": 34,
+   "note_sites": 1,
+   "notes": [
+    {
+     "il_line": 2209,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v12 @ rax_v2 (System.Int32)+10]"
+    }
+   ]
+  },
+  {
+   "method": "PlayOver",
+   "il_lines": 38,
+   "note_sites": 0,
+   "notes": []
+  },
+  {
+   "method": "EndOver",
+   "il_lines": 46,
+   "note_sites": 0,
+   "notes": []
+  },
+  {
+   "method": "StopOver",
+   "il_lines": 15,
+   "note_sites": 0,
+   "notes": []
+  },
+  {
+   "method": "Inherits",
+   "il_lines": 63,
+   "note_sites": 1,
+   "notes": [
+    {
+     "il_line": 2419,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [1829A7182]"
+    }
+   ]
+  },
+  {
+   "method": "StartTransitions",
+   "il_lines": 427,
+   "note_sites": 3,
+   "notes": [
+    {
+     "il_line": 2596,
+     "category": "unresolved_call",
+     "message": "Method not found @18101C140"
+    },
+    {
+     "il_line": 3009,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [1829A7182]"
+    },
+    {
+     "il_line": 3072,
+     "category": "stack_warning",
+     "message": "Warning: Method ends with non empty stack (-80), the output could be wrong!"
+    }
+   ]
+  },
+  {
+   "method": "IsTransitioning",
+   "il_lines": 79,
+   "note_sites": 4,
+   "notes": [
+    {
+     "il_line": 3100,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [1829A7184]"
+    },
+    {
+     "il_line": 3153,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [returnVal2 @ rax_v5 (System.Boolean)+10]"
+    },
+    {
+     "il_line": 3158,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [returnVal2 @ rax_v5 (System.Boolean)+10]"
+    },
+    {
+     "il_line": 3170,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v50 @ rcx_v5+10]"
+    }
+   ]
+  },
+  {
+   "method": "KeyedAtStart",
+   "il_lines": 46,
+   "note_sites": 0,
+   "notes": []
+  },
+  {
+   "method": "EyeDetailsChange",
+   "il_lines": 246,
+   "note_sites": 9,
+   "notes": [
+    {
+     "il_line": 3323,
+     "category": "unresolved_call",
+     "message": "Method not found @18101C140"
+    },
+    {
+     "il_line": 3341,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v63 @ stack_-50+10]"
+    },
+    {
+     "il_line": 3378,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v63 @ stack_-50+10]"
+    },
+    {
+     "il_line": 3436,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v63 @ stack_-50+10]"
+    },
+    {
+     "il_line": 3451,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v63 @ stack_-50+10]"
+    },
+    {
+     "il_line": 3500,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v626 @ rax_v31+10]"
+    },
+    {
+     "il_line": 3576,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v63 @ stack_-50+18]"
+    },
+    {
+     "il_line": 3581,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v63 @ stack_-50+18]"
+    },
+    {
+     "il_line": 3628,
+     "category": "stack_warning",
+     "message": "Warning: Method ends with non empty stack (-80), the output could be wrong!"
+    }
+   ]
+  },
+  {
+   "method": "PlayBlink",
+   "il_lines": 80,
+   "note_sites": 1,
+   "notes": [
+    {
+     "il_line": 3655,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [1829A7186]"
+    }
+   ]
+  },
+  {
+   "method": "IsCut",
+   "il_lines": 43,
+   "note_sites": 0,
+   "notes": []
+  },
+  {
+   "method": "ShapeOf",
+   "il_lines": 262,
+   "note_sites": 15,
+   "notes": [
+    {
+     "il_line": 3899,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v58 @ r8_v4 (Il2CppClass<Spine.VertexAttachment>)+130]"
+    },
+    {
+     "il_line": 3904,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v228 @ r9_v1 (Il2CppClass<Spine.Attachment>)+130]"
+    },
+    {
+     "il_line": 3908,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v58 @ r8_v4 (Il2CppClass<Spine.VertexAttachment>)+130]"
+    },
+    {
+     "il_line": 3919,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v228 @ r9_v1 (Il2CppClass<Spine.Attachment>)+C8]"
+    },
+    {
+     "il_line": 3924,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v187 @ rax_v25+FFFFFFF8+v143 @ rax_v8*8]"
+    },
+    {
+     "il_line": 3968,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v65 @ rcx_v7 (Spine.ExposedList`1<System.Single>)+18]"
+    },
+    {
+     "il_line": 3980,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v62 @ rax_v11 (Spine.Attachment)+28]"
+    },
+    {
+     "il_line": 3994,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v62 @ rax_v11 (Spine.Attachment)+30]"
+    },
+    {
+     "il_line": 4009,
+     "category": "unresolved_call",
+     "message": "Method not found @1812489B0"
+    },
+    {
+     "il_line": 4022,
+     "category": "unresolved_call",
+     "message": "Method not found @18032B9C0"
+    },
+    {
+     "il_line": 4043,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v62 @ rax_v11 (Spine.Attachment)+30]"
+    },
+    {
+     "il_line": 4058,
+     "category": "not_implemented",
+     "message": "Not implemented instruction: \\"
+    },
+    {
+     "il_line": 4093,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v65 @ rcx_v7 (Spine.ExposedList`1<System.Single>)+18]"
+    },
+    {
+     "il_line": 4127,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v67 @ rcx_v9 (Spine.ExposedList`1<System.Single>)+10]"
+    },
+    {
+     "il_line": 4170,
+     "category": "unresolved_call",
+     "message": "Method not found @18032B9E0"
+    }
+   ]
+  },
+  {
+   "method": "SetDeform",
+   "il_lines": 22,
+   "note_sites": 1,
+   "notes": [
+    {
+     "il_line": 4217,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v51 @ rdx_v3 (Spine.ExposedList`1<System.Single>)+10]"
+    }
+   ]
+  },
+  {
+   "method": "OnEvent",
+   "il_lines": 45,
+   "note_sites": 1,
+   "notes": [
+    {
+     "il_line": 4288,
+     "category": "not_implemented",
+     "message": "Not implemented instruction: \\"
+    }
+   ]
+  },
+  {
+   "method": "PlayTransition",
+   "il_lines": 317,
+   "note_sites": 0,
+   "notes": []
+  },
+  {
+   "method": "ArmFade",
+   "il_lines": 49,
+   "note_sites": 0,
+   "notes": []
+  },
+  {
+   "method": "StartFade",
+   "il_lines": 123,
+   "note_sites": 3,
+   "notes": [
+    {
+     "il_line": 4933,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v91 @ rdi_v5 (System.Array)+18]"
+    },
+    {
+     "il_line": 4945,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v69 @ rdx_v7 (Spine.ExposedList`1<System.Single>)+10]"
+    },
+    {
+     "il_line": 4949,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v91 @ rdi_v5 (System.Array)+18]"
+    }
+   ]
+  },
+  {
+   "method": "StopFade",
+   "il_lines": 67,
+   "note_sites": 0,
+   "notes": []
+  },
+  {
+   "method": "RestoreFade",
+   "il_lines": 48,
+   "note_sites": 0,
+   "notes": []
+  },
+  {
+   "method": "MoveLast",
+   "il_lines": 46,
+   "note_sites": 0,
+   "notes": []
+  },
+  {
+   "method": "OnBeforeApply",
+   "il_lines": 534,
+   "note_sites": 22,
+   "notes": [
+    {
+     "il_line": 5336,
+     "category": "unresolved_call",
+     "message": "Method not found @18101C140"
+    },
+    {
+     "il_line": 5352,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v147 @ stack_-68+28]"
+    },
+    {
+     "il_line": 5415,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v147 @ stack_-68+10]"
+    },
+    {
+     "il_line": 5448,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v147 @ stack_-68+20]"
+    },
+    {
+     "il_line": 5477,
+     "category": "unresolved_call",
+     "message": "Method not found @18101C140"
+    },
+    {
+     "il_line": 5508,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v147 @ stack_-68+60]"
+    },
+    {
+     "il_line": 5551,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v147 @ stack_-68+18]"
+    },
+    {
+     "il_line": 5566,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v147 @ stack_-68+18]"
+    },
+    {
+     "il_line": 5597,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v147 @ stack_-68+60]"
+    },
+    {
+     "il_line": 5645,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v147 @ stack_-68+18]"
+    },
+    {
+     "il_line": 5660,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v147 @ stack_-68+18]"
+    },
+    {
+     "il_line": 5699,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v147 @ stack_-68+68]"
+    },
+    {
+     "il_line": 5713,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v147 @ stack_-68+80]"
+    },
+    {
+     "il_line": 5735,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v539 @ r14_v20 (System.Array)+18]"
+    },
+    {
+     "il_line": 5757,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v147 @ stack_-68+80]"
+    },
+    {
+     "il_line": 5761,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v826 @ rdx_v33 (Spine.ExposedList`1<System.Single>)+10]"
+    },
+    {
+     "il_line": 5765,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v539 @ r14_v20 (System.Array)+18]"
+    },
+    {
+     "il_line": 5920,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v147 @ stack_-68+28]"
+    },
+    {
+     "il_line": 5926,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v147 @ stack_-68+30]"
+    },
+    {
+     "il_line": 5931,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v147 @ stack_-68+80]"
+    },
+    {
+     "il_line": 5961,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v147 @ stack_-68+80]"
+    },
+    {
+     "il_line": 5981,
+     "category": "stack_warning",
+     "message": "Warning: Method ends with non empty stack (-90), the output could be wrong!"
+    }
+   ]
+  },
+  {
+   "method": "ClearTrack",
+   "il_lines": 59,
+   "note_sites": 1,
+   "notes": [
+    {
+     "il_line": 6008,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [1829A718F]"
+    }
+   ]
+  },
+  {
+   "method": "OnUpdateLocal",
+   "il_lines": 2616,
+   "note_sites": 42,
+   "notes": [
+    {
+     "il_line": 6478,
+     "category": "unresolved_call",
+     "message": "Method not found @18101C140"
+    },
+    {
+     "il_line": 6679,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v1526 @ rax_v281 (Spine.AnimationState)+20+v2983 @ rdi_v64 (Spine.TrackEntry)*8]"
+    },
+    {
+     "il_line": 6684,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v1526 @ rax_v281 (Spine.AnimationState)+20+v2983 @ rdi_v64 (Spine.TrackEntry)*8]"
+    },
+    {
+     "il_line": 6719,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v1526 @ rax_v281 (Spine.AnimationState)+20+v2983 @ rdi_v64 (Spine.TrackEntry)*8]"
+    },
+    {
+     "il_line": 7077,
+     "category": "unresolved_call",
+     "message": "Method not found @18101C140"
+    },
+    {
+     "il_line": 7193,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [1829A7184]"
+    },
+    {
+     "il_line": 7340,
+     "category": "unresolved_call",
+     "message": "Method not found @18101C140"
+    },
+    {
+     "il_line": 7713,
+     "category": "unresolved_call",
+     "message": "Method not found @18101C140"
+    },
+    {
+     "il_line": 7989,
+     "category": "unresolved_call",
+     "message": "Method not found @1812489B0"
+    },
+    {
+     "il_line": 8313,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v4428 @ rdx_v103 (Spine.ExposedList`1<System.Single>)+10]"
+    },
+    {
+     "il_line": 8344,
+     "category": "unresolved_call",
+     "message": "Method not found @18101C140"
+    },
+    {
+     "il_line": 8391,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v675 @ stack_-F0 (FacePartTransitions+Part)+18]"
+    },
+    {
+     "il_line": 8408,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v675 @ stack_-F0 (FacePartTransitions+Part)+18]"
+    },
+    {
+     "il_line": 8430,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v675 @ stack_-F0 (FacePartTransitions+Part)+58]"
+    },
+    {
+     "il_line": 8444,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v675 @ stack_-F0 (FacePartTransitions+Part)+58]"
+    },
+    {
+     "il_line": 8496,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v3902 @ rsi_v64 (System.Object)+2C]"
+    },
+    {
+     "il_line": 8501,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v3902 @ rsi_v64 (System.Object)+2C]"
+    },
+    {
+     "il_line": 8518,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v675 @ stack_-F0 (FacePartTransitions+Part)+38]"
+    },
+    {
+     "il_line": 8522,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v675 @ stack_-F0 (FacePartTransitions+Part)+60]"
+    },
+    {
+     "il_line": 8538,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v3902 @ rsi_v64 (System.Object)+20]"
+    },
+    {
+     "il_line": 8543,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v3902 @ rsi_v64 (System.Object)+24]"
+    },
+    {
+     "il_line": 8548,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v3902 @ rsi_v64 (System.Object)+28]"
+    },
+    {
+     "il_line": 8553,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v3902 @ rsi_v64 (System.Object)+28]"
+    },
+    {
+     "il_line": 8572,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v675 @ stack_-F0 (FacePartTransitions+Part)+28]"
+    },
+    {
+     "il_line": 8594,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v675 @ stack_-F0 (FacePartTransitions+Part)+28]"
+    },
+    {
+     "il_line": 8607,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v675 @ stack_-F0 (FacePartTransitions+Part)+28]"
+    },
+    {
+     "il_line": 8619,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v675 @ stack_-F0 (FacePartTransitions+Part)+28]"
+    },
+    {
+     "il_line": 8639,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v675 @ stack_-F0 (FacePartTransitions+Part)+5C]"
+    },
+    {
+     "il_line": 8653,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v675 @ stack_-F0 (FacePartTransitions+Part)+5C]"
+    },
+    {
+     "il_line": 8678,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v675 @ stack_-F0 (FacePartTransitions+Part)+3C]"
+    },
+    {
+     "il_line": 8701,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v675 @ stack_-F0 (FacePartTransitions+Part)+30]"
+    },
+    {
+     "il_line": 8713,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v3902 @ rsi_v64 (System.Object)+20]"
+    },
+    {
+     "il_line": 8718,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v3902 @ rsi_v64 (System.Object)+24]"
+    },
+    {
+     "il_line": 8723,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v3902 @ rsi_v64 (System.Object)+28]"
+    },
+    {
+     "il_line": 8728,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v3902 @ rsi_v64 (System.Object)+28]"
+    },
+    {
+     "il_line": 8747,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v675 @ stack_-F0 (FacePartTransitions+Part)+30]"
+    },
+    {
+     "il_line": 8769,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v675 @ stack_-F0 (FacePartTransitions+Part)+30]"
+    },
+    {
+     "il_line": 8782,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v675 @ stack_-F0 (FacePartTransitions+Part)+30]"
+    },
+    {
+     "il_line": 8794,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v675 @ stack_-F0 (FacePartTransitions+Part)+30]"
+    },
+    {
+     "il_line": 9176,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [1829A7182]"
+    },
+    {
+     "il_line": 9415,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v675 @ stack_-F0 (FacePartTransitions+Part)+28]"
+    },
+    {
+     "il_line": 9456,
+     "category": "stack_warning",
+     "message": "Warning: Method ends with non empty stack (-130), the output could be wrong!"
+    }
+   ]
+  },
+  {
+   "method": "Overlay",
+   "il_lines": 35,
+   "note_sites": 0,
+   "notes": []
+  },
+  {
+   "method": "HasKeyed",
+   "il_lines": 40,
+   "note_sites": 0,
+   "notes": []
+  },
+  {
+   "method": "KeyedByOtherTrack",
+   "il_lines": 154,
+   "note_sites": 4,
+   "notes": [
+    {
+     "il_line": 9711,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v130 @ rcx_v6 (FacePartTransitions)+20+v79 @ rbx_v4*8]"
+    },
+    {
+     "il_line": 9716,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v130 @ rcx_v6 (FacePartTransitions)+20+v79 @ rbx_v4*8]"
+    },
+    {
+     "il_line": 9747,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v32 @ rcx_v1 (FacePartTransitions)+20+v79 @ rbx_v4*8]"
+    },
+    {
+     "il_line": 9764,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v130 @ rcx_v6 (FacePartTransitions)+20+v79 @ rbx_v4*8]"
+    }
+   ]
+  },
+  {
+   "method": "FirstKey",
+   "il_lines": 231,
+   "note_sites": 11,
+   "notes": [
+    {
+     "il_line": 9909,
+     "category": "unresolved_call",
+     "message": "Method not found @180ED5740"
+    },
+    {
+     "il_line": 9927,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v108 @ r8_v12 (Il2CppClass<Spine.AttachmentTimeline>)+130]"
+    },
+    {
+     "il_line": 9932,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v110 @ r9_v12+130]"
+    },
+    {
+     "il_line": 9936,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v108 @ r8_v12 (Il2CppClass<Spine.AttachmentTimeline>)+130]"
+    },
+    {
+     "il_line": 9947,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v110 @ r9_v12+C8]"
+    },
+    {
+     "il_line": 9952,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v442 @ rax_v30+FFFFFFF8+v428 @ rax_v23*8]"
+    },
+    {
+     "il_line": 9979,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v141 @ rax_v26+20]"
+    },
+    {
+     "il_line": 9993,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v141 @ rax_v26+18]"
+    },
+    {
+     "il_line": 9998,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v141 @ rax_v26+18]"
+    },
+    {
+     "il_line": 10012,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v116 @ rcx_v4 (System.ValueTuple`2<Spine.Animation, System.Int32>)+18]"
+    },
+    {
+     "il_line": 10028,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v116 @ rcx_v4 (System.ValueTuple`2<Spine.Animation, System.Int32>)+20]"
+    }
+   ]
+  },
+  {
+   "method": "Handles",
+   "il_lines": 160,
+   "note_sites": 9,
+   "notes": [
+    {
+     "il_line": 10215,
+     "category": "unresolved_call",
+     "message": "Method not found @180ED5740"
+    },
+    {
+     "il_line": 10233,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v232 @ r8_v6 (Il2CppClass<Spine.AttachmentTimeline>)+130]"
+    },
+    {
+     "il_line": 10238,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v195 @ r9_v5+130]"
+    },
+    {
+     "il_line": 10242,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v232 @ r8_v6 (Il2CppClass<Spine.AttachmentTimeline>)+130]"
+    },
+    {
+     "il_line": 10253,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v195 @ r9_v5+C8]"
+    },
+    {
+     "il_line": 10258,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v297 @ rax_v18+FFFFFFF8+v283 @ rax_v12*8]"
+    },
+    {
+     "il_line": 10285,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v239 @ rcx_v11+20]"
+    },
+    {
+     "il_line": 10299,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v239 @ rcx_v11+28]"
+    },
+    {
+     "il_line": 10376,
+     "category": "stack_warning",
+     "message": "Warning: Method ends with non empty stack (-68), the output could be wrong!"
+    }
+   ]
+  },
+  {
+   "method": "Deforms",
+   "il_lines": 235,
+   "note_sites": 15,
+   "notes": [
+    {
+     "il_line": 10439,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v50 @ rdx_v3 (Il2CppClass<Spine.VertexAttachment>)+130]"
+    },
+    {
+     "il_line": 10444,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v49 @ r8_v3 (Il2CppClass<Spine.Attachment>)+130]"
+    },
+    {
+     "il_line": 10448,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v50 @ rdx_v3 (Il2CppClass<Spine.VertexAttachment>)+130]"
+    },
+    {
+     "il_line": 10459,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v49 @ r8_v3 (Il2CppClass<Spine.Attachment>)+C8]"
+    },
+    {
+     "il_line": 10464,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v133 @ rax_v26+FFFFFFF8+v51 @ rax_v5*8]"
+    },
+    {
+     "il_line": 10510,
+     "category": "unresolved_call",
+     "message": "Method not found @180ED5740"
+    },
+    {
+     "il_line": 10528,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v171 @ r8_v7 (Il2CppClass<Spine.DeformTimeline>)+130]"
+    },
+    {
+     "il_line": 10533,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v160 @ r9_v5+130]"
+    },
+    {
+     "il_line": 10537,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v171 @ r8_v7 (Il2CppClass<Spine.DeformTimeline>)+130]"
+    },
+    {
+     "il_line": 10548,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v160 @ r9_v5+C8]"
+    },
+    {
+     "il_line": 10553,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v383 @ rax_v23+FFFFFFF8+v369 @ rax_v13*8]"
+    },
+    {
+     "il_line": 10580,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v323 @ rax_v16+28]"
+    },
+    {
+     "il_line": 10603,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v323 @ rax_v16+30]"
+    },
+    {
+     "il_line": 10607,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v83 @ rdi_v5 (Spine.Attachment)+20]"
+    },
+    {
+     "il_line": 10714,
+     "category": "stack_warning",
+     "message": "Warning: Method ends with non empty stack (-68), the output could be wrong!"
+    }
+   ]
+  },
+  {
+   "method": "FirstAttachmentName",
+   "il_lines": 144,
+   "note_sites": 9,
+   "notes": [
+    {
+     "il_line": 10757,
+     "category": "unresolved_call",
+     "message": "Method not found @180ED5740"
+    },
+    {
+     "il_line": 10775,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v92 @ r8_v5 (Il2CppClass<Spine.AttachmentTimeline>)+130]"
+    },
+    {
+     "il_line": 10780,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v74 @ r9_v4+130]"
+    },
+    {
+     "il_line": 10784,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v92 @ r8_v5 (Il2CppClass<Spine.AttachmentTimeline>)+130]"
+    },
+    {
+     "il_line": 10795,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v74 @ r9_v4+C8]"
+    },
+    {
+     "il_line": 10800,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v272 @ rax_v21+FFFFFFF8+v258 @ rax_v13*8]"
+    },
+    {
+     "il_line": 10827,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v96 @ rax_v16+20]"
+    },
+    {
+     "il_line": 10841,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v96 @ rax_v16+28]"
+    },
+    {
+     "il_line": 10846,
+     "category": "unmanaged_load",
+     "message": "Unmanaged memory load: [v96 @ rax_v16+28]"
+    }
+   ]
+  },
+  {
+   "method": "ctor",
+   "il_lines": 34,
+   "note_sites": 0,
+   "notes": []
+  }
+ ]
+}
