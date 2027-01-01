@@ -1219,6 +1219,26 @@ class IniTests(unittest.TestCase):
         C.apply_settings_to_ini(doc, values2)
         self.assertEqual(doc.serialize(), snap)
 
+    def test_apply_terminates_existing_section_header_without_eol(self):
+        # fix10 (helper a51 finding): a BCS section header at EOF without a
+        # trailing newline must be terminated before inserted keys, never
+        # concatenated onto the first key line.
+        original = b"[" + C.INI_SETTINGS_SECTION_NAME.encode() + b"]"
+        doc = C.IniDocument.parse(original)
+        values = {name: C.clone_default(default) for name, _, default in C.SCHEMA_SETTINGS.fields}
+        values["SoundVolumeMaster"] = 55
+        C.apply_settings_to_ini(doc, values)
+        out = doc.serialize()
+        parsed = C.IniDocument.parse(out)  # must remain parseable
+        text = out.decode()
+        header = "[" + C.INI_SETTINGS_SECTION_NAME + "]"
+        self.assertTrue(text.startswith(header + "\r\n"))
+        self.assertIn("\r\nTextSpeedType=EBCS_TextSpeedType_Normal\r\n", text)
+        self.assertEqual(parsed.section_names(), [C.INI_SETTINGS_SECTION_NAME])
+        self.assertEqual(parsed.keys(C.INI_SETTINGS_SECTION_NAME), list(C.INI_OBSERVED_KEYS))
+        typed, _ = C.settings_from_ini(parsed)
+        self.assertEqual(typed["SoundVolumeMaster"], 55)
+
     def test_fresh_ini_template_and_apply_on_empty_document(self):
         # fix10: the live original GameUserSettings.ini template (2,232 B,
         # 81 CRLF lines, 4 sections, 72 key=value lines, ;METADATA) is the

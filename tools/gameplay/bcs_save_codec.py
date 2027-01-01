@@ -1791,6 +1791,11 @@ class IniDocument:
 
     def _insert_key_after(self, index: int, key: str, value: str) -> int:
         eol = self.newline()
+        # Terminate the anchor line if it lacked an EOL (e.g. a section header
+        # with no trailing newline); otherwise the inserted key would be
+        # concatenated onto it (helper a51 finding: corrupt INI output).
+        if self.lines[index].eol == "":
+            self.lines[index].eol = eol
         line = IniLine("key", f"{key}={value}", eol, key=key, value=value)
         self.lines.insert(index + 1, line)
         return index + 1
