@@ -1,0 +1,404 @@
+{
+ "schema": "tam24-wave3-blockers-addendum/1",
+ "base_candidate": "agent-43/help-tam24 wave3 rev5 (71 overrides): 46 remaining (40 error files/6612e + 6 marker-only/36mk)",
+ "summary": {
+  "files_remaining": 43,
+  "error_files": 37,
+  "errors": 6256,
+  "marker_only_zero_error_files": 6,
+  "marker_only_markers": 36,
+  "markers_total": 11917,
+  "hard_markers_total": 0,
+  "files_zero_error": 351,
+  "files_zero_error_zero_markers_true": 345
+ },
+ "resolved_vs_rev5": [
+  {
+   "file": "RageReaction.cs",
+   "old": {
+    "file": "RageReaction.cs",
+    "errors": 150,
+    "markers": 278,
+    "marker_only_zero_error": false
+   },
+   "new": {
+    "errors": 0,
+    "markers": 0
+   }
+  },
+  {
+   "file": "WRMY/Opening/OpeningIntro.cs",
+   "old": {
+    "file": "WRMY/Opening/OpeningIntro.cs",
+    "errors": 112,
+    "markers": 237,
+    "marker_only_zero_error": false
+   },
+   "new": {
+    "errors": 0,
+    "markers": 0
+   }
+  },
+  {
+   "file": "OptionButtons.cs",
+   "old": {
+    "file": "OptionButtons.cs",
+    "errors": 93,
+    "markers": 175,
+    "marker_only_zero_error": false
+   },
+   "new": {
+    "errors": 0,
+    "markers": 0
+   }
+  }
+ ],
+ "changed_counts_vs_rev5": [
+  {
+   "file": "PartCondition.cs",
+   "old_errors": 106,
+   "old_markers": 194,
+   "new_errors": 105,
+   "new_markers": 194
+  }
+ ],
+ "remaining": [
+  {
+   "file": "Reception/Controllers/CommandExecutor.cs",
+   "errors": 422,
+   "markers": 1476
+  },
+  {
+   "file": "MassageTutorial.cs",
+   "errors": 402,
+   "markers": 639
+  },
+  {
+   "file": "ArinRequest.cs",
+   "errors": 385,
+   "markers": 873
+  },
+  {
+   "file": "Reception/Controllers/ExpressionResolver.cs",
+   "errors": 288,
+   "markers": 543
+  },
+  {
+   "file": "WRMY/Legal/BuyFullVersionMenu.cs",
+   "errors": 269,
+   "markers": 395
+  },
+  {
+   "file": "TooltipPanel.cs",
+   "errors": 248,
+   "markers": 440
+  },
+  {
+   "file": "SleepCutController.cs",
+   "errors": 246,
+   "markers": 391
+  },
+  {
+   "file": "VoiceReferenceReel.cs",
+   "errors": 230,
+   "markers": 310
+  },
+  {
+   "file": "LockerMiniGame/LockerGameManager.cs",
+   "errors": 217,
+   "markers": 536
+  },
+  {
+   "file": "ResultPanel.cs",
+   "errors": 216,
+   "markers": 338
+  },
+  {
+   "file": "WRMY/Lobby/HStatusPage.cs",
+   "errors": 212,
+   "markers": 412
+  },
+  {
+   "file": "WRMY/Lobby/TimeSlotCard.cs",
+   "errors": 203,
+   "markers": 311
+  },
+  {
+   "file": "ArinMood.cs",
+   "errors": 184,
+   "markers": 361
+  },
+  {
+   "file": "WRMY/Lobby/ProfileArinLook.cs",
+   "errors": 182,
+   "markers": 302
+  },
+  {
+   "file": "S1Massage.cs",
+   "errors": 181,
+   "markers": 202
+  },
+  {
+   "file": "WRMY/Lobby/FertilityPage.cs",
+   "errors": 158,
+   "markers": 282
+  },
+  {
+   "file": "BodyPoseController.cs",
+   "errors": 150,
+   "markers": 177
+  },
+  {
+   "file": "Reception/Controllers/GuestController.cs",
+   "errors": 150,
+   "markers": 271
+  },
+  {
+   "file": "SelfActions.cs",
+   "errors": 149,
+   "markers": 363
+  },
+  {
+   "file": "FaceController.cs",
+   "errors": 145,
+   "markers": 185
+  },
+  {
+   "file": "SRouteMassage.cs",
+   "errors": 140,
+   "markers": 253
+  },
+  {
+   "file": "WRMY/Lobby/LobbyToast.cs",
+   "errors": 137,
+   "markers": 267
+  },
+  {
+   "file": "MassageEnding.cs",
+   "errors": 131,
+   "markers": 255
+  },
+  {
+   "file": "WRMY/Lobby/XwitterFeed.cs",
+   "errors": 131,
+   "markers": 162
+  },
+  {
+   "file": "WRMY/Lobby/FertilityCycle.cs",
+   "errors": 130,
+   "markers": 252
+  },
+  {
+   "file": "WRMY/Lobby/EEPRoomTooltip.cs",
+   "errors": 129,
+   "markers": 255
+  },
+  {
+   "file": "ActionEntryButton.cs",
+   "errors": 124,
+   "markers": 187
+  },
+  {
+   "file": "DialogueTrigger.cs",
+   "errors": 118,
+   "markers": 173
+  },
+  {
+   "file": "WRMY/Lobby/LobbyCuts.cs",
+   "errors": 116,
+   "markers": 227
+  },
+  {
+   "file": "SMMassage.cs",
+   "errors": 109,
+   "markers": 174
+  },
+  {
+   "file": "PartCondition.cs",
+   "errors": 105,
+   "markers": 194
+  },
+  {
+   "file": "UIManager.cs",
+   "errors": 103,
+   "markers": 169
+  },
+  {
+   "file": "LockerMiniGame/ArinLobbyFlow.cs",
+   "errors": 74,
+   "markers": 146
+  },
+  {
+   "file": "Reception/Controllers/PlayerActionSequencer.cs",
+   "errors": 59,
+   "markers": 209
+  },
+  {
+   "file": "Reception/Utils/GuestDebugUI.cs",
+   "errors": 5,
+   "markers": 20
+  },
+  {
+   "file": "Reception/Controllers/DanaArmSelector.cs",
+   "errors": 4,
+   "markers": 59
+  },
+  {
+   "file": "WRMY/Lobby/MeasureBody.cs",
+   "errors": 4,
+   "markers": 72
+  },
+  {
+   "file": "Cpp2ILInjected/Cpp2ILHelpers.cs",
+   "errors": 0,
+   "markers": 1,
+   "marker_only_zero_error": true
+  },
+  {
+   "file": "PCManager.cs",
+   "errors": 0,
+   "markers": 2,
+   "marker_only_zero_error": true
+  },
+  {
+   "file": "Reception/Data/TouchEffectTable.cs",
+   "errors": 0,
+   "markers": 8,
+   "marker_only_zero_error": true
+  },
+  {
+   "file": "Reception/Data/TouchPermissionTable.cs",
+   "errors": 0,
+   "markers": 5,
+   "marker_only_zero_error": true
+  },
+  {
+   "file": "Reception/Data/TouchPoseTable.cs",
+   "errors": 0,
+   "markers": 17,
+   "marker_only_zero_error": true
+  },
+  {
+   "file": "TMPro/TMP_PhoneNumberValidator.cs",
+   "errors": 0,
+   "markers": 3,
+   "marker_only_zero_error": true
+  }
+ ],
+ "next_dispatch_hint_top12": [
+  {
+   "file": "Reception/Controllers/CommandExecutor.cs",
+   "errors": 422,
+   "markers": 1476
+  },
+  {
+   "file": "MassageTutorial.cs",
+   "errors": 402,
+   "markers": 639
+  },
+  {
+   "file": "ArinRequest.cs",
+   "errors": 385,
+   "markers": 873
+  },
+  {
+   "file": "Reception/Controllers/ExpressionResolver.cs",
+   "errors": 288,
+   "markers": 543
+  },
+  {
+   "file": "WRMY/Legal/BuyFullVersionMenu.cs",
+   "errors": 269,
+   "markers": 395
+  },
+  {
+   "file": "TooltipPanel.cs",
+   "errors": 248,
+   "markers": 440
+  },
+  {
+   "file": "SleepCutController.cs",
+   "errors": 246,
+   "markers": 391
+  },
+  {
+   "file": "VoiceReferenceReel.cs",
+   "errors": 230,
+   "markers": 310
+  },
+  {
+   "file": "LockerMiniGame/LockerGameManager.cs",
+   "errors": 217,
+   "markers": 536
+  },
+  {
+   "file": "ResultPanel.cs",
+   "errors": 216,
+   "markers": 338
+  },
+  {
+   "file": "WRMY/Lobby/HStatusPage.cs",
+   "errors": 212,
+   "markers": 412
+  },
+  {
+   "file": "WRMY/Lobby/TimeSlotCard.cs",
+   "errors": 203,
+   "markers": 311
+  }
+ ],
+ "rejected_fake_clean_candidates": {
+  "WRMY/Lobby/MeasureBody.cs": {
+   "task": "tam23",
+   "status": "BLOCKED_IL_LOSS",
+   "baseline_errors": 4,
+   "baseline_markers": 72,
+   "candidate_sha256_lf": "faba7f89912c7db68be0ef6fc84f3ed0512000ee0987ef4cfecfb61329bd4bb5",
+   "reason": "corrupted Cpp2IL-lifted IL: uninit locals, invalid casts, inverted comparisons; rejected and excluded from overrides"
+  },
+  "Reception/Controllers/DanaArmSelector.cs": {
+   "task": "tam23",
+   "status": "BLOCKED_IL_LOSS",
+   "baseline_errors": 4,
+   "baseline_markers": 59,
+   "reason": "lost jump tables / tautology guards / NRE placeholders; rejected and excluded from overrides"
+  },
+  "Reception/Utils/GuestDebugUI.cs": {
+   "task": "tam23",
+   "status": "BLOCKED_IL_LOSS",
+   "baseline_errors": 5,
+   "baseline_markers": 20,
+   "reason": "12 uninitialized lifted locals defaulted; rejected and excluded from overrides"
+  }
+ },
+ "no_overrides_tasks": {
+  "tam18": {
+   "targets": [
+    "WRMY/Legal/BuyFullVersionMenu.cs",
+    "SleepCutController.cs",
+    "TooltipPanel.cs",
+    "VoiceReferenceReel.cs",
+    "LockerMiniGame/LockerGameManager.cs"
+   ],
+   "outcome": "5/5 documented IL-loss blockers, 0 overrides delivered"
+  },
+  "tam19": {
+   "targets": [
+    "ResultPanel.cs",
+    "WRMY/Lobby/HStatusPage.cs",
+    "WRMY/Lobby/TimeSlotCard.cs",
+    "ArinMood.cs",
+    "WRMY/Lobby/ProfileArinLook.cs",
+    "S1Massage.cs"
+   ],
+   "outcome": "0 clean overrides delivered; targets remain in merged error list"
+  }
+ },
+ "tam19_note": "tam19 (agent-47/tam19 @ e7681a66) is an invalid placeholder: 0 overrides, no blockers.json, 19-line pending report; its 6 cluster-E files (ResultPanel 216/338, HStatusPage 212/412, TimeSlotCard 203/311, ArinMood 184/361, ProfileArinLook 182/302, S1Massage 181/202) are counted as open, not blocked.",
+ "still_open_tam22_helpers": {
+  "SMMassage.cs": "109e/174mk baseline; helper a56 not delivered on origin",
+  "UIManager.cs": "103e/169mk baseline; helper a58 not delivered on origin",
+  "LockerMiniGame/ArinLobbyFlow.cs": "84e/146mk baseline; helper a45 not delivered on origin (10e cascade already fixed by merged tree -> 74e in rev5)",
+  "Reception/Controllers/PlayerActionSequencer.cs": "59e/209mk baseline; helper a52 not delivered on origin"
+ }
+}

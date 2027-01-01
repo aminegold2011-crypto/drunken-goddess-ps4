@@ -1,0 +1,105 @@
+{
+ "before": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 271,
+  "markers_total": 23496,
+  "hard_markers_total": 0,
+  "per_code_top": {
+   "CS0030": 6795,
+   "CS1061": 1463,
+   "CS0019": 1235,
+   "CS0266": 769,
+   "CS0037": 685,
+   "CS0122": 680,
+   "CS0029": 294,
+   "CS0023": 211,
+   "CS0104": 169,
+   "CS0117": 147,
+   "CS1503": 77,
+   "CS1510": 67
+  }
+ },
+ "after": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12748,
+  "files_with_errors": 110,
+  "files_zero_error": 278,
+  "files_zero_error_zero_markers": 272,
+  "markers_total": 23255,
+  "hard_markers_total": 0,
+  "per_code_top": {
+   "CS0030": 6753,
+   "CS1061": 1449,
+   "CS0019": 1232,
+   "CS0266": 761,
+   "CS0037": 676,
+   "CS0122": 670,
+   "CS0029": 293,
+   "CS0023": 211,
+   "CS0104": 159,
+   "CS0117": 146,
+   "CS1503": 77,
+   "CS1510": 67
+  }
+ },
+ "delta": {
+  "errors": -101,
+  "files_with_errors": -1,
+  "files_zero_error": 1,
+  "files_zero_error_zero_markers": 1,
+  "markers": -241,
+  "hard_markers": 0
+ },
+ "applied_overrides": 1,
+ "targets": {
+  "M1Massage.cs": {
+   "source": "agent-49/help-tam24 fix",
+   "before_errors": 101,
+   "after_errors": 0,
+   "before_markers": 241,
+   "after_markers": 0,
+   "before_hard": 0,
+   "after_hard": 0,
+   "delta_errors": -101,
+   "delta_markers": -241,
+   "delta_hard": 0
+  }
+ },
+ "targets_clean_zero_err_zero_markers_zero_hard": 1,
+ "targets_clean_list": [
+  "M1Massage.cs"
+ ],
+ "targets_with_remaining": {},
+ "error_regressions": [],
+ "marker_regressions": [],
+ "hard_marker_regressions": [],
+ "non_target_error_improvements": [],
+ "non_target_marker_improvements": [],
+ "non_target_hard_marker_improvements": [],
+ "conservation": {
+  "total_error_delta": -101,
+  "sum_target_error_delta": -101,
+  "sum_non_target_error_delta": 0,
+  "error_delta_conserved": true,
+  "total_marker_delta": -241,
+  "sum_target_marker_delta": -241,
+  "sum_non_target_marker_delta": 0,
+  "marker_delta_conserved": true,
+  "total_hard_marker_delta": 0,
+  "sum_target_hard_marker_delta": 0,
+  "sum_non_target_hard_marker_delta": 0,
+  "hard_marker_delta_conserved": true,
+  "zero_regressions": true,
+  "zero_marker_regressions": true,
+  "zero_hard_marker_regressions": true,
+  "all_deltas_conserved_with_0_regressions": true
+ },
+ "tree": "solo_M1Massage_fix"
+}

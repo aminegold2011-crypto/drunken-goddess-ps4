@@ -1,0 +1,757 @@
+{
+ "solo_RageReaction": {
+  "before": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 271,
+   "markers_total": 23496,
+   "hard_markers_total": 0
+  },
+  "after": {
+   "errors": 12689,
+   "files_with_errors": 110,
+   "files_zero_error": 278,
+   "files_zero_error_zero_markers": 272,
+   "markers_total": 23218,
+   "hard_markers_total": 0
+  },
+  "delta": {
+   "errors": -160,
+   "files_with_errors": -1,
+   "files_zero_error": 1,
+   "files_zero_error_zero_markers": 1,
+   "markers": -278,
+   "hard_markers": 0
+  },
+  "conservation": {
+   "total_error_delta": -160,
+   "sum_target_error_delta": -159,
+   "sum_non_target_error_delta": -1,
+   "error_delta_conserved": true,
+   "total_marker_delta": -278,
+   "sum_target_marker_delta": -278,
+   "sum_non_target_marker_delta": 0,
+   "marker_delta_conserved": true,
+   "total_hard_marker_delta": 0,
+   "sum_target_hard_marker_delta": 0,
+   "sum_non_target_hard_marker_delta": 0,
+   "hard_marker_delta_conserved": true,
+   "zero_regressions": true,
+   "zero_marker_regressions": true,
+   "zero_hard_marker_regressions": true,
+   "all_deltas_conserved_with_0_regressions": true
+  },
+  "targets_clean": 1,
+  "targets_total": 1,
+  "target_error_delta": -159,
+  "target_marker_delta": -278,
+  "non_target_error_improvements": [
+   {
+    "path": "PartCondition.cs",
+    "before_errors": 118,
+    "after_errors": 117,
+    "delta": -1
+   }
+  ],
+  "non_target_marker_improvements": [],
+  "regressions": 0,
+  "targets_with_remaining": {},
+  "compile_seconds": null
+ },
+ "solo_WRMY_Opening_OpeningIntro": {
+  "before": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 271,
+   "markers_total": 23496,
+   "hard_markers_total": 0
+  },
+  "after": {
+   "errors": 12737,
+   "files_with_errors": 110,
+   "files_zero_error": 278,
+   "files_zero_error_zero_markers": 272,
+   "markers_total": 23259,
+   "hard_markers_total": 0
+  },
+  "delta": {
+   "errors": -112,
+   "files_with_errors": -1,
+   "files_zero_error": 1,
+   "files_zero_error_zero_markers": 1,
+   "markers": -237,
+   "hard_markers": 0
+  },
+  "conservation": {
+   "total_error_delta": -112,
+   "sum_target_error_delta": -112,
+   "sum_non_target_error_delta": 0,
+   "error_delta_conserved": true,
+   "total_marker_delta": -237,
+   "sum_target_marker_delta": -237,
+   "sum_non_target_marker_delta": 0,
+   "marker_delta_conserved": true,
+   "total_hard_marker_delta": 0,
+   "sum_target_hard_marker_delta": 0,
+   "sum_non_target_hard_marker_delta": 0,
+   "hard_marker_delta_conserved": true,
+   "zero_regressions": true,
+   "zero_marker_regressions": true,
+   "zero_hard_marker_regressions": true,
+   "all_deltas_conserved_with_0_regressions": true
+  },
+  "targets_clean": 1,
+  "targets_total": 1,
+  "target_error_delta": -112,
+  "target_marker_delta": -237,
+  "non_target_error_improvements": [],
+  "non_target_marker_improvements": [],
+  "regressions": 0,
+  "targets_with_remaining": {},
+  "compile_seconds": null
+ },
+ "solo_OptionButtons": {
+  "before": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 271,
+   "markers_total": 23496,
+   "hard_markers_total": 0
+  },
+  "after": {
+   "errors": 12756,
+   "files_with_errors": 110,
+   "files_zero_error": 278,
+   "files_zero_error_zero_markers": 272,
+   "markers_total": 23321,
+   "hard_markers_total": 0
+  },
+  "delta": {
+   "errors": -93,
+   "files_with_errors": -1,
+   "files_zero_error": 1,
+   "files_zero_error_zero_markers": 1,
+   "markers": -175,
+   "hard_markers": 0
+  },
+  "conservation": {
+   "total_error_delta": -93,
+   "sum_target_error_delta": -93,
+   "sum_non_target_error_delta": 0,
+   "error_delta_conserved": true,
+   "total_marker_delta": -175,
+   "sum_target_marker_delta": -175,
+   "sum_non_target_marker_delta": 0,
+   "marker_delta_conserved": true,
+   "total_hard_marker_delta": 0,
+   "sum_target_hard_marker_delta": 0,
+   "sum_non_target_hard_marker_delta": 0,
+   "hard_marker_delta_conserved": true,
+   "zero_regressions": true,
+   "zero_marker_regressions": true,
+   "zero_hard_marker_regressions": true,
+   "all_deltas_conserved_with_0_regressions": true
+  },
+  "targets_clean": 1,
+  "targets_total": 1,
+  "target_error_delta": -93,
+  "target_marker_delta": -175,
+  "non_target_error_improvements": [],
+  "non_target_marker_improvements": [],
+  "regressions": 0,
+  "targets_with_remaining": {},
+  "compile_seconds": null
+ },
+ "solo_M1Massage_fix": {
+  "before": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 271,
+   "markers_total": 23496,
+   "hard_markers_total": 0
+  },
+  "after": {
+   "errors": 12748,
+   "files_with_errors": 110,
+   "files_zero_error": 278,
+   "files_zero_error_zero_markers": 272,
+   "markers_total": 23255,
+   "hard_markers_total": 0
+  },
+  "delta": {
+   "errors": -101,
+   "files_with_errors": -1,
+   "files_zero_error": 1,
+   "files_zero_error_zero_markers": 1,
+   "markers": -241,
+   "hard_markers": 0
+  },
+  "conservation": {
+   "total_error_delta": -101,
+   "sum_target_error_delta": -101,
+   "sum_non_target_error_delta": 0,
+   "error_delta_conserved": true,
+   "total_marker_delta": -241,
+   "sum_target_marker_delta": -241,
+   "sum_non_target_marker_delta": 0,
+   "marker_delta_conserved": true,
+   "total_hard_marker_delta": 0,
+   "sum_target_hard_marker_delta": 0,
+   "sum_non_target_hard_marker_delta": 0,
+   "hard_marker_delta_conserved": true,
+   "zero_regressions": true,
+   "zero_marker_regressions": true,
+   "zero_hard_marker_regressions": true,
+   "all_deltas_conserved_with_0_regressions": true
+  },
+  "targets_clean": 1,
+  "targets_total": 1,
+  "target_error_delta": -101,
+  "target_marker_delta": -241,
+  "non_target_error_improvements": [],
+  "non_target_marker_improvements": [],
+  "regressions": 0,
+  "targets_with_remaining": {},
+  "compile_seconds": null
+ },
+ "all71_owner": {
+  "before": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 271,
+   "markers_total": 23496,
+   "hard_markers_total": 0
+  },
+  "after": {
+   "errors": 6612,
+   "files_with_errors": 40,
+   "files_zero_error": 348,
+   "files_zero_error_zero_markers": 342,
+   "markers_total": 12607,
+   "hard_markers_total": 0
+  },
+  "delta": {
+   "errors": -6237,
+   "files_with_errors": -71,
+   "files_zero_error": 71,
+   "files_zero_error_zero_markers": 71,
+   "markers": -10889,
+   "hard_markers": 0
+  },
+  "conservation": {
+   "total_error_delta": -6237,
+   "sum_target_error_delta": -6182,
+   "sum_non_target_error_delta": -55,
+   "error_delta_conserved": true,
+   "total_marker_delta": -10889,
+   "sum_target_marker_delta": -10889,
+   "sum_non_target_marker_delta": 0,
+   "marker_delta_conserved": true,
+   "total_hard_marker_delta": 0,
+   "sum_target_hard_marker_delta": 0,
+   "sum_non_target_hard_marker_delta": 0,
+   "hard_marker_delta_conserved": true,
+   "zero_regressions": true,
+   "zero_marker_regressions": true,
+   "zero_hard_marker_regressions": true,
+   "all_deltas_conserved_with_0_regressions": true
+  },
+  "targets_clean": 71,
+  "targets_total": 71,
+  "target_error_delta": -6182,
+  "target_marker_delta": -10889,
+  "non_target_error_improvements": [
+   {
+    "path": "ArinRequest.cs",
+    "before_errors": 387,
+    "after_errors": 385,
+    "delta": -2
+   },
+   {
+    "path": "FaceController.cs",
+    "before_errors": 147,
+    "after_errors": 145,
+    "delta": -2
+   },
+   {
+    "path": "LockerMiniGame/ArinLobbyFlow.cs",
+    "before_errors": 84,
+    "after_errors": 74,
+    "delta": -10
+   },
+   {
+    "path": "MassageTutorial.cs",
+    "before_errors": 420,
+    "after_errors": 402,
+    "delta": -18
+   },
+   {
+    "path": "PartCondition.cs",
+    "before_errors": 118,
+    "after_errors": 106,
+    "delta": -12
+   },
+   {
+    "path": "RageReaction.cs",
+    "before_errors": 159,
+    "after_errors": 150,
+    "delta": -9
+   },
+   {
+    "path": "SleepCutController.cs",
+    "before_errors": 248,
+    "after_errors": 246,
+    "delta": -2
+   }
+  ],
+  "non_target_marker_improvements": [],
+  "regressions": 0,
+  "targets_with_remaining": {},
+  "compile_seconds": null
+ },
+ "all73_fixed": {
+  "before": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 271,
+   "markers_total": 23496,
+   "hard_markers_total": 0
+  },
+  "after": {
+   "errors": 6349,
+   "files_with_errors": 38,
+   "files_zero_error": 350,
+   "files_zero_error_zero_markers": 344,
+   "markers_total": 12092,
+   "hard_markers_total": 0
+  },
+  "delta": {
+   "errors": -6500,
+   "files_with_errors": -73,
+   "files_zero_error": 73,
+   "files_zero_error_zero_markers": 73,
+   "markers": -11404,
+   "hard_markers": 0
+  },
+  "conservation": {
+   "total_error_delta": -6500,
+   "sum_target_error_delta": -6453,
+   "sum_non_target_error_delta": -47,
+   "error_delta_conserved": true,
+   "total_marker_delta": -11404,
+   "sum_target_marker_delta": -11404,
+   "sum_non_target_marker_delta": 0,
+   "marker_delta_conserved": true,
+   "total_hard_marker_delta": 0,
+   "sum_target_hard_marker_delta": 0,
+   "sum_non_target_hard_marker_delta": 0,
+   "hard_marker_delta_conserved": true,
+   "zero_regressions": true,
+   "zero_marker_regressions": true,
+   "zero_hard_marker_regressions": true,
+   "all_deltas_conserved_with_0_regressions": true
+  },
+  "targets_clean": 73,
+  "targets_total": 73,
+  "target_error_delta": -6453,
+  "target_marker_delta": -11404,
+  "non_target_error_improvements": [
+   {
+    "path": "ArinRequest.cs",
+    "before_errors": 387,
+    "after_errors": 385,
+    "delta": -2
+   },
+   {
+    "path": "FaceController.cs",
+    "before_errors": 147,
+    "after_errors": 145,
+    "delta": -2
+   },
+   {
+    "path": "LockerMiniGame/ArinLobbyFlow.cs",
+    "before_errors": 84,
+    "after_errors": 74,
+    "delta": -10
+   },
+   {
+    "path": "MassageTutorial.cs",
+    "before_errors": 420,
+    "after_errors": 402,
+    "delta": -18
+   },
+   {
+    "path": "PartCondition.cs",
+    "before_errors": 118,
+    "after_errors": 105,
+    "delta": -13
+   },
+   {
+    "path": "SleepCutController.cs",
+    "before_errors": 248,
+    "after_errors": 246,
+    "delta": -2
+   }
+  ],
+  "non_target_marker_improvements": [],
+  "regressions": 0,
+  "targets_with_remaining": {},
+  "compile_seconds": null
+ },
+ "all74_fixed": {
+  "before": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 271,
+   "markers_total": 23496,
+   "hard_markers_total": 0
+  },
+  "after": {
+   "errors": 6256,
+   "files_with_errors": 37,
+   "files_zero_error": 351,
+   "files_zero_error_zero_markers": 345,
+   "markers_total": 11917,
+   "hard_markers_total": 0
+  },
+  "delta": {
+   "errors": -6593,
+   "files_with_errors": -74,
+   "files_zero_error": 74,
+   "files_zero_error_zero_markers": 74,
+   "markers": -11579,
+   "hard_markers": 0
+  },
+  "conservation": {
+   "total_error_delta": -6593,
+   "sum_target_error_delta": -6546,
+   "sum_non_target_error_delta": -47,
+   "error_delta_conserved": true,
+   "total_marker_delta": -11579,
+   "sum_target_marker_delta": -11579,
+   "sum_non_target_marker_delta": 0,
+   "marker_delta_conserved": true,
+   "total_hard_marker_delta": 0,
+   "sum_target_hard_marker_delta": 0,
+   "sum_non_target_hard_marker_delta": 0,
+   "hard_marker_delta_conserved": true,
+   "zero_regressions": true,
+   "zero_marker_regressions": true,
+   "zero_hard_marker_regressions": true,
+   "all_deltas_conserved_with_0_regressions": true
+  },
+  "targets_clean": 74,
+  "targets_total": 74,
+  "target_error_delta": -6546,
+  "target_marker_delta": -11579,
+  "non_target_error_improvements": [
+   {
+    "path": "ArinRequest.cs",
+    "before_errors": 387,
+    "after_errors": 385,
+    "delta": -2
+   },
+   {
+    "path": "FaceController.cs",
+    "before_errors": 147,
+    "after_errors": 145,
+    "delta": -2
+   },
+   {
+    "path": "LockerMiniGame/ArinLobbyFlow.cs",
+    "before_errors": 84,
+    "after_errors": 74,
+    "delta": -10
+   },
+   {
+    "path": "MassageTutorial.cs",
+    "before_errors": 420,
+    "after_errors": 402,
+    "delta": -18
+   },
+   {
+    "path": "PartCondition.cs",
+    "before_errors": 118,
+    "after_errors": 105,
+    "delta": -13
+   },
+   {
+    "path": "SleepCutController.cs",
+    "before_errors": 248,
+    "after_errors": 246,
+    "delta": -2
+   }
+  ],
+  "non_target_marker_improvements": [],
+  "regressions": 0,
+  "targets_with_remaining": {},
+  "compile_seconds": null
+ },
+ "cand_a43_asis": {
+  "before": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 271,
+   "markers_total": 23496,
+   "hard_markers_total": 0
+  },
+  "after": {
+   "errors": 6612,
+   "files_with_errors": 40,
+   "files_zero_error": 348,
+   "files_zero_error_zero_markers": 342,
+   "markers_total": 12607,
+   "hard_markers_total": 0
+  },
+  "delta": {
+   "errors": -6237,
+   "files_with_errors": -71,
+   "files_zero_error": 71,
+   "files_zero_error_zero_markers": 71,
+   "markers": -10889,
+   "hard_markers": 0
+  },
+  "conservation": {
+   "total_error_delta": -6237,
+   "sum_target_error_delta": -6182,
+   "sum_non_target_error_delta": -55,
+   "error_delta_conserved": true,
+   "total_marker_delta": -10889,
+   "sum_target_marker_delta": -10889,
+   "sum_non_target_marker_delta": 0,
+   "marker_delta_conserved": true,
+   "total_hard_marker_delta": 0,
+   "sum_target_hard_marker_delta": 0,
+   "sum_non_target_hard_marker_delta": 0,
+   "hard_marker_delta_conserved": true,
+   "zero_regressions": true,
+   "zero_marker_regressions": true,
+   "zero_hard_marker_regressions": true,
+   "all_deltas_conserved_with_0_regressions": true
+  },
+  "targets_clean": 340,
+  "targets_total": 343,
+  "target_error_delta": -6182,
+  "target_marker_delta": -10889,
+  "non_target_error_improvements": [
+   {
+    "path": "ArinRequest.cs",
+    "before_errors": 387,
+    "after_errors": 385,
+    "delta": -2
+   },
+   {
+    "path": "FaceController.cs",
+    "before_errors": 147,
+    "after_errors": 145,
+    "delta": -2
+   },
+   {
+    "path": "LockerMiniGame/ArinLobbyFlow.cs",
+    "before_errors": 84,
+    "after_errors": 74,
+    "delta": -10
+   },
+   {
+    "path": "MassageTutorial.cs",
+    "before_errors": 420,
+    "after_errors": 402,
+    "delta": -18
+   },
+   {
+    "path": "PartCondition.cs",
+    "before_errors": 118,
+    "after_errors": 106,
+    "delta": -12
+   },
+   {
+    "path": "RageReaction.cs",
+    "before_errors": 159,
+    "after_errors": 150,
+    "delta": -9
+   },
+   {
+    "path": "SleepCutController.cs",
+    "before_errors": 248,
+    "after_errors": 246,
+    "delta": -2
+   }
+  ],
+  "non_target_marker_improvements": [],
+  "regressions": 0,
+  "targets_with_remaining": {
+   "ActionEntryButton.cs": {
+    "source": "agent-43/help-tam24 candidate",
+    "before_errors": 124,
+    "after_errors": 124,
+    "before_markers": 187,
+    "after_markers": 187,
+    "before_hard": 0,
+    "after_hard": 0,
+    "delta_errors": 0,
+    "delta_markers": 0,
+    "delta_hard": 0
+   },
+   "Reception/Controllers/CommandExecutor.cs": {
+    "source": "agent-43/help-tam24 candidate",
+    "before_errors": 422,
+    "after_errors": 422,
+    "before_markers": 1476,
+    "after_markers": 1476,
+    "before_hard": 0,
+    "after_hard": 0,
+    "delta_errors": 0,
+    "delta_markers": 0,
+    "delta_hard": 0
+   },
+   "WRMY/Lobby/HStatusPage.cs": {
+    "source": "agent-43/help-tam24 candidate",
+    "before_errors": 212,
+    "after_errors": 212,
+    "before_markers": 412,
+    "after_markers": 412,
+    "before_hard": 0,
+    "after_hard": 0,
+    "delta_errors": 0,
+    "delta_markers": 0,
+    "delta_hard": 0
+   }
+  },
+  "compile_seconds": null
+ },
+ "cand_a43_patched": {
+  "before": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 271,
+   "markers_total": 23496,
+   "hard_markers_total": 0
+  },
+  "after": {
+   "errors": 6256,
+   "files_with_errors": 37,
+   "files_zero_error": 351,
+   "files_zero_error_zero_markers": 345,
+   "markers_total": 11917,
+   "hard_markers_total": 0
+  },
+  "delta": {
+   "errors": -6593,
+   "files_with_errors": -74,
+   "files_zero_error": 74,
+   "files_zero_error_zero_markers": 74,
+   "markers": -11579,
+   "hard_markers": 0
+  },
+  "conservation": {
+   "total_error_delta": -6593,
+   "sum_target_error_delta": -6546,
+   "sum_non_target_error_delta": -47,
+   "error_delta_conserved": true,
+   "total_marker_delta": -11579,
+   "sum_target_marker_delta": -11579,
+   "sum_non_target_marker_delta": 0,
+   "marker_delta_conserved": true,
+   "total_hard_marker_delta": 0,
+   "sum_target_hard_marker_delta": 0,
+   "sum_non_target_hard_marker_delta": 0,
+   "hard_marker_delta_conserved": true,
+   "zero_regressions": true,
+   "zero_marker_regressions": true,
+   "zero_hard_marker_regressions": true,
+   "all_deltas_conserved_with_0_regressions": true
+  },
+  "targets_clean": 343,
+  "targets_total": 346,
+  "target_error_delta": -6546,
+  "target_marker_delta": -11579,
+  "non_target_error_improvements": [
+   {
+    "path": "ArinRequest.cs",
+    "before_errors": 387,
+    "after_errors": 385,
+    "delta": -2
+   },
+   {
+    "path": "FaceController.cs",
+    "before_errors": 147,
+    "after_errors": 145,
+    "delta": -2
+   },
+   {
+    "path": "LockerMiniGame/ArinLobbyFlow.cs",
+    "before_errors": 84,
+    "after_errors": 74,
+    "delta": -10
+   },
+   {
+    "path": "MassageTutorial.cs",
+    "before_errors": 420,
+    "after_errors": 402,
+    "delta": -18
+   },
+   {
+    "path": "PartCondition.cs",
+    "before_errors": 118,
+    "after_errors": 105,
+    "delta": -13
+   },
+   {
+    "path": "SleepCutController.cs",
+    "before_errors": 248,
+    "after_errors": 246,
+    "delta": -2
+   }
+  ],
+  "non_target_marker_improvements": [],
+  "regressions": 0,
+  "targets_with_remaining": {
+   "ActionEntryButton.cs": {
+    "source": "agent-43/help-tam24 candidate",
+    "before_errors": 124,
+    "after_errors": 124,
+    "before_markers": 187,
+    "after_markers": 187,
+    "before_hard": 0,
+    "after_hard": 0,
+    "delta_errors": 0,
+    "delta_markers": 0,
+    "delta_hard": 0
+   },
+   "Reception/Controllers/CommandExecutor.cs": {
+    "source": "agent-43/help-tam24 candidate",
+    "before_errors": 422,
+    "after_errors": 422,
+    "before_markers": 1476,
+    "after_markers": 1476,
+    "before_hard": 0,
+    "after_hard": 0,
+    "delta_errors": 0,
+    "delta_markers": 0,
+    "delta_hard": 0
+   },
+   "WRMY/Lobby/HStatusPage.cs": {
+    "source": "agent-43/help-tam24 candidate",
+    "before_errors": 212,
+    "after_errors": 212,
+    "before_markers": 412,
+    "after_markers": 412,
+    "before_hard": 0,
+    "after_hard": 0,
+    "delta_errors": 0,
+    "delta_markers": 0,
+    "delta_hard": 0
+   }
+  },
+  "compile_seconds": null
+ }
+}

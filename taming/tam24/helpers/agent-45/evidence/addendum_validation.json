@@ -1,0 +1,81 @@
+{
+ "schema": "tam24-wave3-addendum-validation/1",
+ "materialized_files": 545,
+ "overlay_entries": 540,
+ "overlay_files_total": 543,
+ "overlay_entries_on_disk": 540,
+ "overlay_root_extras": [
+  "README.md",
+  "deletions.json"
+ ],
+ "manifest_mismatches": [],
+ "overlay_revision": 6,
+ "wave3_overrides_count": 74,
+ "manifest_summary": {
+  "files": 540,
+  "bytes": 4899021,
+  "add": 95,
+  "replace": 445,
+  "deletions": 6,
+  "by_source": {
+   "tam02": 231,
+   "tam04": 94,
+   "tam05": 91,
+   "tam05-scene": 1,
+   "tam09": 2,
+   "tam10": 10,
+   "tam11": 8,
+   "tam12-markers": 3,
+   "tam13": 26,
+   "tam15": 3,
+   "tam16": 1,
+   "tam17": 2,
+   "tam20": 6,
+   "tam20-helper-a42": 1,
+   "tam21": 2,
+   "tam22": 24,
+   "tam22-helper-a53": 1,
+   "tam22-helper-a55": 1,
+   "tam23": 33
+  },
+  "wave2_base_files": 447,
+  "wave3_changed_vs_tam12_base": 100
+ },
+ "cs_tree_vs_compiled_patched_tree": {
+  "files": 346,
+  "diffs": []
+ },
+ "all74_compiled_metrics": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 6256,
+  "files_with_errors": 37,
+  "files_zero_error": 351,
+  "files_zero_error_zero_markers": 345,
+  "markers_total": 11917,
+  "hard_markers_total": 0,
+  "per_code_top": {
+   "CS0030": 3296,
+   "CS1061": 657,
+   "CS0019": 655,
+   "CS0266": 387,
+   "CS0122": 328,
+   "CS0037": 267,
+   "CS0029": 137,
+   "CS0104": 126,
+   "CS0023": 98,
+   "CS1503": 77,
+   "CS0117": 47,
+   "CS1950": 43
+  },
+  "delta": {
+   "errors": -6593,
+   "files_with_errors": -74,
+   "files_zero_error": 74,
+   "files_zero_error_zero_markers": 74,
+   "markers": -11579,
+   "hard_markers": 0
+  }
+ }
+}

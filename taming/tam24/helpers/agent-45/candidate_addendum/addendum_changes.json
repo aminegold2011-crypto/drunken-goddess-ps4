@@ -1,0 +1,64 @@
+{
+ "schema": "tam24-wave3-addendum/1",
+ "base": "agent-43/help-tam24 taming/wave3/candidate (overlay_revision 5, manifest sha256 9fc9fb8472ab85d602a332b4bb6a90c85991c6c5f66ee1f147a75ce5afded5dc)",
+ "new_overlay_revision": 6,
+ "new_manifest_sha256": "d71c358a1029566fabc9c65e8f35a3c2f232760f4b8aacdf7fa55e1581172d96",
+ "new_manifest_bytes": 133371,
+ "changes": {
+  "Assets/Scripts/Assembly-CSharp/M1Massage.cs": {
+   "change": "modified",
+   "old": {
+    "path": "Assets/Scripts/Assembly-CSharp/M1Massage.cs",
+    "action": "replace",
+    "bytes": 17396,
+    "sha256": "31a0a17393f4d6e44976c11e69ee43ca3b931692d2f3eee8939d0b3922694fa4",
+    "source": "tam22"
+   },
+   "new": {
+    "path": "Assets/Scripts/Assembly-CSharp/M1Massage.cs",
+    "action": "replace",
+    "bytes": 17552,
+    "sha256": "1d0a855d926898ebf2f103a2281c29ef65a07162ac829d3ce02596d4a5849259",
+    "source": "tam22",
+    "note": "tam24 addendum: ctor 0x66758 field-init fix (a49 fix / a42 finding); owner blob 31a0a173 had uninitialized readonly actions+undressPushed"
+   }
+  },
+  "Assets/Scripts/Assembly-CSharp/OptionButtons.cs": {
+   "change": "added",
+   "new": {
+    "path": "Assets/Scripts/Assembly-CSharp/OptionButtons.cs",
+    "action": "replace",
+    "bytes": 29438,
+    "sha256": "f2b2c0dbc612adb7790bd7aa2febb13e99f65941b8ff7111305d1e4c8d322250",
+    "source": "tam22-helper-a53"
+   }
+  },
+  "Assets/Scripts/Assembly-CSharp/RageReaction.cs": {
+   "change": "added",
+   "new": {
+    "path": "Assets/Scripts/Assembly-CSharp/RageReaction.cs",
+    "action": "replace",
+    "bytes": 26195,
+    "sha256": "83b9d677211b33c41cdd7a25bc384fafa4d392f2c535f4494309c99fbba98a19",
+    "source": "tam20-helper-a42"
+   }
+  },
+  "Assets/Scripts/Assembly-CSharp/WRMY/Opening/OpeningIntro.cs": {
+   "change": "added",
+   "new": {
+    "path": "Assets/Scripts/Assembly-CSharp/WRMY/Opening/OpeningIntro.cs",
+    "action": "replace",
+    "bytes": 31863,
+    "sha256": "a20e28e4fb06e4dcfa365ccc3487f3ca8288226d11057be7fd2ddc7409ef91cb",
+    "source": "tam22-helper-a55"
+   }
+  }
+ },
+ "addendum_file_sha256": {
+  "M1Massage.cs": "1d0a855d926898ebf2f103a2281c29ef65a07162ac829d3ce02596d4a5849259",
+  "OptionButtons.cs": "f2b2c0dbc612adb7790bd7aa2febb13e99f65941b8ff7111305d1e4c8d322250",
+  "RageReaction.cs": "83b9d677211b33c41cdd7a25bc384fafa4d392f2c535f4494309c99fbba98a19",
+  "OpeningIntro.cs": "a20e28e4fb06e4dcfa365ccc3487f3ca8288226d11057be7fd2ddc7409ef91cb"
+ },
+ "apply": "copy addendum/taming-overrides/* over <wave3 candidate>/taming-overrides/ (4 .cs files + manifest.json), or run apply_addendum.py --candidate <wave3 candidate>"
+}

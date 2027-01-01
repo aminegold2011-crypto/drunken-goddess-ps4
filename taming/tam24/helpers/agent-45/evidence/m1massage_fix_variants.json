@@ -1,0 +1,56 @@
+{
+ "schema": "tam24-m1massage-fix-variants/1",
+ "owner": {
+  "sha256": "31a0a17393f4d6e44976c11e69ee43ca3b931692d2f3eee8939d0b3922694fa4",
+  "bytes": 17396,
+  "lines": 643
+ },
+ "a49_committed_fix": {
+  "sha256": "1d0a855d926898ebf2f103a2281c29ef65a07162ac829d3ce02596d4a5849259",
+  "bytes": 17552,
+  "lines": 643,
+  "crlf": false,
+  "crlf_equivalent_sha256": "629edad9cf9c9252551da72b758a187cf25dd8688f890bfacef0e9d428855f59",
+  "crlf_equivalent_bytes": 18195,
+  "note": "a49 README/report/evidence cite the CRLF-local sha 629edad9 (18,195 B); the committed blob abc2db99 is LF-normalized (1d0a855d, 17,552 B) with identical content. Addendum uses committed blob 1d0a855d. Compile solo: 101e/241mk -> 0e/0mk.",
+  "solo_compile_normalized": {
+   "sources": 388,
+   "refs": 271,
+   "errors": 12748,
+   "files_with_errors": 110,
+   "files_zero_error": 278,
+   "files_zero_error_zero_markers_true": 272,
+   "markers_total": 23255,
+   "hard_markers_total": 0
+  }
+ },
+ "a42_style_explicit_ctor_fix": {
+  "sha256": "e8dac9733f033157a8d8be030120907b5604517dd9da42ad57deab2761d414a5",
+  "bytes": 17489,
+  "lines": 650,
+  "crlf_equivalent_sha256": "63a1247e2b4db804fec68acb0b36454189a674fedb8fa100ef42d8103267d032",
+  "solo_compile": {
+   "rc": 1,
+   "sources": 388,
+   "refs": 271,
+   "errors": 12748,
+   "files_with_errors": 110,
+   "files_zero_error": 278,
+   "files_zero_error_zero_markers": 276
+  },
+  "solo_markers_total": 23255,
+  "solo_compile_normalized": {
+   "sources": 388,
+   "refs": 271,
+   "errors": 12748,
+   "files_with_errors": 110,
+   "files_zero_error": 278,
+   "files_zero_error_zero_markers_true": 272,
+   "markers_total": 23255,
+   "hard_markers_total": 0,
+   "marker_only_zero_error_files": 6
+  },
+  "note": "solo_compile.file_zero_error_zero_markers in raw compile_real JSON is inflated by the nested-key artifact; normalized true value is 272."
+ },
+ "compiles_equivalently": true
+}
