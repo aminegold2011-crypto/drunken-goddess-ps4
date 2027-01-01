@@ -24,8 +24,13 @@ Preview tree head: the commit adding this report on `agent-50/help-fix12`
 | `20938969` | cherry-pick a13 `2d999c83` | fix12b final tail: duplicate-`DG_TEST` guard `tools/gameplay/check_duplicate_dg_tests.py` + corrected `reports/tasks/fix12b.md` |
 | `31222a57` | a8 `4dbe1b6f` subset + a27 `af241ae8` docs delta | `compile_story.py --check` accepts alternate-EOL schema only when regenerated artifacts byte-match + EOL unit test + `docs/gameplay/story_bundle.md`; `docs/parity_playthrough.md` p20 counts 770/768, event 596 |
 
-The previous round-1 report (F2 `MarkFamWon` polarity) was preserved as
-`reports/helpers/fix12-agent-50-prior-season.md`.
+Prior-season agent-50 history from the older branch line is preserved (not
+deleted/force-pushed): round-1 F2 report at
+`reports/helpers/fix12-agent-50-prior-season.md`, prior r2/r3 evidence at
+`reports/evidence/fix12/agent-50/round2/` and `round3/`, and the prior r3
+report at `reports/helpers/fix12-agent-50-prior-season-r3-af2ddd78.md`. The
+branch tip merges the older `agent-50/help-fix12` line with `-s ours` so the
+verified preview tree below is unchanged.
 
 ## Findings
 
