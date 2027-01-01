@@ -87,6 +87,10 @@ inline constexpr dg::core::EventType kGameOverTitle = 1020;
 // Bottle reroll action (PlayDrinkToBoard RerollCost=10; CustomDeck RerollCost=10).
 inline constexpr dg::core::EventType kReroll = 1021;
 
+// F5: WB_GameOver SkipButton OnSkipRequested @4460 -> SkipGrowth()
+// (WB_GameOver_Gauge.SkipToEnd() + SkipButton.SetSkipAvailable(false)).
+inline constexpr dg::core::EventType kGameOverSkipGrowth = 1022;
+
 // Core menu events reused so d07/r01 keep one mapping (d08 event.h).
 inline constexpr dg::core::EventType kConfirm = dg::core::event_type::kMenuConfirm;
 inline constexpr dg::core::EventType kCancel = dg::core::event_type::kMenuCancel;
@@ -711,6 +715,19 @@ struct SessionContext {
     int last_coin_delta = 0;
     int last_xp_granted = 0;
     bool challenge_choice_only = false;
+    // F5: WB_GameOver IsLevelUpOnly flag (native byte +0x328 low byte, p07 U16
+    // 0x144e65e60; ShowGrowthScreen clears it, ShowLevelUp sets it). On
+    // Finish Update entry 4367 -> Delay(0.2) @4400 -> entry 1650: true ->
+    // NotifyGrowthFinished @1684 with NO WB_Choise/choice UI; false ->
+    // ShowChoiseUI @1695.
+    bool growth_is_level_up_only = false;
+    // F5 host seam: the port's growth simulation is synchronous, so the
+    // original SkipButton-available window (ResetSkip @1082/SetSkipAvailable
+    // (true) @1114 -> OnFinishUpdate @4367) would have zero length. When
+    // true, GameOverState pauses after start-update/bind/AsyncSaveData/skip
+    // enable and completes OnFinishUpdate on the next state update tick or
+    // immediately via session_events::kGameOverSkipGrowth (SkipToEnd).
+    bool growth_pause_after_start = false;
     bool has_miser_soul = false;
     int overkill_excess = 0;
     int battle_alcohol_score = 0;
