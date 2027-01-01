@@ -36,16 +36,16 @@
           "pass": true
         },
         {
-          "actual": "hash=c98f26a4ad3313af",
-          "detail": "dg_gameplay_session_trace full_round --seed 20261229 -> hash=c98f26a4ad3313af",
-          "expected": "hash=c98f26a4ad3313af",
+          "actual": "hash=c187ff5fc44a2794",
+          "detail": "dg_gameplay_session_trace full_round --seed 20261229 -> hash=c187ff5fc44a2794",
+          "expected": "hash=c187ff5fc44a2794",
           "id": "exe.session_trace_fresh",
           "pass": true
         },
         {
-          "actual": "hash=38aade8232eb8e72",
-          "detail": "dg_gameplay_session_trace full_round --seed 12345 -> hash=38aade8232eb8e72",
-          "expected": "hash=38aade8232eb8e72",
+          "actual": "hash=607f895985e17c6e",
+          "detail": "dg_gameplay_session_trace full_round --seed 12345 -> hash=607f895985e17c6e",
+          "expected": "hash=607f895985e17c6e",
           "id": "exe.session_trace_12345",
           "pass": true
         },
@@ -53,10 +53,10 @@
           "actual": {
             "returncode": 0,
             "stderr_tail": [],
-            "stdout": "ok=1 records=749 body_records=747 final_tick=2674 final_screen=load sha256=8123915321318b235e520233300426388ece256f7d820557ffb95a3b73a5d7d5 trace=<work>/playthrough\\trace.jsonl"
+            "stdout": "ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=bedc572fca28e4a4699008bdecaed336174f25def9463efdc2b0bd3694b12ed2 trace=<work>/playthrough\\trace.jsonl"
           },
-          "detail": "dg_playthrough host full playthrough unchanged (749/747 records, final_screen=load, sha256 8123915321318b23...)",
-          "expected": "sha256=8123915321318b235e520233300426388ece256f7d820557ffb95a3b73a5d7d5",
+          "detail": "dg_playthrough host full playthrough unchanged (770/768 records, final_screen=load, sha256 bedc572fca28e4a4...)",
+          "expected": "sha256=bedc572fca28e4a4699008bdecaed336174f25def9463efdc2b0bd3694b12ed2",
           "id": "exe.playthrough",
           "pass": true
         }
@@ -164,7 +164,7 @@
           "pass": true
         },
         {
-          "detail": "regression test pins GVAS roundtrip, seeded CS_Battle_Win vs fresh CS_EVENT_010_00, fresh trace c98f26a4ad3313af and the RuntimeEngine Continue/New Game paths",
+          "detail": "regression test pins GVAS roundtrip, seeded CS_Battle_Win vs fresh CS_EVENT_010_00, fresh trace c187ff5fc44a2794 and the RuntimeEngine Continue/New Game paths",
           "id": "test.assertions_pin_f2_f7_bridge",
           "pass": true
         }
@@ -207,5 +207,5 @@
     "executable_checks_skipped": false
   },
   "tool": "tools/parity/fix12_agent9_save_load_f2_f7_audit.py",
-  "tool_sha256": "3b0b02700f379a1daf8b2b8e248d15415fadb144421da00b4de78f9a73dd05ee"
+  "tool_sha256": "cf3971a040694a2ae1f3126a0be315dca15f296e8281bb833d431f863e867a7d"
 }

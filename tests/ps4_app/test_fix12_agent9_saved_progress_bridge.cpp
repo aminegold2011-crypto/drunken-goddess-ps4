@@ -26,7 +26,8 @@
 //   2. BcsSaveGame GVAS codec roundtrip of both fields + bridge mapping.
 //   3. PersistenceService ProfileSave roundtrip + bridge token parsing.
 //   4. Session round: fresh default progress at T26 selects CS_EVENT_010_00
-//      (trace c98f26a4ad3313af, 56 scripts) while progress restored from a
+//      (trace c187ff5fc44a2794, 598 records, 56 scripts, measured on the
+//      fix12a tree f6a226f7+a9+a17) while progress restored from a
 //      loaded GameData.sav with bHasWonAgainstFam=true selects CS_Battle_Win
 //      (CS_EVENT_010_00 not executed) and dedupes AchieveEnding(1).
 //   5. RuntimeEngine host paths: fresh save (p20 flow unchanged), pre-seeded
@@ -385,8 +386,8 @@ int main() {
     auto fresh_runner = std::make_shared<StoryScriptRunner>(library);
     const ScenarioResult fresh =
         dg::gameplay::session::run_full_round_scenario(20261229, fresh_runner);
-    CHECK_EQ(fresh.trace.size(), static_cast<std::size_t>(577));
-    CHECK_STR(fresh.trace_hash, std::string("c98f26a4ad3313af"));
+    CHECK_EQ(fresh.trace.size(), static_cast<std::size_t>(598));
+    CHECK_STR(fresh.trace_hash, std::string("c187ff5fc44a2794"));
     CHECK_EQ(fresh_runner->executions().size(), static_cast<std::size_t>(56));
     CHECK_EQ(countCalls(*fresh_runner, "CS_EVENT_010_00"), 1);
     CHECK_EQ(countCalls(*fresh_runner, "CS_Battle_Win"), 0);
@@ -421,7 +422,7 @@ int main() {
     auto seeded_runner = std::make_shared<StoryScriptRunner>(library);
     const ScenarioResult seeded = dg::gameplay::session::run_full_round_scenario(
         20261229, seeded_runner, SessionPolicies{}, seeded_progress);
-    CHECK_EQ(seeded.trace.size(), static_cast<std::size_t>(577));
+    CHECK_EQ(seeded.trace.size(), static_cast<std::size_t>(597));
     CHECK(seeded.trace_hash != fresh.trace_hash);
     CHECK_EQ(seeded_runner->executions().size(), static_cast<std::size_t>(56));
     CHECK_EQ(countCalls(*seeded_runner, "CS_EVENT_010_00"), 0);
@@ -488,7 +489,7 @@ int main() {
       CHECK(!status.gameplay_saved_has_won_against_fam);
       CHECK_EQ(status.gameplay_saved_achieved_ending_count, 0);
       CHECK_STR(status.gameplay_trace_hash,
-                std::string("c98f26a4ad3313af"));
+                std::string("c187ff5fc44a2794"));
       CHECK_EQ(status.gameplay_script_executions, 56);
       CHECK_EQ(status.gameplay_script_commands, 974LL);
       engine.shutdown();
@@ -551,7 +552,7 @@ int main() {
       CHECK(rstatus.gameplay_progress_seeded_from_save);
       CHECK(!rstatus.gameplay_saved_has_won_against_fam);
       CHECK_STR(rstatus.gameplay_trace_hash,
-                std::string("c98f26a4ad3313af"));
+                std::string("c187ff5fc44a2794"));
       after_retry.shutdown();
     }
 
@@ -586,7 +587,7 @@ int main() {
       CHECK(!status.gameplay_saved_has_won_against_fam);
       CHECK_EQ(status.gameplay_saved_achieved_ending_count, 2);
       CHECK_STR(status.gameplay_trace_hash,
-                std::string("c98f26a4ad3313af"));
+                std::string("c187ff5fc44a2794"));
       CHECK_EQ(status.gameplay_script_executions, 56);
       CHECK_EQ(status.gameplay_script_commands, 974LL);
       engine.shutdown();
@@ -632,7 +633,7 @@ int main() {
       // clears +0x1b8, so the persisted post-round byte is false.
       CHECK(!status.gameplay_persisted_has_won_against_fam);
       CHECK_STR(status.gameplay_trace_hash,
-                std::string("c98f26a4ad3313af"));
+                std::string("c187ff5fc44a2794"));
       engine.shutdown();
 
       dg::save::ProfileSave persisted = dg::save::default_profile_save();
@@ -654,7 +655,7 @@ int main() {
       CHECK(!cstatus.gameplay_saved_has_won_against_fam);
       CHECK(cstatus.gameplay_progress_written_back);
       CHECK_STR(cstatus.gameplay_trace_hash,
-                std::string("c98f26a4ad3313af"));
+                std::string("c187ff5fc44a2794"));
       CHECK_EQ(cstatus.gameplay_script_executions, 56);
       CHECK_EQ(cstatus.gameplay_script_commands, 974LL);
       cont.shutdown();
