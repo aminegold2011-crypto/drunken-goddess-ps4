@@ -855,6 +855,25 @@ void SessionContext::apply_script_execution_effects() {
     // Host deterministic step for player-gated UI waits; read from the active
     // runner so a custom step_seconds keeps the replay timeline consistent.
     const double auto_advance_seconds = story_runner->options().step_seconds;
+    // FText payload extraction: ScriptVm FieldNormalization::Text emits both
+    // "<field>_key" (StringTableEntry key) and "<field>" (raw FText struct);
+    // fall back to the struct's "key" member if only the struct is present.
+    auto payload_text_key = [](const dg::story::OutputEvent& event,
+                               std::string_view key_field,
+                               std::string_view struct_field) -> std::string {
+        if (const dg::story::Json* direct = event.payload.find(key_field);
+            direct != nullptr && direct->is_string()) {
+            return direct->as_string();
+        }
+        const dg::story::Json* value = event.payload.find(struct_field);
+        if (value != nullptr && value->is_object()) {
+            const dg::story::Json* key = value->find("key");
+            if (key != nullptr && key->is_string()) {
+                return key->as_string();
+            }
+        }
+        return std::string{};
+    };
     // Re-read executions().size() each pass and copy the event list: a
     // presentation adapter may re-enter run_script and grow the runner's
     // execution vector while effects are applied (the nested call returns
@@ -947,6 +966,24 @@ void SessionContext::apply_script_execution_effects() {
                     effect.volume = volume->as_double();
                 }
                 queue_effect(std::move(effect));
+            } else if (event.kind == "show_growth_screen") {
+                // BCS_ChobiCommand_ShowGrowthScreen Execute 0x144d86f30:
+                // fresh WB_GameOver_C with IsLevelUpOnly=0, RetryText override
+                // = decoded RetryText (8 exports, all SYS_05BTN_END_020) and
+                // hide byte +0x340 = 0. No trace row; the GameOver-state flag
+                // and the command-widget instance are separate.
+                growth_widget.apply_show_growth_screen(
+                    payload_text_key(event, "retry_text_key", "retry_text"));
+            } else if (event.kind == "show_growth_screen_left_only") {
+                // BCS_ChobiCommand_ShowGrowthScreenLeftOnly virtual slot
+                // +0x2e8 -> 0x144d872c0: fresh WB_GameOver_C with
+                // IsLevelUpOnly=0, empty override, hide byte +0x340 = 1.
+                growth_widget.apply_show_growth_screen_left_only();
+            } else if (event.kind == "show_level_up") {
+                // BCS_ChobiCommand_ShowLevelUp Execute 0x144d890b0: fresh
+                // WB_GameOver_C with IsLevelUpOnly=1, empty override, hide=0
+                // (OnGrowthFinished opens WB_LevelUpOk).
+                growth_widget.apply_show_level_up();
             }
         }
     }
