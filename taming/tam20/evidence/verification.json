@@ -1,19 +1,69 @@
 {
  "schema": "tam20-owner-verification/1",
  "ok": true,
- "overrides_count": 1,
+ "overrides_count": 6,
  "all_overrides_clean": true,
  "conservation": {
   "errors_delta_equals_target_before": true,
   "markers_delta_equals_target_before": true,
   "only_overrides_changed": true,
   "zero_regressions": true,
-  "target_before_errors": 160,
-  "target_before_markers": 270,
+  "target_before_errors": 973,
+  "target_before_markers": 1702,
   "target_after_errors": 0,
   "target_after_markers": 0
  },
  "per_override": {
+  "DialogueManager.cs": {
+   "status": "clean",
+   "override": {
+    "path": "DialogueManager.cs",
+    "bytes": 14259,
+    "lines": 544,
+    "sha256": "46d63b6a1f9e6ef534c2b4d056f0acf4dce35d8143fdf0926251b320716a0f0c"
+   },
+   "baseline": {
+    "path": "DialogueManager.cs",
+    "bytes": 56866,
+    "sha256": "3367b98d56c62b87717db47b6543a3a8d0f99000d75fcca7974b2334e08a0135"
+   },
+   "before_errors": 165,
+   "before_markers": 247,
+   "after_errors": 0,
+   "after_markers": 0,
+   "after_marker_breakdown": {
+    "//IL_": 0,
+    "NoteDecompilerIssue": 0,
+    "Method not found @": 0
+   },
+   "forbidden_tokens": [],
+   "hypothesis_occurrences": 12
+  },
+  "PlaybackSpeedButton.cs": {
+   "status": "clean",
+   "override": {
+    "path": "PlaybackSpeedButton.cs",
+    "bytes": 14364,
+    "lines": 425,
+    "sha256": "64fd31201c8a0b504c3edaeccf5a082ee6d65569edf94752c668fb7f35af2e8b"
+   },
+   "baseline": {
+    "path": "PlaybackSpeedButton.cs",
+    "bytes": 41494,
+    "sha256": "eca455c70be9ceddc5163974332448ba9cf107aeee7c014fa878b9c681aeab6f"
+   },
+   "before_errors": 154,
+   "before_markers": 241,
+   "after_errors": 0,
+   "after_markers": 0,
+   "after_marker_breakdown": {
+    "//IL_": 0,
+    "NoteDecompilerIssue": 0,
+    "Method not found @": 0
+   },
+   "forbidden_tokens": [],
+   "hypothesis_occurrences": 15
+  },
   "WRMY/Legal/CreditsMenu.cs": {
    "status": "clean",
    "override": {
@@ -38,6 +88,81 @@
    },
    "forbidden_tokens": [],
    "hypothesis_occurrences": 18
+  },
+  "WRMY/Lobby/ChoiceOverlay.cs": {
+   "status": "clean",
+   "override": {
+    "path": "WRMY/Lobby/ChoiceOverlay.cs",
+    "bytes": 10972,
+    "lines": 312,
+    "sha256": "721ab7d9f0b3e978bcbb96f11daa0ba24fee37e1f7b255c1b2c334c4030db8e0"
+   },
+   "baseline": {
+    "path": "WRMY/Lobby/ChoiceOverlay.cs",
+    "bytes": 54217,
+    "sha256": "b1b791b7eedcd96987d8921529ff5107e5a3d4818cb0465d36bea3653adff210"
+   },
+   "before_errors": 178,
+   "before_markers": 345,
+   "after_errors": 0,
+   "after_markers": 0,
+   "after_marker_breakdown": {
+    "//IL_": 0,
+    "NoteDecompilerIssue": 0,
+    "Method not found @": 0
+   },
+   "forbidden_tokens": [],
+   "hypothesis_occurrences": 14
+  },
+  "WRMY/Lobby/SecretCodeWindow.cs": {
+   "status": "clean",
+   "override": {
+    "path": "WRMY/Lobby/SecretCodeWindow.cs",
+    "bytes": 13175,
+    "lines": 388,
+    "sha256": "e6a49de0066414dd760ee5e227ce75214757365b2787b13b71debcb169361c6b"
+   },
+   "baseline": {
+    "path": "WRMY/Lobby/SecretCodeWindow.cs",
+    "bytes": 56410,
+    "sha256": "19824975082e646346a8fba0e438c0bc8a64ad4e5889da1c06c3256d9721b467"
+   },
+   "before_errors": 152,
+   "before_markers": 220,
+   "after_errors": 0,
+   "after_markers": 0,
+   "after_marker_breakdown": {
+    "//IL_": 0,
+    "NoteDecompilerIssue": 0,
+    "Method not found @": 0
+   },
+   "forbidden_tokens": [],
+   "hypothesis_occurrences": 11
+  },
+  "WRMY/Opening/OpeningCuts.cs": {
+   "status": "clean",
+   "override": {
+    "path": "WRMY/Opening/OpeningCuts.cs",
+    "bytes": 19507,
+    "lines": 768,
+    "sha256": "b8d381ac3bb5e7209875945d189a80c1ac56538e981896fef5a9ddefd60d97c6"
+   },
+   "baseline": {
+    "path": "WRMY/Opening/OpeningCuts.cs",
+    "bytes": 91228,
+    "sha256": "51d1ffe6e058efcf01c2a12701e4c0317372afa0a7953f3c407e63b357e2c523"
+   },
+   "before_errors": 164,
+   "before_markers": 379,
+   "after_errors": 0,
+   "after_markers": 0,
+   "after_marker_breakdown": {
+    "//IL_": 0,
+    "NoteDecompilerIssue": 0,
+    "Method not found @": 0
+   },
+   "forbidden_tokens": [],
+   "hypothesis_occurrences": 10
   }
  }
 }

@@ -49,35 +49,35 @@
   "rc": 1,
   "sources": 388,
   "refs": 271,
-  "errors": 12689,
-  "files_with_errors": 110,
-  "files_zero_error": 278,
-  "files_zero_marker": 276,
-  "files_zero_error_zero_markers": 272,
-  "markers_total": 23226,
+  "errors": 11876,
+  "files_with_errors": 105,
+  "files_zero_error": 283,
+  "files_zero_marker": 281,
+  "files_zero_error_zero_markers": 277,
+  "markers_total": 21794,
   "per_code": {
-   "CS0030": 6706,
-   "CS1061": 1452,
-   "CS0019": 1229,
-   "CS0266": 756,
-   "CS0122": 676,
-   "CS0037": 663,
-   "CS0029": 291,
-   "CS0023": 208,
-   "CS0104": 165,
-   "CS0117": 146,
+   "CS0030": 6165,
+   "CS1061": 1380,
+   "CS0019": 1184,
+   "CS0266": 742,
+   "CS0122": 640,
+   "CS0037": 619,
+   "CS0029": 267,
+   "CS0023": 200,
+   "CS0104": 161,
+   "CS0117": 125,
    "CS1503": 77,
-   "CS1510": 67,
+   "CS1510": 66,
    "CS1950": 43,
    "CS1678": 26,
-   "CS0165": 26,
    "CS0234": 24,
+   "CS0165": 24,
    "CS1661": 23,
    "CS0177": 17,
    "CS0079": 16,
    "CS0269": 13,
    "CS0272": 12,
-   "CS0103": 12,
+   "CS0103": 11,
    "CS0123": 10,
    "CS0716": 9,
    "CS0191": 9,
@@ -91,33 +91,73 @@
   }
  },
  "delta": {
-  "errors": 160,
-  "markers": 270,
-  "files_with_errors": 1,
-  "files_zero_error": 1,
-  "files_zero_error_zero_markers": 1
+  "errors": 973,
+  "markers": 1702,
+  "files_with_errors": 6,
+  "files_zero_error": 6,
+  "files_zero_error_zero_markers": 6
  },
  "conservation": {
   "errors_delta_equals_target_before": true,
   "markers_delta_equals_target_before": true,
   "only_overrides_changed": true,
   "zero_regressions": true,
-  "target_before_errors": 160,
-  "target_before_markers": 270,
+  "target_before_errors": 973,
+  "target_before_markers": 1702,
   "target_after_errors": 0,
   "target_after_markers": 0
  },
  "targets": [
-  "WRMY/Legal/CreditsMenu.cs"
+  "DialogueManager.cs",
+  "PlaybackSpeedButton.cs",
+  "WRMY/Legal/CreditsMenu.cs",
+  "WRMY/Lobby/ChoiceOverlay.cs",
+  "WRMY/Lobby/SecretCodeWindow.cs",
+  "WRMY/Opening/OpeningCuts.cs"
  ],
  "changed_files": [
-  "WRMY/Legal/CreditsMenu.cs"
+  "DialogueManager.cs",
+  "PlaybackSpeedButton.cs",
+  "WRMY/Legal/CreditsMenu.cs",
+  "WRMY/Lobby/ChoiceOverlay.cs",
+  "WRMY/Lobby/SecretCodeWindow.cs",
+  "WRMY/Opening/OpeningCuts.cs"
  ],
  "file_deltas": {
+  "DialogueManager.cs": {
+   "before_errors": 165,
+   "after_errors": 0,
+   "before_markers": 247,
+   "after_markers": 0
+  },
+  "PlaybackSpeedButton.cs": {
+   "before_errors": 154,
+   "after_errors": 0,
+   "before_markers": 241,
+   "after_markers": 0
+  },
   "WRMY/Legal/CreditsMenu.cs": {
    "before_errors": 160,
    "after_errors": 0,
    "before_markers": 270,
+   "after_markers": 0
+  },
+  "WRMY/Lobby/ChoiceOverlay.cs": {
+   "before_errors": 178,
+   "after_errors": 0,
+   "before_markers": 345,
+   "after_markers": 0
+  },
+  "WRMY/Lobby/SecretCodeWindow.cs": {
+   "before_errors": 152,
+   "after_errors": 0,
+   "before_markers": 220,
+   "after_markers": 0
+  },
+  "WRMY/Opening/OpeningCuts.cs": {
+   "before_errors": 164,
+   "after_errors": 0,
+   "before_markers": 379,
    "after_markers": 0
   }
  },
