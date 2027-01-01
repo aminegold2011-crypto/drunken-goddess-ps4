@@ -388,8 +388,12 @@ def main():
         (t for t in remaining if str(t["id"]).startswith("tam")),
         key=lambda t: str(t["id"]),
     )
+    par_tasks = sorted(
+        (t for t in remaining if re.fullmatch(r"par\d+", str(t["id"]))),
+        key=lambda t: str(t["id"]),
+    )
     other_tasks = sorted(
-        (t for t in remaining if t not in dg_tasks and t not in tam_tasks),
+        (t for t in remaining if t not in dg_tasks and t not in tam_tasks and t not in par_tasks),
         key=lambda t: str(t["id"]),
     )
 
@@ -397,6 +401,8 @@ def main():
     w5_done = sum(1 for tid in done_ids if re.fullmatch(r"p\d+", str(tid)))
     tam_total = sum(1 for t in tasks if str(t["id"]).startswith("tam"))
     tam_done = sum(1 for tid in done_ids if str(tid).startswith("tam"))
+    par_total = sum(1 for t in tasks if re.fullmatch(r"par\d+", str(t["id"])))
+    par_done = sum(1 for tid in done_ids if re.fullmatch(r"par\d+", str(tid)))
 
     now = datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")
     total_runners = len(active_nums)
@@ -406,13 +412,16 @@ def main():
     total_agents = sum(len(rng) for rng in AGENT_RANGES.values())
     lines = []
     lines.append(f"Drunken Goddess PS4 fleet — {now}")
+    progress_bits = [f"Wave 5 {w5_done}/{w5_total}"]
+    if par_total:
+        progress_bits.append(f"Parity {par_done}/{par_total}")
+    progress_bits.append(f"Taming {tam_done}/{tam_total}")
     lines.append(
-        f"Progress: {len(done_ids)}/{len(tasks)} done · "
-        f"Wave 5 {w5_done}/{w5_total} · Taming {tam_done}/{tam_total}"
+        f"Progress: {len(done_ids)}/{len(tasks)} done · " + " · ".join(progress_bits)
     )
-    if big_team_tasks:
+    if big_team_tasks or par_total:
         lines.append(
-            f"Team: 2 owners + {helper_total} row agents + {len(idle)} idle = "
+            f"Team: {len(owners)} owners + {helper_total} helpers + {len(idle)} idle = "
             f"{len(owners) + helper_total + len(idle)}/{total_agents}"
         )
     else:
@@ -479,6 +488,9 @@ def main():
             bt = t.get("big_team", {})
             p = owners.get(tid, {})
             owner = p.get("agent", bt.get("owner", "?"))
+            if tid in done_ids:
+                lines.append(f"{tid} 100% done owner a{owner} (task completed)")
+                continue
             prog = short_progress(p.get("progress", 0))
             warn = " [runner off]" if isinstance(owner, int) and owner not in active_nums else ""
             lines.append(f"{tid} {prog}% owner a{owner}{warn}")
@@ -568,7 +580,34 @@ def main():
             runner_warn = " [runner off]" if isinstance(owner, int) and owner not in active_nums else ""
             lines.append(f"  {tid} {prog}% owner a{owner}{helper_s}{runner_warn}")
 
+    def render_parity():
+        if not par_total:
+            return
+        if not par_tasks:
+            return
+        entries = []
+        for t in par_tasks:
+            tid = t["id"]
+            p = owners.get(tid)
+            if not p:
+                blocked = [d for d in (t.get("deps") or []) if d not in done_ids]
+                entries.append(f"{tid} blocked({','.join(blocked)})" if blocked else f"{tid} unclaimed")
+                continue
+            owner = p.get("agent", "?")
+            prog = short_progress(p.get("progress", 0))
+            h = sorted(helpers_by_task.get(tid, set()))
+            s = f"{tid} a{owner} {prog}%"
+            if h:
+                s += f" +{len(h)}"
+            if isinstance(owner, int) and owner not in active_nums:
+                s += " [off]"
+            entries.append(s)
+        lines.append(f"Parity par01-par{par_total:02d} ({par_done}/{par_total} done):")
+        for ln in wrap_entries("  ", entries, width=110):
+            lines.append(ln)
+
     render_big_team()
+    render_parity()
     render_owned_or_compact("Taming", tam_tasks)
     render_owned_or_compact("Other", other_tasks)
 
