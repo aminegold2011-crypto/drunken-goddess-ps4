@@ -1,0 +1,13 @@
+[BustBoth-A] outcome=BustBoth player=19/14 fam=21/6 excess=15 score=40 coin_delta=155 coin=160
+  trace t=1 overkill|Cheer|player=19/14 fam=21/6 excess=15 margin=10 overkill=true alcohol_score=40
+  trace t=1 busted_select|Cheer|isBustedPlayer=true isBustedBartender=true
+  trace t=1 victory_coin|BustBoth|base=155 coins=155 resolved=true unresolved=
+  trace t=1 add_coin|BustBoth|amount=155 coin=5->160
+  RESULT overkill_expected=0 base_expected=80 overkill_ok=0 base_ok=0
+[BustBartender-B] outcome=BustBartender player=1/14 fam=17/6 excess=11 score=18 coin_delta=91 coin=96
+  trace t=1 overkill|Cheer|player=1/14 fam=17/6 excess=11 margin=10 overkill=true alcohol_score=18
+  trace t=1 busted_select|Cheer|isBustedPlayer=false isBustedBartender=true
+  trace t=1 victory_coin|BustBartender|base=91 coins=91 resolved=true unresolved=
+  trace t=1 add_coin|BustBartender|amount=91 coin=5->96
+  RESULT overkill_expected=1 base_expected=91 overkill_ok=1 base_ok=1
+a40_bustboth_probe: MISMATCH_ORIGINAL (fails=1)

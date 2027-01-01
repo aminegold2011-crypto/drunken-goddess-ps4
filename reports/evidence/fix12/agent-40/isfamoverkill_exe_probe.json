@@ -1,0 +1,547 @@
+{
+  "schema": "dgps4.fix12_agent40.isfamoverkill_exe_probe/1",
+  "source": {
+    "path": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "size": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "sha256_ok": true,
+    "size_ok": true,
+    "image_base": "0x140000000",
+    "image_base_ok": true
+  },
+  "tool_versions": {
+    "capstone": "5.0.7",
+    "pefile": "2024.8.26"
+  },
+  "functions": {
+    "is_fam_overkill": {
+      "va": "0x144df26b0",
+      "end": "0x144df278b",
+      "size": 219,
+      "disasm": [
+        "0x144df26b0: mov qword ptr [rsp + 8], rbx",
+        "0x144df26b5: mov qword ptr [rsp + 0x10], rsi",
+        "0x144df26ba: push rdi",
+        "0x144df26bb: sub rsp, 0x20",
+        "0x144df26bf: mov rbx, qword ptr [rcx + 0xb8]",
+        "0x144df26c6: xor esi, esi",
+        "0x144df26c8: mov rdi, rcx",
+        "0x144df26cb: test rbx, rbx",
+        "0x144df26ce: je 0x144df26fe",
+        "0x144df26d0: cmp byte ptr [rip + 0x3b262e9], sil",
+        "0x144df26d7: mov rbx, qword ptr [rbx + 0x340]",
+        "0x144df26de: je 0x144df26ed",
+        "0x144df26e0: test rbx, rbx",
+        "0x144df26e3: je 0x144df2701",
+        "0x144df26e5: mov rcx, rbx",
+        "0x144df26e8: call 0x14141a2a0",
+        "0x144df26ed: test rbx, rbx",
+        "0x144df26f0: je 0x144df2701",
+        "0x144df26f2: mov rcx, rbx",
+        "0x144df26f5: call 0x144daa4d0",
+        "0x144df26fa: mov esi, eax",
+        "0x144df26fc: jmp 0x144df2701",
+        "0x144df26fe: mov rbx, rsi",
+        "0x144df2701: mov rax, qword ptr [rdi + 0x2d0]",
+        "0x144df2708: test rax, rax",
+        "0x144df270b: je 0x144df271f",
+        "0x144df270d: mov eax, dword ptr [rax + 0xec]",
+        "0x144df2713: mov ecx, 1",
+        "0x144df2718: cmp eax, ecx",
+        "0x144df271a: cmovl eax, ecx",
+        "0x144df271d: jmp 0x144df2724",
+        "0x144df271f: mov eax, 0xa",
+        "0x144df2724: mov rcx, qword ptr [rdi + 0xb0]",
+        "0x144df272b: test rcx, rcx",
+        "0x144df272e: je 0x144df2749",
+        "0x144df2730: mov rdx, qword ptr [rcx + 0x340]",
+        "0x144df2737: test rdx, rdx",
+        "0x144df273a: je 0x144df2749",
+        "0x144df273c: cmp byte ptr [rdx + 0x120], 0",
+        "0x144df2743: je 0x144df2749",
+        "0x144df2745: mov dl, 1",
+        "0x144df2747: jmp 0x144df274b",
+        "0x144df2749: xor dl, dl",
+        "0x144df274b: test rbx, rbx",
+        "0x144df274e: je 0x144df2779",
+        "0x144df2750: test rcx, rcx",
+        "0x144df2753: je 0x144df2779",
+        "0x144df2755: cmp qword ptr [rcx + 0x340], 0",
+        "0x144df275d: je 0x144df2779",
+        "0x144df275f: cmp esi, eax",
+        "0x144df2761: jl 0x144df2779",
+        "0x144df2763: test dl, dl",
+        "0x144df2765: jne 0x144df2779",
+        "0x144df2767: mov al, 1",
+        "0x144df2769: mov rbx, qword ptr [rsp + 0x30]",
+        "0x144df276e: mov rsi, qword ptr [rsp + 0x38]",
+        "0x144df2773: add rsp, 0x20",
+        "0x144df2777: pop rdi",
+        "0x144df2778: ret",
+        "0x144df2779: mov rbx, qword ptr [rsp + 0x30]",
+        "0x144df277e: xor al, al",
+        "0x144df2780: mov rsi, qword ptr [rsp + 0x38]",
+        "0x144df2785: add rsp, 0x20",
+        "0x144df2789: pop rdi",
+        "0x144df278a: ret"
+      ]
+    },
+    "calc_victory_coin_reward": {
+      "va": "0x144ded2b0",
+      "end": "0x144ded3e4",
+      "size": 308,
+      "disasm": [
+        "0x144ded2b0: mov qword ptr [rsp + 8], rbx",
+        "0x144ded2b5: mov qword ptr [rsp + 0x10], rbp",
+        "0x144ded2ba: mov qword ptr [rsp + 0x18], rsi",
+        "0x144ded2bf: mov qword ptr [rsp + 0x20], rdi",
+        "0x144ded2c4: push r14",
+        "0x144ded2c6: sub rsp, 0x20",
+        "0x144ded2ca: mov rax, qword ptr [rcx + 0xb8]",
+        "0x144ded2d1: xor r14d, r14d",
+        "0x144ded2d4: mov rbx, rcx",
+        "0x144ded2d7: test rax, rax",
+        "0x144ded2da: je 0x144ded2f0",
+        "0x144ded2dc: mov rax, qword ptr [rax + 0x340]",
+        "0x144ded2e3: test rax, rax",
+        "0x144ded2e6: je 0x144ded2f0",
+        "0x144ded2e8: mov esi, dword ptr [rax + 0x124]",
+        "0x144ded2ee: jmp 0x144ded2f3",
+        "0x144ded2f0: mov esi, r14d",
+        "0x144ded2f3: mov rax, qword ptr [rcx + 0xb0]",
+        "0x144ded2fa: test rax, rax",
+        "0x144ded2fd: je 0x144ded313",
+        "0x144ded2ff: mov rcx, qword ptr [rax + 0x340]",
+        "0x144ded306: test rcx, rcx",
+        "0x144ded309: je 0x144ded313",
+        "0x144ded30b: mov edi, dword ptr [rcx + 0x124]",
+        "0x144ded311: jmp 0x144ded316",
+        "0x144ded313: mov edi, r14d",
+        "0x144ded316: mov rcx, rbx",
+        "0x144ded319: call 0x144df17e0",
+        "0x144ded31e: test rax, rax",
+        "0x144ded321: je 0x144ded335",
+        "0x144ded323: mov rcx, rax",
+        "0x144ded326: call 0x144e0a880",
+        "0x144ded32b: test rax, rax",
+        "0x144ded32e: je 0x144ded335",
+        "0x144ded330: mov eax, dword ptr [rax + 0x54]",
+        "0x144ded333: jmp 0x144ded33a",
+        "0x144ded335: mov eax, 2",
+        "0x144ded33a: test eax, eax",
+        "0x144ded33c: cmovs eax, r14d",
+        "0x144ded340: movsxd rbp, eax",
+        "0x144ded343: lea eax, [rdi + rsi]",
+        "0x144ded346: movsxd rcx, eax",
+        "0x144ded349: imul rbp, rcx",
+        "0x144ded34d: mov rcx, rbx",
+        "0x144ded350: call 0x144df26b0",
+        "0x144ded355: test al, al",
+        "0x144ded357: je 0x144ded3a1",
+        "0x144ded359: mov rcx, qword ptr [rbx + 0xb8]",
+        "0x144ded360: mov rcx, qword ptr [rcx + 0x340]",
+        "0x144ded367: call 0x144daa4d0",
+        "0x144ded36c: mov rcx, qword ptr [rbx + 0x2d0]",
+        "0x144ded373: test rcx, rcx",
+        "0x144ded376: je 0x144ded386",
+        "0x144ded378: mov ecx, dword ptr [rcx + 0xf0]",
+        "0x144ded37e: test ecx, ecx",
+        "0x144ded380: cmovs ecx, r14d",
+        "0x144ded384: jmp 0x144ded38b",
+        "0x144ded386: mov ecx, 5",
+        "0x144ded38b: movsxd rcx, ecx",
+        "0x144ded38e: xorps xmm0, xmm0",
+        "0x144ded391: cdqe",
+        "0x144ded393: imul rcx, rax",
+        "0x144ded397: add rcx, rbp",
+        "0x144ded39a: cvtsi2sd xmm0, rcx",
+        "0x144ded39f: jmp 0x144ded3a9",
+        "0x144ded3a1: xorps xmm0, xmm0",
+        "0x144ded3a4: cvtsi2sd xmm0, rbp",
+        "0x144ded3a9: roundpd xmm2, xmm0, 1",
+        "0x144ded3af: minsd xmm2, qword ptr [rip + 0x1b6cdd9]",
+        "0x144ded3b7: xorps xmm0, xmm0",
+        "0x144ded3ba: mov rcx, rbx",
+        "0x144ded3bd: maxsd xmm2, xmm0",
+        "0x144ded3c1: cvttsd2si edx, xmm2",
+        "0x144ded3c5: mov rbx, qword ptr [rsp + 0x30]",
+        "0x144ded3ca: mov rbp, qword ptr [rsp + 0x38]",
+        "0x144ded3cf: mov rsi, qword ptr [rsp + 0x40]",
+        "0x144ded3d4: mov rdi, qword ptr [rsp + 0x48]",
+        "0x144ded3d9: add rsp, 0x20",
+        "0x144ded3dd: pop r14",
+        "0x144ded3df: jmp 0x144deb5f0"
+      ]
+    },
+    "is_busted": {
+      "va": "0x144cf8d30",
+      "end": "0x144cf8d50",
+      "size": 32,
+      "disasm": [
+        "0x144cf8d30: mov rax, qword ptr [rdx + 0x20]",
+        "0x144cf8d34: xor r9d, r9d",
+        "0x144cf8d37: test rax, rax",
+        "0x144cf8d3a: setne r9b",
+        "0x144cf8d3e: add r9, rax",
+        "0x144cf8d41: mov qword ptr [rdx + 0x20], r9",
+        "0x144cf8d45: movzx eax, byte ptr [rcx + 0x120]",
+        "0x144cf8d4c: mov byte ptr [r8], al",
+        "0x144cf8d4f: ret"
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "id": "fam_component_ctor_b8",
+      "va": "0x144df26bf",
+      "asm": "mov rbx, qword ptr [rcx + 0xb8]",
+      "ok": true,
+      "note": "IsFamOverkill loads the Fam component from the owner object +0xb8"
+    },
+    {
+      "id": "fam_status_340",
+      "va": "0x144df26d7",
+      "asm": "mov rbx, qword ptr [rbx + 0x340]",
+      "ok": true,
+      "note": "Fam DrinkerStatus at component +0x340"
+    },
+    {
+      "id": "get_excess_alcohol_call",
+      "va": "0x144df26f5",
+      "asm": "call 0x144daa4d0",
+      "ok": true,
+      "note": "esi = GetExcessAlcohol(FamStatus) 0x144daa4d0"
+    },
+    {
+      "id": "rule_margin_ec",
+      "va": "0x144df270d",
+      "asm": "mov eax, dword ptr [rax + 0xec]",
+      "ok": true,
+      "note": "Rule.OverkillAlcoholMargin at Rule +0xec"
+    },
+    {
+      "id": "rule_margin_min1",
+      "va": "0x144df2718",
+      "asm": "cmp eax, ecx",
+      "ok": true,
+      "note": "margin = max(1, Rule[+0xec])"
+    },
+    {
+      "id": "rule_margin_default10",
+      "va": "0x144df271f",
+      "asm": "mov eax, 0xa",
+      "ok": true,
+      "note": "default margin 10 when Rule is null (CDO value)"
+    },
+    {
+      "id": "player_component_b0",
+      "va": "0x144df2724",
+      "asm": "mov rcx, qword ptr [rdi + 0xb0]",
+      "ok": true,
+      "note": "IsFamOverkill loads the Player component from the owner object +0xb0"
+    },
+    {
+      "id": "player_status_340",
+      "va": "0x144df2730",
+      "asm": "mov rdx, qword ptr [rcx + 0x340]",
+      "ok": true,
+      "note": "Player DrinkerStatus at component +0x340"
+    },
+    {
+      "id": "player_status_busted_byte_120",
+      "va": "0x144df273c",
+      "asm": "cmp byte ptr [rdx + 0x120], 0",
+      "ok": true,
+      "note": "Player DrinkerStatus.busted byte[+0x120] compared to 0"
+    },
+    {
+      "id": "busted_flag_dl_1",
+      "va": "0x144df2745",
+      "asm": "mov dl, 1",
+      "ok": true,
+      "note": "dl = (player_status[+0x120] != 0)"
+    },
+    {
+      "id": "excess_ge_margin",
+      "va": "0x144df275f",
+      "asm": "cmp esi, eax",
+      "ok": true,
+      "note": "excess < margin -> return false"
+    },
+    {
+      "id": "busted_returns_false",
+      "va": "0x144df2763",
+      "asm": "test dl, dl",
+      "ok": true,
+      "note": "player busted (byte[+0x120] != 0) -> return false even when excess >= margin"
+    },
+    {
+      "id": "return_true_al_1",
+      "va": "0x144df2767",
+      "asm": "mov al, 1",
+      "ok": true,
+      "note": "returns al=1 only when Fam excess >= margin AND player byte_0x120 == 0"
+    },
+    {
+      "id": "is_busted_reads_byte_120",
+      "va": "0x144cf8d45",
+      "asm": "movzx eax, byte ptr [rcx + 0x120]",
+      "ok": true,
+      "note": "Kismet IsBusted reads the same DrinkerStatus byte[+0x120]"
+    },
+    {
+      "id": "coin_fam_alcohol_124",
+      "va": "0x144ded2e8",
+      "asm": "mov esi, dword ptr [rax + 0x124]",
+      "ok": true,
+      "note": "esi = Fam DrinkerStatus.alcohol (+0x124)"
+    },
+    {
+      "id": "coin_player_alcohol_124",
+      "va": "0x144ded30b",
+      "asm": "mov edi, dword ptr [rcx + 0x124]",
+      "ok": true,
+      "note": "edi = Player DrinkerStatus.alcohol (+0x124)"
+    },
+    {
+      "id": "coin_multiplier_default2",
+      "va": "0x144ded335",
+      "asm": "mov eax, 2",
+      "ok": true,
+      "note": "base = (fam_alcohol + player_alcohol) * level_multiplier (default 2)"
+    },
+    {
+      "id": "coin_calls_is_fam_overkill",
+      "va": "0x144ded350",
+      "asm": "call 0x144df26b0",
+      "ok": true,
+      "note": "CalcVictoryCoinReward calls IsFamOverkill @0x144ded350 and skips the bonus when false"
+    },
+    {
+      "id": "coin_overkill_rate_f0",
+      "va": "0x144ded378",
+      "asm": "mov ecx, dword ptr [rcx + 0xf0]",
+      "ok": true,
+      "note": "bonus = max(0, Rule[+0xf0] default 5) * excess added to base"
+    },
+    {
+      "id": "coin_skip_path_no_bonus",
+      "va": "0x144ded3a1",
+      "asm": "xorps xmm0, xmm0",
+      "ok": true,
+      "note": "IsFamOverkill false path converts only the base rbp (no bonus)"
+    }
+  ],
+  "callers": [
+    {
+      "site": "0x144d2398e",
+      "func_start": "0x144d23970",
+      "func_end": "0x144d2399b",
+      "role": "kismet_predicate_thunk"
+    },
+    {
+      "site": "0x144d9156e",
+      "func_start": "0x144d91550",
+      "func_end": "0x144d91585",
+      "role": "bool_wrapper"
+    },
+    {
+      "site": "0x144ded350",
+      "func_start": "0x144ded2b0",
+      "func_end": "0x144ded3e4",
+      "role": "calc_victory_coin_reward"
+    },
+    {
+      "site": "0x144df7f66",
+      "func_start": "0x144df7ef0",
+      "func_end": "0x144df7fc8",
+      "role": "composite_predicate"
+    }
+  ],
+  "recovered_semantics": {
+    "is_fam_overkill": "FamStatus present && PlayerStatus present && GetExcessAlcohol(FamStatus) >= max(1, Rule.OverkillAlcoholMargin default 10) && PlayerStatus.byte[+0x120] == 0",
+    "calc_victory_coin_reward": "base = (FamStatus.alcohol + PlayerStatus.alcohol) * level_multiplier(default 2); if IsFamOverkill(): coins = base + max(0, Rule.OverkillCoinPerAlcohol default 5) * GetExcessAlcohol(FamStatus); else coins = base",
+    "player_busted_gate": "Player DrinkerStatus byte[+0x120] != 0 (same byte read by IsBusted 0x144cf8d30) makes IsFamOverkill() return false, so a busted player never receives the Fam overkill bonus (BustBoth/T27)."
+  },
+  "port_mapping": {
+    "original_status_byte": "Player DrinkerStatus byte[+0x120]",
+    "port_field": "VictoryCoinInput.player_busted / evaluate_overkill(..., player_busted) / SessionContext.last_player_busted",
+    "superseded_owner_tree_af2ddd78_defect": "scoring.cpp hardcoded status_obj[\"byte_0x120\"]=0 in evaluate_overkill/evaluate_victory_coin_reward and main_game_session.cpp CheerState evaluated overkill before computing player_busted -> BustBoth over-awarded +5*excess.",
+    "parallel_review_fix_commit_a21": "9480e9de66a362864a38d482985e098c8a453f2c",
+    "integrated_final_tree_fix_commit_a16": "d899995c16333df7feeb72f615cb2808e8052c93",
+    "final_source_tree": "168120a5f6b9ec46497091e4d248b481722fbfdc",
+    "final_owner_branch_head": "e4803e4d5",
+    "final_tree_note": "Both 9480e9de (a21, parallel review preview) and d899995c1 (a16, integrated by owner a20 into final source tree 168120a5) implement the same recovered gate: VictoryCoinInput.player_busted, evaluate_overkill(..., bool player_busted=false), evaluate_victory_coin_reward status_obj byte_0x120, CheerState bust flags before overkill, and threading into apply_fam_overkill/apply_battle_overkill/bind_overkill."
+  },
+  "checks": {
+    "total": 32,
+    "passed": 32,
+    "all_ok": true,
+    "items": [
+      {
+        "id": "exe_sha256_pin",
+        "ok": true,
+        "detail": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 == 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+      },
+      {
+        "id": "exe_size_pin",
+        "ok": true,
+        "detail": "151393064 == 151393064"
+      },
+      {
+        "id": "image_base_pin",
+        "ok": true,
+        "detail": "0x140000000 == 0x140000000"
+      },
+      {
+        "id": "is_fam_overkill_function_start",
+        "ok": true,
+        "detail": "0x144df26b0"
+      },
+      {
+        "id": "anchor_fam_component_ctor_b8",
+        "ok": true,
+        "detail": "0x144df26bf mov rbx, qword ptr [rcx + 0xb8]"
+      },
+      {
+        "id": "anchor_fam_status_340",
+        "ok": true,
+        "detail": "0x144df26d7 mov rbx, qword ptr [rbx + 0x340]"
+      },
+      {
+        "id": "anchor_get_excess_alcohol_call",
+        "ok": true,
+        "detail": "0x144df26f5 call 0x144daa4d0"
+      },
+      {
+        "id": "anchor_rule_margin_ec",
+        "ok": true,
+        "detail": "0x144df270d mov eax, dword ptr [rax + 0xec]"
+      },
+      {
+        "id": "anchor_rule_margin_min1",
+        "ok": true,
+        "detail": "0x144df2718 cmp eax, ecx"
+      },
+      {
+        "id": "anchor_rule_margin_default10",
+        "ok": true,
+        "detail": "0x144df271f mov eax, 0xa"
+      },
+      {
+        "id": "anchor_player_component_b0",
+        "ok": true,
+        "detail": "0x144df2724 mov rcx, qword ptr [rdi + 0xb0]"
+      },
+      {
+        "id": "anchor_player_status_340",
+        "ok": true,
+        "detail": "0x144df2730 mov rdx, qword ptr [rcx + 0x340]"
+      },
+      {
+        "id": "anchor_player_status_busted_byte_120",
+        "ok": true,
+        "detail": "0x144df273c cmp byte ptr [rdx + 0x120], 0"
+      },
+      {
+        "id": "anchor_busted_flag_dl_1",
+        "ok": true,
+        "detail": "0x144df2745 mov dl, 1"
+      },
+      {
+        "id": "anchor_excess_ge_margin",
+        "ok": true,
+        "detail": "0x144df275f cmp esi, eax"
+      },
+      {
+        "id": "anchor_busted_returns_false",
+        "ok": true,
+        "detail": "0x144df2763 test dl, dl"
+      },
+      {
+        "id": "anchor_return_true_al_1",
+        "ok": true,
+        "detail": "0x144df2767 mov al, 1"
+      },
+      {
+        "id": "is_busted_function_start",
+        "ok": true,
+        "detail": "0x144cf8d30"
+      },
+      {
+        "id": "anchor_is_busted_reads_byte_120",
+        "ok": true,
+        "detail": "0x144cf8d45 movzx eax, byte ptr [rcx + 0x120]"
+      },
+      {
+        "id": "calc_victory_coin_reward_function_start",
+        "ok": true,
+        "detail": "0x144ded2b0"
+      },
+      {
+        "id": "anchor_coin_fam_alcohol_124",
+        "ok": true,
+        "detail": "0x144ded2e8 mov esi, dword ptr [rax + 0x124]"
+      },
+      {
+        "id": "anchor_coin_player_alcohol_124",
+        "ok": true,
+        "detail": "0x144ded30b mov edi, dword ptr [rcx + 0x124]"
+      },
+      {
+        "id": "anchor_coin_multiplier_default2",
+        "ok": true,
+        "detail": "0x144ded335 mov eax, 2"
+      },
+      {
+        "id": "anchor_coin_calls_is_fam_overkill",
+        "ok": true,
+        "detail": "0x144ded350 call 0x144df26b0"
+      },
+      {
+        "id": "anchor_coin_overkill_rate_f0",
+        "ok": true,
+        "detail": "0x144ded378 mov ecx, dword ptr [rcx + 0xf0]"
+      },
+      {
+        "id": "anchor_coin_skip_path_no_bonus",
+        "ok": true,
+        "detail": "0x144ded3a1 xorps xmm0, xmm0"
+      },
+      {
+        "id": "caller_is_real_call_0x144d2398e",
+        "ok": true,
+        "detail": "instruction at call site"
+      },
+      {
+        "id": "caller_is_real_call_0x144d9156e",
+        "ok": true,
+        "detail": "instruction at call site"
+      },
+      {
+        "id": "caller_is_real_call_0x144ded350",
+        "ok": true,
+        "detail": "instruction at call site"
+      },
+      {
+        "id": "caller_is_real_call_0x144df7f66",
+        "ok": true,
+        "detail": "instruction at call site"
+      },
+      {
+        "id": "exactly_four_call_sites",
+        "ok": true,
+        "detail": "count=4"
+      },
+      {
+        "id": "expected_call_sites",
+        "ok": true,
+        "detail": "got=[('0x144d2398e', '0x144d23970'), ('0x144d9156e', '0x144d91550'), ('0x144ded350', '0x144ded2b0'), ('0x144df7f66', '0x144df7ef0')]"
+      }
+    ]
+  },
+  "residuals": {
+    "B_RUNTIME_CAPTURE": "no live original/PS4 runtime capture; static exe + host traces only",
+    "PS4_hardware": "0/12 PENDING"
+  }
+}
