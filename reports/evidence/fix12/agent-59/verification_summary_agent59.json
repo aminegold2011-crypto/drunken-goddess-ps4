@@ -1,0 +1,241 @@
+{
+  "schema": "fix12-agent59-independent-verification-v1",
+  "agent": 59,
+  "task": "fix12",
+  "role": "helper",
+  "date": "2027-01-01",
+  "branch": "agent-59/help-fix12",
+  "combined_head_sha": "2cba7575ee6d45699150cca39239e741e80bb2da",
+  "owner_head_checked": "af2ddd78458ae5eb3d7feb75f4518c10e05eeb44",
+  "owner_head_note": "origin/agent-20/fix12 unchanged at af2ddd78 during this verification (fetched 2027-01-01)",
+  "combined_commits_on_top_of_owner": [
+    "ef083141 fix12 helper a21: IsFamOverkill player-busted (+0x120) parity fix with tests/evidence (cherry-pick from agent-21/help-fix12 9480e9de)",
+    "d10a929d fix12a helper agent-14: int32 ending token round-trip + persist-failure writeback truthfulness (cherry-pick from 5c0b84ec)",
+    "73b00cc0 fix12 helper agent-33: accept final 6-arg CS_Battle_GameOver callback routing in a28 abort audit (cherry-pick from 433895ca)",
+    "2cba7575 fix12b owner a13: duplicate-DG_TEST guard (a42) + corrected fix12b report (cherry-pick from 2d999c83, reports/tasks/fix12b.md conflict resolved to 2d999c83 version)"
+  ],
+  "original_exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "size": 151393064
+  },
+  "independent_exe_findings": {
+    "IsFamOverkill_0x144df26b0": {
+      "player_status_byte_0x120_gate": "0x144df273c cmp byte ptr [rdx+0x120],0 ; 0x144df2743 je 0x144df2749 ; 0x144df2745 mov dl,1 ; 0x144df2763 test dl,dl ; 0x144df2765 jne 0x144df2779 (return false)",
+      "direct_e8_callers": [
+        "0x144d2398e",
+        "0x144d9156e",
+        "0x144ded350",
+        "0x144df7f66"
+      ],
+      "margin_default": "rule([+0x2d0]) ? max(1, [rule+0xec]) : 10"
+    },
+    "CalcVictoryCoinReward_0x144ded2b0": {
+      "call_is_fam_overkill_at": "0x144ded350",
+      "overkill_bonus_skipped_when_false": "0x144ded355 test al,al ; 0x144ded357 je 0x144ded3a1",
+      "bonus_default_per_excess": 5,
+      "direct_e8_callers": [
+        "0x144d1ca8e"
+      ]
+    },
+    "AchieveEnding_0x144e051a0": {
+      "zero_ending_id_early_return": "0x144e051a0 test edx,edx ; 0x144e051a2 je 0x144e05387 (ret) -> ending_id==0 ignored",
+      "dedupe_subsystem_array_0x3d8_plus_0x168": "linear int32 scan cmp dword ptr [rdx], edi (0x144e05310); raw int32 append mov dword ptr [rax+rcx*4], edi (0x144e05340); no non-negative filter",
+      "negative_int32_note": "negative non-zero ids pass the entry !=0 test and are appended raw; only zero is ignored"
+    }
+  },
+  "port_fix_review": {
+    "player_busted_hardcoded_zero_on_owner_af2ddd78": {
+      "src/gameplay/scoring.cpp:1887": "status_obj[\"byte_0x120\"] = JsonValue::make_number(0.0);",
+      "src/gameplay/scoring.cpp:2152": "status_obj[\"byte_0x120\"] = JsonValue::make_number(0.0);",
+      "fixed_lines": "scoring.cpp:1890-1891 and 2159 use input.player_busted / player_busted"
+    },
+    "a14_int32_ending_token": "SearchRuntime import/export/dedupe accepts negative and >kMaxGameplayCounter int32 ending ids; persist failure no longer reported as written_back. Matches AchieveEnding 0x144e051a0 raw int32 append (zero-only early return). Decoded scripts currently use positive IDs 1, 2, 11.",
+    "a33_a28_abort_audit": "45/45 after accepting final 6-arg CS_Battle_GameOver callback (was 44/45 on af2ddd78).",
+    "a13_duplicate_guard": "check_duplicate_dg_tests.py 460 tests, 460 distinct, 0 duplicates, PASS; includes corrected reports/tasks/fix12b.md."
+  },
+  "verification_commands": [
+    {
+      "cmd": "cmake --build work\\a59_fix12\\build -j 8",
+      "result": "673/673 ninja steps, build.log ends at 673/673, Release Ninja g++ (mingw64)"
+    },
+    {
+      "cmd": "ctest --test-dir work\\a59_fix12\\build --output-on-failure -j 8",
+      "result": "100% tests passed, 0 failed out of 205 (27.87s)"
+    },
+    {
+      "cmd": "dg_gameplay_session_tests.exe",
+      "result": "70/70 tests passed, 0 failed checks"
+    },
+    {
+      "cmd": "dg_scoring_tests.exe",
+      "result": "18/18 tests passed, 0 failed checks"
+    },
+    {
+      "cmd": "dg_scoring_recovered_tests.exe",
+      "result": "476/476 matched, 19/19 Overkill NaN/SSE checks passed"
+    },
+    {
+      "cmd": "dg_event_runtime_tests.exe",
+      "result": "98 tests run, 0 failed"
+    },
+    {
+      "cmd": "dg_scoring_ui_tests.exe",
+      "result": "11/11 tests passed"
+    },
+    {
+      "cmd": "dg_scoring_ui_recovered_tests.exe",
+      "result": "2/2 tests passed"
+    },
+    {
+      "cmd": "dg_fix12_agent51_overkill_bridge_tests.exe",
+      "result": "PASS"
+    },
+    {
+      "cmd": "dg_fix12_agent9_saved_progress_bridge_tests.exe",
+      "result": "all passed (includes new int32 ending round-trip + persist failure tests)"
+    },
+    {
+      "cmd": "dg_story_event_bridge_tests.exe",
+      "result": "6/6 tests passed"
+    },
+    {
+      "cmd": "dg_playthrough_tests.exe",
+      "result": "2 tests run, 0 failed"
+    },
+    {
+      "cmd": "dg_playthrough.exe --repo-root repo --out runN.json --trace runN.trace.jsonl (x2)",
+      "result": "ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 106429 B both runs byte-identical"
+    },
+    {
+      "cmd": "python tools\\parity\\p20_trace_tool.py validate --trace run1.trace.jsonl",
+      "result": "PASS sha256=a079ce1b... records=770 source=port scenario=p20.full_playthrough covered=boot,title,menu,bar_round,search,result,pause,settings,save,load"
+    },
+    {
+      "cmd": "python tools\\parity\\p20_trace_tool.py check-golden --trace run1.trace.jsonl --golden analysis\\parity\\p20_trace_golden.json",
+      "result": "PASS golden=analysis/parity/p20_full_playthrough.trace.jsonl trace_sha256=a079ce1b... bytes=106429 records=770"
+    },
+    {
+      "cmd": "python tools\\parity\\run_parity.py validate --trace run1.trace.jsonl",
+      "result": "VALID records=770 screens=boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video sha256=a079ce1b..."
+    },
+    {
+      "cmd": "python tools\\parity\\p20_agent47_scoring_flow_audit.py --trace run1.trace.jsonl",
+      "result": "79/79 checks passed, RESULT: PASS"
+    },
+    {
+      "cmd": "python tools\\parity\\fix12_pin_consistency_audit.py --repo-root . --build-dir work\\a59_fix12\\build",
+      "result": "PASS pins: 40 checked, 0 stale/missing; 3 artifacts OK; 10 advisory LEGACY literals (same as owner)"
+    },
+    {
+      "cmd": "python tools\\parity\\par03_boundary_audit.py --vectors analysis\\parity\\par03_boundary_vectors.json --harness ...\\dg_p16_agent5_scoring_conformance.exe",
+      "result": "boundary=171/171 pass (0 fail), defect_probes_fixed=7/7, verdict=BOUNDARY_PASS"
+    },
+    {
+      "cmd": "python tools\\parity\\par03_independent_exe_audit.py --exe <orig> --candidate-root . --data-dir analysis\\gameplay\\extracted\\data",
+      "result": "checks=216 passed=216 failed=0 verdict=PASS"
+    },
+    {
+      "cmd": "python tools\\gameplay\\p07_validate.py --exe <orig>",
+      "result": "476/476 vectors, 111/111 constants, 88/88 + 14/14 exe, OVERALL PASS"
+    },
+    {
+      "cmd": "python tools\\gameplay\\fix12a_agent28_abort_callback_audit.py --json ...",
+      "result": "passed=45 total=45"
+    },
+    {
+      "cmd": "python tools\\gameplay\\check_duplicate_dg_tests.py --tests-dir tests",
+      "result": "files_scanned=143 total_tests=460 distinct_names=460 duplicates=0 RESULT PASS"
+    },
+    {
+      "cmd": "python tools\\parity\\fix12_agent57_overkill_exe_audit.py",
+      "result": "checks=8 passed=8 failed=0 verdict=PASS (includes is_fam_overkill_player_status_byte_0x120_must_be_zero)"
+    },
+    {
+      "cmd": "python tools\\parity\\fix12_agent57_overkill_branch_audit.py",
+      "result": "checks=17 passed=17 failed=0 verdict=PASS"
+    },
+    {
+      "cmd": "python tools\\parity\\fix12_agent53_f2_markfamwon_polarity_audit.py",
+      "result": "checked=36 passed=36 failed=0 -> PASS"
+    },
+    {
+      "cmd": "python tools\\parity\\fix12_agent6_coin_flow_order_audit.py",
+      "result": "PASS: 93/93 checks decoded_sha256=4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c"
+    },
+    {
+      "cmd": "python tools\\parity\\fix12_script_command_spec.py",
+      "result": "PASS: 81 script checks, 7 exe checks"
+    },
+    {
+      "cmd": "python tools\\parity\\fix12_condition_default_probe.py",
+      "result": "PASS: 11/11 offline checks, 7/7 exe checks"
+    },
+    {
+      "cmd": "python tools\\parity\\fix12a_agent19_result_command_audit.py",
+      "result": "PASS 1 result-script run, 7 checks, 0 mismatches (trace hash 84d8b725fc947348)"
+    },
+    {
+      "cmd": "python tools\\parity\\fix12a_agent52_polarity_bridge_audit.py",
+      "result": "checked=42 passed=42 failed=0 -> PASS"
+    },
+    {
+      "cmd": "python tools\\parity\\fix12_agent9_save_load_f2_f7_audit.py --build-dir work\\a59_fix12\\build --repo-root .",
+      "result": "pass=1 checks=26/26 skipped=0 errors=0"
+    },
+    {
+      "cmd": "python tools\\parity\\fix12_agent57_event_id_audit.py",
+      "result": "PASS (event id audit; 1019..1023 etc. present)"
+    },
+    {
+      "cmd": "python tools\\parity\\p20_agent21_reference_flow\\run_reference_flow.py --build-dir work\\a59_fix12\\build --runs 2",
+      "result": "records=818 bytes=146463 sha256=e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219 runs=2 deterministic=true checks=63 passed"
+    },
+    {
+      "cmd": "g++ (mingw64) compile reports\\evidence\\fix12\\agent-21\\overkill_player_busted_probe.cpp against combined build libs; run",
+      "result": "overkill_player_busted_probe: 23/23 PASS, 0 FAIL (BustBoth coins 73 not over-awarded; BustBartender control 96; rec model byte0x120 0->94 / 1->44; bridge player_busted=true -> false)"
+    },
+    {
+      "cmd": "python tools\\parity\\fix12a_agent47_original_kismet_probe.py --probe-json <a47 digest>",
+      "result": "0/6 FAIL locally: requires a fresh tools/gameplay/state_probe dump of 5 original .uassets (not committed); NOT counted as pass; a47 committed digest from its own original-cache RDP remains the Kismet evidence"
+    }
+  ],
+  "failures_or_blockers": [
+    "a47 original Kismet probe could not be re-executed on this RDP because the fresh state_probe JSON is derived from original .uassets and is not committed; original-exe audits and a47 committed digest cover Kismet evidence.",
+    "PS4 hardware/console verification remains 0/12 (no console); runtime/live-original capture, B_RETRY_OPTION_BYTES, B_BP_BYTECODE remain BLOCKED as in owner report."
+  ],
+  "evidence_sha256": {
+    "a28_abort_callback_audit_agent59.json": {
+      "sha256": "7ed648882f4146ca33d0de4496a975bceb75b4488f0f05afcacea26dcaa80b1d",
+      "bytes": 14365
+    },
+    "original_exe_achieve_ending_head_agent59.txt": {
+      "sha256": "04302536e92a74eb8901d08635af88315845239a953b743ebb9062d5009138b5",
+      "bytes": 4316
+    },
+    "original_exe_achieve_ending_loop_agent59.txt": {
+      "sha256": "799d7b481dca744f6b33544cfe13c9e3d992feace3496410915d82f8d15cb87c",
+      "bytes": 2519
+    },
+    "original_exe_overkill_callers_ctx_agent59.txt": {
+      "sha256": "edb4b3ec339209c03c5ae21281551aff9de165ccc62a991cdc06fc4cf3c39e9a",
+      "bytes": 6398
+    },
+    "original_exe_overkill_disasm_agent59.txt": {
+      "sha256": "1243062550cecf2c2ae8a6119ae5df576ea1ec66c8973e722b2fcc5dc95ece1c",
+      "bytes": 5727
+    },
+    "overkill_player_busted_probe_rerun_agent59.txt": {
+      "sha256": "1fbf12d501b4d554da9942d70874993e75f38fd6cb562a703941cf425509d505",
+      "bytes": 2017
+    },
+    "par03_independent_exe_audit_agent59.json": {
+      "sha256": "6226fec2457d912b0886e444b29fba136d14165d7a85964b62d840d0a2e24f7e",
+      "bytes": 61546
+    },
+    "pin_consistency_audit_agent59.json": {
+      "sha256": "c2bda64750e2fa200cbeafbbc29f8f9417dd9f08dc25e0ef135b3045ab259a76",
+      "bytes": 10794
+    }
+  }
+}

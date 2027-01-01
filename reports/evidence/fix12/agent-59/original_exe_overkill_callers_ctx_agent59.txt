@@ -1,0 +1,212 @@
+=== caller 0x144d2398e approx_start 0x144d23970
+  0x144d2392e: int3 
+  0x144d2392f: int3 
+  0x144d23930: push rbx
+  0x144d23932: sub rsp, 0x20
+  0x144d23936: mov rax, qword ptr [rdx + 0x20]
+  0x144d2393a: xor r9d, r9d
+  0x144d2393d: test rax, rax
+  0x144d23940: mov rbx, r8
+  0x144d23943: setne r9b
+  0x144d23947: add rcx, 0x460
+  0x144d2394e: add r9, rax
+  0x144d23951: mov qword ptr [rdx + 0x20], r9
+  0x144d23955: call 0x141505fd0
+  0x144d2395a: mov byte ptr [rbx], al
+  0x144d2395c: add rsp, 0x20
+  0x144d23960: pop rbx
+  0x144d23961: ret 
+  0x144d23962: int3 
+  0x144d23963: int3 
+  0x144d23964: int3 
+  0x144d23965: int3 
+  0x144d23966: int3 
+  0x144d23967: int3 
+  0x144d23968: int3 
+  0x144d23969: int3 
+  0x144d2396a: int3 
+  0x144d2396b: int3 
+  0x144d2396c: int3 
+  0x144d2396d: int3 
+  0x144d2396e: int3 
+  0x144d2396f: int3 
+  0x144d23970: push rbx
+  0x144d23972: sub rsp, 0x20
+  0x144d23976: mov rax, qword ptr [rdx + 0x20]
+  0x144d2397a: xor r9d, r9d
+  0x144d2397d: test rax, rax
+  0x144d23980: mov rbx, r8
+  0x144d23983: setne r9b
+  0x144d23987: add r9, rax
+  0x144d2398a: mov qword ptr [rdx + 0x20], r9
+  0x144d2398e: call 0x144df26b0 <== CALL
+  0x144d23993: mov byte ptr [rbx], al
+  0x144d23995: add rsp, 0x20
+  0x144d23999: pop rbx
+  0x144d2399a: ret 
+  0x144d2399b: int3 
+  0x144d2399c: int3 
+  0x144d2399d: int3 
+  0x144d2399e: int3 
+  0x144d2399f: int3 
+  0x144d239a0: push rbx
+  0x144d239a2: sub rsp, 0x20
+  0x144d239a6: mov rax, qword ptr [rdx + 0x20]
+  0x144d239aa: xor r9d, r9d
+  0x144d239ad: test rax, rax
+  0x144d239b0: mov rbx, r8
+  0x144d239b3: setne r9b
+  0x144d239b7: add r9, rax
+  0x144d239ba: mov qword ptr [rdx + 0x20], r9
+=== caller 0x144d9156e approx_start 0x144d91550
+  0x144d9150e: xor al, al
+  0x144d91510: add rsp, 0x28
+  0x144d91514: ret 
+  0x144d91515: int3 
+  0x144d91516: int3 
+  0x144d91517: int3 
+  0x144d91518: int3 
+  0x144d91519: int3 
+  0x144d9151a: int3 
+  0x144d9151b: int3 
+  0x144d9151c: int3 
+  0x144d9151d: int3 
+  0x144d9151e: int3 
+  0x144d9151f: int3 
+  0x144d91520: push rbx
+  0x144d91522: sub rsp, 0x20
+  0x144d91526: mov rbx, rcx
+  0x144d91529: call 0x1414f2300
+  0x144d9152e: mov rdx, rax
+  0x144d91531: mov rcx, rbx
+  0x144d91534: call 0x144ce1ef0
+  0x144d91539: lea rax, [rip + 0x2b06698]
+  0x144d91540: mov qword ptr [rbx], rax
+  0x144d91543: mov rax, rbx
+  0x144d91546: add rsp, 0x20
+  0x144d9154a: pop rbx
+  0x144d9154b: ret 
+  0x144d9154c: int3 
+  0x144d9154d: int3 
+  0x144d9154e: int3 
+  0x144d9154f: int3 
+  0x144d91550: sub rsp, 0x28
+  0x144d91554: call 0x144d56780
+  0x144d91559: test rax, rax
+  0x144d9155c: je 0x144d9157e
+  0x144d9155e: mov rcx, rax
+  0x144d91561: call 0x144d56ca0
+  0x144d91566: test rax, rax
+  0x144d91569: je 0x144d9157e
+  0x144d9156b: mov rcx, rax
+  0x144d9156e: call 0x144df26b0 <== CALL
+  0x144d91573: test al, al
+  0x144d91575: je 0x144d9157e
+  0x144d91577: mov al, 1
+  0x144d91579: add rsp, 0x28
+  0x144d9157d: ret 
+  0x144d9157e: xor al, al
+  0x144d91580: add rsp, 0x28
+  0x144d91584: ret 
+  0x144d91585: int3 
+  0x144d91586: int3 
+  0x144d91587: int3 
+  0x144d91588: int3 
+  0x144d91589: int3 
+  0x144d9158a: int3 
+  0x144d9158b: int3 
+  0x144d9158c: int3 
+  0x144d9158d: int3 
+  0x144d9158e: int3 
+  0x144d9158f: int3 
+  0x144d91590: push rbx
+  0x144d91592: sub rsp, 0x20
+  0x144d91596: mov rbx, rcx
+  0x144d91599: call 0x1414f2300
+=== caller 0x144df7f66 approx_start 0x144df7ef0
+  0x144df7f06: sub rsp, 0x20
+  0x144df7f0a: mov r14, rcx
+  0x144df7f0d: call 0x144e03a70
+  0x144df7f12: xor esi, esi
+  0x144df7f14: mov rbx, rax
+  0x144df7f17: test rax, rax
+  0x144df7f1a: je 0x144df7f2d
+  0x144df7f1c: lea rcx, [rax + 0x288]
+  0x144df7f23: call 0x144df29e0
+  0x144df7f28: mov rbp, rax
+  0x144df7f2b: jmp 0x144df7f30
+  0x144df7f2d: mov rbp, rsi
+  0x144df7f30: mov rcx, r14
+  0x144df7f33: call 0x144df17e0
+  0x144df7f38: mov rdi, rax
+  0x144df7f3b: test rax, rax
+  0x144df7f3e: je 0x144df7f4c
+  0x144df7f40: mov rcx, rax
+  0x144df7f43: call 0x144e0c540
+  0x144df7f48: test al, al
+  0x144df7f4a: jne 0x144df7fab
+  0x144df7f4c: test rbp, rbp
+  0x144df7f4f: je 0x144df7f56
+  0x144df7f51: mov ebp, dword ptr [rbp + 0x34]
+  0x144df7f54: jmp 0x144df7f58
+  0x144df7f56: mov ebp, esi
+  0x144df7f58: test rdi, rdi
+  0x144df7f5b: je 0x144df7f63
+  0x144df7f5d: mov esi, dword ptr [rdi + 0x19c]
+  0x144df7f63: mov rcx, r14
+  0x144df7f66: call 0x144df26b0 <== CALL
+  0x144df7f6b: test rbx, rbx
+  0x144df7f6e: je 0x144df7f7e
+  0x144df7f70: cmp qword ptr [rbx + 0x290], 0
+  0x144df7f78: jne 0x144df7f7e
+  0x144df7f7a: mov cl, 1
+  0x144df7f7c: jmp 0x144df7f85
+  0x144df7f7e: xor cl, cl
+  0x144df7f80: test rbx, rbx
+  0x144df7f83: je 0x144df7fab
+  0x144df7f85: test rdi, rdi
+  0x144df7f88: je 0x144df7fab
+  0x144df7f8a: cmp esi, dword ptr [rbx + 0x2b0]
+  0x144df7f90: jl 0x144df7fab
+  0x144df7f92: test al, al
+  0x144df7f94: je 0x144df7fab
+=== caller 0x144ded350 approx_start 0x144ded2b0
+  0x144ded2f0: mov esi, r14d
+  0x144ded2f3: mov rax, qword ptr [rcx + 0xb0]
+  0x144ded2fa: test rax, rax
+  0x144ded2fd: je 0x144ded313
+  0x144ded2ff: mov rcx, qword ptr [rax + 0x340]
+  0x144ded306: test rcx, rcx
+  0x144ded309: je 0x144ded313
+  0x144ded30b: mov edi, dword ptr [rcx + 0x124]
+  0x144ded311: jmp 0x144ded316
+  0x144ded313: mov edi, r14d
+  0x144ded316: mov rcx, rbx
+  0x144ded319: call 0x144df17e0
+  0x144ded31e: test rax, rax
+  0x144ded321: je 0x144ded335
+  0x144ded323: mov rcx, rax
+  0x144ded326: call 0x144e0a880
+  0x144ded32b: test rax, rax
+  0x144ded32e: je 0x144ded335
+  0x144ded330: mov eax, dword ptr [rax + 0x54]
+  0x144ded333: jmp 0x144ded33a
+  0x144ded335: mov eax, 2
+  0x144ded33a: test eax, eax
+  0x144ded33c: cmovs eax, r14d
+  0x144ded340: movsxd rbp, eax
+  0x144ded343: lea eax, [rdi + rsi]
+  0x144ded346: movsxd rcx, eax
+  0x144ded349: imul rbp, rcx
+  0x144ded34d: mov rcx, rbx
+  0x144ded350: call 0x144df26b0 <== CALL
+  0x144ded355: test al, al
+  0x144ded357: je 0x144ded3a1
+  0x144ded359: mov rcx, qword ptr [rbx + 0xb8]
+  0x144ded360: mov rcx, qword ptr [rcx + 0x340]
+  0x144ded367: call 0x144daa4d0
+  0x144ded36c: mov rcx, qword ptr [rbx + 0x2d0]
+  0x144ded373: test rcx, rcx
+  0x144ded376: je 0x144ded386
+  0x144ded378: mov ecx, dword ptr [rcx + 0xf0]
+  0x144ded37e: test ecx, ecx

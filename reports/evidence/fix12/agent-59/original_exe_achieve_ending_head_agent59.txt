@@ -1,0 +1,120 @@
+  0x144e051a0: test edx, edx
+  0x144e051a2: je 0x144e05387
+  0x144e051a8: push rbx
+  0x144e051a9: push rdi
+  0x144e051aa: sub rsp, 0x28
+  0x144e051ae: mov qword ptr [rsp + 0x40], rbp
+  0x144e051b3: mov edi, edx
+  0x144e051b5: mov qword ptr [rsp + 0x20], rsi
+  0x144e051ba: mov rbx, rcx
+  0x144e051bd: call 0x144e09c70
+  0x144e051c2: cmp qword ptr [rbx + 0x3d8], 0
+  0x144e051ca: mov rbp, rax
+  0x144e051cd: jne 0x144e0525d
+  0x144e051d3: xor ecx, ecx
+  0x144e051d5: call 0x144d0b220
+  0x144e051da: cmp byte ptr [rip + 0x3b137df], 0
+  0x144e051e1: mov qword ptr [rsp + 0x50], rax
+  0x144e051e6: je 0x144e051f5
+  0x144e051e8: test rax, rax
+  0x144e051eb: je 0x144e051f5
+  0x144e051ed: mov rcx, rax
+  0x144e051f0: call 0x14141a2a0
+  0x144e051f5: lea rcx, [rsp + 0x50]
+  0x144e051fa: call 0x14287b1f0
+  0x144e051ff: mov rsi, rax
+  0x144e05202: test rax, rax
+  0x144e05205: je 0x144e0522c
+  0x144e05207: xor ecx, ecx
+  0x144e05209: call 0x144d0b220
+  0x144e0520e: mov rdx, qword ptr [rsi + 0x10]
+  0x144e05212: lea r8, [rax + 0x30]
+  0x144e05216: movsxd rax, dword ptr [rax + 0x38]
+  0x144e0521a: cmp eax, dword ptr [rdx + 0x38]
+  0x144e0521d: jg 0x144e0522c
+  0x144e0521f: mov rcx, rax
+  0x144e05222: mov rax, qword ptr [rdx + 0x30]
+  0x144e05226: cmp qword ptr [rax + rcx*8], r8
+  0x144e0522a: je 0x144e0522e
+  0x144e0522c: xor esi, esi
+  0x144e0522e: cmp byte ptr [rip + 0x3b1378b], 0
+  0x144e05235: je 0x144e0524d
+  0x144e05237: test rsi, rsi
+  0x144e0523a: je 0x144e0524d
+  0x144e0523c: mov rcx, rsi
+  0x144e0523f: call 0x14141a2a0
+  0x144e05244: mov qword ptr [rbx + 0x3d8], rsi
+  0x144e0524b: jmp 0x144e0525d
+  0x144e0524d: mov qword ptr [rbx + 0x3d8], rsi
+  0x144e05254: test rsi, rsi
+  0x144e05257: je 0x144e05377
+  0x144e0525d: test rbp, rbp
+  0x144e05260: je 0x144e052ee
+  0x144e05266: lea rsi, [rbp + 0x158]
+  0x144e0526d: mov rcx, qword ptr [rsi]
+  0x144e05270: movsxd r9, dword ptr [rsi + 8]
+  0x144e05274: mov eax, r9d
+  0x144e05277: lea rdx, [rcx + r9*4]
+  0x144e0527b: cmp rcx, rdx
+  0x144e0527e: je 0x144e0528d
+  0x144e05280: cmp dword ptr [rcx], edi
+  0x144e05282: je 0x144e052ee
+  0x144e05284: add rcx, 4
+  0x144e05288: cmp rcx, rdx
+  0x144e0528b: jne 0x144e05280
+  0x144e0528d: cmp r9d, dword ptr [rsi + 0xc]
+  0x144e05291: lea r8, [rsi + 0xc]
+  0x144e05295: jne 0x144e052a4
+  0x144e05297: mov ecx, 0x404
+  0x144e0529c: mov rdx, rsi
+  0x144e0529f: call 0x14113f360
+  0x144e052a4: lea ecx, [rax + 1]
+  0x144e052a7: mov dword ptr [rsi + 8], ecx
+  0x144e052aa: movsxd rcx, eax
+  0x144e052ad: mov rax, qword ptr [rsi]
+  0x144e052b0: mov dword ptr [rax + rcx*4], edi
+  0x144e052b3: cmp byte ptr [rbx + 0x41a], 0
+  0x144e052ba: jne 0x144e052d9
+  0x144e052bc: lea rcx, [rbx + 0xb0]
+  0x144e052c3: mov byte ptr [rbx + 0x41a], 1
+  0x144e052ca: lea rdx, [rsp + 0x48]
+  0x144e052cf: mov byte ptr [rsp + 0x48], 1
+  0x144e052d4: call 0x142302eb0
+  0x144e052d9: lea rcx, [rbx + 0xd0]
+  0x144e052e0: mov dword ptr [rsp + 0x48], edi
+  0x144e052e4: lea rdx, [rsp + 0x48]
+  0x144e052e9: call 0x142302eb0
+  0x144e052ee: mov rsi, qword ptr [rbx + 0x3d8]
+  0x144e052f5: add rsi, 0x168
+  0x144e052fc: mov rdx, qword ptr [rsi]
+  0x144e052ff: movsxd r9, dword ptr [rsi + 8]
+  0x144e05303: mov eax, r9d
+  0x144e05306: lea r8, [rdx + r9*4]
+  0x144e0530a: cmp rdx, r8
+  0x144e0530d: je 0x144e0531d
+  0x144e0530f: nop 
+  0x144e05310: cmp dword ptr [rdx], edi
+  0x144e05312: je 0x144e05369
+  0x144e05314: add rdx, 4
+  0x144e05318: cmp rdx, r8
+  0x144e0531b: jne 0x144e05310
+  0x144e0531d: cmp r9d, dword ptr [rsi + 0xc]
+  0x144e05321: lea r8, [rsi + 0xc]
+  0x144e05325: jne 0x144e05334
+  0x144e05327: mov ecx, 0x404
+  0x144e0532c: mov rdx, rsi
+  0x144e0532f: call 0x14113f360
+  0x144e05334: lea ecx, [rax + 1]
+  0x144e05337: mov dword ptr [rsi + 8], ecx
+  0x144e0533a: movsxd rcx, eax
+  0x144e0533d: mov rax, qword ptr [rsi]
+  0x144e05340: mov dword ptr [rax + rcx*4], edi
+  0x144e05343: cmp byte ptr [rbx + 0x41a], 0
+  0x144e0534a: jne 0x144e05369
+  0x144e0534c: lea rcx, [rbx + 0xb0]
+  0x144e05353: mov byte ptr [rbx + 0x41a], 1
+  0x144e0535a: lea rdx, [rsp + 0x48]
+  0x144e0535f: mov byte ptr [rsp + 0x48], 1
+  0x144e05364: call 0x142302eb0
+  0x144e05369: lea rcx, [rbx + 0xe0]
+  0x144e05370: mov edx, edi
