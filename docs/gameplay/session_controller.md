@@ -58,11 +58,11 @@ original game files are committed.
 | `tests/gameplay/test_main_game_session_evidence.cpp` | JSON cross-check of states/transitions, names/enums/factories, parser, services, policies, title helpers, trace hash |
 | `tests/gameplay/test_main_game_session_flow.cpp` | Map entry, install, PlayDrinkToBoard, Shuffle/Trick/Glass, Bartender branches, SelectedGlassBoth/Cheer, SuggestChangeRules, DrawCard/ChoiseSkillItem |
 | `tests/gameplay/test_main_game_session_results.cpp` | ReduceAlcohol, CustomDeck/1stCheers, CoinFlip T18/T19, Cheer bust routing, BustPlayer T23/T24/T25, BustBoth T27, GameOver G10/G11, Ending family, pause/menu blocking |
-| `tests/gameplay/test_main_game_session_scenario.cpp` | Deterministic full-round golden (`568` trace entries, `32` ticks, hash `aa251774ca587d40`, other seed `11582cb9482299e1`; p87 adds the `level_runtime` line and recovered L1R1 FamAlcoholMax=6 denominators; fix12 adds the BustPlayer CS_Battle_Lose `RemainLife=1` argument and WB_CoinFlip/WB_CoinFlipResult/WaitDelay(2.0) lines, and P03-C adds six `overkill` Cheer rows) |
+| `tests/gameplay/test_main_game_session_scenario.cpp` | Deterministic full-round golden (`576` trace entries, `32` ticks, hash `4f1f61627e6647aa`, other seed `33757f4f2ab19a07`; fix12 F1/F2 union: a50 MarkFamWon polarity -> single async `CS_EVENT_010_00` at T26, a30 `bIsRecoverCoinFlip=false` gate drops the default-path `WB_CoinFlip` row, a4 HideCoinUI -> `WB_MainGame.Out Coin UI`; P03-C adds six `overkill` Cheer rows) |
 | `tests/gameplay/test_story_script_runner.cpp` | fix12 F8 decoded-script runner tests: CS_Battle_Lose RemainLife 1/2/3 switch selection + StartSearchMode(Win=false), CS_EVENT_020_00 nested RunScript timers, CS_Battle_GameOver ending commands, BustPlayer T23 pump/abort gating and RNG/fixed coin flip |
 | `tests/gameplay/test_story_event_bridge.cpp` | fix12 R2-3 bridge tests: CS_Battle_GameOver / CS_Battle_Lose / CS_Battle_Glass_Wait_Select decoded event streams routed into RuntimeState ending, fade, audio, dialogue, search and save state; full-round 57-execution bridge summary (`unrouted_events == 0`) |
 | `tests/gameplay/test_game_menu_flow.cpp` / `test_native_script_effects.cpp` | Q6 12/12 and Q8 17/17 helper tests |
-| `analysis/gameplay/r15_full_round_trace.txt` | Committed current merged reference trace (568 entries, hash `aa251774ca587d40`, 34,063 bytes LF, SHA-256 `bace472a66569c3b1b3662a0fc5ea8dd162f59318a7c0d602283fe802e3bb1c2`) |
+| `analysis/gameplay/r15_full_round_trace.txt` | Committed current merged reference trace (576 entries, hash `4f1f61627e6647aa`, 34,796 bytes LF, SHA-256 `ea4fec1d18f26f572f72039036db6e81713a1c13e637b1a360875f9748fd2f9d`) |
 
 Root `CMakeLists.txt` keeps `dg_gameplay_session`/`dg_gameplay_session_tests`
 in `_dg_required_targets`; `tests/gameplay/CMakeLists.txt` registers the
@@ -344,25 +344,26 @@ Reference command from repo root (build dir `C:\dgps4-a20\build-p15`):
 ..\build-p15\bin\dg_gameplay_session_trace.exe full_round > $env:TEMP\p15_trace.txt
 ```
 
-Observed merged p87+p95+fix12 output (owner e2019bb3 + a22 bfffe9f8; LF bytes, header
-`scenario=full_round` + 568 entries + trailers):
+Observed fix12 F1/F2 union output (a50 polarity base + a30 Kismet gates + a4
+sink changes + P03-C; LF bytes, header `scenario=full_round` + 576 entries +
+trailers):
 
 | Metric | Value |
 | --- | --- |
-| Trace entries | 568 (`format_trace` lines) |
+| Trace entries | 576 (`format_trace` lines) |
 | Ticks | 32 |
-| Trace hash (FNV-1a 64) | `aa251774ca587d40` |
-| CLI file size / SHA-256 | 34,063 bytes / `bace472a66569c3b1b3662a0fc5ea8dd162f59318a7c0d602283fe802e3bb1c2` |
-| Seed 12345 hash | `11582cb9482299e1` (same 568 entries/32 ticks, different text/hash) |
+| Trace hash (FNV-1a 64) | `4f1f61627e6647aa` |
+| CLI file size / SHA-256 | 34,796 bytes / `ea4fec1d18f26f572f72039036db6e81713a1c13e637b1a360875f9748fd2f9d` |
+| Seed 12345 hash | `33757f4f2ab19a07` (same 576 entries/32 ticks, different text/hash) |
 | Visited states (first visit) | `MapEntry, Start, PlayDrinkToBoard, ShuffleDrinksOnBoard, SelectTrickCard, SelectGlassPlayer, SelectGlassBartender, SelectedGlassBoth, Cheer, DrawCard, SuggestChangeRules, BustBartender, ChoiseSkillItem, BustPlayer, GameOver` |
 | Transition entries | 57 total: T01=1, T02=6, T03=6, T04=6, T05=6, T07=6, T09=3, T10=6, T11=3, T12=4, T13=1, T14=2, T20=2, T21=1, T23=1, T25=1, T26=1, G10=1 |
 | Map-entry marker (first lines) | `from_option ... From=NewGame branch=NewGame`, `script CS_EVENT_000_00 async`, `clear_start_new_game ... bStartNewGame=false`, `start_game_phase ... StartGamePhase 0x144dd6b90 -> OnStartGamePhase(+0x38) -> GA_MainGameState_Start Level=0` |
 
-`analysis/gameplay/r15_full_round_trace.txt` is refreshed from the merged
-p87+p95+fix12 CLI (`dg_gameplay_session_trace full_round`) to the 568-entry golden
-above; the older r15/r15-p87/p95 traces are historical only. With fix12 F8 the
-same run executes the 57 dispatched session scripts through `StoryScriptRunner`
-over the decoded bundle: `script_executions=57`, `script_commands_executed=1096`,
+`analysis/gameplay/r15_full_round_trace.txt` is refreshed from the F1/F2 union
+CLI (`dg_gameplay_session_trace full_round`) to the 576-entry golden above; the
+older r15/r15-p87/p95/a50 traces are historical only. With fix12 F8 the same
+run executes the 56 dispatched session scripts through `StoryScriptRunner` over
+the decoded bundle: `script_executions=56`, `script_commands_executed=974`,
 `script_faults=0` (reported by `dg_playthrough` and asserted by
 `tests/gameplay/test_story_script_runner.cpp` and
 `tests/ps4_app/test_runtime_engine.cpp`), while stdout remains byte-identical to
@@ -371,10 +372,10 @@ the committed golden. `StoryScriptRunner` evaluates every decoded
 snapshot (all 38 providers; explicit `set_host_evaluator` overrides and
 `ScriptRunArgs.Ints` overlay the matching fields) and uses `Value=1` when an
 export omits `Value` (original ctors `0x144d92740`/`0x144d91930`/`0x144d90a20`/
-`0x144d90c90`/`0x144d916e0` write `Op=0`, `Value=1`), so `CS_Battle_Win`
-`Switch_0` takes `CurrentPhase==0` (case export 130) in the default scenario:
-1089 commands instead of the previous 1012 recorded when every non-RemainLife
-condition fell through to false. A script that is missing from the bundle,
+`0x144d90c90`/`0x144d916e0` write `Op=0`, `Value=1`); with the F2 polarity fix
+the fresh save dispatches `CS_EVENT_010_00` (not `CS_Battle_Win`) and its
+`If_1` branch executes 59 decoded commands, giving 974 commands over 56
+scripts in the default scenario. A script that is missing from the bundle,
 faults, or stops before `VmStatus::Finished` is never reported as completed:
 `StoryScriptRunner::run_script` records it in `aborted()`, fires the
 `on_aborted` callback (falling back to `done` only when no abort handler was
@@ -384,10 +385,11 @@ original `OnAborted_8DE` path from `OnCompleted_8DE`.
 
 ## 10. Tests and verification
 
-- `ctest --test-dir build-p15 -j 8`: **143/143 passed** (full host suite).
-- Session target `dg_gameplay_session_tests`: **38/38** tests; evidence,
+- `ctest --test-dir build -C Release --output-on-failure -j 8`: **201/201 passed**
+  (full host suite, fix12 F1/F2 union).
+- Session target `dg_gameplay_session_tests`: **42/42** tests; evidence,
   flow, results, decoded-script runner (fix12 F8), and scenario golden with
-  568 entries/32 ticks/hash `aa251774ca587d40`, seed sensitivity, all 57
+  576 entries/32 ticks/hash `4f1f61627e6647aa`, seed sensitivity, all 57
   transition counts.
 - Helper targets: `dg_game_menu_flow_tests` **12/12**,
   `dg_native_script_effects_tests` **17/17**, `dg_bar_rules_tests` **19/19**,

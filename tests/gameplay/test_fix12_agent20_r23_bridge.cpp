@@ -317,8 +317,10 @@ DG_TEST(agent20_resume_search_mode_is_not_a_start_request) {
 // rejection (CS_EVENT_000_00), 2 already-active rejections (CS_Battle_Win,
 // CS_Battle_Lose).
 // On the fix12 F1/F2 tree with corrected MarkFamWon polarity: BustBartender
-// runs only CS_EVENT_010_00 (56 executions, 974 commands, trace 577 /
-// 52befc0c2a90a8c3), whose W1 If_1 adds ShowOverkillBonus (1) + TiltBoard (1);
+// runs only CS_EVENT_010_00 (56 executions, 974 commands); the a50 base was
+// trace 577 / 52befc0c2a90a8c3, and the a30 default-path bIsRecoverCoinFlip
+// gate drops the WB_CoinFlip row to the union trace 576 / 4f1f61627e6647aa,
+// whose W1 If_1 adds ShowOverkillBonus (1) + TiltBoard (1);
 // the full round has 3 StartSearchMode requests (CS_EVENT_000_00 rejected
 // EventScene, CS_EVENT_010_00 accepted start, CS_Battle_Lose already-active
 // rejection). The F2-aware assertions below pin those lower bounds.

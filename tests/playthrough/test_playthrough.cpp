@@ -141,12 +141,14 @@ TEST_CASE("playthrough.compose_full_flow") {
                         // fix12 helper agent-50 (corrected F2 tree): T26 runs
                         // one async CS_EVENT_010_00 (56 session scripts, 59
                         // commands incl. W1 +2), and the F1/F2 result flow
-                        // expands the full-round session trace to 577 entries.
+                        // expands the full-round session trace to 576 entries
+                        // (577 on the a50 base; the default-path
+                        // bIsRecoverCoinFlip=false gate removes coin_flip_ui).
                         CHECK_EQ(counters->get_number("script_executions", 0), 56.0);
                         CHECK_EQ(counters->get_number("script_commands_executed", 0),
                                  974.0);
                         CHECK_EQ(counters->get_number("script_faults", 0), 0.0);
-                        CHECK_EQ(counters->get_number("session_entries", 0), 577.0);
+                        CHECK_EQ(counters->get_number("session_entries", 0), 576.0);
                     }
                 }
             } else if (type == "save") {

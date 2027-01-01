@@ -591,8 +591,8 @@ def compose_trace(
         "Deterministic p20 helper agent-21 host full-playthrough reference trace: "
         "boot notice + EN logo video T_PRERENDER_OP_EN (2433 ticks) -> title; "
         "WB_GameMenu confirm/quit/back flow; cue manifest resolve + SoundCue "
-        "dispatch; bar_round full round seed 20261229 (568 structured entries, "
-        "trace_hash aa251774ca587d40); search win start -> Gramophone/BookPile -> "
+        "dispatch; bar_round full round seed 20261229 (576 structured entries, "
+        "trace_hash 4f1f61627e6647aa); search win start -> Gramophone/BookPile -> "
         "WallMirror SOULS_SPECIAL_SILVER01 -> KEY_SILVER -> RabbitBarTable +50 "
         "-> bar drink -> level win/advance 1->2; result victory reward +90 / "
         "deck bonus +43; PersistenceService slot 2 DGRS save + fresh-instance "
@@ -941,15 +941,15 @@ def verify_oracle(
         and len(bar_state_exit) == 1
         and bar_state_enter[0].get("from") == "menu"
         and len(bar_done) == 1
-        and bar_done[0]["data"].get("entries") == 568
+        and bar_done[0]["data"].get("entries") == 576
         and bar_done[0]["data"].get("ticks") == 32
         and bar_done[0]["data"].get("visited_states") == 15
-        and bar_done[0]["data"].get("trace_hash") == "aa251774ca587d40"
+        and bar_done[0]["data"].get("trace_hash") == "4f1f61627e6647aa"
         and bar_done[0]["data"].get("name") == "full_round",
         f"bar_done={bar_done[0]['data'] if bar_done else None}",
     )
     bar_steps = [r for r in body if r.get("type") == "event" and str(r.get("name", "")).startswith("bar_round.step.")]
-    o.check("bar_round.step_events", len(bar_steps) == 568, f"steps={len(bar_steps)}")
+    o.check("bar_round.step_events", len(bar_steps) == 576, f"steps={len(bar_steps)}")
     o.check(
         "bar_round.seed_input",
         bool(_events(body, "bar_round.started", seed=SEED))

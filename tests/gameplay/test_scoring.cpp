@@ -1284,6 +1284,7 @@ DG_TEST(victory_coin_reward_and_battle_flow) {
   DG_CHECK(win.runs_add_coin_battle_win);
   DG_CHECK(win.runs_hide_coin_ui);
   DG_CHECK(win.runs_show_overkill_bonus);
+  DG_CHECK(win.runs_hide_overkill_bonus);
   DG_CHECK(win.runs_show_level_up);
   DG_CHECK(win.runs_start_search_mode);
   DG_CHECK(win.start_search_mode_win);
@@ -1309,6 +1310,7 @@ DG_TEST(victory_coin_reward_and_battle_flow) {
   DG_CHECK(event010.runs_add_coin_battle_win);
   DG_CHECK(event010.runs_hide_coin_ui);
   DG_CHECK(event010.runs_show_overkill_bonus);
+  DG_CHECK(event010.runs_hide_overkill_bonus);
   DG_CHECK(event010.runs_show_level_up);
   DG_CHECK(event010.runs_start_search_mode);
   DG_CHECK(event010.start_search_mode_win);
@@ -1318,6 +1320,7 @@ DG_TEST(victory_coin_reward_and_battle_flow) {
   DG_CHECK(event110.known_script);
   DG_CHECK(event110.runs_add_coin_battle_win);
   DG_CHECK(event110.runs_show_overkill_bonus);
+  DG_CHECK(!event110.runs_hide_overkill_bonus);
   DG_CHECK(event110.coin_award_unresolved);
 
   BattleCoinFlowPlan event000 = plan_battle_coin_flow("CS_EVENT_000_00");

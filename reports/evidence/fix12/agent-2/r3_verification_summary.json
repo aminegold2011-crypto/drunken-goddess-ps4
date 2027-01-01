@@ -1,0 +1,444 @@
+{
+  "agent": "agent-2",
+  "base_merge_commit": "b608987fad6768a5325c7a324034114c7fb3fddd",
+  "base_merge_oneline": "b608987f fix12 agent-2 r3: merge a50 e3669f6b F1/F2 polarity stack as union base",
+  "blocked_and_not_claimed": [
+    "PS4 console/hardware execution: BLOCKED (never PASS)",
+    "live original-game runtime capture: BLOCKED",
+    "double-award question (AddCoinBattleWin vs PopCoin @1646 AddCoin): BLOCKED on live capture",
+    "par03_boundary_audit.py / par03_independent_exe_audit.py scripts are not in the repo tree (only round-2 evidence JSONs); not rerun in round 3"
+  ],
+  "branch": "agent-2/help-fix12",
+  "checks": {
+    "ctest": {
+      "log": "r3_ctest.txt",
+      "real_sec": 16.01,
+      "result": "100% tests passed, 0 tests failed out of 201"
+    },
+    "p07_validate_exe": {
+      "log": "r3_p07_validate.txt",
+      "result": "OVERALL PASS"
+    },
+    "p16_agent52_literal_audit": {
+      "log": "r3_p16_literal_audit.txt",
+      "result": "files=7 ok=7 violations=0 all_ok=True"
+    },
+    "python_parity_unittest": {
+      "failures": [
+        "test_p16_agent38_host.HostHookCompileTests.test_fam_binding_when_recovered_runtime_is_merged",
+        "test_p16_agent38_parity.ManifestAndCorpusTests.test_replays_execute_byte_identically_to_goldens",
+        "test_p16_agent38_parity.ManifestAndCorpusTests.test_separate_manifest_gate_passes_with_documented_coverage_gaps",
+        "test_p16_agent38_parity.ManifestAndCorpusTests.test_write_corpus_regenerates_committed_files_byte_for_byte"
+      ],
+      "log": "r3_parity_unittest.txt",
+      "note": "all 4 failures are pre-existing p16_agent38 corpus tests (KeyError 'coins' in tools/parity/p16_agent38_emit.py) on untouched files; reproduced on the a50 base before this union and outside fix12 F1/F2 scope",
+      "result": "Ran 344 tests, FAILED (failures=4, skipped=3)"
+    }
+  },
+  "code_contract": {
+    "hide_overkill_bonus": "BattleCoinFlowPlan::runs_hide_overkill_bonus = true only CS_Battle_Win + CS_EVENT_010_00; absent from CS_EVENT_110_00 per analysis/gameplay/event_scripts_decoded.json",
+    "out_coin_ui_sink": "PresentationService::out_coin_ui(\"WB_MainGame\") on HideCoinUI (no hide_widget WB_MainGame; no curve float WinItemDrop on win award)",
+    "recover_branch": "opt-in b_is_recover_coin_flip=true with recover_coin_flip_result/recover_coin_flip_fix_result overrides + rng fallback; default path emits no WB_CoinFlip/coin_flip_ui"
+  },
+  "original_exe": {
+    "bytes": 151393064,
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "playthrough_p20": {
+    "agent21_reference_flow": {
+      "bytes": 140865,
+      "oracle_all_passed": true,
+      "oracle_check_count": 63,
+      "records": 796,
+      "sha256": "7f3b8b44a07b09f5337899d205c3136f1aa1e389301de41a61f939b8f5344030"
+    },
+    "agent31_acceptance": {
+      "determinism": {
+        "all_found": true,
+        "bytes": [
+          102206,
+          102206
+        ],
+        "identical": true,
+        "runs": 2,
+        "sha256": [
+          "81f186e94311d2e294ab24e136912476dc3d318634d2a577497bcb8689c94cef",
+          "81f186e94311d2e294ab24e136912476dc3d318634d2a577497bcb8689c94cef"
+        ]
+      },
+      "pass": true,
+      "runs_requested": 2
+    },
+    "agent35_acceptance_audit": {
+      "gaps": [
+        {
+          "detail": "dg_playthrough_core does not link dg_event_runtime/dg_story (EventScript VM). The p20 brief requires driving the flow using recovered EventScript/gameplay/UI/save/input/AV cue logic; only gameplay_session/search_runtime/ui/persistence are linked.",
+          "id": "eventscript_vm_not_linked",
+          "severity": "high"
+        },
+        {
+          "detail": "all 39 input records belong to the boot_harness prefix (tick < 2550); menu/bar_round/search/result/save/load stages are scripted module calls with no input records and no interactive wiring.",
+          "id": "post_title_stages_have_no_input_records",
+          "severity": "medium"
+        },
+        {
+          "detail": "6 state 'replace' records from tick 2550 onward are emitted by the playthrough composition at fixed tick bases rather than produced by one recovered state machine; stages run as independent scenarios (menu=difficulty_select, bar_round=r15 seed scenario, search=start_search_from_lose, result=bind_game_over xp0/level1).",
+          "id": "hand_authored_stage_transitions",
+          "severity": "medium",
+          "stage_replace_states": [
+            {
+              "from": "title",
+              "raw": "difficulty_select",
+              "screen": "menu",
+              "tick": 2550
+            },
+            {
+              "from": "menu",
+              "raw": "MapEntry",
+              "screen": "bar_round",
+              "tick": 2570
+            },
+            {
+              "from": "bar_round",
+              "raw": "search_mode",
+              "screen": "search",
+              "tick": 2610
+            },
+            {
+              "from": "search",
+              "raw": "game_over",
+              "screen": "result",
+              "tick": 2630
+            },
+            {
+              "from": "result",
+              "raw": "save_profile",
+              "screen": "save",
+              "tick": 2650
+            },
+            {
+              "from": "save",
+              "raw": "load_profile",
+              "screen": "load",
+              "tick": 2670
+            }
+          ]
+        },
+        {
+          "all_growth_events": [
+            {
+              "data": {
+                "seq": 567,
+                "state": "GameOver"
+              },
+              "detail": "xp_granted=0 total_xp=0->0 level=1->1 ticks=1 finished=true",
+              "tick": 2601
+            },
+            {
+              "data": {
+                "bound": 37,
+                "finished": true,
+                "level_after": 1,
+                "level_before": 1,
+                "status_rows": 4,
+                "ticks_executed": 1,
+                "total_xp_after": 0,
+                "total_xp_before": 0,
+                "xp_granted": 0
+              },
+              "detail": "g02 simulate_growth_transition bound onto WB_GameOver and WB_Choise",
+              "tick": 2630
+            }
+          ],
+          "detail": "result growth_transition bind event tick=2630 uses total_xp_before=0 xp_granted=0 level=1->1 status_rows=4 bound=37 (scenario inputs mirroring the r15 GameOver trace, where the loss round granted 0 xp; session xp/level events in trace=2).",
+          "id": "growth_transition_inputs",
+          "severity": "low"
+        },
+        {
+          "detail": "save/load stage writes the recovered p73 serializers: GVAS BCS_SaveGame (GameData.sav), GVAS BCS_SystemSaveGame (SystemData.sav) and BCS_GameUserSettings INI (GameUserSettings.ini); files are re-read from disk and parsed by the recovered loaders. Payload values come from the host r15/r18 scenario (LastSavedTime pinned 0), not a live original-game save capture.",
+          "id": "save_format_p73_host_payload",
+          "run_files": {
+            "save_state/GameData.sav": {
+              "bytes": 4623,
+              "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"
+            },
+            "save_state/GameUserSettings.ini": {
+              "bytes": 464,
+              "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+            },
+            "save_state/SystemData.sav": {
+              "bytes": 1869,
+              "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071"
+            }
+          },
+          "save_format": {
+            "files": {
+              "GameData": {
+                "bytes": 4623,
+                "gvas_magic": true,
+                "magic": "GVAS",
+                "magic_hex": "47564153",
+                "path": "save_state/GameData.sav",
+                "present": true
+              },
+              "SystemData": {
+                "bytes": 1869,
+                "gvas_magic": true,
+                "magic": "GVAS",
+                "magic_hex": "47564153",
+                "path": "save_state/SystemData.sav",
+                "present": true
+              },
+              "settings": {
+                "bcs_game_user_settings_section": true,
+                "bytes": 464,
+                "magic": "[/Sc",
+                "magic_hex": "5b2f5363",
+                "path": "save_state/GameUserSettings.ini",
+                "present": true
+              }
+            },
+            "recovered_p73_gvas_ini": true
+          },
+          "severity": "low"
+        },
+        {
+          "channels": [
+            "bgm",
+            "me",
+            "se"
+          ],
+          "detail": "13 audio records emitted from recovered p13 unconditional direct PlaySE/PlayBGM commands of scripts executed by the r15 scenario (see analysis/parity/p20_av_cue_table.json); emitted at script dispatch tick, intra-script Wait timing not modelled; boot/title/menu/search/result/save stages emit no audio records; dispatched scripts with cues=['CS_Battle_Lose', 'CS_EVENT_000_00', 'CS_EVENT_010_00', 'CS_EVENT_020_00'].",
+          "dispatched_scripts_with_cues": [
+            "CS_Battle_Lose",
+            "CS_EVENT_000_00",
+            "CS_EVENT_010_00",
+            "CS_EVENT_020_00"
+          ],
+          "id": "audio_cue_semantics_scope",
+          "severity": "medium"
+        },
+        {
+          "detail": "original p02/p49 goldens in the p14 corpus are reference-only (gate=false); no port trace is diff-gated against an original golden.",
+          "id": "original_golden_gate_status",
+          "manifest": {
+            "entries_total": 9,
+            "manifest_sha256": "accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400",
+            "original_entries": [
+              {
+                "gate": false,
+                "gate_reason_present": true,
+                "id": "p02.full_flow",
+                "records": 178
+              },
+              {
+                "gate": false,
+                "gate_reason_present": true,
+                "id": "p49.boot_title",
+                "records": 32
+              },
+              {
+                "gate": false,
+                "gate_reason_present": true,
+                "id": "p49.late_flow",
+                "records": 106
+              }
+            ],
+            "original_gated": 0,
+            "present": true
+          },
+          "severity": "medium"
+        },
+        {
+          "detail": "expected limitation keywords in docs/parity_playthrough.md; missing entries must be explicitly documented by the owner.",
+          "id": "docs_honesty_keywords",
+          "keywords": {
+            "event_script": [
+              "event script"
+            ],
+            "limitations": [
+              "not modeled",
+              "not simulated"
+            ],
+            "save_schema": [
+              "not byte-compatible",
+              "byte-compatible"
+            ]
+          },
+          "severity": "low"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "agent47_audit": {
+      "checks_passed": 79,
+      "checks_total": 79,
+      "failed": [],
+      "ok": true
+    },
+    "agent9_host_integration": {
+      "checks_pass": {
+        "audio_provenance": true,
+        "boot_prefix": true,
+        "determinism": true,
+        "linkage": true,
+        "p14_schema": true,
+        "p20_profile": true,
+        "p20_trace_tool": true,
+        "save_load": true,
+        "ui_provenance": true,
+        "video_provenance": true
+      },
+      "pass": true
+    },
+    "committed_matches_runs": true,
+    "committed_trace": {
+      "bytes": 102206,
+      "sha256": "81f186e94311d2e294ab24e136912476dc3d318634d2a577497bcb8689c94cef"
+    },
+    "deterministic_identical": true,
+    "golden_file": {
+      "bytes": 2596,
+      "sha256": "403500687b7232641317115c89278e83c0c1bfb9c4041edfcc0ba230e539224d"
+    },
+    "run1_trace": {
+      "bytes": 102206,
+      "sha256": "81f186e94311d2e294ab24e136912476dc3d318634d2a577497bcb8689c94cef"
+    },
+    "run2_trace": {
+      "bytes": 102206,
+      "sha256": "81f186e94311d2e294ab24e136912476dc3d318634d2a577497bcb8689c94cef"
+    },
+    "summary1_counters": {
+      "audio_cue_bgm": 4,
+      "audio_cue_one_shot": 9,
+      "audio_cue_records": 13,
+      "audio_cue_scripts": 4,
+      "body_records": 746,
+      "boot_harness_records": 108,
+      "boot_harness_ticks": 2550,
+      "final_tick": 2674,
+      "menu_bound": 27,
+      "records": 748,
+      "result_bound": 37,
+      "result_status_rows": 4,
+      "save_profile_bytes": 4623,
+      "save_settings_bytes": 464,
+      "save_system_bytes": 1869,
+      "script_bgm_plays": 6,
+      "script_bgm_stops": 2,
+      "script_commands_executed": 974,
+      "script_dialogue_events": 78,
+      "script_dispatches": 56,
+      "script_ending_hides": 1,
+      "script_ending_shows": 1,
+      "script_endings_recorded": 1,
+      "script_events_control": 158,
+      "script_events_dispatched": 658,
+      "script_events_lifecycle": 167,
+      "script_events_routed": 333,
+      "script_events_unrouted": 0,
+      "script_executions": 56,
+      "script_faults": 0,
+      "script_se_plays": 17,
+      "script_wait_events": 13,
+      "search_coins": 50,
+      "search_events": 8,
+      "search_log_hash_low32": 240265576,
+      "search_rabbit_coin": 50,
+      "session_entries": 576,
+      "session_score_records": 1,
+      "session_states": 15,
+      "session_ticks": 32
+    }
+  },
+  "probe_v2_a23": {
+    "computed_passed": 55,
+    "computed_total": 61,
+    "f1_f2_passed": 47,
+    "f1_f2_total": 47,
+    "note": "failures are only out-of-scope F5 (GameOver async) and F7 (Ending_01/GameOver) checks on the a50-based union tree",
+    "scenarios": {
+      "f1_f7_bustboth_t27": {
+        "failed": [],
+        "passed": 11,
+        "total": 11
+      },
+      "f2_bustbartender_t26": {
+        "failed": [],
+        "passed": 18,
+        "total": 18
+      },
+      "f2_bustbartender_t26_fam_already_won": {
+        "failed": [],
+        "passed": 18,
+        "total": 18
+      },
+      "f5_gameover": {
+        "failed": [
+          "wb_gameover_absent_before_completion",
+          "growth_absent_before_completion"
+        ],
+        "passed": 6,
+        "total": 8
+      },
+      "f7_ending_01": {
+        "failed": [
+          "ending_script_once",
+          "ending_script_sync",
+          "ending_wb_gameover_shown_once",
+          "ending_no_gameover_state_transition"
+        ],
+        "passed": 2,
+        "total": 6
+      }
+    },
+    "summary": {
+      "checks": 61,
+      "failed": 6,
+      "passed": 55
+    }
+  },
+  "r15_full_round": {
+    "committed_trace": {
+      "bytes": 34796,
+      "sha256": "ea4fec1d18f26f572f72039036db6e81713a1c13e637b1a360875f9748fd2f9d"
+    },
+    "default": {
+      "entries": 576,
+      "file": {
+        "bytes": 34796,
+        "sha256": "ea4fec1d18f26f572f72039036db6e81713a1c13e637b1a360875f9748fd2f9d"
+      },
+      "hash": "4f1f61627e6647aa",
+      "states": "MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver",
+      "ticks": 32
+    },
+    "seed12345": {
+      "entries": 576,
+      "file": {
+        "bytes": 35376,
+        "sha256": "1b5ed88bcbe6e7459875b8355a55201a1c381883e46825a38b9f61622c0d4e6e"
+      },
+      "hash": "33757f4f2ab19a07",
+      "states": "MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver",
+      "ticks": 32
+    }
+  },
+  "role": "helper ROUND 3: F1/F2 union integration and refreshed pins/traces/evidence",
+  "schema": "dgps4.fix12_agent2_r3_verification/1",
+  "task": "fix12",
+  "union_recipe": {
+    "applied": [
+      "a50 e3669f6b: F1/F2 bool MarkFamWon() 0->1 polarity (fresh win -> CS_EVENT_010_00, repeat -> CS_Battle_Win)",
+      "a30 29e276e0 gates: bIsRecoverCoinFlip default false (no WB_CoinFlip on default path), HideOverkillBonus flag, drop CurveFloat_WinItemDrop sequence",
+      "a4 d842066f sink: HideCoinUI -> PresentationService::out_coin_ui(\"WB_MainGame\") instead of hide_widget(WB_MainGame)"
+    ],
+    "base": "merge commit b608987f = r2 cebc9b0f + origin/agent-50/help-fix12 e3669f6b (-X theirs)",
+    "rejected_in_slices": [
+      "a30/a4/a55/a48 MarkFamWon()==true polarity is inverted per a43/a25 original-exe evidence; union keeps a50 bool polarity",
+      "a20 r2 call_widget_function/widget_function is not the original virtual; union uses a4/a30 out_coin_ui sink expected by a23 probe v2"
+    ]
+  }
+}

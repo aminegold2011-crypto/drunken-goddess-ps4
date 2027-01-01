@@ -9,8 +9,8 @@ against the recovered p86 evidence:
   hand_limit 2, level 1, max_level 20) and real localized English labels.
 * bar round session golden: ``run_full_round_scenario(20261229)`` must match
   the current merged p95+fix12 F1/F2 pins with corrected MarkFamWon polarity
-  (577 entries, 32 ticks, trace hash 52befc0c2a90a8c3; seed 12345 => 577
-  entries / 8f675a2b03515ec6). fix12 P03-C wires Cheer's recovered
+  (576 entries, 32 ticks, trace hash 4f1f61627e6647aa; seed 12345 => 576
+  entries / 33757f4f2ab19a07). fix12 P03-C wires Cheer's recovered
   IsFamOverkill/GetExcessAlcohol evaluation
   into ctx and records one ``overkill`` trace row per Cheer (+6 entries vs the
   pre-fix p95 golden 560 / be9a6e1aeb039f74; the older merged p20 golden was
@@ -58,17 +58,19 @@ AUDIT_VERSION = "p20-agent47-scoring-flow-v1"
 # with corrected MarkFamWon polarity (0x144e0d530: first win returns TRUE ->
 # CS_EVENT_010_00; repeat win returns FALSE -> CS_Battle_Win).
 # Sources:
-#  * analysis/gameplay/r15_full_round_trace.txt (577 entries, 34,858 bytes LF,
-#    sha256 ceb59d58d71acb8029039272a8944883a7418204572f1dbb7caf683ba3d920dc)
+#  * analysis/gameplay/r15_full_round_trace.txt (576 entries, 34,796 bytes LF,
+#    sha256 ea4fec1d18f26f572f72039036db6e81713a1c13e637b1a360875f9748fd2f9d;
+#    fix12 F1/F2 union: a50 base was 577 entries; default-path
+#    bIsRecoverCoinFlip=false gate removes the WB_CoinFlip coin_flip_ui row)
 #  * tests/gameplay/test_scoring.cpp (lv1 level_stat_rows == 4 descriptors)
 #  * tests/scoring_ui/test_scoring_ui.cpp (bind_game_over status_rows == 4)
-#  * tests/gameplay/test_main_game_session_scenario.cpp (577 entries, 32 ticks,
-#    trace_hash 52befc0c2a90a8c3; seed 12345 -> 577 / 8f675a2b03515ec6)
-P86_SESSION_TRACE_HASH = "52befc0c2a90a8c3"
-P86_SESSION_ENTRIES = 577
+#  * tests/gameplay/test_main_game_session_scenario.cpp (576 entries, 32 ticks,
+#    trace_hash 4f1f61627e6647aa; seed 12345 -> 576 / 33757f4f2ab19a07)
+P86_SESSION_TRACE_HASH = "4f1f61627e6647aa"
+P86_SESSION_ENTRIES = 576
 P86_SESSION_TICKS = 32
-P86_SEED12345_HASH = "8f675a2b03515ec6"
-P86_SEED12345_ENTRIES = 577
+P86_SEED12345_HASH = "33757f4f2ab19a07"
+P86_SEED12345_ENTRIES = 576
 
 DIFFICULTY_SELECTED = {
     "difficulty": "normal",
@@ -489,7 +491,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--session-trace-hash", default=P86_SESSION_TRACE_HASH,
         help="expected r15 session trace hash (default: current merged "
-             "p95+fix12 F1/F2 golden 52befc0c2a90a8c3; pass an older golden "
+             "p95+fix12 F1/F2 golden 4f1f61627e6647aa; pass an older golden "
              "such as f142f4eacaa64e57 only when auditing that older trace)")
     args = parser.parse_args(argv)
     try:

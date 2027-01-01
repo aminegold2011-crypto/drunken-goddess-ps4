@@ -780,20 +780,11 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
           static_cast<int>(script_runner->executions().size());
       int faults = 0;
       long long commands = 0;
-      int show_overkill_commands = 0;
       for (const dg::gameplay::session::ScriptExecution& execution :
            script_runner->executions()) {
         commands += static_cast<long long>(execution.executed_commands);
         if (!execution.found || !execution.finished || execution.faulted) {
           ++faults;
-        }
-        for (const dg::story::OutputEvent& event : execution.events) {
-          // Mapped handlers emit their own kind (show_overkill_bonus), so
-          // match the decoded class like ScriptExecution::class_count does.
-          if (event.export_index >= 0 &&
-              event.command_class == "BCS_ChobiCommand_ShowOverkillBonus") {
-            ++show_overkill_commands;
-          }
         }
       }
       status.gameplay_script_commands = commands;
