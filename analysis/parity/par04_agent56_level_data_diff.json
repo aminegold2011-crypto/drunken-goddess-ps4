@@ -1,0 +1,141 @@
+{
+ "counts": {
+  "combos": 30,
+  "dossier_default_fields": 9,
+  "items": 51,
+  "levels": 5,
+  "levels_json_counts": {
+   "battleBgmEntries": 15,
+   "famSkillCombos": 30,
+   "famSkillItems": 51,
+   "levels": 5,
+   "levelsWithLevelLook": 3,
+   "levelsWithReturnConditions": 1,
+   "levelsWithSearchFamTexture": 1,
+   "rounds": 111
+  },
+  "levels_json_source": {
+   "censusSha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+   "extractedIndexSha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+  },
+  "override_rounds": 89,
+  "random_pair_combos": 3,
+  "rounds": 111,
+  "weight_scaling_occurrences": {
+   "EBCS_FamSkillWeightScaling::FamAlcoholHalfDouble": 9,
+   "EBCS_FamSkillWeightScaling::None": 72
+  }
+ },
+ "dossier_defaults": [
+  "DA_GameLevel_01.LevelIndex<-dossier",
+  "DA_GameLevel_01.RerollCostBase<-dossier",
+  "DA_GameLevel_01.FamSkillComboBaseChance<-dossier",
+  "DA_GameLevel_01.RandomFamSkillPairCostPercent<-dossier",
+  "DA_GameLevel_02.RandomFamSkillPairCostPercent<-dossier",
+  "DA_GameLevel_03.RandomFamSkillPairCostPercent<-dossier",
+  "DA_GameLevel_04.RandomFamSkillPairCostPercent<-dossier",
+  "DA_GameLevel_05.FamSkillComboBaseChance<-dossier",
+  "DA_GameLevel_05.RandomFamSkillPairCostPercent<-dossier"
+ ],
+ "files": {
+  "dossier": {
+   "bytes": 137106,
+   "path": "analysis/gameplay/fam_runtime_recovered.json",
+   "sha256": "cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8"
+  },
+  "include": {
+   "bytes": 6981,
+   "path": "src/gameplay/p16_agent12_fam_levels_data.inc",
+   "sha256": "86d398668d8e16f315eacfe1ced448d411098ba17f5668e3d37e4cd325cf3816"
+  },
+  "levels_json": {
+   "bytes": 31352,
+   "path": "data/gameplay/levels.json",
+   "sha256": "51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e"
+  },
+  "raw_game_levels": {
+   "bytes": 31339,
+   "path": "analysis/gameplay/extracted/data/game_levels.json",
+   "sha256": "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705"
+  },
+  "runtime_include": {
+   "bytes": 23692,
+   "path": "src/gameplay/fam_skill_runtime_data.inc",
+   "sha256": "5adf18c1fe84c0558a1f17005d7f5ff4cb8d4a11235dfeca871c1e4fc0879e65"
+  }
+ },
+ "index_check": {
+  "levels_bytes": 31352,
+  "levels_dataset_found": true,
+  "levels_sha256": "51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e"
+ },
+ "mismatches": {
+  "raw_vs_include": [],
+  "raw_vs_levels_json": [],
+  "runtime_include_vs_raw_dossier": []
+ },
+ "ok": true,
+ "per_level": [
+  {
+   "chance": 0.0,
+   "combos": 0,
+   "items": 5,
+   "level_index": 1,
+   "name": "DA_GameLevel_01",
+   "order": 1,
+   "pair_pct": 100,
+   "random_pairs": 0,
+   "reroll_cost_base": 10,
+   "rounds": 3
+  },
+  {
+   "chance": 0.4,
+   "combos": 6,
+   "items": 7,
+   "level_index": 2,
+   "name": "DA_GameLevel_02",
+   "order": 2,
+   "pair_pct": 100,
+   "random_pairs": 1,
+   "reroll_cost_base": 20,
+   "rounds": 3
+  },
+  {
+   "chance": 0.7,
+   "combos": 9,
+   "items": 11,
+   "level_index": 3,
+   "name": "DA_GameLevel_03",
+   "order": 3,
+   "pair_pct": 100,
+   "random_pairs": 1,
+   "reroll_cost_base": 30,
+   "rounds": 3
+  },
+  {
+   "chance": 1.0,
+   "combos": 15,
+   "items": 14,
+   "level_index": 4,
+   "name": "DA_GameLevel_04",
+   "order": 4,
+   "pair_pct": 100,
+   "random_pairs": 1,
+   "reroll_cost_base": 40,
+   "rounds": 3
+  },
+  {
+   "chance": 0.0,
+   "combos": 0,
+   "items": 14,
+   "level_index": 5,
+   "name": "DA_GameLevel_05",
+   "order": 5,
+   "pair_pct": 100,
+   "random_pairs": 0,
+   "reroll_cost_base": 50,
+   "rounds": 99
+  }
+ ],
+ "schema": "dgps4.par04.agent56_level_data_diff.v1"
+}

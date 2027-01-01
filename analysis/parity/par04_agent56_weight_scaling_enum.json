@@ -1,0 +1,58 @@
+{
+ "array_va": "0x1478ea2c8",
+ "count": 3,
+ "entries": [
+  {
+   "full_name": "EBCS_FamSkillWeightScaling::None",
+   "index": 0,
+   "name": "None",
+   "name_ptr_va": "0x1478ea368",
+   "record_hex": "68a38e47010000000000000000000000",
+   "record_va": "0x1478ea2c8",
+   "value": 0
+  },
+  {
+   "full_name": "EBCS_FamSkillWeightScaling::FamAlcoholRatio",
+   "index": 1,
+   "name": "FamAlcoholRatio",
+   "name_ptr_va": "0x1478ea390",
+   "record_hex": "90a38e47010000000100000000000000",
+   "record_va": "0x1478ea2d8",
+   "value": 1
+  },
+  {
+   "full_name": "EBCS_FamSkillWeightScaling::FamAlcoholHalfDouble",
+   "index": 2,
+   "name": "FamAlcoholHalfDouble",
+   "name_ptr_va": "0x1478ea3c0",
+   "record_hex": "c0a38e47010000000200000000000000",
+   "record_va": "0x1478ea2e8",
+   "value": 2
+  }
+ ],
+ "enum_type_name": "EBCS_FamSkillWeightScaling",
+ "enum_type_name_va": "0x1478ea460",
+ "exe": {
+  "bytes": 151393064,
+  "image_base": "0x140000000",
+  "path": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+ },
+ "expected": [
+  {
+   "full_name": "EBCS_FamSkillWeightScaling::None",
+   "value": 0
+  },
+  {
+   "full_name": "EBCS_FamSkillWeightScaling::FamAlcoholRatio",
+   "value": 1
+  },
+  {
+   "full_name": "EBCS_FamSkillWeightScaling::FamAlcoholHalfDouble",
+   "value": 2
+  }
+ ],
+ "ok": true,
+ "record_size": 16,
+ "schema": "dgps4.par04.agent56_weight_scaling_enum.v1"
+}
