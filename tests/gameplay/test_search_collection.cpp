@@ -1,0 +1,449 @@
+// Host unit tests for the clean-room search-mode and collection module (g03).
+//
+// Expectations are grounded in docs/gameplay/search_mode.md (b10),
+// analysis/gameplay/extracted/data/*.json (b02/e08) and the generated default
+// catalog. Synthetic states exercise the RuleHooks boundaries for mechanics
+// that remain unresolved (U01-U21).
+#include <cstddef>
+#include <cstdint>
+#include <string>
+#include <string_view>
+#include <utility>
+#include <vector>
+
+#include "gameplay/search_collection.h"
+#include "gameplay_test_runner.h"
+#include "search_collection_test_helpers.h"
+#include "test_harness.h"
+
+using namespace dg::gameplay::search;
+using namespace dg::test::search_helpers;
+
+DG_TEST(catalog_defaults_and_lookups) {
+    const Catalog& catalog = default_catalog();
+    DG_CHECK_EQ(catalog.drinks.size(), static_cast<std::size_t>(12));
+    DG_CHECK_EQ(catalog.levels.size(), static_cast<std::size_t>(5));
+    DG_CHECK_EQ(catalog.interact_points.size(), static_cast<std::size_t>(14));
+    DG_CHECK_EQ(catalog.spots.size(), static_cast<std::size_t>(29));
+    DG_CHECK_EQ(catalog.key_items.size(), static_cast<std::size_t>(3));
+    DG_CHECK_EQ(catalog.tips.size(), static_cast<std::size_t>(17));
+    DG_CHECK_EQ(catalog.souls.size(), static_cast<std::size_t>(54));
+    DG_CHECK_EQ(catalog.input_mappings.size(), static_cast<std::size_t>(15));
+    DG_CHECK_EQ(catalog.search_event_scripts.size(), static_cast<std::size_t>(27));
+    DG_CHECK_EQ(catalog.limitations.size(), static_cast<std::size_t>(8));
+    DG_CHECK_EQ(catalog.approach_messages.size(), static_cast<std::size_t>(1));
+    DG_CHECK_EQ(catalog.approach_messages[0],
+                "@text:DA_LocalizeTextData_UI:SYS_BAR_TOILET_DOOR");
+
+    int common = 0;
+    int special = 0;
+    int unique = 0;
+    int rabbits = 0;
+    for (const auto& soul : catalog.souls) {
+        if (soul.category == SoulCategory::Common) ++common;
+        if (soul.category == SoulCategory::Special) ++special;
+        if (soul.category == SoulCategory::Unique) ++unique;
+    }
+    for (const auto& spot : catalog.spots) {
+        if (spot.is_rabbit) ++rabbits;
+    }
+    DG_CHECK_EQ(common, 11);
+    DG_CHECK_EQ(special, 2);
+    DG_CHECK_EQ(unique, 41);
+    DG_CHECK_EQ(rabbits, 8);
+
+    DG_CHECK_EQ(catalog.main.initial_alcohol_max, 14);
+    DG_CHECK_EQ(catalog.main.initial_unlocked_drinks.size(), static_cast<std::size_t>(2));
+    DG_CHECK_EQ(catalog.main.initial_unlocked_drinks[0], 10);
+    DG_CHECK_EQ(catalog.main.initial_unlocked_drinks[1], 20);
+    DG_CHECK_EQ(catalog.main.max_search_available_count, 4);
+    DG_CHECK_EQ(catalog.main.search_available_count_denominator, 5);
+    DG_CHECK_EQ(catalog.main.self_destruct_trick, 3);
+    DG_CHECK_EQ(catalog.main.self_destruct_use_count, 3);
+    DG_CHECK_EQ(catalog.main.check_skill_item, 1);
+
+    DG_CHECK_NEAR(catalog.targeting.trace_radius, 5.0, 1e-9);
+    DG_CHECK_NEAR(catalog.targeting.trace_length, 100.0, 1e-9);
+    DG_CHECK_EQ(catalog.targeting.actor_class_filters.size(), static_cast<std::size_t>(2));
+    DG_CHECK_EQ(catalog.targeting.task_order.size(), static_cast<std::size_t>(5));
+    DG_CHECK_EQ(catalog.targeting.task_order[0], "TargetingSelectionTask_Trace");
+    DG_CHECK_EQ(catalog.targeting.task_order[4], "TargetingFilterTask_SortByDistance");
+    DG_CHECK_NEAR(catalog.player.max_walk_speed, 105.0, 1e-9);
+    DG_CHECK_NEAR(catalog.player.camera_relative_z, 65.0, 1e-9);
+    DG_CHECK(catalog.player.is_won_cdo);
+    DG_CHECK(!catalog.player.data_move_speed_known);
+    DG_CHECK(!catalog.player.data_camera_rotation_speed_rate_known);
+    DG_CHECK_EQ(catalog.player.ui_class, "WB_SearchMode");
+    DG_CHECK_EQ(catalog.player.data_asset, "Data_PlayerSearch");
+
+    const GameLevelDef* level1 = catalog.find_level(1);
+    DG_CHECK(level1 != nullptr);
+    if (level1 != nullptr) {
+        DG_CHECK_EQ(level1->asset_name, "DA_GameLevel_01");
+        DG_CHECK_EQ(level1->search_bgm, "bgm070");
+        DG_CHECK_EQ(level1->advance.required_key_items.size(), static_cast<std::size_t>(1));
+        DG_CHECK_EQ(level1->advance.required_key_items[0], "KEY_SILVER");
+    }
+    DG_CHECK(catalog.find_level(5) != nullptr);
+    DG_CHECK(catalog.find_level(6) == nullptr);
+    DG_CHECK(catalog.find_level(5)->search_bgm == "bgm140");
+
+    const DrinkDef* drink10 = catalog.find_drink(10);
+    DG_CHECK(drink10 != nullptr);
+    if (drink10 != nullptr) {
+        DG_CHECK_EQ(drink10->alcohol, 1);
+        DG_CHECK(!drink10->is_special);
+    }
+    const DrinkDef* drink120 = catalog.find_drink(120);
+    DG_CHECK(drink120 != nullptr);
+    if (drink120 != nullptr) {
+        DG_CHECK_EQ(drink120->alcohol, 1);
+        DG_CHECK(drink120->is_special);
+    }
+    DG_CHECK(catalog.find_drink(999) == nullptr);
+
+    const InteractSpotDef* stool = catalog.find_spot("Stool");
+    DG_CHECK(stool != nullptr);
+    if (stool != nullptr) {
+        DG_CHECK_EQ(stool->script, "CS_Serach_ConfirmFinishSearch");
+        DG_CHECK_EQ(stool->action_text, "@text:DA_LocalizeTextData_UI:SYS_BAR_FEMME");
+        DG_CHECK_EQ(stool->action_text_while_fam_in_room,
+                   "@text:DA_LocalizeTextData_UI:SYS_BAR_NOFEMME");
+    }
+    DG_CHECK(catalog.find_spot("FamRoomMemo") == nullptr);
+    const InteractPointDef* memo_point = catalog.find_interact_point("FamRoomMemo");
+    DG_CHECK(memo_point != nullptr);
+    if (memo_point != nullptr) {
+        DG_CHECK(!memo_point->enabled);
+        DG_CHECK_EQ(memo_point->script, "CS_Search_FamRoomMemo");
+    }
+    DG_CHECK(catalog.find_interact_point("EBCS_SearchModeInteractPointID::FamRoomMemo") ==
+             memo_point);
+    DG_CHECK(catalog.find_interact_point("NoSuchPoint") == nullptr);
+
+    const KeyItemDef* silver = catalog.find_key_item("KEY_SILVER");
+    DG_CHECK(silver != nullptr);
+    if (silver != nullptr) {
+        DG_CHECK_EQ(silver->display_spot, "KeyItemSpot00");
+        DG_CHECK_EQ(silver->name_key, "SYS_00KEY_01_00");
+        DG_CHECK(silver->has_icon);
+        DG_CHECK_EQ(catalog.find_key_item_by_asset(silver->asset_name), silver);
+    }
+    const KeyItemDef* goddess = catalog.find_key_item("KEY_GODDESS_FRAGMENT");
+    DG_CHECK(goddess != nullptr);
+    if (goddess != nullptr) {
+        DG_CHECK_EQ(goddess->display_spot, "SpecialPoint00");
+        DG_CHECK_EQ(goddess->unlock_drinks_on_first_grant.size(), static_cast<std::size_t>(1));
+        DG_CHECK_EQ(goddess->unlock_drinks_on_first_grant[0], 120);
+        DG_CHECK_EQ(goddess->grant_on_fam_defeated_by_skill, 9);
+        DG_CHECK(!goddess->has_icon);
+    }
+    DG_CHECK(catalog.find_key_item("KEY_UNKNOWN") == nullptr);
+    DG_CHECK(catalog.find_key_item_by_asset("DA_KeyItem_Nope") == nullptr);
+
+    const SoulDef* soul = catalog.find_soul("SOULS_UNIQUE_ICE01");
+    DG_CHECK(soul != nullptr);
+    if (soul != nullptr) {
+        DG_CHECK_EQ(soul->appear_on, "Lose");
+        DG_CHECK_EQ(soul->required_coin, 10);
+        DG_CHECK(soul->guaranteed);
+        DG_CHECK_EQ(soul->fixed_spots.size(), static_cast<std::size_t>(1));
+        DG_CHECK_EQ(soul->fixed_spots[0], "ToiletMirror");
+        DG_CHECK_EQ(catalog.find_soul_by_asset("DA_Soul_Unique_Ice01"), soul);
+    }
+    DG_CHECK(catalog.find_soul("SOULS_UNIQUE_NOPE") == nullptr);
+    DG_CHECK(catalog.find_tip("PaintingMemo01") != nullptr);
+    DG_CHECK(catalog.find_tip("PaintingMemo01")->text_key == "SYS_DIALOGUE_FEMMEART_01");
+    DG_CHECK(catalog.find_tip("Nope") == nullptr);
+
+    DG_CHECK_EQ(evidence_table().size(), static_cast<std::size_t>(33));
+    for (std::size_t i = 0; i < evidence_table().size(); ++i) {
+        const auto& evidence = evidence_table()[i];
+        DG_CHECK(!evidence.rule_id.empty());
+        DG_CHECK(!evidence.source.empty());
+        DG_CHECK(!evidence.locator.empty());
+        DG_CHECK(find_evidence(evidence.rule_id) != nullptr);
+        for (std::size_t j = i + 1; j < evidence_table().size(); ++j) {
+            DG_CHECK(evidence.rule_id != evidence_table()[j].rule_id);
+        }
+    }
+    DG_CHECK(find_evidence("g03.missing") == nullptr);
+}
+
+DG_TEST(unresolved_mechanics_table) {
+    const auto& unresolved = unresolved_mechanics();
+    DG_CHECK_EQ(unresolved.size(), static_cast<std::size_t>(21));
+    for (std::size_t i = 0; i < unresolved.size(); ++i) {
+        const auto& item = unresolved[i];
+        DG_CHECK_EQ(item.id, "U" + std::string(i + 1 < 10 ? "0" : "") + std::to_string(i + 1));
+        DG_CHECK(!item.title.empty());
+        DG_CHECK(!item.unknown.empty());
+        DG_CHECK(!item.handling.empty());
+        DG_CHECK(!item.follow_up.empty());
+        DG_CHECK(!item.rule_ids.empty());
+        DG_CHECK(find_unresolved(item.id) == &item);
+        for (const auto rule : item.rule_ids) {
+            DG_CHECK(find_evidence(rule) != nullptr);
+        }
+    }
+    DG_CHECK(find_unresolved("U00") == nullptr);
+    DG_CHECK(find_unresolved("U22") == nullptr);
+    DG_CHECK(find_unresolved("U10") != nullptr);
+    DG_CHECK_EQ(find_unresolved("U10")->title, "AdvanceChallengeRounds count and coin cost");
+    DG_CHECK_EQ(std::string_view(confidence_name(Confidence::Confirmed)), "Confirmed");
+    DG_CHECK_EQ(std::string_view(confidence_name(Confidence::Blocked)), "Blocked");
+    DG_CHECK_EQ(std::string_view(soul_category_name(SoulCategory::Special)), "Special");
+    DG_CHECK_EQ(std::string_view(interact_actor_class_name(InteractActorClass::Rabbit)), "Rabbit");
+    DG_CHECK_EQ(std::string_view(search_result_name(SearchResult::Lose)), "Lose");
+    DG_CHECK_EQ(std::string_view(event_type_name(EventType::Unknown)), "Unknown");
+    DG_CHECK_EQ(std::string_view(event_type_name(EventType::StartMainGameRequested)),
+                "StartMainGameRequested");
+    DG_CHECK_EQ(std::string_view(event_type_name(EventType::LevelAdvanceBlocked)),
+                "LevelAdvanceBlocked");
+}
+
+DG_TEST(initial_state_and_trace_helpers) {
+    const Catalog& catalog = default_catalog();
+    SearchState state = make_initial_state(catalog);
+    DG_CHECK(!state.search_active);
+    DG_CHECK(!state.suspended_search);
+    DG_CHECK(!state.search_resumed);
+    DG_CHECK(state.last_result == SearchResult::None);
+    DG_CHECK(state.is_won);
+    DG_CHECK(!state.lose_search);
+    DG_CHECK(!state.trip_death);
+    DG_CHECK(!state.demo_build);
+    DG_CHECK(!state.challenge_mode);
+    DG_CHECK_EQ(state.challenge_bgm_level, 1);
+    DG_CHECK_EQ(state.game_level, 1);
+    DG_CHECK_EQ(state.current_round_index, 0);
+    DG_CHECK_EQ(state.fam_table_level, catalog.find_level(1)->rounds[0].fam_table_level);
+    DG_CHECK_EQ(state.unlocked_drinks.size(), static_cast<std::size_t>(2));
+    DG_CHECK(state.owns_drink(10));
+    DG_CHECK(state.owns_drink(20));
+    DG_CHECK(!state.owns_drink(50));
+    DG_CHECK_EQ(state.coins, 0);
+    DG_CHECK_EQ(state.remain_life, 0);
+
+    state.acquired_tips.push_back("Memo000");
+    state.owned_souls.push_back("SOULS_UNIQUE_ICE01");
+    state.ever_acquired_souls.push_back("SOULS_UNIQUE_ICE02");
+    state.owned_key_items.push_back("KEY_SILVER");
+    state.ever_acquired_key_items.push_back("KEY_GOLD");
+    state.endings_achieved.push_back(7);
+    state.skill_ranks.emplace_back(4, 2);
+    state.unlocked_drinks.push_back(50);
+    DG_CHECK(state.has_tip("Memo000"));
+    DG_CHECK(!state.has_tip("Memo010"));
+    DG_CHECK(state.owns_soul("SOULS_UNIQUE_ICE01"));
+    DG_CHECK(!state.ever_had_soul("SOULS_UNIQUE_ICE01"));
+    DG_CHECK(state.ever_had_soul("SOULS_UNIQUE_ICE02"));
+    DG_CHECK(state.owns_key_item("KEY_SILVER"));
+    DG_CHECK(!state.owns_key_item("KEY_GOLD"));
+    DG_CHECK(state.ever_had_key_item("KEY_GOLD"));
+    DG_CHECK(state.has_ending(7));
+    DG_CHECK(!state.has_ending(8));
+    DG_CHECK_EQ(state.skill_rank(4), 2);
+    DG_CHECK_EQ(state.skill_rank(99), 0);
+    DG_CHECK_EQ(state.count_unlocked_special_drinks(catalog), 1);
+
+    const SearchEvent event = make_event(EventType::SearchModeStarted, "g03.session.continue", 1, 2, 3);
+    DG_CHECK(event.type == EventType::SearchModeStarted);
+    DG_CHECK(event.confidence == Confidence::Confirmed);
+    DG_CHECK_EQ(describe_event(event), "SearchModeStarted:g03.session.continue(1,2,3)");
+    const SearchEvent unknown_rule = make_event(EventType::TargetAcquired, "custom.rule", 4, 5, 6,
+                                                Confidence::Low);
+    DG_CHECK(unknown_rule.confidence == Confidence::Low);
+    const std::vector<SearchEvent> log = {event, unknown_rule};
+    DG_CHECK_EQ(describe_events(log),
+                "SearchModeStarted:g03.session.continue(1,2,3)\n"
+                "TargetAcquired:custom.rule(4,5,6)");
+    const std::uint64_t hash = hash_event_log(log);
+    DG_CHECK(hash == hash_event_log(log));
+    std::vector<SearchEvent> changed = log;
+    changed[1].c = 7;
+    DG_CHECK(hash != hash_event_log(changed));
+    DG_CHECK(hash != hash_event_log({event}));
+    DG_CHECK_EQ(hash_event_log({}), 14695981039346656037ull);
+
+    DeterministicRng rng_a(12345);
+    DeterministicRng rng_b(12345);
+    DG_CHECK_EQ(rng_a.next_u64(), rng_b.next_u64());
+    DG_CHECK_EQ(rng_a.uniform(0), 0u);
+    for (int i = 0; i < 100; ++i) {
+        DG_CHECK(rng_a.uniform(7) < 7u);
+    }
+
+    DG_CHECK_EQ(std::string(script_ref_name(ScriptRef::CS_EVENT_END07_01)), "CS_EVENT_END07_01");
+    DG_CHECK(script_ref_from_name("CS_Serach_ConfirmFinishSearch") ==
+             ScriptRef::CS_Serach_ConfirmFinishSearch);
+    DG_CHECK(script_ref_from_name("CS_EVENT_120_00") == ScriptRef::CS_EVENT_120_00);
+    DG_CHECK(script_ref_from_name("Nope") == ScriptRef::Unknown);
+    DG_CHECK_EQ(std::string(script_ref_name(ScriptRef::Unknown)), "");
+    DG_CHECK_EQ(std::string_view(ui_message_name(UiMessage::FamRoomStoolBlocked)),
+                "FamRoomStoolBlocked");
+    DG_CHECK_EQ(std::string(ui_message_token(UiMessage::ToiletDoorLocked)),
+                "@text:DA_LocalizeTextData_UI:SYS_BAR_TOILET_DOOR");
+    DG_CHECK_EQ(std::string(ui_message_token(UiMessage::RabbitMemoDiscovery)),
+                "@text:DA_LocalizeTextData_UI:SYS_BAR_DISCOVERYUSAGI");
+    DG_CHECK_EQ(std::string(ui_message_token(UiMessage::None)), "");
+}
+
+DG_TEST(controls_mapping_and_modifiers) {
+    const Catalog& catalog = default_catalog();
+    const InputMappingDef* w = nullptr;
+    const InputMappingDef* s = nullptr;
+    const InputMappingDef* a = nullptr;
+    const InputMappingDef* d = nullptr;
+    const InputMappingDef* stick_look = nullptr;
+    for (const auto& mapping : catalog.input_mappings) {
+        if (mapping.action == "IA_Move" && mapping.key == "W") w = &mapping;
+        if (mapping.action == "IA_Move" && mapping.key == "S") s = &mapping;
+        if (mapping.action == "IA_Move" && mapping.key == "A") a = &mapping;
+        if (mapping.action == "IA_Move" && mapping.key == "D") d = &mapping;
+        if (mapping.action == "IA_Look" && mapping.key == "Gamepad_Right2D") stick_look = &mapping;
+    }
+    DG_CHECK(w != nullptr && s != nullptr && a != nullptr && d != nullptr && stick_look != nullptr);
+    if (w != nullptr && s != nullptr && a != nullptr && d != nullptr && stick_look != nullptr) {
+        const Vec2 wv = apply_mapping_modifiers(*w, Vec2{1.0, 0.0});
+        DG_CHECK_NEAR(wv.x, 0.0, 1e-9);
+        DG_CHECK_NEAR(wv.y, 1.0, 1e-9);
+        const Vec2 sv = apply_mapping_modifiers(*s, Vec2{1.0, 0.0});
+        DG_CHECK_NEAR(sv.x, 0.0, 1e-9);
+        DG_CHECK_NEAR(sv.y, -1.0, 1e-9);
+        const Vec2 av = apply_mapping_modifiers(*a, Vec2{1.0, 0.0});
+        DG_CHECK_NEAR(av.x, -1.0, 1e-9);
+        DG_CHECK_NEAR(av.y, 0.0, 1e-9);
+        const Vec2 dv = apply_mapping_modifiers(*d, Vec2{1.0, 0.0});
+        DG_CHECK_NEAR(dv.x, 1.0, 1e-9);
+        DG_CHECK_NEAR(dv.y, 0.0, 1e-9);
+        const Vec2 lv = apply_mapping_modifiers(*stick_look, Vec2{0.25, -0.5});
+        DG_CHECK_NEAR(lv.x, -0.25, 1e-9);
+        DG_CHECK_NEAR(lv.y, 0.5, 1e-9);
+    }
+
+    InputSnapshot input;
+    ControlContext context;
+    ControlsFrame frame = evaluate_controls(catalog, input, context, false);
+    DG_CHECK(!frame.controls_active);
+    context.search_active = true;
+    context.ui_modal_open = true;
+    frame = evaluate_controls(catalog, input, context, false);
+    DG_CHECK(!frame.controls_active);
+    context.ui_modal_open = false;
+
+    input.move_w = true;
+    input.move_d = true;
+    input.left_stick_x = 0.5;
+    input.left_stick_y = -0.25;
+    input.mouse_x = 3.0;
+    input.mouse_y = -4.0;
+    input.right_stick_x = 0.25;
+    input.right_stick_y = 0.5;
+    input.interact_e = true;
+    frame = evaluate_controls(catalog, input, context, false);
+    DG_CHECK(frame.controls_active);
+    DG_CHECK_NEAR(frame.move_x, 1.5, 1e-9);
+    DG_CHECK_NEAR(frame.move_y, 1.0 - 0.25, 1e-9);
+    DG_CHECK_NEAR(frame.look_x, 2.75, 1e-9);
+    DG_CHECK_NEAR(frame.look_y, -4.5, 1e-9);
+    DG_CHECK(frame.interact_held);
+    DG_CHECK(frame.interact_pressed);
+
+    frame = evaluate_controls(catalog, input, context, true);
+    DG_CHECK(frame.interact_held);
+    DG_CHECK(!frame.interact_pressed);
+
+    InputSnapshot other;
+    other.move_s = true;
+    other.move_a = true;
+    frame = evaluate_controls(catalog, other, context, false);
+    DG_CHECK_NEAR(frame.move_x, -1.0, 1e-9);
+    DG_CHECK_NEAR(frame.move_y, -1.0, 1e-9);
+    DG_CHECK(!frame.interact_held);
+    DG_CHECK(!frame.interact_pressed);
+
+    other.interact_space = true;
+    DG_CHECK(evaluate_controls(catalog, other, context, false).interact_held);
+    other.interact_space = false;
+    other.interact_enter = true;
+    DG_CHECK(evaluate_controls(catalog, other, context, false).interact_held);
+    other.interact_enter = false;
+    other.interact_gamepad_south = true;
+    DG_CHECK(evaluate_controls(catalog, other, context, false).interact_held);
+}
+
+DG_TEST(targeting_filters_and_hooks) {
+    const Catalog& catalog = default_catalog();
+    RuleHooks hooks;
+    std::vector<TargetCandidate> candidates = {
+        TargetCandidate{"Stool", "BP_InteractObjectReward_C", 3.0, true, false, true, true},
+        TargetCandidate{"RabbitBox", "BP_InteractObject_Rabbit_C", 1.0, true, false, true, true},
+        TargetCandidate{"Gramophone", "OtherActor_C", 0.5, true, false, true, true},
+        TargetCandidate{"Armor", "BP_InteractObjectReward_C", 0.1, false, false, true, true},
+        TargetCandidate{"BookPile", "BP_InteractObjectReward_C", 0.2, true, false, true, false},
+        TargetCandidate{"BackRoomDoor", "BP_InteractObjectReward_C", 2.0, true, false, true, true},
+        TargetCandidate{"WallMirror", "BP_InteractObjectReward_C", 2.0, true, false, true, true},
+        TargetCandidate{"DoorToBar", "BP_InteractObjectReward_C", 0.3, true, true, true, true},
+        TargetCandidate{"KeyItemSpot00", "BP_InteractObjectReward_C", 0.4, true, false, false, true},
+        TargetCandidate{"Stool", "BP_InteractObjectReward_C", 0.05, false, false, true, true},
+    };
+    TargetSelection selection = select_target(catalog, candidates, hooks);
+    DG_CHECK(selection.found);
+    DG_CHECK_EQ(selection.considered, static_cast<int>(candidates.size()));
+    DG_CHECK_EQ(selection.spot, "RabbitBox");
+    DG_CHECK_EQ(selection.candidate_index, 1);
+    DG_CHECK_EQ(selection.filtered_out, 6);
+    DG_CHECK_EQ(selection.filtered_spots.size(), static_cast<std::size_t>(4));
+    DG_CHECK_EQ(selection.filtered_spots[0], "RabbitBox");
+    DG_CHECK_EQ(selection.filtered_spots[1], "BackRoomDoor");
+    DG_CHECK_EQ(selection.filtered_spots[2], "WallMirror");
+    DG_CHECK_EQ(selection.filtered_spots[3], "Stool");
+
+    // Front-only BookPile failed front_ok; a hook can promote it (distance 0.2 -> nearest).
+    // The hook is consulted for every passing only_from_front spot (BookPile and BackRoomDoor).
+    int hook_calls = 0;
+    int bookpile_calls = 0;
+    hooks.front_facing_ok = [&hook_calls, &bookpile_calls](const TargetCandidate& candidate,
+                                                           const InteractSpotDef& spot,
+                                                           bool reference) {
+        ++hook_calls;
+        if (candidate.spot != "BookPile") return reference;
+        ++bookpile_calls;
+        DG_CHECK_EQ(spot.spot_short, "BookPile");
+        DG_CHECK(!reference);
+        return true;
+    };
+    selection = select_target(catalog, candidates, hooks);
+    DG_CHECK_EQ(hook_calls, 2);
+    DG_CHECK_EQ(bookpile_calls, 1);
+    DG_CHECK_EQ(selection.spot, "BookPile");
+    DG_CHECK_EQ(selection.candidate_index, 4);
+    DG_CHECK_EQ(selection.filtered_out, 5);
+    DG_CHECK_EQ(selection.filtered_spots.size(), static_cast<std::size_t>(5));
+    DG_CHECK_EQ(selection.filtered_spots[0], "BookPile");
+    DG_CHECK_EQ(selection.filtered_spots[1], "RabbitBox");
+    DG_CHECK_EQ(selection.filtered_spots[4], "Stool");
+
+    // Hook denying a front_ok candidate filters it out; Stool is not front-only.
+    hooks.front_facing_ok = [](const TargetCandidate&, const InteractSpotDef&, bool reference) {
+        return !reference;
+    };
+    const std::vector<TargetCandidate> front = {
+        TargetCandidate{"BookPile", "BP_InteractObjectReward_C", 1.0, true, false, true, true},
+        TargetCandidate{"Stool", "BP_InteractObjectReward_C", 2.0, true, false, true, true},
+    };
+    selection = select_target(catalog, front, hooks);
+    DG_CHECK_EQ(selection.spot, "Stool");
+    DG_CHECK_EQ(selection.filtered_out, 1);
+
+    selection = select_target(catalog, {}, hooks);
+    DG_CHECK(!selection.found);
+    DG_CHECK_EQ(selection.candidate_index, -1);
+    DG_CHECK_EQ(selection.considered, 0);
+    DG_CHECK(selection.filtered_spots.empty());
+}
+
+int main() {
+    return run_gameplay_test_suite("dg_search_collection");
+}
