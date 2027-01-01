@@ -130,10 +130,10 @@ faststart, no ctts.
 
 Built on a detached worktree of `28aa3efd` with CMake/Ninja:
 
-- `dg_runtime_app_tests`: exit 0 (log `logs/owner_dg_runtime_app_tests.log`).
-- `dg_boot_sequence_tests`: exit 0 (`logs/owner_dg_boot_sequence_tests.log`).
+- `dg_runtime_app_tests`: exit 0 (log `logs/owner_dg_runtime_app_tests.txt`).
+- `dg_boot_sequence_tests`: exit 0 (`logs/owner_dg_boot_sequence_tests.txt`).
 - `dg_runtime_tests`: exit 1, `checks=6694`, `failures=73`,
-  `foundation_failures=73`, `TESTS FAILED` (`logs/owner_dg_runtime_tests.log`):
+  `foundation_failures=73`, `TESTS FAILED` (`logs/owner_dg_runtime_tests.txt`):
   - 23 direct stale assertions at `tests/runtime/runtime_tests.cpp`
     lines 77-78, 96-120, 138-146, 178-181, 218-225: old 165744 / `1df0c144...` /
     `0ad3fad8...` / 376,766,973 B / copy=18 remux=1 transcode=66 / e0 action
@@ -159,7 +159,7 @@ Built on a detached worktree of `28aa3efd` with CMake/Ninja:
   line 384 `prepared_action "transcode" != "remux_faststart"`,
   line 390 `output_width 1280 != 1920`, line 391 `output_height 720 != 1080`,
   line 406 action `transcode != remux_faststart`
-  (`logs/owner_dg_fam_integration_tests.log`).
+  (`logs/owner_dg_fam_integration_tests.txt`).
 
 Proof that the runtime manifest code itself is correct on canonical 370f53cf:
 I updated only test expectations/fixture patterns in the detached worktree
@@ -171,9 +171,9 @@ counts/hashes, single-line fix for `pack_digest_sha256` text) and reran:
 
 - `dg_runtime_tests`: exit 0, `checks=6696`, `failures=0`,
   `prepared_manifest_sha256=370f53cf...`, `pack_digest=a670e088...`,
-  `ALL TESTS PASSED` (`logs/a58_runtime_tests_canonical_pins.log`).
+  `ALL TESTS PASSED` (`logs/a58_runtime_tests_canonical_pins.txt`).
 - `dg_fam_integration_tests`: exit 0, `16 test(s) run, 0 failed`
-  (`logs/a58_fam_integration_canonical_pins.log`).
+  (`logs/a58_fam_integration_canonical_pins.txt`).
 
 So the blocker is purely test/fixture staleness, and the fix is small; it must
 still be pushed by the owner (or cherry-picked from a45/this evidence patch).
@@ -329,7 +329,7 @@ reproducible across hosts/runs. The new Python test only exercises a synthetic
     `logs/scope_audit.txt`, `manifest_bytes_eol.txt`,
     `gate_repro_summary.json` — stale-pin, scope, byte/attr and gate
     reproduction records.
-  - `logs/owner_dg_*.log`, `logs/a58_*.log` — raw test/verify/check logs.
+  - `logs/owner_dg_*.txt`, `logs/a58_*.txt` — raw test/verify/check logs.
 - Added this report `reports/helpers/fix09-agent-58.md`.
 - No changes to owner-reserved files, repo scripts, src, or docs; all work is
   on branch `agent-58/help-fix09` based on current `origin/main` (`c51e2131`).
@@ -443,10 +443,10 @@ Useful evidence shortcuts for reproduction:
 
 - `reports/evidence/fix09/agent58/gate_repro_summary.json` — all command
   outcomes in one file.
-- `reports/evidence/fix09/agent58/logs/owner_dg_runtime_tests.log` and
-  `owner_dg_fam_integration_tests.log` — owner-tree failures.
-- `reports/evidence/fix09/agent58/logs/a58_runtime_tests_canonical_pins.log` and
-  `a58_fam_integration_canonical_pins.log` — green after fixture updates.
+- `reports/evidence/fix09/agent58/logs/owner_dg_runtime_tests.txt` and
+  `owner_dg_fam_integration_tests.txt` — owner-tree failures.
+- `reports/evidence/fix09/agent58/logs/a58_runtime_tests_canonical_pins.txt` and
+  `a58_fam_integration_canonical_pins.txt` — green after fixture updates.
 - `reports/evidence/fix09/agent58/regen_diff_summary.json` — exact regen delta.
 - `reports/evidence/fix09/agent58/logs/stale_refs_grep.txt` — 46 stale lines in
   active code/docs/bundle reports.

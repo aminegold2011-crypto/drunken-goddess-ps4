@@ -1,0 +1,6 @@
+build_movie_pack: policy=uniform720 videos=85 prepare_wall=0.000s verify_wall=11.222s total_wall=11.645s
+verify: outputs=85 input=85 size=85 sha256=85 probe=85 faststart=85 ctts=85 frames=85 fps=85 duration=85 audio=85 meta=85 decode=85 errors=0
+bytes: input=484012981 (461.59 MiB) output=118386369 (112.90 MiB) ratio=0.2446
+pack_digest_sha256=a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa actions={'transcode': 85}
+manifest=C:\dgps4-a58\work\fix09_a58\wt_fix09\analysis\video\prepared_movies_manifest.json bytes=292017 sha256=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f
+fragment=C:\dgps4-a58\work\fix09_a58\wt_fix09\analysis\video\video_fragment.json bytes=58168 sha256=b6801f6b473da8977bf0d850b4508d3d8fe31f9eb403a5292c948f507c223f6e entries=85 wrote=False mode=verify-only

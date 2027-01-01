@@ -1,0 +1,96 @@
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:77: json.size() == 165744
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:78: sha256Hex(json) == "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:96: report.copyCount == 18
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:97: report.remuxFaststartCount == 1
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:98: report.transcodeCount == 66
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:100: report.manifestBytes == 165744
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:101: report.manifestSha256 == "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:107: report.resolutionCounts["1280x720"] == 66
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:108: report.resolutionCounts["1320x600"] == 1
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:109: report.resolutionCounts["1920x1080"] == 18
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:110: report.actionCounts["copy"] == 18
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:111: report.actionCounts["remux_faststart"] == 1
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:112: report.actionCounts["transcode"] == 66
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:114: report.totalOutputBytes == 376766973
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:119: report.computedPackDigest == "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d"
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:138: e0.action == "copy"
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:143: e0.output.hasCtts
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:145: e0.verify.noCtts == -1
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:146: !e0.hasFfmpegArgs
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:178: e51.verify.noCtts == -1
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:181: e51.action == "remux_faststart"
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:218: computed == "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d"
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:225: containsText(reportText, "actions: copy=18 remux_faststart=1 " "transcode=66\n")
+FATAL: mutation fixture 'bad-schema' could not find pattern: "schema":"dgps4.prepared-movies.v1"
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:278: !ok (bad-schema)
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:279: !report.ok (bad-schema)
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:280: report.totalErrors > 0 (bad-schema)
+  mutation 'bad-schema': expected error containing 'schema'; first errors:
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:295: found (bad-schema -> schema)
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:296: !error.empty() (bad-schema)
+FATAL: mutation fixture 'payload-committed' could not find pattern: "payload_committed":false
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:278: !ok (payload-committed)
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:279: !report.ok (payload-committed)
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:280: report.totalErrors > 0 (payload-committed)
+  mutation 'payload-committed': expected error containing 'payload_committed'; first errors:
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:295: found (payload-committed -> payload_committed)
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:296: !error.empty() (payload-committed)
+FATAL: mutation fixture 'pack-digest-mismatch' could not find pattern: "pack_digest_sha256":"0ad3fad8
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:278: !ok (pack-digest-mismatch)
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:279: !report.ok (pack-digest-mismatch)
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:280: report.totalErrors > 0 (pack-digest-mismatch)
+  mutation 'pack-digest-mismatch': expected error containing 'pack_digest_sha256 mismatch'; first errors:
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:295: found (pack-digest-mismatch -> pack_digest_sha256 mismatch)
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:296: !error.empty() (pack-digest-mismatch)
+FATAL: mutation fixture 'output-relpath-traversal' could not find pattern: "output_relpath":"movies/movie_00.mp4"
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:278: !ok (output-relpath-traversal)
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:279: !report.ok (output-relpath-traversal)
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:280: report.totalErrors > 0 (output-relpath-traversal)
+  mutation 'output-relpath-traversal': expected error containing 'output_relpath'; first errors:
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:295: found (output-relpath-traversal -> output_relpath)
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:296: !error.empty() (output-relpath-traversal)
+  mutation 'copy-sha-mismatch': expected error containing 'copy action'; first errors:
+    summary.pack_digest_sha256 mismatch: declared 'a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa', computed '18b448656215128a3140a61fb10b26637e2d7a99c59bd08e0162a91e149658c6'
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:295: found (copy-sha-mismatch -> copy action)
+FATAL: mutation fixture 'fps-zero-denominator' could not find pattern: "fps":"24/1"
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:278: !ok (fps-zero-denominator)
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:279: !report.ok (fps-zero-denominator)
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:280: report.totalErrors > 0 (fps-zero-denominator)
+  mutation 'fps-zero-denominator': expected error containing 'fps'; first errors:
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:295: found (fps-zero-denominator -> fps)
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:296: !error.empty() (fps-zero-denominator)
+FATAL: mutation fixture 'unknown-action' could not find pattern: "action":"transcode"
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:278: !ok (unknown-action)
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:279: !report.ok (unknown-action)
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:280: report.totalErrors > 0 (unknown-action)
+  mutation 'unknown-action': expected error containing 'unsupported action'; first errors:
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:295: found (unknown-action -> unsupported action)
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:296: !error.empty() (unknown-action)
+FATAL: mutation fixture 'missing-no-ctts' could not find pattern: "no_ctts":null,
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:278: !ok (missing-no-ctts)
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:279: !report.ok (missing-no-ctts)
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:280: report.totalErrors > 0 (missing-no-ctts)
+  mutation 'missing-no-ctts': expected error containing 'no_ctts'; first errors:
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:295: found (missing-no-ctts -> no_ctts)
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:296: !error.empty() (missing-no-ctts)
+FATAL: mutation fixture 'faststart-box-order' could not find pattern: "top_level_boxes":["ftyp","moov","uuid","free","mdat"]
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:278: !ok (faststart-box-order)
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:279: !report.ok (faststart-box-order)
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:280: report.totalErrors > 0 (faststart-box-order)
+  mutation 'faststart-box-order': expected error containing 'moov' must appear before 'mdat''; first errors:
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:295: found (faststart-box-order -> moov' must appear before 'mdat')
+FAIL C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/runtime/runtime_tests.cpp:296: !error.empty() (faststart-box-order)
+FATAL: mutation fixture 'digest-disabled' could not find pattern: "pack_digest_sha256":"0ad3fad8
+r21_runtime_tests
+checks=6694
+failures=73
+foundation_failures=73
+lifecycle_failures=0
+fade_loop_error_failures=0
+renderer_failures=0
+audio_failures=0
+av_runtime_failures=0
+r25_av_runtime_session_hash=f80d126820705e85
+prepared_manifest_sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab
+pack_digest=0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d
+TESTS FAILED

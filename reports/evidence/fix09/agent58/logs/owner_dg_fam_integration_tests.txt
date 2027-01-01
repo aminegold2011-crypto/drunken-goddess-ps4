@@ -1,0 +1,37 @@
+[ RUN      ] fam_integration.catalog_loads_and_joins_compiled_manifests
+[  FAILED  ] fam_integration.catalog_loads_and_joins_compiled_manifests
+C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/test_fam_integration.cpp:384: CHECK_EQ(rule_join->prepared_action, std::string("remux_faststart")) failed: "transcode" != "remux_faststart"
+C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/test_fam_integration.cpp:390: CHECK_EQ(rule_join->output_width, 1920u) failed: 1280 != 1920
+C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/test_fam_integration.cpp:391: CHECK_EQ(rule_join->output_height, 1080u) failed: 720 != 1080
+C:/dgps4-a58/work/fix09_a58/wt_fix09/tests/test_fam_integration.cpp:406: CHECK_EQ(rule_movie->action, std::string("remux_faststart")) failed: "transcode" != "remux_faststart"
+[ RUN      ] fam_integration.catalog_rejects_invalid_inputs
+[       OK ] fam_integration.catalog_rejects_invalid_inputs
+[ RUN      ] fam_integration.render_bridge_flipbook_mapping_and_cache
+[       OK ] fam_integration.render_bridge_flipbook_mapping_and_cache
+[ RUN      ] fam_integration.render_bridge_video_layers
+[       OK ] fam_integration.render_bridge_video_layers
+[ RUN      ] fam_integration.file_atlas_page_provider_validates_paths_and_bytes
+[       OK ] fam_integration.file_atlas_page_provider_validates_paths_and_bytes
+[ RUN      ] fam_integration.host_initialize_validate_and_lifecycle
+[       OK ] fam_integration.host_initialize_validate_and_lifecycle
+[ RUN      ] fam_integration.host_uninitialized_guards
+[       OK ] fam_integration.host_uninitialized_guards
+[ RUN      ] fam_integration.host_chooser_flipbook_branch
+[       OK ] fam_integration.host_chooser_flipbook_branch
+[ RUN      ] fam_integration.host_chooser_fallback_and_media_layer
+[       OK ] fam_integration.host_chooser_fallback_and_media_layer
+[ RUN      ] fam_integration.host_play_flipbook_completion_and_errors
+[       OK ] fam_integration.host_play_flipbook_completion_and_errors
+[ RUN      ] fam_integration.host_trick_cutin_non_movie_fixed_step
+[       OK ] fam_integration.host_trick_cutin_non_movie_fixed_step
+[ RUN      ] fam_integration.host_trick_cutin_completion_and_trailing_threshold
+[       OK ] fam_integration.host_trick_cutin_completion_and_trailing_threshold
+[ RUN      ] fam_integration.host_trick_movie_branch_and_resolution_methods
+[       OK ] fam_integration.host_trick_movie_branch_and_resolution_methods
+[ RUN      ] fam_integration.host_prepared_movie_character_media_loops
+[       OK ] fam_integration.host_prepared_movie_character_media_loops
+[ RUN      ] fam_integration.host_shutdown_mid_movie_and_reinitialize
+[       OK ] fam_integration.host_shutdown_mid_movie_and_reinitialize
+[ RUN      ] fam_integration.host_ui_listener_trace_format_and_determinism
+[       OK ] fam_integration.host_ui_listener_trace_format_and_determinism
+[==========] 16 test(s) run, 1 failed

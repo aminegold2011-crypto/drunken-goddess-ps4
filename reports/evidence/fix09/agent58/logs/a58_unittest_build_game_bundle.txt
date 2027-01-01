@@ -1,0 +1,13 @@
+test_allow_missing_records_gaps_and_clean_behavior (tests.assets.test_build_game_bundle.BuildGameBundleTests.test_allow_missing_records_gaps_and_clean_behavior) ... ok
+test_cache_root_mapping_payload_root_override_and_overlay (tests.assets.test_build_game_bundle.BuildGameBundleTests.test_cache_root_mapping_payload_root_override_and_overlay) ... ok
+test_complete_bundle_build_verify_determinism_and_index (tests.assets.test_build_game_bundle.BuildGameBundleTests.test_complete_bundle_build_verify_determinism_and_index) ... ok
+test_fragment_override_unknown_id_rejected (tests.assets.test_build_game_bundle.BuildGameBundleTests.test_fragment_override_unknown_id_rejected) ... ok
+test_missing_payloads_strict_and_allow (tests.assets.test_build_game_bundle.BuildGameBundleTests.test_missing_payloads_strict_and_allow) ... ok
+test_over_budget_fails_and_allow_over_budget_reports_overage (tests.assets.test_build_game_bundle.BuildGameBundleTests.test_over_budget_fails_and_allow_over_budget_reports_overage) ... ok
+test_strict_missing_fragment_fails_with_listing (tests.assets.test_build_game_bundle.BuildGameBundleTests.test_strict_missing_fragment_fails_with_listing) ... ok
+test_uniform720_video_variant_selection (tests.assets.test_build_game_bundle.BuildGameBundleTests.test_uniform720_video_variant_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 15.422s
+
+OK
