@@ -1,0 +1,1815 @@
+{
+  "artifact_identity": {
+    "checks": [
+      {
+        "actual": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+        "detail": "final_delivery, package-report.package and release-manifest package identity agree",
+        "expected": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+        "id": "package.name_bytes_sha256",
+        "status": "PASS"
+      },
+      {
+        "detail": "build-info.txt pkg fields equal package-report package block",
+        "id": "build_info.pkg_matches_report",
+        "status": "PASS"
+      },
+      {
+        "actual": "3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526",
+        "detail": "final_delivery openorbis sha equals build-info openorbis sha",
+        "expected": "3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526",
+        "id": "openorbis_sha",
+        "status": "PASS"
+      },
+      {
+        "actual": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+        "detail": "final_delivery + build-info ELF hash/size equal package-report app.elf",
+        "expected": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+        "id": "embedded_elf",
+        "status": "PASS"
+      },
+      {
+        "actual": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+        "detail": "final_delivery + build-info + staged eboot.bin match package-report app.eboot (final_delivery carries no eboot bytes field)",
+        "expected": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+        "id": "embedded_eboot",
+        "status": "PASS"
+      },
+      {
+        "actual": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+        "build_info_oelf_bytes": "8797320",
+        "detail": "final_delivery oelf sha equals build-info oelf sha (package-report app.oelf is null; oelf bytes recorded only in build-info)",
+        "expected": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+        "id": "embedded_oelf",
+        "status": "PASS"
+      },
+      {
+        "actual": "f8b6ad254decbdbdddb9cf96baa23f2a96b72efa62ca31181c2f80a991a5925a",
+        "detail": "staged icon0.png and param.sfo match package-report sfo pins",
+        "expected": "f8b6ad254decbdbdddb9cf96baa23f2a96b72efa62ca31181c2f80a991a5925a",
+        "id": "staging.icon_and_sfo",
+        "status": "PASS"
+      },
+      {
+        "actual": [
+          "sce_module/libSceFios2.prx",
+          "sce_module/libc.prx",
+          "sce_sys/about/right.sprx"
+        ],
+        "detail": "three OpenOrbis toolchain sample modules staged (libc, libSceFios2, about/right.sprx)",
+        "id": "staging.toolchain_samples",
+        "status": "PASS"
+      },
+      {
+        "actual": [],
+        "detail": "release-manifest.json files (package-report.json, build-info.txt, reproduce.sh) match committed blobs",
+        "id": "release_manifest.files",
+        "status": "PASS"
+      },
+      {
+        "detail": "release-manifest schema is dg.ps4-release-single/1 and names the package",
+        "id": "release_manifest.schema",
+        "status": "PASS"
+      },
+      {
+        "actual": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+        "detail": "final_delivery bundle manifest sha == package-report manifest == bundle reference manifest pin",
+        "expected": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+        "id": "bundle_manifest_hash_chain",
+        "status": "PASS"
+      },
+      {
+        "actual": "11333767ea300b7153ba3d2e4272a03c6361a99ac2940fad1591114e7036c85c",
+        "detail": "final_delivery bundle reference file sha/label equal committed reference.json",
+        "expected": "11333767ea300b7153ba3d2e4272a03c6361a99ac2940fad1591114e7036c85c",
+        "id": "bundle_reference_file_sha",
+        "status": "PASS"
+      },
+      {
+        "copies": {
+          "analysis/video/prepared_movies_manifest.json": [
+            292017,
+            "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          ],
+          "assets/prepared_movies_manifest.json": [
+            292017,
+            "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          ],
+          "movies/prepared_movies_manifest.json": [
+            292017,
+            "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          ]
+        },
+        "detail": "prepared_movies_manifest sha equals final_delivery + build-info + all 3 staged copies",
+        "expected": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "id": "prepared_movies_manifest",
+        "status": "PASS"
+      },
+      {
+        "actual": 321,
+        "detail": "extra asset count identical across delivery/package/staging list",
+        "expected": 321,
+        "id": "extra_asset_counts",
+        "status": "PASS"
+      },
+      {
+        "actual": {
+          "assets": 96,
+          "extras": 321,
+          "files": 423
+        },
+        "detail": "staging counts: bundle assets + extras + app/icon/toolchain/sfo files equal file_count",
+        "expected": {
+          "assets": 96,
+          "aux": 6,
+          "extras": 321,
+          "files": 423
+        },
+        "id": "staging_counts",
+        "status": "PASS"
+      },
+      {
+        "actual": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+        "detail": "final_delivery package_report_sha256 equals committed package-report blob sha",
+        "expected": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+        "id": "package_report_file_sha",
+        "status": "PASS"
+      },
+      {
+        "detail": "package-report recorded validation claims are clean (pkg_validate 0 fail, pkg_extract all matched, listentries 14, manifest verifier exit 0, reference verified)",
+        "details": {
+          "bundle_manifest_verifier_exit": 0,
+          "gp4_sha256": "5a7e923507cb4799c9a8440f97db4d27e5d89d3f055f06bd983522cb0e54e8b8",
+          "pkg_extract_checked_files": 421,
+          "pkg_extract_matched_files": 421,
+          "pkg_extract_mismatches": 0,
+          "pkg_listentries_entries": 14,
+          "pkg_validate_exit_code": 0,
+          "pkg_validate_fail_checks": 0,
+          "pkg_validate_ok_checks": 28,
+          "reference_verified": true
+        },
+        "id": "recorded_validation_claims_clean",
+        "status": "PASS"
+      }
+    ],
+    "recorded_claims": {
+      "bundle_manifest_verifier_exit": 0,
+      "gp4_sha256": "5a7e923507cb4799c9a8440f97db4d27e5d89d3f055f06bd983522cb0e54e8b8",
+      "pkg_extract_checked_files": 421,
+      "pkg_extract_matched_files": 421,
+      "pkg_extract_mismatches": 0,
+      "pkg_listentries_entries": 14,
+      "pkg_validate_exit_code": 0,
+      "pkg_validate_fail_checks": 0,
+      "pkg_validate_ok_checks": 28,
+      "reference_verified": true
+    },
+    "summary": {
+      "fail": 0,
+      "pass": 17
+    }
+  },
+  "bundle_metadata": {
+    "blob_sha256": {
+      "SHA256SUMS": {
+        "bundle_rev": "294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8",
+        "package_rev": "294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8",
+        "source_commit": "294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8"
+      },
+      "bundle_lock.json": {
+        "bundle_rev": "f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43",
+        "package_rev": "f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43",
+        "source_commit": "f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43"
+      },
+      "manifest.json": {
+        "bundle_rev": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+        "package_rev": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+        "source_commit": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+      },
+      "reference.json": {
+        "bundle_rev": "11333767ea300b7153ba3d2e4272a03c6361a99ac2940fad1591114e7036c85c",
+        "package_rev": "11333767ea300b7153ba3d2e4272a03c6361a99ac2940fad1591114e7036c85c",
+        "source_commit": "11333767ea300b7153ba3d2e4272a03c6361a99ac2940fad1591114e7036c85c"
+      },
+      "sha256_index.json": {
+        "bundle_rev": "aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6",
+        "package_rev": "aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6",
+        "source_commit": "aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6"
+      }
+    },
+    "checks": [
+      {
+        "detail": "analysis/bundle_v2/manifest.json present at all three revisions",
+        "id": "bundle_meta.manifest.json.present",
+        "present_at": [
+          "bundle-uniform720-v2",
+          "ps4-fake-pkg-v2.1",
+          "5ad3c14af19980e608cbaf7f840f82773c52d967"
+        ],
+        "status": "PASS"
+      },
+      {
+        "detail": "manifest.json byte-identical at bundle tag, package tag and source commit",
+        "id": "bundle_meta.manifest.json.identical",
+        "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+        "status": "PASS"
+      },
+      {
+        "detail": "analysis/bundle_v2/SHA256SUMS present at all three revisions",
+        "id": "bundle_meta.SHA256SUMS.present",
+        "present_at": [
+          "bundle-uniform720-v2",
+          "ps4-fake-pkg-v2.1",
+          "5ad3c14af19980e608cbaf7f840f82773c52d967"
+        ],
+        "status": "PASS"
+      },
+      {
+        "detail": "SHA256SUMS byte-identical at bundle tag, package tag and source commit",
+        "id": "bundle_meta.SHA256SUMS.identical",
+        "sha256": "294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8",
+        "status": "PASS"
+      },
+      {
+        "detail": "analysis/bundle_v2/bundle_lock.json present at all three revisions",
+        "id": "bundle_meta.bundle_lock.json.present",
+        "present_at": [
+          "bundle-uniform720-v2",
+          "ps4-fake-pkg-v2.1",
+          "5ad3c14af19980e608cbaf7f840f82773c52d967"
+        ],
+        "status": "PASS"
+      },
+      {
+        "detail": "bundle_lock.json byte-identical at bundle tag, package tag and source commit",
+        "id": "bundle_meta.bundle_lock.json.identical",
+        "sha256": "f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43",
+        "status": "PASS"
+      },
+      {
+        "detail": "analysis/bundle_v2/sha256_index.json present at all three revisions",
+        "id": "bundle_meta.sha256_index.json.present",
+        "present_at": [
+          "bundle-uniform720-v2",
+          "ps4-fake-pkg-v2.1",
+          "5ad3c14af19980e608cbaf7f840f82773c52d967"
+        ],
+        "status": "PASS"
+      },
+      {
+        "detail": "sha256_index.json byte-identical at bundle tag, package tag and source commit",
+        "id": "bundle_meta.sha256_index.json.identical",
+        "sha256": "aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6",
+        "status": "PASS"
+      },
+      {
+        "detail": "analysis/bundle_v2/reference.json present at all three revisions",
+        "id": "bundle_meta.reference.json.present",
+        "present_at": [
+          "bundle-uniform720-v2",
+          "ps4-fake-pkg-v2.1",
+          "5ad3c14af19980e608cbaf7f840f82773c52d967"
+        ],
+        "status": "PASS"
+      },
+      {
+        "detail": "reference.json byte-identical at bundle tag, package tag and source commit",
+        "id": "bundle_meta.reference.json.identical",
+        "sha256": "11333767ea300b7153ba3d2e4272a03c6361a99ac2940fad1591114e7036c85c",
+        "status": "PASS"
+      },
+      {
+        "actual": {
+          "entries": 2681,
+          "loose_entries": 85,
+          "packs": 10
+        },
+        "detail": "manifest entry/loose/pack counts equal reference counts",
+        "expected": {
+          "entries": 2681,
+          "loose_entries": 85,
+          "packs": 10
+        },
+        "id": "manifest.counts",
+        "status": "PASS"
+      },
+      {
+        "actual": {
+          "loose_bytes": 118386369,
+          "pack_bytes": 2444803422,
+          "total_bytes": 2563189791
+        },
+        "detail": "pack/loose/total bytes and entry counts consistent across manifest, lock and reference",
+        "expected": {
+          "loose_bytes": 118386369,
+          "pack_bytes": 2444803422,
+          "total_bytes": 2563189791
+        },
+        "id": "manifest.totals",
+        "status": "PASS"
+      },
+      {
+        "detail": "every packed entry references a declared pack, every pack is populated, loose entries carry no pack",
+        "id": "manifest.pack_entries_consistent",
+        "status": "PASS"
+      },
+      {
+        "bad": [],
+        "detail": "every manifest entry has path, raw_size, 64-hex sha256 and valid storage/codec fields",
+        "id": "manifest.entries_well_formed",
+        "status": "PASS"
+      },
+      {
+        "detail": "bundle_lock build id, aux hashes, packs and loose list equal manifest/reference",
+        "id": "lock.matches_manifest",
+        "status": "PASS"
+      },
+      {
+        "detail": "bundle_lock fragment records match committed fragment blobs at bundle-uniform720-v2",
+        "id": "lock.fragment_records_match_tree",
+        "matched": 11,
+        "mismatches": [
+          {
+            "committed_bytes": 509104,
+            "committed_sha256": "aa328659d8e1ac15a6a9f4680ef2da583080b86c3c8ad52bcb6b4e8c870b9c85",
+            "fragment": "analysis/audio/audio_fragment.json",
+            "id": "x02",
+            "lock_bytes": 509100,
+            "lock_sha256": "002a1f52d32f5721a4206d771f04b0b3eaff4c8e80314a74d294c9319fc34d2e"
+          }
+        ],
+        "missing": [],
+        "status": "FAIL",
+        "total": 12
+      },
+      {
+        "detail": "reference.json files pins equal committed metadata blob bytes/sha256",
+        "id": "reference.files_pins",
+        "status": "PASS"
+      },
+      {
+        "actual": 96,
+        "detail": "SHA256SUMS lists manifest + packs + loose videos with canonical hashes",
+        "expected": 96,
+        "id": "sha256sums.contents",
+        "status": "PASS"
+      },
+      {
+        "actual": 96,
+        "detail": "sha256_index.json lists manifest + packs + loose videos with canonical bytes/sha256",
+        "expected": 96,
+        "id": "sha256_index.contents",
+        "status": "PASS"
+      },
+      {
+        "actual": {
+          "entries": 2681,
+          "loose_entries": 85,
+          "loose_hashes_verified": 85,
+          "packed_entries": 2596,
+          "packs": 10
+        },
+        "detail": "package-report bundle.counts equal manifest entry/loose/pack counts",
+        "expected": {
+          "entries": 2681,
+          "loose_entries": 85,
+          "packed_entries": 2596,
+          "packs": 10
+        },
+        "id": "package_report.bundle_counts",
+        "status": "PASS"
+      },
+      {
+        "detail": "package-report bundle aux/lock/manifest/reference equal committed bundle_v2 metadata",
+        "id": "package_report.bundle_aux",
+        "status": "PASS"
+      },
+      {
+        "detail": "package-report bundle packs/loose list equal committed manifest",
+        "id": "package_report.bundle_packs_loose",
+        "loose": 85,
+        "packs": 10,
+        "status": "PASS"
+      }
+    ],
+    "counts": {
+      "entries": 2681,
+      "loose": 85,
+      "packs": 10
+    },
+    "lock_fragments": {
+      "matched": 11,
+      "mismatches": [
+        {
+          "committed_bytes": 509104,
+          "committed_sha256": "aa328659d8e1ac15a6a9f4680ef2da583080b86c3c8ad52bcb6b4e8c870b9c85",
+          "fragment": "analysis/audio/audio_fragment.json",
+          "id": "x02",
+          "lock_bytes": 509100,
+          "lock_sha256": "002a1f52d32f5721a4206d771f04b0b3eaff4c8e80314a74d294c9319fc34d2e"
+        }
+      ],
+      "missing": [],
+      "total": 12
+    },
+    "summary": {
+      "fail": 1,
+      "pass": 21
+    }
+  },
+  "extracted_app0": {
+    "claimed_by_package_report": {
+      "checked_files": 421,
+      "matched_files": 421,
+      "mismatches": 0
+    },
+    "detail": "no extracted /app0 (uroot) directory available on host; byte-level extracted diff not executed",
+    "recorded_evidence": {
+      "live_release_verification": {
+        "bytes": 2784952320,
+        "checks_failed": 0,
+        "checks_passed": 64,
+        "checks_total": 64,
+        "generated_utc": "2027-01-01T00:47:24Z",
+        "magic": "7f434e54",
+        "md5": "2ff15c6578807a96f54cb398f18ca41a",
+        "ok": true,
+        "passed": true,
+        "path": "reports/evidence/p93/live_release_verification_v21.json",
+        "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+        "verdict": "PASS"
+      },
+      "local_extract_verify": {
+        "all_ok": true,
+        "app_files_present": [
+          "eboot.bin",
+          "sce_module/libSceFios2.prx",
+          "sce_module/libc.prx",
+          "sce_sys/about/right.sprx",
+          "sce_sys/keystone"
+        ],
+        "assets_video_mp4": 85,
+        "boot_pins": {
+          "analysis/gameplay/blueprint_probe.json": true,
+          "analysis/gameplay/extracted/event_scripts/title.json": true,
+          "analysis/video/video_inventory.json": true
+        },
+        "eboot_bytes": 6904240,
+        "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+        "expected_count": 417,
+        "extra": [
+          "eboot.bin",
+          "sce_module/libc.prx",
+          "sce_module/libSceFios2.prx",
+          "sce_sys/keystone",
+          "sce_sys/about/right.sprx"
+        ],
+        "file_count": 422,
+        "manifests": {
+          "analysis/video/prepared_movies_manifest.json": {
+            "bytes": 292017,
+            "ok": true,
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          },
+          "assets/prepared_movies_manifest.json": {
+            "bytes": 292017,
+            "ok": true,
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          },
+          "movies/prepared_movies_manifest.json": {
+            "bytes": 292017,
+            "ok": true,
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          }
+        },
+        "mismatch": [],
+        "missing": [],
+        "movies_mp4": 85,
+        "path": "reports/evidence/p93/agent59/a59_local_extract_verify.json",
+        "shader_count": 7,
+        "total_bytes": 2762823233,
+        "unexpected_extra": []
+      }
+    },
+    "status": "BLOCKED"
+  },
+  "findings": [
+    "1 executed checks failed: lock.fragment_records_match_tree",
+    "bundle_lock fragment record mismatch: x02 (analysis/audio/audio_fragment.json) lock bytes=509100 sha=002a1f52d32f5721a4206d771f04b0b3eaff4c8e80314a74d294c9319fc34d2e vs committed bytes=509104 sha=aa328659d8e1ac15a6a9f4680ef2da583080b86c3c8ad52bcb6b4e8c870b9c85",
+    "staged package overrides repo-tracked analysis/video/prepared_movies_manifest.json with regenerated manifest analysis/video/prepared_movies_manifest.json (292017 B, sha 370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f); committed blob at package source commit is 165744 B sha 1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab (candidate: same)",
+    "source vs bundle at package source commit: 34/34 repo-sourced entries match (32 fragment pins verified)",
+    "candidate tree has moved past bundle_v2/package source: 24 repo-sourced bundle source files changed, 1 codec=none sha mismatches, 0 size mismatches, 0 pin mismatches",
+    "bundle_lock fragment records not matching candidate tree: analysis/audio/audio_fragment.json, analysis/gameplay/gameplay_fragment.json",
+    "25 of 179 staged repo extras changed in the candidate tree since the package source commit (staged extras are stale relative to candidate): data/gameplay/asset_census.json, data/gameplay/audio_metadata.json, data/gameplay/bar_rules.json, data/gameplay/chobi_assets.json, data/gameplay/config.json, data/gameplay/curves.json, data/gameplay/decks.json, data/gameplay/diagnostics.json ...",
+    "p16/p20 runtime outputs observation: 33 candidate files; 0 shipped current, 0 stale in package, 33 not shipped; 8 changed since package source commit",
+    "extracted /app0 byte-level diff: BLOCKED (no extracted /app0 (uroot) directory available on host; byte-level extracted diff not executed; package-report claims 421/421 matched)",
+    "recorded p93 evidence (not re-executed here): live download verify PASS (64/64 checks, sha c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755, 2784952320 bytes); local extract verify all_ok=True files=422 expected=417 missing=0 mismatch=0 extra=5 shaders=7",
+    "live PS4 console execution remains BLOCKED/not verified here; this audit is static metadata + host file evidence only"
+  ],
+  "generator": "tools/parity/p93_13_source_vs_package_audit.py/1.1",
+  "inputs": {
+    "app0_root": null,
+    "bundle_commit": "744040a64907f18900d57cb252c30f858677607b",
+    "bundle_rev": "bundle-uniform720-v2",
+    "candidate_commit": "16b66d3c4aa61e53eb5417c4da8c9d477cc91692",
+    "candidate_rev": "HEAD",
+    "package_commit": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+    "package_rev": "ps4-fake-pkg-v2.1",
+    "source_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967"
+  },
+  "package_content": {
+    "checks": [
+      {
+        "actual": 96,
+        "detail": "staged manifest + packs + loose videos equal canonical bundle hashes/bytes",
+        "expected": 96,
+        "id": "package.bundle_files",
+        "mismatches": [],
+        "missing": [],
+        "status": "PASS"
+      },
+      {
+        "actual": 85,
+        "bad": [],
+        "detail": "movies/*.mp4 extras are byte-identical to the canonical loose video list",
+        "expected": 85,
+        "id": "package.movie_extras_match_loose",
+        "status": "PASS"
+      },
+      {
+        "copies": [
+          [
+            "assets/prepared_movies_manifest.json",
+            292017,
+            "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          ],
+          [
+            "movies/prepared_movies_manifest.json",
+            292017,
+            "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          ]
+        ],
+        "detail": "prepared_movies_manifest copies (movies/, assets/, analysis/video override) match final_delivery sha",
+        "id": "package.prepared_manifest_copies",
+        "override": [
+          [
+            "analysis/video/prepared_movies_manifest.json",
+            292017,
+            "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+          ]
+        ],
+        "status": "PASS"
+      },
+      {
+        "absent": 0,
+        "detail": "every staged repo-path extra (excluding documented regenerated manifest override) matches its blob at the package source commit",
+        "id": "package.repo_extras_at_source_commit",
+        "matched": 179,
+        "mismatched": 0,
+        "mismatches": [],
+        "regenerated_overrides": 1,
+        "status": "PASS",
+        "total": 179
+      },
+      {
+        "breakdown": {
+          "external_untracked": 0,
+          "font_atlas_pages": 47,
+          "movies": 85,
+          "prepared_manifest_copies": 2,
+          "prepared_manifest_override": 1,
+          "repo_files": 179,
+          "shader_binaries": 7,
+          "total": 321
+        },
+        "classified": 321,
+        "detail": "every staged extra is classified: movies, prepared manifest copies/override, shader binaries, font atlas pages, repo-path files",
+        "id": "package.extras_classified",
+        "status": "PASS",
+        "total": 321,
+        "unknown": []
+      },
+      {
+        "detail": "staging.files equals staging.assets + staging.extras + app/icon/toolchain/sfo entries",
+        "id": "package.staging_sets_agree",
+        "status": "PASS"
+      }
+    ],
+    "details": {
+      "external": [
+        {
+          "bytes": 240,
+          "class": "shader_binary",
+          "path": "assets/shaders/clear.frag.sb",
+          "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630"
+        },
+        {
+          "bytes": 340,
+          "class": "shader_binary",
+          "path": "assets/shaders/dg_2d.frag.sb",
+          "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192"
+        },
+        {
+          "bytes": 228,
+          "class": "shader_binary",
+          "path": "assets/shaders/dg_2d.vert.sb",
+          "sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d"
+        },
+        {
+          "bytes": 384,
+          "class": "shader_binary",
+          "path": "assets/shaders/dg_scene3d.frag.sb",
+          "sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb"
+        },
+        {
+          "bytes": 308,
+          "class": "shader_binary",
+          "path": "assets/shaders/dg_scene3d.vert.sb",
+          "sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3"
+        },
+        {
+          "bytes": 248,
+          "class": "shader_binary",
+          "path": "assets/shaders/tri_static.frag.sb",
+          "sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f"
+        },
+        {
+          "bytes": 304,
+          "class": "shader_binary",
+          "path": "assets/shaders/tri_static.vert.sb",
+          "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_000.r8",
+          "sha256": "0ace7bae973a706059e715779be3a7d9b3f8938dee08f1f7a6f8e95dc41bcfb6"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_001.r8",
+          "sha256": "7f65632d0c183f6d289030448504bb36978b231dc2f1ee855832455bd54e74e2"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_002.r8",
+          "sha256": "ebf141b18d1d067ff992c201f3fa250d58a2d069de9b66d62b6a432a7db35ded"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_003.r8",
+          "sha256": "f3f848382873fc064c442cb73135a65ac0ce1d309e613edc6057d09a9335901c"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_004.r8",
+          "sha256": "4fb23ceb84c39b74598679e6531bc2282cb891255e9d8222f403a2c8c56949b9"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_005.r8",
+          "sha256": "b8c81831eddd6dd06568e40468b2b48d2034844e4af7d38c43f5f16f0abf2671"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_006.r8",
+          "sha256": "0ab9d2a3424703ae6b36a1d1e7b29671f5c75d1f2ec23c92fa2d27e19133b267"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_007.r8",
+          "sha256": "881de87046144d71593cce1144944cd3c8a48f2669c575fafd5c0b9e0f61f2f0"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_008.r8",
+          "sha256": "1b4f2597f3269c51371470a97135441377547e1abea661ec8f4ed65ad2714f7a"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_009.r8",
+          "sha256": "55c3a48782c234efe8037e7f21afe428ea92de618a8d08ef5f137c1d0d1c3cbf"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_010.r8",
+          "sha256": "f85ba9c09ad702056238199358ed86ca1da822695bbbfae25415f27b784fad64"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_011.r8",
+          "sha256": "2138fbc8c8ce0f6b0379e14d5cc02536b4353f44a7c5d24a99cb2081f03e085e"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_012.r8",
+          "sha256": "946986c812d63a8b8566e9294616586c429afd9a6b01e6e97aa7deb0af3088b6"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_013.r8",
+          "sha256": "ebd478548e6ca310e50c60501713e1e7daf357368d22ce31f51a47bd313aa63f"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_014.r8",
+          "sha256": "3e4332755f1a3492bbe0985e45fabff80a1ab5e5173a892b15749b4f391cd37d"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_015.r8",
+          "sha256": "f5e2920d17cd9d94724014be8a409f5fa147ee3b30ee35b28d92d9c7c3be408a"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_016.r8",
+          "sha256": "5bc1aea3b7ad161870c1b8de970751dca8fe012d0378805063f4712ec1e15cb1"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_017.r8",
+          "sha256": "6791a7ebe4da839e39532fb0d87286c0f2efe32f5d5a3172b0b7b2fbe903e131"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_018.r8",
+          "sha256": "0b3b5f478db9e07d03f63c59409dae62b770f8bee7d15a932ae17dfce998bd93"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_019.r8",
+          "sha256": "d0fb6a5c5fd0b9c7e3fe15b87e73999392856fd37d45f82b6ffe306da29da20d"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_020.r8",
+          "sha256": "06e650f3c49c0edc4905ba124b314ad9504932c097f0b551d02edb11fca7ca21"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_021.r8",
+          "sha256": "150161c6d2e7e79ddc45e7d420d42e720d939cf1f4840ae90bd6d7909818896a"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_022.r8",
+          "sha256": "fac22f329afc713e8b1134cd40232a935e951cc997c24cec71450cb95d419eb6"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_023.r8",
+          "sha256": "8796e0e880b2d198ca5be3f4fc9ef4395aee6e58a480a14a79d9442d6b113b7a"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_024.r8",
+          "sha256": "889281b7c2316f8670fc83be497fa79a3ca326786846c3eff74edc56356d1930"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_025.r8",
+          "sha256": "bbbf47a65a549ccc642e7aea8d0ece487cf0023d479da842f9859ddde1b8c897"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_026.r8",
+          "sha256": "183e40f1c690b6208ab1b0f7e1086822be7f5ded994cd516e5d232a2b2869f33"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_027.r8",
+          "sha256": "cf491c9f9ddbc6ae5bb1c55617eacabba338bd0a955f4a973025a7a4f2804910"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_028.r8",
+          "sha256": "96ed78aad7957149e66a7831caa5434c2666fd1e35abe905d8b47836eb00318b"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_029.r8",
+          "sha256": "91cecf2873e4cd27da6787f1090c23e0ccf8a9a38d23f4cba2ee5563e2bdf018"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_030.r8",
+          "sha256": "e228c8b497e22b7191f8305f46447c811d6deb255f1968ead8a504022b1e0ed1"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_031.r8",
+          "sha256": "67f6fc22d693e20021439ba0a327f1d3cdb018c18eb5b6b1141e150dd66a2e65"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_032.r8",
+          "sha256": "c7782c1022527e4693572b02d79649e7a7f34d8c6b84db76798512fa4652ce31"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_033.r8",
+          "sha256": "48b6e6d11cf020d0fcc761e3e4a85f56416cab49032f771db52198172f4e06c7"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_034.r8",
+          "sha256": "6f0be0c4ff6bdb080f213fb48db910e600c5fa8faac80a81bdde9a4b965ee9b8"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_035.r8",
+          "sha256": "af3f4e4cc9b38ce72cf579c39ad733efdbe511830040068d892735889c27dc2a"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_036.r8",
+          "sha256": "ae1ed5e2e41010dcc7f929cb25547048146ef836d1e3f455a1b44ed03cd77a85"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_037.r8",
+          "sha256": "e19f8d13675a9af972095f7a648bae37bbaea2c5cb555782555c541287e3766c"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_038.r8",
+          "sha256": "b2bf0dc728da1b0e379e58119aa4d9aa8f862f2325d7fad3eb2799b759ca477d"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_039.r8",
+          "sha256": "e9d262b4486e6fd0ce002a8c633b7aff3b96b89ef40511824af00aa287cb270e"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_040.r8",
+          "sha256": "8f323d9031d84f913dd599f013c3730d711e1fb061ebdd50e62459f2347ac420"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_041.r8",
+          "sha256": "e8c0bb6ba24805e68f83f483d3325737a843346bf014def1ffc5c9d03f7030d6"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_042.r8",
+          "sha256": "fbaf1b02117f7fac1d92a40dd51d7930869a3cac43e72d15eeede9715d38a8c2"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_043.r8",
+          "sha256": "fc29517afca3324e1cca6574cc750b5a9cb21c343da547cc237ff54d8b3a832d"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_044.r8",
+          "sha256": "990dd512058b35f6291ff9833315d7dec0a147782abbd2a0d6dc3639ccf9b06f"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_045.r8",
+          "sha256": "9f9e1706068472efb5952cdf3493a0ef881fbe89efa0cd28364a2d6f5042d89d"
+        },
+        {
+          "bytes": 1048576,
+          "class": "font_atlas_page",
+          "path": "analysis/fonts/atlas/font_atlas_046.r8",
+          "sha256": "4be2ede663d5c4b9e0634224c542e1a8c8f3af341ce2a0a86aacdd146732db78"
+        }
+      ],
+      "extras_breakdown": {
+        "external_untracked": 0,
+        "font_atlas_pages": 47,
+        "movies": 85,
+        "prepared_manifest_copies": 2,
+        "prepared_manifest_override": 1,
+        "repo_files": 179,
+        "shader_binaries": 7,
+        "total": 321
+      },
+      "movie_extras_match_loose": {
+        "bad": [],
+        "ok": true
+      },
+      "p16_p20_outputs": {
+        "candidate_files": 33,
+        "changed_since_package": 8,
+        "current_in_package": 0,
+        "entries": [
+          {
+            "candidate_blob_sha": "b5b92593ead4e24249896ba4acfa3ba3f1606e2c",
+            "changed_since_package": false,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/gameplay/p16_agent10_lp_start_evidence.json",
+            "source_commit_blob_sha": "b5b92593ead4e24249896ba4acfa3ba3f1606e2c",
+            "state": "not_in_package"
+          },
+          {
+            "candidate_blob_sha": "315e1a309b384c9e292607cf35305b1f25722703",
+            "changed_since_package": false,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/gameplay/p16_agent20_p89_search_trace.json",
+            "source_commit_blob_sha": "315e1a309b384c9e292607cf35305b1f25722703",
+            "state": "not_in_package"
+          },
+          {
+            "candidate_blob_sha": "163eee9294bd6f8ab48810680444a0c4c4582515",
+            "changed_since_package": false,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/gameplay/p16_agent32_fam_exe_vectors.json",
+            "source_commit_blob_sha": "163eee9294bd6f8ab48810680444a0c4c4582515",
+            "state": "not_in_package"
+          },
+          {
+            "candidate_blob_sha": "45677df6bc641280707ed760b6e747f7c638ce86",
+            "changed_since_package": false,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/gameplay/p16_agent39_level_data_evidence.json",
+            "source_commit_blob_sha": "45677df6bc641280707ed760b6e747f7c638ce86",
+            "state": "not_in_package"
+          },
+          {
+            "candidate_blob_sha": "b268b07a86e9b76d2b2d62c9dfcc48dffdc5b5f4",
+            "changed_since_package": false,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/gameplay/p16_agent45_signed_number_probe.json",
+            "source_commit_blob_sha": "b268b07a86e9b76d2b2d62c9dfcc48dffdc5b5f4",
+            "state": "not_in_package"
+          },
+          {
+            "candidate_blob_sha": "c1b20af5dda05fa5abca2c87f62c178fd0c5d0b6",
+            "changed_since_package": false,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/gameplay/p16_agent46_c02_c09_vectors.json",
+            "source_commit_blob_sha": "c1b20af5dda05fa5abca2c87f62c178fd0c5d0b6",
+            "state": "not_in_package"
+          },
+          {
+            "candidate_blob_sha": "a82d4f4fcb2c048980da6e2c397962af0d17e9f4",
+            "changed_since_package": false,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/gameplay/p16_agent47_scoring_exe_probe.json",
+            "source_commit_blob_sha": "a82d4f4fcb2c048980da6e2c397962af0d17e9f4",
+            "state": "not_in_package"
+          },
+          {
+            "candidate_blob_sha": "bb12d3b8962bb2485aafa5344c08ae91227b5f70",
+            "changed_since_package": false,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/gameplay/p16_agent4_result_ui_vectors.json",
+            "source_commit_blob_sha": "bb12d3b8962bb2485aafa5344c08ae91227b5f70",
+            "state": "not_in_package"
+          },
+          {
+            "candidate_blob_sha": "899bec2f30848071e57220a06160471623f3da5b",
+            "changed_since_package": false,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/gameplay/p16_agent51_extra_vectors.json",
+            "source_commit_blob_sha": "899bec2f30848071e57220a06160471623f3da5b",
+            "state": "not_in_package"
+          },
+          {
+            "candidate_blob_sha": "fa451327189e76f49fb5f36355c7fcb12bf3e2db",
+            "changed_since_package": false,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/gameplay/p16_agent51_native_vectors.json",
+            "source_commit_blob_sha": "fa451327189e76f49fb5f36355c7fcb12bf3e2db",
+            "state": "not_in_package"
+          },
+          {
+            "candidate_blob_sha": "cfb44aa5faf9ebfa33970f8cc7f5ee5b04c08cd5",
+            "changed_since_package": false,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/gameplay/p16_agent56_conformance_matrix.json",
+            "source_commit_blob_sha": "cfb44aa5faf9ebfa33970f8cc7f5ee5b04c08cd5",
+            "state": "not_in_package"
+          },
+          {
+            "candidate_blob_sha": "e1fe6579a4734913eae6f088df132da5073030ca",
+            "changed_since_package": false,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/gameplay/p16_agent56_gap_audit.json",
+            "source_commit_blob_sha": "e1fe6579a4734913eae6f088df132da5073030ca",
+            "state": "not_in_package"
+          },
+          {
+            "candidate_blob_sha": "c5d0868a8406d6be30aff26ccb02049586bb4c77",
+            "changed_since_package": false,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/gameplay/p16_agent57_cleanroom_inventory.json",
+            "source_commit_blob_sha": "c5d0868a8406d6be30aff26ccb02049586bb4c77",
+            "state": "not_in_package"
+          },
+          {
+            "candidate_blob_sha": "cc9e8f43462495b22654cc0ff099fc5beb65ad44",
+            "changed_since_package": false,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/gameplay/p16_agent59_fam_conformance.jsonl",
+            "source_commit_blob_sha": "cc9e8f43462495b22654cc0ff099fc5beb65ad44",
+            "state": "not_in_package"
+          },
+          {
+            "candidate_blob_sha": "11998d07ef8498ef797fbe48679a5937728a88d2",
+            "changed_since_package": false,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/gameplay/p16_agent59_fam_data_audit.json",
+            "source_commit_blob_sha": "11998d07ef8498ef797fbe48679a5937728a88d2",
+            "state": "not_in_package"
+          },
+          {
+            "candidate_blob_sha": "e047c338d2809ecb37bbe19b545d7edaff9b787c",
+            "changed_since_package": false,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/gameplay/p16_agent59_fam_edge_vectors.json",
+            "source_commit_blob_sha": "e047c338d2809ecb37bbe19b545d7edaff9b787c",
+            "state": "not_in_package"
+          },
+          {
+            "candidate_blob_sha": "0d7c64186590513a9f5f9d5dafbeeef6eede0ffe",
+            "changed_since_package": false,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/gameplay/p16_agent59_fam_native_evidence.json",
+            "source_commit_blob_sha": "0d7c64186590513a9f5f9d5dafbeeef6eede0ffe",
+            "state": "not_in_package"
+          },
+          {
+            "candidate_blob_sha": "219cf1953bc97f458d68c097aa3b707b12ec1856",
+            "changed_since_package": false,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/gameplay/p16_agent5_extra_vectors.json",
+            "source_commit_blob_sha": "219cf1953bc97f458d68c097aa3b707b12ec1856",
+            "state": "not_in_package"
+          },
+          {
+            "candidate_blob_sha": "1f3c08706575d80430a71c7cd30d14a0e41109d2",
+            "changed_since_package": true,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/gameplay/r15_full_round_trace.txt",
+            "source_commit_blob_sha": "38b2493e8f321304028ef9ae9d724892deea58f1",
+            "state": "not_in_package"
+          },
+          {
+            "candidate_blob_sha": "913e9e2a4569b93710a0adce119e5de143c4dd8a",
+            "changed_since_package": true,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/parity/p20_agent21_reference_flow_evidence.json",
+            "source_commit_blob_sha": "c94897147ac0ec3fb97a8ea7cbbe878b356779cb",
+            "state": "not_in_package"
+          },
+          {
+            "candidate_blob_sha": "75da7649c001e2304af1193256efd425f26501b3",
+            "changed_since_package": false,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/parity/p20_agent31_boot_harness_probe.json",
+            "source_commit_blob_sha": "75da7649c001e2304af1193256efd425f26501b3",
+            "state": "not_in_package"
+          },
+          {
+            "candidate_blob_sha": "19c769f0a6a5258de12d90c4d72129d390168c19",
+            "changed_since_package": false,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/parity/p20_agent31_edge_flows.json",
+            "source_commit_blob_sha": "19c769f0a6a5258de12d90c4d72129d390168c19",
+            "state": "not_in_package"
+          },
+          {
+            "candidate_blob_sha": "55518b43c2fcb268e0bf4831b6478d8106b2e15f",
+            "changed_since_package": true,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/parity/p20_agent31_full_run_acceptance.json",
+            "source_commit_blob_sha": "6b64c3fa8d6627d2eda18c02ab03ea251f335523",
+            "state": "not_in_package"
+          },
+          {
+            "candidate_blob_sha": "b8d069249b25d33bfb8bd152759de9bd884c657a",
+            "changed_since_package": true,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/parity/p20_agent35_acceptance_audit.json",
+            "source_commit_blob_sha": "2c5fa7c89a85b4d68c012ed6eb17f92fddce07b4",
+            "state": "not_in_package"
+          },
+          {
+            "candidate_blob_sha": "6a5ac90cf10e750e01ea993f7ab08caa73796b6c",
+            "changed_since_package": false,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/parity/p20_agent35_verification.json",
+            "source_commit_blob_sha": "6a5ac90cf10e750e01ea993f7ab08caa73796b6c",
+            "state": "not_in_package"
+          },
+          {
+            "candidate_blob_sha": "13fede763294318be2153457b6cd4f102324e927",
+            "changed_since_package": true,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/parity/p20_agent47_p86_scoring_flow_evidence.json",
+            "source_commit_blob_sha": "fffd3a9cc28b7d193cd94683128ea01a26bafc89",
+            "state": "not_in_package"
+          },
+          {
+            "candidate_blob_sha": "45618d6560919f46e5294cd474a2dff9a4cec1ad",
+            "changed_since_package": false,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/parity/p20_agent7_trace_tool_evidence.json",
+            "source_commit_blob_sha": "45618d6560919f46e5294cd474a2dff9a4cec1ad",
+            "state": "not_in_package"
+          },
+          {
+            "candidate_blob_sha": "1e3e39c7f3238b632c8efbaa8cfb94681e6e0d41",
+            "changed_since_package": true,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/parity/p20_agent9_host_integration.json",
+            "source_commit_blob_sha": "bfde4df25e13f3828ee23345679faad8b3ee8b7b",
+            "state": "not_in_package"
+          },
+          {
+            "candidate_blob_sha": "d486698ea48924d132b6ae9a379b19e1ee33bd96",
+            "changed_since_package": false,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/parity/p20_agent9_trace_pre_p86.jsonl",
+            "source_commit_blob_sha": "d486698ea48924d132b6ae9a379b19e1ee33bd96",
+            "state": "not_in_package"
+          },
+          {
+            "candidate_blob_sha": "bbde8e057dd4cbac4a6a74c52a6d1d3aea6ab9f1",
+            "changed_since_package": false,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/parity/p20_av_cue_table.json",
+            "source_commit_blob_sha": "bbde8e057dd4cbac4a6a74c52a6d1d3aea6ab9f1",
+            "state": "not_in_package"
+          },
+          {
+            "candidate_blob_sha": "09c8151de5ac1ce8eb5a23d719628edf18061b4b",
+            "changed_since_package": true,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/parity/p20_full_playthrough.trace.jsonl",
+            "source_commit_blob_sha": "b75c7707ed0f2d1f8b1520671244a22e0f9dcbf7",
+            "state": "not_in_package"
+          },
+          {
+            "candidate_blob_sha": "a40b92d5e8b5e070d1c42c60d1128a0c3f383ffb",
+            "changed_since_package": false,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/parity/p20_original_goldens.json",
+            "source_commit_blob_sha": "a40b92d5e8b5e070d1c42c60d1128a0c3f383ffb",
+            "state": "not_in_package"
+          },
+          {
+            "candidate_blob_sha": "63236dcf3401358db0012c2e6a83f6ee61c274c7",
+            "changed_since_package": true,
+            "in_package": false,
+            "package_sha256": null,
+            "path": "analysis/parity/p20_trace_golden.json",
+            "source_commit_blob_sha": "7d7687e4f9734392db4ccc44b125be6fdf87409a",
+            "state": "not_in_package"
+          }
+        ],
+        "not_in_package": 33,
+        "note": "p16/p20 files are host verification evidence; they are observations, not a staged-package requirement",
+        "shipped_in_package": 0,
+        "stale_in_package": 0
+      },
+      "prepared_manifest_copies": [
+        {
+          "bytes": 292017,
+          "class": "prepared_manifest_copy",
+          "path": "assets/prepared_movies_manifest.json",
+          "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+        },
+        {
+          "bytes": 292017,
+          "class": "prepared_manifest_copy",
+          "path": "movies/prepared_movies_manifest.json",
+          "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+        }
+      ],
+      "prepared_manifest_override": [
+        {
+          "bytes": 292017,
+          "candidate": "same",
+          "candidate_bytes": 165744,
+          "candidate_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+          "class": "regenerated_override",
+          "path": "analysis/video/prepared_movies_manifest.json",
+          "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+          "source_commit": "override",
+          "source_commit_blob_sha": "99087cb22172597373e300e9ca11b9c0bb2d3f65",
+          "source_commit_bytes": 165744,
+          "source_commit_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+        }
+      ],
+      "repo_extras": {
+        "absent_in_candidate": [],
+        "changed_in_candidate": [
+          {
+            "bytes": 450339,
+            "candidate": "changed",
+            "class": "repo",
+            "path": "data/gameplay/asset_census.json",
+            "sha256": "d6cd968f5fc1ce3d3158471839102b168967577a2a1a1f6697e2fada2f8bdae5",
+            "source_commit": "match",
+            "source_commit_blob_sha": "ac20d97de4e8abb3dc48129fbd36796d2745664b",
+            "source_commit_bytes": 450339
+          },
+          {
+            "bytes": 578734,
+            "candidate": "changed",
+            "class": "repo",
+            "path": "data/gameplay/audio_metadata.json",
+            "sha256": "c2f3c9e6a9a647e5638ac1735ddf2a022c8f66657a8ee69853f519ef51ba38a2",
+            "source_commit": "match",
+            "source_commit_blob_sha": "56c893448d661ba91a2715d01f1292be5d3f232e",
+            "source_commit_bytes": 578734
+          },
+          {
+            "bytes": 5404,
+            "candidate": "changed",
+            "class": "repo",
+            "path": "data/gameplay/bar_rules.json",
+            "sha256": "d2aca2308614e02492b70e1f1d53db882273270802b92a0df1170df90355061e",
+            "source_commit": "match",
+            "source_commit_blob_sha": "6611b3c9bf39e7bb590215c2adc49137fd08264f",
+            "source_commit_bytes": 5404
+          },
+          {
+            "bytes": 1506,
+            "candidate": "changed",
+            "class": "repo",
+            "path": "data/gameplay/chobi_assets.json",
+            "sha256": "c9e5d0a2da09c11a5ec6b3417b85f1984a6a83602879df1a6216ded3435c73db",
+            "source_commit": "match",
+            "source_commit_blob_sha": "1466eccf3d062e9044fe393f4084270d8373adfe",
+            "source_commit_bytes": 1506
+          },
+          {
+            "bytes": 8675,
+            "candidate": "changed",
+            "class": "repo",
+            "path": "data/gameplay/config.json",
+            "sha256": "6e3e8cdd3e1d62ce2f79d9c229f50eaa1f0985d52f7968623a808b4eac521019",
+            "source_commit": "match",
+            "source_commit_blob_sha": "5e9aa88ffdbfde20d350c6b86fd80e1f1434606b",
+            "source_commit_bytes": 8675
+          },
+          {
+            "bytes": 4320,
+            "candidate": "changed",
+            "class": "repo",
+            "path": "data/gameplay/curves.json",
+            "sha256": "7e9109bc5a215ce52e22dcac87064a85ca24f82c22f9cc3b22f83689ac86abf3",
+            "source_commit": "match",
+            "source_commit_blob_sha": "186bcc07fbedceb235094a1fc50055cf634a8a44",
+            "source_commit_bytes": 4320
+          },
+          {
+            "bytes": 1624,
+            "candidate": "changed",
+            "class": "repo",
+            "path": "data/gameplay/decks.json",
+            "sha256": "606a3be3e3055ca57e69fb6a9e1d865fdae2fd7d5d8bcba1ee66a96af439e30b",
+            "source_commit": "match",
+            "source_commit_blob_sha": "e8117f4a9c932883d465e200a775b2f337bd270a",
+            "source_commit_bytes": 1624
+          },
+          {
+            "bytes": 142805,
+            "candidate": "changed",
+            "class": "repo",
+            "path": "data/gameplay/diagnostics.json",
+            "sha256": "baf2c3ce9e435bb156940ed0be18647f25af1c8ceb6bba3242b06c8e5d988b5b",
+            "source_commit": "match",
+            "source_commit_blob_sha": "258f55786c18a89293ca8b45bbfa71459a5a4b63",
+            "source_commit_bytes": 142805
+          },
+          {
+            "bytes": 9456,
+            "candidate": "changed",
+            "class": "repo",
+            "path": "data/gameplay/drinks.json",
+            "sha256": "597694c3f56fd0c8ee02516890844204175fb85cfc4a7db3614a7f7418baf821",
+            "source_commit": "match",
+            "source_commit_blob_sha": "af6b380f61e2bb3bfd3a1f7c5cd793ee2bb87f63",
+            "source_commit_bytes": 9456
+          },
+          {
+            "bytes": 67610,
+            "candidate": "changed",
+            "class": "repo",
+            "path": "data/gameplay/fam_animations.json",
+            "sha256": "ac551a13b054b918d30c05162bed8e561a2fc45a2d2bcd1609d2fb91f3e9fdc2",
+            "source_commit": "match",
+            "source_commit_blob_sha": "e04be19b699b5a57d0747dc6a5cc649cdac3d731",
+            "source_commit_bytes": 67610
+          },
+          {
+            "bytes": 13822,
+            "candidate": "changed",
+            "class": "repo",
+            "path": "data/gameplay/fam_mouth_table.json",
+            "sha256": "7adb5747c8fd1989f803cbcaf15a2abe0a70d5dabb0d93de3da47233f8baa20c",
+            "source_commit": "match",
+            "source_commit_blob_sha": "6db4614f1e2441be6ec70f74485c34e348986154",
+            "source_commit_bytes": 13822
+          },
+          {
+            "bytes": 30122,
+            "candidate": "changed",
+            "class": "repo",
+            "path": "data/gameplay/fam_rules.json",
+            "sha256": "8f66b12ccbd21f9230068e0db96036a62b0cdab409545e7088b668d44911e8a9",
+            "source_commit": "match",
+            "source_commit_blob_sha": "ce6748590110a491e8848f3694064a442da8060f",
+            "source_commit_bytes": 30122
+          },
+          {
+            "bytes": 13794,
+            "candidate": "changed",
+            "class": "repo",
+            "path": "data/gameplay/index.json",
+            "sha256": "7599992a0de8129b9009191c5d107bb824410f89f42651c2ba57e0ac7ed55686",
+            "source_commit": "match",
+            "source_commit_blob_sha": "dd2ecd72f5f0e3bc935f28ef6872741dd4b28e43",
+            "source_commit_bytes": 13794
+          },
+          {
+            "bytes": 2491,
+            "candidate": "changed",
+            "class": "repo",
+            "path": "data/gameplay/level_looks.json",
+            "sha256": "84ecc5dbd6f5c38e9c1d93de1dc1ca6cf6f69addcbb2add019b009f404a9f215",
+            "source_commit": "match",
+            "source_commit_blob_sha": "15247b826053ddbce139bfcfbe2a8c80ae8d1d3b",
+            "source_commit_bytes": 2491
+          },
+          {
+            "bytes": 31352,
+            "candidate": "changed",
+            "class": "repo",
+            "path": "data/gameplay/levels.json",
+            "sha256": "a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c",
+            "source_commit": "match",
+            "source_commit_blob_sha": "f8f841b23fdd07fcafa7eadf19eadf9d900d46fd",
+            "source_commit_bytes": 31352
+          },
+          {
+            "bytes": 101397,
+            "candidate": "changed",
+            "class": "repo",
+            "path": "data/gameplay/localization_keys.json",
+            "sha256": "b08ac7f84d97e58056e6687636737f65c7e57269b30902742f3fecdb5b003714",
+            "source_commit": "match",
+            "source_commit_blob_sha": "20645a724bf0225859ce525f3e9fb1cfbeec1368",
+            "source_commit_bytes": 101397
+          },
+          {
+            "bytes": 1004,
+            "candidate": "changed",
+            "class": "repo",
+            "path": "data/gameplay/nega_pulse.json",
+            "sha256": "dfc98491999212e4886f12fbfc62912a3a1265bbcd376d30766760d1ca87bfbe",
+            "source_commit": "match",
+            "source_commit_blob_sha": "bd23813ed929bb96c073690c871cf929f560501c",
+            "source_commit_bytes": 1004
+          },
+          {
+            "bytes": 4235,
+            "candidate": "changed",
+            "class": "repo",
+            "path": "data/gameplay/scoring.json",
+            "sha256": "5a9e1baaf6411134c04f265ea8d65d65920c10f5c03cc9c9211d5ab4ec9340ea",
+            "source_commit": "match",
+            "source_commit_blob_sha": "bb7cfc56edec5a9c9fe3c2cf09f3ecf5e2f33801",
+            "source_commit_bytes": 4235
+          },
+          {
+            "bytes": 379214,
+            "candidate": "changed",
+            "class": "repo",
+            "path": "data/gameplay/script_metadata.json",
+            "sha256": "95829a6a84a36672ce5fd2f5fe4c0e33a3750c9f33b40fbca0d7ca54f82ef21b",
+            "source_commit": "match",
+            "source_commit_blob_sha": "0d36b184a85bafb21a18314485e3666ab4aee8bc",
+            "source_commit_bytes": 379214
+          },
+          {
+            "bytes": 13958,
+            "candidate": "changed",
+            "class": "repo",
+            "path": "data/gameplay/search_mode.json",
+            "sha256": "ead5c46df23b6f9ff9e9a4ef10887ec0450b598f65bf117b93b20f608e7449bd",
+            "source_commit": "match",
+            "source_commit_blob_sha": "799f1118d96724d3c948e6e448c0625f6ebe2d65",
+            "source_commit_bytes": 13958
+          },
+          {
+            "bytes": 55156,
+            "candidate": "changed",
+            "class": "repo",
+            "path": "data/gameplay/skill_items.json",
+            "sha256": "d50503484e060094f6188b1bed39f99c510de87b328f9321218a6af2e42d78b2",
+            "source_commit": "match",
+            "source_commit_blob_sha": "a59eb33a974bf72245b854a089f4ea37589cf987",
+            "source_commit_bytes": 55156
+          },
+          {
+            "bytes": 72380,
+            "candidate": "changed",
+            "class": "repo",
+            "path": "data/gameplay/souls.json",
+            "sha256": "4f308eaf0b5e4bb79f86c37ae8895904c4897029e5272cdec61d5de090a75ed6",
+            "source_commit": "match",
+            "source_commit_blob_sha": "f7179bf612611e37c8c93bb94c96638e427956eb",
+            "source_commit_bytes": 72380
+          },
+          {
+            "bytes": 1500726,
+            "candidate": "changed",
+            "class": "repo",
+            "path": "data/gameplay/text.json",
+            "sha256": "10ef04679e05efc51d7cfcd814fd539b1264a37bc20f264367833fcb8cbdbd5f",
+            "source_commit": "match",
+            "source_commit_blob_sha": "c43ed4b2f473321ec8df96216f10d6fbc17c751f",
+            "source_commit_bytes": 1500726
+          },
+          {
+            "bytes": 4329,
+            "candidate": "changed",
+            "class": "repo",
+            "path": "data/gameplay/tips.json",
+            "sha256": "4e5f9be80fabcfb77a01d2ac971bf5f6906760b7b17c65616175fea5df82df2d",
+            "source_commit": "match",
+            "source_commit_blob_sha": "b66328ed9b9c8270fc139e698082999c80bfac8e",
+            "source_commit_bytes": 4329
+          },
+          {
+            "bytes": 151490,
+            "candidate": "changed",
+            "class": "repo",
+            "path": "data/gameplay/ui_metadata.json",
+            "sha256": "e6cafada3073ec2f10d87eb44ec40f448ca2cab23343ecb102de04e484a4f862",
+            "source_commit": "match",
+            "source_commit_blob_sha": "292cf796728ed807aa67679d80ab64ed546b958d",
+            "source_commit_bytes": 151490
+          }
+        ],
+        "changed_in_candidate_count": 25,
+        "source_commit_absent": [],
+        "source_commit_match": 179,
+        "source_commit_mismatch": [],
+        "total": 179
+      },
+      "staged_assets": 96,
+      "staged_extras": 321,
+      "staged_files": 423,
+      "unknown_external": []
+    },
+    "summary": {
+      "fail": 0,
+      "pass": 6
+    }
+  },
+  "schema": "dgps4.p93_13.source-vs-package-audit/1",
+  "source_vs_bundle": {
+    "candidate": {
+      "checked": 34,
+      "missing": [],
+      "pin_checked": 32,
+      "pin_mismatch": [],
+      "pin_missing": [
+        "data/story/scripts",
+        "data/story/index"
+      ],
+      "sha_mismatch": [
+        {
+          "bundle_path": "gameplay/config",
+          "manifest_sha256": "6e3e8cdd3e1d62ce2f79d9c229f50eaa1f0985d52f7968623a808b4eac521019",
+          "source": "data/gameplay/config.json",
+          "source_sha256": "175e363cd5b400238541768d7fdf9dc1b847139612b8efeebd14b5497d196f77"
+        }
+      ],
+      "size_mismatch": []
+    },
+    "candidate_detail": "candidate tree drift: 1 entry checks, 24 repo source files, 2 lock fragment records differ",
+    "candidate_status": "CHANGED",
+    "detail": "34 repo-sourced bundle entries match source tree at package source commit (sizes, codec=none sha256, 32 fragment sha pins)",
+    "drift": [
+      {
+        "bundle_path": "gameplay/config",
+        "candidate_sha": "6f98ab7fc25e8db29ddcb97d9f90e6ef9e7e334f",
+        "source": "data/gameplay/config.json",
+        "source_commit_sha": "5e9aa88ffdbfde20d350c6b86fd80e1f1434606b"
+      },
+      {
+        "bundle_path": "gameplay/drinks",
+        "candidate_sha": "ac12846054b5bb8a8e799fd655dfb3ce4a771f07",
+        "source": "data/gameplay/drinks.json",
+        "source_commit_sha": "af6b380f61e2bb3bfd3a1f7c5cd793ee2bb87f63"
+      },
+      {
+        "bundle_path": "gameplay/fam_rules",
+        "candidate_sha": "ca48b0035df40601c437f7f8efbb7e9a68277608",
+        "source": "data/gameplay/fam_rules.json",
+        "source_commit_sha": "ce6748590110a491e8848f3694064a442da8060f"
+      },
+      {
+        "bundle_path": "gameplay/skill_items",
+        "candidate_sha": "8a3ddfa3a5d18fe33841a6cb59551f7a89d5f9c6",
+        "source": "data/gameplay/skill_items.json",
+        "source_commit_sha": "a59eb33a974bf72245b854a089f4ea37589cf987"
+      },
+      {
+        "bundle_path": "gameplay/decks",
+        "candidate_sha": "94a20fb52c4248d6241a8fd62afe8eb42a755038",
+        "source": "data/gameplay/decks.json",
+        "source_commit_sha": "e8117f4a9c932883d465e200a775b2f337bd270a"
+      },
+      {
+        "bundle_path": "gameplay/scoring",
+        "candidate_sha": "f42a9bbf2dcd21b207b60bb144978efd8e2b800f",
+        "source": "data/gameplay/scoring.json",
+        "source_commit_sha": "bb7cfc56edec5a9c9fe3c2cf09f3ecf5e2f33801"
+      },
+      {
+        "bundle_path": "gameplay/levels",
+        "candidate_sha": "e0601ae5d2d4307720c8d230641aaf1f947282f8",
+        "source": "data/gameplay/levels.json",
+        "source_commit_sha": "f8f841b23fdd07fcafa7eadf19eadf9d900d46fd"
+      },
+      {
+        "bundle_path": "gameplay/souls",
+        "candidate_sha": "cc6551b70a38c295291253f9a4f5a1af3809bc3a",
+        "source": "data/gameplay/souls.json",
+        "source_commit_sha": "f7179bf612611e37c8c93bb94c96638e427956eb"
+      },
+      {
+        "bundle_path": "gameplay/bar_rules",
+        "candidate_sha": "d912dbf6e7cc8648670f579c0a1ede40d912e24b",
+        "source": "data/gameplay/bar_rules.json",
+        "source_commit_sha": "6611b3c9bf39e7bb590215c2adc49137fd08264f"
+      },
+      {
+        "bundle_path": "gameplay/search_mode",
+        "candidate_sha": "65db12711a10c4143cae9be2ca9ae835f5df0b8f",
+        "source": "data/gameplay/search_mode.json",
+        "source_commit_sha": "799f1118d96724d3c948e6e448c0625f6ebe2d65"
+      },
+      {
+        "bundle_path": "gameplay/localization_keys",
+        "candidate_sha": "05906562841e60876660553b58088ff5a0d32d9b",
+        "source": "data/gameplay/localization_keys.json",
+        "source_commit_sha": "20645a724bf0225859ce525f3e9fb1cfbeec1368"
+      },
+      {
+        "bundle_path": "gameplay/text",
+        "candidate_sha": "a511fa84174faff716686f44d78b7b5665948235",
+        "source": "data/gameplay/text.json",
+        "source_commit_sha": "c43ed4b2f473321ec8df96216f10d6fbc17c751f"
+      },
+      {
+        "bundle_path": "gameplay/script_metadata",
+        "candidate_sha": "fbc32a3e68a4aac4b826a5a841b12f9c052f034c",
+        "source": "data/gameplay/script_metadata.json",
+        "source_commit_sha": "0d36b184a85bafb21a18314485e3666ab4aee8bc"
+      },
+      {
+        "bundle_path": "gameplay/audio_metadata",
+        "candidate_sha": "bf91592748dcf4ed00cd410fded4bdc971e10a9f",
+        "source": "data/gameplay/audio_metadata.json",
+        "source_commit_sha": "56c893448d661ba91a2715d01f1292be5d3f232e"
+      },
+      {
+        "bundle_path": "gameplay/ui_metadata",
+        "candidate_sha": "fba56cb4be815baf9d37f34f0ea7773e16200055",
+        "source": "data/gameplay/ui_metadata.json",
+        "source_commit_sha": "292cf796728ed807aa67679d80ab64ed546b958d"
+      },
+      {
+        "bundle_path": "gameplay/chobi_assets",
+        "candidate_sha": "9bfec6e2e2eb4a5a2b44bfc8333d7b7fcb912202",
+        "source": "data/gameplay/chobi_assets.json",
+        "source_commit_sha": "1466eccf3d062e9044fe393f4084270d8373adfe"
+      },
+      {
+        "bundle_path": "gameplay/curves",
+        "candidate_sha": "f9f7477f9aad5e3d78eb298314da782f8eb90b65",
+        "source": "data/gameplay/curves.json",
+        "source_commit_sha": "186bcc07fbedceb235094a1fc50055cf634a8a44"
+      },
+      {
+        "bundle_path": "gameplay/fam_animations",
+        "candidate_sha": "5ce7df6c6e9b60299dfdd8ceb4f11985c10dba10",
+        "source": "data/gameplay/fam_animations.json",
+        "source_commit_sha": "e04be19b699b5a57d0747dc6a5cc649cdac3d731"
+      },
+      {
+        "bundle_path": "gameplay/fam_mouth_table",
+        "candidate_sha": "18378d8181b49984492f44dc2a7e0c63583f17cd",
+        "source": "data/gameplay/fam_mouth_table.json",
+        "source_commit_sha": "6db4614f1e2441be6ec70f74485c34e348986154"
+      },
+      {
+        "bundle_path": "gameplay/level_looks",
+        "candidate_sha": "d4af4268d59cf4fbb1fa5f1d4494639806f23aab",
+        "source": "data/gameplay/level_looks.json",
+        "source_commit_sha": "15247b826053ddbce139bfcfbe2a8c80ae8d1d3b"
+      },
+      {
+        "bundle_path": "gameplay/nega_pulse",
+        "candidate_sha": "86342889ed56f85a9d33e9b35a91bc5100d4233d",
+        "source": "data/gameplay/nega_pulse.json",
+        "source_commit_sha": "bd23813ed929bb96c073690c871cf929f560501c"
+      },
+      {
+        "bundle_path": "gameplay/tips",
+        "candidate_sha": "93954d29fa41a915476ad4648f750ba5abaad332",
+        "source": "data/gameplay/tips.json",
+        "source_commit_sha": "b66328ed9b9c8270fc139e698082999c80bfac8e"
+      },
+      {
+        "bundle_path": "gameplay/asset_census",
+        "candidate_sha": "8f45b5339962009778e7ee9d138804c11f593c0a",
+        "source": "data/gameplay/asset_census.json",
+        "source_commit_sha": "ac20d97de4e8abb3dc48129fbd36796d2745664b"
+      },
+      {
+        "bundle_path": "gameplay/diagnostics",
+        "candidate_sha": "7ecb171ffcfb6c3869ee9bb451048c42e386a49a",
+        "source": "data/gameplay/diagnostics.json",
+        "source_commit_sha": "258f55786c18a89293ca8b45bbfa71459a5a4b63"
+      }
+    ],
+    "entries_mapped": 34,
+    "fragment_pins": {
+      "analysis/audio/audio_fragment.json": {
+        "candidate": "diff",
+        "source_commit": "diff"
+      },
+      "analysis/config/config_fragment.json": {
+        "candidate": "match",
+        "source_commit": "match"
+      },
+      "analysis/flipbooks/flipbook_fragment.json": {
+        "candidate": "match",
+        "source_commit": "match"
+      },
+      "analysis/fonts/font_atlas_fragment.json": {
+        "candidate": "match",
+        "source_commit": "match"
+      },
+      "analysis/fonts/font_fragment.json": {
+        "candidate": "match",
+        "source_commit": "match"
+      },
+      "analysis/gameplay/gameplay_fragment.json": {
+        "candidate": "diff",
+        "source_commit": "match"
+      },
+      "analysis/gameplay/story_fragment.json": {
+        "candidate": "match",
+        "source_commit": "match"
+      },
+      "analysis/localization/localization_fragment.json": {
+        "candidate": "match",
+        "source_commit": "match"
+      },
+      "analysis/models/model_fragment.json": {
+        "candidate": "match",
+        "source_commit": "match"
+      },
+      "analysis/textures/texture_fragment.json": {
+        "candidate": "match",
+        "source_commit": "match"
+      },
+      "analysis/ui/ui_fragment.json": {
+        "candidate": "match",
+        "source_commit": "match"
+      },
+      "analysis/video/video_fragment_uniform720.json": {
+        "candidate": "match",
+        "source_commit": "match"
+      }
+    },
+    "fragment_pins_source_ok": false,
+    "samples": [
+      {
+        "bundle_path": "data/config/boot_config",
+        "codec": "none",
+        "raw_size": 43321,
+        "source": "data/config/boot_config.json"
+      },
+      {
+        "bundle_path": "gameplay/config",
+        "codec": "none",
+        "raw_size": 8675,
+        "source": "data/gameplay/config.json"
+      },
+      {
+        "bundle_path": "data/config/save_schema",
+        "codec": "none",
+        "raw_size": 49914,
+        "source": "data/config/save_schema.json"
+      }
+    ],
+    "source_commit": {
+      "checked": 34,
+      "missing": [],
+      "pin_checked": 32,
+      "pin_mismatch": [],
+      "pin_missing": [
+        "data/story/scripts",
+        "data/story/index"
+      ],
+      "sha_mismatch": [],
+      "size_mismatch": []
+    },
+    "status": "PASS"
+  },
+  "verdict": {
+    "blocked": [
+      "extracted_app0_byte_diff"
+    ],
+    "executed_checks_fail": 1,
+    "executed_checks_pass": 44,
+    "failed_check_ids": [
+      "lock.fragment_records_match_tree"
+    ],
+    "note": "static/tree-level audit only; extracted /app0 byte diff requires the package artifact; PS4 console execution not verified",
+    "overall": "MISMATCH"
+  }
+}
