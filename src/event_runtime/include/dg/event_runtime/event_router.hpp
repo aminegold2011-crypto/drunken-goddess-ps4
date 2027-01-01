@@ -17,9 +17,13 @@
 //
 // Lifecycle events (script_started/finished, choice_selected, external_*) and
 // control-flow events (if/switch/random/run_script/jump/log/call_function/
-// wait) are observed and counted, not dispatched. Generic `command` events
-// from the 4 unmapped BP_ChobiCommand_*_C classes are classified as
-// RouteCategory::Unknown and counted as generic gap events.
+// wait) are observed and counted, not dispatched. The 4 decoded
+// BP_ChobiCommand_*_C classes emit typed bp_addcoinbattlewin / bp_hidecoinui /
+// bp_showselectglassguide / bp_hideselectglassguide events classified as
+// RouteCategory::Ui; RuntimePresentationService applies their decoded
+// widget/latent-reward semantics to RuntimeState.presentation. Any `command`
+// event (unmapped generic class) is classified as RouteCategory::Unknown and
+// counted as a generic gap event.
 #pragma once
 
 #include <cstddef>
@@ -216,7 +220,9 @@ class RuntimeAudioService final : public AudioService {
 
 // Presentation service that records every routed presentation-category event
 // and applies the decoded ShowEnding/HideEnding (BCS_ChobiCommand_ShowEnding
-// 0x144d86610 / HideEnding 0x144d7f010) and fade_in/fade_out state to
+// 0x144d86610 / HideEnding 0x144d7f010), fade_in/fade_out, and the 4 decoded
+// BP_ChobiCommand_*_C command events (bp_addcoinbattlewin / bp_hidecoinui /
+// bp_showselectglassguide / bp_hideselectglassguide) to
 // RuntimeState.presentation.
 class RuntimePresentationService final : public PresentationService {
  public:

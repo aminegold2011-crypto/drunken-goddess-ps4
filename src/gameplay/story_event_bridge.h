@@ -13,10 +13,12 @@
 // Event routing is evidence-backed by the decoded story bundle payloads (see
 // analysis/gameplay/story_bundle.json and the EventRouter classification
 // table): dialogue/wait_next/... -> RuntimeDialogueService, achieve_ending ->
-// RuntimeSaveService, show_ending/hide_ending/fade_in/fade_out ->
-// RuntimePresentationService, play_bgm/stop_bgm/play_se/set_bgm_volume ->
-// RuntimeAudioService, start_search_mode/start_main_game/end_main_game/
-// apply_battle_start_bonus/... -> RuntimeGameplayService.
+// RuntimeSaveService, show_ending/hide_ending/fade_in/fade_out and the typed
+// bp_addcoinbattlewin/bp_hidecoinui/bp_showselectglassguide/
+// bp_hideselectglassguide events -> RuntimePresentationService, play_bgm/
+// stop_bgm/play_se/set_bgm_volume -> RuntimeAudioService,
+// start_search_mode/start_main_game/end_main_game/apply_battle_start_bonus/...
+// -> RuntimeGameplayService.
 #pragma once
 
 #include <map>

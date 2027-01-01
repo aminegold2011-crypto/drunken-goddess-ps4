@@ -1,0 +1,52 @@
+{
+  "schema": "dgps4.state_probe/1",
+  "tool": "tools/gameplay/state_probe",
+  "engine": {
+    "egame": "GAME_UE5_8"
+  },
+  "requested_count": 4,
+  "loaded_count": 4,
+  "failed_count": 0,
+  "probe_sha256": "e7e7b881d87334543fe2cc3afab9c8550caad29946e93e18831bfdfadb3f38df",
+  "original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "original_exe_bytes": 151393064,
+  "usmap_sha256": "d43af4f51953947968efc9240a9eb132e35e58495910d6eb671f879fc08ad0de",
+  "assets": [
+    {
+      "package": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin",
+      "asset_path": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.uasset",
+      "function_count": 2,
+      "widget_count": 0,
+      "export_count": 4
+    },
+    {
+      "package": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI",
+      "asset_path": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.uasset",
+      "function_count": 2,
+      "widget_count": 0,
+      "export_count": 4
+    },
+    {
+      "package": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideSelectGlassGuide",
+      "asset_path": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideSelectGlassGuide.uasset",
+      "function_count": 2,
+      "widget_count": 0,
+      "export_count": 4
+    },
+    {
+      "package": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowSelectGlassGuide",
+      "asset_path": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowSelectGlassGuide.uasset",
+      "function_count": 2,
+      "widget_count": 0,
+      "export_count": 4
+    }
+  ],
+  "decoded_semantics_source": "src/story/src/recovered_core_handlers.cpp + docs/gameplay/eventscript_vm_recovered.md",
+  "notes": [
+    "BP_ChobiCommand_AddCoinBattleWin_C entry 182: unguarded Array_Get(0); Pop Coin UI pc 310; Delay(0.5) linkage pc 26 pc 346; latent resume pc 26..136 CalcVictoryCoinReward then PlayerProgress AddCoin(reward); FinishExecute pc 15; Return pc 401",
+    "BP_ChobiCommand_HideCoinUI_C entry 279: Array_IsNotEmpty guard pc 88/139; Out Coin UI pc 208",
+    "BP_ChobiCommand_ShowSelectGlassGuide_C entry 301: Array_IsNotEmpty guard; SelectGlassGuide.StartIn() pc 208",
+    "BP_ChobiCommand_HideSelectGlassGuide_C entry 301: Array_IsNotEmpty guard; SelectGlassGuide.StartOut() pc 208",
+    "Default VM BpExecutionContext: main_game_widget_count=0 select_glass_guide_valid=true world/game_instance subsystems available victory_coin_reward=0; host-context injection remains open (owned by VM/runner integration)"
+  ]
+}
