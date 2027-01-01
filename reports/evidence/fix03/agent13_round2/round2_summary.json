@@ -1,0 +1,103 @@
+{
+ "agent": "agent-13",
+ "round": 2,
+ "task": "fix03",
+ "branch": "agent-13/help-fix03",
+ "pre_round2_head": "f6fb3c4cc998065d1cd2675fca320ed52bb045b2",
+ "owner_baseline_reviewed_round1": "fa616d3c56a9136029187b50a4b85e1a694a45bb",
+ "candidate_reviewed": {
+  "branch": "agent-60/help-fix03",
+  "head": "046538116b8b05ac838e299887f47fa443bc7ed3",
+  "tree": "a26b48531485347e2d0c4e81db0974a42654bd06",
+  "cherry_pick_on_owner": "f8a5d236",
+  "tree_equivalent_to_3ac74434": true,
+  "tree_04653811_vs_3ac74434": "differs only in reports/helpers/fix03-agent-60.md (4 lines report wording); 3ac74434 tree = 01f8a49ed543df8c7ac82cd908e67fb108093f17",
+  "owner_cherry_pick_tree": "01f8a49ed543df8c7ac82cd908e67fb108093f17 (identical to 3ac74434; differs from 04653811 only in reports/helpers/fix03-agent-60.md wording)"
+ },
+ "owner_branch_reviewed": {
+  "ref": "origin/agent-37/fix03",
+  "head": "8a4bf1317a0d870c5e085b37bda5af19b97a8685",
+  "tree": "d8ced507252c15d4bae663bb6f95cab4bddfc76e",
+  "core_files_identical_to_candidate_04653811": true,
+  "extra_vectors_blob_sha256": "52181bb535811b7c4fcd9fa4289ac9935889884efbaca85d8a4bc04696fad11e",
+  "owner_adds": [
+   "reports/tasks/fix03.md",
+   "reports/evidence/fix03/cpp_probe_fix03.*",
+   "reports/evidence/fix03/extra_m5_m6.*",
+   "reports/evidence/fix03/par03_*",
+   "476-vector downstream test/tool pins (agent4 oracle/static audit, agent45/signed, agent48 result composition, cleanroom inventory)"
+  ]
+ },
+ "exe": {
+  "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "size": 151393064,
+  "image_base": "0x140000000"
+ },
+ "repaired_extra_vectors": {
+  "file": "analysis/gameplay/p16_agent5_extra_vectors.json",
+  "sha256": "52181bb535811b7c4fcd9fa4289ac9935889884efbaca85d8a4bc04696fad11e",
+  "changed_vs_fa616d3c_baseline": 15,
+  "exe_verification": {
+   "script": "reports/evidence/fix03/agent13_round2/verify_extra_exe_a13.py",
+   "result": "reports/evidence/fix03/agent13_round2/extra_vectors_exe_verify.json",
+   "result_sha256": "40b5c0a021e8c200af75810d40fdc3f55d987e86390373fc1cdcb61ed086b39a",
+   "total": 15,
+   "match": 15,
+   "mismatch": 0,
+   "changed_ids": [
+    "A5_X47_add_coin_custom_cap_100",
+    "A5_X48_add_coin_zero_to_zero_noop",
+    "A5_X49_add_coin_to_zero_emits_coin_zero",
+    "A5_X50_add_coin_broadcast_gain_false",
+    "A5_X51_add_coin_negative_floor_zero",
+    "A5_X52_add_coin_saturates_int32_max",
+    "A5_X72_add_coin_default_cap_999_clamps_down",
+    "A5_X53_set_coin_negative_clamps_zero",
+    "A5_X54_set_coin_equal_custom_cap_noop",
+    "A5_X55_set_coin_above_custom_cap",
+    "A5_X65_apply_row_synth_clamps",
+    "A5_X66_apply_row_negative_alcoholmax",
+    "A5_X69_add_xp_29_run_consumed_cleared",
+    "A5_X70_add_xp_hard_mult15_difficulty_state",
+    "A5_X71_add_xp_negative_amount_clamp_and_run_consumed"
+   ],
+   "limitation": "level_up_params of A5_X70 not compared against exe memory because MakeLevelUpParamDiff 0x144e03bf0 is hooked to an empty TArray in the emulator; state/events/effective_xp/level/total_xp compared and match; level_up_params compared via C++ harness expected==actual."
+  }
+ },
+ "runs": {
+  "candidate_04653811": {
+   "adapted_197_probe": {
+    "match": 197,
+    "mismatch": 0,
+    "sha256": "0a84649b9361050401273a14ff5060df2fb758391186e0935eac744c24fc562d"
+   },
+   "p07_validate_exe": "OVERALL PASS 476/476, dossier 30/30, constants 111/111, exe 88/88 + 14/14",
+   "ctest_scoring": "4/4 Passed",
+   "conformance": "p07_476 476/476 PASS, extra 72/72 PASS",
+   "binaries": "dg_scoring_recovered_tests 476/476 + Overkill 19/19; facade 8/8; legacy scoring 17/17"
+  },
+  "branch_agent13_help_fix03_with_repaired_vectors": {
+   "adapted_197_probe": {
+    "match": 197,
+    "mismatch": 0,
+    "sha256": "771bc47be1715d9ed5a7e2c51a2dcf393c31d3f0edc9197d7c5e42dda70f78ce"
+   },
+   "p07_validate_exe": "OVERALL PASS 476/476, dossier 30/30, constants 111/111, exe 88/88 + 14/14",
+   "ctest_scoring": "4/4 Passed",
+   "conformance": "p07_414 476/476 PASS, extra 72/72 PASS",
+   "binaries": "dg_scoring_recovered_tests 476/476 + Overkill 19/19; facade 8/8; legacy scoring 17/17",
+   "note": "helper branch carries f6fb3c4c core (semantically identical to candidate) + repaired extra vectors + round-2 evidence; owner downstream pins intentionally not duplicated"
+  },
+  "owner_8a4bf131": {
+   "p07_validate_exe": "OVERALL PASS 476/476, dossier 30/30, constants 111/111, exe 88/88 + 14/14",
+   "ctest_scoring": "4/4 Passed",
+   "ctest_scoring_ui": "4/4 Passed",
+   "conformance": "p07_476 476/476 PASS, extra 72/72 PASS",
+   "binaries": "dg_scoring_recovered_tests 476/476 + Overkill 19/19; facade 8/8; legacy scoring 17/17; scoring_ui 4/4",
+   "python_tests": "test_p16_agent4_result_ui_audit 20/20 OK; test_p16_agent45_signed_number 8/8 OK; agent4 oracle --check OK (crosschecked 109/109, 0 diffs); agent4 static audit 366/366 checks, 0 failed"
+  }
+ },
+ "core_diff_candidate_vs_branch": "Semantics identical; differences are comments/docstrings plus H8_U09_014/015 vector naming/inputs (both 476/476 pass); emu_lib.py hook stub page address differs (0x51000000 vs 0x61000000) but both hook real _finite IAT 0x1468f2910.",
+ "verdict": "APPROVE/ADOPT: candidate 04653811 (cherry-picked as f8a5d236 on agent-37/fix03) and owner head 8a4bf131 pass every independent check on agent-13 RDP. All 15 repaired p16_agent5 extra-vector expectations independently match original-exe emulation (15/15 MATCH); owner head additionally passes all downstream refreshed pins (scoring 4/4, scoring_ui 4/4, agent4 python tests 20/20 + 8/8, oracle check 109/109, static audit 366/366)."
+}

@@ -1250,7 +1250,10 @@
     "return": 100,
     "state": {
      "alcohol_max": 0,
+     "alcohol_max_base": 0,
      "broadcast_flag": 1,
+     "cached_alcohol": 0,
+     "cached_alcohol_flag": 0,
      "coin": 100,
      "current_game_level": 1,
      "difficulty": 0,
@@ -1287,7 +1290,10 @@
     "return": 0,
     "state": {
      "alcohol_max": 0,
+     "alcohol_max_base": 0,
      "broadcast_flag": 0,
+     "cached_alcohol": 0,
+     "cached_alcohol_flag": 0,
      "coin": 0,
      "current_game_level": 1,
      "difficulty": 0,
@@ -1340,7 +1346,10 @@
     "return": 0,
     "state": {
      "alcohol_max": 0,
+     "alcohol_max_base": 0,
      "broadcast_flag": 1,
+     "cached_alcohol": 0,
+     "cached_alcohol_flag": 0,
      "coin": 0,
      "current_game_level": 1,
      "difficulty": 0,
@@ -1386,7 +1395,10 @@
     "return": 15,
     "state": {
      "alcohol_max": 0,
+     "alcohol_max_base": 0,
      "broadcast_flag": 1,
+     "cached_alcohol": 0,
+     "cached_alcohol_flag": 0,
      "coin": 15,
      "current_game_level": 1,
      "difficulty": 0,
@@ -1440,7 +1452,10 @@
     "return": 0,
     "state": {
      "alcohol_max": 0,
+     "alcohol_max_base": 0,
      "broadcast_flag": 1,
+     "cached_alcohol": 0,
+     "cached_alcohol_flag": 0,
      "coin": 0,
      "current_game_level": 1,
      "difficulty": 0,
@@ -1496,7 +1511,10 @@
     "return": 2147483647,
     "state": {
      "alcohol_max": 0,
+     "alcohol_max_base": 0,
      "broadcast_flag": 1,
+     "cached_alcohol": 0,
+     "cached_alcohol_flag": 0,
      "coin": 2147483647,
      "current_game_level": 1,
      "difficulty": 0,
@@ -1545,7 +1563,10 @@
     "return": 999,
     "state": {
      "alcohol_max": 0,
+     "alcohol_max_base": 0,
      "broadcast_flag": 1,
+     "cached_alcohol": 0,
+     "cached_alcohol_flag": 0,
      "coin": 999,
      "current_game_level": 1,
      "difficulty": 0,
@@ -1598,7 +1619,10 @@
     "return": 0,
     "state": {
      "alcohol_max": 0,
+     "alcohol_max_base": 0,
      "broadcast_flag": 1,
+     "cached_alcohol": 0,
+     "cached_alcohol_flag": 0,
      "coin": 0,
      "current_game_level": 1,
      "difficulty": 0,
@@ -1632,7 +1656,10 @@
     "return": 100,
     "state": {
      "alcohol_max": 0,
+     "alcohol_max_base": 0,
      "broadcast_flag": 0,
+     "cached_alcohol": 0,
+     "cached_alcohol_flag": 0,
      "coin": 100,
      "current_game_level": 1,
      "difficulty": 0,
@@ -1688,7 +1715,10 @@
     "return": 100,
     "state": {
      "alcohol_max": 0,
+     "alcohol_max_base": 0,
      "broadcast_flag": 1,
+     "cached_alcohol": 0,
+     "cached_alcohol_flag": 0,
      "coin": 100,
      "current_game_level": 1,
      "difficulty": 0,
@@ -2078,7 +2108,11 @@
    "expected": {
     "events": [
      [
-      "alcohol_max_changed",
+      "one_shot_flag_broadcast",
+      true
+     ],
+     [
+      "cached_alcohol_changed",
       [
        0,
        99
@@ -2087,7 +2121,10 @@
     ],
     "state": {
      "alcohol_max": 99,
-     "broadcast_flag": 0,
+     "alcohol_max_base": 0,
+     "broadcast_flag": 1,
+     "cached_alcohol": 99,
+     "cached_alcohol_flag": 0,
      "coin": 300,
      "current_game_level": 1,
      "difficulty": 0,
@@ -2130,16 +2167,16 @@
    "expected": {
     "events": [
      [
-      "alcohol_max_changed",
-      [
-       5,
-       0
-      ]
+      "one_shot_flag_broadcast",
+      true
      ]
     ],
     "state": {
      "alcohol_max": 0,
-     "broadcast_flag": 0,
+     "alcohol_max_base": 0,
+     "broadcast_flag": 1,
+     "cached_alcohol": 0,
+     "cached_alcohol_flag": 0,
      "coin": 300,
      "current_game_level": 1,
      "difficulty": 0,
@@ -2253,7 +2290,10 @@
     "run_before": 3,
     "state": {
      "alcohol_max": 0,
+     "alcohol_max_base": 0,
      "broadcast_flag": 1,
+     "cached_alcohol": 0,
+     "cached_alcohol_flag": 0,
      "coin": 300,
      "current_game_level": 1,
      "difficulty": 0,
@@ -2291,7 +2331,7 @@
       34
      ],
      [
-      "alcohol_max_changed",
+      "cached_alcohol_changed",
       [
        0,
        16
@@ -2338,7 +2378,10 @@
     "run_before": 0,
     "state": {
      "alcohol_max": 16,
+     "alcohol_max_base": 0,
      "broadcast_flag": 1,
+     "cached_alcohol": 16,
+     "cached_alcohol_flag": 0,
      "coin": 300,
      "current_game_level": 1,
      "difficulty": 1,
@@ -2393,7 +2436,10 @@
     "run_before": 5,
     "state": {
      "alcohol_max": 0,
+     "alcohol_max_base": 0,
      "broadcast_flag": 1,
+     "cached_alcohol": 0,
+     "cached_alcohol_flag": 0,
      "coin": 300,
      "current_game_level": 1,
      "difficulty": 0,

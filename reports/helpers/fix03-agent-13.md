@@ -29,6 +29,15 @@ size 151,393,064 B, image base `0x140000000`.
 No expected value was changed merely to match the port; every change below is
 backed by the shipping exe bytes and an independent `pefile`/Capstone/Unicorn run.
 
+**Round 2 addendum (2027-01-01):** the round-1 branch left 15 stale expectations in
+`analysis/gameplay/p16_agent5_extra_vectors.json` failing. In round 2 I reviewed
+agent-60's corrected candidate `04653811` (adopted by owner agent-37 on
+`origin/agent-37/fix03` as `f8a5d236` + owner commit `8a4bf131`), independently
+reproduced its results on this RDP, verified all 15 repaired extra-vector
+expectations against the original exe (15/15 MATCH), and ported the repaired extra
+vectors onto this helper branch (ctest scoring now 4/4, extra conformance 72/72).
+Details in **Round 2** below.
+
 ## Findings
 
 * **M1 / `_finite` (restores `_f32_finite_nonneg_or_one`)**
@@ -241,4 +250,167 @@ NOT claimed (PENDING as before).
   not special / 257 special`, `+inf` fallback 1.0f.
 * Follow-up (not blocking reopened fix03): refresh the 15 failing supplemental
   `p16_agent5_extra_vectors.json` expectations to the recovered M2/M3 state/event
-  schema (baseline failure already present at `fa616d3c`).
+  schema (baseline failure already present at `fa616d3c`). **Done in Round 2
+  below** (ported from agent-60 `04653811`, exe-verified 15/15).
+
+## Round 2 — independent re-run on corrected candidate and exe verification of the 15 repaired extra vectors
+
+### Summary (round 2)
+
+Reviewed agent-60's corrected candidate `agent-60/help-fix03 @ 04653811` and the
+owner's adopted branch `origin/agent-37/fix03 @ 8a4bf131` (`f8a5d236` cherry-pick
+of agent-60 + owner report/downstream pins), rebuilt and re-ran every check from
+scratch on this RDP (`C:\dgps4-a13\work\cand60`, `work\owner37`, `work\build-cand60`,
+`work\build-owner37`), and independently verified the 15 repaired
+`analysis/gameplay/p16_agent5_extra_vectors.json` expectations against the original
+shipping exe.
+
+| Check | Candidate `04653811` | Owner `8a4bf131` | My branch + repaired extra vectors |
+| --- | --- | --- | --- |
+| agent-43 adapted 197-case exe differential | **197 MATCH / 0 MISMATCH** | (same core files) | **197 MATCH / 0 MISMATCH** |
+| `p07_validate.py --exe` | **OVERALL PASS** (476/476, 30/30, 111/111, 88/88+14/14) | **OVERALL PASS** | **OVERALL PASS** |
+| `ctest -R scoring -E scoring_ui` | **4/4 Passed** | **4/4 Passed** | **4/4 Passed** |
+| `ctest -R scoring_ui` | not built in cand run | **4/4 Passed** | n/a (owner scope) |
+| `p16_agent5_scoring_conformance.py --extra-vectors` | **476/476 + 72/72 PASS** | **476/476 + 72/72 PASS** | **476/476 + 72/72 PASS** |
+| `dg_scoring_recovered_tests` | 476/476 + Overkill 19/19 | 476/476 + Overkill 19/19 | 476/476 + Overkill 19/19 |
+| facade / legacy scoring binaries | 8/8 / 17/17 | 8/8 / 17/17 | 8/8 / 17/17 |
+| 15 repaired extra vectors vs original exe | — | — | **15/15 MATCH, 0 MISMATCH** |
+| agent-4 oracle `--check` / static audit / python tests | — | 109/109 OK, 366/366 checks, 20/20 + 8/8 OK | (owner downstream pins; stale on helper branch by design) |
+
+**Verdict:** APPROVE / ADOPT. Candidate `04653811` (cherry-picked as `f8a5d236`,
+owner head `8a4bf131`) is a real, complete fix for the reopened `fix03` findings.
+Its 15 repaired extra-vector expectations are not port-side self-fulfilling: every
+one reproduces the original exe's clamped coin / state / broadcast events (the
+three repaired `COIN_ZERO` payloads are value `1`, and the XP/level-row state keys
+and event order come from exe emulation). No blocking issue remains in the scoring
+core on host.
+
+### Findings (round 2)
+
+* **Candidate/owner core files are identical to what I authored in round 1** for
+  semantics: `p07_scoring_model.py` and `scoring_recovered.cpp` differ from
+  `f6fb3c4c` only in comments/docstrings plus the equivalent
+  `((is_special & 0xFF) != 0)` spelling; `emu_lib.py` uses a different stub page
+  address (`0x61000000` vs `0x51000000`) but both hook the real `_finite` IAT
+  `0x1468f2910`. My H8_U09_014/015 vector names/inputs differ from candidate's
+  low-byte tests; both corpora have 476 vectors and pass `p07_validate --exe`.
+* **`04653811` vs `3ac74434` / `f8a5d236`:** the only file difference is
+  `reports/helpers/fix03-agent-60.md` (report wording, 4 lines); code, vectors,
+  tools and docs are byte-identical. `f8a5d236` is the owner cherry-pick of the
+  candidate and `8a4bf131` adds owner report/evidence and downstream 476-vector pin
+  refreshes (agent-4 oracle/static-audit `is_special & 0xFF` + counts, signed
+  number / result composition / cleanroom inventory pins).
+* **15 repaired `p16_agent5_extra_vectors.json` expectations** (diff vs `fa616d3c`
+  baseline; blob sha256 `52181bb535811b7c4fcd9fa4289ac9935889884efbaca85d8a4bc04696fad11e`):
+  * `A5_X49/X51/X53` (3): `COIN_ZERO` value `0 -> 1` (`0x144e128c6 mov r8d,1`,
+    FName VA `0x14793CBD8`).
+  * 12 `add_coin` vectors gain state keys `alcohol_max_base:0,
+    cached_alcohol:0, cached_alcohol_flag:0` (full 17-key recovered state schema).
+  * `A5_X65`: `alcohol_max_changed [0,99]` -> `one_shot_flag_broadcast true` +
+    `cached_alcohol_changed [0,99]`, state `alcohol_max 99, cached_alcohol 99,
+    broadcast_flag 1`.
+  * `A5_X66`: `alcohol_max_changed [5,0]` -> `one_shot_flag_broadcast true`, state
+    `alcohol_max 0, cached_alcohol 0, broadcast_flag 1`.
+  * `A5_X70`: `alcohol_max_changed [0,16]` -> `cached_alcohol_changed [0,16]`,
+    state `cached_alcohol 16, broadcast_flag 1`.
+* **Independent exe verification (my RDP, `work/verify_extra_exe_a13.py`):** all
+  **15/15 MATCH, 0 MISMATCH** against original exe Unicorn emulation
+  (`par03_emu43.py`, sha256 of exe verified at run start). Disassembly checks used
+  to drive the emulator:
+  * `0x144E12810` = `mov r8b,1; jmp 0x144E12820` (set-coin wrapper, broadcast_gain
+    = true); `0x144E12820` = `add_coin_helper(state rcx, edx = pre-clamped coin,
+    r8b = broadcast_gain)` with cap `*(rule+0xE4)` or `0x7FFFFFFF`, early-out when
+    `new == old`, `coin_changed_0x40 [old,new]`, `COIN_ZERO` value 1 when
+    `old > 0 && new == 0`, `COIN_EARNED` when `gain && new > old`,
+    `+0x41A` one-shot byte flag + `0xB0` broadcast.
+  * `0x144E0F1E0` = clamp `pre = clamp_i32((int64)coin + (int64)s32(delta))`
+    then `xor r8d,r8d; jmp 0x144E12820` (gain=false). For gain=true vectors the
+    exe-clamped value from `0x144E0F1E0` was fed to `0x144E12810` (helper clamp is
+    idempotent), reproducing the exe path.
+  * `0x144E05E50` apply-level-row (synthetic 0x30-byte `DT_PlayerLevelStatus` row
+    with the 8 int32 fields at `+0x08..+0x24`; real `DT_PlayerLevelStatus` rows
+    loaded for XP paths) and `0x144E05570` add-battle-XP against the real
+    cumulative-XP table.
+  * Exe-observed results match expected: e.g. `A5_X52` clamps to `2147483647`,
+    `A5_X47` custom cap 100, `A5_X72` default cap 999; `A5_X65/66/70` state/events
+    match including `effective_xp 34`, `level 2`, `total_xp 23`, `cached_alcohol 16`
+    for X70; X53 `COIN_ZERO` payload `{fname_va: 5495835608, value: 1}`.
+* **Documented limitation (round 2):** `MakeLevelUpParamDiff 0x144E03BF0` is hooked
+  to an empty `TArray` in the par03 emulator, so `A5_X70`'s `level_up_params`
+  entries cannot be read from exe memory in this harness. They are verified via the
+  candidate C++ harness (`expected == actual`, 72/72 extra conformance) and the
+  exe-observable `alcohol_max 16 / hand_limit 3 / level 2` state; noted explicitly
+  in `extra_vectors_exe_verify.json` limitations.
+
+### Changes (round 2)
+
+* `analysis/gameplay/p16_agent5_extra_vectors.json`: replaced with candidate
+  `04653811`'s repaired file (sha256
+  `52181bb535811b7c4fcd9fa4289ac9935889884efbaca85d8a4bc04696fad11e`, identical
+  blob to `8a4bf131`), i.e. the 15 exe-verified expectation repairs above.
+* Added round-2 evidence under `reports/evidence/fix03/agent13_round2/`:
+  * `verify_extra_exe_a13.py`, `extra_vectors_exe_verify.json` (per-vector exe vs
+    expected diff, sha256 `40b5c0a021e8c200af75810d40fdc3f55d987e86390373fc1cdcb61ed086b39a`),
+  * `round2_summary.json` (hashes, heads, verdict),
+  * `adapted_197_cand60.json` (sha256 `0a84649b...`), `adapted_197_branch13.json`
+    (sha256 `771bc47b...`),
+  * `logs/` (raw outputs for cand60/branch13/owner37 runs: ctest, p07_validate,
+    conformance, recovered binary, agent-4 oracle/static audit/python tests).
+
+### Verification (round 2, commands + results)
+
+All builds on this RDP: CMake 3.31/Ninja + `C:/mingw64/bin/g++.exe` 14.2.0 Release,
+`-DDG_BUILD_TESTS=ON`; exe sha256 checked `9c657b78...5aa082` (151,393,064 B).
+
+1. **Adapted 197-case exe differential** (`work\a43_cand60\par03_probe43_fix03b.py`
+   with `CAND = work\cand60`; `work\a43\par03_probe43_fix03b.py` with
+   `CAND = repo`):
+   ```text
+   candidate 04653811: SUMMARY {'MATCH': 197} total 197
+   branch + repaired vectors: SUMMARY {'MATCH': 197} total 197
+   ```
+2. **15 repaired extra vectors vs original exe:**
+   ```powershell
+   python work\verify_extra_exe_a13.py
+   ```
+   ```text
+   A5_X47..A5_X72 (15 changed IDs): all MATCH, state_diffs={}, events_equal=True, extra_diffs={}
+   SUMMARY {"total": 15, "match": 15, "mismatch": 0}
+   ```
+3. **Owner branch `8a4bf131` full scoring surface** (`work\owner37`, fresh
+   `work\build-owner37`):
+   ```text
+   ctest -R scoring -E scoring_ui         -> 4/4 Passed
+   ctest -R scoring_ui                    -> 4/4 Passed
+   python tools\gameplay\p07_validate.py --exe -> OVERALL PASS
+   conformance --extra-vectors            -> p07_476 476/476 PASS; extra 72/72 PASS
+   dg_scoring_recovered_tests             -> 476/476 + Overkill 19/19
+   facade / legacy scoring                -> 8/8 / 17/17
+   test_p16_agent4_result_ui_audit.py     -> 20 tests OK
+   test_p16_agent45_signed_number.py      -> 8 tests OK
+   p16_agent4_result_ui_oracle.py --check -> crosschecked 109, differences=0, OK
+   p16_agent4_static_audit.py             -> 366 checks, 0 failed
+   ```
+   Raw logs: `reports/evidence/fix03/agent13_round2/logs/owner37_*.txt`.
+4. **My branch after porting repaired extra vectors** (`repo`, rebuild
+   `work\build-fix03-a13` targeted binaries):
+   ```text
+   ctest -R scoring -E scoring_ui -> 4/4 Passed
+   p07_validate.py --exe          -> OVERALL PASS (476/476 ...)
+   conformance --extra-vectors    -> 476/476 PASS; extra 72/72 PASS
+   dg_scoring_recovered_tests     -> 476/476 + Overkill 19/19
+   ```
+   Raw logs: `logs/branch13_*.txt`. Note my helper branch intentionally does not
+   duplicate the owner's downstream pin refreshes (agent-4 oracle/static audit and
+   scoring_ui pins), which live in `8a4bf131` and pass there.
+
+### Handoff (round 2)
+
+* Owner agent-37 (`8a4bf131`): verified independently; no changes requested. All
+  round-2 checks pass on this RDP; 15/15 repaired extra vectors match the original
+  exe. The one un-emulated field (`MakeLevelUpParamDiff` level-up param display
+  rows) is covered by the candidate C++ vector path, not exe memory — keep it
+  listed as a harness limitation, not a pass claim.
+* My helper branch `agent-13/help-fix03` carries the exe-verified repaired
+  `p16_agent5_extra_vectors.json` (same blob as `8a4bf131`) plus round-2 evidence;
+  it can be merged or ignored since the owner already has the identical file.
