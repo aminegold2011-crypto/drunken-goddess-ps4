@@ -1,0 +1,1446 @@
+{
+ "schema": "tam24-agent56-pushlist/1",
+ "base_rev3": "agent-38/tam12 taming/tam12/candidate @ 83a54ad0",
+ "mdrg_target_commit": "tam12/candidate @ 92e9bda107 (UNVERIFIED: MDRG repo 404/suspended; commit not in DG repo)",
+ "assumed_rev4_content": "tam12 candidate rev3 payload + 26 tam13 overrides; workflow bumped to overlay_revision 4 by phone integrator (per tam24 brief)",
+ "diff_vs_rev4_assumed": [
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/ActionOrderManager.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/ActionOrderManager.cs",
+   "action": "modify",
+   "old_sha256": "cb1c89c8a806ff032c9d5894ab3dc5176a73e60a26a1826a14badef36e68b927",
+   "new_sha256": "559a9e2f94abef6faf4221b6ccd957a00075e51f5486e072639a1446c426375c",
+   "bytes": 52651
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs",
+   "action": "modify",
+   "old_sha256": "79040dd99c6f55aa8f39321c76fe2fa94a9d581e48b8abb2f196b7d96cd151b0",
+   "new_sha256": "1e9b9c1e551b0b691bd5cfcedccd03ff0506a8cb384f79db25832b067286cc5c",
+   "bytes": 16007
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/BraPeekSlider.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/BraPeekSlider.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "e0817644ecf76b62ae5dbe21560a217fb23159df9167fcfb553e509bfe342a41",
+   "bytes": 14569
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/BubbleLine.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/BubbleLine.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "95d6b52adabc8bc8a795826dfd53085a3302dfca7095f549953a307a1005c800",
+   "bytes": 5310
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/ButtonHoverScale.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/ButtonHoverScale.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "4fdf375417219ceb65686efef683adea56192cb6c42e6fa50f0c6be4865020b1",
+   "bytes": 3656
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/CharacterInteractionMenu.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/CharacterInteractionMenu.cs",
+   "action": "modify",
+   "old_sha256": "6a96e335a4f6dddcbfc27d97a6cb430e80b43659c7d77787ece5d490aefe4923",
+   "new_sha256": "7dc56cf989f80eb6d837ddb5661ca47c40ab6f5dd84b009d5c9bf8806ce5a48c",
+   "bytes": 13511
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/CustomerManager.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/CustomerManager.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "0fed63a66b28c00fac036be695c0ded02a53db60ffccadbd44b13d865e3d2397",
+   "bytes": 5694
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/DemoShowcase.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/DemoShowcase.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "1d3ea3e89f9ab2776530c18eb0b94c014cddded1755e25e5fdd35ee9ae1069b1",
+   "bytes": 54429
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/DialogueManager.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/DialogueManager.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "46d63b6a1f9e6ef534c2b4d056f0acf4dce35d8143fdf0926251b320716a0f0c",
+   "bytes": 14259
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/FacePartTransitions.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/FacePartTransitions.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "24050e04f5e875a18c0b74347dab07f2ebd9519e77afa5b8262b66666cb26dee",
+   "bytes": 28396
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/FaceZoom.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/FaceZoom.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "ff51d7ca0d85884f03d56fb173ab82f8ca55a9b1d6644b0cf417c8d2fa905ade",
+   "bytes": 7513
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/FadeInOut.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/FadeInOut.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "ea6d087da79fa5f145086ae248b461e3ef4e0cd3a4d0bb2fdee4dac9086ab222",
+   "bytes": 6949
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/Hstatus1Manager.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/Hstatus1Manager.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "8ccfbad09a4c3821d5704b1db6d8e983d2b8787dbf5da825c69ae6a79d055bb6",
+   "bytes": 12377
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/LanguageManager.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/LanguageManager.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "630307be58ec8a7abf22e644f9c8ac4d76b0f92c6e4ea988e6dc6bf6ae7f2160",
+   "bytes": 8197
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/Lobby/DateSkip/DateSkipController.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/Lobby/DateSkip/DateSkipController.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "92080a76fac16e888023e82186485125ba2b97e34601a2e6d7f9ea952a3ba609",
+   "bytes": 27528
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/Lobby/DateSkip/DateSkipSidePanel.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/Lobby/DateSkip/DateSkipSidePanel.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "7c11781822cdc04bd78f8bf2973a1b27dfb6b29b8459dd0e6075c08810376161",
+   "bytes": 19707
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/ArinFaceScript.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/ArinFaceScript.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "cdc61f23a6a751f20f6846db005c4961bab1435a703ce288a5e12f737517bbff",
+   "bytes": 7150
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/ArinStandingLook.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/ArinStandingLook.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "24ce689ddfad866da3a5a2ef273c9187a5284f1e9654ef14606d4abb79fceb80",
+   "bytes": 6398
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/ChangingRoomManager.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/ChangingRoomManager.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "979d49aca5b7b1b38d68336a644103e6a28fc854b468e2b7542a59b7507b14ae",
+   "bytes": 45617
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LobbyLockerDoors.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LobbyLockerDoors.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "7ff76e2f28f8d553420ab794f66b73dfcb4430064741063865dde1a962661941",
+   "bytes": 8455
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerEntryDoor.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerEntryDoor.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "63541369465dc224033a2023bca190e4f9ea8b00d305770f162bf829caa5aa33",
+   "bytes": 5573
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerLobbyReturn.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerLobbyReturn.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "e4cdf3ea5a329525e2189f82305bfbf250a59ea515d822e0f8a889b57bd5b712",
+   "bytes": 16020
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/TimerGauge.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/TimerGauge.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "ee068cf7b68374ef3f0d665ba038aeacc111fa9e10b70bd2e45781058cf78e18",
+   "bytes": 5849
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/M1Massage.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/M1Massage.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "31a0a17393f4d6e44976c11e69ee43ca3b931692d2f3eee8939d0b3922694fa4",
+   "bytes": 17396
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/MRouteMassage.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/MRouteMassage.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "940c8114916a50b370c48607f674a8860073e5bfd83b905779452b9021d5f073",
+   "bytes": 18128
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/MapManager.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/MapManager.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "b4e03c6c05bfd713c61b180c382ff03f3727795fbcb04bad60a5b85f17602fae",
+   "bytes": 23393
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/MassageGaugeUI.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/MassageGaugeUI.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "c2ce8e853a910ead933e3cae7a2e43f8b9b63a4a4f9373cd20e0edb8f2cc36fb",
+   "bytes": 19726
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/MassageModeUI.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/MassageModeUI.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "fbead81a7a5c3b8c3de98de8cc960923303bdc105b58b1f895c08bc00476c50e",
+   "bytes": 8349
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/MassageRejection.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/MassageRejection.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "50f71458a898e56a385f976f6ccf84c0939ec27ff6b094432fb954cdad791b07",
+   "bytes": 5793
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/ModeRuleHint.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/ModeRuleHint.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "ba0719c5f717e870846aa6c63ffdc13efb2614058b5c0ec6e0d5ca74c6d30a5c",
+   "bytes": 10306
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/OrderSlotDrag.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/OrderSlotDrag.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "4cf079435e4185b08c7624e45aad9f95ac348a272213ab34caaa76ed542e269a",
+   "bytes": 5730
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/PainFlash.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/PainFlash.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "4e0b79899cb0ec3cb07e2593ec20d654d6113d3fd87834edc6a77c0456208d61",
+   "bytes": 11410
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/PlaybackSpeedButton.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/PlaybackSpeedButton.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "64fd31201c8a0b504c3edaeccf5a082ee6d65569edf94752c668fb7f35af2e8b",
+   "bytes": 14364
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/PoseChangeTalk.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/PoseChangeTalk.cs",
+   "action": "modify",
+   "old_sha256": "8c739cea804373c325ac69814e4edb5462c7881db72e24c5f202d74364eaa75f",
+   "new_sha256": "ccba074c2ebf25e05c9d9e7ec7a3bad13faa9fdb9365d959a1cdd17d9392329a",
+   "bytes": 10474
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/DanaAssShakeVisual.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/DanaAssShakeVisual.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "d268c282c4d5c5c8f2c961e81e9d006c2916b7ceb9114c9eece1c9d830717e1e",
+   "bytes": 5174
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/DanaExpressionRotator.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/DanaExpressionRotator.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "e02075d19392161f514d830224da030fe70136f60a4ae2196ade355ebbf64941",
+   "bytes": 4885
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/GameStateManager.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/GameStateManager.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "aae370b1c7f9bdf8a4a2420d13f39313c3c2df0f1112d4d8f01c90d977328d8c",
+   "bytes": 21239
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/GuestRoutineController.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/GuestRoutineController.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "779de78739d0b42ea43090a87120154f16cbc72e9a3eb2ae5570bf1ab88dcbca",
+   "bytes": 25092
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/PlayerController.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/PlayerController.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "0b91ce4635cb16c5f6e285e3baf61911c7b25225643aebec9f5972e657253696",
+   "bytes": 13654
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/TouchRefuseCoverRules.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/TouchRefuseCoverRules.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "2b532d1d5d3c54bef1fc14007b19fd5d03b0654232d00a6cd7f802e8f0d55d8e",
+   "bytes": 5566
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/Reception/Data/GameState.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/Reception/Data/GameState.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "2174041ef4e98208621e8f0d3d09ef29c3959b142cd695aad28d952ea7440021",
+   "bytes": 11917
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/Reception/UI/ObedienceLevelHint.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/ObedienceLevelHint.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "0bdaaa2ae2cae6e9c030db55956985bf5c082f30ba676e739095eb9994cab177",
+   "bytes": 9197
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/SaveLoadPanel.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/SaveLoadPanel.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "b35cfa89cf2eca3dd709dc70beb30897c13c67850adb607bc5174b8107d2ddb2",
+   "bytes": 5011
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/SaveSlot.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/SaveSlot.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "55d033bf5bc40304c526406c9bb7ad075e1e5ec9228161d2218fc7a3f957909f",
+   "bytes": 14682
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/StatusPageBuilder.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/StatusPageBuilder.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "9b5ecd90692171c54d41a8f5a8e0b097c479b8c06216254e9002a9a44b398483",
+   "bytes": 21278
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/SubPoseTogglePill.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/SubPoseTogglePill.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "c3952e729e56385d29d6b274c9cac80b18821d053fdd6eac6b2e4c1d3bf1726d",
+   "bytes": 14410
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark01_UGUI.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark01_UGUI.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "0fbf51c0622d447621277f92e525b5b19becf2c5578e5f0c798384a21ff04be5",
+   "bytes": 4440
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_TextSelector_A.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_TextSelector_A.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "99ae949798d95f827a9ca33b3eeed774cfb2f2203599ddab8245065a61114cb1",
+   "bytes": 4067
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/TipToast.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/TipToast.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "18fed37e3e857d2755dc6e5ff7a859bf2167834ec55baa3f6c7e9777265e7848",
+   "bytes": 3588
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Legal/CreditsMenu.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Legal/CreditsMenu.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "aa9e7c4ba11325b011e00b5dc36224b2d175a52cffcde52aaa982fc23ce3ea9c",
+   "bytes": 21898
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Legal/LicenseMenu.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Legal/LicenseMenu.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "f3282c3e6846a50ac103ea8aae501127dbd5a15777cb1e871ca16701928e8bd9",
+   "bytes": 7077
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/AnalPulse.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/AnalPulse.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "9c6f5d4039c975193ede8f9e0d251b49158f7c4e6535c4da16d9f80322adb74f",
+   "bytes": 9245
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatTable.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatTable.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "5f8a129bd56093fb1e2c91e8f0d24a8097a1abbcab76518f993bb5173153aac5",
+   "bytes": 6266
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChoiceOverlay.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChoiceOverlay.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "721ab7d9f0b3e978bcbb96f11daa0ba24fee37e1f7b255c1b2c334c4030db8e0",
+   "bytes": 10972
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/DanaLaundryDay.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/DanaLaundryDay.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "b97234f102ab6b898952abd5d7cb4b63b5b0019841ba64cef03a1eb07db5a0bb",
+   "bytes": 12208
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/EroUnlocks.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/EroUnlocks.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "7f84b030994a16e46cc4e3265bcf14418bcf0b0140ac7d8cbbfc9ae98b0614f2",
+   "bytes": 10720
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/FertilityIcon.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/FertilityIcon.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "6004321c6f441844fa2b1e91563e5cb77b086580548b78ccc527f887c2ebe479",
+   "bytes": 6094
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/FertilityPulse.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/FertilityPulse.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "ccd96f215fee4488265ce9d2aa15f4b006ddea99a5a5de48395fe457a73f6f78",
+   "bytes": 6549
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatus.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatus.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "355808a899bd78ba5194e42b9e6a7029e7f01b84d24981e7e2a4b5dedb22b384",
+   "bytes": 17213
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/LobbyEasterEggs.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/LobbyEasterEggs.cs",
+   "action": "modify",
+   "old_sha256": "0a0edadf6f5785c5016661bec1f63f56caa7e24f35aee25a45041c6af7c665a1",
+   "new_sha256": "d29cf0a0d6d9292707ed1e37588deeb08219dd5d68daa92442515c2a4ec207a7",
+   "bytes": 17888
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MapClickGuard.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MapClickGuard.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "445e28d3e3c4db2f8f66ad7431285fb364e33df0b0388ff3aef8e7e6b46ef2fc",
+   "bytes": 4093
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MeasureDatabasePage.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MeasureDatabasePage.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "c9e845c728ce80937b17cad9d305795b6b4dbd73bbecf60bc95c914831297e5e",
+   "bytes": 25015
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MeasureDetailPage.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MeasureDetailPage.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "6b6a0518808f3a98634edc4cfba897e189a7426f2a753088d7c05d7c420ac3c6",
+   "bytes": 45738
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/OpeningStageScript.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/OpeningStageScript.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "930a4bfdf4ed777a7736439b921b94cad9c525aee98aa498e68d3d3a6be74a71",
+   "bytes": 76762
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/SecretCodeWindow.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/SecretCodeWindow.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "e6a49de0066414dd760ee5e227ce75214757365b2787b13b71debcb169361c6b",
+   "bytes": 13175
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/SensitivityPage.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/SensitivityPage.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "54dc97292c7ee8e22af1b421263554848507df0b38532f35309c47f2bf3265fd",
+   "bytes": 18730
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/SpeakerFocus.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/SpeakerFocus.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "f7cd10fec169b74f524f874b6a9323888c7be3a0800af8bd84c6bf27a59df3d0",
+   "bytes": 12506
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/StandingFace.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/StandingFace.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "1101bdfe8d2bfd6d8f8a55a9d4a499140d0e0e8fb6599e5f08c57223716bfe9a",
+   "bytes": 9012
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/StartButtonGlow.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/StartButtonGlow.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "00125d7ed783070f02c9e53bebf7bda15bbf600cd842e828561a84c7c886b6b9",
+   "bytes": 8964
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Opening/OpeningCuts.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Opening/OpeningCuts.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "b8d381ac3bb5e7209875945d189a80c1ac56538e981896fef5a9ddefd60d97c6",
+   "bytes": 19507
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Opening/PlayerNameEntry.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Opening/PlayerNameEntry.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "b500a63d523765ec8c4690736d1ea90dc24afe437ce1ffcf6329da73c2c01a50",
+   "bytes": 21112
+  }
+ ],
+ "diff_vs_rev3": [
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/ActionListPanel.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/ActionListPanel.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "8d8058c4fac40fa49c4f62cbdbe76fdb79318a48f1918f157915b8bce71aeb35",
+   "bytes": 17873
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/ActionOrderManager.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/ActionOrderManager.cs",
+   "action": "modify",
+   "old_sha256": "cb1c89c8a806ff032c9d5894ab3dc5176a73e60a26a1826a14badef36e68b927",
+   "new_sha256": "559a9e2f94abef6faf4221b6ccd957a00075e51f5486e072639a1446c426375c",
+   "bytes": 52651
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs",
+   "action": "modify",
+   "old_sha256": "79040dd99c6f55aa8f39321c76fe2fa94a9d581e48b8abb2f196b7d96cd151b0",
+   "new_sha256": "1e9b9c1e551b0b691bd5cfcedccd03ff0506a8cb384f79db25832b067286cc5c",
+   "bytes": 16007
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/BraPeekSlider.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/BraPeekSlider.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "e0817644ecf76b62ae5dbe21560a217fb23159df9167fcfb553e509bfe342a41",
+   "bytes": 14569
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/BubbleLine.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/BubbleLine.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "95d6b52adabc8bc8a795826dfd53085a3302dfca7095f549953a307a1005c800",
+   "bytes": 5310
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/ButtonHoverScale.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/ButtonHoverScale.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "4fdf375417219ceb65686efef683adea56192cb6c42e6fa50f0c6be4865020b1",
+   "bytes": 3656
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/CharacterInteractionMenu.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/CharacterInteractionMenu.cs",
+   "action": "modify",
+   "old_sha256": "6a96e335a4f6dddcbfc27d97a6cb430e80b43659c7d77787ece5d490aefe4923",
+   "new_sha256": "7dc56cf989f80eb6d837ddb5661ca47c40ab6f5dd84b009d5c9bf8806ce5a48c",
+   "bytes": 13511
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/CustomerManager.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/CustomerManager.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "0fed63a66b28c00fac036be695c0ded02a53db60ffccadbd44b13d865e3d2397",
+   "bytes": 5694
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/DemoShowcase.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/DemoShowcase.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "1d3ea3e89f9ab2776530c18eb0b94c014cddded1755e25e5fdd35ee9ae1069b1",
+   "bytes": 54429
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/DialogueManager.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/DialogueManager.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "46d63b6a1f9e6ef534c2b4d056f0acf4dce35d8143fdf0926251b320716a0f0c",
+   "bytes": 14259
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/FacePartTransitions.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/FacePartTransitions.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "24050e04f5e875a18c0b74347dab07f2ebd9519e77afa5b8262b66666cb26dee",
+   "bytes": 28396
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/FaceZoom.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/FaceZoom.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "ff51d7ca0d85884f03d56fb173ab82f8ca55a9b1d6644b0cf417c8d2fa905ade",
+   "bytes": 7513
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/FadeInOut.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/FadeInOut.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "ea6d087da79fa5f145086ae248b461e3ef4e0cd3a4d0bb2fdee4dac9086ab222",
+   "bytes": 6949
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/Hstatus1Manager.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/Hstatus1Manager.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "8ccfbad09a4c3821d5704b1db6d8e983d2b8787dbf5da825c69ae6a79d055bb6",
+   "bytes": 12377
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/Hstatus2Manager.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/Hstatus2Manager.cs",
+   "action": "modify",
+   "old_sha256": "f18519654a571adbef2add816f57ce2496f44d278665de09b9a3232814a0b603",
+   "new_sha256": "7e88009b2836b56f504b7d234014c0a7ded07ce5e20dac33f5e1b7c5de6ae5c4",
+   "bytes": 9972
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/LanguageDefault.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/LanguageDefault.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "3057c7c11f15f8ceebeaa7bb70e78f8f7f85bdd6f16ae2ab21afb84d6bfc221c",
+   "bytes": 622
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/LanguageManager.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/LanguageManager.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "630307be58ec8a7abf22e644f9c8ac4d76b0f92c6e4ea988e6dc6bf6ae7f2160",
+   "bytes": 8197
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/LanguageSetting.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/LanguageSetting.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "07c3b96b94f0abb0e339b7adc324a61011f7c140f929f5d1fb5ae6b972bbb57d",
+   "bytes": 287
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/LineFormat.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/LineFormat.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "ed4856cf835d9d1d1d7065821e804978c90e552e0da74f496470da15c31919b2",
+   "bytes": 3623
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/Lobby/DateSkip/DateSkipController.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/Lobby/DateSkip/DateSkipController.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "92080a76fac16e888023e82186485125ba2b97e34601a2e6d7f9ea952a3ba609",
+   "bytes": 27528
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/Lobby/DateSkip/DateSkipSidePanel.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/Lobby/DateSkip/DateSkipSidePanel.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "7c11781822cdc04bd78f8bf2973a1b27dfb6b29b8459dd0e6075c08810376161",
+   "bytes": 19707
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/ArinFaceScript.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/ArinFaceScript.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "cdc61f23a6a751f20f6846db005c4961bab1435a703ce288a5e12f737517bbff",
+   "bytes": 7150
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/ArinStandingLook.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/ArinStandingLook.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "24ce689ddfad866da3a5a2ef273c9187a5284f1e9654ef14606d4abb79fceb80",
+   "bytes": 6398
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/ChangingRoomManager.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/ChangingRoomManager.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "979d49aca5b7b1b38d68336a644103e6a28fc854b468e2b7542a59b7507b14ae",
+   "bytes": 45617
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LobbyLockerDoors.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LobbyLockerDoors.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "7ff76e2f28f8d553420ab794f66b73dfcb4430064741063865dde1a962661941",
+   "bytes": 8455
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerEntryDoor.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerEntryDoor.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "63541369465dc224033a2023bca190e4f9ea8b00d305770f162bf829caa5aa33",
+   "bytes": 5573
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerLobbyReturn.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerLobbyReturn.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "e4cdf3ea5a329525e2189f82305bfbf250a59ea515d822e0f8a889b57bd5b712",
+   "bytes": 16020
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/SkillPathSet.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/SkillPathSet.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "135224b5c0331687beb8d50b5c7eb38799ae436d9a85deefce125edca817329f",
+   "bytes": 380
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/TimerGauge.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/TimerGauge.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "ee068cf7b68374ef3f0d665ba038aeacc111fa9e10b70bd2e45781058cf78e18",
+   "bytes": 5849
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/M1Massage.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/M1Massage.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "31a0a17393f4d6e44976c11e69ee43ca3b931692d2f3eee8939d0b3922694fa4",
+   "bytes": 17396
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/MRouteMassage.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/MRouteMassage.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "940c8114916a50b370c48607f674a8860073e5bfd83b905779452b9021d5f073",
+   "bytes": 18128
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/MapManager.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/MapManager.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "b4e03c6c05bfd713c61b180c382ff03f3727795fbcb04bad60a5b85f17602fae",
+   "bytes": 23393
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/MassageActionTable.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/MassageActionTable.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "6a9685a203ffb82b637dce35b4f3181f3104277de5c2f4320d2f84b22c1a0797",
+   "bytes": 5807
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/MassageGaugeUI.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/MassageGaugeUI.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "c2ce8e853a910ead933e3cae7a2e43f8b9b63a4a4f9373cd20e0edb8f2cc36fb",
+   "bytes": 19726
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/MassageModeUI.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/MassageModeUI.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "fbead81a7a5c3b8c3de98de8cc960923303bdc105b58b1f895c08bc00476c50e",
+   "bytes": 8349
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/MassageRejection.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/MassageRejection.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "50f71458a898e56a385f976f6ccf84c0939ec27ff6b094432fb954cdad791b07",
+   "bytes": 5793
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/MeasureManager.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/MeasureManager.cs",
+   "action": "modify",
+   "old_sha256": "b23f210f615e772b3685a836a9ff401bd05616531e024f44235e1b29d8e7089a",
+   "new_sha256": "fa28714ff0de0cfe491c648e7a07e89cc3a35cf1ffaef5ff5ae78cc84b4605d8",
+   "bytes": 6216
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/ModeRuleHint.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/ModeRuleHint.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "ba0719c5f717e870846aa6c63ffdc13efb2614058b5c0ec6e0d5ca74c6d30a5c",
+   "bytes": 10306
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/OrderSlotDrag.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/OrderSlotDrag.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "4cf079435e4185b08c7624e45aad9f95ac348a272213ab34caaa76ed542e269a",
+   "bytes": 5730
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/PainFlash.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/PainFlash.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "4e0b79899cb0ec3cb07e2593ec20d654d6113d3fd87834edc6a77c0456208d61",
+   "bytes": 11410
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/PlaybackSpeedButton.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/PlaybackSpeedButton.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "64fd31201c8a0b504c3edaeccf5a082ee6d65569edf94752c668fb7f35af2e8b",
+   "bytes": 14364
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/PoseChangeTalk.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/PoseChangeTalk.cs",
+   "action": "modify",
+   "old_sha256": "8c739cea804373c325ac69814e4edb5462c7881db72e24c5f202d74364eaa75f",
+   "new_sha256": "ccba074c2ebf25e05c9d9e7ec7a3bad13faa9fdb9365d959a1cdd17d9392329a",
+   "bytes": 10474
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/DanaAssShakeVisual.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/DanaAssShakeVisual.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "d268c282c4d5c5c8f2c961e81e9d006c2916b7ceb9114c9eece1c9d830717e1e",
+   "bytes": 5174
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/DanaBikuBlink.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/DanaBikuBlink.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "8bc689ed6dc2c1d7796bc8ec0dc9c4ad34a1e57054e48d282a39c6b0adc888f0",
+   "bytes": 2117
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/DanaExpressionRotator.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/DanaExpressionRotator.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "e02075d19392161f514d830224da030fe70136f60a4ae2196ade355ebbf64941",
+   "bytes": 4885
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/GameStateManager.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/GameStateManager.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "aae370b1c7f9bdf8a4a2420d13f39313c3c2df0f1112d4d8f01c90d977328d8c",
+   "bytes": 21239
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/GuestRoutineController.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/GuestRoutineController.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "779de78739d0b42ea43090a87120154f16cbc72e9a3eb2ae5570bf1ab88dcbca",
+   "bytes": 25092
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/PlayerController.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/PlayerController.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "0b91ce4635cb16c5f6e285e3baf61911c7b25225643aebec9f5972e657253696",
+   "bytes": 13654
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/PoseOutfitMapper.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/PoseOutfitMapper.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "d6a06e0fafb8f226b81d556071df4018c506d5b0d98a67aa57a601d400333394",
+   "bytes": 692
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/SfxManager.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/SfxManager.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "03db08a1c07ff932b170b314ad71dc041fbf6e70ead6fe78d7cdec9310410e82",
+   "bytes": 1501
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/StrainResolver.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/StrainResolver.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "00b5ab430b365cb0e206391a7234af11941f999c812cb4fc0af30ff68222ef79",
+   "bytes": 2441
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/TouchRefuseCoverRules.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/TouchRefuseCoverRules.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "2b532d1d5d3c54bef1fc14007b19fd5d03b0654232d00a6cd7f802e8f0d55d8e",
+   "bytes": 5566
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/Reception/Data/GameState.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/Reception/Data/GameState.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "2174041ef4e98208621e8f0d3d09ef29c3959b142cd695aad28d952ea7440021",
+   "bytes": 11917
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/Reception/Data/MenuDefinition.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/Reception/Data/MenuDefinition.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "5eedfc397e95849ebb89fd6e03a4f123ace45e5e959673ad9fce356a0b132ab4",
+   "bytes": 505
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/Reception/UI/FirstVisitGuideUI.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/FirstVisitGuideUI.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "1cb73fff98640211379fa19ec293acb524e95c3b0b75857a42de9e093972d0b7",
+   "bytes": 3124
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/Reception/UI/ObedienceLevelHint.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/ObedienceLevelHint.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "0bdaaa2ae2cae6e9c030db55956985bf5c082f30ba676e739095eb9994cab177",
+   "bytes": 9197
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/SaveLoadPanel.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/SaveLoadPanel.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "b35cfa89cf2eca3dd709dc70beb30897c13c67850adb607bc5174b8107d2ddb2",
+   "bytes": 5011
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/SaveSlot.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/SaveSlot.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "55d033bf5bc40304c526406c9bb7ad075e1e5ec9228161d2218fc7a3f957909f",
+   "bytes": 14682
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/SoundManager.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/SoundManager.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "1f50009ff39079f8928a91f8857dd51df9da97e0efbd8915d8deae76a7258c8d",
+   "bytes": 4028
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/StatusPageBuilder.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/StatusPageBuilder.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "9b5ecd90692171c54d41a8f5a8e0b097c479b8c06216254e9002a9a44b398483",
+   "bytes": 21278
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/SubPoseTogglePill.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/SubPoseTogglePill.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "c3952e729e56385d29d6b274c9cac80b18821d053fdd6eac6b2e4c1d3bf1726d",
+   "bytes": 14410
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark01_UGUI.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark01_UGUI.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "0fbf51c0622d447621277f92e525b5b19becf2c5578e5f0c798384a21ff04be5",
+   "bytes": 4440
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark04.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark04.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "96d9f490089182fb30d5e4f01d7326524c582d790417b4e86184afd196d29ce9",
+   "bytes": 2805
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/SimpleScript.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/SimpleScript.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "5b2ce967dd317c534e533371c3d35fa87adf83fcfba7a1300d3b63e85f33d16b",
+   "bytes": 1072
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_TextSelector_A.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_TextSelector_A.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "99ae949798d95f827a9ca33b3eeed774cfb2f2203599ddab8245065a61114cb1",
+   "bytes": 4067
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_UiFrameRateCounter.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_UiFrameRateCounter.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "854e4d32a612a64b1241b3def829a521be0a58e9ae8362f1eaff74b34857d856",
+   "bytes": 5772
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/TipToast.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/TipToast.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "18fed37e3e857d2755dc6e5ff7a859bf2167834ec55baa3f6c7e9777265e7848",
+   "bytes": 3588
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/GameVersion.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/GameVersion.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "4aeedaabb1290f88cdb298103bafb9dc4fe6a091bf319e73a6fe278e167ccb5c",
+   "bytes": 508
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Legal/CreditsMenu.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Legal/CreditsMenu.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "aa9e7c4ba11325b011e00b5dc36224b2d175a52cffcde52aaa982fc23ce3ea9c",
+   "bytes": 21898
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Legal/LicenseMenu.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Legal/LicenseMenu.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "f3282c3e6846a50ac103ea8aae501127dbd5a15777cb1e871ca16701928e8bd9",
+   "bytes": 7077
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/AnalPulse.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/AnalPulse.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "9c6f5d4039c975193ede8f9e0d251b49158f7c4e6535c4da16d9f80322adb74f",
+   "bytes": 9245
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ArinChat.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ArinChat.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "8baeac183dd934913c24a63f7eeb3665625457a2162111ba168fdeb81265e2e1",
+   "bytes": 6712
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageBox.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageBox.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "051b9f83a1720f3980b951e4292afc34e680aea92b0a1e740d9673278a11dfd1",
+   "bytes": 5391
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageCast.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageCast.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "3f9ac8ccbb3d7fb662f0186af187d04a763e52fb7b420a107c9b22fd07f7f3d7",
+   "bytes": 452
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageSettings.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageSettings.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "280ffa932599b3ca185b82c979c7c8062ecae88d388335bcc2d0388bae5ad219",
+   "bytes": 427
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatState.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatState.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "9a9d4484e11f38c7c6d886063119c64be7149f0e1f1174a03e39b9be4a48ef6a",
+   "bytes": 477
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatTable.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatTable.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "5f8a129bd56093fb1e2c91e8f0d24a8097a1abbcab76518f993bb5173153aac5",
+   "bytes": 6266
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChoiceOverlay.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChoiceOverlay.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "721ab7d9f0b3e978bcbb96f11daa0ba24fee37e1f7b255c1b2c334c4030db8e0",
+   "bytes": 10972
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/DanaLaundryDay.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/DanaLaundryDay.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "b97234f102ab6b898952abd5d7cb4b63b5b0019841ba64cef03a1eb07db5a0bb",
+   "bytes": 12208
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/EroUnlocks.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/EroUnlocks.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "7f84b030994a16e46cc4e3265bcf14418bcf0b0140ac7d8cbbfc9ae98b0614f2",
+   "bytes": 10720
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/FertilityIcon.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/FertilityIcon.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "6004321c6f441844fa2b1e91563e5cb77b086580548b78ccc527f887c2ebe479",
+   "bytes": 6094
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/FertilityPulse.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/FertilityPulse.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "ccd96f215fee4488265ce9d2aa15f4b006ddea99a5a5de48395fe457a73f6f78",
+   "bytes": 6549
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatus.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatus.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "355808a899bd78ba5194e42b9e6a7029e7f01b84d24981e7e2a4b5dedb22b384",
+   "bytes": 17213
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/LaundryBasketTalk.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/LaundryBasketTalk.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "0903ae12d44d3dd3988e213e347761cefe5e48e2d793fd11284d28f8a8930834",
+   "bytes": 6486
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/LobbyEasterEggs.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/LobbyEasterEggs.cs",
+   "action": "modify",
+   "old_sha256": "0a0edadf6f5785c5016661bec1f63f56caa7e24f35aee25a45041c6af7c665a1",
+   "new_sha256": "d29cf0a0d6d9292707ed1e37588deeb08219dd5d68daa92442515c2a4ec207a7",
+   "bytes": 17888
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MapClickGuard.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MapClickGuard.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "445e28d3e3c4db2f8f66ad7431285fb364e33df0b0388ff3aef8e7e6b46ef2fc",
+   "bytes": 4093
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MapHitArea.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MapHitArea.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "02e9085363409ca0de667d48b2a1a29aad0d96bff700a39b67340fbe7cd1f2c9",
+   "bytes": 2468
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MeasureDatabasePage.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MeasureDatabasePage.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "c9e845c728ce80937b17cad9d305795b6b4dbd73bbecf60bc95c914831297e5e",
+   "bytes": 25015
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MeasureDetailPage.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MeasureDetailPage.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "6b6a0518808f3a98634edc4cfba897e189a7426f2a753088d7c05d7c420ac3c6",
+   "bytes": 45738
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/OpeningStageScript.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/OpeningStageScript.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "930a4bfdf4ed777a7736439b921b94cad9c525aee98aa498e68d3d3a6be74a71",
+   "bytes": 76762
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/SecretCodeWindow.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/SecretCodeWindow.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "e6a49de0066414dd760ee5e227ce75214757365b2787b13b71debcb169361c6b",
+   "bytes": 13175
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/SensitivityPage.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/SensitivityPage.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "54dc97292c7ee8e22af1b421263554848507df0b38532f35309c47f2bf3265fd",
+   "bytes": 18730
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/SpeakerFocus.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/SpeakerFocus.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "f7cd10fec169b74f524f874b6a9323888c7be3a0800af8bd84c6bf27a59df3d0",
+   "bytes": 12506
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/StandingFace.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/StandingFace.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "1101bdfe8d2bfd6d8f8a55a9d4a499140d0e0e8fb6599e5f08c57223716bfe9a",
+   "bytes": 9012
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/StartButtonGlow.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/StartButtonGlow.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "00125d7ed783070f02c9e53bebf7bda15bbf600cd842e828561a84c7c886b6b9",
+   "bytes": 8964
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Opening/OpeningCuts.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Opening/OpeningCuts.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "b8d381ac3bb5e7209875945d189a80c1ac56538e981896fef5a9ddefd60d97c6",
+   "bytes": 19507
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Opening/PlayerNameEntry.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Opening/PlayerNameEntry.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "b500a63d523765ec8c4690736d1ea90dc24afe437ce1ffcf6329da73c2c01a50",
+   "bytes": 21112
+  }
+ ],
+ "metadata_files_to_update": [
+  {
+   "path": "taming-overrides/manifest.json",
+   "note": "regenerate with 537 payload entries, overlay_revision 5, wave-3 sources"
+  },
+  {
+   "path": "taming-overrides/README.md",
+   "note": "update contents/labels/revision 5"
+  },
+  {
+   "path": ".github/workflows/taming-ios.yml",
+   "note": "bump overlay_revision default and env fallback 3 (or 4) -> 5; missing in agent-43 candidate"
+  }
+ ],
+ "missing_from_merged_candidate_but_in_roslyn_tree": [
+  {
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/BodyPoseController.cs",
+   "source": "agent-59/tam02:taming/tam02/wip_partial/Assets/Scripts/Assembly-CSharp/BodyPoseController.cs (parse fixture)",
+   "sha256": "90115dff805701f756a86658997506625ffbded1d29fb8f43dadc905dcd2e670",
+   "bytes": 98051
+  },
+  {
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/SelfActions.cs",
+   "source": "agent-59/tam02:taming/tam02/wip_partial/Assets/Scripts/Assembly-CSharp/SelfActions.cs (parse fixture)",
+   "sha256": "bec960f8effcf8f102d4937f2b1e3faabfe8cdc374c4c578dfb2c3cc77e58ad0",
+   "bytes": 79916
+  },
+  {
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/FertilityCycle.cs",
+   "source": "agent-59/tam02:taming/tam02/wip_partial/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/FertilityCycle.cs (parse fixture)",
+   "sha256": "20a71712f7032a58427e4dd7c44ef6bc4a179fe4905ee09ca310c833e9179109",
+   "bytes": 37159
+  }
+ ],
+ "hold_items": [
+  {
+   "task": "tam22",
+   "branch": "origin/agent-57/tam22",
+   "branch_tip": "f2b6914208c381eebcae4059816f64ef065d1cd6",
+   "branch_file": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/M1Massage.cs",
+   "rel": "M1Massage.cs",
+   "sha256": "31a0a17393f4d6e44976c11e69ee43ca3b931692d2f3eee8939d0b3922694fa4",
+   "bytes": 17396,
+   "hypothesis": 9,
+   "canonical": true,
+   "baseline_sha256": "7307280039a98ec9692d9d9d55d7c472d7d817dfad7e327e7e576294614b9dcf",
+   "differs_from_baseline": true,
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/M1Massage.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/M1Massage.cs",
+   "in_tam12_rev3_overlay": false,
+   "tam12_rev3_sha256": null,
+   "in_tam13": false,
+   "a43_candidate_sha256": "31a0a17393f4d6e44976c11e69ee43ca3b931692d2f3eee8939d0b3922694fa4",
+   "a43_pushlist": {
+    "path": "Assets/Scripts/Assembly-CSharp/M1Massage.cs",
+    "action": "added",
+    "old_sha256": null,
+    "new_sha256": "31a0a17393f4d6e44976c11e69ee43ca3b931692d2f3eee8939d0b3922694fa4",
+    "bytes": 17396,
+    "source_task": "tam22",
+    "source_rel": "M1Massage.cs"
+   },
+   "matches_a43_candidate": true,
+   "flags": [
+    "HOLD_M1MASSAGE_MISSING_CTOR_RUNTIME_NRE_SEE_A42_A49"
+   ]
+  }
+ ],
+ "helper_only_adds": [
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/RageReaction.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/RageReaction.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "83b9d677211b33c41cdd7a25bc384fafa4d392f2c535f4494309c99fbba98a19",
+   "bytes": 26195,
+   "source": "tam20-helper",
+   "branch": "origin/agent-42/help-tam20",
+   "branch_tip": "825f78e816b6ddc35297165620869c25fe9d342b"
+  },
+  {
+   "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Opening/OpeningIntro.cs",
+   "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Opening/OpeningIntro.cs",
+   "action": "add",
+   "old_sha256": null,
+   "new_sha256": "a20e28e4fb06e4dcfa365ccc3487f3ca8288226d11057be7fd2ddc7409ef91cb",
+   "bytes": 31863,
+   "source": "tam22-helper",
+   "branch": "origin/agent-55/help-tam22",
+   "branch_tip": "acbc15d7aaa97ea1cc6b711770f7854a9d70d85c"
+  }
+ ]
+}

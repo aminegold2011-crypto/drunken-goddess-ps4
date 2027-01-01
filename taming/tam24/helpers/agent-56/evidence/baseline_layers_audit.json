@@ -1,0 +1,2839 @@
+{
+ "schema": "tam24-agent56-baseline-layers-audit/1",
+ "agent": "agent-56 (tam24 HELPER)",
+ "generated_utc": "2027-01-01T20:04:14Z",
+ "environment": {
+  "work_dir": "C:\\dgps4-a56\\work\\tam24_agent56",
+  "repo": "C:\\dgps4-a56\\repo",
+  "compile_real_sha256": "511469e61e98c1c59e2d1377cae1e7147dbe8ba71ffc3d64b1d504a3aeb0fe7a",
+  "verify_compile_sha256": "c81984a239f69067e8e9ec4734976ccb424183dd5e2d3f7d72aedc9b45df7616",
+  "harness_source": "C:\\taming\\taming_full.tgz (43,244,804 B copied from agent-60; tam13 calibrated tools identical to origin/agent-59/tam13:taming/tam13/tools/compile_real.py)",
+  "compile_real_tools_identical_to_tam13_branch_bytes": false,
+  "compile_real_content_identical_after_lf_normalization": true,
+  "compile_real_harness_bytes_crlf": 77,
+  "dotnet_host": "11.0.101",
+  "csc": "C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll",
+  "refs": 271,
+  "real_unsafe_sha256": "01748200f2400c742aa689f1f5101bd6298efdfd92c00c18f4fa473847235ba9"
+ },
+ "inputs": {
+  "raw388_count": 388,
+  "raw388_tree_digest_sha256_of_sha_rel_lines": "8487df391715e98e121db71fb537a4fa47fc0f8d979c772aa2fb81ce682514d0",
+  "parse_fixtures": [
+   "BodyPoseController.cs",
+   "FacePartTransitions.cs",
+   "SelfActions.cs",
+   "WRMY/Lobby/FertilityCycle.cs"
+  ],
+  "baseline_wave3_tree_digest_sha256_of_sha_rel_lines": "dabd497c632081b7af0d3f0e8425a2d4ec46ff6006c38f3e343390d473deadcb",
+  "branch_pins": {
+   "tam02": "agent-59/tam02 @ 39551715",
+   "tam09": "agent-38/tam09 @ 2b340958",
+   "tam10": "agent-9/tam10 @ 96667641",
+   "tam11": "agent-18/tam11 @ 5478b0fc",
+   "tam12": "agent-38/tam12 @ 83a54ad0",
+   "tam13": "agent-59/tam13 @ d25b476c",
+   "tam15": "origin/agent-49/tam15 @ c2966977",
+   "tam16": "origin/agent-52/tam16 @ c70f7b99",
+   "tam17": "origin/agent-58/tam17 @ 34908707",
+   "tam20": "origin/agent-59/tam20 @ 24e86cee",
+   "tam21": "origin/agent-60/tam21 @ dd894f7b",
+   "tam22": "origin/agent-57/tam22 @ f2b69142",
+   "tam23": "origin/agent-56/tam23 @ 6e3d23c6",
+   "helper_only_RageReaction": "agent-42/help-tam20 @ 825f78e8",
+   "helper_only_OpeningIntro": "agent-55/help-tam22 @ acbc15d7",
+   "a43_merged_candidate": "agent-43/help-tam24 @ 4b6d29f5",
+   "a49_m1massage_fix": "agent-49/help-tam24 @ 3e88496d"
+  }
+ },
+ "fresh_reconstruction": {
+  "command": "python C:\\taming\\tools\\verify_compile.py --raw388 C:\\taming\\raw388 --fixture-dir C:\\taming\\parse_fixtures --baseline tam02=... tam09=... tam10=... tam11=... tam12=... --tam13-overrides ... --work recon_work --out-dir recon_evidence",
+  "summary": {
+   "fresh_before": {
+    "errors": 13389,
+    "files_with_errors": 122,
+    "files_zero_error": 266,
+    "files_zero_error_zero_markers_field": 249,
+    "files_zero_error_zero_markers_true": 245,
+    "files_markers_zero": 249,
+    "markers_total": 24393,
+    "hard_markers_total": 0,
+    "hard_marker_files": [],
+    "rc": 1,
+    "sources": 388,
+    "refs": 271
+   },
+   "fresh_after": {
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers_field": 275,
+    "files_zero_error_zero_markers_true": 271,
+    "files_markers_zero": 275,
+    "markers_total": 23496,
+    "hard_markers_total": 0,
+    "hard_marker_files": [],
+    "rc": 1,
+    "sources": 388,
+    "refs": 271
+   },
+   "committed_before": {
+    "errors": 13389,
+    "files_with_errors": 122,
+    "files_zero_error": 266,
+    "files_zero_error_zero_markers_field": 249,
+    "files_zero_error_zero_markers_true": 245,
+    "files_markers_zero": 249,
+    "markers_total": 24393,
+    "hard_markers_total": 0,
+    "hard_marker_files": [],
+    "rc": 1,
+    "sources": 388,
+    "refs": 271
+   },
+   "committed_after": {
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers_field": 275,
+    "files_zero_error_zero_markers_true": 271,
+    "files_markers_zero": 275,
+    "markers_total": 23496,
+    "hard_markers_total": 0,
+    "hard_marker_files": [],
+    "rc": 1,
+    "sources": 388,
+    "refs": 271
+   }
+  },
+  "per_file_maps_equal_committed_tam13_evidence": {
+   "before_errors": true,
+   "before_markers": true,
+   "after_errors": true,
+   "after_markers": true,
+   "after_hard": true,
+   "before_hard": true
+  },
+  "reconstructed_after_tree_equals_baseline_wave3_388_of_388": true,
+  "diff_files_vs_baseline_wave3": [],
+  "compiles_cwd_artifact_note": "verify_compile.py invoked from WORK (parent of --work) makes csc emit cwd-relative error paths; compile_real.py only normalizes absolute paths, so per_file_errors keys are cwd-relative while per_file_markers keys are src-relative -> files_zero_error_zero_markers scalar counts markers==0 files (249/275) instead of true 245/271. Raw per-file maps still match committed tam13 compile_before/after exactly after normalization; errors/markers totals and delta unaffected.",
+  "tam13_committed_compile_before_after_summaries": {
+   "before": {
+    "errors": 13389,
+    "files_with_errors": 122,
+    "files_zero_error": 266,
+    "files_zero_error_zero_markers": 249,
+    "sources": 388,
+    "refs": 271
+   },
+   "after": {
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 275,
+    "sources": 388,
+    "refs": 271
+   }
+  },
+  "tam12_committed_clean_tree_compile_after": {
+   "errors": 13389,
+   "files_with_errors": 122,
+   "files_zero_error": 266,
+   "files_zero_error_zero_markers": 245,
+   "sources": 388,
+   "refs": 271
+  },
+  "errpos_with_markers0_before": [
+   "ActionOrderManager.cs",
+   "CharacterInteractionMenu.cs",
+   "PoseChangeTalk.cs",
+   "WRMY/Lobby/LobbyEasterEggs.cs"
+  ],
+  "errpos_with_markers0_after": [
+   "ActionOrderManager.cs",
+   "CharacterInteractionMenu.cs",
+   "PoseChangeTalk.cs",
+   "WRMY/Lobby/LobbyEasterEggs.cs"
+  ],
+  "zero_error_with_markers_before": {
+   "Cpp2ILInjected/Cpp2ILHelpers.cs": 1,
+   "Hstatus2Manager.cs": 4,
+   "LanguageDefault.cs": 1,
+   "LanguageSetting.cs": 1,
+   "LockerMiniGame/SkillPathSet.cs": 2,
+   "MeasureManager.cs": 10,
+   "PCManager.cs": 2,
+   "Reception/Controllers/DanaBikuBlink.cs": 2,
+   "Reception/Controllers/PoseOutfitMapper.cs": 1,
+   "Reception/Controllers/SfxManager.cs": 1,
+   "Reception/Data/MenuDefinition.cs": 2,
+   "Reception/Data/TouchEffectTable.cs": 8,
+   "Reception/Data/TouchPermissionTable.cs": 5,
+   "Reception/Data/TouchPoseTable.cs": 17,
+   "Reception/UI/FirstVisitGuideUI.cs": 6,
+   "TMPro/Examples/SimpleScript.cs": 3,
+   "TMPro/TMP_PhoneNumberValidator.cs": 3,
+   "WRMY/GameVersion.cs": 1,
+   "WRMY/Lobby/ChatStageCast.cs": 3,
+   "WRMY/Lobby/ChatStageSettings.cs": 2,
+   "WRMY/Lobby/ChatState.cs": 4
+  },
+  "zero_error_with_markers_after": {
+   "Cpp2ILInjected/Cpp2ILHelpers.cs": 1,
+   "PCManager.cs": 2,
+   "Reception/Data/TouchEffectTable.cs": 8,
+   "Reception/Data/TouchPermissionTable.cs": 5,
+   "Reception/Data/TouchPoseTable.cs": 17,
+   "TMPro/TMP_PhoneNumberValidator.cs": 3
+  }
+ },
+ "layer_composition": {
+  "layers": {
+   "fixtures": {
+    "root": "C:\\taming\\parse_fixtures\\Assets\\Scripts\\Assembly-CSharp",
+    "cs_files": 4,
+    "extra_not_in_raw388": [],
+    "byte_identical_to_raw388": 0
+   },
+   "tam02": {
+    "root": "C:\\dgps4-a56\\work\\tam24_agent56\\inputs\\tam02\\taming\\overrides\\Assets\\Scripts\\Assembly-CSharp",
+    "cs_files": 228,
+    "extra_not_in_raw388": [],
+    "byte_identical_to_raw388": 69
+   },
+   "tam09": {
+    "root": "C:\\dgps4-a56\\work\\tam24_agent56\\inputs\\tam09\\taming\\overrides\\Assets\\Scripts\\Assembly-CSharp",
+    "cs_files": 2,
+    "extra_not_in_raw388": [],
+    "byte_identical_to_raw388": 0
+   },
+   "tam10": {
+    "root": "C:\\dgps4-a56\\work\\tam24_agent56\\inputs\\tam10\\taming\\overrides\\Assets\\Scripts\\Assembly-CSharp",
+    "cs_files": 12,
+    "extra_not_in_raw388": [],
+    "byte_identical_to_raw388": 0
+   },
+   "tam11": {
+    "root": "C:\\dgps4-a56\\work\\tam24_agent56\\inputs\\tam11\\taming\\overrides\\Assets\\Scripts\\Assembly-CSharp",
+    "cs_files": 10,
+    "extra_not_in_raw388": [],
+    "byte_identical_to_raw388": 0
+   },
+   "tam12": {
+    "root": "C:\\dgps4-a56\\work\\tam24_agent56\\inputs\\tam12\\taming\\tam12\\candidate\\taming-overrides\\Assets\\Scripts\\Assembly-CSharp",
+    "cs_files": 253,
+    "extra_not_in_raw388": [],
+    "byte_identical_to_raw388": 67
+   },
+   "tam13": {
+    "root": "C:\\dgps4-a56\\work\\tam24_agent56\\inputs\\tam13\\taming\\overrides\\Assets\\Scripts\\Assembly-CSharp",
+    "cs_files": 26,
+    "extra_not_in_raw388": [],
+    "byte_identical_to_raw388": 0
+   }
+  },
+  "last_writer_counts": {
+   "tam02": 2,
+   "tam12": 251,
+   "tam13": 26,
+   "raw388": 105,
+   "fixtures": 4
+  },
+  "mismatches": [],
+  "collision_count": 249,
+  "overridden_paths": {
+   "LockerMiniGame/LockerHotspot.cs": [
+    "tam02",
+    "tam11",
+    "tam12"
+   ],
+   "ActionOrderManager.cs": [
+    "tam10",
+    "tam12"
+   ],
+   "AlphaFade.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "ArinBlinkController.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "ArinBlinkControllerSC.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "ArinController.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "ArinHonorific.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "ArinIdleTalk.cs": [
+    "tam10",
+    "tam12"
+   ],
+   "ArinSlapManager.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "ArinTolerance.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "ButtonLabelDim.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "ChapterTitle.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "CharacterInteractionMenu.cs": [
+    "tam10",
+    "tam12"
+   ],
+   "ChatController.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "ConfirmWindowManager.cs": [
+    "tam10",
+    "tam12"
+   ],
+   "CustomerSlot.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "DataManager.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "DateSkipDebug.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Dialogue.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "DialogueMarkup.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "DoorOpen.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "DropdownSample.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "EnvMapAnimator.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Fetish.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "GambleRoulette.cs": [
+    "tam11",
+    "tam12"
+   ],
+   "GameCalendar.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "GaugeBar.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "HoverTooltip.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Hstatus2Manager.cs": [
+    "tam02",
+    "tam12",
+    "tam13"
+   ],
+   "IntensityBadge.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "InteractionOptionButton.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "LanguageSettings.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "LanguageSprite.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Letterbox16x9.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "LinkManager.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "LoadingType.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Lobby/DateSkip/CalendarGridUI.cs": [
+    "tam09",
+    "tam12"
+   ],
+   "LobbyLanguageManager.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "LobbyMenuButton.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "LobbyUIManager.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "LocalizationFonts.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "LocalizedFont.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "LocalizedText.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "LockerData.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "LockerMiniGame/ComicCutPopup.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "LockerMiniGame/FitOneLine.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "LockerMiniGame/HintBubble.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "LockerMiniGame/LockerCutscene.cs": [
+    "tam11",
+    "tam12"
+   ],
+   "LockerMiniGame/LockerFlow.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "LockerMiniGame/LockerHotspotKind.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "LockerMiniGame/LockerOutOfOrderSign.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "LockerMiniGame/LockerResult.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "LockerMiniGame/LockerReturn.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "LockerMiniGame/LockerSkill.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "LockerMiniGame/LockerText.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "LockerMiniGame/LockerTexts.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "LockerMiniGame/LockerUiFx.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "LockerMiniGame/MazePath.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "LockerMiniGame/PointerInput.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "LockerMiniGame/RoomPhase.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "LockerMiniGame/ScrewView.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "LockerMiniGame/WomenRoomGate.cs": [
+    "tam10",
+    "tam12"
+   ],
+   "LockerType.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "LogoVoice.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "LogSystem.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "MapPlayerData.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "MassageActionInfo.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "MassageLevelEffects.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "MassagePartProgress.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "MassageProgress.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "MassageState.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "MassageStateManager.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "MeasureManager.cs": [
+    "tam02",
+    "tam12",
+    "tam13"
+   ],
+   "MenuButton.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "MSGInfoController.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "MTimingBar.cs": [
+    "tam10",
+    "tam12"
+   ],
+   "OpeningManager.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "PartNeglect.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "PCPowerToggle.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "PlayerData.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "PlayerManager.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "PointerOver.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "PointerOver2.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "PointerOver3.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "PointerOver4.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "PoseChangeTalk.cs": [
+    "tam11",
+    "tam12"
+   ],
+   "ProfileManager.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "PussyCutNarration.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Controllers/CommandRegistry.cs": [
+    "tam10",
+    "tam12"
+   ],
+   "Reception/Controllers/DanaController.cs": [
+    "tam10",
+    "tam12"
+   ],
+   "Reception/Controllers/DanaWorkVibrate.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Controllers/EndReason.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Controllers/ExpressionRotationMode.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Controllers/GuestSpawnInfo.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Controllers/GuestStep3FaceOverlay.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Controllers/LangManager.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Controllers/MenuRegistry.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Controllers/OngoingCommandRunner.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Controllers/OrderMenuBuilder.cs": [
+    "tam10",
+    "tam12"
+   ],
+   "Reception/Controllers/OutfitCoverRules.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Controllers/OutfitTransitionRules.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Controllers/OutfitTurnEffects.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Controllers/ReceptionDebugInitializer.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Controllers/ReceptionInitializer.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Controllers/SuspicionCalc.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Controllers/TouchMenuBuilder.cs": [
+    "tam11",
+    "tam12"
+   ],
+   "Reception/Controllers/TurnManager.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/ArousalLevel.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/B2Context.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/BodyArmGroup.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/CommandCategory.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/CommandDefinition.cs": [
+    "tam10",
+    "tam12"
+   ],
+   "Reception/Data/DanaPose.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/DanaPoseState.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/ExpressionCategory.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/ExpressionTokens.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/GuestActionState.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/GuestFace1State.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/GuestGameState.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/GuestGender.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/GuestRoute1Status.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/GuestServiceContext.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/GuestSlotState.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/GuestStep.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/LangCode.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/LanguageData.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/MasturbationType.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/MenuEntry.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/ObedienceCategory.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/ObedienceTier.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/OrgasmStage.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/OutfitHelper.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/OutfitState.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/PoseGroup.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/Reaction.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/ReactionThreshold.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/Route1Outcome.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/SexTempo.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/SubmissionLevel.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/TimeOption.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/TouchCategory.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/TouchEffect.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/TouchPermission.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/TouchPoseInfo.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Data/WeltsCalculator.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/UI/ChoiceButton.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/UI/ChoiceItem.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/UI/ChoiceUI.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/UI/CommandBox.cs": [
+    "tam10",
+    "tam12"
+   ],
+   "Reception/UI/CommandButton.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/UI/ExpFullPulse.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/UI/GuestInfoRow.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/UI/GuestInfoTable.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/UI/HeartGauge.cs": [
+    "tam11",
+    "tam12"
+   ],
+   "Reception/UI/HoverHintIcon.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/UI/LocalizedImage.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/UI/LocalizedText.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/UI/StatusHeartsUI.cs": [
+    "tam11",
+    "tam12"
+   ],
+   "Reception/UI/SystemLog.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/UI/SystemLogEntry.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/UI/TopInfoUI.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/UI/TransparencyToggle.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Utils/BlinkLoop.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Utils/DanaDebugUI.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Utils/DanaVoiceManager.cs": [
+    "tam10",
+    "tam12"
+   ],
+   "Reception/Utils/GameObjectUtils.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Utils/LangTester.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Utils/MultiToggle.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Utils/PingPongLoop.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Utils/PlayerDebugUI.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Utils/PoseGroupParser.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Utils/ReceptionBgmManager.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Utils/ReceptionSfxManager.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Utils/Sequence.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Utils/SequenceDemo.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Utils/SingleSlot.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Utils/SystemLogTester.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "Reception/Utils/TurnManagerDebugUI.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "RoundedSprite.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "SensitivesManager.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "SetActive.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "SleepCutAction.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "SleepCutActionMode.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "SleepCutActionTable.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "SMBarController.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "SMChoiceIcon.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "SMPointsBox.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "SpineClipRaycastFilter.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "StartManager.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "StatusPageOptions.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "StatusRow.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "StatusRowStyle.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "StatusText.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "TargetGroupFader.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "TargetManager.cs": [
+    "tam09",
+    "tam12"
+   ],
+   "TimeGaugeUI.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "TMPro/Examples/Benchmark01.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "TMPro/Examples/Benchmark02.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "TMPro/Examples/Benchmark03.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "TMPro/Examples/CameraController.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "TMPro/Examples/ObjectSpin.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "TMPro/Examples/ShaderPropAnimator.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "TMPro/Examples/SkewTextExample.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "TMPro/Examples/TeleType.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "TMPro/Examples/TextConsoleSimulator.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "TMPro/Examples/TextMeshProFloatingText.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "TMPro/Examples/TextMeshSpawner.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "TMPro/Examples/TMP_ExampleScript_01.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "TMPro/Examples/TMP_FrameRateCounter.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "TMPro/Examples/TMP_TextEventCheck.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "TMPro/Examples/TMP_TextInfoDebugTool.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "TMPro/Examples/TMP_TextSelector_B.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "TMPro/Examples/TMPro_InstructionOverlay.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "TMPro/Examples/VertexColorCycler.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "TMPro/Examples/VertexJitter.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "TMPro/Examples/VertexShakeA.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "TMPro/Examples/VertexShakeB.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "TMPro/Examples/VertexZoom.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "TMPro/Examples/WarpTextExample.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "TMPro/TMP_DigitValidator.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "TMPro/TMP_TextEventHandler.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "TutorialPopup.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "UISlideController.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "UIText.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "VibrationAnimation.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "WRMY/Achievements.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "WRMY/IAchievementBackend.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "WRMY/Legal/LicenseButtonHover.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "WRMY/Legal/TitleLanguageSelector.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "WRMY/Lobby/BlockedSpot.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "WRMY/Lobby/BlockedSpotLink.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "WRMY/Lobby/BreathingMesh.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "WRMY/Lobby/ChatEntry.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "WRMY/Lobby/ChatStage.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "WRMY/Lobby/ChoiceRowHover.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "WRMY/Lobby/DialogueSideLayout.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "WRMY/Lobby/HintTooltip.cs": [
+    "tam11",
+    "tam12"
+   ],
+   "WRMY/Lobby/LobbyEasterEggs.cs": [
+    "tam11",
+    "tam12"
+   ],
+   "WRMY/Lobby/LobbyPhaseDisplay.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "WRMY/Lobby/LockedHint.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "WRMY/Lobby/MapBreathing.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "WRMY/Lobby/PCDebugUnlock.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "WRMY/Lobby/PropHover.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "WRMY/Lobby/ShopStateVisibility.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "WRMY/Lobby/UITextLabel.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "WRMY/Lobby/XwitterIconBadge.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "WRMY/Lobby/XwitterPage.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "WRMY/Lobby/XwitterPost.cs": [
+    "tam02",
+    "tam12"
+   ],
+   "WRMY/VersionLabel.cs": [
+    "tam11",
+    "tam12"
+   ]
+  },
+  "note": "raw388 has 388 files; 4 are overridden in both before/after trees by parse fixtures (tam02 wip_partial), 249 paths are overridden by later baseline layers; final 388/388 hashes equal C:\\taming\\baseline_wave3."
+ },
+ "tam13_manifest_audit": {
+  "count": 26,
+  "all_numeric_checks_pass_before_after_zero_differs_raw": true,
+  "sha256_bytes_match_git_blob_lf": 19,
+  "sha256_bytes_match_crlf_working_tree": 7,
+  "crlf_mismatch_detail": [
+   {
+    "path": "ActionListPanel.cs",
+    "manifest_sha256": "f7b5e2155ec176129fd3e2a8f3fcc904f5591b5938345b4eb67590087a4d3f12",
+    "lf_sha256": "8d8058c4fac40fa49c4f62cbdbe76fdb79318a48f1918f157915b8bce71aeb35",
+    "lf_bytes": 17873,
+    "crlf_sha256": "f7b5e2155ec176129fd3e2a8f3fcc904f5591b5938345b4eb67590087a4d3f12",
+    "crlf_bytes": 18410,
+    "crlf_equals_manifest": true
+   },
+   {
+    "path": "LockerMiniGame/SkillPathSet.cs",
+    "manifest_sha256": "4ba5f5790f35489a68b66a494c2e4f788994ce42e1621d3556eea954b319497c",
+    "lf_sha256": "135224b5c0331687beb8d50b5c7eb38799ae436d9a85deefce125edca817329f",
+    "lf_bytes": 380,
+    "crlf_sha256": "4ba5f5790f35489a68b66a494c2e4f788994ce42e1621d3556eea954b319497c",
+    "crlf_bytes": 398,
+    "crlf_equals_manifest": true
+   },
+   {
+    "path": "Reception/Data/MenuDefinition.cs",
+    "manifest_sha256": "26b29ece5b33871569e4429968c0655d816d441e3e5b5b98bebff7c85855318e",
+    "lf_sha256": "5eedfc397e95849ebb89fd6e03a4f123ace45e5e959673ad9fce356a0b132ab4",
+    "lf_bytes": 505,
+    "crlf_sha256": "26b29ece5b33871569e4429968c0655d816d441e3e5b5b98bebff7c85855318e",
+    "crlf_bytes": 525,
+    "crlf_equals_manifest": true
+   },
+   {
+    "path": "Reception/UI/FirstVisitGuideUI.cs",
+    "manifest_sha256": "0913e9c8c4cc2ecf3b56025b7f4a2c165bf544c975d938f611bdafd4f1426bd5",
+    "lf_sha256": "1cb73fff98640211379fa19ec293acb524e95c3b0b75857a42de9e093972d0b7",
+    "lf_bytes": 3124,
+    "crlf_sha256": "0913e9c8c4cc2ecf3b56025b7f4a2c165bf544c975d938f611bdafd4f1426bd5",
+    "crlf_bytes": 3254,
+    "crlf_equals_manifest": true
+   },
+   {
+    "path": "TMPro/Examples/SimpleScript.cs",
+    "manifest_sha256": "8297d73db2fb16e46553e1c072d04c444ca7cb821451184d26c78b2e6097b287",
+    "lf_sha256": "5b2ce967dd317c534e533371c3d35fa87adf83fcfba7a1300d3b63e85f33d16b",
+    "lf_bytes": 1072,
+    "crlf_sha256": "8297d73db2fb16e46553e1c072d04c444ca7cb821451184d26c78b2e6097b287",
+    "crlf_bytes": 1105,
+    "crlf_equals_manifest": true
+   },
+   {
+    "path": "WRMY/Lobby/ChatStageSettings.cs",
+    "manifest_sha256": "c4e632231a3211df63bc0401b7a3fddd9b77466f91c53e8df672885f927ad8e3",
+    "lf_sha256": "280ffa932599b3ca185b82c979c7c8062ecae88d388335bcc2d0388bae5ad219",
+    "lf_bytes": 427,
+    "crlf_sha256": "c4e632231a3211df63bc0401b7a3fddd9b77466f91c53e8df672885f927ad8e3",
+    "crlf_bytes": 445,
+    "crlf_equals_manifest": true
+   },
+   {
+    "path": "WRMY/Lobby/LaundryBasketTalk.cs",
+    "manifest_sha256": "143e97dee4bb4b6740ce7aa5c8cd162cf2aecb72f0f995b942f3e61d6f122b60",
+    "lf_sha256": "0903ae12d44d3dd3988e213e347761cefe5e48e2d793fd11284d28f8a8930834",
+    "lf_bytes": 6486,
+    "crlf_sha256": "143e97dee4bb4b6740ce7aa5c8cd162cf2aecb72f0f995b942f3e61d6f122b60",
+    "crlf_bytes": 6663,
+    "crlf_equals_manifest": true
+   }
+  ],
+  "hypothesis_label_counts_total": 35,
+  "files_with_hypothesis_literal": 13,
+  "files_with_zero_hypothesis_literal": [
+   "Hstatus2Manager.cs",
+   "LanguageDefault.cs",
+   "LanguageSetting.cs",
+   "LockerMiniGame/SkillPathSet.cs",
+   "MeasureManager.cs",
+   "Reception/Controllers/DanaBikuBlink.cs",
+   "Reception/Controllers/PoseOutfitMapper.cs",
+   "Reception/Data/MenuDefinition.cs",
+   "TMPro/Examples/SimpleScript.cs",
+   "WRMY/GameVersion.cs",
+   "WRMY/Lobby/ChatStageCast.cs",
+   "WRMY/Lobby/ChatStageSettings.cs",
+   "WRMY/Lobby/ChatState.cs"
+  ],
+  "manifest_status_counts": {
+   "il_reconstructed_with_hypothesis": 13,
+   "il_reconstructed": 13
+  },
+  "spot_check_4_tiny_marker_only_overrides": {
+   "files": [
+    "LockerMiniGame/SkillPathSet.cs",
+    "Reception/Data/MenuDefinition.cs",
+    "TMPro/Examples/SimpleScript.cs",
+    "WRMY/Lobby/ChatStageSettings.cs"
+   ],
+   "finding": "Diffs inspected: each removes Cpp2ILHelpers.NoteDecompilerIssue(...) and reconstructs the ctor/Update body from IL (explicit field assignment, inline comment citing IL/RVA); no marker-farm deletion. They carry 0 literal HYPOTHESIS keyword but manifest status is il_reconstructed; 13/26 tam13 overrides are il_reconstructed with 0 HYPOTHESIS literal (all had 0 before-errors, marker-only)."
+  },
+  "scope_limitation": "Mechanical audit (hashes, counts, markers, hard markers, zero errors, delta conservation, blockers) only; independent IL-fidelity review of tam13's 26 overrides was not part of this slice (tam13 owner/helper evidence + 4-file spot check).",
+  "files": [
+   {
+    "path": "ActionListPanel.cs",
+    "sha256": "8d8058c4fac40fa49c4f62cbdbe76fdb79318a48f1918f157915b8bce71aeb35",
+    "bytes": 17873,
+    "hypothesis_labels": 16,
+    "status": "il_reconstructed_with_hypothesis",
+    "contributor": "agent-27 (helper branch agent-27/help-tam13 @08db98c2ff01a4d5ca8b7c73d91df7f9e180f444)",
+    "before_errors": 336,
+    "after_errors": 0,
+    "before_markers": 534,
+    "after_markers": 0,
+    "before_hard": 0,
+    "after_hard": 0,
+    "checks": {
+     "exists": true,
+     "sha_matches_manifest": false,
+     "bytes_matches_manifest": false,
+     "before_errors_match": true,
+     "after_errors_match": true,
+     "before_markers_match": true,
+     "after_markers_match": true,
+     "after_zero": true,
+     "differs_from_raw388": true
+    }
+   },
+   {
+    "path": "Hstatus2Manager.cs",
+    "sha256": "7e88009b2836b56f504b7d234014c0a7ded07ce5e20dac33f5e1b7c5de6ae5c4",
+    "bytes": 9972,
+    "hypothesis_labels": 0,
+    "status": "il_reconstructed",
+    "contributor": "agent-59 (owner)",
+    "before_errors": 0,
+    "after_errors": 0,
+    "before_markers": 4,
+    "after_markers": 0,
+    "before_hard": 0,
+    "after_hard": 0,
+    "checks": {
+     "exists": true,
+     "sha_matches_manifest": true,
+     "bytes_matches_manifest": true,
+     "before_errors_match": true,
+     "after_errors_match": true,
+     "before_markers_match": true,
+     "after_markers_match": true,
+     "after_zero": true,
+     "differs_from_raw388": true
+    }
+   },
+   {
+    "path": "LanguageDefault.cs",
+    "sha256": "3057c7c11f15f8ceebeaa7bb70e78f8f7f85bdd6f16ae2ab21afb84d6bfc221c",
+    "bytes": 622,
+    "hypothesis_labels": 0,
+    "status": "il_reconstructed",
+    "contributor": "agent-59 (owner)",
+    "before_errors": 0,
+    "after_errors": 0,
+    "before_markers": 1,
+    "after_markers": 0,
+    "before_hard": 0,
+    "after_hard": 0,
+    "checks": {
+     "exists": true,
+     "sha_matches_manifest": true,
+     "bytes_matches_manifest": true,
+     "before_errors_match": true,
+     "after_errors_match": true,
+     "before_markers_match": true,
+     "after_markers_match": true,
+     "after_zero": true,
+     "differs_from_raw388": true
+    }
+   },
+   {
+    "path": "LanguageSetting.cs",
+    "sha256": "07c3b96b94f0abb0e339b7adc324a61011f7c140f929f5d1fb5ae6b972bbb57d",
+    "bytes": 287,
+    "hypothesis_labels": 0,
+    "status": "il_reconstructed",
+    "contributor": "agent-59 (owner)",
+    "before_errors": 0,
+    "after_errors": 0,
+    "before_markers": 1,
+    "after_markers": 0,
+    "before_hard": 0,
+    "after_hard": 0,
+    "checks": {
+     "exists": true,
+     "sha_matches_manifest": true,
+     "bytes_matches_manifest": true,
+     "before_errors_match": true,
+     "after_errors_match": true,
+     "before_markers_match": true,
+     "after_markers_match": true,
+     "after_zero": true,
+     "differs_from_raw388": true
+    }
+   },
+   {
+    "path": "LineFormat.cs",
+    "sha256": "ed4856cf835d9d1d1d7065821e804978c90e552e0da74f496470da15c31919b2",
+    "bytes": 3623,
+    "hypothesis_labels": 1,
+    "status": "il_reconstructed_with_hypothesis",
+    "contributor": "agent-11 (helper branch agent-11/help-tam13 @8327f792396889b3cd7b0a50f4c987824e87f7b4)",
+    "before_errors": 34,
+    "after_errors": 0,
+    "before_markers": 37,
+    "after_markers": 0,
+    "before_hard": 0,
+    "after_hard": 0,
+    "checks": {
+     "exists": true,
+     "sha_matches_manifest": true,
+     "bytes_matches_manifest": true,
+     "before_errors_match": true,
+     "after_errors_match": true,
+     "before_markers_match": true,
+     "after_markers_match": true,
+     "after_zero": true,
+     "differs_from_raw388": true
+    }
+   },
+   {
+    "path": "LockerMiniGame/SkillPathSet.cs",
+    "sha256": "135224b5c0331687beb8d50b5c7eb38799ae436d9a85deefce125edca817329f",
+    "bytes": 380,
+    "hypothesis_labels": 0,
+    "status": "il_reconstructed",
+    "contributor": "agent-59 (owner)",
+    "before_errors": 0,
+    "after_errors": 0,
+    "before_markers": 2,
+    "after_markers": 0,
+    "before_hard": 0,
+    "after_hard": 0,
+    "checks": {
+     "exists": true,
+     "sha_matches_manifest": false,
+     "bytes_matches_manifest": false,
+     "before_errors_match": true,
+     "after_errors_match": true,
+     "before_markers_match": true,
+     "after_markers_match": true,
+     "after_zero": true,
+     "differs_from_raw388": true
+    }
+   },
+   {
+    "path": "MassageActionTable.cs",
+    "sha256": "6a9685a203ffb82b637dce35b4f3181f3104277de5c2f4320d2f84b22c1a0797",
+    "bytes": 5807,
+    "hypothesis_labels": 1,
+    "status": "il_reconstructed_with_hypothesis",
+    "contributor": "agent-11 (helper branch agent-11/help-tam13 @8327f792396889b3cd7b0a50f4c987824e87f7b4)",
+    "before_errors": 21,
+    "after_errors": 0,
+    "before_markers": 30,
+    "after_markers": 0,
+    "before_hard": 0,
+    "after_hard": 0,
+    "checks": {
+     "exists": true,
+     "sha_matches_manifest": true,
+     "bytes_matches_manifest": true,
+     "before_errors_match": true,
+     "after_errors_match": true,
+     "before_markers_match": true,
+     "after_markers_match": true,
+     "after_zero": true,
+     "differs_from_raw388": true
+    }
+   },
+   {
+    "path": "MeasureManager.cs",
+    "sha256": "fa28714ff0de0cfe491c648e7a07e89cc3a35cf1ffaef5ff5ae78cc84b4605d8",
+    "bytes": 6216,
+    "hypothesis_labels": 0,
+    "status": "il_reconstructed",
+    "contributor": "agent-59 (owner)",
+    "before_errors": 0,
+    "after_errors": 0,
+    "before_markers": 10,
+    "after_markers": 0,
+    "before_hard": 0,
+    "after_hard": 0,
+    "checks": {
+     "exists": true,
+     "sha_matches_manifest": true,
+     "bytes_matches_manifest": true,
+     "before_errors_match": true,
+     "after_errors_match": true,
+     "before_markers_match": true,
+     "after_markers_match": true,
+     "after_zero": true,
+     "differs_from_raw388": true
+    }
+   },
+   {
+    "path": "Reception/Controllers/DanaBikuBlink.cs",
+    "sha256": "8bc689ed6dc2c1d7796bc8ec0dc9c4ad34a1e57054e48d282a39c6b0adc888f0",
+    "bytes": 2117,
+    "hypothesis_labels": 0,
+    "status": "il_reconstructed",
+    "contributor": "agent-59 (owner)",
+    "before_errors": 0,
+    "after_errors": 0,
+    "before_markers": 2,
+    "after_markers": 0,
+    "before_hard": 0,
+    "after_hard": 0,
+    "checks": {
+     "exists": true,
+     "sha_matches_manifest": true,
+     "bytes_matches_manifest": true,
+     "before_errors_match": true,
+     "after_errors_match": true,
+     "before_markers_match": true,
+     "after_markers_match": true,
+     "after_zero": true,
+     "differs_from_raw388": true
+    }
+   },
+   {
+    "path": "Reception/Controllers/PoseOutfitMapper.cs",
+    "sha256": "d6a06e0fafb8f226b81d556071df4018c506d5b0d98a67aa57a601d400333394",
+    "bytes": 692,
+    "hypothesis_labels": 0,
+    "status": "il_reconstructed",
+    "contributor": "agent-59 (owner)",
+    "before_errors": 0,
+    "after_errors": 0,
+    "before_markers": 1,
+    "after_markers": 0,
+    "before_hard": 0,
+    "after_hard": 0,
+    "checks": {
+     "exists": true,
+     "sha_matches_manifest": true,
+     "bytes_matches_manifest": true,
+     "before_errors_match": true,
+     "after_errors_match": true,
+     "before_markers_match": true,
+     "after_markers_match": true,
+     "after_zero": true,
+     "differs_from_raw388": true
+    }
+   },
+   {
+    "path": "Reception/Controllers/SfxManager.cs",
+    "sha256": "03db08a1c07ff932b170b314ad71dc041fbf6e70ead6fe78d7cdec9310410e82",
+    "bytes": 1501,
+    "hypothesis_labels": 1,
+    "status": "il_reconstructed_with_hypothesis",
+    "contributor": "agent-59 (owner)",
+    "before_errors": 0,
+    "after_errors": 0,
+    "before_markers": 1,
+    "after_markers": 0,
+    "before_hard": 0,
+    "after_hard": 0,
+    "checks": {
+     "exists": true,
+     "sha_matches_manifest": true,
+     "bytes_matches_manifest": true,
+     "before_errors_match": true,
+     "after_errors_match": true,
+     "before_markers_match": true,
+     "after_markers_match": true,
+     "after_zero": true,
+     "differs_from_raw388": true
+    }
+   },
+   {
+    "path": "Reception/Controllers/StrainResolver.cs",
+    "sha256": "00b5ab430b365cb0e206391a7234af11941f999c812cb4fc0af30ff68222ef79",
+    "bytes": 2441,
+    "hypothesis_labels": 2,
+    "status": "il_reconstructed_with_hypothesis",
+    "contributor": "agent-11 (helper branch agent-11/help-tam13 @8327f792396889b3cd7b0a50f4c987824e87f7b4)",
+    "before_errors": 11,
+    "after_errors": 0,
+    "before_markers": 38,
+    "after_markers": 0,
+    "before_hard": 0,
+    "after_hard": 0,
+    "checks": {
+     "exists": true,
+     "sha_matches_manifest": true,
+     "bytes_matches_manifest": true,
+     "before_errors_match": true,
+     "after_errors_match": true,
+     "before_markers_match": true,
+     "after_markers_match": true,
+     "after_zero": true,
+     "differs_from_raw388": true
+    }
+   },
+   {
+    "path": "Reception/Data/MenuDefinition.cs",
+    "sha256": "5eedfc397e95849ebb89fd6e03a4f123ace45e5e959673ad9fce356a0b132ab4",
+    "bytes": 505,
+    "hypothesis_labels": 0,
+    "status": "il_reconstructed",
+    "contributor": "agent-59 (owner)",
+    "before_errors": 0,
+    "after_errors": 0,
+    "before_markers": 2,
+    "after_markers": 0,
+    "before_hard": 0,
+    "after_hard": 0,
+    "checks": {
+     "exists": true,
+     "sha_matches_manifest": false,
+     "bytes_matches_manifest": false,
+     "before_errors_match": true,
+     "after_errors_match": true,
+     "before_markers_match": true,
+     "after_markers_match": true,
+     "after_zero": true,
+     "differs_from_raw388": true
+    }
+   },
+   {
+    "path": "Reception/UI/FirstVisitGuideUI.cs",
+    "sha256": "1cb73fff98640211379fa19ec293acb524e95c3b0b75857a42de9e093972d0b7",
+    "bytes": 3124,
+    "hypothesis_labels": 3,
+    "status": "il_reconstructed_with_hypothesis",
+    "contributor": "agent-59 (owner)",
+    "before_errors": 0,
+    "after_errors": 0,
+    "before_markers": 6,
+    "after_markers": 0,
+    "before_hard": 0,
+    "after_hard": 0,
+    "checks": {
+     "exists": true,
+     "sha_matches_manifest": false,
+     "bytes_matches_manifest": false,
+     "before_errors_match": true,
+     "after_errors_match": true,
+     "before_markers_match": true,
+     "after_markers_match": true,
+     "after_zero": true,
+     "differs_from_raw388": true
+    }
+   },
+   {
+    "path": "SoundManager.cs",
+    "sha256": "1f50009ff39079f8928a91f8857dd51df9da97e0efbd8915d8deae76a7258c8d",
+    "bytes": 4028,
+    "hypothesis_labels": 1,
+    "status": "il_reconstructed_with_hypothesis",
+    "contributor": "agent-11 (helper branch agent-11/help-tam13 @8327f792396889b3cd7b0a50f4c987824e87f7b4)",
+    "before_errors": 2,
+    "after_errors": 0,
+    "before_markers": 18,
+    "after_markers": 0,
+    "before_hard": 0,
+    "after_hard": 0,
+    "checks": {
+     "exists": true,
+     "sha_matches_manifest": true,
+     "bytes_matches_manifest": true,
+     "before_errors_match": true,
+     "after_errors_match": true,
+     "before_markers_match": true,
+     "after_markers_match": true,
+     "after_zero": true,
+     "differs_from_raw388": true
+    }
+   },
+   {
+    "path": "TMPro/Examples/Benchmark04.cs",
+    "sha256": "96d9f490089182fb30d5e4f01d7326524c582d790417b4e86184afd196d29ce9",
+    "bytes": 2805,
+    "hypothesis_labels": 1,
+    "status": "il_reconstructed_with_hypothesis",
+    "contributor": "agent-11 (helper branch agent-11/help-tam13 @8327f792396889b3cd7b0a50f4c987824e87f7b4)",
+    "before_errors": 6,
+    "after_errors": 0,
+    "before_markers": 12,
+    "after_markers": 0,
+    "before_hard": 0,
+    "after_hard": 0,
+    "checks": {
+     "exists": true,
+     "sha_matches_manifest": true,
+     "bytes_matches_manifest": true,
+     "before_errors_match": true,
+     "after_errors_match": true,
+     "before_markers_match": true,
+     "after_markers_match": true,
+     "after_zero": true,
+     "differs_from_raw388": true
+    }
+   },
+   {
+    "path": "TMPro/Examples/SimpleScript.cs",
+    "sha256": "5b2ce967dd317c534e533371c3d35fa87adf83fcfba7a1300d3b63e85f33d16b",
+    "bytes": 1072,
+    "hypothesis_labels": 0,
+    "status": "il_reconstructed",
+    "contributor": "agent-59 (owner)",
+    "before_errors": 0,
+    "after_errors": 0,
+    "before_markers": 3,
+    "after_markers": 0,
+    "before_hard": 0,
+    "after_hard": 0,
+    "checks": {
+     "exists": true,
+     "sha_matches_manifest": false,
+     "bytes_matches_manifest": false,
+     "before_errors_match": true,
+     "after_errors_match": true,
+     "before_markers_match": true,
+     "after_markers_match": true,
+     "after_zero": true,
+     "differs_from_raw388": true
+    }
+   },
+   {
+    "path": "TMPro/Examples/TMP_UiFrameRateCounter.cs",
+    "sha256": "854e4d32a612a64b1241b3def829a521be0a58e9ae8362f1eaff74b34857d856",
+    "bytes": 5772,
+    "hypothesis_labels": 1,
+    "status": "il_reconstructed_with_hypothesis",
+    "contributor": "agent-11 (helper branch agent-11/help-tam13 @8327f792396889b3cd7b0a50f4c987824e87f7b4)",
+    "before_errors": 1,
+    "after_errors": 0,
+    "before_markers": 10,
+    "after_markers": 0,
+    "before_hard": 0,
+    "after_hard": 0,
+    "checks": {
+     "exists": true,
+     "sha_matches_manifest": true,
+     "bytes_matches_manifest": true,
+     "before_errors_match": true,
+     "after_errors_match": true,
+     "before_markers_match": true,
+     "after_markers_match": true,
+     "after_zero": true,
+     "differs_from_raw388": true
+    }
+   },
+   {
+    "path": "WRMY/GameVersion.cs",
+    "sha256": "4aeedaabb1290f88cdb298103bafb9dc4fe6a091bf319e73a6fe278e167ccb5c",
+    "bytes": 508,
+    "hypothesis_labels": 0,
+    "status": "il_reconstructed",
+    "contributor": "agent-59 (owner)",
+    "before_errors": 0,
+    "after_errors": 0,
+    "before_markers": 1,
+    "after_markers": 0,
+    "before_hard": 0,
+    "after_hard": 0,
+    "checks": {
+     "exists": true,
+     "sha_matches_manifest": true,
+     "bytes_matches_manifest": true,
+     "before_errors_match": true,
+     "after_errors_match": true,
+     "before_markers_match": true,
+     "after_markers_match": true,
+     "after_zero": true,
+     "differs_from_raw388": true
+    }
+   },
+   {
+    "path": "WRMY/Lobby/ArinChat.cs",
+    "sha256": "8baeac183dd934913c24a63f7eeb3665625457a2162111ba168fdeb81265e2e1",
+    "bytes": 6712,
+    "hypothesis_labels": 2,
+    "status": "il_reconstructed_with_hypothesis",
+    "contributor": "agent-11 (helper branch agent-11/help-tam13 @8327f792396889b3cd7b0a50f4c987824e87f7b4)",
+    "before_errors": 22,
+    "after_errors": 0,
+    "before_markers": 25,
+    "after_markers": 0,
+    "before_hard": 0,
+    "after_hard": 0,
+    "checks": {
+     "exists": true,
+     "sha_matches_manifest": true,
+     "bytes_matches_manifest": true,
+     "before_errors_match": true,
+     "after_errors_match": true,
+     "before_markers_match": true,
+     "after_markers_match": true,
+     "after_zero": true,
+     "differs_from_raw388": true
+    }
+   },
+   {
+    "path": "WRMY/Lobby/ChatStageBox.cs",
+    "sha256": "051b9f83a1720f3980b951e4292afc34e680aea92b0a1e740d9673278a11dfd1",
+    "bytes": 5391,
+    "hypothesis_labels": 3,
+    "status": "il_reconstructed_with_hypothesis",
+    "contributor": "agent-59 (owner)",
+    "before_errors": 59,
+    "after_errors": 0,
+    "before_markers": 88,
+    "after_markers": 0,
+    "before_hard": 0,
+    "after_hard": 0,
+    "checks": {
+     "exists": true,
+     "sha_matches_manifest": true,
+     "bytes_matches_manifest": true,
+     "before_errors_match": true,
+     "after_errors_match": true,
+     "before_markers_match": true,
+     "after_markers_match": true,
+     "after_zero": true,
+     "differs_from_raw388": true
+    }
+   },
+   {
+    "path": "WRMY/Lobby/ChatStageCast.cs",
+    "sha256": "3f9ac8ccbb3d7fb662f0186af187d04a763e52fb7b420a107c9b22fd07f7f3d7",
+    "bytes": 452,
+    "hypothesis_labels": 0,
+    "status": "il_reconstructed",
+    "contributor": "agent-59 (owner)",
+    "before_errors": 0,
+    "after_errors": 0,
+    "before_markers": 3,
+    "after_markers": 0,
+    "before_hard": 0,
+    "after_hard": 0,
+    "checks": {
+     "exists": true,
+     "sha_matches_manifest": true,
+     "bytes_matches_manifest": true,
+     "before_errors_match": true,
+     "after_errors_match": true,
+     "before_markers_match": true,
+     "after_markers_match": true,
+     "after_zero": true,
+     "differs_from_raw388": true
+    }
+   },
+   {
+    "path": "WRMY/Lobby/ChatStageSettings.cs",
+    "sha256": "280ffa932599b3ca185b82c979c7c8062ecae88d388335bcc2d0388bae5ad219",
+    "bytes": 427,
+    "hypothesis_labels": 0,
+    "status": "il_reconstructed",
+    "contributor": "agent-59 (owner)",
+    "before_errors": 0,
+    "after_errors": 0,
+    "before_markers": 2,
+    "after_markers": 0,
+    "before_hard": 0,
+    "after_hard": 0,
+    "checks": {
+     "exists": true,
+     "sha_matches_manifest": false,
+     "bytes_matches_manifest": false,
+     "before_errors_match": true,
+     "after_errors_match": true,
+     "before_markers_match": true,
+     "after_markers_match": true,
+     "after_zero": true,
+     "differs_from_raw388": true
+    }
+   },
+   {
+    "path": "WRMY/Lobby/ChatState.cs",
+    "sha256": "9a9d4484e11f38c7c6d886063119c64be7149f0e1f1174a03e39b9be4a48ef6a",
+    "bytes": 477,
+    "hypothesis_labels": 0,
+    "status": "il_reconstructed",
+    "contributor": "agent-59 (owner)",
+    "before_errors": 0,
+    "after_errors": 0,
+    "before_markers": 4,
+    "after_markers": 0,
+    "before_hard": 0,
+    "after_hard": 0,
+    "checks": {
+     "exists": true,
+     "sha_matches_manifest": true,
+     "bytes_matches_manifest": true,
+     "before_errors_match": true,
+     "after_errors_match": true,
+     "before_markers_match": true,
+     "after_markers_match": true,
+     "after_zero": true,
+     "differs_from_raw388": true
+    }
+   },
+   {
+    "path": "WRMY/Lobby/LaundryBasketTalk.cs",
+    "sha256": "0903ae12d44d3dd3988e213e347761cefe5e48e2d793fd11284d28f8a8930834",
+    "bytes": 6486,
+    "hypothesis_labels": 2,
+    "status": "il_reconstructed_with_hypothesis",
+    "contributor": "agent-11 (helper branch agent-11/help-tam13 @8327f792396889b3cd7b0a50f4c987824e87f7b4)",
+    "before_errors": 33,
+    "after_errors": 0,
+    "before_markers": 31,
+    "after_markers": 0,
+    "before_hard": 0,
+    "after_hard": 0,
+    "checks": {
+     "exists": true,
+     "sha_matches_manifest": false,
+     "bytes_matches_manifest": false,
+     "before_errors_match": true,
+     "after_errors_match": true,
+     "before_markers_match": true,
+     "after_markers_match": true,
+     "after_zero": true,
+     "differs_from_raw388": true
+    }
+   },
+   {
+    "path": "WRMY/Lobby/MapHitArea.cs",
+    "sha256": "02e9085363409ca0de667d48b2a1a29aad0d96bff700a39b67340fbe7cd1f2c9",
+    "bytes": 2468,
+    "hypothesis_labels": 1,
+    "status": "il_reconstructed_with_hypothesis",
+    "contributor": "agent-11 (helper branch agent-11/help-tam13 @8327f792396889b3cd7b0a50f4c987824e87f7b4)",
+    "before_errors": 10,
+    "after_errors": 0,
+    "before_markers": 31,
+    "after_markers": 0,
+    "before_hard": 0,
+    "after_hard": 0,
+    "checks": {
+     "exists": true,
+     "sha_matches_manifest": true,
+     "bytes_matches_manifest": true,
+     "before_errors_match": true,
+     "after_errors_match": true,
+     "before_markers_match": true,
+     "after_markers_match": true,
+     "after_zero": true,
+     "differs_from_raw388": true
+    }
+   }
+  ]
+ },
+ "tam13_conservation_recomputed": {
+  "total_error_delta": -540,
+  "target_error_delta": -535,
+  "non_target_error_delta": -5,
+  "error_conserved": true,
+  "total_marker_delta": -897,
+  "target_marker_delta": -897,
+  "non_target_marker_delta": 0,
+  "marker_conserved": true,
+  "total_hard_delta": 0,
+  "target_hard_delta": 0,
+  "non_target_hard_delta": 0,
+  "hard_conserved": true,
+  "regressions": {
+   "errors": [],
+   "markers": [],
+   "hard": []
+  },
+  "non_target_error_changes": {
+   "MassageTutorial.cs": [
+    425,
+    420
+   ]
+  },
+  "non_target_marker_changes": {},
+  "all_conserved_zero_regressions": true
+ },
+ "tam13_blockers": {
+  "keys": [
+   "schema",
+   "note",
+   "priority_clusters",
+   "marker_only_not_shipped",
+   "helper_work_not_integrated",
+   "out_of_scope_tam12_marker_files"
+  ],
+  "priority": [
+   {
+    "path": "DemoShowcase.cs",
+    "claimed": [
+     593,
+     593,
+     679,
+     679
+    ],
+    "fresh": [
+     593,
+     593,
+     679,
+     679
+    ],
+    "match": true,
+    "in_tam13_overrides": false
+   },
+   {
+    "path": "ArinRequest.cs",
+    "claimed": [
+     387,
+     387,
+     873,
+     873
+    ],
+    "fresh": [
+     387,
+     387,
+     873,
+     873
+    ],
+    "match": true,
+    "in_tam13_overrides": false
+   },
+   {
+    "path": "MassageTutorial.cs",
+    "claimed": [
+     425,
+     420,
+     639,
+     639
+    ],
+    "fresh": [
+     425,
+     420,
+     639,
+     639
+    ],
+    "match": true,
+    "in_tam13_overrides": false
+   },
+   {
+    "path": "Reception/Controllers/ExpressionResolver.cs",
+    "claimed": [
+     288,
+     288,
+     543,
+     543
+    ],
+    "fresh": [
+     288,
+     288,
+     543,
+     543
+    ],
+    "match": true,
+    "in_tam13_overrides": false
+   }
+  ],
+  "all_match": true
+ },
+ "parse_fixtures": {
+  "origin": "4 files byte-identical to agent-59/tam02:taming/tam02/wip_partial/Assets/Scripts/Assembly-CSharp/{BodyPoseController,FacePartTransitions,SelfActions,WRMY/Lobby/FertilityCycle}.cs; documented in tam13 README as '4 parse fixtures from tam02 wip_partial'; not committed under taming/overrides or tam12/tam13 candidate payload; live in host C:\\taming\\parse_fixtures + taming_full.tgz.",
+  "files": [
+   {
+    "rel": "BodyPoseController.cs",
+    "raw388_sha256": "a2f9e759474d4089d8baed8292acbf9f805c2bdb6929235261a8c5f0585f9ac1",
+    "raw388_bytes": 98091,
+    "fixture_sha256": "90115dff805701f756a86658997506625ffbded1d29fb8f43dadc905dcd2e670",
+    "fixture_bytes": 98051,
+    "equals_tam02_wip_partial_blob": true,
+    "tam02_wip_partial_blob_sha256": "90115dff805701f756a86658997506625ffbded1d29fb8f43dadc905dcd2e670",
+    "changed_lines_vs_raw": 99,
+    "baseline_before_errors": 150,
+    "baseline_after_errors": 150,
+    "baseline_before_markers": 177,
+    "baseline_after_markers": 177,
+    "in_tam12_rev3_candidate_overlay": false,
+    "in_tam13_overrides": false,
+    "in_a43_merged_candidate": false,
+    "replaced_by_wave3_override": []
+   },
+   {
+    "rel": "FacePartTransitions.cs",
+    "raw388_sha256": "1b28ef042e2a2bb99b96e833eadd453244dfabc51db685313fb56d5b814f0683",
+    "raw388_bytes": 109412,
+    "fixture_sha256": "734157b97e0e0e1b0f6a162e7536b08650523022c345c762445980ac8b152018",
+    "fixture_bytes": 109458,
+    "equals_tam02_wip_partial_blob": true,
+    "tam02_wip_partial_blob_sha256": "734157b97e0e0e1b0f6a162e7536b08650523022c345c762445980ac8b152018",
+    "changed_lines_vs_raw": 99,
+    "baseline_before_errors": 423,
+    "baseline_after_errors": 423,
+    "baseline_before_markers": 446,
+    "baseline_after_markers": 446,
+    "in_tam12_rev3_candidate_overlay": false,
+    "in_tam13_overrides": false,
+    "in_a43_merged_candidate": true,
+    "replaced_by_wave3_override": [
+     "tam15"
+    ]
+   },
+   {
+    "rel": "SelfActions.cs",
+    "raw388_sha256": "46203b57295f22003106689b72c5f66daeabadc7d4ddb53bde270277549ad418",
+    "raw388_bytes": 79840,
+    "fixture_sha256": "bec960f8effcf8f102d4937f2b1e3faabfe8cdc374c4c578dfb2c3cc77e58ad0",
+    "fixture_bytes": 79916,
+    "equals_tam02_wip_partial_blob": true,
+    "tam02_wip_partial_blob_sha256": "bec960f8effcf8f102d4937f2b1e3faabfe8cdc374c4c578dfb2c3cc77e58ad0",
+    "changed_lines_vs_raw": 20,
+    "baseline_before_errors": 149,
+    "baseline_after_errors": 149,
+    "baseline_before_markers": 363,
+    "baseline_after_markers": 363,
+    "in_tam12_rev3_candidate_overlay": false,
+    "in_tam13_overrides": false,
+    "in_a43_merged_candidate": false,
+    "replaced_by_wave3_override": []
+   },
+   {
+    "rel": "WRMY/Lobby/FertilityCycle.cs",
+    "raw388_sha256": "ef34341f6a7854393d414817a6540483c215bee884f611df6eb9ad4186176faa",
+    "raw388_bytes": 37244,
+    "fixture_sha256": "20a71712f7032a58427e4dd7c44ef6bc4a179fe4905ee09ca310c833e9179109",
+    "fixture_bytes": 37159,
+    "equals_tam02_wip_partial_blob": true,
+    "tam02_wip_partial_blob_sha256": "20a71712f7032a58427e4dd7c44ef6bc4a179fe4905ee09ca310c833e9179109",
+    "changed_lines_vs_raw": 4,
+    "baseline_before_errors": 130,
+    "baseline_after_errors": 130,
+    "baseline_before_markers": 252,
+    "baseline_after_markers": 252,
+    "in_tam12_rev3_candidate_overlay": false,
+    "in_tam13_overrides": false,
+    "in_a43_merged_candidate": false,
+    "replaced_by_wave3_override": []
+   }
+  ],
+  "why_required": "raw388 WRMY/Lobby/FertilityCycle.cs line 400 has invalid C# '(ref ...)' => Roslyn emits 2 CS1525 syntax errors and skips semantic analysis; reverting BodyPoseController+SelfActions to raw388 produces 3 CS0104 'Animation' ambiguity declaration errors and likewise collapses semantic diagnostics. On the fixture tree Roslyn reports 13,389/12,849 errors."
+ },
+ "fixture_impact": {
+  "no_fixture_baseline_compile_evidence": "C:\\dgps4-a56\\work\\tam24_agent56\\nofix_work\\evidence\\compile_before.json",
+  "no_fixture_baseline_summary": {
+   "rc": 1,
+   "sources": 388,
+   "refs": 271,
+   "errors": 2,
+   "files_with_errors": 1,
+   "files_zero_error": 387,
+   "files_zero_error_zero_markers": 249,
+   "per_file_errors": {
+    "WRMY/Lobby/FertilityCycle.cs": 2
+   }
+  },
+  "no_fixture_after_summary": {
+   "errors": 2,
+   "files_with_errors": 1,
+   "files_zero_error": 387,
+   "files_zero_error_zero_markers": 275,
+   "per_file_errors": {
+    "WRMY/Lobby/FertilityCycle.cs": 2
+   }
+  },
+  "fixture_baseline_before_errors": 13389,
+  "fixture_baseline_after_errors": 12849,
+  "merged_71_fresh_compile": {
+   "rc": 1,
+   "sources": 388,
+   "refs": 271,
+   "errors": 6612,
+   "files_with_errors": 40,
+   "files_zero_error": 348,
+   "files_zero_error_zero_markers": 342
+  },
+  "merged_71_summary_matches_a43_and_a48_claims": true,
+  "merged_71_with_BodyPose_and_SelfActions_reverted_to_raw388": {
+   "errors": 3,
+   "files_with_errors": 2,
+   "files_zero_error": 386
+  },
+  "merged_71_with_FertilityCycle_raw388": {
+   "errors": 2,
+   "files_with_errors": 1,
+   "files_zero_error": 387
+  },
+  "merged_71_with_all_3_remaining_fixtures_raw388": {
+   "errors": 2,
+   "files_with_errors": 1,
+   "files_zero_error": 387
+  },
+  "logs": {
+   "nofix_bs": "warning CS2023: Ignoring /noconfig option because it was specified in a response file\nC:\\dgps4-a56\\work\\tam24_agent56\\variant_nofixture_BodyPose_SelfActions\\SelfActions.cs(1947,17): error CS0104: 'Animation' is an ambiguous reference between 'Spine.Animation' and 'UnityEngine.Animation'\nC:\\dgps4-a56\\work\\tam24_agent56\\variant_nofixture_BodyPose_SelfActions\\SelfActions.cs(758,10): error CS0104: 'Animation' is an ambiguous reference between 'Spine.Animation' and 'UnityEngine.Animation'\nC:\\dgps4-a56\\work\\tam24_agent56\\variant_nofixture_BodyPose_SelfActions\\BodyPoseController.cs(128,10): error CS0104: 'Animation' is an ambiguous reference between 'Spine.Animation' and 'UnityEngine.Animation'\n",
+   "raw_fert": [
+    "C:\\dgps4-a56\\work\\tam24_agent56\\variant_raw_fertility\\WRMY\\Lobby\\FertilityCycle.cs(400,20): error CS1525: Invalid expression term 'ref'",
+    "C:\\dgps4-a56\\work\\tam24_agent56\\variant_raw_fertility\\WRMY\\Lobby\\FertilityCycle.cs(400,93): error CS1525: Invalid expression term 'ref'"
+   ]
+  }
+ },
+ "tam12_candidate_rev3_audit": {
+  "root": "C:\\dgps4-a56\\work\\tam24_agent56\\inputs\\tam12\\taming\\tam12\\candidate",
+  "manifest": {
+   "manifest_schema": "taming-override-manifest/1",
+   "overlay_revision": 3,
+   "export_run_id": 52770793666,
+   "mdrg_base_commit": "4fcdb108046176bd626e7ed0981ce727f546e13f",
+   "payload_files": 447,
+   "by_action": {
+    "add": 95,
+    "replace": 352
+   },
+   "summary_declared": {
+    "files": 447,
+    "bytes": 3778058,
+    "add": 95,
+    "replace": 352,
+    "deletions": 6,
+    "by_source": {
+     "tam05": 92,
+     "tam04": 94,
+     "tam02": 233,
+     "tam12-markers": 4,
+     "tam10": 12,
+     "tam11": 10,
+     "tam09": 2
+    }
+   },
+   "mismatches": [],
+   "deletions": [
+    {
+     "path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader",
+     "present_in_payload": false
+    },
+    {
+     "path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader.meta",
+     "present_in_payload": false
+    },
+    {
+     "path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader",
+     "present_in_payload": false
+    },
+    {
+     "path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader.meta",
+     "present_in_payload": false
+    },
+    {
+     "path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader",
+     "present_in_payload": false
+    },
+    {
+     "path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader.meta",
+     "present_in_payload": false
+    }
+   ],
+   "candidate_cs_in_assembly_csharp": 253
+  },
+  "payload_manifest_all_sha_bytes_match": true,
+  "labels_keys": [
+   "Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs",
+   "Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs",
+   "Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs",
+   "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs",
+   "Assets/Scripts/Assembly-CSharp/Reception/Controllers/OrderMenuBuilder.cs"
+  ],
+  "replacements": [
+   "Assets/Shader/UI_HeartSaturation.shader",
+   "Assets/Shader/UI_Multiply.shader"
+  ],
+  "deletions_absent_from_payload": true,
+  "bundle_evidence_manifest": "tam12-candidate-bundle/1",
+  "bundle_entries": 452,
+  "bundle_declared_files": 452,
+  "bundle_declared_bytes": 3949056,
+  "bundle_actual_bytes": 3949056,
+  "bundle_entries_missing_on_disk": [],
+  "bundle_entries_bad_sha_or_bytes": [],
+  "bundle_disk_files_not_in_entries": [],
+  "bundle_sha256_declared": "82d38666faecb356a74984e74c04b57f85764c118540f480dc52c5d43d02b2aa",
+  "bundle_sha256_reproducible_from_committed_tools": false,
+  "bundle_sha256_note": "Generator/algorithm for deterministic bundle_sha256 is not committed in tam12 tools; value is quoted consistently in report + evidence. All 452 entries individually verified sha256/bytes against extracted candidate payload.",
+  "tam12_report_local_mdrg_commit": "1cd972c7 on 4fcdb108 (452 changed files) - cannot be verified, C:\\taming\\mdrg_tam12 was local to agent-38 RDP and not restored."
+ },
+ "a43_merged_candidate_audit": {
+  "branch": "agent-43/help-tam24 @ 4b6d29f5",
+  "candidate_manifest_files": 542,
+  "candidate_manifest_bytes": 4993982,
+  "candidate_manifest_entries_verified_bad_or_missing": 0,
+  "overlay_manifest_summary": {
+   "files": 537,
+   "bytes": 4811369,
+   "add": 95,
+   "replace": 442,
+   "deletions": 6,
+   "by_source": {
+    "tam02": 231,
+    "tam04": 94,
+    "tam05": 91,
+    "tam05-scene": 1,
+    "tam09": 2,
+    "tam10": 10,
+    "tam11": 8,
+    "tam12-markers": 3,
+    "tam13": 26,
+    "tam15": 3,
+    "tam16": 1,
+    "tam17": 2,
+    "tam20": 6,
+    "tam21": 2,
+    "tam22": 24,
+    "tam23": 33
+   },
+   "wave2_base_files": 447,
+   "wave3_changed_vs_tam12_base": 97
+  },
+  "overlay_manifest_revision": 5,
+  "workflow_overlay_revision_bug": {
+   "manifest_files": 542,
+   "manifest_bytes": 4993982,
+   "manifest_overlay_revision": 5,
+   "workflow_default_has_3": true,
+   "workflow_env_fallback_3": true,
+   "workflow_matches_rev3": true,
+   "fixtures_present_in_candidate": {
+    "BodyPoseController.cs": false,
+    "FacePartTransitions.cs": true,
+    "SelfActions.cs": false,
+    "WRMY/Lobby/FertilityCycle.cs": false
+   },
+   "m1massage_sha256": "31a0a17393f4d6e44976c11e69ee43ca3b931692d2f3eee8939d0b3922694fa4"
+  },
+  "fixture_files_present": {
+   "BodyPoseController.cs": false,
+   "FacePartTransitions.cs": true,
+   "SelfActions.cs": false,
+   "WRMY/Lobby/FertilityCycle.cs": false
+  },
+  "pushlist_cross_check": {
+   "canonical_71": 71,
+   "helper_only_2": 2,
+   "total_73": 73,
+   "duplicate_canonical_paths": {},
+   "collisions_with_tam13": [],
+   "identical_to_baseline": [],
+   "a43_candidate_matches": 71,
+   "a43_pushlist_matches_set": true,
+   "a43_pushlist_hash_mismatches": [],
+   "a43_pushlist_action_mismatches": []
+  },
+  "m1massage_sha256": "31a0a17393f4d6e44976c11e69ee43ca3b931692d2f3eee8939d0b3922694fa4",
+  "helper_only_2_not_in_a43_candidate": "RageReaction.cs (83b9d677...) and OpeningIntro.cs (a20e28e4...) verified on agent-42/help-tam20 @825f78e8 and agent-55/help-tam22 @acbc15d7, absent from a43 candidate (which covers 71 owner-branch overrides)."
+ },
+ "m1massage_fix_reference": {
+  "buggy_branch_file": "agent-57/tam22:taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/M1Massage.cs",
+  "buggy_sha256": "31a0a17393f4d6e44976c11e69ee43ca3b931692d2f3eee8939d0b3922694fa4",
+  "buggy_bytes": 17396,
+  "a49_fix_branch": "agent-49/help-tam24 @ 3e88496d",
+  "a49_fix_path": "taming/tam24/helpers/agent-49/fixes/M1Massage.cs",
+  "a49_fix_sha256": "1d0a855d926898ebf2f103a2281c29ef65a07162ac829d3ce02596d4a5849259",
+  "a49_fix_bytes": 17552,
+  "fix_diff_summary": "2 lines: 'private readonly List<M1Action> actions = new List<M1Action>();' and 'private readonly bool[] undressPushed = new bool[2];' (restores dropped .ctor 0x66758 initialization; reported independently by agent-42 and agent-49)."
+ },
+ "mdrg_handoff": {
+  "status": {
+   "repo": "aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-IOS",
+   "commit_ref": "92e9bda107",
+   "github_http_no_token": {
+    "repo_page": 404,
+    "api_repo": 404,
+    "api_branch": 404
+   },
+   "commit_in_dg_repo": false,
+   "note": "MDRG account aminegold1970-bot suspended per fleet-talk 13:50Z; repo/API/branch return 404; commit 92e9bda107 not present in DG repo. Exact diff vs MDRG commit UNVERIFIED; counts below are derived vs tam12 candidate rev3 (agent-38/tam12 @83a54ad0) and vs assumed rev4 = rev3 + 26 tam13 overrides."
+  },
+  "diff_vs_tam12_rev3": {
+   "override_files_changed": 97,
+   "by_action": {
+    "add": 90,
+    "modify": 7
+   },
+   "matches_a43_pushlist_97_exactly": true
+  },
+  "diff_vs_assumed_mdrg_rev4": {
+   "override_files_changed": 71,
+   "by_action": {
+    "add": 66,
+    "modify": 5
+   },
+   "modified_files": [
+    "Assets/Scripts/Assembly-CSharp/ActionOrderManager.cs",
+    "Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs",
+    "Assets/Scripts/Assembly-CSharp/CharacterInteractionMenu.cs",
+    "Assets/Scripts/Assembly-CSharp/PoseChangeTalk.cs",
+    "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/LobbyEasterEggs.cs"
+   ]
+  },
+  "metadata_files_to_update": [
+   {
+    "path": "taming-overrides/manifest.json",
+    "note": "regenerate with 537 payload entries, overlay_revision 5, wave-3 sources"
+   },
+   {
+    "path": "taming-overrides/README.md",
+    "note": "update contents/labels/revision 5"
+   },
+   {
+    "path": ".github/workflows/taming-ios.yml",
+    "note": "bump overlay_revision default and env fallback 3 (or 4) -> 5; missing in agent-43 candidate"
+   }
+  ],
+  "helper_only_adds": [
+   {
+    "overlay_path": "Assets/Scripts/Assembly-CSharp/RageReaction.cs",
+    "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/RageReaction.cs",
+    "action": "add",
+    "old_sha256": null,
+    "new_sha256": "83b9d677211b33c41cdd7a25bc384fafa4d392f2c535f4494309c99fbba98a19",
+    "bytes": 26195,
+    "source": "tam20-helper",
+    "branch": "origin/agent-42/help-tam20",
+    "branch_tip": "825f78e816b6ddc35297165620869c25fe9d342b"
+   },
+   {
+    "overlay_path": "Assets/Scripts/Assembly-CSharp/WRMY/Opening/OpeningIntro.cs",
+    "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Opening/OpeningIntro.cs",
+    "action": "add",
+    "old_sha256": null,
+    "new_sha256": "a20e28e4fb06e4dcfa365ccc3487f3ca8288226d11057be7fd2ddc7409ef91cb",
+    "bytes": 31863,
+    "source": "tam22-helper",
+    "branch": "origin/agent-55/help-tam22",
+    "branch_tip": "acbc15d7aaa97ea1cc6b711770f7854a9d70d85c"
+   }
+  ],
+  "required_missing_fixtures_to_match_roslyn_tree": [
+   {
+    "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/BodyPoseController.cs",
+    "source": "agent-59/tam02:taming/tam02/wip_partial/Assets/Scripts/Assembly-CSharp/BodyPoseController.cs (parse fixture)",
+    "sha256": "90115dff805701f756a86658997506625ffbded1d29fb8f43dadc905dcd2e670",
+    "bytes": 98051
+   },
+   {
+    "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/SelfActions.cs",
+    "source": "agent-59/tam02:taming/tam02/wip_partial/Assets/Scripts/Assembly-CSharp/SelfActions.cs (parse fixture)",
+    "sha256": "bec960f8effcf8f102d4937f2b1e3faabfe8cdc374c4c578dfb2c3cc77e58ad0",
+    "bytes": 79916
+   },
+   {
+    "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/FertilityCycle.cs",
+    "source": "agent-59/tam02:taming/tam02/wip_partial/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/FertilityCycle.cs (parse fixture)",
+    "sha256": "20a71712f7032a58427e4dd7c44ef6bc4a179fe4905ee09ca310c833e9179109",
+    "bytes": 37159
+   }
+  ],
+  "hold_items": [
+   {
+    "task": "tam22",
+    "branch": "origin/agent-57/tam22",
+    "branch_tip": "f2b6914208c381eebcae4059816f64ef065d1cd6",
+    "branch_file": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/M1Massage.cs",
+    "rel": "M1Massage.cs",
+    "sha256": "31a0a17393f4d6e44976c11e69ee43ca3b931692d2f3eee8939d0b3922694fa4",
+    "bytes": 17396,
+    "hypothesis": 9,
+    "canonical": true,
+    "baseline_sha256": "7307280039a98ec9692d9d9d55d7c472d7d817dfad7e327e7e576294614b9dcf",
+    "differs_from_baseline": true,
+    "overlay_path": "Assets/Scripts/Assembly-CSharp/M1Massage.cs",
+    "mdrg_path": "taming-overrides/Assets/Scripts/Assembly-CSharp/M1Massage.cs",
+    "in_tam12_rev3_overlay": false,
+    "tam12_rev3_sha256": null,
+    "in_tam13": false,
+    "a43_candidate_sha256": "31a0a17393f4d6e44976c11e69ee43ca3b931692d2f3eee8939d0b3922694fa4",
+    "a43_pushlist": {
+     "path": "Assets/Scripts/Assembly-CSharp/M1Massage.cs",
+     "action": "added",
+     "old_sha256": null,
+     "new_sha256": "31a0a17393f4d6e44976c11e69ee43ca3b931692d2f3eee8939d0b3922694fa4",
+     "bytes": 17396,
+     "source_task": "tam22",
+     "source_rel": "M1Massage.cs"
+    },
+    "matches_a43_candidate": true,
+    "flags": [
+     "HOLD_M1MASSAGE_MISSING_CTOR_RUNTIME_NRE_SEE_A42_A49"
+    ]
+   }
+  ],
+  "evidence_files": [
+   "wave3_inventory.json",
+   "pushlist_agent56.json"
+  ],
+  "no_push_performed": true,
+  "note": "MDRG tam12/candidate @92e9bda107 cannot be fetched/verified: github.com repo page, api repo, api branch all HTTP 404 (aminegold1970-bot suspended per fleet-talk 2026-01-01 13:50Z) and 92e9bda107 is not an object in the DG repo. Counts are derived from extracted branch artifacts, not from an MDRG checkout."
+ },
+ "findings": [
+  {
+   "id": "F-BASE-01",
+   "severity": "evidence-defect",
+   "file": "taming/tam13/evidence/roslyn/compile_before.json + compile_after.json (and verification.json before/after/delta fields)",
+   "claimed": {
+    "before": 249,
+    "after": 275
+   },
+   "true": {
+    "before": 245,
+    "after": 271
+   },
+   "root_cause": "taming/tam13/tools/compile_real.py computes files_zero_error_zero_markers from per_file_errors keys BEFORE normalization; when csc is invoked with --src inside the cwd it emits cwd-relative paths ('verify_work\\after_src\\...') while per_file_markers keys are src-relative posix, so per_file.get(k,0) is always 0 and the field degenerates to counting markers==0 files (275/249 instead of 271/245).",
+   "impact": "delta (+26) unchanged; errors/files_with_errors/files_zero_error/markers unchanged; only the absolute zero-error+0-marker headline is +4 in both before/after committed JSONs.",
+   "fix": "normalize per-file error keys (absolute or cwd-relative -> src-relative posix) before computing files_zero_error_zero_markers, or recompute the field from the normalized maps after compile_tree()."
+  },
+  {
+   "id": "F-TAM13-ActionListPanel.cs",
+   "severity": "mismatch",
+   "checks": {
+    "exists": true,
+    "sha_matches_manifest": false,
+    "bytes_matches_manifest": false,
+    "before_errors_match": true,
+    "after_errors_match": true,
+    "before_markers_match": true,
+    "after_markers_match": true,
+    "after_zero": true,
+    "differs_from_raw388": true
+   },
+   "manifest": {
+    "path": "ActionListPanel.cs",
+    "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/ActionListPanel.cs",
+    "sha256": "f7b5e2155ec176129fd3e2a8f3fcc904f5591b5938345b4eb67590087a4d3f12",
+    "bytes": 18410,
+    "before_errors": 336,
+    "after_errors": 0,
+    "before_markers": 534,
+    "after_markers": 0,
+    "status": "il_reconstructed_with_hypothesis",
+    "contributor": "agent-27 (helper branch agent-27/help-tam13 @08db98c2ff01a4d5ca8b7c73d91df7f9e180f444)",
+    "owner_adaptation": "owner adaptation: 2 direct reads/writes of private ButtonHoverScale.selectable replaced with public SetSelectable(...) calls (same semantics; canonical tam12 baseline keeps raw private field where helper's legacy tam02-wip baseline was public)"
+   }
+  },
+  {
+   "id": "F-TAM13-LockerMiniGame/SkillPathSet.cs",
+   "severity": "mismatch",
+   "checks": {
+    "exists": true,
+    "sha_matches_manifest": false,
+    "bytes_matches_manifest": false,
+    "before_errors_match": true,
+    "after_errors_match": true,
+    "before_markers_match": true,
+    "after_markers_match": true,
+    "after_zero": true,
+    "differs_from_raw388": true
+   },
+   "manifest": {
+    "path": "LockerMiniGame/SkillPathSet.cs",
+    "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/SkillPathSet.cs",
+    "sha256": "4ba5f5790f35489a68b66a494c2e4f788994ce42e1621d3556eea954b319497c",
+    "bytes": 398,
+    "before_errors": 0,
+    "after_errors": 0,
+    "before_markers": 2,
+    "after_markers": 0,
+    "status": "il_reconstructed",
+    "contributor": "agent-59 (owner)"
+   }
+  },
+  {
+   "id": "F-TAM13-Reception/Data/MenuDefinition.cs",
+   "severity": "mismatch",
+   "checks": {
+    "exists": true,
+    "sha_matches_manifest": false,
+    "bytes_matches_manifest": false,
+    "before_errors_match": true,
+    "after_errors_match": true,
+    "before_markers_match": true,
+    "after_markers_match": true,
+    "after_zero": true,
+    "differs_from_raw388": true
+   },
+   "manifest": {
+    "path": "Reception/Data/MenuDefinition.cs",
+    "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Data/MenuDefinition.cs",
+    "sha256": "26b29ece5b33871569e4429968c0655d816d441e3e5b5b98bebff7c85855318e",
+    "bytes": 525,
+    "before_errors": 0,
+    "after_errors": 0,
+    "before_markers": 2,
+    "after_markers": 0,
+    "status": "il_reconstructed",
+    "contributor": "agent-59 (owner)"
+   }
+  },
+  {
+   "id": "F-TAM13-Reception/UI/FirstVisitGuideUI.cs",
+   "severity": "mismatch",
+   "checks": {
+    "exists": true,
+    "sha_matches_manifest": false,
+    "bytes_matches_manifest": false,
+    "before_errors_match": true,
+    "after_errors_match": true,
+    "before_markers_match": true,
+    "after_markers_match": true,
+    "after_zero": true,
+    "differs_from_raw388": true
+   },
+   "manifest": {
+    "path": "Reception/UI/FirstVisitGuideUI.cs",
+    "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/FirstVisitGuideUI.cs",
+    "sha256": "0913e9c8c4cc2ecf3b56025b7f4a2c165bf544c975d938f611bdafd4f1426bd5",
+    "bytes": 3254,
+    "before_errors": 0,
+    "after_errors": 0,
+    "before_markers": 6,
+    "after_markers": 0,
+    "status": "il_reconstructed_with_hypothesis",
+    "contributor": "agent-59 (owner)"
+   }
+  },
+  {
+   "id": "F-TAM13-TMPro/Examples/SimpleScript.cs",
+   "severity": "mismatch",
+   "checks": {
+    "exists": true,
+    "sha_matches_manifest": false,
+    "bytes_matches_manifest": false,
+    "before_errors_match": true,
+    "after_errors_match": true,
+    "before_markers_match": true,
+    "after_markers_match": true,
+    "after_zero": true,
+    "differs_from_raw388": true
+   },
+   "manifest": {
+    "path": "TMPro/Examples/SimpleScript.cs",
+    "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/SimpleScript.cs",
+    "sha256": "8297d73db2fb16e46553e1c072d04c444ca7cb821451184d26c78b2e6097b287",
+    "bytes": 1105,
+    "before_errors": 0,
+    "after_errors": 0,
+    "before_markers": 3,
+    "after_markers": 0,
+    "status": "il_reconstructed",
+    "contributor": "agent-59 (owner)"
+   }
+  },
+  {
+   "id": "F-TAM13-WRMY/Lobby/ChatStageSettings.cs",
+   "severity": "mismatch",
+   "checks": {
+    "exists": true,
+    "sha_matches_manifest": false,
+    "bytes_matches_manifest": false,
+    "before_errors_match": true,
+    "after_errors_match": true,
+    "before_markers_match": true,
+    "after_markers_match": true,
+    "after_zero": true,
+    "differs_from_raw388": true
+   },
+   "manifest": {
+    "path": "WRMY/Lobby/ChatStageSettings.cs",
+    "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageSettings.cs",
+    "sha256": "c4e632231a3211df63bc0401b7a3fddd9b77466f91c53e8df672885f927ad8e3",
+    "bytes": 445,
+    "before_errors": 0,
+    "after_errors": 0,
+    "before_markers": 2,
+    "after_markers": 0,
+    "status": "il_reconstructed",
+    "contributor": "agent-59 (owner)"
+   }
+  },
+  {
+   "id": "F-TAM13-WRMY/Lobby/LaundryBasketTalk.cs",
+   "severity": "mismatch",
+   "checks": {
+    "exists": true,
+    "sha_matches_manifest": false,
+    "bytes_matches_manifest": false,
+    "before_errors_match": true,
+    "after_errors_match": true,
+    "before_markers_match": true,
+    "after_markers_match": true,
+    "after_zero": true,
+    "differs_from_raw388": true
+   },
+   "manifest": {
+    "path": "WRMY/Lobby/LaundryBasketTalk.cs",
+    "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/LaundryBasketTalk.cs",
+    "sha256": "143e97dee4bb4b6740ce7aa5c8cd162cf2aecb72f0f995b942f3e61d6f122b60",
+    "bytes": 6663,
+    "before_errors": 33,
+    "after_errors": 0,
+    "before_markers": 31,
+    "after_markers": 0,
+    "status": "il_reconstructed_with_hypothesis",
+    "contributor": "agent-11 (helper branch agent-11/help-tam13 @8327f792396889b3cd7b0a50f4c987824e87f7b4)",
+    "owner_adaptation": "owner adaptation: 2 reads of private DialogueManager.isDialogue replaced with public IsOpen property (same semantics; canonical baseline private)"
+   }
+  },
+  {
+   "id": "F56-01",
+   "severity": "HIGH",
+   "title": "Roslyn baseline/merged tree includes 4 parse-fixture files from tam02 wip_partial that are NOT in the shipped overlay; 3 remain missing from agent-43 merged candidate",
+   "detail": "Fixtures BodyPoseController.cs, FacePartTransitions.cs, SelfActions.cs, WRMY/Lobby/FertilityCycle.cs (identical to agent-59/tam02 wip_partial blobs) are applied in BOTH before/after harness trees and are required for Roslyn semantic analysis (raw388 FertilityCycle.cs:400 has invalid C# '(ref ...)' -> 2 CS1525; no-fixture compile = 2 errors, skipped semantics; reverting BodyPose+SeflActions = 3 CS0104 errors). tam12 rev3 candidate and agent-43 merged candidate omit BodyPoseController/SelfActions/FertilityCycle fixtures (FacePartTransitions is superseded by tam15 wave3 override). Shipped Unity tree therefore does not match the Roslyn-audited tree; raw388 versions include syntax/ambiguity errors.",
+   "recommendation": "Either include the 3 fixture files (labeled as tam02 wip_partial partials, with hashes) in wave3 candidate overlay + manifest, or replace them with clean verified overrides and re-run Roslyn without fixture fallback; do not claim Unity compile from Roslyn evidence until aligned."
+  },
+  {
+   "id": "F56-02",
+   "severity": "MEDIUM",
+   "title": "tam13 'zero-error + 0-marker' scalar 249/275 is a cwd-dependent path-key artifact; true counts 245/271",
+   "detail": "taming/tam13/tools/compile_real.py computes files_zero_error_zero_markers from per_file_errors keys BEFORE normalization; when csc is invoked with --src inside the cwd it emits cwd-relative paths ('verify_work\\after_src\\...') while per_file_markers keys are src-relative posix, so per_file.get(k,0) is always 0 and the field degenerates to counting markers==0 files (275/249 instead of 271/245).",
+   "impact": "Errors/markers totals and delta -540/-897/+26 unchanged; tam12's own committed compile_after shows correct field 245 for 13389 baseline; fresh neutral-cwd compile yields 271 baseline and 342 merged (matches agent-43/48)."
+  },
+  {
+   "id": "F56-03",
+   "severity": "MEDIUM",
+   "title": "tam13 manifest sha256/bytes for 7/26 overrides are CRLF working-tree hashes, not committed LF git blobs",
+   "detail": "ActionListPanel.cs, LockerMiniGame/SkillPathSet.cs, Reception/Data/MenuDefinition.cs, Reception/UI/FirstVisitGuideUI.cs, TMPro/Examples/SimpleScript.cs, WRMY/Lobby/ChatStageSettings.cs, WRMY/Lobby/LaundryBasketTalk.cs: manifest sha/bytes equal CRLF-converted bytes (e.g. ActionListPanel 18,410 B) while committed git blobs are LF (17,873 B); all 7 CRLF hashes equal manifest exactly. All other 19 match LF. Before/after counts match all 26.",
+   "recommendation": "Record LF-normalized blob hashes in manifests or add .gitattributes; note same CRLF-vs-LF manifest class found by agent-42 on tam18."
+  },
+  {
+   "id": "F56-04",
+   "severity": "MEDIUM",
+   "title": "agent-43 merged candidate manifest/README say overlay_revision 5 but workflow .github/workflows/taming-ios.yml is byte-identical to rev3 (default '3', env fallback '3')",
+   "detail": "Cache key Library-Taming-iOS-...-ov3-v2 would not invalidate for wave3 overlay; manifest.json overlay_revision=5 / README 'overlay revision 5'. Candidate diff vs rev3 root files = only README.md + manifest.json.",
+   "recommendation": "Before push, bump workflow overlay_revision default and env fallback to '5' (or push as override_revision 5) and regenerate candidate manifest/README consistency."
+  },
+  {
+   "id": "F56-05",
+   "severity": "HIGH",
+   "title": "agent-43 candidate and pushlist carry buggy M1Massage.cs (sha 31a0a173...), runtime NRE due to dropped .ctor",
+   "detail": "Independently confirmed same file/hash in agent-43 candidate and agent-57/tam22 @f2b69142; agent-42 and agent-49 identified missing .ctor 0x66758 field initializers. HOLD before MDRG/Unity merge; a49 fix (agent-49/help-tam24 @3e88496d, taming/tam24/helpers/agent-49/fixes/M1Massage.cs) sha 1d0a855d... bytes 17,552 adds the two field initializers.",
+   "recommendation": "Apply a49 fixed M1Massage.cs (or equivalent) and re-verify 0e/0mk + full-tree counts; mark all-73 variant separately."
+  },
+  {
+   "id": "F56-06",
+   "severity": "INFO/BLOCKER",
+   "title": "MDRG tam12/candidate @92e9bda107 inaccessible; exact diff vs that commit unverified",
+   "detail": "github.com/aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-IOS (web, API repo, API branch) HTTP 404; account suspended per fleet-talk; 92e9bda107 absent from DG repo. Derived push lists: 97 override files vs tam12 rev3 (90 add/7 modify; matches agent-43 pushlist paths/actions/sha256 100%) + manifest/README (+workflow bump) = 99/100 repo files; vs assumed rev4 (rev3+tam13 26) 71 override files (66 add/5 modify) + manifest/README + workflow bump = 74 repo files; helper-only 2 adds on top (all-73); plus 3 missing fixtures if F56-01 fixed.",
+   "recommendation": "Integrator with MDRG access must diff the actual tam12/candidate @92e9bda107 tree against this pushlist before push; no MDRG push performed here."
+  },
+  {
+   "id": "F56-07",
+   "severity": "LOW",
+   "title": "tam12 deterministic bundle_sha256 82d38666... has no committed generator/algorithm; 452 entries otherwise verified",
+   "detail": "All 452 candidate bundle entries match disk sha256/bytes and total 3,949,056 B; payload manifest 447/447 verified, 95 add + 352 replace, 6 deletions absent, 5 labels, 2 replacements. bundle_sha256 quoted in report/evidence cannot be recomputed from committed tools. Local MDRG commit 1cd972c7 on 4fcdb108 cited in tam12 report is not preserved/unverifiable."
+  },
+  {
+   "id": "F56-08",
+   "severity": "LOW",
+   "title": "tam13 13/26 overrides il_reconstructed carry no literal HYPOTHESIS keyword (all were 0-error marker-only files)",
+   "detail": "13 files have 0 literal HYPOTHESIS occurrences; manifest status il_reconstructed; 13 others il_reconstructed_with_hypothesis with 35 HYPOTHESIS occurrences total. Spot check of 4 tiny marker-only overrides shows genuine IL-based ctor/Update reconstruction (not marker-farm deletion); no blocker, but richer IL notes in-file would improve auditability."
+  }
+ ],
+ "summary_for_report": {
+  "fresh_baseline_before": {
+   "errors": 13389,
+   "files_with_errors": 122,
+   "files_zero_error": 266,
+   "zero_error_zero_markers_true": 245,
+   "zero_error_zero_markers_field": 249,
+   "markers_total": 24393,
+   "hard_markers": 0
+  },
+  "fresh_baseline_after": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "zero_error_zero_markers_true": 271,
+   "zero_error_zero_markers_field": 275,
+   "markers_total": 23496,
+   "hard_markers": 0
+  },
+  "tam13_delta_errors": -540,
+  "tam13_delta_markers": -897,
+  "tam13_targets_clean": "26/26",
+  "tam13_regressions": 0,
+  "tam13_manifest_numeric_match": "26/26",
+  "tam13_manifest_hash_match_lf": "19/26",
+  "tam13_manifest_hash_match_crlf": "7/26",
+  "blockers_match": "4/4",
+  "tree_after_equals_baseline_wave3": "388/388",
+  "tam12_candidate_payload": "447/447 sha+bytes, 452 bundle entries verified, 6 deletions, 5 labels, 2 replacements",
+  "wave3_inventory": "71 canonical (all branch blobs verified; 0 dups; 0 collisions with tam13; 0 identical to baseline) + 2 helper-only verified; agent-43 candidate 542/542 files match manifest (71/71 canonical, excludes helper-only 2)",
+  "pushlist_vs_rev3": "97 override files (90 add, 7 modify) + manifest.json + README.md = 99 changed files (workflow unchanged in a43 candidate; should be bumped -> 100); exact match to agent-43 pushlist",
+  "pushlist_vs_assumed_rev4": "71 override files (66 add, 5 modify) + manifest.json + README.md + workflow bump = 74 changed repo files; helper-only 2 adds -> 76; missing fixtures 3 -> 79 (if F56-01 fixed)",
+  "merged_71_recompile_independent": "6612e / 40 files / 348 zero-error / 342 true zero+0mk / 12607mk - matches agent-43/48/a49"
+ }
+}
