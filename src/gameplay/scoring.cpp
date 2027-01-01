@@ -1174,7 +1174,7 @@ BattleXpResult apply_battle_xp(int run_alcohol_consumed, Difficulty difficulty,
     out.level_after = player_level_for_total_xp(difficulty, out.total_xp_after, hooks);
   } else {
     // Recovered p07 U03: BCS_PlayerProgressSubsystem.AddBattleXP
-    // (0x144e047b0): clamp RunAlcoholConsumed < 0 to 0, add raw amount to
+    // (0x144e05570): clamp RunAlcoholConsumed < 0 to 0, add raw amount to
     // TotalXP (int32 clamp), compute EffectiveTotalXP/CalcLevelForXP, and on
     // level-up apply the new row with LP carry.
     const ScoringCatalog& catalog = default_catalog();
